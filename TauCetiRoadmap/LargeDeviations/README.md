@@ -143,14 +143,33 @@ minimizer there, which minimizes on `F`.
   (`LargeDeviationPrinciple.exists_pos_eventually_log_le`): for a good rate and a closed set `F`
   without zeros of `I` there is `c > 0` with `(a n)⁻¹ log μₙ(F) ≤ -c` eventually (Ellis,
   Theorem II.3.3, p. 37).
+- **Scaling, total mass and normalization** (`LargeDeviationPrinciple.smul`,
+  `LargeDeviationPrinciple.tendsto_log_measure_univ`, `LargeDeviationPrinciple.normalize`). If
+  `μ` satisfies the principle with rate `I`, `cₙ : ℝ≥0∞` with `0 < cₙ < ⊤` eventually,
+  `(a n)⁻¹ log cₙ → κ` with `κ : ℝ`, and `J : X → ℝ≥0∞` satisfies `(J x : EReal) = I x - κ` for
+  every `x`, then `cₙ • μₙ` satisfies the principle with rate `J`; this covers the shift `I + k`
+  (`κ = -k`) and the normalization below (`κ = m`). With `m = ⨅ x, I x`,
+  `(a n)⁻¹ log μₙ(univ) → -m` in `EReal`, with no further hypothesis. If moreover every `μ n` is
+  finite and `m < ⊤`, then `μₙ(univ)` is eventually positive and `μₙ(univ)⁻¹ • μₙ` satisfies the
+  principle with rate `I - m`.
+- **Almost-sure convergence** (`LargeDeviationPrinciple.ae_tendsto_infEDist_zero`): on a
+  pseudometric space, if every `μ n` is the law of `Yₙ` on a common probability space, `I` is
+  good and `∑ₙ exp(-δ a n) < ∞` for every `δ > 0`, then `Metric.infEDist (Yₙ ω) {I = 0} → 0` for
+  almost every `ω`.
 
 *Proof route.* Normalization: the upper bound at `F = univ` gives `0 ≤ -⨅ I`; a good rate
 attains `0` on the compact set `{I ≤ 1}` by 1.1. Continuity sets: monotonicity of the outer
 measure between interior and closure and the two bounds; the infimum over `s` lies between the
 two equal infima. Decay: by 1.1 the infimum `m` of `I` on a nonempty `F` is attained, hence
-positive; any `c < m` works, and `c = 1` when `F` is empty or `m = ⊤`.
+positive; any `c < m` works, and `c = 1` when `F` is empty or `m = ⊤`. Scaling: both bounds
+shift by `κ`. Mass and renormalization: the continuity-set limit at `s = univ`, whose interior
+and closure are `univ`; there the upper bound at `F = univ` and the lower bound at `U = univ`
+give it directly, so `a → ∞` is not needed. The limit is finite when `m < ⊤`, so
+`μₙ(univ)` is eventually positive; then scaling with `cₙ = μₙ(univ)⁻¹`. Almost-sure
+convergence: decay applied to the complement of the open `ε`-neighbourhood of `{I = 0}`, then
+Mathlib's Borel–Cantelli lemma `measure_limsup_atTop_eq_zero`.
 
-*Needs:* 1.1.
+*Needs:* 1.1; Mathlib `measure_limsup_atTop_eq_zero`, `Metric.infEDist`.
 
 ### 1.3 The principle of the largest term
 
@@ -833,6 +852,9 @@ Prokhorov's theorem.
 - [OptimalTransport](../OptimalTransport/README.md) §13.13 proves Schilder's theorem in
   Laplace-principle form; 2.3 is the equivalence with the large deviation principle on the space
   of continuous paths, whose sup metric makes it a metric space.
+- [CoulombAndRieszGases](../CoulombAndRieszGases/README.md) uses 1.2 for the normalization of
+  unnormalized Gibbs measures and for the almost-sure convergence of empirical measures of
+  Coulomb and Riesz gases.
 - [DysonBrownianMotion](../DysonBrownianMotion/README.md) lists the large deviation theory of the
   empirical measure process among the topics outside that roadmap; Layers 1–3 are the framework
   in which it is stated.
@@ -844,11 +866,12 @@ The roadmap is complete when Tau Ceti proves all of the following.
 1. **Rate functions and the principle.** Attainment of infima of good rate functions on closed
    sets; the vanishing infimum of the rate of a principle for probability measures and the
    existence of a zero of a good rate; the limit on `I`-continuity sets; exponential decay of
-   closed sets without zeros of a good rate; the principle of the largest term; uniqueness of the
-   rate function on regular spaces; the weak principle from ball asymptotics on pseudometric
-   spaces; the upper bound on closed sets from the upper bound on compact sets and exponential
-   tightness; the full principle and goodness from the weak principle and exponential tightness;
-   exponential tightness from a good rate on Polish spaces.
+   closed sets without zeros of a good rate; scaling, total mass and normalization, and
+   almost-sure convergence to the zeros of a good rate; the principle of the largest term;
+   uniqueness of the rate function on regular spaces; the weak principle from ball asymptotics on
+   pseudometric spaces; the upper bound on closed sets from the upper bound on compact sets and
+   exponential tightness; the full principle and goodness from the weak principle and exponential
+   tightness; exponential tightness from a good rate on Polish spaces.
 2. **Exponential moments.** The exponential Chebyshev upper bound on compact sets; Varadhan's
    lemma for bounded continuous functions, and for continuous functions under the tail
    condition, with the moment condition implying it; the Laplace principle and its equivalence
@@ -924,6 +947,9 @@ Every result that is not listed in a layer belongs to the
   finite measures on pseudometrizable spaces,
   `Measure.WeaklyRegular.of_pseudoMetrizableSpace_of_isFiniteMeasure`.
 - **Strong law:** `ProbabilityTheory.strong_law_ae` (`Mathlib/Probability/StrongLaw.lean`).
+- **Borel–Cantelli and distances to sets:** `MeasureTheory.measure_limsup_atTop_eq_zero`
+  (`Mathlib/MeasureTheory/OuterMeasure/BorelCantelli.lean`), `Metric.infEDist`
+  (`Mathlib/Topology/MetricSpace/HausdorffDistance.lean`).
 - **Convex analysis:** `intrinsicInterior` (`Mathlib/Analysis/Convex/Intrinsic.lean`),
   `gradient` (`Mathlib/Analysis/Calculus/Gradient/Basic.lean`), `innerₗ`.
 

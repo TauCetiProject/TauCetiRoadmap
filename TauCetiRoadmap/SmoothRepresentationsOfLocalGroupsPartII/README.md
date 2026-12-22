@@ -238,7 +238,7 @@ For G = ℤ/2, P₁(G) is the segment of functions with φ(0) = 1, φ(1) ∈ [�
 
 Additional inputs for this route: GS23, §11.2, proof of Proposition 11.6, p. 33.
 
-*Needs:* SRU.0 / gns-construction; SRU.0 / positive-type-function; SRU.0 / positive-type-coefficient; Mathlib `Set.extremePoints`; NoncompactQuantumSymmetry M0.
+*Needs:* SRU.0 / gns-construction; SRU.0 / positive-type-function; SRU.0 / positive-type-coefficient; Mathlib `Set.extremePoints`; NoncompactQuantumSymmetry Layer 3.
 
 ### 0.8 Smooth vectors and K-type projectors of unitary representations of locally profinite groups (*smooth-vectors-unitary*)
 
@@ -397,7 +397,7 @@ For G finite, σ irreducible and σ ≺ π, the statement gives a unit vector of
 
 Additional inputs for this route: GS23, §11.2, proof of Proposition 11.6, p. 33.
 
-*Needs:* SRU.1 / weak-containment; SRU.1 / milman-converse; SRU.1 / positive-type-weak-star-compact; SRU.1 / raikov; SRU.1 / positive-type-integral-form, its forward-direction computation; SRU.0 / pure-iff-irreducible; SRU.0 / smooth-vectors-unitary; SRU.0 / positive-type-coefficient; Tau Ceti `ContRepresentation.integratedOperatorL1`; Tau Ceti `ContRepresentation.inner_integratedOperatorL1_apply`; Mathlib `regular_haarMeasure`; Mathlib `MeasureTheory.Measure.Regular`; OperatorAlgebraDynamics D1–D2, integrated-L¹ GNS contract; NoncompactQuantumSymmetry M0.
+*Needs:* SRU.1 / weak-containment; SRU.1 / milman-converse; SRU.1 / positive-type-weak-star-compact; SRU.1 / raikov; SRU.1 / positive-type-integral-form, its forward-direction computation; SRU.0 / pure-iff-irreducible; SRU.0 / smooth-vectors-unitary; SRU.0 / positive-type-coefficient; Tau Ceti `ContRepresentation.integratedOperatorL1`; Tau Ceti `ContRepresentation.inner_integratedOperatorL1_apply`; Mathlib `regular_haarMeasure`; Mathlib `MeasureTheory.Measure.Regular`; OperatorAlgebraDynamics D1–D2, integrated-L¹ GNS contract; NoncompactQuantumSymmetry Layer 3.
 
 ### 1.7 The Fell topology on the unitary dual (*fell-topology*)
 
@@ -475,7 +475,7 @@ Without isolation the statement fails: the trivial representation of ℤ is weak
 
 Additional inputs for this route: GI18, Appendix A.1, Proposition A.2 and its proof, arXiv v3 pp. 29–31.
 
-*Needs:* SRU.1 / gan-savin-closure; SRU.1 / fell-topology; SRU.0 / unitary-dual; NoncompactQuantumSymmetry M0a and finite-product Fell-dual contract.
+*Needs:* SRU.1 / gan-savin-closure; SRU.1 / fell-topology; SRU.0 / unitary-dual; NoncompactQuantumSymmetry Layer 2 and finite-product Fell-dual contract.
 
 ### Examples
 
@@ -599,7 +599,7 @@ One proof route is as follows. At each compact open level, apply smooth uniform 
 
 For G compact the theorem says irreducible unitary representations are finite-dimensional, as in Peter–Weyl. For a discrete group that is not virtually abelian, irreducible unitary representations need not have finite-dimensional K-fixed spaces (K = {e}); reductivity of G is used through uniform admissibility.
 
-*Needs:* SRU.2 / hilbert-completion; SRU.2 / unitary-structure-unique; SRU.0 / smooth-vectors-unitary; SmoothRepresentationsOfLocalGroups SR.3a / uniform-admissibility; SmoothRepresentationsOfLocalGroups SR.1 / hecke-module-equivalence; CStarAlgebras C2, polynomial-identity contract.
+*Needs:* SRU.2 / hilbert-completion; SRU.2 / unitary-structure-unique; SRU.0 / smooth-vectors-unitary; SmoothRepresentationsOfLocalGroups SR.3a / uniform-admissibility; SmoothRepresentationsOfLocalGroups SR.1 / hecke-module-equivalence; CStarAlgebras Layer 2, polynomial-identity contract.
 
 ### 2.7 The unitary dual as unitarizable smooth representations (*unitary-dual-smooth*)
 
@@ -672,7 +672,7 @@ One proof route is as follows. Use the bounded-trace supplier theorem after the 
 
 For a constant sequence πₙ = σ, S = {σ}, n_σ = 1 and L = C = {[σ]}. For SL₂(ℚ_p) and complementary series πₙ converging to the endpoint, lim `Θ_(πₙ)` = Θ_1 + Θ_St, so S = {1, St} = L[πₙ]: the limit set has two points, reflecting that the unitary dual is not Hausdorff.
 
-*Needs:* SRU.3 / character-weak-convergence; SRU.3 / characters-linearly-independent; SRU.1 / fell-topology; SRU.2 / unitary-dual-smooth; SmoothRepresentationsOfLocalGroups SR.3a / uniform-admissibility; CStarAlgebras C2, bounded-trace contract.
+*Needs:* SRU.3 / character-weak-convergence; SRU.3 / characters-linearly-independent; SRU.1 / fell-topology; SRU.2 / unitary-dual-smooth; SmoothRepresentationsOfLocalGroups SR.3a / uniform-admissibility; CStarAlgebras Layer 2, bounded-trace contract.
 
 ### 3.4 Tadić: compactness of tempered characters and continuity of supports (*tadic-tempered-limits*)
 
@@ -684,7 +684,7 @@ One proof route is as follows. Diagonal extraction over a countable system of co
 
 For M = T a split torus, the τₙ are unitary characters; the theorem reduces to compactness of the unitary unramified characters together with finiteness of characters of T ∩ K of bounded conductor at fixed level. Without temperedness the conclusion fails: `|·|^(n)` on ℚ_p^× has no weakly convergent subsequence of characters. On F^×, unitary characters of conductor n have distribution characters eventually zero on each fixed test function; the limit representation is 0 and has no cuspidal support.
 
-*Needs:* SRU.3 / character-weak-convergence; SmoothRepresentationsOfLocalGroups SR.3; SmoothRepresentationsOfLocalGroups SR.3 / cuspidal-support; SmoothRepresentationsOfLocalGroups SR.3 / unramified-characters; SmoothRepresentationsOfLocalGroups SR.3 / bernstein-components; SmoothRepresentationsOfLocalGroups SR.3 / finite-type-corners; SRU.3 / milicic-limits; SRU.3 / fell-convergence-bernstein-centre; CStarAlgebras C2, bounded-trace contract; SmoothRepresentationsOfLocalGroups SR.3.3, tempered-local-topology contract.
+*Needs:* SRU.3 / character-weak-convergence; SmoothRepresentationsOfLocalGroups SR.3; SmoothRepresentationsOfLocalGroups SR.3 / cuspidal-support; SmoothRepresentationsOfLocalGroups SR.3 / unramified-characters; SmoothRepresentationsOfLocalGroups SR.3 / bernstein-components; SmoothRepresentationsOfLocalGroups SR.3 / finite-type-corners; SRU.3 / milicic-limits; SRU.3 / fell-convergence-bernstein-centre; CStarAlgebras Layer 2, bounded-trace contract; SmoothRepresentationsOfLocalGroups SR.3.3, tempered-local-topology contract.
 
 ### 3.5 Fell convergence implies convergence in the Bernstein centre (*fell-convergence-bernstein-centre*)
 
@@ -800,7 +800,7 @@ For Γ = GL₂(𝔽_q), Ind_B^Γ 1 = 1 ⊕ st_Γ with dim st_Γ = q. For Γ a sp
 
 Additional inputs for this route: GS23, §11.1, proof of Proposition 11.3, p. 32; BC1, §1.1, p. 1.
 
-*Needs:* ReductiveGroups / Layer 7-structure-theory; SmoothRepresentationsOfLocalGroups SR.1 / iwahori-matsumoto; ReductiveGroupsPartII RG2.3 / reductive-quotient-of-special-fibre; ReductiveGroupsPartII RG2.3 / hyperspecial-vertices; SRU.4.9, finite Coxeter-complex identity.
+*Needs:* ReductiveGroups / Layer 7-structure-theory; SmoothRepresentationsOfLocalGroups SR.1 / iwahori-matsumoto; ReductiveGroupsPartII RG2.3 / reductive-quotient-of-special-fibre; ReductiveGroupsPartII RG2.3 / hyperspecial-vertices; §4.9, finite Coxeter-complex identity.
 
 ### 4.2 The Iwahori K-type of the Steinberg representation (*steinberg-k-types*)
 
@@ -844,7 +844,7 @@ For PGL₂, r = 1 and i_B(`δ_B^(1/2)`) has the two constituents 1 and St. For P
 
 Additional inputs for this route: Cas80, §3, Theorem 3.1 (p. 397) and Proposition 3.5 (p. 401).
 
-*Needs:* SmoothRepresentationsOfLocalGroups SR.2 / principal-series-jacquet; SmoothRepresentationsOfLocalGroups SR.2 / parabolic-induction; SmoothRepresentationsOfLocalGroups SR.2 / first-adjointness; SmoothRepresentationsOfLocalGroups SR.3 / steinberg; SmoothRepresentationsOfLocalGroups SR.3 / finite-length; SRU.4.9, Rodier exponent convention.
+*Needs:* SmoothRepresentationsOfLocalGroups SR.2 / principal-series-jacquet; SmoothRepresentationsOfLocalGroups SR.2 / parabolic-induction; SmoothRepresentationsOfLocalGroups SR.2 / first-adjointness; SmoothRepresentationsOfLocalGroups SR.3 / steinberg; SmoothRepresentationsOfLocalGroups SR.3 / finite-length; §4.9, Rodier exponent convention.
 
 ### 4.5 The Howe–Moore theorem over nonarchimedean local fields (*howe-moore*)
 
@@ -858,7 +858,7 @@ For G = SL₂(ℚ_p), the coefficients of the Steinberg representation (square-i
 
 Additional inputs for this route: GS23, §11.1, end of the proof of Proposition 11.3, p. 33; CH26, §6, Lemma 6.8, p. 18.
 
-*Needs:* ReductiveGroupsPartII RG2.4 / cartan-decomposition; SRU.0 / strongly-continuous-unitary; SRU.0 / positive-type-coefficient; ReductiveGroups / Layer 7-structure-theory; SRU.4.9, contraction and Mautner propagation.
+*Needs:* ReductiveGroupsPartII RG2.4 / cartan-decomposition; SRU.0 / strongly-continuous-unitary; SRU.0 / positive-type-coefficient; ReductiveGroups / Layer 7-structure-theory; §4.9, contraction and Mautner propagation.
 
 ### 4.6 Unitary constituents of the Steinberg principal series (*steinberg-series-unitary*)
 
@@ -904,6 +904,29 @@ The contraction/Mautner propagation theorem used by SRU.4.5 is also a target: fo
 
 *Needs:* finite-dimensional representation and compact-operator APIs; SmoothRepresentationsOfLocalGroups SR.1.5; ReductiveGroups Layer 7; ReductiveGroupsPartII RG2.3–RG2.4; CIK71 §4.
 
+### 4.10 The Steinberg representation on a maximal unipotent subgroup (*steinberg-unipotent-restriction*)
+
+Let G = 𝐆(F) with 𝐆 a split connected reductive group over a nonarchimedean local field F of characteristic zero, B = TU a Borel subgroup of 𝐆 defined over F with unipotent radical U, and St_G the Steinberg representation of SmoothRepresentationsOfLocalGroups §SR.3.4 (*steinberg*). Its abstract quotient construction is Tau Ceti `TauCeti.TitsSystem.generalizedSteinberg` at J = ∅ for the standard Tits system; inversion identifies its G/B convention with the B∖G convention of §SR.3.4. Write U also for the locally profinite group U(F), and C_c^∞(U) for the locally constant compactly supported complex functions on it, with U acting by left translation, (λ(u)f)(x) = f(u⁻¹x). For a closed subgroup N of U, a smooth character χ : N → ℂ^× and a smooth representation (π, V) of U, the twisted coinvariants are `V_(N,χ)` = V/span{π(n)v − χ(n)v : n ∈ N, v ∈ V}. A linear functional on V factors through `V_(N,χ)` exactly when it lies in Hom_N(V, χ), so `V_(N,χ)` ≠ 0 exactly when Hom_N(V, χ) ≠ 0.
+
+(i) The restriction of St_G to U is isomorphic, as a smooth representation of U, to (λ, C_c^∞(U)) (CS20, §5, Proposition 5 and Corollary 7, p. 8, for split reductive groups over p-adic fields of odd residual characteristic; GS23, proof of Lemma 10.3, p. 28, for PGSp₆).
+
+(ii) For every closed subgroup N of U and every smooth character χ of N, `(St_G)_(N,χ)` ≠ 0.
+
+G = 𝐆(F) with 𝐆 split connected reductive over a nonarchimedean local field F of characteristic zero; B = TU a Borel subgroup defined over F; N a closed subgroup of U(F); χ smooth.
+
+One proof route for (i) is as follows; it uses only the Bruhat decomposition, so it covers every residue characteristic. Every parabolic subgroup strictly containing B contains some P_α = B ∪ Bs_αB with α simple, so St_G is C^∞(B∖G) modulo Σ_α C^∞(P_α∖G). Let W be the Weyl group of T with its length ℓ, ẇ a representative of w ∈ W in the normaliser of T, Φ⁺ the roots of T in U and U⁻ the unipotent radical of the opposite Borel subgroup. The U-orbits on B∖G are the cells C_w = B∖BwB (w ∈ W), C_w ≅ U ∩ w⁻¹U⁻w of dimension ℓ(w), and the boundary of a cell is a union of cells of smaller dimension; so the union O_r of the cells with ℓ(w) ≥ r is open. The big cell C_(w₀) = O_m, m = |Φ⁺|, is identified with U by u ↦ Bẇ₀u, which turns right translation on B∖G into right translation on U; f ↦ (x ↦ f(x⁻¹)) carries this to λ. Extension by zero followed by the quotient map gives a U-equivariant map from C_c^∞(C_(w₀)) to St_G. It is injective: if f ∈ C_c^∞(C_(w₀)) equals Σ_α f_α with f_α pulled back from P_α∖G, fix u ∈ U and pair the functions w ↦ f(ẇu) and w ↦ f_α(ẇu) on W with the sign character of W. The first is f(ẇ₀u) times the indicator of w₀ and pairs to ±f(ẇ₀u); each of the others is invariant under w ↦ s_αw and pairs to 0; so f = 0. It is onto: by induction on r it suffices that every f ∈ C_c^∞(O_r) with r < m is congruent modulo Σ_α C^∞(P_α∖G) to a function in C_c^∞(O_(r+1)). For each w with ℓ(w) = r choose a simple α with ℓ(s_αw) = r + 1, so that w⁻¹α > 0 and P_αwB = BwB ⊔ Bs_αwB. The stabilisers U ∩ w⁻¹Bw and U ∩ w⁻¹P_αw then coincide, so the projection B∖G → P_α∖G maps C_w homeomorphically and U-equivariantly onto the U-orbit Z_w = P_α∖P_αwB. Z_w is closed in the open set of points of P_α∖G whose fibre lies in C_w ∪ O_(r+1), so f restricted to C_w (closed in O_r), carried to Z_w, extends to a function h_w ∈ C^∞(P_α∖G) supported in that open set. The pullback of h_w agrees with f on C_w and vanishes on the other cells of dimension r, so f − Σ_w h_w lies in C_c^∞(O_(r+1)).
+
+One proof route for (ii) is as follows. By (i) it suffices to give a nonzero Λ ∈ Hom_N(C_c^∞(U), χ). As a closed subgroup of U, N is locally compact and Hausdorff; fix a left Haar measure dn on N and put Λ(f) = ∫_N χ(n) f(n) dn, which is finite because the restriction of f to N is locally constant with compact support. Left invariance gives Λ(λ(n₀)f) = ∫_N χ(n) f(n₀⁻¹n) dn = χ(n₀)Λ(f). The kernel of χ is open in N and the compact open subgroups of U form a basis at 1 (SR.0.1 van-dantzig), so some compact open subgroup U₀ of U has χ trivial on N ∩ U₀. For f the indicator function of U₀, Λ(f) = vol(N ∩ U₀) > 0, since N ∩ U₀ is a nonempty compact open subset of N.
+
+*Needs:* SmoothRepresentationsOfLocalGroups §SR.3.4; SmoothRepresentationsOfLocalGroups §SR.0.1; SmoothRepresentationsOfLocalGroups §SR.1.1 (*open-closed-sequence*); ReductiveGroups Layer 7; ReductiveGroups Layer 7C (cell coordinates and stabilisers); ReductiveGroups Layer 3A (orbit boundaries); Tau Ceti `TauCeti.TitsSystem.generalizedSteinberg`; Mathlib `MeasureTheory.Measure.haar`.
+
+**Checks.**
+
+- For 𝐆 = T a split torus, U = 1 and St_T is the trivial character (SR.3.4); C_c^∞(U) = ℂ, and for N = 1 with Haar mass 1, Λ is evaluation at 1, with Λ(1_U) = 1.
+- For N = U and χ = 1, (ii) says that the Jacquet module of St_G along B is nonzero, as `r_B(St_G)` ≅ `δ_B^(1/2)` of SR.3.4 requires. For N = U and χ a generic character, it says that St_G is generic for every generic character of U, which SRU.4.3 shows for the character compatible with K.
+- (i) fails for the trivial representation when 𝐆 has positive semisimple rank: its restriction to U is the trivial character, whose twisted coinvariants for a generic character ψ of U are ℂ/(1 − ψ(n))ℂ = 0 for any n with ψ(n) ≠ 1, while the functional Λ above shows that C_c^∞(U) has nonzero ψ-coinvariants.
+- The choice of U₀ with χ trivial on N ∩ U₀ is needed: for GL₂(ℚ_p), U ≅ ℚ_p, N = U and χ = ψ trivial on ℤ_p and nontrivial on p⁻¹ℤ_p, the indicator function of p⁻¹ℤ_p has Λ = 0, the integral of a nontrivial character over a compact group, whereas that of ℤ_p has Λ = vol(ℤ_p) > 0.
+
 ### Examples
 
 For GL₂(𝔽₃), the permutation representation on ℙ¹ has dimension 4 = 1+3, and the finite Steinberg constituent has dimension 3. For SL₃(𝔽₂), its degree is 2³ = 8. On S₃, identified with GL₂(𝔽₂), the degree-two type has projector eigenvalue 1, whereas the character average without its degree has eigenvalue ½. Rank-one p-adic St is a complementary-series limit; rank-two split St is isolated.
@@ -941,7 +964,7 @@ For G = PGL₂ the Satake parameters are s ∈ ℂ^× modulo s ↦ s⁻¹; the t
 
 Additional inputs for this route: BC1, §1.2, (1.2.1)–(1.2.2), p. 2.
 
-*Needs:* SmoothRepresentationsOfLocalGroups SR.4 / spherical-parameter; SmoothRepresentationsOfLocalGroups SR.4 / satake-isomorphism; SmoothRepresentationsOfLocalGroups SR.4 / torus-character-dictionary; SmoothRepresentationsOfLocalGroups SR.2 / parabolic-induction; SmoothRepresentationsOfLocalGroups SR.2 / induced-invariants; ReductiveGroupsPartII RG2.5 / langlands-dual-group; ReductiveGroupsPartII RG2.4 / iwasawa-decomposition; LieHighestWeightPartII N5 positive-real-part.
+*Needs:* SmoothRepresentationsOfLocalGroups SR.4 / spherical-parameter; SmoothRepresentationsOfLocalGroups SR.4 / satake-isomorphism; SmoothRepresentationsOfLocalGroups SR.4 / torus-character-dictionary; SmoothRepresentationsOfLocalGroups SR.2 / parabolic-induction; SmoothRepresentationsOfLocalGroups SR.2 / induced-invariants; ReductiveGroupsPartII RG2.5 / langlands-dual-group; ReductiveGroupsPartII RG2.4 / iwasawa-decomposition; LieHighestWeightPartII §5.4 positive-real-part.
 
 **5.2 Half-integral real parts and geometric Satake parameters (*half-integral-parameter*).**
 In the setting of real-satake-parameter, let (V, ρ_V) be a finite-dimensional representation of g^∨ (equivalently of G^∨). A real parameter ν ∈ t^∨_ℝ is half-integral with respect to V if ⟨χ, ν⟩ ∈ ½ℤ for every weight χ of V; the Satake parameter s = s_c s_ν is then called geometric with respect to V (Ciubotaru–Harris Definition 6.3). This is a condition on the real part only, not algebraicity of s_c. For a fixed 0 ≤ ε < ½, `C₀^(½+ε)` := {ν ∈ C₀ : ⟨α^∨, ν⟩ ∈ ε + ½ℤ for all α^∨ ∈ Φ^∨} ((6.11)); `C₀^(½)` is the set of ν ∈ C₀ half-integral for the adjoint representation. In fundamental-weight coordinates ν = Σ νᵢ ωᵢ, ν ∈ `C₀^(½)` iff every νᵢ ∈ `½ℤ_(≥0)`. (CH26, Definition 6.3, PDF p. 17, and (6.11)–(6.13), PDF p. 19)
@@ -995,7 +1018,7 @@ For PGL₂ with s=diag(t,t⁻¹), reducibility occurs exactly at t²=`q^(±1)`. 
 
 Additional inputs for this route: CH26, §6, after Definition 6.3, p. 17; BC1, §3.1, pp. 16–17.
 
-*Needs:* SRU.5 / real-satake-parameter; SmoothRepresentationsOfLocalGroups SR.2 / principal-series-jacquet; SmoothRepresentationsOfLocalGroups SR.1 / iwahori-matsumoto; ReductiveGroupsPartII RG2.5 / langlands-dual-group; SRU.5.20, full-root-datum Hecke comparison.
+*Needs:* SRU.5 / real-satake-parameter; SmoothRepresentationsOfLocalGroups SR.2 / principal-series-jacquet; SmoothRepresentationsOfLocalGroups SR.1 / iwahori-matsumoto; ReductiveGroupsPartII RG2.5 / langlands-dual-group; §5.20, full-root-datum Hecke comparison.
 
 **5.5 Generic spherical representations (*spherical-generic-criterion*).**
 In the setting of real-satake-parameter, each X(s) has a unique generic irreducible subquotient (Rodier73), and L(s) is generic iff X(s) is irreducible, i.e. iff L(s) = X(s) (Barbasch–Moy; Ciubotaru–Harris p. 17). Consequently a tempered L(s) is generic (Ciubotaru–Harris Corollary 5.7, local part). (CH26, §6, after Definition 6.3, PDF p. 17; Corollary 5.7, PDF p. 15)
@@ -1008,7 +1031,7 @@ The trivial representation L(ρ) is not generic (rank ≥ 1), and X(ρ) is reduc
 
 Additional inputs for this route: BC1, §1.2, p. 2; §3.1, pp. 16–17.
 
-*Needs:* SRU.5 / real-satake-parameter; SRU.5 / spherical-tempered-criterion; SRU.5 / unramified-principal-series-irreducibility; SRU.3 / rodier-heredity; SRU.5.20, split generic/sign adapter.
+*Needs:* SRU.5 / real-satake-parameter; SRU.5 / spherical-tempered-criterion; SRU.5 / unramified-principal-series-irreducibility; SRU.3 / rodier-heredity; §5.20, split generic/sign adapter.
 
 **5.6 Hermitian spherical representations (*spherical-hermitian-criterion*).**
 In the setting of real-satake-parameter, L(s) admits a nonzero G-invariant hermitian form iff some w ∈ W maps s to s̄⁻¹ (Barbasch–Ciubotaru §1.2); for a real dominant ν this means w₀ν = −ν (Ciubotaru–Harris (6.5)). When w₀ = −1 (types A₁, B, C, `D_(2m)`, G₂, F₄, E₇, E₈) every real ν is hermitian; Ciubotaru–Harris list B, C, G₂, F₄, E₇, E₈. (BC1, §1.2, PDF p. 2, and §3.1, PDF p. 16)
@@ -1064,7 +1087,7 @@ For PGL₂ this is the classical complementary series 0 ≤ ⟨α^∨, ν⟩ < 1
 
 Additional inputs for this route: BC1, §3.1–3.2, pp. 16–17.
 
-*Needs:* SRU.5 / generic-unitary-region; SRU.2 / unitary-induction; SRU.5 / unramified-principal-series-irreducibility; SRU.5 / spherical-hermitian-criterion; SRU.5.20, signature constancy.
+*Needs:* SRU.5 / generic-unitary-region; SRU.2 / unitary-induction; SRU.5 / unramified-principal-series-irreducibility; SRU.5 / spherical-hermitian-criterion; §5.20, signature constancy.
 
 **5.9 Unbounded regions are not unitary (*unbounded-not-unitary*).**
 In the setting of real-satake-parameter, if ν ∈ C₀ and ⟨αᵢ^∨, ν⟩ > 1 for some simple coroot αᵢ^∨, then ν ∉ U₀^g (Ciubotaru–Harris Lemma 6.8). (CH26, Lemma 6.8, PDF p. 18)
@@ -1077,7 +1100,7 @@ For PGL₂, ν with ⟨α^∨, ν⟩ > 1 gives X(ν) irreducible but not unitary
 
 Additional inputs for this route: BCP, §5.2, Lemma (2) and following explanation, p. 53.
 
-*Needs:* SRU.5 / generic-unitary-region; SmoothRepresentationsOfLocalGroups SR.2 / principal-series-jacquet; SmoothRepresentationsOfLocalGroups SR.2 / casselman-pairing; SRU.5 / unramified-principal-series-irreducibility; SRU.5.20, detecting signatures.
+*Needs:* SRU.5 / generic-unitary-region; SmoothRepresentationsOfLocalGroups SR.2 / principal-series-jacquet; SmoothRepresentationsOfLocalGroups SR.2 / casselman-pairing; SRU.5 / unramified-principal-series-irreducibility; §5.20, detecting signatures.
 
 **5.10 Barbasch–Moy: unitarity through the Iwahori–Hecke algebra (*barbasch-moy-unitarity*).**
 Let G be split over a nonarchimedean local field (characteristic zero is assumed by Barbasch–Moy and Barbasch–Ciubotaru; Ciubotaru–Harris §7 note the assumption is unnecessary for the Hecke-algebraic statements) and I an Iwahori subgroup. An irreducible representation π with π^I ≠ 0 is unitarizable iff the simple H(G, I)-module π^I is unitary for the *-structure f*(g) = conj f(g⁻¹) (BM89, Theorems 1.1–1.2, cited by its locator); the Iwahori–Matsumoto involution preserves hermitian and unitary modules and exchanges spherical and generic ones; and the problem reduces to the graded affine Hecke algebra of the centraliser of s_c at the real infinitesimal character ν (BM93, Theorem 8.1, printed p. 634). (BC1, §§1.1–1.2, PDF p. 1)
@@ -1088,7 +1111,7 @@ One proof route is as follows. The Borel–Casselman equivalence V ↦ V^I (SR.3
 
 The trivial and Steinberg representations correspond under the Iwahori–Matsumoto involution; both are unitary. For non-real s_c the unitarity of L(s_c s_ν) is decided in the graded Hecke algebra of `Z_(G^∨)(s_c)`, not of G^∨ (the noncentral-compact dependence).
 
-*Needs:* SmoothRepresentationsOfLocalGroups SR.3 / borel-casselman-block; SmoothRepresentationsOfLocalGroups SR.1 / iwahori-matsumoto; SmoothRepresentationsOfLocalGroups SR.1 / bernstein-presentation; SRU.2 / unitary-structure; SRU.5.20, characteristic-independent affine/graded comparison.
+*Needs:* SmoothRepresentationsOfLocalGroups SR.3 / borel-casselman-block; SmoothRepresentationsOfLocalGroups SR.1 / iwahori-matsumoto; SmoothRepresentationsOfLocalGroups SR.1 / bernstein-presentation; SRU.2 / unitary-structure; §5.20, characteristic-independent affine/graded comparison.
 
 **5.11 Classification of the generic unitary spherical dual (*generic-unitary-classification*).**
 In the setting of real-satake-parameter, U₀^g is the intersection of `C_(0,h)` with a union of 2^d alcoves of C₀ including A₀, where d = 0 for PGL(n) and SO(2n+1), ⌊(n−1)/2⌋ for PSp(2n), n − 1 for PSO(4n) (n ≥ 2) and PSO(4n+2) (n ≥ 1), 1 for G₂, F₄, E₆, 3 for E₇ and 4 for E₈ (Ciubotaru–Harris Theorem 6.9, on the hermitian locus `C_(0,h)`). Explicitly (Barbasch–Ciubotaru §3.2–3.4), where the letters name the type of the root system Φ^∨ of the dual group, which is the root system of the Hecke algebra in BC1 §3.3: the C formula applies to G = SO(2n+1) (dual Sp(2n)), the B formula to G = PSp(2n) (dual Spin(2n+1)), and type D is self-dual. Type A: ν = (ν₁, …, ν_k, (0,) −ν_k, …, −ν₁) with 0 ≤ ν_k ≤ ⋯ ≤ ν₁ < ½; dual type C (G = SO(2n+1)): 0 ≤ ν₁ ≤ ⋯ ≤ νₙ < ½; dual types B and D (G = PSp(2n), PSO(2n)): the alternating conditions of Barbasch–Ciubotaru Theorem 3.3, made precise in SRU.5.21; G₂: {3ν₁ + 2ν₂ < 1} ∪ {2ν₁ + ν₂ < 1 < 3ν₁ + ν₂}; F₄ (coordinates of BC1 §3.4): {2ν₁ < 1} ∪ {ν₁ + ν₂ + ν₃ − ν₄ < 1 < ν₁ + ν₂ + ν₃ + ν₄}; E₆, E₇, E₈: the 2, 8 and 16 alcoves of Barbasch–Ciubotaru §7.2. The type-A case is part of Tadić's classification of the unitary dual of GL(n), owned upstream by AutomorphicSpectralTheory §7.0b. (CH26, Theorem 6.9, PDF p. 18)
@@ -1105,7 +1128,7 @@ For PGL₂, d = 0 and U₀^g = A₀. For G = PSp₄ (dual type B₂), ν = (0, �
 
 Additional inputs for this route: BC1, §3.2 Theorem, §3.3 Theorem, §3.4 Proposition, pp. 17–18.
 
-*Needs:* SRU.5 / barbasch-moy-unitarity; SRU.5 / generic-unitary-region; SRU.5 / fundamental-alcove-unitary; SRU.5 / unbounded-not-unitary; SRU.5.20; AutomorphicSpectralTheory §7.0b.
+*Needs:* SRU.5 / barbasch-moy-unitarity; SRU.5 / generic-unitary-region; SRU.5 / fundamental-alcove-unitary; SRU.5 / unbounded-not-unitary; §5.20; AutomorphicSpectralTheory §7.0b.
 
 **5.12 Nonzero integral root values are not unitary (*integral-root-wall*).**
 In the setting of real-satake-parameter, if ν ∈ C₀ and ⟨α^∨, ν⟩ ∈ `ℤ_(>0)` for some positive coroot α^∨, then ν ∉ U₀^g (Ciubotaru–Harris Proposition 6.10). Equivalently, for a real or central-compact s with α^∨(s) = q^m, m ∈ ℤ ∖ {0}, the generic L(s) is not unitary (Corollary 6.32(2), in that sector; the real or central-compact sector). (CH26, Proposition 6.10, PDF p. 18)
@@ -1187,7 +1210,7 @@ One proof route is as follows. By the highest-weight half-integrality test of Li
 
 For PGL₂ (n = 2), ⟨ω₁^∨, ½ω₁⟩ = ¼ for the standard representation of SL₂(ℂ).
 
-*Needs:* LieHighestWeightPartII N5 (highest-weight half-integrality); SRU.5 / half-integral-generic-unitary; RepresentationTheory/LieHighestWeight / Layer 4-the-classification-of-finite-dimensional-irreducibles.
+*Needs:* LieHighestWeightPartII §5.2 (highest-weight half-integrality); SRU.5 / half-integral-generic-unitary; RepresentationTheory/LieHighestWeight / Layer 4-the-classification-of-finite-dimensional-irreducibles.
 
 **5.18 The local generic temperedness test (*generic-temperedness-test*).**
 In the setting of real-satake-parameter, write s = s_c·s_ν where s_c is 1 or central in G^∨ (the real or central-compact sector), and suppose L(s) is generic and unitary. Then ν = 0 (equivalently, L(s) = L(s_c) and this representation is tempered) exactly when s is geometric for each fundamental representation listed in fundamental-separators and also for the adjoint representation of G^∨ (Ciubotaru–Harris Corollary 6.32(1), corrected scope). As printed, for arbitrary s_c, the statement is false: see g2-noncentral-witness. (CH26, Corollary 6.32(1), PDF p. 25)
@@ -1209,7 +1232,7 @@ One proof route is as follows. On the positive coroots (a, b) = (1,0), (0,1), (1
 
 L(s_ν) itself (real part only) is not generic: ⟨3α₁^∨ + 2α₂^∨, ν⟩ = 1, so ν ∉ U₀^g; the unitarity of L(s) is governed by the centraliser of s_c, not by U₀^g.
 
-*Needs:* SRU.5 / unramified-principal-series-irreducibility; SRU.5 / fundamental-alcove-unitary; SRU.5 / half-integral-parameter; SRU.5 / spherical-hermitian-criterion; SRU.5.20, compact-centralizer signature comparison.
+*Needs:* SRU.5 / unramified-principal-series-irreducibility; SRU.5 / fundamental-alcove-unitary; SRU.5 / half-integral-parameter; SRU.5 / spherical-hermitian-criterion; §5.20, compact-centralizer signature comparison.
 
 ### 5.20 Signature and characteristic-independent Hecke comparison (*signature-hecke-comparison*)
 
@@ -1231,7 +1254,7 @@ One proof route is as follows. G = ⊔_(x ∈ W̃) U x I by the Iwasawa decompos
 - For 𝐆 = SL₂ over 𝔽₂((t)), q = 2: the character sum over 𝔽₂ is 1 + (−1) = 0, the eigenvalues 2 and −1 of T_s are distinct, and sgn is detected; residue characteristic 2 and equal characteristic are both admitted.
 - For the unramified quasi-split SU₃(k) the datum on the multipliable root group U_a/U_(2a) ≅ k' (k'/k unramified quadratic) is ψ₀ ∘ Tr_(k'/k), trivial on 𝔭' and nontrivial on O' because Tr(O') = O; a datum ψ₁ ∘ Tr_(k'/k) with ψ₁ of conductor O is trivial on O' and does not restrict to a generic character of the reduction, so it is not depth-zero generic at the hyperspecial vertex, and the Hecke-module identification is not asserted for it. For k = ℚ₃, take ψ₁ with kernel ℤ₃ and ψ₁(1/3) = exp(2πi/3), and put ψ₀(x) = ψ₁(x/3). At an integer x of the unramified quadratic extension with Tr(x) = 1, the two trace characters have values exp(2πi/3) and 1 respectively.
 
-*Needs:* SRU.2 invariant forms; SmoothRepresentationsOfLocalGroups SR.1.5 and SR.3.4; ReductiveGroupsPartII RG2.5; LieHighestWeight weight spaces. For the two generic/sign adapters: SmoothRepresentationsOfLocalGroups SR.1 / iwahori-matsumoto; SR.1 / bernstein-presentation; SR.2 / whittaker-functionals; SR.2 / compact-induction; SR.2 / geometric-lemma; SR.3.4 / borel-casselman-block; SR.3.4 / iwahori-components; ReductiveGroupsPartII RG2.3 / hyperspecial-vertices; RG2.3 / reductive-quotient-of-special-fibre; RG2.4 / iwasawa-decomposition; ReductiveGroups Layer 7.
+*Needs:* SRU.2 invariant forms; SmoothRepresentationsOfLocalGroups SR.1.5 and SR.3.4; ReductiveGroupsPartII RG2.5; LieHighestWeight weight spaces. For the two generic/sign adapters: SmoothRepresentationsOfLocalGroups SR.1 / iwahori-matsumoto; SmoothRepresentationsOfLocalGroups Layer SR.1 / bernstein-presentation; SmoothRepresentationsOfLocalGroups Layer SR.2 / whittaker-functionals; SmoothRepresentationsOfLocalGroups Layer SR.2 / compact-induction; SmoothRepresentationsOfLocalGroups Layer SR.2 / geometric-lemma; SmoothRepresentationsOfLocalGroups §SR.3.4 / borel-casselman-block; SmoothRepresentationsOfLocalGroups §SR.3.4 / iwahori-components; ReductiveGroupsPartII RG2.3 / hyperspecial-vertices; ReductiveGroupsPartII Layer RG2.3 / reductive-quotient-of-special-fibre; ReductiveGroupsPartII Layer RG2.4 / iwasawa-decomposition; ReductiveGroups Layer 7.
 
 The highest-weight half-integrality test consumed from LieHighestWeightPartII N5 says that for adjoint-half-integral ν, all weights of V(λ^∨) pair in ½ℤ exactly when λ^∨ does. On PGL₂, the standard highest weight pairs with ½ω₁ to ¼, so that representation fails the test even though the adjoint test passes (CH26 Lemma 6.30, p. 24).
 
@@ -1247,7 +1270,7 @@ For E₆, E₇ and E₈ the generic unitary region is the set of dominant hermit
 - The listed coroots have coefficient sums 9, 9 and 15, while the highest coroots (1, 2, 2, 3, 2, 1), (2, 2, 3, 4, 3, 2, 1) and (2, 3, 4, 6, 5, 4, 3, 2) have levels h − 1 = 11, 17 and 29. Bounding by the highest coroot alone describes A₀ and discards the other 1, 7 and 15 alcoves; bounding by the simple coroots alone (unbounded-not-unitary) admits ½ω₄ of E₈, whose simple-coroot values are 0 and ½, although it pairs to 2 with (1, 2, 2, 4, 3, 2, 1, 0).
 - In type B₂, (a₁,a₂) = (0,¾) uses i = 2 and gives a₂ < 1−a₁. In B₃, (1/5,2/5,9/10) uses i = 2, and exactly the one number 4/5 lies between 2/5 and 9/10. A parity condition allowing zero such numbers would admit the wrong regions.
 
-*Needs:* SRU.5.20; LieHighestWeight Layers 1–2 for the fixed root pairing; BC1 §§3.3 and 7.2.
+*Needs:* §5.20; LieHighestWeight Layers 1–2 for the fixed root pairing; BC1 §§3.3 and 7.2.
 
 ### Examples
 
@@ -1304,7 +1327,7 @@ For ν = 0 both sides are unitary principal series and the statement is immediat
 
 Additional inputs for this route: BC3, §1.3, p. 3; Corollary 6.2.6, p. 29; BC3, §1.3, Theorem 1.3.1; §1.4, Theorem 1.4.1, pp. 3–4; §6.2, Corollary 6.2.6 and Example 6.2.7, p. 29.
 
-*Needs:* SRU.6 / tau-fixed-dual-group; SRU.5 / barbasch-moy-unitarity; SRU.5 / spherical-generic-criterion; SmoothRepresentationsOfLocalGroups SR.3; SRU.5.20, lattice and generic/sign comparison.
+*Needs:* SRU.6 / tau-fixed-dual-group; SRU.5 / barbasch-moy-unitarity; SRU.5 / spherical-generic-criterion; SmoothRepresentationsOfLocalGroups SR.3; §5.20, lattice and generic/sign comparison.
 
 ### 6.3 Generic temperedness for unramified nonsplit groups, including the odd quasi-split unitary group (*nonsplit-generic-temperedness*)
 
@@ -1329,7 +1352,7 @@ One proof route is as follows. nonsplit-unitary-transfer and SRU.5 half-integral
 
 For n = 1 (PSU(3)), G(τ) = SL₂ and the residual candidate is ½ω₁, the half-integral complementary-series point of SL₂.
 
-*Needs:* SRU.6 / nonsplit-unitary-transfer; SRU.5 / half-integral-alcove-points; SRU.5 / fundamental-separators; SRU.6.2, full-isogeny adapter.
+*Needs:* SRU.6 / nonsplit-unitary-transfer; SRU.5 / half-integral-alcove-points; SRU.5 / fundamental-separators; §6.2, full-isogeny adapter.
 
 ### Examples
 
@@ -1376,7 +1399,7 @@ For GL₂(ℚ_p): AZ(1) = St, AZ(St) = 1, and AZ fixes every irreducible princip
 
 Additional inputs for this route: Aub95, §1, Définition 1.5 and Théorème 1.7, p. 2181; Aub95, §2, Théorème 2.3, p. 2185; Aub95, §3, Corollaire 3.9, p. 2189; CH26, §4.2, Proposition 4.5 and proof, p. 12; Ban02, §3, Theorem 3.1(1)–(6), p. 678.
 
-*Needs:* SmoothRepresentationsOfLocalGroups SR.2 / parabolic-induction; SmoothRepresentationsOfLocalGroups SR.2 / jacquet-module; SmoothRepresentationsOfLocalGroups SR.2 / jacquet-lemma; SmoothRepresentationsOfLocalGroups SR.2 / jacquet-invariants; SmoothRepresentationsOfLocalGroups SR.2 / geometric-lemma; SmoothRepresentationsOfLocalGroups SR.3 / finite-length; SmoothRepresentationsOfLocalGroups SR.3 / cuspidal-support; SmoothRepresentationsOfLocalGroups SR.3 / steinberg; SRU.4 / rodier-steinberg-series; SmoothRepresentationsOfLocalGroups SR.5 / highest-derivative-adapter; SRU.4.4; the corrected resolution of Aub96.
+*Needs:* SmoothRepresentationsOfLocalGroups SR.2 / parabolic-induction; SmoothRepresentationsOfLocalGroups SR.2 / jacquet-module; SmoothRepresentationsOfLocalGroups SR.2 / jacquet-lemma; SmoothRepresentationsOfLocalGroups SR.2 / jacquet-invariants; SmoothRepresentationsOfLocalGroups SR.2 / geometric-lemma; SmoothRepresentationsOfLocalGroups SR.3 / finite-length; SmoothRepresentationsOfLocalGroups SR.3 / cuspidal-support; SmoothRepresentationsOfLocalGroups SR.3 / steinberg; SRU.4 / rodier-steinberg-series; SmoothRepresentationsOfLocalGroups SR.5 / highest-derivative-adapter; §4.4; the corrected resolution of Aub96.
 
 **7.2 Aubert duality preserves the semisimple parameter (*aubert-semisimple-parameter*).**
 Let G be connected reductive over a nonarchimedean local field and π irreducible (Ciubotaru–Harris state it for tempered π). Then π and AZ(π) are constituents of the same normalised parabolically induced representation of a cuspidal datum; hence their semisimple local parameters (the semisimple-parameter supplier contract) coincide: L^ss(AZ(π)) = L^ss(π) (Ciubotaru–Harris Proposition 4.5). No equality of monodromy operators is asserted. (CH26, Proposition 4.5, PDF p. 12)
@@ -1530,7 +1553,7 @@ One proof route is as follows. Write ℜ(s) = ½h^∨ + ν with ν ∈ CS(G(O^�
 
 Remark 8.6: for Sp(6) and O^∨ = (2,2,2) (r₂ = 3), the unique extraneous real part is ½h^∨ + ½v₃ = ½h^∨ + ½ε₁ = (0, ½, 1) up to W. For Sp(8) and O^∨ = (2,2,2,2) (r₂ = 4, Z(O^∨) = O(4)), the shift ½v₄ = ½ε₂ gives the dominant real part (0, ½, ½, 1) in the reversed coordinates: the weights of the standard representation are ±⟨εᵢ, ν⟩ ± ½, hence 0, ±½ and ±1, all in ½ℤ, and the two A₁ factors of so(4) pair with ½ε₂ to ½ < 1; the printed shift ½ω₂ = ¼(−ε₁ + ε₂) would give the weights ±¼ and ±¾, which are not half-integral, so it is neither geometric nor extraneous. For O^∨ with every rⱼ ≤ 2 (j even), there are no extraneous points.
 
-*Needs:* SRU.7 / centralizer-reduction; SRU.7 / extraneous-point; SRU.5 / half-integral-generic-unitary; SRU.5 / fundamental-separators; RepresentationTheory/LieHighestWeight / Layer 0-sl₂-representation-theory-the-engine; LieHighestWeightPartII N2; LieHighestWeightPartII N0, triple-centralizer contract.
+*Needs:* SRU.7 / centralizer-reduction; SRU.7 / extraneous-point; SRU.5 / half-integral-generic-unitary; SRU.5 / fundamental-separators; RepresentationTheory/LieHighestWeight / Layer 0-sl₂-representation-theory-the-engine; LieHighestWeightPartII Layer 2; LieHighestWeightPartII N0, triple-centralizer contract.
 
 **7.11 Extraneous points for exceptional duals (*extraneous-exceptional*).**
 In the setting of extraneous-point, with G of connected centre and s = s_c q^ν with s_c = 1 or s_c central in G^∨: the extraneous real parts occur only for O^∨ = B₃ (real part ω₁ + ½ω₃ + ½ω₄) and Ã₁ + A₁ (½ω₁ + ½ω₄) in F₄; D₅(a₁) + A₁ in E₇ (½(ω₁ + ω₂ + ω₃ + ω₆ + ω₇)); and the following four E₈ points: D₆ (centraliser B₂), ω₁+½ω₄+½ω₆+ω₈; A₆ (centraliser 2A₁), ½ω₁+½ω₄+½ω₇+½ω₈; A₄+A₂ (centraliser 2A₁), ½ω₁+½ω₅+½ω₈; A₂+2A₁ (centraliser B₃+A₁), ½ω₂+½ω₈ (Ciubotaru–Harris Theorem 8.5(3)–(5)); there are none for G₂ and E₆ in this sector. Without the restriction on s_c the list is not exhaustive: the G₂ witness (SRU.5 g2-noncentral-witness) gives a geometric unitary s ∈ CS(G₂, 0) with real part ½ω₂ ≠ 0. (CH26, Theorem 8.5(3)–(5), PDF p. 29)
@@ -1570,7 +1593,7 @@ For s_c central, `Z_(G^∨)(s_c)` = G^∨ and the statement reduces to SRU.5. Fo
 
 Additional inputs for this route: CH26, §6.12, Corollary 6.32, p. 25.
 
-*Needs:* SRU.5 / barbasch-moy-unitarity; SRU.5 / g2-noncentral-witness; SRU.7 / kazhdan-lusztig-parameters; SRU.5.20; LieHighestWeightPartII N0–N3, graded-open-orbit contract.
+*Needs:* SRU.5 / barbasch-moy-unitarity; SRU.5 / g2-noncentral-witness; SRU.7 / kazhdan-lusztig-parameters; §5.20; LieHighestWeightPartII N0–N3, graded-open-orbit contract.
 
 ### Examples
 
@@ -1582,7 +1605,7 @@ The statement carriers and the proposed proof inputs are the individual Needs li
 
 ## Downstream consumers
 
-GlobalShtukasAndFunctionFieldLanglandsPartII uses the local generic temperedness tests, geometric weight patterns and complementary-series constraints in its Ramanujan–Arthur argument; it must retain the real or central-compact hypothesis when it uses the finite lists. MetaplecticAutomorphicFormsPartII uses relative isolation and the isolated-summand theorem for local-global comparisons. LocalLanglandsCorrespondenceForG2 uses the characteristic-zero isolation and weak-containment inputs. These are consumers, not prerequisites. The analytic results also apply directly to finite covers such as Mp₂ₙ(F) and to finite products with compact factors.
+GlobalShtukasAndFunctionFieldLanglandsPartII uses the local generic temperedness tests, geometric weight patterns and complementary-series constraints in its Ramanujan–Arthur argument; it must retain the real or central-compact hypothesis when it uses the finite lists. MetaplecticAutomorphicFormsPartII uses relative isolation and the isolated-summand theorem for local-global comparisons. LocalLanglandsCorrespondenceForG2 uses the characteristic-zero isolation and weak-containment inputs. These are consumers, not prerequisites. The analytic results also apply directly to finite covers such as Mp₂ₙ(F) and to finite products with compact factors. ExceptionalThetaCorrespondencesForG2 §9.5 uses SRU.4.10 for the nonvanishing of twisted coinvariants of the Steinberg representation.
 
 Types and Moy–Prasad extensions, parahoric centers, density and trace Paley–Wiener, mod-p Bernstein centers, GLₙ newforms and Newton cocenters are separate continuations of the base smooth-representation roadmap. They enter none of the Needs lines here.
 
@@ -1644,6 +1667,7 @@ LieHighestWeight Layers 0, 2 and 4 own sl₂ theory, weights and finite-dimensio
 - `TauCeti.finrank_GL2Steinberg` in `TauCeti/RepresentationTheory/CharacterTable/GL2/Steinberg.lean`: Its degree is `Fintype.card F`, the value q^N with N = 1.
 - `TauCeti.character_GL2Steinberg` in `TauCeti/RepresentationTheory/CharacterTable/GL2/Steinberg.lean`: Its character is the number of fixed points on GL₂/B minus 1, the J ⊆ S alternating sum for GL₂.
 - `TauCeti.character_GL2PrincipalSeries_one_one_eq_one_add` in `TauCeti/RepresentationTheory/CharacterTable/GL2/Steinberg.lean`: The character of Ind_B 1 is 1 plus the Steinberg character; an equality of characters, the isomorphism being a separate declaration.
+- `TauCeti.TitsSystem.generalizedSteinberg` in `TauCeti/RepresentationTheory/Smooth/GeneralizedSteinberg.lean`: For a Tits system of a topological group G and a set J of simple reflections, the quotient of the locally constant functions on G ⧸ P_J by those pulled back from the larger flag varieties G ⧸ P_(J ∪ {s}), with G acting by left translation; at J = ∅ and complex coefficients it is the Steinberg representation in the G/B convention (SRU.4.10).
 - `TauCeti.IsPositiveDefiniteSub` in `TauCeti/Analysis/PositiveDefinite/AddGroup.lean`: Standing AddCommGroup hypothesis; difference kernel is abelian only, so the nonabelian positive-type node is necessary.
 
 The native representation carrier only stores a monoid homomorphism into continuous linear maps; it asserts no orbit continuity. The native positive-semidefinite kernel includes Hermitian symmetry and positivity on every finitely supported vector, with no continuity or nonzero condition. The native Haar class supplies left invariance, finite mass on compact sets and positive mass on open sets, no regularity. On a second-countable locally compact Hausdorff group every Haar measure is regular (Mathlib `Regular.of_sigmaCompactSpace_of_isLocallyFiniteMeasure`); where second countability is not assumed (SRU.1.5–SRU.1.6) the Haar measure is taken regular, as Mathlib's `regular_haarMeasure` is, and Mathlib's instance from `Regular` to `InnerRegularCompactLTTop` supplies the inner regularity on sets of finite measure that `integratedOperatorL1` needs. The additive GNS space in `TauCeti/Analysis/PositiveDefinite/Function/GNS.lean` assumes `AddCommGroup`; it does not supply a nonabelian action.
@@ -1662,7 +1686,7 @@ Consume RG2.0 rational-point topology; RG2.3 hyperspecial vertices and reductive
 
 ### From TauCetiRoadmap.ReductiveGroups
 
-Consume Layer 7, structure theory: Bruhat decomposition, standard parabolics and the root subgroups generating G⁺. Layer 2 supplies the algebraic adjoint action used for dual centralizers. The finite-field parabolics of SRU.4 are rational points of these subgroups.
+Consume Layer 7, structure theory: Bruhat decomposition, standard parabolics and the root subgroups generating G⁺. Layer 7C supplies the cell coordinates and the stabilisers of the cells in U, and Layer 3A the boundaries of orbits, both used in the route of SRU.4.10. Layer 2 supplies the algebraic adjoint action used for dual centralizers. The finite-field parabolics of SRU.4 are rational points of these subgroups.
 
 ### From TauCetiRoadmap.NoncompactQuantumSymmetry
 
@@ -1764,6 +1788,7 @@ Consume §7.0b, the finite-place GLₙ unitary classification and its unitary in
 - MP21: Manish Mishra and Basudev Pattanayak, *Principal series component of Gelfand–Graev representation*. arXiv:2010.13341v3 (17 April 2021) [Legal source](https://arxiv.org/abs/2010.13341v3).
 - Luo26: Yi Luo, *Iwahori component of the Gelfand–Graev representation for reductive groups*. arXiv:2607.17163v2 (31 July 2026) [Legal source](https://arxiv.org/abs/2607.17163v2).
 - CS18: Kei Yuen Chan and Gordan Savin, *Iwahori component of the Gelfand–Graev representation*, Mathematische Zeitschrift 288 (2018), 125–133, Theorem 1.1; paywalled, cited by its locator. [Publisher page](https://doi.org/10.1007/s00209-017-1882-3).
+- CS20: Kei Yuen Chan and Gordan Savin, *Iwahori component of Bessel model spaces*. Proceedings of the American Mathematical Society 148 (2020), no. 4, 1487–1497; arXiv:1806.04125v1, whose numbering is used here [Legal source](https://arxiv.org/abs/1806.04125v1).
 - Kato81: Shin-ichi Kato, *Irreducibility of principal series representations for Hecke algebras of affine type*, Journal of the Faculty of Science, University of Tokyo 28, 929–943, Theorem 2.2. [Institutional source](https://doi.org/10.15083/00039616).
 - Ber74: Joseph Bernstein, *All reductive p-adic groups are tame*. Functional Analysis and its Applications 8 (1974), 91–93; cited by its locator for the admissibility of irreducible unitary representations (SRU.2.6).
 - Mi73: Dragan Miličić, *On C*-algebras with bounded trace*. Glasnik Matematički, Serija III 8(28) (1973), 7–22, Theorem 5; cited by its locator (SRU.3.3).

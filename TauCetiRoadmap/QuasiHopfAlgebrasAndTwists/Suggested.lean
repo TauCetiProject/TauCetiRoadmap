@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Quasi-bialgebras: explicit native tensor carriers
+# Quasi-bialgebras: explicit tensor carriers
 
 All triple tensors use H ⊗ (H ⊗ H). The pentagon uses
 H ⊗ (H ⊗ (H ⊗ H)); every reassociation is an algebra equivalence.
@@ -10,7 +10,11 @@ matching README 2.1. The admitted statements below are roadmap goals.
 The headline Rep(Hᴶ) ≃ Rep(H) needs the quasi-bialgebra module-category
 carrier; Rep_fd(D^ω(G)) ≃ Z(Vec_G^ω) needs VecTwisted and D^ω(G).
 Those carriers are subsequent constructions; these signatures do not
-state either headline equivalence.
+state either headline equivalence. README 4.3 additionally targets the
+modular S/T pair on the complete projective simples of the twisted double;
+4.4 targets finiteness of pairs (G, [α]) with a bounded number of these
+simples. Both require the double and its simple modules constructed later;
+the signatures below do not state these two results either.
 -/
 
 open scoped TensorProduct
@@ -28,7 +32,7 @@ structure QuasiData (k H : Type*) [Field k] [Ring H] [Algebra k H] where
   counit : H →ₐ[k] k
   Φ : (H ⊗[k] (H ⊗[k] H))ˣ
 
-/-- Full normalized quasi-bialgebra laws, including the actual pentagon. -/
+/-- Full normalized quasi-bialgebra laws, including the pentagon. -/
 def IsQuasiBialgebra (q : QuasiData k H) : Prop :=
   (∀ h : H, map (AlgHom.id k H) q.comul (q.comul h) =
     (q.Φ : H ⊗[k] (H ⊗[k] H)) *

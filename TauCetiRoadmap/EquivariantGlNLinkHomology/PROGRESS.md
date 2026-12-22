@@ -1,0 +1,12 @@
+# Progress log: EquivariantGlNLinkHomology
+
+An append-only record of what landed on the EquivariantGlNLinkHomology roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"66753c503a087d0311d67ced51ea22c715a6b030","prs":[60086],"roadmap":"EquivariantGlNLinkHomology","to_sha":"414a5ac22febf8b4613e50bf57ea1d1e7caa7175"}-->
+## EquivariantGlNLinkHomology: 2026-12-15 to 2026-12-15 (`66753c5` to `414a5ac`)
+
+The roadmap's first target of its own has landed: the split separable circle algebra (TauCeti#60086). A polynomial `P` is [split separable](https://taucetiproject.org/docs/TauCeti/KnotTheory/Foam/CircleAlgebra/SplitSeparable.html#TauCeti.IsSplitSeparable) when it is a product of linear factors `x − λᵢ` whose roots have pairwise unit differences. For such `P`, [evaluation at the roots is a bijection](https://taucetiproject.org/docs/TauCeti/KnotTheory/Foam/CircleAlgebra/SplitSeparable.html#TauCeti.IsSplitSeparable.evalAlgHom_bijective) `R[x]/(P) → Rᴺ`, packaged as the algebra isomorphism [`equivPi`](https://taucetiproject.org/docs/TauCeti/KnotTheory/Foam/CircleAlgebra/SplitSeparable.html#TauCeti.IsSplitSeparable.equivPi). This holds over every commutative ring, not just over `ℂ` as in the sources. The idempotent at each root [acts on `x` as the scalar `λᵢ`](https://taucetiproject.org/docs/TauCeti/KnotTheory/Foam/CircleAlgebra/SplitSeparable.html#TauCeti.IsSplitSeparable.root_mul_idempotent), and together the idempotents [form a complete orthogonal system](https://taucetiproject.org/docs/TauCeti/KnotTheory/Foam/CircleAlgebra/SplitSeparable.html#TauCeti.IsSplitSeparable.completeOrthogonalIdempotents_idempotent). The ring-theoretic input is a general Chinese remainder statement, [`AdjoinRoot.equivPiOfPairwiseIsUnitSub`](https://taucetiproject.org/docs/TauCeti/RingTheory/AdjoinRoot/ChineseRemainder.html#AdjoinRoot.equivPiOfPairwiseIsUnitSub), which says the same thing for any finite family of roots with unit gaps.
+
+This covers only the `1`-labelled circle with simple roots. Three parts of the same section have not landed: the trace formula `ε(e_λ) = ∏_{μ≠λ} (λ − μ)⁻¹`, the decomposition of the higher circle algebras `A_(a,P)` indexed by `a`-element sets of roots, and the case of repeated roots with unit gaps.

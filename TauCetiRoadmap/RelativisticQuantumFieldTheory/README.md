@@ -81,7 +81,7 @@ are supplied by HF5 only at RQFT6.HyperfunctionAlternative.
 - Against a compact test equal to `1/(1+2x)` near `0` the term `⟨δ^(n)/n!,f⟩=(−1)^n f^(n)(0)/n!` equals `2^n`, so the partial sums diverge; against `exp(x)` times a cutoff the terms are `(−1)^n/n!` and converge, which shows that convergence depends on the test and the series does not converge in `𝒟′`.
 - The primitive on a smaller relatively compact interval of a distribution of order `k` has order at most `k`; `PV(1/x)` has the primitive `log|x|`, of order `0`, and no smaller order.
 
-*Needs:* ComplexKahlerGeometry K5a.DistributionLocalStructure (finite-order extension, cutoffs, derivative theorem); Hyperfunctions HF5 only through RQFT6.HyperfunctionAlternative.
+*Needs:* ComplexKahlerGeometry K5a.DistributionLocalStructure (finite-order extension, cutoffs, derivative theorem); Hyperfunctions Layer 5 only through RQFT6.HyperfunctionAlternative.
 
 ### 0.4 The angular Fourier transform, Plancherel and the Schwartz Schur lemma
 
@@ -107,7 +107,7 @@ Prove that an infinite-dimensional separable real Banach space admits no nonzero
 - In `ℝ³`, `|x|^(−2)` is locally integrable at `0` (`2<3`) and not integrable outside the unit ball (`∫_1^∞ r^(−2)r²dr=∞`); `|x|^(−4)` is integrable outside and not at `0`; in `ℝ¹` with `s=1` both integrals diverge logarithmically.
 - For `Z` a standard Gaussian and `ψ` smooth, `X(x)=Zψ(x)` is a smooth random field with covariance `ψ(x)ψ(y)`; it is a rank-one example and supplies no translation-invariant covariance.
 
-*Needs:* Mathlib separable Banach spaces and Riesz separation; StochasticCalculus S1.2 (Wiener laws); Mathlib improper power integrals for the radial criterion.
+*Needs:* Mathlib separable Banach spaces and Riesz separation; StochasticCalculus §1.2 (Wiener laws); Mathlib improper power integrals for the radial criterion.
 
 ### 0.6 Finite-dimensional Gaussian integration, formal series and the free kernel
 
@@ -416,7 +416,7 @@ as `existsUnique_shell_decomposition` (with `IsRestrictedLorentz` and `minkowski
 - The regularization of `G_R` puts both energy poles at `p⁰=±ω−iε`; for `x⁰<0` the inverse kernel `exp(−iη(p,x))` decays in the upper half-plane, so closing there gives `0`: the retarded kernel vanishes in the past.
 - For `m>0` the invariant distributions on the shell `p²=m²`, `p⁰>0`, which is a single orbit with unimodular stabilizer `SO(3)`, are the scalar multiples of `D_+`; for `m=0` the point mass `δ₀` is invariant with `p²δ₀=0` and is neither `D_+` nor `D_−`, so the classification needs `m>0`.
 
-*Needs:* §0.9 (`B_±`), §0.8 (the transform `K`), §1.1 for the causal kernels compared; Mathlib `TemperedDistribution`; NoncompactQuantumSymmetry M0 for the connected Lorentz group; Borcherds–Barnard §6.2 (p. 40).
+*Needs:* §0.9 (`B_±`), §0.8 (the transform `K`), §1.1 for the causal kernels compared; Mathlib `TemperedDistribution`; NoncompactQuantumSymmetry Layer 3 for the connected Lorentz group; Borcherds–Barnard §6.2 (p. 40).
 
 ### 1.10 FundamentalSolutionAffineCarrier — fundamental solutions as an affine space over the kernel
 
@@ -451,7 +451,7 @@ Consume D8's Fock carrier with the second-quantization API of QuantumFoundations
 - LocalVariationalFieldTheory's form `Q=−g` has a timelike unit vector squaring to `−1` under `v²=Q(v)`, while this layer's gamma relation gives `(γ⁰)²=+I`; the conversion is the sign of the form.
 - The scalar, vector and Dirac bundles have fibre dimensions `1`, `4`, `4`; the Weyl bundles have dimension `2` and are modules for the even Clifford algebra only.
 
-*Needs:* OperatorAlgebraDynamics D8; QuantumFoundations §6.3–§6.4; LocalVariationalFieldTheory Layer 3; NoncompactQuantumSymmetry M2 and M4; Tau Ceti `Spin(3,1) ≃ SL(2,ℂ)`.
+*Needs:* OperatorAlgebraDynamics D8; QuantumFoundations §6.3–§6.4; LocalVariationalFieldTheory Layer 3; NoncompactQuantumSymmetry Layer 5 and Layer 7; Tau Ceti `Spin(3,1) ≃ SL(2,ℂ)`.
 
 ### 2.2 Involutive anti-automorphisms of matrix algebras
 
@@ -674,7 +674,7 @@ For the central extensions of the Lorentz group (Borcherds–Barnard §9.5, p. 7
 - `SL(2,ℂ)→SO₀(3,1)` is the universal cover with kernel `{±1}`, discrete and central.
 - `ℝ→SO(2)` is a cover with kernel `ℤ`, not finite: connectedness alone does not bound the kernel; the abstract universal central extension of a perfect group is a different object from the topological cover.
 
-*Needs:* LieGroups Layer 5; InductionRestriction Layer 7; NoncompactQuantumSymmetry M0; Borcherds–Barnard §9.5 (p. 74).
+*Needs:* LieGroups Layer 5; InductionRestriction Layer 7; NoncompactQuantumSymmetry Layer 3; Borcherds–Barnard §9.5 (p. 74).
 
 ### 2.12 Minimal gamma-matrix size and the Weyl modules
 
@@ -698,7 +698,7 @@ In the fixed `(+---)` convention, check both UNSW p17 gamma-matrix realizations 
 - The boost block `[[cosh θ,−sinh θ],[sinh θ,cosh θ]]` has determinant `cosh²θ+sinh²θ=cosh 2θ>1` for `θ≠0`, so it is not a Lorentz matrix; the Lorentz boost has both off-diagonal entries of the same sign.
 - `γ⁰(γ^μ)†γ⁰=γ^μ` holds in the standard representation because `γ⁰` is Hermitian and the `γ^i` are anti-Hermitian.
 
-*Needs:* §2.4 and §2.12; Mathlib matrix exponential; NoncompactQuantumSymmetry M0.
+*Needs:* §2.4 and §2.12; Mathlib matrix exponential; NoncompactQuantumSymmetry Layer 3.
 
 ### 2.14 Dirac solutions, the Dirac adjoint, chirality and P, C, T
 
@@ -722,7 +722,7 @@ From the covariant classical solution spaces define the one-particle positive-fr
 - The finite-volume normalization `1/√(2ω_kL³)` gives `[a_k,a_(k′)†]=δ_(kk′)` and the continuum limit `d³p/((2π)³2ω)` of §3.3.
 - The vacuum energy `Σ_kω_k/2` on the lattice diverges as the cutoff grows; normal ordering subtracts it as a convention, not as an identity of infinite sums.
 
-*Needs:* NoncompactQuantumSymmetry M2 and M4; QuantumFoundations §6.3–§6.4; §1.9.
+*Needs:* NoncompactQuantumSymmetry Layer 5 and Layer 7; QuantumFoundations §6.3–§6.4; §1.9.
 
 ### Examples
 
@@ -793,7 +793,7 @@ Photon/Maxwell field: over each nonzero future null k define the complex polariz
 - `{ε∈ℂ⁴:k·ε=0}` has dimension `3` and contains `k` (since `k·k=0`), so the quotient `P_k` has dimension `2`.
 - For `k=(1,0,0,1)` the representatives with `ε⁰=ε³=0` give `−η(ε̄,ε)=|ε¹|²+|ε²|²>0`, so the form is positive definite on the quotient.
 
-*Needs:* NoncompactQuantumSymmetry M4.
+*Needs:* NoncompactQuantumSymmetry Layer 7.
 
 ### 3.6 The box transverse potential and its continuum limit
 
@@ -840,7 +840,7 @@ For scalar mass m≥0 and for the transverse potential, prove the mass-shell res
 - For a rotation `R` the fibre map is `T(R,k)u=Ru`, since `(R(0,u))⁰=0`; for a boost along `k` the subtraction of `((Λ(0,u))⁰/q⁰)q⃗` is nonzero and keeps the representative temporal-zero.
 - The bound `|Kf(ω(k),k)|≤C_Np_N(f)(1+|k|)^(−N)` together with `∫_(|k|<1)|k|⁻¹d³k<∞` gives `‖Kf‖_(L²(μ))≤C p_N(f)` for one finite seminorm, so `K` is continuous.
 
-*Needs:* Mathlib `MeasureTheory.Lp`, `EuclideanSpace`; NoncompactQuantumSymmetry M4; §0.8; §3.5.
+*Needs:* Mathlib `MeasureTheory.Lp`, `EuclideanSpace`; NoncompactQuantumSymmetry Layer 7; §0.8; §3.5.
 
 ### 3.9 The common domain, Nelson's theorem and the n-point distributions
 
@@ -864,7 +864,7 @@ Construct the quantum Maxwell field strength from the differentiated potential s
 - The potential commutator `[A_i(f),A_j(g)]` retains `P_T` and does not vanish at spacelike separation, so the Coulomb potential is nonlocal.
 - `⊕_(n≥1)Sym^n(h_ph)` is invariant under `Γ(U)` but `a†(h)` maps the vacuum into it, so it is not a domain for the creation operators.
 
-*Needs:* §3.8, §3.9; §1.4 for the classical comparison; NoncompactQuantumSymmetry M4.
+*Needs:* §3.8, §3.9; §1.4 for the classical comparison; NoncompactQuantumSymmetry Layer 7.
 
 ### Examples
 
@@ -889,7 +889,7 @@ Factor these data and laws into a vacuum field system with a specified normalize
 - The fixed-frame Coulomb potential fails locality (§3.10) and covariance, so it is not a Wightman field although its field strength is.
 - The classical commuting Dirac field has no Hilbert space and no anticommutation relations; it is not a quantum field.
 
-*Needs:* §3.3, §3.4, §3.10; NoncompactQuantumSymmetry M2, M4; Streater–Wightman Chapter 3.
+*Needs:* §3.3, §3.4, §3.10; NoncompactQuantumSymmetry Layer 5, Layer 7; Streater–Wightman Chapter 3.
 
 ### 4.2 Haag–Kastler nets and the free observable nets
 
@@ -1255,7 +1255,7 @@ For the converse, if an antiunitary with these vacuum/field/covariance data exis
 - For `n=2` every spacelike `ξ` is a Jost point; for `n=3` the pair `ξ₁,ξ₂` spacelike with `ξ₁+ξ₂` timelike is not, so the Jost condition is stronger than pairwise spacelikeness.
 - `Θ` fixes the translation generators and negates the Lorentz generators, since it reverses `i` and conjugates `U(a,A)` to `U(−a,A)`.
 
-*Needs:* §4.15 (analytic prerequisites); Mathlib `≃ₗᵢ⋆[ℂ]`; NoncompactQuantumSymmetry M0; Greenberg §5 (17)–(28); Borchers–Yngvason §2.1; Streater–Wightman Chapter 4.
+*Needs:* §4.15 (analytic prerequisites); Mathlib `≃ₗᵢ⋆[ℂ]`; NoncompactQuantumSymmetry Layer 3; Greenberg §5 (17)–(28); Borchers–Yngvason §2.1; Streater–Wightman Chapter 4.
 
 ### 4.15 WightmanDomainAndSpinStatistics — axioms, analytic prerequisites and the noncircular conclusion
 
@@ -1280,7 +1280,7 @@ Use these same analytic prerequisites for the PCT construction, and state any fu
 - The reflection identity `‖φ_a(f)*Ω‖²=εs‖φ_a(Rf)Ω‖²` is consistent for the scalar field (`ε=s=1`) and forces both sides to `0` when `ε≠s`.
 - The complexified action `X↦AXA†` on Hermitian matrices with `A↦(A,conj A)` recovers the real Lorentz action; replacing `conj A` by `A` would not preserve Hermiticity.
 
-*Needs:* §0.8 (Fourier conventions); §3.3, §3.4, §3.10 (the verified models); Mathlib several-variable holomorphy; NoncompactQuantumSymmetry M0; Fewster §3.1 (16)–(22); Streater–Wightman Chapters 2–4.
+*Needs:* §0.8 (Fourier conventions); §3.3, §3.4, §3.10 (the verified models); Mathlib several-variable holomorphy; NoncompactQuantumSymmetry Layer 3; Fewster §3.1 (16)–(22); Streater–Wightman Chapters 2–4.
 
 ### 4.16 StrongLocalNet — a sufficient field-to-net comparison
 
@@ -2532,7 +2532,7 @@ For a finite component group, first prove the actual chosen kernel/prescription 
 - For the Lorentz Lie algebra the Killing form is nondegenerate and `H¹(𝔤,C_γ)=0`, so `b_γ` is a coboundary `ρ(g)v−v`; for the translation group `ℝ⁴` acting trivially on `ℝ⁴` the cocycle `b(a)=a` is not a coboundary, so the hypothesis is not vacuous.
 - The affine group `[[A,v],[0,1]]` is closed in `GL(C_γ⊕ℝ)` and its Lie algebra is the affine matrix algebra; the parity average `(R+P·R)/2` is `P`-invariant since `P²=1` and stays in a `P`-stable affine set.
 
-*Needs:* NoncompactQuantumSymmetry M0 and P.4; Tau Ceti `TauCeti.exists_isCompl_of_isKilling`; LieGroups Layers 2–3; §0.8 (the reindexing `ι_M`); Hollands–Wald Lemma 4.1.
+*Needs:* NoncompactQuantumSymmetry Layer 3 and P.4; Tau Ceti `TauCeti.exists_isCompl_of_isKilling`; LieGroups Layers 2–3; §0.8 (the reindexing `ι_M`); Hollands–Wald Lemma 4.1.
 
 ### 6.14 Collision induction, forests and the momentum-forest comparison
 
@@ -4031,7 +4031,7 @@ comparison.
 - Every distribution on an open subset extends to a hyperfunction on the whole space (flabbiness), including `exp(1/x²)` on `ℝ∖{0}`, which has no distributional extension; the hyperfunction extension carries non-distributional ambiguities.
 - For `r=0` the configuration space and its quotient are a point.
 
-*Needs:* Hyperfunctions HF3 and HF5; ComplexKahlerGeometry K5a.DistributionLocalStructure (for §0.3); §6.9.
+*Needs:* Hyperfunctions Layer 3 and Layer 5; ComplexKahlerGeometry K5a.DistributionLocalStructure (for §0.3); §6.9.
 
 ### 6.35 Invariant theory spaces, renormalization group and Ward identities
 
@@ -4690,7 +4690,7 @@ Export the objects and equalities constructed in steps 4–5 as part of the theo
 - The radical `N` of the reflected form on `B₊` need not be a left ideal of the Euclidean Borchers algebra, so fields are not defined by left multiplication; the free model's Wick-ordered construction of §7.6 is the comparison.
 - The ten skew-symmetric generators span the Poincaré Lie algebra; the mixed-word estimate `‖A_(i₁)⋯A_(i_r)v‖≤C_vR_v^rr!` is the input to the local exponential, and individual analytic vectors would not suffice.
 
-*Needs:* §7.2; §4.3 (moment reconstruction); UnboundedOperators UO-E03; NoncompactQuantumSymmetry M4 (simply connected cover); §0.8 for the coordinate map; Osterwalder–Schrader II §IV.
+*Needs:* §7.2; §4.3 (moment reconstruction); UnboundedOperators UO-E03; NoncompactQuantumSymmetry Layer 7 (simply connected cover); §0.8 for the coordinate map; Osterwalder–Schrader II §IV.
 
 ### 7.6 FreeReflection — the massive scalar covariance and its positive-time norm
 
@@ -4926,7 +4926,7 @@ with r outgoing and s incoming packets. Fix the orientation of the chronological
 - With `θ_T′=h_(−T)−h_(+T)` and `f` a positive-frequency solution, `(□+m²)(θ_Tf)=θ_T″f+2θ_T′∂_tf`, so `L_(+T)(f)−L_(−T)(f)=−iZ^(−1/2)φ((□+m²)(θ_Tf))`; for the free field `Z=1`.
 - The coincidence set of velocities `{p/ω_p=q/ω_q}` has measure zero for the massive shell measure, so disjoint-velocity tensors are dense in `Sym^nH₁`.
 
-*Needs:* §3.3 (mass-shell map `K`), §4.1, §4.15 (Reeh–Schlieder), §7.5 (the Wightman model); VonNeumannAlgebras V10.Affiliation; UnboundedOperators; NoncompactQuantumSymmetry M4; Dybalski §1, Lemmas 2.1–2.2, Theorem 1.1; Collins §VIII–§XII, §XIV; Haag Chapter VI.
+*Needs:* §3.3 (mass-shell map `K`), §4.1, §4.15 (Reeh–Schlieder), §7.5 (the Wightman model); VonNeumannAlgebras V10.Affiliation; UnboundedOperators; NoncompactQuantumSymmetry Layer 7; Dybalski §1, Lemmas 2.1–2.2, Theorem 1.1; Collins §VIII–§XII, §XIV; Haag Chapter VI.
 
 ### 8.2 Boundaries of the scattering theorems
 
@@ -5429,7 +5429,7 @@ The spin labels of UNSW p. 8 mean massive SU(2) spin for m>0 and absolute helici
 - The spin label gives no theorem: the free spin-`2` field and the interacting Einstein–Hilbert expansion of §11.5 have the same one-particle content and different power counting.
 - Helicity is a Lorentz invariant only for `m=0`: a boost along the momentum of a massive particle faster than the particle reverses its momentum and the sign of `p·J/|p|`, so the massive label is the `SU(2)` spin `s` with its `2s+1` states, not a helicity; for a massless particle no such boost exists and the helicity `±2` is absolute, so a definition that assigned a Lorentz-invariant helicity to the massive spin-`2` field would be wrong.
 
-*Needs:* NoncompactQuantumSymmetry M4; §6.2.
+*Needs:* NoncompactQuantumSymmetry Layer 7; §6.2.
 
 ### 11.2 The Einstein–Hilbert conventions and the gauge fixing
 
@@ -5441,7 +5441,7 @@ Use `g_μν=η_μν+κh_μν`, η=(+---), with h symmetric, and the normalizatio
 - In this Ricci convention the unit `2`-sphere has `R=−2`; a convention with `R=+2` differs by the overall sign, which the comparison with the curvature operator records.
 - De Donder gauge `F_μ=∂^νh_(μν)−½∂_μh` at linear order gives `Mξ=□ξ` for the gauge variation `δ_ξh=∂ξ+∂ξ`, since `∂^ν(∂_μξ_ν+∂_νξ_μ)−∂_μ∂·ξ=□ξ_μ`.
 
-*Needs:* SmoothBundlesConnections B3–B4 (`CovariantDerivative.curvatureOperator`); HopfRinow Layer 1 (Tau Ceti `TauCeti.Manifold.ContMDiffNondegenerateMetric`); LocalVariationalFieldTheory Layer 6; Donoghue 1994 §2.
+*Needs:* SmoothBundlesConnections Layers 3–4 (`CovariantDerivative.curvatureOperator`); HopfRinow Layer 1 (Tau Ceti `TauCeti.Manifold.ContMDiffNondegenerateMetric`); LocalVariationalFieldTheory Layer 6; Donoghue 1994 §2.
 
 ### 11.3 The formal jet carrier of the Einstein–Hilbert action
 
@@ -5465,7 +5465,7 @@ Derive the linearized equation and pure-gauge subspace on tempered solutions who
 - The quotient has dimension `10−4−4=2`, the two helicity lines; on transverse-traceless representatives `B` is the spatial sum of squares, positive.
 - The identification with the helicity `±2` models uses the labels `(+1,±4)` of NoncompactQuantumSymmetry M4; zero momentum is excluded from the measure `d³p/((2π)³2|p|)`.
 
-*Needs:* NoncompactQuantumSymmetry M4; §3.1, §3.8 (invariant-domain and Fock construction); §11.2.
+*Needs:* NoncompactQuantumSymmetry Layer 7; §3.1, §3.8 (invariant-domain and Fock construction); §11.2.
 
 ### 11.5 Gauge fixing, ghosts and graviton power counting
 

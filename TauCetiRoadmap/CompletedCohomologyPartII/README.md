@@ -1277,7 +1277,7 @@ To prove this, use ALS only for the finite-cover/groupoid descent input. Compute
 
 - The point regular tower has `C(U,O)` with zero higher continuous U-cohomology and degree-zero `O`.
 
-*Needs:* §4.2, §4.4, §2.4, ALS §§ALS.6.1–ALS.6.3, Tau Ceti `TauCeti.ModuleTower.lim`, `TauCeti.ModuleTower.limOne` and `TauCeti.ModuleTower.derivedLimit`, DerivedModuleAlgebra §1.1, F.1–F.3 and PadicMeasuresIwasawaAlgebras Layers 0–1 and §5.2, ArithmeticGaloisDuality §D7.3 (with F.2 for continuous-function coefficients).
+*Needs:* §4.2, §4.4, §2.4, §§F.1–F.3, ALS §§ALS.6.1–ALS.6.3, Tau Ceti `TauCeti.ModuleTower.lim`, `TauCeti.ModuleTower.limOne` and `TauCeti.ModuleTower.derivedLimit`, DerivedModuleAlgebra §1.1 and PadicMeasuresIwasawaAlgebras Layers 0–1 and §5.2, ArithmeticGaloisDuality §D7.3 (with F.2 for continuous-function coefficients).
 
 ### 6.2 Fixed-exponent descent
 

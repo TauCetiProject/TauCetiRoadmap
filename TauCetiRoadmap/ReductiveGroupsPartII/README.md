@@ -133,7 +133,7 @@ compact open subset, and makes the congruence subgroups of a finite-type model a
 of the identity. For smooth affine groups it supplies local analytic charts and the tangent and
 Haar-Jacobian comparisons, over characteristic-zero nondiscrete locally compact fields and over
 positive-characteristic nonarchimedean local fields. The layer also constructs the completion `Ĕ`
-of the maximal unramified extension with its Frobenius. AdelicAlgebraicGroups AA.0–AA.1 and the
+of the maximal unramified extension with its Frobenius. AdelicAlgebraicGroups Layers 0–1 and the
 smooth-representation and Shimura-level consumers use these objects under these names: the
 evaluation topology on `WithConv (H →ₐ[E] R)`
 (`PointTopology.instTopologicalSpaceWithConv`), the instances `T2Space`, `TotallyDisconnectedSpace`,
@@ -638,7 +638,7 @@ composition and base change, transport of Hopf structures, the splitting over a 
 extension, the preservation and reflection of reductivity for finite separable field extensions,
 the points of Weil-restricted split tori, norm-one tori, the compatibility of the point topology
 with RG2.0, Weil restriction of integral points, Edixhoven's tame fixed-point theorem, and the
-Deligne torus `S = Res_{ℂ/ℝ} G_m` with its weight and norm conventions. AdelicAlgebraicGroups AA.1
+Deligne torus `S = Res_{ℂ/ℝ} G_m` with its weight and norm conventions. AdelicAlgebraicGroups Layer 1
 and the Shimura-datum consumers use the functor `WeilRestriction.functor`, the representing
 algebra *WeilRestriction.Res*, the point adjunction *WeilRestriction.homEquiv*, the Hopf algebra
 *WeilRestriction.ResHopf* with its Hopf structure *WeilRestriction.instHopfAlgebraRes*, point
@@ -702,7 +702,7 @@ and 1.5.10, pp. 26–29). On finitely presented targets, identify this construct
 ModularCurves layer 0F by Yoneda; this target extends that supplier to arbitrary affine algebras. `Suggested.lean` states the representability in existence form: for `k'`
 finite projective over `k`, the functor `R ↦ Hom_{k'}(A', k' ⊗_k R)` is corepresentable for every
 `A'`; the explicit algebra `Res`, the universal map and `homEquiv` are specified here. *Needs:*
-*weil-restriction-functor*; ModularCurves layer 0F; Mathlib
+*weil-restriction-functor*; ModularCurves layer 0.6; Mathlib
 `CategoryTheory.Functor.RepresentableBy`, `Algebra.TensorProduct.basis`, `Module.Dual`.
 *Lean:* `WeilRestriction.functor_isCorepresentable` (affine representability for every target algebra along a finite locally free map).
 
@@ -1115,6 +1115,63 @@ Tau Ceti `TauCeti.MultiplicativeGroup.pointsMulEquiv`.
 - `characterGroup_norm` — on real points the character `(1, 1)` is the norm.
 - `characterGroup_weight` — the character `(p, q)` takes the value `r^{−(p+q)}` on `w(r)`.
 
+### RG2.0a.4 Hermitian forms over quadratic étale algebras and unitary group schemes
+
+**Hermitian modules over a quadratic étale algebra.** (*etale-hermitian-modules*) Let `k` be a
+field of characteristic `≠ 2`, `E` a quadratic étale `k`-algebra with its nontrivial
+`k`-involution `c` (a separable quadratic field extension, or `k × k` with `c(x, y) = (y, x)`),
+`ε ∈ {±1}`, and `M` a finitely generated projective `E`-module of constant rank `n ≥ 0` with a
+nondegenerate `ε`-Hermitian form `h`: `c`-semilinear in the first variable, `E`-linear in the
+second, `h(y, x) = ε·c(h(x, y))`, and `M → Hom_E(M, E)^c` bijective. Prove: (1) for every
+submodule `N` on which `h` is nondegenerate, `M = N ⊕ N^⊥` ([GGP] §2, p. 7); (2) every totally
+isotropic direct summand `X` of constant rank `r` has a totally isotropic direct summand `X'` of
+constant rank `r` with `h : X' × X → E` perfect, so that `X ⊕ X'` has a hyperbolic basis
+`e_i, f_i`, `1 ≤ i ≤ r` (`h(e_i, f_j) = δ_ij`, `h(e_i, e_j) = h(f_i, f_j) = 0`), and
+`M = (X ⊕ X') ⊕ (X ⊕ X')^⊥`; (3) Witt's theorem: an isometry between two direct summands of
+`M` extends to an isometry of `M`, and `h₁ ⊕ h ≅ h₂ ⊕ h` implies `h₁ ≅ h₂` ([Scharlau], Chapter 7,
+for a field `E`); (4) for `E = k × k`, `M = M₀ ⊕ M₀'` with `M₀ = (1,0)M`, `h` identifies `M₀'`
+with the `k`-dual of `M₀`, and the isometries of `M` are the pairs `(g, (g⁻¹)^∨)` with
+`g ∈ GL(M₀)` ([GGP] §2, p. 6); in this case (1)–(3) are statements of linear algebra over `k`
+about `M₀` and its dual.
+*Needs:* Mathlib `LinearMap.Nondegenerate`; ReductiveGroups layer 0.
+
+**The unitary group scheme of a Hermitian module.** (*unitary-group-scheme*) In the setting of
+*etale-hermitian-modules*, let `U(h)` be the functor on commutative `k`-algebras `R` whose
+`R`-points are the `E ⊗_k R`-linear automorphisms `g` of `M ⊗_k R` with `h_R(gx, gy) = h_R(x, y)`.
+Prove that `U(h)` is represented by a closed `k`-subgroup scheme of `Res_{E/k} GL(M)`, smooth,
+connected and reductive of dimension `n²` (the trivial group for `n = 0`); that for `E = k × k`
+the projection `g ↦ g|_{M₀}` of (4) is an isomorphism `U(h) ≅ GL(M₀)` ([GGP] §2, p. 6); that for
+a field extension `k'/k` the scalar extension `h ⊗_k k'` is a nondegenerate `ε`-Hermitian module
+over the quadratic étale `k'`-algebra `E ⊗_k k'` with `U(h)_{k'} = U(h ⊗_k k')`; and that when `E`
+is a field with `c` as its star operation and `h(x, y) = Σ c(x_i) y_i` on `M = E^n`, `U(h)(k)` is Mathlib's
+`Matrix.unitaryGroup (Fin n) E`, including `n = 0`. For a local field `k` of characteristic zero,
+the isometry classes of Hermitian modules of rank `n` (fixed `ε`) correspond bijectively to
+`H¹(k, U(h))`, so their unitary groups are exactly the pure inner forms of `U(h)`; for `E = k × k`
+there is one class in each rank ([GGP] §2, Lemma 2.1, p. 6).
+*Needs:* *etale-hermitian-modules*; *weil-restriction-group-scheme*;
+*weil-restriction-descent-of-properties*; *weil-restriction-separable-splitting*; ReductiveGroups
+layers 0, 3 and 7; Mathlib `Matrix.unitaryGroup`.
+
+**Checks.**
+
+- For `n = 1`, `E` a field and `h(x, y) = a·c(x)y` with `a ∈ k^×`, `U(h)(k)` is the norm-one group
+  `{z ∈ E^× : z c(z) = 1}` of *norm-torus*; for `E = k × k` it is `{(t, t⁻¹)} ≅ k^×`: the split
+  case is `GL_1`, not the anisotropic torus.
+- For `n = 0` the unitary group is the trivial group, of dimension `0 = n²`, and the
+  identity-Gram-matrix comparison holds for the empty matrix.
+- In the hyperbolic plane, `h(e + f, e + f) = 1 + ε`. For `ε = 1` the line `E(e + f)` is
+  nondegenerate with complement `E(e − f)` and `h(e − f, e − f) = −2`; for `ε = −1` the vector
+  `e + f` is isotropic and `h(e + af, e + af) = a − c(a)`, a unit for `a = (1, 0)` when
+  `E = k × k` and for every `a ∉ k` when `E` is a field: (1) needs the nondegeneracy hypothesis on
+  `N`, not merely `N ≠ 0`.
+- (non-example) Over `E = k × k` with `M = E` and `h(x, y) = c(x)y`, the summand `X = (1, 0)E` is
+  totally isotropic (`h((a, 0), (b, 0)) = (0, a)(b, 0) = 0`) but not of constant rank: its only
+  partner in (2) is `X' = (0, 1)E`, and `X ⊕ X' = M` is free of rank one, with no hyperbolic basis
+  `e, f`. (2) needs the constant rank.
+- Over `k = ℝ`, `E = ℂ`, the forms of signature `(2, 0)` and `(1, 1)` are not isometric (the first
+  has no isotropic vector), while their unitary groups `U(2)` and `U(1, 1)` are inner forms of each
+  other: the classification is by the form, not by the group up to inner twisting.
+
 ### Examples
 
 The worked examples are the affine line `Res_{k'/k}(k'[t]) ≃ MvPolynomial (Fin d) k`, the
@@ -1127,7 +1184,7 @@ and its non-surjectivity on real points, and the Deligne torus with `Nm ∘ d` t
 ### Dependencies
 
 RG2.0 for the point topology and `Ĕ`; ModularCurves layer 0F; ReductiveGroups layers 0, 4, 6 and 7;
-Mathlib and Tau Ceti as listed in the supplier contracts.
+Mathlib and Tau Ceti as listed in the supplier contracts. RG2.0a.4 also uses ReductiveGroups layer 3 and cites [GGP].
 
 ## Layer RG2.1: relative roots and valued root data
 
@@ -1165,7 +1222,8 @@ the vanishing by finite Galois cocycle equations on native Hopf-algebra points: 
 `c_{γδ} = c_γ γ(c_δ)` has the form `b⁻¹γ(b)`. The signature includes the connected
 linear characteristic-zero case and the reductive case in every characteristic.
 `exists_rational_maximalUnramifiedSplitTorus` below depends on this vanishing. *Needs:* RG2.0
-*completed-maximal-unramified-extension*; ReductiveGroups layer 7; LocalFieldsRamification layer 3.
+*completed-maximal-unramified-extension*; ReductiveGroups layer 7; LocalFieldsRamification (Tau Ceti's
+tame ramification `TauCeti.IsTamelyRamified`, under that roadmap's *Exact supplier contracts*).
 *Lean:* `Steinberg.h1_vanishes`.
 
 **A rational maximal L-split torus.** (*rational-maximal-unramified-split-torus*) Let `E` be a
@@ -1214,7 +1272,7 @@ the structure `(T, (U_a, M_a)_{a∈Φ})` with (DR1)–(DR6), `RootDatum.IsGenera
 isomorphism `ν : N/T ≃* W(Φ)` with `n U_a n^{-1} = U_{ν(n)a}` for every `n ∈ N` and every root `a`
 ([Bruhat–Tits I], 6.1.1, p. 107; 6.1.2 (3) and (10), pp. 108–109; 6.1.11 (ii), p. 115). *Needs:*
 RootSystems layer 4; Mathlib `RootPairing`.
-ChevalleyGroups §C3 / The Weyl group states the split Chevalley special case, to be reconciled by
+ChevalleyGroups §3.3 / The Weyl group states the split Chevalley special case, to be reconciled by
 checking (DR1)–(DR6) and identifying its torus and reflection cosets so that `n_α` maps to `s_α`.
 *Lean:* none (README-only).
 
@@ -3593,7 +3651,7 @@ product over the nondivisible elements `Ψ_nd` of a quasi-closed `Ψ ⊆ Φ^+`; 
 of Prop. 1.1.4 (arXiv p. 8) and step 1) of the proof of Prop. 1.3.3 (arXiv pp. 17–18)). *Needs:*
 *schematic-closure*; *smooth-affine-model*; RG2.1 *rational-points-root-datum*; ReductiveGroups
 layer 7.
-ChevalleyGroups §C3 / The unipotent radical and Borel subgroup states the split reduced field
+ChevalleyGroups §3.2 / The unipotent radical and Borel subgroup states the split reduced field
 special case of the ordered product isomorphism, to be reconciled by identifying `Φ_nd = Φ` and
 matching the root coordinates and signs.
 *Lean:* none (README-only).
@@ -3744,7 +3802,7 @@ for every finite separable `K'/K`, even wildly ramified; the norm-one torus of a
 quadratic extension `L` of `ℚ_2` is not quasi-tame, since it is one-dimensional and split exactly
 over the extensions containing `L`. These definitions and statements carry no Lean signature.
 *Needs:* RG2.0a *weil-restriction-group-scheme*; LocalFieldsRamification
-layer 3; Tau Ceti `TauCeti.IsTamelyRamified`.
+(tame ramification, under that roadmap's *Exact supplier contracts*); Tau Ceti `TauCeti.IsTamelyRamified`.
 *Lean:* none (README-only).
 
 **Exact sequences of tori and their models.** (*torus-models-exact-sequences*) Let
@@ -4974,7 +5032,8 @@ display (1.3.8), p. 142 (arXiv v3 p. 19); [Kisin–Pappas–Zhou], §2.1.2, disp
 *Needs:* RG2.2.3 *building-field-extension-embedding*; RG2.2.3 *building-extension-fixed-containment*;
 RG2.2.3 *unramified-descent-of-building*; RG2.2.3 *finite-group-fixed-points-reductive*; RG2.2.3
 *weil-restriction-building*; RG2.1 *steinberg-quasi-split*;
-LocalFieldsRamification layer 3; RG2.3.1–RG2.3.3's unramified instances of
+LocalFieldsRamification (Tau Ceti's tame ramification `TauCeti.IsTamelyRamified`, under that roadmap's
+*Exact supplier contracts*); RG2.3.1–RG2.3.3's unramified instances of
 *smooth-affine-model*, *big-cell-criteria*, *neron-finite-type-and-connected-models*,
 *bruhat-tits-group-scheme* and *finite-group-fixed-points-model*. Construct these over the
 strict henselization using quasi-split root coordinates and unramified building descent;
@@ -5054,6 +5113,40 @@ proof of Lemma 5, p. 3, citing [Rapoport]; [Pappas–Rapoport], §5.a, p. 20; [B
   the connected model.
 - `KottwitzMap.torsionFree_models_agree` — the two integral-point subgroups agree for torsion-free
   coinvariants.
+
+### RG2.3.10 stable lattices for full fixers
+
+**Stable lattices for full fixers.** (*fixer-stable-lattices*) Let `K` be a `ModelField` with
+valuation ring `O`, `G` a connected reductive `K`-group, `x` a point of its enlarged building
+`B(G,K)` with full fixer scheme `𝒢_x` (*bruhat-tits-group-scheme*), and `ρ : G → GL(V)` a
+finite-dimensional algebraic representation. Then `V` contains an `O`-lattice `Λ` for which `ρ`
+extends to a morphism of `O`-group schemes `𝒢_x → GL(Λ)`. By *extension-principle* this holds
+exactly when `Λ ⊗_O O^sh` is stable under `𝒢_x(O^sh)`. For `K = E` a nonarchimedean local field it
+holds exactly when `Λ ⊗_O O_L` is stable under `𝒢_x(O_L)`, `L = Ĕ`: apply *extension-principle*
+over the strictly henselian `O_L` and descend along the faithfully flat `O → O_L`. No tameness,
+minuscule or closed-immersion hypothesis is made, and none is concluded: `ρ` may have a kernel, and
+the extension need not be a closed immersion. Route: `ρ` makes `V` a comodule over
+`O(G) = K ⊗_O O(𝒢_x)`, which contains `O(𝒢_x)` because `O(𝒢_x)` is flat over `O`. Choose a lattice
+`Λ₀ ⊂ V` and `N ≥ 0` with `ρ(Λ₀) ⊂ ϖ^{−N}Λ₀ ⊗_O O(𝒢_x)`, and let `Λ` be the set of `v ∈ V` with
+`ρ(v) ∈ ϖ^{−N}Λ₀ ⊗_O O(𝒢_x)`. Then `Λ₀ ⊂ Λ ⊂ ϖ^{−N}Λ₀`, the second inclusion by the counit, so `Λ`
+is a lattice. `Λ` is the kernel of the `O`-linear map `V → (V ⊗_K O(G))/(ϖ^{−N}Λ₀ ⊗_O O(𝒢_x))`
+induced by `ρ`; tensoring with the flat `O(𝒢_x)` keeps this kernel, and coassociativity then gives
+`ρ(Λ) ⊂ Λ ⊗_O O(𝒢_x)`. So `Λ` is an `O(𝒢_x)`-subcomodule of `V`, which the comodule/action
+dictionary over `O` (ReductiveGroups §1.1) turns into a morphism `𝒢_x → GL(Λ)` extending `ρ`.
+[Kisin–Zhou], §4.3.5, arXiv v2 p. 40, obtain such a lattice over `ℚ_p`, self-dual after replacing
+the Hodge embedding, from Landvogt's `G(ℚ_p^{ur})`- and Galois-equivariant embedding of buildings
+attached to a Hodge embedding, which is faithful; this roadmap does not state that Galois
+equivariance, and the route above does not use it. *Needs:*
+*bruhat-tits-group-scheme*; *extension-principle*; *smooth-affine-model*; ReductiveGroups §1.1.
+
+**Checks.**
+
+- For `G=G_m`, `V=K` with weight `1` and `x` any point of `B(G_m,K)=ℝ`, each of which has fixer
+  `O^×`, `𝒢_x=G_{m,O}` and `Λ=O` works; the lattice `ϖO` works as well, so `Λ` is not unique.
+- For `G=GL₂`, `ρ` the standard representation and `x` the midpoint of the edge joining the vertices
+  of `O²` and `O⊕ϖO`, `𝒢_x` is the Iwahori group scheme with `O`-points `[[a,b],[ϖc,d]]`; the
+  lattices `O²` and `O⊕ϖO` are stable, while `ϖO⊕O` is not: `[[1,1],[0,1]]` maps `(0,1)` to
+  `(1,1)`. So which lattices are stable depends on `x`.
 
 ### Examples
 
@@ -5149,12 +5242,14 @@ for the Néron models; the index and congruence computation for the norm-one tor
 
 Layers RG2.0, RG2.0a, RG2.1 and RG2.2 of this roadmap (of RG2.2, RG2.3.1–RG2.3.3 and RG2.3.8 use
 RG2.2.1–RG2.2.3 only); ReductiveGroups layers 0, 2, 3, 5, 6 and 7;
-LocalFieldsRamification layer 3; Mathlib `AlgebraicGeometry.Scheme`,
+LocalFieldsRamification (tame ramification, Tau Ceti's `TauCeti.IsTamelyRamified`);
+Mathlib `AlgebraicGeometry.Scheme`,
 `Algebra.FormallySmooth.exists_mkₐ_comp_eq_of_isAdicComplete`, `QuotientGroup.comapMk'OrderIso`,
 `Matrix.GeneralLinearGroup.map`, `groupCohomology` and `Submodule.IsFullLattice`; Tau Ceti
 `TauCeti.unitFiltration`, `TauCeti.IsProP`, `TauCeti.HopfIdeal`,
 `TauCeti.GeneralLinear.pointsMulEquiv`, `TauCeti.GeneralLinear.genericMatrix`,
 `Derivation.adRepresentation` and `Derivation.coe_bracket`.
+ReductiveGroups §1.1 for the comodule/action dictionary over `O` used by *fixer-stable-lattices*.
 
 ## Layer RG2.4: decompositions and double cosets
 
@@ -5940,7 +6035,7 @@ of `K`. Fourth, the integral form: for `𝒢` a reductive `O`-model (RG2.3 *redu
 `𝒢(O)` hyperspecial, so that `𝒢(O) = 𝒢°_x(O)` for a hyperspecial `x` (RG2.3 *hyperspecial-vertices*),
 and `𝒬 ⊆ 𝒢` the parabolic `O`-subgroup scheme with generic fibre `Q`, `𝒬 = 𝒩 ⋊ ℳ`, one has
 `G(E) = 𝒢(O)Q(E)` and `𝒢(O) ∩ Q(E) = 𝒬(O) = 𝒩(O)ℳ(O)`. This is the local statement
-"`G(F_v) = K_v P(F_v)` with `K_v ∩ P(F_v) = P(O_v)`" that AdelicAlgebraicGroups AA.3 assembles at
+"`G(F_v) = K_v P(F_v)` with `K_v ∩ P(F_v) = P(O_v)`" that AdelicAlgebraicGroups Layer 3 assembles at
 almost all places of a number field, where its model is reductive and hyperspecial. In
 *BruhatTits.Decomposition*, define `parabolicOfVector` as `P_v = M_v U_v` (generated by `M_v` of
 `leviOfVector` and `U_v(K)`; it differs from Tau Ceti's dynamic `TauCeti.Cocharacter.parabolic` in
@@ -5984,7 +6079,7 @@ local field (hence infinite), `G(E)^+ = G(E)`, that is `W(E,G) = 1` (Platonov 19
 [Prasad–Raghunathan] in general). Third, consequently `G(E)` has no proper subgroup of finite index:
 a finite-index subgroup contains a normal one, which by the first two statements is central or
 everything, and the centre is finite; this is the input for the elimination of arithmetic
-finite-index closures in AdelicAlgebraicGroups AA.4. Fourth, for `G` anisotropic `G(K)^+ = 1`, and for
+finite-index closures in AdelicAlgebraicGroups Layer 4. Fourth, for `G` anisotropic `G(K)^+ = 1`, and for
 `G` not simply connected the second statement fails: `W(E, PGL_2) = E^×/(E^×)²`, and
 `GL_2(E)^+ = SL_2(E)`. In *BruhatTits.Decomposition*, define `plusSubgroup` as `G(K)^+`; prove
 *plusSubgroup_normal* (it is normal), `unipotentRadical_le_plusSubgroup` (the rational points of every
@@ -6553,15 +6648,15 @@ over `ℤ`), `dualGroup_reductive_fibres` (`Ĝ_k` is connected reductive for eve
 its root subgroups and torus; smoothness and reductive fibres from the integral charts; uniqueness
 of the pinned group); Mathlib `CommHopfAlgCat`; Tau Ceti
 `TauCeti.DiagonalizableGroup.pointsMulEquiv`, `AlgHom.mapValue`.
-ChevalleyGroups §C2 / Root subgroups for every root states the semisimple Chevalley special case
+ChevalleyGroups §2.4 / Root subgroups for every root states the semisimple Chevalley special case
 of the closed root-immersion interface, to be reconciled after identifying its constructed datum
 with the flipped datum.
-ChevalleyGroups §C2 / The torus states the semisimple torus-inclusion special case, to be reconciled
+ChevalleyGroups §2.5 / The torus states the semisimple torus-inclusion special case, to be reconciled
 by identifying its numbered weight lattice with `X_*(T)`.
-ChevalleyGroups §C2 / The torus also states the all-root conjugation equation in that special case,
-to be reconciled by matching its root characters with the flipped roots `α^∨` and its root
-coordinates with ours, with the non-simple sign cancelling in conjugation.
-ChevalleyGroups §C4 / Fibres and Generality states the semisimple smoothness and connected-fibre
+ChevalleyGroups §2.6 / The pinning equation states the all-root conjugation equation in that
+special case, to be reconciled by matching its root characters with the flipped roots `α^∨` and
+its root coordinates with ours, with the non-simple sign cancelling in conjugation.
+ChevalleyGroups §4.3 / Fibres and Generality states the semisimple smoothness and connected-fibre
 special case, to be reconciled through ReductiveGroups §9B's identification of its construction
 before applying the abstract reductivity conclusions.
 *Lean:* none (README-only).
@@ -6910,17 +7005,17 @@ layers 7 and 9; ClassFieldTheory layer 9 for the Weil group; Mathlib `RootPairin
 
 ## Downstream consumers
 
-AdelicAlgebraicGroups consumes RG2.0 (AA.0–AA.1: the evaluation topology
+AdelicAlgebraicGroups consumes RG2.0 (AdelicAlgebraicGroups Layers 0–1: the evaluation topology
 `PointTopology.instTopologicalSpaceWithConv`, the `T2Space`, `TotallyDisconnectedSpace`,
 `LocallyCompactSpace` and `SecondCountableTopology` instances, *PointTopology.isTopologicalGroup*, the compact open integral
 points *PointTopology.isOpenEmbedding_integralPoints* and `compactSpace_integralPoints`, and the
-congruence subgroups *CongruenceSubgroup.subgroup*; AA.2.4: *smooth-group-analytic-charts*
-with its tangent and Haar-Jacobian comparisons), RG2.0a (AA.1: `WeilRestriction.functor`,
+congruence subgroups *CongruenceSubgroup.subgroup*; AdelicAlgebraicGroups §2.4: *smooth-group-analytic-charts*
+with its tangent and Haar-Jacobian comparisons), RG2.0a (AdelicAlgebraicGroups Layer 1: `WeilRestriction.functor`,
 *WeilRestriction.Res*, *WeilRestriction.homEquiv*, *WeilRestriction.ResHopf* with
 *WeilRestriction.instHopfAlgebraRes*, *WeilRestriction.pointsMulEquiv*, *WeilRestriction.mapHopf*
 and the Deligne torus), the integral Iwasawa decomposition of RG2.4
-(AA.3: `G(F_v) = K_v P(F_v)` with `K_v ∩ P(F_v) = P(O_v)` at almost all places) and the Kneser–Tits
-consequence that `G(E)` has no proper subgroup of finite index (AA.4). AA.2.2 consumes RG2.4
+(AdelicAlgebraicGroups Layer 3: `G(F_v) = K_v P(F_v)` with `K_v ∩ P(F_v) = P(O_v)` at almost all places) and the Kneser–Tits
+consequence that `G(E)` has no proper subgroup of finite index (AdelicAlgebraicGroups Layer 4). AdelicAlgebraicGroups §2.2 consumes RG2.4
 `LocalIntegration.modularCharacter_eq_adjointModulus` and *parabolic-adjoint-determinant*.
 It states the adelic and `F_v` instances of RG2.0 and RG2.0a itself.
 SmoothRepresentationsOfLocalGroups consumes the local
@@ -6937,6 +7032,9 @@ hyperspecial vertices and tame realizations of RG2.3, and the admissible sets of
 roadmaps on types for tame groups (Adler–Roche forms, tameness of tori), z-embeddings and central
 pushouts `G ×_Z T`, affine Grassmannians and local models cite RG2.2–RG2.5 for the building, the
 Moy–Prasad filtrations, the Iwahori–Weyl combinatorics and the L-group.
+ShimuraVarietiesPartII §5.4 uses RG2.3.10 (*fixer-stable-lattices*) for a lattice to which a Hodge
+embedding over `ℚ_p` extends from the full fixer scheme of a very special point.
+GanGrossPrasadUnitaryGroups §§1.1, 1.3 and 3.4 use RG2.0a.4 (*etale-hermitian-modules*, *unitary-group-scheme*), and SmoothRepresentationsOfLocalGroups §SR.3.5 uses it for unitary groups.
 
 ## Scope and ownership
 
@@ -7202,13 +7300,17 @@ consumes these objects; RG2.1.2 states from the coordinate Hopf algebra the maxi
 relative roots, root subgroups, coroots, centralizer, normalizer and absolute root datum that it
 uses, without their structure theory; no parabolic is defined, and the dual group of RG2.5 is
 layer 9's Chevalley–Demazure construction applied to the flipped based root datum.
+ReductiveGroups §1.1 supplies the comodule/action dictionary over a commutative ring with flat
+coordinate Hopf algebra, which RG2.3.10 (*fixer-stable-lattices*) applies over `O` to turn an
+`O(𝒢_x)`-subcomodule lattice `Λ` into a morphism `𝒢_x → GL(Λ)`.
 
 ### From TauCetiRoadmap.LocalFieldsRamification
 
-Layer 0 supplies finite extensions of a local field and the extension of the valuation; layer 2
-the maximal unramified extension with its Frobenius (which RG2.0 completes to `Ĕ`); layer 3 tame
-ramification, used for the tame descent of buildings, quasi-tame groups and the
-tame realization of stabilizers.
+Tau Ceti's declarations listed under that roadmap's *Exact supplier contracts* supply finite
+extensions of a local field and the extension of the valuation (*Finite extensions*), the maximal
+unramified extension with its Frobenius (which RG2.0 completes to `Ĕ`; *Unramified extensions*)
+and tame ramification (`TauCeti.IsTamelyRamified` and *Ramified extensions*), the last used for the
+tame descent of buildings, quasi-tame groups and the tame realization of stabilizers.
 
 ### From TauCetiRoadmap.ModularCurves
 
@@ -7290,6 +7392,9 @@ prove these inputs in the validity range of the ordinary and graph-twisted finit
   arXiv:1810.04198v2. https://arxiv.org/abs/1810.04198
 - [Fintzen MP] Jessica Fintzen, *On the Moy–Prasad filtration*, J. Eur. Math. Soc. 23 (2021),
   4009–4063; arXiv:1511.00726v4. https://arxiv.org/abs/1511.00726
+- [GGP] Wee Teck Gan, Benedict H. Gross, Dipendra Prasad, *Symplectic local root numbers, central
+  critical L-values, and restriction problems in the representation theory of classical groups*,
+  arXiv:0909.2999v1 (2009), §2, pp. 5–7. https://arxiv.org/abs/0909.2999v1
 - [Garrett] Paul Garrett, *Buildings and Classical Groups*, Chapman & Hall (1997).
 - [Geck–Iancu] Meinolf Geck, Lacrimioara Iancu, *Coxeter groups and automorphisms*,
   arXiv:1412.5428v1 (2014). https://arxiv.org/abs/1412.5428
@@ -7374,6 +7479,8 @@ prove these inputs in the validity range of the ordinary and graph-twisted finit
   author preprint (40-page version). https://www.mi.uni-koeln.de/mi/Forschung/Rapoport/redshi.pdf
 - [Richarz] Timo Richarz, *On the Iwahori–Weyl group*, Bull. Soc. Math. France 144 (2016), 117–124;
   arXiv:1310.4635v1. https://arxiv.org/abs/1310.4635
+- [Scharlau] Winfried Scharlau, *Quadratic and Hermitian Forms*, Grundlehren der mathematischen
+  Wissenschaften 270, Springer (1985), Chapter 7. https://doi.org/10.1007/978-3-642-69971-9
 - [Serre] Jean-Pierre Serre, *Arbres, amalgames, SL₂*, Astérisque 46, Société Mathématique de
   France (1977); English translation *Trees*, Springer (1980). Page numbers are those of the Numdam
   scan.

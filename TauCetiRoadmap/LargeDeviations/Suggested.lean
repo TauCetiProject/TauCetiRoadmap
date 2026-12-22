@@ -121,6 +121,39 @@ theorem LargeDeviationPrinciple.exists_pos_eventually_log_le {μ : ℕ → Measu
     ∃ c : ℝ, 0 < c ∧
       ∀ᶠ n in atTop, ((a n)⁻¹ : ℝ) * ENNReal.log (μ n F) ≤ -(c : EReal) := sorry
 
+/-- **1.2** Scaling: multiplying `μₙ` by `cₙ` with `(a n)⁻¹ log cₙ → κ` shifts the rate by `-κ`. -/
+theorem LargeDeviationPrinciple.smul {μ : ℕ → Measure X} {a : ℕ → ℝ} {I : X → ℝ≥0∞}
+    (h : LargeDeviationPrinciple μ a I) {c : ℕ → ℝ≥0∞}
+    (hc : ∀ᶠ n in atTop, 0 < c n ∧ c n < ⊤) {κ : ℝ}
+    (hκ : Tendsto (fun n ↦ ((a n)⁻¹ : ℝ) * ENNReal.log (c n)) atTop (𝓝 (κ : EReal)))
+    {J : X → ℝ≥0∞} (hJ : ∀ x, (J x : EReal) = I x - κ) :
+    LargeDeviationPrinciple (fun n ↦ c n • μ n) a J := sorry
+
+/-- **1.2** The limit of the logarithm of the total mass, with no hypothesis on `a`. -/
+theorem LargeDeviationPrinciple.tendsto_log_measure_univ {μ : ℕ → Measure X} {a : ℕ → ℝ}
+    {I : X → ℝ≥0∞} (h : LargeDeviationPrinciple μ a I) :
+    Tendsto (fun n ↦ ((a n)⁻¹ : ℝ) * ENNReal.log (μ n univ)) atTop
+      (𝓝 (-(⨅ x, (I x : EReal)))) := sorry
+
+/-- **1.2** Renormalization of finite measures whose rate has a finite infimum `m`: the total
+masses are eventually positive and the normalized measures satisfy the principle with rate
+`I - m`. -/
+theorem LargeDeviationPrinciple.normalize {μ : ℕ → Measure X} [∀ n, IsFiniteMeasure (μ n)]
+    {a : ℕ → ℝ} {I : X → ℝ≥0∞} (h : LargeDeviationPrinciple μ a I) (hm : ⨅ x, I x < ⊤) :
+    (∀ᶠ n in atTop, 0 < μ n univ) ∧
+      LargeDeviationPrinciple (fun n ↦ (μ n univ)⁻¹ • μ n) a (fun x ↦ I x - ⨅ y, I y) := sorry
+
+/-- **1.2** Almost-sure convergence to the zeros of a good rate function, under summability of
+`exp(-δ a n)` for every `δ > 0`. The measurability of each `Y n` is needed: `Measure.map` of a
+map that is not almost everywhere measurable is the zero measure. -/
+theorem LargeDeviationPrinciple.ae_tendsto_infEDist_zero {Ω S : Type*} [MeasurableSpace Ω]
+    [PseudoMetricSpace S] [MeasurableSpace S] [OpensMeasurableSpace S] {P : Measure Ω}
+    [IsProbabilityMeasure P] {Y : ℕ → Ω → S} (hY : ∀ n, AEMeasurable (Y n) P) {a : ℕ → ℝ}
+    {I : S → ℝ≥0∞} (hI : IsGoodRateFunction I)
+    (h : LargeDeviationPrinciple (fun n ↦ P.map (Y n)) a I)
+    (hsum : ∀ δ : ℝ, 0 < δ → Summable fun n ↦ Real.exp (-δ * a n)) :
+    ∀ᵐ ω ∂P, Tendsto (fun n ↦ Metric.infEDist (Y n ω) {x | I x = 0}) atTop (𝓝 0) := sorry
+
 /-- **1.3** The principle of the largest term. -/
 theorem limsup_log_sum {ι : Type*} (s : Finset ι) (hs : s.Nonempty) (b : ι → ℕ → ℝ≥0∞)
     {a : ℕ → ℝ} (ha : Tendsto a atTop atTop) :

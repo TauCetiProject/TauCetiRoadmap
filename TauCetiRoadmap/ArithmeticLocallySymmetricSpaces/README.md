@@ -73,7 +73,7 @@ ALS.F.1–F.7; ALS.0.1–0.13; ALS.2.1–2.3; ALS.5a.1; ALS.2.11;
 ALS.1.1–1.6; ALS.2.4; ALS.1.7–1.8; ALS.2.5–2.10;
 ALS.3.1–3.8; ALS.3.11–3.12; ALS.3.9–3.10; ALS.3.13–3.14;
 ALS.5a.2–5a.4; ALS.4.1–4.7; ALS.4.9; ALS.4.10; ALS.4.8;
-ALS.4.11–4.13; ALS.5a.5–5a.6; ALS.5b.1–5b.9; ALS.6.1–6.4.
+ALS.4.11–4.15; ALS.5a.5–5a.6; ALS.5b.1–5b.9; ALS.6.1–6.5.
 ```
 
 Thus the Borel–Serre bordification, its compact quotients and the manifold-with-boundary bridge
@@ -566,8 +566,8 @@ LocallySymmetric.EquivariantSheaf.invariantSectionsWithSupport — closed suppor
 and their derived localization triangle. Discrete `derivedSections` is defined for every `X`.
 
 *Needs:* ALS.F.3; Mathlib `CategoryTheory.Adjunction.map_injective`;
-SmoothRepresentationsOfLocalGroups SR.0 (smooth representations) and SR.0d.2
-(`derived-invariants`).
+SmoothRepresentationsOfLocalGroups Layer SR.0 (smooth representations) and
+SmoothRepresentationsOfLocalGroups §SR.0d.2 (`derived-invariants`).
 
 **Checks.**
 
@@ -607,6 +607,11 @@ left-invariant forms and `C^•(𝔥, W)`. The statement assumes `E` of characte
 with Lie algebra `𝔨`, and `W` smooth for the invariant-forms comparison. ([HR15, §3.1.1, pp.
 15–16]; [Fra98, §2.3, (16)–(17), p. 197])
 
+*In Tau Ceti:* the absolute complex and its cohomology are
+`TauCeti.LieModule.Cohomology.cochainComplex` and `TauCeti.LieModule.Cohomology.cohomology`, with
+base change `TauCeti.LieModule.Cohomology.cochainComplexBaseChangeIso`;
+LocallySymmetric.lieCochains is that complex.
+
 The API: LocallySymmetric.lieCochains — `C^•(𝔤, V)` and `H^•(𝔤, V)`;
 LocallySymmetric.lieCochains.relative — `C^•(𝔤, K; W)` and `H^•(𝔤, K; W)`;
 LocallySymmetric.lieCochains.baseChange — compatibility with extension of scalars;
@@ -615,8 +620,9 @@ LocallySymmetric.lieCochains.invariantForms — `H`-invariant `W`-valued forms o
 
 *Needs:* Mathlib `LieModule.Cohomology`, `LieAlgebra`, `LieModule`;
 ALS.F.1;
-RepresentationTheory/LieGroups, Layer 2; DifferentialGeometry, Layers 0 and 6 (forms and the de Rham
-complex).
+RepresentationTheory/LieGroups, Layer 2; SmoothBundlesConnections §B1.4 (the smooth quotient `H/K`
+by a closed subgroup); DifferentialGeometry, Layers 0 and 6 (forms and the de Rham complex) and
+DifferentialGeometry §§1.1 and 1.3 (the exterior derivative of forms with values in a fixed space).
 
 **Checks.**
 
@@ -743,7 +749,7 @@ LocallySymmetric.cohomologicalRepresentation.twist_cAlgebraic — (iv).
 
 *Needs:* ALS.F.5; ALS.F.6;
 RepresentationTheory/LieHighestWeight,
-Layers 4, 5, 7 and 9. Within this target the compatible-module conventions and the finite-fibre
+Layers 5 (duality), 7 and 9, and Tau Ceti's highest-weight classification (`TauCeti.existsUnique_isDominantIntegral_highestWeight_of_finiteDimensional_irreducible`) and complete reducibility (`TauCeti.exists_isCompl_of_isKilling`). Within this target the compatible-module conventions and the finite-fibre
 theorem precede the fixed-weight finiteness conclusion. Algebraic coefficients and Wigner's lemma
 precede the specialized cuspidal degree and twisting results (iii)–(iv), whose proofs are targets
 of this section with the cited sources.
@@ -785,9 +791,11 @@ of this section with the cited sources.
 ### Dependencies
 
 Mathlib (`DerivedCategory`, `CategoryTheory.Sheaf.H`, `LieModule.Cohomology`, `Module.Projective`);
-RepresentationTheory/LieGroups, Layers 2 and 9; RepresentationTheory/LieHighestWeight, Layers 4, 5,
-7 and 9; DifferentialGeometry, Layers 0 and 6; AdelicAlgebraicGroups §§1.3–1.4, 2.1, 3.4, 3.6;
-ALS.F.4; SmoothRepresentationsOfLocalGroups SR.0 and SR.0d.2.
+RepresentationTheory/LieGroups, Layers 2 and 9; RepresentationTheory/LieHighestWeight, Layers 5,
+7 and 9; Tau Ceti (`TauCeti.existsUnique_isDominantIntegral_highestWeight_of_finiteDimensional_irreducible`,
+`TauCeti.exists_isCompl_of_isKilling`); DifferentialGeometry, Layers 0 and 6 and DifferentialGeometry §§1.1 and 1.3;
+SmoothBundlesConnections §B1.4; AdelicAlgebraicGroups §§1.3–1.4, 2.1, 3.4, 3.6; ALS.F.4;
+SmoothRepresentationsOfLocalGroups Layer SR.0 and SmoothRepresentationsOfLocalGroups §SR.0d.2.
 
 ## Layer ALS.0: Symmetric spaces, arithmetic quotients and local geometry
 
@@ -809,14 +817,14 @@ involutions of the
 factors `G_{F_v}`. Its fixed group `K_θ = G(F_∞)^θ` is the associated maximal compact subgroup (see
 ALS.0.3). The statement assumes: `H` connected linear algebraic group
 over `ℝ` (reductive for existence); `G` connected reductive over a number field `F`. Rational
-and restriction-of-scalars existence uses AdelicAlgebraicGroups AA.3.7 and the comparison below;
+and restriction-of-scalars existence uses AdelicAlgebraicGroups §3.7 and the comparison below;
 existence over arbitrary real groups is owned here. ([Mil17, §1,
 definition (9), p. 15]; [Mil17, §1, Theorem 1.16, p. 15]; [Mil17, §1, Example 1.17(a)–(c), p. 15])
 
 The API: `IsCartanInvolution` — The predicate on an involution `θ` of `G_ℝ`: the
 twisted real form `G^(θ)(ℝ)` is compact; `IsCartanInvolution.exists` — Every
 connected reductive group over `ℝ` has a Cartan involution (Satake; Milne Theorem 1.16),
-with the rational case obtained from AA.3.7;
+with the rational case obtained from AdelicAlgebraicGroups §3.7;
 `IsCartanInvolution.conj` — Any two Cartan involutions `θ, θ′` of `G` differ by `ad(g)`
 for some `g ∈ G(ℝ): θ′ = ad(g) ∘ θ ∘ ad(g)⁻¹`; LocallySymmetric.IsCartanInvolution.transposeInverse
 — If `G ⊂ GL_n` is stable under `g ↦ gᵗ`, then `g ↦ (gᵗ)⁻¹` restricts to a Cartan involution of `G`;
@@ -828,15 +836,28 @@ involution is Cartan iff `(X, Y) ↦ −B(X, dθ(Y))` is positive definite. For 
 criterion tests only the derived subgroup; compactness of the twisted central torus is a separate
 condition.
 
-`Suggested.lean` defines `IsCartanInvolution` on Tau Ceti's finite-type coordinate Hopf algebras,
-that is, on affine real algebraic groups, by compactness of the twisted complex points in the
-evaluation topology, which for finite type is the usual topology on complex points. Its
+*In Tau Ceti:* `TauCeti.IsCartanInvolution`, the same predicate on every real coordinate Hopf
+algebra, finite type not assumed; for the transpose-inverse item,
+`TauCeti.GeneralLinear.isCartanInvolution_inverseTransposeCoordinateIso` (`GL_n`),
+`TauCeti.GeneralLinear.toConv_comp_inverseTransposeCoordinateIso_eq_self_iff` (its fixed points are
+the orthogonal matrices) and `TauCeti.GeneralLinear.isCartanInvolution_inverseTransposeQuotientIso`
+(a closed subgroup of `GL_n` stable under transpose); for the product item,
+`TauCeti.isCartanInvolution_tensorProductCongr_iff`; for the Checks below,
+`TauCeti.SpecialLinear.isCartanInvolution_innerConjugationIso_S_inv` (`SL_2`),
+`TauCeti.isCartanInvolution_refl_iff` (the identity is Cartan exactly when the real points are
+compact) and `TauCeti.GeneralLinear.not_isCartanInvolution_refl` (`GL_n`, `n ≠ 0`). Existence,
+conjugacy, the restriction-of-scalars clause of the product item, the Killing-form criterion and
+the fact that the identity is the only Cartan involution when `G(ℝ)` is compact are not among them.
+
+`Suggested.lean` uses Tau Ceti's `TauCeti.IsCartanInvolution` on finite-type coordinate Hopf
+algebras, that is, on affine real algebraic groups, where it asks compactness of the twisted complex
+points in the evaluation topology, which for finite type is the usual topology on complex points. Its
 `IsCartanInvolution.exists` states existence for every connected reductive real algebraic group,
 and `IsCartanInvolution.conj` states conjugacy by a real point. The latter uses Tau Ceti's
 `CommHopfAlgCat.innerConjugationIso`, retaining the contravariance of coordinate pullback.
 
 *Needs:* Mathlib `Matrix.GeneralLinearGroup`; RepresentationTheory/LieGroups, Layer 9;
-AdelicAlgebraicGroups AA.3.7 (rational inverse-adjoint data and existence).
+AdelicAlgebraicGroups §3.7 (rational inverse-adjoint data and existence).
 
 **Checks.**
 
@@ -853,18 +874,18 @@ AdelicAlgebraicGroups AA.3.7 (rational inverse-adjoint data and existence).
 For a connected reductive `ℚ`-group `𝐆` and a specified real algebraic involution `θ` of `𝐆_ℝ`,
 prove that `IsCartanInvolution θ` holds exactly when there are a faithful rational matrix
 representation `ρ` and a positive definite real symmetric form `b` satisfying
-`ρ(θ(g)) = b⁻¹ρ(g⁻¹)ᵀb` on every real coefficient algebra, the datum of AA.3.7. Forward from the
+`ρ(θ(g)) = b⁻¹ρ(g⁻¹)ᵀb` on every real coefficient algebra, the datum of AdelicAlgebraicGroups §3.7. Forward from the
 inverse-adjoint equation, the twisted real points embed as a closed subgroup of `U(b)`, hence are
 compact. Conversely, apply the transpose-stable realization to a faithful rational representation
 base changed to `ℝ`; conjugacy of Cartan involutions transports its positive form to the specified
 `θ`. The comparison preserves `θ` itself and identifies both compact subgroups with the literal
 `Fix(θ)`, including all components. It preserves `A_𝐆`, `A_∞` and `𝔞_G`; `θ` acts by inversion on
-the split central torus. Apply AA.3.7 to `Res_{F/ℚ}G` for number-field existence. The Lie adapter
+the split central torus. Apply AdelicAlgebraicGroups §3.7 to `Res_{F/ℚ}G` for number-field existence. The Lie adapter
 ALS.0.2 and the horospherical coordinates of ALS.2.1 consume this same datum.
-([Mil17, §1, Theorem 1.16 and Example 1.17(b)–(c), p. 15]; AdelicAlgebraicGroups AA.3.7)
+([Mil17, §1, Theorem 1.16 and Example 1.17(b)–(c), p. 15]; AdelicAlgebraicGroups §3.7)
 
-*Needs:* the predicate and conjugacy API above; AdelicAlgebraicGroups AA.3.7. This bridge is owned
-here; rational inverse-adjoint existence is owned by AA.3.7.
+*Needs:* the predicate and conjugacy API above; AdelicAlgebraicGroups §3.7. This bridge is owned
+here; rational inverse-adjoint existence is owned by AdelicAlgebraicGroups §3.7.
 
 **Checks.**
 
@@ -873,7 +894,7 @@ here; rational inverse-adjoint existence is owned by AA.3.7.
   twist is `U(2)`.
 - For the split central `G_m`, `θ(a) = a⁻¹`, the fixed compact is `{±1}`, and the positive real
   component lies in `exp(𝔭)`; identity has noncompact twist and satisfies neither presentation.
-- For `SL₂` and the upper Borel, the AA.3.7 datum with `b = 1` gives `SO(2)` in both the imported
+- For `SL₂` and the upper Borel, the AdelicAlgebraicGroups §3.7 datum with `b = 1` gives `SO(2)` in both the imported
   Siegel coordinates and the symmetric-space basepoint. ALS.2.1 uses its `θ`-stable Levi; changing
   to a conjugate compact requires transporting the whole datum and coordinates together.
 
@@ -883,7 +904,7 @@ Prove LocallySymmetric.realPoints_cartanDatum. Let `G` be connected reductive ov
 `F` and `𝐆 = Res_{F/ℚ} G` (AdelicAlgebraicGroups §1.4). Then `G(F_∞) = 𝐆(ℝ) = ∏_{v|∞} G(F_v)` is a
 real Lie group with finitely many connected components whose Lie algebra is `𝔤 = Lie(𝐆) ⊗_ℚ ℝ`
 (ALS.F.1). For the specified Cartan involution `θ` of
-`𝐆_ℝ`, identified with the AA.3.7 datum by ALS.0.1, the differential `dθ` is
+`𝐆_ℝ`, identified with the AdelicAlgebraicGroups §3.7 datum by ALS.0.1, the differential `dθ` is
 an involution of `𝔤`
 with eigenspace decomposition `𝔤 = 𝔨 ⊕ 𝔭`, the fixed group `K_θ = G(F_∞)^θ` has Lie algebra `𝔨`, and
 `(G(F_∞), K_θ, θ)` is a real reductive group in the sense of RepresentationTheory/LieGroups, Layer
@@ -1228,7 +1249,7 @@ Over an arbitrary local ring these preimages modulo the maximal ideal are the gr
 the valuation ring of a nonarchimedean local field. The pullback of the upper triangular
 congruence subgroup to `SL_2(ℤ)` agrees with Mathlib's classical `Γ₀(N)` for every natural number `N`.
 
-*Needs:* ALS.0.6; ReductiveGroupsPartII RG2.3.3 (parahoric and Iwahori
+*Needs:* ALS.0.6; ReductiveGroupsPartII §§RG2.3.3 (parahoric and Iwahori
 subgroups), RG2.3.5 (lattice-chain stabilizers) and the examples of Layer RG2.3
 (`classical-level-subgroups`); Mathlib `Matrix.GeneralLinearGroup`, `Matrix.GeneralLinearGroup.map`;
 Tau Ceti `TauCeti.upperTriangularGroup`, `TauCeti.upperUnitriangularGroup`.
@@ -1379,7 +1400,7 @@ AdelicAlgebraicGroups §4.3 (`Neat.IsNeatAut`); ALS.0.11.
 ### Dependencies
 
 Layer ALS.F (ALS.F.1); AdelicAlgebraicGroups §§1.3–1.4, 2.1, 3.1–3.4, 3.6, 4.3–4.5, 5.2;
-RepresentationTheory/LieGroups, Layer 9; ReductiveGroupsPartII RG2.3.3, RG2.3.5 and the examples of
+RepresentationTheory/LieGroups, Layer 9; ReductiveGroupsPartII §§RG2.3.3, RG2.3.5 and the examples of
 Layer RG2.3; AlgebraicTopology, Stage 6; Mathlib (`ProperlyDiscontinuousSMul`,
 `ContractibleSpace`, `UpperHalfPlane`, `CongruenceSubgroup.Gamma0`, `Matrix.GeneralLinearGroup`);
 Tau Ceti (`TauCeti.LocalCoefficientSystem`, `TauCeti.upperTriangularGroup`,
@@ -1847,7 +1868,7 @@ subgroup of `𝐆` (equivalently an `F`-parabolic of `G`) with unipotent radical
 quotient `L_P = P/N_P`. Let `S_P` be the maximal `ℚ`-split central torus of the Levi quotient `L_P`,
 modulo the image of
 the maximal `ℚ`-split central torus of `𝐆` (equivalently the split-radical quotient `Rd(P)/(R_u(P)·Rd(𝐆))`
-in NT16's convention), and `A_P = S_P(ℝ)°`. At the basepoint use the AA.3.7 Cartan datum identified
+in NT16's convention), and `A_P = S_P(ℝ)°`. At the basepoint use the AdelicAlgebraicGroups §3.7 Cartan datum identified
 in ALS.0.1, with the same fixed compact as the imported Siegel coordinates; transport it by the
 action of `𝐆(ℝ)` at other points.
 For `x ∈ X^G` let `L′_x ⊂ P_ℝ` be the unique Levi subgroup
@@ -2379,7 +2400,7 @@ of the representatives, with the degree formula on the trivial module given belo
 `HeckeCosetModule.instRingHeckeRing`; Tau Ceti `HeckeCoset.degree_eq_relIndex`; Tau Ceti
 `LeftCosetModule.deg`, `LeftCosetModule.degree_smul_eq_deg` (degree action on coefficient sums,
 used on the trivial module in hecke_degree_eq_index); Tau Ceti `HeckeCoset.heckeSum`;
-SmoothRepresentationsOfLocalGroups SR.1.1 (Haar measures and convolution Hecke algebras) and SR.1.2
+SmoothRepresentationsOfLocalGroups §§SR.1.1 (Haar measures and convolution Hecke algebras) and SR.1.2
 (`permutation-hecke-algebra`, `hecke-ring-comparison`); Mathlib `DerivedCategory`.
 
 **Checks.**
@@ -2816,9 +2837,9 @@ Lemma 2.1.4, p. 11]; [CN23, §2.1.2, Lemma 2.1.5, p. 11])
 *Needs:* ALS.3.3; ALS.0.9;
 ALS.2.3; ALS.F.4 (equivariant
 sheaves for locally profinite groups and discrete groups, smooth sections on compact spaces, preservation of
-injectives); ALS.F.3; SmoothRepresentationsOfLocalGroups SR.0 (smooth
-representations) and SR.0d.2 (`derived-invariants`, the derived invariants of the smooth derived
-category).
+injectives); ALS.F.3; SmoothRepresentationsOfLocalGroups Layer SR.0 (smooth
+representations) and SmoothRepresentationsOfLocalGroups §SR.0d.2 (`derived-invariants`, the derived
+invariants of the smooth derived category).
 
 **Checks.**
 
@@ -2851,7 +2872,7 @@ no assertion that the integral limit is an object of the smooth discrete categor
 assumes precisely these coefficient, good-level and finite-model hypotheses.
 ([CN23, §2.1.2, after Remark 2.1.10 and footnote 7, p. 14]; [CN23, §5.5, coefficient set-up, p. 79, and Lemma 5.5.1, p. 80])
 
-*Needs:* the smooth comparison above; ALS.1.6–1.7; ALS.2.4; ALS.3.4 and ALS.3.9 (compatible strict
+*Needs:* the smooth comparison above; ALS.1.6–ALS.1.7; ALS.2.4; ALS.3.4 and ALS.3.9 (compatible strict
 Hecke complexes, coefficient change and supports). The fixed-level coefficient-limit comparison
 is a target here.
 
@@ -3072,8 +3093,8 @@ ALS.0.10.
 ### Dependencies
 
 Layers ALS.F and ALS.0–ALS.2; IntegralHeckeAndGaloisDeterminants, Layer 2;
-SmoothRepresentationsOfLocalGroups SR.0, SR.0d.2, SR.1.1 and SR.1.2; ClassFieldTheory, Layers 7, 10
-and 11; AdelicAlgebraicGroups §4.5; ProfiniteCohomology, Layer 10;
+SmoothRepresentationsOfLocalGroups Layer SR.0 and SmoothRepresentationsOfLocalGroups §§SR.0d.2,
+SR.1.1 and SR.1.2; ClassFieldTheory, Layers 7, 10 and 11; AdelicAlgebraicGroups §4.5; ProfiniteCohomology, Layer 10;
 ALS.F.4; AlgebraicTopology, Stages 5 and 6; Mathlib (`IsHeckeTriple`,
 `HeckeCoset`, `HeckeRing`, `Subgroup.relIndex`); Tau Ceti (`HeckeCosetModule.instRingHeckeRing`,
 `HeckeCoset.degree_eq_relIndex`).
@@ -3249,28 +3270,61 @@ H^q(𝔫_E, V_λ) ≅ ⊕_{w ∈ W^P, ℓ(w) = q} V^M_{w·λ},
 
 multiplicity free, where the left side is the cohomology of the absolute Chevalley–Eilenberg complex
 over `E` with the coefficient action of `M` tensored with the contragredient action on `∧^• 𝔫_E`.
-Over `ℂ` this is Kostant's theorem, owned here and proved by Kostant's Laplacian argument on
-`∧^• 𝔫 ⊗ V_λ` ([Kos61]). For general `E` the proof descends: choose a subfield `E₀ ⊂ E` finitely
-generated over `ℚ` over which `T`, `B` and `P` are defined and `T` is split; then `V_λ`, the
-`M`-action and the cochains `Hom(∧^q 𝔫, V_λ)` are defined over `E₀`, and `E₀` embeds in `ℂ`, being
-of
-finite transcendence degree over `ℚ` (an arbitrary characteristic-zero `E` need not embed in `ℂ`).
-The finite-dimensional cochain complexes commute with the base changes `E₀ → ℂ` and `E₀ → E`
-(ALS.F.5) compatibly with `M`; algebraic representations of the split reductive `M`
-in characteristic zero are semisimple with absolutely irreducible simple objects `V^M_μ` defined
-over
-`E₀` (ALS.F.7), and the multiplicity of `V^M_μ` is unchanged by
-base change. The statement
-includes the centre of `M`: the full Levi weight `w·λ` is kept. No statement over `𝒪_E` or in
-positive characteristic is made. The statement assumes `E` of characteristic zero splitting `𝐆`,
-with the torus, Borel and `P` defined over `E` and compatible. ([HR15, §4.2.3, (4.5), p. 27],
-after [Kos61])
+The statement includes the centre of `M`: the full Levi weight `w·λ` is kept. No statement over
+`𝒪_E` or in positive characteristic is made. The statement assumes `E` of characteristic zero
+splitting `𝐆`, with the torus, Borel and `P` defined over `E` and compatible. ([HR15, §4.2.3, (4.5),
+p. 27], after [Kos61])
 
-*Needs:* ALS.F.5 (absolute cochains and base change);
-ALS.F.7 (algebraic weights);
-RepresentationTheory/LieHighestWeight,
-Layers 4, 5, 7 and 9 (highest weights, complete reducibility, the Casimir element and Weyl group
-combinatorics).
+This is the finite-type case of the Garland–Lepowsky theorem, owned by the
+CohomologyOfGroupSchemesAndCurrentAlgebras roadmap (§4.4, its cohomological form with coefficients
+in finite type, over every field of characteristic zero); nothing here reproves Kostant's Laplacian
+computation. Derive it as follows; only the split connected reductive group `𝐆_E` is used.
+
+1. *The Lie algebra as a Kac–Moody algebra.* Let `Δ` be the roots of `T` on `𝔤_E = Lie(𝐆_E)`,
+   `{α_i}_{i ∈ I}` the simple roots of `B` and `α_i^∨` the simple coroots (ReductiveGroups 7.2);
+   `A = (⟨α_j, α_i^∨⟩)` is a Cartan matrix of finite type. `H_ℚ = X_*(T) ⊗ ℚ` with `h_i = α_i^∨` and
+   the `α_i` is a rational realization of `A` (KacMoody 0.2), minimal exactly when `𝐆_E` is
+   semisimple, with weight lattice `X^*(T)` and coweight lattice `X_*(T)` (KacMoody 0.3); its base
+   change to `E` is `𝔱 = Lie(T)`, with `h_i` becoming `dα_i^∨(1)` (ReductiveGroups 7.6).
+   ReductiveGroups 7.6 makes the root spaces lines with `[𝔤_α, 𝔤_{−α}] = E·dα^∨(1)` and, `E` having
+   characteristic zero, makes `[𝔤_E, 𝔤_E]` semisimple with splitting Cartan subalgebra
+   `span(h_i)`, roots the restrictions of the `α ∈ Δ` and coroots the `dα^∨(1)`, and gives
+   `𝔤_E = [𝔤_E, 𝔤_E] ⊕ 𝔠` with `𝔠 = ⋂_i ker α_i ⊆ 𝔱` (`A` is invertible, so
+   `𝔱 = span(h_i) ⊕ 𝔠`). Choosing root vectors `e_i ∈ 𝔤_{α_i}`, `f_i ∈ 𝔤_{−α_i}` with
+   `[e_i, f_i] = h_i` therefore identifies `𝔤_E` with the Kac–Moody algebra `𝔤(A)` on `𝔱`,
+   compatibly with `𝔱`: on derived algebras by Serre's theorem (`TauCeti.serreLiftEquiv`, whose
+   domain `Matrix.ToLieAlgebra E b.cartanMatrixᵀ`, for the base `b` formed by the restrictions of
+   the `α_i`, is `Matrix.ToLieAlgebra E A`, since Mathlib's `RootPairing.Base.cartanMatrix` has
+   entries `⟨α_i, α_j^∨⟩`) and KacMoody 1.1's comparison with `Matrix.ToLieAlgebra`, and on the
+   centre by KacMoody 1.1's central splitting.
+2. *The parabolic.* Let `J ⊆ I` be the simple roots of `M`. Then `Lie(M_E) = 𝔤_J` and
+   `𝔫_E = 𝔲_J` (ReductiveGroups 7.6: the roots of `T` on `Lie(M)` are `Δ_J`, those on `Lie(N)` are
+   `Δ⁺ ∖ Δ_J`). The Weyl group of `(𝐆_E, T)` is that of the realization with the same length
+   function (ReductiveGroups 7.2, KacMoody 2.1), and `W^P` is literally `ᴶW`. The `ρ` here satisfies
+   `ρ(h_i) = 1`, and `w·λ` does not depend on the values of `ρ` on `𝔠`, because
+   `ρ − wρ = Σ_{β ∈ Φ_w} β` depends only on the `ρ(h_i)` (CohomologyOfGroupSchemesAndCurrentAlgebras
+   §4.4, for `w ∈ ᴶW`). In particular `w·λ = wλ − Σ_{β ∈ Φ_w} β ∈ X^*(T)`.
+3. *Coefficients.* `λ ∈ X^*(T)` is dominant, and the differential of `V_λ` is a simple
+   finite-dimensional `𝔤_E`-module generated by a highest weight vector of weight `λ` (ALS.F.7(i)),
+   hence `L(λ)` of KacMoody 3.1. CohomologyOfGroupSchemesAndCurrentAlgebras §4.4 gives
+   `H^q(𝔫_E, V_λ) ≅ ⊕_{w ∈ ᴶW, ℓ(w) = q} L_J(w·λ)` as `𝔤_J`-modules, on Tau Ceti's
+   Chevalley–Eilenberg complex, which is the absolute complex of ALS.F.5.
+4. *From `𝔤_J`-modules to `M_E`-representations.* The `M_E`-action on the cochains is algebraic, its
+   differential is the `𝔤_J`-action of step 3, and the differential of the induced action on
+   cohomology is the induced `𝔤_J`-action. Algebraic representations of the split connected
+   reductive `M_E` are semisimple in characteristic zero (ReductiveGroups 6.2), with simple objects
+   the `V^M_μ`, `μ ∈ X^*(T)` `M`-dominant (ReductiveGroups 10B; ALS.F.7(i)), and the differential of
+   `V^M_μ` is `L_J(μ)` (as in step 3, for the Levi datum). Since `X^*(T) → 𝔱^*` is injective in
+   characteristic zero, the `L_J(μ)` are pairwise non-isomorphic, so the multiplicity of `V^M_μ` in
+   `H^q(𝔫_E, V_λ)` equals that of `L_J(μ)` in its differential: `1` for `μ = w·λ` with `w ∈ W^P`,
+   `ℓ(w) = q`, and `0` otherwise.
+
+*Needs:* CohomologyOfGroupSchemesAndCurrentAlgebras §4.4 (the Garland–Lepowsky theorem, its
+cohomological form with coefficients in finite type, and the inversion sets of `ᴶW`); KacMoody
+§§0.2–0.3 (realizations, enlargements, lattices), §1.1 (presented algebra, central splitting,
+comparison with `Matrix.ToLieAlgebra`), §§2.1–2.2 (Weyl group, inversion sets), §3.1 (simple
+highest-weight modules); ReductiveGroups §§6.2, 7.2, 7.3, 7.6 and 10B; Tau Ceti
+`TauCeti.serreLiftEquiv`; ALS.F.5 (absolute cochains); ALS.F.7 (algebraic weights).
 
 **Checks.**
 
@@ -3282,8 +3336,11 @@ combinatorics).
   same restriction to `SL_1 × SL_1 = 1` but different central characters, which is what the Hecke
   computations of ALS.4.6 detect.
 - A splitting field with no complex embedding: `E = ℚ(t_i : i ∈ I)` with `|I|` larger than the
-  cardinality of `ℂ` splits `GL_2`; the theorem holds over it by descent to `E₀ = ℚ`, although the
-  route through an embedding `E ↪ ℂ` is unavailable.
+  cardinality of `ℂ` splits `GL_2`; the theorem holds over it, since §4.4 of
+  CohomologyOfGroupSchemesAndCurrentAlgebras is proved over `ℚ` and base changed, although a route
+  through an embedding `E ↪ ℂ` is unavailable.
+- Central weights through step 1: for `GL_2`, `𝔠 = E·1` and `ρ = (1/2, −1/2)`; replacing `ρ` by
+  `(1, 0)`, which also has `ρ(h) = 1`, leaves `s·λ = (λ_2 − 1, λ_1 + 1)` unchanged.
 
 ### ALS.4.6 Cohomology of a boundary stratum via van Est and Kostant
 
@@ -3651,6 +3708,88 @@ existence contract for all smaller unitary factors and the finite coefficients u
 - The hypothesis on `𝔪` cannot be dropped: an Eisenstein `𝔪` receives contributions from the Borel
   stratum.
 
+### ALS.4.14 Kostant's theorem for split reductive groups
+
+Prove LocallySymmetric.kostant_splitReductive. Let `E` be a field of characteristic zero and `H` a
+split connected reductive group over `E`, with a split maximal torus `T ⊂ B` and Borel subgroup `B`
+defined over `E`, a standard parabolic `P = M ⋉ N ⊇ B` with Levi `M ⊇ T`, `𝔫 = Lie(N)` and `V_λ` the
+irreducible algebraic `H`-representation of `B`-dominant integral highest weight `λ ∈ X^*(T)`. Let
+`W^P` be Kostant's representatives (the `w` in the Weyl group of `(H, T)` with `w⁻¹α > 0` for every
+simple root `α` of `M`), `ρ` the half-sum of the `B`-positive roots and `w·λ = w(λ + ρ) − ρ`. Then
+there is an isomorphism of algebraic `M`-representations
+
+```text
+H^q(𝔫, V_λ) ≅ ⊕_{w ∈ W^P, ℓ(w) = q} V^M_{w·λ},
+```
+
+multiplicity free, for the absolute Chevalley–Eilenberg complex over `E` with the coefficient action
+of `M` tensored with the contragredient action on `∧^• 𝔫`, as in ALS.4.5. No number field, Weil
+restriction or splitting field of a global group enters the hypotheses; ALS.4.5 is the case
+`H = 𝐆_E`. The proof is the derivation of ALS.4.5 with `H` in place of `𝐆_E`, which uses only the
+split group. The statement assumes: `E` of characteristic zero; `H` split over `E`
+with `T`, `B` and `P` defined over `E`.
+
+*Needs:* ALS.4.5; ALS.F.5 (absolute cochains); ALS.F.7 (algebraic weights).
+
+**Checks.**
+
+- `H = SL₂`, `P = B`, `λ = 0`: `W^B = {1, s}`, `H⁰(𝔫, E) = E` with weight `0` and
+  `H¹(𝔫, E) = 𝔫^*` with weight `−α = s·0`, one-dimensional each.
+- `H = GL₂`, `λ = (k, 0)`: `H⁰(𝔫, V_λ) = E(k, 0)` and `H¹(𝔫, V_λ) = E(−1, k + 1)`, as in ALS.4.5.
+- The splitness hypothesis cannot be replaced by reductivity: `SO(3)` over `ℝ` is anisotropic and has
+  no Borel subgroup over `ℝ`, so `𝔫` and `W^P` are not defined over `ℝ`.
+- `P = H` gives `N = 1`, `W^P = {1}` and `H⁰ = V_λ`.
+
+### ALS.4.15 Bianchi boundary at levels with stabilizers
+
+Prove LocallySymmetric.boundary_isEisenstein_bianchi. Let `F` be imaginary quadratic, `p ≥ 3` a
+prime unramified in `F`, `G = PGL_{2,F}`, `Q` a set of Taylor–Wiles primes as in ALS.4.12(b), `Δ` a
+quotient of `Δ_Q` of `p`-power order, `μ` a finitely generated `O[Δ]`-module viewed as a local
+system on `Y_0(Q)` through `Y_Δ(Q) → Y_0(Q)` (ALS.0.10(iv)), and `𝔪` the maximal ideal of CG18's
+`T^univ` determined by a non-Eisenstein maximal ideal `𝔪_∅` of `T_∅` in the sense of CG18 Definition
+5.5 (ALS.4.10) and a choice of `U_x`-eigenvalue for each `x ∈ Q`. No neatness of the level and
+neither hypothesis ♠ nor a Hecke-valued Galois lift is assumed; homology is that of the arithmetic
+groupoid, with stabilizers retained. Then `H_i(∂Ȳ_0(Q), μ)_𝔪 = 0` for every `i`, and hence
+`H_i(Y_0(Q), μ)_𝔪 ≅ H_i^{BM}(Y_0(Q), μ)_𝔪` for every `i`. Taking `μ = O[Δ] ⊗_O M` gives the same
+statements for `Y_Δ(Q)` with coefficients in a finitely generated `O`-module `M`, by Shapiro's
+lemma. Route: the torsion of the cusp stabilizers `Γ ∩ B(F)` of these arithmetic groups has order
+dividing `#O_F^×`, which is `2`, `4` or `6`, the last only for `ℚ(√−3)`, where `3` ramifies; so it
+is prime to `p`, and the `μ`-homology of each boundary torus quotient is computed from the unipotent
+lattice and coinvariants under a finite group of order prime to `p`. For a prime `λ` outside `Q`,
+outside `p` and outside the places where the level is not hyperspecial, the unnormalized Satake map
+of ALS.4.2 sends `T_λ` to `Nλ·[ϖ_λ] + [ϖ_λ]⁻¹`, with `[ϖ_λ]` the class of `diag(ϖ_λ, 1)` in the
+Hecke algebra of the torus. Let `K′` be a good, neat and decomposed normal subgroup of the level
+that agrees with it at these `λ`. The boundary complex at the given level is the complex of derived
+invariants of the boundary complex at `K′` under the finite quotient, compatibly with these `T_λ`
+(ALS.1.2 and ALS.3.3, applied to the `k`-dual coefficients), so the support of the boundary homology
+of `μ/ϖμ` lies in its support at `K′`; there `T_λ` acts through the displayed element, `[ϖ_λ]`
+translating the cusps (ALS.4.3, ALS.4.7). If `λ = (π)` with `π ≡ 1` modulo a conductor `𝔣` divisible
+by the level of `K′`, by the primes of `Q` and by a sufficiently high power of `p`, then `[ϖ_λ]`
+fixes every cusp and acts on the homology of its unipotent lattice `Γ_N` with coefficients in `μ/ϖμ`
+as conjugation by `diag(π, 1)`, which is the identity: multiplication by `π` on `Γ_N ⊗ ℤ_p` is
+congruent to the identity modulo `p`, and `diag(π, 1)` has trivial image in `Δ`. So `T_λ` acts by
+`Nλ + 1 = 2` on that homology for every `λ` split completely in the ray class field of `F` of
+conductor `𝔣`, which contains `F(ζ_p)`; the conductor cannot be taken prime to `p`, because the
+torus acts on the degree-one homology of the lattices through reductions of algebraic Hecke
+characters, which are ramified at `p`. By dévissage over `O` and Nakayama's lemma, every maximal
+ideal in the support of the boundary homology of `μ` is Eisenstein in the sense of CG18 Definition
+5.5. Localization at `𝔪` kills it, and the boundary sequence gives the comparison. The statement
+assumes: `F` imaginary quadratic; `p ≥ 3` unramified in `F`; `μ` finitely generated over `O[Δ]` with
+`Δ` a `p`-power quotient of `Δ_Q`; `𝔪` coming from a non-Eisenstein `𝔪_∅`. ([CG18, §5.3.1 and Lemma
+5.9(3), pp. 58–61])
+
+*Needs:* ALS.4.12; ALS.4.10; ALS.4.7; ALS.4.3; ALS.4.2; ALS.4.1; ALS.3.3; ALS.2.5; ALS.1.5; ALS.1.2;
+ALS.0.10.
+
+**Checks.**
+
+- For `F = ℚ(i)` the cusp-stabilizer torsion has order dividing `4`, prime to every odd `p`.
+- For `F = ℚ(√−3)` and `p = 3` an order-three cusp stabilizer would occur, but `3` ramifies in `F` and
+  is excluded.
+- The non-Eisenstein hypothesis cannot be dropped: with trivial coefficients the sum of the classes
+  of the boundary tori carries in degree zero the eigensystem `T_λ = 1 + Nλ`, which is `2` modulo
+  `p` for `λ` split in `F(ζ_p)`.
+
 ### Examples
 
 - Modular curves: `0 → H⁰ → H⁰(∂) = ℤ^c → H¹_c → H¹ → H¹(∂) = ℤ^c → H²_c → 0`, and the cusp circles
@@ -3662,10 +3801,10 @@ existence contract for all smaller unitary factors and the finite coefficients u
 ### Dependencies
 
 Layers ALS.0–ALS.3; the first four targets of Layer ALS.5a; IntegralHeckeAndGaloisDeterminants,
-Layers 2, 3a and 3b; SmoothRepresentationsOfLocalGroups SR.2.2 and SR.4.1; ReductiveGroupsPartII
-RG2.3.3, RG2.4.2 and RG2.4.4; Layer ALS.F (ALS.F.2 and ALS.F.5);
-RepresentationTheory/LieHighestWeight,
-Layers 4, 5 and 9; Mathlib (`groupCohomology`,
+Layers 2, 3a and 3b; SmoothRepresentationsOfLocalGroups §§SR.2.2 and SR.4.1; ReductiveGroupsPartII
+§§RG2.3.3, RG2.4.2 and RG2.4.4; Layer ALS.F (ALS.F.2, ALS.F.5 and ALS.F.7);
+CohomologyOfGroupSchemesAndCurrentAlgebras §4.4, KacMoody Layers 0–3, ReductiveGroups §§6.2, 7.2,
+7.3, 7.6 and 10B, and Tau Ceti (`TauCeti.serreLiftEquiv`) (ALS.4.5); Mathlib (`groupCohomology`,
 `CategoryTheory.IsIdempotentComplete`).
 
 ## Layer ALS.5a: Finite-level duality with orientation coefficients
@@ -4528,6 +4667,60 @@ ALS.1.5 (rational coarse comparison).
   cusps of `Y(3)`, with stabilizers the upper unipotent subgroup of order 2, so each fibre has 3
   cusps.
 
+### ALS.6.5 Localized degrees zero and one at levels with stabilizers
+
+Prove LocallySymmetric.lowDegree_vanishing_nonEisenstein. Let `(n, F)` be `(3, ℚ)` or `(2, F)` with
+`F` a CM field of degree four, `G = Res_{F/ℚ} PGL_{n,F}`, whose real points are connected, `p > n` a
+prime unramified in `F` and `k` a finite field of characteristic `p`. Let `K ⊂ G(𝔸_f)` be compact
+open, neat or not, with `X_K` its arithmetic groupoid quotient (stabilizers retained), `S` a finite
+set of places containing those above `p` and those where `K` is not hyperspecial, and `T^S` the
+spherical Hecke algebra away from `S` generated by the double cosets
+`T_v^i = [PGL_n(O_{F_v}) diag(ϖ_v, …, ϖ_v, 1, …, 1) PGL_n(O_{F_v})]` with `i` entries `ϖ_v`,
+`1 ≤ i ≤ n`, so that `T_v^n = 1`. Galois type and the Eisenstein property are those of ALS.4.10 for
+these `T_v^i`. Then:
+- For every compact open `K′ ⊂ K` and `v ∉ S` with `K′_v` hyperspecial, `T_v^i` acts on
+  `H⁰(X_{K′}, k′)`, for `k′` a finite extension of `k` containing the `n`-th roots of unity, through
+  characters `χ` of the finite abelian component group of `X_{K′}`, of exponent dividing `n`, by
+  `[n, i]_{q_v} χ(ϖ_v)^i`, where `[n, i]_{q_v}` is the Gaussian binomial coefficient, the degree of
+  `T_v^i`. The Hecke polynomial of ALS.4.10 of each such eigensystem is
+  `∏_{j=0}^{n−1} (X − χ(ϖ_v) q_v^j)`, and every maximal ideal in the support of `H⁰(X_{K′}, k)` that
+  is of Galois type is Eisenstein.
+- For every maximal ideal `𝔪 ⊂ T^S` in the support of `H^*(X_K, k)` that is of `S`-Galois type and
+  non-Eisenstein, `H⁰(X_K, k)_𝔪 = H¹(X_K, k)_𝔪 = 0`. This applies to the inverse-double-coset ideal
+  `𝔪^∨` of ALS.5a.4 whenever `𝔪^∨` is of Galois type and non-Eisenstein.
+
+Route: the first item is the formula of ALS.3.3 (its check `heckeAction_H0`) for Hecke operators on
+`H⁰`, the functions on the components (ALS.0.7); the real points of `G` being connected, the
+determinant identifies the set of components with a quotient of `F^×\𝔸_{F,f}^×` modulo `n`-th
+powers, by strong approximation for `SL_n` (AdelicAlgebraicGroups §4.2), and the Hecke polynomial
+follows from the Gaussian binomial identity
+`∏_{j=0}^{n−1} (1 + q^j t) = Σ_{i=0}^{n} q^{i(i−1)/2} [n, i]_q t^i`. For the second,
+`H⁰(X_K, k)_𝔪 = 0` is the first item at `K′ = K`. Each class of `H¹(X_K, k)` is a homomorphism from
+an arithmetic group of a component to `k`; by KTheoryLowDegrees §11.6 each has a congruence
+neighbourhood in its kernel, so, `H¹(X_K, k)` being finite-dimensional, there is an open normal
+`K′ ⊂ K` with zero restriction map `H¹(X_K, k) → H¹(X_{K′}, k)`. Enlarge `S` to the places where
+`K′` is not hyperspecial; the five-term sequence of the Hochschild–Serre spectral sequence of
+ALS.6.2 identifies the kernel of that restriction, Hecke-equivariantly, with
+`H¹(K/K′, H⁰(X_{K′}, k))`, whose support lies in that of `H⁰(X_{K′}, k)` and is therefore
+Eisenstein. The contraction of `𝔪` to the smaller Hecke algebra is still of Galois type and
+non-Eisenstein, so the localization vanishes. The statement assumes: `(n, F)` as above; `p > n`
+unramified in `F`; `𝔪` of Galois type and non-Eisenstein. ([CG18, §9.1, Remark 9.3, p. 87])
+
+*Needs:* ALS.6.2; ALS.4.10; ALS.4.9; ALS.3.3; ALS.1.5; ALS.0.7; ALS.5a.4; KTheoryLowDegrees §11.6;
+AdelicAlgebraicGroups §4.2 (strong approximation for `SL_n`).
+
+**Checks.**
+
+- For `n = 2` and the trivial character `χ`, `T_v^1` acts on `H⁰` by `1 + q_v`, with Hecke polynomial
+  `(X − 1)(X − q_v)`, as in ALS.4.10's check `eisenstein_H0`.
+- For `n = 3`, `[3, 1]_q = [3, 2]_q = 1 + q + q²` and the Hecke polynomial of the trivial character is
+  `(X − 1)(X − q_v)(X − q_v²)`, with coefficients `1 + q_v + q_v²`, `q_v(1 + q_v + q_v²)` and `q_v³`.
+- The prime-to-`p` hypothesis on the congruence kernel is used: for `p ∣ #μ(F)` a nontrivial
+  homomorphism from the congruence kernel to `k` can obstruct the factorization; `p > n` unramified in
+  `F` excludes it, since `ζ_p ∈ F` would ramify `p`.
+- At an Eisenstein ideal the vanishing fails already in degree zero: the constant functions on the
+  components give `H⁰(X_K, k)_𝔪 ≠ 0` at the ideal of the trivial character.
+
 ### Examples
 
 - `X(7)` has genus `3` and `24` cusps; `dim H¹(Y(7), ℚ) = 2·3 + 24 − 1 = 29`, and for `p ∤ 7`,
@@ -4541,9 +4734,9 @@ ALS.1.5 (rational coarse comparison).
 
 ### Dependencies
 
-Layers ALS.1–ALS.4; AlgebraicTopology, Stage 5; Mathlib (`groupCohomology`,
+Layers ALS.0–ALS.4; ALS.5a.4; AlgebraicTopology, Stage 5; Mathlib (`groupCohomology`,
 `CongruenceSubgroup.Gamma0`, `CongruenceSubgroup.Gamma1`, `UpperHalfPlane`); AdelicAlgebraicGroups
-§3.4.
+§§3.4 and 4.2; KTheoryLowDegrees §11.6.
 
 ## Scope and ownership
 
@@ -4572,38 +4765,48 @@ action on Betti complexes as endomorphisms and as a strict object, its correspon
 composition, compatibility with supports, boundary, coefficients and cup products, the
 topological–discrete comparison, the derived Hecke algebra of an arithmetic complex, twisting by
 characters, degeneracy maps. The boundary triangle, restriction to parabolics and the unnormalized
-Satake map, the Hecke action on strata, the Nomizu–van Est comparison, Kostant's theorem over a
-splitting field, the Kostant–van Est computation of strata, the Leray–Hochschild–Serre
+Satake map, the Hecke action on strata, the Nomizu–van Est comparison, the algebraic-group form of
+Kostant's theorem over a splitting field (derived from CohomologyOfGroupSchemesAndCurrentAlgebras
+§4.4) and for split reductive groups, the Kostant–van Est computation of strata, the Leray–Hochschild–Serre
 sequence of a stratum, boundary gluing, Eisenstein and non-Eisenstein maximal ideals of arithmetic
 complexes, the eigenvalue criterion for boundary vanishing, the `GL_n` and `U(n,n)` boundary
-theorems. The manifold-with-boundary structure of `X̄_K`, Poincaré–Verdier duality with orientation
+theorems, the localized boundary vanishing for `PGL₂` over imaginary quadratic fields at levels with
+stabilizers. The manifold-with-boundary structure of `X̄_K`, Poincaré–Verdier duality with orientation
 coefficients, the pairings, the Hecke adjoints, the dual boundary triangle and duality at non-neat
 level. The de Rham comparison with flat bundles and relative Lie algebra cochains, Borel's
 moderate-growth comparison, the automorphic comparison map, cuspidal cohomology, and the
 characteristic-zero applications. Finite-level descent, the Hochschild–Serre sequence with Hecke
-action, descent of the lowest localized degree, and the modular and quaternionic examples.
+action, descent of the lowest localized degree, the modular and quaternionic examples, and the
+vanishing of localized degrees zero and one at non-Eisenstein ideals for `PGL₃` over `ℚ` and `PGL₂`
+over CM quartic fields.
 
 **Used from Tau Ceti roadmaps.** AdelicAlgebraicGroups supplies the adelic points, the split
 component `A_G` (§2.1), rational parabolics and real Siegel coordinates (§§3.1–3.2), the algebraic
 inverse-adjoint Cartan datum and its existence for connected reductive rational groups (§3.7),
 finiteness of class numbers, level arithmetic groups, component decompositions, compactness criteria and unipotent
-class number one (§3.4), finiteness of cusps and Siegel sets (§3.6), neat elements and levels
-(§4.3), level quotients, level maps, finiteness of rational stabilizers, the proper arithmetic
+class number one (§3.4), finiteness of cusps and Siegel sets (§3.6), strong approximation for
+`SL_n` (§4.2), neat elements and levels (§4.3), level quotients, level maps, finiteness of rational stabilizers, the proper arithmetic
 action on level spaces, the covering property and fibre masses (§4.4) and Hecke
 correspondences with their degrees (§4.5), and its worked examples for `GL_1`, `GL_2` over `ℚ` and
 definite quaternion groups (§§5.1–5.3), which the checks above reuse; its level quotient
 `LevelMaps.LevelQuotient` is the carrier that `X_K` specializes, never reconstructed here.
-For rational groups, including `Res_{F/ℚ} G`, Cartan existence is supplied by AA.3.7; ALS.0.1
+For rational groups, including `Res_{F/ℚ} G`, Cartan existence is supplied by AdelicAlgebraicGroups §3.7; ALS.0.1
 compares its datum with the compact-twist predicate and ALS.0.2 adapts it to LieGroups. Adelic
 reduction theory uses its own datum without a dependency on arithmetic cohomology. Its Siegel
 coordinates and the symmetric space use the same involution and fixed compact subgroup.
 RepresentationTheory/LieGroups supplies the closed-subgroup theorem (Layer 2) and, in Layer 9 (the
 Cartan, Iwasawa, and KAK decompositions), the Cartan, Iwasawa and `KAK` decompositions of a real
 reductive group, with its notions of a Cartan involution and of a real reductive structure on an abstract Lie group.
-RepresentationTheory/LieHighestWeight supplies the classification of finite-dimensional irreducible
-modules of split semisimple and reductive Lie algebras in characteristic zero by dominant integral
-highest weights, complete reducibility, and the centre of the enveloping algebra with the
-Harish-Chandra isomorphism (Layers 4, 5, 7 and 9). ClassFieldTheory supplies the local and global
+RepresentationTheory/LieHighestWeight supplies the duals of the irreducibles `L(λ)` (Layer 5), the
+centre of the enveloping algebra with the Harish-Chandra isomorphism (Layer 7), and reductive Lie
+algebras and `gl_n` (Layer 9). Tau Ceti supplies, for a Lie algebra with nondegenerate Killing form
+over a field of characteristic zero, Weyl's complete reducibility
+(`TauCeti.exists_isCompl_of_isKilling`) and, over an algebraically closed such field, the unique
+dominant integral highest weight of a finite-dimensional irreducible module
+(`TauCeti.existsUnique_isDominantIntegral_highestWeight_of_finiteDimensional_irreducible`). CohomologyOfGroupSchemesAndCurrentAlgebras
+owns Kostant's theorem for nilradicals of parabolics, as the finite-type case of the Garland–Lepowsky
+theorem (§4.4), on the Kac–Moody algebras of KacMoody; ALS.4.5 identifies `Lie(𝐆_E)` with such an
+algebra and passes to algebraic Levi representations. ClassFieldTheory supplies the local and global
 Artin maps, arithmetically normalized, with local–global compatibility and reciprocity (Layers 7,
 10 and 11). AlgebraicTopology supplies local coefficient systems and
 twisted and relative singular chains (Stage 2, item 6), cellular chains of CW pairs (Stage 4),
@@ -4659,6 +4862,10 @@ of Layer RG2.3, `classical-level-subgroups`), the Iwahori factorization (RG2.4.2
 `iwasawa-decomposition`, `iwasawa-integration-and-unimodularity`). ProfiniteCohomology supplies
 restriction, corestriction and the Mackey double-coset formula in all degrees for open subgroups of
 a profinite group (Layer 10), which this roadmap applies to finite discrete groups.
+KTheoryLowDegrees supplies, for `n = 3`, `F = ℚ` and for `n = 2`, `F` a CM quartic field, a
+congruence neighbourhood in the kernel of every homomorphism from an arithmetic subgroup of
+`Res_{F/ℚ} PGL_n` to the additive group of a finite field of characteristic `p > n` unramified in
+`F` (§11.6), which ALS.6.5 applies.
 
 **Discrete equivariant cohomology.** ALS.F.4 supplies the category of equivariant module sheaves
 on the topological spaces used here, enough injectives, invariant sections and their derived
@@ -4777,6 +4984,11 @@ canonical models and their compactifications are not treated.
 - `IsQuotientCoveringMap.isEilenbergMacLaneSpaceOne_realTopologicalVectorSpace`: the orbit space of
   a free properly discontinuous action on a real topological vector space is a `K(G, 1)`; it gives
   the `K(Γ_i, 1)` clause of ALS.0.9.
+- `TauCeti.serreLiftEquiv` (Serre's theorem): for a finite-dimensional Lie algebra with
+  nondegenerate Killing form over a field `K` of characteristic zero, a splitting Cartan
+  subalgebra, a base `b` of its root system and a Serre system of simple-root `sl₂` triples whose
+  `h_i` are the coroots, the isomorphism onto the Lie algebra from
+  `Matrix.ToLieAlgebra K b.cartanMatrixᵀ`; it identifies the derived algebra in step 1 of ALS.4.5.
 
 ### From other roadmaps
 
@@ -4791,7 +5003,10 @@ canonical models and their compactifications are not treated.
   for `G(F)\G(𝔸_F)^1`, "Arithmetic quotients of anisotropic groups are compact" for
   `Γ∖(G(F_∞)/A_G(ℝ)^0)`, the component decomposition of a level quotient, unipotent groups have
   class number one), §3.6 (finitely many cusps; finitely many fixed-`K` Siegel sets cover, stated
-  there for connected semisimple groups over `ℚ`; finite overlaps of Siegel sets), §4.3
+  there for connected semisimple groups over `ℚ`; finite overlaps of Siegel sets), §4.2 (strong
+  approximation, with respect to a finite set `S` of places containing the archimedean ones, for
+  simply connected absolutely almost simple groups with noncompact points over `S`; applied to
+  `SL_n` in ALS.6.5), §4.3
   (`Neat.IsNeatAut`, `Neat.IsNeatLevel`, `Neat.IsFaithfulAlgebraicPointHom`, neat groups are torsion
   free), §4.4 (`LevelMaps.LevelQuotient`, `LevelMaps.levelMap`, *rational-stabilizer-finite*, "Proper arithmetic action on the level space", both for
   `K∞` closed, containing `A_G(ℝ)^0` and compact modulo it, free action and covering maps at neat
@@ -4808,11 +5023,31 @@ canonical models and their compactifications are not treated.
   reductive structures are defined on an abstract Lie group; ALS.0.2 shows that the algebraic
   Cartan involutions of ALS.0.1 give such structures on `G(F_∞)`. The right quotient `G/K` used
   here is reached from the left form by `g ↦ g⁻¹`.
-- **RepresentationTheory/LieHighestWeight**: Layer 4 (finite-dimensional irreducibles are the
-  `L(λ)` with `λ` dominant integral), Layer 5 (Weyl's complete reducibility), Layer 7 (the centre of
+- **RepresentationTheory/LieHighestWeight**: Layer 5 (for `λ` dominant integral, the dual of
+  `L(λ)` is `L(−w₀λ)`), Layer 7 (the centre of
   `U(L)` and the Harish-Chandra isomorphism, giving infinitesimal characters), Layer 9 (reductive
   Lie
-  algebras and `gl_n`).
+  algebras and `gl_n`). The highest-weight classification and Weyl's complete reducibility, which
+  LieHighestWeight also takes from Tau Ceti, are cited from Tau Ceti directly:
+  `TauCeti.existsUnique_isDominantIntegral_highestWeight_of_finiteDimensional_irreducible` and
+  `TauCeti.exists_isCompl_of_isKilling`.
+- **CohomologyOfGroupSchemesAndCurrentAlgebras**: §4.4 (parabolic subalgebras of Kac–Moody
+  algebras, the Garland–Lepowsky theorem, and in finite type its cohomological form
+  `H^p(𝔲_J, L(λ)) ≅ ⊕_{w ∈ ᴶW, ℓ(w) = p} L_J(w·λ)` with coefficients, over every field of
+  characteristic zero, on Tau Ceti's Chevalley–Eilenberg complex; the inversion sets of `ᴶW` and
+  `Σ_{β ∈ Φ_w} β = ρ − wρ` for `w ∈ ᴶW`): ALS.4.5.
+- **KacMoody**: §0.2 (rational realizations and central enlargements), §0.3 (weight and coweight
+  lattices), §1.1 (the presented algebra on the full realization, its central splitting and the
+  comparison with `Matrix.ToLieAlgebra`), §2.1 (Weyl group), §2.2 (inversion sets and
+  their cardinality), §3.1 (simple highest-weight modules `L(λ)`, for `A` and for the Levi datum):
+  ALS.4.5.
+- **ReductiveGroups**: §6.2 (linear reductivity of reductive groups in characteristic zero), §7.2
+  (roots as weights of `T` on `Lie(G)`, the root datum, positive systems of Borel subgroups, the Weyl
+  group), §7.3 (parabolic subgroups and Levi decompositions), §7.6 (one-dimensional root spaces of
+  `Lie(G)` with `[𝔤_α, 𝔤_{−α}] = k·dα^∨(1)`, the roots of a standard parabolic subgroup, of its
+  Levi subgroup and of its unipotent radical, and in characteristic zero the semisimple derived
+  algebra, its splitting Cartan subalgebra and the central complement), §10B (simple rational
+  modules by highest weight): ALS.4.5.
 - **ClassFieldTheory**: Layer 7 (`artinMap`, its unramified normalization and
   `geometricArtinMap`), Layer 10 (global carriers and `infiniteArtinAt`), Layer 11
   (`globalArtinMap`, `globalArtinMap_local`, `globalArtinMap_principal`,
@@ -4825,7 +5060,10 @@ canonical models and their compactifications are not treated.
   compact manifolds with boundary).
 - **DifferentialGeometry**: Layer 0 (differential forms and the wedge), Layer 2 (orientations),
   Layer 6 (the de Rham complex and cohomology), Layer 8 (the de Rham theorem with real
-  coefficients).
+  coefficients), §§1.1 and 1.3 (the exterior derivative of forms with values in a fixed space and
+  `d ∘ d = 0`, for the invariant forms of ALS.F.5).
+- **SmoothBundlesConnections**: §B1.4 (for a closed subgroup `K` of a Lie group `H`, the smooth
+  quotient `H/K` with `H → H/K` a principal `K`-bundle), for the invariant forms of ALS.F.5.
 - **GeometricTopology**: Layer 11 (`IsTriangulable`). The smooth triangulation theorem is item 1
   ("Smooth implies PL") of its section *The smoothing-and-triangulation comparison*, outside its
   layers and without boundary; ALS.2.11 states the form with boundary as its own target.
@@ -4866,6 +5104,9 @@ canonical models and their compactifications are not treated.
   `corestrictionLe`, `corestriction_comp_res` (`res ≫ corestriction = [G : U] • 𝟙`), `mackeyTerm`
   and `corestriction_mackey`, for open subgroups of a profinite group acting on discrete modules;
   applied here to finite discrete groups.
+- **KTheoryLowDegrees**: §11.6 (homomorphisms from arithmetic subgroups of `Res_{F/ℚ} PGL_n` to a
+  finite field of characteristic `p` have a congruence subgroup in their kernel, for `n = 3`,
+  `F = ℚ` and for `n = 2`, `F` a CM quartic field, `p > n` unramified in `F`), used by ALS.6.5.
 
 ### Shared suppliers
 

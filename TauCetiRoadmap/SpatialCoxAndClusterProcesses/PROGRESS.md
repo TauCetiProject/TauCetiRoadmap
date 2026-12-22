@@ -1,0 +1,12 @@
+# Progress log: SpatialCoxAndClusterProcesses
+
+An append-only record of what landed on the SpatialCoxAndClusterProcesses roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"c0c736c71306489d1e1eb364f0d610be42da5150","prs":[59811],"roadmap":"SpatialCoxAndClusterProcesses","to_sha":"c3634970602cfda496efbee292a0eebe0784534c"}-->
+## SpatialCoxAndClusterProcesses: 2026-12-15 to 2026-12-15 (`c0c736c` to `c363497`)
+
+The roadmap's first contribution comes from the far end of the build: the two classical cluster kernels of Layer 5 (TauCeti#59811). The [Thomas kernel](https://taucetiproject.org/docs/TauCeti/Probability/PointProcess/Cox/ClusterKernels.html#TauCeti.Probability.thomasKernel) is the density of N(0, σ² I) on ℝᵈ. It is shown to be a [probability density](https://taucetiproject.org/docs/TauCeti/Probability/PointProcess/Cox/ClusterKernels.html#TauCeti.Probability.lintegral_thomasKernel) and identified with the [heat kernel at time σ²/2](https://taucetiproject.org/docs/TauCeti/Probability/PointProcess/Cox/ClusterKernels.html#TauCeti.Probability.thomasKernel_eq_heatKernel). Its [self-convolution](https://taucetiproject.org/docs/TauCeti/Probability/PointProcess/Cox/ClusterKernels.html#TauCeti.Probability.lintegral_thomasKernel_mul) ∫ k(x − z)k(y − z) dz is the N(0, 2σ² I) density at x − y. The [Matérn cluster kernel](https://taucetiproject.org/docs/TauCeti/Probability/PointProcess/Cox/ClusterKernels.html#TauCeti.Probability.maternClusterKernel), the uniform density on a ball of radius R, gets the same treatment: [total mass one](https://taucetiproject.org/docs/TauCeti/Probability/PointProcess/Cox/ClusterKernels.html#TauCeti.Probability.lintegral_maternClusterKernel), and a [convolution identity](https://taucetiproject.org/docs/TauCeti/Probability/PointProcess/Cox/ClusterKernels.html#TauCeti.Probability.lintegral_maternClusterKernel_mul) giving the volume of the lens B(x, R) ∩ B(y, R) divided by |B(0, R)|².
+
+These convolutions are exactly the factors that enter the pair correlations of the Thomas and Matérn cluster processes. The processes themselves are not here yet, because nothing has landed for Cox processes, Neyman–Scott processes or the planar lens formula. For now the kernels are pure analysis on ℝᵈ, waiting for Layers 1, 4 and 5.1 to give them a point process to act on.

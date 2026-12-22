@@ -20,7 +20,7 @@ Layers 1 to 4 treat the definition, cohomology and Picard lattice. Layers 5 and 
 
 ## How to read the build
 
-[Suggested.lean](Suggested.lean) is the acceptance test for the headline theorems against the pinned APIs. It states field-extension invariance, projectivity over the ground field, the K3 property and Hilbert polynomial of a smooth quartic, the vanishing and Hodge theorems, Picard finite freeness, rank bounds, bounded rank descent, polarized automorphism finiteness, the universal finite-subgroup bound, the wild-prime bound, rank-22 Picard faithfulness and the vanishing of the higher cohomology of an ample line bundle, on native schemes, Proj of a graded quotient, line-bundle classes, invertible sheaves and automorphism groups. Its module docstring identifies the missing carriers for the remaining geometric headlines. The README specifies every target, interface law and Check on the full K3, cohomology and moduli objects.
+[Suggested.lean](Suggested.lean) is the acceptance test for the headline theorems against the pinned APIs. It states projectivity over the ground field, the K3 property and Hilbert polynomial of a smooth quartic, the vanishing and Hodge theorems, Picard finite freeness, rank bounds, bounded rank descent, polarized automorphism finiteness, the universal finite-subgroup bound, the wild-prime bound, rank-22 Picard faithfulness, Mukai's bound, tame M₂₃ containment and the vanishing of the higher cohomology of an ample line bundle, on native schemes, Proj of a graded quotient, line-bundle classes, invertible sheaves, automorphism groups, symplectic subgroups and the M₂₄ permutation model. Its module docstring identifies the missing carriers for the remaining geometric headlines. The README specifies every target, interface law and Check on the full K3, cohomology and moduli objects.
 
 Layer 1 fixes the native surface predicate and integer RR conventions. Layer 2 constructs its Picard-space instance and proves the positive-characteristic vanishing and lifting floor. Layer 3 transports the supplied complex cup lattice to integral geometric étale cohomology. Layer 4 builds the geometric lattice instance and proves rank/descent bounds using the supplied general odd-prime congruence theorem. Layer 5 defines actual symplectic and polarized stabilizers and tests full-group infinitude. Layer 6 starts with discriminants, height and genus-one rank comparisons, then supplies quotient, faithfulness and finite-subgroup bounds; the involution pencil follows the fixed-point table. Layers 7–8 construct the all-prime Hilbert atlas and separated polarized stacks, then prove smoothness on its stated open base and finite-field finiteness. Each layer uses its predecessors and the exact supplier contracts. A gap specifies a mathematical theorem supplied by its named owner; it adds no hypothesis to a K3 surface.
 
@@ -57,6 +57,8 @@ Here H¹ is native module-sheaf cohomology. Prove the following interface laws f
 
 *Needs:* Mathlib `AlgebraicGeometry.SmoothOfRelativeDimension`; Mathlib `AlgebraicGeometry.IsProper`; Mathlib `AlgebraicGeometry.GeometricallyIntegral`; Tau Ceti `AlgebraicGeometry.Scheme.relativeDifferentials`; AlgebraicVectorBundles L0C; SchemeAndStackFoundations §2.20.
 
+*In Tau Ceti:* `TauCeti.AlgebraicGeometry.IsK3`, `TauCeti.AlgebraicGeometry.isK3_iff`, `TauCeti.AlgebraicGeometry.not_isK3_of_isEmpty`, `TauCeti.AlgebraicGeometry.differentialForms`, `TauCeti.AlgebraicGeometry.differentialFormsZeroIso`, `TauCeti.AlgebraicGeometry.differentialFormsOneIso`, `TauCeti.AlgebraicGeometry.differentialFormsIsoDet`, `TauCeti.AlgebraicGeometry.isZero_differentialForms`, `TauCeti.AlgebraicGeometry.differentialFormsBaseChangeIso`.
+
 **Checks.**
 
 - For a rank-two cotangent frame e₁,e₂, exterior degrees zero and one have ranks 1 and 2; using global sections before taking the sheaf exterior power need not have these local ranks.
@@ -69,11 +71,13 @@ Here H¹ is native module-sheaf cohomology. Prove the following interface laws f
 
 ### 1.2 Isomorphisms and arbitrary field extension
 
-For every isomorphism over k the K3 predicate is invariant; for every extension K/k, IsK3(X_K/K) ↔ IsK3(X/k). These equivalences respect identity extensions and towers. The field-extension equivalence is `isK3_fieldExtension_iff`. (huybrechts, Chapter 17 §2.1, p.365; huybrechts lines 13964–13970).
+For every isomorphism over k the K3 predicate is invariant; for every extension K/k, IsK3(X_K/K) ↔ IsK3(X/k). These equivalences respect identity extensions and towers. (huybrechts, Chapter 17 §2.1, p.365; huybrechts lines 13964–13970).
 
 Descent and base change handle relative smoothness, properness, dimension and geometric integrality. Flat coherent base change handles H¹ and differentials. For a line bundle on a proper geometrically integral scheme, triviality is equivalent to nonzero global sections of it and its inverse; their nonzero product is a constant, so they trivialize it. Faithfulness detects the two nonzero spaces over k.
 
 *Needs:* §1.1; SchemeAndStackFoundations §0.11; SchemeAndStackFoundations §1.1; JacobianChallenge Layer C; AlgebraicVectorBundles L0C.
+
+*In Tau Ceti:* `TauCeti.AlgebraicGeometry.isK3_fieldExtension_iff`, `TauCeti.AlgebraicGeometry.isK3_iff_of_isPullback`, `TauCeti.AlgebraicGeometry.IsK3.pullback_snd`, `TauCeti.AlgebraicGeometry.isK3_comp_iff`.
 
 **Checks.**
 
@@ -107,7 +111,7 @@ For a K3 surface X/k, ω=∧²Ω¹, h⁰(O)=h²(O)=1, χ(O)=2 and 2χ(L)=4+L² i
 
 Extend the K3Surfaces K0 calculation through §1.3 and flat field base change on its algebraic domain. Over arbitrary k, proper geometric integrality identifies global functions with k and Serre duality gives h²; surface RR gives the same integer formula, including characteristic 2. Construct the contraction map on the native differential sheaf over k and identify its base change with K0 on that domain; in characteristic 2 its same alternating-frame formula remains invertible. Euler characteristics and intersections commute with field extension.
 
-*Needs:* §1.3; §1.1; §1.2; K3Surfaces K0; SchemeAndStackFoundations §2.20; SchemeAndStackFoundations §5.8; SchemeAndStackFoundations §5.9; SchemeAndStackFoundations §5.10; JacobianChallenge Layer C.
+*Needs:* §1.3; §1.1; §1.2; K3Surfaces Layer 0; SchemeAndStackFoundations §2.20; SchemeAndStackFoundations §5.8; SchemeAndStackFoundations §5.9; SchemeAndStackFoundations §5.10; JacobianChallenge Layer C.
 
 **Checks.**
 
@@ -219,7 +223,7 @@ Prove `IsK3.noVectorFields`: for every K3 surface over every field, H⁰(X,Ω¹)
 
 At p>2 extend to an algebraic closure, apply §1.3 and K3Surfaces K0.A, then descend the three zero cohomology spaces by flat base change. At p=2, §2.2 makes all forms and their Cartier iterates closed. Oda identifies them as an image of p-torsion Picard Dieudonné data, zero by §2.1; contraction and duality give the tangent vanishings. In characteristic zero spread out to a finitely generated field, embed it into ℂ, apply the specialization adapter and K3Surfaces K1 Hodge/Serre comparison, then descend. The conclusion over k is the same native sheaf-cohomology statement in every branch.
 
-*Needs:* §1.2; §1.3; §1.4; §1.5; §2.1; §2.2; K3Surfaces K0.A and K1; `gap:oda-interface`; ComplexKahlerGeometry K6.1; ComplexComparisonPartII C−1.1, C1.9, C5.1; SchemeAndStackFoundations §0.9.
+*Needs:* §1.2; §1.3; §1.4; §1.5; §2.1; §2.2; K3Surfaces K0.A and Layer 1; `gap:oda-interface`; ComplexKahlerGeometry K6.1; ComplexComparisonPartII C−1.1, C1.9, C5.1; SchemeAndStackFoundations §0.9.
 
 **Checks.**
 
@@ -233,7 +237,7 @@ For a K3 surface over any field, the Hodge number dim Hᑫ(X, Ωᵖ) is 1 at (p,
 
 Transport c₂=24 from K3Surfaces K0 through §1.3 after passing to an algebraic closure; K0's Noether computation c₂=12χ(O)=24 holds in every characteristic, including 2. In characteristic zero the coherent diamond also agrees with K3Surfaces K1 under §1.3. Over every k, RR for Ω¹ gives χ(Ω¹)=-20; §2.3 and coherent duality leave h¹¹=20. The positions in the diamond force all spectral differentials to vanish, giving de Rham dimensions (1, 0, 22, 0, 1). For perfect k of characteristic p>0, put W=W(k) and Mⁱ=Hⁱ_crys(X/W). CrystallineCohomology CR.3.2, Proper smooth crystalline perfectness and reductions (3), gives finite generation, vanishing outside [0, 4] and derived reduction modulo p; CR.2.3 identifies this reduction with de Rham cohomology. Since W is a DVR with residue k, universal coefficients give 0→Mⁱ/pMⁱ→Hⁱ_dR(X/k)→M^(i+1)[p]→0 for every integer i. At i=3, Nakayama gives M³=0 and the right term gives M⁴[p]=0; at i=4, M⁴/pM⁴ has dimension 1. At i=1, M¹=0 and M²[p]=0; at i=2, M²/pM² has dimension 22. At i=−1, M⁰[p]=0; at i=0, M⁰/pM⁰ has dimension 1. A finite W-module without p-torsion is free, so the integral ranks are (1, 0, 22, 0, 1). This is the universal-coefficient argument of Deligne Proposition 1.1, deligne-lift lines 52–57.
 
-*Needs:* §1.3; §1.4; §2.3; K3Surfaces K0 and K1; SchemeAndStackFoundations §5.8; SchemeAndStackFoundations §5.10; CrystallineCohomology CR.2.3, CR.3.2 (Proper smooth crystalline perfectness and reductions (3)).
+*Needs:* §1.3; §1.4; §2.3; K3Surfaces Layer 0 and Layer 1; SchemeAndStackFoundations §5.8; SchemeAndStackFoundations §5.10; CrystallineCohomology CR.2.3, CR.3.2 (Proper smooth crystalline perfectness and reductions (3)).
 
 **Checks.**
 
@@ -301,7 +305,7 @@ For every K3 X/k and prime ℓ invertible in k, Hⁱ_et(X_kbar,ℤ_ℓ) is free 
 
 Over ℂ apply the §1.3 adapter to K3Surfaces K1–K2 and then integral singular–étale comparison. Keep the actual singular cup lattice and its complex orientation throughout the comparison. Singular first Chern classes are ComplexComparisonPartII C5.4's `integralLineBundleChernClass`; C6.3 carries them to the étale Kummer classes of EtaleCohomologyFoundations §0.9, so by C6.6's cup and trace compatibility the singular cup product of two first Chern classes equals their étale cup-trace, which is their intersection number by the projection and self-intersection formulas of F.6. For any characteristic-zero field, spread the polarized surface to a finitely generated subfield, embed that subfield into ℂ and apply geometric base change; the original field need not embed into ℂ. In positive characteristic lift by §2.7 and compare the compatible ℤ/ℓⁿ systems on geometric special and generic fibres by smooth proper base change before taking the adic limit. Duality supplies the pairing (rizov §2.4, rizov lines 273–300; the finite-presentation descent is SchemeAndStackFoundations §0.9).
 
-*Needs:* §2.7; EtaleCohomologyFoundations F.0.3; EtaleCohomologyFoundations F.2.1; EtaleCohomologyFoundations F.2.2; EtaleCohomologyFoundations F.4.2; EtaleCohomologyFoundations F.4.4; EtaleCohomologyFoundations F.4.6; EtaleCohomologyFoundations F.5; EtaleCohomologyFoundations §0.9 and F.6; ComplexComparisonPartII C5.4, C6.3, C6.6; §1.3; K3Surfaces K1–K2; SchemeAndStackFoundations §0.9.
+*Needs:* §2.7; EtaleCohomologyFoundations F.0.3; EtaleCohomologyFoundations F.2.1; EtaleCohomologyFoundations F.2.2; EtaleCohomologyFoundations F.4.2; EtaleCohomologyFoundations F.4.4; EtaleCohomologyFoundations F.4.6; EtaleCohomologyFoundations F.5; EtaleCohomologyFoundations §0.9 and F.6; ComplexComparisonPartII C5.4, C6.3, C6.6; §1.3; K3Surfaces Layers 1–2; SchemeAndStackFoundations §0.9.
 
 **Checks.**
 
@@ -390,7 +394,7 @@ Prove `IsK3.picardRank_bounds`: for K3 X/k, 1≤ρ(X)≤ρ_geom(X)≤22; in char
 
 Use the finite-level Kummer injections Pic/ℓⁿ→H²(µ_ℓⁿ), then the compatible inverse limit on the finite free Picard lattice. Reduction of c₁ modulo ℓⁿ is still injective: if ℓⁿy=c₁(x), finite-level Kummer injectivity gives x=ℓⁿz and torsion-freeness of H² gives y=c₁(z). Thus the cokernel is torsion-free; equal rank makes it zero. The bound 22 uses §3.1; characteristic zero spreads to C and uses the (1, 1) image of c₁, of dimension 20. Positivity gives the lower bound.
 
-*Needs:* K3Surfaces K1–K2; §3.1; §4.1; §4.2; §4.3; EtaleCohomologyFoundations §0.9; EtaleCohomologyFoundations F.6; SchemeAndStackFoundations §2.11; SchemeAndStackFoundations §0.9.
+*Needs:* K3Surfaces Layers 1–2; §3.1; §4.1; §4.2; §4.3; EtaleCohomologyFoundations §0.9; EtaleCohomologyFoundations F.6; SchemeAndStackFoundations §2.11; SchemeAndStackFoundations §0.9.
 
 **Checks.**
 
@@ -452,6 +456,8 @@ Prove the following interface laws:
 - Inverse pullback is multiplicative with the native automorphism composition.
 
 *Needs:* §1.2; §1.4; JacobianChallenge Layer C; AlgebraicVectorBundles L0C.
+
+*In Tau Ceti:* `TauCeti.AlgebraicGeometry.symplecticAut`, `TauCeti.AlgebraicGeometry.differentialFormsRepresentation`, `TauCeti.AlgebraicGeometry.mem_symplecticAut_iff`, `TauCeti.AlgebraicGeometry.mem_symplecticAut_iff_inv`, `TauCeti.AlgebraicGeometry.IsK3.finrank_globalSections_differentialForms_two`, `TauCeti.AlgebraicGeometry.IsK3.mem_symplecticAut_iff_of_ne_zero`, `TauCeti.AlgebraicGeometry.IsK3.mapAut_pullback_mem_symplecticAut_iff`.
 
 **Checks.**
 
@@ -655,7 +661,7 @@ For geometric K3 X/k and finite symplectic G with |G| invertible in k, X/G has r
 
 Tame linearization makes a local symplectic stabilizer a finite subgroup of SL₂. Resolve its ADE singularities; discrepancy 0 and coherent quotient formulas give canonical triviality and H¹=0 on Y. Use the prime-to-p local discriminants. In rank 20, the exceptional classes and an ample class give ρ(Y)≥21, hence ρ(Y)=22 by §6.0c. Use §6.0 to write |disc Pic(Y)|=p^(2σ). If det R is a square, the rank-two orthogonal complement has negative square determinant and a primitive isotropic vector. RR and reflections as in §6.0b give a genus-one pencil whose vertical root lattice contains an isometric copy M of R with finite index a; thus det M=a²det R(φ). Its Jacobian J is K3 with R(J)=R(φ), so ρ(J)≥21 and §6.0c gives ρ(J)=22. The section and fibre span a unimodular plane. Pic(J)=Num(J) by §1.5 and §4.2, so the numerical-kernel image N of §6.0b is zero. The generic Picard restriction and Shioda–Tate generation of NeronModelsAndSemistableAbelianVarietiesPartII §§4.7–4.8 identify the Mordell–Weil group with the finite quotient of Pic(J) by the full-rank section–fibre and component lattice; hence it has finite order m and det R(J)=m²|disc Pic(J)| by §6.0b. By §6.0 this is divisible by p, contradicting p∤det R. The Jacobian construction and vertical-lattice comparison retain the quasi-elliptic alternative at p=2, 3 (dolgachev-keum lines 465–505). G=1 has Y=X and zero root lattice.
 
-*Needs:* §1.4; §1.5; §2.3; §3.1; §4.2; §5.1; `gap:surface-quotient-resolutions`; McKaySkewGroup Layer 0 and §§7.1–7.3; NilpotentOrbits N8; `gap:tame-linear-groups`; NeronModelsAndSemistableAbelianVarietiesPartII §§2.1, 4.7–4.8 and 4.17; §6.0b; IntegralLattices Layer 5; `gap:tame-quotient-singularities`; §6.0; §6.0c.
+*Needs:* §1.4; §1.5; §2.3; §3.1; §4.2; §5.1; `gap:surface-quotient-resolutions`; McKaySkewGroup Layer 0 and §§7.1–7.3; NilpotentOrbits Layer 8; `gap:tame-linear-groups`; NeronModelsAndSemistableAbelianVarietiesPartII §§2.1, 4.7–4.8 and 4.17; §6.0b; IntegralLattices Layer 5; `gap:tame-quotient-singularities`; §6.0; §6.0c.
 
 **Checks.**
 
@@ -675,7 +681,7 @@ Prove the following interface laws:
 - The order-d fixed-point number is the displayed stabilizer sum.
 - The order-11, order-14 and order-15 candidate root lattices 2A₁₀, A₁₃⊕A₆⊕A₁ and A₁₄⊕A₄⊕A₂ have rank 20 and square determinants 121, 196 and 225, respectively, and cannot occur.
 
-*Needs:* K3Surfaces K1–K2; §3.1; §5.1; §6.1; McKaySkewGroup §§7.2–7.3; NilpotentOrbits N8; `gap:tame-quotient-singularities`; IntegralLattices Layer 1; `gap:tame-lefschetz`; MorseNovikov N6; §4.4.
+*Needs:* K3Surfaces Layers 1–2; §3.1; §5.1; §6.1; McKaySkewGroup §§7.2–7.3; NilpotentOrbits Layer 8; `gap:tame-quotient-singularities`; IntegralLattices Layer 1; `gap:tame-lefschetz`; MorseNovikov Layer 6; §4.4.
 
 **Checks.**
 
@@ -690,7 +696,7 @@ For geometric K3 X/k and a nonidentity finite-order symplectic automorphism g, i
 
 No eigenvalue 1 at a tame nonidentity symplectic fixed point makes the fixed scheme reduced of dimension 0. Apply §6.1a to every cyclic subgroup: its quotient Euler and orbit relations give the counts and exclude orders 11, 14 and 15 by the square-discriminant or characteristic-zero root-rank argument.
 
-*Needs:* §3.1; §5.1; §6.1; EtaleCohomologyFoundations F.6; §6.1a; `gap:tame-lefschetz`; MorseNovikov N6.
+*Needs:* §3.1; §5.1; §6.1; EtaleCohomologyFoundations F.6; §6.1a; `gap:tame-lefschetz`; MorseNovikov Layer 6.
 
 **Checks.**
 
@@ -794,7 +800,7 @@ For any K3 X/k and every prime ℓ invertible in k, inverse pullback gives a fai
 
 A cohomologically trivial automorphism fixes Pic and an ample class, so has finite order by 5.3. In characteristic 0 Hodge comparison makes it symplectic; the nonidentity tame trace table contradicts identity trace 22 on H². In positive characteristic cross-realization makes it symplectic; remove the prime-to-p part using 6.2 and reduce to order p. The rational quotient has algebraic H² by the surface cycle contract; §6.3 and cohomological triviality force ρ=22, then the supersingular Picard-faithfulness theorem applies. The free Enriques quotient has invariant dimension 10 by the finite étale descent and Gauss–Bonnet calculation of §6.3; the K3-resolution case gives 22>22 by the strict exceptional-rank increase and invariant transcendental comparison. Integral freeness relates the two actions.
 
-*Needs:* K3Surfaces K1–K2; §3.1; §4.4; §5.1; §5.3; §6.2; §6.3; §6.4; `gap:cross-realization`; §6.4a; `gap:rational-surface-cohomology`; SchemeAndStackFoundations §2.15 and EtaleCohomologyFoundations F.4.2–F.4.6.
+*Needs:* K3Surfaces Layers 1–2; §3.1; §4.4; §5.1; §5.3; §6.2; §6.3; §6.4; `gap:cross-realization`; §6.4a; `gap:rational-surface-cohomology`; SchemeAndStackFoundations §2.15 and EtaleCohomologyFoundations F.4.2–F.4.6.
 
 **Checks.**
 
@@ -836,7 +842,7 @@ For a K3 surface X over an algebraically closed field of characteristic p>0 with
 
 Apply the tame involution lifting theorem of §6.7d, spread its polarized generic fibre and involution to a finitely generated characteristic-zero field and compare over ℂ. Lefschetz gives trace 6 on H² and an anti-invariant subspace of dimension (22−6)/2=8. Symplecticity makes that rational subspace of type (1,1); the exponential-sequence description in K3Surfaces K1 makes it algebraic. An invariant ample class is independent of it, giving generic Picard rank at least 9 (huybrechts Chapter 15 §1.2, lines 11901–11908). The injective intersection-preserving Picard specialization map of §4.1 gives ρ(X)≥9. Apply §6.0b. The integral modulo-2 inference in dolgachev-keum lines 643–647 is not a premise of this proof.
 
-*Needs:* §6.7d; K3Surfaces K1–K2; §3.1; §4.1; §4.2; §6.2; §6.0b.
+*Needs:* §6.7d; K3Surfaces Layers 1–2; §3.1; §4.1; §4.2; §6.2; §6.0b.
 
 **Checks.**
 
@@ -882,7 +888,7 @@ Prove the following interface laws:
 - If ρ(Y)=22 and |G|∉{7, 21}, then ρ(X)=22, by formal-height transfer and §§6.0a–6.7d; elliptic and quasi-elliptic pencils are both included.
 - If X or Y is rank 22 with Artin invariant >1, the crystalline filtration and quotient-discriminant calculation give at least three invariants in H², hence five in total (Proposition 4.5).
 
-*Needs:* §2.4; K3Surfaces K1–K2; §3.1; §4.4; §6.1; §6.2; §6.8; `gap:quotient-transcendental-comparison`; `gap:witt-formal-brauer`; `gap:artin-discriminant`; `gap:cross-realization`; CrystallineCohomology CR.2.3, CR.3.2–CR.3.3, CR.3:duality.1, CR.4.7; §6.0a; §6.0b; §6.0c; §6.7d; SchemeAndStackFoundations §§2.19–2.21.
+*Needs:* §2.4; K3Surfaces Layers 1–2; §3.1; §4.4; §6.1; §6.2; §6.8; `gap:quotient-transcendental-comparison`; `gap:witt-formal-brauer`; `gap:artin-discriminant`; `gap:cross-realization`; CrystallineCohomology CR.2.3, CR.3.2–CR.3.3, CR.3:duality.1, CR.4.7; §6.0a; §6.0b; §6.0c; §6.7d; SchemeAndStackFoundations §§2.19–2.21.
 
 **Checks.**
 
@@ -899,7 +905,7 @@ For a geometric K3 and finite tame symplectic G, total rational cohomology has d
 
 The tame trace formula and 6.2 give the character values. The trivial representation contributes H⁰ and H⁴. In the complex projective case a volume form, its conjugate and an averaged ample class add 3. In positive characteristic §6.8a supplies the invariant-dimension lower bound outside the stated exceptional case.
 
-*Needs:* K3Surfaces K1–K2; §3.1; §6.1; §6.2; §6.8; EtaleCohomologyFoundations F.6; §6.8a; CrystallineCohomology CR.2.3, CR.3.2–CR.3.3, CR.3:duality.1, CR.4.7, CR.7.3; `gap:artin-discriminant`; `gap:tame-lefschetz`.
+*Needs:* K3Surfaces Layers 1–2; §3.1; §6.1; §6.2; §6.8; EtaleCohomologyFoundations F.6; §6.8a; CrystallineCohomology CR.2.3, CR.3.2–CR.3.3, CR.3:duality.1, CR.4.7, CR.7.3; `gap:artin-discriminant`; `gap:tame-lefschetz`.
 
 **Checks.**
 
@@ -910,11 +916,11 @@ The tame trace formula and 6.2 give the character values. The trivial representa
 
 ### 6.10 The characteristic-zero sharp bound
 
-For K3 X over a characteristic-zero field and finite symplectic G≤Aut_k(X), G embeds in M₂₃ with at least 5 orbits on its induced 24-point action and in one of Mukai’s eleven maximal groups. In particular |G|≤960. (mukai, Theorems (0.3), (0.6), Example (0.4), pp.184–185; mukai lines 70, 76, 102; huybrechts lines 12268–12283).
+For K3 X over a characteristic-zero field and finite symplectic G≤Aut_k(X), G embeds in M₂₃ with at least 5 orbits on its induced 24-point action and in one of Mukai’s eleven maximal groups. In particular |G|≤960. (mukai, Theorems (0.3), (0.6), Example (0.4), pp.184–185; mukai lines 70, 76, 102; huybrechts lines 12268–12283). `IsK3.mukaiMathieuBound` states the containment with at least five orbits and |G|≤960 for a finite subgroup of Tau Ceti's `TauCeti.AlgebraicGeometry.symplecticAut`, with M₂₃ the stabilizer of the letter 0 in `TauCeti.Sporadic.M24`; membership in one of the eleven groups is not in the Lean statement.
 
 Spread the finite action and surface to a finitely generated characteristic-zero field and embed into C. Use the fixed-point and quotient-root configurations of §6.1–§6.2 to prove the Sylow 2-subgroup embedding: Mukai §6 first excludes the forbidden abelian and central-product configurations, then treats the order-128 central-involution action on its eight fixed points. This geometric deduction remains here; apply the finite-group (W)→(E) recognition contract only after establishing that embedding and the Mathieu representation with five invariants. The eleven groups have maximal order 960. Only containment and the bound are endpoints here, not the converse realization of every group.
 
-*Needs:* §5.1; §6.1; §6.9; SchemeAndStackFoundations §0.9; `gap:mathieu-permutation-model`; `gap:mukai-eleven-groups-recognition`; McKaySkewGroup Layer 0.
+*Needs:* §5.1; §6.1; §6.9; SchemeAndStackFoundations §0.9; SporadicOrders §1.3; `gap:mukai-eleven-groups-recognition`; McKaySkewGroup Layer 0.
 
 **Checks.**
 
@@ -924,11 +930,11 @@ Spread the finite action and surface to a finitely generated characteristic-zero
 
 ### 6.11 Tame groups and the exceptional branch
 
-For geometric K3 X/k in characteristic p>0 and finite tame symplectic G, there is an embedding G→M₂₃ and hence |G|≤10200960. If either X or the minimal resolution of X/G is not of Artin invariant 1, G lies in Mukai’s list and |G|≤960. In the exceptional branch retain M₂₃ containment; the exceptional candidate list is a necessary classification, with no assertion all candidates occur. The embeddings and bounds for k-subgroups over nonclosed fields follow after base change. (dolgachev-keum, Theorem 4.7, Theorem 5.2, Proposition 5.14, pp.19–22, 37; dolgachev-keum lines 785, 862, 1566).
+For geometric K3 X/k in characteristic p>0 and finite tame symplectic G, there is an embedding G→M₂₃ and hence |G|≤10200960. If either X or the minimal resolution of X/G is not of Artin invariant 1, G lies in Mukai’s list and |G|≤960. In the exceptional branch retain M₂₃ containment; the exceptional candidate list is a necessary classification, with no assertion all candidates occur. The embeddings and bounds for k-subgroups over nonclosed fields follow after base change. (dolgachev-keum, Theorem 4.7, Theorem 5.2, Proposition 5.14, pp.19–22, 37; dolgachev-keum lines 785, 862, 1566). `IsK3.tameMathieuEmbedding` states the embedding of the first sentence, with tame meaning that p does not divide |G|, on the same M₂₃ and symplectic subgroup.
 
 Outside the exceptional invariant-dimension 4 branch establish the Sylow 2-subgroup embedding by the tame local-stabilizer and fixed-point argument, then apply finite-group recognition with at least 5 invariants; the rational quaternion obstruction is replaced by the ℚ₂ obstruction when 2∣|G|. In the remaining branch the K3 calculations give the hypotheses EG1–EG4: Mathieu character over every ℚ_ℓ, invariant dimension 4, exceptional-root rank 20 and prime-to-p nonsquare determinant (dolgachev-keum lines 833–840). Prove the necessary group-list reduction of Theorem 5.2 using those data and the local stabilizers here, then consume only the abstract embeddings of Proposition 5.14. The 24-letter action, including the stabilized letter, is the action in the orbit statements.
 
-*Needs:* §6.1; §6.8; §6.9; `gap:mathieu-permutation-model`; `gap:mukai-eleven-groups-recognition`; `gap:exceptional-mathieu-embeddings`.
+*Needs:* §6.1; §6.8; §6.9; SporadicOrders §1.3; `gap:mukai-eleven-groups-recognition`; `gap:exceptional-mathieu-embeddings`.
 
 **Checks.**
 
@@ -942,7 +948,7 @@ A tame symplectic involution fixes eight geometric points. The identity fixes th
 
 ### Dependencies
 
-NeronModelsAndSemistableAbelianVarietiesPartII §§2.1–2.3, 2.5, 3.11, 4.1–4.2, 4.7–4.8 and 4.16–4.17; EllipticCurves Layer 4's `ReductionSymbol`; StableReduction Layers 0 and 4–5; JacobianChallenge Layers A–D; SchemeAndStackFoundations §3.4, §§4.11–4.12 and §§5.8–5.10; §6.0; §6.0c; §2.7; §1.4; §2.3; §3.1; §4.2; §5.1; `gap:surface-quotient-resolutions`; McKaySkewGroup Layer 0 and §§7.1–7.3; NilpotentOrbits N8; `gap:tame-linear-groups`; §6.0b; IntegralLattices Layer 5; `gap:tame-quotient-singularities`; K3Surfaces K0.A (sub-target (i)) and K1–K2; IntegralLattices Layer 1; `gap:tame-lefschetz`; MorseNovikov N6; §4.4; EtaleCohomologyFoundations F.6; SchemeAndStackFoundations §2.23; `gap:quotient-transcendental-comparison`; §5.3; K3Surfaces K1; `gap:cross-realization`; §4.5; `gap:artin-discriminant`; IntegralLattices Layer 6; §4.4; IntegralLattices Layer 1 (1I); §2.4; `gap:witt-formal-brauer`; CrystallineCohomology CR.2.3, CR.3.2–CR.3.3, CR.3:duality.1, CR.4.7; CrystallineCohomology CR.2.3, CR.3.2–CR.3.3, CR.3:duality.1, CR.4.7, CR.7.3; SchemeAndStackFoundations §0.9; `gap:mathieu-permutation-model`; `gap:mukai-eleven-groups-recognition`; `gap:exceptional-mathieu-embeddings`; §6.0a; §6.0c; §6.7d; GlobalQuadraticForms §5.5; QuadraticFormInvariants Layer 6D; `gap:rational-surface-cohomology`; SchemeAndStackFoundations §2.15 and EtaleCohomologyFoundations F.4.2–F.4.6; SchemeAndStackFoundations §5.4; §4.1; §2.5; §2.6; `gap:tame-equivariant-deformations`; `gap:crystalline-chern-derivative`; SchemeAndStackFoundations §§2.19–2.21, §§4.1–4.6 and §4.10; AdicSpacesPartIII F0.6, F0.8, R2.9 smooth-formal-scheme and R2.1 adic-local-flatness-criterion; Mathlib `AlgebraicGeometry.Scheme.Hom.isOpen_smoothLocus`.
+NeronModelsAndSemistableAbelianVarietiesPartII §§2.1–2.3, 2.5, 3.11, 4.1–4.2, 4.7–4.8 and 4.16–4.17; EllipticCurves Layer 4's `ReductionSymbol`; StableReduction Layers 0 and 4–5; JacobianChallenge Layers A–D; SchemeAndStackFoundations §3.4, §§4.11–4.12 and §§5.8–5.10; §6.0; §6.0c; §2.7; §1.4; §2.3; §3.1; §4.2; §5.1; `gap:surface-quotient-resolutions`; McKaySkewGroup Layer 0 and §§7.1–7.3; NilpotentOrbits N8; `gap:tame-linear-groups`; §6.0b; IntegralLattices Layer 5; `gap:tame-quotient-singularities`; K3Surfaces K0.A (sub-target (i)) and K1–K2; IntegralLattices Layer 1; `gap:tame-lefschetz`; MorseNovikov N6; §4.4; EtaleCohomologyFoundations F.6; SchemeAndStackFoundations §2.23; `gap:quotient-transcendental-comparison`; §5.3; K3Surfaces K1; `gap:cross-realization`; §4.5; `gap:artin-discriminant`; IntegralLattices Layer 6; §4.4; IntegralLattices Layer 1 (1I); §2.4; `gap:witt-formal-brauer`; CrystallineCohomology CR.2.3, CR.3.2–CR.3.3, CR.3:duality.1, CR.4.7; CrystallineCohomology CR.2.3, CR.3.2–CR.3.3, CR.3:duality.1, CR.4.7, CR.7.3; SchemeAndStackFoundations §0.9; SporadicOrders §1.3; `gap:mukai-eleven-groups-recognition`; `gap:exceptional-mathieu-embeddings`; §6.0a; §6.0c; §6.7d; GlobalQuadraticForms §5.5; QuadraticFormInvariants Layer 6D; `gap:rational-surface-cohomology`; SchemeAndStackFoundations §2.15 and EtaleCohomologyFoundations F.4.2–F.4.6; SchemeAndStackFoundations §5.4; §4.1; §2.5; §2.6; `gap:tame-equivariant-deformations`; `gap:crystalline-chern-derivative`; SchemeAndStackFoundations §§2.19–2.21, §§4.1–4.6 and §4.10; AdicSpacesPartIII F0.6, F0.8, R2.9 smooth-formal-scheme and R2.1 adic-local-flatness-criterion; Mathlib `AlgebraicGeometry.Scheme.Hom.isOpen_smoothLocus`.
 
 ## Layer 7: Polarizations and a finite-type atlas
 
@@ -1232,6 +1238,7 @@ The baseline is `2fd255d997f47c0b5d834ee416c7015d55444ce5`. Read declarations at
 - `TauCeti.AlgebraicGeometry.InvertibleSheaf`, in `TauCeti/AlgebraicGeometry/LineBundle/Basic.lean` (line 119), is the full subcategory of invertible module sheaves on X, and `TauCeti.AlgebraicGeometry.LineBundleClass.mk`, in `LineBundle/Class.lean` (line 58), sends an invertible sheaf to its class. The ample vanishing headline of §7.4 is stated on an invertible sheaf whose class is ample.
 - `HomogeneousIdeal.quotientGrading`, in `TauCeti/RingTheory/GradedAlgebra/Homogeneous/Quotient.lean`, grades the quotient of a graded ring by a homogeneous ideal; `TauCeti/AlgebraicGeometry/ProjectiveSpectrum/Polynomial/Quotient.lean` makes `Proj I.quotientGrading`, for a homogeneous ideal I of `R[X₀,…,Xₙ]`, a scheme over Spec R through `AlgebraicGeometry.Proj.toSpecCoeff` (the `Over` instance at line 47) and proves it proper (line 57). `AlgebraicGeometry.Proj.twistingSheaf`, in `TauCeti/AlgebraicGeometry/ProjectiveSpectrum/TwistingSheaf/Basic.lean` (line 254), is O(n) for n∈ℤ, whose sections are local fractions r/s with deg r = deg s + n, so O(1) is the hyperplane class and not its inverse. The quartic headline of §1.6 is stated on these carriers.
 - `TauCeti.IntegralLattice`, `IntegralLattice.ofSubmodule` and `integralForm_cast`, in `TauCeti/LinearAlgebra/IntegralLattice/Basic.lean`, use a full finite ℤ-submodule of a rational vector space and an integral symmetric rational form. Nondegeneracy is a separate mixin. §4.2 supplies precisely the geometric instance.
+- `TauCeti.AlgebraicGeometry.symplecticAut`, in `TauCeti/AlgebraicGeometry/K3Surface/Symplectic.lean` at Tau Ceti `f98bd9c3c208db35fc8f57a4d28b8c152fb83008`, is the subgroup of automorphisms of X over Spec k whose pullback fixes every global two-form, the kernel of the inverse-pullback representation on them. The headlines of §§6.10–6.11 are stated on it and on `TauCeti.Sporadic.M24` (From TauCetiRoadmap.SporadicOrders below).
 - `TauCeti.Model` and `TauCeti.Model.IsProper`, in `TauCeti/AlgebraicGeometry/Curves/StableReduction/Model/Basic.lean`, give a flat finitely presented DVR model with a specified generic-fibre isomorphism, and its separate properness predicate. Neither regularity, relative minimality nor smoothness of the generic fibre is a field of this carrier. The companion `TauCeti/AlgebraicGeometry/Curves/StableReduction/Model/BaseChange.lean` supplies `TauCeti.Model.baseChange` and `TauCeti.Model.baseChangeGenericFiberIso` for a `TauCeti.FiniteDVRExtension`; this is a finite DVR-extension API. NeronModelsAndSemistableAbelianVarietiesPartII §2.1 constructs the global-to-local adapter from a genus-one fibration to this carrier and compares it with this existing API; §6.0b consumes that adapter and does not construct it again.
 
 - `TauCeti.subsingleton_brauerGroup_of_finite`, in `TauCeti/Algebra/BrauerGroup/Trivial.lean`, proves `Subsingleton (BrauerGroup k)` for any finite field k, in the full Brauer carrier universes. Together with the following comparisons it gives H²_fppf(Spec k,G_m)=0 for finite k.
@@ -1418,11 +1425,13 @@ Consume N8's explicit chart resolutions of the complex ADE hypersurfaces xy+z^(m
 - In characteristic 3 the quaternion group of order 8 is tame. It is conjugate to the reduction of the binary dihedral model generated by diag(i,−i) and [[0,1],[−1,0]], whose entries are integral at 3. The group SL₂(𝔽₃), abstractly binary tetrahedral, has order divisible by 3 and lies outside the contract.
 - For k=F̄_p, sending I+pX to X mod p identifies (I+pM₂(W(k)))/(I+p²M₂(W(k))) with the infinite additive group M₂(k), so the congruence kernel of GL₂(W(k)) is not profinite. At p=2 it contains −I=I+2(−I), of order 2=p. For odd m, r≥1 and B≢0 mod 2, (I+2^r B)^m≡I+2^r B mod 2^(r+1), so no nonidentity kernel element has odd order. Faithfulness therefore uses only orders prime to p, not a pro-p or torsion-free kernel.
 
-**Part II §Mathieu-permutation-model.** What CFSGStatement must provide (gap:mathieu-permutation-model): Supply faithful permutation models M₂₄≤S₂₄ and M₂₃ as a point stabilizer, of orders 244823040 and 10200960, with the fixed-point character on the retained 24 letters. For n=1, 2, 3, 4, 5, 6, 7, 8, 11, 14, 15, 23 the fixed-letter numbers in M₂₃ are 24, 8, 6, 4, 4, 2, 3, 2, 2, 1, 1, 1 (mukai (0.2), lines 59–63). Mukai §3, p.201, mukai line 756 gives |M₂₃|=2⁷·3²·5·7·11·23=10200960; its index 24 in M₂₄ gives 244823040. The base CFSGStatement S1 specifies presentations. Required by §6.10, §6.11.
-
 **Part II §Mathieu-subgroup-recognition.** What CFSGStatement must provide (gap:mukai-eleven-groups-recognition): Supply, for a finite group G admitting a 24-dimensional rational Mathieu representation with invariant dimension at least five and a Sylow 2-subgroup embedding into M₂₃, an embedding into one of Mukai’s eleven groups and an M₂₃ embedding with at least five orbits, and supply the same conclusion for a compatible family of 24-dimensional Mathieu representations over every ℚ_ℓ with ℓ≠p, where |G| is prime to p, the invariant dimension is at least five and a Sylow 2-subgroup embeds in M₂₃; include exclusion of the faithful two-dimensional quaternion representation over ℚ and over ℚ₂, the latter used when 2 divides |G| (then p≠2). The Mathieu character is ε(n)=24/(n∏_(q|n,q prime)(1+1/q)), with n the element order. The rational implication is Mukai (0.6), §§3–8, especially §8 lines 1503–1540, with the eleven groups of (0.4) and maximal order 960. The ℓ-adic implication is dolgachev-keum Theorem 4.7 proof, lines 793–808. The K3 argument giving the Sylow embedding remains in §§6.10–6.11; local SL₂ classification and ADE resolution discriminants have their separate contracts. Required by §6.10, §6.11.
 
 **Part II §exceptional-Mathieu-subgroups.** What CFSGStatement must provide (gap:exceptional-mathieu-embeddings): Supply an injective homomorphism into M₂₃ for each abstract group listed in Dolgachev–Keum Theorem 5.2, with the extension and semidirect-product structures specified there. The hypotheses here identify the abstract groups, including their non-split extensions; Proposition 5.14 (dolgachev-keum line 1566) provides subgroup chains, not merely orders. The K3 deduction that an exceptional tame action has a group in that list belongs to §6.11. Required by §6.11.
+
+### From TauCetiRoadmap.SporadicOrders
+
+Consume §§1.1–1.3. Its §§1.1–1.2 give the faithful permutation model M₂₄≤S₂₄ (the carrier `M24`) of order 244823040. Tau Ceti at `f98bd9c3c208db35fc8f57a4d28b8c152fb83008` has this model and its order: `TauCeti.Sporadic.M24`, the subgroup of `Equiv.Perm (Fin 24)` generated by the two permutations of the ATLAS files `M24G1-p24B0.m1` and `.m2` that SporadicOrders §1.1 uses, with its transitivity instance `TauCeti.Sporadic.M24.isPretransitive`, in `TauCeti/GroupTheory/SpecificGroups/CFSG/Sporadic/Mathieu/TwentyFour/PermutationModel.lean`, and `TauCeti.Sporadic.card_M24`, `Nat.card M24 = 244823040`, in `Order.lean` of the same directory. Its §1.3 gives M₂₃ as a point stabilizer, of order 10200960, with the fixed-point character on the retained 24 letters. For n=1, 2, 3, 4, 5, 6, 7, 8, 11, 14, 15, 23 the fixed-letter numbers in M₂₃ are 24, 8, 6, 4, 4, 2, 3, 2, 2, 1, 1, 1 (mukai (0.2), lines 59–63). Mukai §3, p.201, mukai line 756 gives |M₂₃|=2⁷·3²·5·7·11·23=10200960; its index 24 in M₂₄ gives 244823040. Used by §6.10, §6.11.
 
 ## References
 

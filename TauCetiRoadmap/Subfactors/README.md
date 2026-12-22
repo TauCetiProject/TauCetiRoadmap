@@ -158,7 +158,7 @@ M that is not σ-finite (VonNeumannAlgebras V11).
   Hilbert–Schmidt inner product, and J is `x ↦ x*`. The right action of `y` is `ξ ↦ ξy`, and J
   intertwines it with left multiplication by `y*`.
 
-*Needs:* VonNeumannAlgebras V4.Normality, V10.ModularTheory and V11 (the general-weight standard
+*Needs:* VonNeumannAlgebras V4.Normality, V10.ModularTheory and Layer 11 (the general-weight standard
 form); Mathlib `MulOpposite`, `StarAlgHom`.
 
 ### 1.2 Bounded vectors and Connes fusion
@@ -194,7 +194,7 @@ outer normal actions (Anantharaman–Popa, Chapter 13; Burns, §2.1.2, Definitio
 - `L²(N) ⊗_N K ≅ K` through the left unitor. For `N = ℂ` the fusion is the Hilbert tensor product
   `H ⊗ K`, and its dimension is the product of the dimensions.
 
-*Needs:* 1.1; VonNeumannAlgebras V10.ModularTheory and V11 (faithful normal semifinite weights,
+*Needs:* 1.1; VonNeumannAlgebras V10.ModularTheory and Layer 11 (faithful normal semifinite weights,
 their GNS maps and the general-weight standard form).
 
 ### Examples
@@ -231,7 +231,7 @@ without assuming that relative commutants are finite-dimensional.
 - For the identity inclusion `N = M`, `e_N = 1`, `⟨M, e_N⟩ = M` and `Tr(1) = 1`.
 - `R ⊗ 1 ⊂ R ⊗̄ R` has `Tr(1) = ∞`. The canonical trace is then semifinite and not finite.
 
-*Needs:* VonNeumannAlgebras V6, V7.Index.
+*Needs:* VonNeumannAlgebras Layer 6, §V7.Index.
 
 ### 2.2 Finite bases and the Pimsner–Popa inequality
 
@@ -272,7 +272,7 @@ The traces `τ_M` and `tr_(N′)` on `N′ ∩ M` are not identified when the in
   and `dim(N′ ∩ M) = 4 = n² = [M:N]`. The bound `dim(N′ ∩ M) ≤ n`, which a plausible wrong
   reading of the sum formula would give, fails here.
 
-*Needs:* 2.1; VonNeumannAlgebras V7 (V7.Dimension, V7.SumsAndCorners, V7.Index).
+*Needs:* 2.1; VonNeumannAlgebras Layer 7 (V7.Dimension, §V7.SumsAndCorners, §V7.Index).
 
 ### 2.3 The Jones tower
 
@@ -309,7 +309,7 @@ the two examples (Jones–Sunder, §§3.1–3.3).
   (0, 1) ⊗ δ_1`. Since `W(1̂ ⊗ δ_0) = 1̂ ⊗ δ_0` and `W((1, 0) ⊗ δ_1) = (0, 1) ⊗ δ_1`, the identity
   `W (b u_1) = π_σ(b)(1 ⊗ λ_1) W` holds on this vector, as it does on all of them.
 
-*Needs:* 2.1, 2.2; VonNeumannAlgebras V7.Index and V8 (crossed products by finite groups).
+*Needs:* 2.1, 2.2; VonNeumannAlgebras V7.Index and Layer 8 (crossed products by finite groups).
 
 ### 2.4 Bifinite bimodules and statistical dimension
 
@@ -419,7 +419,7 @@ towers.
   which vanishes exactly when `2^(it) = ±1`; at `t = π/(2 log 2)`, where `2^(it) = i`, it is
   `−i/2`. So `σ^φ` does not preserve `D₂`, and no φ-preserving expectation onto `D₂` exists.
 
-*Needs:* 2.1–2.4; VonNeumannAlgebras V10.ModularTheory and V11.
+*Needs:* 2.1–2.4; VonNeumannAlgebras V10.ModularTheory and Layer 11.
 
 ### 2.6 Relative entropy of finite tracial inclusions
 
@@ -477,7 +477,7 @@ asserted.
 - The identity inclusion has `H = 0`. A partition by a projection p of trace t in `M = N` gives
   `η(t) − η(t) = 0`.
 
-*Needs:* 2.1, 2.2, 2.5; VonNeumannAlgebras V6 and V11; Mathlib `Real.negMulLog`, `cfc`.
+*Needs:* 2.1, 2.2, 2.5; VonNeumannAlgebras Layers 6 and 11; Mathlib `Real.negMulLog`, `cfc`.
 
 ### Examples
 
@@ -653,7 +653,7 @@ Prove the consequences used later.
 - At `δ = √2` (m = 4), `[4] = 0`, and the trace vanishes on `f_3` without becoming negative.
 
 *Needs:* 3.1 and the normal form, Markov uniqueness, quantum integers, Jones–Wenzl projections, Hermitian form and trace radical of 3.2; Tau Ceti
-`lift`, `lift_e`, `hom_ext`; CStarAlgebras C5; VonNeumannAlgebras V4.Normality, V6; Mathlib
+`lift`, `lift_e`, `hom_ext`; CStarAlgebras Layer 5; VonNeumannAlgebras V4.Normality, Layer 6; Mathlib
 `Real.arccos`.
 
 ### 3.4 The Temperley–Lieb action in the Jones tower
@@ -794,7 +794,7 @@ Prove Ocneanu compactness with exact column indices (Jones–Sunder, §5.7):
   necessary.
 - The non-symmetric commuting square of 4.1 gives `R_0′ ∩ R_1` different from `A_1′ ∩ B_0`.
 
-*Needs:* 4.1; Layer 2; VonNeumannAlgebras V13 (uniqueness of R).
+*Needs:* 4.1; Layer 2; VonNeumannAlgebras Layer 13 (uniqueness of R).
 
 ### 4.3 Realisation of every allowed index
 
@@ -832,7 +832,7 @@ an irreducible model for every value.
 - At `m = 5` the realised index is `(3+√5)/2 ≈ 2.618`, and the shifted square has the `A_4`
   graph.
 
-*Needs:* 2.2, 2.6, 3.3, 4.1, 4.2; VonNeumannAlgebras V5 and V13.
+*Needs:* 2.2, 2.6, 3.3, 4.1, 4.2; VonNeumannAlgebras Layers 5 and 13.
 
 ### Examples
 
@@ -1297,7 +1297,7 @@ reconstruction, not inputs to it.
 - For the Temperley–Lieb planar algebra the embedding lands in the loop algebra of `A_∞` with
   `μ(n) = [n+1]` at `δ ≥ 2`.
 
-*Needs:* 8.1; 2.4; 7.1; FreeProbability F3–F4.
+*Needs:* 8.1; 2.4; 7.1; FreeProbability Layers 3–4.
 
 ### 8.3 Burns's realisation of rigid planar algebras
 
@@ -1402,7 +1402,7 @@ isomorphic.
   isomorphic, as the theorem predicts.
 - The identity inclusion is handled separately: its tunnel is constant.
 
-*Needs:* 9.1; 2.2; VonNeumannAlgebras V13.
+*Needs:* 9.1; 2.2; VonNeumannAlgebras Layer 13.
 
 ### 9.3 Index below 4
 
@@ -1469,7 +1469,7 @@ Construct the connected normal self-dual planar algebra of Penneys, Theorem 3.18
 - For a coarse `H = L²(A) ⊗ L²(A)`, `P_1 = 0` while `Q_1` is infinite-dimensional.
 - The extended cone `Q̂_0⁺` of the centre is `[0, ∞]`.
 
-*Needs:* Layer 1; VonNeumannAlgebras V11.
+*Needs:* Layer 1; VonNeumannAlgebras Layer 11.
 
 ### 10.2 Burns rotations
 
@@ -1533,7 +1533,7 @@ invariants of infinite index is asserted.
   parity automorphism is outer.
 - `τ(a(ξ) a(ξ)*) = ‖ξ‖²/2` at covariance 1/2, so `ι` is isometric exactly with the factor `√2`.
 
-*Needs:* 10.1; Layer 2; OperatorAlgebraDynamics D8; VonNeumannAlgebras V8.
+*Needs:* 10.1; Layer 2; OperatorAlgebraDynamics D8; VonNeumannAlgebras Layer 8.
 
 ### Examples
 

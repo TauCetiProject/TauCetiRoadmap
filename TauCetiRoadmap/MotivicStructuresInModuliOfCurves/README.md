@@ -267,7 +267,7 @@ Prove first the comparison: for a discrete group `Γ` acting properly discontinu
 
 Prove that `H^i(M_{g,n}, ℚ) = 0` for `i > 4g − 5` when `g ≥ 2` and `n = 0`, and for `i > 4g − 4 + n` when `g ≥ 1` and `n ≥ 1`. Route: by the comparison `H^*(M_{g,n}, ℚ) = H^*(Mod_{g,n}, ℚ)`; a torsion-free finite-index subgroup of the mapping class group has the stated cohomological dimension by Harer's equivariant spine of Teichmüller space, and the rational cohomology of the group is the invariants of that of the subgroup (Harer, the virtual cohomological dimension theorem; recalled in BFP, §2, p. 1328). These are rational bounds; they do not assert that the stacks have trivial stabilizers.
 
-*Needs:* MappingClassGroupsAndCanonicalRepresentations §2.3 (Teichmüller uniformization); Orbifolds O1, item 1, and O4, items O4-N, O4-R and O4-S (the action-groupoid presentation and the comparison of its constant cohomology with its classifying space and coarse space); Tau Ceti `IsQuotientCoveringMap.singularCohomologyIsoGroupCohomology`; MixedHodgeModulesAndIrregularHodgeTheory, gap:dm-stack-mixed-hodge (the Betti cohomology of the analytic stack); StableReductionPartII §0.4.
+*Needs:* MappingClassGroupsAndCanonicalRepresentations §2.3 (Teichmüller uniformization); Orbifolds §1.1, and O4, items O4-N, O4-R and O4-S (the action-groupoid presentation and the comparison of its constant cohomology with its classifying space and coarse space); Tau Ceti `IsQuotientCoveringMap.singularCohomologyIsoGroupCohomology`; MixedHodgeModulesAndIrregularHodgeTheory, gap:dm-stack-mixed-hodge (the Betti cohomology of the analytic stack); StableReductionPartII §0.4.
 
 **Checks.**
 

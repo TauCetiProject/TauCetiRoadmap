@@ -109,7 +109,7 @@ Prove this as follows. `μ_{p^m}(K)` has at most `p^m` elements `(card_rootsOfUn
 
 This is the finiteness hypothesis of Rubin's Proposition B.2.3 for `i = 1`.
 
-*Needs:* Mathlib `card_rootsOfUnity`; Mathlib `rootsOfUnity`; Mathlib `CategoryTheory.Functor.isMittagLeffler_of_exists_finite_range`; DerivedModuleAlgebra §1.T.1 (*Mittag-Leffler towers have vanishing `lim¹`*).
+*Needs:* Mathlib `card_rootsOfUnity`; Mathlib `rootsOfUnity`; Mathlib `CategoryTheory.Functor.isMittagLeffler_of_exists_finite_range`; Tau Ceti's module towers (*Mittag-Leffler towers have vanishing `lim¹`*, `TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`).
 
 ### 0.8 The p-adic Kummer identification
 
@@ -125,7 +125,7 @@ Prove this as follows. Milnor sequence `0 → lim^1 H⁰(G_K, μ_{p^m}) → H¹(
 
 For `K = ℚ` the identification holds with the completion, and `ℚ^× ⊗ ℤ_p → H¹(G_ℚ, ℤ_p(1))` is not surjective.
 
-*Needs:* §0.6 (The limit Kummer map); §0.7 (The system `μ_{p^m}(K)` is Mittag-Leffler); §0.5 (Profinite topology on the local Kummer comparison); DerivedModuleAlgebra §1.T.1 (*The Milnor sequence for towers of complexes*); PerfectoidTowers §P9.0 (*Comparison with the canonical carrier for compact coefficients*).
+*Needs:* §0.6 (The limit Kummer map); §0.7 (The system `μ_{p^m}(K)` is Mittag-Leffler); §0.5 (Profinite topology on the local Kummer comparison); Tau Ceti's module towers (*The Milnor sequence for towers of complexes*, `TauCeti.ComplexTower.limOneToHomology_injective`, `TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim`, `TauCeti.ComplexTower.homologyToLim_surjective`); PerfectoidTowers §P9.0 (*Comparison with the canonical carrier for compact coefficients*).
 
 ### 0.9 The Kummer identification for S-units
 
@@ -139,7 +139,7 @@ Prove this as follows. The Kummer sequence for `G_{F,S}: 0 → 𝓞_{F,S}^×/p^m
 
 The tower limit is §§3.1 and 4.19; Burungale–Tian §2.2.3 is a downstream Iwasawa étale-cohomology application (§3.15).
 
-*Needs:* §0.7 (The system `μ_{p^m}(K)` is Mittag-Leffler); HeightsAndUnits §4.2 (S-unit rank); ArithmeticGaloisDuality §R02.3.0c (S-unit rank and cardinality adapter on the pinned `Set.unit_fg`, and Completion of S-units); DerivedModuleAlgebra §1.T.1 (*The Milnor sequence for towers of complexes*); ArithmeticGaloisDuality §R02.3.3 (*The Kummer sequence for S-units*).
+*Needs:* §0.7 (The system `μ_{p^m}(K)` is Mittag-Leffler); HeightsAndUnits §4.2 (S-unit rank); ArithmeticGaloisDuality §R02.3.0c (S-unit rank and cardinality adapter on the pinned `Set.unit_fg`, and Completion of S-units); Tau Ceti's module towers (*The Milnor sequence for towers of complexes*, `TauCeti.ComplexTower.limOneToHomology_injective`, `TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim`, `TauCeti.ComplexTower.homologyToLim_surjective`); ArithmeticGaloisDuality §R02.3.3 (*The Kummer sequence for S-units*).
 
 ### 0.10 Which inverse-limit hypotheses hold
 
@@ -153,7 +153,7 @@ Prove this as follows. `H⁰`: use §0.7. `H¹` for the full `G_K`: finite-level
 
 Every interchange of `H²` with an inverse limit cites one of the three cases above.
 
-*Needs:* §0.7 (The system `μ_{p^m}(K)` is Mittag-Leffler); §0.5 (Profinite topology on the local Kummer comparison); §0.9 (The Kummer identification for S-units); DerivedModuleAlgebra §1.T.1 (*The Milnor sequence for towers of complexes*); Tau Ceti `explicitCoeff1_kummerCoeffPow_kummerMap` (Scope and ownership); DerivedModuleAlgebra §1.T.1 (*Mittag-Leffler towers have vanishing `lim¹`*); §0.6 (The limit Kummer map).
+*Needs:* §0.7 (The system `μ_{p^m}(K)` is Mittag-Leffler); §0.5 (Profinite topology on the local Kummer comparison); §0.9 (The Kummer identification for S-units); Tau Ceti's module towers (*The Milnor sequence for towers of complexes*, `TauCeti.ComplexTower.limOneToHomology_injective`, `TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim`, `TauCeti.ComplexTower.homologyToLim_surjective`); Tau Ceti `explicitCoeff1_kummerCoeffPow_kummerMap` (Scope and ownership); Tau Ceti's module towers (*Mittag-Leffler towers have vanishing `lim¹`*, `TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`); §0.6 (The limit Kummer map).
 
 ### 0.11 Cup products and Shapiro under p-adic Kummer
 
@@ -646,13 +646,13 @@ Let `K/ℚ_ℓ` be finite with `ℓ ≠ p` and `V` a finite-dimensional `ℚ_p[G
 
 `ℓ ≠ p`.
 
-Prove this as follows. §2.7: `H¹_ur(K, V) = V^I/(Fr − 1)V^I`, so `0 → V^{G_K} → V^I → V^I → H¹_ur(K, V) → 0` gives (i). The tame quotient `I/P ≅ ∏_{ℓ′≠ℓ} ℤ_{ℓ′}(1)`, with `P` the pro-`ℓ` wild inertia (TauCetiRoadmap.LocalFieldsRamification Layer 4), gives a closed normal subgroup `I′ ⊆ I` of pro-order prime to `p` with `I/I′ ≅ ℤ_p(1)`; since `H^n(I′, −)` vanishes for `n ≥ 1` on p-primary and rational coefficients, Hochschild–Serre reduces the cohomology of `I` to that of `ℤ_p`, so `I` and `Gal(K^ur/K) ≅ Ẑ` have p-cohomological dimension `1` (TauCetiRoadmap.ProfiniteCohomology Layer 11 for `cd_p(Ẑ) = cd_p(ℤ_p) = 1`). Hochschild–Serre (ArithmeticGaloisDuality Layer R02.2) gives `H¹(K^ur/K, H¹(I, V)) = H²(K, V)` and `H¹(K, V)/H¹_ur(K, V) = H¹(I, V)^{Fr=1}`; the sequence `0 → H¹/H¹_ur → H¹(I, V) → H¹(I, V) → H²(K, V) → 0` gives (ii).
+Prove this as follows. §2.7: `H¹_ur(K, V) = V^I/(Fr − 1)V^I`, so `0 → V^{G_K} → V^I → V^I → H¹_ur(K, V) → 0` gives (i). The tame quotient `I/P ≅ ∏_{ℓ′≠ℓ} ℤ_{ℓ′}(1)`, with `P` the pro-`ℓ` wild inertia (Tau Ceti’s `inertiaTameCharacter` and `isProP_wildInertiaSubgroup`), gives a closed normal subgroup `I′ ⊆ I` of pro-order prime to `p` with `I/I′ ≅ ℤ_p(1)`; since `H^n(I′, −)` vanishes for `n ≥ 1` on p-primary and rational coefficients, Hochschild–Serre reduces the cohomology of `I` to that of `ℤ_p`, so `I` and `Gal(K^ur/K) ≅ Ẑ` have p-cohomological dimension `1` (TauCetiRoadmap.ProfiniteCohomology Layer 11 for `cd_p(Ẑ) = cd_p(ℤ_p) = 1`). Hochschild–Serre (ArithmeticGaloisDuality Layer R02.2) gives `H¹(K^ur/K, H¹(I, V)) = H²(K, V)` and `H¹(K, V)/H¹_ur(K, V) = H¹(I, V)^{Fr=1}`; the sequence `0 → H¹/H¹_ur → H¹(I, V) → H¹(I, V) → H²(K, V) → 0` gives (ii).
 
 (Rubin (1999 draft), Chapter I, §3.1, Corollary 3.3, printed p. 5 (PDF p. 15).)
 
 Only for `ℓ ≠ p`; at `ℓ = p` the finite condition is chosen, not computed.
 
-*Needs:* §2.7 (The unramified condition); ArithmeticGaloisDuality §R02.2.1 (*The Hochschild–Serre spectral sequence*); TauCetiRoadmap.LocalFieldsRamification Layer 4; TauCetiRoadmap.ProfiniteCohomology Layer 11.
+*Needs:* §2.7 (The unramified condition); ArithmeticGaloisDuality §R02.2.1 (*The Hochschild–Serre spectral sequence*); Tau Ceti `TauCeti.inertiaTameCharacter`, `TauCeti.isProP_wildInertiaSubgroup` and `TauCeti.maximalUnramifiedGaloisGroupEquivZHat`; TauCetiRoadmap.ProfiniteCohomology Layer 11.
 
 ### 2.15 Finite against unramified classes at bad primes
 
@@ -738,7 +738,7 @@ Prove this as follows. Apply §2.19 (iii) with `Σ=Σ_p` and `Σ_0=∅` at each 
 
 The `lim¹` bookkeeping is explicit.
 
-*Needs:* §2.19 (Poitou–Tate for Selmer groups); §2.18 (Selmer groups of `T` and `W` as limits); DerivedModuleAlgebra §1.T.1 (*The six-term sequence of `lim` and `lim¹`*); DerivedModuleAlgebra §1.T.1 (*Mittag-Leffler towers have vanishing `lim¹`*); Mathlib `PontryaginDual`.
+*Needs:* §2.19 (Poitou–Tate for Selmer groups); §2.18 (Selmer groups of `T` and `W` as limits); Tau Ceti's module towers (*The six-term sequence of `lim` and `lim¹`*, `TauCeti.ModuleTower.connecting`, `TauCeti.ModuleTower.exact_limMap_connecting`, `TauCeti.ModuleTower.exact_connecting_limOneMap`); Tau Ceti's module towers (*Mittag-Leffler towers have vanishing `lim¹`*, `TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`); Mathlib `PontryaginDual`.
 
 ### 2.21 Selmer complex as a mapping fibre
 
@@ -959,6 +959,80 @@ Prove this as follows. Build the semilocal restriction squares and apply the Sel
 
 *Needs:* §2.4 (Functoriality of Selmer modules); ArithmeticGaloisDuality §R02.2.3 (*Restriction and corestriction descent for finite index*); ArithmeticGaloisDuality §R02.2.2 (*The five-term sequence and the transgression*).
 
+### 2.26 Finite-level and `p^∞` elliptic Selmer groups
+
+Let `E` be an elliptic curve over a number field `F`, `p` a prime and `m ≥ 1`. Write `Sel_{p^m}(E/F) = ker(H¹(F, E[p^m]) → ∏_v H¹(F_v, E))` for the Kummer Selmer group of TauCetiRoadmap.EllipticCurves Layer 7 and `Sel_{p^∞}(E/F) = ker(H¹(F, E[p^∞]) → ∏_v H¹(F_v, E)[p^∞])` for that of §2.12. The inclusion `E[p^m] ⊂ E[p^∞]` induces a surjection `ι_m : H¹(F, E[p^m]) → H¹(F, E[p^∞])[p^m]` whose kernel is the image of `E(F)[p^∞]` under the connecting map `δ_m` of `0 → E[p^m] → E[p^∞] --p^m--> E[p^∞] → 0`, and `δ_m(x)` is the Kummer class of the point `x`. Prove that `ι_m` maps `Sel_{p^m}(E/F)` onto `Sel_{p^∞}(E/F)[p^m]`, so that the sequence
+
+```text
+0 → E(F)[p^∞]/p^m E(F)[p^∞] → Sel_{p^m}(E/F) → Sel_{p^∞}(E/F)[p^m] → 0
+```
+
+is exact, the first map being the Kummer map on torsion points. With the maps induced by `p : E[p^{m+1}] → E[p^m]` on the middle terms, multiplication by `p` on the right-hand terms and the projections on the left-hand terms, these sequences form an inverse system. If `E(F)[p] = 0`, then `E(F)[p^∞] = 0`, `Sel_{p^m}(E/F) ≅ Sel_{p^∞}(E/F)[p^m]` for every `m ≥ 1`, and `lim_m Sel_{p^m}(E/F) ≅ T_p Sel_{p^∞}(E/F)`.
+
+Any number field `F` and any prime `p`, including `p = 2`; no reduction hypothesis. The left-hand term is the reduction of all of `E(F)[p^∞]`, not the image of `E(F)[p^m]`.
+
+Prove this as follows. The long exact sequence of `0 → E[p^m] → E[p^∞] → E[p^∞] → 0` gives the kernel and the image of `ι_m`. For `x ∈ E(F)[p^∞]` and `y ∈ E[p^∞]` with `p^m y = x`, both `δ_m(x)` and the Kummer class of `x` are represented by `σ ↦ σy − y`, so the kernel lies in `Sel_{p^m}(E/F)`. At every place the map `H¹(F_v, E[p^m]) → H¹(F_v, E)` factors through `H¹(F_v, E[p^∞])`, so `ι_m(Sel_{p^m}) ⊆ Sel_{p^∞}[p^m]`; conversely, a lift `c′` of `c ∈ Sel_{p^∞}[p^m]` has at each `v` the same image in `H¹(F_v, E)` as `c`, which is zero, so `c′ ∈ Sel_{p^m}`. The composite `E[p^{m+1}] ⊂ E[p^∞] --p--> E[p^∞]` equals `E[p^{m+1}] --p--> E[p^m] ⊂ E[p^∞]`, and `p` carries the Kummer class of a point at level `m + 1` to its Kummer class at level `m`; this gives the inverse system, and the limit of the isomorphisms gives the last assertion.
+
+*Needs:* §2.12 (Passage from finite elliptic Selmer groups to `p^∞`); TauCetiRoadmap.EllipticCurves Layer 7; ArithmeticGaloisDuality §R02.1.2 (*Long exact sequences for continuous cohomology*).
+
+**Checks.**
+
+- If `E(F)[p^∞] ≅ ℤ/p^k` with `k ≥ 1` and `Sel_{p^∞}(E/F) = 0`, the sequence gives `Sel_{p^m}(E/F) ≅ ℤ/p^{min(m,k)}`, spanned by the Kummer class of a generator; the hypothesis `E(F)[p] = 0` cannot be dropped from the isomorphism.
+- If `E(F)[p^∞] ≅ ℤ/p²` and `m = 1`, the left-hand term is `ℤ/p`, spanned by the class of a point of order `p²`; the points of order `p` lie in `pE(F)[p^∞]` and have class zero, so the image of `E(F)[p]` is not the kernel.
+- If `E(F)[p] = 0` and `Sel_{p^∞}(E/F) ≅ ℚ_p/ℤ_p`, then `Sel_{p^m}(E/F) ≅ ℤ/p^m` for every `m` and `lim_m Sel_{p^m}(E/F) ≅ ℤ_p`; the bottom component of a generator spans `Sel_p(E/F)`.
+
+### 2.27 Selmer groups and Sha of a Weil restriction
+
+Let `K/F` be a finite extension of number fields, `A` an abelian variety over `K` and `R_A = Res_{K/F}(A)` its Weil restriction, an abelian variety over `F` of dimension `[K : F] dim A` (AbelianSchemesAndArithmeticModuli §A6.32). Fix an embedding `K ⊂ F^s`, so that `G_K ⊆ G_F`. (i) Use Tau Ceti `TauCeti.FunctorOfPoints.weilRestriction_obj` and `TauCeti.FunctorOfPoints.weilRestrictionBasePointsEquiv` for the presheaf point identities. Through the representing comparison of AbelianSchemesAndArithmeticModuli §A6.30 these give `R_A(L) = A(L ⊗_F K)` for every field extension `L/F` and `R_A(F) = A(K)`. The remaining target in (i) is the compatible semilocal identification `R_A(F_v) = ∏_{w|v} A(K_w)` for every place `v`. Prove the following further comparisons. (ii) As discrete `G_F`-modules `R_A(F^s) ≅ Coind_{G_K}^{G_F} A(F^s)`; for an isogeny `φ : A → B` over `K`, `Res(φ) : R_A → R_B` is an isogeny and `R_A[Res(φ)](F^s) ≅ Coind_{G_K}^{G_F} A[φ]`, compatibly with these identifications. (iii) Shapiro's isomorphisms give `H¹(F, R_A[Res(φ)]) ≅ H¹(K, A[φ])` and `H¹(F, R_A) ≅ H¹(K, A)`, and for every place `v` of `F`, `H¹(F_v, R_A[Res(φ)]) ≅ ⊕_{w|v} H¹(K_w, A[φ])` and `H¹(F_v, R_A) ≅ ⊕_{w|v} H¹(K_w, A)`, compatibly with localization, with the global and local Kummer maps and with the maps induced by `A[φ] → A`. Consequently `Sel_{Res(φ)}(R_A/F) ≅ Sel_φ(A/K)` and `Ш(R_A/F) ≅ Ш(A/K)` for the carriers of §2.12a, compatibly with its descent sequences; for `φ = [n]` this is `Sel_n(R_A/F) ≅ Sel_n(A/K)`.
+
+Every place of `F`, archimedean places included, and every isogeny `φ` over `K`.
+
+Prove this as follows. (i) uses the cited library point identities through AbelianSchemesAndArithmeticModuli §A6.30; the semilocal identification follows from `F_v ⊗_F K = ∏_{w|v} K_w`, since points over a finite product of fields are the product of the points. (ii) is the splitting `R_A ×_F F^s ≅ ∏_{τ : K → F^s} A ×_{K,τ} F^s` with `G_F` permuting the factors through the embeddings (§A6.31): it identifies `R_A(F^s)` with the functions `f : G_F → A(F^s)` satisfying `f(hg) = h f(g)` for `h ∈ G_K`; on kernels it is the finite-level form of §A6.33, and `ker Res(φ) = Res(ker φ)` is finite. For (iii), apply Tau Ceti's Shapiro isomorphism to the closed subgroup `G_K ⊆ G_F`. At a place `v` with decomposition group `G_v ⊆ G_F`, the double cosets `G_v g G_K` are open and closed and correspond to the places `w | v` of `K`; restricting a function to `G_K g^{−1} G_v` and sending it to `d ↦ f(g^{−1}d)` for `d ∈ G_v` decomposes the restriction of `Coind_{G_K}^{G_F} M` to `G_v` as the sum over `w | v` of `Coind_{G_w}^{G_v}` of the conjugated module, on which `a ∈ G_v ∩ gG_Kg^{−1}` acts as `g^{−1}ag` on `M`, `G_w = G_v ∩ gG_Kg^{−1}` being the decomposition group of `w`, and Shapiro for each `G_w ⊆ G_v` gives the local isomorphisms. On `F^s`-points the Kummer sequence `0 → R_A[Res(φ)] → R_A → R_B → 0` is the coinduction of `0 → A[φ] → A → B → 0`; Shapiro's isomorphism commutes with connecting maps and in degree zero is the identification of invariants in (i). So the Kummer images correspond place by place, and so do the kernels that define the Selmer groups and `Ш`.
+
+*Needs:* §2.12a (Abelian Kummer and Sha interfaces); AbelianSchemesAndArithmeticModuli §§A6.30–A6.33; Mathlib `ContinuousCohomology.tateShafarevich`; Tau Ceti `TauCeti.ContinuousCohomology.shapiroIso`, `TauCeti.ContCohomology.DiscreteShortExact.delta_shapiroMap`, `TauCeti.FunctorOfPoints.weilRestriction_obj`, `TauCeti.FunctorOfPoints.weilRestrictionBasePointsEquiv`.
+
+**Checks.**
+
+- `K = F`: `R_A = A`, `Coind_{G_F}^{G_F}` is the identity and every identification is the identity map.
+- `F = ℚ`, `K` quadratic and a prime `v` split in `K`: `R_A(ℚ_v) = A(K_w) × A(K_{w̄})` with `K_w = K_{w̄} = ℚ_v`, and the Kummer condition of `R_A` at `v` is the product of the conditions at `w` and `w̄`; at an inert or ramified `v` there is a single factor `A(K_w)` with `[K_w : ℚ_v] = 2`.
+- At a real place `v` of `F` with `K ⊗_F F_v ≅ ℂ`, `H¹(F_v, R_A[n]) ≅ H¹(ℂ, A[n]) = 0` for every `n`, so `R_A` imposes no condition at `v`, although for `n = 2` an abelian variety over `ℝ` can have a nonzero real Kummer image (§2.12a).
+- For an elliptic curve `A` and `n ≥ 1`, `R_A[n](F^s)` has order `n^{2[K:F]}`, the order of `Coind_{G_K}^{G_F}((ℤ/n)²)`.
+
+### 2.28 Selmer groups and Sha over a quadratic extension
+
+Let `K/F` be a quadratic extension of number fields with character `χ` and nontrivial automorphism `σ`, `A` an abelian variety over `F` of dimension `g`, `A^χ` its quadratic twist and `R = Res_{K/F}(A_K)` (AbelianSchemesAndArithmeticModuli §A6.34). Let `ψ : A × A^χ → R` be the sum–difference isogeny of §A6.34, of degree `2^{2g}`, and `ψ′ : R → A × A^χ` the sum–difference morphism in the other direction, so that `ψ′ ∘ ψ = [2]` and `ψ ∘ ψ′ = [2]`. Identify `R(F) = A(K)`, `Sel_n(R/F) ≅ Sel_n(A/K)` and `Ш(R/F) ≅ Ш(A/K)` by §2.27, and `A^χ(F)` with `{y ∈ A(K) : σy = −y}` through `A^χ_K ≅ A_K`. Prove the following.
+
+(i) On points `ψ` is `(x, y) ↦ x + y` and `ψ′` is `a ↦ (a + σa, a − σa)`. On `Sel_n` and on `Ш` the first component of `ψ` is restriction from `F` to `K`, and the second is restriction for `A^χ` followed by the identification `A^χ_K ≅ A_K`; the conjugation action of `σ` is `+1` on the image of the first and `−1` on the image of the second. On `Sel_n` and `Ш`, the components of `ψ′` are corestriction for `A` and corestriction for `A^χ` after the inverse of the chosen K-isomorphism; these maps commute with localization.
+
+(ii) For every `n ≥ 1` the maps
+
+```text
+A(F) ⊕ A^χ(F) → A(K),   Sel_n(A/F) ⊕ Sel_n(A^χ/F) → Sel_n(A/K),   Ш(A/F) ⊕ Ш(A^χ/F) → Ш(A/K)
+```
+
+induced by `ψ` have finite kernels and cokernels, all killed by `2`. The reverse maps induced by `ψ′` also have finite kernels and cokernels killed by `2`. For odd `n` the map of Selmer groups is an isomorphism, and for odd `p` so is the map of `p`-primary parts of `Ш`. In particular `Ш(A/K)` is finite if and only if `Ш(A/F)` and `Ш(A^χ/F)` are.
+
+(iii) For every prime `p`, including `p = 2`, `ψ` induces isomorphisms
+
+```text
+(lim_m Sel_{p^m}(A/F) ⊕ lim_m Sel_{p^m}(A^χ/F)) ⊗ ℚ_p ≅ (lim_m Sel_{p^m}(A/K)) ⊗ ℚ_p,
+V_pШ(A/F) ⊕ V_pШ(A^χ/F) ≅ V_pШ(A/K),
+```
+
+where `V_pШ = (lim_m Ш[p^m]) ⊗ ℚ_p` with multiplication-by-`p` transitions; the two summands are the `σ`-eigenspaces for `+1` and `−1`. With `A(K) ⊗ ℚ = A(F) ⊗ ℚ ⊕ A^χ(F) ⊗ ℚ` (§A6.34) these are the rational `±` decompositions.
+
+`K/F` a quadratic field extension; every `n ≥ 1` and every prime `p`. Integrally only the `2`-primary errors of (ii) remain.
+
+Prove this as follows. Over `K` the components of `ψ` are `x ↦ (x, x)` and `y ↦ (y, −y)` in `R_K ≅ A_K × A_K` (§§A6.31, A6.34). On `F^s`-points the first is the unit `M → Coind_{G_K}^{G_F} M` of coinduction, so it induces restriction (Tau Ceti `TauCeti.ContinuousCohomology.res_comp_shapiroIso_inv`); the second is the unit for `A^χ` followed by the coinduction of the `G_K`-isomorphism `A^χ ≅ A`. Under the geometric splitting, `σ ∘ ψ = ψ ∘ (id_A × [−1])`; functoriality gives the asserted signs on points, Selmer groups and Ш. The components of `ψ′` are the coinduction traces for `A` and `A^χ`; Tau Ceti `TauCeti.ContinuousCohomology.shapiroMap_comp_corestriction` identifies their cohomology maps with corestriction. The semilocal decomposition of §2.27 identifies these traces with the sums of local traces, giving localization compatibility. For (ii), points, `Sel_n` and `Ш` are functorial in isogenies and compatible with products, and `[2]` induces multiplication by `2`; so `ψ′ ∘ ψ = [2]` and `ψ ∘ ψ′ = [2]` make the kernels and cokernels killed by `2`. The kernels lie in the `2`-torsion, which is finite for points, for `Sel_n` and for `Ш` (§2.12a). The cokernels are quotients of `A(K)/2A(K)`, which embeds in the finite `Sel_2(A/K)` (§2.12a), of `Sel_n(A/K)`, and of `Ш(A/K)/2Ш(A/K)`; the last is finite because `Ш(A/K)` is torsion, its odd part is `2`-divisible and `Ш(A/K)[2^∞]` is the sum of `(ℚ_2/ℤ_2)^r` and a finite group (§2.12a). Apply the same argument with source and target interchanged to `ψ′`; the relevant point quotients, finite Selmer groups, and Sha quotients modulo `2` are finite by §2.12a. Multiplication by `2` is bijective on groups killed by an odd `n` and on `p`-primary groups for odd `p`. For (iii), the functors `(lim_m Sel_{p^m}) ⊗ ℚ_p` and `V_pШ` have the same functoriality, and `2` is invertible on `ℚ_p`-vector spaces; the eigenspaces come from (i).
+
+*Needs:* §2.27 (Selmer groups and Sha of a Weil restriction); §2.12a (Abelian Kummer and Sha interfaces); AbelianSchemesAndArithmeticModuli §§A6.31, A6.34; Tau Ceti `TauCeti.ContinuousCohomology.res_comp_shapiroIso_inv`, `TauCeti.ContinuousCohomology.shapiroMap_comp_corestriction`.
+
+**Checks.**
+
+- For `t ∈ A(F)[2]` the pair `(t, t)` lies in `A(F) ⊕ A^χ(F)`, since `σt = t = −t`, and maps to `2t = 0`. For `y² = x³ − x` over `ℚ`, `A(ℚ)[2] ≅ (ℤ/2)²`, so the kernel on points is nonzero for every quadratic `K`: the `2`-primary errors are genuine.
+- For odd `n` the projectors `(1 ± σ)/2` split `Sel_n(A/K)` into the two eigenspaces, identified with `Sel_n(A/F)` and `Sel_n(A^χ/F)`; for `n = 2` they are not defined.
+- `ψ′ ∘ ψ = [2]` has degree `2^{4g}` on the `2g`-dimensional `A × A^χ`, so `ψ′`, like `ψ`, has degree `2^{2g}`.
+
 ### Examples
 
 Let `R` be a field, global module `R²`, one local module `R` and localization `(x,y)↦y`. The strict Selmer group is `R×{0}`, the relaxed group is `R²` and the change map is `y`, with kernel the strict group. For localization zero and local condition zero the Selmer group is all of `R²`, rather than zero. This distinguishes a localization kernel from the local condition itself.
@@ -967,7 +1041,7 @@ For a fibre `Cone(f)[−1]` with global and local-condition complexes zero and l
 
 ### Dependencies
 
-Layer 0 and ArithmeticGaloisDuality §§D7.7.1–D7.7.6, R02.2.3a, together with the supplier interfaces: Mathlib `ContinuousMonoidHom.comp`; Mathlib `Module.finrank`; Mathlib `MulDistribMulAction.toMonoidHom`; Mathlib `PontryaginDual`; Mathlib `Submodule.map_le_iff_le_comap`; TauCetiRoadmap.EllipticCurves Layer 7; TauCetiRoadmap.LocalFieldsRamification Layer 4; TauCetiRoadmap.ProfiniteCohomology Layer 11; TauCetiRoadmap.ProfiniteCohomology Layer 5; ArithmeticGaloisDuality Layer R02.4; ArithmeticGaloisDuality §D7.5 (*Continuous cochains with compact support*); DerivedModuleAlgebra §1.T.1 (*Mittag-Leffler towers have vanishing `lim¹`*); DerivedModuleAlgebra §1.T.1 (*The six-term sequence of `lim` and `lim¹`*); PerfectoidTowers §P9.0 (*Comparison with the canonical carrier for compact coefficients*); PerfectoidTowers §P9.0 (*Continuous cochains into an inverse limit*); ArithmeticGaloisDuality §R02.1.2 (*Long exact sequences for continuous cohomology*); ArithmeticGaloisDuality §R02.1.2 (*Tate's inverse-limit theorem*); ArithmeticGaloisDuality §R02.1.3 (*The sequence `T → V → W` and the torsion of `H¹(T)`*); ArithmeticGaloisDuality §R02.2.1 (*The Hochschild–Serre spectral sequence*); ArithmeticGaloisDuality §R02.2.2 (*The five-term sequence and the transgression*); ArithmeticGaloisDuality §R02.2.3 (*Restriction and corestriction descent for finite index*); ArithmeticGaloisDuality §R02.3.1 (*Finiteness of `H¹(G_{K,S}, M)`*); ArithmeticGaloisDuality §R02.3.1 (*Localisation maps and the modified local groups*); ArithmeticGaloisDuality §R02.3.1 (*The Galois group `G_{K,S}` of the maximal extension unramified outside `S`*); ArithmeticGaloisDuality §R02.4.2 (*Restricted products of local cohomology and `Ш^r_S`*); ArithmeticGaloisDuality §R02.4.2 (*Unramified classes are exact annihilators*); ArithmeticGaloisDuality §R02.4.3 (*Poitou–Tate duality and the nine-term exact sequence*); ArithmeticGaloisDuality §R02.1.3 (*Rationalisation of lattice cohomology*); ArithmeticGaloisDuality §R02.4.2 (*The defined local Tate pairing*); ArithmeticGaloisDuality §D7.4 (*Derived local Tate duality*); ArithmeticGaloisDuality §D7.3 (*Continuous cochains in the derived category*); Tau Ceti `TauCeti.ContinuousCohomology.TopSelmerStructure` (`TauCeti/RepresentationTheory/Homological/ContCohomology/SelmerStructure/Continuous/Basic.lean` at Tau Ceti `2a9233e5`); Mathlib `continuousCohomology`.
+Layer 0 and ArithmeticGaloisDuality §§D7.7.1–D7.7.6, R02.2.3a, together with the supplier interfaces: Mathlib `ContinuousMonoidHom.comp`; Mathlib `Module.finrank`; Mathlib `MulDistribMulAction.toMonoidHom`; Mathlib `PontryaginDual`; Mathlib `Submodule.map_le_iff_le_comap`; TauCetiRoadmap.EllipticCurves Layer 7; Tau Ceti `TauCeti.inertiaTameCharacter`, `TauCeti.isProP_wildInertiaSubgroup` and `TauCeti.maximalUnramifiedGaloisGroupEquivZHat`; TauCetiRoadmap.ProfiniteCohomology Layer 11; TauCetiRoadmap.ProfiniteCohomology Layer 5; ArithmeticGaloisDuality Layer R02.4; ArithmeticGaloisDuality §D7.5 (*Continuous cochains with compact support*); DerivedModuleAlgebra §1.T.1 (*Mittag-Leffler towers have vanishing `lim¹`*); DerivedModuleAlgebra §1.T.1 (*The six-term sequence of `lim` and `lim¹`*); PerfectoidTowers §P9.0 (*Comparison with the canonical carrier for compact coefficients*); PerfectoidTowers §P9.0 (*Continuous cochains into an inverse limit*); ArithmeticGaloisDuality §R02.1.2 (*Long exact sequences for continuous cohomology*); ArithmeticGaloisDuality §R02.1.2 (*Tate's inverse-limit theorem*); ArithmeticGaloisDuality §R02.1.3 (*The sequence `T → V → W` and the torsion of `H¹(T)`*); ArithmeticGaloisDuality §R02.2.1 (*The Hochschild–Serre spectral sequence*); ArithmeticGaloisDuality §R02.2.2 (*The five-term sequence and the transgression*); ArithmeticGaloisDuality §R02.2.3 (*Restriction and corestriction descent for finite index*); ArithmeticGaloisDuality §R02.3.1 (*Finiteness of `H¹(G_{K,S}, M)`*); ArithmeticGaloisDuality §R02.3.1 (*Localisation maps and the modified local groups*); ArithmeticGaloisDuality §R02.3.1 (*The Galois group `G_{K,S}` of the maximal extension unramified outside `S`*); ArithmeticGaloisDuality §R02.4.2 (*Restricted products of local cohomology and `Ш^r_S`*); ArithmeticGaloisDuality §R02.4.2 (*Unramified classes are exact annihilators*); ArithmeticGaloisDuality §R02.4.3 (*Poitou–Tate duality and the nine-term exact sequence*); ArithmeticGaloisDuality §R02.1.3 (*Rationalisation of lattice cohomology*); ArithmeticGaloisDuality §R02.4.2 (*The defined local Tate pairing*); ArithmeticGaloisDuality §D7.4 (*Derived local Tate duality*); ArithmeticGaloisDuality §D7.3 (*Continuous cochains in the derived category*); Tau Ceti `TauCeti.ContinuousCohomology.TopSelmerStructure` (`TauCeti/RepresentationTheory/Homological/ContCohomology/SelmerStructure/Continuous/Basic.lean` at Tau Ceti `2a9233e5`); Mathlib `continuousCohomology`. Sections 2.27–2.28 also use AbelianSchemesAndArithmeticModuli §§A6.30–A6.34 (Weil restriction and quadratic twists) and Tau Ceti `TauCeti.ContinuousCohomology.shapiroIso`, `TauCeti.ContCohomology.DiscreteShortExact.delta_shapiroMap` and `TauCeti.ContinuousCohomology.res_comp_shapiroIso_inv`.
 
 ## Layer 2A: Arithmetic Selmer comparisons and deformation tangents
 
@@ -1785,7 +1859,7 @@ The library targets include the following operations and identities:
 
 `H⁰_Iw = 0` is a consequence of `p^∞ |` #`Γ`, not an assumption; torsion of `H²_Iw` is not asserted here (see §3.4).
 
-*Needs:* NoncommutativeAndEquivariantIwasawa §F.4 (`arithmeticIwasawaCochains`, `arithmeticIwasawaCochains.shapiro`); IntegralIwasawaTheory §10.0 (`derivedArithmeticTower`, `compactArithmeticShapiro`); IntegralIwasawaTheory §10.2 (`arithmeticIwasawaComplex`, cyclotomic towers of finite abelian extensions); §2.9 (Compact and rational Galois Selmer groups); DerivedModuleAlgebra §1.T.1 (*Mittag-Leffler towers have vanishing `lim¹`*); ArithmeticGaloisDuality §R02.1.2 (*Tate's inverse-limit theorem*); ArithmeticGaloisDuality §R02.4.4 (*Finiteness of Galois cohomology with restricted ramification*); PerfectoidTowers §P9.0 (*Continuous cochains into an inverse limit*); TauCetiRoadmap.ProfiniteCohomology Layer 7; TauCetiRoadmap.ProfiniteCohomology Layer 10.
+*Needs:* NoncommutativeAndEquivariantIwasawa §F.4 (`arithmeticIwasawaCochains`, `arithmeticIwasawaCochains.shapiro`); IntegralIwasawaTheory §10.0 (`derivedArithmeticTower`, `compactArithmeticShapiro`); IntegralIwasawaTheory §10.2 (`arithmeticIwasawaComplex`, cyclotomic towers of finite abelian extensions); §2.9 (Compact and rational Galois Selmer groups); Tau Ceti's module towers (*Mittag-Leffler towers have vanishing `lim¹`*, `TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`); ArithmeticGaloisDuality §R02.1.2 (*Tate's inverse-limit theorem*); ArithmeticGaloisDuality §R02.4.4 (*Finiteness of Galois cohomology with restricted ramification*); PerfectoidTowers §P9.0 (*Continuous cochains into an inverse limit*); TauCetiRoadmap.ProfiniteCohomology Layer 7; TauCetiRoadmap.ProfiniteCohomology Layer 10.
 
 ### 3.2 Shapiro's lemma for Iwasawa cohomology
 
@@ -1848,7 +1922,7 @@ Prove this as follows. `(i) 0 → H¹_ur(F, T) → H¹(F, T) → H¹(I, T)^{G_F}
 
 Only for primes not above `p`; the places above `p` and those that split finitely are kept in `S`.
 
-*Needs:* §3.1 (Iwasawa cohomology); §2.7 (The unramified condition); ArithmeticGaloisDuality §R02.3.1 (*The Galois group `G_{K,S}` of the maximal extension unramified outside `S`*); TauCetiRoadmap.LocalFieldsRamification Layer 4.
+*Needs:* §3.1 (Iwasawa cohomology); §2.7 (The unramified condition); ArithmeticGaloisDuality §R02.3.1 (*The Galois group `G_{K,S}` of the maximal extension unramified outside `S`*); Tau Ceti `TauCeti.inertiaSubgroup`, `TauCeti.inertiaTameCharacter`, `TauCeti.isProP_wildInertiaSubgroup` and `TauCeti.maximalUnramifiedGaloisGroupEquivZHat`.
 
 ### 3.6 Semilocal cohomology and descent of local classes
 
@@ -1872,7 +1946,7 @@ Prove this as follows. `D\G_K/G_F↔S` by `DgG_F↦g^{−1}Q₀`. Partition loca
 
 This is how infinite-level local conditions are defined: as limits of semilocal conditions, not as conditions over a 'completion' of `K_∞`.
 
-*Needs:* §3.1 (Iwasawa cohomology); ArithmeticGaloisDuality §R02.2.3 (*Restriction and corestriction descent for finite index*); TauCetiRoadmap.ProfiniteCohomology Layer 7 (closed-subgroup coinduction); Layer 10 (all-degree Shapiro); Tau Ceti `TauCeti.ContinuousCohomology.shapiroIso`.
+*Needs:* §3.1 (Iwasawa cohomology); ArithmeticGaloisDuality §R02.2.3 (*Restriction and corestriction descent for finite index*); TauCetiRoadmap.ProfiniteCohomology Layer 7 (closed-subgroup coinduction); ProfiniteCohomology Layer 10 (all-degree Shapiro); Tau Ceti `TauCeti.ContinuousCohomology.shapiroIso`.
 
 ### 3.7 Twisting Iwasawa cohomology
 
@@ -2111,9 +2185,9 @@ Prove this as follows. Jannsen's spectral sequence for the Galois covering `Ũ �
 0 → H¹(X, j_*M_U) → H¹(U, M_U) → ⊕_{v∈Σ} H¹(I_v, M)^{Fr_v=1},
 ```
 
-so, through the `K(π,1)` comparison for `U, H¹(X, j_*M_U)` is the subgroup of `H¹(G_{F,S}, M)` of classes unramified at every `v ∈ Σ`: the Galois Selmer module of §2.9 with relaxed conditions at the places above `p` and `∞` and unramified conditions at `Σ`. Thus `j_*` imposes no finite condition at `p`. For a lattice `T` the same holds for Jannsen's continuous groups, by the limit argument above; the `lim¹` of the finite groups `H⁰` vanishes. In degree two the Leray terms `H¹(X, R¹j_*M_U)` remain, so no identification of `RΓ(X, j_*M_U)` with a Selmer complex in all degrees is asserted.
+so, through the `K(π,1)` comparison for `U, H¹(X, j_*M_U)` is the subgroup of `H¹(G_{F,S}, M)` of classes unramified at every `v ∈ Σ`: the Galois Selmer module of §2.9 with relaxed conditions at the places above `p` and `∞` and unramified conditions at `Σ`. Thus `j_*` imposes no finite condition at `p`. For a lattice `T` the same holds for Jannsen's continuous groups, by the limit argument above; the `lim¹` of the finite groups `H⁰` vanishes. In degree two the Leray terms `H¹(X, R¹j_*M_U)` remain, so no identification of `RΓ(X, j_*M_U)` with a Selmer complex in all degrees is asserted here; §3.23 gives it in every degree.
 
-Prove this as follows. Higher direct images are sheafifications of `V ↦ H^q(V ×_X U, −)` (SchemeAndStackFoundations §2.1, `higherDirectImage_iso_sheafify`); at `v̄` the colimit over étale neighbourhoods is the cohomology of the fraction field of the strict henselisation of `𝒪_{X,v}` (SchemeAndStackFoundations §2.15, `etale_cohomology_limits`), whose absolute Galois group is `I_v` (`etale_galois_comparison`). The vanishing for `q ≥ 2` is `cd_p(I_v) = 1` (the tame quotient of `I_v` is `∏_{ℓ≠char k(v)} ℤ_ℓ(1)`, TauCetiRoadmap.LocalFieldsRamification Layer 4; TauCetiRoadmap.ProfiniteCohomology Layer 11). The displayed sequence is the five-term sequence of the Leray spectral sequence (SchemeAndStackFoundations §2.2), with `H⁰(X, R¹j_*M_U) = ⊕_{v∈Σ} H⁰(k(v), H¹(I_v, M))`.
+Prove this as follows. Higher direct images are sheafifications of `V ↦ H^q(V ×_X U, −)` (SchemeAndStackFoundations §2.1, `higherDirectImage_iso_sheafify`); at `v̄` the colimit over étale neighbourhoods is the cohomology of the fraction field of the strict henselisation of `𝒪_{X,v}` (SchemeAndStackFoundations §2.15, `etale_cohomology_limits`), whose absolute Galois group is `I_v` (`etale_galois_comparison`). The vanishing for `q ≥ 2` is `cd_p(I_v) = 1` (the tame quotient of `I_v` is `∏_{ℓ≠char k(v)} ℤ_ℓ(1)`, Tau Ceti’s `inertiaTameCharacter` and `isProP_wildInertiaSubgroup`; TauCetiRoadmap.ProfiniteCohomology Layer 11). The displayed sequence is the five-term sequence of the Leray spectral sequence (SchemeAndStackFoundations §2.2), with `H⁰(X, R¹j_*M_U) = ⊕_{v∈Σ} H⁰(k(v), H¹(I_v, M))`.
 
 (Milne, *Arithmetic Duality Theorems*, Chapter II, §1, proof of Proposition 1.1(a) and Lemma 1.4, printed pp. 149–150 (PDF pp. 157–158); Kato, §8.2, pp. 180–181, for the `j_*` convention.)
 
@@ -2138,7 +2212,7 @@ Prove this as follows. Higher direct images are sheafifications of `V ↦ H^q(V 
   by `p`, so the module colimit is `ℚ_p` via `[a,n] ↦ p^(−n)a`; for `V = ℚ_p` it is also
   `ℚ_p`. These nonzero restriction colimits are distinct from the corestriction limits above.
 
-*Needs:* §2.9 (Compact and rational Galois Selmer groups); §3.1 (Iwasawa cohomology); §3.5 (Universal norms are unramified away from `p`); DerivedModuleAlgebra §1.T.1 (*The Milnor sequence for towers of complexes*; *Mittag-Leffler towers have vanishing `lim¹`*; *The six-term sequence of `lim` and `lim¹`*); PerfectoidTowers §P9.0 (*Continuous cochains into an inverse limit*); ArithmeticGaloisDuality §R02.3.1 (*The Galois group `G_{K,S}` of the maximal extension unramified outside `S`*); ArithmeticGaloisDuality §R02.3.3 (*The S-idele classes as a quotient of the idele classes*); ArithmeticGaloisDuality §R02.4.4 (*Finiteness of Galois cohomology with restricted ramification*; *Cohomological dimension of `G_{K,S}`*; *High-degree cohomology of the S-units*); SchemeAndStackFoundations §§1.1, 2.1, 2.2, 2.11, 2.15; TauCetiRoadmap.ClassFieldTheory (global Brauer group); TauCetiRoadmap.LocalFieldsRamification Layer 4; TauCetiRoadmap.ProfiniteCohomology Layer 11; Mathlib `Algebra.IsUnramifiedAt`, `Algebra.FormallyEtale`; NoncommutativeAndEquivariantIwasawa §F.4 (cochain/étale comparison).
+*Needs:* §2.9 (Compact and rational Galois Selmer groups); §3.1 (Iwasawa cohomology); §3.5 (Universal norms are unramified away from `p`); Tau Ceti's module towers (*The Milnor sequence for towers of complexes*, `TauCeti.ComplexTower.limOneToHomology_injective`, `TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim`, `TauCeti.ComplexTower.homologyToLim_surjective`; *Mittag-Leffler towers have vanishing `lim¹`*, `TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`; *The six-term sequence of `lim` and `lim¹`*, `TauCeti.ModuleTower.connecting`, `TauCeti.ModuleTower.exact_limMap_connecting`, `TauCeti.ModuleTower.exact_connecting_limOneMap`); PerfectoidTowers §P9.0 (*Continuous cochains into an inverse limit*); ArithmeticGaloisDuality §R02.3.1 (*The Galois group `G_{K,S}` of the maximal extension unramified outside `S`*); ArithmeticGaloisDuality §R02.3.3 (*The S-idele classes as a quotient of the idele classes*); ArithmeticGaloisDuality §R02.4.4 (*Finiteness of Galois cohomology with restricted ramification*; *Cohomological dimension of `G_{K,S}`*; *High-degree cohomology of the S-units*); SchemeAndStackFoundations §§1.1, 2.1, 2.2, 2.11, 2.15; TauCetiRoadmap.ClassFieldTheory (global Brauer group); Tau Ceti `TauCeti.inertiaSubgroup`, `TauCeti.inertiaTameCharacter` and `TauCeti.isProP_wildInertiaSubgroup`; TauCetiRoadmap.ProfiniteCohomology Layer 11; Mathlib `Algebra.IsUnramifiedAt`, `Algebra.FormallyEtale`; NoncommutativeAndEquivariantIwasawa §F.4 (cochain/étale comparison).
 
 ### 3.16 Lattice independence, twists and degree-one specialization
 
@@ -2252,7 +2326,7 @@ Prove this as follows. The maximal-ideal torsion submodule is finite; its absenc
 
 ### 3.22 Coefficient change, change of basis and specialization of the coordinates
 
-Let `R→R′` be a local homomorphism of complete Noetherian local rings with finite residue fields of characteristic `p`, `Γ=Γ₀×Δ` as in §3.0 with `Γ₀≅ℤ_p^d`, and `γ₁,…,γ_d` a `ℤ_p`-basis of `Γ₀` with coordinates `X_i↦γ_i−1`. (i) The map `R⟦Γ⟧→R′⟦Γ⟧` induced on the finite quotients `R[Γ/U]→R′[Γ/U]` is, in the coordinates of §3.0 for the same basis, the coefficientwise map `R⟦X₁,…,X_d⟧[Δ]→R′⟦X₁,…,X_d⟧[Δ]`; it commutes with the involution `ι` and, for a continuous character `κ:Γ→R^×`, with `Tw_κ`; when `R′` is finite free over `R` it induces an isomorphism of topological `R′`-algebras `R′⊗_R R⟦Γ⟧≅R′⟦Γ⟧`, the source carrying the topology of a finite free `R⟦Γ⟧`-module. (ii) For a second basis `γ′_j=∏_i γ_i^{a_ij}` with `A=(a_ij)∈GL_d(ℤ_p)`, the two coordinates differ by the continuous `R`-algebra automorphism `X′_j↦∏_i(1+X_i)^{a_ij}−1` of `R⟦X₁,…,X_d⟧`, where `(1+X)^a=Σ_k binom(a,k)X^k` for `a∈ℤ_p`; its linear part is `A`. (iii) For `1≤k≤d`, the quotient of `R⟦Γ₀⟧` by `γ₁−1,…,γ_k−1` is `R⟦Γ₀/⟨γ₁,…,γ_k⟩⟧`, and in coordinates it sets `X₁=⋯=X_k=0`, the remaining variables being the coordinates of the images of `γ_{k+1},…,γ_d`. For `d=2` and `R=O` the ring of integers of a finite extension of `ℚ_p`, the quotient by `γ₁−1` is `O⟦X₂⟧` with `X₂↦γ̄₂−1`, the completed coordinate of PadicMeasuresIwasawaAlgebras §4.5 for the generator `γ̄₂` of `Γ₀/⟨γ₁⟩≅ℤ_p`.
+Let `R→R′` be a local homomorphism of complete Noetherian local rings with finite residue fields of characteristic `p`, `Γ=Γ₀×Δ` as in §3.0 with `Γ₀≅ℤ_p^d`, and `γ₁,…,γ_d` a `ℤ_p`-basis of `Γ₀` with coordinates `X_i↦γ_i−1`. (i) The map `R⟦Γ⟧→R′⟦Γ⟧` induced on the finite quotients `R[Γ/U]→R′[Γ/U]` (Tau Ceti `TauCeti.completedGroupAlgebra.mapRingHom`) is, in the coordinates of §3.0 for the same basis, the coefficientwise map `R⟦X₁,…,X_d⟧[Δ]→R′⟦X₁,…,X_d⟧[Δ]`; it commutes with the involution `ι` and, for a continuous character `κ:Γ→R^×`, with `Tw_κ`; when `R′` is finite free over `R` it induces an isomorphism of topological `R′`-algebras `R′⊗_R R⟦Γ⟧≅R′⟦Γ⟧`, the source carrying the topology of a finite free `R⟦Γ⟧`-module, whose underlying `R′`-algebra isomorphism is Tau Ceti `TauCeti.completedGroupAlgebra.baseChangeEquiv`. (ii) For a second basis `γ′_j=∏_i γ_i^{a_ij}` with `A=(a_ij)∈GL_d(ℤ_p)`, the two coordinates differ by the continuous `R`-algebra automorphism `X′_j↦∏_i(1+X_i)^{a_ij}−1` of `R⟦X₁,…,X_d⟧`, where `(1+X)^a=Σ_k binom(a,k)X^k` for `a∈ℤ_p`; its linear part is `A`. (iii) For `1≤k≤d`, the quotient of `R⟦Γ₀⟧` by `γ₁−1,…,γ_k−1` is `R⟦Γ₀/⟨γ₁,…,γ_k⟩⟧`, and in coordinates it sets `X₁=⋯=X_k=0`, the remaining variables being the coordinates of the images of `γ_{k+1},…,γ_d`. For `d=2` and `R=O` the ring of integers of a finite extension of `ℚ_p`, the quotient by `γ₁−1` is `O⟦X₂⟧` with `X₂↦γ̄₂−1`, the completed coordinate of PadicMeasuresIwasawaAlgebras §4.5 for the generator `γ̄₂` of `Γ₀/⟨γ₁⟩≅ℤ_p`.
 
 `R→R′` local; `R′` finite free over `R` for the tensor comparison only; `A∈GL_d(ℤ_p)`.
 
@@ -2262,9 +2336,55 @@ Prove this as follows. A continuous `R`-algebra map out of `R⟦X₁,…,X_d⟧`
 
 - `d=1`, `R=ℤ_p`, `γ′=γ^u` with `u∈ℤ_p^×`: the change of coordinate is `X↦(1+X)^u−1`, the generator change of PadicMeasuresIwasawaAlgebras §4.4. At `p=5`, `u=6`: `(1+X)^6−1=6X+15X²+20X³+15X⁴+6X⁵+X⁶`, with unit linear coefficient. The linear substitution `X↦uX` already fails for `u=2` at odd `p`: `(1+X)²−1=2X+X²`.
 - `d=2`, basis change `(γ₁,γ₂)↦(γ₁γ₂,γ₂)`: `X′₁=X₁+X₂+X₁X₂`, and the quotient by `γ₁γ₂−1` sets `X₁=(1+X₂)^{−1}−1=−X₂+X₂²−⋯`, not `X₁=−X₂`.
-- Finite freeness is needed for the tensor comparison: for `R=ℤ_p`, `R′=ℤ_p⟦Y⟧`, `d=1` and `Δ=1`, the element `Σ_n XⁿYⁿ` of `R′⟦Γ⟧=ℤ_p⟦X,Y⟧` has a coefficient matrix of infinite rank, so it is not a finite sum of products `f(Y)g(X)` and lies outside the image of `R′⊗_R R⟦Γ⟧`.
+- Finiteness is needed for the tensor comparison: for `R=ℤ_p`, `R′=ℤ_p⟦Y⟧`, `d=1` and `Δ=1`, the element `Σ_n XⁿYⁿ` of `R′⟦Γ⟧=ℤ_p⟦X,Y⟧` has a coefficient matrix of infinite rank, so it is not a finite sum of products `f(Y)g(X)` and lies outside the image of `R′⊗_R R⟦Γ⟧`.
 
-*Needs:* §3.0 (Iwasawa algebras of `ℤ_p^d × Δ`); PadicMeasuresIwasawaAlgebras §§4.4–4.5.
+*Needs:* §3.0 (Iwasawa algebras of `ℤ_p^d × Δ`); PadicMeasuresIwasawaAlgebras §§4.4–4.5; Tau Ceti `TauCeti.completedGroupAlgebra.mapRingHom`, `TauCeti.completedGroupAlgebra.baseChangeEquiv`.
+
+### 3.23 The `j_*` complex in every degree and its cyclotomic control
+
+Keep the notation of the last two targets of §3.15: `F` a number field, `X = Spec 𝒪_F[1/p]`, `Σ` a finite set of finite places of `F` not above `p`, and `j : U = X ∖ Σ → X`, so that `U = Spec 𝒪_{F,S}` with `S = {v | p∞} ∪ Σ`. For `v ∈ Σ` let `G_v ⊇ I_v` be a decomposition group and its inertia subgroup, and `infl_v : C(G_v/I_v, M^{I_v}) → C(G_v, M)` the inflation, whose image on `H¹` is the unramified condition of §2.7 (§2.22a).
+
+**All degrees.** For every finite discrete `G_{F,S}`-module `M` of `p`-power order prove a natural isomorphism in the derived category, compatible with the `K(π,1)` comparison of §3.15 for `U` and with its degree-one Leray sequence,
+
+```text
+RΓ(X, j_*M_U) ≅ Fib( C(G_{F,S}, M) → ⊕_{v∈Σ} Cone(infl_v) ),
+```
+
+the map being localization at `v` followed by the projection to the cone. This is the mapping fibre of §2.21 in the ordinary diagram on `S`, with the condition `infl_v` at `v ∈ Σ` and the identity condition at the places above `p` and `∞`, which are deleted as in §2.22a. Consequently `H⁰(X, j_*M_U) = H⁰(G_{F,S}, M)`, `H¹(X, j_*M_U)` is the subgroup of `H¹(G_{F,S}, M)` of classes unramified at every `v ∈ Σ`, the sequence
+
+```text
+0 → coker(H¹(G_{F,S}, M) → ⊕_{v∈Σ} H¹(F_v, M)/H¹_ur(F_v, M)) → H²(X, j_*M_U) → ker(H²(G_{F,S}, M) → ⊕_{v∈Σ} H²(F_v, M)) → 0
+```
+
+is exact, and `H^r(X, j_*M_U) ≅ H^r(G_{F,S}, M)` for every `r ≥ 3`; this group is zero when `p` is odd or `F` has no real place, and is killed by `2` otherwise. The same statements hold for a finite free `O`-module `T` with continuous `G_{F,S}`-action, with Jannsen's continuous groups of §3.15 and the inverse system `(T/λ^n)_n`; in particular `H^r(X, j_*T)[1/p] = 0` for every `r ≥ 3` and every `p`.
+
+**Cyclotomic tower.** Let `F_∞ = F(μ_{p^∞})`, `G_∞ = Gal(F_∞/F)`, `Λ = O⟦G_∞⟧` and `A = Λ[1/p]`; `G_∞` is an open subgroup of `ℤ_p^×`, hence of the form `Δ × Γ₀` of §3.0 with `Γ₀ ≅ ℤ_p`. For a finite extension `F′ ⊆ F_∞` of `F` put `X_{F′} = Spec 𝒪_{F′}[1/p]`, which is finite étale over `X` because `F_∞/F` is unramified outside `p`, and let `j_{F′}` be the inclusion of the preimage of `U`. Define
+
+```text
+RΓ_Iw(X, j_*T) = Rlim_{F′, cor} RΓ(X_{F′}, j_{F′*}T),
+```
+
+with cohomology `H^r_Iw`. Prove the following. (a) `H^r_Iw = lim_{F′, cor} H^r(X_{F′}, j_{F′*}T)`; `H⁰_Iw = 0`; `H^r_Iw = 0` for every `r ≥ 3`, at every `p`; `H¹_Iw` and `H²_Iw` are finitely generated `Λ`-modules. (b) `RΓ_Iw(X, j_*T)` is the fibre of `C(G_{F,S}, T ⊗ Λ) → ⊕_{v∈Σ} Cone(C(G_v/I_v, T^{I_v} ⊗ Λ) → C(G_v, T ⊗ Λ))`, with `Λ` carrying the induced action of the Conventions; here `(T ⊗ Λ)^{I_v} = T^{I_v} ⊗ Λ` because `v` is unramified in `F_∞`. (c) Let `κ : G_∞ → O^×` be a continuous character, `P_κ` the kernel of the `O`-algebra map `Λ → O`, `[g] ↦ κ(g)`, and `𝔮 = P_κA`. Then `A/𝔮 = E`, `A_𝔮` is a discrete valuation ring, `RΓ_Iw(X, j_*T) ⊗^L_Λ E ≅ RΓ(X, j_*T(κ^{−1}))[1/p]`, and for every `r` the sequence
+
+```text
+0 → H^r_Iw[1/p] ⊗_A E → H^r(X, j_*T(κ^{−1}))[1/p] → Tor₁^A(H^{r+1}_Iw[1/p], E) → 0
+```
+
+is exact. For `r = 1` it retains `Tor₁^A(H²_Iw[1/p], E)`; for `r = 2` the term `Tor₁^A(H³_Iw[1/p], E)` vanishes by (a), so `H²_Iw[1/p] ⊗_A E ≅ H²(X, j_*T(κ^{−1}))[1/p]`. Hence, if `H²(X, j_*T(κ^{−1}))[1/p] = 0`, then `H²_Iw[1/p]_𝔮 = 0` by Nakayama's lemma over `A_𝔮` and `H¹_Iw[1/p] ⊗_A E ≅ H¹(X, j_*T(κ^{−1}))[1/p]`.
+
+`p` any prime, including `p = 2` with real places, where the bottom of the tower has cohomology above degree two but `F(μ_4)` is totally imaginary. The places above `p` and `∞` carry no condition. The specialization statements of (c) are after inverting `p`. For `F = ℚ` and `κ = χ_cyc^{−k}` the prime `P_κ` is the kernel of `γ ↦ χ_cyc(γ)^{−k}` used in §3.16, and `T(κ^{−1}) = T(k)`.
+
+Prove this as follows. In the triangle `j_*M_U → Rj_*M_U → τ_{≥1}Rj_*M_U` the third term is supported on `Σ`, and `R^q j_*M_U = 0` for `q ≥ 2` (§3.15). For `v ∈ Σ` restrict to the henselization `Spec 𝒪^h_{X,v}`: Gabber's affine proper base change and the field comparison (SchemeAndStackFoundations §2.15) identify `RΓ(𝒪^h_{X,v}, j_*M_U)` with `C(G_v/I_v, M^{I_v})` and `RΓ(𝒪^h_{X,v}, Rj_*M_U)` with `C(G_v, M)`, the map between them being `infl_v`; as the cone is a skyscraper at `v`, `RΓ(X, τ_{≥1}Rj_*M_U) ≅ ⊕_{v∈Σ} Cone(infl_v)`. With `RΓ(X, Rj_*M_U) = RΓ(U, M_U)` (SchemeAndStackFoundations §2.2) and the `K(π,1)` comparison of §3.15 this gives the fibre. The cohomology of `Cone(infl_v)` is `0`, `H¹(F_v, M)/H¹_ur(F_v, M)` and `H²(F_v, M)` in degrees `0, 1, 2`, and zero above, because `Ẑ` has `p`-cohomological dimension one (TauCetiRoadmap.ProfiniteCohomology Layer 11) and `G_v` has two (ArithmeticGaloisDuality §D7.3); this gives the long exact sequence. The map `H²(G_{F,S}, M) → ⊕_{v∈Σ} H²(F_v, M)` is onto: by Poitou–Tate the cokernel of `H²(G_{F,S}, M) → ⊕_{v∈S} H²(F_v, M)` is `H⁰(G_{F,S}, M^∨(1))^∨`, onto which `⊕_{v|p} H²(F_v, M)` already maps, being dual to the injection `H⁰(G_{F,S}, M^∨(1)) → ⊕_{v|p} H⁰(F_v, M^∨(1))`; so every tuple at `Σ` extends, by terms above `p`, to an element of the image. Hence the groups in degrees at least three are those of `G_{F,S}`, described in ArithmeticGaloisDuality §R02.4.4. For `T` the same argument applies to the system `(T/λ^n)_n`, whose groups are finite at each level.
+
+For the tower, the fibres at the levels `F′` are compatible with corestriction, on `U` by §3.15 and at the places above `Σ` because the trace of the finite étale map `X_{F″} → X_{F′}` restricts on the henselizations to the sum of the corestrictions; and `Rlim` preserves triangles (DerivedModuleAlgebra §1.1). Shapiro's lemma identifies the limits with the complexes in (b): §§3.1–3.2, which allow `Γ = Γ₀ × Δ`, apply to `G_{F,S}` and, for `v ∈ Σ`, to `G_v` and `G_v/I_v` over the decomposition subgroup `Γ_v` of `v` in `G_∞`, which is open; the sum over the places above `v` at each finite level is the semilocal decomposition of §3.6, and `Λ` is finite free over `O⟦Γ_v⟧`, so the limit has coefficients `T ⊗ Λ`, as §3.8 states for `Γ ≅ ℤ_p^d`. All groups `H^r(X_{F′}, j_{F′*}(T/λ^n))` are finite, so the Milnor sequences have no `lim¹` term (DerivedModuleAlgebra §1.T.1), which gives the first claim of (a). `H⁰_Iw = lim_{cor} H⁰(G_{F′,S}, T) = 0` by §3.1. For `F′ ⊇ F(μ_p)` when `p` is odd, and `F′ ⊇ F(μ_4)` when `p = 2`, the field `F′` is totally imaginary, so `H^r(X_{F′}, j_{F′*}(T/λ^n)) = H^r(G_{F′,S}, T/λ^n) = 0` for `r ≥ 3`. In the long exact sequence of (b), `H^r(G_{F,S}, T ⊗ Λ)` and `H^r(G_v, T ⊗ Λ)` are finitely generated on each local factor of `Λ` (ArithmeticGaloisDuality §D7.3, *Cohomological finiteness and perfect amplitude*), and the inflation complexes compute `N/(Fr_v − 1)N` and `N^{Fr_v = 1}` for `N = T^{I_v} ⊗ Λ`; since `Λ` is Noetherian, `H¹_Iw` and `H²_Iw` are finitely generated. For (c), `A` is a finite product of rings `O′⟦X⟧[1/p]`, `O′` the integers of finite extensions of `E`, by the coordinate of §3.0 and the splitting of the semisimple algebra `E[Δ]`; these rings are regular of dimension one, so `𝔮`, a maximal ideal with residue field `E`, is invertible on its factor, `A_𝔮` is a discrete valuation ring and `E` has a two-term projective resolution over `A`. Every complex in (b) consists of continuous cochains of finite free `Λ`-modules; its terms are flat and satisfy termwise base change along `Λ → Λ/P_κ = O` (ArithmeticGaloisDuality §D7.3, *Cochain tensor comparison for profinite groups*, on each local factor of `Λ`), which replaces `T ⊗ Λ` by `T(κ^{−1})` and `T^{I_v} ⊗ Λ` by `T^{I_v}(κ^{−1}) = T(κ^{−1})^{I_v}`, as `κ` is unramified at `v`. Flat terms alone do not make the termwise tensor product of these complexes, which are unbounded above, a derived one; but `E = O[1/p]` has the two-term resolution above by projective `A`-modules, which are flat over `Λ`, and tensoring a complex of flat `Λ`-modules with that resolution gives a short exact sequence of complexes. So `⊗^L_Λ E` is computed termwise, by the cochain complexes of `T(κ^{−1})` and `T(κ^{−1})^{I_v}` with `p` inverted. The all-degree description for `T(κ^{−1})` then gives the isomorphism, and the resolution of `E` over `A_𝔮` gives the exact sequences.
+
+*Needs:* §2.7 (The unramified condition); §2.21 (Selmer complex as a mapping fibre); §2.22a (Simple local conditions and classical Selmer structures); §3.0 (Iwasawa algebras of `ℤ_p^d × Δ`); §3.1 (Iwasawa cohomology); §3.2 (Shapiro's lemma for Iwasawa cohomology); §3.6 (Semilocal cohomology and descent of local classes); §3.8 (Iwasawa Selmer complex and completed action); §3.15 (Étale cohomology of `Spec 𝒪_{F,S}`, the comparison with `G_{F,S}`, and `j_*`); ArithmeticGaloisDuality §R02.4.3 (*Poitou–Tate duality and the nine-term exact sequence*); ArithmeticGaloisDuality §R02.4.4 (*Cohomological dimension of `G_{K,S}`*); ArithmeticGaloisDuality §D7.3 (*Cochain tensor comparison for profinite groups*; *Cohomological finiteness and perfect amplitude*); SchemeAndStackFoundations §§2.2, 2.15; DerivedModuleAlgebra §1.1 (Derived limits of towers); Tau Ceti's module towers (*Mittag-Leffler towers have vanishing `lim¹`*, `TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`; *The Milnor sequence for towers of complexes*, `TauCeti.ComplexTower.limOneToHomology_injective`, `TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim`, `TauCeti.ComplexTower.homologyToLim_surjective`); TauCetiRoadmap.ProfiniteCohomology Layer 11.
+
+**Checks.**
+
+- `F = ℚ`, `p` odd, `Σ = {ℓ}` and `M = μ_p`: the Kummer class of `ℓ` has nonzero valuation at `ℓ`, so the cokernel term is zero, and `H²(G_{ℚ,S}, μ_p) ≅ Br(ℤ[1/pℓ])[p] ≅ ℤ/p` maps injectively to `Br(ℚ_ℓ)[p]`, so the kernel term is zero. Correspondingly `H²(Spec ℤ[1/p], μ_p) = 0`, as `Pic(ℤ[1/p]) = 0` and `Br(ℤ[1/p]) ≅ ℤ/2` (§3.15). Replacing `j_*` by `Rj_*` would give `ℤ/p`.
+- `T = O` with trivial action and `κ = 1`: `H⁰_Iw = 0` while `H⁰(X, j_*O)[1/p] = E`, so the sequence for `r = 0` forces `Tor₁^A(H¹_Iw[1/p], E) ≅ E`; a specialization statement without the `Tor` terms fails already in degree zero.
+- `F = ℚ`, `p = 2` and `M = ℤ/2`: `H³(X, j_*M) ≅ H³(G_{ℚ,S}, ℤ/2) ≅ ℤ/2` comes from the real place and vanishes after inverting `2`; over `ℚ(μ_4)` and above the corresponding groups vanish, as (a) requires.
 
 ### Examples
 
@@ -2274,7 +2394,7 @@ At one cyclotomic group element `γ` with `χ(γ)=u, φ_k(γx)=u⁻ᵏγφ_k(x)`
 
 ### Dependencies
 
-Layers 0, `2` and ArithmeticGaloisDuality §D7.7.4, together with the supplier interfaces: Mathlib `Algebra.IsUnramifiedAt`, `Algebra.FormallyEtale`; Mathlib `MvPowerSeries`, `RingTheory.Sequence.IsRegular`; Tau Ceti `TauCeti.completedGroupAlgebra` (`lift`, `map`, `powerSeriesCoordinate`, the product decomposition); TauCetiRoadmap.ClassFieldTheory (global Brauer group); TauCetiRoadmap.LocalFieldsRamification Layer 4; TauCetiRoadmap.ProfiniteCohomology Layer 10; TauCetiRoadmap.ProfiniteCohomology Layer 11; TauCetiRoadmap.ProfiniteCohomology Layer 12; TauCetiRoadmap.ProfiniteCohomology Layer 6; TauCetiRoadmap.ProfiniteCohomology Layer 7; TauCetiRoadmap.ProfiniteProPGroups Layer 9; ArithmeticGaloisDuality §D7.5 (*Euler–Poincaré characteristic with compact support*); DerivedModuleAlgebra §1.T.1 (*Mittag-Leffler towers have vanishing `lim¹`*); DerivedModuleAlgebra §1.T.1 (*The Milnor sequence for towers of complexes*); PerfectoidTowers §P9.0 (*Comparison with the canonical carrier for compact coefficients*); PerfectoidTowers §P9.0 (*Continuous cochains into an inverse limit*); ArithmeticGaloisDuality §R02.1.2 (*Tate's inverse-limit theorem*); ArithmeticGaloisDuality §R02.2.1 (*The Hochschild–Serre spectral sequence*); DerivedModuleAlgebra §S.1 (*The spectral sequence of a first-quadrant double complex*); ArithmeticGaloisDuality §R02.2.2 (*The five-term sequence and the transgression*); ArithmeticGaloisDuality §R02.2.3 (*Restriction and corestriction descent for finite index*); ArithmeticGaloisDuality §R02.3.1 (*The Galois group `G_{K,S}` of the maximal extension unramified outside `S`*); ArithmeticGaloisDuality §R02.3.3 (*The S-idele classes as a quotient of the idele classes*); ArithmeticGaloisDuality §R02.4.3 (*Poitou–Tate duality and the nine-term exact sequence*); ArithmeticGaloisDuality §R02.4.4 (*Cohomological dimension of `G_{K,S}`*; *High-degree cohomology of the S-units*); ArithmeticGaloisDuality §R02.4.4 (*Finiteness of Galois cohomology with restricted ramification*); SchemeAndStackFoundations §§1.1, 2.1, 2.2, 2.11, 2.15; PadicMeasuresIwasawaAlgebras §4.6 (characteristic ideals); PadicMeasuresIwasawaAlgebras §5.1; PadicMeasuresIwasawaAlgebras §6.3 (quadratic presentations); PadicMeasuresIwasawaAlgebras §6.3 (the initial Fitting ideal of a quadratic presentation); PadicMeasuresIwasawaAlgebras §§1.7, 4.4, 6.1; PadicMeasuresIwasawaAlgebras §§4.1–4.2. Section 3.22 also uses PadicMeasuresIwasawaAlgebras §4.5 (the completed one-variable coordinate).
+Layers 0, `2` and ArithmeticGaloisDuality §D7.7.4, together with the supplier interfaces: Mathlib `Algebra.IsUnramifiedAt`, `Algebra.FormallyEtale`; Mathlib `MvPowerSeries`, `RingTheory.Sequence.IsRegular`; Tau Ceti `TauCeti.completedGroupAlgebra` (`lift`, `map`, `powerSeriesCoordinate`, the product decomposition); TauCetiRoadmap.ClassFieldTheory (global Brauer group); Tau Ceti `TauCeti.inertiaSubgroup`, `TauCeti.inertiaTameCharacter`, `TauCeti.isProP_wildInertiaSubgroup` and `TauCeti.maximalUnramifiedGaloisGroupEquivZHat`; TauCetiRoadmap.ProfiniteCohomology Layer 10; TauCetiRoadmap.ProfiniteCohomology Layer 11; TauCetiRoadmap.ProfiniteCohomology Layer 12; TauCetiRoadmap.ProfiniteCohomology Layer 6; TauCetiRoadmap.ProfiniteCohomology Layer 7; TauCetiRoadmap.ProfiniteProPGroups Layer 9; ArithmeticGaloisDuality §D7.5 (*Euler–Poincaré characteristic with compact support*); DerivedModuleAlgebra §1.T.1 (*Mittag-Leffler towers have vanishing `lim¹`*); DerivedModuleAlgebra §1.T.1 (*The Milnor sequence for towers of complexes*); PerfectoidTowers §P9.0 (*Comparison with the canonical carrier for compact coefficients*); PerfectoidTowers §P9.0 (*Continuous cochains into an inverse limit*); ArithmeticGaloisDuality §R02.1.2 (*Tate's inverse-limit theorem*); ArithmeticGaloisDuality §R02.2.1 (*The Hochschild–Serre spectral sequence*); DerivedModuleAlgebra §S.1 (*The spectral sequence of a first-quadrant double complex*); ArithmeticGaloisDuality §R02.2.2 (*The five-term sequence and the transgression*); ArithmeticGaloisDuality §R02.2.3 (*Restriction and corestriction descent for finite index*); ArithmeticGaloisDuality §R02.3.1 (*The Galois group `G_{K,S}` of the maximal extension unramified outside `S`*); ArithmeticGaloisDuality §R02.3.3 (*The S-idele classes as a quotient of the idele classes*); ArithmeticGaloisDuality §R02.4.3 (*Poitou–Tate duality and the nine-term exact sequence*); ArithmeticGaloisDuality §R02.4.4 (*Cohomological dimension of `G_{K,S}`*; *High-degree cohomology of the S-units*); ArithmeticGaloisDuality §R02.4.4 (*Finiteness of Galois cohomology with restricted ramification*); SchemeAndStackFoundations §§1.1, 2.1, 2.2, 2.11, 2.15; PadicMeasuresIwasawaAlgebras §4.6 (characteristic ideals); PadicMeasuresIwasawaAlgebras §5.1; PadicMeasuresIwasawaAlgebras §6.3 (quadratic presentations); PadicMeasuresIwasawaAlgebras §6.3 (the initial Fitting ideal of a quadratic presentation); PadicMeasuresIwasawaAlgebras §§1.7, 4.4, 6.1; PadicMeasuresIwasawaAlgebras §§4.1–4.2. Section 3.22 also uses PadicMeasuresIwasawaAlgebras §4.5 (the completed one-variable coordinate). Section 3.23 also uses ArithmeticGaloisDuality §D7.3 (*Cochain tensor comparison for profinite groups*; *Cohomological finiteness and perfect amplitude*) and DerivedModuleAlgebra §1.1 (Derived limits of towers).
 
 ## Layer 4: Finite conditions and arithmetic applications
 
@@ -2323,11 +2443,26 @@ The library targets include the following operations and identities:
 
 ### 4.9 The Bloch–Kato local condition on `T` and `W`
 
-For finite `K/ℚ_p` define `H¹_f(K,V)=ker[H¹(K,V)→H¹(K,V⊗B_cris)]` on the canonical continuous cochain carrier, with the period topology. Define the T-condition by inverse image and the `A=V/T` condition by image. Away from `p` use the unramified rational condition and its propagated lattice/discrete conditions; the raw unramified condition on a finite quotient may differ. Give coefficient, restriction and duality compatibility. For de Rham `V`, the fundamental sequences give the exponential/finiteness exact fragments; for crystalline `V, 0→H⁰(K,V)→D_cris(V)→D_cris(V)⊕D_dR(V)/Fil⁰→H¹_f(K,V)→0`, with `x↦((1−φ)x,x mod Fil⁰)`. The map `1−φ` is `ℚ_p`-linear, generally not `K₀`-linear. Thus `dim_ℚp H¹_f=[K:ℚ_p]·dim_K(D_dR/Fil⁰)+dim_ℚp H⁰`. The exact-annihilator compatibility with `V*(1)` uses de Rham `V` (Bloch–Kato Proposition 3.8). Values on `ℚ_p` and `ℚ_p(1)` are respectively unramified classes and Kummer completed-unit classes.
+Use the rational condition `blochKatoF K V = H¹_f(K,V)` of NoncommutativeAndEquivariantIwasawa
+§F.6, defined for a mixed-characteristic complete discretely valued `K` with perfect residue field
+of characteristic `p` and finite-dimensional continuous `V`. At places above `p` define the condition
+on a stable lattice `T` by inverse image and on `W=V/T` by image. Away from `p` use the unramified
+rational condition and its propagated lattice and discrete conditions. The raw unramified condition
+on a finite quotient may differ. Give coefficient and restriction compatibility.
 
-Finite `K/ℚ_p` and finite-dimensional continuous `V` with stable lattice `T`; finite-condition definition makes sense generally, the realization exact sequence is asserted with crystalline/de Rham hypotheses as specified.
+Use the finite-complex comparison of NoncommutativeAndEquivariantIwasawa §F.6 for de Rham `V`.
+In particular, for crystalline `V` over finite `K/ℚ_p`, that comparison supplies the exact sequence
 
-The construction proceeds as follows. Use FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P2 and the continuous-cochain long exact sequences of ArithmeticGaloisDuality §R02.1.2 for the period coefficients to form the kernel. Tensor the sequences of FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P3 with `V` and take the continuous-cohomology LES; identify the invariants and its finite-kernel fragment. Propagate through `T→V→A`, then compute Tate examples through Kummer and local units. For de Rham `V`, use Bloch–Kato Proposition 3.8 and local Tate duality for the exact finite-condition annihilator.
+```text
+0 → H⁰(K,V) → D_cris(V) → D_cris(V) ⊕ D_dR(V)/Fil⁰ → H¹_f(K,V) → 0,
+x ↦ ((1−φ)x, x mod Fil⁰).
+```
+
+Here `1−φ` is `ℚ_p`-linear and is generally not `K₀`-linear.
+At finite `K/ℚ_p` use its rational dimension formula and exact-annihilator theorem for `V` and
+`V*(1)`. Use propagation through `T→V→W` and the corresponding dual coefficient maps for duality
+compatibility. Compute the values on `ℚ_p` and `ℚ_p(1)` over finite `K/ℚ_p` by the unramified
+condition and completed-unit Kummer theory, respectively.
 
 (Bloch–Kato, §3.7, Proposition 3.8, Corollary 3.8.4 and Example 3.9, pp. 352–359; Rodrigues Jacinto–Williams (arXiv v2), Definition 13.19(2), preprint p. 70.)
 
@@ -2335,19 +2470,50 @@ The library targets include the following operations and identities:
 
 - `L^BK_v` on `W` as the image of `H¹_f(F_v, V)`.
 - The preimage on `T`.
-- The structure uses finite period conditions at `p`, unramified rational conditions away from `p`, and their image/preimage propagation on `A/T`. Raw finite-coefficient unramified conditions may differ.
+- The structure uses finite period conditions at `p`, unramified rational conditions away from `p`, and their propagation to `T` and `W`. Raw finite-coefficient unramified conditions may differ.
 - Agreement with §2.5 applied to `H¹_f`.
+
+**Lattice rank and finite-quotient count.** Let `K/ℚ_p` be finite and let `T` be a stable finite free
+`ℤ_p`-lattice in a finite-dimensional continuous representation `V`. These assertions include `p=2`.
+For every `m ≥ 0` use the propagated group `H¹_f(K,T/p^mT) = im(H¹_f(K,T) → H¹(K,T/p^mT))` of §2.5.
+The local lattice cohomology `H¹(K,T)` is finitely generated and `H¹_f(K,T)[1/p] ≅ H¹_f(K,V)`.
+When `V` is de Rham, put `d = dim_{ℚ_p}(D_dR(V)/Fil⁰)` and `h = rk_{ℤ_p} T^{G_K}`. Then
+
+```text
+rk_{ℤ_p} H¹_f(K,T) = d + h,
+#H¹_f(K,T/p^mT) = p^(m d) · #H⁰(K,T/p^mT).
+```
+
+Use finite-coefficient local cohomology finiteness (ClassFieldTheory §5.1) and the inverse-limit
+comparison of ArithmeticGaloisDuality §R02.1.2 to make `H¹(K,T)` a compact profinite `ℤ_p`-module.
+Its quotient modulo `p` embeds in the finite group `H¹(K,T/pT)`, so it is finitely generated by
+topological Nakayama. The rationalisation comparison of ArithmeticGaloisDuality §R02.1.3 and
+the inverse-image definition identify `H¹_f(K,T)[1/p]` with `H¹_f(K,V)`.
+For de Rham `V`, use the rational dimension formula of NoncommutativeAndEquivariantIwasawa §F.6 and
+`T^{G_K}[1/p] = V^{G_K}` to obtain the rank.
+
+Write `M = H¹_f(K,T)`. Saturation (§2.6) and the long exact sequence for multiplication by `p^m`
+on `T` identify the propagated group with `M/p^mM`. Since `M` contains the torsion of `H¹(K,T)`,
+`#(M/p^mM) = p^(m(d+h)) · #H¹(K,T)[p^m]`. The same long exact sequence gives
+`0 → T^{G_K}/p^mT^{G_K} → H⁰(K,T/p^mT) → H¹(K,T)[p^m] → 0`, so the factor
+`p^(mh)` is already counted by `#H⁰(K,T/p^mT)`. This proves the count on cohomology classes.
 
 **Checks.**
 
 - `V = ℚ_p: H¹_f(F_v, ℚ_p) = H¹_ur(F_v, ℚ_p)`, so `L^BK` is the image of the unramified classes.
 - `V=ℚ_p(1): H¹_f(K,V)` is the Kummer image of the p-completion of `O_Kˣ`, rationalized over `ℤ_p`; its `ℚ_p`-dimension is `[K:ℚ_p]`.
 - For `K=ℚ_p, V=ℚ_p(1)` and `Fil⁺=V`, the Greenberg condition of §2.8 gives all `H¹(K,V)` of dimension `2`, while `H¹_f(K,V)` is the completed-unit line of dimension `1`; the uniformizer class is excluded by the finite condition.
+- For `K=ℚ₂`, `T=ℤ₂(1)` and `m≥1`, the tangent dimension is 1 and the fixed roots of unity in
+  `T/2^mT ≃ μ_(2^m)` have order 2. The propagated finite condition has order `2^(m+1)`.
 - For an unramified quadratic `K/ℚ_p` and `V=ℚ_p(1), dim_ℚp H¹_f(K,V)=2` although `dim_K D_dR(V)/Fil⁰=1`; omitting `[K:ℚ_p]` fails.
 
 The comparison with ordinary local conditions is the conditional defect calculation of §4.12; equality requires the specific vanishings stated there.
 
-*Needs:* FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P5 (Crystalline and de Rham realization data); FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P3 (Fundamental period sequences with continuous sections); §2.5 (Propagating local conditions); §0.8 (The p-adic Kummer identification); ArithmeticGaloisDuality Layer R02.1.
+*Needs:* NoncommutativeAndEquivariantIwasawa §F.6 (the rational condition, finite complex,
+dimension formula and exact annihilator); §§2.5–2.7 (propagation, saturation and the unramified
+condition); §0.8 (the p-adic Kummer identification); ArithmeticGaloisDuality §§R02.1.2–R02.1.3
+(the inverse-limit comparison, rationalisation and reduction sequence); ClassFieldTheory §5.1
+(finite local cohomology).
 
 ### 4.10 Crystalline extensions and the integral finite preimage
 
@@ -3020,7 +3186,51 @@ Prove this as follows. By §0.8 and §3.1, local Galois groups satisfying `(F)`,
 - Odd `p`, `F=ℚ_p(μ_p)` and `F′=ℚ_p(μ_{p^∞})`: the norm-compatible roots of unity give `ℤ_p(1)⊂Z(F′)`, on which `σ` with cyclotomic value `1+p` acts by `1+p`, so `σ−1` is multiplication by `p`: injective, not surjective.
 - The trivial character is excluded in (ii): for `K=ℚ_p` and `K∞=ℚ_p(μ_{p^∞})` at odd `p` (`r=1`), the cokernel of `Z∞→Z(K_0)` is `ℤ_p` with trivial action, so the projection is not surjective on the trivial component at `n=0`; for `r=2` the kernel of `Z∞/I_0Z∞→Z(K_0)` on the trivial component is `ℤ_p` (Wintenberger, the Proposition of §4, part (ii), p. 92).
 
-*Needs:* §0.8 (The p-adic Kummer identification); §3.1 (Iwasawa cohomology); §3.3 (Descent and control for Iwasawa cohomology); TauCetiRoadmap.ClassFieldTheory Layer 5 (the local invariant, which corestriction preserves) and Layer 6 (`cd_p G_K = 2`).
+*Needs:* §0.8 (The p-adic Kummer identification); §0.10 (Which inverse-limit hypotheses hold); §3.1 (Iwasawa cohomology); §3.3 (Descent and control for Iwasawa cohomology); TauCetiRoadmap.ClassFieldTheory Layer 5 (the local invariant on `Br F` and on `H²(F, μ_{p^m})`, which corestriction preserves) and Layer 6 (`cd_p G_K = 2`).
+
+### 4.31 Mod-`p` local Kummer classes and rational localization
+
+Let `E` be an elliptic curve over a number field `F`, `p` a prime, `v | p` a place of `F` and `Ê(F_v) = lim_m E(F_v)/p^m E(F_v)`, so that under the Kummer maps `H¹_f(F_v, V_pE) = Ê(F_v) ⊗ ℚ_p` and `H¹_f(F, V_pE) = (lim_m Sel_{p^m}(E/F)) ⊗ ℚ_p` (§4.26), the limit taken along `p : E[p^{m+1}] → E[p^m]`. For `s = (s_m)_m ∈ lim_m Sel_{p^m}(E/F)` the localizations of the `s_m` at `v` are the Kummer classes of a compatible family `x = (x_m)_m ∈ Ê(F_v)`, and the localization of `s ⊗ 1` in `H¹_f(F_v, V_pE)` is `x ⊗ 1`. Prove: (i) if `x_1 ∈ E(F_v)/pE(F_v)` does not lie in the image of `E(F_v)[p^∞]`, then the localization of `s ⊗ 1` at `v` is nonzero; when `E(F_v)[p^∞] = E(F_v)[p]`, the image of `E(F_v)[p^∞]` in `E(F_v)/pE(F_v)` is that of `E(F_v)[p]`. (ii) If `E(F)[p] = 0` and `Sel_{p^∞}(E/F) ≅ ℚ_p/ℤ_p`, then `H¹_f(F, V_pE)` is a line and `Sel_p(E/F) ≅ Sel_{p^∞}(E/F)[p]` is an `𝔽_p`-line (§2.26); if moreover the localization of `Sel_p(E/F)` at `v` is not contained in the image of `E(F_v)[p^∞]` in `E(F_v)/pE(F_v)`, the restriction `H¹_f(F, V_pE) → H¹_f(F_v, V_pE)` is injective.
+
+Any `F`, `p` and `v | p`, with no reduction hypothesis. The criterion in (i) is sufficient, not necessary.
+
+Prove this as follows. The local Kummer maps are injective and compatible with `p : E[p^{m+1}] → E[p^m]` and the projections `E(F_v)/p^{m+1} → E(F_v)/p^m`, which gives `x`. If `x ⊗ 1 = 0`, then `p^k x = 0` for some `k`, since `Ê(F_v)` is a `ℤ_p`-module. Lift `x_{k+1}` to `x̃ ∈ E(F_v)`; then `p^k x̃ = p^{k+1} y` for some `y ∈ E(F_v)`, so `t = x̃ − py` lies in `E(F_v)[p^k]` and `x_1` is the class of `t`, contrary to the hypothesis. For (ii), §2.26 gives `lim_m Sel_{p^m}(E/F) ≅ T_p Sel_{p^∞}(E/F) ≅ ℤ_p`; the bottom component of a generator `s` spans `Sel_p(E/F)`, so (i) applies to `s`, and a nonzero linear map on a line is injective.
+
+*Needs:* §4.26 (Elliptic Bloch–Kato and classical Selmer vanishing); §2.26 (Finite-level and `p^∞` elliptic Selmer groups); TauCetiRoadmap.EllipticCurves Layer 7.
+
+**Checks.**
+
+- In the model `Ê(F_v) ≅ ℤ_p ⊕ ℤ/p²` with `E(F_v)[p^∞] = ℤ/p²` generated by `t`, the element `x = (0, t)` is torsion, so its rational localization is zero, while `x_1 = (0, t mod p)` lies outside the image of `E(F_v)[p] = ⟨pt⟩`, which is zero modulo `p`. The image of `E(F_v)[p]` can replace that of `E(F_v)[p^∞]` only when the two coincide.
+- In the model `ℤ_p ⊕ ℤ/p`, `x = (p, 0)` is not torsion but `x_1 = 0`: classes divisible by `p` are not detected modulo `p`.
+- If `Sel_{p^∞}(E/F) ≅ (ℚ_p/ℤ_p)²`, then `H¹_f(F, V_pE)` is a plane and one nonzero localization does not make the restriction injective; (ii) uses the line.
+
+### 4.32 Compact specialization of strict ordinary `Λ`-adic Selmer modules
+
+Let `K` be a number field, `K_∞/K` a `ℤ_p`-extension with group `Γ` and topological generator `γ`, `Λ = O⟦Γ⟧` (§3.0), `T` a finite free `O`-module with continuous action of `G_{K,S}`, and `S` a finite set of places of `K` containing those above `p` and `∞`, the ramification of `T` and the places ramified in `K_∞/K`. For each `v | p` let `F_v^+T ⊆ T` be a `G_{K_v}`-stable `O`-direct summand with quotient `F_v^-T`. Put `𝐓 = T ⊗_O Λ` with the induced action of the Conventions, `F_v^±𝐓 = F_v^±T ⊗_O Λ` and `V = T[1/p]`, and let `sp : H¹(G_{K,S}, 𝐓) → H¹(G_{K,S}, T)` be induced by `𝐓 → 𝐓/(γ − 1)𝐓 = T`. The strict ordinary Selmer modules, strict ordinary at the places above `p` and relaxed at the other places of `S` (§§2.1–2.2), are
+
+```text
+S_Λ = ker(H¹(G_{K,S}, 𝐓) → ⊕_{v|p} H¹(K_v, F_v^-𝐓)),   H¹_ord(K, T) = ker(H¹(G_{K,S}, T) → ⊕_{v|p} H¹(K_v, F_v^-T)),
+```
+
+and `H¹_ord(K, V)` likewise; the local condition of `S_Λ` at `v | p` is the image of `H¹(K_v, F_v^+𝐓)`. Let `Q = coker(H¹(G_{K,S}, 𝐓) → ⊕_{v|p} H¹(K_v, F_v^-𝐓))` and `∂ : H¹_ord(K, T) → H²(G_{K,S}, 𝐓)[γ − 1]` the connecting map. Assume `H⁰(K_v, F_v^-T) = 0` for every `v | p`. Prove: (i) `sp(S_Λ) ⊆ H¹_ord(K, T)`, and the kernel of `sp` on `S_Λ` is `(γ − 1)S_Λ`. (ii) There is an exact sequence
+
+```text
+0 → S_Λ/(γ − 1)S_Λ → ker ∂ → Q[γ − 1] → 0,
+```
+
+so the cokernel of `S_Λ/(γ − 1)S_Λ → H¹_ord(K, T)` is an extension of the image of `∂` in `H²(G_{K,S}, 𝐓)[γ − 1] = Tor₁^Λ(H²(G_{K,S}, 𝐓), O)` by the local-image term `Q[γ − 1]`. (iii) After inverting `p`, the kernel of `S_Λ[1/p] → H¹(G_{K,S}, V)` is `(γ − 1)S_Λ[1/p]`, and its image lies in `H¹_ord(K, V)`. (iv) Let `E` be an elliptic curve over `K` with good ordinary reduction at every `v | p`, `T = T_pE` and `O = ℤ_p`. For `v | p` let `k_v` be the residue field, of order `q_v`, `Ẽ_v` the reduction of `E` over `k_v`, `a_v = q_v + 1 − #Ẽ_v(k_v)` and `T_pẼ_v = lim_n Ẽ_v(k̄_v)[p^n]`. Prove that for every `n` reduction maps `E(K̄_v)[p^n]` onto `Ẽ_v(k̄_v)[p^n]`, a cyclic group of order `p^n`; that the resulting surjection `T_pE → T_pẼ_v ≅ ℤ_p` is equivariant for `G_{K_v} → Gal(k̄_v/k_v)`, the arithmetic Frobenius acting on `T_pẼ_v` by the root `u ∈ ℤ_p^×` of `X² − a_vX + q_v`; and that inertia acts on its kernel `F_v^+T` through the cyclotomic character. Thus `F_v^+T` is a `G_{K_v}`-stable direct summand of rank one, the ordinary line of §2.8, with unramified quotient `F_v^-T = T_pẼ_v`, and `F_v^+T ⊗ ℚ_p` is the plus part of an ordinary filtration of `V_pE` (§2.8a). Then `H⁰(K_v, F_v^-T) = 0` holds with no further hypothesis, `H¹_ord(K, V_pE) = H¹_f(K, V_pE)`, and the kernel of `S_Λ[1/p] → H¹_f(K, V_pE)` is `(γ − 1)S_Λ[1/p]`, with the cokernel terms of (ii) retained.
+
+Any number field and `ℤ_p`-extension. The statements hold verbatim when `Λ` is acted on through the tautological character instead of its inverse, as both reduce to `T` modulo `γ − 1`. No surjectivity of `sp` is asserted.
+
+Prove this as follows. Multiplication by `γ − 1` on `𝐓` and on `F_v^-𝐓` commutes with the Galois action and gives exact sequences `0 → 𝐓 → 𝐓 → T → 0` and `0 → F_v^-𝐓 → F_v^-𝐓 → F_v^-T → 0` with continuous `O`-linear sections. Their long exact sequences (ArithmeticGaloisDuality §R02.1.2) give `ker sp = (γ − 1)H¹(G_{K,S}, 𝐓)` and, from `H⁰(K_v, F_v^-T) = 0`, injectivity of `γ − 1` on `H¹(K_v, F_v^-𝐓)` together with `ker(H¹(K_v, F_v^-𝐓) → H¹(K_v, F_v^-T)) = (γ − 1)H¹(K_v, F_v^-𝐓)`. For (i), if `x ∈ S_Λ` has `sp(x) = 0`, write `x = (γ − 1)y`; the image `b` of `y` in `⊕_{v|p} H¹(K_v, F_v^-𝐓)` satisfies `(γ − 1)b = 0`, so `b = 0` and `y ∈ S_Λ`. For (ii), send `sp(x) ∈ ker ∂` to the class in `Q` of the unique `b` with `(γ − 1)b` equal to the image of `x`: changing `x` by `(γ − 1)z` changes `b` by the image of `z`, the class is killed by `γ − 1`, every class of `Q[γ − 1]` occurs, and the class vanishes exactly when `x` can be chosen in `S_Λ`. Since `Λ/(γ − 1)` has the resolution `Λ --γ−1--> Λ`, `H²[γ − 1] = Tor₁^Λ(H², O)`. For (iii), `S_Λ/(γ − 1)S_Λ` injects into `H¹(G_{K,S}, T)`, tensoring with `ℚ_p` is exact, and `H¹(G_{K,S}, T) ⊗ ℚ_p = H¹(G_{K,S}, V)` (ArithmeticGaloisDuality §R02.1.3). For (iv), over every finite extension `L` of `K_v` reduction `E(L) → Ẽ_v(k_L)` is onto, with kernel the points of the formal group of `E` over the maximal ideal of `L` (TauCetiRoadmap.EllipticCurves Layers 1 and 4). On the union of these kernels over all `L` multiplication by `p` is onto: the reduction of the series `[p](X)` is not zero, multiplication by `p` being a nonconstant map of `Ẽ_v`, so for `w` in the maximal ideal of `L` the Weierstrass preparation theorem gives `[p](X) − w` a root in the maximal ideal of a finite extension of `L`. The snake lemma for multiplication by `p^n` then shows that reduction maps `E(K̄_v)[p^n]` onto `Ẽ_v(k̄_v)[p^n]`. The group `Ẽ_v(k̄_v)[p]` is not zero, the reduction being ordinary, and has at most `p` elements, multiplication by `p` on `Ẽ_v` being inseparable of degree `p²`; as multiplication by `p` is onto on `Ẽ_v(k̄_v)`, the group `Ẽ_v(k̄_v)[p^n]` is cyclic of order `p^n`. The `q_v`-power Frobenius endomorphism `π` of `Ẽ_v` acts on `Ẽ_v(k̄_v)` as the arithmetic Frobenius, injectively, and satisfies `π² − a_vπ + q_v = 0` (TauCetiRoadmap.EllipticCurves Layer 3), so it acts on `T_pẼ_v ≅ ℤ_p` by a root of `X² − a_vX + q_v` in `ℤ_p^×`. Inertia acts trivially on `T_pẼ_v` and through the cyclotomic character on the determinant of `T_pE` (TauCetiRoadmap.EllipticCurves Layer 2), hence through it on `F_v^+T`. Finally `u = 1` would give `a_v = 1 + q_v > 2√q_v`, against the Hasse bound, so `F_v^-T` has no invariants. At `v | p`, `V_pE` is de Rham (§4.26) and, as `u ≠ 1`, the strict ordinary and finite conditions on it agree in the good ordinary elliptic case (§4.12). At a finite `w ∤ p` in `S`, `H⁰(K_w, V_pE) = 0` because `E(K_w)[p^∞]` is finite, `H²(K_w, V_pE)` is dual to `H⁰(K_w, V_pE)` by local duality and the Weil pairing, and so `H¹(K_w, V_pE) = 0` by §2.14; archimedean places have no rational `H¹`; and classes of `H¹(G_{K,S}, V_pE)` are unramified outside `S`, where the finite condition is the unramified one (§4.9).
+
+*Needs:* §§2.1–2.2 (Selmer data and kernels); §§2.8, 2.8a (Greenberg's condition and ordinary filtrations); §2.9 (Compact and rational Galois Selmer groups); §2.14 (Dimensions of unramified classes); §3.0 (Iwasawa algebras of `ℤ_p^d × Δ`); §4.9 (The Bloch–Kato local condition on `T` and `W`); §4.12 (Finite versus ordinary local conditions with explicit exceptional terms); §4.26 (Elliptic Bloch–Kato and classical Selmer vanishing); ArithmeticGaloisDuality §R02.1.2 (*Long exact sequences for continuous cohomology*; *Continuous sections of coefficient surjections*); ArithmeticGaloisDuality §R02.1.3 (*Rationalisation of lattice cohomology*); ArithmeticGaloisDuality Layer R02.4; TauCetiRoadmap.EllipticCurves Layers 1–4; Tau Ceti `WeierstrassCurve.hasse_bound`; Mathlib `PowerSeries.exists_isWeierstrassFactorization`.
+
+**Checks.**
+
+- For good ordinary `E` the unit root `u` satisfies `u + q_v/u = a_v`; `u = 1` would force `a_v = 1 + q_v`, while `|a_v| ≤ 2√q_v < 1 + q_v`. So the hypothesis of (i)–(iii) needs no condition on the residual characters.
+- With `F_v^+T = T` at every `v | p`, `S_Λ = H¹(G_{K,S}, 𝐓)`, `Q = 0` and `H¹_ord(K, T) = H¹(G_{K,S}, T)`, and (ii) is the exact sequence `0 → H¹(G_{K,S}, 𝐓)/(γ − 1) → H¹(G_{K,S}, T) → H²(G_{K,S}, 𝐓)[γ − 1] → 0`.
+- If `H²(G_{K,S}, 𝐓)` has a direct summand `Λ/(γ − 1)`, then `H²(G_{K,S}, 𝐓)[γ − 1]` contains `O`, onto which `H¹(G_{K,S}, T)` maps; the `Tor` term of (ii) is the degree-one correction of §3.10's first Check and is not discarded.
 
 ### Examples
 
@@ -3032,7 +3242,11 @@ For the crystalline trivial representation, `D_cris=K₀, t_V=D_dR/Fil⁰=0` and
 
 Layers 0, `2`, 3; PadicPeriodRings §§1.1–1.9, 2.1–2.8, 3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (period carriers, functors and fixed fields); FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5a (finite-K comparisons, additional sequences, continuous sections, boundary maps and integral predicates), R07.3.3a (filtered Frobenius modules), R07.3.6–R07.3.7, R07.3.10–R07.3.12, R07.3.14, R07.3.16–R07.3.17 (small-weight realization, lattices and admissibility); IntegralIwasawaTheory §§2.1–2.3, 2.7 (class, unit and p-ramified towers and global–local reciprocity); ArithmeticGaloisDuality §§D7.7.2–D7.7.5; and the supplier interfaces: Mathlib `PadicComplex`, `PadicAlgCl`, `PadicComplexInt`, `PadicComplex.isAlgClosed`, `spectralNorm`, `UniformSpace.Completion.map`, `cyclotomicCharacter`, `continuousCohomology`, `BDeRhamPlus`, `BDeRham`, `fontaineThetaInvertP`; Tau Ceti `TauCeti.Hodge.HodgeStructureOn.dual`; Tau Ceti `TauCeti.Hodge.HodgeStructureOn.finrank_dual_piece`; Tau Ceti `TauCeti.Hodge.HodgeStructureOn.tateTwist`; Tau Ceti `TauCeti.Hodge.tate_hodgeNumber`; Tau Ceti `TauCeti.Hodge.tate`; TauCetiRoadmap.ClassFieldTheory Layers 5, 10–13; TauCetiRoadmap.EllipticCurves Layer 7; TauCetiRoadmap.EllipticCurves Layers 2 and 7; TauCetiRoadmap.LocalFieldsRamification Layer 3; TauCetiRoadmap.LocalGaloisGroups Layer 5; TauCetiRoadmap.ProfiniteCohomology Layer 7; ArithmeticGaloisDuality Layer R02.1; ArithmeticGaloisDuality Layer R02.4; ArithmeticGaloisDuality §D7.6 (*Local abelian-variety duality and gerbe evaluation*; *Self-dual isogenies and their local index*); DerivedModuleAlgebra §1.T.1 (*Mittag-Leffler towers have vanishing `lim¹`*); ArithmeticGaloisDuality §R02.1.2 (*Long exact sequences for continuous cohomology*); ArithmeticGaloisDuality §R02.1.3 (*Rationalisation of lattice cohomology*); ArithmeticGaloisDuality §R02.2.3 (*Restriction and corestriction descent for finite index*); ArithmeticGaloisDuality §R02.4.3 (*Poitou–Tate duality and the nine-term exact sequence*); ArithmeticGaloisDuality §R02.5.1 (*The Greenberg–Wiles formula*); PadicMeasuresIwasawaAlgebras §4.6 (characteristic ideals); PadicMeasuresIwasawaAlgebras §4.6 (isotypic decomposition over `Λ(H × ℤ_p)`); PadicMeasuresIwasawaAlgebras §4.6 (transport of characteristic ideals along semilinear equivalences).
 
-Section 4.30 also uses TauCetiRoadmap.ClassFieldTheory Layer 6 (local cohomological dimension two).
+Section 4.9 uses NoncommutativeAndEquivariantIwasawa §F.6 for the rational finite condition,
+its finite-complex comparison, dimension and duality, and ClassFieldTheory §5.1 for local
+finite-coefficient cohomology finiteness.
+
+Section 4.30 also uses TauCetiRoadmap.ClassFieldTheory Layer 6 (local cohomological dimension two). Section 4.32 also uses TauCetiRoadmap.EllipticCurves Layers 1 and 3–4 (the formal group, Frobenius and ordinary reduction over finite fields, and reduction over local fields) and Tau Ceti `WeierstrassCurve.hasse_bound`.
 
 ## Downstream consumers
 
@@ -3043,6 +3257,8 @@ LFunctions Layer 0 may compare the Gamma factor of its completed L-function reco
 Euler-system arguments for the cyclotomic main conjecture use the completed units, the Kummer and norm compatibilities and the cyclotomic Selmer dictionary (§§0.8, 4.16–4.22). Main-conjecture arguments for ordinary modular forms use the Iwasawa Selmer complexes, corrected specialization, localization surjectivity and the Fitting/characteristic comparison (§§3.8–3.21). Regulator and p-adic Hodge arguments use the finite-condition comparisons (§§4.8–4.12), built on PadicPeriodRings §§1.1–1.9, 2.1–2.8, 3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 and FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5a. Rank-zero and rank-one Bloch–Kato arguments for elliptic curves use the ordinary structure criteria, the elliptic Selmer comparison and the parity theorems (§§3.18–3.21, 4.26, 4.28–4.29). The Bloch–Kato arguments for Rankin–Selberg motives in the style of Liu–Tian–Xiao–Zhang–Zhu use the torsion-crystalline condition, its small-weight comparisons and the uniform away-p bound (§§4.8–4.11, 4.24–4.25). The adjoint Bloch–Kato argument for finite-image representations uses the restriction and class-group finiteness criterion (§4.27). Global deformation problems use the arithmetic Selmer comparisons and determinant and coefficient fibres of §§2A.1–2A.5.
 
 AnticyclotomicLocalUnits §0.3 uses the norm control of §4.30 for local units in two-variable towers over finite extensions of `ℚ_p`, and its §0.5 uses §3.22 to compare its two-variable coordinate under unramified coefficient extension and changes of generators and to specialize it to the anticyclotomic variable.
+
+CMRankZeroConverse §2.1 uses the all-degree `j_*` description and the cyclotomic control of §3.23 to specialize Kato's complex at its central character. RankOneConverse §3.1 uses the Weil-restriction and quadratic-twist comparisons of §§2.27–2.28, and its §5.1 uses the comparison of finite-level and `p^∞` Selmer groups in §2.26 and the local detection of §4.31. RankZeroOneBSDPartII §2.1 uses the compact specialization of strict ordinary anticyclotomic Selmer modules in §4.32.
 
 ## Scope and ownership
 
@@ -3063,13 +3279,20 @@ Not in this roadmap: the construction of p-adic L-functions, Euler and Kolyvagin
 
 ### From Mathlib
 
-Completion: `AdicCompletion`, `AdicCompletion.of`, `AdicCompletion.map` (with `map_id`, `map_comp`), `AdicCompletion.ofTensorProduct`, `AdicCompletion.ofTensorProduct_bijective_of_finite_of_isNoetherian`, `AdicCompletion.of_injective_iff`, `PadicInt`, `PadicInt.toZModPow`. Number fields: `NumberField.RingOfIntegers`, `NumberField.Units.exist_unique_eq_mul_prod`, `NumberField.Units.rank`, `RingOfIntegers.instFintypeClassGroup`, `Set.unit` (S-units), `IsIntegral.of_pow`. Limits and roots of unity: `CategoryTheory.Functor.isMittagLeffler_of_exists_finite_range`, `rootsOfUnity`, `card_rootsOfUnity`. Pairings: `Submodule.orthogonalBilin` and its lemmas listed in Scope, `LinearMap.IsPerfPair`, `Submodule.map_le_iff_le_comap`. Duals and ranks: `PontryaginDual`, `ContinuousMonoidHom.comp`, `MulDistribMulAction.toMonoidHom`, `Module.finrank`. Continuous cohomology with topological coefficients: `continuousCohomology`. p-adic fields: `PadicAlgCl`, `PadicComplex`, `PadicComplexInt`, `PadicComplex.isAlgClosed`, `spectralNorm`, `UniformSpace.Completion.map`, `cyclotomicCharacter`, `BDeRhamPlus`, `BDeRham`, `fontaineThetaInvertP`, `WittVector.fontaineTheta`. Gamma factors: `Complex.Gammaℝ`, `Complex.Gammaℂ`. Iwasawa algebras: `MvPowerSeries`, `RingTheory.Sequence.IsRegular`. Étale algebras: `Algebra.IsUnramifiedAt`, `Algebra.FormallyEtale`. Elliptic curves: `WeierstrassCurve`, `WeierstrassCurve.Affine.Point`. These are used as stated in Mathlib; nothing is assumed beyond their docstrings.
+Completion: `AdicCompletion`, `AdicCompletion.of`, `AdicCompletion.map` (with `map_id`, `map_comp`), `AdicCompletion.ofTensorProduct`, `AdicCompletion.ofTensorProduct_bijective_of_finite_of_isNoetherian`, `AdicCompletion.of_injective_iff`, `PadicInt`, `PadicInt.toZModPow`. Number fields: `NumberField.RingOfIntegers`, `NumberField.Units.exist_unique_eq_mul_prod`, `NumberField.Units.rank`, `RingOfIntegers.instFintypeClassGroup`, `Set.unit` (S-units), `IsIntegral.of_pow`. Limits and roots of unity: `CategoryTheory.Functor.isMittagLeffler_of_exists_finite_range`, `rootsOfUnity`, `card_rootsOfUnity`. Pairings: `Submodule.orthogonalBilin` and its lemmas listed in Scope, `LinearMap.IsPerfPair`, `Submodule.map_le_iff_le_comap`. Duals and ranks: `PontryaginDual`, `ContinuousMonoidHom.comp`, `MulDistribMulAction.toMonoidHom`, `Module.finrank`. Continuous cohomology with topological coefficients: `continuousCohomology`. p-adic fields: `PadicAlgCl`, `PadicComplex`, `PadicComplexInt`, `PadicComplex.isAlgClosed`, `spectralNorm`, `UniformSpace.Completion.map`, `cyclotomicCharacter`, `BDeRhamPlus`, `BDeRham`, `fontaineThetaInvertP`, `WittVector.fontaineTheta`. Gamma factors: `Complex.Gammaℝ`, `Complex.Gammaℂ`. Iwasawa algebras: `MvPowerSeries`, `RingTheory.Sequence.IsRegular`. Étale algebras: `Algebra.IsUnramifiedAt`, `Algebra.FormallyEtale`. Elliptic curves: `WeierstrassCurve`, `WeierstrassCurve.Affine.Point`, and `PowerSeries.exists_isWeierstrassFactorization` (Weierstrass preparation, for the formal group in §4.32). These are used as stated in Mathlib; nothing is assumed beyond their docstrings.
 
 ### From Tau Ceti
 
 S-unit finite generation and valuation maps use `TauCeti.RingTheory.DedekindDomain.SInteger.Unit`. HeightsAndUnits §4.2 supplies the rank and fundamental systems; ArithmeticGaloisDuality §R02.3.0c supplies the finite-generation module, cardinality and reindexing adapters and the completion comparison used in §0.9.
 
-At the pinned commit: the Kummer theory of `TauCeti.FieldTheory.GaloisCohomology.Kummer.Basic` (`TauCeti.kummerClassMap`, `TauCeti.kummerClassMap_injective`, `TauCeti.kummerMap_surjective`, `TauCeti.kummerIso`, `TauCeti.kummerIso_res`, `TauCeti.kummerIso_norm`, `TauCeti.kummerCoeffPow`, `explicitCoeff1_kummerCoeffPow_kummerMap`, `explicitCoeff1_kummerCoeffPow_surjective`) and `TauCeti.powerClassQuotient`; `TauCeti.finiteIndex_range_powMonoidHom` (finite index of n-th powers in a local field, `n ≠ 0` in `K`); the Shapiro maps `TauCeti.ContinuousCohomology.shapiroMap`, `shapiroIso` and `shapiroIsoTopRep`; inflation–restriction `TauCeti.ContCohomology.explicitInfRes_exact`; `TauCeti.completedGroupAlgebra` with `lift`, `map`, `domCongr`, `domCongr_of`, `continuous_map`, `map_id`, `map_comp`, the product decomposition and `powerSeriesCoordinate`; the local cyclotomic character `TauCeti.localCyclotomicCharacter`; the Hodge carriers `TauCeti.Hodge.Conjugation`, `TauCeti.Hodge.HodgeStructureOn` (`piece`, `hodgeNumber`, `finite_setOf_hodgeNumber_ne_zero`, `dual`, `finrank_dual_piece`, `tateTwist`, `prod`, `prod_piece`), `TauCeti.Hodge.latticeConjugation`, `TauCeti.Hodge.isBaseChange_tateLatticeMap`, `TauCeti.Hodge.tate` and `TauCeti.Hodge.tate_hodgeNumber`. At Tau Ceti `2a9233e5`: `TauCeti.ContinuousCohomology.TopSelmerStructure` with `localization`, `toSelmerData` and `mem_selmerModule_toSelmerData_iff` (`TauCeti/RepresentationTheory/Homological/ContCohomology/SelmerStructure/Continuous/Basic.lean`), the library carrier of a family of local conditions on continuous `H¹`; §2.22a reads its families of local conditions through it.
+At the pinned commit: the Kummer theory of `TauCeti.FieldTheory.GaloisCohomology.Kummer.Basic` (`TauCeti.kummerClassMap`, `TauCeti.kummerClassMap_injective`, `TauCeti.kummerMap_surjective`, `TauCeti.kummerIso`, `TauCeti.kummerIso_res`, `TauCeti.kummerIso_norm`, `TauCeti.kummerCoeffPow`, `explicitCoeff1_kummerCoeffPow_kummerMap`, `explicitCoeff1_kummerCoeffPow_surjective`) and `TauCeti.powerClassQuotient`; `TauCeti.finiteIndex_range_powMonoidHom` (finite index of n-th powers in a local field, `n ≠ 0` in `K`); the Shapiro maps `TauCeti.ContinuousCohomology.shapiroMap`, `shapiroIso` and `shapiroIsoTopRep`; inflation–restriction `TauCeti.ContCohomology.explicitInfRes_exact`; `TauCeti.completedGroupAlgebra` with `lift`, `map`, `domCongr`, `domCongr_of`, `continuous_map`, `map_id`, `map_comp`, the product decomposition and `powerSeriesCoordinate`; the local cyclotomic character `TauCeti.localCyclotomicCharacter`; the Hodge carriers `TauCeti.Hodge.Conjugation`, `TauCeti.Hodge.HodgeStructureOn` (`piece`, `hodgeNumber`, `finite_setOf_hodgeNumber_ne_zero`, `dual`, `finrank_dual_piece`, `tateTwist`, `prod`, `prod_piece`), `TauCeti.Hodge.latticeConjugation`, `TauCeti.Hodge.isBaseChange_tateLatticeMap`, `TauCeti.Hodge.tate` and `TauCeti.Hodge.tate_hodgeNumber`. At Tau Ceti `2a9233e5`: `TauCeti.ContinuousCohomology.TopSelmerStructure` with `localization`, `toSelmerData` and `mem_selmerModule_toSelmerData_iff` (`TauCeti/RepresentationTheory/Homological/ContCohomology/SelmerStructure/Continuous/Basic.lean`), the library carrier of a family of local conditions on continuous `H¹`; §2.22a reads its families of local conditions through it. Sections 2.27–2.28 also use `TauCeti.ContCohomology.DiscreteShortExact.delta_shapiroMap`, Shapiro's isomorphism commuting with connecting maps, and `TauCeti.ContinuousCohomology.res_comp_shapiroIso_inv`, restriction as the unit of coinduction followed by Shapiro's isomorphism. Section 2.27 also uses `TauCeti.FunctorOfPoints.weilRestriction_obj` and `TauCeti.FunctorOfPoints.weilRestrictionBasePointsEquiv`, the points of a Weil restriction over an algebra and over the base. Section 2.28 also uses `TauCeti.ContinuousCohomology.shapiroMap_comp_corestriction`, the Shapiro map followed by corestriction as the coefficient map of the trace. Section 4.32 uses `WeierstrassCurve.hasse_bound`, the Hasse bound for the number of points of an elliptic curve over a finite field.
+
+Sections 2.14, 3.5 and 3.15 use `TauCeti.inertiaTameCharacter` and
+`TauCeti.isProP_wildInertiaSubgroup` for the tame quotient and the wild inertia kernel.
+Sections 3.5 and 3.15 use the inertia subgroup `TauCeti.inertiaSubgroup`, and §§2.14 and
+3.5 use `TauCeti.maximalUnramifiedGaloisGroupEquivZHat` for the unramified quotient.
+
+Tau Ceti's module towers (`TauCeti/Algebra/Category/ModuleCat/Tower/`) supply the facts on `lim` and `lim¹` used here: `TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`, vanishing of `lim¹` for a Mittag-Leffler tower of modules; `TauCeti.ModuleTower.connecting`, `TauCeti.ModuleTower.exact_limMap_connecting` and `TauCeti.ModuleTower.exact_connecting_limOneMap`, the connecting map of the six-term sequence `0 → lim A → lim B → lim C → lim¹ A → lim¹ B → lim¹ C → 0` of a levelwise short exact sequence of towers and its exactness at `lim C` and at `lim¹ A`; and `TauCeti.ComplexTower.limOneToHomology_injective`, `TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim` and `TauCeti.ComplexTower.homologyToLim_surjective`, the Milnor sequence `0 → lim¹ H^{k−1}(C_n) → H^k(lim C) → lim H^k(C_n) → 0` of a tower of complexes whose shift map is surjective in every degree. Section 3.22 uses `TauCeti.completedGroupAlgebra.mapRingHom`, the coefficient change `R⟦Γ⟧ → R′⟦Γ⟧`, and `TauCeti.completedGroupAlgebra.baseChangeEquiv`, the `R′`-algebra isomorphism `R′ ⊗_R R⟦Γ⟧ ≅ R′⟦Γ⟧` for `R′` finite and free over `R` (`TauCeti/Topology/Algebra/Group/Profinite/CompletedGroupAlgebra/BaseChange.lean`).
 
 ### From TauCetiRoadmap.ProfiniteCohomology
 
@@ -3089,11 +3312,11 @@ Layer 5: the local cyclotomic character. Layer 7: the completed multiplicative g
 
 ### From TauCetiRoadmap.ClassFieldTheory
 
-Layer 5: local Tate duality for finite modules over a local field, and the local Euler formulas `eulerCharacteristic_mixed` and `eulerCharacteristic_finrank_fp`. Layer 10: the global Brauer group sequence `0 → Br F → ⊕_v Br F_v → ℚ/ℤ`. Layer 11: global reciprocity, the idele class formation and norm/transfer compatibility. Layer 12: global existence and `globalClassFieldCorrespondence`. Layer 13: Hilbert and ray class fields, `gal_hilbertClassField_equiv_classGroup` and their maximal-unramified properties. Layers 11–13 give the unramified/class-group dictionary used in §4.27 and, through IntegralIwasawaTheory §§2.3 and 2.7, in §4.16, with arithmetic Frobenius normalization and norm compatibility; Layer 13 also supplies the principal ideal theorem, through ArithmeticGaloisDuality §R02.3.3. Section 4.30 uses Layer 5’s local invariant on `H²(F,ℤ_p(1))`, which corestriction preserves, and Layer 6’s `cd_p G_K = 2` for local fields of characteristic zero.
+Layer 5: local Tate duality for finite modules over a local field, and the local Euler formulas `eulerCharacteristic_mixed` and `eulerCharacteristic_finrank_fp`. Layer 10: the global Brauer group sequence `0 → Br F → ⊕_v Br F_v → ℚ/ℤ`. Layer 11: global reciprocity, the idele class formation and norm/transfer compatibility. Layer 12: global existence and `globalClassFieldCorrespondence`. Layer 13: Hilbert and ray class fields, `gal_hilbertClassField_equiv_classGroup` and their maximal-unramified properties. Layers 11–13 give the unramified/class-group dictionary used in §4.27 and, through IntegralIwasawaTheory §§2.3 and 2.7, in §4.16, with arithmetic Frobenius normalization and norm compatibility; Layer 13 also supplies the principal ideal theorem, through ArithmeticGaloisDuality §R02.3.3. Section 4.30 uses Layer 5’s local invariant on `Br F` and on `H²(F, μ_{p^m})`, which corestriction preserves, and Layer 6’s `cd_p G_K = 2` for local fields of characteristic zero.
 
 ### From TauCetiRoadmap.EllipticCurves
 
-Layer 2: the Weil pairing `e_N` with its compatibility `e_N(φP, Q) = e_N(P, φ̂Q)` for an isogeny `φ`. Layer 7: Selmer structures on discrete modules, `Sel_m(E/K), Ш(E/K)` and the m-descent sequence `0 → E(K)/m → Sel_m → Ш[m] → 0`. The comparison with the canonical continuous carrier on `A = V/T` is §2.1 here.
+Layer 2: the Weil pairing `e_N` with its compatibility `e_N(φP, Q) = e_N(P, φ̂Q)` for an isogeny `φ`. Layer 7: Selmer structures on discrete modules, `Sel_m(E/K), Ш(E/K)` and the m-descent sequence `0 → E(K)/m → Sel_m → Ш[m] → 0`. The comparison with the canonical continuous carrier on `A = V/T` is §2.1 here. Layer 1 supplies the formal group, Layer 3 the Frobenius identities and the ordinary–supersingular dichotomy and Layer 4 the reduction of elliptic curves over local fields, used in §4.32; the Hasse bound used there is Tau Ceti `WeierstrassCurve.hasse_bound`.
 
 ### From IntegralIwasawaTheory
 
@@ -3106,6 +3329,10 @@ Section 10.1 (*A bounded all-prime compact-support model*) supplies `burnsFlachF
 Consume §2.1 (*Norm limits and extension limits of class groups*), §2.2 (*Units, semilocal units, and the field-level defect*), §2.3 (*The extensions represented by each arithmetic module*) and §2.7 (*Global-local reciprocity, with real signs*): the class norm limit, principal-unit and closed global-unit towers, the unramified and p-ramified modules with their Artin comparisons, and the augmented global–local reciprocity sequence with `unitLimit_eq_limit_closures`. Sections 4.16–4.17 use them for the cyclotomic tower of `ℚ(μ_p)` with the index change and notation dictionary stated in §4.16 (the supplier's unramified `X` is `Y` here and its p-ramified `𝔛_S` is `X` here); they add only the plus/minus parts, the real-tower identification and the quotient by an arbitrary closed unit submodule.
 
 ### From NoncommutativeAndEquivariantIwasawa
+
+Section F.6 supplies the general-base rational Bloch–Kato condition and its finite-complex
+comparison, as well as the dimension formula and rational duality for de Rham representations
+over finite `K/ℚ_p`. Section 4.9 propagates this condition to lattices and their quotients.
 
 Consume §F.4 (*Selmer mapping fibres, Iwasawa cochains and control*), targets `arithmeticSelmerComplex`, `arithmeticSelmerComplex.changeCondition`, `arithmeticSelmerComplex.h1_exact`, `arithmeticSelmerComplex.duality`, `arithmeticIwasawaCochains`, `arithmeticIwasawaCochains.shapiro`, its quotient-tower specialization, and `arithmeticSelmerComplex.control`. In the supplied number-field lattice setting, use identical global cochains, local-condition maps, localization homotopies and the explicit ordinary or modified diagram of §2.21. The adapters satisfy
 
@@ -3129,7 +3356,7 @@ Layer R02.1: §R02.1.2 (*Tate's inverse-limit theorem*; *Continuous sections of 
 
 ### From SchemeAndStackFoundations
 
-§1.1 (descent of sheaves), §2.1 (pullback and higher direct images on sites, `higherDirectImage_iso_sheafify`), §2.2 (`leray_spectral_sequence`), §2.11 (`hilbert90`, `fppf_kummer_sequence`, étale for `n` invertible), §2.15 (`etale_galois_comparison` for fields, `etale_cohomology_limits`, `hochschildSerre_galois_covering` for profinite Galois coverings), §2.22 (the Brauer group of a scheme). These supply the étale side of §3.15; the arithmetic comparison itself is proved there.
+§1.1 (descent of sheaves), §2.1 (pullback and higher direct images on sites, `higherDirectImage_iso_sheafify`), §2.2 (`leray_spectral_sequence`), §2.11 (`hilbert90`, `fppf_kummer_sequence`, étale for `n` invertible), §2.15 (`etale_galois_comparison` for fields, `etale_cohomology_limits`, `hochschildSerre_galois_covering` for profinite Galois coverings), §2.22 (the Brauer group of a scheme). These supply the étale side of §3.15; the arithmetic comparison itself is proved there. Section 3.23 also uses `gabber_affine_proper_base_change` of §2.15 on the henselizations at the places of `Σ`.
 
 ### From PadicMeasuresIwasawaAlgebras
 
@@ -3137,7 +3364,7 @@ Layer R02.1: §R02.1.2 (*Tate's inverse-limit theorem*; *Continuous sections of 
 
 ### From DerivedModuleAlgebra
 
-§1.T.1 supplies `lim` and `lim¹`, the Mittag–Leffler criterion, the six-term exact sequence and the Milnor sequence for towers of complexes. §S.1 supplies the spectral sequence of a first-quadrant double complex. §0.2 supplies the derived tensor product with its K-flat models, K-flatness of bounded-above complexes of flat modules, and the adjunction between derived extension and restriction of scalars, used in §§2A.6 and 2A.8. §1.M.1 supplies Matlis duality, with which §2A.7 identifies its dual `D` over Artinian rings.
+`lim` and `lim¹`, the Mittag–Leffler criterion, the six-term exact sequence and the Milnor sequence for towers of complexes are Tau Ceti's (From Tau Ceti above); the citations of DerivedModuleAlgebra §1.T.1 here resolve to them, as that roadmap's Scope and ownership says. §S.1 supplies the spectral sequence of a first-quadrant double complex. §0.2 supplies the derived tensor product with its K-flat models, K-flatness of bounded-above complexes of flat modules, and the adjunction between derived extension and restriction of scalars, used in §§2A.6 and 2A.8. §1.M.1 supplies Matlis duality, with which §2A.7 identifies its dual `D` over Artinian rings. §1.1 supplies the exactness of the derived limit, used in §3.23.
 
 ### From PerfectoidTowers
 
@@ -3157,7 +3384,7 @@ Layers 1–2 supply the completed algebraic closure, its continuous Galois actio
 
 ### From AbelianSchemesAndArithmeticModuli
 
-§§A2.2–A2.3 supply the dual abelian variety, rigidified Poincaré bundle, biduality and Mumford map; §§A3.1–A3.5 and A3.7 supply isogenies, multiplication kernels, dual isogenies and the intrinsic and polarized Weil pairings. Section A5.1 supplies complex lattice uniformization; §2.12a constructs its real conjugation compatibility. These are the geometric inputs to §§2.12a and 4.29, including A2.2's positive elliptic self-duality `a ↦ O([−a] − [O])` and A3.5's inversion comparison with the other self-duality. Section A4.3 supplies the degree-one de Rham and vector-extension comparison used in §4.26.
+§§A2.2–A2.3 supply the dual abelian variety, rigidified Poincaré bundle, biduality and Mumford map; §§A3.1–A3.5 and A3.7 supply isogenies, multiplication kernels, dual isogenies and the intrinsic and polarized Weil pairings. Section A5.1 supplies complex lattice uniformization; §2.12a constructs its real conjugation compatibility. These are the geometric inputs to §§2.12a and 4.29, including A2.2's positive elliptic self-duality `a ↦ O([−a] − [O])` and A3.5's inversion comparison with the other self-duality. Section A4.3 supplies the degree-one de Rham and vector-extension comparison used in §4.26. Sections A6.30–A6.34 supply the Weil restriction of abelian varieties with its geometric splitting and Tate module, and quadratic twists with their sum–difference isogenies, used in §§2.27–2.28.
 
 ## References
 
