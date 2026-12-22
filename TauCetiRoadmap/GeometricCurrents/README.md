@@ -7,8 +7,8 @@ minimization, and interior regularity of codimension-one minimizers. The same
 integral carrier supports geometric-chain comparisons in Morse theory and the
 minimizing-hypersurface input to nonspin positive mass in ambient dimensions 3–7.
 Every construction includes its restriction, locality, naturality, change-of-chart
-and normalization API. [Suggested.lean](Suggested.lean) states the Bombieri–De
-Giorgi–Giusti theorem of G7 and names the other headline theorems with the carriers
+and normalization API. [Suggested.lean](Suggested.lean) states the Euclidean
+headline theorems of G4b, G5 and G7 and names the other headline theorems with the carriers
 the pinned libraries lack to state them; this README is definitive.
 
 The ambient manifold M is Hausdorff, second countable, smooth, boundaryless and
@@ -18,7 +18,14 @@ may be compact oriented smooth manifolds with boundary or corners. Relative
 homology also includes the closed neighborhood-retract subsets specified in G3.
 This roadmap also owns Lipschitz singular chains on arbitrary metric spaces, their
 mass and their filling volumes (G3a); on the ambient manifold they are G3's
-Lipschitz chains.
+Lipschitz chains. It also owns Ambrosio–Kirchheim metric currents on complete metric
+spaces with their integer-rectifiable and integral classes (G3b–G3c), integral flat
+chains and local flat seminorms (G4c), polyhedral and flat chains in ℝⁿ with coefficients
+in a complete normed abelian group (G4d), flat chains, mass, integral currents and
+supports modulo p (G4e–G4g), cycle spaces with integer and mod-p coefficients (G4h),
+tangent currents and tangent cones (G4i), blow-down limits and tangent cones at infinity
+(G4j), regular, singular and flat singular points of currents (G4k), strictly minimizing
+cones (G6.5a) and the varifolds of currents modulo p (G6.7).
 Use [HopfRinow L0](../../Completed/HopfRinow/README.md)'s induced-distance and native
 `IsRiemannianManifold` interfaces. No orientation, connectedness, completeness
 or compactness of M is assumed unless
@@ -42,7 +49,10 @@ are application theories, not consequences built into this headline.
 Use one intrinsic real-current carrier `Current k M`, acting continuously and
 real-linearly on compactly supported smooth **k-forms**, and its integer-rectifiable,
 locally integral, finite integral and compactly supported integral subgroups. These
-are subobjects of the same current theory, not independent models. Put
+are subobjects of the same current theory, not independent models. Metric currents
+(G3b–G3c), polyhedral and flat chains with coefficients (G4d) and flat chains modulo p
+with their integral classes and supports (G4e–G4g) are carriers of their own; each of
+these sections states its relation to `Current k M` where it has one. Put
 `A_k = Λ^k T* M`, let `D = DensityBundle M`, and put `V_k = A_k* ⊗ D`.
 Consume the early real finite-rank `BundleTest(V_k* ⊗ D)` foundation of
 [ComplexKahlerGeometry K5a](../ComplexKahlerGeometry/README.md) (§5.1).
@@ -80,7 +90,7 @@ Consume the following suppliers at their indicated item boundaries:
 | Supplier | Input used here |
 | --- | --- |
 | [ComplexKahlerGeometry K5a early real bundle-test foundation](../ComplexKahlerGeometry/README.md) (§5.1) | Density line, compactly supported smooth finite-rank bundle tests, fixed-compact derivative seminorms, canonical LF topology, native chart/frame extension maps and their linear universal property, restriction/gluing and real scalar compatibility. G1 owns the real form specialization below; no later PDO, elliptic, Hodge or complex-current comparison is an input. |
-| [GeometricMeasureTheory G2–G6](../GeometricMeasureTheory/README.md) | Countable rectifiability, approximate tangents/tangential differentiation, weighted area/coarea, BV/local perimeter, De Giorgi structure, trace and Gauss–Green. Build their manifold/chart and current comparison here. GMT does not own currents or minimizing-current regularity. |
+| [GeometricMeasureTheory G2–G6](../GeometricMeasureTheory/README.md) | Countable rectifiability, approximate tangents/tangential differentiation, weighted area/coarea, BV/local perimeter, De Giorgi structure, trace and Gauss–Green. Build their manifold/chart and current comparison here. The perimeter, perimeter measure and reduced boundary for a Riemannian metric, with their chart description, are GeometricMeasureTheory §7.1–§7.3; the comparison with currents is built here. GMT does not own currents or minimizing-current regularity. |
 | [DifferentialGeometry0–2,5,8–9,12](../DifferentialGeometry/README.md) | Generic alternating form bundles, exterior derivative/pullback, orientation, outward-first integration/Stokes/corners, smooth simplices, real smooth-chain comparison and induced metrics/densities. Use its actual form and simplex carriers. |
 | [CalibratedGeometry C1/C2](../CalibratedGeometry/README.md) | Comass; the **single integral finite smooth-chain complex** on DG8.3's `SmoothSimplex →₀ ℤ`, integral smooth-to-singular comparison, and finite oriented relative fundamental chains from GT's smooth triangulation. G2–G3 build their evaluation into currents, not another integral smooth complex. |
 | [AlgebraicTopology2–4/6](../AlgebraicTopology/README.md) | Native singular homology with integral coefficients, subdivision/excision/relative sequences, orientation local systems and manifold fundamental classes. No current homology is assumed. |
@@ -237,7 +247,9 @@ triangle/integer-scaling inequalities and scalar homogeneity for real currents,
 support and null-set restrictions, compact-support finite-mass consequences,
 weak lower semicontinuity and smooth submanifold comparisons. Forms/currents above
 ambient dimension vanish; degree-zero forms and currents have explicit evaluations.
-Do not infer finite global mass from local finiteness or stationarity.
+Do not infer finite global mass from local finiteness or stationarity. The mass of a
+metric current is G3b's, that of a polyhedral or flat chain with coefficients G4d's, and
+the mass modulo p of a flat chain modulo p G4e's.
 
 Own the real constancy theorem: on a connected oriented open m-manifold,
 a real m-current with zero boundary is a constant real multiple of its
@@ -281,6 +293,14 @@ the chain group in G3. Prove the inclusions, boundary preservation and degree-ze
 integer-atomic representation. Compactly supported finite-mass integral 0-currents
 are finite integer sums of point masses; their augmentation is the sum of those
 integers. Noncompact locally integral 0-currents need only be locally finite.
+On a Euclidean open Ω the integer-rectifiable, locally integral, integral and compactly
+supported integral currents are Tau Ceti's `Distribution.IsIntegerRectifiable`
+(`TauCeti/Analysis/Distribution/Rectifiable/IntegerRectifiable.lean`),
+`Distribution.IsLocallyIntegral`, `Distribution.IsIntegralCurrent` and
+`Distribution.IsCompactlySupportedIntegralCurrent`, with their subgroups and the boundary
+preservation of the last three (`TauCeti/Analysis/Distribution/Rectifiable/Integral.lean`).
+Ambrosio–Kirchheim's integral currents on a complete metric space are G3c's, a carrier
+of their own, and integral currents modulo p are G4f's.
 
 Prove integral constancy with integer coefficient. In particular, a locally
 integral k-current supported in a connected oriented embedded k-submanifold,
@@ -443,6 +463,10 @@ and the relative complex as `I^c_*(X)/I^c_*(A)`. Prove boundary/inclusion proper
 quotient maps, long exact sequences and connecting signs. For smooth embedded
 subsets prove the intrinsic versus supported integral-current equivalence;
 no intrinsic classical test-form theory on a nonsmooth retract is assumed.
+On a Euclidean open Ω the complexes `I^c_*(X)` and `I^c_*(X)/I^c_*(A)` are Tau Ceti's
+`Distribution.compactlySupportedIntegralCurrentChainComplex` and
+`Distribution.relativeCompactlySupportedIntegralCurrentChainComplex`
+(`TauCeti/Analysis/Distribution/Rectifiable/ChainComplex.lean`).
 Naturality uses ambient locally Lipschitz maps on neighborhoods sending X to X′
 and A to A′, with the relevant compact/proper support hypotheses.
 
@@ -661,6 +685,92 @@ Checks:
   `H₁(S¹;ℤ) ≅ ℤ`. It is not even a singular boundary, so `FV_2(S¹, V) = ∞` for
   V≥2π; S¹ is not 1-connected, and Leuzinger–Young do not define the function there.
 
+### G3b. Metric currents
+
+Here X and Y are complete metric spaces with their Borel σ-algebras, Lip(π) is the least
+Lipschitz constant of π, and Lip_b(X) is the space of bounded Lipschitz functions X → ℝ.
+For k ≥ 0 a **metric k-current** on X (Ambrosio–Kirchheim, Definitions 2.2, 2.6 and 3.1)
+is a function T(f, π₁, …, π_k) of f ∈ Lip_b(X) and Lipschitz π₁, …, π_k : X → ℝ that is
+
+- multilinear in (f, π₁, …, π_k);
+- continuous: `T(f,π^j) → T(f,π)` whenever `π_i^j → π_i` pointwise for every i, with `sup_(i,j) Lip(π_i^j) < ∞`;
+- local: `T(f,π) = 0` when some π_i is constant on a neighbourhood of {f ≠ 0};
+- of finite mass: some finite Borel measure μ on X satisfies `|T(f,π)| ≤ ∏ᵢ Lip(πᵢ) ∫ |f| dμ` for all (f, π).
+
+For k = 0 the continuity and locality conditions are empty. Prove that among the measures
+μ of the last condition there is a least one; it is the **mass measure** ‖T‖, and the
+**mass** is M(T) = ‖T‖(X). No concentration of μ on a σ-compact set is assumed
+(Ambrosio–Kirchheim obtain it for every finite Borel measure from a hypothesis on
+cardinals, their Lemma 2.9); a statement that needs ‖T‖ concentrated on a σ-compact set,
+as it is when X is separable, says so. The metric k-currents form a real vector space
+𝐌_k(X) on which M is a norm. Prove that T(f, π) extends uniquely to bounded Borel f, continuously for the
+L¹(‖T‖) distance of f, and that the restriction `(T⌞A)(f,π) = T(f 1_A, π)` to a Borel set
+A is a metric k-current with ‖T⌞A‖ = ‖T‖⌞A. For k ≥ 1 the boundary is
+`∂T(f,π₁,…,π_(k−1)) = T(1,f,π₁,…,π_(k−1))`; prove that ∂T is multilinear, continuous and
+local, so that it is a metric (k−1)-current exactly when it has finite mass. T is
+**normal** when M(T) + M(∂T) < ∞; every metric 0-current is normal. For Lipschitz
+φ : X → Y the pushforward is `φ#T(f,π) = T(f∘φ, π∘φ)`; prove φ#T ∈ 𝐌_k(Y) with
+`‖φ#T‖ ≤ Lip(φ)^k φ#‖T‖`, hence `M(φ#T) ≤ Lip(φ)^k M(T)`, and `∂φ#T = φ#∂T` and
+`(ψ∘φ)# = ψ#φ#`. For u ∈ L¹(ℝᵏ) the metric current of ℝᵏ is
+`[[u]](f,π) = ∫ u f det(∇π) dx`, with ∇π the almost-everywhere derivative of
+π = (π₁, …, π_k) : ℝᵏ → ℝᵏ; prove that it is a metric k-current with ‖[[u]]‖ = |u|ℒᵏ,
+ℒᵏ being Lebesgue measure (Ambrosio–Kirchheim, Example 3.2). For k ≥ 2 its continuity is
+the weak-* continuity of minors: if π^j → π pointwise on ℝⁿ with bounded Lipschitz
+constants, π^j, π : ℝⁿ → ℝᵐ and m ≤ n, then every m × m minor of ∇π^j converges to that of
+∇π weakly-* in L^∞(ℝⁿ); prove it by induction on m, expanding a minor along its first row
+as `Σ_j ∂_j(π₁ C_j)` with C_j its cofactors, whose divergence `Σ_j ∂_j C_j` vanishes.
+Boundary, pushforward, restriction and normal currents are Ambrosio–Kirchheim's
+Definitions 2.3–2.5 and 3.4. Metric currents are a carrier of their own: their comparison
+with G1's currents on a Riemannian manifold is not a target of this roadmap.
+
+*Needs:* Mathlib Lipschitz maps, finite Borel measures and Rademacher's theorem `LipschitzWith.ae_differentiableAt`.
+
+Checks:
+- On X = ℝ, `T = [[1_[0,1]]]` is `T(f,π) = ∫₀¹ f π′ dx`. It is continuous: integrating by
+  parts, `T(f,π) = f(1)π(1) − f(0)π(0) − ∫₀¹ f′π dx`, and pointwise convergence with
+  bounded Lipschitz constants is uniform on [0,1]. Its mass measure is ℒ¹⌞[0,1] (the
+  lower bound from π(x) = x), so M(T) = 1, and `∂T(f) = T(1,f) = f(1) − f(0)`: ∂T = δ₁ − δ₀,
+  of mass 2, where `δ_x(f) = f(x)` is the metric 0-current of mass measure δ_x and mass 1.
+- For k ≥ 2, ∂∂T = 0 by locality alone: `∂∂T(f,π₁,…) = T(1,1,f,π₁,…)`, whose first
+  Lipschitz argument is constant.
+- For φ(x) = 2x on ℝ, `φ#[[1_[0,1]]](f,π) = ∫₀¹ f(2x)·2π′(2x) dx = [[1_[0,2]]](f,π)`, of
+  mass 2 = Lip(φ)·M([[1_[0,1]]]): the pushforward bound is attained.
+- The metric mass is not G1's mass. On ℝ⁴ with the unit cube Q let
+  `T(f,π₁,π₂) = ∫_Q f ⟨dπ₁∧dπ₂, e₁∧e₂ + e₃∧e₄⟩ dx`, the sum of the minors of ∇(π₁,π₂) in
+  the coordinate pairs (1,2) and (3,4); it is a metric 2-current, continuous by the
+  weak-* continuity of minors. The integrand is `⟨J∇π₁, ∇π₂⟩` for the rotation
+  J(a,b,c,d) = (−b,a,−d,c), at most |∇π₁||∇π₂| ≤ Lip(π₁)Lip(π₂), with equality for
+  π = (x₁, x₂); so ‖T‖ = ℒ⁴⌞Q and M(T) = 1. The current of G1 with the same 2-vector field
+  has mass 2, the form dx₁∧dx₂ + dx₃∧dx₄ having comass 1 and value 2 on e₁∧e₂ + e₃∧e₄.
+
+### G3c. Integer-rectifiable and integral metric currents
+
+Let X be a complete metric space, k ≥ 0, and Hᵏ the normalized Hausdorff measure of G3a on
+X. A metric k-current T (G3b) is **integer rectifiable** when ‖T‖ is concentrated on a
+countably k-rectifiable Borel set (Tau Ceti's `TauCeti.CountablyRectifiable`), ‖T‖
+vanishes on Borel sets of Hᵏ-measure zero, and for every Lipschitz φ : X → ℝᵏ and every
+open A ⊆ X, `φ#(T⌞A) = [[θ]]` for some θ ∈ L¹(ℝᵏ; ℤ); for k = 0, ℝ⁰ is a point and [[θ]]
+is θ times its point mass. An **integral metric current** is an integer-rectifiable T with
+M(∂T) < ∞ when k ≥ 1; every integer-rectifiable 0-current is integral (Ambrosio–Kirchheim,
+Definition 4.2, for k ≥ 1). Prove that both classes are ℤ-submodules of 𝐌_k(X), that the condition on φ#(T⌞A) then holds for every
+Borel A, that integer rectifiability passes to Borel restrictions and both classes pass
+to Lipschitz pushforwards, and that the integer-rectifiable 0-currents are the sums
+Σᵢθᵢδ_(xᵢ) with θᵢ ∈ ℤ and Σᵢ|θᵢ| < ∞. The definition asks only that ∂T have finite mass;
+that ∂T is then integer rectifiable is Ambrosio–Kirchheim's boundary rectifiability
+theorem (their Theorem 8.6), which is not a target of this roadmap, and neither is the
+comparison of these currents with G2's integral currents on a Riemannian manifold.
+
+*Needs:* G3b; Tau Ceti `TauCeti.CountablyRectifiable`; Mathlib `MeasureTheory.Measure.euclideanHausdorffMeasure`.
+
+Checks:
+- δ_x is an integral 0-current, while ½δ_x is normal and not integer rectifiable: for the
+  map φ from X to the point ℝ⁰, φ#(½δ_x) is half the point mass, not [[θ]] for an integer θ.
+- On X = ℝ, [[½·1_[0,1]]] is normal (its boundary ½δ₁ − ½δ₀ has mass 1), and its mass
+  measure ½ℒ¹⌞[0,1] is concentrated on [0,1] and vanishes on H¹-null sets, but it is not
+  integer rectifiable: for φ = id and A = ℝ, φ#T = [[½·1_[0,1]]], and [[u]] = [[v]] only if
+  u = v almost everywhere (test with π(x) = x). Only the integrality condition separates it
+  from [[1_[0,1]]].
+
 ## G4. Weak and flat convergence, deformation and compactness
 
 ### G4a. Weak/flat topology, deformation and local fillings
@@ -706,7 +816,11 @@ and cycle hypotheses used for filling. These estimates precede G3.
 Prove Federer–Fleming compactness and closure: with supports in one fixed compact
 K and uniform bounds on both M(T_i) and M(∂T_i), a sequence of integral currents
 has a subsequence converging weakly to an integral current with the boundary and
-support limit specified. Give the flat convergence comparison in the proved
+support limit specified. On a finite-dimensional real inner product space, for currents of
+positive degree with Tau Ceti's integral currents, this theorem is
+`exists_isIntegralCurrent_tendsto_subseq` (Simon, *Lectures on Geometric Measure Theory*,
+Theorem 27.3, p. 148, applied to the currents and to their boundaries). Give the flat
+convergence comparison in the proved
 Euclidean/manifold support setting, permitting a fixed neighborhood for filling
 supports when needed. Derive mass lower semicontinuity and convergence of boundary
 currents. The local/exhaustion version states local mass/boundary bounds and the
@@ -723,12 +837,461 @@ are precisely finite integral currents. Finite mass alone is not the normality
 hypothesis. G2's slice integrality
 uses its rectifiable coarea representation directly, not this theorem.
 
+### G4c. Integral flat chains, local flat seminorms and flat distance
+
+Let U ⊆ M be open; U = M is allowed, and M = ℝⁿ gives the Euclidean notions. A **locally
+integral flat k-chain** in U is a current `T = A + ∂B` with A and B integer-rectifiable
+currents in U (G2) of degrees k and k + 1. It is an **integral flat chain** when A and B can
+be chosen of finite mass with compact support, and it is supported in a compact K ⊆ U when
+they can be chosen with supports in K. These form ℤ-submodules
+`𝐅_k^loc(U) ⊇ 𝐅_k(U) ⊇ 𝐅_(k,K)(U)` of the real k-currents, closed under ∂ since
+`∂(A + ∂B) = 0 + ∂A`, containing respectively the locally integral currents, the
+compactly supported integral currents and the integral currents supported in K. They are
+currents. On 𝐅_(k,K)(U) the **flat norm with supports in K** is
+
+`F_K(T) = inf{M(A) + M(B) : T = A + ∂B, A and B integer rectifiable of finite mass with supports in K}`.
+
+On an integral current supported in K it is G4a's integral-decomposition flat mass with
+fillings in K, since in any such decomposition A and B are integral (∂A = ∂T and
+∂B = T − A). Prove that (𝐅_(k,K)(U), F_K) is complete: along a sequence with
+`F_K(T_(i+1) − T_i) < 2^(−i)` choose `T_(i+1) − T_i = A_i + ∂B_i` with
+`M(A_i) + M(B_i) < 2^(−i)` and supports in K; then ΣA_i and ΣB_i converge in mass, a mass
+limit of integer-rectifiable currents supported in K is one (carriers in a countable
+union, multiplicities an L¹ limit of integer functions), and `T_1 + ΣA_i + ∂ΣB_i` is the
+limit. Hence G4a's integral flat completion of the integral currents supported in K, with
+fillings in K, whose elements G4b calls integral flat chains, is identified through G4a's
+evaluation into currents with the F_K-closure of these currents in 𝐅_(k,K)(U). That this
+closure is all of 𝐅_(k,K)(U) is not a target of this roadmap. On 𝐅_k^loc(U), for a Borel
+set W ⊆ U, the **local flat seminorm** is
+
+`F_W^loc(T) = inf{‖A‖(W) + ‖B‖(W) : T = A + ∂B}`,
+
+over decompositions `T = A + ∂B` with A and B integer-rectifiable currents in U, with values
+in [0, ∞]. A sequence converges **locally flat** in U when `F_K^loc(T_i − T) → 0` for every
+compact K ⊆ U. The flat distance of T and T′ is
+F_K(T − T′), or F_W^loc(T − T′) for the region W in question. Replacing integer-rectifiable
+A and B by real currents of locally finite mass gives the real local flat seminorms. Prove
+that F_K and F_W^loc are group seminorms (subadditive, symmetric and zero at 0), monotone
+in K and W, that `F_K(∂T) ≤ F_K(T)` and `F_W^loc(∂T) ≤ F_W^loc(T)`, that F_K^loc ≤ F_K on
+chains supported in K, and that F_M and F_M^loc agree on 𝐅_k(M) when M is compact.
+For U = ℝⁿ, 𝐅_(k,K)(U) and F_K are the integral flat chains and the flat norm of
+Marchese–Stuvard (§2.3, (2.2)–(2.3)).
+
+*Needs:* G1, G2, G4a.
+
+Checks:
+- For a test form ω supported in a compact K ⊆ U,
+  `|T(ω)| ≤ F_K^loc(T) max(sup‖ω‖, sup‖dω‖)`: in every decomposition
+  `|A(ω)| ≤ ‖A‖(K) sup‖ω‖` and `|∂B(ω)| = |B(dω)| ≤ ‖B‖(K) sup‖dω‖` by G1's domination by
+  the mass measure. So locally flat convergence implies weak convergence, and T = 0 when
+  F_K^loc(T) = 0 for every compact K.
+- In ℝⁿ the point currents [[x_j]] with |x_j| → ∞ converge locally flat to 0, since
+  F_K^loc([[x_j]]) = 0 once x_j ∉ K (take A = [[x_j]], B = 0), while
+  F_(ℝⁿ)^loc([[x_j]]) = 1 for every j: in a decomposition with M(A) + M(B) < ∞,
+  A = Σᵢθᵢ[[yᵢ]] with Σᵢ|θᵢ| < ∞ (G2), and cutoffs χ_R equal to 1 on the ball B_R with
+  |dχ_R| ≤ 2/R give `1 = A(χ_R) + B(dχ_R) → Σᵢθᵢ`, so M(A) ≥ 1.
+- Weak convergence does not give locally flat convergence without boundary bounds: in
+  U = ℝ the integral 1-currents `T_j = Σ_(i<j) (−1)^i [[i/j, (i+1)/j]]` converge weakly
+  to 0, while F_K^loc(T_j) = ‖T_j‖(K) = 1 for K = [0,1], since in top degree B = 0 and
+  A = T_j; here M(∂T_j) = 2j.
+
+### G4d. Polyhedral and flat chains with coefficients
+
+Let G be an abelian group with a norm |·| (|g| = 0 only for g = 0, |−g| = |g| and
+|g + h| ≤ |g| + |h|) for which it is complete; the cases used are ℤ and ℝ with the absolute
+value, and ℤ/p for p ≥ 2 with |g| the least absolute value of an integer in the class g.
+An oriented k-simplex of ℝⁿ is an affine k-simplex σ = [v₀, …, v_k] (Mathlib's
+`Affine.Simplex`) with the orientation of its vertex order up to even permutations. The
+group 𝒫_k(ℝⁿ; G) of **polyhedral k-chains** is generated by symbols g[[σ]], g ∈ G,
+subject to `g[[σ]] + h[[σ]] = (g + h)[[σ]]`, to g[[σ′]] = −g[[σ]] for σ′ the simplex σ
+with the opposite orientation, and to g[[σ]] = Σⱼ g[[τⱼ]] whenever finitely many
+k-simplices τⱼ, oriented as σ, have union σ and pairwise disjoint relative interiors. A
+**locally finite polyhedral k-chain** is a formal sum Σᵢ gᵢ[[σᵢ]] in which every compact set
+meets only finitely many σᵢ, modulo locally finite sums of these relations; they form
+𝒫_k^loc(ℝⁿ; G). Prove that every chain has a representation whose simplices have pairwise
+disjoint relative interiors; from it define the **mass measure** `‖P‖ = Σᵢ |gᵢ| Hᵏ⌞σᵢ`
+and the **mass** M(P) = ‖P‖(ℝⁿ), and prove that they do not depend on the representation. The
+boundary is `∂[[v₀,…,v_k]] = Σⱼ (−1)ʲ [[v₀,…,v̂ⱼ,…,v_k]]` for k ≥ 1, extended G-linearly,
+and ∂ = 0 for k = 0; prove that it respects the relations and that ∂∂ = 0. The **flat
+norm** of P ∈ 𝒫_k(ℝⁿ; G) is
+
+`F(P) = inf{M(Q) + M(R) : P = Q + ∂R, Q ∈ 𝒫_k(ℝⁿ; G), R ∈ 𝒫_(k+1)(ℝⁿ; G)}`,
+
+the **flat distance** of P and P′ is F(P − P′), and on 𝒫_k^loc(ℝⁿ; G) the local flat
+seminorm `F_W^loc(P) = inf{‖Q‖(W) + ‖R‖(W)}` is taken over locally finite decompositions
+P = Q + ∂R, for Borel W ⊆ ℝⁿ. Prove that F is a group norm on 𝒫_k(ℝⁿ; G) (subadditive,
+symmetric and zero only at 0) and that P = 0 when F_K^loc(P) = 0 for every compact K.
+The **flat chains** 𝐅_k(ℝⁿ; G) with coefficients in G are the completion of (𝒫_k(ℝⁿ; G), F), and the **locally flat chains** the completion of
+𝒫_k^loc(ℝⁿ; G) for the seminorms F_K^loc, K compact; ∂ extends to both, since
+F(∂P) ≤ F(P) and F_W^loc(∂P) ≤ F_W^loc(P). The mass of a flat chain A is the lower
+semicontinuous relaxation `M(A) = inf{liminf_i M(P_i) : P_i → A}` over polyhedral P_i,
+and its mass in an open V is `inf{liminf_i ‖P_i‖(V) : P_i → A locally flat}`; prove that
+they extend the polyhedral masses. For G = ℤ and G = ℝ, sending Σᵢgᵢ[[σᵢ]] to the sum of
+G2's oriented simplex currents is a chain map into currents that preserves mass measures
+and does not increase flat norms, F_(ℝⁿ)^loc ≤ F with G4c's integral or real seminorm; by
+G4c's test-form bound it extends continuously to flat chains, with values in currents.
+The identification of flat ℤ-chains with G4a's integral flat completion is not a target
+of this roadmap. The polyhedral chains with their mass and the flat norm are those of White
+(*Rectifiability of flat chains*, §1.1, p. 168), where the completion over all of ℝⁿ is
+recorded as Fleming's definition of the flat chains.
+
+*Needs:* G2, G4c; Mathlib `Affine.Simplex` and `MeasureTheory.Measure.euclideanHausdorffMeasure`.
+
+Checks:
+- In ℝ, over ℤ, `[[0,1]] + [[1/2,3/2]] = [[0,1/2]] + 2[[1/2,1]] + [[1,3/2]]` after
+  subdividing both segments, of mass 2 and boundary `[[1]] + [[3/2]] − [[0]] − [[1/2]]`;
+  over ℤ/2 the same sum is `[[0,1/2]] + [[1,3/2]]`, of mass 1, since 2 = 0.
+- Over ℤ, `∂[[v₀,v₁,v₂]] = [[v₁,v₂]] − [[v₀,v₂]] + [[v₀,v₁]]`, whose boundary
+  `([[v₂]] − [[v₁]]) − ([[v₂]] − [[v₀]]) + ([[v₁]] − [[v₀]])` is 0; over ℤ/2 the signs and
+  the orientation of a simplex are immaterial, since −g = g.
+- For x ≠ y in ℝⁿ and e = (x − y)/|x − y|, `F([[x]] − [[y]]) = min(2, |x − y|)` over ℤ and
+  `F([[x]] + [[y]]) = min(2, |x − y|)` over ℤ/2. Upper bounds: Q = P, or R the segment
+  [[y,x]]. Over ℤ, a smooth φ with |φ| ≤ 1 and |dφ| ≤ 1 gives
+  `φ(x) − φ(y) = Q(φ) + R(dφ) ≤ M(Q) + M(R)`, and such φ approach the clamped function
+  max(−1, min(1, ⟨z − (x + y)/2, e⟩)), for which φ(x) − φ(y) = min(2, |x − y|). Over ℤ/2
+  the number of points of Q is even, as for [[x]] + [[y]] and for every boundary of a
+  segment, so M(Q) = 0 or M(Q) ≥ 2. If Q = 0, write R as a sum of segments with
+  coefficient 1 and pairwise disjoint relative interiors and put f(z) = ⟨z − y, e⟩: for
+  0 < t < |x − y| off the values of f at their endpoints, the number of segments crossing
+  {f = t} is, modulo 2, the number of points of ∂R = [[x]] + [[y]] with f < t, which is 1;
+  integrating over t gives M(R) ≥ |x − y|.
+
+### G4e. Flat chains and mass modulo p
+
+Fix an integer p ≥ 2 and an open U ⊆ M. For a compact K ⊆ U, T ∈ 𝐅_(k,K)(U),
+T′ ∈ 𝐅_k^loc(U) (G4c) and a Borel set W ⊆ U put
+
+`F_K^p(T) = inf{F_K(T − pQ) : Q ∈ 𝐅_(k,K)(U)}` and `F_W^(p,loc)(T′) = inf{F_W^loc(T′ − pQ) : Q ∈ 𝐅_k^loc(U)}`.
+
+Integral flat chains T, T′ ∈ 𝐅_k(U) are **congruent modulo p**, `T ≡ T′ mod p`, when
+F_K^p(T − T′) = 0 for some compact K ⊆ U. Prove that this is an equivalence relation
+(F_K^p decreases as K grows), compatible with sums, with ∂ and with G2's smooth
+pushforward under maps proper on supports, and that it implies F_K^(p,loc)(T − T′) = 0 for
+every compact K ⊆ U. The classes are the **flat chains modulo p**; they form a group
+𝐅_k^p(U) with boundary. Since pT ≡ 0 for every T ∈ 𝐅_k(U), 𝐅_k^p(U) is a quotient of
+𝐅_k(U)/p𝐅_k(U), and for p = 2 every chain is congruent to its negative and orientation is
+lost; that 𝐅_k^p(U) is 𝐅_k(U)/p𝐅_k(U) itself, as it is when every p𝐅_(k,K)(U) is
+F_K-closed in 𝐅_(k,K)(U), is not a target of this roadmap. Locally integral flat chains
+converge **locally flat modulo p** when `F_K^(p,loc)(T_i − T) → 0` for every compact
+K ⊆ U. The augmentation of T ∈ 𝐅_(0,K)(U)
+is T(χ) for a cutoff χ equal to 1 near K (G1); it is an integer, and it is well defined
+modulo p on classes: prove it.
+
+**Mass modulo p.** The **mass modulo p** of T ∈ 𝐅_k^p(U) is the relaxed mass
+
+`M^p(T) = inf_(K,T₀) lim_(ε↓0) inf{M(R) : R integer rectifiable of finite mass, spt R ⊆ K, F_K^p(T₀ − R) < ε}`,
+
+the outer infimum over compact K ⊆ U and representatives T₀ ∈ 𝐅_(k,K)(U) of T, with the
+value +∞ allowed. Let R be an integer-rectifiable current of finite mass with compact
+support, with carrier Γ, orientation ξ and multiplicity θ (G2). A **reduced representative** R₀ of R has
+carrier Γ, orientation ξ and multiplicity θ₀ ∈ (−p/2, p/2] with θ₀ ≡ θ mod p. Then
+R − R₀ = pQ with Q integer rectifiable, so R₀ ≡ R, and changing the representation (ξ, θ)
+of R changes R₀ only where θ₀ = p/2. Prove that `‖R₀‖⌞V ≤ ‖R′‖⌞V` for every open V ⊆ U
+and every integer-rectifiable current R′ in V with F_K^(p,loc)(R − R′) = 0 for every
+compact K ⊆ V, the restrictions of R and R′ to V being compared, and that
+`M^p(T) = M(R₀) = ∫_Γ dist(θ, pℤ) dHᵏ` for the class T of R. Thus
+`‖T‖^p = ‖R₀‖ = dist(θ, pℤ) Hᵏ⌞Γ` depends only on T: it is the **mass measure modulo p**,
+and ‖T‖^p(V) is the mass modulo p of T in an open V ⊆ U. The same definition gives a
+reduced representative R₀ of every integer-rectifiable current R in U, of finite mass and
+compact support or not, again with R − R₀ = pQ and Q integer rectifiable in U. In ℝⁿ, lifting the
+coefficients of a polyhedral ℤ/p-chain P (G4d) to integers gives integer polyhedral chains P̃, all
+congruent modulo p; the identification of G4d's flat ℤ/p-chains with flat chains modulo p
+is not a target of this roadmap. For U = ℝⁿ the congruence, the flat chains and the mass
+modulo p above are those of Marchese–Stuvard (§3.1, (3.1), and §3.2, (3.3)); their §3.3 takes reduced
+multiplicities in (−p/2, p/2] and records `M^p(T) = M(R₀)` as (3.7).
+
+*Needs:* G1, G2, G4c, G4d.
+
+Checks:
+- For a point x and an integer m, `M^p(mδ_x) = dist(m, pℤ)`. The reduced representative
+  θ₀δ_x gives ≤. If F_K^p(mδ_x − R) < 1, a decomposition `mδ_x − R − pQ = A + ∂B` with
+  M(A) < 1 has A of augmentation 0, so the augmentation of R is ≡ m mod p, and
+  M(R) ≥ dist(m, pℤ) as R is a finite sum of integer point masses (G2). In particular
+  F_K^2(2δ_x) = 0, while F_K(2δ_x) = 2 for every compact K containing x.
+- In ℝⁿ, let P = Q + ∂R be a polyhedral decomposition over ℤ/p with simplices in a compact
+  K. Lifting the coefficients of Q and R to integers of least absolute value keeps their
+  masses and leaves `P̃ − Q̃ − ∂R̃` equal to p times an integer polyhedral chain, so
+  `F_K^p(P̃) ≤ M(Q) + M(R)`; lifting therefore does not increase flat norms.
+
+### G4f. Integral currents modulo p
+
+With p and U as in G4e, a class T ∈ 𝐅_k^p(U) is **rectifiable modulo p** when it contains
+an integer-rectifiable current of finite mass with compact support, and it is an
+**integral current modulo p** when T and ∂T are rectifiable modulo p. These form
+subgroups `𝐑_k^p(U) ⊇ 𝐈_k^p(U)` with `∂𝐈_k^p(U) ⊆ 𝐈_(k−1)^p(U)`; the class of a
+compactly supported integral current lies in 𝐈_k^p(U), and M^p(T) + M^p(∂T) < ∞ for
+T ∈ 𝐈_k^p(U). For p = 2 and the class T of an integer-rectifiable current R, a reduced
+representative has multiplicity one on the set Γ where the multiplicity of R is odd; T
+depends only on Γ up to Hᵏ-null sets, by G4e it determines Γ up to such sets, and
+M²(T) = Hᵏ(Γ). An integer-rectifiable current R in U represents a **locally integral
+current modulo p** when some integer-rectifiable current S in U has
+F_K^(p,loc)(∂R − S) = 0 for every compact K ⊆ U; two such representatives R, R′ give the
+same one when F_K^(p,loc)(R − R′) = 0 for every compact K ⊆ U. For integer-rectifiable
+currents R, R′ of finite mass with compact support this agrees with G4e's congruence: G4e's
+comparison applied to R − R′ and 0 makes the reduced representative of R − R′ zero, so
+R − R′ = pQ with Q integer rectifiable, and F_K^p(R − R′) = 0 for a compact K containing
+the supports. For U = ℝⁿ, 𝐑_k^p(U) and 𝐈_k^p(U) are the rectifiable and integral currents
+modulo p of Marchese–Stuvard (§3.3, (3.5) and the definition after Theorem 3.2).
+
+*Needs:* G2, G4e.
+
+Checks:
+- A smoothly embedded Möbius band B ⊆ ℝ³ is the image of a map F of [0,1] × [−1,1],
+  injective on [0,1) × [−1,1], with F(1,s) = F(0,−s). Put c = F({0} × [−1,1]) oriented by
+  increasing s, and γ₁ = F([0,1] × {−1}) and γ₂ = F([0,1] × {1}) oriented by increasing
+  first coordinate, so that γ₁ runs from F(0,−1) to F(0,1), γ₂ back to F(0,−1), and
+  γ₁ ∪ γ₂ = ∂B. The integral current T = F#[[[0,1] × [−1,1]]] of B ∖ c has
+  `∂T = [[γ₁]] − [[γ₂]] − 2[[c]]`, both vertical edges being carried onto c from F(0,1) to
+  F(0,−1). Over ℤ the boundary carries the cut twice and the two arcs of ∂B with opposite
+  signs; modulo 2, `∂T ≡ [[γ₁]] + [[γ₂]]`, the circle ∂B with multiplicity one, so the
+  class of T is an integral current modulo 2 whose boundary is the boundary circle.
+- For a closed disc D′ in the interior of the closed unit disc D ⊆ ℝ², R = [[D]] − 2[[D′]],
+  which is [[D]] with the orientation reversed on D′, is congruent to [[D]] modulo 2 and
+  has `∂R = [[∂D]] − 2[[∂D′]]`: two integral representatives of one class, with different
+  boundaries, whose boundary class is that of [[∂D]].
+
+### G4g. Support modulo p
+
+The support of a current is G1's. With p and U as in G4e, for T ∈ 𝐅_k^p(U) the
+**support modulo p** is
+`spt^p T = ⋂{spt S : S ∈ 𝐅_k(U), S ∈ T}`, the intersection of the supports of the
+representatives of T, and for a locally integral current modulo p (G4f) it is the
+intersection of the supports of its representatives. It is closed and contained in the
+support of every representative. Prove that spt^p ∂T ⊆ spt^p T and that spt^p T = spt R₀
+for a reduced representative R₀ (G4e) when T is rectifiable modulo p: a representative S
+vanishes on an open V disjoint from spt S, so G4e's comparison on V gives ‖R₀‖(V) = 0.
+For U = ℝⁿ this is the support modulo p of Marchese–Stuvard (§3.2, (3.4)), and
+spt^p T = spt R₀ is part of their (3.7).
+
+*Needs:* G1, G4e, G4f.
+
+Checks:
+- For a nondegenerate k-simplex σ, spt 2[[σ]] = σ while spt²(2[[σ]]) = ∅, the zero chain
+  being a representative: the support modulo p can be much smaller than the support of a
+  representative.
+- For the Möbius band of G4f, spt ∂T = ∂B ∪ c, while [[γ₁]] + [[γ₂]] represents the class
+  of ∂T modulo 2, so spt²(∂T) ⊆ ∂B; by the second target it equals ∂B.
+- spt^p(T + T′) ⊆ spt^p T ∪ spt^p T′: for representatives S of T and S′ of T′, S + S′
+  represents T + T′, and `⋂_(S,S′) (spt S ∪ spt S′) = spt^p T ∪ spt^p T′`.
+
+### G4h. Cycle spaces
+
+Let M be compact, k ≥ 0, and G = ℤ or G = ℤ/p with p ≥ 2. Write 𝐈_k(M; ℤ) for the
+integral k-currents on M and 𝐈_k(M; ℤ/p) = 𝐈_k^p(M) (G4f). The **cycle space** is
+`Z_k(M; G) = {T ∈ 𝐈_k(M; G) : ∂T = 0}`, which is all of 𝐈_0(M; G) for k = 0, and the
+null-homologous cycles form `B_k(M; G) = ∂𝐈_(k+1)(M; G)`. The **flat topology** on them
+is that of the metric F_M(T − T′) for G = ℤ (G4c) and F_M^p(T − T′) for G = ℤ/p (G4e);
+the **mass topology** is that of M(T − T′), respectively M^p(T − T′). A topology on
+Z_k(M; G) other than these is specified by its metric. Prove that these are metrics, that
+the mass topology is finer than the flat one, and that ∂ : 𝐈_(k+1)(M; G) → B_k(M; G) is
+continuous for the flat topologies. For G = ℤ these are the cycles and boundaries of G3's
+complex of compactly supported integral currents on M; for G = ℤ/2 and k = dim M − 1 they
+are the mod-two hypersurface cycles. When M is isometrically embedded in ℝᴺ, G3's
+intrinsic-versus-supported comparison identifies 𝐈_k(M; ℤ) with the integral currents of
+ℝᴺ supported in M. Compare, for G = ℤ/2 and M isometrically embedded in a Euclidean space,
+the mod 2 cycle spaces with their flat and mass topologies of Marques–Neves (§2.1).
+
+*Needs:* G3, G4c, G4e, G4f.
+
+Checks:
+- For M = S¹, k = 0 and G = ℤ/2, the class of δ_(x₁) + … + δ_(x_2m) for distinct points
+  lies in B_0, as the boundary of m disjoint arcs joining them in pairs, while that of δ_x
+  does not:
+  a boundary ∂U has a representative ∂R with R integer rectifiable, of augmentation
+  R(dχ) = 0 for χ ≡ 1, and G4e's augmentation modulo 2 of δ_x is 1.
+- On the flat torus M = ℝ³/ℤ³ let U_ε = {1/4 − ε < |x| < 1/4 + ε}, 0 < ε < 1/4, be a
+  shell about a point, with the ambient orientation, and T_ε = ∂[[U_ε]] ∈ B_2(M; ℤ). Then
+  `F_M(T_ε) ≤ M([[U_ε]]) = (4π/3)((1/4 + ε)³ − (1/4 − ε)³) → 0`, while
+  `M(T_ε) = 4π((1/4 + ε)² + (1/4 − ε)²) → π/2`, twice the area of the sphere of radius
+  1/4: T_ε → 0 in the flat topology but not in the mass topology. The same holds modulo 2,
+  since F_M² ≤ F_M and T_ε, of multiplicity one, is its own reduced representative (G4e),
+  so that M²(T_ε) = M(T_ε).
+
+### G4i. Tangent currents and tangent cones
+
+Let E be a finite-dimensional real inner-product space, U ⊆ E open, T a k-current in U and
+q ∈ U, and put η_(q,r)(x) = (x − q)/r for r > 0. Then (η_(q,r))#T, G2's pushforward under a
+diffeomorphism, is a current in (U − q)/r, and every compact subset of E lies in
+(U − q)/r for small r. A **weak tangent current** of T at q is a k-current C on E with
+(η_(q,r_i))#T → C weakly (G4a), on each test form of E, along some sequence r_i ↓ 0. For a
+locally integral flat chain T in U (G4c), in particular a locally integral current, a
+**tangent current** of T at q is a locally integral flat chain C on E with
+`F_K^loc((η_(q,r_i))#T − C) → 0` for every compact K ⊆ E along some sequence r_i ↓ 0, the
+seminorm being that of (U − q)/r_i, which contains K for large i; by G4c's first Check it is
+a weak tangent current, hence the only tangent current along that sequence. For an
+integer-rectifiable T representing a locally integral current modulo p (G4f), a **tangent
+current modulo p** of T at q is a locally integral flat chain C on E with
+`F_K^(p,loc)((η_(q,r_i))#T − C) → 0` for every compact K ⊆ E along some sequence r_i ↓ 0,
+in the same open sets. Chains C and C′ on E are **locally congruent modulo p** when
+`F_K^(p,loc)(C − C′) = 0` for every compact K ⊆ E. Prove that the tangent currents modulo p
+along one sequence are the chains locally congruent modulo p to one of them, with the fact
+this rests on: F_K^loc(S) and F_K^(p,loc)(S) do not change when the open set in which they
+are computed is replaced by a smaller one containing K, and S by its restriction. Route:
+for decompositions S = A + ∂B in the smaller set and S = A′ + ∂B′ in the larger, B − B′ is
+a locally integral current near K, and for u the distance from K and almost every small
+t > 0, `B″ = B′ + (B − B′)⌞{u < t}` and `S − ∂B″` decompose S in the larger set and agree
+with B and A near K, by G2's slicing; modulo p, cut off Q in the same way. The pushforward already carries the
+Jacobian: no factor r^(−k) is applied. C is a **cone** when (η_(0,λ))#C = C for every
+λ > 0, and a **cone modulo p** when (η_(0,λ))#C and C are locally congruent modulo p for
+every λ > 0. A **tangent cone** of T at q is a tangent current that is a cone, and a
+**tangent cone modulo p** is a tangent current modulo p that is a cone modulo p. A tangent
+cone is **flat** when its support lies in a k-dimensional linear subspace of E, and a
+tangent cone modulo p is flat when the support of some chain locally congruent to it
+modulo p does. The point q may lie in the support of ∂T. Prove that if T is locally
+integral and `r^(−k)‖T‖(B_(ρr)(q))` and `r^(1−k)‖∂T‖(B_(ρr)(q))` stay bounded as
+r ↓ 0 for every ρ > 0, then every sequence r_i ↓ 0 has a subsequence along which the
+blow-ups converge weakly to a locally integral current, by G4b's local compactness and
+closure, and also locally flat, by G4b's flat convergence comparison; so every weak tangent
+current of such a T is a tangent current and a locally integral current. G4c's third Check
+and the fourth Check below show that weak convergence alone does not give locally flat
+convergence. G6.2 constructs the tangent cones of locally minimizing currents at interior
+points of a Riemannian manifold in its blow-up coordinates; in Euclidean space they are
+tangent cones in this sense. Compare, for currents area minimizing modulo p, the blow-ups
+(Definition 7.2) and the tangent cones modulo p (Corollary 7.3) of
+De Lellis–Hirsch–Marchese–Stuvard, also with no factor r^(−k).
+
+*Needs:* G2, G4a, G4b, G4c, G4e, G4f.
+
+Checks:
+- For an oriented k-plane P through q, (η_(q,r))#[[P]] = [[P − q]] for every r, so the
+  oriented linear plane P − q with multiplicity one is the unique tangent current; a factor
+  r^(−k) would make the blow-ups diverge. For an oriented C¹ k-submanifold Σ closed in U
+  and q ∈ Σ, Σ is near q the graph over q + T_qΣ of a C¹ map u with u(q) = 0 and
+  Du(q) = 0, the blow-ups are the graphs of x ↦ u(q + rx)/r, which tend to 0 in C¹ on
+  compact sets, and the unique tangent current of [[Σ]] at q is [[T_qΣ]].
+- For the closed unit disc D ⊆ ℝ² with its standard orientation and q ∈ ∂D,
+  (η_(q,r))#[[D]] = [[(D − q)/r]], and the indicator of
+  `(D − q)/r = {x : 2⟨q,x⟩ + r|x|² ≤ 0}` converges to that of the half-plane
+  H = {x : ⟨x,q⟩ < 0} off the line q^⊥. So the unique tangent current at this boundary
+  point is [[H]], whose boundary is the line q^⊥ oriented as the boundary of H.
+- In ℝ², let ρ_v = {tv : t ≥ 0} for a unit vector v, oriented away from 0, so that
+  ∂[[ρ_v]] = −δ₀. For unit vectors v ≠ w, C = [[ρ_v]] − [[ρ_w]] is a cone with ∂C = 0, its
+  own unique tangent cone at 0, and it is flat exactly when w = −v, being then the line ℝv
+  oriented by v. For unit u, v, w at mutual angles 2π/3, the triple junction
+  Y = [[ρ_u]] + [[ρ_v]] + [[ρ_w]] has ∂Y = −3δ₀: Y is a cycle modulo 3, but not modulo 2,
+  since G4e's augmentation of −3δ₀ is odd, nor over ℤ; it is its own tangent cone at 0
+  modulo 3, and it is not flat.
+- A weak tangent current need not be a tangent current. On U = E = ℝ let T be the
+  integer-rectifiable 1-current with multiplicity (−1)^i on the i-th of m + 1 equal
+  subintervals of [2^(−m−1), 2^(−m)], i = 0, …, m, for every m ≥ 0, and 0 off (0, 1]: G4c's
+  third Check moved onto these intervals. It has mass 1 and is a locally integral flat chain
+  (A = T, B = 0), not locally integral, ∂T having infinite mass near 0. Along r_i = 2^(−i)
+  the blow-up at 0 has i + s + 1 alternating subintervals on [2^(−s−1), 2^(−s)] for s ≥ −i
+  and mass ε on [0, ε], so it converges weakly to 0. But in top degree B = 0, so F_K^loc of
+  the blow-up is its mass in K, which is 1/2 for K = [1/2, 1]: 0 is a weak tangent current
+  at 0, and no tangent current exists along this sequence or any subsequence of it.
+
+### G4j. Blow-down limits and tangent cones at infinity
+
+Let E be as in G4i, T a k-current on E, B_ρ the open ball of radius ρ about 0, and
+η_(0,R)(x) = x/R for R > 0. For T of locally finite mass,
+`‖(η_(0,R))#T‖(B_ρ) = R^(−k)‖T‖(B_(ρR))`: the pushforward carries the Jacobian, and no
+factor R^k is applied. With G4i's three convergences along a sequence R_j → ∞ in place of
+r_i ↓ 0: a **weak blow-down limit** of T is a weak limit C of (η_(0,R_j))#T; for a locally
+integral flat chain T on E, a **blow-down limit** is a locally integral flat chain C on E
+with `F_K^loc((η_(0,R_j))#T − C) → 0` for every compact K ⊆ E; and for an
+integer-rectifiable T representing a locally integral current modulo p on E (G4f), a
+**blow-down limit modulo p** is a locally integral flat chain C on E with
+`F_K^(p,loc)((η_(0,R_j))#T − C) → 0` for every compact K ⊆ E, determined up to local
+congruence modulo p (G4i). A **tangent cone at infinity** of T is a blow-down limit that is
+a cone, and a **tangent cone at infinity modulo p** a blow-down limit modulo p that is a
+cone modulo p (G4i). Prove:
+
+- Rescaling: for a blow-down limit C along R_j and λ > 0, (η_(0,λ))#C is a blow-down limit
+  along λR_j, since η_(0,λ)∘η_(0,R) = η_(0,λR) and
+  `F_K^loc((η_(0,λ))#S) ≤ max(λ^(−k), λ^(−k−1)) F_(λK)^loc(S)`; the same holds modulo p.
+- Existence: if T is locally integral and `R^(−k)‖T‖(B_R)` and `R^(1−k)‖∂T‖(B_R)` stay
+  bounded as R → ∞, then every sequence R_j → ∞ has a subsequence along which the
+  blow-downs converge weakly and locally flat to a locally integral current, by G4b's local
+  compactness, closure and flat convergence comparison, as in G4i.
+- Independence of the centre: for x₀ ∈ E and η_(x₀,R)(x) = (x − x₀)/R, a blow-down limit C
+  along R_j that is a locally integral current is also the limit of (η_(x₀,R_j))#T, and the
+  same holds modulo p for a blow-down limit modulo p locally congruent modulo p to a locally
+  integral current. Here (η_(x₀,R))#T is the translate of (η_(0,R))#T by −x₀/R, and for a
+  locally integral current C, a ∈ E and τ_a(x) = x + a, G2's homotopy formula for
+  h(t, x) = x + ta gives `F_K^loc((τ_a)#C − C) ≤ |a|(‖C‖ + ‖∂C‖)(K_|a|)`, K_|a| being the
+  closed |a|-neighbourhood of K. Under the bounds of the existence item, which hold about
+  x₀ when they hold about 0, every blow-down limit is a locally integral current, so the
+  blow-down limits and the tangent cones at infinity do not depend on the centre.
+
+Compare Simon's tangent cones at ∞, which are varifold limits, of a complete minimal
+hypersurface of finite density at ∞ (*A Liouville-type theorem for stable minimal
+hypersurfaces*, 1.9 and Lemma 2.9 with its proof, pp. 3 and 6).
+
+*Needs:* G1, G2, G4b, G4c, G4e, G4f, G4i.
+
+Checks:
+- A cone is its own unique blow-down limit, its blow-downs being constant. For an oriented
+  affine k-plane P = P₀ + v, P₀ linear and v ⊥ P₀, (η_(0,R))#[[P]] = [[P₀ + v/R]], and the
+  slab of the homotopy formula between P₀ and P₀ + v/R gives
+  `F_K^loc([[P₀ + v/R]] − [[P₀]]) ≤ (|v|/R) Hᵏ(P₀ ∩ K_(|v|/R))`: the unique blow-down limit
+  and tangent cone at infinity of [[P]] is [[P₀]], which passes through 0 although P need not.
+- For k ≥ 1 and T integer rectifiable of finite mass, a locally integral flat chain with
+  A = T and B = 0, `F_K^loc((η_(0,R))#T) ≤ M((η_(0,R))#T) = R^(−k) M(T) → 0`: the blow-down
+  limit is 0. For k = 0 this fails: δ_x blows down to δ₀, since the segment from 0 to x/R
+  gives `F_K^loc(δ_(x/R) − δ₀) ≤ |x|/R`.
+- The catenoid Σ = {x₁² + x₂² = cosh² x₃} ⊆ ℝ³ with a unit normal gives [[Σ]] = ±∂[[Ω]] for
+  Ω = {x₁² + x₂² > cosh² x₃}. For Rρ ≥ 1 the set (Ω/R) ∩ B_ρ lies in
+  {|x₃| ≤ arcosh(Rρ)/R}, of volume at most 2πρ² arcosh(Rρ)/R → 0, so
+  `F_K^loc((η_(0,R))#[[Σ]]) ≤ ‖[[Ω/R]]‖(K) → 0` for K ⊆ B_ρ: the blow-down limit of the
+  current [[Σ]] is 0. Its two ends carry opposite orientations of the plane {x₃ = 0} and
+  cancel, while the varifold of Σ blows down to that plane with multiplicity 2 (Varifolds §8.3).
+
+### G4k. Regular, singular and flat singular points
+
+Let E be as in G4i, U ⊆ E open, r ∈ {1, 2, …} ∪ {∞}, and T either a locally integral
+k-current in U or an integer-rectifiable current in U representing a locally integral
+current modulo p (G4f). In the second case spt T and spt ∂T below mean the supports modulo
+p (G4g) of the current modulo p that T represents and of its boundary, the intersections of
+the supports of the integer-rectifiable currents S in U with
+`F_K^(p,loc)(T − S) = 0`, respectively `F_K^(p,loc)(∂T − S) = 0`, for every compact
+K ⊆ U, and tangent cones are tangent cones modulo p (G4i). A point x ∈ spt T ∖ spt ∂T is
+**C^r-regular** when some open U′ ∋ x in U has spt T ∩ U′ a C^r embedded k-submanifold of
+U′, and **C^r-singular** otherwise; reg^r T and sing^r T are the sets of these points. A
+C^r-singular point x is a **C^r-flat singular point** of T when some tangent cone of T at x
+is Q[[π]], or in the second case is locally congruent modulo p to Q[[π]], for an oriented
+k-dimensional linear subspace π of E and an integer Q with Q ≥ 1, in the second case with
+1 ≤ Q ≤ p/2; Sing_f^r T is the set of these points. A tangent cone m[[π]] with m ≢ 0 mod p
+is locally congruent modulo p to Q[[π]] or to Q[[−π]] for Q = dist(m, pℤ), −π being π
+with the opposite orientation. Uniqueness of the tangent cone is not asked, and the
+definition asks no minimality of T. Prove that reg^r T is open in spt T, that
+`sing^r T ⊆ sing^(r′) T` and `Sing_f^r T ⊆ Sing_f^(r′) T` for r ≤ r′, and that a locally
+integral T is, near each point of reg^∞ T, a nonzero integer multiple of the integration
+current of spt T with a local orientation, by G2's integral constancy. Compare, for currents
+area minimizing modulo p, the regular and singular points of De Lellis–Hirsch–Marchese–Stuvard
+(Definition 1.3) and their flat singular points (Conjecture 1.5), whose flat tangent cones
+are Q[[π]] with Q ∈ ℤ ∩ [−p/2, p/2] (Corollary 7.3(v)).
+
+*Needs:* G1, G2, G4e, G4f, G4g, G4i.
+
+Checks:
+- For distinct lines L₁, L₂ through 0 in ℝ², oriented, [[L₁]] + [[L₂]] is a cone with zero
+  boundary; 0 is C^r-singular for every r, and the only tangent cone there is the current
+  itself, not a multiple of one line: 0 is not a flat singular point. Every point of
+  2[[L₁]] is C^∞-regular: multiplicity alone makes no singular point.
+- In ℂ² = ℝ⁴ let T = F#[[ℂ]] for F(s) = (s², s³), the current of the curve {w² = z³} with
+  multiplicity one. The blow-ups at 0 are (F_r)#[[ℂ]] with F_r(s) = F(√r s)/r = (s², √r s³).
+  For K ⊆ B_ρ and R₀² > ρ, the affine homotopy from F₀(s) = (s², 0) to F_r on the disc
+  |s| ≤ R₀ moves points by at most √r R₀³, and each of its maps has first coordinate s², so
+  maps |s| ≥ R₀ outside B_ρ; G2's homotopy formula gives `F_K^loc((F_r)#[[ℂ]] − (F₀)#[[ℂ]]) → 0`, and
+  (F₀)#[[ℂ]] = 2[[{w = 0}]], s ↦ s² being an orientation-preserving double cover of
+  ℂ ∖ {0}. The support is not a C¹ surface at 0: it would be a graph over its tangent plane
+  {w = 0} there, and it has the two points (z, ±z^(3/2)) over each z ≠ 0. So 0 is a
+  C^r-flat singular point with Q = 2 for every r.
+- Modulo 2, every tangent cone modulo 2 of the same T at 0 is locally congruent modulo 2
+  to 2[[{w = 0}]], hence to 0, since F_K^(2,loc) ≤ F_K^loc; and no [[π]] is locally
+  congruent to 0 modulo 2, by G4e's comparison on the unit ball applied to [[π]]⌞B₁, its
+  own reduced representative. So 0 is not a flat singular point of T modulo 2; with Q = p
+  allowed, the cone condition would hold there.
+
 ## G5. Plateau and homological minimizers
 
 For a compactly supported integral (k−1)-boundary B with a nonempty filling class,
 construct mass-minimizing integral fillings in Euclidean space. Prove competitors
 can be confined to a common compact convex trap by a mass-nonincreasing Lipschitz
 projection fixing B, with the empty-boundary case separate, and apply G4.
+On a finite-dimensional real inner product space, with Tau Ceti's compactly supported
+integral currents, this existence theorem is `exists_massMinimizing_integralFilling`.
 The k=1 boundary has augmentation zero; arbitrary integral 0-currents do not all
 bound. Prove support, boundary, infimum attainment, lower semicontinuity and
 invariance under isometries/scaling. Do not state that every cycle bounds on an
@@ -881,7 +1444,9 @@ one-sided sheet.
 ### G6.2. Minimizing limits and perimeter layers
 
 *Needs:* G6.1; G4a–G4b splicing, fillings and compactness; G5 local mass
-minimization; GMT finite-perimeter structure and coarea.
+minimization; GMT finite-perimeter structure and coarea;
+GeometricMeasureTheory §7.1–§7.3 (perimeter, perimeter measure and their charts for a
+Riemannian metric).
 
 Develop density, monotonicity with actual Riemannian error bounds,
 rescaling, tangent cones and rectifiable/integral limit comparisons; identify the
@@ -897,7 +1462,8 @@ alone is insufficient.
 
 Use GMT’s finite-perimeter structure to build the current-to-perimeter
 comparison, orientation and minimizing-set localization. In a relatively
-compact chart ball, construct the local integer BV height and show that each
+compact chart ball on which a locally integral current T of codimension one is locally
+minimizing with ∂T = 0, construct the local integer BV height of T and show that each
 superlevel boundary is a minimizing perimeter layer. Construct a finite family
 of layers whose sum agrees with the current on all
 test forms in a smaller ball. Prove the same chart comparisons for the smooth
@@ -948,7 +1514,9 @@ to zero with the tilt excess, the positive part of the upper mass-ratio excess,
 and the metric error. For radius `r`, state the equivalent inputs with the
 rescaled metric and the `r⁻ᵐ` normalization. Prove that convergence to a
 multiplicity-one plane in G6.2 supplies the smallness hypotheses on an interior
-scale.
+scale. Simon (*Lectures on Geometric Measure Theory*, Theorem 23.1, p. 120, under the
+hypotheses 22.4, p. 114) proves the corresponding Euclidean theorem for rectifiable varifolds
+of multiplicity near one whose generalized mean curvature lies in Lᵖ, p > m.
 
 ### G6.4. Smooth regularity of minimizing graphs
 
@@ -1058,7 +1626,8 @@ first differentiability gain is the `W²,²_loc` conclusion on the weak graph.
 ### G6.5. Minimizing-cone descent and flatness
 
 *Needs:* G6.1 normal stability; G6.2 minimizing tangent cones and perimeter
-layers; G6.3–G6.4 regularity from multiplicity-one planar limits.
+layers; G6.3–G6.4 regularity from multiplicity-one planar limits; RiemannianGeometry
+R5a Gauss and Codazzi equations.
 
 Prove Simons’ identity and inequality with the chosen curvature and `B` signs.
 For a Euclidean locally mass-minimizing codimension-one integral cone `C`
@@ -1069,7 +1638,11 @@ with the oriented product `⟦ℝ⟧ × S` as a current. Identify the associated
 and tangent planes, prove conicality of `S`, and prove local mass minimality of
 `S` by lifting compact integral competitors on long bounded intervals with the
 end corrections controlled. When `D` comes from a minimizing perimeter layer,
-recover the corresponding perimeter layer in the transverse space.
+recover the corresponding perimeter layer in the transverse space. Simon (*Lectures on
+Geometric Measure Theory*, Lemma 35.5, p. 205) splits a minimizing cycle that is invariant
+under the translations along a subspace as the product of that subspace with a minimizing
+cycle, conical when the first is a cone; the argument for the invariance of `D` along `v`
+is in his proof of Theorem A.4, p. 259.
 
 **Check.** Under the product identification a plane containing `v` gives its
 oriented transverse plane with the corresponding multiplicity. For the
@@ -1081,6 +1654,38 @@ regular part in Simons’ rigidity theorem for cones with smooth link, through
 hypersurface dimension six. Use perimeter layers and their local comparisons to
 show that every nonzero boundaryless minimizing integral hypercone through
 ambient dimension seven is a hyperplane with constant integer multiplicity.
+
+### G6.5a. Strictly minimizing cones
+
+Let n ≥ 1 and let C be a locally integral n-current in ℝ^(n+1) that is a cone (G4i), has
+∂C = 0 and is locally mass minimizing in G5's sense: an area-minimizing hypercone, as in
+G6.5. Write B_r for the open ball of radius r about 0. C is **strictly minimizing** when
+there is c > 0 with
+
+`M(S) ≥ M(C⌞B₁) + c εⁿ`
+
+for every ε ∈ (0,1) and every compactly supported integral n-current S on ℝ^(n+1) with
+∂S = ∂(C⌞B₁) and spt S ∩ B_ε = ∅. Here C⌞B₁ is G1's Borel restriction, and its boundary
+is G2's slice of C by |x| at 1, an integral current because the slices of the cone at all
+radii are dilates of one another and G2 makes almost all of them integral. The
+competitors carry integer multiplicities and orientations, as C does. Simon (*A
+Liouville-type theorem for stable minimal hypersurfaces*, 1.12, p. 4) states the corresponding
+condition for a cone with an isolated singularity, with smooth competitors in B₁ ∖ B_ρ for
+ρ ∈ (0, 1/2].
+
+*Needs:* G1, G2, G4i, G5.
+
+Checks:
+- Asking the inequality only for ε below some ε₀ ∈ (0,1) gives the same notion: a
+  competitor for ε ≥ ε₀ is one for ε₀, so c ε₀ⁿ serves as the constant for every
+  ε ∈ (0,1).
+- The condition is dilation invariant: x ↦ λx carries C⌞B₁ to C⌞B_λ and competitors
+  avoiding B_ε to those avoiding B_(λε), multiplying masses by λⁿ, so it reads
+  `M(S) ≥ M(C⌞B_λ) + c (λε)ⁿ` at every scale λ > 0 with the same c.
+- Requiring also spt S ⊆ B̄₁ gives the same notion: the nearest-point retraction π onto
+  the closed ball B̄₁ is 1-Lipschitz and the identity on B̄₁ ⊇ spt ∂S, so π#S is a
+  competitor with M(π#S) ≤ M(S) and spt π#S ⊆ B̄₁ ∖ B_ε. Without the avoidance condition
+  no c > 0 works, C⌞B₁ itself being a competitor.
 
 ### G6.6. Interior regularity through ambient dimension seven
 
@@ -1103,6 +1708,29 @@ sharpness theorem; this headline does not assume its minimality as an example. H
 An arbitrary stable integral varifold is not a minimizing current. Any stable-varifold
 regularity theorem used in the proof must have its structural/no-classical-singularity
 hypotheses explicitly proved for the objects to which it is applied.
+
+### G6.7. Varifolds of currents modulo p
+
+Let T be a class rectifiable modulo p (G4f) and R₀ a reduced representative (G4e), with
+carrier Γ and multiplicity θ₀. The **associated varifold** of T is the associated
+tangent-plane measure of G6.1, constructed as there for the integer-rectifiable current
+R₀: the image of ‖T‖^p = |θ₀| Hᵏ⌞Γ on G6.1's unoriented Grassmann bundle under
+x ↦ (x, Tan_k(Γ, x)), with integer multiplicity |θ₀| ≤ p/2 and weight ‖T‖^p. Prove that it
+does not depend on the choice of R₀, by G4e's comparison of reduced representatives; it
+forgets orientation, and for p = 2 its multiplicity is one on the set where the
+multiplicity of a representative is odd. For currents in a Euclidean space it is the varifold
+v(R₀) of De Lellis–Hirsch–Marchese–Stuvard (§3), R₀ being a representative modulo p in the
+sense of their (4.1).
+
+*Needs:* G4e, G4f, G6.1.
+
+Checks:
+- For a nondegenerate k-simplex σ and an integer m, the class of m[[σ]] modulo 2 has the
+  multiplicity-one varifold of σ when m is odd and the zero varifold when m is even,
+  whereas G6.1's varifold of the integral current m[[σ]] has multiplicity |m|.
+- Modulo 3 the class of 2[[σ]] has the reduced representative −[[σ]], so its varifold is
+  the multiplicity-one varifold of σ, as for the class of [[σ]]: the varifold forgets the
+  sign of the reduced multiplicity.
 
 ## G7. Barriers, smooth convergence and application comparisons
 
@@ -1184,6 +1812,11 @@ where P is Tau Ceti's perimeter `TauCeti.perimeter` for Lebesgue measure
 (`TauCeti/Analysis/BoundedVariation/Perimeter.lean`). For m=4, the ambient 8 case, the integral
 height/BV layer decomposition then proves `∂[[E]]` minimizes against **all**
 compactly supported integral-current perturbations, not only set boundaries.
+With Tau Ceti's currents, `simonsConeCurrent` is `∂[[E]]` for an orientation of ℝ⁸, the
+boundary of the Borel restriction `Distribution.massRestrict` to E of the integration
+current `Orientation.integrationCurrent` of ℝ⁸, and `localMass_simonsConeCurrent_le` is
+this minimality: for every compactly supported integral 8-current Q and every open W
+containing its support, the mass of `∂[[E]]` in W is at most that of `∂[[E]] + ∂Q`.
 Construct the cone's local integrality, multiplicity, smooth link S³×S³,
 stationarity/stability and singularity at 0. This explicit subcalibration route
 supplies the Bombieri–De Giorgi–Giusti minimality needed for the sharpness claim.
@@ -1202,12 +1835,12 @@ fiber products and all boundary identities. The cascade route is a distinct
 comparison and does not discharge those current formulas.
 
 [PositiveMass §3.1](../PositiveMass/README.md) constructs the compact stable-slice
-torus obstruction using G3–G7 and R5b's full-scalar stability.
+torus obstruction using G3, G3a, G4–G4b, G5, G6.1–G6.5, G6.6 and G7 and R5b's full-scalar stability.
 PositiveMass §3.2 owns the harmonic end capping/Kelvin transform and concave truncation, the
 degree-one map to a torus and its compact positive-scalar-curvature contradiction.
 PositiveMass §3.3, independent of §3.2, constructs the coordinate-plane Plateau problems and
 confining barriers, AE asymptotics, induced end/mass estimates and the n=3
-logarithmic cutoff, applying G3–G7 and G7's sheeting interface. GC supplies the
+logarithmic cutoff, applying G3, G3a, G4–G4b, G5, G6.1–G6.5, G6.6 and G7 and G7's sheeting interface. GC supplies the
 stated current and regularity interfaces, not these end or compactification
 constructions. Yamabe Y7's low-dimensional lane consumes the corresponding
 nonspin positive-mass result; its LCF lane uses the separate spin theorem. Their own
@@ -1224,7 +1857,13 @@ The item graph is
 `{native singular chains, normalized Hausdorff measure, Lipschitz maps, Tau Ceti's barycentric subdivision of Δᵈ} → G3a chains, mass and filling volume → G3's Lipschitz subcomplex`,
 `{G2, GMT G2 area, G3, G3a chains} → G3a area formula, current comparison and finiteness of filling volume`,
 `{G2, G4a, G3 ordinary comparison, AT2.6/AT3, DG bundles} → G3 orientation-line coefficients → twisted constancy/intersection`,
+`{native Lipschitz maps, finite Borel measures and Rademacher's theorem} → G3b metric currents → G3c integer-rectifiable and integral metric currents`,
 `{G2, G4a} → G4b`, `{G3, G4a, G4b} → G5`,
+`{G1, G2, G4a} → G4c integral flat chains and local flat seminorms → G4d polyhedral and flat chains with coefficients`,
+`{G4c, G4d} → G4e flat chains and mass modulo p → G4f integral currents modulo p → G4g support modulo p`,
+`{G3, G4c, G4e, G4f} → G4h cycle spaces`, `{G2, G4a–G4c, G4e, G4f} → G4i tangent currents and cones`,
+`{G1, G2, G4b, G4c, G4e, G4f, G4i} → G4j blow-down limits and tangent cones at infinity`,
+`{G1, G2, G4e–G4g, G4i} → G4k regular, singular and flat singular points`,
 `R5a immersion geometry → R5a.1 C²-density volume → R5a.2/R5b`,
 `{PDE A Sobolev, GMT G2 area} → PDE C13 generic ABP → G6 compact-contact/local-class instance`,
 `{PDE A Sobolev, B10 multipliers/non-divergence CZ} → constCoeffHessianOperator → simultaneous-exponent interior W²,p upgrade`,
@@ -1234,6 +1873,7 @@ The item graph is
 `{G6.2, PDE harmonic estimates, covering and differentiation} → G6.3`,
 `{G6.3, strong-solution upgrades} → G6.4`,
 `{G6.1–G6.4, Riem R5 Gauss/Codazzi} → G6.5 → G6.6`,
+`{G1, G2, G4i, G5} → G6.5a strictly minimizing cones`, `{G4e, G4f, G6.1} → G6.7 varifolds modulo p`,
 `{G6.1, G6.2, G6.6, GT collars, Calib C2–C4 comparison} → G7`.
 
 K5a's early real density/test foundation precedes all its PDO/elliptic/Hodge
@@ -1287,10 +1927,15 @@ maps and carriers, not just abstract isomorphic groups.
   deformation, compactness, existence and minimizing regularity.
 - L. Simon, *Lectures on Geometric Measure Theory*, and *Introduction to Geometric
   Measure Theory*: first variation, monotonicity, tangent cones and minimizing
-  codimension-one regularity.
+  codimension-one regularity; the *Lectures* (Proc. Centre Math. Anal. Austral. Nat. Univ. 3,
+  1983) are cited at Theorem 27.3 (G4b), Theorem 23.1 with 22.4, Lemma 35.5 and Theorem A.4
+  (G6.3, G6.5).
 - L. Ambrosio and B. Kirchheim, [*Currents in metric spaces*](https://www.mis.mpg.de/publications/preprint-repository/article/2000/issue-21):
-  metric-functional/Euclidean comparison and closure/boundary rectifiability.
-  This roadmap's primary carrier is the classical manifold test-form dual; any
+  metric-functional/Euclidean comparison and closure/boundary rectifiability;
+  Definitions 2.2–2.6, 3.1, 3.4 and 4.2, Example 3.2, Lemma 2.9 with the remark after it,
+  and Theorem 8.6: metric currents, their mass, normal, integer-rectifiable and integral
+  classes, and the hypothesis on cardinals that G3b does not make (G3b–G3c); numbered as
+  in MPI MiS preprint 21/2000 (8 March 2000). This roadmap's primary carrier is the classical manifold test-form dual; any
   metric-functional model used in a proof must be compared to that same carrier.
 - C. Riedweg and D. Schäppi, [*Singular (Lipschitz) homology and homology of integral
   currents*](https://arxiv.org/abs/0902.3831); A. Mitsuishi,
@@ -1300,6 +1945,25 @@ maps and carriers, not just abstract isomorphic groups.
 - E. Leuzinger and R. Young, [*Filling functions of arithmetic groups*](https://arxiv.org/abs/1710.00732v1),
   §2.4, pp. 15–17: Lipschitz chains, their mass and filling volume functions; page
   locators are to this arXiv version.
+- B. White, [*Rectifiability of flat chains*](https://arxiv.org/abs/math/9907209), Ann. of
+  Math. (2) 150 (1999), 165–184, §1.1, p. 168: normed coefficient groups, polyhedral chains,
+  their mass, the flat norm and flat chains (G4d).
+- A. Marchese and S. Stuvard, [*On the structure of flat chains modulo p*](https://arxiv.org/abs/1607.05138v2),
+  Adv. Calc. Var. 11 (2018), 309–323, §2.3, (2.2)–(2.3), and §§3.1–3.3, (3.1)–(3.7): integral
+  flat chains and the flat norm; congruence, flat chains, mass, support, representatives, and
+  rectifiable and integral currents modulo p (G4c, G4e–G4g); numbered as in arXiv v2.
+- C. De Lellis, J. Hirsch, A. Marchese and S. Stuvard, [*Regularity of area minimizing
+  currents mod p*](https://arxiv.org/abs/1909.05172v3), Geom. Funct. Anal. 30 (2020),
+  1224–1336, Definitions 1.3 and 7.2, Conjecture 1.5, Corollary 7.3, §3 and (4.1): regular,
+  singular and flat singular points, blow-ups and tangent cones modulo p, and the varifold
+  of a representative modulo p (G4i, G4k, G6.7); numbered as in arXiv v3.
+- F. C. Marques and A. Neves, [*Existence of infinitely many minimal hypersurfaces in
+  positive Ricci curvature*](https://arxiv.org/abs/1311.6501v2), Invent. Math. 209 (2017),
+  577–616, §2.1: mod 2 cycle spaces with the flat and the mass topologies (G4h); numbered as
+  in arXiv v2.
+- L. Simon, [*A Liouville-type theorem for stable minimal hypersurfaces*](https://arxiv.org/abs/2101.06404v2),
+  Ars Inveniendi Analytica (2021), Paper No. 5, 1.9, 1.12 and Lemma 2.9, pp. 3–6: finite
+  density at ∞, strictly minimizing cones and tangent cones at ∞ (G4j, G6.5a).
 - E. Bombieri, E. De Giorgi and E. Giusti, [*Minimal cones and the Bernstein
   problem*](https://eudml.org/doc/141966), Invent. Math. 7 (1969), 243–268,
   Theorem A, p. 244: for m≥4 the region `{|x|² > |y|²}` of ℝᵐ×ℝᵐ minimizes perimeter

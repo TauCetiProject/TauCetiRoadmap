@@ -3463,14 +3463,14 @@ Throughout, `p_n = Nat.nth Nat.Prime (n − 1)` for `n ≥ 1`, so `p_1 = 2`, `π
   `log p_n < log n + log(log p_n − c') ≤ log n + log(L − c')`. The upper half needs an upper bound
   `L` for `log p_n`; a lower bound for `log p_n`, such as the one of the lower half, cannot be
   substituted. For instance `L = log n + log(log n + log log n)` for `n ≥ 6`, from
-  `p_n < n(log n + log log n)` (§5.2).
+  `p_n < n(log n + log log n)` (§5.2); that instance is an example only, and the general statement
+  does not depend on §5.2.
 - From `θ`: if `|θ(x) − x| ≤ κ x/log x` for `x ≥ a`, then for `p_n ≥ a`,
   `|∑_{i ≤ n} log p_i − p_n| ≤ κ p_n/log p_n`, the form Dusart's proof uses (`dusart-1999-mc` lines
   119–125).
 
 *Needs:* Mathlib `Nat.nth`, `Nat.primeCounting'_nth_eq`, `Nat.prime_nth_prime`;
-`Nat.primeCounting_nth_prime` (Tau Ceti); §3.5. The instance of `L` above is an example only, so
-the general statement does not depend on §5.2.
+`Nat.primeCounting_nth_prime` (Tau Ceti); §3.5.
 
 **Checks.**
 

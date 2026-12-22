@@ -308,8 +308,9 @@ are imported, together with what its proof of recognition gives: the pairing of 
 characters of projective covers with those of simple modules and the linear independence of the
 simple Brauer characters. `brauerCharacter` differs from `Br_r` only in admitting a field `k`
 that is not algebraically closed and in its value `0` off the `p`-regular elements; each statement
-below that §R17.5.11 makes over an algebraically closed field is its extension to every such `k`,
-and the formulas for tensor products, duals, restriction, inflation and induction are added here.
+below that §R17.5.11 makes over an algebraically closed field is its extension to every such `k`
+(the linear independence and recognition over every such `k` are §2.5), and the formulas for
+tensor products, duals, restriction, inflation and induction are added here.
 Prove (Webb, Proposition 10.1.3, pp. 170–171; Martínez, Lemmas 1.1–1.2, pp. 2–3, and the
 induction formula on p. 37):
 
@@ -331,38 +332,17 @@ induction formula on p. 37):
   the Brauer character of `L/mL` at `g` is `∑ τ(λ̄)` over the eigenvalues `λ` of `g` on `V`, which
   lie in `O`, with multiplicity. For the system of §1.1 this is `χ_V(g)` read in `ℂ` through
   `F ⊆ ℂ`.
-- `linearIndependent_brauerCharacter`: for every such `k`, the Brauer characters of pairwise
-  non-isomorphic simple `k[G]`-modules are linearly independent over `ℂ` as functions on the
-  `p`-regular elements of `G` (Webb, Theorem 10.2.2, p. 176). Over an algebraically closed `k`
-  this is the linear independence of §R17.5.11. No splitting hypothesis is needed: `e'` divides
-  `m`, so `k` contains a primitive `e'`-th root of unity and splits `G` (§2.3, whose proof uses
-  recognition over algebraically closed fields only). Route: scalar extension to `k̄` is then a
-  bijection on isomorphism classes of simple modules (§2.3), and it preserves Brauer characters for
-  the isomorphism `rootsOfUnity m k̄ ≃* rootsOfUnity m ℂ` restricting to `τ`, which exists because
-  `k` already holds the `m` roots of `X^m − 1` (independence of the field, above).
-- Recognition, over every such `k`: two finite-dimensional `k[G]`-modules have
-  the same Brauer character exactly when they have the same composition factors with
-  multiplicity, by additivity and linear independence; a semisimple `k[G]`-module is determined up
-  to isomorphism by its Brauer character.
 
 *Needs:* GL2AutomorphicRepresentationsAndTransfer §R17.5.11; §1.1 for the system and its root
-bijection; ModularInduction Layer 1; for the linear independence over a field that is not
-algebraically closed, §2.3; Mathlib `rootsOfUnity`, `LinearMap.charpoly`,
-`Polynomial.rootMultiplicity`, `LinearIndependent`, `IsAdicComplete.henselianRing`.
+bijection; ModularInduction Layer 1; Mathlib `rootsOfUnity`, `LinearMap.charpoly`,
+`Polynomial.rootMultiplicity`, `IsAdicComplete.henselianRing`.
 
 **Checks.**
 - `C₃` over `𝔽₄`, the module where `r` acts by `α`: with `m = 3` and `τ(α) = ζ₃`, the Brauer
   character takes values `1, ζ₃, ζ₃²`; the dual takes `1, ζ₃², ζ₃`, so a model ignoring the inverse
   in the dual is wrong. With `τ(α) = ζ₃²` the two values swap: the Brauer character depends on `τ`.
-- The regular `𝔽₂[C₂]`-module and `𝔽₂ ⊕ 𝔽₂` both have Brauer character `2` at `1`; only the second
-  is semisimple, so recognition determines composition factors, not modules.
 - `Ind_1^{S₃}(1)` at `p = 2` has Brauer values `6, 0` on the classes of `1` and `r`, equal to
   `2·(1, 1) + 2·(2, −1)`.
-- Linear independence without the splitting, as a contrast to §2.2: over `𝔽₂`, which does not
-  split `C₃`, the simple modules are the trivial one and `𝔽₄` with `r` acting by `α`, read on
-  `𝔽₄ ⊗ 𝔽₄`; their Brauer characters `(1, 1, 1)` and `(2, −1, −1)` on the classes of `1`, `r`,
-  `r²` are independent but span only two of the three dimensions, so the basis theorem needs the
-  splitting.
 - The eigenvalue reading: the module `𝔽₄` with `r` acting by `α` has trace `α + α² = 1` over `𝔽₂`
   at `r` and Brauer character `ζ₃ + ζ₃² = −1` there (read over `𝔽₄` with `τ(α) = ζ₃`), which
   the reduction `ℤ[ζ₃] → 𝔽₄`, `ζ₃ ↦ α`, sends to the trace `1`; a model casting the trace `1` to
@@ -373,7 +353,8 @@ algebraically closed, §2.3; Mathlib `rootsOfUnity`, `LinearMap.charpoly`,
 The irreducible Brauer characters of `G` over an algebraically closed `k` form a basis of the
 complex class functions on the `p`-regular classes (Webb, Theorem 10.2.2, p. 176; Martínez,
 Proposition 1.5, p. 3, and Theorem 1.9, p. 5). Their linear independence is
-`linearIndependent_brauerCharacter` (§2.1); the count below gives as many irreducible Brauer
+`linearIndependent_brauerCharacter` (§2.5; over an algebraically closed `k` it is the imported
+independence of §2.1); the count below gives as many irreducible Brauer
 characters as `p`-regular classes, so that the independent family also spans. *Needs:* for the
 basis, §2.1 and the count below.
 
@@ -539,6 +520,37 @@ Layer 1; ArithmeticGaloisDuality §R02.4.4 for the agreement.
 - Integral, not only rational: for `S₃` at `p = 3` the rows `(1, 0)`, `(0, 1)`, `(1, 1)` of `D`
   span `ℤ²`, whereas the columns `(2, 1)`, `(1, 2)` of the Cartan matrix span a sublattice of
   index `det C = 3`; surjectivity is a property of `d`, not of the Cartan map.
+
+### 2.5 Linear independence and recognition over every such field
+
+Let `k`, `m` and `τ` be as in §2.1, so that `k` is a field of characteristic `p` containing a
+primitive `m`-th root of unity and need not be algebraically closed. Prove:
+
+- `linearIndependent_brauerCharacter`: for every such `k`, the Brauer characters of pairwise
+  non-isomorphic simple `k[G]`-modules are linearly independent over `ℂ` as functions on the
+  `p`-regular elements of `G` (Webb, Theorem 10.2.2, p. 176). Over an algebraically closed `k`
+  this is the linear independence of §R17.5.11. No splitting hypothesis is needed: `e'` divides
+  `m`, so `k` contains a primitive `e'`-th root of unity and splits `G` (§2.3, whose proof uses
+  recognition over algebraically closed fields only). Route: scalar extension to `k̄` is then a
+  bijection on isomorphism classes of simple modules (§2.3), and it preserves Brauer characters for
+  the isomorphism `rootsOfUnity m k̄ ≃* rootsOfUnity m ℂ` restricting to `τ`, which exists because
+  `k` already holds the `m` roots of `X^m − 1` (independence of the field, §2.1).
+- Recognition, over every such `k`: two finite-dimensional `k[G]`-modules have
+  the same Brauer character exactly when they have the same composition factors with
+  multiplicity, by additivity and linear independence; a semisimple `k[G]`-module is determined up
+  to isomorphism by its Brauer character.
+
+*Needs:* §§2.1 and 2.3; GL2AutomorphicRepresentationsAndTransfer §R17.5.11; Mathlib
+`LinearIndependent`.
+
+**Checks.**
+- The regular `𝔽₂[C₂]`-module and `𝔽₂ ⊕ 𝔽₂` both have Brauer character `2` at `1`; only the second
+  is semisimple, so recognition determines composition factors, not modules.
+- Linear independence without the splitting, as a contrast to §2.2: over `𝔽₂`, which does not
+  split `C₃`, the simple modules are the trivial one and `𝔽₄` with `r` acting by `α`, read on
+  `𝔽₄ ⊗ 𝔽₄`; their Brauer characters `(1, 1, 1)` and `(2, −1, −1)` on the classes of `1`, `r`,
+  `r²` are independent but span only two of the three dimensions, so the basis theorem needs the
+  splitting.
 
 ### Examples
 
@@ -1398,9 +1410,9 @@ character over an algebraically closed field, its recognition of composition fac
 of projective covers with simple modules and the linear independence of the simple Brauer
 characters are GL2AutomorphicRepresentationsAndTransfer §R17.5.11's; this roadmap owns their
 extension to every field of characteristic `p` containing a primitive `m`-th root of unity, for any
-identification of prime-to-`p` roots of unity (§2.1), and the pairing of an arbitrary projective
-module with an arbitrary module (§3.1). It owns the base notions of block theory under the names
-used here:
+identification of prime-to-`p` roots of unity (§§2.1 and 2.5), and the pairing of an arbitrary
+projective module with an arbitrary module (§3.1). It owns the base notions of block theory under
+the names used here:
 block idempotents (`IsBlockIdempotent`, §0.2), the ordinary characters of a block at any
 `p`-modular system (`blockCharacters`, §4.2), defect groups over `k` and over `O`
 (`IsDefectGroup`, §6.2), the defect of a block (`blockDefect`, §6.2) and the Brauer correspondent
@@ -1483,9 +1495,9 @@ Planned by other roadmaps, and imported by name and section:
   elements, and recognition of composition factors; and, from its proof of recognition, the
   pairing `⟨Φ_{P_S}, φ_T⟩ = dim Hom_{k[G]}(P_S, T)` of the Brauer characters of projective covers
   with those of simple modules, the duality of the two families and the linear independence of
-  the simple Brauer characters. §2.1 extends the Brauer character and these statements to every
-  field containing a primitive `m`-th root of unity and adds the remaining formulas; §3.1 extends
-  the pairing to an arbitrary projective module and an arbitrary module.
+  the simple Brauer characters. §§2.1 and 2.5 extend the Brauer character and these statements to
+  every field containing a primitive `m`-th root of unity, and §2.1 adds the remaining formulas;
+  §3.1 extends the pairing to an arbitrary projective module and an arbitrary module.
 - [OddOrderTheorem](../../OddOrderTheorem/README.md), §1.1: the `π`-cores `O_π(H)`, `O_p(H)` and
   `O_{p'}(H)` of a finite group and their API, read in the shape of
   [mathlib4#39771](https://github.com/leanprover-community/mathlib4/pull/39771) as described in

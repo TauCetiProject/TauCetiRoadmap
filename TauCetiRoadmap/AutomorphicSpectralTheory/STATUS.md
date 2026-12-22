@@ -1,38 +1,56 @@
-<!--tauceti-status:v1 {"roadmap":"AutomorphicSpectralTheory","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9","ts":"2026-12-03T18:48:12Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"Whittaker W and its asymptotics, Bessel and Legendre functions, direct integrals, spectral realizations, vector-valued analysis, cycle covers","state":"partial"},{"id":"Layer 1","state":"unassessed"},{"id":"Layer 2","state":"unassessed"},{"id":"Layer 3","state":"unassessed"},{"id":"Layer 4","state":"unassessed"},{"id":"Layer 5","state":"unassessed"},{"id":"Layer 6","state":"unassessed"},{"id":"Layer 7","state":"unassessed"}],"readme_sha":"aebacbe1bb96e7881d23d292819b92962ef1d23d890a32684239645e22ff3d63","roadmap":"AutomorphicSpectralTheory","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9"}-->
+<!--tauceti-status:v1 {"roadmap":"AutomorphicSpectralTheory","to_sha":"9c8134debbbd9deaa4c9e0b0bf056a122a438d8a","ts":"2026-12-19T06:57:19Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"direct integrals, spectral realizations, vector-valued analysis, W asymptotics, cycle integral, V_s, cycle covers, representation foundations","state":"partial"},{"id":"Layer 1","remaining":"normalized induction and all adelic Eisenstein theory; modular §1.16a realization, E_N eigen-equation, Poincaré family","state":"partial"},{"id":"Layer 2","remaining":"eigen-equation for G_{N,s}, continuation §2.24, resolvent kernel §2.19, intertwining operators and Langlands continuation","state":"partial"},{"id":"Layer 3","remaining":"truncation operator Λᵀ, GLₙ cutoff Γ_P of §3.17a, Maass–Selberg relations, wave packets","state":"partial"},{"id":"Layer 4","state":"unassessed"},{"id":"Layer 5","state":"unassessed"},{"id":"Layer 6","remaining":"general §6.8 splitting formula, K_{P,f}, normalized J_G, Paley–Wiener, weighted orbital integrals, trace formulas","state":"partial"},{"id":"Layer 7","state":"unassessed"}],"readme_sha":"3760cf6b9982d81d13f30b1eccdbd17b6182721cbdb4be5722070341edad7c34","roadmap":"AutomorphicSpectralTheory","to_sha":"9c8134debbbd9deaa4c9e0b0bf056a122a438d8a"}-->
 # Status: AutomorphicSpectralTheory
 
-This file documents the status of the AutomorphicSpectralTheory roadmap up until `de05ab6` (2026-12-03T18:48:12Z). There may have been subsequent updates.
+This file documents the status of the AutomorphicSpectralTheory roadmap up until `9c8134d` (2026-12-19T06:57:19Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Only Layer 0 work is on record so far. There, the Herglotz representation (§0.5) and the Hilbert–Schmidt kernel and trace sections (§§0.8–0.10) are proved. The Whittaker function `M` is defined, with its integral, differential equation and behaviour near zero, but its companion `W` is not. The supplied material does not establish anything for Layers 1–7: induction, Eisenstein series, truncation, spectral completeness, Franke's theorem, the trace formulas and `GLₙ` transfer.
+**At a glance.** Arthur's `(G,M)`-family regularization (§6.7) is complete. Pieces of Layers 0, 1, 2, 3 and 6 are in the tree: the Herglotz theorem and Hilbert–Schmidt traces, the modular branch, the combinatorics of truncation, the automorphic kernel and the convergent level-`N` Green function. Direct integrals, adelic Eisenstein series, the truncation operator and the spectral decomposition have not begun.
 
 ### Named results
 
-- **The Herglotz representation theorem** — a holomorphic function on the upper half-plane with nonnegative imaginary part is uniquely `a + bz + ∫ ((t − z)⁻¹ − t/(1 + t²)) dν(t)`, with `a = Re F(i)`, `b ≥ 0` and `ν` of finite weighted mass ([`existsUnique_eq_subtractedResolventKernel_add`](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/Pick/Herglotz/Basic.html#TauCeti.existsUnique_eq_subtractedResolventKernel_add)).
-- **Spectral measures from resolvent matrix elements** — for a self-adjoint operator, the Herglotz measures of `⟪v, (A − z)⁻¹ v⟫` determine every matrix element of the spectral projections by polarization ([`inner_spectralPVM_proj_eq_of_eq_subtractedResolventKernel_add`](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/LinearPMap/ProjValMeasure/Herglotz.html#IsSelfAdjoint.inner_spectralPVM_proj_eq_of_eq_subtractedResolventKernel_add)).
-- **The Hilbert–Schmidt norm of a kernel operator** — the integral operator of `K ∈ L²(μ ⊗ ν)` has Hilbert–Schmidt norm `‖K‖₂` ([`hilbertSchmidtNorm_integralOperatorL2`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/Lp/Operator/Integral/HilbertSchmidt.html#TauCeti.hilbertSchmidtNorm_integralOperatorL2)).
-- **The diagonal trace formula** — for `L²` kernels, `tr(T_{K₁}T_{K₂}) = ∫ K₁(x,y) K₂(y,x)`, which becomes an integral over the diagonal once representatives are fixed ([`trace_integralOperatorL2_comp_eq_integral_diag`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/Lp/Operator/Integral/Trace.html#TauCeti.trace_integralOperatorL2_comp_eq_integral_diag)).
-- **Whittaker's equation** — `M_{κ,μ}` satisfies `w'' + (−1/4 + κ/z + (1/4 − μ²)/z²) w = 0` on the slit plane, for all complex parameters ([`whittakerM_ode`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Whittaker/M.html#Complex.whittakerM_ode)).
+- **Arthur's regularization of `(G,M)`-families**: for smooth members on chambers with simple coroot bases that agree on shared walls, `Σ_P c_P/θ_P` extends smoothly across every wall, uniquely even among continuous functions, and products and face restrictions of families are again families ([`IsCorootFamily.contDiff_regularizedSum`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Automorphic/Regularization.html#TauCeti.ArthurFamily.IsCorootFamily.contDiff_regularizedSum)).
+- **The Langlands combinatorial identity**: the strict root-cone indicator convolved with the signed dual-weight indicator is the identity of the incidence algebra of parabolics. It drives Arthur's recursion (9.1) for the cutoff `Γ′` ([`arthurTau_mul_signedArthurHatTau`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Automorphic/Truncation.html#Module.Basis.arthurTau_mul_signedArthurHatTau)).
+- **The automorphic kernel represents right convolution**: for a discrete subgroup `Γ` and compactly supported continuous `f`, right convolution on `Γ\G` is integration against `K_f(x, y) = Σ_γ f(x⁻¹γy)`. The same holds on the norm-one adelic quotient ([`integral_mul_eq_integral_automorphicKernel`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Automorphic/Kernel.html#Subgroup.integral_mul_eq_integral_automorphicKernel)).
+- **Convergence of the automorphic Green function**: for `Re s > 1`, the series `G_{N,s}(z, w) = Σ_{Γ₀(N)/±1} g_s(z, γw)` converges absolutely, and the result is symmetric and `Γ₀(N)`-invariant in each variable. The proof bounds the orbit sum by the real-analytic Eisenstein series ([`summable_norm_pointPairInvariant_smul`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/AutomorphicGreen.html#TauCeti.UpperHalfPlane.summable_norm_pointPairInvariant_smul)).
+- **The Herglotz representation theorem**: a holomorphic function on the upper half-plane with nonnegative imaginary part is uniquely `a + bz + ∫ ((t − z)⁻¹ − t/(1 + t²)) dν(t)`, with `b ≥ 0` ([`existsUnique_eq_subtractedResolventKernel_add`](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/Pick/Herglotz/Basic.html#TauCeti.existsUnique_eq_subtractedResolventKernel_add)).
 
 ### Notable definitions and infrastructure
 
-- **The subtracted resolvent kernel** ([`subtractedResolventKernel`](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/Pick/Herglotz/Basic.html#TauCeti.subtractedResolventKernel)) fixes the roadmap's resolvent sign convention. The density change `dν = (1 + t²) dρ` links it to the existing Nevanlinna representation.
-- **The `L²` integral operator** ([`integralOperatorL2`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/Lp/Operator/Integral/L2.html#TauCeti.integralOperatorL2)) has an adjoint given by the conjugate-transpose kernel and lies in the Hilbert–Schmidt ideal. These properties give the trace-class products that the trace distributions in Layer 6 will need.
-- **The Whittaker function `M`** ([`whittakerM`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Whittaker/M.html#Complex.whittakerM)) is defined through Olver's regularized Kummer function, so it is entire in `z` once the power is removed. Kummer's equation and Kummer's integral were proved to support it.
+- **Arthur's coroot denominator** ([`arthurTheta`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Automorphic/CorootDenominator.html#Module.Basis.arthurTheta)) is compatible with direct sums through the Haar splitting coefficient. That coefficient is the `d_M^G(L₁, L₂)` of §6.8. [Arthur's inversion identity](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Automorphic/DenominatorInversion.html#Module.Basis.arthurInvTheta_mul_signedArthurInvHatTheta) inverts the denominator against its signed dual in the incidence algebra.
+- **The point-pair invariant** ([`pointPairInvariant`](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/UpperHalfPlane/Laplacian/PointPair.html#TauCeti.UpperHalfPlane.pointPairInvariant)) `g_s = −2 Q_{s−1}(cosh d)` is symmetric and isometry-invariant. Off the diagonal it is a Laplace eigenfunction with eigenvalue `s(1 − s)`. It rests on a full theory of the Legendre function `Q_ν`.
+- **The orbital measure** ([`orbitalMeasure`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Group/OrbitCutoff/OrbitalIntegral.html#MeasureTheory.Measure.orbitalMeasure)) lives on a conjugacy class, built from a centralizing subgroup. It has the scaling and conjugation-invariance statements of §6.9, and its support is the closure of the class.
 
 ### Roadmap coverage
 
-Layer 0 is partial. Sections 0.5, 0.8 and 0.10 are proved, and so are the examples of §0.9: `diag(1/(n+1))` is Hilbert–Schmidt but not trace class, and a projection of rank `r` has trace and trace norm `r`. Sections 0.26 and 0.28 are done for `M` only. Nothing here establishes the direct-integral sections (§§0.1–0.4), the spectral realizations (§§0.6–0.7) or the vector-valued analysis (§§0.11–0.18). The same holds for the function-field cycle covers (§§0.19–0.24), the Bessel and Legendre functions (§§0.25, 0.35–0.39) and the representation-theoretic foundations (§§0.46–0.51). Layers 1–7 cannot be assessed from the supplied material, and no work toward them is on record.
+- **Layer 0** is partial.
+  - Done: §0.5, §§0.8–0.10, §0.25 and §§0.35–0.38.
+  - Whittaker `W` lacks its decaying asymptotics, and §0.29 holds only for natural exponents.
+  - I found nothing for direct integrals, spectral realizations, vector-valued analysis, Fredholm continuation, the cycle covers, `V_s` or the representation foundations.
+- **Layer 1** is partial, in the modular branch only. The §1.16 Kloosterman sums and Laplacians are present, and `E_N` has its invariance and residue. There is no normalized induction and no adelic Eisenstein series.
+- **Layer 2** is partial.
+  - §2.25 has its convergent sum, symmetry and invariance, but not the eigen-equation.
+  - I found no continuation (§2.24), no resolvent kernel (§2.19) and no intertwining theory.
+- **Layer 3** is partial.
+  - Done: §3.1.
+  - §3.17a has the general `Γ′` but not the `GLₙ` cutoff.
+  - There is no truncation operator and there are no Maass–Selberg relations.
+- **Layer 6** is partial.
+  - Done: §6.7.
+  - §6.4 has the kernel but not `K_{P,f}`.
+  - §6.8 has its rank-one case and the partial regularization.
+  - §6.9 has the abstract orbital measure.
+  - Paley–Wiener theory and weighted orbital integrals are absent.
+- **Layers 4, 5 and 7** are unassessed. Searches for their headline objects found nothing.
 
 ## The frontier
 
-- **The Whittaker function `W` (§§0.26, 0.28)** — define `W` by its tail integral and continue it. Then prove its decaying normalization `y^μ e^{−y/2}`, the symmetry `W_{μ,−ν} = W_{μ,ν}` and its differential equation. The large-argument asymptotics of `M` also remain.
-- **The Whittaker–Bessel comparison (§0.27)** — express `I_ν` through `M_{0,ν}` and `K_ν` through `W_{0,ν}`. This needs `W` and the Bessel section §0.25.
-- **Self-adjoint spectral realizations (§0.6)** — the Herglotz input of §0.5 is now available. The section still waits on the generic domain theorem from OperatorTheory/UnboundedOperators (UO-A01–UO-A02) and on the spectral-representation adapter §0.7.
-- **Measurable Hilbert fields and direct integrals (§§0.1–0.4)** — the spectral representations of §0.7, and through them the spectral map of Layer 4, are built on these sections. Nothing on record establishes them.
-- **Normalized induction and convergent Eisenstein series (Layer 1)** — this is the entry point of the main branch. It consumes the cuspidal Eisenstein family of AutomorphicFormsOnReductiveGroups.
+- **Arthur's splitting formula (§6.8)**: prove `(cd)_M = Σ_Q c_M^Q d′_Q` in general. Already in place are the rank-one case, the [partial regularization over a face](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Automorphic/PartialRegularization.html#TauCeti.ArthurFamily.IsCorootFamily.existsUnique_contDiff_sum_dualFace), the independence of face coefficients from the chamber, and the splitting coefficient.
+- **The Green kernel's eigen-equation and continuation (§§2.24–2.25)**: show `Δ G_{N,s} = s(s − 1) G_{N,s}` off the orbit diagonal from the point-pair eigen-equation and locally uniform convergence. Continuation to `s = 1` with residue `κ_N` also needs the resolvent comparison of §2.19.
+- **Parabolic kernels (§6.4)**: define `K_{P,f}` by the unipotent integral and Levi sum. These kernels feed the truncated kernels of §6.5.
+- **Arthur truncation (§§3.2, 3.17a)**: build the operator `Λᵀ`, and the `GLₙ` cutoff `Γ_P` with `Γ_P = Γ′_P`. The cones and `Γ′` are ready.
+- **Normalized orbital integrals (§6.9)**: specialize the orbital measure to `G(F_S)` and add the factor `|D(γ)|^{1/2}`.

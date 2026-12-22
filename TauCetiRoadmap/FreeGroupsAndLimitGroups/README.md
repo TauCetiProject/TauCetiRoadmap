@@ -221,7 +221,7 @@ The public interface should expose the following results:
 - Paths as lists of composable edges between two vertices, with nil, cons, append and reverse (reverse reverses the list and applies `rev`).
 - No backtracking: no edge immediately followed by its reverse.
 - Every path is homotopic (by removing backtracks) to a unique reduced path with the same ends.
-- The path-based preconnectivity and connectedness predicates above are adapters to shared reachability and nonempty connectedness, respectively.
+- The path-based preconnectivity and connectedness predicates above are adapters to shared reachability and nonempty connectedness, respectively; §2.1a proves the comparison.
 - Connected, nonempty, and every reduced closed path is empty.
 - In a tree, between two vertices there is exactly one reduced path.
 - A Serre graph gives a Quiver on `V` (hom-type from `u` to `w` the edges with those ends) with Mathlib's `HasInvolutiveReverse` structure given by `rev`.
@@ -230,18 +230,18 @@ The public interface should expose the following results:
 - The dart adapter is connected iff `G` is Mathlib-connected, including when its vertex type is empty.
 - The underlying Mathlib `Graph` on `V` with all vertices and with edge identities the reversal orbits `E/{e ∼ rev e}`; incidence is the unordered pair of ends. Parallel edge pairs remain distinct.
 - For a Mathlib `Graph`, use its actual vertex and edge subtypes and choose an ordering of the two ends of each edge; attach two darts (`e`, true), (`e`, false), reversing the sign. A loop also has two distinct darts. Different endpoint orderings give isomorphic Serre graphs, and forgetting reversal recovers the original `Graph` up to these subtype identifications.
-- Serre path reachability agrees with underlying-graph walk reachability: the underlying graph of `Γ` is connected iff `V` is nonempty and `Γ` is preconnected, equivalently iff `Γ` is connected. This identifies connected components and connectedness. The map on paths forgets loop direction and is surjective, but need not be injective. Group-valued path operations use Serre paths, where a loop and its inverse remain distinct.
+- Serre path reachability agrees with underlying-graph walk reachability, proved in §2.1a: the underlying graph of `Γ` is connected iff `V` is nonempty and `Γ` is preconnected, equivalently iff `Γ` is connected. This identifies connected components and connectedness. The map on paths forgets loop direction and is surjective, but need not be injective. Group-valued path operations use Serre paths, where a loop and its inverse remain distinct.
 
 **Checks.**
 
 - The rose with one petal (one vertex, edges `e` and `rev e`, a loop) is connected but not a tree: the path `[e]` is a reduced closed path. A definition of graphs that drops loops (for instance through Mathlib's `SimpleGraph`) would call it a tree.
 - The segment (vertices 0, 1; edges `e: 0→1` and `rev e`) is a tree and the unique reduced path from 0 to 1 is `[e]`.
 - One vertex and no edges is connected and a tree, in both representations.
-- With `V = E = Empty`, preconnectivity holds vacuously, but connectedness and the tree predicate are false; the underlying Graph is also not connected and has no components.
+- With `V = E = Empty`, preconnectivity holds vacuously, but connectedness and the tree predicate are false; the underlying Graph is also not connected and has no components, checked in §2.1a.
 - Two vertices joined by two edge pairs `e`, `f` is not a tree (`[e, rev f]` is a reduced closed path): multiple edges are allowed and detected.
 - Under the quiver of §2.1, Mathlib's `Quiver.reverse` of the arrow `e` is `rev e`.
 - A one-loop rose has one underlying loop and two Serre darts; the paths `[e]` and `[rev e]` have the same forgotten walk but represent opposite generators in §2.2.
-- The graph of two isolated vertices is neither preconnected nor connected, and has two components in both representations; a connectedness hypothesis cannot be inferred from the presence of a basepoint.
+- The graph of two isolated vertices is neither preconnected nor connected, and has two components in both representations, checked in §2.1a; a connectedness hypothesis cannot be inferred from the presence of a basepoint.
 
 The one-vertex graph with one pair of loop edges `{e, ē}` (the rose with one petal) is connected and not a tree. The segment with two vertices and one edge pair is a tree.
 
@@ -249,7 +249,7 @@ This interface is used by Layer 2 labelled graphs and Stallings foldings: the un
 
 Use [TREES] Chapter I, §2.1, Definition 1 (graphs with edge reversal), §2.2 (trees): Serre's graphs: vertices, edges, origin and terminus, and a fixed-point-free involution on edges; trees are connected nonempty graphs without circuits.; [FOLD] §2, Convention 2.1, p. 5: The graph underlying a graph of groups: vertices, edges with a fixed-point-free involution `e ↦ e⁻¹` and origin and terminus maps with `o(e) = t(e⁻¹)`, loops and multiple edges allowed.; [KM02] §2, Definition 2.1 and Convention 2.2, p. 2: `X`-digraphs with the formal inverse edges added give the same combinatorics of paths and reduced paths.
 
-*Needs:* Mathlib `Quiver`; Mathlib `SimpleGraph`; Mathlib `SimpleGraph.Dart`; Mathlib `Graph` (Mathlib/Combinatorics/Graph/Basic.lean); §2.1a (shared multigraph connectivity and Serre comparison), for the underlying-graph comparison.
+*Needs:* Mathlib `Quiver`; Mathlib `SimpleGraph`; Mathlib `SimpleGraph.Dart`; Mathlib `Graph` (Mathlib/Combinatorics/Graph/Basic.lean).
 
 ### 2.1a Shared multigraph connectivity and the Serre adapter
 
@@ -2082,7 +2082,9 @@ Derive (2) from (4), §8.6's discrimination and §5.11's `G`-domain open-set arg
 
 Sources: [VAR-I] §1, Theorem 1, p. 7, and §3, Form 2, p. 28 (fixed-coefficient quadratic embeddings); [LIFT] §5, Propositions 5.1–5.2, pp. 266–270 (general-position regular embeddings); [IFT] §§2.5–2.7, pp. 6–9 (full centralizers, commutation transitivity and quadratic forms); [SUBGROUPS] §5, Lemmas 19–21, pp. 36–37 (normal-form centralizers in ICE chains, used directly for finite centralizer data). The induction is on normalized fixed-coefficient carriers; the counterexample prevents applying [VAR-I] Theorem 2 or [VAR-II] Theorem 1 to the global radical under raw solvability alone.
 
-*Needs:* §8.8 (normalized carriers and saturated presentations); §6.8 (fixed-coefficient quadratic radicals); §6.9 (regular surface amalgams); §8.6 (centralizer-extension discrimination and root reduction); §§5.3, 5.11 (discrimination and irreducibility); §4.3 (normal forms and extension along a base embedding). §8.7 consumes (4).
+Statement (4) is consumed by §8.7.
+
+*Needs:* §8.8 (normalized carriers and saturated presentations); §6.8 (fixed-coefficient quadratic radicals); §6.9 (regular surface amalgams); §8.6 (centralizer-extension discrimination and root reduction); §§5.3, 5.11 (discrimination and irreducibility); §4.3 (normal forms and extension along a base embedding).
 
 ### Examples
 

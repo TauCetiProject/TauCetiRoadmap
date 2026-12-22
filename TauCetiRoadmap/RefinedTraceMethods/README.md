@@ -465,7 +465,7 @@ Provide the following operations and identities.
 
 For G trivial, `Sp^{BG}` = Sp. For a commutative ring k, `D(k)^{BT}` is computed by mixed complexes (§2.7 (Mixed complexes model complexes with circle action)). The supplying diagram is coherent: maps and universal properties are expressed in mapping spaces, not by strict commutative squares of ordinary morphisms.
 
-*Needs:* GeneralizedCohomology G2–G3 and StableHomotopyKTheory Layer 5; EnhancedDerivedSheaves E5:spectra-comparison; EnhancedDerivedSheaves E5:abstract — stable infinity category; EnhancedDerivedSheaves E5:presentability — presentable categories; EnhancedDerivedSheaves E5:presentability — coherent group actions; EnhancedDerivedSheaves E0 — limits colimits and slices; EnhancedDerivedSheaves E5:abstract — symmetric monoidal infinity category; EnhancedDerivedSheaves E3; EnhancedDerivedSheaves E0; `SSet.Quasicategory`.
+*Needs:* GeneralizedCohomology Layers 2–3 and StableHomotopyKTheory Layer 5; EnhancedDerivedSheaves E5:spectra-comparison; EnhancedDerivedSheaves E5:abstract — stable infinity category; EnhancedDerivedSheaves E5:presentability — presentable categories; EnhancedDerivedSheaves E5:presentability — coherent group actions; EnhancedDerivedSheaves E0 — limits colimits and slices; EnhancedDerivedSheaves E5:abstract — symmetric monoidal infinity category; EnhancedDerivedSheaves E3; EnhancedDerivedSheaves E0; `SSet.Quasicategory`.
 
 **Homotopy orbits and homotopy fixed points.** For finite G these are the functors of BordismFormalGroups §F6.5; the statement here is for every topological group G. For X ∈ `Sp^{BG}`, the homotopy orbits `X_{hG}` := `colim_{BG}` X and homotopy fixed points `X^{hG}` := `lim_{BG}` X; `−_{hG}` and `−^{hG}` are left and right adjoint to the trivial-action functor Sp → `Sp^{BG}`. For H ⊆ G normal they refine to functors `Sp^{BG}` → `Sp^{B(G/H)}`. They are exact, `−_{hG}` preserves colimits and `−^{hG}` limits; `−^{hG}` is lax symmetric monoidal. For an abelian group M with G-action, `π_{−i}(HM^{hG})` = `H^i(G`, M) and `π_i(HM_{hG})` = `H_i(G`, M). The group-homology and group-cohomology dictionary for Eilenberg–Mac Lane objects uses discrete G; for a topological group anima use (co)homology of BG with its local coefficient system.
 
@@ -492,7 +492,7 @@ Provide the following operations and identities.
 
 Also establish `(HZ)^{hT}` has `π_*` = ℤ[t], |t| = −2; `(HZ)_{hT}` has `π_{2i}` = ℤ for i ≥ 0. `(S)^{hC_2}` and `(S)_{hC_2}` are the stable cohomotopy and homotopy of `ℝP^∞_+`. The supplying diagram is coherent: maps and universal properties are expressed in mapping spaces, not by strict commutative squares of ordinary morphisms.
 
-*Needs:* §2.1 (Spectra with an action of a group); EnhancedDerivedSheaves E0 — limits colimits and slices; GeneralizedCohomology G2–G3 and StableHomotopyKTheory Layer 5 — eilenberg maclane spectrum; EnhancedDerivedSheaves E3.
+*Needs:* §2.1 (Spectra with an action of a group); EnhancedDerivedSheaves E0 — limits colimits and slices; GeneralizedCohomology Layers 2–3 and StableHomotopyKTheory Layer 5 — eilenberg maclane spectrum; EnhancedDerivedSheaves E3.
 
 ### 2.2 The finite-action Verdier quotient
 
@@ -630,7 +630,7 @@ Provide the following operations and identities.
 
 Also establish `π_0` THH(R) = R/[R,R] for a discrete ring R (= `HH_0)`. `THH(𝔽_p)` has `π_*` = `𝔽_p[σ]`, |σ| = 2 (§2.6 (Bökstedt periodicity)).
 
-*Needs:* §2.5 (Geometric realisation of cyclic objects and the circle action); §2.1 (Spectra with an action of a group); KTheoryFiniteLocalFields §4.0 (Cyclic homology foundations); EnhancedDerivedSheaves E5:abstract — algebra objects; EnhancedDerivedSheaves E5:abstract — infinity operad; GeneralizedCohomology G2.8; GeneralizedCohomology G2–G3 and StableHomotopyKTheory Layer 5 — smash product.
+*Needs:* §2.5 (Geometric realisation of cyclic objects and the circle action); §2.1 (Spectra with an action of a group); KTheoryFiniteLocalFields §4.0 (Cyclic homology foundations); EnhancedDerivedSheaves E5:abstract — algebra objects; EnhancedDerivedSheaves E5:abstract — infinity operad; GeneralizedCohomology G2.8; GeneralizedCohomology Layers 2–3 and StableHomotopyKTheory Layer 5 — smash product.
 
 **The cyclotomic Frobenius of THH.** This extends the Frobenius of AInfCohomology §AI.7.2 from connective E∞-rings to all E₁-rings and all primes simultaneously. For A ∈ `Alg_{E_1}(Sp)` and each prime p there is a natural T ≅ `T/C_p-equivariant` map `φ_p` : THH(A) → `THH(A)^{tC_p}`, obtained by applying the Tate diagonal A → `(A^{⊗p})^{tC_p}` levelwise to the p-fold edgewise subdivision of the cyclic bar construction and realising, using the canonical comparison from realization of levelwise Tate to Tate of the realization (NS18 §III.2). This makes THH(A) a cyclotomic spectrum (KTheoryFiniteLocalFields §4.0 (Genuine cyclotomic foundations)), naturally in A.
 
@@ -846,7 +846,7 @@ One proof route is as follows. Cyclic bar constructions of `E_1-groups` in space
 
 Also establish X = ∗: THH(S) = S. X = BG for a discrete group G: THH(S[G]) ≃ `Σ^∞_+` L BG = `⊕_{conj` classes [g]} `Σ^∞_+` `BC_G(g)`.
 
-*Needs:* §2.6 (Topological Hochschild homology of an `E_1-ring)`; §2.6 (The cyclotomic Frobenius of THH); §2.9 (The Nikolaus–Scholze formula for TC); GeneralizedCohomology G2–G3 and StableHomotopyKTheory Layer 5 — suspension spectrum.
+*Needs:* §2.6 (Topological Hochschild homology of an `E_1-ring)`; §2.6 (The cyclotomic Frobenius of THH); §2.9 (The Nikolaus–Scholze formula for TC); GeneralizedCohomology Layers 2–3 and StableHomotopyKTheory Layer 5 — suspension spectrum.
 
 **THH of spectral and stable ∞-categories.** For a small spectral category (or small stable ∞-category) C, THH(C) ∈ `Sp^{BT}` is the realisation of the cyclic nerve [n] ↦ `⊕_{c_0,…,c_n}` `C(c_0,c_1)⊗C(c_1,c_2)⊗…⊗C(c_n,c_0)` with its T-action, and it carries a cyclotomic structure. THH is Morita invariant: a functor inducing an equivalence of idempotent-completed module categories (Morita equivalence; in particular DK-equivalences and C → Idem(C)) induces an equivalence on THH; THH(Perf(A)) ≃ THH(A) for an `E_1-ring` A; THH sends exact sequences of small stable ∞-categories to fibre sequences (THH is a localizing invariant).
 
@@ -900,7 +900,7 @@ Provide the following operations and identities.
 
 Also establish that the orthogonal sphere spectrum has `X_n` = `S^n` with the standard O(n)-action; `π_0` = ℤ. `π_i` of an orthogonal spectrum agrees with `π_i` of its underlying symmetric spectrum (naive homotopy groups).
 
-*Needs:* GeneralizedCohomology G2–G3 and StableHomotopyKTheory Layer 5; GeneralizedCohomology G2–G3 and StableHomotopyKTheory Layer 5 — omega spectra and eilenberg maclane; GeneralizedCohomology G2–G3 and StableHomotopyKTheory Layer 5 — naive homotopy groups; GeneralizedCohomology G2–G3 and StableHomotopyKTheory Layer 5 — stable model structure; EnhancedDerivedSheaves E5:spectra-comparison.
+*Needs:* GeneralizedCohomology Layers 2–3 and StableHomotopyKTheory Layer 5; GeneralizedCohomology Layers 2–3 and StableHomotopyKTheory Layer 5 — omega spectra and eilenberg maclane; GeneralizedCohomology Layers 2–3 and StableHomotopyKTheory Layer 5 — naive homotopy groups; GeneralizedCohomology Layers 2–3 and StableHomotopyKTheory Layer 5 — stable model structure; EnhancedDerivedSheaves E5:spectra-comparison.
 
 **Genuine G-spectra, genuine and geometric fixed points.** For a finite group G, orthogonal G-spectra are Fun(BG, `Sp^O)` with smash product and diagonal action, extended to representations by X(V) = `L(ℝ^n`, `V)_+` `∧_{O(n)}` `X_n` for dim V = n. A map is an equivalence if `Φ^H` f is a stable equivalence for every subgroup H ⊆ G, where the geometric fixed points `Φ^GX` have n-th space `X(ℝ^n` ⊗ `ρ_G)^G` `(ρ_G` the regular representation). The ∞-category GSp of genuine G-spectra is `N(GSp^O)[equivalences^{−1}]`, symmetric monoidal via the cofibrant smash; `Φ^H` : GSp → Sp is symmetric monoidal; the genuine fixed points `−^H` : GSp → Sp come from set-theoretic fixed points of orthogonal G-Ω-spectra, with a lax symmetric monoidal transformation `−^H` → `−^{hH}` through the forgetful functor GSp → `Sp^{BG}`.
 
@@ -1806,7 +1806,7 @@ Provide the following operations and identities.
 - For R=k×k with k a field, the stable category of bounded finite-free R-complexes has K₀=ℤ, mapping diagonally into K₀(Perf R)=ℤ². The summand (k,0) is missing before idempotent completion, so raw K is not invariant under Idem.
 - For idempotent-complete C, K₀(C) is the Grothendieck group of the homotopy category with [Y]=[X]+[Z] for every cofibre sequence. For C=Perf(F), F a field, it is ℤ by Euler characteristic: [F[1]]=−[F], and the nonzero complex F⊕F[1] has class zero. Group completion using direct-sum relations alone would instead give `⊕_{j∈ℤ}ℤ`, recording each cohomological degree separately; the cofibre relation is essential.
 
-*Needs:* EnhancedDerivedSheaves E0 (coherent diagrams, functor categories and realization); EnhancedDerivedSheaves E5:abstract (small stable categories, exact functors and maximal groupoids); GeneralizedCohomology G2 and StableHomotopyKTheory Layer 5 (spectra and iterated delooping); GeneralAlgebraicKTheory Layers 5–6 (Waldhausen S-construction and model comparisons).
+*Needs:* EnhancedDerivedSheaves E0 (coherent diagrams, functor categories and realization); EnhancedDerivedSheaves E5:abstract (small stable categories, exact functors and maximal groupoids); GeneralizedCohomology Layer 2 and StableHomotopyKTheory Layer 5 (spectra and iterated delooping); GeneralAlgebraicKTheory Layers 5–6 (Waldhausen S-construction and model comparisons).
 
 **Nonconnective K-theory by the suspension construction.** Fix an uncountable regular cardinal κ and a universe containing it. For a small stable C put `F_κ(C)=(Ind_ω` `C)^κ`, the κ-compact Ind-objects, and `Σ_κ(C)=F_κ(C)/C`, the idempotent-completed Verdier quotient. `F_κ(C)` has countable coproducts, so `K(F_κC)=0` by the Eilenberg swindle. The exact sequences `C→F_κC→Σ_κC` give maps `K(Σ_κ^{(n)}C)→ΩK(Σ_κ^{(n+1)}C)`, and `IK(C)=colim_n` `Ω^nK(Σ_κ^{(n)}C)`. Then IK sends exact sequences of small stable ∞-categories to fibre sequences, is Morita invariant (IK(C)≃IK(Idem C)), and receives a natural map K→IK inducing `K_i(C)≅IK_i(C)` for i>0, and also for i=0 when C is idempotent complete. IK preserves κ-filtered colimits, and all filtered colimits. Its value is independent of κ. On Perf(A) it agrees with the Bass–Thomason–Trobaugh nonconnective K-theory supplied by GeneralAlgebraicKTheory, and on DHKS-saturated Waldhausen categories with factorization with the corresponding nonconnective model.
 
@@ -1994,7 +1994,7 @@ Provide the following operations and identities.
 - THH(A;A)≃THH(A), with the cyclic regular-bimodule circle action.
 - The two endpoints act through different bimodule structures; arbitrary M has no canonical cyclic rotation.
 
-*Needs:* §2.6 (Topological Hochschild homology of an `E_1-ring)`; GeneralizedCohomology G2–G3 and StableHomotopyKTheory Layer 5; §4.1 (Relative dualizable presentable stable categories); EnhancedDerivedSheaves E5:presentability — ind completion; GeneralAlgebraicKTheory Layers 5–6.
+*Needs:* §2.6 (Topological Hochschild homology of an `E_1-ring)`; GeneralizedCohomology Layers 2–3 and StableHomotopyKTheory Layer 5; §4.1 (Relative dualizable presentable stable categories); EnhancedDerivedSheaves E5:presentability — ind completion; GeneralAlgebraicKTheory Layers 5–6.
 
 ### 4.14 Square-zero extensions and linearization
 
@@ -2145,7 +2145,7 @@ Provide the following operations and identities.
 - The underlying-spectrum functor is convergent because connective spectra are Postnikov complete.
 - For the constant HZ functor the tower limit is HZ, whereas the product of its values has `π₀=∏_N` Z.
 
-*Needs:* GeneralizedCohomology G2–G3 and StableHomotopyKTheory Layer 5; EnhancedDerivedSheaves E0; StableHomotopyKTheory Layer 7.
+*Needs:* GeneralizedCohomology Layers 2–3 and StableHomotopyKTheory Layer 5; EnhancedDerivedSheaves E0; StableHomotopyKTheory Layer 7.
 
 **Infinitesimal sifted-colimit preservation.** For `Ψ:Alg_E₁,conn→Sp` define its relative extension functor on `AlgSqZero_conn` by (B→A)↦fib(ΨB→ΨA). Ψ infinitesimally preserves sifted colimits when this relative functor preserves every small sifted colimit. This is a condition on the coherent category of derivation data (A,I,δ), including changing A, not on all arrows or only on a fixed bimodule category.
 
@@ -2412,7 +2412,7 @@ Provide the following operations and identities.
 - No integral unital periodic ring map can send invertible β to 2β, since 2β is not a unit.
 - `ψ^{−1}` acts on `π_{2i}KU` by `(−1)^i`; it is not the identity, and its square is the identity.
 
-*Needs:* GeneralizedCohomology G5.4; GeneralizedCohomology G5.4 and G2.8; TopologicalKTheory T5.1; GeneralizedCohomology G2–G3 and StableHomotopyKTheory Layer 5.
+*Needs:* GeneralizedCohomology G5.4; GeneralizedCohomology G5.4 and G2.8; TopologicalKTheory T5.1; GeneralizedCohomology Layers 2–3 and StableHomotopyKTheory Layer 5.
 
 **Coherent stable lifts of the supplied Adams operations.** Lift the degree-zero operations of TopologicalKTheory T2.5 to the localized E∞ coefficient spectra. Their space-level shadows are represented by H-maps `ψ^k` : ℤ × BU → ℤ × BU (unique up to homotopy since `K^1` of finite skeleta of BU vanishes and lim¹ vanishes on the Grassmannian tower), with `ψ^jψ^k` ≃ `ψ^{jk}`, `ψ^jψ^k` ≃ `ψ^kψ^j` and `ψ^k` acts by `k^i` on `π_{2i}(BU)` ≅ `K̃(S^{2i})` for i≥1. On π₀(ℤ×BU)=ℤ it preserves rank and is the identity. After inverting k they assemble to a map of `E_∞-rings` `ψ^k` : KU[1/k] → KU[1/k] with `ψ^k(β)` = kβ, and to an `E_∞-map` on ku[1/k] (stable Adams operations).
 
@@ -2638,7 +2638,7 @@ Provide the following operations and identities.
 - For R=HZ, ΣHZ is not perfect even; closure under all suspensions would change the site.
 - An identity cover has zero perfect-even fiber.
 
-*Needs:* GeneralizedCohomology G2–G3 and StableHomotopyKTheory Layer 5; EnhancedDerivedSheaves E0; SolidAnalyticRings §§2.2 and 2.4 (solid tensor product and compact generator).
+*Needs:* GeneralizedCohomology Layers 2–3 and StableHomotopyKTheory Layer 5; EnhancedDerivedSheaves E0; SolidAnalyticRings §§2.2 and 2.4 (solid tensor product and compact generator).
 
 **Homological evenness and even homotopy sheaves.** For a left module M over R, let `F_M(q)` be the sheafification on the even site of `P↦π_{2q}Map_R(P,M)`, q∈(1/2)Z. M is homologically even if `F_M(q)=0` for every proper half-integer q. In the solid case use sheafification of the condensed homotopy groups of the solid mapping object on the solid even site. Homotopy-even means the odd homotopy groups (or odd condensed homotopy sheaves) of M itself vanish. It implies homological evenness but is a different condition. Neither evaluating at one point nor omitting sheafification defines solid homological evenness.
 
@@ -3597,7 +3597,7 @@ One proof route is as follows. Apply filtered internal Hom to the double-speed W
 
 For the even free rank-one module M=k, this agrees with N and its Whitehead filtration.
 
-*Needs:* StableHomotopyKTheory Layer 7; GeneralizedCohomology G2–G3 and StableHomotopyKTheory Layer 5; EnhancedDerivedSheaves E5:presentability.
+*Needs:* StableHomotopyKTheory Layer 7; GeneralizedCohomology Layers 2–3 and StableHomotopyKTheory Layer 5; EnhancedDerivedSheaves E5:presentability.
 
 **The dual finite-coefficient TC⁻ spectra.** For high-powered m, the `k^hS¹-linear` duals of TC⁻((k/m)/k), k=ku or KU, have only odd homotopy and are computed by Ext¹ of the corresponding even graded q-Hodge module over the derived-complete graded coefficient ring; all other Ext groups contributing to the filtration vanish in this calculation. The ku coefficient ring is Z[β][[t]] and the KU coefficient ring Z[[q−1]][β±¹].
 
@@ -3621,7 +3621,7 @@ One proof route is as follows. Form `τ_(≥2*)M⊗̂_(τ_(≥2*)k)τ_(≥2*)N` 
 - For k=H(ℤ_p[[x,y]]), M=N=Hℤ_p with x=y=0 and t=p, D has Tor ranks 1,2,1 in homological degrees 0,1,2, all in internal weight zero. Thus `gr^0_F=Hℤ_p⊕Σ(Hℤ_p)^2⊕Σ²Hℤ_p` and `gr^1_F=0`, whereas the output Whitehead tower has `gr^1=Σ²Hℤ_p`. The amplitude condition fails and distinguishes the two filtrations.
 - For k=Hℤ_p, M=N=H𝔽_p and t=p, D has H₀=H₁=𝔽_p and all other homology zero. The filtration is the output double-speed Whitehead tower, retaining Tor₁ in `gr^0`; ordinary tensor would lose it.
 
-*Needs:* §7.7 (Filtered derived Hom of even spectra); GeneralizedCohomology G2–G3 and StableHomotopyKTheory Layer 5; EnhancedDerivedSheaves E5:presentability; StableHomotopyKTheory Layer 7.
+*Needs:* §7.7 (Filtered derived Hom of even spectra); GeneralizedCohomology Layers 2–3 and StableHomotopyKTheory Layer 5; EnhancedDerivedSheaves E5:presentability; StableHomotopyKTheory Layer 7.
 
 ### 7.8 Pro-idempotence and trace-class transitions
 

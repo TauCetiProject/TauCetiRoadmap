@@ -1213,7 +1213,7 @@ Their API includes the following comparisons.
   descent, and enlarging O transports the χ-component (Vatsal Theorem 3.11
   proof, p. 27; §3.1, p. 21).
 
-*Needs:* ClassFieldTheory Layers 11 and 13; ImaginaryQuadraticClassNumber §H1.4;
+*Needs:* ClassFieldTheory Layers 11 and 13; ImaginaryQuadraticClassNumber §1.4;
 GlobalNumberFields Layers 9–10; PadicMeasuresIwasawaAlgebras §§1.7, 4.1–4.6.
 
 **Checks.**
@@ -1474,8 +1474,8 @@ following comparisons.
 ComplexMultiplicationAndExplicitReciprocity §§5.1–5.2;
 SerreWeightAndLevelOptimisation §2.6;
 HilbertModularVarietiesAndShimuraCurves §§R18.3.5–R18.3.7;
-AdelicAlgebraicGroups §4.2; NeronModelsAndSemistableAbelianVarieties R11.1;
-ClassFieldTheory Layer 13; ImaginaryQuadraticClassNumber §H3.1.
+AdelicAlgebraicGroups §4.2; NeronModelsAndSemistableAbelianVarieties Layer 1;
+ClassFieldTheory Layer 13; ImaginaryQuadraticClassNumber §3.1.
 
 **Checks.**
 
@@ -1536,7 +1536,7 @@ following intermediate targets of this subsection.
   Theorems 3.6, 3.11–3.16, Proposition 3.19, Theorem 3.20 and Corollary 3.21,
   author pp. 20–31).
   *Needs:* the arithmetic targets above; ClassFieldTheory Layers 11 and 13;
-  ImaginaryQuadraticClassNumber §H1.4.
+  ImaginaryQuadraticClassNumber §1.4.
 - For q∤N and a smooth geometrically integral unramified cover Y→X₀(N) over
   𝔽_q, if each supersingular point splits into deg(Y/X₀(N)) distinct
   𝔽_q²-points, its pullback to X₁(N) is a trivial cover (Ihara's criterion as
@@ -1551,7 +1551,7 @@ following intermediate targets of this subsection.
   *Needs:* class-field stabilization above; CM reduction above;
   ModularCurvesPartII §§5.1, 5.17, 16.2, 16.5 (the integral models of X₀(N)
   and X₁(N) at q ∤ N and the quotient of J₀(N));
-  NeronModelsAndSemistableAbelianVarieties R11.1.
+  NeronModelsAndSemistableAbelianVarieties Layer 1.
 - For an optimal E₀/ℚ with reducible E₀[ℓ] and ordinary reduction at ℓ≥7,
   prove ℓ²∤N and construct an étale isogeny of degree ℓ out of E₀. The
   construction uses an Eisenstein series congruent to its newform at every
@@ -1559,7 +1559,7 @@ following intermediate targets of this subsection.
   followed by the cuspidal subgroup and multiplicity-one argument (Vatsal
   Proposition 5.3, author pp. 36–43).
   *Needs:* §4.3; ModularForms Layers 4 and 8; ModularCurvesPartII §16.2;
-  NeronModelsAndSemistableAbelianVarieties R11.1.
+  NeronModelsAndSemistableAbelianVarieties Layer 1.
 
 The passage from these comparisons to Theorems 1.10–1.11 must treat prime-power
 isogenies: an étale ℓʳ-isogeny need not have constant generic kernel for r>1.
@@ -1619,7 +1619,7 @@ EllipticCurveModularityPartII §§5.0a–5.0b; EllipticCurves Layer 4.
 the twisting theorem and the sporadic classes above;
 EllipticCurveModularityPartII §§5.0a–5.0b;
 FaltingsFinitenessAndIsogenyTheorems R28.6.5;
-NeronModelsAndSemistableAbelianVarieties R11.1; EllipticCurves Layer 2;
+NeronModelsAndSemistableAbelianVarieties Layer 1; EllipticCurves Layer 2;
 ModularCurvesPartII §§5.1, 5.17, 16.2, 16.5.
 
 **Checks.**

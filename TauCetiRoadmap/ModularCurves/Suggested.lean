@@ -100,7 +100,7 @@ henselian local rings, and the predicate recognising henselizations.
 Headline theorems stated here: KM 2.5.1 (pointed morphisms are homomorphisms), KM 4.7.0 (relatively
 representable, affine and rigid implies representable) and its consequence KM 4.7.2 for the naive
 full-level problem (the affine fine curve `Y_full(N)` for `N ≥ 3`, smooth of relative dimension one
-over every base) with the relative dimension one of `Y₁(N)` for `N ≥ 4` (Layer 5.1), KM 5.2.1 (the
+over every base), KM 5.2.1 (the
 Axiomatic Regularity Theorem), the First Main Theorem for
 `[Γ(N)]` and for `[Γ₁(N)]` (KM 5.1.1 applied to the pinned problems, with the étaleness of
 `[Γ₁(N)]` where `N` is invertible), the existence of the
@@ -130,9 +130,9 @@ relative representability, their étaleness, finiteness and surjectivity where `
 their rigidity (KM 2.7.2) and their comparison with the Drinfeld problems (KM 1.4.4 and §3.7;
 Layers 3.2, 3.3 and 4.3), points of exact order, cyclic subgroups and Drinfeld bases with the
 relative representability and finiteness of `[Γ(N)]` and `[Γ₁(N)]` over every base (KM 3.6.0 for
-these two; Layers 4.1, 4.2 and 4.4), `Y₁(N)` for `N ≥ 4` from the universal Tate normal form (Layer
-5.1), the level-three rigidifier (KM 2.2.11) and the simultaneous-problem, double-rigidifier and
-free-action steps of the proof of KM 4.7.0 (Layer 3.5), the ring-theoretic core of the rigidity
+these two; Layers 4.1, 4.2 and 4.4), `Y₁(N)` for `N ≥ 4` from the universal Tate normal form,
+smooth of relative dimension one over the base (Layer 5.1), the level-three rigidifier (KM 2.2.11)
+and the simultaneous-problem, double-rigidifier and free-action steps of the proof of KM 4.7.0 (Layer 3.5), the ring-theoretic core of the rigidity
 engine KM 5.3.4 (`FormalGroup.natCast_eq_zero_of_pow_mem_span`) and the high Frobenius twists of the
 proof of KM 5.3.6 (Layer 8.7), the invariant rings of the Legendre and level-three lines (Layer 6.5), and
 the henselization of a local ring with its comparison map to the strict henselization, the
@@ -365,6 +365,7 @@ attribute [local instance] CategoryTheory.Over.cartesianMonoidalCategory
 #check @TauCeti.AlgebraicGeometry.ModuliProblem.gammaOneNaiveRepresentableBy
 #check @TauCeti.AlgebraicGeometry.EllObj.isAffineHom_yOne_structureMap
 #check @TauCeti.AlgebraicGeometry.EllObj.smooth_yOne_structureMap
+#check @TauCeti.AlgebraicGeometry.EllObj.smoothOfRelativeDimension_one_yOne_structureMap
 #check @TauCeti.AlgebraicGeometry.EllObj.universalLevelThree
 #check @TauCeti.AlgebraicGeometry.ModuliProblem.gammaNaiveThreeRepresentableBy
 #check @TauCeti.AlgebraicGeometry.ModuliProblem.RelRepData.tensorRepresentableBy
@@ -653,23 +654,6 @@ abbrev intRing : CommRingCat.{u} := CommRingCat.of (ULift.{u} ℤ)
 noncomputable def ofCurve {S : Scheme.{u}} (E : EllipticCurveGeom S) :
     EllObj (Spec intRing.{u}) :=
   ⟨S, specULiftZIsTerminal.from S, E⟩
-
-/-! ## Layer 5.1: the relative dimension of `Y₁(N)` -/
-
-/-- Layer 5.1, item 6: for `N ≥ 4` invertible on `B`, the fine curve `Y₁(N)`, the base of the
-pinned `EllObj.yOne B N`, is smooth of relative dimension one over `B`. The pin proves that
-it is smooth (`EllObj.smooth_yOne_structureMap`), as a retract of a finite étale cover of the base
-`B × Spec ℤ[a, b, Δ⁻¹]` of the universal Tate normal form, which has relative dimension two; the
-dimension of the fibres of `Y₁(N)` is read off a rigidifier: over `B[1/3]` and over `B[1/2]` the
-scheme of level-three, respectively Legendre, structures on the universal curve is étale and
-surjective over `Y₁(N)` and finite étale over the base of the rigidifier, a relative curve over
-`B`. This is the hypothesis under which the quotient-smoothness theorem of Layer 6.4 applies to
-`Y₁(N)` with its diamond action. -/
-theorem smoothOfRelativeDimension_one_yOne_structureMap (B : Scheme.{u}) (N : ℕ)
-    (hN : ∀ b : B, (N : B.residueField b) ≠ 0) (h4 : 4 ≤ N) :
-    letI : NeZero N := ⟨by omega⟩
-    SmoothOfRelativeDimension 1 (EllObj.yOne B N).structureMap :=
-  sorry
 
 /-! ## Layer 5.2: the full ordered-basis scheme `Y_full(N)` -/
 

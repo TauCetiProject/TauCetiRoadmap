@@ -1,0 +1,12 @@
+# Progress log: MarkovChainMonteCarloGuarantees
+
+An append-only record of what landed on the MarkovChainMonteCarloGuarantees roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"0af7d09388f6bbf4b910844bdd136440a50045ce","prs":[57618],"roadmap":"MarkovChainMonteCarloGuarantees","to_sha":"5979d7ef2c5457804270452c081457ab4442741f"}-->
+## MarkovChainMonteCarloGuarantees: 2026-12-12 to 2026-12-13 (`0af7d09` to `5979d7e`)
+
+The roadmap's first headline theorem has landed: [Hoeffding's inequality for finite Markov chains](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/Hoeffding.html#TauCeti.Probability.measureReal_le_sum_sub_le) (TauCeti#57618). For every Markov kernel on a finite type, every initial law and any burn-in, if `g − P g = f − m` and `g` oscillates by at most `c`, then the centred sum `Σ_{j<n} (f(X_{B+j}) − m)` exceeds `t ≥ c` with probability at most `exp(−2(t − c)²/(n c²))`. No stationarity, irreducibility or reversibility is assumed; the chain enters only through the Poisson solution. A [two-sided version](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/Hoeffding.html#TauCeti.Probability.measureReal_le_abs_sum_sub_le) with the factor `2` comes with it.
+
+The proof follows the README's route, and two of its steps are stated on their own. The first is [telescoping by the Poisson equation](https://taucetiproject.org/docs/TauCeti/Probability/Kernel/Matrix/Transition.html#ProbabilityTheory.Kernel.sum_range_sub_eq_of_poisson), the pathwise decomposition of Layer 1.1. The second is an [exponential moment bound for the Poisson martingale](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/Hoeffding.html#TauCeti.Probability.integral_exp_mul_sum_sub_transitionMatrix_mulVec_le), `E exp(s M_n) ≤ exp(n c² s²/8)`. Beneath both is a new [one-step Markov property in integral form](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/MarkovProperty.html#MeasureTheory.Measure.integral_mul_comp_eval_succ_markovChainLaw). Gordin's central limit theorem for finite chains was also revised in the same pull request. Not yet here: the sample-size corollary that feeds in the mixing-time bound on the Poisson solution, because that bound (1.2) has not been proved.

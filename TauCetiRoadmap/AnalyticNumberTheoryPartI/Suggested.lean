@@ -421,7 +421,7 @@ theorem pairedHadamard_derivatives_nonnegative (f : ℂ → ℂ) (δ : ℂ)
   sorry
 
 /-- A nonpolynomial paired product has strictly positive derivatives at positive real
-points (§0.29). -/
+points (§0.29c). -/
 theorem pairedHadamard_derivatives_positive (f : ℂ → ℂ) (δ : ℂ)
     (hf : IsCenteredOrderOne f) (hδ : δ = 1 ∨ δ = -1)
     (hparity : ∀ z, f (-z) = δ * f z)
