@@ -3,7 +3,6 @@ module
 public import Mathlib
 public import TauCeti.AlgebraicTopology.SimplicialComplex.OrderComplex
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Basic
-public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Map
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.Basic
 public import TauCeti.Topology.Stratification.Finite
 public import TauCeti.Topology.Stratification.CellLike
@@ -20,13 +19,15 @@ A finite stratification is recorded by its characteristic map `σ : X → P` to 
 parts are its fibres. Indices carry the *entrance* order, from a generic stratum to the more special
 strata in its closure, and the index topology is Mathlib's `Topology.WithLowerSet P`, whose open
 sets are the lower sets. The stratified realization of a finite poset sends a point of the
-realization of its order complex to the least element of its support.
+realization of its order complex to the least element of its support, its least vertex in the
+sense of GeometricTopology §11.1b.
 
 Not restated here: the fundamental simplicial set of §3.1 as a simplicial set, its map to the nerve
-and the comparisons of §§3.2–3.3, whose carrier is the construction of §3.1; and the mapping
-spaces and bundles of §2.2. The entrance paths of §3.1 are stated below as paths. The open cones
-of the conical charts of §2.1 are stated as the open stars of the cone vertex in the order
-complexes of `P_≥p` and `P_≤p`.
+and the comparisons of §§3.2–3.3, whose carrier is the construction of §3.1; the mapping spaces
+and bundles of §2.2; and the naturality of the stratified realization in monotone maps, which is
+GeometricTopology §11.1b's statement on least vertices. The entrance paths of §3.1 are stated
+below as paths. The open cones of the conical charts of §2.1 are stated as the open stars of the
+cone vertex in the order complexes of `P_≥p` and `P_≤p`.
 -/
 
 @[expose] public section
@@ -114,8 +115,9 @@ section StratifiedRealization
 variable (P : Type*) [PartialOrder P] [Nonempty P]
 
 /-- 2.1 The stratified realization: the least element of the support of a point of the
-realization of the order complex. The support is a nonempty finite chain, so it has a least
-element. (`P` is assumed nonempty; the realization of the empty poset is empty.) -/
+realization of the order complex, its least vertex in the sense of GeometricTopology §11.1b. The
+support is a nonempty finite chain, so it has a least element. (`P` is assumed nonempty; the
+realization of the empty poset is empty.) -/
 def stratifiedRealization (x : Realization (orderComplex P)) : P :=
   Classical.epsilon fun p => p ∈ x.val.support ∧ ∀ q ∈ x.val.support, p ≤ q
 
@@ -125,15 +127,6 @@ theorem isQuotientMap_stratifiedRealization [Finite P] :
     IsQuotientMap (WithLowerSet.toLowerSet ∘ stratifiedRealization P) ∧
       (∀ p, IsConnected (stratifiedRealization P ⁻¹' {p})) ∧
       ∀ s t, s ≤ t ↔ Relation.ReflTransGen (ClosureMeets (stratifiedRealization P)) s t := by
-  sorry
-
-/-- 2.1 Naturality: the realization of a monotone map `g : P → Q` carries the stratified
-realization of `P` to that of `Q`, `λ_Q ∘ |Δ(g)| = g ∘ λ_P` (Dorn–Douglas,
-Construction C.2.14). -/
-theorem stratifiedRealization_realizationMap {Q : Type*} [PartialOrder Q] [Nonempty Q] [DecidableEq Q]
-    (g : P →o Q) (x : Realization (orderComplex P)) :
-    stratifiedRealization Q ((TauCeti.AbstractSimplicialComplex.orderComplexMap g).realizationMap x) =
-      g (stratifiedRealization P x) := by
   sorry
 
 /-- 2.1 Conicality: the open star of `p` in `|Δ(P)|`, an open neighbourhood of the stratum over

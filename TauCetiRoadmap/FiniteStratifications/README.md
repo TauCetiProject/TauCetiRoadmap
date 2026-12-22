@@ -18,9 +18,8 @@ spaces, and the simplicial set of entrance paths. The headline theorems are thes
   connected fibres.
 - *Stratified realizations.* For a finite poset `P`, sending a point of the realization
   `|Δ(P)|` of the order complex to the least element of its support is a stratification with
-  fundamental poset `P`, conical at every point, through which every monotone map of posets is
-  realized. The open-cell stratification of a finite regular CW complex is isomorphic to the
-  stratified realization of its fundamental poset.
+  fundamental poset `P`, conical at every point. The open-cell stratification of a finite regular
+  CW complex is isomorphic to the stratified realization of its fundamental poset.
 - *Entrance paths.* The stratified maps from the stratified realizations of the simplices
   `[n]` form a simplicial set with a map to the nerve of the fundamental poset. For finite regular
   cell complexes and their constructible subsets, the unions of open cells, its homotopy category
@@ -30,8 +29,11 @@ spaces, and the simplicial set of entrance paths. The headline theorems are thes
 The roadmap builds on Mathlib's Alexandrov and upper/lower-set topologies, connectedness and
 quotient maps, compact-open mapping spaces, simplicial sets and nerves, and on Tau Ceti's finite
 stratifications (`TauCeti.FiniteStratification`, `TauCeti.IsStratification`), order complexes and
-quasicategory theory. RegularCellComplexes supplies the reconstruction of regular cell complexes
-from their face posets used in Layers 2 and 3. AlgebraicTopologyPartII §16.1a owns smooth
+quasicategory theory. GeometricTopology supplies the dual cells of `|Δ(P)|`, the sets of points
+with a given least support element, with their closures and their behaviour under monotone maps,
+from which Layer 2 builds the stratified realization, and the cones and joins of its conical charts.
+RegularCellComplexes supplies the reconstruction of regular cell complexes from their face posets
+used in Layers 2 and 3. AlgebraicTopologyPartII §16.1a owns smooth
 stratifications with the frontier condition; its incidence order of open simplices is the order
 dual of the entrance order here. ImplicitAtlases §6.1 owns the cell-like stratifications from
 which `TauCeti.IsStratification` comes.
@@ -159,15 +161,25 @@ Prove:
 ### 2.1 Stratified realizations and regular cells
 
 For a finite poset `P`, the **stratified realization** of `P` is
-`λ_P : |Δ(P)| → WithLowerSet P`, sending a point to the least element of its support
-(Dorn–Douglas, Construction C.1.52). Prove:
+`λ_P : |Δ(P)| → WithLowerSet P`, sending a point to the least element of its support, its least
+vertex in the sense of GeometricTopology §11.1b. The fibre over `p` is the dual cell of `p` there,
+the points of the open vertex star of `p` supported in `P_≥p` (Dorn–Douglas, Construction C.1.52).
+By GeometricTopology §11.1b the dual cells partition `|Δ(P)|`, the cell of `p` contains the vertex
+`p`, the union of the cells over a lower set is open, and the closure of the cell of `p` is the
+realization of the full subcomplex on `P_≥p`; so `λ_P` is continuous and surjective, and
+`closure (λ_P⁻¹ {s})` meets `λ_P⁻¹ {t}` iff `s ≤ t`. By the same section, for a monotone
+`g : P → Q` the realization `|Δ(g)|` of `TauCeti.AbstractSimplicialComplex.orderComplexMap g` sends
+the least vertex of a point to `g` of its least vertex, that is `λ_Q ∘ |Δ(g)| = g ∘ λ_P`; with Tau
+Ceti's `TauCeti.AbstractSimplicialComplex.orderComplexMap_id`,
+`TauCeti.AbstractSimplicialComplex.orderComplexMap_comp`,
+`PreAbstractSimplicialComplex.SimplicialMap.realizationMap_id` and
+`PreAbstractSimplicialComplex.SimplicialMap.realizationMap_comp` this makes the stratified
+realization functorial in monotone maps (Dorn–Douglas, Construction C.2.14). Prove:
 
-- `λ_P` is continuous, surjective, a quotient map with connected fibres, and its fundamental poset
-  is `P` by the identity; the fibre over `p` is the set of points of the open vertex star of `p`
-  supported in `P_≥p` (Dorn–Douglas, Construction C.1.52 and Observation C.2.16);
-- a monotone map `g : P → Q` realizes to the simplicial map `|Δ(g)|`
-  (`TauCeti.AbstractSimplicialComplex.orderComplexMap`), and `λ_Q ∘ |Δ(g)| = g ∘ λ_P`; this is
-  functorial (Dorn–Douglas, Construction C.2.14);
+- every fibre of `λ_P` is connected, each point of the fibre over `p` being joined to the vertex `p`
+  by a segment inside the fibre; with the closure relation above and §1.2, `λ_P` is a quotient map
+  and a finite connected stratification whose fundamental poset is `P` by the identity
+  (Dorn–Douglas, Construction C.1.52 and Observation C.2.16);
 - **conicality.** Every point of the fibre over `p` has an open neighbourhood homeomorphic, as a
   stratified space, to the product of the open cone on `|Δ(P_>p)|`, unstratified, with the open cone
   on `|Δ(P_<p)|`, stratified by its cone point and the stratified realization of `P_<p`; the
@@ -191,10 +203,14 @@ For a finite poset `P`, the **stratified realization** of `P` is
 *Needs:* §§1.1–1.2; RegularCellComplexes §2.1; AlgebraicTopologyPartII §16.1a; Tau Ceti
 `TauCeti.AbstractSimplicialComplex.orderComplex`,
 `TauCeti.AbstractSimplicialComplex.orderComplexMap`,
+`TauCeti.AbstractSimplicialComplex.orderComplexMap_id`,
+`TauCeti.AbstractSimplicialComplex.orderComplexMap_comp`,
 `PreAbstractSimplicialComplex.SimplicialMap.realizationMap`,
+`PreAbstractSimplicialComplex.SimplicialMap.realizationMap_id`,
+`PreAbstractSimplicialComplex.SimplicialMap.realizationMap_comp`,
 `AbstractSimplicialComplex.openStarRealization`,
 `AbstractSimplicialComplex.puncturedClosedStarHomeomorph`, `AbstractSimplicialComplex.starToCone`,
-`PreAbstractSimplicialComplex.closedStarJoinHomeomorph`; GeometricTopology §11.1.
+`PreAbstractSimplicialComplex.closedStarJoinHomeomorph`; GeometricTopology §§11.1 and 11.1b.
 
 **Checks.**
 
@@ -366,15 +382,23 @@ categories and is not a categorical equivalence.
 
 - This roadmap owns finite connected stratifications of topological spaces, their entrance order,
   characteristic maps and quotient characterization, connected refinements and coarsenings, the
-  stratified realization of a finite poset and its conical structure, the open-cell stratification
-  of finite regular cell complexes, stratified maps and their mapping spaces, stratumwise locally
-  trivial bundles, the fundamental simplicial set, and the comparison of entrance paths with the
-  fundamental poset for finite regular cell complexes and their constructible subsets, both through
-  the homotopy category and as quasicategories.
+  stratified realization of a finite poset as a stratification and its conical structure, the
+  open-cell stratification of finite regular cell complexes, stratified maps and their mapping
+  spaces, stratumwise locally trivial bundles, the fundamental simplicial set, and the comparison
+  of entrance paths with the fundamental poset for finite regular cell complexes and their
+  constructible subsets, both through the homotopy category and as quasicategories.
 - AlgebraicTopologyPartII §§16.1a–16.1e own smooth stratifications, Whitney's condition (b), control
   data and Thom's isotopy lemma; ImplicitAtlases §6.1 owns cell-like stratifications. Neither is
   restated here; §2.1 above takes the frontier condition of open simplices from
   AlgebraicTopologyPartII §16.1a.
+- GeometricTopology §11.1b owns the least vertex of a point of the realization of an order complex
+  and the dual cells: that they partition the realization, that their unions over lower sets are
+  open, their closures, and that realized monotone maps send least vertices along the map. §2.1
+  above takes these from there and does not restate them; that the realization of monotone maps
+  is functorial is already in Tau Ceti (`TauCeti.AbstractSimplicialComplex.orderComplexMap_id`,
+  `TauCeti.AbstractSimplicialComplex.orderComplexMap_comp`,
+  `PreAbstractSimplicialComplex.SimplicialMap.realizationMap_id`,
+  `PreAbstractSimplicialComplex.SimplicialMap.realizationMap_comp`).
 - Not treated here: infinite stratifications; exit-path ∞-categories of general conically smooth or
   conical stratifications and the exodromy equivalence with constructible sheaves; homotopy links;
   mesh bundles and framed stratifications; smooth control data; labels in ∞-categories.
@@ -403,9 +427,13 @@ categories and is not a categorical equivalence.
   `TauCeti.IsStratification`, `TauCeti.isStratification_iff_continuous`
   (`TauCeti/Topology/Stratification/CellLike.lean`): §1.1.
 - `TauCeti.AbstractSimplicialComplex.orderComplex`,
-  `TauCeti.AbstractSimplicialComplex.orderComplexMap`
+  `TauCeti.AbstractSimplicialComplex.orderComplexMap`,
+  `TauCeti.AbstractSimplicialComplex.orderComplexMap_id`,
+  `TauCeti.AbstractSimplicialComplex.orderComplexMap_comp`
   (`TauCeti/AlgebraicTopology/SimplicialComplex/OrderComplex.lean`),
-  `PreAbstractSimplicialComplex.SimplicialMap.realizationMap`
+  `PreAbstractSimplicialComplex.SimplicialMap.realizationMap`,
+  `PreAbstractSimplicialComplex.SimplicialMap.realizationMap_id`,
+  `PreAbstractSimplicialComplex.SimplicialMap.realizationMap_comp`
   (`TauCeti/AlgebraicTopology/SimplicialComplex/Realization/Map.lean`),
   `AbstractSimplicialComplex.openStarRealization`,
   `AbstractSimplicialComplex.puncturedClosedStarHomeomorph`
@@ -426,6 +454,11 @@ categories and is not a categorical equivalence.
 ### From TauCetiRoadmap.GeometricTopology
 
 - §11.1, cones on realizations and the join laws for stars.
+- §11.1b, the least vertex of a point of the realization `|Δ(P)|` of the order complex of a finite
+  poset and the dual cells: they partition `|Δ(P)|` and the cell of `p` contains the vertex `p`;
+  their union over a lower set is open; the closure of the cell of `p` is the realization of the
+  full subcomplex on `P_≥p`; the realization of a monotone `g : P → Q` sends the least vertex of
+  a point to `g` of its least vertex: §2.1.
 
 ### From TauCetiRoadmap.AlgebraicTopologyPartII
 
@@ -434,9 +467,10 @@ categories and is not a categorical equivalence.
 
 ## References
 
-- C. Dorn and C. L. Douglas, *Framed combinatorial topology*, book version, cited by its
-  chapter.section.item numbering (arXiv:2112.14700 is an earlier version, numbered differently, in
-  which this appendix is Appendix B): Proposition 1.3.15 and Appendix C (stratifications and their
+- C. Dorn and C. L. Douglas, *Framed combinatorial topology*, Mathematical Surveys and Monographs,
+  American Mathematical Society, 2026, cited by its chapter.section.item numbering
+  (arXiv:2112.14700 is an earlier version, numbered differently, in which this appendix is
+  Appendix B): Proposition 1.3.15 and Appendix C (stratifications and their
   fundamental posets, characteristic maps, frontier-constructibility, stratified realizations,
   stratified bundles, conicality, fundamental ∞-categories of stratified realizations and of
   cellular stratifications). The book states several of these results for locally finite posets
