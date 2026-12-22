@@ -39,8 +39,10 @@ Not stated here, because the carrier is a construction that does not exist at th
   constructions.
 * Layer 11: the induction functor `C ⥤ Center C` and its two adjunctions, and the averaging
   identity, which are stated about that functor.
-* Layer 12: the comparisons with F-symbols and Deligne products (12.4–12.5), whose carriers are
-  those of the earlier layers and of PresentationsOfMonoidalCategories.
+* Layer 12: the comparison of 12.4 between the conjugate of an F-symbol model and the model of
+  the conjugated F-symbols, which needs the monoidal structure on the model
+  (PresentationsOfMonoidalCategories §1.2); the pinned `TauCeti.FSymbols.Model P` is a linear
+  category without one.
 -/
 
 namespace TauCetiRoadmap.PivotalSpherical
@@ -295,12 +297,14 @@ section Basic
 
 variable [CommRing k] (γ : k ≃+* k) (C : Type u) [Category.{v} C]
 
-/-- An object of `C`, as an object of the conjugate category. -/
+/-- README 12.1: an object of `C`, as an object of the conjugate category. -/
 def of (X : C) : Conjugate γ C := X
 
 instance : Category.{v} (Conjugate γ C) := inferInstanceAs (Category.{v} C)
 
 instance [Preadditive C] : Preadditive (Conjugate γ C) := inferInstanceAs (Preadditive C)
+
+instance [Abelian C] : Abelian (Conjugate γ C) := inferInstanceAs (Abelian C)
 
 /-- `a` acts on a morphism of the conjugate category as `γ.symm a` acts in `C`. -/
 instance [Preadditive C] [Linear k C] : Linear k (Conjugate γ C) where
@@ -308,7 +312,7 @@ instance [Preadditive C] [Linear k C] : Linear k (Conjugate γ C) where
   smul_comp X Y Z r f g := Linear.smul_comp (C := C) X Y Z (γ.symm r) f g
   comp_smul X Y Z f r g := Linear.comp_smul (C := C) X Y Z f (γ.symm r) g
 
-/-- The identity on morphisms, from `C` to its conjugate. -/
+/-- README 12.1: the identity on morphisms, from `C` to its conjugate. -/
 def homEquiv [Preadditive C] (X Y : C) : (X ⟶ Y) ≃+ (of γ C X ⟶ of γ C Y) := AddEquiv.refl (X ⟶ Y)
 
 /-- README 12.1: the identity on morphisms is `γ`-semilinear. This pins the direction of
@@ -338,11 +342,27 @@ instance [Preadditive C] [MonoidalPreadditive C] [Linear k C] [MonoidalLinear k 
   whiskerLeft_smul X _ _ r f := MonoidalLinear.whiskerLeft_smul (C := C) X (γ.symm r) f
   smul_whiskerRight r _ _ f X := MonoidalLinear.smul_whiskerRight (C := C) (γ.symm r) f X
 
-/-- README 12.6: half-braidings do not mention scalars, so conjugation commutes with the centre. -/
+/-- README 12.3: when the endomorphisms of `𝟙_ C` are the scalars `k`, left dimensions, read as
+scalars, are carried to their images under `γ`: if `leftDim X` is the scalar `r` in `C`, then
+`leftDim X` is the scalar `γ r` in the conjugate category. -/
+theorem leftDim_eq [Preadditive C] [Linear k C] [RigidCategory C] [PivotalCategory C]
+    (h : Function.Bijective (algebraMap k (End (𝟙_ C)))) (X : C) :
+    End.of (leftDim (of γ C X)) = algebraMap k (End (𝟙_ (Conjugate γ C)))
+      (γ ((RingEquiv.ofBijective (algebraMap k (End (𝟙_ C))) h).symm (End.of (leftDim X)))) := by
+  have hr := congrArg End.asHom
+    ((RingEquiv.ofBijective (algebraMap k (End (𝟙_ C))) h).apply_symm_apply (End.of (leftDim X)))
+  apply End.ext
+  refine Eq.trans ?_ (homEquiv_smul γ C
+    ((RingEquiv.ofBijective (algebraMap k (End (𝟙_ C))) h).symm (End.of (leftDim X))) (𝟙 (𝟙_ C)))
+  exact (hr.symm : _)
+
+/-- README 12.6: the equivalence of categories underlying the comparison of centres, the identity:
+half-braidings do not mention scalars. Its monoidal and braided structures are not stated here. -/
 def centerEquivalence : Conjugate γ (Center C) ≌ Center (Conjugate γ C) :=
   CategoryTheory.Equivalence.refl (C := Center C)
 
-/-- README 12.6: `centerEquivalence` is linear for the canonical structures on both sides. -/
+/-- README 12.6, a check of the definition: `centerEquivalence` is linear, because the canonical
+linear structures on its two sides are the same. -/
 theorem centerEquivalence_functor_linear [Preadditive C] [MonoidalPreadditive C] [Linear k C]
     [MonoidalLinear k C] : (centerEquivalence γ C).functor.Linear k where
   map_smul f r := by
@@ -355,34 +375,13 @@ section Field
 
 variable [Field k] (γ : k ≃+* k) (C : Type u) [Category.{v} C]
 
-/-- README 12.2. -/
+/-- README 12.2, a check of the definition: Hom spaces of the conjugate category have the same
+dimension as those of `C`, since the identity on morphisms is a `γ`-semilinear bijection. -/
 theorem finrank_hom [Preadditive C] [Linear k C] (X Y : C) :
     Module.finrank k (of γ C X ⟶ of γ C Y) =
       Module.finrank k (X ⟶ Y) := by
   exact (congrArg Cardinal.toNat (rank_eq_of_equiv_equiv γ (homEquiv γ C X Y) γ.bijective
     (homEquiv_smul γ C))).symm
-
-variable [IsAlgClosed k] [MonoidalCategory C] [RigidCategory C] [PivotalCategory C]
-
-instance [Abelian C] : Abelian (Conjugate γ C) := inferInstanceAs (Abelian C)
-
-/-- README 12.3: left dimensions, read as scalars, are carried to their images under `γ`. -/
-theorem leftDim_eq [Abelian C] [Linear k C] [Simple (𝟙_ C)] [Simple (𝟙_ (Conjugate γ C))]
-    [FiniteDimensional k (𝟙_ C ⟶ 𝟙_ C)]
-    [FiniteDimensional k (𝟙_ (Conjugate γ C) ⟶ 𝟙_ (Conjugate γ C))] (X : C) :
-    endAlgEquivOfSimple k (𝟙_ (Conjugate γ C))
-        (End.of (leftDim (of γ C X))) =
-      γ (endAlgEquivOfSimple k (𝟙_ C) (End.of (leftDim X))) := by
-  apply (endAlgEquivOfSimple k (𝟙_ (Conjugate γ C))).symm.injective
-  rw [AlgEquiv.symm_apply_apply, endAlgEquivOfSimple_symm_apply]
-  have h : algebraMap k (End (𝟙_ C)) (endAlgEquivOfSimple k (𝟙_ C) (End.of (leftDim X))) =
-      End.of (leftDim X) := by
-    rw [← endAlgEquivOfSimple_symm_apply, AlgEquiv.symm_apply_apply]
-  have h' := congrArg End.asHom h
-  apply End.ext
-  refine Eq.trans ?_
-    (homEquiv_smul γ C (endAlgEquivOfSimple k (𝟙_ C) (End.of (leftDim X))) (𝟙 (𝟙_ C)))
-  exact (h'.symm : _)
 
 end Field
 
