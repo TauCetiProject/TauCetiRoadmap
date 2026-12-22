@@ -859,24 +859,29 @@ schemes over `k`, and let `n` be invertible in `k`. For `G` locally of finite ty
 prove `surjective_zsmul_id`: `[n]` is surjective; such a `G` is its own identity component, so it is
 of finite type and geometrically connected (4.6). For `G` smooth over `k`, connected or not, prove
 `etale_zsmul_id`: `[n]` is étale. For `G` locally of finite type and connected and `k`
-algebraically closed, the group `G(k)` of `k`-points is `n`-divisible: every `k`-point of `G` is the
-image under `[n]` of a `k`-point.
+algebraically closed, prove `exists_comp_zsmul_id_eq`: the group `G(k)` of `k`-points is
+`n`-divisible, that is, every `k`-point of `G` is the image under `[n]` of a `k`-point.
 
 Route. On a smooth commutative group `H` over an algebraically closed field, the differential of
 `[n]` at the unit is multiplication by `n` on the tangent space, since the multiplication of `H`
 restricts to the identity on `H × {e}` and on `{e} × H` and so has the sum as its differential at
 `(e, e)`; as `n` is invertible, it is bijective. That `[n]` is then étale at the unit is proved on
-the way: the local endomorphism `φ` of the regular local ring `O = O_(H,e)` induced by `[n]` is
-bijective on `m/m²`, `m` the maximal ideal, so `φ(m)O = m` by Nakayama's lemma; the closed fibre
-`O/φ(m)O = k` has dimension zero, so `φ` is flat by miracle flatness (Tau Ceti
+the way: the local endomorphism `φ` induced by `[n]` of the local ring `O = O_(H,e)`, which is
+regular as `H` is smooth over the field `k` (Tau Ceti
+`TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth`), is bijective on `m/m²`, `m` the
+maximal ideal, so `φ(m)O = m` by Nakayama's lemma; the closed fibre `O/φ(m)O = k` has dimension
+zero, so `φ` is flat by miracle flatness (Tau Ceti
 `TauCeti.Algebra.flat_of_isCohenMacaulay`, `O` being Cohen–Macaulay by
 `TauCeti.IsRegularLocalRing.isCohenMacaulay`), and unramified, its closed fibre being `k`; as `[n]`
 is locally of finite presentation, `H` being locally of finite type over the field `k`, it is étale
 at the unit (Mathlib `AlgebraicGeometry.Etale.iff_flat_and_formallyUnramified`, on a neighbourhood
-of the unit where `[n]` is flat and unramified). It is étale at every rational point `a`, since
-`[n]` composed with the translation by `a` is the translation by `na` composed with `[n]`; and it is
-étale everywhere, the locus where it is not étale being closed and every nonempty closed subset of
-`H` containing a rational point. That last fact is Hilbert's Nullstellensatz in the form used below:
+of the unit where `[n]` is flat and unramified, which exists since the flat locus and the unramified
+locus of `[n]` are open: Tau Ceti `AlgebraicGeometry.Scheme.Hom.isOpen_setOf_flat_stalkMap`, `H`
+being locally noetherian, and Mathlib `Algebra.isOpen_unramifiedLocus`, applied on affine opens).
+It is étale at every rational point `a`, since `[n]` composed with the translation by `a` is the
+translation by `na` composed with `[n]`; and it is étale everywhere, the locus where it is not
+étale being closed and every nonempty closed subset of `H` containing a rational point. That last
+fact is Hilbert's Nullstellensatz in the form used below:
 a scheme locally of finite type over `k` is a Jacobson space (Mathlib
 `AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace`), so a nonempty closed subset contains a
 closed point (Mathlib `nonempty_inter_closedPoints`), and over the algebraically closed `k` a closed
@@ -896,9 +901,11 @@ surjective on `G_k̄`. For `k` algebraically closed, the fibre of the surjective
 `k`-point is a nonempty closed subset of `G`, so it contains a `k`-point by the same form of the
 Nullstellensatz. *Needs:* 4.5, 4.6; Tau Ceti `TauCeti.GroupScheme.surjective_of_isOpen_range`,
 `CategoryTheory.CommGrp.instPreadditive`, `TauCeti.Algebra.flat_of_isCohenMacaulay`,
-`TauCeti.IsRegularLocalRing.isCohenMacaulay`; Mathlib `CommGrp`, `Surjective`, `Etale`, `Smooth`,
-`LocallyOfFiniteType`, `AlgebraicGeometry.Etale.iff_flat_and_formallyUnramified`,
-`CategoryTheory.MorphismProperty.of_isPullback_of_descendsAlong`,
+`TauCeti.IsRegularLocalRing.isCohenMacaulay`,
+`AlgebraicGeometry.Scheme.Hom.isOpen_setOf_flat_stalkMap`,
+`TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth`; Mathlib `CommGrp`, `Surjective`,
+`Etale`, `Smooth`, `LocallyOfFiniteType`, `AlgebraicGeometry.Etale.iff_flat_and_formallyUnramified`,
+`Algebra.isOpen_unramifiedLocus`, `CategoryTheory.MorphismProperty.of_isPullback_of_descendsAlong`,
 `AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace`, `nonempty_inter_closedPoints`,
 `AlgebraicGeometry.pointOfClosedPoint`.
 
