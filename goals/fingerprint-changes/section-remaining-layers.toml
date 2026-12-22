@@ -1,0 +1,970 @@
+[[section]]
+key = "AdmissiblePairsAndPadicHodgeStructures.2.7"
+from_fp = "46c732c374f7"
+to_fp = "f85cee23b7ff"
+fp_rule = 1
+kind = "strengthened"
+note = "proves the comparison of rigidified modules with split modifications, requested from a supplier before"
+
+[[section]]
+key = "AdmissiblePairsAndPadicHodgeStructures.4.2"
+from_fp = "972dc8f5bfc0"
+to_fp = "a63b08b3c374"
+fp_rule = 1
+kind = "strengthened"
+note = "states and derives the B_dR case, requested from a supplier before"
+
+[[section]]
+key = "AdmissiblePairsAndPadicHodgeStructures.12.3"
+from_fp = "e2851b10c42a"
+to_fp = "4b995d3f940d"
+fp_rule = 1
+kind = "strengthened"
+note = "proves the comparison with the ordinary Katz-Igusa tower, requested from a supplier before"
+
+[[section]]
+key = "ArithmeticStatisticsPartII.1.6"
+from_fp = "1323e7c03198"
+to_fp = "61355ca6c589"
+fp_rule = 1
+kind = "strengthened"
+note = "states the naturality of the explicit two-descent under a change of variables"
+
+[[section]]
+key = "AutomorphicPadicLFunctionsPartII.5.9"
+from_fp = "ed7cdbae0820"
+to_fp = "cd0f09bcef2f"
+fp_rule = 1
+kind = "strengthened"
+note = "derives the criticality of the restricted motive, a hypothesis before"
+
+[[section]]
+key = "ClassicalSerreModularity.R27.1.1"
+from_fp = "d2e7da4d28b3"
+to_fp = "87bbc47e038d"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named an item of the layer and now names another section"
+
+[[section]]
+key = "ClassicalSerreModularity.R27.1.2"
+from_fp = "ba95a745ad48"
+to_fp = "6bb2229d13b5"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named an item of the layer and now names another section"
+
+[[section]]
+key = "DiamondsAndVStacksPartII.D7.3"
+from_fp = "d6c8b830a31c"
+to_fp = "d05747c4acf4"
+fp_rule = 1
+kind = "strengthened"
+note = "proves the reduction to strictly totally disconnected targets, requested from a supplier before"
+
+[[section]]
+key = "EllipticCohomology.2.1"
+from_fp = "638fc468117f"
+to_fp = "e8c191139bcb"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named a list item or label and is now a section with that item's Checks and API"
+
+[[section]]
+key = "EllipticCohomology.2.2"
+from_fp = "3b99c8626f6f"
+to_fp = "8eae2cd68862"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named a list item or label and is now a section with that item's Checks and API"
+
+[[section]]
+key = "EllipticCohomology.2.3"
+from_fp = "f623b3df00d3"
+to_fp = "283a7c0798fa"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named a list item or label and is now a section with that item's Checks and API"
+
+[[section]]
+key = "EllipticCohomology.2.4"
+from_fp = "0c9ddab625f3"
+to_fp = "6844328cd1ab"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named a list item or label and is now a section with that item's Checks and API"
+
+[[section]]
+key = "EllipticCohomology.2.5"
+from_fp = "6bfdf35221fd"
+to_fp = "c185d6b0514e"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named a list item or label and is now a section with that item's Checks and API"
+
+[[section]]
+key = "EllipticCohomology.2.6"
+from_fp = "1395e94dce6e"
+to_fp = "f49295375d81"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named a list item or label and is now a section with that item's Checks and API"
+
+[[section]]
+key = "EllipticCohomology.5.1"
+from_fp = "606249b90d44"
+to_fp = "7c178c907794"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named a list item or label and is now a section with that item's Checks and API"
+
+[[section]]
+key = "EllipticCohomology.5.2"
+from_fp = "9730062f4a9f"
+to_fp = "6ba3090eefd6"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named a list item or label and is now a section with that item's Checks and API"
+
+[[section]]
+key = "EllipticCohomology.5.3"
+from_fp = "edab5021833c"
+to_fp = "8616a10302ba"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named a list item or label and is now a section with that item's Checks and API"
+
+[[section]]
+key = "EllipticCurves.4.5b.1"
+from_fp = "71c02384a280"
+to_fp = "4f889813935f"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named an item of the layer and now names another section"
+
+[[section]]
+key = "EllipticCurves.4.5b.2"
+from_fp = "d9fb8fae9f2e"
+to_fp = "c11b0842ec6b"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named an item of the layer and now names another section"
+
+[[section]]
+key = "EllipticCurves.4.5b.3"
+from_fp = "03f7458f6b6d"
+to_fp = "6e6702aed5cd"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named an item of the layer and now names another section"
+
+[[section]]
+key = "EllipticCurves.4.5b.4"
+from_fp = "3c374f861219"
+to_fp = "98bd66ee842e"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named an item of the layer and now names another section"
+
+[[section]]
+key = "EllipticCurves.4.5b.5"
+from_fp = "59d37effb3db"
+to_fp = "a58dbf033b22"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named an item of the layer and now names another section"
+
+[[section]]
+key = "EllipticCurves.4.5b.6"
+from_fp = "603f99962147"
+to_fp = "1a5c8a4b4206"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named an item of the layer and now names another section"
+
+[[section]]
+key = "EuclideanJordanAlgebras.6.3"
+from_fp = "b79b0dcd7307"
+to_fp = "99f5092b8b71"
+fp_rule = 1
+kind = "strengthened"
+note = "holds in rank one without the simplicity hypothesis"
+
+[[section]]
+key = "IgusaVarietiesAndTorsionConcentration.3.0f"
+from_fp = "3413d925a5a9"
+to_fp = "efecb857b0f0"
+fp_rule = 1
+kind = "strengthened"
+note = "the kernel of the Hecke functor is corrected to the dual kernel"
+
+[[section]]
+key = "IntegralLattices.B1"
+from_fp = "440e00c6b752"
+to_fp = "2ee6d60cb241"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named a list item or label and is now a section with that item's Checks and API"
+
+[[section]]
+key = "IntegralLattices.B2"
+from_fp = "b1f7cf703c42"
+to_fp = "d5e49f12b04f"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named a list item or label and is now a section with that item's Checks and API"
+
+[[section]]
+key = "IntegralLattices.B3"
+from_fp = "2f85574e3bfc"
+to_fp = "9502e98128bb"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named a list item or label and is now a section with that item's Checks and API"
+
+[[section]]
+key = "IntegralLattices.B5"
+from_fp = "e96798956839"
+to_fp = "1d258da44117"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named a list item or label and is now a section with that item's Checks and API"
+
+[[section]]
+key = "IntegralLattices.B6"
+from_fp = "da29b4a3237b"
+to_fp = "aae62e2d674a"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named a list item or label and is now a section with that item's Checks and API"
+
+[[section]]
+key = "IntegralLattices.B7"
+from_fp = "2047333dea6b"
+to_fp = "dfdeca4f645a"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named a list item or label and is now a section with that item's Checks and API"
+
+[[section]]
+key = "ModularIwasawaMainConjecturesPartII.8.7a"
+from_fp = "7a4e927b8f5a"
+to_fp = "a68e8cbc6416"
+fp_rule = 1
+kind = "strengthened"
+note = "records the CM instances of KatoEulerSystems 7.3 and 7.9 as proved here"
+
+[[section]]
+key = "SerreModularityByCompatibleSystems.S3.1"
+from_fp = "14c761ca8c07"
+to_fp = "7ea00e7b1951"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named an item of the layer and now names another section"
+
+[[section]]
+key = "SerreModularityByCompatibleSystems.S3.2"
+from_fp = "d6c53acb2698"
+to_fp = "01b7c1682c8f"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named an item of the layer and now names another section"
+
+[[section]]
+key = "SerreModularityByCompatibleSystems.S3.3"
+from_fp = "ab6928538d80"
+to_fp = "c3c5f3b3b65f"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named an item of the layer and now names another section"
+
+[[section]]
+key = "SuccessiveMinima.1.1"
+from_fp = "82e1ea1059e9"
+to_fp = "9292195d6fc4"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named an item of the layer and now names another section"
+
+[[section]]
+key = "SuccessiveMinima.1.2"
+from_fp = "6d350d997ac0"
+to_fp = "00719d14f55a"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named a list item or label and is now a section with that item's Checks and API"
+
+[[section]]
+key = "SuccessiveMinima.1.3"
+from_fp = "a81e786e9669"
+to_fp = "576879692f3d"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named a list item or label and is now a section with that item's Checks and API"
+
+[[section]]
+key = "SuccessiveMinima.1.4"
+from_fp = "72466ce63a8f"
+to_fp = "5c7b91c2be06"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named a list item or label and is now a section with that item's Checks and API"
+
+[[section]]
+key = "SuccessiveMinima.1.5"
+from_fp = "e75f925aa6bb"
+to_fp = "1fc406d0b61f"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named a list item or label and is now a section with that item's Checks and API"
+
+[[section]]
+key = "SuccessiveMinima.1.6"
+from_fp = "4b7f53b8b8ed"
+to_fp = "bc361f01020d"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named a list item or label and is now a section with that item's Checks and API"
+
+[[section]]
+key = "SuccessiveMinima.1.7"
+from_fp = "84135d93d413"
+to_fp = "0dbfcae024d9"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named a list item or label and is now a section with that item's Checks and API"
+
+[[section]]
+key = "SuccessiveMinima.1.8"
+from_fp = "acb2985aa513"
+to_fp = "0443c798f729"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named a list item or label and is now a section with that item's Checks and API"
+
+[[section]]
+key = "SuccessiveMinima.1.9"
+from_fp = "7777323c4303"
+to_fp = "5f7c79a8b04e"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named a list item or label and is now a section with that item's Checks and API"
+
+[[section]]
+key = "SuccessiveMinima.1.10"
+from_fp = "c101aa77e63c"
+to_fp = "a2627344df54"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named a list item or label and is now a section with that item's Checks and API"
+
+[[section]]
+key = "SuccessiveMinima.1.11"
+from_fp = "477576630136"
+to_fp = "597f4293245a"
+fp_rule = 1
+kind = "strengthened"
+note = "the id named a list item or label and is now a section with that item's Checks and API"
+
+[[section]]
+key = "VectorBundlesAndIsocrystals.Layer5"
+from_fp = "a32c9e4ce26b"
+to_fp = "256bb102c10a"
+fp_rule = 1
+kind = "strengthened"
+note = "slope-dependent cohomology vanishing moves here from Layer 6"
+
+[[roadmap]]
+roadmap = "AInfCohomology"
+kind = "editorial"
+fp_rule = 1
+sections = 3
+digest = "e75039c150ed75b0ca759b548c1de5b4682f4484b610905cc9a5fadce0c9745a"
+
+[[roadmap]]
+roadmap = "AbelianSurfacesModularity"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "108f46ffd146c4127aef3c4a6e3be2fcff9124ea352451b37eb56f70d2d159cd"
+
+[[roadmap]]
+roadmap = "AdelicImagesAndModularCurves"
+kind = "editorial"
+fp_rule = 1
+sections = 124
+digest = "ebb4f3e0b3ef993e6ad82c7461f97618f2e6b2ecb21a7796886ed153d34d59e8"
+
+[[roadmap]]
+roadmap = "AdicCoefficientsAndComparisons"
+kind = "editorial"
+fp_rule = 1
+sections = 44
+digest = "98420330820e868823fb42308c7ddfb2584c865c3b63b918211e6ee22de02e03"
+
+[[roadmap]]
+roadmap = "AdicSpacesPartII"
+kind = "editorial"
+fp_rule = 1
+sections = 96
+digest = "2e256c256b3a712bbb636b0051c274cf5f49c5e3953953e50af935319c49c062"
+
+[[roadmap]]
+roadmap = "AdmissiblePairsAndPadicHodgeStructures"
+kind = "editorial"
+fp_rule = 1
+sections = 88
+digest = "8ff1959f49b40440b44138f5cf9d00c40ce21d33bf0659a11c3307a84ed4b300"
+
+[[roadmap]]
+roadmap = "ArithmeticStatisticsPartI"
+kind = "editorial"
+fp_rule = 1
+sections = 2
+digest = "b89e47466f0e777d24c8a5a7ec5f1860050f569b6d4cd35a8ae9555fd55feedb"
+
+[[roadmap]]
+roadmap = "ArithmeticStatisticsPartII"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "48626d449c95df3ce09670f5895a14d35856777f88441efe1aaced23e3c3da6d"
+
+[[roadmap]]
+roadmap = "ArithmeticStatisticsPartVI"
+kind = "editorial"
+fp_rule = 1
+sections = 35
+digest = "16a70b495f08dac71883ddf22e65f5e51d6293399e7814917c52afbe9d00adc1"
+
+[[roadmap]]
+roadmap = "ArithmeticVolumesAndIntegralFormsOnUnitaryShimuraVarieties"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "4c123fddfd3a4de557442d9347730120a4a17636198287d7cea3bbae03acd552"
+
+[[roadmap]]
+roadmap = "AutomorphicCongruences"
+kind = "editorial"
+fp_rule = 1
+sections = 15
+digest = "b3f4effcd772aa67b3c32fa311a4632a4529b2eb25f3580021332e7bd1e768f0"
+
+[[roadmap]]
+roadmap = "AutomorphicFormsOnReductiveGroups"
+kind = "editorial"
+fp_rule = 1
+sections = 79
+digest = "0bc66e4debfd2c5c015ec3b01c115b750fd0aafbb1d86f9d5b9f87cb97f432e6"
+
+[[roadmap]]
+roadmap = "AutomorphicGaloisRepresentations"
+kind = "editorial"
+fp_rule = 1
+sections = 12
+digest = "35c82c0212b99659288b15e2fc4edfa5ab72e79aa7368e19f0a65f8a28478c23"
+
+[[roadmap]]
+roadmap = "AutomorphicPadicLFunctionsPartII"
+kind = "editorial"
+fp_rule = 1
+sections = 60
+digest = "3ed589e7643ec941396f2f917160c7a23997be64fe9fb7b4f88e5d8fb7c03f6f"
+
+[[roadmap]]
+roadmap = "BaseChangeAndGaloisRepresentationsForUnitaryGroups"
+kind = "editorial"
+fp_rule = 1
+sections = 36
+digest = "d1725902548b306ecc29e24b8de84b1870f9fa565a1e44cc0fe28a7402cc291b"
+
+[[roadmap]]
+roadmap = "BunGAndNewtonStrata"
+kind = "editorial"
+fp_rule = 1
+sections = 6
+digest = "7c3b191bd2938f5397543421c7c41ebcc3712a7b80481fab92d91475a6923386"
+
+[[roadmap]]
+roadmap = "ClassicalAdicEtaleCohomologyPartII"
+kind = "editorial"
+fp_rule = 1
+sections = 2
+digest = "c46547d75a46b0073a164e25bff94a180334ce908c5188e61fcedbd0de48d830"
+
+[[roadmap]]
+roadmap = "ClassicalGroups"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "718c569292e4444c707c811380f154bb5ef5e72ca741a4289e91a9b2b583d442"
+
+[[roadmap]]
+roadmap = "ClassicalSerreModularity"
+kind = "editorial"
+fp_rule = 1
+sections = 18
+digest = "1853d9c4e4c95581ada32d8c9a5f7af5543e050763aad977ed5693a9cd160adb"
+
+[[roadmap]]
+roadmap = "ComplexMultiplicationAndExplicitReciprocity"
+kind = "editorial"
+fp_rule = 1
+sections = 7
+digest = "8ddf9da529379108c89fec967cd0f84e35ab8de7528aea1a4d09baebe1738af2"
+
+[[roadmap]]
+roadmap = "CongruenceModulesOfThetaLifts"
+kind = "editorial"
+fp_rule = 1
+sections = 4
+digest = "774ca9ab3443f0ae1a887176bea76c6127c3842d847f952fdb45fb5ff8a91372"
+
+[[roadmap]]
+roadmap = "CrystallineLocalGlobalCompatibilityCM"
+kind = "editorial"
+fp_rule = 1
+sections = 15
+digest = "f1a67dad3b485b7e2d97a068975cfcac13651be4791fcd2498f8d30c6bbda544"
+
+[[roadmap]]
+roadmap = "CurvesOverFiniteFields"
+kind = "editorial"
+fp_rule = 1
+sections = 45
+digest = "2283dd7e97b8fb19aa7e26e77e0bc097a9bfd6b63037c1c3a37370cb4df151d5"
+
+[[roadmap]]
+roadmap = "DiamondsAndVStacksPartII"
+kind = "editorial"
+fp_rule = 1
+sections = 94
+digest = "b42f649aba63efe910c466e9c5db938f8d145b1097078e99425e43b8d5a4d287"
+
+[[roadmap]]
+roadmap = "EffectiveClassNumbers"
+kind = "editorial"
+fp_rule = 1
+sections = 9
+digest = "7ef88bb4688cbc81ea915935e5a1e291f75b6a389f5369cfdf065c746d4c0153"
+
+[[roadmap]]
+roadmap = "EllipticCohomology"
+kind = "editorial"
+fp_rule = 1
+sections = 7
+digest = "6ef53762e4e256062deb59e9b7d949664cae6b03931516588d70297275385d3c"
+
+[[roadmap]]
+roadmap = "EllipticCurveModularity"
+kind = "editorial"
+fp_rule = 1
+sections = 25
+digest = "c1ecff81c111c67d820cd97f0af9f9d53aea04a436b68566082b2fdaed800b6d"
+
+[[roadmap]]
+roadmap = "EllipticCurveModularityImaginaryQuadratic"
+kind = "editorial"
+fp_rule = 1
+sections = 9
+digest = "6683feaf81e731adca106d1511bc91184b9b1786a9319547df00e24760dd1087"
+
+[[roadmap]]
+roadmap = "EllipticCurveModularityPartIIGL2TypeAbelianVarieties"
+kind = "editorial"
+fp_rule = 1
+sections = 7
+digest = "c5f5654028c21bef43d2bb0d58731651b6552b2fc5125af2ffe1045b884a7164"
+
+[[roadmap]]
+roadmap = "EllipticCurveModularityTotallyReal"
+kind = "editorial"
+fp_rule = 1
+sections = 56
+digest = "edea53c4bf1e0282c01685b83e4434aaa6c5bf6023832e16c58ed3fde7e01c5c"
+
+[[roadmap]]
+roadmap = "EllipticCurves"
+kind = "editorial"
+fp_rule = 1
+sections = 50
+digest = "7522767d65662d0338629d59d90ade4ded943d5f068d21dda388016450191788"
+
+[[roadmap]]
+roadmap = "EnhancedDerivedSheaves"
+kind = "editorial"
+fp_rule = 1
+sections = 88
+digest = "c92072d0b8002b71e84453b136550e98ae130f8971a362816fff323ff27dbfc6"
+
+[[roadmap]]
+roadmap = "ErdosProgressionPowers"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "2bb5f6985cee31e302381e89b7287301f2c59da6fcfc1ee2d61b8997040f85e0"
+
+[[roadmap]]
+roadmap = "EtaleDualityAndPerverseSheaves"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "80212e34198874bfc19ecc8a42da4f7c3a65a72a253d00be034467747b2f7554"
+
+[[roadmap]]
+roadmap = "EuclideanJordanAlgebras"
+kind = "editorial"
+fp_rule = 1
+sections = 73
+digest = "e975bb61c17daba6ff043432375da97a4bf919350c989715601c790b27f453b5"
+
+[[roadmap]]
+roadmap = "ExcursionOperatorsAndSpectralActionPartII"
+kind = "editorial"
+fp_rule = 1
+sections = 45
+digest = "54da915acd9831906812e242623abc53b1062ac44468db96814812bf2c924a4a"
+
+[[roadmap]]
+roadmap = "FarguesFontaineDiamonds"
+kind = "editorial"
+fp_rule = 1
+sections = 7
+digest = "4d79444175f782973b5f46f8b059ccebdc839d686842ff743199841bb89717d4"
+
+[[roadmap]]
+roadmap = "FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII"
+kind = "editorial"
+fp_rule = 1
+sections = 36
+digest = "69986022d185f4b8d1c2b7285d8937d49eac9bd246d49fd418266a8c25358add"
+
+[[roadmap]]
+roadmap = "GaloisRepresentationsOfUnitaryEigenforms"
+kind = "editorial"
+fp_rule = 1
+sections = 8
+digest = "e050c3f3cb8a0a79b7690f4be385d09b33afa329bef7402ad13e71dd673399d5"
+
+[[roadmap]]
+roadmap = "GeneralAlgebraicKTheoryPartII"
+kind = "editorial"
+fp_rule = 1
+sections = 68
+digest = "fcff5eacda4e3ccc91658274babc30599b994c0cbef4afa7136c76604c5ab69c"
+
+[[roadmap]]
+roadmap = "GeometricSatakeAndFusion"
+kind = "editorial"
+fp_rule = 1
+sections = 13
+digest = "82d0bebb0675602808a5b2f622fbb43ed43ab05f2217a1c4737e870567f353d0"
+
+[[roadmap]]
+roadmap = "GeometryOfNumbersAndQuadraticArithmetic"
+kind = "editorial"
+fp_rule = 1
+sections = 4
+digest = "b301e81e5c59d853ed302b1af9c740becc5b27b9be9bd13140cb721cf963fd2d"
+
+[[roadmap]]
+roadmap = "GrossZagierAndArithmeticHeights"
+kind = "editorial"
+fp_rule = 1
+sections = 2
+digest = "857c89af7e76a74a508c92e1e9ac677331f10ff212899b142a815045e5d8ff3b"
+
+[[roadmap]]
+roadmap = "HabiroRings"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "771d98f12838128beeac1c3455a305136a4a9f66b8bc60fb4dfc2c8e82d7e4b8"
+
+[[roadmap]]
+roadmap = "HeckeIdealsAndTaylorWilesRelations"
+kind = "editorial"
+fp_rule = 1
+sections = 2
+digest = "297a6bb548f88416626f0aa044b0bb455cee8400696d62114614a9be740a9281"
+
+[[roadmap]]
+roadmap = "HeckeStacksAndLocalShtukas"
+kind = "editorial"
+fp_rule = 1
+sections = 70
+digest = "6d4c6933998654be8b91cfa495edb7c73e7b687027bf93c4704075608478e9c5"
+
+[[roadmap]]
+roadmap = "HermitianKTheoryOfPoincareCategories"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "ad4a14a4268bb188ba7f3ab345ad372ff1b74fd7797c98c9675bc4e1618820f4"
+
+[[roadmap]]
+roadmap = "HigherHidaAndColemanTheory"
+kind = "editorial"
+fp_rule = 1
+sections = 15
+digest = "bb9fe2d163055d2c66c66dc3eb141ddca93302802d4c030f2926abaa11812a0e"
+
+[[roadmap]]
+roadmap = "HyperellipticCurves"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "051d5b147437caaa102c624af7c69283346274389fd3589ea1e2c20ed1ce4692"
+
+[[roadmap]]
+roadmap = "IdelicReciprocityCountsAndCyclotomicClassGroups"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "cce367fa1881320c197bc277f927023ab67acb9c8ed045f11955ba5b626862bb"
+
+[[roadmap]]
+roadmap = "IgusaVarietiesAndTorsionConcentration"
+kind = "editorial"
+fp_rule = 1
+sections = 40
+digest = "0fd4f3e2612f6afbcac786d8acbc9a08e664d8db8993e19332272efadc18c6e9"
+
+[[roadmap]]
+roadmap = "IgusaVarietiesAndTorsionConcentrationPartII"
+kind = "editorial"
+fp_rule = 1
+sections = 15
+digest = "7124ac1dc92cc4877a13bf0ad5f68bcbda1b9a587bcf2838c0b20a725fc63271"
+
+[[roadmap]]
+roadmap = "IntegralLattices"
+kind = "editorial"
+fp_rule = 1
+sections = 17
+digest = "7a2a2edb23e9fa2abc3f13a57075a3bdee948d887092eeb4f32af7f350e45131"
+
+[[roadmap]]
+roadmap = "KLRAlgebras"
+kind = "editorial"
+fp_rule = 1
+sections = 8
+digest = "18823dcd6feaf7f7ba625a3ad2330d8309a8c8df60a3ebaf7fcc754bf6255271"
+
+[[roadmap]]
+roadmap = "KloostermanMomentsAndPotentialAutomorphy"
+kind = "editorial"
+fp_rule = 1
+sections = 12
+digest = "3daa0b47d1c7a9d426392d783f093dfc57fc3dc31e72d8f5a384f026182f978e"
+
+[[roadmap]]
+roadmap = "LieHighestWeight"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "1ced5cdc90e4ea1eccb6f45a3f2ef04daf419255308d76db5f71de651c656db3"
+
+[[roadmap]]
+roadmap = "ModularityAndLanglandsExtensions"
+kind = "editorial"
+fp_rule = 1
+sections = 3
+digest = "0e531def05edb8e588105513d07b28e1650f4dc90ac69ed29f05cb6c2c83197b"
+
+[[roadmap]]
+roadmap = "ModularityAndLanglandsExtensionsPartII"
+kind = "editorial"
+fp_rule = 1
+sections = 13
+digest = "bb89afef39a52a902b4a97c9341adfe08d63193427b7c0d3e499520bea6578ee"
+
+[[roadmap]]
+roadmap = "MotivesAndAlgebraicCyclesPartII"
+kind = "editorial"
+fp_rule = 1
+sections = 9
+digest = "b586d66675c8d2291eb2181977c2f36fec22e85367ae51221d11521931dfbb23"
+
+[[roadmap]]
+roadmap = "NeronModelsAndSemistableAbelianVarietiesPartII"
+kind = "editorial"
+fp_rule = 1
+sections = 175
+digest = "fd2101e0c838368fddfdaedee56032f6fd3cd221c7ae826b4f08b0f8e3e6e28f"
+
+[[roadmap]]
+roadmap = "NoncompactQuantumSymmetry"
+kind = "editorial"
+fp_rule = 1
+sections = 4
+digest = "d20af0894430486cb33a0136dc1026a2be25d395c5e2b6dca315568d2750691f"
+
+[[roadmap]]
+roadmap = "OrdinaryAutomorphicFormsAndModularityLiftingPartII"
+kind = "editorial"
+fp_rule = 1
+sections = 2
+digest = "9c25f0712b6381b593678ce256af8becf39023b4d43706c5891ba25779f7a0c6"
+
+[[roadmap]]
+roadmap = "PadicDifferentialEquationsAndRigidCohomology"
+kind = "editorial"
+fp_rule = 1
+sections = 408
+digest = "2b535c5c80f941f41c21c1a11f92eaed9b7730ea0ee9aba34828a858c07f3e34"
+
+[[roadmap]]
+roadmap = "PadicHodgeTheory"
+kind = "editorial"
+fp_rule = 1
+sections = 7
+digest = "9c26fa92c866d68cdc66969ada9ae0338bdaa8d4d9b8881d78a11fe7a1df1c46"
+
+[[roadmap]]
+roadmap = "PeriodsAndSpecialValues"
+kind = "editorial"
+fp_rule = 1
+sections = 9
+digest = "b5e56ac1cc7495688e40d997098cc0bbdd948f45e443b2d21323f31a974b5606"
+
+[[roadmap]]
+roadmap = "PotentialAutomorphyDworkMotivesPartII"
+kind = "editorial"
+fp_rule = 1
+sections = 3
+digest = "d1bb0e9be6361c1573d4f4dc4c2317ac5ccead375dab1b2ee8dc0fe4e6e2c75a"
+
+[[roadmap]]
+roadmap = "PotentialAutomorphyInfrastructurePartII"
+kind = "editorial"
+fp_rule = 1
+sections = 46
+digest = "354f8ceddcc32a51f7400b82ef568a4f0c84e93e2387e88c0945b69e805e921d"
+
+[[roadmap]]
+roadmap = "PotentialModularityAndCompatibleSystems"
+kind = "editorial"
+fp_rule = 1
+sections = 9
+digest = "f778268b739e87547bba0f618398000be09272e47426c006d39bbcaf91ea5447"
+
+[[roadmap]]
+roadmap = "PrismaticCohomology"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "5a2a53c3bb177bf5c3ce443b73c06fdcceab669758011315d1bce083c9575400"
+
+[[roadmap]]
+roadmap = "QuantumFoundations"
+kind = "editorial"
+fp_rule = 1
+sections = 2
+digest = "1ba87f844a2ad82b27bd0b18fa69457931b6a87dc0f93072f0b2c0c43ec9cc8e"
+
+[[roadmap]]
+roadmap = "ReductiveGroups"
+kind = "editorial"
+fp_rule = 1
+sections = 148
+digest = "b95b591a73ffd5e9161ebf88e615442ed2f53498c74a1a8752961cf7f9f0e94d"
+
+[[roadmap]]
+roadmap = "RefinedTraceMethods"
+kind = "editorial"
+fp_rule = 1
+sections = 12
+digest = "3c433bbe7853e2be899ab8a2d403acf7007d6fe2dab306960df398c6d35629e9"
+
+[[roadmap]]
+roadmap = "RelativeFarguesFontaine"
+kind = "editorial"
+fp_rule = 1
+sections = 7
+digest = "dca7d3e3a9c9b6fee762a832dd7107fb7dc9f1d3ab1cc3541fa00d438907d91b"
+
+[[roadmap]]
+roadmap = "RelativeFarguesFontainePartII"
+kind = "editorial"
+fp_rule = 1
+sections = 4
+digest = "5ab95d8a7c104eaffe682c666ec4bda18cb2bf39e67d84505791483138140def"
+
+[[roadmap]]
+roadmap = "SerreModularityByCompatibleSystems"
+kind = "editorial"
+fp_rule = 1
+sections = 5
+digest = "370f34163696c8b81b20019fab73ccf4aabe40efae99e2aea1981a9351cdfbd5"
+
+[[roadmap]]
+roadmap = "SolidAnalyticRings"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "42ce5e26af2760d78ed649889dc17b311709594d235fae565aaf93a411f4701d"
+
+[[roadmap]]
+roadmap = "StringOrientation"
+kind = "editorial"
+fp_rule = 1
+sections = 3
+digest = "1307a07c8dd0c1ae6ec0a6de612c6e3f1e520edffc65ec9e12ea8bb58b8d509d"
+
+[[roadmap]]
+roadmap = "SuccessiveMinima"
+kind = "editorial"
+fp_rule = 1
+sections = 29
+digest = "4e65a2ec95469776a8b9121866379eed14e614cf53970dc99ab0241c523e9595"
+
+[[roadmap]]
+roadmap = "SurfaceGroupCharacterVarieties"
+kind = "editorial"
+fp_rule = 1
+sections = 8
+digest = "048336dad6bdd8f45dc16f4572c4299e43aab70e2476efa609399505fd6b84a5"
+
+[[roadmap]]
+roadmap = "TangentialBordism"
+kind = "editorial"
+fp_rule = 1
+sections = 2
+digest = "458e08a873c0cceea8b1bfa08a8d3d778680de513aa9d46701f9653a04c844d2"
+
+[[roadmap]]
+roadmap = "UniformWildKernelBounds"
+kind = "editorial"
+fp_rule = 1
+sections = 7
+digest = "f5c870aa7771ce42c45646454c63c75bf0c890f49cd73f6a3d4fcfbbf5d4ded5"
+
+[[roadmap]]
+roadmap = "VStackSheavesAndLisseCategories"
+kind = "editorial"
+fp_rule = 1
+sections = 5
+digest = "3191a08a44418a5f6f65ab3bee1b0cf9dd32db97118014ea4cc667e6642293b7"
+
+[[roadmap]]
+roadmap = "VStackSheavesAndLisseCategoriesPartII"
+kind = "editorial"
+fp_rule = 1
+sections = 4
+digest = "39b6bc23a7c550798fca8aee4a38aef36e4909351abe2591ac1b42accfedb8a4"
+
+[[roadmap]]
+roadmap = "VectorBundlesAndIsocrystals"
+kind = "editorial"
+fp_rule = 1
+sections = 12
+digest = "cd9c964e7e9c87649396c95557f703597a8e70ca900a17190a9426a194a30ee8"
+
+[[roadmap]]
+roadmap = "WeightsInEtaleCohomology"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "668646166c64b306c6001d3bd95252a155a1a6c02b3f1509c17509acc0b55278"
