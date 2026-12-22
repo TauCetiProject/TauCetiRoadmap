@@ -5,13 +5,26 @@ import TauCeti.CategoryTheory.Dagger.SignedCup
 /-!
 # Principal graphs, the first discrepancy and path bases: target signatures
 
-The roadmap is README.md; this file is not the roadmap. It suggests forms for some of its
-definitions and theorems against the pinned Mathlib and Tau Ceti, and is not an exhaustive checklist.
+The roadmap is README.md; this file is not the roadmap. It is the roadmap's acceptance test: it
+states, with `sorry`, headline theorems the finished roadmap proves, against the pinned Mathlib and
+Tau Ceti, together with the few definitions they need.
 
-Balanced duals and the scalar-valued trace of CategoricalOperatorAlgebras CA2a are not at the pin,
-so the two main theorems are stated here in forms that need only a self-dual cup, respectively a cup
-and its dagger. The words start at an object `E` with scalar endomorphisms. With `E = 1_ε` and
-`Y = X ⊕ X̄` they are the alternating words `W_(ε,j)` of the README.
+Balanced duals and the scalar-valued trace of CategoricalOperatorAlgebras CA2a are not at the pin.
+The strand recursion (3.2) and the return formula (3.4) are therefore stated for words in a
+self-dual object `Y` with a cup of sign `+1` and loop value `δ`, starting at an object `E`; the
+Temperley–Lieb hypothesis at level 0 makes the endomorphisms of `E` scalars. With `E = 1_ε` and
+`Y = X ⊕ X̄` these are the alternating words `W_(ε,j)` of the README. The return formula is stated,
+as in README 3.4, under the Temperley–Lieb hypothesis below the level alone.
+
+Not statable at the pins, and not stated here:
+* the marginal theorem of 4.3 (the sum over prefixes and suffixes for `W = L A R`), which needs path
+  bases over words (4.2) and the dimensions of the balanced dual of CategoricalOperatorAlgebras CA2a;
+  `sum_smul_leftMarginal` is the one-letter left identity of 4.3, for an arbitrary orthonormal edge
+  family and arbitrary positive weights;
+* the dimension bound of 3.4 and the formulas of 4.4–4.6, which need the same dimensions and path
+  bases;
+* the comparisons of Layer 5, which need the bimodule category of a subfactor and the category of a
+  planar algebra (CategoricalOperatorAlgebras CA1b and CA2b).
 -/
 
 namespace TauCetiRoadmap.PrincipalGraphPathCalculus
@@ -28,11 +41,6 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [Preadditive C] [Lin
 
 /-- The multiplicity `[a : z] = dim Hom(z, a)`. -/
 noncomputable def mult (a z : C) : ℕ := Module.finrank ℂ (z ⟶ a)
-
-/-- Frobenius reciprocity on the right (1.1): `[a b : c] = [a : c b̄]`. -/
-theorem mult_tensor_right (a b b' c : C) [ExactPairing b b'] [ExactPairing b' b]
-    [∀ X Y : C, FiniteDimensional ℂ (X ⟶ Y)] :
-    mult (a ⊗ b) c = mult a (c ⊗ b') := sorry
 
 /-! ## Layer 3: words, caps, Jones–Wenzl objects and the return formula -/
 
@@ -74,8 +82,10 @@ theorem nonempty_iso_strand_recursion [Limits.HasBinaryBiproducts C] [HasUnitary
     (h₂ : IsJonesWenzlObject E Y R (n + 2) v₂) :
     Nonempty (F₁ ⊗ Y ≅ F₂ ⊞ F₀) := sorry
 
-/-- The return formula (3.4), with `n + 2` the first discrepancy:
-`[f_(n+3) : f_(n+1)] + 1 = dim End f_(n+2)`. -/
+/-- The return formula (3.4): if the words with fewer than `n + 2` letters have only
+Temperley–Lieb endomorphisms, then `[f_(n+3) : f_(n+1)] + 1 = dim End f_(n+2)`. The failure at
+`n + 2` is not assumed; when `n + 2` is the first discrepancy, `dim End f_(n+2)` is the number
+`B ≥ 2` of 3.3. -/
 theorem mult_jonesWenzl_add_one [Limits.HasBinaryBiproducts C] [HasUnitarySplittings C]
     [∀ X Y : C, FiniteDimensional ℂ (X ⟶ Y)]
     (E Y : C) (hE : ¬ Limits.IsZero E) {δ : ℝ} (hδ : 2 ≤ δ)
@@ -100,10 +110,11 @@ noncomputable def reverseEdge {x w u u' : C} (dx dw : ℝ) (R' : 𝟙_ C ⟶ u' 
   (Real.sqrt (dx / dw) : ℂ) •
     ((ρ_ x).inv ≫ x ◁ R' ≫ (α_ x u' u).inv ≫ dagger r ▷ u)
 
-/-- The one-letter left marginal (4.3) as an identity of endomorphisms of the end `y` of the path
+/-- The one-letter left identity of 4.3, as an identity of endomorphisms of the end `y` of the path
 `b : y ⟶ x ⊗ A`. The family `r` is an orthonormal basis of edges from `x` labelled by `u'`, with
-arbitrary multiplicities and dimensions; `d a` is the dimension of the other end of the edge `r a`,
-which is the start of its reversal. -/
+arbitrary multiplicities. The weights `dx` and `d a` are arbitrary positive reals; in the README they
+are the dimension of `x` and that of the other end of the edge `r a`, which is the start of its
+reversal. -/
 theorem sum_smul_leftMarginal {ι : Type*} [Fintype ι] {x y u u' A : C} (w : ι → C)
     (r : ∀ a, w a ⟶ x ⊗ u') (hr : ∑ a, dagger (r a) ≫ r a = 𝟙 (x ⊗ u'))
     {dx : ℝ} (hdx : 0 < dx) (d : ι → ℝ) (hd : ∀ a, 0 < d a)

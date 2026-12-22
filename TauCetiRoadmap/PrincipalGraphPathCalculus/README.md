@@ -19,9 +19,9 @@ at length n. The first main theorem is the return formula: writing `B = dim End(
 
 `dim Hom(f_(n−1), f_(n+1)) = B − 1`.
 
-So the word after the first discrepancy contains an old simple object again, whatever the graph does
-beyond its branch point. A companion estimate bounds the dimension of every simple summand of `f_n`
-below by `[n]/δ`.
+So the Jones–Wenzl object `f_(n+1)` contains the old simple object `f_(n−1)` again, `B − 1 ≥ 1`
+times, whatever the graph does beyond its branch point. A companion estimate bounds the dimension of
+every simple summand of `f_n` below by `[n]/δ`.
 
 The second main theorem concerns path bases. For a simple object x and a word W, the paths of the
 fusion graph labelled by W and starting at x index an orthonormal basis of the morphisms from simple
@@ -63,8 +63,8 @@ Layer 5 instantiates the theory from subfactors and planar algebras.
   for the dagger. In Lean, `f ≫ g` is `gf` and `T*` is `TauCeti.DaggerCategory.dagger T`. Associators
   and unitors are suppressed in print and carried in Lean. An isometry `v : z → a` satisfies
   `v*v = 1_z`.
-- **Multiplicity.** `[a : z] = dim_ℂ Hom(z, a)` for all objects a and z. It is a multiplicity when z is
-  simple.
+- **Multiplicity.** `[a : z] = dim_ℂ Hom(z, a)` for all objects a and z, written `mult a z` in
+  Suggested.lean. It is a multiplicity when z is simple.
 - **Duals.** Every object a carries the balanced unitary dual ā of CategoricalOperatorAlgebras CA2a,
   with cups `R_a : 𝟙 → a ā` and `R̄_a = R_ā : 𝟙 → ā a` satisfying
   `(R_a* ⊗ 1_a)(1_a ⊗ R_ā) = 1_a` and `(R_ā* ⊗ 1_ā)(1_ā ⊗ R_a) = 1_ā`. The canonical unitary
@@ -97,8 +97,10 @@ Layer 5 instantiates the theory from subfactors and planar algebras.
 
 Develop the type decomposition of the Conventions: the orthogonal decomposition of every object into
 homogeneous parts, the vanishing of `Hom(a, b)` between homogeneous objects of different types, the
-vanishing of incompatible products, and `ā` of type `(j, i)` when a has type `(i, j)`. For
-homogeneous nonzero a and b with matching inner unit, prove `ab ≠ 0`.
+vanishing of incompatible products, and `ā` of type `(j, i)` when a has type `(i, j)` (the component
+subcategories of a multitensor category: Etingof–Gelaki–Nikshych–Ostrik, Remark 4.3.4, p. 69). For
+homogeneous nonzero a and b with matching inner unit, prove `ab ≠ 0`; route: `ā a` contains `1_j`
+through `R_ā`, so `ā(ab) ≅ (ā a)b` contains `b ≠ 0`.
 
 For every object a, construct a finite family of simple objects z, pairwise non-isomorphic, and
 isometries `v_(z,i) : z → a`, `1 ≤ i ≤ [a : z]`, with
@@ -106,20 +108,31 @@ isometries `v_(z,i) : z → a`, `1 ≤ i ≤ [a : z]`, with
 `v_(z,i)* v_(w,j) = 0` unless `(z,i) = (w,j)`, and `Σ_(z,i) v_(z,i) v_(z,i)* = 1_a`.
 
 Prove that the `v_(z,i)` for fixed z form an orthonormal basis of `Hom(z, a)` for the scalar inner
-product, and that every orthonormal basis arises this way. Identify `[a : z]` with
-`TauCeti.simpleMultiplicities a` at the class of z. Prove the following.
+product, and that every orthonormal basis arises this way. Being semisimple, C is abelian, and for
+simple z the number `[a : z]` is the multiplicity of the class of z in a:
+`TauCeti.finrank_hom_simple_eq_simpleMultiplicities`. That `[a : z]` depends only on the isomorphism
+classes and is additive in each variable is `TauCeti.simpleMultiplicities_eq_of_iso`,
+`TauCeti.simpleMultiplicities_biprod`, `TauCeti.finrank_hom_biprod` and `TauCeti.finrank_homTo_biprod`.
+Frobenius reciprocity on each side, `[ab : c] = [a : c b̄] = [b : ā c]` for all a, b, c, is the count
+of dimensions across the linear isomorphisms `TauCeti.tensorRightHomLinearEquiv` and
+`TauCeti.tensorLeftHomLinearEquiv` for the duals of CategoricalOperatorAlgebras CA2a (Longo–Roberts,
+Lemma 2.1). Prove the following.
 
-- `[a : z]` depends only on the isomorphism classes, is additive in each variable, and
-  `dim Hom(b, a) = Σ_z [a : z][b : z] = [b : a]`, a finite sum over simple classes.
+- `dim Hom(b, a) = Σ_z [a : z][b : z] = [b : a]`, a finite sum over simple classes.
 - `End(a) ≅ ∏_z M_([a:z])(ℂ)` as a *-algebra, through `T ↦ (v_(z,i)* T v_(z,j))_(i,j)`. In
   particular a is simple exactly when `dim End(a) = 1`.
-- Frobenius reciprocity on each side: `[ab : c] = [a : c b̄] = [b : ā c]` for all a, b, c.
 - Duality: `[ā : z̄] = [a : z]`.
-- For a simple a of type `(i, j)`, `1_i` has multiplicity one in `a ā`, and `1_j` in `ā a`.
+- For a simple a of type `(i, j)`, `1_i` has multiplicity one in `a ā`, and `1_j` in `ā a`; route:
+  `Hom(1_i, a ā) ≅ End(a)` by reciprocity (Longo–Roberts, the remark after Lemma 2.1).
+
+The decomposition by isometries and these statements are this roadmap's, from semisimplicity and the
+reciprocity above; duality uses the antilinear conjugation of morphisms (Longo–Roberts, Lemma 2.3).
 
 *Needs:* CategoricalOperatorAlgebras CA1a, CA2a; Tau Ceti `TauCeti.simpleMultiplicities`,
-`TauCeti.SimpleClasses`, `TauCeti.HasUnitarySplittings`; Mathlib `tensorRightHomEquiv`,
-`tensorLeftHomEquiv`.
+`TauCeti.SimpleClasses`, `TauCeti.HasUnitarySplittings`,
+`TauCeti.finrank_hom_simple_eq_simpleMultiplicities`, `TauCeti.simpleMultiplicities_eq_of_iso`,
+`TauCeti.simpleMultiplicities_biprod`, `TauCeti.finrank_hom_biprod`, `TauCeti.finrank_homTo_biprod`,
+`TauCeti.tensorRightHomLinearEquiv`, `TauCeti.tensorLeftHomLinearEquiv`.
 
 **Checks.**
 
@@ -133,17 +146,25 @@ product, and that every orthonormal basis arises this way. Identify `[a : z]` wi
 For the trace of the Conventions prove the following.
 
 - `Tr` is a faithful positive trace: `Tr(ST) = Tr(TS)` for `S : b → a` and `T : a → b`, and
-  `Tr(T*T) > 0` for `T ≠ 0`.
+  `Tr(T*T) > 0` for `T ≠ 0`. Positivity of the traces is CategoricalOperatorAlgebras CA2a; that the
+  traces of the balanced dual are tracial and faithful is Penneys, Fact 3.22 and Corollary 3.26 (with
+  Lemma 3.8), and s is faithful on `End(𝟙)`.
 - `d` is invariant under isomorphism, additive over direct sums and satisfies `d_ā = d_a`. It is
   multiplicative on homogeneous objects with matching inner unit. A simple object has `d ≥ 1`, with
-  equality exactly when `z z̄` is simple.
+  equality exactly when `z z̄` is simple (Longo–Roberts, §3: additivity before Lemma 3.6, Lemma 3.6, the
+  inequality `d ≥ 1` after it, Lemma 3.5, and `d(ρ̄) = d(ρ)` after Lemma 3.7; for the balanced dual of
+  a multitensor category, Penneys, Proposition 3.24 and Lemma 3.25).
 - In the decomposition of 1.1, `Tr(T) = Σ_z d_z tr(T_z)`, where `T_z` is the matrix block at z and tr
-  the ordinary matrix trace.
+  the ordinary matrix trace (Longo–Roberts, §3, the trace of a projection after Lemma 3.7).
 - For orthonormal bases `(v_i)` of `Hom(z, a)` and `(w_j)` of `Hom(z, b)`, the morphisms
   `d_z^(−1/2) v_i w_j* : b → a`, over all simple z, form an orthonormal basis of `Hom(b, a)` for
   the trace inner product.
 - For a positive `T ∈ End(a)` with `Tr(T) = 1`, if `d_z ≥ c > 0` for every simple constituent z of a,
   then `Tr(T²) ≤ 1/c`.
+
+The last two statements are this roadmap's. Routes: by traciality
+`Tr((v_i w_j*)* v_k w_l*) = δ_(i,k) δ_(j,l) d_z`; and since `tr(T_z²) ≤ (tr T_z)²` for the positive
+blocks, `Tr(T²) ≤ Σ_z (d_z tr T_z)²/d_z ≤ (1/c)(Σ_z d_z tr T_z)² = 1/c`.
 
 *Needs:* §1.1; CategoricalOperatorAlgebras CA2a; Tau Ceti `TauCeti.leftTrace`, `TauCeti.rightTrace`.
 
@@ -159,9 +180,11 @@ For the trace of the Conventions prove the following.
 Define `rptr_b` and `lptr_a` of the Conventions. Prove that they are positive linear maps, that they are
 bimodule maps over the endomorphisms of the remaining factor, that `rptr_(bc) = rptr_b ∘ rptr_c` and
 `lptr_(ab) = lptr_b ∘ lptr_a`, that left and right partial traces over disjoint factors commute, and that
-`Tr ∘ rptr_b = Tr = Tr ∘ lptr_a` on `End(ab)`. Compare `lptr` with `TauCeti.leftPartialTrace`, with the
-values `rptr_b(1_(ab)) = d_b 1_a` and `lptr_a(1_(ab)) = d_a 1_b` on homogeneous objects with matching
-inner unit.
+`rptr_b(1_(ab)) = d_b 1_a` and `lptr_a(1_(ab)) = d_a 1_b` on homogeneous objects with matching inner
+unit. For the `TauCeti.PivotalCategory` structure that the balanced dual induces (CategoricalOperatorAlgebras
+CA2a), `lptr_a` and `rptr_b` are the partial traces inside `TauCeti.leftTrace_tensorObj` and
+`TauCeti.rightTrace_tensorObj`; applying s to these gives `Tr ∘ rptr_b = Tr = Tr ∘ lptr_a` on `End(ab)`.
+The other properties are this roadmap's, from the interchange law, the conjugate equations and 1.2.
 
 Define the four bending maps
 
@@ -171,15 +194,20 @@ Define the four bending maps
   `T ↦ (R_b̄* ⊗ 1_c)(1_b̄ ⊗ T)`.
 
 Prove that each is a unitary for the trace inner products, with inverse the evident map of the other
-kind, and that each is natural in every variable. Deduce that every composite of bendings preserves the
-trace inner product. For homogeneous a of type `(i, j)`, bending the input of `End(a)` to the right
-gives a unitary `End(a) ≅ Hom(1_i, a ā)`.
+kind, and that each is natural in every variable. That the maps of each pair are mutually inverse is
+Frobenius reciprocity (Longo–Roberts, Lemma 2.1); that they preserve the trace inner products follows
+from the traciality of 1.2 and the conjugate equations. Deduce that every composite of bendings
+preserves the trace inner product. For homogeneous a of type `(i, j)`, bending the input of `End(a)` to
+the right gives a unitary `End(a) ≅ Hom(1_i, a ā)`.
 
 Define the rotation `ρ : Hom(𝟙, ab) → Hom(𝟙, b a)` by `ρ(t) = (R_ā* ⊗ 1_b ⊗ 1_a)(1_ā ⊗ t ⊗ 1_a) R_ā`. Prove
 that it is unitary, and that rotating `Hom(𝟙, a_1 ⋯ a_k)` successively past every letter is the
-identity.
+identity. For the relative commutants of a strongly Markov inclusion this is the periodicity of the
+rotation of the box spaces (Jones–Penneys, Corollaries 2.33 and 2.38); in C it follows from the
+conjugate equations of the Conventions with `R̄_a = R_ā`.
 
-*Needs:* §1.2; Tau Ceti `TauCeti.leftPartialTrace`.
+*Needs:* §1.2; CategoricalOperatorAlgebras CA2a; Tau Ceti `TauCeti.leftTrace_tensorObj`,
+`TauCeti.rightTrace_tensorObj`.
 
 **Checks.**
 
@@ -195,7 +223,10 @@ CategoricalOperatorAlgebras CA1a and CA2a. No other layer of this roadmap.
 
 ### 2.1 Shaded generators and alternating words
 
-Define a shaded generator as in the Conventions. Construct the words `W_(ε,j)` with their unitary
+Define a shaded generator as in the Conventions. It is the category side of the dictionary between
+2-shaded connected planar algebras and pivotal categories `C` with `𝟙 = 1_+ ⊕ 1_−`, both summands simple,
+and a generator `X = 1_+ X 1_−` (Penneys, Theorem 4.1 and the table after it); the constructions of this
+section are this roadmap's. Construct the words `W_(ε,j)` with their unitary
 concatenation `W_(ε,i+j) ≅ W_(ε,i) W_(ε′,j)`, where ε′ is the target of `W_(ε,i)`, and prove its
 associativity. Construct the unitary `(W_(ε,j))‾ ≅ W_(ε′,j)` given by reversal, with ε′ the target of
 `W_(ε,j)`, and its compatibility with concatenation. For a consecutive subword
@@ -207,7 +238,8 @@ Put `Y = X ⊕ X̄`. Construct the cup `R_Y : 𝟙 → Y Y` as the orthogonal su
 that it is a cup of sign +1 in the sense of `TauCeti.IsSignedCup`, that `R_Y* R_Y = δ 1_𝟙`, and that
 `1_ε Y^(⊗j) ≅ W_(ε,j)` unitarily, compatibly with concatenation. So `Y^(⊗j) ≅ W_(+,j) ⊕ W_(−,j)`, and
 there are no nonzero morphisms between the two summands. This is how both shadings are treated at
-once.
+once. In Suggested.lean, `word E Y j` is the word `E Y ⋯ Y` with j letters Y, bracketed to the left;
+with `E = 1_ε` it is `1_ε Y^(⊗j)`.
 
 *Needs:* §1.3; Tau Ceti `TauCeti.IsSignedCup`, `TauCeti.IsSignedCup.exactPairing`.
 
@@ -239,6 +271,16 @@ principal graphs. Prove the following.
 - The following are equivalent: `V_+` is finite; `V_−` is finite; the depths of the vertices of `Γ_+` are
   bounded; those of `Γ_−` are bounded. The generator then has finite depth, and the maximal depths of
   the two graphs differ by at most one.
+
+For a subfactor planar algebra these are the principal graphs whose loops index bases of the box
+spaces, and the odd vertices of the two graphs are matched by the contragredient map (Jones, Planar
+algebras I, Theorem 3.1.3; Jones, Quadratic tangles, §2.6, facts (iii), (iv) and (vi);
+Morrison–Penneys–Peters–Snyder, §2.2, the duality of a graph pair). Here the graphs are built in C
+with no finiteness assumed, and the statements are this roadmap's. Routes: the edge symmetry is
+Frobenius reciprocity (1.1; Longo–Roberts, Lemma 2.1) for the self-dual Y; the path count follows from
+1.1 by induction on j; the matching of odd vertices is conjugation (1.1), and the bound on the maximal
+depths follows from it, since every even vertex other than the root is adjacent to an odd vertex one
+step nearer the root.
 
 *Needs:* §§1.1, 2.1.
 
@@ -272,7 +314,13 @@ where G′ is the adjacency matrix of `Γ_(−σ)`. So left multiplication by A 
 graph is two-step right adjacency on the other. More generally, prove `[zb : c] = [b̄ z̄ : c̄]` for every z
 of type `(σ, σ)`. No isomorphism between the two graphs is assumed.
 
-*Needs:* §§2.1–2.2.
+The eigenvector relation is the dimension function of a graph pair, normalised at the root
+(Morrison–Penneys–Peters–Snyder, Definition 2.2; Jones, Quadratic tangles, §2.6(vii)). Here the
+statements of this section are this roadmap's. Routes: the matrix identities are 1.1 applied entry by
+entry; the eigenvector relation is `d_(xz) = d_x d_z` from 1.2; for left multiplication, conjugation (1.1)
+gives `[Ab : c] = [b̄ Ā : c̄]` with `Ā ≅ A`, and `b̄ A = b̄ X_σ X̄_σ` is read letter by letter on `Γ_(−σ)`.
+
+*Needs:* §§1.2, 2.1–2.2.
 
 **Checks.**
 
@@ -315,6 +363,13 @@ symbol. Prove the following.
 - **Dimension and partial traces.** `d_(f_(ε,j)) = D_j`. For `j ≥ 1`, closing the last letter of
   `f_(ε,j)/D_j` gives `f_(ε,j−1)/D_(j−1)`, and closing the first letter gives `f_(−ε,j−1)/D_(j−1)`.
 
+The facts about the projections are those of TemperleyLieb §§6.1 and 6.4 (characterisation, traces,
+partial traces and absorption) transported by Φ; the transport is this roadmap's. Route for the cap
+kernel: `f_j e_i = 0` for each generator, and `1 − f_j` lies in the left ideal the `e_i` generate,
+since every other diagram has a cap at two adjacent input points. In
+Suggested.lean, `capAt` is the cap at two adjacent letters of a word, and `IsJonesWenzlObject` says that
+an isometry into a word has the cap-kernel property.
+
 *Needs:* §§1.3, 2.1; TemperleyLieb §§3.1a, 4.4–4.7, 6.1, 6.4; Subfactors §§3.1–3.3; Tau Ceti
 `TauCeti.TemperleyLieb.jonesWenzl`, `TauCeti.TemperleyLieb.jonesWenzl_mul`,
 `TauCeti.TemperleyLieb.star_jonesWenzl`, `TauCeti.IsSignedCup.exactPairing`.
@@ -336,6 +391,11 @@ with the isometry from `f_(ε,j−1)` given by `√(D_(j−1)/D_j) (f_(ε,j) ⊗
 - `W_(ε,j)` is the orthogonal sum of copies of the `f_(ε,k)` with `k ≤ j` and `k ≡ j` mod 2, the number of
   copies being the number of j-step walks from 0 to k on the half-line `0, 1, 2, …`.
 
+The fusion rule is TemperleyLiebOperatorAlgebras §3.4 transported by Φ; the stated isometry has norm
+one because closing a letter of `f_(ε,j)` gives `(D_j/D_(j−1)) f_(ε,j−1)` (3.1). The three consequences
+are this roadmap's, by induction on j from the recursion and 2.3. Suggested.lean states the recursion
+as `nonempty_iso_strand_recursion`.
+
 *Needs:* §§2.3, 3.1; TemperleyLiebOperatorAlgebras §3.4; Mathlib `Polynomial.Chebyshev.S`.
 
 **Checks.**
@@ -347,15 +407,22 @@ with the isometry from `f_(ε,j−1)` given by `√(D_(j−1)/D_j) (f_(ε,j) ⊗
 
 Call X Temperley–Lieb at level j on the shading ε when `φ_(ε,j)` is surjective. Prove that this implies
 the same at every lower level on ε, and at level j on `−ε`. So the condition does not depend on the
-shading. Say that X has first discrepancy n when n is the least level at which it fails. A first
-discrepancy is always at least 1, and it is at least 2 exactly when X is simple.
+shading. Say that X has first discrepancy n when n is the least level at which it fails. In the
+language of subfactors, X is then `(n − 1)`-supertransitive and not n-supertransitive (Jones, Quadratic
+tangles, Definition 3.2.1; Morrison–Penneys–Peters–Snyder, §2.1). A first discrepancy is always
+at least 1, and it is at least 2 exactly when X is simple. In Suggested.lean, `IsTemperleyLiebAt` states
+the condition at a level as generation of the endomorphisms by the cup–caps.
 
-Suppose X has first discrepancy `n ≥ 2`. For both signs ε prove the following.
+Suppose that `n ≥ 2` and that X is Temperley–Lieb at every level below n. For both signs ε prove the
+following.
 
 - **Old objects.** If `i ≠ j`, `i ≡ j` mod 2 and `i + j < 2n`, then `Hom(f_(ε,i), f_(ε,j)) = 0`. In
   particular `Hom(f_(ε,n−2), f_(ε,n)) = 0`.
 - For `j < n`, `f_(ε,j)` is simple; those with different j of the same parity are not isomorphic.
 - The ball of radius `n − 1` around the root of `Γ_σ` is a path `f_(σ,0), …, f_(σ,n−1)` with single edges.
+
+Suppose now that X has first discrepancy `n ≥ 2`. For both signs ε prove the following.
+
 - **New elements.** Let `Q_ε` be the orthogonal complement of the image of `φ_(ε,n)` in
   `End(W_(ε,n))` for the trace inner product. Then `Q_ε ≠ 0`, and `t ∈ End(W_(ε,n))` lies in `Q_ε`
   exactly when the bent tensor in `Hom(1_ε, W_(ε,2n))` is killed by each of the 2n adjacent caps,
@@ -364,6 +431,19 @@ Suppose X has first discrepancy `n ≥ 2`. For both signs ε prove the following
 - **Rotation.** The rotation by one letter is a unitary `Q_ε → Q_(−ε)`, and its 2n-th power is the
   identity.
 - Put `B = dim End(f_(ε,n))`. Then `B = 1 + dim Q_ε ≥ 2`, and B does not depend on ε.
+
+For a subfactor planar algebra, the elements of `Q_ε` are the lowest-weight vectors of weight n, the
+vectors orthogonal to all lower weights being those killed by every cap (Jones, The annular structure of
+subfactors, Lemma 3.8 and Corollary 3.9; Jones, Quadratic tangles, §2.7); the rotation acts on the
+orthogonal complement of the Temperley–Lieb subspace (Jones, Quadratic tangles, §3.4); and `B − 1` is
+the n-th annular multiplicity (Jones, Quadratic tangles, Definition 3.3.1). In C these statements are
+this roadmap's. Routes: bending (1.3) identifies `Hom(W_(ε,i), W_(ε,j))` with the endomorphisms of a
+word of length `(i + j)/2 < n`, so every morphism there is Temperley–Lieb, and for `i ≠ j` every
+Temperley–Lieb diagram from i to j has a cup or a cap at adjacent points, which the Jones–Wenzl
+projections kill (3.1); a bent tensor is orthogonal to the Temperley–Lieb tensors exactly when every
+cap kills it, since each Temperley–Lieb tensor is `c* u` for a cap c and a tensor u with two letters
+fewer, all of which are Temperley–Lieb (the argument of Jones's Lemma 3.8); the rotation of 1.3
+permutes the 2n caps.
 
 *Needs:* §§1.3, 3.1, 3.2.
 
@@ -377,21 +457,29 @@ Suppose X has first discrepancy `n ≥ 2`. For both signs ε prove the following
 
 ### 3.4 The return formula and the dimension bound
 
-Suppose X has first discrepancy `n ≥ 2`, and let B be as in 3.3. Prove, for both signs, the
+Suppose that `n ≥ 2` and that X is Temperley–Lieb at every level below n. Prove, for both signs, the
 
-**Return formula.** `[f_(ε,n+1) : f_(ε,n−1)] = B − 1`.
+**Return formula.** `[f_(ε,n+1) : f_(ε,n−1)] = dim End(f_(ε,n)) − 1`.
 
 By 3.2, `[f_(ε,n) Y : f_(ε,n−1)] = [f_(ε,n+1) : f_(ε,n−1)] + 1`. By reciprocity and 3.2 the same number
-is `dim Hom(f_(ε,n−1) Y, f_(ε,n)) = dim End(f_(ε,n)) + dim Hom(f_(ε,n−2), f_(ε,n)) = B`.
+is `dim Hom(f_(ε,n−1) Y, f_(ε,n)) = dim End(f_(ε,n)) + dim Hom(f_(ε,n−2), f_(ε,n))`, and the last term
+is 0 by the old objects of 3.3. This derivation is this roadmap's. When X is Temperley–Lieb at level n
+as well, both sides are 0. Suggested.lean states the formula in this generality as
+`mult_jonesWenzl_add_one`.
 
-Deduce that `f_(ε,n−1)` is a direct summand of `f_(ε,n+1)`, with multiplicity `B − 1 ≥ 1`. Prove the
-following estimates for every simple constituent z of `f_(ε,n)`.
+When X has first discrepancy n, `dim End(f_(ε,n))` is the number B of 3.3. Deduce that `f_(ε,n−1)` is
+then a direct summand of `f_(ε,n+1)`, with multiplicity `B − 1 ≥ 1`. Prove the following estimates for
+every simple constituent z of `f_(ε,n)`.
 
 - `z` is adjacent to `f_(ε,n−1)` in `Γ_ε`, with exactly `[f_(ε,n) : z]` edges, and
   `d_z ≥ D_(n−1)/δ > D_n/δ²`.
 - If `T ∈ End(f_(ε,n))` is positive with `Tr(T) = 1`, then `Tr(T²)^(1/2) < δ/√D_n`.
 
-*Needs:* §§1.1, 1.2, 3.2, 3.3.
+Routes, this roadmap's: the edges from `f_(ε,n−1)` to z number `[f_(ε,n−1) Y : z] = [f_(ε,n) : z]` by 3.2
+and the old objects of 3.3, so the eigenvector relation of 2.3 gives `δ d_z ≥ D_(n−1)`, and
+`D_(n−1)/δ > D_n/δ²` by 3.2; the trace bound is the last statement of 1.2 with `c = D_(n−1)/δ`.
+
+*Needs:* §§1.1, 1.2, 2.3, 3.2, 3.3.
 
 **Checks.**
 
@@ -432,6 +520,13 @@ Prove the following.
   `((v_e ⊗ 1_ū) v_g)* (1_x ⊗ R_u) = √(d_y/d_x)` if `g = ē`, and 0 otherwise. The coefficient of `1_x ⊗ R_u` along a
   two-step path from x to `x′ ≠ x` is 0.
 
+For a finite connected bipartite graph with its Markov trace, the reversal weight and the cup
+coefficient are those of the Jones projections of the loop-algebra model (Jones–Penneys, Definition
+3.20). The statements here, for arbitrary multiplicities and possibly infinite graphs, are this roadmap's.
+Route: by 1.3, `v_ē* v_ē′ = (d_x/d_y) rptr_u(v_e v_e′*)`, a scalar on the simple x whose trace is
+`δ_(e,e′) d_y`; by the definition of the reversal the cup coefficient is `√(d_y/d_x) v_g* v_ē`. In
+Suggested.lean, `reverseEdge` is the reversed morphism, with the two dimensions as parameters.
+
 *Needs:* §§1.1–1.3, 2.1.
 
 **Checks.**
@@ -462,7 +557,13 @@ the same end y, and `T_x[b′, b] = 0` otherwise. Prove the following.
 - `Tr` is computed at any simple x with target the source of W: `d_x Tr(T) = Σ_b d_(end b) T_x[b, b]`.
 - `T = 0` as soon as `T_x = 0` for one such x.
 
-*Needs:* §4.1.
+For a subfactor planar algebra the box spaces have bases indexed by loops on the principal graphs, and
+the trace weighs a loop by the dimension at its middle vertex (Jones, Quadratic tangles, §2.6, facts
+(iii) and (vii); for the loop-algebra model of a finite graph, Jones–Penneys, Definition 3.17). The
+statements here are this roadmap's. Routes: induction on the length of W from 4.1; the trace formula is
+1.2 applied to `1_x ⊗ T`, whose trace is `d_x Tr(T)`.
+
+*Needs:* §§1.2, 4.1.
 
 **Checks.**
 
@@ -493,7 +594,19 @@ over all paths a labelled by L ending at the start of b and all paths c labelled
 The sum is finite, and the statement is linear in T; no positivity is assumed. For T positive every term
 is nonnegative.
 
-*Needs:* §§1.3, 4.1, 4.2.
+In the loop-algebra model of a finite connected bipartite graph with its Markov trace, the right
+statement is the formula for the conditional expectation (Jones–Penneys, Proposition 3.19). The
+statements here, for arbitrary multiplicities and dimensions, are this roadmap's. Routes: in the right
+statement both sides are `Tr` of the compression `(v_b* ⊗ 1_u)(1_x ⊗ T)(v_b ⊗ 1_u)` of T to `y u`,
+computed by 1.2 in the edge basis at y and by 1.3 through `rptr_u`; in the left statement each edge a
+is the reversal of an edge from x labelled ū (4.1), the weights combine as `d_w · (d_x/d_w) = d_x`, and
+the completeness of the edge basis at `x ū` turns the sum into `lptr_u`; the marginal theorem follows by
+applying the one-letter statements letter by letter, first on R and then on L, through the outside
+identities of 4.2. Suggested.lean states the left statement as `sum_smul_leftMarginal`, with
+`leftClose` the closing of the first letter, for an arbitrary orthonormal edge family and arbitrary
+positive weights.
+
+*Needs:* §§1.2, 1.3, 4.1, 4.2.
 
 **Checks.**
 
@@ -515,6 +628,11 @@ for each labelled loop separately. Prove the corresponding statement for moving 
 number of letters. The total mass `Σ_(x,ℓ) d_x² |t_x(ℓ)|²` over `V_σ` equals `Σ_x d_x² ‖t‖²`, over the x with
 target the source of W. It is infinite for `t ≠ 0` when there are infinitely many such x, and no statement
 here assumes that it is finite.
+
+These statements are this roadmap's. Route: expand `1_y ⊗ ρ(t)` in the path basis at y; the cup of ρ
+contributes `√(d_x/d_y)` on the path `ē e` by the cup formula of 4.1, and expressing `v_e` through the
+reversal of `ē` contributes the same factor again. The total mass is `Σ_ℓ |t_x(ℓ)|² = t* t` at each x,
+by the completeness of the path basis (4.2).
 
 *Needs:* §§1.3, 4.1, 4.2.
 
@@ -541,7 +659,12 @@ positive element of `End(W_(ε′,k))` with `Tr(LL*) = 1` and `f_(ε′,k) LL* =
 `LL* = f_(ε′,k)/D_k`, so that the mass of the loops with a given path b on the arc is
 `w_(f_(ε′,k))(b)/D_k`, independently of t. For `k = n` prove `Tr((LL*)²)^(1/2) < δ/√D_n`.
 
-*Needs:* §§3.1, 3.3, 3.4, 4.3, 4.4.
+These statements are this roadmap's. Routes: the first identity is the marginal theorem of 4.3 for
+`T = LL*`, whose entries are the sums over k by the bending of 1.3, and `Tr(LL*) = ‖t‖²` because bending
+is unitary; L is killed by the caps along the arc, so `f_(ε′,k) LL* = LL*` by the cap kernel of 3.1; for
+`k < n`, `End(f_(ε′,k)) = ℂ f_(ε′,k)` by 3.3; for `k = n` the bound is the trace estimate of 3.4.
+
+*Needs:* §§1.3, 3.1, 3.3, 3.4, 4.3, 4.4.
 
 **Checks.**
 
@@ -569,6 +692,10 @@ deduce that `S_x[c c̄, b b̄] ≥ 0` for all b and c, and for every x the finit
 `Σ_(b,c) √(d_y/d_x) √(d_z/d_x) T_y[b̄ c, b̄ c] ξ_b η_c ≤ ‖S_x‖ ‖ξ‖ ‖η‖` for real vectors ξ and η indexed by the paths
 from x labelled by A and by B.
 
+These statements are this roadmap's. Routes: the entries follow from the cup formula of 4.1, applied
+letter by letter to `R_A` and `R_B`, and the outside identities of 4.2; `T ↦ S` is a composite of the
+bendings of 1.3, hence unitary.
+
 *Needs:* §§1.3, 4.1, 4.2.
 
 **Checks.**
@@ -595,7 +722,9 @@ bimodules. Identify the following with the corresponding data of Subfactors 5.1 
 - `End(W_(+,j))` with `P_(j,+) = N′ ∩ M_(j−1)` and `End(W_(−,j))` with `P_(j,−) = M′ ∩ M_j`, for `j ≥ 1`, by
   *-isomorphisms compatible with adding letters on either side. Under them `Tr` is `δ^j` times the
   normalised trace, `φ_(+,j)` is the Temperley–Lieb action of the Jones tower, and `rptr` of the last letter
-  is δ times the trace-preserving expectation.
+  is δ times the trace-preserving expectation. These are the planar-algebra structure maps of the
+  relative commutants (Jones, Planar algebras I, Theorem 4.2.1 (i), (ii) and (iv)). The other
+  identifications of this section are this roadmap's, made on the data of Subfactors §§5.1 and 5.2.
 - `Γ_+` and `Γ_−` with the principal and dual principal graphs, and `(d_x)` with the dimension vector
   normalised at the root.
 - Finite depth of X with finite depth of `N ⊆ M`.
@@ -622,7 +751,9 @@ and generator that CategoricalOperatorAlgebras CA2b attaches to it. Prove that X
 inclusion, bending and rotation tangles, and that the image of `φ_(ε,j)` is spanned by the Temperley–Lieb tangles.
 Deduce the return formula for P when `δ ≥ 2`. For the planar algebra of an extremal finite-index
 subfactor prove that the resulting `(C, X)` is unitarily equivalent to that of 5.1, by an equivalence
-carrying X to X and preserving balanced duals.
+carrying X to X and preserving balanced duals. The correspondence is Penneys, Theorem 4.1 with the table
+after it, and the planar algebra of an extremal subfactor is that of Jones, Planar algebras I, Theorem
+4.2.1; the comparisons stated here are this roadmap's.
 
 *Needs:* §§3.3, 3.4, 5.1; Subfactors §§6.1, 6.4; CategoricalOperatorAlgebras CA2b.
 
@@ -659,6 +790,11 @@ It leaves the following to named roadmaps.
   norms and amenability belong to Subfactors 5.2. This roadmap makes no statement about `‖Γ_σ‖`.
 - Graph planar algebras and embedding theorems, which organise loops on a finite graph into a planar
   algebra, belong to Subfactors 7.1–7.3.
+- For an unshaded factor planar algebra, the rooted principal graph with its reciprocity, local
+  finiteness and eigenvector relation, the orthonormal loop bases fixed by the reciprocity involution,
+  the extremum weights `√(μ(w)/μ(v))` and the trace-preserving planar embedding belong to
+  CategoricalOperatorAlgebras CA8. This roadmap treats a shaded generator, whose letters X and X̄ are not
+  isomorphic, and states formulas for path entries rather than a planar embedding.
 - F-symbols, which compare tree bases of a finite fusion category, belong to
   PresentationsOfMonoidalCategories.
 
@@ -676,8 +812,14 @@ for principal graphs.
 
 - Dagger and C*-categories: `TauCeti.DaggerCategory`, `TauCeti.DaggerMonoidalCategory`,
   `TauCeti.CStarCategory`, `TauCeti.HasUnitarySplittings`, `TauCeti.IsSignedCup`.
-- Semisimple categories: `TauCeti.SimpleClasses`, `TauCeti.simpleMultiplicities`.
-- Traces: `TauCeti.leftTrace`, `TauCeti.rightTrace`, `TauCeti.leftPartialTrace`.
+- Semisimple categories, for the abelian structure of the semisimple category C: `TauCeti.SimpleClasses`,
+  `TauCeti.simpleMultiplicities`, `TauCeti.finrank_hom_simple_eq_simpleMultiplicities`,
+  `TauCeti.simpleMultiplicities_eq_of_iso`, `TauCeti.simpleMultiplicities_biprod`; and, for the
+  finite-dimensional morphism spaces of C, `TauCeti.finrank_hom_biprod`, `TauCeti.finrank_homTo_biprod`.
+- Frobenius reciprocity as linear isomorphisms: `TauCeti.tensorRightHomLinearEquiv`,
+  `TauCeti.tensorLeftHomLinearEquiv`.
+- Traces: `TauCeti.leftTrace`, `TauCeti.rightTrace`, and their partial-trace decompositions
+  `TauCeti.leftTrace_tensorObj`, `TauCeti.rightTrace_tensorObj` for a `TauCeti.PivotalCategory`.
 - Temperley–Lieb: `TauCeti.TemperleyLieb.jonesWenzl` with its characterisation, `TauCeti.qInt`.
 
 ### From CategoricalOperatorAlgebras
@@ -702,14 +844,22 @@ for principal graphs.
 
 ## References
 
-- R. Longo, J. E. Roberts, *A theory of dimension*, K-Theory 11 (1997), 103–159. Standard solutions, dimension
-  and trace.
-- D. Penneys, *Unitary dual functors for unitary multitensor categories*, Higher Structures 4 (2020), 22–56.
+- R. Longo, J. E. Roberts, *A theory of dimension*, K-Theory 11 (1997), 103–159; arXiv:funct-an/9604008,
+  whose numbering is cited. Standard solutions, dimension and trace.
+- D. Penneys, *Unitary dual functors for unitary multitensor categories*, Higher Structures 4 (2020), 22–56;
+  arXiv:1808.00323, whose numbering is cited.
+- P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*, Mathematical Surveys and Monographs
+  205, American Mathematical Society, 2015. Component subcategories of a multitensor category.
 - V. F. R. Jones, *Planar algebras I*, arXiv:math/9909027.
 - V. F. R. Jones, *The annular structure of subfactors*, in Essays on geometry and related topics, Monogr.
-  Enseign. Math. 38 (2001), 401–463. New elements killed by all caps, and their rotation.
-- H. Wenzl, *On sequences of projections*, C. R. Math. Rep. Acad. Sci. Canada 9 (1987), 5–9.
+  Enseign. Math. 38 (2001), 401–463; arXiv:math/0105071, whose numbering is cited. New elements killed by
+  all caps.
+- V. F. R. Jones, *Quadratic tangles in planar algebras*, Duke Math. J. 161 (2012), 2257–2295;
+  arXiv:1007.1158, whose numbering is cited. Supertransitivity, lowest-weight vectors, annular
+  multiplicity and the rotation.
 - V. F. R. Jones, D. Penneys, *The embedding theorem for finite depth subfactor planar algebras*, Quantum Topol. 2
-  (2011), 301–337. Loop bases and the vertex weights.
-- F. M. Goodman, P. de la Harpe, V. F. R. Jones, *Coxeter graphs and towers of algebras*, MSRI Publications 14,
-  Springer, 1989. Path algebras of towers.
+  (2011), 301–337; arXiv:1007.3173, whose numbering is cited. Loop algebras, their traces and expectations,
+  and the rotation.
+- K. Morrison, D. Penneys, E. Peters, N. Snyder, *Subfactors of index less than 5, part 2: triple points*,
+  Internat. J. Math. 23 (2012), 1250016; arXiv:1007.2240, whose numbering is cited. Supertransitivity and
+  the dual data of a pair of principal graphs.
