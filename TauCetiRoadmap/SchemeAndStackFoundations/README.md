@@ -2694,7 +2694,9 @@ following.
   `(f_*M)^∨ ≅ f_*(M^∨ ⊗ ω_f)` naturally in finite locally free `M` on `X`;
   `ω_{g∘f} ≅ ω_f ⊗ f^*ω_g` for a second such morphism `g : Y → Z`; `ω_f ≅ O_X` when `f` is an
   isomorphism; and `ω_f` is coherent when `Y` is locally noetherian. No noetherian hypothesis enters
-  the first four statements.
+  the first four statements. For `Y` noetherian, `ω_f` is §2.20's relative dualising module
+  *relativeDualizingModule* in relative dimension 0; this section states the duality over any base
+  and without the derived category.
 
 Route for *affineProjectionFormula*: affine opens form a basis of `Y`, so it suffices that the
 morphism is bijective on sections over every affine open `V = Spec A` of `Y`. There `f⁻¹V = Spec B`
@@ -6902,8 +6904,10 @@ which needs only a separably closed field), with stalk functor `p^{−1}` left a
 skyscraper functor `p_*` (Mathlib
 `CategoryTheory.GrothendieckTopology.Point.skyscraperSheafAdjunction`). For an abelian sheaf `F` on
 `X_ét` define *etaleGodement* `G(F) = ∏_{p ∈ P(X)} p_*p^{−1}F` with unit `η : F → G(F)`. The
-augmented cosimplicial object `F → G(F) ⇉ G²(F) ⋯` has coface maps built from `η`, and its
-differential is the alternating sum of the cofaces. Prove:
+augmented cosimplicial object `F → G(F) ⇉ G²(F) ⋯` has coface maps
+`d^i = G^i(η_{G^{n−i}(F)}) : G^n(F) → G^{n+1}(F)`, `0 ≤ i ≤ n`, and its differential is the
+alternating sum of the cofaces. The same formulas define `G(𝒢)`, `η` and the cofaces for a sheaf
+of sets or of groups `𝒢`, as morphisms of sheaves of sets or of groups. Prove:
 
 - *etaleGodement_resolution*: `η` is a monomorphism and the augmented cosimplicial object is exact.
 - *etaleGodement_acyclic*: for `n ≥ 1`, `G^n(F)` is acyclic for `Γ(U, −)` on every étale `U → X`.
@@ -6912,14 +6916,17 @@ differential is the alternating sum of the cofaces. Prove:
   iterated-cokernel form of the resolution, Tau Ceti's `CategoryTheory.NatTrans.resolution` of `η`
   (`CategoryTheory.NatTrans.quasiIso_toResolution_app`).
 - *etaleGodement_groups*: for a sheaf of groups `𝒢` (for instance `GL_I(O_X)` or `𝔾_m`), a
-  1-cocycle of the Godement object of `𝒢` is étale-locally a coboundary.
+  1-cocycle of the Godement object of `𝒢`, a section `g` of `G²(𝒢)` over an étale `U → X` with
+  `d¹g = d⁰g · d²g`, is étale-locally a coboundary `g = d⁰h · (d¹h)⁻¹` with `h` a section of
+  `G(𝒢)`.
 - *etaleGodement_functorial*: for `f : Y → X`, the map `f^{−1}G_X(F) → G_Y(f^{−1}F)` given by
   projection onto the factors indexed by `f ∘ q`, `q ∈ P(Y)`, makes the construction strictly
   functorial: `(g ∘ f)^* = f^* ∘ g^*` on the Godement complexes.
 - *etaleGodement_pointSystem*: let `P′` be a set of morphisms `Spec Ω → X` with `Ω` separably closed
   meeting every point of `X` (for instance one over a separable closure of each residue field, Tau
-  Ceti's `TauCeti.AlgebraicGeometry.Scheme.GeometricPoint.ofPoint`). The four statements above hold
-  for `G′ = ∏_{p ∈ P′}`. For `P″ ⊆ P′`, both meeting every point, the projection `G_{P′} → G_{P″}`
+  Ceti's `TauCeti.AlgebraicGeometry.Scheme.GeometricPoint.ofPoint`). The first four statements
+  (resolution, acyclicity, cohomology and local triviality of 1-cocycles) hold for
+  `G′ = ∏_{p ∈ P′}`. For `P″ ⊆ P′`, both meeting every point, the projection `G_{P′} → G_{P″}`
   induces the identity on cohomology; this applies to `P(X) ⊆ P(X) ∪ P′` and to
   `P′ ⊆ P(X) ∪ P′`.
 - *etaleGodement_structureSheaf*: `Γ(X, G(O_X)) = ∏_p O^sh_{X,p}`, the product of the strict
@@ -7003,7 +7010,7 @@ Prove:
 - (a) *topCohomology_rightExact*: on a noetherian topological space of dimension at most `e`,
   `H^e(X, −)` is right exact on abelian sheaves, and a morphism of abelian sheaves whose cokernel is
   supported on a closed subset of dimension less than `e` is surjective on `H^e`.
-- (b) *eulerChar_sub_of_finiteSupport*: on `X` proper over a field `k` with `dim X ≤ 1`, an injective
+- (b) *eulerChar_sub_of_finiteSupport*: on `X` proper over a field `k`, an injective
   morphism `A → B` of coherent modules whose cokernel has finite support satisfies
   `χ(B) − χ(A) = dim_k H⁰(B/A) ≥ 0`.
 - (c) *generically_bijective_cohomology*: let `X` be irreducible and proper over a field, `A`, `B`
