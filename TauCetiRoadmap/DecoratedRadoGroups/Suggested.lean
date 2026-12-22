@@ -387,9 +387,9 @@ theorem exists_isProfiniteExteriorSquare (A : Type u) [AddCommGroup A] [Topologi
       IsProfiniteExteriorSquare A W b :=
   sorry
 
-/-- A profinite group is **free on its abelianization** (KP p. 20, 4.5) when inflation
-`H²(G^ab, ℚ/ℤ) → H²(G, ℚ/ℤ)` vanishes: every locally constant `2`-cocycle of `G^ab` with values in
-`ℚ/ℤ` (trivial action) becomes a coboundary of a locally constant cochain on `G`. -/
+/-- A profinite group is **free on its abelianization** (KP §4.1 before Prop. 4.5, 4.5) when
+inflation `H²(G^ab, ℚ/ℤ) → H²(G, ℚ/ℤ)` vanishes: every locally constant `2`-cocycle of `G^ab` with
+values in `ℚ/ℤ` (trivial action) becomes a coboundary of a locally constant cochain on `G`. -/
 def IsFreeOnAbelianization (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] :
     Prop :=
   ∀ c : TopologicalAbelianization G → TopologicalAbelianization G → AddCircle (1 : ℚ),
