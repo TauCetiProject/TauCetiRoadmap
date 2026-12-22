@@ -1842,6 +1842,13 @@ their clutching, cutting and stabilization, contraction descent, postcomposition
   finite separable extension.
 - StableReductionPartII §§1.2–1.3 consume §8.8: very ampleness of `ω^{⊗3}` and vanishing of
   `H¹(ω^{⊗n})` for `n ≥ 2` on every geometric stable fibre, for its tricanonical Hilbert comparison.
+- ResolutionInPositiveCharacteristic §§8.1, 8.2 and 9.1–9.4 consume §2.9: H-projective and
+  H-quasi-projective morphisms in the statements of its resolutions, models and compactifications,
+  (a) for properness, (b) and (c) for compositions, base changes and the passage between
+  projectivity over a field and H-projectivity, (d) for the H-projectivity of its resolution of a
+  projective variety, and the closed immersion of (e) for its very ample sheaf of an H-projective
+  embedding. ResolutionInPositiveCharacteristic §8.2 also uses the relative `Proj` of §2.5, its
+  base change with the twisting sheaves and its comparison over an affine base.
 
 ## Scope and ownership
 
