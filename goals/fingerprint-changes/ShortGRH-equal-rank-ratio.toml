@@ -1,0 +1,47 @@
+[[section]]
+key = "DeterminantsOfThetaLiftChains.3.6"
+from_fp = "e9d7c90c4e93"
+to_fp = "54e1beb1393d"
+fp_rule = 1
+kind = "strengthened"
+note = "Statement (b) is unchanged; the image of the cone integral (a) is dropped, and the section no longer rests on SiegelWeilAndRallisFormulasOnUnitaryGroups 6.9, which is removed."
+
+[[section]]
+key = "DeterminantsOfThetaLiftChains.3.7"
+from_fp = "6daed6e3f344"
+to_fp = "31bfdc5a1ddb"
+fp_rule = 1
+kind = "strengthened"
+note = "Another statement: vanishing on the multiples of determinant vectors descends, in place of vanishing on all Schwartz vectors."
+
+[[section]]
+key = "DeterminantsOfThetaLiftChains.3.8"
+from_fp = "8f9407d12f74"
+to_fp = "fc52149f405c"
+fp_rule = 1
+kind = "strengthened"
+note = "Statement (a) is for every space H + X that splits over W by an adapted splitting, not only for X = W."
+
+[[section]]
+key = "ShortGRH.A"
+from_fp = "3682abaeb546"
+to_fp = "52914166b1aa"
+fp_rule = 1
+kind = "editorial"
+note = "The opening names the community continuation of the formal proof, which four sections cite."
+
+[[section]]
+key = "SiegelWeilAndRallisFormulasOnUnitaryGroups.6.7"
+from_fp = "26099114d373"
+to_fp = "761862ea3f28"
+fp_rule = 1
+kind = "strengthened"
+note = "The determinant vectors of every pair and their cone integrals, in place of one test vector on a hyperbolic plane."
+
+[[roadmap]]
+roadmap = "SiegelWeilAndRallisFormulasOnUnitaryGroups"
+kind = "editorial"
+fp_rule = 1
+sections = 47
+digest = "bde8828356d8ef84f5c120dd29e1fab33a633d2d4a05ab15c6b3d6ec753af66a"
+note = "The opening material and the introduction of Layers 6 and 7 no longer mention the removed 6.9 and 7.4; the statements of these sections are unchanged."

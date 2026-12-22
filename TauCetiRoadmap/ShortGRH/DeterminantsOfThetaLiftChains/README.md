@@ -674,79 +674,81 @@ on the Levi subgroup `GL₁(𝔸_E) × U(W₀)(𝔸)` of `H`, does not depend on
 *Origin:* particular to this proof: the exchange identity on standard data descends from `(W ⊕ H^p, V′, U)` to
 `(W, V, U)`, with the same size function `ℓ`. The constant term of a theta integral along an isotropic line, with its
 cone maps, is ThetaKernelsForUnitaryDualPairs §5.7c in the library; the form used here is for standard row data at the
-places of a split tame character and carries the continuation of the Tate integral of that character.
+places of a split tame character, with the size of its constant.
 
-*Method of the formal proof:* one plane at a time: replace `V′` by a space with the same signs that splits over `V`, and
-take the constant term along the new isotropic line. A cone integral of the real vector (an integral over the maximal
-compact subgroup and the archimedean scalings) has the theta integrals of the smaller pair times a positive analytic
-factor; according to the sign of `rank V − rank W/2` the constant term is read on one or the other side of Poisson's
-formula.
+*Method of the formal proof:* that of [CommunityProof] (References), one plane at a time: replace `V′` by a space with
+the same signs that splits over `V`, and take the constant term along the new isotropic line on both sides of the
+identity. On the large side it is a constant of size `C·L♯` times the theta integral of the smaller pair at the cone
+integral of the real vector (an integral over the maximal compact subgroup and the archimedean scalings); according to
+the sign of `rank V − rank W/2` it is read on one or the other side of Poisson's formula, so that only L-values at
+points `≥ 1` occur. On the small side it is the theta integral at the zero term of the real vector. The recursion of the
+products `L_*` absorbs the factor `L♯`.
 
-(a) Let `W′ = W ⊕ H` and `V′ = V ⊕ H` with adapted splittings, `rank W` even. There is a positive real-analytic function
-`B` on `ℝ` such that every Schwartz `v` for `(W, V)` has a Schwartz `v′` for `(W′, V′)` whose cone integral at `z > 0`
-has, for every split tame `𝔠` of weight `μ`, every standard row datum and every point, the theta integral `B(z)` times
-that of `v`. Here the cone integral of `v′` at `z` (for the weight `μ`) is the vector for `(W, V)` given by the integral,
-over `k` in the maximal compact subgroup of `U(V′)` at the infinite places and over the archimedean ideles
-`a ∈ (E ⊗ ℝ)^×`, of `∏_τ (a_τ/|a_τ|)^{2μ(τ)}·|a|^z` times the term at `a` of `k·v′` along the isotropic line of the
-splitting of `V′` (the real Tate integral of `v′` over the cone of the isotropic vectors `k⁻¹xa`, `x` spanning that line).
+The section has one statement, which keeps its label (b); the label (a) belonged to a statement on the image of the
+cone integral, which the route does not use, and it is not used again.
 
 (b) Let `A` split `W′` as `W` plus `p ≥ 1` hyperbolic planes (adapted), `rank W` even, `V′` with `p` more negative signs
 than `V`, and `rank U + rank V = rank W`, `rank U + rank V′ = rank W′`. If the exchange identity on standard data holds
 for `(W′, V′, U)` at `(x, y)` with `ℓ`, then it holds for `(W, V, U)` at some `x₀` and the zero term of `y` along `A`,
 with the same `ℓ`.
 
-*Needs:* 3.1, 3.5; SiegelWeilAndRallisFormulasOnUnitaryGroups §§6.8, 6.9 (the constant term along an added line. Let adapted splittings split a hyperbolic
-plane off `W′` over `W` and off `V′` over `V`, `rank W` even, `e = rank V − rank W/2`, and fix the weight `μ`. There are
-two positive numbers `C₊`, `C₋`, free of the character, such that for every split tame character `𝔠 = (ν, S)` of weight
-`μ` there are complex numbers `ε₊`, `ε₋` of these moduli with the following property. For every Schwartz vector `v` for
-`(W′, V′)`, every integral matrix `y` at `S` and every point `(u, g)` of the Levi subgroup `GL₁(𝔸_E) × U(W)(𝔸)` with
-`u = 1` or `rank V = rank W`, there is a function `𝒵`, analytic on the real line, such that the constant term along the
-line of `W′`, at `(u, g)`, of the theta integral of `(W′, V′)` on the datum of `v` and `y` is `𝒵(e + 1)`, and for real
-`x ≥ 1`, `𝒵(x) = ε₊·|κ|^x·∏_{w∈S} q_w^{x−1/2}·L^S(x, ν)·I₊(x)` and
-`𝒵(1 − x) = ε₋·|κ|^x·∏_{w∈S} q_w^{x−1/2}·L^S(x, ν)·I₋(x)`, where `κ` is the idele of the Weil data and `I_±(x)` is the
-theta integral `I_large` of `(W, V)` at `g` on the standard row datum of `y` with real part the cone integral of `v`
-with exponent `x`, taken on one or the other side of Poisson's formula. The functional equation in absolute
-values, a consequence at real points of Hecke's functional equation for the base change of the character:
-for an integer `k₀ ≥ 0` with `k₀ ≤ μ(τ)` at every `τ`, there is a function `C`, positive on `1 ≤ z < k₀ + 1`
-and free of the character, such that for every split tame `(ν, S)` of weight `μ` the function `L^S(x, ν)`
-of `x ≥ 1` extends to an analytic function of real `x > −k₀`, with no zero at the integers `j > −k₀`, and
-`|L^S(1 − z, ν)|·∏_{w∈S} q_w^{1/2−z} = C(z)·|L^S(z, ν)|·∏_{w∈S} q_w^{z−1/2}` for real `1 ≤ z < k₀ + 1`;
-[ShortProof] `Lib/SiegelWeil/Tower/LargeSideConstantTerm.lean` (`New.Exchange.exists_zetaIntegral`, with the unfolding
-`New.Exchange.exists_planeConstantTerm_eq_integral`), `Lib/SiegelWeil/Tower/FunctionalEquation.lean`
-(`New.Exchange.exists_analytic_extension_functional_equation`, `New.Exchange.exists_analytic_extension_ne_zero`));
-AdelicUnitaryGroupsAndAlgebraicModularForms §3.5, WeilRepresentationsOnBanachSpacesOfData §5.1 (every isotropic frame
-of a hermitian space `V` over the CM field is part of a splitting: a rational `n × p` matrix `k` with a left inverse and
-`k^H J k = 0` is the isotropic frame of a splitting of `V` into dual isotropic frames and a complement `V₀`. Every
-splitting has adapted points: for each `t ∈ GL_p(𝔸_E)` there is a point `γ` of the adelic group such that `γ⁻¹`
-carries the frames, scaled by `t`, to a matrix with orthonormal columns at the infinite places and integral entries at
-the finite places).
+*Needs:* 3.1, 3.5; SiegelWeilAndRallisFormulasOnUnitaryGroups §§6.2, 6.8 (the constant term along an added line. Let
+adapted splittings split a hyperbolic plane off `W′` over `W` and off `V′` over `V`, `rank W` even,
+`e = rank V − rank W/2`, and fix the weight `μ`. There are two positive numbers `C₊`, `C₋`, free of the character, such
+that for every split tame character `𝔠 = (ν, S)` of weight `μ` there are complex numbers `ε₊`, `ε₋` of these moduli with
+the following property. For every Schwartz vector `v` for `(W′, V′)`, every integral matrix `y` at `S` and every point
+`(u, g)` of the Levi subgroup `GL₁(𝔸_E) × U(W)(𝔸)` with `u = 1` or `rank V = rank W`, there is a function `𝒵`, analytic
+on the real line, such that the constant term along the line of `W′`, at `(u, g)`, of the theta integral of `(W′, V′)`
+on the datum of `v` and `y` is `𝒵(e + 1)`, and for real `x ≥ 1`, `𝒵(x) = ε₊·|κ|^x·∏_{w∈S} q_w^{x−1/2}·L^S(x, ν)·I₊(x)`
+and `𝒵(1 − x) = ε₋·|κ|^x·∏_{w∈S} q_w^{x−1/2}·L^S(x, ν)·I₋(x)`, where `κ` is the idele of the Weil data and `I_±(x)` is
+the theta integral `I_large` of `(W, V)` at `g` on the standard row datum of `y` with real part the cone integral of `v`
+with exponent `x`, taken on one or the other side of Poisson's formula. The constants are nonzero, because
+`L^S(x, ν) ≠ 0` for real `x ≥ 1`; [CommunityProof] `Lib/SiegelWeil/Tower/LargeSideConstantTerm.lean`
+(`New.Exchange.exists_zetaIntegral`, with the unfolding `New.Exchange.exists_planeConstantTerm_eq_integral`, and
+`New.Exchange.exists_planeConstantTerm_eq_thetaLarge`), `Lib/SiegelWeil/Tower/FiniteTateIntegral.lean`
+(`New.Exchange.lSharp_pos`)); AdelicUnitaryGroupsAndAlgebraicModularForms §3.5, WeilRepresentationsOnBanachSpacesOfData
+§5.1 (every isotropic frame of a hermitian space `V` over the CM field is part of a splitting: a rational `n × p` matrix
+`k` with a left inverse and `k^H J k = 0` is the isotropic frame of a splitting of `V` into dual isotropic frames and a
+complement `V₀`. Every splitting has adapted points: for each `t ∈ GL_p(𝔸_E)` there is a point `γ` of the adelic group
+such that `γ⁻¹` carries the frames, scaled by `t`, to a matrix with orthonormal columns at the infinite places and
+integral entries at the finite places).
 
-[ShortProof], `New/Determinant/Exchange/ConeImage.lean` (`New.Exchange.exists_thetaLarge_cone_eq_mul`);
-`New/Determinant/Exchange/RemovingPlanes.lean` (`New.Exchange.exists_rowColExchangeIdentity_removing_planes`,
+[CommunityProof], `New/Determinant/Exchange/RemovingPlanes.lean`
+(`New.Exchange.exists_rowColExchangeIdentity_removing_planes`, `New.Exchange.exists_isBaseAdapted`,
 `New.Exchange.exists_thetaLarge_thetaSmall_eq_circle_mul`)
 
 ### 3.7 Vanishing descends along hyperbolic planes
 
-*Origin:* particular to this proof: a descent of vanishing. If every integral `I_large` of the pair enlarged by `j`
-hyperbolic planes is zero, for all Schwartz vectors and all standard row data, then the same holds for the pair itself.
+*Origin:* particular to this proof: a descent of vanishing on determinant vectors. If the integral `I_large` of the pair
+enlarged by `j` hyperbolic planes is zero at all multiples of determinant vectors and all standard row data, then the
+same holds for the pair itself.
 
-*Method of the formal proof:* remove one plane at a time. For the vectors built in 3.6 (a), take the constant term of
-the larger theta integral along the added isotropic line. It is a Tate integral in an auxiliary real variable, and
-its continuation to the point `rank V − rank W/2 + 1`, which is at least `1 − k₀`, is the integral for `(W, V)`
-multiplied by local and archimedean factors that are not zero at that point; so vanishing above forces vanishing
-below.
+*Method of the formal proof:* that of [CommunityProof] (References): remove one plane at a time, after a change of the
+larger spaces for ones with the same signs that split over the smaller ones. Every multiple of a determinant vector of
+the smaller pair is the cone integral, with any positive exponent and on either side of Poisson's formula, of a multiple
+of a determinant vector of the larger pair. For that vector the constant term of the larger theta integral along the
+added isotropic line is a constant of size `C·L♯(z + 1)`, `z ≥ 0` an integer, times the theta integral of `(W, V)`, the
+side of Poisson's formula being chosen by the sign of `rank V − rank W/2`. The constant is not zero, since only a value of
+the L-function at a point `≥ 1` occurs in it; so vanishing above forces vanishing below.
 
-Say that `(W, V)` vanishes for `𝔠` (and a splitting `σ : b ⊔ r ≃ n` of the index set of `W`, which fixes the standard
-row data) if `I_large(W, V; 𝔠, v, row datum of y)` is `0` at every point for every Schwartz `v` and every integral
-`y`. Let `W′` have the rank and the negative signs of `W ⊕ H^j`, `V′` the negative signs of `V ⊕ H^j`, `j ≥ 1`, with
-splittings `σ : b ⊔ r ≃ n` of `W` and `σ′ : b ⊔ r′ ≃ n′` of `W′` for the same `b` (so `rank V′ = rank V + 2j`),
-`rank W` even, and let `k₀ ≥ 0` be an integer with `k₀ ≤ μ(τ)` for all `τ` and `−k₀ ≤ rank V − rank W/2`. If `(W′, V′)`
-vanishes for `𝔠` and `σ′`, then `(W, V)` vanishes for `𝔠` and `σ`.
+For an integer `k₀ ≥ 0` with `k₀ ≤ μ(τ)` for all `τ`, say that `(W, V)` *vanishes on determinant vectors* for `𝔠`, `k₀`
+and a splitting `σ : b ⊔ r ≃ n` of the index set of `W` (which fixes the standard row data) if
+`I_large(W, V; 𝔠, c·d_{k₀,μ−k₀}(F), row datum of y)` is `0` at every point for every `c ∈ ℂ`, every family `F` of
+`n × r` matrices and every integral `y`, with `d_{k₀,μ−k₀}(F)` the determinant vector of
+SiegelWeilAndRallisFormulasOnUnitaryGroups §6.7 (b). This holds in particular if `I_large(W, V; 𝔠, v, row datum of y)`
+is `0` for every Schwartz `v`. Let `W` have rank `2(k₀ + neg(W))`, let `W′` have the rank and the negative signs of
+`W ⊕ H^j`, and `V′` the negative signs of `V ⊕ H^j`, `j ≥ 1`, with splittings `σ : b ⊔ r ≃ n` of `W` and
+`σ′ : b ⊔ r′ ≃ n′` of `W′` for the same `b` (so `rank V′ = rank V + 2j`). If `(W′, V′)` vanishes on determinant vectors
+for `𝔠`, `k₀` and `σ′`, then `(W, V)` vanishes on determinant vectors for `𝔠`, `k₀` and `σ`.
 
-*Needs:* 3.1, 3.6.
+*Needs:* 3.1, 3.6 (its first step, the change of a space for one with the same signs that splits);
+SiegelWeilAndRallisFormulasOnUnitaryGroups §§6.2, 6.7, 6.8 (`L♯(x) > 0` for real `x ≥ 1`; determinant vectors and their
+cone integrals; the constant term along an added line, on both sides of Poisson's formula).
 
-[ShortProof], `New/Determinant/Exchange/VanishingDescends.lean` (`New.Exchange.ThetaLargeVanishes.of_add_plane`,
-`New.Exchange.ThetaLargeVanishes.of_add_planes`)
+[CommunityProof], `New/Determinant/Exchange/VanishingDescends.lean`
+(`New.Exchange.ThetaLargeVanishesOnDetVectors`, `New.Exchange.ThetaLargeVanishes.onDetVectors`,
+`New.Exchange.ThetaLargeVanishesOnDetVectors.of_add_plane`,
+`New.Exchange.ThetaLargeVanishesOnDetVectors.of_add_planes`)
 
 ### 3.8 The exchange identity measured by the equal-rank ratio, and the value of that ratio
 
@@ -754,17 +756,25 @@ vanishes for `𝔠` and `σ′`, then `(W, V)` vanishes for `𝔠` and `σ`.
 size of its constant measured by the equal-rank ratio of `H ⊕ W`, and the equal-rank ratio as one nonzero number for all
 split tame characters of a given weight.
 
-*Method of the formal proof:* (a) the identity on standard data at the top of the tower `W, H ⊕ W, H ⊕ W ⊕ H^{rank U}`
-(3.5), descended by removing planes (3.6), extended to all matched functions (3.4), and translated from `(W, U⁻)` back to
-`(U, W)` by passing to adjoint maps. (b) Nonvanishing for the positive definite `J` of rank `2k₀`: if `r_{H⊕J}` vanished at
-every Schwartz vector, the periods of 3.5 would vanish, and 3.7 would carry the vanishing down `2k₀ + 1` planes to the
-pair `(J, 0)`, where the integral of the vacuum is a volume. Applying (a) twice, to `(J, J, 0)` and `(J, 0, J)`, and
-Fubini on the theta kernel of `(J, J)`, the square of `r_{H⊕J}` is a product of numbers free of the character; the value
-is then carried up one hyperbolic plane at a time, and it depends only on the signs.
+*Method of the formal proof:* that of [CommunityProof] (References). (a) The identity on standard data at the top of the
+tower `W, H ⊕ X, H ⊕ X ⊕ H^{rank U}` (3.5), descended by removing the `rank U + p` planes (3.6), extended to all matched
+functions (3.4), and translated from `(W, U⁻)` back to `(U, W)` by passing to adjoint maps. (b) The value is found at once
+on `Y = H ⊕ X`, for a space `X` with the signs of `W` that splits over the positive definite `J` of rank `2k₀` with `q`
+planes, so that `Y` splits over `J` with `q + 1` planes. *Nonvanishing.* Fix the character. If `r_Y` vanished at every
+Schwartz vector, the periods of 3.5 would vanish, and with them the theta integral of `(H^{2k₀} ⊕ Y, J⁻ ⊕ Y)` at every
+Schwartz vector and every standard row datum, so in particular at the multiples of the determinant vectors; 3.7 would
+carry this vanishing down `2k₀ + 1 + q` planes to the pair `(J, 0)`, where the determinant vector is the vacuum and its
+integral is a volume. *Independence of the character.* For a fixed Schwartz vector, apply (a) to `(J, J, 0)` and to
+`(J, 0, J)`, both descended from `Y`: the products `L_*(k₀)` and `L_*(−k₀)` in the two constants cancel, and Fubini on the
+theta kernel of `(J, J)` shows that the square of `r_Y` is a product of numbers free of the character. As `r_Y ≥ 0`, the
+vector that nonvanishing gives for one character has the same nonzero ratio for all. *Return to `W`.* By 3.5 (b) and the
+change of a space for one with the same signs, the ratio of `H ⊕ W` depends only on the signs of `W`.
 
-(a) Let `W` have even rank `n = rank U + rank V` (`σ : b ⊔ r ≃ n`), with `neg(W) = neg(V) + neg(U)`, let `z` be a Schwartz
-vector for `(H ⊕ W, H ⊕ W)` and `y` one for `(U, W)`. There are a real `C` and a Schwartz vector `v` for `(W, V)` such that
-every split tame character `𝔠` of weight `μ` has a number `c` with `C·|c|² = L_*(S, ν, rank V − n/2)·r_{H⊕W}(𝔠, z)` and,
+(a) Let `W` have even rank `n = rank U + rank V` (`σ : b ⊔ r ≃ n`), with `neg(W) = neg(V) + neg(U)`. Let `X` be a space
+such that `H ⊕ X` is `W` plus `p ≥ 1` hyperbolic planes by an adapted splitting (`X = W`, `p = 1` is the case used in 3.9),
+let `z` be a Schwartz vector for `(H ⊕ X, H ⊕ X)` and `y` one for `(U, W)`. There are a real `C` and a Schwartz vector `v`
+for `(W, V)` such that every split tame character `𝔠` of weight `μ` has a number `c` with
+`C·|c|² = L_*(S, ν, rank V − n/2)·r_{H⊕X}(𝔠, z)` and,
 for all matched `(Φ, Ψ)` over `∏_S O_v` with `Ψ` locally constant and all `g ∈ U(W)(𝔸)`,
 `∫_{[U(V)]} θ^{W,V}_{γ,1}((v, Φ))(g, h) dh = c·∫_{[U(U)]} θ^{U,W}_{γ,γ}((y, Ψ))(h, g) dh`, with `γ = ν⁻¹υ₁^{n/2}`.
 
@@ -785,9 +795,11 @@ Reversal of a pair: for spaces `S`, `T` of ranks `n`, `m` and characters `a`, `b
 `(g, h)` is `c′` times the kernel of `(T, S)` with characters `(b, a)` on `(D′, P′)` at `(h, gu)`, with `D′` the Fourier
 transform of `D̄` for `ψ` and `P′` the signed transpose of `P̄`).
 
-[ShortProof], `New/Determinant/Exchange/TheoremForPartners.lean` (`New.Exchange.exchange_of_matches`,
-`New.Exchange.exists_rowColExchangeIdentity_of_even_rank`, `New.Exchange.exists_equalRankThetaRatio_eq_const`,
-`New.Exchange.exists_equalRankThetaRatio_ne_zero`, `New.Exchange.exists_equalRankThetaRatio_sq_eq`)
+[CommunityProof], `New/Determinant/Exchange/TheoremForPartners.lean` (`New.Exchange.exchange_of_matches`,
+`New.Exchange.exists_rowColExchangeIdentity_of_even_rank`,
+`New.Exchange.thetaLargeVanishes_of_equalRankThetaRatio_eq_zero`, `New.Exchange.exists_equalRankThetaRatio_ne_zero`,
+`New.Exchange.exists_equalRankThetaRatio_sq_eq`, `New.Exchange.exists_equalRankThetaRatio_const_ne_zero`,
+`New.Exchange.equalRankThetaRatio_eq_of_signs_eq`, `New.Exchange.exists_equalRankThetaRatio_eq_const`)
 
 ### 3.9 The exchange identity
 
@@ -1841,10 +1853,11 @@ SiegelWeilAndRallisFormulasOnUnitaryGroups §2.7 (constancy of automorphic funct
 hyperbolic plane), §§4.4, 4.5 (sharp finite data modulo a modulus; the Rallis inner product formula for sharp data,
 with target rank more than twice the source rank, and injectivity of the lift), §§5.1, 5.3 (coefficients along the
 centre of a radical, partial means and shears; a singular function is governed by its unimodular coefficients),
-§§6.8, 6.9 (the constant term along an added line; continuation to a real half-line and the functional equation in
-absolute values); IntegralRepresentationsOfGeneralLinearGroups §2.4 (polarisation of products of determinants), §3.1
-(the pairing of dual weights), §3.4 (integral branching from `GL(n + 1)` to `GL(n) × GL(1)`, equivariant over every
-field of characteristic `0`, with the columns of height below a given `q` not counted in its bound).
+§§6.2, 6.7, 6.8 (non-vanishing of the partial L-values at real points `≥ 1`; determinant vectors and their cone
+integrals; the constant term along an added line); IntegralRepresentationsOfGeneralLinearGroups §2.4 (polarisation of
+products of determinants), §3.1 (the pairing of dual weights), §3.4 (integral branching from `GL(n + 1)` to
+`GL(n) × GL(1)`, equivariant over every field of characteristic `0`, with the columns of height below a given `q` not
+counted in its bound).
 
 ### From roadmaps outside the family
 
@@ -1865,6 +1878,10 @@ iterated integrals agree), for step 5 of the proof route of 3.12.
 
 - `[ShortProof]`: the folder `grh` of <https://github.com/lsernau/grh-lean> at commit
   `72fead102f663d5c7a407964a13dc0cf9d977207`; this roadmap covers `src/New/Determinant`.
+- `[CommunityProof]`: the community continuation of `[ShortProof]`,
+  <https://github.com/leanprover-community/riemann-hypothesis> at commit `bc0e48a9c669ade0e5ddea93cbacb03a83c353d5`;
+  paths are relative to its directory `src/`. 3.6 to 3.8 follow it. The value of the equal-rank ratio directly on
+  `H ⊕ X` (3.7, 3.8 (b)) is its commit `0ea5c74d7fb303a3f6680b332b2e13aa5253a457`, by Ashley Holman.
 - W. T. Gan, Y. Qiu, S. Takeda, *The regularized Siegel–Weil formula (the second term identity) and the Rallis inner
   product formula*, Invent. Math. 198 (2014), 739–831; cited as Gan, Qiu and Takeda (2014).
 - R. Goodman, N. Wallach, *Symmetry, Representations, and Invariants*, Springer (2009).
