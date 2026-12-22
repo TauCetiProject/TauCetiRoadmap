@@ -54,8 +54,9 @@ generated fields. Layer 4 builds `Ш`, `L(A, s)`, the regulator and the Birch–
 over a global function field. Layer 5 proves finiteness of `Ш` and the formula given SurfaceTate(p).
 Layer 6 states the planar input and the library's form `(P_L)` of it, and Layers 7–8 the three joint
 statements. Layer 9 deduces SurfaceTate(p) from them. Layer 10 compares the two headlines of the
-manuscript's formal statement files with the layers before it, and states the resolution statement, the
-two joints and the function-field headline of the library's route.
+manuscript's formal statement files with the layers before it, names the resolution statements it takes
+from ResolutionInPositiveCharacteristic, and states the two joints and the function-field headline of the
+library's route.
 
 ## Conventions
 
@@ -647,8 +648,8 @@ SchemeAndStackFoundations §§2.11 and 2.15; DeligneWeightsAndPurity §7.15.
 
 Prove, for every prime `p`, given SurfaceTate(p): for every smooth projective `X` of pure dimension
 `e ≥ 2` over a field `K` finitely generated over `𝔽_p` and every `ℓ ≠ p`, the classes of
-one-dimensional cycles span `H^(2e−2)(X_(K^s), ℚ_ℓ(e − 1))^(G_K)` over `ℚ_ℓ` (MIL86, Remark 8.7, p. 348;
-GEI21, Corollary 5.4, (1) ⇔ (3); OAI26TCD, Corollary 14.1, p. 74).
+one-dimensional cycles span `H^(2e−2)(X_(K^s), ℚ_ℓ(e − 1))^(G_K)` over `ℚ_ℓ` (MIL86, Remark 8.7, p. 348,
+over finite fields; GEI21, Corollary 5.4, (1) ⇔ (3), over finite fields; OAI26TCD, Corollary 14.1, p. 74).
 
 Route. Choose an ample line bundle `L` on `X` over `K` with class `η`. Hard Lefschetz
 (DeligneWeightsAndPurity §9.6), applied over `K̄` and carried to `K^s` through the universal
@@ -870,7 +871,7 @@ The rational trace formula for all powers of Frobenius (InverseGaloisAndArithmet
 §IG.0.T3), with the identity between the traces of the powers of an endomorphism and its characteristic
 power series (DeligneWeightsAndPurity §0.10 (ii), used in the same way in WeilConjectures §1.4), writes
 `L(A, s)` as `∏_i det(1 − Frob·q^(−s) | Hⁱ_c(B_k̄, j_*V))^((−1)^(i+1))`, with finite-dimensional groups
-(EtaleCohomologyFoundations §F.4.5). Locators: OAI26TCD, §1.2, p. 2; GS20, §2.
+(EtaleCohomologyFoundations §F.4.5). Locators: OAI26TCD, §1.2, p. 2; GS20, §§2 and 4.
 
 *Needs:* §4.1; ArithmeticGaloisRepresentations §6.3; NeronModelsAndSemistableAbelianVarieties §5.6;
 InverseGaloisAndArithmeticFundamentalGroups §IG.0.T3; DeligneWeightsAndPurity §0.10;
@@ -1366,8 +1367,21 @@ For a `κ`-scheme `Y`, a `μ_n`-gerbe over `Y` is an étale gerbe (AlgebraicModu
 §4.1) with a banding by `μ_n` (AlgebraicModuliForArithmeticGeometry §4.2): the automorphism sheaf of
 every local object is identified with `μ_n`, compatibly with all morphisms. Up to banded equivalence
 these gerbes are the classes of `H²(Y, μ_n)` (AlgebraicModuliForArithmeticGeometry §4.3). Over a closed
-subscheme `Z ⊂ Y`, a pointing is a section of the gerbe over `Z`; a gerbe with a pointing has a class
-in the relative group `H²(Y, Z; μ_n)`, mapping to its class in `H²(Y, μ_n)`. A locally free sheaf of
+subscheme `Z ⊂ Y`, a pointing is a section of the gerbe over `Z`, and a pointed gerbe is a gerbe with a
+pointing; an equivalence of pointed gerbes is a banded equivalence with an isomorphism from the image of
+the one pointing to the other. The groups of the pair `(Y, Z)` are those of
+TwistedBundlesAndHermitianPencils §4.3: for an abelian sheaf `A` and the open complement `j` of `Z`,
+`Hⁱ(Y, Z; A) = Hⁱ(Y, j_!j^*A)`, the cohomology of the fibre of restriction from `Y` to `Z`, with the map
+`π : Hⁱ(Y, Z; A) → Hⁱ(Y, A)`, pullback along maps of pairs, and, for `ℓ` invertible on `Y`, the limit
+`Hⁱ(Y, Z; ℤ_ℓ(1))` of the `Hⁱ(Y, Z; μ_(ℓ^t))`; for `α` in the limit and `n = ℓ^t`, `α mod n` is its image in
+`Hⁱ(Y, Z; μ_n)`. When `(Y, Z)` is the base change to `κ` of a pair over a finite field `𝔽_q`, each
+`σ ∈ Gal(κ/𝔽_q)` acts on these groups by pullback along the automorphism `id × Spec σ` of the pair, which
+pulls `μ_n` back to `μ_n`. Prove: for `n` invertible on `Y`, pointed `μ_n`-gerbes over `(Y, Z)` up to
+equivalence correspond bijectively to the classes of `H²(Y, Z; μ_n)`, and `π` sends the class of a
+pointed gerbe to the class of its gerbe (OAI26TCD, Definition 3.3 and the paragraph after it, p. 19). The
+class of a pointed gerbe is its pointed class and the image under `π` its absolute class; for
+`γ ∈ H²(Y, Z; μ_n)`, the pointed gerbe of `γ` is a pointed gerbe with class `γ`, unique up to
+equivalence. A locally free sheaf of
 finite rank on a gerbe has charge `a ∈ ℤ/n` when it is a twisted module of weight `a` in the sense of
 HeightsRationalPointsAndObstructions §2.6a: each `ζ ∈ μ_n`, acting on its fibres through the banding,
 acts as multiplication by `ζ^a`. That section works with fppf gerbes over a noetherian base; every `Y`
@@ -1382,12 +1396,17 @@ pointing such a twisted bundle pulls back to an ordinary vector bundle on `Z`, i
   `ζ ↦ ζ^a`, whose target has `a` times the class of the source, pullback multiplies charges by `a`.
 
 *Needs:* AlgebraicModuliForArithmeticGeometry §§4.1–4.3; HeightsRationalPointsAndObstructions §2.6a;
-SchemeAndStackFoundations §2.10.
+SchemeAndStackFoundations §2.10; TwistedBundlesAndHermitianPencils §4.3.
 
 **Checks.**
 
 - On the trivial gerbe `Y × Bμ_n` a bundle of charge `a` is a bundle on `Y` tensored with the character
   `ζ ↦ ζ^a`, and the charges of a tensor product add in `ℤ/n`.
+- On `Y = 𝔸²_κ` with `Z` the curve `xy = 1`, isomorphic to `𝔾_m`, `H¹(Y, μ_n) = H²(Y, μ_n) = 0` and
+  `H¹(Z, μ_n) ≅ ℤ/n`, generated by the Kummer class of the unit `x`, so `H²(Y, Z; μ_n) ≅ ℤ/n` by the long
+  exact sequence of the pair. Every `μ_n`-gerbe on `Y` is neutral, and its pointings up to equivalence are
+  the `n` classes of `μ_n`-torsors on `Z`. The classes of `H²(Y, μ_n)` that vanish on `Z`, a plausible
+  wrong classifying group, form `0`.
 
 ### 8.2 Crosses, corners, frames and letters
 
@@ -1474,9 +1493,9 @@ The corner `Z₂` with a unipotent transition.
 
 ### Dependencies
 
-§8.1 uses AlgebraicModuliForArithmeticGeometry §§4.1–4.3, HeightsRationalPointsAndObstructions §2.6a and
-SchemeAndStackFoundations §2.10. §8.2 uses §§7.1 and 8.1. §8.3 uses §8.1 and
-SchemeAndStackFoundations §1.21. §8.4 uses §§1.2, 7.1, 8.1, 8.2 and 8.3. §8.5 uses §§7.2, 8.2 and 8.4.
+§8.1 uses AlgebraicModuliForArithmeticGeometry §§4.1–4.3, HeightsRationalPointsAndObstructions §2.6a,
+SchemeAndStackFoundations §2.10 and TwistedBundlesAndHermitianPencils §4.3. §8.2 uses §§7.1 and 8.1.
+§8.3 uses §8.1 and SchemeAndStackFoundations §1.21. §8.4 uses §§1.2, 7.1, 8.1, 8.2 and 8.3. §8.5 uses §§7.2, 8.2 and 8.4.
 
 ## Layer 9: The surface statement
 
@@ -1641,8 +1660,8 @@ fix `c₁`.
 
 - An adic package whose transition maps are zero has `HZ_P = 0`, the inverse limit along zero maps. In a
   Kummer package the transition relation (the transition map followed by the inclusion into `𝔾_m` is `ℓ`
-  times the inclusion one level up) excludes it: on `ℙ¹_k̄` the inclusion of `μ_(ℓ^(n+1))` into `𝔾_m`,
-  multiplied by `ℓ`, is nonzero for `n + 1 ≥ 2`.
+  times the inclusion one level up) excludes it: on `ℙ¹_k̄`, for `ℓ ≠ char k`, the inclusion of
+  `μ_(ℓ^(n+1))` into `𝔾_m`, multiplied by `ℓ`, is nonzero for `n + 1 ≥ 2`.
 
 ### 10.3 The divisor headline in statement-file form
 
@@ -1795,60 +1814,37 @@ and the leading coefficient are §5.4.
 
 ### 10.6 The resolution statement
 
-The statement (R) says: for every perfect field `k` of positive characteristic, every integral scheme `X`
-with `π : X → Spec k` separated, quasi-compact and locally of finite type, every nonzero ideal sheaf `a`
-whose support `Z` contains every point with a non-regular local ring, and every finite set `M` of ideal
-sheaves supported in `Z`, there are an ideal sheaf `I` with support `Z`, a scheme `Y` and `f : Y → X`
-such that
-
-- (i) `f` is the blow-up of `I`: over every nonempty affine open `Spec R` of `X`, the base change of `f`
-  is `Proj` of the Rees algebra of `I(R)` (Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.blowup`);
-- (ii) with `U = X ∖ Z`: `U` is dense and smooth over `k`; `f` is proper; `Y` is integral; `f⁻¹U` is dense
-  and `f` is an isomorphism over `U`; `Y` is separated, quasi-compact and smooth over `k`; `Y` is regular,
-  every irreducible component of `E = Y ∖ f⁻¹U` is regular in its reduced structure, and every `y ∈ Y`
-  has an affine neighbourhood `V` with one equation for each distinct component of `E` through `y`,
-  generating its ideal on `V`, such that the germs of these equations extend to a regular system of
-  parameters at `y`, their product is a nonzerodivisor generating the ideal of `E` on `V`, and every
-  pulled-back member of `{a} ∪ M` is generated on `V` by a monomial in them;
-- (iii) every positive power of `I` is integrally closed on every affine open and in every stalk.
-
-The statement (R₀) says: for every perfect field `k` (in `Type`) of positive characteristic, every
-integral `X` projective over `k` and every nonempty open `U ⊆ X` smooth over `k`, there are an integral
-`Y` and a projective `f : Y → X` with `Y` smooth over `k`, `f` an isomorphism over `U`, and `f`
-dominant.
-
-Prove: (R) implies (R₀).
+(R) is the statement that (R)_k of ResolutionInPositiveCharacteristic §2.3 holds for every perfect field
+`k` of positive characteristic, and (R₀) the statement that (R₀)_k of ResolutionInPositiveCharacteristic
+§8.1 holds for every such `k` in `Type`. In words, (R)_k asks: for every integral scheme `X` separated
+and of finite type over `k`, every nonzero ideal sheaf `a` whose support `Z` contains every point with a
+non-regular local ring and every finite set `M` of ideal sheaves supported in `Z`, there is an ideal sheaf
+`I` with support `Z`, all of whose positive powers are integrally closed, whose blow-up `f : Y → X` is a
+log resolution: `Y` is integral and smooth over `k`, `f` is proper and an isomorphism over `X ∖ Z`, which
+is dense and smooth over `k`, and the complement of `f⁻¹(X ∖ Z)` is a strict normal crossings divisor
+along which the pullbacks of `a` and of the members of `M` are monomial. (R₀)_k asks: for every integral
+`X` projective over `k` and every nonempty open `U ⊆ X` smooth over `k`, there are an integral `Y` smooth
+over `k` and a projective, dominant `f : Y → X` that is an isomorphism over `U`. Over a field, the
+projectivity over `k` used there, a closed immersion over `k` into the `Proj` of the symmetric algebra of
+a finite `k`-module, is that of §10.1, and the H-projective morphisms used there are the projective
+morphisms of §10.1. ResolutionInPositiveCharacteristic §8.1 proves that (R)_k implies (R₀)_k for every
+perfect field `k`, so (R) implies (R₀).
 
 Locators: OAI26lib, Resolution/Statement.lean (`SupportedLogResolution`) for (R), and
 FunctionFieldBSD/Resolution/Spec.lean (`Resolution.Available`) for (R₀), with its term from (R) in
 FunctionFieldBSD/Resolution/Instance.lean.
 
-Route (outline; the detailed proof is OAI26lib's, at FunctionFieldBSD/Resolution/Instance.lean and
-Blowup.lean). Apply (R) to the reduced ideal sheaf of `X ∖ U`, nonzero since `U` is nonempty and `X`
-integral, with `M` empty. Its support contains every non-regular point, since `U`, smooth over a perfect
-field, is regular (SchemeAndStackFoundations §4.13). Then `f⁻¹U` is dense, so `f` is dominant; `f` is an
-isomorphism over `U`; `Y` is integral and smooth over `k`; and the blow-up of a finitely generated ideal
-sheaf of a projective `k`-scheme is projective over it (StableReduction §4.1), with `O(1)` relatively
-ample. Projectivity in the sense of §10.1 follows: for an ample line bundle `H` on `X`,
-`O(1) ⊗ f^*H^(⊗a)` is ample on `Y` for `a` large (STACKS, Lemma 29.38.7), so a power of it is very ample
-over `k` (STACKS, Lemma 29.40.5) and embeds the proper `k`-scheme `Y` as a closed subscheme
-`g : Y → ℙ^m_k`; then `(f, g)` from `Y` to `X × Proj ℤ[x₀, …, x_m]`, which is `X ×_k ℙ^m_k`, is a closed
-immersion, `X` being separated over `k`.
-
 (R) and (R₀) are named inputs: no statement here asserts them. No hypothesis bounds the dimension of
 `X`: AdicCoefficientsAndComparisonsPartII §§0.11–0.12 state resolution in positive characteristic in
-dimensions two and three, and (R) asks for it in every dimension. OAI26lib
+dimensions two and three, ResolutionInPositiveCharacteristic derives (R)_k from a graded affine
+statement, GAR_k, that it takes as a named input, and (R) asks for resolution in every dimension. OAI26lib
 has terms of its own for (R) and (R₀); none of the documents of OAI26TCD announces either, and the
 manuscript cites resolution for threefolds and for excellent surfaces only.
 
-*Needs:* SchemeAndStackFoundations §4.13; StableReduction §4.1; Tau Ceti
-`AlgebraicGeometry.Scheme.IdealSheafData.blowup`.
+*Needs:* ResolutionInPositiveCharacteristic §§2.3 and 8.1.
 
 **Checks.**
 
-- For `X` integral and smooth over `k`, `a = O_X` (support `∅`) and `M` empty, `I = O_X`, `Y = X` and
-  `f = id_X` satisfy (i)–(iii): the blow-up of the unit ideal is the identity, `E` is empty, and at every
-  point the empty family of equations, with product `1`, serves.
 - In dimension one (R₀) holds without (R): for an integral projective curve `X` over `k` and a smooth
   open `U`, the normalisation `Y → X` is finite, hence projective, and an isomorphism over `U`, and `Y`
   is a regular curve, smooth over the perfect field `k` (SchemeAndStackFoundations §4.13).
@@ -1942,8 +1938,8 @@ regulator is an absolute determinant; `Ш` includes its `p`-primary part; and `c
 
 ### Examples
 
-The zero abelian variety; the empty scheme and `ℙ¹` in the divisor headline; a smooth variety and a
-curve for the resolution statements.
+The zero abelian variety; the empty scheme and `ℙ¹` in the divisor headline; a curve for the resolution
+statement (R₀).
 
 ### Dependencies
 
@@ -1951,8 +1947,8 @@ curve for the resolution statements.
 EtaleCohomologyFoundations §§0.9 and F.1 and SchemeAndStackFoundations §§2.1 and 2.26 (universe
 invariance of sheaf cohomology). §10.3 uses §§1.2–1.4, 6.2, 9.1 and 10.2 and ArithmeticTensorPrices §8.5. §10.4 uses §§4.1–4.5, 10.1 and 10.2, NeronModelsAndSemistableAbelianVarieties §§1.1 and
 2.2 and Mathlib's orders of vanishing and unconditional products. §10.5 uses §§4.1, 4.3, 4.4, 5.4, 10.2 and
-10.4 and NeronModelsAndSemistableAbelianVarieties §1.9. §10.6 uses SchemeAndStackFoundations §4.13,
-StableReduction §4.1 and Tau Ceti's blow-up of an ideal sheaf. §10.7 uses §§4.1, 4.3, 4.4, 5.3, 6.3, 10.2,
+10.4 and NeronModelsAndSemistableAbelianVarieties §1.9.
+§10.6 uses ResolutionInPositiveCharacteristic §§2.3 and 8.1. §10.7 uses §§4.1, 4.3, 4.4, 5.3, 6.3, 10.2,
 10.4 and 10.6 and NeronModelsAndSemistableAbelianVarieties §1.9. §10.8 uses §§6.3, 10.6 and 10.7.
 
 ## Downstream consumers
@@ -1984,10 +1980,10 @@ This roadmap owns:
 - the Artin–Grothendieck comparison, finiteness of `Ш` and the formula given SurfaceTate(p), and the
   theorem of Kato and Trihan with the comparison of its normalization with that of Layer 4 (Layer 5);
 - the statements of the planar input, of its library form `(P_L)` and of the joint statements J6–J8,
-  and the deduction of SurfaceTate(p) from them (Layers 6–9);
-- the statement-file packages, their uniqueness and the two statement-file headlines, the resolution
-  statements (R) and (R₀), the two joints of the library's route and the function-field headline on that
-  route (Layer 10).
+  and the deduction of SurfaceTate(p) from them (Layers 6–9), with the classification of pointed
+  `μ_n`-gerbes by the groups of a pair (§8.1);
+- the statement-file packages, their uniqueness and the two statement-file headlines, the two joints of
+  the library's route and the function-field headline on that route (Layer 10).
 
 It leaves to other roadmaps, by section:
 
@@ -2040,8 +2036,9 @@ It leaves to other roadmaps, by section:
   with Euclidean wire pseudometric; the description of a dual test over a field that is not a number field
   as membership in a span: Mathlib `Subspace.forall_mem_dualAnnihilator_apply_eq_zero_iff`, read through
   the definition of short elements in ArithmeticTensorPricesPartII §8.4, which §6.3 uses and does not state;
-- the blow-up of an ideal sheaf: Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.blowup`, projective
-  over a projective base by StableReduction §4.1;
+- the resolution statements (R)_k and (R₀)_k over a perfect field `k` and the implication from the first
+  to the second: ResolutionInPositiveCharacteristic §§2.3 and 8.1, of which (R) and (R₀) of §10.6 are the
+  conjunctions over the perfect fields of positive characteristic;
 - gerbes and root stacks: AlgebraicModuliForArithmeticGeometry §§4.1–4.3 and SchemeAndStackFoundations
   §1.21; limits of schemes, strict local rings, the recognition of henselizations, henselian lifting and
   Néron–Popescu desingularization, pullback on sites, the Leray spectral sequence,
@@ -2055,7 +2052,9 @@ It leaves to other roadmaps, by section:
   cohomology, SchemeAndStackFoundations §2.26;
 - twisted modules of a given weight on `μ_n`-banded gerbes, with weights adding under tensor products and
   weight-zero modules descending: HeightsRationalPointsAndObstructions §2.6a, whose weight is the charge of
-  §8.1.
+  §8.1;
+- the cohomology of a pair `(Y, Z)`, its map to the cohomology of `Y`, its long exact sequence,
+  functoriality for maps of pairs and `ℓ`-adic limits: TwistedBundlesAndHermitianPencils §4.3.
 
 Outside this roadmap: the proofs of the joint statements J6–J8, which occupy the manuscript's Parts I
 and II, proofs of `(P_L)`, of (R) and of the joint §10.7 (b), and the manuscript's second
@@ -2111,9 +2110,6 @@ theorems, and that of Layer 9 the planar input `(P′)_p` of §6.1, the one the 
   party set, restriction and spectral points (Layer 6).
 - `TauCeti.subsingleton_brauerGroup_of_finite` (Algebra/BrauerGroup/Trivial.lean): the Brauer group of a
   finite field is trivial (a Check of §2.2).
-- `AlgebraicGeometry.Scheme.IdealSheafData.blowup` and `blowupToBase`
-  (AlgebraicGeometry/Blowup/IdealSheaf.lean): the blow-up of an ideal sheaf, `Proj` of its Rees algebra
-  (§10.6).
 
 ### From TauCetiRoadmap.MotivesAndAlgebraicCycles
 
@@ -2162,10 +2158,6 @@ topology has an essentially small dense subsite, such as the small étale site o
 `G` of abelian groups with values in a universe `u`, the lift of `G` to the universe `u + 1` induces
 isomorphisms on Mathlib's `CategoryTheory.Sheaf.H` in every degree, natural in `G` and compatible with
 connecting maps and with pullback along morphisms of sites; used in §10.2).
-
-### From TauCetiRoadmap.StableReduction
-
-§4.1 (the blow-up of a quasi-coherent ideal of finite type is a projective morphism).
 
 ### From TauCetiRoadmap.PurityForFlatCohomology
 
@@ -2251,6 +2243,12 @@ closed immersion; used in §5.2).
 
 §0.11 (universal resolvability of quasi-excellent surfaces).
 
+### From TauCetiRoadmap.ResolutionInPositiveCharacteristic
+
+§2.3 (log resolutions by one blow-up and the statement (R)_k over a perfect field `k`) and §8.1 (the
+statement (R₀)_k and the implication from (R)_k to (R₀)_k for every perfect field `k`), for the named inputs
+(R) and (R₀) of §10.6; neither statement is asserted there or here.
+
 ### From TauCetiRoadmap.FunctionFieldArithmetic
 
 §0.2 (a function field over a finite field with exact constants has a divisor of degree one).
@@ -2282,6 +2280,12 @@ in §6.3, over fields that are not number fields. Its part (d), an existence sta
 ### From TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry
 
 §4.1 (gerbes), §4.2 (bandings), §4.3 (neutralizations and the `H²` classification).
+
+### From TauCetiRoadmap.TwistedBundlesAndHermitianPencils
+
+§4.3 (pairs `(Y, Z)` and their groups `Hⁱ(Y, Z; A) = Hⁱ(Y, j_!j^*A)`, with the map to `Hⁱ(Y, A)`, the long
+exact sequence, pullback along maps of pairs and the groups `Hⁱ(Y, Z; ℤ_ℓ(1))`), for the pointed classes of
+§8.1 and the class `α` of §8.4.
 
 ## References
 
@@ -2325,5 +2329,3 @@ in §6.3, over fields that are not number fields. Its part (d), an existence sta
   p > 0*, Invent. Math. 153 (2003). The main theorem, p. 541, in the form of GS20, Conjecture 2.2.
 - **GAB83.** O. Gabber, *Sur la torsion dans la cohomologie l-adique d'une variété*, C. R. Acad. Sci.
   Paris Sér. I Math. 297 (1983), no. 3, 179–182. The theorem of the note.
-- **STACKS.** The Stacks project authors, *The Stacks project*, https://stacks.math.columbia.edu.
-  Lemma 29.38.7 (tag 0892) and Lemma 29.40.5 (tag 01VU).
