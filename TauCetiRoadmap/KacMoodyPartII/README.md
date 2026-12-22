@@ -641,7 +641,7 @@ Corollary 9.7, for the corresponding statement on LS chains). *Needs:* 4.1, 3.4,
 
 Transport KacMoody 6.2–6.3 along 4.2: `ch V(λ) = Σ_(π∈B_path(λ)) e^(π(1))`, and
 `V(λ) ⊗ V(μ) ≅ ⊕ V(λ + η(1))` over the paths `η ∈ B_path(μ)` with `λ + η(t)` dominant for all `t`,
-compatibly with 3.4's description through `B(μ)`. *Needs:* 4.2; KacMoody 6.2–6.3.
+compatibly with 3.4's description through `B(μ)`. *Needs:* 4.2; KacMoody §§6.2–6.3.
 
 **Checks.**
 
@@ -1493,10 +1493,10 @@ What this roadmap leaves to named roadmaps:
   Littlewood–Richardson theorems (Layers 5–6). Layer 4 here proves only the comparison with the
   quantum crystal; no classical theorem waits for a quantum one.
 - QuantumEnvelopingAlgebras owns `f`, `U`, the Hopf structure, the skew derivatives and forms of
-  1.0 and 1.4, the triangular decomposition and Serre presentation, the category `O(U)`, Verma
-  modules, quantum Casimir and character formula (2.3), the braid automorphisms and root vectors
-  (2.1–2.2), `U_A` with its PBW basis and its specialization at `v = 1` (Layer 3), and `V_A(λ)`
-  with `Φ_λ` (Layer 4). This roadmap consumes them and adds no second construction.
+  its §1.0 and §1.4, the triangular decomposition and Serre presentation, the category `O(U)`,
+  Verma modules, quantum Casimir and character formula (its §2.3), the braid automorphisms and root
+  vectors (its §§2.1–2.2), `U_A` with its PBW basis and its specialization at `v = 1` (its Layer 3),
+  and `V_A(λ)` with `Φ_λ` (its Layer 4). This roadmap consumes them and adds no second construction.
 - QuantumGroupsAtRootsOfUnity owns, in finite type, `ψ` on `U_A` and `U_A^±`, the comparison of
   Lusztig's form with QuantumEnvelopingAlgebras' pairing, the transport of the canonical basis to
   `U⁺`, the integrality of the `Θ_ν` and the braiding, the based tensor product of two arbitrary

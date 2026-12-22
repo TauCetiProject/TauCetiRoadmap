@@ -1061,7 +1061,8 @@ KacMoodyPartII supplies the integrable modules `V(λ)` and the kernel of `x ↦ 
 divided powers (its §5.2). This roadmap uses them in §4.1 and §6.1. It owns
 the passage to an arbitrary index set (§6.1) and the categorification proofs that `_𝒜f` and
 `V_𝒜(Λ)` are free over `𝒜` for every symmetrizable datum (§5.2, §6.2). KacMoodyPartII §5.5 proves
-the same freeness through Kashiwara's global basis, and owns the global basis and its integrality.
+the same freeness through Kashiwara's global basis, and owns the global basis (§5.3) and its
+integrality (§5.5).
 
 This roadmap does not specify the following. They are natural subjects for their own roadmaps;
 work on them is welcome, and a roadmap specifying one of them cites this one for the material

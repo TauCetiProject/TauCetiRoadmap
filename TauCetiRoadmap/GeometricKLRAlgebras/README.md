@@ -1172,8 +1172,8 @@ This roadmap owns:
 - Layers 2–3: Lusztig's sheaves, `𝒫_V`, `𝒬_V`, induction, restriction, pairing, change of
   orientation, the source and sink stratifications, Lusztig's theorem, the canonical basis with its
   positivity, characterization, string compatibility and integrable modules, the identification
-  with Kashiwara's global basis and the integrality of the global basis in every symmetric type,
-  and the transfer to `ℂ`.
+  with Kashiwara's global basis, with the geometric proof of its integrality in every symmetric type
+  that it gives, and the transfer to `ℂ`.
 - Layers 4–6: the geometric realization of KLR algebras with the geometric parameters, the
   Varagnolo–Vasserot theorem over every field of characteristic `0`, simple modules as the dual
   canonical basis, positivity and mixedness, and the cyclotomic theorem.

@@ -23,7 +23,7 @@ kind = "editorial"
 note = "QuantumEnvelopingAlgebras section references gain § signs, so they cannot be read as internal; text otherwise unchanged"
 fp_rule = 1
 sections = 58
-digest = "90ac058160d2d07ed3a294a26713fe77bb49c22df37c52dba9ab12e6dafd3caa"
+digest = "78d164b3d8700bdeeb251bea0203b86b062fc94728702bcc8f48cd0c806fefe0"
 
 [[roadmap]]
 roadmap = "QuantumGroupsAtRootsOfUnity"
