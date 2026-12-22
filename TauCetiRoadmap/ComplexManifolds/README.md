@@ -44,9 +44,10 @@ bundles. The order of work is below.
 
 ## How to read the build
 
-Milestone 1 starts from Mathlib, and Milestone 3 from Mathlib's `OnePoint ℂ` and Tau Ceti's atlas on
-it. Milestone 2 uses Milestone 1 and the orientation carrier of DifferentialGeometry Layer 2. The
-quotient foundation §§4.1–4.2 and the gluing adapter of Milestone 5 use Milestone 1. Milestone 7
+Milestone 1 starts from Mathlib, its §1.6 also from Tau Ceti's complex analysis, and Milestone 3 from
+Mathlib's `OnePoint ℂ` and Tau Ceti's atlas on it. Milestone 2 uses Milestone 1 and the orientation
+carrier of DifferentialGeometry Layer 2. The quotient foundation §§4.1–4.2 and the gluing adapter of
+Milestone 5 use Milestone 1. Milestone 7
 §§7.1–7.3 come next, using the gluing adapter and only the smooth operation carriers of
 SmoothBundlesConnections §B2.1. Bundle descent §4.3 then uses §§7.1–7.3, and the character
 application §7.6 uses §§4.1–4.3, so the quotient foundation does not depend on the bundle
@@ -219,6 +220,65 @@ realification of `𝓘(ℂ, EuclideanSpace ℂ (Fin n))` is then the identity di
   `(x₁, x₂, y₁, y₂)` differ by the transposition of the middle two entries, of determinant `−1`: a
   block convention would give `ℂ²` the orientation opposite to the canonical one of Milestone 2.
 
+### 1.6 Injective holomorphic maps
+
+Prove that for an open `U ⊆ ℂⁿ` an injective holomorphic map `f : U → ℂⁿ` has nowhere vanishing
+Jacobian determinant `det f′` (Curry–Lebl, Theorem 1.9, p. 12). Deduce that an injective holomorphic
+map `f : M → N` between complex
+manifolds modelled on `𝓘(ℂ, E)` and `𝓘(ℂ, F)`, for finite-dimensional `E` and `F` with
+`finrank ℂ E = finrank ℂ F`, has bijective `mfderiv` at every point, so that it is a local
+biholomorphism, an open map and a biholomorphism onto the open submanifold `range f`
+(`exists_diffeomorph_range_of_injective`); in particular
+a holomorphic bijection between such manifolds is a biholomorphism.
+
+The local statement is proved by induction on `n`, the case `n = 1` being Tau Ceti's
+`TauCeti.deriv_ne_zero_of_injOn`. Let `n ≥ 2`, `J = det f′` and `a ∈ U`. If `f′(a) ≠ 0`, choose linear
+coordinates with `∂f₁/∂z₁(a) ≠ 0`; then `φ = (f₁, z₂, …, zₙ)` is a local biholomorphism at `a` by the
+holomorphic inverse function theorem, and `g = f ∘ φ⁻¹` has `g₁(w) = w₁`, so on a product
+neighbourhood `D × B′` of `φ(a)` each slice map `w′ ↦ (g₂, …, gₙ)(c, w′)` is injective on `B′`; by
+induction its Jacobian determinant, which is `det g′(c, w′)`, does not vanish, so `J(a) ≠ 0`. Hence
+`f′` vanishes at every zero of `J`. Suppose `J(a) = 0`. The function `J` is analytic, `f′` being
+analytic (Mathlib `AnalyticOnNhd.fderiv`) and the determinant a polynomial in its entries. It does
+not vanish identically on a ball `W` about `a`, for `f′` would vanish on `W` and `f` would be
+constant there; so its order of vanishing is finite at every point of `W`, since at a point where
+all its partial derivatives vanish `J` vanishes on a ball, being the sum of its Taylor series there
+(Mathlib `HasFPowerSeriesOnBall.hasSum_iteratedFDeriv`), and then on `W` (identity theorem). Take a
+zero `p ∈ W` of `J` of least order `m ≥ 1` and a partial derivative `h` of `J` of order `m − 1` with
+`∂h/∂zₙ(p) ≠ 0` after renumbering: every zero of `J` in `W` is a zero of `h`, and near `p` the
+coordinates `(z₁, …, zₙ₋₁, h)`, written `(w′, t)`, make `{h = 0}` the hyperplane `{t = 0}`. There `J`
+vanishes on `{t = 0}` near `p`: `t ↦ J(p′, t)` has an isolated zero at `0`, its zeros lying on
+`{t = 0}`, so `|J(p′, t)| > 2δ > 0` on a circle `|t| = r`; for `w′` near `p′`, `|J(w′, t)| > δ` on
+that circle and `|J(w′, 0)| < δ`, so by the maximum modulus principle for `1/J(w′, ·)` the function
+`J(w′, ·)` has a zero in the disc, which lies on `{t = 0}`. So `f′` vanishes on the connected complex
+hypersurface `{t = 0}` near `p`, of dimension `n − 1 ≥ 1`, and `f` is constant on it, contradicting
+injectivity. For manifolds, `f` read in charts is an injective holomorphic map between open subsets
+of `E` and `F`, both `ℂⁿ` after choosing bases, so `mfderiv` is bijective everywhere; the holomorphic
+inverse function theorem makes `f` a local biholomorphism, `IsLocalDiffeomorph.isOpenMap` and
+`IsLocalDiffeomorph.isOpen_range` make it an open map with open range, Tau Ceti's
+`IsLocalDiffeomorph.diffeomorphOfInjective` makes it a biholomorphism onto `range f` that evaluates
+as `f` (`IsLocalDiffeomorph.coe_diffeomorphOfInjective_apply`), and
+`IsLocalDiffeomorph.diffeomorphOfBijective` gives the clause on holomorphic bijections.
+*Needs:* Mathlib `IsOpen.is_const_of_fderiv_eq_zero`, `AnalyticOnNhd.fderiv`,
+`HasFPowerSeriesOnBall.hasSum_iteratedFDeriv`,
+`AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero`,
+`Complex.norm_le_of_forall_mem_frontier_norm_le`, `IsLocalDiffeomorph.isOpenMap`,
+`IsLocalDiffeomorph.isOpen_range`, `IsLocalDiffeomorph.diffeomorphOfBijective`; Tau Ceti
+`TauCeti.deriv_ne_zero_of_injOn`, `DifferentiableOn.analyticOnNhd_of_finiteDimensional`,
+`MDifferentiableOn.isLocalDiffeomorphAt_of_bijective_mfderiv` (the holomorphic inverse function
+theorem), `MDifferentiable.isLocalDiffeomorph_of_bijective_mfderiv`,
+`IsLocalDiffeomorph.diffeomorphOfInjective`, `IsLocalDiffeomorph.coe_diffeomorphOfInjective_apply`.
+
+**Checks.**
+
+- The real counterpart fails: `x ↦ x³` is a real-analytic bijection of `ℝ` with derivative `0` at
+  `0`, and its inverse, the real cube root, is not differentiable there.
+- Equal dimensions are needed: `z ↦ (z², z³)` is an injective holomorphic map `ℂ → ℂ²`, since
+  `z = z³/z²` for `z ≠ 0` and only `0` maps to `0`, and its derivative `(2z, 3z²)` vanishes at `0`.
+- On `ℂ²`, `(z₁, z₂) ↦ (z₁, z₁z₂)` has Jacobian determinant `z₁`. It is injective on `{z₁ ≠ 0}`, with
+  inverse `(w₁, w₂) ↦ (w₁, w₂/w₁)`, where the determinant does not vanish; at the points of
+  `{z₁ = 0}` its derivative has rank one, the slice map `z₂ ↦ 0` of the route at `z₁ = 0` is
+  constant, and the line `{z₁ = 0}` is mapped to the origin.
+
 ### Examples
 
 `OnePoint ℂ`, realified, is a smooth real surface whose charts are the two charts of Milestone 3.
@@ -228,8 +288,11 @@ real model of §1.5 differ only by the coordinate equivalence of §1.5.
 
 ### Dependencies
 
-Mathlib manifolds, models with corners, `contDiffGroupoid` and model transport. No other milestone of
-this roadmap.
+Mathlib manifolds, models with corners, `contDiffGroupoid` and model transport; for injective
+holomorphic maps, Mathlib's analyticity of derivatives, Taylor series of analytic maps, identity
+theorem, maximum modulus principle, local diffeomorphisms and mean value theorem, and Tau Ceti's
+several-variable analyticity, holomorphic inverse function theorem, one-variable injectivity
+theorem and injective local diffeomorphisms. No other milestone of this roadmap.
 
 ## Milestone 2: the canonical real orientation
 
@@ -961,11 +1024,15 @@ consume the quotient, bundle and open-gluing interfaces here (Milestones 4, 5 an
 their geometric constructions without adding competing general quotient theorems.
 [ComplexKahlerGeometry](../ComplexKahlerGeometry/README.md) consumes Milestones 1–4 and 7, and
 [FuchsianOrbifolds](../FuchsianOrbifolds/README.md) Milestones 1, 2 and 4–6.
+[PELModuliPartII](../PELModuliPartII/README.md) §10.2 uses §1.6 for the holomorphy of the inverse
+of its complex boundary charts.
 
 ## Scope and ownership
 
-This roadmap owns boundaryless atlas mechanics (realification, model and atlas transport), the canonical
-orientation of complex manifolds as a construction in the shared orientation carrier, the Riemann-sphere
+This roadmap owns boundaryless atlas mechanics (realification, model and atlas transport), the
+theorem that an injective holomorphic map between complex manifolds of the same dimension is a
+biholomorphism onto its open image, the canonical orientation of complex manifolds as a construction
+in the shared orientation carrier, the Riemann-sphere
 atlas and its Möbius API, the local-diffeomorphism and descent theory extending Mathlib's free properly
 discontinuous quotients, compatible open gluing of `TopCat.GlueData` with its point-set criteria, and
 holomorphic vector bundles with their gluing, operations, normal and canonical bundles and the deck
@@ -1054,6 +1121,15 @@ classification, coherent sheaf cohomology and Riemann–Roch.
   `isProperMap_iff_isClosedMap_and_compact_fibers`, `SecondCountableTopology`, `T2Space`,
   `t2Space_iff_of_isOpenQuotientMap` (`Mathlib/Topology/Separation/Hausdorff.lean`),
   `ConnectedSpace`; the maximum principle `MDifferentiable.apply_eq_of_compactSpace` for §7.6.
+- **Several-variable calculus, for §1.6**: `IsOpen.is_const_of_fderiv_eq_zero`
+  (`Mathlib/Analysis/Calculus/MeanValue.lean`), the analyticity of the derivative
+  `AnalyticOnNhd.fderiv` and the Taylor series `HasFPowerSeriesOnBall.hasSum_iteratedFDeriv`
+  (`Mathlib/Analysis/Calculus/FDeriv/Analytic.lean`), the identity theorem
+  `AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero`
+  (`Mathlib/Analysis/Analytic/Uniqueness.lean`), the maximum modulus principle
+  `Complex.norm_le_of_forall_mem_frontier_norm_le` (`Mathlib/Analysis/Complex/AbsMax.lean`), and
+  `IsLocalDiffeomorph.isOpenMap`, `IsLocalDiffeomorph.isOpen_range` and
+  `IsLocalDiffeomorph.diffeomorphOfBijective` (`Mathlib/Geometry/Manifold/LocalDiffeomorph.lean`).
 
 ### From Tau Ceti
 
@@ -1073,6 +1149,18 @@ pin (paths under `TauCeti/`).
   `TauCeti.SmoothEmbedding.normalSpaceContMDiffVectorBundle` (over a complete field, for
   finite-dimensional models, `m + 1 ≤ n`). Assumed: over `ℂ` they give the holomorphic normal bundle of a
   holomorphic embedding on which §7.4 builds.
+- **Holomorphic maps** (`Analysis/Complex/Conformal/LocalDegree.lean`,
+  `Analysis/Complex/CauchyIntegralPolydisc.lean`, `Geometry/Manifold/Complex/InverseFunction.lean`,
+  `Geometry/Manifold/LocalDiffeomorph/Injective.lean`):
+  `TauCeti.deriv_ne_zero_of_injOn`, the nonvanishing derivative of an injective holomorphic map on an
+  open subset of `ℂ`; `DifferentiableOn.analyticOnNhd_of_finiteDimensional`, analyticity of a
+  complex-differentiable map on an open subset of a finite-dimensional space; the holomorphic
+  inverse function theorem `MDifferentiableOn.isLocalDiffeomorphAt_of_bijective_mfderiv`, with its
+  global form `MDifferentiable.isLocalDiffeomorph_of_bijective_mfderiv`; and
+  `IsLocalDiffeomorph.diffeomorphOfInjective`, an injective local diffeomorphism as a diffeomorphism
+  onto its open image `IsLocalDiffeomorph.image`, which evaluates as the map
+  (`IsLocalDiffeomorph.coe_diffeomorphOfInjective_apply`). Assumed: §1.6 uses them as
+  stated, on boundaryless finite-dimensional models.
 
 ### From TauCetiRoadmap.DifferentialGeometry
 
@@ -1100,6 +1188,11 @@ foundational carriers are consumed, not connections or projective examples.
   Sections 4–5 for analytic coverings and holomorphic descent.
 - Daniel Huybrechts, *Complex Geometry: An Introduction*, Chapters 1–2, for complex manifolds, their
   underlying real manifolds, holomorphic vector bundles and the canonical bundle.
+- Sean N. Curry and Jiří Lebl (lectures; notes by Mathieu Giroux, Holmfridur S. Hannesdottir,
+  Sebastian Mizera and Celina Pasiecznik), *Records from the S-Matrix Marathon: Tasty Bits of Several
+  Complex Variables*, [arXiv:2411.01056v1](https://arxiv.org/abs/2411.01056v1): Theorem 1.9 (§1.5,
+  p. 12), for the nowhere vanishing Jacobian determinant of an injective holomorphic map of an open
+  subset of `ℂⁿ` to `ℂⁿ`.
 - Jean-Pierre Demailly, *Complex Analytic and Differential Geometry*, version of 21 June 2012, on the
   [author's page](https://www-fourier.univ-grenoble-alpes.fr/~demailly/manuscripts/agbook.pdf): Chapter V,
   §6 (p. 261) and (13.5) (p. 271), and Chapter VII, (3.4) (p. 334) and Proposition (12.4) (p. 357), for

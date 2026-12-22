@@ -854,8 +854,15 @@ a field isomorphism of the algebraic closures.
 ### Examples
 
 1. **Inner automorphisms only.** Every `(0, ∞)`-filtered automorphism of `G_{ℚ_p}` is inner (6.4,
-   `ℚ_p` having no nontrivial automorphisms). Without the filtration this fails: for `p` odd,
-   `G_{ℚ_p}` has outer automorphisms [Neukirch–Schmidt–Wingberg, VII §5; Hoshi 2013, Rem. 3.3.1].
+   `ℚ_p` having no nontrivial automorphisms). Without the filtration the corresponding statement
+   fails over quadratic extensions: for `p` odd and `K/ℚ_p` quadratic, `G_K` has an outer
+   automorphism `α` such that no nonzero power of `α` is induced by an automorphism of `K`, since
+   for every `n ≠ 0` the automorphism that `αⁿ` induces on the group-theoretically reconstructed
+   `K⁺` does not preserve `ℚ_p⁺` [Hoshi–Nishio 2022, Lem. 2.4: `p` odd, `[K : ℚ_p] = 2`]; by 6.4
+   no such power is `(0, ∞)`-filtered. For `G_{ℚ_p}` itself this example makes no claim: the
+   construction of an outer automorphism of `G_{ℚ_p}` in Neukirch–Schmidt–Wingberg, VII §5,
+   pp. 422–423, which Hoshi 2013, Rem. 3.3.1, uses, contains a mistake [Ishii 2026], as the
+   official NSW errata record.
 
 ### Dependencies
 
@@ -1027,11 +1034,20 @@ correspondence, `AdicCompletion`, `cyclotomicCharacter`, `NormedSpace.log`.
 - Y. Hoshi, *A note on the geometricity of open homomorphisms between the absolute Galois groups of
   p-adic local fields*, Kodai Math. J. **36** (2013), 284–298 — Def. 1.2, Lem. 1.4, Thm. 3.3,
   Rem. 3.3.1.
+- Y. Hoshi and Y. Nishio, *On the outer automorphism groups of the absolute Galois groups of
+  mixed-characteristic local fields*, Res. Number Theory **8** (2022), Paper 56 — Lem. 2.4.
+- J. Neukirch, A. Schmidt and K. Wingberg, *Errata for Cohomology of Number Fields* (maintained
+  by A. Schmidt), https://www.mathi.uni-heidelberg.de/~schmidt/papers/errata-nsw2e.pdf — entry
+  "p. 422–423 (noticed by S. Ishii)": the homomorphism `ψ` of p. 422 does not induce the claimed
+  automorphisms, and Ishii showed that it cannot.
+- S. Ishii, *Note on the last portion of Chapter 7 of Neukirch–Schmidt–Wingberg* (2026),
+  https://sishii1214.github.io/notes/NSW7-5.pdf — the construction of NSW VII §5, pp. 422–423, for
+  `G_{ℚ_p}` is mistaken.
 - Y. Hoshi, *Introduction to mono-anabelian geometry*, Publ. Math. Besançon Algèbre Théorie
   Nr. (2021), 5–44 — §3: Lem. 3.4, Def. 3.5, Prop. 3.6, Def. 3.10, Prop. 3.11.
 - J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of number fields*, 2nd ed., Grundlehren
-  **323**, Springer, 2008 — VII §5 (outer automorphisms of `G_{ℚ_p}`, `p` odd), XII §2, (12.2.7)
-  and its footnote (continuity of automorphisms).
+  **323**, Springer, 2008 — VII §5 ((7.5.14), the Jannsen–Wingberg presentation, and
+  pp. 422–423), XII §2, (12.2.7) and its footnote (continuity of automorphisms).
 - J.-P. Serre, *Local Fields*, GTM 67 — VII §8 (transfer), XI §3 (functoriality of reciprocity),
   XV §2 (the unit filtration).
 - J.-P. Serre, *Abelian ℓ-adic representations and elliptic curves*, III, Appendix, §5 — locally
