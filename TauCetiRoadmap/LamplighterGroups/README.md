@@ -278,9 +278,10 @@ AmenableGroups §9.5.
   standard example of an amenable group of exponential growth, and of a random walk whose
   return probabilities decay like `exp (−n^(1/3))`.
 - **GrowthOfGroups**: the growth series of the lamplighter group for the standard family is
-  rational, with growth rate the golden ratio; the statement would use §3.1.
+  rational, with growth rate the golden ratio; the statement would use §3.1. For growth series of
+  wreath products see parry92.
 - **ThompsonGroupF**: Thompson's group `F` contains the restricted wreath product of `ℤ` by `ℤ`
-  (§1.1), and takes its exponential growth and infinite asymptotic dimension from §4.2.
+  (§1.1), whose exponential growth is proved in §4.2.
 
 ## Scope and ownership
 
