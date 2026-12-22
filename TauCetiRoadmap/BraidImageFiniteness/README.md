@@ -26,13 +26,16 @@ corollary and the pure p-group refinement.
 ## Conventions
 
 - Use the native `TauCeti.BraidGroup n` and its strand-permutation map to
-  `Equiv.Perm (Fin n)`. Use native `pureSubgroup n`, the kernel of `permHom n`, with its
+  `Equiv.Perm (Fin n)`. Use native `TauCeti.BraidGroup.pureSubgroup n`, the kernel of
+  `TauCeti.BraidGroup.permHom n`, with its
   subgroup inclusion; do not give Pₙ a second presentation. The n=0 and n=1 groups
   have no Artin generators.
 - Choose one explicit parenthesisation Tₙ(X) of X⊗⋯⊗X. Insert associators
   around each adjacent braiding. Use automorphism multiplication as functional composition and require
   ρₓ,ₙ(bc)=ρₓ,ₙ(b)ρₓ,ₙ(c). A bottom-to-top diagram evaluation instead
-  sends concatenation to first the left diagram, then the right diagram.
+  sends concatenation to first the left diagram, then the right diagram;
+  the diagram evaluation meant here is that of DiagrammaticCoherence §3.1,
+  used only by this comparison and not by the construction of ρ.
   Compare it with ρ by reversing the Artin word while preserving the
   crossing signs; this reversal is the anti-automorphism fixing each
   generator. It is not group inversion, which also changes crossing signs. Alternative parenthesisations give
@@ -153,6 +156,10 @@ braid actions of §0.1. A bare algebra isomorphism or a quasi-tensor
 forgetful comparison does not establish this transport. Source: [ERW]
 Lemma 4.3 in degree 3; the finite-root argument uses cohomology
 annihilation and divisibility of k× rather than a choice of primitive root.
+This is the construction of QuasiHopfAlgebrasAndTwists §4.4 for `k×` with
+`k` algebraically closed of any characteristic; it adds μ_m(k)=μ_r(k) and
+the comparison of tensor-power braid actions, and at `k = ℂ` with
+U(1)-valued ω it is that section's cochain change.
 
 *Needs:* §0.1; CohomologyOfGroups §6.1;
 QuasiHopfAlgebrasAndTwists §§2.1, 3.2, 4.1–4.2;
@@ -216,8 +223,8 @@ braiding, transport the centre along that Morita witness, and compose
 with Z(Vec_G^ω)≃Rep_fd(D^ω(G)). State the tensor comparison at every
 power and the induced isomorphism onto each object's braid image.
 Apply §1.2 to obtain property F of C, for every object, not only simple
-objects. Prove independence of the choice of Morita witness at the
-property-F level using the actual functor comparisons.
+objects. Property F of C is defined from C and its braiding alone, so it
+does not depend on the chosen Morita witness.
 
 Apply the result to the bimodule categories C(G,ω,H,ψ) of the supplier
 when equipped with a specified braiding. The construction of the category
@@ -256,8 +263,9 @@ group substitution determined by the correctly computed basis action.
 Pass to the quotient of the free group by the intersection of the kernels
 of all homomorphisms to G. This is a characteristic finite p-group,
 embedded in a finite product of copies of G. Construct its weighted
-commutator/p-power filtration: the copy-coordinate generators have
-weight 1 and the degree-coordinate generators weight 2. Prove
+commutator/p-power filtration. Write the basis vector `ḡ δ_x` of the
+regular module as `(g, x)`: the group coordinates `gᵢ` have weight 1 and
+the grading coordinates `xᵢ` weight 2. Prove
 termination, elementary abelian factors, invariance under braid
 substitution, and identity of pure substitutions on the associated
 graded. Apply the filtration lemma and pass to the finite permutation
@@ -278,8 +286,8 @@ group extension APIs; QuasiHopfAlgebrasAndTwists §4.2.
 
 **Checks.** For G=1, all pure images are trivial. On (k²)⊗³, the full
 image is S₃ and is not a p-group for any p. For an abelian p-group, pure
-substitutions can shear the copy coordinates by the degree coordinates;
-they need not act identically on every coordinate. The weight-2 degree
+substitutions can shear the group coordinates by the grading coordinates;
+they need not act identically on every coordinate. The weight-2 grading
 part is necessary for the associated-graded argument.
 
 ## Scope and ownership
@@ -295,8 +303,8 @@ introduced here.
 BraidedFusionAndModularData owns categorical modular S/T data, and
 ModularCategoryCongruenceAndGalois owns modular-group congruence and Galois
 theorems. Those finite-image conclusions concern different representations.
-The braid-image discussion of EGNO §8.27.8 motivates these proved
-cases; its general arithmetic criterion is not promoted to a theorem.
+The general arithmetic criterion relating property F to weak integrality
+is not promoted to a theorem.
 Quantum-group braid images, mapping-class-group images, localization,
 density and computational universality are outside this specification.
 The weakly group-theoretical extension of [GN] and the necessary arithmetic
@@ -309,12 +317,6 @@ property F and weak integrality is not assumed.
 ### From Mathlib and Tau Ceti
 
 Use native Artin braid groups, their presentation and strand permutations.
-Adopt active Mathlib Artin/braid and Yang–Baxter API designs when building
-the representation adapter: open PRs
-[32941](https://github.com/leanprover-community/mathlib4/pull/32941),
-[35219](https://github.com/leanprover-community/mathlib4/pull/35219) and
-[40950](https://github.com/leanprover-community/mathlib4/pull/40950)
-are prior API work, not prerequisites whose implementation must be awaited.
 Use existing categorical isomorphisms, strong braided functors, finite
 biproducts, modules, bases, linear equivalences, subgroup ranges and
 finite-group APIs. Positive-degree cohomology annihilation is
@@ -329,8 +331,10 @@ pointed category, cochain change, finite-group double, coordinate
 transgression, and direct braided centre equivalence. Match α=ω⁻¹ and
 the supplier's half-braiding orientation before applying ERW's calculations.
 The normalized-coordinate and counit identities remain those of this
-supplier. Section 4.4's modular-rank enumeration is not needed for §1.1's
-degree-3 finite-root argument.
+supplier. Section 4.4's first paragraph makes §1.1's finite-root cochain
+change for U(1)-valued cocycles over ℂ; §1.1 makes it over any
+algebraically closed field. Section 4.4's modular-rank enumeration is not
+used.
 
 ### From CohomologyOfGroups
 
