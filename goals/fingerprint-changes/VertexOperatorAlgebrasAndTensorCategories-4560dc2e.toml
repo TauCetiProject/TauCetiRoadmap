@@ -1,0 +1,9 @@
+# Items of VertexOperatorAlgebrasAndTensorCategories become headed sections (their text is
+# unchanged) and the Needs line of 0.3c names the native lattice declarations it already uses;
+# what must be proved is unchanged.
+[[roadmap]]
+roadmap = "VertexOperatorAlgebrasAndTensorCategories"
+kind = "editorial"
+fp_rule = 1
+sections = 14
+digest = "4560dc2ef4408b4b07c92ca264f4ba104e264c6cf1b118afeaac42c3f86938dc"

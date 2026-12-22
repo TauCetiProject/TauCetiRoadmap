@@ -14,7 +14,7 @@ even-N ribbon realization are not conclusions of this roadmap.
 
 The primary construction source is Creutzig–Gannon–Yang,
 *Classification and VOA reconstruction of braided fusion categories
-of type sl_N*, arXiv:2611.41450v2, §§3.1 and 4.2–4.3.
+of type sl_N*, arXiv:2611.41450v2 (CGY below), §§3.1, 3.3 and 4.1–4.3.
 The targets below specify actual fields, module actions, algebra
 multiplications and equivalence functors; a matching fusion ring,
 S/T matrices or an abstract category is not a VOA realization.
@@ -39,19 +39,28 @@ Set O_(u,v)(sl_1)=Vec by an explicit unit-category convention; no
 principal sl_1 BRST theorem is invoked.
 
 Reverse braiding means c^rev_(X,Y)=c_(Y,X)⁻¹ and, for ribbon categories,
-the reversed twist is θ⁻¹. Write C_A^loc for actual local modules over
-a specified connected étale algebra A. Every equivalence includes its
+the reversed twist is θ⁻¹. Write C_A^loc for the local modules over
+a specified connected étale algebra A, with the relative tensor product
+and descended braiding of TensorGroupActionsAndEquivariantization §0.3.
+Every equivalence includes its
 underlying functor, tensor constraints and coherence; ribbon refinements
 compare the actual twists. Scalar conjugation acts on explicit finite
 coefficient models, not on a VOA by applying an arbitrary field
 automorphism to its analytic structure.
 
-AffineLieAlgebras §§A6.5–A6.6 owns quantum BRST and principal minimal
-series. VertexOperatorAlgebrasAndTensorCategories §§10.4–10.6 owns the
-finite extension and regularity bridge. This roadmap owns their
-type-A comparisons, explicit gluing and realization. The finite fusion
-classification input is TypeAFusionReconstruction; the lattice input
-is IntegralLattices. Classical W-algebras or critical centers do not
+This roadmap owns the vertex-superalgebra operations of the BRST complex
+(§0.3), the quantum principal reduction of sl_N and its minimal series
+(§§1.3–1.4), the finite conformal extension and regularity bridge
+beyond the Huang–Kirillov–Lepowsky hypotheses (§§0.5–0.6), and the
+type-A comparisons, explicit gluing and realization. It consumes
+AffineLieAlgebras (formal vertex algebras and the affine vacuum),
+VertexOperatorAlgebrasAndTensorCategories (canonical VOAs, modules, Zhu,
+fusion and modular layers, and the §10.4 predicate) and
+TensorGroupActionsAndEquivariantization (vertex operator superalgebras
+of Layer 4, the local-module category of §0.3 and the HKL comparisons of
+Layer 4); none of them cites this roadmap. The finite fusion
+classification input is TypeAFusionReconstruction; the lattice input is
+IntegralLattices. Classical W-algebras or critical centers do not
 replace quantum principal W. Keep the construction acyclic: canonical
 VOA/BRST → modules and finite extension → type-A comparisons →
 gluing/level-rank → arithmetic realization.
@@ -60,12 +69,13 @@ gluing/level-rank → arithmetic realization.
 
 ### 0.1 Regular moderate bases and closure
 
-Construct the unit VOA ℂ and its ordinary category Vec, and record the
-actual lower-bounded graded carriers, fields and regularity data for
-the principal minimal-series and positive-definite even-lattice bases.
-Use the canonical regularity and extension suppliers to prove tensor
-product closure and finite local extension closure on these same
-carriers. For each étale algebra used below, construct the invariant
+Construct the unit VOA ℂ and its ordinary category Vec. For regular,
+simple, self-contragredient, C₂-cofinite VOAs with lower-bounded integer
+grading, record the carriers, fields and regularity data used below, and
+use §§0.5–0.6 to prove tensor product closure and finite local extension
+closure on these same carriers. The bases to which this is applied, the
+principal minimal-series algebras and the positive-definite even-lattice
+VOAs, enter in §§3.1, 4.1 and 5.2, which cite their owners. For each étale algebra used below, construct the invariant
 nondegenerate pairing, nonzero categorical dimension, integer weights and finite-support multiplication;
 derive injective unit, simplicity, self-contragredience, rationality and
 C₂ cofiniteness separately. Preserve the chosen vertex tensor structure
@@ -73,25 +83,132 @@ through each extension, including the exhaustive ordinary-module
 comparison. These outputs, stronger than the moderate predicate alone,
 are the inputs to the induction.
 
-*Needs:* VertexOperatorAlgebrasAndTensorCategories §§10.4, 0.3c, 10.5, 10.6;
-AffineLieAlgebras §A6.6; Mathlib finite direct sums and linear algebra.
+*Needs:* §§0.5, 0.6; VertexOperatorAlgebrasAndTensorCategories §10.4;
+Mathlib finite direct sums and linear algebra.
 
 ### 0.2 Canonical diagonal algebra and cancellation
 
-For a finite ribbon category C, construct the connected étale diagonal
-algebra D_C=⊕_i X_i*⊠X_i in C^rev⊠C, with multiplication from the
-actual evaluation, coevaluation, fusion decomposition and dual bases.
-Prove independence of dual bases, associativity, unit, commutativity,
-separability, trivial twist and the nondegenerate invariant pairing.
-For nondegenerate C, prove (C^rev⊠C)^loc_(D_C)≃Vec, and the natural
-braided equivalence ((C^rev⊠C)⊠D)^loc_(D_C⊠1)≃D. State and prove
-the forgetful/induction formulas and FP-dimension comparison, including
-the unit category. This categorical algebra is not itself a VOA.
+For a ribbon fusion category C, take the diagonal algebra
+D_C=⊕_i X_i*⊠X_i with its multiplication, unit, associativity, the
+dual-basis description and independence of representatives and dual
+bases from PivotalSpherical §6.5 (the internal end in `C ⊠ Cᴹᵒᵖ`), and
+its commutativity in `C ⊠ C^rev` from FullCentresAndModularInvariants
+§1.2; transport it to C^rev⊠C along the factor swap, which is a braided
+equivalence `C ⊠ C^rev ≃ C^rev ⊠ C`. No second construction of the
+multiplication is made here. Prove what is this roadmap's own:
+separability, trivial twist, the nondegenerate invariant pairing, and
+for nondegenerate C the equivalence (C^rev⊠C)^loc_(D_C)≃Vec and the
+natural braided equivalence ((C^rev⊠C)⊠E)^loc_(D_C⊠1)≃E for a second
+ribbon fusion category E, with the forgetful/induction formulas and the
+FP-dimension comparison of §0.4, including the unit category. This
+categorical algebra is not itself a VOA.
 
-*Needs:* PivotalSpherical §§6.2, 6.4, 10.1, 11.1;
+*Needs:* §0.4; PivotalSpherical §§6.2, 6.4, 6.5, 10.1, 11.1;
 FiniteTensorAndExactModuleCategories §§0.1–0.5, 2.1–2.2;
 FullCentresAndModularInvariants §1.2; BraidedFusionAndModularData §§0.2, 1.2;
-Mathlib rigid duals and algebra objects.
+TensorGroupActionsAndEquivariantization §0.3; Mathlib rigid duals and
+algebra objects.
+
+### 0.3 Vertex superalgebra operations for the BRST complex
+
+Use the vertex operator superalgebra of TensorGroupActionsAndEquivariantization
+Layer 4 (parity, half-integer conformal grading, the super Jacobi identity
+with sign `(−1)^(|a||b|)`), and its specialization without conformal
+vector: a vertex superalgebra with signed locality
+`(z−w)^N (Y(a,z)Y(b,w) − (−1)^(|a||b|) Y(b,w)Y(a,z)) = 0`. Construct
+tensor products of vertex superalgebras with the Koszul sign on fields,
+and, for an odd state Q with `Q_(0)² = 0`, the cohomology of the odd
+derivation `Q_(0)` as a vertex superalgebra: `ker Q_(0)` is a
+subalgebra, `im Q_(0)` an ideal of it, and when ω is closed with
+`ω − ω′ ∈ im Q_(0)` for a conformal vector ω′ of the complex, the
+cohomology is a conformal vertex superalgebra with the induced conformal
+vector. Construct the rank-one bc (charged fermion) system on odd
+fields ψ, ψ* with `ψ(z)ψ*(w) + ψ*(w)ψ(z) = δ(z−w)`. These supply the
+charged ghosts of §1.3; A6.1 of AffineLieAlgebras is the even case.
+
+*Needs:* TensorGroupActionsAndEquivariantization Layer 4 (vertex
+operator superalgebras); AffineLieAlgebras §A6.1;
+VertexOperatorAlgebrasAndTensorCategories §§0.1, 0.2a;
+Mathlib exterior and Clifford algebras.
+
+**Check.** The rank-one bc system satisfies signed locality with N = 1,
+and fails the unsigned locality of AffineLieAlgebras §A6.1: for N ≥ 1,
+`(z−w)^N [ψ(z), ψ*(w)] = −2 (z−w)^N ψ*(w)ψ(z) ≠ 0`.
+
+### 0.4 Induction to modules over a connected étale algebra
+
+Let C be a braided fusion category and A a connected étale algebra in C,
+with the local-module category C_A^loc, its relative tensor product,
+descended braiding and twist from TensorGroupActionsAndEquivariantization
+§0.3. Construct the free-module functor `F_A(X) = X ⊗ A` to right
+A-modules, its tensor structure and the adjunction
+`Hom_A(F_A(X), M) ≅ Hom_C(X, M)`. Prove that `F_A(X)` is local if and
+only if X centralizes A ([DMNO] Lemma 3.15), that
+`FPdim(C_A) = FPdim(C)/FPdim(A)` ([DMNO] Lemma 3.11), and that for
+nondegenerate C, `FPdim(C_A^loc) = FPdim(C)/FPdim(A)²` ([DMNO]
+Corollary 3.32). Count the simple local modules in §§3.1–3.2 with these
+formulas; the induced objects are compared by the adjunction before any
+dimension count.
+
+*Needs:* TensorGroupActionsAndEquivariantization §0.3;
+FiniteTensorAndExactModuleCategories §0.5; BraidedFusionAndModularData
+§§0.1, 1.2; Mathlib adjunctions and module objects.
+
+### 0.5 Finite conformal extensions beyond the HKL hypotheses
+
+TensorGroupActionsAndEquivariantization Layer 4 states the [HKL]
+Theorems 3.2 and 3.4 correspondences under their hypotheses (V simple,
+every module completely reducible, nonnegative weights with weight zero
+only on V, `dim V_(0) = 1`, A haploid). State what the realization uses
+beyond them. Let V be a lower-bounded integer-graded conformal VOA of
+VertexOperatorAlgebrasAndTensorCategories §0.2a and C a category of
+ordinary V-modules with the fusion product, associator and braiding of
+that roadmap's §§6.3a, 9.2a and 9.2b. For a commutative associative
+algebra A in C with injective unit and `θ_A = id` (so L(0) acts on A
+semisimply with integer eigenvalues), construct the extension VOA on A:
+its field comes from the multiplication intertwiner, and its vacuum and
+conformal vector are the images of those of V. Prove truncation,
+creation, translation, locality, the Virasoro relations, finite weight
+spaces and the lower bound, and construct the inverse correspondence
+between such extensions and such algebras ([HKL] Remark 3.3 for the
+removal of the haploid and semisimplicity hypotheses; [CKM1] Theorem 3.42
+for the injective-unit form). Prove the braided equivalence between the
+extension modules whose restrictions lie in C and C_A^loc ([CKM1]
+Theorem 3.65), on all-mode maps, with the same associator, braiding and
+twist, and that induction `C → C_A^loc` is a braided tensor functor on
+the local part ([CKM1] Theorem 3.68). A trivial twist does not alone
+prove simplicity, rationality, or that every weak extension module lies
+in C.
+
+*Needs:* §0.4; TensorGroupActionsAndEquivariantization §0.3 and Layer 4;
+VertexOperatorAlgebrasAndTensorCategories §§0.2a, 1.1, 1.2, 1.2b, 1.6,
+6.3a, 8.1, 9.2a, 9.2b.
+
+### 0.6 Regular finite extensions
+
+Specialize §0.5 to a regular, simple, self-contragredient, C₂-cofinite V
+whose ordinary category C is a ribbon fusion category with its vertex
+tensor category structure, and to a connected, separable, commutative A
+with injective unit and trivial twist, finite as a V-module, with
+nonzero categorical dimension. Let `ε_A : A → 1` be the projection onto
+the unit summand, which exists because A is connected and C semisimple,
+and prove that the pairing `ε_A ∘ μ` is nondegenerate and invariant.
+Prove simplicity of the extension and its self-contragredience through
+that pairing. Assume that V carries a conformal vector, possibly
+different from the one grading A, for which its grading is nonnegative;
+C₂(V) and C₂(A) are defined by modes of all states and do not depend on
+the conformal vector, so VertexOperatorAlgebrasAndTensorCategories §4.1
+applies to A as a finitely generated V-module and gives finite
+dimension of `A/C₂(A)` from `C₂(A) ⊇ span{v_(−2)a}`. Prove regularity by
+restricting an arbitrary weak extension module, constructing its A-action
+in the direct-sum completion and decomposing it into ordinary local
+simples using separability. Deduce rationality and moderate rationality
+(§10.4 of that roadmap), and that every ordinary extension module is
+captured by §0.5. No CFT-type conclusion is asserted when the extension
+has negative conformal weights or a larger weight-zero space.
+
+*Needs:* §§0.4, 0.5; VertexOperatorAlgebrasAndTensorCategories §§10.4,
+1.2, 3.0, 4.1, 4.3; Mathlib direct sums and exact module functors.
 
 ## Layer 1: admissible affine modules and quantum normalization
 
@@ -108,8 +225,14 @@ with s=exp(πiv/(Nu)) and sᴺ=q,
 including the specified root choice and possible extra transparent
 objects. The admissible affine VOA is not asserted rational on every
 weak module merely because its ordinary category is semisimple.
-Source: 2611.41450v2 Theorem 3.1.2; Arakawa's admissible affine
-category-O rationality and the ordinary tensor correspondence.
+Sources: CGY Theorems 3.1.1–3.1.2; Creutzig–Huang–Yang, *Braided tensor
+categories of admissible modules for affine Lie algebras*, Theorem 6.6
+(the braided tensor structure on ordinary modules at admissible level);
+Creutzig, *Fusion categories for affine vertex algebras at admissible
+levels*, Main Theorems 1–3 and Corollaries 7.3–7.4 (ribbon structure,
+Hopf links and character S, modularity for `gcd(v,N)=1`, fusion rules);
+Arakawa, *Rationality of admissible affine vertex algebras in the
+category O*, for the classification of ordinary simples.
 
 *Needs:* AffineLieAlgebras §A6.2;
 VertexOperatorAlgebrasAndTensorCategories §§0.3a, 1.1, 1.2b, 3.0, 8.1, 9.2a, 9.2b;
@@ -122,15 +245,92 @@ categorical dimensions and Hopf-link S, with vacuum normalization
 distinguished from character S and central-charge-normalized T.
 Prove the categorical/character comparison on the same modules.
 Under gcd(v,uN)=1 derive nondegeneracy and the finite type-A fusion
-rules. Prove the braided parameter-change equivalence when positive
-v and p are congruent modulo uN, with all sign/root conventions
-checked against the finite classification; prove the reversed-braiding
-comparison used by level-rank separately. A common fusion ring or
+rules. Prove the braided parameter-change equivalence
+`O_(u,v)(sl_N) ≃ O_(u,p)(sl_N)` for positive v, p with `p ≡ v` modulo
+uN when N is odd and modulo 2uN when N is even (CGY Corollary 2.5.3,
+TypeAFusionReconstruction §2.2), with all sign/root conventions checked
+against the finite classification; prove the reversed-braiding
+comparison used by level-rank separately. For even N, a congruence
+modulo uN alone does not suffice (see Checks). A common fusion ring or
 Galois-conjugate S/T is insufficient without the type-A recognition
 hypotheses and their coefficient-model proof.
 
 *Needs:* §1.1; QuantumGroupModularData §§1.2, 1.3, 2.2, 4.1;
 TypeAFusionReconstruction §§1.1, 1.2, 2.1, 2.2.
+
+### 1.3 Quantum principal Drinfeld–Sokolov reduction of sl_N
+
+For sl_N over ℂ, N ≥ 2, fix the principal nilpotent f, a triangular
+decomposition, the normalized invariant form and a level k ≠ −N.
+Construct the BRST complex `C(M) = M ⊗ F` of a V^k(sl_N)-module M,
+where F is the charged-ghost vertex superalgebra of §0.3 on
+`n₊ ⊕ n₊*` (here `g_(1/2) = 0`, so no neutral free fermions occur), with
+cohomological degree, the field
+`Q(z) = Σ_i (x_i(z) + χ(x_i)) ψ_i*(z) − ½ Σ c_ij^k ψ_i*(z)ψ_j*(z)ψ_k(z)`
+and differential `Q_(0)` ([Ar1] §7). Prove `Q_(0)² = 0`, and define
+`W^k(sl_N) = H⁰(C(V^k(sl_N)))` with the induced conformal vector and its
+unique simple quotient `W_k(sl_N)`. Prove that W^k(sl_N) is freely
+strongly generated by fields of conformal weights 2, …, N, deriving it
+from the isomorphism of its C₂-algebra with the coordinate ring of the
+Slodowy slice ([Ar1] Theorem 7.1(ii)), and that its central charge is
+`c(k) = (N−1)(1 − N(N+1)(k+N−1)²/(k+N))`; for `k + N = u/v` this is
+`(N−1)(1 − N(N+1)(u−v)²/(uv))` ([Ar1] §1, the central charge formula
+before the Main Theorem). The module functor is the "−" reduction
+`H_−` on category O_k. State and prove:
+
+- for every k and `M ∈ O_k`, `H^i_−(M) = 0` for `i ≠ 0` ([AvE] Theorem
+  8.2(1)), and `H⁰_−` is exact, sends Verma modules to Verma modules, and
+  sends `L(λ)` to the simple module with the corresponding central
+  character when `λ̄` is antidominant and to 0 otherwise ([Ar1]
+  Theorem 10.8);
+- for admissible k, `H⁰_−(L(λ))` is simple for nondegenerate admissible λ
+  and zero for the other admissible λ ([AvE] Theorem 8.2(2));
+- for nondegenerate admissible k, `H⁰(L_k(sl_N)) ≅ W_k(sl_N)` for the
+  BRST reduction of [Ar1] §7, and `W_k(sl_N)` is C₂-cofinite ([Ar1]
+  Theorem 10.2).
+
+Classical Poisson W-algebras and critical vacuum centres do not define
+this quantum object.
+
+*Needs:* §0.3; AffineLieAlgebras §§A6.1, A6.2;
+VertexOperatorAlgebrasAndTensorCategories §§0.2a, 1.1, 1.2, 1.2b, 4.0;
+Mathlib Lie algebras, Clifford algebras and cochain complexes.
+
+### 1.4 Principal minimal-series rationality and labels
+
+For coprime integers u, v ≥ N ≥ 2 and k = −N + u/v, prove that
+`W_k(sl_N)` of §1.3 is rational and C₂-cofinite, and that its simple
+modules are exactly the minimal-series modules ([Ar1] Main Theorem and
+Theorems 10.4, 10.10; [AvE] Theorem 8.2(3)–(4)); prove simplicity,
+self-contragredience, CFT type and regularity with the canonical module
+definitions. Label the simples by
+`I_(u,v) = (P⁺_(u−N) × P⁺_(v−N)) / ℤ_N`, the quotient by simultaneous
+affine-Dynkin rotation `(J_u λ, J_v μ)`, through the bijection of [AvE]
+§8.3; define the alcoves and rotation explicitly and prove the orbit
+equivalence and the exhaustive, irredundant classification. State:
+
+- the S-matrix of the characters for all coprime u, v ≥ N ([AvE]
+  Corollary 8.4);
+- the fusion rules `N_((λ,λ′),(μ,μ′))^((ν,ν′)) = N_(λμ)^ν · N_(λ′μ′)^(ν′)`
+  with representatives whose second label lies in the root lattice,
+  when `gcd(v, N) = 1` ([AvE] Theorem 8.5, the condition `(q, |J|) = 1`
+  for sl_N); for the other levels the fusion rules are those that the
+  Verlinde formula gives from that S-matrix;
+- the conformal weight
+  `h(λ,λ′) = (|vλ + (v−u)ρ − uλ′|² − |(v−u)ρ|²)/(2uv)` and the
+  contragredient label `(λ*, λ′*)`, with `λ* = −w₀λ`.
+
+Construct the characters and compare their S and T transformations
+with these same labelled modules. Include N = 2 and u = N or v = N; no
+denominator or nonzero rank is cancelled without its hypothesis.
+
+*Needs:* §1.3; VertexOperatorAlgebrasAndTensorCategories §§10.4, 3.0,
+4.3, 5.1, 6.3a, 10.1, 10.2, 10.3; Mathlib type-A root data.
+
+**Check.** At N = 2 the labels are `(r−1, s−1)` and the conformal
+weight is `h_(r,s) = ((rv − su)² − (u − v)²)/(4uv)`. For
+`(N, u, v) = (2, 3, 4)` (`gcd(v, N) = 2`) and for `(6, 8, 9)`, the
+product formula is not available and the Verlinde formula is used.
 
 ## Layer 2: principal-W tensor factors
 
@@ -148,15 +348,18 @@ the simultaneous simple-current action. For odd N prove the ribbon
 refinement in the source; for even N retain the explicit order-two
 degree character relating the spherical structures, rather than call
 the braided equivalence ribbon without a twist comparison.
-Source: 2611.41450v2, principal-W factor discussion in §4.2.
+Source: CGY Theorem 4.1.1 in §4.1.
 
-*Needs:* AffineLieAlgebras §A6.6; §§1.1, 1.2;
+*Needs:* §§1.1, 1.2, 1.4;
 VertexOperatorAlgebrasAndTensorCategories §§6.3a, 10.1, 10.2, 10.3.
 
 ### 2.2 Root-lattice factor and free label orbits
 
 Describe the root-lattice subcategory P⁺_(v−N)∩Q explicitly and
-prove its centralizer and nondegeneracy when gcd(v,N)=1.
+prove its centralizer and nondegeneracy when gcd(v,N)=1: pass by CGY
+Corollary 3.2.2 to `O_(v,w)` with `w ≡ u (mod v)` and `gcd(w,N)=1`
+(possible since v is invertible modulo N), which is modular by CGY
+Corollary 2.5.4, and compute the centralizer of its simple currents.
 Prove that the J_v action on P⁺_(v−N) is free under this
 coprimality hypothesis and give canonical orbit representatives,
 orthogonality of actual simple Hom spaces and the relevant induction
@@ -187,12 +390,11 @@ and free label orbits before using FP dimensions. Construct the
 braided equivalence of local modules with
 O_(u,v)(sl_N)⊠O_(w,v)(sl_N) and its coherent object/map formulas.
 Apply §0.1 to obtain a regular moderately rational VOA realizing
-that product. Source: 2611.41450v2, theorem `gluetwowalgebra`.
+that product. Source: CGY Theorem 4.2.1.
 No gcd operation is defined on weight labels.
 
-*Needs:* §§0.1, 1.2, 2.1, 2.2;
-VertexOperatorAlgebrasAndTensorCategories §§10.5, 10.6;
-Mathlib algebra induction and local-module adjunctions.
+*Needs:* §§0.1, 0.4, 0.5, 0.6, 1.2, 2.1, 2.2;
+TensorGroupActionsAndEquivariantization §0.3.
 
 ### 3.2 Pointed level-rank algebra and reversed direction
 
@@ -217,10 +419,11 @@ version, using P^rev and reversed twists, needed to realize the next
 rank from the preceding one. When M=1 or N=1 replace the affine
 rank-one side by Vec and prove the pointed level-one specialization
 directly; do not apply a principal-W theorem stated for rank≥2.
-Source: 2611.41450v2 theorem `lrduality`, Ostrik–Sun level-rank duality.
+Source: CGY Theorem 3.3.1; Ostrik–Sun level-rank duality.
 
-*Needs:* §§0.2, 1.2; TypeAFusionReconstruction §§1.1, 1.2, 2.1, 2.2;
-ConcreteFusionCategories §§2.1, 2.2; Mathlib cyclic groups and separable algebra objects.
+*Needs:* §§0.2, 0.4, 1.2; TypeAFusionReconstruction §§1.1, 1.2, 2.1, 2.2;
+ConcreteFusionCategories §§2.1, 2.2; TensorGroupActionsAndEquivariantization
+§0.3; Mathlib cyclic groups.
 
 ## Layer 4: lattice realization and categorical cancellation
 
@@ -261,8 +464,7 @@ with D. The conclusion includes the actual regularity data reused by
 the induction. A braided equivalence without the twist calculation
 does not suffice to transport a VOA extension algebra.
 
-*Needs:* §§0.1, 0.2, 4.1, 5.1;
-VertexOperatorAlgebrasAndTensorCategories §§10.5, 10.6.
+*Needs:* §§0.1, 0.2, 0.5, 0.6, 4.1, 5.1.
 
 ## Layer 5: conformal flow and the induction base
 
@@ -285,8 +487,10 @@ isomorphism theorem. Realize every order-two character
 change of spherical structure on a pointed category by such an h,
 using the nondegenerate discriminant pairing. This concrete theorem
 does not assert ribbon reconstruction for all even-rank type-A
-categories. Source: 2611.41450v2 final discussion; Laber–Mason,
-*ℂ-graded vertex algebras and conformal flow*, §§4–5, arXiv:1308.0557v1.
+categories. Sources: CGY, the discussion after Theorem 4.3.2;
+Laber–Mason, *ℂ-graded vertex algebras and conformal flow*,
+arXiv:1308.0557v1, Proposition 4.1 (shifted Virasoro modes and central
+charge) and Theorems 4.10 and 4.12 (§§4.1–4.2).
 
 *Needs:* §4.1; VertexOperatorAlgebrasAndTensorCategories §§0.2a, 10.4, 0.3c,
 1.1, 1.2b, 6.3a, 10.2; Tau Ceti IntegralLattice.discriminantQuadraticModule.
@@ -303,12 +507,14 @@ intermediate rank-one case without vacuous weight-label operations.
 
 *Needs:* §§0.1, 1.1, 3.1, 5.1.
 
-## Layer 6: repaired arithmetic and full finite realization
+## Layer 6: the signed rank sequence and full finite realization
 
 ### 6.1 Finite prime progression and signed rank sequence
 
 For u>N≥2 and gcd(v,uN)=1 choose a prime p>u+N with
-p≡v (mod uN). Set t to the positive representative of
+p≡v modulo uN when N is odd and modulo 2uN when N is even (Dirichlet
+applies: for even N, gcd(v,uN)=1 makes v odd, so gcd(v,2uN)=1).
+Set t to the positive representative of
 −u⁻¹N modulo p; prove 1≤t≤p−2. For 1≤i≤t+1 choose
 1≤n_i≤p−1 with n_i≡(−1)^(t+i+1)iu (mod p).
 Prove n_t=N, n_(t+1)=u−N, n_t+n_(t+1)=u;
@@ -333,12 +539,13 @@ by two-W gluing, then diagonal cancellation to obtain C_(i+1).
 Track the actual VOA carrier, fields, regularity, conformal twists,
 algebra multiplication and exhaustive ordinary equivalence at each
 finite step. Prove the rank-one branches directly as in §§3.2 and
-5.2. The final object realizes C_t=O_(u,p)(sl_N); parameter
-transport gives O_(u,v)(sl_N). The theorem outputs an actual
+5.2. The final object realizes C_t=O_(u,p)(sl_N); the parameter
+transport of §1.2, with the modulus 2uN for even N, gives O_(u,v)(sl_N).
+The theorem outputs an actual
 moderately rational VOA and a braided equivalence of its entire
 ordinary-module category for every N≥2, u≥N, gcd(v,uN)=1.
-Source: 2611.41450v2 Theorem 4.3.2, with the explicitly specified
-signed sequence above.
+Source: CGY Theorem 4.3.2, with the sign, the range of i and the
+even-N modulus as stated here.
 
 *Needs:* §§0.1, 1.2, 3.1, 3.2, 4.1, 4.2, 5.2, 6.1.
 
@@ -357,10 +564,17 @@ category with the same Grothendieck ring follows without them.
 
 ## Checks
 
-- N=2,u=5,v=7,p=17 gives t=3 and (n₁,n₂,n₃,n₄)=(12,10,2,3),
-  so the last numerator is 5. N=3,u=7,p=19 gives t=5 and last
-  ranks (3,4); N=4,u=9,p=29 gives t=6 and last ranks (4,5).
-  These are controls of the construction, not VOA proofs.
+- N=2,u=5,v=17,p=17 gives t=3 and (n₁,n₂,n₃,n₄)=(12,10,2,3),
+  so the last numerator is 5. For v=7 the even-N modulus 2uN=20 needs
+  p≡7 (mod 20); p=47 gives t=9 and last ranks (2,3). N=3,u=7,p=19
+  gives t=5 and last ranks (3,4); N=4,u=9,p=29 gives t=6 and last
+  ranks (4,5). These are controls of the construction, not VOA proofs.
+- Negative control for the even-N modulus: N=2, u=5. Both O_(5,7)(sl_2)
+  and O_(5,17)(sl_2) have four simples L(jω₁), j=0,…,3, and a unique
+  nontrivial invertible object J=L(3ω₁), with conformal weight
+  h = 3v/4. So θ_J is i for v=7 and −i for v=17, while dim J agrees,
+  and the self-braiding c_(J,J) = θ_J · dim J differs. The categories are
+  not braided equivalent although 17 ≡ 7 (mod uN = 10).
 - The unsigned endpoint choice t=u⁻¹N would give final numerator
   12 in the first control, rather than 5; matching it by a fusion-ring
   shortcut would change the number of simples from 4 to 11.
@@ -371,7 +585,10 @@ category with the same Grothendieck ring follows without them.
   pointed quadratic form in the reversed step. Check multiplication,
   locality and conformal twist, not only dimensions or S/T.
 - The rank-one, numerator=rank and trivial discriminant cases give
-  the actual unit VOA/category without calling rank≥2 BRST theorems.
+  the actual unit VOA/category without calling rank≥2 BRST theorems;
+  u = N (level 0) and u = N + 1 (level 1) use the level-zero (Vec) and
+  level-one (cyclic quadratic form) statements of
+  TypeAFusionReconstruction §2.2.
 - The rank-one lattice √(2m)ℤ with h=√(2m)/2 gives a concrete
   conformal-flow control: unchanged translation, shifted L(0),
   integer state weights, and a changed order-two twist character.
@@ -379,24 +596,45 @@ category with the same Grothendieck ring follows without them.
 
 ## References
 
-- Creutzig–Gannon–Yang, arXiv:2611.41450v2, Theorem 3.1.2,
-  principal-W factorization, `lrduality`, `gluetwowalgebra`, Theorem
-  4.3.2 and the final pointed conformal-flow construction.
-- Arakawa, *Rationality of W-algebras: principal nilpotent cases*,
-  Annals of Mathematics 182 (2015), 565–694, arXiv:1211.7124,
-  Main Theorem; and *Rationality of admissible affine vertex
-  algebras in category O*, Duke Mathematical Journal 165 (2016).
-- Arakawa–van Ekeren, *Modularity of relatively rational vertex
-  algebras and fusion rules of regular affine W-algebras*,
-  Communications in Mathematical Physics 370 (2019), 205–247.
-- Creutzig–Kanade–McRae, *Tensor categories for vertex operator
+- [CGY] Creutzig–Gannon–Yang, *Classification and VOA reconstruction of
+  braided fusion categories of type sl_N*, arXiv:2611.41450v2: §1
+  (moderately rational VOAs), Corollaries 2.5.3–2.5.4, Theorems
+  3.1.1–3.1.2, Proposition 3.2.1, Corollary 3.2.2, Theorem 3.3.1,
+  Theorems 4.1.1, 4.2.1 and 4.3.2, and the discussion after Theorem 4.3.2.
+  Its §4.3 cites Corollary 2.5.3 for the period Nu for all N; for even N
+  the period is 2Nu (Corollary 2.5.3(ii)). Its §4.3 also defines t and the
+  signs of n_i differently from §6.1 here, which would end at numerator
+  p−u.
+- [Ar1] Arakawa, *Rationality of W-algebras: principal nilpotent cases*,
+  Annals of Mathematics 182 (2015), 565–694, arXiv:1211.7124v3: the
+  central charge formula of §1, Main Theorem, §7 and Theorem 7.1,
+  Theorems 10.2, 10.4, 10.8 and 10.10. Arakawa, *Rationality of admissible
+  affine vertex algebras in the category O*, Duke Mathematical Journal 165
+  (2016).
+- [AvE] Arakawa–van Ekeren, *Modularity of relatively rational vertex
+  algebras and fusion rules of principal affine W-algebras*,
+  Communications in Mathematical Physics 370 (2019), 205–247,
+  arXiv:1612.09100: Theorem 8.2, §8.3, Corollary 8.4 and Theorem 8.5.
+- Creutzig–Huang–Yang, *Braided tensor categories of admissible modules
+  for affine Lie algebras*, Communications in Mathematical Physics 362
+  (2018), 827–854, arXiv:1709.01865: Theorem 6.6.
+- Creutzig, *Fusion categories for affine vertex algebras at admissible
+  levels*, Selecta Mathematica (N.S.) 25 (2019), Art. 27,
+  arXiv:1807.00415: Main Theorems 1–3, Corollaries 7.3–7.4.
+- [CKM1] Creutzig–Kanade–McRae, *Tensor categories for vertex operator
   superalgebra extensions*, Memoirs AMS 295 (2024), no. 1472,
-  arXiv:1705.05017; *Gluing vertex algebras*, Advances in
-  Mathematics 396 (2022), 108174, arXiv:1906.00119v2.
-- Huang–Kirillov–Lepowsky, *Braided tensor categories and extensions
-  of vertex operator algebras*, CMP 337 (2015), Theorems 3.2/3.4.
+  arXiv:1705.05017: Theorems 3.42, 3.65 and 3.68. *Gluing vertex
+  algebras*, Advances in Mathematics 396 (2022), 108174,
+  arXiv:1906.00119v2.
+- [HKL] Huang–Kirillov–Lepowsky, *Braided tensor categories and
+  extensions of vertex operator algebras*, CMP 337 (2015),
+  arXiv:1406.3420: Theorems 3.2 and 3.4 and Remark 3.3.
+- [DMNO] Davydov–Müger–Nikshych–Ostrik, *The Witt group of non-degenerate
+  braided fusion categories*, arXiv:1009.2117: Lemmas 3.11 and 3.15 and
+  Corollary 3.32.
 - Ostrik–Sun, *Level-rank duality via tensor categories*, Remark 5.3;
   Nikulin, *Integral symmetric bilinear forms and some of their
   applications*, Theorem 1.10.1 and Corollary 1.10.2.
 - Laber–Mason, *ℂ-graded vertex algebras and conformal flow*,
-  Journal of Mathematical Physics 55 (2014), 011705.
+  Journal of Mathematical Physics 55 (2014), 011705, arXiv:1308.0557v1:
+  Proposition 4.1 and Theorems 4.10 and 4.12.
