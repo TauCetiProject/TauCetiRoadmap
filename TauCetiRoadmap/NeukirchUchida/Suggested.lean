@@ -21,9 +21,8 @@ Galois extensions (3.1–3.2), its absolute and ambient forms (3.3) and `Aut(G(�
 
 Solvably closed fields are `IsSolvablyClosed`, restated below with the body of
 DecompositionGroupsOfNumberFields §0.1 so that this file imports no other roadmap's module.
-Arithmetic equivalence is the
-equation `NumberField.dedekindZeta F = NumberField.dedekindZeta F'`; no new predicate is
-introduced for it.
+Arithmetic equivalence is the equation
+`NumberField.dedekindZeta F = NumberField.dedekindZeta F'`; no new predicate is introduced for it.
 
 Not stated here:
 
