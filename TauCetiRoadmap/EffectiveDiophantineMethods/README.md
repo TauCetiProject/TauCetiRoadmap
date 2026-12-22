@@ -832,21 +832,21 @@ minor with nonzero residue is nonzero, and a factorization through dimension `r`
 
 ### 0.14 Reconstruction from split reductions
 
-Let `ω_1, …, ω_d` be an integral basis of `𝓞_K`, with trace-dual basis `ω_i^*`, and let `Ω` be a real number with `Σ_σ |σ(ω_i^*)| ≤ Ω` for every `i`. Let `S` be a finite set of
-primes that split completely in `K`, with product `P`.
+Let `K` be a number field, `ω_1, …, ω_d` an integral basis of `𝓞_K` with trace-dual basis `ω_i^*`, and `Ω` a real number with `Σ_σ |σ(ω_i^*)| ≤ Ω` for every `i`, where `σ` runs over all
+embeddings `K →+* ℂ`. Let `S` be a finite set of rational primes that split completely in `K`, with product `P`.
 
-(a) If `α = Σ c_i ω_i ∈ 𝓞_K` and `|σ(α)| ≤ B` for every `σ`, then `|c_i| ≤ ΩB`.
+(a) If `α = Σ c_i ω_i ∈ 𝓞_K` and `|σ(α)| ≤ B` for every `σ : K →+* ℂ`, then `|c_i| ≤ ΩB`.
 
 (b) For `p ∈ S` the `d × d` matrix `(φ(ω_i))` over `𝔽_p`, indexed by the homomorphisms `φ : 𝓞_K →+* 𝔽_p` and by `i`, is invertible. The values `φ(α)` therefore determine every
 `c_i` modulo `p`, and by the Chinese remainder theorem all values over `S` determine every `c_i` modulo `P`. If `2ΩB < P`, then `c_i` is the unique integer of absolute value less than `P/2` in its class.
 
 (c) Rational coordinates. Let `M ≥ 0` and `D ≥ 1` be integers with `2MD < P`. In each residue class modulo `P` there is at most one rational number `a/b` with `|a| ≤ M`,
-`1 ≤ b ≤ D` and `gcd(b, P) = 1`.
+`1 ≤ b ≤ D` and `gcd(b, P) = 1`. The class of `a/b` is formed in the localization of `ℤ` at the integers prime to `P`.
 
-(d) Candidates. The reductions at `S` alone do not determine an element of `K`. Let `β` be the element whose coordinates are the centred lifts of (b), or, in (c), have
-numerators and denominators within the bounds `M` and `D`. If an element `α` with the same reductions satisfies the bounds of (b), respectively (c), in every coordinate, then `α = β`.
-When `α` is defined as a solution of polynomial equations, §0.13 (c) proves that `β` satisfies them; its strict bound is computed from the candidate `β`. This does not use how `β` was
-found. Without a bound, agreement at a further prime ideal proves only a congruence at that ideal.
+(d) Candidates. The reductions at `S` alone do not determine an element of `K`. Let `β` be an element with these reductions whose coordinates are integers of absolute value less than `P/2`, as in (b), or are
+fractions as in (c), with numerators and denominators within the bounds `M` and `D` and denominators prime to `P`, if such a candidate exists. If an element `α` with the same reductions satisfies the bounds of (b), respectively (c), in every coordinate, then `α = β`.
+Independently of how `β` was found, §0.13 (c) proves that `β` satisfies a given finite system of polynomial equations, provided that for each polynomial the strict inequality of §0.13 (c) is verified with a
+denominator and conjugate bounds of `β` itself, and that all its reductions at `S` vanish. Without a bound, agreement at a further prime ideal proves only a congruence at that ideal.
 
 The interface includes the coordinate bound (a), invertibility of the reduction matrix, uniqueness of the integral lift in (b), uniqueness in (c), and the comparison in (d).
 
@@ -860,6 +860,8 @@ less than `P/2` that are congruent modulo `P` are equal. If `a/b` and `a′/b′
 - Modulo `P = 5` the rational numbers `1/2` and `−2` are congruent. With `M = 2` and `D = 2` the hypothesis `2MD < P` fails.
 - Over `ℚ` with `P = 5`, the elements 1 and 6 have the same reduction. The bound `B = 1` for the first determines only the centred lift.
 - The element 6 satisfies `X − 1 = 0` modulo 5 and not in `ℚ`: the bound of §0.13 (c) is needed for the candidate.
+- The element 6 is a solution of `X − 6 = 0`, and its centred candidate modulo 5 is 1. This candidate satisfies the equation modulo 5 and not in `ℚ`; the inequality of §0.13 (c) at 1 would be `7 < 5`.
+- For `P = 2` the class of 1 contains no integer of absolute value less than `P/2`, so there is no candidate as in (b).
 - For `P = 2`, the integers 1 and −1 are congruent and `2B = P` for `B = 1`, so the inequality in (b) is strict.
 
 *Needs:* §0.12; §0.13; Mathlib `ZMod.chineseRemainder`; Mathlib `Algebra.trace`; Mathlib `NumberField.RingOfIntegers.basis`; Mathlib `LinearMap.BilinForm.dualBasis`.
@@ -869,12 +871,11 @@ less than `P/2` that are congruent modulo `P` are equal. If `a/b` and `a′/b′
 (a) Representation. A matrix with `m` rows and `n` columns over a type `A` is represented by a vector of length `mn` in row-major order: entry `(i, j)` is stored at position `in + j`, with
 indices from 0. This is a bijection with functions `Fin m → Fin n → A`, also for `m = 0` or `n = 0`. If elements of a ring are encoded by coordinate vectors, with decoding map `δ`, scalar
 operations on codes are required to be compatible with `δ`. For arrays of conformable shapes, addition, matrix multiplication and Kronecker product then decode to the corresponding operations on Mathlib
-matrices over a semiring; transposition and reindexing decode correctly over any type, and entrywise application of a ring homomorphism commutes with decoding. For a ring that is free of rank `d` over a
-commutative ring, with a chosen basis, the scalar operations are given by coordinate addition and a table of structure constants.
+matrices over a semiring; transposition and reindexing decode correctly over any type, and entrywise application of a ring homomorphism commutes with decoding. For an algebra over a commutative ring that is free of finite rank `d` as a module, with a chosen basis, the scalar operations are given by coordinate addition and a table of structure constants.
 
 (b) Word kernels. Let `w ≥ 1` and `p ≥ 1`. An unsigned word is a natural number below `2^w`, with addition and multiplication modulo `2^w`. If `u, v` are vectors of length `n` with entries in `[0, p)` that are words, and
 `n(p − 1)² < 2^w`, then no product and no partial sum in the word computation of `Σ u_i v_i` overflows, and the remainder of the result modulo `p`, taken in the natural numbers, represents the dot product in `ℤ/p`. If the accumulator is
-reduced modulo `p` after every block of at most `b ≥ 1` terms, the condition `(p − 1) + b(p − 1)² < 2^w` suffices for every `n`. If the reduction is itself a word operation, also require `p < 2^w`. A signed word
+reduced modulo `p` after every block of at most `b ≥ 1` terms, the condition `(p − 1) + b(p − 1)² < 2^w` suffices for every `n`; if the last block is left unreduced, a final remainder modulo `p`, taken in the natural numbers, gives the residue of the dot product. If the reduction is itself a word operation, also require `p < 2^w`. A signed word
 represents an integer in `[−2^{w−1}, 2^{w−1})` in two's complement. If the entries `u_i, v_i` are represented in this range, with `|u_i| ≤ U` and `|v_i| ≤ V`, and `nUV < 2^{w−1}`, then the signed value of the word result is the
 integer `Σ u_i v_i`. The modulus `p` need not be prime. More generally, a computation is exact when each of its actual products and partial sums lies in the range.
 
@@ -884,7 +885,7 @@ endpoints give empty shards. If a Boolean check of each shard is sound, meaning 
 
 The interface includes the denotation map and its inverse, one compatibility theorem for each operation in (a), the three overflow theorems of (b), and the covering, partition and aggregation theorems of (c).
 
-*Proof sketch.* For (a), both sides are empty if `n = 0`; otherwise Euclidean division by `n` gives the bijection of `Fin m × Fin n` with `Fin (mn)`; operations are compared entry by entry. For (b), partial sums increase and are bounded by the last one; for a reduced block add the bound `p − 1` for the
+*Proof sketch.* For (a), both index sets are empty if `n = 0`, so there is exactly one matrix and one vector; otherwise Euclidean division by `n` gives the bijection of `Fin m × Fin n` with `Fin (mn)`; operations are compared entry by entry. For (b), partial sums increase and are bounded by the last one; for a reduced block add the bound `p − 1` for the
 carried remainder. In the signed case partial sums are bounded in absolute value by `nUV`, and each product by `UV`. For (c), a disjoint union with the cardinality of a finite type is the whole type.
 
 **Checks.**
@@ -901,11 +902,11 @@ carried remainder. In the signed case partial sums are bounded in absolute value
 
 ### 0.16 Integral bases of real cyclotomic fields and Gaussian periods
 
-Let `n ≥ 1`, let `ζ` be a primitive `n`-th root of unity in a field of characteristic zero, `K = ℚ(ζ)`, and `η_j = ζ^j + ζ^{−j}` for `j ∈ ℤ/n`. For `n > 2` let `K⁺` be the maximal real subfield of `K`, of degree `m = φ(n)/2`. The field `K` is generated by `ζ`: a larger
+Let `n ≥ 1`, let `ζ` be a primitive `n`-th root of unity in a field of characteristic zero, `K = ℚ(ζ)`, and `η_j = ζ^j + ζ^{−j}` for `j ∈ ℤ/n`. For `n > 2` let `K⁺` be the fixed field of the automorphism `ζ ↦ ζ^{−1}` of `K`, called conjugation; it is the maximal real subfield, of degree `m = φ(n)/2`. The field `K` is generated by `ζ`: a larger
 cyclotomic field containing `ζ` has a larger maximal real subfield in general.
 
 (a) Power basis. For `n > 2` the powers `1, η_1, …, η_1^{m−1}` form a `ℤ`-basis of the ring of integers of `K⁺`. The minimal polynomial `f_n` of `η_1` is the monic polynomial with `X^m f_n(X + X^{−1}) = Φ_n(X)`, and `ℤ[X]/(f_n) ≅ 𝓞_{K⁺}`, `X ↦ η_1`. With `C_j`
-Mathlib's rescaled Chebyshev polynomials (`C_0 = 2`, `C_1 = X`, `C_{j+2} = XC_{j+1} − C_j`), `η_j = C_j(η_1)` for every natural number `j`. For `k ≥ 1`, `η_1^k = Σ_{0 ≤ i < k/2} binom(k, i) η_{k−2i} + c_k`, where `c_k = binom(k, k/2)` for even `k` and `c_k = 0` for odd `k`.
+Mathlib's rescaled Chebyshev polynomials (`C_0 = 2`, `C_1 = X`, `C_{j+2} = XC_{j+1} − C_j`), `η_j = C_j(η_1)` for every natural number `j`. For `k ≥ 1`, `η_1^k = Σ binom(k, i) η_{k−2i} + c_k`, the sum over the natural numbers `i` with `2i < k`, where `c_k = binom(k, k/2)` for even `k` and `c_k = 0` for odd `k`.
 In column vectors, the `k`-th column, `0 ≤ k < m`, of multiplication by `g(η_1)` is the coefficient vector of `gX^k mod f_n`. The automorphism `ζ ↦ ζ^a` sends `η_1` to `C_a(η_1)` for a natural number `a` prime to `n`; conjugation is the identity on `K⁺`. The trace of 1 from `K⁺` to `ℚ` is `m`, and that of `η_j` is
 `Σ_{a ∈ (ℤ/n)^×} ζ^{aj}`; with the binomial formula this gives the trace of every power.
 
@@ -913,8 +914,9 @@ In column vectors, the `k`-th column, `0 ≤ k < m`, of multiplication by `g(η_
 a `ℤ`-basis of the ring of integers of the fixed field `K^H`, where `H` acts through `(ℤ/n)^× ≅ Gal(K/ℚ)`. The automorphism `ζ ↦ ζ^b` sends `η_H(c)` to `η_H(bc)`; conjugation sends `η_H(a)` to `η_H(−a)`, and is trivial on `K^H` exactly when `−1 ∈ H`. The sum of the periods over all cosets is `μ(n)`, and each
 period has trace `μ(n)` from `K^H` to `ℚ`. For `H ⊆ H′`, a period of `H′` is the sum of the periods of `H` over the cosets of `H` in the coset of `H′`.
 
-(c) Multiplication of periods. For squarefree `n`, `η_H(a)η_H(b) = Σ_{h ∈ H} η_H(a + bh)`. A term with argument `c`, where `gcd(c, n) = g`, is written in the period basis by `η_H(c) = μ(g) Σ η_H(a)`, the sum over the units `a` modulo `n` with `a ≡ c (mod n/g)`. For `H = {±1}` and `n > 2` this describes the basis
-`η_a`, `a ∈ (ℤ/n)^×/{±1}`, of `𝓞_{K⁺}`, with `η_iη_j = η_{i+j} + η_{i−j}` and `η_0 = 2`. The change of basis between the periods and `(η_1^k)_{0≤k<m}` is an integer matrix of determinant `±1`. Its columns come from the binomial formula of (a) and the formula for `η_H(c)` just given; for `k = 0`, `2 = η_0`.
+(c) Multiplication of periods. For squarefree `n`, `η_H(a)η_H(b) = Σ_{h ∈ H} η_H(a + bh)`. A term with argument `c`, where `gcd(c, n) = g`, is written in the period basis by `η_H(c) = μ(g) Σ η_H(a)`, the sum over all units `a` modulo `n` with `a ≡ c (mod n/g)`. Several of these units may lie in one coset of `H`, and the period then occurs with that multiplicity. For `H = {±1}` and `n > 2` this describes the basis
+`η_a`, `a ∈ (ℤ/n)^×/{±1}`, of `𝓞_{K⁺}`, with `η_iη_j = η_{i+j} + η_{i−j}` and `η_0 = 2`. Fix an order of the cosets. The matrix with the coordinates of `η_1^k`, `0 ≤ k < m`, in the basis of periods as columns is an integer matrix of determinant `±1`. The column of 1 comes from `1 = μ(n) Σ_{aH} η_H(a)`, the sum over the cosets,
+which also gives the coordinates of the constant `c_k`; the other terms of the binomial formula of (a) are written by the formula for `η_H(c)`. The inverse matrix has as columns the coefficient vectors of `C_a mod f_n`, for natural numbers `a` that represent the cosets.
 
 (d) Real embeddings and signs. For `n > 2` the embeddings of `K⁺` into `ℝ` are the maps with `η_1 ↦ 2cos(2πa/n)`, one for each `a ∈ (ℤ/n)^×/{±1}`; they send `η_j` to `2cos(2πaj/n)`. An element is zero exactly when its coordinates are. For a nonzero element and a selected embedding, all sufficiently fine
 enclosures of §§0.1 and 0.4 exclude 0 and determine the sign.
@@ -932,8 +934,10 @@ relation `Φ_n(ζ)ζ^{−m} = 0`, the element `ζ^{−m}` has coefficient `−1`
 
 - `n = 5`: `η_1 + η_2 = −1`, `η_1η_2 = −1`, so `η_1` is a root of `X² + X − 1`. Its two real values have opposite signs, so a sign needs a chosen embedding.
 - `n = 13` and `H = {1, 5, 8, 12}`: the three periods are the roots of `X³ + X² − 4X + 1`.
-- `n = 6`: the basis of (b) is `ζ, ζ^{−1}`, with sum `μ(6) = 1`.
+- `n = 6`: the basis of (b) is `ζ, ζ^{−1}`, with sum `μ(6) = 1`. For `H = {±1}` the only period is 1. In the formula for `η_H(0)` both units 1 and 5 occur, which gives 2; one term for each coset would give 1.
+- For `n = 5` and the order `η_1, η_2`, the columns of `1` and `η_1` are `(−1, −1)` and `(1, 0)`, with determinant 1.
 - For `n = 9` the elements `η_1, η_2, η_4` sum to 0, and for `n = 4` the elements `ζ, ζ³` do: squarefreeness in (b) is needed.
+- For `k = 1` the binomial formula has the one term `i = 0` and reads `η_1 = η_1`.
 - `η_1² = η_2 + 2`: the central binomial term is counted once and is not `binom(2, 1)·η_0 = 4`.
 - For `n` prime and `H` the whole group the only period is `−1`, a basis of `ℤ`.
 - For `n = 4`, `η_1 = 0`: an enclosure of zero need never exclude either sign, so zero is detected on coordinates.
