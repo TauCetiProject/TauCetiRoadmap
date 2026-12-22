@@ -153,7 +153,7 @@ For `K ⊆ L`, let `p : X(K) → X(L)` be Kottwitz's map (the identity on `ℤ` 
 locally; `v ↦ Σ_{w|v} [L_w:K_v] w` globally) (Kottwitz 2014, §1.2, p. 3; §10.6, p. 48). Construct
 the inflation functor `Inf_{L/K} : Rep(E(K/F)) → Rep(E(L/F))`: change of field (§1.3) followed by
 change of band along `p`, using `p_i(α_i(L/F)) = inf(α_i(K/F))` in `H²(Gal(L/F), Hom(X_i(K), A_i(L)))`
-(Kottwitz 2014, §8.4, (8.17), p. 38). For `F` local this is the inflation of fundamental classes
+(Kottwitz 2014, §8.4, Lemma 8.3 and (8.17), p. 38). For `F` local this is the inflation of fundamental classes
 (ClassFieldTheory Layer 2). For `F` global, (8.17) for `i = 3` is a target of this section, proved
 as in Kottwitz 2014, §8.4, from the cases `i = 1, 2`. Prove that it is
 an exact fully faithful tensor functor, that on isomorphism classes of rank `n` it is Kottwitz's
