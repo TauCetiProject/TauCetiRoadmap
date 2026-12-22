@@ -59,14 +59,14 @@ The roadmap rests on four suppliers. **KacMoody** supplies the generalized Carta
 its symmetrization. **QuantumEnvelopingAlgebras** supplies Lusztig's algebra `f`, its bilinear form
 and the quantum Serre relations, which are the target of the categorification theorem, and the
 quantum group with its triangular decomposition. **KacMoodyPartII** supplies the integrable
-highest-weight modules `V(Λ)` and their integral forms, which this roadmap proves free over
-`ℤ[q, q⁻¹]` in every symmetrizable type. **GrothendieckEulerForms**, with the graded
-module categories and Laurent Grothendieck groups already in Tau Ceti, supplies `K₀` and `G₀` of
-graded modules. Mathlib supplies symmetric polynomials and the fundamental theorem of symmetric
-polynomials, and Tau Ceti the type-`A` Coxeter system and Matsumoto's theorem. **Foams** works
-over the same `Λ_N = ℤ[e₁, …, e_N]`, with `deg Xⱼ = 2`, and builds the Grassmannian rings
-`A_(a,N)`, presented over `Λ_N`, with a Schur basis; Layer 0 here builds the complete flag case,
-with Demazure operators, which Foams does not.
+highest-weight modules `V(Λ)` and their integral forms, free over `ℤ[q, q⁻¹]` in every
+symmetrizable type by its global basis; this roadmap gives a second proof by categorification.
+**GrothendieckEulerForms**, with the graded module categories and Laurent Grothendieck groups
+already in Tau Ceti, supplies `K₀` and `G₀` of graded modules. Mathlib supplies symmetric
+polynomials and the fundamental theorem of symmetric polynomials, and Tau Ceti the type-`A` Coxeter
+system and Matsumoto's theorem. **Foams** works over the same `Λ_N = ℤ[e₁, …, e_N]`, with
+`deg Xⱼ = 2`, and builds the Grassmannian rings `A_(a,N)`, presented over `Λ_N`, with a Schur basis;
+Layer 0 here builds the complete flag case, with Demazure operators, which Foams does not.
 
 The layers, in build order:
 
@@ -922,8 +922,8 @@ This roadmap adds the following.
   but `[R^Λ e(12)] = [F₂][F₁][R^Λ(0)]`, and `F₂F₁v ≠ F₁F₂v` for `Λ = ϖ₁ + ϖ₂`.) Hence the image
   of `K₀(R^Λ)` is `σ(_𝒜f)v_Λ = _𝒜f · v_Λ`, because `K₀(R) → K₀(R^Λ)` is surjective (the
   surjectivity item) and `K₀(R^Λ)`, being free over `𝒜`, embeds in `ℚ(q) ⊗ K₀(R^Λ)`. Hence
-  `V_𝒜(Λ)` is free over `𝒜`, for every symmetrizable datum (KacMoodyPartII §6.3 proves this in
-  finite type), and the isomorphism intertwines the
+  `V_𝒜(Λ)` is free over `𝒜`, for every symmetrizable datum (KacMoodyPartII §5.5 proves this
+  through the global basis), and the isomorphism intertwines the
   divided-power functors with the action of 6.1, `Fᵢ^(m)` corresponding to right multiplication by
   `[P(i^(m))]` in `K₀(R)`.
 - **The form on `V(Λ)`.** Let `⟨−, −⟩_Λ` be the form on `V_I(Λ)`, conjugate-linear in the first
@@ -1059,8 +1059,9 @@ That development differs from this roadmap in the following ways.
 KacMoodyPartII supplies the integrable modules `V(λ)` and the kernel of `x ↦ x⁻u_λ` on `f`
 (its §1.2), and the integral form `f_A` and the lattices `V_A(λ)` with their stability under
 divided powers (its §5.2). This roadmap uses them in §4.1 and §6.1. It owns
-the passage to an arbitrary index set (§6.1) and the freeness of `_𝒜f` and of `V_𝒜(Λ)` over `𝒜`
-for every symmetrizable datum (§5.2, §6.2), which KacMoodyPartII proves in finite type.
+the passage to an arbitrary index set (§6.1) and the categorification proofs that `_𝒜f` and
+`V_𝒜(Λ)` are free over `𝒜` for every symmetrizable datum (§5.2, §6.2). KacMoodyPartII §5.5 proves
+the same freeness through Kashiwara's global basis, and owns the global basis and its integrality.
 
 This roadmap does not specify the following. They are natural subjects for their own roadmaps;
 work on them is welcome, and a roadmap specifying one of them cites this one for the material

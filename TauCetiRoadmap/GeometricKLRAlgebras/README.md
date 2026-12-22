@@ -615,7 +615,7 @@ Prove, for `b, b′ ∈ 𝐁` (Schiffmann (3.19)–(3.21), in Lusztig's normaliz
 `(b, b′)_L ∈ v⁻¹ℕ[[v⁻¹]]` for `b ≠ b′`. In KLRAlgebras' normalization the last two read
 `(b, b′) ∈ δ_(bb′) + qℕ[[q]]`. Prove Lusztig's characterization
 `𝐁 ∪ −𝐁 = {x ∈ _𝒜𝐟 : x̄ = x, (x, x)_L ∈ 1 + v⁻¹ℤ[[v⁻¹]]}` (Schiffmann Thm. 3.8, citing Lusztig
-1993 Thm. 14.2.3; the proof is the leading-coefficient argument of KacMoodyPartII §6.3).
+1993 Thm. 14.2.3; the proof is the leading-coefficient argument of KacMoodyPartII §5.6).
 
 *Needs:* §§3.1–3.2.
 
@@ -654,8 +654,9 @@ KLRAlgebras' convention, where `_𝒜𝐟 → V_𝒜(Λ)` is `x ↦ σ(x)v_Λ` (
 Prove (Grojnowski–Lusztig 1993, as stated by Schiffmann Thms. 4.3 and 4.7 and the paragraph after
 them): `𝐁 = {G(b) : b ∈ B(∞)}` as subsets of `𝐟`, with KacMoodyPartII's `G` of §5.3 transported by
 `v = q⁻¹`; and `𝐁(Λ) = {G_Λ(b) : b ∈ B(Λ)}`. Consequences, in every symmetric type: `{G(b)}` is an
-`𝒜`-basis of `_𝒜𝐟` (KacMoodyPartII §6.3 proves this in finite type only), `{G_Λ(b)}` an `𝒜`-basis of
-`V_𝒜(Λ)`, and Lusztig's characterization of §3.3 holds for `{G(b)}`.
+`𝒜`-basis of `_𝒜𝐟`, `{G_Λ(b)}` an `𝒜`-basis of `V_𝒜(Λ)`, and Lusztig's characterization of §3.3
+holds for `{G(b)}`. KacMoodyPartII §§5.5–5.6 prove these three for every symmetrizable datum
+without geometry; the route below gives a geometric proof in symmetric type.
 
 Route, by induction on the height of `ν`, the case `ν = 0` being `1 = G(1)`. Let `b ∈ 𝐁_ν`,
 `ν ≠ 0`. By §2.7 and §3.4 there are `i` and `d ≥ 1` with `b ∈ 𝐁_(i;d)`, `b − θᵢ^(d)b₀ ∈ θᵢ^(d+1)𝐟`
@@ -1191,9 +1192,10 @@ What this roadmap leaves to named roadmaps:
   theorem, induction and restriction, simple modules, the categorification `_𝒜𝐟 ≅ K₀(R)` and
   cyclotomic quotients with `V_𝒜(Λ) ≅ K₀(R^Λ)`. Its Scope names geometric realizations as the
   subject of this roadmap.
-- KacMoodyPartII owns crystals, global bases and, in finite type, the algebraic characterization of
-  the canonical basis; §3.6 here proves the identification and integrality in symmetric type, which
-  KacMoodyPartII lists as not treated.
+- KacMoodyPartII owns crystals, global bases, their integrality over `𝒜` and the algebraic
+  characterization of the canonical basis, for every symmetrizable datum; §3.6 here proves the
+  identification with the geometric basis in symmetric type, which KacMoodyPartII lists as not
+  treated.
 - QuantumEnvelopingAlgebras owns `𝐟`, its form and the Serre presentation.
 - EtaleCohomologyFoundations and EtaleDualityAndPerverseSheaves own constructible complexes, the six
   operations, perverse sheaves, intersection complexes, weights, the decomposition theorem and the
