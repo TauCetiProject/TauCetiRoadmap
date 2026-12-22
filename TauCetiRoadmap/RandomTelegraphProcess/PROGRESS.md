@@ -1,0 +1,12 @@
+# Progress log: RandomTelegraphProcess
+
+An append-only record of what landed on the RandomTelegraphProcess roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"e4941794be313aaad60e36be1c6b185e0076fb99","prs":[59489],"roadmap":"RandomTelegraphProcess","to_sha":"3950d3e65adecfd7c8ff05aa7e8f406370c30566"}-->
+## RandomTelegraphProcess: 2026-12-16 to 2026-12-16 (`e494179` to `3950d3e`)
+
+The roadmap's first layer is complete. The two-state rate matrix [`twoStateGenerator`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/TwoStateGenerator.html#TauCeti.twoStateGenerator) `!![−a, a; b, −b]` now has its exponential in closed form: for real rates with `a + b ≠ 0`, [the two-state transition formula](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/Exponential/TwoStateGenerator.html#TauCeti.exp_smul_twoStateGenerator) gives `exp(tQ) = 1 + ((1 − e^(−(a+b)t))/(a + b)) Q`, with each of the four entries spelled out separately, among them [the probability of staying in the first state](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/Exponential/TwoStateGenerator.html#TauCeti.exp_smul_twoStateGenerator_apply_zero_zero), `b/(a + b) + (a/(a + b)) e^(−(a+b)t)` (TauCeti#59489). The degenerate case the roadmap warns about is covered too: when `a + b = 0`, `Q` squares to zero and [the exponential is `1 + tQ`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/Exponential/TwoStateGenerator.html#TauCeti.exp_smul_twoStateGenerator_of_add_eq_zero).
+
+The proof does not sum the matrix series directly. It goes through a general lemma for any normed algebra: [if `x² = c x` with `c ≠ 0`, then `exp(z x) = 1 + ((e^(cz) − 1)/c) x`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Algebra/Exponential.html#NormedSpace.exp_smul_of_mul_self_eq_smul). That lemma sits alongside the existing exponential formulas for idempotents, which were reorganised in the same change, and the generator is also identified with [the birth-death generator on two states](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/BirthDeath.html#TauCeti.twoStateGenerator_eq_birthDeathGenerator). None of the probability has started yet: the two-state process, the telegraph position and Kac's equations are all still to come.
