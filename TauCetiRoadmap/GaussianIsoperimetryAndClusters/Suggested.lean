@@ -1,11 +1,11 @@
 module
 
 import Mathlib
-import TauCeti.Analysis.BoundedVariation.ReducedBoundary
+import TauCeti.Analysis.BoundedVariation.ReducedBoundary.Basic
 import TauCeti.Analysis.BoundedVariation.TotalVariation
 import TauCeti.Analysis.BoundedVariation.VariationMeasure
 import TauCeti.Analysis.Distribution.TestFunction.Divergence
-import TauCeti.MeasureTheory.Covering.EssentialBoundary
+import TauCeti.MeasureTheory.Covering.EssentialBoundary.Basic
 import TauCeti.Probability.Quantile
 
 /-!

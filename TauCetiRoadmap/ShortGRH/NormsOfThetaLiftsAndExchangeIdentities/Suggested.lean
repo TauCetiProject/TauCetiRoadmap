@@ -26,9 +26,11 @@ representation of a unitary pair, or a space of algebraic forms on a definite un
 * The third exchange (4.3 (a)) and the spanning of products (4.6 (d)): they need theta series on
   the adelic points of a unitary group and the exchange identity of
   DeterminantsOfThetaLiftChains, Layer 3.
-* The vanishing of the periods of false lifts over a block (5.4), and the seesaw identity and the
-  orthogonality of the glued forms to the false lifts (7.3 (a), (c)): they need the forms, the
-  Hecke polynomial operators and the descents above.
+* The vanishing of the periods of false lifts over a block (5.4), and the gluing identity and the
+  orthogonality of the glued forms to the false lifts (7.3 (a), (b)): they need the forms, the
+  Hecke polynomial operators and the descents above. The gluing identity is the seesaw identity of
+  MetaplecticAutomorphicForms §6.15 for a definite subgroup, written with class sums, composed with
+  the third exchange.
 
 The statements of 1.4 and 1.5 on the denominator of a projection in a finite-dimensional inner
 product space with an integral structure are statable on Mathlib's carriers; they are steps towards

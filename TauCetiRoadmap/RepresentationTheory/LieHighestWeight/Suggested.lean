@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import TauCeti.Algebra.Lie.HighestWeight.Weyl.Dimension
-public import TauCeti.LinearAlgebra.SymmetricAlgebra.LieModule
+public import TauCeti.LinearAlgebra.SymmetricAlgebra.Lie.Module
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Homogeneous
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Homogeneous
 public import TauCeti.Algebra.Lie.Presentation.Serre.Killing

@@ -5,7 +5,7 @@ import TauCeti.AlgebraicGeometry.Cohomology.EulerCharacteristic
 import TauCeti.AlgebraicGeometry.IntersectionNumber.Basic
 import TauCeti.AlgebraicGeometry.LineBundle.Functoriality
 import TauCeti.AlgebraicGeometry.Morphisms.Dominant
-import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver
+import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver.Basic
 
 /-!
 # Dynamical degrees of rational maps: target signatures
@@ -90,7 +90,8 @@ is an isomorphism over the domain of definition of `f`; and if `f` is dominant, 
 projection is surjective. -/
 theorem graph_isIntegral_and_projections (K : Type u) [Field K] {X Y : Scheme.{u}}
     [X.Over (Spec (.of K))] [Y.Over (Spec (.of K))] [IsIntegral X] [IsIntegral Y]
-    [X.IsProjectiveOver K] [Y.IsProjectiveOver K] (f : X ⤏ Y) [f.IsOver (Spec (.of K))] :
+    [X.IsProjectiveOver K] [Y.IsProjectiveOver K] (f : X ⤏ Y)
+      [f.IsOver (X ↘ Spec (.of K)) (Y ↘ Spec (.of K))] :
     IsIntegral (graph f) ∧ topologicalKrullDim (graph f) = topologicalKrullDim X ∧
       IsProper (graphFst f) ∧ IsIso (graphFst f ∣_ f.domain) ∧
       (f.IsDominant → Function.Surjective (graphSnd f)) := by
@@ -183,7 +184,8 @@ mixed degree `deg(f; L^p | M^q)` with `p + q = d` is positive. -/
 theorem mixedDegree_pos (K : Type u) [Field K] {X Y : Scheme.{u}}
     [X.Over (Spec (.of K))] [Y.Over (Spec (.of K))] [IsIntegral X] [IsIntegral Y]
     [X.IsProjectiveOver K] [Y.IsProjectiveOver K] {d : ℕ} (hX : topologicalKrullDim X = d)
-    (hY : topologicalKrullDim Y = d) (f : X ⤏ Y) [f.IsDominant] [f.IsOver (Spec (.of K))]
+    (hY : topologicalKrullDim Y = d) (f : X ⤏ Y) [f.IsDominant]
+      [f.IsOver (X ↘ Spec (.of K)) (Y ↘ Spec (.of K))]
     (L : LineBundleClass X →₀ ℝ) (M : LineBundleClass Y →₀ ℝ) (hL : IsNef K L)
     (hLd : 0 < realIntersection K X fun _ : Fin d ↦ L) (hM : IsNef K M)
     (hMd : 0 < realIntersection K Y fun _ : Fin d ↦ M) (p q : ℕ) (hpq : p + q = d) :
@@ -196,7 +198,8 @@ between projective varieties of dimension `d` and real classes `L` on `X` and `M
 theorem mixedDegree_boundary (K : Type u) [Field K] {X Y : Scheme.{u}}
     [X.Over (Spec (.of K))] [Y.Over (Spec (.of K))] [IsIntegral X] [IsIntegral Y]
     [X.IsProjectiveOver K] [Y.IsProjectiveOver K] {d : ℕ} (hX : topologicalKrullDim X = d)
-    (hY : topologicalKrullDim Y = d) (f : X ⤏ Y) [f.IsDominant] [f.IsOver (Spec (.of K))]
+    (hY : topologicalKrullDim Y = d) (f : X ⤏ Y) [f.IsDominant]
+      [f.IsOver (X ↘ Spec (.of K)) (Y ↘ Spec (.of K))]
     (L : LineBundleClass X →₀ ℝ) (M : LineBundleClass Y →₀ ℝ) :
     mixedDegree K f L M d 0 = realIntersection K X (fun _ : Fin d ↦ L) ∧
       mixedDegree K f L M 0 d =
@@ -217,7 +220,9 @@ theorem mixedDegree_comp_le (K : Type u) [Field K] {X₁ X₂ X₃ : Scheme.{u}}
     [X₁.IsProjectiveOver K] [X₂.IsProjectiveOver K] [X₃.IsProjectiveOver K] {d : ℕ}
     (h₁ : topologicalKrullDim X₁ = d) (h₂ : topologicalKrullDim X₂ = d)
     (h₃ : topologicalKrullDim X₃ = d) (f₁ : X₁ ⤏ X₂) (f₂ : X₂ ⤏ X₃) [f₁.IsDominant]
-    [f₂.IsDominant] [f₁.IsOver (Spec (.of K))] [f₂.IsOver (Spec (.of K))]
+    [f₂.IsDominant]
+      [f₁.IsOver (X₁ ↘ Spec (.of K)) (X₂ ↘ Spec (.of K))]
+      [f₂.IsOver (X₂ ↘ Spec (.of K)) (X₃ ↘ Spec (.of K))]
     (L₁ : LineBundleClass X₁ →₀ ℝ) (L₂ : LineBundleClass X₂ →₀ ℝ)
     (L₃ : LineBundleClass X₃ →₀ ℝ) (hL₁ : IsNef K L₁) (hL₂ : IsNef K L₂) (hL₃ : IsNef K L₃)
     (p q : ℕ) (hpq : p + q = d) :
@@ -235,7 +240,7 @@ theorem exists_mixedDegree_comparison (K : Type u) [Field K] {X : Scheme.{u}}
     (hX : topologicalKrullDim X = d) (ω ω' : LineBundleClass X →₀ ℝ) (hω : IsNef K ω)
     (hωd : 0 < realIntersection K X fun _ : Fin d ↦ ω) (hω' : IsNef K ω')
     (hω'd : 0 < realIntersection K X fun _ : Fin d ↦ ω') (p q : ℕ) (hpq : p + q = d) :
-    ∃ C : ℝ, 1 ≤ C ∧ ∀ (f : X ⤏ X) [f.IsDominant] [f.IsOver (Spec (.of K))],
+    ∃ C : ℝ, 1 ≤ C ∧ ∀ (f : X ⤏ X) [f.IsDominant] [f.IsOver (X ↘ Spec (.of K)) (X ↘ Spec (.of K))],
       mixedDegree K f ω ω p q ≤ C * mixedDegree K f ω' ω' p q ∧
         mixedDegree K f ω' ω' p q ≤ C * mixedDegree K f ω ω p q := by
   sorry
@@ -263,7 +268,7 @@ theorem exists_mixedDegree_birational_comparison (K : Type u) [Field K] {X Y : S
     (ωX : LineBundleClass X →₀ ℝ) (ωY : LineBundleClass Y →₀ ℝ) (hωX : IsNef K ωX)
     (hωXd : 0 < realIntersection K X fun _ : Fin d ↦ ωX) (hωY : IsNef K ωY)
     (hωYd : 0 < realIntersection K Y fun _ : Fin d ↦ ωY) (p q : ℕ) (hpq : p + q = d) :
-    ∃ C : ℝ, 1 ≤ C ∧ ∀ (f : X ⤏ X) [f.IsDominant] [f.IsOver (Spec (.of K))],
+    ∃ C : ℝ, 1 ≤ C ∧ ∀ (f : X ⤏ X) [f.IsDominant] [f.IsOver (X ↘ Spec (.of K)) (X ↘ Spec (.of K))],
       mixedDegree K (φ.symm.toRationalMap.comp (f.comp φ.toRationalMap)) ωY ωY p q ≤
           C * mixedDegree K f ωX ωX p q ∧
         mixedDegree K f ωX ωX p q ≤
@@ -308,7 +313,8 @@ Dang–Favre, §1.3 after Theorem 1.3; Dinh–Sibony, Corollaire 7, for converge
 Dang, Theorem 1; Truong, Theorem 1.1 (1). -/
 theorem tendsto_dynamicalDegree (K : Type u) [Field K] {X : Scheme.{u}}
     [X.Over (Spec (.of K))] [IsIntegral X] [X.IsProjectiveOver K] {d : ℕ}
-    (hX : topologicalKrullDim X = d) (f : X ⤏ X) [f.IsDominant] [f.IsOver (Spec (.of K))]
+    (hX : topologicalKrullDim X = d) (f : X ⤏ X) [f.IsDominant]
+      [f.IsOver (X ↘ Spec (.of K)) (X ↘ Spec (.of K))]
     (ω : LineBundleClass X →₀ ℝ) (hω : IsNef K ω)
     (hωd : 0 < realIntersection K X fun _ : Fin d ↦ ω) (k : ℕ) (hk : k ≤ d) :
     Tendsto (fun n : ℕ ↦ mixedDegree K (iterate f n) ω ω (d - k) k ^ (1 / n : ℝ)) atTop
@@ -321,7 +327,8 @@ theorem tendsto_dynamicalDegree (K : Type u) [Field K] {X : Scheme.{u}}
 /-- **The dynamical degrees are at least one** (README §5.2). -/
 theorem one_le_dynamicalDegree (K : Type u) [Field K] {X : Scheme.{u}}
     [X.Over (Spec (.of K))] [IsIntegral X] [X.IsProjectiveOver K] {d : ℕ}
-    (hX : topologicalKrullDim X = d) (f : X ⤏ X) [f.IsDominant] [f.IsOver (Spec (.of K))]
+    (hX : topologicalKrullDim X = d) (f : X ⤏ X) [f.IsDominant]
+      [f.IsOver (X ↘ Spec (.of K)) (X ↘ Spec (.of K))]
     (ω : LineBundleClass X →₀ ℝ) (hω : IsNef K ω)
     (hωd : 0 < realIntersection K X fun _ : Fin d ↦ ω) (k : ℕ) (hk : k ≤ d) :
     1 ≤ dynamicalDegree K d k f ω := by
@@ -331,7 +338,8 @@ theorem one_le_dynamicalDegree (K : Type u) [Field K] {X : Scheme.{u}}
 real polarizations agree. -/
 theorem dynamicalDegree_eq_of_polarizations (K : Type u) [Field K] {X : Scheme.{u}}
     [X.Over (Spec (.of K))] [IsIntegral X] [X.IsProjectiveOver K] {d : ℕ}
-    (hX : topologicalKrullDim X = d) (f : X ⤏ X) [f.IsDominant] [f.IsOver (Spec (.of K))]
+    (hX : topologicalKrullDim X = d) (f : X ⤏ X) [f.IsDominant]
+      [f.IsOver (X ↘ Spec (.of K)) (X ↘ Spec (.of K))]
     (ω ω' : LineBundleClass X →₀ ℝ) (hω : IsNef K ω)
     (hωd : 0 < realIntersection K X fun _ : Fin d ↦ ω) (hω' : IsNef K ω')
     (hω'd : 0 < realIntersection K X fun _ : Fin d ↦ ω') (k : ℕ) (hk : k ≤ d) :
@@ -341,7 +349,8 @@ theorem dynamicalDegree_eq_of_polarizations (K : Type u) [Field K] {X : Scheme.{
 /-- **Dynamical degrees of iterates** (README §5.2): `λ_k(f^m) = λ_k(f)^m`. -/
 theorem dynamicalDegree_iterate (K : Type u) [Field K] {X : Scheme.{u}}
     [X.Over (Spec (.of K))] [IsIntegral X] [X.IsProjectiveOver K] {d : ℕ}
-    (hX : topologicalKrullDim X = d) (f : X ⤏ X) [f.IsDominant] [f.IsOver (Spec (.of K))]
+    (hX : topologicalKrullDim X = d) (f : X ⤏ X) [f.IsDominant]
+      [f.IsOver (X ↘ Spec (.of K)) (X ↘ Spec (.of K))]
     (ω : LineBundleClass X →₀ ℝ) (hω : IsNef K ω)
     (hωd : 0 < realIntersection K X fun _ : Fin d ↦ ω) (k : ℕ) (hk : k ≤ d) (m : ℕ) :
     dynamicalDegree K d k (iterate f m) ω = dynamicalDegree K d k f ω ^ m := by
@@ -351,7 +360,8 @@ theorem dynamicalDegree_iterate (K : Type u) [Field K] {X : Scheme.{u}}
 topological degree, inseparable degree included. -/
 theorem dynamicalDegree_zero_and_top (K : Type u) [Field K] {X : Scheme.{u}}
     [X.Over (Spec (.of K))] [IsIntegral X] [X.IsProjectiveOver K] {d : ℕ}
-    (hX : topologicalKrullDim X = d) (f : X ⤏ X) [f.IsDominant] [f.IsOver (Spec (.of K))]
+    (hX : topologicalKrullDim X = d) (f : X ⤏ X) [f.IsDominant]
+      [f.IsOver (X ↘ Spec (.of K)) (X ↘ Spec (.of K))]
     (ω : LineBundleClass X →₀ ℝ) (hω : IsNef K ω)
     (hωd : 0 < realIntersection K X fun _ : Fin d ↦ ω) :
     dynamicalDegree K d 0 f ω = 1 ∧ dynamicalDegree K d d f ω = topologicalDegree f := by
@@ -361,7 +371,8 @@ theorem dynamicalDegree_zero_and_top (K : Type u) [Field K] {X : Scheme.{u}}
 `λ_{k−1}(f)·λ_{k+1}(f) ≤ λ_k(f)²` for `1 ≤ k ≤ d − 1`. -/
 theorem dynamicalDegree_log_concave (K : Type u) [Field K] {X : Scheme.{u}}
     [X.Over (Spec (.of K))] [IsIntegral X] [X.IsProjectiveOver K] {d : ℕ}
-    (hX : topologicalKrullDim X = d) (f : X ⤏ X) [f.IsDominant] [f.IsOver (Spec (.of K))]
+    (hX : topologicalKrullDim X = d) (f : X ⤏ X) [f.IsDominant]
+      [f.IsOver (X ↘ Spec (.of K)) (X ↘ Spec (.of K))]
     (ω : LineBundleClass X →₀ ℝ) (hω : IsNef K ω)
     (hωd : 0 < realIntersection K X fun _ : Fin d ↦ ω) (k : ℕ) (hk : 1 ≤ k)
     (hkd : k + 1 ≤ d) :
@@ -378,7 +389,7 @@ theorem dynamicalDegree_birational_conj (K : Type u) [Field K] {X Y : Scheme.{u}
     [X.IsProjectiveOver K] [Y.IsProjectiveOver K] {d : ℕ} (hX : topologicalKrullDim X = d)
     (hY : topologicalKrullDim Y = d) (φ : X.PartialIso Y)
     (hφ : φ.IsOver (X ↘ Spec (.of K)) (Y ↘ Spec (.of K)))
-    (f : X ⤏ X) [f.IsDominant] [f.IsOver (Spec (.of K))]
+    (f : X ⤏ X) [f.IsDominant] [f.IsOver (X ↘ Spec (.of K)) (X ↘ Spec (.of K))]
     (ωX : LineBundleClass X →₀ ℝ) (ωY : LineBundleClass Y →₀ ℝ) (hωX : IsNef K ωX)
     (hωXd : 0 < realIntersection K X fun _ : Fin d ↦ ωX) (hωY : IsNef K ωY)
     (hωYd : 0 < realIntersection K Y fun _ : Fin d ↦ ωY) (k : ℕ) (hk : k ≤ d) :
@@ -400,8 +411,8 @@ theorem dynamicalDegree_baseChange (K K' : Type u) [Field K] [Field K'] [Algebra
     (π : X' ⟶ X) [IsDominant π]
     (hπ : IsPullback π (X' ↘ Spec (.of K')) (X ↘ Spec (.of K))
       (Spec.map (CommRingCat.ofHom (algebraMap K K'))))
-    (f : X ⤏ X) [f.IsDominant] [f.IsOver (Spec (.of K))]
-    (f' : X' ⤏ X') [f'.IsDominant] [f'.IsOver (Spec (.of K'))]
+    (f : X ⤏ X) [f.IsDominant] [f.IsOver (X ↘ Spec (.of K)) (X ↘ Spec (.of K))]
+    (f' : X' ⤏ X') [f'.IsDominant] [f'.IsOver (X' ↘ Spec (.of K')) (X' ↘ Spec (.of K'))]
     (hf : f'.compHom π = π.toRationalMap.comp f)
     (ω : LineBundleClass X →₀ ℝ) (hω : IsNef K ω)
     (hωd : 0 < realIntersection K X fun _ : Fin d ↦ ω) (k : ℕ) (hk : k ≤ d) :
@@ -412,7 +423,8 @@ theorem dynamicalDegree_baseChange (K K' : Type u) [Field K] [Field K'] [Algebra
 /-- **Algebraic entropy of iterates** (README §5.4): `h_alg(f^n) = n·h_alg(f)`. -/
 theorem algebraicEntropy_iterate (K : Type u) [Field K] {X : Scheme.{u}}
     [X.Over (Spec (.of K))] [IsIntegral X] [X.IsProjectiveOver K] {d : ℕ}
-    (hX : topologicalKrullDim X = d) (f : X ⤏ X) [f.IsDominant] [f.IsOver (Spec (.of K))]
+    (hX : topologicalKrullDim X = d) (f : X ⤏ X) [f.IsDominant]
+      [f.IsOver (X ↘ Spec (.of K)) (X ↘ Spec (.of K))]
     (ω : LineBundleClass X →₀ ℝ) (hω : IsNef K ω)
     (hωd : 0 < realIntersection K X fun _ : Fin d ↦ ω) (n : ℕ) :
     algebraicEntropy K d (iterate f n) ω = n * algebraicEntropy K d f ω := by
@@ -422,7 +434,8 @@ theorem algebraicEntropy_iterate (K : Type u) [Field K] {X : Scheme.{u}}
 `log e(f) ≤ h_alg(f) ≤ d·log λ_1(f)`; in particular `h_alg(f) ≥ 0`. -/
 theorem algebraicEntropy_bounds (K : Type u) [Field K] {X : Scheme.{u}}
     [X.Over (Spec (.of K))] [IsIntegral X] [X.IsProjectiveOver K] {d : ℕ}
-    (hX : topologicalKrullDim X = d) (f : X ⤏ X) [f.IsDominant] [f.IsOver (Spec (.of K))]
+    (hX : topologicalKrullDim X = d) (f : X ⤏ X) [f.IsDominant]
+      [f.IsOver (X ↘ Spec (.of K)) (X ↘ Spec (.of K))]
     (ω : LineBundleClass X →₀ ℝ) (hω : IsNef K ω)
     (hωd : 0 < realIntersection K X fun _ : Fin d ↦ ω) :
     Real.log (topologicalDegree f) ≤ algebraicEntropy K d f ω ∧

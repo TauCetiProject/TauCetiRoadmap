@@ -547,6 +547,91 @@ theorem monic_even_odd_two_sq_sub_one {μ : Measure ℝ} (hμ : IsOrthogonalityM
         monic ((μ.withDensity fun x => ENNReal.ofReal (x ^ 2)).map fun x => 2 * x ^ 2 - 1) n := by
   sorry
 
+/-! ### 6.4 Christoffel's theorem -/
+
+/-- Christoffel's theorem in determinant form (Ismail, Theorem 2.7.1): for distinct real
+`a₀, …, a_{m−1}` such that `Φ = ∏ (x − a_i)` does not change sign on the support, the
+determinant with rows `(p_n(a_i), …, p_{n+m}(a_i))` and last row `(p_n, …, p_{n+m})` is
+`C_{n,m} Φ S_n`, where `S_n` is the monic orthogonal polynomial of `|Φ| dμ` and `C_{n,m} ≠ 0`. -/
+theorem christoffel_det {μ : Measure ℝ} (hμ : IsOrthogonalityMeasure μ) {m : ℕ} {a : Fin m → ℝ}
+    (ha : Function.Injective a)
+    (hsign : (∀ᵐ x ∂μ, 0 ≤ ∏ i, (x - a i)) ∨ ∀ᵐ x ∂μ, ∏ i, (x - a i) ≤ 0) (n : ℕ) :
+    let ν := μ.withDensity fun x => ENNReal.ofReal |∏ i, (x - a i)|
+    IsOrthogonalityMeasure ν ∧
+      (Matrix.of fun i j : Fin m => (monic μ (n + (j : ℕ))).eval (a i)).det ≠ 0 ∧
+      (Matrix.of fun i j : Fin (m + 1) =>
+          if h : (i : ℕ) < m then C ((monic μ (n + (j : ℕ))).eval (a ⟨i, h⟩))
+          else monic μ (n + (j : ℕ))).det =
+        C (Matrix.of fun i j : Fin m => (monic μ (n + (j : ℕ))).eval (a i)).det *
+          (∏ i, (X - C (a i))) * monic ν n := by
+  sorry
+
+/-! ### 6.5 Adding a point mass: Uvarov's formula -/
+
+/-- Uvarov's formula: the monic orthogonal polynomials of `μ + M δ_a` are
+`p_{n+1} − M p_{n+1}(a) K_n(·, a)/(1 + M K_n(a, a))`, and their squared norms are
+`h_{n+1} (1 + M K_{n+1}(a, a))/(1 + M K_n(a, a))`. -/
+theorem monic_add_dirac {μ : Measure ℝ} (hμ : IsOrthogonalityMeasure μ) (a : ℝ) (M : ℝ≥0)
+    (n : ℕ) :
+    let ν := μ + (M : ℝ≥0∞) • Measure.dirac a
+    IsOrthogonalityMeasure ν ∧
+      monic ν (n + 1) = monic μ (n + 1) -
+        C ((M : ℝ) * (monic μ (n + 1)).eval a / (1 + M * cdKernel μ (monic μ) n a a)) *
+          kernelPolynomial μ (monic μ) a n ∧
+      normSq ν (monic ν) (n + 1) = normSq μ (monic μ) (n + 1) *
+        (1 + M * cdKernel μ (monic μ) (n + 1) a a) / (1 + M * cdKernel μ (monic μ) n a a) := by
+  sorry
+
+/-! ### 6.6 Dividing by a linear factor: the Geronimus transformation -/
+
+/-- The Geronimus transform `(x − a)⁻¹ dμ + M δ_a` of `μ` at `a` with mass `M`. -/
+def geronimusMeasure (μ : Measure ℝ) (a : ℝ) (M : ℝ≥0) : Measure ℝ :=
+  μ.withDensity (fun x => ENNReal.ofReal (x - a)⁻¹) + (M : ℝ≥0∞) • Measure.dirac a
+
+/-- The Geronimus transform of an orthogonality measure strictly to the right of `a` with
+`∫ (x − a)⁻¹ dμ < ∞` is an orthogonality measure `ν` with `(x − a) dν = dμ` and total mass
+`∫ (x − a)⁻¹ dμ + M`, and every finite-at-`a` measure `ν` on `[a, ∞)` with `(x − a) dν = dμ` is
+the transform with mass `ν {a}`. -/
+theorem geronimusMeasure_spec {μ : Measure ℝ} (hμ : IsOrthogonalityMeasure μ) {a : ℝ}
+    (ha : ∀ᵐ x ∂μ, a < x) (hint : Integrable (fun x => (x - a)⁻¹) μ) (M : ℝ≥0) :
+    IsOrthogonalityMeasure (geronimusMeasure μ a M) ∧
+      (geronimusMeasure μ a M).withDensity (fun x => ENNReal.ofReal (x - a)) = μ ∧
+      geronimusMeasure μ a M Set.univ = ENNReal.ofReal (∫ x, (x - a)⁻¹ ∂μ) + M ∧
+      ∀ ν : Measure ℝ, ν {a} ≠ ∞ → (∀ᵐ x ∂ν, a ≤ x) →
+        ν.withDensity (fun x => ENNReal.ofReal (x - a)) = μ →
+          ν = geronimusMeasure μ a (ν {a}).toNNReal := by
+  sorry
+
+/-- The Geronimus transformation: with `ν = geronimusMeasure μ a M`, `(−1)ⁿ ∫ p_n dν > 0`, the
+coefficient `c_{n+1} = −∫ p_{n+1} dν / ∫ p_n dν` is positive, and the monic orthogonal
+polynomials of `ν` are `p_{n+1} + c_{n+1} p_n`. -/
+theorem monic_geronimusMeasure {μ : Measure ℝ} (hμ : IsOrthogonalityMeasure μ) {a : ℝ}
+    (ha : ∀ᵐ x ∂μ, a < x) (hint : Integrable (fun x => (x - a)⁻¹) μ) (M : ℝ≥0) (n : ℕ) :
+    0 < (-1) ^ n * (∫ x, (monic μ n).eval x ∂geronimusMeasure μ a M) ∧
+      0 < -(∫ x, (monic μ (n + 1)).eval x ∂geronimusMeasure μ a M) /
+        ∫ x, (monic μ n).eval x ∂geronimusMeasure μ a M ∧
+      monic (geronimusMeasure μ a M) (n + 1) = monic μ (n + 1) +
+        C (-(∫ x, (monic μ (n + 1)).eval x ∂geronimusMeasure μ a M) /
+          ∫ x, (monic μ n).eval x ∂geronimusMeasure μ a M) * monic μ n := by
+  sorry
+
+/-! ### 6.7 The Darboux factorization of the Jacobi matrix -/
+
+/-- Multiplication by `x − a`, with `a` to the left of the support, on the recurrence
+coefficients (Gautschi, (1.6.3) and Theorem 1.57): with `q_k = −p_{k+1}(a)/p_k(a)` and
+`e_k = β_{k+1}/q_k`, both positive, `α₀ = a + q₀` and `α_{n+1} = a + q_{n+1} + e_n` (the
+factorization `J − a = LU`), while `(x − a) dμ` has `α̂_n = a + q_n + e_n`,
+`β̂_{n+1} = q_{n+1} e_n` (the product `UL`) and total mass `q₀ μ(ℝ)`. -/
+theorem alpha_beta_withDensity_sub {μ : Measure ℝ} (hμ : IsOrthogonalityMeasure μ) {a : ℝ}
+    (ha : ∀ᵐ x ∂μ, a ≤ x) (n : ℕ) :
+    let q : ℕ → ℝ := fun k => -(monic μ (k + 1)).eval a / (monic μ k).eval a
+    let e : ℕ → ℝ := fun k => beta μ (k + 1) / q k
+    let μ' := μ.withDensity fun x => ENNReal.ofReal (x - a)
+    0 < q n ∧ 0 < e n ∧ alpha μ 0 = a + q 0 ∧ alpha μ (n + 1) = a + q (n + 1) + e n ∧
+      alpha μ' n = a + q n + e n ∧ beta μ' (n + 1) = q (n + 1) * e n ∧
+      moment id 0 μ' = q 0 * moment id 0 μ := by
+  sorry
+
 /-! ## Layer 7: the moment problem -/
 
 /-! ### 7.2 Favard's theorem -/
@@ -809,6 +894,14 @@ theorem lowering_raising {μ : Measure ℝ} (hμ : IsOrthogonalityMeasure μ) {�
 #check @Matrix.IsHermitian.charpoly_eq
 #check @Matrix.IsHermitian.roots_charpoly_eq_eigenvalues
 #check @Matrix.det_succ_row
+#check @RingHom.map_det
+#check @Polynomial.evalRingHom
+#check @Matrix.det_zero_of_row_eq
+#check @Polynomial.dvd_iff_isRoot
+#check @Finset.prod_dvd_of_coprime
+#check @MeasureTheory.withDensity_mul
+#check @MeasureTheory.withDensity_add_measure
+#check @MeasureTheory.ofReal_integral_eq_lintegral_ofReal
 #check @eigenvalue_mem_ball
 #check @InnerProductSpace.gramSchmidtNormed
 #check @isCompact_closure_of_isTightMeasureSet

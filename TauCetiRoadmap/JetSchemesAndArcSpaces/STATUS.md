@@ -1,0 +1,37 @@
+<!--tauceti-status:v1 {"roadmap":"JetSchemesAndArcSpaces","to_sha":"b31dc62b2a489c8c1f7904e3002eea3556927c88","ts":"2026-12-17T16:45:35Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"kernels of truncation (free, square-zero per step); units via constant coefficient over any T; multivariate Taylor expansion as a Hasse–Schmidt derivation","state":"partial"},{"id":"Layer 1","remaining":"1.2 base change and products; 1.3 presentations, localization, étale base change; 1.4 truncations and grading; arc algebra as colimit and its 1.5 properties","state":"partial"},{"id":"Layer 2","remaining":"everything beyond the basic jet-coordinate rules: J_1 as Sym Ω, triangular form and explicit formula, fibres of truncation, canonical derivation of the arc algebra","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"}],"readme_sha":"8f26f37cb7e9532dabbf0b5168e3e138279ac020ab5ea25e0e8a639bcf0ff160","roadmap":"JetSchemesAndArcSpaces","to_sha":"b31dc62b2a489c8c1f7904e3002eea3556927c88"}-->
+# Status: JetSchemesAndArcSpaces
+
+This file documents the status of the JetSchemesAndArcSpaces roadmap up until `b31dc62` (2026-12-17T16:45:35Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The jet algebra exists and represents jets: its universal property, its identification with Tau Ceti's Weil restriction and its finiteness are all proved, which completes milestone 1.1. Layer 0 is nearly done. Its gaps are the kernels of truncation, detecting units by the constant coefficient over an arbitrary ring, and the Taylor expansion. The rest of Layer 1 and the opening of Layer 2 have barely begun. Smoothness, jet schemes, group schemes, Koszul criteria and contact loci (Layers 3–7) have not started.
+
+### Named results
+
+- **The universal property of the jet algebra** — `R`-algebra maps from the jet algebra of order `m` of `A` to `T` are the `T[u]/(u^{m+1})`-points of `Spec A`, naturally in `A` and `T` (Vojta, Corollary 1.8): [`JetAlgebra.homEquiv`](https://taucetiproject.org/docs/TauCeti/RingTheory/JetAlgebra/Basic.html#TauCeti.JetAlgebra.homEquiv). Its infinite-order analogue says that maps out of the arc algebra are the `T⟦u⟧`-points: [`ArcAlgebra.homEquiv`](https://taucetiproject.org/docs/TauCeti/RingTheory/JetAlgebra/Basic.html#TauCeti.ArcAlgebra.homEquiv).
+- **The jet algebra is a Weil restriction** — for finitely presented `A`, the jet algebra is Tau Ceti's Weil restriction of `R[u]/(u^{m+1}) ⊗ A` along `R[u]/(u^{m+1})`, naturally in `A`, with `a⁽ᵏ⁾` going to the `uᵏ`-coefficient of the universal point: [`JetAlgebra.weilRestrictionAlgEquiv`](https://taucetiproject.org/docs/TauCeti/RingTheory/JetAlgebra/WeilRestriction.html#TauCeti.JetAlgebra.weilRestrictionAlgEquiv). Finite type and [finite presentation](https://taucetiproject.org/docs/TauCeti/RingTheory/JetAlgebra/WeilRestriction.html#TauCeti.JetAlgebra.instFinitePresentation) pass to jet algebras.
+- **Hasse–Schmidt derivations as jets and arcs** — Hasse–Schmidt derivations of order `m` from `A` to `B` are the algebra maps `A → B[u]/(u^{m+1})`, and infinite-order ones are the maps `A → B⟦u⟧` (Vojta, Lemma 1.7): [`equivAlgHomAdjoinRoot`](https://taucetiproject.org/docs/TauCeti/RingTheory/Derivation/HasseSchmidt.html#TauCeti.HasseSchmidtDerivation.equivAlgHomAdjoinRoot), [`equivAlgHomPowerSeries`](https://taucetiproject.org/docs/TauCeti/RingTheory/Derivation/HasseSchmidt.html#TauCeti.HasseSchmidtDerivation.equivAlgHomPowerSeries).
+- **Power series as the limit of their jets** — a power series is determined by its truncations, and every compatible family of truncated polynomials comes from one: [`PowerSeries.exists_forall_jet_eq`](https://taucetiproject.org/docs/TauCeti/RingTheory/PowerSeries/Jet.html#PowerSeries.exists_forall_jet_eq).
+
+### Notable definitions and infrastructure
+
+- **The algebra of Hasse–Schmidt derivations of order `n ∈ ℕ ∪ {∞}`**: [`HasseSchmidtAlgebra`](https://taucetiproject.org/docs/TauCeti/RingTheory/JetAlgebra/Basic.html#TauCeti.HasseSchmidtAlgebra). The jet algebra and the arc algebra are its finite and infinite cases, so every later construction has a single presentation to work with. Its jet coordinates `a⁽ᵏ⁾` ([`jetCoord`](https://taucetiproject.org/docs/TauCeti/RingTheory/JetAlgebra/Basic.html#TauCeti.jetCoord)) generate it and obey additivity and the Leibniz rule.
+- **Truncated polynomial rings are free**: [`AdjoinRoot.free_X_pow`](https://taucetiproject.org/docs/TauCeti/RingTheory/AdjoinRoot/Basic.html#AdjoinRoot.free_X_pow). `R[X]/(X^N)` is free with basis the powers of the root below `N`, and a finite module. This is the finiteness the Weil restriction needs.
+- **Base change of truncated polynomial algebras**: [`AdjoinRoot.tensorXPowAlgEquiv`](https://taucetiproject.org/docs/TauCeti/RingTheory/AdjoinRoot/Basic.html#AdjoinRoot.tensorXPowAlgEquiv). It identifies `k[X]/(X^N) ⊗ R` with `R[X]/(X^N)`, with explicit coefficients and naturality in `R`. Through it, the jet algebra's universal property meets the Weil restriction's.
+
+### Roadmap coverage
+
+Layer 0 is partial. In 0.1, freeness, base change and the description of power series as the inverse limit of truncations are done. Still missing are the kernels of truncation, which should be free on `u^{m+1}, …, u^{m'}` and square-zero one step at a time. Also missing is the unit criterion by constant coefficient over arbitrary `T`; only local-ring versions and nilpotence of `u` were found. In 0.2, everything except the multivariate Taylor expansion as a Hasse–Schmidt derivation is done, and the order-one correspondence with derivations is stated only with zeroth component the structure map. Layer 1 is partial. All of 1.1 is done, including functoriality with surjectivity (closed subschemes have closed jets) and `J_0 = A`. In 1.5, the arc algebra is defined and has its universal property. Sections 1.2–1.4 have not started: base change, products, `polyJet` presentations, localization, étale base change, truncations and the weight grading. Layer 2 is partial only in that the elementary rules of 2.2 hold (additivity, Leibniz, functoriality of jet coordinates); nothing else has landed. Layers 3–7 are untouched.
+
+## The frontier
+
+- **Truncations, projection and constant jets (1.4)** — define `J_{m+1} → J_m`, `A → J_m` and the constant-jet section on jet algebras, show they are reduction mod `u^{m+1}`, evaluation at `0` and inclusion on points, and set up the weight grading. The arc-algebra colimit and Layer 2 need this.
+- **Base change and products (1.2)** — `R' ⊗ J_m(A) ≅ J_m(R' ⊗ A)` and `J_m(A ⊗ B) ≅ J_m A ⊗ J_m B`, both from the universal property already in place.
+- **Presentations and localization (1.3)** — `polyJet` and the presentation of `J_m(R[x]/I)` by jets of the relations, then localization at `f⁽⁰⁾` and étale base change. Localization needs the missing unit criterion of 0.1.
+- **First-order jets are the tangent bundle (2.1)** — `J_1(A) ≅ Sym_A Ω_{A/R}` with `f⁽¹⁾ ↦ df`. The ingredients from 1.1 and 0.2 are available; the compatibilities need 1.4.
+- **The remaining pieces of Layer 0** — the truncation kernels, for square-zero lifting in 2.3, and the multivariate Taylor expansion, for the explicit jet formula of 2.2.

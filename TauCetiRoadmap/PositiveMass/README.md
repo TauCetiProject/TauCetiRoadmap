@@ -388,7 +388,7 @@ highest weights and positive mass are not inputs. For a homogeneous solution
 set is `{k : k≥0} ∪ {1−n−k : k≥0}`; derive the radial mode inverse, weighted norm,
 derivative shift and branch multiplicities.
 
-*Needs:* SpinGeometry G3–G6; ComplexKahlerGeometry K5a; RiemannianGeometry R5a
+*Needs:* SpinGeometry Layers 3–6; ComplexKahlerGeometry K5a; RiemannianGeometry R5a
 (hypersurface connection); 1.1.
 
 **Checks.**
@@ -545,7 +545,7 @@ G6's smooth codimension-one regularity applies.
 
 For a closed connected smooth Riemannian k-manifold, k≥1, a constant a>0 and a smooth
 potential V, realize `L = aΔ⁺ + V` through UnboundedOperators UO-D06 and
-VariationalMethods V5.1 with ComplexKahlerGeometry K5a's closed-base domain
+VariationalMethods §5.1 with ComplexKahlerGeometry K5a's closed-base domain
 comparison. Its lowest eigenvalue `λ₁ = aμ₁(Δ⁺ + V/a)` is the infimum of the
 Rayleigh quotient, simple, with a smooth positive eigenfunction, by RiemannianGeometry
 R5c item 1, since `aΔ⁺ + V = a(Δ⁺ + V/a)` has the eigenfunctions of `Δ⁺ + V/a` and
@@ -553,7 +553,7 @@ a times its Rayleigh quotient. For k≥3, if λ₁(a_k Δ⁺ + Scal) > 0 with
 positive eigenfunction φ, then by 0.4 the metric `φ^(4/(k−2)) g` has scalar curvature
 `λ₁ φ^(−4/(k−2)) > 0` (Lee–Parker, equation (1.1)).
 
-*Needs:* UnboundedOperators UO-D06; VariationalMethods V2.3, V5.1;
+*Needs:* UnboundedOperators UO-D06; VariationalMethods §2.3, §5.1;
 ComplexKahlerGeometry K5a; RiemannianGeometry R5c item 1; 0.4.
 
 **Checks.**
@@ -574,7 +574,7 @@ Theorems 5.1–5.2). Use the pulled-back integral H¹ classes and their nonzero 
 product pairing with [M], from AlgebraicTopology's cup and cap products, Poincaré
 duality and degree, and DifferentialGeometry's degree and pullback integration.
 Minimize an integral hypersurface representing the Poincaré dual of one class by
-GeometricCurrents G3–G7. Its regular support has finitely many compact connected
+GeometricCurrents G3, G3a, G4–G4b, G5, G6.1–G6.5, G6.6 and G7. Its regular support has finitely many compact connected
 embedded components, each oriented and two-sided with constant positive integer
 multiplicity; each is stable minimal, since a normal variation in a tube disjoint
 from the others is a homologous competitor by G5's homotopy formula. Apply G6 and
@@ -608,7 +608,7 @@ common edges with their endpoint-angle terms, are RiemannianGeometry/Surfaces S3
 whose route carries the Stokes argument. A closed index formula alone is not the
 boundary theorem.
 
-*Needs:* for the torus obstruction, GeometricCurrents G1–G7; RiemannianGeometry R1,
+*Needs:* for the torus obstruction, GeometricCurrents G1–G3a, G4–G4b, G5, G6.1–G6.5, G6.6 and G7; RiemannianGeometry R1,
 R5a–R5b; AlgebraicTopology Stages 2–3, 6–7; DifferentialGeometry 2, 10, 12.2–12.5; 3.0;
 and the Gauss–Bonnet theorem of this subsection. For Gauss–Bonnet, RiemannianGeometry
 R1, R5a; RiemannianGeometry/Surfaces S3; GeometricTopology, smoothing-and-triangulation
@@ -690,7 +690,7 @@ the finite-ended theorem (Lee–Parker, remark after Theorem 10.3).
 
 Construct the coordinate-plane Plateau problems and confining barriers in 2.1's
 reduced negative-mass end; prove uniform local mass bounds, fixed-core intersection
-and boundary avoidance; apply GeometricCurrents G3–G7 to obtain a complete two-sided
+and boundary avoidance; apply GeometricCurrents G3, G3a, G4–G4b, G5, G6.1–G6.5, G6.6 and G7 to obtain a complete two-sided
 stable minimal hypersurface; prove the AE-family estimates for G7's sheeting and
 no-cancellation interface (Schoen–Yau 1979, §3–§4, uncertified). In the harmonically
 flat end the limit is one graph outside a compact set. For n≥4 its height is
@@ -702,7 +702,7 @@ topology estimates, extend stability to the limiting constant test by logarithmi
 cutoffs, and combine 3.1's boundary Gauss–Bonnet with the positive core
 contribution of `Scal_M + |A|²` (Schoen–Yau 1979, §4, uncertified).
 
-*Needs:* 2.1; 3.1; Layer 1; GeometricCurrents G1–G7; RiemannianGeometry R5a–R5b.
+*Needs:* 2.1; 3.1; Layer 1; GeometricCurrents G1–G3a, G4–G4b, G5, G6.1–G6.5, G6.6 and G7; RiemannianGeometry R5a–R5b.
 
 **Checks.**
 
@@ -723,10 +723,10 @@ as the model closed manifold of the obstruction.
 
 ### Dependencies
 
-Layers 0–2; GeometricCurrents G1–G7; RiemannianGeometry R1, R5a–R5c;
+Layers 0–2; GeometricCurrents G1–G3a, G4–G4b, G5, G6.1–G6.5, G6.6 and G7; RiemannianGeometry R1, R5a–R5c;
 RiemannianGeometry/Surfaces S3; AlgebraicTopology Stages 2–3, 6–7; DifferentialGeometry
 2, 10, 12.2–12.5; GeometricTopology, smoothing-and-triangulation comparison, item 1;
-UnboundedOperators UO-D06; VariationalMethods V2.3, V5.1; ComplexKahlerGeometry K5a.
+UnboundedOperators UO-D06; VariationalMethods §2.3, §5.1; ComplexKahlerGeometry K5a.
 
 ## Layer 4: spinors at infinity and the boundary mass identity
 
@@ -740,7 +740,7 @@ constant in such a frame by an element of `H¹_(−q)`, q=(n−2)/2 (Cecchini–
 Definition 2.4, p. 8). For every constant model spinor construct an exterior
 section and a global cutoff extension, and identify its Dirac and gradient errors.
 
-*Needs:* SpinGeometry G3–G5; 0.1; 1.1.
+*Needs:* SpinGeometry Layers 3–5; 0.1; 1.1.
 
 **Checks.**
 
@@ -763,7 +763,7 @@ For weak solutions with correction in `H¹_(−q)` prove the annular cutoff, tra
 limits; weighted H¹ membership alone does not give an all-radius trace limit, so a
 justified exhaustion limit is used, and the mass remains the full radius limit.
 
-*Needs:* SpinGeometry G5–G6; 0.2; 1.1; 4.1.
+*Needs:* SpinGeometry Layers 5–6; 0.2; 1.1; 4.1.
 
 **Checks.**
 
@@ -810,7 +810,7 @@ Green's formula and prove self-adjointness of the closure. Compare the mean
 curvature with R5b's `A(X,Y) = ⟨B(X,Y),ν⟩` and fix its sign in the Green identity
 before translating a source's H.
 
-*Needs:* SpinGeometry G3–G6; ComplexKahlerGeometry K5a; PDE Layers 4–5;
+*Needs:* SpinGeometry Layers 3–6; ComplexKahlerGeometry K5a; PDE Layers 4–5;
 RiemannianGeometry R5b; 1.1.
 
 **Checks.**
@@ -1125,13 +1125,13 @@ It leaves to other roadmaps:
 - Euclidean weak spaces, maximum principles, elliptic existence and regularity:
   PDE Layer 1 (A1–A7), Layer 3 (C12–C15), Layer 4 (D16–D19), Layer 5 (E20–E26);
 - the form-domain self-adjoint realization and its compact specialization:
-  OperatorTheory/UnboundedOperators UO-D06 and VariationalMethods V2.3, V5.1;
+  OperatorTheory/UnboundedOperators UO-D06 and VariationalMethods §2.3, §5.1;
 - bundle distributions, local elliptic regularity and compact Sobolev comparisons:
   ComplexKahlerGeometry K5a;
 - Spin lifts, spinor bundles, the Dirac operator and the Schrödinger–Lichnerowicz
   formula: SpinGeometry G3–G6;
 - integral-current minimization, compactness and codimension-one regularity in
-  ambient dimension at most 7: GeometricCurrents G1–G7;
+  ambient dimension at most 7: GeometricCurrents G1–G3a, G4–G4b, G5, G6.1–G6.5, G6.6 and G7;
 - smooth triangulation of compact surfaces with boundary: GeometricTopology, the
   smoothing-and-triangulation comparison, item 1 (smooth implies PL);
 - cup and cap products, Poincaré duality, degree and Euler characteristic:
@@ -1165,7 +1165,7 @@ different geometric targets and are outside this roadmap.
 ### From Tau Ceti
 
 - `CovariantDerivative.scalarCurvature`
-  (`TauCeti/Geometry/Manifold/VectorBundle/CovariantDerivative/Curvature/Scalar.lean`):
+  (`TauCeti/Geometry/Manifold/VectorBundle/CovariantDerivative/Curvature/Scalar/Basic.lean`):
   the metric trace of the Ricci tensor, equal to `n(n−1)κ` for constant curvature κ.
 - The instance `CovariantDerivative.instContMDiffCovariantDerivativeLeviCivitaConnection`
   (`.../LeviCivita/Regularity.lean`): the Levi-Civita connection of a smooth metric
@@ -1223,8 +1223,8 @@ UnboundedOperators UO-D06: the coercive solution map of a shifted Hermitian form
 dense continuous injection `j:V→H` and a bounded Hermitian shifted-coercive form a, the
 operator with `Dom A = {j u : ∃h, ∀v, a(u,v)=⟨h, j v⟩}` and `A(j u)=h`, self-adjoint over
 `RCLike 𝕜`, with both adjoint inclusions and the shifted resolvent. VariationalMethods
-V2.3: the `𝕜`-linear forcing map `S_α : H → V`, `a_α(S_α h, v) = ⟨h, j v⟩`.
-VariationalMethods V5.1: the shifted inverse is `j ∘ S_α`, compact when the inclusion is
+§2.3: the `𝕜`-linear forcing map `S_α : H → V`, `a_α(S_α h, v) = ⟨h, j v⟩`.
+VariationalMethods §5.1: the shifted inverse is `j ∘ S_α`, compact when the inclusion is
 compact. This is the only form-realization engine used here.
 
 ### From TauCetiRoadmap.ComplexKahlerGeometry (on main)
@@ -1242,7 +1242,7 @@ spectrum, which is Layer 1 here.
 
 ### From TauCetiRoadmap.GeometricCurrents (on main)
 
-G1–G7: integral-current minimization, compactness, barriers and homology-class
+G1–G3a, G4–G4b, G5, G6.1–G6.5, G6.6 and G7: integral-current minimization, compactness, barriers and homology-class
 closure, codimension-one interior regularity in ambient dimension at most 7, and
 G7's smooth stable-limit and no-cancellation interfaces.
 

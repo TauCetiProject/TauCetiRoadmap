@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.RingTheory.WittVector.Teichmuller
+import Mathlib.RingTheory.WittVector.Frobenius
+import Mathlib.RingTheory.WittVector.Truncated
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Inertia
 import TauCeti.FieldTheory.FunctionField.RiemannRoch.ClassNumber
 import TauCeti.NumberTheory.ClassFieldTheory.Local.ArtinMap
@@ -264,9 +266,9 @@ section Zeta
 variable (k F : Type*) [Field k] [Field F] [Algebra k F]
 
 /-- The number of effective divisors of degree `n` (finite over a finite constant field by
-`TauCeti.Divisor.finite_setOf_isEffective_degree_le`). -/
+`TauCeti.Divisor.finite_setOf_nonneg_degree_le`). -/
 noncomputable def effectiveDivisorCount (n : ℕ) : ℕ :=
-  Nat.card {D : Divisor k F // AlgebraicGeometry.WeilDivisor.IsEffective D ∧ Divisor.degree D = n}
+  Nat.card {D : Divisor k F // 0 ≤ D ∧ Divisor.degree D = n}
 
 /-- **The zeta function of a function field** (README 5.1): `Σ_n A_n T^n`, with `A_n` the number of
 effective divisors of degree `n`. -/

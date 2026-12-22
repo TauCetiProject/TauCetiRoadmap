@@ -21,7 +21,7 @@ Weil representation of a unitary dual pair or its theta kernel; the theta series
 `ZLattice.thetaSeries` of Tau Ceti, of a lattice in a real inner-product space, is not of this
 kind.
 
-* The seesaw identity (3.20): for every linear form `t` on the values of the forms on `X_0` and
+* The chain identity (3.20): for every linear form `t` on the values of the forms on `X_0` and
   every archimedean point `g` of `U(Y_0)` there is `c ∈ ℂ^×` such that every twist `ϑ` has a chain
   datum `Ψ` (2.12) with `Θ_ϑ(𝒫_{g,t}φ) = c·comp_ϑ(Ψ)(φ)` for every ramified source form `φ`. It
   lacks the carriers above, and with them the lower chain `Θ_ϑ`, the Poincaré map `𝒫_{g,t}`, the
