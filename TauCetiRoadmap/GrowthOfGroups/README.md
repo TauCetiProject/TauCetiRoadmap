@@ -382,7 +382,8 @@ type:
 - `(Set.range P.cone).Finite` (`finite_range_cone_of_fourPoint`; calegari13,
   Lemma 3.2.1, after cannon84, Lemma 7.1);
 - the language of the geodesic words that are least, in the lexicographic order induced by a
-  linear order on `ι × Bool`, among the geodesic words with the same product is regular (calegari13, Theorem 3.2.2);
+  linear order on `ι × Bool`, among the geodesic words with the same product is regular (calegari13,
+  Theorem 3.2.2);
 - hence the image of `P.growthSeries` in `ℚ⟦X⟧` is rational
   (`isRational_growthSeries_of_fourPoint`).
 
