@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "BraidedFusionAndModularData"
+kind = "editorial"
+fp_rule = 1
+sections = 14
+digest = "94db3dc41e15e00f5a9e4828ac72b889d5db32657463b69f942a6b176015460d"
+note = "opening material, scope, supplier contracts and references now describe the new Layer 5; what the existing sections require is unchanged"
