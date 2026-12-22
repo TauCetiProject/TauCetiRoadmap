@@ -321,6 +321,7 @@ body:
         - EffectiveBoundsPartII
         - EffectiveClassNumbers
         - EffectiveCountsOfNumberFieldsAndClassGroupTorsion
+        - EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII
         - EffectiveDiophantineMethods
         - EigenvalueAndSingularValueInequalities
         - EigenvalueApproximationAndAdaptiveFiniteElements
