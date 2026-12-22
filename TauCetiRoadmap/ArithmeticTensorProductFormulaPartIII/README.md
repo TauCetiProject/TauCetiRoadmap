@@ -335,7 +335,7 @@ Locators: OAI26lib HeckeWeil/T/Exact/Anchor.lean (Anchor); OAI26RHE Definition 3
 **Checks.**
 
 - *(ii) on one element.* For L one-element and T = 1, ‖1^⊗n − Z‖_v = |1 − z|_v; with Z = 0, b_v = 0 for every v, and the conclusion 0 ≥ 0 holds.
-- *(i) over ℚ.* For T = (1, 1) on two sites, arch(T) = log₂ √2 = 1/2, the rate a_∞ of the added infinite place.
+- *(i) over ℚ(√2).* For T = (1, 1) on two sites, ‖T‖_w = √2 at both real places w, each of weight n_w = 1/2. The added rates a_w = log₂ √2 = 1/2 give Σ_w n_w·a_w = 1/2 = arch(T) = Σ_w n_w·log₂‖T‖_w. Rates already multiplied by the weights, n_w·log₂‖T‖_w = 1/4, would give Σ_w n_w·a_w = 1/4, short of arch(T). Over ℚ, whose one infinite place has weight 1, the two readings agree.
 
 ### Examples
 
