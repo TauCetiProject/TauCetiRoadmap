@@ -29,16 +29,23 @@ over plane forests of `k` trees with `n` vertices of the weights `∏ φ_{deg⁺
 cycle lemma that turns it into `n [Xⁿ] fᵏ = k [Xⁿ⁻ᵏ] φⁿ`. The applications are the Fuss–Catalan
 series `C_s = 1 + X C_sˢ` for every `s ≥ 0`, with `n [Xⁿ] C_s^r = r C(sn + r − 1, n − 1)` for
 every exponent `r` of a `ℚ`-algebra that is a binomial ring; the tree function `T = X e^T` with
-`n [Xⁿ] Tᵏ = k nⁿ⁻ᵏ/(n − k)!` for `k ≤ n`; and the count `n · #forests = k nⁿ⁻ᵏ` of the forests
-on `n` labelled vertices rooted at a given set of `k` vertices.
+`n [Xⁿ] Tᵏ = k nⁿ⁻ᵏ/(n − k)!` for `k ≤ n`; the count `n · #forests = k nⁿ⁻ᵏ` of the forests
+on `n` labelled vertices rooted at a given set of `k` vertices; and its weighted form. If `V` is a
+set of `n` vertices, `R ⊆ V` has `k < n` elements, and each vertex `v` of a forest with root set
+`R` carries the factor `x_v` once for each of its children, then the forests with root set `R` have
+total weight `(∑_{v ∈ R} x_v)(∑_{v ∈ V} x_v)ⁿ⁻ᵏ⁻¹`. Its coefficients give, for `k ≥ 1` and numbers
+`δ_v` with sum `n − k`, the number `C(n − 1, k − 1) (n − k)!/∏ δ_v!` of rooted forests with `k`
+roots in which every `v` has `δ_v` children, and the generating functions `Tᵏ` and `e^T` are those
+of the rooted forests with `k` roots (up to the factor `k!`) and of all rooted forests.
 
 The roadmap rests on Mathlib's power series, substitution, compositional inverse, exponential and
 binomial series, on Tau Ceti's formal logarithm, and on the Laurent substitution and residue
 calculus of [FormalLaurentPuiseux], which give the residue form of the formula over a field. It
 takes plane trees, their Łukasiewicz codes and the count of forests by type from
-[BienaymeGaltonWatsonTrees], for the tree expansions and the weighted cycle lemma, and rooted
+[BienaymeGaltonWatsonTrees], for the tree expansions and the weighted cycle lemma; rooted
 forests with their determinant formula from [LaplacianSpectraAndSpanningTrees], for the forest
-count. Its solution operator, power formula, tree function and formal powers are used by the
+count; and the directed matrix-tree theorem from [DirectedMatrixTreeAndBEST], for its weighted
+form. Its solution operator, power formula, tree function and formal powers are used by the
 roadmaps BellPolynomialsAndRiordanArrays, FiniteOperatorCalculus and EulerAndNorlundPolynomials
 (see *Downstream consumers*).
 
@@ -46,7 +53,8 @@ Layer 1 builds powers and roots; Layer 2 formal differential equations; Layer 3 
 the origin and the inverse and implicit function theorems; Layer 4 the solution operator and
 Lagrange inversion in its first, second, Laurent and residue forms; Layer 5 Raney's cycle lemma
 and the plane-tree expansions; Layer 6 the multivariate solution and Good's formula; and Layer 7
-the Fuss–Catalan series, the tree function and the count of rooted forests.
+the Fuss–Catalan series, the tree function, and the enumeration of rooted forests by roots and by
+numbers of children.
 
 ## Conventions
 
@@ -73,6 +81,12 @@ the Fuss–Catalan series, the tree function and the count of rooted forests.
   of [BienaymeGaltonWatsonTrees] 1.1 and 2.1, and `rootedForests` that of
   [LaplacianSpectraAndSpanningTrees] 2.1; `Suggested.lean` carries verbatim copies, so the
   theorems of those roadmaps apply here as stated.
+- **Rooted forests.** In 7.4–7.6 a rooted forest on a finite type `V` is a parent function
+  `p : V → Option V`: `p v = none` says that `v` is a root, `p v = some u` that `u` is the parent
+  of `v`, and following parents from any vertex reaches a root. `#children_p(v)` is the number of
+  `u` with `p u = some v`; it is not the degree of `v` in the underlying graph. The *type* of `p`
+  is the multiset of the numbers of children of all vertices. A vertex set may be empty, and the
+  empty type carries exactly one rooted forest, with no roots.
 - **Proved API.** Thirteen statements of `Suggested.lean` are short compositions of supplier
   lemmas and are proved there; they are API of the owned definitions and sanity checks of them,
   not targets: `constantCoeff_powOf`, `logOf_powOf`, `powOf_zero`, `powOf_one` (1.1);
@@ -594,19 +608,24 @@ does not cover it.
   the sum over plane forests of `k` trees with `n` vertices of the same weights (Stanley EC2,
   §5.4, (5.62), p. 41).
 
-Corollary in prose: by [BienaymeGaltonWatsonTrees] 2.1, `[Xⁿ] fᵏ` is the sum over words `w` of
-length `n` with `IsForestCode k w` of `∏ᵢ [X^(wᵢ)] φ`, a reindexing.
+- **Word expansion** (`coeff_pow_lagrangeSolution_eq_finsum_isForestCode`): for all `k, n ≥ 0`,
+  `[Xⁿ] fᵏ` is the sum over the words `w` of length `n` with `IsForestCode k w` of
+  `∏ᵢ [X^(wᵢ)] φ` (Gessel, §4.5, pp. 243–244).
 
 *Proof route.* Induction on `n`, then on `k`: a forest of `k ≥ 1` trees is a first tree, a root
 with a forest of `d` subtrees, followed by a forest of `k − 1` trees, and `f = ∑_d φ_d X fᵈ` with
 `fᵏ = f fᵏ⁻¹` gives the same recursion for the coefficients. The sets are finite because
 `PlaneForest.degrees` is injective on forests of `k` trees ([BienaymeGaltonWatsonTrees] 2.1) with
-values in words of length `n` and entries at most `n`.
+values in words of length `n` and entries at most `n`. The word expansion reindexes the forest
+expansion along `PlaneForest.degrees`, a bijection from the forests of `k` trees onto the words with
+`IsForestCode k` ([BienaymeGaltonWatsonTrees] 2.1) under which the number of vertices is the length.
 
 **Checks.**
 - With symbolic `φᵢ`, `n ≤ 7`: `[X¹] f = φ₀`, `[X²] f = φ₀φ₁`, `[X³] f = φ₀φ₁² + φ₀²φ₂`, as in
   Stanley EC2, p. 41.
 - `k = 2`, `n = 3`: `[X³] f² = 2φ₀²φ₁`, the two forests (leaf, edge) and (edge, leaf).
+- The two words for `k = 2`, `n = 3` are `(0, 1, 0)` and `(1, 0, 0)`; the word `(0, 0, 1)` has the
+  same letters and length but is not a code, so the sum is not over all words of sum `n − k`.
 - `k = 0`: one empty forest at `n = 0` and none otherwise, matching `f⁰ = 1`.
 - All `φ_d = 1`: `1, 1, 2, 5, 14, 42, 132` plane trees for `n = 1, …, 7`.
 
@@ -829,10 +848,173 @@ the determinant is `1`. Multiplying by `n` removes the exponent `n − k − 1`.
 - Brute force on `K_n`, `1 ≤ n ≤ 5`: there are `nⁿ⁻²` forests rooted at each single vertex.
 - Negative control: `k nⁿ⁻ᵏ⁻¹` with natural subtraction at `k = n = 3` gives `3`, not `1`.
 
+### 7.4 Rooted forests by parent functions
+
+*Needs:* [DirectedMatrixTreeAndBEST] 1.2; [LaplacianSpectraAndSpanningTrees] 2.1; Tau Ceti
+`TauCeti.IsArborescence`, `SimpleGraph.spanningTrees`, `SimpleGraph.rootedForests`; Mathlib
+`Relation.ReflTransGen`, `SimpleGraph.fromEdgeSet`, `SimpleGraph.IsTree`.
+
+**Definitions.** For `p : V → Option V` on a finite type `V`: `IsRootedForest p`, when the extension
+`o ↦ o.bind p` of `p` to `Option V` is an arborescence converging to `none` in the sense of
+[DirectedMatrixTreeAndBEST] 1.2, that is, when iterating `p` from any vertex reaches `none`;
+`rootSet p = {v | p v = none}`; `numChildren p v = #{u | p u = some v}`; the edge set
+`forestEdges p` of the pairs `{v, u}` with `p v = some u`; and the edge set `treeEdges p` of the pairs
+`{v, p v}` in `Option V`, for all `v`. So `none` is one vertex adjoined above all the roots.
+
+- **Roots and children** (`sum_numChildren_add_card_rootSet`,
+  `IsRootedForest.existsUnique_root`). For every function `p : V → Option V`, acyclic or not,
+  `∑_v numChildren p v + #rootSet p = #V`. If `p` is a rooted forest, every vertex descends from
+  exactly one root.
+- **Edge sets** (`bijOn_forestEdges`). For every `R ⊆ V`, `forestEdges` is a bijection from the
+  rooted forests with root set `R` onto `rootedForests R` of the complete graph on `V`, the forests
+  counted in 7.3. The parent of `v ∉ R` is the next vertex on the unique path from `v` to `R`.
+- **One vertex above the roots** (`bijOn_treeEdges`). For every `R ⊆ V`, `treeEdges` is a bijection
+  from the rooted forests with root set `R` onto the trees on `Option V` in which the neighbours of
+  `none` are exactly the vertices of `R`. Hence, over all `R`, the rooted forests on `V` correspond
+  to the trees on `Option V`.
+
+Corollaries in prose: an equivalence `V ≃ W` carries rooted forests to rooted forests, with their
+root sets and numbers of children; and a rooted forest on a nonempty `V` has a root, since some
+iterate of `p` is the first to reach `none`.
+
+*Proof route.* The first identity sorts the vertices by the value of `p`. `IsRootedForest` gives
+termination, and determinism of `p` uniqueness of the root. The edge set of an arborescence is a
+tree: it is connected, and has one edge for each vertex of `V`. Conversely a tree on `Option V` is
+oriented towards `none`, the parent of `v` being the next vertex on the path from `v` to `none`.
+Deleting `none` and its edges turns the trees with neighbour set `R` into the edge sets in which
+every vertex is joined to exactly one vertex of `R`.
+
+*Source:* Stanley EC2, §5.3, where a rooted forest is a *planted forest*, with Proposition 5.3.2
+(2nd ed., p. 26).
+
+**Checks.**
+- `#V = 2`: three rooted forests, both vertices roots or one the parent of the other.
+- `#V = 3`: `16` rooted forests, `9` with one root, `6` with two and `1` with three; and `16` trees
+  on four vertices.
+- `V = {1, 2, 3}`, `R = {1, 3}`: the edge sets are `{12}` and `{23}`.
+- `V` empty: the only function is a rooted forest without roots, and the tree on `Option V` is the
+  single vertex `none`.
+- Negative control: `p 1 = some 2`, `p 2 = some 1` is not a rooted forest, although
+  `∑ numChildren + #rootSet = 2 + 0 = #V`.
+- Negative control: in the path `3 → 2 → 1` rooted at `1`, vertex `2` has one child and graph degree
+  `2`.
+
+### 7.5 The forest polynomial and numbers of children
+
+*Needs:* 7.4; [DirectedMatrixTreeAndBEST] 2.1; Tau Ceti `TauCeti.arborescenceSum`,
+`TauCeti.det_submatrix_outLaplacian`; Mathlib `Matrix.det_smul`,
+`Matrix.det_one_add_replicateCol_mul_replicateRow`, `Nat.multinomial`,
+`Finset.sum_pow_eq_sum_piAntidiag`, `MvPolynomial`.
+
+Let `V` have `n` elements, let `x : V → S` be weights in a commutative semiring, and give a rooted
+forest `p` the weight `∏_v x_v^(numChildren p v)`: each vertex that is not a root contributes the
+variable of its parent.
+
+- **The forest polynomial** (`sum_prod_pow_numChildren_of_rootSet_eq`,
+  `sum_prod_pow_numChildren_of_rootSet_eq_univ`). For `R ⊆ V` with `k = #R < n`, the rooted forests
+  with root set `R` have total weight `(∑_{v ∈ R} x_v)(∑_{v ∈ V} x_v)ⁿ⁻ᵏ⁻¹`. For `R = V` the total
+  weight is `1`, that of the forest without edges.
+- **Given number of roots** (`sum_prod_pow_numChildren_of_card_rootSet_eq`). For `1 ≤ k ≤ n`, the
+  rooted forests with `k` roots have total weight `C(n − 1, k − 1)(∑_v x_v)ⁿ⁻ᵏ`.
+- **All rooted forests** (`sum_pow_card_rootSet_mul_prod_pow_numChildren`, `card_isRootedForest`).
+  For `n ≥ 1` and `u ∈ S`, with a further factor `u` for each root, all rooted forests on `V` have
+  total weight `u (u + ∑_v x_v)ⁿ⁻¹`. For every `n ≥ 0` there are `(n + 1)ⁿ⁻¹` of them, with `1`
+  at `n = 0`.
+- **Ordered degree sequences** (`card_rootSet_numChildren_eq_mul`, `card_numChildren_eq`). Let
+  `δ : V → ℕ`. If `∑_v δ_v + #R = n` and `R ≠ V`, the number `N` of rooted forests with root set
+  `R` and `numChildren p = δ` satisfies `N ∏_v δ_v! = (∑_{v ∈ R} δ_v) (n − #R − 1)!`. If `k ≥ 1` and
+  `∑_v δ_v + k = n`, the rooted forests with `k` roots and `numChildren p = δ` number
+  `C(n − 1, k − 1)` times the multinomial coefficient `(n − k)!/∏_v δ_v!`.
+- **Types** (`card_numChildren_multiset_eq_mul`). For `k ≥ 1` and a multiset `m` of `n` natural
+  numbers with sum `n − k`, the number `N` of rooted forests of type `m` satisfies
+  `N · ∏_{i ∈ m} i! · ∏_i (multiplicity of i in m)! = C(n − 1, k − 1)(n − k)! n!`.
+
+Corollary in prose (7.3 again): at `x = 1` the forests with root set `R` number `k nⁿ⁻ᵏ⁻¹` for
+`1 ≤ k < n` and `1` for `k = n`. For `n > 0` this gives `n · #forests = k nⁿ⁻ᵏ` through
+`bijOn_forestEdges`, where for `k = 0` both sides vanish because a rooted forest on a nonempty set
+has a root. For `n = 0` the only forest is the empty one, and both sides are `0`.
+
+Corollary in prose: for `k ≥ 1`, a rooted forest with `k` roots and `numChildren p = δ` exists if
+and only if `∑_v δ_v + k = n`, by the first identity of 7.4 and the positivity of the count.
+
+*Proof route.* Over a commutative ring, give the arcs of `Option V` the weights
+`w(v, none) = 1`, `w(v, u) = 0` for `v ∈ R`, and `w(v, none) = 0`, `w(v, u) = x_u` for `v ∉ R`. The
+arborescences converging to `none` with nonzero weight are then the rooted forests with root set
+`R`, each with the weight above. By [DirectedMatrixTreeAndBEST] 2.1 their sum is the minor of the
+out-degree Laplacian that deletes `none`. Its rows at `R` are unit vectors, so it equals the
+determinant of `σI − (x_u)_{v,u}` on the `m = n − k` vertices off `R`, with `σ = ∑_{v ∈ V} x_v`. For
+`m ≥ 1` this rank-one perturbation has determinant
+`σᵐ⁻¹(σ − ∑_{u ∉ R} x_u) = (∑_{u ∈ R} x_u) σᵐ⁻¹`, evaluated over `ℤ[x_v]` in its division-free form.
+Both sides have natural-number coefficients, so the identity holds in `ℕ[x_v]` and in every
+commutative semiring. For the number of roots, each `v` lies in `C(n − 1, k − 1)` sets `R` of size
+`k`; summing over `k` with `uᵏ` is the binomial theorem. The degree sequences are the coefficients
+of `∏ x_v^(δ_v)`, by the multinomial theorem: in the product for `R`, the summand `x_v` with
+`v ∈ R` contributes `(n − k − 1)! δ_v/∏ δ!`. A type `m` is the type of
+`n!/∏_i (multiplicity of i)!` functions `δ`.
+
+*Source:* Stanley EC2, Theorem 5.3.4 (2nd ed., p. 30), with (5.46), (5.47) and Corollary 5.3.5 in the
+numbering of the 1999 edition; Pitman, (10.1) and (10.3), the forest volume formula. Axiom
+`EnumerativeCombinatorics/Tree/PlantedForestDegree.lean`, `DegreeSequence.lean`.
+
+**Checks.**
+- `V = {1, 2, 3}`, `R = {1}`: the star and the two paths give
+  `x₁² + x₁x₂ + x₁x₃ = x₁(x₁ + x₂ + x₃)`.
+- `R = ∅` and `n ≥ 1`: there is no rooted forest, and the factor `∑_{v ∈ ∅} x_v` is `0`.
+- `R = V`: the general formula with `n − k − 1` truncated to `0` would give `∑_v x_v`, not `1`.
+- `n = 3`, `k = 1`, `δ = (1, 1, 0)`: two forests, the paths `3 → 2 → 1` and `3 → 1 → 2`. No tree on
+  three vertices has the graph degrees `(1, 1, 0)`.
+- `n = 3`, `k = 1`, by type: `3` stars of type `{2, 0, 0}`, with `3 · 2! · 2! = 12`, and `6` paths of
+  type `{1, 1, 0}`, with `6 · 1 · 2! = 12`; and `C(2, 0) · 2! · 3! = 12`.
+- `x = 1`: the rooted forests weighted by `u` to the number of roots have total
+  `u(u + n)ⁿ⁻¹` for `n ≥ 1`; at `u = 1` the numbers for `n = 0, …, 5` are `1, 1, 3, 16, 125, 1296`.
+- Colouring the components of each forest with two colours of weights `u` and `v` gives Abel's
+  identity `∑_j C(n, j) a_j(u) a_{n−j}(v) = a_n(u + v)`, where `a_0 = 1` and
+  `a_j(u) = u(u + j)ʲ⁻¹` for `j ≥ 1`. With `a_0 = 0` it fails at `n = 1`.
+- By enumeration, for all `n ≤ 5`: the polynomial for every `R`, the sums over the root sets of
+  each size, and the counts by `δ` and by type.
+
+### 7.6 Generating functions of rooted forests
+
+*Needs:* 7.2, 7.5; Mathlib `PowerSeries.exp`, `PowerSeries.subst`.
+
+**Definitions** (`forestCount`, `allForestCount`): `p_k(n)` is the number of rooted forests on
+`Fin n` with `k` roots, and `p(n)` the number of all rooted forests on `Fin n`.
+
+Over a commutative `ℚ`-algebra, with `T` the tree function of 7.2:
+
+- **Powers** (`treeFunction_pow_eq`): `Tᵏ = k! ∑_n p_k(n) Xⁿ/n!` for every `k ≥ 0`. For `k = 1`, `T`
+  is the exponential generating function of the rooted trees.
+- **Exponential** (`exp_subst_treeFunction`): `e^T = ∑_n p(n) Xⁿ/n!`.
+
+With the second statement, the equation `T = X e^T` of 7.2 reads: a rooted tree on `n ≥ 1` vertices
+is a root with a rooted forest on the other `n − 1`, so that `p_1(n) = n p(n − 1)`. It is not a
+separate target here.
+
+*Proof route.* By 7.5 at `x = 1`, `p_k(n) = C(n − 1, k − 1) nⁿ⁻ᵏ` for `1 ≤ k ≤ n`, and
+`k! p_k(n)/n! = k nⁿ⁻ᵏ/(n (n − k)!)`, which is `[Xⁿ] Tᵏ` by 7.2; for `k > n` both sides are `0`, and
+for `k = 0` both are `1` at `n = 0` and `0` otherwise. Divide by `k!` and sum over `k` for the
+exponential. A forest with `k` roots being a set of `k` rooted trees, the two statements are also
+the `k`-block form of the exponential formula and the formula itself, which belong to
+ExponentialFormulaAndLabelledStructures.
+
+*Source:* Stanley EC2, Proposition 5.3.1 (2nd ed., p. 24), and (5.40) in the numbering of the 1999
+edition; Pitman, (1.56), p. 29. Axiom
+`EnumerativeCombinatorics/Tree/RootedTreeEGF.lean`.
+
+**Checks.**
+- `p_1(n) = 1, 2, 9, 64` for `n = 1, …, 4`.
+- `p_2(3) = 6`, and `[X³] T² = 2 = 2! · 6/3!`, the value of 7.2.
+- `e^T = 1 + X + 3X²/2! + 16X³/3! + 125X⁴/4! + ⋯`.
+- `k = 0`: `T⁰ = 1`, and the empty forest is the only rooted forest without roots.
+- Negative control: `T² = ∑_n p_2(n) Xⁿ/n!`, without the factor `2!`, fails at `X²`, where the left
+  side is `1` and the right side `1/2`: the two rooted trees of a forest are not ordered.
+
 ### Dependencies
 
 Layers 1 and 4; [BienaymeGaltonWatsonTrees] 2.6 and [LaplacianSpectraAndSpanningTrees] 2.1–2.2
-for corollaries and 7.3.
+for corollaries and 7.3. 7.4 uses [DirectedMatrixTreeAndBEST] 1.2 and
+[LaplacianSpectraAndSpanningTrees] 2.1; 7.5 uses 7.4 and [DirectedMatrixTreeAndBEST] 2.1; 7.6 uses
+7.2 and 7.5.
 
 ## Downstream consumers
 
@@ -844,6 +1026,9 @@ for corollaries and 7.3.
   series `e^(aT)` in a prose corollary of its 5.4, on the Abel polynomials.
 - EulerAndNorlundPolynomials cites 1.1: `powOf`, of which it carries a verbatim copy, with the
   exponent, product, derivative and substitution laws, in its 5.1–5.3 and 6.1–6.2.
+- PlaneTreesAndDissections specializes the expansions of 5.2, in particular the word expansion, to
+  plane trees whose numbers of children lie in a given set.
+- ExponentialStructuresAndPartitionLattice leaves the labelled rooted forests to 7.4–7.6.
 
 ## Scope and ownership
 
@@ -857,7 +1042,9 @@ function theorems (Layer 3); `lagrangeSolution`, Lagrange inversion in its first
 and residue forms, and `LaurentSeries.substOfIsUnit` (Layer 4); Raney's cycle lemma for integers
 with sum `1`, the plane-tree and forest expansions of `fᵏ`, and the weighted cycle lemma (Layer 5);
 the multivariate solution and Good's formula with `lagrangeGoodMatrix` (Layer 6); `fussCatalan`,
-`fussCatalanSeries` and its powers, `treeFunction`, and the count of forests with prescribed roots
+`fussCatalanSeries` and its powers, `treeFunction`, the count of forests with prescribed roots,
+rooted forests as parent functions with their bridges to edge sets and to trees, the forest
+polynomial with the counts by numbers of children, and the generating functions of rooted forests
 (Layer 7).
 
 **Not owned here.**
@@ -874,7 +1061,13 @@ the multivariate solution and Good's formula with `lagrangeGoodMatrix` (Layer 6)
   combinatorial lemma for arbitrary integer entries.
 - Cayley's formula `nⁿ⁻²`, the Prüfer correspondence and the count with prescribed degrees are
   [SpanningTreesAndShortestPaths] 5.1–5.2. The rooted-forest determinant is
-  [LaplacianSpectraAndSpanningTrees] 2.2, which 7.3 evaluates on the complete graph.
+  [LaplacianSpectraAndSpanningTrees] 2.2, which 7.3 evaluates on the complete graph. The prescribed
+  degrees there are graph degrees of unrooted trees; 7.5 prescribes numbers of children.
+- Arborescences and the directed matrix-tree theorem are [DirectedMatrixTreeAndBEST] 1.2 and 2.1,
+  which 7.5 evaluates for weights that depend only on the parent. The exponential formula belongs to
+  ExponentialFormulaAndLabelledStructures, and Abel polynomials to FiniteOperatorCalculus.
+- Circular decoding of plane forests, and plane trees with numbers of children in a given set, are
+  PlaneTreesAndDissections.
 - Complex powers of series and the reversion of asymptotic expansions are
   [AsymptoticExpansions] 1.4 and 2.3, which are analytic statements (1.4 over a normed field, its
   formal power over `ℂ`); this roadmap does not restate them, and their formal parts agree with
@@ -949,7 +1142,10 @@ the multivariate solution and Good's formula with `lagrangeGoodMatrix` (Layer 6)
   (Layers 3, 6).
 - `PowerSeries.catalanSeries`, `PowerSeries.catalanSeries_sq_mul_X_add_one`, `catalan`,
   `Nat.add_one_mul_choose_eq`: Catalan series and binomial coefficients (7.1).
-- `Matrix.det_smul`, `Matrix.det_one_add_replicateCol_mul_replicateRow`: determinants (7.3).
+- `Matrix.det_smul`, `Matrix.det_one_add_replicateCol_mul_replicateRow`: determinants (7.3, 7.5).
+- `Nat.multinomial`, `Finset.sum_pow_eq_sum_piAntidiag`, `MvPolynomial`: the multinomial theorem and
+  its coefficients (7.5); `Relation.ReflTransGen`, `SimpleGraph.fromEdgeSet`, `SimpleGraph.IsTree`:
+  ancestors and trees (7.4).
 - `List.rotate`: rotations (5.1).
 - `Polynomial.eval`: polynomial right sides (2.3).
 
@@ -976,6 +1172,15 @@ the multivariate solution and Good's formula with `lagrangeGoodMatrix` (Layer 6)
 - `PowerSeries.map_substInvOfIsUnit` (`TauCeti/RingTheory/PowerSeries/Subst/Inv.lean`): for
   `P(0) = 0` and `[X¹] P` a unit, the compositional inverse commutes with every ring homomorphism
   of coefficients (4.6).
+- `TauCeti.IsArborescence`, `TauCeti.arborescenceSum`
+  (`TauCeti/Combinatorics/Digraph/Arborescence.lean`): parent functions converging to a root, and
+  their weighted sum (7.4, 7.5).
+- `TauCeti.det_submatrix_outLaplacian` (`TauCeti/Combinatorics/WeightedDigraph/MatrixTree.lean`): the
+  principal minor at `r` of the out-degree Laplacian is the arborescence sum at `r` (7.5).
+- `SimpleGraph.spanningTrees`, `SimpleGraph.rootedForests`
+  (`TauCeti/Combinatorics/SimpleGraph/RootedForest.lean`): trees and rooted forests as edge sets; the
+  second is [LaplacianSpectraAndSpanningTrees] 2.1 as implemented, with the body of the copy on
+  which 7.3 is stated; the two bijections of 7.4 are stated on these declarations.
 
 ### From [FormalLaurentPuiseux]
 
@@ -1002,9 +1207,15 @@ the multivariate solution and Good's formula with `lagrangeGoodMatrix` (Layer 6)
 
 ### From [LaplacianSpectraAndSpanningTrees]
 
-- 2.1: `rootedForests` (verbatim copy).
+- 2.1: `rootedForests` (verbatim copy) (7.3); 7.4 uses Tau Ceti's `SimpleGraph.rootedForests`.
 - 2.2: the rooted-forest theorem, the minor of the weighted Laplacian off `R` is the total weight
   of the forests rooted at `R`, for every `R` (7.3).
+
+### From [DirectedMatrixTreeAndBEST]
+
+- 1.2: arborescences converging to a root, as parent functions, and the arborescence sum (7.4).
+- 2.1: the directed matrix-tree theorem for principal minors, over every commutative ring, consumed
+  through `TauCeti.det_submatrix_outLaplacian` (7.5).
 
 ### From [SpanningTreesAndShortestPaths]
 
@@ -1062,6 +1273,12 @@ the multivariate solution and Good's formula with `lagrangeGoodMatrix` (Layer 6)
   - COMB/Catalan/LabelledTree.lean: treeFunction, treeFunction_eq, and
     mul_natCard_isRootedForest_roots for the root set `{0, …, k − 1}` with `1 ≤ k ≤ n`, counted
     as simple graphs rather than edge sets.
+- [AxiomMath/EnumerativeCombinatorics](https://github.com/AxiomMath/EnumerativeCombinatorics)
+  (Apache-2.0), commit 21382f1, a formalization of Stanley's two volumes (volume 2 in the 1999
+  edition), is prior work for 7.4–7.6 and not their specification: EnumerativeCombinatorics/Tree,
+  files PlantedForest.lean, PlantedForestGraph.lean, LabeledTree.lean and PlantedForestCount.lean for
+  7.4, PlantedForestDegree.lean and DegreeSequence.lean for 7.5, and RootedTreeEGF.lean and
+  PlantedForestRecursion.lean for 7.6. It represents a rooted forest by a structure of its own.
 
 ## References
 
@@ -1080,21 +1297,27 @@ the multivariate solution and Good's formula with `lagrangeGoodMatrix` (Layer 6)
   exercise 7.13, p. 373.
 - M. Kauers and P. Paule, *The Concrete Tetrahedron*, Springer, 2011. Used: Theorem 2.9, p. 33.
 - S. K. Lando, *Lectures on Generating Functions*, AMS, 2003. Used: Theorem 5.10, p. 82.
+- J. Pitman, *Combinatorial Stochastic Processes*, Lecture Notes in Mathematics 1875, Springer, 2006.
+  Used: (1.56), p. 29; the forest volume formula, (10.1) and (10.3), p. 209 of the author's online
+  version (http://bibserver.berkeley.edu/csp/april05/bookcsp.pdf).
 - B. Sambale, An invitation to formal power series, *Jahresber. Dtsch. Math.-Ver.* 125 (2023),
   3–69. Numbers and pages are those of the journal version. Used: Definition 3.14, p. 16;
   Theorem 4.1, p. 17; Theorem 9.7, p. 60; Theorem 9.8, p. 61.
 - R. P. Stanley, *Enumerative Combinatorics*, Vol. 1, 2nd ed., Cambridge University Press, 2012.
   Pages are those of the printed second edition. Used: Example 1.1.11, p. 9.
-- R. P. Stanley, *Enumerative Combinatorics*, Vol. 2, 2nd ed., Cambridge University Press, 2024.
+- R. P. Stanley, *Enumerative Combinatorics*, Vol. 2, 2nd ed., Cambridge University Press, 2023.
   Pages are those of the printed second edition. Used: Proposition 5.3.1, p. 24;
-  Proposition 5.3.2, p. 26; Lemma 5.3.7, p. 33; Theorem 5.4.2, (5.53)–(5.55), p. 39; §5.4,
+  Proposition 5.3.2, p. 26; Theorem 5.3.4, p. 30; Lemma 5.3.7, p. 33; Theorem 5.4.2, (5.53)–(5.55), p. 39; §5.4,
   (5.58)–(5.62), pp. 40–41; Corollary 5.4.3, (5.64)–(5.65), p. 43; Example 5.4.4, (5.66), p. 44.
+- R. P. Stanley, *Enumerative Combinatorics*, Vol. 2, Cambridge University Press, 1999, the first
+  edition. Used where 7.5 and 7.6 say so: (5.40), (5.46), (5.47) and Corollary 5.3.5.
 
 [AsymptoticExpansions]: ../AsymptoticExpansions/README.md
 [BienaymeGaltonWatsonTrees]: ../BienaymeGaltonWatsonTrees/README.md
 [BranchingProcessesAndRandomGraphs]: ../BranchingProcessesAndRandomGraphs/README.md
 [ColemanPowerSeries]: ../ColemanPowerSeries/README.md
 [DiophantineApproximationAndTranscendence]: ../DiophantineApproximationAndTranscendence/README.md
+[DirectedMatrixTreeAndBEST]: ../DirectedMatrixTreeAndBEST/README.md
 [FormalLaurentPuiseux]: ../FormalLaurentPuiseux/README.md
 [LaplacianSpectraAndSpanningTrees]: ../LaplacianSpectraAndSpanningTrees/README.md
 [ReducibilityIdealsAndUltrafilterPatching]:
