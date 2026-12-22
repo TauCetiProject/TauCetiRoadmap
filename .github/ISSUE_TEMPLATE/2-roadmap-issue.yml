@@ -385,6 +385,7 @@ body:
         - ExponentialCone
         - ExponentialFormulaAndLabelledStructures
         - ExponentialIntegrators
+        - ExponentialStructuresAndPartitionLattice
         - ExponentialSumsAndCircleMethodPartII
         - FactorRigidity
         - FactorizationOfPolynomials
@@ -495,6 +496,7 @@ body:
         - GlobalShtukasAndFunctionFieldLanglands
         - GlobalShtukasAndFunctionFieldLanglandsPartII
         - GowersUniformityNorms
+        - GradedPosetsAndGeometricLattices
         - GraphColouring
         - GraphConnectivityAndFlows
         - GraphDirectedSystemsAndSchiefsTheorem
@@ -578,6 +580,7 @@ body:
         - ImaginaryQuadraticClassNumber
         - ImplicitAtlases
         - ImportanceSamplingAndVarianceReduction
+        - IncidenceAlgebrasAndBinomialPosets
         - IncompressibleFluids
         - IndexTheory
         - InductionRestrictionPartII
@@ -638,6 +641,7 @@ body:
         - KrylovMethodsAndOrthogonalPolynomials
         - KrylovSubspaceMethodsAndOptimalRelaxation
         - LFunctions
+        - LabelledPosetsAndRankSelection
         - LaguerreJacobi
         - LangevinAndHamiltonianMonteCarlo
         - LanglandsParameterStacks
@@ -647,6 +651,7 @@ body:
         - LaplacianSpectraAndSpanningTrees
         - LargeDeviations
         - LatticePackingsAndPerfectForms
+        - LatticePointEnumeration
         - LawOfTheIteratedLogarithm
         - LaxEquivalenceAndFiniteDifferenceSchemes
         - LefschetzPencilsAndVanishingCycles
@@ -728,6 +733,7 @@ body:
         - MathematicalStatisticsHigherOrderAndResampling
         - MathematicalStatisticsNonparametric
         - MathematicalStatisticsSemiparametric
+        - MatricesOverFiniteFields
         - MatrixFactorizationsAndSparseElimination
         - MatrixFunctionsAndMatrixEquations
         - MatroidHodgeTheory
@@ -802,6 +808,7 @@ body:
         - NoncommutativeFlatness
         - NoncommutativeGeometry
         - NoncommutativeIntegration
+        - NoncommutativeRationalAndAlgebraicSeries
         - NoncompactQuantumSymmetry
         - NoncongruenceModularForms
         - NonintersectingPathsAndLGV
@@ -862,6 +869,7 @@ body:
         - ParabolicAndSpectralGalerkinMethods
         - ParametricApproximationAndModelReduction
         - PartitionFunctionAsymptotics
+        - PartitionProductsAndShapes
         - PatternRacesAndPenneysGame
         - PeckOrdersAndGaussianUnimodality
         - PercolationOnGaltonWatsonTrees
@@ -881,6 +889,8 @@ body:
         - PivotalSpherical
         - PlanarMaps
         - PlanarQuasiconformalMaps
+        - PlanePartitions
+        - PlaneTreesAndDissections
         - Poincare3D
         - PoincareBendixson
         - PointProcessLikelihood
@@ -1079,6 +1089,7 @@ body:
         - SidonSetsAndLinearEquations
         - SiegelModularForms
         - SieveMethodsAndPrimePatterns
+        - SieveMethodsAndRookTheory
         - SimulatedAnnealing
         - SingularPerturbationOfODEs
         - SingularRicciFlows
@@ -1190,8 +1201,11 @@ body:
         - SymplecticFieldTheory
         - SymplecticGeometry
         - SymplecticReidemeisterTorsionModSquares
+        - TableauAlgorithms
+        - TableauEnumeration
         - TangentialBordism
         - TannakianCategories
+        - TateShafarevichFiniteness
         - TauberianBoundaryConvergence
         - TaubesGromov
         - TeichmullerGeometry
@@ -1263,6 +1277,7 @@ body:
         - WidthsOfFunctionClasses
         - WienerChaosAndMalliavinCalculus
         - WilksLambdaAndMANOVA
+        - WordAndPermutationStatistics
         - WrappedFukayaCategoriesDictionary
         - Yamabe
         - YangMillsConnectionsAndCaloricGauge
