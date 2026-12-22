@@ -1,10 +1,18 @@
-# Cubic braid algebras and path rigidity
+# Roadmap: Cubic braid algebras and path rigidity
 
-Build the native cubic quotients of braid-group algebras through four
+**Summary.** Build the native cubic quotients of braid-group algebras through four
 strands, their integral word bases and diagonalizable simple modules,
 and the two-step path matrix rigidity used in G₂ tensor-category
 reconstruction. Include exceptional parameters and a concrete failure
 of blanket braid surjectivity at the four-object G₂ level.
+Over a nontrivial commutative ring with invertible cubic parameters,
+the three- and four-strand algebras are free of ranks 24 and 648.
+For invertible matrices A,T of dimension at least two, ATAT=δI,
+T diagonal with distinct nonzero entries xᵣ, the cubic relation for A
+and a rank-one λ₃-eigenprojection, assume λ₃ differs from λ₁,λ₂,
+δ+λ₁λ₂xᵣxₛ≠0 for all r,s, and δ≠λₖ²xᵣ² for k=1,2.
+Then A,T generate the full matrix algebra, and the matrix reconstruction
+is unique up to diagonal gauge under the stated hypotheses.
 
 The reusable suppliers are Mathlib's group algebras, two-sided ideals,
 matrices and modules; Tau Ceti's native braid groups; the rank-one
@@ -64,7 +72,7 @@ identities, rather than an opaque predicate named “cubic representation”.
 The two-sided ideal is generated over all native generator indices;
 braid conjugacy may then reduce the necessary relations.
 
-References: [M], §2; [B4], §1.1.
+References: [M], §1 (the coefficient ring and cubic quotient); [B4], §1.1.
 
 ### 0.2 Full twists, reversal and two-step braid words
 
@@ -106,8 +114,8 @@ then base-change the bases to every coefficient specialization.
 The statement is about the constructed lifts, not arbitrary lifts of
 elements of G₂₅. Five-strand freeness is not required by this consumer.
 
-References: [M], introductory theorem, §§3–5,
-Theorem labeled theodecA4 and Corollary labeled corA4B72.
+References: [M], Theorem 1.2 and Corollary 1.3; Theorem 3.2;
+Theorems 4.1 and 4.7, Proposition 4.8; Corollary 5.12.
 
 ### 1.2 Spectral idempotents and path-basis data
 
@@ -167,16 +175,31 @@ Construct the six-, eight- and nine-dimensional regular families over
 the stated localized coefficient ring, so later prime specializations
 are actual modules, not independently chosen matrices.
 
-References: [B4], §§1.4–1.7 and Table 1.
+The matrix input is [MW], arXiv v1 §5.3, Tables 3–4: Table 4 gives
+all three generator images for the representatives Vₐ,ᵦ,𝒸, Wₐ and X
+of dimensions 6, 8 and 9. Identify a,b,c with the ordered eigenvalues,
+permute them for the six V and three W families, and retain both
+primitive cubic-root choices for the two X central labels. Construct
+these parameter changes and identify their restriction and full-twist
+labels with [B4] Table 1 by explicit intertwining maps. Certify the
+cubic relations, adjacent braid relations and σ₁σ₃=σ₃σ₁ before using
+the matrices in Layer 4. Entries are polynomial over ℤ[j,a,b,c];
+invert a,b,c for generator inverses. No CHEVIE/GAP execution is needed.
+The section numbering here is that of the linked arXiv v1, not the
+publication locator quoted by [B4].
+
+References: [B4], §§1.4–1.7 and Table 1; [MW], §5.3, Tables 3–4.
 
 ## Layer 3: Two-step matrix reconstruction
 
 ### 3.1 Native AB₂ path representations
 
-*Needs:* §§0.2, 1.2.
+*Needs:* §§0.2, 1.2; Tau Ceti `TauCeti.ArtinGroup`,
+`TauCeti.ArtinGroup.lift`; Mathlib `CoxeterMatrix.B`.
 
-Construct the presented affine braid group on σ,τ with
-στστ=τστσ, and the homomorphism to Bₙ₊₁ used in [B4].
+Use the existing `TauCeti.ArtinGroup (CoxeterMatrix.B 2)` for the
+rank-two affine braid presentation στστ=τστσ. Construct only its
+homomorphism to Bₙ₊₁ used in [B4], using the existing universal property.
 On a two-step path space λ→μᵣ→ν take A=σₙ and
 T=diag(xᵣ), where xᵣ is the Δₙ² scalar at μᵣ.
 Prove ATAT=TATA=δI with
@@ -219,7 +242,22 @@ and EᵣPEₛ gives a nonzero multiple of every matrix unit.
 Provide constructive gauge and module-isomorphism maps, not just an
 existence assertion based on the word “irreducible”.
 
-References: [B4], Lemma 3.3, Theorem 3.4, Corollary 3.5.
+The rational Cauchy-system inputs are [W], §5.3, Lemmas 5.5–5.6,
+preprint pp. 29–31. Compare their normalized matrix
+Cᵣₛ=1/(1−uᵣuₛ) and right-hand sides 1 and 1/(1−uᵣ²)
+with the system in the proof of [B4] Theorem 3.4 and the corresponding
+[G2] §5.1 path-matrix calculation. In [B4] the normalization is
+uᵣ=αxᵣ with α²=−λ₁λ₂/δ. Specify the coefficient extension if α
+is not in the base field, and descend the resulting rational identities.
+At every specialization retain uᵣ−uₛ≠0 for r≠s and
+1−uᵣuₛ≠0 wherever denominators occur, including 1−uᵣ²≠0
+for Lemma 5.6. Preserve its exponent ε=1 for even dimension and ε=0
+for odd dimension. The regular-path context is an application hypothesis;
+these scalar rational identities alone prove neither braid relations
+nor existence or rigidity of an entire tensor-category tower.
+
+References: [B4], Lemma 3.3, Theorem 3.4, Corollary 3.5;
+[W], §5.3, Lemmas 5.5–5.6, preprint pp. 29–31; [G2], §5.1.
 
 ## Layer 4: Exceptional parameters
 
@@ -286,7 +324,9 @@ References: [B4], Theorem 4.7 and Table 4.
 
 ### 5.1 Braid-image and path-rigidity interfaces for G₂
 
-*Needs:* §§2.2, 3.2, 4.3.
+*Needs:* §§2.2, 3.2, 4.3; PivotalSpherical Layer 3;
+Mathlib `BraidedCategory`; Tau Ceti `TauCeti.BalancedCategory`,
+`TauCeti.RibbonCategory` (the braiding and twist on the given category).
 
 For an actual semisimple ribbon category with a marked generating
 object V, construct the braid action on every
@@ -306,12 +346,13 @@ Supply blockwise matrix-generation criteria and their compositional
 transport; the full quantum-category equivalence is the subsequent
 reconstruction consumer, not a conclusion from Table 1 alone.
 
-References: [G2], §§4–5, with its hypotheses rechecked block by block.
+References: [G2], Eqs. (1.9)–(1.10), §§4–5; [B4], Lemma 3.1,
+Lemma 3.3 and Theorem 3.4.
 
 ### 5.2 Four-object product and failure at two strands
 
 *Needs:* §§0.1, 0.2;
-QuantumGroupsAtRootsOfUnity §§10.1, 10.2;
+QuantumGroupsAtRootsOfUnity §§2.2, 2.3, 9.2, 10.1, 10.2;
 PivotalSpherical §§6.1, 6.2, 6.4.
 
 Construct the positive Fibonacci ribbon category Fib with
@@ -322,7 +363,10 @@ PivotalSpherical §6.4; the braiding is part of the constructed category.
 Give its four simple objects 1,V,A=X⊠1,B=1⊠X and complete
 based ring:
 A²=1+A, B²=1+B, AB=V, VA=V+B, VB=V+A,
-V²=1+V+A+B. Compare it explicitly with the k=−2 G₂ fusion ring.
+V²=1+V+A+B. Define the k=−2 G₂ based ring by this full table,
+with unit 1 and all four basis elements self-dual, and give the based-ring
+isomorphism to the four-object ℓ=10 case in [G2] §1.5 and [R] §3.2.
+This comparison concerns fusion rules, not a ribbon equivalence.
 
 If r₁,r_X are the two braiding scalars of X², the four scalars
 on V² are r₁²,r_X²,r₁r_X,r_Xr₁.
@@ -331,32 +375,77 @@ Use the native B₂≅ℤ to prove that every group-algebra image
 element acts equally on those channels, while projection onto A
 does not. Thus ℂ[B₂]→End(V²)≅ℂ⁴ is not surjective.
 
-As an independent ordinary-tensor invariant, compute
+Compute the global dimension
 Dim(C)=(1+φ²)²=5+5φ>5, where φ²=φ+1 and φ>0.
-Record this as a concrete failure of the all-n assertion in
-[G2] Theorem 5.10 under its Definition 1.4 at k=−2.
+It separates Fib⊠Fib from Fibonacci ⊠ Yang–Lee, whose global dimension
+is (1+φ²)(1+φ⁻²)=5, so the two underlying tensor categories are not
+equivalent. This is a concrete failure of the all-n assertion in
+[G2] v1 Theorem 5.10 under its Definition 1.4 at k=−2.
+In v3 the surjectivity statement is Theorem 5.5 and requires k ≥ 1;
+Lemma 1.5(c) asserts the product fusion rules without specifying the
+two rank-two factors. The example concerns v1, not that restricted theorem.
 It does not refute generic reconstruction or supply a classification
 of all small-level categories.
 
 References: [R], §3.2; [O], §2.5;
 [G2], Definition 1.4, Lemma 1.5 and Theorem 5.10.
 
+## Scope and ownership
+
+Sections 5.1–5.2 own the categorical braid action, two-step path spaces,
+the four-object product and its two-strand obstruction. The
+G2TensorCategoryReconstruction consumer uses these constructions for its
+path-algebra equivalences and classification; it does not reconstruct
+them. The present roadmap does not classify every realization of the
+four-object ring or prove the full quantum-category equivalence.
+
+## Exact supplier contracts
+
+### From Mathlib and Tau Ceti
+
+`MonoidAlgebra`, `RingQuot`, `Module.Free`, `Module.finrank`, matrices and
+`Algebra.adjoin` supply the quotient and target language. Use the native
+`TauCeti.BraidGroup`, generator and strand-inclusion APIs, and the
+`TauCeti.ArtinGroup` universal property for §3.1. The given categorical
+input to §5.1 has Mathlib `BraidedCategory` and Tau Ceti
+`BalancedCategory` and `RibbonCategory`; no private ribbon stand-in is built.
+
+### From QuantumGroupsAtRootsOfUnity
+
+Sections 2.2–2.3 provide braiding and twist; §9.2 provides the
+semisimplified category; §§10.1–10.2 provide the rank-one simples,
+fusion rules and Temperley–Lieb comparison used to construct Fib.
+
+### From PivotalSpherical
+
+Layer 3 provides finite semisimple decompositions. Sections 6.1–6.2
+provide squared norms and global dimension; §6.4 provides the split
+Deligne model, its componentwise structures and scalar-valued norm
+product identities used in §5.2.
+
 ## References
 
 - [M] I. Marin, [*The cubic Hecke algebra on at most 5 strands*,
   arXiv:1110.6621v1](https://arxiv.org/abs/1110.6621v1).
+- [MW] I. Marin and E. Wagner,
+  [*A cubic defining algebra for the Links–Gould polynomial*,
+  arXiv:1203.5981v1](https://arxiv.org/abs/1203.5981v1), §5.3, Tables 3–4.
+  Published in Adv. Math. 248 (2013), 1332–1365; locators here use arXiv v1.
 - [B4] L. Martirosyan and H. Wenzl,
   [*Simple B₄ representations associated to cyclotomic Hecke algebras*,
   arXiv:2510.09928v1](https://arxiv.org/html/2510.09928v1).
 - [G2] L. Martirosyan and H. Wenzl,
   [*Reconstruction of tensor categories of type G₂*,
   arXiv:2510.09922v1](https://arxiv.org/html/2510.09922v1).
-  Its blanket finite-level assertion is not adopted; see §5.2.
+  The v1 all-level assertion is tested in §5.2;
+  [v3](https://arxiv.org/html/2510.09922v3), Theorem 5.5, restricts it to k ≥ 1.
+- [W] H. Wenzl, [*On tensor categories of Lie type E_N, N ≠ 9*,
+  author preprint](https://mathweb.ucsd.edu/~hwenzl/exc.pdf), §5.3,
+  Lemmas 5.5–5.6, preprint pp. 29–31. Published in Adv. Math. 177 (2003),
+  66–104; page locators here refer to the author preprint.
 - [R] E. C. Rowell, [*Unitarizability of premodular categories*,
   arXiv:0710.1621v3](https://arxiv.org/abs/0710.1621v3).
 - [O] V. Ostrik, [*Fusion categories of rank 2*,
   arXiv:math/0203255](https://arxiv.org/abs/math/0203255).
-- P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik,
-  *Tensor Categories*, AMS 2015, §§4.6–4.7, 8.2 and 8.18.
 
 Author: Jin-Cheng Guu, jcguu95@gmail.com; aided by Muse Spark and Codex.

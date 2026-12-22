@@ -62,8 +62,11 @@ half-braidings. Here `revBraided` has braiding
 `β^rev_(X,Y) = (β_(Y,X))⁻¹` on the same tensor category; neither arrows nor
 tensor order are reversed. Supply tensorators,
 half-braiding coherence and full-faithfulness comparison with `C'`.
-Give the braided Deligne product and the induced braided functor from
-two centralizing braided images as explicit targets, not presumed APIs.
+Consume the braiding on the split semisimple Deligne model from
+PivotalSpherical §6.4, transport it to the finite Deligne product of
+FiniteTensorAndExactModuleCategories §0.4, and construct the induced
+braided functor from two centralizing braided images. These functors and
+transport comparisons are targets here.
 *Needs:* 0.1, FiniteTensorAndExactModuleCategories §0.4 for the
 finite Deligne product and PivotalSpherical §6.4 for its fusion comparison;
 [EGNO] §§8.6 and 8.20. Construct centre dimension/finiteness inputs used
@@ -300,8 +303,10 @@ of 11.1/11.6, independently of module-dual FP invariance.
 FiniteTensorAndExactModuleCategories §§0.4–0.5 supplies finite monoidal
 Deligne products and their FP-dimension formula. TensorMoritaAndCentres
 §§3.1–3.2 supplies the finite centre and braided Morita comparison.
-The braided Deligne refinement and the equal-FP-dimension fully faithful
-equivalence criterion are constructed in 0.2 and 1.2 here.
+PivotalSpherical §6.4 supplies the braiding on the split semisimple
+Deligne model. Its transport to the finite Deligne product and the
+centralizing-image functors are constructed in 0.2; the equal-FP-dimension
+fully faithful equivalence criterion is constructed in 1.2.
 
 ### From Mathlib and Tau Ceti
 
