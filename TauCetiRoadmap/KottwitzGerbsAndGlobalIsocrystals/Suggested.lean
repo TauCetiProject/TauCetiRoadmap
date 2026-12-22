@@ -6,10 +6,10 @@ import TauCeti.GroupTheory.GroupExtension.Of.FactorSet
 
 **This file is not the roadmap and is not exhaustive.** The definitive document is `README.md`.
 It states, on Mathlib and Tau Ceti carriers, the gerb of a factor set and its isomorphism
-criterion (§§1.2–1.3), the representations of a gerb with a commutative band (§2.1), the
-quaternion checks at the real place (§4.2) and the global weights with the product formula
-(§5.2). Localization, the canonical classes of Tate and the endomorphism algebras of simple
-objects are stated in the README only.
+criterion (§§1.2–1.3), the gerb condition and the representations of a gerb with a commutative
+band (§§1.2, 2.1), the quaternion checks at the real place (§4.2) and the global weights with the
+product formula (§5.2). Localization, the canonical classes of Tate and the endomorphism algebras
+of simple objects are stated in the README only.
 
 Every declaration carries its own hypotheses. No definition here rests on an admitted proof.
 -/
@@ -55,17 +55,29 @@ section Layer2
 abbrev BandPoints (X K : Type*) [AddCommGroup X] [Field K] : Type _ :=
   Multiplicative (X →+ Additive Kˣ)
 
+/-- The value `d(x) ∈ K` of a point `d ∈ D(K)` at a character `x ∈ X`. -/
+def BandPoints.eval {X K : Type*} [AddCommGroup X] [Field K] (d : BandPoints X K) (x : X) : K :=
+  ((Additive.toMul ((Multiplicative.toAdd d) x) : Kˣ) : K)
+
+/-- The gerb condition of README §1.2 for an extension `S` of `Gal(K/F)` by `D(K)`: conjugation
+by an element over `σ` is the Galois action on `D(K)`, that is `(σ d)(σ x) = σ (d x)`. -/
+def IsGaloisGerb {F K X : Type*} [Field F] [Field K] [Algebra F K] [AddCommGroup X]
+    [DistribMulAction (K ≃ₐ[F] K) X] {E : Type*} [Group E]
+    (S : GroupExtension (BandPoints X K) E (K ≃ₐ[F] K)) : Prop :=
+  ∀ (e : E) (d d' : BandPoints X K), S.inl d' = e * S.inl d * e⁻¹ →
+    ∀ x : X, BandPoints.eval d' (S.rightHom e • x) = S.rightHom e (BandPoints.eval d x)
+
 /-- A representation of a Galois gerb `1 → D(K) → E → Gal(K/F) → 1` on a finite-dimensional
-`K`-space `V` (README §2.1): `E` acts semilinearly over its image in `Gal(K/F)`, and `D(K)` acts
-through a grading of `V` by characters `x ∈ X`. The structure is defined for any extension `S`:
-the gerb condition of README §1.2 (conjugation in `E` induces the Galois action on `D(K)`) is a
-hypothesis on `S`, not on `V`. It needs an action of `Gal(K/F)` on `X`, so it is stated in the
-README only, and the theorems of §2.1 assume it. -/
+`K`-space `V` (README §2.1): `E` acts semilinearly over its image in `Gal(K/F)`, `D(K)` acts
+through a grading of `V` by characters `x ∈ X`, and an element over `σ` maps the weight space of
+`x` into the weight space of `σ x`. The structure is defined for any extension `S`; the theorems
+of README §2.1 assume `IsGaloisGerb S`. -/
 structure GerbRep (F K X : Type*) [Field F] [Field K] [Algebra F K] [AddCommGroup X]
-    [DecidableEq X] {E : Type*} [Group E] (S : GroupExtension (BandPoints X K) E (K ≃ₐ[F] K))
+    [DistribMulAction (K ≃ₐ[F] K) X] [DecidableEq X] {E : Type*} [Group E]
+    (S : GroupExtension (BandPoints X K) E (K ≃ₐ[F] K))
     (V : Type*) [AddCommGroup V] [Module K V] [FiniteDimensional K V] where
-  /-- The action of the gerb by additive automorphisms. -/
-  act : E →* AddAut V
+  /-- The action of the gerb by additive maps; they are bijective because `E` is a group. -/
+  act : E →* AddMonoid.End V
   /-- An element over `σ` acts `σ`-semilinearly. -/
   semilinear : ∀ (e : E) (c : K) (v : V), act e (c • v) = S.rightHom e c • act e v
   /-- The weight spaces of the band. -/
@@ -74,7 +86,10 @@ structure GerbRep (F K X : Type*) [Field F] [Field K] [Algebra F K] [AddCommGrou
   isInternal : DirectSum.IsInternal weightSpace
   /-- `d ∈ D(K)` acts on the weight space of `x` by the scalar `d(x)`. -/
   band_act : ∀ (x : X) (d : BandPoints X K) (v : V), v ∈ weightSpace x →
-    act (S.inl d) v = (((Additive.toMul (Multiplicative.toAdd d x) : Kˣ) : K) • v)
+    act (S.inl d) v = BandPoints.eval d x • v
+  /-- An element over `σ` maps the weight space of `x` into the weight space of `σ x`. -/
+  map_weightSpace : ∀ (e : E) (x : X) (v : V), v ∈ weightSpace x →
+    act e v ∈ weightSpace (S.rightHom e • x)
 
 end Layer2
 
