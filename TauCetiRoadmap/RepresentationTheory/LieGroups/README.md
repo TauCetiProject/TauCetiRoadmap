@@ -1723,6 +1723,65 @@ restriction equivalence of finite-dimensional representations in §7.11 is a sep
 - `G = 𝔾_m`, `K = U(1)`: the morphisms `(𝔾_m, U(1)) → (𝔾_m, U(1))` are the characters `z ↦ zⁿ`, `n ∈ ℤ`,
   matching the continuous endomorphisms of `U(1)`.
 
+### 7.13 The compact two-eigenvalue theorem
+
+Let `G` be a compact Lie group and `V` a faithful irreducible finite-dimensional unitary
+representation. `(G, V)` has the *two-eigenvalue property* when some conjugacy class of `G`
+topologically generates `G` and each of its elements acts on `V` with exactly two distinct
+eigenvalues whose ratio is neither `1` nor `−1`. Prove:
+
+- *cyclic blocks:* if `V = W₁ ⊕ ⋯ ⊕ W_n` and an operator `U` maps `W_i` to `W_(i+1)` cyclically, then
+  every eigenvalue of `U` times every `n`-th root of unity is an eigenvalue of `U`;
+- *stable-torus reduction:* if `g ∈ G` acts on an irreducible representation with two eigenvalues
+  whose ratio is not `±1`, then `g = g₀z` with `g₀ ∈ G⁰` and `z` in the centralizer of `G⁰`;
+- if `(G, V)` has the two-eigenvalue property and `G/Z(G)` has positive dimension, then the derived
+  group `[G⁰, G⁰]` is simple, `G = G⁰Z(G)`, and `V` is irreducible for the universal cover `G₁` of
+  `[G⁰, G⁰]`, with the two-eigenvalue property there;
+- for `G` connected, simply connected, compact and simple and `V` irreducible with the two-eigenvalue
+  property, the complexified Lie algebra of `G` is simple of type `A_l`, `B_l`, `C_l` or `D_l` and the
+  highest weight of `V` is a fundamental weight `ϖ_i`, in the Bourbaki numbering of RootSystems: all
+  `1 ≤ i ≤ l` for `A_l`, `l ≥ 1`; `i = l` for `B_l`, `l ≥ 2`; `i = 1` for `C_l`, `l ≥ 3`;
+  `i ∈ {1, l − 1, l}` for `D_l`, `l ≥ 4`.
+
+Together, for `G/Z(G)` of positive dimension, `V` is an irreducible `G₁`-module of one of these highest
+weights (Freedman–Larsen–Wang, Lemma 1.2, Lemma 1.3, Theorem 1.4, Theorem 1.5 and Theorem 1.1). The route
+for the last item puts a generating element in a maximal torus, shows that the weights of `V` lie in two
+cosets not differing by a half-integer, deduces that the highest short root string through the highest
+weight has length one, and excludes `(E₆, ϖ₁)`, `(E₆, ϖ₆)` and `(E₇, ϖ₇)` by restriction to
+`SU(3)³` and `SU(2) × SU(4) × SU(4)`. In the classical groups these modules are the exterior powers of
+the standard module of `SU(l+1)`, the spin module of `Spin(2l+1)`, the standard module of `Sp(2l)`, and
+the vector and half-spin modules of `Spin(2l)`; that identification is ClassicalGroups' and
+SpinRepresentations' and is not used here.
+
+*Needs:* §2.2, §5.1, §5A.1, §6.1, §6.3, §6.5, §7.4, §7.11; RepresentationTheory.CompactGroups §2.1–2.3; RepresentationTheory.LieHighestWeight Layer 3, §6.2.
+
+**Checks.**
+- The binary icosahedral group times the scalar circle in `U(2)`: a generating class with two eigenvalues
+  exists, `G` has positive dimension, but `G/Z(G) ≅ A₅` is finite and `[G⁰, G⁰]` is trivial; the
+  positive-dimension hypothesis is on `G/Z(G)`, not on `G`.
+- `SU(2)` on `Sym⁴(ℂ²)`, highest weight `4ϖ₁`: an element with eigenvalues `α, α⁻¹` acts by `α⁴, α², 1,
+  α⁻², α⁻⁴`, never with exactly two eigenvalues of ratio `≠ ±1`, matching its absence from the list.
+
+### 7.14 Closed subdirect products of compact groups
+
+Let `G₁, G₂` be compact Hausdorff groups and `K ≤ G₁ × G₂` a closed subgroup whose two projections
+are surjective. Mathlib's `Subgroup.goursat_surjective` gives the normal subgroups
+`Subgroup.goursatFst`, `Subgroup.goursatSnd` and the isomorphism of quotients whose graph is the image
+of `K`. Prove that these two kernels are closed and that the isomorphism is a homeomorphism. Prove:
+
+- *finite products:* a closed subgroup of `G₁ × ⋯ × G_k` with each `G_i` a connected compact Lie group
+  whose Lie algebra is simple, the Lie algebras pairwise non-isomorphic, and every projection
+  surjective, is the whole product;
+- *finite index:* if `Γ ≤ H` has finite index in a subgroup `H` of a compact Lie group, then the
+  closure of `Γ` has finite index in the closure of `H` and contains its identity component.
+
+*Needs:* §2.2, §5.2; Mathlib `Subgroup.goursat_surjective`, `Subgroup.goursatFst`, `Subgroup.goursatSnd`, `QuotientGroup`, `IsTopologicalGroup` and `CompactSpace`.
+
+**Checks.**
+- The diagonal in `G × G` is a closed subgroup with both projections surjective and is not the product;
+  so is the graph of `z ↦ z²` in `U(1) × U(1)`, where the Lie algebras are isomorphic and not simple.
+- `SU(5) × SU(8)`: `su(5) ≇ su(8)`, so a closed subgroup projecting onto both factors is the product.
+
 ### Examples
 
 - `(U(n))_ℂ = GL_n(ℂ)`, `(SU(n))_ℂ = SL_n(ℂ)`, `(SO(n))_ℂ = SO_n(ℂ)`; finite-dimensional representations of
@@ -1737,48 +1796,9 @@ HopfRinow Layer 3. RiemannianGeometry R4.5. CompactGroups §§1.2, 5.2 and E.2. 
 C2.0. ReductiveGroups §3A.5e and Layers 0–4, 6 and 7C. Tau Ceti: the derivation–tangent and
 unit-exponential comparisons, the universal cover, the complexified Lie algebras of the classical
 groups, the matrix polar decomposition and maximal compact subgroups, completeness of left-invariant
-metrics, the Chevalley involution of a Serre presentation.
-
-### 7.13 Compact two-eigenvalue reduction and low-dimensional images
-
-For a compact Lie group G and a faithful irreducible finite-dimensional
-unitary representation V, suppose a conjugacy class topologically
-generates G and acts with exactly two distinct eigenvalues whose ratio
-is neither 1 nor −1. Assume G/Z(G) has positive dimension. Prove
-irreducibility on the universal cover of the connected derived group,
-that this derived group is simple, and G=G⁰Z(G). Construct the cyclic
-weight/isotypic-block eigenvalue lemma, stable maximal-torus reduction,
-commutant/tensor-factor argument and the reduction to highest weights.
-Classify the continuous two-eigenvalue possibilities as fundamental
-exterior powers of SU(l+1), spin of Spin(2l+1), standard Sp(2l), and
-vector/half-spin of Spin(2l), with the ranks and isomorphism coincidences
-of FLW's Theorem 1.1. For dimensions 5 and 8 supply the explicit candidate
-and eigenvalue-multiplicity exclusions used by the fifth-root Jones
-representations. Positive dimension of G, without quotienting its centre,
-is not sufficient. A finite image is not covered by this theorem. Supply the finite closed
-subgroup classification of PU(2)≃SO(3) into cyclic, dihedral, tetrahedral,
-octahedral and icosahedral groups, with their possible rotation orders
-and axes. This is the small-dimensional infinite-image supplier, not a
-classification of finite groups in arbitrary unitary dimensions.
-
-*Needs:* §2.2, §5A.1, §6.5, §7.4; RepresentationTheory.CompactGroups §2.1–2.3; RepresentationTheory.LieHighestWeight §6.2.
-
-### 7.14 Closed subdirect products and independent special-unitary factors
-
-For a closed subgroup K≤G₁×G₂ of compact groups with both projections
-surjective, construct the closed normal projection kernels N₁,N₂ and
-the continuous quotient isomorphism G₁/N₁≃G₂/N₂ whose graph is K.
-Prove the full-product conclusion for connected compact semisimple
-groups with nonisomorphic simple adjoint quotients, retaining centres
-and finite kernels. Unrelated central torus factors can share a quotient
-and are not covered by this conclusion.
-In particular, a closed subdirect subgroup of SU(5)×SU(8) is the whole
-product. Build the finite-product and finite-index connected-closure
-lemmas used for determinant-normalized instruction sets. The diagonal
-in G×G is the counterexample when the common quotient exists; do not
-assert separate projection density implies joint density.
-
-*Needs:* §2.2, §5.2; Mathlib Subgroup, QuotientGroup, compact topological groups, continuity and quotient maps.
+metrics, the Chevalley involution of a Serre presentation. CompactGroups §§2.1–2.3, LieHighestWeight
+Layer 3 and §6.2, and Mathlib's Goursat lemma for the compact two-eigenvalue theorem and closed
+subdirect products.
 
 ## Layer 8: Borel–Weil, flag manifolds, and Bruhat
 
@@ -2253,7 +2273,9 @@ continues Layer 9 with minimal parabolic subgroups and the Bruhat decomposition 
 groups. RealSemisimpleLieGroups (Layers 0–5, 5A, 7 and 9), ArithmeticLocallySymmetricSpaces (Layers 2
 and 9), YangMillsConnectionsAndCaloricGauge (Layers 1, 5A and 6), CharacteristicClasses (Layers 2, 5A
 and 7), GeometricQuantization (Layers 6, 7 and 8), GeneralizedCohomology (Layer 2), CompactGroups
-(Layer 6) and ReductiveGroups (§§7.9, 7.11 and 7.12) cite it as well.
+(Layer 6) and ReductiveGroups (§§7.9, 7.11 and 7.12) cite it as well, and
+TopologicalQuantumComputationAndBraidUniversality applies §§7.13–7.14 to the closed images of the Jones
+representations.
 
 ## Scope and ownership
 
@@ -2523,7 +2545,8 @@ closed Lie subgroup `H`, with the tangent quotient description).
 ### From TauCetiRoadmap.RepresentationTheory.CompactGroups
 
 §0.1 (the normalized Haar probability measure and its bi-invariance), §0.2 (invariance of Bochner
-integrals), §1.2 (unitarizability), §5.2 (representative functions separate points), §6.2
+integrals), §1.2 (unitarizability), §§2.1–2.3 (invariant complements, complete reducibility and Schur's
+lemma for continuous intertwiners, used in §7.13), §5.2 (representative functions separate points), §6.2
 (orthonormality of characters), §§E.1–E.4 (the torus of `SU(2)`, its irreducibles and Weyl integration
 formula).
 
@@ -2531,7 +2554,8 @@ formula).
 
 §7.1: the split Serre presentation of a Killing Lie algebra and the central character of
 highest-weight modules through the highest-weight line, with the Casimir comparison; the modules
-`L(λ)`.
+`L(λ)`. Layer 3 (the modules `L(λ)` and their weights) and §6.2 (finite torus characters), used in
+§7.13.
 
 ### From TauCetiRoadmap.RepresentationTheory.RootSystems
 
@@ -2590,6 +2614,11 @@ composition law) and C1.9 (projective GAGA).
 
 ## References
 
+- M. Freedman, M. Larsen and Z. Wang, *The two-eigenvalue problem and density of Jones representation
+  of braid groups*, arXiv:math/0103200v1, cited by the numbering of that version: Lemma 1.2 (cyclic
+  blocks), Lemma 1.3 (stable-torus reduction), Theorem 1.4 (simplicity of `[G⁰, G⁰]` and
+  `G = G⁰Z(G)`), Theorem 1.5 (the simply connected case) and Theorem 1.1 (the classification), used in
+  §7.13.
 - A. Kirillov Jr., *An Introduction to Lie Groups and Lie Algebras*, Cambridge Studies in Advanced
   Mathematics 113 (2008): the exponential map, one-parameter subgroups, `Ad` and `ad`, the
   closed-subgroup theorem, the Lie functor and BCH, and the correspondence with Lie algebras

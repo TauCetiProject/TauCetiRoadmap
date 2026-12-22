@@ -3,34 +3,40 @@ module
 import Mathlib
 
 /-!
-# Circuit error and threshold transfer: suggested signatures
+# Quantum circuits, compilation and fault tolerance: suggested signatures
 
 The roadmap is README.md; this file is not the roadmap. These suggested
 signatures are aids, not an exhaustive checklist, and README.md is definitive.
-The native operator norm below is on continuous linear maps. It is not an
-entrywise matrix norm. Admitted controls do not prove the compiler or threshold.
+
+The operator norm below is the norm of continuous linear maps on Euclidean
+space (`Matrix.toEuclideanCLM`), not an entrywise matrix norm.
+
+Headlines of README.md that are not stated here, with the carrier each lacks
+in the pinned libraries:
+
+* the diamond-norm properties of §0.3 and the telescoping bound of §1.2: no
+  diamond norm on superoperators between finite registers;
+* the qudit CSS theorem of §0.4 and the polynomial computation codes of §3.1:
+  no quantum code, recovery map or fault-tolerant procedure carrier;
+* the threshold theorems of §3.2–§3.4: no circuit, location or local-noise
+  model carrier;
+* error reduction for BQP in §1.3: no quantum circuit family or circuit
+  encoding carrier.
 -/
 
 namespace TauCetiRoadmap.QuantumCircuitsAndFaultTolerance
 
-section OperatorControl
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
-
-/-- README 1.2: one compositional step of the telescoping error bound. -/
-theorem composition_error (A B C D : E →L[ℂ] E)
-    (hA : ‖A‖ ≤ 1) (hD : ‖D‖ ≤ 1) :
-    ‖A * B - C * D‖ ≤ ‖B - D‖ + ‖A - C‖ := by
-  sorry
-
-end OperatorControl
-
-/-- README 3.4: use one attained finite block cost, not a maximum
-over an unspecified family of accuracies. -/
-theorem compilation_threshold_transfer (S δ η t : ℝ)
-    (hS : 0 < S) (hδ : 0 ≤ δ) (hδt : δ < t)
-    (hη : 0 ≤ η) (hηt : η < (t - δ) / S) :
-    S * η + δ < t := by
+open Matrix in
+/-- README §2.2: the Solovay–Kitaev length bound for a finite inverse-closed
+instruction set generating a dense subgroup of `SU(d)`. -/
+theorem solovay_kitaev (d : ℕ) (G : Finset (Matrix (Fin d) (Fin d) ℂ))
+    (hG : ∀ g ∈ G, g ∈ specialUnitaryGroup (Fin d) ℂ) (hinv : ∀ g ∈ G, star g ∈ G)
+    (hdense : specialUnitaryGroup (Fin d) ℂ ≤
+      (Submonoid.closure (G : Set (Matrix (Fin d) (Fin d) ℂ))).topologicalClosure) :
+    ∃ C : ℝ, ∀ U ∈ specialUnitaryGroup (Fin d) ℂ, ∀ ε : ℝ, 0 < ε → ε < 1 →
+      ∃ w : List (Matrix (Fin d) (Fin d) ℂ), (∀ g ∈ w, g ∈ G) ∧
+        (w.length : ℝ) ≤ C * (1 + Real.log (1 / ε)) ^ (Real.log 5 / Real.log (3 / 2)) ∧
+        ‖Matrix.toEuclideanCLM (n := Fin d) (𝕜 := ℂ) (w.prod - U)‖ ≤ ε := by
   sorry
 
 end TauCetiRoadmap.QuantumCircuitsAndFaultTolerance
