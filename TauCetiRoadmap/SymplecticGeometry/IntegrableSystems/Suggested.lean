@@ -4,7 +4,7 @@ public import Mathlib
 public import TauCeti.Geometry.Manifold.Instances.AddCircle
 public import TauCeti.Geometry.Manifold.IsManifold.Pi
 public import TauCeti.Geometry.Manifold.RegularValue
-public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Legendre
+public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Legendre.Basic
 public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Liouville
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Integrable
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold

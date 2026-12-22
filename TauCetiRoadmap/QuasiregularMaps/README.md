@@ -1608,9 +1608,12 @@ roadmap, and nothing in this roadmap depends on them.
     homeomorphism (HeikkilaPankka2025 Corollary 1.2). It combines the
     Heikkilä–Pankka embedding with the classification by intersection forms of FourManifolds,
     which precedes this roadmap and Part III and so is a supplier of Part III, not a consumer.
+- **PlanarQuasiconformalMaps** consumes §§2.4, 2.7, 2.9, 2.10, 5.1 and 5.2 and builds on them
+  the planar theory that Scope and ownership below assigns to it, among it the Stoilow
+  factorization of a planar quasiregular map (its §4.2).
 - A later roadmap on `n`-dimensional quasiconformal maps and uniformly quasiregular dynamics, and
-  the dimension-two comparison with Stoïlow factorisation (Prywes2019 §1, p. 2), consume
-  Layers 2–4.
+  the dimension-two comparison (Prywes2019 §1, p. 2), which takes the Stoilow factorization from
+  PlanarQuasiconformalMaps §4.2, consume Layers 2–4.
 
 ## Scope and ownership
 
@@ -1706,6 +1709,12 @@ It leaves to named roadmaps:
   `#^k (S² × S²)` for `k ≥ 4`.
 - Mappings of finite distortion (IwaniecMartin2001, Ch. 6) lie outside this roadmap and its Parts
   II and III.
+- The planar theory beyond §2.10 belongs to PlanarQuasiconformalMaps: the modulus of path
+  families in the plane, the regularity of planar quasiconformal maps, the Stoilow factorization
+  of a planar quasiregular map into a holomorphic map and a quasiconformal map, with the
+  openness, discreteness and composition of planar quasiregular maps that follow from it,
+  pullbacks of Beltrami coefficients, and the gluing theorems. Those statements are planar; the
+  ones listed above for Part II are the `n`-dimensional ones.
 
 ## Exact supplier contracts
 
@@ -1792,7 +1801,7 @@ It leaves to named roadmaps:
   (`TauCeti/Analysis/InnerProductSpace/SingularValues.lean`): `σ_k |x| ≤ |Ax|` on the span of the
   first `k` right singular vectors; with `k = n` it gives `ℓ(A)|v| ≤ |Av|` for all `v`.
 - `TauCeti.UnitarilyInvariantSeminorm.frobenius_apply_eq_sqrt_sum_sq_singularValues`
-  (`TauCeti/Analysis/InnerProductSpace/UnitarilyInvariantSeminorm/Frobenius.lean`): the
+  (`TauCeti/Analysis/InnerProductSpace/UnitarilyInvariantSeminorm/Frobenius/Basic.lean`): the
   Hilbert–Schmidt norm is `√(Σ σᵢ²)`.
 - `TauCeti.Manifold.Orientation`, `TauCeti.Manifold.Orientation.orientationAt`,
   `TauCeti.Manifold.Orientation.eq_or_eq_neg` and `TauCeti.Manifold.Orientation.model`

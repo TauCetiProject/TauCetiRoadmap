@@ -1,0 +1,13 @@
+[[roadmap]]
+roadmap = "AdelicUnitaryGroupsAndAlgebraicModularForms"
+kind = "editorial"
+fp_rule = 1
+sections = 4
+digest = "f7d16c47f1c71c8abcc9630309d63993fa3113767b452e4daf55e0d76ce5b084"
+
+[[roadmap]]
+roadmap = "IntegralRepresentationsOfGeneralLinearGroups"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "1c317d7ef3e083cc409c2bb13b818e5caf3cf767af3f59085514b32a1f9f13fd"

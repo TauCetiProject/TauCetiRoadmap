@@ -1,5 +1,5 @@
 import Mathlib
-import TauCeti.Analysis.Convex.Subdifferential
+import TauCeti.Analysis.Convex.Subdifferential.Basic
 import TauCeti.Analysis.GradientFlow.MoreauYosida.Basic
 
 /-!

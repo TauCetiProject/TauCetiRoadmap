@@ -1,8 +1,9 @@
 module
 
 import Mathlib
+import TauCeti.NumberTheory.ModularForms.DiamondOperators
 import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Ring
-import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup
+import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.Basic
 import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Action
 import TauCeti.MeasureTheory.Group.DirichletDomain.Basic
 
@@ -80,7 +81,7 @@ def IsSmoothOnUpperHalfPlane (f : ℍ → ℂ) : Prop :=
 /-- `README.md`, Layer 0, 0.3. Automorphy with nebentypus `χ` at weight `0`:
 `f(γz) = χ(d_γ) f(z)` for `γ ∈ Γ₀(N)`, the character evaluated at the lower-right entry. -/
 def IsAutomorphic (N : ℕ) (χ : DirichletCharacter ℂ N) (f : ℍ → ℂ) : Prop :=
-  f ∈ functionCharSpace 0 (MulChar.equivToUnitHom χ)
+  f ∈ TauCeti.functionCharSpace 0 (MulChar.equivToUnitHom χ)
 
 /-- `README.md`, Layer 0, 0.4. The width of the cusp `σ∞` of `Γ₀(N)`, `N / gcd(c², N)` for the
 lower-left entry `c` of `σ`. It is identified with the `width` of the Tau Ceti `CuspDatum` whose
