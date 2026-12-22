@@ -198,9 +198,12 @@ Use the injective maps `K⊗_{K₀}B_max⁺→B_dR⁺` and `K⊗_{K₀}B_cris→
 `B_HT` for the subspace filtration and injectivity after taking `Frac(B_cris)` (BC Thm. 9.1.5, p.131;
 Colmez, *Espaces de Banach de dimension finie*, §8.5, p. 62).
 
-Use PadicPeriodRings §5.7 for the principal-unit logarithm `x↦log[x]` on `1+𝔪_{C^♭}`.
-Under the finite-`K` convention, extend it to `λ` on `(O_C^♭)ˣ` by killing the canonical
-prime-to-`p` roots of unity lifting the nonzero residue classes. Prove `λ(xy)=λx+λy`,
+For every complete discretely valued mixed-characteristic `K` with perfect residue field `k`,
+use PadicPeriodRings §5.7 for the principal-unit logarithm `x↦log[x]` on `1+𝔪_{C^♭}`, including
+`p=2`. If `k` is algebraic over `𝔽_p`, the residue field of `C^♭` is `𝔽̄_p`. Extend the logarithm
+to `λ` on `(O_C^♭)ˣ` by killing the unique prime-to-`p` roots of unity lifting the nonzero residue
+classes. Equivalently, for a unit `y` whose residue has order `m`, put `λ(y)=m⁻¹ log[y^m]`.
+Prove `λ(xy)=λx+λy`,
 `φλ=pλ`, Galois compatibility, `λ(ε^a)=at` and
 `λ(y)=log_dR([y]/y^♯)+log(y^♯)` when `y^♯` is algebraic (BC Lemmas 9.2.2, 9.2.7, pp.137,140).
 
@@ -210,7 +213,7 @@ prime-to-`p` roots of unity lifting the nonzero residue classes. Prove `λ(xy)=�
 - When `y^♯=1` its image is the de Rham logarithm.
 - A Galois-compatible extension with the required de Rham value on `p^♭` cannot take values in `B_cris`: that value is transcendental over `Frac(B_cris)`.
 
-Use PadicPeriodRings §§3.1–3.3, 5.1–5.6's semistable algebra, action and operators, with the arithmetic comparison of FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.3.0. Its universal logarithm gives `B_st⁺=B_cris⁺[u]`, `B_st=B_cris[u]` after choosing `u=λ_st(p^♭)`. Use its absolute monodromy `N_absolute=N_p`, so `φ(u)=pu`, `g(u)=u+c(g)t`, `N(u)=−1`, `Nφ=pφN`, ker `N=B_cris` and `N` is onto. The polynomial presentation and identities below are checks of this supplied ring, not a second `Bst` definition. The absolute-monodromy adapter compares NeronModelsAndSemistableAbelianVarieties §5.3's normalized output with this operator by `N_absolute=N_K/e_K`, compatibly with restriction and tensor monodromy, and with `N(u_π)=−1/e_K` for `u_π=λ_st(π^♭)`. On NoncommutativeAndEquivariantIwasawa §F.6's native output this comparison is the identity. Rational powers in `λ_st(y)=v^♭(y)u+λ(y/(p^♭)^(v^♭y))` use compatible roots. BC Def. 9.2.3, Remark 9.2.5, pp.138–139, and FO Def. 6.15, Props. 6.16–6.17, p.122, describe the logarithm presentation.
+Use PadicPeriodRings §§3.1–3.3, 5.1–5.6's semistable algebra, action and operators, with the arithmetic comparison of FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.3.0. Its universal logarithm gives `B_st⁺=B_cris⁺[u]`, `B_st=B_cris[u]` after choosing `u=λ_st(p^♭)`. Use its absolute monodromy `N_absolute=N_p`, so `φ(u)=pu`, `g(u)=u+c(g)t`, `N(u)=−1`, `Nφ=pφN`, ker `N=B_cris` and `N` is onto. The polynomial presentation and identities below are checks of this supplied ring, not a second `Bst` definition. The absolute-monodromy adapter compares NeronModelsAndSemistableAbelianVarieties §5.3's normalized output with this operator by `N_absolute=N_K/e_K`, compatibly with restriction and tensor monodromy, and with `N(u_π)=−1/e_K` for `u_π=λ_st(π^♭)`. On NoncommutativeAndEquivariantIwasawa §F.6's native output this comparison is the identity. When `k` is algebraic over `𝔽_p`, express the supplied logarithm as `λ_st(y)=v^♭(y)u+λ(y/(p^♭)^(v^♭y))` using compatible roots for the rational powers. BC Def. 9.2.3, Remark 9.2.5, pp.138–139, and FO Def. 6.15, Props. 6.16–6.17, p.122, describe the logarithm presentation.
 
 **Checks.**
 

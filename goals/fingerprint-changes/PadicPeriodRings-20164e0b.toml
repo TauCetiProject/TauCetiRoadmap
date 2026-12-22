@@ -4,3 +4,10 @@ from_fp = "31194407d9a0"
 to_fp = "594399dbd51b"
 fp_rule = 1
 kind = "strengthened"
+
+[[section]]
+key = "PadicPeriodRings.5.7"
+from_fp = "34fee27d83e8"
+to_fp = "e3b077d65034"
+fp_rule = 1
+kind = "editorial"
