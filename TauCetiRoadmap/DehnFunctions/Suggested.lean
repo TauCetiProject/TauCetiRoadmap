@@ -28,8 +28,9 @@ Not stated here: quasi-isometry invariance (§3.3), since quasi-isometry of fini
 groups is CoarseGeometryOfGroupsDictionary §1.4 and neither Mathlib nor Tau Ceti has
 quasi-isometries at the pins. Transport of area (§1.3), polynomials and exponentials (§2.2),
 short relators (§3.2) and chains (§4.1) are lemmas for other sections; they lack no carrier and
-are left to the README, as are the constructions `ofPresentedGroup` (§1.3),
-`presentationOfNormLE` (§3.2), `foxCocycle` (§4.2) and `BaumslagSolitar` (§5.4).
+are left to the README, as are four constructions: the standard presentation of a presented group
+(§1.3), the presentation by short relators (§3.2), the Fox cocycle (§4.2) and the
+Baumslag–Solitar groups (§5.4).
 -/
 
 namespace TauCetiRoadmap.DehnFunctions

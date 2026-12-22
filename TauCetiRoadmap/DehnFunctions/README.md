@@ -76,17 +76,19 @@ word problem. Layers 4 and 6 are independent of Layer 3, and of each other.
   `f (g * h) = ρ g (f h) + f g`, Mathlib's `groupCohomology.cocycles₁`.
 - **Names.** `symmRel`, `IsConjRelDecomp`, `area`, `kerBall` and `dehn`, in the namespace
   `Group.Presentation`, and the lemmas named in §§1.1–1.2, are the names of a Mathlib pull request
-  adding the file `Mathlib/Geometry/Group/DehnFunction.lean` (References). A name in code font
-  that is neither in Mathlib or Tau Ceti nor declared in `Suggested.lean` is a proposed name for a
-  target of this roadmap, and is marked as one in the section that introduces it. The dot form of
-  this text (`P.area w`) is the intended one; `Suggested.lean` declares its names inside the
-  roadmap namespace, where a name whose first explicit argument has a Mathlib or Tau Ceti type is
-  applied as a function (`area P w`).
+  adding the file `Mathlib/Geometry/Group/DehnFunction.lean` (References); a lemma of those
+  sections that is stated without a name takes the one it has there, if any. A name in code font
+  is in Mathlib or Tau Ceti or is declared in `Suggested.lean`, with two exceptions, each marked as
+  a proposed name where it is introduced: `Group.Generators.presentationOfNormLE` (§3.2) and
+  `BaumslagSolitar` (§5.4). Every other target is described in words. The dot form of this text
+  (`P.area w`) is the intended one; `Suggested.lean` declares its names inside the roadmap
+  namespace, where a name whose first explicit argument has a Mathlib or Tau Ceti type is applied
+  as a function (`area P w`).
 - **Quasi-isometries.** Finitely generated groups are quasi-isometric in the sense of
   CoarseGeometryOfGroupsDictionary §1.4: the word metrics of some, equivalently all, finite
   generating families are quasi-isometric. A quasi-isometry is that of
   CoarseGeometryOfGroupsDictionary §1.2, a coarse Lipschitz map with a coarse Lipschitz coarse
-  inverse. `Group.QuasiIsometric G H` is a proposed name for the relation.
+  inverse.
 
 ## Layer 1: area and the Dehn function
 
@@ -98,17 +100,16 @@ For `P : Group.Presentation G α` define
   lies in `Group.conjugatesOfSet P.symmRel`, and `l.prod = w`;
 - `P.area w : ℕ∞`, the infimum of `l.length` over the decompositions `l` of `w`.
 
-Prove the following. Of the names given, `Suggested.lean` declares `area_ne_top_iff`,
-`area_mul_le` and `area_conj`; the others are proposed names.
-- `exists_isConjRelDecomp_iff_mem_ker`: `w` has a decomposition iff `w ∈ P.lift.ker`; hence
-  `area_ne_top_iff` and `area_eq_top_iff`;
-- the infimum is attained (`exists_isConjRelDecomp_length_eq_area`);
-- `area_eq_zero_iff`: `P.area w = 0` iff `w = 1`;
-- `area_mul_le`, `area_inv`, `area_conj`: area is subadditive and invariant under inversion and
-  under conjugation by any element of the free group;
-- `area_le_one_of_mem_rel`, and likewise for inverse relators and their conjugates; conversely
+Prove:
+- `w` has a decomposition iff `w ∈ P.lift.ker`; hence `P.area w ≠ ⊤` iff `w ∈ P.lift.ker`
+  (`area_ne_top_iff`), and `P.area w = ⊤` iff `w ∉ P.lift.ker`;
+- the infimum is attained: every `w ∈ P.lift.ker` has a decomposition of length `P.area w`;
+- `P.area w = 0` iff `w = 1`;
+- area is subadditive (`area_mul_le`), and invariant under conjugation by any element of the free
+  group (`area_conj`) and under inversion;
+- relators, inverse relators and their conjugates have area at most `1`; conversely
   `P.area w ≤ 1` iff `w = 1` or `w` is a conjugate of an element of `P.symmRel`;
-- `area_pow_le`: `P.area (w ^ k) ≤ k * P.area w`.
+- `P.area (w ^ k) ≤ k * P.area w` for `k : ℕ`.
 
 *Needs:* Mathlib `Group.Presentation`, `Group.Presentation.ker_lift`, `Group.conjugatesOfSet`,
 `Subgroup.normalClosure`.
@@ -131,14 +132,11 @@ For `P` with decidable equality on `α` define
 - `P.dehn n = (sSup (P.area '' P.kerBall n)).toNat`.
 
 Prove that `kerBall` is monotone, contains `1`, is closed under inverses, and satisfies
-`kerBall m * kerBall n ⊆ kerBall (m + n)`. For finite `α` prove that `kerBall n` is finite
-(`kerBall_finite`), that the supremum is finite (`natCast_dehn`), and
-- `area_le_dehn`: `P.area w ≤ P.dehn n` for `w ∈ P.kerBall n`;
+`kerBall m * kerBall n ⊆ kerBall (m + n)`. For finite `α` prove that `kerBall n` is finite, that
+the supremum is finite, so that `P.dehn n` cast to `ℕ∞` is equal to it, and
+- `P.area w ≤ P.dehn n` for `w ∈ P.kerBall n`;
 - `dehn_le_iff`: `P.dehn n ≤ m` iff `P.area w ≤ m` for all `w ∈ P.kerBall n`;
-- `dehn_zero` and `dehn_mono`.
-
-`Suggested.lean` declares `dehn_le_iff` and `dehn_mono`; `kerBall_finite`, `natCast_dehn`,
-`area_le_dehn` and `dehn_zero` are proposed names.
+- `P.dehn 0 = 0`, and `P.dehn` is monotone (`dehn_mono`).
 
 A function `g` with `P.area w ≤ g (FreeGroup.norm w)` for all `w ∈ P.lift.ker` is an
 *isoperimetric function* of `P`; by `dehn_le_iff` the Dehn function is the least monotone one.
@@ -158,28 +156,27 @@ A function `g` with `P.area w ≤ g (FreeGroup.norm w)` for all `w ∈ P.lift.ke
 
 ### 1.3 Presentations of a presented group and transport of area
 
-Define `Group.Presentation.ofPresentedGroup rels : Group.Presentation (PresentedGroup rels) α`,
-with generators `PresentedGroup.of` and relators `rels`. Prove:
-- `area_mono_rel`: if `P` and `Q` are presentations of `G` with the same generating family and
+For `rels : Set (FreeGroup α)` define the *standard presentation* of `PresentedGroup rels`, a
+`Group.Presentation (PresentedGroup rels) α` with generators `PresentedGroup.of` and relators
+`rels`. Prove:
+- **more relators**: if `P` and `Q` are presentations of `G` with the same generating family and
   `P.rel ⊆ Q.rel`, then `Q.area w ≤ P.area w`;
-- `area_map_le`: let `P : Group.Presentation G α`, `Q : Group.Presentation H β` and
+- **transport of area**: let `P : Group.Presentation G α`, `Q : Group.Presentation H β` and
   `φ : FreeGroup α →* FreeGroup β` with `Q.area (φ r) ≤ M` for all `r ∈ P.rel`, `M : ℕ`. Then
   `Q.area (φ w) ≤ M * P.area w` for all `w ∈ P.lift.ker`;
-- `FreeGroup.norm_map_le`: if `FreeGroup.norm (φ (FreeGroup.of a)) ≤ K` for all `a`, then
+- **transport of length**: if `FreeGroup.norm (φ (FreeGroup.of a)) ≤ K` for all `a`, then
   `FreeGroup.norm (φ w) ≤ K * FreeGroup.norm w`.
-
-`Group.Presentation.ofPresentedGroup`, `area_mono_rel`, `area_map_le` and `FreeGroup.norm_map_le`
-are proposed names.
 
 *Needs:* §1.1; Mathlib `PresentedGroup`, `PresentedGroup.of`, `FreeGroup.lift`, `FreeGroup.norm`.
 
 **Checks.**
 
-- `area_mono_rel` can be strict: adding the relator `a⁵` to `⟨a | a², a³⟩` lowers the area of `a⁵`
-  from `2` to `1`.
-- In `area_map_le` the hypothesis is on relators only: for `φ = id` it reads `Q.area r ≤ M`.
-- `area_map_le` is false outside the kernel when `M = 0`: for `P = Q = ⟨a | ⟩` and `φ = id`, the
-  word `a` has `Q.area a = ⊤` and `0 * P.area a = 0` in `ℕ∞`.
+- The inequality for more relators can be strict: adding the relator `a⁵` to `⟨a | a², a³⟩`
+  lowers the area of `a⁵` from `2` to `1`.
+- In the transport of area the hypothesis is on relators only: for `φ = id` it reads
+  `Q.area r ≤ M`.
+- The transport of area is false outside the kernel when `M = 0`: for `P = Q = ⟨a | ⟩` and
+  `φ = id`, the word `a` has `Q.area a = ⊤` and `0 * P.area a = 0` in `ℕ∞`.
 
 ### Dependencies
 
@@ -298,11 +295,10 @@ presented iff there is `k` such that `P.lift.ker` is the normal closure of
 
 ### 3.3 Quasi-isometry invariance
 
-Prove (proposed names `Group.IsFinitelyPresented.of_quasiIsometric` and
-`Group.IsDehnFunction.of_quasiIsometric`): if `G` and `H` are finitely generated groups that are
-quasi-isometric in the sense of CoarseGeometryOfGroupsDictionary §1.4, and `G` is finitely
-presented, then `H` is finitely presented, and `Group.IsDehnFunction G f` implies
-`Group.IsDehnFunction H f` for monotone `f` (clayMargalit17, Theorem 8.7; alonso90).
+Prove: if `G` and `H` are finitely generated groups that are quasi-isometric in the sense of
+CoarseGeometryOfGroupsDictionary §1.4, and `G` is finitely presented, then `H` is finitely
+presented, and `Group.IsDehnFunction G f` implies `Group.IsDehnFunction H f` for monotone `f`
+(clayMargalit17, Theorem 8.7; alonso90).
 
 *Proof sketch.* Let `P`, `Q` be finite generating families of `G`, `H`, let `u : H → G` be a
 quasi-isometry of the word metrics with coarse inverse `v`, and fix for each pair `g, g'` of `G` a
@@ -345,11 +341,11 @@ values of the coefficients of `c` (of `c.coeff`, a finitely supported function `
 Prove:
 - for `w, w' ∈ P.lift.ker`: `f (w * w') = f w + f w'` and `f w⁻¹ = -f w`;
 - for `w ∈ P.lift.ker` and every `u`: `f (u * w * u⁻¹) = ρ (P.lift u) (f w)`;
-- **chains** (proposed name `IsConjRelDecomp.exists_chain`): if `P.IsConjRelDecomp w l`, there
-  is a finitely supported `c : P.rel →₀ MonoidAlgebra ℤ G` with `∑ r, ‖c r‖₁ ≤ l.length` and
-  `f w = ∑ r, c r • f r`. The family `c` is obtained from a choice, for each entry of `l`, of a
-  relator `r`, a sign `ε` and a conjugating element `u`: the entry contributes `ε` times the group
-  element `P.lift u` to `c r`. In particular `c` does not depend on `V`, `ρ` or `f`.
+- **chains**: if `P.IsConjRelDecomp w l`, there is a finitely supported
+  `c : P.rel →₀ MonoidAlgebra ℤ G` with `∑ r, ‖c r‖₁ ≤ l.length` and `f w = ∑ r, c r • f r`. The
+  family `c` is obtained from a choice, for each entry of `l`, of a relator `r`, a sign `ε` and a
+  conjugating element `u`: the entry contributes `ε` times the group element `P.lift u` to `c r`.
+  In particular `c` does not depend on `V`, `ρ` or `f`.
 
 *Needs:* §1.1; Mathlib `groupCohomology.cocycles₁`, `Representation.asAlgebraHom`,
 `MonoidAlgebra`.
@@ -369,9 +365,8 @@ Prove (`le_area_of_injective`): suppose the map `(P.rel →₀ MonoidAlgebra ℤ
 `DistribMulAction G V`, the cocycle identity written out, and `MonoidAlgebra ℤ G` unfolded to
 `G →₀ ℤ`, so that `c r • f r` is the sum of the `c r g • g • f r` over `g`.
 
-Define the **Fox cocycle** `Group.Presentation.foxCocycle P x` (a proposed name), for `x : α`:
-the 1-cocycle with
-values in `MonoidAlgebra ℤ G`, for left multiplication through `P.lift`, taking the value `1` at
+Define the **Fox cocycle** of `P` at `x`, for `x : α`: the 1-cocycle with values in
+`MonoidAlgebra ℤ G`, for left multiplication through `P.lift`, taking the value `1` at
 `FreeGroup.of x` and `0` at the other generators; it is Tau Ceti's `Representation.freeCocycle`
 for Mathlib's `Representation.leftRegular`. In Fox's notation it is the image of `∂w/∂x` in the
 group ring. Prove that right multiplication by `g - 1` on `MonoidAlgebra ℤ G` is injective when
@@ -384,7 +379,8 @@ group ring. Prove that right multiplication by `g - 1` on `MonoidAlgebra ℤ G` 
 
 **Checks.**
 
-- `foxCocycle P a (a b a⁻¹ b⁻¹) = 1 - [a b a⁻¹]`, the group element being the image in `G`.
+- The Fox cocycle at `a` has the value `1 - [a b a⁻¹]` at `a b a⁻¹ b⁻¹`, the group element being
+  the image in `G`.
 - Injectivity is needed: for `⟨a | a², a³⟩` every cocycle has `f(a⁶) = 3 f(a²) = 2 f(a³)`. The
   family with `3` at the relator `a²` satisfies the equation, and `3 > area(a⁶) = 2`.
 - In a group with an element `g ≠ 1` of finite order `m`, `(1 + g + ⋯ + g^(m-1)) (g - 1) = 0`.
@@ -442,8 +438,8 @@ Let `P` be the presentation of `Multiplicative (ℤ × ℤ)` with generators `a 
 `P.rel = {a * b * a⁻¹ * b⁻¹}`, where `a` and `b` are the generators `0` and `1` of the free group;
 with the first item this gives the last.
 
-*Proof sketch.* For the lower bound apply §4.2 to `foxCocycle P a`: its value at the relator is
-`1 - b`, right multiplication by which is injective, and its value at `aⁿ bⁿ a⁻ⁿ b⁻ⁿ` is
+*Proof sketch.* For the lower bound apply §4.2 to the Fox cocycle at `a`: its value at the relator
+is `1 - b`, right multiplication by which is injective, and its value at `aⁿ bⁿ a⁻ⁿ b⁻ⁿ` is
 `(1 + a + ⋯ + aⁿ⁻¹)(1 - bⁿ) = c (1 - b)` with `c = ∑_{i, j < n} aⁱ bʲ`, of norm `n²`. For the upper
 bounds, exchanging two adjacent letters `a^{±1}`, `b^{±1}` multiplies by one conjugate of the
 relator or of its inverse; a word of length `n` in the kernel has `p` letters `a^{±1}` and `q`
@@ -460,9 +456,9 @@ it is freely trivial. (clayMargalit17, Office Hour 8, §8.2 and Exercise 5.)
 
 ### 5.4 The Baumslag–Solitar group `BS(1, 2)`
 
-Define `BaumslagSolitar m n`, for integers `m, n`, as the group presented by generators `a`, `s`,
-indexed by `Fin 2`, and the relator `s⁻¹ * a ^ m * s * a ^ (-n)`, with its presentation
-`BaumslagSolitar.presentation m n` (§1.3); both are proposed names. Tau Ceti has the relator
+Define `BaumslagSolitar m n` (a proposed name), for integers `m, n`, as the group presented by
+generators `a`, `s`, indexed by `Fin 2`, and the relator `s⁻¹ * a ^ m * s * a ^ (-n)`, with its
+standard presentation (§1.3). Tau Ceti has the relator
 `TauCeti.GraphOfGroups.baumslagSolitarRelator m n : FreeGroup Bool`, the word
 `t * a ^ n * t⁻¹ * a ^ (-m)` with `a = false` and `t = true`, and results on the group it
 presents. With `s` for `t`, the relator here is a conjugate of the inverse of that one, so the
@@ -477,10 +473,10 @@ index type that `Group.IsDehnFunction` asks for. For `(m, n) = (1, 2)` prove:
 
 `Suggested.lean` states `Group.DehnEquiv P.dehn (2 ^ ·)` (`dehnEquiv_dehn_two_pow`) for every
 `P : Group.Presentation G (Fin 2)` with `P.rel = {s⁻¹ * a * s * a⁻²}`, where `a` and `s` are the
-generators `0` and `1` of the free group; for `BaumslagSolitar.presentation 1 2` this gives the
-last item.
+generators `0` and `1` of the free group; for the standard presentation of `BaumslagSolitar 1 2`
+this gives the last item.
 
-*Proof sketch.* Lower bound: apply §4.2 to `foxCocycle P s`. Its value at the relator is
+*Proof sketch.* Lower bound: apply §4.2 to the Fox cocycle at `s`. Its value at the relator is
 `s⁻¹ a - s⁻¹ = s⁻¹ (a - 1)`, and right multiplication by it is injective because `a` has infinite
 order. With `eₖ` defined by `e₀ = 0` and `eₖ = s^{-(k-1)} + (1 + a^(2^(k-1))) eₖ₋₁`, the value at
 `s⁻ᵏ a sᵏ a^(-2ᵏ)` is `eₖ s⁻¹ (a - 1)` and the value at `wₖ` is `(1 - a) eₖ s⁻¹ (a - 1)`; `eₖ` is a
