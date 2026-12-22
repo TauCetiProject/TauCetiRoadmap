@@ -1493,8 +1493,9 @@ categories with `F(z_X) = z_(F X)` (through its structure maps) is a monoidal fu
 `C` with braiding `β`, construct the **super braiding** `β^s_(X,Y) = β_(X,Y) ∘ (1 − 2 • (p_X ⊗ p_Y))`, again symmetric
 (the Koszul sign rule); and, given `i ∈ R` with `i² = −1`, the braiding
 `β^i_(X,Y) = β_(X,Y) ∘ (1 + (i − 1) • (p_X ⊗ p_Y))` on `C^z`, which is a braiding (the pair of the
-sign 3-cocycle and `(a, b) ↦ i^(ab)` is an abelian 3-cocycle of `ℤ/2`) and is not symmetric. These
-are the graded forms of EGNO's `Vec_G^ω` (Example 2.3.8, p. 28) and of its abelian 3-cocycles
+sign 3-cocycle and `(a, b) ↦ i^(ab)` is an abelian 3-cocycle of `ℤ/2`). Its double braiding
+`β^i_(Y,X) ∘ β^i_(X,Y)` is `1 − 2 • (p_X ⊗ p_Y)`, so it is symmetric exactly when every `p_X ⊗ p_Y`
+is `0`, for example when `z = 1`. These are the graded forms of EGNO's `Vec_G^ω` (Example 2.3.8, p. 28) and of its abelian 3-cocycles
 `(ω, c)` (Exercise 8.4.3, equations (8.11), p. 204); twisting `Rep(G)` by a 3-cocycle of the
 character group of the centre is EGNO §8.27.5, p. 266.
 
