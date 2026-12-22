@@ -9140,9 +9140,9 @@ at `y` are part of a regular system of parameters of `𝒪_{Y,y}`, `t₁ ⋯ t_r
 generating `I(D)(V)`, and every `J ∈ M` has `J(V) = (t₁^{e₁} ⋯ t_r^{e_r})` for some `eᵢ ≥ 0`. Prove:
 
 - (a) for `R` regular local, each `xᵢ` of a part of a regular system of parameters generates a prime
-  ideal, the `xᵢ` are pairwise non-associate, for `n ≥ 1` the minimal primes of `(x₁^{e₁} ⋯ xₙ^{eₙ})` are
-  exactly the `(xᵢ)` and its radical is `(x₁ ⋯ xₙ)`; and if `𝔟·𝔠 = (x₁^{e₁} ⋯ xₙ^{eₙ})` for ideals `𝔟`
-  and `𝔠`, then `𝔟 = (x₁^{f₁} ⋯ xₙ^{fₙ})` with `0 ≤ fᵢ ≤ eᵢ`;
+  ideal, the `xᵢ` are pairwise non-associate, for `n ≥ 1` with every `eᵢ ≥ 1` the minimal primes of
+  `(x₁^{e₁} ⋯ xₙ^{eₙ})` are exactly the `(xᵢ)` and its radical is `(x₁ ⋯ xₙ)`; and if
+  `𝔟·𝔠 = (x₁^{e₁} ⋯ xₙ^{eₙ})` for ideals `𝔟` and `𝔠`, then `𝔟 = (x₁^{f₁} ⋯ xₙ^{fₙ})` with `0 ≤ fᵢ ≤ eᵢ`;
 - (b) `SNC(∅, M)` holds exactly when `Y` is regular and every member of `M` is the unit ideal sheaf; for
   `Y` regular and Noetherian, `SNC(D, ∅)` holds exactly when `D` is a strict normal crossings support
   (Tau Ceti's `AlgebraicGeometry.Scheme.IsSNCSupport`), the support of a strict normal crossings divisor
