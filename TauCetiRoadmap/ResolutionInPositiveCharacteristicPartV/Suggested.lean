@@ -45,7 +45,8 @@ here under their names in this roadmap: `IsUnitFor`, `IsPrincipalOver` and `cutI
 (ResolutionInPositiveCharacteristic §3.1), `IsLocalizationOf` and `IsDominatedBy`
 (ResolutionInPositiveCharacteristic §3.2), `IsSmoothOff` and `Resolves`
 (ResolutionInPositiveCharacteristic §3.3), the blow-up points `IsBlowupPoint` of LocalUniformization
-§2.6 and the monomial ideals `IsMonomialIdeal` of SchemeAndStackFoundations §4.26.
+§2.6 and the monomial ideals `IsMonomialIdeal` of SchemeAndStackFoundations §4.26, *ideal
+sheaves monomial along a strict normal crossings support*.
 
 The other targets of the README (among them subdivision along rays 4.3, the conflict count 4.4,
 ampleness 4.5, the index of the active lattices 4.6, saturation 6.2 and the Frobenius generators
@@ -69,7 +70,8 @@ section Suppliers
 /-- An ideal `𝔞` of a local ring is *monomial* when `𝔞 = (x₁^e₁ ⋯ xₙ^eₙ)` for some `n ≥ 0`, some
 elements `x₁, …, xₙ` of the maximal ideal whose classes in `m/m²` are linearly independent over
 the residue field (part of a regular system of parameters) and exponents `eᵢ ≥ 1`; for `n = 0`
-this is the unit ideal (SchemeAndStackFoundations §4.26). -/
+this is the unit ideal (SchemeAndStackFoundations §4.26, *ideal sheaves monomial along a strict
+normal crossings support*). -/
 def IsMonomialIdeal {R : Type*} [CommRing R] [IsLocalRing R] (𝔞 : Ideal R) : Prop :=
   ∃ (n : ℕ) (x : Fin n → R) (hx : ∀ i, x i ∈ IsLocalRing.maximalIdeal R) (e : Fin n → ℕ),
     LinearIndependent (IsLocalRing.ResidueField R)
