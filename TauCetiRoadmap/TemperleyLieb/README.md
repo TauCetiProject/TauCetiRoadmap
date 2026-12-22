@@ -1495,9 +1495,10 @@ categories with `F(z_X) = z_(F X)` (through its structure maps) is a monoidal fu
 `β^i_(X,Y) = β_(X,Y) ∘ (1 + (i − 1) • (p_X ⊗ p_Y))` on `C^z`, which is a braiding (the pair of the
 sign 3-cocycle and `(a, b) ↦ i^(ab)` is an abelian 3-cocycle of `ℤ/2`). Its double braiding
 `β^i_(Y,X) ∘ β^i_(X,Y)` is `1 − 2 • (p_X ⊗ p_Y)`, so it is symmetric exactly when every `p_X ⊗ p_Y`
-is `0`, for example when `z = 1`. These are the graded forms of EGNO's `Vec_G^ω` (Example 2.3.8, p. 28) and of its abelian 3-cocycles
-`(ω, c)` (Exercise 8.4.3, equations (8.11), p. 204); twisting `Rep(G)` by a 3-cocycle of the
-character group of the centre is EGNO §8.27.5, p. 266.
+is `0`, for example when `z = 1`. These constructions are the graded forms of EGNO's `Vec_G^ω`
+(Example 2.3.8, p. 28) and of its abelian 3-cocycles `(ω, c)` (Exercise 8.4.3, equations (8.11),
+p. 204); twisting `Rep(G)` by a 3-cocycle of the character group of the centre is EGNO §8.27.5,
+p. 266.
 
 On `TL(R, δ)` the parity `z_n = (−1)ⁿ • 𝟙` is such an involution (natural since a diagram `n → m`
 has `n ≡ m (mod 2)`, §3.2's Check). Prove: there is an `R`-linear monoidal equivalence
@@ -1517,7 +1518,7 @@ Mathlib `MonoidalCategory`, `BraidedCategory`, `SymmetricCategory`, `Invertible`
 - `e_i ↦ −e_i` respects `e_i² = δ e_i` at `δ` and `−δ` (`(−e)² = e² = δ e = (−δ)(−e)`) and
   `e_i e_(i±1) e_i = e_i` (three signs), so the restriction to `End(of n)` is an algebra map.
 - `β^s` on `V ⊗ V` with `V` odd is `−β`, and `(β^s)² = 1`; `β^i` on `V ⊗ V` is `i β`, with square
-  `−1 ≠ 1`.
+  `−1`, which is not `1` unless `V ⊗ V` is a zero object (`2` is invertible).
 
 ### 8.4 The `SL₂` evaluation functor
 
@@ -1551,7 +1552,8 @@ Let `R` be a commutative ring in which `2` is invertible. Compose the isomorphis
 generator to `V` with cap `−ω` and cup `η`, and each planar matching to `±` its image under `Γ`
 (the hom-modules of `Rep(SL₂)^z` are those of `Rep(SL₂)`). If `R` contains `i` with `i² = −1`,
 prove that `Γ⁺` sends the Kauffman braiding (§3.5) of `TL(R, 2)` at `A = i` to the braiding `β^i`
-of §8.3, so `Γ⁺` is braided; neither braiding is symmetric. The even parts are untwisted: on the
+of §8.3, so `Γ⁺` is braided; when `R` is nontrivial, neither braiding is symmetric (each squares
+to `−1` on `of 1 ⊗ of 1`, respectively on `V ⊗ V`). The even parts are untwisted: on the
 even parts of §8.6 the twisted associator is `1`, so §8.3's isomorphism restricts to an
 isomorphism of monoidal categories `TL(R, 2)_even ≅ TL(R, −2)_even`, under which `Γ⁺` and `Γ`
 agree.
