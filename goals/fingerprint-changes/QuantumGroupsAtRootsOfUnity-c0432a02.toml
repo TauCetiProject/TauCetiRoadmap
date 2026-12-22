@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "QuantumGroupsAtRootsOfUnity"
+kind = "editorial"
+fp_rule = 1
+sections = 69
+digest = "1ca8d21641e7d6d72b1f487f3b27198b54cf4d4f55b4e4c0cee20645348bd11f"
+note = "moved citation: the quasi-R-matrix over Q(v), psi on the modified form and V_A(lambda), based modules and canonical bases of tensor products are cited from KacMoodyPartII Layer 7; KacMoody, Part II citations renamed to KacMoodyPartII §§; QuantumEnvelopingAlgebras lists written with §§"

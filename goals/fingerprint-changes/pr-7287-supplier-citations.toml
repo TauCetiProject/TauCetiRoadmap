@@ -1,0 +1,14 @@
+[[section]]
+key = "Polylogarithms.5.13"
+from_fp = "37d7323b73d5"
+to_fp = "842fd8670500"
+fp_rule = 1
+kind = "strengthened"
+note = "The regulator on the tame kernel is stated on smooth open curves as well, with the signed Chern comparison for products of units on an open curve."
+
+[[roadmap]]
+roadmap = "Polylogarithms"
+kind = "editorial"
+fp_rule = 1
+sections = 17
+digest = "2d26f79df146864c797bedd0b58383e75494f9650474a311e303f9b851094aa6"
