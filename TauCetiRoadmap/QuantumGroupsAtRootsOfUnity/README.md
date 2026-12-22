@@ -1214,9 +1214,12 @@ objects are the `T(λ)` with `quantumDim T(λ) ≠ 0`, for every `ℓ` and every
   `γ ∈ C_ℓ`, which gives only `γ = 0` when `C_ℓ = {0}`).
 - The exception: for `E₈` at `ℓ = 30` the bound holds and `C_ℓ = {0}`, but the only lower wall of the
   alcove of `θ + ρ` is `⟨x, θ^∨⟩ = 30`, and it carries no `λ + ρ` with `λ ∈ X⁺`. There
-  `T(ω₁), …, T(ω₇)` (Bourbaki numbering, `θ = ω₈`) are negligible by the route above. In the
-  contravariant form on `Δ(θ)₀` the Gram matrix is, up to units, the quantum Cartan matrix, of
-  determinant `v⁻⁸Φ₆₀(v)`; it has corank one at `q`, so the radical of `Δ(θ)` is `L(0)`. Hence
+  `T(ω₁), …, T(ω₇)` (Bourbaki numbering, `θ = ω₈`) are negligible by the two steps above:
+  `ω₁ + ρ`, `ω₂ + ρ`, `ω₃ + ρ` lie on walls, and for `i = 4, …, 7` the alcove of `ωᵢ + ρ` has a lower
+  wall whose open facet contains `(9 − i)ω₈ + ρ`. On the basis `Fᵢx_(αᵢ)` of `Δ(θ)₀` the Gram matrix
+  of the contravariant form is, up to units, the quantum Cartan matrix, of determinant
+  `v⁻⁸Φ₆₀(v)`; its minor without node 2 is `[8]`, nonzero at `q`, so it has corank one at `q` and the
+  radical of `Δ(θ)` is `L(0)`. Hence
   `dim Ext¹(Δ(0), Δ(θ)) = 1`, `T(θ)` has Weyl factors `Δ(θ)` and `Δ(0)`, and
   `quantumDim T(θ) = −1 + 1 = 0`. For `0 ≠ λ ∈ X⁺`, `T(λ)` is a summand of a tensor product of
   `T(ωᵢ)`'s, so it is negligible (9.1).
