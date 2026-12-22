@@ -6,9 +6,9 @@ for arbitrary groups E and H. The input records degrees of both objects
 and morphisms, and the output is a symmetric strong monoidal functor on
 oriented bordisms carrying maps to the crossed module's classifying space.
 Prove independence of geometric skeletons, relative gluing and the
-cylinder-projector construction of state spaces. The crossed module
-1 → G is compared with the G-state-sum HQFT of a spherical G-fusion
-category supplied by GradedCentresAndHQFTComparison.
+cylinder-projector construction of state spaces. For the crossed
+module 1 → G the input and target specialize to spherical G-fusion
+categories and pointed maps to BG.
 
 TuraevViroStateSum supplies realized skeletons, their primary moves and
 the ungraded contraction and projector comparisons. PivotalSpherical
@@ -409,13 +409,11 @@ For χ = (1 → G), with G an arbitrary group, construct the comparison
 Bχ ≃ BG and the equivalence of χ-surfaces/bordisms with pointed
 surfaces/bordisms carrying pointed maps to BG. Compare the filtered
 homotopy relation with ordinary pointed homotopy, and the graded
-algebra input with ordinary spherical G-fusion categories. Prove that
-the closed invariants and the HQFT of §§1.2 and 2.2 agree, with the
-same neutral D normalization, with the empty-graph G-state-sum
-invariants and HQFT supplied by GradedCentresAndHQFTComparison §3.3.
-That supplier owns the arbitrary-G skeleton state sum; this section
-constructs only the comparison and does not build a second G-skeleton
-state sum.
+algebra input with ordinary spherical G-fusion categories. These
+identifications specialize the closed invariants and the HQFT of
+§§1.2 and 2.2 to χ = (1 → G), with the same neutral D normalization.
+Their comparison with any separately constructed G-skeleton state sum
+is not a target of this roadmap.
 
 For any χ, restrict to constant target maps and prove the symmetric
 monoidal comparison with the ordinary Turaev–Viro theory of `C¹₁`.
@@ -472,7 +470,6 @@ Source: [SV] §§4.14–4.15, 7.9–7.12, Theorem 7.2, formula (31);
 Remark 4.11, §8.8 and the remark after Theorem 7.1.
 
 *Needs:* §§0.1–0.3, 1.2, 2.1–2.2;
-GradedCentresAndHQFTComparison §3.3;
 ClassifyingSpaces §§1.1–1.3, 2.2;
 AlgebraicTopology §§4.1–4.3, 8.8, 8.10–8.11;
 TuraevViroStateSum §§2.1–2.3; CohomologyOfGroups §6.1;
@@ -501,10 +498,10 @@ native crossed-module groupoid is reused; its monoidal structure is
 supplied by GrCategoriesAndCrossedModules. The geometric nerve of the
 crossed module's categorical group, its realization and its absolute
 homotopy groups are owned by HigherGroupoidClassifyingSpaces. The
-graph-free G-skeleton state sum and HQFT of a spherical G-fusion
-category for arbitrary G are owned by GradedCentresAndHQFTComparison
-§3.3; §3.1 here proves only their comparison with the χ = (1 → G)
-specialization. No Gr-category cohomological classification is
+graph-free G-skeleton state sum of a spherical G-fusion category for
+arbitrary G, and every comparison of it with the χ = (1 → G)
+specialization of §3.1, belong to GradedCentresAndHQFTComparison; this
+roadmap neither consumes nor rebuilds them. No Gr-category cohomological classification is
 required here.
 
 Through χ = (1 → G) the target recovers the Turaev–Virelizier
@@ -543,13 +540,6 @@ contraction and normalization comparison, including the sphere value;
 §2.1 supplies oriented bordism gluing; §§2.2–2.3 supply the generic
 cylinder-image interface and the ordinary state-sum TQFT. Hom degrees,
 target maps and graded move identities are constructed here.
-
-### From GradedCentresAndHQFTComparison
-
-§3.3 supplies, for a spherical G-fusion category with invertible D and
-an arbitrary group G, the G-skeleton state sum, its cylinder-image
-spaces and the empty-graph G-state-sum HQFT. §3.1 here compares the
-χ = (1 → G) case with it and does not rebuild it.
 
 ### From PivotalSpherical and DiagrammaticCoherence
 
