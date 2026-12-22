@@ -297,7 +297,7 @@ Pin `Aut(O)` as the group of continuous coefficient-linear algebra automorphisms
 and its maximal ideal, with `στ = σ ∘ τ`. If `φ_σ = σ(t)`, then `φ_(στ) = φ_τ ∘ φ_σ`; substitution
 parameters compose in the reverse written order. Formal-coordinate substitution fixes `K`,
 preserves the cocycle by residue invariance, preserves every current-order subspace, and the lifts on currents compose as `a_(στ) = a_σ ∘ a_τ`. Prove parameter-independent extension and splitting
-comparisons (Frenkel, §1.3.6, pp. 29–30, and §§3.5.2–3.5.3, pp. 89–91). *Needs:* A2.1; the formal loop and oper supplier contract F1 and F3;
+comparisons (Frenkel, §1.3.6, pp. 29–30, and §§3.5.2–3.5.3, pp. 89–91). *Needs:* A2.1; the formal loop and oper supplier contract FormalConnectionsOpers Layer 1 and FormalConnectionsOpers Layer 3;
 FormalLaurentPuiseux L1.
 
 **Checks.**
@@ -390,7 +390,7 @@ products of elements of `a_M` act by zero. Use PBW estimates depending on both t
 the mode indices of the vector's monomials; PBW length alone gives no uniform nilpotence bound.
 These subspaces give finite-jet rationality; descend the action and prove uniqueness
 and intertwining with the current-level A2.3 lift (Frenkel, *Langlands correspondence for loop groups*,
-§1.3.1 and Lemma 1.3.1). *Needs:* A3.1, A2.3; the formal loop and oper supplier contract F3.1.
+§1.3.1 and Lemma 1.3.1). *Needs:* A3.1, A2.3; the formal loop and oper supplier contract FormalConnectionsOpers §3.1.
 
 **Checks.**
 
@@ -892,7 +892,7 @@ pp. 216–217, including their target Fock/localization carriers. Prove their re
 is the classical dual-root screening of FormalConnectionsOpers F7.5, with its exponential-charge
 module as target. This is a comparison with the supplier’s construction, not a second construction
 of classical screenings. *Needs:* the Wakimoto maps above; the classical-screening supplier
-contract F7.5 specified in Exact supplier contracts.
+contract FormalConnectionsOpers §7.5 specified in Exact supplier contracts.
 
 **API.**
 
@@ -932,7 +932,7 @@ by the regular-arc invariant calculation on `t⁻¹(n_−)* ⊕ g*[[t]]`; prove 
 and the analogue for `gr Vκc` by local finiteness under constant `g`; prove filtration/weight
 strictness so `gr z(Vκc) = (gr Vκc)^(g[[t]])`. Identify restricted quantum screenings with dual
 classical screenings; the injective center map into their intersection is then surjective by equal
-finite weight-piece dimensions, not by two upper bounds. *Needs:* the formal loop and oper supplier contract F4.3;
+finite weight-piece dimensions, not by two upper bounds. *Needs:* the formal loop and oper supplier contract FormalConnectionsOpers §4.3;
 A7.1; LieHighestWeight Layer 7.
 
 **Checks.**
@@ -959,7 +959,7 @@ extended invariantly to `g∨`; prove the matrix-inversion/root-length factors, 
 nonsimply-laced types, and match Heisenberg and screening brackets for this form (Frenkel,
 *Langlands correspondence for loop groups*, Chapters 6–8 and §8.1.4; Frenkel, *Wakimoto modules,
 opers and the center at the critical level*). *Needs:* A7.1, A7.2, A6.2, A6.3;
-the formal loop and oper supplier contract F5–F8.
+the formal loop and oper supplier contract FormalConnectionsOpers Layers 5–8.
 
 **Checks.**
 
@@ -1003,7 +1003,7 @@ Pin mode indexing: for `S_i` of weight `w_i = d_i + 1` write `Y(S_i,z) = Σ_r S_
 product of current fields with indices `< N` has largest state index `wN − 1`; lower-degree
 corrections obey the same cutoff. These weight-dependent cutoffs give the same topology as a common
 cutoff; compatible inverse limits prove the completed critical center theorem, including unbounded
-PBW degree. *Needs:* A7, A4.1, A5.4; the formal loop and oper supplier contract F5.
+PBW degree. *Needs:* A7, A4.1, A5.4; the formal loop and oper supplier contract FormalConnectionsOpers Layer 5.
 
 **Checks.**
 
@@ -1068,7 +1068,7 @@ pinning each entry as evaluation on the image of `GeneralLinear.genericMatrix`; 
 compatibility with F3's coefficient inclusion and jet kernels. Export the original `SL₂` loop
 automorphism homomorphism `A ↦ Ad_g A − 2 Res tr(g⁻¹g′A)` after `K = 1`, its matrix/formal-current
 comparison, continuity/inverse and pointwise fixation of the center. *Needs:* A8.1, A6.3, A4.2;
-the formal loop and oper supplier contract F3, F5–F8; Tau Ceti special-linear points.
+the formal loop and oper supplier contract FormalConnectionsOpers Layer 3, FormalConnectionsOpers Layers 5–8; Tau Ceti special-linear points.
 
 **Checks.**
 

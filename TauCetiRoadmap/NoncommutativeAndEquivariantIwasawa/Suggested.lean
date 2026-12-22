@@ -1,7 +1,7 @@
 import Mathlib
 import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Galois
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Ring
-import TauCeti.Topology.Algebra.Group.Generation
+import TauCeti.Topology.Algebra.Group.Generation.Basic
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.Basic
 import TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.Map
 
@@ -128,7 +128,7 @@ variable (O : Type u) [CommRing O]
 /-- The canonical denominators (§1.1), on the native completed group algebra. Scalars from
 `O[[H]]` act through the map induced by `H ↪ G`; the quotient is by the left ideal `O[[G]]s`. -/
 noncomputable def canonicalSet (H : Subgroup G) : Set (completedGroupAlgebra O G) :=
-  let f := completedGroupAlgebra.map O H.subtype continuous_subtype_val
+  let f := completedGroupAlgebra.map O H.subtype continuous_subtypeVal
   letI := f.toRingHom.toModule
   letI : IsScalarTower (completedGroupAlgebra O H) (completedGroupAlgebra O G)
       (completedGroupAlgebra O G) := ⟨fun x a b => mul_assoc (f x) a b⟩

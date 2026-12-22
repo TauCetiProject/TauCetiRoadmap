@@ -130,7 +130,7 @@ Prove: `ω_r(f, 0)_p = 0`; monotone in `t`; `ω_r(f + g, t)_p^ρ ≤ ω_r(f, t)_
 `ω_{r+k}(f, t)_p ≤ 2^{k/ρ} ω_r(f, t)_p`; `ω_r(f, mt)_p^ρ ≤ m^r ω_r(f, t)_p^ρ` for `m ∈ ℕ`, and
 `ω_r(f, λt)_p ≤ r^{(1/p − 1)_+} (1 + λ)^{r + (1/p − 1)_+} ω_r(f, t)_p` for `λ > 0`; for `p < ∞`,
 `ω_r(f, t)_p → 0` as `t → 0`. On `𝕋^d` every step of length at most `mt` is `m` times a step of
-length at most `t`, which the dilation bounds use. *Needs:* CA-A02, AS-A01.
+length at most `t`, which the dilation bounds use. *Needs:* CA-A02, ApproximationSpaces AS-A01.
 
 **Checks.**
 - `p = 1/2`, `r = 1` on `ℝ`, `f = 1_{[0,1]}`: `ω_1(f, t)_p = (2t)^2` for `t ≤ 1`, so
@@ -148,7 +148,7 @@ Prove: for `1 ≤ p ≤ ∞` and `f ∈ W^r_p(E)` (Tau Ceti's `TauCeti.Wkp` on a
 Prove: for `1 ≤ k < r` and every `0 < p ≤ ∞`, on `E`:
 `ω_k(f, t)_p ≤ C t^k (∫_t^∞ (u^{−k} ω_r(f, u)_p)^ρ du/u)^{1/ρ}`; on `𝕋^d` the same with the integral
 over `[t, 1]` and an added `C t^k ‖f‖_p` (DeVore–Lorentz, Chapter 2, Theorem 8.1, for `p ≥ 1`;
-Kolomoitsev–Tikhonov 2020, Property 7 and Remark 2, for every `p`). *Needs:* CA-A03, AS-A02.
+Kolomoitsev–Tikhonov 2020, Property 7 and Remark 2, for every `p`). *Needs:* CA-A03, ApproximationSpaces AS-A02.
 
 ### CA-A06 Equivalent orders and the integral form
 
@@ -163,7 +163,7 @@ Prove: for `1 ≤ p ≤ ∞` and `0 < t ≤ 1`, on `E` and `𝕋^d`:
 natural one: for `0 < p < 1` the K-functional with the seminorm `sup_{|ζ|=1} ‖D_ζ^r g‖_p` in place
 of the norm of `W^r_p`, `inf_g (‖f − g‖_p + t^r sup_{|ζ|=1} ‖D_ζ^r g‖_p)`, vanishes identically
 (Ditzian–Hristov–Ivanov 1995 for `d = 1`; Kolomoitsev–Tikhonov 2020, the remark after Property 16),
-and the realisations of CA-C09 and CA-D04 take its place. *Needs:* CA-A04, AS-B01.
+and the realisations of CA-C09 and CA-D04 take its place. *Needs:* CA-A04, ApproximationSpaces AS-B01.
 
 ### CA-A08 Moduli on intervals and on the cube
 
@@ -332,7 +332,7 @@ CA-B01–CA-B04, Tau Ceti's Besov spaces and Part B of ApproximationSpaces.
 Define `torusTrigPoly d n = span {e_k : ‖k‖_∞ < n}` and the scheme of functions `torusTrigScheme d`
 in `L_∞(𝕋^d)` (AS-A14) with `T_0 = {0}` and, for `n ≥ 1`, `T_n` the classes of `torusTrigPoly d n`.
 Prove that it is a linear scheme, in `L_∞(𝕋^d)` and in `L_p(𝕋^d)` for every `0 < p ≤ ∞`. *Needs:*
-AS-A03, AS-A14; Mathlib `UnitAddTorus.mFourier`.
+ApproximationSpaces AS-A03, ApproximationSpaces AS-A14; Mathlib `UnitAddTorus.mFourier`.
 
 ### CA-C02 de la Vallée Poussin operators
 
@@ -363,7 +363,7 @@ Chapter 7, Theorem 2.3, for `p ≥ 1`; Storozhenko–Krotov–Oswald 1975, Theor
 Prove: `ω_r(f, 1/n)_p ≤ C n^{−r} (∑_{k=1}^n (k^r E_{k−1}(f)_p)^ρ / k)^{1/ρ}` for every `0 < p ≤ ∞`
 (DeVore–Lorentz, Chapter 7, Theorem 3.1, for `p ≥ 1`; Storozhenko–Krotov–Oswald 1975, Theorem 3.3,
 for `d = 1`, `r = 1`, `p < 1`; Kolomoitsev–Tikhonov, arXiv:1711.08163, Proposition 4.2, with the
-exponent `min(p, 2)`). *Needs:* CA-C03, AS-A02.
+exponent `min(p, 2)`). *Needs:* CA-C03, ApproximationSpaces AS-A02.
 
 ### CA-C06 Besov spaces of the torus
 
@@ -384,7 +384,7 @@ Prove: for `0 < α < 1`, `E_n(f)_∞ = O(n^{−α})` if and only if `f` is `α`-
 Prove: `E_n(f)_2² = ∑_{‖k‖_∞ ≥ n} |f̂(k)|²`; for `s > 0` and `0 < q ≤ ∞`, `f ∈ A^s_q(L_2, T)` if
 and only if `(2^{js} (∑_{2^{j−1} ≤ ‖k‖_∞ < 2^j} |f̂(k)|²)^{1/2})_j ∈ ℓ_q`; and for `s > 0`,
 `A^s_2 = {f : ∑_k (1 + |k|²)^s |f̂(k)|² < ∞}`, which for `d = 1` is Tau Ceti's
-`TauCeti.CircleSobolev s`. *Needs:* CA-C01, AS-A02, AS-A05; Mathlib `UnitAddTorus.mFourierBasis`;
+`TauCeti.CircleSobolev s`. *Needs:* CA-C01, ApproximationSpaces AS-A02, ApproximationSpaces AS-A05; Mathlib `UnitAddTorus.mFourierBasis`;
 Tau Ceti `TauCeti.CircleSobolev`.
 
 ### CA-C09 Realisation
@@ -511,7 +511,7 @@ Define, for `r ≥ 1`, `s > 0` and `0 < p, q ≤ ∞`, the space `B^s_{p,q,r}(I)
 
 Define `S^r_k`, the functions on `I` that are polynomials of degree less than `r` on each
 `[j 2^{−k}, (j + 1) 2^{−k})` and of class `C^{r−2}` on `I` (no condition for `r = 1`), and the
-linear scheme `A_0 = {0}`, `A_n = S^r_{⌊log₂ n⌋}`, in `L_∞(I)`. *Needs:* AS-A03, AS-A14; Mathlib
+linear scheme `A_0 = {0}`, `A_n = S^r_{⌊log₂ n⌋}`, in `L_∞(I)`. *Needs:* ApproximationSpaces AS-A03, ApproximationSpaces AS-A14; Mathlib
 `Polynomial`.
 
 ### CA-E03 B-splines

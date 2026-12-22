@@ -2,7 +2,7 @@ import Mathlib
 import TauCeti.Algebra.Lie.AdjointAction.InnerAutomorphismGroup
 import TauCeti.Algebra.Lie.AdjointAction.Regular
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Homogeneous
-import TauCeti.LinearAlgebra.SymmetricAlgebra.LieModule
+import TauCeti.LinearAlgebra.SymmetricAlgebra.Lie.Module
 import TauCeti.LinearAlgebra.RootSystem.DynkinType
 
 /-!
