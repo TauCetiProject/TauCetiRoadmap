@@ -3074,12 +3074,18 @@ sections = [
   "ClassicalGroups §3.3",
   "ClassicalGroups §3.4",
   "ClassicalGroups §3.5",
+  "ClassicalGroups §3.6",
   "ClassicalGroups §3A.1",
   "ClassicalGroups §3A.2",
   "ClassicalGroups §3A.3",
   "ClassicalGroups §4.1",
   "ClassicalGroups §4.2",
   "ClassicalGroups §4.3",
+  "ClassicalGroups §4.4",
+  "ClassicalGroups §4.5",
+  "ClassicalGroups §4.6",
+  "ClassicalGroups §4.7",
+  "ClassicalGroups §4.8",
   "ClassicalGroups §5.1",
   "ClassicalGroups §6.1",
   "ClassicalGroups §6.6",
@@ -3652,6 +3658,13 @@ sections = [
 ]
 
 [[area]]
+name = "SchemeKTheoryOperations"
+sections = [
+  "§6.2.1",
+  "§6.2.2",
+]
+
+[[area]]
 name = "SelmerIwasawaCohomology"
 sections = [
   "§0.5",
@@ -3939,6 +3952,27 @@ sections = [
   "§1.5",
   "§1.8",
   "§1.10",
+]
+
+[[area]]
+name = "SymmetricFunctions"
+sections = [
+  "§1.1",
+  "§1.2",
+  "§1.3",
+  "§1.4",
+  "§1.5",
+  "§1.6",
+  "§1.7",
+  "§2.1",
+  "§3.1",
+  "§3.2",
+  "§3.3",
+  "§4.1",
+  "§4.2",
+  "§4.3",
+  "§4.4",
+  "§4.5",
 ]
 
 [[area]]
