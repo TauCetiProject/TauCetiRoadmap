@@ -120,7 +120,8 @@ family (Mathlib `InnerProductSpace.gramSchmidtNormed`) is the standard basis: th
 the Lanczos matrix of size `n + 1` is `(e_i* J e_j) = J`. By KrylovMethodsAndOrthogonalPolynomials
 2.1 (`lanczos_spec`, part (d), with `k = n + 1 ≤ g`) this matrix is the Jacobi matrix of `μ` of size
 `n + 1`, which depends only on `μ`. The same holds for `J'`, so `J = J'`. (Gesztesy–Simon,
-Corollary 2.5 and §2; Tomei, Theorem 2.2.)
+Corollary 2.5 and §2; Tomei, Theorem 2.2.) Prior work: PaperLib and PolynomialRealizationsProgram
+prove this uniqueness with the measure given by its atoms and masses (Prior formalization).
 
 *Needs:* 1.1; KrylovMethodsAndOrthogonalPolynomials 1.1
 (`TauCetiRoadmap.KrylovMethodsAndOrthogonalPolynomials.spectralMeasure_spec`), 2.1
@@ -153,7 +154,8 @@ Jacobi matrix of `μ`, and its entries `√β_k` next to the diagonal are positi
 `‖b‖² = Σ w_i = 1`. For every polynomial `p`, `e₀* p(T) e₀ = (Q e₀)* p(A) (Q e₀) = b* p(A) b`, so
 the spectral measures of `(T, e₀)` and `(A, b)` have the same polynomial integrals; both are carried
 by the eigenvalues `t_i`, so they are equal. (de Boor–Golub, §§2–3, the Stieltjes procedure (3)–(4)
-on the inner product (5); Tomei, Theorem 2.2.)
+on the inner product (5); Tomei, Theorem 2.2.) Prior work: PolynomialRealizationsProgram proves
+this existence on its own carrier (Prior formalization).
 
 *Needs:* KrylovMethodsAndOrthogonalPolynomials 1.1
 (`TauCetiRoadmap.KrylovMethodsAndOrthogonalPolynomials.spectralMeasure_spec`), 2.1 (`lanczos_spec`);
@@ -197,7 +199,9 @@ of `X^n` gives `Σ w_i = 1`. By 1.3 some Jacobi `J` has `μ_J = Σ w_i δ_(λ_i)
 `Polynomial.eq_of_degree_sub_lt_of_eval_finset_eq`), so `χ_(J₁) = q`. For `n = 0` both statements
 are about `(λ_0)`. (de Boor–Golub, §3, Problem A, for the left principal submatrix; the reversal
 `R J R` of the Conventions turns one form into the other. Uniqueness is due to Hochstadt and
-existence to Gray–Wilson and Hald, as recorded there; Gesztesy–Simon, Corollary 2.5.)
+existence to Gray–Wilson and Hald, as recorded there; Gesztesy–Simon, Corollary 2.5.) Prior
+work: formal-papers-2021 proves the uniqueness half, with the last row and column deleted and
+nonzero off-diagonal entries of prescribed signs (Prior formalization).
 
 *Needs:* 1.1, 1.2, 1.3; Mathlib `Lagrange.basis`,
 `Polynomial.eq_of_degree_sub_lt_of_eval_finset_eq`.
@@ -298,7 +302,8 @@ which fixes the constant. *If.* If `w_λ = c/|χ_J′(λ)|`, the masses at `e_n`
 equal,
 `R J R` and `J` have the same spectral measure at `e₀`, and `R J R = J` by 1.2. For a symmetric
 `J`, `R J R = J` is `IsPersymmetric J`. (de Boor–Golub, Lemma 2 and §3, Problem C, for the "only
-if"; the converse is proved here.)
+if"; the converse is proved here.) Prior work: PolynomialRealizationsProgram proves both
+directions and PaperLib the "only if" (Prior formalization).
 
 *Needs:* 1.1, 1.2; SpecialFunctionsOrthogonalPolynomialsGeneral 1.3 (`charpoly_jacobiMatrix`).
 
@@ -319,7 +324,8 @@ Route. Let `p = ∏(X − λ_i)` and `c_i = |p′(λ_i)|⁻¹ / Σ_j |p′(λ_j)
 Jacobi `J` with `μ_J = Σ c_i δ_(λ_i)`; as in 2.1, `χ_J = p`, and by 3.1 `J` is persymmetric.
 *Uniqueness.* By 3.1 every persymmetric Jacobi `J` with `χ_J = p` has `μ_J = Σ c_i δ_(λ_i)`; 1.2
 concludes. (de Boor–Golub, §3, Problem C; uniqueness is due to Hochstadt and existence to Hald, as
-recorded there.)
+recorded there.) Prior work: PaperLib proves the uniqueness, and PolynomialRealizationsProgram
+existence and uniqueness for eigenvalues in `(−1, 1)` (Prior formalization).
 
 *Needs:* 1.2, 1.3, 2.1 (the identification `χ_J = p`), 3.1.
 
@@ -350,7 +356,9 @@ with derivative `Σ_(i<k) tr(J^i J′ J^(k−1−i)) = k tr(J^(k−1) J′)` (cy
 Newton's identities in characteristic `0` (Mathlib `MvPolynomial.mul_esymm_eq_sum`) express the
 coefficients of `χ_J` through these power sums. So `χ_(J t)` is constant. The argument uses no
 symmetry of `J`. (Tomei, §2.1, Proposition 1 and the Lax-pair computation before it, for symmetric
-matrices; proved here for all square matrices.)
+matrices; proved here for all square matrices.) Prior work: formal-papers-2023 proves the
+statement for Lax pairs whose first matrix is Hermitian at every time, and formal-papers-2021 the
+constancy of `tr J(t)^k` along the periodic Toda flow (Prior formalization).
 
 *Needs:* Mathlib `Matrix.trace_eq_sum_roots_charpoly`, `MvPolynomial.mul_esymm_eq_sum`.
 
@@ -447,7 +455,9 @@ Layers 1 and 4.1–4.3 as stated; KrylovMethodsAndOrthogonalPolynomials 1.1; Mat
 (1.2–1.3),
 the two-spectra and mixed-data theorems (2.1–2.2), the persymmetric problem (3.1–3.2), and the
 Toda flow: isospectrality, Moser's evolution of the spectral measure, global existence and sorting
-(4.1–4.4).
+(4.1–4.4). Outside Lean developments prove 1.2, 1.3, 3.1 and 3.2 and parts of 2.1 and 4.1 on
+their own carriers (Prior formalization below); here they are stated for the spectral measure of
+KrylovMethodsAndOrthogonalPolynomials, from which the other layers are built.
 
 **Taken from other roadmaps.** SpecialFunctionsOrthogonalPolynomialsGeneral (by another
 contributor) owns the tridiagonal matrix `jacobiMatrix` of a recurrence, copied verbatim, and its
@@ -466,8 +476,49 @@ problems. Not treated: infinite Jacobi matrices and their spectral measures, per
 matrices, the Kac–van Moerbeke lattice, the continuous dependence of `J` on the data, and the
 scattering map of the Toda flow.
 
-**Prior formalization.** The public Lean developments below touch these objects; none proves a
-target of this roadmap, and nothing is taken from them.
+**Prior formalization.** The first three public Lean developments below prove targets of this
+roadmap, without `sorry`; the others touch these objects without proving a target. Nothing is
+taken from any of them, and none is a supplier.
+
+- [formal-papers](https://github.com/google-deepmind/formal-papers) (Google DeepMind, PaperLib;
+  Apache-2.0). `PaperLib/Analysis/Matrix/JacobiSpectrum.lean` defines `Matrix.IsJacobiMatrix`
+  (real symmetric tridiagonal with positive superdiagonal) with its increasing eigenvalues and
+  normalized eigenvectors, and proves the endpoint formula `u_k(0) u_k(n) = a_1 ⋯ a_n / χ′(λ_k)`
+  (`IsJacobiMatrix.eigenvector_endpoint_prod`), an ingredient of 1.1 and 3.1. In
+  `PaperLib/Analysis/Matrix/PersymmetricJacobi.lean`:
+  `IsJacobiMatrix.eq_deBoorGolubMatrix_of_weights` reconstructs a Jacobi matrix from its
+  eigenvalues and any positive multiple of the squared first components of its eigenvectors,
+  which is 1.2 with the measure given by its atoms and masses;
+  `IsPersymmetricJacobiMatrix.orderedEigenvector_sq_zero_eq_div` is the "only if" of 3.1, with
+  the weight `∏_(i≠k) |λ_k − λ_i|⁻¹ = |χ′(λ_k)|⁻¹`; and `hochstadt_uniqueness_of_charpoly` is the
+  uniqueness half of 3.2. The file also proves Kay's criterion for perfect state transfer
+  (`IsJacobiMatrix.realizesPST_iff_isPersymmetric_and_gaps`), which this roadmap does not treat.
+- [PolynomialRealizationsProgram](https://github.com/dmivilensky/PolynomialRealizationsProgram)
+  (dmivilensky; no licence file or licence statement in the repository). Its Jacobi matrices are
+  `JacobiData` (diagonal entries and the squares `aSq` of the off-diagonal entries), and spectral
+  weights are read from a chosen orthogonal eigenbasis (`SpectralBasis`).
+  `chebyshev1/Background/FiniteFavard.lean` proves 1.3 (`finite_favard_exists`, which also gives
+  `χ_J = ∏(X − t_i)`) and 1.2 (`finite_favard_unique`, for a simple spectrum).
+  `chebyshev1/Jacobi/SpectralWeights.lean` proves 3.1 in both directions
+  (`JacobiData.persymmetric_iff_spectral_weights`, weights proportional to `1/|χ′(λ)|`), and
+  `jacobi/Finite/Persymmetric.lean` proves 3.2 (`exists_unique_persymmetric`) for eigenvalues in
+  the open interval `(−1, 1)`; the general case follows by an affine change of variable, which is
+  not stated there. The flow of `jacobi/Finite/ResolventLax.lean` and `FlowSorting.lean` is a
+  different flow from Toda's, with its own tilt and sorting.
+- [formal-papers-2021](https://github.com/google-deepmind/formal-papers-2021) (Google DeepMind;
+  Apache-2.0) and [formal-papers-2023](https://github.com/google-deepmind/formal-papers-2023)
+  (Google DeepMind; Apache-2.0). In the 2021 repository,
+  `arxiv/2106.01819/Papers/arxiv_2106_01819/TelescopicTraces.lean` proves the uniqueness half of
+  2.1 (`symTridiag_eq_of_topTwo_eigenvaluesInc_eq_of_signInd_eq`): two real symmetric tridiagonal
+  matrices with nonzero off-diagonal entries of the same signs, equal eigenvalues and equal
+  eigenvalues of the submatrix with the last row and column deleted are equal; the reversal of
+  the Conventions turns this into the first-deleted form.
+  `arxiv/2112.13721/Papers/arxiv_2112_13721/TodaLattice.lean` proves that `tr L(t)^k` is
+  constant along the periodic Toda flow (`hasDerivAt_toda_trace_pow_eq_zero`), the first step
+  of the route of 4.1. In the 2023 repository,
+  `arxiv/2307.15210/Papers/arxiv_2307_15210/HigherChargeScattering.lean` proves 4.1
+  for Lax pairs `L′ = [M, L]` of complex matrices with `L(t)` Hermitian for every `t`
+  (`isospectral_of_isHermitian_isLaxPair`); 4.1 here assumes no symmetry.
 
 - [spectral-eclipse-frontier](https://github.com/0thernes/spectral-eclipse-frontier) (A. S.
   Donahue; Apache-2.0; read at commit e86de26). In `lean/SpectralEclipse/Defs.lean` it defines a
@@ -495,6 +546,10 @@ target of this roadmap, and nothing is taken from them.
   satisfies a three-term recurrence with nonzero `β` (`favard_iff`,
   `MathlibExt/Algebra/Polynomial/FavardIff.lean`). Neither relates a Jacobi matrix to its
   spectral measure.
+
+New here: the weight formula 1.1, the existence half of 2.1, the mixed data 2.2, 4.1 for all
+real square matrices, and Moser's theorems 4.2–4.4 for the Toda flow; and 1.2–1.3 and 3.1–3.2
+stated for the spectral measure of KrylovMethodsAndOrthogonalPolynomials, as a `Measure`.
 
 ## Exact supplier contracts
 
