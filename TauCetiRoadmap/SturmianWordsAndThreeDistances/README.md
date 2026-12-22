@@ -27,6 +27,11 @@ The headline theorems are these.
   numbers of letters `1` differing by at most one) and not eventually periodic if and only if it is
   the lower or the upper mechanical word of some irrational slope `0 < α < 1` and some intercept.
 
+The first and the third headline are already proved in Lean outside Tau Ceti, for binary words
+and slopes in `(0, 1)`, in google-deepmind/formal-papers-2021 and RaggedR/continued-fractions
+(Prior formalization, under Scope and ownership); they are restated here on this roadmap's own
+definitions. The second, the factor–frequency theorem of Layer 3, is new here.
+
 The roadmap is a bridge between the three-distance theorem and the combinatorics of words. Tau
 Ceti's development of the rotations of the circle supplies the points `{kα}`, the multiset of the
 arcs they cut on the circle, and the three-distance theorem for these arcs; the frequency theorem
@@ -146,7 +151,9 @@ Prove `complexity_eq_add_one`: if `α` is irrational and `u` is `lowerMechanical
 `upperMechanical α ρ`, then `complexity u n = n + 1` for every `n`. Alessandri–Berthé state this
 for Sturmian codings, `0 < α < 1`, in §2.1, p. 7, after Lemma 1, by the interval description of the
 factors; the statement here holds for every irrational slope, by the route below, which uses no
-bound on `α`.
+bound on `α`. For irrational `0 < α < 1` and letters in `{0, 1}` the count is proved in Lean
+outside Tau Ceti (Prior formalization); the other slopes reduce to that case, since adding an
+integer `m` to `α` adds `m` to every letter.
 
 Route. *The step lemma.* For `t ∈ [0, 1)` let `wₜ` be the first `n` letters of
 `lowerMechanical α t`. With `Hₖ(t) = ⌊kα + t⌋ − ⌊kα⌋`, the sum of the first `k` letters of `wₜ` is
@@ -234,7 +241,9 @@ the nonempty sets `I(w)` of starting points, which are the `n + 1` arcs cut by
 `0, {1 − α}, …, {n(1 − α)}`, and the frequency of a factor is the length of its arc by uniform
 distribution (§2.1, pp. 6–8, Lemma 1 and the paragraphs before and after it; §2.3, p. 11). The
 statement here allows every real slope, with the complete route below, and is made with
-Tau Ceti's objects.
+Tau Ceti's objects. No Lean proof of the identification of the factors with the points `{−kα}`, or
+of their frequencies with the gaps, was found; the existence of the frequencies alone is proved
+outside for irrational slopes in `(0, 1)` (Prior formalization).
 
 Route. *Step lemma for every slope.* For `t ∈ [0, 1)` and `1 ≤ k ≤ n` put
 `Hₖ(t) = ⌊kα + t⌋ − ⌊kα⌋`; the sum of the first `k` letters of `wₜ` is `⌊kα⌋ + Hₖ(t)`, so `wₜ`
@@ -342,7 +351,9 @@ its number of letters `1`, and this is the balance of Alessandri–Berthé §2.1
 Prove `balanced_aperiodic_iff`: a word `u : ℕ → ℤ` takes only the values `0` and `1`, is balanced
 and is not eventually periodic if and only if `u` is `lowerMechanical α ρ` or `upperMechanical α ρ`
 for some irrational `α` with `0 < α < 1` and some real `ρ`. Alessandri–Berthé state the
-characterisation without proof (§2.1, p. 8); the proof is written here in full.
+characterisation without proof (§2.1, p. 8); the proof is written here in full. For words over
+`Bool` the characterisation is proved in Lean outside Tau Ceti, through the complexity `n + 1`
+(Prior formalization); the route below goes directly from balance to the slope and the intercept.
 
 Route, from the mechanical side. The letters are `0` and `1` by 1.1. The sum of the factor of
 length `n` at `i` is `⌊(i + n)α + ρ⌋ − ⌊iα + ρ⌋` (1.1), which lies in `{⌊nα⌋, ⌊nα⌋ + 1}`, so two
@@ -413,6 +424,44 @@ length `n` with the points `{−kα}`, `0 ≤ k ≤ n`, and of the frequencies o
 gaps of these points; the notions of occurrence count, frequency and balance for infinite words
 over `ℤ`; and the characterisation of the balanced binary words that are not eventually periodic
 as the mechanical words of irrational slope in `(0, 1)`.
+
+Prior formalization. Lean developments outside Tau Ceti already prove the first and the third
+headline (2.1 and 4.2) in the binary case; nothing is taken from them, and the definitions here are
+this roadmap's own.
+
+- google-deepmind/formal-papers-2021 (Apache-2.0), in its directory for arXiv 2103.13619
+  (`MechanicalWords.lean`, `SturmianAperiodic.lean`, `SturmianMorseHedlund.lean`), on words
+  `ℕ → Bool` (letter `true` where the integer letter is `1`) and on the factor complexity of
+  PaperLib's `InfiniteWord`. `isSturmianNatWord_lowerMechSeq` and
+  `isSturmianNatWord_upperMechSeq` give complexity `n + 1` for the lower and upper mechanical words
+  of every irrational slope in `(0, 1)` and every intercept: 2.1 for those slopes.
+  `isSturmianNatWord_iff_exists_irrational_mech` (complexity `n + 1` for every `n` if and only if
+  lower or upper mechanical of irrational slope in `(0, 1)` and intercept in `[0, 1)`) and
+  `isSturmianNatWord_iff_isBalancedNatWord_and_not_isEventuallyPeriodicOneSided` (complexity
+  `n + 1` if and only if balanced and not eventually periodic) together give 4.2 for words over
+  `Bool`, by a route through Morse–Hedlund rather than the direct one of 4.2.
+- RaggedR/continued-fractions (no licence file), `lean/Sturmian.lean`, on the codings of the
+  rotation by `α` with letters in `ℕ`, irrational `0 < α < 1`: `ncard_factors_code` and
+  `ncard_factors_codeUp` (complexity `n + 1` of the lower and upper codings: 2.1 for those slopes)
+  and `isSturmian_iff_mechanical` (a binary word has `n + 1` factors of each length `n ≥ 1` if and
+  only if it is such a coding). It does not treat balance.
+- google-deepmind/formal-papers (PaperLib, Apache-2.0), `PaperLib/Combinatorics/Words/`:
+  `InfiniteWord.morse_hedlund_oneSided` (Morse–Hedlund) and, in `SturmianWords.lean`, that a word of
+  complexity `n + 1` over a finite alphabet is balanced (`IsSturmianOneSided.isBalancedWord`) and
+  that a letter balanced in the sense of 4.1 has a frequency
+  (`exists_slope_and_frequency_of_isBalancedOnLetter`, the slope of step 1 of 4.2).
+- google-deepmind/formal-papers-2024 (Apache-2.0), directory for arXiv 2401.15736,
+  `StrictBoundary.lean`: `tendsto_cylinderCount_div_cylinderFreq` gives, for irrational slopes in
+  `(0, 1)` and the two-sided codings of that paper, the existence of the frequency of every
+  cylinder, with value the measure of the set of intercepts whose coding matches it. This is the
+  second assertion of 3.2 for those slopes, with the frequency as an integral rather than as a gap.
+
+New here: the factor–frequency theorem 3.2 as a whole, that is the identification of the factors of
+length `n` with the points `{−kα}`, `0 ≤ k ≤ n`, and of the multiset of their frequencies with
+`gaps (-α) (n + 1)`, for every real slope (rational slopes included), and with it the three-distance
+consequence for frequencies; the complexity `n + 1` for irrational slopes outside `(0, 1)`, a
+shift of letters from the known case; and the direct proof of 4.2 from balance, which uses neither
+complexity nor Morse–Hedlund.
 
 Stated elsewhere and used here, not restated:
 
