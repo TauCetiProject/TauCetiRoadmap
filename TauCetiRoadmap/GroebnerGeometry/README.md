@@ -154,7 +154,7 @@ statements:
 - *Transport.* For an injective `e : σ → τ` and monomial orders `m` on `σ` and `m'` on `τ` with
   `a ≼[m] b ↔ a.mapDomain e ≼[m'] b.mapDomain e`, renaming by `e` carries remainders to remainders
   and a Gröbner basis `G` of `I` to a Gröbner basis of `I.map (rename e)`. The converse direction,
-  contraction to the variables `e τ`, is the elimination theorem of §1.7.
+  contraction to the variables in `Set.range e`, is the elimination theorem of §1.7.
 - *Subsets and spans.* A subset `G ⊆ I` is a Gröbner basis of `I` if and only if it is a Gröbner
   basis of `Ideal.span G` and `Ideal.span G = I`, when its nonzero members have unit leading
   coefficients.
@@ -367,6 +367,56 @@ with extension, and the standard monomials of `I` and of its extension agree; an
 ideal of the extension of `I` is the extension of `weightInitialIdeal w I`. *Needs:* §§1.5, 1.9;
 Tau Ceti `TauCeti/RingTheory/MvPolynomial/Groebner/Map.lean`.
 
+### 1.11 Leading-term reduction and division chains
+
+Let `R` be a commutative ring, `σ` a finite type of variables, `m` a monomial order,
+and `G ⊆ MvPolynomial σ R` a finite set of nonzero monic polynomials. A division step on
+a pair of polynomials `(p,r)` is defined for `p ≠ 0`. Write `c x^a` for its leading
+term. For any `g ∈ G` with leading exponent `b ≤ a` componentwise, the step replaces
+`(p,r)` by `(p − c x^(a−b) g,r)`. If there is no such divisor, the step replaces
+it by `(p − c x^a,r + c x^a)`.
+
+Prove that every step strictly decreases the `withBotDegree` of `p` in the monomial
+order, so the step relation is well founded. Every maximal chain from `(f,0)` ends at
+`(0,r)` with `MonomialOrder.IsRemainder m f G r`, for every choice of divisor.
+For the division-representation part of this statement, accumulate the multiples of
+each divisor and prove the degree bounds at every step. For the support condition,
+each term transferred to `r` is indivisible by the leading monomials of `G`.
+When `G` is a Gröbner basis of `I`, §1.2 identifies all terminal remainders with
+the normal form and its standard-monomial coefficients with the quotient
+coordinates of `f`.
+
+*Needs:* §§1.1–1.2; Mathlib `MonomialOrder`, `MvPolynomial` and finite-support arithmetic;
+Tau Ceti `MonomialOrder.IsGroebnerBasis.isRemainder_iff_eq_normalForm` and
+`MonomialOrder.IsGroebnerBasis.basisQuotient_repr_mk`.
+
+**Checks.**
+
+- In lexicographic order `x > y`, dividing `x³ + y` by `{x² − y, y² − 1}` yields `xy + y`.
+  The pending leading term `xy` has no divisor and is moved to the remainder.
+- Over `ℤ` in the same lexicographic order, dividing `2x³` by `{x² − y}` gives `2xy`.
+- Division by `{1}` gives zero, and division by the empty set returns the dividend.
+
+### 1.12 Base change for monic Gröbner bases
+
+Let `φ : R →+* S` be a map of commutative rings with `S` nontrivial. If `G` is a Gröbner basis
+of `I` and every nonzero member of `G` is monic, its coefficientwise image is a Gröbner basis
+of the extended ideal. The nonzero basis elements retain their leading exponents, the standard
+monomials agree, and normal form commutes with the coefficient map. A reduced Gröbner basis
+maps to a reduced Gröbner basis. For a monic polynomial the coefficient at the leading exponent
+remains one and the support can only shrink. For the basis assertion, extend the standard-monomial
+basis of the quotient along `φ`, using the polynomial quotient base-change isomorphism. Division
+by the images of the basis elements produces a remainder supported on those standard monomials.
+In the extended ideal that remainder must vanish by linear independence. This also identifies
+the normal form after base change.
+
+*Needs:* §§1.1–1.2, §1.5; Mathlib `Module.Basis.baseChange`;
+Tau Ceti `Ideal.tensorQuotientMvPolynomialEquiv`.
+
+**Check.** The reduced Gröbner basis `{x + y}` for lexicographic order `x > y` over `ℤ`
+specializes to the reduced basis `{x + y}` over `𝔽₂`. The polynomial `2x + y` has a nonunit
+leading coefficient over `ℤ`, and its leading exponent changes under the same map.
+
 ### Examples
 
 The reduced basis `{x − y, y² − 1}` of §1.4; the standard monomials of `(x² − y)` for two orders
@@ -427,9 +477,10 @@ its monomials (`AddSubmonoid.isLocalization_addMonoidAlgebra_groupClosure`). Pro
 ### 2.3 Saturation and normalization
 
 Tau Ceti proves that monomials of the saturation are integral over `k[S]`
-(`AddMonoidAlgebra.isIntegralElem_single_one_iff`,
-`AddMonoidAlgebra.isIntegral_mapDomainRingHom_inclusion_nsmulSaturation`) and that an integrally
-closed `k[S]` forces `S` to be saturated in `L_S` (`AddSubmonoid.nsmulSaturation_inf_closure_eq`).
+(`AddMonoidHom.isIntegralElem_mapDomainRingHom_single_iff`,
+`AddSubmonoid.isIntegral_mapDomainRingHom_inclusion_nsmulSaturation`) and that an integrally
+closed `k[S]` forces `S` to be saturated in `L_S`
+(`AddSubmonoid.nsmulSaturation_inf_closure_eq_self_of_isIntegrallyClosed_addMonoidAlgebra`).
 Prove the converse and the identification of the normalization (Miller–Sturmfels, Definition 7.24
 and Proposition 7.25):
 
@@ -1310,6 +1361,10 @@ quasi-coherent algebras; ClassicalGroups Layer 6.
   specializes to the chart and exactness statements of §4.10.
 - FourManifolds consumes Layer 1's elimination and saturation (§1.7).
 - McKaySkewGroup §7.2 consumes Layer 1's standard monomials and normal forms (§1.2).
+- MultivariateSignDetermination §1.2 uses §1.11 to identify quotient coordinates
+  with the coefficients of a terminal remainder.
+- [ComprehensiveGroebnerSystemsAndCovers](../ComprehensiveGroebnerSystemsAndCovers/README.md)
+  uses §1.12 to specialize reduced monic bases on parameter charts.
 - TensorProductCombinatorics §1.5 consumes Layer 2's exponent monoid, generated lattice and
   cone, saturation and Gordan comparisons (§§2.1–2.3).
 - ReductiveGroups §10D consumes Layer 5's flag-minor algebra, its standard monomials and its
@@ -1341,6 +1396,8 @@ prove.
 
 Left to other roadmaps:
 
+- Parameter strata and the specialization of polynomial families over them belong to
+  [ComprehensiveGroebnerSystemsAndCovers](../ComprehensiveGroebnerSystemsAndCovers/README.md).
 - Identifications with Grassmannian and flag schemes, comparisons of sections and geometric Schubert
   ideals are SchubertGeometry's (Layer 6); they consume the polynomial results of Layer 5. No
   identification of a scheme with a homogeneous space is an input to this roadmap, and no Schubert or
@@ -1379,6 +1436,9 @@ Other roadmaps cite sections of this roadmap by the labels of its former numberi
   `MvPolynomial.renameEquiv`, `MvPolynomial.aeval`, `MvPolynomial.weightedHomogeneousComponent`,
   `MvPolynomial.weightedTotalDegree`, `MvPolynomial.weightedHomogeneousSubmodule`, `Finsupp.weight`,
   ideals, spans and quotients, and the Hilbert basis theorem.
+- **Extension of a basis.** `Module.Basis.baseChange` from
+  `Mathlib/LinearAlgebra/TensorProduct/Basis.lean` supplies the basis of the scalar extension
+  in §1.12.
 - **Monoid algebras and toric comparisons.** `AddMonoidAlgebra`, `AddMonoidAlgebra.single`,
   `AddMonoidAlgebra.mapDomainAlgHom`, `AddMonoidAlgebra.tensorEquiv`,
   `AddMonoidAlgebra.toMultiplicativeAlgEquiv`, `AddMonoidAlgebra.scalarTensorEquiv`,
@@ -1400,6 +1460,9 @@ in Mathlib would replace the corresponding Tau Ceti one.
 
 ### From Tau Ceti
 
+- **Base change of polynomial quotients.** `Ideal.tensorQuotientMvPolynomialEquiv` from
+  `TauCeti/RingTheory/MvPolynomial/Quotient/Basic.lean` identifies the scalar extension of the
+  quotient with the polynomial quotient by the extended ideal in §1.12.
 - **Gröbner bases** (`TauCeti/RingTheory/MvPolynomial/Groebner/`, namespace `MonomialOrder`):
   `IsRemainder`, `IsGroebnerBasis`, `exists_isRemainder`, `isGroebnerBasis_self`,
   `IsGroebnerBasis.mono`, `isGroebnerBasis_sdiff_singleton_zero`, `IsGroebnerBasis.ideal_eq_span`,
@@ -1434,9 +1497,9 @@ in Mathlib would replace the corresponding Tau Ceti one.
   `MonomialOrder.card_standardMonomials_toricIdeal`; `Submonoid.instUniqueProds`,
   `AddMonoidAlgebra.unitsEquiv`, `AddMonoidAlgebra.isUnit_iff_exists_single_neg_mem`,
   `AddSubmonoid.isLocalization_addMonoidAlgebra_groupClosure`, `AddSubmonoid.nsmulSaturation`,
-  `AddMonoidAlgebra.isIntegralElem_single_one_iff`,
-  `AddMonoidAlgebra.isIntegral_mapDomainRingHom_inclusion_nsmulSaturation`,
-  `AddSubmonoid.nsmulSaturation_inf_closure_eq`.
+  `AddMonoidHom.isIntegralElem_mapDomainRingHom_single_iff`,
+  `AddSubmonoid.isIntegral_mapDomainRingHom_inclusion_nsmulSaturation`,
+  `AddSubmonoid.nsmulSaturation_inf_closure_eq_self_of_isIntegrallyClosed_addMonoidAlgebra`.
 - **Toric geometry** (the carriers of AnalyticToricGeometry Layer 0): `TauCeti.Toric.IsIntegralLattice`,
   `TauCeti.Toric.dualSemigroup`, `TauCeti.Toric.IsToricCone.fg_dualSemigroup`,
   `TauCeti.Toric.affineToricScheme`, `TauCeti.Toric.denseTorusScheme`, the face localizations of

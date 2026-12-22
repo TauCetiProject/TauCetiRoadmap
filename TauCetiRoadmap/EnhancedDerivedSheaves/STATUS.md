@@ -1,48 +1,64 @@
-<!--tauceti-status:v1 {"roadmap":"EnhancedDerivedSheaves","to_sha":"2843bb3f0450e701334fe1dddc734c847d207883","ts":"2026-12-09T17:58:42Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer E0","remaining":"finality composition and colimit test, stable fibre calculus, coherent representables, coherent-nerve and shift-cone comparisons, coCartesian limit comparison, presentability","state":"partial"},{"id":"Layer 0","remaining":"the enhanced module-sheaf category, derived tensor-Hom, derived limits, completion comparison, functor coherence","state":"partial"},{"id":"Layer E1","remaining":"packaged enhancedDerived with stability and presentability, operations, Koszul realization, Dqc, perfect pushforward, almost etale step and Tor bound of E1.6","state":"partial"},{"id":"Layer E3","state":"untouched"},{"id":"Layer E2","remaining":"coherent derived towers and Rlim, stable pro-zero towers, the multiplicative lim1 part","state":"partial"},{"id":"Layer E5","state":"untouched"},{"id":"Layer E4","remaining":"derived complete sheaves, the completion reflector, Koszul towers and regular ideals, completed tensor, coefficient reconstruction","state":"partial"}],"readme_sha":"a80f48c8be2fb21ddf4f473625dccd39e421997ba96aca18335415d982c8bd53","roadmap":"EnhancedDerivedSheaves","to_sha":"2843bb3f0450e701334fe1dddc734c847d207883"}-->
+<!--tauceti-status:v1 {"roadmap":"EnhancedDerivedSheaves","to_sha":"02914fb202af6e52004f565026b67287c163bdb3","ts":"2026-12-21T17:13:38Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer E0","remaining":"dg-nerve cone squares as pushouts and the shift–cone comparison, fibre/cofibre functors and exactness, final composition and converse, coherent nerve, presentability","state":"partial"},{"id":"Layer 0","remaining":"etale derived tensor and invertible-object checks, enhanced module-sheaf category, coherent tensor-Hom, derived limits of sheaves, completion comparison, functor coherence","state":"partial"},{"id":"Layer E1","remaining":"packaged enhancedDerived with stability, operations, Koszul realization, Dqc, perfect pushforward, almost etale step and Tor bound of E1.6","state":"partial"},{"id":"Layer E3","state":"untouched"},{"id":"Layer E2","remaining":"coherent derived tower limits, stable pro-isomorphisms and the Amitsur check, the multiplicative lim1 and filtration targets","state":"partial"},{"id":"Layer E5","remaining":"modules LMod_A(M), extension of scalars, envelope, cuts, monoidal localization, stable monoidal structures, monadicity, bar resolutions","state":"partial"},{"id":"Layer E4","remaining":"derived complete sheaves, the completion reflector, Koszul towers and regular ideals, completed tensor, coefficient reconstruction","state":"partial"}],"readme_sha":"26b0022dcc824ed23432e443634d6d5daa828319a1c2582052f807cb6fd5d7a1","roadmap":"EnhancedDerivedSheaves","to_sha":"02914fb202af6e52004f565026b67287c163bdb3"}-->
 # Status: EnhancedDerivedSheaves
 
-This file documents the status of the EnhancedDerivedSheaves roadmap up until `2843bb3` (2026-12-09T17:58:42Z). There may have been subsequent updates.
+This file documents the status of the EnhancedDerivedSheaves roadmap up until `02914fb` (2026-12-21T17:13:38Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** No layer is complete. In E0, the dg nerve is a quasicategory with known homotopy category and mapping spaces, and quasicategories now have colimits across pushouts of shapes. Layer 0 and E1 have the injective model structure, functorial K-injective replacement and a K-injective model of the derived category, and Kunz's theorem is proved in both directions. The enhanced derived category has not been packaged with its stability or presentability. E3 and E5:abstract are untouched.
+**At a glance.** No layer is complete. E0 is the most developed. It has the dg nerve with its mapping spaces, colimits built from pushouts and coproducts, invariance of colimits along final maps, and the fibre–cofibre calculus of stable quasicategories on homotopy categories. E5:abstract now has algebras over arbitrary ∞-operads and left-tensored quasicategories, but no modules. Layer 0 and E1 have the injective model structure, a K-injective model of the derived category, Kunz's theorem and invertible objects. The dg nerve has not been proved stable, the enhanced derived category has not been packaged, and E3 has not begun.
 
 ### Named results
 
-- **Kunz's theorem** — a Noetherian ring of characteristic p is regular exactly when its Frobenius is flat ([`isRegularRing_iff_flat_frobenius`](https://taucetiproject.org/docs/TauCeti/RingTheory/RegularLocalRing/Kunz.html#TauCeti.isRegularRing_iff_flat_frobenius)). The converse follows Bhatt–Scholze through perfection, completion and a Cohen presentation.
-- **The injective model structure** — for a Grothendieck abelian category, unbounded cochain complexes form a cofibrantly generated model category. Its weak equivalences are the quasi-isomorphisms and its fibrant objects are the K-injective complexes of injectives ([`modelCategoryInjective.instModelCategory`](https://taucetiproject.org/docs/TauCeti/Algebra/Homology/ModelCategory/KInjective/ModelStructure.html#CochainComplex.modelCategoryInjective.instModelCategory)). It gives [functorial K-injective replacement](https://taucetiproject.org/docs/TauCeti/Algebra/Homology/ModelCategory/KInjective/Resolution.html#TauCeti.injectiveReplacement) without any boundedness assumption.
-- **K-injective complexes model the derived category** — the homotopy category of the dg nerve of K-injective complexes is the derived category ([`KInjectiveDGCategory.dgNerveHomotopyCategoryEquiv`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/DG/CochainComplex/KInjective.html#TauCeti.KInjectiveDGCategory.dgNerveHomotopyCategoryEquiv)). The map from complexes [sends exactly the quasi-isomorphisms to equivalences](https://taucetiproject.org/docs/TauCeti/CategoryTheory/DG/CochainComplex/Localization.html#TauCeti.KInjectiveDGCategory.isEquivalence_edgeMk_map_fromNerve_iff), and higher homotopy groups of its mapping spaces are [derived maps into negative shifts](https://taucetiproject.org/docs/TauCeti/CategoryTheory/DG/CochainComplex/KInjective.html#TauCeti.KInjectiveDGCategory.rightMappingSpacePiAddEquiv).
-- **The dg nerve is a quasicategory** — every inner horn in the differential graded nerve has a filler ([`dgNerve.quasicategory`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/DGNerve/Quasicategory.html#TauCeti.dgNerve.quasicategory)), and its homotopy category is H⁰(C) ([`dgNerve.homotopyCategoryEquiv`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/DGNerve/HomotopyCategory.html#TauCeti.dgNerve.homotopyCategoryEquiv)).
-- **Colimits across a pushout of shapes** — for a diagram in a quasicategory indexed by `B ⨿_A D`, colimits are glued from colimits over the pieces (HTT Proposition 4.4.2.2, [`ComparisonSpan.exists_isColimit_iff`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Quasicategory/Limit/ShapePushout.html#SSet.coslice.ComparisonSpan.exists_isColimit_iff)). The library also has the dual for limits and the case of attaching a simplex.
+- **Kunz's theorem**: a Noetherian ring of characteristic p is regular exactly when its Frobenius is flat ([`isRegularRing_iff_flat_frobenius`](https://taucetiproject.org/docs/TauCeti/RingTheory/RegularLocalRing/Kunz.html#TauCeti.isRegularRing_iff_flat_frobenius)).
+- **K-injective complexes model the derived category**: the homotopy category of the dg nerve of K-injective complexes is the derived category ([`KInjectiveDGCategory.dgNerveHomotopyCategoryEquiv`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/DG/CochainComplex/KInjective.html#TauCeti.KInjectiveDGCategory.dgNerveHomotopyCategoryEquiv)), and the higher homotopy groups of its mapping spaces are derived maps into negative shifts.
+- **Colimits from pushouts and coproducts** (HTT 4.4.2.6): a quasicategory with pushouts and `w`-small coproducts has all colimits of size `w` ([`hasColimitsOfSize_of_pushouts_and_coproducts`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Quasicategory/Limit/SkeletalColimits.html#SSet.hasColimitsOfSize_of_pushouts_and_coproducts)). It combines [gluing across a pushout of shapes](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Quasicategory/Limit/ShapePushout.html#SSet.coslice.ComparisonSpan.exists_isColimit_iff) (HTT 4.4.2.2) with colimits along exhaustive filtrations.
+- **Colimits are invariant along final maps** (HTT 4.1.1.8): a cocone is a colimit exactly when its restriction along a final map is ([`isColimit_map_iff_of_isFinal`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Quasicategory/Final/Colimit.html#SSet.coslice.isColimit_map_iff_of_isFinal)).
+- **The suspension equivalence**: in a stable quasicategory, suspension and loop are inverse equivalences of the homotopy category ([`HomotopyCategory.suspensionEquivalence`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Quasicategory/Stable/Suspension.html#SSet.HomotopyCategory.suspensionEquivalence)), which then carries an integer shift.
 
 ### Notable definitions and infrastructure
 
-- [**The simplicial enrichment of a dg category**](https://taucetiproject.org/docs/TauCeti/CategoryTheory/DG/Simplicial.html#TauCeti.DGSimplicialCategory) is built from the lax monoidal Dold–Kan functor and is locally Kan. It is the input to the homotopy-coherent nerve comparison.
-- **Dold–Kan descriptions of both mapping spaces of the dg nerve**: the [right](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/DGNerve/RightMappingSpace.html#TauCeti.dgNerve.rightMappingSpaceIsoCochainToSSet) and, through the opposite dg category, the [left](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/DGNerve/LeftMappingSpace.html#TauCeti.dgNerve.leftMappingSpaceIsoCochainToSSet). Each is the Dold–Kan construction on the good truncation of the Hom complex.
-- [**The quasicategory of spaces**](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Quasicategory/Spaces/Basic.html#SSet.spaces.quasicategory) comes with [a fully faithful inclusion into Cat∞](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Quasicategory/Spaces/CatInfty.html#SSet.isFullyFaithful_spacesToCatInfty). Coherent representables will take values here.
+- [**Stable quasicategories**](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Quasicategory/Stable.html#SSet.IsStable) have fibre and cofibre squares that exist, are unique up to homotopy, and coincide. A [recognition criterion](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Quasicategory/Stable.html#SSet.IsStable.of_exists_isLimit_of_exists_isColimit) asks only for pullbacks, pushouts and their agreement; the dg nerve is meant to qualify through it.
+- [**Algebras over an ∞-operad**](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Quasicategory/InfinityOperad/RelativeAlgebras.html#SSet.InfinityOperad.algebras) are the sections of an O-monoidal quasicategory that preserve inert edges. Commutative and [associative](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Quasicategory/InfinityOperad/Algebras.html#SSet.InfinityOperad.assocAlgebras) algebras are special cases, each with a forgetful functor.
+- [**Left-tensored quasicategories**](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Quasicategory/LeftTensored.html#SSet.LeftTensoredQuasicategory) over LM, together with the quasicategory of [linear functors](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Quasicategory/LinearFunctors.html#SSet.linearFunctors), are the setting in which modules over an algebra and extension of scalars are to be built.
 
 ### Roadmap coverage
 
-- **E0 is partial.** In place: the dg nerve with its homotopy category, its mapping spaces, its enrichment and full subcategories; final maps with nerve comparison and invariance under trivial fibrations; coCartesian sections; κ-filtered colimits; Spaces inside Cat∞. Also in place: the [join associator](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/SimplicialSet/Join/Associator.html#SSet.join.associator), iterated slices, and colimits and limits across pushouts of shapes. Missing:
-  - the colimit characterization and composition of final maps;
-  - stable fibre calculus and coherent representables;
+- **E0 is partial.** It has:
+  - the dg nerve with its mapping spaces and enrichment;
+  - final maps with colimit invariance;
+  - colimits over pushout, finite and filtered shapes, and colimits from pushouts and coproducts;
+  - conservativity;
+  - stable quasicategories with fibres, cofibres and the suspension equivalence on homotopy categories.
+
+  In the K-injective dg nerve, zero vertices are the acyclic complexes, and the cone square is a cofibre square exactly when it is a pushout, which is unproved.
+
+  Missing:
+  - general composition of final maps and the converse colimit test;
+  - fibre and cofibre functors and exactness;
+  - coherent representables;
   - the coherent-nerve and shift–cone comparisons;
-  - the limit comparison for coCartesian sections;
   - presentability.
-- **Layer 0 is partial.** Replacements exist. The enhanced sheaf category, derived tensor–Hom, derived limits, the completion comparison and functor coherence do not.
-- **E1 is partial.** For the K-injective model, quasi-isomorphism detection, the mapping-space formula and shift compatibility hold. E1.7 is done, and E1.6 is done except for the almost étale step and the intrinsic Tor bound. Not started: the packaged enhancement with stability and presentability, the operations, Koszul realization, Dqc and perfect pushforward.
-- **E2:towers is partial.** It has only ordinary pro-zero theory and `1 − s`. The README's separate repleteness layer has countable products of epimorphisms and exactness of countable products in replete abelian categories.
-- **E4 is partial.** It has only its point-site [derived-completeness predicate](https://taucetiproject.org/docs/TauCeti/RingTheory/AdicCompletion/DerivedComplete/Module.html#TauCeti.IsDerivedComplete).
-- **E3 and E5:abstract are untouched.**
+- **E5:abstract is partial.** Done:
+  - O-monoidal quasicategories with lax and strong functors;
+  - commutative, associative and general operadic algebras;
+  - left-tensored quasicategories with linear functors.
+
+  Missing:
+  - modules `LMod_A(M)` and extension of scalars;
+  - the envelope and the cuts construction;
+  - monoidal localization and stable monoidal structures;
+  - monadicity and bar resolutions.
+- **Layer 0, E1, E2:towers and E4 are unchanged.** Layer 0 has the replacements, a derived tensor–Hom adjunction and invertible objects, but not the étale checks. E1 has E1.7, most of E1.6 and the K-injective model, but no packaged enhancement, operations, Dqc or perfect pushforward. E2:towers has pro-zero and stably pro-zero diagrams. E4 has only point-site derived completion.
+- **E3 is untouched.** Neither relative left Kan extension nor finality of a terminal fibre is in the tree.
 
 ## The frontier
 
-- **Stability and the shift–cone comparison** (`dgNerve_shift_cone_comparison`). The zero object, the shift on homotopy categories and the candidate [cone squares](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/DGNerve/ConeSquare/KInjective.html#TauCeti.KInjectiveDGCategory.mappingConeSquare) exist. It remains to prove that these squares are pushouts and pullbacks, and to match the induced triangles with Mathlib's signs.
-- **The enhanced derived category** (`enhancedDerived`). The map from complexes, its essential surjectivity and quasi-isomorphism detection exist. What remains is the equivalence with the supplied enhancement for module sheaves, together with stability.
-- **Finality** (`isFinal_comp`, `isFinal_iff_colimit`). Final maps, their nerve comparison and cancellation along trivial fibrations exist. Composition in general and the colimit characterization through Theorem A do not.
-- **The homotopy-coherent nerve comparison** (`dgNerve_coherentNerveEquivalence`). Both sides exist. What remains is the map θ and the proof that it is a categorical equivalence.
-- **The intrinsic Tor bound for perfect rings** (`perfect_torDimension_le_two_mul_dim`). This needs the almost étale normalization and diagonal retraction, which depend on PerfectoidSpaces' almost-algebra layers.
+- **Stability of the dg nerve** (`dgNerve_shift_cone_comparison`). The stability criterion, pointedness and the reduction from cofibre squares to pushouts are in place. What remains is to prove that the K-injective cone squares are pushouts, identify Σ with `[1]`, and match signs with Mathlib's triangles.
+- **Modules and extension of scalars** (*leftModuleObjects*, *extensionScalars*). Left-tensored quasicategories and linear functors are ready. `LMod_A(M)`, the bar-construction formula for extension of scalars and `Mod_A(C)` are not yet in the tree, and neither is *assCuts*.
+- **The triangulated homotopy category** (HA 1.1.2.14). The shift and the zero object exist. Distinguished triangles, the quasicategory-level fibre and cofibre functors and `stable_exact_iff` do not.
+- **Stable pro-isomorphisms** (*IsStableProZero*, second half). Fibres now exist, so the definition through the fibre tower is unblocked. The A-linear Amitsur version and the `ℚ[t]` non-example also remain.
+- **Finality** (`isFinal_comp`, `isFinal_iff_colimit`). General composition and the converse colimit characterisation are open.

@@ -1,34 +1,53 @@
-<!--tauceti-status:v1 {"roadmap":"CurvesOverFiniteFields","to_sha":"c84fe6f2cfb75293a286f59ab843813772f665d4","ts":"2026-12-06T04:36:03Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"rest of §1.1 (root count, q = 1 Kronecker case, q from constant term), then §§1.2–1.11 from closure and finiteness to point counts","state":"partial"},{"id":"Layer 2","remaining":"define P_F as reverse L_F and prove symmetry, roots and point counts; needs FunctionFieldArithmetic §5.3 and §1.4","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"}],"readme_sha":"ff6a15b9185b13db9be8203bf8efb509ad5a47cd3c862b6d266f86013ec317a2","roadmap":"CurvesOverFiniteFields","to_sha":"c84fe6f2cfb75293a286f59ab843813772f665d4"}-->
+<!--tauceti-status:v1 {"roadmap":"CurvesOverFiniteFields","to_sha":"2e5ce2b8d1db4312b184b42c5ee179ba0461e696","ts":"2026-12-13T16:46:42Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"§§1.5, 1.6, 1.8, 1.9, 1.11; §1.3 for IsWeilPolynomial; §1.4 root symmetry and prefix; §1.7 supersingular case; §1.10 twists and Weil roots","state":"partial"},{"id":"Layer 2","remaining":"define P_F as reverse L_F with symmetry, roots and point counts; needs FunctionFieldArithmetic §5.3","state":"untouched"},{"id":"Layer 3","remaining":"RH as IsWeilPolynomial q P_F and the Serre and Ihara bounds; needs Layer 2 and FunctionFieldArithmetic §5.4","state":"untouched"},{"id":"Layer 4","remaining":"§4.3 minimal-polynomial form, and the elliptic-curve comparisons of §§4.1–4.2","state":"partial"}],"readme_sha":"ff6a15b9185b13db9be8203bf8efb509ad5a47cd3c862b6d266f86013ec317a2","roadmap":"CurvesOverFiniteFields","to_sha":"2e5ce2b8d1db4312b184b42c5ee179ba0461e696"}-->
 # Status: CurvesOverFiniteFields
 
-This file documents the status of the CurvesOverFiniteFields roadmap up until `c84fe6f` (2026-12-06T04:36:03Z). There may have been subsequent updates.
+This file documents the status of the CurvesOverFiniteFields roadmap up until `2e5ce2b` (2026-12-13T16:46:42Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** The roadmap has just begun: Layer 1, the combinatorics of Weil polynomials on `ℤ[T]`, has its defining predicate and part of the §1.1 API, and nothing else in Layer 1 is done. Layers 2–4 (the Weil polynomial of a function field, the Riemann hypothesis in Weil-polynomial form with the Serre and Ihara bounds, and the comparison contracts) have not started.
+**At a glance.** Layer 1, the combinatorics of Weil polynomials on `ℤ[T]`, is well under way. Its basic API, the real Weil polynomial criterion, Weil powers and Frobenius angles are in place. The `±√q` dictionary, Newton polygons, number fields, factorization predicates and point counts have not begun. Layers 2 and 3, which need the function-field `L`-polynomial, have not started. Of Layer 4 only the comparison with Weil numbers is done.
 
 ### Named results
 
-**The Weil-number characterisation of Weil polynomials** — for `q > 1`, a monic integer polynomial is a Weil `q`-polynomial exactly when each of its complex roots is a Weil number of weight one, which ties this roadmap's predicate to the scalar purity notion of the Deligne-weights library ([`isWeilPolynomial_iff_isWeilNumber_of_one_lt`](https://taucetiproject.org/docs/TauCeti/NumberTheory/WeilPolynomial/Basic.html#TauCeti.isWeilPolynomial_iff_isWeilNumber_of_one_lt)).
+**Kronecker's theorem for Weil polynomials**: the Weil `1`-polynomials, the monic integer polynomials whose roots all lie on the unit circle, are exactly the products of cyclotomic polynomials ([`isWeilPolynomial_one_iff_exists_eq_prod_cyclotomic`](https://taucetiproject.org/docs/TauCeti/NumberTheory/WeilPolynomial/Cyclotomic.html#TauCeti.isWeilPolynomial_one_iff_exists_eq_prod_cyclotomic)).
 
-**Integrality of Weil roots** — every complex root of a Weil polynomial is an algebraic integer ([`IsWeilPolynomial.isIntegral_of_mem_aroots`](https://taucetiproject.org/docs/TauCeti/NumberTheory/WeilPolynomial/Basic.html#TauCeti.IsWeilPolynomial.isIntegral_of_mem_aroots)); its companion shows the roots are nonzero once `1 ≤ q` ([`IsWeilPolynomial.ne_zero_of_mem_aroots`](https://taucetiproject.org/docs/TauCeti/NumberTheory/WeilPolynomial/Basic.html#TauCeti.IsWeilPolynomial.ne_zero_of_mem_aroots)).
+**The real Weil polynomial criterion**: for `q > 0`, a monic `q`-symmetric polynomial of genus `g` is a Weil `q`-polynomial exactly when all the roots of its real Weil polynomial are real and lie in `[−2√q, 2√q]` ([`isWeilPolynomial_iff_realWeilPolynomial`](https://taucetiproject.org/docs/TauCeti/NumberTheory/WeilPolynomial/RealWeil.html#TauCeti.isWeilPolynomial_iff_realWeilPolynomial)).
+**Weil powers preserve Weilness**: for `r > 0`, the `r`-th Weil power of a monic integer polynomial is a Weil `q^r`-polynomial exactly when the polynomial is a Weil `q`-polynomial ([`isWeilPolynomial_weilPower_iff`](https://taucetiproject.org/docs/TauCeti/NumberTheory/WeilPolynomial/Power.html#TauCeti.isWeilPolynomial_weilPower_iff)).
+
+**Frobenius angles determine the polynomial**: a Weil `q`-polynomial is recovered from `q` and its Frobenius angles ([`IsWeilPolynomial.eq_of_frobeniusAngles_eq`](https://taucetiproject.org/docs/TauCeti/NumberTheory/WeilPolynomial/FrobeniusAngle.html#TauCeti.IsWeilPolynomial.eq_of_frobeniusAngles_eq)).
+
+**The Weil-number characterisation**: for `q > 1`, a polynomial is a Weil `q`-polynomial exactly when it is monic and each of its complex roots is a Weil number of weight one. This links the roadmap's predicate to the Deligne-weights library ([`isWeilPolynomial_iff_isWeilNumber_of_one_lt`](https://taucetiproject.org/docs/TauCeti/NumberTheory/WeilPolynomial/Basic.html#TauCeti.isWeilPolynomial_iff_isWeilNumber_of_one_lt)).
 
 ### Notable definitions and infrastructure
 
-**Weil `q`-polynomials** — the predicate [`IsWeilPolynomial`](https://taucetiproject.org/docs/TauCeti/NumberTheory/WeilPolynomial/Basic.html#TauCeti.IsWeilPolynomial): monic over `ℤ` with every complex root of modulus `√q`, allowing odd degree and real roots `±√q` and carrying no symmetry condition, as convention 7 of the roadmap prescribes. Every later layer is phrased in terms of it; [`isWeilPolynomial_iff`](https://taucetiproject.org/docs/TauCeti/NumberTheory/WeilPolynomial/Basic.html#TauCeti.isWeilPolynomial_iff) unpacks it to the two defining conditions (TauCeti#54159).
+**Weil `q`-polynomials**: the predicate [`IsWeilPolynomial`](https://taucetiproject.org/docs/TauCeti/NumberTheory/WeilPolynomial/Basic.html#TauCeti.IsWeilPolynomial) asks for a monic integer polynomial whose complex roots all have modulus `√q`. Odd degree is allowed and no symmetry is imposed. Every later layer is phrased in terms of it.
+
+**The real Weil polynomial and the Weil lift**: [`realWeilPolynomial`](https://taucetiproject.org/docs/TauCeti/NumberTheory/WeilPolynomial/Symmetric.html#TauCeti.realWeilPolynomial) is built from Dickson polynomials with parameter `q`, and [`weilLift`](https://taucetiproject.org/docs/TauCeti/NumberTheory/WeilPolynomial/Lift.html#TauCeti.weilLift) inverts it. Together they convert questions about symmetric polynomials of degree `2g` into questions about real-rooted polynomials of degree `g`, with no division by `T`.
+
+**Weil powers and power sums**: [`weilPower`](https://taucetiproject.org/docs/TauCeti/NumberTheory/WeilPolynomial/Power.html#TauCeti.weilPower) and `weilPowerSum` are the characteristic polynomial and the trace of `root^r` on `AdjoinRoot P`. They also come in companion-matrix and resultant forms, and satisfy the identity relating them to the product over the `r`-th roots of unity. They are what the point counts of §1.11 are built from.
 
 ### Roadmap coverage
 
-Layer 1 is partial. Within §1.1, the predicate, root integrality, nonvanishing of roots for `1 ≤ q`, and the comparison with Deligne's Weil numbers are done. Not yet proved: nonvanishing of `P`, the count of complex roots, the `q = 1` case (products of cyclotomic polynomials), and the recovery of `q` from the constant term. §§1.2–1.11 are untouched: closure properties, finiteness, symmetry and the real Weil polynomial, the `±√q` dictionary, Newton polygons and `p`-rank, Frobenius angles, the number field and Galois group, factorization, Weil powers, and point counts. Layers 2, 3 and 4 are untouched; no files exist yet under the suggested `FunctionField/Zeta/` home.
+**Layer 1 is partial.**
+- **Done:** §1.1 and the product and monic-divisor closure of §1.2. The statement about irreducible factors over `ℚ` follows from these but is not stated separately.
+- **§1.4:** symmetry, the real Weil polynomial and the criterion are done. Still missing are the root symmetry `α ↦ q/α`, the description of the roots of `h_P` as `α + q/α`, and the intrinsic label prefix.
+- **§1.3:** the Mahler-measure identity is here, and a general finiteness theorem exists in the tree as [`Polynomial.finite_monic_norm_aroots_eq`](https://taucetiproject.org/docs/TauCeti/NumberTheory/MahlerMeasure.html#Polynomial.finite_monic_norm_aroots_eq). It is not restated for `IsWeilPolynomial`, and the coefficient bounds were not found.
+- **§1.7:** done except the equivalence of rank zero with supersingularity and the rule for angles under powers.
+- **§1.10:** Weil powers are done, but twists, Weil roots and geometric irreducibility are not.
+- **Untouched:** §§1.5, 1.6, 1.8, 1.9 and 1.11.
+
+**Layers 2 and 3 are untouched.** `FunctionField/Zeta` holds a zeta series and effective-divisor counts but no `L`-polynomial or `P_F`.
+
+**Layer 4 is partial.** The first clause of §4.3 is the §1.1 comparison. Its minimal-polynomial form, `IsWeilNumber q 1 α ⟺ IsWeilPolynomial q (minpoly ℤ α)`, and §§4.1–4.2 remain.
 
 ## The frontier
 
-- **Finish §1.1** — prove that the root multiset over `ℂ` has `natDegree P` elements, the Kronecker description at `q = 1` (via Mathlib's `NumberField.Embeddings.pow_eq_one_of_norm_eq_one`), and `(P.coeff 0)² = q^{natDegree P}`.
-- **Closure properties (§1.2)** — products, monic divisors in `ℤ[X]` via Gauss's lemma, and irreducible factors of Weil polynomials; this needs only §1.1.
-- **Symmetric and real Weil polynomials (§1.4)** — define `IsWeilSymmetric` and the real Weil polynomial through Dickson polynomials, and prove the criterion that a symmetric `P` is Weil exactly when its real polynomial has all roots in `[−2√q, 2√q]`. This is what Layer 2's functional equation and §1.5 build on.
-- **Finiteness in each degree (§1.3)** — the roadmap routes this through FaltingsFinitenessAndIsogenyTheorems R28.5.1 and Mathlib's Mahler-measure finiteness; that supplier is a prerequisite.
-- **The Weil polynomial of a function field (Layer 2)** — reversing `L_F` into `P_F` requires FunctionFieldArithmetic §5.3's `L`-polynomial and functional equation, as well as §1.4 here. Layer 3's bounds then require the Riemann hypothesis from FunctionFieldArithmetic §5.4.
+- **The `±√q` dictionary (§1.5)**: classify the irreducible Weil polynomials that have a real root, and split a Weil polynomial into its real-rooted part and the rest. Its prerequisites §§1.1, 1.2 and 1.4 are present. §1.4's root symmetry `α ↦ q/α` should come first.
+- **Point counts (§1.11)**: define the virtual curve and abelian-variety counts from `weilPowerSum` and `weilPower`, and prove their bounds and Jacobian compatibility. Recovery from curve counts needs FunctionFieldArithmetic §5.6.
+- **Finiteness (§1.3)**: specialise the existing finiteness theorem for monic polynomials with roots of fixed modulus to Weil `q`-polynomials of degree `n`, and derive the coefficient bounds `|P.coeff j| ≤ binomial(n, j) q^{(n−j)/2}`.
+- **Newton polygons and `p`-rank (§1.6)**: these are needed for the supersingularity half of §1.7 and for Layer 4.1's supersingularity comparison. They depend on NewtonPolygons §§2.1 and 3.2–3.3.
+- **The Weil polynomial of a function field (Layer 2)**: this means reversing `L_F` into `P_F`. It needs FunctionFieldArithmetic §5.3's `L`-polynomial and functional equation, which was not found in the tree. Layer 3 also needs the Riemann hypothesis from FunctionFieldArithmetic §5.4.

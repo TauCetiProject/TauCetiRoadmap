@@ -1,0 +1,12 @@
+# Progress log: QuantumGroupModularData
+
+An append-only record of what landed on the QuantumGroupModularData roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"922871654bc24ab85c1b89745a4f411998ab8270","prs":[60060],"roadmap":"QuantumGroupModularData","to_sha":"e615ac61a44bf1f2784c9f056ba69b98363710c5"}-->
+## QuantumGroupModularData: 2026-12-15 to 2026-12-15 (`9228716` to `e615ac6`)
+
+The roadmap's first work is the finite type-A1 corner of Layer 4. At level k, with labels 0,…,k, the [normalized sine matrix](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/ModularData/TypeA1.html#TauCeti.QuantumGroupModularData.normalizedS) with entries √(2/(k+2))·sin((a+1)(b+1)π/(k+2)) is now proved to be [an involution](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/ModularData/TypeA1.html#TauCeti.QuantumGroupModularData.normalizedS_square), S·S = 1, and [symmetric](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/ModularData/TypeA1.html#TauCeti.QuantumGroupModularData.isSymm_normalizedS), with real entries and a unit row whose entries are [positive](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/ModularData/TypeA1.html#TauCeti.QuantumGroupModularData.normalizedS_zero_re_pos) (TauCeti#60060). Its entries are matched with the discrete [sine vectors](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/TridiagonalToeplitz.html#TauCeti.sineVector) already in the library, which carry the orthogonality. On the twist side, the ribbon twist θₐ = exp(πi·a(a+2)/(2(k+2))) and its inverse, the diagonal of T, are defined, and every entry is shown to have [order dividing 4(k+2)](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/ModularData/TypeA1.html#TauCeti.QuantumGroupModularData.inverseTwist_order), including k = 0.
+
+These settle two of the three finite statements in the roadmap's `Suggested.lean`. The third, the A1 Verlinde sum recovering the truncated Clebsch–Gordan fusion rule, has not landed, and neither have the unnormalized dimensions and S-matrix. These are finite-matrix identities only: nothing yet compares them with the actual rank-one quantum-group category. Layers 1–3 (the trace comparison and Weyl formula, full-lattice modularity, intermediate lattices and modularization) have not begun.

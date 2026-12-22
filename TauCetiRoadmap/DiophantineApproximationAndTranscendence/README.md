@@ -20,7 +20,7 @@ The paragraphs above follow the six layers in order, from heights in Layer 0 to 
 
 ## How to read the build
 
-Layer 0 fixes heights and approximation; Layer 1 proves Roth by auxiliary polynomials. Layer 2 builds jets and homogenization before its quantitative Subspace applications and recurrence bounds. Layer 3 develops transcendence and logarithmic estimates; Layer 4 uses them for equations. Layer 5 develops arithmetic differential equations, specialisation and functional transcendence. Local prerequisites name earlier constructions in the subsection; §§2.1 and 2.4 consume the product theorem of §2.8. `Suggested.lean` is the acceptance test: it states the headline theorems of the layers against the pinned Mathlib and Tau Ceti, with the few definitions those statements need, and pins by `#check` the headline theorems that the pinned Tau Ceti already proves. The constructions, complete APIs and Checks below are equally part of the roadmap.
+Layer 0 fixes heights and approximation; Layer 1 proves Roth by auxiliary polynomials. Layer 2 builds jets and homogenization before its quantitative Subspace applications and recurrence bounds. Layer 3 develops transcendence and logarithmic estimates; Layer 4 uses them for equations. Layer 5 develops arithmetic differential equations, specialisation and functional transcendence. Local prerequisites name earlier constructions in the subsection; §§2.9 and 2.4 consume the product theorem of §2.8. `Suggested.lean` is the acceptance test: it states the headline theorems of the layers against the pinned Mathlib and Tau Ceti, with the few definitions those statements need, and pins by `#check` the headline theorems that the pinned Tau Ceti already proves. The constructions, complete APIs and Checks below are equally part of the roadmap.
 
 ## Conventions
 
@@ -63,7 +63,9 @@ For a finite family vᵢ in a real or complex inner-product space, Tau Ceti's `M
 - A repeated vector gives determinant zero, including the complex pair (1,i) in ℂ as a one-dimensional complex space.
 - The real rows (1,0),(1,1) give determinant 1 and product √2; the Gram determinant is 1 and the squared-norm product 2.
 
-*Needs:* the Tau Ceti declarations above, on Mathlib's discrete submodules, ConvexBody, covolume and Gram carriers, and Mathlib's first convex-body theorem. These estimates precede §§0.3–0.4 and §2.5.
+These estimates precede §§0.3–0.4 and §2.5.
+
+*Needs:* the Tau Ceti declarations above, on Mathlib's discrete submodules, ConvexBody, covolume and Gram carriers, and Mathlib's first convex-body theorem.
 
 ### 0.1 Primitive polynomials and coefficient height
 
@@ -780,7 +782,7 @@ Layer 0 heights, Northcott and Siegel; Mathlib Hasse derivatives, coefficient op
 
 ## Layer 2: subspace theorems and multiplicative groups
 
-### 2.1 Linear forms and exceptional subspaces
+### 2.1 Linear forms, general position and absolute values
 
 General position `InGeneralPosition` is Tau Ceti's `TauCeti.InGeneralPosition` (`TauCeti/LinearAlgebra/LinearIndependent/GeneralPosition.lean`): for coefficient vectors Lᵢ in n variables over a field, `InGeneralPosition L` asserts linear independence of every subfamily of n distinct members. This permits r<n, although the product theorems require r≥n. (E19, ch. 7, §7.1, Thm. 7.4, p. 140; E19, ch. 7, §7.1, p. 137.)
 
@@ -802,41 +804,9 @@ Every continued absolute value on a number field extends to its algebraic closur
 
 For u∈ℚ× and a finite set S of primes, |u|∞∏p∈S|u|p=1 iff u=±∏p∈S p^zₚ with zₚ∈ℤ. For a nonzero integer g the same partial product is ≥1. (E19, ch. 8, Lem. 8.11, p. 165.)
 
-Prove `subspace_theorem`, Schmidt's Subspace theorem: let n≥2 and L₁,…,Lₙ be independent linear forms with algebraic coefficients. For C,δ>0, all nonzero integer x with ∏ᵢ|Lᵢ(x)|≤C‖x‖∞⁻δ lie in finitely many proper ℚ-subspaces. (E19, ch. 7, Thm. 7.1, p. 138; Evertse, survey, §2, p. 4.)
-
-Prove `subspace_theorem_general_position`: for r≥n≥2 algebraic linear forms in general position and C,δ>0, the inequality ∏ᵢ|Lᵢ(x)|≤C‖x‖∞^(r−n−δ) has its nonzero integer solutions in finitely many proper ℚ-subspaces. (E19, ch. 7, Thm. 7.4, pp. 140–141; E19, ch. 7, Thm. 7.4, Thm. 7.1, pp. 141–142.)
-
-Prove `padic_subspace_theorem`, Schlickewei's p-adic Subspace theorem: let S contain ∞ and finitely many primes, with n≥2 independent algebraic linear forms at each place and chosen extensions of the absolute values. For C,ε>0, nonzero integer solutions of ∏p∈S∏ᵢ|Lᵢp(x)|p≤C‖x‖∞⁻ε lie in finitely many proper ℚ-subspaces. (E19, ch. 8, Thm. 8.7, p. 162; E19, ch. 8, p. 161; EF13, §1.1, p. 2.)
-
-*Needs:* §2.8.
-
-Prove `padic_subspace_theorem_general_position`: for rₚ≥n≥2 algebraic forms in general position at each p∈S and C,ε>0, primitive integer solutions of ∏p∈S∏ᵢ|Lᵢp(x)|p≤C‖x‖∞^(r∞−n−ε) lie in finitely many proper ℚ-subspaces. (E19, ch. 8, Thm. 8.8, p. 164; E19, ch. 8, Thm. 8.8, pp. 164–165.)
-
-For n≥2, 0<ε≤1 and C>0, put Aᵢp=n max(1,maxⱼ|coefficientⱼ Lᵢp|p). A finite collection of exponent systems dᵢp≤0 with Σp,i dᵢp=−n−ε/2 covers every sufficiently large primitive solution of the preceding product inequality whose form values are nonzero: each such x satisfies |Lᵢp(x)|p≤Aᵢp‖x‖p‖x‖∞^dᵢp for one system. The lower height bound depends only on the displayed data. (ES02, §21, Lem. 21.1, p. 97; ES02, §21, Thm. 3.1, p. 97; EF13, §1.1, p. 2.)
-
-*Needs:* §2.8.
-
-There are finitely many effectively determinable proper subspaces depending only on the forms such that, for every C,δ>0, only finitely many solutions of the Subspace inequality lie outside them. The residual finite set has no effective height bound. (E19, ch. 7, Thm. 7.14, p. 151; EF13, §3, Thm. 3.3, p. 15.)
-
-*Needs:* §2.8.
-
-If an algebraic linear form vanishes at a nonzero integer x₀, every integer multiple of x₀ makes the product zero. Thus a proper subspace may contain infinitely many solutions. (E19, ch. 7, the remark before (7.3), p. 139.)
-
-In three variables the forms X₁+√2X₂+√3X₃, X₁−√2X₂−√3X₃ and X₁−√2X₂+√3X₃ are independent, with determinant −4√6 in that row order. For 0<δ<1 their product inequality has infinitely many solutions on X₃=0 even after requiring a positive product of absolute values. (E19, ch. 7, the example of inequality (7.5), p. 140.)
-
-Prove finite_two_forms_strict: in two variables, for independent algebraic forms and C,δ>0, imposing 0<|L₁(x)L₂(x)|≤C‖x‖∞⁻δ leaves only finitely many integer solutions. (E19, ch. 7, Lem. 7.3, p. 139.)
-
-Prove roth_of_subspace_theorem: for complex algebraic α, κ>2 and C>0, finitely many rational ξ satisfy |ξ−α|≤CH(ξ)⁻κ. This includes rational α and its exact approximant. (E19, ch. 7, Corollary 7.2, pp. 138–139; E19, ch. 7, Corollary 7.2, p. 139.)
-
 For n≥2 and real α₁,…,αₙ linearly independent over ℚ, with |αₙ| maximal, infinitely many nonzero integer x satisfy |Σαᵢxᵢ|≤|αₙ|n^(n−1)‖x‖∞^(1−n). (E19, ch. 7, Lem. 7.6, p. 142; E19, ch. 2, Corollary 2.6, p. 20.)
 
 *Needs:* §0.0 successive minima and linear forms.
-
-Prove finite_small_linear_form: for n≥1, algebraic αᵢ and C,δ>0, finitely many integer x satisfy 0<|Σαᵢxᵢ|≤C‖x‖∞^(1−n−δ). No independence assumption is needed because the exact zero values are excluded. (E19, ch. 7, Thm. 7.7, p. 143.)
-
-Prove `finite_approximation_bounded_degree`: for complex algebraic ξ, d≥1, κ>d+1 and C>0, there are finitely many algebraic α of degree ≤d with |ξ−α|≤CH_naive(α)⁻κ. (E19, ch. 7, Thm. 7.8, p. 144.)
-
-*Needs:* §0.1.
 
 Use `dotProduct`, `AbsoluteValue`, `PadicAlgCl`, `padicNorm`, `spectralNorm_unique_field_norm_ext`, `irrational_sqrt_two`, `norm_image_sub_le_of_norm_deriv_le_segment_01'`; `Matrix`: `linearIndependent_rows_iff_isUnit`, `nonsing_inv_mul`; `IsAlgClosed.lift`; `PadicAlgCl.norm_extends`; `padicNormE.eq_padic_norm'`; `padicNorm.eq_zpow_of_nonzero`; `Rat`: `Rat.mulHeight_eq_max_abs_of_gcd_eq_one`, `mulHeight₁_eq_max`; `Real.infinite_rat_abs_sub_lt_one_div_den_sq_of_irrational`; `Height.mulHeight₁`.
 
@@ -850,7 +820,7 @@ Let K=ℚ(θ) have degree d and normal closure with Galois group S_d. For ℚ-in
 
 Under the preceding full S_d hypothesis with n<d, the norm equation N_K/ℚ(Σαᵢxᵢ)=c has finitely many integer solutions for every c∈ℚ; c=0 forces x=0. (E19, ch. 7, Thm. 7.9, p. 146; E19, ch. 7, Thm. 7.9, p. 148.)
 
-*Needs:* §2.1.
+*Needs:* §2.9.
 
 If an additive module M in a number field contains μ𝓞_L for μ≠0 and a subfield L other than ℚ or an imaginary quadratic field, then N(ξ)=N(μ) has infinitely many ξ∈M, obtained from norm-one units of L. (E19, ch. 7, Thm. 7.13, pp. 149–150; E19, ch. 7, p. 150.)
 
@@ -858,7 +828,7 @@ If an additive module M in a number field contains μ𝓞_L for μ≠0 and a sub
 
 Prove `schmidt_normForm`, Schmidt's norm form theorem in its finiteness direction: for a free finite-rank integer module M inside a number field, all equations N(ξ)=c with c∈ℚ, c≠0, have finitely many solutions if M contains no μ𝓞_L as in the preceding obstruction. This is the implication (i)⇒(ii) of the cited theorem; the converse is the preceding obstruction. It needs the full norm-form theorem, not only the S_d case. (E19, ch. 7, Thm. 7.13, p. 149.)
 
-*Needs:* §2.1.
+*Needs:* §2.9.
 
 Use `Module.Basis.extend`; `Algebra`: `discr_not_zero_of_basis`, `discr_eq_det_embeddingsMatrixReindex_pow_two`, `norm_eq_prod_embeddings`, `norm_norm`; `Matrix.linearIndependent_rows_iff_isUnit`; `Polynomial.Gal.galActionHom`; `NumberField.isUnit_iff_norm`.
 
@@ -866,7 +836,7 @@ Use `Module.Basis.extend`; `Algebra`: `discr_not_zero_of_basis`, `discr_eq_det_e
 
 Let S contain ∞ and finitely many primes, with an algebraic target αₚ in each chosen completion. For κ>2 and C>0 there are finitely many ξ∈ℚ with ∏p∈S min(1,|ξ−αₚ|p)≤CH(ξ)⁻κ. (E19, ch. 8, Thm. 8.6, p. 161; E19, ch. 8, Thm. 8.7, Thm. 8.6, p. 163.)
 
-*Needs:* §2.1.
+*Needs:* §2.9.
 
 A nonzero square-free binary form of degree n≥1 over a characteristic-zero field splits over its algebraic closure as a nonzero constant times n pairwise nonproportional linear factors, including a possible Y factor. (E19, ch. 8, Thm. 8.10, p. 165.)
 
@@ -874,7 +844,7 @@ A nonzero square-free binary form of degree n≥1 over a characteristic-zero fie
 
 Prove `finite_thueMahler`, Mahler's theorem on Thue–Mahler equations: for a square-free integer binary form of degree ≥3 and finitely many primes p₁,…,p_s, the primitive integer pairs with |F(x,y)|=∏pᵢ^zᵢ, zᵢ∈ℤ, form a finite set. An empty prime set gives |F|=1. (E19, ch. 8, Thm. 8.10, p. 165; E19, ch. 8, Thm. 8.10, p. 166.)
 
-*Needs:* §2.1.
+*Needs:* §2.9.
 
 Prove finite_two_term_unit_equation_rat: for a finitely generated Γ≤ℚ× and a,b∈ℚ×, the equation ax+by=1 has finitely many (x,y)∈Γ². (E19, ch. 8, Thm. 8.12, p. 167; E19, ch. 8, p. 167.)
 
@@ -902,7 +872,7 @@ Its API includes `IsNondegenerateHomogeneousSolution.sum_eq_zero`: Σ_i α_ix_i=
 
 For n≥2 and Γ≤ℚ× finitely generated, the homogeneous equation Σi=0..n aᵢxᵢ=0 with aᵢ≠0 and xᵢ∈Γ has its solutions in finitely many proper subspaces of its solution hyperplane. (E19, ch. 8, Lem. 8.15, p. 170.)
 
-*Needs:* §2.1.
+*Needs:* §2.9.
 
 For n≥1, homogeneous unit solutions admit a finite set U′⊂ℚ× such that each solution has some ratio xᵢ/xⱼ∈U′ with i≠j. (E19, ch. 8, Lem. 8.16, pp. 170–171; E19, ch. 8, Lem. 8.16, p. 171.)
 
@@ -1094,7 +1064,7 @@ field independence, §0.0 Gram bound, determinants and local independence.
 - Over ℚ take the system (X,X+2Y) at the place 3 and (X,Y) at every other place. The distinct forms X,Y,X+2Y have minors 1, 2 and −1 up to sign, so the archimedean place contributes 2 and the place 2 contributes max(1,1/2,1)=1, giving H_L=2, while Δ_L=|2|₃=1: H_L is not Δ_L.
 - For the single system (2X,Y) at every place the only nonzero minors are ±2, and the product formula gives H_L=1; taking the largest minor at the archimedean place alone would give 2, so H_L is a height of the tuple of minors, not of its largest entry.
 
-The coordinate and determinant adapters have the following APIs. Tau Ceti's `TauCeti.coordForms_apply` identifies the i-th form with X_i and `TauCeti.linearIndependent_coordForms` proves independence in every dimension (`TauCeti/NumberTheory/Height/Twisted/Basic.lean`); `TauCeti.deltaL_const` gives Δ=1 for every constant invertible system, the coordinate forms included. For locally independent L, Δ_L>0 is `TauCeti.deltaL_pos`, which needs no finiteness of the set of distinct forms, and invariance of the determinant product under a common invertible K-linear change of coordinates is `TauCeti.deltaL_mul`, by the product formula (`TauCeti/NumberTheory/Height/Twisted/Determinant.lean`). All these are on the supplier place carrier. (EF13, §2.2, (2.4)–(2.11), pp. 8–9.)
+The coordinate and determinant adapters have the following APIs. Tau Ceti's `TauCeti.coordForms_apply` identifies the i-th form with X_i and `TauCeti.coordForms_eq_one` says that their coefficient matrix at every place is the identity matrix, so they are linearly independent in every dimension (`TauCeti/NumberTheory/Height/Twisted/Basic.lean`); `TauCeti.deltaL_const` gives Δ=1 for every constant invertible system, the coordinate forms included. For locally independent L, Δ_L>0 is `TauCeti.deltaL_pos`, which needs no finiteness of the set of distinct forms, and invariance of the determinant product under a common invertible K-linear change of coordinates is `TauCeti.deltaL_mul`, by the product formula (`TauCeti/NumberTheory/Height/Twisted/Determinant.lean`). All these are on the supplier place carrier. (EF13, §2.2, (2.4)–(2.11), pp. 8–9.)
 
 **Checks for coordinate forms and determinant product.**
 
@@ -1377,7 +1347,9 @@ obtain D_A=Δ_L Q^(−Σc_iv) and the next theorem, with no discriminant factor.
 
 Prove absoluteMinkowskiSecondTheorem: for n≥2, independent local forms with finitely many values and finite weight support, let α=Σv,i cᵢv and Δ_L=∏v|det(L₁v,…,Lₙv)|v. For Q≥1, the absolute successive minima satisfy n^(−n/2)Δ_L Q^(−α)≤∏λᵢ≤2^(n(n−1)/2)Δ_L Q^(−α). This theorem concerns ℚ̄-minima; it is not the discriminant-free statement for K-rational minima. (EF13, §9, Prop. 9.2, p. 36.)
 
-*Needs:* absoluteAdelicMinima and absoluteMinimaRealScales above. The absolute Davenport basis, gap spaces, filtration asymptotics and §2.8 compound construction consume this bound.
+The absolute Davenport basis, gap spaces, filtration asymptotics and §2.8 compound construction consume this bound.
+
+*Needs:* absoluteAdelicMinima and absoluteMinimaRealScales above.
 
 Prove absoluteGapPrinciple: assume n≥2, local independence, ≤R distinct forms with R≥n, finite weights, Σᵢcᵢv=0 and Σv maxᵢcᵢv≤1. For 0<δ≤1 and A≥n^(1/δ), a single proper K-defined subspace contains all x with twisted height ≤Δ_L^(1/n)Q⁻δ throughout A≤Q<A^(1+δ/2). (EF13, §4, Prop. 4.2, p. 16; EF13, §4, Prop. 4.2, p. 18.)
 
@@ -1386,6 +1358,57 @@ Prove absoluteGapPrinciple: assume n≥2, local independence, ≤R distinct form
 Assume the preceding data are semistable and admit a finite place v₀ with Lᵢv₀=Xᵢ and cᵢv₀=0. Choose ε>0 so (1+ε)^(n+1)n2^(n²)<3^(n²), and (1+ε)²λᵢ<λᵢ₊₁ at every strict gap. Given independent gᵢ with H_L,c,Q(gᵢ)≤(1+ε/2)λᵢ, there are a finite extension and a permutation π yielding hᵢ with the same successive spans, |Lᵢw(hⱼ)|w≤n^(−s(w))Q^cᵢw off v₀ and |L_π(i),w(hⱼ)|w≤(3^(n²)min(λᵢ,λⱼ))^d(w|v₀) above v₀. This is absoluteDavenportBasis, the adapted-basis theorem. (EF13, §11, Lem. 11.3, pp. 43–44; EF13, §11, Lem. 11.3, p. 44.)
 
 Use `NumberField`: `InfinitePlace`, `FinitePlace`, `prod_abs_eq_one`; `NumberField.InfinitePlace.mult`; `Height.mulHeight`; `Submodule.span`; `Module`: `finrank`, `finBasis`; `Matrix.det`; `Submodule`.
+
+### 2.5a Elementary properties of the adelic heights `H_A`
+
+Let `n ≥ 1` and `A = (A_v)_v ∈ GL_n(𝔄_K)`, integral invertible at almost every finite place, as in the paragraph on adelic symmetric powers of §2.5; write `H_A(x)` for adelicSymmetricPowerHeight and `H_A(U)` for its subspace height. Written out over a finite extension `E/K`, for nonzero `x ∈ E^n`, `H_A(x) = ∏_{w | ∞} |A_{v(w)} x|_w^(mult(w)/[E:ℚ]) · ∏_{w ∤ ∞} (max_i |(A_{v(w)} x)_i|_w)^(1/[E:ℚ])`, where `w` runs over the places of `E`, `v(w)` is the place of `K` below `w`, `A_{v(w)}` acts on `E_w^n` through `K_{v(w)} ⊂ E_w`, `|·|_w` is the Euclidean (Hermitian) norm on `E_w^n` at infinite `w`, `mult(w) ∈ {1, 2}`, and the absolute value of `E_w` is ideal-normalised at finite `w`. For an `E`-subspace `U ⊂ E^n` of dimension `p ≥ 1`, `H_A(U) = H_{Λ^p A}(y)` for a nonzero Plücker vector `y` of `U`, with `Λ^p A` acting on Plücker coordinates, and `H_A(0) = 1`. Over `E`, `H_A(x)` is `adelicHeight` and `H_A(U)` is `adelicSubspaceHeight`, with `A` acting on `E`-vectors through the extension map `𝔄_K → 𝔄_E`. Put `|det A|_𝔄 = ∏_v |det A_v|_v^(d_v)`, with `d_v = mult(v)/[K:ℚ]` at the infinite and `d_v = 1/[K:ℚ]` at the finite places of `K`.
+
+Prove that the heights are well defined: `H_A(a·x) = H_A(x)` for `a ∈ E^×`, and `H_A(U)` does not depend on the Plücker vector. Prove the standard data: `H_1(x) = absoluteHeight2 x`, which is `height2 x` for `x ∈ K^n`, and `H_1(U) = subspaceHeight U` for `K`-subspaces `U ⊂ K^n` (`adelicSubspaceHeight_one`). Prove the change of basis: for `g ∈ GL_n(K)`, `H_{A·g}(g^(−1)x) = H_A(x)` and `H_{A·g}(g^(−1)U) = H_A(U)`. Prove the extreme cases: `H_A(E^n) = |det A|_𝔄` (`adelicSubspaceHeight_top`, where `|det A|_𝔄` is the `[K:ℚ]`-th root of the idele norm of `det A`); `H_A(E·x) = H_A(x)`; for `n = 1`, `H_A(x) = |det A|_𝔄` for every nonzero `x`.
+
+*In Tau Ceti:* `Matrix.adelicHeight`, `Matrix.GeneralLinearGroup.adelicHeight_smul`, `Matrix.adelicHeight_one_eq_absoluteHeight2`, `Matrix.adelicHeight_one_algebraMap`, `Matrix.adelicHeight_mul_map_algebraMap`, for the height of vectors, its scalar invariance, its value at `A = 1` and its change of basis.
+
+Scalar invariance and independence of the Plücker vector are the product formula for `E` (Mathlib `NumberField.prod_abs_eq_one`), since two Plücker vectors of `U` differ by a nonzero scalar. At the finitely many places where `A_v` is not integral invertible nothing changes; elsewhere `A_v` preserves the max norm (the local isometric reduction of §2.5), which gives the finiteness of the product and the value at `A = 1`, where the definition is that of `absoluteHeight2` and, through the Euclidean norm of the Plücker vector, of `subspaceHeight`. Change of basis: `(A·g)(g^(−1)x) = Ax` at every place, and `Λ^p(g^(−1))` maps a Plücker vector of `U` to one of `g^(−1)U`. For `U = E^n` a Plücker vector is a single nonzero coordinate times `e_1 ∧ ⋯ ∧ e_n`, `Λ^n A_v = det A_v`, and the product formula removes the coordinate; the factors `|det A_v|_w` at the places `w` above `v` then multiply to `|det A_v|_v^(d_v)` because the local degrees above `v` add up to `[E:K]`. A line `E·x` has the Plücker vector `x`, and `n = 1` is the computation for `U = E^1`.
+
+(Roy–Thunder, §1: the height over every finite extension, the height of a line, the subspace height through the exterior power with its independence of the generator by the product formula, `H_A(0) = 1` and `H_A(E^n) = |det A|_𝔄`; p. 5 for the value at `A = 1` on subspaces; Proposition 4.2, (4.1), p. 11, with `m = n`, for the change of basis of vectors, which passes to subspaces through the exterior power. The case `n = 1` is the case `U = E^1`.)
+
+**Checks.**
+
+- `K = ℚ`, `n = 2`, `A_∞ = diag(1, e^(−c))`, `A_p = 1`: `H_A(e₂) = e^(−c)`, and `H_A(ℚ²) = e^(−c) = |det A|_𝔄`.
+- `K = ℚ(i)`, `A = 1`, `x = (1, 1)`: the complex place has `mult = 2`, so `H_1(x) = (√2)^(2/2) = √2`, the value over `ℚ`; giving the complex place the exponent `1/[K:ℚ]` would give `2^(1/4)` and break the invariance under extension.
+- `K = ℚ`, `n = 1`, `A_∞ = 2`, `A_p = 1`: `H_A(x) = 2·|x|_∞·∏_p |x|_p = 2` for every `x ≠ 0`; the infinite place alone would give `2|x|`.
+
+*Needs:* §2.5 (adelicSymmetricPowerHeight with its adelic carrier, restricted product, extension invariance and local isometric reduction; `plucker`, `height2`, `absoluteHeight2`, `subspaceHeight`); GlobalNumberFields Layer 8 (the extension of adeles along a finite extension, `NumberField.adeleExtension`) and Layer 0 (the normalised absolute values under a finite extension, with local degrees in the exponents); Mathlib `NumberField.prod_abs_eq_one`.
+
+### 2.5b Submodularity of adelic subspace heights
+
+Let `A ∈ GL_n(𝔄_K)` be as in §2.5a. For `K`-subspaces `V, W ⊂ K^n`, prove `H_A(V + W) · H_A(V ∩ W) ≤ H_A(V) · H_A(W)`. For `A = 1` this is the Struppeck–Vaaler inequality of §2.5 (subspaceHeight_inf_mul_sup_le), by the standard data of §2.5a.
+
+At a place `v` of `K` give `K_v^n` the norm `|x|_{A,v} = |A_v x|_v` (Euclidean at the infinite places; at the finite places the max norm, which is the norm of the lattice `A_v^(−1)𝒪_v^n`) and its exterior powers the induced norms, so that `H_A(U) = ∏_v |y_U|_{A,v}^(d_v)` for a Plücker vector `y_U` of `U`. For `U′ ⊂ U`, extend a basis of `U′` by `z_1, …, z_k` to a basis of `U`; then `|y_U|_{A,v} = |y_{U′}|_{A,v} · |z̄_1 ∧ ⋯ ∧ z̄_k|_v`, the last norm being that of the images in `Λ^k(U/U′)` for the quotient norm of `|·|_{A,v}` (orthogonal projection at the infinite places, the quotient lattice at the finite places). Take `U′ = V ∩ W ⊂ U = V`, and `U′ = W ⊂ U = V + W` with the same `z_j`. The isomorphism `V/(V ∩ W) → (V + W)/W` induced by the inclusion does not increase quotient norms: at an infinite place the distance to `V ∩ W` is at least the distance to `W`, and at a finite place the map is integral for the quotient lattices. Its `k`-th exterior power therefore does not increase norms (Hadamard's inequality at the infinite places, the ultrametric bound on a determinant at the finite places), so `|y_{V+W}|_{A,v} · |y_{V∩W}|_{A,v} ≤ |y_V|_{A,v} · |y_W|_{A,v}` at every place, and the product over the places gives the inequality. If `V ⊂ W` the two sides are equal.
+
+(Gaudron, Prop. 4.23, p. 61; its error term vanishes when the archimedean norms are Hermitian, as here.)
+
+**Checks.**
+
+- Over `ℚ` with `A = 1`, `V = ℚe₁`, `W = ℚ(1, 1)`: `V + W = ℚ²` and `V ∩ W = 0`, and the inequality reads `1 · 1 ≤ 1 · √2`, strictly.
+- If every `A_v` is diagonal, `V = Ke₁` and `W = Ke₂` in `K²` give equality: both sides are `|det A|_𝔄`.
+- `V ⊂ W` gives equality, `V + W = W` and `V ∩ W = V`.
+
+*Needs:* §2.5a; §2.5 (subspaceHeight_inf_mul_sup_le, for the case `A = 1`); §0.0 Hadamard and Gram bounds; Mathlib determinants and exterior powers.
+
+### 2.5c Northcott property of adelic subspace heights
+
+Let `A ∈ GL_n(𝔄_K)` be as in §2.5a. Prove that there is a real number `c(A)` with `H_A(V) ≥ exp(−c(A) · dim V)` for every `K`-subspace `V ⊂ K^n`, and that for every real `B` only finitely many `K`-subspaces `V ⊂ K^n`, of all dimensions together, satisfy `H_A(V) ≤ B`. For `A = 1`, `c(A) = 0` is admissible (`one_le_subspaceHeight`), and the finiteness is `Submodule.finite_subspaceHeight_le`.
+
+Let `T` be the finite set of places of `K` formed by the infinite places and the finite places at which `A_v` is not integral invertible. For `0 ≤ p ≤ n` and `v ∈ T`, the norm `y ↦ |Λ^p A_v y|_v` and the coordinate norm of `Λ^p K_v^n` (Euclidean at the infinite, max at the finite places) are comparable because `Λ^p A_v` is invertible: the first is at least `a_{p,v} > 0` times the second. At the places outside `T`, `Λ^p A_v` preserves the max norm (the local isometric reduction of §2.5). Applied to a Plücker vector of a `K`-subspace `V` of dimension `p`, this gives `H_A(V) ≥ c_p(A)·subspaceHeight(V)` with `c_p(A) = ∏_{v ∈ T} a_{p,v}^(d_v) > 0`. Since `subspaceHeight ≥ 1`, `H_A(V) ≥ c_p(A)`, so `c(A) = max_{1≤p≤n} max(0, −(log c_p(A))/p)` will do; and `H_A(V) ≤ B` forces `subspaceHeight(V) ≤ B/c_p(A)`, so Northcott for subspaces leaves finitely many `V` in each of the `n + 1` dimensions.
+
+(Gaudron, Prop. 5.3, p. 64, with Prop. 4.12, p. 53: the bound for the slopes `−log H_A(V)/dim V` and the finiteness of the subspaces of slope at least a given real, which is the finiteness above because the dimension takes finitely many values. The comparison of `H_A` with the untwisted height is Roy–Thunder, Lemma 3.1 and Proposition 4.1, pp. 8 and 11.)
+
+**Checks.**
+
+- Over `ℚ` with `A = 1` and `n = 2`, exactly six subspaces have `H_A ≤ √2`: `0`, `ℚ²`, `ℚe₁`, `ℚe₂`, `ℚ(1, 1)` and `ℚ(1, −1)`; the line `ℚ(a, b)` with `a, b` coprime has height `√(a² + b²)`.
+- Over `ℚ` with `A_∞ = diag(1, e^(−c))`, `c > 0`, and `A_p = 1`, the line `ℚe₂` has `H_A = e^(−c) < 1`: unlike `subspaceHeight`, `H_A` can be smaller than `1`, and `c(A) = 0` is not admissible for this `A`.
+
+*Needs:* §2.5a; §2.5 (`one_le_subspaceHeight`, `Submodule.finite_subspaceHeight_le`, the local isometric reduction).
 
 ### 2.6 Integer grids and hyperplanes
 
@@ -1951,13 +1974,49 @@ For q≥1 and 1/2≤γ<1 there is a finite set D of nonnegative vectors Γ with 
 
 Use `Int.Matrix.exists_ne_zero_int_vec_norm_le`; `ProbabilityTheory.hasSubgaussianMGF_of_mem_Icc`; `ProbabilityTheory.HasSubgaussianMGF.measure_sum_ge_le_of_iIndepFun`; `NumberField`: `prod_abs_eq_one`, `finite_setOfPred_mulHeight₁_le`; `Nat`: `lt_floor_add_one`, `floor_le`.
 
+### 2.9 Subspace theorems and their first consequences
+
+*Needs:* §2.1 general position, inverse-form bounds and extensions of absolute values; §2.8 for the product theorem.
+
+Prove `subspace_theorem`, Schmidt's Subspace theorem: let n≥2 and L₁,…,Lₙ be independent linear forms with algebraic coefficients. For C,δ>0, all nonzero integer x with ∏ᵢ|Lᵢ(x)|≤C‖x‖∞⁻δ lie in finitely many proper ℚ-subspaces. (E19, ch. 7, Thm. 7.1, p. 138; Evertse, survey, §2, p. 4.)
+
+Prove `subspace_theorem_general_position`: for r≥n≥2 algebraic linear forms in general position and C,δ>0, the inequality ∏ᵢ|Lᵢ(x)|≤C‖x‖∞^(r−n−δ) has its nonzero integer solutions in finitely many proper ℚ-subspaces. (E19, ch. 7, Thm. 7.4, pp. 140–141; E19, ch. 7, Thm. 7.4, Thm. 7.1, pp. 141–142.)
+
+Prove `padic_subspace_theorem`, Schlickewei's p-adic Subspace theorem: let S contain ∞ and finitely many primes, with n≥2 independent algebraic linear forms at each place and chosen extensions of the absolute values. For C,ε>0, nonzero integer solutions of ∏p∈S∏ᵢ|Lᵢp(x)|p≤C‖x‖∞⁻ε lie in finitely many proper ℚ-subspaces. (E19, ch. 8, Thm. 8.7, p. 162; E19, ch. 8, p. 161; EF13, §1.1, p. 2.)
+
+*Needs:* §2.8.
+
+Prove `padic_subspace_theorem_general_position`: for rₚ≥n≥2 algebraic forms in general position at each p∈S and C,ε>0, primitive integer solutions of ∏p∈S∏ᵢ|Lᵢp(x)|p≤C‖x‖∞^(r∞−n−ε) lie in finitely many proper ℚ-subspaces. (E19, ch. 8, Thm. 8.8, p. 164; E19, ch. 8, Thm. 8.8, pp. 164–165.)
+
+For n≥2, 0<ε≤1 and C>0, put Aᵢp=n max(1,maxⱼ|coefficientⱼ Lᵢp|p). A finite collection of exponent systems dᵢp≤0 with Σp,i dᵢp=−n−ε/2 covers every sufficiently large primitive solution of the preceding product inequality whose form values are nonzero: each such x satisfies |Lᵢp(x)|p≤Aᵢp‖x‖p‖x‖∞^dᵢp for one system. The lower height bound depends only on the displayed data. (ES02, §21, Lem. 21.1, p. 97; ES02, §21, Thm. 3.1, p. 97; EF13, §1.1, p. 2.)
+
+*Needs:* §2.8.
+
+There are finitely many effectively determinable proper subspaces depending only on the forms such that, for every C,δ>0, only finitely many solutions of the Subspace inequality lie outside them. The residual finite set has no effective height bound. (E19, ch. 7, Thm. 7.14, p. 151; EF13, §3, Thm. 3.3, p. 15.)
+
+*Needs:* §2.8.
+
+If an algebraic linear form vanishes at a nonzero integer x₀, every integer multiple of x₀ makes the product zero. Thus a proper subspace may contain infinitely many solutions. (E19, ch. 7, the remark before (7.3), p. 139.)
+
+In three variables the forms X₁+√2X₂+√3X₃, X₁−√2X₂−√3X₃ and X₁−√2X₂+√3X₃ are independent, with determinant −4√6 in that row order. For 0<δ<1 their product inequality has infinitely many solutions on X₃=0 even after requiring a positive product of absolute values. (E19, ch. 7, the example of inequality (7.5), p. 140.)
+
+Prove finite_two_forms_strict: in two variables, for independent algebraic forms and C,δ>0, imposing 0<|L₁(x)L₂(x)|≤C‖x‖∞⁻δ leaves only finitely many integer solutions. (E19, ch. 7, Lem. 7.3, p. 139.)
+
+Prove roth_of_subspace_theorem: for complex algebraic α, κ>2 and C>0, finitely many rational ξ satisfy |ξ−α|≤CH(ξ)⁻κ. This includes rational α and its exact approximant. (E19, ch. 7, Corollary 7.2, pp. 138–139; E19, ch. 7, Corollary 7.2, p. 139.)
+
+Prove finite_small_linear_form: for n≥1, algebraic αᵢ and C,δ>0, finitely many integer x satisfy 0<|Σαᵢxᵢ|≤C‖x‖∞^(1−n−δ). No independence assumption is needed because the exact zero values are excluded. (E19, ch. 7, Thm. 7.7, p. 143.)
+
+Prove `finite_approximation_bounded_degree`: for complex algebraic ξ, d≥1, κ>d+1 and C>0, there are finitely many algebraic α of degree ≤d with |ξ−α|≤CH_naive(α)⁻κ. (E19, ch. 7, Thm. 7.8, p. 144.)
+
+*Needs:* §0.1.
+
 ### Examples
 
 The coordinate twisted height of (1,0) with c∞=(1/2,−1/2) is Q^(−1/2); its two infima are Q^(−1/2),Q^(1/2). The line spanned by (1,1) has H₂=√2, invariant under rescaling. The example forms in §2.1 have determinant 4√6 in the displayed Check order and −4√6 after swapping the last two rows. A vanishing form gives infinitely many multiples, so the Subspace theorem covers subspaces rather than asserting a finite solution set.
 
 ### Dependencies
 
-Layers 0–1; §0.0 geometric estimates; GlobalNumberFields Layer 0 and its Tau Ceti place API; Mathlib finite-dimensional algebra and algebraic closures. Build §§2.5–2.8 before the quantitative applications in §§2.1–2.4.
+Layers 0–1; §0.0 geometric estimates; GlobalNumberFields Layer 0 and its Tau Ceti place API; Mathlib finite-dimensional algebra and algebraic closures. Build §2.1's linear forms, general position and absolute-value extensions and then §§2.5–2.8 before the Subspace theorems of §2.9 and the quantitative applications in §§2.2–2.4.
 
 ## Layer 3: transcendence and logarithmic forms
 
@@ -3000,10 +3059,6 @@ Its API includes: T≠0; Extract C and the positive integer multiplier at each s
 - GalochkinCondition 1 (zero matrix), with q_s=1.
 - ¬ GalochkinCondition 0 M for every M.
 
-For a ℚ̄(z)-independent G-function solution of y′=Gy and nonzero T with integral polynomial T and M=TG, put P_m=T^m B_m where y^(m)/m!=B_my. The least positive integral multiplier q_s of every P_m, m≤s, satisfies q_s≤C^s for s≥1. Divide the unnormalized iterate by m! exactly once. (B08, Thm. 4.4.3, p. 20, §5.2, pp. 21-22; B08, §4.4, Def. 4.4.1, p.20, §5.2, Lem. 5.2.1, p.22.)
-
-*Needs:* §5.4; §5.2.
-
 For a nonzero G-function of minimal order n over ℚ̄(z), a polynomial equation Σpᵢg^(i)=0 over ℚ̄[z] with p_n≠0 at that order is regular or regular singular at 0: ord₀(p_n)−ord₀(pᵢ)≤n−i whenever pᵢ≠0. (B08, Thm. 5.1.2, Prop. 5.3.1, pp. 21-24.)
 
 *Needs:* §5.1.
@@ -3030,14 +3085,6 @@ Let n≥1 and functionally independent f∈ℂ[[z]]ⁿ solve f′=Af over ℂ(z)
 
 *Needs:* §5.1.
 
-Prove `andre_eFunction_equation`, André's theorem: every E-function satisfies a nonzero equation z^m y^(m)+Σk<m z^kq_k(z)y^(k)=0 with q_k∈ℚ̄[z], deg q_k≤m−k; its only singularities are 0 and ∞. (B08, Thm. 3.4.1, p. 14, §5.4, p. 25.)
-
-*Needs:* §5.2; §5.3.
-
-At every z₀≠0, the minimal equation of an E-function has a full holomorphic solution basis. Its singularities away from 0 are therefore apparent. (B06, Thm. 2.1, p. 3.)
-
-*Needs:* §5.1.
-
 **Picard–Vessiot fields and analytic solutions.** This roadmap owns the
 interfaces picardVessiotAnalyticComparison and picardVessiotFixedField used
 in this subsection. For k=C(z), with C algebraically closed of characteristic
@@ -3050,7 +3097,7 @@ Realize its automorphism group as a finite-type reduced affine group using
 TauCeti.FiniteTypeCommHopfAlgCat, its identityComponent and componentGroupScheme
 from the connected-group and component-group modules. These provide the group
 carriers, identity-component inclusion and finite component quotient; the
-Picard–Vessiot realization and the restriction theorem below are owned here.
+Picard–Vessiot realization and the restriction theorem of §5.11 are owned here.
 Its differential automorphism group G is a linear algebraic group acting
 faithfully on the n-dimensional C-solution space. Prove the closed-subgroup/fixed-field
 correspondence, K^G=k, and K^(G⁰) equal to the relative algebraic closure of k
@@ -3096,116 +3143,6 @@ Wronskians and §5.2 entireness; no division at a general algebraic zero.
 - For exp z the nonzero G_m-orbit spans the one-dimensional solution space.
 - For (z−1)e^z the orbit spans the scalar solution space, and every orbit element vanishes at 1.
 - For the multivalued solution 1+√z, its minimal order is two, but the trivial identity component has a one-dimensional orbit span; entireness cannot be omitted from this descent argument.
-
-**Conjugate composita and vanishing transfer.** Prove
-picardVessiotConjugateCompositum: embed the Picard–Vessiot fields of the
-finitely many coefficient-conjugate equations L^σ into a common meromorphic-germ
-field at an ordinary point. Their differential compositum is the Picard–Vessiot
-field of the direct-sum system, with constants ℂ. Restriction embeds its
-algebraic group H into ∏G_σ and is surjective onto each G_σ. Prove
-identityComponent_projection_surjective: a surjective morphism of linear
-algebraic groups over an algebraically closed characteristic-zero field maps
-H⁰ onto G_σ⁰. Prove closedness of the algebraic group image using
-constructibility and translations; the finite component quotient makes the
-image of H⁰ a finite-index closed subgroup of G_σ⁰, hence the whole connected
-group. For these reduced groups in characteristic zero, smoothness and
-translation of irreducible components make H⁰ irreducible. Thus a finite
-cover by Zariski-closed subsets contains a subset equal to H⁰.
-
-For f(1)=0, form the nonzero rational-coefficient E-function
-F=∏_σ f^σ using a finite Galois coefficient field and §5.2 Hurwitz products.
-Every H-image of F solves its minimal equation. If all these images vanish
-at 1, define V_σ as the holomorphic local solution space and W_σ as its
-evaluation kernel. The closed sets
-{h∈H⁰ : π_σ(h)f^σ∈W_σ} cover H⁰, so one is all of H⁰.
-Surjectivity and eFunction_identityOrbit_span give W_σ=V_σ for one σ;
-the algebraic-coefficient local-space comparison then transports this equality
-to the original equation. This is eFunction_conjugate_zero_transfer.
-(B06, Lemma 2.4 and proof of Theorem 2.5, pp.5–6; Singer, §1.3,
-Theorem 1.3.9, pp.13–14.) *Needs:* the preceding Picard–Vessiot,
-analytic path-transport and orbit targets; §5.2 conjugation and Hurwitz multiplication;
-the rational zero theorem below supplies the vanishing of H·F.
-
-**Checks.**
-
-- Two copies of y′=y have diagonal compositum group G_m, not G_m×G_m; both restriction projections are nevertheless surjective.
-- For F=(z−1)e^z and its rational coefficient field there is one factor; the closed evaluation kernel contains its entire orbit.
-- The disconnected group μ₂ is the union of two proper closed points; the finite-cover argument uses the irreducible identity component, not the whole group.
-
-Prove eFunction_rational_minimal_equation_zero: for a nonzero E-function
-with rational Taylor coefficients and f(1)=0, every holomorphic local solution
-of its minimal equation vanishes at 1, an apparent singularity. Use the
-rational-coefficient isEFunction_div_one_sub of §5.2 and André's holomorphic
-basis theorem above; this rational division proof bounds tails and denominators
-directly. (B06, Corollary 2.2, pp.3–4.)
-
-*Needs:* §5.2 rational division; André's theorem above.
-
-Prove eFunction_minimal_equation_zero: for a nonzero E-function with
-f(ξ)=0, ξ∈ℚ̄×, every holomorphic local solution of its minimal equation
-vanishes at ξ, an apparent singularity. Scale z by ξ, apply the rational
-zero theorem to the conjugate product, and use eFunction_conjugate_zero_transfer.
-(B06, Lemma 2.3, Lemma 2.4, Theorem 2.5, pp.4–6.)
-
-**Checks.**
-
-- For (z−1)e^z, the minimal equation is (z−1)y′−zy=0 and all holomorphic local solutions vanish at 1.
-- The entire function sin(z−1) solves y″+y=0 and vanishes at 1, while cos(z−1) solves the same equation and equals 1 there. Its minimal order over ℂ(z) is two since cot(z−1) has infinitely many poles and cannot be rational; this ordinary analytic example is excluded by the E-function hypotheses.
-- The point ξ=0 is excluded: sin z is an E-function vanishing there but cos z is a solution of its minimal equation with value 1.
-
-*Needs:* the rational zero theorem, the three differential-Galois targets above,
-§5.2 algebraic scaling and conjugation, and André's holomorphic local bases.
-
-For algebraically closed K⊂ℂ and series of K(z)-span dimension m, their polynomial-relation module has a K[z]-basis C₁,…,C_(n−m) whose specializations are linearly independent at every ξ∈K. The typed case K=ℂ and the general relationBasisSpecialisation are separate signatures. (B06, Lem. 3.1, p. 6.)
-
-For E-functions solving T f′=M f over ℚ̄[z] and ξ∈ℚ̄ with ξT(ξ)≠0, every ℚ̄-linear relation among fᵢ(ξ) lifts to a polynomial relation Σcᵢ(z)fᵢ(z)=0 with cᵢ(ξ)=λᵢ. Functional independence therefore gives independence of values. (B06, Thm. 3.2, p. 6, and Corollary 1.4, p. 3.)
-
-*Needs:* eFunction_minimal_equation_zero, relationBasisSpecialisation,
-§5.1 ordinary-point initial data and polynomial jet interpolation; §5.2.
-
-Prove `beukers_refined_siegel_shidlovskii`, Beukers' refinement: under those hypotheses, every homogeneous P∈ℚ̄[X] vanishing at f(ξ) lifts to Q∈ℚ̄[z][X] of the same X-degree, with Q(z,f(z))=0 and Q(ξ,X)=P. Adding f₀=1 gives the nonhomogeneous version. (B06, Thm. 1.2, Thm. 1.3, p. 2.)
-
-*Needs:* beukers_linear_relation and isEFunction_monomials_solveSystem of §5.2.
-
-Prove `siegel_shidlovskii`, the Siegel–Shidlovskii theorem; its transcendence degree over ℂ(z) is that of the subfield of ℂ⸨z⸩ generated over ℂ(z), with the algebra structure named `instAlgebraRatFuncAdjoin`. Under those hypotheses, trdeg_ℚ̄ ℚ̄(f(ξ))=trdeg_ℚ̄(z) ℚ̄(z)(f(z)), equivalently the functional transcendence degree over ℂ(z). (B06, Thm. 1.1, p. 2; André, §1.7, Corollary 1.7.1, pp. 6–7.)
-
-*Needs:* §5.1; §5.2.
-
-For an E-function and ξ∈ℚ̄× with f(ξ)=0, the entire quotient f(z)/(z−ξ) is E. (B06, Prop. 4.1, p. 8.)
-
-*Needs:* eFunction_minimal_equation_zero, coefficient conjugation and
-§5.3 rational tail estimates; §5.2. Vanishing for every conjugate at the
-scaled point supplies uniform conjugate bounds for the quotient coefficients.
-
-A functionally independent E-function system over ℚ̄(z) has f=B e, with E-functions e, polynomial B over ℚ̄, det B≠0, and a system for e over ℚ̄[z,1/z]. (B06, Thm. 1.5, p. 3, §4, pp. 8-9.)
-
-*Needs:* eFunction_identityOrbit_span, André's holomorphic bases,
-eFunction_minimal_equation_zero, isEFunction_div_linear, and the
-following gauge adapter. The determinant vanishing order drops at each
-linear-factor division, so the removal terminates.
-
-**Gauge transformation.** Prove solvesSystem_gauge_transform: if F=B E,
-F′=A F and B is invertible over ℂ(z), then
-E′=(B⁻¹AB−B⁻¹B′)E. The analytic signature carries differentiability and
-invertibility at its evaluation point. In beukers_removal_of_singularities,
-use B over ℚ̄[z] with det B≠0; the transformed matrix has entries in
-ℚ̄[z,1/z]. Its coefficient-field conclusion accompanies the E-function
-and polynomial-factor conclusions. (B06, proof of Theorem 1.5, pp.8–9;
-Mathlib derivative product rule and matrix inverse identities.)
-
-**Checks.**
-
-- For B=z−1 and A=1+1/(z−1), the transformed scalar coefficient is 1 away from 1; it extends to 1 there.
-- For constant B the B′ term is zero and the transformation is conjugation by B.
-- For B=1 both the system and coefficient matrix are unchanged; at det B=0 the pointwise inverse formula is not asserted.
-
-Apply the E-function theorem to distinct algebraic exponents βᵢ: exp βᵢ are ℚ̄-linearly independent. (B08, §3.3, Thm. 3.3.2, p. 13.)
-
-*Needs:* §3.2; §3.4.
-
-Prove `galochkin_chudnovsky`, the Galochkin–Chudnovsky theorem: for rational G-functions functionally independent over ℚ̄(z) and solving a rational differential system, some C>0 makes their values at a/b ℚ-independent whenever integers a≠0,b>0 satisfy b>C|a|^(n+1). (B08, Thm. 4.4.2, p. 20.)
-
-*Needs:* §5.3.
 
 Use `KaehlerDifferential`, `exists_isTranscendenceBasis`, `ringKrullDim`, `exists_integral_inj_algHom_of_fg`; `KaehlerDifferential`: `mvPolynomialBasis`, `isLocalizedModule`, `tensorKaehlerEquivOfFormallyEtale`; `Algebra.FormallyEtale.of_isSeparable`; `Algebra.IsAlgebraic.isSeparable_of_perfectField`; `Algebra.trdeg`; `Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown`; `MvPolynomial`: `ringKrullDim_of_isNoetherianRing`; `Submodule.span`; `Polynomial.coeToPowerSeries.ringHom`; `NumberField.house.exists_ne_zero_int_vec_house_le`.
 
@@ -3856,6 +3793,135 @@ The theorem follows. The set S above has Dirichlet density zero, since Σ_(p∈S
 
 *Needs:* §5.3; PCurvature §§1.1, 1.3–1.5; ComplexComparisonPartII §C5.6; Tau Ceti `NumberField.Set.hasDirichletDensity_zero_of_summable` and `NumberField.Chebotarev.hasDirichletDensity_splitCompletely`.
 
+### 5.9 Chudnovsky's theorem
+
+For a ℚ̄(z)-independent G-function solution of y′=Gy and nonzero T with integral polynomial T and M=TG, put P_m=T^m B_m where y^(m)/m!=B_my. The least positive integral multiplier q_s of every P_m, m≤s, satisfies q_s≤C^s for s≥1. Divide the unnormalized iterate by m! exactly once. (B08, Thm. 4.4.3, p. 20, §5.2, pp. 21-22; B08, §4.4, Def. 4.4.1, p.20, §5.2, Lem. 5.2.1, p.22.)
+
+*Needs:* §5.2; §5.3; §5.4.
+
+### 5.10 André's theorem and the Galochkin–Chudnovsky theorem
+
+Prove `andre_eFunction_equation`, André's theorem: every E-function satisfies a nonzero equation z^m y^(m)+Σk<m z^kq_k(z)y^(k)=0 with q_k∈ℚ̄[z], deg q_k≤m−k; its only singularities are 0 and ∞. (B08, Thm. 3.4.1, p. 14, §5.4, p. 25.)
+
+*Needs:* §5.2; §5.3; §5.9.
+
+Prove `galochkin_chudnovsky`, the Galochkin–Chudnovsky theorem: for rational G-functions functionally independent over ℚ̄(z) and solving a rational differential system, some C>0 makes their values at a/b ℚ-independent whenever integers a≠0,b>0 satisfy b>C|a|^(n+1). (B08, Thm. 4.4.2, p. 20.)
+
+*Needs:* §5.3; §5.9.
+
+### 5.11 Holomorphic bases, Beukers' refinement and the Siegel–Shidlovskii theorem
+
+At every z₀≠0, the minimal equation of an E-function has a full holomorphic solution basis. Its singularities away from 0 are therefore apparent. (B06, Thm. 2.1, p. 3.)
+
+*Needs:* §5.1; §5.10.
+
+**Conjugate composita and vanishing transfer.** Prove
+picardVessiotConjugateCompositum: embed the Picard–Vessiot fields of the
+finitely many coefficient-conjugate equations L^σ into a common meromorphic-germ
+field at an ordinary point. Their differential compositum is the Picard–Vessiot
+field of the direct-sum system, with constants ℂ. Restriction embeds its
+algebraic group H into ∏G_σ and is surjective onto each G_σ. Prove
+identityComponent_projection_surjective: a surjective morphism of linear
+algebraic groups over an algebraically closed characteristic-zero field maps
+H⁰ onto G_σ⁰. Prove closedness of the algebraic group image using
+constructibility and translations; the finite component quotient makes the
+image of H⁰ a finite-index closed subgroup of G_σ⁰, hence the whole connected
+group. For these reduced groups in characteristic zero, smoothness and
+translation of irreducible components make H⁰ irreducible. Thus a finite
+cover by Zariski-closed subsets contains a subset equal to H⁰.
+
+For f(1)=0, form the nonzero rational-coefficient E-function
+F=∏_σ f^σ using a finite Galois coefficient field and §5.2 Hurwitz products.
+Every H-image of F solves its minimal equation. If all these images vanish
+at 1, define V_σ as the holomorphic local solution space and W_σ as its
+evaluation kernel. The closed sets
+{h∈H⁰ : π_σ(h)f^σ∈W_σ} cover H⁰, so one is all of H⁰.
+Surjectivity and eFunction_identityOrbit_span give W_σ=V_σ for one σ;
+the algebraic-coefficient local-space comparison then transports this equality
+to the original equation. This is eFunction_conjugate_zero_transfer.
+(B06, Lemma 2.4 and proof of Theorem 2.5, pp.5–6; Singer, §1.3,
+Theorem 1.3.9, pp.13–14.) *Needs:* §5.4's Picard–Vessiot,
+analytic path-transport and orbit targets; §5.2 conjugation and Hurwitz multiplication;
+the rational zero theorem below supplies the vanishing of H·F.
+
+**Checks.**
+
+- Two copies of y′=y have diagonal compositum group G_m, not G_m×G_m; both restriction projections are nevertheless surjective.
+- For F=(z−1)e^z and its rational coefficient field there is one factor; the closed evaluation kernel contains its entire orbit.
+- The disconnected group μ₂ is the union of two proper closed points; the finite-cover argument uses the irreducible identity component, not the whole group.
+
+Prove eFunction_rational_minimal_equation_zero: for a nonzero E-function
+with rational Taylor coefficients and f(1)=0, every holomorphic local solution
+of its minimal equation vanishes at 1, an apparent singularity. Use the
+rational-coefficient isEFunction_div_one_sub of §5.2 and André's holomorphic
+basis theorem above; this rational division proof bounds tails and denominators
+directly. (B06, Corollary 2.2, pp.3–4.)
+
+*Needs:* §5.2 rational division; André's holomorphic basis theorem above.
+
+Prove eFunction_minimal_equation_zero: for a nonzero E-function with
+f(ξ)=0, ξ∈ℚ̄×, every holomorphic local solution of its minimal equation
+vanishes at ξ, an apparent singularity. Scale z by ξ, apply the rational
+zero theorem to the conjugate product, and use eFunction_conjugate_zero_transfer.
+(B06, Lemma 2.3, Lemma 2.4, Theorem 2.5, pp.4–6.)
+
+**Checks.**
+
+- For (z−1)e^z, the minimal equation is (z−1)y′−zy=0 and all holomorphic local solutions vanish at 1.
+- The entire function sin(z−1) solves y″+y=0 and vanishes at 1, while cos(z−1) solves the same equation and equals 1 there. Its minimal order over ℂ(z) is two since cot(z−1) has infinitely many poles and cannot be rational; this ordinary analytic example is excluded by the E-function hypotheses.
+- The point ξ=0 is excluded: sin z is an E-function vanishing there but cos z is a solution of its minimal equation with value 1.
+
+*Needs:* the rational zero theorem, the differential-Galois targets of §5.4 and
+the vanishing transfer above, §5.2 algebraic scaling and conjugation, and
+André's holomorphic local bases.
+
+For algebraically closed K⊂ℂ and series of K(z)-span dimension m, their polynomial-relation module has a K[z]-basis C₁,…,C_(n−m) whose specializations are linearly independent at every ξ∈K. The typed case K=ℂ and the general relationBasisSpecialisation are separate signatures. (B06, Lem. 3.1, p. 6.)
+
+For E-functions solving T f′=M f over ℚ̄[z] and ξ∈ℚ̄ with ξT(ξ)≠0, every ℚ̄-linear relation among fᵢ(ξ) lifts to a polynomial relation Σcᵢ(z)fᵢ(z)=0 with cᵢ(ξ)=λᵢ. Functional independence therefore gives independence of values. (B06, Thm. 3.2, p. 6, and Corollary 1.4, p. 3.)
+
+*Needs:* eFunction_minimal_equation_zero, relationBasisSpecialisation,
+§5.1 ordinary-point initial data and polynomial jet interpolation; §5.2.
+
+Prove `beukers_refined_siegel_shidlovskii`, Beukers' refinement: under those hypotheses, every homogeneous P∈ℚ̄[X] vanishing at f(ξ) lifts to Q∈ℚ̄[z][X] of the same X-degree, with Q(z,f(z))=0 and Q(ξ,X)=P. Adding f₀=1 gives the nonhomogeneous version. (B06, Thm. 1.2, Thm. 1.3, p. 2.)
+
+*Needs:* beukers_linear_relation and isEFunction_monomials_solveSystem of §5.2.
+
+Prove `siegel_shidlovskii`, the Siegel–Shidlovskii theorem; its transcendence degree over ℂ(z) is that of the subfield of ℂ⸨z⸩ generated over ℂ(z), with the algebra structure named `instAlgebraRatFuncAdjoin`. Under those hypotheses, trdeg_ℚ̄ ℚ̄(f(ξ))=trdeg_ℚ̄(z) ℚ̄(z)(f(z)), equivalently the functional transcendence degree over ℂ(z). (B06, Thm. 1.1, p. 2; André, §1.7, Corollary 1.7.1, pp. 6–7.)
+
+*Needs:* §5.1; §5.2.
+
+For an E-function and ξ∈ℚ̄× with f(ξ)=0, the entire quotient f(z)/(z−ξ) is E. (B06, Prop. 4.1, p. 8.)
+
+*Needs:* eFunction_minimal_equation_zero, coefficient conjugation and
+§5.3 rational tail estimates; §5.2. Vanishing for every conjugate at the
+scaled point supplies uniform conjugate bounds for the quotient coefficients.
+
+A functionally independent E-function system over ℚ̄(z) has f=B e, with E-functions e, polynomial B over ℚ̄, det B≠0, and a system for e over ℚ̄[z,1/z]. (B06, Thm. 1.5, p. 3, §4, pp. 8-9.)
+
+*Needs:* eFunction_identityOrbit_span, André's holomorphic bases,
+eFunction_minimal_equation_zero, isEFunction_div_linear, and the
+following gauge adapter. The determinant vanishing order drops at each
+linear-factor division, so the removal terminates.
+
+**Gauge transformation.** Prove solvesSystem_gauge_transform: if F=B E,
+F′=A F and B is invertible over ℂ(z), then
+E′=(B⁻¹AB−B⁻¹B′)E. The analytic signature carries differentiability and
+invertibility at its evaluation point. In beukers_removal_of_singularities,
+use B over ℚ̄[z] with det B≠0; the transformed matrix has entries in
+ℚ̄[z,1/z]. Its coefficient-field conclusion accompanies the E-function
+and polynomial-factor conclusions. (B06, proof of Theorem 1.5, pp.8–9;
+Mathlib derivative product rule and matrix inverse identities.)
+
+**Checks.**
+
+- For B=z−1 and A=1+1/(z−1), the transformed scalar coefficient is 1 away from 1; it extends to 1 there.
+- For constant B the B′ term is zero and the transformation is conjugation by B.
+- For B=1 both the system and coefficient matrix are unchanged; at det B=0 the pointwise inverse formula is not asserted.
+
+Apply the E-function theorem to distinct algebraic exponents βᵢ: exp βᵢ are ℚ̄-linearly independent. (B08, §3.3, Thm. 3.3.2, p. 13.)
+
+*Needs:* §3.2; §3.4.
+
 ### Examples
 
 The E-series for exp z has a_n=1, whereas the same analytic function has G-series coefficients 1/n!, which fail the denominator bound. The scaled system recurrence T=1,M=1 gives P₂=1/2. For the Laplace transform g=1/(x−1), xg−1=g; the initial-value correction is essential. The dependent tuple (1,2) in Schanuel has transcendence degree 1, so distinctness cannot replace ℚ-independence.
@@ -3889,10 +3955,10 @@ interfaces of this foundation.
 
 ## Scope and ownership
 
-Own the field comparisons of relative and absolute heights, absolute tuple heights, Euclidean and Plücker subspace heights with their duality and Northcott properties, the fixed-field Siegel lemma, primitive minimal-polynomial and algebraic-element size adapters, approximation exponents, multivariate divided derivatives, weighted indices, auxiliary-polynomial nonvanishing, Roth and absolute Subspace theorems, finite-rank unit equations, recurrences, exponential transcendence, logarithmic bounds, effective Diophantine equations, E-/G-/Mahler functions, the Bombieri–André and Katz theorems that carry Galochkin's condition through nilpotent p-curvature to regular singularities with rational exponents (§5.8), the Picard–Vessiot and differential-Galois comparisons needed by E-function specialization, and exponential Ax–Schanuel with its contraction and Lie-derivative calculus on supplied ordinary algebraic forms, its generated-subgroup and additive/torus separation argument, and its arbitrary-constant-field descent.
+Own the field comparisons of relative and absolute heights, absolute tuple heights, Euclidean and Plücker subspace heights with their duality and Northcott properties, the adelic heights `H_A` of vectors and subspaces with their submodularity and Northcott property, the fixed-field Siegel lemma, primitive minimal-polynomial and algebraic-element size adapters, approximation exponents, multivariate divided derivatives, weighted indices, auxiliary-polynomial nonvanishing, Roth and absolute Subspace theorems, finite-rank unit equations, recurrences, exponential transcendence, logarithmic bounds, effective Diophantine equations, E-/G-/Mahler functions, the Bombieri–André and Katz theorems that carry Galochkin's condition through nilpotent p-curvature to regular singularities with rational exponents (§5.8), the Picard–Vessiot and differential-Galois comparisons needed by E-function specialization, and exponential Ax–Schanuel with its contraction and Lie-derivative calculus on supplied ordinary algebraic forms, its generated-subgroup and additive/torus separation argument, and its arbitrary-constant-field descent.
 
 The height, Mahler-measure, coefficient-height, subspace-height, Northcott and
-Siegel foundation has one owner here: §§0.2–0.3,1.3,2.5,2.8. All consumers in
+Siegel foundation has one owner here: §§0.2–0.3,1.3,2.5,2.5a–2.5c,2.8. All consumers in
 this roadmap use those sections, and this foundation supplies the same interfaces
 to other roadmaps. Its carriers (absolute tuple and affine heights, polynomial,
 matrix, Euclidean and subspace heights, Plücker coordinates, approximation
@@ -3952,7 +4018,7 @@ kernel-lattice covolume identity is owned here (§2.8).
 
 `NumberField.InfinitePlace`, `FinitePlace` and `FinitePlace.equivHeightOneSpectrum` identify embeddings and prime ideals. `NumberField.Units.finrank_modTorsion`, the log embedding, torsion kernel and `exist_unique_eq_mul_prod` give rank r₁+r₂−1 and unit decomposition. `LiouvilleWith`, continued-fraction convergents, `LinearRecurrence.IsSolution`, `charPoly`, power series, derivations and transcendence degree supply the remaining foundations. The Hermite integral identity in §3.1 uses the fundamental theorem of calculus. `CliffordAlgebra.contractLeft`, `contractLeft_ι`, `contractLeft_ι_mul`, `contractLeft_algebraMap` and `contractLeft_contractLeft` supply contraction by a dual vector; apply them to `Derivation.liftKaehlerDifferential` on Kähler forms. Native declarations below retain their library hypotheses; names grouped under a namespace use that namespace as prefix.
 
-**From Tau Ceti.** `TauCeti.GlobalNumberFields.Place` is `HeightOneSpectrum (𝓞 K) ⊕ InfinitePlace K`. `normalizedAbsValue` is ideal-normalized at finite places and |σ(x)|^mult at infinity, without the degree root. `hasFiniteMulSupport_normalizedAbsValue` and `finprod_normalizedAbsValue_eq_one` require x≠0. `normalizedAbsValue_inl_algebraMap` raises base values to local extension degree; the product above v raises them to [L:K], also at infinity. All place-indexed targets use this carrier, with finite places in the left summand and infinite places in the right. `normAbs` takes its degree root.
+**From Tau Ceti.** `TauCeti.GlobalNumberFields.Place` is `HeightOneSpectrum (𝓞 K) ⊕ InfinitePlace K`. `normalizedAbsValue` is ideal-normalized at finite places and |σ(x)|^mult at infinity, without the degree root. `hasFiniteMulSupport_normalizedAbsValue` and `finprod_normalizedAbsValue_eq_one` require x≠0. `normalizedAbsValue_inl_algebraMap` raises base values to local extension degree; the product above v raises them to [L:K], also at infinity. All place-indexed targets use this carrier, with finite places in the left summand and infinite places in the right. `normAbs` takes its degree root. §2.5a consumes `NumberField.adeleExtension` (`TauCeti/NumberTheory/NumberField/Global/Adeles/Extension.lean`), the ring map `𝔄_K → 𝔄_L` along an extension `L/K` of number fields, through which an adelic matrix over `K` acts on `L`-vectors, and `TauCeti.GlobalNumberFields.ideleNorm` (`TauCeti/NumberTheory/NumberField/Global/Ideles/Norm/Basic.lean`), which by `TauCeti.GlobalNumberFields.coe_ideleNorm` is the product of `|x_w|^mult(w)` over the infinite places and of the ideal-normalised `|x_v|_v` over the finite places, without the degree root; so `|det A|_𝔄` of §2.5a is the `[K:ℚ]`-th root of the idele norm of `det A`.
 
 `TauCeti.ringKrullDim_eq_of_isIntegral_of_faithfulSMul` preserves dimension for faithful integral extensions; `ringKrullDim_eq_of_injective_of_isIntegral_mvPolynomial` computes dimension over an injected polynomial algebra; `ringKrullDim_tensorProduct_field_of_finiteType` handles field extension; `ringKrullDim_eq_toNat_trdeg` identifies dimension and transcendence degree for finite type domains. `TauCeti.height_eq_ringKrullDim_of_isMaximal` gives maximal-ideal height for a finite-type algebra over a field with irreducible spectrum. Mathlib’s `ringKrullDim_quotient_add_one_of_mem_nonZeroDivisors` applies to a nonzerodivisor contained in a prime of maximal height. Layer 5 packages these for the nonzero fibre over k[z].
 
@@ -3962,11 +4028,11 @@ Tau Ceti also supplies at the pins the geometry-of-numbers declarations of the t
 
 `MvPolynomial.genWronskian` (`TauCeti/RingTheory/MvPolynomial/HasseDeriv/Wronskian.lean`) is the generalized Wronskian det(∂^(Dₖ)fₗ) of a family f : Fin m → MvPolynomial σ R for derivative rows D : Fin m → σ →₀ ℕ over a commutative ring R, with the empty determinant 1; the admissibility |Dₖ|≤k is a hypothesis of the criterion, not part of the definition. §1.4 consumes `MvPolynomial.genWronskian_fin_zero` and `MvPolynomial.genWronskian_fin_one` (the empty family gives 1, a single member f₀ gives ∂^(D₀)f₀); `MvPolynomial.map_genWronskian` (coefficient ring maps); `MvPolynomial.genWronskian_single_toMvPolynomial` (the rows k·eᵢ on one-variable polynomials placed in Xᵢ give their Hasse Wronskian placed in Xᵢ); `MvPolynomial.genWronskian_eq_zero_of_not_linearIndependent` (over a domain, every generalized Wronskian of a dependent family vanishes, for every row family and in every characteristic); `MvPolynomial.linearIndependent_iff_exists_genWronskian_ne_zero` (over a field of characteristic zero, a family is independent if and only if some generalized Wronskian with admissible rows is nonzero); `MvPolynomial.det_hasseDeriv_sum_mul_toMvPolynomial` (for P=Σₖfₖ·gₖ(Xᵢ) with no fₖ involving Xᵢ and rows with (Dₖ)ᵢ=0, the determinant det(∂^(Dₖ+l·eᵢ)P) is W_D(f) times the Hasse Wronskian of the gₖ placed in Xᵢ); and `MvPolynomial.degreeOf_genWronskian_le` (`TauCeti/RingTheory/MvPolynomial/HasseDeriv/DegreeBound.lean`: if every member has partial degree at most N in Xᵢ, every generalized Wronskian of m members has partial degree at most mN there, for every row family). From the same library §1.4 consumes `MvPolynomial.exists_sum_mul_linearIndependent` (`TauCeti/RingTheory/MvPolynomial/SeparateVariable.lean`: over a field, P=Σ_(k<m)fₖ·gₖ(Xᵢ) with m≤degreeOf i P+1, linearly independent fₖ not involving Xᵢ whose partial degrees are at most those of P, and linearly independent one-variable gₖ of degree at most degreeOf i P); the Kronecker substitution of `TauCeti/RingTheory/MvPolynomial/Kronecker.lean`, namely `Finsupp.exists_injOn_weight` (some weight is injective on any finite set of exponent vectors), `MvPolynomial.linearIndependent_aeval_X_pow` (the substitution Xₛ↦T^(eₛ) preserves linear independence of a family whose supports lie where the weight e is injective), and `MvPolynomial.eval_hasseDeriv_aeval_X_pow` with `MvPolynomial.coeff_aeval_X_add_C_pow_sub_C_eq_zero` (the k-th Hasse derivative of the image, evaluated at a, is a combination with coefficients independent of the polynomial of the values of its Hasse derivatives ∂^ν at (a^(eₛ))ₛ, and only orders |ν|≤k contribute); `MvPolynomial.logHeight_det_hasseDeriv_le` (`TauCeti/NumberTheory/Height/MvPolynomial.lean`: over a field with admissible absolute values and finitely many variables, for P≠0 with degreeOf j P≤dⱼ, every n×n determinant of Hasse derivatives ∂^(Eₖₗ)P has height at most n·h(P)+totalWeight K·(log n!+2nΣⱼdⱼ·log 2)); `TauCeti.mul_min_le_sum_max_sub_div` (`TauCeti/NumberTheory/DiophantineApproximation/Roth/SumEstimate.lean`: for natural numbers m≤k+1 and real δ, Σ_(i<m)max(δ−i/k,0)≥m·min(δ/2,δ²/2), the real quotient i/0 being 0); and `Polynomial.degreeOf_toMvPolynomial` (`TauCeti/Algebra/Polynomial/Coeff/ToMvPolynomial.lean`: a one-variable polynomial placed in Xᵢ has partial degree in Xᵢ equal to its degree).
 
-The carriers of Layers 0–4 named in this paragraph are Tau Ceti definitions at the pins, and this roadmap does not define them again: the approximation exponents `TauCeti.irrationalityExponent` (`TauCeti/NumberTheory/DiophantineApproximation/Exponent.lean`), `TauCeti.linearFormExponent` and `TauCeti.mahlerExponent` (`TauCeti/NumberTheory/DiophantineApproximation/LinearFormExponent.lean`) and `TauCeti.algebraicApproximationExponent` (`TauCeti/NumberTheory/DiophantineApproximation/AlgebraicExponent.lean`); the absolute heights `TauCeti.absoluteProjectiveTupleHeight` and `TauCeti.absoluteLogHeightAff` (`TauCeti/NumberTheory/Height/ProjectiveTuple.lean`); the Hasse derivative `MvPolynomial.hasseDeriv` (`TauCeti/Algebra/MvPolynomial/HasseDeriv/Basic.lean`) and the weighted index `MvPolynomial.weightedIndex` (`TauCeti/RingTheory/MvPolynomial/WeightedIndex.lean`); the coefficient and entry heights `Polynomial.mulHeight` (`TauCeti/NumberTheory/Height/Polynomial/Basic.lean`), `MvPolynomial.mulHeight` and `MvPolynomial.logHeight` (`TauCeti/NumberTheory/Height/MvPolynomial.lean`) and `Matrix.mulHeight` (`TauCeti/NumberTheory/Height/Matrix.lean`); the Plücker coordinates `TauCeti.plucker` (`TauCeti/LinearAlgebra/ExteriorPower/Plucker.lean`) and the Plücker point `Submodule.relativePluckerPoint` (`TauCeti/LinearAlgebra/Projectivization/Plucker.lean`); the Euclidean heights `TauCeti.height2` and `TauCeti.arakelovMulHeight` (`TauCeti/NumberTheory/Height/Arakelov/Basic.lean`) and `TauCeti.absoluteHeight2` (`TauCeti/NumberTheory/Height/Arakelov/Absolute.lean`); the subspace heights `Submodule.relativeSubspaceHeight` (`TauCeti/NumberTheory/Height/Subspace/Basic.lean`), `Submodule.relativeSubspaceArakelovHeight` and `Submodule.subspaceHeight` (`TauCeti/NumberTheory/Height/Arakelov/Subspace/Basic.lean`); general position `TauCeti.InGeneralPosition` (`TauCeti/LinearAlgebra/LinearIndependent/GeneralPosition.lean`); and nondegenerate solutions `TauCeti.IsNondegenerateSolution` and `TauCeti.IsNondegenerateHomogeneousSolution` (`TauCeti/NumberTheory/UnitEquation/Nondegenerate.lean`). So are the primitive minimal polynomial `TauCeti.primitiveMinpoly` (`TauCeti/FieldTheory/Minpoly/Primitive.lean`), the naive height `TauCeti.naiveHeight` (`TauCeti/NumberTheory/Height/Naive.lean`), the Mahler measure `TauCeti.mahlerMeasure` (`TauCeti/NumberTheory/Height/MahlerMeasure.lean`) and the house `TauCeti.house` (`TauCeti/NumberTheory/Height/House.lean`) of an algebraic element (§§0.1–0.2); the simultaneous exponent `TauCeti.simultaneousExponent` (`TauCeti/NumberTheory/DiophantineApproximation/SimultaneousExponent.lean`) and the predicates `TauCeti.BadlyApproximable` and `TauCeti.LittlewoodConjecture` (`TauCeti/NumberTheory/DiophantineApproximation/BadlyApproximable.lean`) (§§0.5–0.6); the coefficient length `Polynomial.l1Norm` (`TauCeti/Analysis/Polynomial/L1Norm.lean`, §1.1); the scalar-sum height `TauCeti.scalarSumHeight` (`TauCeti/NumberTheory/Height/ScalarSum.lean`) and nondegenerate recurrences `LinearRecurrence.IsNondegenerate` (`TauCeti/Algebra/LinearRecurrence/Nondegenerate.lean`) (§2.4); the twisted height `TauCeti.twistedHeight` and the coordinate forms `TauCeti.coordForms` (`TauCeti/NumberTheory/Height/Twisted/Basic.lean`), the form determinant `TauCeti.deltaL` (`TauCeti/NumberTheory/Height/Twisted/Determinant.lean`) and the rational successive infima `TauCeti.rationalSuccessiveInfimum` and `TauCeti.rationalInfimumSpace` (`TauCeti/NumberTheory/Height/Twisted/Infimum.lean`) (§2.5); block homogenization `MvPolynomial.blockHomogenize` (`TauCeti/RingTheory/MvPolynomial/Block/Homogenize.lean`, §2.7); Hermite's integral `Polynomial.hermiteIntegral` (`TauCeti/NumberTheory/Transcendental/Lindemann/HermiteIntegral.lean`), the algebraic logarithms `TauCeti.algebraicLogs` named above, and the evaluation, conjugation, auxiliary polynomial and auxiliary value of formal exponential sums `TauCeti.LindemannWeierstrass.expEval` and `TauCeti.LindemannWeierstrass.galConj` (`TauCeti/NumberTheory/Transcendental/Lindemann/ExpSum.lean`), `TauCeti.LindemannWeierstrass.auxPoly` (`TauCeti/NumberTheory/Transcendental/Lindemann/AuxPoly.lean`) and `TauCeti.LindemannWeierstrass.auxValue` (`TauCeti/NumberTheory/Transcendental/Lindemann/AuxValue.lean`) (§§3.1–3.2); and the bounded divisor representatives `TauCeti.NumberField.Units.boundedDivisors` (`TauCeti/NumberTheory/NumberField/Units/Balanced.lean`, §4.1). The same files prove the field comparisons of §0.2 (`NumberField.InfinitePlace.prod_comap_pow_mult` in `TauCeti/NumberTheory/NumberField/InfinitePlace/Mult.lean`; `NumberField.mulHeight_algebraMap`, `NumberField.mulHeight₁_algebraMap`, `NumberField.mulHeight_ringEquiv`, `NumberField.absMulHeight₁_eq_rpow` and `NumberField.absMulHeight₁_eq_of_minpoly_eq` in `TauCeti/NumberTheory/Height/NumberField.lean`), the product bounds `Polynomial.mulHeight_mul_le` and `Matrix.mulHeight_mul_le`, the Plücker identities `TauCeti.plucker_eq_repr_ιMulti` and `TauCeti.det_mul_transpose_eq_sum_plucker_mul`, and the comparison, duality and Northcott statements for subspace heights (`Submodule.subspaceHeight_le_sqrt_choose_mul_relativeSubspaceHeight_rpow`, `Submodule.relativeSubspaceHeight_euclideanDual`, `Submodule.subspaceHeight_euclideanDual`, `Submodule.instNorthcottRelativeSubspaceHeight`). A statement of Layers 0–4 about these carriers that one of these files proves is consumed from it; the API lists above record what the roadmap uses, whether a pinned file or this roadmap proves it. `Suggested.lean` keeps the names `irrationalityExponent`, `mahlerExponent`, `algebraicApproximationExponent`, `absoluteProjectiveTupleHeight`, `absoluteLogHeightAff`, `matrixMulHeight`, `MvPolynomial.weightedIndex`, `MvPolynomial.logHeight`, `plucker`, `relativeSubspaceHeight`, `arakelovMulHeight`, `relativeSubspaceArakelovHeight`, `subspaceHeight`, `InGeneralPosition`, `IsNondegenerateSolution` and `IsNondegenerateHomogeneousSolution` as abbreviations of these definitions, because the target signatures of SubspaceTheorem and HeightsAndUnits import them under these names; its headline statements use the Tau Ceti names.
+The carriers of Layers 0–4 named in this paragraph are Tau Ceti definitions at the pins, and this roadmap does not define them again: the approximation exponents `TauCeti.irrationalityExponent` (`TauCeti/NumberTheory/DiophantineApproximation/Exponent.lean`), `TauCeti.linearFormExponent` and `TauCeti.mahlerExponent` (`TauCeti/NumberTheory/DiophantineApproximation/LinearFormExponent.lean`) and `TauCeti.algebraicApproximationExponent` (`TauCeti/NumberTheory/DiophantineApproximation/AlgebraicExponent.lean`); the absolute heights `TauCeti.absoluteProjectiveTupleHeight` and `TauCeti.absoluteLogHeightAff` (`TauCeti/NumberTheory/Height/ProjectiveTuple.lean`); the Hasse derivative `MvPolynomial.hasseDeriv` (`TauCeti/Algebra/MvPolynomial/HasseDeriv/Basic.lean`) and the weighted index `MvPolynomial.weightedIndex` (`TauCeti/RingTheory/MvPolynomial/WeightedIndex.lean`); the coefficient and entry heights `Polynomial.mulHeight` (`TauCeti/NumberTheory/Height/Polynomial/Basic.lean`), `MvPolynomial.mulHeight` and `MvPolynomial.logHeight` (`TauCeti/NumberTheory/Height/MvPolynomial.lean`) and `Matrix.mulHeight` (`TauCeti/NumberTheory/Height/Matrix.lean`); the Plücker coordinates `TauCeti.plucker` (`TauCeti/LinearAlgebra/ExteriorPower/Plucker.lean`) and the Plücker point `Submodule.relativePluckerPoint` (`TauCeti/LinearAlgebra/Projectivization/Plucker.lean`); the Euclidean heights `TauCeti.height2` and `TauCeti.arakelovMulHeight` (`TauCeti/NumberTheory/Height/Arakelov/Basic.lean`) and `TauCeti.absoluteHeight2` (`TauCeti/NumberTheory/Height/Arakelov/Absolute.lean`); the subspace heights `Submodule.relativeSubspaceHeight` (`TauCeti/NumberTheory/Height/Subspace/Basic.lean`), `Submodule.relativeSubspaceArakelovHeight` and `Submodule.subspaceHeight` (`TauCeti/NumberTheory/Height/Arakelov/Subspace/Basic.lean`); general position `TauCeti.InGeneralPosition` (`TauCeti/LinearAlgebra/LinearIndependent/GeneralPosition.lean`); and nondegenerate solutions `TauCeti.IsNondegenerateSolution` and `TauCeti.IsNondegenerateHomogeneousSolution` (`TauCeti/NumberTheory/UnitEquation/Nondegenerate.lean`). So are the primitive minimal polynomial `TauCeti.primitiveMinpoly` (`TauCeti/FieldTheory/Minpoly/Primitive.lean`), the naive height `TauCeti.naiveHeight` (`TauCeti/NumberTheory/Height/Naive.lean`), the Mahler measure `TauCeti.mahlerMeasure` (`TauCeti/NumberTheory/Height/MahlerMeasure.lean`) and the house `TauCeti.house` (`TauCeti/NumberTheory/Height/House.lean`) of an algebraic element (§§0.1–0.2); the simultaneous exponent `TauCeti.simultaneousExponent` (`TauCeti/NumberTheory/DiophantineApproximation/SimultaneousExponent.lean`) and the predicates `TauCeti.BadlyApproximable` and `TauCeti.LittlewoodConjecture` (`TauCeti/NumberTheory/DiophantineApproximation/BadlyApproximable.lean`) (§§0.5–0.6); the coefficient length `Polynomial.l1Norm` (`TauCeti/Analysis/Polynomial/L1Norm.lean`, §1.1); the scalar-sum height `TauCeti.scalarSumHeight` (`TauCeti/NumberTheory/Height/ScalarSum.lean`) and nondegenerate recurrences `LinearRecurrence.IsNondegenerate` (`TauCeti/Algebra/LinearRecurrence/Nondegenerate.lean`) (§2.4); the twisted height `TauCeti.twistedHeight` and the coordinate forms `TauCeti.coordForms` (`TauCeti/NumberTheory/Height/Twisted/Basic.lean`), the form determinant `TauCeti.deltaL` (`TauCeti/NumberTheory/Height/Twisted/Determinant.lean`) and the rational successive infima `TauCeti.rationalSuccessiveInfimum` and `TauCeti.rationalInfimumSpace` (`TauCeti/NumberTheory/Height/Twisted/Infimum.lean`) (§2.5); the adelic height of vectors `Matrix.adelicHeight` (`TauCeti/NumberTheory/Height/Adelic/Basic.lean`, §2.5a); block homogenization `MvPolynomial.blockHomogenize` (`TauCeti/RingTheory/MvPolynomial/Block/Homogenize.lean`, §2.7); Hermite's integral `Polynomial.hermiteIntegral` (`TauCeti/NumberTheory/Transcendental/Lindemann/HermiteIntegral.lean`), the algebraic logarithms `TauCeti.algebraicLogs` named above, and the evaluation, conjugation, auxiliary polynomial and auxiliary value of formal exponential sums `TauCeti.LindemannWeierstrass.expEval` and `TauCeti.LindemannWeierstrass.galConj` (`TauCeti/NumberTheory/Transcendental/Lindemann/ExpSum.lean`), `TauCeti.LindemannWeierstrass.auxPoly` (`TauCeti/NumberTheory/Transcendental/Lindemann/AuxPoly.lean`) and `TauCeti.LindemannWeierstrass.auxValue` (`TauCeti/NumberTheory/Transcendental/Lindemann/AuxValue.lean`) (§§3.1–3.2); and the bounded divisor representatives `TauCeti.NumberField.Units.boundedDivisors` (`TauCeti/NumberTheory/NumberField/Units/Balanced.lean`, §4.1). The same files prove the field comparisons of §0.2 (`NumberField.InfinitePlace.prod_comap_pow_mult` in `TauCeti/NumberTheory/NumberField/InfinitePlace/Mult.lean`; `NumberField.mulHeight_algebraMap`, `NumberField.mulHeight₁_algebraMap`, `NumberField.mulHeight_ringEquiv`, `NumberField.absMulHeight₁_eq_rpow` and `NumberField.absMulHeight₁_eq_of_minpoly_eq` in `TauCeti/NumberTheory/Height/NumberField.lean`), the product bounds `Polynomial.mulHeight_mul_le` and `Matrix.mulHeight_mul_le`, the Plücker identities `TauCeti.plucker_eq_repr_ιMulti` and `TauCeti.det_mul_transpose_eq_sum_plucker_mul`, and the comparison, duality and Northcott statements for subspace heights (`Submodule.subspaceHeight_le_sqrt_choose_mul_relativeSubspaceHeight_rpow`, `Submodule.relativeSubspaceHeight_euclideanDual`, `Submodule.subspaceHeight_euclideanDual`, `Submodule.instNorthcottRelativeSubspaceHeight`). A statement of Layers 0–4 about these carriers that one of these files proves is consumed from it; the API lists above record what the roadmap uses, whether a pinned file or this roadmap proves it. `Suggested.lean` keeps the names `irrationalityExponent`, `mahlerExponent`, `algebraicApproximationExponent`, `absoluteProjectiveTupleHeight`, `absoluteLogHeightAff`, `matrixMulHeight`, `MvPolynomial.weightedIndex`, `MvPolynomial.logHeight`, `plucker`, `relativeSubspaceHeight`, `arakelovMulHeight`, `relativeSubspaceArakelovHeight`, `subspaceHeight`, `InGeneralPosition`, `IsNondegenerateSolution` and `IsNondegenerateHomogeneousSolution` as abbreviations of these definitions, because the target signatures of SubspaceTheorem and HeightsAndUnits import them under these names; its headline statements use the Tau Ceti names.
 
 The following headline theorems of this roadmap are proved at the pinned Tau Ceti, and `Suggested.lean` pins them by `#check` instead of restating them: `TauCeti.finite_setOf_absMulHeight₁_le` and `TauCeti.inv_norm_le_natDenominator_pow_mul_house_pow` (§0.3), `TauCeti.mahlerMeasure_eq_one_iff` (§0.2), `Matrix.dirichlet_linearForms` and `TauCeti.kronecker_approximation` (§0.4), `TauCeti.ae_irrationalityExponent_eq_two` (§0.5), `TauCeti.thue_approximation_real` (§1.1), `IsAlgebraic.finite_setOfPred_abs_sub_le_mulHeight₁_rpow_neg`, `IsAlgebraic.exists_pos_mul_mulHeight₁_rpow_neg_le_norm_sub`, `IsAlgebraic.not_liouvilleWith`, `MvPolynomial.IsHomogeneous.exists_pos_mul_max_abs_rpow_le_abs_eval` and `MvPolynomial.IsHomogeneous.finite_setOf_eval_eq_of_three_le_card_roots` (§1.6), `TauCeti.linearIndependent_exp` and `TauCeti.algebraicIndependent_exp` (§3.2), `TauCeti.transcendental_rpow` (§3.3), and the exponent bounds `TauCeti.NumberField.Units.max_abs_le_of_mul_add_mul_eq_one` (§4.3), `TauCeti.abs_padicValRat_le_of_add_eq_one` and `TauCeti.NumberField.SUnit.max_abs_le_of_mul_add_mul_eq_one` (§4.5), which take the lower bound for linear forms in logarithms as a hypothesis.
 
-Tau Ceti also proves at the pins the following statements of Layers 0–4, which this roadmap consumes rather than proves; each is named at its statement above. §§0.1–0.2: the naive height of rationals of `TauCeti/NumberTheory/Height/Naive.lean`, the comparison with the number-field house in `TauCeti/NumberTheory/Height/House.lean`, the identity M=Habs^d of `TauCeti/NumberTheory/Height/Absolute.lean` and the binomial and Landau comparisons of `TauCeti/NumberTheory/Height/Comparison.lean`. §0.3: the counts of `TauCeti/NumberTheory/Height/Counting.lean`, the house bounds of `TauCeti/NumberTheory/Height/House.lean`, the central binomial bound of `TauCeti/Data/Nat/Choose/Central.lean` and Siegel's lemma of `TauCeti/NumberTheory/NumberField/SiegelsLemma.lean`. §§0.4 and 0.6: the Dirichlet theorems of `TauCeti/NumberTheory/DiophantineApproximation/Dirichlet.lean` and Kronecker's theorem of `TauCeti/NumberTheory/DiophantineApproximation/Kronecker.lean`. §0.5: the Dirichlet lower bounds and Koksma–Mahler comparison of `TauCeti/NumberTheory/DiophantineApproximation/SimultaneousExponent.lean`, `TauCeti/NumberTheory/DiophantineApproximation/LinearFormExponent.lean` and `TauCeti/NumberTheory/DiophantineApproximation/AlgebraicExponent.lean`, and the convergent error bounds and exponent formula of `TauCeti/NumberTheory/DiophantineApproximation/ContinuedFractions/Basic.lean`. §1.1: the homogenized Liouville bound of `TauCeti/Analysis/Polynomial/MahlerMeasure.lean`, Liouville's inequality of `TauCeti/NumberTheory/DiophantineApproximation/Liouville/Basic.lean`, the coefficient-length inequalities of `TauCeti/Analysis/Polynomial/L1Norm.lean`, the power-divisibility criterion of `TauCeti/FieldTheory/Minpoly/PowDvd.lean`, and Thue's auxiliary polynomials, derivative selection, value bounds, gap principle and approximation theorem of `TauCeti/NumberTheory/DiophantineApproximation/Thue/` (`Auxiliary.lean`, `Nonvanishing.lean`, `AnalyticBound.lean`, `GapPrinciple.lean`). §1.2: the Hasse-derivative identities and coefficient bounds of `TauCeti/Algebra/MvPolynomial/HasseDeriv/Basic.lean`, the Taylor expansion and Leibniz rule of `TauCeti/RingTheory/MvPolynomial/HasseDeriv/Taylor.lean` and the index calculus of `TauCeti/RingTheory/MvPolynomial/WeightedIndex.lean`. §1.3: the one-variable Gelfond bounds of `TauCeti/Analysis/Polynomial/SupNorm/Factor.lean` and `TauCeti/NumberTheory/Height/Polynomial/Factor.lean`. §§1.5–1.6: Roth's lemma, the auxiliary polynomial, the derivative selection, the value bound, Roth's theorem and the binary-form theorems of `TauCeti/NumberTheory/DiophantineApproximation/Roth/` (`IndexEstimate.lean`, `Auxiliary.lean`, `DerivativeSelection.lean`, `ValueBounds.lean`, `Theorem.lean`, `BinaryForm.lean`) and the square-free divisor of `TauCeti/RingTheory/Polynomial/BinaryForm.lean`. §2.4: the closed form of `TauCeti/Algebra/LinearRecurrence/ClosedForm.lean`. §2.5: the coordinate forms and determinant products of `TauCeti/NumberTheory/Height/Twisted/Basic.lean` and `TauCeti/NumberTheory/Height/Twisted/Determinant.lean`, and Northcott for subspaces in `TauCeti/NumberTheory/Height/Arakelov/Subspace/Basic.lean`. §2.8: the Bombieri–Vaaler basis over ℤ of `TauCeti/NumberTheory/Height/Arakelov/BombieriVaaler.lean` and the extraction through field towers of `TauCeti/LinearAlgebra/LinearIndependent/Extraction/Basic.lean`. §3.1: Hermite's estimate and the integral identity along an exponential relation of `TauCeti/NumberTheory/Transcendental/Lindemann/HermiteIntegral.lean`. §3.2: the derivative values of the auxiliary polynomial of `TauCeti/NumberTheory/Transcendental/Lindemann/AuxPoly.lean`, the conjugation, integrality, nonvanishing and size of the auxiliary values of `TauCeti/NumberTheory/Transcendental/Lindemann/AuxValue.lean`, the theorem over a Galois number field of `TauCeti/NumberTheory/Transcendental/Lindemann/Galois.lean` and both forms of the Lindemann–Weierstrass theorem of `TauCeti/NumberTheory/Transcendental/Lindemann/Theorem.lean`. §3.3: the zero estimate for real exponential polynomials and the nonvanishing of complex exponential sums of `TauCeti/Analysis/SpecialFunctions/Exp/ExponentialPolynomial.lean`, the division by prescribed zeros of `TauCeti/Analysis/Analytic/ExtractZeros.lean`, Schwarz's lemma with prescribed zeros of `TauCeti/Analysis/Complex/Schwarz.lean`, and Schneider's auxiliary function, its extrapolation, house and denominator bounds, the derivatives and first nonvanishing derivative of Gelfond's auxiliary function and the real Gelfond–Schneider theorem of `TauCeti/NumberTheory/Transcendental/GelfondSchneider/` (`SchneiderAuxiliary.lean`, `AnalyticBound.lean`, `GelfondAuxiliary.lean`, `Theorem.lean`). §3.6: the interpolation carriers, entry identities, basis changes and rank bound of `TauCeti/NumberTheory/Transcendental/Waldschmidt/Interpolation/` (`Data.lean`, `Matrix.lean`) and the denominator and size bounds for Baker's binomial polynomials of `TauCeti/NumberTheory/Transcendental/Baker/Delta.lean`. §4.1: the rational S-unit criteria and height of `TauCeti/NumberTheory/NumberField/SUnits/Rat/Structure.lean`. §4.2: the conditional exponential-equation and gap bounds of `TauCeti/NumberTheory/ExponentialEquation/Gap.lean`. §4.3: the conditional unit-equation bound of `TauCeti/NumberTheory/UnitEquation/ExponentBound.lean` and the Thue reduction and bound of `TauCeti/NumberTheory/UnitEquation/Thue/Basic.lean`. §4.4: the worked example of `TauCeti/NumberTheory/SuperellipticEquation/WorkedExamples.lean`. §4.5: the coprime-triple bijection and conditional exponent bound of `TauCeti/NumberTheory/UnitEquation/RatSUnit.lean` and the conditional bound for finitely generated groups of `TauCeti/NumberTheory/UnitEquation/FinitelyGenerated.lean`. The unconditional and explicit forms of §§4.2–4.5 remain targets, with these conditional statements as their inputs.
+Tau Ceti also proves at the pins the following statements of Layers 0–4, which this roadmap consumes rather than proves; each is named at its statement above. §§0.1–0.2: the naive height of rationals of `TauCeti/NumberTheory/Height/Naive.lean`, the comparison with the number-field house in `TauCeti/NumberTheory/Height/House.lean`, the identity M=Habs^d of `TauCeti/NumberTheory/Height/Absolute.lean` and the binomial and Landau comparisons of `TauCeti/NumberTheory/Height/Comparison.lean`. §0.3: the counts of `TauCeti/NumberTheory/Height/Counting.lean`, the house bounds of `TauCeti/NumberTheory/Height/House.lean`, the central binomial bound of `TauCeti/Data/Nat/Choose/Central.lean` and Siegel's lemma of `TauCeti/NumberTheory/NumberField/SiegelsLemma.lean`. §§0.4 and 0.6: the Dirichlet theorems of `TauCeti/NumberTheory/DiophantineApproximation/Dirichlet.lean` and Kronecker's theorem of `TauCeti/NumberTheory/DiophantineApproximation/Kronecker.lean`. §0.5: the Dirichlet lower bounds and Koksma–Mahler comparison of `TauCeti/NumberTheory/DiophantineApproximation/SimultaneousExponent.lean`, `TauCeti/NumberTheory/DiophantineApproximation/LinearFormExponent.lean` and `TauCeti/NumberTheory/DiophantineApproximation/AlgebraicExponent.lean`, and the convergent error bounds and exponent formula of `TauCeti/NumberTheory/DiophantineApproximation/ContinuedFractions/Basic.lean`. §1.1: the homogenized Liouville bound of `TauCeti/Analysis/Polynomial/MahlerMeasure.lean`, Liouville's inequality of `TauCeti/NumberTheory/DiophantineApproximation/Liouville/Basic.lean`, the coefficient-length inequalities of `TauCeti/Analysis/Polynomial/L1Norm.lean`, the power-divisibility criterion of `TauCeti/FieldTheory/Minpoly/PowDvd.lean`, and Thue's auxiliary polynomials, derivative selection, value bounds, gap principle and approximation theorem of `TauCeti/NumberTheory/DiophantineApproximation/Thue/` (`Auxiliary.lean`, `Nonvanishing.lean`, `AnalyticBound.lean`, `GapPrinciple.lean`). §1.2: the Hasse-derivative identities and coefficient bounds of `TauCeti/Algebra/MvPolynomial/HasseDeriv/Basic.lean`, the Taylor expansion and Leibniz rule of `TauCeti/RingTheory/MvPolynomial/HasseDeriv/Taylor.lean` and the index calculus of `TauCeti/RingTheory/MvPolynomial/WeightedIndex.lean`. §1.3: the one-variable Gelfond bounds of `TauCeti/Analysis/Polynomial/SupNorm/Factor.lean` and `TauCeti/NumberTheory/Height/Polynomial/Factor.lean`. §§1.5–1.6: Roth's lemma, the auxiliary polynomial, the derivative selection, the value bound, Roth's theorem and the binary-form theorems of `TauCeti/NumberTheory/DiophantineApproximation/Roth/` (`IndexEstimate.lean`, `Auxiliary.lean`, `DerivativeSelection.lean`, `ValueBounds.lean`, `Theorem.lean`, `BinaryForm.lean`) and the square-free divisor of `TauCeti/RingTheory/Polynomial/BinaryForm.lean`. §2.4: the closed form of `TauCeti/Algebra/LinearRecurrence/ClosedForm.lean`. §2.5: the coordinate forms and determinant products of `TauCeti/NumberTheory/Height/Twisted/Basic.lean` and `TauCeti/NumberTheory/Height/Twisted/Determinant.lean`, and Northcott for subspaces in `TauCeti/NumberTheory/Height/Arakelov/Subspace/Basic.lean`. §2.5a: the adelic height of vectors, its scalar invariance, its value at `A = 1` and its change of basis, of `TauCeti/NumberTheory/Height/Adelic/Basic.lean`. §2.8: the Bombieri–Vaaler basis over ℤ of `TauCeti/NumberTheory/Height/Arakelov/BombieriVaaler.lean` and the extraction through field towers of `TauCeti/LinearAlgebra/LinearIndependent/Extraction/Basic.lean`. §3.1: Hermite's estimate and the integral identity along an exponential relation of `TauCeti/NumberTheory/Transcendental/Lindemann/HermiteIntegral.lean`. §3.2: the derivative values of the auxiliary polynomial of `TauCeti/NumberTheory/Transcendental/Lindemann/AuxPoly.lean`, the conjugation, integrality, nonvanishing and size of the auxiliary values of `TauCeti/NumberTheory/Transcendental/Lindemann/AuxValue.lean`, the theorem over a Galois number field of `TauCeti/NumberTheory/Transcendental/Lindemann/Galois.lean` and both forms of the Lindemann–Weierstrass theorem of `TauCeti/NumberTheory/Transcendental/Lindemann/Theorem.lean`. §3.3: the zero estimate for real exponential polynomials and the nonvanishing of complex exponential sums of `TauCeti/Analysis/SpecialFunctions/Exp/ExponentialPolynomial.lean`, the division by prescribed zeros of `TauCeti/Analysis/Analytic/ExtractZeros.lean`, Schwarz's lemma with prescribed zeros of `TauCeti/Analysis/Complex/Schwarz.lean`, and Schneider's auxiliary function, its extrapolation, house and denominator bounds, the derivatives and first nonvanishing derivative of Gelfond's auxiliary function and the real Gelfond–Schneider theorem of `TauCeti/NumberTheory/Transcendental/GelfondSchneider/` (`SchneiderAuxiliary.lean`, `AnalyticBound.lean`, `GelfondAuxiliary.lean`, `Theorem.lean`). §3.6: the interpolation carriers, entry identities, basis changes and rank bound of `TauCeti/NumberTheory/Transcendental/Waldschmidt/Interpolation/` (`Data.lean`, `Matrix.lean`) and the denominator and size bounds for Baker's binomial polynomials of `TauCeti/NumberTheory/Transcendental/Baker/Delta.lean`. §4.1: the rational S-unit criteria and height of `TauCeti/NumberTheory/NumberField/SUnits/Rat/Structure.lean`. §4.2: the conditional exponential-equation and gap bounds of `TauCeti/NumberTheory/ExponentialEquation/Gap.lean`. §4.3: the conditional unit-equation bound of `TauCeti/NumberTheory/UnitEquation/ExponentBound.lean` and the Thue reduction and bound of `TauCeti/NumberTheory/UnitEquation/Thue/Basic.lean`. §4.4: the worked example of `TauCeti/NumberTheory/SuperellipticEquation/WorkedExamples.lean`. §4.5: the coprime-triple bijection and conditional exponent bound of `TauCeti/NumberTheory/UnitEquation/RatSUnit.lean` and the conditional bound for finitely generated groups of `TauCeti/NumberTheory/UnitEquation/FinitelyGenerated.lean`. The unconditional and explicit forms of §§4.2–4.5 remain targets, with these conditional statements as their inputs.
 
 **From other roadmaps.** GlobalNumberFields, Layer 0 “places, completions, and the product formula”, supplies the place-extension interface through the Tau Ceti declarations named above. Euclidean full lattices here use Mathlib directly. EffectiveBounds, Layer 0 “the geometry-of-numbers engine”, supplies measure-free packing and doubling on the Mathlib lattice carrier. AlgebraicCurves, Layer 9 “Kähler differentials, residues, and the comparison”, supplies the function-field comparison with Weil differentials. The universal Kähler module itself is Mathlib’s `KaehlerDifferential`, with `KaehlerDifferential.D` and `Derivation.liftKaehlerDifferential`; no second module is constructed here. The ordinary de Rham differential on exteriorPower B n (KaehlerDifferential A B) is a §5.6 target of this roadmap. ContourIntegration, Layers 2–3, supplies the one-variable integral estimates used in §3.3; the several-variable estimates of §3.4 are targets here. PCurvature, Layer 1, supplies the p-curvature of a connection in characteristic p, its matrix formula, its behaviour under duals and its nilpotence (§§1.1, 1.3–1.5); §5.8 applies them to the reductions of a differential system modulo primes. ComplexComparisonPartII §C5.6 supplies regular singular connections and the local monodromy of a logarithmic extension, conjugate to exp(−2πi·Res) when the residue eigenvalues lie in one set of representatives of ℂ/ℤ; §5.8 uses it at a simple pole.
 
@@ -4027,6 +4093,7 @@ Mathlib's Lindemann–Weierstrass file `Mathlib/NumberTheory/Transcendental/Lind
 - **Fonseca**: T. J. Fonseca, [A geometric introduction to transcendence questions on values of modular forms](https://arxiv.org/abs/2011.14401), §§2.2,3.1–3.3.
 - **Nesterenko–Philippon**: Y. V. Nesterenko and P. Philippon (eds.), *Introduction to algebraic independence theory*, Lecture Notes in Mathematics 1752 (2001), Chapter 3, §§2–3 and Lemma 3.3.
 - **Philippon**: P. Philippon, [Critères pour l'indépendance algébrique](https://www.numdam.org/item/PMIHES_1986__64__5_0/), Publications Mathématiques de l'IHÉS 64 (1986), 5–52, Theorem 1.
+- **Gaudron**: Éric Gaudron, [Pentes des fibrés vectoriels adéliques sur un corps global](http://www.numdam.org/item/RSMUP_2008__119__21_0/). Rend. Sem. Mat. Univ. Padova 119 (2008), 21–95.
 - **CDT**: Frank Calegari, Vesselin Dimitrov and Yunqing Tang, [The unbounded denominators conjecture](https://doi.org/10.1090/jams/1053). J. Amer. Math. Soc. 38 (2025), 627–702; [author's copy](https://www.math.uchicago.edu/~fcale/papers/UDC.pdf); arXiv:2109.09040. Cited by journal page.
 - **Katz 1970**: N. M. Katz, [Nilpotent connections and the monodromy theorem: applications of a result of Turrittin](https://www.numdam.org/item/PMIHES_1970__39__175_0/), Publications Mathématiques de l'IHÉS 39 (1970), 175–232; (9.1), Theorems 11.9, 11.10 and 13.0.
 - **DGS94**: B. Dwork, G. Gerotto and F. J. Sullivan, [An introduction to G-functions](https://doi.org/10.1515/9781400882540), Annals of Mathematics Studies 133, Princeton University Press (1994); Theorem VII.2.1 and VII.2.(2.1), (2.3), pp. 226–227, cited at the locators CDT gives in the proof of its Theorem 7.3.3.

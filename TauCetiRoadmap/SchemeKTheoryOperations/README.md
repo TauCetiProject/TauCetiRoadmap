@@ -2215,7 +2215,7 @@ Construct the finite algebraic representation rings and their integral character
 
 Use ReductiveGroups Layers 0–1 and 4 for the affine group-scheme/comodule dictionary, tensor products and diagonalizable gradings, and Layer 9 for split integral group schemes. For a flat coalgebra C over a Dedekind domain A, define the underlying-projective subcategory by finite projectivity of the underlying A-module, and the underlying-finite subcategory by finite generation. Give these full comodule subcategories the underlying-module exact structures and form the projective representation Grothendieck group and the coherent representation Grothendieck group using the supplied exact Grothendieck group. Their API includes generators, exact additivity, inclusion, corestriction, restriction and generic scalar extension. When C is the coordinate Hopf algebra of a group scheme, tensor is biexact and ordinary duality is exact contravariantly on the underlying-projective subcategory. Finite-projective underlying modules are not projective objects of the comodule category. Over a PID they are finite free. (Serre.1968 §§1.2–1.5 and 2.1–2.3, pp.38–42.)
 
-*Needs:* ReductiveGroups Layers 0–1 and 4, comodules and gradings; ReductiveGroups §9B, split integral groups; `TauCeti.ExactK0`.
+*Needs:* ReductiveGroups Layers 0–1 and 4, comodules and gradings; ReductiveGroups §§9B and 9B.1, split integral groups; `TauCeti.ExactK0`.
 
 Prove the finite-subcomodule and finite-projective-cover theorems in this Dedekind-base scope: every finite underlying comodule has a resolution `0→P₁→P₀→E→0` with both Pᵢ finite projective over A. Its Euler class defines the representation Euler map, independent of the resolution and exact additive, inverse to inclusion on K₀ and G₀. The construction uses underlying flatness and torsion-freeness over A, not categorical projectivity or a split representation sequence. (Serre.1968 Propositions 2–4 and the corollary to Proposition 3, pp.40–42.)
 
@@ -2235,7 +2235,7 @@ For a split connected reductive group over a field, pass from ReductiveGroups §
 
 For split reductive groups over a PID A, prove the generic-fibre isomorphism and the residue decomposition isomorphism on Grothendieck groups. Construct residue reduction by the two-term Euler resolution, prove lattice independence, and prove the generic localization sequence with the direct sum of residue images. Compare generic and residue characters in the same integral `ℤ[X]^W`, and retain tensor and exterior compatibility. These are isomorphisms of representation Grothendieck rings, not equivalences of representation categories. (Serre.1968 Theorems 1–3, pp.43–45, and Theorem 5, p.51.)
 
-*Needs:* the field character isomorphism and Euler comparison above; ReductiveGroups §§9B and 10B, split integral groups and Weyl lattices.
+*Needs:* the field character isomorphism and Euler comparison above; ReductiveGroups §§9B, 9B.1 and 10B, split integral groups and Weyl lattices.
 
 **Checks.**
 
