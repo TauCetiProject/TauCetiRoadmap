@@ -960,7 +960,9 @@ transformations. Rigidity holds on one side exactly when it holds on the other, 
 The property of being semisimple with finite-dimensional Hom spaces holds on one side exactly when it holds on the other. For such categories, the set of simple classes is finite
 on one side exactly when it is finite on the other, and the condition that every simple object is split passes from D to D_L but not from C to C^Γ.
 
-*Proof sketch.* Full faithfulness is 5.2. Put I(X)=⊕_σ T_σ(X), as in §1.1. Then X is a
+*Proof sketch.* Full faithfulness is 5.2. The category C^Γ is idempotent complete: let e=ip be an equivariant idempotent on (X,u), with pi=1 a splitting in C
+through an object Y. Then p u_σ T_σ(i):T_σ(Y) → Y, with inverse T_σ(p)u_σ⁻¹i, is an equivariant structure on Y for which i and p are equivariant; its coherence
+follows from the equivariance of e. Put I(X)=⊕_σ T_σ(X), as in §1.1. Then X is a
 summand of the underlying object of I(X), so every object of C is a summand
 of an object from C^Γ. Let a ∈ L have trace 1 over K. For (X,u) in C^Γ the counit
 I(X) → X has the equivariant section with components T_σ(a) u_σ⁻¹, where a denotes multiplication by a on X; the composite is
@@ -969,7 +971,9 @@ is a summand of I(X₀). Let b_i be a K-basis of L. The vectors (σ(b_i))_σ are
 they are an L-basis because the matrix (σ(b_i)) is invertible by linear independence of the elements of Γ. The same matrix gives an equivariant isomorphism of I(X₀) with
 the image of a sum of |Γ| copies of X₀. The idempotent of this sum with image (X,u) descends by 5.2 and splits in D. For (c), duals are unique up to
 unique isomorphism, and a finite-dimensional K-algebra A is semisimple exactly when A ⊗_K L is. An idempotent complete additive category with finite-dimensional Hom spaces
-is semisimple exactly when all its endomorphism algebras are. Each simple object of D has finite length in D_L, and each simple object S of C is a summand of the image of the object I(S) of C^Γ, which has finite length.
+is semisimple exactly when all its endomorphism algebras are. Each simple object of D has finite length in D_L, and each simple object S of C is a summand of the image of the object I(S) of C^Γ, which has finite length. So if D has finitely many simple classes, so has D_L.
+Conversely, let S_i be the finitely many simple objects of C up to isomorphism. The underlying object of (X,u) in C^Γ is a finite sum of the S_i, so I(X) is a finite sum of the I(S_i), and the section above makes
+(X,u) a retract of it. All simple objects of C^Γ therefore occur among the finitely many simple constituents of the I(S_i).
 
 **Checks.**
 
