@@ -130,6 +130,11 @@ the goals' items files: what one list records for it (`[x]`, `partial: #17`)
 is carried into the others, and an item's area heading and slug name one
 section in all of them, which has that one key in every list.
 
+The items files have list format 1. `LIST_FORMAT` in the script is the one
+switch to format 2, which saves no completion in a list;
+[`goals/README.md`](../../goals/README.md#list-format-2) describes it and what
+must hold first.
+
 Each item of an items file carries `fp:`, its section's fingerprint under
 `fingerprint-rule: 1`: a SHA-256 of the section's own text, its roadmap's
 opening material, its layer's introduction and Dependencies subsection, and the

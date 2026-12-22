@@ -117,13 +117,13 @@ end Fp
 """
 
 
-def worker_read(text: str) -> tuple[dict[str, tuple[str, list[str], list[str]]], list[str]]:
-    """A target list read by the worker's rules: slug -> (area, needs, other clauses) of the items it loads, and
+def worker_read(text: str, version: int = 1) -> tuple[dict[str, tuple[str, list[str], list[str]]], list[str]]:
+    """A target list of format `version` read by the worker's rules: slug -> (area, needs, other clauses) of the items it loads, and
     what makes it refuse the file. Areas are `## <name>` headings with a name of `[A-Za-z0-9_-]`; the items under
     any other heading are not loaded. An item is `- [ ] `slug` — text (clause; ...)`, the clauses being the last
     parenthesis of the line, with exactly one `needs:` clause, `none` or slugs of the file."""
     problems, items, area, started = [], {}, None, False
-    if "<!-- tauceti-targets:v1 -->" not in text.splitlines():
+    if f"<!-- tauceti-targets:v{version} -->" not in text.splitlines():
         problems.append("no target-list marker")
     for n, line in enumerate(text.splitlines(), 1):
         heading = re.match(r"^##\s+(.*?)\s*$", line)
@@ -1386,6 +1386,104 @@ public theorem same (n : Nat) : n = n := rfl
         (root / "goals" / "H.toml").write_text(goal(("Alpha", ["1.2"])), encoding="utf-8")
         self.assertEqual(run("--validate", "HEAD"), (0, "The goals are valid, and no item is newly held against "
                                                          "HEAD.\n"))
+
+    def list_formats(self) -> tuple[pathlib.Path, pathlib.Path]:
+        """A tree whose goal Work, a work list, has saved marks and a `partial:` clause, a held item, an edge set
+        aside, an operator's clause and an archived root; and its items file, regenerated in format 1 by the
+        scripts copied into the tree."""
+        route = "# Roadmap: route\n\n### 1.1 A\n\n*Needs:* 1.2 or 1.3; Alpha §1.2.\n\n### 1.2 B\n\n" \
+                "*Needs:* 1.1.\n\n### 1.3 C\n\n### 1.4 D\n\n*Needs:* 1.3 or 1.2.\n"
+        alpha = SUPPLIERS["Alpha"].replace("### 1.1 First\n", "### 1.1 First\n\n*Needs:* 1.2.\n")
+        root = self.tree("formats", {**SUPPLIERS, "Alpha": alpha, "Route": route}, {"Lattices": LATTICES_OLD},
+                         {"Work": goal(("Route", None), ("LatticesWithForms", None), assignable=True),
+                          "Read": goal(("Route", ["1.1"]))},
+                         {"Completed/Lattices": 'topic = "math.NT"\nid = "LatticesWithForms"\n'})
+        (root / "goals" / gg.EXCEPTIONS).write_text(gg.exceptions_text([("Alpha.1.1", "Alpha.1.2")]), encoding="utf-8")
+        run = self.command(root)
+        items_path = root / "goals" / "Work-items.md"
+        self.assertEqual(run("--fix")[0], 0)
+        text = items_path.read_text(encoding="utf-8")
+        for was, now in (("[ ] `Alpha.1.1`", "[~] `Alpha.1.1`"), ("[ ] `Alpha.1.2`", "[x] `Alpha.1.2`"),
+                         ("[~] `Route.1.1`", "[x] `Route.1.1`"),
+                         ("§1.3 C (", "§1.3 C (note: read twice; partial: #3; ")):
+            self.assertIn(was, text)
+            text = text.replace(was, now)
+        items_path.write_text(text, encoding="utf-8")
+        self.assertEqual(run("--fix")[0], 0)
+        return root, items_path
+
+    def test_list_format_1_is_what_is_written(self) -> None:
+        # the digest is of the file that the generator wrote for this tree before it could write format 2: while
+        # LIST_FORMAT is 1 not a byte may differ. A change to format 1's own text updates it
+        self.assertEqual(gg.LIST_FORMAT, 1)
+        _root, items_path = self.list_formats()
+        text = items_path.read_text(encoding="utf-8")
+        self.assertEqual({s: i["mark"] for s, i in self.items(text).items()},
+                         {"Alpha.1.1": "~", "Alpha.1.2": "x", "Route.1.1": "x", "Route.1.2": " ", "Route.1.3": " ",
+                          "Route.1.4": "~", "LatticesWithForms.1.1": "x", "LatticesWithForms.1.2": "x"})
+        self.assertIn("(note: read twice; partial: #3; fp: ", text)
+        self.assertEqual(hashlib.sha256(text.encode("utf-8")).hexdigest(),
+                         "ee06f23f3e0b24e45b95ccc72d8dc9ed9f771c15ff21c461414be1f8be3b3e20")
+
+    def test_list_format_2_saves_no_completion(self) -> None:
+        root, items_path = self.list_formats()
+        before = self.items(items_path.read_text(encoding="utf-8"))
+        script = root / ".github" / "scripts" / "gen_goals.py"
+        source = script.read_text(encoding="utf-8")
+        self.assertEqual(source.count("\nLIST_FORMAT = 1\n"), 1)
+        script.write_text(source.replace("\nLIST_FORMAT = 1\n", "\nLIST_FORMAT = 2\n"), encoding="utf-8")
+
+        def run(*args: str) -> tuple[int, str]:
+            r = subprocess.run([sys.executable, "-B", str(script), *args], capture_output=True, text=True)
+            return r.returncode, r.stdout + r.stderr
+        # what is dropped is named, by the check before and by the command that drops it
+        for args, status in (((), 1), (("--fix",), 0)):
+            code, output = run(*args)
+            self.assertEqual(code, status, output)
+            for dropped in ("Alpha.1.1 [~]", "Alpha.1.2 [x]", "Route.1.1 [x]", "Route.1.3 [ ] (partial: #3)"):
+                self.assertIn(f"goals/Work-items.md: {dropped} is saved state, which list format 2 does not have; it is "
+                              "dropped", output)
+            self.assertNotIn("LatticesWithForms.1.1 [", output)
+        text = items_path.read_text(encoding="utf-8")
+        self.assertEqual(text.splitlines()[1:3], ["<!-- tauceti-targets:v2 -->", "<!-- fingerprint-rule: 1 -->"])
+        self.assertEqual(worker_read(text, 2)[1], [])
+        self.assertEqual(worker_read(text)[1], ["no target-list marker"])      # an older worker stops
+        items = self.items(text)
+        self.assertEqual({s: (i["mark"], "held" in i["clauses"], "archived" in i["clauses"]) for s, i in items.items()},
+                         {"Alpha.1.1": (" ", False, False), "Alpha.1.2": (" ", False, False),
+                          "Route.1.1": ("~", True, False), "Route.1.2": (" ", False, False),
+                          "Route.1.3": (" ", False, False), "Route.1.4": ("~", True, False),
+                          "LatticesWithForms.1.1": ("x", False, True), "LatticesWithForms.1.2": ("x", False, True)})
+        self.assertNotIn("partial:", text)
+        self.assertEqual(items["Route.1.3"]["clauses"]["note"], "read twice")
+        self.assertNotIn("A recorded `[x]`", text)
+        for part in ("fp", "needs", "area", "desc"):
+            self.assertEqual({s: i[part] for s, i in items.items()}, {s: i[part] for s, i in before.items()}, part)
+        # a goal that is not assignable has no marker in either format
+        self.assertNotIn("tauceti-targets", (root / "goals" / "Read-items.md").read_text(encoding="utf-8"))
+        self.assertEqual(run()[0], 0)
+        self.assertEqual(run("--fix"), (0, ""))
+        # a goal that no longer resolves loses the marker of either format
+        (root / "goals" / "Work.toml").write_text(goal(("Omega", None), assignable=True), encoding="utf-8")
+        self.assertEqual(run("--fix")[0], gg.PROBLEMS_ONLY)
+        self.assertNotIn("tauceti-targets", items_path.read_text(encoding="utf-8"))
+
+    def test_an_umbrella_s_saved_state_is_not_shown_in_format_2(self) -> None:
+        # the umbrella's list keeps format 1 and what it saves, which the goal's list does not take
+        root = self.tree("umbrella2", {"Alpha": SUPPLIERS["Alpha"]}, goals={"G": goal(("Alpha", None))})
+        (root / "umbrellas").mkdir()
+        (root / "umbrellas" / "U.toml").write_text('root = "Alpha"\n', encoding="utf-8")
+        with mock.patch.object(gg, "LIST_FORMAT", 2):
+            tree = gg.GoalTree(root)
+            own = gg.gu.Goal(tree, root / "umbrellas" / "U.toml", {"root": "Alpha"}).targets_text()
+            targets = root / "umbrellas" / "U-targets.md"
+            targets.write_text(re.sub(r"- \[ \] (`Alpha\.1\.1`[^(]*\()", r"- [x] \1partial: #7; ", own), encoding="utf-8")
+            goals, problems, _w, umbrellas, _u = gg.assess(root, gg.GoalTree(root), frozenset())
+            self.assertEqual(problems, [])
+            item = self.items(goals[0].text())["Alpha.1.1"]
+            self.assertEqual((item["mark"], "partial" in item["clauses"]), (" ", False))
+            self.assertRegex(umbrellas[0][0].targets_text(), r"- \[x\] `Alpha\.1\.1` — [^(]*\(partial: #7; ")
+            self.assertIn(gg.gu.MARKER, umbrellas[0][0].targets_text())
 
     def test_assignable(self) -> None:
         # an assignable goal with a held route choice, a cycle set aside, an archived root and a recorded clause
