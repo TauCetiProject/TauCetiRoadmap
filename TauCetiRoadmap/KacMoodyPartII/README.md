@@ -195,7 +195,7 @@ Define `A₀` (the valuation ring of `ℚ(v)` at `v = 0`), `A_∞` (at `v = ∞`
 `A_ℚ = ℚ[v, v⁻¹]` (`laurentQ`) and `A = ℤ[v, v⁻¹]` as subrings of `ℚ(v)`, with `v` and its image
 `vA₀` in `A₀`, the evaluation `A₀ → ℚ`, `f ↦ f(0)`, with kernel `vA₀`, and the bar involution
 `v ↦ v⁻¹` (`barRat`), which exchanges `A₀` and `A_∞` and fixes `A_ℚ` and `A` as sets. Prove
-`A₀ ∩ A_∞ = ℚ`, `A ∩ A₀ = ℤ[v]`, `A_ℚ ∩ A₀ = ℚ[v]`, and Nakayama for the local ring `A₀` in the
+`A_ℚ ∩ A₀ ∩ A_∞ = ℚ`, `A ∩ A₀ = ℤ[v]`, `A_ℚ ∩ A₀ = ℚ[v]`, and Nakayama for the local ring `A₀` in the
 graded form used for crystal lattices: if `L = ⊕_λ L_λ` is a free `A₀`-module graded by weights
 with every `L_λ` finitely generated, and `N` is a graded `A₀`-submodule, `N = ⊕_λ (N ∩ L_λ)`, with
 `L = N + vL`, then `N = L` (taking `λ`-components gives `L_λ = (N ∩ L_λ) + vL_λ`, and Nakayama
