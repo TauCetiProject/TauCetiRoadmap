@@ -1,0 +1,18 @@
+# The old generated key 1.3 reached a Source line; it now denotes a finite comparison target.
+[[section]]
+key = "FusionExtensionsAndBrauerPicard.1.3"
+from_fp = "075252a2f298"
+to_fp = "d3b93e027d88"
+fp_rule = 1
+kind = "strengthened"
+note = "This key now names the finite BrPic-centre comparison with an inverse, rather than the previous Source line. Evidence for the old fingerprint must not carry forward."
+
+# The existing fusion obligations are unchanged. Finite comparisons occupy new sections;
+# their conventions explicitly do not extend the graded-extension classification.
+[[roadmap]]
+roadmap = "FusionExtensionsAndBrauerPicard"
+kind = "editorial"
+fp_rule = 1
+sections = 17
+digest = "3fc9a2dd20413f198dea113dcdba3763e49a58331ba0c4bae0fb45a9708830fd"
+note = "The original fusion results retain their assumptions and conclusions. Shared opening material separates the added finite targets; narrowed internal needs remove accidental dependencies on those new targets. Notation, numbered sources and disclosure are editorial."
