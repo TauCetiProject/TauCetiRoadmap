@@ -372,7 +372,6 @@ this roadmap: no statement here or downstream uses it.
   `ParametrizedAdjunction.hasLiftingProperty_iff`. `Limits/Shapes/Pullback/PullbackObjObj.lean`:
   `Functor.PushoutObjObj`, `Functor.PullbackObjObj`, `Functor.leibnizPushout`.
 - `CategoryTheory/Presentable/`: as in Part AccessibleLimits, in particular the accessibility of `Arrow C`.
-- `CategoryTheory/Monad/`: `Monad`, `Comonad`, `Monad.Algebra`, `Comonad.Coalgebra`.
 
 ### From Tau Ceti
 
