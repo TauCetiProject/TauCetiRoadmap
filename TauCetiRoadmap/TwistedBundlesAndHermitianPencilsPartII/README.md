@@ -62,9 +62,11 @@ RankGapsOnThickCrosses Convention (ii); L^m is the m-th tensor power and L^(−1
 function is a section of O. Relations between sections of line bundles are asserted through
 specified isomorphisms: for f : Y → X and a section s of L, f^*s is a section of f^*L, and
 (f∘g)^*L ≅ g^*f^*L canonically. The *value* of a section s of L at a point t : Spec K → X is
-t^*s ∈ t^*L, a K-line; after a generator of t^*L is chosen it is an element of K, and whether two
-values at points over the same point of X are equal, or distinct, does not depend on that choice. A
-line bundle *trivial along* a closed subscheme D is a line bundle L with a specified isomorphism
+t^*s ∈ t^*L, a K-line; after a generator of t^*L is chosen it is an element of K. For f : Y → X
+and K-points t′, t″ of Y with f∘t′ = f∘t″ = t, the values of a section of f^*L at t′ and t″ both
+lie in t^*L, and, read after one generator of t^*L, whether they are equal or distinct does not
+depend on that generator. A line bundle *trivial along* a closed subscheme D is a line bundle L
+with a specified isomorphism
 L|_D ≅ O_D. Comparison: the formal library presents functions, line bundles and their sections by
 normalised families of germs (RankGapsOnThickCrosses §1.5), in which these isomorphisms are
 equalities of families. In `Suggested.lean` the pullback p^*s of a global section s of an
@@ -109,7 +111,7 @@ homotopy invariance, H^i(𝔸^m_k, ℤ/n) = 0 for i > 0 over an algebraically cl
 invertible in k (LefschetzPencilsAndVanishingCycles §2.5); and finiteness of étale cohomology with
 torsion coefficients prime to the characteristic for proper schemes over an algebraically closed
 field (EtaleCohomologyFoundations §F.3). Comparison: the formal library states these five as class
-hypotheses (OAI26lib: the class Spectral of SurfaceDeformation/Book.lean; the class Bertini of
+hypotheses (OAI26lib: the class Spectral of Book.lean; the class Bertini of
 FunctionFieldBSD/PicardSchemes/BertiniSpec.lean; the class Generic of
 FunctionFieldBSD/FinitelyGeneratedFields/Generic.lean; the class EtHomotopy of
 Transcendence/Deep/ProjectiveLine/SmoothSpec.lean; the finiteness class discharged in
@@ -509,7 +511,7 @@ subset of the space of sections, and so do those whose zero scheme meets a given
 smooth scheme of dimension 0; choose x, then y, then w general, w also avoiding the finitely many
 points of {x = y = 0}. Then {x = 0} is smooth, {x = y = 0} and {x = w = 0} are étale over k, and
 x, y, w have no common zero, so they generate L and define p : S → ℙ²_k with p^*O(1) ≅ L. Since
-p^*O(1) is ample and S is proper, p is finite (StableReduction §2.5, in Tau Ceti as
+p^*O(1) is ample and S is proper, p is finite (Tau Ceti
 `AlgebraicGeometry.Scheme.Hom.isFinite_of_isAmple_pullback`); a quasi-finite morphism from the
 normal integral surface S to ℙ²_k is flat (Tau Ceti
 `AlgebraicGeometry.Scheme.Hom.flat_of_locallyQuasiFinite_to_projectivePlane`, or miracle flatness,
@@ -757,7 +759,7 @@ Locator: OAI26lib, Interpolate.lean (base, base_book, base_corner, base_map for 
 corner_eq for (b); lift, correction, correction_corner, interpolate for the scaling and the
 corrections); Ink.lean (Pairs, delta, color, color_at, delta_unit, reg_mark_color, paint_family) for
 (c); Pencil.lean (pencil) for (d), with B the line {x = 0} of the plane and its points given by
-SurfaceFlags/Over.lean (origin). Status: T1 given 1.1 (its (i) and (ii) applied from
+FunctionFieldBSD/SurfaceFlags/Over.lean (origin). Status: T1 given 1.1 (its (i) and (ii) applied from
 AlgebraicVectorBundles §4.3); proved in the collection's Lean development.
 
 *Needs:* §§1.1, 1.2 and 3.1.
