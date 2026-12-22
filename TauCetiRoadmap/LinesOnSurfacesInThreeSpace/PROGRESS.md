@@ -1,0 +1,14 @@
+# Progress log: LinesOnSurfacesInThreeSpace
+
+An append-only record of what landed on the LinesOnSurfacesInThreeSpace roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"7ab471f0fc6d9f0898bf14f368079580a41bdfe4","prs":[62331,62373,"forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#17693"],"roadmap":"LinesOnSurfacesInThreeSpace","to_sha":"02914fb202af6e52004f565026b67287c163bdb3"}-->
+## LinesOnSurfacesInThreeSpace: 2026-12-20 to 2026-12-21 (`7ab471f` to `02914fb`)
+
+The Bézout bound for lines, the summit of Layer 1, is proved: over an infinite field, two polynomials in three variables with no common factor of positive degree have at most `deg P · deg Q` common lines ([`card_lines_subset_inter_le`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/BezoutLines.html#MvPolynomial.card_lines_subset_inter_le)). Its corollary landed with it: an irreducible `P` divides every `f` vanishing on more than `deg P · deg f` lines of `Z(P)` ([`dvd_of_lines_subset`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/BezoutLines.html#MvPolynomial.dvd_of_lines_subset)), in particular every `f` vanishing on infinitely many. The proof is Guth's dimension count, setting an upper bound on polynomials of bounded degree modulo `(P, Q)` against a lower bound from interpolation at points of the lines (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/17693).
+
+Beneath it, the Taylor form of order `s`, [`taylorForm`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/HasseDeriv/Taylor.html#MvPolynomial.taylorForm), is the coefficient of `t^s` in `P(x + t v)` read as a form in the direction `v`. It comes with the identities the roadmap asks for: order one is the differential, twice order two is the Hessian form, and forms above the degree vanish. A line lies in `Z(P)` exactly when `P(p + t v)` is the zero polynomial ([`line_subset_zeroLocus_iff`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/ZeroLocus.html#MvPolynomial.line_subset_zeroLocus_iff)), and lies in `Z(PQ)` exactly when it lies in one factor's zero set. Two facts about quadrics also landed: any three lines lie on a nonzero quadric ([`exists_ne_zero_totalDegree_le_two_three_lines_subset_zeroLocus`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/SurfaceThroughLines.html#TauCeti.exists_ne_zero_totalDegree_le_two_three_lines_subset_zeroLocus)), and a polynomial vanishing on more pairwise disjoint sets than its degree vanishes on every line that meets them all (TauCeti#62373).
+
+Layer 1 still lacks the planar part of §1.2: that a polynomial `L` of degree one divides `P` exactly when `Z(L) ⊆ Z(P)`, and that a plane not contained in `Z(P)` contains at most `deg P` lines of `Z(P)`. Nothing from Layers 2 to 5 has appeared.
