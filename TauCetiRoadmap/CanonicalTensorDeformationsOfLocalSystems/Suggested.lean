@@ -1,21 +1,31 @@
 import Mathlib
 
 /-!
-# Canonical tensor deformations of local systems: suggested algebraic interface
+# Canonical tensor deformations of local systems: target signatures
 
 These are suggested forms, not an exhaustive checklist. `README.md` is the specification.
-This file isolates the signed linear-map calculation used by its DD′ Green-operator argument.
-The geometric bundle-valued form, harmonic-metric, coefficient operator and stack-descent
-carriers must be built as specified in the README. They are not replaced here by empty
-`Prop` fields. This signature does not state harmonic-metric existence or geometric braid
-semisimplicity. Its admitted proof is a target, not a proof claim.
+The sole declaration is a linear-algebra sanity check of the order, sign and factor 2
+in the DD′ Green-operator calculation; it is not the geometric DD′ theorem.
+
+The headline targets cannot yet be stated using the pinned geometric APIs:
+* README §1.1, the DD′ lemma: bundle-valued forms with a Hermitian bundle metric,
+  the harmonic-metric operators D′ and D″, their formal adjoints and Green operators.
+* README §2.1, unique normalized decomposition ∇ = D + η: actual flat bundles and
+  the preceding operators, followed by the finite-extension comparison category.
+* README §2.2, the polynomial family of degree at most the number of extensions:
+  the normalized representatives from §2.1 and their D′ cohomology classes.
+* README §3.2, descent to smooth proper DM stacks: the projective hypercover and
+  effective smooth-bundle/connection descent of §3.1, together with the previous targets.
+
+Build these carriers and statements as specified in the README; do not replace them
+by empty `Prop` fields. The admitted sanity check is not a proof of any headline target.
 -/
 
 namespace TauCetiRoadmap.CanonicalTensorDeformationsOfLocalSystems
 
 variable {A : Type*} [AddCommGroup A] [Module ℂ A]
 
-/-- README §1.1: the algebraic Green-operator step on a total form space.
+/-- README §1.1: a linear-algebra sanity check on a total form space.
 The geometric construction supplies these actual linear maps and their identities;
 the native expression fixes the order, sign and factor of the representative. -/
 theorem ddprime_green_representative
