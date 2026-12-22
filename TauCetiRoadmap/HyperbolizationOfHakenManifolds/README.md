@@ -1622,10 +1622,16 @@ For this construction prove the following inputs to finite-action conjugacy.
   boundary components (Meeks–Scott, Theorem 8.1, as used in Dinkelbach–Leeb, proof of Theorem 5.5).
 
 Route for conjugacy: average an initial metric over `H` and run the equivariant surgery flow.
+For the irreducible aspherical initial manifold, late components are copies of it or of the
+3-sphere and every component after the last surgery is aspherical (SingularRicciFlows §7.2,
+items 2–3); so the split-off 3-spheres become extinct, the actions on them are standard, and the
+surviving component carries the original action up to conjugacy (Dinkelbach–Leeb, Corollary 5.4).
 For closed hyperbolic `N`, the long-time convergence of SingularRicciFlows §7.2, items 4–5,
 and the local conjugacy statement above identify the surviving action with an isometric one
 (Dinkelbach–Leeb, proof of Theorem H). For nonempty boundary, double `N` along its cusp tori,
-run the flow with the `H × ℤ/2` action including the doubling involution, and use the
+run the flow with the `H × ℤ/2` action including the doubling involution; the double is not a
+graph manifold, so late slices have nonempty thick part (a closed orientable three-manifold that is
+sufficiently locally collapsed is a graph manifold, SingularRicciFlows §7.2, item 6). Use the
 incompressible hyperbolic thick pieces and uniqueness of the JSJ decomposition to identify a
 hyperbolic core in each half. The same local conjugacy produces an equivariant embedding of a
 truncated hyperbolic core into `int N`; the product-action theorem identifies the complementary
@@ -2470,9 +2476,10 @@ It does not own:
 
 ### From TauCetiRoadmap.SingularRicciFlows
 
-- §7.2, items 4–5: the incompressible hyperbolic thick pieces of long-time surgery flows and
-  convergence on hyperbolic components, for §9.2. The equivariant surgery and the simultaneous
-  conjugacies of finite actions are proved in §9.2 above.
+- §7.2, items 2–6: extinction of the split-off spheres and asphericity after the last surgery,
+  the incompressible hyperbolic thick pieces of long-time surgery flows, convergence on hyperbolic
+  components, and collapsed manifolds being graph manifolds, for §9.2. The equivariant surgery
+  and the simultaneous conjugacies of finite actions are proved in §9.2 above.
 
 ## References
 
