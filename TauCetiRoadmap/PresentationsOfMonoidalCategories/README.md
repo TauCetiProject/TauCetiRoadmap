@@ -55,7 +55,7 @@ and the gauge action.
 Layer 0 defines the data. Layer 1 builds the model, and reduces the pentagon equation to the
 pentagons with a generating object in one slot, so that F-symbols computed for a large category
 can be verified from a small part of the equations. Layer 2 proves extraction and
-reconstruction. Layer 3 proves the classification. Layers 4 to 6 treat braidings, with the same
+reconstruction. Layer 3 proves the classification, decides gauge equivalence, and treats unitary data. Layers 4 to 6 treat braidings, with the same
 reduction for the hexagons, rigidity, and pivotal and spherical structures.
 
 Suggested home: `TauCeti/CategoryTheory/Monoidal/FSymbols/`. Topic: `math.QA`.
@@ -423,6 +423,176 @@ subcategory of free objects of PivotalSpherical's `VecTwisted R G ω`, whose ass
 `(δ_g ⊗ δ_h) ⊗ δ_l` by `ω(g,h,l)`; over a field that subcategory is all of `VecTwisted`.
 Cohomologous cocycles are gauge equivalent. *Needs:* 3.1; PivotalSpherical 8.1.
 
+### 3.5 Monomial equations and gauge equivalence
+
+Let `M` be a commutative group, written multiplicatively, and `A` a `t × s` integer matrix. For
+`c ∈ M^s` consider the equations `∏_l x_l^{A_{lj}} = c_j`, `1 ≤ j ≤ s`, in `x ∈ M^t`. The columns of
+`A` are the exponent vectors. Let `P ∈ GL_t(ℤ)` and `Q ∈ GL_s(ℤ)` with `PAQ = D` in Smith normal
+form, with positive diagonal entries `d_1 ∣ ⋯ ∣ d_r` and all other entries zero.
+
+(a) Solutions. Put `c'_j = ∏_k c_k^{Q_{kj}}`. The substitution `x_l = ∏_i y_i^{P_{il}}` turns the
+equations into `y_j^{d_j} = c'_j` for `j ≤ r` and `1 = c'_j` for `j > r`. Hence there is a solution in
+`M` if and only if `c'_j` is a `d_j`-th power in `M` for every `j ≤ r` and `c'_j = 1` for every `j > r`.
+A nonempty solution set is a torsor under `Hom(coker A, M) ≅ M^{t−r} × ∏_{i ≤ r} M[d_i]`, where
+`M[d]` is the subgroup of elements with `d`-th power 1.
+
+(b) Gauge equivalence. Suppose every `N_{ab}^c ≤ 1`, and let `F` and `F'` be F-symbols over a
+nontrivial `R` for the same `N`, with every entry zero or a unit. They are related by a normalized
+gauge if and only if they have the same zero entries and the equations `F' = G_L F G_R⁻¹` at the
+nonzero entries have a solution. These are equations as in (a) with `M = Rˣ`, one variable
+`g^{ab}_c` for each `N_{ab}^c = 1` with `a, b ≠ u`, and `c_j` the quotient of the entry of `F'` by that of `F`. The
+same holds for data `(F, R)`, with the equations `R'^{ab}_c = g^{ab}_c R^{ab}_c (g^{ba}_c)⁻¹` added.
+Equivalence of the models is the disjunction of these conditions over the finitely many
+relabelings, by 3.2.
+
+(c) Normal forms. Let `S` be a set of nonzero entries and `A_S` the matrix of the corresponding
+columns. If the columns of `A_S` form a basis of a direct summand of `ℤ^t`, that is, all `d_i = 1` and
+`r = |S|`, then over every `R` the data `F` have a gauge transform with all entries of `S` equal to 1. The
+gauge is unique up to `Hom(coker A_S, Rˣ)`. If moreover this group acts trivially on the
+remaining entries, two such data are gauge equivalent if and only if their normal forms are equal.
+
+*Proof sketch.* A tuple `x` is a homomorphism `ℤ^t → M`, and the equations say `x ∘ A = c`. With
+`y = x ∘ P⁻¹` this is `y ∘ D = c ∘ Q`. Two solutions differ by a homomorphism that vanishes on the image
+of `A`. For (b), `G_L` and `G_R` are diagonal when all multiplicities are at most one.
+
+**Checks.**
+
+- `x² = −1` has no solution in `ℝˣ` and two in `ℂˣ`: solvability depends on the ring.
+- The equations `x = 1`, `x = −1` have `A = (1 1)`, `r = 1`, `s = 2`. Here `c'_2 = −1` for
+  `Q` with second column `(−1, 1)`, so there is no solution unless `1 = −1`: the conditions with `j > r` are needed.
+- `x² = 1` has the solutions `M[2]`: two in `ℝˣ`, and only `x = 1` in a field of characteristic 2,
+  although the solution scheme `μ₂` is not trivial there.
+- For `ι = ℤ/2` the entry `F^{111}_1` has exponent vector 0. So `F^{111}_1 = 1` and `F^{111}_1 = −1` are
+  gauge equivalent only if `1 = −1` in `R`.
+- For Fibonacci the entry `F^{τττ}_τ[(1,0,0),(τ,0,0)]` is multiplied by `g^{ττ}_1 (g^{ττ}_τ)⁻²`. The exponent
+  vector `(1, −2)` is primitive, so the entry can be made 1 without adjoining a square root.
+  Making `F^{τττ}_τ` symmetric requires a square root of `φ⁻¹`.
+
+*Needs:* 3.1, 3.2; [ClassicalArithmeticCompletion](../ClassicalArithmeticCompletion/README.md)
+§§3.22, 3.24, 3.40.
+
+### 3.6 Invariants of diagonal gauges
+
+Suppose every `N_{ab}^c ≤ 1`, so that all matrices `G_L`, `G_R` are diagonal.
+
+(a) For each block `F = F^{abc}_d`, the products `p[x,y] = F[x,y] F̄[y,x]` are gauge invariant, and
+`Σ_y p[x,y] = 1` for every `x`, `Σ_x p[x,y] = 1` for every `y`. More generally, for `x_1, …, x_n` in `Left` and
+`y_1, …, y_n` in `Right`, with `x_{n+1} = x_1`, the product `∏_i F[x_i,y_i] F̄[y_i,x_{i+1}]` is gauge invariant.
+Under a relabeling `σ` these functions are permuted by `σ`.
+
+(b) Over a field, let `F` and `F'` be two invertible matrices of the same shape. There are invertible diagonal
+matrices `G`, `H` with `F' = G F H⁻¹` if and only if `F` and `F'` have the same zero entries and equal
+products `∏_i F[x_i,y_i] F[x_{i+1},y_i]⁻¹` for all closed walks `x_1, y_1, x_2, …, y_n, x_1` along nonzero entries.
+This concerns one block with independent `G` and `H`. The blocks of a system of F-symbols share the
+variables `g^{ab}_c`, and gauge equivalence of the system is decided by 3.5.
+
+(c) Pivots. The set of nonzero entries of `F` and of `F̄` is gauge invariant. A rule that selects
+entries as a function of these sets alone selects the same positions for gauge equivalent data. A set
+`S` as in 3.5 (c) selected by such a rule gives a normal form that depends only on the gauge
+class, when the group `Hom(coker A_S, Rˣ)` acts trivially.
+
+*Proof sketch.* `F'[x,y] = g_x F[x,y] h_y⁻¹` and `F̄'[y,x] = h_y F̄[y,x] g_x⁻¹`; the factors cancel along a
+closed product. The sums are the diagonal entries of `F F̄ = 1` and `F̄ F = 1`. For (b), choose `G` and `H` along
+a spanning forest of the bipartite graph of nonzero entries; the closed walks give the remaining
+equations.
+
+**Checks.**
+
+- For the Fibonacci block of the Conventions, `p` has first row `(a², a)`, and `a² + a = 1`.
+- For a non-diagonal gauge the products change. With `F = 1` of size 2, `G_L = [[1, 1], [1, 2]]` and `G_R = 1`,
+  the product `p[1,1]` changes from 1 to 2. So (a) needs multiplicities at most one.
+- The matrices `[[1, 1], [1, 2]]` and `[[1, 1], [1, 3]]` over `ℚ` have the same zero entries, and the
+  closed walk through all four entries has products 2 and 3: they are not related by diagonal matrices.
+- "The first entry equal to 1" is not a rule as in (c): rescaling a basis vector changes it.
+
+*Needs:* 3.1, 3.5.
+
+### 3.7 Automorphisms of the fusion rules
+
+An automorphism of `N` is a permutation `σ` of `ι` with `σ(u) = u` and
+`N_{σa,σb}^{σc} = N_{ab}^c` for all `a, b, c`. These form a finite group `Aut(N)`, isomorphic to the group of
+automorphisms of the based ring `⊕_a ℤa` that permute the basis.
+
+(a) Enumeration. Fix an ordering of `ι`. Extend injective partial maps one label at a time,
+starting with `u ↦ u`, and discard a partial map as soon as an equality `N_{σa,σb}^{σc} = N_{ab}^c`
+between assigned labels fails. The maps defined on all of `ι` that remain are exactly the elements of
+`Aut(N)`, each listed once. One may also discard a map that does not preserve a function on `ι` known to be
+invariant under `Aut(N)`. The completeness of the list is a theorem.
+
+(b) Realization. For `σ ∈ Aut(N)`, the model of `P` has an `R`-linear monoidal autoequivalence that
+induces `σ` on simple objects if and only if `P.reindex σ` and `P` are gauge equivalent, for nontrivial `R`. The
+automorphisms with this property form a subgroup, the image of the group of autoequivalences of 3.3. For a
+pair `(F, R)`, the `σ` for which one gauge relates both the F-symbols and the R-symbols to their relabelings
+also form a subgroup. When multiplicities are at most one and entries are zero or units, 3.5 decides the condition.
+
+*Proof sketch.* For (a), an automorphism restricts to a partial map that is never discarded, and a
+total map that is not discarded satisfies all equalities. (b) is 3.2 applied to `P` and its relabeling. The
+subgroups are images of stabilizers in the group of relabelings and gauges of 3.1.
+
+**Checks.**
+
+- `Aut(N)` is trivial for Fibonacci, and is the symmetric group on three letters for `ℤ/2 × ℤ/2`.
+- For the group rules of `ℤ/5`, `Aut(N) ≅ (ℤ/5)ˣ`. Let `R` be a field that contains a primitive fifth root of
+  unity and let `ω` generate `H³(ℤ/5, Rˣ) ≅ ℤ/5`. Pullback along multiplication by 2 sends `[ω]` to `4[ω]`, so this
+  automorphism is not realized on `Vec^ω`, while multiplication by `−1` is.
+- For `ω = 1` every automorphism of the group is realized: the condition in (b) depends on the F-symbols
+  and not only on `N`.
+
+*Needs:* 3.1, 3.2, 3.3, 3.4, 3.5.
+
+### 3.8 Unitary gauges
+
+Let `k` be a field with an automorphism `x ↦ x^*` of order at most 2, and write `M^*` for the conjugate
+transpose of a matrix. Let `F` be F-symbols over `k`, with any multiplicities.
+
+(a) Compatible forms. A **form family** `H` consists of invertible Hermitian matrices `H^{ab}_c` of size
+`N_{ab}^c`, with `H^{ua}_a = H^{au}_a = 1`. It gives block diagonal Hermitian matrices on the two tree bases,
+`H_L[(e,i,j),(e,i',j')] = H^{ab}_e[i,i'] H^{ec}_d[j,j']` and
+`H_R[(f,k,l),(f,k',l')] = H^{bc}_f[k,k'] H^{af}_d[l,l']`. The family is compatible with `F` if
+`H_L = F H_R F^*` for every `a, b, c, d`. A gauge `g` sends a compatible family to the family
+`g^{ab}_c H^{ab}_c (g^{ab}_c)^*`, compatible with `F'`.
+
+(b) Unitary data. `F` is unitary if `F F^* = 1` for every block, that is, if the family `H = 1` is compatible.
+For a given compatible family `H`, there is a normalized gauge over `k` that takes `H` to the identity family, and hence
+`F` to unitary data, if and only if every `H^{ab}_c` is isometric to the identity form, that is,
+`H^{ab}_c = h h^*` with `h` invertible over `k`. So `F` is gauge equivalent over `k` to unitary data if and only if
+some compatible family has this property. For a form of rank one the condition is that its entry is a norm `h h^*`; for the trivial
+involution this means a square.
+
+(c) Positivity. Let `ε : k → ℂ` be an embedding with `ε(x^*)` equal to the complex conjugate of `ε(x)`. If `ε(H^{ab}_c)` is
+positive definite for every `a, b, c`, then all forms `ε(H_L)` and `ε(H_R)` are positive definite, and `H^{ab}_c = L D L^*` with
+`L` lower unitriangular over `k` and `D` diagonal with entries that are fixed by the involution and positive under `ε`.
+Adjoining the positive square roots of these entries inside `ℂ` gives an extension `k'` stable
+under complex conjugation, over which `F` is gauge equivalent to unitary data. Conversely, if `ε(F)` is gauge
+equivalent over `ℂ` to unitary data, then `ε(F)` has a compatible family that is positive definite.
+
+(d) The model. For unitary `F`, conjugate transposition of matrices is a contravariant involution on the morphisms of
+`Model F` that is the identity on objects, is semilinear for `x ↦ x^*`, is compatible with the tensor
+product, and has unitary associators and unitors.
+
+*Proof sketch.* In (a), the two matrices are Gram matrices of the bases `L` and `R` of the
+Conventions, and `L = F R`. For (b), if `H = h h^*` use `g = h⁻¹`; conversely take `H = g⁻¹(g⁻¹)^*`. In (c),
+a Kronecker product and an orthogonal sum of positive definite forms are positive definite, and the leading
+principal minors do not vanish, which gives the factorization.
+
+**Checks.**
+
+- Over `ℚ(i)` with conjugation, the form `(2)` is isometric to `(1)`, since `2 = (1 + i)(1 − i)`; over `ℚ` it is
+  not, although it is positive.
+- Over `ℚ`, `diag(2, 2)` is isometric to the identity form, by `h = [[1, 1], [1, −1]]`, although 2 is not a square, and
+  `diag(3, 3)` is not, since 3 is not a sum of two rational squares. Diagonal entries alone do not decide (b) in
+  rank at least 2.
+- `ℚ(√2)` with its nontrivial automorphism has no embedding as in (c): all its embeddings in `ℂ` are real.
+- For Fibonacci, with the trivial involution on `ℚ(√5)` and entries `h_1`, `h_τ` of the forms on
+  `Hom(τ ⊗ τ, 1)` and `Hom(τ ⊗ τ, τ)`, compatibility says `h_1 = a h_τ²`. For `a = φ⁻¹` the family `h_τ = 1`, `h_1 = a` is
+  positive, and a unitary gauge exists over `ℚ(√5, √a)`. It does not exist over `ℚ(√5)`, because `a` has norm `−1` and is not
+  a square. For Yang–Lee `a = −φ < 0`, so there is no positive family, and no unitary gauge over `ℂ`.
+- For `ℤ/4` with `F = 1`, let `t(0) = t(1) = t(2) = 1` and `t(3) = −1`. The family
+  `H^{ab}_{a+b} = t(a)t(b)t(a+b)⁻¹` is compatible, with entry 1 at `(1, 1)` and `−1` at `(1, 2)`. Positivity must be
+  verified on every space `Hom(S_a ⊗ S_b, S_c)`, and not only for the products of a generator with itself.
+
+*Needs:* 1.2, 3.1; Mathlib `Matrix.PosDef`, `Matrix.IsHermitian`, `Matrix.conjTranspose`, `StarRing`.
+
 ### Examples
 
 - The zero-ring control of Layer 0: over `R = 0` the classification fails.
@@ -435,7 +605,7 @@ Cohomologous cocycles are gauge equivalent. *Needs:* 3.1; PivotalSpherical 8.1.
 
 ### Dependencies
 
-Layers 1 and 2; PivotalSpherical Layer 8.1.
+Layers 1 and 2; PivotalSpherical Layer 8.1; ClassicalArithmeticCompletion §§3.22, 3.24, 3.40.
 
 ## Layer 4: braidings
 
