@@ -424,8 +424,12 @@ the pentagon in the index form of the Conventions exactly when those do.
 **Checks.**
 
 - For the Fibonacci matrix `F^{τττ}_τ = [[a, a], [1, −a]]` of the Conventions, which is its own
-  inverse, the contragredient matrix is `[[a, 1], [a, −a]]`. Using a splitting table without the
-  inverse transpose therefore gives different data.
+  inverse, the contragredient matrix is `[[a, 1], [a, −a]]`. The two matrices differ, but the gauge
+  `g^{ττ}_u = φ` relates them.
+- For `ι = ℤ/3` over `ℤ[ζ]`, `ζ` a primitive cube root of unity, put `F^{abc}_{a+b+c} = ζ^a` if
+  `b + c ≥ 3` for representatives in `{0, 1, 2}`, and `1` otherwise. The contragredient data have
+  `ζ⁻¹` in place of `ζ`. They are not equivalent to the original data by any gauge and relabeling:
+  `∏_j F^{a,j,a}` is gauge invariant, and it is `ζ` for `a = 1` and for `a = 2`.
 - For a one-by-one block the contragredient entry is the inverse, so data with all entries `±1` do
   not distinguish the two conventions.
 
@@ -437,16 +441,21 @@ iterated products `((S_a ⊗ S_{v₁}) ⊗ ⋯) ⊗ S_{v_n}`. An **edge basis** 
 `φ^k_{bc,i} : T_k S_b ⟶ S_c`. A **path** from `a` to `c` is a sequence
 `a = c₀, i₁, c₁, …, i_n, c_n = c`, with `i_k` an index of the basis for `(c_{k−1}, c_k)`. Its
 morphism `T_n ⋯ T₁ S_a ⟶ S_c` is the composite of the images of the edges under the later functors.
+The matrix of a morphism `f : T_n ⋯ T₁ S_a ⟶ T'_m ⋯ T'₁ S_a` between two such composites is defined
+by `f ≫ φ'_p = Σ_{p'} M(f)[p,p'] • φ_{p'}`, where `φ_{p'}` and `φ'_p` are the morphisms of the paths
+`p'` and `p`. Thus `M(f ≫ g) = M(g) M(f)`, which is the opposite order to the composite rule of the
+Conventions.
 
 - **Basis.** The path morphisms form a basis of `Hom(T_n ⋯ T₁ S_a, S_c)`, by induction on `n` from
   the isomorphism `⨁_b (S_b ⟶ B) ⊗ (T ⟶ F.obj S_b) ≅ (T ⟶ F.obj B)` of PivotalSpherical §3.3 and its
   dual form. The number of paths is the entry of the product of the multiplicity matrices. The dual
   path basis is the family of composites of the dual edges.
-- **Last edges.** For an endomorphism `f` of `T_{n−1} ⋯ T₁ S_a`, the matrix of `T_n(f)` is the
-  matrix of `f` on the first `n − 1` edges and the identity on the last edge.
-- **First edges.** For a natural endomorphism `η` of the composite of `T₂, …, T_n`, the matrix of
-  the component `η_{T₁ S_a}` is the identity on the first edge, and for a first edge ending at `b`
-  it is the matrix of `η_{S_b}`.
+- **Last edges.** For a morphism `f` between two composites applied to `S_a` and a further functor
+  `T`, the matrix of `T(f)` is the matrix of `f` on the earlier edges and the identity on the last
+  edge.
+- **First edges.** For a natural transformation `η` between two composites of functors, and `T₁`
+  applied before both, the matrix of the component `η_{T₁ S_a}` is the identity on the first edge,
+  and for a first edge ending at `b` it is the matrix of `η_{S_b}`.
 - **Change of edges.** If the edge bases change by invertible matrices `h^k_{bc}`, the path basis
   changes by the products of their entries along paths, with fixed vertices.
 - **Two edges.** For `T₁ = − ⊗ S_v` and `T₂ = − ⊗ S_w`, a path from `a` to `d` is an element of
@@ -462,30 +471,39 @@ morphism `T_n ⋯ T₁ S_a ⟶ S_c` is the composite of the images of the edges 
   matrices are unrestricted at a vertex `b` that no path of length `m − 1` reaches.
 - **Comparison on generating morphisms.** Let `C` and `D` be `R`-linear monoidal categories as in
   2.2, with simple families `S` and `S'` over the same `ι` and the same unit index, and let `V`, `W`
-  be objects such that `− ⊗ V` and `− ⊗ W` have the same multiplicity matrices. Let `𝒮` be a set of
-  morphisms between powers of `V` that, with the identities, generates all morphisms between powers
-  of `V` under composition, linear combination and tensoring with `𝟙_V` on either side. Let `s ↦ s'`
-  assign to each `s ∈ 𝒮` a morphism between the same powers of `W`. If, for one choice of edge bases
-  on each side, `S_a ◁ s` and `S'_a ◁ s'` have equal matrices for all `a` and all `s ∈ 𝒮`, then
-  there is a unique `R`-linear monoidal equivalence between the full subcategories on the powers of
-  `V` and of `W` that sends `V` to `W` and each `s` to `s'`. The proof uses "Last edges" and "First
-  edges" for words in `𝒮`, faithfulness of the matrices, and equality of the ranks of the Hom
-  modules.
+  be objects such that `− ⊗ V` and `− ⊗ W` have the same multiplicity matrices. Let `𝒫_V` be the
+  monoidal category with objects `n ∈ ℕ`, morphisms `m → n` the maps `V^{⊗m} ⟶ V^{⊗n}` between
+  left-bracketed powers, and tensor product `m + n` through the associativity isomorphisms of `C`;
+  define `𝒫_W` in the same way. For `f` in `𝒫_V`, read `S_a ◁ f` on the left-bracketed products
+  `((S_a ⊗ V) ⊗ ⋯) ⊗ V` through the same isomorphisms. Let `𝒮` be a set of morphisms of `𝒫_V` that,
+  with the identities, generates all morphisms under composition, linear combination and tensoring
+  with the identity of `1` on either side, and let `s ↦ s'` assign to each `s ∈ 𝒮` a morphism of
+  `𝒫_W` with the same source and target. Choose edge bases for `− ⊗ V` and for `− ⊗ W` that depend
+  only on the two vertices, not on the position of the edge. If `S_a ◁ s` and `S'_a ◁ s'` have equal
+  matrices for all `a` and all `s ∈ 𝒮`, then there is a unique `R`-linear strict monoidal functor
+  `𝒫_V ⥤ 𝒫_W` that is the identity on objects and sends each `s` to `s'`, and it is an isomorphism
+  of categories. Consequently the full subcategories on the powers of `V` and of `W` are
+  `R`-linearly monoidally equivalent. For the proof, at `a = u` the matrices identify
+  `Hom(V^{⊗m}, V^{⊗n})`, and likewise for `W`, with all families of matrices indexed by the paths
+  from `u` to `c` of lengths `n` and `m`. By "Last edges" and "First edges", a word in `𝒮` and the
+  same word in the `s'` have equal matrices for every `a`. So the identification at `a = u` is
+  multiplicative, compatible with `⊗`, and sends `s` to `s'`.
 - **Idempotents.** Suppose `x : End(T_n ⋯ T₁ S_a)` acts on `Hom(−, S_c)` by a scalar `t_c` for every
-  `c` that a path reaches, and the differences of distinct `t_c` are units. Then the Lagrange
-  polynomial of a value `t`, evaluated at `x`, is the sum of the central idempotents of the `c` with
-  `t_c = t`. It separates `c` from `c'` only if `t_c ≠ t_{c'}`; when they coincide, a second central
-  element with different scalars separates them.
+  `c` that a path reaches, and the differences of distinct `t_c` are units. Then for a value `t` the
+  product `∏_{t' ≠ t} (t − t')⁻¹ (x − t')`, over the other values `t'`, is the sum of the central
+  idempotents of the `c` with `t_c = t`. It separates `c` from `c'` only if `t_c ≠ t_{c'}`; when
+  they coincide, a second central element with different scalars separates them.
 
-*Needs:* §2.2; PivotalSpherical §3.3; Mathlib `Lagrange.basis`, `Matrix.GeneralLinearGroup`.
+*Needs:* §2.2; PivotalSpherical §3.3; Mathlib `AlgEquiv.eq_linearEquivConjAlgEquiv`,
+`Matrix.GeneralLinearGroup`.
 
 **Checks.**
 
 - For Fibonacci data and `T_k = − ⊗ S_τ`, the numbers of paths from `u` to `u` of length
   `0, 1, 2, 3, 4` are `1, 0, 1, 1, 2`.
-- Conjugate matrices are not enough in the comparisons. For paths of length two through two
-  different middle vertices, with all multiplicities one, edge changes are diagonal, and
-  `diag(1, 0)` and `½ [[1, 1], [1, 1]]` are conjugate idempotents that no edge change relates.
+- Conjugate matrices are not enough in the comparison on generating morphisms. For paths of length
+  two through two different middle vertices, with all multiplicities one, edge changes are diagonal,
+  and `diag(1, 0)` and `½ [[1, 1], [1, 1]]` are conjugate idempotents that no edge change relates.
 - For `ι = ℤ/2` and `T₁ = T₂ = − ⊗ S_1`, there is one path `0, 1, 0` and none from `0` to `1`; the
   matrix in "Two edges" is `(1)` at `f = 0`.
 - For `FDRep ℂ A₄` and `T₁ = − ⊗ S_3`, there are two parallel edges from `3` to `3`. An edge basis
@@ -639,7 +657,9 @@ The statements are the index forms of standard facts about the reversed braiding
 - **Splitting bases.** With the notation of 2.5, there is exactly one matrix `B^{ab}_c` with
   `ψ^{ab→c}_i ≫ (β_ a b).hom = Σ_j B^{ab}_c[i,j] • ψ^{ba→c}_j`, and `B^{ab}_c = ((R^{ab}_c)⁻¹)ᵀ`.
   These matrices are R-symbols for `P.contragredient`; for the extracted data they are those of
-  `Cᵒᵖ` with the braiding `((β_ X Y).inv).op`.
+  `Cᵒᵖ` with the braiding `((β_ X Y).inv).op`. This is `reverseBraiding` of Mathlib's braided
+  structure on `Cᵒᵖ`, whose braiding is `(β_ Y X).op`; for Mathlib's structure the R-symbols are
+  those of the contragredient of `X.reverse`, with matrices `(R^{ba}_c)ᵀ`.
 - **Gauges.** `(g • P).contragredient = g' • P.contragredient`, where `g'` is the inverse transpose
   of the gauge `g`.
 - **Matrices of the braiding.** In fusion bases,
@@ -851,14 +871,19 @@ unit of `R` by 6.2, and `R̄^{ab}_c` for the inverse of `R^{ab}_c`. The twist `�
   Then the left and the right trace of `f` are both `Σ_c d_c tr M_c(f)`.
 - **Double braiding.** `(β_ a b).hom ≫ (β_ b a).hom` has `M_c = R̄^{ba}_c R̄^{ab}_c`, and
   `R̄^{ba}_c R̄^{ab}_c = θ_c θ_a⁻¹ θ_b⁻¹ • 1`.
+- **Partial traces of the braiding.** Define the right partial trace as the mirror of
+  `TauCeti.leftPartialTrace`, and prove that its right trace is the right trace of the original
+  morphism. For an object `X` of a braided pivotal category, of the two partial traces of `β_{X,X}`
+  one is `θ_X` and the other is the mate of `θ_{Xᘁ}` under the pivotal pairing. On `simple a` they
+  are `θ_a` and `θ_ā` times the identity.
 - **Formula for the twist.** `θ_a d_a = Σ_c d_c tr(R̄^{aa}_c)`, the trace of `β_{a,a}`. Hence
   `θ_u = 1`, and `θ_a` is determined by the data.
-- **Ribbon.** `θ_ā = θ_a`, so the model is ribbon over `R`. The two partial traces of `β_{a,a}` are
-  `θ_a` and `θ_ā` times the identity, and their traces agree because the structure is spherical.
+- **Ribbon.** `θ_ā = θ_a`, so the model is ribbon over `R`. The traces of the two partial traces of
+  `β_{a,a}` agree because the structure is spherical, and `d_a` is a unit.
 - **Reversal.** Replacing `X` by `X.reverse` replaces `θ_a` by `θ_a⁻¹`.
 
 *Needs:* §§4.1, 4.5, 6.2, 6.3; Tau Ceti `TauCeti.balancedOfBraidedPivotal`,
-`TauCeti.leftTrace_leftPartialTrace`.
+`TauCeti.leftPartialTrace`, `TauCeti.leftTrace_leftPartialTrace`.
 
 **Checks.**
 
@@ -877,11 +902,13 @@ unit of `R` by 6.2, and `R̄^{ab}_c` for the inverse of `R^{ab}_c`. The twist `�
 - **Comparison.** Over a field, under the identification of `SimpleClasses (Model P)` with `ι` of
   2.4, this is `TauCeti.sMatrix`.
 - **Transparency.** `simple a` has trivial double braiding with every object iff
-  `R̄^{ba}_c R̄^{ab}_c = 1` for all `b` and `c`, and iff `θ_c = θ_a θ_b` in `R` whenever
+  `R̄^{ba}_c R̄^{ab}_c = 1` for all `b` and `c`, and iff `θ_c = θ_a θ_b` for all `b` and `c` with
   `N_{ab}^c ≠ 0`. For `f : R →+* R'` injective, `a` is transparent for `X` iff it is for `X.map f`.
-- **Base change.** For `f : R →+* R'` with `R'` nontrivial, the scalars `d_a`, `θ_a` and `S_ab` of
-  the base-changed data are the images of the original ones.
-- **Gauge and relabeling.** `θ` and `S` are unchanged by gauges and are permuted by relabelings.
+- **Base change.** For `f : R →+* R'` with `R'` nontrivial, give the base-changed model the
+  spherical structure with scalars `f(t_a)`. Then its scalars `d_a`, `θ_a` and `S_ab` are the images
+  of the original ones.
+- **Gauge and relabeling.** `θ` and `S` are unchanged by gauges, and permuted by relabelings, when
+  the spherical structure is transported along the equivalence of 3.1.
 
 *Needs:* §§0.2, 2.4, 3.1, 7.1; Tau Ceti `TauCeti.sMatrix`.
 
@@ -946,6 +973,8 @@ Layers 0 to 6; Tau Ceti `TauCeti.balancedOfBraidedPivotal`, `TauCeti.sMatrix`.
   `RigidCategory`, `rigidCategoryOfEquivalence`.
 - **Mathlib, rigid structure:** `ExactPairing.tensor`, the exact pairing of `X₁ ⊗ X₂` with
   `Y₂ ⊗ Y₁`.
+- **Mathlib, opposites and reversal:** `monoidalCategoryOp`, `reverseBraiding`.
+- **Mathlib, automorphisms of matrix algebras:** `AlgEquiv.eq_linearEquivConjAlgEquiv`.
 
 ### From Tau Ceti
 
@@ -955,6 +984,8 @@ Layers 0 to 6; Tau Ceti `TauCeti.balancedOfBraidedPivotal`, `TauCeti.sMatrix`.
   - pivotal structures and traces: `TauCeti.PivotalCategory`, `pivotalExactPairing`,
     `leftDim`, `rightDim`, `TauCeti.SphericalCategory`, `sphericalCategory_iff_leftDim_eq_rightDim`;
   - the torsor of pivotal structures over `Aut (LaxMonoidalFunctor.of (𝟭 C))`.
+- Twists, partial traces and the S-matrix, for Layer 7: `TauCeti.balancedOfBraidedPivotal`,
+  `TauCeti.leftPartialTrace`, `TauCeti.leftTrace_leftPartialTrace`, `TauCeti.sMatrix`.
 - `TauCeti.ExactPairing.biproduct` (`TauCeti/CategoryTheory/Monoidal/Rigid/Biproduct.lean`):
   exact pairings of finite biproducts, in a monoidal preadditive category.
 
