@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"MarkovRandomFieldsAndAutoModels","to_sha":"9c8134debbbd9deaa4c9e0b0bf056a122a438d8a","ts":"2026-12-19T06:57:19Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"1.3: the local Markov property of a Markov random field as Mathlib's CondIndepFun","state":"partial"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","remaining":"4.1: Gaussian densities with prescribed Gaussian full conditionals, and Besag's converse via Brook's lemma","state":"partial"},{"id":"Layer 5","state":"done"},{"id":"Layer 6","state":"done"}],"readme_sha":"6060ef58bf3c93929eedc1758c6fdc99ebb80d3ac7cd3a5df872a7e432afdf4a","roadmap":"MarkovRandomFieldsAndAutoModels","to_sha":"9c8134debbbd9deaa4c9e0b0bf056a122a438d8a"}-->
+# Status: MarkovRandomFieldsAndAutoModels
+
+This file documents the status of the MarkovRandomFieldsAndAutoModels roadmap up until `9c8134d` (2026-12-19T06:57:19Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Brook's lemma, the Hammersley–Clifford theorem, Besag's auto-models (including the auto-Poisson model), coding sets with the Gaussian pseudolikelihood estimator, and the convergence of the finite Gibbs sampler are all proved, so Layers 2, 3, 5 and 6 are done. Two pieces remain. Layer 1 still needs the Markov property as Mathlib's conditional independence. Layer 4 still needs the Gaussian conditional specification and Besag's converse.
+
+### Named results
+
+- **The Hammersley–Clifford theorem**: an everywhere positive density with proper normalizers is a Markov random field for a graph exactly when it factors into positive functions of the cliques ([`isMarkovRandomField_iff_factorization`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovRandomField/HammersleyClifford.html#TauCeti.isMarkovRandomField_iff_factorization)). Its canonical form says the canonical potential vanishes on every non-clique ([`isMarkovRandomField_iff_canonicalPotential_eq_zero_on_noncliques`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovRandomField/HammersleyClifford.html#TauCeti.isMarkovRandomField_iff_canonicalPotential_eq_zero_on_noncliques)).
+- **Besag's auto-model theorem**: a positive Markov random field with only pairwise interactions, whose full conditionals are exponential families, is an auto-model with symmetric pair coefficients that vanish off the edges ([`exists_autoModel`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovRandomField/Besag.html#TauCeti.exists_autoModel)). Its Poisson case is normalizable exactly when all interactions are nonpositive ([`tsum_autoPoissonWeight_ne_top_iff`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovRandomField/AutoModel/Poisson.html#TauCeti.tsum_autoPoissonWeight_ne_top_iff)).
+- **Uniform convergence of the Gibbs sampler**: for a positive target, a sweep visiting every site converges to the target in total variation, uniformly in the starting state ([`tendsto_tvToStationary_gibbsSweep`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovRandomField/GibbsSampler/Convergence.html#MeasureTheory.Measure.tendsto_tvToStationary_gibbsSweep)). So does a random scan with positive weights ([`tendsto_tvToStationary_gibbsRandomScan`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovRandomField/GibbsSampler/Convergence.html#MeasureTheory.Measure.tendsto_tvToStationary_gibbsRandomScan)). Both rest on Doeblin's minorization bound ([`tvToStationary_le_of_minorization`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/Dobrushin.html#ProbabilityTheory.Kernel.tvToStationary_le_of_minorization)).
+- **Brook's lemma**: the ratio `π(x)/π(y)` is a product of ratios of full conditionals along a path of intermediate configurations of positive density, so a positive density is determined by its full conditionals ([`brook_factorization`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovRandomField/Brook.html#TauCeti.brook_factorization)).
+- **Simultaneous autoregressions are conditional autoregressions**: the covariance of a simultaneous autoregression is that of a unique conditional autoregression ([`exists_unique_car_of_sar`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovRandomField/SimultaneousAutoregression.html#TauCeti.exists_unique_car_of_sar)).
+
+### Notable definitions and infrastructure
+
+- **Markov random fields** ([`IsMarkovRandomField`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovRandomField/Basic.html#TauCeti.IsMarkovRandomField)) are defined through pointwise full conditionals against arbitrary reference measures, which covers discrete and continuous models at once. Full conditionals are now [almost surely versions of Mathlib's `condDistrib`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovRandomField/CondDistrib.html#TauCeti.condDistrib_ae_eq_withDensity_fullConditional), and that link is the bridge to Mathlib's conditional independence.
+- **The canonical potential** ([`canonicalPotential`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovRandomField/CanonicalPotential.html#TauCeti.canonicalPotential)) comes with Möbius inversion, uniqueness and a formula through full conditionals. Hammersley–Clifford and the auto-model theorem are both stated in its terms.
+- **Coding sets and the pseudolikelihood** ([`setConditional_eq_prod_of_isIndepSet`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovRandomField/Coding.html#TauCeti.setConditional_eq_prod_of_isIndepSet)): pairwise non-adjacent sites are conditionally independent given the rest. This makes the coding likelihood a true conditional likelihood, and the [closed-form Gaussian maximizer](https://taucetiproject.org/docs/TauCeti/Probability/MarkovRandomField/GaussianPseudoLikelihood.html#TauCeti.gaussianCAR_pseudoLikelihood_le_max) builds on it.
+
+### Roadmap coverage
+
+- **Layers 2, 3, 5 and 6 are done.** Layer 2 has the canonical potential, Hammersley–Clifford and blocks. Layer 3 has the auto-model theorem, the auto-logistic model and the auto-Poisson model. Layer 5 has coding sets and the one-parameter Gaussian pseudolikelihood maximizer. Layer 6 has the updates, sweeps, random scans, reversibility, invariance and uniform convergence.
+- **Layer 1 is done except the second half of 1.3.** Full conditionals agree with `condDistrib`, but no statement of the local Markov property as Mathlib's `CondIndepFun` was found in the tree.
+- **Layer 4 is done except 4.1.** The positive-definiteness criteria of 4.2 and the passage from simultaneous to conditional autoregressions in 4.3 are proved. The tree has no Gaussian density with prescribed Gaussian full conditionals and no Besag converse.
+
+## The frontier
+
+- **Gaussian conditional specifications (4.1)**: show that the Gaussian density with covariance `(I − C)⁻¹ diag(κ)` has the prescribed Gaussian full conditionals whenever `diag(κ)⁻¹(I − C)` is positive definite. Brook's lemma and the eigenvalue criterion are in place.
+- **Besag's converse (4.1)**: prove that Gaussian full conditionals coming from a density of mass one force the symmetry `C_{ij} κ_j = C_{ji} κ_i`, positive definiteness, and the Gaussian form. The route is Brook's lemma along two orders of the sites.
+- **The Markov property as conditional independence (1.3)**: deduce from the `condDistrib` identification that, for a Markov random field, each coordinate is conditionally independent of the sites outside its closed neighbourhood given its neighbours, in the sense of Mathlib's `CondIndepFun`. The first half of 1.3, which this needs, has landed.

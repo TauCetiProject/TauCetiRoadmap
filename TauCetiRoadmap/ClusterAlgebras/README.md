@@ -1167,8 +1167,13 @@ Prove compatibility with coefficient inclusions `R⊆R'`, re-rooting,
 reindexing and ambient C-algebra isomorphisms. When `I=K`, this gives
 `L_{R,t}`, `A_R` and `U_R`; in the integral universal pattern, `A,U,L_t`
 mean `R=ℤ[P]`. The inclusion `A_R≤U_R` is a separate theorem for each R.
-Cluster monomials are `∏_i x_{i;t}^{a_i}`, `a:K→ℕ`; their multiples by P
-form a separate set. Prove the same transport laws for these sets.
+
+For `S⊆J`, the cluster monomials of s relative to S are the normalized
+monomials `M_t(a)`, for t reachable and `a:I→ℤ` with `a_k≥0` for `k∈K` and
+`a_j≥0` for `j∈J∖S`. Prove that they generate `A_S` as an R-algebra.
+When `I=K` and `u=1`, they are the products `∏_i x_{i;t}^{a_i}`, `a:K→ℕ`; in the
+integral universal pattern, their multiples by P form a separate set.
+Prove the same transport laws for these sets.
 
 **Checks.**
 
@@ -1373,10 +1378,10 @@ these algebras, not part of their definitions.
 
 For an ordinary quantum seed in D, write `A_{v,S}` and `U_v` for these
 algebras, with reachable variables `X_{k;t}` and frozen `X_j=M(e_j)`.
-Frozen variables need not be central. Quantum cluster monomials are `M_t(a)`, the image
-of `X^a` under `t`'s chart, with `a_k≥0` (`k∈K`), `a_j≥0` (`j∈J∖S`). Prove these objects
-invariant under re-rooting and reindexing, and transport them along `Z_v`-algebra
-isomorphisms `D≃D'`.
+Frozen variables need not be central. Quantum cluster monomials are the cluster
+monomials relative to S of §1.3, where `M_t(a)` is the image of `X^a` under `t`'s
+chart. Prove these objects invariant under re-rooting and reindexing, and transport
+them along `Z_v`-algebra isomorphisms `D≃D'`.
 
 For a quantum polynomial frame, a polynomial coordinate realization in an
 R-algebra A is an injective map from the quantum polynomial subalgebra of
@@ -2508,8 +2513,8 @@ SchemeAndStackFoundations Layer 0 supplies scheme gluing.
 
 Inputs are §§1.1–1.3, L8 and the named RootSystems interfaces. Construct
 §4.2's root compatibility for a given finite root system and §4.1's diagram
-reduction before using them in the finite-type classification and denominator
-correspondence; neither construction assumes that final classification.
+reduction before using them in §4.3's finite-type classification; neither
+construction assumes that final classification.
 The algebraic classification and denominator correspondence also hold for
 every admitted domain realization by normalized seeds, with `φ:P→Cˣ`
 (§1.2). Prove
@@ -2522,43 +2527,17 @@ For an exchange matrix `B : Matrix K K ℤ` let `[B]` be the set of
 all `μ_w(B)`, `w` a mutation word. A seed is of finite type if its pattern has finitely many
 cluster variables (§1.3); `B` is of finite mutation type if `[B]` is finite. The Cartan
 companion `A(B)` (`cartanCompanion`) has `a_ii=2`, `a_ij=-|b_ij|` (`i≠j`); prove `D_s A(B)` symmetric for each
-symmetrizer `D_s` of `B`. Call `B` bipartite if `b_ijb_ik≥0` for all `i,j,k`. For every
-coefficient semifield `P` and `y : K→P`, for the regular normalized seed over
-`ℤ[P]` with initial state `(y,B)` and for each admitted domain realization with this
-initial state, prove the equivalence of:
-
-1. The seed is of finite type.
-2. Some `B'∈[B]` has `IsFiniteType (A(B'))`.
-3. Every `B'∈[B]` satisfies `|b'_ij b'_ji|≤3` for all `i≠j`.
-
-(FZ II, Theorems 1.4, 1.5 and 1.8.)
-
-The geometric-type signature `finite_clusterVariables_iff` states 1 ⇔ 2 for a binary seed
-over ℤ with frozen rows and a faithful chart in a field, using its principal block.
-The matrix signature `exists_isFiniteType_iff_forall_le_three` states 2 ⇔ 3.
-
-For connected `B` (the graph of `b_ij≠0` is connected) of finite type prove that a unique
-`t` with `DynkinType.Valid t` has some `B'∈[B]` with `A(B')` equal, after some
-`K≃Fin t.rank`, to `(DynkinType.cartanMatrix t)ᵀ`, FZ II's Cartan matrix of type `t` (so
-`Bₙ≠Cₙ`); every valid `t` occurs, and two such classes agree up to simultaneous reindexing
-exactly when their types agree. Every finite-type `B` is, after reindexing, block diagonal
-with connected blocks, and the multiset of their types determines `[B]` up to reindexing.
+symmetrizer `D_s` of `B`. Call `B` bipartite if `b_ijb_ik≥0` for all `i,j,k`.
 Build the weighted diagram `Γ(B)` (an edge `i→j` of weight `|b_ij b_ji|` when `b_ij>0`),
 diagram mutation with `Γ(μ_k B)=μ_k Γ(B)`, and FZ II Theorems 7.1 and 8.6, where 2-finite
-means condition 3 (for diagrams: all weights in the mutation class are at most 3): every
+means that every `B'∈[B]` satisfies `|b'_ij b'_ji|≤3` for all `i≠j` (for diagrams: all
+weights in the mutation class are at most 3): every
 connected 2-finite diagram is mutation equivalent to an orientation of a Dynkin diagram,
 all orientations of one Dynkin diagram are mutation equivalent, and every 2-finite `B` is
 mutation equivalent to a bipartite matrix. RootSystems' classification does not supply
 these targets.
 
-**Checks.**
-
-- The zero rank-two matrix has Cartan companion `diag(2,2)` and finite type `A₁×A₁`.
-- For `B=((0,1),(−3,0))` the entry product has absolute value three and the type is `G₂`.
-- For `B=((0,2),(−2,0))` the mutation class is finite but the entry product is four and the cluster-variable set is infinite.
-
-*Needs:* §§1.1–1.4 for matrices, seeds and their patterns; §2.3 (L8) and the rank-two denominator
-calculation of §4.2 for the implication from finite type to 2-finiteness; native Cartan type and
+*Needs:* §§1.1–1.4 for matrices, seeds and their patterns; native Cartan type and
 RootSystems Layers 1–3 for root-system and Weyl-group conventions.
 
 ### 4.2 Root combinatorics
@@ -2621,6 +2600,42 @@ and §§3, 7–10; RootSystems, Layers 1–3.
 *Needs:* §§1.1–1.3 and §4.1 for the definition of a bipartite seed and the diagram reduction; §2.3
 (L8) for Laurent numerators; RootSystems Layers 1–3 and the native Cartan and Dynkin APIs for the
 root data.
+
+### 4.3 The finite-type classification
+
+For an exchange matrix `B` with mutation class `[B]` and Cartan companion `A(B)` (§4.1),
+every coefficient semifield `P` and `y : K→P`, for the regular normalized seed over
+`ℤ[P]` with initial state `(y,B)` and for each admitted domain realization with this
+initial state, prove the equivalence of:
+
+1. The seed is of finite type.
+2. Some `B'∈[B]` has `IsFiniteType (A(B'))`.
+3. Every `B'∈[B]` satisfies `|b'_ij b'_ji|≤3` for all `i≠j`.
+
+(FZ II, Theorems 1.4, 1.5 and 1.8.)
+
+The geometric-type signature `finite_clusterVariables_iff` states 1 ⇔ 2 for a binary seed
+over ℤ with frozen rows and a faithful chart in a field, using its principal block.
+The matrix signature `exists_isFiniteType_iff_forall_le_three` states 2 ⇔ 3.
+
+For connected `B` (the graph of `b_ij≠0` is connected) of finite type prove that a unique
+`t` with `DynkinType.Valid t` has some `B'∈[B]` with `A(B')` equal, after some
+`K≃Fin t.rank`, to `(DynkinType.cartanMatrix t)ᵀ`, FZ II's Cartan matrix of type `t` (so
+`Bₙ≠Cₙ`); every valid `t` occurs, and two such classes agree up to simultaneous reindexing
+exactly when their types agree. Every finite-type `B` is, after reindexing, block diagonal
+with connected blocks, and the multiset of their types determines `[B]` up to reindexing.
+
+**Checks.**
+
+- The zero rank-two matrix has Cartan companion `diag(2,2)` and finite type `A₁×A₁`.
+- For `B=((0,1),(−3,0))` the entry product has absolute value three and the type is `G₂`.
+- For `B=((0,2),(−2,0))` the mutation class is finite but the entry product is four and the cluster-variable set is infinite.
+
+*Needs:* §§1.1–1.4 for matrices, seeds and their patterns; §4.1 for the Cartan companion,
+2-finiteness and the diagram reduction; §2.3 (L8) and the rank-two denominator
+calculation of §4.2 for the implication from finite type to 2-finiteness; §4.2's
+denominator correspondence for the implication from 2 to 1; native Cartan type and
+RootSystems Layers 1–3 for root-system and Weyl-group conventions.
 
 ### Examples
 

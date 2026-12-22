@@ -23,7 +23,26 @@ subgroups. Layer 4 is stated on abstract filling data: it unfolds the second mom
 sums of orbital integrals over rational terms, sorts the terms, and proves the moment bounds, taking the bounds for the
 remaining terms and for the main term from `RemainingAndMainTermsOfSecondMoments`. Layer 5 attaches filling data to
 the data of the argument, identifies the Poincaré map with a Poincaré series of the Bessel function, and draws the
-conclusion.
+conclusion. Layer 6 compares the objects of the route with the standard ones.
+
+The standard theory is the reference for the objects of the route that have a standard counterpart. The Hecke algebra
+away from the level is the double-coset ring of the group away from the level from Layer 2 on (2.1), and integrals over
+the quotient of the real group by its Bessel unipotent group are taken against the quotient measure (3.1). Layer 6
+states the results of the route on the other standard objects: under the gap of the parameter that Layer 2 assumes, the
+principal forms are made up of the fixed vectors of the finite parts of the cuspidal automorphic representations whose
+archimedean component is the discrete series of the parameter, taken with their cuspidal multiplicities, and the
+equality of traces on the good forms is equivalent to an equality of sums of these multiplicities over the
+representations with a given component away from the level, each weighted by the dimension of its good vectors; for a
+parameter of large gap, the Bessel average of the discrete series coefficient is the Bessel function of a vector of the
+lowest `K`-type of the discrete series for an equivariant linear map defined on the span of the translates of that
+vector, an element of an algebraic Bessel model; and the Poincaré series of Layer 5 is a Poincaré series in the
+classical form, a sum over the quotients of the rational points by unipotent groups of Bessel functions without cutoff.
+The comparison of `c_λ` with the discrete series belongs to `HolomorphicDiscreteSeriesOfUnitaryGroups` and that of forms
+of a type with automorphic forms to `AdelicUnitaryGroupsAndAlgebraicModularForms`; Layer 6 rests on them where it cites
+them. The objects of the route (good forms, Bessel functions defined by their transformation laws, cut functions, series
+of cut-off functions) are one way to prove these results, and the proofs of Layers 1–5 are stated on them. The bound for
+the masses of frames in 5.4 (a) is a consequence of a general theorem of another roadmap and is derived from it: the
+ratio of the masses of unimodular hermitian lattices in consecutive ranks.
 
 ## Conventions and notation
 
@@ -36,7 +55,8 @@ Hermitian forms are conjugate-linear in the first variable; `⟨·, ·⟩` is th
 variable. For a linear map `A` between finite-dimensional complex inner product spaces, `A*` is its adjoint and `‖A‖`,
 written of a linear map, its Hilbert–Schmidt norm (`‖A‖² = tr(A*A)`). The orthogonal projection onto a subspace `U` is
 `pr_U`. A function `Θ` on a finite group `Γ` has *positive type* if `Θ(a⁻¹b) = ⟨u_a, u_b⟩` for vectors `u_a` of a complex
-inner product space.
+inner product space. Equivalently, the matrix `(Θ(a⁻¹b))_{a, b ∈ Γ}` is positive semidefinite (Mathlib
+`Matrix.PosSemidef`): it is the Gram matrix (Mathlib `Matrix.gram`) of the family `(u_a)`.
 
 | Symbol | Meaning | Defined |
 |---|---|---|
@@ -59,6 +79,8 @@ inner product space.
 | `𝒫` | the Poincaré map: source forms to principal forms on `Y₀`, the Riesz representative of a Bessel period | ThetaLiftChainsAndTheSeesawIdentity §2.19 |
 | `[G], R, [R], ψ_U`, Weyl module, `ρ̌` | the quotient of `U(V)(𝔸)` by its rational points; the Bessel subgroup of a graded space, its quotient by its rational points, and its generic character, built from the constant `c_Y` of the grading; the Weyl module of a weight and the action `ρ̌` on it of the entrywise complex conjugates of the real points (there `ρ_λ(g_∞)`) | ThetaLiftChainsAndTheSeesawIdentity (Conventions: hermitian spaces, groups and levels; forms; graded spaces) |
 | `mass_l` | the mass `∑ 1/#Aut` of the genus of the standard hermitian lattice `𝒪_E^l` | HermitianFormsAndLattices §5.5 (the mass of a genus) |
+| `G^M, G_ch, J^M, J_ch` | the elements of `U(V)(𝔸_f)` with component `1` at every chosen place; the product of the components at the chosen places; `J_M ∩ G^M`; the component of `J_M` at the chosen places | 2.1 |
+| `𝕋, 𝔱_V` | the Hecke algebra away from `M`, the double-coset ring of the Hecke pair `(J^M, G^M)`; the operator of `𝔱 ∈ 𝕋` on the principal forms of `V` | 2.1 |
 | `G₁, J₁, f, 𝖴, 𝖴⁰, H, R` | the real group at one place, its form, its frame, its Bessel subgroups | 3.1 |
 | `ψ, σ` | the character of `𝖴` and the sum of the simple root entries | 3.1 |
 | `ℓ(y), B(ρ)` | the Bessel length and the frame box | 3.1 |
@@ -71,6 +93,7 @@ inner product space.
 | `A(c, s, c′), ν` | the amplitude sum over a block and the unipotent covolume | 4.2 |
 | `𝒟_main, 𝒟_id` | `D_X²/(deg·mass_r)` and `#R̄₀·D_X` | 4.2 |
 | `𝔼(A, Ω)` | the second moment of a family of blocks over a set `Ω ⊂ Ḡ` | 4.2 |
+| `𝒱_a` | the function `𝒲_a` of 5.1 without its cutoff | 6.4 |
 
 Sizes are those of OneSidedPrimeSumBoundsAndAdmissibleData §3.3; the consequences used in Layer 4 are listed in
 4.1 (the standing hypotheses of filling data) and proved for the data in 5.5. Layer 2, 3.14 and Layer 5 also use some
@@ -100,12 +123,19 @@ frame scales of 4.2, as `Λ_i` the weights of 3.3, and in 4.13 a link; `κ` is t
 numbers of 4.1; `β` is a cutoff `β_c` (4.2), the decay of 3.3, the number of 3.9, the mass bound `β_v` of 3.13 and the
 positive-type function of 4.14 (b); `ρ` is a representation and, in 3.1, 3.4, 3.12, 3.13 and 4.7, a radius; `W` is a
 Bessel function, as `W_j` a definite space, and in Layer 1 a vector space; `B` is the frame box `B(ρ)` and elsewhere a
-number or, in 2.4 (b), a sesquilinear form; `M` is the level `p₀p₁` and, in 3.12 (a), a number.
+number or, in 2.4 (b), a sesquilinear form; `M` is the level `p₀p₁` and, in 3.12 (a), a number; `π` is the idele of
+4.1, the representation of `R` of 3.8 and 6.3 and, in 6.1, a smooth representation of `G^M`; `v` is a place, the unit
+vector of 3.8 and, in 6.1, a vector of such a representation.
 
 **Origin and method.** Every section that states something carries `*Origin:*` (`published:`, `adapted from`,
 `particular to this proof:`, `this roadmap's own formulation:`, or `definitions and conventions`) and
 `*Method of the formal proof:*`, which says how the shorter formal proof proves it; `[ShortProof]` names the file and
-declaration of that proof. A contribution may state a result more generally or prove it otherwise.
+declaration of that proof. Where a section of Layers 1–5 has a `*Proof route:*` paragraph after the method line (4.3,
+5.4), that paragraph gives the derivation that this roadmap asks for, from earlier sections, other roadmaps and the
+library; the method line records how `[ShortProof]` proves the statement. The sections of Layer 6 that state something,
+whose statements the formal proof does not contain except where a `[ShortProof]` line says so, carry `*Proof route:*`
+in place of the method; 6.1 is an index.
+A contribution may state a result more generally or prove it otherwise.
 
 ## Layer 1: Spreading maps and second moments
 
@@ -201,6 +231,10 @@ Suppose that for every nonzero `v ∈ 𝔽^e` both `∑_{s : π(s)A₀v = A₀v}
 
 ## Layer 2: Equality of multiplicities
 
+In this layer a *multiplicity* is the dimension of a Hecke eigenpart of the good forms of a hermitian space; in the
+literature it is the multiplicity of an automorphic representation in the space of automorphic forms. 6.2 relates the
+two.
+
 ### 2.1 Spherical Hecke operators away from the level
 
 *Origin:* definitions and conventions.
@@ -211,18 +245,42 @@ distinct and of the parity of `r − 1`, and entries of `λ_v` at coordinates of
 at every `v ∈ Φ` the parameter `λ_v` has gap `Δ` for the signs of `V`, the space of principal forms of `V` is
 finite-dimensional (the background result of the *Needs:* line).
 
-- A *spherical element away from `M`* is an element `a` of the group algebra `ℂ[G^M]` (finitely supported) whose image
-  in `ℂ[G_f]` maps the vectors fixed by `J_M` to vectors fixed by `J_M` in every representation of `G_f`.
-- The *Hecke algebra away from `M`*, `𝓗^M`, is the algebra of the families `T = (T_V)_V` of operators `T_V` on the
-  principal forms of all `V` for which one spherical element `a` acts as `T_V` on every `V`.
+- Write `G_f = G^M × G_ch`, with `G_ch` the product of the components of `G_f` at the chosen places, and
+  `J_M = J^M × J_ch` accordingly: `J^M = J_M ∩ G^M` is a compact open subgroup of `G^M`, and `J_ch` is the kernel of
+  the reduction of the integral points of `G_ch`, whose quotient is `Ḡ`.
+- The *Hecke algebra away from `M`* is `𝕋 = ℋ(G^M, J^M; ℂ)`, the Hecke algebra of the Hecke pair `(J^M, G^M)` of
+  AdelicUnitaryGroupsAndAlgebraicModularForms §1.4: the double-coset ring of the pair, its elements written as the
+  functions on `G^M` that are invariant under `J^M` on both sides and vanish outside finitely many double cosets.
+  Through `J^MgJ^M ↦ J_MgJ_M = J^MgJ^M·J_ch` (`g ∈ G^M`), `𝕋` is identified with the subalgebra of the elements of the
+  Hecke algebra `ℋ(G_f, J_M) = ℋ(G_f, J_M; ℂ)` of the level `J_M` that vanish outside `G^M·J_ch`: `G^M` commutes with
+  `J_ch`, so if `J^MgJ^M = ⊔_j b_jJ^M` then `J_MgJ_M = ⊔_j b_jJ_M`, and the product formula of that section gives the
+  same products. So `𝕋` acts on the vectors fixed by `J_M` of every representation of `G_f`, the double coset
+  `J^MgJ^M` by the sum of the operators of the `b_j`, and the operator of a product is the composite of the operators
+  (AdelicUnitaryGroupsAndAlgebraicModularForms §1.4 (a)). Let `G_f` act by right translation on the forms on `U(V)` of
+  the type `(λ_v)` and of every level, whose `J_M`-fixed vectors are the principal forms of `V`; write `𝔱_V`, or `𝔱`
+  when `V` is clear, for the operator of `𝔱 ∈ 𝕋` on them.
 - A finite place `w` is *split off the level* if `w ≠ w̄` and neither `w` nor `w̄` is a chosen place. For such `w` and
-  `i ≥ 0`, `T_{w,i}` is the Hecke operator of the double coset of `diag(ϖ_w 1_i, 1)` in `GL_r(E_w)`, embedded in `G_f`
-  at `w` and `w̄`; at the other `(w, i)` put `T_{w,i} = 0`.
-- An *eigensystem* is a function `p` on pairs `(w, i)`; the eigenpart `V_p` is the space of principal forms `y` on `V`
-  with `T_{w,i} y = p(w, i)·y` for all `(w, i)`.
+  `i ≥ 0`, `d_{w,i}` is the element `diag(ϖ_w 1_i, 1)` of `GL_r(E_w)` embedded in `G_f` at `w` and `w̄`; the cosets of
+  `J^M` in `J^M d_{w,i} J^M` are those of `GL_r(𝒪_w)` in the double coset of `diag(ϖ_w 1_i, 1)`, `J^M` being the
+  product of the image of `GL_r(𝒪_w)` and of a group that commutes with `d_{w,i}`. `T_{w,i}` is the Hecke operator of
+  the double coset of `diag(ϖ_w 1_i, 1)` in `GL_r(E_w)`, acting through this embedding; at the other `(w, i)` put
+  `T_{w,i} = 0`.
+- An *eigensystem* is a function `p` on pairs `(w, i)`, a candidate system of eigenvalues of the `T_{w,i}`; the
+  eigenpart `V_p` is the space of principal forms `y` on `V` with `T_{w,i} y = p(w, i)·y` for all `(w, i)`.
+
+For `w` split off the level, `T_{w,i}` is the Hecke operator on invariants of AutomorphicFormsOnReductiveGroups §0.6 for
+the double coset of `diag(ϖ_w 1_i, 1)` and the vectors fixed by `GL_r(𝒪_w)`, the component of `J_M` at the place of
+`E⁺` below `w`. The formal proof writes `𝕋` through the elements of `ℂ[G^M]` whose image in `ℂ[G_f]` maps the vectors
+fixed by `J_M` to vectors fixed by `J_M` in every representation of `G_f`; these are the elements of the algebra
+`𝔄(G^M, J^M)` of AdelicUnitaryGroupsAndAlgebraicModularForms §1.4 (b), a representation of `G^M` extending to `G_f`
+with `G_ch` acting trivially and an element of `ℂ[G^M]` commuting with `J_ch`, and they act on these vectors as their
+coset functions in `𝕋`; and through the algebra of the families of their operators on the principal forms of all `V`.
 
 *Needs:* ThetaLiftChainsAndTheSeesawIdentity §2.5 (the group `Ḡ` over the chosen places, there `𝖦`), §2.7 (the forms of
-principal level and the level `J_M`); AdelicUnitaryGroupsAndAlgebraicModularForms §§5.2, 5.4 (for a hermitian space `V` over `E`, an open subgroup `K`
+principal level and the level `J_M`); AdelicUnitaryGroupsAndAlgebraicModularForms §1.4 (the Hecke algebra of a Hecke
+pair of a group and a compact open subgroup, written as the functions invariant on both sides, acting on the invariant
+vectors of every representation by sums over the cosets, with (a) the operator of a product as the composite);
+AdelicUnitaryGroupsAndAlgebraicModularForms §§5.2, 5.4 (for a hermitian space `V` over `E`, an open subgroup `K`
 of `U(V)(𝔸_f)` and parameters `λ_v` whose entries at coordinates of different sign are at least `500r³` apart, the
 bounded automorphic functions on `U(V)` fixed by `K` and by right convolution with the product of the kernels
 `deg(λ_v)·c̄_{λ_v}` form a finite-dimensional space).
@@ -241,16 +299,16 @@ chosen places. The operators `T_{w,i}` are commuting normal operators for the un
 gives a basis of joint eigenvectors; a polynomial in one `T_{w,i}` separates two eigensystems, and a product of such
 polynomials gives (d).
 
-(a) Every `T_{w,i}` lies in `𝓗^M`.
+(a) For `w` split off the level, `T_{w,i} = 𝔱_V` on every `V` for `𝔱` the double coset `J^M d_{w,i} J^M`.
 
-(b) Every `T ∈ 𝓗^M` commutes with the action of `ℂ[Ḡ]` on principal forms, so it preserves the good forms; write
-`T|_good` for its restriction.
+(b) For every `𝔱 ∈ 𝕋`, `𝔱_V` commutes with the action of `ℂ[Ḡ]` on principal forms, so it preserves the good forms;
+write `𝔱_V|_good` for its restriction.
 
 (c) The eigenparts `V_p` are independent. If `λ_v` has gap `Δ` for the signs of `V` at every `v ∈ Φ` (2.1), only
 finitely many of them are nonzero and they span the principal forms of `V`.
 
-(d) For an eigensystem `q` and a finite set `F` of eigensystems there is `T ∈ 𝓗^M` that, on every `V`, is the identity
-on `V_q` and zero on `V_d` for `d ∈ F`, `d ≠ q`.
+(d) For an eigensystem `q` and a finite set `F` of eigensystems there is `𝔱 ∈ 𝕋` such that, on every `V`, `𝔱_V` is the
+identity on `V_q` and zero on `V_d` for `d ∈ F`, `d ≠ q`.
 
 *Needs:* 2.1
 
@@ -267,28 +325,58 @@ BaseChangeAndGaloisRepresentationsForUnitaryGroups §13.8a is the same compariso
 for a jointly cuspidal family of types and the gap `100r⁴`; the form used here is an equality of traces.
 
 *Method of the formal proof:* `e₀` is the sum of the idempotents `e_c` of the good families of labels, so the trace of
-`T` on the good forms is `∑_c tr(T e_c)` on the principal forms. Every good family has a primitive label at some chosen
-place, and the idempotent of a primitive label is cuspidal there, so the test function of `T e_c` is cuspidal at a
-split place; the comparison of traces of such test functions on two spaces with the same finite group then applies.
+`𝔱_V` on the good forms is `∑_c tr(𝔱_V e_c)` on the principal forms. Every good family has a primitive label at some
+chosen place, and the idempotent of a primitive label is cuspidal there. `J_M` is the kernel of the reduction at the
+chosen places, and `e_c` acts on the principal forms as the function `ε_c` of
+AdelicUnitaryGroupsAndAlgebraicModularForms §7.2 for these places, an element of `ℋ(G_f, J_M)`; so, by §1.4 (a) of that
+roadmap, `𝔱_V e_c` is the operator of `𝔱 ∗ ε_c ∈ ℋ(G_f, J_M)`, `𝔱` read in `ℋ(G_f, J_M)` as in 2.1. By its §7.2, applied
+to the right `J_M`-invariant test function `𝔱`, `𝔱 ∗ ε_c` is cuspidal at a chosen place where the label is primitive,
+and the comparison of traces of its §7.13 on two spaces with the same finite group applies. The formal proof writes
+`𝔱 ∗ ε_c` as the coset function of `a·ẽ_c`, with `a ∈ ℂ[G^M]` of coset function `𝔱` (6.1) and `ẽ_c` the lift of `e_c` of
+§7.2, and compares the traces of `a·ẽ_c`.
 
 Let `V`, `V′` have signs `s`, `s′`, and suppose that at every `v ∈ Φ` the parameter `λ_v` has gap `Δ` for both sign
 patterns: the entries of `l_v` are distinct and of the parity of `r − 1`, and entries of `λ_v` at coordinates of different
-sign are at least `Δ` apart. Then for every `T ∈ 𝓗^M`, `T|_good` on `V` and on `V′` have the same trace, the same
+sign are at least `Δ` apart. Then for every `𝔱 ∈ 𝕋`, `𝔱_V|_good` and `𝔱_{V′}|_good` have the same trace, the same
 characteristic polynomial and the same determinant.
+
+**In standard terms.** Hypothesis (H) of 6.2 holds for `V` and for `V′`: by
+AdelicUnitaryGroupsAndAlgebraicModularForms §8.5 (d), which applies because `500r³ + 10r⁵ ≤ Δ` on the data, the
+principal forms of `V` are made up of the `J_M`-fixed vectors of the finite parts of the cuspidal automorphic
+representations of `U(V)` whose archimedean component is the discrete series of Harish-Chandra parameters `(λ_v)` for
+the signs of `V`, each taken with its cuspidal multiplicity, and likewise for `V′`. By 6.2 (a) the conclusion of 2.2
+is then equivalent to the equality `𝔫_V = 𝔫_{V′}`: for every irreducible representation of `G^M`, the cuspidal
+multiplicities of the representations whose finite part has that component away from `M`, each weighted by the
+dimension of the good vectors of the finite part at the chosen places, have the same sum on `V` and on `V′`. That
+equality follows from the equality of the cuspidal multiplicities on `V` and on `V′` for every finite part that has
+good vectors, and by 6.2 (c) each such finite part has a type vector, in the sense of
+BaseChangeAndGaloisRepresentationsForUnitaryGroups §13.8a, for a jointly cuspidal family of types at the places below
+the chosen places; the lattices of that section are here those spanned over the integral finite adeles by the frames
+of `V` and of `V′`, which are self-dual because the form is the unit form in the frame at every finite place. So the
+conclusion of 2.2 is a consequence of §13.8a whenever the hypotheses of that section hold as well, which 2.2 does not
+require: `r` odd, `E` unramified over `E⁺` at every finite place, and any two entries of every `λ_v` at least `100r⁴`
+apart, whatever the signs of their coordinates. On the data, for `V = Y₀` and `V′ = W_j`, `r` is odd
+(OneSidedPrimeSumBoundsAndAdmissibleData §3.3 (b)) and `E/E⁺` is unramified at every finite place (5.4, proof route),
+but the last condition fails: the target parameter has the `k − 1` consecutive
+entries `k/2 − 1, …, 1 − k/2` (ThetaLiftChainsAndTheSeesawIdentity §2.4). 2.2 does not determine the multiplicity of
+each representation.
 
 *Needs:* 2.1a; ThetaLiftChainsAndTheSeesawIdentity §2.5 (`e₀` as a sum over good families of labels, each with a
 primitive label), §2.7 (good forms); FiniteReductiveGroups §5.2 (the character of an irreducible label of degree `r`
-is cuspidal), §5.7 (the central idempotent of a label); AdelicUnitaryGroupsAndAlgebraicModularForms §7.13 (let `E` be a CM field with a primitive
+is cuspidal), §5.7 (the central idempotent of a label); AdelicUnitaryGroupsAndAlgebraicModularForms §1.4 (a) (in the
+Hecke algebra of a level, the operator of a product is the composite of the operators);
+AdelicUnitaryGroupsAndAlgebraicModularForms §7.13 (let `E` be a CM field with a primitive
 `5040`-th root of unity and an even number of infinite places, `V`, `V′` hermitian spaces of rank `r ≥ 2` over `E` with
 the same finite adelic group, and `(λ_v)` parameters with gap at least `500r³ + 10r⁵` for the signs of both; let `K` be
-an open compact subgroup and `a` an element of the group algebra of the finite adelic group that preserves the
-`K`-fixed vectors of every representation, such that the test function `a ⋆ 1_K` is cuspidal at one split place, in
-the sense that its translates have sum zero over each coset of each proper unipotent radical there; then `a` has the
-same trace on the forms of parameter `(λ_v)` and level `K` on `V` and on `V′`); AdelicUnitaryGroupsAndAlgebraicModularForms §7.2 (for
-places `w_i`, none conjugate to another or to itself, and a tuple of labels whose member at `w_x` is irreducible of
-degree `r`, the product of any element of the group algebra with the lift of the idempotent of the tuple, convolved
-with the indicator of the principal level at the `w_i`, is cuspidal at `w_x` in that sense). On the data the number
-`f` of infinite places is even and `r ≥ 2`.
+an open subgroup of the integral points and `h` an element of the Hecke algebra `ℋ(G_f, K)` of the test functions
+invariant under `K` on both sides that is cuspidal at one split place, in the sense that its translates have sum zero
+over each coset of each proper unipotent radical there; then the operator of `h` has the same trace on the forms of
+parameter `(λ_v)` and level `K` on `V` and on `V′`); AdelicUnitaryGroupsAndAlgebraicModularForms §7.2 (for places
+`w_i`, none conjugate to another or to itself, and a tuple of labels whose member at `w_x` is irreducible of degree
+`r`, the function `ε_c` that vanishes off the integral points and takes at `k` the coefficient of the reduction of `k`
+in the tensor product of the label idempotents lies in the Hecke algebra of the kernel `K(⊥)` of the reduction at the
+`w_i`, and `φ ∗ ε_c` is cuspidal at `w_x` in that sense for every right `K(⊥)`-invariant test function `φ`). On the
+data the number `f` of infinite places is even and `r ≥ 2`.
 
 [ShortProof], `New/Spanning/Multiplicities/EqualMultiplicities.lean` (`New.Data.trace_heckeOnGood_eq`,
 `New.Data.charpoly_heckeOnGood_eq`, `New.Data.det_heckeOnGood_eq`)
@@ -300,7 +388,7 @@ with the indicator of the principal level at the `w_i`, is cuspidal at `w_x` in 
 for the spherical Hecke operators away from `M`, under the gap `Δ`.
 
 *Method of the formal proof:* (a) is 2.2 for one projector. Only finitely many eigenparts are nonzero on `V` or `V′`
-(2.1a (c)), so 2.1a (d) yields an element of `𝓗^M` that acts on both spaces as the projection onto the `q`-eigenpart.
+(2.1a (c)), so 2.1a (d) yields an element of `𝕋` that acts on both spaces as the projection onto the `q`-eigenpart.
 On the good forms it projects onto their part in `V_q`, so its trace there is the dimension of that part, and 2.2 makes
 these traces equal on `V` and `V′`. (b) is 2.2 for the identity, on `Y₀` and `W_j`.
 
@@ -310,6 +398,16 @@ Under the hypotheses of 2.2:
 
 (b) the parameters `λ_v` have gap `Δ` for the signs of `Y₀` and of every `W_j` (ThetaLiftChainsAndTheSeesawIdentity
 §2.7), so `d_T` is the dimension of the good forms on `W_j` for every `1 ≤ j ≤ m`.
+
+**In standard terms.** Hypothesis (H) of 6.2 holds for `V` and for `V′` (6.2), and 6.2 (b) writes the dimension in (a)
+as `Σ_{Ψ°} 𝔫_V(Ψ°)·dim (Ψ°)^{J^M}_q`, a sum over the irreducible representations `Ψ°` of `G^M` of the weighted
+multiplicities of 6.2 times the dimensions of the `q`-eigenspaces of their `J^M`-fixed vectors; so (a) is the
+consequence, on these eigenspaces, of the equality `𝔫_V = 𝔫_{V′}` that 2.2 gives through 6.2 (a), and (b) is its sum
+over all eigensystems for `V = Y₀`, `V′ = W_j`. With (H) given by AdelicUnitaryGroupsAndAlgebraicModularForms §8.5
+(d), the dimension in (a) is the sum, over the cuspidal automorphic representations of `U(V)` whose archimedean
+component is the discrete series of Harish-Chandra parameters `(λ_v)` for the signs of `V`, of the cuspidal
+multiplicity times the dimension of the space of the good `J_M`-fixed vectors of the finite part on which every
+`T_{w,i}` acts by `q(w, i)`; (a) says that this sum is the same for `V` and for `V′`.
 
 *Needs:* 2.1a, 2.2; ThetaLiftChainsAndTheSeesawIdentity §2.7 (the gap of the target parameter for the signs of `Y₀` and
 of the `W_j`; the target forms and `d_T`)
@@ -324,20 +422,22 @@ chosen places acts on all inner forms through one spherical Hecke operator, so t
 the same determinant on the good forms of `V` and `V′`.
 
 *Method of the formal proof:* for `γ ∈ G^M` the mean of the translates by `kγ` over the cosets of `K ∩ γKγ⁻¹` in the
-part `K` of the maximal compact subgroup in `G^M` is spherical and has the same matrix coefficients as `γ` on vectors
-fixed by `J_M`. Under the gap the principal forms of `V` and `V′` are finite-dimensional (2.1), so the pairs of
-matrix-coefficient functions given by one element of `𝓗^M` on `V` and on `V′` form a finite-dimensional, hence closed,
-space that contains all terms of the two series, hence their sums.
+part `K` of the maximal compact subgroup in `G^M` lies in the algebra `𝔄(G^M, J^M)` of
+AdelicUnitaryGroupsAndAlgebraicModularForms §1.4 (b) (6.1), with coset function the element `p` of (a), and has the
+same matrix coefficients as `γ` on vectors fixed by `J_M`. Under the gap the principal forms of `V` and `V′` are
+finite-dimensional (2.1), so the pairs of matrix-coefficient functions given by one element of `𝕋` on `V` and on `V′`
+form a finite-dimensional, hence closed, space that contains all terms of the two series, hence their sums.
 
-(a) For `γ ∈ G^M` there is `p ∈ 𝓗^M` with `⟨z, p y⟩ = ⟨z, γ y⟩` for every `V` and all principal forms `z`, `y` on `V`.
+(a) For `γ ∈ G^M` let `p = #(J^MγJ^M/J^M)⁻¹·J^MγJ^M ∈ 𝕋`, where `#(J^MγJ^M/J^M)` is the number of left cosets of
+`J^M` in `J^MγJ^M`. Then `⟨z, p y⟩ = ⟨z, γ y⟩` for every `V` and all principal forms `z`, `y` on `V`.
 
-(b) Under the hypotheses of 2.2, let `(p_i)_{i ∈ I}` be a countable family in `𝓗^M`, `a, a′ ∈ ℂ`, and let `B`, `B′` be
+(b) Under the hypotheses of 2.2, let `(p_i)_{i ∈ I}` be a countable family in `𝕋`, `a, a′ ∈ ℂ`, and let `B`, `B′` be
 sesquilinear forms on the principal forms of `V`, `V′` with `∑_i a⟨z, p_i y⟩ = B(z, y)` on `V` and
-`∑_i a′⟨z, p_i y⟩ = B′(z, y)` on `V′`, the series converging unconditionally for all `z`, `y`. Then one `p ∈ 𝓗^M` has `B(z, y) = a⟨z, p y⟩` on `V` and
-`B′(z, y) = a′⟨z, p y⟩` on `V′`.
+`∑_i a′⟨z, p_i y⟩ = B′(z, y)` on `V′`, the series converging unconditionally for all `z`, `y`. Then one `p ∈ 𝕋` has
+`B(z, y) = a⟨z, p y⟩` on `V` and `B′(z, y) = a′⟨z, p y⟩` on `V′`.
 
 (c) Under the hypotheses of 2.2, for every twist `ϑ` and every `j`, the operator `R_{ϑ,j}` on principal forms given by
-the series of Rallis' inner product formula for the lift of index `j` of `ϑ` is the action of one element of `𝓗^M` on
+the series of Rallis' inner product formula for the lift of index `j` of `ϑ` is the action of one element of `𝕋` on
 `V` and on `V′`; it preserves the good forms, and its determinants on the good forms of `V` and of `V′` are equal.
 
 The formal proof proves (b) in the case where the `p_i` are the Hecke elements that (a) attaches to the terms of Rallis'
@@ -372,8 +472,10 @@ Euclidean structure in which the basis is orthonormal. `X₀ = ⟨x_i⟩`.
   (`a < ϱ`) and of `e_ϱ` in `g z`. The character of `𝖴` is `ψ(u) = exp(σ(u) − σ̄(u))`.
 - Haar measures: on `𝖴` and `𝖴⁰` the images of Lebesgue measure under the coordinates of the free entries, on `H` the
   probability measure, on `G₁` the Haar measure `μ_{G₁}` of the Conventions (**Normalisations**), which is the one of
-  the first background result of the *Needs:* line; `∫_{𝖴\G₁}` is the quotient
-  integral, and on `R` the measure is `du dh`.
+  the first background result of the *Needs:* line; `∫_{𝖴\G₁}` is the integral against the quotient measure of
+  `𝖴\G₁` for these measures (AdelicUnitaryGroupsAndAlgebraicModularForms §1.1: `𝖴` is a closed unimodular subgroup
+  of the unimodular group `G₁`), the norm in `L²(𝖴\G₁)` of a function `F` on `G₁` with `‖F‖` left `𝖴`-invariant is
+  `(∫_{𝖴\G₁} ‖F‖²)^{1/2}`, and on `R` the measure is `du dh`.
 - The *Bessel length* of `y` is `ℓ(y) = inf_{s ∈ R}(‖s y‖ + 1)`; it is left invariant under `R`. For `b > 0` the scaled
   length is `ℓ_b(y) = max(1, ℓ(y)/b^{6n})`, and `y` lies *in the cut* if `ℓ(y) ≤ b^{6n+2}`.
 - The *frame Gram matrix* of `γ ∈ G₁` is the `n × n` matrix `Z(γ) = (h(f_a, γf_b))_{a,b}`. For an `n × n` matrix `Z` with
@@ -385,10 +487,12 @@ Euclidean structure in which the basis is orthonormal. `X₀ = ⟨x_i⟩`.
 - Discrete series: for signs `ε` with `pᴴ J₁ p = diag(ε)` for a fixed unitary matrix `p`, and a doubled Harish-Chandra
   parameter `l = 2λ` for `ε`, `c_λ` (also written `c_l`) is the function on `U(diag ε)`, and on `G₁` through `p`, that
   Flensted-Jensen's integral for the lowest `K`-type of `λ` defines (the second background result of the *Needs:* line
-  gives the formula). It is the matrix coefficient of the discrete series of parameter `λ` at one unit vector, a highest
-  weight vector of the lowest `K`-type, and not the trace over that `K`-type; `deg(λ) = (∫|c_λ|²)⁻¹` is the formal
+  gives the formula). When `l` has a large gap, as defined below, it is the matrix coefficient of the discrete series
+  of Harish-Chandra parameter `λ` at one unit vector, a highest weight vector of the lowest `K`-type, and not the
+  trace over that `K`-type; `deg(λ) = (∫|c_λ|²)⁻¹` is the formal
   degree. `l` has *large gap `A`* if its entries are distinct, of the parity of `r − 1`,
-  and entries of `λ` at coordinates of different sign are at least `500r³ + A` apart. Convolution is
+  and entries of `λ` at coordinates of different sign are at least `500r³ + A` apart: the large gap of
+  HolomorphicDiscreteSeriesOfUnitaryGroups §4.1 (c), with `n = r`. Convolution is
   `(F ∗ φ)(y) = ∫ φ(a⁻¹)F(ya) da`.
 
 *Needs:* HolomorphicDiscreteSeriesOfUnitaryGroups §§1.1, 1.2, 1.4, 2.6 (the Haar measure of `U(J)` given by the Cayley chart, as in the Conventions, which has
@@ -399,15 +503,22 @@ of `g` on `{i : t ≤ w_i}`, divided by `det g` for `t ≤ 0`; with `Λ = λ + �
 `K`-type and `K` the maximal compact subgroup with total mass `1`, Flensted-Jensen's integral is
 `Ξ(g, z) = ∫_K m_Λ(gk)·conj(m_Λ(k))/m_{−λ−ρ}(k^*zk) dk / ∫_K |m_Λ|²`, and `c_λ(g) = Ξ(a, a⁻¹g)` for the part `a` of
 `g` that keeps the entries at coordinates of equal sign; its formal degree `(∫|c_λ|²)⁻¹` for `μ_{G₁}` and the kernel
-`deg(λ)·c̄_λ`).
+`deg(λ)·c̄_λ`); AdelicUnitaryGroupsAndAlgebraicModularForms §1.1 (the quotient measure of the quotient of a unimodular
+group by a closed unimodular subgroup, and the integrals and the `L²` norms it defines).
 
-*Relation to the library.* For the real place, `R = 𝖴H` with the character `ψ` is the Bessel datum of
+*Relation to the library.* A shape with the basis above is a framed relevant Hermitian pair `(X₀, ℂ^r, ϱ, ⟨z⟩)` of
+GanGrossPrasadUnitaryGroups §1.1 over `ℂ/ℝ`, for the form `h′` below: the orthogonal complement of `X₀` is the sum of
+the `ϱ` hyperbolic planes `⟨e_a, e*_a⟩` and the line `⟨z⟩` of norm `−1`, framed by the hyperbolic basis `e_a, e*_a` and
+the vector `z`. For the real place, `R = 𝖴H` with the character `ψ` is the Bessel datum of
 GanGrossPrasadUnitaryGroups §1.2 for `F = ℝ`, `E = ℂ`, the flag `⟨e₁⟩ ⊂ ⋯ ⊂ ⟨e₁, …, e_ϱ⟩`, the line `⟨z⟩`,
 `W = X₀` and the additive character `x ↦ exp(x − x̄)` of `ℂ`: `𝖴` is the unipotent radical `N` there, `H` the image
-of `U(W)`, `σ` on `𝖴` the additive map `b` in the coordinates of the basis (up to the choice of the conjugate-linear
-variable of the form), and `ψ = ν` on `𝖴`. That section builds the
+of `U(W)`, `σ` on `𝖴` the additive map `b` in the coordinates of the basis, and `ψ = ν` on `𝖴`, when the datum is
+formed with the form `h′(ξ, ζ) = h(ζ, ξ)`, which is linear in the first variable, as the forms of that roadmap are,
+and has the same unitary group `G₁`; formed with `h` itself, the formula of that section would give `σ̄` and `ψ⁻¹`
+(6.3 (b)). That section builds the
 datum for group schemes over a general field; the definitions above are its real points in matrix coordinates, with
-the Haar measures and the lengths that it does not treat, and it is not cited as a supplier.
+the Haar measures and the lengths that it does not treat. Layers 3–5 do not cite it as a supplier; 6.3 uses this match
+to place the Bessel average of 3.8 in the algebraic Bessel model of GanGrossPrasadUnitaryGroups §2.1.
 DiscreteSeriesCoefficientsAndAutomorphicMetrics §2.4a (b) states the coefficients of the lowest `K`-type of a gapped
 discrete series of `U(p, q)` by an integral formula, in another normalisation of the gap.
 
@@ -479,6 +590,27 @@ Fix a shape, `b ≥ 1`, an integer `f ≥ 1`, a finite nonempty set `I` and a un
 - A *Bessel system* with parameters `(b, f)`: a finite nonempty `I`, continuous `W`, `W♭ : G₁ → ℂ^I`, a number `deg > 0`
   and an irreducible type `ρ` (every matrix commuting with `ρ` is scalar), such that `(W, W♭)` is a cut pair, `W` has a
   Schur bound `(P, #I/deg)` for every `P ≥ b⁵`, `b ≥ 8r`, and `W♭` has local bounds with degree `deg`.
+
+Here a *Bessel function of type `ρ`* is any bounded measurable function with the two transformation laws above,
+attached to no representation of `G₁`: a function in the space induced from the representation of `R` that is `ψ` on
+`𝖴` and `ρ` on `H`. In the literature a Bessel function is the function `y ↦ 𝔟(Π(y)𝔴)` attached to a representation
+`Π` of `G₁`, a smooth vector `𝔴` and an `R`-equivariant linear map `𝔟` on the smooth vectors of `Π`, continuous for
+their topology, which is an element of a Bessel model (GanGrossPrasadUnitaryGroups §2.1). That notion cannot replace the
+predicate: a cut pair requires its cut `W♭` to satisfy the predicate, and `W♭` vanishes off the cut, a set compact
+modulo `R`, while for `Π` irreducible and admissible no nonzero `y ↦ 𝔟(Π(y)𝔴)` has compact support modulo `R` (its
+projections to the `K`-types are real analytic on the connected group `G₁` and vanish on a nonempty open set). That
+support is used: the amplitudes of `W♭` (4.2) vanish at every term that is not near (4.4).
+
+**In standard terms.** In 3.8 the parameter `l = 2λ` has a large gap, so by HolomorphicDiscreteSeriesOfUnitaryGroups
+§9.3 (d) `c_λ` is the matrix coefficient `g ↦ ⟨𝔳, Π(g)𝔳⟩` of the discrete series `Π` of Harish-Chandra parameter `λ`,
+read on `G₁` through `p` (3.1), at a unit highest weight vector `𝔳` of its lowest `K`-type. By 6.3, the Bessel average
+`W` of 3.8 is then `W(y) = 𝔟_x(Π(y)𝔳)` for a linear map `𝔟_x` on the span of the `Π(g)𝔳` with
+`𝔟_x(Π(uh)𝔴) = ψ(u)ρ(h)𝔟_x(𝔴)` (`u ∈ 𝖴`, `h ∈ H`), which gives an element of the algebraic Bessel model of
+GanGrossPrasadUnitaryGroups §2.1 for the Bessel datum of 3.1 (Relation to the library); the full function of each
+Bessel system constructed in 3.14 is a real multiple of such a `W` (3.14 (c)). This is a Bessel function in the sense
+of the literature except for one point: 6.3 does not show that `𝔟_x` extends to a continuous map on the smooth vectors
+of `Π`. Decay majorants, cut pairs, Schur bounds, local bounds and Bessel systems are notions of the route, with no
+counterpart there.
 
 *Needs:* 3.1; RemainingAndMainTermsOfSecondMoments §6.1 (sieve systems).
 
@@ -845,8 +977,10 @@ Let `𝔉` be filling data.
 - A *residue domain* is a measurable set `𝒟` of tuples `(w_v) ∈ ℂ^Φ`, all entries of modulus at most `b²⁶`, containing
   exactly one translate of each tuple by the diagonal image of `M𝒪_E`. A point `y ∈ G_∞` is *reduced* if the entries
   above the diagonal of the Gram–Schmidt matrices of the frames of the `y_v` (3.2), rescaled to the rational frame, lie in
-  `𝒟`; `y` is *boxed* if it is reduced and in the cut at every place. The cutoff `β_c = β⁰_c·1_reduced`, where `β⁰_c ≥ 0` is
-  measurable with `∑_{u ∈ 𝖴⁰_c(M)} β⁰_c(u_∞y) = 1` for all `y`.
+  `𝒟`; `y` is *boxed* if it is reduced and in the cut at every place. The cutoff `β_c = β⁰_c·1_reduced`, where `β⁰_c` is
+  a cutoff for the action `u·y = u_∞y` of `𝖴⁰_c(M)`, with counting measure, on `G_∞`
+  (AdelicUnitaryGroupsAndAlgebraicModularForms §1.1): `β⁰_c ≥ 0` is measurable with `∑_{u ∈ 𝖴⁰_c(M)} β⁰_c(u_∞y) = 1`
+  for all `y`.
 - `W_i(y) = ∏_v W_{v, i_v}(y_v)` for `i ∈ Coord = ∏_v I_v`, and `W♭` likewise; `deg = ∏_v deg_v`;
   `D_X = #Classes·#Coord`.
 - The *amplitude* of `γ` over `(c, c′)` is `∫_{G_∞} β_c(y)β_{c′}(γ_∞⁻¹y)·W(y) ⊗ W(γ_∞⁻¹y)^* dy` (or with `W♭`); for a set
@@ -858,11 +992,12 @@ Let `𝔉` be filling data.
   `𝔼(A, Ω) = ν⁻²·∑_{c, c′}∑_{s ∈ Ω}‖A(c, s, c′)‖²`.
 - `ψ_M(u) = ψ_f(−σ(u)/(Mϖ))` for `u ∈ G(𝔸_f)`, `ψ_f` the standard character of `𝔸_f`. `s ∈ Ḡ` *agrees* if integral
   `u, u′ ∈ 𝖴(𝔸_f)` with `ū s = s ū′` have `ψ_M(u) = ψ_M(u′)`; a rational `γ` *agrees* if `ψ_M(u) = ψ_M(γ⁻¹uγ)` for every
-  rational `u ∈ 𝖴 ∩ γ𝖴γ⁻¹`. A set `T` is *stable* if `u⁻¹γu′ ∈ T ⟺ γ ∈ T` for all rational `u, u′ ∈ 𝖴`.
+  rational `u ∈ 𝖴 ∩ γ𝖴γ⁻¹`. A set `T` is *stable* if `u⁻¹γu′ ∈ T ⟺ γ ∈ T` for all rational `u, u′ ∈ 𝖴`, that is, if
+  it is invariant under left and right multiplication by the rational points of `𝖴`.
 - The *link* of `γ` is the space of pairs (class of `t`, class of `γ⁻¹t`) in `(X₀ ⊕ Ez)²` for `t` orthogonal to
   `⟨e₁, …, e_ϱ⟩` and its image under `γ`.
 
-*Needs:* 3.1, 3.2, 3.3, 4.1.
+*Needs:* 3.1, 3.2, 3.3, 4.1; AdelicUnitaryGroupsAndAlgebraicModularForms §1.1 (cutoffs).
 
 [ShortProof], `New/Spanning/Unfolding/Setup.lean` (`New.Filling.Classes`, `New.Filling.termsOver`,
 `New.Filling.classUnipotent`, `New.Filling.classUnipotent₀`, `New.Filling.IsResidueDomain`, `New.Filling.classCutoff`,
@@ -879,8 +1014,24 @@ here, for the Bessel unipotent group with the level `K(M)` at the class represen
 character at the infinite and at the finite places.
 
 *Method of the formal proof:* Eichler maps along `x = Σ j_b f_b` and `v ⊥ f_b (b < a)` are block unitriangular, and their
-`σ` is read off; the Eichler maps generate `𝖴` over a field, which gives density of `𝖴(E)` in `𝖴(𝔸_f)`. The product formula
-for `ψ_f` compares `exp(σ − σ̄)` at the infinite places with `ψ_M` at an integral point of the same reduction.
+`σ` is read off; over `𝔸_f`, a ring with `τ = 1/2`, every element of `𝖴` is a product of Eichler maps of the floors,
+continuous in their parameters, which gives density of `𝖴(E)` in `𝖴(𝔸_f)`. The product formula for `ψ_f` compares
+`exp(σ − σ̄)` at the infinite places with `ψ_M` at an integral point of the same reduction.
+
+*Proof route:* for (b). The form of 4.1 is invertible over `𝔸_f`, as `N` is a unit there, and `τ = 1/2` has
+`τ + τ̄ = 1`. By HolomorphicDiscreteSeriesOfUnitaryGroups §2.3 (a), (c), for the split form of its §2.1 with middle
+block `diag(1_κ, −N)`, whose hyperbolic basis `e_0, …, e_{ϱ−1}` is the basis `e₁, …, e_ϱ` of 3.1, over `𝔸_f` and over
+`E` every element of `𝖴` is a product `ν_0(v_0, β_0)⋯ν_{ϱ−1}(v_{ϱ−1}, β_{ϱ−1})` of Heisenberg elements, with `v_a` in
+the span of the basis vectors of floor above `a` and `β_a` skew. The entries of the product are polynomials in the
+coordinates of the `v_a`, their conjugates and the `β_a`, with coefficients in the image of `E`: over `𝔸_f` the product
+is continuous in the parameters, and at parameters in `E` it is the image of an element of `𝖴(E)`. `E` is dense in
+`𝔸_f` (Tau Ceti `IsDedekindDomain.FiniteAdeleRing.denseRange_algebraMap`), and the `t − t̄`, `t ∈ E`, are dense in the skew elements of
+`𝔸_f`, since `β = τβ − conj(τβ)` for skew `β`. So `𝖴(E)` is dense in `𝖴(𝔸_f)`; writing the elements in the lattice basis
+of 4.1 is conjugation by one invertible matrix over `𝔸_f`, a homeomorphism. This is the first clause of (b). For the
+second, `K(M)` is open in `G(𝔸_f)`: `K`, the set of the points whose entries and whose inverse's entries are integral,
+is open, and `K(M)` is the kernel of the locally constant reduction `red : K → Ḡ`. So `U = 𝖴(𝔸_f) ∩ yK(M)y⁻¹` is an open
+neighbourhood of `1` in `𝖴(𝔸_f)`, the open set `xU` contains a rational `u ∈ 𝖴`, and `x⁻¹u ∈ yK(M)y⁻¹`, that is
+`y⁻¹x⁻¹uy ∈ K(M)`. Statements (a), (c) and (d) are proved as in `[ShortProof]`.
 
 (a) Over a ring with an element `τ` with `τ + τ̄ = 1`, for an invertible hermitian middle block, `x = r·Σ_{b<a} j_b f_b` and
 `v` orthogonal to `f_b` for `b < a`, the Eichler map `y ↦ y + h(v, y)x − h(x, y)(v + τh(v, v)x)` lies in `𝖴`, and its `σ`
@@ -895,7 +1046,12 @@ is `r·Σ_b h(v, f_b)j_{b−1}`.
 (d) If `𝔉` is admissible: `s ∈ Ū` if and only if some rational `γ ∈ 𝖴` is a term over `(c, s, c)`; and for `s ∈ R̄₀` and
 every class `c` there are a class `d` and a rational `γ ∈ R` that is a term over `(c, s, d)`.
 
-*Needs:* 4.1, 4.2
+**In standard terms.** Statement (b) is strong approximation away from the infinite places (AdelicAlgebraicGroups §4.2,
+for unipotent groups) for `𝖴` as a unipotent group over `E⁺`, whose points over `E⁺` and over the finite adeles of `E⁺`
+are the elements of `𝖴` with entries in `E` and in `𝔸_f`.
+
+*Needs:* 4.1, 4.2; HolomorphicDiscreteSeriesOfUnitaryGroups §2.3 (the Heisenberg elements and the factorisation of `𝖴`);
+Tau Ceti `IsDedekindDomain.FiniteAdeleRing.denseRange_algebraMap`
 
 [ShortProof], `New/Spanning/Unfolding/BesselLevelStructure.lean` (`New.exists_mem_besselU_eq_eichlerMap`,
 `New.besselU_dense`, `New.Filling.exists_besselU_approx`, `New.Filling.prod_wave_eq_star_unipotentChar`,
@@ -1026,6 +1182,12 @@ Let `E` contain a primitive root of unity of order `5040` and `𝔉` be admissib
 
 (b) The Bessel kernel `y ↦ W(y) ⊗ W(γ_∞⁻¹y)^*` is continuous, and the norm of an amplitude is at most the integral of the
 norm of its integrand.
+
+**In standard terms.** `𝖴_c(M)` is a discrete subgroup of `𝖴_∞` (4.2), and (a) says that `𝖴_c(M)\𝖴_∞` has volume `ν`
+for the quotient measure of AdelicUnitaryGroupsAndAlgebraicModularForms §1.1 (counting measure on `𝖴_c(M)`, the product
+Haar measure on `𝖴_∞`), whatever the class `c`: by 4.6 (d), applied to the weights `u ↦ β⁰_c(u_∞y′)` of 4.2,
+`∑_{u ∈ 𝖴_c(M)} β_c(u_∞y′) = 1` for every `y′ ∈ G_∞`, so for each `y` the function `x ↦ β_c(xy)` on `𝖴_∞` is a cutoff
+for the action of `𝖴_c(M)` by left translation, and its integral is that volume by §1.1 (g) of that roadmap.
 
 *Needs:* 4.1, 4.2, 4.6; HolomorphicDiscreteSeriesOfUnitaryGroups §2.6 (the coordinates of the free entries carry the Haar measure of `𝖴`, and of `𝖴⁰`, to Lebesgue
 measure)
@@ -1288,6 +1450,11 @@ rescaling of 4.1 at `v` and `p` the unitary matrix of 3.1. For `a = (c, i)` let 
 (c) The algebraic forms on `U(X₀)` of weight `kw` and level `K_X` have dimension `D_X = #Classes·dim(weight kw) > 0`, and
 their values at the class representatives give an isomorphism `φ ↦ (φ_{c,i})` with `ℂ^{Classes × Coord}`.
 
+Here the *Poincaré series* is a sum over all rational points of functions cut off by the `β_c`, as in the adelic form
+for the trivial subgroup cited in the origin; the classical form of a Poincaré series is a sum over the quotient of
+the rational points by a subgroup of a function invariant under that subgroup. 6.4 writes `𝒫φ` in the classical form,
+over the quotients by the unipotent groups `𝖴_c(M)`.
+
 *Needs:* 3.14, 4.1, 4.2, 4.6, 4.9; AutomorphicFormsOnReductiveGroups §7.5 (forms of a level with trivial stabilisers on the
 definite group `U(X₀)`: `S(J, M) ≅ M^h`, which gives (c))
 
@@ -1341,6 +1508,16 @@ Poincaré map of ThetaLiftChainsAndTheSeesawIdentity §2.19 at `(g, t)`, `𝒫^{
 `coords` sends a source form to the values of its translate by the central element of the lattice of `X₀` at the class
 representatives. The Poincaré map `𝒫` of the data is `𝒫_{g,t}` for such a choice.
 
+**In standard terms.** By 6.4 (c), the map `𝒫^{fill}` of (b) sends `φ` to the series
+`Σ_a φ_a Σ_{γ ∈ 𝖴_c(M)\G(E)} 𝒱_a(γ·)`, a Poincaré series in the classical form: a sum over the quotient of the
+rational points by the unipotent group `𝖴_c(M)` of a function `𝒱_a` invariant under that group, which in the real
+point `y` is a coordinate of the Bessel function `W` with no cutoff. So (b) identifies the Poincaré map of the data,
+the Riesz representative of a Bessel period (ThetaLiftChainsAndTheSeesawIdentity §2.19), with this Poincaré series
+composed with `coords`; the comparison of that Poincaré map with the literature is ThetaLiftChainsAndTheSeesawIdentity
+§4.2 (The Poincaré map as the projection of a Poincaré series), which states it, for every archimedean point and
+linear form, as the orthogonal projection to the principal forms of `Y₀` of a Poincaré series along the Bessel
+subgroup.
+
 *Needs:* 5.1, 5.2, 5.5; ThetaLiftChainsAndTheSeesawIdentity §2.19 (the Poincaré map as the Riesz representative of the
 Bessel period); DivisibilityOfThetaDerivatives §1.4 (the Weil data of `E` and its element `ȷ`);
 AdelicUnitaryGroupsAndAlgebraicModularForms §1.1 (e) (moving a quotient from one variable to the other: for a subgroup
@@ -1355,14 +1532,35 @@ diagonal action of `Λ`, with `β(s)F(s, x)` integrable on `R × G`)
 ### 5.4 Masses of spheres and of frames
 
 *Origin:* particular to this proof: the product over the real places of the masses of frames, in terms of the masses of the
-genera of standard lattices in ranks `k` and `r`.
+genera of standard lattices in ranks `k` and `r`. Statement (a) is a consequence of the ratio of the masses of
+unimodular hermitian lattices in consecutive ranks (HermitianFormsAndLattices §6.4 (b)).
 
 *Method of the formal proof:* the approximate formula for the ratio of masses in consecutive ranks, multiplied from `k` to
 `r`, and an identity between the explicit constants. The approximate formula is
-`|log(mass_{j+1}/mass_j) − f·log(rd_E^{j+1/2}·j!/(2π)^{j+1})| ≤ 2/2^u` for `j ≥ 4u + 12` and `8f ≤ 2^u`. It follows from
-the ratio of HermitianFormsAndLattices §6.4 (b): the Euler product over the places of `E⁺` gives
-`|log L(s, η^s)| ≤ f·log ζ(s) ≤ 2f/2^s` for `s ≥ 3`, and `2f/2^{j+1} ≤ 2/2^u` under the two conditions. [ShortProof]
-proves the approximate formula directly, from the density of the standard lattice.
+`|log(mass_{j+1}/mass_j) − f·log(rd_E^{j+1/2}·j!/(2π)^{j+1})| ≤ 2/2^u` for `j ≥ 4u + 12` and `8f ≤ 2^u`; [ShortProof]
+proves it directly, from the density of the standard lattice.
+
+*Proof route:* for (a), from the ratio of masses. *The field.* `E` contains a primitive root of unity `ζ` of order
+`5040` (DivisibilityOfThetaDerivatives §1.1 (a)). The inertia group at a prime `p` of `ℚ(ζ)/ℚ` is the kernel of
+`(ℤ/5040)^× → (ℤ/m)^×`, `m ≥ 315` the part of `5040` prime to `p`, and does not contain the complex conjugation `−1`; so
+`ℚ(ζ)` is unramified over its real subfield at every finite place. As `E = E⁺(ζ)` and `E⁺` contains that real subfield,
+`E/E⁺` is unramified at every finite place. Hence `|disc E| = |d_{E⁺}|²` and `|d_{E⁺}| = rd_E^f`; and as `ϖ` generates
+the different of `E`, `∏_{v∈Φ} |v(ϖ)|² = |N_{E/ℚ}(ϖ)| = |disc E|`, so `∏_v |v(ϖ)| = rd_E^f`
+(DivisibilityOfThetaDerivatives §1.1 (c), for `ϖ = δ_E`). *The ratios.* For `2 ≤ l ≤ r`, `𝒪_E^l = 𝒪_E^{l−1} ⊥ 𝒪_E e` in
+the totally positive definite standard space, with `h(e, e) = 1`; both lattices are unimodular, and `mass_l` is the mass
+of HermitianFormsAndLattices §5.5. Its §6.4 (b), with `n = l`, `F = E⁺`, `d = f` and `|d_F| = rd_E^f`, gives
+`mass_l/mass_{l−1} = (rd_E^{l−1/2}·(l − 1)!/(2π)^l)^f·L(l, η^l)`, which by the value of `∏_v |v(ϖ)|` is
+`L(l, η^l)/∏_v sph_l(v)`. The product over `k < l ≤ r` is the identity
+`(∏_v fr_v)·mass_r = N^{kf}·mass_k·∏_{l=k+1}^{r} L(l, η^l)`. *The L-values.* `L(s, η^s)` is `ζ_{E⁺}(s)` for even `s` and
+`L(s, η)` for odd `s`, with the Euler factors `(1 − q_v^{−s})^{−1}` or `(1 + q_v^{−s})^{−1}` at the finite places `v` of
+`E⁺` (HermitianFormsAndLattices, Conventions). As `log(1 + t) ≤ −log(1 − t)` for `0 ≤ t < 1`, and at most `f` places of
+`E⁺` lie above a prime `p`, each with `q_v ≥ p`, for every integer `s ≥ 3`
+`|log L(s, η^s)| ≤ log ζ_{E⁺}(s) ≤ f·log ζ(s) ≤ f·(ζ(s) − 1) ≤ 2f/2^s`, the last step by
+`ζ(s) − 1 ≤ 2^{−s} + ∫_2^∞ t^{−s} dt`. So `log ∏_{l=k+1}^{r} L(l, η^l) ≤ 2f/2^k`, and `2f·log(N^k/(N^k − 1)) ≤ 4f/N^k`,
+which is at most `4f/2^k`. By OneSidedPrimeSumBoundsAndAdmissibleData §3.3 (`f ≤ x^{12}`, `log b ≤ x^{1/100}`,
+`x ≥ (log b)^{100} ≥ 64^{100}`, `k ≥ e^{−2}x⁵`, `N ≥ b^{101}`), `12f·b⁹ ≤ 2^k`; so the left side of (a), divided by
+`N^{kf}·mass_k`, is at most `exp(6f/2^k) ≤ 1 + 12f/2^k ≤ 1 + b⁻⁹`. Statement (b) involves no mass: it is the identity
+between explicit constants of the method line.
 
 For `v ∈ Φ` let `sph_l(v) = (2π)^l/(|v(ϖ)|^{l−1/2}(l − 1)!)` and `fr_v = N^k·sph_{k+1}(v)⋯sph_r(v)`. Then
 
@@ -1371,11 +1569,8 @@ For `v ∈ Φ` let `sph_l(v) = (2π)^l/(|v(ϖ)|^{l−1/2}(l − 1)!)` and `fr_v 
 (b) `(∏_v fr_v)·c_G^f·|disc E|^{ϱ/2} = c_S·N^{2kf}·vol(Ô)^{ϱ+1+2ϱ(ϱ+k)}`, with `c_S` of 4.1.
 
 *Needs:* OneSidedPrimeSumBoundsAndAdmissibleData §3.2 (the data: `N`, the ranks, `b`), §3.3 (their sizes);
-DivisibilityOfThetaDerivatives §1.1 (b) (the generator `ϖ` of the different, there `δ_E`);
-HermitianFormsAndLattices §5.5 (the mass of the genus of the standard lattice `𝒪_E^l`), §6.4 (b) (the ratio of the
-masses in consecutive ranks for unimodular lattices, `E/E⁺` unramified at the finite places:
-`mass_{j+1}/mass_j = (rd_E^{j+1/2}·j!/(2π)^{j+1})^f·L(j + 1, η^{j+1})`, in the notation there
-`|d_F|^{(2n−1)/2}·((n − 1)!/(2π)^n)^d·L(n, η^n)` with `n = j + 1`, `d = f` and `|d_F| = rd_E^f`)
+DivisibilityOfThetaDerivatives §1.1 (a root of unity of order `5040` in `E`; the generator `ϖ` of the different);
+HermitianFormsAndLattices §5.5 (the mass of the genus of `𝒪_E^l`), §6.4 (b) (ratios of masses in consecutive ranks)
 
 [ShortProof], `New/Spanning/Unfolding/FrameMass.lean` (`New.Data.unitSphereMass`, `New.Data.frameMass`,
 `New.Data.prod_frameMass_mul_le`, `New.Data.prod_frameMass_mul_openCellConst_eq`);
@@ -1461,6 +1656,11 @@ Let `P = (vol(J_M)·ν)^{−1/2}·𝒫 ∘ coords⁻¹`, for the filling data of
 (d) The maps `#Ḡ·e₀ s 𝒫` from the source forms to the target forms, `s ∈ Ḡ`, spread with error `3/(16b²)`: for every space
 `F` of target forms with `dim F = α·d_T`, some `s ∈ Ḡ` has `dim (#Ḡ·e₀ s 𝒫)⁻¹(F) ≤ ((1 + α)/2 + 3/(16b²))·D_X`.
 
+**In standard terms.** By 5.3 (b) and 6.4 (c), `𝒫 ∘ coords⁻¹` is the Poincaré series
+`φ ↦ Σ_a φ_a Σ_{γ ∈ 𝖴_c(M)\G(E)} 𝒱_a(γ·)` of 6.4, in the classical form, for the filling data of 5.5 and `V = Y₀`; so
+`P` in (a)–(c) is `(vol(J_M)·ν)^{−1/2}` times this series, and (d) is a statement on the translates of this series
+composed with `coords`.
+
 *Needs:* 1.2, 4.15, 5.1, 5.3, 5.5, 5.6; ThetaLiftChainsAndTheSeesawIdentity §2.5 (`e₀` and the good families of
 labels), §2.7 (target forms and good forms); RemainingAndMainTermsOfSecondMoments §8.2 (c) (the share of non-allowed
 polynomials and the bad share)
@@ -1469,6 +1669,208 @@ polynomials and the bad share)
 `New.Data.bad_types_rare`, `New.Data.isNearIsometry_e₀_comp_scaledPoincare`,
 `New.Data.sum_hilbertSchmidtNorm_scaledPoincare_sq_le`, `New.Data.targetDim_mul_sum_hilbertSchmidtNorm_sq_le`,
 `New.Data.finrank_targetForms_ne_zero`, `New.Data.isSpread_goodPoincare`)
+
+## Layer 6: Comparison with the standard theory
+
+This layer relates the objects of the route to their standard counterparts and states on the standard objects the
+results of the route that other roadmaps use: the Hecke algebra away from `M`, which is the double-coset ring from 2.1
+on, and the elements of the group algebra in which the formal proof writes it (6.1, an index), equal traces on the good
+forms and multiplicities of representations (6.2), the Bessel average and Bessel models (6.3), and
+the Poincaré series of 5.1 and Poincaré series over quotients (6.4). The comparison of `c_λ` with the discrete series
+is HolomorphicDiscreteSeriesOfUnitaryGroups §9.3 (Flensted-Jensen's function and the discrete series `π_λ`), and that
+of forms of a type with automorphic forms is AdelicUnitaryGroupsAndAlgebraicModularForms §8.5 (Forms of parameter `l`
+and cusp forms with a discrete series at infinity); 6.2 and 6.3 state what they need of them as hypotheses, hypothesis
+(H) of 6.2 and the hypothesis on `c_λ` of 6.3; the first holds by AdelicUnitaryGroupsAndAlgebraicModularForms §8.5 (d)
+under the gap of 2.2, the second by HolomorphicDiscreteSeriesOfUnitaryGroups §9.3 (d) under the large gap of 3.8. The
+route does not use this layer. Apart from the parts of 6.4 named in its `[ShortProof]` line, the formal proof does not
+contain these statements, and each section that states something gives a `*Proof route:*`.
+
+### 6.1 The Hecke algebra away from `M` and the double-coset ring
+
+The Hecke algebra away from `M` is the standard object from 2.1 on: `𝕋` is the double-coset ring of the Hecke pair
+`(J^M, G^M)` over `ℂ`, written as the algebra of the functions on `G^M` invariant under `J^M` on both sides, acting on
+the `J_M`-fixed vectors of the representations of `G_f` as in AdelicUnitaryGroupsAndAlgebraicModularForms §1.4 (a),
+and `T_{w,i}` is the operator of the double coset `J^M d_{w,i} J^M` (2.1a (a)). The formal proof writes it through the
+elements `a` of `ℂ[G^M]` whose image in `ℂ[G_f]` maps `J_M`-fixed vectors to `J_M`-fixed vectors in every
+representation of `G_f`. These are the elements of the algebra `𝔄(G^M, J^M)` of
+AdelicUnitaryGroupsAndAlgebraicModularForms §1.4 (b), acting as their coset functions (2.1). With the Haar measure of
+`G^M` for which `J^M` has volume `1`, SmoothRepresentationsOfLocalGroups §SR.1.2 identifies `𝕋` with the algebra, under
+convolution, of the compactly supported functions on `G^M` invariant on both sides under `J^M`, and on a smooth
+representation `π` of `G^M` the double coset `J^MgJ^M` acts on the `J^M`-fixed vectors as `v ↦ ∫_{J^MgJ^M} π(g′)v dg′`
+(AdelicUnitaryGroupsAndAlgebraicModularForms §1.4, In standard terms). This section states nothing further.
+
+### 6.2 Equal traces on the good forms and multiplicities of representations
+
+*Origin:* this roadmap's own formulation: 2.2 and 2.3 read in terms of the irreducible representations of the finite
+adelic group whose fixed vectors make up the principal forms, under a hypothesis that describes the principal forms in
+this way.
+
+*Proof route:* (H): by AdelicUnitaryGroupsAndAlgebraicModularForms §8.5 (d) for the level `J_M`, the principal forms of
+`V` are isomorphic, as a module over the Hecke algebra `ℋ(G_f, J_M)` of the test functions invariant on both sides under
+`J_M`, to the direct sum of the spaces `Ψ^{J_M}`, each taken `𝔪_V(Ψ)` times, over the finite parts `Ψ` of the statement,
+finitely many of them; two of these automorphic representations with isomorphic finite parts are isomorphic, their
+archimedean components being the same. The elements of `𝕋` act on the `J_M`-fixed vectors of every representation of
+`G_f` as elements of that algebra (2.1), and an integral lift `k` of an element of `Ḡ`, which normalises `J_M`, acts on
+them as its coset function `1_{kJ_M}`, an element of that algebra (AdelicUnitaryGroupsAndAlgebraicModularForms
+§1.4 (b)); so the isomorphism carries their actions. Each `Ψ` is the restricted tensor product of irreducible admissible
+representations of the local groups (AutomorphicFormsOnReductiveGroups §3.5 (Spherical lines and Flath factorization));
+the factors at the places of `E⁺` below the chosen places make up `Ψ_ch` and the others `Ψ^M`, and both are irreducible
+because `Ψ ≅ Ψ^M ⊗ Ψ_ch` is. Under (H), as `Ψ^{J_M} = (Ψ^M)^{J^M} ⊗ Ψ_ch^{J_ch}`, the good forms of `V` are isomorphic
+to `⊕_Ψ ((Ψ^M)^{J^M} ⊗ e₀Ψ_ch^{J_ch})^{𝔪_V(Ψ)}`, an element `𝔱 ∈ 𝕋` acting on the first factor (2.1) and `e₀ ∈ ℂ[Ḡ]` on
+the second. So `𝔱_V` has trace `Σ_{Ψ°} 𝔫_V(Ψ°)·tr(𝔱 | (Ψ°)^{J^M})` on the good forms of `V`, which gives the "if" of
+(a), and (b) follows in the same way on the joint eigenspaces of the `T_{w,i}` in the first factor. For the "only if",
+finitely many `Ψ°` occur in `𝒮_V` and `𝒮_{V′}`; their `J^M`-fixed vectors are nonzero, and finite-dimensional by 2.1
+under the gap; the operators of `𝕋` on them are those of the Hecke algebra of the level `J^M`
+(SmoothRepresentationsOfLocalGroups §SR.1.2, recalled in 6.1, whose anti-involution exchanges the left and the right
+actions), so by SmoothRepresentationsOfLocalGroups §SR.1.3 they are simple modules over `𝕋`, pairwise non-isomorphic.
+Over `ℂ` an algebra maps onto the product of the endomorphism algebras of finitely many pairwise non-isomorphic
+finite-dimensional simple modules (the density theorem), so their traces are linearly independent functions on `𝕋`, and
+equal traces for every `𝔱 ∈ 𝕋` give `𝔫_V = 𝔫_{V′}`. In (a), the `Ψ` with `e₀Ψ^{J_M} = 0` contribute `0` to `𝔫_V`, which
+gives the second sentence, and 2.2 gives the third. (c) `e₀` is the sum of the `e_c = ⊗_w e_{c_w}` over the good
+families `c` (ThetaLiftChainsAndTheSeesawIdentity §2.5), so `e_cΨ^{J_M} ≠ 0` for one of them, and a nonzero vector of
+`e_cΨ^{J_M}` is fixed by every `e_{c_w}`; a good family has a primitive member, whose character is cuspidal
+(FiniteReductiveGroups §5.2).
+
+Let `V`, `V′` be as in 2.2, and `G_f = G^M × G_ch`, `J_M = J^M × J_ch` and `𝕋` as in 2.1; the integral points of
+`G_ch` act on the `J_ch`-fixed vectors of a representation of `G_ch` through their reductions, that is through `Ḡ`.
+*Hypothesis (H) for `V`:* there are a finite set `𝒮_V` of pairwise non-isomorphic representations `Ψ = Ψ^M ⊗ Ψ_ch` of
+`G_f`, with `Ψ^M` and `Ψ_ch` irreducible smooth representations of `G^M` and of `G_ch` and `Ψ^{J_M} ≠ 0`, integers
+`𝔪_V(Ψ) ≥ 1`, and a linear isomorphism from the principal forms of `V` onto `⊕_{Ψ ∈ 𝒮_V} (Ψ^{J_M})^{𝔪_V(Ψ)}` that
+carries the action of `𝕋` (2.1) and the action of `Ḡ` to their actions on the `Ψ^{J_M}`.
+Put `𝔪_V(Ψ) = 0` for `Ψ ∉ 𝒮_V`, and for an irreducible smooth representation `Ψ°` of `G^M` put
+`𝔫_V(Ψ°) = Σ 𝔪_V(Ψ)·dim(e₀Ψ_ch^{J_ch})`, the sum over the `Ψ ∈ 𝒮_V` with `Ψ^M ≅ Ψ°`.
+
+(H) holds for `V` whenever every `λ_v` has gap `500r³` for the signs of `V`, and so for `V` and for `V′` as in 2.2,
+because `500r³ + 10r⁵ ≤ Δ` on the data (Conventions): by AdelicUnitaryGroupsAndAlgebraicModularForms §8.5 (d), `𝒮_V`
+can be taken to be the set of the finite parts `Ψ`, read on `G_f` through the frame of `V` and with `Ψ^{J_M} ≠ 0`, of
+the cuspidal automorphic representations of `U(V)` whose archimedean component is the tensor product over `v ∈ Φ` of
+the discrete series of Harish-Chandra parameter `λ_v` for the signs of `V` (the discrete series whose coefficient at a
+unit vector of its lowest `K`-type is `c_{λ_v}`, HolomorphicDiscreteSeriesOfUnitaryGroups §9.3 (d)), with `𝔪_V(Ψ)` the
+cuspidal multiplicity of the representation with finite part `Ψ`. Statements (a)–(c) use (H) for `V` and for `V′` and
+nothing else about these representations.
+
+(a) The operators `𝔱_V` and `𝔱_{V′}` have the same trace on the good forms of `V` and of `V′` for every `𝔱 ∈ 𝕋` if and
+only if `𝔫_V(Ψ°) = 𝔫_{V′}(Ψ°)` for every `Ψ°`. This holds when `𝔪_V(Ψ) = 𝔪_{V′}(Ψ)` for every `Ψ` with `e₀Ψ^{J_M} ≠ 0`.
+The first condition is equivalent to the conclusion of 2.2, since `𝕋` contains the unit, which acts as the identity,
+whose trace is the dimension of the space, and the powers of its elements, and the dimension of the space together with
+the traces of the powers of an operator determine its characteristic polynomial and its determinant. By 2.2, both sides
+of the equivalence hold.
+
+(b) For every eigensystem `q`, the dimension of the good forms of `V` in `V_q` is `Σ_{Ψ°} 𝔫_V(Ψ°)·dim (Ψ°)^{J^M}_q`,
+where `(Ψ°)^{J^M}_q` is the space of the `J^M`-fixed vectors of `Ψ°` on which every `T_{w,i}` acts by `q(w, i)`,
+`T_{w,i}` acting as the element `J^M d_{w,i} J^M` of `𝕋` (2.1a (a)), or as `0` when `T_{w,i} = 0`.
+
+(c) Every `Ψ` with `e₀Ψ^{J_M} ≠ 0` has a nonzero vector that is fixed by `J^M` and lies, at every chosen place `w`, in
+the isotypic part of the irreducible representation of `GL_r(𝔽_w)` of label `c_w`, the integral points at `w` acting
+through their reductions, for one good family `(c_w)` (ThetaLiftChainsAndTheSeesawIdentity §2.5); at least one `c_w`
+is primitive, and the representation of `GL_r(𝔽_w)` of a primitive label is cuspidal.
+
+2.2 and 2.3 do not record the multiplicities `𝔪_V(Ψ)`: the representations of `G_f` with the same component away from
+`M` enter only through `𝔫_V`, each weighted by the dimension of its good vectors at the chosen places.
+
+*Needs:* 2.1, 2.1a, 2.2; ThetaLiftChainsAndTheSeesawIdentity §2.5 (`e₀` as a sum over good families of labels, each
+with a primitive label); FiniteReductiveGroups §5.2 (the character of an irreducible label of degree `r` is cuspidal);
+SmoothRepresentationsOfLocalGroups §SR.1.2 (Level algebras and the double-coset ring);
+SmoothRepresentationsOfLocalGroups §SR.1.3 (Smooth representations as Hecke modules);
+AdelicUnitaryGroupsAndAlgebraicModularForms §1.4 (b) (an element of the group algebra acts on the fixed vectors of a
+level as its coset function), §8.5 (d) (the forms of a parameter of gap `500r³` and of a level as
+the fixed vectors of the finite parts of cuspidal automorphic representations, with their cuspidal multiplicities);
+HolomorphicDiscreteSeriesOfUnitaryGroups §9.3 (d) (for a large gap, `c_λ` is the coefficient of the discrete series of
+Harish-Chandra parameter `λ` at a unit vector of its lowest `K`-type); AutomorphicFormsOnReductiveGroups §3.5
+(Spherical lines and Flath factorization).
+
+### 6.3 The Bessel average as a Bessel function of a unitary representation
+
+*Origin:* this roadmap's own formulation: the Bessel average of 3.8, when `c_λ` is a matrix coefficient of a unitary
+representation of `G₁`, read as the Bessel function of one vector for an `R`-equivariant linear map, an element of the
+algebraic Bessel model of GanGrossPrasadUnitaryGroups §2.1.
+
+*Proof route:* (a) As `Π` is unitary, `c_λ(x⁻¹sy) = ⟨𝔳, Π(x⁻¹sy)𝔳⟩ = ⟨Π(s⁻¹x)𝔳, Π(y)𝔳⟩`, so for `𝔴 = Π(y)𝔳` the
+integrand of `𝔟_x(𝔴)` is that of `W(y)`, which converges absolutely by 3.8 (a); for a finite linear combination `𝔴` of
+vectors `Π(g)𝔳` the integrand is the same combination of these, so `𝔟_x(𝔴)` converges absolutely, is the same
+combination of the `W(g)`, and is linear in `𝔴`. Then `𝔟_x(Π(r)Π(g)𝔳) = W(rg) = π(r)W(g)` for `r ∈ R`, because `W` is
+a Bessel function of type `ρ` (3.8 (a)) and `π(uh) = ψ(u)ρ(h)`; linearity gives the equivariance on `ℋ_𝔳`. (b) For
+`h ∈ H`, `(ρ̄(h)𝔷)ᵀρ(h) = 𝔷ᵀρ(h)⁻¹ρ(h) = 𝔷ᵀ`, as `ρ(h)` is unitary. The form `h′` is linear in the first variable, and
+`e*_a` pairs to `1` with `e_a` and to `0` with the other basis vectors; so for `u ∈ 𝖴` the number
+`h′(u e_{a+1}, e*_a)` is the coefficient of `e_a` in `u e_{a+1}` and `h′(u z, e*_ϱ)` is the coefficient of `e_ϱ` in
+`u z`. Hence the map `b` of GanGrossPrasadUnitaryGroups §1.2 is `σ` on `𝖴`, and `ν = exp(σ − σ̄) = ψ` there for the
+additive character of 3.1. For the other convention, `⟨Π(g)𝔳, 𝔳⟩ = ⟨𝔳̄, Π̄(g)𝔳̄⟩` in the conjugate Hilbert space.
+
+Let `l = 2λ`, `ρ`, `v`, `x`, `π` and `W` be as in 3.8. Let `Π` be a unitary representation of `G₁` on a Hilbert space
+`ℋ` and `𝔳 ∈ ℋ` a unit vector with `c_λ(g) = ⟨𝔳, Π(g)𝔳⟩` for every `g ∈ G₁`, the inner product being conjugate-linear
+in the first variable (Conventions). Such `Π` and `𝔳` exist: `l` has a large gap (3.8), so by
+HolomorphicDiscreteSeriesOfUnitaryGroups §9.3 (d) the hypothesis holds for the discrete series of `U(diag ε)` of
+Harish-Chandra parameter `λ`, read on `G₁` through `p` as `c_λ` is (3.1), and a unit vector on the line of its smooth
+vectors that are highest weight vectors of its lowest `K`-type. 6.3 uses nothing about `Π` beyond this hypothesis. If
+instead `c_λ(g) = ⟨Π(g)𝔳, 𝔳⟩` for every `g`, all of 6.3 holds for the complex conjugate representation `Π̄` on the
+conjugate space `ℋ̄` in place of `Π`. Let `ℋ_𝔳 ⊆ ℋ` be the linear span of the vectors `Π(g)𝔳`, `g ∈ G₁`, a subspace
+stable under `Π`.
+
+(a) For every `𝔴 ∈ ℋ_𝔳` the integral `𝔟_x(𝔴) = ∫_R ⟨Π(s⁻¹x)𝔳, 𝔴⟩·π(s)⁻¹v ds ∈ ℂ^I` converges absolutely. The map
+`𝔟_x : ℋ_𝔳 → ℂ^I` is linear, `𝔟_x(Π(r)𝔴) = π(r)𝔟_x(𝔴)` for `r ∈ R` and `𝔴 ∈ ℋ_𝔳`, and `W(y) = 𝔟_x(Π(y)𝔳)` for every
+`y ∈ G₁`; in particular `𝔟_x = 0` exactly when `W = 0`.
+
+(b) Let `ρ̄` be the representation of `H ≅ U(k)` on `ℂ^I` by the complex conjugate matrices, the contragredient of
+`ρ`. The bilinear form `(𝔴, 𝔷) ↦ Σ_{i ∈ I} 𝔷_i·𝔟_x(𝔴)_i` on `ℋ_𝔳 × ℂ^I` takes `(Π(uh)𝔴, ρ̄(h)𝔷)` to `ψ(u)` times its
+value at `(𝔴, 𝔷)`, for `u ∈ 𝖴` and `h ∈ H`: it is an element of the algebraic Bessel model of
+GanGrossPrasadUnitaryGroups §2.1 for the group `R = 𝖴H`, the representations `Π` on `ℋ_𝔳` and `ρ̄` (through the
+projection of `R` onto `H`), and the character of `R` that is `ψ` on `𝖴` and trivial on `H`. That character is the
+character `ν` of the Bessel datum of GanGrossPrasadUnitaryGroups §1.2 named in 3.1 (Relation to the library), when the
+datum is formed with the hermitian form `h′(ξ, ζ) = h(ζ, ξ)`, which is linear in the first variable, as the forms of
+that roadmap are, and has the same unitary group `G₁`: for `h′` the additive map `b` of §1.2 is `σ` on `𝖴`, so `ν = ψ`
+on `𝖴`. Formed with `h` itself, the formula of §1.2 would give `b = σ̄` and `ν = ψ⁻¹` on `𝖴`.
+
+6.3 does not assert that `𝔟_x` is continuous for the topology of the smooth vectors of `Π`, as the analytic Bessel
+model of GanGrossPrasadUnitaryGroups §2.1 requires, and it does not compare the Bessel averages for different `x` and
+`v`.
+
+*Needs:* 3.1, 3.3, 3.8; HolomorphicDiscreteSeriesOfUnitaryGroups §9.3 (d) (for a large gap, `c_λ` is the coefficient
+of the discrete series of Harish-Chandra parameter `λ` at a unit vector of its lowest `K`-type);
+GanGrossPrasadUnitaryGroups §1.2 (Bessel subgroups and their characters); GanGrossPrasadUnitaryGroups §2.1 (Local
+model spaces and pairing conventions).
+
+### 6.4 The Poincaré series of 5.1 as a series over quotients by unipotent groups
+
+*Origin:* adapted from the unfolding of Poincaré series (Petersson (1930)): here, the series of 5.1 over all rational
+points of cut-off functions, written as a series over the quotient of the rational points by the unipotent group
+`𝖴_c(M)` of one function without cutoff.
+
+*Proof route:* (a) For `u ∈ 𝖴_c(M)` one has `h_c⁻¹uh_c ∈ K(M)`, so `ug′ι(η) ∈ h_c·K(M)` exactly when
+`g′ι(η) ∈ h_c·K(M)`. As a term over `(c, 1, c)`, `u` has `∏_v ψ(u_v) = ψ̄_M(1) = 1` by 4.3 (c) with `k = 1`, and each
+`W_v` is a Bessel function (3.3), so `W_i(u_∞y) = W_i(y)`. 4.6 (d), applied to the weight `u ↦ β⁰_c(u_∞y)`, whose sums
+over the right cosets of `𝖴⁰_c(M)` are `1` by 4.2, gives `Σ_u β_c(u_∞y) = 1`. This gives the sum in (a), and the
+invariance of `𝒱_a` follows by reindexing it. (b) If no `δ ∈ G(E)` has `δg′ι(η) ∈ h_c·K(M)`, every term vanishes.
+Otherwise fix such a `δ`: every `γ` with `𝒲_a(γg) ≠ 0` is `γ′⁻¹δ` for a term `γ′` over `(c, 1, c)`, as
+`h_c⁻¹γ′h_c = (h_c⁻¹δg′ι(η))(h_c⁻¹γg′ι(η))⁻¹ ∈ K(M)`, and `|𝒲_a(γg)| ≤ β_c(γ′_∞⁻¹δ_∞y)·∏_v‖W_v((γ′_∞⁻¹δ_∞y)_v)‖`. The
+part `d = c` of the sum in 4.9 (a), for the stable set `G(E)` and `s = 1`, at the point `δ_∞y`, bounds the sum of
+these over `γ′` by a constant independent of the point. (c) Summing the absolutely convergent series of (b) first over
+the right cosets of `𝖴_c(M)` and applying (a) gives the identity and the bound. For another residue domain and other
+weights as in 4.2, with cutoffs `β′_c` and cut-off functions `𝒲′_a`, (a) holds by the same argument, 4.6 (d) being
+stated for every residue domain; and `𝒲′_a(uγg) = β′_c(u_∞γ_∞y)·𝒱_a(γg)` for `u ∈ 𝖴_c(M)`, so that summing first over
+`𝖴_c(M)` gives `Σ_{γ ∈ G(E)} |𝒲′_a(γg)| = Σ_{γ ∈ 𝖴_c(M)\G(E)} |𝒱_a(γg)| ≤ C_a`. So the series of 5.1 formed with the
+`𝒲′_a` converges absolutely, and by (a) for the `𝒲′_a` its sum is the right side of (c); 4.9 (a) is used for one
+choice only.
+
+Let `E` contain a primitive root of unity of order `5040`, let `𝔉` be admissible over `E`, and let `V` fit `𝔉` with
+parameters `(l_v)`, weights `(kw_v)` and `η`, with `g′`, `y`, `𝒲_a` and `𝒫φ` as in 5.1; for `γ ∈ G(E)` the definitions
+of 5.1 and 4.1 give `(γg)′ = γg′`, and the point `y` attached to `γg` is `γ_∞y`. For `a = (c, i)` let
+`𝒱_a(g) = W_i(y)` if `g′·ι(η) ∈ h_c·K(M)`, and `𝒱_a(g) = 0` otherwise: the function `𝒲_a` without its cutoff `β_c`.
+
+(a) For every `g`, `Σ_{u ∈ 𝖴_c(M)} 𝒲_a(ug) = 𝒱_a(g)`, the series converging absolutely; hence `𝒱_a(ug) = 𝒱_a(g)` for
+`u ∈ 𝖴_c(M)`. In `g_∞`, `𝒱_a` depends only on `W_i(y)`, a coordinate of the tensor product `W` of the full functions
+of the Bessel systems (4.2), which transforms under `∏_v 𝖴` by `∏_v ψ` (3.3).
+
+(b) There is `C_a < ∞` with `Σ_{γ ∈ G(E)} |𝒲_a(γg)| ≤ C_a` for every `g`.
+
+(c) For every `φ ∈ ℂ^{Classes × Coord}` and every `g`, `𝒫φ(g) = Σ_a φ_a Σ_{γ ∈ 𝖴_c(M)\G(E)} 𝒱_a(γg)`, where
+`a = (c, i)` and the inner series converges absolutely, with `Σ_{γ ∈ 𝖴_c(M)\G(E)} |𝒱_a(γg)| ≤ C_a`. The right side
+involves no cutoff: for every residue domain and all weights `β⁰_c` as in 4.2, the series of 5.1 formed with them
+converges absolutely and has this sum, so `𝒫φ` is the same for every such choice.
+
+*Needs:* 3.3, 4.1, 4.2, 4.3 (c), 4.6 (d), 4.9 (a), 5.1.
+
+[ShortProof], `New/Spanning/Unfolding/PoincareSeries.lean` (`New.Filling.Fits.tsum_cutBessel_classUnipotent`, the sum
+in (a); `New.Filling.Fits.exists_tsum_enorm_cutBessel_le`, (b))
 
 ## Downstream consumers
 
@@ -1496,6 +1898,8 @@ polynomials and the bad share)
   ranks and links; the second moment of a family of blocks; the unfolded second moment (Layer 4).
 - The Poincaré series of a fitting space, the filling data of the data, the dimension of the target and the second
   moment of the Poincaré map (Layer 5).
+- The comparison of the equal traces on good forms, of the Bessel average and of the Poincaré series of a fitting space
+  with their standard counterparts (Layer 6).
 
 ### Not owned here
 
@@ -1507,11 +1911,22 @@ polynomials and the bad share)
 - The local bounds at `ℂ` for cut Bessel functions, steep parameters and the lower bound for periods:
   PairsOfFramesAtOnePlace.
 - The series of Rallis' inner product formula and the steepness of the parameters: DeterminantsOfThetaLiftChains.
-- The compact-dual Haar measures, measures below the Gram fibre, discrete series coefficients with a large gap, their
-  kernels and their formal degrees: HolomorphicDiscreteSeriesOfUnitaryGroups.
-- Moving a quotient from one variable to the other, the finiteness of the forms of given parameters and level,
-  formal degrees on the compact groups, and the comparison of traces for a test function cuspidal at a split place:
-  AdelicUnitaryGroupsAndAlgebraicModularForms.
+- The compact-dual Haar measures, measures below the Gram fibre, the Heisenberg elements of the floors of `𝖴`, discrete
+  series coefficients with a large gap, their kernels and their formal degrees:
+  HolomorphicDiscreteSeriesOfUnitaryGroups.
+- The Hecke algebra of a Hecke pair, its action on invariant vectors and its description by representatives in the
+  group algebra, quotient measures, cutoffs, moving a quotient from one variable to the other, the finiteness of the
+  forms of given parameters and level, formal degrees on the compact groups, and the comparison of traces for an
+  element of the Hecke algebra of a level cuspidal at a split place: AdelicUnitaryGroupsAndAlgebraicModularForms.
+- The comparison of `c_λ` with the discrete series: HolomorphicDiscreteSeriesOfUnitaryGroups. The comparison of forms
+  of a type with automorphic forms: AdelicUnitaryGroupsAndAlgebraicModularForms. The comparison of the Poincaré map
+  with the literature: ThetaLiftChainsAndTheSeesawIdentity.
+- Hecke operators on invariants: AutomorphicFormsOnReductiveGroups. Hecke algebras of a level and smooth
+  representations as Hecke modules: SmoothRepresentationsOfLocalGroups. Bessel data and Bessel models:
+  GanGrossPrasadUnitaryGroups. Equal cuspidal multiplicities of inner forms:
+  BaseChangeAndGaloisRepresentationsForUnitaryGroups.
+- Strong approximation for unipotent groups: AdelicAlgebraicGroups. Masses of hermitian lattices and their ratios in
+  consecutive ranks: HermitianFormsAndLattices.
 
 ## Exact supplier contracts
 
@@ -1520,8 +1935,10 @@ polynomials and the bad share)
 - OneSidedPrimeSumBoundsAndAdmissibleData: §3.2 (the data), §3.3 (their sizes), for 3.14, 5.4 and 5.5.
 - ThetaLiftChainsAndTheSeesawIdentity: §2.1 (`X₀`, `Y₀`, `W_j`), §2.4 (the target parameter and its gap), §2.5 (`𝖦`
   and `e₀`), §2.6 (the level `K_0`), §2.7 (good forms and target forms), §2.8 (source forms), §2.19 (the Poincaré map).
-- DivisibilityOfThetaDerivatives: §1.1 (b) (the generator of the different), §1.4 (Weil data), §1.5 (the chosen
-  places).
+  §4.2 (The Poincaré map as the projection of a Poincaré series), named in the standard reading of 5.3; §2.5 also for
+  6.2.
+- DivisibilityOfThetaDerivatives: §1.1 (a primitive root of unity of order `5040` in `E`; the generator of the different
+  and the product of its absolute values), §1.4 (Weil data), §1.5 (the chosen places).
 - DeterminantsOfThetaLiftChains: §2.2 (a) (the series of Rallis' inner product formula), for 2.4; §5.4 (a) (the
   parameters are steep), for 3.14.
 - RemainingAndMainTermsOfSecondMoments: §6.1 (sieve systems), for 3.3; §3.6 (b), §5.5 (c), (d), for 4.13; §8.1 and
@@ -1530,21 +1947,44 @@ polynomials and the bad share)
 - HolomorphicDiscreteSeriesOfUnitaryGroups: §§1.1, 1.2, 1.4, 2.6 (Haar measures) and §4.1 (`c_λ` and its formal
   degree), for 3.1; §§1.1, 1.6, 2.7 (measures below the Gram fibre), for 3.5; §6.1 (the kernel `e_λ`), for 3.6 and
   3.8; §5.4 (decay and Schur orthogonality), for 3.8 and 3.10; §1.5 (covering bounds for norm balls), for 3.10;
-  §7.4 (a) (the formal degree), for 3.14; §2.6 (the Haar measures of `𝖴` and `𝖴⁰`), for 4.8; §§7.1, 7.4 (Weyl's
-  dimension formula and the formal degree on the compact group), for 5.6.
-- AdelicUnitaryGroupsAndAlgebraicModularForms: §§5.2, 5.4 (finiteness of the forms of given parameters and level),
-  for 2.1; §7.2, §7.13 (cuspidal test functions and the comparison of traces), for 2.2; §1.1 (e) (moving the
-  quotient), for 5.3; §6.2 (formal degrees), for 5.6.
+  §7.4 (a) (the formal degree), for 3.14; §2.3 (the Heisenberg elements and the factorisation of `𝖴`), for 4.3;
+  §2.6 (the Haar measures of `𝖴` and `𝖴⁰`), for 4.8; §§7.1, 7.4 (Weyl's dimension formula and the formal degree on
+  the compact group), for 5.6. §9.3 (d) (for a large gap, `c_λ` is the coefficient of the discrete series of
+  Harish-Chandra parameter `λ` at a unit vector of its lowest `K`-type), for 6.2, 6.3 and the standard reading of 3.3.
+- AdelicUnitaryGroupsAndAlgebraicModularForms: §1.4 (the Hecke algebra of a Hecke pair and its action on invariant
+  vectors, (a) composition), for 2.1 and 2.2; §§5.2, 5.4 (finiteness of the forms of given parameters and level), for
+  2.1; §7.2, §7.13 (the cuspidal function `ε_c` and the comparison of traces), for 2.2; §1.1 (quotient measures), for
+  3.1; §1.1 (cutoffs), for 4.2, and §1.1 (e) (moving the quotient), for 5.3; §1.1 (g) (the cutoff formula), named in
+  the standard reading of 4.8; §6.2 (formal degrees), for 5.6. §1.4 (b) (representatives in the group algebra), for
+  6.2 and named in 6.1. §8.5 (d) (the forms of a parameter and of a level as the fixed vectors of the finite parts of
+  cuspidal automorphic representations, with their cuspidal multiplicities), for the hypothesis (H) of 6.2 and the
+  standard reading of 2.2 and 2.3.
 
 ### From other roadmaps
 
 - FiniteReductiveGroups §5.2 and §5.7 (the cuspidal character and the central idempotent of an irreducible label),
-  for 2.2.
-- HermitianFormsAndLattices §1.1 (b) (Witt extension), for 3.4 and 3.9; §5.5 (masses) and §6.4 (b) (ratios of masses
-  in consecutive ranks), for 5.4 and 5.6.
+  for 2.2; §5.2 also for 6.2.
+- BaseChangeAndGaloisRepresentationsForUnitaryGroups §13.8a (Equal cuspidal multiplicities of inner forms in an odd
+  number of variables), named in the origin and the standard reading of 2.2.
+- HermitianFormsAndLattices §1.1 (b) (Witt extension), for 3.4 and 3.9; §5.5 (masses), for 5.4 and 5.6; §6.4 (b)
+  (ratios of masses of unimodular lattices in consecutive ranks), from which 5.4 (a) is derived.
+- AdelicAlgebraicGroups §4.2 (strong approximation for unipotent groups), named in the standard reading of 4.3.
 - DiscreteSeriesCoefficientsAndAutomorphicMetrics §8.3 (formal degrees), for 3.14; §7.5a (the mass of a level), for
   5.6.
-- AutomorphicFormsOnReductiveGroups §7.5 (forms of a level with trivial stabilisers), for 5.1 and 5.6.
+- AutomorphicFormsOnReductiveGroups §7.5 (forms of a level with trivial stabilisers), for 5.1 and 5.6; §0.6 (Hecke
+  operators on invariants), named in 2.1; §3.5 (Spherical lines and Flath factorization), for 6.2.
+- SmoothRepresentationsOfLocalGroups §SR.1.2 (Level algebras and the double-coset ring), for 6.2 and named in 6.1;
+  §SR.1.3 (Smooth representations as Hecke modules), for 6.2.
+- GanGrossPrasadUnitaryGroups §1.1 (relevant Hermitian pairs), named in the relation to the library of 3.1;
+  §1.2 (Bessel subgroups and their characters) and §2.1 (Local model spaces and pairing conventions), for 6.3.
+
+### From Mathlib
+
+- `HeckeRing` (`Mathlib/NumberTheory/HeckeRing/Defs.lean`): the finitely supported combinations of the double cosets
+  of a Hecke pair, the module underlying the double-coset ring `𝕋` of 2.1.
+- `Matrix.PosSemidef` (`Mathlib/LinearAlgebra/Matrix/PosDef.lean`) and `Matrix.gram`
+  (`Mathlib/Analysis/InnerProductSpace/GramMatrix.lean`): the matrix `(Θ(a⁻¹b))` of a function of positive type
+  (Conventions).
 
 ### From Tau Ceti
 
@@ -1556,6 +1996,12 @@ polynomials and the bad share)
 - `ContinuousLinearMap.hilbertSchmidtNorm_isometry_comp_coisometry`
   (`TauCeti/Analysis/InnerProductSpace/HilbertSchmidt/Isometry.lean`): invariance of the norm under unitary maps on
   both sides, for 1.2 (c).
+- `HeckeCosetModule.mul` (`TauCeti/NumberTheory/HeckeRing/Multiplication.lean`) and the ring structure
+  `HeckeCosetModule.instRingHeckeRing` (`TauCeti/NumberTheory/HeckeRing/Associativity.lean`): Shimura's product of
+  double cosets, which makes `HeckeRing` the double-coset ring `𝕋` of 2.1.
+- `IsDedekindDomain.FiniteAdeleRing.denseRange_algebraMap`
+  (`TauCeti/RingTheory/DedekindDomain/FiniteAdeleRing/Basic.lean`): a Dedekind domain's fraction field is dense in its
+  finite adele ring, here `E` in `𝔸_f`, for 4.3 (b).
 
 ## References
 

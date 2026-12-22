@@ -12,7 +12,7 @@ For multiplicative functions the main result is Tao's two-point logarithmic Chow
 
 The roadmap builds on Mathlib's measure theory and continued fractions, and on Tau Ceti's empirical measures. AnalyticNumberTheoryPartI supplies Mertens' estimates and Halász's mean value bounds. RandomMatrices supplies the passage from convergence of moments to weak convergence for a limit determined by its moments, such as the Gaussian. ArithmeticDynamics uses the pointwise ergodic theorem, and GeometryOfNumbersAndQuadraticArithmetic uses the results on lattice quotients.
 
-Layer 0 sets up exact finite laws, with explicit error terms, for divisibility, residues and repeated prime factors. Layer 1 compares moments with Gaussian moments and removes prime cutoffs before proving the additive limit laws. Layer 2 treats equidistribution and discrepancy through Fourier analysis and proves Weyl's equidistribution theorem for polynomial sequences in tori. Its theorem that almost every x in [0,1) is normal in every base b ≥ 2 uses Layer 4, whose pointwise proof uses neither equidistribution nor normality. Layer 3 proves the approximation theorems by the GCD-graph argument, then transfers Lebesgue conclusions to Hausdorff ones. Layer 4 proves pointwise convergence, then builds the Gauss system with its statistics and transfer estimates. It ends with lattice quotients, proving Howe–Moore, Moore ergodicity and Mahler's criterion and applying them to SL₂(ℝ)/SL₂(ℤ). Layer 5 combines supplied mean values with analytic estimates proved here, including the Matomäki–Radziwiłł short-interval theorem, and keeps random-model identities apart from deterministic cancellation.
+Layer 0 sets up exact finite laws, with explicit error terms, for divisibility, residues and repeated prime factors. Layer 1 compares moments with Gaussian moments and removes prime cutoffs before proving the additive limit laws. Layer 2 treats equidistribution and discrepancy through Fourier analysis and proves Weyl's equidistribution theorem for polynomial sequences in tori, together with its single-scale form: if the Weyl sum of a real polynomial phase of degree s over n < N has modulus at least δN, one positive integer q ≤ Cδ^(−C), with C depending only on s, puts q times the coefficient of n^j within Cδ^(−C)/N^j of an integer, for every 1 ≤ j ≤ s. Its theorem that almost every x in [0,1) is normal in every base b ≥ 2 uses Layer 4, whose pointwise proof uses neither equidistribution nor normality. Layer 3 proves the approximation theorems by the GCD-graph argument, then transfers Lebesgue conclusions to Hausdorff ones. Layer 4 proves pointwise convergence, then builds the Gauss system with its statistics and transfer estimates. It ends with lattice quotients, proving Howe–Moore, Moore ergodicity and Mahler's criterion and applying them to SL₂(ℝ)/SL₂(ℤ). Layer 5 combines supplied mean values with analytic estimates proved here, including the Matomäki–Radziwiłł short-interval theorem, and keeps random-model identities apart from deterministic cancellation.
 
 ## Conventions
 
@@ -2939,6 +2939,43 @@ mFourier k (α_0) is constant of modulus one, so its averages do not tend to 0, 
 *Needs:* §2.4 (weyl criteria for haar and arbitrary limits); §2.5 (linear and polynomial sequences); §2.2
 (progressions and two-sided integer indexing); §2.3 (irrational torus points and characters).
 
+### 2.5a Single-scale Weyl sums of polynomial phases
+
+A large exponential sum of a polynomial phase at a single scale N forces every non-constant coefficient to lie, after multiplication by one small positive integer, within a power of N of an integer. The bounds are polynomial in the size δ of the sum, with exponents depending only on the degree. This is the quantitative form of `weyl_polynomial`.
+
+N ≥ 1 is the scale; sums run over n ∈ `Finset.range N`, that is n = 0, …, N−1, the convention for averages fixed above. s ≥ 0; α : ℕ → UnitAddCircle, the values α j for j > s ignored; P(n) = `∑_{j=0}^{s}` n^j • α j, which is `circlePolynomial s α n`, so that e(P(n)) is `fourier 1 (P n)`. `circlePolynomial` is the circle-valued, natural-index counterpart of the torus-valued, integer-index `torusPolynomial` of §2.6, kept beside it because the sums here run over `Finset.range N` and pair with `fourier`. ‖x‖ for x ∈ UnitAddCircle is Mathlib's norm, the distance from a representative to the nearest integer (`UnitAddCircle.norm_eq`). The constants C below are positive reals; "C depending on s" means one C for all N, δ and α. A frequency k ≠ 0 is covered by replacing α j by k • α j, and a torus-valued P paired with k : d → ℤ by the coefficients `∑ i, k i • α j i`.
+
+Prove `weyl_sum_lag_count`. Let b : ℕ → ℂ with |b(n)| ≤ 1, δ > 0 and an integer H ≥ 1 with H ≤ δ²N/4. If |`∑_{n<N}` b(n)| ≥ δN, then at least (3/20)δ²H − 1/2 integers h with 1 ≤ h < H satisfy |`∑_{n<N−h}` b(n+h) conj b(n)| ≥ δ²N/4. ([TAO-HOFA-1.1](#references) §1.1.2, printed p. 15, Exercise 1.1.20, in exponential-sum form.)
+
+Apply the finite_lag_inequality of §2.5 to n ↦ b(n−1) on {1,…,N}, bound H − h by H and `Σ|b|²` by N, and use N + H − 1 ≤ 5N/4 (δ ≤ 1 is forced by the hypothesis): (4/5)δ²H ≤ 1 + (2/N)`∑_{1≤h<H}`|C(h)|. Each |C(h)|/N is at most 1, and those below δ²/4 contribute at most δ²H/4.
+
+Prove `vinogradov_lemma`. There is an absolute constant C such that for α ∈ UnitAddCircle, 0 < ε < 1/100, 100ε < δ < 1 and an integer N ≥ 100/δ: if ‖n • α‖ ≤ ε for at least δN integers n ∈ [−N, N], then some integer 1 ≤ q ≤ C/δ has ‖q • α‖ ≤ Cεq/(δN). ([TAO-HOFA-1.1](#references) §1.1.2, printed p. 15, Lemma 1.1.14, and its proof.)
+
+Pigeonhole gives n ≠ n′ in the set with |n − n′| = O(1/δ); put q = |n − n′|, so ‖q • α‖ ≤ 2ε. Split [−N, N] into the q progressions of step q; one of them meets the set in at least δN/q points. Along it the set is a union of runs of length at most 2ε/‖q • α‖ separated by gaps of length at least 0.9/‖q • α‖, and two runs would leave at most 100εN/q < δN/q points; so there is one run, and 2ε/‖q • α‖ ≥ δN/q.
+
+Prove `weyl_sum_linear_inverse`. For N ≥ 1, α, β ∈ UnitAddCircle and δ > 0, if |`∑_{n<N}` e(nα + β)| ≥ δN then ‖α‖ ≤ 1/(2δN). The geometric sum has modulus |sin(πNα)/sin(πα)| ≤ 1/(2‖α‖) when α ≠ 0. ([TAO-HOFA-1.1](#references) §1.1.2, printed p. 15, Exercise 1.1.19, for d = 1 in exponential-sum form.)
+
+Prove `weyl_sum_leading_coefficient_inverse`. For every s there is C, depending on s, such that for all N ≥ 1, δ > 0 and α: if |`∑_{n<N}` e(P(n))| ≥ δN, then some integer 1 ≤ q ≤ Cδ^(−C) has ‖q • α s‖ ≤ Cδ^(−C)/N^s. ([TAO-HOFA-1.1](#references) §1.1.2, printed p. 16, Exercise 1.1.21, for d = 1; by Proposition 1.1.13 (i), printed p. 13, with k = 1, a sequence whose Weyl sum has size δ is not δ^(O(1))-equidistributed, so the hypothesis here implies the source's.)
+
+Induct on s. For s = 0 take q = 1, since ‖x‖ ≤ 1/2; s = 1 is `weyl_sum_linear_inverse`. For s ≥ 2, δ ≤ 1 is forced by the hypothesis; fix C′ ≥ 2 and choose H = ⌊δ^(C′)N/4⌋, so that H ≤ δ²N/4. If H < 10δ^(−2), then N ≤ 44δ^(−C′−2) and q = 1 works. Otherwise (3/20)δ²H − 1/2 ≥ δ²H/10, and by `weyl_sum_lag_count` at least δ²H/10 lags h ∈ [1, H) have a large Weyl sum for P(n + h) − P(n) over n < N − h, a polynomial of degree s − 1 in n whose top coefficient is (s h) • α s (binomial theorem in each coefficient). The induction hypothesis at scale N − h gives q_h ≤ δ^(−O(1)) with ‖q_h s h • α s‖ ≤ δ^(−O(1))/N^(s−1). Pigeonhole fixes one q₀ for δ^(O(1))H of these h, and `vinogradov_lemma`, applied to α′ = q₀ s • α s at scale H, gives q′ ≤ δ^(−O(1)) with ‖q′q₀ s • α s‖ ≤ δ^(−O(1))/(N^(s−1)H) = δ^(−O(1))/N^s. Its hypotheses H ≥ 100/δ′ and ε < δ′/100, with δ′ = δ^(O(1)) the proportion of these h, fail only when N ≤ C″δ^(−C″) for some C″ depending on s, and then q = 1 works. Take q = q′q₀s.
+
+Prove `weyl_sum_coefficients_inverse`. For every s there is C, depending on s, such that under the same hypothesis one integer 1 ≤ q ≤ Cδ^(−C) satisfies ‖q • α j‖ ≤ Cδ^(−C)/N^j for every j with 1 ≤ j ≤ s. ([TAO-HOFA-1.1](#references) §1.1.2, printed p. 16, Lemma 1.1.16, for d = 1 in exponential-sum form.)
+
+Induct on s; s ≤ 1 is the previous statement. Given q₁ for α s from `weyl_sum_leading_coefficient_inverse`, split {0,…,N−1} into progressions of step q₁ and length about δ^(C′)N. Pigeonhole gives one with a Weyl sum of size δ^(O(1)) times its length. On it the degree-s term varies by at most O(δ^(C′)·δ^(−O(1))), which is small compared with the sum for C′ large, so the restriction of the lower-degree part has a large Weyl sum; it is a polynomial in the progression index of degree at most s − 1 whose coefficients are integer combinations of q₁^i α j. The induction hypothesis at the shorter scale, unwound, controls every α j with j < s after a further multiplication by δ^(−O(1)).
+
+**Checks.**
+
+- The multiplier q cannot be dropped: P(n) = n²/2 + n/2 = n(n+1)/2 is an integer for every n, so its Weyl sum is N and δ = 1, while ‖α 2‖ = 1/2 for every N; the conclusion holds with q = 2.
+- The power N^s is sharp: for s ≥ 1 and P(n) = n^s/(4N^s), every e(P(n)) with n < N has argument in [0, π/2), so the Weyl sum has modulus at least N/√2, while every integer 1 ≤ q < 2N^s has ‖q • α s‖ = q/(4N^s) ≥ 1/(4N^s).
+- The linear bound at α = 1/(2N): the sum `∑_{n<N}` e(n/(2N)) has modulus 1/sin(π/(2N)), so δ = 1/(N sin(π/(2N))) and 1/(2δN) = sin(π/(2N))/2, which is at least ‖α‖ = 1/(2N) because sin x ≥ 2x/π on [0, π/2].
+- `weyl_sum_lag_count` at H = 1 asks for at least (3/20)δ² − 1/2 < 0 lags, consistent with the empty range 1 ≤ h < 1.
+- For b ≡ 1 and δ = 1, every lag 1 ≤ h < H ≤ N/4 has |C(h)| = N − h > 3N/4 ≥ N/4, so H − 1 lags qualify, and H − 1 ≥ (3/20)H − 1/2 for every H ≥ 1.
+- The constant term α 0 never appears in a conclusion: it multiplies the sum by a unit.
+
+*Needs:* §2.5 (the finite_lag_inequality and the binomial difference of `weyl_polynomial`); Mathlib `fourier`, `UnitAddCircle.norm_eq`, `geom_sum_eq`, `Real.mul_abs_le_abs_sin`, `add_pow`.
+
+The single-scale equidistribution theory of Lipschitz test functions (TAO-HOFA-1.1 Definition 1.1.11, Proposition 1.1.13 (ii) and Proposition 1.1.17) is not part of this section; its statements concern exponential sums only.
+
 ### 2.6 Subtori and rational decompositions
 
 Matrix-parametrized connected subgroups carry pushforward Haar probability. Character annihilators make that measure independent of the parametrization and lead to finite periodic mixtures of coset Haar laws.
@@ -3313,7 +3350,7 @@ the pointwise ergodic theorem to each cylinder indicator and transport to native
 countable union of null sets over lengths, words and bases. A mean/L1 theorem does not establish the needed
 pointwise frequencies.
 
-*Needs:* §2.8 (canonical normal digits); §4.1 (pointwise averages, truncated limsups and first hits); Mathlib
+*Needs:* §2.8 (canonical normal digits); §4.1 (pointwise ergodic convergence); Mathlib
 `AddCircle.ergodic_nsmul`.
 
 Prove `borel_normal_all_bases`. For volume-almost every x∈[0,1), for every natural b≥2, the canonical native
@@ -4583,9 +4620,9 @@ Hausdorff estimates alone do not supply their full generality.
 
 ## Layer 4: Pointwise ergodic theory and continued fractions
 
-### 4.1 Pointwise averages, truncated limsups and first hits
+### 4.1 Pointwise ergodic convergence
 
-The aim is native invariant conditional expectation for every L1 real observable. Start the proof with finite real truncations of a possibly infinite limsup and least positive threshold-crossing lengths.
+The aim is native invariant conditional expectation for every L1 real observable. The proof starts from the finite real truncations of a possibly infinite limsup and the least positive threshold-crossing lengths of §4.11.
 
 Prove `birkhoff_pointwise`. For a measure-preserving map T of a probability space and integrable f:Ω→ℝ, native
 birkhoffAverage ℝ T f N converges almost everywhere to the native conditional expectation of f on
@@ -4598,9 +4635,9 @@ invariant measurable set equal those of f, identifying native conditional expect
 positive/negative parts. The coloring and identification nodes below are direct prerequisites; no existing
 mean-ergodic result is claimed as the pointwise proof.
 
-*Needs:* Mathlib `birkhoffAverage`; Mathlib `MeasurableSpace.invariants`; §4.1 (pointwise averages, truncated
-limsups and first hits); §4.2 (finite coloring and signed convergence); §4.3 (the canonical limit and
-conditional expectation).
+*Needs:* Mathlib `birkhoffAverage`; Mathlib `MeasurableSpace.invariants`; §4.11 (truncated limsups and
+first hits); §4.2 (finite coloring and signed convergence); §4.3 (the canonical limit and conditional
+expectation).
 
 **Coloring estimate for Birkhoff limsup**. For a nonnegative integrable real observable on a
 probability-preserving system, for M≥0 the integrable real truncation g_M of the nonnegative extended-real
@@ -4612,9 +4649,10 @@ For ε>0 choose finite orbit blocks with average above g_M−ε on a set whose m
 permitted block length grows. Color disjoint blocks along a long orbit; boundary and bad-set contributions are
 bounded by M times their frequency. Integrate using preservation. First let the long orbit length tend to
 infinity, then remove the bad set and ε. Use upperOrbitTruncation, firstOrbitHit and greedyOrbitBlocks with
-their measurable and finite-partition APIs below.
+their measurable and finite-partition APIs of §§4.11 and 4.2.
 
-*Needs:* Mathlib `birkhoffAverage`; §4.2 (finite coloring and signed convergence).
+*Needs:* Mathlib `birkhoffAverage`; §4.2 (finite coloring and signed convergence); §4.11 (truncated limsups and
+first hits).
 
 **Invariant limit and conditional expectation**. If the almost-everywhere Birkhoff limit g of an integrable f
 is integrable and invariant, the coloring/liminf argument gives ∫_A g=∫_A f for every native invariant
@@ -4626,7 +4664,7 @@ zero-mass sets are immediate. Use the signed coloring argument to identify the r
 native uniqueness criterion for conditional expectation. Prove equality with native conditional expectation by
 its invariant-set integral characterization, including the restriction and completion comparisons.
 
-*Needs:* §4.1 (pointwise averages, truncated limsups and first hits); Mathlib `MeasurableSpace.invariants`; §4.3
+*Needs:* §4.1 (pointwise ergodic convergence); Mathlib `MeasurableSpace.invariants`; §4.3
 (the canonical limit and conditional expectation).
 
 Prove `birkhoff_pointwise_ergodic`. For native Ergodic T μ on a probability space and integrable real f, A_N
@@ -4636,99 +4674,7 @@ pp.45–47.)
 Identify the pointwise limit as conditional expectation on the invariant sigma-algebra. Ergodicity makes this
 invariant function almost surely constant; its integral is the integral of f.
 
-*Needs:* §4.1 (pointwise averages, truncated limsups and first hits); Mathlib `Ergodic`.
-
-Define upperOrbitTruncation. For arbitrary T:Ω→Ω, real f, L≥0 and x, define U_L(T,f,x) as the real value of
-min(limsup over n of ENNReal.ofReal(A_(n+1)f(x)), ENNReal.ofReal L). A_n is native birkhoffAverage real T f n.
-The minimum is finite even before any integrability assertion. ([Sarig2023](#references) Theorem 2.2,
-physical pp.45–48, finite coloring proof.)
-
-Its basic API consists of these facts.
-
-- For L≥0 the total real value lies between 0 and L.
-- It is measurable when T and f are measurable.
-- If f≥0 pointwise, the truncation is strictly invariant under T.
-
-Take the extended-nonnegative limsup along positive averaging lengths, truncate in ENNReal, then take its real
-value.
-
-**Checks.**
-
-- For f=0 and L≥0, U_L=0.
-
-- For f=constant c≥0, U_L=constant min(c,L); in particular c=3,L=2 gives 2.
-
-- For Ω=natural, T(k)=k+1, f(k)=k and L≥0, U_L(0)=L, although the untruncated limsup is infinite.
-
-*Needs:* Mathlib `birkhoffAverage`.
-
-Prove upperOrbitTruncation_bounds. For L≥0 and all T,f,x, 0≤U_L(T,f,x)≤L. ([Sarig2023](#references)
-Theorem 2.2, physical pp.45–48, finite coloring proof.)
-
-*Needs:* §4.1 (pointwise averages, truncated limsups and first hits).
-
-Prove upperOrbitTruncation_measurable. For measurable T and measurable real f, U_L(T,f,·) is measurable for
-every L≥0. ([Sarig2023](#references) Theorem 2.2, physical pp.45–48, finite coloring proof.)
-
-Every finite orbit average is measurable by finite sums and measurable iterates. Write the limsup as the
-countable infimum of countable suprema, then compose with minimum and ENNReal.toReal on its bounded range.
-
-*Needs:* §4.1 (pointwise averages, truncated limsups and first hits); Mathlib `birkhoffAverage`.
-
-Prove upperOrbitTruncation_comp. If f≥0 pointwise, then U_L(T,f,Tx)=U_L(T,f,x) for all x and L≥0.
-([Sarig2023](#references) Theorem 2.2, physical pp.45–48, finite coloring proof.)
-
-One route uses A_(n+1)f(x)=f(x)/(n+1)+n/(n+1) A_n f(Tx). For nonnegative averages and finite f(x), the extended limsup is
-unchanged by the vanishing additive term and factor tending to one; handle infinite limsup by arbitrary finite
-lower thresholds. Apply finite truncation.
-
-**Checks.**
-
-- The assertion is strict pointwise invariance; no almost-everywhere replacement is passed to
-  MeasurableSpace.invariants.
-
-*Needs:* §4.1 (pointwise averages, truncated limsups and first hits).
-
-Define firstOrbitHit. For an endomap T:Ω→Ω and real-valued f,c:Ω→real, define τ(T,f,c,x) as the least
-positive natural n with A_n f(x)>c(x), and 0 if no such n exists. It depends on no measure.
-([Sarig2023](#references) Theorem 2.2, physical pp.45–48, finite coloring proof.)
-
-Its basic API consists of these facts.
-
-- The sentinel is positive exactly when some positive averaging length crosses the threshold strictly.
-- At a positive sentinel value the corresponding average is strictly above the threshold.
-- For measurable T,f,c, the natural-valued sentinel is measurable.
-
-*Needs:* the well-ordering of positive natural lengths when the crossing set is nonempty and the zero sentinel
-otherwise.
-
-**Checks.**
-
-- For f=constant 2 and c=constant 1, τ=1.
-
-- For f=constant 2 and c=constant 2, τ=0; strict inequality matters.
-
-- On Bool with T negation, f(false)=0,f(true)=4,c=constant 1, τ(false)=2 and τ(true)=1.
-
-*Needs:* Mathlib `birkhoffAverage`.
-
-Prove firstOrbitHit_pos_iff. τ(T,f,c,x)>0 iff ∃n≥1, A_n f(x)>c(x). ([Sarig2023](#references) Theorem 2.2,
-physical pp.45–48, finite coloring proof.)
-
-*Needs:* §4.1 (pointwise averages, truncated limsups and first hits).
-
-Prove firstOrbitHit_average. If τ(T,f,c,x)>0, A_τ(x) f(x)>c(x). ([Sarig2023](#references) Theorem 2.2,
-physical pp.45–48, finite coloring proof.)
-
-*Needs:* §4.1 (pointwise averages, truncated limsups and first hits).
-
-Prove firstOrbitHit_measurable. For measurable T,f,c, τ(T,f,c,·) is measurable. ([Sarig2023](#references)
-Theorem 2.2, physical pp.45–48, finite coloring proof.)
-
-For n≥1, {τ=n} is {A_n>c} minus the finite union of earlier crossing sets. The zero fiber is the complement of
-the countable union of crossing sets; use the countable discrete Borel structure of natural numbers.
-
-*Needs:* §4.1 (pointwise averages, truncated limsups and first hits); Mathlib `birkhoffAverage`.
+*Needs:* §4.1 (pointwise ergodic convergence); Mathlib `Ergodic`.
 
 ### 4.2 Finite coloring and signed convergence
 
@@ -4784,8 +4730,7 @@ lower bound on each blue block; invariance fixes its threshold at g(x). Each red
 contributes g(x) through the additional term. Ignore the nonnegative terminal sum; at least N−M points are
 covered.
 
-*Needs:* §4.2 (finite coloring and signed convergence); §4.1 (pointwise averages, truncated limsups and first
-hits).
+*Needs:* §4.2 (finite coloring and signed convergence); §4.11 (truncated limsups and first hits).
 
 **Integrated upper-limsup coloring inequality**. On a probability space, let T be measure preserving, f
 measurable, nonnegative and integrable, L≥0, ε>0, and τ=τ(T,f,U_L−ε). For N≥M≥1, ∫f ≥ `∫_{τ≤M}` U_L − ε − ML/N.
@@ -4800,8 +4745,7 @@ boundary loss by ML/N.
 
 - The finite bound remains valid for L=0; take N→∞ before M→∞.
 
-*Needs:* §4.2 (finite coloring and signed convergence); §4.1 (pointwise averages, truncated limsups and first
-hits); Mathlib `MeasureTheory.integral_map`.
+*Needs:* §4.2 (finite coloring and signed convergence); §4.11 (truncated limsups and first hits); Mathlib `MeasureTheory.integral_map`.
 
 **Removal of the bad-set and coloring boundary**. With the preceding hypotheses, ∫ U_L dμ ≤ ∫ f dμ for every
 L≥0. ([Sarig2023](#references) Theorem 2.2, physical pp.45–48, finite coloring proof.)
@@ -4810,8 +4754,7 @@ For fixed M,ε let N→∞ in the integrated inequality. Since τ is finite and 
 tends to U_L and is dominated by L; apply dominated convergence as M→∞. Let ε↓0. This supplies the
 birkhoff-coloring declaration without declaring it again.
 
-*Needs:* §4.2 (finite coloring and signed convergence); §4.1 (pointwise averages, truncated limsups and first
-hits); Mathlib `MeasureTheory.tendsto_integral_of_dominated_convergence`.
+*Needs:* §4.2 (finite coloring and signed convergence); §4.11 (truncated limsups and first hits); Mathlib `MeasureTheory.tendsto_integral_of_dominated_convergence`.
 
 **Finite integrable lower orbit limit**. For measurable nonnegative integrable f on a probability-preserving
 system, the extended liminf of A_(n+1)f is finite almost everywhere, and its finite real representative ℓ is
@@ -4848,8 +4791,7 @@ Set θ=firstOrbitHit(T,−f,−ℓ−ε); it is positive on the invariant conull
 inequality; fixed M, N→∞ removes M²/N. As M→∞, `min(f,M)1_{θ≤M}→f` almost everywhere and is bounded by the
 integrable f. The exceptional complement has measure zero and is ignored throughout.
 
-*Needs:* §4.2 (finite coloring and signed convergence); §4.1 (pointwise averages, truncated limsups and first
-hits); Mathlib `MeasureTheory.integral_map`; Mathlib
+*Needs:* §4.2 (finite coloring and signed convergence); §4.11 (truncated limsups and first hits); Mathlib `MeasureTheory.integral_map`; Mathlib
 `MeasureTheory.tendsto_integral_of_dominated_convergence`.
 
 **Almost-everywhere convergence for nonnegative observables**. For a probability-preserving T and nonnegative
@@ -5738,7 +5680,7 @@ set over digits. Transport almost-everywhere statements through the positive den
 measure.
 
 *Needs:* §4.4 (the gauss map, measure, digits and invariance); §4.6 (cylinder filtrations, exactness and mixing);
-§4.1 (pointwise averages, truncated limsups and first hits).
+§4.1 (pointwise ergodic convergence).
 
 Prove `gauss_word_frequency`. For each positive-digit word w:Fin k→ℕ with k≥1, let
 C_w={y∈(0,1):∀i<k,gaussDigit(y,i)=w_i}. For Lebesgue-almost every x∈(0,1), simultaneously for every such w,
@@ -5749,7 +5691,7 @@ Apply pointwise ergodicity to the measurable finite intersection defining C_w an
 Take the countable common null set over finite words and transport via Gauss/Lebesgue equivalence.
 
 *Needs:* §4.4 (the gauss map, measure, digits and invariance); §4.6 (cylinder filtrations, exactness and mixing);
-§4.1 (pointwise averages, truncated limsups and first hits).
+§4.1 (pointwise ergodic convergence).
 
 Define `khinchinConstant`. Define `K=exp(Σ_{a≥1}log(a)·log(1+1/(a(a+2)))/log` 2). The positive series converges
 by comparison with log(a)/a². This is the exponential of the Gauss integral of log of the first digit; it is
@@ -5815,9 +5757,8 @@ Apply the pointwise ergodic theorem to the integrable logarithmic first-digit ob
 identity and positivity to turn the log average into the logarithm of the geometric mean; exponentiate and
 transport measure.
 
-*Needs:* §4.7 (metric digit laws and logarithmic constants); §4.1 (pointwise averages, truncated limsups and first
-hits); §4.6 (cylinder filtrations, exactness and mixing); §4.4 (the gauss map, measure, digits and
-invariance).
+*Needs:* §4.7 (metric digit laws and logarithmic constants); §4.1 (pointwise ergodic convergence); §4.6
+(cylinder filtrations, exactness and mixing); §4.4 (the gauss map, measure, digits and invariance).
 
 Prove `levy_denominator`. For Lebesgue-almost every x∈(0,1), log((GenContFract.of x).dens N)/N tends to π²/(12
 log 2). The native denominator index is fixed by q_0=1, not shifted to the first fractional digit.
@@ -5827,8 +5768,8 @@ Apply the pointwise ergodic theorem to −log x and use the explicit integral. D
 log-denominator error by N; it tends to zero.
 
 *Needs:* §4.5 (words, matrices and native convergents); §4.7 (metric digit laws and logarithmic constants); §4.1
-(pointwise averages, truncated limsups and first hits); §4.6 (cylinder filtrations, exactness and mixing);
-§4.4 (the gauss map, measure, digits and invariance).
+(pointwise ergodic convergence); §4.6 (cylinder filtrations, exactness and mixing); §4.4 (the gauss map,
+measure, digits and invariance).
 
 **Integrability of logarithmic first digits**. The real function x↦log(gaussDigit(x,0)) is μ_G-integrable,
 with integral equal to the Khinchin logarithmic series. ([Smyth2020](#references) Lesson 9, physical
@@ -6469,7 +6410,7 @@ implies ergodicity (§4.6). Apply `birkhoff_pointwise_ergodic` to S and f.
 - This is Haar-almost-everywhere on X. It makes no assertion about every point u_xΓ or Lebesgue-almost-everywhere on a single horocycle.
 
 *Needs:* §4.9b (`modularQuotient_existsUnique_invariant`, `modular_timeOne_mixing`); §4.6 (mixing implies ergodicity);
-§4.1 (pointwise averages, truncated limsups and first hits); Mathlib `Matrix.SpecialLinearGroup`; Mathlib
+§4.1 (pointwise ergodic convergence); Mathlib `Matrix.SpecialLinearGroup`; Mathlib
 `Matrix.SpecialLinearGroup.map`; Mathlib `QuotientGroup.mk`; Mathlib `QuotientGroup.instTopologicalSpace`;
 Mathlib `borel`.
 
@@ -6506,6 +6447,102 @@ and restricted Lebesgue measure.
 *Needs:* §4.10 (modular homogeneous-space consumers); §4.7 (metric digit laws and logarithmic constants); §4.4 (the
 gauss map, measure, digits and invariance).
 
+### 4.11 Truncated limsups and first hits
+
+The finite real truncation of a possibly infinite Birkhoff limsup and the least positive threshold-crossing length, with their measurability and invariance, on which the colorings of §4.2 run.
+
+Define upperOrbitTruncation. For arbitrary T:Ω→Ω, real f, L≥0 and x, define U_L(T,f,x) as the real value of
+min(limsup over n of ENNReal.ofReal(A_(n+1)f(x)), ENNReal.ofReal L). A_n is native birkhoffAverage real T f n.
+The minimum is finite even before any integrability assertion. ([Sarig2023](#references) Theorem 2.2,
+physical pp.45–48, finite coloring proof.)
+
+Its basic API consists of these facts.
+
+- For L≥0 the total real value lies between 0 and L.
+- It is measurable when T and f are measurable.
+- If f≥0 pointwise, the truncation is strictly invariant under T.
+
+Take the extended-nonnegative limsup along positive averaging lengths, truncate in ENNReal, then take its real
+value.
+
+**Checks.**
+
+- For f=0 and L≥0, U_L=0.
+
+- For f=constant c≥0, U_L=constant min(c,L); in particular c=3,L=2 gives 2.
+
+- For Ω=natural, T(k)=k+1, f(k)=k and L≥0, U_L(0)=L, although the untruncated limsup is infinite.
+
+*Needs:* Mathlib `birkhoffAverage`.
+
+Prove upperOrbitTruncation_bounds. For L≥0 and all T,f,x, 0≤U_L(T,f,x)≤L. ([Sarig2023](#references)
+Theorem 2.2, physical pp.45–48, finite coloring proof.)
+
+*Needs:* §4.11 (truncated limsups and first hits).
+
+Prove upperOrbitTruncation_measurable. For measurable T and measurable real f, U_L(T,f,·) is measurable for
+every L≥0. ([Sarig2023](#references) Theorem 2.2, physical pp.45–48, finite coloring proof.)
+
+Every finite orbit average is measurable by finite sums and measurable iterates. Write the limsup as the
+countable infimum of countable suprema, then compose with minimum and ENNReal.toReal on its bounded range.
+
+*Needs:* §4.11 (truncated limsups and first hits); Mathlib `birkhoffAverage`.
+
+Prove upperOrbitTruncation_comp. If f≥0 pointwise, then U_L(T,f,Tx)=U_L(T,f,x) for all x and L≥0.
+([Sarig2023](#references) Theorem 2.2, physical pp.45–48, finite coloring proof.)
+
+One route uses A_(n+1)f(x)=f(x)/(n+1)+n/(n+1) A_n f(Tx). For nonnegative averages and finite f(x), the extended limsup is
+unchanged by the vanishing additive term and factor tending to one; handle infinite limsup by arbitrary finite
+lower thresholds. Apply finite truncation.
+
+**Checks.**
+
+- The assertion is strict pointwise invariance; no almost-everywhere replacement is passed to
+  MeasurableSpace.invariants.
+
+*Needs:* §4.11 (truncated limsups and first hits).
+
+Define firstOrbitHit. For an endomap T:Ω→Ω and real-valued f,c:Ω→real, define τ(T,f,c,x) as the least
+positive natural n with A_n f(x)>c(x), and 0 if no such n exists. It depends on no measure.
+([Sarig2023](#references) Theorem 2.2, physical pp.45–48, finite coloring proof.)
+
+Its basic API consists of these facts.
+
+- The sentinel is positive exactly when some positive averaging length crosses the threshold strictly.
+- At a positive sentinel value the corresponding average is strictly above the threshold.
+- For measurable T,f,c, the natural-valued sentinel is measurable.
+
+*Needs:* the well-ordering of positive natural lengths when the crossing set is nonempty and the zero sentinel
+otherwise.
+
+**Checks.**
+
+- For f=constant 2 and c=constant 1, τ=1.
+
+- For f=constant 2 and c=constant 2, τ=0; strict inequality matters.
+
+- On Bool with T negation, f(false)=0,f(true)=4,c=constant 1, τ(false)=2 and τ(true)=1.
+
+*Needs:* Mathlib `birkhoffAverage`.
+
+Prove firstOrbitHit_pos_iff. τ(T,f,c,x)>0 iff ∃n≥1, A_n f(x)>c(x). ([Sarig2023](#references) Theorem 2.2,
+physical pp.45–48, finite coloring proof.)
+
+*Needs:* §4.11 (truncated limsups and first hits).
+
+Prove firstOrbitHit_average. If τ(T,f,c,x)>0, A_τ(x) f(x)>c(x). ([Sarig2023](#references) Theorem 2.2,
+physical pp.45–48, finite coloring proof.)
+
+*Needs:* §4.11 (truncated limsups and first hits).
+
+Prove firstOrbitHit_measurable. For measurable T,f,c, τ(T,f,c,·) is measurable. ([Sarig2023](#references)
+Theorem 2.2, physical pp.45–48, finite coloring proof.)
+
+For n≥1, {τ=n} is {A_n>c} minus the finite union of earlier crossing sets. The zero fiber is the complement of
+the countable union of crossing sets; use the countable discrete Borel structure of natural numbers.
+
+*Needs:* §4.11 (truncated limsups and first hits); Mathlib `birkhoffAverage`.
+
 ### Examples
 
 For T=id and f≡c, all positive-length averages equal c. The upper truncation at L is
@@ -6514,7 +6551,7 @@ the orbit at zero diverges, so the canonical real limit is zero while its nonneg
 upper truncation is L. A first-hit selector with threshold c−ε for a constant c and ε>0
 returns one. A zero-valued hit selector in the greedy coloring produces red singletons:
 M=2,N=3 gives three singleton red blocks, rather than an empty blue loop. These examples
-fix the finite defaults used in §§4.1–4.3. The identity map with Dirac probability at zero
+fix the finite defaults used in §§4.1–4.3 and 4.11. The identity map with Dirac probability at zero
 is both strongly mixing and exact: every event has mass zero or one. Thus neither
 definition should impose a nonatomicity hypothesis.
 
@@ -7062,11 +7099,11 @@ Arithmetic applications may consume Hardy–Ramanujan and Erdős–Kac as probab
 
 ## Scope and ownership
 
-This roadmap owns additive arithmetic predicates and their prime-power representations, arithmetic specializations of empirical laws, growing-prime probabilistic comparisons, asymptotic equidistribution and its Fourier criteria, reduced-rational approximation and the GCD-graph method, mass transference, pointwise ergodic convergence, the Gauss system, and the specified multiplicative statistics. It also owns the homogeneous-dynamics inputs of Layer 4 (the unimodularity of a group with a lattice and the uniqueness of the invariant probability on its quotient, the `ContRepresentation` packaging of Mathlib's domain action on Lᵖ for a measure-preserving group action, Howe–Moore vanishing of matrix coefficients, Moore ergodicity, the finite covolume of SL₂(ℤ) and Mahler's compactness criterion, §§4.9a–4.9b), their concrete number-theoretic applications, and finite-label Shannon entropy (§5.1a).
+This roadmap owns additive arithmetic predicates and their prime-power representations, arithmetic specializations of empirical laws, growing-prime probabilistic comparisons, asymptotic equidistribution and its Fourier criteria, the single-scale inverse theorems for Weyl sums of polynomial phases (§2.5a), reduced-rational approximation and the GCD-graph method, mass transference, pointwise ergodic convergence, the Gauss system, and the specified multiplicative statistics. It also owns the homogeneous-dynamics inputs of Layer 4 (the unimodularity of a group with a lattice and the uniqueness of the invariant probability on its quotient, the `ContRepresentation` packaging of Mathlib's domain action on Lᵖ for a measure-preserving group action, Howe–Moore vanishing of matrix coefficients, Moore ergodicity, the finite covolume of SL₂(ℤ) and Mahler's compactness criterion, §§4.9a–4.9b), their concrete number-theoretic applications, and finite-label Shannon entropy (§5.1a).
 
 Mathlib supplies `ArithmeticFunction`, `cardDistinctFactors` (ω), `cardFactors` (Ω), native continued fractions and positional digits, Haar measure on circles and tori, Gaussian measures and weak convergence. Tau Ceti supplies `Probability.empiricalMeasure`, Gaussian centered moments, conditional-expectation and martingale tools, and mean ergodic convergence. These are prerequisites. The pointwise theorem in §4.1 applies to every integrable observable; the existing L2 mean theorem and its L1 consequence under an L2 hypothesis supply a different statement. Moment convergence to a determinate law, including the Gaussian specialization used in §1.5, belongs to RandomMatrices §3.2, with its reusable tightness and uniform-integrability machinery (the shared-foundations contract of FreeProbability).
 
-Generic arithmetic functions, summation and Dirichlet series remain with Mathlib, Tau Ceti and [ArithmeticDirichletSeries](../../Completed/ArithmeticDirichletSeries/README.md) (Export contract). AnalyticNumberTheoryPartI §§0.19, 0.21 owns reciprocal-prime estimates, §1.5 Dirichlet-polynomial mean squares, and §§3.18, 3.33 pretentious distance and Halász estimates; §§3.12a, 3.32, 3.41 supply analytic counts for the restricted squarefree family. The stronger analytic inputs are mathematical targets in §§0.13, 3.7, 5.1 and 5.2. The finite van der Corput estimate and the entropy-decrement argument belong here. DiophantineApproximationAndTranscendence §0.6 owns BadlyApproximable; this roadmap owns its characterization by bounded native partial denominators. Quotients by discrete subgroups, their invariant probabilities, Howe–Moore, Moore ergodicity and Mahler's criterion are the targets of §§4.9a–4.9b. The quotient measure of a closed subgroup with matching modular characters, its uniqueness under the unfolding identity, its scaling law and the inversion between the two coset conventions are AnalyticNumberTheoryPartII §5.3k, of which §4.9a states only the normalized lattice case: a group with a lattice is unimodular, and the invariant probability on its quotient is unique. The action of the domain-action group `Gᵈᵐᵃ` on `Lp` for an action of G by measure-preserving maps, with its almost-everywhere formula, isometry, action laws and joint continuity, is Mathlib's (`Mathlib/MeasureTheory/Function/LpSpace/DomAct/Basic.lean` and `DomAct/Continuous.lean`), and the left regular representation of a group on Lᵖ of a left-invariant measure is Tau Ceti's `MeasureTheory.Measure.leftRegular`; §4.9a packages the domain action of an arbitrary measure-preserving action as a `ContRepresentation` at every p≥1, with its strong continuity for continuous actions, and GeometryOfNumbersAndQuadraticArithmetic §4.2 consumes that packaging. The Cartan, Iwasawa and KAK decompositions and restricted roots they use, including the Cartan datum of a connected semisimple group with finite centre, come from RepresentationTheory/LieGroups Layer 9. IntegralLattices concerns integral quadratic and bilinear lattices. Möbius orthogonality to nilsequences is outside this roadmap. General Chowla and Sarnak are conjectures, not conclusions of Layer 5.
+Generic arithmetic functions, summation and Dirichlet series remain with Mathlib, Tau Ceti and [ArithmeticDirichletSeries](../../Completed/ArithmeticDirichletSeries/README.md) (Export contract). AnalyticNumberTheoryPartI §§0.19, 0.21 owns reciprocal-prime estimates, §1.5 Dirichlet-polynomial mean squares, and §§3.18, 3.33 pretentious distance and Halász estimates; §§3.12a, 3.32, 3.41 supply analytic counts for the restricted squarefree family. The stronger analytic inputs are mathematical targets in §§0.13, 3.7, 5.1 and 5.2. The finite van der Corput estimate and the entropy-decrement argument belong here. ExplicitZetaBounds Layer 4 owns the derivative tests and the A-process with numerical constants for smooth phases; §2.5a concerns polynomial phases, with bounds polynomial in δ and constants depending only on the degree, and states no derivative test. Single-scale equidistribution for Lipschitz test functions is not part of §2.5a. DiophantineApproximationAndTranscendence §0.6 owns BadlyApproximable; this roadmap owns its characterization by bounded native partial denominators. Quotients by discrete subgroups, their invariant probabilities, Howe–Moore, Moore ergodicity and Mahler's criterion are the targets of §§4.9a–4.9b. The quotient measure of a closed subgroup with matching modular characters, its uniqueness under the unfolding identity, its scaling law and the inversion between the two coset conventions are AnalyticNumberTheoryPartII §5.3k, of which §4.9a states only the normalized lattice case: a group with a lattice is unimodular, and the invariant probability on its quotient is unique. The action of the domain-action group `Gᵈᵐᵃ` on `Lp` for an action of G by measure-preserving maps, with its almost-everywhere formula, isometry, action laws and joint continuity, is Mathlib's (`Mathlib/MeasureTheory/Function/LpSpace/DomAct/Basic.lean` and `DomAct/Continuous.lean`), and the left regular representation of a group on Lᵖ of a left-invariant measure is Tau Ceti's `MeasureTheory.Measure.leftRegular`; §4.9a packages the domain action of an arbitrary measure-preserving action as a `ContRepresentation` at every p≥1, with its strong continuity for continuous actions, and GeometryOfNumbersAndQuadraticArithmetic §4.2 consumes that packaging. The Cartan, Iwasawa and KAK decompositions and restricted roots they use, including the Cartan datum of a connected semisimple group with finite centre, come from RepresentationTheory/LieGroups Layer 9. IntegralLattices concerns integral quadratic and bilinear lattices. Möbius orthogonality to nilsequences is outside this roadmap. General Chowla and Sarnak are conjectures, not conclusions of Layer 5.
 
 The finite weighted sums and exact remainder formulas specialize native counting, CRT and empirical-measure declarations; their generic counting and probability theorems are consumed under the pinned names below. The stronger summed rough-number, restricted Dirichlet, long-mean, high-twist Liouville, modulated short-sum, prime fourth-moment and divisor-bounded-mean statements are owned in §§0.13, 3.7, 5.1–5.2. These strengthen the generic mean-square and Halász inputs rather than treating those inputs as the desired conclusions. The sieve targets concern the full smooth/rough decomposition and arbitrary bounded prime phases; no smaller prime family is selected.
 
@@ -7086,7 +7123,7 @@ For distribution limits consume `ProbabilityMeasure.tendsto_iff_forall_integral_
 
 For §5.2 consume `DirichletCharacter.LSeries_eulerProduct_exp_log` in `Mathlib/NumberTheory/EulerProduct/DirichletLSeries.lean`, and `DirichletCharacter.LFunction_eq_LSeries`, `DirichletCharacter.LFunctionTrivChar_eq_mul_riemannZeta` and `DirichletCharacter.differentiableAt_LFunction` in `Mathlib/NumberTheory/LSeries/DirichletContinuation.lean`. The Euler product and series comparison require Re s>1; the principal-character formula is used off s=1. `DirichletCharacter.LFunction_ne_zero_of_one_le_re` in `Mathlib/NumberTheory/LSeries/Nonvanishing.lean` requires Re s≥1 and either a nonprincipal character or s≠1. Compact-height bounds extend the reciprocal through the principal pole by zero. These inputs supply no quantitative estimate over a growing height interval.
 
-For tori consume native continuous Fourier characters, density of trigonometric polynomials and their integrals against the Haar probability fixed above. The native irrational-circle dense-orbit/ergodicity results (`AddCircle.denseRange_zsmul_iff`, `AddCircle.ergodic_add_left`) and expanding-circle ergodicity are used for their exact hypotheses. General sequence equidistribution and canonical digit-frequency transport are developed above.
+For tori consume native continuous Fourier characters, density of trigonometric polynomials and their integrals against the Haar probability fixed above. For §2.5a consume `fourier`, the circle norm `UnitAddCircle.norm_eq`, `geom_sum_eq`, `Real.mul_abs_le_abs_sin` and `add_pow`. The native irrational-circle dense-orbit/ergodicity results (`AddCircle.denseRange_zsmul_iff`, `AddCircle.ergodic_add_left`) and expanding-circle ergodicity are used for their exact hypotheses. General sequence equidistribution and canonical digit-frequency transport are developed above.
 
 For metric approximation consume Borel–Cantelli, the native additive well-approximable circle sets and their zero–one theorem, native Hausdorff measure/dimension and bounded variation. For dynamics consume `MeasurableSpace.invariants`, `MeasureTheory.condExp`, change of variables under measure preservation, measurable representatives and native conditional-expectation convergence along filtrations and decreasing sigma-algebras. The existing Tau Ceti mean theorem identifies the invariant L2 projection; Layer 4 extends the pointwise and L1 conclusions to arbitrary integrable real functions. Native `GenContFract.IntFractPair.stream`, `GenContFract.of`, `nums`, `dens` and their recurrence/nontermination bounds supply the continued-fraction carrier; no second carrier is constructed.
 
@@ -7100,7 +7137,7 @@ For homogeneous dynamics consume the quotient topology, left action and open quo
 
 `TauCeti.MeasureTheory.condExp_ae_eq_integral_of_forall_zero_or_one`, in `TauCeti/MeasureTheory/Function/ConditionalExpectation.lean`, identifies conditional expectation on a trivial sub-σ-algebra for an integrable observable in a complete normed real vector space. `MeasureTheory.tendsto_eLpNorm_condExp_iInf`, in `TauCeti/Probability/Martingale/Convergence.lean`, gives L¹ convergence along decreasing sub-σ-algebras below the ambient one, for a finite measure. In Layer 4 the measure is a probability and the functions are real indicators; these declarations give the constant-tail and reverse-L¹ inputs directly.
 
-`ContRepresentation.IsUnitary`, `ContRepresentation.isUnitary_iff_norm_map` and `ContRepresentation.IsUnitary.norm_inner_map_le`, in `TauCeti/RepresentationTheory/Continuous/Unitary/Basic.lean`, and `ContRepresentation.IsUnitary.continuous_apply_prod`, in `TauCeti/RepresentationTheory/Continuous/Unitary/StronglyContinuous.lean`, supply unitarity, coefficient bounds and joint continuity for §4.9a. `MeasureTheory.Measure.leftRegular`, in `TauCeti/RepresentationTheory/Continuous/LeftRegular.lean`, is the left regular representation g↦(f↦f(g⁻¹·)) on `Lp E p μ`, for a group G with measurable multiplication, a left-invariant μ, a normed module E over a normed ring and 1≤p. It is unitary for p=2 when E is an inner product space over ℝ or ℂ (`MeasureTheory.Measure.isUnitary_leftRegular`), and it is strongly continuous (`MeasureTheory.Measure.continuous_leftRegular_apply`) when G is a topological group with its Borel σ-algebra, μ is locally finite and inner regular on finite-measure sets by compact sets, and p≠∞. The packaging of §4.9a agrees with it when the group acts on itself by left multiplication. `ZLattice.prod_successiveMin_le_covolume_of_two_pow_finrank_le`, in `TauCeti/NumberTheory/GeometryOfNumbers/MinkowskiSecond.lean`, `ZLattice.exists_linearIndependent_gauge_eq_successiveMin`, in `TauCeti/Algebra/Module/ZLattice/SuccessiveMinima.lean`, and `ZLattice.exists_basis_gauge_le_max_one_mul`, in `TauCeti/Algebra/Module/ZLattice/GaugeBasis.lean`, supply Minkowski's second theorem and reduced bases for Mahler's criterion in §4.9b.
+`ContRepresentation.IsUnitary`, `ContRepresentation.isUnitary_iff_norm_map` and `ContRepresentation.IsUnitary.norm_inner_map_le`, in `TauCeti/RepresentationTheory/Continuous/Unitary/Basic.lean`, and `ContRepresentation.IsUnitary.continuous_apply_prod`, in `TauCeti/RepresentationTheory/Continuous/Unitary/StronglyContinuous.lean`, supply unitarity, coefficient bounds and joint continuity for §4.9a. `MeasureTheory.Measure.leftRegular`, in `TauCeti/RepresentationTheory/Continuous/LeftRegular/Basic.lean`, is the left regular representation g↦(f↦f(g⁻¹·)) on `Lp E p μ`, for a group G with measurable multiplication, a left-invariant μ, a normed module E over a normed ring and 1≤p. It is unitary for p=2 when E is an inner product space over ℝ or ℂ (`MeasureTheory.Measure.isUnitary_leftRegular`), and it is strongly continuous (`MeasureTheory.Measure.continuous_leftRegular_apply`) when G is a topological group with its Borel σ-algebra, μ is locally finite and inner regular on finite-measure sets by compact sets, and p≠∞. The packaging of §4.9a agrees with it when the group acts on itself by left multiplication. `ZLattice.prod_successiveMin_le_covolume_of_two_pow_finrank_le`, in `TauCeti/NumberTheory/GeometryOfNumbers/MinkowskiSecond.lean`, `ZLattice.exists_linearIndependent_gauge_eq_successiveMin`, in `TauCeti/Algebra/Module/ZLattice/SuccessiveMinima.lean`, and `ZLattice.exists_basis_gauge_le_max_one_mul`, in `TauCeti/Algebra/Module/ZLattice/GaugeBasis.lean`, supply Minkowski's second theorem and reduced bases for Mahler's criterion in §4.9b.
 
 ### From TauCetiRoadmap.ArithmeticDirichletSeries
 

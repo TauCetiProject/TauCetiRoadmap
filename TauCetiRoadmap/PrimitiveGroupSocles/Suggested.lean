@@ -7,11 +7,12 @@ public import TauCeti.LinearAlgebra.AffineSpace.AffineEquiv
 /-!
 # Socles of primitive permutation groups: target signatures
 
-The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
-theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the few
-definitions, all with real bodies, that those statements need: the base-point bijection of a
-regular action and the action of the affine group `V ≃ᵃ[K] V` on `V`. Every other target, with
-its API and its Checks, is specified in `README.md` only; in particular the affine
+The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline theorems
+against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the few definitions that
+those statements need. Three have real bodies: the base-point bijection of a regular action, the
+subaction on the points other than a point fixed by the whole group, and the action of the affine
+group `P ≃ᵃ[K] P` on an affine space `P`. Every other target, with its API and its Checks, is
+specified in `README.md` only; in particular the affine
 representation of README 3.3 appears here only through `exists_affine_of_regular_normal`.
 
 Minimal normal subgroups, the socle and almost simple groups belong to the FiniteGroupInvariants
@@ -100,6 +101,47 @@ theorem centralizer_eq_bot_of_isPreprimitive (H : Subgroup (Equiv.Perm Ω)) [IsP
 
 end Regular
 
+/-! ### Groups of automorphisms acting on the nonidentity elements (README 1.3, 1.4) -/
+
+section Automorphisms
+
+/-- For a group acting on a type and a point fixed by every element of the group, the other
+points form a subaction (README 1.3). -/
+def complFixedPoint (M : Type*) {X : Type*} [Group M] [MulAction M X] (x : X)
+    (hx : ∀ g : M, g • x = x) : SubMulAction M X where
+  carrier := {y | y ≠ x}
+  smul_mem' g _ hy h := hy (smul_left_cancel g (h.trans (hx g).symm))
+
+/-- The nonidentity elements of a group `N`, as a subaction for a group `H` of automorphisms of
+`N` (README 1.3): the case of `complFixedPoint` for the point `1`. -/
+abbrev nonidentity {N : Type*} [Group N] (H : Subgroup (MulAut N)) : SubMulAction H N :=
+  complFixedPoint H (1 : N) fun g => smul_one g
+
+/-- A finite group whose automorphisms are transitive on its nonidentity elements is elementary
+abelian (README 1.4). -/
+theorem exists_prime_pow_eq_one_of_forall_exists_mulAut {N : Type*} [Group N] [Finite N]
+    (h : ∀ m n : N, m ≠ 1 → n ≠ 1 → ∃ f : MulAut N, f m = n) :
+    IsMulCommutative N ∧ ∃ p : ℕ, p.Prime ∧ ∀ n : N, n ^ p = 1 := sorry
+
+/-- A group with at least four elements and a group of automorphisms that is 2-transitive on
+its nonidentity elements has exponent two (README 1.4). -/
+theorem sq_eq_one_of_two_pretransitive_mulAut {N : Type*} [Group N] (H : Subgroup (MulAut N))
+    [IsMultiplyPretransitive H (nonidentity H) 2] (hN : 4 ≤ ENat.card N) (n : N) :
+    n ^ 2 = 1 := sorry
+
+/-- A group with at least four elements and a group of automorphisms that is 3-transitive on
+its nonidentity elements has exactly four elements (README 1.4). -/
+theorem natCard_eq_four_of_three_pretransitive_mulAut {N : Type*} [Group N]
+    (H : Subgroup (MulAut N)) [IsMultiplyPretransitive H (nonidentity H) 3]
+    (hN : 4 ≤ ENat.card N) : Nat.card N = 4 := sorry
+
+/-- A group with at least four elements and a group of automorphisms that is primitive on its
+nonidentity elements has exponent two (README 1.4). -/
+theorem sq_eq_one_of_isPreprimitive_mulAut {N : Type*} [Group N] (H : Subgroup (MulAut N))
+    [IsPreprimitive H (nonidentity H)] (hN : 4 ≤ ENat.card N) (n : N) : n ^ 2 = 1 := sorry
+
+end Automorphisms
+
 /-! ## Layer 2: the socle of a primitive group -/
 
 section Socle
@@ -111,28 +153,52 @@ which owns the definition and its API. -/
 def IsMinimalNormal (N : Subgroup G) : Prop :=
   N.Normal ∧ N ≠ ⊥ ∧ ∀ M ≤ N, M.Normal → M = ⊥ ∨ M = N
 
-/-- A minimal normal subgroup of a faithful primitive group is transitive, and its centralizer
-is semiregular (README 2.1). -/
-theorem IsMinimalNormal.isPretransitive [FaithfulSMul G Ω] [IsPreprimitive G Ω] {K : Subgroup G}
-    (hK : IsMinimalNormal K) :
-    IsPretransitive K Ω ∧ IsCancelSMul (centralizer (K : Set G)) Ω := sorry
+/-- A minimal normal subgroup of a faithful quasi-primitive group is transitive (README 2.1). -/
+theorem IsMinimalNormal.isPretransitive [FaithfulSMul G Ω] [IsQuasiPreprimitive G Ω]
+    {K : Subgroup G} (hK : IsMinimalNormal K) : IsPretransitive K Ω := sorry
 
-/-- A commutative minimal normal subgroup of a faithful primitive group is regular, equal to
-its own centralizer, and the only minimal normal subgroup (README 2.2). -/
-theorem IsMinimalNormal.regular_of_commutative [FaithfulSMul G Ω] [IsPreprimitive G Ω]
+/-- The centralizer of a minimal normal subgroup of a faithful quasi-primitive group is
+semiregular (README 2.1). -/
+theorem IsMinimalNormal.isCancelSMul_centralizer [FaithfulSMul G Ω] [IsQuasiPreprimitive G Ω]
+    {K : Subgroup G} (hK : IsMinimalNormal K) : IsCancelSMul (centralizer (K : Set G)) Ω := sorry
+
+/-- A commutative minimal normal subgroup of a faithful quasi-primitive group is regular, equal
+to its own centralizer, and the only minimal normal subgroup (README 2.2). -/
+theorem IsMinimalNormal.regular_of_commutative [FaithfulSMul G Ω] [IsQuasiPreprimitive G Ω]
     {K : Subgroup G} (hK : IsMinimalNormal K) [IsMulCommutative K] :
     IsCancelSMul K Ω ∧ centralizer (K : Set G) = K ∧
       ∀ L : Subgroup G, IsMinimalNormal L → L = K := sorry
 
-/-- A faithful primitive group with two distinct minimal normal subgroups `K` and `L`: each is
-the centralizer of the other, both are regular and nonabelian, they are isomorphic, and there is
-no third (README 2.2; Dixon–Mortimer, Theorem 4.3B). -/
-theorem IsMinimalNormal.eq_centralizer_of_ne [FaithfulSMul G Ω] [IsPreprimitive G Ω]
+/-- In a faithful quasi-primitive group with two distinct minimal normal subgroups `K` and `L`,
+each is the centralizer of the other (README 2.2; Dixon–Mortimer, Theorem 4.3B, for
+primitive groups). The statement for `K` is this one with the two subgroups exchanged. -/
+theorem IsMinimalNormal.eq_centralizer_of_ne [FaithfulSMul G Ω] [IsQuasiPreprimitive G Ω]
     {K L : Subgroup G} (hK : IsMinimalNormal K) (hL : IsMinimalNormal L) (hKL : K ≠ L) :
-    L = centralizer (K : Set G) ∧ K = centralizer (L : Set G) ∧
-      IsCancelSMul K Ω ∧ IsCancelSMul L Ω ∧ ¬ IsMulCommutative K ∧ ¬ IsMulCommutative L ∧
-      Nonempty (K ≃* L) ∧
-      ∀ M : Subgroup G, IsMinimalNormal M → M = K ∨ M = L := sorry
+    L = centralizer (K : Set G) := sorry
+
+/-- Each of two distinct minimal normal subgroups of a faithful quasi-primitive group is
+semiregular; it is transitive by `IsMinimalNormal.isPretransitive` (README 2.2). -/
+theorem IsMinimalNormal.isCancelSMul_of_ne [FaithfulSMul G Ω] [IsQuasiPreprimitive G Ω]
+    {K L : Subgroup G} (hK : IsMinimalNormal K) (hL : IsMinimalNormal L) (hKL : K ≠ L) :
+    IsCancelSMul K Ω := sorry
+
+/-- Neither of two distinct minimal normal subgroups of a faithful quasi-primitive group is
+commutative (README 2.2). -/
+theorem IsMinimalNormal.not_isMulCommutative_of_ne [FaithfulSMul G Ω] [IsQuasiPreprimitive G Ω]
+    {K L : Subgroup G} (hK : IsMinimalNormal K) (hL : IsMinimalNormal L) (hKL : K ≠ L) :
+    ¬ IsMulCommutative K := sorry
+
+/-- A faithful quasi-primitive group has at most two minimal normal subgroups (README 2.2). -/
+theorem IsMinimalNormal.eq_or_eq_of_ne [FaithfulSMul G Ω] [IsQuasiPreprimitive G Ω]
+    {K L : Subgroup G} (hK : IsMinimalNormal K) (hL : IsMinimalNormal L) (hKL : K ≠ L)
+    {M : Subgroup G} (hM : IsMinimalNormal M) : M = K ∨ M = L := sorry
+
+/-- Two distinct minimal normal subgroups `K` and `L` of a faithful quasi-primitive group are
+isomorphic: for each base point `a` there is an isomorphism sending `k` to the element of `L`
+that moves `a` to `k⁻¹ • a` (README 2.2). -/
+theorem IsMinimalNormal.exists_mulEquiv_of_ne [FaithfulSMul G Ω] [IsQuasiPreprimitive G Ω]
+    {K L : Subgroup G} (hK : IsMinimalNormal K) (hL : IsMinimalNormal L) (hKL : K ≠ L) (a : Ω) :
+    ∃ e : K ≃* L, ∀ k : K, (e k : G) • a = (k : G)⁻¹ • a := sorry
 
 end Socle
 
@@ -142,11 +208,18 @@ section Affine
 
 variable (K : Type*) [Ring K] (V : Type*) [AddCommGroup V] [Module K V]
 
-/-- The affine group `V ≃ᵃ[K] V` acts on `V` by evaluation (README 3.1). -/
-instance applyMulAction : MulAction (V ≃ᵃ[K] V) V where
-  smul g v := g v
+/-- The affine group `P ≃ᵃ[K] P` of an affine space `P` over `V` acts on `P` by evaluation
+(README 3.1). The case `P = V` is the action of `V ≃ᵃ[K] V` on `V`. -/
+instance applyMulAction (P : Type*) [AddTorsor V P] : MulAction (P ≃ᵃ[K] P) P where
+  smul g x := g x
   one_smul _ := rfl
   mul_smul _ _ _ := rfl
+
+/-- The translations of an affine space are a regular subgroup of its affine group: they are
+transitive and free (README 3.1). -/
+theorem regular_range_constVAddHom (P : Type*) [AddTorsor V P] :
+    IsPretransitive (AffineEquiv.constVAddHom K P).range P ∧
+      IsCancelSMul (AffineEquiv.constVAddHom K P).range P := sorry
 
 /-- In the affine group, the translations and the stabilizer of `0` are complements
 (README 3.1). -/
@@ -177,18 +250,19 @@ theorem isMultiplyPretransitive_two_affineEquiv (K : Type*) [DivisionRing K] (V 
 theorem isMultiplyPretransitive_three_affineEquiv_zmod_two (V : Type*) [AddCommGroup V]
     [Module (ZMod 2) V] : IsMultiplyPretransitive (V ≃ᵃ[ZMod 2] V) V 3 := sorry
 
-/-- Tau Ceti's one-dimensional affine group `F ⋊ Fˣ` of a field is the affine group of `F` as a
-vector space over itself, compatibly with the two actions on `F` (README 3.1). -/
-theorem exists_affineGroup_mulEquiv_affineEquiv (F : Type*) [Field F] :
+/-- Tau Ceti's one-dimensional affine group `F ⋊ Fˣ` of a commutative ring is the affine group
+of `F` as a module over itself, compatibly with the two actions on `F` (README 3.1). -/
+theorem exists_affineGroup_mulEquiv_affineEquiv (F : Type*) [CommRing F] :
     ∃ e : TauCeti.AffineGroup F ≃* (F ≃ᵃ[F] F), ∀ (g : TauCeti.AffineGroup F) (x : F),
       e g x = g • x := sorry
 
 /-- **Recognition of affine groups** (README 3.3). A faithful permutation group with a regular
-normal subgroup `N` that is abelian of prime exponent `p` is, in coordinates, a group of affine
-transformations of a vector space over `𝔽_p` in which `N` is the group of all translations. -/
+normal subgroup `N` that is abelian with `n ^ p = 1` for all `n` is, in coordinates, a group of
+affine transformations of a module over `ZMod p` in which `N` is the group of all translations.
+For `p` prime the module is a vector space over `𝔽_p`; primality is not needed. -/
 theorem exists_affine_of_regular_normal {G : Type*} [Group G] {Ω : Type u} [MulAction G Ω]
     [Nonempty Ω] [FaithfulSMul G Ω] (N : Subgroup G) [N.Normal] [IsPretransitive N Ω]
-    [IsCancelSMul N Ω] [IsMulCommutative N] (p : ℕ) [Fact p.Prime] (hp : ∀ n : N, n ^ p = 1) :
+    [IsCancelSMul N Ω] [IsMulCommutative N] (p : ℕ) (hp : ∀ n : N, n ^ p = 1) :
     ∃ (V : Type u) (_ : AddCommGroup V) (_ : Module (ZMod p) V) (f : Ω ≃ V)
       (φ : G →* (V ≃ᵃ[ZMod p] V)),
       Function.Injective φ ∧ (∀ (g : G) (x : Ω), f (g • x) = φ g (f x)) ∧
@@ -196,7 +270,8 @@ theorem exists_affine_of_regular_normal {G : Type*} [Group G] {Ω : Type u} [Mul
 
 /-- **Recognition over `ℤ`** (README 3.3). A faithful permutation group with a commutative
 regular normal subgroup `N` is a group of affine transformations of an additive group in which
-`N` is the group of all translations; no prime is involved. -/
+`N` is the group of all translations; no modulus is involved. This is
+`exists_affine_of_regular_normal` for `p = 0`, since `ZMod 0` is `ℤ` and `n ^ 0 = 1`. -/
 theorem exists_affine_int_of_regular_normal {G : Type*} [Group G] {Ω : Type u} [MulAction G Ω]
     [Nonempty Ω] [FaithfulSMul G Ω] (N : Subgroup G) [N.Normal] [IsPretransitive N Ω]
     [IsCancelSMul N Ω] [IsMulCommutative N] :

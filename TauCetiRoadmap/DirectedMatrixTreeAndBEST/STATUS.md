@@ -1,0 +1,36 @@
+<!--tauceti-status:v1 {"roadmap":"DirectedMatrixTreeAndBEST","to_sha":"1bdd5e16ef6a897e8ad9b7de873fcd610f6d9515","ts":"2026-12-22T04:43:58Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"2.4: sum_arborescenceSum_eq_coeff_charpoly and card_mul_arborescenceSum_eq_prod_roots (characteristic-polynomial forms)","state":"partial"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","remaining":"card_isDeBruijn_initial (prescribed initial block) and 5.3, the eigenvalue form card_mul_card_isEulerianCircuit_head_eq_prod_roots","state":"partial"}],"readme_sha":"3d2eedb1ec264811c50236e338533e0bf9b8228b2eec98530e2d19d8cd47c3a6","roadmap":"DirectedMatrixTreeAndBEST","to_sha":"1bdd5e16ef6a897e8ad9b7de873fcd610f6d9515"}-->
+# Status: DirectedMatrixTreeAndBEST
+
+This file documents the status of the DirectedMatrixTreeAndBEST roadmap up until `1bdd5e1` (2026-12-22T04:43:58Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** All five headline theorems are proved: the directed matrix-tree theorem, the Markov chain tree theorem, Euler's criterion, the BEST theorem and the de Bruijn count. Layers 1, 3 and 4 are done. Layers 2 and 5 are partial because the revised README adds three targets that have not begun: the characteristic-polynomial form of the matrix-tree theorem, the eigenvalue form of the BEST theorem, and the count of de Bruijn sequences with a prescribed initial block.
+
+### Named results
+
+- **The directed matrix-tree theorem (Tutte)** — over any commutative ring, deleting the row and column of `r` from the out-degree Laplacian leaves a matrix whose determinant is the weighted sum of the spanning arborescences converging to `r`. No connectivity is assumed ([`det_submatrix_outLaplacian`](https://taucetiproject.org/docs/TauCeti/Combinatorics/WeightedDigraph/MatrixTree.html#TauCeti.det_submatrix_outLaplacian)), and the adjugate form is also proved ([`adjugate_outLaplacian`](https://taucetiproject.org/docs/TauCeti/Combinatorics/WeightedDigraph/MatrixTree.html#TauCeti.adjugate_outLaplacian)).
+- **The Markov chain tree theorem** — the stationary probability vectors of an irreducible stochastic matrix are exactly its normalised vector of arborescence sums ([`stationary_iff_eq_arborescenceSum_div`](https://taucetiproject.org/docs/TauCeti/Combinatorics/WeightedDigraph/MarkovChainTree.html#TauCeti.stationary_iff_eq_arborescenceSum_div)). The same holds for an irreducible Q-matrix, the generator of a continuous-time chain ([`IsQMatrix.stationary_iff_eq_arborescenceSum_div`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/StationaryLaw.html#Matrix.IsQMatrix.stationary_iff_eq_arborescenceSum_div)).
+- **Euler's criterion for directed multigraphs (Good)** — on a nonempty vertex type, an arrow family has an Eulerian circuit exactly when it is balanced and its vertices of positive out-degree are joined by zigzags ([`exists_isEulerianCircuit_iff`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Network/Eulerian/Criterion.html#TauCeti.exists_isEulerianCircuit_iff)).
+- **The BEST theorem (van Aardenne-Ehrenfest and de Bruijn)** — in a balanced arrow family with positive out-degrees, the Eulerian circuits beginning with a given arrow out of `s` number the arborescences converging to `s` times `∏ (outdeg v − 1)!` ([`card_isEulerianCircuit_head_eq`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Network/Eulerian/BEST.html#TauCeti.ArrowWalk.card_isEulerianCircuit_head_eq)). By rotating circuits, this number is the same for every first arrow, even across different starting vertices ([`card_isEulerianCircuit_head_eq_card`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Network/Eulerian/Rotation.html#TauCeti.ArrowWalk.card_isEulerianCircuit_head_eq_card)).
+- **The number of de Bruijn sequences** — for `n ≥ 1` there are `(k!)^(k^(n−1))` de Bruijn sequences of order `n` on `k` letters, with rotations counted separately ([`card_isDeBruijn`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Digraph/DeBruijn/Sequence.html#TauCeti.card_isDeBruijn)).
+
+### Notable definitions and infrastructure
+
+- **Arborescences as parent functions.** An arborescence is a parent function that fixes the root and whose iterates carry every vertex to it ([`IsArborescence`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Digraph/Arborescence.html#TauCeti.IsArborescence)). The weighted [`arborescenceSum`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Digraph/Arborescence.html#TauCeti.arborescenceSum) is the quantity that every headline theorem computes.
+- **The last-exit bijection** ([`eulerianCircuitEquivLastExitOrders`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Network/Eulerian/Bijection.html#TauCeti.ArrowWalk.eulerianCircuitEquivLastExitOrders)) matches the Eulerian circuits at `s` with the departure orders whose last departures form an arborescence toward `s`. This turns counting circuits into counting orderings.
+- **Circuits as words.** Reading off the letters of an Eulerian circuit of the de Bruijn graph is a bijection onto the words in which every longer word occurs once as a cyclic factor ([`eulerianCircuitEquiv`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Digraph/DeBruijn/Sequence.html#TauCeti.DeBruijn.eulerianCircuitEquiv)). This carries circuit counts over to sequences.
+
+### Roadmap coverage
+
+Layer 1 (the Laplacian and arborescences), Layer 3 (the Markov chain tree theorem, now including the generator form) and Layer 4 (Euler's criterion) are done. Layer 2 is done through 2.3: the principal-minor, adjugate, diverging and balanced forms, together with the tree bijection for symmetric weights. Its 2.4, the characteristic-polynomial forms, has not begun. Layer 5 has the BEST theorem with its determinant form, its total count and root-independence, and also the de Bruijn sequence count. Two of its targets have not begun: the count with a prescribed initial block, and the eigenvalue form 5.3.
+
+## The frontier
+
+- **The characteristic-polynomial form of the matrix-tree theorem (2.4).** Two statements are needed. The sum of the arborescence sums over all roots is `(−1)^(n−1)` times the coefficient of `X` in the Laplacian's characteristic polynomial. Over a splitting field and for balanced weights, `n · τ` is the product of the nonzero roots. No declaration states either. The inputs, 2.1 and 2.3, are proved, and the analogue for simple graphs exists elsewhere ([`coeff_charpoly_lapMatrix_one`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/LapMatrix/Temperley.html#SimpleGraph.coeff_charpoly_lapMatrix_one)).
+- **The eigenvalue form of the BEST theorem (5.3).** This is `card_mul_card_isEulerianCircuit_head_eq_prod_roots`, and it is not in the library. It follows from the BEST theorem once 2.4 is in place, so it waits on 2.4.
+- **De Bruijn sequences with a prescribed initial block.** This is `card_isDeBruijn_initial`: the sequences that begin with `0ⁿ` number `(k!)^(k^(n−1)) / kⁿ`. It is not in the library. The planned route rotates the unique occurrence of `0ⁿ` to the front, and the full count it starts from is proved.

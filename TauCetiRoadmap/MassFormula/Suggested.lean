@@ -4,6 +4,7 @@ public import Mathlib
 public import TauCeti.FieldTheory.IntermediateField.RootCount
 public import TauCeti.LinearAlgebra.FreeModule.CardQuotient
 public import TauCeti.MeasureTheory.Group.LocalFieldScaling
+public import TauCeti.NumberTheory.LocalField.Haar.Character
 public import TauCeti.NumberTheory.LocalField.Eisenstein.Box
 public import TauCeti.NumberTheory.LocalField.MassFormula.Basic
 public import TauCeti.NumberTheory.LocalField.MassFormula.Countable
@@ -190,7 +191,7 @@ theorem tsum_rootCount {n : ℕ} (hn : 0 < n) [MeasurableSpace (Fin n → K)]
     [BorelSpace (Fin n → K)] (μ : Measure (Fin n → K)) [μ.IsAddHaarMeasure] :
     ∀ᵐ a ∂μ.restrict (eisensteinSet K n),
       ∑' L : totallyRamifiedOfDegree K n, (L.1.rootCount a : ℝ≥0∞) = n :=
-  ae_tsum_rootCount_eq hn μ
+  ae_tsum_rootCount_eq μ
 
 /-- **3.5** Almost-everywhere measurability of the root count on the Eisenstein region. -/
 theorem aemeasurable_rootCount {n : ℕ} [MeasurableSpace (Fin n → K)]

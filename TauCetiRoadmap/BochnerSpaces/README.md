@@ -402,7 +402,7 @@ or every measurable set of finite measure is null.
 - Descend union, intersection and difference to the arbitrary-measure quotient, with their metric estimates; for finite measures transport V2's complement operation through the identification.
 - Prove invariance under completion and null modifications, and compatibility with restriction and measure-preserving maps.
 
-*Needs:* §3.1–§3.2, VonNeumannAlgebras V2's finite measure algebra and scalar L² separability comparison, native MeasuredSets, SeparationQuotient, measure separability and completion.
+*Needs:* §3.1–§3.2, VonNeumannAlgebras Layer 2's finite measure algebra and scalar L² separability comparison, native MeasuredSets, SeparationQuotient, measure separability and completion.
 
 ### 3.4 Scalar evaluations and the Bochner space L∞(S;X)
 
@@ -892,7 +892,7 @@ BanachSpaceTheory B4.0 and the finite-measure characterization above.
 - Send a simple tensor `𝟙_A x` to `𝟙_B x` when the Boolean isomorphism sends the class of `A` to that of `B`. Extend by simple-function density to linear isometries on scalar and Bochner L¹. Prove compatibility with inverse and composite isomorphisms.
 - Show that the Bochner isometry preserves essential bounds and transports the integral on `A` to the integral on `B`. These identities carry representing densities across the scalar L¹ isometry.
 
-*Needs:* §3.2–§3.3, §7.1, §7.3–§7.4, VonNeumannAlgebras V2's finite measure algebra and nonatomic interval classification, and BanachSpaceTheory B4.0's independent reflexive density theorem.
+*Needs:* §3.2–§3.3, §7.1, §7.3–§7.4, VonNeumannAlgebras Layer 2's finite measure algebra and nonatomic interval classification, and BanachSpaceTheory B4.0's independent reflexive density theorem.
 
 ### Dependencies
 

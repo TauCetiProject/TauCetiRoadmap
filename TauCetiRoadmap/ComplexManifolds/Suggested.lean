@@ -6,8 +6,11 @@ import Mathlib
 The roadmap is `README.md`; this file is not the roadmap. It states, against the pinned Mathlib
 and Tau Ceti, the roadmap's headline theorems that the pinned libraries do not already prove.
 
-Every headline theorem of the roadmap that is statable at the pins is proved there, and the README
-cites each by name instead of restating it here, so this file states no theorem:
+It states one: the theorem of §1.6 that an injective holomorphic map between complex manifolds of
+the same finite dimension is a biholomorphism onto its open image,
+`exists_diffeomorph_range_of_injective`. Every other headline theorem of the roadmap that is
+statable at the pins is proved there, and the README cites each by name instead of restating it
+here:
 
 * realification (Milestone 1): a complex manifold is a real manifold on the same charts,
   `IsManifold.restrictScalars`, and holomorphic maps and biholomorphisms are smooth maps and
@@ -52,5 +55,24 @@ Three headline theorems of Milestone 7 are not statable at the pins:
 -/
 
 namespace TauCetiRoadmap.ComplexManifolds
+
+open scoped Manifold ContDiff
+
+/-- **Injective holomorphic maps are biholomorphisms onto their images** (§1.6). Let `M` and `N` be
+complex manifolds modelled on finite-dimensional complex vector spaces `E` and `F` of the same
+dimension, and let `f : M → N` be holomorphic and injective. Then `range f` is open and `f` is a
+biholomorphism of `M` onto the open submanifold `range f`. The local case, that an injective
+holomorphic map of an open subset of `ℂⁿ` to `ℂⁿ` has nowhere vanishing Jacobian determinant, is
+Theorem 1.9 of Curry–Lebl, *Tasty Bits of Several Complex Variables* (arXiv:2411.01056). -/
+theorem exists_diffeomorph_range_of_injective {E F M N : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+    [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
+    [TopologicalSpace N] [ChartedSpace F N] [IsManifold 𝓘(ℂ, F) ∞ N]
+    (hdim : Module.finrank ℂ E = Module.finrank ℂ F) {f : M → N}
+    (hf : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, F) ∞ f) (hinj : Function.Injective f) :
+    ∃ h : IsOpen (Set.range f), ∃ Φ : Diffeomorph 𝓘(ℂ, E) 𝓘(ℂ, F) M
+      (⟨Set.range f, h⟩ : TopologicalSpace.Opens N) ∞, ∀ x, (Φ x : N) = f x := by
+  sorry
 
 end TauCetiRoadmap.ComplexManifolds

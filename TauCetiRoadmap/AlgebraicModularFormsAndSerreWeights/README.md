@@ -36,6 +36,14 @@ The seven layers are in build order; Layer 6 constructs the classical attachment
 
 Write `X` for the actual compactified moduli stack or a specified fine modular curve, `ω` for its Hodge line and `C` for the full reduced cusp divisor. An integer power `ω^k` uses the dual line when `k<0`. Set `M_k(K)=H⁰(X,ω^k⊗K)` and `S_k(K)=H⁰(X,ω^k(−C)⊗K)`. When `K` is a base algebra `A`, this agrees with `H⁰(X_A,ω_A^k)` by pullback and the affine projection formula. Coefficient modules need not be flat. A coefficient map is always defined; its being an isomorphism after base change is a separate theorem. Katz sometimes denotes the holomorphic space by `S(K,n,k)`; here `S_k` always means the cusp space, so that those source notations cannot be confused.
 
+Write X_μ(N)=X_(K₁(N)) and X₁(N)=X_(K₁^{pt}(N)) for the
+multiplicative and point compactifications. The Γ₁ section spaces in
+§§2.1, 2.5, 2.10, 2.12 and 3.8 use X_μ and ω_μ, including CG18’s
+X_Δ(Q) diamond quotients. Section 2.11 explicitly uses Edixhoven’s
+point model and starred operators. Full-level statements retain their
+specified full-level problem. Every comparison between the two Γ₁ models
+specifies its base field and operator.
+
 The level is invertible on the smooth integral models. Full level `n≥3` gives a fine scheme. Levels one and two use a stack or rigidifying descent, with stabilizers retained. The Hodge line need not descend to the coarse `j`-line. A cusp condition is restriction to every component of `C`; a single chosen orbit does not describe the entire boundary.
 
 At a full-level Tate chart write `E=Tate(t^n)` and `q=t^n`, with `ω_can` the canonical invariant differential. Expansion in `t` and expansion in `q` have different exponents. In these conventions `KS(ω_can²)=n dt/t`, and the operator normalized by `q d/dq` sends `t^i` to `(i/n)t^i`. A formula `Σm a_m q^m` uses the usual integral-exponent parameter. The bounded-denominator application of Calegari–Dimitrov–Tang uses `q=e^{πiτ}`, so `Δ` starts at `q²` there.
@@ -324,7 +332,20 @@ Define coefficient realization to mean that `b` is the q-expansion, through the 
 
 For a number field `K⊂ℂ`, let `S_k(Γ₀(N),K)` be the coefficient-rational cusp space, `N≥1` and `k≥2`, and let `O=O_(K,λ)` at any finite place, including places dividing `N`. The q-integral submodule `L_q={f : a_n(f)∈O for every n}` is finite free over `O`, spans this `K`-space and is stable under every `T_n`, including `U_ℓ` at level primes. Obtain these properties from ModularForms Layer 8's finite integral Hecke algebra and the coefficient pairing `⟨T,f⟩=a₁(Tf)`, together with Layer 8G's rational structure. They are properties of the actual coefficient submodule, not conditions in a lattice constructor. The analogous statement in weight one uses Layer 8W. For a fixed nebentypus the coefficient field contains its values and the same argument uses its full integral Hecke action. Reduction mod `λ` means the image of this lattice; it does not mean all Katz forms.
 
-At primes away from `N` compare this coefficient lattice with the geometric lattice as follows. Let `O` be the localization of a number-field integer ring at a place `λ` over `p`, with `p∤N`. Choose an integral lift of the diamond character, and assume that its projector is integral. Take the character part of `L=H⁰(X_O,ω^k(−C))`; compare it with the analytic all-cusp integral lattice through the actual moduli family and Tate trivializations. Define the reduction space as
+The rational geometric realization of this coefficient space is ModularForms
+§§8.0–8.2's Y_μ(N) section space, with canonical multiplicative Tate marking.
+Write X_μ(N)=X_(K₁(N)) for its compactification in ModularCurvesPartII §5.17.
+Use that model for the geometric lattice compared with L_q and for the
+Γ₁ coefficient-rational structure in §2.9. That section’s general subgroup
+version has its own cusp width. For f on Γ(N), the rescaling
+g(τ)=f(Nτ) has level Γ₀(N²)∩Γ₁(N), so its realization is through
+X_(K₁(N²)) and the intermediate quotient at that subgroup. At primes dividing N the notation means
+the supplied normal proper level model and its rigidifying descent; it does not
+assert that μ_N-embeddings alone give the bad-level integral moduli functor.
+After adjoining ζ_N, evaluation α↦α(ζ_N) compares multiplicative
+and point Hodge sections on the same family, retaining cyclotomic descent.
+
+At primes away from `N` compare this coefficient lattice with the geometric lattice as follows. Let `O` be the localization of a number-field integer ring at a place `λ` over `p`, with `p∤N`. Choose an integral lift of the diamond character, and assume that its projector is integral. Take the character part of `L=H⁰(X_μ(N)_O,ω_μ^k(−C))`; compare it with the analytic all-cusp integral lattice through the actual moduli family and Tate trivializations. Define the reduction space as
 
 `S_red=im(L/λL → S_k(X_κ))`.
 
@@ -348,7 +369,7 @@ Required objects and properties:
 
 - At a prime dividing `N`, the q-integral lattice is still Hecke-stable and spanning; its existence asserts no smooth prime-to-level geometric base-change theorem.
 
-*Needs:* ModularForms Layers 8, 8G and 8W; §2.4 Finite section modules; §1.5 All-weight analytic comparison; §1.3 Functorial coefficient maps; §2.1 The q-expansion principle.
+*Needs:* ModularCurvesPartII §5.17; ModularForms Layers 8, §8.2 and §8.1; §2.4 Finite section modules; §1.5 All-weight analytic comparison; §1.3 Functorial coefficient maps; §2.1 The q-expansion principle.
 
 ([Katz 1973](https://web.math.princeton.edu/~nmk/old/padicpropMFMS.pdf), Theorem 1.7.1, printed p.85 (Katz running mark Ka-17); [Deligne–Serre](https://www.numdam.org/article/ASENS_1974_4_7_4_507_0.pdf), 2.6–2.7, printed pp.511–512.)
 
@@ -396,7 +417,7 @@ Required objects and properties:
 
 ### 2.11 All-prime field coherent Hecke and trace duality
 
-Let `p` be any prime, `N≥5` with `p∤N`, `κ` a field of characteristic `p`, and `X=X₁(N)_κ` the smooth proper fine curve with full cusp divisor `C`. For every integer `n`, `L=ω^n` or `ω^n(−C)`, and `i=0,1`, construct the good-prime operators on `H^i(X,L⊗_κ A)`, for every `κ`-vector space `A`. For a prime `ℓ∤pN`, the compactified finite-flat correspondence and its invertible Hodge isogeny map `ξ` give
+Let `p` be any prime, `N≥5` with `p∤N`, `κ` a field of characteristic `p`, and `X=X₁(N)_κ` Edixhoven’s point-model smooth proper fine curve with full cusp divisor `C`. For every integer `n`, `L=ω^n` or `ω^n(−C)`, and `i=0,1`, construct the good-prime operators on `H^i(X,L⊗_κ A)`, for every `κ`-vector space `A`. For a prime `ℓ∤pN`, the compactified finite-flat correspondence and its invertible Hodge isogeny map `ξ` give
 
 `ℓT_ℓ^*=tr(π₁)∘ξ^n∘π₂*`.
 
@@ -524,6 +545,8 @@ Consequently the boundary term vanishes upon localization at an absolutely irred
 For `Δ`, `T₂` has first coefficient `−24`. At level one in characteristic two the form `AΔ` has weight 13 and is nonzero, but the characteristic-zero odd-weight cusp lattice is zero, so its reduction image is zero. For a weight-three boundary character `ε(3)=−1` modulo 5, the infinity eigenvalue is `1−3²=2` while the zero-cusp eigenvalue is `−1+3²=3`.
 
 ### Dependencies
+
+ModularCurvesPartII §5.17 supplies the multiplicative compactification used in §2.8.
 
 Layer 1; ModularCurvesPartII §§5.21, 9.1–9.3, 9.9–9.11; SchemeAndStackFoundations §§2.19–2.21, 4.8–4.9; ModularForms Layers 4, 8 and 8W; ArithmeticGaloisRepresentations §§5.1, 5.7.
 
@@ -699,7 +722,7 @@ The coefficient injection `κ→O/ϖ^m` is multiplication by `ϖ^(m−1)`. Flatn
 
 ### 3.8 Weight-one `T_p` with torsion coefficients
 
-Take `p≥3`, `N≥5` with `p∤N`, a DVR `O` of residue characteristic `p`, and coefficients `O/ϖ^m` with `m≥1`. Import ModularCurvesPartII §9.11 `coherentHecke` and `coherentHecke_baseChange` for the weight-one `T_p` on the actual `Γ₁(N)` section space, including these torsion coefficients, and compare its normalization with Gross's operator: its expansion is `U+⟨p⟩V`. Choose an integral Hasse power `A_m` congruent to 1 modulo `ϖ^m` and high enough to reach weight `k′` for which `p^(k′−1)` and the required cyclotomic-power differences vanish modulo `ϖ^m`. Multiplication gives `φ` into that one high-weight space. The two doubling maps are `φ` and `φT_p−U_highφ`; the second has expansion `⟨p⟩Vf`, and both maps have the same target Hodge weight.
+Take `p≥3`, `N≥5` with `p∤N`, a DVR `O` of residue characteristic `p`, and coefficients `O/ϖ^m` with `m≥1`. Import ModularCurvesPartII §9.11 `coherentHecke` and `coherentHecke_baseChange` for the weight-one `T_p` on the multiplicative section space H⁰(X_μ(N),ω_μ), including these torsion coefficients, and compare its normalization with Gross's operator: its expansion is `U+⟨p⟩V`. Choose an integral Hasse power `A_m` congruent to 1 modulo `ϖ^m` and high enough to reach weight `k′` for which `p^(k′−1)` and the required cyclotomic-power differences vanish modulo `ϖ^m`. Multiplication gives `φ` into that one high-weight space. The two doubling maps are `φ` and `φT_p−U_highφ`; the second has expansion `⟨p⟩Vf`, and both maps have the same target Hodge weight.
 
 Prove that `ψ(f,g)=φf+(φT_p−U_highφ)g` is injective by restricting its kernel to the source `ϖ`-torsion and using Socles of torsion section modules (§3.7). Identify that socle with two copies of the characteristic-`p` weight-one section space. On their expansions `φ` is the identity, so a kernel relation becomes `f+⟨p⟩Vg=0`. Only here does theta kill the `V` term. Katz theta is injective in weights 1 through `p−2`, hence `f=0`; coefficient selection `UV=1` and the invertible diamond give `g=0`. The torsion-module criterion then proves injectivity over `O/ϖ^m`. This uses neither a geometric theta operator on `O/ϖ^m` nor vanishing of the formal theta of `V` there. Section preservation, level and coefficient compatibility come from the integral coherent Hecke supplier.
 
@@ -1044,7 +1067,7 @@ The Frobenius compatibility of the Kummer classes forces either all valuation pa
 - For `p=2` and `F=𝔽₄`, scalar extension of the unit class `−1` retains its `F`-action and finite flatness; the class of 2 remains nonfinite after forgetting that action.
 - Unramified twists with `ε₁≠ε₂` force all valuation parameters to vanish by Frobenius compatibility; allowing a nonzero valuation would contradict the descent equations. At `p=2` the descent construction still applies although the constant rank-two generic group has both étale and multiplicative models.
 
-*Needs:* §4.3 The extension-sensitive wild weight table; §4.6 The Raynaud input and its boundary; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.1.24, R07.5.6, R07.5.6a; ModularCurves Layer 0E (effective finite-flat descent).
+*Needs:* §4.3 The extension-sensitive wild weight table; §4.6 The Raynaud input and its boundary; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.1.24, R07.5.6, R07.5.6a; ModularCurves Layer 0.5 (effective finite-flat descent).
 
 ([Edixhoven](https://websites.math.leidenuniv.nl/edixhoven/public_html_rennes/publications/weight.dvi), 8.1 and Proposition 8.2, p. 26 of the DVI; [Edixhoven](https://websites.math.leidenuniv.nl/edixhoven/public_html_rennes/publications/weight.dvi), 8.4, equations 8.4.3, p. 28 of the DVI; [Edixhoven](https://websites.math.leidenuniv.nl/edixhoven/public_html_rennes/publications/weight.dvi), End of 8.3, p. 27 of the DVI, journal p. 589; [Edixhoven](https://websites.math.leidenuniv.nl/edixhoven/public_html_rennes/publications/weight.dvi), Proposition 8.6 and (8.5.1), author DVI p.28.)
 
@@ -1058,7 +1081,7 @@ Let `F/𝔽₂` be finite and `ρ:G_(ℚ₂)→GL₂(F)` continuous and tame, wi
 - For `F` containing `𝔽₄`, descending only one `ψ`-eigenline fails: Frobenius sends it to the `ψ²`-eigenline. The paired model retains that interchange and the prescribed Frobenius square.
 - The constant `ℚ₂`-group of order 2 has both `ℤ/2` and `μ₂` as models, so descent cannot use uniqueness at `p=2`. An unramified scalar twist of the niveau-two pair still descends with its coefficient action.
 
-*Needs:* FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.1.24, R07.1.31–R07.1.32; ArithmeticGaloisRepresentations §§2.1–2.3; ModularCurves Layer 0E (effective finite-flat descent).
+*Needs:* FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.1.24, R07.1.31–R07.1.32; ArithmeticGaloisRepresentations §§2.1–2.3; ModularCurves Layer 0.5 (effective finite-flat descent).
 
 ([Raynaud](https://www.numdam.org/article/BSMF_1974__102__241_0.pdf), Corollary 2.2.3, pp.260–261, and Theorem 3.4.3, p.270; [Edixhoven](https://websites.math.leidenuniv.nl/edixhoven/public_html_rennes/publications/weight.dvi), proof of Proposition 8.2, p.26, for functorial maximal-model descent; [Serre](https://www.college-de-france.fr/media/jean-pierre-serre/UPL5835292064138487263_Serre_Repr.modulaires_Galois.pdf), Proposition 4, pp.189–190.)
 
@@ -1364,7 +1387,7 @@ The API includes Parabolic realization commutes with extension of coefficient fi
 - The weight-two level-11 newform at `λ|11` is realized at `m=11` over `Spec ℤ[1/11]`; specialization at `q=2` is permitted, while `q=11` is excluded.
 - For that same `λ`, levels `m=11` and `m=33` give the same primitive rank-two multiplicity. The level-11 model supplies good specialization at `q=3`, which is excluded from the level-33 comparison base.
 
-*Needs:* §1.6 Integral elliptic logarithmic de Rham extension; ModularCurvesPartII §§14.1–14.4a for the geometric `Sym^(k−2)R¹h_*` system, parabolic image, finite/adic and characteristic-zero comparisons, and level/isogeny/Hecke maps, and §14.11 for the pairing on its stated coefficient domain; ModularCurves Layers 5 and 10 for universal elliptic curves and compactification; EtaleCohomologyFoundations §§0.6, 0.8, 0.11, F.0–F.6 for scheme cohomology, compact support and duality; ComplexComparisonPartII §§C6.3–C6.6 for equivariant Betti–étale comparison; JacobianChallenge Layers A–B for coherent cohomology and Serre duality on smooth proper geometrically connected curves over a field; SchemeAndStackFoundations §§2.19–2.21, 3.3 for proper adjunction, trace and relative coherent duality over the integral bases; ModularForms Layers 4–5 and 8G for classical multiplicity one and old/new decomposition; Tau Ceti `TauCeti.symPowerRep`. The logarithmic de Rham/parabolic filtered comparison, higher-weight Eichler–Shimura decomposition, primitive classical projector and rank-two multiplicity are constructions here.
+*Needs:* §1.6 Integral elliptic logarithmic de Rham extension; ModularCurvesPartII §§14.1–14.4a for the geometric `Sym^(k−2)R¹h_*` system, parabolic image, finite/adic and characteristic-zero comparisons, and level/isogeny/Hecke maps, and §14.11 for the pairing on its stated coefficient domain; ModularCurves Layers 5 and 10 for universal elliptic curves and compactification; EtaleCohomologyFoundations §§0.6, 0.8, 0.11, F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 for scheme cohomology, compact support and duality; ComplexComparisonPartII §§C6.3–C6.6 for equivariant Betti–étale comparison; JacobianChallenge Layers A–B for coherent cohomology and Serre duality on smooth proper geometrically connected curves over a field; SchemeAndStackFoundations §§2.19–2.21, 3.3 for proper adjunction, trace and relative coherent duality over the integral bases; ModularForms Layers 4–5 and §8.2 for classical multiplicity one and old/new decomposition; Tau Ceti `TauCeti.symPowerRep`. The logarithmic de Rham/parabolic filtered comparison, higher-weight Eichler–Shimura decomposition, primitive classical projector and rank-two multiplicity are constructions here.
 
 *Source:* [Deligne 1969](https://www.numdam.org/article/SB_1968-1969__11__139_0.pdf), §§1–2, Theorem 2.10, pp.141–148; Definition 3.9 and (3.10)–(3.12), pp.153–154; Propositions 3.18–19 and pairing (3.20), pp.158–159; §4, p.161, for the base `Spec ℤ[1/m,1/ℓ]` and unramifiedness outside `mℓ`.
 
@@ -1394,7 +1417,7 @@ The API includes Good-place trace `λ_p(f)` and determinant; determinant `εχ_c
 - If `F=rI`, the transpose identity forces `ε(q)V=rI`, `λ_q(f)=2r` and `r²=ε(q)q^(k−1)`; the characteristic polynomial is `(X−r)²` even with a repeated root.
 - On `ℚ²`, `F=I`, `V=2I` and `T_q=3I` satisfy the two operator relations with `ε(q)=1` and `c=2`, but have characteristic polynomial `(X−1)²` rather than `X²−3X+2`. They fail the nondegenerate pairing's transpose identity.
 
-*Needs:* §6.1 The classical rank-two cohomological summand; §3.11 The root-dependent Hodge Fricke operator; ModularCurvesPartII §9.3 for the curve map and its universal isogeny; ArithmeticGaloisRepresentations Layer 1 and ArithmeticGaloisRepresentations Layer 5; ModularForms Layers 0, 4 and 8G; ArithmeticGaloisRepresentations §2.3 for the direct cyclotomic construction of the Dirichlet characters in the Eisenstein branch. The rank-two eigenprojector, alternating pairing with its transpose identity and coefficient descent are part of this attachment.
+*Needs:* §6.1 The classical rank-two cohomological summand; §3.11 The root-dependent Hodge Fricke operator; ModularCurvesPartII §9.3 for the curve map and its universal isogeny; ArithmeticGaloisRepresentations Layer 1 and ArithmeticGaloisRepresentations Layer 5; ModularForms Layers 0, 4 and §8.2; ArithmeticGaloisRepresentations §2.3 for the direct cyclotomic construction of the Dirichlet characters in the Eisenstein branch. The rank-two eigenprojector, alternating pairing with its transpose identity and coefficient descent are part of this attachment.
 
 *Source:* [Deligne 1969](https://www.numdam.org/article/SB_1968-1969__11__139_0.pdf), pairing (3.20), pp.159–160; §4, Theorem 4.1 and Propositions 4.2–8, pp.160–166, especially the transpose identity in Proposition 4.8(ii), p.166; Theorem 4.9, p.167; [Deligne–Serre](https://www.numdam.org/article/ASENS_1974_4_7_4_507_0.pdf), Theorem 6.1 and Remarks 6.2–5, pp.520–521. The latter uses higher-weight attachment as an input.
 
@@ -1424,7 +1447,7 @@ Use this same density convention in §6.4: for a finite residual image `G`, Cheb
 - Removing or adding the finitely many primes dividing `N` changes no upper density; a bound on the limsup does not assert existence of the exceptional set's density.
 - A conjugacy-stable residual subset whose complement has density at most `η` has at least `(1−η)|G|` elements, supplying the density input to the uniform image bound.
 
-*Needs:* ModularForms Layers 0, 4–5, 8G and 8W for classical cusp forms, primitive associates, coefficient rationality and the integral weight-one Hecke module; [ArithmeticDirichletSeries](../../Completed/ArithmeticDirichletSeries/README.md) Layers 3, 7–8 for Euler-product logarithms, all-prime normalization, finite-error density bounds and Landau positivity; Chebotarev Layer 10 for finite-image Frobenius densities; Mathlib `DirichletCharacter.LFunction_apply_one_ne_zero` for the nontrivial-character prime sums. The classical Rankin integral, its self-pair comparison and the conjugate prime-moment/density specialization are constructions here.
+*Needs:* ModularForms Layers 0, 4–5, §8.2 and §8.1 for classical cusp forms, primitive associates, coefficient rationality and the integral weight-one Hecke module; [ArithmeticDirichletSeries](../../Completed/ArithmeticDirichletSeries/README.md) Layers 3, 7–8 for Euler-product logarithms, all-prime normalization, finite-error density bounds and Landau positivity; Chebotarev Layer 10 for finite-image Frobenius densities; Mathlib `DirichletCharacter.LFunction_apply_one_ne_zero` for the nontrivial-character prime sums. The classical Rankin integral, its self-pair comparison and the conjugate prime-moment/density specialization are constructions here.
 
 *Source:* [Deligne–Serre](https://www.numdam.org/article/ASENS_1974_4_7_4_507_0.pdf), Proposition 2.7(3–4), p.512; Proposition 5.1, equation (5.1.1) and proof 5.2, pp.518–519; §5.4 and Proposition 5.5, pp.519–520; §8.2 and §8.7, pp.525–527.
 
@@ -1451,7 +1474,7 @@ The API includes Good-prime trace `λ_p(f)` and determinant; cusp iff irreducibl
 
 Ramified factors require the separate local comparison.
 
-*Needs:* §6.2 Classical eigenforms of weight at least two; §6.3 Classical weight-one prime moments and density; §5.10 Deligne–Serre eigenvalue lifting; ArithmeticGaloisRepresentations Layer 4 finite-image classification and ArithmeticGaloisRepresentations Layer 5 recognition; ArithmeticGaloisRepresentations §2.3 for the direct cyclotomic construction of Dirichlet Galois characters (Eisenstein branch and determinant) and, separately, for the converse classification of finite-order characters of `G_ℚ` (reducible case); ModularForms Layers 0, 4, 8G and 8W; Chebotarev Layer 10. The uniform finite-image bound and prime-to-order integral lifting are the key finite-group steps here.
+*Needs:* §6.2 Classical eigenforms of weight at least two; §6.3 Classical weight-one prime moments and density; §5.10 Deligne–Serre eigenvalue lifting; ArithmeticGaloisRepresentations Layer 4 finite-image classification and ArithmeticGaloisRepresentations Layer 5 recognition; ArithmeticGaloisRepresentations §2.3 for the direct cyclotomic construction of Dirichlet Galois characters (Eisenstein branch and determinant) and, separately, for the converse classification of finite-order characters of `G_ℚ` (reducible case); ModularForms Layers 0, 4, §8.2 and §8.1; Chebotarev Layer 10. The uniform finite-image bound and prime-to-order integral lifting are the key finite-group steps here.
 
 *Source:* [Deligne–Serre](https://www.numdam.org/article/ASENS_1974_4_7_4_507_0.pdf), Theorem 4.1, Corollary 4.2 and Remarks 4.4–5, pp.513–515; Propositions 5.1 and 5.5, pp.517–520; Proposition 6.7 and Lemmas 6.11–13, pp.521–523; Proposition 7.2, pp.524–525; §8.1–7, pp.525–527.
 
@@ -1601,7 +1624,7 @@ Required objects and properties:
 
 - The trivial rank-two `𝔽₃` representation is not modular. Every newform attachment has determinant `−1` at complex conjugation, since `ε(−1)=(−1)^k` and `det ρ_f=εχ_cyc^(k−1)`; reduction and semisimplification preserve this determinant. The trivial representation has determinant `1≠−1` in `𝔽₃`.
 
-*Needs:* AutomorphicFormsOnReductiveGroups §§5.8, 7.3; ModularForms Layers 4, 8, 8G and 8W; §7.4 A residual modularity witness; §4.5 Invariance and renormalized twists; §4.4 Determinant and parity; ArithmeticGaloisRepresentations Layer 3; ArithmeticGaloisRepresentations §§1.6–1.9, 5.1–5.7.
+*Needs:* AutomorphicFormsOnReductiveGroups §§5.8, 7.3; ModularForms Layers 4, 8, §8.2 and §8.1; §7.4 A residual modularity witness; §4.5 Invariance and renormalized twists; §4.4 Determinant and parity; ArithmeticGaloisRepresentations Layer 3; ArithmeticGaloisRepresentations §§1.6–1.9, 5.1–5.7.
 
 ([Khare–Wintenberger](https://www.math.ucla.edu/~shekhar/papers/results.pdf), §1, p. 2 (authors' preprint); [Deligne–Serre](https://www.numdam.org/article/ASENS_1974_4_7_4_507_0.pdf), §1.5, pp.508–509, §4.5, p.514, Theorems 6.1 and 6.7, pp.520–522, and §6.10, p.522, for completion to a full eigenform.)
 
@@ -1704,6 +1727,7 @@ The targets above have concrete mathematical prerequisites. A complete implement
 
 | Supplier | Required interface and consuming layers |
 | --- | --- |
+| ModularCurvesPartII §5.17 | Multiplicative compactification X_(K₁(N)), Hodge line and rational Tate cusp, for §§2.8–2.9 and 3.8. |
 | ModularCurvesPartII §§4.1–4.4, 7.1 | Hodge line on the compactified stack; full reduced Cartier cusp divisor; `Tate(t^n)` charts, level structures and vanishing-order comparison; finite cusp types and compatibility with diamonds. Used by Layers 1–3. |
 | ModularCurvesPartII §§2.6–2.7, 3.7, 5.21 | Proper rigidifying covers, effective section descent and coherent finiteness/base change; auxiliary quotient/contraction and differential extension across cusps, compatible with `Δ`. Used for small levels, lattices and `w_x`. |
 | ModularCurvesPartII §11.1 | Ordinary Verschiebung-generator cover, its degree, compactification and effective level action. Layer 3 builds the tautological Hodge differential, the full unit monodromy modulo `p^m` and the simple-zero elliptic Hasse comparison on this cover, including `p=2,3`. These supply theta, ordinary congruences and supersingular weight reduction. |

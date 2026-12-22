@@ -1,0 +1,12 @@
+# Progress log: OrderAndChainPolytopes
+
+An append-only record of what landed on the OrderAndChainPolytopes roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"3b7ca2238dd84cff3b3743eb8fb22ab7ceab0cb5","prs":["forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#15790"],"roadmap":"OrderAndChainPolytopes","to_sha":"414a5ac22febf8b4613e50bf57ea1d1e7caa7175"}-->
+## OrderAndChainPolytopes: 2026-12-15 to 2026-12-15 (`3b7ca22` to `414a5ac`)
+
+The roadmap's first contribution is the core of Stanley's *Two poset polytopes*. For a finite poset, the [order polytope](https://taucetiproject.org/docs/TauCeti/Combinatorics/PosetPolytope/Basic.html#TauCeti.orderPolytope) and the [chain polytope](https://taucetiproject.org/docs/TauCeti/Combinatorics/PosetPolytope/Basic.html#TauCeti.chainPolytope) are now defined by their inequalities, and Stanley's [transfer map](https://taucetiproject.org/docs/TauCeti/Combinatorics/PosetPolytope/Transfer.html#TauCeti.transfer) is shown to [carry the first onto the second](https://taucetiproject.org/docs/TauCeti/Combinatorics/PosetPolytope/Transfer.html#TauCeti.image_transfer_orderPolytope) (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/15790). Transfer subtracts from each value the largest value strictly below it, with zero as the floor at minimal elements. Its inverse takes the maximal chain sum ending at a point. The two maps are mutually inverse on all of `ℝ^P`, not only on the polytopes, so they are packaged as a [self-equivalence](https://taucetiproject.org/docs/TauCeti/Combinatorics/PosetPolytope/Transfer.html#TauCeti.transferEquiv). Membership in each polytope is an "if and only if" under the corresponding map.
+
+The integrality statement also landed: for every real `m`, `m·f` is integral exactly when `m·φ(f)` is ([`transfer_integral`](https://taucetiproject.org/docs/TauCeti/Combinatorics/PosetPolytope/Transfer.html#TauCeti.transfer_integral), with its inverse-side twin). Several Layer 1 pieces are still missing: compactness and convexity, full dimension, the facet and vertex descriptions by filters and antichains, continuity and piecewise linearity of transfer, and the small antichain, two-chain and empty-poset checks. The lattice counts and volume formulas of Layer 2 have not started.

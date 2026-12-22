@@ -50,8 +50,8 @@ nontrivial nonarchimedean absolute value, every finite projective module over th
 algebra `K⟨t₁, …, tₙ⟩†` is free.
 
 NoncommutativeAndEquivariantIwasawa provides the Robba ring, its slope theory, and the local
-monodromy theorem for `K` finite over `ℚ_p` and an overconvergent lift; this roadmap extends that
-theorem to general `K` and imperfect residue fields. CrystallineCohomology provides
+monodromy theorem for perfect `k`; this roadmap extends that theorem to imperfect residue
+fields. CrystallineCohomology provides
 constant-coefficient rigid cohomology of smooth schemes, which this roadmap extends to
 overconvergent coefficients. DeligneWeightsAndPurity provides `ι`-weights and the `ℓ`-adic purity
 used to compare Weil factors. ColemanIntegration builds on the Frobenius lifts on dagger algebras
@@ -167,7 +167,7 @@ vectors over polynomial rings.
 
 ### RD.0.1 Laurent, Robba and Amice coefficient carriers
 
-**Definition.** For a complete nontrivially nonarchimedean normed field `K`, define `A(r,1)`, for `0 < r < 1`, by the Laurent coefficient families `(a_n)` with `|a_n|ρ^n` tending to zero as `|n|` tends to infinity for every `r < ρ < 1`; multiply by convergent Cauchy convolution. Define `R_K` as their directed union, with each `A(r,1)` carrying its radius-indexed Fréchet topology and `R_K` its locally convex inductive-limit topology. Define `R^bd` by bounded coefficients and `R^int` by integral coefficients. For the Amice ring `E` require bounded coefficients and `a_n → 0` as `n → −∞`; `O_E` is its integral part. These carrier definitions also make sense in equal characteristic; the differential and Frobenius statements below impose their own characteristic hypotheses. For discretely valued `K`, `O_E` is the integral part of `E`, `R^bd = R^int[1/π]` and `E = O_E[1/π]`. These are coefficient carriers before a Frobenius lift is chosen; their chart, inductive-limit, valuation and weak topologies are specified separately. On complete discretely valued `K` of characteristic 0 with residue field of characteristic `p` these carriers, their Gauss norms, the bounded and integral subrings and the Amice ring are those of NoncommutativeAndEquivariantIwasawa §F.6 stage 1, restricted along the identity on Laurent coefficients after fixing the coefficient embedding and the lifted parameter; the definition over arbitrary complete nontrivially nonarchimedean `K` is this roadmap's extension of them.
+**Definition.** For a complete nontrivially nonarchimedean normed field `K`, define `A(r,1)`, for `0 < r < 1`, by the Laurent coefficient families `(a_n)` with `|a_n|ρ^n` tending to zero as `|n|` tends to infinity for every `r < ρ < 1`; multiply by convergent Cauchy convolution. Define `R_K` as their directed union, with each `A(r,1)` carrying its radius-indexed Fréchet topology and `R_K` its locally convex inductive-limit topology. Define `R^bd` by bounded coefficients and `R^int` by integral coefficients. For the Amice ring `E` require bounded coefficients and `a_n → 0` as `n → −∞`; `O_E` is its integral part. These carrier definitions also make sense in equal characteristic; the differential and Frobenius statements below impose their own characteristic hypotheses. For discretely valued `K`, `O_E` is the integral part of `E`, `R^bd = R^int[1/π]` and `E = O_E[1/π]`. These are coefficient carriers before a Frobenius lift is chosen; their chart, inductive-limit, valuation and weak topologies are specified separately. On complete discretely valued `K` of characteristic 0 with residue field of characteristic `p` these carriers, their Gauss norms, the bounded and integral subrings and the Amice ring are those of NoncommutativeAndEquivariantIwasawa §F.6.1, restricted along the identity on Laurent coefficients after fixing the coefficient embedding and the lifted parameter; the definition over arbitrary complete nontrivially nonarchimedean `K` is this roadmap's extension of them.
 
 *Hypotheses.*
 
@@ -188,18 +188,18 @@ The API:
 
 *Proof sketch.* Construct the Laurent subalgebras by radius-wise summability of convolution. Positive radii are mandatory. Define restriction, Gauss norms only at radii of convergence, the directed union and its final locally convex topology. This is the coefficient construction of Kedlaya, overview Definition 3.5.1, before the Cohen/Witt comparison. The precise topologies are §RD.0.2 and the field extensions §RD.0.17; both are stated on these underlying coefficient carriers. Define bounded and integral coefficient subrings and the complete bounded Amice carrier. Multiplication is convergent Cauchy convolution, not pointwise multiplication; the negative-tail condition makes reduction an element of `k((t))`. (Kedlaya, *Local monodromy of p-adic differential equations: an overview*, Definition 3.5.1, p. 15; Kedlaya, *A p-adic local monodromy theorem*, §2.3, pp. 12–14.)
 
-*Needs:* Mathlib `DiscreteConvolution.ringConvolution`; NoncommutativeAndEquivariantIwasawa §F.6 stage 1 *Field Robba and étale prefix* (the carriers over complete discretely valued fields of characteristic 0).
+*Needs:* Mathlib `DiscreteConvolution.ringConvolution`; NoncommutativeAndEquivariantIwasawa §F.6.1 *Field Robba and étale realization* (the carriers over complete discretely valued fields of characteristic 0).
 
 **Checks.**
 
 - The Laurent monomials `t` and `t^−1` multiply to 1.
 - The constant series `C(c)` has coefficient `c` at 0 and zero at all nonzero indices.
 - The coefficient family equal to 1 at every negative index and 0 elsewhere belongs neither to `R_K` nor to `E`.
-- On complete discretely valued `K` of characteristic 0 (for instance `K=W(k)[1/p]`), the carriers `R_K, R^bd, R^int, E, O_E` and their Gauss norms are NoncommutativeAndEquivariantIwasawa §F.6 stage 1's, restricted along the identity on Laurent coefficients once the coefficient embedding and the lifted parameter are fixed. FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.7–R07.4.8 consumes the same carriers for a perfect residue field `k`, `K=W(k)[1/p]`, `q=p` and `σ(t)=t^p`. Over complete nonarchimedean `K` that is not discretely valued, or of positive characteristic, the carriers are this roadmap's own.
+- On complete discretely valued `K` of characteristic 0 (for instance `K=W(k)[1/p]`), the carriers `R_K, R^bd, R^int, E, O_E` and their Gauss norms are NoncommutativeAndEquivariantIwasawa §F.6.1's, restricted along the identity on Laurent coefficients once the coefficient embedding and the lifted parameter are fixed. FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.7–R07.4.8 consumes the same carriers for a perfect residue field `k`, `K=W(k)[1/p]`, `q=p` and `σ(t)=t^p`. Over complete nonarchimedean `K` that is not discretely valued, or of positive characteristic, the carriers are this roadmap's own.
 
 ### RD.0.2 Laurent Fréchet charts and the Robba inductive limit
 
-**Construction.** On the Laurent carrier define `A_K(I)` for a nonempty interval `I` of positive multiplicative radii by convergence at every radius in `I`. At radius `ρ` use `|f|_ρ = sup_n |a_n|ρ^n`. On each compact window `J=[α,β]` inside `I` use `p_J=max(|·|_α,|·|_β)`. `A_K(I)` carries the separated complete topology generated by these seminorms and is their compatible projective limit; a compact `I` gives its Banach norm `p_I`. For a disc containing the centre use only `n≥0` and include evaluation at zero. Identify this positive-power chart coefficientwise with RestrictedPowerSeries §§1.1–1.2 for a closed disc and §7.1 for an open disc: these are `K`-algebra isomorphisms preserving each Gauss seminorm, hence homeomorphisms. They intertwine restrictions, polynomial inclusions and evaluation, including at zero; the disc completeness and projective-limit descriptions are transported from that supplier. `R_K` is the union of `A_K((r,1))`, with the nonarchimedean locally convex inductive-limit topology of LocallyAnalyticDistributions Layer 0 (the finest locally convex topology making all chart inclusions continuous); each `A_K(I)` is the L0 projective limit of its compact-window Banach charts. A cofinal sequence `r_j` increasing to 1 gives the same locally convex inductive limit (LF) topology. No strictness, bounded-set factorisation or completeness of this inductive limit is assumed.
+**Construction.** On the Laurent carrier define `A_K(I)` for a nonempty interval `I` of positive multiplicative radii by convergence at every radius in `I`. At radius `ρ` use `|f|_ρ = sup_n |a_n|ρ^n`. On each compact window `J=[α,β]` inside `I` use `p_J=max(|·|_α,|·|_β)`. `A_K(I)` carries the separated complete topology generated by these seminorms and is their compatible projective limit; a compact `I` gives its Banach norm `p_I`. For a disc containing the centre use only `n≥0` and include evaluation at zero. Identify this positive-power chart coefficientwise with RestrictedPowerSeries §§1.1–1.2 for a closed disc and §7.1 for an open disc: these are `K`-algebra isomorphisms preserving each Gauss seminorm, hence homeomorphisms. They intertwine restrictions, polynomial inclusions and evaluation, including at zero; the disc completeness and projective-limit descriptions are transported from that supplier. `R_K` is the union of `A_K((r,1))`, with the nonarchimedean locally convex inductive-limit topology of LocallyAnalyticDistributions §0.0 (*Locally convex limits*) (the finest locally convex topology making all chart inclusions continuous); each `A_K(I)` is the §0.0 projective limit of its compact-window Banach charts. A cofinal sequence `r_j` increasing to 1 gives the same locally convex inductive limit (LF) topology. No strictness, bounded-set factorisation or completeness of this inductive limit is assumed.
 
 *Hypotheses.*
 
@@ -210,10 +210,10 @@ The API:
 The API:
 
 - The topology is WithSeminorms for the compact-window Gauss family on the carrier.
-- Each `A_K(I)`, and `R_K`, is a Hausdorff nonarchimedean locally convex K-space in the sense of LocallyAnalyticDistributions Layer 0 (IsNALocallyConvex): `A_K(I)` is the L0 projective limit of its compact-window Banach charts and `R_K` the L0 inductive limit of the charts `A_K((r,1))`.
+- Each `A_K(I)`, and `R_K`, is a Hausdorff nonarchimedean locally convex K-space in the sense of LocallyAnalyticDistributions §0.0 (*Locally convex spaces and separation*, *Locally convex limits*): `A_K(I)` is the §0.0 projective limit of its compact-window Banach charts and `R_K` the §0.0 inductive limit of the charts `A_K((r,1))`.
 - For `J⊆I`, restriction `A_K(I)→A_K(J)` is an injective continuous K-algebra map and composes strictly on coefficients.
 - `A_K(I)` is complete and Hausdorff; the compact endpoint maximum is its Banach norm.
-- A K-linear map from `R_K` to a nonarchimedean locally convex K-space is continuous iff its restriction to every `A_K((r,1))` is continuous; this is the L0 continuity criterion for inductive limits `(naInductiveLimit_continuous_iff)` applied to the chart system.
+- A K-linear map from `R_K` to a nonarchimedean locally convex K-space is continuous iff its restriction to every `A_K((r,1))` is continuous; this is the continuity criterion for inductive limits in LocallyAnalyticDistributions §0.0 (*Locally convex limits*) applied to the chart system.
 - Every cofinal countable increasing family `r_j→1` yields the same union and the same final seminorm topology.
 - `p_J(fg)≤p_J(f)p_J(g)`; constants have Gauss norm `|c|` and `|t^n|_ρ=ρ^n`.
 
@@ -221,7 +221,7 @@ The API:
 
 1. Use the coefficient carrier and convolution. Ultrametric summability gives the submultiplicative Gauss bounds; truncation by finite Laurent polynomials converges on every compact positive-radius window.
 2. Construct the compact completion as weighted two-sided null sequences. Compatible coefficient limits on a countable compact exhaustion give completeness and metrisability of `A_K(I)`; the topology does not depend on the exhaustion.
-3. For discs extend a supplied coefficient family by zero at negative indices and restrict back to `ℕ`. These inverse maps preserve convolution, all Gauss seminorms and evaluation, giving the identifications with RestrictedPowerSeries. Give the existing Robba union the locally convex inductive-limit topology of LocallyAnalyticDistributions §0.0 (i): a lattice is open exactly when its preimage in every chart is open, and a linear map out of `R_K` is continuous exactly when its restrictions to all charts are. Each chart is the projective limit of part (ii) over its compact windows. Chart restriction is injective and continuous; multiplication is continuous on every fixed chart and separately continuous on the union.
+3. For discs extend a supplied coefficient family by zero at negative indices and restrict back to `ℕ`. These inverse maps preserve convolution, all Gauss seminorms and evaluation, giving the identifications with RestrictedPowerSeries. Give the existing Robba union the locally convex inductive-limit topology of LocallyAnalyticDistributions §0.0 (*Locally convex limits*): a lattice is open exactly when its preimage in every chart is open, and a linear map out of `R_K` is continuous exactly when its restrictions to all charts are. Each chart is the projective limit over its compact windows as in the same target. Chart restriction is injective and continuous; multiplication is continuous on every fixed chart and separately continuous on the union.
 
 *Sources.* Lazard, *Les zéros des fonctions analytiques d’une variable sur un corps valué complet*, §2, (2.1)–(2.6) and Proposition 1, pp.50–51; Kedlaya, *Slope filtrations revisited*, Definition 2.4.2 and Remark 2.4.3, p. 14; Example 2.4.9, p. 15; Colmez–Fargues–Fontaine, *Préface to Courbes et fibrés vectoriels en théorie de Hodge p-adique*, Préface §2.5.1, p.24.
 
@@ -881,7 +881,7 @@ The API:
 - `t` is a unit of `R^int`; `π` is not a unit of `R^int` but is a unit of `R^bd`; `t − p = t(1 − p t^{-1})` is a unit of `R^int` because `p t^{-1} ∈ m_R`.
 - `Σ_{n≥0} p^n t^{-p^n}` lies in `O_E` but not in `R^int` (completion versus overconvergence target).
 - The residue field of `R^int` is `k((t))`, not `k`: the reduction of `Σ c_i t^i` is `Σ c̄_i t^i`.
-- The ring `R^bd` here is NoncommutativeAndEquivariantIwasawa §F.6 stage 1's bounded subring `R_K^bd = R_K^int[1/π]`, restricted along the identity on Laurent coefficients once the coefficient embedding and the lifted parameter are fixed; the statement proved here is about that carrier. FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.7–R07.4.8 consumes the same ring for a perfect residue field `k`, `K=W(k)[1/p]`, `q=p` and `σ(t)=t^p`.
+- The ring `R^bd` here is NoncommutativeAndEquivariantIwasawa §F.6.1's bounded subring `R_K^bd = R_K^int[1/π]`, restricted along the identity on Laurent coefficients once the coefficient embedding and the lifted parameter are fixed; the statement proved here is about that carrier. FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.7–R07.4.8 consumes the same ring for a perfect residue field `k`, `K=W(k)[1/p]`, `q=p` and `σ(t)=t^p`.
 
 ### RD.0.27 Units of the Robba ring are exactly the nonzero elements of `R^bd` (Lazard, Kedlaya)
 
@@ -903,7 +903,7 @@ The API:
 
 - `Π_{i≥1}(1 − t^{p^i}/p^i) ∈ R` has infinitely many slopes accumulating at the boundary and is not a unit.
 - `t` is a unit; `1 + p t^{-1}` is a unit; `log(1+t)` is not a unit of `R` (it vanishes at the points `ζ − 1, ζ` a p-power root of unity, which approach the boundary).
-- The ring `R^bd` here is NoncommutativeAndEquivariantIwasawa §F.6 stage 1's bounded subring `R_K^bd = R_K^int[1/π]`, restricted along the identity on Laurent coefficients once the coefficient embedding and the lifted parameter are fixed; the statement proved here is about that carrier. FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.7–R07.4.8 consumes the same ring for a perfect residue field `k`, `K=W(k)[1/p]`, `q=p` and `σ(t)=t^p`.
+- The ring `R^bd` here is NoncommutativeAndEquivariantIwasawa §F.6.1's bounded subring `R_K^bd = R_K^int[1/π]`, restricted along the identity on Laurent coefficients once the coefficient embedding and the lifted parameter are fixed; the statement proved here is about that carrier. FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.7–R07.4.8 consumes the same ring for a perfect residue field `k`, `K=W(k)[1/p]`, `q=p` and `σ(t)=t^p`.
 
 ### RD.0.28 Closed ideals of the Robba germ ring
 
@@ -1080,7 +1080,7 @@ The API:
 - An element of `R^alg` is a unit iff it is a nonzero element of `Γ^alg_con[π^{-1}]`.
 - `H⁰(R^alg(−1)) ≠ 0` while `H⁰(Γ^alg_con[π^{-1}](−1)) = 0`: the eigenvector `Σ [y^{q^{-i}}]π^i` is not bounded.
 - `H⁰` of the rank-one `σ`-module `R^alg(−1)` is in bijection with the maximal ideal of `ℓ^alg` (Lemma 4.3.1): nonzero Frobenius eigenvectors of negative slope exist over `R^alg` but not over `O[π^{-1}]`.
-- For modules over the Robba ring over complete discretely valued `K` of characteristic 0 with an overconvergent Frobenius lift, degrees, slopes, extended Robba modules, the Dieudonné–Manin decomposition, the slope filtration and descent of pure modules are NoncommutativeAndEquivariantIwasawa §F.6 stage 2's: the same submodules, with each uniformiser-normalised slope label here equal to `e` times the supplier's `p`-normalised label (its adapter `deg_w = e_C·deg`). FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.7–R07.4.8 consumes the same objects for a perfect residue field `k`, `K=W(k)[1/p]`, `q=p` and `σ(t)=t^p`. Outside that domain the target is this roadmap's own.
+- For modules over the Robba ring over complete discretely valued `K` of characteristic 0 with an overconvergent Frobenius lift, degrees, slopes, extended Robba modules, the Dieudonné–Manin decomposition, the slope filtration and descent of pure modules are NoncommutativeAndEquivariantIwasawa §F.6.2's: the same submodules, with each uniformiser-normalised slope label here equal to `e` times the supplier's `p`-normalised label (its adapter `deg_w = e_C·deg`). FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.7–R07.4.8 consumes the same objects for a perfect residue field `k`, `K=W(k)[1/p]`, `q=p` and `σ(t)=t^p`. Outside that domain the target is this roadmap's own.
 
 ### RD.0.35 The `σ`-equivariant embedding of `R^int, R^bd, E, R` into `Γ^alg_con, Γ^alg_con[π^{-1}], Γ^alg[π^{-1}], R^alg`
 
@@ -2306,7 +2306,7 @@ The API:
 - Over `R^int, F = π` on `R^int` is a `σ`-module structure `(R^int(1))`, isomorphic after inverting `π` to `R^bd(1)` but not isomorphic over `R^int` to `R^int(0)`.
 - Rank one `A(n)`: basis `e` with `F e = π^n e`; `H⁰(A(0)) ⊇` the `σ`-fixed elements of `O_K[π^{-1}]`.
 - For `A = W(k)[1/p], k` perfect, `O = W(k), σ` the Witt Frobenius and `q = p, σ`-modules are Mathlib's isocrystals WittVector.Isocrystal `p k V` and `A(m)` is StandardOneDimIsocrystal `p k m`.
-- For modules over the Robba ring over complete discretely valued `K` of characteristic 0 with an overconvergent Frobenius lift, degrees, slopes, extended Robba modules, the Dieudonné–Manin decomposition, the slope filtration and descent of pure modules are NoncommutativeAndEquivariantIwasawa §F.6 stage 2's: the same submodules, with each uniformiser-normalised slope label here equal to `e` times the supplier's `p`-normalised label (its adapter `deg_w = e_C·deg`). FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.7–R07.4.8 consumes the same objects for a perfect residue field `k`, `K=W(k)[1/p]`, `q=p` and `σ(t)=t^p`. Outside that domain the target is this roadmap's own.
+- For modules over the Robba ring over complete discretely valued `K` of characteristic 0 with an overconvergent Frobenius lift, degrees, slopes, extended Robba modules, the Dieudonné–Manin decomposition, the slope filtration and descent of pure modules are NoncommutativeAndEquivariantIwasawa §F.6.2's: the same submodules, with each uniformiser-normalised slope label here equal to `e` times the supplier's `p`-normalised label (its adapter `deg_w = e_C·deg`). FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.7–R07.4.8 consumes the same objects for a perfect residue field `k`, `K=W(k)[1/p]`, `q=p` and `σ(t)=t^p`. Outside that domain the target is this roadmap's own.
 
 ### RD.1.22 Restriction and induction of Frobenius `([a]_*, [a]^*)` and Frobenius pullback
 
@@ -2415,7 +2415,7 @@ The API:
 - The slope cannot be read off the valuations of the entries of one Frobenius matrix: the matrix [[0, 1],`[p, 0]]` has entries of valuations 0 and 1, but degree 1 and slope 1/2 (it is `M_{1,2}`).
 - `μ(M_{c,d}) = c/d`.
 - For `O = W(k) (π = p)`, a `σ`-module over `W(k)[1/p]` with F-matrix `diag(1, p)` has degree 1 and slope 1/2.
-- For modules over the Robba ring over complete discretely valued `K` of characteristic 0 with an overconvergent Frobenius lift, degrees, slopes, extended Robba modules, the Dieudonné–Manin decomposition, the slope filtration and descent of pure modules are NoncommutativeAndEquivariantIwasawa §F.6 stage 2's: the same submodules, with each uniformiser-normalised slope label here equal to `e` times the supplier's `p`-normalised label (its adapter `deg_w = e_C·deg`). FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.7–R07.4.8 consumes the same objects for a perfect residue field `k`, `K=W(k)[1/p]`, `q=p` and `σ(t)=t^p`. Outside that domain the target is this roadmap's own.
+- For modules over the Robba ring over complete discretely valued `K` of characteristic 0 with an overconvergent Frobenius lift, degrees, slopes, extended Robba modules, the Dieudonné–Manin decomposition, the slope filtration and descent of pure modules are NoncommutativeAndEquivariantIwasawa §F.6.2's: the same submodules, with each uniformiser-normalised slope label here equal to `e` times the supplier's `p`-normalised label (its adapter `deg_w = e_C·deg`). FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.7–R07.4.8 consumes the same objects for a perfect residue field `k`, `K=W(k)[1/p]`, `q=p` and `σ(t)=t^p`. Outside that domain the target is this roadmap's own.
 
 ### RD.1.26 Semistable and stable `σ`-modules, HN filtrations, HN polygons and descent of subobjects
 
@@ -2446,7 +2446,7 @@ The API:
 - Under the sign change `μ ↦ −μ` these are the usual Harder–Narasimhan conventions for vector bundles (semistable means `μ(N) ≤ μ(M)` for subobjects `N`), so `A(1)`, of arithmetic slope 1, corresponds to a bundle of slope `−1`.
 - `A(0) ⊕ A(1)` is not semistable (`A(0)` is a submodule of smaller slope); its HN filtration is `0 ⊂ A(0) ⊂ A(0) ⊕ A(1)` with polygon slopes 0, 1.
 - `M_{1,2}` is stable of slope 1/2 and has HN polygon with slopes 1/2, 1/2.
-- For modules over the Robba ring over complete discretely valued `K` of characteristic 0 with an overconvergent Frobenius lift, degrees, slopes, extended Robba modules, the Dieudonné–Manin decomposition, the slope filtration and descent of pure modules are NoncommutativeAndEquivariantIwasawa §F.6 stage 2's: the same submodules, with each uniformiser-normalised slope label here equal to `e` times the supplier's `p`-normalised label (its adapter `deg_w = e_C·deg`). FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.7–R07.4.8 consumes the same objects for a perfect residue field `k`, `K=W(k)[1/p]`, `q=p` and `σ(t)=t^p`. Outside that domain the target is this roadmap's own.
+- For modules over the Robba ring over complete discretely valued `K` of characteristic 0 with an overconvergent Frobenius lift, degrees, slopes, extended Robba modules, the Dieudonné–Manin decomposition, the slope filtration and descent of pure modules are NoncommutativeAndEquivariantIwasawa §F.6.2's: the same submodules, with each uniformiser-normalised slope label here equal to `e` times the supplier's `p`-normalised label (its adapter `deg_w = e_C·deg`). FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.7–R07.4.8 consumes the same objects for a perfect residue field `k`, `K=W(k)[1/p]`, `q=p` and `σ(t)=t^p`. Outside that domain the target is this roadmap's own.
 - The zero module gives the singleton `(0,0)`, with no slopes, rather than the supplier's empty polygon. On `[0,2]`, slopes `(1,1)` dominate `(0,2)` with equal endpoint `(2,2)`; dominance is not termwise slope comparison.
 
 ### RD.1.27 Standard `σ`-modules `M_{c,d}` and their tensor products, twists, duals, `H⁰, H¹`, Hom and Ext
@@ -2481,7 +2481,7 @@ The API:
 - `M_{1,2}` has no basis of F-eigenvectors with integral slopes: such a basis would give integral HN slopes, contradicting {1/2, 1/2}. Individual eigenvectors are not ruled out. `F^2(e_i) = πe_i` on each displayed basis vector; on arbitrary vectors `F^2` acts by `π` times `σ²` on coefficients.
 - `M_(1,2) ⊗ M_(1,2) ≅ M_(1,1)^(⊕4) = A(1)^(⊕4)`; the multiplicity is `2·2/1 = 4`.
 - Sign dictionary: the standard vector-bundle block of slope `d/h (φ(e_h) = π^{-d}e_1)` is Kedlaya's `M_{−d,h}`; its isocrystal slope is `−d/h`, and the associated bundle has slope `+d/h`.
-- For modules over the Robba ring over complete discretely valued `K` of characteristic 0 with an overconvergent Frobenius lift, degrees, slopes, extended Robba modules, the Dieudonné–Manin decomposition, the slope filtration and descent of pure modules are NoncommutativeAndEquivariantIwasawa §F.6 stage 2's: the same submodules, with each uniformiser-normalised slope label here equal to `e` times the supplier's `p`-normalised label (its adapter `deg_w = e_C·deg`). FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.7–R07.4.8 consumes the same objects for a perfect residue field `k`, `K=W(k)[1/p]`, `q=p` and `σ(t)=t^p`. Outside that domain the target is this roadmap's own.
+- For modules over the Robba ring over complete discretely valued `K` of characteristic 0 with an overconvergent Frobenius lift, degrees, slopes, extended Robba modules, the Dieudonné–Manin decomposition, the slope filtration and descent of pure modules are NoncommutativeAndEquivariantIwasawa §F.6.2's: the same submodules, with each uniformiser-normalised slope label here equal to `e` times the supplier's `p`-normalised label (its adapter `deg_w = e_C·deg`). FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.7–R07.4.8 consumes the same objects for a perfect residue field `k`, `K=W(k)[1/p]`, `q=p` and `σ(t)=t^p`. Outside that domain the target is this roadmap's own.
 
 ### RD.1.28 Existence of eigenvectors and of embeddings of twists over `R^alg`
 
@@ -2657,7 +2657,7 @@ The API:
 - For `F v_1 = v_2, F v_2 = p v_1 + u v_2` over `R^bd` (`u = t`, standard lift, `O = ℤ_p`) the generic slopes are {0, 1} but the special slopes are {1/2, 1/2}: generic and special slopes must not be conflated.
 - The slope polygon is in general not the Newton polygon of the characteristic polynomial of a Frobenius matrix (Notes on isocrystals Remark 3.4, citing Katz; slope filtrations revisited Remark 5.2.7); it is for the companion matrix of a cyclic vector (generic-Newton-polygon target).
 - The Newton polygons of `x^2 − x − 3` (at 3) and `x^2 − 5` (at 5) have slopes {0, 1} and {1/2, 1/2}: these are the generic polygons of the `σ`-modules with F-matrices [[0,1],[3,1]] over `W(F̄_3)[1/3]` and [[0,1],[5,0]] over `W(F̄_5)[1/5]`.
-- For modules over the Robba ring over complete discretely valued `K` of characteristic 0 with an overconvergent Frobenius lift, degrees, slopes, extended Robba modules, the Dieudonné–Manin decomposition, the slope filtration and descent of pure modules are NoncommutativeAndEquivariantIwasawa §F.6 stage 2's: the same submodules, with each uniformiser-normalised slope label here equal to `e` times the supplier's `p`-normalised label (its adapter `deg_w = e_C·deg`). FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.7–R07.4.8 consumes the same objects for a perfect residue field `k`, `K=W(k)[1/p]`, `q=p` and `σ(t)=t^p`. Outside that domain the target is this roadmap's own.
+- For modules over the Robba ring over complete discretely valued `K` of characteristic 0 with an overconvergent Frobenius lift, degrees, slopes, extended Robba modules, the Dieudonné–Manin decomposition, the slope filtration and descent of pure modules are NoncommutativeAndEquivariantIwasawa §F.6.2's: the same submodules, with each uniformiser-normalised slope label here equal to `e` times the supplier's `p`-normalised label (its adapter `deg_w = e_C·deg`). FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.7–R07.4.8 consumes the same objects for a perfect residue field `k`, `K=W(k)[1/p]`, `q=p` and `σ(t)=t^p`. Outside that domain the target is this roadmap's own.
 
 ### RD.1.36 Pure (isoclinic) and unit-root `σ`-modules over `R, R^bd` and `E`
 
@@ -2686,7 +2686,7 @@ The API:
 - The zero module is isoclinic of every slope (vacuously).
 - An isocrystal over `W(k)[1/p]` is unit-root iff it has an F-stable `W(k)`-lattice on which `F` is bijective (étale), matching Notes on isocrystals Definition 3.3.
 - `R(c)` is isoclinic of slope `c`; `M_{1,2} ⊗ R` is isoclinic of slope 1/2; `R(0) ⊕ R(1)` is not isoclinic.
-- For modules over the Robba ring over complete discretely valued `K` of characteristic 0 with an overconvergent Frobenius lift, degrees, slopes, extended Robba modules, the Dieudonné–Manin decomposition, the slope filtration and descent of pure modules are NoncommutativeAndEquivariantIwasawa §F.6 stage 2's: the same submodules, with each uniformiser-normalised slope label here equal to `e` times the supplier's `p`-normalised label (its adapter `deg_w = e_C·deg`). FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.7–R07.4.8 consumes the same objects for a perfect residue field `k`, `K=W(k)[1/p]`, `q=p` and `σ(t)=t^p`. Outside that domain the target is this roadmap's own.
+- For modules over the Robba ring over complete discretely valued `K` of characteristic 0 with an overconvergent Frobenius lift, degrees, slopes, extended Robba modules, the Dieudonné–Manin decomposition, the slope filtration and descent of pure modules are NoncommutativeAndEquivariantIwasawa §F.6.2's: the same submodules, with each uniformiser-normalised slope label here equal to `e` times the supplier's `p`-normalised label (its adapter `deg_w = e_C·deg`). FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.7–R07.4.8 consumes the same objects for a perfect residue field `k`, `K=W(k)[1/p]`, `q=p` and `σ(t)=t^p`. Outside that domain the target is this roadmap's own.
 - The completed coefficient `Σ_{n≥0}pⁿt^(−pⁿ) ∈ O_E` has term norms `p⁻ⁿρ^(−pⁿ)` that do not tend to zero at any `ρ<1`. Thus the ring diagram supplies no analytic base change from arbitrary `E`-modules to `R^alg`.
 
 ### RD.1.37 Calculus of slopes: direct sums, tensor products, exterior powers, restriction of Frobenius, twists, Hom vanishing
@@ -3816,11 +3816,11 @@ finite comodules (§RD.2.52), used in §RD.5.112a and by the global monodromy gr
 
 - Unit-root example: `M = R_K·e` with `F e = e` is the base change of `R^bd·e`; the rank one `σ`-module `R_K(c)` is isoclinic of slope `c` and descends to `R^bd(c)`.
 - The special-but-not-generic isoclinic case: SFR §7.3's `M` is isoclinic of special slope 1/2 over `Γ_an,con`, so by (c) `M ⊗ Γ_an,con` has a model over `Γ_con[π^{-1}]` that is isoclinic of GENERIC slope 1/2 — necessarily different from the given model (generic slopes 0, 1).
-- For modules over the Robba ring over complete discretely valued `K` of characteristic 0 with an overconvergent Frobenius lift, degrees, slopes, extended Robba modules, the Dieudonné–Manin decomposition, the slope filtration and descent of pure modules are NoncommutativeAndEquivariantIwasawa §F.6 stage 2's: the same submodules, with each uniformiser-normalised slope label here equal to `e` times the supplier's `p`-normalised label (its adapter `deg_w = e_C·deg`). FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.7–R07.4.8 consumes the same objects for a perfect residue field `k`, `K=W(k)[1/p]`, `q=p` and `σ(t)=t^p`. Outside that domain the target is this roadmap's own.
+- For modules over the Robba ring over complete discretely valued `K` of characteristic 0 with an overconvergent Frobenius lift, degrees, slopes, extended Robba modules, the Dieudonné–Manin decomposition, the slope filtration and descent of pure modules are NoncommutativeAndEquivariantIwasawa §F.6.2's: the same submodules, with each uniformiser-normalised slope label here equal to `e` times the supplier's `p`-normalised label (its adapter `deg_w = e_C·deg`). FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.7–R07.4.8 consumes the same objects for a perfect residue field `k`, `K=W(k)[1/p]`, `q=p` and `σ(t)=t^p`. Outside that domain the target is this roadmap's own.
 
 ### RD.2.7 Slope filtration theorem for `σ`-modules over the Robba ring (Kedlaya)
 
-**Theorem.** Let `M` be a `σ`-module over `Γ_an,con = Γ^E_an,con` with `E = k((t))` (i.e. over the Robba ring `R_K` with a Frobenius lift `φ`, §RD.0.5), or more generally over `Γ^E_an,con` for `E` complete with enough units. Then there is a UNIQUE filtration `0 = M_0 ⊂ M_1 ⊂`... `⊂ M_l = M` by saturated `σ`-submodules such that (a) each `M_i/M_{i−1}` is isoclinic of some slope `s_i` and (b) `s_1 <`... `< s_l`; it is the HN filtration of `M`. Moreover: (c) its formation commutes with base change to `Γ^{E'}_an,con` for any complete extension `E'` of `E` with enough units (in particular to `Γ^alg_an,con`, so absolute HN slopes are the HN slopes); (d) `M` is semistable iff it is isoclinic; (e) (precise form, arXiv:math/0110124 Theorem 6.10) each `M_i/M_{i−1}` contains a unique F-stable `Γ_con[π^{-1}]`-submodule `N_i` of the same rank spanning it over `Γ_an,con`, all of whose generic slopes equal `s_i`; conditions (a),(b) determine the filtration uniquely. In the notation of arXiv:math/0110124 (Theorem 1.2): `M_i/M_{i−1} ≅ N_i ⊗ Γ_an,con` with `N_i` defined over `Γ_con[1/p]` and all slopes of `N_i` equal to `s_i`. For `E = k((t))` with an overconvergent Frobenius lift, (a), (b) and (e) are consumed from NoncommutativeAndEquivariantIwasawa §F.6 stage 2: its slope filtration and pure descended models are the same submodules, and each slope `s_i` here is `e = v_π(p)` times the supplier's `p`-normalised slope (its adapter `deg_w = e_C·deg`); the proof sketch below is needed for the more general `E` with enough units and for (c) and (d).
+**Theorem.** Let `M` be a `σ`-module over `Γ_an,con = Γ^E_an,con` with `E = k((t))` (i.e. over the Robba ring `R_K` with a Frobenius lift `φ`, §RD.0.5), or more generally over `Γ^E_an,con` for `E` complete with enough units. Then there is a UNIQUE filtration `0 = M_0 ⊂ M_1 ⊂`... `⊂ M_l = M` by saturated `σ`-submodules such that (a) each `M_i/M_{i−1}` is isoclinic of some slope `s_i` and (b) `s_1 <`... `< s_l`; it is the HN filtration of `M`. Moreover: (c) its formation commutes with base change to `Γ^{E'}_an,con` for any complete extension `E'` of `E` with enough units (in particular to `Γ^alg_an,con`, so absolute HN slopes are the HN slopes); (d) `M` is semistable iff it is isoclinic; (e) (precise form, arXiv:math/0110124 Theorem 6.10) each `M_i/M_{i−1}` contains a unique F-stable `Γ_con[π^{-1}]`-submodule `N_i` of the same rank spanning it over `Γ_an,con`, all of whose generic slopes equal `s_i`; conditions (a),(b) determine the filtration uniquely. In the notation of arXiv:math/0110124 (Theorem 1.2): `M_i/M_{i−1} ≅ N_i ⊗ Γ_an,con` with `N_i` defined over `Γ_con[1/p]` and all slopes of `N_i` equal to `s_i`. For `E = k((t))` with an overconvergent Frobenius lift, (a), (b) and (e) are consumed from NoncommutativeAndEquivariantIwasawa §F.6.2: its slope filtration and pure descended models are the same submodules, and each slope `s_i` here is `e = v_π(p)` times the supplier's `p`-normalised slope (its adapter `deg_w = e_C·deg`); the proof sketch below is needed for the more general `E` with enough units and for (c) and (d).
 
 *Hypotheses.*
 
@@ -3840,7 +3840,7 @@ finite comodules (§RD.2.52), used in §RD.5.112a and by the global monodromy gr
 
 *Sources.* Kedlaya, *Slope filtrations revisited*, Theorem 6.4.1, p. 65, and Corollary 6.4.2, p. 66; Kedlaya, *A p-adic local monodromy theorem*, Section 1.2, Theorem 1.2, p. 5, and Section 6.3, Theorem 6.10 and proof, pp. 77-78, and Theorem 1.2, Ann. of Math. 160 (2004), p. 97.
 
-*Needs:* NoncommutativeAndEquivariantIwasawa §F.6 stage 2 *Slope and local-monodromy prefix* (slope filtration and pure descent for `E = k((t))`); §RD.2.6 *Isoclinic `σ`-modules descend uniquely from the Robba ring to the bounded Robba ring*; §RD.1.33 *Dieudonné-Manin decomposition of `σ`-modules over the extended Robba ring `R^alg` (Kedlaya)*; §RD.1.28 *Existence of eigenvectors and of embeddings of twists over `R^alg`*; §RD.1.26 *Semistable and stable `σ`-modules, HN filtrations, HN polygons and descent of subobjects*; §RD.0.30 *Finite modules over Bézout domains: unimodular rows, saturated spans, freeness, Galois descent of saturated submodules*; §RD.2.5 *Good models: every `σ`-module over `Γ_an,con` has, after a finite separable extension, a model with equal polygons*; §RD.2.4 *Coincident generic and special polygons give a common filtration over `Γ_con[π^{-1}]`*; §RD.0.31 *Finite separable extensions: `Γ^L_con` finite étale over `Γ^ℓ_con` and `Γ^L_an,con = Γ^ℓ_an,con ⊗ Γ^L_con`*; §RD.1.36 *Pure (isoclinic) and unit-root `σ`-modules over `R, R^bd` and `E`*; §RD.0.25 *The Robba ring `R_K` is Kedlaya's analytic ring `Γ^{k((t))}_an,con`: naive and true truncated weighted minima agree*; §RD.0.5 *Weakly continuous Frobenius lifts on the integral Amice ring*; §RD.1.35 *Frobenius slopes and Newton (HN) polygons of `σ`-modules: generic slopes over `E` and `R^bd`, special slopes over `R`*; §RD.1.29 *Every `σ`-module over `Γ_an,con` has a Harder-Narasimhan filtration*; §RD.1.40 *Descent of a saturated subobject through its determinant line*.
+*Needs:* NoncommutativeAndEquivariantIwasawa §F.6.2 *Field slopes and local monodromy* (slope filtration and pure descent for `E = k((t))`); §RD.2.6 *Isoclinic `σ`-modules descend uniquely from the Robba ring to the bounded Robba ring*; §RD.1.33 *Dieudonné-Manin decomposition of `σ`-modules over the extended Robba ring `R^alg` (Kedlaya)*; §RD.1.28 *Existence of eigenvectors and of embeddings of twists over `R^alg`*; §RD.1.26 *Semistable and stable `σ`-modules, HN filtrations, HN polygons and descent of subobjects*; §RD.0.30 *Finite modules over Bézout domains: unimodular rows, saturated spans, freeness, Galois descent of saturated submodules*; §RD.2.5 *Good models: every `σ`-module over `Γ_an,con` has, after a finite separable extension, a model with equal polygons*; §RD.2.4 *Coincident generic and special polygons give a common filtration over `Γ_con[π^{-1}]`*; §RD.0.31 *Finite separable extensions: `Γ^L_con` finite étale over `Γ^ℓ_con` and `Γ^L_an,con = Γ^ℓ_an,con ⊗ Γ^L_con`*; §RD.1.36 *Pure (isoclinic) and unit-root `σ`-modules over `R, R^bd` and `E`*; §RD.0.25 *The Robba ring `R_K` is Kedlaya's analytic ring `Γ^{k((t))}_an,con`: naive and true truncated weighted minima agree*; §RD.0.5 *Weakly continuous Frobenius lifts on the integral Amice ring*; §RD.1.35 *Frobenius slopes and Newton (HN) polygons of `σ`-modules: generic slopes over `E` and `R^bd`, special slopes over `R`*; §RD.1.29 *Every `σ`-module over `Γ_an,con` has a Harder-Narasimhan filtration*; §RD.1.40 *Descent of a saturated subobject through its determinant line*.
 
 **Checks.**
 
@@ -3849,7 +3849,7 @@ finite comodules (§RD.2.52), used in §RD.5.112a and by the global monodromy gr
 - SFR §7.3 example `(F v_1 = v_2, F v_2 = p v_1 + u v_2, u^σ = u^p)`: the slope filtration of `M ⊗ R_K` is `0 ⊂ M ⊗ R_K` (isoclinic of slope 1/2), while the generic slope filtration over `Γ[π^{-1}]` has two steps.
 - `R(0) ⊕ R(1): M_1 = R(0), s_1 = 0 < s_2 = 1`; the filtration is not required to split over `R_K` and does not in general (§RD.1.38).
 - Normalisation adapter: with the Conventions `v_π(π) = 1`, `v_p(p) = 1` and `e = v_π(p)`, the slopes here are the supplier's `p`-normalised slopes times `e`, matching `deg_w = e_C·deg` with `e_C = e`. For `K = ℚ_p(√p)`, `σ_K = id` and `σ(t) = t^p`, the rank-one module `F(v) = √p·v` has slope `1` here and `1/2` in the supplier; without the factor `e` it would be identified with `F(v) = p·v`, which has slope `2` here.
-- For modules over the Robba ring over complete discretely valued `K` of characteristic 0 with an overconvergent Frobenius lift, degrees, slopes, extended Robba modules, the Dieudonné–Manin decomposition, the slope filtration and descent of pure modules are NoncommutativeAndEquivariantIwasawa §F.6 stage 2's: the same submodules, with each uniformiser-normalised slope label here equal to `e` times the supplier's `p`-normalised label (its adapter `deg_w = e_C·deg`). FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.7–R07.4.8 consumes the same objects for a perfect residue field `k`, `K=W(k)[1/p]`, `q=p` and `σ(t)=t^p`. Outside that domain the target is this roadmap's own.
+- For modules over the Robba ring over complete discretely valued `K` of characteristic 0 with an overconvergent Frobenius lift, degrees, slopes, extended Robba modules, the Dieudonné–Manin decomposition, the slope filtration and descent of pure modules are NoncommutativeAndEquivariantIwasawa §F.6.2's: the same submodules, with each uniformiser-normalised slope label here equal to `e` times the supplier's `p`-normalised label (its adapter `deg_w = e_C·deg`). FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.7–R07.4.8 consumes the same objects for a perfect residue field `k`, `K=W(k)[1/p]`, `q=p` and `σ(t)=t^p`. Outside that domain the target is this roadmap's own.
 
 ### RD.2.8 The Frobenius on differentials has positive generic slopes
 
@@ -4165,7 +4165,7 @@ The API:
 
 ### RD.2.20 Unit-root Frobenius modules are trivialised over `Ẽ`, and become `c`-constant over a finite separable extension
 
-**Lemma.** Setting of §RD.0.5: `K` is complete for a discrete valuation, of characteristic 0, with ring of integers `O_K`, uniformiser `π` and residue field `k` of characteristic `p`; `σ` is a Frobenius lift on `R^int` (a ring endomorphism extending a `q`-power Frobenius lift `σ_K` of `K` and reducing to the absolute `q`-power map `x ↦ x^q` of `k((t))`), `q = p^a`; `E = O_E[1/π]` is the Amice ring and `E† = R^bd` the bounded Robba ring, both with `d = d/dt`. Let `M_0` be a finite free `R^int`-module (or `O_E`-module) of `rank n` with a `σ`-semilinear `F` whose linearisation `σ^*M_0 → M_0` is an isomorphism (an étale lattice of a unit-root `σ`-module). Then: (a) `M_0 ⊗ O_Ẽ` has a basis of F-fixed vectors, and `(M_0 ⊗ O_Ẽ)^{F=1}` is a free module of `rank n` over `O_Ẽ^{σ=1}`; (b) for each `m ≥ 1` the set of F-fixed vectors of `M_0 ⊗ O_Ẽ/π^m` is finite, and each of them is fixed by an open subgroup of `G`; (c) consequently, for each `m ≥ 1` there is a finite Galois extension `L` of `k((t))` such that `M_0 ⊗ R^int_L` (for `R^int` input), respectively `M_0 ⊗ O_{E_L}` (for `O_E` input), has a basis on which `F` acts by a matrix `A ≡ I (mod π^m)`. In particular every unit-root `(σ,∇)`-module `M` over `E†` becomes `c`-constant (§RD.2.19) over `E†_L` for any prescribed `c ∈ (0,1)` and a suitable finite separable `L/k((t))` depending on `c`. When `K` is a finite extension of `ℚ_p`, (a)–(c) are NoncommutativeAndEquivariantIwasawa §F.6 stage 1's Frobenius-fixed bases and finite-level descent, consumed with the same fixed-vector functors; the proof sketch below gives the extension to arbitrary residue field `k` and arbitrary `σ_K`.
+**Lemma.** Setting of §RD.0.5: `K` is complete for a discrete valuation, of characteristic 0, with ring of integers `O_K`, uniformiser `π` and residue field `k` of characteristic `p`; `σ` is a Frobenius lift on `R^int` (a ring endomorphism extending a `q`-power Frobenius lift `σ_K` of `K` and reducing to the absolute `q`-power map `x ↦ x^q` of `k((t))`), `q = p^a`; `E = O_E[1/π]` is the Amice ring and `E† = R^bd` the bounded Robba ring, both with `d = d/dt`. Let `M_0` be a finite free `R^int`-module (or `O_E`-module) of `rank n` with a `σ`-semilinear `F` whose linearisation `σ^*M_0 → M_0` is an isomorphism (an étale lattice of a unit-root `σ`-module). Then: (a) `M_0 ⊗ O_Ẽ` has a basis of F-fixed vectors, and `(M_0 ⊗ O_Ẽ)^{F=1}` is a free module of `rank n` over `O_Ẽ^{σ=1}`; (b) for each `m ≥ 1` the set of F-fixed vectors of `M_0 ⊗ O_Ẽ/π^m` is finite, and each of them is fixed by an open subgroup of `G`; (c) consequently, for each `m ≥ 1` there is a finite Galois extension `L` of `k((t))` such that `M_0 ⊗ R^int_L` (for `R^int` input), respectively `M_0 ⊗ O_{E_L}` (for `O_E` input), has a basis on which `F` acts by a matrix `A ≡ I (mod π^m)`. In particular every unit-root `(σ,∇)`-module `M` over `E†` becomes `c`-constant (§RD.2.19) over `E†_L` for any prescribed `c ∈ (0,1)` and a suitable finite separable `L/k((t))` depending on `c`. When `K` is a finite extension of `ℚ_p`, (a)–(c) are NoncommutativeAndEquivariantIwasawa §F.6.1's Frobenius-fixed bases and finite-level descent, consumed with the same fixed-vector functors; the proof sketch below gives the extension to arbitrary residue field `k` and arbitrary `σ_K`.
 
 *Hypotheses.*
 
@@ -4174,14 +4174,14 @@ The API:
 
 *Proof sketch.*
 
-1. Modulo `π: M_0/π` is an étale `q`-power Frobenius module over `k((t))`; over `k((t))^sep` its F-fixed vectors span and form an `𝔽_q`-space of dimension `n` (Lang's theorem; the p-power, `ℤ_p`-coefficient case is the `p`-torsion (Artin–Schreier) case of NoncommutativeAndEquivariantIwasawa §F.6 stage 1's Cohen-ring étale equivalence, valid over every field of characteristic `p`, and the `q`-power case is the same argument applied to `F`, whose fixed-point equations `X^{(q)} = A^{−1}X` are étale of degree `q^n`).
+1. Modulo `π: M_0/π` is an étale `q`-power Frobenius module over `k((t))`; over `k((t))^sep` its F-fixed vectors span and form an `𝔽_q`-space of dimension `n` (Lang's theorem; the p-power, `ℤ_p`-coefficient case is the `p`-torsion (Artin–Schreier) case of NoncommutativeAndEquivariantIwasawa §F.6.1's Cohen-ring étale equivalence, valid over every field of characteristic `p`, and the `q`-power case is the same argument applied to `F`, whose fixed-point equations `X^{(q)} = A^{−1}X` are étale of degree `q^n`).
 2. Lifting: if `v` is F-fixed modulo `π^j`, write `F v − v = π^j w`; a correction `v + π^j y` is F-fixed modulo `π^{j+1}` iff `ȳ − ū^j·F̄(ȳ) = w̄` modulo `π`, where `σ(π) = uπ` (indeed `F(v + π^j y) − v − π^j y = π^j(w + u^j F(y) − y)`); in coordinates this is a system `x − c·x^{(q)} = b` over `k((t))^sep`, separable (derivative 1) and solvable with finitely many solutions. Completeness of `O_Ẽ` gives F-fixed lifts and Nakayama's lemma gives a basis (a); this is Kedlaya, p-adic Differential Equations, proof of Proposition 19.1.5 (via the first part of Theorem 14.6.3, the residue field of `Ẽ` being separably closed).
 3. (b) Each level is cut out by finitely many étale polynomial equations, so the solutions are finite in number and algebraic and separable over `k((t))`; hence each is fixed by an open subgroup of `G`.
 4. (c) Let `L` be the Galois closure of the field generated by the coordinates of an F-fixed basis modulo `π^m`. Since `R^int_L/π^m = O_{E_L}/π^m` (§RD.2.18 (a)), the fixed basis modulo `π^m` lifts to a basis over `R^int_L` for `R^int` input and over `O_{E_L}` for `O_E` input, on which `F` acts by `A ≡ I (mod π^m)`. The equality of the quotients does not give an analytic model for a completed module. For the overconvergent input choose `m` with `|π|^m ≤ c` (Kedlaya, proof of Theorem 19.3.1, p. 321, where `L` is chosen to make `M c`-constant).
 
 *Sources.* Kedlaya, *p-adic Differential Equations*, Proposition 19.1.5 and its proof, pp. 315-316; Theorem 14.6.3 (first part of the proof), p. 256, and Proof of Theorem 19.3.1, p. 321; Kedlaya, *A p-adic local monodromy theorem*, Proposition 6.11, statement, p. 79 (arXiv v4).
 
-*Needs:* §RD.2.18 *Unramified extensions `E_L, E†_L` and the completed maximal unramified extension `Ẽ` of the Amice ring*; §RD.2.19 *`c`-constant unit-root `(σ,∇)`-modules*; §RD.1.39 *F-stable lattices: nonnegative generic slopes versus integral models*; §RD.1.36 *Pure (isoclinic) and unit-root `σ`-modules over `R, R^bd` and `E`*; NoncommutativeAndEquivariantIwasawa §F.6 stage 1 *Field Robba and étale prefix* (Cohen-ring étale equivalence; Frobenius-fixed bases and finite-level descent for finite coefficient fields).
+*Needs:* §RD.2.18 *Unramified extensions `E_L, E†_L` and the completed maximal unramified extension `Ẽ` of the Amice ring*; §RD.2.19 *`c`-constant unit-root `(σ,∇)`-modules*; §RD.1.39 *F-stable lattices: nonnegative generic slopes versus integral models*; §RD.1.36 *Pure (isoclinic) and unit-root `σ`-modules over `R, R^bd` and `E`*; NoncommutativeAndEquivariantIwasawa §F.6.1 *Field Robba and étale realization* (Cohen-ring étale equivalence; Frobenius-fixed bases and finite-level descent for finite coefficient fields).
 
 **Checks.**
 
@@ -4326,7 +4326,7 @@ The API:
 *Hypotheses.*
 
 - `σ` is a Frobenius lift on `E` acting on `K` by `σ_K`, with `σ_K` absolute; the value-group and residue-field hypotheses on `K_0` guarantee `Ẽ^{σ=1} = K_0` (§RD.2.18 (d)).
-- The Frobenius-module part (steps 1–3: the equivalence between unit-root `σ`-modules over `E` and continuous `K_0`-representations, with quasi-inverse `D ↦ (D ⊗_E Ẽ)^{F=1}`) is, for `K` finite over `ℚ_p`, NoncommutativeAndEquivariantIwasawa §F.6 stage 1's equivalence over the completed Amice field in the `q`-power form with the fixed-field hypothesis on `K_0 = K^{σ_K=1}` (residue field `𝔽_q`, same value group as `K`); it is consumed there and extended here through §RD.2.20 to arbitrary residue field `k`. Its `ℤ_p`-lattice, `p`-power case is that supplier's Cohen-ring étale equivalence. The redundancy of the connection (step 4) and tensor compatibility (step 5) are this roadmap's own.
+- The Frobenius-module part (steps 1–3: the equivalence between unit-root `σ`-modules over `E` and continuous `K_0`-representations, with quasi-inverse `D ↦ (D ⊗_E Ẽ)^{F=1}`) is, for `K` finite over `ℚ_p`, NoncommutativeAndEquivariantIwasawa §F.6.1's equivalence over the completed Amice field in the `q`-power form with the fixed-field hypothesis on `K_0 = K^{σ_K=1}` (residue field `𝔽_q`, same value group as `K`); it is consumed there and extended here through §RD.2.20 to arbitrary residue field `k`. Its `ℤ_p`-lattice, `p`-power case is that supplier's Cohen-ring étale equivalence. The redundancy of the connection (step 4) and tensor compatibility (step 5) are this roadmap's own.
 
 *Proof sketch.*
 
@@ -4338,7 +4338,7 @@ The API:
 
 *Sources.* Kedlaya, *p-adic Differential Equations*, Proposition 19.1.5 and Corollary 19.1.6, pp. 315-316, and Remark 19.1.7 and Remark 19.1.8, p. 316; Exercises (1) and (2), p. 325; Kedlaya, *Notes on isocrystals*, Theorem 3.7 and Remark 3.10, pp. 6-7.
 
-*Needs:* §RD.2.24 *Unit-root differential modules `D(V), D†(V)` attached to Galois representations; finite local monodromy*; §RD.2.20 *Unit-root Frobenius modules are trivialised over `Ẽ`, and become `c`-constant over a finite separable extension*; §RD.2.18 *Unramified extensions `E_L, E†_L` and the completed maximal unramified extension `Ẽ` of the Amice ring*; §RD.0.36 *The derivation `d/dt` on annulus rings, `R, R^bd, R^int, O_E` and `E`, its norm bounds and `Ω^1 = R dt`*; NoncommutativeAndEquivariantIwasawa §F.6 stage 1 *Field Robba and étale prefix* (completed-Amice equivalence with the `K_0` fixed-field hypothesis; Cohen-ring étale equivalence); §RD.1.43 *`(σ,∇)`-modules `(φ,∇)`-modules over `R, R^bd, R^int, E` and dagger algebras; Frobenius structures*; §RD.1.36 *Pure (isoclinic) and unit-root `σ`-modules over `R, R^bd` and `E`*.
+*Needs:* §RD.2.24 *Unit-root differential modules `D(V), D†(V)` attached to Galois representations; finite local monodromy*; §RD.2.20 *Unit-root Frobenius modules are trivialised over `Ẽ`, and become `c`-constant over a finite separable extension*; §RD.2.18 *Unramified extensions `E_L, E†_L` and the completed maximal unramified extension `Ẽ` of the Amice ring*; §RD.0.36 *The derivation `d/dt` on annulus rings, `R, R^bd, R^int, O_E` and `E`, its norm bounds and `Ω^1 = R dt`*; NoncommutativeAndEquivariantIwasawa §F.6.1 *Field Robba and étale realization* (completed-Amice equivalence with the `K_0` fixed-field hypothesis; Cohen-ring étale equivalence); §RD.1.43 *`(σ,∇)`-modules `(φ,∇)`-modules over `R, R^bd, R^int, E` and dagger algebras; Frobenius structures*; §RD.1.36 *Pure (isoclinic) and unit-root `σ`-modules over `R, R^bd` and `E`*.
 
 **Checks.**
 
@@ -4500,7 +4500,7 @@ The API:
 
 ### RD.2.31 The p-adic local monodromy theorem (Crew's conjecture): `(φ,∇)`-modules over the Robba ring are quasi-unipotent
 
-**Theorem.** Let `K` be a complete DISCRETELY VALUED field of characteristic 0 with residue field `k` of characteristic `p` (`k` arbitrary), `R_K` the Robba ring over `K` and `φ` ANY Frobenius lift on `R_K` (§RD.0.5). Then every `(φ,∇)`-module `M` over `R_K` (§RD.1.43) is quasi-unipotent (§RD.2.14): there is a finite separable extension `L` of `k((t))` (nearly finite separable if `k` is imperfect) such that `M ⊗_{R_K} R^L` admits a filtration by `(φ,∇)`-submodules whose successive quotients are spanned by horizontal sections; equivalently `M` admits a filtration over `R_K` by `(φ,∇)`-submodules with quasi-constant successive quotients. The filtration may be taken to be the slope filtration refined as follows: each step `M_i` of the slope filtration is a `(φ,∇)`-submodule, each bounded model `N_i` is `∇`-stable and becomes spanned by horizontal sections over `R^{bd}_L` (§RD.2.30). (arXiv:math/0110124 Theorem 1.1 and its precise form Theorem 6.12; SFR Theorem 7.2.5; Kedlaya overview Theorem 6.2.1.) When `K` is a finite extension of `ℚ_p` (so `k` is finite) and `φ` is overconvergent, the theorem, with horizontality of the slope filtration and of its pure models, is NoncommutativeAndEquivariantIwasawa §F.6 stage 2's quasi-unipotence theorem; the proof consumes it on that domain and extends it to arbitrary `k` and arbitrary lifts through the nearly finite separable covers of §RD.2.30 and the lift independence of §RD.1.44.
+**Theorem.** Let `K` be a complete DISCRETELY VALUED field of characteristic 0 with residue field `k` of characteristic `p` (`k` arbitrary), `R_K` the Robba ring over `K` and `φ` ANY Frobenius lift on `R_K` (§RD.0.5). Then every `(φ,∇)`-module `M` over `R_K` (§RD.1.43) is quasi-unipotent (§RD.2.14): there is a finite separable extension `L` of `k((t))` (nearly finite separable if `k` is imperfect) such that `M ⊗_{R_K} R^L` admits a filtration by `(φ,∇)`-submodules whose successive quotients are spanned by horizontal sections; equivalently `M` admits a filtration over `R_K` by `(φ,∇)`-submodules with quasi-constant successive quotients. The filtration may be taken to be the slope filtration refined as follows: each step `M_i` of the slope filtration is a `(φ,∇)`-submodule, each bounded model `N_i` is `∇`-stable and becomes spanned by horizontal sections over `R^{bd}_L` (§RD.2.30). (arXiv:math/0110124 Theorem 1.1 and its precise form Theorem 6.12; SFR Theorem 7.2.5; Kedlaya overview Theorem 6.2.1.) When `k` is perfect, the theorem, with horizontality of the slope filtration and of its pure models, is NoncommutativeAndEquivariantIwasawa §F.6.2's quasi-unipotence theorem, whose overconvergent lifts are exactly the Frobenius lifts of §RD.0.5; the proof consumes it on that domain and extends it to arbitrary `k` through the nearly finite separable covers of §RD.2.30 and the lift independence of §RD.1.44.
 
 *Hypotheses.*
 
@@ -4510,7 +4510,7 @@ The API:
 - Kedlaya 2004 assumes `φ` is a composition power of a p-power Frobenius lift; SFR allows any Frobenius lift, and §RD.1.44 shows the choice of `φ` does not matter.
 - Modules are finite free (finite locally free over the Bézout ring `R_K`, §RD.0.30; finitely presented modules with connection are free, §RD.2.1).
 
-*Proof sketch.* For `K` finite over `ℚ_p` and `φ` overconvergent, take the conclusion from NoncommutativeAndEquivariantIwasawa §F.6 stage 2. Steps 1–5 treat the remaining cases (arbitrary residue field `k`, arbitrary Frobenius lift), outside that supplier's domain.
+*Proof sketch.* For perfect `k`, take the conclusion from NoncommutativeAndEquivariantIwasawa §F.6.2. Steps 1–5 treat the remaining case of imperfect residue fields.
 
 1. Horizontality of the slope filtration: §RD.2.9 (each `M_i` is a `(φ,∇)`-submodule).
 2. It suffices to show each graded piece `M_i/M_{i−1}` is quasi-unipotent (quasi-unipotence is stable under extensions). Unipotence does not depend on the Frobenius lift, so one may apply `[b]_*` and twist to reduce to the unit-root case (SFR proof of Theorem 7.2.5).
@@ -4520,7 +4520,7 @@ The API:
 
 *Sources.* Kedlaya, *A p-adic local monodromy theorem*, Section 1.1, Theorem 1.1, p. 4, and Section 6.4, p. 180; published Annals 160 (2004), §1.5, pp. 100–101 (Bessel example, with the Artin–Schreier equation corrected below); Kedlaya, *Slope filtrations revisited*, Theorem 7.2.5, p. 68; Kedlaya, *Local monodromy of p-adic differential equations: an overview*, Theorem 6.2.1, p. 39.
 
-*Needs:* §RD.2.7 *Slope filtration theorem for `σ`-modules over the Robba ring (Kedlaya)*; §RD.2.9 *Each step of the slope filtration of a `(σ,∇)`-module is `∇`-stable*; §RD.2.6 *Isoclinic `σ`-modules descend uniquely from the Robba ring to the bounded Robba ring*; §RD.2.10 *The isoclinic model over `R^bd` inherits the connection*; §RD.2.27 *Tsuzuki's theorem: unit-root `(σ,∇)`-modules have finite local monodromy*; §RD.2.30 *The slope pieces become horizontal after a finite (nearly) separable extension*; §RD.1.44 *Independence of the Frobenius lift: the Taylor isomorphism `σ_1^*E ≅ σ_2^*E`*; §RD.2.14 *Quasi-unipotent `∇`-modules and `(σ,∇)`-modules*; §RD.1.22 *Restriction and induction of Frobenius `([a]_*, [a]^*)` and Frobenius pullback*; §RD.0.25 *The Robba ring `R_K` is Kedlaya's analytic ring `Γ^{k((t))}_an,con`: naive and true truncated weighted minima agree*; §RD.0.5 *Weakly continuous Frobenius lifts on the integral Amice ring*; §RD.1.43 *`(σ,∇)`-modules `(φ,∇)`-modules over `R, R^bd, R^int, E` and dagger algebras; Frobenius structures*; NoncommutativeAndEquivariantIwasawa §F.6 stage 2 *Slope and local-monodromy prefix* (horizontality and quasi-unipotence for finite coefficient fields).
+*Needs:* §RD.2.7 *Slope filtration theorem for `σ`-modules over the Robba ring (Kedlaya)*; §RD.2.9 *Each step of the slope filtration of a `(σ,∇)`-module is `∇`-stable*; §RD.2.6 *Isoclinic `σ`-modules descend uniquely from the Robba ring to the bounded Robba ring*; §RD.2.10 *The isoclinic model over `R^bd` inherits the connection*; §RD.2.27 *Tsuzuki's theorem: unit-root `(σ,∇)`-modules have finite local monodromy*; §RD.2.30 *The slope pieces become horizontal after a finite (nearly) separable extension*; §RD.1.44 *Independence of the Frobenius lift: the Taylor isomorphism `σ_1^*E ≅ σ_2^*E`*; §RD.2.14 *Quasi-unipotent `∇`-modules and `(σ,∇)`-modules*; §RD.1.22 *Restriction and induction of Frobenius `([a]_*, [a]^*)` and Frobenius pullback*; §RD.0.25 *The Robba ring `R_K` is Kedlaya's analytic ring `Γ^{k((t))}_an,con`: naive and true truncated weighted minima agree*; §RD.0.5 *Weakly continuous Frobenius lifts on the integral Amice ring*; §RD.1.43 *`(σ,∇)`-modules `(φ,∇)`-modules over `R, R^bd, R^int, E` and dagger algebras; Frobenius structures*; NoncommutativeAndEquivariantIwasawa §F.6.2 *Field slopes and local monodromy* (horizontality and quasi-unipotence over perfect residue fields with overconvergent Frobenius).
 
 **Checks.**
 
@@ -4533,7 +4533,7 @@ The API:
 
 ### RD.2.32 Local monodromy theorem in finite étale form (the form used for finiteness of rigid cohomology)
 
-**Theorem.** Let `M` be a free `(σ,∇)`-module over `R_K`. Then there exist an integer `m ≥ 0`, a finite unramified extension `K_1` of `K_0 = K^{σ^{-m}}`, a finite Galois étale extension `R'` of `R^int_{K_1}`, and a continuous `K_1`-algebra isomorphism `R'' := R_{K_1} ⊗_{R^int_{K_1}} R' ≅ R_{K_1}`, such that `M ⊗ R''` is unipotent, i.e. has a basis `v_1`,..., `v_n` with `∇v_i ∈ (R'' v_1 + ... + R'' v_{i−1}) ⊗ dt/t`. The conclusion does not depend on the choice of the isomorphism `R'' ≅ R_{K_1}`. (Kedlaya, Finiteness of rigid cohomology with coefficients, Theorem 5.1.2.) If `k` is perfect one may take `m = 0`. When `K` is a finite extension of `ℚ_p` and `σ` is overconvergent, the existence of `R'` making `M` unipotent is NoncommutativeAndEquivariantIwasawa §F.6 stage 2's unipotence after a finite separable residue cover lifted to an integral finite étale Robba extension, with `m = 0`; the proof consumes it there and extends it to arbitrary `k` through the nearly finite separable covers of §RD.2.30 (via §RD.2.31) and the lift independence of §RD.1.44.
+**Theorem.** Let `M` be a free `(σ,∇)`-module over `R_K`. Then there exist an integer `m ≥ 0`, a finite unramified extension `K_1` of `K_0 = K^{σ^{-m}}`, a finite Galois étale extension `R'` of `R^int_{K_1}`, and a continuous `K_1`-algebra isomorphism `R'' := R_{K_1} ⊗_{R^int_{K_1}} R' ≅ R_{K_1}`, such that `M ⊗ R''` is unipotent, i.e. has a basis `v_1`,..., `v_n` with `∇v_i ∈ (R'' v_1 + ... + R'' v_{i−1}) ⊗ dt/t`. The conclusion does not depend on the choice of the isomorphism `R'' ≅ R_{K_1}`. (Kedlaya, Finiteness of rigid cohomology with coefficients, Theorem 5.1.2.) If `k` is perfect one may take `m = 0`. When `k` is perfect, the existence of `R'` making `M` unipotent is NoncommutativeAndEquivariantIwasawa §F.6.2's unipotence after a finite separable residue cover lifted to an integral finite étale Robba extension, with `m = 0`; the proof consumes it there and extends it to arbitrary `k` through the nearly finite separable covers of §RD.2.30 (via §RD.2.31) and the lift independence of §RD.1.44.
 
 *Hypotheses.*
 
@@ -4542,7 +4542,7 @@ The API:
 
 *Proof sketch.* Apply §RD.2.31 directly for the specified general-q lift: `M` becomes unipotent over the Robba ring of a nearly finite separable extension `L` of `k_0((t))`, `k_0 = k^{q^{-m}}`; enlarge `L` to be Galois and increase `m` so that the residue field `k_1` of `L` is separable over `k_0`. Let `K_1` be the unramified extension of `K_0` with residue field `k_1`; lift `L` to a finite étale `R'` over the henselian `R^int_{K_1}` (§RD.2.11 (a)); the Cohen structure theorem `L ≅ k_1((u))` and a lift of `u` give `R'' ≅ R_{K_1}` (§RD.2.11 (c)) (Kedlaya, Finiteness, proof of Theorem 5.1.2). (Kedlaya, *Finiteness of rigid cohomology with coefficients*, Theorem 5.1.2 and proof, p. 29; Kedlaya, *A p-adic local monodromy theorem*, Theorem 6.12, pp. 80–82.)
 
-*Needs:* §RD.2.31 *The p-adic local monodromy theorem (Crew's conjecture): `(φ,∇)`-modules over the Robba ring are quasi-unipotent*; §RD.1.44 *Independence of the Frobenius lift: the Taylor isomorphism `σ_1^*E ≅ σ_2^*E`*; §RD.2.11 *Finite étale extensions of `R^int` and the Robba rings `R^L` of finite separable extensions of `k((t))`*; §RD.2.13 *Unipotent `∇`-modules over the Robba ring*; §RD.0.25 *The Robba ring `R_K` is Kedlaya's analytic ring `Γ^{k((t))}_an,con`: naive and true truncated weighted minima agree*; §RD.1.43 *`(σ,∇)`-modules `(φ,∇)`-modules over `R, R^bd, R^int, E` and dagger algebras; Frobenius structures*; NoncommutativeAndEquivariantIwasawa §F.6 stage 2 *Slope and local-monodromy prefix* (finite-étale unipotence for finite coefficient fields).
+*Needs:* §RD.2.31 *The p-adic local monodromy theorem (Crew's conjecture): `(φ,∇)`-modules over the Robba ring are quasi-unipotent*; §RD.1.44 *Independence of the Frobenius lift: the Taylor isomorphism `σ_1^*E ≅ σ_2^*E`*; §RD.2.11 *Finite étale extensions of `R^int` and the Robba rings `R^L` of finite separable extensions of `k((t))`*; §RD.2.13 *Unipotent `∇`-modules over the Robba ring*; §RD.0.25 *The Robba ring `R_K` is Kedlaya's analytic ring `Γ^{k((t))}_an,con`: naive and true truncated weighted minima agree*; §RD.1.43 *`(σ,∇)`-modules `(φ,∇)`-modules over `R, R^bd, R^int, E` and dagger algebras; Frobenius structures*; NoncommutativeAndEquivariantIwasawa §F.6.2 *Field slopes and local monodromy* (finite-étale unipotence over perfect residue fields with overconvergent Frobenius).
 
 **Checks.**
 
@@ -4553,7 +4553,7 @@ The API:
 
 ### RD.2.33 Logarithmic form of the p-adic local monodromy theorem
 
-**Theorem.** Let `M` be a `(σ,∇)`-module over `R_K` (`K` discretely valued, any `k`, any Frobenius lift). Then for some finite separable (nearly finite separable if `k` is imperfect) extension `L` of `k((t))`, `M` admits a basis over `R^L_log` of elements of `ker ∇`; i.e. the horizontal sections `V_L(M) := (M ⊗_{R_K} R^L_log)^{∇=0}` satisfy `V_L(M) ⊗_{K'} R^L_log ≅ M ⊗ R^L_log`, where `K'` is the field of constants of `R^L`. If `k` is algebraically closed, `M ⊗ R^L_log` is a direct sum of standard `(σ,∇)`-submodules. (arXiv:math/0110124 Theorem 6.13, the form used in Berger's proof of the p-adic monodromy conjecture.) When `K` is a finite extension of `ℚ_p` and `σ` is overconvergent, the horizontal basis over `R^L_log` is NoncommutativeAndEquivariantIwasawa §F.6 stage 2's logarithmic horizontal basis, consumed there; the proof extends it to arbitrary `k` through the nearly finite separable covers of §RD.2.30 and the lift independence of §RD.1.44, and the decomposition for algebraically closed `k` is this roadmap's own.
+**Theorem.** Let `M` be a `(σ,∇)`-module over `R_K` (`K` discretely valued, any `k`, any Frobenius lift). Then for some finite separable (nearly finite separable if `k` is imperfect) extension `L` of `k((t))`, `M` admits a basis over `R^L_log` of elements of `ker ∇`; i.e. the horizontal sections `V_L(M) := (M ⊗_{R_K} R^L_log)^{∇=0}` satisfy `V_L(M) ⊗_{K'} R^L_log ≅ M ⊗ R^L_log`, where `K'` is the field of constants of `R^L`. If `k` is algebraically closed, `M ⊗ R^L_log` is a direct sum of standard `(σ,∇)`-submodules. (arXiv:math/0110124 Theorem 6.13, the form used in Berger's proof of the p-adic monodromy conjecture.) When `k` is perfect, the horizontal basis over `R^L_log` is NoncommutativeAndEquivariantIwasawa §F.6.2's logarithmic horizontal basis, consumed there; the proof extends it to arbitrary `k` through the nearly finite separable covers of §RD.2.30 and the lift independence of §RD.1.44, and the decomposition for algebraically closed `k` is this roadmap's own.
 
 *Hypotheses.* Same hypotheses as §RD.2.31.
 
@@ -4565,7 +4565,7 @@ The API:
 
 *Sources.* Kedlaya, *A p-adic local monodromy theorem*, Theorem 6.13, p. 182, and Section 6.5, Theorem 6.13, pp. 82-83; André, *Filtrations de type Hasse-Arf et monodromie p-adique*, Théorème 0.1.1, p. 2.
 
-*Needs:* §RD.2.32 *Local monodromy theorem in finite étale form (the form used for finiteness of rigid cohomology)*; §RD.2.31 *The p-adic local monodromy theorem (Crew's conjecture): `(φ,∇)`-modules over the Robba ring are quasi-unipotent*; §RD.2.29 *Antiderivatives in the logarithmic Robba ring*; §RD.2.28 *The logarithmic Robba ring `R^L_log = R^L[log u]` with Frobenius, derivation and monodromy operator*; §RD.2.13 *Unipotent `∇`-modules over the Robba ring*; §RD.1.35 *Frobenius slopes and Newton (HN) polygons of `σ`-modules: generic slopes over `E` and `R^bd`, special slopes over `R`*; NoncommutativeAndEquivariantIwasawa §F.6 stage 2 *Slope and local-monodromy prefix* (logarithmic horizontal basis for finite coefficient fields).
+*Needs:* §RD.2.32 *Local monodromy theorem in finite étale form (the form used for finiteness of rigid cohomology)*; §RD.2.31 *The p-adic local monodromy theorem (Crew's conjecture): `(φ,∇)`-modules over the Robba ring are quasi-unipotent*; §RD.2.29 *Antiderivatives in the logarithmic Robba ring*; §RD.2.28 *The logarithmic Robba ring `R^L_log = R^L[log u]` with Frobenius, derivation and monodromy operator*; §RD.2.13 *Unipotent `∇`-modules over the Robba ring*; §RD.1.35 *Frobenius slopes and Newton (HN) polygons of `σ`-modules: generic slopes over `E` and `R^bd`, special slopes over `R`*; NoncommutativeAndEquivariantIwasawa §F.6.2 *Field slopes and local monodromy* (logarithmic horizontal basis over perfect residue fields with overconvergent Frobenius).
 
 **Checks.**
 
@@ -6220,7 +6220,7 @@ The API:
 
 *Sources.* Étesse, *Descente étale des F-isocristaux surconvergents et rationalité des fonctions `L` de schémas abéliens*, (1.2.1)–(1.2.2) and Proposition 1, pp. 578–580; Kedlaya, *Finiteness of rigid cohomology with coefficients*, Definition 3.4.2, p. 23, and the proof of Proposition 3.4.5, p. 24; Étesse, *Relèvement de schémas et algèbres de Monsky–Washnitzer : théorèmes d'équivalences et de pleine fidélité*, Théorème 4 (2)–(3), pp. 116–117.
 
-*Needs:* §RD.3.38 *Monsky–Washnitzer algebras are henselian along `π`; lifting of étale algebras and descent of projective modules*; AdicSpacesPartIV §F1.5 *Lifting morphisms of smooth reductions to weak completions (van der Put 2.4.4 (ii))*; AdicSpacesPartIV §F1.5 *Existence and uniqueness of dagger algebras of MW-type with a given smooth reduction*; AdicSpacesPartIV §F1.2 *Finite algebras over a dagger algebra are dagger algebras*; AdicSpacesPartIV §F1.9 *The module of (universally finite) differentials `Ω^1_A` of a dagger algebra and the exterior derivative*; AdicSpacesPartIV §F1.11 *Trace on de Rham complexes for finite étale morphisms of smooth dagger spaces*; AdicSpacesPartIV §F1.2 *A dagger algebra and its completion: faithful flatness, points, completed local rings, reducedness and regularity, supremum norm*; §RD.0.42 *Existence of Frobenius lifts on the weak completion of a smooth `O_K`-algebra (van der Put; Arabia)*; SchemeAndStackFoundations §0.14 *Finite etale algebras over a henselian pair*; Mathlib `Algebra.Etale`.
+*Needs:* §RD.3.38 *Monsky–Washnitzer algebras are henselian along `π`; lifting of étale algebras and descent of projective modules*; AdicSpacesPartIV §F1.5 *Lifting morphisms of smooth reductions to weak completions (van der Put 2.4.4 (ii))*; AdicSpacesPartIV §F1.5 *Existence and uniqueness of dagger algebras of MW-type with a given smooth reduction*; AdicSpacesPartIV §F1.3 *Finite algebras over a dagger algebra are dagger algebras*; AdicSpacesPartIV §F1.9 *The module of (universally finite) differentials `Ω^1_A` of a dagger algebra and the exterior derivative*; AdicSpacesPartIV §F1.11 *Trace on de Rham complexes for finite étale morphisms of smooth dagger spaces*; AdicSpacesPartIV §F1.2 *A dagger algebra and its completion: faithful flatness, points, completed local rings, reducedness and regularity, supremum norm*; §RD.0.42 *Existence of Frobenius lifts on the weak completion of a smooth `O_K`-algebra (van der Put; Arabia)*; SchemeAndStackFoundations §0.14 *Finite etale algebras over a henselian pair*; Mathlib `Algebra.Etale`.
 
 **Checks.**
 
@@ -6576,6 +6576,52 @@ The API:
 - Replacing `λ` by an exponent with `v_p(n + λ) = O(log n)` (for instance `λ = −1/2` with `p` odd, or any `λ ∈ (ℚ ∩ ℤ_p) ∖ ℤ`) makes `f` overconvergent and the two Hom-spaces agree; for the Liouville exponent of §RD.3.52 one has `limsup_n v_p(n + λ)/n = 1`, so the failure is a Liouville phenomenon. No `λ ∈ ℤ_p ∖ ℤ` keeps `|n + λ|` bounded below, so the relevant condition is the growth of `v_p(n + λ)`, not a lower bound.
 - In the convergent category `M ≅ O ⊕ K_λ`, while in the overconvergent category the extension class of `M` is non-zero.
 - At `s=p`, every term of `Σ_{n≥1}pⁿs^(−n)` is one, so it diverges; the rational function `p/(s−p)` has a pole. The strict inequality in the neighbourhood is necessary.
+
+### RD.3.54 Convergence of a connection on a smooth formal lift is detected on a dense open
+
+**Theorem.** Let `𝔛` be a formal scheme of finite type and smooth over `Spf O_K`, with special fibre `X` (so `]X[_𝔛 = 𝔛_K`), let `U ⊆ X` be a dense open subscheme and `𝔘 ⊆ 𝔛` the open formal subscheme with underlying space `U` (so `]U[_𝔛 = 𝔘_K`). Let `E` be a locally free `O_{𝔛_K}`-module of finite rank with an integrable connection `∇` relative to `K`. If the restriction of `(E, ∇)` to `𝔘_K` is convergent, that is, an object of `Isoc(U/K)` realised on the frame `(U, U, 𝔘)` (§RD.3.33), then `(E, ∇)` is convergent, an object of `Isoc(X/K)` realised on `(X, X, 𝔛)`. No Frobenius structure is assumed and `X` may have any dimension; for a smooth curve `X` the hypothesis is convergence over the complement of finitely many closed points.
+
+*Hypotheses.*
+
+- `𝔛` is smooth over `Spf O_K`, so `X` is smooth over `k`, in particular reduced; `U` meets every irreducible component of `X`.
+- `K` has characteristic 0, as for the divided powers of §RD.3.17.
+
+*Proof sketch.*
+
+1. Convergence of `∇` on `𝔛_K` can be tested on an open covering of `𝔛` (§RD.3.16 (d) with `Y = X`). Cover `𝔛` by affine opens `Spf R` on which there are `t_1, …, t_m ∈ R` whose differentials form a basis of `Ω^1_{R/O_K}`; the special fibre `Spec A` of each, `A = R/πR`, meets `U` in a dense open. So assume `𝔛 = Spf R` of this form.
+2. `A` is reduced and the closed subset `Spec A ∖ U` contains no generic point, so its ideal lies in no minimal prime; by prime avoidance it contains an element `h` outside every minimal prime, that is, a nonzerodivisor of `A` with `D(h) ⊆ U`. Lift `h` to `h̃ ∈ R` and let `R′` be the `π`-adic completion of `R[1/h̃]`. Then `Spf R′` is the open formal subscheme of `𝔘` with underlying space `D(h)`, and `(E, ∇)` is convergent on `(Spf R′)_K`, since pullback to an open subscheme preserves convergence (§RD.3.33).
+3. Give `R_K = R[1/π]` and `R′_K` the norms with unit balls `R` and `R′`. As `A → A[1/h] = R′/πR′` is injective, an element of `R` outside `πR` stays outside `πR′`, so `R_K → R′_K` is an isometric embedding.
+4. `M = Γ(𝔛_K, E)` is a finite projective `R_K`-module (AdicSpacesPartIII §R3.2). Choose `M ⊕ N ≅ R_K^n` and give `M` the induced maximum norm; then `M′ = M ⊗_{R_K} R′_K = Γ((Spf R′)_K, E)` is the corresponding summand of `R′^n_K` with its induced norm, and `M → M′` is isometric. The `t_i` remain coordinates on `Spf R′`, and the derivations of `R′_K` dual to the `dt_i` extend those of `R_K`, so `∂^{[k]}` on `M′` extends `∂^{[k]}` on `M`.
+5. For `e ∈ M` and `λ < 1`, `‖∂^{[k]} e‖_M λ^{|k|} = ‖∂^{[k]} e‖_{M′} λ^{|k|}`, which tends to 0 by the criterion of §RD.3.17 with `Z = ∅` on `Spf R′`. The same criterion on `Spf R` gives convergence of `(E, ∇)`.
+
+*Needs:* §RD.3.33 *Convergent isocrystals `Isoc(X/K)`*; §RD.3.17 *The coordinate criterion for convergence and overconvergence of a connection*; §RD.3.16 *Overconvergence of a connection is a property, local on `P` and on `X`, stable under subquotients*; AdicSpacesPartIII §R3.2 *Kiehl's theorem: coherent sheaves on a strongly noetherian Tate affinoid are the `M̃`*.
+
+**Checks.**
+
+- Dwork: on `𝔛 = Spf O_K⟨t⟩` with `K = ℚ_p(π)`, `π^{p−1} = −p`, and `U = G_m`, the element `∂^{[k]}1 = (−π)^k/k!` for `∇(1) = −π dt` has the same norm `p^{−s_p(k)/(p−1)} ≤ 1` in `K⟨t⟩` and in `K⟨t, t^{−1}⟩`, as step 3 predicts; convergence over `G_m` gives convergence on `A^1`.
+- For `∇(1) = −dt` both norms are `|1/k!|`, and `|1/k!| λ^k` is unbounded for `λ > p^{−1/(p−1)}`: the connection is convergent neither over `G_m` nor on `A^1`.
+- Density cannot be dropped: for `𝔛 = Spf O_K⟨t⟩ ⊔ Spf O_K⟨s⟩` and `U` the first component, the connection on `O` that is trivial on the first component and has `∇(1) = −ds` on the second is convergent over `U` but not on `𝔛_K`. The idempotent of the second component has norm 1 in `R_K` and image 0 in `R′_K`, so the embedding of step 3 fails.
+
+### RD.3.55 Consecutive generic slopes of an indecomposable convergent F-isocrystal (Drinfeld–Kedlaya)
+
+**Theorem.** Let `k` be a perfect field of characteristic `p`, `K = W(k)[1/p]` with `σ` the Witt-vector Frobenius (so `q = p`), `X` a smooth irreducible `k`-variety, and `M` a convergent F-isocrystal on `X/K` (§RD.3.34) of rank `n ≥ 1` that is indecomposable: `M` is not isomorphic to `M_1 ⊕ M_2` with `M_1` and `M_2` nonzero convergent F-isocrystals. Let `a_1 ≥ ⋯ ≥ a_n` be the slopes of the Newton polygon of `M` at the generic point of `X`, with `v_p(p) = 1` as in §RD.3.43. Then `a_i − a_{i+1} ≤ 1` for `1 ≤ i < n`. The same bound holds with coefficients: let `L` be a finite extension of `ℚ_p` and `M` a convergent F-isocrystal with an action of `L`, a homomorphism of `ℚ_p`-algebras `L → End(M)`, that is indecomposable among such objects (no decomposition `M ≅ M_1 ⊕ M_2` into nonzero `L`-stable summands); put `n = rk(M)/[L : ℚ_p]` and let `a_1 ≥ ⋯ ≥ a_n` be the generic slopes of `M` with every multiplicity divided by `[L : ℚ_p]`. Then `a_i − a_{i+1} ≤ 1` for `1 ≤ i < n`, and so also for objects with coefficients in `ℚ̄_p`, the direct limit of these categories over the finite extensions `L ⊂ ℚ̄_p`.
+
+*Hypotheses.*
+
+- `X` smooth and irreducible; indecomposability is taken in the category of convergent F-isocrystals on `X`, with `L`-action in the coefficient form, where it is a weaker hypothesis than indecomposability of the underlying F-isocrystal.
+- `K = W(k)[1/p]` with the Witt-vector Frobenius, the setting of the source; in this normalisation the constant object with Frobenius `p` has slope 1.
+
+*Proof sketch.* The inequality is Drinfeld–Kedlaya's theorem, and its coefficient form their Proposition 4.2.3 and Corollary 4.2.4; they are taken from the source and are not derived from the sections cited here. The generic polygon is the Newton polygon of the fibre at the generic point in the sense of §RD.3.43.
+
+*Sources.* Drinfeld–Kedlaya, *Slopes of indecomposable F-isocrystals*, Theorem 1.1.5, arXiv v11 p. 3; Proposition 4.2.3 and Corollary 4.2.4, arXiv v11 p. 11.
+
+*Needs:* §RD.3.34 *Convergent F-isocrystals `F^a`-`Isoc(X/K)`*; §RD.3.43 *Semicontinuity of Newton polygons in families*.
+
+**Checks.**
+
+- Rank one: the statement is empty.
+- Indecomposability cannot be dropped: the direct sum of the constant objects with Frobenius `1` and `p²`, pulled back from `Spec k`, has generic slopes `2, 0`.
+- The bound is attained: for `p` odd, the F-isocrystal of `H¹` of the Legendre family over `A¹ ∖ {0, 1}` (§RD.3.43) has generic slopes `1, 0`. It is indecomposable: a rank-one convergent F-isocrystal on a connected `X` has one integral slope at every point, the endpoint of its polygon being locally constant (§RD.3.43) and `K` unramified, so a sum of two of them never has the slopes `1/2, 1/2` that occur at the supersingular points.
 
 ### Examples
 
@@ -7676,7 +7722,7 @@ The API:
 
 *Proof sketch.* Exactify by blowing up the diagonal along the log structure and taking the exact locus (Kato's exactification), in the weak-formal category, as in Grosse-Klönne 2005 §5.2; the local form follows from the semistable chart. Compute the residues on the standard chart, where the log forms are `d log x_i`, and glue; the sign of the residue along `D_J` depends on the order of the indices in `J`. (Grosse-Klönne, *Frobenius and monodromy operators in rigid analysis, and Drinfel'd's symmetric space*, J. Algebraic Geom. 14 (2005), arXiv:1408.3346v1, §§5.1–5.2; Disegni–Liu, *A p-adic arithmetic inner product formula*, Appendix B.1; Kato, *Logarithmic structures of Fontaine–Illusie* (1989), §4 (exactification).)
 
-*Needs:* CrystallineCohomology §CR.5.2 *Exactification of log immersions*; CrystallineCohomology §CR.5.1 *Absolute semistable residue maps*; CrystallineCohomology §CR.5.1 *Logarithmic differentials*; AdicSpacesPartIV §F1.5 *The Monsky–Washnitzer weak completion `S†` of a finitely generated `O_K`-algebra*.
+*Needs:* CrystallineCohomology §CR.5.2 *Exactification of log immersions*; CrystallineCohomology §CR.5.1 *Absolute semistable residue maps*; CrystallineCohomology §CR.5.1 *Logarithmic differentials*; AdicSpacesPartIV §F1.5 *The Monsky–Washnitzer weak completion `S†` of a finitely generated `O_K`-algebra*; AdicSpacesPartIV §F1.17 *Weak formal schemes, their reductions and their completions*.
 
 **Checks.**
 
@@ -7711,7 +7757,7 @@ The API:
 
 *Sources.* Grosse-Klönne, *Frobenius and monodromy operators in rigid analysis, and Drinfel’d’s symmetric space*, Lemma 1.4 and §1.5, pp. 8–9; §5.1, p. 26.
 
-*Needs:* CrystallineCohomology §CR.6.5 *Log rigid Hyodo–Kato complex with locally constant coefficients and proper completion comparison*; CrystallineCohomology §CR.6.4 *Ringed-site comparison of convergent log complexes*; §RD.4.6 *Relative overconvergent Poincaré lemma*; CrystallineCohomology §CR.5.2 *Exactification of log immersions*; CrystallineCohomology §CR.5.1 *Log de Rham complexes*; CrystallineCohomology §§CR.5.1–CR.5.4 and CR.6.4; SchemeAndStackFoundations §4.12 (Chow's lemma) and AdicSpacesPartIV §F1.5; AdicSpacesPartIV §F1.7 *Dagger spaces (rigid spaces with overconvergent structure sheaf)*; AdicSpacesPartIV §F1.9 *The module of (universally finite) differentials `Ω^1_A` of a dagger algebra and the exterior derivative*; EnhancedDerivedSheaves §§E2.6 and E2:towers.1; §RD.4.43 *Weak-formal log exactification, projection charts and the exterior residue isomorphism*.
+*Needs:* CrystallineCohomology §CR.6.5 *Log rigid Hyodo–Kato complex with locally constant coefficients and proper completion comparison*; CrystallineCohomology §CR.6.4 *Ringed-site comparison of convergent log complexes*; §RD.4.6 *Relative overconvergent Poincaré lemma*; CrystallineCohomology §CR.5.2 *Exactification of log immersions*; CrystallineCohomology §CR.5.1 *Log de Rham complexes*; CrystallineCohomology §§CR.5.1–CR.5.4 and CR.6.4; SchemeAndStackFoundations §4.12 (Chow's lemma) and AdicSpacesPartIV §F1.5; AdicSpacesPartIV §F1.7 *Dagger spaces (rigid spaces with overconvergent structure sheaf)*; AdicSpacesPartIV §F1.9 *The module of (universally finite) differentials `Ω^1_A` of a dagger algebra and the exterior derivative*; AdicSpacesPartIV §F1.17 *Weak formal schemes, their reductions and their completions*; AdicSpacesPartIV §F1.18 *The dagger generic fibre of a weak formal scheme*; EnhancedDerivedSheaves §§E2.6 and E2:towers.1; §RD.4.43 *Weak-formal log exactification, projection charts and the exterior residue isomorphism*.
 
 **Checks.**
 
@@ -8915,7 +8961,7 @@ This target also supplies polarized formal effectivity over `O`: a cartesian com
 
 *Sources.* Crew, *Finiteness theorems for the cohomology of an overconvergent isocrystal on a curve*, Proof of Theorem 7.5, pp. 745–746, and 7.3, (7.3.1)–(7.3.3), p. 743; Kedlaya, *Finiteness of rigid cohomology with coefficients*, Remark 6.2.4, p. 37.
 
-*Needs:* EnhancedDerivedSheaves §0.3 and Layer E2:towers *Derived inverse limits and the countable-tower exact sequence*; §RD.5.29 *Lifting a smooth projective curve with its boundary points, and the algebraic generic fibre*; §RD.5.24 *Local Robba algebras at the missing points of an affine curve*; AdicSpacesPartIII §R3.2 *Kiehl's theorem: coherent sheaves on a strongly noetherian Tate affinoid are the `M̃`*; AdicSpacesPartIII §R3.7 *Proper GAGA: comparison of coherent cohomology (Köpf)*; AdicSpacesPartIII §R3.4 *Dense restriction of coherent sections on a quasi-Stein space*; §RD.0.25 *The Robba ring `R_K` is Kedlaya's analytic ring `Γ^{k((t))}_an,con`: naive and true truncated weighted minima agree*; LocallyAnalyticDistributions Layer 0; §RD.5.30 *Mittag-Leffler for inverse systems of Fréchet spaces with dense transition maps*.
+*Needs:* EnhancedDerivedSheaves §0.3 and Layer E2:towers *Derived inverse limits and the countable-tower exact sequence*; §RD.5.29 *Lifting a smooth projective curve with its boundary points, and the algebraic generic fibre*; §RD.5.24 *Local Robba algebras at the missing points of an affine curve*; AdicSpacesPartIII §R3.2 *Kiehl's theorem: coherent sheaves on a strongly noetherian Tate affinoid are the `M̃`*; AdicSpacesPartIII §R3.7 *Proper GAGA: comparison of coherent cohomology (Köpf)*; AdicSpacesPartIII §R3.4 *Dense restriction of coherent sections on a quasi-Stein space*; §RD.0.25 *The Robba ring `R_K` is Kedlaya's analytic ring `Γ^{k((t))}_an,con`: naive and true truncated weighted minima agree*; LocallyAnalyticDistributions §0.0 *Locally convex limits*; §RD.5.30 *Mittag-Leffler for inverse systems of Fréchet spaces with dense transition maps*.
 
 **Checks.**
 
@@ -9078,7 +9124,7 @@ This target also supplies polarized formal effectivity over `O`: a cartesian com
 
 ### RD.5.40 Nonarchimedean duality theory used for strictness and residue duality
 
-**Theorem.** Let `K` be a spherically complete discretely valued field. For locally convex K-vector spaces (in the nonarchimedean sense of LocallyAnalyticDistributions Layer 0): (a) (Banach–Steinhaus) a pointwise bounded family of continuous linear maps from a barrelled space is equicontinuous; Fréchet spaces and LF spaces are barrelled. (b) (Bipolar theorem) for a closed lattice `M`, the pseudo-polar of the pseudo-polar of `M` is `M`. (c) (Strong dual) the strong dual `V′_b` carries the topology of uniform convergence on bounded sets; a subset of `V′` is bounded for it iff it is bounded on every bounded subset of `V`. (d) (Mackey polarity) for separated semi-complete `V`, give `V′_c` the topology of uniform convergence on bounded compactoid subsets of `V`. Evaluation identifies its continuous dual `(V′_c)′` algebraically with `V`. Under this pairing `(V′_c,V)`, an `O_K`-submodule `C⊂V` is equicontinuous as a family of functionals on `V′_c` iff its closure in `V` is bounded and linearly compact (equivalently complete and compactoid). The polar `C°={ℓ∈V′:ℓ(C)⊆O_K}` is then a neighbourhood of zero in `V′_c`. This assertion concerns subsets of `V`, and retains boundedness. (e) In a Fréchet space every bounded, closed, convex, linearly compact set lies in the closed convex hull of a null sequence. (f) An infinite-dimensional K-Banach space is not reflexive. (g) For a Fréchet–Montel space the strong dual and the linearly compact dual coincide. (h) (Compact type and nuclear Fréchet duality) `V ↦ V′_b` is an anti-equivalence between spaces of compact type and nuclear Fréchet spaces, with `V ≅ (V′_b)′_b`.
+**Theorem.** Let `K` be a spherically complete discretely valued field. For locally convex K-vector spaces (in the nonarchimedean sense of LocallyAnalyticDistributions §0.0): (a) (Banach–Steinhaus) a pointwise bounded family of continuous linear maps from a barrelled space is equicontinuous; Fréchet spaces and LF spaces are barrelled. (b) (Bipolar theorem) for a closed lattice `M`, the pseudo-polar of the pseudo-polar of `M` is `M`. (c) (Strong dual) the strong dual `V′_b` carries the topology of uniform convergence on bounded sets; a subset of `V′` is bounded for it iff it is bounded on every bounded subset of `V`. (d) (Mackey polarity) for separated semi-complete `V`, give `V′_c` the topology of uniform convergence on bounded compactoid subsets of `V`. Evaluation identifies its continuous dual `(V′_c)′` algebraically with `V`. Under this pairing `(V′_c,V)`, an `O_K`-submodule `C⊂V` is equicontinuous as a family of functionals on `V′_c` iff its closure in `V` is bounded and linearly compact (equivalently complete and compactoid). The polar `C°={ℓ∈V′:ℓ(C)⊆O_K}` is then a neighbourhood of zero in `V′_c`. This assertion concerns subsets of `V`, and retains boundedness. (e) In a Fréchet space every bounded, closed, convex, linearly compact set lies in the closed convex hull of a null sequence. (f) An infinite-dimensional K-Banach space is not reflexive. (g) For a Fréchet–Montel space the strong dual and the linearly compact dual coincide. (h) (Compact type and nuclear Fréchet duality) `V ↦ V′_b` is an anti-equivalence between spaces of compact type and nuclear Fréchet spaces, with `V ≅ (V′_b)′_b`.
 
 *Hypotheses.* `K` spherically complete for (b), (d) and (h), as in the sources; discretely valued fields are spherically complete.
 
@@ -9108,7 +9154,7 @@ Strictness uses Mathlib `Topology.IsStrictMap` and `LinearMap.isStrictMap_iff_is
 *Hypotheses.*
 
 - `K` complete discretely valued, hence spherically complete (needed for Hahn–Banach).
-- Use Mathlib's `Module.Dual` for algebraic functionals on cohomology and `StrongDual` for continuous functionals, with the bounded-convergence instances from `Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap`; the general locally convex facts are LocallyAnalyticDistributions Layer 0 and §RD.5.40.
+- Use Mathlib's `Module.Dual` for algebraic functionals on cohomology and `StrongDual` for continuous functionals, with the bounded-convergence instances from `Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap`; the general locally convex facts are LocallyAnalyticDistributions §0.0 and §RD.5.40.
 
 The API:
 
@@ -9147,7 +9193,7 @@ The API:
 
 *Sources.* Crew, *Finiteness theorems for the cohomology of an overconvergent isocrystal on a curve*, Propositions 2.9, 3.8–3.11 and Corollary 3.12, pp. 724–727; Kedlaya, *Finiteness of rigid cohomology with coefficients*, Proposition 8.3.5, p. 55.
 
-*Needs:* §RD.5.40 *Nonarchimedean duality theory used for strictness and residue duality*; LocallyAnalyticDistributions §0.2 *The nonarchimedean Hahn–Banach theorem*; LocallyAnalyticDistributions §0.0 *Locally convex limits*; §RD.5.41 *Strict maps and the LF, Fréchet and Montel conditions over a discretely valued field*; LocallyAnalyticDistributions Layer 0.
+*Needs:* §RD.5.40 *Nonarchimedean duality theory used for strictness and residue duality*; LocallyAnalyticDistributions §0.2 *The nonarchimedean Hahn–Banach theorem*; LocallyAnalyticDistributions §0.0 *Locally convex limits*; §RD.5.41 *Strict maps and the LF, Fréchet and Montel conditions over a discretely valued field*.
 
 **Checks.**
 
@@ -9177,13 +9223,13 @@ The API:
 
 *Proof sketch.*
 
-1. `V` has a countable basis of convex neighbourhoods of 0 (Fréchet) and, as the strong dual of a Fréchet space, a countable fundamental family of bounded convex sets `B_n` (LocallyAnalyticDistributions §0.3).
+1. `V` has a countable basis of convex neighbourhoods of 0 (Fréchet) and, as the strong dual of a Fréchet space, a countable fundamental family of bounded convex sets `B_n` (take the polars of a countable neighbourhood basis in the predual, using §RD.5.40 (a) and (c)).
 2. Choose `λ_n` with `λ_n B_n ⊂ U_n`; the closed convex hull of `∪ λ_n B_n` is a bounded barrel, hence a neighbourhood of 0 since Fréchet spaces are barrelled (§RD.5.40 (a)); a space with a bounded neighbourhood of 0 is normable, so `V` is Banach.
 3. `V` is reflexive as the dual of a reflexive space; a reflexive Banach space over a discretely valued field is finite dimensional (Crew 2.2; the unit ball of an infinite-dimensional Banach space over a discretely valued field is not weakly compact).
 
 *Sources.* Crew, *Finiteness theorems for the cohomology of an overconvergent isocrystal on a curve*, Proposition 2.8, p. 724.
 
-*Needs:* §RD.5.40 *Nonarchimedean duality theory used for strictness and residue duality*; LocallyAnalyticDistributions §0.0 *Locally convex spaces and separation*; §RD.5.41 *Strict maps and the LF, Fréchet and Montel conditions over a discretely valued field*; LocallyAnalyticDistributions Layer 0.
+*Needs:* §RD.5.40 *Nonarchimedean duality theory used for strictness and residue duality*; LocallyAnalyticDistributions §0.0 *Locally convex spaces and separation*; §RD.5.41 *Strict maps and the LF, Fréchet and Montel conditions over a discretely valued field*.
 
 **Checks.**
 
@@ -10883,7 +10929,7 @@ The API:
 
 - For `Z(A) = (A ×_S A^∨)^4`, the relative dimension is `8·dim(A)`, fibrewise over `S` and compatibly with every base change.
 
-*Needs:* AbelianSchemesAndArithmeticModuli §A1.1 *Products, base change and relative dimension*; §A2.2 *The dual abelian scheme and the Poincaré bundle*; §A3.3 *Quotients by finite locally free subgroups*; §A3.6 *Theta groups and polarized descent*; §A3.11 *Principally polarized quotients and spreading* (field quotient input); Mathlib `Nat.sum_four_squares`.
+*Needs:* AbelianSchemesAndArithmeticModuli §A1.1 *Products, base change and relative dimension*; AbelianSchemesAndArithmeticModuli §A2.2 *The dual abelian scheme and the Poincaré bundle*; AbelianSchemesAndArithmeticModuli §A3.3 *Quotients by finite locally free subgroups*; AbelianSchemesAndArithmeticModuli §A3.6 *Theta groups and polarized descent*; AbelianSchemesAndArithmeticModuli §A3.11 *Principally polarized quotients and spreading* (field quotient input); Mathlib `Nat.sum_four_squares`.
 
 **Checks.**
 
@@ -10912,6 +10958,49 @@ The API:
 - For a constant abelian scheme `A_0 × S` the extension is the constant overconvergent F-isocrystal `Hⁱ_crys(A_0) ⊗ O`.
 - At `e = p − 1`, Legendre's formula gives `v_π(π^(p^r)/(p^r)!) = 1` for every `r ≥ 0`; the divided powers are integral and bounded, but do not tend to zero. For `p = 2` and `π = 2` in `ℤ_2`, the same constant valuation one occurs.
 - For `e < p − 1`, `v_π(π^n/n!) ≥ n(1 − e/(p − 1)) → +∞`. This stronger decay is consistent with the bounded-envelope argument but is not its hypothesis.
+
+### RD.5.118 `(σ,∇)`-submodules over `R^bd` of a module over the bounded disc ring descend to it (de Jong)
+
+**Theorem.** Let `k` be perfect and `K[[t]]₀ = O_K[[t]] ⊗_{O_K} K` the ring of power series over `K` with bounded coefficients (Tau Ceti `PowerSeries.HasGaussNorm.subring K 1`), the bounded analytic functions on the open unit disc; it is a subring of the field `R^bd` (§RD.0.26) stable under `d/dt` (§RD.0.36). Let `σ` be a Frobenius lift on `R^int` (§RD.1.21) with `σ(O_K[[t]]) ⊆ O_K[[t]]`, for example `σ(t) = t^q`. A `(σ,∇)`-module over `K[[t]]₀` is a finite free `K[[t]]₀`-module `M` with a `σ`-module structure `F` and a `∇`-module structure `D` satisfying `D(Fv) = (dσ(t)/dt)·F(Dv)`, whose linearisation `σ^*M → M` is an isomorphism, as in §RD.1.43. For such `M`, every `R^bd`-subspace `P ⊆ R^bd ⊗ M` stable under `F` and `D` is `R^bd ⊗ N` for a unique `(σ,∇)`-submodule `N ⊆ M` with `M/N` finite free, namely `N = M ∩ P`.
+
+*Hypotheses.*
+
+- `k` perfect; `K` and `σ_K` as in the Conventions, with `σ` restricting to `σ_K`.
+- `σ` preserves `O_K[[t]]`, so `K[[t]]₀` is a `σ`- and `d/dt`-stable subring of `R^bd`, and `R^bd ⊗ M` is a `(σ,∇)`-module over `R^bd`.
+- `K[[t]]₀` is a principal ideal domain: `O_K[[t]]` is a regular local ring of dimension 2, hence factorial, and inverting `π` leaves a factorial domain of dimension 1. A submodule of `M` with torsion-free quotient therefore has free quotient.
+
+*Proof sketch.* The descent is de Jong's Proposition 6.4; it is taken from the source and is not derived from the sections cited here. Uniqueness is formal: if `P = R^bd ⊗ N` with `M/N` torsion-free, then `N = M ∩ P`.
+
+*Sources.* de Jong, *Homomorphisms of Barsotti–Tate groups and crystals in positive characteristic*, Proposition 6.4.
+
+*Needs:* §RD.1.43 *`(σ,∇)`-modules `(φ,∇)`-modules over `R, R^bd, R^int, E` and dagger algebras; Frobenius structures*; §RD.1.21 *Frobenius modules (`σ`-modules, `φ`-modules) over `R^int, R^bd, R, O_E, E, R^alg` and their Witt-vector analogues*; §RD.0.26 *The bounded Robba ring `R^bd` is a henselian discretely valued field with residue field `k((t))`; `R^bd = R ∩ E`*; §RD.0.36 *The derivation `d/dt` on annulus rings, `R, R^bd, R^int, O_E` and `E`, its norm bounds and `Ω^1 = R dt`*; Tau Ceti `PowerSeries.HasGaussNorm.subring`.
+
+**Checks.**
+
+- `K[[t]]₀` is the intersection of `R^bd` with the ring of analytic functions on the open unit disc, and is strictly smaller than that ring: `log(1 + t) = Σ_{n≥1} (−1)^{n+1} t^n/n` converges on `|t| < 1`, but its coefficients are unbounded.
+- For `M = K[[t]]₀ ⊗_K V`, with `V` a finite-dimensional `K`-space carrying a bijective `σ_K`-semilinear `F_V`, `F = σ ⊗ F_V` and `D = d/dt ⊗ 1`: the kernel of `d/dt` on `R^bd` is `K`, the subspaces `P` are the `R^bd ⊗_K W` for `F_V`-stable `W ⊆ V`, and `N = K[[t]]₀ ⊗_K W`.
+- Rank one: `R^bd ⊗ M` has only the subspaces 0 and itself, and `N` is 0 or `M`.
+
+### RD.5.119 Horizontal sections of docile isocrystals restrict isomorphically to complete-intersection curves (Abe–Esnault)
+
+**Theorem.** Let `k` be a perfect field, `σ_K` a Frobenius lift on `K` lifting the `q`-power map of `k` with `F^*` the Frobenius pullback of §RD.3.25, `X̄` a smooth connected projective `k`-variety of dimension `d ≥ 2`, `Z ⊂ X̄` a strict normal crossings divisor and `X = X̄ ∖ Z`. Let `D_1, …, D_{d−1}` be effective ample divisors on `X̄` such that for `1 ≤ j ≤ d − 1` the intersection `Y_j = D_1 ∩ ⋯ ∩ D_j` is smooth of pure dimension `d − j` and `Z ∩ Y_j` is a strict normal crossings divisor of `Y_j`. Put `C̄ = Y_{d−1}`, a smooth curve that meets each component of `Z` transversally and misses their pairwise intersections, and `C = C̄ ∩ X`. Then for every overconvergent isocrystal `E` on `X/K` with unipotent monodromy along `Z` (§RD.5.100) such that every constituent `N` of `E` in `Isoc†(X/K)` admits an isomorphism `(F^n)^*N ≅ N` for some `n ≥ 1`, restriction `H⁰_rig(X/K, E) → H⁰_rig(C/K, E|_C)` is an isomorphism. No Frobenius structure is part of the data: only its existence on each constituent, for some power of `F^*`, is assumed.
+
+*Hypotheses.*
+
+- `d ≥ 2` and every `D_j` ample; the smoothness and normal-crossings conditions are imposed on every `Y_j`, not only on `C̄`.
+- Unipotent monodromy along `Z`, that is, `E` is docile with respect to `X̄` (§RD.5.100); a wildly ramified `E` is a counterexample (Checks).
+- Every constituent of `E` admits a Frobenius structure for some power of `F^*`: this is the category in which Abe–Esnault work (§1.1, p. 1247), which differs from Berthelot's category of all overconvergent isocrystals (their Remark (ii), p. 1248). The source proves nothing for an `E` with a constituent that admits none.
+
+*Proof sketch.* The isomorphism is Abe–Esnault's Corollary 2.4 with Remark 2.5; it is taken from the source and is not derived from the sections cited here. `H⁰_rig` is the space of horizontal sections (§RD.4.10), and the map is restriction along `C → X` (§RD.4.11).
+
+*Sources.* Abe–Esnault, *A Lefschetz theorem for overconvergent isocrystals with Frobenius structure*, §1.1, Corollary 2.4 and Remark 2.5.
+
+*Needs:* §RD.5.100 *Constant and unipotent monodromy along a boundary divisor; docile isocrystals*; §RD.3.24 *The category `Isoc†(X/K)` of a separated finite type `k`-scheme*; §RD.3.25 *Overconvergent F-isocrystals*; §RD.4.10 *Rigid cohomology `Hⁱ_rig(X/K, E)`*; §RD.4.11 *Functoriality of rigid cohomology in the variety and the coefficient*; for the Checks only, §RD.6.42 *The Dwork (Artin–Schreier) isocrystal `L_π`*.
+
+**Checks.**
+
+- `E = O_X` with `X̄` geometrically connected over `k`: both sides are `K`, since `C` is geometrically connected, as a complete intersection of ample divisors of positive dimension minus finitely many points.
+- Docility cannot be dropped: over `k = 𝔽_p` and `K = ℚ_p(π)` with `σ_K = id`, on `X̄ = P²` with `Z` the line at infinity and `D_1` the line `x = 0`, let `E` be `j†O·e` on `A²` with `∇e = π e dx` (`π^{p−1} = −p`), the pullback along `x` of the Dwork isocrystal of `A¹` (§RD.6.42), which carries a Frobenius structure and is wildly ramified along `Z`. Its horizontal sections are `c·exp(−πx)e` with `c ∈ K`, and `exp(−πx)` is not overconvergent, so `H⁰_rig(A², E) = 0`; but `E|_C` is the unit object of the line `x = 0`, with `H⁰_rig = K`.
 
 ### Examples
 
@@ -13272,6 +13361,28 @@ By the trace formula of §RD.6.95, (d) bounds the sum under every `ι`: `|ι(Kl_
 - The `k = 2` permutation acts on the two degree-`n` factors with the sign `(−1)^n`, as in RD.6.96; dropping it changes the symmetric-power isotypic part.
 - Weights: for `n = 1` the middle cohomology is pure of weight `k + 1`, matching the motives of symmetric power moments of Kloosterman sums.
 
+### RD.6.99 Boundary breaks of an algebraic connection are bounded by its formal slopes (André)
+
+**Theorem.** Let `F ⊆ K` be a subfield algebraic over `ℚ` (the largest is `K ∩ ℚ̄`), `u = 1/z` the coordinate at `z = ∞`, and `B_F ⊂ F((u))` the ring of Laurent series with coefficients in `F` that converge on the punctured open unit disc `0 < |u| < 1`, that is, on `|z| > 1`. Let `V` be a finite free `B_F`-module with a connection for `d/du` (equivalently for `d/dz = −u² d/du`, `u` being a unit of `B_F`). Extending scalars to the analytic functions on `0 < |u| < 1` over `K` gives a `∇`-module `V^an`, meromorphic at `u = 0`; let `V^an_1` be its restriction to an annulus `A(ε, 1)` in `u` (§RD.1.1). If `V^an_1` is solvable at 1 (§RD.1.14), then every element of its break multiset (§RD.1.19), in particular its highest break `b(V^an_1)` (§RD.1.17), is at most the largest formal slope of `V ⊗_{B_F} F((u))` at `u = 0`, the point `z = ∞` (§RD.6.52a). The main instance is an algebraic connection: a finite-dimensional differential module `V_0` over `F(z)` for `d/dz`, given in some basis by a matrix with entries in `F(z)` none of whose poles `z_0 ∈ K^alg` has `|z_0| > 1`; these entries expand at `z = ∞` into elements of `B_F`, and the theorem applies to `V = V_0 ⊗_{F(z)} B_F`.
+
+*Hypotheses.*
+
+- The coefficients are algebraic over `ℚ`: the source's proof uses this to exclude a Liouville obstruction, and nothing is asserted for coefficients transcendental over `ℚ`.
+- Solvability at the boundary `|u| → 1`, that is `|z| → 1` from outside, in the sense of §RD.1.14; the formal slopes are those at `z = ∞`, which do not change under extension of `F` or change of parameter (§RD.6.52a).
+
+*Proof sketch.* The bound is André's Proposition 3.2, the comparison applied in step 3 of the proof sketch of §RD.6.97; it is taken from the source and is not derived from the sections cited here. As §RD.6.97 records, the source's proof combines convexity of the logarithmic radius of convergence with the convergent formal normal form, and the algebraicity of the coefficients enters there.
+
+*Sources.* André, *Représentations galoisiennes et opérateurs de Bessel p-adiques*, Proposition 3.2 and proof, pp. 788–789.
+
+*Needs:* §RD.1.1 *Differential (`∇`-)modules over annuli, the Robba ring and differential fields*; §RD.1.14 *`∇`-modules solvable at the boundary (overconvergent, 'soluble en 1')*; §RD.1.17 *Highest break `b(E)` of a solvable `∇`-module (differential irregularity)*; §RD.1.19 *Break multiset and differential Swan conductor of a solvable `∇`-module*; §RD.6.52a *Formal irregularity and good lattice pairs on algebraic curves*; for the Checks only, §RD.1.46 *The rank-one exponential connection (Dwork's exponential): radius, highest break 1, Swan conductor 1, unit-root Frobenius structure* and §RD.3.17 *The coordinate criterion for convergence and overconvergence of a connection*.
+
+**Checks.**
+
+- The trivial line has formal slope 0 at `∞` and break 0.
+- Dwork line `∇e = π e dz` with `π^{p−1} = −p` and `F = ℚ(π)`: in `u` it reads `∇e = −π u^{−2} e du`, of formal slope 1, and its break at the boundary is 1 (§RD.1.46), so the bound holds with equality.
+- Kummer line `∇e = a e dz/z` with `a ∈ ℚ ∩ ℤ_p`: regular singular at `∞`, of formal slope 0, and solvable with break 0 (§RD.3.17, Checks).
+- Rank two, as in §RD.6.97: formal slopes `1/2, 1/2` at `∞` force both breaks to be at most `1/2`; when the Swan conductor is 1 both breaks equal `1/2`, and a tame line plus a line of break 1 is excluded.
+
 ### Examples
 
 - Constant coefficient on `P^1`: Frobenius eigenvalues 1 and `q`; the zeta function `1/((1 − t)(1 − qt))` is rational over `Q` (§RD.6.24).
@@ -13820,7 +13931,7 @@ The API:
 
 - `k > 1`; `p` prime (odd for (2)–(3)); the bounds on `p` in (3).
 - Geometric input: the hypersurface `𝒦 = {Σ_j(y_j+y_j^{−1})=0} ⊂ G_m^k`, its `S_k × μ_2` action and the projector for `χ = sgn` on `S_k` and trivial on `μ_2`, the FSY toric compactification `𝒦̄`, the resolution `𝒦′` and compactification `𝒦̄′`, with its boundary strata as in FSY §5.1; for (2)–(3) also require the ordinary quadratic models and proper semistable blow-up `𝒦̄″` over `O_{ℚ_p(√−p)}`. Require the cohomological identifications of §3.1 (3.1) and §5.1 (5.9), (5.18)–(5.19): `V_{k,p}(1)` is the `χ`-part of the image of compact-support cohomology in `H^{k−1}` of the characteristic-zero model, equivalently the `χ`-part of its boundary restriction kernel in weight `k−1`. For (2)–(3), require their rigid analogues identifying the corresponding special-fibre weight piece, after `(−1)` and adjoining `ϖ`, with `H¹_{rig,mid}(G_m,Sym^k Kl_2)` as in RD.6.98. All maps, projectors and boundary restrictions must be compatible. These geometric identifications are input hypotheses of this application.
-- The period rings and functors of PadicPeriodRings §§4.1–4.3. The following comparison isomorphisms of p-adic Hodge theory are assumed: `(C_dR)` the étale cohomology of the smooth proper varieties `𝒦̄, 𝒦̄'` over `ℚ_p` is de Rham, and, for (2)–(3), `(C_st)` for the proper semistable model `𝒦̄''` over `L = ℚ_p(√−p), D_st` of its étale cohomology is identified, compatibly with `φ, N` and the filtration, with its Hyodo–Kato and log de Rham cohomology. Both are theorems of p-adic Hodge theory (Faltings, Tsuji).
+- The period rings and functors of PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4. The following comparison isomorphisms of p-adic Hodge theory are assumed: `(C_dR)` the étale cohomology of the smooth proper varieties `𝒦̄, 𝒦̄'` over `ℚ_p` is de Rham, and, for (2)–(3), `(C_st)` for the proper semistable model `𝒦̄''` over `L = ℚ_p(√−p), D_st` of its étale cohomology is identified, compatibly with `φ, N` and the filtration, with its Hyodo–Kato and log de Rham cohomology. Both are theorems of p-adic Hodge theory (Faltings, Tsuji).
 
 *Proof sketch.*
 
@@ -13831,7 +13942,7 @@ The API:
 
 *Sources.* Fresán–Sabbah–Yu, *Hodge theory of Kloosterman connections*, §5.1.5, Proposition 5.23 and its proof, pp. 49–51 (arXiv v5).
 
-*Needs:* §RD.7.20 *Mieda's p-adic Picard–Lefschetz map for ordinary quadratic degenerations*; Layer RD.6; §RD.4.19 *The excision long exact sequence for compact-support rigid cohomology*; §RD.4.18 *The Frobenius on rigid cohomology*; §RD.6.85 *Rigid Weil II over a point (Kedlaya)*; PadicPeriodRings §§4.1–4.3.
+*Needs:* §RD.7.20 *Mieda's p-adic Picard–Lefschetz map for ordinary quadratic degenerations*; Layer RD.6; §RD.4.19 *The excision long exact sequence for compact-support rigid cohomology*; §RD.4.18 *The Frobenius on rigid cohomology*; §RD.6.85 *Rigid Weil II over a point (Kedlaya)*; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4.
 
 **Checks.**
 
@@ -13889,6 +14000,28 @@ The API:
 - For `k` divisible by 4 both boundary slopes 0 and `k/2` must be retained; omitting the second changes the endpoint and the coefficient estimates.
 - Small `n`: the bound is empty for `n = 0`, 1 and for `n = 2` asserts `p^2 | c_2`.
 
+### RD.7.23 Characteristic polynomials of endomorphisms of an abelian variety on crystalline and `ℓ`-adic `H¹`
+
+**Theorem.** Let `A` be an abelian variety of dimension `g` over `𝔽_q, q = p^f`, `W = W(𝔽_q)`, `K_0 = W[1/p]`, `ℓ ≠ p` a prime and `α ∈ End(A)` an endomorphism defined over `𝔽_q`, with `P_α(T) = det(T − V_ℓα | V_ℓA) ∈ Z[T]` its characteristic polynomial on the Tate module (AbelianSchemesAndArithmeticModuli §A6.11). Let `α^*` be the `K_0`-linear endomorphism of `H¹_crys(A/W) ⊗ K_0` induced by `α` through the contravariant functoriality of crystalline cohomology, with the conventions of §RD.7.17. Then `det(T − α^* | H¹_crys(A/W) ⊗ K_0) = P_α(T)`. In particular the trace and determinant of `α^*` are the integers `Tr α` and `deg α`, and for `α = π_A` the statement is §RD.7.17 (1).
+
+*Hypotheses.*
+
+- `α` is defined over `𝔽_q`; an endomorphism defined over `𝔽_{q^r}` is covered by applying the theorem to `A ⊗ 𝔽_{q^r}` over `W(𝔽_{q^r})`.
+- `ℓ ≠ p`: for `ℓ = p` the Tate module can have rank less than `2g` (AbelianSchemesAndArithmeticModuli §A6.11), while rational crystalline `H¹` has dimension `2g`.
+
+*Proof sketch.*
+
+1. For the structure map `f : A → Spec 𝔽_q`, `H¹_crys(A/W)` is the value on `W` of `R¹f_crys* O_A`, which is the Dieudonné crystal of `A[p^∞]` (FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.2.27); its value on `W` is the contravariant Dieudonné module `M(A[p^∞])` of FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.2.10, free of rank `2g` over `W` (§R07.2.20 there identifies the two normalisations). The identification is the canonical isomorphism `D(A[p^∞]) ≅ 𝓔xt¹(A, O) ≅ R¹f_crys* O_A` of Berthelot–Breen–Messing, Théorème 2.5.6 and Proposition 3.3.7: its maps restrict an extension of `A` by `O` to `A[p^∞]` and take its underlying `O`-torsor on `A`, and both commute with pullback along homomorphisms of abelian varieties. So the identification is natural in `A`, and `α^*` is the Dieudonné map `M(α)` of the endomorphism of `A[p^∞]` induced by `α`.
+2. The characteristic polynomial of `M(α)` is the integer characteristic polynomial `P_α` of AbelianSchemesAndArithmeticModuli §A6.10 (AbelianSchemesAndArithmeticModuliPartII §F1.3), and §A6.11 there identifies `P_α` with `det(T − V_ℓα | V_ℓA)`. Extending scalars from `W` to `K_0` does not change a characteristic polynomial.
+3. Katz–Messing's Theorem 2 (pp. 76–77) does not give the crystalline equality: its part 2, on characteristic polynomials of correspondences, is stated for Weil cohomologies, and its part 1, which also admits crystalline cohomology, concerns only the Künneth components of the diagonal. §RD.7.17 obtains the case `α = π_A` independently, from weight separation of zeta functions.
+
+*Needs:* FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.2.27 *de Jong: the crystalline Dieudonné functor over smooth bases and finitely generated fields*; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.2.10 *Dieudonné classification of `p`-divisible groups*; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.2.20 *The covariant Dieudonné module and the comparison of conventions*; AbelianSchemesAndArithmeticModuliPartII §F1.3 *Characteristic polynomial on the p-realization*; AbelianSchemesAndArithmeticModuli §A6.10 *The characteristic polynomial and the trace*; AbelianSchemesAndArithmeticModuli §A6.11 *The characteristic polynomial on the Tate module*; §RD.7.17 *The crystalline Frobenius polynomial of an abelian variety is its Weil polynomial*.
+
+**Checks.**
+
+- `α = [n]` with `n ∈ Z` and `g ≥ 1`: `P_{[n]} = (T − n)^{2g}`, so `[n]^*` has the single eigenvalue `n`; for `n = 0` the polynomial is `T^{2g}` and `deg [0] = 0`.
+- `E : y² = x³ − x` over `𝔽_5` and `α(x, y) = (−x, 2y)`, an automorphism with `α² = −1` since `2² = −1` in `𝔽_5`: `P_α = T² + 1`, so `α^*` has the eigenvalues `±√−1 ∈ ℚ_5 = K_0`, each once. As `#E(𝔽_5) = 8`, `P_{π_E} = T² + 2T + 5` and `π_E = −1 ± 2α` in `End(E)`; the trace `−2` of §RD.7.17 equals `−2 + 2·Tr α` with `Tr α = 0`, as the theorem requires.
+
 ### Examples
 
 - `P^1` over `𝔽_q` has factors `1 − t`, 1 and `1 − qt`. Crystalline and rigid `H²` are both `K_0`, with linear Frobenius `q`.
@@ -13898,7 +14031,7 @@ The API:
 
 ### Dependencies
 
-Earlier layers: RD.0, RD.1, RD.3, RD.4, RD.5, RD.6. Other roadmaps: AbelianSchemesAndArithmeticModuli, ArithmeticGaloisRepresentations, CrystallineCohomology, DeligneWeightsAndPurity, FiniteFlatGroupsAndIntegralPadicHodgeTheory, InverseGaloisAndArithmeticFundamentalGroups, PadicPeriodRings. Libraries: Mathlib and Tau Ceti.
+Earlier layers: RD.0, RD.1, RD.3, RD.4, RD.5, RD.6. Other roadmaps: AbelianSchemesAndArithmeticModuli, ArithmeticGaloisRepresentations, CrystallineCohomology, DeligneWeightsAndPurity, FiniteFlatGroupsAndIntegralPadicHodgeTheory, InverseGaloisAndArithmeticFundamentalGroups, PadicPeriodRings. Libraries: Mathlib and Tau Ceti. RD.7.23 also uses AbelianSchemesAndArithmeticModuliPartII §F1.3.
 
 ## Downstream consumers
 
@@ -13907,6 +14040,10 @@ Earlier layers: RD.0, RD.1, RD.3, RD.4, RD.5, RD.6. Other roadmaps: AbelianSchem
 
 - **The comparison roadmaps** (the semistable comparison `C_st`) use the Kloosterman realisation §RD.7.21 and §RD.7.22, which are stated here with the comparison isomorphisms as hypotheses, and Mieda's map §RD.7.20.
 - **The Weil conjectures and point counting** use the Weil factors §RD.7.9, their `ℓ`-adic comparison, and the hyperelliptic and finite-cover denominator and coefficient-congruence bounds (§RD.7.16, §RD.7.18); the Chabauty methods use Tuitman's Frobenius structure for the Frobenius matrix on `H¹_rig`.
+- **KloostermanSheavesAndBesselIsocrystals** uses the dense-open convergence criterion §RD.3.54 in its §3.4 and the bound of boundary breaks by formal slopes §RD.6.99 in its §§6.3–6.4.
+- **PadicDifferentialEquationsAndRigidCohomologyPartII** uses the descent of `(σ,∇)`-submodules from `R^bd` to the bounded disc ring §RD.5.118 in its §MS.1.5.
+- **PotentialAutomorphyDworkMotivesPartII** uses the Drinfeld–Kedlaya bound on consecutive generic slopes §RD.3.55 in its §7.12.
+- **ProetaleCohomologyOfPAdicCurvesAndTowers** uses the crystalline characteristic polynomials of endomorphisms of abelian varieties §RD.7.23 in its §4.6.
 
 ## Corrections to the sources
 
@@ -14135,14 +14272,13 @@ last is the only `ℓ`-adic geometric input, and it enters only the comparison o
  builds Robba coefficients and Berthelot's coefficient and cohomology theory on these objects. A
  comparison between a partially proper generic-fibre dagger space and its rigid space (AdicSpacesPartIV F1.9) is
  not the comparison with Berthelot's rigid cohomology of the special fibre, which is §RD.4.55.
-- NoncommutativeAndEquivariantIwasawa §F.6 stages 1–2 owns the shared carriers over complete
+- NoncommutativeAndEquivariantIwasawa §§F.6.1–F.6.2 owns the shared carriers over complete
  discretely valued fields of characteristic 0 with arbitrary residue field: the Robba ring, its
  bounded and integral subrings and the completed Amice field, the analytic Frobenius extension, the
- Cohen-ring étale equivalence, slope theory with the adapter `deg_w = e_C·deg`, and, for finite
- coefficient fields, Frobenius-fixed bases, finite-level descent and quasi-unipotent, finite-étale
- and logarithmic local monodromy. Layers RD.0–RD.2 consume these on that domain and add carriers
+ Cohen-ring étale equivalence, slope theory with the adapter `deg_w = e_C·deg`, Frobenius-fixed bases and finite-level descent for finite coefficient fields, and quasi-unipotent,
+ finite-étale and logarithmic local monodromy for perfect residue fields with overconvergent Frobenius. Layers RD.0–RD.2 consume these on that domain and add carriers
  over arbitrary complete nonarchimedean fields, the Fontaine–Katz equivalence, and the monodromy
- theorems over general coefficient fields and imperfect residue fields with nearly finite separable
+ theorems for imperfect residue fields with nearly finite separable
  covers; every target that restricts to the supplier says so. FiniteFlatGroupsAndIntegralPadicHodgeTheory
  §§R07.4.7–R07.4.8 is a sibling consumer of the same objects in the perfect-residue case
  `W(k)[1/p], q = p`, `t ↦ t^p`; its §§R07.3.2–R07.3.3 (weak admissibility, Newton above Hodge) are
@@ -14181,8 +14317,7 @@ last is the only `ℓ`-adic geometric input, and it enters only the comparison o
 - InverseGaloisAndArithmeticFundamentalGroups (local systems §IG.0.3, tame fundamental groups of curves
  §IG.1.2, with EtaleCohomologyFoundations §§F.0.2, F.0.A2 for the general fundamental group and arithmetic sequence), LefschetzPencilsAndVanishingCycles (monodromy filtration, §1.3),
  AbelianSchemesAndArithmeticModuli (Tate modules and characteristic polynomials, §§A5.7, A6.11),
- PadicPeriodRings (period rings and the functors `D_cris, D_st, D_dR`,
- §§4.1–4.3), ModularCurvesPartII (integral curves, Hodge line and cusp charts, Layers 2–5 and 7; Igusa components, §11.1), ClassicalArithmeticCompletion (Kronecker's
+ PadicPeriodRings (period rings and the functors `D_cris, D_st, D_dR`, §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4), ModularCurvesPartII (integral curves, Hodge line and cusp charts, Layers 2–5 and 7; Igusa components, §11.1), ClassicalArithmeticCompletion (Kronecker's
  Hankel criterion, §6.44), AdicCoefficientsAndComparisons (Nagata compactification, §L2),
  ClassicalAdicEtaleCohomology (quasi-étale specialisation, §§4.1–4.2), AdicEtaleGeometry (Elkik's
  approximation theorem, §A1.0.4) and ReductiveGroupsPartII (Lang's theorem, §RG2.3.7).
@@ -14381,6 +14516,7 @@ Each item below is used as stated; the targets that use it are listed after it.
 - `TauCeti.finrank_weilDifferentialFiltration_zero`: The regular Weil differentials form a `k`-space of dimension the genus (Stichtenoth 1.5.12). Used in RD.5.25.
 - `TauCeti.genus`: The genus of an algebraic function field. Used in RD.5.25, RD.6.53.
 - `WeierstrassCurve.frobeniusTrace`: For a Weierstrass model over a finite field with `q` elements, the integer `q + 1 − #W(F)` (projective count); on an elliptic model it is the classical trace `a_q (frobeniusTrace_eq_card_point)`. Used in RD.7.11, RD.7.17.
+- `PowerSeries.HasGaussNorm.subring` (`TauCeti/RingTheory/PowerSeries/Bounded.lean`, at the repository's pin `f98bd9c`): the subring of power series over an ultrametric normed ring whose coefficient norms, weighted by the powers of a radius, are bounded; at radius 1 over `K` it is the bounded disc ring `K[[t]]₀`. Used in RD.5.118.
 
 ### From TauCetiRoadmap
 
@@ -14404,7 +14540,12 @@ Section numbers are those of the roadmaps named; each is built before this one.
 
 - §§A1.1, A2.2 (*Products, relative dimension, duals*): used in RD.5.116.
 - §§A3.3, A3.6, A3.11 (*Finite-flat quotients, theta descent, principal quotients*): used in RD.5.116; the specified graph descent over the base is proved there.
-- §A6.11 (*The characteristic polynomial on the Tate module*): used in RD.7.17.
+- §A6.11 (*The characteristic polynomial on the Tate module*): used in RD.7.17. It is also used in RD.7.23.
+- §A6.10 (*The characteristic polynomial and the trace*): the integer characteristic polynomial `P_α` of an endomorphism. Used in RD.7.23.
+
+**AbelianSchemesAndArithmeticModuliPartII.**
+
+- §F1.3 (*Characteristic polynomial on the p-realization*): for an abelian variety over a perfect field of characteristic `p` and every endomorphism `u`, the `W(k)`-linear map that `u` induces on the contravariant Dieudonné module has characteristic polynomial the integer characteristic polynomial of `u`. Used in RD.7.23.
 
 **AdicCoefficientsAndComparisons.**
 
@@ -14424,7 +14565,7 @@ Section numbers are those of the roadmaps named; each is built before this one.
 - §R2.4 (*Tubes `]T[` of locally closed subsets of the special fibre, adic and rigid*): used in RD.3.1, RD.3.2, RD.3.3, RD.3.4, RD.3.5, RD.3.8, RD.3.9, RD.3.10, RD.3.12, RD.3.13, RD.3.32, RD.3.33, RD.3.40, RD.4.5, RD.4.41.
 - §R2.6 (*Separatedness, properness and partial properness of a formal model versus its generic fibre (Huber 1996 Remark 1.3.18)*): used in RD.3.11.
 - §R2.7, smooth-lifting-from-level-zero (*Smooth morphisms of the reduction lift to smooth formal morphisms (Bosch–Lütkebohmert II Lemma 1.4(a))*): used in RD.3.46.
-- §R3.2 (*Kiehl's theorem: coherent sheaves on a strongly noetherian Tate affinoid are the `M̃`*): used in RD.3.3, RD.3.4, RD.3.7, RD.3.10, RD.3.13, RD.3.14, RD.3.17, RD.3.29, RD.3.32, RD.3.41, RD.4.8, RD.4.12, RD.4.13, RD.4.24, RD.4.25, RD.5.31, RD.5.72.
+- §R3.2 (*Kiehl's theorem: coherent sheaves on a strongly noetherian Tate affinoid are the `M̃`*): used in RD.3.3, RD.3.4, RD.3.7, RD.3.10, RD.3.13, RD.3.14, RD.3.17, RD.3.29, RD.3.32, RD.3.41, RD.4.8, RD.4.12, RD.4.13, RD.4.24, RD.4.25, RD.5.31, RD.5.72. It is also used in RD.3.54.
 - §R3.4 (*Dense restriction of coherent sections on a quasi-Stein space*): used in RD.5.30, RD.5.31.
 - §R3.4 (*Kiehl's Theorem B on quasi-Stein spaces*): used in RD.3.3, RD.3.4, RD.3.7, RD.3.10, RD.3.13, RD.3.32, RD.3.41, RD.4.8, RD.4.12, RD.4.13, RD.4.24, RD.4.25.
 - §R3.4 (*Coherent cohomology of the open polydisc vanishes*): used in RD.4.6.
@@ -14436,7 +14577,7 @@ Section numbers are those of the roadmaps named; each is built before this one.
 
 **AdicSpacesPartIV.**
 
-- §F1.2 (*Finite algebras over a dagger algebra are dagger algebras*): used in RD.3.39.
+- §F1.3 (*Finite algebras over a dagger algebra are dagger algebras*): used in RD.3.39.
 - §F1.3 (*Fringe (radius-indexed) presentations of a dagger algebra*): used in RD.0.38, RD.0.42, RD.0.45, RD.3.8, RD.3.27, RD.3.28, RD.3.32, RD.4.1, RD.4.2, RD.4.4, RD.4.5, RD.4.25, RD.5.11, RD.5.12, RD.5.22, RD.5.24, RD.5.26, RD.5.47, RD.5.56, RD.5.65, RD.6.6, RD.6.7, RD.6.8, RD.6.12.
 - §F1.3 (*The fringe (direct limit) topology on dagger algebras and their finite modules*): used in RD.0.38, RD.0.42, RD.0.45, RD.3.8, RD.3.27, RD.3.28, RD.3.32, RD.4.1, RD.4.2, RD.4.4, RD.4.5, RD.4.25, RD.5.11, RD.5.12, RD.5.22, RD.5.24, RD.5.26, RD.5.47, RD.5.56, RD.5.65, RD.6.6, RD.6.7, RD.6.8, RD.6.12.
 - §F1.4 (*The dagger (overconvergent completed) tensor product `A_1 ⊗†_B A_2`*): used in RD.0.42, RD.0.45, RD.4.4, RD.5.65.
@@ -14459,6 +14600,8 @@ Section numbers are those of the roadmaps named; each is built before this one.
 - §F1.12 (*Strict normal crossings divisors on smooth dagger spaces (smooth dagger pairs)*): used in RD.5.100, RD.5.101.
 - §F1.12 (*The logarithmic de Rham complex `Ω^•_X(log D)` along a strict normal crossings divisor*): used in RD.5.101, RD.5.104.
 - §F1.12 (*The boundary-vanishing (compact-support) logarithmic de Rham complex `Ω^•_X(log D)(−D)`*): used in RD.5.106.
+- §F1.17 (*Weak formal schemes, their reductions and their completions*): used in RD.4.43, RD.4.44.
+- §F1.18 (*The dagger generic fibre of a weak formal scheme*): used in RD.4.44.
 - §F1.5 (*The integral subring of a dagger algebra of MW-type is a Monsky–Washnitzer lift*): used in RD.5.29.
 - §F1.2 (*A dagger algebra and its completion: faithful flatness, points, completed local rings, reducedness and regularity, supremum norm*): used in RD.3.38, RD.3.39, RD.5.8b, RD.5.8c.
 
@@ -14558,6 +14701,7 @@ Section numbers are those of the roadmaps named; each is built before this one.
 **FiniteFlatGroupsAndIntegralPadicHodgeTheory.**
 
 - §§R07.3.2–R07.3.3: used in RD.7.22.
+- §§R07.2.10, R07.2.20 and R07.2.27 (*Dieudonné classification of `p`-divisible groups*; *The covariant Dieudonné module and the comparison of conventions*; *de Jong: the crystalline Dieudonné functor over smooth bases and finitely generated fields*): for an abelian variety `A` over a perfect field `k`, `H¹_crys(A/W(k))` is the value on `W(k)` of the Dieudonné crystal of `A[p^∞]`, the contravariant Dieudonné module of `A[p^∞]`, free of rank `2g`. Used in RD.7.23, which takes the naturality in `A` from Berthelot–Breen–Messing, Théorème 2.5.6 and Proposition 3.3.7.
 
 **FormalConnectionsOpers.**
 
@@ -14594,8 +14738,8 @@ Section numbers are those of the roadmaps named; each is built before this one.
 
 **NoncommutativeAndEquivariantIwasawa.**
 
-- §F.6 stage 1 (*Field Robba and étale prefix*: Robba, bounded, integral and Amice carriers over complete discretely valued fields of characteristic 0, analytic Frobenius extension, Cohen-ring étale equivalence, Frobenius-fixed bases and finite-level descent): used in RD.0.1, RD.2.20, RD.2.25.
-- §F.6 stage 2 (*Slope and local-monodromy prefix*: slope theory with the adapter `deg_w = e_C·deg`; horizontality, quasi-unipotence, finite-étale unipotence and the logarithmic horizontal basis for finite coefficient fields): used in RD.2.7, RD.2.31–RD.2.33.
+- §F.6.1 (*Field Robba and étale realization*: Robba, bounded, integral and Amice carriers over complete discretely valued fields of characteristic 0, analytic Frobenius extension, Cohen-ring étale equivalence, Frobenius-fixed bases and finite-level descent): used in RD.0.1, RD.2.20, RD.2.25.
+- §F.6.2 (*Field slopes and local monodromy*: slope theory with the adapter `deg_w = e_C·deg`; horizontality, quasi-unipotence, finite-étale unipotence and the logarithmic horizontal basis over perfect residue fields with overconvergent Frobenius): used in RD.2.7, RD.2.31–RD.2.33.
 
 **NewtonPolygons.**
 
@@ -14614,7 +14758,7 @@ Section numbers are those of the roadmaps named; each is built before this one.
 
 **PadicPeriodRings.**
 
-- §§4.1–4.3: topological period carriers, invariant functors and their structure maps; used in RD.7.21. The geometric de Rham and semistable comparison isomorphisms in that target are explicit hypotheses.
+- §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4: topological period carriers, invariant functors and their structure maps; used in RD.7.21. The geometric de Rham and semistable comparison isomorphisms in that target are explicit hypotheses.
 
 **AdicEtaleGeometry.**
 
@@ -14764,3 +14908,7 @@ Section numbers are those of the roadmaps named; each is built before this one.
 - C. D. Haessig and S. Sperber, *Families of generalized Kloosterman sums*, [arXiv:1307.1854v1](https://arxiv.org/abs/1307.1854v1), 2013; locators use this preprint.
 
 - Y. André, *Représentations galoisiennes et opérateurs de Bessel p-adiques*, Ann. Inst. Fourier 52 (2002), 779–808, [open text](https://www.numdam.org/item/AIF_2002__52_3_779_0/).
+- V. Drinfeld and K. S. Kedlaya, *Slopes of indecomposable F-isocrystals*, Pure Appl. Math. Q. 13 (2017); [arXiv:1604.00660v11](https://arxiv.org/abs/1604.00660v11).
+- N. M. Katz and W. Messing, *Some consequences of the Riemann hypothesis for varieties over finite fields*, Invent. Math. 23 (1974), 73–77, [doi:10.1007/BF01405203](https://doi.org/10.1007/BF01405203).
+- T. Abe and H. Esnault, *A Lefschetz theorem for overconvergent isocrystals with Frobenius structure*, Ann. Sci. Éc. Norm. Supér. (4) 52 (2019), 1243–1264, [doi:10.24033/asens.2408](https://doi.org/10.24033/asens.2408), [open text](https://www.numdam.org/item/10.24033/asens.2408.pdf); locators follow the journal's numbering and pagination, which differ from those of arXiv:1607.07112v1.
+- P. Berthelot, L. Breen and W. Messing, *Théorie de Dieudonné cristalline II*, Lecture Notes in Math. 930, Springer (1982), [doi:10.1007/BFb0093025](https://doi.org/10.1007/BFb0093025).

@@ -12,10 +12,10 @@ Mathlib has, at the pin, period pairs with their lattices, the Weierstrass funct
 invariants `g₂`, `g₃` (`PeriodPair`, `PeriodPair.lattice`, `PeriodPair.weierstrassP`,
 `PeriodPair.g₂`, `PeriodPair.g₃`), the field `ℂ_[p]`, power series with substitution, Dirichlet
 L-functions and the finite adeles of a number field. Neither Mathlib nor Tau Ceti has, at the pin,
-the sigma function of a lattice (in either normalisation), the spaces of theta functions of a
-lattice for a hermitian form and a multiplier, or their twisted translations. So the functions
-`σ` and `θ` of a CM lattice (README 1.2, 1.3), its sections, the monomials and the torsion values
-(1.5, 3.1) are not available.
+the reduced theta function of a lattice, Weierstrass's sigma function, the spaces of theta
+functions of a lattice for a hermitian form and a multiplier, or their twisted translations. So
+the reduced theta function `σ` and the theta function `θ` of a CM lattice (README 1.2, 1.3), its
+sections, the monomials and the torsion values (1.5, 3.1) are not available.
 
 * Units (2.2, 3.1), headline (1). The part on the discriminant, 2.2 (d), needs only `℘`, `g₂` and
   a ring homomorphism `ℂ → ℂ_[p]`: it is stated below as `norm_discriminant_eq_one_of_cm`, with
