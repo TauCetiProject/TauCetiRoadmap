@@ -26,10 +26,11 @@ maps of PlanarQuasiconformalMaps (its Conventions, after TeichmullerGeometry §7
 `pullbackCoefficient` its pullback by a holomorphic map (§4.1), and `qcVectorField` its
 normalized solution of `∂̄v = μ` (§5.1).
 
-Two parts of the headline on deformations are not stated here. That the deformed map
+One part of the headline on deformations is not stated on its own here. That the deformed map
 `f_μ = φ_μ ∘ f ∘ φ_μ⁻¹` is a rational map of degree `d` (README 3.1) is the conjugation theorem of
-PlanarQuasiconformalMaps §4.3 applied to `f`. That `t ↦ f_{tμ}` is a holomorphic family (README
-3.2) is specified in `README.md` only, through polynomials `P_t`, `Q_t` whose coefficients are
+PlanarQuasiconformalMaps §4.3 applied to `f`; for `‖μ‖_∞ < 1` it is the case `t = 1` of
+`exists_holomorphic_coeff_deformation`. That `t ↦ f_{tμ}` is a holomorphic family (README 3.2) is
+`exists_holomorphic_coeff_deformation`, through polynomials `P_t`, `Q_t` whose coefficients are
 holomorphic in `t`. The file states the derivative of the family at `t = 0`,
 `hasDerivAt_deformation`.
 
@@ -145,6 +146,28 @@ theorem exists_trivial_combination {P Q : ℂ[X]} (hPQ : IsCoprime P Q) (hQ : Q 
   sorry
 
 /-! ## Layer 3: quasiconformal deformations -/
+
+/-- README 3.2, holomorphy of the deformations: let `μ` be a bounded measurable coefficient
+invariant under `f = P/Q`, of degree `d = max (deg P) (deg Q)`, and `φ t`, for `t` in a set `D`,
+the quasiconformal map of the plane with complex dilatation `t μ` fixing `0` and `1`. Near each
+interior point `t₀` of `D` there are coprime polynomials `P_t`, `Q_t` with
+`max (deg P_t) (deg Q_t) = d`, whose coefficients are holomorphic in `t`, such that
+`φ t ∘ f = (P_t/Q_t) ∘ φ t` off the roots of `Q`: the deformed map `f_{tμ}` is `P_t/Q_t`. -/
+theorem exists_holomorphic_coeff_deformation {P Q : ℂ[X]} (hPQ : IsCoprime P Q) (hQ : Q ≠ 0)
+    (hd : 2 ≤ max P.natDegree Q.natDegree) {μ : ℂ → ℂ} (hμ : AEStronglyMeasurable μ volume)
+    {C : ℝ} (hC : ∀ᵐ z ∂volume, ‖μ z‖ ≤ C)
+    (hinv : pullbackCoefficient (fun z => P.eval z / Q.eval z) μ =ᵐ[volume] μ) {D : Set ℂ}
+    {φ : ℂ → ℂ → ℂ}
+    (hφ : ∀ t ∈ D, IsQuasiconformalOn ⊤ (φ t) (fun z => t * μ z) ∧ φ t 0 = 0 ∧ φ t 1 = 1)
+    {t₀ : ℂ} (ht₀ : D ∈ 𝓝 t₀) :
+    ∃ N ∈ 𝓝 t₀, ∃ p q : ℂ → ℂ[X],
+      (∀ i : ℕ, DifferentiableOn ℂ (fun t => (p t).coeff i) N ∧
+        DifferentiableOn ℂ (fun t => (q t).coeff i) N) ∧
+      ∀ t ∈ N, IsCoprime (p t) (q t) ∧
+        max (p t).natDegree (q t).natDegree = max P.natDegree Q.natDegree ∧
+        ∀ z : ℂ, Q.eval z ≠ 0 → (q t).eval (φ t z) ≠ 0 ∧
+          φ t (P.eval z / Q.eval z) = (p t).eval (φ t z) / (q t).eval (φ t z) := by
+  sorry
 
 /-- README 3.2, the derivative of the deformations: let `μ` be a bounded measurable coefficient
 invariant under `P/Q`, `φ t` the normalized quasiconformal map with complex dilatation `t μ`, and

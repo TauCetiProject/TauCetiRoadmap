@@ -395,7 +395,8 @@ McMullen and Sullivan, §6):
 
 - **Holomorphy.** There are polynomials `P_t`, `Q_t` of degree at most `d`, coprime with
   `max(deg P_t, deg Q_t) = d`, whose coefficients are holomorphic functions of `t` on a
-  neighbourhood of each point of `D`, with `f_{tμ} = P_t/Q_t`. In particular
+  neighbourhood of each point of `D`, with `f_{tμ} = P_t/Q_t`
+  (`exists_holomorphic_coeff_deformation`, for `f = P/Q`). In particular
   `(t, z) ↦ f_{tμ}(z)` is holomorphic as a map from `D × OnePoint ℂ` to `OnePoint ℂ`.
 - **Derivative.** For `z ∈ ℂ` with `f(z) ≠ ∞`, `∂/∂t f_{tμ}(z)` at `t = 0` is
   `D_f(μ)(z) = v_μ(f(z)) − f′(z) v_μ(z)` (`hasDerivAt_deformation`, for `f = P/Q`, with
