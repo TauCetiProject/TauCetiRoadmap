@@ -11240,6 +11240,35 @@ Changing ε to its inverse or to -ε leaves its norm sign unchanged; the coordin
 
 *Needs:* [Quadratic unit action in additive coordinates](#57-quadratic-unit-action-in-additive-coordinates); [Negative Pell and norm-minus-one units for every squarefree radicand](#521-negative-pell-and-norm-minus-one-units-for-every-squarefree-radicand); Tau Ceti `NumberField.unitsMulEquivTorsionProdMultiplicative`; Tau Ceti `NumberField.ringOfIntegersQuadraticConj`; Tau Ceti `NumberField.mul_ringOfIntegersQuadraticConj_unit_eq_one_or_neg_one`; Mathlib `NumberField.Units.torsion`; Tau Ceti `NumberField.norm_eq_intCast_iff_mul_ringOfIntegersQuadraticConj_eq_intCast`.
 
+### 5.26 Ray class groups and abelian extensions from a certified presentation
+
+Let `K` be a number field and `𝔪 = 𝔪_0𝔪_∞` a modulus: a nonzero ideal `𝔪_0` of `𝓞_K` and a set `𝔪_∞` of real places. Put `U = (𝓞_K/𝔪_0)^× × {±1}^{𝔪_∞}`, and send an element of `K^×` prime to `𝔪_0` to its residue and its signs at `𝔪_∞`. There is an exact sequence `𝓞_K^× → U → Cl_𝔪(K) → Cl(K) → 1`,
+where `U → Cl_𝔪(K)` sends the image of `α` to the class of the principal ideal `(α)`.
+
+(a) Presentation. The data are: generators `u_1, …, u_s` of `U` with a generating set of their relations; generators `ε_1, …, ε_l` of the full unit group `𝓞_K^×`, including roots of unity; ideals `I_1, …, I_N` prime to `𝔪_0` whose classes generate `Cl(K)`, with a generating set
+`R_1, …, R_t ∈ ℤ^N` of the relation lattice of §5.2; and `α_k ∈ K^×` with `∏ I_i^{R_{k,i}} = (α_k)`. Then `Cl_𝔪(K)` is the abelian group with generators `u_1, …, u_s, I_1, …, I_N` and the following relations: those of `U`; the images of `ε_1, …, ε_l` are trivial; and
+`∏ I_i^{R_{k,i}}` equals the image of `α_k` in `U`, for each `k`. The Smith form of the relation matrix gives its structure and order (§§3.22, 3.24, 3.40).
+
+(b) Enumeration. Inside a fixed algebraic closure of `K`, the abelian extensions `L/K` of degree `d` whose conductor divides `𝔪` are in bijection with the subgroups of `Cl_𝔪(K)` of index `d`: `L` corresponds to the kernel of the Artin map `Cl_𝔪(K) → Gal(L/K)`. By duality of finite abelian groups
+they are also in bijection with the subgroups of order `d` of the group of complex characters of `Cl_𝔪(K)`, a subgroup of characters corresponding to its common kernel. From a presentation with diagonal relation matrix this set is listed by a finite search, and completeness of the list is a theorem. The conductor equals `𝔪` exactly when
+the index-`d` subgroup does not contain the kernel of `Cl_𝔪(K) → Cl_𝔫(K)` for any proper divisor `𝔫` of `𝔪`.
+
+The hypotheses in (a) are theorems about the data, established by the certificates of §§5.3, 5.3a, 5.11a and 5.22 for units and relations. A family of units of finite index, or a relation lattice of finite index, does not suffice.
+
+To prove (a), generation follows from exactness at `Cl(K)` and at `Cl_𝔪(K)`. Given a relation between the generators, project it to `Cl(K)`: its exponents on the `I_i` are an integral combination of the `R_k`. Subtract the corresponding relations with the `α_k`. What remains is an element of `U` with trivial class, hence the image of a unit, and a
+consequence of the relations of `U` and the images of the `ε_i`. For (b), use the ray class field of `𝔪`, the largest abelian extension of conductor dividing `𝔪`, whose Galois group is `Cl_𝔪(K)`, and Galois theory. If the subgroup contains the kernel for `𝔫`, the extension lies in the ray class field of `𝔫`, and conversely.
+
+**Checks.**
+
+- For `K = ℚ` and `𝔪 = (5)`, `U` has order 4 and `−1` has image of order 2, so the group has order 2, with field `ℚ(√5)`. For `𝔪 = (5)∞` the group has order 4, with field `ℚ(ζ_5)`: the real places of the modulus matter.
+- For `K = ℚ` and `𝔪 = (8)∞` the group is `C_2 × C_2`. It has three subgroups of index 2, giving `ℚ(i)`, `ℚ(√2)`, `ℚ(√−2)`, and one of index 4, giving `ℚ(ζ_8)`. No single character has order 4, so degree 4 is found by subgroups of characters and not by single characters.
+- Two characters of order `d > 2` that generate the same subgroup define the same extension.
+- For `𝔪 = 1` the presentation is that of `Cl(K)` in §5.2.
+
+(J. Neukirch, *Algebraic Number Theory*, Springer, 1999, Chapter VI, §§1, 6–7.)
+
+*Needs:* [Uniqueness of the Smith normal form of a rectangular integer matrix](#322-uniqueness-of-the-smith-normal-form-of-a-rectangular-integer-matrix); [The cokernel of an integer matrix from its Smith normal form](#324-the-cokernel-of-an-integer-matrix-from-its-smith-normal-form); [Smith normal form of a rectangular integer matrix](#340-smith-normal-form-of-a-rectangular-integer-matrix); [The class-group presentation by a family of ideals and its relation lattice](#52-the-class-group-presentation-by-a-family-of-ideals-and-its-relation-lattice); [A regulator lower bound establishes a fundamental system of units](#53-a-regulator-lower-bound-establishes-a-fundamental-system-of-units); [Discrete-logarithm certificates for p-saturated units](#53a-discrete-logarithm-certificates-for-p-saturated-units); [p-saturation certificates for class-group presentations](#511a-p-saturation-certificates-for-class-group-presentations); [Class-number and regulator completeness from rigorous intervals](#522-class-number-and-regulator-completeness-from-rigorous-intervals); GlobalNumberFields Layer 2; ClassFieldTheory §13.1; Mathlib `CommGroup.monoidHom_mulEquiv_of_hasEnoughRootsOfUnity`.
+
 ### Examples
 
 Quadratic examples distinguish ℤ[√d] from the full integer ring when d≡1 modulo 4. The class groups of ℚ(√−14) and ℚ(√−30) distinguish a cyclic group of order 4 from an elementary group of order 4. Interval endpoints must enclose every determinant entry error. Every computed value and negative control attached to a result above is part of its required interface.

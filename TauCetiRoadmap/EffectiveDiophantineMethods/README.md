@@ -830,6 +830,145 @@ minor with nonzero residue is nonzero, and a factorization through dimension `r`
 
 *Needs:* §0.1; §0.4; §0.12; Mathlib `NumberField.house_add_le`; Mathlib `NumberField.house_mul_le`; Mathlib `NumberField.norm_embedding_le_house`; Mathlib `Matrix.isUnit_iff_isUnit_det`; Mathlib `MvPolynomial`; Mathlib `Matrix.rank`; Mathlib `IsLocalRing`.
 
+### 0.14 Reconstruction from split reductions
+
+Let `ω_1, …, ω_d` be an integral basis of `𝓞_K`, with trace-dual basis `ω_i^*`, and let `Ω` be a real number with `Σ_σ |σ(ω_i^*)| ≤ Ω` for every `i`. Let `S` be a finite set of
+primes that split completely in `K`, with product `P`.
+
+(a) If `α = Σ c_i ω_i ∈ 𝓞_K` and `|σ(α)| ≤ B` for every `σ`, then `|c_i| ≤ ΩB`.
+
+(b) For `p ∈ S` the `d × d` matrix `(φ(ω_i))` over `𝔽_p`, indexed by the homomorphisms `φ : 𝓞_K →+* 𝔽_p` and by `i`, is invertible. The values `φ(α)` therefore determine every
+`c_i` modulo `p`, and by the Chinese remainder theorem all values over `S` determine every `c_i` modulo `P`. If `2ΩB < P`, then `c_i` is the unique integer of absolute value less than `P/2` in its class.
+
+(c) Rational coordinates. Let `M ≥ 0` and `D ≥ 1` be integers with `2MD < P`. In each residue class modulo `P` there is at most one rational number `a/b` with `|a| ≤ M`,
+`1 ≤ b ≤ D` and `gcd(b, P) = 1`.
+
+(d) Candidates. The reductions at `S` alone do not determine an element of `K`. Let `β` be the element whose coordinates are the centred lifts of (b), or, in (c), have
+numerators and denominators within the bounds `M` and `D`. If an element `α` with the same reductions satisfies the bounds of (b), respectively (c), in every coordinate, then `α = β`.
+When `α` is defined as a solution of polynomial equations, §0.13 (c) proves that `β` satisfies them; its strict bound is computed from the candidate `β`. This does not use how `β` was
+found. Without a bound, agreement at a further prime ideal proves only a congruence at that ideal.
+
+The interface includes the coordinate bound (a), invertibility of the reduction matrix, uniqueness of the integral lift in (b), uniqueness in (c), and the comparison in (d).
+
+*Proof sketch.* `c_i = Tr(αω_i^*) = Σ_σ σ(α)σ(ω_i^*)`. The reduction map `𝓞_K/p𝓞_K → ∏_φ 𝔽_p` is an isomorphism by §0.12 (b), which gives invertibility. Two integers of absolute value
+less than `P/2` that are congruent modulo `P` are equal. If `a/b` and `a′/b′` lie in one class, `P` divides `ab′ − a′b`, whose absolute value is at most `2MD < P`.
+
+**Checks.**
+
+- For `K = ℚ`, `ω_1 = 1`, `Ω = 1`, and (b) is reconstruction of an integer by its symmetric residue.
+- For `K = ℚ(√2)` with basis `1, √2` the dual basis is `1/2, √2/4`, so `Ω = 1` works. At `p = 7` the matrix of (b) has rows `(1, 3)` and `(1, 4)` and determinant 1.
+- Modulo `P = 5` the rational numbers `1/2` and `−2` are congruent. With `M = 2` and `D = 2` the hypothesis `2MD < P` fails.
+- Over `ℚ` with `P = 5`, the elements 1 and 6 have the same reduction. The bound `B = 1` for the first determines only the centred lift.
+- The element 6 satisfies `X − 1 = 0` modulo 5 and not in `ℚ`: the bound of §0.13 (c) is needed for the candidate.
+- For `P = 2`, the integers 1 and −1 are congruent and `2B = P` for `B = 1`, so the inequality in (b) is strict.
+
+*Needs:* §0.12; §0.13; Mathlib `ZMod.chineseRemainder`; Mathlib `Algebra.trace`; Mathlib `NumberField.RingOfIntegers.basis`; Mathlib `LinearMap.BilinForm.dualBasis`.
+
+### 0.15 Array representations and verification by shards
+
+(a) Representation. A matrix with `m` rows and `n` columns over a type `A` is represented by a vector of length `mn` in row-major order: entry `(i, j)` is stored at position `in + j`, with
+indices from 0. This is a bijection with functions `Fin m → Fin n → A`, also for `m = 0` or `n = 0`. If elements of a ring are encoded by coordinate vectors, with decoding map `δ`, scalar
+operations on codes are required to be compatible with `δ`. For arrays of conformable shapes, addition, matrix multiplication and Kronecker product then decode to the corresponding operations on Mathlib
+matrices over a semiring; transposition and reindexing decode correctly over any type, and entrywise application of a ring homomorphism commutes with decoding. For a ring that is free of rank `d` over a
+commutative ring, with a chosen basis, the scalar operations are given by coordinate addition and a table of structure constants.
+
+(b) Word kernels. Let `w ≥ 1` and `p ≥ 1`. An unsigned word is a natural number below `2^w`, with addition and multiplication modulo `2^w`. If `u, v` are vectors of length `n` with entries in `[0, p)` that are words, and
+`n(p − 1)² < 2^w`, then no product and no partial sum in the word computation of `Σ u_i v_i` overflows, and the remainder of the result modulo `p`, taken in the natural numbers, represents the dot product in `ℤ/p`. If the accumulator is
+reduced modulo `p` after every block of at most `b ≥ 1` terms, the condition `(p − 1) + b(p − 1)² < 2^w` suffices for every `n`. If the reduction is itself a word operation, also require `p < 2^w`. A signed word
+represents an integer in `[−2^{w−1}, 2^{w−1})` in two's complement. If the entries `u_i, v_i` are represented in this range, with `|u_i| ≤ U` and `|v_i| ≤ V`, and `nUV < 2^{w−1}`, then the signed value of the word result is the
+integer `Σ u_i v_i`. The modulus `p` need not be prime. More generally, a computation is exact when each of its actual products and partial sums lies in the range.
+
+(c) Shards. Let `ι` be a finite type and `(s_k)_{k ∈ κ}` a finite family of finite subsets of `ι`. If every index lies in some `s_k`, then a proposition `Q i` holds for all `i` if and only if, for every `k`, it holds for all `i ∈ s_k`.
+If the `s_k` are pairwise disjoint and `Σ_k |s_k| = |ι|`, then every index lies in exactly one `s_k`. For `ι = Fin N` and natural numbers `0 = c_0 ≤ c_1 ≤ ⋯ ≤ c_r = N`, the intervals `[c_{k−1}, c_k)`, `1 ≤ k ≤ r`, have this property; repeated
+endpoints give empty shards. If a Boolean check of each shard is sound, meaning that the value true implies `Q i` for all `i ∈ s_k`, then a covering family of shards with value true proves `Q i` for all `i`.
+
+The interface includes the denotation map and its inverse, one compatibility theorem for each operation in (a), the three overflow theorems of (b), and the covering, partition and aggregation theorems of (c).
+
+*Proof sketch.* For (a), both sides are empty if `n = 0`; otherwise Euclidean division by `n` gives the bijection of `Fin m × Fin n` with `Fin (mn)`; operations are compared entry by entry. For (b), partial sums increase and are bounded by the last one; for a reduced block add the bound `p − 1` for the
+carried remainder. In the signed case partial sums are bounded in absolute value by `nUV`, and each product by `UV`. For (c), a disjoint union with the cardinality of a finite type is the whole type.
+
+**Checks.**
+
+- With `w = 64` and `p ≤ 2^31`, `n = 4` is allowed since `4(2^31 − 1)² < 2^64`, while `n = 5` with `p = 2^31` and all entries `p − 1` overflows.
+- A `2 × 3` matrix stores entry `(1, 0)` at position 3; column-major order would store it at position 1.
+- For `ι = Fin 3`, the sets `{0, 1}` and `{1}` have total cardinality 3 and do not cover: disjointness is needed.
+- For `ι = Fin 2` the list `[0, 0]` has length 2 and misses 1: a shard is a finite subset, not a list counted with repetitions.
+- For `w = 4`, `n = 2` and both products equal to 4, the sum 8 has the signed value −8: the inequality `nUV < 2^{w−1}` is strict.
+- For `w = 4`, `n = 1`, `u_1 = 8`, `v_1 = 0`, the inequality holds with `U = 8`, `V = 0`, but 8 is not a signed word: the entries must be representable.
+- For `n = 0` the matrix has no entries and the vector is empty.
+
+*Needs:* Mathlib Matrix; Mathlib `finProdFinEquiv`; Mathlib `Matrix.kroneckerMap`; Mathlib ZMod; Mathlib `Finset.card_biUnion`; Mathlib `Module.Basis.equivFun`.
+
+### 0.16 Integral bases of real cyclotomic fields and Gaussian periods
+
+Let `n ≥ 1`, let `ζ` be a primitive `n`-th root of unity in a field of characteristic zero, `K = ℚ(ζ)`, and `η_j = ζ^j + ζ^{−j}` for `j ∈ ℤ/n`. For `n > 2` let `K⁺` be the maximal real subfield of `K`, of degree `m = φ(n)/2`. The field `K` is generated by `ζ`: a larger
+cyclotomic field containing `ζ` has a larger maximal real subfield in general.
+
+(a) Power basis. For `n > 2` the powers `1, η_1, …, η_1^{m−1}` form a `ℤ`-basis of the ring of integers of `K⁺`. The minimal polynomial `f_n` of `η_1` is the monic polynomial with `X^m f_n(X + X^{−1}) = Φ_n(X)`, and `ℤ[X]/(f_n) ≅ 𝓞_{K⁺}`, `X ↦ η_1`. With `C_j`
+Mathlib's rescaled Chebyshev polynomials (`C_0 = 2`, `C_1 = X`, `C_{j+2} = XC_{j+1} − C_j`), `η_j = C_j(η_1)` for every natural number `j`. For `k ≥ 1`, `η_1^k = Σ_{0 ≤ i < k/2} binom(k, i) η_{k−2i} + c_k`, where `c_k = binom(k, k/2)` for even `k` and `c_k = 0` for odd `k`.
+In column vectors, the `k`-th column, `0 ≤ k < m`, of multiplication by `g(η_1)` is the coefficient vector of `gX^k mod f_n`. The automorphism `ζ ↦ ζ^a` sends `η_1` to `C_a(η_1)` for a natural number `a` prime to `n`; conjugation is the identity on `K⁺`. The trace of 1 from `K⁺` to `ℚ` is `m`, and that of `η_j` is
+`Σ_{a ∈ (ℤ/n)^×} ζ^{aj}`; with the binomial formula this gives the trace of every power.
+
+(b) Period basis. Let `n` be squarefree. The elements `ζ^a`, `a ∈ (ℤ/n)^×`, form a `ℤ`-basis of `𝓞_K = ℤ[ζ]`. For a subgroup `H` of `(ℤ/n)^×` and `c ∈ ℤ/n` put `η_H(c) = Σ_{h ∈ H} ζ^{ch}`; it depends only on the orbit `cH`. The Gaussian periods `η_H(a)`, one for each coset `aH` in `(ℤ/n)^×`, form
+a `ℤ`-basis of the ring of integers of the fixed field `K^H`, where `H` acts through `(ℤ/n)^× ≅ Gal(K/ℚ)`. The automorphism `ζ ↦ ζ^b` sends `η_H(c)` to `η_H(bc)`; conjugation sends `η_H(a)` to `η_H(−a)`, and is trivial on `K^H` exactly when `−1 ∈ H`. The sum of the periods over all cosets is `μ(n)`, and each
+period has trace `μ(n)` from `K^H` to `ℚ`. For `H ⊆ H′`, a period of `H′` is the sum of the periods of `H` over the cosets of `H` in the coset of `H′`.
+
+(c) Multiplication of periods. For squarefree `n`, `η_H(a)η_H(b) = Σ_{h ∈ H} η_H(a + bh)`. A term with argument `c`, where `gcd(c, n) = g`, is written in the period basis by `η_H(c) = μ(g) Σ η_H(a)`, the sum over the units `a` modulo `n` with `a ≡ c (mod n/g)`. For `H = {±1}` and `n > 2` this describes the basis
+`η_a`, `a ∈ (ℤ/n)^×/{±1}`, of `𝓞_{K⁺}`, with `η_iη_j = η_{i+j} + η_{i−j}` and `η_0 = 2`. The change of basis between the periods and `(η_1^k)_{0≤k<m}` is an integer matrix of determinant `±1`. Its columns come from the binomial formula of (a) and the formula for `η_H(c)` just given; for `k = 0`, `2 = η_0`.
+
+(d) Real embeddings and signs. For `n > 2` the embeddings of `K⁺` into `ℝ` are the maps with `η_1 ↦ 2cos(2πa/n)`, one for each `a ∈ (ℤ/n)^×/{±1}`; they send `η_j` to `2cos(2πaj/n)`. An element is zero exactly when its coordinates are. For a nonzero element and a selected embedding, all sufficiently fine
+enclosures of §§0.1 and 0.4 exclude 0 and determine the sign.
+
+The formulas in (a)–(c) are identities in `K`, independent of an embedding.
+
+The interface includes the integral bases, the period basis for every `H`, multiplication, Galois action, conjugation, trace and inclusion formulas on coordinates, the two change-of-basis matrices, coordinate rings isomorphic to `𝓞_{K⁺}` and `𝓞_{K^H}`, their extensions to `ℚ`, and the list of real embeddings.
+
+*Proof sketch.* `𝓞_K = ℤ[ζ]`. For (a), `ζ^{−m+1}, …, ζ^m` is a `ℤ`-basis of `ℤ[ζ]`, being a unit multiple of the power basis. Write an element of `𝓞_{K⁺}` as a combination of `1, η_1, …, η_{m−1}` and a remainder `cζ^m + Σ_{1≤j<m} c_jζ^j`. The remainder is invariant under conjugation. By the palindromic
+relation `Φ_n(ζ)ζ^{−m} = 0`, the element `ζ^{−m}` has coefficient `−1` at `ζ^m`. Comparing coefficients at `ζ^m` gives `c = −c`, so `c = 0`, and then every `c_j` is 0. The passage to powers of `η_1` is triangular with diagonal entries 1. For (b), the case of a prime `p` is the basis
+`ζ, …, ζ^{p−1}`. For squarefree `n`, products of these bases for the primes dividing `n` span `ℤ[ζ]`, there are `φ(n)` of them, and by the Chinese remainder theorem they are the `ζ^a` with `a` a unit. The Galois group permutes this basis, so the orbit sums of `H` are a basis of the invariants. The sum of all primitive
+`n`-th roots of unity is `μ(n)`. For (c), expand the product and substitute `h′ = hh″`; for the reduction formula, write `1 = −Σ_{1≤j<p} ζ_p^j` for each prime `p` dividing `g`.
+
+**Checks.**
+
+- `n = 5`: `η_1 + η_2 = −1`, `η_1η_2 = −1`, so `η_1` is a root of `X² + X − 1`. Its two real values have opposite signs, so a sign needs a chosen embedding.
+- `n = 13` and `H = {1, 5, 8, 12}`: the three periods are the roots of `X³ + X² − 4X + 1`.
+- `n = 6`: the basis of (b) is `ζ, ζ^{−1}`, with sum `μ(6) = 1`.
+- For `n = 9` the elements `η_1, η_2, η_4` sum to 0, and for `n = 4` the elements `ζ, ζ³` do: squarefreeness in (b) is needed.
+- `η_1² = η_2 + 2`: the central binomial term is counted once and is not `binom(2, 1)·η_0 = 4`.
+- For `n` prime and `H` the whole group the only period is `−1`, a basis of `ℤ`.
+- For `n = 4`, `η_1 = 0`: an enclosure of zero need never exclude either sign, so zero is detected on coordinates.
+- A primitive cube root of unity in `ℚ(ζ_{12})` has `η_1 = −1`, while the maximal real subfield of `ℚ(ζ_{12})` is `ℚ(√3)`.
+
+([L. C. Washington, *Introduction to Cyclotomic Fields*](https://link.springer.com/book/10.1007/978-1-4612-1934-7), Proposition 2.16 for the ring of integers of `K⁺`.)
+
+*Needs:* §0.1; §0.4; Mathlib `IsCyclotomicExtension.autEquivPow`; Mathlib `IsPrimitiveRoot.integralPowerBasis`; Mathlib `Polynomial.Chebyshev.C`; Mathlib `ArithmeticFunction.moebius`; Tau Ceti `IsPrimitiveRoot.toSubfield_adjoin_add_inv_eq_maximalRealSubfield`; Tau Ceti `finrank_rat_maximalRealSubfield`.
+
+### 0.17 Valuations of quantum integers at roots of unity
+
+Let `L` be a field of characteristic zero with an additive valuation `v : L^× → ℚ` extending the `p`-adic valuation of `ℚ`, normalised by `v(p) = 1`. For a root of unity `ξ ∈ L` of order `r > 1`,
+`v(1 − ξ) = 1/φ(p^k)` if `r = p^k` with `k ≥ 1`, and `v(1 − ξ) = 0` if `r` is not a power of `p`. Write `δ_p(r)` for this value.
+
+Let `q ∈ L` be a root of unity such that `q²` has order `m > 1`, and `[n]_q = (q^n − q^{−n})/(q − q^{−1})` for `n ∈ ℤ`. Then `[n]_q = 0` if and only if `m` divides `n`, and otherwise
+`v([n]_q) = δ_p(m/gcd(m, |n|)) − δ_p(m)`. In particular `v([n]_q) = 0` when `n` is prime to `m`; when `m` is a prime, every nonzero `[n]_q` has valuation 0 for every `p`, that is, it is a unit of the ring of algebraic integers. The valuations of quantum factorials, quantum binomial coefficients with nonzero factors, and quotients of products of
+quantum integers follow by additivity. For a finite extension `E` of `ℚ_p` let `w_E` be the valuation with value 1 on a uniformiser, and `v_E` the one with `v_E(p) = 1`. Then `w_E = e(E/ℚ_p)·v_E`, and for finite extensions `ℚ_p ⊆ E ⊆ E′` the restriction of `w_{E′}` to `E` is `e(E′/E)·w_E`, while that of `v_{E′}` is `v_E`.
+
+Work under the following conditions. `q² ≠ 1`, so that the denominator is nonzero. The value of `v` at 0 is not used, and vanishing is decided before valuation. For `q² = 1` the usual convention `[n]_q = nq^{n−1}` is a different case, with valuation `v(n)` for `n ≠ 0`. A quantum binomial coefficient defined by a Laurent polynomial can have a specialization in which numerator and denominator of the factorial quotient both vanish; additivity does not apply to it.
+
+The interface includes the valuation of `1 − ξ`, the vanishing criterion, the valuation formula, its corollaries for `n` prime to `m` and for prime `m`, additivity for products and quotients, and both normalisations.
+
+*Proof sketch.* `∏_{j ∈ (ℤ/r)^×} (1 − ξ^j) = Φ_r(1)`, which is `ℓ` if `r` is a power of a prime `ℓ` and 1 if `r > 1` is not a prime power. Every two factors divide each other in `ℤ[ξ]`, so they have equal valuation. This gives `δ_p`. Next
+`[n]_q = q^{1−n}(1 − q^{2n})/(1 − q²)`, roots of unity have valuation 0, and `q^{2n}` has order `m/gcd(m, |n|)`.
+
+**Checks.**
+
+- For `q` of order 8, `m = 4` and `[2]_q = q + q^{−1}` has square 2. At `p = 2` the formula gives `δ_2(2) − δ_2(4) = 1 − 1/2 = 1/2`.
+- For `q` of order 12, `m = 6` and `[2]_q` has square 3. At `p = 3` the formula gives `δ_3(3) − δ_3(6) = 1/2 − 0`.
+- For `q` of order 6, `m = 3` and `[2]_q = 1`: valuation 0 at every prime.
+- For `q = exp(2πi/10)`, `m = 5` and `[2]_q = 2cos(π/5) > 1`: a unit at all finite places need not have absolute value 1.
+- For `q` of order 4, `m = 2` and `[2]_q = 0`.
+
+*Needs:* Mathlib `Polynomial.eval_one_cyclotomic_prime_pow`; Mathlib `Polynomial.eval_one_cyclotomic_not_prime_pow`; Mathlib `IsPrimitiveRoot`; Mathlib `Ideal.ramificationIdx`.
+
 ### Examples
 
 At `p=3` the centres 5 with `N=1` and 0 with `N=2` normalise to (1,0,2) and (2,2,0). The first keeps a
@@ -7950,8 +8089,9 @@ target here.
 
 ## Scope and ownership
 
-This roadmap owns the scalar datum interfaces, the verification of algebraic identities by split-prime
-reductions (§§0.12–0.13), quantitative logarithm errors, lattice
+This roadmap owns the scalar datum interfaces, the verification and reconstruction of algebraic
+identities and elements from split-prime reductions (§§0.12–0.14), the array and shard statements of §0.15,
+the cyclotomic coordinates and valuations of §§0.16–0.17, quantitative logarithm errors, lattice
 exclusion and finite enumeration witnesses, finite local-image checks, saturation and index
 data, geometric Chabauty comparisons, and finite sieve and residue-disc soundness theorems.
 Its modular and Chabauty examples (§§3.24–3.29, 4.23–4.25, 5.29 and 6.18–6.35) are conditional
