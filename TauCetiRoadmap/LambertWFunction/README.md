@@ -56,6 +56,8 @@ tower and its limit.
 `w ≥ −1` and `W₀(x) e^(W₀(x)) = x` for every `x ≥ −1/e`; `W₀` is strictly increasing and
 continuous on `[−1/e, ∞)`, and `W₀(x) → ∞` as `x → ∞`.
 
+PaperLib proves these properties for its `Real.lambertW` (Scope and ownership).
+
 *Needs:* Mathlib `intermediate_value_Icc`, `strictMonoOn_of_deriv_pos`,
 `StrictMonoOn.continuousWithinAt_right_of_surjOn`,
 `StrictMonoOn.continuousWithinAt_left_of_surjOn`. (Proved here.)
@@ -78,6 +80,8 @@ at each point (at `−1/e` only the right-hand one is needed). Finally `W₀(x) 
 every `w ≤ −1` and `W₋₁(x) e^(W₋₁(x)) = x` for every `x ∈ [−1/e, 0)`; `W₋₁` is strictly decreasing
 and continuous on `[−1/e, 0)`, and `W₋₁(x) → −∞` as `x → 0⁻`.
 
+PaperLib proves these properties for its `Real.lambertWM1` (Scope and ownership).
+
 *Needs:* Mathlib `intermediate_value_Icc`, `strictAntiOn_of_deriv_neg`,
 `StrictMonoOn.continuousWithinAt_right_of_surjOn`,
 `StrictMonoOn.continuousWithinAt_left_of_surjOn`. (Proved here.)
@@ -96,6 +100,8 @@ limit: if `x ∈ [h(c), 0)` with `c ≤ −1`, then `W₋₁(x) ≤ c`.
 `x ≥ −1/e` and either `w = W₀(x)`, or `x < 0` and `w = W₋₁(x)`. So there is no solution for
 `x < −1/e`, the single solution `W₀(x)` for `x ≥ 0`, and the solutions `W₀(x)`, `W₋₁(x)` for
 `−1/e ≤ x < 0`; these two coincide only at `x = −1/e`.
+
+PaperLib proves this classification in `LambertWBranches.lean` (Scope and ownership).
 
 *Needs:* 1.1, 1.2; Mathlib `Real.add_one_le_exp`. (Proved here.)
 
@@ -131,6 +137,9 @@ continuity of strictly monotone maps with interval image).
 Corless et al. (3.2). Since `(1 + W) e^W = x (1 + W)/W` when `x ≠ 0`, this is also
 `W′(x) = W(x)/(x (1 + W(x)))` for `x ≠ 0`.
 
+PaperLib proves both derivatives (`Real.hasDerivAt_lambertW`, `Real.hasDerivAt_lambertWM1`; Scope
+and ownership).
+
 *Needs:* 1.1, 1.2; Mathlib `HasDerivAt.of_local_left_inverse`.
 
 *Route.* At `x > −1/e`, `w = W₀(x) > W₀(−1/e) = −1` (1.1: `W₀` is strictly increasing), so
@@ -144,6 +153,9 @@ same argument applies with `W₋₁(x) < W₋₁(−1/e) = −1` (1.2: `W₋₁`
 `[−1/e, ∞)`. `W₋₁` is strictly convex on `[−1/e, −2e⁻²]` and strictly concave on `[−2e⁻², 0)`.
 
 Corless et al. (3.3)–(3.4): `W″ = e^(−2W) p₂(W)/(1 + W)³` with `p₂(w) = −(w + 2)`.
+
+The two statements on `W₋₁` are proved in PaperLib, and the concavity of `W₀`, not strict, in
+google-deepmind's formal-papers-2024 (Scope and ownership).
 
 *Needs:* 1.1, 1.2, 2.1; Mathlib `strictConcaveOn_of_deriv2_neg`, `strictConvexOn_of_deriv2_pos`.
 
@@ -162,6 +174,8 @@ sets are the open intervals used, so the two Mathlib criteria apply.
 `∫_a^b W₋₁ = F(W₋₁(b)) − F(W₋₁(a))`.
 
 Corless et al. (3.13)–(3.14) (Ranger's substitution `x = w eʷ`).
+
+The case of `W₀` with `a = 0 ≤ b` is proved in formal-papers-2024 (Scope and ownership).
 
 *Needs:* 1.1, 1.2, 2.1; Mathlib `intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le`.
 
@@ -190,6 +204,8 @@ Layer 1; Mathlib calculus.
 `|x| > 1/e` the terms are not summable.
 
 Corless et al. (3.1) and the ratio-test remark after it.
+
+The sum on `|x| < 1/e` is proved in PaperLib; the divergence is not (Scope and ownership).
 
 *Needs:* 1.1; FormalLagrangeInversion 7.2 (the functional equation of the tree function);
 Mathlib `PowerSeries.derivative_subst`, `PowerSeries.derivative_exp`, `PowerSeries.coeff_mul`,
@@ -251,6 +267,10 @@ Layer 1; FormalLagrangeInversion 7.2; Mathlib power series and series calculus.
 `W₀(x) ≤ L₁ − L₂ + (e/(e − 1)) · L₂/L₁`. Moreover `W₀(x) − (L₁ − L₂) → 0` as `x → ∞`.
 
 Hoorfar–Hassani, Theorems 2.1 and 2.8.
+
+The lower bound is proved in google-deepmind's formal-papers-2023, and the upper bound with
+`e/(e − 1)` and the limit in PaperLib; the upper bound `L₁ − L₂/2` is not proved there (Scope and
+ownership).
 
 *Needs:* 1.1, 2.1; Mathlib `Real.log_le_sub_one_of_pos`, `monotoneOn_of_deriv_nonneg`,
 `Real.isLittleO_log_id_atTop`, `Real.tendsto_log_atTop`.
@@ -325,6 +345,9 @@ Equality holds iff `W₀(x) = L`, i.e. (1.1) `x = L eᴸ = L x`, i.e. `x = e`. F
 
 Chatzigeorgiou, Lemmas 1–2 and Theorem 1.
 
+PaperLib proves both bounds with `≤` in place of `<`, in another parametrisation (Scope and
+ownership).
+
 *Needs:* 1.2, 1.3; Mathlib `strictAntiOn_of_deriv_neg`, `strictMonoOn_of_deriv_pos`,
 `Real.add_one_le_exp`.
 
@@ -365,6 +388,8 @@ Layers 1 and 2; Mathlib real analysis.
 `z = −1/e`).
 
 Corless et al., §2, "Solution of equations".
+
+PaperLib proves the cases `a, b > 0` and `a < 0 < b` with a side condition (Scope and ownership).
 
 *Needs:* 1.1, 1.2, 1.3. (Proved here.)
 
@@ -496,8 +521,8 @@ conventions, Rouché's theorem and the analytic continuation of `W₀`, which no
 de Bruijn–Comtet asymptotic series; higher derivatives beyond the second; the power tower for
 complex or negative bases; generalised Lambert functions.
 
-**Prior formalization.** google-deepmind/formal-papers (PaperLib, commit `91adefe64`, Apache-2.0)
-proves, without `sorry`, much of Layers 1–3 and parts of 4.1 and 5.1 in
+**Prior formalization.** google-deepmind/formal-papers (PaperLib, Apache-2.0) proves, without
+`sorry`, much of Layers 1–3, parts of 4.1 and 5.1, and 4.4 with `≤` in
 `PaperLib/Analysis/SpecialFunctions/`: in `LambertW.lean`, `Real.lambertW` (`W₀` through
 `Function.invFunOn`) with `Real.lambertW_eq_iff`, `Real.lambertW_strictMonoOn`,
 `Real.continuousOn_lambertW`, `Real.tendsto_lambertW_atTop`, `Real.hasDerivAt_lambertW`, the
@@ -510,39 +535,65 @@ and 5.1 for `a, b > 0` as `Real.lambertW_exp_mul_eq_iff`; in `LambertWM1.lean`, 
 `Real.hasDerivAt_lambertWM1`, and 5.1 for `a < 0 < b` on `x ≥ −b/a` as
 `Real.lambertWM1_exp_mul_eq_iff`; in `LambertWBranches.lean`, the real classification of 1.3 as
 `Real.not_exists_mul_exp_eq_of_lt`, `Real.mul_exp_eq_iff_of_neg_exp_neg_one_lt` and
-`Real.mul_exp_eq_iff_of_nonneg`; in `LambertWm1.lean`, the convexity statements of 2.2
-(`Real.strictConcaveOn_lambertW`, `Real.strictConvexOn_lambertWm1_Icc`,
-`Real.strictConcaveOn_lambertWm1_Ico`) and derivatives of the primitive `x(W − 1 + 1/W)` away from
-`x = 0` (`Real.hasDerivAt_mul_lambertW_sub_one_add_inv`); in `LambertWSeries.lean`, the Maclaurin
-series of 3.1 on `|x| < 1/e` (`Real.hasSum_lambertWSeriesTerm`) through Abel's binomial identities.
-The principal branch is defined a second time, as `PaperLib.Real.lambertW0` with value `0` off its
-domain, in `PrincipalLambertW.lean`, with its inverse relations, monotonicity and continuity. The
-lower branch is defined six more times in that folder (`LambertWm1.lean`, `LambertWBranches.lean`,
-`LambertWLower.lean`, `LambertLower.lean`, `LambertNeg.lean`, `LambertWNeg.lean`). The upper bound
-`L₁ − L₂/2` and the lower bound `L₁ − L₂ + L₂/(2L₁)` of 4.1, 4.2, 4.3, 4.4, the divergence half of
-3.1, 2.3 in integral form, the power tower of 5.2 and the bounds of 5.3 are not there.
-That library is not a dependency of Tau Ceti; this roadmap restates for Tau Ceti results that
-PaperLib has in Lean. bjbraams/lean-DLMF (commit `0d91fdb6`, Apache-2.0), in
-`DLMF/Elementary/LambertW/`, proves the complex Maclaurin series
+`Real.mul_exp_eq_iff_of_nonneg`, and, for the copy `Real.lambertWNeg` of `W₋₁` defined there, the
+two statements of 2.2 on `W₋₁` (`Real.strictConvexOn_lambertWNeg_Icc`,
+`Real.strictConcaveOn_lambertWNeg_Ico`) and the derivative of the primitive `x(W − 1 + 1/W)` of
+`W₋₁` (`Real.hasDerivAt_mul_lambertWNeg_sub_one_add_inv`); in `LambertWSeries.lean`, the Maclaurin
+series of 3.1 on `|x| < 1/e` (`Real.hasSum_lambertWSeriesTerm`) through Abel's binomial identities;
+in `LogMeanInverse.lean`, the two bounds of 4.4 with `≤` in place of `<`
+(`Real.chatzigeorgiouApprox_le_logMeanOneInv`, `Real.logMeanOneInv_le_chatzigeorgiouApprox`), stated
+for `y > 1` through `logMeanOneInv y = −y W₋₁(−e^(−1/y)/y)`, which is 4.4 with
+`u = 1/y + log y − 1`. The principal branch is defined a second time, as `PaperLib.Real.lambertW0`
+with value `0` off its domain, in `PrincipalLambertW.lean`, with its inverse relations,
+monotonicity and continuity. The lower branch is defined again in that folder as
+`Real.lambertWNeg` (`LambertWBranches.lean`, and in `LambertWNeg.lean` in a namespace of its own)
+and as `Real.lambertWLower` (`LambertLower.lean`). The upper bound `L₁ − L₂/2` and the lower bound
+`L₁ − L₂ + L₂/(2L₁)` of 4.1, 4.2, 4.3, the strict inequalities of 4.4, the divergence half of 3.1,
+the convexity of `W₀` and 2.3 in integral form, the power tower of 5.2 and the bounds of 5.3 are
+not in PaperLib.
+
+Three collections of paper formalizations by Google DeepMind (Apache-2.0), built on PaperLib's
+`Real.lambertW` and `Real.lambertWLower` and without `sorry` in the files named, prove further
+statements. formal-papers-2023, `arxiv/2305.05565/Papers/arxiv_2305_05565/ProgramBounds.lean`,
+proves the lower bound `L₁ − L₂ + L₂/(2L₁) ≤ W₀(x)` of 4.1 for `x ≥ e`
+(`Papers.arxiv_2305_05565.lambertW_ge_log_sub_log_log_add_div_two`). formal-papers-2024,
+`arxiv/2408.14182/Papers/arxiv_2408_14182/Preliminaries.lean`, proves that `W₀` is concave on
+`[−1/e, ∞)` (`Papers.arxiv_2408_14182.concaveOn_lambertW`, not strict) and
+`∫₀ˣ W₀ = e^(W₀(x)) + x W₀(x) − x − 1` for `x ≥ 0` (`Papers.arxiv_2408_14182.integral_lambertW`),
+which is 2.3 for `W₀` with `a = 0` and `b ≥ 0`. formal-papers-2025,
+`arxiv/2502.17615/Papers/arxiv_2502_17615/LambertBounds.lean`, proves the lower bound of 4.4 with
+`≤`, for `u ≥ 0` (`Papers.arxiv_2502_17615.lambertWLower_neg_exp_ge_chatzigeorgiou`).
+LeanMachineLearning/LMLExplore (Apache-2.0), `LMLExplore/Analysis/SpecialFunctions/Lambert.lean`,
+defines `W₀` again through an order isomorphism and proves without `sorry` its inverse relations,
+monotonicity, continuity and limit at `∞` (1.1), and `W₀(x) ≤ log(1 + x)`
+(`Real.lambertW_le_log_one_add`), the case `y = 1` of the inequality of 4.2.
+
+New here are the upper bound `L₁ − L₂/2` of 4.1, 4.2 beyond `y = 1`, 4.3, the strict inequalities of
+4.4, the divergence half of 3.1, the strict concavity of `W₀`, 2.3 for `W₋₁` and for all endpoints,
+5.1 for all signs, and 5.2 and 5.3. The libraries above are not dependencies of Tau Ceti; this
+roadmap restates for Tau Ceti the results that they have in Lean.
+
+Two further developments treat the function in other settings. bjbraams/lean-DLMF (Apache-2.0),
+in `DLMF/Elementary/LambertW/`, proves the complex Maclaurin series
 (`DLMF.Elementary.lambertW_hasSum`, `MaclaurinSeries.lean`), the Puiseux series at the branch point
 (`DLMF.Elementary.lambertW_puiseux_hasSum`, `Puiseux.lean`) and a primitive on each complex branch
-away from `0` (`DLMF.Elementary.lambertW_primitive`, `Series.lean`). facebookresearch/atlas-lean
-(commit `9b10bd32`), `MathlibExt/Analysis/SpecialFunctions/LambertWPrincipalBranch.lean`, proves
-the inverse relations and monotonicity of `W₀` (`MetaMathlibExt.lambertW_mul_exp`,
+away from `0` (`DLMF.Elementary.lambertW_primitive`, `Series.lean`). facebookresearch/atlas-lean,
+`MathlibExt/Analysis/SpecialFunctions/LambertWPrincipalBranch.lean`, proves the inverse relations
+and monotonicity of `W₀` (`MetaMathlibExt.lambertW_mul_exp`,
 `MetaMathlibExt.lambertW_strictMonoOn`).
 
 **Relation to PaperLib.** (1) PaperLib defines `W₀` and `W₋₁` through `Function.invFunOn`, whose
-values off the domain are unspecified choices (its second `W₀`, `lambertW0`, is `0` there);
-here they are a supremum and an infimum, with value `0` off the domain. On the domains the values
-agree, so every PaperLib statement about the branches transfers through the inverse relations of
-1.1 and 1.2. (2) PaperLib has seven definitions of
-`W₋₁`; this roadmap has one, `lambertWNegOne` (a name PaperLib also uses, for the same function,
-in `LambertWLower.lean`). (3) The series of 3.1 is indexed from `0` with the term of `x^(n+1)`;
-PaperLib's `Real.lambertWSeriesTerm` is indexed from `0` with a zero term at `0`; the sums agree.
-(4) 5.1 classifies the solutions for every `a`, `b` with `ab ≠ 0`, where PaperLib's two
-statements cover `a, b > 0` and `a < 0 < b` with a side condition. (5) Where a statement here
-coincides with PaperLib's (the three convexity statements of 2.2, the limit in 4.1), it is the
-standard Mathlib form of that statement (`StrictConvexOn` on an interval, `Tendsto … atTop (𝓝 0)`).
+values off the domain are unspecified choices (its second `W₀`, `lambertW0`, is `0` there); here
+they are a supremum and an infimum, with value `0` off the domain. On the domains the values agree,
+so every PaperLib statement about the branches transfers through the inverse relations of 1.1 and
+1.2. (2) PaperLib defines `W₋₁` several times, as `Real.lambertWM1`, `Real.lambertWNeg` and
+`Real.lambertWLower`; this roadmap has one, `lambertWNegOne`. (3) The series of 3.1 is indexed from
+`0` with the term of `x^(n+1)`; PaperLib's `Real.lambertWSeriesTerm` is indexed from `0` with a zero
+term at `0`; the sums agree. (4) 5.1 classifies the solutions for every `a`, `b` with `ab ≠ 0`,
+where PaperLib's two statements cover `a, b > 0` and `a < 0 < b` with a side condition. (5) Where a
+statement here coincides with PaperLib's (the two statements of 2.2 on `W₋₁`, the limit in 4.1), it
+is the standard Mathlib form of that statement (`StrictConvexOn` on an interval,
+`Tendsto … atTop (𝓝 0)`).
 
 ## Exact supplier contracts
 
