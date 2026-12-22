@@ -1523,6 +1523,41 @@ For `K, n ≤ N`, with real casts:
 - Without the guard `k ≤ n`, natural subtraction would make `n − k = 0` for `k > n` and the ratio
   `C(K, k)/C(N, n)` would not vanish (for `N = 4`, `K = 3`, `n = 1`, `k = 2` it would be `3/4`).
 
+### 3.11 The Laplace law as a Gaussian variance mixture
+
+Let `V` and `Z` be independent real random variables, `V` exponential of mean one
+(`ProbabilityTheory.expMeasure 1`) and `Z` standard normal (`ProbabilityTheory.gaussianReal 0 1`),
+and let `b` be real. Prove:
+
+- (a) for `b ≠ 0`, `b √(2V) Z` has the Laplace law `TauCeti.Probability.laplaceMeasure 0 |b|` of
+  §3.1, whose characteristic function is `ξ ↦ 1/(1 + b²ξ²)`;
+- (b) for a finite-dimensional real inner product space `E`, a random vector `G` with law `γ_E`
+  (`ProbabilityTheory.stdGaussian`) independent of `V`, `b ≠ 0` and `x ∈ E` with `x ≠ 0`,
+  `⟪x, b √(2V) G⟫` has the Laplace law `TauCeti.Probability.laplaceMeasure 0 (|b| ‖x‖)`;
+- (c) at `b = 0`, and in (b) at `x = 0`, the variable is `0` and its law is the point mass at `0`.
+  It is not a Laplace law: the Laplace law of scale `0` is the zero measure
+  (`TauCeti.Probability.laplaceMeasure_of_nonpos`).
+
+Route: (a) conditioning on `V`, the characteristic function of `b √(2V) Z` at `ξ` is
+`E[e^(−b²ξ²V)] = 1/(1 + b²ξ²)`. Since `|b| > 0`, this is the characteristic function of the Laplace
+law of scale `|b|` (`TauCeti.Probability.charFun_laplaceMeasure`), and characteristic functions
+determine finite measures (`MeasureTheory.Measure.ext_of_charFun`). (b) `⟪x, G⟫` is centred normal
+with variance `‖x‖²`, so `⟪x, b √(2V) G⟫` has the law of `(b ‖x‖) √(2V) Z`, with `b ‖x‖ ≠ 0`; apply
+(a).
+
+*Needs:* Mathlib `MeasureTheory.Measure.ext_of_charFun`, `ProbabilityTheory.gaussianReal`,
+`ProbabilityTheory.stdGaussian`, `ProbabilityTheory.expMeasure`; Tau Ceti
+`TauCeti.Probability.laplaceMeasure`, `TauCeti.Probability.charFun_laplaceMeasure`,
+`TauCeti.Probability.laplaceMeasure_of_nonpos`; §3.1.
+
+**Checks.**
+
+- At `b = 1` the mass above `a > 0` is `e^(−a)/2`. From the mixture it is
+  `∫_0^∞ (1 − Φ(a/√(2v))) e^(−v) dv`; at `a = 1` both are `≈ 0.183940`.
+- `b ≠ 0` is needed in (a) and (b): at `b = 0`, `E = ℝ` and `x = 1` the variable is `0`, of law the
+  point mass at `0` and total mass `1`, while the Laplace law of scale `|b| ‖x‖ = 0` has total mass
+  `0`.
+
 ### Examples
 
 - The Laplace law with `m = 0`, `b = 1`: `F(−1) = e^(−1)/2 ≈ 0.184`, variance `2`,
@@ -8092,6 +8127,50 @@ Ceti `TauCeti.Probability.dirichletChart`, `TauCeti.Probability.dirichletChartRe
   leave the open simplex.
 - With two categories the chart is the sigmoid and its derivative is `σ(z)(1 − σ(z)) = x₁x₂`, the
   product over both coordinates; a Jacobian omitting the reference coordinate would give `x₁`.
+
+### 11.6 Gaussian scale mixtures with an s-finite mixing measure
+
+Let `E` be a finite-dimensional real inner product space with its Borel σ-algebra and standard
+Gaussian measure `γ_E` (`ProbabilityTheory.stdGaussian`), and let `ρ` be an s-finite Borel measure
+on `ℝ` with `ρ((−∞, 0]) = 0`. The Gaussian scale mixture `M_E(ρ)` is the image of `γ_E ⊗ ρ` under
+`(g, r) ↦ r • g`, restricted to `E ∖ {0}`. The mixing measure may have infinite mass: the image of
+Lebesgue measure on `(0, ∞)` under `r ↦ √(2π)/r` has the tails `ρ((x, ∞)) = √(2π)/x`. The scale
+mixtures of §11.1 have a probability law as mixing law. Prove:
+
+- (a) **Additivity.** `M_E(ρ + ρ′) = M_E(ρ) + M_E(ρ′)`, `M_E(∑ₙ ρₙ) = ∑ₙ M_E(ρₙ)` for countable
+  families of such measures, and `M_E(c • ρ) = c • M_E(ρ)` for real `c ≥ 0`.
+- (b) **Dilations.** For real `a ≠ 0`, the image of `M_E(ρ)` under `x ↦ a • x` is `M_E` of the
+  image of `ρ` under `r ↦ |a| r`.
+- (c) **Absolute continuity.** `M_E(ρ)` is absolutely continuous with respect to Lebesgue measure
+  on `E`.
+- (d) **Tails of homogeneous functions.** For a Borel function `f ≥ 0` on `E` with
+  `f(r • g) = r f(g)` for `r > 0`, and for `a > 0`,
+  `M_E(ρ)({f > a}) = ∫_({f > 0}) ρ((a/f(g), ∞)) dγ_E(g)`.
+
+Route: (a) image and restriction are additive and countably additive in the measure, and so is
+`γ_E ⊗ ·` on s-finite measures (`MeasureTheory.Measure.prod_sum_right`). (b) `(g, r) ↦ a r • g`
+agrees with `(g, r) ↦ |a| r • (sign(a) • g)`, and `g ↦ −g` preserves `γ_E`
+(`ProbabilityTheory.stdGaussian_map` with the isometry `−id`). (c) For a Lebesgue-null Borel set
+`N ⊆ E ∖ {0}`, Tonelli gives `M_E(ρ)(N) = ∫ γ_E((1/r) • N) dρ(r) = 0`, since `γ_E` is absolutely
+continuous and `(1/r) • N` is null (`MeasureTheory.Measure.addHaar_smul`). (d) `f(0) = 0` and
+`f(r • g) = r f(g)` for `r > 0`, so the set is `{(g, r) : f(g) > 0, r > a/f(g)}`, and Tonelli
+gives the formula.
+
+*Needs:* Mathlib `ProbabilityTheory.stdGaussian`, `ProbabilityTheory.stdGaussian_map`,
+`MeasureTheory.Measure.prod`, `MeasureTheory.Measure.map`, `MeasureTheory.Measure.restrict`,
+`MeasureTheory.Measure.prod_sum_right`, `MeasureTheory.Measure.addHaar_smul`.
+
+**Checks.**
+
+- For `E = ℝ` and `ρ` the point mass at `c > 0`, `M_E(ρ)` is the centred normal law of variance
+  `c²`, off `0`; (d) with `f = |·|` gives `γ({|g| > a/c}) = 2(1 − Φ(a/c)) = P(c |Z| > a)`.
+- For `ρ` the image of Lebesgue measure on `(0, ∞)` under `r ↦ √(2π)/r`, (d) with `f = ⟪x, ·⟫⁺`
+  for a unit vector `x` gives `∫ √(2π) ⟪x, g⟫⁺/a dγ_E(g) = 1/a`, since `∫ ⟪x, g⟫⁺ dγ_E = 1/√(2π)`;
+  at `a = 1` the mass is `1`. Lebesgue measure on `(0, ∞)` itself has infinite tails, and (d) then
+  gives `∞`.
+- (b) needs `|a|`: for `a = −1` and `ρ` the point mass at `1`, the image of the centred normal law
+  under `x ↦ −x` is itself, while the image of `ρ` under `r ↦ a r` would be the point mass at `−1`,
+  where `ρ` must vanish.
 
 ### Examples
 
