@@ -319,9 +319,9 @@ The statements and proofs are this roadmap's own. Take `S(G)` as in 1.4, with `S
 let `P Q : FSymbols R N` have the same fusion rules.
 
 - **Third slot.** If `P.F a b v d = Q.F a b v d` for all `a b d` and all `v ∈ G`, then `P = Q`.
-  Lean: `FSymbols.ext_of_generators`.
+  Lean: `FSymbols.ext_of_generators`, not stated in `Suggested.lean`.
 - **First slot.** If `P.F v b c d = Q.F v b c d` for all `b c d` and all `v ∈ G`, then `P = Q`.
-  Lean: `FSymbols.ext_of_generators_first`.
+  Lean: `FSymbols.ext_of_generators_first`, not stated in `Suggested.lean`.
 
 For the third slot, the matrices with third index `u` are identity matrices for `P` and for `Q` by
 1.3. For the others use induction on `c ∈ S(G)`. Let `N_{wv}^c ≠ 0` with `w ∈ S(G)` and `v ∈ G`. In
@@ -670,9 +670,10 @@ The statements and proofs are this roadmap's own.
   `β_{X,Y} = β'_{X,Y}` for all retracts `X`, `Y` of tensor words in `𝒢`, the empty word included.
   For one object `V`, the hypothesis is `β_{V,V} = β'_{V,V}`.
 - **R-symbols.** Let `S(G) ∪ {u} = ι` and `X Y : RSymbols P`. If `X.R v w c = Y.R v w c` for all
-  `v, w ∈ G` and all `c`, then `X = Y`. Lean: `RSymbols.ext_of_generators`. The proof solves
-  `hexagon_forward` for `R^{af}_d`, `N_{bc}^f ≠ 0`, and `hexagon_reverse` for `R^{ec}_d`,
-  `N_{ab}^e ≠ 0`, with the invertible F-matrices, and uses `R^{au}_a = R^{ua}_a = 1`.
+  `v, w ∈ G` and all `c`, then `X = Y`. Lean: `RSymbols.ext_of_generators`, not stated in
+  `Suggested.lean`. The proof solves `hexagon_forward` for `R^{af}_d`, `N_{bc}^f ≠ 0`, and
+  `hexagon_reverse` for `R^{ec}_d`, `N_{ab}^e ≠ 0`, with the invertible F-matrices, and uses
+  `R^{au}_a = R^{ua}_a = 1`.
 
 *Needs:* §§1.4, 4.2; Mathlib `BraidedCategory`.
 
@@ -724,17 +725,21 @@ Then all F- and R-symbols of `D` are the images under `σ` of those of `C`: this
 F-symbols and then 4.6 for the R-symbols. There is an `R'`-linear braided monoidal equivalence from
 the model of the base-changed data of `C` to `D` that sends `simple a` to `T_a`. For `R = R'` and
 `σ = id` this is an `R`-linear braided equivalence `C ≌ D` sending `S_a` to `T_a`. For a ring
-isomorphism `σ` it is an equivalence `C ≌ D` that is linear along `σ`. Conversely, an `R`-linear
-braided equivalence sending each `S_a` to an object isomorphic to `T_a` carries a normalized fusion
-basis of `C` to one of `D` with the same F- and R-symbols.
+isomorphism `σ` there is an equivalence `C ≌ D` that is linear along `σ`: it is the composite of the
+reconstruction for `C`, the functor of 1.3 for `σ`, and the equivalence above. The functor of 1.3 is
+braided because it applies `σ` to the entries of the braiding, and it is an equivalence with inverse
+the functor for `σ⁻¹`. Conversely, an `R`-linear braided equivalence sending each `S_a` to an object
+isomorphic to `T_a` carries a normalized fusion basis of `C` to one of `D` with the same F- and
+R-symbols.
 
-The two conditions concern one choice of bases in each category; agreement of the F-matrices and of
-the R-matrices, each for its own choice, is not enough. Neither rigidity nor a pivotal structure is
-used, and twists are not compared. Both categories are given. The theorem does not construct a
-category from matrices with a generator in the third slot. Changing the fusion bases of `D` by a
-gauge is allowed before the comparison, so it is enough that the equations hold after some gauge.
+The two conditions concern one choice of bases in each category. The argument does not apply when
+the F-matrices agree for one choice and the R-matrices for another. Neither rigidity nor a pivotal
+structure is used, and twists are not compared. Both categories are given. The theorem does not
+construct a category from matrices with a generator in the third slot. Changing the fusion bases of
+`D` by a gauge is allowed before the comparison, so it is enough that the equations hold after some
+gauge.
 
-*Needs:* §§0.2, 1.5, 2.3, 3.1, 4.2, 4.6.
+*Needs:* §§0.2, 1.3, 1.5, 2.3, 3.1, 4.1, 4.2, 4.6.
 
 **Checks.**
 
