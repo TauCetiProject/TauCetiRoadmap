@@ -66,6 +66,23 @@ and generic models, using actual tensor multiplicity spaces. Every
 simple is a retract of some positive tensor power of X. This statement
 includes the determinant removal needed for duals.
 
+At the pinned Tau Ceti source, `TauCeti.tensorMultiplicity b lam mu nu`
+in `TauCeti/Algebra/Lie/HighestWeight/Tensor.lean` takes weights in
+`Module.Dual K H`, for a finite-dimensional Lie algebra with
+nondegenerate Killing form, a Cartan subalgebra and a triangularizable
+Cartan action over a characteristic-zero field. It is the dimension of
+the Lie-module Hom from the irreducible quotient of weight nu into
+the tensor product of the quotients of weights lam and mu. The
+dominant-integral character identity additionally assumes algebraic
+closure. Specializing this construction to the type-A model does not
+by itself identify the arbitrary category C's simple classes with
+those weights. Section 0.1 must construct that based-semiring marking,
+finite-support and model comparison, rather than treating the native
+Lie multiplicity as C's fusion coefficient. Once those carriers and
+laws are supplied, the native Hecke carrier and algebra homomorphisms
+can express §1.2's action and §1.3's surjection; the extraction and
+surjectivity remain conclusions to prove, not fields of the marking.
+
 *Needs:* SchurWeyl §8.1; QuantumGroupsAtRootsOfUnity §§1.8, 3.3;
 GenericQuantumGroupTensorCategories §§0.2–0.3;
 Tau Ceti `TauCeti.SplitK0.simpleBasis`, `TauCeti.fusionCoeff`;

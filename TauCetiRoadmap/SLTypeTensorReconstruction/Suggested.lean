@@ -10,6 +10,8 @@ The native Hecke carrier and algebra maps into End(X^n) already exist. To state
 §§1.2–1.3's surjection and kernel and §1.4's root exclusion, §0.1 must first supply
 the SL_N marking of actual simples and tensor multiplicities against dominant weights;
 `TauCeti.tensorMultiplicity` alone does not supply this category marking and its comparisons.
+Its exact pinned definition takes `Module.Dual K H` weights of highest-weight Lie modules;
+README §0.1 states its hypotheses and the missing comparison with C's simple classes.
 The extraction is to use this marking and the semisimple complex-linear category,
 not an assumed Hecke-surjectivity field. Sections 2.3 and 3.1–3.3 additionally need
 the generic type-A module category graded by central degree, its actual determinant
