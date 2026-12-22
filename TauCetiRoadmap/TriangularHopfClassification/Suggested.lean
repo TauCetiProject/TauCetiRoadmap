@@ -1,4 +1,3 @@
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.RepresentationTheory.Basic
 import Mathlib.Algebra.Ring.Parity
 import Mathlib.RingTheory.HopfAlgebra.Basic
@@ -6,6 +5,7 @@ import Mathlib.RingTheory.SimpleModule.Basic
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.Tactic
+import TauCeti.Algebra.Category.HopfModuleCat.Monoidal
 
 /-!
 # TriangularHopfClassification: target signatures
@@ -13,8 +13,10 @@ import Mathlib.Tactic
 This file contains suggested forms, never an exhaustive checklist; README.md
 is definitive. `TriangularStructure` records the supplier's actual R-matrix
 equations on native Hopf and tensor-algebra carriers, together with triangularity.
-`drinfeld_sq`, `antipode_pow_four` and `semisimple_of_odd` are headline targets,
-not completed proofs. The two elementary statements below are sanity checks.
+`chevalley` (README 4.1) and `drinfeld_sq`, `antipode_pow_four` and
+`semisimple_of_odd` (README 4.3) are headline targets, not completed proofs.
+`ParityData` and `supergroupDimension` (README 1.3, 4.3) support the two
+elementary statements at the end, which are sanity checks.
 
 The septuple bijection of README 3.4 and 4.2 lacks the constructed carrier
 H(G,W,A,Y,B,V,u). The finite symmetric-category realization lacks that category
@@ -38,13 +40,6 @@ structure ParityData (k : Type u) [Field k] (G : Type v) [Group G]
   central : ∀ g, parityElement * g = g * parityElement
   involutive : parityElement * parityElement = 1
   oddAction : ∀ w, action parityElement w = -w
-
-/-- A basis identifies the symmetric tensor Y*→Y with this invertible matrix.
-Its inverse, rather than this matrix, represents the induced form on Y. -/
-structure SymmetricTensorCoordinates (k : Type u) [Field k] (m : ℕ) where
-  matrix : Matrix (Fin m) (Fin m) k
-  symmetric : matrix.transpose = matrix
-  nondegenerate : IsUnit matrix
 
 /-- Dimension of the existing-parity-element model, roadmap 1.3. -/
 def supergroupDimension (G : Type v) [Fintype G] (m : ℕ) : ℕ :=
@@ -74,6 +69,16 @@ def TriangularStructure.drinfeld {k : Type u} {H : Type v}
     [Field k] [Ring H] [HopfAlgebra k H] (r : TriangularStructure k H) : H :=
   LinearMap.mul' k H (TensorProduct.map (HopfAlgebra.antipode k) LinearMap.id
     (TensorProduct.comm k H H (r.R : H ⊗[k] H)))
+
+open CategoryTheory MonoidalCategory in
+/-- Every finite-dimensional triangular Hopf algebra has the Chevalley property:
+the tensor product of two simple modules is semisimple;
+[EG-U] Theorem 4.3, roadmap 4.1. -/
+theorem chevalley {k : Type u} {H : Type v} [Field k] [IsAlgClosed k] [CharZero k] [Ring H]
+    [HopfAlgebra k H] [FiniteDimensional k H] (_r : TriangularStructure k H)
+    (M N : TauCeti.HopfModuleCat k H) [IsSimpleModule H M] [IsSimpleModule H N] :
+    IsSemisimpleModule H (M ⊗ N : TauCeti.HopfModuleCat k H) := by
+  sorry
 
 /-- The Drinfeld element of a finite triangular Hopf algebra squares to one;
 [EG-U] Theorem 4.6, roadmap 4.3. -/
