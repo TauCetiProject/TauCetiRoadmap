@@ -715,6 +715,116 @@ Doyle, D. Krumm](https://arxiv.org/abs/1111.4963), §4.3, Algorithm 4 output (ar
 
 *Needs:* Mathlib `NumberField.natDenominator_le_mulHeight₁`; Mathlib `Algebra.isIntegral_natDenominator_smul`; Mathlib `NumberField.mulHeight₁_eq`; Mathlib `Algebra.discr_mul_isIntegral_mem_adjoin`; Mathlib `NumberField.finite_setOfPred_mulHeight₁_le`; Mathlib `Height.logHeight`; Mathlib `Height.logHeight₁_eq_logHeight`; Mathlib `Height.mulHeight_smul_eq_mulHeight`; Mathlib Projectivization; Mathlib `Projectivization.rep`; §0.4; §0.10; §0.1.
 
+### 0.12 The split-prime vanishing criterion
+
+Let `K` be a number field of degree `d`, `α ∈ 𝓞_K`, and for each embedding `σ : K →+* ℂ` let `B_σ ≥ 0` be a real number
+with `|σ(α)| ≤ B_σ`. Let `T` be a finite set of nonzero prime ideals of `𝓞_K` with `α ∈ 𝔭` for every `𝔭 ∈ T`.
+
+(a) Norm form. If `∏_{𝔭 ∈ T} N(𝔭) > ∏_σ B_σ`, then `α = 0`. No splitting hypothesis is used.
+
+(b) Split primes. A rational prime `p` splits completely in `K` if there are `d` distinct ring homomorphisms `𝓞_K →+* 𝔽_p`.
+Their kernels are then `d` distinct primes with residue field `𝔽_p`, they are all the primes above `p`, and
+`p𝓞_K` is their product. Let `S` be a finite set of rational primes that split completely, with product `P`. If
+`φ(α) = 0` for every `p ∈ S` and every `φ : 𝓞_K →+* 𝔽_p`, then `α ∈ P𝓞_K`. If moreover `|σ(α)| ≤ B` for every `σ` and
+`B < P`, then `α = 0`.
+
+(c) Comparison. If `α, β ∈ 𝓞_K` satisfy `|σ(α)| ≤ B` and `|σ(β)| ≤ B` for every `σ`, have equal images under every
+`φ : 𝓞_K →+* 𝔽_p` with `p ∈ S`, and `2B < P`, then `α = β`.
+
+(d) Denominators. Let `D ≥ 1` be an integer divisible by no `p ∈ S`, and let `x ∈ K` with `Dx ∈ 𝓞_K`. Each `φ : 𝓞_K →+* 𝔽_p` with `p ∈ S`
+extends uniquely to `𝓞_K[1/D]`. If all these extensions send `x` to `0`, `|σ(x)| ≤ B` for every `σ`, and `DB < P`, then `x = 0`.
+Here `B` bounds the conjugates of `x`, and `DB` those of the integral element `Dx`. For an equality `x = y`, apply this to `x − y`.
+
+(e) Homomorphisms from roots. Let `pb` be a power basis of `K` with integral generator `θ`, `f = minpoly ℤ θ`, and let `p` be a prime
+for which `f` has `d` distinct roots in `𝔽_p`. Then `p` splits completely. For every root `r` there is exactly one
+`φ_r : 𝓞_K →+* 𝔽_p` with `φ_r(θ) = r`, and every `φ : 𝓞_K →+* 𝔽_p` is one of these. An element `x = Σ_{j<d} a_j θ^j` with `a_j ∈ ℚ` lies
+in the localization of `𝓞_K` at the integers prime to `p` if and only if every `a_j` has denominator prime to `p`; its image under the
+extension of `φ_r` is then `Σ_j a_j r^j`. The map from `𝔽_p`-coordinate vectors to the `d` values at the roots is bijective. Every
+integer `a` reducing to `r` is an embedding datum of §0.6, and `φ_r(x)` is the residue of `σ_a(x) ∈ ℤ_p`.
+
+Work under the following conditions. `K` is a number field; `T` consists of distinct primes; the bounds are over all complex
+embeddings, not over one embedding or over the infinite places with multiplicities omitted. In (b)–(d) all `d` homomorphisms at each
+prime of `S` are tested. `K` need not be Galois over `ℚ`. The numbers `B`, `B_σ` and `D` are obtained from the exact elements, not from their reductions.
+
+The interface includes these statements.
+
+- The norm criterion (a), and its contrapositive `∏_{𝔭 ∈ T} N(𝔭) ≤ ∏_σ |σ(α)|` for `α ≠ 0`.
+- `p𝓞_K = ∏_φ ker φ` for a prime with `d` distinct homomorphisms `φ : 𝓞_K →+* 𝔽_p`.
+- `α ∈ P𝓞_K` if and only if all the listed reductions of `α` vanish.
+- The criteria (b), (c) and (d), stated with `NumberField.house` as well as with bounds at each embedding.
+- The bijection between the roots of `f` in `𝔽_p` and the homomorphisms `𝓞_K →+* 𝔽_p`, and the evaluation formula in power-basis coordinates.
+- The comparison of `φ_r` with the embedding `σ_a` of §0.6.
+
+*Proof sketch.* The primes in `T` are distinct maximal ideals, so their product divides `(α)`, and `∏ N(𝔭)` divides `|N(α)| = ∏_σ |σ(α)|`.
+A nonzero `α` has nonzero norm, which gives (a). For (b), the `d` kernels are distinct primes above `p`; since `Σ e f = d` over the primes above
+`p`, there are no others and each has `e = f = 1`, so `p𝓞_K` is their product. For distinct `p` these ideals are coprime, so
+`α ∈ P𝓞_K`. Write `α = Pγ` with `γ ∈ 𝓞_K`. If `γ ≠ 0` some conjugate of `γ` has absolute value at least 1, so some conjugate of `α` has
+absolute value at least `P > B`. Apply (b) to `α − β` for (c) and to `Dx` for (d). For (e), the reduction of `f` is separable, so `p` does not
+divide the discriminant of `f`, nor the index of `ℤ[θ]` in `𝓞_K`; hence `ℤ[θ]` and `𝓞_K` have the same localization at `p`, and homomorphisms from
+`ℤ[θ]` to `𝔽_p` are roots of `f`. A polynomial of degree less than `d` over `𝔽_p` with `d` distinct roots is zero. Finally `f(a) ≡ 0` and
+`f′(a) ≢ 0` modulo `p`, and `σ_a(θ) ≡ a`.
+
+**Checks.**
+
+- One root at a prime is not enough for (b). In `ℚ(√2)` with `p = 7`, the element `3 − √2` vanishes under `√2 ↦ 3` and its conjugates have
+  absolute value at most `3 + √2 < 7`, but it is not zero. Under `√2 ↦ 4` its image is `6`. The norm form (a) is consistent: `7 ≤ |N(3 − √2)| = 7`.
+- In `ℚ(i)` with `p = 5`, the element `2 + i` has conjugates of absolute value `√5 < 5` and is killed by one of the two homomorphisms, not by the other.
+- The strict inequality in (b) is needed: `α = P` vanishes under every homomorphism.
+- The strict inequality in (c) is needed: in `ℚ`, `α = 1` and `β = −1` agree modulo `P = 2`, with `B = 1`.
+- For `K = ℚ`, (c) says that an integer of absolute value at most `B` is determined by its residue modulo `P > 2B`.
+- In `ℚ(√3)` the prime 3 has one homomorphism to `𝔽_3`. It kills `√3`, which is not in `3𝓞_K`. A prime with fewer than `d` homomorphisms is not allowed in `S`.
+
+*Needs:* §0.6; Mathlib `NumberField.house`; Mathlib `NumberField.Embeddings`; Mathlib `Ideal.absNorm_dvd_norm_of_mem`; Mathlib `Algebra.norm_eq_prod_embeddings`; Mathlib `Polynomial.discr`; Mathlib `Ideal.primesOver`.
+
+### 0.13 Growth bounds and verification of identities by reduction
+
+Let `K` be a number field. For a finite family `x = (x_i)` in `K`, a common denominator is an integer `D ≥ 1` with every `Dx_i ∈ 𝓞_K`,
+and a conjugate bound is a real `B ≥ 0` with `|σ(x_i)| ≤ B` for all `i` and all `σ : K →+* ℂ`. Write `(D, B)` for such a pair.
+
+(a) Matrices and contractions. If `(D, B)` and `(D′, B′)` are pairs for matrices `X` and `Y` over `K` of sizes `l × m` and `m × n`, then
+`(lcm(D, D′), B + B′)` is a pair for a sum of two matrices of equal size, `(DD′, mBB′)` for `XY`, and `(DD′, BB′)` for the Kronecker product. If, for every
+pair of outer indices, at most `t` of the `m` products `X_{ij}Y_{jk}` are nonzero, then `(DD′, tBB′)` is a pair for `XY`. For a contraction of
+finitely many tensors `X^{(1)}, …, X^{(k)}` with pairs `(D_i, B_i)`, a pair is `(∏D_i, t∏B_i)`, where `t` bounds the number of nonzero terms in the sum
+for each value of the outer indices. For a block-diagonal matrix take the least common multiple of the denominators and the maximum of the bounds of the blocks.
+
+(b) Polynomials. Let `g ∈ ℤ[X_1, …, X_m]` have total degree at most `k`, and let `L_j` be the sum of the absolute values of its coefficients in degree `j`.
+If `(D, B)` is a pair for `x ∈ K^m`, then `(D^k, Σ_{j≤k} L_j B^j)` is a pair for `g(x)`.
+
+(c) Verification. Let `S` be a finite set of primes that split completely in `K`, with product `P` prime to `D`, and suppose that
+`D^k · Σ_{j≤k} L_j B^j < P`. Then `g(x) = 0` if and only if `g(φ(x_1), …, φ(x_m)) = 0` in `𝔽_p` for every `p ∈ S` and every `φ : 𝓞_K →+* 𝔽_p`,
+extended to `𝓞_K[1/D]` as in §0.12. The same holds for a finite system of polynomials when each satisfies its inequality. In particular an identity
+between a sum of at most `s` products of two and a sum of at most `t` products of three entries of a family with pair `(D, B)`
+follows from its reductions when `D³(sB² + tB³) < P`. This is the shape of the pentagon equation at fixed outer labels.
+
+(d) One good reduction. Let `R` be a local ring with residue field `k`, and `X` a square matrix over `R` whose reduction over `k` is invertible. Then
+`X` is invertible over `R`. For `R` the localization of `𝓞_K` at a nonzero prime `𝔭` this gives `det X ≠ 0` and `X⁻¹` with entries in `R`. For a matrix over
+`𝓞_K[1/D]`, reduce at a prime `𝔭` that does not contain `D`.
+For a rectangular matrix over a local domain `R` with fraction field `F`, the rank over `F` is at least the rank of the reduction over `k`.
+With a factorization `X = YZ` over `F` through dimension `r`, a reduction of rank `r` proves that the rank is exactly `r`.
+
+Work under the following conditions. Index sets are finite. The denominators and bounds are proved for the exact entries, at all conjugates; reductions modulo the primes of `S` do not supply them. A value of `B` found by
+floating-point evaluation needs an enclosure (§§0.1, 0.4). In (a) an empty sum has the pair `(1, 0)`, and `0^0 = 1` in (b).
+
+The interface includes these statements.
+
+- Common denominators and conjugate bounds for entrywise sums, products, Kronecker products, contractions and block-diagonal matrices.
+- The polynomial bound (b).
+- The equivalence (c) for one polynomial, for a finite system, and for matrix identities, tested entry by entry.
+- Invertibility and the two rank statements in (d).
+
+*Proof sketch.* Clear denominators and apply the triangle inequality and multiplicativity at every embedding. For (b), `D^k x^μ` is integral for each monomial
+of degree at most `k`. For (c), ring homomorphisms commute with `g`; use §0.12 (d). For (d), the determinant is a unit because its residue is nonzero. An `r × r`
+minor with nonzero residue is nonzero, and a factorization through dimension `r` bounds the rank above.
+
+**Checks.**
+
+- The `2 × 2` matrix with all entries 1 has the pair `(1, 1)` and its square, with all entries 2, attains the bound `(1, 2)`.
+- For `x = 1/2` and `g = X² − X`, `D² = 4` is the least integer clearing the denominator of `g(x) = −1/4`; `D` alone does not.
+- The matrix `(7)` over `ℤ` is invertible modulo 2 and not over `ℤ`: one good reduction gives invertibility over the local ring at 2 and over `ℚ` only.
+- The matrix `(2)` has rank 0 modulo 2 and rank 1 over `ℚ`, so one reduction does not bound the rank above.
+
+*Needs:* §0.1; §0.4; §0.12; Mathlib `Matrix.isUnit_iff_isUnit_det`; Mathlib `MvPolynomial`; Mathlib `Matrix.rank`; Mathlib `IsLocalRing`.
+
 ### Examples
 
 At `p=3` the centres 5 with `N=1` and 0 with `N=2` normalise to (1,0,2) and (2,2,0). The first keeps a
@@ -7831,7 +7941,8 @@ target here.
 
 ## Scope and ownership
 
-This roadmap owns the scalar datum interfaces, quantitative logarithm errors, lattice
+This roadmap owns the scalar datum interfaces, the verification of algebraic identities by split-prime
+reductions (§§0.12–0.13), quantitative logarithm errors, lattice
 exclusion and finite enumeration witnesses, finite local-image checks, saturation and index
 data, geometric Chabauty comparisons, and finite sieve and residue-disc soundness theorems.
 Its modular and Chabauty examples (§§3.24–3.29, 4.23–4.25, 5.29 and 6.18–6.35) are conditional
