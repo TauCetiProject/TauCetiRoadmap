@@ -1,6 +1,11 @@
 # Roadmap: positive labelled plane trees and the conditioned Brownian snake
 
-**Summary.** Take a uniform plane tree with $n$ edges and independent uniform label
+**Summary.** Le Gall's description of geodesics to the root of the Brownian map
+uses the joint scaling limit of the contour and label paths of positive labelled
+trees and a conditional bound on the drop in contour height. We develop both
+results for the trees that encode uniform rooted quadrangulations.
+
+Take a uniform plane tree with $n$ edges and independent uniform label
 increments in $\{-1,0,1\}$. Start the root at one and condition on all labels being
 strictly positive. Write $C_n$ for height and $\Lambda_n$ for label along the contour,
 interpolating the $2n$ steps over $[0,1]$. Prove joint convergence in the uniform topology,
@@ -23,7 +28,7 @@ are all at least $\beta n^{1/4}$. For each $\alpha>0$ and all sufficiently large
 uniformly at deterministic times $u\in[\delta,1]$ rounded down to the grid, the conditional
 probability of staying above or at the current height minus $\alpha\sqrt n$ throughout
 the previous interval of length $\delta$ (also rounding its left endpoint down) is at
-most $K_{\eta,\beta,\delta}\alpha$. This estimate is used in the analysis of geodesics.
+most $K_{\eta,\beta,\delta}\alpha$.
 
 PlanarMaps supplies the discrete bijections and counts. BrownianSnake supplies the
 unrestricted limit, while BrownianSnakeExcursions identifies the continuous conditioning.
@@ -118,6 +123,7 @@ $$
 \mathbb E_{Q_n}M\le \frac{B_{n+1}}{B_n}=\frac{6(2n+1)}{n+3}<12 .
 $$
 
+We derive both bounds here from the map counts and recurrence in PlanarMaps.
 By planar duality the sum is the sum of the root face degrees over rooted
 planar maps of size $n$. Write $a(n,j)$ for the number with root face degree
 $j$. In the Tutte recurrence of PlanarMaps §3.5, evaluation at one yields
@@ -149,13 +155,19 @@ For each fixed corner, rotation permutes the unrestricted trees. A corner is min
 exactly when its rotation belongs to the positive event at start one. Inverting each
 of the $2n$ rotations at $y$ gives $2n$ marked inputs, all with the same $M(y)$.
 This counts pairs even in the presence of rotational symmetries.
-By Cauchy–Schwarz and §1.2 prove `positive_comparison`, for any Borel $A\subset E^2$,
+For any Borel $A\subset E^2$ prove `positive_comparison`,
 
 $$
 Q_n(X_n\in A)^2\le
 \frac{\mathbb E_{Q_n}M}{\mathbb E_{P_n}M}D_n(X_n\in A)
 \le 9D_n(X_n\in A).
 $$
+
+We derive this comparison here for uniform labelled trees. Apply Cauchy–Schwarz
+under $Q_n$ to $\sqrt M$ and $\mathbf 1_{\{X_n\in A\}}/\sqrt M$, then use the
+identity for $D_n$ and §1.2. The corresponding step in [C, Lemma 6.2,
+p. 17](#references) bounds expectations under an auxiliary tree law
+with a remainder term.
 
 Prove `tendsto_rotated`, convergence of `rotatedLaw n` to the law of $R_*(e,Z)$.
 Couple unrestricted codes converging uniformly almost surely. The finite code
@@ -191,8 +203,12 @@ incomparable. Define `hasFringe` by equality of the ordered subtree at $u$ with
 a specified tree $y$ and equality of labels after subtracting the label at $u$.
 Prove `firstHit_law`. Given that a fixed address $u$ is a first hit with $m$ fringe
 edges, the stored fringe has law $Q_{m,b}$ under $Q_n$. The prototype multiplies
-through by the conditioning probability. As a counting step, prove the
-simultaneous form and then sum out the other fringes.
+through by the conditioning probability. Derive this fixed-address law here
+by counting all the fringes together and then summing out the others.
+
+The simultaneous form corresponds to [C, Corollary 5.2, p. 16](#references).
+Here the increments have size at most one, so every first crossing hits $b$
+exactly, and a fringe with $m$ edges has $m+1$ vertices.
 Given the tree pruned below all first hits (including their labels) and the edge
 counts of their fringes on a nonempty fibre, the stored fringes are independent
 with the corresponding $Q_{m,b}$ laws. Replacing a fringe by grafting preserves
@@ -202,7 +218,9 @@ one preimage. Use the same argument for one fixed address with the entire exteri
 For $a>0$ set $b_n(a)=\lfloor a/a_n\rfloor$ at positive sizes. Prove `giant_firstHit`.
 For all $\delta,\varepsilon>0$, for all sufficiently small $a>0$, and then all
 sufficiently large $n$, with probability at least $1-\varepsilon$ a first hit of
-$b_n(a)$ has at least $(1-\delta)n$ fringe edges. Indeed $b_n(a)>1$ eventually.
+$b_n(a)$ has at least $(1-\delta)n$ fringe edges. Derive this from §1.3 by
+the contour argument of [C, pp. 22–23](#references) at the integer level
+$b_n(a)$. Indeed $b_n(a)>1$ eventually.
 Take $0<s<\min(1/2,\delta/2)$. With the stated probability, §1.3 puts all grid labels
 in $[s,1-s]$ strictly above the level. The walk between these grid visits cannot
 change first-hit ancestor without revisiting the level. This one fringe contains
@@ -246,7 +264,7 @@ compactness. See [C, Lemma 7.1, p. 21](#references).
 Prove `tendsto_positive`, the joint path limit in the Summary ([C, Theorem 2.2,
 p. 8 and p. 27](#references), specialized to geometric offspring and uniform
 increments with root one). The offspring and increment variances are 2 and $2/3$.
-The following route uses §1.2 in place of the general comparison estimates in C.
+The comparison in §§1.2–1.3 replaces the general comparison estimates in C.
 
 Test by a bounded Lipschitz function. Fix $0<\delta<1/2$ and use the unique large
 fringe of §2.1 when it exists. Write $m$ for its number of edges, $\lambda=m/n$,
@@ -368,7 +386,9 @@ including the unit step, and sum their $L^8$ norms. Use continuity to pass to
 the supremum. The failure probability is therefore at most $C' m/i^4$.
 Since the success probability is bounded away from zero, its negative log is
 bounded by a constant times the failure probability. The case $m=0$ gives equality.
-This is the quadrangulation estimate used in [G, pp. 56, 59](#references).
+For $m>0$ this is the exponential bound following (45) in the appendix
+of [G, pp. 54–56](#references), with $p=2$ and $x=i/m^{1/4}$.
+Le Gall applies it on p. 59.
 
 *Needs:* §1.1; BrownianSnake §§4.3, 5.2; BrownianSnakeExcursions §6.1; Mathlib moment inequalities and portmanteau.
 
@@ -525,9 +545,10 @@ spaces, applied to $E^2$.
 
 - **C.** J.-F. Le Gall, [*A conditional limit theorem for tree-indexed random
   walk*](https://www.imo.universite-paris-saclay.fr/~jean-francois.le-gall/Invar.pdf),
-  author's version, Theorem 2.2, p. 8, §§5–7, in particular Lemma 7.1, p. 21,
-  and the specialization on p. 27.
+  author's version, Theorem 2.2, p. 8, Corollary 5.2, p. 16, Lemma 6.2, p. 17,
+  Lemma 7.1, p. 21, the large subtree argument on pp. 22–23 and the
+  specialization on p. 27.
 - **G.** J.-F. Le Gall, [*Geodesics in large planar maps and in the Brownian
   map*](https://www.imo.universite-paris-saclay.fr/~jean-francois.le-gall/GeoFinal.pdf),
   author's version, §§2.7 and 5, in particular the fields on p. 28, Lemma 5.5
-  on p. 32 and the appendix on pp. 56–60.
+  on p. 32 and its proof in the appendix on pp. 54–60.
