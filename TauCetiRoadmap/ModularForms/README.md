@@ -208,8 +208,8 @@ e(x)=exp(2πix),
     ε(γ) = (d/c)·e(((a+d)c − bd(c²−1) − 3c)/24)              if c is odd,
     ε(γ) = (c/d)·e(((a+d)c − bd(c²−1) + 3d − 3 − 3cd)/24)     if c is even,
 
-with the Kronecker symbol `TauCeti.kroneckerSym` (Strömberg, Remark 2.5, equation (2.5);
-stromberg-maass lines 192–197). For odd c, (d/c) is the Jacobi symbol at c; for even c, d is
+with the Kronecker symbol `TauCeti.kroneckerSym` (Strömberg, Remark 2.5, equation (2.5),
+p. 5). For odd c, (d/c) is the Jacobi symbol at c; for even c, d is
 odd and (c/d)=(c/|d|), since the symbol's sign factor at a negative denominator is −1 only for
 a negative numerator. A route starts from the Dedekind-sum value and inducts on c along the
 Euclidean algorithm: ε(γTⁿ)=e(n/24)ε(γ) by the translation law, the inversion law relates
@@ -230,7 +230,7 @@ q^(1/w) of that cusp with w=N/gcd(d²,N), is
 
 If every such order is nonnegative then f∈M_k(N,χ), and if every one is positive then
 f∈S_k(N,χ) (Ono, Theorems 1.64–1.65; the orders are Ligozat's formula as restated in
-Rouse–Webb, §1, rouse-webb lines 96–103). The proof takes γ∈Γ₀(N) with c>0; the cases c=0,
+Rouse–Webb, §1, p. 2 of arXiv v3). The proof takes γ∈Γ₀(N) with c>0; the cases c=0,
 where γ=±Tᵇ, and c<0 follow from the translation law and f|_k(−I)=(−1)ᵏf=χ(−1)f. The matrix
 γ_δ=(a bδ; c/δ d)∈SL₂(ℤ) sends δτ to δ·γτ with the same factor cτ+d, so
 f|_kγ=∏_δ ε(γ_δ)^(r_δ)·f. Evaluate each ε(γ_δ) by the Kronecker form: the two congruences,
@@ -678,7 +678,7 @@ each a Laurent series in a cusp parameter q^(1/w). Prove independence from the f
 splitting field and compatible changes of cusp parameter. The cusp subspace is the joint
 kernel of the constant-term maps on the holomorphic space, with one map at each geometric
 cusp. Retain the finite stabilizer action at small levels in these expansions
-(Deligne–Serre §§2.1(c), 2.5, pp.510–512; deligne-serre lines 178–188).
+(Deligne–Serre §§2.1(c), 2.5, pp.510–512, the Tate expansion on p. 511).
 
 Prove the characteristic-zero comparison: over ℂ, evaluation on
 E_z=ℂ/(ℤ+zℤ), with α(exp(2πi/N))=1/N, and division by (2πi du)^k gives
@@ -686,7 +686,7 @@ linear isomorphisms from M_k^arith(N,ℂ) and S_k^arith(N,ℂ) to the native ana
 modular and cusp spaces on Γ₁(N). The Tate expansion agrees coefficient by coefficient
 with `UpperHalfPlane.qExpansion 1`; the maps commute with diamonds and good Hecke
 operators in the arithmetic normalization (Deligne–Serre §§2.2–2.5, pp.510–512,
-especially equations (2.4.1)–(2.4.2) and (2.5.1); deligne-serre lines 168–194).
+especially equations (2.4.1)–(2.4.2), (2.5.1) and the remark after (2.5.2), pp. 511–512).
 
 The map is evaluation on the family E_z. For N ≥ 4 a rule is the pullback of its value on
 the universal family over the fine curve Y_μ(N), so its avatar is holomorphic along the
@@ -1189,8 +1189,8 @@ between Weierstrass curves are variable changes (ModularCurves §1C).
 Prove the lattice–modular comparison: for m ≥ 2, G_(2m)(Λ_z) = 2ζ(2m)E_(2m)(z), with E_(2m)
 the native normalized Eisenstein series of constant term 1. Hence g₂(Λ_z) = (4π⁴/3)E₄(z),
 g₃(Λ_z) = (8π⁶/27)E₆(z), g₂³ − 27g₃² = (2π)¹²Δ(z), and the Mathlib j-invariant of E_Λ at
-Λ = Λ_z is 1728g₂³/(g₂³ − 27g₃²) = E₄³/Δ = j(z) (Milne, Proposition 3.10; milne-mf lines
-2090–2103).
+Λ = Λ_z is 1728g₂³/(g₂³ − 27g₃²) = E₄³/Δ = j(z) (Milne, Proposition 3.10,
+p. 45).
 
 Prove the uniformisation of complex elliptic curves: u ↦ (℘_Λ(u), ℘′_Λ(u)/2) for u ∉ Λ, and
 u ↦ ∞ for u ∈ Λ, is a bijection ℂ/Λ → E_Λ(ℂ) and a group isomorphism for the Weierstrass
@@ -1203,7 +1203,7 @@ curves is induced by u ↦ αu for a unique α with αΛ = Λ′: transported th
 parametrizations it is a holomorphic map ℂ/Λ → ℂ/Λ′ fixing 0, which lifts through the
 universal covering ℂ → ℂ/Λ to an entire function with doubly periodic derivative, hence to
 u ↦ αu (Milne, Propositions 3.3 and 3.12 with its addition formula, and Corollary 3.5;
-milne-mf lines 1946–1975 and 2165–2175).
+pp. 42–43 and 47).
 
 Prove the moduli bijection: for N ≥ 1, z ↦ (E_z, α_z) with α_z(exp(2πi/N)) = 1/N induces a
 bijection from Γ₁(N)\ℍ to the isomorphism classes of pairs (E, α) over ℂ, E an elliptic
@@ -1211,8 +1211,8 @@ curve and α: μ_N ↪ E[N], the multiplicative level problem of ModularCurves �
 choice exp(2πi/N) identifies with a point of exact order N. Indeed an isomorphism
 (E_z, α_z) ≅ (E_(z′), α_(z′)) is u ↦ αu with αΛ_z = Λ_(z′), which forces z′ = γz for some
 γ = (a, b; c, d) ∈ SL₂(ℤ) and α = (cz+d)⁻¹, and then α·(1/N) ≡ 1/N modulo Λ_(z′) exactly when
-c ≡ 0 and d ≡ 1 modulo N (Milne, Lemma 8.7, for the full-level pattern; milne-mf lines
-5157–5162; Diamond–Shurman, Theorem 1.5.1).
+c ≡ 0 and d ≡ 1 modulo N (Milne, Lemma 8.7, p. 100, for the full-level pattern;
+Diamond–Shurman, Theorem 1.5.1).
 
 Prove the Riemann-surface structure of Y_μ(N)(ℂ) for N ≥ 4. Use the smooth affine plane
 presentation pulled back from the Tate-normal-form curve Y₁(N) by the algebraic
@@ -1244,7 +1244,7 @@ Prove the complex Tate curve: for z ∈ ℍ, u ↦ t = exp(2πiu) induces E_z �
 Tate curve of ModularCurves Layer 10, base-changed to ℂ((q)) and evaluated at q, whose
 coefficient series converge for |q| < 1, is isomorphic to E_Λ at Λ = Λ_z through (2πi)⁻²℘(u; Λ_z) − 1/12 = X_Tate(t), with
 dt/t = 2πi du and the canonical μ_N ⊂ ℂˣ corresponding to α_z (Silverman, Advanced Topics,
-Theorem V.1.1; deligne-serre lines 168–194).
+Theorem V.1.1; Deligne–Serre §§2.4–2.5, pp. 511–512).
 
 **Elliptic function fields and lattice isogenies.** Prove that the field of
 Λ-periodic meromorphic functions is ℂ(℘,℘′), identified with the function
@@ -1567,7 +1567,8 @@ f0afa3e2d05622ada4221ec267350fc54026c76d. Its theorem
 `LeanBridge.QExpansion.LMFDB.W60.identifies_lmfdb_1_60_a_orbit` identifies a weight-60
 level-one modular form with the displayed construction provided coefficients 0 through 5
 match. This conditional uniqueness theorem does not by itself prove newness, irreducibility
-or the Galois-group assertion (leanbridge lines 39–45 and 698–718).
+or the Galois-group assertion. The displayed quintic is the file's definition
+`LeanBridge.QExpansion.LMFDB.W60.α_60_minpoly`.
 
 ## Scope and ownership
 
@@ -1881,31 +1882,31 @@ into the modular-forms targets.
   Theorem 3.7 for the reciprocity law of Dedekind sums.
 - F. Strömberg, [*Computation of Maass waveforms with non-trivial multiplier systems*](https://arxiv.org/abs/math/0611146),
   arXiv:math/0611146v1, 2006: Remark 2.5, equation (2.5), for the Kronecker-symbol form of the
-  eta multiplier (stromberg-maass lines 192–197).
+  eta multiplier, p. 5.
 - K. Ono, *The Web of Modularity: Arithmetic of the Coefficients of Modular Forms and
   q-series*, CBMS Regional Conference Series in Mathematics 102, 2004: Theorems 1.64 and 1.65
   for the eta-quotient criterion and the orders at cusps.
 - J. Rouse and J. J. Webb, [*On spaces of modular forms spanned by eta-quotients*](https://arxiv.org/abs/1311.1460),
   arXiv:1311.1460v3, 2014, published in Adv. Math. 272 (2015): §1, Ligozat's order of an eta
-  quotient at the cusp c/d (rouse-webb lines 96–103).
+  quotient at the cusp c/d, the unnumbered theorem on p. 2 of the arXiv version.
 - T. Miyake, *Modular Forms*, 1989: §§4.5–4.6, Theorem 4.6.19 and Corollary 4.6.20;
   Lemma 4.3.10(2) for the level-Nm² twist.
 - G. Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, 1971:
   Theorem 3.20 for integral Hecke polynomiality; Proposition 3.64 for the level-Nm² twist.
 - J. S. Milne, [*Modular Functions and Modular Forms*](https://www.jmilne.org/math/CourseNotes/MF.pdf),
   version 1.31, 2017: Propositions 3.3, 3.10, 3.12, 3.13 and Corollary 3.5, pp.42–47;
-  Lemma 8.7, p.100 (milne-mf lines 1946–1975, 2090–2103, 2165–2184 and 5157–5162).
+  Lemma 8.7, p.100.
 - J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, 1994:
   Theorem V.1.1 for the complex Tate curve.
 - J. A. Rhodes and T. R. Shemanske, *Bruhat–Tits buildings and Hecke operators*,
   12 June 1998 author manuscript, §3.1 Proposition 3.2 and §3.2 Lemma 3.3 for the
-  classical and p-adic Hecke comparisons (rhodes-shemanske lines 364–411).
+  classical and p-adic Hecke comparisons, pp. 9–11.
 - A. O. L. Atkin and W. Li, *Twists of newforms and pseudo-eigenvalues of W-operators*,
   Inventiones Mathematicae 48 (1978), 221–243, §§1–4, especially Theorem 3.1.
 - P. Deligne and J.-P. Serre, [*Formes modulaires de poids 1*](https://www.numdam.org/item/ASENS_1974_4_7_4_507_0/),
   Annales scientifiques de l'École normale supérieure 7 (1974), 507–530:
   §§2.1–2.6, pp.510–512, Proposition 2.7 and Remark 2.8, p.512
-  (deligne-serre lines 128–224; the Tate-curve identification at lines 168–194).
+  (the Tate-curve identification in §§2.4–2.5, pp. 511–512).
 - O. Forster, *Lectures on Riemann Surfaces*, GTM 81, 1981, §8 for the degree bound on
   meromorphic function fields of branched coverings, §§12–19 for cohomology and duality.
 - A. Popa and D. Zagier, [*An elementary proof of the Eichler–Selberg trace formula*](https://arxiv.org/abs/1711.00327),
@@ -1920,5 +1921,6 @@ into the modular-forms targets.
 - AINTLIB, [Issue55.lean](https://github.com/SmwYin/AINTLIB/blob/84c6fc6689f6291e63f03e69b661effadc066a0c/projects/LeanModularForms/LeanModularForms/Issues/Issue55.lean),
   for a Lean formulation of the fixed-point condition and the real Fourier coefficient criterion.
 - LeanBridge, revision f0afa3e2d05622ada4221ec267350fc54026c76d,
-  `LeanBridge/LMFDB/ModularForms/LevelOne/Weight_60.lean`, polynomial and uniqueness theorem
-  (leanbridge lines 39–45 and 698–718).
+  `LeanBridge/LMFDB/ModularForms/LevelOne/Weight_60.lean`, the polynomial
+  `LeanBridge.QExpansion.LMFDB.W60.α_60_minpoly` and the uniqueness theorem
+  `LeanBridge.QExpansion.LMFDB.W60.identifies_lmfdb_1_60_a_orbit`.
