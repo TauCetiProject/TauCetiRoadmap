@@ -301,9 +301,9 @@ A proof route is as follows. Construct the crossed-product action with the chose
 
 ### 0.10 Holomorphic extension and strip estimates
 
-Every S∈S_pol extends uniquely to a continuous operator on entire functions with their compact-open topology. There are M_S>0 and a real exponent shift r_S≥0 such that, for every M>0 and r∈ℝ there is `C_{S,M,r}>0` with `p_{1,M,r}(Sμ)≤C_{S,M,r}p_{1,M+M_S,r+r_S}(μ)` for every entire μ. For a real-form coset θ the same quantifier order gives `max_{ϑ∈θ}p_{ϑ,M,r}(Sμ)≤C_{S,M,r}max_{ϑ∈θ}p_{ϑ,M+M_S,r+r_S}(μ)`, enlarging the constant if necessary. A rational-coefficient difference operator preserving polynomials has poles only along affine reflection hyperplanes and belongs to S. If μ vanishes on H_s, μ/ℓ_s is entire and satisfies the corresponding widened-strip estimate without an extra polynomial exponent. (BPLZZ §2.4, Lemmas 2.20–2.21, pp.14–16; Lemma 2.23, p.17).
+Every S∈S_pol extends uniquely to a continuous operator on entire functions with their compact-open topology. Take the seminorms of §0.5 with a fixed W-invariant Euclidean norm on h*ℂ. There are M_S>0 and a real exponent shift r_S≥0 such that, for every M>0 and r∈ℝ there is `C_{S,M,r}>0` with `p_{1,M,r}(Sμ)≤C_{S,M,r}p_{1,M+M_S,r+r_S}(μ)` for every entire μ. For a real-form coset θ the same quantifier order gives `max_{ϑ∈θ}p_{ϑ,M,r}(Sμ)≤C_{S,M,r}max_{ϑ∈θ}p_{ϑ,M+M_S,r+r_S}(μ)`, enlarging the constant if necessary. For any other norm on h*ℂ both estimates hold with the width `M+M_S` replaced by `cM+M_S`, where c≥1 depends only on the norm; the additive form can fail (last check). A rational-coefficient difference operator preserving polynomials has poles only along affine reflection hyperplanes and belongs to S. If μ vanishes on H_s, μ/ℓ_s is entire and satisfies the corresponding widened-strip estimate without an extra polynomial exponent. (BPLZZ §2.4, choice of the norm, p.13; Lemmas 2.20–2.21, pp.14–16; Lemma 2.23, p.17).
 
-A proof route is as follows. Use Taylor polynomials for compact-open density and integral division in a transverse direction for a vanishing numerator. Bound the whole unit disk in that direction, not only a fixed endpoint. When a reflection commutes with ϑ use the companion involution sϑ in the same real-form coset; the general finite W-stable set alone does not justify this step. For the localization criterion compare values of polynomials at affine translates at a generic pole and use interpolation to exclude a nonreflection pole.
+A proof route is as follows. Use Taylor polynomials for compact-open density and integral division in a transverse direction for a vanishing numerator. Bound the whole unit disk in that direction, not only a fixed endpoint. When a reflection commutes with ϑ use the companion involution sϑ in the same real-form coset; the general finite W-stable set alone does not justify this step. For the localization criterion compare values of polynomials at affine translates at a generic pole and use interpolation to exclude a nonreflection pole. For a norm that is not W-invariant, bound it above and below by multiples of an invariant one; strips and weights then change by constants.
 
 *Needs:* §0.9; §0.5.
 
@@ -312,6 +312,8 @@ A proof route is as follows. Use Taylor polynomials for compact-open density and
 - The rank-one divided difference is entire at 0 and its value there is 2f′(0).
 
 - The estimates use extended seminorms; an arbitrary entire function need not have a finite right-hand side.
+
+- The norm matters. On ℂ² let w swap the coordinates (the Weyl group of GL₂), take the norm ‖(x,y)‖²=|x|²+4|y|², which is Euclidean but not W-invariant, S=w and μ_N(z)=exp(Nz₂). Evaluating at (M,0) gives `p_{1,M,r}(Sμ_N)≥exp(NM)(1+M)^r`, while `p_{1,M′,0}(μ_N)=exp(NM′/2)`. Whatever M_S and r_S are, the additive estimate with M>M_S and r=−r_S would bound `exp(NM)(1+M)^{−r_S}` by a constant times `exp(N(M+M_S)/2)` for all N, which is false.
 
 ### 0.11 Pullback of sharp symbols along Weyl-compatible linear maps
 
@@ -364,7 +366,7 @@ For a smooth moderate-growth Fréchet representation V of G(ℝ), use the contin
 
 A proof route is as follows. Compare the supplied Schwartz algebra with §1.1, identify the actions on compactly supported functions, and use density and their supplied continuity to extend that equality. Compare the differentiated actions by integration by parts with the specified left regular sign; the convolution law is transported from the supplier. For detection use the faithful regular representation and the real Plancherel decomposition requested in real-plancherel-decomposition: an element of S(G) whose transforms all vanish has zero L² norm.
 
-*Needs:* §1.1; AutomorphicFormsOnReductiveGroups §0.3 (Schwartz algebra and compact-test density), §§2.1–2.4, 2.7 (integrated action and globalization); real-plancherel-decomposition.
+*Needs:* §1.1; AutomorphicFormsOnReductiveGroups §§0.3 (Schwartz algebra and compact-test density), 2.1–2.4, 2.7 (integrated action and globalization); real-plancherel-decomposition.
 
 **Checks.**
 
@@ -683,9 +685,9 @@ A proof route is as follows. Apply the local Sobolev inequality to xU and use co
 **2.8 Nuclear weighted inclusions.**
 There exists d₀≥0 depending only on the quotient geometry such that for every compact open J, every weight w and every continuous seminorm q on `L²_w([G]_P)^{∞,J}`, there is a continuous seminorm p on `L²_{σ,d₀,w}([G]_P)^{∞,J}` for which the inclusion induces a nuclear map from the Hausdorff Banach p-completion to the Hausdorff Banach q-completion. In particular, q of the included vector is bounded by a constant times p of that vector. An unconditionally summable family in the source therefore becomes absolutely summable in every continuous target seminorm. This is nuclearity at each target seminorm, with the source seminorm allowed to depend on it. (BPCZ §2.5.5, Proposition 2.5.5.1, p.212, and its weighted Hilbert–Schmidt argument; Bernstein §3.4–3.5, pp.688–689).
 
-A proof route is as follows. For the specified target seminorm, use the `Ξ²σ^{-d}` integrability and sufficiently many extra derivatives to obtain a Hilbert–Schmidt inclusion between suitable Hilbert completions. Factor the resulting seminorm inclusion through two Hilbert–Schmidt inclusions, using OperatorTheory/OperatorIdeals for their composition; apply AutomorphicSpectralTheory §§0.11–0.15 nuclear-map and summable-family consequences at the Banach completions. The derivative order can increase with q, while d₀ is fixed. BPCZ calls the smooth inclusion nuclear; the precise completion statement here avoids interpreting that phrase as a single Banach factorization into the entire smooth target.
+A proof route is as follows. For the specified target seminorm, use the `Ξ²σ^{-d}` integrability and sufficiently many extra derivatives to obtain a Hilbert–Schmidt inclusion between suitable Hilbert completions. Factor the resulting seminorm inclusion through two Hilbert–Schmidt inclusions A:H₁→H₂ and B:H₂→H₃ of Hilbert completions. Extended by zero to H₁⊕H₂⊕H₃ they keep their Hilbert–Schmidt norms (OperatorTheory/OperatorIdeals), so AutomorphicSpectralTheory §0.9 bounds the trace norm of their product, the zero extension of BA, by `‖B‖_HS‖A‖_HS`; BanachSpaceTheory B4, through its isometric Hilbert identification and the ideal inequality `ν(XTY)≤‖X‖ν(T)‖Y‖`, makes BA a nuclear map H₁→H₃ of nuclear norm at most `‖B‖_HS‖A‖_HS`. Apply AutomorphicSpectralTheory §§0.11–0.15 nuclear-map and summable-family consequences at the Banach completions. The derivative order can increase with q, while d₀ is fixed. BPCZ calls the smooth inclusion nuclear; the precise completion statement here avoids interpreting that phrase as a single Banach factorization into the entire smooth target.
 
-*Needs:* §2.7; §2.4; AutomorphicSpectralTheory §§0.11–0.15; OperatorTheory/OperatorIdeals OI-B32–OI-B41 and Part C; BanachSpaceTheory B4; hilbert-schmidt-nuclear-composition.
+*Needs:* §2.7; §2.4; AutomorphicSpectralTheory §§0.9 and 0.11–0.15; OperatorTheory/OperatorIdeals OI-B32–OI-B41 and Part C; BanachSpaceTheory B4.
 
 **Checks.**
 
@@ -943,7 +945,7 @@ On the GL₂ modular cusp let n_G≍y and Ξ_G≍y¹ᐟ². A tail y⁻ᵃ fails 
 
 ### Dependencies
 
-Layer 1’s Schwartz-action comparison; AdelicAlgebraicGroups §§2.1–2.3, 3.1, 3.4–3.6, 3.9, 4.6–4.7; PDE Lane A; OperatorTheory/OperatorIdeals; BanachSpaceTheory B4; AutomorphicSpectralTheory §§0.11–0.15, 1.6–1.10; SpectralManifolds SM3; NoncommutativeGeometry N1; LocallyConvexDuality §§5.1–5.2.
+Layer 1’s Schwartz-action comparison; AdelicAlgebraicGroups §§2.1–2.3, 3.1, 3.4–3.6, 3.9, 4.6–4.7; PDE Lane A; OperatorTheory/OperatorIdeals; BanachSpaceTheory B4; AutomorphicSpectralTheory §§0.9, 0.11–0.15, 1.6–1.10; SpectralManifolds SM3; NoncommutativeGeometry N1; LocallyConvexDuality §§5.1–5.2.
 
 ## Layer 3: Cuspidal support, wave packets and Schwartz kernels
 
@@ -1153,7 +1155,7 @@ On the compact circle the kernel of right convolution by e₋ₙ is eₙ(x)conj(
 
 ### Dependencies
 
-Layer 2; AutomorphicSpectralTheory Layers 1–4, §§4.14a, 6.4 and 7.1a; AutomorphicFormsOnReductiveGroups §§0.1–0.5, 2.1–2.4, 2.7, 2.14, 3.4–3.5; AutomorphicLFunctionsAndLocalFactors AL.R.2 and AL.3.6.1–AL.3.6.2 for §3.6a; PseudodifferentialOperators Layers 5–6 for §3.2; AdelicAlgebraicGroups §§2.1–2.3; NoncommutativeGeometry N1.
+Layer 2; AutomorphicSpectralTheory Layers 1–4, §§4.14a, 6.4 and 7.1a; AutomorphicFormsOnReductiveGroups §§0.1–0.5, 2.1–2.4, 2.7, 2.14, 3.4–3.5; AutomorphicLFunctionsAndLocalFactors §§AL.R.2 and AL.3.6.1–AL.3.6.2 for §3.6a; PseudodifferentialOperators Layers 5–6 for §3.2; AdelicAlgebraicGroups §§2.1–2.3; NoncommutativeGeometry N1.
 
 ## Layer 4: Counting and archimedean annihilation
 
@@ -1574,7 +1576,7 @@ For a full-group unwanted datum with the same infinitesimal character, choose a 
 
 ### Dependencies
 
-Layer 4 and the earlier symbol and Schwartz-action layers; AutomorphicSpectralTheory §§1.6–1.10 and Layer 4; SmoothRepresentationsOfLocalGroups SR.4; AutomorphicLFunctionsAndLocalFactors AL.R.4 and AL.3.7.2 only for §§5.6 and 5.8.
+Layer 4 and the earlier symbol and Schwartz-action layers; AutomorphicSpectralTheory §§1.6–1.10 and Layer 4; SmoothRepresentationsOfLocalGroups SR.4; AutomorphicLFunctionsAndLocalFactors §§AL.R.4 and AL.3.7.2 only for §§5.6 and 5.8.
 
 ## Downstream consumers
 
@@ -1614,7 +1616,7 @@ No Tau Ceti module is imported by Suggested.lean, which states no theorem. The l
 
 ### From TauCetiRoadmap.AutomorphicSpectralTheory
 
-Consume §0.11 for nuclear Fréchet and strict LF test spaces and bounded sets in strict LF limits, §0.12 for quasi-complete vector integration and summation, §0.13 for the nuclear function-space kernel theorem, §0.14 for vector-valued Schwartz spaces, and §0.15 for meromorphic operator families, whose weak-to-strong criterion under one common denominator, barrelled source, quasi-complete target and locally bounded regularized maps is used here with denominator 1 for holomorphic families. Consume §0.50 for restricted tensor factorization. Consume §1.1 for the normalized induced families, unitary on the imaginary axis, whose smooth compact-picture topology, for a finite sum of inducing constituents at fixed finite level, agrees with the Sobolev topology of the unitary realization, §1.5 for the finite Weyl constant-term formula, §§1.6–1.8 for Paley–Wiener pseudo-Eisenstein series, their square-integrability and the Langlands inner-product formula, and §§1.9–1.10 for cuspidal data, the Weyl-associate classes χ of pairs (P,σ) with σ occurring in L²_cusp([M_P]¹), and the orthogonal decomposition L²([G]¹)=⊕̂_χL²_χ. Consume §§2.1–2.5 for local and global intertwining operators, the Harish-Chandra μ-function, the GLₙ normalized intertwining estimates of §2.3a, continuation and functional equations, and the local–global factorization with M(w,λ)*=M(w⁻¹,−conj(wλ)). Consume §§3.1–3.4 for Arthur truncation and §§3.5–3.6 for the Maass–Selberg relations. Consume §§4.1–4.5 for the symmetric associate parameter fields, the unitary Eisenstein spectral map onto L²([G]¹), the residual spectrum and finite multiplicity in the discrete spectrum, and §7.1a for the finite-place Luo–Rudnick–Sarnak bound for unitary cuspidal representations of GL_m. Consume §§6.1–6.3 for the real invariant and operator Paley–Wiener theorems and Arthur's multipliers of compactly supported W-invariant distributions, and §6.4 for the compact-test kernels with `K_f(x,y)=Σ_{γ∈G(F)}f(x⁻¹γy)` and the parabolic kernels `K_{P,f}`.
+Consume §0.9 for the trace-norm bound `‖BC‖₁≤‖B‖_HS‖C‖_HS` of a product of two Hilbert–Schmidt operators, §0.11 for nuclear Fréchet and strict LF test spaces and bounded sets in strict LF limits, §0.12 for quasi-complete vector integration and summation, §0.13 for the nuclear function-space kernel theorem, §0.14 for vector-valued Schwartz spaces, and §0.15 for meromorphic operator families, whose weak-to-strong criterion under one common denominator, barrelled source, quasi-complete target and locally bounded regularized maps is used here with denominator 1 for holomorphic families. Consume §0.50 for restricted tensor factorization. Consume §1.1 for the normalized induced families, unitary on the imaginary axis, whose smooth compact-picture topology, for a finite sum of inducing constituents at fixed finite level, agrees with the Sobolev topology of the unitary realization, §1.5 for the finite Weyl constant-term formula, §§1.6–1.8 for Paley–Wiener pseudo-Eisenstein series, their square-integrability and the Langlands inner-product formula, and §§1.9–1.10 for cuspidal data, the Weyl-associate classes χ of pairs (P,σ) with σ occurring in L²_cusp([M_P]¹), and the orthogonal decomposition L²([G]¹)=⊕̂_χL²_χ. Consume §§2.1–2.5 for local and global intertwining operators, the Harish-Chandra μ-function, the GLₙ normalized intertwining estimates of §2.3a, continuation and functional equations, and the local–global factorization with M(w,λ)*=M(w⁻¹,−conj(wλ)). Consume §§3.1–3.4 for Arthur truncation and §§3.5–3.6 for the Maass–Selberg relations. Consume §§4.1–4.5 for the symmetric associate parameter fields, the unitary Eisenstein spectral map onto L²([G]¹), the residual spectrum and finite multiplicity in the discrete spectrum, and §7.1a for the finite-place Luo–Rudnick–Sarnak bound for unitary cuspidal representations of GL_m. Consume §§6.1–6.3 for the real invariant and operator Paley–Wiener theorems and Arthur's multipliers of compactly supported W-invariant distributions, and §6.4 for the compact-test kernels with `K_f(x,y)=Σ_{γ∈G(F)}f(x⁻¹γy)` and the parabolic kernels `K_{P,f}`.
 
 These statements use G(𝔸)¹, equivalently the trivial A_G(ℝ)⁰-character, and compactly supported tests. Section 2.15a transports the cuspidal-data statements to [G] and to a fixed unitary character of the split centre, preserving quotient measures; §§3.8 and 3.10 extend the kernels to support components and to Schwartz tests. Compact Paley–Wiener multipliers alone are not the rapid-symbol multiplier input, which is §1.2a.
 
@@ -1688,19 +1690,15 @@ Consume Layer 6, §6.1 (P6), for ellipticity of differential operators and their
 
 ### From TauCetiRoadmap.OperatorTheory and NoncommutativeGeometry
 
-Consume OperatorTheory/SelfAdjointSpectralTheory Parts A–E for spectral measures and unbounded self-adjoint calculus, OperatorTheory/OperatorIdeals OI-B32–OI-B41 and OI-B84 for Hilbert–Schmidt ideals and Part C for their column realization, and the Hilbert–Schmidt composition supplement below. Consume NoncommutativeGeometry N1 for the completed projective tensor, its dense algebraic image, functoriality and complete-target universal property. These generic inputs are used by the automorphic nuclear inclusions and tensor comparisons.
+Consume OperatorTheory/SelfAdjointSpectralTheory Parts A–E for spectral measures and unbounded self-adjoint calculus, OperatorTheory/OperatorIdeals OI-B32–OI-B41 and OI-B84 for Hilbert–Schmidt ideals and Part C for their column realization. Consume NoncommutativeGeometry N1 for the completed projective tensor, its dense algebraic image, functoriality and complete-target universal property. These generic inputs are used by the automorphic nuclear inclusions and tensor comparisons.
 
 ### From TauCetiRoadmap.VonNeumannAlgebras
 
 Consume V4.Core for the Hilbert–Schmidt product pairing and complex trace, with OperatorTheory/OperatorIdeals OI-B29–OI-B41 for the ideal carriers.
 
-What VonNeumannAlgebras must provide (gap:hilbert-schmidt-nuclear-composition): Supply the trace-class and Banach-nuclear factorization of a composite of two Hilbert–Schmidt maps between complete complex Hilbert spaces, with nuclear norm bounded by the product of the two Hilbert–Schmidt norms and compatibility with the locally convex nuclear-map convention. Use BanachSpaceTheory B4's nuclear/trace-class identification for the norm comparison.
-
-The section contract is V4.Core, Hilbert–Schmidt pairings and trace-class comparison.
-
 ### From TauCetiRoadmap.BanachSpaceTheory
 
-Consume B4, **Approximation and Banach tensor products**, for the quotient-norm nuclear Banach-operator carrier, its absolutely summable rank-one expansions and its isometric identification with the trace-class gauge on complete Hilbert pairs. The Hilbert–Schmidt composite in the preceding contract uses this identification; §2.8 applies the resulting nuclear map separately at each Banach seminorm completion.
+Consume B4, **Approximation and Banach tensor products**, for the quotient-norm nuclear Banach-operator carrier, its ideal inequality, its absolutely summable rank-one expansions and its isometric identification with the trace-class gauge on complete Hilbert pairs. Section 2.8 uses this identification for a composite of two Hilbert–Schmidt maps and applies the resulting nuclear map separately at each Banach seminorm completion.
 
 ### From TauCetiRoadmap.LocallyConvexDuality
 
