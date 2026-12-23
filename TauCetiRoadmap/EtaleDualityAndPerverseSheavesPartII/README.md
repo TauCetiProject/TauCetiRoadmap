@@ -58,7 +58,7 @@ Its interface consists of the following facts.
 
 - For a flat S′ → S with S′ locally noetherian, X ↦ (X ×_S S′)_red defines a functor alt/S → alt/S′ (ILO II 1.2.3).
 
-- The predicate of maximal ℓ′-finiteness of a morphism, stable under base change in alt (ILO II 1.2.7) and composition.
+- The predicate of maximal ℓ′-finiteness of a morphism. It is stable under base change in alt (ILO II 1.2.7). The composite g ∘ f of maximally ℓ′-finite morphisms f : X → Y and g : Y → Z is maximally ℓ′-finite when f is maximally dominant and every maximal point of Y lies in the image of f; for morphisms of alt/S, which are maximally dominant (ILO II 1.1.10), this covers every surjective f. Neither hypothesis can be dropped (last two checks).
 
 - For reduced maximally dominant U of finite type over S, every S-map U → T factors uniquely through T^md → T. This gives the fibre-product universal property after applying md to an ordinary product of objects of alt/S.
 
@@ -77,6 +77,10 @@ A proof route is as follows. Define the subcategory and the functor T ↦ T^md o
 - For integral schemes X and S and a proper surjective morphism X → S, X is an object of alt/S exactly when X → S is an alteration (AdicCoefficientsAndComparisonsPartII §PA.0.3).
 
 - For S = Spec k, T = 𝔸¹_k has T^md = T but is not in alt/S: its generic field k(t) is not finite over k. Taking the md part does not impose generic finiteness.
+
+- For ℓ = 2, the inclusion Spec ℚ(i) → Spec ℚ ⊔ Spec ℚ(i) and the structure map Spec ℚ ⊔ Spec ℚ(i) → Spec ℚ are maximally 2′-finite morphisms of alt/Spec ℚ, and their composite Spec ℚ(i) → Spec ℚ is not: the only point above the maximal point of Spec ℚ has degree 2. The inclusion misses the maximal point Spec ℚ of its target.
+
+- For Z = 𝔸²_k, Y = Bl_0 𝔸² with ξ the generic point of the exceptional divisor, and X = Spec κ(ξ) ⊔ Y, the evident map X → Y and the blow-up Y → Z are maximally finite, and their composite is not: the maximal point Spec κ(ξ) of X maps to the origin, with residue extension κ(ξ)/k, which is not finite. The map X → Y is not maximally dominant.
 
 ### 0.2 The topology of ℓ′-alterations
 
