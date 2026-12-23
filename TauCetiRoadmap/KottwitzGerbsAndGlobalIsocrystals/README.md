@@ -85,7 +85,7 @@ finitely generated submodules `Y ⊆ X` stable under `Gal(K/F)`.
 
 A Galois gerb for `K/F` bound by `D_X` is a group extension `1 → D_X(K) → E → Gal(K/F) → 1` that
 induces the Galois action on `D_X(K)` in the sense of Tau Ceti's `GroupExtension.InducesAction`
-(Kottwitz 2014, §2.2, (2.1), p. 7). For a normalized factor set
+(Kottwitz 2014, §2.2, (2.1), p. 7, after Langlands–Rapoport 1987). For a normalized factor set
 `α : Gal(K/F)² → D_X(K)` define the gerb `E_α` as the Tau Ceti extension of the factor set
 (`gerbOfFactorSet`). Tau Ceti's `TauCeti.GroupExtension.exists_factorSet` shows that every gerb is
 isomorphic to some `E_α`; the class of the gerb in `H²(Gal(K/F), D_X(K))` is the class of `α`. For
@@ -355,13 +355,13 @@ weights the orbit of `λ`, and that `End(S_λ)` is a central division algebra ov
 invariant at each place `w` of `F_λ` is `−λ_w mod ℤ`, with `λ_w` relative to `(F_λ)_w`; for
 `w | u`, `loc_u S_λ` has the slope `λ_w/[(F_λ)_w:F_u]` relative to `F_u`. Hence its class in
 `Br(F_λ)` is the image of `−λ` under `Br~(F_λ) → Br(F_λ)`. Prove `rank S_λ = [F_λ:F]·d`, where `d`
-is the degree of `End(S_λ)`, and that `d` is the order of its class. For number fields this
-statement is derived here by the route below. The category with its localization functors is in
-Scholze 2018, Construction 9.3; Drinfeld's theorem is the matching statement for global function
-fields (Iakovenko 2022, Theorem 11.1, p. 32; §8.2). Route: for `λ ∈ X(K)`,
-`V ↦ V_λ` is an equivalence from the representations of `E(K/F)` with weights in the orbit of `λ`
-to the modules over the crossed product algebra of `K/F_λ` with factor set `λ(α(K/F))`. Its class
-is `λ_*α₃(K/F_λ)` (Lemma 6.4 of §3.1), with local invariants `λ_w` by §5.1 (Kottwitz 2014,
+is the degree of `End(S_λ)`, and that `d` is the order of its class. For number fields the
+route below gives this statement from the published results of the earlier sections. The category
+with its localization functors is in Scholze 2018, Construction 9.3; Drinfeld's theorem is the
+matching statement for global function fields (Iakovenko 2022, Theorem 11.1, p. 32; §8.2). Route:
+for `λ ∈ X(K)`, `V ↦ V_λ` is an equivalence from the representations of `E(K/F)` with weights in the
+orbit of `λ` to the modules over the crossed product algebra of `K/F_λ` with factor set `λ(α(K/F))`.
+Its class is `λ_*α₃(K/F_λ)` (Lemma 6.4 of §3.1), with local invariants `λ_w` by §5.1 (Kottwitz 2014,
 (7.6), p. 32); `End(S_λ)` is the opposite of its division algebra, and a cyclic extension of `F_λ`
 with prescribed local degrees splits it.
 *Needs:* §3.1; §5.1; §5.3; ClassFieldTheory §10.1; ArithmeticGaloisDuality §R02.4.7;
@@ -403,10 +403,11 @@ topology of discrete groups. Let `ξ_{K,S} ∈ H²(Γ, D_{K,S}(F̄))` be the ima
   image `ξ_{K,S}` for all `(K,S)` (Kaletha–Taïbi 2018, §3.8, p. 23; Iakovenko 2022, (10.5), p. 29).
 
 The limit gerb `E_F` is an extension `1 → D_F(F̄) → E_F → Γ → 1` of topological groups with class
-`ξ_F`. It is unique up to isomorphism. The isomorphism is not unique up to conjugation by `D_F(F̄)`:
-the obstruction is `H¹(Γ, D_F(F̄)) = lim¹ D_{K,S}(F)`. This group is uncountable for `F`
-nonarchimedean (Kaletha–Taïbi 2018, Lemma 3.6.4, p. 22), and it is not zero for `F` a number field
-(Iakovenko 2022, §4.7, p. 16, stated there without proof).
+`ξ_F`. It is unique up to isomorphism. Two isomorphisms can differ by more than conjugation by
+`D_F(F̄)`: the obstruction is `H¹(Γ, D_F(F̄)) = lim¹ D_{K,S}(F)`, with `D_K` in place of `D_{K,S}`
+for `F` local. This group is zero for `F = ℝ` and `F = ℂ`. It is uncountable for `F` nonarchimedean
+(Kaletha–Taïbi 2018, Lemma 3.6.4, p. 22), and it is not zero for `F` a number field (Iakovenko 2022,
+§4.7, p. 16, stated there without proof).
 *Needs:* §§3.1–3.3; §1.3; Tau Ceti `TauCeti.ModuleTower.lim`, `TauCeti.ModuleTower.limOne`,
 `TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`; ArithmeticGaloisDuality §R02.1.2 (the
 case of finite modules, as a model of the proof) and §R02.1.5 (continuous extensions).
@@ -571,7 +572,8 @@ CM field `K`, Galois over `ℚ`, let `W^K` be the group of the elements of `W` w
   division algebra over `ℚ(π)` with invariant `−s_w(π)[ℚ(π)_w:ℚ_p]` at `w | p`, `m/2` at a real
   place, and `0` at the other places (from §5.4).
 
-*Needs:* §5.4; §6.1; §6.2; CurvesOverFiniteFields §1.1 (Weil numbers of weight one).
+*Needs:* §5.4; §6.1; §6.2; ClassFieldTheory §10.1 (Brauer sequence); CurvesOverFiniteFields §1.1
+(Weil numbers of weight one).
 
 **Checks.**
 - (inert prime) `K = ℚ(i)`, `p = 3`: one place `v` of `K` over `3`, `K_v = ℚ_9`, `K⁺_w = ℚ_3`. The
@@ -612,7 +614,7 @@ is the group of locally constant functions `Γ → ℚ/ℤ`. Let `φ : u → D_F
   `H¹(F, Z(G)) → H¹(F, Z(G'))` is bijective. For `Z` finite, `H¹(u → W, Z → G) → H¹(u → W, Z → G')`
   is bijective (Kaletha 2018b, Definition 5.1, p. 17, Corollary 5.3, p. 18, Fact 5.8, p. 20).
 
-*Needs:* §3.3; §4.1; §6.1; LanglandsParametersAndPacketsDictionary §§1.3 and 1.6–1.8;
+*Needs:* §3.3; §4.1; §§6.1–6.2; LanglandsParametersAndPacketsDictionary §§1.3 and 1.6–1.8;
 BunGAndNewtonStrata §1.18.
 
 **Checks.**
@@ -651,7 +653,8 @@ ring of `S`-integers. Prove:
   that are supported on `Ṡ` and killed by the norm, and these elements represent every class in
   `Ĥ^{-1}(Gal(E/F), A^∨[S_E]_0)` (Kaletha 2018a, Lemma 3.3.2, p. 26);
 - for `Z = P_{E,Ṡ,N}` the identity gives a class `ξ_{E,Ṡ,N} ∈ H²(Γ_S, P_{E,Ṡ,N}(O_S))`. For `E ⊆ K`,
-  `S ⊆ S'` and `Ṡ ⊆ (Ṡ')_E` let `M_{E,Ṡ,N} → M_{K,Ṡ',N}` send `f` to the function with the value
+  `S ⊆ S'` and `Ṡ ⊆ (Ṡ')_E`, where `(Ṡ')_E` is the set of the restrictions to `E` of the places in
+  `Ṡ'`, let `M_{E,Ṡ,N} → M_{K,Ṡ',N}` send `f` to the function with the value
   `f(σ|_E, u|_E)` at `(σ,u)` if `u ∈ S_K` and `σ^{-1}u ∈ Ṡ'`, and `0` otherwise ((3.7), p. 28). For
   these maps and the inclusions in `N` the classes are compatible (Kaletha 2018a, §3.3, pp. 27–28,
   and Lemma 3.3.5, p. 28).
@@ -997,7 +1000,8 @@ local-global principle for `H²(F, D_F)`, the fibre functors of `Isoc_F`, and th
 numbers with its gerb; Kaletha's global group `P`, its canonical class and gerb, the sets
 `H¹(P → E^{rig}, Z → G)` with localization, duality and the realization of inner forms, the
 comparison of rigid gerbs with Kottwitz's gerbs at the local and global level, and compatible Tate
-cocycles; and the comparison of `Isoc_F` with Drinfeld's `φ`-spaces over a global function field.
+cocycles; and, over a global function field, the analogues of Layers 1–6 and the comparison of
+`Isoc_F` with Drinfeld's `φ`-spaces.
 
 It does not own Galois gerbs with nonabelian linear algebraic kernel and the general theory of
 pro-gerbs (SchemeAndStackFoundations §1.25); the classification of group extensions by factor sets
@@ -1117,7 +1121,7 @@ Each source is cited by section or number and page of the version named here.
 - R. E. Kottwitz and D. Shelstad, *Foundations of twisted endoscopy*, Astérisque 255 (1999). Cited
   through Kaletha 2018a, §3.5, pp. 37–41.
 - R. P. Langlands and M. Rapoport, *Shimuravarietäten und Gerben*, J. reine angew. Math. 378 (1987),
-  113–220. Cited through Kottwitz 2014, §1.2, p. 3.
+  113–220. Cited through Kottwitz 2014, §2.1, p. 7.
 - J. S. Milne, *Gerbes and abelian motives*, arXiv:math/0301304 (2003),
   [arXiv:math/0301304](https://arxiv.org/abs/math/0301304). Cited through Iakovenko 2022, §14.1, p.
   42.
