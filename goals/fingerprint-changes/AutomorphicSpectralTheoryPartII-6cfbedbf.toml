@@ -1,7 +1,55 @@
 [[section]]
 key = "AutomorphicSpectralTheoryPartII.0.10"
 from_fp = "d86ecf87eac2"
-to_fp = "7d11f07450da"
+to_fp = "11c1bdb36733"
 fp_rule = 1
 kind = "strengthened"
 note = "the additive strip estimates are stated for a fixed W-invariant Euclidean norm in place of an arbitrary Euclidean norm, for which they are false; the section now also requires the form that holds for any norm and the counterexample"
+
+[[section]]
+key = "AutomorphicSpectralTheoryPartII.2.8"
+from_fp = "ecbec2d63a44"
+to_fp = "e3a6c03ade4f"
+fp_rule = 1
+kind = "strengthened"
+note = "the nuclear composite of two Hilbert–Schmidt inclusions is derived from AutomorphicSpectralTheory 0.9 and BanachSpaceTheory B4 in place of the supplier item hilbert-schmidt-nuclear-composition, which leaves Needs (supplier replaced)"
+
+[[section]]
+key = "AutomorphicSpectralTheoryPartII.1.2"
+from_fp = "368d23084a80"
+to_fp = "89cb80f2afd5"
+fp_rule = 1
+kind = "editorial"
+note = "Needs writes its AutomorphicFormsOnReductiveGroups sections under one section sign; same sections; statements unchanged."
+
+[[section]]
+key = "AutomorphicSpectralTheoryPartII.Layer2"
+from_fp = "bd339ffc48d1"
+to_fp = "764e49411820"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 2 Dependencies gain AutomorphicSpectralTheory 0.9, which 2.8 uses; nothing is removed."
+
+[[section]]
+key = "AutomorphicSpectralTheoryPartII.Layer3"
+from_fp = "e37f7358e618"
+to_fp = "200f346f3f15"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 3 Dependencies write the AutomorphicLFunctionsAndLocalFactors sections with the section sign; same suppliers."
+
+[[section]]
+key = "AutomorphicSpectralTheoryPartII.Layer5"
+from_fp = "28828789a0bb"
+to_fp = "8210a9a0d341"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 5 Dependencies write the AutomorphicLFunctionsAndLocalFactors sections with the section sign; same suppliers."
+
+[[roadmap]]
+roadmap = "AutomorphicSpectralTheoryPartII"
+kind = "editorial"
+fp_rule = 1
+sections = 38
+digest = "9ada0d0b6cba7041d6f00afe50e83f78982707ebab013e7f4a84911336213840"
+note = "Layer Dependencies only: Layer 2 gains AutomorphicSpectralTheory 0.9 for 2.8, and Layers 3 and 5 write AutomorphicLFunctionsAndLocalFactors sections with the section sign; the text of these sections is unchanged."
