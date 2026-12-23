@@ -30,6 +30,31 @@ connected reductive group over a number field, and a family of local classes is 
 if one sum of invariants vanishes. Over a global function field `Isoc_F` is Drinfeld's category of
 isoshtukas.
 
+**Why Layers 6 and 8 need Iakovenko 2022.** Kottwitz defines `B(F,G)` by algebraic cocycles at
+finite levels. He mentions the Tannakian category of a gerb but does not pursue that point of view
+(Kottwitz 2014, §2.2, p. 7), and for a global field he gives no interpretation of `B(F,G)` by tensor
+functors, not even for `G = GL_n` (Iakovenko 2022, p. 3). So Kottwitz's paper gives the
+constructions of Layers 1–5, and the theorems about `Isoc_F` as a tensor category over a global
+field need a second source:
+
+- (meaning of `B(F,G)`, §6.3) `B(F,G)` classifies the exact tensor functors `Rep(G) → Isoc_F`. Over
+  a nonarchimedean local field of characteristic zero this is Kottwitz's theorem on isocrystals with
+  `G`-structure; over a global field it is Iakovenko's Proposition 6.1. Without it the category `Isoc_F` and the set
+  `B(F,G)` have no stated relation for general `G`;
+- (local-global principle, §6.4) the limit gerb is determined by its localizations. It is one of the
+  main steps in the comparison with isoshtukas (Iakovenko 2022, p. 4);
+- (fibre functors, §6.5) `Isoc_F` is defined by a gerb and comes with no fibre functor over `F`. The
+  theorem gives one over an explicit extension, for `F = ℚ` over `ℚ^{cyc}`;
+- (function fields, §§8.2–8.3) Kottwitz's construction also covers global function fields. That the
+  category it gives is Drinfeld's category of isoshtukas, and that `B(F,G)` classifies isoshtukas
+  with `G`-structure, are Iakovenko's Theorems 12.1 and 12.2. They connect Layers 1–6 with the
+  objects that Drinfeld introduced for the Langlands correspondence over function fields.
+
+Scholze's ICM lecture explains the interest of `Isoc_ℚ` (Scholze 2018, §9, as reported in Iakovenko
+2022, p. 3): it is an analogue of the category of isoshtukas, and he conjectures a Weil cohomology
+theory for varieties over `𝔽̄_p` with values in it. The conjecture is a motivation and not a target.
+Layer 7 needs only §§6.1–6.2 of Layer 6.
+
 The roadmap builds on SchemeAndStackFoundations (Galois descent and Galois gerbs with a linear
 algebraic kernel), on ClassFieldTheory and EndoscopicTransferAndUnitaryTraceComparison (fundamental
 classes and Tate–Nakayama isomorphisms), and on VectorBundlesAndIsocrystals and
