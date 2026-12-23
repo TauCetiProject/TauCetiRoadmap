@@ -146,6 +146,7 @@ body:
         - BrauerOvalsAndMinimalGersgorinSets
         - BreuilKisinModules
         - BridgelandStability
+        - BrownianSnake
         - BunGAndNewtonStrata
         - CATZeroSpaces
         - CFSGBasicProperties
@@ -265,6 +266,7 @@ body:
         - DGFloerPartII
         - DeRhamCohomologyAndDuality
         - DecisionTreeComplexity
+        - DecompositionGroupsOfNumberFields
         - DecoratedRadoGroups
         - DefectOfValuedFields
         - DeformationAndDerivedPatchingAlgebra

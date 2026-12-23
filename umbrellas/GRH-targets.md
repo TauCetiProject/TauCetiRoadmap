@@ -3119,10 +3119,10 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `RigidAnalyticGeometry.8.3` — §8.3 The image of the rigid–adic functor (fp: f046baad9d12; needs: RigidAnalyticGeometry.5.1, RigidAnalyticGeometry.5.2, RigidAnalyticGeometry.5.3, RigidAnalyticGeometry.6.2, RigidAnalyticGeometry.8.2)
 
 ## ScatteringDiagrams
-- [ ] `ScatteringDiagrams.0.1` — §0.1 Positive degree data (fp: ba055358e243; needs: none)
-- [ ] `ScatteringDiagrams.0.2` — §0.2 Graded Lie algebras and truncations (fp: 8ba8cb5b0e86; needs: ScatteringDiagrams.0.1)
-- [ ] `ScatteringDiagrams.0.3` — §0.3 Filtered algebras and their completions (fp: d0f9abcd918a; needs: none)
-- [ ] `ScatteringDiagrams.0.4` — §0.4 Algebraic exponential groups (fp: 6a4ab706fcdc; needs: ScatteringDiagrams.0.2, ScatteringDiagrams.0.3)
+- [ ] `ScatteringDiagrams.0.1` — §0.1 Positive degree data (fp: 1afeed36b409; needs: none)
+- [ ] `ScatteringDiagrams.0.2` — §0.2 Graded Lie algebras and truncations (fp: 5b1246fe7a00; needs: ScatteringDiagrams.0.1)
+- [ ] `ScatteringDiagrams.0.3` — §0.3 Filtered algebras and their completions (fp: 702135827782; needs: none)
+- [ ] `ScatteringDiagrams.0.4` — §0.4 Algebraic exponential groups (fp: 828d2d45a7d1; needs: ScatteringDiagrams.0.2, ScatteringDiagrams.0.3)
 
 ## SchemeAndStackFoundations
 - [ ] `SchemeAndStackFoundations.0.1` — §0.1 Quasi-coherent algebras as sheaves of algebras, and direct-image algebras (fp: e8939e839d47; needs: none)
