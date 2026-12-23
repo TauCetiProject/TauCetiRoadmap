@@ -35,8 +35,11 @@ Neighbours:
   their comparison, the notion of a hyperbolic group, quasi-isometries, quasi-geodesics, word
   metrics with their Cayley-graph distance, and metrically proper and cobounded actions;
   **QuasiIsometries** supplies the Milnor–Schwarz lemma.
-- **OptimalTransport** plans the geodesic segments and geodesic spaces that Tau Ceti has; slim
-  triangles are stated with them.
+- **HopfRinow**, a completed roadmap, owns in its Layer 4 the geodesic segments and geodesic
+  spaces that Tau Ceti has; slim triangles are stated with them.
+- **PolyhedralAndCubicalComplexesDictionary** owns cube complexes, those of dimension at most one
+  being the metric realisations of graphs with unit edges; *Scope and ownership* says how the
+  realization of §2.1 relates to them.
 - **DehnFunctions** supplies area, the Dehn function, presentations by short relators and the
   equivalence between a recursive Dehn function and a decidable word problem.
 - **FuchsianOrbifolds** owns discrete groups acting on the upper half-plane and Poincaré's polygon
@@ -386,7 +389,7 @@ conditions on the action written out as hypotheses, in the words of the cobounde
 proper actions of CoarseGeometryOfGroupsDictionary §§2.1 and 2.2.
 
 *Needs:* §§3.2, 4.1; CoarseGeometryOfGroupsDictionary §§1.2, 1.4, 2.1, 2.2;
-QuasiIsometries §§4.3, 5.2.
+QuasiIsometries §§2.2, 4.3, 5.2.
 
 **Checks.**
 
@@ -437,7 +440,7 @@ FuchsianOrbifolds §2.3, and is not a target here.
 ### Dependencies
 
 Layers 1–3; CoarseGeometryOfGroupsDictionary §§1.2, 1.4, 2.1, 2.2, 3.1, 4.1;
-QuasiIsometries §§4.3, 5.2, 5.3.
+QuasiIsometries §§2.2, 4.3, 5.2, 5.3.
 
 ## Layer 5: local geodesics and Dehn's algorithm
 
@@ -600,7 +603,6 @@ Layers 1–5; CoarseGeometryOfGroupsDictionary §§1.2, 1.4.
 - **RightAngledArtinGroups** and **ThompsonGroupF**: the criterion of §6.2 for a group not to be
   hyperbolic; RightAngledArtinGroups also uses the free groups of §4.3. **LamplighterGroups**:
   finite presentability (§5.3).
-- A roadmap on the Gromov boundary would build on Layers 1–3.
 
 ## Scope and ownership
 
@@ -623,7 +625,16 @@ Layers 1–5; CoarseGeometryOfGroupsDictionary §§1.2, 1.4.
   hyperbolic group and the hyperbolicity of finite groups (its §§3.1, 3.3, 4.1). Quasi-isometric
   embeddings and quasi-isometries, quasi-geodesics, word metrics with their Cayley-graph distance
   and change of generators, quasi-isometry of finitely generated groups, metrically proper and
-  cobounded actions.
+  cobounded actions. The Gromov boundary and the action of a hyperbolic group on it (its §§3.2,
+  4.3), quasiconvex subgroups (its §4.2) and relatively hyperbolic groups (its §6.2), none of
+  which is used here.
+- **Left to PolyhedralAndCubicalComplexesDictionary.** The cube complex of dimension at most one
+  given by a Serre graph (its §4.1), with the string pseudometric (its §2.2) and its values on
+  vertices (its §7.3). For a connected simple graph the realization of §2.1 is isometric to it.
+  §2.1 gives the metric by an explicit formula and proves what those sections do not prove: that
+  it is a metric, geodesicity in the sense of Tau Ceti, the distance `1/2` to the vertices,
+  properness exactly for locally finite graphs, and the action of graph automorphisms. The later
+  layers use the realization of §2.1.
 - **Left to QuasiIsometries.** The Milnor–Schwarz lemma, the quasi-isometries given by subgroups
   of finite index and by finite kernels, and the quasi-isometry of `ℤⁿ` with Euclidean space.
 - **Left to DehnFunctions.** Area, Dehn functions, their invariance, and the equivalence between
@@ -632,12 +643,11 @@ Layers 1–5; CoarseGeometryOfGroupsDictionary §§1.2, 1.4.
   Poincaré's theorem, hence the realization of surface groups.
 - **Left to CATZeroSpaces.** Comparison geometry; no comparison with `CAT(-1)` spaces is made
   here.
-- **Not in scope.** The Gromov boundary and the action of a hyperbolic group on it; the
-  converse to §5.3, that a finitely presented group with a linear, or subquadratic, Dehn function
-  is hyperbolic; thin triangles, insize and the divergence of geodesics; quasi-hyperbolicity of
-  coarsely geodesic spaces as a separate notion; finiteness of the number of conjugacy classes of
-  elements of finite order, and the Rips complex; the conjugacy problem; small cancellation
-  theory; relatively hyperbolic groups; hyperbolicity of random groups.
+- **Not in scope.** The converse to §5.3, that a finitely presented group with a linear, or
+  subquadratic, Dehn function is hyperbolic; thin triangles, insize and the divergence of
+  geodesics; quasi-hyperbolicity of coarsely geodesic spaces as a separate notion; finiteness of
+  the number of conjugacy classes of elements of finite order, and the Rips complex; the conjugacy
+  problem; small cancellation theory; hyperbolicity of random groups.
 
 ## Exact supplier contracts
 
@@ -702,8 +712,9 @@ Layers 1–5; CoarseGeometryOfGroupsDictionary §§1.2, 1.4.
 
 ### From other roadmaps
 
-- **QuasiIsometries**: §4.3 (the Milnor–Schwarz lemma), §5.2 (finite index and finite kernels),
-  §5.3 (`ℤⁿ` and Euclidean space). The logarithmic spiral of §2.3 is cited in a Check.
+- **QuasiIsometries**: §2.2 (a geodesic space is coarsely geodesic, as §4.3 asks), §4.3 (the
+  Milnor–Schwarz lemma), §5.2 (finite index and finite kernels), §5.3 (`ℤⁿ` and Euclidean
+  space). The logarithmic spiral of §2.3 is cited in a Check.
 - **DehnFunctions**: §1.1 (`area`, `symmRel`), §1.2 (`dehn`), §3.1 (`Group.IsDehnFunction`), §3.2
   (`presentationOfNormLE`), §6.2 (the word problem). §5.3 and §5.4 are cited in Checks.
 
