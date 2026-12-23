@@ -868,15 +868,24 @@ injectivity criterion, including stabilizer stability and the open-neighbourhood
 
 The restricted orbit relation *MulAction.subsetOrbitRel* of `H` on `W` is
 `x ~ y ↔ ∃ h ∈ H, h • x = y`; it does not require `W` to be invariant.
-*finite_quotient_chart* applies the stabilizer of the selected point, with the
-G-clean neighbourhood of its image and the given open set containing its closure.
-It identifies the quotient of their intersection with the quotient of its union
-of translates, and gives the open map to the larger stabilizer quotient, with
-both maps specified on point classes ([HJ] Theorem 5.3, pp. 28–29).
+*finite_quotient_chart* takes a continuous `G`-equivariant map `f` from `X`, on which `G`
+acts by homeomorphisms, to a second `G`-space, a point `x`, a `G`-clean neighbourhood `U` of
+`f x` and an open `V ⊆ X`; in its use `V` contains the closure of `x`. It applies the
+stabilizer `H` of the image `f x` to `W = f⁻¹(U) ∩ V`. It identifies the quotient of `W` by
+the restricted orbit relation of `H` with the quotient of the union of translates `⋃_g g • W`
+by `G`, and gives the injective open map to the quotient of `V` by the restricted orbit
+relation of `H`, with both maps specified on point classes ([HJ] Theorem 5.3, pp. 28–29).
+The stabilizer of `x` is contained in `H`. When the two are equal and `V` is a neighbourhood
+of `x` stable under them, `W` is `G`-clean at `x` and `H` is the stabilizer of the selected
+point; this is the case of P8.16.
 
 **Checks.** *subsetOrbitRel_trivial* gives equality for the trivial subgroup,
 *subsetOrbitRel_empty* gives an empty quotient, and *subsetOrbitRel_two*
 gives a singleton quotient for the transitive permutation action on two points.
+*finite_quotient_chart_two* (negative control) takes that action on two discrete points,
+`f` the map to one point and `x` one of the two points: the whole target is clean at `f x`
+and `W` is both points, its quotient by the stabilizer of `x`, which is trivial, has two
+points, and its quotient by `G` has one. The stabilizer of `x` cannot replace that of `f x`.
 
 Lean: `MulAction.IsGClean`, a structure whose fields `isOpen`, `mem`, `smul_eq` and
 `disjoint_smul` are the four conditions (so `MulAction.IsGClean.smul_eq` and

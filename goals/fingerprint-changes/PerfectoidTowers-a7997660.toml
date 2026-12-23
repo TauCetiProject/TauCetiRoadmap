@@ -1,0 +1,7 @@
+[[section]]
+key = "PerfectoidTowers.P8.13"
+from_fp = "f37d48c7f77e"
+to_fp = "b778c4a3e52c"
+fp_rule = 1
+kind = "strengthened"
+note = "the topological finite quotient chart is stated with the stabilizer of the image point in place of the stabilizer of the selected point, for which it is false, and the section now requires the comparison of the two stabilizers and a two-point negative control"
