@@ -123,10 +123,16 @@ and all interior vertices have the standard four-half-edge local model.
 First prove the closed Matveev–Piergallini special-skeleton target as
 formulated in Turaev–Virelizier §7.4: special skeletons of the same
 connected closed 3-manifold, with the same number of complementary balls
-and at least two vertices each, are connected by the 2↔3 moves on their
-underlying special polyhedra. Their proof invokes Matveev, Theorem 1.2.5;
-the target here is that stated special-skeleton consequence, not an
-identification of all hypotheses of the standalone book theorem. The reduction uses
+and at least two vertices each, are connected by 2↔3 moves performed on
+the embedded skeletons in the manifold, with the final skeleton carried
+to the second by an ambient isotopy of the manifold. Thus the concluding
+homeomorphism is orientation-preserving and isotopic to the identity, not
+merely an abstract homeomorphism of the underlying special polyhedra.
+Turaev–Virelizier's proof invokes Matveev, Theorem 1.2.5, but its wording
+does not by itself establish this ambient conclusion. Prove the stronger
+embedded target here; do not infer it from the cited passage or claim that
+the hypotheses of the standalone book theorem have been checked. The
+reduction uses
 bubble moves to equalize complementary-ball counts and ensure two
 vertices before applying this theorem. For disconnected manifolds,
 apply this target separately in each component, equalizing the number
@@ -139,14 +145,18 @@ manifold. Retain the collapse and boundary-cylinder identifications,
 using the frame construction to relate them to the relative skeletons
 above. Prove the imported collar-connectivity target: any two collar
 2-skeletons are related by Matveev, lune and bubble moves, and their
-inverses, through collar 2-skeletons (Turaev–Viro 1992, Corollary 6.4.C,
+inverses, through collar 2-skeletons embedded in M, with the final model
+ambient isotopic to the second relative to the boundary and with the
+chosen collar fixed pointwise (Turaev–Viro 1992, Corollary 6.4.C,
 p.887; collar definitions and Theorem 6.4.B on p.886). Their simple
 graphs have trivalent singular vertices and may have vertexless circle
 components (§4.1, p.877); general valence-at-least-two boundary graphs
 are handled by the frame route.
 
 Then prove the relative special-skeleton target of Turaev–Virelizier
-§8.1: connectivity by MP and lune moves away from the boundary.
+§8.1: connectivity by MP and lune moves performed in M away from the
+boundary, ending at a skeleton ambient isotopic to the second relative
+to the boundary with the chosen collar fixed pointwise.
 Their MP family includes the bubble variant T₄″ of §7.4; it must not
 be replaced by the 2↔3 moves alone. Account for the original bubble
 moves and nonspecial intermediate collar 2-skeletons before reducing
@@ -177,7 +187,8 @@ with the orientation correction described there. Relative move
 completeness is a theorem target,
 not part of the definition of a formal skeleton quotient.
 
-*Needs:* AlgebraicTopology §6.3; DifferentialGeometry Layer 2, §5.1;
+*Needs:* AlgebraicTopology §6.3; DifferentialGeometry Layer 2 and
+DifferentialGeometry §5.1;
 GeometricTopology §§1.1, 1.3, 1.6–1.7, 11.1–11.3;
 Mathlib finite graphs and finite incidence data;
 Tau Ceti geometric simplicial realizations and PL structures.
@@ -229,7 +240,8 @@ assertion alone.
 Source: Turaev–Virelizier §5.2, formula (8), and §6.3, formula (9);
 Barrett–Westbury §§3 and 5, pp.9–10 and 19 of arXiv:hep-th/9311155v3.
 
-*Needs:* §§0.1–0.2; AlgebraicTopology §6.3; DifferentialGeometry Layer 2, §5.1;
+*Needs:* §§0.1–0.2; AlgebraicTopology §6.3; DifferentialGeometry Layer 2 and
+DifferentialGeometry §5.1;
 Mathlib finite sums, finite tensor contractions and
 integer powers in a field; Tau Ceti split simple decompositions.
 
@@ -332,7 +344,8 @@ maps. Track boundary dualities and normalization in this formula.
 Source: Turaev–Virelizier §§9.1–9.3, Theorem 9.1 and Lemma 9.2.
 
 *Needs:* §§0.1–0.2, 1.1–1.2; AlgebraicTopology §6.3;
-DifferentialGeometry Layer 2, §5.1; GeometricTopology §§1.1, 1.3, 1.6, 11.2–11.3;
+DifferentialGeometry Layer 2 and DifferentialGeometry §5.1;
+GeometricTopology §§1.1, 1.3, 1.6, 11.2–11.3;
 Mathlib linear maps, dual spaces and finite direct sums.
 
 **Check.** Boundary tensor dualization follows the incoming/outgoing
@@ -356,6 +369,13 @@ comparison. Construct a state space V_C(Σ) independent of a skeleton,
 with cone isomorphisms from every V(G). Handle universes and choices
 explicitly through a fixed small family of finite realized models or
 universe-shrink comparisons.
+
+The linear-algebra sanity check for a family of maps satisfying the
+composition law is recorded in `Suggested.lean` as `CylinderSystem`,
+`stateSpace`, `cylinder_idempotent`, `cylinder_eq_self`, `imageMap`,
+`imageEquiv`, `imageEquiv_apply` and `imageEquiv_trans`. These declarations
+model the image, its idempotence, the comparison maps between images and
+their coherence; they do not supply the geometric cylinder construction.
 
 Show every bordism map carries projector images to projector images
 and descends compatibly with all cone maps. An orientation-preserving
@@ -398,7 +418,7 @@ a general RT modular functor.
 Source: Turaev–Virelizier §§9.4–9.5; connected-sum and trace identities
 are consequences to construct from the stated bordism/gluing axioms.
 
-*Needs:* §§2.1–2.2; GeometricTopology §1.4;
+*Needs:* §§1.2, 2.1–2.2; GeometricTopology §1.4;
 Mathlib symmetric monoidal categories, finite-dimensional vector spaces
 and traces of linear maps.
 
@@ -422,8 +442,9 @@ dimension-invertibility hypotheses. Pivotal/spherical category
 definitions, generic PL realization, smooth/PL comparison and geometric
 collar gluing remain with their native suppliers.
 
-ReshetikhinTuraevSurgeryInvariants supplies a separate ribbon-category
-surgery theory with a different normalization. Comparison with RT of
+The separate ribbon-category surgery theory, with its different
+normalization, belongs to ReshetikhinTuraevSurgeryInvariants and is not
+used here. Comparison with RT of
 the Drinfeld center requires a center state-space/surgery comparison
 and is not asserted by this roadmap or inferred from equality of S/T
 data. General modular functors, extended TQFTs with corners, homotopy
