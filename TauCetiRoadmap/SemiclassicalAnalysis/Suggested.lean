@@ -211,9 +211,9 @@ theorem stationaryPhase_morseBott {d k : ℕ} {φ : E d × E k → ℝ} (hφ : C
 
 /-! ## Layer 7: WKB states and Bohr–Sommerfeld quasimodes -/
 
-/-- **7.2** The WKB identity for `−h²Δ + V` (Guillemin–Sternberg, §1.3; README §7.1, first
+/-- **7.1** The WKB identity for `−h²Δ + V`, for `h ≠ 0` (Guillemin–Sternberg, §1.3; README §7.1, first
 check): exact, with the eikonal term, the transport term and the remainder `−h²Δa`. -/
-theorem schrodinger_wkb (h : ℝ) (V : E n → ℝ) {φ : E n → ℝ} {a : E n → ℂ}
+theorem schrodinger_wkb {h : ℝ} (hh : h ≠ 0) (V : E n → ℝ) {φ : E n → ℝ} {a : E n → ℂ}
     (hφ : ContDiff ℝ 2 φ) (ha : ContDiff ℝ 2 a) (x : E n) :
     schrodinger h V (fun y => exp (I * φ y / h) * a y) x =
       exp (I * φ x / h) * (((‖gradient φ x‖ ^ 2 + V x : ℝ) : ℂ) * a x -
@@ -225,12 +225,13 @@ theorem schrodinger_wkb (h : ℝ) (V : E n → ℝ) {φ : E n → ℝ} {a : E n 
 /-- The classical action `∫_{V ≤ E} (E − V)^{1/2}` of a one-dimensional well. -/
 def wellAction (V : ℝ → ℝ) (En : ℝ) : ℝ := ∫ x in {x | V x ≤ En}, √(En - V x)
 
-/-- **7.6** One-dimensional Bohr–Sommerfeld quasimodes: in a window of regular energies, an energy
+/-- **7.6** One-dimensional Bohr–Sommerfeld quasimodes: in a window of regular energies (the sublevel
+set is an interval on whose interior `V < E`, with `V′ ≠ 0` at its ends), an energy
 whose action is `πh(k + ½)` is within `O(h²)` of the spectrum, witnessed by a normalized
 quasimode. -/
 theorem bohrSommerfeld_quasimode_one_dim {V : ℝ → ℝ} {k : ℝ} (hV : IsConfining V k)
     {E₁ E₂ : ℝ} (hwin : ∀ En ∈ Icc E₁ E₂, ∃ a b, a < b ∧ {x | V x ≤ En} = Icc a b ∧
-      deriv V a ≠ 0 ∧ deriv V b ≠ 0) :
+      (∀ x ∈ Ioo a b, V x < En) ∧ deriv V a ≠ 0 ∧ deriv V b ≠ 0) :
     ∃ C h₁ : ℝ, 0 < h₁ ∧ ∀ h ∈ Ioc 0 h₁, ∀ En ∈ Icc E₁ E₂, ∀ j : ℕ,
       wellAction V En = π * h * (j + 1 / 2) →
         ∃ u : 𝓢(ℝ, ℂ), ∫ x, ‖u x‖ ^ 2 = 1 ∧
@@ -257,7 +258,8 @@ def schrodingerForm (h : ℝ) (V : E n → ℝ) (u : 𝓢(E n, ℂ)) : ℝ :=
 
 /-- **8.2** Harmonic approximation of the ground energy at a single nondegenerate minimum `x₀`:
 with `λᵢ` the eigenvalues of `Hess V(x₀)` along an orthonormal basis `b`, the bottom of the
-spectrum is `h Σ (λᵢ/2)^{1/2} + O(h^{6/5})` (Simon 1983, Theorem 1.1). -/
+spectrum is `h Σ (λᵢ/2)^{1/2} + O(h^{6/5})` (Simon 1983: Theorem 1.1 for the limit, (14) and the
+proof of Theorem 3.2 for the rate). -/
 theorem groundEnergy_harmonicApproximation {V : E n → ℝ} {k : ℝ} (hV : IsConfining V k)
     {x₀ : E n} (hV₀ : V x₀ = 0) (hpos : ∀ x, x ≠ x₀ → 0 < V x)
     (hnd : TauCeti.IsNondegenerateCriticalPoint V x₀)

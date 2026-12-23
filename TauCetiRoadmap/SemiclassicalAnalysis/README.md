@@ -2,8 +2,7 @@
 
 **Summary.** Semiclassical analysis studies operators that depend on a small parameter h > 0, the
 Planck constant, in the limit h → 0, and relates them to Hamiltonian dynamics on phase space
-T*ℝⁿ = ℝⁿ × ℝⁿ. This roadmap builds the Weyl calculus with an explicit h on ℝⁿ, following Zworski's
-*Semiclassical Analysis*, and the analysis of Lagrangian (WKB) states, the Maslov correction and
+T*ℝⁿ = ℝⁿ × ℝⁿ. This roadmap builds the Weyl calculus with an explicit h on ℝⁿ and the analysis of Lagrangian (WKB) states, the Maslov correction and
 spectral asymptotics that rest on it. Its objects are families of symbols a(x, ξ; h) in classes
 S_δ(m) defined by an order function m, their Weyl quantizations
 
@@ -148,8 +147,8 @@ pp. 72–73).
 **Checks.**
 
 - ⟨z⟩^s is an order function with N = |s|, by Peetre's inequality
-  ⟨z + w⟩^s ≤ 2^{|s|/2} ⟨z⟩^s ⟨w⟩^{|s|}; e^{|z|} is not one, since e^{|w|}/e^{|z|} is unbounded for
-  |z − w| = 1.
+  ⟨z + w⟩^s ≤ 2^{|s|/2} ⟨z⟩^s ⟨w⟩^{|s|}; e^{|z|} is not one, since at z = 0 it would need
+  e^{|w|} ≤ C⟨w⟩^N.
 - a(z; h) = e^{−|z|²/h} lies in S_{1/2}(1) and not in S_δ(1) for δ < 1/2: its first derivative
   has supremum (2/(e h))^{1/2}, attained at |z| = (h/2)^{1/2}.
 - e^{i⟨x, ξ⟩} lies in no class S_δ(m): ∂_x^α e^{i⟨x, ξ⟩} = (iξ)^α e^{i⟨x, ξ⟩}, so membership would
@@ -159,7 +158,7 @@ pp. 72–73).
 
 ### 1.2 Asymptotic sums
 
-**Borel summation in h** (`exists_asymptoticSum_symbol`). Given a_j ∈ S_δ(m), j ≥ 0, there is
+**Borel summation in h**. Given a_j ∈ S_δ(m), j ≥ 0, there is
 a ∈ S_δ(m) with a − Σ_{j<N} h^j a_j = O_{S_δ(m)}(h^N) for every N, unique modulo h^∞ S_δ(m)
 (Zworski, Theorem 4.15, p. 74). Write a ∼ Σ h^j a_j.
 
@@ -217,7 +216,7 @@ pp. 56–75).
 
 ### 1.4 Changing quantizations
 
-**Change of quantization** (`semiclassicalQuantization_eq_of_exp`). For a ∈ S_δ(m) and
+**Change of quantization**. For a ∈ S_δ(m) and
 0 ≤ s, t ≤ 1, Op_t(a_t) = Op_s(a_s) exactly when a_t = e^{i(t − s)h⟨D_x, D_ξ⟩} a_s (Zworski,
 Theorem 4.13, p. 70). The operator e^{ih⟨QD, D⟩/2}, for a real symmetric Q, maps S_δ(m) to itself,
 and for every N
@@ -321,14 +320,19 @@ and `IsCompactOperator`.
 
 ### 2.3 Ellipticity, parametrices and Beals' theorem
 
-- **Elliptic parametrix** (`exists_weylQuantization_parametrix`). If a ∈ S_δ(m), δ < 1/2, is
+- **Elliptic parametrix**. If a ∈ S_δ(m), δ < 1/2, is
   elliptic, |a| ≥ γ m, then there is b ∈ S_δ(1/m), b ∼ Σ h^{j(1−2δ)} b_j with b₀ = 1/a, such that
   a # b − 1 and b # a − 1 lie in h^∞ S_δ(1). If m ≥ 1, ‖u‖ ≤ C ‖a^w u‖ for u ∈ 𝓢 and h small; if
   m = 1, a^w is invertible on L² for h small (Zworski, Theorem 4.29, p. 91).
-- **Symbols from operator norms.** There are C, M such that for a ∈ 𝓢′(ℝ^{2n}) with a^w bounded on
-  L², sup|a| ≤ C Σ_{|α| ≤ M} ‖(ad_{l_α}) a^w‖ for suitable products of commutators with linear
-  symbols (Zworski, Theorem 8.1, p. 171).
-- **Semiclassical Beals theorem** (`exists_symbol_of_commutator_bounds`). A family of operators
+- **Symbols from operator norms.** There are C, M depending only on n such that for 0 < h ≤ 1 and
+  every a ∈ 𝓢′(ℝ^{2n}) with (∂^α a)^w(x, hD) bounded on L² for |α| ≤ M,
+  sup|a| ≤ C Σ_{|α| ≤ M} h^{|α|/2} ‖(∂^α a)^w(x, hD)‖_{L²→L²} (Zworski, Theorem 8.1, p. 171, for
+  h = 1; the general case by the rescaling (x, ξ) ↦ (h^{1/2}x, h^{1/2}ξ), which conjugates a^w(x, hD)
+  unitarily to b^w(x, D) with b(x, ξ) = a(h^{1/2}x, h^{1/2}ξ)). Norms of iterated commutators with
+  linear symbols, unweighted, do not bound sup|a| uniformly in h: for a(z) = φ(z/h) with
+  φ ∈ C_c^∞, ad_{l^w} a^w = (h/i){l, a}^w keeps the size of the symbol, so every such commutator
+  has norm O(h^{n/2}), the Hilbert–Schmidt size of a^w, while sup|a| = sup|φ|.
+- **Semiclassical Beals theorem**. A family of operators
   A : 𝓢 → 𝓢′ is a^w for some a ∈ S(1) if and only if for every N and all linear symbols
   l₁, …, l_N, ‖ad_{l₁^w} ⋯ ad_{l_N^w} A‖_{L²→L²} = O(h^N) (Zworski, Theorem 8.3, p. 174).
 - **Consequences.** For m = 1 the inverse in the parametrix item is b′^w with b′ ∈ S(1),
@@ -349,7 +353,7 @@ and `IsCompactOperator`.
 
 ### 2.4 Gårding inequalities
 
-- **Easy Gårding** (`weylQuantization_inner_ge_of_ge`). If a ∈ S(1) is real and a ≥ γ > 0, then for
+- **Easy Gårding**. If a ∈ S(1) is real and a ≥ γ > 0, then for
   each ε > 0, ⟨a^w u, u⟩ ≥ (γ − ε)‖u‖² for u ∈ L² and h small (Zworski, Theorem 4.30, p. 92).
 - **Sharp Gårding** (`weylQuantization_inner_ge_neg`). If a ∈ S(1) is real and a ≥ 0, there is C
   with ⟨a^w u, u⟩ ≥ −Ch‖u‖² for u ∈ L² and h small (Zworski, Theorem 4.32, p. 93; Lemma 4.31,
@@ -385,15 +389,15 @@ Layer 1; TimeFrequencyAnalysis §3.3; Tau Ceti's Calderón–Vaillancourt estima
 
 ### 3.1 Self-adjoint realizations
 
-- **Elliptic symbols** (`isSelfAdjoint_closure_weylQuantization`). If m ≥ 1 is an order function and
+- **Elliptic symbols**. If m ≥ 1 is an order function and
   p ∈ S(m) is real with C + p ≥ c m, then for h small p^w with domain 𝓢 is essentially self-adjoint
   on L², and its closure has domain (p^w + i)⁻¹ L² (Zworski, Theorem 10.2, p. 222;
   Guillemin–Sternberg, Proposition 13.6.1, p. 377).
-- **Schrödinger operators** (`schrodingerOperator`). For V confining of degree k > 0,
+- **Schrödinger operators**. For V confining of degree k > 0,
   P(h) = −h²Δ + V is essentially self-adjoint on 𝓢 and on C_c^∞, bounded below, with compact
   resolvent; its spectrum is a sequence of eigenvalues E₁(h) ≤ E₂(h) ≤ ⋯ → ∞ of finite
   multiplicity, with an orthonormal basis of eigenfunctions in 𝓢 (Zworski, Theorem 6.7, p. 129).
-- **Localization of eigenfunctions** (`eigenfunction_localization`). If P(h)u = E(h)u with
+- **Localization of eigenfunctions**. If P(h)u = E(h)u with
   E(h) ≤ E₀ and χ ∈ C^∞ has bounded derivatives and vanishes near p⁻¹((−∞, E₀]), then
   ‖χ^w u‖ = O(h^∞)‖u‖ (Zworski, Theorem 6.4, p. 125).
 - **Propagators.** e^{−itP/h} is a strongly continuous unitary group, by Stone's theorem.
@@ -413,21 +417,22 @@ Layer 1; TimeFrequencyAnalysis §3.3; Tau Ceti's Calderón–Vaillancourt estima
 
 ### 3.2 Almost analytic extensions and the Helffer–Sjöstrand formula
 
-- **Almost analytic extension** (`exists_almostAnalyticExtension`). Every f ∈ C_c^∞(ℝ) has an
+- **Almost analytic extension**. Every f ∈ C_c^∞(ℝ) has an
   extension f̃ ∈ C_c^∞(ℂ) with f̃|_ℝ = f and |∂_z̄ f̃(z)| ≤ C_N |Im z|^N for every N (Zworski,
   Theorem 3.6, p. 34), for instance a Borel-type sum χ(y) Σ_k f^{(k)}(x)(iy)^k χ(λ_k y)/k! with
   χ ∈ C_c^∞(ℝ) equal to 1 near 0 and λ_k → ∞ fast enough.
-- **Helffer–Sjöstrand formula** (`helfferSjostrand`). For a self-adjoint operator A on a Hilbert
+- **Helffer–Sjöstrand formula**. For a self-adjoint operator A on a Hilbert
   space and f ∈ C_c^∞(ℝ),
 
-      f(A) = −(1/π) ∫_ℂ ∂_z̄ f̃(z) (A − z)⁻¹ dm(z),
+      f(A) = (1/π) ∫_ℂ ∂_z̄ f̃(z) (A − z)⁻¹ dm(z),
 
   the integral converging in operator norm, where f(A) is the Borel functional calculus (Zworski,
-  Theorem 14.8, p. 358, stated there for Schrödinger operators on compact manifolds, with a proof
+  Theorem 14.8, (14.3.10), p. 358, stated there for Schrödinger operators on compact manifolds, with a proof
   that uses only self-adjointness; Guillemin–Sternberg, Proposition 13.7.1, p. 379, for the
   derivatives f^{(j)}(A)).
 
-*Proof route.* For A a real number the formula is the Cauchy–Pompeiu formula, Tau Ceti
+*Proof route.* For A a real number λ the formula is the Cauchy–Pompeiu formula
+u(λ) = −(1/π) ∫ ∂_z̄ u(z) (z − λ)⁻¹ dm(z), Tau Ceti
 `HasCompactSupport.two_pi_inv_smul_integral_sub_inv_smul_fderiv_apply_one_add_I_smul_apply_I`, with
 ‖(λ − z)⁻¹‖ ≤ |Im z|⁻¹ against |∂_z̄ f̃| = O(|Im z|^∞); for self-adjoint A integrate this scalar
 identity against the spectral measure.
@@ -438,13 +443,16 @@ identity against the spectral measure.
 
 **Checks.**
 
-- A = 0 on ℂ: the formula reduces to f(0) = −(1/π) ∫ ∂_z̄ f̃ / (−z) dm, which is Cauchy–Pompeiu.
-- The extension f̃(x + iy) = f(x) (no correction terms) is not almost analytic: ∂_z̄ f̃ = f′(x)/2 is
-  not O(|y|), and the formula fails for it already for A = 0.
+- A = 0 on ℂ: the formula reduces to f(0) = (1/π) ∫ ∂_z̄ f̃ / (−z) dm = −(1/π) ∫ ∂_z̄ f̃ / z dm,
+  which is Cauchy–Pompeiu at λ = 0.
+- For a scalar A the formula holds for every compactly supported C¹ extension, almost analytic or
+  not, for example f̃(x + iy) = f(x)χ(y). What almost analyticity buys is convergence for operators:
+  the integral is bounded by (1/π) ∫ |∂_z̄ f̃| |Im z|⁻¹ dm, which diverges for f(x)χ(y), whose
+  ∂_z̄ f̃ = f′(x)χ(y)/2 does not vanish on ℝ.
 
 ### 3.3 The functional calculus in the symbol class
 
-**Functions of P** (`functionalCalculus_eq_weylQuantization`). Let p ∈ S(m), m ≥ 1, be real,
+**Functions of P**. Let p ∈ S(m), m ≥ 1, be real,
 independent of h, with C + p ≥ c m, and P = p^w its self-adjoint realization (§3.1). For
 f ∈ C_c^∞(ℝ), f(P) = a_f^w with a_f ∈ S(m^{−N}) for every N, a_f ∼ Σ h^j a_j,
 a₀ = f ∘ p, a₁ = 0, and supp a_j ⊆ p⁻¹(supp f) (Guillemin–Sternberg, Theorem 13.6.1, p. 378,
@@ -454,7 +462,8 @@ particular if p⁻¹(supp f) is compact, a_f is compactly supported up to O_{S(�
 *Proof route.* By §2.3 the resolvent (P − z)⁻¹ is r_z^w with r_z ∈ S(1/m) and seminorms
 O(|Im z|^{−K}) for Im z ≠ 0, with r_z ∼ (p − z)⁻¹ + Σ h^j r_{j,z} and r_{j,z} a finite sum of terms
 c(x, ξ)(p − z)^{−ℓ}; insert into §3.2 and integrate term by term, using
-−(1/π)∫ ∂_z̄ f̃ (p − z)^{−ℓ} dm = f^{(ℓ−1)}(p)/(ℓ − 1)!. The term a₁ vanishes because the Weyl symbol
+(1/π)∫ ∂_z̄ f̃ (p − z)^{−ℓ} dm = (−1)^{ℓ−1} f^{(ℓ−1)}(p)/(ℓ − 1)!, the case ℓ = 1 of which is §3.2 at
+A = p, the others its derivatives in p. The term a₁ vanishes because the Weyl symbol
 of a real h-independent p has no h¹ term.
 
 *Needs:* §§2.3, 3.1–3.2.
@@ -468,9 +477,9 @@ of a real h-independent p has no h¹ term.
 
 ### 3.4 Trace class operators and the trace formula
 
-- **Trace class Weyl operators** (`weylQuantization_traceClass`). If a ∈ S(⟨z⟩^{−K}) with K > 2n,
+- **Trace class Weyl operators**. If a ∈ S(⟨z⟩^{−K}) with K > 2n,
   then a^w is trace class for h small and tr a^w = (2πh)^{−n} ∫ a(z) dz.
-- **Trace formula** (`trace_functionalCalculus`). With P as in §3.3 and p⁻¹(supp f) compact,
+- **Trace formula**. With P as in §3.3 and p⁻¹(supp f) compact,
   f(P) is trace class and tr f(P) = (2πh)^{−n} (∫ f(p(z)) dz + O(h²)) (Zworski, Theorem 14.10,
   p. 361, for the manifold case; Guillemin–Sternberg, §13.6.1, p. 378, for trace class).
 
@@ -537,7 +546,7 @@ extended phase space. For confining p, p is proper and conserved
 Let q_t be as in §4.1, Q(t) = q_t^w (bounded and self-adjoint on L²), and F(t) the unitary solution
 of hD_t F(t) + Q(t)F(t) = 0, F(0) = I.
 
-**Egorov's theorem** (`egorov`). For a ∈ S(m) and T > 0, F(t)⁻¹ a^w F(t) = b_t^w with b_t ∈ S(m),
+**Egorov's theorem**. For a ∈ S(m) and T > 0, F(t)⁻¹ a^w F(t) = b_t^w with b_t ∈ S(m),
 b_t = a ∘ κ_t + O_{S(m)}(h), uniformly for 0 ≤ t ≤ T (Zworski, Theorem 11.1, p. 247). If
 a ∈ C_c^∞, moreover b_t ∼ Σ h^j b_{t,j} with b_{t,0} = a ∘ κ_t and supp b_{t,j} ⊆ κ_t⁻¹(supp a), the
 remainder after N terms being O_{S(⟨z⟩^{−K})}(h^N) for every K. The same holds for h-dependent
@@ -561,7 +570,7 @@ q_t times derivatives of b_{t,i}, i < j, so that by the transport along κ_t the
 
 ### 4.3 Egorov's theorem for Schrödinger propagators
 
-**Egorov for P(h) = −h²Δ + V** (`egorov_schrodinger`). Let V be confining, κ_t the flow of
+**Egorov for P(h) = −h²Δ + V**. Let V be confining, κ_t the flow of
 p = |ξ|² + V, a ∈ C_c^∞(ℝ^{2n}) and T > 0. Then, uniformly for |t| ≤ T,
 
     e^{itP/h} a^w e^{−itP/h} = b_t^w + O_{L²→L²}(h^∞),
@@ -598,11 +607,11 @@ Layers 2–3; Tau Ceti's Hamiltonian flows and volume preservation.
 
 ### 5.1 Positive functionals and vague limits
 
-- **Extension and representation** (`exists_measure_of_le_sup`). Let X = ℝ^{d}. A linear functional
+- **Extension and representation**. Let X = ℝ^{d}. A linear functional
   L on C_c^∞(X; ℝ) with |L(a)| ≤ C sup |a| and L(a) ≥ 0 for a ≥ 0 extends uniquely to a positive
   functional on C_c(X; ℝ), and there is a unique finite Radon measure μ with L(a) = ∫ a dμ and
   μ(X) ≤ C.
-- **Diagonal extraction** (`exists_subseq_tendsto_of_bounded`). For a sequence of linear functionals
+- **Diagonal extraction**. For a sequence of linear functionals
   L_j on C_c^∞(X; ℂ) with |L_j(a)| ≤ C sup |a| + ε_j(a), ε_j(a) → 0, there is a subsequence along
   which L_j(a) converges for every a ∈ C_c^∞.
 
@@ -651,11 +660,14 @@ of §5.1 with C = sup ‖u_j‖²; by sharp Gårding the limit is nonnegative on
 Let p ∈ S(m) be real and independent of h, with |p| ≥ γ⟨ξ⟩^k for |ξ| ≥ R (Zworski, (5.2.1),
 p. 104), P = p^w, and μ a defect measure of a bounded family u_j as in §5.2.
 
-- **Support** (`support_semiclassicalMeasure_subset`). If ‖P u_j‖ = o(1), then
+- **Support**. If ‖P u_j‖ = o(1), then
   supp μ ⊆ p⁻¹(0) (Zworski, Theorem 5.3, p. 104).
 - **Invariance** (`semiclassicalMeasure_invariant`). If ‖P u_j‖ = o(h_j), then ∫ {p, a} dμ = 0 for
-  every a ∈ C_c^∞, and μ is invariant under κ_t for every t: (κ_t)_* μ = μ (Zworski,
-  Theorem 5.4, p. 105).
+  every a ∈ C_c^∞ (Zworski, Theorem 5.4, p. 105). If moreover the Hamiltonian flow κ_t of p is
+  complete, as it is for the confining symbols of §4.1 and when ∂^α p = O(⟨ξ⟩^k) for |α| = 1, then
+  μ is invariant under κ_t for every t: (κ_t)_* μ = μ. Without completeness the flow need not
+  exist: p = ξ(1 + x²) on ℝ, |p| ≥ |ξ|, has the trajectories x = tan(t + c) on p⁻¹(0), and
+  u = π^{−1/2}(1 + x²)^{−1/2} has p^w u = 0 and defect measure dx/(π(1 + x²)) ⊗ δ_{ξ=0}.
 - **Total mass for confining Schrödinger operators.** If V is confining, ‖u_j‖ = 1 and
   ‖(P − E)u_j‖ = o(1) for P = −h²Δ + V, then μ is a probability measure carried by the compact set
   p⁻¹(E).
@@ -663,7 +675,7 @@ p. 104), P = p^w, and μ a defect measure of a bounded family u_j as in §5.2.
 *Proof route.* Support: for a ∈ C_c^∞ with supp a ∩ p⁻¹(0) = ∅, a = b # p + O_S(h) with
 b = a/p ∈ C_c^∞, so ⟨a^w u, u⟩ = ⟨b^w P u, u⟩ + O(h) → 0. Invariance:
 ⟨(i/h)[P, a^w] u, u⟩ = (i/h)(⟨a^w u, P u⟩ − ⟨a^w P u, u⟩) → 0, and (i/h)[P, a^w] = {p, a}^w + O(h) by
-§2.1; then d/dt ∫ a ∘ κ_t dμ = ∫ {p, a ∘ κ_t} dμ = 0 by §4.1. Total mass: take χ ∈ C_c^∞ equal to 1
+§2.1; for complete κ_t, a ∘ κ_t ∈ C_c^∞ and d/dt ∫ a ∘ κ_t dμ = ∫ {p, a ∘ κ_t} dμ = 0 by §4.1. Total mass: take χ ∈ C_c^∞ equal to 1
 near p⁻¹(E); p − E is elliptic in S(m_k) on supp(1 − χ), so ‖(1 − χ)^w u‖ ≤ C‖(P − E)u‖ + O(h) by
 §2.3, and the family is compact in phase space (§5.2).
 
@@ -715,7 +727,7 @@ Layers 2–4; Mathlib's Riesz–Markov–Kakutani theorem.
 Let φ, x₀, H, K be as in AsymptoticExpansions §6.4 on ℝ^m, and a(·; h) a family of smooth functions
 supported in K with |∂^α a| ≤ C_α h^{−δ|α|}, 0 ≤ δ < 1/2.
 
-- **Expansion** (`stationaryPhase_symbol`). For every k,
+- **Expansion**. For every k,
 
       ∫ e^{iφ/h} a dx = e^{iφ(x₀)/h} (2πh)^{m/2} |det H|^{−1/2} e^{iπ sgn H/4}
                          Σ_{j<k} h^j criticalPointCoeff i φ a x₀ j + O(h^{m/2 + k(1−2δ) − δ(m+1)}),
@@ -724,6 +736,9 @@ supported in K with |∂^α a| ≤ C_α h^{−δ|α|}, 0 ≤ δ < 1/2.
 - **Nonstationary phase.** If ∇φ ≠ 0 on K, the integral is O(h^∞) for every 0 ≤ δ < 1.
 - **With parameters.** The same holds for φ(x, y) and a(x, y; h) as in AsymptoticExpansions §6.5,
   uniformly in y.
+
+For amplitudes in S_δ, δ < 1/2, depending continuously on a parameter, this is Duistermaat,
+Proposition 1.2.4, p. 14.
 
 *Proof route.* AsymptoticExpansions §6.4 with λ = 1/h and S = C h^{−δ(2k + m + 1)}, and §6.5 for the
 parameters; nonstationary phase from Tau Ceti's
@@ -788,7 +803,7 @@ carries ι(𝒱) = iℝⁿ to ℝⁿ).
 - **Crossings.** Conjugate times are isolated; every crossing of Λ with 𝒱, including t = 0, is
   regular with negative definite crossing form (by the Legendre condition ∂_ξ²p = 2I > 0), so
   μ_𝒱(Λ) = −n/2 − Σ_{0<t<T} ν(t) − ν(T)/2.
-- **Morse index theorem** (`morseIndex_eq_neg_maslovIndex`). If T is not conjugate, the Morse index
+- **Morse index theorem**. If T is not conjugate, the Morse index
   of the second variation of the action A(c) = ∫₀^T (¼|ċ|² − V(c)) dt at x(·), on H¹₀([0, T]; ℝⁿ),
   that is the number of negative eigenvalues of the Dirichlet realization of
   −½ d²/dt² − Hess V(x(t)), equals Σ_{0<t<T} ν(t) = −μ_𝒱(Λ) − n/2 (Robbin–Salamon, Proposition 6.3
@@ -796,13 +811,14 @@ carries ι(𝒱) = iℝⁿ to ℝⁿ).
 
 *Proof route.* The crossing form of Λ with 𝒱 at t, computed from the variational equation of κ_t,
 is a negative multiple of |η|² on the vectors (0, η) of the intersection, and HeegaardFloer §3.4's
-crossing-form formula sums the crossings. For the Morse index, the index i(s) of the Dirichlet problem on [0, s] is
+crossing-form formula, Tau Ceti's `Matrix.UnitaryGroup.maslovIndex_eq_lagrangianCrossingForm_add_finsum`
+with endpoint crossings counting one half, sums the crossings. For the Morse index, the index i(s) of the Dirichlet problem on [0, s] is
 0 for small s (Poincaré), nondecreasing in s, and jumps exactly at conjugate times by ν(s): Dirichlet
 null vectors on [0, s] are the x-components of Jacobi fields in Λ vanishing at 0 and s; count with
 the min–max principle.
 
 *Needs:* §4.1; HeegaardFloer §3.4; SchrodingerOperatorsAndSpectralTypes §1.6; Tau Ceti
-`Matrix.UnitaryGroup.maslovIndex`.
+`Matrix.UnitaryGroup.maslovIndex` and `Matrix.UnitaryGroup.maslovIndex_eq_lagrangianCrossingForm_add_finsum`.
 
 **Checks.**
 
@@ -828,7 +844,7 @@ Layer 4; AsymptoticExpansions §§6.3–6.5; HeegaardFloer §3.4; SchrodingerOpe
 
 ### 7.1 WKB states and the transport operator
 
-**WKB action of a Weyl operator** (`weylQuantization_wkb`). Let p ∈ S(m) be real and independent
+**WKB action of a Weyl operator**. Let p ∈ S(m) be real and independent
 of h, U ⊆ ℝⁿ open, φ ∈ C^∞(U; ℝ), and a = a(·; h) a family in C_c^∞(U) supported in a fixed compact
 set and bounded in C^∞. Put v(x) = ∂_ξ p(x, ∇φ(x)), the projection to ℝⁿ of H_p along the graph
 Λ_φ = {(x, ∇φ(x))}. Then
@@ -842,8 +858,10 @@ is the Lie derivative of half-densities along the Hamiltonian flow restricted to
 quantization of an h-independent symbol; §1.3, Proposition 1.3.1, p. 10, for differential
 operators).
 
-*Proof route.* Write the kernel integral of p^w(e^{iφ/h}a) at x and apply §6.1 with parameters in the
-variables (y, ξ), whose phase ⟨x − y, ξ⟩ + φ(y) has the nondegenerate critical point y = x,
+*Proof route.* Write the kernel integral of p^w(e^{iφ/h}a) at x and split the amplitude
+p((x + y)/2, ξ) a(y) with a cutoff in ξ equal to 1 near ∇φ(supp a): away from it the phase is
+nonstationary in y, and the integrations by parts in y of §1.3 make that part O_𝓢(h^∞); to the
+compactly supported part apply §6.1 with parameters in the variables (y, ξ), whose phase ⟨x − y, ξ⟩ + φ(y) has the nondegenerate critical point y = x,
 ξ = ∇φ(x) up to the Taylor remainder of φ; the second-order coefficient of the expansion is the
 transport term.
 
@@ -861,13 +879,13 @@ transport term.
 
 Let V ∈ C^∞(ℝⁿ; ℝ), P = −h²Δ + V and E ∈ ℝ.
 
-- **Hamilton–Jacobi** (`exists_eikonal_solution`). Let Γ ⊂ ℝⁿ be an embedded hypersurface,
+- **Hamilton–Jacobi**. Let Γ ⊂ ℝⁿ be an embedded hypersurface,
   φ₀ ∈ C^∞(Γ) and ξ₀ a smooth covector field along Γ with ξ₀|_{TΓ} = dφ₀, |ξ₀|² + V = E on Γ and ξ₀
   transverse to Γ. Then every compact K ⊂ Γ has a neighbourhood U ⊂ ℝⁿ carrying a unique
   φ ∈ C^∞(U) with φ|_Γ = φ₀, ∇φ|_Γ = ξ₀ and |∇φ|² + V = E; its graph Λ_φ is the flow-out under κ_t of
   the isotropic submanifold {(x, ξ₀(x)) : x ∈ K} (Guillemin–Sternberg, §§1.2.7–1.2.10, pp. 5–8;
   Zworski, Lemma 10.5, p. 228).
-- **Transport** (`exists_transport_solution`). For b_j ∈ C^∞(Γ) there are unique a_j ∈ C^∞(U) with
+- **Transport**. For b_j ∈ C^∞(Γ) there are unique a_j ∈ C^∞(U) with
   a_j|_Γ = b_j and 2∇φ · ∇a_j + (Δφ) a_j = iΔa_{j−1} (a_{−1} = 0), and then exactly
 
       (P − E)(e^{iφ/h} Σ_{j<N} h^j a_j) = −h^{N+1} e^{iφ/h} Δa_{N−1}  on U.
@@ -908,7 +926,7 @@ For an embedded Lagrangian submanifold Λ ⊆ ℝ^{2n} and a compact K ⊆ Λ, t
   I ⊔ J = {1, …, n} and θ ∈ ℝ^{|J|} (Guillemin–Sternberg, Theorem 5.9.2, p. 122; Zworski,
   Theorem 2.14, p. 24).
 - **Wavefront set.** WF_h(u) ⊆ K for u ∈ I⁰_K(Λ).
-- **Module property and iterated regularity** (`norm_weylQuantization_prod_le`). For b ∈ C_c^∞(ℝ^{2n})
+- **Module property and iterated regularity**. For b ∈ C_c^∞(ℝ^{2n})
   independent of h, b^w I_h(φ, a) = I_h(φ, c) + O_𝓢(h^∞) with c − (b ∘ λ_φ) a = O(h) on C_φ; so
   b^w maps I⁰_K(Λ) to itself, and to h I⁰_K(Λ) when b vanishes on Λ. Consequently, for
   b₁, …, b_k ∈ C_c^∞ vanishing on Λ, ‖b₁^w ⋯ b_k^w u‖ = O(h^k) (Guillemin–Sternberg, (8.35)–(8.36),
@@ -940,7 +958,7 @@ For u = I_h(φ, a), the *principal symbol* is the half-density on Λ_φ
 where d_φ is the density on C_φ with |dx dθ| = d_φ ⊗ |d(∂_θφ)|, ψ_φ = φ ∘ λ_φ⁻¹ is a primitive of
 ξ dx on Λ_φ, and sgn(∂_θ²φ) is evaluated where it is defined (Bates–Weinstein, §4.4, pp. 57–59).
 
-- **Independence of the phase** (`principalSymbol_eq_of_generate`). Two pairs (φ, a), (φ̃, ã) that
+- **Independence of the phase**. Two pairs (φ, a), (φ̃, ã) that
   generate the same piece of Λ give states agreeing up to O(h) if and only if their principal
   symbols agree (Bates–Weinstein, Theorem 4.27, p. 58; Guillemin–Sternberg, the Hörmander–Morse
   lemma, Theorem 5.11.1, p. 126).
@@ -949,11 +967,12 @@ where d_φ is the density on C_φ with |dx dθ| = d_φ ⊗ |d(∂_θφ)|, ψ_φ 
   half-density of §7.1.
 - **Norm and measure.** ‖u‖² = ∫_Λ |σ(u)|² + O(h), and the defect measure of u along any sequence
   h_j → 0 is the density |σ(u)|² on Λ.
-- **Transport** (`principalSymbol_weylQuantization`). If p ∈ S(m) is real, independent of h, and
+- **Transport**. If p ∈ S(m) is real, independent of h, and
   vanishes on Λ, then p^w u ∈ h I⁰_K(Λ) and its principal symbol is (1/i) L_{H_p} σ(u) at order h
   (Guillemin–Sternberg, (8.38), p. 207).
 
-*Proof route.* The Hörmander–Morse lemma reduces two phase functions for the same Λ to each other by
+*Proof route.* The Hörmander–Morse lemma, whose core is the Morse lemma with parameters
+(Duistermaat, Lemma 1.2.2, p. 12; Tau Ceti `TauCeti.exists_parametric_morse_chart`), reduces two phase functions for the same Λ to each other by
 fibre-preserving changes of variables and stable equivalence, under which sgn ∂_θ²φ changes by a
 locally constant amount and the half-density transforms covariantly; the projectable case and the
 measure are stationary phase (§6.1); the transport statement is §7.1 in a projectable chart, moved
@@ -982,9 +1001,11 @@ latter because ξ dx is closed on Λ. Call h *admissible for Λ* if
 
 - **Maslov index as a signature cocycle.** If two phase functions φ, φ̃ generate overlapping pieces
   of Λ, then ½(sgn ∂_θ²φ − sgn ∂_θ²φ̃) is locally constant on the overlap, and around any loop γ in
-  Λ, covered by a chain of such pieces, the sum of these jumps is −μ(γ)/2 (Guillemin–Sternberg,
-  §§5.13–5.14, pp. 132–139; Bates–Weinstein, Example 4.13, p. 44).
-- **Global states** (`exists_lagrangianState`). If h is admissible, then for every smooth
+  Λ, covered by a chain of such pieces, with φ the earlier and φ̃ the later piece on each overlap
+  along γ, the sum of these jumps is μ(γ) (Guillemin–Sternberg, §§5.13–5.14, pp. 132–139;
+  Bates–Weinstein, Example 4.13, p. 44). The factors e^{iπ sgn/4} of §7.4 thus change by
+  e^{iπμ(γ)/2} around γ, the μ/4 of the admissibility condition.
+- **Global states**. If h is admissible, then for every smooth
   half-density ρ on Λ there is u_h ∈ I⁰_Λ(Λ) with principal symbol ρ, unique up to O(h) and up to a
   constant unimodular factor, and ‖u_h‖² = ∫_Λ |ρ|² + O(h), uniformly in admissible h.
 
@@ -1004,6 +1025,11 @@ in graph charts.
 
 - Circle Λ = {x² + ξ² = E} oriented by the flow of x² + ξ²: μ = −2 and ∮ ξ dx = πE, so h is
   admissible exactly when E = h(2k + 1), k ∈ ℤ.
+- The cocycle on the same circle: cover it by the graph pieces ξ < 0 and ξ > 0 (N = 0, signature
+  0) and a fold piece at each of x = ±√E. At x = −√E the phase (x + √E)θ − θ³/(6√E) has
+  ∂_θ²φ = −θ/√E and ξ = θ, so its signature is +1 on the incoming branch ξ < 0 and −1 on the
+  outgoing branch ξ > 0; its two overlaps contribute ½(0 − 1) + ½(−1 − 0) = −1, likewise at
+  x = √E, and the total is −2 = μ.
 - A Lagrangian graph Λ = graph ∇ψ over a compact manifold is not possible in ℝ^{2n}; the simplest
   compact examples are products of circles, with μ = −2 on each flow-oriented factor loop.
 - Reversing γ changes the signs of both ∮_γ ξ dx and μ(γ), and the condition is unchanged; for the
@@ -1011,14 +1037,16 @@ in graph charts.
 
 ### 7.6 Bohr–Sommerfeld quasimodes
 
-- **Quasimodes** (`exists_bohrSommerfeld_quasimode`). Let p ∈ S(m) be real and independent of h,
+- **Quasimodes**. Let p ∈ S(m) be real and independent of h,
   E ∈ ℝ, and Λ ⊆ p⁻¹(E) a compact connected Lagrangian submanifold (then H_p is tangent to Λ)
   carrying a positive half-density ρ with L_{H_p} ρ = 0. For admissible h, the state u_h of §7.5
   with symbol ρ, normalized, satisfies ‖(p^w − E) u_h‖ = O(h²). If p^w is self-adjoint (§3.1),
   then dist(E, spec p^w) = O(h²).
 - **One degree of freedom** (`bohrSommerfeld_quasimode_one_dim`). Let n = 1, P = −h²∂² + V with V
-  confining, and [E₁, E₂] a window such that for each E in it {V ≤ E} = [a(E), b(E)] with
-  V′(a(E)) ≠ 0 ≠ V′(b(E)). Put S(E) = ∫_{a(E)}^{b(E)} (E − V)^{1/2} dx. There is C such that every
+  confining, and [E₁, E₂] a window such that for each E in it {V ≤ E} = [a(E), b(E)],
+  {V < E} = (a(E), b(E)) and V′(a(E)) ≠ 0 ≠ V′(b(E)); then p⁻¹(E) is a smooth closed curve. The
+  second condition excludes barrier tops: for V = (x² − 1)² and [E₁, E₂] = [1, 2] the first and
+  third hold, but p⁻¹(1) is a figure eight through (0, 0). Put S(E) = ∫_{a(E)}^{b(E)} (E − V)^{1/2} dx. There is C such that every
   E ∈ [E₁, E₂] with S(E) = πh(k + ½) for an integer k satisfies dist(E, spec P) ≤ C h².
 
 *Proof route.* Λ ⊆ p⁻¹(E) is invariant, p vanishes on Λ after subtracting E, so by §7.4 (p^w − E)u_h
@@ -1086,9 +1114,12 @@ Hess V(x_k) > 0). Let e₁ ≤ e₂ ≤ ⋯ be the eigenvalues, with multiplicit
 the harmonic oscillators −Δ + ½⟨Hess V(x_k) y, y⟩ on L²(ℝⁿ); the oscillator with Hessian
 eigenvalues λ₁, …, λ_n has eigenvalues Σ_i (λ_i/2)^{1/2}(2α_i + 1), α ∈ ℕⁿ.
 
-**Harmonic approximation** (`eigenvalue_harmonicApproximation`). For each j,
-E_j(h) = h e_j + O(h^{6/5}) as h → 0 (Simon 1983, Theorem 1.1, in the scaling
-−Δ + λ²V = h⁻²(−h²Δ + V) with λ = 1/h).
+**Harmonic approximation** (`groundEnergy_harmonicApproximation` states the case j = 1 at a single
+minimum). For each j,
+E_j(h) = h e_j + O(h^{6/5}) as h → 0 (Simon 1983, in the scaling −Δ + λ²V = h⁻²(−h²Δ + V) with
+λ = 1/h: Theorem 1.1, p. 298, for the limit E_j(h)/h → e_j; (14), p. 300, with the Rayleigh–Ritz
+principle for the upper bound with the rate; the proof of Theorem 3.2, p. 301, whose localization
+errors are O(λ^{4/5}), for the lower bound).
 
 *Proof route.* Upper bound by min–max (SchrodingerOperatorsAndSpectralTypes §1.6) with test
 functions built from Hermite functions (Tau Ceti `TauCeti.hermiteFunctionPiBasis`) rescaled to
@@ -1111,7 +1142,7 @@ of h.
 
 HeegaardFloer §1.10 develops the Witten Laplacian of a Morse function on a closed manifold, its
 harmonic-oscillator model, the localization and gap estimates, and the Morse inequalities; §8.2 is
-the scalar statement for Schrödinger operators on ℝⁿ and is used by neither.
+the scalar statement for Schrödinger operators on ℝⁿ, and neither uses the other.
 
 ### Examples
 
@@ -1131,7 +1162,7 @@ Layer 3; SchrodingerOperatorsAndSpectralTypes §1.6; Tau Ceti's Hermite function
       e^{itq^w/h} a^w e^{−itq^w/h} = (a ∘ κ_t)^w  exactly,
 
   κ_t = exp(tH_q) linear symplectic (Zworski, Lemma 11.8, p. 259).
-- **Linear symplectic maps** (`exists_unitary_quantize_linearSymplectic`). For every K in the real
+- **Linear symplectic maps**. For every K in the real
   symplectic group (Mathlib `Matrix.symplecticGroup`, in the coordinates of ω) there is a unitary F
   on L² with F⁻¹ a^w F = (a ∘ K)^w for all a ∈ S(m), unique up to a unimodular constant (Zworski,
   Theorem 11.9, p. 260); F_h quantizes J(x, ξ) = (ξ, −x) (Zworski, (11.3.1), p. 257).
@@ -1158,7 +1189,7 @@ from a neighbourhood of its closure onto its image with κ(0) = 0.
 - **Deformation** (Zworski, Theorems 11.3–11.4, pp. 254–255). κ embeds in a piecewise smooth family
   κ_t, κ₀ = id, κ₁ = κ on U₀, generated by Hamiltonians q_t that can be taken compactly supported, so
   that κ_t extends to ℝ^{2n} as the identity outside a compact set.
-- **Quantization** (`exists_unitary_quantize_symplectomorphism`). There is a unitary F on L² with
+- **Quantization**. There is a unitary F on L² with
   F⁻¹ a^w F = b^w for every a ∈ S(m), with b ∈ S(m) and b|_{U₀} = κ^*(a|_{κ(U₀)}) + O_{S(m)}(h)
   (Zworski, Theorem 11.5, p. 256), and in microlocal form near κ(U₀) × U₀ (Zworski, Theorem 11.6,
   p. 256).
@@ -1178,7 +1209,7 @@ the Hamiltonian. Quantization is §4.2 applied to q_t.
 
 ### 9.3 Oscillatory representation of short-time propagators
 
-**Fourier integral representation** (`exists_oscillatory_propagator`). For p_t ∈ S(m), |t| < t₀,
+**Fourier integral representation**. For p_t ∈ S(m), |t| < t₀,
 and (x₀, ξ₀) ∈ ℝ^{2n}, there are t₁ > 0, a phase φ(t, x, η) solving the Hamilton–Jacobi equation
 ∂_t φ + p_t(x, ∂_x φ) = 0 with φ(0, x, η) = ⟨x, η⟩, and an amplitude b(t, x, η; h) ∼ Σ h^j b_j, both
 defined near (x₀, ξ₀) for |t| < t₁, such that
@@ -1304,7 +1335,8 @@ Laplacian `Laplacian.laplacian` (instance `InnerProductSpace.instLaplacian`), un
   `TauCeti.IsFlowOn.measurePreserving`.
 - Maslov indices: `TauCeti.TotallyRealLoop.maslovIndex` (loops, half-turn normalization) and
   `Matrix.UnitaryGroup.maslovIndex` (Robbin–Salamon paths relative to ℝⁿ, endpoint crossings
-  counting one half), with
+  counting one half), with its crossing-form formula
+  `Matrix.UnitaryGroup.maslovIndex_eq_lagrangianCrossingForm_add_finsum` and
   `Matrix.UnitaryGroup.maslovIndex_eq_signature_sub_of_isUnit_det_one_add_souriau`.
 - Spectral theory: `LinearPMap.spectralPVM`, `TauCeti.ProjValMeasure.integral`,
   `TauCeti.ProjValMeasure.spectralIntegral`, Stone's theorem
@@ -1366,9 +1398,11 @@ symplectomorphisms is closed. The Poincaré lemma on star-shaped sets is Tau Cet
   (1995), 1–33: §6, Propositions 6.3–6.4 and Corollary 6.6 (the Morse index theorem), pp. 28–31 of
   the preprint.
 - J. J. Duistermaat, *Fourier Integral Operators*, Progress in Mathematics 130, Birkhäuser, 1996:
-  Lemma 1.2.2 (the Morse lemma with parameters), p. 12, and Proposition 1.2.4, p. 14.
+  Lemma 1.2.2 (the Morse lemma with parameters), p. 12, and Proposition 1.2.4 (stationary phase with
+  parameters and amplitudes in S_δ), p. 14.
 - B. Simon, *Semiclassical analysis of low lying eigenvalues. I. Non-degenerate minima: asymptotic
-  expansions*, Ann. Inst. H. Poincaré Sect. A 38 (1983), 295–308, Theorem 1.1.
+  expansions*, Ann. Inst. H. Poincaré Sect. A 38 (1983), 295–308: Theorem 1.1, (14) and
+  Theorem 3.2.
 - M. Dimassi and J. Sjöstrand, *Spectral Asymptotics in the Semi-Classical Limit*, LMS Lecture Note
   Series 268, Cambridge University Press, 1999: Theorem 8.7 (functional calculus), as cited by
   Guillemin–Sternberg.
