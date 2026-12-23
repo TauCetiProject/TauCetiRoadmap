@@ -128,11 +128,16 @@ the embedded skeletons in the manifold, with the final skeleton carried
 to the second by an ambient isotopy of the manifold. Thus the concluding
 homeomorphism is orientation-preserving and isotopic to the identity, not
 merely an abstract homeomorphism of the underlying special polyhedra.
-Turaev–Virelizier's proof invokes Matveev, Theorem 1.2.5, but its wording
-does not by itself establish this ambient conclusion. Prove the stronger
-embedded target here; do not infer it from the cited passage or claim that
-the hypotheses of the standalone book theorem have been checked. The
-reduction uses
+Matveev, Theorem 1.2.5 item 1 (second edition, printed p.15), states the
+underlying abstract result: if P and Q are special polyhedra with at least
+two true vertices each and are special spines of the same 3-manifold, a
+finite sequence of T±¹ moves transforms P into Q. Remark 1.2.4 on the
+same page defines these moves on abstract simple polyhedra and only says
+that each individual move on an embedded special subpolyhedron can be
+realized inside the manifold. Neither statement supplies the ambient,
+orientation-preserving endpoint above. Prove that stronger embedded
+target here rather than attributing it to Matveev. Printed p.16 was not
+obtained; no later item of Theorem 1.2.5 is used. The reduction uses
 bubble moves to equalize complementary-ball counts and ensure two
 vertices before applying this theorem. For disconnected manifolds,
 apply this target separately in each component, equalizing the number
@@ -181,11 +186,13 @@ PL/smooth comparison preserves the represented manifolds and relative
 boundary data.
 
 Source: Turaev–Virelizier §§6.1–6.2, 7.1–7.4 and 8.1–8.3,
-Lemmas 7.1–7.2 and 8.1–8.2; the proof of §7.4 invokes Matveev,
-Theorem 1.2.5, and §8.1 invokes Turaev–Viro 1992, Corollary 6.4.C,
-with the orientation correction described there. Relative move
-completeness is a theorem target,
-not part of the definition of a formal skeleton quotient.
+Lemmas 7.1–7.2 and 8.1–8.2; Matveev, second edition,
+Definition 1.2.3, Remark 1.2.4 and Theorem 1.2.5 item 1 on printed p.15;
+and Turaev–Viro 1992, Corollary 6.4.C, invoked in §8.1 with the
+orientation correction described there. Matveev p.15 supplies abstract
+T±¹ connectivity, not the stronger ambient endpoint. Relative move
+completeness is a theorem target, not part of the definition of a formal
+skeleton quotient.
 
 *Needs:* AlgebraicTopology §6.3; DifferentialGeometry Layer 2 and
 DifferentialGeometry §5.1;
@@ -501,10 +508,11 @@ one ingredient.
   Sections 10–11 describe the separate Drinfeld-center comparison.
 - Matveev, *Algorithmic Topology and Classification of 3-Manifolds*,
   Second edition, Algorithms and Computation in Mathematics 9,
-  Springer, 2007,
-  Theorem 1.2.5 is invoked by Turaev–Virelizier §7.4 for its
-  special-skeleton connectivity argument. The statement of §0.2 follows
-  the latter passage rather than restating the book theorem verbatim.
+  Springer, 2007, Definition 1.2.3, Remark 1.2.4 and Theorem 1.2.5
+  item 1, printed p.15. Item 1 supplies abstract T±¹ connectivity for
+  special spines of the same 3-manifold; it does not supply the ambient
+  endpoint required in §0.2. Printed p.16 was not obtained and is not
+  used here.
 - Turaev and Viro, *State sum invariants of 3-manifolds and quantum
   6j-symbols*, Topology 31 (1992), 865–902, §6.4, pp.886–887, Corollary 6.4.C
   (collar 2-skeleton moves M, L, B and inverses); §4.1, p.877,
