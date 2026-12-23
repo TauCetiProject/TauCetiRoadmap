@@ -386,7 +386,8 @@ used here is the structure `Group.Generators.WithWordMetric P` with one field `o
 - the group structure of `G`, with `WithWordMetric.mulEquiv : P.WithWordMetric ≃* G`;
 - the `NormedGroup` structure with `‖g‖ = P.wordLength g.ofWordMetric`, built from Mathlib's
   `P.groupNorm`, whose distance is `dist g h = P.wordLength (g⁻¹ * h)`;
-- the action of `G` by left multiplication, with `IsIsometricSMul G P.WithWordMetric`.
+- the action of `G` by left multiplication, with `IsIsometricSMul G P.WithWordMetric`: the
+  dictionary's isometric left multiplication as an instance.
 
 Prove:
 - distances are natural numbers, so distinct points are at distance at least `1`, the topology is
@@ -503,9 +504,10 @@ Layers 1–2; CoarseGeometryOfGroupsDictionary §1.4; Mathlib `Group.Generators`
 
 Metrically proper and cobounded actions are those of CoarseGeometryOfGroupsDictionary §§2.1–2.2,
 here as type classes, for an action of `G` on a type `X` with a bornology:
-- `IsMetricallyProperSMul G X`: for every bounded `s`, the set `{g | (g • s ∩ s).Nonempty}` is
-  finite;
-- `IsCoboundedSMul G X`: there is a bounded `s` with `⋃ g, g • s = Set.univ`.
+- `IsMetricallyProperSMul G X`, the dictionary's `IsMetricallyProperAction`: for every bounded
+  `s`, the set `{g | (g • s ∩ s).Nonempty}` is finite;
+- `IsCoboundedSMul G X`, the dictionary's `IsCoboundedAction`: there is a bounded `s` with
+  `⋃ g, g • s = Set.univ`.
 
 cornulierHarpe16, Definition 4.C.1, has both for a topological group, the first in the form of
 the first item below, with *relatively compact* in place of *finite*.
@@ -728,9 +730,9 @@ Nielsen–Schreier theorem; Tau Ceti `Subgroup.rank_sub_one_eq_index_mul_rank_su
 ## Downstream consumers
 
 - **DehnFunctions**: finite-index subgroups (§5.2), in a Check of its invariance theorem.
-- **HyperbolicGroups**: the lemma (§4.3) for groups acting on hyperbolic spaces, finite-index
-  subgroups and finite kernels (§5.2), and `ℤⁿ` in Euclidean space (§5.3); the logarithmic
-  spiral of §2.3 in a Check.
+- **HyperbolicGroups**: the lemma (§4.3) for groups acting on hyperbolic spaces, with §2.2 for its
+  hypothesis on a geodesic space, finite-index subgroups and finite kernels (§5.2), and `ℤⁿ` in
+  Euclidean space (§5.3); the logarithmic spiral of §2.3 in a Check.
 - **EndsOfGroups** and **GrowthOfGroups**: finite-index subgroups and finite kernels (§5.2).
 - **AsymptoticDimension**: quasi-isometric embeddings, quasi-inverses and quasi-isometric spaces
   (§§1.3–1.5), `r`-chains (§2.1), the word metric, the Cayley graph, change of generators and
@@ -745,9 +747,10 @@ from Mathlib's `Group.Generators` and cite no section of this roadmap.
 
 - **Owned here.** Coarse anti-Lipschitz maps, completions, products and quasi-dense subspaces, and
   the quasi-isometry group (Layer 1); chains, coarsely connected and coarsely geodesic spaces, with
-  their characterization by quasi-geodesics (Layer 2); the type synonym carrying the word metric,
-  its normed-group structure and coarse geodesicity, walks and words in the Cayley graph, change of
-  generators for families with uniformly bounded lengths, maps out of a word metric (Layer 3);
+  their characterization by quasi-geodesics (Layer 2); the name and layout `WithWordMetric` of the
+  dictionary's type synonym for the word metric, its normed-group structure, coarse geodesicity,
+  the count of its balls and properness, walks and words in the Cayley graph, change of generators
+  for families with uniformly bounded lengths, maps out of a word metric (Layer 3);
   orbit criteria for metrically proper and cobounded actions and the Milnor–Schwarz lemma
   (Layer 4); finite-index subgroups, finite kernels, `ℤⁿ` and free groups up to quasi-isometry
   (Layer 5).
