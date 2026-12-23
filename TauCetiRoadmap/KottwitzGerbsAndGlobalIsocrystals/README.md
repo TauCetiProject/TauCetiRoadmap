@@ -404,8 +404,9 @@ topology of discrete groups. Let `ξ_{K,S} ∈ H²(Γ, D_{K,S}(F̄))` be the ima
 
 The limit gerb `E_F` is an extension `1 → D_F(F̄) → E_F → Γ → 1` of topological groups with class
 `ξ_F`. It is unique up to isomorphism. The isomorphism is not unique up to conjugation by `D_F(F̄)`:
-the obstruction is `H¹(Γ, D_F(F̄)) = lim¹ D_{K,S}(F)`, and this group is uncountable for `F`
-nonarchimedean (Kaletha–Taïbi 2018, Lemma 3.6.4, p. 22).
+the obstruction is `H¹(Γ, D_F(F̄)) = lim¹ D_{K,S}(F)`. This group is uncountable for `F`
+nonarchimedean (Kaletha–Taïbi 2018, Lemma 3.6.4, p. 22), and it is not zero for `F` a number field
+(Iakovenko 2022, §4.7, p. 16, stated there without proof).
 *Needs:* §§3.1–3.3; §1.3; Tau Ceti `TauCeti.ModuleTower.lim`, `TauCeti.ModuleTower.limOne`,
 `TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`; ArithmeticGaloisDuality §R02.1.2 (the
 case of finite modules, as a model of the proof) and §R02.1.5 (continuous extensions).
