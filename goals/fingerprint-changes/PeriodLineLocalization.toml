@@ -1,0 +1,20 @@
+[[section]]
+key = "PadicHodgeTheory.2.5"
+from_fp = "0518bc5184f8"
+to_fp = "750c38e6460c"
+fp_rule = 1
+kind = "editorial"
+
+[[section]]
+key = "PadicPeriodRings.3.3"
+from_fp = "76520dfde9a1"
+to_fp = "a77cc65a314d"
+fp_rule = 1
+kind = "strengthened"
+
+[[section]]
+key = "PadicPeriodRings.5.1"
+from_fp = "36b3a31f9913"
+to_fp = "ff1925999266"
+fp_rule = 1
+kind = "editorial"
