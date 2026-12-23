@@ -1,15 +1,15 @@
-<!--tauceti-status:v1 {"roadmap":"PseudodifferentialOperators","to_sha":"02914fb202af6e52004f565026b67287c163bdb3","ts":"2026-12-21T17:13:38Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","state":"done"},{"id":"Layer 6","state":"done"},{"id":"Layer 7","remaining":"§7.2: global approximants D_ε of the product operator D and the equality of its even-to-odd index with that of the quantized A_χ","state":"partial"},{"id":"Layer 8","state":"done"},{"id":"Layer 9","state":"done"}],"readme_sha":"e69dd2c2575133e490da5d421773fce6edc532ef334ac2fda8095da0a4a0a499","roadmap":"PseudodifferentialOperators","to_sha":"02914fb202af6e52004f565026b67287c163bdb3"}-->
+<!--tauceti-status:v1 {"roadmap":"PseudodifferentialOperators","to_sha":"4439b07132087ce79efeeea6c9398909eb6a6baf","ts":"2026-12-22T12:04:06Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","state":"done"},{"id":"Layer 6","state":"done"},{"id":"Layer 7","remaining":"§7.2: feed the global approximants of D's even-to-odd block into the comparison criterion to equate its equivariant index with that of the quantized A_χ","state":"partial"},{"id":"Layer 8","state":"done"},{"id":"Layer 9","state":"done"}],"readme_sha":"e69dd2c2575133e490da5d421773fce6edc532ef334ac2fda8095da0a4a0a499","roadmap":"PseudodifferentialOperators","to_sha":"4439b07132087ce79efeeea6c9398909eb6a6baf"}-->
 # Status: PseudodifferentialOperators
 
-This file documents the status of the PseudodifferentialOperators roadmap up until `02914fb` (2026-12-21T17:13:38Z). There may have been subsequent updates.
+This file documents the status of the PseudodifferentialOperators roadmap up until `4439b07` (2026-12-22T12:04:06Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Eight of the nine layers are done, from the symbol calculus through Fredholm and index theory on compact bundles to the wave front calculus. Layer 7 is done except for one step of the equivariant product index. Powers of positive elliptic operators and the elliptic complexes are complete. What is missing is the comparison of the product operator D with the quantized cut-off symbol A_χ.
+**At a glance.** Eight of the nine layers are done, from the symbol calculus through Fredholm and index theory on compact bundles to the wave front calculus. Layer 7 is done except for one step of the equivariant product index: comparing the product operator D with the quantized cut-off symbol A_χ. Powers of positive elliptic operators, real and complex, and the elliptic complexes are complete.
 
 ### Named results
 
@@ -22,23 +22,22 @@ https://github.com/TauCetiProject/TauCetiProgress for what that means.
 ### Notable definitions and infrastructure
 
 - **Operators as patched quantizations.** On a compact manifold, the classical operators between bundles are spans of chart quantizations modulo smoothing operators ([`sectionClassicalPseudodifferentialOperators_eq_span_sectionChartQuantization_sup`](https://taucetiproject.org/docs/TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/PatchedQuantization.html#TauCeti.sectionClassicalPseudodifferentialOperators_eq_span_sectionChartQuantization_sup)). With the full-symbol quotient, this lets global questions be settled chart by chart.
-- **Complex powers by Seeley's contour.** A strictly positive operator with compact resolvent has complex powers A^(−s) given by Seeley's contour integral of the resolvent ([`negCpow_eq_integral_Ioi_add_circleIntegral_resolvent`](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/LinearPMap/Power/Contour.html#LinearPMap.negCpow_eq_integral_Ioi_add_circleIntegral_resolvent)). These powers satisfy the semigroup law and agree with the spectral powers at real exponents.
-- **The comparison criterion for the product index.** Suppose norm approximations of an operator are positive relative to the uncut external product symbol. Then the operator has the equivariant index of the quantized A_χ ([`exists_pos_equivariantIndex_eq_sectionChartSobolevEquivariantIndex_of_re_inner_uncut_pos`](https://taucetiproject.org/docs/TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/EquivariantIndex/ExternalProduct.html#TauCeti.exists_pos_equivariantIndex_eq_sectionChartSobolevEquivariantIndex_of_re_inner_uncut_pos)). This is the form in which the last step of §7.2 is meant to be closed.
+- **Complex powers.** A self-adjoint operator with compact resolvent has complex powers of both signs. The negative ones are given by Seeley's contour integral of the resolvent ([`negCpow_eq_integral_Ioi_add_circleIntegral_resolvent`](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/LinearPMap/Power/Contour.html#LinearPMap.negCpow_eq_integral_Ioi_add_circleIntegral_resolvent)), and the positive ones are their inverses ([`posCpow`](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/LinearPMap/Power/Complex.html#LinearPMap.posCpow)). Both satisfy the semigroup law and agree with the spectral powers at real exponents. They are invariant when the operator is.
+- **Norm approximation of the product block.** The even-to-odd block of D on M × N is a norm limit of classical operators ([`exists_blockLinearMap_mem_sectionClassicalPseudodifferentialOperators_norm_sub_lt`](https://taucetiproject.org/docs/TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Sobolev/ProductChart/BlockApproximation.html#TauCeti.exists_blockLinearMap_mem_sectionClassicalPseudodifferentialOperators_norm_sub_lt)). A criterion says that approximations positive relative to the uncut external product symbol have the equivariant index of the quantized A_χ ([`exists_pos_equivariantIndex_eq_sectionChartSobolevEquivariantIndex_of_re_inner_uncut_pos`](https://taucetiproject.org/docs/TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/EquivariantIndex/ExternalProduct.html#TauCeti.exists_pos_equivariantIndex_eq_sectionChartSobolevEquivariantIndex_of_re_inner_uncut_pos)). Together these are the intended route to the last step of §7.2.
 
 ### Roadmap coverage
 
-Layers 1 through 6, 8 and 9 are done. They include Peetre's theorem in jet form, the Schwartz kernel theorem on bundles, Sunada's theorem for the H² Laplacian and Hörmander's pullback theorem for wave front sets. Layer 7 is partial. §7.1 is done: spectral and complex powers, their Sobolev domains and invariance, and classicality of every real power of a positive elliptic operator, for scalars and on bundles. §7.3 is done. In §7.2 the following are proved:
+Layers 1 through 6, 8 and 9 are done. They include Peetre's theorem in jet form, the Schwartz kernel theorem on bundles, Sunada's theorem for the H² Laplacian and Hörmander's pullback theorem for wave front sets. Layer 7 is partial. §7.1 is done: spectral and complex powers of both signs, their Sobolev domains and invariance, and classicality of every real power of a positive elliptic operator. §7.3 is done. In §7.2 the following are proved:
 
 - the equivariant index and its homotopy invariance;
-- both order normalizations, each preserving the index and the second one now classical;
+- both order normalizations, each preserving the index;
 - the cut-off symbol A_χ and its equivariant quantization;
-- the graph-norm comparison of D with H¹(M × N);
-- product-chart approximations of the chart terms, close in norm, classical and positive relative to the uncut block;
-- truncated smoothing residuals;
-- multiplicativity for the graded operator.
+- the identification of the graph space of D with H¹(M × N);
+- multiplicativity of the index for the graded operator;
+- global classical approximants of D's even-to-odd block.
 
-The step that remains is to build global approximants of D and to conclude that the index of its even-to-odd block equals that of the quantized A_χ.
+Still missing is the theorem that the even-to-odd index of D equals that of the quantized A_χ.
 
 ## The frontier
 
-- **Comparison of D with the quantized A_χ.** The chart approximations of P ⊗ 1 and 1 ⊗ Q, with the truncated residuals, still have to be patched into global approximants D_ε of D on M × N, averaged over G × H and shown to converge in the H¹ → L² norm. They must then be checked against the comparison criterion above. No theorem yet states that the even-to-odd index of D equals the equivariant index of the quantized A_χ.
+- **Comparison of D with the quantized A_χ.** The global classical approximants of D's even-to-odd block exist. From the supplied material it is unclear whether they are already averaged over G × H and shown positive relative to the uncut product symbol, which the comparison criterion requires. No theorem yet concludes that the even-to-odd index of D equals the equivariant index of the quantized A_χ. That equality is the one remaining milestone of the roadmap.
