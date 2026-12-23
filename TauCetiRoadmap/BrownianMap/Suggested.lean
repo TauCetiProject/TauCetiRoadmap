@@ -379,6 +379,11 @@ theorem typical_unique {ν : Measure Sample} (hν : IsLimit ν) :
 def across {n : ℕ} (x : LabelledTree n) (i j : ℕ) : ℝ :=
   (graph true x).dist (left x i) (right j)
 
+/-- §5.1. Read the two banks from the mark, transposing on the left branch. -/
+def crossing {n : ℕ} (y : LabelledTree n) (rev : Bool) (j l : ℕ) : ℝ :=
+  if rev then across y (depth y - l) (depth y - j)
+  else across y (depth y - j) (depth y - l)
+
 /-- §5.1. Separation away from the seam endpoints. -/
 theorem separation : ∃ ε η : ℝ, 0 < ε ∧ 0 < η ∧ ∀ᶠ n : ℕ in atTop,
     let h := (n : ℝ) ^ (1/4 : ℝ)
@@ -389,7 +394,7 @@ theorem separation : ∃ ε η : ℝ, 0 < ε ∧ 0 < η ∧ ∀ᶠ n : ℕ in at
   sorry
 
 /-- §5.2. Exact traversal at the root and approximate traversal near the mark.
-The two probability bounds concern separate events. -/
+On the second event, (17) holds in both orientations with the same error. -/
 theorem traversal : ∃ a₀ : ℝ, 0 < a₀ ∧ ∀ a b c : ℝ, 0 < a → a < a₀ → 15*a < b → b < c →
     ∃ (η : ℝ) (δ : ℕ → ℝ), 0 < η ∧ Antitone δ ∧ Tendsto δ atTop (𝓝 0) ∧
     ∀ᶠ n : ℕ in atTop,
@@ -397,11 +402,13 @@ theorem traversal : ∃ a₀ : ℝ, 0 < a₀ ∧ ∀ a b c : ℝ, 0 < a → a < 
       let i := ⌊a*h⌋₊
       let j := ⌊a*h/3⌋₊
       let P := uniformOn (Set.univ : Set (LabelledTree n))
+      let nearMark := {x : LabelledTree n | (depth x : ℝ) ∈ Set.Ioo (b*h) (c*h) ∧
+        crossing x false j j + (4*a/3 - δ n)*h ≤ crossing x false i i}
       η ≤ P.real {x | (depth x : ℝ) ∈ Set.Ioo (b*h) (c*h) ∧
         across x i i = across x j j + 2*((i : ℝ)-j)} ∧
-      η ≤ P.real {x | (depth x : ℝ) ∈ Set.Ioo (b*h) (c*h) ∧
-        across x (depth x - j) (depth x - j) + (4*a/3 - δ n)*h ≤
-        across x (depth x - i) (depth x - i)} :=
+      η ≤ P.real nearMark ∧
+      ∀ x ∈ nearMark, ∀ rev : Bool, ∀ k ∈ Set.Icc j i, ∀ l ≤ i,
+        crossing x rev j l + (k : ℝ) - j ≤ crossing x rev k l + δ n*h + 2 :=
   sorry
 
 /-- §5.3. A label hit on the ancestral line, on either side of the contour. -/
@@ -491,11 +498,6 @@ def leftBranch {n m : ℕ} (x : LabelledTree n) (idx h i : ℕ) (y : LabelledTre
 def hitIndex {n : ℕ} (x : LabelledTree n) (r : ℝ) (rev : Bool) : ℕ :=
   let A := {i | i ≤ 2*n ∧ tag x i = -⌊r / labelScale n⌋}
   if rev then sSup A else sInf A
-
-/-- §5.4. Read the two banks from the mark, transposing on the left branch. -/
-def crossing {n : ℕ} (y : LabelledTree n) (rev : Bool) (j l : ℕ) : ℝ :=
-  if rev then across y (depth y - l) (depth y - j)
-  else across y (depth y - j) (depth y - l)
 
 /-- §5.4. Six discrete tests and a near-optimal crossing in the cut subtree. -/
 def succeeds {n : ℕ} (x : LabelledTree n) (q : Scales) (α r : ℝ)

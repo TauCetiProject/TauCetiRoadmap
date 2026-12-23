@@ -57,28 +57,33 @@ the metric and proves convergence.
 
 ### 1.1 The two arcs and the chain distance
 
-For continuous real functions $g,z$ on $I$, put $m_f(s,t)=\min_{[s\wedge t,s\vee t]} f$
+For a pair of continuous real functions $g,z$ on $I$ (`Code`), put
+$m_f(s,t)=\min_{[s\wedge t,s\vee t]} f$
 and $d_f(s,t)=f(s)+f(t)-2m_f(s,t)$. With $s\le t$ put
 
 $$
 A_z(s,t)=z(s)+z(t)-2\max\{m_z(s,t),\min(m_z(0,s),m_z(t,1))\}
 $$
 
-and use symmetry. Prove joint continuity, homogeneity under nonnegative
-label scaling, invariance under translation, and the bound $4\|z-z'\|_\infty$
-for changes of labels. Form $D^*_{g,z}$ by minimizing in the sense of an
+and use symmetry (`arcCost`). Prove joint continuity, homogeneity under
+nonnegative label scaling, invariance under translation, and the bound
+$4\|z-z'\|_\infty$ for changes of labels. Form $D^*_{g,z}$ (`star`) by taking an
 infimum over $k+1$ pairs $(u_i,v_i)$, $0\le i\le k$, $k\ge0$, with
 $u_0=s$, $v_k=t$, and $d_g(v_i,u_{i+1})=0$ at each join. The cost is
-$\sum_i A_z(u_i,v_i)$. Establish `star_greatest`. This is the greatest
-pseudometric below $A_z$ vanishing on the fibres of $d_g$. Concatenate
+$\sum_i A_z(u_i,v_i)$, and `chainCosts` collects these costs at fixed $k$.
+Prove `star_greatest`. The result is the greatest pseudometric below
+$A_z$ vanishing on the fibres of $d_g$. Concatenate
 and reverse chains, allowing zero-length paid segments at either end.
-Continuity in the two times follows from the triangle inequality and
-$D^*\le A_z$. No continuity of the infimum in $g$ is assumed.
+Every pseudometric below $A_z$ is continuous in the two times by
+the triangle inequality, so it suffices to compare continuous
+pseudometrics (`IsSurfaceMetric`). No continuity of the infimum in $g$
+is assumed.
 
 For a compatible labelled excursion, identify the resulting distance on
 $T_g$ with the chain construction using the minimum arc cost over all
 representatives of each vertex pair (U §2.4). Prove that $|z(s)-z(t)|$
-is a lower bound, with equality when one time minimizes $z$.
+is a lower bound, with equality when one time minimizes $z$
+(`star_radial` at the first minimum).
 Prove equivariance under cyclic rerooting with recentering.
 
 *Needs:* BrownianSnake §§1.2, 3.2; ContinuumRandomTrees §§2.1–2.2.
@@ -89,13 +94,20 @@ reach $-1$, giving cost two and chain distance zero. Between $1/4$ and
 $3/4$ the heights agree but $d_g=2$. Replacing $z$ by the compatible
 $(0,1,0,-1,0)$ gives chain distance two between these last visits.
 
+To test `arcCost` alone, take $z=(0,0,-1,0,0)$ on the same knots.
+Between $1/4$ and $3/4$ the direct arc reaches $-1$ and the arc through
+the root stays at zero. Thus $A_z(1/4,3/4)=0$, whereas using just the
+direct arc gives $d_z(1/4,3/4)=2$.
+
 ### 1.2 Random continuous distances
 
 For fixed $k$ prove attainment and closedness of the joint sublevel set
-in $(g,z,s,t)$ by projection from a compact cube of witnesses. Deduce
-Borel measurability of $D^*$ at each pair using **strict** sublevels,
-then into $C(I^2,\mathbb R)$ by evaluations on a countable dense set.
-This defines `IsStarMap` uniquely on the entire product of path spaces.
+in $(g,z,s,t)$ (`isClosed_chain_sublevel`) by projection from a compact
+cube of witnesses. Deduce Borel measurability of $D^*$ at each pair
+using **strict** sublevels, then into $C(I^2,\mathbb R)$ (`Surface`)
+by evaluations on a countable dense set. Prove that exactly one map
+on the whole product of path
+spaces satisfies `IsStarMap` (`existsUnique_starMap`).
 
 *Needs:* §1.1; Mathlib compact projection and Borel spaces of continuous maps.
 
@@ -105,15 +117,17 @@ Continuous pseudometrics form a closed subset of the surface space.
 Construct the metric quotient, prove compactness and that the projection
 is a quotient map with full-support pushforward. Show that a surjective
 distance presentation with this pushforward determines the same GHP class
-(`Presents`). The class map is 1-Lipschitz in the uniform distance by
-coupling each time to itself. Extend measurably off the closed domain
-by a fixed singleton. Prove `exists_projection` and `dist_projection_le`,
+(`Presents`). Couple each time to itself to prove that the class map
+(`IsProjection`) is 1-Lipschitz on this domain in the uniform distance.
+Extend measurably off the closed domain by a fixed singleton.
+Prove `exists_projection` and `dist_projection_le`,
 and define `IsBrownianMapLaw` by composing this projection with §1.2
 and pushing forward the normalized pair law. Prove existence and uniqueness
-of this law. In `markedProjection` keep the measured class together with
-the distance array on finitely many marked times and a countable sample.
-Prove joint measurability in the surface and all times. For fixed times
-the same correspondence preserves each mark and bounds every array entry
+of this law (`existsUnique_brownianMapLaw`). In `markedProjection` keep the
+measured class together with the distance array on finitely many marked
+times and a countable sample. Prove `marked_projection_spec`. This map
+is jointly measurable in the surface and all times. For fixed times the
+same correspondence preserves each mark and bounds every array entry
 difference by the uniform distance between surfaces.
 
 *Needs:* §1.2; BrownianSnake §3.1; GromovHausdorffProkhorov §§2.4, 3.2, 4.4, 7.1.
@@ -124,7 +138,8 @@ difference by the uniform distance between surfaces.
 
 For $n\ge1$ in the CVS (Cori–Vauquelin–Schaeffer) encoding, let $v_i,L_i$ denote
 the address and label at visit $0\le i\le 2n$, repeating the root at the
-end. The extra vertex $\partial$ has label $\min L-1=-d$. Write $\gamma$
+end (`vertex` and `tag`). The extra vertex $\partial$ has label
+$\min L-1=-d$, where $d$ is `depth`. Write $\gamma$
 for the path of first visits to $0,-1,\ldots,1-d$ followed by $\partial$.
 Cut along its edges. Construct this as a map with ordered boundary darts
 and prove the following description on vertices (U §3.1).
@@ -133,17 +148,20 @@ Keep the $2n$ departing corners. For each, connect to the first strictly
 later label one lower, testing through time $2n$ inclusive. On failure
 connect to vertex $1-L_i$ on a new path $\gamma'$ of length $d$ from
 the root to $\partial$, instead of wrapping. Include the edges of that
-path. Prove that the two boundary paths are geodesics disjoint inside,
-that gluing recovers the original map and cyclic successor arcs, and
+path. In `Node` use tree addresses and indices of new vertices. The
+paths $\gamma,\gamma'$ are `left` and `right`, and `target` gives the
+successor in each graph. Prove that the two boundary paths are
+geodesics disjoint inside, that gluing recovers the original map and
+cyclic successor arcs, and
 that the extra boundary face has degree $2d$ with the other faces
 quadrangular. For $d=1$ the same simple graph suffices for distances,
 with a duplicated edge if the boundary face is retained.
 
 Prove the two graph models in `graph` equivalent on active vertices to
 the embedded constructions for shortest-path distance, for either CVS
-sign. Show connectedness there, equality of the two distances from the
-root to $v_i$, and distance $L_i+d$ from $v_i$ to $\partial$ in both
-graphs. Prove
+sign. Show connectedness there. Prove `cut_bounds`. The two distances
+from the root to $v_i$ agree, the distance from $v_i$ to $\partial$
+is $L_i+d$ in both graphs, and
 $$
 d_{\rm gr}(v_i,v_j)\le\widetilde d_{\rm gr}(v_i,v_j)
 \le L_i+L_j-2\min_{i\le k\le j} L_k+2,\qquad i\le j.
@@ -170,10 +188,12 @@ and the new vertex. The mark is two steps from the root in both graphs.
 
 On the visit grid interpolate $a_n d_{\rm gr}$ and
 $a_n\widetilde d_{\rm gr}$ bilinearly, cell by cell, using closed cells
-including the final row and column (`IsGrid`). Prove uniqueness, agreement
-on overlaps and measurability as functions of the tree. Replacing both
-arguments by left endpoints changes either value by at most $6a_n$,
-by §2.1. Improve to $4a_n$ for the closed graph using the two-edge
+including the final row and column (`IsGrid`). Prove existence and
+uniqueness of the interpolants at all positive sizes (`Grids`,
+`existsUnique_grids`), agreement on overlaps and measurability as
+functions of the tree. Replacing both arguments by left endpoints
+changes either value by at most $6a_n$ by §2.1. Improve to $4a_n$
+for the closed graph using the two-edge
 step bound. At time one take the last cell. Prove a common modulus bound
 by controlling each endpoint change by twice the oscillation of scaled
 labels over the time change enlarged by two mesh lengths, plus $2a_n$,
@@ -188,8 +208,8 @@ to be a pseudometric.
 ### 2.3 Joint subsequential limits
 
 Prove tightness in the uniform product space of contour, labels, closed
-and cut surfaces. Apply the label limit, the modulus bound, compactness
-by equicontinuity, Prokhorov and almost sure realization. Give the
+and cut surfaces (`Sample`). Apply the label limit, the modulus bound,
+compactness by equicontinuity, Prokhorov and almost sure realization. Give the
 subsequence theorem `subseq_limit` for every sequence tending to infinity.
 In `IsLimitAlong` keep the strictly increasing index sequence $k$, with
 sizes $k(m)+1$. In `IsLimit` quantify existentially over $k$. Only weak
@@ -222,11 +242,16 @@ for maximality only after this step. See U Theorem 2.3 and Proposition 3.1.
 ### 3.1 Rerooting as measured spaces
 
 For each limit prove `marked_law`. Given the realization take independent
-uniform times. The infinite distance matrix in $D$ starting with
-$0,s_*$ followed by these times has the same distribution as the matrix
-on the uniform times alone. Include any finite truncation. For the first
-point, uniform corner rotation preserves the tree law and relabels the
-same closed map with its extra mark, up to changing the rooting dart.
+uniform times. The infinite distance matrix (`matrix`) in $D$ starting with
+$0,s_*$ followed by these times (`marked`) has the same distribution as
+the matrix on the uniform times alone. Include any finite truncation.
+G Theorem 8.1 gives rerooting for finitely many sampled points.
+U (46) uses the three-point identity. Here establish the full array law
+with both distinguished points by the following argument.
+
+For the first point, uniform corner rotation preserves the tree law
+and relabels the same closed map with its extra mark, up to changing
+the rooting dart.
 Use a uniform rotation and independent extra corners, then the corrected
 sampling of BrownianSnake. For the mark use conditional uniformity given
 the rooted map. Equivalently, on each finite map the mark and freshly
@@ -252,10 +277,12 @@ isometry need not preserve the coding trees.
 For each $0<\delta<1$ prove `ball_bounds`. Uniformly over centres and
 $0<r<1$, the closed $D$-ball has mass at most $Cr^{4-\delta}$ and
 the open $D^*$-ball has mass at least $cr^{4+\delta}$ for finite positive
-random constants. Each ball here means its inverse image in $I$.
+random constants (U (38)–(39), proof of Proposition 6.1). Each ball
+here means its inverse image in $I$.
 
-For the first bound transfer all occupation moments at $x_*$ by §3.1 to
-a uniform centre. A ball of mass greater than $b$ forces a set of centres
+For the upper bound adapt the occupation argument of G Corollary 6.2
+to the pointed coding. Transfer all occupation moments at $x_*$ by §3.1
+to a uniform centre. A ball of mass greater than $b$ forces a set of centres
 of mass greater than $b$ to have double-radius balls of mass greater than
 $b$. Markov's inequality at moment $k$ therefore costs $b^{-(k+1)}$.
 Take $b=r^{4-\delta}$, use the occupation estimate with loss $\delta/2$
@@ -269,7 +296,7 @@ available in the zero-set argument.
 
 ### 3.3 Identification of the zero sets
 
-For every time pair simultaneously prove
+Prove `zero_sets` simultaneously for every time pair.
 $$
 D(s,t)=0\iff d_e(s,t)=0\ \text{or}\ A_Z(s,t)=0,\qquad
 \widetilde D(s,t)=0\iff d_e(s,t)=0\ \text{or}\ d_Z(s,t)=0.
@@ -339,10 +366,11 @@ does not assign a uniform positive tree law to the rotated finite tree.
 
 ### 3.4 Geodesics and comparison
 
-Prove both limiting quotients geodesic by approximate midpoints on
-successively finer finite paths and compactness. In `Travels` an arbitrary
-time representative at each parameter suffices. Prove for every
-$0<\delta<1$ that $D^*\le C_\delta D^{1-\delta}$ simultaneously on all pairs.
+Prove both limiting quotients geodesic (`geodesic`) by approximate
+midpoints on successively finer finite paths and compactness.
+In `Travels` an arbitrary time representative at each parameter suffices.
+Prove `holder_comparison`. For every $0<\delta<1$ there is a finite
+random $C_\delta>0$ with $D^*\le C_\delta D^{1-\delta}$ on all pairs.
 For $l=D(x,y)>0$ small, take successive last exits along a $D$-geodesic
 from open $D^*$-balls of radius $l$, ending with the terminal piece.
 The centres before the endpoint are $l$-separated in $D^*$, and their
@@ -357,14 +385,17 @@ Apply §3.2 with loss $\delta/2$ on each side and sum the costs
 ### 4.1 Simple geodesics
 
 For a visit $s$, take $\phi_s(r)$ to be the first cyclic visit after or
-at $s$ with label $Z_s-r$, $0\le r\le Z_s+\Delta$. Prove that
-$p(\phi_s(r))$ is a geodesic to $x_*$ for both distances, by the radial
-lower bound and the arc upper bound. Prove that changing visits within a
+at $s$ with label $Z_s-r$, $0\le r\le Z_s+\Delta$ (`descend`, U §2.6).
+Prove `simple_geodesic`. The path $p(\phi_s(r))$ is a geodesic
+to $x_*$ for both distances by the radial lower bound and the arc
+upper bound. Prove that changing visits within a
 leaf class gives the same path. Distinct visits to a skeleton point
 give distinct paths which separate immediately at their start. Identify
 the skeleton with the points admitting more than one such path, and prove
 it has zero volume. In particular with $S_r,S'_r$ the first and last
-hits of $-r$, $\Gamma(r)=p(S_r)=p(S'_r)$ for $0\le r\le\Delta$.
+hits of $-r$, $\Gamma(r)=p(S_r)=p(S'_r)$ for $0\le r\le\Delta$
+(U p. 8 and §2.6). The arc through zero has minimum $-r$, so the two
+hits project to the same point.
 
 *Needs:* §§1.1, 2.3, 3.3; BrownianSnakeExcursions §6.1.
 
@@ -375,7 +406,8 @@ labels and conditioned to be nonnegative under `positiveLaw n 1`. Read
 distances from the mark at the tail of the rooting dart. As in §2.3,
 from any strictly increasing $k$ extract a further subsequence $k\circ l$
 along which the contour, labels and closed field converge jointly
-(`subseq_rootLimit`). Write $(g,z,B)$ for a sample of such a limit.
+(`subseq_rootLimit`). Write $(g,z,B)$ for a sample of such a limit
+(`IsRootLimitAlong`).
 Adding back $a_n$ to the scaled labels has no effect on the limit. The
 limiting pair is the snake rerooted at its minimum, and $B(0,s)=z(s)$.
 
@@ -383,6 +415,7 @@ Prove `root_matrix_transfer`. Given a §2.3 limit along $k$ and a positive
 limit along $k\circ l$, the array for $B$ on $0,U_0,U_1,\ldots$ has
 the law of the array for $D$ on $s_*,U_0,U_1,\ldots$, with the $U_i$
 independent uniform times independent of the respective codes and fields.
+Use `prependMark` for each array's initial point.
 Compare first at each common size. Both encodings give the uniform rooted
 map after forgetting the extra vertex. In each, use the rooting dart's
 tail and fresh independent uniform vertices given this map. The tree
@@ -401,13 +434,13 @@ are the only minima and represent the same point.
 Prove the extremal-lift theory of G §§4–7, with the following targets.
 
 - From the root to a visit $U$, take the pointwise infimum of lifts
-  valued in $[0,U]$ and the supremum of lifts valued in $[U,1]$.
+  valued in $[0,U]$ (`lowerLift`) and the supremum of lifts valued in $[U,1]$.
   Prove these project to geodesics using closure under pairwise minima
   of lifts taking smallest representatives, and its maximum counterpart.
   Prove monotonicity and the appropriate one-sided continuity.
 - Fix $0<U<1$, $0<u_0<U/2$, $0<\delta<u_0/2$ and $\eta>0$. Uniformly for
   $u_0\le u<v\le U$, $\alpha>0$, let $V$ mean the minimal lift visits
-  $(u,v]$. Prove
+  $(u,v]$ (`visits`). Prove `visit_bound`.
   $$
   \Pr(V,\ g_u>\eta,\ \min_{[\eta/2,g_u]} W_u>\eta,\
              m_g(u-\delta,u)>g_u-\alpha)\le C\alpha\Pr(V),
@@ -452,8 +485,9 @@ Let the time decrease to zero and take a converging subsequence of
 starting representatives. Prove convergence of the cyclic first-hit rule
 modulo zero classes at each fixed positive drop, since any skipped
 plateau has endpoints identified by the arc rule.
-Deduce `typical_unique`, both for $\rho,x_*$ and for two independent volume
-points.
+Deduce `typical_unique`. The geodesic is unique up to choice of time
+representatives (`UniqueRoute`) both for $\rho,x_*$ and for two
+independent volume points.
 
 *Needs:* §§3.1, 3.3–3.4, 4.1–4.2.
 
@@ -462,14 +496,16 @@ points.
 ### 5.1 Separation in the cut map
 
 Write $R_n(i,j)=\widetilde d_{\rm gr}(\gamma(i),\gamma'(j))$,
-$\bar R_n(i,j)=R_n(d-i,d-j)$, $h=n^{1/4}$. Prove convergence along
-the joint realizations of the two parametrized boundaries to the
+$\bar R_n(i,j)=R_n(d-i,d-j)$, $h=n^{1/4}$. Thus `across` indexes the
+banks from the root. The function `crossing` indexes them from the mark,
+using $\bar R_n$ for `false` and its transpose for `true`. Prove convergence
+along the joint realizations of the two parametrized boundaries to the
 images of first and last hits of $-r$ in the cut quotient.
 Use the last occurrence of the preceding level to approximate a new
 vertex, first for deterministic interior levels and then by equicontinuity.
 Prove disjointness in the interior by §3.3 and the no-increase lemma.
-Show there are $\epsilon,\eta>0$ such that, for every sufficiently
-large $n$, with probability at least $\eta$,
+Prove `separation`. There are $\epsilon,\eta>0$ such that, for every
+sufficiently large $n$, with probability at least $\eta$,
 $$
 10h\le d\le11h,\qquad
 \min_{h\le i,j\le9h} R_n(i,j)\ge\epsilon h .
@@ -489,13 +525,18 @@ $0<a<a_0$ and $15a<b<c'$ there are $\eta>0$ and $\delta_n\downarrow0$
 such that each of the following events, intersected with $bh<d<c'h$,
 has probability at least $\eta$ for all sufficiently large $n$.
 Here $i=\lfloor ah\rfloor$, $j=\lfloor ah/3\rfloor$.
+
 $$
 R_n(i,i)=R_n(j,j)+2(i-j),\qquad
 \bar R_n(i,i)\ge\bar R_n(j,j)+(4a/3-\delta_n)h .
 $$
-In the second event prove also
-$\bar R_n(k,l)\ge\bar R_n(j,l)+k-j-\delta_n h-2$
-for $j\le k\le i$, $0\le l\le i$, and its transpose.
+
+On the second event prove U (17) and its transpose with the same
+$\delta_n$. For $j\le k\le i$ and $0\le l\le i$ the bound is
+
+$$
+\bar R_n(k,l)\ge\bar R_n(j,l)+k-j-\delta_n h-2 .
+$$
 
 Build these ingredients of the proof.
 
@@ -540,6 +581,13 @@ Build these ingredients of the proof.
   of the two seams by short connectors. Treat crossings near an endpoint
   by the radial bound instead. Prove the positive liminf with each
   fixed tolerance first and choose $\delta_n$ by diagonalization.
+- Deduce (17) from the second diagonal bound. For $l\ge j$ use the
+  triangle inequalities along the two banks and $2(i-j)\le 4ah/3+2$.
+  For $l<j<k$ shortest paths for $(k,l)$ and $(j,j)$ meet because
+  their endpoints alternate on the boundary. Splicing at a meeting
+  point gives
+  $\bar R_n(k,l)+\bar R_n(j,j)\ge\bar R_n(k,j)+\bar R_n(j,l)$,
+  reducing the claim to $l=j$. Exchange the banks for the transpose.
 
 *Needs:* §§2.1, 3.1, 4.3, 5.1; BrownianSnake §§2.2–2.3, 5.2, 6.1; PlanarMaps §§1.2–1.4, 2.3, 4.5; ContinuumRandomTrees §4.3.
 
@@ -550,10 +598,10 @@ Fix $0<m<1/2$, $A>m$, $0<\kappa<1/4$, $m\le r\le A$. All levels in
 $Z_0-r$ on a general continuous code. On the snake law $Z_0=0$.
 For a hit $S_r$ let $\eta_d$ be the first time $t\ge S_r$ with
 $e_t=m_e(S_r,t)$ and $Z_t=-r+d$. Define $\eta'_d$ by running backwards
-from $S'_r$. Use $0<d\le r$.
+from $S'_r$. Use $0<d\le r$ (`ancestorHit`).
 
 For $0<\alpha<1/10$ choose positive constants $a,b,b',w,l,h',\lambda$
-and integer $K\ge2$ as follows (`Scales.Valid`).
+and integer $K\ge2$ (`Scales`) satisfying `Scales.Valid`.
 $$
 2a+w<\alpha,\quad b<a,\quad 2<l<h'<4,\quad Kb'\ge a,\quad
 0<\lambda<1,\quad
@@ -563,9 +611,11 @@ $$
 Prove feasibility by choosing $b$ strictly between $\alpha/3$ and
 $a<\alpha/2$, then small $b',w,h'-l,\lambda$ and large $K$.
 The last inequality ensures a nonempty depth window common to **all**
-sizes in the prescribed band.
+sizes in the prescribed band. In U p. 43 the factor $(1+\lambda)^{1/4}$
+multiplies the upper endpoint instead. That condition alone does not
+give the common window used in the proof of U Lemma 5.2, (28).
 
-For $d=K^{-k}$ with $K^2d<m$, define $E_k$ by $S_r<1-\kappa$ and
+For $d=K^{-k}$ with $K^2d<m$, define $E_k$ (`GoodScale`) by $S_r<1-\kappa$ and
 existence of a right graft $(u,v)$ above the running minimum from
 $S_r$, so $e_u=e_v=m_e(S_r,v)$ with strictly higher interior. Require
 
@@ -577,7 +627,8 @@ $S_r$, so $e_u=e_v=m_e(S_r,v)$ with strictly higher interior. Require
    $\eta_{K^2d}$ there is a label below $-r+wd$.
 6. $d^4<v-u<(1+\lambda)d^4$.
 
-Prove measurability and uniqueness of the witness. Enumerate the components
+Prove measurability of $E_k$ (`measurable_goodScale`) and uniqueness
+of the witness. Enumerate the components
 above the running infimum by an interior rational time. Find both ends by
 the last and first returns to the infimum at this time. For test 5 exhaust
 the strict label inequality by closed sublevels and test a minimum on a
@@ -617,8 +668,8 @@ Prove the conversion from the resulting exponential tail to `good_scales`.
 ### 5.4 Transferring a whole window to finite trees
 
 Choose also $\alpha/c<a_0$ of §5.2. Put $r_n=\lfloor r/a_n\rfloor$,
-$\sigma_n$ the first visit to label $-r_n$, and $\psi(z)$ the deepest
-ancestor height with label greater than $-r_n+z/a_n$. Write $\Psi(z)$
+$\sigma_n$ the first visit to label $-r_n$ (`hitIndex`), and $\psi(z)$
+the deepest ancestor height with label greater than $-r_n+z/a_n$. Write $\Psi(z)$
 for its last visit. Require a hit. For height $j$ strictly below the
 height of the hit vertex, take the branch made of that ancestor and
 **all** the children after the one leading to the hit, with their
@@ -675,8 +726,14 @@ scales, using $Kb'\ge a$ for the nested minimum restrictions. The
 conditional laws are uniform under the respective depth restrictions.
 Apply §5.2 at parameters $\alpha/c,(b+h')/c,(a+l)/(c(1+\lambda)^{1/4})$.
 Uniform positivity survives conditioning since the new depth band is
-contained in the required one. Use the boundary triangle inequality to
-increase the lower index to $u$. Apply §5.3 with $t$ an upper bound
+contained in the required one. Use the same sequence $\delta$ as in
+§5.2. Write $i_M,j_M$ for the indices in §5.2 at size $M$. The size
+band gives $j_M\le u$ and $v\le i_M$. Increase the lower index from
+$j_M$ to $u$ by the boundary triangle inequality. Since
+$\lfloor d^4 n\rfloor\le M\le n$ and $\delta$ decreases to zero,
+the error $\delta_M M^{1/4}$ is at most
+$\delta_{\lfloor d^4 n\rfloor}n^{1/4}$ in either orientation.
+Apply §5.3 with $t$ an upper bound
 strictly below one for the conditional failure probability. Hold $L$
 fixed through the size limit (U Lemma 5.2).
 
@@ -684,21 +741,24 @@ fixed through the size limit (U Lemma 5.2).
 
 ### 5.5 Local obstruction estimate
 
-Write $T_u$ for the tree descendants at visit $u$ and $J$ for the
-ancestral line of the minimizing vertex. Require $S_{r+\varepsilon}$
+Write $T_u$ for the tree descendants at visit $u$ (`descendants`) and
+$J$ for the ancestral line of the minimizing vertex. Require $S_{r+\varepsilon}$
 to exist, $s_*\in(\eta_m,\eta'_m)\cap(\kappa,1-\kappa)$ and
 $$
 \operatorname{dist}_D(\Pi T_u,\Pi J)>
 \max_{x\in\Pi T_u}D(x,\Gamma(r))\quad (u=\eta_m,\eta'_m).
 $$
-Prove for $0<\varepsilon<m$ that the probability of these conditions
+Call the displayed condition `Separated` at each end. Prove `local_failure`.
+For $0<\varepsilon<m$ the probability of these conditions
 and the existence of $z\in p([\eta_m,\eta'_m])$ with
 $$
 D(z,\Gamma(r))<D(z,\Gamma(r\pm\varepsilon))+\varepsilon
 \quad\text{for both signs}
 $$
 is at most $C\varepsilon^\beta$ with $C<\infty$, $0<\beta<1$
-uniform in $r\in[m,A]$ (U Lemma 5.3). This uses only positive levels.
+uniform in $r\in[m,A]$ (U Lemma 5.3). Here `Bad` tests both strict
+inequalities and `LocalFailure` is the full event. This uses only
+positive levels.
 
 Build the following steps of U (30)–(37).
 
@@ -740,7 +800,7 @@ Build the following steps of U (30)–(37).
 ### 6.1 Exceptional indices on the canonical geodesic
 
 For a path $g$ of length $L$, point $z$, cutoff $u>0$ and mesh
-$\epsilon=2^{-k}$, count the indices
+$\epsilon=2^{-k}$, count the indices (`badIndices`)
 $\lfloor u/\epsilon\rfloor<i<\lfloor L/\epsilon\rfloor$
 satisfying both strict inequalities of §5.5 with $g$ in place of
 $\Gamma$, $r=i\epsilon$. For $\Gamma$ and an independent uniform volume
@@ -809,8 +869,11 @@ Deduce joint convergence of the two scaled contours and the closed
 distance surface to $(e,Z,D^*)$ by the subsequence criterion
 (`tendsto_distances`). Construct the scaled vertex class with uniform
 probability on all $n+2$ vertices and prove invariance under relabelling
-and change of mark (`IsQuadMap`). Prove unique descent along `forgetMark`
-to `RootedQuad` (`IsRootedQuadMap`). Every fibre has cardinality $n+2$
+and change of mark (`IsQuadMap`, `existsUnique_quadMap`). Give the finite
+classes `RootedQuad` the discrete measurable structure
+(`rootedQuadMeasurableSpace`). Prove unique descent along `forgetMark`
+to a family `RootedMaps` satisfying `IsRootedQuadMap`
+(`existsUnique_rootedQuadMap`). Every fibre has cardinality $n+2$
 by rigidity of rooted maps. Thus forgetting the extra vertex sends
 the uniform pointed law to the uniform rooted law.
 
@@ -836,14 +899,14 @@ This adds measure convergence to the quadrangulation case of U Theorem 1.1.
 
 ### 6.4 A criterion for other encodings
 
-For independent uniform times $U,V$ independent of the snake, prove
-$D^*(U,V)\overset d= Z_U-\min Z$ (U Corollary 7.3).
+Prove `pair_law` (U Corollary 7.3). For independent uniform times $U,V$
+independent of the snake, $D^*(U,V)\overset d= Z_U-\min Z$.
 For **any** joint law of this snake and a continuous surface $D'$ with
 $D'\le D^*$ almost surely, prove that equality of the sampled
 $D'(U,V)$ law with the same radial law implies almost sure equality
-everywhere. Use independent sampling from the entire joint law, a
-bounded strictly increasing test and full support. This criterion does
-not assume any coupling with the quadrangulations.
+everywhere (`identification_of_pair_law`). Use independent sampling from
+the entire joint law, a bounded strictly increasing test and full support.
+This criterion requires no coupling with the quadrangulations.
 
 *Needs:* §§1.2, 3.1, 6.2; BrownianSnake §3.1.
 
@@ -963,13 +1026,14 @@ product of continuous-function spaces.
 ## References
 
 - **U.** J.-F. Le Gall, [Uniqueness and universality of the Brownian map](https://arxiv.org/pdf/1105.4842v2),
-  2013, §§2–7 and Appendix, in particular Theorems 2.3, 2.4 and 7.2.
-  Use the specialization to $p=2$. In §5.3 the stronger condition on
-  $\lambda$ makes the size normalization in U (28) explicit.
+  *Ann. Probab.* **41** (2013), 2880–2960. Use the linked arXiv v2,
+  §§2–7 and Appendix, in particular Theorems 2.3, 2.4 and 7.2, with $p=2$.
 - **L.** J.-F. Le Gall, [The topological structure of scaling limits of large planar maps](https://arxiv.org/pdf/math/0607567v2),
-  §§2–4, especially Lemma 2.4, Theorem 3.4 and Propositions 4.2–4.3.
+  *Invent. Math.* **169** (2007), 621–670. See arXiv v2, §§2–4,
+  especially Lemma 2.4, Theorem 3.4 and Propositions 4.2–4.3.
   The source uses positive labels. Section 3.3 includes the pointed
   adaptation and uses the continuum volume upper bound.
-- **G.** J.-F. Le Gall, [Geodesics in large planar maps and in the Brownian map](https://www.imo.universite-paris-saclay.fr/~jean-francois.le-gall/GeoFinal.pdf),
-  author's 64-page version, §§4–8, especially Lemmas 5.1–5.5,
-  Proposition 6.3, Theorems 7.4, 7.6, 8.1 and Corollary 8.3(i).
+- **G.** J.-F. Le Gall, [Geodesics in large planar maps and in the Brownian map](https://arxiv.org/pdf/0804.3012v2),
+  *Acta Math.* **205** (2010), 287–360. See arXiv v2, §§4–8,
+  especially Lemmas 5.1–5.5, Corollary 6.2, Proposition 6.3,
+  Theorems 7.4, 7.6, 8.1 and Corollary 8.3(i).
