@@ -45,7 +45,7 @@ bound and Chernoff's theorem. The two layers are independent.
   alphabet), and nothing of `P` and `Q`: they may be equal, mutually singular, or neither
   absolutely continuous with respect to the other.
 - **Tests.** In Layer 1 a randomized test is a measurable `φ : X → ℝ` with values in `[0, 1]`
-  (`IsStatisticalTest`, MathematicalStatisticsFoundations 1.3), the probability of rejecting the
+  (`IsStatisticalTest`, MathematicalStatisticsFoundations §1.3), the probability of rejecting the
   null. Type I error `∫ φ dP`, type II error `∫ (1 − φ) dQ`. A deterministic test is the
   indicator of a measurable rejection region `A`, with errors `P(A)` and `Q(Aᶜ)`. In Layer 2 a
   test is a Markov kernel `κ` from the sample space to `Bool` (Mathlib's estimators), `true`
@@ -55,8 +55,9 @@ bound and Chernoff's theorem. The two layers are independent.
   log-likelihood ratio `llr P Q = log dP/dQ` is `P`-integrable (`klDiv_ne_top_iff`). Finiteness
   gives no second moment: for `P(k) = 4/(k(k+1)(k+2))` and `Q(k) = 2^(−k)` on `k ≥ 1`,
   `Σ P(k) = 1`, `D(P ‖ Q)` is finite and `E_P[(log dP/dQ)²] = ∞`. Logarithms are natural.
-- **Hellinger integrals.** `H_s(P, Q)` is `hellingerIntegral s P Q` of RenyiDivergenceAndPrivacy
-  1.1: `∫⁻ p^s q^(1−s) d(P + Q)` in `ℝ≥0∞` with `p`, `q` the densities with respect to `P + Q`.
+- **Hellinger integrals.** `H_s(P, Q)` is `hellingerIntegral s P Q` of
+  RenyiDivergenceAndPrivacy §1.1: `∫⁻ p^s q^(1−s) d(P + Q)` in `ℝ≥0∞` with `p`, `q` the
+  densities with respect to `P + Q`.
   Only the orders `0 < s < 1` enter a statement; there `0^s = 0`, so the integrand vanishes where
   `p` or `q` does. At `s = 0` the definition gives `∫ p^0 q d(P + Q) = Q(X) = 1`, because
   `0^0 = 1` in `ℝ≥0∞`, and not `Q(p > 0)`; likewise it gives `P(X) = 1` at `s = 1`. The infima
@@ -75,18 +76,18 @@ bound and Chernoff's theorem. The two layers are independent.
 
 ### 1.1 The least type II error
 
-Copy verbatim from MathematicalStatisticsFoundations 1.3 the predicate `IsStatisticalTest` (a
+Copy verbatim from MathematicalStatisticsFoundations §1.3 the predicate `IsStatisticalTest` (a
 measurable function with values in `[0, 1]`). Define `steinBeta P Q ε` as the infimum, in `ℝ`, of
 `∫ (1 − φ) dQ` over the tests `φ` with `∫ φ dP ≤ ε`. For `0 ≤ ε` the class contains `φ = 0`, so
 `0 ≤ steinBeta P Q ε ≤ 1`; for `ε < 0` it is empty and the value is the junk `0`. The infimum is
 over randomized tests; for `0 < ε < 1` it is attained by a Neyman–Pearson test
-(MathematicalStatisticsFoundations 6.2), but nothing below uses that. Over deterministic tests
+(MathematicalStatisticsFoundations §6.2), but nothing below uses that. Over deterministic tests
 the least type II error can be larger at fixed `n`; the exponents of 1.3–1.5 are the same,
 because the tests of 1.3 are deterministic
 (Polyanskiy–Wu, Theorem 14.3, p. 279, describes the randomized region as the closed convex hull
 of the deterministic one).
 
-*Needs:* MathematicalStatisticsFoundations 1.3 (definition).
+*Needs:* MathematicalStatisticsFoundations §1.3 (definition).
 
 **Checks.** Let `P = (1/2, 1/2)` and `Q = (1/4, 3/4)` on two points, so
 `D(P ‖ Q) = ½ log(4/3)`. The least type II error is attained by rejecting first where `q/p` is
@@ -110,14 +111,17 @@ Prove (`ofReal_mul_neg_log_steinBeta_le`) that for probability measures `P`, `Q`
 and every `n`,
 `(1 − ε) · (−log steinBeta Pⁿ Qⁿ ε) ≤ n · D(P ‖ Q) + log 2` in `[0, ∞]` (Polyanskiy–Wu,
 Theorem 14.8, p. 282, and the weak converse in the proof of Theorem 14.14, (14.18), pp. 287–288).
+For deterministic tests the bound is proved in outside Lean developments, on a finite alphabet
+and, for one region, on a general space (Prior formalization, in the Scope section); the
+randomized form is new here.
 
 Route. Fix a test `φ` with `∫ φ dPⁿ ≤ ε` and put `a = ∫ (1 − φ) dPⁿ ≥ 1 − ε`,
 `b = ∫ (1 − φ) dQⁿ`. Realize `φ` as an event: on `(Fin n → X) × [0, 1]` with the uniform law `U`
 on the second factor, the set `B = {(x, u) | φ x ≤ u}` is measurable with
-`(Pⁿ ⊗ U)(B) = a` and `(Qⁿ ⊗ U)(B) = b`. MathematicalStatisticsNonparametric 1.3
+`(Pⁿ ⊗ U)(B) = a` and `(Qⁿ ⊗ U)(B) = b`. MathematicalStatisticsNonparametric §1.3
 (`ofReal_klBin_le_klDiv`) gives `klBin a b ≤ D(Pⁿ ⊗ U ‖ Qⁿ ⊗ U)`, and this divergence is
 `D(Pⁿ ‖ Qⁿ) = n D(P ‖ Q)` by Tau Ceti's `klDiv_prod_prod_eq_add` with `klDiv_self`, and
-MathematicalStatisticsNonparametric 1.3 (`klDiv_pi`). If `D(P ‖ Q) = ∞` and `n ≥ 1` there is
+MathematicalStatisticsNonparametric §1.3 (`klDiv_pi`). If `D(P ‖ Q) = ∞` and `n ≥ 1` there is
 nothing to prove. Otherwise `Pⁿ ≪ Qⁿ` (for `n = 0` both laws are the Dirac mass; for `n ≥ 1`
 the divergence is finite, so `P ≪ Q`), so `b > 0` (if `1 − φ = 0` `Qⁿ`-almost
 everywhere then also `Pⁿ`-almost everywhere and `a = 0 < 1 − ε`). If `b = 1` the left side is
@@ -127,9 +131,9 @@ everywhere then also `Pⁿ`-almost everywhere and `a = 0 < 1 − ε`). If `b = 1
 holds for the infimum `steinBeta Pⁿ Qⁿ ε`, which is therefore positive. For `n = 0` the bound
 reads `(1 − ε) log(1/(1 − ε)) ≤ log 2`, true since `x log(1/x) ≤ 1/e < log 2`.
 
-*Needs:* 1.1; MathematicalStatisticsNonparametric 1.3 (`ofReal_klBin_le_klDiv`, `klDiv_pi`,
-`klBin`); Tau Ceti `klDiv_prod_prod_eq_add`; Mathlib `klDiv_self`, `klDiv_ne_top_iff`,
-`Measure.AbsolutelyContinuous.pi` (Tau Ceti).
+*Needs:* §1.1; MathematicalStatisticsNonparametric §1.3 (`ofReal_klBin_le_klDiv`, `klDiv_pi`,
+`klBin`); Tau Ceti `klDiv_prod_prod_eq_add`, `Measure.AbsolutelyContinuous.pi`; Mathlib
+`klDiv_self`, `klDiv_ne_top_iff`.
 
 **Checks.**
 
@@ -146,7 +150,9 @@ Prove (`exists_tendsto_typeI_zero_and_typeII_le_exp`) that for probability measu
 `E ≥ 0` with `E < D(P ‖ Q)` (finite or infinite divergence) there are measurable regions
 `Aₙ ⊆ Fin n → X` with `Pⁿ(Aₙ) → 0` and `Qⁿ(Aₙᶜ) ≤ exp(−nE)` for all large `n`
 (Polyanskiy–Wu, Theorem 14.14, achievability and its last paragraph, pp. 287–288, with Corollary
-14.12, pp. 285–286).
+14.12, pp. 285–286). Outside Lean developments prove this on a finite alphabet, for finite
+divergence and with type I error at most a fixed `ε > 0` (Prior formalization); the statement
+on a general space is new here.
 
 Route.
 
@@ -193,7 +199,9 @@ Prove (`exp_neg_mul_le_typeII_of_klDiv_lt`) that for probability measures `P`, `
 `Fin n → X` with `∫ φ dPⁿ ≤ ε` has `∫ (1 − φ) dQⁿ ≥ exp(−nE)` (Polyanskiy–Wu, Lemma 14.9 and
 Theorem 14.10, p. 283, and the strong converse in the proof of Theorem 14.14, p. 288). The only
 hypothesis on the log-likelihood ratio is the finiteness of `D(P ‖ Q)`, that is, its
-integrability.
+integrability. For deterministic tests the strong converse is proved in outside Lean
+developments, on a finite alphabet and on a general space (Prior formalization); the form for
+randomized tests is new here.
 
 Route. `D(P ‖ Q) < ∞` gives `P ≪ Q` and an integrable `llr P Q` with integral `D(P ‖ Q)`. With
 `g` as in 1.3 and any `γ > 0`, for every test `φ`,
@@ -204,9 +212,8 @@ in 1.3, so for large `n` it is at most `(1 − ε)/2`, and then
 `∫ (1 − φ) dQⁿ ≥ ((1 − ε)/2) exp(−nτ) ≥ exp(−nE)` once `exp(n(E − τ)) ≥ 2/(1 − ε)`. The
 threshold depends on `n` only, not on `φ`. No variance enters: only the law of large numbers.
 
-*Needs:* Mathlib `klDiv_ne_top_iff`, `toReal_klDiv_of_measure_eq`,
-`Measure.withDensity_rnDeriv_eq`, `strong_law_ae` and the realization of 1.3; Tau Ceti
-`pi_withDensity`.
+*Needs:* §1.3 (the realization); Mathlib `klDiv_ne_top_iff`, `toReal_klDiv_of_measure_eq`,
+`Measure.withDensity_rnDeriv_eq`, `strong_law_ae`; Tau Ceti `pi_withDensity`.
 
 **Checks.**
 
@@ -222,7 +229,10 @@ threshold depends on `n` only, not on `φ`. No variance enters: only the law of 
 Prove (`tendsto_neg_log_steinBeta_div`) that for probability measures `P`, `Q` and `0 < ε < 1`:
 if `D(P ‖ Q) < ∞` then `−log (steinBeta Pⁿ Qⁿ ε) / n → D(P ‖ Q)`; if `D(P ‖ Q) = ∞` then for
 every real `E`, `steinBeta Pⁿ Qⁿ ε ≤ exp(−nE)` for all large `n` (Polyanskiy–Wu, Definition
-14.13 with the equivalent form after it, and Theorem 14.14, pp. 286–288).
+14.13 with the equivalent form after it, and Theorem 14.14, pp. 286–288). Over deterministic
+tests the limit is proved in outside Lean developments, on a finite alphabet and on a general
+space for `0 < D(P ‖ Q) < ∞` (Prior formalization); the infimum over randomized tests and the
+cases `D(P ‖ Q) = 0` and `D(P ‖ Q) = ∞` are new here.
 
 Route. Upper bound on `β_n = steinBeta Pⁿ Qⁿ ε`: for `0 ≤ E < D(P ‖ Q)` take the regions of 1.3;
 since `Pⁿ(Aₙ) → 0 < ε`, eventually the indicator of `Aₙ` is an admissible test, so
@@ -231,7 +241,7 @@ since `Pⁿ(Aₙ) → 0 < ε`, eventually the indicator of `Aₙ` is an admissib
 use `β_n ≤ 1`). Lower bound: for `E > D(P ‖ Q)`, 1.4 bounds every admissible test, hence the
 infimum, by `β_n ≥ exp(−nE) > 0`, so `limsup −(1/n) log β_n ≤ E`.
 
-*Needs:* 1.1, 1.3, 1.4.
+*Needs:* §§1.1, 1.3, 1.4.
 
 **Checks.**
 
@@ -251,9 +261,10 @@ that differ: zero type II error with type I error `2^(−n)` (1.3).
 
 ### Dependencies
 
-1.1 uses MathematicalStatisticsFoundations 1.3. 1.2 uses 1.1 and MathematicalStatisticsNonparametric
-1.3. 1.3 and 1.4 use Mathlib's divergence, product measures and strong law and Tau Ceti's
-`pi_withDensity`. 1.5 uses 1.1, 1.3 and 1.4.
+§1.1 uses MathematicalStatisticsFoundations §1.3. §1.2 uses §1.1 and
+MathematicalStatisticsNonparametric §1.3. §§1.3 and 1.4 use Mathlib's divergence, product measures
+and strong law and Tau Ceti's `pi_withDensity`; §1.4 also uses the realization of §1.3. §1.5 uses
+§§1.1, 1.3 and 1.4.
 
 ## Layer 2: the Bayes error and Chernoff information
 
@@ -263,10 +274,10 @@ The least Bayes error of `n` draws for a prior `π` on `Bool` (`false` for the n
 the alternative) is Mathlib's
 `bayesRisk testLoss (Kernel.boolKernel Pⁿ Qⁿ) π`, the infimum over Markov kernels
 `κ : Kernel (Fin n → X) Bool` of `π{false} (κ ∘ₘ Pⁿ){true} + π{true} (κ ∘ₘ Qⁿ){false}`, with the
-zero-one loss `testLoss θ y = if θ = y then 0 else 1`. Copy verbatim from RenyiDivergenceAndPrivacy
-1.1 the Hellinger integral `hellingerIntegral`. Define the Chernoff coefficient
-`chernoffCoefficient P Q` as `⨅ s ∈ (0, 1), hellingerIntegral s P Q` in `ℝ≥0∞`, and the Chernoff
-information (in prose) as `C(P, Q) = −log chernoffCoefficient P Q ∈ [0, ∞]`.
+zero-one loss `testLoss θ y = if θ = y then 0 else 1`. Copy verbatim from
+RenyiDivergenceAndPrivacy §1.1 the Hellinger integral `hellingerIntegral`. Define the Chernoff
+coefficient `chernoffCoefficient P Q` as `⨅ s ∈ (0, 1), hellingerIntegral s P Q` in `ℝ≥0∞`, and
+the Chernoff information (in prose) as `C(P, Q) = −log chernoffCoefficient P Q ∈ [0, ∞]`.
 
 Facts used below, with their short proofs (no Lean statement):
 
@@ -276,21 +287,21 @@ Facts used below, with their short proofs (no Lean statement):
   homogeneous, and the densities with respect to `μ` are those with respect to `P + Q` times
   `d(P + Q)/dμ` (`Measure.rnDeriv_mul_rnDeriv`). Lower bound: a kernel `κ` gives the test
   `T x = (κ x {true}).toReal`, and its average risk is `π{false} · npSumError P Q t T` with
-  `t = π{true}/π{false}`; MathematicalStatisticsFoundations 6.2 (`neyman_pearson`) bounds this
+  `t = π{true}/π{false}`; MathematicalStatisticsFoundations §6.2 (`neyman_pearson`) bounds this
   below by `π{false} · npSumError P Q t (npTest P Q t 0)`, which is the integral of the minimum
   (where `npTest` is `1`, `t q > p` or `p = 0`, and the integrand is `p`; elsewhere it is
   `t q`). Upper bound: the deterministic kernel of the indicator of
   `{π{true} q > π{false} p}` attains it. For equal unit weights this is the testing affinity of
-  MathematicalStatisticsNonparametric 1.4.
+  MathematicalStatisticsNonparametric §1.4.
 - *Range.* For probability measures and `0 < s < 1`, `hellingerIntegral s P Q` lies in `[0, 1]`
   and is `0` exactly when `P` and `Q` are mutually singular: this is the *Range* item of
-  RenyiDivergenceAndPrivacy 1.1, an item of its README with no Lean declaration, so its short
+  RenyiDivergenceAndPrivacy §1.1, an item of its README with no Lean declaration, so its short
   proof is kept here (2.3 uses the pointwise bound): `p^s q^(1−s) ≤ s p + (1 − s) q`
   (`Real.geom_mean_le_arith_mean2_weighted`) integrates to at most `1`, and the integral is `0`
   exactly when `p q = 0` `(P + Q)`-almost everywhere, that is, when `P` and `Q` are mutually
   singular.
 - *Products.* `hellingerIntegral s Pⁿ Qⁿ = (hellingerIntegral s P Q)ⁿ` for `0 < s < 1` and
-  every `n`. RenyiDivergenceAndPrivacy 3.2 states, besides its two-factor theorem `renyiDiv_prod`
+  every `n`. RenyiDivergenceAndPrivacy §3.2 states, besides its two-factor theorem `renyiDiv_prod`
   (probability measures, `0 < α`, `α ≠ 1`), the finite form
   `renyiDiv α (Measure.pi P) (Measure.pi Q) = ∑ i, renyiDiv α (P i) (Q i)` for families of
   probability measures indexed by `Fin n`. That form is an item of its README with no Lean
@@ -300,11 +311,11 @@ Facts used below, with their short proofs (no Lean statement):
   (`renyiDiv_comp_le`) applied to the deterministic kernels of the equivalence and of its
   inverse. For constant families it gives `renyiDiv s Pⁿ Qⁿ = n · renyiDiv s P Q`. New here is
   the translation back to the power. Write `H` and `Hₙ` for the Hellinger integrals of `(P, Q)`
-  and `(Pⁿ, Qⁿ)`; both lie in `[0, 1]` (range), so by the definition in RenyiDivergenceAndPrivacy
-  1.2 each divergence is `∞` when its integral is `0` and the finite nonnegative
-  `ENNReal.ofReal (log H / (s − 1))` otherwise. For `n = 0` both laws are the Dirac mass and
-  `H₀ = 1`. For `n ≥ 1`: if `H = 0` the right side is `∞`, so `Hₙ = 0 = Hⁿ`; if `H > 0` it is
-  finite, so `Hₙ > 0` and `log Hₙ = n log H`, that is, `Hₙ = Hⁿ`.
+  and `(Pⁿ, Qⁿ)`; both lie in `[0, 1]` (range), so by the definition in
+  RenyiDivergenceAndPrivacy §1.2 each divergence is `∞` when its integral is `0` and the finite
+  nonnegative `ENNReal.ofReal (log H / (s − 1))` otherwise. For `n = 0` both laws are the Dirac
+  mass and `H₀ = 1`. For `n ≥ 1`: if `H = 0` the right side is `∞`, so `Hₙ = 0 = Hⁿ`; if
+  `H > 0` it is finite, so `Hₙ > 0` and `log Hₙ = n log H`, that is, `Hₙ = Hⁿ`.
 
 **Checks.**
 
@@ -322,19 +333,19 @@ Facts used below, with their short proofs (no Lean statement):
   infimum over the closed interval is the same `1/2`, and it is attained at no order.
 - The Chernoff information is at most `min(D(P ‖ Q), D(Q ‖ P))`. For `0 < s < 1`,
   `H_s(P, Q) = exp(−(1 − s) renyiDiv s P Q) ≥ exp(−(1 − s) D(P ‖ Q))`, because the Rényi
-  divergence of order `s < 1` is at most `D(P ‖ Q)` (RenyiDivergenceAndPrivacy 2.2
+  divergence of order `s < 1` is at most `D(P ‖ Q)` (RenyiDivergenceAndPrivacy §2.2
   `renyiDiv_le_renyiDiv_of_le` and 2.1 `tendsto_renyiDiv_nhdsLT_one`: a nondecreasing function
   tending to `D(P ‖ Q)` from below); letting `s → 0` gives `C(P, Q) ≤ D(P ‖ Q)`, and
-  `H_s(P, Q) = H_(1−s)(Q, P)` (the *Skew symmetry* item of RenyiDivergenceAndPrivacy 1.1, with no
+  `H_s(P, Q) = H_(1−s)(Q, P)` (the *Skew symmetry* item of RenyiDivergenceAndPrivacy §1.1, with no
   Lean declaration: the integrand is symmetric and `P + Q = Q + P`) gives the other bound. For
   the swapped pair above, `D(P ‖ Q) = D(Q ‖ P) = ½ log 3`, and `½ log(4/3) ≤ ½ log 3`.
 
 *Needs:* Mathlib `bayesRisk`, `avgRisk`, `Kernel.boolKernel`, `Kernel.deterministic`,
 `Measure.rnDeriv_mul_rnDeriv`,
 `Real.geom_mean_le_arith_mean2_weighted`, `MeasurableEquiv.piFinSuccAbove`,
-`measurePreserving_piFinSuccAbove`; MathematicalStatisticsFoundations 6.2 (`neyman_pearson`,
-`npSumError`, `npTest`); RenyiDivergenceAndPrivacy 1.1 (definition; range and skew symmetry),
-1.2 (`renyiDiv`), 2.1, 2.2, 3.1, 3.2 (`renyiDiv_prod` and its finite form).
+`measurePreserving_piFinSuccAbove`; MathematicalStatisticsFoundations §6.2 (`neyman_pearson`,
+`npSumError`, `npTest`); RenyiDivergenceAndPrivacy §§1.1 (definition; range and skew symmetry),
+1.2 (`renyiDiv`), 2.1, 2.2, 3.1 and 3.2 (`renyiDiv_prod` and its finite form).
 
 ### 2.2 The Hellinger bound
 
@@ -342,7 +353,9 @@ Prove (`bayesRisk_le_hellingerIntegral_pow`) that for probability measures `P`, 
 `π` on `Bool`, `0 < s < 1` and every `n`,
 `bayesRisk testLoss (Kernel.boolKernel Pⁿ Qⁿ) π ≤ π{false}^s π{true}^(1−s) H_s(P, Q)ⁿ` in
 `[0, ∞]`. (Proved here: the Bayes formulation is Polyanskiy–Wu (14.1), p. 277, and the
-connection of the optimal test with the Neyman–Pearson tests is §14.4, p. 284.)
+connection of the optimal test with the Neyman–Pearson tests is §14.4, p. 284.) On a finite
+alphabet with equal priors the bound is proved in an outside Lean development (Prior
+formalization).
 
 Route. The deterministic kernel of the indicator of `{π{true} q > π{false} p}` (densities of
 `Pⁿ`, `Qⁿ` with respect to `Pⁿ + Qⁿ`) has average risk `∫⁻ min(π{false} p, π{true} q)`. In
@@ -351,7 +364,7 @@ symmetrically; the conventions `0^s = 0`, `∞^s = ∞`, `0 · ∞ = 0` keep it 
 `0` or `∞`). Integrate and use 2.1 (products). No finiteness or positivity of the prior is
 needed.
 
-*Needs:* 2.1.
+*Needs:* §2.1.
 
 **Checks.**
 
@@ -368,13 +381,16 @@ on `Bool` with `π{false} ≠ 0` and `π{true} ≠ 0`,
 `(bayesRisk testLoss (Kernel.boolKernel Pⁿ Qⁿ) π)^(1/n) → chernoffCoefficient P Q` in `[0, ∞]`
 (Polyanskiy–Wu, Corollary 16.2, p. 315, states the exponent for mutually absolutely continuous
 laws and prints proofs only under a finite log-moment generating function; the statement here
-has no such hypothesis and its route is complete below).
+has no such hypothesis and its route is complete below). On a finite alphabet charged
+everywhere by both laws, with equal priors, an outside Lean development proves the limit (the
+upper bound on the exponent assuming the minimizing order lies in `(0, 1)`; Prior
+formalization).
 
-Route, upper bound. By 2.2, `Pe(n)^(1/n) ≤ (π{false}^s π{true}^(1−s))^(1/n) H_s(P, Q)` and the
+Route, upper bound. By §2.2, `Pe(n)^(1/n) ≤ (π{false}^s π{true}^(1−s))^(1/n) H_s(P, Q)` and the
 first factor tends to `1`, so `limsup Pe(n)^(1/n) ≤ H_s(P, Q)` for every `0 < s < 1`.
 
 Route, lower bound. If the coefficient is `0` there is nothing to prove. Otherwise let `μ = P + Q`,
-`p`, `q` the densities, `S = {p > 0, q > 0}`, which has `μ(S) > 0` (2.1, range). By 2.1 (least
+`p`, `q` the densities, `S = {p > 0, q > 0}`, which has `μ(S) > 0` (§2.1, range). By §2.1 (least
 Bayes error, with the dominating measure `μⁿ` and densities `∏ p(xᵢ)`, `∏ q(xᵢ)` from Tau Ceti's
 `pi_withDensity`) and `min(π₀ a, π₁ b) ≥ min(π₀, π₁) min(a, b)`, it suffices to show
 `liminf (∫ min(∏ p(xᵢ), ∏ q(xᵢ)) dμⁿ)^(1/n) ≥ chernoffCoefficient P Q`.
@@ -406,7 +422,7 @@ Bayes error, with the dominating measure `μⁿ` and densities `∏ p(xᵢ)`, `�
 Mutual absolute continuity is not needed: it only guarantees `S` has full measure under both
 laws.
 
-*Needs:* 2.1, 2.2; MathematicalStatisticsFoundations 6.2 (`neyman_pearson`) through 2.1; Mathlib
+*Needs:* §§2.1, 2.2; MathematicalStatisticsFoundations §6.2 (`neyman_pearson`); Mathlib
 `tendsto_integral_of_dominated_convergence`, `IsCompact.exists_isMinOn`,
 `hasDerivAt_integral_of_dominated_loc_of_deriv_le`, `IsLocalMin.hasDerivAt_eq_zero`,
 `lintegral_tendsto_of_tendsto_of_monotone`, `strong_law_ae`, `Measure.infinitePi`,
@@ -436,8 +452,9 @@ exactly `π₁ 2^(−n)`.
 
 ### Dependencies
 
-2.1 uses MathematicalStatisticsFoundations 6.2 and RenyiDivergenceAndPrivacy 1.1, 1.2, 2.1, 2.2,
-3.1, 3.2. 2.2 uses 2.1. 2.3 uses 2.1, 2.2 and the strong law; it does not use Layer 1.
+§2.1 uses MathematicalStatisticsFoundations §6.2 and RenyiDivergenceAndPrivacy §§1.1, 1.2, 2.1,
+2.2, 3.1 and 3.2. §2.2 uses §2.1. §2.3 uses §§2.1, 2.2 and the strong law; it does not use
+Layer 1.
 
 ## Scope and ownership
 
@@ -446,22 +463,62 @@ its weak converse, achievability and strong converse, the Chernoff coefficient, 
 bound on the Bayes error of product laws and Chernoff's theorem on the Bayes exponent.
 
 Stated by other roadmaps and cited above, not restated: the randomized tests and the
-Neyman–Pearson lemma (MathematicalStatisticsFoundations 1.3 and 6.2); the tensorization of the
+Neyman–Pearson lemma (MathematicalStatisticsFoundations §§1.3 and 6.2); the tensorization of the
 Kullback–Leibler divergence and its data-processing bound for an event
-(MathematicalStatisticsNonparametric 1.3); the Hellinger integral with its range and skew
+(MathematicalStatisticsNonparametric §1.3); the Hellinger integral with its range and skew
 symmetry, the Rényi divergence, its order, its limit at order `1`, data processing and
-additivity over finite products (RenyiDivergenceAndPrivacy 1.1–3.2; the range, the skew symmetry
+additivity over finite products (RenyiDivergenceAndPrivacy §§1.1–3.2; the range, the skew symmetry
 and the finite-product form are items of its README without Lean declarations, whose short
-proofs 2.1 keeps). MathematicalStatisticsNonparametric 1.4 owns the least sum
+proofs §2.1 keeps). MathematicalStatisticsNonparametric §1.4 owns the least sum
 of the two error probabilities of a single pair, `1 − tvDist/2`, and Le Cam's two-sided
-comparison with the Hellinger affinity; 2.1 above is the weighted form for products, and 2.2–2.3
-concern its rate in `n`, which that roadmap does not state. Its 1.1 and 1.4 together do give
-the case `s = 1/2` of 2.2 with unit weights: the least sum of errors over kernel tests is
+comparison with the Hellinger affinity; §2.1 above is the weighted form for products, and
+§§2.2–2.3 concern its rate in `n`, which that roadmap does not state. Its §§1.1 and 1.4 together
+do give the case `s = 1/2` of §2.2 with unit weights: the least sum of errors over kernel tests is
 `1 − tvDist/2` (`iInf_kernel_test_eq_one_sub_tvDist`), which is at most the Hellinger affinity
 (`sqHellinger_le_tvDist_le`, with the squared Hellinger distance `2 (1 − affinity)`), and the
-affinity of products is the product of the affinities (`hellingerAffinity_pi`); 2.2 is the bound
+affinity of products is the product of the affinities (`hellingerAffinity_pi`); §2.2 is the bound
 for every order and every prior. Already in the libraries: the Kullback–Leibler divergence, the
 Bayes risk of Mathlib's decision theory, product measures and the strong law of large numbers.
+
+Prior formalization. Four public Lean developments prove parts of Layers 1 and 2; nothing here
+is taken from them, and they are not suppliers.
+
+- FujiHaruka/information-theory (Apache-2.0), files `InformationTheory/Shannon/Stein/*.lean`,
+  `InformationTheory/Shannon/StrongStein.lean` and `InformationTheory/Shannon/Chernoff/*.lean`,
+  for a finite alphabet on which both laws charge every point and for deterministic tests: the
+  weak converse, as `−(1/n) log β_n ≤ D(P ‖ Q)/(1 − ε) + log 2/(n(1 − ε))`
+  (`steinOptimalBeta_log_le_of_converse`; §1.2), achievability with type I error at most a
+  fixed `ε > 0` (`steinOptimalBeta_log_ge_of_achievability`; §1.3) and a strong converse
+  (`steinOptimalBeta_log_le_of_strong_converse`; §1.4); for equal priors, the bound of §2.2
+  (`bayesErrorMinPmf_le_half_Z_pow`, for nonnegative weights) and Chernoff's theorem
+  (`chernoff_achievability`, and `chernoff_converse` under the hypothesis that the minimizing
+  order lies in `(0, 1)`; §2.3).
+- gokhanmergen/agentic-information-theory (Apache-2.0), file
+  `lean/InfoTheory/Bridge/ErrorExponents.lean`, for distributions on a finite type with `P ≪ Q`
+  (zero masses allowed), deterministic tests and logarithms to base `2`: the weak converse
+  `(1 − ε)(−log₂ βₙ) ≤ n D(P ‖ Q) + 1` for every acceptance region of type I error at most `ε`
+  (`chernoff_stein_converse`; §1.2), achievability with type I error at most a fixed `ε > 0`
+  (`chernoff_stein_achievability`; §1.3), the strong converse
+  (`chernoff_stein_strong_converse`; §1.4) and Stein's lemma for `0 < ε < 1`
+  (`chernoff_stein_theorem`; §1.5).
+- google-deepmind/formal-papers (PaperLib, Apache-2.0), file
+  `PaperLib/Statistics/HypothesisTesting/SteinLemma.lean`, on a general measurable space and for
+  deterministic tests: the one-region bound `μ(A)(−log ν(A)) ≤ D(μ ‖ ν) + log 2`
+  (`stein_converse_nonasymptotic`), which with the tensorization of the divergence gives §1.2
+  for deterministic tests; and the strong converse in the form
+  `limsup −log Qⁿ(Aₙ)/n ≤ D(P ‖ Q)` for every sequence of acceptance regions with
+  `limsup Pⁿ(Aₙᶜ) ≤ ε < 1` (`stein_converse`), which gives §1.4 for deterministic tests.
+- google-deepmind/formal-papers-2025 (Apache-2.0), file
+  `arxiv/2501.12066/Papers/arxiv_2501_12066/ChernoffStein.lean`, on a general measurable space:
+  Stein's lemma over deterministic tests whose type I error is strictly below the level, for
+  `0 < D(P ‖ Q) < ∞` and logarithms to any base `b > 1` (`iid_chernoff_stein`; §1.5).
+
+New here: randomized tests throughout, with the strong converse and Stein's lemma over them on a
+general space; achievability on a general space (§1.3); the cases `D(P ‖ Q) = 0` and
+`D(P ‖ Q) = ∞` of §1.5; the Hellinger bound
+on a general space for every order and every prior (§2.2); and Chernoff's theorem on a general
+space, for every finite prior charging both hypotheses, without absolute continuity and with no
+hypothesis on where, or whether, the infimum over orders is attained (§2.3).
 
 Not treated here: Sanov's theorem, Cramér's theorem and large-deviation principles in general;
 Bahadur efficiency of tests; the full trade-off between the two error exponents (Hoeffding's
@@ -514,8 +571,8 @@ the law of large numbers and a change of measure only, never a large-deviation p
 
 ### From TauCetiRoadmap.MathematicalStatisticsFoundations
 
-- 1.3, `IsStatisticalTest` (copied verbatim): a measurable `φ : X → ℝ` with `φ x ∈ [0, 1]`.
-- 6.2, `neyman_pearson`: for finite measures `P`, `Q`, `t > 0` and `η ∈ [0, 1]`,
+- §1.3, `IsStatisticalTest` (copied verbatim): a measurable `φ : X → ℝ` with `φ x ∈ [0, 1]`.
+- §6.2, `neyman_pearson`: for finite measures `P`, `Q`, `t > 0` and `η ∈ [0, 1]`,
   `npTest P Q t η` minimizes `npSumError P Q t T = ∫ T dP + t ∫ (1 − T) dQ` over measurable
   `[0, 1]`-valued `T` (`IsMinOn`), where `npTest P Q t η` is `1` where `dP/d(P+Q) = 0` or the
   likelihood ratio `npLikelihoodRatio P Q` exceeds `t⁻¹`, `η` where it equals `t⁻¹`, and `0`
@@ -523,32 +580,32 @@ the law of large numbers and a change of measure only, never a large-deviation p
 
 ### From TauCetiRoadmap.MathematicalStatisticsNonparametric
 
-- 1.3, `klDiv_pi`: `klDiv (Measure.pi P) (Measure.pi Q) = Σ i, klDiv (P i) (Q i)` for families
+- §1.3, `klDiv_pi`: `klDiv (Measure.pi P) (Measure.pi Q) = Σ i, klDiv (P i) (Q i)` for families
   of probability measures indexed by `Fin n`.
-- 1.3, `ofReal_klBin_le_klDiv`: for probability measures and a measurable set `A`,
+- §1.3, `ofReal_klBin_le_klDiv`: for probability measures and a measurable set `A`,
   `ENNReal.ofReal (klBin (P.real A) (Q.real A)) ≤ klDiv P Q`, with
   `klBin a b = a log(a/b) + (1 − a) log((1 − a)/(1 − b))`.
 
 ### From TauCetiRoadmap.RenyiDivergenceAndPrivacy
 
-- 1.1, `hellingerIntegral` (copied verbatim): `∫⁻ (dP/d(P+Q))^α (dQ/d(P+Q))^(1−α) d(P + Q)` in
-  `ℝ≥0∞`. Items of its README without Lean declarations, used in 2.1 with their short proofs:
+- §1.1, `hellingerIntegral` (copied verbatim): `∫⁻ (dP/d(P+Q))^α (dQ/d(P+Q))^(1−α) d(P + Q)` in
+  `ℝ≥0∞`. Items of its README without Lean declarations, used in §2.1 with their short proofs:
   *Range*, for probability measures and `0 < α < 1` the integral lies in `[0, 1]` and is `0`
   exactly for mutually singular laws; *Skew symmetry*, for `0 < α < 1`,
   `hellingerIntegral α P Q = hellingerIntegral (1 − α) Q P`.
-- 1.2, `renyiDiv`: `∞` when the Hellinger integral is `0` or `∞`, otherwise
+- §1.2, `renyiDiv`: `∞` when the Hellinger integral is `0` or `∞`, otherwise
   `ENNReal.ofReal (log H / (α − 1))`.
-- 2.1, `tendsto_renyiDiv_nhdsLT_one`: for probability measures, `renyiDiv α P Q → klDiv P Q` as
+- §2.1, `tendsto_renyiDiv_nhdsLT_one`: for probability measures, `renyiDiv α P Q → klDiv P Q` as
   `α ↑ 1`.
-- 2.2, `renyiDiv_le_renyiDiv_of_le`: for probability measures and `0 < α ≤ β`, both different
+- §2.2, `renyiDiv_le_renyiDiv_of_le`: for probability measures and `0 < α ≤ β`, both different
   from `1`, `renyiDiv α P Q ≤ renyiDiv β P Q`.
-- 3.1, `renyiDiv_comp_le`: for probability measures, a Markov kernel `κ` and an order `α` with
+- §3.1, `renyiDiv_comp_le`: for probability measures, a Markov kernel `κ` and an order `α` with
   `0 < α` and `α ≠ 1`, `renyiDiv α (κ ∘ₘ P) (κ ∘ₘ Q) ≤ renyiDiv α P Q`.
-- 3.2, `renyiDiv_prod`: for probability measures and an order `α` with `0 < α` and `α ≠ 1`,
+- §3.2, `renyiDiv_prod`: for probability measures and an order `α` with `0 < α` and `α ≠ 1`,
   `renyiDiv α (P.prod P') (Q.prod Q') = renyiDiv α P Q + renyiDiv α P' Q'`. Its README also
   states, without a Lean declaration, the finite form
   `renyiDiv α (Measure.pi P) (Measure.pi Q) = ∑ i, renyiDiv α (P i) (Q i)` for families
-  `P Q : Fin n → Measure X` of probability measures (used in 2.1, with its short proof).
+  `P Q : Fin n → Measure X` of probability measures (used in §2.1, with its short proof).
 
 ## References
 

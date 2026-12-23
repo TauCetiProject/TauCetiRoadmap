@@ -12,10 +12,10 @@ The null hypothesis is a probability measure `P` and the alternative a probabili
 a measurable space `X`; a sample of size `n` has law `Measure.pi fun _ : Fin n ↦ P` or
 `Measure.pi fun _ : Fin n ↦ Q`. A randomized test is a measurable `[0, 1]`-valued function, the
 probability of rejecting the null (`IsStatisticalTest`, copied verbatim from
-MathematicalStatisticsFoundations 1.3); its type I error is `∫ φ dP` and its type II error is
+MathematicalStatisticsFoundations §1.3); its type I error is `∫ φ dP` and its type II error is
 `∫ (1 - φ) dQ`. In the Bayesian layer a test is a Markov kernel to `Bool` (`true` rejects the
 null) and the Bayes error is Mathlib's `bayesRisk` for the zero-one loss. The Hellinger integral
-is copied verbatim from RenyiDivergenceAndPrivacy 1.1. Logarithms are natural; `Real.log 0 = 0`,
+is copied verbatim from RenyiDivergenceAndPrivacy §1.1. Logarithms are natural; `Real.log 0 = 0`,
 and each statement says how it avoids that value.
 -/
 
@@ -30,7 +30,7 @@ section CopiedTests
 
 variable {Θ X S : Type*} [MeasurableSpace X]
 
-/-- **1.1** A randomized test (copied verbatim from MathematicalStatisticsFoundations 1.3). -/
+/-- **1.1** A randomized test (copied verbatim from MathematicalStatisticsFoundations §1.3). -/
 def IsStatisticalTest (φ : X → ℝ) : Prop :=
   Measurable φ ∧ ∀ x, φ x ∈ Icc 0 1
 
@@ -43,8 +43,8 @@ variable {X : Type*} [MeasurableSpace X]
 /-! ## Layer 1: Stein's lemma -/
 
 /-- **1.1** The least type II error `β_ε(P, Q)` of a randomized test whose type I error is at
-most `ε`: the infimum of `∫ (1 - φ) dQ` over the tests `φ` with `∫ φ dP ≤ ε`. For `ε < 0` the
-class is empty and the value is the junk `0`; the theorems below take `0 ≤ ε`. -/
+most `ε`: the infimum of `∫ (1 - φ) dQ` over the tests `φ` with `∫ φ dP ≤ ε`. For `ε < 0`
+the class is empty and the value is the junk `0`; the theorems below take `0 ≤ ε`. -/
 def steinBeta (P Q : Measure X) (ε : ℝ) : ℝ :=
   ⨅ φ : {φ : X → ℝ // IsStatisticalTest φ ∧ ∫ x, φ x ∂P ≤ ε}, ∫ x, (1 - φ.1 x) ∂Q
 
@@ -103,9 +103,9 @@ section CopiedHellinger
 
 variable {X Y Z : Type*} [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpace Z]
 
-/-- **2.1** (copied verbatim from RenyiDivergenceAndPrivacy 1.1) The Hellinger integral of order
+/-- **2.1** (copied verbatim from RenyiDivergenceAndPrivacy §1.1) The Hellinger integral of order
 `α`: `∫ p^α q^(1-α) dμ` with `p = dP/dμ`, `q = dQ/dμ`
-and `μ = P + Q`, computed in `ℝ≥0∞` (van Erven–Harremoës, Definition 2 and Remark 1). -/
+and `μ = P + Q`, computed in `ℝ≥0∞`. -/
 def hellingerIntegral (α : ℝ) (P Q : Measure X) : ℝ≥0∞ :=
   ∫⁻ x, P.rnDeriv (P + Q) x ^ α * Q.rnDeriv (P + Q) x ^ (1 - α) ∂(P + Q)
 
