@@ -1947,7 +1947,7 @@ actions) and *ProetaleGaloisTower.level* (the finite-level map `q_j : X_∞ → 
 `(x, g) ↦ (x, xg)`, in the pro-object site over a rigid base, completing to
 `V_∞ × \underline{G}` over each affinoid `V` of the cover). The structure includes the affine-cover
 and continuity conditions above, in addition to the compatible finite-level torsor data ([CHJ] unnumbered setup paragraph of §4.1 ('A handy
-lemma'), p. 28). *Needs:* AdicEtaleGeometry A1.12 and A4.3–A4.5; PerfectoidSpaces P1.32 and P6.16; [P6](../PerfectoidSpaces/README.md#layer-p6-κ-small-perfectoid-spaces-and-pro-étale-morphisms) profinite products;
+lemma'), p. 28). *Needs:* AdicEtaleGeometry §§A1.12 and A4.3–A4.5; PerfectoidSpaces §§P1.32 and P6.16; [P6](../PerfectoidSpaces/README.md#layer-p6-κ-small-perfectoid-spaces-and-pro-étale-morphisms) profinite products;
 [P7.2](../PerfectoidSpaces/README.md#layer-p7-tilde-limits-and-frobenius-controlled-towers); [*tilde-limit-etale-base-change*](../PerfectoidSpaces/README.md); Mathlib `ProfiniteGrp`, `OpenNormalSubgroup`.
 
 *ProetaleGaloisTower.finiteEtale* uses A1’s
@@ -2942,10 +2942,10 @@ supplies their smooth rigid Cartesian presentation and degree zero gives `g^*O_Z
 Include the toric-chart refinement and that presentation in this comparison's API
 ([Heuer] Definitions 2.1–2.4 and Lemma 2.5, pp. 8–9). Both comparison maps are pullback
 of functions, commute with restriction and étale pullback, and preserve the integral
-inclusion. *Needs:* AdicEtaleGeometry A1 (étale sites) and A2 (smooth charts);
+inclusion. *Needs:* AdicEtaleGeometry Layers A1 (étale sites) and A2 (smooth charts);
 AdicSpacesPartIV R5.5 (*perfectoid-times-smooth-fibre-product*);
 PerfectoidSpaces P3.17a.4 (sousperfectoid charts);
-DiamondsAndVStacks D2 (v-sheaves and structure sheaves), D6.4 (diamondification) and
+DiamondsAndVStacks Layer D2 (v-sheaves and structure sheaves) and DiamondsAndVStacks §§D6.4 (diamondification) and
 D6.5 (`PreAdic.diamond_etale_equivalence`).
 
 **Checks.**
@@ -3181,8 +3181,8 @@ Layer [P0](../PerfectoidSpaces/README.md#layer-p0-almost-mathematics-over-a-basi
 [P5.3](../PerfectoidSpaces/README.md#layer-p5-cofiltered-limits-and-finite-stage-étale-descent)); layer [P6](../PerfectoidSpaces/README.md#layer-p6-κ-small-perfectoid-spaces-and-pro-étale-morphisms) ([P6.14](../PerfectoidSpaces/README.md#layer-p6-κ-small-perfectoid-spaces-and-pro-étale-morphisms)); PerfectoidSpaces P7.16 (the affinoid perfectoid objects of Scholze's site); layer [P7](../PerfectoidSpaces/README.md#layer-p7-tilde-limits-and-frobenius-controlled-towers) ([P7.1](../PerfectoidSpaces/README.md#layer-p7-tilde-limits-and-frobenius-controlled-towers), [P7.2](../PerfectoidSpaces/README.md#layer-p7-tilde-limits-and-frobenius-controlled-towers),
 *tilde-limit-etale-base-change*); layer P8 (finite étale torsors of free actions; the scalar-extension
 lemma P8.7); AdicEtaleGeometry layer A1 (the pro-étale site, with the finite-level pro-objects of
-A1.12) and A4.2–A4.5, A4.2a and A4.7 (torsor towers, finite Galois module descent and
-their completed self-products); PerfectoidSpaces P1.32, P3.17a–P3.17b and P6.15–P6.17; AdicSpacesPartII layer R0; AdicSpacesPartIII layer R3; AdicSpacesPartIV R4 and R5.5–R5.11 (in P9.10, the
+A1.12) and AdicEtaleGeometry §§A4.2–A4.5, A4.2a and A4.7 (torsor towers, finite Galois module descent and
+their completed self-products); PerfectoidSpaces §§P1.32, P3.17a–P3.17b and P6.15–P6.17; AdicSpacesPartII layer R0; AdicSpacesPartIII layer R3; AdicSpacesPartIV Layer R4 and AdicSpacesPartIV §§R5.5–R5.11 (in P9.10, the
 `coefficient-sheaf-kiehl` branches and `affinoid-weight-coefficient-sheaf`); DiamondsAndVStacks
 layers D2 (D2.5, and D2.9 for the vector-bundle comparison), D3 (D3.10) and D6 (D6.9 for the
 seminormal comparison); ProfiniteCohomology Layer 3 (the discrete cochain comparison
