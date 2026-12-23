@@ -1556,6 +1556,19 @@ What this roadmap leaves to named roadmaps:
   `TypeOne.lean`): the rank-one comparison over `ℂ` in 1.1.
 - `TauCeti.quantumInteger` (`TauCeti/QuantumGroups/QuantumInteger/Basic.lean`): the symmetric
   quantum integers in the quantum factorials of the restated carriers.
+- `TauCeti.range_laurentToRatFunc_comp_mapRingHom_inf_regularSubring_inf_integers_infty`,
+  `TauCeti.range_laurentToRatFunc_comp_mapRingHom_inf_regularSubring` and
+  `TauCeti.RatFunc.branchPointAut_swap_zero_two_mem_regularSubring_zero_iff`
+  (`TauCeti/FieldTheory/RatFunc/LaurentRegular.lean`): for a field `K` and a ring map `R → K`,
+  among the images in `K(T)` of the Laurent polynomials over `R`, those regular at `T = 0` and at
+  `T = ∞` are the constants from `R` and those regular at `T = 0` are the polynomials over `R`;
+  and `T ↦ T⁻¹` exchanges the functions regular at `0` and at `∞`. With `K = ℚ` and `R = ℚ` or `ℤ`
+  these are the intersections of 0.2 and the exchange of `A₀` and `A_∞`, but for Tau Ceti's
+  carriers: the image of `TauCeti.laurentToRatFunc`, the subring
+  `TauCeti.RationalSpecialization.regularSubring` at `0`, the valuation ring of
+  `TauCeti.Place.infty`, and `T ↦ T⁻¹` as a value of `TauCeti.RatFunc.branchPointAut`. Identifying
+  these with `laurentQ` and `laurentZ`, `A₀`, `Ainf` and `barRat` is what 0.2 still needs for those
+  statements.
 
 ### From TauCetiRoadmap.KacMoody
 
