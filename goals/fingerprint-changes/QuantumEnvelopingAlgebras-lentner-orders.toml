@@ -1,0 +1,7 @@
+[[section]]
+key = "QuantumEnvelopingAlgebras.5.4"
+from_fp = "7b009df4edd3"
+to_fp = "deb51fe65642"
+fp_rule = 1
+kind = "strengthened"
+note = "For G₂ at order 4 the kernel is u_(ζ⁻¹)(A₃)⁺; the old text gave the parameter ζ, whose braiding differs. The quotient for B_n at order 4 is braided for n ≥ 3."
