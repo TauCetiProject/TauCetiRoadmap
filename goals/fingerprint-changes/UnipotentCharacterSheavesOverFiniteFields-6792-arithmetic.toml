@@ -1,0 +1,15 @@
+[[roadmap]]
+roadmap = "EtaleDualityAndPerverseSheaves"
+kind = "strengthened"
+fp_rule = 1
+sections = 16
+digest = "2492d3a55cff01e1fc87d54d1e0e744c1a663b994f5a162dd655a4da57f1e60f"
+note = "Layer supplier requirements now include the arithmetic Weil/character inputs; earlier completion is not carried forward without evidence."
+
+[[roadmap]]
+roadmap = "CharacterTheory"
+kind = "strengthened"
+fp_rule = 1
+sections = 16
+digest = "2a0a05e183b32583640d87ddfd2abf1b6a4f8ae437fd797fadbf390c993a8a02"
+note = "Layer supplier requirements now include the arithmetic Weil/character inputs; earlier completion is not carried forward without evidence."

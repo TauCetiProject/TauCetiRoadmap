@@ -562,33 +562,26 @@ representation of the trivial group is faithful and all its positive tensor powe
 - Trivial group, `U` the zero representation: `F_1 = 1`, a polynomial, so `arbitrarily_large_tensorPowers`
   fails without `d > 0`.
 
-### Examples
-
-The `S₃` and `C₄` tensor-power decompositions above; the Kronecker table of `C₂ × C₂`.
-
-### Dependencies
-
-Layers 0–2; SemisimpleAlgebras Layer 1; CompactGroups Layer 5 (for the bimodule comparison only);
-Mathlib `Lagrange.basis`, `PowerSeries`; Tau Ceti `Representation.tensorPower`,
-`Representation.char_eq_finrank_iff`. This layer does not depend on Layer 4, on degree
-divisibility, on a McKay graph or on a finite-subgroup classification.
-
 ### 3.9 Finite-groupoid characters and Hermitian mass
 
-For a native groupoid A with finitely many isomorphism classes and finite
-automorphism groups, construct finite-dimensional functor representations
+Work over ℂ, or over an algebraically closed characteristic-zero field with
+character values in its cyclotomic subfield, where conjugation inverts roots
+of unity. For a native groupoid A with finitely many isomorphism classes
+and finite automorphism groups, use WeilConjectures §1.7 for mass and its
+representative, equivalence and disjoint-union invariance. Construct finite-dimensional functor representations
 and characters on its inertia groupoid I(A). A representation is supported
 on its connected components; classify its simples by a component and an
 irreducible representation of a representative automorphism group. Prove
 the characters form an orthonormal basis for the Hermitian product with
-mass 1/|Aut(x)| on each isomorphism class of I(A). Prove invariance under
-equivalence of groupoids and disjoint-union decomposition. For A=BH,
+the supplied mass 1/|Aut(x)| on each isomorphism class of I(A). Transport
+characters and their orthonormality through supplied equivalences and
+disjoint-union decompositions; this section does not reconstruct mass. For A=BH,
 identify I(A) with the conjugation groupoid [H]; its product is
 |H|⁻¹Σ_h f(h)conj(g(h)). Compare this Hermitian product with §0.2's
 bilinear inverse-variable pairing on virtual characters; the equality is
 not asserted for arbitrary complex class functions without conjugation.
 
-*Needs:* §§0.1–0.2, 2.2–2.3, 3.1;
+*Needs:* §§0.1–0.2, 2.2–2.3, 3.1; WeilConjectures §1.7;
 Mathlib groupoids, functors, finite sums and finite-dimensional representations.
 
 **Checks.** For H=C₃ the constant character has squared norm 1.
@@ -596,9 +589,7 @@ For A the disjoint union of two copies of BH there are twice as many
 simples, even though the two automorphism groups are abstractly isomorphic.
 The mass of BH is 1/|H|, not 1.
 
-Source: Boyarchenko, [arXiv:1006.2476v3](https://arxiv.org/abs/1006.2476v3),
-original labels `d:standard-inner-product`, `d:inertia-groupoid`,
-`r:character-theory-for-finite-groupoids`.
+Source: Boyarchenko, [arXiv:1006.2476v3](https://arxiv.org/abs/1006.2476v3), Definitions 2.1–2.3, 2.5–2.6, Remark 2.7 and Example 2.8, pp. 10–11.
 
 ### 3.10 Twisted conjugacy and twisted-character bases
 
@@ -624,9 +615,20 @@ summands has zero trace under its cyclic permutation at the base field.
 Finite-order rescaling alone imposes no cyclotomic integrality bound;
 the latter is a separate arithmetic result in §4.7.
 
-Source: Boyarchenko, arXiv:1006.2476v3, `p:extends-finite-image`,
-`p:twisted-characters-form-a-basis`, `ss:proof-p:twisted-characters-form-a-basis`,
-`ss:proof-p:equivariant-sheaves-point`.
+Source: Boyarchenko, [arXiv:1006.2476v3](https://arxiv.org/abs/1006.2476v3), Propositions A.7–A.8, p. 51, §A.17 (Lemma A.10 and Proposition A.11), pp. 52–53, and §A.14, equation (A.11), pp. 49–50.
+
+### Examples
+
+The `S₃` and `C₄` tensor-power decompositions above; the Kronecker table of `C₂ × C₂`.
+
+### Dependencies
+
+Layers 0–2; SemisimpleAlgebras Layer 1; CompactGroups Layer 5 (for the bimodule comparison only);
+Mathlib `Lagrange.basis`, `PowerSeries`; Tau Ceti `Representation.tensorPower`,
+`Representation.char_eq_finrank_iff`. This layer does not depend on Layer 4, on degree
+divisibility, on a McKay graph or on a finite-subgroup classification.
+
+Sections 3.9–3.10 additionally use WeilConjectures §1.7 for finite-groupoid mass.
 
 ## Layer 4: the arithmetic of character values
 
@@ -770,6 +772,45 @@ and strong induction on the order with `IsPGroup.center_nontrivial`, `Subgroup.i
 - `S₃`: the transpositions form a class of size `3 = 3¹` and `χ(t) = 0` for the two-dimensional
   `χ`, the "zero" branch of the alternative; the sign character has scalar action, the other branch.
 
+### 4.7 Integral finite-image extensions for Frobenius-stable p-group representations
+
+Let Γ be a finite p-group of exponent pʳ and F an automorphism. Every
+F-stable irreducible representation over ℚ̄_ℓ, ℓ≠p, extends to a continuous
+representation of ℤ̂⋉Γ with finite image, whose character values lie in
+A=ℤ[μ_(pʳ),p⁻¹]. The chosen topological generator acts on Γ by F.
+Construct the extension rather than assuming an intertwiner with integral
+character values. Build free Γ-stable A-lattices with invariant Hermitian
+form by induction from one-dimensional characters of subgroups of Γ, using
+`FDRep.exists_nonempty_iso_indFDRep_ofLinearCharacter_of_isNilpotent`
+with `IsPGroup.isNilpotent`, over an algebraically closed characteristic-zero
+field. If pʳ>2 choose λ∈ℤ[μ_(pʳ)] with λ·conj(λ)=p: use 1+i
+for p=2 and the nontrivial quadratic Gauss sum with a primitive additive
+character for odd p. Compare conjugation with character inversion before
+applying `gaussSum_mul_gaussSum_eq_card`. A generator of norm pˢ is
+rescaled by λ^(−s). If pʳ≤2 then Γ is abelian and the inducing subgroup
+is Γ itself, giving the norm-one generator directly.
+Restrict to the source's normalized irreducible models: for every inducing
+pair (H,χ) whose induction is the given irreducible, the (H,χ)-eigenline
+in the lattice has a generator of norm one. Prove existence and uniqueness
+up to isometry of these models. Their Γ-equivariant automorphisms are
+scalar roots of unity in ℚ(μ_(pʳ)), using the unique place over p to turn
+an A-scalar of norm one into an algebraic integer. No finiteness assertion
+is made for all isometries of arbitrary localized lattices. Deduce a finite-order
+isometry inducing F and the resulting finite-image representation.
+Compare scalar extension to ℚ̄_ℓ with the native irreducible enumeration.
+
+*Needs:* §§3.10, 4.2, 4.5;
+Tau Ceti `FDRep.exists_nonempty_iso_indFDRep_ofLinearCharacter_of_isNilpotent`;
+Mathlib `IsPGroup.isNilpotent`, `gaussSum_mul_gaussSum_eq_card`, Hermitian forms, algebraic integers and finite group representations.
+
+**Checks.** For F=id choose the generator to act trivially and recover
+ordinary p-group character values. This is stronger than rescaling an
+arbitrary intertwiner to finite order: an arbitrary root of unity can lie
+outside ℚ(μ_(pʳ)). The statement is for p-groups with the indicated exponent,
+not an unrestricted assertion about all finite groups.
+
+Source: Boyarchenko, [arXiv:1006.2476v3](https://arxiv.org/abs/1006.2476v3), Remark 1.11, p. 8, Proposition A.9, p. 51, §A.18 and Proposition A.12, pp. 54–55 (V. Drinfeld’s argument).
+
 ### Examples
 
 The cyclotomic lifts of the `C₃`, `A₄` and `A₅` tables (values in `ℚ(ζ₃)` and `ℚ(√5) ⊆ ℚ(ζ₅)`);
@@ -781,38 +822,7 @@ characters, `ℚ` for the others) and `A₅` (`ℚ(√5)` for the two three-dime
 Layer 3's table and Layer 1's integral class center; Mathlib cyclotomic fields, Galois theory;
 Tau Ceti `Galois`, `SplittingField`, `Solvable`; the descended action of §4.4.
 
-### 4.7 Integral finite-image extensions for Frobenius-stable p-group representations
-
-Let Γ be a finite p-group of exponent pʳ and F an automorphism. Every
-F-stable irreducible representation over ℚ̄_ℓ, ℓ≠p, extends to a continuous
-representation of ℤ̂⋉Γ with finite image, whose character values lie in
-A=ℤ[μ_{pʳ},p⁻¹]. The chosen topological generator acts on Γ by F.
-Construct the extension rather than assuming an intertwiner with integral
-character values. Build free Γ-stable A-lattices with invariant Hermitian
-form by induction from one-dimensional characters of subgroups of Γ.
-Restrict to the source's normalized irreducible models: for every inducing
-pair (H,χ) whose induction is the given irreducible, the (H,χ)-eigenline
-in the lattice has a generator of norm one. Prove existence and uniqueness
-up to isometry of these models. Their Γ-equivariant automorphisms are
-scalar roots of unity in ℚ(μ_{pʳ}), using the unique place over p to turn
-an A-scalar of norm one into an algebraic integer. No finiteness assertion
-is made for all isometries of arbitrary localized lattices. Deduce a finite-order
-isometry inducing F and the resulting finite-image representation.
-Compare scalar extension to ℚ̄_ℓ with the native irreducible enumeration.
-
-*Needs:* §§3.10, 4.2, 4.5;
-TauCetiRoadmap.RepresentationTheory.InductionRestriction §0.1;
-Mathlib Hermitian forms, algebraic integers and finite group representations.
-
-**Checks.** For F=id choose the generator to act trivially and recover
-ordinary p-group character values. This is stronger than rescaling an
-arbitrary intertwiner to finite order: an arbitrary root of unity can lie
-outside ℚ(μ_{pʳ}). The statement is for p-groups with the indicated exponent,
-not an unrestricted assertion about all finite groups.
-
-Source: Boyarchenko, [arXiv:1006.2476v3](https://arxiv.org/abs/1006.2476v3),
-`p:drinfeld-representations`, `p:drinfeld-2`,
-`ss:proof-p:drinfeld-representations` (V. Drinfeld's argument).
+Section 4.7 additionally uses Tau Ceti finite nilpotent monomiality, Mathlib `IsPGroup.isNilpotent` and the nontrivial/primitive Gauss-sum norm identity.
 
 ## Layer 5: the Dixon–Schneider characterization (the specification)
 
@@ -1540,6 +1550,8 @@ lift:
 - **CompactGroups** and **PivotalSpherical**: the finite-group instances of their comparisons.
 - **BelyiMaps**: the character tables of the small finite groups of Layer 10.
 
+- **UnipotentCharacterSheavesOverFiniteFields**: §§3.9–3.10 and 4.7 supply inertia-character orthogonality, twisted characters and integral Frobenius-stable p-group extensions.
+
 ## Scope and ownership
 
 The roadmap owns:
@@ -1671,6 +1683,8 @@ field, `(n : k) ≠ 0`, `g^n = 1` for every `g`, and an endomorphism raising eve
 the same `j`-th power; it does not itself define an action over `K`. The pinned `simple_GL2PrincipalSeries_iff` specializes the field to `Type`; its
 arbitrary-universe form is a target of Layer 9.
 
+Section 4.7 uses `FDRep.exists_nonempty_iso_indFDRep_ofLinearCharacter_of_isNilpotent` in `TauCeti/RepresentationTheory/Induction/Monomial.lean`, with finite nilpotent group, algebraically closed characteristic-zero field and simple `FDRep`. Mathlib `IsPGroup.isNilpotent` supplies nilpotence; `gaussSum_mul_gaussSum_eq_card` is used with nontrivial multiplicative and primitive additive characters.
+
 ### From `TauCetiRoadmap.RepresentationTheory.SemisimpleAlgebras`
 
 | Use here | Section |
@@ -1697,7 +1711,13 @@ arbitrary-universe form is a target of Layer 9.
 |---|---|
 | the categorical Frobenius–Schur indicator and its agreement with the finite-group indicator on `FDRep G`, with the standard pivotal structure and `n = 2` | Layer 8, Frobenius–Schur indicators |
 
+### From WeilConjectures
+
+Section 1.7 supplies finite-groupoid mass, independence of representatives, equivalence invariance and disjoint-union additivity; §§3.9–3.10 build the character structures over that supplied measure.
+
 ## References
+
+- Mitya Boyarchenko, [Character sheaves and characters of unipotent groups over finite fields](https://arxiv.org/abs/1006.2476v3), Amer. J. Math. 135 (2013), no. 3, 663–719. All new source locators refer to printed numbering of arXiv v3.
 
 - I. M. Isaacs, *Character Theory of Finite Groups*, AMS Chelsea (1976): class functions and
   orthogonality (Ch. 2), central characters, idempotents, integrality, `χ(1) ∣ |G|`, Burnside's
