@@ -136,8 +136,8 @@ digest = "2d116de84706e787673bd4eddfb6ada57c30d4677fb46e9bb0822ad320ae1caf"
 roadmap = "LevelOneAutomorphicFormsForClassicalGroups"
 kind = "editorial"
 fp_rule = 1
-sections = 1
-digest = "93c34c543592444779508a45da5ccd42151fc61f09b6726585b039e292794516"
+sections = 45
+digest = "fc2b1d052305b04c29f4aac450a31f7b6fe266ed420e4cb5eecac8bb05d200a9"
 
 [[roadmap]]
 roadmap = "LocalFactorsOfTwistsAndTypes"

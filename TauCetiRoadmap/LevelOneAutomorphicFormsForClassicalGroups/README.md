@@ -380,7 +380,7 @@ weight 22, which is `Sym²Δ₁₁`.
 ### Dependencies
 
 AutomorphicFormsOnReductiveGroups §§2.4, 2.5, 3.2, 3.4, 3.5, 4.2, 5.1, 5.5; AutomorphicLFunctionsAndLocalFactors
-§§AL.1.4, AL.3.3.8, AL.3.6; AutomorphicSpectralTheory §4.5; ModularityAndLanglandsExtensions §§3.4, 3.33;
+§§AL.1.4, AL.3.3.8, AL.3.6; AutomorphicSpectralTheory §4.5; ModularityAndLanglandsExtensions §§3.4, 3.17a, 3.33;
 ReductiveGroups Layer 9; LieHighestWeight Layer 6; ClassicalGroups Layer 3; Tau Ceti's symplectic
 group scheme.
 
@@ -1188,7 +1188,7 @@ three with weights `0, ±(k − 1)`, the adjoint `Sym²Δ_{k−1}` of an ellipti
 
 ### Dependencies
 
-ModularityAndLanglandsExtensions §§3.4, 3.8, 3.17, 3.20–3.22, 3.33 and 3.34 with its standing
+ModularityAndLanglandsExtensions §§3.4, 3.8, 3.17, 3.17a, 3.20–3.22, 3.33 and 3.34 with its standing
 premises; EndoscopicTransferAndUnitaryTraceComparison §11.0g; AutomorphicFormsOnReductiveGroups
 §§2.2, 2.4, 6.7–6.9; AutomorphicSpectralTheory §§4.4–4.5, 6.19; Layer 1.
 
@@ -1855,7 +1855,7 @@ class `Δ₂₃,₁₅,₇` has parameter `I₇ + I₁₅ + I₂₃`, and `Δ₂
 ### Dependencies
 
 Layers 2 and 4 (§§2.4, 2.8, 2.16–2.18, 2.20, 3.16, 4.13, 4.14); ComputationalNumberTheory §§4.18 and 5.1;
-ModularityAndLanglandsExtensions §§3.4 and 3.33 through §1.8.
+ModularityAndLanglandsExtensions §§3.4, 3.17a and 3.33 through §1.8.
 
 ## Layer 6: Siegel forms at level one, lattice theta maps and first occurrence
 
@@ -2920,7 +2920,7 @@ It leaves to named roadmaps, by section:
   packets and the Mœglin–Renard description of packets with a
   scalar unitary lowest-weight module and of the packet character of that module, together with the
   standing premises under which they are stated: ModularityAndLanglandsExtensions, Exact supplier
-  contracts, and §§3.4, 3.8, 3.17, 3.20, 3.21, 3.22, 3.33 and 3.34.
+  contracts, and §§3.4, 3.8, 3.17, 3.17a, 3.20, 3.21, 3.22, 3.33 and 3.34.
 - Local Arthur packets of split symplectic and quasi-split special orthogonal groups over a
   characteristic-zero local field, with their pairings: EndoscopicTransferAndUnitaryTraceComparison
   §11.0g.
@@ -3118,7 +3118,11 @@ arithmetic subgroup and holomorphic weight are SiegelModularForms'.
 
 - Exact supplier contracts: the standing premises (the twisted weighted fundamental lemma and the
   trace inputs) under which its Layer 3 is stated; this roadmap carries them as hypotheses.
-- §3.4: the symplectic or orthogonal type of a self-dual cuspidal representation.
+- §3.4: the exterior-square and symmetric-square pole criteria for the type of a self-dual
+  cuspidal representation.
+- §3.17a: a unitary self-dual cuspidal representation of `GL_N` is of symplectic type exactly
+  when it is a simple generic transfer from split `SO_{N+1}`. The orthogonal sources are
+  `Sp_{N−1}` for odd N and the quasi-split `SO_N` attached to the central character for even N.
 - §3.33: for unitary self-dual cuspidal representations `π` of `GL_n(𝔸_ℚ)` and `π′` of `GL_m(𝔸_ℚ)`
   of the same type (both orthogonal or both symplectic), the global root number `ε(1/2, π × π′)`
   equals `1` (Arthur, Theorem 1.5.3(b)).
