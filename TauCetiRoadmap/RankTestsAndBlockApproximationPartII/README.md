@@ -46,7 +46,7 @@ Layer 1 below proves two general facts of linear algebra that later layers use i
   - The following have no counterpart in the library, and their statements and routes are given in full, here or in DeformationAndDerivedPatchingAlgebra §7.11 and ZeroDimensionalIdeals §2.5:
     - the general statement 1.1 (the library has its case of an infinite field and a finite-dimensional space);
     - the general statement 1.2 (the library has its case of X and Y finite-dimensional of the same dimension);
-    - the length test for freeness (DeformationAndDerivedPatchingAlgebra §7.11) and the monomial ideals of truncated polynomial rings (ZeroDimensionalIdeals §2.5) in general; the library has their cases for the ring A_(m,B);
+    - the length test for freeness (DeformationAndDerivedPatchingAlgebra §7.11) and the monomial ideals of truncated polynomial rings (ZeroDimensionalIdeals §2.5); the library proves consequences of them for A_(m,B) by a count of dimensions (Full.head, Full.info);
     - the staircases and tails of 2.4 for every κ and every n;
     - frames and extractors over finite fields with at least 2d elements;
     - the isomorphism t^I ≅ t of 6.1 for I a point.
