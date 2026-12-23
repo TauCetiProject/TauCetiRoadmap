@@ -1,4 +1,6 @@
 import Mathlib.Algebra.Algebra.Subalgebra.Basic
+import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
+import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.RingTheory.Ideal.Maps
 import TauCeti.CategoryTheory.Monoidal.TensorPow.Basic
 import TauCeti.CategoryTheory.Semisimple.FrobeniusPerron
