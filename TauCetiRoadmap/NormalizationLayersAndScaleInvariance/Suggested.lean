@@ -1,12 +1,13 @@
 import Mathlib
+import TauCeti.Statistics.Samples.EmpiricalMean
 
 /-!
 # Normalization layers and scale invariance: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
-theorems against the pinned Mathlib, each with `sorry`, together with the few definitions they
-need: the empirical mean and variance of a vector of `EuclideanSpace ℝ (Fin n)`, the
-standardization map (batch and layer normalization without their affine part), RMS
+theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the few
+definitions they need: the empirical mean and variance of a vector of
+`EuclideanSpace ℝ (Fin n)`, the standardization map (batch and layer normalization without their affine part), RMS
 normalization, and scale-invariant functions. Every headline theorem of the README is stated
 here.
 -/
@@ -21,9 +22,10 @@ open Module
 noncomputable def ones (n : ℕ) : EuclideanSpace ℝ (Fin n) :=
   WithLp.toLp 2 (fun _ => 1)
 
-/-- 1.1 The empirical mean `μ(x) = (x₁ + ⋯ + xₙ) / n` (zero when `n = 0`). -/
+/-- 1.1 The empirical mean `μ(x) = (x₁ + ⋯ + xₙ) / n` (zero when `n = 0`): Tau Ceti's
+`TauCeti.empiricalMean` of the coordinates of `x`. -/
 noncomputable def empiricalMean {n : ℕ} (x : EuclideanSpace ℝ (Fin n)) : ℝ :=
-  (∑ i, x i) / n
+  TauCeti.empiricalMean id (fun i => x i)
 
 /-- 1.1 The empirical (population) variance `σ²(x) = ((x₁ − μ)² + ⋯ + (xₙ − μ)²) / n`. -/
 noncomputable def empiricalVariance {n : ℕ} (x : EuclideanSpace ℝ (Fin n)) : ℝ :=

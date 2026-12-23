@@ -61,9 +61,10 @@ gradient descent on them.
 
 Define `ones n`, `empiricalMean x`, `empiricalVariance x`, `standardize ε x` and
 `rmsNormalize ε x` as in the conventions. The mean `empiricalMean x` is Tau Ceti's
-`TauCeti.finiteMean ℝ (fun i ↦ x i)` (by `TauCeti.finiteMean_eq_inv_smul_sum`); its one-line
-body is kept so that the Lean file imports Mathlib only. The standardization map is the normalization step of
-batch normalization (Ioffe–Szegedy, Algorithm 1, p. 3, over a batch) and of layer normalization
+`TauCeti.empiricalMean id (fun i ↦ x i)`, the mean `TauCeti.finiteMean ℝ` of the coordinates of
+`x` (`TauCeti.empiricalMean_eq_finiteMean`, `TauCeti.finiteMean_eq_inv_smul_sum`), and the
+Lean file defines it so. The standardization map is the normalization step of batch
+normalization (Ioffe–Szegedy, Algorithm 1, p. 3, over a batch) and of layer normalization
 (Ba–Kiros–Hinton, §3, Eq. (3), over the units of a layer). The variance divides by `n`, not
 `n − 1`, in both sources; Ioffe–Szegedy add `ε` to the variance, Ba–Kiros–Hinton's Eq. (3) has
 no `ε`. RMS normalization is Zhang–Sennrich's Eq. (4) (p. 3) with `ε` added under the root, where
@@ -91,8 +92,11 @@ because the centred vector has coordinate sum `0`. Then `HasFDerivAt.sqrt` (usin
 `DN g = r⁻¹(g − ⟨1,g⟩1/n) − r⁻³ (1/n) ⟨x − μ1, g⟩ (x − μ1)`, which is the display, since
 `x − μ1 = r x̂`. For `n = 0` both sides are maps on the zero space.
 
-Credit: the formula is proved for `ε > 0` and every `n`, coordinate by coordinate on
-`Fin n → ℝ`, in *Verified Deep Learning with Lean 4* (repository brettkoonce/lean4-mlir), file
+Credit: the statement is proved, under the same hypothesis `σ²(x) + ε > 0` and with the same
+formula, row by row on flattened `m × n` arrays in the repository lean-dojo/TorchLean
+(`TorchLean/NN/Norm/RowNorm.lean`, `hasFDerivAt_nrm`, `nrmD_apply` and `hasFDerivAt_nrmVec`).
+For `ε > 0` the formula is proved coordinate by coordinate on `Fin n → ℝ` in *Verified Deep
+Learning with Lean 4* (repository brettkoonce/lean4-mlir), file
 `LeanMlir/Proofs/Architectures/BatchNorm.lean`: `pdiv_bnNormalize` (the Jacobian entries) and
 `bnVar_hasFDerivAt` (the derivative of the variance). There layer normalization is defined as
 the same map, and `LeanMlir/Proofs/Architectures/LayerNorm.lean`, `layerNormHasVJP_correct`, is
@@ -122,7 +126,12 @@ so `zᵢ² ≤ (n − 1) σ²`, with equality exactly when `zⱼ = −zᵢ/(n �
 they all equal `c`, then `(n − 1)(c − μ) = Σ_{j≠i} zⱼ = −zᵢ`. Divide by `σ² + ε > 0`. For `n = 1`,
 `x̂ = 0`, the bound is `0` and the condition is empty.
 
-Credit: the book proves the cruder bound `x̂ₖ² ≤ n` for `ε > 0`
+Credit: the first two items are proved for `n ≥ 1` in the repository zariuq/MeTTapedia (the
+first at `ε = 0`, `sum_exactLayerNormalize_eq_zero`; the second as
+`stabilized_secondMoment_eq_variance_ratio`, files `LayerNormalizationBoundary.lean` and
+`BatchNormalizationDependence.lean` under
+`Mettapedia/MachineLearning/NeuralNetworks/Architecture/`).
+The book proves the cruder bound `x̂ₖ² ≤ n` for `ε > 0`
 (`LeanMlir/Proofs/Architectures/BatchNorm.lean`, `bnXhat_sq_le`). The inequality at `ε = 0`,
 without the equality case, is proved for a family indexed by a `Finset` in the repository
 PerAlexandersson/RealRooted (`RealRooted/LaguerreSamuelson.lean`,
@@ -144,7 +153,11 @@ the invariances of Ba–Kiros–Hinton, §5.1 (pp. 3–4) and Table 1 (p. 4), of
 of Zhang–Sennrich, Eqs. (6)–(7) (p. 4). Route: `μ(a x + b 1) = a μ(x) + b` and
 `σ²(a x + b 1) = a² σ²(x)`. By `Real.sqrt_mul'`, `√(a² σ² + ε) = a √(σ² + ε/a²)`, which holds even
 when `σ² + ε/a² ≤ 0`. Cancel `a`; when the root is `0` both sides are `0` under `t/0 = 0`. The same
-computation with `‖a x‖²/n + ε = a² (‖x‖²/n + ε/a²)` gives the RMS statement.
+computation with `‖a x‖²/n + ε = a² (‖x‖²/n + ε/a²)` gives the RMS statement. Prior work: the
+case `ε = 0` of the first identity is proved in zariuq/MeTTapedia
+(`exactLayerNormalize_pos_scale`, `exactLayerNormalize_add_const`), and the second identity, row
+by row on matrices, in MarkoKarbevski/skips_fix_gauges (`rmsNorm_smul_of_pos`, a private lemma
+of `SkipsLean/Depth/ScaledSuffix.lean`).
 
 **Checks.**
 - `x = (0, 2)`, `ε = 1`: `N_1(x) = (−1, 1)/√2` but `N_1(2x) = (−2, 2)/√5`, so with `ε > 0` fixed
@@ -214,7 +227,10 @@ derivative `2⟨x, ·⟩`, so as in 1.2 `DR g = q⁻¹ g − q⁻³ ⟨x, g⟩ x
 `g = P_{(ℝx)⊥} g + P_{ℝx} g`; then `⟨x, g⟩ x/n = (‖x‖²/n) P_{ℝx} g`, and
 `1 − ‖x‖²/(n q²) = ε/q²`. At `x = 0`,
 `P_{ℝx} = 0` and `P_{(ℝx)⊥}` is the identity. (The case `ε ≠ 0` is not in the cited source; its
-route is the one given here.)
+route is the one given here.) Prior work: the formula `q⁻¹ g − q⁻³ ⟨x, g⟩ x/n` is proved row by
+row on matrices for `ε > 0`, and for `ε = 0` at rows `x ≠ 0`, in MarkoKarbevski/skips_fix_gauges
+(`fderiv_rmsNorm_apply` in `SkipsLean/Depth/SuffixRMS.lean`, `fderiv_rmsNorm_zero_apply` in
+`SkipsLean/Depth/SuffixZero.lean`); the projection form is not stated there.
 
 **Checks.**
 - `n = 1`, `ε > 0`: `R_ε(t) = t/√(t² + ε)` has derivative `ε/(t² + ε)^(3/2) = q⁻¹ · ε/q²`.
@@ -234,7 +250,11 @@ Since `‖x̂‖²/n = σ²/(σ² + ε)`, for `ε ≥ 0` the factor `2 − ‖x�
 `‖∇(L ∘ (γ N_ε + β 1))(x)‖² ≤ γ²/(σ² + ε) · (‖g‖² − ⟨1, g⟩²/n − ⟨x̂, g⟩²/n)`, with equality
 exactly when `γ = 0`, `ε = 0` or `⟨x̂, g⟩ = 0`. That inequality at `ε = 0` is Santurkar et al.,
 Theorem 4.1 (p. 8; proof in App. C.2, p. 20, Eqs. (3)–(9), which in fact give equality).
-(The case `ε ≠ 0` is not in the cited source; its route is the one given here.)
+(The case `ε ≠ 0` is not in the cited source; its route is the one given here.) Prior work: at
+`ε = 0` and `n ≥ 1`, zariuq/MeTTapedia proves the identity for the vector
+`(γ/σ)(g − ⟨1, g⟩1/n − ⟨x̂, g⟩x̂/n)`, written down as the pullback rather than derived as a
+gradient (`exactBatchNorm_gradientPullback_normSq_eq`, file
+`BatchNormalizationGradientProjection.lean`).
 
 Route: by the chain rule (`HasFDerivAt.comp`) and 1.2, the derivative of the composite is
 `γ DL(z) ∘ DN_ε(x)`. By 2.1, `DN_ε(x)` is a combination of orthogonal projections, hence
@@ -269,7 +289,7 @@ Route.
   most `‖g‖²`. So
   `‖DN_ε(z)‖ ≤ s(z) ≤ ε^(−1/2)` at every `z`. Further, `s(z) < ε^(−1/2)` exactly when `z` is not
   constant.
-- *Lipschitz bound.* `lipschitzWith_of_nnnorm_fderiv_le`.
+- *Lipschitz bound.* `lipschitzWith_of_nnNorm_fderiv_le`.
 - *Strict inequality.* Let `x ≠ y`. If `y − x ∈ ℝ1`, then `N_ε(y) = N_ε(x)` by 1.4 (`a = 1`).
   Otherwise the segment `z_t = x + t(y − x)`, `0 ≤ t ≤ 1`, meets the line `ℝ1` of constant vectors
   for at most one `t`, since two such `t` would put `y − x` in `ℝ1`. The path `t ↦ N_ε(z_t)` has
@@ -293,7 +313,7 @@ Route.
   only at constant vectors, and by the strict inequality no pair of points attains the ratio
   `ε^(−1/2)`: it is a supremum, approached by `x = 0` and `y = t v` with `v ⊥ 1` as `t → 0`.
 
-*Needs:* 1.2, 1.4, 2.1; Mathlib `lipschitzWith_of_nnnorm_fderiv_le`,
+*Needs:* 1.2, 1.4, 2.1; Mathlib `lipschitzWith_of_nnNorm_fderiv_le`,
 `norm_fderiv_le_of_lipschitz`, `Submodule.norm_starProjection`,
 `intervalIntegral.integral_eq_sub_of_hasDerivAt`,
 `intervalIntegral.norm_integral_le_integral_norm`, `intervalIntegral.integral_mono_on`,
@@ -339,7 +359,9 @@ Lemma 2.2 (p. 4). The scaling law for a batch-normalized weight matrix is Ioffe�
 `HasFDerivAt.apply_self_eq_smul_of_eventuallyEq` with the constant function `1` gives
 `DF(w) w = 0`, which is `⟨∇F(w), w⟩ = 0` (`hasGradientAt_iff_hasFDerivAt`). For the second claim,
 `F = F ∘ (c⁻¹ •)` everywhere. By `HasFDerivAt.comp`, `F` is differentiable at `c w` with
-`DF(c w) = c⁻¹ DF(w)`, so `∇F(c w) = c⁻¹ ∇F(w)`.
+`DF(c w) = c⁻¹ DF(w)`, so `∇F(c w) = c⁻¹ ∇F(w)`. Prior work: the first claim is proved in the
+repository leonardopedro/timepiece (`BayesianTransformer.scaleInvariant_inner_grad_zero`, file
+`BayesianTransformer/Analysis/ScaleInvariance.lean`); the scaling law is not.
 
 **Checks.**
 - `E = ℝ²`, `F(w) = w₁²/‖w‖²` for `w ≠ 0` and `F(0) = 0`. At `w = (1, 1)`,
@@ -408,23 +430,51 @@ for homogeneous maps used in 3.1. Roadmaps on main do not treat normalization la
   instance normalization (the same map on other slices of a tensor), weight normalization, and the
   Hessian bound of Santurkar et al., Theorem 4.2.
 
-**Prior formalization.** The book *Verified Deep Learning with Lean 4* (repository
-brettkoonce/lean4-mlir, BSD-3-Clause, commit 855ff2a5) proves the base layer of 1.2 and a weaker
-form of 1.3 on `Fin n → ℝ` with the sup norm, for `ε > 0`, in
-`LeanMlir/Proofs/Architectures/BatchNorm.lean`:
-- `pdiv_bnNormalize`: the Jacobian entries of the normalization step;
-- `bnVar_hasFDerivAt`: the derivative of the variance;
-- `bn_input_grad_correct`: the input gradient of the layer with its affine part;
-- `bnXhat_sq_le`: `x̂ₖ² ≤ n`.
+**Prior formalization.** Several public Lean repositories prove parts of this roadmap; nothing
+here is taken from them, and the definitions above are this roadmap's own.
 
-In `LeanMlir/Proofs/Architectures/LayerNorm.lean` layer normalization is defined as the same map,
-and `layerNormHasVJP_correct` is its input-gradient statement. The book has no projection form, no Lipschitz constant, no RMS
-normalization and no scale-invariance statement. The repository TUMcps/CORALean (commit 3df90e5,
-`src/CORALean/NN/Layers/Definitions/BatchNorm.lean`) defines batch normalization at inference time,
-with frozen statistics, as a per-channel affine map; that is a different map. The repository PerAlexandersson/RealRooted (Apache-2.0, commit 2691f2e,
-`RealRooted/LaguerreSamuelson.lean`) proves Samuelson's inequality for multisets and
-`Finset`-indexed families (`RealRooted.Samuelson.sq_sub_mean_le_finset`), with no `sorry`, but not
-its equality case; 1.3 restates it for the standardization map with `ε` and the equality case.
+- *Verified Deep Learning with Lean 4* (repository brettkoonce/lean4-mlir, BSD-3-Clause) proves,
+  on `Fin n → ℝ` with the sup norm and for `ε > 0`, the base layer of 1.2 and a weaker form of
+  1.3, in `LeanMlir/Proofs/Architectures/BatchNorm.lean`: `pdiv_bnNormalize` (the Jacobian
+  entries of the normalization step), `bnVar_hasFDerivAt` (the derivative of the variance),
+  `bn_input_grad_correct` (the input gradient of the layer with its affine part) and
+  `bnXhat_sq_le` (`x̂ₖ² ≤ n`). In `LeanMlir/Proofs/Architectures/LayerNorm.lean` layer
+  normalization is defined as the same map, and `layerNormHasVJP_correct` is its input-gradient
+  statement. `LeanMlir/Proofs/Float/BnInputBridge.lean`, `bnForward_input_close`, bounds the
+  change of each output coordinate on bounded inputs, a cruder estimate than 2.4. The book has
+  no projection form, no RMS normalization and no scale-invariance statement.
+- lean-dojo/TorchLean (MIT) proves 1.2 as stated, row by row on flattened `m × n` arrays
+  (`TorchLean/NN/Norm/RowNorm.lean`), together with coordinate bounds on the derivative and the
+  second derivative of layer normalization for `ε > 0` (`TorchLean/NN/Norm/LayerNorm/Bounds.lean`,
+  `Hessian.lean`); it has no projection form and no Lipschitz constant.
+- zariuq/MeTTapedia (MIT) proves, for `n ≥ 1`, the first two items of 1.3 (the first at
+  `ε = 0`), the case `ε = 0` of the standardization identity of 1.4, and the case `ε = 0` of
+  the identity of 2.3 for the explicit pullback vector, files `LayerNormalizationBoundary.lean`,
+  `BatchNormalizationDependence.lean` and `BatchNormalizationGradientProjection.lean` under
+  `Mettapedia/MachineLearning/NeuralNetworks/Architecture/`.
+- MarkoKarbevski/skips_fix_gauges (Apache-2.0) defines RMS normalization row by row on matrices
+  (`SkipsLean/Basic/RMSNorm.lean`) and proves the RMS identity of 1.4 and the derivative formula
+  of 2.2 for `ε > 0`, and for `ε = 0` at nonzero rows, without the projection form; it proves
+  only local Lipschitz continuity.
+- leonardopedro/timepiece (Apache-2.0) proves the first claim of 3.1,
+  `⟨∇F(w), w⟩ = 0` (`BayesianTransformer/Analysis/ScaleInvariance.lean`).
+- PerAlexandersson/RealRooted (Apache-2.0) proves Samuelson's inequality for multisets and
+  `Finset`-indexed families (`RealRooted/LaguerreSamuelson.lean`,
+  `RealRooted.Samuelson.sq_sub_mean_le_finset`), but not its equality case.
+- Zetetic-Dhruv/transformer-learning-theory (Apache-2.0) proves, for its fixed constant
+  `ε = 10⁻⁶`, that layer normalization with a bounded gain is Lipschitz for the sup distance with
+  constant `(2√d + 2)/√ε` times the gain bound
+  (`TLT_Proofs/Bridge/Lipschitz/LayerNormLipschitz.lean`, `layerNormCoord_lipschitz`); 2.4 gives
+  the exact Euclidean constant for every `ε > 0`.
+- TUMcps/CORALean (`src/CORALean/NN/Layers/Definitions/BatchNorm.lean`) defines batch
+  normalization at inference time, with frozen statistics, as a per-channel affine map; that is a
+  different map.
+
+New here: the projection form and rank of 2.1, the projection form of 2.2 and the case `ε < 0`
+of its hypothesis, the identity of 2.3 for every `ε` with its derivation as a gradient, the exact
+Lipschitz constants of 2.4–2.5 with their optimality, the equality case of Samuelson's bound in
+1.3, the scaling identity of 1.4 for the standardization map with `ε ≠ 0`, the scaling law of
+3.1 and the gradient-descent identities of 3.2.
 
 ## Exact supplier contracts
 
@@ -451,7 +501,7 @@ its equality case; 1.3 restates it for the standardization map with `ε` and the
   `P_{U⊥} = id − P_U`, the projection onto a line, and `‖P_U‖ = 1` for `U ≠ ⊥`.
 - `Submodule.finrank_add_finrank_orthogonal`
   (`Mathlib/Analysis/InnerProductSpace/Projection/FiniteDimensional.lean`): `dim U + dim U⊥ = n`.
-- `lipschitzWith_of_nnnorm_fderiv_le` (`Mathlib/Analysis/Calculus/MeanValue.lean`) and
+- `lipschitzWith_of_nnNorm_fderiv_le` (`Mathlib/Analysis/Calculus/MeanValue.lean`) and
   `norm_fderiv_le_of_lipschitz` (`Mathlib/Analysis/Calculus/FDeriv/Basic.lean`).
 - `intervalIntegral.integral_eq_sub_of_hasDerivAt`
   (`Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean`): the fundamental
@@ -477,8 +527,13 @@ its equality case; 1.3 restates it for the standardization map with `ε` and the
   (`TauCeti/Analysis/Convex/FiniteMean.lean`): the mean of a finite family,
   `(card ι)⁻¹ • Σ_i z i`, with value `0` on the empty family; `empiricalMean x` is this mean of
   the coordinates of `x`.
-- `TauCeti.sum_sub_finiteMean` (same file): `Σ_i (z i − finiteMean z) = 0`, the step "the
-  centred vector has coordinate sum `0`" of 1.2 and 1.3.
+- `TauCeti.empiricalMean` and `TauCeti.empiricalMean_eq_finiteMean`
+  (`TauCeti/Statistics/Samples/EmpiricalMean.lean`): the empirical mean
+  `TauCeti.finiteMean ℝ (g ∘ z)` of a real function `g` over a sample `z : Fin n → Z`;
+  `empiricalMean x` is `TauCeti.empiricalMean id (fun i ↦ x i)`.
+- `TauCeti.sum_sub_finiteMean` (`TauCeti/Analysis/Convex/FiniteMean.lean`):
+  `Σ_i (z i − finiteMean z) = 0`, the step "the centred vector has coordinate sum `0`" of 1.2
+  and 1.3.
 
 ## References
 
@@ -500,4 +555,4 @@ its equality case; 1.3 restates it for the standardization map with `ε` and the
   Samuelson's inequality attributed to P. A. Samuelson, *How deviant can you be?*, J. Amer.
   Statist. Assoc. 63 (1968), no. 324, 1522–1525.
 - B. Koonce, *Verified Deep Learning with Lean 4*, repository brettkoonce/lean4-mlir
-  (BSD-3-Clause), commit 855ff2a5.
+  (BSD-3-Clause).
