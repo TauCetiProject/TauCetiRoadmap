@@ -1,8 +1,10 @@
 # Roadmap: canonical tensor deformations of local systems
 
 **Summary.** This roadmap supplies the analytic foundation for
-GeometricBraidedFunctorsAndSemisimplicity’s geometric braided-functor proof
-of braid semisimplicity. It constructs a canonical semisimplification of
+GeometricBraidedFunctorsAndSemisimplicity’s proof of semisimplicity of braid
+group representations associated to braided fusion categories and mapping
+class group representations associated to modular fusion categories
+(Godfard). It constructs a canonical semisimplification of
 finite-rank complex flat bundles on compact Kähler manifolds, and a
 polynomial family of flat connections from each bundle to that
 semisimplification. The construction is a functor and preserves sums,
