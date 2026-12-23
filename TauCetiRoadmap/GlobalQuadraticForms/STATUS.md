@@ -1,15 +1,15 @@
-<!--tauceti-status:v1 {"roadmap":"GlobalQuadraticForms","to_sha":"5979d7ef2c5457804270452c081457ab4442741f","ts":"2026-12-13T09:28:07Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 4","remaining":"4.1 item 2: reindexing records along the correspondences of places, preserving admissibility, and transporting local realizations","state":"partial"},{"id":"Layer 5","state":"done"},{"id":"Layer 6","state":"done"},{"id":"Layer 7","state":"done"},{"id":"Layer 8","state":"done"}],"readme_sha":"6611e03ebf7abd4261cc57287b962d61a6dbe7b3083d48131e833bd23dd7511d","roadmap":"GlobalQuadraticForms","to_sha":"5979d7ef2c5457804270452c081457ab4442741f"}-->
+<!--tauceti-status:v1 {"roadmap":"GlobalQuadraticForms","to_sha":"a6aa384582d87000366d08332f0d2562829cbe9d","ts":"2026-12-22T20:08:48Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 4","state":"done"},{"id":"Layer 5","state":"done"},{"id":"Layer 6","state":"done"},{"id":"Layer 7","state":"done"},{"id":"Layer 8","state":"done"}],"readme_sha":"6611e03ebf7abd4261cc57287b962d61a6dbe7b3083d48131e833bd23dd7511d","roadmap":"GlobalQuadraticForms","to_sha":"a6aa384582d87000366d08332f0d2562829cbe9d"}-->
 # Status: GlobalQuadraticForms
 
-This file documents the status of the GlobalQuadraticForms roadmap up until `5979d7e` (2026-12-13T09:28:07Z). There may have been subsequent updates.
+This file documents the status of the GlobalQuadraticForms roadmap up until `a6aa384` (2026-12-22T20:08:48Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** The summit is reached. Hasse–Minkowski holds over every number field for isotropy, representation and isometry, and regular forms are now classified by their local invariants, with the admissible systems as exactly the invariants that occur. Layers 5 to 8 are done. Only the record-level part of the transport bookkeeping in 4.1 is still open.
+**At a glance.** Every layer is done. Hasse–Minkowski holds over every number field for isotropy, representation and isometry, and regular forms are classified by their local invariants, with the admissible systems exactly the invariants that occur. The transport of systems of invariants along field isomorphisms, the last open part of Layer 4, is now in place, and the `ℚ(√5)` worked example is closed. What remains is a naming mismatch with a downstream consumer.
 
 ### Named results
 
@@ -21,21 +21,23 @@ https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ### Notable definitions and infrastructure
 
-- **Local equivalence as equality of records** — two regular forms are isometric at every place exactly when their records agree ([`QuadraticForm.locallyEquivalent_iff_globalInvariants_eq`](https://taucetiproject.org/docs/TauCeti/NumberTheory/QuadraticForm/Global/Classification.html#QuadraticForm.locallyEquivalent_iff_globalInvariants_eq)). Combined with the isometry theorem, this gives uniqueness and the complete invariant theorem.
-- **Hilbert symbols as cohomological invariants** — at every finite and real place the Hilbert symbol is [the sign of the cohomological invariant](https://taucetiproject.org/docs/TauCeti/NumberTheory/QuadraticForm/Global/CohomologicalSymbol.html#TauCeti.hilbertSymbol_unitAtFinitePlace_eq_neg_one_uzpow). The product of the local symbols therefore reads as a cohomological reciprocity sum.
-- **Transport along field isomorphisms** — forms, isometry classes, local Hasse invariants, Hilbert symbols and the local predicates [transport along ring isomorphisms of number fields](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/QuadraticForm/RegularFormClass/Transport.html#TauCeti.RegularFormClass.mapRingEquiv). This is the machinery 4.1 uses to move results between universes.
+- **Local equivalence as equality of invariants** — two regular forms are isometric at every place exactly when their systems of invariants agree ([`QuadraticForm.locallyEquivalent_iff_globalInvariants_eq`](https://taucetiproject.org/docs/TauCeti/NumberTheory/QuadraticForm/Global/Classification.html#QuadraticForm.locallyEquivalent_iff_globalInvariants_eq)). Combined with the isometry theorem, this gives uniqueness and the complete invariant theorem.
+- **Hilbert symbols as cohomological invariants** — at every finite and real place the Hilbert symbol is [the sign of the cohomological invariant](https://taucetiproject.org/docs/TauCeti/NumberTheory/QuadraticForm/Global/CohomologicalSymbol.html#TauCeti.hilbertSymbol_unitAtFinitePlace_eq_neg_one_uzpow), so the product of the local symbols reads as a cohomological reciprocity sum.
+- **Transport along field isomorphisms** — forms, classes, Hilbert symbols and the local predicates move along ring isomorphisms of number fields. Systems of invariants now [reindex along the correspondences of places](https://taucetiproject.org/docs/TauCeti/NumberTheory/QuadraticForm/Global/Transport/Invariants.html#TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.mapRingEquiv), preserving admissibility and carrying [local realizations](https://taucetiproject.org/docs/TauCeti/NumberTheory/QuadraticForm/Global/Transport/Invariants.html#TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.IsLocalRealization.mapRingEquiv) with them. Section 4.1 uses this machinery to move results between universes.
 
 ### Roadmap coverage
 
-Layers 5 to 8 are done.
+All five layers are done.
 
-- **Layers 5 and 6:** the binary, ternary and quaternary cases, Hasse–Minkowski isotropy (5.5), and scalar representation, form representation and isometry (6.1 to 6.3).
-- **Layer 7:** 7.2 and 7.3 are done, 7.3 also at the level of [classes](https://taucetiproject.org/docs/TauCeti/NumberTheory/QuadraticForm/Global/CompleteInvariant.html#TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.isAdmissible_iff_exists_regularFormClass). Uniqueness (7.4) is [`QuadraticForm.equivalent_of_globalInvariants_eq`](https://taucetiproject.org/docs/TauCeti/NumberTheory/QuadraticForm/Global/CompleteInvariant.html#QuadraticForm.equivalent_of_globalInvariants_eq).
-- **Layer 8:** 8.1, with its bijection, is done, and so are global hyperbolicity (8.2), [Witt injectivity](https://taucetiproject.org/docs/TauCeti/NumberTheory/QuadraticForm/Global/WittLocalization.html#TauCeti.WittRing.globalToLocal_injective) (8.3) and 8.4, which is the reverse direction of 6.3.
-- **Layer 4:** partial. The global square theorem (4.2) and the norm-form adapter (4.3) are done. 4.1, item 2, covers forms, classes, local Hasse invariants, Hilbert symbols, square classes, norm equations and local predicates. Two pieces are missing: records reindexed along the correspondences of places, and transported local realizations.
+- **Layer 4:** the global square theorem (4.2) and the norm-form adapter (4.3) are done. Section 4.1 is now complete: the reindexing of systems of invariants and the transport of local realizations closed its item 2.
+- **Layers 5 and 6:** the binary, ternary and quaternary cases, Hasse–Minkowski isotropy, and representation of scalars and of forms, together with isometry.
+- **Layers 7 and 8:** existence from admissible data and uniqueness, with the classification bijection, global hyperbolicity, [Witt injectivity](https://taucetiproject.org/docs/TauCeti/NumberTheory/QuadraticForm/Global/WittLocalization.html#TauCeti.WittRing.globalToLocal_injective), and 8.4 as the reverse direction of 6.3.
+- **Worked examples:** these are in place.
+  - [`⟨1, θ, θ⟩` over `ℚ(√5)` is characterized by its invariants](https://taucetiproject.org/docs/TauCeti/NumberTheory/QuadraticForm/Global/WorkedExamples/Sqrt5.html#TauCeti.NumberField.QuadraticForm.Sqrt5.equivalent_weightedSumSquares_one_self_self_iff).
+  - `⟨1, 1, −3⟩` is anisotropic exactly at `ℚ₂` and `ℚ₃`.
+  - `⟨1, 1, −1⟩ ≅ ⟨1, 2, −2⟩` holds both explicitly and through equal invariants.
 
 ## The frontier
 
-- **The `ℚ(√5)` worked example** — no declaration identifies the form that 7.3 produces for this record with `⟨1, θ, θ⟩`. Both [its invariants](https://taucetiproject.org/docs/TauCeti/NumberTheory/QuadraticForm/Global/WorkedExamples/Sqrt5.html#TauCeti.NumberField.QuadraticForm.Sqrt5.globalInvariants_weightedSumSquares_one_self_self) and the complete invariant theorem are in place, so this should now be a short corollary.
-- **The rest of 4.1, item 2** — reindex records along the correspondences of places, preserving admissibility, and transport families of local realizations. The evidence does not establish whether the new classification theorems already hold for number fields in every universe.
-- **The name consumers cite for 8.4** — according to the README, Integral Lattices cites this result as `equivalent_of_locallyEquivalent`. That name does not appear in the tree; the theorem is `QuadraticForm.LocallyEquivalent.equivalent`. The consumer contract or an alias needs to be brought into line.
+- **The name consumers cite for 8.4** — according to the README, Integral Lattices cites this result as `equivalent_of_locallyEquivalent`. No declaration of that name appears in the tree; the theorem is [`QuadraticForm.LocallyEquivalent.equivalent`](https://taucetiproject.org/docs/TauCeti/NumberTheory/QuadraticForm/Global/Isometry.html#QuadraticForm.LocallyEquivalent.equivalent). Either the consumer contract or an alias must change to match.
+- **Universe generality of the classification** — the evidence here does not show whether the complete invariant theorem and its bijection are stated for number fields in every universe. With the reindexing of systems now in place, nothing in 4.1 blocks this.

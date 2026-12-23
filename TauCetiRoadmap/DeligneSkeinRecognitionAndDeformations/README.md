@@ -7,11 +7,12 @@ completion gives Deligne Rep(Sₜ); raw S₀ remains a different model from
 Deligne's raw S₀ category. Recognition works over rings with 2 invertible:
 the specified diagram bases through four points and a free rank-one negative
 rotation eigenspace yield a ribbon functor from Sₜ after an invertible rescaling.
-Over ℂ every marked infinitesimal ribbon deformation of raw Sₜ comes from
+Over ℂ every finite-free marked infinitesimal ribbon deformation of raw Sₜ comes from
 changing t. The build includes finite-order deformations and coherent formal
 families, retaining their reduction markings and actual comparison maps.
 
-SpidersAndWebs supplies linear presentations and tensor-ideal quotients.
+DiagrammaticCoherence supplies free ribbon categories and their interpretation
+functors. SpidersAndWebs supplies linear presentations and tensor-ideal quotients.
 TemperleyLieb supplies additive/Karoubi envelopes and monoidal extension.
 DeligneInterpolationCategories supplies the partition model and completed
 symmetric interpolation category. Tau Ceti pivotal theory supplies duals,
@@ -52,7 +53,8 @@ involutivity axiom for arbitrary four-box rotation.
 Every deformation retains a specified reduction equivalence. Rescaling by
 units is allowed in deformation equivalence only when both reduce to 1.
 Raw categories and additive/idempotent completions are distinct. Formal
-families are compatible towers with fixed finite Hom ranks and their
+families are compatible towers of finite-free categories at every level, with
+fixed Hom ranks and coherent specified bases, and their
 h-adically complete inverse-limit category, not unrelated finite-order
 equivalences.
 
@@ -67,23 +69,30 @@ X⊗X → X⊗X⊗X⊗X* → X*⊗X⊗X → X.
 The first box bases have sizes 1,0,1,1: identity of 𝟙, empty basis,
 bent identity of X, bent vertex.
 
-Specialize the supplier's general presentation and CategoryTheory.Free,
-TauCeti.MonoidalIdeal and TauCeti.MonoidalQuotient to one self-dual generator
-and a rotational vertex; do not rebuild its linearization or quotient APIs.
-Construct free planar and ribbon trivalent diagram categories on natural
-number objects, with cyclic vertex orders, boundary flags, cups, caps and
-framed crossings. Give isotopy/coherence quotients, composition, tensor,
-native pivotal/ribbon structures and evaluation. Generation means evaluation
-is full: every morphism is a finite R-linear combination of diagrams.
+Specialize DiagrammaticCoherence §7.1's free ribbon category to the tensor
+signature with one object X, a self-duality isomorphism s : X ≅ X*, and
+a coupon τ : X⊗X → X. Apply SpidersAndWebs §0.1's monoidal R-linearization
+and §0.2's generated tensor-ideal quotient to impose symmetric self-duality
+and vertex-rotation invariance; call the resulting category RibTri_R.
+Use DiagrammaticCoherence §§0.1–0.3's signature, congruence and interpretation
+APIs, rather than constructing another free ribbon or isotopy quotient.
+For planar evaluations specialize SpidersAndWebs §0.3's pivotal presentation.
+Construct the trivalent specialization, tensor-power skeleton on natural
+number objects, cyclic vertex orders, boundary flags and marked evaluation.
+Transport composition, tensor, cups, caps, framed crossings and native
+pivotal/ribbon structures from these suppliers. Generation means marked
+evaluation is full: every morphism is a finite R-linear combination of diagrams.
 Construct marked functors, transformations, composition, inverses and
 extensionality. Do not add nondegenerate trace pairings.
 
-*Needs:* SpidersAndWebs §§0.1–0.3; Tau Ceti native pivotalIsoApp,
+*Needs:* DiagrammaticCoherence §§0.1–0.3, 7.1; SpidersAndWebs §§0.1–0.3;
+Tau Ceti native pivotalIsoApp,
 pivotalRotate and right-dual APIs; Mathlib monoidal categories, Finsupp,
 Linear and finite bases.
 
 Source: [SS] §2.1, trivalent categories and trivalent functors. The native
-pivotal vocabulary follows Mathlib PR #42150 and the Tau Ceti implementation.
+pivotal vocabulary uses `TauCeti.PivotalCategory`, `TauCeti.pivotalIsoApp`
+and `TauCeti.pivotalRotate`.
 
 ### 0.2 Integral rescaling autoequivalences
 
@@ -93,14 +102,16 @@ components, gluing/tensor additivity and isotopy/pivotal/ribbon compatibility.
 Use integer exponents of units, not natural subtraction or a square root.
 Construct the inverse at u⁻¹,v⁻¹.
 
-Caps scale by u, cups by u⁻¹, τ by v and its rotation by u⁻¹v;
-a bigon scales by u⁻¹v². Construct ordinary equivalence after replacing
+Caps X⊗X → 𝟙 scale by u and cups 𝟙 → X⊗X by u⁻¹.
+The vertex τ : X⊗X → X scales by v; its bent version X → X⊗X
+scales by u⁻¹v. A bigon X → X scales by u⁻¹v².
+Construct ordinary equivalence after replacing
 (s,τ) by (us,vτ), together with the evaluation comparison and marked data.
 It is not an unqualified marked equivalence preserving the old s,τ.
 
 *Needs:* §0.1; Mathlib integer parity and powers of units.
 
-Source: [SS] §2.1, def:rescaling and lem:rescaling.
+Source: [SS] §2.1, Definition 2.6 and Lemma 2.7.
 
 ### 0.3 Nilpotent lifting and base change
 
@@ -120,7 +131,13 @@ hypotheses; lift object isomorphisms for essential surjectivity.
 *Needs:* §0.1; Mathlib tensor products, finite/projective modules, ideals,
 quotient rings, Nakayama, matrices and idempotents; TemperleyLieb §§7.1, 8.1.
 
-Source: [SS] §2.1 lem:projectiveNakayama and §2.2; [EGNO] Proposition 9.1.1.
+Source: [SS] §2.1, Lemma 2.2, and §2.2. For idempotent lifting use
+Mathlib `exists_isIdempotentElem_eq_of_ker_isNilpotent` in
+`Mathlib/RingTheory/Idempotents.lean`: the ring homomorphism has nil kernel,
+the idempotent belongs to its range, and the conclusion is an idempotent lift.
+A nilpotent quotient map has these hypotheses; corner comparisons remain
+construction targets here. Lifting and conjugacy up to 1+J are also
+[EGHLSVY] Proposition 9.1.1, pp.213–214.
 
 ## Layer 1: two-parameter Frobenius models
 
@@ -143,7 +160,7 @@ property on functors and monoidal natural isomorphisms, and base change.
 *Needs:* §§0.1–0.2; SpidersAndWebs §§0.1–0.3; Mathlib MonObj, ComonObj,
 symmetric monoidal categories and linear maps.
 
-Source: [SS] §4, Cob(R,a,b) and its cobordism interpretation.
+Source: [SS] §4, Definition 4.1 and its cobordism interpretation.
 
 ### 1.2 Partition bases and rescaling
 
@@ -158,11 +175,14 @@ A diagram with T trivalent and P one-valent vertices has coefficient
 z^((n−m+T−P)/2). Prove parity, gluing, tensor, relations and inverse.
 Compare Cob(R,t,1) with the raw special Frobenius partition model,
 including generators and the universal property's transformations.
+The diagram basis B_π differs from Deligne’s exact-equality-pattern basis:
+construct their unitriangular change of coordinates under refinement,
+retaining the distinction when transporting composition and traces.
 
 *Needs:* §1.1; DeligneInterpolationCategories §§0.1, 2.1; Mathlib finite
 partitions, bases and powers of units.
 
-Source: [SS] §4, B_π and Cob rescaling; [EGNO] §9.12.
+Source: [SS] §4, Definition 4.5, Lemma 4.7 and rescaling Lemma 4.3 and Remark 4.8; [EGNO] §9.12.
 
 ## Layer 2: reduced generator and basis
 
@@ -186,7 +206,7 @@ finite biproducts and linear corner maps.
 **Check.** Over ℚ with εη=2, Res(η)=Res(ε)=0, but
 Res(εη)=2·id_𝟙. Functorial boundary restriction gives a false equality.
 
-Source: [SS] §4, P and the warning preceding lem:bigoncheck.
+Source: [SS] §4, P and the warning following Definition 4.9.
 
 ### 2.2 Reduced presentation and its functor
 
@@ -203,7 +223,7 @@ b−a⁻¹−a⁻¹+0=(ab−2)/a.
 
 *Needs:* §§0.1–0.2, 2.1; Mathlib linear quotient modules and tensor ideals.
 
-Source: [SS] §4, lem:bigoncheck and prop:StVersions.
+Source: [SS] §4, Lemma 4.11 and Proposition 4.12.
 
 ### 2.3 Singleton-free bases and equivalence
 
@@ -231,7 +251,7 @@ and triangular linear equivalences.
 **Check.** Sₜ has 11 five-box basis elements, not G₂'s 10.
 Four-box dimension 4 alone does not identify the rotation eigenspace.
 
-Source: [SS] §4, prop:StVersions and lem:reducedpartitionbasis; §5.
+Source: [SS] §4, Proposition 4.12 and Lemmas 4.15–4.16; §5.
 
 ## Layer 3: ribbon recognition
 
@@ -255,12 +275,16 @@ Four-box recognition alone asserts a functor, not equivalence.
 
 *Needs:* §§0.1–0.2, 2.2–2.3; Mathlib bases and units.
 
-Source: [SS] §5, thm:StMain, eq:IequalsH and eq:crossing.
+Source: [SS] §5, Theorem 6 and equations (1)–(2) in its proof.
 
 ### 3.2 Marked infinitesimal ribbon classification
 
-Define marked infinitesimal deformation over A₁ with a specified marked
-reduction equivalence and rescalings by units reducing to 1.
+Define a marked infinitesimal deformation as a finite-free marked trivalent
+ribbon category over A₁, with a specified marked reduction equivalence to
+Sₜ(ℂ). Every Hom module is finitely generated free over A₁, including all
+box spaces beyond the first four. Specify bases compatible with the reduction
+marking; numerical ranks alone are insufficient. Deformation equivalences
+allow rescalings only by units reducing to 1.
 Lift the named bases through four boxes by §0.3.
 Set t′=1+circle; y₁′≡−1 gives −(y₁′)⁻¹≡1 modulo h.
 
@@ -268,7 +292,8 @@ Prove rotation²=id on the named four-box basis by ribbon isotopy,
 not an ambient axiom. The idempotent e₋=(id−rotation)/2 has
 finite-projective image, reducing to the rank-one module of §2.3.
 Lift its basis, apply §3.1 and lift the functor's map on every box
-to an isomorphism. Bending and lifted object isomorphisms give marked
+to an isomorphism, using finite freeness on both sides for every Hom,
+not just the low-box modules. Bending and lifted object isomorphisms give marked
 ribbon equivalence with Sₜ′(A₁), compatible with reduction.
 Construct morphism maps and monoidal natural transformations.
 
@@ -278,8 +303,12 @@ rings.
 **Check.** y₁′=−1+3h has correct scale 1+3h.
 Dropping the minus sign gives reduction −1 and breaks the marking.
 The raw theorem includes t=0.
+For A₁=ℂ[h]/(h²), the module A₁/(h) reduces to the same one-dimensional
+ℂ-module as A₁, but h annihilates it, whereas h·1≠0 in A₁. It is not
+free over A₁; a reduction isomorphism without finite-free Hom hypotheses
+cannot justify the all-Hom lifting step.
 
-Source: [SS] §5, cor:StMain and its proof.
+Source: [SS] Definition 2.8 and §5, Corollary 5.3 and its proof.
 
 ## Layer 4: completion and coherent families
 
@@ -291,7 +320,8 @@ additive/idempotent completion: expand Uⁿ and transport all retracts.
 Combine §§1.2 and 2.3 to identify completed Sₜ(R) with the supplied
 Deligne Rep(Sₜ,R), preserving generator/duality/symmetry/traces.
 
-For ℂ and t≠0 transport §3.2 to the completed Deligne category,
+For ℂ and t≠0 transport §3.2 to finite-free ribbon deformations of the
+completed Deligne category,
 identifying its permutation generator with 𝟙⊕X. Lift the unit
 splitting and idempotents and retain reduction marking.
 At t=0 keep Cob(1,0), Cob(0,1), Cob(0,0) distinct; derive their
@@ -299,28 +329,34 @@ unit/counit/handle data and prove their inequivalence over ℂ.
 Only Cob(0,1) is Deligne's raw Rep₁(S₀).
 The invertible-parameter construction supplies no completed S₀ comparison.
 
-For ordinary categorical ribbon deformations retaining a fixed reduction
+For ordinary finite-free categorical ribbon deformations retaining a fixed reduction
 marking and lift of X, but no prescribed lift of s,τ, construct symmetric
 self-duality and rotational-vertex lifts when 6∈Rˣ. Use order-two/order-three
 averaging, nilpotent lifting and Hom generation. Compare the marked
 deformation groupoid and native completion groupoids; retain the
-object-lift and marking data explicitly.
+object-lift and marking data explicitly, together with finite freeness of
+every Hom module. Neither completion nor low-box freeness supplies this
+hypothesis automatically.
 
 *Needs:* §§0.1–0.3, 2.1–2.3, 3.2; DeligneInterpolationCategories §§1.1, 2.1;
 TemperleyLieb §§7.1, 8.1; Mathlib biproducts, idempotents and finite sums.
 
-Source: [SS] §§2.2 and 4; [EGNO] Proposition 9.1.1 and Definition 9.12.4.
+Source: [SS] §§2.2 and 4, Remark 4.4; [EGNO] Definition 9.12.4, p.307, for the
+Deligne completion. Idempotent lifting uses the Mathlib theorem named in §0.3.
 
 ### 4.2 Finite-order and formal ribbon families
 
-For each n≥1 construct marked deformation groupoids over Aₙ and
+For each n≥1 construct groupoids of finite-free marked trivalent ribbon
+deformations over Aₙ, with specified reduction markings and bases on every
+Hom module, and
 reduction functors. Apply the §3.2 argument with nilpotent ideal (h)
 to get equivalence with Sₜₙ(Aₙ), tₙ≡t modulo h.
 Construct the canonical circle coordinate and normalization from the
 named four-box coefficients, and prove their reduction compatibility.
 
-For a compatible tower with markings, reduction functors and fixed
-finite Hom ranks, construct the h-adically complete ℂ[[h]]-linear
+For a compatible tower of these finite-free deformations, with markings,
+reduction functors, fixed Hom ranks and specified bases whose reductions
+are the preceding level’s bases on every Hom, construct the h-adically complete ℂ[[h]]-linear
 inverse-limit category on the tensor-power skeleton.
 Use coherent bases to construct its finite topologically free Hom
 modules, composition, tensor, duality and ribbon structure.
@@ -333,8 +369,28 @@ completion family. Unrelated finite-order equivalences are not input.
 *Needs:* §§0.3, 2.3, 3.1–3.2, 4.1; Mathlib power series, inverse limits,
 quotient rings, tensor products, linear maps and h-adic completeness.
 
-Source: [SS] §5 final remark; the coherent tower and inverse-limit
+Source: [SS] §5, Remark 5.4; the coherent tower and inverse-limit
 construction are explicit extension targets of its finite-order argument.
+
+## Suggested signatures
+
+`Suggested.lean` uses the namespace
+`TauCetiRoadmap.DeligneSkeinRecognitionAndDeformations`.
+`UnitSplitting`, `complementProjector`,
+`complementProjector_idempotent`, `unit_comp_complementProjector` and
+`complementProjector_comp_counit` are §2.1 projector sanity signatures.
+`recognitionScale` and `recognitionScale_mul` record §3.1’s signed
+normalization. Their four `sorry` proofs are prototype obligations, not
+proofs of the roadmap’s headline theorems.
+
+The singleton-free basis and S(R,a,b)≃Cob′(R,a,b) in §2.3 need the
+trivalent, cobordism and skein carriers constructed in §§0.1, 1.1 and 2.2.
+The recognition functor in §3.1 needs the marked trivalent/ribbon functor
+carrier of §0.1. The deformation classification in §§3.2 and 4.2 needs
+the finite-free marked deformation groupoids constructed there.
+The Deligne comparison in §4.1 needs the completed comparison carriers
+from the envelope suppliers and §§0.3 and 4.1. These remain explicit
+construction targets, not unstated conditions encoded as bare propositions.
 
 ## Scope and ownership
 
@@ -361,11 +417,21 @@ Use TauCeti.PivotalCategory, pivotalIsoApp, pivotalRotate and native
 right duals/traces for coherent bending and rotation; use explicit
 dual-convention comparisons, not a second pivotal class.
 
+### From DiagrammaticCoherence
+
+§§0.1–0.3 supply tensor signatures, typed congruences and structure-preserving
+interpretations; §7.1 supplies the free ribbon category on the full tensor
+signature and the framed-tangle comparison, including coupons and functor
+groupoids. Section 0.1 here specializes to one symmetrically self-dual
+object and a rotational vertex, then linearizes and quotients using
+SpidersAndWebs. It does not duplicate free ribbon coherence.
+
 ### From SpidersAndWebs
 
-§0.1 supplies linearization, §0.2 generated tensor ideals, §0.3
-pivotal presentations. Section 0.1 here constructs trivalent/ribbon
-graph carriers, rotations and evaluation. G₂ confluence and
+§0.1 supplies monoidal linearization, §0.2 generated tensor ideals and
+§0.3 planar pivotal presentations. Section 0.1 here applies these to the
+supplied free ribbon signature, imposes trivalent relations and constructs
+marked evaluation. G₂ confluence and
 quantum comparison are not inputs.
 
 ### From TemperleyLieb
@@ -386,12 +452,19 @@ Generic semisimplicity is not an input.
 ## References
 
 - [SS] Noah Snyder and Benjamin Spencer, [Skein theory and deformations](https://arxiv.org/abs/2609.19329v1), 2026, original TeX source:
-  §2.1 (def:rescaling, lem:rescaling, lem:projectiveNakayama), §2.2;
-  §4 (lem:bigoncheck, prop:StVersions, lem:reducedpartitionbasis);
-  §5 (thm:StMain, cor:StMain). These are exact source labels,
-  not guessed theorem numbers.
+  §2.1 (Lemma 2.2, Definitions 2.6 and 2.8, Lemma 2.7), §2.2;
+  §4 (Definitions 4.1, 4.5 and 4.9; Lemmas 4.3, 4.7, 4.11 and
+  4.15–4.16; Proposition 4.12; Remark 4.4);
+  §5 (Theorem 6, Corollary 5.3 and Remark 5.4).
 - [EGNO] Pavel Etingof, Shlomo Gelaki, Dmitri Nikshych and Victor Ostrik,
-  Tensor Categories, AMS 2015, Proposition 9.1.1 and §9.12.
+  Tensor Categories, Mathematical Surveys and Monographs 205, AMS 2015,
+  [author-hosted published version](https://math.mit.edu/~etingof/egnobookfinal.pdf),
+  §9.12, especially Definition 9.12.4, p.307.
+- [EGHLSVY] Pavel Etingof, Oleg Golberg, Sebastian Hensel, Tiankai Liu,
+  Alex Schwendner, Dmitry Vaintrob and Elena Yudovina, Introduction to
+  representation theory, AMS 2011,
+  [author-hosted version](https://math.mit.edu/~etingof/reprbook.pdf),
+  Proposition 9.1.1, pp.213–214 (lifting and conjugacy of idempotents).
 - Jonathan Comes and Victor Ostrik, [On blocks of Deligne's category
   Rep(S_t)](https://arxiv.org/abs/0910.5695v2), §2.
 - Pierre Deligne, La catégorie des représentations du groupe symétrique
