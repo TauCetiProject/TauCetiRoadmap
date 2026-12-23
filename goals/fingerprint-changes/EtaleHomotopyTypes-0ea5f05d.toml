@@ -1,0 +1,87 @@
+[[section]]
+key = "EtaleHomotopyTypes.5.1"
+from_fp = "32900bb94089"
+to_fp = "e8fb159824f5"
+fp_rule = 1
+kind = "editorial"
+note = "Only the layer's dependency paragraph changes, by a sentence for the new section 5.4; this section's own text and Lean statements are unchanged."
+
+[[section]]
+key = "EtaleHomotopyTypes.5.2"
+from_fp = "76f0804f1809"
+to_fp = "7d40f0d69419"
+fp_rule = 1
+kind = "editorial"
+note = "Only the layer's dependency paragraph changes, by a sentence for the new section 5.4; this section's own text and Lean statements are unchanged."
+
+[[section]]
+key = "EtaleHomotopyTypes.5.3a"
+from_fp = "580a7fa8e72f"
+to_fp = "cb5d7878b47b"
+fp_rule = 1
+kind = "editorial"
+note = "Only the layer's dependency paragraph changes, by a sentence for the new section 5.4; this section's own text and Lean statements are unchanged."
+
+[[section]]
+key = "EtaleHomotopyTypes.5.3b"
+from_fp = "6a12d6d66ac3"
+to_fp = "876175716352"
+fp_rule = 1
+kind = "editorial"
+note = "Only the layer's dependency paragraph changes, by a sentence for the new section 5.4; this section's own text and Lean statements are unchanged."
+
+[[section]]
+key = "EtaleHomotopyTypes.Layer5"
+from_fp = "fa0d2dbd99f9"
+to_fp = "49f75309706d"
+fp_rule = 1
+kind = "editorial"
+note = "The layer's dependency paragraph gains a sentence for the new section 5.4; no existing section changes."
+
+[[section]]
+key = "MixedHodgeModulesAndIrregularHodgeTheory.1.1"
+from_fp = "9699b7ec6239"
+to_fp = "4f43de4663ff"
+fp_rule = 1
+kind = "editorial"
+note = "Only the layer's dependency paragraph changes, by the needs of the new sections 1.6 and 1.7; this section's own text and Lean statements are unchanged."
+
+[[section]]
+key = "MixedHodgeModulesAndIrregularHodgeTheory.1.2"
+from_fp = "0dbe1abd2012"
+to_fp = "f134c887bc9b"
+fp_rule = 1
+kind = "editorial"
+note = "Only the layer's dependency paragraph changes, by the needs of the new sections 1.6 and 1.7; this section's own text and Lean statements are unchanged."
+
+[[section]]
+key = "MixedHodgeModulesAndIrregularHodgeTheory.1.3"
+from_fp = "0a0cd8ac2ef4"
+to_fp = "6201083e6907"
+fp_rule = 1
+kind = "editorial"
+note = "Only the layer's dependency paragraph changes, by the needs of the new sections 1.6 and 1.7; this section's own text and Lean statements are unchanged."
+
+[[section]]
+key = "MixedHodgeModulesAndIrregularHodgeTheory.1.4"
+from_fp = "e93048582c79"
+to_fp = "e982ca433ccb"
+fp_rule = 1
+kind = "editorial"
+note = "Only the layer's dependency paragraph changes, by the needs of the new sections 1.6 and 1.7; this section's own text and Lean statements are unchanged."
+
+[[section]]
+key = "MixedHodgeModulesAndIrregularHodgeTheory.1.5"
+from_fp = "130e0fc002b0"
+to_fp = "e747148c262f"
+fp_rule = 1
+kind = "editorial"
+note = "Only the layer's dependency paragraph changes, by the needs of the new sections 1.6 and 1.7; this section's own text and Lean statements are unchanged."
+
+[[section]]
+key = "MixedHodgeModulesAndIrregularHodgeTheory.Layer1"
+from_fp = "1cf3073d6b35"
+to_fp = "f8e4f9eb9c04"
+fp_rule = 1
+kind = "editorial"
+note = "The layer's dependency paragraph gains the needs of the new sections 1.6 and 1.7; no existing section changes."
