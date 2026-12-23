@@ -1,17 +1,18 @@
 # Roadmap: canonical tensor deformations of local systems
 
-**Summary.** This roadmap constructs a canonical semisimplification of
+**Summary.** This roadmap supplies the analytic foundation for
+GeometricBraidedFunctorsAndSemisimplicity’s geometric braided-functor proof
+of braid semisimplicity. It constructs a canonical semisimplification of
 finite-rank complex flat bundles on compact Kähler manifolds, and a
 polynomial family of flat connections from each bundle to that
 semisimplification. The construction is a functor and preserves sums,
 tensor products, duals and holomorphic pullback. It then descends the
 construction to smooth proper algebraic Deligne–Mumford stacks by
-projective hypercovers. It is the analytic foundation for the geometric
-braided-functor proof of braid semisimplicity.
+projective hypercovers.
 
 SmoothBundlesConnections supplies smooth bundles, connections, curvature
 and transport. ComplexKahlerGeometry supplies bundle-valued elliptic
-estimates and scalar Kähler identities; the harmonic-metric and
+estimates and scalar and twisted Kähler identities; the harmonic-metric and
 local-system identities are built here. SchemeAndStackFoundations and
 ResolutionOfSingularitiesCharacteristicZero supply the algebraic
 construction ingredients, with the specific projective hypercover and
@@ -55,9 +56,10 @@ coefficient formality arguments follow Simpson and Godfard.
 ### 0.1 Flat bundles, local systems and finite extensions
 
 Consume flat bundle morphisms, tensor/dual/Hom connections and
-pullbacks from SmoothBundlesConnections B3.3,B4.1. The finite-direct-sum
-connection and its local-system comparison are adapters owned by this
-section, alongside its finite-extension comparisons. Consume B5.2's
+pullbacks from SmoothBundlesConnections §§B3.3 and B4.1. The generic finite-direct-sum
+connection belongs to SmoothBundlesConnections §B3.3; its local-system
+comparison and the finite-extension comparisons are adapters owned by this
+section. Consume B5.2's
 flat-frame/monodromy equivalence with `FundamentalGroupoid` representations,
 including its morphisms and inverse construction. Use
 ComplexKahlerGeometry §4.4 for the componentwise finite-rank assembly
@@ -74,7 +76,7 @@ diagonal blocks and strictly triangular off-diagonal one-forms.
 The filtration and splitting are proof data; general flat morphisms
 are not required to preserve an arbitrary chosen filtration.
 
-*Needs:* SmoothBundlesConnections B3.3,B4.1,B5.2;
+*Needs:* SmoothBundlesConnections §§B3.3, B4.1 and B5.2;
 ComplexKahlerGeometry §4.4; native finite-dimensional modules,
 submodules and composition filtrations.
 
@@ -195,8 +197,8 @@ bundle maps, tensor products, duals and holomorphic pullbacks between
 compact Kähler manifolds. In the unitary case compare them with the
 ordinary type components; the general case is not reduced to that case.
 
-*Needs:* §0.1; SmoothBundlesConnections B2.2,B3.3,B4.1;
-ComplexKahlerGeometry §§5.4,5.7,5.10,6.1; native Hermitian forms and
+*Needs:* §0.1; SmoothBundlesConnections §§B2.2, B3.3 and B4.1;
+ComplexKahlerGeometry §§5.4, 5.7, 5.10 and 6.1; native Hermitian forms and
 bundle-valued elliptic estimates.
 
 The harmonic existence and local-system Kähler identities are targets here, with Simpson 1992
@@ -222,8 +224,9 @@ degrees lower. With the displayed conventions take β=2iΛGα:
 prove Pα=0 and α=DD*Gα=2iDD′ΛGα. Degrees 0 and 1 give α=0.
 Fix scalar conventions by checking the unitary trivial line, where
 these reduce to the ordinary Kähler identities. Prove the wedge/
-contraction identities for θ and θ† and the integration-by-parts
-identities for ∂_H and ∂̄_H separately. Multiplication and derivative
+contraction identities for θ and θ† separately, consuming the twisted
+Kähler identities and their adjoints from ComplexKahlerGeometry §6.1
+for the ∂_H and ∂̄_H integration-by-parts calculations. Multiplication and derivative
 terms have different adjoint calculations; a sign must not be inferred
 by simply replacing ∂ with θ.
 
@@ -266,7 +269,7 @@ Prove both arrows
 with composition, tensor product, duals, sums and holomorphic pullback.
 The result is stronger than formality of the scalar de Rham algebra.
 
-*Needs:* §§0.1–0.2; ComplexKahlerGeometry §§5.7,5.10;
+*Needs:* §§0.1–0.2; ComplexKahlerGeometry §§5.7, 5.10 and 6.1;
 native cochain complexes and cohomology; the dg-category/composition
 and Hom-valued wedge constructions, owned here.
 
@@ -296,7 +299,9 @@ the finite nilpotent extension/quasi-equivalence proof, owned here.
 
 Describe H⁰ of the normalized completion explicitly (Godfard,
 Proposition 3.13): its objects
-satisfy Dη+η²=0 and D′η=0, and its morphisms are D-flat maps f with
+consist of a semisimple flat (E,D) and an iterated extension η: as in
+§1.2, η is strictly triangular in a finite D-stable splitting. They
+satisfy Dη+η²=0 and D′η=0, and their morphisms are D-flat maps f with
 fη=ξf. Describe the cohomology completion by nilpotent degree-one
 classes u with u²=0 and flat maps intertwining those classes.
 
@@ -304,12 +309,20 @@ Prove the completed arrows induce isomorphisms of these ordinary
 categories with all flat bundles (Godfard, Corollary 3.14). Transport an essentially-surjective
 representative onto the given underlying bundle, and use full
 faithfulness on its identity map to prove actual uniqueness of D and
-η. Thus every ∇ has a unique normalized decomposition ∇=D+η
+η within this iterated-extension category, not among arbitrary solutions
+of the two displayed equations. Thus every ∇ has a unique normalized decomposition ∇=D+η
 (Godfard, Corollary 3.15),
 and forgetting η gives a functorial semisimplification. Give tensor,
 dual, sum and holomorphic-pullback comparisons with their coherence.
 
 *Needs:* §§1.1–1.2,0.1–0.2; native equivalences and bundle isomorphisms.
+
+**Check.** On an elliptic curve, take the trivial line with ∇=d+a,
+where a is a nonzero harmonic holomorphic one-form. The pair D=d, η=a
+satisfies Dη+η∧η=0 and D′η=∂a=0. It is not an iterated-extension
+representative: on a line, strict triangularity forces η=0. The
+normalized decomposition is D=∇, η=0, since every rank-one flat bundle
+is semisimple. This separates the normalization from the equations alone.
 
 ### 2.2 Canonical η_h and the polynomial degree bound
 
@@ -452,7 +465,7 @@ the smooth-case descent constructed in §3.1.
 For the polynomial family ∇_h on a fixed smooth bundle, prove
 continuous dependence of parallel transport along a fixed piecewise
 smooth path on h, uniformly on compact parameter sets. Reuse
-SmoothBundlesConnections B5.0's compact-interval evolution, smooth
+SmoothBundlesConnections §B5.0's compact-interval evolution, smooth
 finite-dimensional parameter theorem, chart extension and patching.
 B5.0 includes smooth families of principal connections on a fixed
 bundle and a common path interval.
@@ -470,7 +483,7 @@ fixed finite fibers. No polynomial assertion about the holonomy is made.
 
 This section owns the application to the normalized deformation and stack descent.
 
-*Needs:* §§0.1,2.2,3.1–3.2; SmoothBundlesConnections B5.0.
+*Needs:* §§0.1,2.2,3.1–3.2; SmoothBundlesConnections §B5.0.
 
 ## Scope and ownership
 
@@ -490,14 +503,16 @@ tensor, dual and Hom connections; B4.1 supplies curvature and the exterior
 covariant differential. B5.2 supplies flat frames, monodromy and the
 fundamental-groupoid dictionary. B5.0 supplies compact-interval principal
 transport, its smooth finite-dimensional connection-parameter specialization,
-frame covariance and patching. The finite-direct-sum adapter is §0.1's.
+frame covariance and patching. The generic finite-direct-sum connection
+belongs to B3.3; its local-system comparison adapter is §0.1's.
 
 ### From ComplexKahlerGeometry
 
 §4.4 supplies componentwise finite-rank assembly and the flat-bundle,
 holomorphic and local-system comparisons. §5.4 supplies the compact-bundle
 Sobolev scales, §5.7 bundle-valued Laplace-type estimates and Green operators,
-§5.10 compact Dolbeault Hodge theory and Serre duality, and §6.1 scalar Kähler identities.
+§5.10 compact Dolbeault Hodge theory and Serre duality, and §6.1 scalar
+and twisted Kähler identities for Hermitian holomorphic bundles.
 The harmonic-metric nonlinear estimates and coefficient Kähler identities
 of §§0.2–1.1 are constructed here.
 
@@ -533,21 +548,26 @@ transfers semisimplicity from a subgroup whose index is nonzero in the field.
 `Representation.isSemisimpleRepresentation_comp_subtype_of_normal_le` in
 `TauCeti/RepresentationTheory/Semisimple/Restriction.lean` supplies restriction
 for a finite-dimensional semisimple representation when the subgroup
-contains a normal subgroup of index nonzero in the field. §3.2 uses these
+contains N normal in the ambient group G, with N ≤ H and the index
+[H : N] nonzero in the coefficient field. Here H is the subgroup to which
+the representation is restricted. §3.2 uses these
 native declarations, with the finite-index hypotheses retained, rather than
 an additional InductionRestriction roadmap section.
 
 ## References
 
 - C. Simpson, *Higgs bundles and local systems*, IHÉS 75 (1992),
-  5–95, §§1–3, doi:10.1007/BF02699491.
+  5–95, doi:10.1007/BF02699491. Lemma 1.1 (p. 17); Theorem 1 (p. 19);
+  §2, higher-order Kähler identities and Lemma 2.1 (p. 22); Lemma 2.2
+  (p. 24); §3, Lemmas 3.1–3.5 (pp. 33–36).
+  [Numdam original](https://www.numdam.org/item/PMIHES_1992__75__5_0/).
 - K. Corlette, *Flat G-bundles with canonical metrics*, J. Differential
   Geometry 28 (1988), 361–382; historical background cited by Wu–Zhang,
   not an additional existence input to §0.2.
 - Di Wu and Xi Zhang, [*Harmonic metrics and semi-simpleness*](https://arxiv.org/abs/2304.10800),
   v1, §2, for the explicit continuity, spectral-projection and compactness proof of §0.2.
 - C. Simpson, *Local systems on proper algebraic V-manifolds*,
-  arXiv:1010.3363v1, §§5,8–9, published PAMQ 7(4) (2011).
+  arXiv:1010.3363v1, §§5,8–9.
 - P. Godfard, *Semisimplicity of conformal blocks*,
   arXiv:2507.06318v2, §3: Lemmas 3.1, 3.3; Proposition 3.6;
   Definition 3.8; Theorem 3.12; Proposition 3.13; Corollaries 3.14–3.16

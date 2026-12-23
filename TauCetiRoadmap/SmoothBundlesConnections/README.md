@@ -994,7 +994,7 @@ construction; no complex structure on the base is needed.
 - The Liouville measure of `dx∧dy` on `ℝ²` is Lebesgue measure, and that of `2dx∧dy` is twice it;
   the orientation is irrelevant for the measure though not for the top-form integral.
 
-*Needs:* DifferentialGeometry 5.5a, 12.4; Tau Ceti `riemannianVolume`.
+*Needs:* DifferentialGeometry §§5.5a and 12.4; Tau Ceti `riemannianVolume`.
 
 ### B2.5 Frame bundles, reductions and the adjoint bundle
 
@@ -1097,7 +1097,7 @@ only the zero class is square-integrable on all of ℝ.
 
 B2.1 uses B1; B2.5 uses B1, B2.1, B2.2, Tau Ceti's orthonormal frame bundle and LieGroups Layer 2.
 B2.2–B2.3 use B2.1, Mathlib's `Lp` and the pinned matrix calculus; they use no
-connection. B2.4 uses DifferentialGeometry 5.5 and 12.4.
+connection. B2.4 uses DifferentialGeometry §§5.5 and 12.4.
 
 ## Layer 3: Connections and covariant differentiation
 
@@ -1963,7 +1963,7 @@ pass through the fundamental group, and no Hurewicz theorem is used or restated 
 `TauCeti.CategoryTheory.cechComplexMap`,
 `singularSubdivisionHomotopy`, `smallSingularChainHomotopyEquiv`, `TauCeti.integralTopForm`,
 `TauCeti.homotopyOperator`, `TauCeti.deRhamCohomology`, `TauCeti.smoothSingularSubcomplex`;
-DifferentialGeometry 8.3, 8.4; AlgebraicTopology Stages 3.2, 6.1, 6.3.
+DifferentialGeometry §§8.3 and 8.4; AlgebraicTopology Stages 3.2, 6.1, 6.3.
 
 ### B6.2 The first Chern class and the classification of circle bundles
 

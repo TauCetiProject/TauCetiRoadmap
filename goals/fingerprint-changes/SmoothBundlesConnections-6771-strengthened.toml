@@ -1,0 +1,48 @@
+[[section]]
+key = "SmoothBundlesConnections.B2.1"
+from_fp = "7bb560ce6634"
+to_fp = "1099728a9258"
+fp_rule = 1
+kind = "editorial"
+
+[[section]]
+key = "SmoothBundlesConnections.B2.2"
+from_fp = "1a4e3af6f5fc"
+to_fp = "667b33bf0b6c"
+fp_rule = 1
+kind = "editorial"
+
+[[section]]
+key = "SmoothBundlesConnections.B2.3"
+from_fp = "953b56c437be"
+to_fp = "77a203e47716"
+fp_rule = 1
+kind = "editorial"
+
+[[section]]
+key = "SmoothBundlesConnections.B2.4"
+from_fp = "2aac03587d44"
+to_fp = "7a0b833b6958"
+fp_rule = 1
+kind = "editorial"
+
+[[section]]
+key = "SmoothBundlesConnections.B2.5"
+from_fp = "22ae735cdf97"
+to_fp = "e741c57f832a"
+fp_rule = 1
+kind = "editorial"
+
+[[section]]
+key = "SmoothBundlesConnections.B5.0"
+from_fp = "8f5e4fa15594"
+to_fp = "18e68049d71f"
+fp_rule = 1
+kind = "strengthened"
+
+[[section]]
+key = "SmoothBundlesConnections.B6.1"
+from_fp = "18c0ddb4afbe"
+to_fp = "83422a1d9e05"
+fp_rule = 1
+kind = "editorial"

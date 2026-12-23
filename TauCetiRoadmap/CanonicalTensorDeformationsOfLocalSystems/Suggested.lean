@@ -12,6 +12,8 @@ The headline targets cannot yet be stated using the pinned geometric APIs:
   the harmonic-metric operators D′ and D″, their formal adjoints and Green operators.
 * README §2.1, unique normalized decomposition ∇ = D + η: actual flat bundles and
   the preceding operators, followed by the finite-extension comparison category.
+  Here D is semisimple and η is an iterated extension, strictly triangular in a finite
+  D-stable splitting; the two equations alone do not characterize the normalized pair.
 * README §2.2, the polynomial family of degree at most the number of extensions:
   the normalized representatives from §2.1 and their D′ cohomology classes.
 * README §3.2, descent to smooth proper DM stacks: the projective hypercover and
