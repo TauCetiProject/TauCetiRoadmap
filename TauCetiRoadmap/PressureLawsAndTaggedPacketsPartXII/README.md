@@ -1334,7 +1334,7 @@ Small.cubic, Mask.copy, Mask.dye; Protocols/Payload.lean, Payload, Cut.payload. 
 and Sharp/Payload/Beacon.lean serve the digit layouts of PressureLawsAndTaggedPacketsPartX
 and are not used here.)
 
-*Needs:* §§0.1, 0.3, 0.4, 0.10 and 3.12; PressureLawsAndTaggedPackets §§1.10, 2.1 and 2.5.
+*Needs:* §§0.1, 0.3, 0.4, 0.10, 3.11 and 3.12; PressureLawsAndTaggedPackets §§1.10, 2.1 and 2.5.
 
 **Checks.**
 
@@ -1399,8 +1399,8 @@ the absorption constant over `ℚ` (3.14).
 
 3.11 needs 0.10, 0.12, 0.14, 2.9, 2.10 and PressureLawsAndTaggedPackets §§2.1, 2.5, 2.6, 2.8, 2.10 and
 2.11. 3.12 needs 0.10, 0.14, 2.10, 3.11, PressureLawsAndTaggedPackets §§1.10, 2.5 and 2.12 and Mathlib.
-3.13 needs 0.1, 0.3, 0.4, 0.10, 3.12 and PressureLawsAndTaggedPackets §§1.10, 2.1 and 2.5. 3.14 needs
-0.1, 0.2, 3.12, 3.13, PressureLawsAndTaggedPackets §§1.10, 2.1, 2.5 and 2.12 and Mathlib.
+3.13 needs 0.1, 0.3, 0.4, 0.10, 3.11, 3.12 and PressureLawsAndTaggedPackets §§1.10, 2.1 and 2.5.
+3.14 needs 0.1, 0.2, 3.12, 3.13, PressureLawsAndTaggedPackets §§1.10, 2.1, 2.5 and 2.12 and Mathlib.
 
 ## Layer 4: the propagation theorem
 
@@ -1418,7 +1418,7 @@ constant. A comparison with the manuscript's localized packet estimate closes th
   pressure laws, harvest, Gaussian coupons, destruction and `Engines(P, C)`
   (PressureLawsAndTaggedPackets §2.10): `Packets(P, D)` (PressureLawsAndTaggedPackets §2.12) and
   `P(1/2)`. The library's `D` is `k + 8λ_(K₀) + k·λ_(K₀)⁶` with `k = paint(c(C)) + 1 = 10⁸·c(C) + 1`
-  (3.11(b), 3.14(d)): it depends on `C` only, not on `F`. Proved in the formal library.
+  (3.11(b), 3.12(a), 3.14(d)): it depends on `C` only, not on `F`. Proved in the formal library.
 - (b′) *General form.* Assume WAPI. Let `C ≥ 1`, let `K` be a number field Galois over `ℚ` and totally
   complex, `k = paint(c(C)) + 1` and `D_K(C) = k + 8λ_K + k·λ_K⁶`. For every number field `F` Galois over
   `ℚ` with a ring map `K → F`, every scene `S` and every setup `P` over `(F, S)` with the pressure laws,
@@ -1443,8 +1443,8 @@ being totally complex. (b′) The same composition at `K`; `F` is totally comple
 with the algebra structure of the ring map). (c′) (b′) with `K = F`. (OAI26lib: Protocols/IField.lean, tc_of_i,
 common_field; Protocols/Propagate.lean, propagate; the statement Propagate in Sharp/Flowering.lean.)
 
-*Needs:* §§2.10, 3.11, 3.13 and 3.14; PressureLawsAndTaggedPackets §§2.1, 2.5, 2.6, 2.8, 2.10, 2.11
-and 2.12; RankAndOrderOfVanishing §4.1; Mathlib `Polynomial.SplittingField`,
+*Needs:* §§2.10, 3.11, 3.12, 3.13 and 3.14; PressureLawsAndTaggedPackets §§2.1, 2.5, 2.6, 2.8, 2.10,
+2.11 and 2.12; RankAndOrderOfVanishing §4.1; Mathlib `Polynomial.SplittingField`,
 `Polynomial.SplittingField.lift`, `Polynomial.SplittingField.splits`,
 `Polynomial.SplittingField.instNormal`, `isGalois_iff`,
 `Algebra.IsSeparable.of_integral`, `NumberField.IsTotallyComplex`,
@@ -1534,8 +1534,8 @@ The field `ℚ(i)` as the base `K₀` and the field `ℚ(√−2)` as a base of 
 
 ### Dependencies
 
-4.15 needs 2.10, 3.11, 3.13, 3.14, PressureLawsAndTaggedPackets §§2.1, 2.5, 2.6, 2.8, 2.10, 2.11
-and 2.12, RankAndOrderOfVanishing §4.1 and Mathlib. 4.16 needs 4.15 and PressureLawsAndTaggedPackets
+4.15 needs 2.10, 3.11, 3.12, 3.13, 3.14, PressureLawsAndTaggedPackets §§2.1, 2.5, 2.6, 2.8, 2.10,
+2.11 and 2.12, RankAndOrderOfVanishing §4.1 and Mathlib. 4.16 needs 4.15 and PressureLawsAndTaggedPackets
 §2.12.
 
 ## Downstream consumers
