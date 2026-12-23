@@ -59,7 +59,7 @@ weight-zero surgery convention; it is not the normalization WRT(S³)=1.
 Keep D as data. Orientation reversal changes the weight's sign and labels
 to their duals; complex conjugation requires the compatible unitary input.
 
-A source label below refers to the exact original TeX version in References.
+A source locator below refers to the exact arXiv version in References.
 A source display involving a diagram is implemented by a typed coupon/
 evaluation composite, with its boundary words and framing specified. The
 source's type or index mistakes are not mathematical conventions.
@@ -103,9 +103,13 @@ pin the same convention by
     C(g,n)∘C(f,m)=C(gf,n+m+τ(L,g*L,(gf)*L)).
 
 Construct the central weight-one cylinder and the framed-surgery adapter.
-State any Wall nonadditivity comparison only for the explicit four-manifold
-decomposition constructed here, with its boundary-intersection orientation;
-do not infer a free-standing signature-additivity rule.
+For handlebodies H₁,H₂,H₃ with common oriented boundary Σ and
+λ_i=ker(H₁(Σ;ℚ)→H₁(H_i;ℚ)), construct the four-manifold W by
+attaching the three I×H_i cyclically to D²×Σ and prove the exact comparison
+signature(W)=τ_Σ(λ₁,λ₂,λ₃), with no extra minus sign. State more
+general Wall nonadditivity only for an explicit four-manifold decomposition
+with its boundary-intersection orientation; do not infer a free-standing
+signature-additivity rule.
 
 *Needs:* TauCetiRoadmap.WrappedFukayaCategoriesDictionary §9.4;
 TauCetiRoadmap.SymplecticGeometry.CotangentLagrangian §2.3;
