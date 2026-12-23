@@ -1,0 +1,79 @@
+[[section]]
+key = "QDifferenceIsomonodromy.3.5"
+from_fp = "be3372f29481"
+to_fp = "3111ab1e6e47"
+fp_rule = 1
+kind = "strengthened"
+note = "Prove hereditary vanishing inside the finite-dimensional local category."
+
+[[section]]
+key = "QDifferenceIsomonodromy.4.7"
+from_fp = "60ccf3bc4649"
+to_fp = "0d5b85659187"
+fp_rule = 1
+kind = "strengthened"
+note = "Compare the change of marking with the graded trivializations of the torsor."
+
+[[section]]
+key = "QDifferenceIsomonodromy.Layer5"
+from_fp = "90eae5af42a3"
+to_fp = "21618c9d80dc"
+fp_rule = 1
+kind = "strengthened"
+note = "Include the Laurent correspondence and its comparison with rational localization."
+
+[[section]]
+key = "QDifferenceIsomonodromy.5.1"
+from_fp = "659a07e69b9a"
+to_fp = "473e3e23d892"
+fp_rule = 1
+kind = "strengthened"
+note = "Compare Laurent and germ extension classes and test the failure of a Laurent flag."
+
+[[section]]
+key = "QDifferenceIsomonodromy.5.2"
+from_fp = "2ebac2ff8825"
+to_fp = "9e5f9e4ec931"
+fp_rule = 1
+kind = "strengthened"
+note = "Factor holomorphically invertible transitions with invertible endpoint frames."
+
+[[section]]
+key = "QDifferenceIsomonodromy.5.3"
+from_fp = "75d3397d40b0"
+to_fp = "631e2720e2e5"
+fp_rule = 1
+kind = "strengthened"
+note = "Identify the map on extension classes induced by descent and compare generic fibres."
+
+[[section]]
+key = "QDifferenceIsomonodromy.5.4"
+from_fp = "443d60188883"
+to_fp = "24ea3bc8e50e"
+fp_rule = 1
+kind = "strengthened"
+note = "Construct both pullback comparisons and the equivalence over each meromorphic endpoint field."
+
+[[section]]
+key = "QDifferenceIsomonodromy.5.6"
+from_fp = "b6e77f2d3280"
+to_fp = "9888a53afce3"
+fp_rule = 1
+kind = "strengthened"
+note = "Compare the two endpoint forgetful functors independently of Stokes classification."
+
+[[section]]
+key = "QDifferenceIsomonodromy.6.1"
+from_fp = "fd215834464e"
+to_fp = "25fe9a210f67"
+fp_rule = 1
+kind = "strengthened"
+note = "Identify the lifts obtained from both descriptions of connection data."
+
+[[roadmap]]
+roadmap = "QDifferenceIsomonodromy"
+kind = "editorial"
+fp_rule = 1
+sections = 64
+digest = "4e2643e38236ebb623e74e816f1702d52306ec60138d1dbab74c99b292d46e63"
+note = "Overview, equivalent prerequisite citations and library locators."
