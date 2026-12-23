@@ -37,7 +37,10 @@ Not stated here, because the carrier is a construction that does not exist at th
   Frobenius–Schur indicators of the `δ_g`; and the Layer 9 statement `U(Vec^ω_G) = G`.
 * Layer 6: the Deligne product, the canonical algebra and the pivotalization (6.4–6.8), which are
   constructions.
-* Layer 11: the two adjunctions of the induction functor `C ⥤ Center C` and the averaging identity.
+
+Not restated either, because Tau Ceti has them at the pin: the two adjunctions of the induction
+functor `C ⥤ Center C` (`CategoryTheory.Center.forgetInductionAdjunction` and
+`CategoryTheory.Center.inductionForgetAdjunction`) and the averaging identity of Layer 11.
 -/
 
 namespace TauCetiRoadmap.PivotalSpherical
@@ -244,9 +247,11 @@ theorem isLeast_tensorGenerated (X : C) :
 theorem tensorGenerated_iff_of_simple (X S : C) [Simple S] :
     tensorGenerated X S ↔ ∃ W : C, IsDualWord X W ∧ ∃ f : S ⟶ W, f ≠ 0 := sorry
 
-/-- **Duals from tensor powers** (9.2; EGNO, Corollary 4.11.4): in a fusion category the simple
-objects of `⟨X⟩` are the simple constituents of the tensor powers of `X`. -/
-theorem tensorGenerated_iff_tensorPow [Finite (SimpleClasses C)] (X S : C) [Simple S] :
+/-- **Duals from tensor powers** (9.2; EGNO, Corollary 4.11.4): if `⟨X⟩` has finitely many simple
+classes, as it does when `C` is fusion, then its simple objects are the simple constituents of the
+tensor powers of `X`. -/
+theorem tensorGenerated_iff_tensorPow (X S : C) [Simple S]
+    (hX : {T : SimpleClasses C | tensorGenerated X T.repr}.Finite) :
     tensorGenerated X S ↔ ∃ (n : ℕ) (f : S ⟶ tensorPow X n), f ≠ 0 := sorry
 
 end Generated

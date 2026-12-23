@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "PivotalSpherical"
+kind = "editorial"
+fp_rule = 1
+sections = 9
+digest = "13d472bc55dd3bb076772b27b15726b5326da67449dc3191ffa60216112ea53f"
+note = "the Dependencies of Layers 9 and 11 name what the new sections 9.2 and 11.7 use; what the other sections prove is unchanged"

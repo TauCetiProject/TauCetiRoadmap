@@ -686,7 +686,8 @@ Lean: `IsDualWord`, `tensorGenerated`, `isLeast_tensorGenerated`,
 
 ### Dependencies
 
-Layer 8; supplier contracts of Layer 9.
+Layers 3 and 8; supplier contracts of Layer 9, with the contracts on full monoidal subcategories
+used in 9.2.
 
 ## Layer 10: balanced, ribbon and the centre
 
@@ -921,7 +922,8 @@ recursion gives `β(g)ⁿ = ∏_{r=1}^{n-1} ω(g, gʳ, g)`, in agreement with 8.
 
 ### Dependencies
 
-Layers 3, 6 and 10; supplier contracts of Layer 10. The native
+Layers 3, 6 and 10; supplier contracts of Layer 10. 11.7 also uses the Layer 7 contract
+`TauCeti.frobeniusSchurIndicator` and the contracts on induction to the centre. The native
 `TauCeti.SplitK0.frobeniusPerronChar` and
 `TauCeti.frobeniusPerronGlobalDim` declarations in the Layer 6 supplier
 contracts supply the character and global dimension used in 11.6.
@@ -931,6 +933,8 @@ contracts supply the character and global dimension used in 11.6.
 - Presentations of monoidal categories by F- and R-matrices: Layers 2, 3 (`IsSplitSimpleFamily`)
   and 8.
 - Ocneanu rigidity: 6.1, 6.2, 6.9, 11.1, 11.2.
+- [CategoricalOperatorAlgebras](../CategoricalOperatorAlgebras/README.md): 9.2, for the unitary
+  structure on generated subcategories (CA2e).
 - [RepresentationTheory/CharacterTheory](../RepresentationTheory/CharacterTheory/README.md): Layer 7.
 
 ## Scope and ownership
