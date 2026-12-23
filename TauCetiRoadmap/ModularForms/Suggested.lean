@@ -2,14 +2,13 @@ module
 import Mathlib
 import TauCeti.NumberTheory.ModularForms.Newforms.Fields
 import TauCeti.NumberTheory.HurwitzClassNumber
-import TauCeti.NumberTheory.HeckeRing.GLn.PolynomialRing.Basic
 
 /-!
 # Modular forms: target signatures
 
 The roadmap is README.md; this file is not the roadmap. It states the roadmap's headline
 theorems against the pinned APIs: the transformation of the Dedekind eta function under
-SL₂(ℤ), arbitrary-rank integral Hecke polynomiality, cross-level
+SL₂(ℤ), cross-level
 strong multiplicity one, sharp convergence, rational descent, weight-one coefficient
 arithmetic, Galois stability, coefficient twisting, newspace dimensions, and the level-one
 Eichler–Selberg trace formula. Supplied results are cited in the README, not restated here.
@@ -48,14 +47,6 @@ theorem etaTransformation (γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) :
           ∑ r ∈ Finset.Ioo (0 : ℤ) (γ 1 0), ((r : ℂ) / (γ 1 0 : ℂ)) *
             (((Int.fract (((γ 1 1 * r : ℤ) : ℝ) / (γ 1 0 : ℝ)) : ℝ) : ℂ) - 1 / 2) -
           1 / 4))) := by
-  sorry
-
-/-! ## Layer 2: integral Hecke polynomiality -/
-
-/-- The integral p-local Hecke ring in every positive rank is the polynomial ring on its
-standard diagonal prime cosets (Shimura, Theorem 3.20). -/
-theorem integralHeckePolynomiality (n : ℕ) [NeZero n] (p : ℕ) (hp : p.Prime) :
-    Function.Bijective (HeckeRing.GLn.evalHomLocal n p) := by
   sorry
 
 /-! ## Layer 5: cross-level strong multiplicity one -/
