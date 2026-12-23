@@ -453,6 +453,7 @@ body:
         - GalerkinMethodsAndLagrangeFiniteElements
         - GaloisActionOnEtaleCohomology
         - GaloisCharacterizationOfPadicallyClosedFields
+        - GaloisParametersForLAlgebraicRepresentations
         - GaloisSectionsPadicPeriodMaps
         - GammaBetaAndLaplaceIntegralsOnMatrixCones
         - GanGrossPrasadUnitaryGroups
