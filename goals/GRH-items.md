@@ -2007,9 +2007,9 @@ the reader could not settle.
 - [ ] `ModularCurves.7.4` — §7.4 Universal deformations of elliptic curves (fp: d784e26af5bd; needs: ModularCurves.1.4, ModularCurves.3.1)
 
 ## ModularForms
-- [ ] `ModularForms.2.1` — §2.1 Polynomiality in arbitrary positive rank (fp: 90cb753511dd; needs: none)
-- [ ] `ModularForms.2.2` — §2.2 The integral and rational p-adic comparisons (fp: c3b2184079de; needs: ModularForms.2.1)
-- [ ] `ModularForms.10B` — §10B Compact-Riemann-surface cohomology (fp: 0cc0d557d91b; needs: FuchsianOrbifolds.4.1, FuchsianOrbifolds.4.2, FuchsianOrbifolds.4.3, FuchsianOrbifolds.4.4, FuchsianOrbifolds.4.5, FuchsianOrbifolds.5.1, FuchsianOrbifolds.5.2, FuchsianOrbifolds.5.3, FuchsianOrbifolds.5.4, FuchsianOrbifolds.5.5, FuchsianOrbifolds.5.6, FuchsianOrbifolds.5.7)
+- [ ] `ModularForms.2.1` — §2.1 Polynomiality in arbitrary rank (fp: 7335195d7017; needs: none)
+- [ ] `ModularForms.2.2` — §2.2 The integral and rational p-adic comparisons (fp: 409a7c8164a3; needs: ModularForms.2.1)
+- [ ] `ModularForms.10B` — §10B Compact-Riemann-surface cohomology (fp: 6c1a577919d8; needs: FuchsianOrbifolds.4.1, FuchsianOrbifolds.4.2, FuchsianOrbifolds.4.3, FuchsianOrbifolds.4.4, FuchsianOrbifolds.4.5, FuchsianOrbifolds.5.1, FuchsianOrbifolds.5.2, FuchsianOrbifolds.5.3, FuchsianOrbifolds.5.4, FuchsianOrbifolds.5.5, FuchsianOrbifolds.5.6, FuchsianOrbifolds.5.7)
 
 ## MordellLawrenceVenkatesh
 - [ ] `MordellLawrenceVenkatesh.1.8` — §1.8 Continuous Galois characters as idele class characters (serves: IdelicReciprocityCountsAndCyclotomicClassGroups; fp: 86c9a9e2c758; needs: ClassFieldTheory.7.1, ClassFieldTheory.7.2, ClassFieldTheory.11.1, ClassFieldTheory.11.2, ClassFieldTheory.11.3)
