@@ -466,8 +466,9 @@ one-dimensional `ℚ_p`-subspace. Let `S` be the multiplicative submonoid genera
 For each `0 ≠ t ∈ L`, prove that a commutative `R`-algebra is a localization at `S` exactly when
 it is a localization away from `t`. Every nonzero element of `L` is `a·t` for a scalar
 `a ∈ ℚ_pˣ`, whose image is a unit. Deduce the canonical `R`-algebra equivalences from the
-localization universal property. If every nonzero element of `L` is a nonzerodivisor, deduce
-that `R` embeds into the localization.
+localization universal property. The equivalence holds for any commutative `ℚ_p`-algebra `R`
+with such a line. To show that `R` embeds into the localization, use the separate hypothesis
+that the nonzero elements of `L` are nonzerodivisors.
 
 The de Rham logarithm sends the whole Tate module to `B_dR^+` by `ε ↦ log[ε]`, using additivity
 of the convergent logarithm on `1+ker θ_dR`. Extend scalars to `ℚ_p` to get the period line
@@ -530,12 +531,12 @@ converges `p`-adically in `A_cris`. Include the `p=2` convergence estimates. Con
 
 **Canonical public names.** Supply `TauCeti.Perfectoid.ACris`, `TauCeti.Perfectoid.BCrisPlus` and `TauCeti.Perfectoid.BCris` on the stated Fontaine data, alongside `AMax` and `BMaxPlus`. Define `BCrisPlus` as the named localization of `ACris` at `p`, and `BCris` by the canonical cyclotomic-period localization specified below. These public names use the generator-independent completion of §4.3 and its localizations. The public definitions require no chosen cyclotomic sequence or Tate-module basis. Existing generator-dependent constructions are retained as presentations, with their maps and lemmas refactored to the canonical carriers. Public period-ring maps and lemma signatures use these canonical carriers, including domains and codomains of Frobenius, Fontaine maps, comparison maps and their lemmas. In particular `frobeniusToBCrisPlus` and `frobeniusToBCrisPlus_algebraMap` must use the named `BCrisPlus` rather than an anonymous `Localization.Away` of `periodPDEnvelopeCompletion`. General-purpose envelope theorems retain their general names.
 
-**Localization without a Tate basis.** Use the canonical `BCrisPlus` above. On the absolute
-Fontaine data of this section, the rational logarithm of §4.3 embeds `ℚ_p(1)` as the period line
-`L_cris ⊆ BCrisPlus`. Prove that every nonzero element of this line is a nonzerodivisor.
-Define `BCris` by the localization at `L_cris ∖ {0}` in the sense of §3.3. That result gives
-the canonical `BCrisPlus`-algebra presentation `BCris ≃ BCrisPlus[1/t]` for the period `t`
-of any Tate basis. Frobenius and Galois act on the whole period line and therefore extend
+**Localization without a Tate basis.** Define `BCris` for the field-base Fontaine data of this
+section using the canonical `BCrisPlus` above. The rational logarithm of §4.3 embeds `ℚ_p(1)`
+as the period line `L_cris ⊆ BCrisPlus`. Prove on these data that every nonzero element of
+this line is a nonzerodivisor. Apply the commutative-algebra construction of §3.3 to
+`(BCrisPlus, L_cris)`. That result gives the canonical `BCrisPlus`-algebra presentation
+`BCris ≃ BCrisPlus[1/t]` for the period `t` of any Tate basis. Frobenius and Galois act on the whole period line and therefore extend
 canonically. Transport the standard topology and filtration through any presentation and prove
 independence, including at `p=2`. The relative period sheaves are treated in PadicHodgeTheory §2.5.
 
