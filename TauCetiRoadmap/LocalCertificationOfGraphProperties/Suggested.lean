@@ -410,7 +410,7 @@ end BlockSystem
 
 section Blocks
 
-variable {k : ℕ} [NeZero k] {V : Type} [Fintype V] {I A : Type*} [DecidableEq I]
+variable {k : ℕ} {V : Type} [Fintype V] {I A : Type*} [DecidableEq I]
   [AddCommMonoid A] {M : ℕ∞} {W : Set A}
 
 /-- README 4.8(a). Block sums: for a finite port map partitioned into connected blocks led by
