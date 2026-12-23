@@ -313,7 +313,7 @@ A proof route is as follows. Use Taylor polynomials for compact-open density and
 
 - The estimates use extended seminorms; an arbitrary entire function need not have a finite right-hand side.
 
-- The norm matters. On ℂ² let w swap the coordinates (the Weyl group of GL₂), take the norm ‖(x,y)‖²=|x|²+4|y|², which is Euclidean but not W-invariant, S=w and μ_N(z)=exp(Nz₂). Evaluating at (M,0) gives `p_{1,M,r}(Sμ_N)≥exp(NM)(1+M)^r`, while `p_{1,M′,0}(μ_N)=exp(NM′/2)`. Whatever M_S and r_S are, the additive estimate with M>M_S and r=−r_S would bound exp(NM)(1+M)^{−r_S} by a constant times exp(N(M+M_S)/2) for all N, which is false.
+- The norm matters. On ℂ² let w swap the coordinates (the Weyl group of GL₂), take the norm ‖(x,y)‖²=|x|²+4|y|², which is Euclidean but not W-invariant, S=w and μ_N(z)=exp(Nz₂). Evaluating at (M,0) gives `p_{1,M,r}(Sμ_N)≥exp(NM)(1+M)^r`, while `p_{1,M′,0}(μ_N)=exp(NM′/2)`. Whatever M_S and r_S are, the additive estimate with M>M_S and r=−r_S would bound `exp(NM)(1+M)^{−r_S}` by a constant times `exp(N(M+M_S)/2)` for all N, which is false.
 
 ### 0.11 Pullback of sharp symbols along Weyl-compatible linear maps
 
