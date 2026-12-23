@@ -60,7 +60,7 @@ API:
 
 In Suggested.lean heights are `HasHeight`, pure kernels of height k `IsPureOfHeight`, mixtures `IsMixture`, closeness `IsCloseToMultiple`, approximation `IsApproximatedBy` and tensor powers `tensorPow`; data on a type X is a family of equivalence relations on X indexed by the sites, as in ArithmeticTensorProductFormulaPartII §3.1, and a pure kernel of height k is written as a product over a finite set of sites.
 
-*Needs:* ArithmeticTensorProductFormulaPartII §3.1; ArithmeticTensorPrices §3.1; Mathlib `finprod`.
+*Needs:* PressureLawsAndTaggedPacketsPartII §1.13; ArithmeticTensorProductFormulaPartII §3.1; ArithmeticTensorPrices §3.1; Mathlib `finprod`.
 
 Locators: OAI26lib RC/Modular/Comparison.lean (Small, Pure, Mixture, Error, applyK, Approx).
 
@@ -75,11 +75,11 @@ Locators: OAI26lib RC/Modular/Comparison.lean (Small, Pure, Mixture, Error, appl
 
 (b) *Modular comparison.* (L, t) ⪯ (M, u) if for every integer c ≥ 1 there is an integer k ≥ 0 such that, for all large n, (L^n, t^⊗n) is (cn, kn, ⌊n/c⌋)-approximated by (M^n, u^⊗n). One parameter c raises the precision and lowers the rate of the mixture together. This is the modular comparison of PressureLawsAndTaggedPacketsPartII §1.13(b), recalled here. In Suggested.lean, ⪯ is `ModularLE`.
 
-Remark (T1). Let S be finite with at least two points, L and M layouts with one leg at each site, and t, u with dyadic entries. Then (L, t) ⪯ (M, u) if and only if t ⪯₂ u in the sense of ArithmeticTensorPrices §4.1 with J = S. For real numbers the closeness of ArithmeticTensorPrices §3.1 may be taken with an integer multiple and a real error, which is the closeness of 1.1. A pure kernel of height kn on these layouts is one dyadic matrix of height kn at each site, and one such matrix per party is a pure kernel. Given c, take ε < 1/c, so that 2^(εn) ≤ 2^⌊n/c⌋ for large n, and k the C of ⪯₂ at (ε, c). Given ε and c, take c′ = max(c, ⌈1/ε⌉) and C the k of ⪯ at c′: then 2^⌊n/c′⌋ ≤ 2^(εn), and c′n-closeness implies cn-closeness.
+Remark (T1). Let S be finite with at least two points, L and M layouts with one leg at each site, and t, u with dyadic entries. Then (L, t) ⪯ (M, u) if and only if t ⪯₂ u in the sense of ArithmeticTensorPrices §4.1 with J = S. For real numbers the closeness of ArithmeticTensorPrices §3.1 may be taken with an integer multiple and a real error, which is the closeness of 1.1. A pure kernel of height kn on these layouts is one dyadic matrix of height kn at each site, and one such matrix per party is a pure kernel. Given c, take ε < 1/c, so that 2^(εn) ≤ 2^⌊n/c⌋ for large n, and k the C of ⪯₂ at (ε, c). Given ε and c, take c′ = max(c, ⌈1/ε⌉) and C the k of ⪯ at c′: then 2^⌊n/c′⌋ ≤ 2^(εn), and c′n-closeness implies cn-closeness. PressureLawsAndTaggedPacketsPartII §1.13(b) explains the same equivalence beside its definition, with ε = 1/(2c); the Remark, with its status T1, is this roadmap's statement, and 1.7 rests on it.
 
 ATG Definition 5.1 (p. 12) states the manuscript's comparison of dyadic tensors, with a restriction of 2^(εn) direct copies, a high error in 2^(cn)·ℤ, a low error and ε and c independent; ATG Lemma 5.2 (p. 12) states that it is a semiring preorder monotone for flattening ranks. By the Remark it is ⪯ on dyadic tensors with one leg per party.
 
-*Needs:* §1.1; ArithmeticTensorPrices §§3.1 and 4.1; ArithmeticTensorPrices §4.2 (for the last Check only).
+*Needs:* §1.1; PressureLawsAndTaggedPacketsPartII §1.13; ArithmeticTensorPrices §§3.1 and 4.1; ArithmeticTensorPrices §4.2 (for the last Check only).
 
 Locators: OAI26lib RC/Modular/Comparison.lean (Comparison); ATG Definition 5.1 and Lemma 5.2 (p. 12), compared.
 
@@ -162,7 +162,7 @@ Prove also: (i′) for every set S of sites, finite or not and possibly empty, t
 
 Route (T1). Laws (1)–(3) of ArithmeticTensorProductFormulaPartII §3.2(b) hold since a product of tensors is zero exactly when a factor is, and the trivial absolute value is 1 on nonzero scalars. Law (4) holds since the image of the zero tensor under a kernel is zero. For law (5) at width 0, a block family on a nonempty set of sites has members with disjoint supports, so its sum is nonzero exactly when a member is, and soft_0 is the maximum. None of this uses finiteness of S, and law (5) asks nothing when S is empty, which gives (i′). It respects ⪯ by 1.4(vi).
 
-*Needs:* §1.4; ArithmeticTensorProductFormulaPartII §3.2.
+*Needs:* §1.4; PressureLawsAndTaggedPacketsPartII §1.13; ArithmeticTensorProductFormulaPartII §3.2.
 
 Locators: OAI26lib RC/MNP.lean (Respects), RC/Modular/Normalization.lean (exists_price), proved in the collection's Lean development.
 
@@ -224,7 +224,7 @@ The identity kernel; the entry 1 against the zero tensor; I₂ on two sites as a
 
 ### Dependencies
 
-1.1 needs ArithmeticTensorProductFormulaPartII §3.1 and ArithmeticTensorPrices §3.1. 1.2 needs 1.1 and ArithmeticTensorPrices §§3.1, 4.1 and 4.2. 1.3 needs 1.2, ArithmeticTensorProductFormulaPartII §3.1 and ArithmeticTensorPrices §3.1. 1.4 needs 1.2, 1.3 and ArithmeticTensorProductFormulaPartII §3.1. 1.5 needs 1.4 and ArithmeticTensorProductFormulaPartII §3.2. 1.6 needs 1.3–1.5, ArithmeticTensorProductFormulaPartII §§3.2, 3.3 and 3.5, ArithmeticTensorProductFormulaPartIII §§8.1 and 10.1, ArithmeticTensorPricesPartII §8.4 and ArithmeticTensorPrices §9.3. 1.7 needs 1.2, 1.6, ArithmeticTensorPrices §§4.1, 4.2 and 9.3 and ArithmeticTensorProductFormulaPartII §3.2.
+1.1 needs PressureLawsAndTaggedPacketsPartII §1.13, ArithmeticTensorProductFormulaPartII §3.1 and ArithmeticTensorPrices §3.1. 1.2 needs 1.1, PressureLawsAndTaggedPacketsPartII §1.13 and ArithmeticTensorPrices §§3.1, 4.1 and 4.2. 1.3 needs 1.2, ArithmeticTensorProductFormulaPartII §3.1 and ArithmeticTensorPrices §3.1. 1.4 needs 1.2, 1.3 and ArithmeticTensorProductFormulaPartII §3.1. 1.5 needs 1.4, PressureLawsAndTaggedPacketsPartII §1.13 and ArithmeticTensorProductFormulaPartII §3.2. 1.6 needs 1.3–1.5, ArithmeticTensorProductFormulaPartII §§3.2, 3.3 and 3.5, ArithmeticTensorProductFormulaPartIII §§8.1 and 10.1, ArithmeticTensorPricesPartII §8.4 and ArithmeticTensorPrices §9.3. 1.7 needs 1.2, 1.6, ArithmeticTensorPrices §§4.1, 4.2 and 9.3 and ArithmeticTensorProductFormulaPartII §3.2.
 
 ## Layer 2: modular prices of site sets and scenes
 
@@ -242,7 +242,7 @@ Prove: (i) for finite S, a price preserves modular comparison exactly when it re
 
 Route (T1). Preserving gives respecting at f the identity. Respecting gives preserving by 1.3(iii), applied to f : I → S.
 
-*Needs:* §§1.3 and 1.5; §1.4 (for the Check only); ArithmeticTensorProductFormulaPartII §§3.1 and 3.2.
+*Needs:* §§1.3 and 1.5; §1.4 (for the Check only); PressureLawsAndTaggedPacketsPartII §1.13; ArithmeticTensorProductFormulaPartII §§3.1 and 3.2.
 
 Locators: OAI26lib RC/Modular/Preserves.lean (Preserves), RC/MNP.lean (Distances), RC/ModGeo/Basic.lean (Preserves.respects, Respects.preserves, MPrice, distances_iff), proved in the collection's Lean development.
 
@@ -302,7 +302,7 @@ PressureLawsAndTaggedPacketsPartII §1.1 proves these laws, recalled here with t
 
 Route (that of PressureLawsAndTaggedPacketsPartII §1.1). Every point y of Y is a(v) for an apartment a of ℝ, and apartments commute with nonnegative scaling, which gives (i) on the second coordinate; for t·0 = 0 use a(0) = 0. For (ii) take p = q, exchange p and q, and use (p, v), (q, v) with a(v) = y.
 
-*Needs:* PressureLawsAndTaggedPackets §1.1.
+*Needs:* PressureLawsAndTaggedPackets §1.1; PressureLawsAndTaggedPacketsPartII §1.1.
 
 Locators: OAI26lib RC/Scene.lean (Scene, FloorSpace, Site, Apt, core, shift, site, site_smul, mul_smul_site, smul_core, smul_shift, Step, Step.nonneg, Step.refl, Step.symm, Step.horiz, Mix, Mix.refl, Mix.horiz), proved in the collection's Lean development.
 
@@ -318,7 +318,7 @@ A scene Y *has modular prices* if for every finite set s of sites some modular t
 
 The tables for different s need not agree, and nothing is asked of widths of three or more sites, of homogeneity or of shifts.
 
-*Needs:* §§2.1 and 2.4.
+*Needs:* §§2.1 and 2.4; PressureLawsAndTaggedPacketsPartII §1.13.
 
 Locators: OAI26lib RC/Scene/Prices.lean (ModularPrices).
 
@@ -389,7 +389,7 @@ The zero table (2.1); the ℓ∞ configuration (2.2); a scene without modular pr
 
 ### Dependencies
 
-2.1 needs 1.3, 1.4, 1.5 and ArithmeticTensorProductFormulaPartII §§3.1 and 3.2. 2.2 needs 2.1 and ArithmeticTensorProductFormulaPartII §§4.1, 4.2 and 4.6. 2.3 needs 2.1, 2.2 and ArithmeticTensorProductFormulaPartII §4.3. 2.4 needs PressureLawsAndTaggedPackets §1.1. 2.5 needs 2.1 and 2.4. 2.6 needs 1.1, 1.3, 1.4, 2.1, ArithmeticTensorProductFormulaPartII §§3.3 and 3.5, ArithmeticTensorPricesPartII §8.4 and PlanarPricesInPositiveCharacteristic §1.2. 2.7 needs 2.2, 2.3, 2.6, ArithmeticTensorProductFormulaPartIII §2.1 and ArithmeticTensorPricesPartII §8.4. 2.8 needs 1.5, 2.7, ArithmeticTensorProductFormulaPartIII §2.1 and ArithmeticTensorProductFormulaPartIX §2.2.
+2.1 needs 1.3, 1.4, 1.5, PressureLawsAndTaggedPacketsPartII §1.13 and ArithmeticTensorProductFormulaPartII §§3.1 and 3.2. 2.2 needs 2.1 and ArithmeticTensorProductFormulaPartII §§4.1, 4.2 and 4.6. 2.3 needs 2.1, 2.2 and ArithmeticTensorProductFormulaPartII §4.3. 2.4 needs PressureLawsAndTaggedPackets §1.1 and PressureLawsAndTaggedPacketsPartII §1.1. 2.5 needs 2.1, 2.4 and PressureLawsAndTaggedPacketsPartII §1.13. 2.6 needs 1.1, 1.3, 1.4, 2.1, ArithmeticTensorProductFormulaPartII §§3.3 and 3.5, ArithmeticTensorPricesPartII §8.4 and PlanarPricesInPositiveCharacteristic §1.2. 2.7 needs 2.2, 2.3, 2.6, ArithmeticTensorProductFormulaPartIII §2.1 and ArithmeticTensorPricesPartII §8.4. 2.8 needs 1.5, 2.7, ArithmeticTensorProductFormulaPartIII §2.1 and ArithmeticTensorProductFormulaPartIX §2.2.
 
 ## Layer 3: stars, groves, richness and the step
 
