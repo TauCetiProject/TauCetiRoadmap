@@ -82,7 +82,9 @@ Layers 1 and 5 can be built at once. Layer 2 needs Layer 1. Layer 3 needs Layer 
 needs Layers 2 and 3. Layer 6 needs §2.2, §2.7, §2.8 and §3.1. Layer 7 needs Layers 4 and 6. The
 Euclidean part of the roadmap needs no supplier roadmap: the minimal stretch (§1.1), Euclidean
 quasiregularity (§2.9, the definition), the Euclidean form of §3.2 and §5.1–§5.3 rest on Mathlib
-and Tau Ceti alone, and they are what `Suggested.lean` states.
+and Tau Ceti alone. The pinned Tau Ceti has the definitions of §1.1, §2.9 and §5.1 and the
+theorems of the Euclidean form of §3.2 and of §5.2; `Suggested.lean` states the equivalence of
+§5.3.
 
 ## Conventions
 
@@ -91,9 +93,10 @@ and Tau Ceti alone, and they are what `Suggested.lean` states.
   and `f(x)` agree or not, so quasiregularity would only compare signs, and the convention
   excludes it. In dimension `1` the definitions make sense but Reshetnyak's theorem fails: `t ↦ max(0, t)` is
   `1`-quasiregular, non-constant and constant on a half-line (§2.1). The Euclidean definitions
-  and theorems that `Suggested.lean` states (§1.1, §2.9, the Euclidean form of §3.2, §5.1–§5.3)
-  carry no dimension hypothesis: in dimension `0` the space is a point, every map of it is
-  `ACL^p` and `K`-quasiregular for every `K ≥ 1`, and each of those statements holds trivially.
+  and theorems (§1.1, §2.9, the Euclidean form of §3.2, §5.1–§5.3), in the pinned Tau Ceti and in
+  `Suggested.lean`, carry no dimension hypothesis: in dimension `0` the space is a point, every
+  map of it is `ACL^p` and `K`-quasiregular for every `K ≥ 1`, and each of those statements holds
+  trivially.
 - **Euclidean domains in Lean.** An open set `Ω` of a finite-dimensional real inner product
   space `E` is a `TopologicalSpace.Opens E`, as in `TauCeti.HasWeakFDerivOn`. A map of `Ω` is a
   function `E → E` (or `E → F`) whose values off `Ω` play no role: continuity is `ContinuousOn`
@@ -127,7 +130,8 @@ and Tau Ceti alone, and they are what `Suggested.lean` states.
   `LinearMap.singularValues`, zero-indexed, so `σᵢ` is the value at `i − 1`. Then
   `‖A‖ = σ₁(A)` is the operator norm, `ℓ(A) = σₙ(A)` is the minimal stretch (§1.1) and
   `normDet(A) = σ₁(A) ⋯ σₙ(A)` is Mathlib's `LinearMap.normDet`. Given orientations `o_V`, `o_W`,
-  `J(A)` is the oriented Jacobian of SobolevMapsBetweenManifolds §6.1, determined by
+  `J(A)` is the oriented Jacobian, Tau Ceti's `Orientation.orientedJacobian` (the `J(A)` of
+  SobolevMapsBetweenManifolds §6.1), determined by
   `A^*(o_W.volumeForm) = J(A) · o_V.volumeForm` with Mathlib's `Orientation.volumeForm`. Then
   `|J(A)| = normDet(A)`, and `J(A) = det A` (Mathlib's `LinearMap.det`) when `V = W` with one
   orientation.

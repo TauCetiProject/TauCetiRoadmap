@@ -9,8 +9,8 @@ import TauCeti.Analysis.Calculus.ACL.OfWeakDeriv
 # Quasiregular maps: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
-theorems that are statable against the pinned Mathlib and Tau Ceti, each with `sorry`, together
-with the few definitions they need. The README carries every target, API list and Check.
+theorems that are statable against the pinned Mathlib and Tau Ceti, each with `sorry`; the
+definitions they use are Tau Ceti's. The README carries every target, API list and Check.
 
 The first two Euclidean results below are proved in Tau Ceti; only the last is stated here.
 
