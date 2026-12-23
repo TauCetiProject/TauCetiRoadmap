@@ -3076,9 +3076,12 @@ isomorphism (Stacks, §65.7 and §67.22 (03MJ, 04RD)). Fibre products of algebra
 Mathlib's `pullback`, `pullback.fst`, `pullback.snd` and `IsPullback` in the full subcategory
 `AlgSpace`, and no wrapper is named. By `isAlgebraicSpace_pullback` that subcategory is closed under
 fibre products of presheaves; state this as an instance of Mathlib's
-`ObjectProperty.IsClosedUnderLimitsOfShape` for `WalkingCospan`, so that Mathlib's instances for full
-subcategories give the pullbacks of `AlgSpace` and show that its inclusion into presheaves creates
-them. The named fibre-product API is *ofScheme_preservesPullback* and
+`ObjectProperty.IsClosedUnderLimitsOfShape` for `WalkingCospan` on Tau Ceti's object property
+`TauCeti.AlgebraicGeometry.Spaces.IsAlgebraicSpace`, on which `TauCeti.AlgebraicGeometry.Spaces.AlgSpace`
+is built, so that Mathlib's instances for full subcategories give the pullbacks of `AlgSpace` and
+show that its inclusion into presheaves creates them. Instance search does not unfold this
+roadmap's definition `Spaces.isAlgebraicSpace` (§1.4), so an instance stated for it is not found for
+Tau Ceti's `AlgSpace`. The named fibre-product API is *ofScheme_preservesPullback* and
 *ofScheme_relativelyRepresentable* (every `h_U → F` is relatively representable); chart products:
 for atlases `U → F`, `V → G`, the scheme representing `U ×_H V`
 exists by the representable diagonal of `H` (for a presheaf, a representable diagonal is
