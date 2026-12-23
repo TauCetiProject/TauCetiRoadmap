@@ -11,12 +11,13 @@ intended one. It proves no research theorem: nonsqueezing,
 existence of capacity carriers, `∂² = 0` and invariance of the Floer-type invariants are cited and
 enter only as hypotheses.
 
-The standing objects are subsets of `ℂⁿ` with `ω₀ = Σ dx_j ∧ dy_j` and symplectic manifolds of
-finite volume (Layers 1–3); oriented manifolds with complex vector bundles trivialized over
-weighted links (Layer 4); Legendrian links in `(ℝ³, ker(dz − y dx))` (Layers 5–6); exact symplectic
-manifolds with complete Liouville fields (Layer 7); and closed oriented Riemannian three-manifolds
-with a Spinᶜ structure (Layers 8–10), connected from Layer 9 on. Among the facts stated with their
-definitions:
+The standing objects are subsets of `ℂⁿ` with `ω₀ = Σ dx_j ∧ dy_j` and symplectic manifolds,
+of finite volume where they are the target of an unstabilized ellipsoid embedding function or
+either side of a full filling (Layers 1–3); oriented manifolds with complex vector bundles
+trivialized over weighted links (Layer 4); Legendrian links in `(ℝ³, ker(dz − y dx))`
+(Layers 5–6); exact symplectic manifolds with complete Liouville fields (Layer 7); and closed
+oriented Riemannian three-manifolds with a Spinᶜ structure (Layers 8–10), connected from Layer 9
+on. Among the facts stated with their definitions:
 - for `a ∈ (0, ∞)ⁿ`, every generalized closed characteristic on the boundary of the ellipsoid
   `Ē(a)` has action `m a_j` for some `j` and some integer `m ≥ 1`, the circle in the `j`-th
   coordinate line having action `a_j`, so the Ekeland–Hofer–Zehnder capacity of `Ē(a)` is
@@ -110,8 +111,8 @@ closed ball `B̄(r)`, the closed cylinder and the closed polydisc `P̄(a)` are d
 the disc in which `E(a)` meets the `j`-th coordinate line. For finite `a`, the **ellipsoid sequence**
 `N_k(a)`, `k ≥ 1`, is the `k`-th term of the nondecreasing rearrangement, with repetitions, of the
 multiset `{m a_j : m ≥ 1, 1 ≤ j ≤ n}`; infinite entries contribute no terms (GH18 §1, before
-(1.3); ABE25 §1). For finite positive `a`, the closed ellipsoid `Ē(a)` in `ℂⁿ = EuclideanSpace ℂ ι`,
-for a finite index type `ι`, is `closedEllipsoid a`.
+(1.3); ABE25, Introduction, p. 5). For finite positive `a`, the closed ellipsoid `Ē(a)` in
+`ℂⁿ = EuclideanSpace ℂ ι`, for a finite index type `ι`, is `closedEllipsoid a`.
 
 The section also states the volume formula `vol E(a) = a₁ ⋯ a_n / n!` for finite `a`, by the linear
 change of variables `z_j ↦ (π/a_j)^{1/2} z_j` and the volume `πⁿ/n!` of the unit ball of `ℝ²ⁿ`.
@@ -155,9 +156,10 @@ Fix `n ≥ 1` and a class `𝒞` of `2n`-dimensional symplectic manifolds, close
 It is **normalized** if `c(B(1)) = c(Z(1)) = π` (HKO26 Definition 1.1, on subsets of `ℝ²ⁿ`). A
 **relative capacity** is a map on subsets of
 `ℂⁿ` that is monotone under relative embeddings, satisfies `c(√s A) = s c(A)`, and is nontrivial
-(ABE25 §1); it is normalized under the same condition `c(B(1)) = c(Z(1)) = π`. For `k ≥ 1`, a
-relative capacity is **`k`-normalized** if `c(E(a)) = N_k(a)` for every finite `a` (ABE25 §1). A
-normalized relative capacity is `1`-normalized (ABE25 §1). The converse holds for `n = 1`, where
+(ABE25, Introduction, p. 2); it is normalized under the same condition `c(B(1)) = c(Z(1)) = π`.
+For `k ≥ 1`, a relative capacity is **`k`-normalized** if `c(E(a)) = N_k(a)` for every finite `a`
+(ABE25, Introduction, pp. 5–6). A normalized relative capacity is `1`-normalized (ABE25,
+Introduction, p. 6). The converse holds for `n = 1`, where
 `Z(1) = B(1) = E(π)`, and fails for every `n ≥ 2`: the last Check of §1.4, which stands there
 because it is built from the cylindrical capacity, gives a `1`-normalized relative capacity with
 value `2π` on `Z(1)`. Normalization on the unbounded cylinder is not determined by the
@@ -196,7 +198,8 @@ values on finite ellipsoids.
 
 The **Gromov width** of a `2n`-dimensional symplectic manifold, or of a subset of one, is
 `w(M, ω) = sup{πr² : B²ⁿ(r) ↪ (M, ω)}`, with `sup ∅ = 0`. For `A ⊂ ℂⁿ` the **relative Gromov
-width** `w_rel(A)` takes the supremum over relative embeddings of balls (CHLS07 §2.2; ABE25 §1).
+width** `w_rel(A)` takes the supremum over relative embeddings of balls (CHLS07 §2.2; ABE25,
+Introduction, p. 2).
 That `w` and `w_rel` are normalized capacities is the nonsqueezing theorem of HeegaardFloer §4.6f;
 it is cited, not checked.
 
@@ -215,8 +218,8 @@ it is cited, not checked.
 ### 1.4 Cylindrical capacity
 
 The **cylindrical capacity** is `c_Z(M, ω) = inf{πr² : (M, ω) ↪ Z²ⁿ(r)}`, with `inf ∅ = ∞`, and the
-relative form on subsets of `ℂⁿ` uses relative embeddings (CHLS07 §3.2; ABE25 §1). That it is a
-normalized capacity is again nonsqueezing, cited.
+relative form on subsets of `ℂⁿ` uses relative embeddings (CHLS07 §3.2; ABE25, Introduction,
+p. 2). That it is a normalized capacity is again nonsqueezing, cited.
 
 **Checks.**
 - `c_Z(Z(r)) ≤ πr²` and `c_Z(B(r)) ≤ πr²`, by inclusion.
@@ -1587,7 +1590,8 @@ SeibergWittenTheory §10.1 is the parametrized real blowup of four-dimensional s
 
 AlgebraicTopology §§2.1, 6.4–6.5; SpinGeometry §§3.1–3.3, 6.1; FourManifolds §4.1;
 SeibergWittenTheory §§1.2–1.4, 4.1, 4.3, 10.1; SmoothBundlesConnections §§B3.3 and B4.2;
-CharacteristicClasses §3.0. §8.2 needs SmoothBundlesConnections §B3.3 and §8.3 its §B4.2.
+CharacteristicClasses §3.0. §8.2 needs SmoothBundlesConnections §B3.3. §8.3 needs
+SmoothBundlesConnections §B4.2.
 
 ## Layer 9: Monopole Floer homology
 
@@ -2047,7 +2051,7 @@ Stated by other roadmaps and cited above:
   §§5.1–5.3, which allow non-orientable branes and background classes) and the Floer complexes of
   stopped sectors (§§6.2–6.5), with sheaves of prescribed microsupport and their microstalks
   (§§9.3, 9.5). This roadmap cites them and does not restate them. FukayaTheory owns
-  the domains and Floer data of compact Fukaya categories (FK2.1, FK2.2), HamiltonianFloerOperations
+  the domains and Floer data of compact Fukaya categories (§§2.1–2.2), HamiltonianFloerOperations
   perturbation data (§2.2) and PseudoholomorphicCurveAnalysis totally real boundary conditions
   (§2.2). §7.1 states Liouville manifolds without the finite-type condition, and §7.2 polygons with
   noncompact boundary conditions, each saying so.
@@ -2321,7 +2325,7 @@ categories with prescribed microsupport) and §9.5 (microstalks); nothing of the
 
 ### From TauCetiRoadmap.FukayaTheory
 
-FK2.1 (universal domains and gluing data) and FK2.2 (the nonlinear Cauchy–Riemann section). Used in
+§2.1 (universal domains and gluing data) and §2.2 (the nonlinear Cauchy–Riemann section). Used in
 §7.2.
 
 ### From TauCetiRoadmap.HamiltonianFloerOperations
@@ -2355,7 +2359,7 @@ four-dimensional Dirac operator), §4.1 (Sobolev completions), §4.3 (global Cou
   in Dynamics, Ergodic Theory and Geometry, MSRI Publ. 54 (2007); arXiv:math/0506191.
 - [ABE25] A. Abbondandolo, G. Benedetti, O. Edtmair, *Symplectic capacities of domains close to
   the ball and Banach–Mazur geodesics in the space of contact forms*, Duke Math. J. 174 (2025);
-  arXiv:2312.07363.
+  arXiv:2312.07363v1, whose unnumbered Introduction and printed pages the citations follow.
 - [HZ94] H. Hofer, E. Zehnder, *Symplectic Invariants and Hamiltonian Dynamics*, Birkhäuser (1994);
   doi:10.1007/978-3-0348-8540-9.
 - [EH90] I. Ekeland, H. Hofer, *Symplectic topology and Hamiltonian dynamics II*, Math. Z. 203
