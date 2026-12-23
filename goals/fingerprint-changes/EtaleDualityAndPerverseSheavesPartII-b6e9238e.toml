@@ -1,7 +1,7 @@
 [[section]]
 key = "EtaleDualityAndPerverseSheavesPartII.0.1"
 from_fp = "78c2903a3bc9"
-to_fp = "ab6979bd4db7"
+to_fp = "bb835efedb42"
 fp_rule = 1
 kind = "strengthened"
-note = "composition of maximally ℓ′-finite morphisms is stated under two hypotheses on the first map in place of the false unconditional claim, and the section now requires the two counterexamples that show the hypotheses are needed"
+note = "composition of maximally ℓ′-finite morphisms is stated under two hypotheses on the first map in place of the false unconditional claim (one hypothesis when ℓ = 1), and the section now requires the two counterexamples that show the hypotheses are needed; the comparison with ℓ′-alterations is corrected and Needs gains Tau Ceti's residueDegree_comp"
