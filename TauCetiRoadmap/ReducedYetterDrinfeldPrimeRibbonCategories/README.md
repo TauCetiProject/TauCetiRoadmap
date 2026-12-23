@@ -108,9 +108,9 @@ Source: Z Theorem 4.9, Corollary 4.10 and Theorem 4.12; identity quotient explic
 
 ### 3.3 Categorical primeness with actual inclusions
 
-Assume 1.4's factorizability, 2.3's ribbon pivot and 3.2's Γ=⟨cᵢ⟩ endpoint. By 2.2 identify every topologizing tensor full subcategory with either Vec or Rep_fd(U). Prove Rep_fd(U) is prime: a nontrivial factor decomposition supplies a proper nontrivial actual tensor inclusion, contradicting that correspondence. Record its dimension through the finite Hopf fibre functor and its inverse-braiding version. The conclusion concerns nondegenerate ribbon finite categories and does not need fusion or a simple-object S-matrix.
-Source: Z Corollaries 4.10 and 4.15; generic definition and factor embeddings from BraidedFusionAndModularData.
-*Needs:* §§1.4, 2.2–2.3, 3.2; HopfCentralQuotients §0.3; BraidedFusionAndModularData §§5.1, 5.6–5.7; FiniteTensorAndExactModuleCategories §§0.1, 0.4–0.5.
+Assume 1.4's factorizability, 2.3's ribbon pivot and 3.2's Γ=⟨cᵢ⟩ endpoint. By 2.2 identify every topologizing tensor full subcategory with either Vec or Rep_fd(U). For finite tensor categories A and B, prove that the Deligne factor functor X↦X⊠𝟙_B is an exact fully faithful tensor functor whose essential image is closed under finite sums, subquotients and both duals. Prove that under an equivalence C≃A⊠B this image is neither Vec nor C when A and B are nontrivial. Hence a nontrivial decomposition of Rep_fd(U) into nondegenerate ribbon factors supplies a proper nontrivial actual tensor inclusion, contradicting that correspondence. Record its dimension through the finite Hopf fibre functor and its inverse-braiding version. The conclusion concerns nondegenerate ribbon finite categories and does not need fusion or a simple-object S-matrix.
+Source: Z Corollaries 4.10 and 4.15; the finite Deligne factor-embedding argument is a construction target here.
+*Needs:* §§1.4, 2.2–2.3, 3.2; HopfCentralQuotients §0.3; FiniteTensorAndExactModuleCategories §§0.1, 0.4–0.5.
 
 ## Layer 4: the full H(ω,n) construction
 
@@ -128,7 +128,7 @@ Source: Z Example 2.13 with (2.8)–(2.9), and Example 2.16; negative coefficien
 
 ### 4.3 Full Hopf presentation, basis and R
 
-Construct H(ω,n)=U for 4.1's reduced datum and ℓᵢ=1. Include all group, conjugation, mixed, positive and negative relations, counit and antipode, and prove the ordered āᵖb̄ᑫc̄ʳaⁱbʲcᵏg basis with all six exponents in [0,N) and g∈Γ. Prove dimension N⁸, G(H)=Γ, the full skew-primitive profile, and the coordinate double-quotient Hopf isomorphism retaining the original Γ inclusion. Construct R from the complete dual basis and graph quotient, with its actual inverse-flip native comparison. A scalar determinant check does not replace the construction of this Hopf/R object. `Suggested.lean` gives the generators `HGen`, the relations `HRel` and the dimension statement `finrank_hOmega`.
+Construct H(ω,n)=U for 4.1's reduced datum and ℓᵢ=1. Include all group, conjugation, mixed, positive and negative relations, counit and antipode, and prove the ordered āᵖb̄ᑫc̄ʳaⁱbʲcᵏg basis with all six exponents in [0,N) and g∈Γ. Prove dimension N⁸, G(H)=Γ, the full skew-primitive profile, and the coordinate double-quotient Hopf isomorphism retaining the original Γ inclusion. Construct R from the complete dual basis and graph quotient, with its actual inverse-flip native comparison. A scalar determinant check does not replace the construction of this Hopf/R object. `Suggested.lean` gives the generators `HGen`, the relations `HRel` and the dimension statement `finrank_hOmega`; its helpers `hQ`, `hG`, `hV`, `hW`, `hB`, `hB'` and `hPaired` record the exponent matrix, generator images, positive and negative root vectors and the elements fᵢgᵢ.
 Source: Z Example 2.16, Theorem 2.15 and Corollary 4.7.
 *Needs:* §§0.2–0.3, 1.1–1.4, 2.1, 4.1–4.2; Mathlib finite bases and Hopf quotient maps.
 
@@ -150,6 +150,8 @@ Source: Z Corollaries 4.7 and 4.15; explicit pivot and all quotient hypotheses p
 
 This roadmap owns finite reduced-data linked quotients, their actual finite-character double comparison, full primitive profile, guarded quotient rigidity and the complete H(ω,n) prime ribbon construction. The suppliers own general Nichols/root theory, coradicals, ordinary finite doubles and generic central quotient/ribbon theory. No supplier theorem is respecified merely under a new name.
 
+General finite nonsemisimple centralizer theory and the equivalence between this factor-decomposition notion of prime and the topologizing-subcategory notion of Z Definition 2.4 belong to BraidedFusionAndModularData Layer 5; neither is imported into §3.3.
+
 K(α,n), the all-small-quantum-group tensor non-equivalence statement and the comparison with Laugwitz–Walton's four-ribbon family are outside this roadmap. The printed K matrix and its named root expressions require a separate complete Nichols computation. The general repeated-signed-character quotient problem, arbitrary reduced-datum double realization without the character-graph hypothesis, nonprincipal lifting classification and positive-characteristic analogues are also outside its scope. No excluded subject is implicit final-layer work.
 
 ## Exact supplier contracts
@@ -170,13 +172,13 @@ The former's 0.1–0.2, 1.1, 2.1–2.2 and 3.1–3.2 supply finite representatio
 
 Sections 4.2 and 5.4 supply Hopf convolution twists, Yetter–Drinfeld modules and bosonization. Sections 6.1–6.3 supply finite coefficient-subalgebra and quotient comparisons. Here 2.2 explicitly dualizes to finite left module categories and their embedded subcategories.
 
-### From BraidedFusionAndModularData and FiniteTensorAndExactModuleCategories
+### From FiniteTensorAndExactModuleCategories
 
-The former's 5.1, 5.6–5.7 supply finite topologizing tensor subcategories and nondegenerate ribbon factor inclusions. The latter's 0.1, 0.4 and 0.5 supply finite algebra models, finite Deligne products and finite tensor Frobenius–Perron dimension. No fusion hypothesis is imported into the prime theorem here.
+Sections 0.1, 0.4 and 0.5 supply finite algebra models, finite Deligne products and finite tensor Frobenius–Perron dimension. Section 3.3 proves the exact fully faithful Deligne factor embedding and its topologizing essential image from this product structure. No fusion hypothesis is imported into the prime theorem here.
 
 ### From Mathlib and Tau Ceti
 
-Adopt HopfAlgebra, Ideal.IsHopfIdeal, native Hopf quotient and skewPrimitive carriers, group/monoid algebras, TensorProduct, finite bases, Representation, character homomorphisms, IsPrimitiveRoot, ZMod and matrices. Suggested.lean states the dimension of H(ω,n) on its presentation by Mathlib's `FreeAlgebra` and `RingQuot`, and names the headline theorems that lack a carrier at the pins. There is no placeholder Prop standing for an unstated axiom.
+Adopt `HopfAlgebra`, `Ideal.IsHopfIdeal`, native Hopf quotients and `Coalgebra.IsSkewPrimitiveElem`, group and monoid algebras, `TensorProduct`, finite bases, `Representation`, character homomorphisms, `IsPrimitiveRoot`, `ZMod` and matrices. Suggested.lean states the dimension of H(ω,n) on its presentation by Mathlib's `FreeAlgebra` and `RingQuot`, and names the headline theorems that lack a carrier at the pins. There is no placeholder Prop standing for an unstated axiom.
 
 ## References
 
