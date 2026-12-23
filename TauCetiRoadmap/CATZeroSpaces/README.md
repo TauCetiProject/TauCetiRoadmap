@@ -591,6 +591,53 @@ Route.
 `TauCeti.isGeodesicSegment_lineMap`, `TauCeti.IsGeodesicSegment.comp_isometry`; Mathlib
 `Continuous.exists_forall_le`.
 
+### 5.3 Rigidity across two half-spaces
+
+Prove `dist_eq_norm_of_halfSpaces`: let `X` be a pseudometric space with the CN inequality at
+every fraction, that is `d(m, z)² ≤ (1 − t) d(a, z)² + t d(b, z)² − t(1 − t) d(a, b)²` for every
+`z` whenever `t ∈ [0, 1]`, `d(a, m) = t d(a, b)` and `d(m, b) = (1 − t) d(a, b)`. Let `E` be a real
+inner product space, `k : E → ℝ` continuous and `f : E → X` with `d(f x, f y) = ‖x − y‖` whenever
+`k x ≥ 0` and `k y ≥ 0`, whenever `k x ≤ 0` and `k y ≤ 0`, and for one pair `a, b` with
+`k a > 0 > k b`. Then `d(f x, f y) = ‖x − y‖` whenever `k x ≥ 0 ≥ k y`. (Proved here.)
+
+Every CAT(0) pseudometric space has the CN inequality at every fraction. If `m` is at fraction `t`
+between `a` and `b` and `γ` is a geodesic segment from `a` to `b`, then
+`TauCeti.IsGeodesicSegment.dist_sq_le` at the point `m` gives
+`d(m, γ t)² ≤ (1 − t) t² d(a, b)² + t (1 − t)² d(a, b)² − t(1 − t) d(a, b)² = 0`, so `m` has the
+distances of `γ t`, and the inequality at `γ t` is `TauCeti.IsGeodesicSegment.dist_sq_le` again.
+
+Route.
+
+- `≤`: `k` vanishes at a point `w` of the segment from `x` to `y` (`intermediate_value_Icc` along
+  `AffineMap.lineMap x y`), and `d(f x, f y) ≤ d(f x, f w) + d(f w, f y) = ‖x − w‖ + ‖w − y‖`,
+  which is `‖x − y‖`.
+- `≥` for `x` with `k x ≥ 0` against `b`: for `s > 1` close to `1`, the point `y = x + s(a − x)` is
+  close to `a`, so `k y > 0`, and `a = (1 − t) x + t y` with `t = 1/s ∈ (0, 1)`. The three points
+  `x, a, y` lie in `{k ≥ 0}`, so `f a` is at fraction `t` between `f x` and `f y`. The CN
+  inequality at `z = f b`, with `d(f a, f b) = ‖a − b‖`, `d(f y, f b) ≤ ‖y − b‖` (the first step)
+  and the Euclidean identity `‖a − b‖² = (1 − t)‖x − b‖² + t‖y − b‖² − t(1 − t)‖x − y‖²`, gives
+  `(1 − t) ‖x − b‖² ≤ (1 − t) d(f x, f b)²`.
+- `≥` for `x` with `k x ≥ 0` and `y` with `k y ≤ 0`: the same argument with the half-spaces
+  exchanged, `b` taking the place of `a` and the pair `(x, b)` of the second step that of the
+  cross pair: for `s > 1` close to `1`, `y′ = y + s(b − y)` has `k y′ < 0`, `f b` is at fraction
+  `1/s` between `f y` and `f y′`, and the CN inequality at `z = f x` gives
+  `d(f y, f x) ≥ ‖y − x‖`.
+
+**Checks.**
+
+- The CN hypothesis is needed: in `ℝ²` with the `ℓ¹` distance, `f τ = (τ, 0)` for `τ ≥ 0`,
+  `(0, −τ)` for `−1 ≤ τ ≤ 0` and `(−1 − τ, 1)` for `τ ≤ −1`, with `k τ = τ`, preserves distances on
+  both half-lines and at the pair `(1, −1)`, but `d(f 2, f (−3)) = d((2, 0), (2, 1)) = 1` against
+  `|2 − (−3)| = 5`.
+- The cross pair is needed: on a tripod with centre `o`, the map sending `τ` to the point at
+  distance `|τ|` from `o` on one leg preserves distances on both half-lines and sends `1` and `−1`
+  to one point, at distance `0` against `2`.
+- In `ℝ²` with `f` the identity and `k` the first coordinate, all hypotheses hold and the
+  conclusion is the Euclidean distance.
+
+*Needs:* Tau Ceti `TauCeti.IsGeodesicSegment.dist_sq_le`; Mathlib `intermediate_value_Icc`,
+`AffineMap.lineMap`.
+
 ### Examples
 
 - In a tree, two geodesic lines at bounded distance agree after a shift (`D = 0`).
@@ -702,6 +749,87 @@ referred to below by their sections.
 the five statements of 7.1–7.4 named above; Tau Ceti `TauCeti.isGeodesicSegment_of_dist_le`;
 Mathlib `Matrix.PosDef.conjTranspose_mul_mul_same`, `cfc_isStrictlyPositive_iff`,
 `Matrix.isStrictlyPositive_iff_posDef`.
+
+### 6.4 Wedges of rays
+
+Prove `wedgeOfRays_properties`: for a nonempty set `ρ`, let `X_ρ` be the wedge of copies of
+`[0, ∞)` indexed by `ρ`, glued at `0`: the vertex and the points `(δ, r)` with `δ ∈ ρ` and
+`r > 0`, where `(δ, r)` is at distance `r` from the vertex, `|r − r′|` from `(δ, r′)` and `r + r′`
+from `(δ′, r′)` for `δ′ ≠ δ`. Then `X_ρ` is complete, geodesic and satisfies the four-point
+condition, so it is a complete real tree (ContinuumRandomTrees §1.3), and it is CAT(0). If `ρ` has
+at least two elements, any two points of `X_ρ` lie on the image of a geodesic line `c : ℝ → X_ρ`
+with `c 0` the vertex. In Lean `X_ρ` is `wedgeOfRays ρ`, the union of the coordinate half-axes
+`{r · e_δ : r ≥ 0}` of `ℓ¹(ρ)` (Mathlib `lp`), which carries this distance. (Proved here.)
+
+Route.
+
+- *Geodesic and complete.* Two points on one ray are joined along it, and points on two rays
+  through the vertex. A Cauchy sequence whose radii tend to `0` converges to the vertex; otherwise
+  its terms are eventually on one ray, since points on two different rays are at distance at least
+  the larger radius, and that ray is isometric to `[0, ∞)`.
+- *The four-point condition.* With `(x | y)` the Gromov product at the vertex (Mathlib
+  `Metric.gromovProduct`), equal to `min(r, r′)` for two points on one ray and to `0` across,
+  `d(x, y) = r + r′ − 2 (x | y)`. For four points, of the three sums `(x | y) + (z | w)` over the
+  pairings the two smallest are equal, by cases on the rays that carry the points; this is the
+  four-point condition.
+- *CAT(0).* A geodesic space with the four-point condition is CAT(0), by the remark in the
+  Examples of Layer 1: at a metric midpoint `m` of `x, y` it gives
+  `d(z, m) ≤ max(d(z, x), d(z, y)) − d(x, y)/2`, and squaring gives the CN inequality by the
+  triangle inequality.
+- *Lines.* For two points take their rays, completed by another ray when they agree or a point is
+  the vertex, and parametrize the union of the two rays by signed radius.
+
+**Checks.**
+
+- One ray: for `ρ` a single element, `X_ρ` is `[0, ∞)`, which contains no isometric image of `ℝ`;
+  the last clause needs two elements.
+- Four rays: the four points at radius `1` on four rays have all three pairing sums
+  `d(x, y) + d(z, w)` equal to `4`, so the four-point condition holds with equality.
+- A tripod: with legs of length `1` to `x, y, z`, the vertex is the midpoint of `x` and `y`, and
+  the CN inequality at `z` reads `1 ≤ (4 + 4)/2 − 4/4 = 3`.
+
+*Needs:* the remark on the four-point condition in the Examples of Layer 1; ContinuumRandomTrees
+§§1.1 and 1.3; Tau Ceti `TauCeti.IsCATZeroSpace`, `TauCeti.IsGeodesicSpace`; Mathlib `lp`,
+`Metric.gromovProduct`, `Isometry`.
+
+### 6.5 Finite-support ℓ² products
+
+Prove `exists_pseudoMetricSpace_withLp_dfinsupp`: let `(X_i, o_i)`, `i ∈ I`, be pointed
+pseudometric spaces, and `X` the set of families `(x_i)` with `x_i = o_i` for all but finitely
+many `i`, with `d(x, y)² = Σ_i d(x_i, y_i)²`. Then `X` is a pseudometric space, a metric space when
+every `X_i` is one, and CAT(0) when every `X_i` is. If in each `X_i` any two points lie in the
+image of a distance-preserving map of a real inner product space sending `0` to `o_i`, the same
+holds in `X` with base point `(o_i)`. In Lean the base points are the zeros of `Zero` instances,
+`X` is `WithLp 2 (Π₀ i, X i)` (Mathlib `DFinsupp`) and its pseudometric structure is asserted to
+exist; for copies of one space `Y`, `X` is Mathlib's `ℓ²` space `WithLp 2 (I →₀ Y)`, with the
+distance of `Finsupp.dist_def`. (Proved here.)
+
+Route.
+
+- For finite `J ⊆ I` the families equal to `o_i` off `J` form a subset isometric to the `ℓ²`
+  product of the `X_i`, `i ∈ J` (Mathlib `PiLp`, `PiLp.dist_eq_sum`), CAT(0) when every `X_i` is,
+  by 6.1 and induction on `|J|`. Any three families lie
+  in one such subset, so the triangle inequality holds and `X` is a pseudometric space; a family at
+  distance `0` from another agrees with it at every `i` when the `X_i` are metric spaces.
+- Finitely many families lie in one such subset. A geodesic segment of the subset is one of `X`,
+  and the CN inequality at a metric midpoint `m` of `x, y` against `z` is that of a subset
+  containing `x, y, m` and `z`.
+- For the charts, let `J` be the finite set off which `x` and `y` are at the base points, take
+  maps `g_i : F_i → X_i` through `x_i` and `y_i` for `i ∈ J`, and send `v` in the `ℓ²` sum of the
+  `F_i`, `i ∈ J`, to the family equal to `g_i(v_i)` on `J` and to `o_i` off `J`. By Pythagoras it
+  preserves distances, and it sends `0` to `(o_i)`.
+
+**Checks.**
+
+- Not complete: for `X_i = ℝ`, `o_i = 0` and `I = ℕ`, `X` is the space of finitely supported
+  sequences with the `ℓ²` distance, CAT(0) and not complete: the partial sums of
+  `Σ_n 2^(−n) e_n` form a Cauchy sequence with no limit in it.
+- `ℓ²` and not `ℓ¹`: the sum of the distances in place of the root of the sum of their squares is
+  not CAT(0) (6.1, Checks).
+- One factor: for `I` a single point, `X` is `X_i`.
+
+*Needs:* 6.1; Tau Ceti `TauCeti.IsCATZeroSpace`; Mathlib `DFinsupp`, `PiLp`, `PiLp.dist_eq_sum`,
+`Finsupp.dist_def`.
 
 ### Examples
 
