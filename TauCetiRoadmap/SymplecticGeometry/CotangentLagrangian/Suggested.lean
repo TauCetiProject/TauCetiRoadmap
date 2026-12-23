@@ -119,9 +119,9 @@ theorem exists_diffeomorph_opens_cotangent_of_isInvertible_mixedHessian
         (φ z : Cotangent J' Q').2 =
             -mvfderiv J' (fun y ↦ S ((z : Cotangent J Q).1, y)) (φ z : Cotangent J' Q').1) ∧
       TauCeti.SmoothForm.mpullback φ φ.contMDiff
-          (TauCeti.SmoothForm.mpullback (Subtype.val : V → Cotangent J' Q') contMDiff_subtype_val
+          (TauCeti.SmoothForm.mpullback (Subtype.val : V → Cotangent J' Q') contMDiff_subtypeVal
             (canonicalForm J')) =
-        TauCeti.SmoothForm.mpullback (Subtype.val : U → Cotangent J Q) contMDiff_subtype_val
+        TauCeti.SmoothForm.mpullback (Subtype.val : U → Cotangent J Q) contMDiff_subtypeVal
           (canonicalForm J) := by
   sorry
 
@@ -187,8 +187,8 @@ theorem exists_diffeomorph_opens_of_eq_along
     ∃ (U₀ U₁ : Opens M) (φ : U₀ ≃ₘ⟮I, I⟯ U₁),
       (∀ q, ∃ h : i q ∈ U₀, (φ ⟨i q, h⟩ : M) = i q) ∧
       TauCeti.SmoothForm.mpullback φ φ.contMDiff
-          (TauCeti.SmoothForm.mpullback (Subtype.val : U₁ → M) contMDiff_subtype_val σ₁) =
-        TauCeti.SmoothForm.mpullback (Subtype.val : U₀ → M) contMDiff_subtype_val σ₀ := by
+          (TauCeti.SmoothForm.mpullback (Subtype.val : U₁ → M) contMDiff_subtypeVal σ₁) =
+        TauCeti.SmoothForm.mpullback (Subtype.val : U₀ → M) contMDiff_subtypeVal σ₀ := by
   sorry
 
 open TopologicalSpace Topology in
@@ -206,8 +206,8 @@ theorem exists_diffeomorph_opens_of_mpullback_eq
     ∃ (U₀ U₁ : Opens M) (φ : U₀ ≃ₘ⟮I, I⟯ U₁),
       (∀ᶠ q in 𝓝 q₀, ∃ h : i q ∈ U₀, (φ ⟨i q, h⟩ : M) = i q) ∧
       TauCeti.SmoothForm.mpullback φ φ.contMDiff
-          (TauCeti.SmoothForm.mpullback (Subtype.val : U₁ → M) contMDiff_subtype_val σ₁) =
-        TauCeti.SmoothForm.mpullback (Subtype.val : U₀ → M) contMDiff_subtype_val σ₀ := by
+          (TauCeti.SmoothForm.mpullback (Subtype.val : U₁ → M) contMDiff_subtypeVal σ₁) =
+        TauCeti.SmoothForm.mpullback (Subtype.val : U₀ → M) contMDiff_subtypeVal σ₀ := by
   sorry
 
 open TopologicalSpace in
@@ -246,8 +246,8 @@ theorem exists_diffeomorph_opens_mfderiv_eq
         mfderiv I I' (fun x : U ↦ (Φ x : N)) ⟨i q, h⟩ =
           (A q : TangentSpace I (i q) →L[ℝ] TangentSpace I' (j (f q)))) ∧
       TauCeti.SmoothForm.mpullback Φ Φ.contMDiff
-          (TauCeti.SmoothForm.mpullback (Subtype.val : V → N) contMDiff_subtype_val τ) =
-        TauCeti.SmoothForm.mpullback (Subtype.val : U → M) contMDiff_subtype_val σ := by
+          (TauCeti.SmoothForm.mpullback (Subtype.val : V → N) contMDiff_subtypeVal τ) =
+        TauCeti.SmoothForm.mpullback (Subtype.val : U → M) contMDiff_subtypeVal σ := by
   sorry
 
 open TopologicalSpace in
@@ -264,9 +264,9 @@ theorem exists_diffeomorph_opens_cotangent_of_isLagrangianEmbedding
       (∀ q, ∃ h : i q ∈ U,
         (φ ⟨i q, h⟩ : Cotangent J Q) = Bundle.TotalSpace.mk' (F →L[ℝ] ℝ) q 0) ∧
       TauCeti.SmoothForm.mpullback φ φ.contMDiff
-          (TauCeti.SmoothForm.mpullback (Subtype.val : V → Cotangent J Q) contMDiff_subtype_val
+          (TauCeti.SmoothForm.mpullback (Subtype.val : V → Cotangent J Q) contMDiff_subtypeVal
             (canonicalForm J)) =
-        TauCeti.SmoothForm.mpullback (Subtype.val : U → M) contMDiff_subtype_val σ := by
+        TauCeti.SmoothForm.mpullback (Subtype.val : U → M) contMDiff_subtypeVal σ := by
   sorry
 
 open TopologicalSpace in
@@ -292,8 +292,8 @@ theorem exists_diffeomorph_opens_of_isCoisotropicMap
     ∃ (U : Opens M) (V : Opens N) (φ : U ≃ₘ⟮I, I'⟯ V),
       (∀ q, ∃ h : i q ∈ U, (φ ⟨i q, h⟩ : N) = j q) ∧
       TauCeti.SmoothForm.mpullback φ φ.contMDiff
-          (TauCeti.SmoothForm.mpullback (Subtype.val : V → N) contMDiff_subtype_val τ) =
-        TauCeti.SmoothForm.mpullback (Subtype.val : U → M) contMDiff_subtype_val σ := by
+          (TauCeti.SmoothForm.mpullback (Subtype.val : V → N) contMDiff_subtypeVal τ) =
+        TauCeti.SmoothForm.mpullback (Subtype.val : U → M) contMDiff_subtypeVal σ := by
   sorry
 
 end TauCetiRoadmap.SymplecticGeometry

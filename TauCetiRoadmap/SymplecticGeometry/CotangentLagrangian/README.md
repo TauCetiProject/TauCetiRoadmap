@@ -674,52 +674,6 @@ Apply the generic theorems of LieGroups Layer 9 to the groups of §2.1.
 **Checks.**
 - For n = 1, −I = realify(−1) lies in U(1), as item 1 uses.
 
-### 2.5 Linear Lagrangians and the Maslov signature cocycle
-
-For a finite-dimensional rational or real vector space with a
-nondegenerate alternating bilinear form ω, define symplectic orthogonal
-subspaces and Lagrangians λ=λ⊥. Develop dimension, symplectic-isomorphism
-transport, orthogonal direct sum and reversal-of-form lemmas. Use the
-native alternating/bilinear form API; compare rational forms and their
-real scalar extensions. Degenerate restrictions are permitted and their
-radicals are retained in the construction below.
-
-For Lagrangians λ₁,λ₂,λ₃ put W=(λ₁+λ₂)∩λ₃. For a=a₁+a₂ and b=b₁+b₂
-with a_j,b_j∈λ_j, construct the well-defined symmetric bilinear form
-
-    B(a,b)=ω(a₂,b₁).
-
-Prove decomposition independence and symmetry, construct its radical
-quotient and its quadratic form, and define μ(λ₁,λ₂,λ₃) as the integer
-sigPos−sigNeg after realification. Prove invariance under symplectic
-isomorphisms, odd-permutation sign change, vanishing when two Lagrangians
-coincide, orientation reversal and direct-sum additivity. Establish
-
-    μ(L₁,L₂,L₃)−μ(L₀,L₂,L₃)+μ(L₀,L₁,L₃)−μ(L₀,L₁,L₂)=0.
-
-Give the proof by comparing the actual symmetric forms modulo radicals;
-the four-term identity is not a field postulated for an arbitrary integer
-function. For a symplectic group action and fixed L, define
-c(f,g)=μ(L,fL,fgL) and prove c(fg,h)+c(f,g)=c(g,h)+c(f,gh), with
-c(1,g)=c(g,1)=0. Compare with Mathlib's groupCohomology.IsCocycle₂
-for the trivial action on ℤ and the reversed-order Wall convention. Construct the central extension,
-its identities/inverses and change-of-base-Lagrangian isomorphisms from
-this cocycle. Prove the signature comparison for rational scalar
-extension using Sylvester inertia, including degenerate forms.
-
-*Needs:* Mathlib finite-dimensional bilinear and alternating forms,
-submodule sums/intersections, quotient bilinear forms, quadratic forms,
-QuadraticForm.sigPos, QuadraticForm.sigNeg and groupCohomology.IsCocycle₂.
-
-**Check.** In ℝ² with ω((x,y),(x′,y′))=xy′−yx′, take L₁=span(e₁),
-L₂=span(e₂), L₃=span(e₁+e₂). The displayed form on L₃ has value −1 on
-e₁+e₂, hence μ(L₁,L₂,L₃)=−1. The opposite decomposition order would
-incorrectly give +1. Equal Lagrangians give zero even when W is nonzero.
-
-Source: Gilmer–Masbaum, arXiv:0912.4706v3, the finite-dimensional Maslov
-definition; Andersen–Ueno's Wall composition convention is compared by
-reversing the ordered triple, not silently substituted.
-
 ### Examples
 
 - The zero section, the graphs of closed one-forms and the conormal bundles of submanifolds are
@@ -998,8 +952,6 @@ implicit function theorem, `AddCircle` with its measure and compactness, and fin
 recurrence. Within the layer, §3.1 needs §3.0a; §3.0 is independent of both. Nothing here depends on
 the other roadmaps of the family.
 
-<a id="c4-relative-symplectic-germs"></a>
-
 ## Layer 4: relative symplectic germs
 
 Neighbourhood theorems identify precisely which data determine a symplectic germ along a
@@ -1026,7 +978,7 @@ of η is a stronger hypothesis that also gives the primitive with zero first jet
 coordinate-box case is Tau Ceti's, on an open convex subset of a product E × N of normed spaces
 that is stable under scaling the normal coordinate by t ∈ [0, 1]: the fibre-scaling operator
 `TauCeti.fiberwisePoincareHomotopy` vanishes as a full ambient tensor at every point (q, 0)
-(`TauCeti.fiberwisePoincareHomotopy_zeroSection`), its differential is η − r*η for a closed C¹
+(`TauCeti.fiberwisePoincareHomotopy_zeroSection`), its differential is η − r*(i*η) for a closed C¹
 form η (`Convex.extDeriv_fiberwisePoincareHomotopy`), and it gives a C^r primitive of a closed C^r
 form η, 1 ≤ r ≤ ∞, with i*η = 0 (`Convex.exists_contDiffOn_relative_primitive`); the target is
 their transport to a tube on a manifold. Build the relative, parameter-preserving version for
@@ -1585,8 +1537,6 @@ and the Galois correspondence of covers; used in §2.2.
 CG1: the contact predicate on cooriented one-forms, used for the two signed cosphere forms of §2.2.
 
 ## References
-
-- Gilmer–Masbaum, [Maslov index, Lagrangians, Mapping Class Groups and TQFT](https://arxiv.org/abs/0912.4706v3), finite-dimensional Maslov form and signature convention (§2.5).
 
 - A. Cannas da Silva, [*Lectures on Symplectic Geometry*](https://people.math.ethz.ch/~acannas/Papers/lsg.pdf),
   §§2–8 (cotangent forms, Lagrangians, Darboux–Moser–Weinstein), §11 (contact example); in

@@ -3,13 +3,16 @@ module
 import Mathlib
 
 /-!
-# Modular functors and anomaly reconstruction: suggested signatures
+# Modular functors and anomaly reconstruction: target signatures
 
-The roadmap is README.md; this file is not the roadmap. These prototypes
-are aids, never an exhaustive checklist, and README.md is definitive.
-They state the native scalar/signature and fusion-character interfaces
-that can already be expressed at the pinned Mathlib. Their admitted
-proofs do not constitute mathematical implementation or source verification.
+The roadmap is README.md; this file is not the roadmap. The headline
+surface-category, modular-functor, weighted-TQFT and genus-zero
+reconstruction theorems are not yet statable at the pins because their
+geometric and categorical carriers are not present. README.md is definitive.
+The declarations below are proved sanity checks of the scalar/signature and
+fusion-character conventions that can already be expressed at the pinned
+Mathlib; they do not constitute the missing mathematical implementation or
+source verification.
 
 The full surface category, sewing functor, relative ribbon-graph bordism
 maps and perfect duality of README.md require the actual topology and
@@ -37,7 +40,7 @@ def signedSignature {E : Type*} [AddCommGroup E] [Module ℝ E]
 theorem signedSignature_neg {E : Type*} [AddCommGroup E] [Module ℝ E]
     [FiniteDimensional ℝ E] (Q : QuadraticForm ℝ E) :
     signedSignature (-Q) = -signedSignature Q := by
-  sorry
+  simp [signedSignature]
 
 section Scalars
 
@@ -51,7 +54,7 @@ def weightedScalar (κ : Kˣ) (n : ℤ) (v : K) : K :=
 theorem weightedScalar_add (κ : Kˣ) (m n : ℤ) (v : K) :
     weightedScalar κ (m + n) v =
       weightedScalar κ m (weightedScalar κ n v) := by
-  sorry
+  simp [weightedScalar, zpow_add, mul_assoc]
 
 /-- README 3.2: outgoing normalization on a handle-index summand. -/
 def handleFactor (D : Kˣ) (d : I → Kˣ) (g : ℕ) (a : Fin g → I) : Kˣ :=
@@ -60,7 +63,7 @@ def handleFactor (D : Kˣ) (d : I → Kˣ) (g : ℕ) (a : Fin g → I) : Kˣ :=
 /-- At genus zero the outgoing handle correction is D, not D⁻¹. -/
 theorem handleFactor_zero (D : Kˣ) (d : I → Kˣ) (a : Fin 0 → I) :
     handleFactor D d 0 a = D := by
-  sorry
+  simp [handleFactor]
 
 /-- README 4.2: the actual i-block sewing correction in the source's gauge. -/
 def sewingGauge (dual : I → I) (α f : I → Kˣ) (i : I) : Kˣ :=
@@ -71,13 +74,17 @@ theorem sewingGauge_dual (dual : I → I) (hdual : Function.Involutive dual)
     (α f : I → Kˣ)
     (hroot : ∀ i, (α i * α (dual i)) ^ 2 * f i * f (dual i) = 1) (i : I) :
     sewingGauge dual α f i * sewingGauge dual α f (dual i) = 1 := by
-  sorry
+  rw [sewingGauge, sewingGauge, hdual i, ← mul_inv]
+  have hproduct :
+      (α i * α (dual i) * f i) * (α (dual i) * α i * f (dual i)) = 1 := by
+    simpa [pow_two, mul_assoc, mul_left_comm, mul_comm] using hroot i
+  rw [hproduct, inv_one]
 
 /-- The stronger compatible choice produces strict sewing, not just quasi-isomorphism. -/
 theorem sewingGauge_strict (dual : I → I) (α f : I → Kˣ)
     (hroot : ∀ i, α i * α (dual i) = (f i)⁻¹) (i : I) :
     sewingGauge dual α f i = 1 := by
-  sorry
+  simp [sewingGauge, hroot]
 
 end Scalars
 
@@ -100,8 +107,14 @@ def FusionLabelCharacter.mul {dual : I → I} {X : I → C}
     (χ ψ : FusionLabelCharacter (K := K) dual X) :
     FusionLabelCharacter (K := K) dual X :=
   { toFun := fun i ↦ χ.toFun i * ψ.toFun i
-    dual_mul := by sorry
-    triple_mul := by sorry }
+    dual_mul := fun i ↦ by
+      rw [mul_mul_mul_comm, χ.dual_mul, ψ.dual_mul, mul_one]
+    triple_mul := fun i j l h ↦ by
+      rw [show (χ.toFun i * ψ.toFun i) * (χ.toFun j * ψ.toFun j) *
+          (χ.toFun l * ψ.toFun l) =
+          (χ.toFun i * χ.toFun j * χ.toFun l) *
+            (ψ.toFun i * ψ.toFun j * ψ.toFun l) by ac_rfl,
+        χ.triple_mul i j l h, ψ.triple_mul i j l h, one_mul] }
 
 end Characters
 
