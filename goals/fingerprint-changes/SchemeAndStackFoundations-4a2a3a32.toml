@@ -1,7 +1,7 @@
 [[section]]
 key = "SchemeAndStackFoundations.1.8"
 from_fp = "2c33fa80674d"
-to_fp = "ea232febe830"
+to_fp = "e56f8785691b"
 fp_rule = 1
 kind = "strengthened"
-note = "fibre products of algebraic spaces are Mathlib's pullbacks in the full subcategory in place of three wrapper declarations; the section now requires the closure under fibre products as an instance and states the base-change theorem for the second projection of every pullback square"
+note = "fibre products of algebraic spaces are Mathlib's pullbacks in the full subcategory in place of three wrapper declarations; the section now requires the closure under fibre products as an instance, on Tau Ceti's IsAlgebraicSpace, and states the base-change theorem for the second projection of every pullback square"
