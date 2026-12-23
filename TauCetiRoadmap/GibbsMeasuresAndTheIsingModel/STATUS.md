@@ -1,0 +1,40 @@
+<!--tauceti-status:v1 {"roadmap":"GibbsMeasuresAndTheIsingModel","to_sha":"a6aa384582d87000366d08332f0d2562829cbe9d","ts":"2026-12-22T20:08:48Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"prose target only: the Gibbs measures as the closed convex hull of limits of finite-volume kernels","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","remaining":"4.3: uniqueness iff μ⁺ = μ⁻ iff equal magnetizations, and monotonicity and right-continuity of the magnetization in h","state":"partial"},{"id":"Layer 5","remaining":"5.2 Peierls' estimate and spontaneous magnetization in d = 2, and the bound β_c(2) ≤ 0.88","state":"partial"}],"readme_sha":"980d1aa38f37343823cd41e6bcd6ae494c2f320aa65c0e2c42117cd35acffaad","roadmap":"GibbsMeasuresAndTheIsingModel","to_sha":"a6aa384582d87000366d08332f0d2562829cbe9d"}-->
+# Status: GibbsMeasuresAndTheIsingModel
+
+This file documents the status of the GibbsMeasuresAndTheIsingModel roadmap up until `a6aa384` (2026-12-22T20:08:48Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The general theory is complete: extremal Gibbs measures (Layer 1), existence and Gibbsian specifications (Layer 2) and both uniqueness criteria (Layer 3). The Ising model has its finite-volume monotonicity and its plus and minus states. The phase diagram has uniqueness in one dimension and at high temperature, and the critical inverse temperature with its lower bounds. Not begun: the uniqueness criterion through the magnetization (4.3), Peierls' argument and the bound `β_c(2) ≤ 0.88`.
+
+### Named results
+
+- **The plus state is an extremal, ergodic Gibbs measure** — for `β ≥ 0` the plus kernels converge along every exhaustion of `ℤ^d` to a translation-invariant Gibbs measure. It [is extremal](https://taucetiproject.org/docs/TauCeti/Probability/Gibbs/Ising/PlusState.html#TauCeti.IsPlusState.mem_extremePoints_gibbsMeasures), ergodic for `d ≥ 1`, and with the minus state it [brackets every Ising Gibbs measure](https://taucetiproject.org/docs/TauCeti/Probability/Gibbs/Ising/PlusState.html#TauCeti.IsIsingGibbs.integral_between) on nondecreasing local functions ([`exists_isPlusState`](https://taucetiproject.org/docs/TauCeti/Probability/Gibbs/Ising/PlusState.html#TauCeti.exists_isPlusState)).
+- **Uniqueness in one dimension** — on `ℤ`, an absolutely summable potential with a uniformly bounded boundary interaction has exactly one Gibbs measure, as in Friedli–Velenik's Theorem 6.40 ([`existsUnique_isGibbs_of_boundary_bounded_int`](https://taucetiproject.org/docs/TauCeti/Probability/Gibbs/Potential/Boundary.html#TauCeti.Potential.existsUnique_isGibbs_of_boundary_bounded_int)). Hence the one-dimensional Ising model has [a unique Gibbs measure at every real `β` and `h`](https://taucetiproject.org/docs/TauCeti/Probability/Gibbs/Ising/OneDimension.html#TauCeti.existsUnique_isIsingGibbs_one).
+- **High-temperature uniqueness for the Ising model** — if `2d tanh|β| < 1`, there is exactly one Gibbs measure on `ℤ^d` for every field `h` ([`existsUnique_isIsingGibbs_of_tanh`](https://taucetiproject.org/docs/TauCeti/Probability/Gibbs/Ising/HighTemperature.html#TauCeti.existsUnique_isIsingGibbs_of_tanh)).
+- **Dobrushin's uniqueness theorem** — a quasilocal specification on the full shift with `sup_i ∑_j c_ij < 1` has exactly one Gibbs measure ([`existsUnique_isGibbs_of_dobrushin`](https://taucetiproject.org/docs/TauCeti/Probability/Gibbs/Dobrushin.html#TauCeti.Specification.existsUnique_isGibbs_of_dobrushin)).
+- **Extremal means tail-trivial** — a Gibbs measure is extreme exactly when every tail event has measure 0 or 1. This underlies the extremal decomposition and the ergodicity of the plus state ([`mem_extremePoints_gibbsMeasures_iff_measure_eq_zero_or_one`](https://taucetiproject.org/docs/TauCeti/Probability/Gibbs/Tail.html#TauCeti.Specification.mem_extremePoints_gibbsMeasures_iff_measure_eq_zero_or_one)).
+
+### Notable definitions and infrastructure
+
+- **The Gibbsian specification of a potential** — the finite-volume Gibbs distributions of an absolutely summable potential form a quasilocal specification. Through it every abstract theorem applies to concrete models, and for an invariant potential it is [equivariant](https://taucetiproject.org/docs/TauCeti/Probability/Gibbs/Potential/Specification.html#TauCeti.Potential.isEquivariant_gibbsSpecification) ([`gibbsSpecification`](https://taucetiproject.org/docs/TauCeti/Probability/Gibbs/Potential/Specification.html#TauCeti.Potential.gibbsSpecification)).
+- **The Ising potential and its FKG inequality** — the nearest-neighbour potential on `ℤ^d` is submodular for `β ≥ 0`. This gives [FKG](https://taucetiproject.org/docs/TauCeti/Probability/Gibbs/Ising/Basic.html#TauCeti.isingKernel_fkg) and the monotonicity in boundary condition and volume that the plus state is built from ([`isingPotential`](https://taucetiproject.org/docs/TauCeti/Probability/Gibbs/Ising/Basic.html#TauCeti.isingPotential)).
+- **The critical inverse temperature** — the supremum in `[0, ∞]` of the `β ≥ 0` with a unique zero-field Gibbs measure. It is proved positive in every dimension and infinite in dimension one ([`isingCriticalBeta`](https://taucetiproject.org/docs/TauCeti/Probability/Gibbs/Ising/CriticalBeta.html#TauCeti.isingCriticalBeta)).
+
+### Roadmap coverage
+
+- **Layers 1, 2 and 3 are done.** Layer 3 gained section 3.2: both the bounded-boundary criterion and the [finite-range corollary on `ℤ`](https://taucetiproject.org/docs/TauCeti/Probability/Gibbs/Potential/Boundary.html#TauCeti.Potential.existsUnique_isGibbs_of_finiteRange_int) are proved, the latter with the roadmap's uniform bound. In Layer 2 one prose target is still unproved: that the Gibbs measures are the closed convex hull of the limits of finite-volume kernels.
+- **Layer 4 is partial.** Sections 4.1 and 4.2 are done. Section 4.2 covers existence, invariance, the spin flip, bracketing, extremality and ergodicity. Nothing from 4.3 has landed: the criterion "unique iff `μ⁺ = μ⁻` iff the magnetizations agree", and the monotonicity and right-continuity of the magnetization in `h`.
+- **Layer 5 is partial.** Section 5.1 is done in both halves. Section 5.3 has the definition, the lower bound from `2d tanh β < 1`, positivity and `β_c(1) = ∞`. Peierls' argument (5.2) and the two-dimensional bound `β_c(2) ≤ 0.88` are missing.
+
+## The frontier
+
+- **The uniqueness criterion (4.3)**: prove that the Ising Gibbs measure is unique exactly when `μ⁺ = μ⁻`, and exactly when `μ⁺(σ_0 = +1) = μ⁻(σ_0 = +1)`. Bracketing and the facts that [the events "all plus on `A`" determine a measure](https://taucetiproject.org/docs/TauCeti/Probability/Gibbs/Ising/Basic.html#TauCeti.measure_ext_of_plusOn) and that the plus state [maximizes their mass](https://taucetiproject.org/docs/TauCeti/Probability/Gibbs/Ising/PlusState.html#TauCeti.IsIsingGibbs.measure_plusOn_le) are in place.
+- **The magnetization in the field (4.3)**: show that `h ↦ μ⁺_h(σ_0 = +1)` is nondecreasing and right-continuous.
+- **Peierls' argument in two dimensions (5.2)**: the contour estimate, the count of surrounding dual cycles, and spontaneous magnetization with non-uniqueness. The cycle input from BernoulliPercolation exists: [a finite cluster is enclosed by a closed dual cycle](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/LatticeGraph/Dual.html#SimpleGraph.exists_isCycle_surrounds_of_finite). Non-uniqueness needs 4.3.
+- **The bound `β_c(2) ≤ 0.88` (5.3)**: this needs Peierls. Once Peierls gives non-uniqueness wherever `δ(β) < 1/2`, the characterisation [`isingCriticalBeta_le_iff`](https://taucetiproject.org/docs/TauCeti/Probability/Gibbs/Ising/CriticalBeta.html#TauCeti.isingCriticalBeta_le_iff) reduces the bound to estimating `δ(β)`.
+- **Gibbs measures as a closed convex hull (Layer 2 prose)**: the Gibbs measures are the closed convex hull of the limits of finite-volume kernels.

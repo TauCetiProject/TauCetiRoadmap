@@ -1,0 +1,44 @@
+<!--tauceti-status:v1 {"roadmap":"ExplicitMultiplicativeFunctions","to_sha":"ec0b2391049c65f769596bc04b3403a83c2e617e","ts":"2026-12-16T01:44:11Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"Euler-product derivatives (0.6), the computational propositions (0.7), the coprime decomposition and weight w_S, the sigma-star equality case and ratio bound","state":"partial"},{"id":"Layer 1","remaining":"MacLeod and Balazard identities, R2*(D) = o(D) and its Chebyshev decomposition, every explicit bound for M (1.2-1.10), coprime variants","state":"partial"},{"id":"Layer 2","remaining":"Ramare's mollified bound, Balazard's conversion theorem, thresholded and decaying bounds, coprime variants, tail of sum mu(d)/d^2","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","remaining":"the midpoint form of 7.1a, all bounds on R(x), the numerical rows of 7.2-7.9","state":"partial"},{"id":"Layer 8","remaining":"mertens_product_explicit, its Riemann-hypothesis form and Axler's refinement, 8.1a-8.3","state":"partial"},{"id":"Layer 9","state":"untouched"}],"readme_sha":"4af4049aac53b02ce459f4e0b713e0afec06e0ce1f063162e6e3576a4d976646","roadmap":"ExplicitMultiplicativeFunctions","to_sha":"ec0b2391049c65f769596bc04b3403a83c2e617e"}-->
+# Status: ExplicitMultiplicativeFunctions
+
+This file documents the status of the ExplicitMultiplicativeFunctions roadmap up until `ec0b239` (2026-12-16T01:44:11Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Most of the foundations are in place. The carriers `M`, `m` and `m̌` exist, along with the harmonic and squarefree remainders, γ₁, the Selberg remainder `R₂*` and a multiplicative `σ*`, and the qualitative and identity-level results at the bottom of Layers 1, 2, 7 and 8 are proved. No numerically explicit bound for `M`, `m` or the Mertens product exists yet, and nothing has begun for `m̌`, character twists, the convolution method, nonnegative multiplicative functions or pointwise bounds.
+
+### Named results
+
+- **Tao's theorem and Gram's bounds**: for every set `S` of primes, the sum of `μ(n)/n` over the `S`-factored `n ≤ x` has absolute value at most `1` ([`abs_moebiusDivSumIn_le_one`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Explicit/MultiplicativeFunctions/Moebius/GramTao.html#TauCeti.abs_moebiusDivSumIn_le_one)). Gram's lower bound `−1 + 2/N ≤ m(N)` is also proved ([`neg_one_add_two_div_le_moebiusDivSum`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Explicit/MultiplicativeFunctions/Moebius/GramTao.html#TauCeti.neg_one_add_two_div_le_moebiusDivSum)).
+- **The Möbius form of the prime number theorem**: `M(x) = o(x)` and `m(x) → 0` ([`moebiusSum_isLittleO`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Explicit/MultiplicativeFunctions/PrimeNumberTheorem.html#TauCeti.moebiusSum_isLittleO)). Both are deduced from `ψ(y) = y + o(y)`, not obtained as limits of explicit bounds.
+- **Selberg's identity**: `μ · log² = μ ⋆ (Λ ⋆ Λ − Λ · log)` ([`coe_moebius_pmul_log_ppow_two`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ArithmeticFunction/VonMangoldt/Selberg.html#ArithmeticFunction.coe_moebius_pmul_log_ppow_two)). Its summed hyperbola decomposition through `R₂*` and `M` ([`sum_moebius_mul_log_sq_eq_sum_selbergRemainder_add_sum_moebiusSum`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Explicit/MultiplicativeFunctions/Moebius/SelbergRemainder.html#TauCeti.sum_moebius_mul_log_sq_eq_sum_selbergRemainder_add_sum_moebiusSum)) is where Ramaré's transfer starts.
+- **The transfer between the Möbius and Liouville sums**: a bound `|M(y)| ≤ εy` gives `|L_λ(x)| ≤ (π²/6)εx + 2x^{3/4}`, and conversely. So `L_λ(x) = o(x)` exactly when `M(x) = o(x)` ([`abs_liouvilleSum_le_of_abs_moebiusSum_le`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Explicit/MultiplicativeFunctions/Liouville.html#TauCeti.abs_liouvilleSum_le_of_abs_moebiusSum_le)).
+- **The Akhilesh–Ramaré harmonic bound**: `Σ_{n ≤ X} 1/n = log X + γ + O*(6/(11X))` for real `X ≥ 1` ([`abs_harmonicRemainder_le`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Harmonic/Remainder.html#TauCeti.abs_harmonicRemainder_le)).
+
+### Notable definitions and infrastructure
+
+- **The three Möbius carriers** at real arguments ([`moebiusSum`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Explicit/MultiplicativeFunctions/Moebius/Basic.html#TauCeti.moebiusSum), [`moebiusDivSum`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Explicit/MultiplicativeFunctions/Moebius/Basic.html#TauCeti.moebiusDivSum), [`moebiusLogSum`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Explicit/MultiplicativeFunctions/Moebius/Basic.html#TauCeti.moebiusLogSum)) are linked by Abel summation and come with restrictions to `S`-factored integers. Every later layer is stated in terms of them.
+- **The Selberg remainder** `R₂*` ([`selbergRemainder`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Explicit/MultiplicativeFunctions/Moebius/SelbergRemainder.html#TauCeti.selbergRemainder)) is the quantity whose explicit bounds Layer 1.5 converts into bounds for `M`.
+- **A multiplicativity criterion from local factors** ([`IsMultiplicative.of_factorization_prod`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ArithmeticFunction/Defs.html#ArithmeticFunction.IsMultiplicative.of_factorization_prod)) proves a function multiplicative once it is written as a product over `p^a ∥ n`. It gave `σ*` its multiplicativity and product formula ([`unitaryDivisorSum_eq_prod`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ArithmeticFunction/UnitaryDivisor/Multiplicative.html#TauCeti.unitaryDivisorSum_eq_prod)).
+
+### Roadmap coverage
+
+- **Layer 0 is partial.** Done: 0.1 except the weighted `M_k(f, x)`; the definitions of 0.2; 0.3 and 0.4. In 0.5, `Q`, `R` and `γ₁` are done, and so is `σ*` with its prime-power values, `σ* ≤ σ`, multiplicativity and product formula. Missing: the equality case of `σ* ≤ σ` and the bound `σ*(n)/n ≤ ∏(1 + 1/p)`; the coprime decomposition through `g_q` and the weight `w_S`; the Laurent comparison for γ₁; 0.6; and every computational proposition of 0.7.
+- **Layers 1, 2, 7 and 8 are partial.**
+  - Layer 1 has Meissel's identity and the identities of 1.5 and 1.6a, but not MacLeod's or Balazard's identities and no explicit bound for `M`.
+  - Layer 2 has 2.1 except Ramaré's mollified form.
+  - Layer 7 has 7.1a except its midpoint form, including `∫_0^x M(√(x/u)) du = 6x/π²` ([`integral_moebiusSum_sqrt_div`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Explicit/MultiplicativeFunctions/Squarefree.html#TauCeti.integral_moebiusSum_sqrt_div)). It also has Dirichlet's fractional-part form of 7.4, `|Δ(x) + 2 Σ_{n ≤ √x} ({x/n} − 1/2)| ≤ 1/2` ([`abs_divisorError_add_two_mul_sum_bernoulliFun_le`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ArithmeticFunction/Sigma/FractionalPart.html#TauCeti.abs_divisorError_add_two_mul_sum_bernoulliFun_le)). There is no bound on `R`, and none of the numerical rows of 7.2–7.9 exist.
+  - Layer 8 has the error-to-product transfer of 8.1 ([`mertens_normalized_product_mem_Ioo`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Mertens/Basic.html#TauCeti.mertens_normalized_product_mem_Ioo)). It also has the identification of the Meissel–Mertens constant, defined as `γ + Σ_p (log(1 − 1/p) + 1/p)`, with `mertensConstant ℚ` ([`mertensConstant_rat`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Mertens/Basic.html#TauCeti.mertensConstant_rat)). Earlier reports listed that identification as missing.
+- **Layers 3, 4, 5, 6 and 9 are untouched.**
+
+## The frontier
+
+- **The rest of 1.5**: still to do are `R₂*(D) = o(D)`, the Chebyshev decomposition of `R₂*`, and the explicit transfer to `M`. That transfer needs 0.7's `RamareTransferComputations`, the `x/4345` bound of 1.3, and prime estimates of the kind ExplicitPrimeCounting proves.
+- **The computational propositions (0.7)**: none is declared yet. Every explicit bound in 1.2–1.5, 2.3, 7.1 and 8.1 takes one of them as a hypothesis.
+- **The explicit Mertens product (8.1)**: the transfer and the identification of `B` are in place. The instance `mertens_product_explicit` is still missing; it needs ExplicitPrimeCounting §4.3 and *MertensProductInitialRangeVerified*. So are the form under the Riemann hypothesis and Axler's refinement.
+- **The squarefree remainder (7.1, 7.1a)**: the midpoint form of `R` and `|R(x)| ≤ √x` remain. The bound needs the tail of `Σ μ(d)/d²` (2.5).
+- **The rest of Layer 0**: the equality case and ratio bound for `σ*`, and the coprime decomposition `m_q(x) = Σ_{a ∣ q^∞} m(x/a)/a` with its weight `w_S`. These are elementary, and 1.6 and 2.4 depend on them.

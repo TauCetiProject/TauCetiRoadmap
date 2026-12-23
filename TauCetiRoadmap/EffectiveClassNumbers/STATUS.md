@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"EffectiveClassNumbers","to_sha":"a6aa384582d87000366d08332f0d2562829cbe9d","ts":"2026-12-22T20:08:48Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"the partial-zeta/Epstein comparison and the reduced-form decomposition of zeta_K(s)/zeta(2s), with the sum bound on nu_n (0.6)","state":"partial"},{"id":"Layer 1","remaining":"Goldfeld's completion, conditions C1-C4, positive Mellin comparison, contour identity, residue, remainder estimates, technical theorem (1.1-1.2, 1.4-1.8)","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","remaining":"everything after 5.1: Hardy functions, Montgomery-Weinberger zeros and exclusion, least inert primes, the cutoff 907 and the sixteen discriminants","state":"partial"}],"readme_sha":"c7bcc301eee6f7f6a26041974f04c97a2cf5d50594fd4cd74638f120e4b93164","roadmap":"EffectiveClassNumbers","to_sha":"a6aa384582d87000366d08332f0d2562829cbe9d"}-->
+# Status: EffectiveClassNumbers
+
+This file documents the status of the EffectiveClassNumbers roadmap up until `a6aa384` (2026-12-22T20:08:48Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 0, the arithmetic of imaginary quadratic fields, is done except for the reduced-form decomposition of ζ_K(s)/ζ(2s). Layer 1 has its first piece, the positive inverse Mellin kernels. Layer 5 has its first step, the reduction of class number three to prime discriminants. The rank-three curves, Oesterlé's bounds and effective finiteness (Layers 2–4) have not begun.
+
+### Named results
+
+- **Class number three forces a prime discriminant**: an imaginary quadratic field with h = 3 has discriminant −p for a prime p with p ≡ 3 mod 8, p = 23 or p = 31 ([`exists_prime_discr_eq_neg_of_classNumber_eq_three`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Multiquadratic/Quadratic/OddClassNumber.html#TauCeti.Multiquadratic.exists_prime_discr_eq_neg_of_classNumber_eq_three)). This is §5.1, and every later exclusion in Layer 5 starts from it.
+- **Genus divisibility**: if the discriminant of an imaginary quadratic field has t distinct prime factors, then 2^(t−1) divides the class number ([`two_pow_card_primeFactors_discr_sub_one_dvd_classNumber`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Multiquadratic/Quadratic/GenusDivisibility.html#TauCeti.Multiquadratic.two_pow_card_primeFactors_discr_sub_one_dvd_classNumber)). So odd class number other than one leaves only the discriminants −p with p ≡ 3 mod 4.
+- **The split-prime bound**: a prime p that splits in K satisfies d ≤ 4p^h, so small primes must be inert when h is small ([`natAbs_discr_le_four_mul_pow_classNumber_of_absNorm_eq`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Multiquadratic/Quadratic/SplitPrimeBound.html#TauCeti.Multiquadratic.natAbs_discr_le_four_mul_pow_classNumber_of_absNorm_eq)).
+- **Oesterlé's integrated nonaxial lattice-point estimate**: for a reduced form of discriminant −d, ∫₀^A N_q(t) dt is at most ∫₀^A (πt/√d)·1_{[√d/2,∞)}(t) dt ([`integral_nonaxialCount_le`](https://taucetiproject.org/docs/TauCeti/NumberTheory/BinaryQuadraticForm/NonaxialCount.html#TauCeti.BinaryQuadraticForm.integral_nonaxialCount_le)). This is the hypothesis that the positive Mellin comparison of §1.4 uses.
+- **The nonaxial asymptotic**: N_q(t) ∼ πt/√d for every positive definite integral form ([`isEquivalent_nonaxialCount`](https://taucetiproject.org/docs/TauCeti/NumberTheory/BinaryQuadraticForm/NonaxialCount.html#TauCeti.BinaryQuadraticForm.isEquivalent_nonaxialCount)). It comes with an [explicit error](https://taucetiproject.org/docs/TauCeti/NumberTheory/BinaryQuadraticForm/NonaxialCount.html#TauCeti.BinaryQuadraticForm.abs_nonaxialCount_sub_le) of 2(√(a/d) + 1/√a)√t.
+
+### Notable definitions and infrastructure
+
+- **Oesterlé's ramified-prime weight θ(d)** ([`Nat.ramifiedWeight`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Multiquadratic/Quadratic/RamifiedWeight.html#Nat.ramifiedWeight)) is the factor that multiplies log d in the bounds 7000 and 55. Its API includes that θ is [1 for odd class number](https://taucetiproject.org/docs/TauCeti/NumberTheory/Multiquadratic/Quadratic/RamifiedWeight.html#TauCeti.Multiquadratic.ramifiedWeight_natAbs_discr_eq_one_of_odd_classNumber), so Layer 5 can apply the bound 55 with θ = 1.
+- **The nonaxial count N_q(t)** ([`nonaxialCount`](https://taucetiproject.org/docs/TauCeti/NumberTheory/BinaryQuadraticForm/NonaxialCount.html#TauCeti.BinaryQuadraticForm.nonaxialCount)) is monotone, integrable on bounded intervals and zero below √d/2. With its integrated bound and its asymptotic, it supplies the geometric input to the remainder estimates of §1.7.
+- **The positive inverse Mellin kernel I_(a,m)** ([`logPowerKernel`](https://taucetiproject.org/docs/TauCeti/Analysis/MellinTransform/LogPowerKernel.html#TauCeti.logPowerKernel)), x^(−a)(log 1/x)^(m−1)/(m−1)! on (0,1]. For a ≥ 0 it is nonnegative, nonincreasing and convex. Its Mellin transform is (s − a)^(−m), and [Mellin inversion](https://taucetiproject.org/docs/TauCeti/Analysis/MellinTransform/LogPowerKernel.html#TauCeti.mellinInv_inv_sub_pow) recovers it on vertical lines. These are the properties the hinge decomposition of §1.4 needs.
+
+### Roadmap coverage
+
+Layer 0 is partial, and only §0.6 is missing. Proved: §0.1, including the [sign transport](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/InfinitePlace/Basic.html#NumberField.isTotallyComplex_iff_discr_lt_zero_of_finrank_eq_two), genus divisibility and the one-prime classification. Also proved are §0.2 (the last-coefficient bound), §0.3 (θ and its API), §0.4 (the split-prime bound), §0.5 (the Liouville agreement) and all of §0.7. §0.6 still needs the partial-zeta/Epstein comparison and the reduced-form decomposition of ζ_K(s)/ζ(2s). The library has general partial zeta functions of ideal classes and Epstein zeta functions of lattices, but nothing that ties them to reduced binary forms. Layer 1 is partial: §1.3 is done. Goldfeld's completion (§1.1), conditions C1–C4 (§1.2) and §§1.4–1.8 have not landed. Layer 5 is partial: §5.1 is done, and §§5.2–5.8 have not begun. Layers 2, 3 and 4 are untouched.
+
+## The frontier
+
+- **The reduced-form decomposition (§0.6)**: prove the partial-zeta/Epstein comparison for the ideal I_q = aℤ + ((b + √D)/2)ℤ. Then decompose ζ_K(s)/ζ(2s) over the h reduced forms and prove Σ_(n ≤ √d/2) ν_n ≤ h for d > 4. This is the last piece of Layer 0, and §§1.7–1.8 need it.
+- **Positive Mellin comparison (§1.4)**: show that integrated domination of cumulative masses orders the inverse Mellin transforms. The kernel properties it needs are all in place, so the remaining work is the hinge decomposition and the Fubini–Tonelli argument.
+- **Goldfeld's completion and the contour identity (§§1.1, 1.5)**: define `goldfeldCompletion` and prove that the line integral of F(s)/(s − 1)³ vanishes for even F with a triple zero at 1. Neither depends on the remaining Layer 0 work.
+- **Least inert primes (§5.5)**: define the x-inert condition and prove that the least 43-, 67- and 163-inert primes are 1333963, 51599563 and 1432817816347. With §5.1 and the split-prime bound, this gives the small-range exclusion of §5.6. It needs no analytic input.
+- **The rank-three curves (Layer 2)**: this depends on EllipticCurveModularity and EffectiveDiophantineMethods, and the README says the Gross–Zagier constructions it needs are not yet in the libraries. The cutoff d ≤ 907 of §5.7 waits on it through Layer 3.

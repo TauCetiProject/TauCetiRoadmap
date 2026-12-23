@@ -63,9 +63,9 @@ rectangle inside the region, and 10.3 supplies the region and the bound in the c
 Layer 12 uses only finite sums and limits. A proof sketch names one route and its inputs; a
 target's *Needs* line lists what its statement and that route use, so another route is not
 blocked. `Suggested.lean` states the definitions `deltaSpike`, `smoothCutoff`, `inghamExponent`,
-`sigmaC`, `generalizedDivisor`, `factorialFactorCount`, `EvenGoldbachUpTo` and `OddGoldbachUpTo`,
-which the headline statements need, and the headline theorems of 7.1, 7.3, 7.4, 8.1, 8.1a, 8.1b,
-8.2, 8.3, 9.4, 10.1, 10.2, 10.3, 11.2, 11.3, 11.4, 12.1, 13.1 and 13.2; 8.1 is stated with
+`sigmaC` and `generalizedDivisor`, which the headline statements need, and the headline theorems
+of 7.1, 7.3, 7.4, 8.1, 8.1a, 8.1b, 8.2, 8.3, 9.4, 10.1, 10.2, 10.3, 11.2, 11.3, 11.4 and 12.1;
+those of 13.1 and 13.2 are proved in the pinned Tau Ceti and are not restated; 8.1 is stated with
 `TauCeti.Contour.residue` and 10.3 with `TauCeti.LFunctions.heckeLFunctionC`, and the file imports
 the two Tau Ceti modules that declare them. The definitions *mellinConv* (9.1),
 *IsCompletelyMultiplicative* (11.1) and the approximate factorizations of 13.1 with their *waste*,
@@ -230,6 +230,36 @@ bounded variation on `[x₀ − δ, x₀ + δ]` with `0 < δ < x₀`. Then
 `c = σ`; bounded variation transfers along the monotone map `u ↦ e^{−u}`, and left and right
 exchange under `u = −log t`, which leaves the mean unchanged.
 
+*Fourier inversion at a Dini point.* Let `h : ℝ → E` be integrable, `E` a complete normed complex
+space, and suppose that for some `δ > 0` the quotient `v ↦ (h(u₀ − v) − h(u₀))/v` is integrable on
+`[−δ, δ]` (Dini's condition at `u₀`; its value at `v = 0` is immaterial). Then
+`∫_{−R}^{R} e^{2πitu₀} 𝓕h(t) dt → h(u₀)` as `R → ∞`. Route: Fubini on `[−R, R] × ℝ` writes the
+truncated integral as `∫ h(u₀ − v) sin(2πRv)/(πv) dv`. Off `[−δ, δ]` the function
+`v ↦ h(u₀ − v)/v` is integrable; on `[−δ, δ]` write `h(u₀ − v) = h(u₀) + (h(u₀ − v) − h(u₀))`. The
+Riemann–Lebesgue lemma sends the outer part and the Dini-quotient part to `0`, and
+`h(u₀) ∫_{−δ}^{δ} sin(2πRv)/(πv) dv = (2/π) I(2πRδ) h(u₀) → h(u₀)` by the limit `I(x) → π/2` of
+7.2.
+
+*Pointwise inversion at a Dini point.* With `g`, `c`, `h` and `G` as in the Laplace form, suppose
+instead that for some `δ > 0` the quotient `v ↦ (g(u₀ − v) − g(u₀))/v` is integrable on
+`[−δ, δ]` (Dini's condition at `u₀`; its value at `v = 0` is immaterial). Then
+`(2π)⁻¹ ∫_{−T}^{T} G(c + iy) e^{(c+iy)u₀} dy → g(u₀)` as `T → ∞`; this is
+`tendsto_truncated_laplaceInv_of_dini` (pntplus-laplaceinversion, in the variable `x = e^{u₀}`
+and with Dini's condition imposed on `h`). In the Mellin form, with `MellinConvergent f σ`,
+`0 < δ < x₀` and `t ↦ (f(t) − f(x₀))/(t − x₀)` integrable on `[x₀ − δ, x₀ + δ]`,
+`(2π)⁻¹ ∫_{−T}^{T} x₀^{−(σ+iy)} mellin f (σ + iy) dy → f(x₀)`; this is
+`tendsto_truncated_mellinInv_of_dini`. Neither continuity at the point nor integrability of the
+transform on the line is assumed, and neither Dini's condition nor local bounded variation implies
+the other (see the Checks), so this is not a case of the bounded-variation forms. Route: the
+truncated Laplace integral at height `T` is `e^{cu₀}` times the truncated inverse Fourier integral
+of `h` at `u₀` at height `T/(2π)`, since `G(c + iy) = 𝓕h(y/(2π))`; apply the Fourier form above to
+`h`, whose Dini quotient differs from `e^{−c(u₀−v)}` times that of `g` by the bounded function
+`g(u₀)(e^{−c(u₀−v)} − e^{−cu₀})/v`. For the Mellin form take `g(u) = f(e^{−u})`, `u₀ = −log x₀`
+and `c = σ`: `mellin_eq_fourier` gives `mellin f (σ + iy) = G(σ + iy)`, and
+`x₀^{−(σ+iy)} = e^{(σ+iy)u₀}`, so the two truncated integrals agree, and `MellinConvergent f σ` is
+the integrability of `h`; under `t = x₀e^{v}` the two Dini quotients, with their measures, differ
+by a factor that lies between positive constants near `x₀`.
+
 *Windowed error.* There is an absolute constant `C` such that for every integrable `h : ℝ → ℂ` of
 bounded variation on `ℝ`, of total variation `V`, and all `u₀ ∈ ℝ`, `δ > 0` and `T > 0`:
 `|∫ h(u₀ − v) D_T(v) dv − (h(u₀⁻) + h(u₀⁺))/2| ≤ C (V⁺_δ + V⁻_δ + V/(Tδ))`, where
@@ -267,6 +297,16 @@ gives no rate in `T` (see the Checks).
 - Mellin convergence on the line is needed: for `f = 1_(0,1]` and `σ = 0`, `∫_0^1 t^{−1} dt`
   diverges, so `mellin f (iy)` is the junk value `0` for every `y` and the truncated integral is `0`
   for every `T`, while the mean of the one-sided limits at `x₀ = 1` is `1/2`.
+- Dini's condition fails at a jump: for `f = 1_(0,1]` at `x₀ = 1`, `|f(t) − f(1)|/|t − 1|` is
+  `1/(t − 1)` on `(1, 1 + δ)`, which is not integrable; a Dini form with limit `f(x₀) = 1` would
+  contradict the Perron instance.
+- Dini's condition does not imply local bounded variation: `f(t) = (t − 1) sin(1/(t − 1))` on
+  `[1/2, 3/2] ∖ {1}`, `f(1) = 0` and `f = 0` off `[1/2, 3/2]`, has the bounded Dini quotient
+  `sin(1/(t − 1))` at `x₀ = 1` and infinite variation on every neighbourhood of `1`, since its
+  oscillations have amplitudes comparable to `1/n`.
+- Local bounded variation does not imply Dini's condition: `f(t) = 1/log(1/|t − 1|)` for
+  `0 < |t − 1| ≤ 1/2`, `f(1) = 0` and `f = 0` off `[1/2, 3/2]`, is monotone on each side of `1`,
+  but `∫_0^{1/2} dv/(v log(1/v))` diverges.
 
 *Needs:* 7.1, 7.2; Mathlib `mellin_eq_fourier`, `MellinConvergent`, `Function.leftLim`,
 `Function.rightLim`, `Real.zero_at_infty_fourier`; Tau Ceti `TauCeti.truncatedPerronKernel_one`
@@ -1124,11 +1164,12 @@ junk `0` when none exists, which happens exactly when `B` is smaller than the la
 Prove, as `n → ∞`:
 
 - `factorialFactorCount (n²) n = n/2 − n/(2 log n) + o(n/log n)`; this is
-  `factorialFactorCount_sq_sub_isLittleO` (Erdős problem 392; ieantn-erdos392 lines 16–21, with
-  the upper bound at lines 72–75 and the lower bound at lines 87–89);
+  `Nat.factorialFactorCount_sq_sub_isLittleO` (Erdős problem 392; ieantn-erdos392, the module
+  docstring, with the upper bound `Erdos392.v1.factors_le_n_sq` and the lower bound
+  `Erdos392.v1.factors_le_n_sq_lower`);
 - `factorialFactorCount n n = n − n/log n + o(n/log n)`; this is
-  `factorialFactorCount_self_sub_isLittleO` (ieantn-erdos392 lines 25–26, with the upper bound at
-  lines 62–65).
+  `Nat.factorialFactorCount_self_sub_isLittleO` (ieantn-erdos392, the module docstring, with the
+  upper bound `Erdos392.v1.factors_le_n`).
 
 The upper bounds are kontorovichtao-pntplus lines 3096–3101 (Theorems 8.1.1–8.1.2): a factorization
 into factors at most `n`, balanced by the waste-and-score argument of lines 2984–3095 (stated
@@ -1208,6 +1249,8 @@ These are README targets, for a fixed `n ≥ 1`:
 `Chebyshev.theta_le_log4_mul_x`, `Stirling.factorial_isEquivalent_stirling`,
 `Stirling.le_factorial_stirling`.
 
+*In Tau Ceti:* `Nat.factorialFactorCount`, `Nat.factorialFactorCount_le_self`, `Nat.log_factorial_le_factorialFactorCount_mul_log`, `Nat.antitoneOn_factorialFactorCount`, `Nat.factorialFactorCount_sq_le`, `Nat.factorialFactorCount_sq_sub_isLittleO`, `Nat.factorialFactorCount_self_sub_isLittleO`, `Nat.factorialFactorizationWaste`, `Nat.factorialFactorizationBalance`, `Nat.factorialFactorizationImbalance`, `Nat.factorialFactorizationScore`, `Nat.exists_factorialFactorizationScore_reduction`, `Nat.exists_exact_factorization_card_mul_log_le_add_score`, `Nat.factorialFactorizationInitial`, `Nat.exists_factorialFactorizationScore_le_mul`.
+
 ### 13.2 Goldbach ranges
 
 Define, for real `H`, `EvenGoldbachUpTo H`: every even `n` with `4 ≤ n ≤ H` is a sum of two primes;
@@ -1221,7 +1264,7 @@ repeat) (ieantn-goldbach-vocabulary lines 25–36 and 38–51, for natural `H`).
 - the interval transfer: let `x₀`, `H` and `Δ` be real, and suppose that for every natural number
   `x ≥ x₀` the interval `(x(1 − 1/Δ), x]` contains a prime (`1/Δ` is Mathlib's real division, `0` at
   `Δ = 0`). Then `EvenGoldbachUpTo H` and `OddGoldbachUpTo (x₀ + 4)` give
-  `OddGoldbachUpTo ((H − 4)Δ + 4)`; this is `oddGoldbachUpTo_of_primeGaps` (the prime-ladder
+  `OddGoldbachUpTo ((H − 4)Δ + 4)`; this is `TauCeti.oddGoldbachUpTo_of_primeGaps` (the prime-ladder
   argument recalled in helfgottplatt2013 lines 27–31, with a multiplicative gap;
   ieantn-goldbach lines 54–73, for natural `x₀`, `H` and `Δ`). The hypothesis is needed at
   integers only, and there is no condition on `x₀` or `Δ`: for `Δ ≤ 0` the interval is empty at
@@ -1254,6 +1297,8 @@ Examples).
 
 *Needs:* Mathlib `Nat.Prime`, `Even`, `Odd`; the published verifications only as hypotheses;
 Mathlib `Nat.exists_prime_lt_and_le_two_mul` for the Check.
+
+*In Tau Ceti:* `TauCeti.EvenGoldbachUpTo`, `TauCeti.OddGoldbachUpTo`, `TauCeti.evenGoldbachUpTo_iff_forall_le_floor`, `TauCeti.oddGoldbachUpTo_iff_forall_le_floor`, `TauCeti.evenGoldbachUpTo_antitone`, `TauCeti.oddGoldbachUpTo_antitone`, `TauCeti.EvenGoldbachUpTo.oddGoldbachUpTo_add_three`, `TauCeti.oddGoldbachUpTo_of_primeGaps`.
 
 ### Examples
 
@@ -1327,10 +1372,11 @@ objects.
 
 - Layer 7: decay of `𝓕f` for integrable functions of bounded variation and for functions with a
   derivative of bounded variation; two uniform bounds on the truncated Dirichlet integral;
-  pointwise principal-value inversion of the two-sided Laplace and the Mellin transform on a
-  vertical line, and its windowed error; the aliasing error of the sampling series
-  `Σ f(n/2W) sinc(π(2Wt − n))` for `f` the inverse Fourier transform of an integrable function,
-  with its optimal constant.
+  pointwise inversion of the Fourier integral at a Dini point; pointwise principal-value
+  inversion of the two-sided Laplace and the Mellin transform on a vertical line, at points of
+  local bounded variation and at Dini points, and its windowed error; the aliasing error of the
+  sampling series `Σ f(n/2W) sinc(π(2Wt − n))` for `f` the inverse Fourier transform of an
+  integrable function, with its optimal constant.
 - Layer 8: the residue theorem on a rectangle in Mathlib's edge form and the U-shaped contour
   identity that follows; the same edge expression as a sum of circle integrals about finitely many
   arbitrary isolated singularities; the shift of a segment `[1, 1 + iT]` onto an L-shaped contour
@@ -1443,10 +1489,15 @@ objects.
   AsymptoticExpansions §8.2. 8.1 and 8.1a here differ in being finite-height rectangle statements
   with no decay hypothesis, and 8.1b in moving a segment of finite height to the left, with decay
   only as `Re s → −∞`.
+- Hadamard's three-circles theorem on an annulus, with the convexity of the logarithm of the
+  maximum modulus in `log r`: RiemannHypothesisStatementsAndConsequences §3.2a, proved in Tau Ceti
+  (`TauCeti.Complex.iSup_norm_sphere_le_rpow_mul_rpow`, `TauCeti.Complex.iSup_norm_sphere_pos`,
+  `TauCeti.Complex.eqOn_zero_closure_of_iSup_norm_sphere_eq_zero`,
+  `DiffContOnCl.convexOn_log_iSup_norm_sphere`). No target here uses it.
 - The sine integral `Si` as an entire function, with its continuation, asymptotics and Gibbs
   phenomenon: SpecialFunctionsEiLiErfIncompleteGamma Layer 9. 7.2 here states only two uniform
   bounds on the real truncated Dirichlet integral, without defining a function.
-- The Fejér means of circle `L¹` functions and their `L¹` approximation: ToeplitzOperators T1.
+- The Fejér means of circle `L¹` functions and their `L¹` approximation: ToeplitzOperators §1.2.
 - The Laplace carrier `HasLaplace` and Delange's theorem: ArithmeticDirichletSeriesPartII §0.1 and
   §3.2. Layer 7 works with Mathlib's Fourier carrier and needs neither.
 
@@ -1664,6 +1715,13 @@ the roadmaps named in this section.
 - `katznelson2004`: Y. Katznelson, *An Introduction to Harmonic Analysis*, 3rd ed., Chapter I, the
   periodic analogue of 7.1 and the theorem on convex coefficient sequences used in a Check of 7.4
   (cited by locator).
+- `pntplus-laplaceinversion`: R. Sneiderman, `PrimeNumberTheoremAnd/LaplaceInversion.lean`, in the
+  Tau Ceti fork of *Prime Number Theorem And …*
+  <https://github.com/TauCetiProject/PrimeNumberTheoremAnd>, commit
+  88fda43febfbdb77d99e99f29f6ffc0cc0b89d83 (Apache-2.0): the bilateral Laplace transform
+  `laplaceTransformBilateral` and the Dini inversion
+  `laplaceIntegralCpowTrunc_tendsto_of_integrable_local_quotient`, which is 7.3's Laplace form at a
+  Dini point in the variable `x = e^{u₀}`, with Dini's condition imposed on `h`.
 - `brown1967`: J. L. Brown, Jr., *On the error in reconstructing a non-bandlimited function by
   means of the bandpass sampling theorem*, J. Math. Anal. Appl. 18 (1967), 75–84,
   doi:10.1016/0022-247X(67)90183-7, Theorem 1 (cited by locator).

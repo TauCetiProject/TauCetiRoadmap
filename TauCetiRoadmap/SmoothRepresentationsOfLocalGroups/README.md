@@ -2634,6 +2634,108 @@ G × G acts on End(σ) by (a,b)·T = ρ(a)Tρ(b⁻¹), as specified explicitly, 
 
 Checks: (1, 1) acts as the identity; on rank-one operators the inverse sits in the right factor; on a character the action is χ(a)/χ(b). End(σ)^∞ is zero for σ = 0; it is the whole endomorphism space for a trivial module, even an infinite one; it includes every operator formed from a vector and a smooth covector.
 
+### SR.3.5 Auxiliary cuspidal data for classical groups
+
+**Cuspidal data of a general linear factor avoiding finitely many blocks**
+(*auxiliary-cuspidal-avoidance*). Let F be a nonarchimedean local field of characteristic zero,
+E/F a quadratic étale algebra or E = F, and G(W′) the unitary, symplectic or special orthogonal
+group of a nondegenerate ε-Hermitian E-module W′ (ReductiveGroupsPartII RG2.0a.4 for the
+unitary case). Let Y ⊂ W′ be a totally isotropic direct summand of rank k ≥ 1, so that
+W′ = Y ⊕ W ⊕ Y^∨ and the stabilizer P = P(Y) has Levi M ≅ GL_E(Y) × G(W). For split E,
+RG2.0a.4 (4) identifies G(W′) with GL(W′₀), W′₀ = (1,0)W′, and P with the stabilizer of a flag
+Y₀ ⊂ Z ⊂ W′₀, where Y₀ = (1,0)Y and Z is the annihilator of (0,1)Y, so that G(W) = GL(Z/Y₀); in
+bases of Y₀ and of W′₀/Z, the latter dual to one of (0,1)Y, a representation τ₁ ⊠ τ₂ of
+GL_E(Y) = GL_k(F) × GL_k(F) is τ₁ ⊠ τ₂′ on GL(Y₀) × GL(W′₀/Z), where `τ₂′(g) = τ₂(ᵗg⁻¹)`.
+Prove: (1) GL_E(Y)
+has an irreducible cuspidal representation, and its irreducible cuspidal representations fall
+into infinitely many inertial classes, infinitely many of them different from their conjugate
+duals c(·)^∨; for split E, GL_E(Y) is GL_k(F) × GL_k(F) and the first two assertions hold for
+each factor. For existence, let σ be an irreducible cuspidal representation of GL_k over the
+residue field (no nonzero vector of σ is fixed by the unipotent radical of a proper parabolic
+subgroup; that one exists is part of this target), inflate it to GL_k(O_E) and extend it to
+K = E^× GL_k(O_E) with ϖ_E acting trivially. An element outside K lies in Kϖ^λK with λ dominant
+and not central; the x ∈ GL_k(O_E) with `ϖ^{−λ} x ϖ^λ ≡ 1` modulo ϖ_E reduce onto the unipotent
+radical of a proper parabolic subgroup and act trivially in the conjugate of the extension by
+ϖ^λ, so an operator intertwining the extension at ϖ^λ takes values in vectors of σ fixed by that
+radical, which are zero. The intertwining is therefore K, and the compact induction to GL_k(E) is irreducible with
+matrix coefficients compact modulo the centre (*compact-induction-criterion*), hence cuspidal
+(*harish-chandra-compactness*). The twists τ ⊗ (χ ∘ det) of one irreducible cuspidal τ by
+characters χ of E^× fall into infinitely many classes, because τ ⊗ (χ ∘ det) ≅ τ ⊗ (ψ ∘ det)
+with ψ unramified forces χ^k = ψ^k (compare central characters), so the restrictions
+`χ|_{O_E^×}` of the χ in one class lie in one coset of the finite group of characters of O_E^×
+of order dividing k. Inertially equivalent representations have the same central character on
+O_F^× (F^× acting through the centre), and that of c(τ′)^∨ is the inverse of that of τ′; so the
+class of τ ⊗ (χ ∘ det) is that of its conjugate dual only if `χ^{2k} = ω_τ^{−2}` on O_F^×, ω_τ the
+central character of τ, which leaves finitely many values of `χ^k|_{O_F^×}`, while distinct
+values give distinct classes and infinitely many values occur.
+(2) For finitely many irreducible representations π₁, …, π_m of groups G(V_j), the
+inertial classes [τ] of irreducible cuspidal τ of GL_k(E) for which some π_j lies in a Bernstein
+component [GL_E(Y′) × G(V′), τ ⊠ μ] (Y′ ⊂ V_j totally isotropic of rank k, μ irreducible) form a
+finite set: for E a field they are the classes of the rank-k general linear factors of the
+cuspidal supports of the π_j and of their conjugate duals c(·)^∨; for split E, with τ = τ₁ ⊠ τ₂,
+both [τ₁] and [τ₂′] are classes of rank-k blocks of the cuspidal supports of the π_j as
+representations of the general linear groups G(V_j). (3) Let π_W be an irreducible
+representation of G(W) with cuspidal support (L_W, ρ_W). For E a field, let the class [τ] differ
+from [c(τ)^∨] and from the classes of the rank-k general linear blocks of ρ_W and of their
+conjugate duals; for split E, with τ = τ₁ ⊠ τ₂, let [τ₁] ≠ [τ₂′] and let neither be the class of
+a rank-k block of ρ_W, the cuspidal support of π_W as a representation of the general linear
+group GL(Z/Y₀). Then the unnormalized
+induction `I(ψτ, π_W) = Ind_P^{G(W′)}(ψτ ⊠ π_W)` is irreducible for every unramified character ψ
+of GL_E(Y). By (1), such τ exist outside any finite set of classes, that of (2) included (for
+split E, choose [τ₁] and then [τ₂], each outside a finite set); the
+proof of [GGP09] Corollary 15.2, p. 63, applies Theorem 15.1, p. 61, with such a choice.
+*Needs:* *cuspidal-support*, *bernstein-components*, *bernstein-decomposition*,
+*unramified-characters*, *geometric-lemma*, *first-adjointness*, *parabolic-induction*,
+*compact-induction-criterion*, *admissibility-of-irreducibles*, *harish-chandra-compactness*;
+ReductiveGroupsPartII RG2.0a.4.
+
+The route of (2) is the finiteness of cuspidal support: the Weyl group of the Levi of a
+cuspidal datum of G(V_j) permutes its general linear blocks and replaces a block ρ by c(ρ)^∨, so
+an equality of inertial classes [GL_E(Y′) × L′, τ ⊠ ρ′] = [L_j, ρ_j] forces [τ] to be one of the
+finitely many block classes of ρ_j or their conjugate duals. In (3), unnormalized and normalized
+induction differ by an unramified twist of the factor GL_E(Y). Write L = GL_E(Y) × L_W and s for
+the inertial class of (L, τ ⊠ ρ_W) in G(W′). An element of the normaliser of L that fixes s keeps
+the block τ in its place, since moving it would send it to a block of ρ_W or to c(τ)^∨, which the
+hypotheses exclude; so it lies in M (*bernstein-components*). By *geometric-lemma*, every graded piece of `r_P I(ψτ, π_W)`
+other than ψτ ⊠ π_W lies outside the Bernstein block of M containing ψτ ⊠ π_W
+(*bernstein-decomposition*); so the functor F, r_P followed by projection to that block, which is
+left adjoint to induction from the block (*first-adjointness*), satisfies F ∘ i_P ≅ id. Induction
+from the block is then an equivalence onto the block s, and takes irreducibles to irreducibles,
+once F(V) ≠ 0 for every irreducible V in s. Such a V embeds in i_Q(y) for a parabolic subgroup
+Q ⊂ P with Levi L and a Weyl conjugate y of an unramified twist of τ ⊠ ρ_W (*cuspidal-support*).
+A simple reflection that moves the block of τ exchanges it with an adjacent block or replaces it
+by its conjugate dual, and by the hypotheses on [τ] it moves the cuspidal datum of the
+corresponding corank-one Levi subgroup to another inertial class. The corank-one induction is
+then irreducible in both orders ([Ber92] Ch. IV §3.1, Theorem 28 and its first Corollary,
+pp. 93–95, stated there for groups with compact centre), and the two orders have the same constituents
+(*cuspidal-support*); by induction in stages (*parabolic-induction*) the reflection does not
+change i_Q(y). So y may be taken with the twist of τ in the factor GL_E(Y), and then Frobenius
+reciprocity gives F(V) ≠ 0. For split E the route runs in GL(W′₀), with
+L = GL(Y₀) × L_W × GL(W′₀/Z) and the two blocks τ₁ and τ₂′ in place of the block τ: the
+normaliser and the simple reflections move each of them only by exchange with another block,
+never by a duality, and the split hypothesis of (3) keeps each in its place and makes each such
+exchange irreducible. No supercuspidality of π_W or of the π_j is assumed, and every
+residue characteristic, split E and k = 1 are included.
+
+**Checks.**
+
+- For k = 1 and E a field, GL_E(Y) = E^× and (1) is the statement that the characters of O_E^×
+  are infinite in number, while the unramified twists of one character form a single class.
+- For W = 0 and G(W′) = U(Y ⊕ Y^∨), the Levi is GL_E(Y) alone, and (2) excludes the classes [τ]
+  and [c(τ)^∨] of the cuspidal supports given: replacing a block by its conjugate dual is a Weyl
+  conjugation, so excluding [τ] alone would leave a forbidden block.
+- For k = 1, W = 0, G(W′) = Sp(Y ⊕ Y^∨) = SL_2(F) and τ trivial, [τ] = [c(τ)^∨], and the
+  unnormalized induction is the space of smooth functions on P\G(W′), which contains the constants
+  as a proper subrepresentation: the hypothesis [τ] ≠ [c(τ)^∨] of (3) cannot be dropped.
+- For split E the group GL_E(Y) is GL_k(F) × GL_k(F) and a cuspidal τ is a pair; (2) is then a
+  statement about two blocks of a general linear group, with no conjugate duality.
+- For split E, k = 1, dim W′₀ = 3 and π_W trivial on G(W) = GL(Z/Y₀) = F^×, take τ = 1 ⊠ θ with θ
+  ramified, so τ₂′ = θ⁻¹ and [τ] ≠ [c(τ)^∨]. Then I(τ, π_W) is the unnormalized induction of
+  1 ⊗ 1 ⊗ θ⁻¹ from the Borel subgroup stabilizing Y₀ ⊂ Z, and by induction in stages it contains
+  the induction of `1_{GL_2} ⊠ θ⁻¹` from the stabilizer of Z as a proper nonzero subrepresentation:
+  [τ₁] = [1] is the class of the block of π_W, so the split hypothesis of (3) excludes this τ,
+  while [τ] ≠ [c(τ)^∨] alone does not.
+
 ### Examples
 
 GL_2(ℚ_p) again: the trivial and Steinberg representations share the cuspidal support
@@ -2647,7 +2749,7 @@ characters are trivial.
 ### Dependencies
 
 SR.0–SR.2 and SR.3a; the Λ-linear centre of SR.1 for the comparison of the Bernstein centre on the
-generators ℂ[G/K]; ReductiveGroups layer 7; ReductiveGroupsPartII RG2.0, RG2.1, RG2.3 and RG2.4.
+generators ℂ[G/K]; ReductiveGroups layer 7; ReductiveGroupsPartII RG2.0, RG2.1, RG2.3 and RG2.4. SR.3.5 also uses ReductiveGroupsPartII RG2.0a.4.
 
 ## Layer SR.2a: second adjointness in characteristic zero
 
@@ -3287,6 +3389,83 @@ this distinguishes the characteristic-function basis from its negative. For k = 
 ramified rank-three unitary group: K is special, not hyperspecial. Replacing B by its
 index-two connected Iwahori requires a separate algebra comparison.
 
+### SR.4.6 Spherical matrix coefficients and Whittaker vectors in every residue characteristic
+
+**Spherical functions of unramified groups** (*spherical-matrix-coefficients*). Let K be a finite
+extension of ℚ_p for any p, including p = 2, G an unramified connected reductive group over K
+(split, or quasi-split split over an unramified extension, unitary groups of unramified E/K
+included) with a hyperspecial K₀ = G(O_K) given by a reductive integral model, Haar measure with
+vol(K₀) = 1, and π an irreducible unramified representation of G(K) with Satake parameter t
+(*spherical-parameter*); let Γ_t(g) = ⟨π(g)v°, ṽ°⟩ for K₀-fixed v°, ṽ° with ⟨v°, ṽ°⟩ = 1. Prove
+that for every dominant cocharacter λ of the maximal split torus
+`Γ_t(ϖ^λ) = S(1_{K₀ϖ^λK₀})(t) / vol(K₀ϖ^λK₀)`, with S the normalized Satake transform of
+*satake-transform*, at every t, singular parameters included, and that
+`vol(K₀ϖ^λK₀) = [K₀ : K₀ ∩ ϖ^λK₀ϖ^{−λ}]` is the value of `S(1_{K₀ϖ^λK₀})` at the parameter
+`t_{δ_B^{1/2}}` of the trivial representation (*pseudoroot*). Prove that at regular t, fixed by no
+nontrivial element of the relative Weyl group W, the same value is Macdonald's sum
+
+```text
+Γ_t(ϖ^λ) = Q⁻¹ · Σ_{w ∈ W} γ(wχ) · (wχ · δ_B^{1/2})(ϖ^λ),        Q = Σ_{w ∈ W} q(w)⁻¹,
+γ(χ) = ∏_{α > 0} (1 − q_{α/2}^{−1/2} q_α^{−1} χ(a_α)⁻¹)(1 + q_{α/2}^{−1/2} χ(a_α)⁻¹) / (1 − χ(a_α)⁻²),
+```
+
+where χ is the unramified character of the minimal Levi subgroup whose normalized induction has
+parameter t, the product runs over the positive non-divisible relative roots, q(w) = [IwI : I]
+for the Iwahori subgroup I ⊂ K₀, and a_α, q_α and `q_{α/2}` are the translation and the indices of
+[Cas80] §1, (8)–(14), pp. 389–390 ([Cas80] Theorem 4.2, p. 403, over every nonarchimedean local
+field). For split G, q_α = q, `q_{α/2} = 1`, a_α is the image of ϖ
+under the coroot of α, and `γ(χ) = ∏_{α > 0} (1 − q⁻¹χ(a_α)⁻¹)/(1 − χ(a_α)⁻¹)`. Both formulas
+are rational in t, so the Weyl sum is the restriction to regular t of the Laurent polynomial of
+the first. For GL_n(E), E/K unramified quadratic, the first formula and *macdonald-formula* give
+`Γ_t(ϖ^λ) = q^{⟨λ,2ρ⟩} P_λ(t; q^{−2}) / vol(K₀ϖ^λK₀)`. For the unitary group of an unramified
+quadratic E/K, the unramified base change of π to GL_n(E) is the unramified representation whose
+Satake parameter is the image of t under the standard base-change embedding of dual groups; by
+*spherical-parameter* for both groups this is compatible with normalized induction from the
+Borel subgroup ([Harris] §2.2, pp. 7–8 and 21–22, at the places of odd residue characteristic it
+treats).
+
+**Spherical Whittaker vectors of general linear groups** (*spherical-whittaker-vector*). For
+GL_k(K), any p, a character ψ of K of conductor O_K, an irreducible generic unramified π and a
+nonzero Whittaker functional ℓ on π for the character `u ↦ ψ(u₁₂ + ⋯ + u_{k−1,k})` of the upper
+unitriangular group U (*whittaker-functionals*), prove that the functions W_v(g) = ℓ(π(g)v) with v
+fixed by K₀ = GL_k(O_K) form a line containing exactly one W° with W°(1) = 1, and that W°(ϖ^λ)
+vanishes unless λ is dominant; this is the normalized vector of [Zhang14] equations (3.3) and
+(3.26), pp. 14 and 19. *Needs:* *satake-transform*, *satake-isomorphism*, *spherical-parameter*,
+*pseudoroot*, *corner-irreducibles*, *admissibility-of-irreducibles*, *whittaker-functionals*,
+*gln-generators*, *hall-littlewood*, *macdonald-formula*; ReductiveGroupsPartII RG2.3 and RG2.4.
+
+Route of the first statement: Γ_t is bi-invariant under K₀, so its integral over K₀ϖ^λK₀ is
+vol(K₀ϖ^λK₀)·Γ_t(ϖ^λ). The same integral is `⟨π(1_{K₀ϖ^λK₀})v°, ṽ°⟩`, and the K₀-fixed space
+of π is a line (*corner-irreducibles* and *admissibility-of-irreducibles*, the spherical Hecke
+algebra being commutative by *satake-isomorphism*) on which the operator of `1_{K₀ϖ^λK₀}` acts by
+`S(1_{K₀ϖ^λK₀})(t)` (*spherical-parameter*). The trivial representation, with Γ ≡ 1, gives the
+volume. Nothing is divided by 2, so every p is included. The proof of [Cas80] Theorem 4.2
+expands the spherical vector of the unramified principal series in its Iwahori-fixed vectors and
+applies the intertwining operators between the principal series. Route of the second
+statement: by the Iwasawa decomposition of RG2.4, W_v is determined by its values at the ϖ^λ. If
+`λ_i < λ_{i+1}` and u ∈ U(O_K) has entry x at (i, i+1) and no other entry off the diagonal, then
+`W_v(ϖ^λ) = W_v(ϖ^λ u) = ψ(ϖ^{λ_i − λ_{i+1}} x) W_v(ϖ^λ)`, and ψ is nontrivial on `ϖ^{−1}O_K`, so
+W_v(ϖ^λ) = 0. For λ dominant, the cosets in K₀ϖ^λK₀/K₀ are uϖ^μK₀ with u ∈ U(K) and μ ≤ λ
+(*satake-isomorphism*), those with μ = λ being the `q^{⟨λ,2ρ⟩}` cosets with u ∈ U(O_K). Evaluating
+at 1 the eigen-equation of the operator of K₀ϖ^λK₀ therefore expresses `q^{⟨λ,2ρ⟩} W_v(ϖ^λ)` as the
+Hecke eigenvalue times W_v(1) minus a combination of values at dominant μ < λ, and by induction in
+the dominance order W_v(1) = 0 forces W_v = 0. As v ↦ W_v is injective, π being irreducible, the
+K₀-fixed W_v form a line on which evaluation at 1 is nonzero; [Zhang14] (3.3) and (3.26) normalize
+by W°(1) = 1 without proving that this is possible.
+
+**Checks.**
+
+- For G = GL_1 both formulas give Γ_t(ϖ^m) = t^m, and the double coset volume is 1.
+- For GL_2, λ = (1, 0), the volume of K₀ diag(ϖ, 1)K₀ is q + 1, the value of `q^{1/2}(X₁ + X₂)`
+  at `t_{δ_B^{1/2}} = (q^{−1/2}, q^{1/2})`, equal to 3 at q = 2: the dyadic case is not excluded by
+  any factor 1/2.
+- For GL_2 and λ = (1, 0) the first formula gives `Γ_t(diag(ϖ, 1)) = q^{1/2}(t₁ + t₂)/(q + 1)`, and
+  the Weyl sum, with Q = 1 + q⁻¹ and `γ(χ) = (1 − q⁻¹t₂/t₁)/(1 − t₂/t₁)`, gives
+  `q^{−1/2}(t₁ + t₂)/(1 + q⁻¹)`, the same function. At the parameter `(q^{1/2}, q^{−1/2})` of the
+  trivial representation it is 1, as Γ ≡ 1 requires. At the singular parameter t₁ = t₂ = 1 the two
+  terms of the Weyl sum have poles that cancel, and the first formula gives the value
+  `2q^{1/2}/(q + 1)` directly.
+
 ### Examples
 
 The checks compute `S([K diag(ϖ, 1) K]) = q^{1/2}(X₁ + X₂)` for GL_2, the identity transform for a
@@ -3301,7 +3480,7 @@ scaling behaviour.
 SR.1 (the spherical Hecke algebra and its comparison with the double-coset ring) and SR.2
 (parabolic induction and the modulus); SR.0d for the derived Satake statement; ModularForms
 layer 2; ReductiveGroups layers 3 and 7; ReductiveGroupsPartII RG2.1, RG2.4 and RG2.5;
-ClassFieldTheory layer 9; ProfiniteCohomology layer 10 for the finite-group cohomology comparison.
+ClassFieldTheory layer 9; ProfiniteCohomology layer 10 for the finite-group cohomology comparison. SR.4.6 also uses ReductiveGroupsPartII RG2.3.
 
 ## Layer SR.5: integral local families for GL_n
 
@@ -4541,6 +4720,95 @@ The Langlands representations L(Δ) and L(m) are the quotient-convention represe
 
 Checks: the Langlands segment representation agrees with Z on cuspidal singletons, gives the generic derivative line, and separates longer segments from Z. Three tests fix the empty, single, and unordered conventions for Langlands multisegments. Three tests of the involution check fixed cuspidals, the square of the involution, and a changed longer segment.
 
+### SR.5.4 Inertial types and their K-types
+
+**Inertial types and their K-types** (*inertial-k-types*). Let F be a finite extension of ℚ_p,
+n ≥ 1, G = GL_n(F) and K = GL_n(O_F), and let rec be the classical correspondence of
+*classical-llc-normalization*, normalized by arithmetic reciprocity. An inertial type is a
+representation τ : I_F → GL_n(ℂ) with open kernel that extends to the Weil group W_F. For every
+inertial type τ there is a finite-dimensional smooth irreducible complex representation σ(τ) of K
+such that, for every irreducible smooth complex representation π of G, the restriction of π to K
+contains σ(τ) if and only if the parameter ρ_π with rec(ρ_π) ≅ π has restriction to I_F isomorphic to τ and monodromy operator N = 0; in
+that case π|_K contains σ(τ) with multiplicity one. The Hecke algebra End_G(c-Ind_K^G σ(τ)) of
+*compact-induction* is commutative. As σ(τ) factors through a finite quotient of K, it is defined
+over a number field: for every field C of characteristic zero with an isomorphism ι of an
+algebraic closure of C onto ℂ, after a finite extension of C there is a representation σ(τ)_C of K
+on a C-vector space with `σ(τ)_C ⊗_{C,ι} ℂ ≅ σ(τ)`. The statement is [CEGGPS] Theorem 3.7, the
+inertial local Langlands correspondence in the potentially crystalline case, with the model of
+[CEGGPS] §3.13; it is not derived in this section. Like the classical correspondence of
+*classical-llc-normalization*, it is an input theorem here: the construction of σ(τ) behind
+[CEGGPS] Theorem 3.7, as a summand of the representation of K induced from the semisimple
+Bushnell–Kutzko type of the Bernstein component corresponding to τ, is not part of this roadmap.
+[CEGGPS] normalize rec by geometric
+reciprocity, which under the transport by inversion of *classical-llc-normalization* replaces
+the restriction of ρ_π to I_F by its dual, so the K-type they attach to τ satisfies the condition above for τ∨.
+*Needs:* *classical-llc-normalization*, *bernstein-components*, *bernstein-decomposition*,
+*compact-induction*, *distinguished-cuspidal-types*.
+
+**Checks.** For n = 1, σ(τ) is the character u ↦ τ(Art_F(u)) of O_F^× with the arithmetic Art_F;
+a source normalized by geometric reciprocity attaches to τ the inverse character, which is the one
+attached here to τ⁻¹. For n = 2 and trivial τ, σ(τ) is the trivial representation of K: the
+trivial representation of G, whose parameter is unramified with N = 0, contains it once, while the
+Steinberg representation, whose parameter is unramified with N ≠ 0, has no K-fixed vector, so the
+condition N = 0 cannot be dropped.
+
+### SR.5.5 Unitary principal series of GL_k
+
+**Unitary principal series of GL_k** (*unitary-principal-series-gl*). Let F be a finite
+extension of ℚ_p, k ≥ 1, B = TU the upper triangular Borel subgroup of GL_k(F), and
+χ = χ₁ ⊗ ⋯ ⊗ χ_k a unitary character of T(F). Prove that the normalised induction π = i_B χ,
+with the invariant inner product `⟨f₁, f₂⟩ = ∫_K f₁(k) conj(f₂(k)) dk` for a maximal compact K,
+is irreducible, unitary, tempered and generic. Prove that its ordinary U-coinvariants π_U have
+dimension k!, and that T acts on their semisimplification by the characters `δ_B^{1/2}·wχ`,
+w ∈ S_k, since the normalised Jacquet module `r_B(π) = δ_B^{−1/2} ⊗ π_U` has the characters wχ
+of *principal-series-jacquet*; when the χ_i are pairwise distinct, the action is semisimple, a
+direct sum of k! distinct characters. Prove that for every nondegenerate character ψ of U(F) the
+Whittaker coinvariants `π_{U,ψ}` are one-dimensional. Dually, dim Hom_U(π, 1) = k! and
+dim Hom_U(π, ψ) = 1. Irreducibility and genericity are the case of k one-term segments in
+*modular-generic-segments* over ℂ: two one-term segments with unitary labels are never linked,
+because ν is not unitary. The Whittaker line is the top derivative of the product, the tensor
+product of the top derivatives of the characters ([BZ77] Corollary 2.13(c), p. 449, for the
+Jacquet filtration; [EH] Proposition 3.1.6, p. 15, for the top derivative of an induction).
+*Needs:* *principal-series-jacquet*, *whittaker-functionals*, *casselman-criterion*,
+*modular-generic-segments*, *mirabolic-derivatives*, *twisted-coinvariants*, *first-adjointness*;
+ReductiveGroupsPartII RG2.4.
+
+**Checks.**
+
+- For k = 1, π = χ₁, π_U is the line χ₁ and the Whittaker coinvariants are π itself.
+- For k = 2 and χ₁ = χ₂, π_U is a nonsplit self-extension of `δ_B^{1/2}χ`: by first adjointness
+  and irreducibility Hom_T(r_B π, χ) = Hom_G(π, i_B χ) is a line, which a direct sum of two
+  copies of χ would make two-dimensional. Distinctness cannot be dropped from the splitting.
+- The nonunitary χ = `ν^{1/2} ⊗ ν^{−1/2}` has χ₁ = νχ₂, and i_B χ is reducible, with the trivial
+  character and the Steinberg representation as constituents.
+
+### SR.5.6 Restriction of cuspidal representations of GL_n to the mirabolic subgroup
+
+**Mirabolic restriction of cuspidal representations** (*cuspidal-mirabolic-restriction*). Let F be
+a nonarchimedean local field of characteristic zero, n ≥ 1, P_n ⊂ GL_n(F) the mirabolic subgroup of
+*mirabolic-derivatives*, U_n the upper unitriangular subgroup and ψ a nondegenerate character of U_n.
+Prove that for every irreducible cuspidal complex representation τ of GL_n(F) the restriction
+`τ|_{P_n}` is isomorphic to the unnormalised compact induction `c-Ind_{U_n}^{P_n} ψ`, which is
+`(Φ⁺)^{n−1} Ψ⁺(ℂ)` for the unnormalised functors of *mirabolic-derivatives*; in particular τ is
+generic and its ψ-Whittaker functionals form a line. Route: the derivatives `τ^{(r)}`, 0 < r < n,
+are twisted coinvariants of Jacquet modules for proper parabolic subgroups, so they vanish for
+cuspidal τ; the filtration of *derivative-exactness* then leaves only the Schwartz submodule
+`J(τ) ≅ (Φ⁺)^{n−1} Ψ⁺(τ^{(n)})` of *schwartz-submodule*, so the top derivative `τ^{(n)}` is
+nonzero and is the highest nonzero derivative of τ. By *highest-derivative-adapter* it is
+irreducible; it is a representation of the trivial group GL_0(F), on which the normalised and
+unnormalised derivatives agree, so it is a line. This is the theorem of
+Gelfand and Kazhdan quoted in [GGP09] §15, p. 63. *Needs:* *mirabolic-derivatives*,
+*derivative-exactness*, *schwartz-submodule*, *twisted-coinvariants*, *cuspidal-representations*,
+*highest-derivative-adapter*.
+
+**Checks.**
+
+- For n = 1, P_1 is trivial, `c-Ind_{U_1}^{P_1} ψ` is ℂ and τ is a character.
+- For n = 2, with P_2 the matrices `(a, x; 0, 1)`, `c-Ind_{U_2}^{P_2} ψ` is the Kirillov space
+  C_c^∞(F^×) with `(a, x; 0, 1)` acting by `φ ↦ (t ↦ ψ(tx)φ(ta))`.
+- For an irreducible principal series of GL_2(F), the first derivative is two-dimensional and
+  C_c^∞(F^×) has codimension two in the Kirillov model: cuspidality cannot be dropped.
+
 ### Examples
 
 The checks follow GL_1, where the top derivative is the coefficient module and J(V) = V, through
@@ -4560,7 +4828,7 @@ finiteness of Hecke corners over it) and SR.4 (*spherical-parameter*); from Redu
 RG2.2.4 (the lattice chains that define the hereditary orders of the types); ClassFieldTheory
 layer 9 for the Weil groups, embeddings and degree maps used throughout SR.5.2;
 RepresentationTheory/InductionRestriction layers 0 and 2 on main for the restriction,
-finite-index induction and finite-dimensionality used by *wd-parameter-operations*.
+finite-index induction and finite-dimensionality used by *wd-parameter-operations*. ReductiveGroupsPartII RG2.4 gives the Iwasawa decomposition and integration formula behind the invariant inner product of *unitary-principal-series-gl*.
 
 ## Layer SR.6: finite-wild parameters, center images and stability
 
@@ -4616,7 +4884,7 @@ prove that W_F⁰/P_F^e is finitely presented. Its topology keeps the wild subgr
 the tame–Frobenius quotient discrete ([DHKM2] §1.2, pp. 4–6; §2.1, p. 10). *Needs:*
 ClassFieldTheory layer 9; *crossed-cocycles*.
 
-The discretized subgroup is generated by wild inertia, Fr and s inside the pinned Weil group `TauCetiRoadmap.ClassFieldTheory.WeilGroup`. The generator data specify arithmetic degree one, a topological tame generator and the q-power conjugation relation modulo wild inertia. The discretization retains the profinite topology on each wild-inertia coset, and that topology is characterized by its open sets. Finite presentation is stated after quotienting by an open normal subgroup of wild inertia. The inclusion into W_F is continuous and has dense image under the generator hypotheses.
+The discretized subgroup is generated by wild inertia, Fr and s inside the pinned Weil group `TauCeti.ClassFieldTheory.WeilGroup`. The generator data specify arithmetic degree one, a topological tame generator and the q-power conjugation relation modulo wild inertia. The discretization retains the profinite topology on each wild-inertia coset, and that topology is characterized by its open sets. Finite presentation is stated after quotienting by an open normal subgroup of wild inertia. The inclusion into W_F is continuous and has dense image under the generator hypotheses.
 
 Checks on the topological carrier: wild cosets are open; finite wild inertia gives a discrete group; Frobenius has infinite order modulo wild inertia.
 
@@ -4637,7 +4905,8 @@ presentation of Γ. Construct this scheme once over ℤ[1/p]; its
 ℤ_ℓ models are base changes, not independent schemes. The expected fiber dimension is dim(Ĥ over
 the base), while the total dimension over ℤ[1/p] includes the base dimension ([DHKM2] §1.2 and
 §2.1–2.2, pp. 4–6 and 10–11). *Needs:* *crossed-cocycles*, *finite-wild-discretization*;
-ReductiveGroups layer 9.
+ReductiveGroups §§9B and 9B.1 (the pinned split group over `ℤ` and its base change; its finite
+presentation, smoothness and relative dimension from the integral charts).
 
 The coordinate ring is a commutative algebra characterized by a natural equivalence of its points with crossed cocycles on the convolution points of a coordinate Hopf algebra. The contravariant action and the scalar functoriality of points are fixed, and evaluation is characterized on every coefficient algebra. Finite presentation applies to a finitely presented source group, while for the actual finite-wild quotient finite presentation, flatness and the fiber dimension are supplied together. Scalar extension is identified on the evaluation generators. The associated affine scheme is Spec of this algebra.
 
@@ -4911,12 +5180,13 @@ and Klingen computations for GSp_4 with their Galois applications, for the GL_2 
 and for the minimal-lift line of integral families consume the spherical products, the spin
 polynomial and co-Whittaker families of SR.4–SR.5, and the
 families of Galois representations of the modularity-lifting roadmaps are matched against the
-integral local families of SR.5.
+integral local families of SR.5. GanGrossPrasadUnitaryGroups consumes SR.5.5 (unitary principal series of GL_k) in its §3.10 and SR.5.6 (mirabolic restriction of cuspidal representations) in its §2.4. It also consumes SR.3.5 (auxiliary cuspidal data for classical groups) in its §2.4 and SR.4.6 (spherical matrix coefficients and Whittaker vectors) in its §5.3.
 
 | Supplier target | Consumer | Conventions |
 |---|---|---|
 | SR.4.3 / *gln-generators* | IntegralHeckeAndGaloisDeterminants IHG.3a.1 / Integral GLn Hecke polynomial | Characteristic-double-coset T_i and the `q^{i(i−1)/2}` factors; determinant characteristic polynomials and traces are supplied by IHG.0 / Characteristic polynomial and trace of a determinant. |
 | SR.4.5 / *gsp4-spin-polynomial*, *gsp4-galois-comparison* | IntegralHeckeAndGaloisDeterminants IHG.3a.2 / GSp4 dual-spin Hecke polynomial | The reciprocal-polynomial identity uses `Polynomial.reflect 4`; this roadmap's (T₀,T₂,T₁) are the consumer's (T₀,T₁,T₂). IHG.0 owns characteristic polynomials, traces and reciprocal determinant identities. |
+| SR.5.4 / *inertial-k-types* | CompletedCohomologyAndLocalGlobalCompatibilityPartII §§6.2–6.3 / prescribed inertial type tests | Arithmetic reciprocity here; the consumer's geometric normalization r_p uses the K-type attached here to τ∨. |
 
 ## Scope and ownership
 
@@ -5258,7 +5528,7 @@ supplies the character representation over any commutative semiring. In the root
 `Representation`, the declarations `charTwist`, `charTwist_apply_apply`, `charTwist_one`,
 `charTwist_charTwist`, `charTwist_trivial`, `tprodEquivCharTwist`,
 `subrepresentationCharTwistOrderIso` and `isIrreducible_charTwist_iff` in
-`TauCeti/RepresentationTheory/CharacterTwist.lean` supply the algebraic twist and its API.
+`TauCeti/RepresentationTheory/Character/Twist.lean` supply the algebraic twist and its API.
 The roadmap applies `Representation.charTwist χ ρ` directly, with the character first, and defines no alias for it.
 SR.0 adds the open-kernel criterion and smooth functor. The unramified action, parabolic
 normalization, Bernstein families and derivative twists all use this same supplier action. `TauCeti.IsCrossedHom` in
@@ -5415,3 +5685,7 @@ Locators use the printed page numbers of the following editions.
 - [DHKM2] J.-F. Dat, D. Helm, R. Kurinczuk and G. Moss, *Moduli of Langlands parameters*, [arXiv:2009.06708v3](https://arxiv.org/pdf/2009.06708v3).
 
 - [Kramer] L. Kramer, *Locally Compact Groups and Lie Groups*, Chapter 1, version of 19 May 2020, Lemma 1.41, Proposition 1.43 and Theorem 1.44, pp. 17–19, [author copy](https://www.uni-muenster.de/AGKramer/content/ch1.pdf).
+- [CEGGPS] A. Caraiani, M. Emerton, T. Gee, D. Geraghty, V. Paškūnas and S. W. Shin, *Patching and the p-adic local Langlands correspondence*, Camb. J. Math. 4 (2016), [arXiv:1310.0831v5](https://arxiv.org/pdf/1310.0831v5); Theorem 3.7, p. 41, and §3.13, pp. 48–49, in the arXiv pagination.
+- [GGP09] W. T. Gan, B. H. Gross and D. Prasad, *Symplectic local root numbers, central critical L-values, and restriction problems in the representation theory of classical groups*, [arXiv:0909.2999v1](https://arxiv.org/abs/0909.2999v1) (2009); page numbers are those of arXiv v1.
+- [Harris] R. N. Harris, *The refined Gross–Prasad conjecture for unitary groups*, [arXiv:1201.0518v2](https://arxiv.org/abs/1201.0518v2) (2012); page numbers are those of arXiv v2.
+- [Zhang14] W. Zhang, *Automorphic period and the central value of Rankin–Selberg L-function*, J. Amer. Math. Soc. 27 (2014), 541–612, [arXiv:1208.6280v4](https://arxiv.org/abs/1208.6280v4); page numbers are those of arXiv v4.

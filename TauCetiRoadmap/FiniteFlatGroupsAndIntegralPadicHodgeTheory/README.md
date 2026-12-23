@@ -62,7 +62,7 @@ representations and draw the deformation-theoretic and ramification consequences
 Layer R07.1 is the structure theory of finite flat groups and `p`-divisible groups over general
 bases: group Frobenius and Verschiebung consume SchemeAndStackFoundations §0.29
 and the étale and multiplicative building blocks. It develops `p`-divisible groups,
-formal Lie groups and Tate's theorems using PadicPeriodRings §2, and then works over Dedekind
+formal Lie groups and Tate's theorems using PadicPeriodRings §§2.1–2.8, and then works over Dedekind
 bases: models, Raynaud's theory with its tame characters, Oort–Tate, gluing and descent.
 Layer R07.2 classifies over perfect fields by Dieudonné
 modules and reaches out to smooth, semiperfect and valuation-ring bases; its last targets use
@@ -177,11 +177,13 @@ with the two rigid building blocks, étale groups (Galois modules) and multiplic
 AbelianSchemesAndArithmeticModuli §A4.5: torsion levels, duality, Tate modules, the connected–étale
 sequence over a henselian local base, recognition on the truncated carrier of
 AbelianSchemesAndArithmeticModuli §A4.5a, formal Lie groups and dimension, and Tate's two
-theorems over a complete discrete valuation ring, using Tate–Sen from PadicPeriodRings §2. Over
+theorems over a complete discrete valuation ring, using Tate–Sen from PadicPeriodRings §§2.1–2.8. Over
 Dedekind bases it treats schematic closure and finite flat models, Raynaud's uniqueness theorem and
 his theory of `F`-vector schemes (written in the tame characters, which are introduced here), the
 Oort–Tate classification, gluing over rings of `S`-integers, Raynaud's embedding into abelian
-schemes and flat descent.
+schemes and flat descent. It ends with quasi-isogenies, quasi-polarisations and their Rosati
+involutions, and the Lie module of a `p`-divisible group over a base on which `p` is locally
+nilpotent.
 
 ### R07.1.1 Relative Frobenius and Verschiebung of commutative group schemes
 
@@ -299,7 +301,7 @@ Theorem 34, p. 37: order invertible implies étale.)
 (finite étale Galois categories and geometric fibre functors); Mathlib
 `AlgebraicGeometry.AffineScheme.equivCommRingCat`; Mathlib `CommAlgCat.FiniteEtale`; Mathlib
 `CategoryTheory.PreGaloisCategory.functorToContAction`; Tau Ceti
-`TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat`; TauCetiRoadmap.ModularCurves Layers 0D
+`TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat`; TauCetiRoadmap.ModularCurves Layers 0.4
 (the field dictionary and transport of group objects) and `0E` (descent of the twisted form).
 
 **Checks.**
@@ -435,7 +437,7 @@ cotangent et déformations II*, LNM `283`, VII.4.2.5); Pilloni 2020, §10.2, pro
 groups; BCGP 2021, §4.5.1 (pp. 99–100), §4.5.6 (p. 101) and the proof of Lemma 4.5.9 (p. 102),
 arXiv:1812.09269v3: the same rigidity used without reference for the Hecke correspondences at `p`.)
 
-*Needs:* TauCetiRoadmap.ModularCurves Layer 0B; SchemeAndStackFoundations §4.1 (thickenings,
+*Needs:* TauCetiRoadmap.ModularCurves Layer 0.2; SchemeAndStackFoundations §4.1 (thickenings,
 formally smooth and formally étale morphisms, the infinitesimal lifting criterion); Tau Ceti
 `TauCeti.multiplicativeTypeCommHopfAlgProperty`.
 
@@ -462,12 +464,12 @@ Prove `BarsottiTate.exact_levels`. For a `p`-divisible group `G = (G_v)` of heig
 is killed by `p^t`, so `p^v` factors through `j : G_{v+t} → G_t`. Left exactness is `(i)`. The induced
 `G_{v+t}/G_v → G_t` is a monomorphism of finite locally free groups of the same rank `p^{ht}`, hence an
 isomorphism (a surjective endomorphism of a finitely generated module is bijective; quotients from
-ModularCurves Layer 0C). (iii) follows from `(ii)` with `t = 1: p` is levelwise the map `G_{v+1} → G_v`
+ModularCurves Layers 0C and 0.10). (iii) follows from `(ii)` with `t = 1: p` is levelwise the map `G_{v+1} → G_v`
 with kernel `G_1` of rank `p^h`. (Stix 2012, §9.1.1–9.1.3, Lemma 61, Proposition 62 and Corollary 64,
 pp. 54–55: the statement and proof.)
 
 *Needs:* AbelianSchemesAndArithmeticModuli §A4.5 (`BarsottiTate`); TauCetiRoadmap.ModularCurves
-Layer 0C.
+Layers 0.3 and 0.10.
 
 **Checks.**
 
@@ -515,7 +517,7 @@ The API:
   representation; these are different limits.
 
 *Needs:* AbelianSchemesAndArithmeticModuli §A4.5 (`BarsottiTate`); Tau Ceti
-`TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat`; TauCetiRoadmap.ModularCurves Layers 0B and `0E`;
+`TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat`; TauCetiRoadmap.ModularCurves Layers 0.2 and `0E`;
 §R07.1.5.
 
 **Checks.**
@@ -561,7 +563,7 @@ The API:
 *Needs:* §R07.1.6; §R07.1.5; Tau Ceti
 `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDuality`; Tau Ceti
 `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDualBaseChangeIso`;
-TauCetiRoadmap.ModularCurves Layer 0B.
+TauCetiRoadmap.ModularCurves Layer 0.2.
 
 **Checks.**
 
@@ -647,7 +649,7 @@ p. 38: the finite-level sequence; Stix 2012, §9.2(5), p. 56: the tower-level st
 §8.1.1, Proposition 40(4), p. 39: the splitting in the opposite order.)
 
 *Needs:* §R07.1.6; §R07.1.5; AbelianSchemesAndArithmeticModuli §A4.5
-(`BarsottiTate.connectedEtale`); TauCetiRoadmap.ModularCurves Layers 0C and `7E`; Mathlib
+(`BarsottiTate.connectedEtale`); TauCetiRoadmap.ModularCurves Layers 0.3, 0.10 and `7E`; Mathlib
 `HenselianLocalRing`.
 
 **Checks.**
@@ -682,7 +684,7 @@ paragraph after Proposition 4.6.2 and facts (1)–(2), supplies the definition a
 owned by AbelianSchemesAndArithmeticModuli §A4.5a.
 
 *Needs:* AbelianSchemesAndArithmeticModuli §A4.5a (`TruncatedBT` and its basic API);
-TauCetiRoadmap.ModularCurves Layers 0B and 0C (finite locally free groups, quotients and ranks).
+TauCetiRoadmap.ModularCurves Layers 0.2, 0.3 and 0.10 (finite locally free groups, quotients and ranks).
 
 **Checks.**
 
@@ -734,7 +736,7 @@ of Lemma 10.1.1 and footnote `14`, p. 57: the fibrewise criterion, proved for `n
 case asserted and attributed to Fargues.)
 
 *Needs:* AbelianSchemesAndArithmeticModuli §A4.5a (`TruncatedBT`); §R07.1.1;
-DerivedModuleAlgebra §0.4 (the full cotangent complex); TauCetiRoadmap.ModularCurves Layer 0B;
+DerivedModuleAlgebra §0.4 (the full cotangent complex); TauCetiRoadmap.ModularCurves Layer 0.2;
 Tau Ceti `Module.Flat.of_flat_fiber` (fibrewise flatness of finitely presented modules).
 
 **Checks.**
@@ -963,18 +965,19 @@ Lemma 1, pp. 164–165: the discriminant formula `disc(G(v)) = (p^{n v p^{hv}})`
 
 ### R07.P2 Crystalline period ring and its structures
 
-Throughout §§R07.P2–R07.P5a, `p` is prime, `K/ℚ_p` is finite inside `PadicAlgCl p`,
-`G_K` has its Krull topology, `C_p` is `PadicComplex p` with the supplied continuous Galois
-action, `k` is the residue field of `K`, and `K₀ = Frac W(k)`. All period rings carry their
-canonical period topologies; `V` is a finite-dimensional continuous `ℚ_p`-representation.
+Throughout §§R07.P2–R07.P5a, use a p-adic field `K` in the sense of PadicPeriodRings, with
+perfect residue field `k`, `K₀=Frac W(k)` and native algebraic-closure completion `C_K`.
+The Galois group has its Krull topology. A specified valued embedding into Mathlib’s `PadicComplex p`
+gives the comparison of PadicPeriodRings §2.1. All period rings carry their canonical period
+topologies; `V` is a finite-dimensional continuous `ℚ_p`-representation.
 
-Import the principal `O_{ℂ_p}` envelope, its divided-power presentation, separated `p`-adic
-completion, initial property, `θ_cris` and logarithmic period from PadicPeriodRings §3.
+Import the principal `O_{C_K}` envelope, its divided-power presentation, separated `p`-adic
+completion, initial property, `θ_cris` and logarithmic period from PadicPeriodRings §§4.1–4.3.
 Import `B_cris^+=A_cris[1/p], B_cris=B_cris^+[1/t]` and their topological period
-structures from PadicPeriodRings §4.1: the continuous `G_K`-action, Witt Frobenius,
+structures from PadicPeriodRings §§3.1–3.3, 5.1–5.6: the continuous `G_K`-action, Witt Frobenius,
 `φ(t)=pt`, the `K₀`-embedding with `σ`-semilinear Frobenius, the injective maps
 `B_cris→B_dR` and `K⊗_{K₀}B_cris→B_dR`, and the pullback filtration.
-Use these supplied objects and identities at finite `K` throughout this roadmap.
+Use these supplied objects and identities over the general base.
 The arithmetic realization comparisons are specified in §R07.3.0.
 
 (Fontaine, Le corps des périodes, Theorem 2.2.1 and proof, pp. 76–77;
@@ -986,16 +989,16 @@ This roadmap and its consumers call these supplied objects `aCris` (the carrier 
 `bCris_toBDR` (its period map to `B_dR`), `bCris_frobenius` (its Frobenius) and
 `bCris_generatorIndependent` (the generator-change identifications). They are:
 
-- The `O_{ℂ_p}` carrier `A_cris` of PadicPeriodRings §3.
+- The `O_{ℂ_p}` carrier `A_cris` of PadicPeriodRings §§4.1–4.3.
 - Its supplied canonical PD `A_inf`-algebra isomorphism from the completed explicit model,
-  preserving `θ_cris` and the logarithmic period; §4.1 supplies compatibility with `G_K`,
+  preserving `θ_cris` and the logarithmic period; §5.1 supplies compatibility with `G_K`,
   Frobenius and the `B_dR^+` map.
-- The supplied localization `B_cris`, obtained by inverting `p` and `t` (§4.1).
-- The supplied injective Galois-compatible period map `B_cris → B_dR` (§4.1).
+- The supplied localization `B_cris`, obtained by inverting `p` and `t` (§5.1).
+- The supplied injective Galois-compatible period map `B_cris → B_dR` (§5.1).
 - The supplied `σ`-semilinear Frobenius of `B_cris`, commuting with `G_K` and sending `t` to
-  `pt` (§4.1).
+  `pt` (§5.1).
 - The supplied canonical identifications under changes of primitive kernel generator or Tate
-  generator (§§3, 4.1).
+  generator (Layers 4–5).
 
 **Checks on the imported interface.**
 
@@ -1004,14 +1007,14 @@ This roadmap and its consumers call these supplied objects `aCris` (the carrier 
 - `θ(t)=0` before `t` is inverted; `θ` cannot extend as a unital map `B_cris→C_p`.
 - The period map to `B_dR` is injective and respects `G_K`; a free formal PD variable does not satisfy this comparison.
 
-*Needs:* PadicPeriodRings §§3, 4.1 (principal envelope, completed model, logarithm,
+*Needs:* PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1–5.6 (principal envelope, completed model, logarithm,
 crystalline carriers and period structure maps).
 
 ### R07.P3 Fundamental period sequences with continuous sections
 
 Consume NoncommutativeAndEquivariantIwasawa §F.6, *Period sequences and exponential*:
 its continuous nonequivariant sections of the fundamental
-sequence of PadicPeriodRings §4.3 and its pullback
+sequence of PadicPeriodRings §7.4 and its pullback
 `0→ℚ_p→B_cris^(φ=1)⊕B_dR^+→B_dR→0`, and of the companion sequence
 `0→ℚ_p→B_cris⊕B_dR^+→B_cris⊕B_dR→0`.
 The first maps are diagonal; the last maps are respectively `x−y` and
@@ -1022,7 +1025,7 @@ coefficient extensions, and the supplied boundary
 hypothesis. The sections and topologies are part of the supplied interface, not consequences
 of algebraic exactness alone.
 
-For a `p`-divisible group `G` of arbitrary height over `O_K`, use
+For a `p`-divisible group `G` of arbitrary height over the integers `O_K` of a p-adic field, use
 `T = BarsottiTate.tateModule G` and `V = T⊗_{ℤ_p}ℚ_p` from §R07.1.8, whose
 finite levels satisfy `T/pⁿT ≅ G[pⁿ](K̄)` for `n≥1`. Identify the supplied sequences
 and boundaries on the realization interfaces of §R07.P5. The tensor flip
@@ -1049,8 +1052,8 @@ Example 3.9, p. 359, for the rank-one boundary cases.)
 - For `V = ℚ_p`, the diagonal scalar pair maps to zero under the difference map; the sign is `x−y`.
 - On a Tate twist, tensoring and the boundary commute with the twist and retain the period's continuous Galois action.
 - For `G=ℚ_p/ℤ_p`, `V=ℚ_p` and `D_dR(V)/Fil⁰=0`, so the exponential image
-  `H¹_e(K,V)` is zero, while `H¹_f(K,V)` contains the nonzero unramified class.
-- For `G=μ_{p^∞}`, `V=ℚ_p(1)` and the two specialized boundaries agree on
+  `H¹_e(K,V)` is zero. For finite `K/ℚ_p`, `H¹_f(K,V)` contains the nonzero unramified class.
+- For finite `K/ℚ_p` and `G=μ_{p^∞}`, `V=ℚ_p(1)` and the two specialized boundaries agree on
   `D_dR(V)/Fil⁰`; their image is the rational Kummer image of `O_K^×` and excludes
   a uniformizer class. Here `T/pⁿT=μ_{pⁿ}(K̄)`.
 - For the nonzero finite flat group `μ_p`, its generic points tensor to zero over
@@ -1058,17 +1061,17 @@ Example 3.9, p. 359, for the rank-one boundary cases.)
 
 *Needs:* NoncommutativeAndEquivariantIwasawa §F.6, *Period sequences and exponential*
 (`blochKatoExp`, continuous sections and tensor-cochain long exact sequences);
-PadicPeriodRings §4.3 (underlying fundamental
+PadicPeriodRings §7.4 (underlying fundamental
 exact sequence); §§R07.P2 and R07.P5 (period and realization interfaces);
 §R07.1.8 (Tate modules and finite levels); §R07.1.24a (finite-flat model predicate);
 §R07.P5a (integral coefficient predicates over unramified bases).
 
 ### R07.P4 Period fixed fields and dimension bounds
 
-Import PadicPeriodRings §4.3's fixed fields and regularity at finite `K/ℚ_p: (B_dR^+)^G_K=B_dR^G_K=K` and `B_cris^G_K=K₀`, injectivity of the invariant
+Import PadicPeriodRings §§7.1–7.2’s fixed fields and regularity over a p-adic field `K`: (B_dR^+)^G_K=B_dR^G_K=K` and `B_cris^G_K=K₀`, injectivity of the invariant
 comparison maps, the dimension bounds `dim_K D_dR(V)≤dim_ℚp V` and
 `dim_K₀ D_cris(V)≤dim_ℚp V`, and the period-line invertibility criterion.
-Use these supplied identities on the finite-`K` interfaces of §§R07.P2 and R07.P5;
+Use these supplied identities on the interfaces of §§R07.P2 and R07.P5;
 §R07.3.0 supplies their compatibility with the arithmetic realization comparisons.
 
 (Fontaine, Le corps des périodes, §1.5.7, p. 74; §4.1, pp. 83–84; Fontaine, Représentations semi-stables, Proposition 1.4.2, pp. 123–124; Proposition 5.1.2 and Lemma 5.1.3, pp. 155–156; Nizioł, §2, pp. 749–750.)
@@ -1079,22 +1082,21 @@ Use these supplied identities on the finite-`K` interfaces of §§R07.P2 and R07
 - For `V = 0` both dimension bounds are equalities with dimension zero.
 - For ramified `K/ℚ_p`, the crystalline fixed field is `K₀`, not `K`; the scalar-extension injection into `B_dR` uses `K⊗_{K₀}B_cris`.
 
-*Needs:* PadicPeriodRings §4.3 (fixed fields, regularity and dimension bounds); §R07.P2 (supplied crystalline structures).
+*Needs:* PadicPeriodRings §§7.1–7.2 (fixed fields, regularity and dimension bounds); §R07.P2 (supplied crystalline structures).
 
 ### R07.P5 Crystalline and de Rham realization data
 
-Import the finite-`K` specializations of PadicPeriodRings §§4.2–4.3's invariant
+Import the general-base period structures of PadicPeriodRings §§6.1–6.3, 7.1–7.4's invariant
 functors and rational predicates. In the tensor order used here,
 `D_cris(V)=(V⊗B_cris)^G_K` over `K₀` and `D_dR(V)=(V⊗B_dR)^G_K` over `K`,
 with inherited Frobenius and filtration. The tensor flip identifies these with the
 supplier's `(B⊗V)^G_K`, naturally in `V` and compatibly with coefficient extension,
 Tate twists and comparison maps. Use the supplied crystalline and de Rham predicates,
-including their dimension-equality and comparison-map-isomorphism formulations.
+defined by their comparison-map isomorphisms, with dimension equality as a theorem on finite-dimensional continuous representations.
 Finite coefficient fields `E/ℚ_p` act through scalar restriction and the commuting
-`E`-action on invariants. The finite-`K` arithmetic comparisons are §R07.3.0.
+`E`-action on invariants. The arithmetic comparisons are in §R07.3.0 on the same base.
 
-Prove `crystalline_isDeRham` on this supplied interface using the injective map
-`K⊗_{K₀}B_cris→B_dR`. Retain the inherited filtration jump `−1` on `ℚ_p(1)`;
+Import `crystalline_isDeRham` from PadicPeriodRings §7.3, proved there for every complete discretely valued mixed-characteristic `K` with perfect residue field and every linear representation via comparison isomorphisms. Use this implication on the general-base arithmetic interface. Retain the inherited filtration jump `−1` on `ℚ_p(1)`;
 §R07.P7.1 defines its labelled Hodge–Tate weight as `+1`. The semistable interface
 uses §R07.3.0, and §R07.P5a supplies the integral coefficient predicates.
 
@@ -1102,16 +1104,16 @@ uses §R07.3.0, and §R07.P5a supplies the integral coefficient predicates.
 
 This roadmap and its consumers call these `dCris` and `dDeRham` (the two invariant functors),
 `IsCrystalline` and `IsDeRham` (the two predicates), `crystalline_iff_dim` (the dimension
-criterion) and `crystalline_isDeRham` (the implication above). They are:
+criterion) and `crystalline_isDeRham` (the imported implication above). They are:
 
-- The supplied period tensor invariants `D_cris(V)` over `K₀` (§4.2), in the tensor order above.
-- The supplied period tensor invariants `D_dR(V)` over `K` with filtration (§4.2), in the tensor
+- The supplied period tensor invariants `D_cris(V)` over `K₀` (§6.1), in the tensor order above.
+- The supplied period tensor invariants `D_dR(V)` over `K` with filtration (§6.1), in the tensor
   order above.
-- The supplied crystalline predicate (§4.3).
-- The supplied de Rham predicate (§4.3).
+- The supplied crystalline predicate (§7.3).
+- The supplied de Rham predicate (§7.3).
 - The supplied equivalence between dimension equality and the crystalline comparison
-  isomorphism (§4.3).
-- Crystalline implies de Rham, through the canonical embedding `K ⊗_{K₀} B_cris → B_dR`.
+  isomorphism (§7.3).
+- Every crystalline representation is de Rham: the general `crystalline_isDeRham` theorem of PadicPeriodRings §7.3, specialized here to finite `K` without a second definition or proof.
 
 **Checks.**
 
@@ -1119,12 +1121,12 @@ criterion) and `crystalline_isDeRham` (the implication above). They are:
 - `D_cris(ℚ_p(n))` is generated by `t^−n`, Frobenius `p^−n` and filtration jump `−n`.
 - For ramified `K, D_cris` is a `K₀`-space while `D_dR` is a `K`-space; identifying their scalar rings is wrong.
 
-*Needs:* PadicPeriodRings §§4.2–4.3 (invariant functors, rational predicates and regularity);
+*Needs:* PadicPeriodRings §§6.1–6.3, 7.1–7.4 (invariant functors, rational predicates and regularity);
 §R07.P2 (supplied crystalline structures); §R07.P4 (finite-`K` fixed-field interface).
 
 ### R07.P5a Crystalline predicates for integral coefficients
 
-**Integral crystalline coefficient predicates.** For unramified `K/ℚ_p`, define `IsTorsionCrystalline` for a finite `ℤ_p`-Galois module `R` in `[a,b]` by existence of stable lattices `R′⊆R″` in a crystalline rational representation of weights `[a,b]` and a Galois-equivariant isomorphism `R≅R″/R′`. Define `IsIntegralCrystalline` for a finite-type integral module by this predicate on every `R/p^mR, m≥1`. For `O`-coefficients first restrict scalars to `ℤ_p`. These definitions use §R07.P5's rational crystalline predicate and no small-weight realization. Prove invariance under equivariant isomorphisms, scalar restriction, and closure under finite products and subquotients with the same interval; a stable lattice in a crystalline rational representation has crystalline finite reductions.
+**Integral crystalline coefficient predicates.** For `K=W(k)[1/p]` with perfect `k`, define `IsTorsionCrystalline` for a finite `ℤ_p`-Galois module `R` in `[a,b]` by existence of stable lattices `R′⊆R″` in a crystalline rational representation of weights `[a,b]` and a Galois-equivariant isomorphism `R≅R″/R′`. Define `IsIntegralCrystalline` for a finite-type integral module by this predicate on every `R/p^mR, m≥1`. For `O`-coefficients first restrict scalars to `ℤ_p`. These definitions use §R07.P5's rational crystalline predicate and no small-weight realization. Prove invariance under equivariant isomorphisms, scalar restriction, and closure under finite products and subquotients with the same interval; a stable lattice in a crystalline rational representation has crystalline finite reductions.
 
 Here `[a,b]` is always a Hodge–Tate interval with `HT(χ_p)=+1`: the witnessing rational
 representation has covariant crystalline filtration jumps in `[−b,−a]`. Torsion modules carry
@@ -1148,9 +1150,9 @@ source's Hodge–Tate interval `[c,d]`, with `HT(χ_p)=−1`, becomes `[−d,−
 
 ### R07.P7.1 Period functors with finite coefficients
 
-Let `K/ℚ_p` inside `ℂ_p` and `E/ℚ_p` be finite, with `E`
-containing all embeddings of `K`, and `V` a finite-dimensional continuous `E`-representation of
-`G_K`. Consume the topological period rings and actions of PadicPeriodRings §§1–2,
+Let `K` be a p-adic field in the sense of PadicPeriodRings, `E/ℚ_p` a finite
+coefficient extension, and `V` a finite-dimensional continuous `E`-representation of `G_K`.
+Retain the action of `K⊗_{ℚ_p}E` on the period module. Consume the topological period rings and actions of PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3,
 the fixed fields of §R07.P4 and the realization and predicate of §R07.P5. Write `D_dR(V)` for the supplied
 `dDeRham(Res_{ℚ_p} V)` and use its `IsDeRham` predicate, filtration and canonical comparison map.
 Prove the named adapter `GaloisRep.deRhamSupplierEquiv`: the tensor flip
@@ -1163,11 +1165,11 @@ It commutes with every finite coefficient extension `E'/E`, identifying
 De Rham admissibility and its dimension bound are inherited from the supplier;
 use the bound to prove that admissibility is equivalent to freeness of rank `dim_E V` over
 `K ⊗_{ℚ_p} E`.
-Set `B_HT = ⨁_{i∈ℤ} ℂ_p(i)` as a graded Galois algebra, define
+Set `B_HT = ⨁_{i∈ℤ} C_K(i)` as a graded Galois algebra, define
 `D_HT(V) = (B_HT ⊗_{ℚ_p} V)^{G_K}` and Hodge–Tate by its canonical comparison isomorphism,
 equivalently freeness of the same rank over `K ⊗ E`. Prove its dimension bounds, the natural
 injection `gr D_dR(V) → D_HT(V)` and its being an isomorphism for de Rham `V`, hence de Rham
-implies Hodge–Tate. Split `K ⊗ E = ∏_{τ:K→E} E` to define the labelled weight multisets: a jump
+implies Hodge–Tate. When `K/ℚ_p` is finite and `E` contains all embeddings of `K`, split `K ⊗ E = ∏_{τ:K→E} E` to define the labelled weight multisets: a jump
 at filtration index `i` has weight `−i` with multiplicity `dim_E gr^i(e_τ D_dR(V))` in the de Rham
 case, so `HT_τ(χ_p) = +1`. The adapter preserves the filtration and assigns weight `+1` to the cyclotomic character
 at this labelled-weight step. For crystalline `V`, prove the interval identity
@@ -1177,7 +1179,7 @@ For `ℚ̄_p`-coefficients, first
 descend by ArithmeticGaloisRepresentations §1.5, enlarge `E` to contain the embeddings, and prove that extension of `E` preserves
 these properties and weight multisets, independently of the model
 (Patrikis 2019, §§2.2.1–2.2.2, pp. 21–23; Brinon–Conrad, §6.1 and §6.3, Proposition 6.3.2, pp. 73–76).
-*Needs:* ArithmeticGaloisRepresentations §§1.1–1.2, 1.5; PadicPeriodRings §§1–2; §§R07.P4–R07.P5.
+*Needs:* ArithmeticGaloisRepresentations §§1.1–1.2, 1.5; PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3; §§R07.P4–R07.P5.
 
 **Checks.**
 
@@ -1197,7 +1199,7 @@ these properties and weight multisets, independently of the model
 
 ### R07.P7.2 Labelled Sen operators
 
-For the finite-coefficient inputs above, use the Sen operator of PadicLocalLanglandsForGL2Qp
+For the finite-base, embedding-labelled specialization above, use the Sen operator of PadicLocalLanglandsForGL2Qp
 §0.2, constructed from `D_dif(V)` on the Sen module over `K_∞ = K(μ_{p^∞})`, with its
 labelled decomposition over
 `K ⊗_{ℚ_p} E`, one factor for each embedding, its functoriality and its compatibility with
@@ -1313,7 +1315,7 @@ For connected `G` this is the points of its formal Lie group; for étale `G` it 
 group of residue-field points. Its functoriality, connected–étale exactness and logarithm
 are part of this target (Stix §11.1, Definition of points and Example `81`, pp. 68–69).
 
-*Proof sketch.* Tate–Sen (PadicPeriodRings §2): `H^0(G_K, C) = K, H^0(G_K, C(j)) = 0` and `H^1(G_K, C(j)) = 0` for
+*Proof sketch.* Tate–Sen (PadicPeriodRings §§2.1–2.8): `H^0(G_K, C) = K, H^0(G_K, C(j)) = 0` and `H^1(G_K, C(j)) = 0` for
 `j ≠ 0` (Tate Theorems `1`–`2`; Stix Theorem 88). The logarithm of the formal group gives `0 → Φ_p(G) → Ĝ(𝒪_C) → t_G(C) → 0`, and the Cartier pairing gives `α : Ĝ(𝒪_C) → Hom(T_p(G^D), 𝔘)` with differential
 `dα` (Stix §11.3–11.5). Injectivity of `α_R` and `dα_R`: reduce to `G` connected or étale by exactness of `G ↦ Ĝ(R)` on the connected–étale sequence; `Ĝ(R)` contains no `K`-vector space (Stix Theorem 91, Steps
 `1`–`4`). Surjectivity by dimensions: `d = dim_K W^{G_K}, d′ = dim_K W′^{G_K}` for `W = Hom(T_p G, C), W′ = Hom(T_p G^D, C)`; the invariants pair into `H^0(G_K, C(−1)) = 0`, so `d + d′ ≤ h = n + n′` (§R07.1.15),
@@ -1322,7 +1324,7 @@ uniquely since `H^1(G_K, C(1)) = 0 = H^0(G_K, C(1))` (Stix Corollaries `92`–`9
 `(ii)`. (Tate 1967, (4.1), Theorem 3 and its Corollary 1, pp. 179–180: parts `(i)` and (iii); Stix 2012,
 §11.7, Theorem 91 and Corollaries `92`–`93`, pp. 73–75: part `(ii)`, with a full proof of `(i)`.)
 
-*Needs:* §R07.1.8; §R07.1.14; §R07.1.15; §R07.1.7; §R07.1.13; PadicPeriodRings §2 (`tateSen`, `PadicFieldCompletion`).
+*Needs:* §R07.1.8; §R07.1.14; §R07.1.15; §R07.1.7; §R07.1.13; PadicPeriodRings §§1.1, 1.9, 2.8 (`PadicFieldCompletion`, `tateSen_H0`, `tateSen_H1`).
 
 **Checks.**
 
@@ -1350,7 +1352,7 @@ the preimage `𝒥` of the ideal `I` of `H`; `𝒜/𝒥 ⊆ A/I` is torsion free
 `R`; it is finitely presented as a quotient of the finitely presented `R`-module `𝒜` by a submodule with
 flat quotient. Closure commutes with fibre products over `R` (flatness), so it takes the group law of
 `H` to one on `ℋ: ℋ` is a closed flat subgroup scheme, finite since `𝒢` is. The quotient `𝒢/ℋ` by a finite
-flat closed subgroup is representable and finite flat (ModularCurves Layer 0C). Bijection: a closed
+flat closed subgroup is representable and finite flat (ModularCurves Layers 0C and 0.10). Bijection: a closed
 `R`-flat subgroup `𝒳 ⊆ 𝒢` is the closure of `𝒳_K`, since its ring embeds in its generic ring. (Raynaud
 1974, §2.1, pp. 259–260: the statement and proof.)
 
@@ -1362,7 +1364,7 @@ coordinate algebra of `𝒢` it is zero. A generic sub-Hopf algebra instead desc
 a quotient group: its intersection with the integral coordinate algebra constructs
 a quotient Hopf order, rather than the closed subgroup `ℋ` in this target.
 
-*Needs:* TauCetiRoadmap.ModularCurves Layer 0C; Mathlib `IsDiscreteValuationRing`; Tau Ceti
+*Needs:* TauCetiRoadmap.ModularCurves Layers 0.3 and 0.10; Mathlib `IsDiscreteValuationRing`; Tau Ceti
 `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat`.
 
 **Checks.**
@@ -1392,13 +1394,13 @@ There is a canonical `G_K`-equivariant exact sequence
 
 *Construction.* For each `n`, let `P_n = [p^n]⁻¹(H)` inside `G[p^{n+N}]`. The map `P_n → H` is
 the base change of the finite faithfully flat map `[p^n]`, so `P_n` is finite locally free.
-The finite quotient `P_n/H` is representable by ModularCurves Layer 0C. These are `Q[p^n]`,
+The finite quotient `P_n/H` is representable by ModularCurves Layers 0C and 0.10. These are `Q[p^n]`,
 of rank `p^{nh}`, and their transition sequences prove `p`-divisibility. Over `K̄` the exact
 sequence follows by taking compatible `p`-power lifts in `Q` and recording their boundary
 in `H`. (Tate 1967, §2, pp. 160–165: levels, isogenies and Tate modules; Stix 2012, §9.1,
-pp. 55–56: the sheaf definition and isogenies; ModularCurves Layer 0C: finite quotients.)
+pp. 55–56: the sheaf definition and isogenies; ModularCurves Layers 0C and 0.10: finite quotients.)
 
-*Needs:* §R07.1.5; §R07.1.6; §R07.1.8; §R07.1.20; ModularCurves Layer 0C.
+*Needs:* §R07.1.5; §R07.1.6; §R07.1.8; §R07.1.20; ModularCurves Layers 0.3 and 0.10.
 
 **Checks.**
 
@@ -1427,7 +1429,7 @@ whose kernels are distinct generically but have the same nonzero reduction, as i
 the closure and the shift; pp. 182–183, immediately after that proof: Serre's counterexample.)
 
 *Needs:* §R07.1.20; §R07.1.8; §R07.1.5; §R07.1.9; §R07.1.16; §R07.1.19;
-TauCetiRoadmap.ModularCurves Layers 2B and `7E` (elliptic quotients and torsion towers).
+TauCetiRoadmap.ModularCurves Layers 2.2 and `7E` (elliptic quotients and torsion towers).
 
 **Checks.**
 
@@ -1509,7 +1511,7 @@ vanishes, since the ring of `𝒢` embeds in that of `𝒢_K` (flatness). (Oort�
 flatness of closures on which the
 correspondence rests.)
 
-*Needs:* §R07.1.20; TauCetiRoadmap.ModularCurves Layers 0B and `0D`; Tau Ceti
+*Needs:* §R07.1.20; TauCetiRoadmap.ModularCurves Layers 0.2 and `0D`; Tau Ceti
 `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat`.
 
 **Checks.**
@@ -1716,10 +1718,12 @@ The API:
   `F_{p^n} → k̄`, the level-`n` character is PadicLocalLanglandsForGL2Qp §0.3's `fundamentalCharacter`; its
   Frobenius powers, norm and cyclotomic identity agree with that API.
 - For `K` a nonarchimedean local field (finite residue
-  field), `θ` agrees with Tau Ceti LocalFieldsRamification Layer 4's tame character `I_K/P_K ≅ Ẑ^{(p′)}(1)` (`TauCeti.inertiaTameCharacter`), composed with `lim μ_d ≅ Ẑ^{(p′)}(1)`.
+  field), `θ` agrees with the map induced by `TauCeti.inertiaTameCharacter` on `I_K/P_K`, using
+  `TauCeti.quotientWildInertiaSubgroupEquiv` and `lim μ_d ≅ Ẑ^{(p′)}(1)` to identify the targets.
 
 *Needs:* Mathlib `Field.absoluteGaloisGroup`; Mathlib `IsDiscreteValuationRing`;
-TauCetiRoadmap.LocalFieldsRamification Layer 4; PadicLocalLanglandsForGL2Qp §0.3 (the
+Tau Ceti `TauCeti.inertiaTameCharacter` and `TauCeti.quotientWildInertiaSubgroupEquiv`;
+PadicLocalLanglandsForGL2Qp §0.3 (the
 finite-residue fundamental-character API); ArithmeticGaloisRepresentations §2.3 (the residual
 tame-inertia classification).
 
@@ -1772,7 +1776,7 @@ coordinate form of the ring map to group endomorphisms, with its contravariant
 direction fixed by relative `Spec`.
 
 *Needs:* Tau Ceti `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat`; TauCetiRoadmap.ModularCurves
-Layer 0B.
+Layer 0.2.
 
 **Checks.**
 
@@ -1806,7 +1810,7 @@ isomorphic because `u_{i+1}` can be solved from `u_i^{q−1} =` (unit) by hensel
 §1.4, Théorème 1.4.1, p. 255: the classification; Raynaud 1974, §1.5, Corollaires 1.5.1–1.5.2, pp.
 257–258: the local and strictly henselian forms.)
 
-*Needs:* §R07.1.27; TauCetiRoadmap.ModularCurves Layer 0E.
+*Needs:* §R07.1.27; TauCetiRoadmap.ModularCurves Layer 0.5.
 
 Over a mixed-characteristic DVR with `v(p)=e`, package the local equations as
 `FVectorScheme.normalForm`, recording the cyclic eigenlines, `γ_iδ_i=w`,
@@ -2101,7 +2105,7 @@ Oort–Tate 1970, §3, Lemma 4, p. 17: part `(i)`; Oort–Tate 1970, Introductio
 
 *Needs:* §R07.1.34; §R07.1.23; TauCetiRoadmap.ClassFieldTheory Layers 7 and `11` (the local and
 global Artin maps);
-TauCetiRoadmap.ModularCurves Layer 0E.
+TauCetiRoadmap.ModularCurves Layer 0.5.
 
 **Checks.**
 
@@ -2157,7 +2161,7 @@ closure of its generic fibre (§R07.1.20), so `K = M^⊥` and `J^D/M^⊥ ≅ M^D
 the reader). (Pilloni 2020, §14.3, Lemma 14.3.2, p. 94: `J^D/M^⊥ = M^D` for schematic closures over
 `O_K`.)
 
-*Needs:* §R07.1.20; §R07.1.24; TauCetiRoadmap.ModularCurves Layer 0B.
+*Needs:* §R07.1.20; §R07.1.24; TauCetiRoadmap.ModularCurves Layer 0.2.
 
 **Checks.**
 
@@ -2257,7 +2261,7 @@ AbelianSchemesAndArithmeticModuli A3 (finite flat quotients). (Anschütz–Le Br
 closed immersion into a projective abelian scheme, citing Berthelot–Breen–Messing 3.1.1, and its use
 to get exact sequences `0 → G → X → X′ → 0`.)
 
-*Needs:* AbelianSchemesAndArithmeticModuli Layer A3; TauCetiRoadmap.ModularCurves Layer 0B.
+*Needs:* AbelianSchemesAndArithmeticModuli §A3.3 (*Quotients by finite locally free subgroups*); TauCetiRoadmap.ModularCurves §0.2.
 
 **Checks.**
 
@@ -2288,7 +2292,7 @@ finite projective modules, finite locally free group schemes and `p`-divisible g
 `p`-completely faithfully flat maps; Stacks Project, Tag 0D4B: finite projective modules over a
 `p`-complete ring as compatible systems modulo `p^n`.)
 
-*Needs:* §R07.1.6; TauCetiRoadmap.ModularCurves Layer 0E; Mathlib `Module.Projective`.
+*Needs:* §R07.1.6; TauCetiRoadmap.ModularCurves Layer 0.5; Mathlib `Module.Projective`.
 
 **Checks.**
 
@@ -2297,6 +2301,305 @@ finite projective modules, finite locally free group schemes and `p`-divisible g
 - Without bounded `p^∞`-torsion, `R/p^n → R′/p^n` need not be flat for a
   `p`-completely flat `R → R′`, and the levelwise descent argument fails (Anschütz–Le Bras, Example `A`.`4`
   gives a ring with unbounded `p^∞`-torsion).
+
+### R07.1.42 Isogenies and quasi-isogenies of `p`-divisible groups
+
+Define `BarsottiTate.IsIsogeny`, `BarsottiTate.QuasiIsogeny` and
+`BarsottiTate.QuasiIsogeny.height`. Let `S` be a scheme and `G`, `H` `p`-divisible groups over `S`,
+of locally constant heights `h(G)` and `h(H)`, viewed as the fppf sheaves `colim_v G_v` and
+`colim_v H_v`. A homomorphism `f : G → H` (§R07.1.6) is an **isogeny** if it is an epimorphism of
+fppf sheaves whose kernel is represented by a finite locally free group scheme over `S`; its height
+`ht(f)` is the locally constant function with `rk(ker f) = p^{ht(f)}` (a power of `p`: locally
+`ker f ⊆ G_n` for some `n`, and `rk(ker f)·rk(G_n/ker f) = p^{n·h(G)}`). The quasi-homomorphisms
+`Hom⁰_S(G, H)` are the global sections of the Zariski sheaf associated with
+`U ↦ Hom_U(G, H) ⊗_ℤ ℚ`, composed bilinearly; over a quasi-compact `S` this is
+`Hom_S(G, H) ⊗_ℤ ℚ`, and `End⁰_S(G) = Hom⁰_S(G, G)`. A **quasi-isogeny** `ρ : G → H` is an element
+of `Hom⁰_S(G, H)` such that every point of `S` has an open neighbourhood `U` and an integer `n ≥ 0`
+with `p^n·ρ|_U` an isogeny over `U`; its height is `ht(ρ) = ht(p^n·ρ|_U) − n·h(G)` on `U`. For a
+ring `O` and ring homomorphisms `i_G : O → End_S(G)` and `i_H : O → End_S(H)`, `ρ` is
+**`O`-linear** if `ρ ∘ i_G(a) = i_H(a) ∘ ρ` for every `a ∈ O`. Over schemes on which `p` is
+locally nilpotent these are the quasi-homomorphisms, quasi-isogenies and heights of Kim, who takes
+the quasi-isogenies to be the invertible sections of `Hom⁰`, which the last statement below shows
+to be the same (Kim, *Rapoport–Zink spaces of Hodge type*, Definition 2.3.1, pp. 8–9, arXiv `v6`).
+
+Prove:
+
+- An isogeny `f` has, locally on `S`, a homomorphism `g : H → G` with `g ∘ f = p^n` and
+  `f ∘ g = p^n`, for every `n` such that `p^n` kills `ker f`; such a `g` is an isogeny of height
+  `n·h(G) − ht(f)`, and `h(G) = h(H)` wherever an isogeny `G → H` exists.
+- Composites of isogenies are isogenies, and heights add. Quasi-isogenies are closed under
+  composition, every quasi-isogeny has an inverse in `Hom⁰` that is a quasi-isogeny, the height
+  does not depend on the choice of `U` and `n`, `ht(σ ∘ ρ) = ht(σ) + ht(ρ)` and
+  `ht(ρ^{−1}) = −ht(ρ)`. So the self-quasi-isogenies of `G` form a group `QIsog_S(G)`, with a
+  homomorphism `ht` to the locally constant functions `S → ℤ`, and the `O`-linear ones form a
+  subgroup.
+- Isogenies, quasi-isogenies, their heights and `O`-linearity are compatible with base change along
+  every `S′ → S`.
+- The dual homomorphism `f^D = (f_v^D)_v : H^D → G^D` of a homomorphism `f` (Cartier duality of
+  §R07.1.7) extends `ℚ`-linearly to `Hom⁰_S(G, H) → Hom⁰_S(H^D, G^D)`. For an isogeny `f`, `f^D` is
+  an isogeny with `ker(f^D) ≅ (ker f)^D`; so `ρ^D` is a quasi-isogeny with `ht(ρ^D) = ht(ρ)`.
+- A homomorphism `f : G → H` is an isogeny exactly when, locally on `S`, there are a homomorphism
+  `g : H → G` and an `N ≥ 0` with `g ∘ f = p^N` and `f ∘ g = p^N`. So `ρ ∈ Hom⁰_S(G, H)` is a
+  quasi-isogeny exactly when it has an inverse in `Hom⁰_S(H, G)`.
+
+*Construction.* By Deligne's theorem (ModularCurves Layer 0.2) `ker f` is killed by its rank, so
+locally `ker f ⊆ G_n` for some `n`, and `[p^n]` factors through the fppf quotient `G/ker f ≅ H`
+(ModularCurves Layers 0.3 and 0.10), giving `g` with `g ∘ f = p^n`; since `f` is an epimorphism,
+also `f ∘ g = p^n`. Then `g` is an epimorphism, and `ker g = f(G_n) ≅ G_n/ker f` is finite locally
+free of rank `p^{n·h(G) − ht(f)}`. The kernel of a composite is an extension of the two kernels and
+ranks multiply in it, which gives additivity and the independence of the height. The sequence
+`0 → ker f → G_n → H_n → ker f → 0`, whose last map is `g`, is exact; its Cartier dual
+(ModularCurves Layer 0.2) identifies `ker(f^D) ⊆ H^D_n` with `(ker f)^D`.
+
+Conversely, let `g ∘ f = p^N` and `f ∘ g = p^N`. Then `f` is an epimorphism, as `p^N` is
+(§R07.1.5), `ker f ⊆ G_N`, and `f` maps `G_N` onto `ker g`: a point `y` of `ker g` is
+fppf-locally `f(x)`, and `p^N·x = g(y) = 0`. So `0 → ker f → G_N → ker g → 0` is exact, and likewise
+`0 → ker g → H_N → ker f → 0`; the two kernels are finite and of finite presentation over `S`.
+Over a field every closed subgroup scheme of a finite group scheme is finite locally free, and an
+epimorphism of finite group schemes is faithfully flat, being the quotient by its kernel
+(ModularCurves Layers 0.3 and 0.10). Over an affine open of `S` the coordinate ring of `G_N` is
+therefore a finitely presented module over that of `ker g`, flat over the base and with fibres
+flat over those of `ker g`, hence flat over it (Tau Ceti `Module.Flat.of_flat_fiber`), and
+faithfully flat because `G_N → ker g` is surjective; so the coordinate ring of `ker g` is flat over
+the base (Tau Ceti `Module.Flat.of_faithfullyFlat_of_flat`), and likewise that of `ker f`, using
+`H_N → ker f`. Hence `f` is an isogeny,
+and `ht(f) + ht(g) = N·h(G)`. For the last statement, `Hom` groups of `p`-divisible groups are
+torsion-free (`u ∘ p = 0` forces `u = 0`, `p` being an epimorphism), so if `σ` is inverse to `ρ`
+in `Hom⁰`, then locally `ρ = p^{−a}·f` and `σ = p^{−b}·g` with `g ∘ f = p^{a+b} = f ∘ g`, and
+`p^a·ρ = f` is an isogeny.
+
+A quasi-isogeny over a closed subscheme `S₀ ⊆ S`, such as the subscheme `S/p` cut out by `p` or a
+special fibre, is a quasi-isogeny `G_{S₀} → H_{S₀}` of the base changes; the framing
+quasi-isogenies of Rapoport–Zink moduli problems are of this kind, and §R07.2.26 lifts them uniquely
+along nilpotent thickenings of affine bases on which `p` is nilpotent, the lift being invertible in
+`Hom⁰` and hence a quasi-isogeny. For abelian schemes the corresponding categories are
+AbelianSchemesAndArithmeticModuli §A6.26 and PELModuli §M1.1. The relative height of an
+`O_K`-linear quasi-isogeny of strict `O_K`-modules is that of HilbertModularVarietiesAndShimuraCurves
+§R18.5.4.
+
+*Needs:* §R07.1.5; §R07.1.6; §R07.1.7; TauCetiRoadmap.ModularCurves Layers 0.2, 0.3 and 0.10
+(finite locally free groups, Deligne's theorem, Cartier duality and quotients); Tau Ceti
+`Module.Flat.of_flat_fiber`; Tau Ceti `Module.Flat.of_faithfullyFlat_of_flat`.
+
+**Checks.**
+
+- `[p]` is an isogeny of height `h(G)` with kernel `G_1` (§R07.1.5), so `p^{−1}` is a
+  quasi-isogeny of height `−h(G)` and `ht(p^n·ρ) = ht(ρ) + n·h(G)`.
+- Over `𝔽̄_p`, `G = μ_{p^∞} × ℚ_p/ℤ_p` has no nonzero homomorphism between its two factors
+  (§R07.1.6, and `Hom(ℚ_p/ℤ_p, μ_{p^∞}) = lim_n μ_{p^n}(𝔽̄_p) = 0`), so `End⁰(G) = ℚ_p × ℚ_p`,
+  `QIsog(G) = ℚ_p^× × ℚ_p^×` and `ht(a, b) = v_p(a) + v_p(b)`: the isogenies `(p, 1)` and `(1, p)`
+  have kernels `μ_p` and `ℤ/p`, each of height `1`.
+- An isogeny `f : A → B` of abelian schemes (AbelianSchemesAndArithmeticModuli §A3.1) whose kernel
+  has constant rank `p^m·r` with `p ∤ r` induces an isogeny `f[p^∞]` of height `m`: `ker f` is
+  killed by `p^m·r` (ModularCurves Layer 0.2), so it is the product of its `p`-primary part and a
+  part killed by `r`, and `ker(f[p^∞])` is the `p`-primary part, of rank `p^m`. For a prime
+  `ℓ ≠ p`, `[ℓ]` is an automorphism of `A[p^∞]`.
+- For `S = ⨿_{n≥1} Spec k` and `G = μ_{p^∞}`, the quasi-isogeny equal to `p^{−n}` on the `n`-th
+  component lies in `QIsog_S(G)` but not in `End_S(G) ⊗_ℤ ℚ = (∏_n ℤ_p) ⊗_ℤ ℚ`, and its height
+  `−n` on the `n`-th component is unbounded. The Zariski-local denominators are part of the
+  definition, whereas the isogeny category of AbelianSchemesAndArithmeticModuli §A6.26 requires one
+  global denominator.
+
+### R07.1.43 Quasi-polarisations and their Rosati involutions
+
+Define `BarsottiTate.QuasiPolarization`, `BarsottiTate.QuasiPolarization.rosati` and
+`BarsottiTate.QuasiPolarization.adjoint`. Let `S` be a scheme, `G` a `p`-divisible group over `S`
+and `κ_G : G ≅ G^{DD}` the biduality of §R07.1.7. A **quasi-polarisation** of `G` is a
+quasi-isogeny `λ : G → G^D` (§R07.1.42) with `λ^D ∘ κ_G = −λ`, written `λ^D = −λ`. It is a
+**polarisation** if `λ` is an isogeny and **principal** if `λ` is an isomorphism. For a
+polarisation, `n ≥ 1`, an `S`-scheme `T` and `x, y ∈ G_n(T)` put `e^λ_n(x, y) = ⟨x, λ(y)⟩_n`, where
+`⟨ , ⟩_n : G_n × G_n^D → μ_{p^n}` is the Cartier pairing; `λ^D = −λ` says exactly that every
+`e^λ_n` is skew-symmetric, `e^λ_n(y, x) = e^λ_n(x, y)^{−1}`. Every polarisation is
+**alternating**: `e^λ_n(x, x) = 1` for all `n`, `T` and `x`. For odd `p` this follows from
+skew-symmetry at level `n`, `e^λ_n(x, x)` being a `p^n`-th root of unity whose square is `1`. For
+every `p`, the transition maps of §R07.1.7 give `e^λ_n(j_n x′, j_n y′) = e^λ_{n+1}(x′, y′)^p` for
+`x′, y′ ∈ G_{n+1}(T)`, where `j_n : G_{n+1} → G_n` is induced by `p`, and every `x ∈ G_n(T)` is
+`j_n x′` locally for the fppf topology (§R07.1.5); so for `p = 2`,
+`e^λ_n(x, x) = e^λ_{n+1}(x′, x′)² = 1`.
+
+A **multiplier** is a function `c : |S| → ℚ_p^×` on the underlying space of `S`, continuous for
+the Zariski topology of `|S|` and the `p`-adic topology of `ℚ_p^×`. As `v_p ∘ c` is locally
+constant, locally on `S` it is `c = p^v·u` with `v ∈ ℤ` and `u : |S| → ℤ_p^×` continuous, and `u`
+acts on every level `G_n` through its reduction modulo `p^n`, a locally constant function
+`S → (ℤ/p^n)^×`; so `c` acts on every `Hom⁰_S(G, H)`, commuting with composition and with
+duality, `(c·f)^D = c·f^D`. The multipliers are the units of `End⁰_S(μ_{p^∞})`, since
+`End_S(μ_{p^∞}) = lim_n Γ(S, ℤ/p^n)` consists of the continuous functions `|S| → ℤ_p`. When the
+connected components of `S` are open, for instance when `S` is locally noetherian, they are the
+locally constant functions `S → ℚ_p^×`.
+
+For quasi-polarised `(G, λ_G)` and `(H, λ_H)` and a multiplier `c`, a quasi-isogeny `ρ : G → H`
+**respects the quasi-polarisations with multiplier `c`** if `ρ^D ∘ λ_H ∘ ρ = c·λ_G`. Multiplier
+`1` is exact preservation, and a multiplier with values in `ℤ_p^×` is preservation up to a unit.
+For a ring `O` with an involution `a ↦ a*` and a ring homomorphism `i : O → End_S(G)`, `λ` is
+**`O`-compatible** if `λ ∘ i(a) = i(a*)^D ∘ λ` for every `a ∈ O`.
+
+The **Rosati involution** of `λ` is `a ↦ a^† = λ^{−1} ∘ a^D ∘ λ` on `End⁰_S(G)`, with `a^D` the
+dual of §R07.1.42 and `λ^{−1}` the inverse quasi-isogeny. For quasi-polarised `(G₀, λ₀)` and
+`(G, λ)` the **adjoint** of `x ∈ Hom⁰_S(G₀, G)` is `x^† = λ₀^{−1} ∘ x^D ∘ λ ∈ Hom⁰_S(G, G₀)`. Prove:
+
+- `†` is a `ℚ_p`-linear anti-involution of `End⁰_S(G)` fixing the scalars `ℚ_p`:
+  `(ab)^† = b^†a^†` and `a^{††} = a`. It does not change when `λ` is replaced by `cλ` for a
+  multiplier `c`.
+- `λ` is `O`-compatible exactly when `i(a)^† = i(a*)` for every `a ∈ O`.
+- On `Hom⁰_S(G₀, G)` the pairing `(x, y) ↦ x^† ∘ y ∈ End⁰_S(G₀)` is `ℚ_p`-bilinear and hermitian
+  for the Rosati involution of `λ₀`: `(x^† ∘ y)^† = y^† ∘ x`, `x^† ∘ (y ∘ a) = (x^† ∘ y) ∘ a` and
+  `(x ∘ a)^† ∘ y = a^† ∘ (x^† ∘ y)` for `a ∈ End⁰_S(G₀)`, and `(u ∘ x)^† ∘ y = x^† ∘ (u^† ∘ y)` for
+  `u ∈ End⁰_S(G)`. A quasi-isogeny `ρ : G₀ → G` respects the quasi-polarisations with multiplier
+  `c` exactly when `ρ^† ∘ ρ = c`.
+- Quasi-polarisations, polarisations, multipliers and `†` commute with base change along every
+  `T → S`.
+
+For `n ≥ 1` and a truncated Barsotti–Tate group `G` of level `n` over `S`
+(AbelianSchemesAndArithmeticModuli §A4.5a), a **principal quasi-polarisation** is an isomorphism
+`λ : G → G^D` onto its Cartier dual with `λ^D ∘ κ_G = −λ`, **alternating** when `⟨x, λ(x)⟩ = 1`
+for every point `x`; both notions commute with base change. For odd `p` every principal
+quasi-polarisation of level `n` is alternating, by skew-symmetry as above; at `p = 2` alternation
+is a further condition (Checks). A principal quasi-polarisation of a `p`-divisible group restricts
+to an alternating one of every level `G_n`; the quasi-polarised `BT₁` of §R07.2.23 and of
+AbelianSchemesAndArithmeticModuli §A4.12 are the case `n = 1`.
+
+The definitions of quasi-polarisation, polarisation, principal quasi-polarisation of a
+`p`-divisible group, multiplier, `O`-compatibility, Rosati involution and adjoint, and the first
+three statements of the list above, use of Cartier duality only that it is a contravariant functor
+`X ↦ X^D` on `p`-divisible groups over the open subschemes of `S`, compatible with restriction and
+`ℤ_p`-linear on `Hom` groups (for multipliers that are not locally constant, also linear for the
+action of the continuous functions `|S| → ℤ_p`), with a natural isomorphism `κ_X : X ≅ X^{DD}`
+satisfying `(κ_X)^D ∘ κ_{X^D} = id_{X^D}`; the base-change statement uses in addition that the
+duality and `κ` commute with base change along every `T → S`. Make them, with the same
+properties, for every such duality on a class of `p`-divisible groups with extra structure that is
+stable under it (and, for the base-change statement, under base change), the morphisms being the
+homomorphisms respecting the extra structure. The pairings `e^λ_n`, the
+alternating property and the truncated groups use the Cartier pairing and belong to Cartier
+duality only.
+
+Let `K` be a finite extension of `ℚ_p` with ring of integers `O`, and let such a duality be given
+on a class whose objects `X` carry ring homomorphisms `ι_X : O → End_S(X)`, whose morphisms are
+the `O`-linear homomorphisms, and on whose `Hom` groups the duality is `O`-linear, so that
+`ι_X(a)^D = ι_{X^D}(a)` for `a ∈ O`. As `K = O ⊗_ℤ ℚ`, `ι_X` extends `ℚ`-linearly to
+`ι_X : K → End⁰_S(X)`, and `ι_X(c)` is invertible for `c ∈ K^×`. The multipliers may then also be
+the locally constant functions `c : S → K^×`, acting by `c·λ = λ ∘ ι_X(c)`. Prove: `λ ∘ ι_X(c)` is
+again a quasi-polarisation; a multiplier with values in `O^×` is preservation up to a unit of `O`;
+and the statements of the list above hold for these multipliers on `O`-linear quasi-homomorphisms,
+with `c` read as `ι(c)`: the Rosati involution of `λ ∘ ι_X(c)` is that of `λ`, and an `O`-linear
+quasi-isogeny `ρ : G₀ → G` respects the quasi-polarisations with multiplier `c` exactly when
+`ρ^† ∘ ρ = ι_{G₀}(c)`. PELModuliPartII §0.1 applies this to the relative dual of its biformal
+strict formal `O`-modules. For abelian schemes with their dual abelian schemes the Rosati
+involutions and polarised adjoints are AbelianSchemesAndArithmeticModuli §A6.43.
+
+*Construction.* Anti-multiplicativity is the contravariance of duality, and `a^{††} = a` follows from
+the naturality of `κ` and `λ^D = −λ`, the two signs cancelling. For the pairings, the Cartier pairing
+`⟨ , ⟩′_n` of `G^D` satisfies `⟨ξ, κ(x)⟩′_n = ⟨x, ξ⟩_n`, so
+`⟨x, λ(y)⟩_n = ⟨λ(y), κ(x)⟩′_n = ⟨y, λ^D(κ(x))⟩_n`, which is `⟨y, λ(x)⟩_n^{−1}` for every `x`, `y`
+and `n` exactly when `λ^D ∘ κ_G = −λ`; the same computation holds for a truncated group. The levels
+`λ_n` of a polarisation satisfy `λ_{n+1} ∘ i_n = j_n^D ∘ λ_n`, `i_n : G_n → G_{n+1}` being the
+inclusion, so `⟨x′, λ_{n+1}(i_n y)⟩_{n+1} = ⟨j_n x′, λ_n(y)⟩_n`; for `y = j_n y′` this is
+`e^λ_n(j_n x′, j_n y′) = e^λ_{n+1}(x′, p·y′) = e^λ_{n+1}(x′, y′)^p`, as `i_n ∘ j_n = p`. The
+hermitian identities are anti-multiplicativity applied to composites. For a multiplier
+`c : S → K^×`, `(λ ∘ ι_X(c))^D ∘ κ_X = ι_{X^D}(c) ∘ λ^D ∘ κ_X = −ι_{X^D}(c) ∘ λ = −λ ∘ ι_X(c)`,
+`λ` being `O`-linear; and `ι(c)` commutes with every `O`-linear quasi-homomorphism, so it cancels
+from `(λ ∘ ι(c))^{−1} ∘ a^D ∘ λ ∘ ι(c) = ι(c)^{−1} ∘ a^† ∘ ι(c)`.
+
+*Needs:* §R07.1.7; §R07.1.42; AbelianSchemesAndArithmeticModuli §A4.5a (`TruncatedBT` and its
+Cartier dual); TauCetiRoadmap.ModularCurves Layer 0.2 (the Cartier pairing).
+
+**Checks.**
+
+- For an abelian scheme `A/S` and a polarisation `λ` of numerical degree `d`
+  (AbelianSchemesAndArithmeticModuli §A2.5), identify `A^∨[p^∞]` with `A[p^∞]^D` through the
+  pairings `e_{p^n}` of §A3.5. Then `λ[p^∞]` is an alternating polarisation of `A[p^∞]` of height
+  `2·v_p(d)`, principal when `p ∤ d`: its pairings `e^λ_n` are the polarised Weil pairings
+  `e_{λ,p^n}` of §A3.7, which are alternating. By the naturality of `e_{p^n}`, for quasi-compact `S`
+  the ring map `End_S(A) ⊗_ℤ ℚ → End⁰_S(A[p^∞])` carries the Rosati involution of §A6.43 to that
+  of `λ[p^∞]`.
+- On `G = μ_{p^∞} × ℚ_p/ℤ_p`, with levels `G_n = μ_{p^n} × ℤ/p^n`, the isomorphism `λ : G → G^D`
+  with `e^λ_n((ζ, a), (ζ′, a′)) = ζ^{a′}·ζ′^{−a}` is a principal alternating quasi-polarisation for
+  every `p`, while the isomorphism with pairing `ζ^{a′}·ζ′^{a}` satisfies `λ^D = λ` and is not a
+  quasi-polarisation. Over `𝔽̄_p`, `End⁰(G) = ℚ_p × ℚ_p` (§R07.1.42) and the Rosati involution of
+  `λ` is `(a, b)^† = (b, a)`; so `λ` is `O`-compatible for `O = ℤ_p × ℤ_p` with the involution
+  exchanging the factors, and `(a, b)` respects `λ` with multiplier `ab`. At level `1` this is the
+  standard alternating pairing of the Check of §R07.2.23 for `g = 1`.
+- Multipliers need not be locally constant. For a field `k` let `S = Spec A`, `A` the ring of
+  locally constant functions `ℤ_p → k`, the union of its subrings `k^{ℤ/p^m}` of functions
+  factoring through `ℤ/p^m`; so `|S| = lim_m ℤ/p^m = ℤ_p`, whose connected components, its points,
+  are not open. The function `c(x) = 1 + p·x` is a multiplier that is not locally constant, acting
+  on `G_n` through `x ↦ (1 + p·x) mod p^n`, which factors through `ℤ/p^{n−1}`. With `G` and `λ` as
+  in the previous Check, over `S`, the automorphism `ρ = (c, 1)`, acting by `ζ ↦ ζ^c` on
+  `μ_{p^n}`, has `e^λ_n(ρx, ρy) = e^λ_n(x, y)^c`, so it respects `λ` with multiplier `c`.
+- Over a connected base of characteristic `p`, neither `μ_{p^∞}` nor `μ_{p^∞}^2` has a
+  quasi-polarisation: their Cartier duals are étale and `Hom(μ_{p^∞}, ℚ_p/ℤ_p) = 0` (§R07.1.6), so
+  `Hom⁰(G, G^D) = 0`. Even height does not suffice.
+- At `p = 2` alternation is a further condition on truncated groups. Over `S = Spec ℤ[1/2]` let
+  `G = (ℤ/2)²`, a truncated Barsotti–Tate group of level `1` and height `2`, and `λ : G → G^D` the
+  isomorphism with `⟨x, λ(y)⟩ = (−1)^{x₁y₁ + x₂y₂}`. This pairing is symmetric with values in `μ₂`,
+  so `λ^D ∘ κ_G = λ = −λ` and `λ` is a principal quasi-polarisation of level `1`; but
+  `⟨x, λ(x)⟩ = −1` for `x = (1, 0)`. So `λ` is not alternating, and it is not the restriction of a
+  principal quasi-polarisation of any `2`-divisible group.
+
+### R07.1.44 The Lie module of a `p`-divisible group over a base
+
+Define `BarsottiTate.lie`. Let `S` be a scheme on which `p` is locally nilpotent and `G` a
+`p`-divisible group over `S`, and let `ω_G` be its module of invariant differentials of
+AbelianSchemesAndArithmeticModuli §A4.CR.7.2: on an open `U ⊆ S` with `p^n O_U = 0` it is
+`ω_{G_m}` for every `m ≥ n`, and it is locally free of finite rank. The **Lie module** is its dual
+`Lie(G) = Hom_{O_S}(ω_G, O_S)`, locally free of finite rank. On `U` it is the tangent module
+`t_{G_n} = H⁰(ℓ̌_{G_n}) = Hom_{O_U}(ω_{G_n}, O_U)` of §R07.1.11, whose sections over an affine
+`U`-scheme `T` are `ker(G_n(T[ε]) → G_n(T))`, with `T[ε] = T ×_ℤ Spec ℤ[ε]/(ε²)`; for `m ≥ n` the
+inclusion `G_n ⊆ G_m` induces `t_{G_n} ≅ t_{G_m}`, the dual of the identification
+`ω_{G_m} = ω_{G_n}` of §A4.CR.7.2. Its sections over an affine `S`-scheme `T` are
+`ker(G(T[ε]) → G(T))`. A homomorphism `f : G → H` induces the `O_S`-linear map
+`Lie(f) : Lie(G) → Lie(H)`, the dual of the pullback `ω_H → ω_G`. Over a `p`-adically complete
+ring `R`, put `Lie(G) = lim_n Lie(G ⊗_R R/p^n)` and `ω_G = Lie(G)^∨`.
+
+Prove:
+
+- The rank of `Lie(G)` at `s ∈ S` is the dimension of the fibre `G_{κ(s)}` (§R07.1.14), and the
+  formation of `ω_G` and `Lie(G)` commutes with base change along every `S′ → S`.
+- `Lie` is additive and functorial, with `Lie(z·f) = z·Lie(f)` for `z ∈ ℤ_p`. So
+  `End_S(G) → End_{O_S}(Lie(G))` is a ring homomorphism, and a ring homomorphism `O → End_S(G)` makes
+  `Lie(G)` a module over `O ⊗_ℤ O_S`.
+- Over a henselian local base, the inclusion of the connected part (§R07.1.9) induces
+  `Lie(G⁰) ≅ Lie(G)`.
+- Over a `p`-adically complete `R`, `Lie(G)` is a finite projective `R`-module with
+  `Lie(G) ⊗_R R/p^n ≅ Lie(G ⊗_R R/p^n)`. For a complete noetherian local ring `Λ` with residue
+  characteristic `p` it is the tangent module `t_G` of §R07.1.14, free of rank `dim G`.
+
+For a strict action of `O_K` in the sense of HilbertModularVarietiesAndShimuraCurves §R18.5.4,
+`O_K` acts on `Lie(G)` through `O_K → O_S`. Since `G` is commutative, `Lie(G)` carries the zero
+bracket. The Lie algebra of a group scheme, with its bracket and adjoint action, belongs to
+ReductiveGroups Layer 2 and JetSchemesAndArcSpaces §5.2, and that of an abelian scheme is
+AbelianSchemesAndArithmeticModuli §A1.3, compared with `Lie(A[p^∞])` in the Checks. The Hodge
+sequence `0 → ω_G → D(G)_S → Lie(G^D) → 0` of AbelianSchemesAndArithmeticModuli §A4.CR.7.2 uses
+that section's own `ω_G` and `Lie(G^D)`, which this section equips with fibre ranks, base change
+and functoriality and extends to `p`-adically complete bases.
+
+*Construction.* On `U`, `G_n` is a `BT_n` (AbelianSchemesAndArithmeticModuli §A4.5a) over a base
+with `p^n = 0`, so §R07.1.11 `(i)` makes `ω_{G_n}` locally free of rank `dim G`, and `t_{G_n}` is its
+dual. The group law of `ker(G_m(T[ε]) → G_m(T))` is the addition of an `O(T)`-module, so `p^n` kills
+this group and it lies in `G_n(T[ε])`; this gives the sections of `Lie(G)` over `T`. Base
+change holds because the invariant differentials of a finite locally free group commute with base
+change. `Lie` of the étale quotient is zero and `Lie` is left exact, being a kernel of groups of
+points, which gives the henselian statement. Over `R`, a compatible system of finite projective
+`R/p^n`-modules has a finite projective limit with these reductions, as in §R07.1.41; its proof is
+part of this target. Over `Λ`, `G⁰[p^n]` is the `p^n`-torsion of the formal Lie group of §R07.1.13,
+and `Lie([p^n]) = p^n = 0` modulo `p^n` identifies the two Lie modules.
+
+*Needs:* §R07.1.5; §R07.1.6; §R07.1.9; §R07.1.11; §R07.1.13; §R07.1.14;
+AbelianSchemesAndArithmeticModuli §A4.5a (`BarsottiTate.truncation` with values in `TruncatedBT`);
+AbelianSchemesAndArithmeticModuli §A4.CR.7.2 (`ω_G` of a Barsotti–Tate group, its independence of
+the level and its local freeness); Mathlib `IsAdicComplete`; Mathlib `Module.Projective`.
+
+**Checks.**
+
+- `Lie(μ_{p^∞})` is free of rank `1`: on `μ_{p^n}`, `(1 + εa)^{p^n} = 1 + p^n·εa = 1` for every
+  `a ∈ O(T)` once `p^n = 0`. `Lie(ℚ_p/ℤ_p) = 0`, its levels being étale, so
+  `Lie(μ_{p^∞} × ℚ_p/ℤ_p)` has rank `1`, the dimension.
+- For an abelian scheme `A/S`, `A[p^n] = ker([p^n])` and `Lie([p^n]) = p^n = 0` give
+  `Lie(A[p^∞]) = Lie(A/S)` of AbelianSchemesAndArithmeticModuli §A1.3, compatibly with the actions
+  of `End_S(A)`. For an elliptic curve it is a line, whether `E[p^∞]` is ordinary or connected of
+  height `2`.
+- Over an `𝔽_p`-algebra, the Frobenius isogeny `F_G : G → G^{(p)}` of §R07.1.1 has `Lie(F_G) = 0`,
+  since it pulls functions back to their `p`-th powers and `d(f^p) = 0`. An isogeny need not be
+  injective on Lie modules, and `Lie(V_G) ∘ Lie(F_G) = Lie([p]) = 0`.
 
 ### Examples
 
@@ -2317,14 +2620,15 @@ finite projective modules, finite locally free group schemes and `p`-divisible g
 
 Tau Ceti `FiniteLocallyFreeCommAffineGroupSchemeCat` with Cartier duality and base change, and its
 constant and diagonalizable groups; Tau Ceti's fibrewise flatness criterion
-`Module.Flat.of_flat_fiber`; TauCetiRoadmap.ModularCurves Layers 0B, `0C, 0D, 0E`, `2B` and `7E`;
+`Module.Flat.of_flat_fiber` and `Module.Flat.of_faithfullyFlat_of_flat`;
+TauCetiRoadmap.ModularCurves Layers 0B, `0C, 0D, 0E`, 0.10, `2B` and `7E`;
 TauCetiRoadmap.LocalFieldsRamification Layers 3 and `4`; TauCetiRoadmap.ClassFieldTheory Layers 7
-and `11`; GlobalNumberFields Layers 9–10; AbelianSchemesAndArithmeticModuli §§A4.5, A4.5a and
-Layer A3; DerivedModuleAlgebra §0.4; SchemeAndStackFoundations §§0.29 and 4.1;
+and `11`; GlobalNumberFields Layers 9–10; AbelianSchemesAndArithmeticModuli §§A4.5, A4.5a,
+A4.CR.7.2 and Layer A3; DerivedModuleAlgebra §0.4; SchemeAndStackFoundations §§0.29 and 4.1;
 TauCetiRoadmap.PadicLocalLanglandsForGL2Qp §0.2 (labelled Sen operators and the local-algebraicity
 criterion) and §0.3 (finite-residue fundamental characters);
 EtaleCohomologyFoundations §F.0.2 (`VanishingCycles.finiteEtaleGaloisCategory`);
-PadicPeriodRings §§1–4; NoncommutativeAndEquivariantIwasawa §F.6 (period sequences and
+PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; NoncommutativeAndEquivariantIwasawa §F.6 (period sequences and
 exponential); ArithmeticGaloisRepresentations §§1.1–1.2, 1.5, 2.3 and 7.6; Mathlib's local rings,
 discrete valuation rings, power series, Kähler differentials and continuous cohomology; Mathlib
 schemes, ringed-space gluing, pullbacks, étale and smooth morphisms, ring Frobenius and
@@ -2365,7 +2669,7 @@ with schematic closures. Sources: Mazur 1977, I §1(a)–(c), (f), pp.43–47,
 including Proposition 1.3; §R07.1.20 supplies the finite-flat closure over `U`.
 
 *Needs:* §§R07.1.2, R07.1.20, R07.1.24, R07.1.34–R07.1.35, R07.1.38;
-ModularCurves Layers 0C–0E; SchemeAndStackFoundations §1.2 (quasi-finite descent).
+ModularCurves Layers 0.3–0.5 and 0.10; SchemeAndStackFoundations §1.2 (quasi-finite descent).
 
 **Checks.**
 
@@ -2391,7 +2695,7 @@ at characteristic `ℓ` can be larger. The length depends on the generic module,
 `δ` on the marked fibre at `P`, and `α` on the integral model at `ℓ`.
 Source: Mazur 1977, I §1(f)–(g), pp.47–49.
 
-*Needs:* §R07.G1; §§R07.1.2, R07.1.9; ModularCurves Layer 7E (finite-level
+*Needs:* §R07.G1; §§R07.1.2, R07.1.9; ModularCurves Layer 7.1 (finite-level
 connected–étale sequences).
 
 **Checks.**
@@ -2631,9 +2935,9 @@ Prove `dyadic_amalgam_connectedEtale`: over `ℤ₂`, `G⁰ = M_{ℤ₂}` and
 its local generic connected subgroup is the restriction of the global subgroup
 `M_ℚ`. No μ-type hypothesis on `M` is required.
 Sources: Mazur 1977, II §17, amalgam definition and Lemma 17.3, pp.130–131;
-ModularCurves Layer 0C supplies the finite-flat quotient used in this construction.
+ModularCurves Layers 0C and 0.10 supply the finite-flat quotient used in this construction.
 
-*Needs:* §§R07.G1, R07.G7; §§R07.1.9, R07.1.20; ModularCurves Layers 0B–0C.
+*Needs:* §§R07.G1, R07.G7; §§R07.1.9, R07.1.20; ModularCurves Layers 0.2–0.3 and 0.10.
 
 **Checks.**
 
@@ -2663,7 +2967,7 @@ ModularCurves Layer 0C supplies the finite-flat quotient used in this constructi
 ### Dependencies
 
 Layer R07.1 (§§R07.1.2, R07.1.9, R07.1.20, R07.1.24, R07.1.30, R07.1.34–R07.1.36 and
-R07.1.38–R07.1.39); TauCetiRoadmap.ModularCurves Layers 0B–0E and `7E`;
+R07.1.38–R07.1.39); TauCetiRoadmap.ModularCurves Layers 0B–0E, 0.10 and `7E`;
 SchemeAndStackFoundations §§1.2, 2.1, 2.3 and 2.10–2.11; EtaleCohomologyFoundations §0.7;
 TauCetiRoadmap.ClassFieldTheory Layers 11–13; CyclotomicClassGroupsAndStickelberger
 §§0.2–0.3, 2.1–2.5, 3.1–3.2 and 8.1–8.3; GlobalNumberFields (ideal classes and cyclotomic
@@ -2680,7 +2984,8 @@ and the isogeny classification of `p`-divisible groups. It then treats the Hasse
 `BT₁`, smoothness of the stacks of truncated Barsotti–Tate groups and lifting along henselian pairs,
 universal covers, and the extensions of Dieudonné theory to smooth bases, `f`-semiperfect rings and
 perfect valuation rings, which use the crystalline Dieudonné crystal of AbelianSchemesAndArithmeticModuli
-§A4.CR.7.2. The coefficient statements (Frobenius-fixed Witt vectors and descent of characteristic
+§A4.CR.7.2, and ends with crystalline Tate tensors in that crystal.
+The coefficient statements (Frobenius-fixed Witt vectors and descent of characteristic
 polynomials) make Dieudonné modules over finite fields usable for point counts.
 
 ### R07.2.1 The canonical decomposition of finite commutative group schemes over a perfect field
@@ -3586,7 +3891,7 @@ Dieudonné crystal, variance and Tate twists).
 ### R07.2.23 Smoothness of the stacks of truncated Barsotti–Tate groups
 
 Prove `btStackSmooth`. For `n ≥ 1` and `h ≥ 0`, the stack `BT_n^h` of truncated Barsotti–Tate groups of
-level `n` and height `h` is a smooth algebraic stack over `ℤ`, and the truncation `BT_n^h → BT_{n−1}^h, G ↦ G[p^{n−1}]`, is smooth. Over `F_p`, the stack of quasi-polarised `BT₁` (`λ : G ≅ G^D` with `λ^D = −λ`) of
+level `n` and height `h` is a smooth algebraic stack over `ℤ`, and the truncation `BT_n^h → BT_{n−1}^h, G ↦ G[p^{n−1}]`, is smooth. Over `F_p`, the stack of quasi-polarised `BT₁` (`λ : G ≅ G^D` with `λ^D = −λ`, the principal quasi-polarisations of level `1` of §R07.1.43) of
 height `2g` is smooth and its ordinary locus is dense, under the hypothesis `p > 2`.
 For this clause a principal quasi-polarisation is an alternating perfect pairing on the
 Dieudonné module; for `p > 2` this agrees with `λ^D = −λ`. The smoothness and density clause
@@ -3615,7 +3920,7 @@ Bras 2023, §4.6, proof of Lemma 4.6.6, p. 62 (arXiv `v4`): `BT_n^h` is a smooth
 6.3.1.1, p. 30: the stack of quasi-polarised `BT₁` is smooth with dense ordinary locus (citing
 Illusie, Astérisque `127`).)
 
-*Needs:* §R07.2.21; §R07.1.10; §R07.1.11; AbelianSchemesAndArithmeticModuli §A4.5a
+*Needs:* §R07.2.21; §R07.1.10; §R07.1.11; §R07.1.43; AbelianSchemesAndArithmeticModuli §A4.5a
 (`TruncatedBT`) and §A4.CR.7.2 (Grothendieck–Messing deformation theory).
 
 **Checks.**
@@ -4120,6 +4425,148 @@ comparison); §R07.2.5; Mathlib `WittVector`.
   case both send the trivial group to the zero Dieudonné module.
 
 
+### R07.2.30 Crystalline Tate tensors
+
+Define `IsCrystallineTateTensor`, `CrystallineTateTensor.IsOfType` and
+`CrystallineTateTensor.HasHodgeFiltrationOfType`. Let `S` be a scheme of
+characteristic `p` with absolute Frobenius `σ`, `G` a `p`-divisible group of height `h` over `S`, and
+`D = D(G)` its contravariant crystalline Dieudonné crystal (AbelianSchemesAndArithmeticModuli
+§A4.CR.7.2), finite locally free of rank `h`, with `F : σ^*D → D`, `V : D → σ^*D`, `F ∘ V = p`,
+`V ∘ F = p` and Hodge filtration `ω_G ⊆ D_S`. For a finite family `((m_j, n_j))_{j∈J}` of pairs of
+natural numbers put `D^⊗ = ⊕_j D^{⊗m_j} ⊗ (D^∨)^{⊗n_j}`, formed with the tensor products and duals
+of crystals of CrystallineCohomology §CR.1.2, and let `𝟙` be the unit crystal. On the `j`-th summand
+let `Φ_j = F^{⊗m_j} ⊗ (V^∨)^{⊗n_j} : σ^*D^⊗ → D^⊗`, where `V^∨ : σ^*(D^∨) = (σ^*D)^∨ → D^∨` is the
+transpose of `V`; rationally `p^{−n_j}·Φ_j` is the Frobenius of the tensor `F`-isocrystal, the
+Frobenius of `D^∨` being `(F^{−1})^∨ = p^{−1}·V^∨`. Filter `D_S` by `Fil¹ = ω_G ⊆ Fil⁰ = D_S` with
+`Fil² = 0`, its dual by `Fil^{−1} = D_S^∨ ⊇ Fil⁰ = (D_S/ω_G)^∨ ⊇ Fil¹ = 0`, and `D^⊗_S` by the
+tensor filtration `Fil^i(M ⊗ N) = Σ_{a+b=i} Fil^a M ⊗ Fil^b N`. A **crystalline Tate tensor** of `G`
+in `D^⊗` is a morphism of crystals `t = (t_j)_j : 𝟙 → D^⊗` such that
+
+- (Frobenius invariance) for every `j`, locally on `S` there is an `N` with
+  `p^N·(Φ_j(σ^*t_j) − p^{n_j}·t_j) = 0`, using `σ^*𝟙 = 𝟙`; over a quasi-compact `S` one `N` then
+  serves on all of `S`, and this says `p^{−n_j}·Φ_j(σ^*t_j) = t_j` after tensoring `Hom` groups of
+  crystals with `ℚ`;
+- (Hodge filtration) its evaluation `t_S ∈ Γ(S, D^⊗_S)` lies in `Fil⁰`.
+
+Hamacher defines crystalline Tate tensors over formally smooth schemes of characteristic `p` by
+Frobenius invariance alone, which there already places `t_S` in `Fil⁰`; over every scheme of
+characteristic `p`, as here, the Hodge-filtration condition is imposed (Hamacher, *The almost
+product structure of Newton strata in the deformation space of a Barsotti–Tate group with
+crystalline Tate tensors*, Definition 2.8 and Remark 2.9, p. 6, arXiv `v3`).
+
+Let `S ⊆ S̃` be a divided-power thickening that is an object of the base-compatible site of
+AbelianSchemesAndArithmeticModuli §A4.CR.7.2, for instance `S = V(p)` in a scheme `S̃` on which `p`
+is locally nilpotent, with the canonical divided powers of `pO_{S̃}` (for every `p`), and let `G̃`
+be a `p`-divisible group over `S̃` restricting to `G`. Then `D(G̃)_{S̃}` is the evaluation `D_{S̃}`
+of `D` on `S ⊆ S̃` and carries the Hodge filtration `ω_{G̃}` (§A4.CR.7.2); `t` is a crystalline
+Tate tensor of `G̃` if moreover `t_{S̃} ∈ Fil⁰(D^⊗_{S̃})` for the filtration induced by `ω_{G̃}`.
+
+For a free `ℤ_p`-module `Λ` of rank `h` and a finite family `(s_α)_{α∈A}` of tensors in the same
+constructions on `Λ` and `Λ^∨`, let `𝒢 ⊆ GL(Λ)` be the closed subgroup scheme over `ℤ_p` fixing
+every `s_α`. A family `(t_α)_{α∈A}` of crystalline Tate tensors is **of type** `(Λ, (s_α))` if, for
+every object `(U, T)` of the big base-compatible crystalline site of `S` (§A4.CR.7.2), `U` being
+any `S`-scheme and not only an open of `S`, there are, locally on `T` for the fppf topology,
+`O_T`-linear isomorphisms `D_T ≅ Λ ⊗_{ℤ_p} O_T` carrying every `t_{α,T}` to `s_α ⊗ 1`;
+equivalently, these isomorphisms form a `𝒢`-torsor on the big fppf site of `T`
+(SchemeAndStackFoundations §2.3). Over formally smooth bases this is Hamacher's condition, which
+his Remark 2.11 compares with the conditions Kim imposes (Hamacher, Definition 2.10 and Remark 2.11,
+p. 7, arXiv `v3`). Prove: the crystalline Tate tensors in a fixed `D^⊗` form a
+`ℤ_p`-submodule, and tensor products of crystalline Tate tensors are crystalline Tate tensors; for
+`a ∈ End_S(G)`, `D(a)` is a crystalline Tate tensor in `D ⊗ D^∨ = End(D)`; pullback along every
+morphism `S′ → S` carries crystalline Tate tensors to crystalline Tate tensors and families of type
+`(Λ, (s_α))` to families of the same type; and, for `𝒢` smooth over `ℤ_p` and a point
+`x : Spec k → S` with `k` algebraically closed, there is a `W(k)`-linear isomorphism
+`D(G_x)_{W(k)} ≅ Λ ⊗_{ℤ_p} W(k)` carrying every `t_{α,x}` to `s_α ⊗ 1`, and `𝒢(W(k))` acts simply
+transitively on these isomorphisms.
+
+A prescribed reductive stabilizer is a condition on `(Λ, (s_α))`. For instance, let `L` be a
+self-dual quadratic `ℤ_p`-lattice, `C(L)` its Clifford algebra, `GSpin(L) ⊆ C(L)^×` acting on
+`C(L)` by left multiplication, and `(s′_α)` tensors in the constructions on `C(L)` and `C(L)^∨`
+whose stabilizer in `GL(C(L))` is `GSpin(L)`. For the contravariant `D`, put
+`Λ = C(L)^∨ = Hom_{ℤ_p}(C(L), ℤ_p)`, so that `Λ^∨ = C(L)` and
+`Λ^{⊗n} ⊗ (Λ^∨)^{⊗m} = C(L)^{⊗m} ⊗ (C(L)^∨)^{⊗n}`, and let `s_α` be `s′_α` read there. Then `𝒢`
+is `GSpin(L)` acting on `Λ` contragrediently, `(g·ξ)(c) = ξ(g^{−1}c)`, and a family of type
+`(Λ, (s_α))` makes `D` locally `C(L)^∨ ⊗_{ℤ_p} O_T`, so that it is the dual crystal `D^∨` that is
+locally `C(L) ⊗_{ℤ_p} O_T`, with `GSpin(L)` acting by left multiplication. Taking `Λ = C(L)` with
+left multiplication instead would impose on `D` the condition that this type imposes on `D^∨`.
+
+Let `R` be a `ℤ_p`-algebra, `S ⊆ S̃` and `G̃` a thickening and a lift as above with `S̃` an
+`R`-scheme, and `μ : 𝔾_{m,R} → 𝒢_R` a cocharacter whose weights on `Λ_R = Λ ⊗_{ℤ_p} R` lie in
+`{0, 1}`: through `𝒢 ⊆ GL(Λ)`, `μ` makes `Λ_R` a comodule over `R[t, t^{−1}]`, the group algebra
+of `ℤ`, and its weight decomposition (Tau Ceti `TauCeti.Comodule.isInternal_weightSpace`) is
+required to be `Λ_R = Λ_{R,0} ⊕ Λ_{R,1}`, `μ(a)` acting on `Λ_{R,i}` by `a^i`. The filtration
+that `μ` defines on `Λ_R` is `Fil¹ = Λ_{R,1} ⊆ Fil⁰ = Λ_R`. A family `(t_α)_{α∈A}` of type
+`(Λ, (s_α))` has **Hodge filtration of type `μ`** on `G̃` if, locally on `S̃` for the fppf
+topology, there are `O_{S̃}`-linear isomorphisms `D_{S̃} ≅ Λ_R ⊗_R O_{S̃}` carrying every
+`t_{α,S̃}` to `s_α ⊗ 1` and `ω_{G̃}` onto `Λ_{R,1} ⊗_R O_{S̃}`: they carry the Hodge filtration
+`ω_{G̃} ⊆ D_{S̃}` of the evaluation of `D` on `S ⊆ S̃` to the filtration defined by `μ`. As `𝒢(R)`
+fixes every `s_α`, the property depends only on the `𝒢(R)`-conjugacy class of `μ`.
+
+*Construction.* The crystal, `F`, `V`, the Witt evaluation and the Hodge filtrations are those of
+AbelianSchemesAndArithmeticModuli §A4.CR.7.2; tensor products, duals and pullbacks of crystals and
+of their evaluations are those of CrystallineCohomology §CR.1.2, whose isogeny category is `Hom` of
+crystals tensored with `ℚ`. Pullback compatibility follows from the base change of the crystal, of
+`F` and `V` and of the Hodge filtration; for the type, an object of the big site of `S′` is,
+through `S′ → S`, an object of the big site of `S`, on which the pulled-back crystal and tensors
+have the same evaluations. For `t ∈ D ⊗ D^∨ = End(D)`, `Φ(σ^*t) = F ∘ σ^*t ∘ V`; for
+`t = D(a)` this is `D(a) ∘ F ∘ V = p·D(a)`, and `D(a)` preserves `ω_G`. The identification of
+`D(G̃)_{S̃}` with `D_{S̃}` is the crystal property of `D(G̃)` for the morphism from `(S, S̃)` to the
+trivial thickening `(S̃, S̃)`, with the base change of `D` along `S → S̃`. At a point `x` with `k`
+algebraically closed, the family pulled back to `Spec k` is of type `(Λ, (s_α))`, so the
+isomorphisms over the Witt thickening `W_n(k)` of `k` form a `𝒢`-torsor, smooth over `W_n(k)`
+when `𝒢` is smooth; it has a point over `k`, and points over `W_{n−1}(k)` lift to `W_n(k)`, so a
+compatible system of points gives the isomorphism over `W(k) = lim_n W_n(k)`.
+
+*Needs:* §R07.1.6; §R07.1.44; AbelianSchemesAndArithmeticModuli §A4.CR.7.2 (the contravariant
+crystal with `F` and `V`, its Witt evaluation, the Hodge filtration and Grothendieck–Messing
+deformation theory); CrystallineCohomology §CR.1.2 (tensor products and duals of crystals,
+`F`-crystals and their isogeny category); SchemeAndStackFoundations §2.3 (torsors); Tau Ceti
+`TauCeti.Comodule.isInternal_weightSpace`.
+
+**Checks.**
+
+- The identity of `D` is a crystalline Tate tensor in `D ⊗ D^∨`, since `F ∘ V = p` and the identity
+  preserves `ω_G`; `Fil⁰(D_S ⊗ D_S^∨)` consists of the endomorphisms preserving `ω_G`. Over a perfect
+  field `k`, with `M = D(G)_{W(k)}` torsion-free, `F ∘ σ^*t ∘ V = p·t` forces `t ∈ End_{W(k)}(M)` to
+  commute with `F` and `V`, and such a `t` preserves `ω_G = VM/pM` (§R07.2.20); so the crystalline
+  Tate tensors in `D ⊗ D^∨` are exactly the `D(a)` for `a ∈ End(G)` (§R07.2.10).
+- Over a perfect field, `D(μ_{p^∞}) = W(k)e` with `F(σ^*e) = pe` and `V(e) = σ^*e`, so `Φ` multiplies
+  the generator `e^{⊗m} ⊗ (e^∨)^{⊗n}` by `p^m`: it is Frobenius invariant exactly when `m = n`, and it
+  lies in `Fil^{m−n}` since `ω_{μ_{p^∞}}` is all of `D_k`. For `ℚ_p/ℤ_p`, with `F(σ^*e) = e` and
+  `V(e) = p·σ^*e`, `Φ` multiplies every generator by `p^n` and every generator is a crystalline Tate
+  tensor.
+- For odd `p`, a perfect field `k` and `G = μ_{p^∞} × ℚ_p/ℤ_p` over `k`, write
+  `D(G)_{W(k)} = W(k)e₁ ⊕ W(k)e₂` with `e₁` coming from `μ_{p^∞}`. Over `W₂(k)`, whose divided powers
+  on `(p)` lie in the domain of Grothendieck–Messing, the lifts of `G` have Hodge filtrations
+  `W₂(k)·(e₁ + c·e₂)` with `c ∈ pW₂(k)`, the product lift having `c = 0`. The idempotent `D(a)` for
+  `a = (1, 0)` is a crystalline Tate tensor of `G` (first Check), and of a lift exactly when `c = 0`:
+  the endomorphism `(1, 0)` lifts only to the product lift.
+- For odd `p`, `S = Spec 𝔽_p` and `G = (ℚ_p/ℤ_p)²`, `D` is the constant crystal on `ℤ_p²`, with
+  `F = σ`, `V = p·σ^{−1}` on `D(G)_{W(k)} = W(k)²` and `ω_G = 0`. So `Φ` multiplies every bilinear
+  form by `p²`, and every `ℤ_p`-valued bilinear form `t` on `ℤ_p²` is a crystalline Tate tensor in
+  `D^∨ ⊗ D^∨`. Let `Λ = ℤ_p²` with `s = x² + y²`, and `t = x² + u·y²` for a unit `u ∈ ℤ_p^×` that
+  is not a square. On every object `T` of the site `2` is a unit, and `u` is a square étale-locally
+  on `T` (adjoin `√u`), so `t` is of type `(Λ, s)`. No `ℤ_p`-linear isomorphism carries `t` to `s`,
+  their discriminants `u` and `1` differing by a non-square, while one exists over `W(𝔽_{p²})`,
+  where `u` is a square. So asking for an isomorphism over `W(k)` at every perfect point
+  `Spec k → S` is a different condition: it fails at `Spec 𝔽_p` and holds after the étale extension
+  to `𝔽_{p²}`, so it is not étale-local.
+- With no tensors (`A` empty), `𝒢 = GL(Λ)` and the empty family is of type `(Λ, ∅)`, every `D_T`
+  being finite locally free of rank `h`. Let `R = ℤ_p` and `μ` have weight `1` on a direct summand
+  of rank `r` of `Λ` and weight `0` on a complement. Then the empty family has Hodge filtration of
+  type `μ` on `G̃` exactly when `G̃` has dimension `r` at every point of `S̃`: `ω_{G̃}` is a locally
+  direct summand of `D_{S̃}` of rank `dim G̃` (the Hodge sequence of §A4.CR.7.2, with §R07.1.44),
+  Zariski-locally it and a complement are free, and an fppf covering is surjective. So `μ_{p^∞}`
+  (`h = 1`, `ω_{G̃} = D_{S̃}`) has Hodge filtration of type `μ(a) = a` and not of the trivial type,
+  and `ℚ_p/ℤ_p` the reverse; matching `ω_{G̃}` with the weight-`0` part would exchange them.
+- A family with Hodge filtration of type `μ` on `G̃` consists of crystalline Tate tensors of `G̃`.
+  As `μ` factors through `𝒢`, every `s_α ⊗ 1` has weight `0`. The weights of `Λ_R^∨` are `0` and
+  `−1`, its weight-`0` part being `Fil⁰(Λ_R^∨) = (Λ_R/Λ_{R,1})^∨`, so on every summand
+  `Λ_R^{⊗m} ⊗ (Λ_R^∨)^{⊗n}` the tensor filtration has as `Fil^i` the sum of the weight spaces of
+  weight at least `i`, and `s_α ⊗ 1 ∈ Fil⁰`. The isomorphisms carry the filtration of `D^⊗_{S̃}`
+  induced by `ω_{G̃}` to this one, so `t_{α,S̃} ∈ Fil⁰(D^⊗_{S̃})` fppf-locally, hence on `S̃`, the
+  quotient by `Fil⁰` being locally free.
+
 ### Examples
 
 - `M(ℚ_p/ℤ_p) = W(k)` with `F = σ`, `V = pσ^{−1}` (slope `0`); `M(μ_{p^∞}) = W(k)` with `F = pσ`, `V = σ^{−1}` (slope `1`); `M(α_p) = k` with `F = V = 0`.
@@ -4134,17 +4581,17 @@ comparison); §R07.2.5; Mathlib `WittVector`.
 Layer R07.1; DerivedDeRhamCohomology §§PD.1–PD.7;
 CrystallineCohomology §§CR.1.2–CR.1.3, CR.4.7, CR.7.1 and CR.7.3;
 AbelianSchemesAndArithmeticModuli §§A4.5a and A4.CR.7.2; AdicSpacesPartIII R2.9;
-SchemeAndStackFoundations §§0.14 and 4.8; Mathlib `WittVector` with
+SchemeAndStackFoundations §§0.14, 2.3 and 4.8; Mathlib `WittVector` with
 Frobenius, Verschiebung, `WittVector.Isocrystal` and `isocrystal_classification`; Tau Ceti Cartier
-duality.
+duality and the weight decomposition `TauCeti.Comodule.isInternal_weightSpace`.
 
 ## Layer R07.3: Filtered modules and Fontaine–Laffaille theory
 
 The first three targets fix the linear algebra of `p`-adic Hodge theory used by the rest of the
 roadmap: filtered `(φ, N)`-modules, their Hodge and Newton numbers, weak admissibility, and
 Fontaine's theorem that the module of a semistable representation is weakly admissible, with full
-faithfulness of `D_st`. PadicPeriodRings §§4.1–4.3 supply the general-base period rings
-and functors; §R07.3.0 compares their finite-`K` specializations with §§R07.P2–R07.P5a. The rest of the
+faithfulness of `D_st`. PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 supply the general-base period rings
+and functors; §R07.3.0 compares them with §§R07.P2–R07.P5a on the general base. The rest of the
 layer is Fontaine–Laffaille theory over `W(k)` for a perfect field `k`: the abelian categories of
 torsion filtered Dieudonné modules, the ring `S` and the contravariant functor `U_S`, exactness, the
 simple objects and their tame inertia, full faithfulness on the safe interval `[0, p − 2]` and the
@@ -4152,44 +4599,42 @@ endpoint, strongly divisible lattices and the lattice functor, the admissibility
 admissible modules of filtration length `< p`, and the dictionary with finite flat group schemes
 over `W(k)`.
 
-### R07.3.0 Finite-`K` comparison of period rings and realizations
+### R07.3.0 Comparison of period rings and realizations
 
-Prove `finiteKPeriodComparison`. Let `K/ℚ_p` be finite, `k` its residue field and
-`K₀ = W(k)[1/p]`. Consume PadicPeriodRings §§1–4 for the completed
+Prove `periodComparison`. Let `K` be a p-adic field, `k` its perfect residue field and
+`K₀ = W(k)[1/p]`. Consume PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 for the completed
 algebraic closure, topological period rings, structure maps, invariant functors and
-period identities. Use the imported finite-`K` crystalline structures, fixed fields,
+period identities. Use the imported crystalline structures, fixed fields,
 functors and rational predicates of §§R07.P2, R07.P4–R07.P5 on these same carriers.
 Identify their arithmetic realization interfaces, the supplied continuous-sequence
-contracts specialized in §R07.P3 and the integral coefficient predicates of §R07.P5a. Give canonical topological algebra isomorphisms on `A_inf, A_cris, B_cris⁺, B_cris, B_dR⁺` and `B_dR` and their induced natural isomorphisms on realizations.
+contracts specialized in §R07.P3 and, over the unramified base of §R07.P5a, its integral coefficient predicates. Give canonical topological algebra isomorphisms on `A_inf, A_cris, B_cris⁺, B_cris, B_dR⁺` and `B_dR` and their induced natural isomorphisms on realizations.
 The comparisons commute with `θ` on plus carriers, `φ`, Galois action, filtration and
 continuous valued embeddings with compatible algebraic closures.
 
-Use the supplied `B_st` and `D_st` to give the finite-`K` semistable realization interface,
+Use the supplied `B_st` and `D_st` to give the semistable realization interface,
 with `D*_st(V) = D_st(V^∨)` and `D*_cris(V) = D_cris(V^∨)`. Retain the logarithm branch
 in `B_st → B_dR` and the `p`-normalized monodromy `N_p`; for `ord_K(π) = 1`, uniformizer-normalized
 monodromy is `N = e N_p, e = ord_K(p)`. Identify `D_cris(V)` with `D_st(V)^{N=0}`, and
 identify the crystalline and de Rham dimension-equality predicates and comparison maps
 with §§R07.P5–R07.P5a. Identity and composition of field embeddings, Tate twists,
-duality and changes of logarithm branch commute with these identifications. General-`K`
-uses in Layers R07.3–R07.4 consume PadicPeriodRings §§4.1–4.3; this target compares
-only their finite-`K` specializations.
+duality and changes of logarithm branch commute with these identifications. Layers R07.3–R07.4 use the same comparison on the general base.
 
-*Construction.* Use PadicPeriodRings §§3–4.1's canonical envelope and localization
+*Construction.* Use PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1–5.6's canonical envelope and localization
 identifications, preserving their supplied continuous structure maps. Apply the
-§4.2 invariant functors to the compatible finite-dimensional tensor maps, including
-the tensor flip for §R07.P5's convention. Use §4.3 for fixed fields, regularity,
+§§6.1–6.3 invariant functors to the compatible finite-dimensional tensor maps, including
+the tensor flip for §R07.P5's convention. Use §§7.1–7.4 for fixed fields, regularity,
 rational predicates and the underlying fundamental sequence; use §R07.P3's identification
 of the supplied continuous sections and boundary maps and §R07.P5a for integral predicates. (Brinon–Conrad 2009, §§4.3–4.4, pp. 49–55; §9.1, pp. 128–135;
 §9.2, pp. 135–146.)
 
-*Needs:* PadicPeriodRings §§1–4; §§R07.P2–R07.P5a.
+*Needs:* PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; §§R07.P2–R07.P5a.
 
 **Checks.**
 
 - `K = ℚ_p`: the comparison gives Mathlib's PadicComplex, BDeRhamPlus and BDeRham
   with the supplied crystalline and semistable rings and functors, preserving topology.
-- `K = Frac W(F_p(t)^perf)` is a general-`K` input of PadicPeriodRings §§4.1–4.3,
-  with `K₀ = K`; no finite-`K` comparison is asserted for this field.
+- `K = Frac W(F_p(t)^perf)` is a general-`K` input of PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4,
+  with `K₀ = K`; the arithmetic comparison preserves the structures on the native period carriers.
 - For `ℚ_p(1)`, covariant `D_cris` has `φ = p^{−1}σ` and jump `−1`; `D*_cris` has `φ = pσ`
   and jump `1`. The comparison preserves `g(t) = χ(g)t` and `φ(t) = pt`.
 
@@ -4319,7 +4764,7 @@ The API:
 ### R07.3.3 The semistable equivalence on the imported carrier and the eigenvector bound
 
 Let `K` be as in §R07.3.1 and let `D_st`, `D_cris`, `IsSemistable` and `IsCrystalline` be the
-period functors and predicates of PadicPeriodRings §§4.2–4.3, with finite `K/ℚ_p` comparisons
+period functors and predicates of PadicPeriodRings §§6.1–6.3, 7.1–7.4, with finite `K/ℚ_p` comparisons
 supplied by §R07.3.0 (covariant, `D_st(V) = (B_st ⊗_{ℚ_p} V)^{G_K}`, with
 `D_cris(V) = D_st(V)^{N = 0}`), whose `B_cris` agrees on finite `K` with §R07.P2. Use
 PadicLocalLanglandsForGL2Qp §0.2's theorem that `D_st` is a fully faithful equivalence from
@@ -4372,7 +4817,7 @@ The API:
 - The contravariant functors `D*_st` and `D*_cris` satisfy `D*_st(V) ≅ D_st(V^∨)`.
 
 *Needs:* PadicLocalLanglandsForGL2Qp §0.2 (the semistable equivalence onto weakly admissible
-objects); PadicPeriodRings §§4.1–4.3 (`generalBasePeriodRings`; `B_st`, `D_st`, `D_cris`,
+objects); PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (`generalBasePeriodRings`; `B_st`, `D_st`, `D_cris`,
 semistable and crystalline representations); §R07.3.1; §R07.3.2; §R07.P2 (`bCris`) and
 §R07.P3 (the fundamental exact sequence); Mathlib
 `WittVector.exists_frobenius_solution_fractionRing` (Witt-unit Frobenius normalization).
@@ -4547,7 +4992,7 @@ and for rational representations.
 
 The setting is the Fontaine–Laffaille setting of §R07.3.4. The ring `R = lim_{x↦x^p} O_K̄/p, W(R)` and
 `θ` are Mathlib's PreTilt and WittVector.fontaineTheta at the pin; `A_cris` and `B_dR`
-use PadicPeriodRings §§4.1–4.3 and agree through §R07.3.0 for finite `K` with PadicPeriodRings §§1–2 and §R07.P2, and the comparison of `S`
+use PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 and agree through §R07.3.0 for finite `K` with PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3; §R07.P2, and the comparison of `S`
 with them is §R07.3.15.
 
 *Construction.* `R, W(R), W_K(R)` and `θ` with its principal kernel (FL 2.1–2.5, citing Fontaine [F2]
@@ -4566,7 +5011,7 @@ The API:
 - Its completion is `Ŝ = lim S/p^n S`.
 - Its reduction is `S̄ = coker(p on S)` in `MF̃`.
 
-*Needs:* PadicPeriodRings §§4.1–4.3 (`generalBasePeriodRings`); PadicPeriodRings §§1–2 and §R07.P2 (`A_inf`, `θ`,
+*Needs:* PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (`generalBasePeriodRings`); PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3; §R07.P2 (`A_inf`, `θ`,
 `aCris`); §R07.3.4; Mathlib `WittVector`;
 Mathlib `Field.absoluteGaloisGroup`; Mathlib `PreTilt`; Mathlib `WittVector.fontaineTheta`.
 
@@ -4832,7 +5277,7 @@ ring written `B` in [F2] §4, a ring of `B⁺_cris` type); in terms of `A_cris, 
 `Φ` compatible and `Fil^i S_K = S_K ∩ Fil^i B_dR`.
 
 The setting is the Fontaine–Laffaille setting of §R07.3.4. `A_cris`, `B_cris` and `B_dR` with their
-Frobenius, filtration and Galois action are PadicPeriodRings §§1–2 and §R07.P2; Fontaine–Laffaille
+Frobenius, filtration and Galois action are PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3; §R07.P2; Fontaine–Laffaille
 predates `A_cris` and states the identification with the ring of Fontaine's [F2] §4.
 
 *Proof sketch.* FL, proof of Theorem 8.4: with a the ideal of `R` of elements of valuation `≥ p, S_K` is
@@ -4841,7 +5286,7 @@ inverting `p` gives `S_K → B⁺_cris`, with `θ` and `Φ` compatible. The filt
 of FL §8.4 gives the filtration comparison (§R07.P2). (Fontaine–Laffaille 1982, §§7.14–7.17, pp. 593–594: the completed ring; §8.4, proof of
 Theorem 8.4, pp. 595–596: the identification.)
 
-*Needs:* PadicPeriodRings §§4.1–4.3 (`generalBasePeriodRings`); §R07.3.6; §R07.P2 (`aCris`, `bCris`).
+*Needs:* PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (`generalBasePeriodRings`); §R07.3.6; §R07.P2 (`aCris`, `bCris`).
 
 **Checks.**
 
@@ -4878,7 +5323,7 @@ For general `j` use `D⟨j⟩` of §R07.3.1 and twist its contravariant realizat
 (length `< p`), unlike the torsion safe interval. (Fontaine–Laffaille 1982, §8.4, Theorem 8.4, p. 595:
 the theorem; Fontaine–Laffaille 1982, §7.17, Proposition 7.17, p. 594: dimension and injectivity.)
 
-*Needs:* PadicPeriodRings §§4.1–4.3 (`generalBasePeriodRings`); §R07.3.14; §R07.3.13; §R07.3.15; §R07.3.2;
+*Needs:* PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (`generalBasePeriodRings`); §R07.3.14; §R07.3.13; §R07.3.15; §R07.3.2;
 §R07.P5 (`dCris`,
 `IsCrystalline`).
 
@@ -5065,6 +5510,128 @@ R07.1.34; §R07.4.20 for the representation adapter.
   conclusion with residual quotient compatibility.
 
 
+### R07.3.20 Objects of weight zero have unramified realization
+
+Prove `flWeightZeroUnramified`. Let `M ∈ MF_tor^{[0,0]}`, of arbitrary finite length, and `n ≥ 1`
+with `pⁿM = 0`. Then the inertia subgroup `I_K = Gal(K̄/K^ur)` acts trivially on `U_S(M)`. More
+precisely, let `k̄ = 𝒪_{K^ur}/p ⊆ 𝒪_K̄/p` be the residue field of `K̄`; since `k̄` is perfect,
+`a ↦ (a^{p^{−m}})_{m≥0}` embeds it in `R`, which gives `G_K`-equivariant inclusions
+`W(k̄) ⊂ W(R) ⊆ S`, compatible with `Φ` (which is `σ` on `W(k̄)`) and fixed pointwise by `I_K`, and
+`W_n(k̄) → S/pⁿS` is injective. Every `f ∈ U_S(M) = Hom(M, S/pⁿS)` takes its values in `W_n(k̄)`,
+so `U_S(M)` is the group of `W(k)`-linear `f : M → W_n(k̄)` with `f(φ⁰(m)) = σ(f(m))`, and `G_K`
+acts on it through `Gal(k̄/k)`.
+
+The setting is the Fontaine–Laffaille setting of §R07.3.4, with `k` any perfect field. An object
+of `MF_tor^{[0,0]}` is a finite-length `W(k)`-module with `Fil⁰M = M`, `Fil¹M = 0` and a bijective
+`σ`-semilinear `φ⁰`; for `i < 0`, `φ^i = p^{−i}φ⁰`.
+
+*Proof sketch.* A `W(k)`-linear map `f : M → S/pⁿS` respects the filtrations, as `Fil¹M = 0`, and
+commutes with every `φ^i` exactly when `f ∘ φ⁰ = Φ ∘ f`, because `φ^i = p^{−i}φ⁰` for `i < 0` on
+both sides; so `U_S(M)` is the group of such `f` (§R07.3.7). Injectivity of `W_n(k̄) → S/pⁿS`:
+an element of `W(k̄)[1/p]` has Teichmüller expansion `Σ p^m[u_m]` with every nonzero `u_m ∈ k̄` of
+valuation `0` in `R`, so if it lies in `S` the condition `v_R(u_{−m}) ≥ mp` of §R07.3.6 forces
+`u_{−m} = 0` for `m > 0`; hence `W(k̄) ∩ pⁿS = pⁿW(k̄)`. Let `N = Hom_{W(k)}(M, W_n(k̄))`; writing
+`M` as a sum of cyclic modules `W_a(k)`, `a ≤ n`, with `Hom(W_a(k), W_n(k̄)) ≅ W_a(k̄)`, `N` has
+`W(k̄)`-length `length_{W(k)} M`, and `F(f) = σ ∘ f ∘ (φ⁰)^{−1}` is a bijective `σ`-semilinear
+endomorphism of `N`. By Lang's theorem (§R07.2.7 (iii)), `N ≅ W(k̄) ⊗_{ℤ_p} N^{F=1}`, so the
+`ℤ_p`-length of `N^{F=1}` is `length_{W(k)} M`. Through `W_n(k̄) ⊂ S/pⁿS`, `N^{F=1}` is a subgroup
+of `U_S(M)`, which has the same length (§R07.3.10); so they are equal. `I_K` fixes `K^ur`, hence
+`k̄`, `W(k̄)` and every element of `N^{F=1}`.
+
+*Needs:* §R07.3.4; §R07.3.6; §R07.3.7; §R07.3.10; §R07.2.7; Mathlib `WittVector`; Tau Ceti
+`TauCeti.FilteredFrobeniusModule.concentrated`.
+
+**Checks.**
+
+- `M = W(k)/pⁿ` with `φ⁰ = σ`: `U_S(M) = W_n(k̄)^{σ=1} = W_n(F_p) = ℤ/pⁿ` with trivial action,
+  as in the Checks of §§R07.3.7 and R07.3.10.
+- `k = F_p`, `M = F_p e` with `φ⁰(e) = ae`, `a ∈ F_p^×`: the solutions are `f(e) = x` with
+  `x^p = ax`, an `F_p`-line in `k̄`, on which arithmetic Frobenius acts by `x ↦ x^p = ax`. This is
+  an unramified character, nontrivial when `a ≠ 1`: the action of `G_K` itself need not be trivial.
+- Weight zero is needed: for `k` algebraically closed and `p` odd, the weight-one simple object
+  `M(1; 1)` has `U_S(M(1; 1)) = ω` (§R07.3.9), and `ω` restricts to `θ_{p−1}` on tame inertia,
+  which is surjective onto `F_p^×` (§R07.1.26).
+
+### R07.3.21 Rank-one objects of a single weight: inertia acts by `χ_p^i` modulo `pⁿ`
+
+Prove `flRankOneInertiaCharacter`. Let `n ≥ 1`, `0 ≤ i ≤ p − 2` and `M ∈ MF_tor^{[i,i]}` free of
+rank one over `W_n(k)`: `M = W_n(k)e` with `Fil^iM = M`, `Fil^{i+1}M = 0` and `φ^i(e) = λe`, where
+`λ ∈ W_n(k)^×` because `φ^i(M) + pM = M`. Then `U_S(M)` is free of rank one over `ℤ/pⁿ`, and `G_K`
+acts on it by `χ_p^iη` modulo `pⁿ`, where `χ_p` is the `p`-adic cyclotomic character and
+`η : G_K → ℤ_p^×` is a character trivial on `I_K`. In particular `I_K` acts by `χ_p^i` modulo `pⁿ`.
+
+The setting is the Fontaine–Laffaille setting of §R07.3.4, with `k` any perfect field. Hodge–Tate
+weights follow *Conventions* (`HT(χ_p) = +1`).
+
+*Proof sketch.* Lift `λ` to `λ̃ ∈ W(k)^×` and let `D = K₀ẽ` with `Φ(ẽ) = p^iλ̃ẽ`, `Fil^iD = D`
+and `Fil^{i+1}D = 0`. The lattice `M̃ = W(k)ẽ` has `p^{−i}Φ(M̃) = M̃`, so it is strongly divisible
+and `D` is weakly admissible (§R07.3.13), and `M̃/pⁿM̃ = M`. So `V = U_{S_K}(D)` is crystalline
+(§R07.3.16), `T = U_S(M̃)` is a `G_K`-stable lattice in it, free of rank one (§R07.3.14), and
+`T/pⁿT = U_S(M)` (§R07.3.17). By §R07.3.16 the translated realization does not depend on the
+translation: with translation `0` it is `U_{S_K}(D)`, and with translation `i` it is
+`U_{S_K}(D⟨i⟩)(i)`, where `D⟨i⟩ = K₀ẽ` has `Φ = λ̃σ` and its jump in degree `0`. So `V ≅ V₀(i)`
+with `V₀ = U_{S_K}(D⟨i⟩)`. The lattice `T₀ = U_S(W(k)ẽ)` of `V₀` is the limit of the `U_S` of the
+reductions `W(k)ẽ/p^m`, which lie in `MF_tor^{[0,0]}`, so `I_K` acts trivially on `T₀` and on
+`V₀` (§R07.3.20). As `V` is one-dimensional, `G_K` acts on `V`, on `T` and on `T/pⁿT` by one
+character, `χ_p^i` times the unramified character of `V₀`.
+
+*Needs:* §R07.3.13; §R07.3.14; §R07.3.16; §R07.3.17; §R07.3.20; Tau Ceti
+`TauCeti.FilteredFrobeniusModule.concentrated`.
+
+**Checks.**
+
+- `i = 0` is the rank-one case of §R07.3.20.
+- `n = 1` and `k` algebraically closed: `M` is the simple object `M(1; i)` and `χ_p^i` modulo `p`
+  is `ω^i` on inertia, as in §R07.3.9.
+- `p = 2`: the range `0 ≤ i ≤ p − 2` allows only `i = 0`.
+- The unramified factor `η` occurs: for `k = F_p`, `i = 0`, `n = 1` and `λ = a ≠ 1` it is the
+  nontrivial character of the second Check of §R07.3.20.
+
+### R07.3.22 Mod-`p` extensions with a subobject of lower weight split
+
+Prove `flOrientedModPSplitting`. Let `0 ≤ j < i ≤ r ≤ p − 2`, let `U` be a finite `G_K`-module
+with `pU = 0` that is isomorphic to `U_S(M)` for some `M ∈ MF_tor^{[0,r]}`, and let
+`0 → U′ → U → U″ → 0` be an exact sequence of `G_K`-modules with `U′` and `U″` of dimension one
+over `F_p`, inertia acting on `U′` by `ω^j` and on `U″` by `ω^i` (`ω` the mod-`p` cyclotomic
+character). Then the sequence splits. In particular every exact sequence
+`0 → F_p(j) → U → F_p(i) → 0` with such a `U` splits, where `F_p(a)` is `F_p` with `G_K` acting by
+`ω^a`. On the module side: `pM = 0`, `U′ = U_S(M/N)` for a unique subobject `N ⊆ M`, and
+`M = N ⊕ φ^j(M)` in `MF_tor`.
+
+The setting is the Fontaine–Laffaille setting of §R07.3.4, with `k` any perfect field.
+
+*Proof sketch.* `M` has the invariant factors of `U` (§R07.3.10), so `pM = 0` and `dim_k M = 2`.
+By §R07.3.12, `U′ = U_S(M/N)` for a unique subobject `N ⊆ M`, and `U″ ≅ U_S(N)` by exactness
+(§R07.3.10); `N` and `M/N` are lines, each with a single filtration jump, `a` and `b`, in `[0, r]`
+(§R07.3.5). By §R07.3.21 with `n = 1`, inertia acts on `U_S(N)` by `ω^a` and on `U_S(M/N)` by
+`ω^b`; as `ω` restricts to `θ_{p−1}` on tame inertia, of order `p − 1` (§R07.1.26), and all
+exponents lie in `[0, p − 2]`, `a = i` and `b = j`. Strictness (§R07.3.5) gives
+`Fil^{j+1}M ⊆ N` (the image of `Fil^{j+1}M` in `M/N` is `0`) and `N = Fil^iN ⊆ Fil^iM`; as
+`j + 1 ≤ i`, `Fil^aM = N` for `j < a ≤ i`, `Fil^aM = M` for `a ≤ j` and `Fil^aM = 0` for `a > i`.
+Since `pM = 0` and `φ^a = pφ^{a+1}` on `Fil^{a+1}M`, the maps `φ^a` vanish for `a < j` and for
+`j < a < i`, and `φ^j` vanishes on `N`. So `M = φ^j(M) + φ^i(N)` with `φ^i(N) ⊆ N`, and both
+summands are lines: `L = φ^j(M)` is a complement of `N`. With `Fil^aL = L ∩ Fil^aM`, `L` is a
+subobject in `MF_tor^{[j,j]}`, `φ^j(L) = φ^j(M) = L`, and `Fil^aM = Fil^aL ⊕ Fil^aN` for every `a`,
+so `M = N ⊕ L` in `MF_tor`. Applying `U_S` to the projection `M → N` along `L` splits the sequence.
+
+*Needs:* §R07.3.4; §R07.3.5; §R07.3.10; §R07.3.12; §R07.3.21; §R07.1.26; Tau Ceti
+`TauCeti.FilteredFrobeniusModule.prod`.
+
+**Checks.**
+
+- `p = 2`: no pair `j < i` lies in `[0, p − 2] = [0, 0]`. For `p = 3` only `(j, i) = (0, 1)`
+  occurs.
+- The orientation is needed: over `ℚ_p` with `p` odd, the extension of `ℤ/p` by `μ_p` attached
+  to the unit `1 + p` is finite flat (§R07.5.6, Checks), so its Galois module, a nonsplit extension
+  of `F_p` by `F_p(1)` (`1 + p` is not a `p`-th power in `ℚ_p`), is `U_S` of an object of
+  `MF_tor^{[0,1]}` (§R07.3.18), with `[0, 1] ⊆ [0, p − 2]`: subobject of weight `1`, quotient of
+  weight `0`.
+- `j < i` cannot be weakened to `j ≤ i`: for `k = F_p`, the object `F_p²` with `Fil⁰ = F_p²`,
+  `Fil¹ = 0`, `φ⁰(e₁) = e₁` and `φ⁰(e₂) = e₁ + e₂` lies in `MF_tor^{[0,0]}`. By §R07.3.20 its
+  realization is the set of `(x, y) = (f(e₁), f(e₂)) ∈ k̄²` with `x^p = x` and `y^p = x + y`, on
+  which arithmetic Frobenius acts by `(x, y) ↦ (x, x + y)`: a nonsplit unramified extension of
+  `F_p` by `F_p`.
+
 ### Examples
 
 - For `0 ≤ j ≤ p − 1`, the unit object of weight `j` (`W(k)/p` with its jump in degree `j` and `φ^j = σ`) gives the
@@ -5076,13 +5643,13 @@ R07.1.34; §R07.4.20 for the representation adapter.
 
 ### Dependencies
 
-Layer R07.2 (Dieudonné–Manin and slopes); §§R07.P2–R07.P5 and PadicPeriodRings §§1–4 (supplied period rings, `D_cris`,
+Layer R07.2 (Dieudonné–Manin and slopes); §§R07.P2–R07.P5 and PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (supplied period rings, `D_cris`,
 rational crystalline predicates); §R07.3.3a (general filtered Frobenius carrier) and
 §§R07.3.4–R07.3.15 (Fontaine–Laffaille theory and period realization);
-PadicPeriodRings §§4.1–4.3 (`B_st`, `D_st`); TauCetiRoadmap.PadicLocalLanglandsForGL2Qp §0.2
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (`B_st`, `D_st`); TauCetiRoadmap.PadicLocalLanglandsForGL2Qp §0.2
 (filtered `(φ, N)`-modules, weak admissibility and the semistable equivalence); CrystallineCohomology
 §CR.4.7 (slope decomposition on the isocrystal carrier); Mathlib
-`WittVector`, `PreTilt`, `WittVector.fontaineTheta`, `Module.length`.
+`WittVector`, `PreTilt`, `WittVector.fontaineTheta`, `Module.length`. §R07.3.22 also uses §R07.1.26.
 
 ## Layer R07.4: Breuil–Kisin modules
 
@@ -5123,7 +5690,7 @@ ramified of degree `e`, with a uniformiser `π`, its Eisenstein polynomial `E(u)
 `π_0 = π` and `π_{n+1}^p = π_n`; `K_∞ = ∪_n K(π_n)` and `G_{K∞} = Gal(K̄/K_∞)`. A general finite `K/ℚ_p` is of
 this form over its maximal unramified subfield. `R`, `W(R)` and `θ` are Mathlib's `PreTilt` and
 `WittVector.fontaineTheta`; `A_cris` and `B⁺_cris` are those of §R07.P2, and
-`B⁺_st ⊂ B_st` (PadicPeriodRings §4.1) is taken with the element `log[π̃]`.
+`B⁺_st ⊂ B_st` (PadicPeriodRings §5.5) is taken with the element `log[π̃]`.
 Kisin 2006 (2.1.1) places `ℰ, ℰ̂^ur` and `𝔖^ur` inside `W(Fr R)`; the corrected placement is Kisin's own
 erratum `(E.3)`, used here.
 
@@ -5155,8 +5722,8 @@ The API:
   (Savitt §3.2, p.14; Definition 4.1(8), p.22).
 
 *Needs:* RestrictedPowerSeries §7.1 (open-disc scalar algebra);
-PadicPeriodRings §§4.1–4.3 (`generalBasePeriodRings`); §R07.P2 (`aCris`, `bCris`);
-PadicPeriodRings §4.1 (`B_st`); Mathlib `PowerSeries`; Mathlib `WittVector`; Mathlib `WittVector.frobenius`; Mathlib
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (`generalBasePeriodRings`); §R07.P2 (`aCris`, `bCris`);
+PadicPeriodRings §5.5 (`B_st`); Mathlib `PowerSeries`; Mathlib `WittVector`; Mathlib `WittVector.frobenius`; Mathlib
 `Polynomial.IsEisensteinAt`; Mathlib `AdicCompletion`; Mathlib `PreTilt`; Mathlib
 `WittVector.fontaineTheta`.
 
@@ -5259,7 +5826,8 @@ the identification of Galois groups; Breuil 1999, §2.1, Lemme 2.1.1 and the con
 2–3: the Kummer tower `K_∞/K₀` is strictly APF and its field of norms is `k((π̃))` with `H_∞ = Gal(X^s/X)`.)
 
 *Needs:* §R07.4.1; Mathlib `Valued`; Mathlib `IsDiscreteValuationRing`;
-TauCetiRoadmap.LocalFieldsRamification Layer 3.
+RamificationOfCompleteDiscretelyValuedFields §§3a.2 and 4a.1–4a.2 for the upper filtration
+and the Herbrand functions of the finite separable layers `K(π_n)/K` over a perfect residue field.
 
 **Checks.**
 
@@ -5275,7 +5843,7 @@ TauCetiRoadmap.LocalFieldsRamification Layer 3.
 ### R07.4.4 Fontaine's equivalence for étale `φ`-modules over a Cohen ring
 
 State `etalePhiModulesCohenRing` as the Kummer-frame instance of the general theorem of
-NoncommutativeAndEquivariantIwasawa §F.6 stage 1 (*Field Robba and étale prefix*). There, for
+NoncommutativeAndEquivariantIwasawa §F.6.1 (*Field Robba and étale realization*). There, for
 every field `F` of characteristic `p` with separable closure `F^s`, `H = Gal(F^s/F)`, every Cohen
 ring `𝒪_ℰ` of `F` with Frobenius lift `φ`, and `𝒪̂_{ℰ^ur}` the `p`-adic completion of its strict
 henselisation, the fixed-vector functor `M ↦ (𝒪̂_{ℰ^ur} ⊗_{𝒪_ℰ} M)^{φ=1}` and its inverse
@@ -5289,7 +5857,7 @@ equivalence on `p`-torsion objects. This target states only the instance
 (Fontaine, A.1.2.6–A.1.2.7, as cited by Kisin 2006, §2.1, Lemma (2.1.2) and Corollary (2.1.4),
 p. 21, and Kisin 2009, §1.1.12, pp. 8–9.)
 
-*Needs:* NoncommutativeAndEquivariantIwasawa §F.6 stage 1 (the Cohen-ring étale equivalence);
+*Needs:* NoncommutativeAndEquivariantIwasawa §F.6.1 (the Cohen-ring étale equivalence);
 §R07.4.3; §R07.4.1; Mathlib `Field.absoluteGaloisGroup`; TauCetiRoadmap.ProfiniteCohomology
 Layer 9.
 
@@ -5372,11 +5940,11 @@ with the filtration induced by `ξ_{[0,r)}` (1.2.6). Theorem (1.2.15): essential
 
 Define `robba`, `robbaBounded`, `robbaInt` and `PhiModule.slope` as adapters of
 NoncommutativeAndEquivariantIwasawa §F.6. Keep the notation of §R07.4.1 (`k` perfect, `W = W(k)`,
-`K₀ = W[1/p]`). Stage 1 (*Field Robba and étale prefix*) of the supplier, at the complete discretely
+`K₀ = W[1/p]`). Stage 1 (*Field Robba and étale realization*) of the supplier, at the complete discretely
 valued field `C = K₀` with residue field `k`, supplies the full Robba ring `ℛ` (germs at the boundary
 of Laurent series converging on annuli `r < |u| < 1`, `|p| = p^{−1}`), its bounded subring
 `ℛ^b = ℛ^int[1/p]` and integral subring `ℛ^int` (series with coefficients in `W`), and the completed
-Amice ring `𝒪_ℰ`; stage 2 (*Slope and local-monodromy prefix*), applied with `q = p`, the Witt vector
+Amice ring `𝒪_ℰ`; stage 2 (*Field slopes and local monodromy*), applied with `q = p`, the Witt vector
 Frobenius `σ` as coefficient endomorphism and the overconvergent lift `φ(u) = u^p`, supplies the
 Frobenius on these rings, `φ`-modules (finite free modules with `φ`-semilinear `φ_M` whose
 linearisation is an isomorphism), their degree and slope `μ(M) = deg M / rank M`, and purity. The
@@ -5391,7 +5959,7 @@ saturated `φ`-submodule `M′`), and the lattice form of purity (pure of slope 
 imported rings: `𝒪 = ℛ ∩ K₀⟦u⟧` is the ring of rigid functions on the open unit `disc` of §R07.4.1,
 `ℛ^b` is the overconvergent subfield `ℰ^† = ℰ ∩ ℛ` of `ℰ = 𝒪_ℰ[1/p]`, `ℛ^int` is a henselian
 discrete valuation ring with uniformiser `p` and residue field `k((u))` that is not `p`-adically
-complete, and `ℛ^× = (ℛ^b)^×`. (NoncommutativeAndEquivariantIwasawa §F.6, stages 1–2; Kedlaya 2005,
+complete, and `ℛ^× = (ℛ^b)^×`. (NoncommutativeAndEquivariantIwasawa §§F.6.1–F.6.2; Kedlaya 2005,
 Definition 2.2.13, p. 9, and Definition 2.4.8, p. 15: the rings; Lemma 2.1.12, p. 7: henselian;
 Corollary 2.5.12, p. 19: units of the annulus rings; Definition 3.4.1, p. 36: degree and slope;
 Definition 3.4.5, p. 37: semistability; Definition 4.6.1, p. 52: pure (isoclinic) modules;
@@ -5411,7 +5979,7 @@ The API:
   lattice form, and a module is pure of slope `0` iff it comes from an étale `φ`-module over
   `ℛ^int`.
 
-*Needs:* NoncommutativeAndEquivariantIwasawa §F.6 stages 1–2 (the Robba carriers, degrees and
+*Needs:* NoncommutativeAndEquivariantIwasawa §§F.6.1–F.6.2 (the Robba carriers, degrees and
 slopes); §R07.4.1; Mathlib `WittVector`; Mathlib `PowerSeries`; Mathlib `LaurentSeries`.
 
 **Checks.**
@@ -5427,8 +5995,8 @@ slopes); §R07.4.1; Mathlib `WittVector`; Mathlib `PowerSeries`; Mathlib `Lauren
 
 ### R07.4.8 Kedlaya's slope filtration theorem
 
-State `kedlayaSlopeFiltration` as the adapter of NoncommutativeAndEquivariantIwasawa §F.6 stage 2
-(*Slope and local-monodromy prefix*) in the setting of §R07.4.7 (`C = K₀`, `q = p`, coefficient
+State `kedlayaSlopeFiltration` as the adapter of NoncommutativeAndEquivariantIwasawa §F.6.2
+(*Field slopes and local monodromy*) in the setting of §R07.4.7 (`C = K₀`, `q = p`, coefficient
 Frobenius `σ`, `φ(u) = u^p`, `e_C = 1`). The supplier proves the Dieudonné–Manin decomposition over
 the extended Robba ring `ℛ^alg` (built from the completed algebraic closure of `k((u))`), the unique
 saturated increasing slope filtration of every `φ`-module over `ℛ`, and descent of pure modules to
@@ -5447,7 +6015,7 @@ Proved here from these supplied statements, on the imported carrier: the filtrat
 Harder–Narasimhan filtration for the slope of §R07.4.7 and is compatible with base change to `ℛ^alg`
 (both by its uniqueness); base change from pure modules over `ℛ^b` to `φ`-modules over `ℰ` is fully
 faithful; and a `φ`-module over `ℛ` is semistable if and only if it is pure (a semistable module has
-a one-step Harder–Narasimhan filtration, hence a one-step filtration in `2`). (NoncommutativeAndEquivariantIwasawa §F.6, stage 2; Kedlaya 2004,
+a one-step Harder–Narasimhan filtration, hence a one-step filtration in `2`). (NoncommutativeAndEquivariantIwasawa §F.6.2; Kedlaya 2004,
 Theorem 4.16, p. 57, and Theorem 6.10, p. 77; Kedlaya 2005, Definition 4.1.1, p. 40: standard
 modules; Theorem 4.5.7, p. 50: Dieudonné–Manin over `ℛ^alg`; Theorem 6.3.3, p. 64: part `3`;
 Theorem 6.4.1, p. 65: part `2`; Corollary 6.4.3, p. 66: semistable equals pure; Kisin 2006, §1.3.2,
@@ -5461,7 +6029,7 @@ The API:
   compatibility with base change are proved here.
 - Part `3` is supplied; semistable equals pure is proved here.
 
-*Needs:* NoncommutativeAndEquivariantIwasawa §F.6 stage 2 (Dieudonné–Manin, slope filtration and
+*Needs:* NoncommutativeAndEquivariantIwasawa §F.6.2 (Dieudonné–Manin, slope filtration and
 bounded descent); CrystallineCohomology §CR.4.7 (*Slope decomposition on the existing isocrystal
 carrier*); §R07.4.7; §R07.2.15; Mathlib `WittVector`.
 
@@ -5512,7 +6080,7 @@ whose base change to `ℛ` is pure of slope `0`.
 The setting is the Kummer frame of §R07.4.1. Conventions: Kisin's contravariant functors and `HT(χ) = +1`, as in *Conventions*. The Robba ring and slopes are §R07.4.7, and Kedlaya's slope filtration
 with the descent of pure modules to `ℛ^b` is §R07.4.8; the auxiliary lemmas Kisin quotes from
 Kedlaya 2004 (Lemma 4.1, Propositions 4.4, 4.5, 5.13 and 6.5) are steps of the supplier's slope
-theory (NoncommutativeAndEquivariantIwasawa §F.6 stage 2), reached through those adapters.
+theory (NoncommutativeAndEquivariantIwasawa §F.6.2), reached through those adapters.
 
 *Proof sketch.* Rank one: for `D = K₀e` with `φ(e) = αe, 𝓜(D) = λ^{−t_H(D)}·𝒟₀`, and its slope is `v_p(α) − t_H(D) = t_N(D) − t_H(D)` (Kisin 2006, 1.3.8, first part). The slope filtration of `𝓜(D) ⊗ ℛ`
 (Kedlaya) descends to a filtration of `𝓜(D)` by saturated, `φ`- and `N_∇`-stable submodules (Kisin 2006,
@@ -5668,7 +6236,7 @@ Proposition (2.1.5), p. 21: hypotheses of the proposition; Kisin 2006, Introduct
 Kisin's proof of the Colmez–Fontaine theorem behind `(a)`; Kisin 2008, §2.5, proof of Theorem (2.5.5), p. 19: consequence `(b)`.)
 
 *Needs:* PadicLocalLanglandsForGL2Qp §0.2 (the semistable equivalence onto weakly admissible
-objects); PadicPeriodRings §§4.1–4.3 (`generalBasePeriodRings`; `B_st`, `D_st`); §R07.4.10;
+objects); PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (`generalBasePeriodRings`; `B_st`, `D_st`); §R07.4.10;
 §R07.4.12; §R07.4.6; §R07.3.3.
 
 **Checks.**
@@ -5728,7 +6296,7 @@ sequences `(a_rE_r)_r` with `a_{r+1}E_{r+1} ≡ p a_r E_r mod E_r²`. The same l
 quotients `E_r𝔖/E_rφ(E_{r−1})𝔖`. In that description
 `(a_1E_1, a_2E_2, …) ↦ (0, φ(a_1)E_2, φ(a_2)E_3, …)` defines `Eφ_{𝔖{1}} : 𝔖{1} → 𝔖{1}`.
 Linearising and inverting `E` gives the Frobenius
-`φ_{𝔖{1}} : (𝔖 ⊗_{φ,𝔖} 𝔖{1})[1/E] ≅ 𝔖{1}[1/E]`; in a basis it is `x ↦ c_E Eφ(x)` for a unit
+`φ_{𝔖{1}} : (𝔖 ⊗_{φ,𝔖} 𝔖{1})[1/E] ≅ 𝔖{1}[1/E]`; in a basis it is `x ↦ c_E E^{−1}φ(x)` for a unit
 `c_E ∈ 𝔖^×` depending on `E`. Thus `𝔖{1}` is a rank-one Breuil–Kisin module. It is
 `⊗`-invertible: `𝔖{−1}` is its `𝔖`-dual with the inverse Frobenius, and
 `M{n} = M ⊗ 𝔖{1}^{⊗n}` for every `n ∈ ℤ`.
@@ -5741,10 +6309,13 @@ injective with cokernel supported at `s` (BMS, Proposition 4.3, proof). Functori
 on all terms. `M_tor` is killed by a power of `p`: for a nonzero Fitting ideal `I`, base change of
 Fitting ideals along `φ_M` gives `(𝔖/I)[1/E] = (𝔖/φ*I)[1/E]`. By the Iwasawa classification,
 `A = (𝔖/I)[1/p]` is a finite product of `K₀[u]/(f_i^{n_i})` with `f_i` distinguished, so its set `Z`
-of `C`-points is a finite subset of the open unit disc. The displayed equality says that `Z` and
-`Z′ = {x : x^p ∈ Z}` agree off the roots of `E`. If `x ∈ Z` has maximal absolute value and
-`|x| ≥ |π|`, a `p`-th root `y` of `x` lies in `Z′` off the roots of `E`, hence in `Z`, with `|y| > |x|`;
-so every point of `Z` has `|x| < |π|`, and then `x^{p^m} ∈ Z` for all `m`, forcing `x = 0`. Hence
+of `C`-points is a finite subset of the open unit disc. Since `φ(f)(u) = f^σ(u^p)`, with `σ` acting on
+the coefficients, the displayed equality says that `Z` and `Z′ = {x : x^p ∈ Z^σ}` agree off the roots
+of `E`, where `Z^σ`, the zero set of `I^σ = {f^σ : f ∈ I}`, is the image of `Z` under an automorphism
+of `C` extending `σ`, which preserves absolute values. If `x ∈ Z` has maximal absolute value and
+`|x| ≥ |π|`, a `p`-th root `y` of a point of `Z^σ` of absolute value `|x|` lies in `Z′` off the roots
+of `E`, hence in `Z`, with `|y| > |x|`; so every point of `Z` has `|x| < |π|`, and then `Z` contains a
+point of absolute value `|x|^{p^m}` for every `m`, forcing `x = 0`. Hence
 `Z ⊆ {0}` and `A ≅ K₀[u]/(u^d)`. The case `Z = {0}` is excluded by length: the displayed equality
 gives `K₀[u]/(u^d) ≅ K₀[u]/(u^{pd})`, so `d = pd` and `d = 0`. Thus `A = 0` and a power of `p` lies in
 `I`. For the twist: the divided transitions and the rank-one limit are BMS Example 4.2; the
@@ -5785,7 +6356,7 @@ inside `𝔐(T) ⊗_{𝔖,β₁} B_cris = T ⊗_{ℤ_p} B_cris`. Consequently
 The tensor products of `D_cris(V)` over `K₀` use the usual coefficient inclusion.
 
 The setting is the Kummer frame of §R07.4.1. `D_cris` and crystalline representations are those of
-PadicPeriodRings §§4.1–4.3, with finite-`K` comparison in §R07.3.0 extending §R07.P5. Fix the coefficient inclusion `W(k) → A_inf`
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4, with finite-`K` comparison in §R07.3.0 extending §R07.P5. Fix the coefficient inclusion `W(k) → A_inf`
 and the compatible roots `π^♭`. Include `kisinPeriodScalarMaps` with these named ring maps:
 
 - `ι₀ : 𝔖 → A_inf` uses the coefficient inclusion and sends `u` to `[π^♭]`.
@@ -5835,9 +6406,9 @@ characterisation, the `A_inf` and `B⁺_cris` comparisons and the image of `ℤ_
 its Eisenstein divisor. The scalar adapters follow from ring Frobenius on `A_inf` and
 the meromorphic linearisation of Definition 4.1.)
 
-*Needs:* PadicPeriodRings §§4.1–4.3 (`generalBasePeriodRings`); §R07.4.10; §R07.4.12; §R07.4.14; §R07.4.4; §R07.4.15;
+*Needs:* PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (`generalBasePeriodRings`); §R07.4.10; §R07.4.12; §R07.4.14; §R07.4.4; §R07.4.15;
 §R07.P5
-(`dCris`, `IsCrystalline`); PadicPeriodRings §§1–2 and §R07.P2 (`A_inf`, `aCris`).
+(`dCris`, `IsCrystalline`); PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3; §R07.P2 (`A_inf`, `aCris`).
 
 **Checks.**
 
@@ -5946,7 +6517,7 @@ filtration induced by evaluation on `O_K`. Take `G_K`-invariants in the comparis
 use preservation of crystallinity by duals. (Faltings 1999, Theorem 7, as quoted in Kisin 2006, §2.2.4;
 Kisin 2006, §2.2.4, Lemma (2.2.4), p. 26: the period pairing.)
 
-*Needs:* PadicPeriodRings §§4.1–4.3 `generalBasePeriodRings`; §R07.1.8; §R07.2.10;
+*Needs:* PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 `generalBasePeriodRings`; §R07.1.8; §R07.2.10;
 AbelianSchemesAndArithmeticModuli §A4.CR.7.2 (the contravariant crystal, base change and Hodge filtration).
 
 **Checks.**
@@ -5977,7 +6548,7 @@ after inverting `p`. For `p > 2` a map whose composite factors through `pA_cris`
 `p𝔖^ur` (Breuil, as cited in Kisin 2006, 2.2.7, proof). (Kisin 2006, §2.2.4, Lemma (2.2.4), p. 26: the
 lemma.)
 
-*Needs:* PadicPeriodRings §§4.1–4.3 (`generalBasePeriodRings`); §R07.4.18; §R07.4.5; §R07.1.8; §R07.P2 (`aCris`, `bCris`).
+*Needs:* PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (`generalBasePeriodRings`); §R07.4.18; §R07.4.5; §R07.1.8; §R07.P2 (`aCris`, `bCris`).
 
 **Checks.**
 
@@ -6430,7 +7001,7 @@ modules, Kisin–Ren modules and their comparison with `M(G)`.)
 
 *Needs:* `cyclotomicWindowBaseChange`; `cyclotomicCrystalWindowEquivalence`;
 `cyclotomicStrictActionConnection`; `cyclotomicWindowDescent`; §R07.1.8;
-PadicPeriodRings §§4.1–4.3 (`generalBasePeriodRings`); §R07.4.21; §R07.4.4;
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (`generalBasePeriodRings`); §R07.4.21; §R07.4.4;
 §R07.P5 (`dCris`, `IsCrystalline`).
 
 **Checks.**
@@ -6517,8 +7088,8 @@ Galois-equivariant, so `D^F_st(V)` carries the descent data and `V^{F′}_st(D)`
 (Corollary 2.12). (Savitt 2005, §2.2, Proposition 2.9, p. 6: the equivalence; Savitt 2005, §2.2,
 Corollary 2.12, p. 7: the weight range.)
 
-*Needs:* PadicPeriodRings §§4.1–4.3 (`generalBasePeriodRings`); §R07.4.27; §R07.3.3;
-PadicLocalLanglandsForGL2Qp §0.2; PadicPeriodRings §4.1 (`B_st`).
+*Needs:* PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (`generalBasePeriodRings`); §R07.4.27; §R07.3.3;
+PadicLocalLanglandsForGL2Qp §0.2; PadicPeriodRings §5.5 (`B_st`).
 
 **Checks.**
 
@@ -6629,7 +7200,7 @@ and Frobenius. Construct the torsion versions `A[1/p]`/A for these rings, their 
 in `T_st`. (Savitt 2005, §3.2, pp. 12–13; Breuil 1999b, §2.2.2, as described in Savitt §3.2: the completed period
 rings; Breuil 2000, §2.3: the syntomic sheaves.)
 
-*Needs:* §R07.4.1; PadicPeriodRings §§4.1–4.3 `generalBasePeriodRings`; DerivedDeRhamCohomology §§PD.1–PD.7
+*Needs:* §R07.4.1; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 `generalBasePeriodRings`; DerivedDeRhamCohomology §§PD.1–PD.7
 (PD envelopes); DerivedModuleAlgebra §0.4 (cotangent complexes) and DerivedDeRhamCohomology §0.20 (syntomic morphisms);
 Tau Ceti `TauCeti.Algebra.IsStandardSyntomicOfRelativeDimension`
 (`RingTheory/Syntomic/StandardSyntomic.lean`: affine syntomic charts).
@@ -7101,6 +7672,143 @@ in (1.2.7), since `D_cris` and `V_cris` commute with `⊗_A N` (1.3.5). (Kisin 2
 - `A = E` a finite extension of `ℚ_p: E`-linear crystalline representations
   correspond to weakly admissible modules free over `E ⊗_{ℚ_p} K₀` with `E`-projective graded pieces.
 
+### R07.4.41 The Frobenius of the Breuil–Kisin twist in a basis
+
+Prove `bkTwistFrobeniusBasis`. The Frobenius of the Breuil–Kisin twist `𝔖{1}` of §R07.4.15 has a
+simple pole along `E`. Precisely, the linearisation of the integral map `Eφ_{𝔖{1}}` of §R07.4.15 is
+an isomorphism `𝔖 ⊗_{φ,𝔖} 𝔖{1} ≅ 𝔖{1}`, so the linearised Frobenius is an isomorphism
+`𝔖 ⊗_{φ,𝔖} 𝔖{1} ≅ E^{−1}𝔖{1}` inside `𝔖{1}[1/E]`. For every basis `e` of `𝔖{1}` there is a unique
+`c_E ∈ 𝔖^×` with `Eφ_{𝔖{1}}(e) = c_Ee`, and then `φ_{𝔖{1}}(xe) = c_EE^{−1}φ(x)e` for `x ∈ 𝔖`;
+replacing `e` by `be` with `b ∈ 𝔖^×` replaces `c_E` by `φ(b)b^{−1}c_E`. For `n ∈ ℤ`, `𝔖{n}` has the
+basis `e^{⊗n}` (for `n < 0` the dual basis of `e^{⊗(−n)}`, with the inverse transpose Frobenius),
+and `φ(e^{⊗n}) = c_E^nE^{−n}e^{⊗n}`. In particular `𝔖{−1}` is a Kisin module of `E`-height `≤ 1`
+and not `≤ 0` (§R07.4.2).
+
+The setting is the Kummer frame of §R07.4.1. The pair `(𝔖, E𝔖)` is the Breuil–Kisin prism, Tau
+Ceti's `TauCeti.Prism.breuilKisin`, which is transversal (`TauCeti.Prism.isTransversal_breuilKisin`),
+and `E_r𝔖 = E·φ(E)⋯φ^{r−1}(E)𝔖` is its ideal `I_r` (`TauCeti.Prismatic.BKTwist.Ir`).
+PrismaticCohomologyPartII §3.8 owns the Breuil–Kisin twist of a general transversal prism and its
+Frobenius; this target identifies `𝔖{1}` with that twist for `(𝔖, E𝔖)` and reads off the Frobenius
+in a basis.
+
+*Proof sketch.* Both modules are `lim_r E_r𝔖/E_r²𝔖` along the canonical inclusions divided by `p`
+(§R07.4.15; PrismaticCohomologyPartII §3.8). Both Frobenii are the same: that of
+PrismaticCohomologyPartII §3.8 is induced by `φ*I_r = I^{−1}I_{r+1}` and sends the class of `aE_r`
+at level `r` to the class of `φ(a)φ(E_r) = E^{−1}φ(a)E_{r+1}` at level `r + 1`, while `Eφ_{𝔖{1}}`
+sends it to the class of `φ(a)E_{r+1}` (§R07.4.15, second description of the limit). By
+PrismaticCohomologyPartII §3.8 the linearisation induces isomorphisms
+`φ*𝔖{1}/φ*I_r ≅ E^{−1}𝔖{1}/φ*I_r` for all `r ≥ 1`; at `r = 1`, in the basis `e`, this says that
+`c_E` is a unit modulo `φ(E)`. As `φ(E) ≡ u^{pe}` modulo `p` lies in the maximal ideal `(p, u)` of
+the local ring `𝔖`, `c_E ∈ 𝔖^×`, and the linearisation, a map of free rank-one modules sending a
+basis to a unit multiple of a basis, is an isomorphism. `c_E` is unique because `𝔖` is a domain,
+and `Eφ_{𝔖{1}}(be) = φ(b)c_Ee = φ(b)b^{−1}c_E·be`. The formula for `𝔖{n}` follows from the tensor
+and dual structures of §R07.4.15, and the cokernel of the linearised Frobenius of `𝔖{−1}`,
+`φ(e^∨) = c_E^{−1}Ee^∨`, is `𝔖/E`.
+
+*Needs:* §R07.4.15; §R07.4.2; PrismaticCohomologyPartII §3.8; Tau Ceti
+`TauCeti.Prism.breuilKisin`; Tau Ceti `TauCeti.Prism.isTransversal_breuilKisin`; Tau Ceti
+`TauCeti.Prismatic.BKTwist.Ir`.
+
+**Checks.**
+
+- `K = ℚ_p`, `π = p`, `E = u − p`: `φ_{𝔖{1}}(e) = c_E(u − p)^{−1}e`, and `𝔖{1} ⊗ 𝔖{−1} = 𝔖`
+  has Frobenius `c_E(u − p)^{−1}·c_E^{−1}(u − p) = 1` on `e ⊗ e^∨`, the unit object.
+- Base change along `ι₁` (§R07.4.16, Checks): `𝔖{1} ⊗_{𝔖,ι₁} A_inf = μ^{−1}(ℤ_p(1) ⊗ A_inf)`,
+  and for a generator `γ` of `ℤ_p(1)` Frobenius sends `μ^{−1} ⊗ γ` to
+  `φ(μ)^{−1} ⊗ γ = ξ̃^{−1}(μ^{−1} ⊗ γ)`, where `μ = [ε] − 1` for `ε = (1, ζ_p, ζ_{p²}, …)` and
+  `ξ̃ = φ(μ)/μ = 1 + [ε] + ⋯ + [ε]^{p−1}`. This lies in
+  `ker θ̃`, as `θ̃(ξ̃) = 1 + ζ_p + ⋯ + ζ_p^{p−1} = 0`, and `ι₁(E)` generates `ker θ̃` (§R07.4.16): the
+  pole lies along the image of `E`. A Frobenius `x ↦ c_EEφ(x)` would instead give a zero there.
+- `n = 0`: `𝔖{0} = (𝔖, φ)` with `c_E⁰ = 1`, the unit object of §R07.4.2.
+
+### R07.4.42 Equal invariants under `G_K` and `G_{K∞}` without cyclotomic constituents
+
+Prove `kummerRestrictionInvariants`. Let `K/ℚ_p` be finite and unramified, in the Kummer frame of
+§R07.4.1 with `π = −p` (so `E(u) = u + p`, `π_0 = −p`, `π_{n+1}^p = π_n` and
+`K_∞ = ⋃_n K(π_n)`). Let `𝔽` be a finite field of characteristic `p`, `ω` the mod-`p`
+cyclotomic character, with values in `F_p^× ⊆ 𝔽^×`, and `W` a finite-dimensional `𝔽`-vector space
+with a continuous `𝔽`-linear action of `G_K`. Assume that there is an unramified extension `K′/K`
+of degree prime to `p` such that `W` has a `G_{K′}`-stable complete flag of `𝔽`-subspaces none of
+whose one-dimensional graded pieces is `𝔽` with `G_{K′}` acting by `ω`; equivalently, `W|_{G_{K′}}`
+is upper triangular and `H⁰(G_{K′}, (W|_{G_{K′}})^{ss} ⊗ ω^{−1}) = 0`. Then
+`H⁰(G_K, W) = H⁰(G_{K∞}, W)`: the inclusion `W^{G_K} ⊆ W^{G_{K∞}}` is an equality. Consequently,
+for finite-dimensional continuous representations `W₁, W₂` such that `Hom_𝔽(W₁, W₂)`, with
+`(gf)(w) = g·f(g^{−1}w)`, satisfies the hypothesis, restriction
+`Hom_{G_K}(W₁, W₂) → Hom_{G_{K∞}}(W₁, W₂)` is bijective.
+
+For odd `p` the statement is Le–Le Hung–Levin–Morra 2023, Lemma 7.2.10(1), p. 107; it rests on
+that source and is not derived here. For `p = 2` it is derived below.
+
+*Proof sketch* (`p = 2`). Here `ω = 1`, so every graded piece of the flag over `K′` is a
+nontrivial character `ψ : G_{K′} → 𝔽^×`, of odd order. Its kernel field has odd degree `> 1` over
+`K′`, while every finite subextension of `K′_∞ = ⋃_n K′(π_n)` has `2`-power degree over `K′`, since
+`X^{2ⁿ} + 2` is Eisenstein over the unramified `K′`; so `ψ` is nontrivial on `G_{K′_∞}`. Induction
+along the flag gives `W^{G_{K′_∞}} = 0`, and `W^{G_K} ⊆ W^{G_{K∞}} ⊆ W^{G_{K′_∞}}`.
+
+*Needs:* §R07.4.1.
+
+**Checks.**
+
+- `p > 2` and `W = 𝔽` with trivial action: `ω|_{G_K}` is nontrivial (on tame inertia it is
+  `θ_{p−1}`, surjective onto `F_p^×`, §R07.1.26), so the hypothesis holds with `K′ = K`, and both
+  sides are `𝔽`.
+- The hypothesis on `ω` is needed: for `p > 2` let `W = 𝔽 ⊗_{F_p} X`, with `X` the extension of
+  `F_p` by `F_p(1) = μ_p` whose Kummer class is that of `−p` in `K^×/K^{×p}`
+  (TauCetiRoadmap.ProfiniteCohomology Layer 9). The class is nonzero, `−p` having valuation `1`, and
+  `ω ≠ 1`, so `W^{G_K} = 0`; the class vanishes on `G_{K∞}` because `π_1 ∈ K_∞` is a `p`-th root of
+  `−p`, so `W^{G_{K∞}} ≠ 0`.
+- Restriction is injective for every `W`; only its surjectivity uses the hypothesis.
+
+### R07.4.43 Finite flat torsion representations are quotients of crystalline lattices
+
+Prove `finiteFlatQuotientOfCrystallineLattice`. Let `K` be as in §R07.4.1, `n ≥ 1`, and `𝒢` a
+finite flat commutative group scheme over `𝒪_K` killed by `pⁿ`. Let
+`M = Hom(𝒢(K̄), ℚ_p/ℤ_p)` be the Pontryagin dual of its Galois module, with `(gf)(x) = f(g^{−1}x)`.
+
+- (i) There are a `p`-divisible group `H` over `𝒪_K` and a closed immersion of group schemes
+  `𝒢 ↪ H[pⁿ]`; one may take `H = 𝒜[p^∞]` for a projective abelian scheme `𝒜` over `𝒪_K` containing
+  `𝒢` as a closed subgroup.
+- (ii) For every such `H`, `L = Hom_{ℤ_p}(T_pH, ℤ_p)`, with the contragredient action, is a
+  `G_K`-stable lattice in `V_p(H)^∨`, which is crystalline with Hodge–Tate weights in `{−1, 0}`, and
+  restriction along `𝒢(K̄) ⊆ H[pⁿ](K̄) = T_pH/pⁿT_pH` gives a `G_K`-equivariant surjection
+  `L ↠ L/pⁿL = Hom(H[pⁿ](K̄), ℚ_p/ℤ_p) ↠ M`.
+- (iii) Composing with a `G_K`-equivariant surjection `M ↠ M″`, for instance the change of
+  coefficients `M ↠ M ⊗_A A′` when a finite ring `A` acts on `M` commuting with `G_K` and `A′` is a
+  quotient of `A`, gives `L ↠ M″`. More generally, let `L′` be any finite free `ℤ_p`-module with
+  continuous `G_K`-action, let `L′ ↠ M′` be a `G_K`-equivariant surjection, and let `m ≥ 0`. The
+  induced maps `L ⊗_{ℤ_p} L′ ↠ M ⊗_{ℤ_p} M′` and `Sym^m_{ℤ_p} L ↠ Sym^m_{ℤ_p} M` are
+  `G_K`-equivariant surjections. Their sources are `G_K`-stable lattices in
+  `V_p(H)^∨ ⊗_{ℚ_p} (L′ ⊗_{ℤ_p} ℚ_p)` and `Sym^m_{ℚ_p}(V_p(H)^∨)`, respectively. Taking `M′ = L′`
+  and the identity map gives compatibility with tensoring by any fixed Galois-stable lattice. These
+  maps commute with further coefficient quotients.
+
+In the convention `HT(χ_cyc) = −1` the weights in (ii) are `{0, 1}`. The quotient in (ii) is the
+dual `M`, not `𝒢(K̄)` itself.
+
+*Proof sketch.* (i) By §R07.1.40 over the local scheme `Spec 𝒪_K`, where an open set containing
+the closed point is everything, `𝒢` is a closed subgroup of a projective abelian scheme `𝒜`; being
+killed by `pⁿ` it lies in `𝒜[pⁿ]`, the `n`-th level of `H = 𝒜[p^∞]` (AbelianSchemesAndArithmeticModuli
+§A4.5 `BarsottiTate.ofAbelian`). (ii) `H[pⁿ](K̄) = T_pH/pⁿT_pH` (§§R07.1.5, R07.1.8) and `T_pH` is
+free, so `L/pⁿL = Hom(T_pH, ℤ/pⁿ) = Hom(H[pⁿ](K̄), ℚ_p/ℤ_p)`; restriction to the subgroup
+`𝒢(K̄)` is onto because `ℚ_p/ℤ_p` is an injective abelian group. `V_p(H)^∨ = L ⊗ ℚ_p` is
+crystalline by §R07.4.19, whose comparison is stated for `V_p(H)^∨`, and its Hodge–Tate weights are
+the negatives of those of `V_p(H)`, which lie in `{0, 1}` (*Conventions*). (iii) Tensor products and
+symmetric powers preserve surjections, and `L ⊗ L′` and `Sym^m L` are free `ℤ_p`-modules.
+(Newton–Thorne 2021, Lemma 2.2, p. 7 of arXiv:2009.07180v2, uses this argument with Raynaud's
+embedding.)
+
+*Needs:* §R07.1.40; §R07.1.5; §R07.1.8; §R07.4.19; AbelianSchemesAndArithmeticModuli §A4.5
+`BarsottiTate.ofAbelian`.
+
+**Checks.**
+
+- `𝒢 = μ_{pⁿ} × ℤ/pⁿ` and `H = μ_{p^∞} × ℚ_p/ℤ_p`: `L = ℤ_p(−1) ⊕ ℤ_p`, of weights `{−1, 0}`, and
+  `M = ℤ/pⁿ(−1) ⊕ ℤ/pⁿ = L/pⁿL`, whereas `𝒢(K̄) = ℤ/pⁿ(1) ⊕ ℤ/pⁿ` is a quotient of
+  `T_pH = ℤ_p(1) ⊕ ℤ_p`, of weights `{0, 1}`.
+- `𝒢 = 0`: `M = 0`, and `H = 0`, `L = 0` qualify.
+- `𝒢 = μ_p` over `ℤ_p`: `H = μ_{p^∞}` already serves, with `L = ℤ_p(−1) ↠ ℤ/p(−1) = M`; the
+  elliptic embedding in the Checks of §R07.1.40 gives another `H`.
+
 ### Examples
 
 - The unit Kisin module `(𝔖, φ)` has `E`-height `0` and corresponds to the trivial representation
@@ -7114,16 +7822,17 @@ in (1.2.7), since `D_cris` and `V_cris` commute with `⊗_A N` (1.3.5). (Kisin 2
 ### Dependencies
 
 Layers R07.2 and R07.3; AbelianSchemesAndArithmeticModuli §A4.CR.7.2 (Dieudonné crystal, Grothendieck–Messing);
-§§R07.P2–R07.P5 and PadicPeriodRings §§1–4; §R07.3.0;
+§§R07.P2–R07.P5 and PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; §R07.3.0;
 TauCetiRoadmap.LocalFieldsRamification Layer 3; TauCetiRoadmap.ProfiniteCohomology Layer 9;
 TauCetiRoadmap.PadicLocalLanglandsForGL2Qp §0.2 (the semistable equivalence);
-NoncommutativeAndEquivariantIwasawa §F.6 stages 1–2 (Cohen-ring étale equivalence, Robba
+NoncommutativeAndEquivariantIwasawa §§F.6.1–F.6.2 (Cohen-ring étale equivalence, Robba
 carriers and slope theory); CrystallineCohomology §CR.4.7; RestrictedPowerSeries §7.1 (open-disc
 scalar algebra); DerivedDeRhamCohomology §§PD.1–PD.7 and 0.20 (PD envelopes and syntomic
 morphisms); DerivedModuleAlgebra §0.4 (cotangent complexes); Tau Ceti
 `TauCeti.Algebra.IsStandardSyntomicOfRelativeDimension`; Mathlib
 `PowerSeries`, `Polynomial.IsEisensteinAt`, `AdicCompletion`, `WittVector`, `PreTilt`,
-`WittVector.fontaineTheta`.
+`WittVector.fontaineTheta`. §R07.4.43 also uses §§R07.1.5, R07.1.8, R07.1.40 and
+AbelianSchemesAndArithmeticModuli §A4.5. §R07.4.41 also uses PrismaticCohomologyPartII §3.8.
 
 ## Layer R07.5: Local residual types
 
@@ -7460,7 +8169,7 @@ peu-ramifiée equivalence, including the dyadic maximal-model argument, agreemen
 API at odd primes, and the local-weight application.
 
 *Needs:* ArithmeticGaloisRepresentations §1.4; §R07.1.24a; §R07.1.30; §R07.5.6;
-TauCetiRoadmap.ModularCurves Layer 0E (effective descent).
+TauCetiRoadmap.ModularCurves Layer 0.5 (effective descent).
 
 **Checks.**
 
@@ -7499,7 +8208,7 @@ prolongs over a finite étale `R` by §R07.5.6a's `k`-linear Kummer construction
 §2.8, Proposition 4, p. 189: Proposition 4 (`k = 2` iff `det|_I = χ` and finite at `p`); Serre 1987, §2.8,
 proof of Proposition 4, p. 190: the 'if' direction and its two cases.)
 
-*Needs:* §R07.1.26; §R07.5.6a; §R07.1.32; §R07.1.30; TauCetiRoadmap.ModularCurves Layer 0E.
+*Needs:* §R07.1.26; §R07.5.6a; §R07.1.32; §R07.1.30; TauCetiRoadmap.ModularCurves Layer 0.5.
 
 **Checks.**
 
@@ -7917,6 +8626,104 @@ TauCetiRoadmap.SmoothRepresentationsOfLocalGroups Layer SR.2 (compact induction)
   irreducible.
 
 
+### R07.5.16 Pro-`p` Iwahori invariants of the subrepresentations of `I(σ)`
+
+Prove `compactInduction_iwahoriInvariants_finiteCodim`. Let `F/ℚ_p` be finite, with `O_F`, `ϖ`,
+`k_F`, `G`, `K`, `Z`, the Serre weights `σ` and `I(σ) = c-Ind_{KZ}^G σ` as in §R07.5.15, over
+`F̄_p`, and let `I₁ = TauCeti.iwahoriOne (Fin 2) O_F ⊂ K`, the subgroup of matrices whose reduction
+modulo `ϖ` is upper triangular unipotent. For every Serre weight `σ` and every nonzero `G`-stable
+subspace `π′ ⊆ I(σ)`, the subspace `(π′)^{I₁}` of `I(σ)^{I₁}` has finite codimension.
+
+The statement is Barthel–Livné 1994, Proposition 18; it rests on that source and is not derived
+here. As `I(σ)^{I₁}` is infinite-dimensional (Checks), the finiteness is not automatic.
+
+*Needs:* §R07.5.15; Tau Ceti `TauCeti.iwahoriOne`.
+
+**Checks.**
+
+- `π′ = I(σ)`: codimension `0`.
+- `π′ ≠ 0` is needed, since `I(σ)^{I₁}` is infinite-dimensional: the `I₁`-invariant functions
+  supported on `KZ` are the `g ↦ σ(g)v` with `v ∈ σ^{I₁}`, and `σ^{I₁} ≠ 0` because `I₁` acts on `σ`
+  through the unipotent upper triangular subgroup of `GL₂(k_F)`, a `p`-group. For such an `f ≠ 0`
+  the `Tᵐf`, `m ≥ 0`, are `I₁`-invariant and linearly independent, `I(σ)` being free over `F̄_p[T]`
+  (§R07.5.15).
+- `π′ = T·I(σ)` is a nonzero subrepresentation, `T` being injective on the free `F̄_p[T]`-module
+  `I(σ)`, so its `I₁`-invariants have finite codimension in `I(σ)^{I₁}`.
+
+### R07.5.17 Principal series and Steinberg twists as Hecke quotients of compact inductions
+
+Prove `principalSeries_steinberg_heckePresentation`. Let `F/ℚ_p` be finite, with the notation of
+§R07.5.15, `q = #k_F` and coefficients `F̄_p`, and let `B ⊂ G` be the upper triangular Borel
+subgroup. For smooth characters `χ₁, χ₂ : F^× → F̄_p^×`, `χ₁ ⊗ χ₂` is the character
+`(a b; 0 d) ↦ χ₁(a)χ₂(d)` of `B`, and `Ind_B^G(χ₁ ⊗ χ₂)` is its unnormalised smooth induction,
+using Tau Ceti's `TauCeti.SmoothRep.indFunctor` with right translation, as in
+SmoothRepresentationsOfLocalGroups §SR.2.1. Use the `GL₂(F)` specialization with `J = ∅` of
+`TauCeti.TitsSystem.generalizedSteinberg` for `St`. Under the identification `f ↦ (gB ↦ f(g⁻¹))`,
+`TauCeti.TitsSystem.steinbergRelations_compl_singleton` identifies its relation subspace with the
+constants, so `St = Ind_B^G(1 ⊗ 1)/F̄_p`. For a smooth character `χ : F^× → F̄_p^×`, `χ∘det` is
+the corresponding character of `G`. Then:
+
+- (i) for `χ₁ ≠ χ₂` there are a Serre weight `σ`, `λ ∈ F̄_p^×` and a smooth character `χ′` with
+  `Ind_B^G(χ₁ ⊗ χ₂) ≅ (I(σ)/(T − λ)I(σ)) ⊗ (χ′∘det)`;
+- (ii) for every `χ` there are a Serre weight `σ` of dimension `q`, `λ ∈ F̄_p^×` and a smooth
+  character `χ′` such that `(I(σ)/(T − λ)I(σ)) ⊗ (χ′∘det)` has a one-dimensional `G`-stable
+  subspace with quotient isomorphic to `St ⊗ (χ∘det)`.
+
+Consequently each of these representations is the quotient of `I(σ) ⊗ (χ′∘det)` by a finitely
+generated `G`-subrepresentation: the image of `T − λ` in case (i), and that image together with
+the line spanned by one further vector in case (ii). The image of `T − λ` is generated by the image
+of the finite-dimensional space of functions supported on `KZ`, which generates `I(σ)`. This
+generation statement is the specialization of Tau Ceti's
+`Representation.compactInduction_eq_sum_translate_compactInductionOfSmooth`.
+
+The statement is Barthel–Livné 1994, Theorem 30; it rests on that source and is not derived here.
+
+*Needs:* §R07.5.15; SmoothRepresentationsOfLocalGroups §SR.2.1; Tau Ceti
+`TauCeti.SmoothRep.indFunctor`; Tau Ceti `TauCeti.TitsSystem.generalizedSteinberg`; Tau Ceti
+`TauCeti.TitsSystem.steinbergRelations_compl_singleton`; Tau Ceti
+`Representation.compactInduction_eq_sum_translate_compactInductionOfSmooth`.
+
+**Checks.**
+
+- For `F = ℚ_p` these are the principal series and Steinberg twists of PadicLocalLanglandsForGL2Qp
+  §2.6, and (i)–(ii) are the identifications of its §2.7 through `Π(r, λ, χ)`; there the weight of
+  dimension `q = p` is `Sym^{p−1}`, whose exceptional sequence
+  `0 → η∘det → Π(p − 1, λ, χ) → St ⊗ (η∘det) → 0` has the character as subrepresentation.
+- The weight of dimension `q` is what (ii) needs: for `σ` trivial and `λ = 1`, `I(σ)/(T − 1)` has
+  the Steinberg representation as subrepresentation and the trivial character as quotient
+  (§R07.5.15, Checks), the opposite orientation.
+- The trivial weight does not reach `St` through `Ind_B^G(1 ⊗ 1)` either:
+  `Hom_G(I(1), Ind_B^G(1 ⊗ 1)) = Ind_B^G(1 ⊗ 1)^{KZ}` (§R07.5.15, Checks) is the line of constant
+  functions, since `G = BK` and `Z` acts trivially.
+
+### R07.5.18 Barthel–Livné: the irreducible representations that are not supersingular
+
+Prove `nonSupersingular_classification`. Let `F/ℚ_p` be finite, with the notation of §§R07.5.15 and
+R07.5.17. An irreducible smooth `F̄_p`-representation `π` of `G` has a central character if `Z` acts
+on it by scalars, and it is supersingular if it is a quotient of `I(σ)/T·I(σ)` for some Serre
+weight `σ`. Every irreducible smooth `F̄_p`-representation of `G` with a central character that is
+not supersingular is isomorphic to `χ∘det`, to `St ⊗ (χ∘det)` or to `Ind_B^G(χ₁ ⊗ χ₂)` with
+`χ₁ ≠ χ₂`, for smooth characters `χ, χ₁, χ₂ : F^× → F̄_p^×`.
+
+The statement is Barthel–Livné 1994, Theorems 33–34 and Corollary 36; it rests on that source and
+is not derived here. For `F = ℚ_p` the supersingular representations are the irreducible
+`I(σ)/T·I(σ)` of §R07.5.15; for `F ≠ ℚ_p` the quotients `I(σ)/T·I(σ)` are not irreducible and the
+supersingular representations are not classified (PadicLocalLanglandsForGL2Qp §2.9), and this
+target says nothing about them.
+
+*Needs:* §R07.5.15; §R07.5.17.
+
+**Checks.**
+
+- `F = ℚ_p`: the list agrees with PadicLocalLanglandsForGL2Qp §2.7, whose absolutely irreducible
+  representations are characters, Steinberg twists, irreducible principal series and the
+  supersingular `Π(r, 0, χ)`.
+- `Ind_B^G(χ ⊗ χ)` is not in the list: it contains the line of `χ∘det` (the functions
+  `g ↦ cχ(det g)`, since `(χ ⊗ χ)(b) = χ(det b)` on `B`) and is infinite-dimensional, `B\G` being the
+  infinite profinite space `ℙ¹(F)`, so it is not irreducible.
+- Every representation in the list has a central character: `Z` acts on `Ind_B^G(χ₁ ⊗ χ₂)` by
+  `χ₁χ₂`, on `St ⊗ (χ∘det)` by `χ²` and on `χ∘det` by `χ²`.
+
 ### Examples
 
 - For `E/ℚ_p` with good supersingular reduction and `p` odd, `E[p]|_{I} ≅ ω₂ ⊕ ω₂^p` (level-two
@@ -8197,7 +9004,7 @@ thickening, citing Illusie VII.4.2.5–4.2.6; Scholze 2015, Corollary III.2.2 an
 the deformation theory of rings.)
 
 *Needs:* DerivedModuleAlgebra §0.4 (the full cotangent complex); DerivedModuleAlgebra §0.8
-(the transitivity triangle); TauCetiRoadmap.ModularCurves Layer 0B.
+(the transitivity triangle); TauCetiRoadmap.ModularCurves Layer 0.2.
 
 **Checks.**
 
@@ -8292,7 +9099,7 @@ equivariant additive maps throughout:
 These targets have no ramification bound. When coefficient actions are part of
 the models, maps and kernels retain those actions. Sources: Ramakrishna 1993,
 §1, Proposition 1.1 and Theorem 1.1, pp.270–272; §2, Lemma 2.1, p.272;
-§R07.1.20 and ModularCurves Layer 0C for closure and finite flat quotients.
+§R07.1.20 and ModularCurves Layers 0C and 0.10 for closure and finite flat quotients.
 
 Prove `flatTangent_finrank_le` without a scalar-endomorphism hypothesis. Over
 `ℚ_p`, `p>2`, let `V` be a finite-flat `k`-representation, `k` a finite field
@@ -8311,7 +9118,8 @@ Ramakrishna 1993, Lemmas 3.1–3.2 and 4.3–4.4,
 pp.274–275, 280, applied without replacing the endomorphism kernel by scalars;
 §§R07.3.11 and R07.3.18.
 
-*Needs:* §R07.1.20; §R07.1.24; §R07.1.24a; §R07.3.11; §R07.3.4; §R07.3.18; §R07.5.7.
+*Needs:* §R07.1.20; §R07.1.24; §R07.1.24a; §R07.3.11; §R07.3.4; §R07.3.18; §R07.5.7;
+TauCetiRoadmap.ModularCurves Layers 0.3 and 0.10.
 
 **Checks.**
 
@@ -8383,7 +9191,7 @@ named form. Sources: Stix 2012, Theorem 33, p.35; Raynaud 1974,
 Corollaires 2.2.3 and 3.3.6, pp.261, 268; Serre 1987, §2.8, pp.189–190.
 
 *Needs:* §R07.1.24; §R07.1.24a; §R07.1.30; §R07.1.31; §R07.1.32;
-§R07.1.38; §R07.1.2; §R07.5.6a; TauCetiRoadmap.ModularCurves Layer 0E.
+§R07.1.38; §R07.1.2; §R07.5.6a; TauCetiRoadmap.ModularCurves Layer 0.5.
 
 **Checks.**
 
@@ -8525,6 +9333,94 @@ for good reduction at `p > 2`, by Fontaine's bound against the root discriminant
 - For `A = Spec ℚ`, every torsion representation is trivial,
   its local splitting field is `ℚ_p`, and both cyclotomic restrictions have trivial image.
 
+### R07.6.11 `(P_m)` for every `m > c` bounds the upper break by `c`
+
+Prove `upperBreak_le_of_approximateEmbeddings`. Let `K` and the notation be as in §§R07.6.2–R07.6.3,
+`L/K` finite Galois, and `c ≥ 1` a real number with `(p − 1)c ∈ ℤ`. If `(P_m)` holds for every
+real `m > c`, then `u_{L/K} ≤ c`.
+
+The setting is Fontaine's ramification notation of §R07.6.2. Write `e = e_{L/K}` and `G_j`
+(`j ≥ 0`) for Serre's lower ramification groups, `G_j = G_((j+1)/e)`, with Serre's lower index
+`i_G(g) = e·i_{L/K}(g)`. This is the integrality step of the proof sketch of §R07.6.4 (c), at a
+general `c`; §R07.6.3 (ii) alone gives only `u_{L/K} ≤ c + 1/e`.
+
+*Proof sketch.* By §R07.6.3 (ii), `u_{L/K} < m + 1/e` for every `m > c`, so `u_{L/K} ≤ c + 1/e`.
+If `L/K` is unramified, `u_{L/K} = 0` (§R07.6.2, Checks). If `e > 1` and `p ∤ e`, then `G_1 = 1`
+and `#G_0 = e` (RamificationOfCompleteDiscretelyValuedFields §3a.1), so `i_{L/K}(g) = 1/e` for
+`g ∈ G_0`, `g ≠ 1`, and `i_{L/K}(g) = 0` for `g ∉ G_0`; hence
+`u_{L/K} = φ_{L/K}(1/e) = #G_0·(1/e) = 1 ≤ c`. If `p | e`, let `N = e·i_{L/K}`, the largest
+`i_G(g)` with `g ≠ 1`, an integer. Since `G_j = {g : i_G(g) ≥ j + 1}`,
+`e·u_{L/K} = Σ_g min(N, i_G(g)) = Σ_{0≤j≤N−1} #G_j`. Every term is divisible by `p`: `#G_0 = e`,
+and for `1 ≤ j ≤ N − 1` the group `G_j` is a subgroup of the `p`-group `G_1`
+(RamificationOfCompleteDiscretelyValuedFields §3a.1) containing an element `g ≠ 1` with
+`i_G(g) = N`. So `e(p − 1)u_{L/K}` and `e(p − 1)c = e·(p − 1)c` are multiples of `p`, and the
+first exceeds the second by at most `p − 1`; hence `u_{L/K} ≤ c`.
+
+*Needs:* §R07.6.3; §R07.6.2; RamificationOfCompleteDiscretelyValuedFields §3a.1.
+
+**Checks.**
+
+- `ℚ₂(√2)/ℚ₂`: `σ(√2) − √2 = −2√2` has valuation `3` in `L`, so `i_G(σ) = 3`, `G_0 = G_1 = G_2`
+  has order `2`, `G_3 = 1`, and `2u = 2 + 2 + 2`, `u = 3`. With `c = 3` the conclusion is an
+  equality, and §R07.6.3 (i) gives `(P_m)` for every `m > 3`.
+- `ℚ₃(ζ₉)/ℚ₃`: `e = 6`, `N = 3` and the lower groups up to `G_2` have orders `6, 3, 3`, so
+  `6u = 12` and `u = 2`, as in the Checks of §R07.6.3 (`i_{L/K} = 1/2`, `u_{L/K} = 2`).
+- `L = K`: `u_{L/K} = 0 ≤ c`; a nontrivial tamely ramified `L/K` has `u_{L/K} = 1 ≤ c`, the case
+  `p ∤ e` of the proof.
+- For `c = 1 + r/(p − 1)` with an integer `r ≥ 0`, `(p − 1)c = p − 1 + r` is an integer; at
+  `p = 3`, `r = 1` this is `c = 3/2`.
+
+### R07.6.12 A direct factor `α_{pⁿ}` obstructs lifting to `W₂(k)`
+
+Prove `alphaFactor_not_liftable_W2`. Let `k` be a perfect field of characteristic `p`, `n ≥ 1`,
+and `α_{pⁿ} = W_1^n = ker(Fⁿ : 𝔾_a → 𝔾_a) = Spec k[x]/(x^{pⁿ})`, with `x` primitive (§R07.2.4).
+Let `G` be a finite group scheme over `k` with homomorphisms `ι : α_{pⁿ} → G` and
+`ρ : G → α_{pⁿ}` such that `ρ ∘ ι = id`. Then there is no finite flat group scheme `𝒢` over
+`W₂(k)` with an isomorphism of `k`-group schemes `𝒢 ⊗_{W₂(k)} k ≅ G`. In particular:
+
+- (a) `α_{pⁿ}` has no finite flat lift to `W₂(k)`;
+- (b) a finite commutative local `k`-group `L`, with multiplicative part `L_lr` and
+  `L/L_lr ≅ L_ll` (§R07.2.1), such that `L_ll` has `α_{pⁿ}` as a direct summand, has no finite flat
+  lift to `W₂(k)`; for `p = 2` this includes `L = α₂`.
+
+Commutativity of `G` and of the lift is not used.
+
+*Proof sketch.* Suppose `𝒢` exists, with Hopf algebra `A`, free of finite rank over `W₂(k)`, and
+`A/pA = C` the Hopf algebra of `G`. Then `x_G = ρ^*(x) ∈ C` is primitive with `x_G^{pⁿ} = 0`; let
+`x̃ ∈ A` lift it. Then `Δx̃ = x̃ ⊗ 1 + 1 ⊗ x̃ + pD` and `x̃^{pⁿ} = pa` for some `D ∈ A ⊗ A` and
+`a ∈ A`. As `p² = 0` and `n ≥ 1`, `(x̃ ⊗ 1 + 1 ⊗ x̃ + pD)^{pⁿ} = (x̃ ⊗ 1 + 1 ⊗ x̃)^{pⁿ}`; among the
+binomial coefficients `C(pⁿ, s)`, `0 < s < pⁿ`, only those with `s = jp^{n−1}`, `0 < j < p`, are
+not divisible by `p²`, and they are `p·c_j` with `c_j` prime to `p`, since
+`v_p C(pⁿ, s) = n − v_p(s)`. Indeed, `s C(pⁿ, s) = pⁿ C(pⁿ − 1, s − 1)`, and
+`C(pⁿ − 1, s − 1) ≡ (−1)^{s−1} mod p`: the coefficient congruence follows from
+`(1 + T)^{pⁿ−1} = Σ_{t=0}^{pⁿ−1} (−T)^t` in `F_p[T]`. Comparing with `Δ(x̃^{pⁿ}) = pΔ(a)` gives
+`p(Δa − a ⊗ 1 − 1 ⊗ a − Σ_j c_j x̃^{jp^{n−1}} ⊗ x̃^{(p−j)p^{n−1}}) = 0`. `A ⊗ A` is free over
+`W₂(k)`, whose `p`-torsion is `pW₂(k)` because `k` is perfect, so the bracket lies in `p(A ⊗ A)`.
+Reducing modulo `p` and applying the Hopf algebra map `ι^* : C → k[x]/(x^{pⁿ})`, which sends `x_G`
+to `x`, gives `Δ(b) − b ⊗ 1 − 1 ⊗ b = Σ_j c̄_j x^{jp^{n−1}} ⊗ x^{(p−j)p^{n−1}}` with `b = ι^*(ā)` a
+polynomial in `x` of degree `< pⁿ`. The left side is a combination of the basis vectors `x^s ⊗ x^t`
+with `s + t < pⁿ`, the right side a nonzero combination of basis vectors with `s + t = pⁿ` and
+`s, t < pⁿ`: a contradiction. For (b), `L = L_lr ⊕ L_ll` over the perfect field `k` (§R07.2.1, `L`
+being local), so a summand `α_{pⁿ}` of `L_ll` is a direct factor of `L`. (Schröer 2021, Proposition
+4.2, pp. 15–16, for local `L` over a perfect field.)
+
+*Needs:* §R07.2.4; §R07.2.1; Mathlib `TruncatedWittVector`.
+
+**Checks.**
+
+- `n = 1`: by Oort–Tate (§R07.1.34) over the `Λ`-algebra `W₂(k)`, a lift of `α_p` would be some
+  `G_{a,b}` with `ab = w_p` and `ā = b̄ = 0` (`α_p` and its dual both have the pair `(0, 0)`), so
+  `ab ∈ p²W₂(k) = 0`, whereas `w_p` is `p` times a unit and is nonzero in `W₂(k)`.
+- The base matters: over `k[ε]/(ε²)`, another square-zero thickening of `k`, the constant group
+  `α_{pⁿ} × Spec k[ε]/(ε²)` is a lift. There `p = 0`; the proof uses `p ≠ 0` and that the
+  `p`-torsion of the base is `p` times the base.
+- A direct factor, not a subquotient, is needed: for a supersingular elliptic curve `E` over
+  `k = F̄_p`, `E[p]` is local–local of order `p²` (§R07.2.1, Checks) and lifts to
+  `W₂(k)` as the `p`-torsion of a lift of a Weierstrass equation (§R07.6.1), but it has no factor
+  `α_p`: the complement would be a local–local group of order `p`, hence `α_p`, and `α_p × α_p` is
+  killed by Frobenius, whereas `ker(F_E)` has order `p`.
+- `μ_{pⁿ}` and `ℤ/pⁿ` lift to `W(k)`; neither has a factor `α_{pⁿ}`.
+
 ### Examples
 
 - For `E/ℚ` with good reduction at `p`, `E[p]` is the generic fibre of the finite flat group `ℰ[p]`
@@ -8536,7 +9432,7 @@ for good reduction at `p > 2`, by Fontaine's bound against the root discriminant
 ### Dependencies
 
 Layers R07.1–R07.4; AbelianSchemesAndArithmeticModuli Layer A3 and §§A4.5 and A4.CR.7.2;
-DerivedModuleAlgebra §§0.4, 0.8; TauCetiRoadmap.ModularCurves Layers 0B, 0C, 0E, 2A and 7E;
+DerivedModuleAlgebra §§0.4, 0.8; TauCetiRoadmap.ModularCurves Layers 0B, 0C, 0E, 0.10, 2A and 7E;
 SchemeAndStackFoundations §§4.4 and 4.8;
 TauCetiRoadmap.LocalFieldsRamification Layers 3–4 (finite-residue ramification);
 RamificationOfCompleteDiscretelyValuedFields §§3a.1–3a.2, 4a.1 and 4a.3 (ramification over
@@ -8601,6 +9497,21 @@ Mathlib `differentIdeal`, `IsKrasner.krasner`,
 - **CohomologyComparisons** uses the Fontaine–Laffaille lattice correspondence and full faithfulness
   (§§R07.3.15–R07.3.17), the all-weight Kisin functor and its lattice comparisons (R07.4), and
   Illusie's obstruction class (§R07.6.6).
+- **BreuilKisinModules** uses the simple pole along `E` of the Frobenius of `𝔖{1}` (§R07.4.41) for
+  the zero and pole orders of its §1.2.
+- **EnriquesSurfacesAndIntegralNonexistence** uses the non-lifting to `W₂(k)` of finite groups with
+  a direct factor `α_{pⁿ}` (§R07.6.12), at `L = α₂`, in its §8.2.
+- **LocalGaloisDeformationRingsPartII** uses the equality of `G_K`- and `G_{K∞}`-invariants
+  without cyclotomic constituents (§R07.4.42) in its §3.8.
+- **ModpRepresentationsOfGL2OverLocalFields** uses the finite codimension of pro-`p` Iwahori
+  invariants (§R07.5.16) in its §1.1, the Hecke presentations of principal series and Steinberg
+  twists (§R07.5.17) in its §§2.4–2.5, and the Barthel–Livné classification (§R07.5.18) in its
+  §§2.4–2.5.
+- **ModularityAndLanglandsExtensionsPartII** uses the quotients of crystalline lattices onto finite
+  flat torsion representations (§R07.4.43) in its §§9.2 and 12.2.
+- **SmallRamificationAndAbelianVarietyBaseCasesPartII** uses the weight-zero, rank-one and
+  splitting statements of Fontaine–Laffaille theory (§§R07.3.20–R07.3.22) in its §§2.3, 2.5 and 2.6,
+  and the bound of §R07.6.11 in its §1.7.
 
 ## Provenance: existing Lean work
 
@@ -8657,10 +9568,15 @@ the group-object applications of the supplied finite étale Galois-category equi
 the finite part of a quasi-finite group over a henselian base; rigidity of homomorphisms into étale
 and out of multiplicative groups. The general
 theory of `p`-divisible groups of arbitrary height over arbitrary bases beyond the basic interface
-listed below: homomorphisms as inverse limits, the levels as torsion, Tate modules and their
+listed below: homomorphisms as inverse limits, the levels as torsion, isogenies and quasi-isogenies
+with their heights, quasi-polarisations with their Rosati involutions and polarised adjoints, for
+Cartier duality and for every duality with the properties listed in §R07.1.43, Tate modules and their
 pairing, the connected–étale sequence over a henselian local base, exact-sequence and coLie
 recognition on the supplied truncated Barsotti–Tate carrier, formal Lie groups and the Serre–Tate
-equivalence with connected `p`-divisible groups, dimension and the identity `dim G + dim G^D = h`, discriminants, invariant differentials and
+equivalence with connected `p`-divisible groups, dimension and the identity `dim G + dim G^D = h`,
+the Lie module, the dual of the module `ω_G` of AbelianSchemesAndArithmeticModuli §A4.CR.7.2, with
+its fibre ranks, base change and functoriality, and over `p`-adically complete bases,
+discriminants, invariant differentials and
 Raynaud's absolute different, Tate's Hodge–Tate decomposition, closures of
 generic subgroups and Tate's generic-fibre theorem. Finite flat models over Dedekind bases:
 schematic closure, simple objects, prolongations and their order, Raynaud's uniqueness theorem and
@@ -8680,7 +9596,8 @@ the integral consequences of the imported Dieudonné–Manin classification and 
 classification, `α_p`-filtrations,
 Frobenius-fixed Witt vectors and the descent of characteristic polynomials, the covariant module and
 the dictionary between conventions, the Hasse invariant and Hasse–Witt duality of a `BT₁`,
-smoothness of the stacks of `BT_n`, universal covers, and Dieudonné theory over smooth bases (de
+smoothness of the stacks of `BT_n`, universal covers, crystalline Tate tensors, their types and
+Hodge filtrations of a given type, and Dieudonné theory over smooth bases (de
 Jong), over `f`-semiperfect rings (Scholze–Weinstein) and over perfect valuation rings (Berthelot).
 The filtered `(φ, N)`-modules, weak admissibility and semistable equivalence of
 PadicLocalLanglandsForGL2Qp §0.2 are consumed, not rebuilt: R07.3.1–R07.3.3 fix notation on that
@@ -8709,7 +9626,7 @@ Galois and cohomological Frobenius conventions and their bridge to scheme pullba
   supplier contracts*.
 - TauCetiRoadmap.ModularCurves: Layer 0B (the finite locally free carrier over any base, kernels,
   constant and diagonalizable groups, Cartier duality with evaluation, biduality, rank and base
-  change, and the theorem that a group of rank `N` is killed by `N`), Layer 0C (fppf quotients by
+  change, and the theorem that a group of rank `N` is killed by `N`), Layers 0C and 0.10 (fppf quotients by
   finite locally free subgroups), Layer 0D (the field-valued finite étale/Galois-set dictionary
   and transport of group objects), Layer 0E (effective descent for finite locally free schemes,
   groups and morphisms), Layers 2A–2B (multiplication maps of elliptic curves and their degree,
@@ -8778,15 +9695,15 @@ Galois and cohomological Frobenius conventions and their bridge to scheme pullba
   classification theorems.
 - PadicPeriodRings owns the early period-ring foundations: the completed algebraic closure,
   its continuous Galois action, normalized traces, Tate fixed points and twists (§§1–2),
-  the principal `O_C` envelope, presentation, completion, `θ_cris` and logarithm (§3),
+  the principal `O_C` envelope, presentation, completion, `θ_cris` and logarithm (§§4.1–4.3),
   and the general-base topological period carriers, actions, invariant functors, rational
-  predicates, fixed fields, regularity and underlying fundamental sequence (§§4.1–4.3).
-  Its §§1.3 and 2 own the trace-ideal formula, upper-break spacing and Sen tower estimates.
-  Sections R07.P2–R07.P5 import their finite-`K` specializations and supply the
-  crystalline-to-de Rham implication. Section R07.P3 specializes the continuous sections,
+  predicates, fixed fields, regularity and underlying fundamental sequence (§§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4).
+  Its §§1.3–1.4, 2.2–2.4 supply the trace-ideal formula, upper-break spacing, Sen tower estimates and their base-change comparisons.
+  Sections R07.P2–R07.P5 import these structures over p-adic fields, including
+  the crystalline-to-de Rham implication of PadicPeriodRings §7.3. Section R07.P3 specializes the continuous sections,
   both period-sequence long exact sequences and `blochKatoExp` supplied by
   NoncommutativeAndEquivariantIwasawa §F.6, *Period sequences and exponential*, to the
-  finite-flat realization interfaces. Sections R07.4.4, R07.4.7 and R07.4.8 restate §F.6 stage 1
+  finite-flat realization interfaces. Sections R07.4.4, R07.4.7 and R07.4.8 use §§F.6.1–F.6.2
   (the Cohen-ring étale equivalence and the Robba carriers) and stage 2 (degrees, slopes,
   Dieudonné–Manin and the slope filtration) at the Kummer frame.
   Section R07.P5a owns the integral coefficient predicates. Sections R07.P7.1–R07.P7.5 give finite-coefficient de Rham and
@@ -8795,7 +9712,7 @@ Galois and cohomological Frobenius conventions and their bridge to scheme pullba
   Section R07.3.3a owns the general-ring filtered Frobenius carrier; §R07.3.4 specializes its
   generating objects to `W(k)`, with Fontaine–Laffaille's contravariant realization in §R07.3.7.
   Section R07.3.0 compares the finite-`K` crystalline and semistable realizations with
-  PadicPeriodRings §§4.1–4.3, preserving topology, structure maps and variance.
+  PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4, preserving topology, structure maps and variance.
 - DerivedModuleAlgebra (the full cotangent complex, §0.4, and its transitivity triangle,
   §0.8), SchemeAndStackFoundations §4.1 (thickenings, formally smooth and formally étale morphisms
   and the infinitesimal lifting criterion), EtaleCohomologyFoundations §F.0.2
@@ -8817,7 +9734,12 @@ Galois and cohomological Frobenius conventions and their bridge to scheme pullba
 
 **Not built here.** The general theory of displays (Zink), the Norman–Oort deformation theory of
 `p`-divisible groups with polarisations and the polarised `O`-displays of PEL moduli belong to the
-moduli roadmaps that use them (PELModuli). Finite flat models with descent data in the sense of
+moduli roadmaps that use them (PELModuli). The relative dual of strict formal `O`-modules belongs to
+PELModuliPartII §0.1, and quasi-isogenies, polarisations and Rosati involutions of abelian schemes
+to AbelianSchemesAndArithmeticModuli §§A6.26, A6.27 and A6.43 and PELModuli §M1.1. The Lie
+algebra of a group scheme, with its bracket and adjoint action, belongs to ReductiveGroups Layer 2
+and JetSchemesAndArcSpaces §5.2, and that of an analytic group to AdicSpacesPartII §R1.10. Finite
+flat models with descent data in the sense of
 Breuil–Conrad–Diamond–Taylor beyond Savitt's weight-two tame case, Kisin modules with tame descent
 data, semistable strongly divisible modules in higher weights, and the weights `{0, p − 1}` and `{0, p}` belong to the deformation and modularity roadmaps that consume them
 (LocalGaloisDeformationRings, EllipticCurveModularity and its Part II), built on the targets of
@@ -8908,11 +9830,33 @@ laws) with `FormalGroup.IsComm`.
   presented `B`-module that is flat over `R`, with flat fibres over every prime of `R`, is flat
   over `B`), with its form for finite, locally finitely presented morphisms of schemes over a base
   in `AlgebraicGeometry/Morphisms/Flat/Fiber.lean`. This is the finite case of EGA IV₃ 11.3.10;
-  §R07.1.11 applies it to the coordinate algebras of the affine carrier.
+  §R07.1.11 applies it to the coordinate algebras of the affine carrier. With
+  `Module.Flat.of_faithfullyFlat_of_flat` (`RingTheory/Flat/Tower.lean`: an `R`-algebra `B` with a
+  faithfully flat `B`-module that is flat over `R` is flat over `R`), §R07.1.42 applies it to the
+  kernels of a homomorphism with an inverse up to `p^N`.
+- **Weight decomposition, at the repository's pin `f98bd9c`.**
+  `TauCeti.Comodule.isInternal_weightSpace`
+  (`Algebra/Coalgebra/Comodule/MonoidAlgebra/Basic.lean`: a comodule over the monoid algebra `R[M]`
+  of a commutative semiring `R` is the internal direct sum of its weight submodules); for
+  `R[t, t^{−1}]`, the group algebra of `ℤ`, it gives the weights of a cocharacter in §R07.2.30.
+- **Smooth representations of `GL₂(F)`, at the repository's pin `f98bd9c`.** `TauCeti.iwahoriOne`
+  (the subgroup of `GL_m(R)`, for a local ring `R`, of the matrices that are upper unitriangular
+  modulo the maximal ideal;
+  `TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Iwahori.Basic`), at `m = Fin 2`
+  and `R = O_F` the pro-`p` Iwahori subgroup of §R07.5.16. `TauCeti.SmoothRep.indFunctor`
+  (unnormalised smooth induction, with `G` acting by right translation;
+  `TauCeti.RepresentationTheory.Smooth.Induction`), `TauCeti.TitsSystem.generalizedSteinberg` and
+  `TauCeti.TitsSystem.steinbergRelations_compl_singleton` (the generalized Steinberg quotient of the
+  locally constant functions on `G ⧸ P_J`, whose relations are the constant functions when exactly
+  one simple reflection is missing from `J`;
+  `TauCeti.RepresentationTheory.Smooth.GeneralizedSteinberg`), and
+  `Representation.compactInduction_eq_sum_translate_compactInductionOfSmooth` (a compactly induced
+  vector is a finite sum of translates of vectors supported on the open inducing subgroup;
+  `TauCeti.RepresentationTheory.Smooth.CompactInduction`), used in §R07.5.17.
 
 ### From TauCetiRoadmap.ModularCurves, LocalFieldsRamification, EllipticCurves, ProfiniteCohomology and ClassFieldTheory
 
-- **ModularCurves.** Layers 0B, `0C, 0D, 0E` and `7E` as listed under *Scope and ownership* (`0D`, the
+- **ModularCurves.** Layers 0B, `0C, 0D, 0E`, 0.10 and `7E` as listed under *Scope and ownership* (`0D`, the
   equivalence between finite étale schemes over a field and finite continuous Galois sets, is used
   in §R07.1.23). Nothing in this roadmap assumes more of them than is stated there; in particular
   the finite-level connected–étale sequence of `7E` is used over henselian local rings, and its
@@ -8980,9 +9924,14 @@ laws) with `FormalGroup.IsComm`.
   (evaluation of `D(G)` on the base-compatible divided-power thickenings as a finite locally
   free module, contravariance in `G`, and `FV = VF = p`), the variance-and-twist values `D(ℚ_p/ℤ_p) = (W(k), σ)` and
   `D(μ_{p^∞}) = (W(k), pσ)`, and Grothendieck–Messing (lifts of `G₀` along a locally PD-nilpotent
-  thickening on which `p` is locally nilpotent correspond to lifts of the Hodge filtration).
+  thickening on which `p` is locally nilpotent correspond to lifts of the Hodge filtration). Its
+  evaluations on the base-compatible site, the Hodge filtration `ω_G ⊆ D(G)_S` and the Hodge
+  filtrations of `p`-divisible groups over the thickenings of that site are consumed by §R07.2.30,
+  and its module `ω_G`, with its independence of the level and its local freeness, by §R07.1.44.
 - **CrystallineCohomology.** §§CR.1.2–CR.1.3 supply crystals, isocrystals and `F`-crystals with
-  their connections and stratifications, consumed by §R07.2.27. §CR.4.7 *Slope decomposition on the existing isocrystal carrier*
+  their connections and stratifications, consumed by §R07.2.27; §CR.1.2's tensor products and
+  duals of crystals in finite locally free modules, with `Hom` of crystals tensored with `ℚ` as
+  isogeny category, are consumed by §R07.2.30. §CR.4.7 *Slope decomposition on the existing isocrystal carrier*
   supplies standard cyclic blocks, algebraically closed Dieudonné–Manin classification,
   different-slope `Hom` vanishing and perfect-field slope descent. §CR.7.1 supplies
   the Tate twist of coefficients with Frobenius and filtration; §CR.7.3 supplies relative
@@ -9012,25 +9961,27 @@ laws) with `FormalGroup.IsComm`.
   with the pinned local-field Herbrand and upper-numbering declarations when `k` is finite
   (§3a.2); the absolute upper filtration `G_K^v` of `G_K` (closed normal, decreasing,
   `G_K^0 = I_K`, trivial intersection, mapping onto the upper group of every finite Galois
-  subextension) (§4a.1); and the equivalence of finite separable extensions of `K^un` and
-  `K̂^un` identifying `I_K` with `G_{K̂^un}` and preserving the lower and nonnegative upper
-  filtrations of inertia, `ord_K(p)` and the normalized different (§4a.3). Sections R07.6.2 and
-  R07.6.5 consume exactly these.
-- **PadicPeriodRings.** §§1–4 supply `C_p`, `A_inf`, `θ`,
+  subextension) (§4a.1); the Herbrand function for a finite separable extension `L/K` and the
+  open-subgroup identity `G_K^u ∩ G_L = G_L^(ψ_{L/K}(u))` (§4a.2); and the equivalence of finite
+  separable extensions of `K^un` and `K̂^un` identifying `I_K` with `G_{K̂^un}` and preserving
+  the lower and nonnegative upper filtrations of inertia, `ord_K(p)` and the normalized different
+  (§4a.3). §§R07.6.2 and R07.6.5 consume §§3a.1–3a.2, 4a.1 and 4a.3. §R07.4.3 consumes
+  §§3a.2 and 4a.1–4a.2 for the Kummer tower.
+- **PadicPeriodRings.** §§1.1–1.2, 1.6, 1.9, 2.1, 2.8, 3.1–3.3 supply `C_p`, `A_inf`, `θ`,
   `B_dR^+`, `B_dR`, the period `t` with `g(t) = χ(g)t`, the continuous Galois action,
   `padicComplex_fixed_eq`, `tate_normalizedTrace`, `tate_almostEtale`,
   `tateSen_H0` and `tateSen_H1`.
-  Sections 1.3 and 2 supply `periodTraceIdeal`, `senUpperBreaks` and `senTowerEstimates`.
-  Section 2 owns the separate geometric reciprocity input over algebraically closed residue
+  Sections 1.3–1.4 and 2.2–2.4 supply `periodTraceIdeal`, `senUpperBreaks` and `senTowerEstimates`.
+  Section 1.3 owns the separate geometric reciprocity input over algebraically closed residue
   fields used in these estimates.
-  Section `3` supplies the principal `O_C` envelope, its presentation and completion, `θ_cris`
-  and logarithm. Sections 4.1–4.3 supply the crystalline and semistable carriers, actions,
+  Sections 4.1–4.3 supply the canonical `O_C` envelope, its principal presentation and completion,
+  `θ_cris` and logarithm. Sections 3.1–3.3, 5.1–5.6, 6.1–6.3 and 7.1–7.4 supply the crystalline and semistable carriers, actions,
   period maps, invariant functors, rational predicates, fixed fields, regularity and underlying
-  fundamental exact sequence. Sections R07.P2–R07.P5 import their finite-`K` specializations;
+  fundamental exact sequence. Sections R07.P2–R07.P5 import these structures over p-adic fields;
   §R07.P3 identifies the supplied continuous sequences and boundaries on the finite-flat
-  realization interfaces, §R07.P5 gives the crystalline-to-de Rham implication, and
-  §R07.P5a owns integral coefficient predicates.
-  Section R07.3.0 gives the finite-`K` arithmetic realization comparisons.
+  realization interfaces, §R07.P5 imports the crystalline-to-de Rham implication from PadicPeriodRings §7.3.
+  FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P5a owns integral coefficient predicates.
+  Section R07.3.0 gives the general-base arithmetic realization comparisons.
 - **NoncommutativeAndEquivariantIwasawa.** Section F.6, *Period sequences and exponential*,
   supplies continuous nonequivariant sections of the fundamental period sequence, its pullback
   and its companion, their tensor-cochain long exact sequences and `blochKatoExp` for every
@@ -9072,7 +10023,8 @@ laws) with `FormalGroup.IsComm`.
   morphisms, the infinitesimal lifting criterion), §1.2 (fppf descent of quasi-finite morphisms,
   §R07.G1), §§2.1, 2.3 and 2.10–2.11 (pullback and higher direct images on sites, torsors and
   first cohomology, comparison of the topologies of a scheme, Hilbert `90` and the Kummer sequence,
-  §§R07.G3, R07.G5–R07.G6), §4.4 (`schlessinger_prorepresentable` and `smooth_iff_powerSeries`,
+  §§R07.G3, R07.G5–R07.G6, and torsors in §R07.2.30), §4.4
+  (`schlessinger_prorepresentable` and `smooth_iff_powerSeries`,
   §R07.6.9) and §4.8 (formal completion and `coherentFormalModuleEquivSpec_effective`, §§R07.2.27
   and R07.6.9), **EtaleCohomologyFoundations**
   §F.0.2 (`VanishingCycles.finiteEtaleGaloisCategory`, the general finite étale Galois-category
@@ -9081,6 +10033,10 @@ laws) with `FormalGroup.IsComm`.
   finite étale/Galois-set dictionary and transport of group objects),
   **ArithmeticGaloisRepresentations** Layer 6 and **SmoothRepresentationsOfLocalGroups**
   Layer SR.2 (smooth and compact induction for `GL₂(F)`), as listed under *Scope and ownership*.
+- **PrismaticCohomologyPartII.** §3.8 supplies the Breuil–Kisin twist `A{1} = lim_r I_r/I_r²` of a
+  transversal prism `(A, I)`, along the transitions divided by `p`, with its projections and the
+  Frobenius characterized through `φ*I_r = I^{−1}I_{r+1}`; §R07.4.41 applies it to the
+  Breuil–Kisin prism `(𝔖, E𝔖)`.
 
 ### Scheme Frobenius contract
 
@@ -9180,12 +10136,19 @@ height-one realization, including all groups at `p = 2`, is §R07.4.20.
   <https://www.numdam.org/item/ASENS_1982_4_15_4_547_0/>
 - **Gee 2011.** Toby Gee, *Automorphic lifts of prescribed types*, Math. Ann. 350 (2011).
   <https://arxiv.org/abs/0810.1877v2>
+- **Hamacher 2017.** Paul Hamacher, *The almost product structure of Newton strata in the
+  deformation space of a Barsotti–Tate group with crystalline Tate tensors*, Math. Z. 287 (2017);
+  arXiv:1601.03131v3, whose numbering and printed pages are cited.
+  <https://arxiv.org/abs/1601.03131v3>
 - **Kedlaya 2004.** Kiran S. Kedlaya, *A p-adic local monodromy theorem*, Ann. of Math. 160 (2004),
   93–184; arXiv:math/0110124. <https://arxiv.org/abs/math/0110124>
 - **Kedlaya 2005.** Kiran S. Kedlaya, *Slope filtrations revisited*, Doc. Math. 10 (2005), 447–525;
   arXiv:math/0504204 (locators use the arXiv pagination). <https://arxiv.org/abs/math/0504204>
 - **Kim 2012.** Wansu Kim, *The classification of p-divisible groups over 2-adic discrete valuation
   rings*, arXiv:1007.1904v3. <https://arxiv.org/abs/1007.1904v3>
+- **Kim, Rapoport–Zink spaces of Hodge type.** Wansu Kim, *Rapoport–Zink spaces of Hodge type*,
+  arXiv:1308.5537v6, whose numbering and printed pages are cited.
+  <https://arxiv.org/abs/1308.5537v6>
 - **Kisin 2006.** Mark Kisin, *Crystalline representations and F-crystals*, Algebraic Geometry and
   Number Theory (in honour of V. Drinfeld's 50th birthday), Progr. Math. 253, Birkhäuser, 2006, pp.
   459–496. Page numbers refer to the author's version at
@@ -9270,3 +10233,22 @@ height-one realization, including all groups at `p = 2`, is §R07.4.20.
   <https://www.math.ucla.edu/~sharifi/iwasawa.pdf>
 - **Česnavičius 2019.** Kęstutis Česnavičius, *Purity for the Brauer group*, Duke Math. J. 168
   (2019). <https://arxiv.org/abs/1711.06456>
+- **Barthel–Livné 1994.** L. Barthel, R. Livné, *Irreducible modular representations of GL₂ of a
+  local field*, Duke Math. J. 75 (1994), 261–292; Theorem 30, Theorems 33–34 and Corollary 36,
+  numbered as Yongquan Hu, *Diagrammes canoniques et représentations modulo p de GL₂(F)*, J. Inst.
+  Math. Jussieu 11 (2012) (pp. 16, 29–30 of arXiv:0904.3991v3), and Breuil–Paškūnas, *Towards a
+  modulo p Langlands correspondence for GL₂*, Mem. Amer. Math. Soc. 216 (2012), no. 1016
+  (pp. 43–44 of the author copy), cite them, and Proposition 18 as Vytautas Paškūnas, *The image of
+  Colmez's Montreal functor*, Publ. Math. IHÉS 118 (2013), 1–191 (proof of Proposition 5.16, p. 57
+  of arXiv:1005.2008v3), cites it. Colmez–Dospinescu–Nizioł 2023 cites the same statement as
+  Proposition 18 (proof of Proposition 1.17, p. 20) under the key of Barthel–Livné's J. Number
+  Theory 55 (1995) paper, to which it also gives Proposition 8 and Theorem 19, numbers that
+  Breuil–Paškūnas (pp. 39–40) give to the Duke paper. The classification is recorded in
+  Colmez–Dospinescu–Nizioł 2023, §1.2.1.
+- **Le–Le Hung–Levin–Morra 2023 (LLHLM23).** Daniel Le, Bao V. Le Hung, Brandon Levin, Stefano
+  Morra, *Local models for Galois deformation rings and applications*, Invent. Math. 231 (2023),
+  1277–1488; arXiv:2007.05398v2, whose printed pages are cited.
+- **Schröer 2021.** Stefan Schröer, *The Deligne–Illusie theorem and exceptional Enriques
+  surfaces*, author manuscript, 4 January 2021, 34 PDF pages; published in Eur. J. Math. 7 (2021),
+  489–525. Locators use the manuscript page numbers.
+  <https://www.math.uni-duesseldorf.de/~schroeer/publications_pdf/DeligneIllusie_2021.pdf>

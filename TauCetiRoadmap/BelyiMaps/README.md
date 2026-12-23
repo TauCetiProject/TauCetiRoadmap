@@ -64,7 +64,7 @@ the roadmaps §Boundaries names, and nothing of theirs is planned again here.
 
 Tau Ceti implements a large part of it. Each milestone that Tau Ceti implements, in whole or in
 part, carries a *Tau Ceti:* line naming the declarations that realize it, at the Tau Ceti
-revision §Exact supplier contracts names, and saying which of its items remain. The headline theorems Tau Ceti proves are: the Frobenius product-one formula
+revision §What Tau Ceti supplies names, and saying which of its items remain. The headline theorems Tau Ceti proves are: the Frobenius product-one formula
 (3.2), the passport-size formula (3.4),
 the triangle-group trichotomy (4.4, 4.5), the fundamental group of the thrice-punctured sphere
 (5.6), the classification of its finite covers (6.3), the classification of topological
@@ -72,20 +72,25 @@ branched covers by their unbranched parts (7.7), analytic Riemann existence for 
 covers (8.6), Belyi's polynomial lemma (10.3), the existence of a Belyi map on a function field
 over an algebraic extension of `ℚ` (10.4), and the polynomial form of faithfulness (13.5).
 `Suggested.lean` states the headline theorems that remain, as far as the carriers of the Tau Ceti
-revision in `lake-manifest.json` make them statable; Layer 13.5 is the one that is, and the
-file's docstring names the headlines Tau Ceti proves and, for each of the others, what is
+revision in `lake-manifest.json` make them statable; Layer 13.5 is the one that is. The file
+also states the universal property of induction in 6.2, a supplementary target rather than a
+headline, and its docstring names the headlines Tau Ceti proves and, for each of the others, what is
 missing.
 
 What remains is:
 
 - in Layers 0–7: Layer 1.6's label semantics in degrees `6` to `11` and the `6T6` group
-  certificate of 14.6, both behind the supplier gap
-  `gap:transitive-groups-degree-six-to-eleven`; Layer 3.5's comparison of the
+  certificate of 14.6, both resting on PolynomialGaloisGroupsPartIII Layers 1.3 and 1.4 (Tau Ceti
+  revision `f98bd9c3c208` has the sixteen degree-`6` rows, `TauCeti.numTransitiveGroups_six`,
+  with `6T6` the row `TauCeti.referenceSubgroup 6 5`, so that against it only degrees `7` to
+  `11` and the classification up to conjugacy by the degree-`6` rows rest on those layers); the
+  equivalence of categories of ribbon graphs
+  with finite `FreeGroup (Fin 2)`-sets in 2.4; Layer 3.5's comparison of the
   degree-at-most-four table with the database records; in Layer 5, the edge cases and the chart
   description of `D∞*` in 5.1, and the examples, edge cases and general pullback of
   `monodromyHom` in 5.3; in Layer 6, the items 6.2 owns (finiteness of the fiber, functoriality
   of the associated cover with its natural isomorphism and coproducts, the examples and edge
-  cases), and in 6.3 naturality in maps of covers, the pullbacks along the four composite
+  cases, induction of `π₁`-sets), and in 6.3 naturality in maps of covers, the pullbacks along the four composite
   anharmonic maps, the pointed counts `13, 71, 461`, and the conjugation orbit relation on
   subgroups with its comparison to the supplier's conjugacy predicate; in Layer 7, the items its
   *Tau Ceti:* lines list as remaining;
@@ -102,9 +107,7 @@ outer-automorphism carrier, are not Belyi mathematics, and are not owned here. T
 [ProfiniteArithmetic](../../Completed/ProfiniteArithmetic/README.md), the generic successor of
 ProfiniteProPGroups, and Tau Ceti implements them; Layer 12 records the contract.
 
-No Belyi-local copy of a supplier's object is exported. Where a supplier lacks something this
-roadmap needs, the gap is declared under §What Tau Ceti supplies with what the supplier must
-provide.
+No Belyi-local copy of a supplier's object is exported, and no supplier gap is declared.
 
 ## Prerequisites
 
@@ -125,7 +128,7 @@ outer-automorphism carrier.
 
 ## Boundaries
 
-Eleven roadmaps supply material to this one. The boundaries are stated once here.
+Twelve roadmaps supply material to this one. The boundaries are stated once here.
 
 There is no dependency on `LocalGaloisGroups`, `ClassFieldTheory` or `PeripheralActions`. The
 supply between this roadmap and PeripheralActions runs one way: PeripheralActions consumes from
@@ -179,7 +182,7 @@ intersection, is general algebraic topology, reusable far beyond three-point cov
 belongs to [AlgebraicTopology](../AlgebraicTopology/README.md), whose Stage 1 derives the based
 two-open theorem and its group-presentation corollaries from van Kampen for the fundamental
 groupoid. Tau Ceti implements it as the general theorem `TauCeti.vanKampenEquiv`
-(`TauCeti/AlgebraicTopology/FundamentalGroup/VanKampen.lean`). Layer 5.5 below records exactly
+(`TauCeti/AlgebraicTopology/FundamentalGroup/VanKampen/Basic.lean`). Layer 5.5 below records exactly
 which declarations this roadmap requires of it and under which hypotheses; Layer 5.6
 **instantiates** them at the two-set cover of Layer 5.1 and reads off the values on the canonical
 generators, and that instantiation is what this roadmap owns. No Belyi-local copy or alias of
@@ -224,10 +227,11 @@ label predicate `TransitiveGroupLabel` belong to the
 [PolynomialGaloisGroups](../../Completed/PolynomialGaloisGroups/README.md) roadmap (its Layers 0
 and 6), and are Tau Ceti's `Equiv.Perm.fullCycleType`, `TauCeti.TransitiveGroupIndex`,
 `TauCeti.referenceSubgroup`, `TauCeti.numTransitiveGroups` and `TauCeti.TransitiveGroupLabel`.
-Its Layer 6 supplies the reference family in degrees `1` to `5`, and at the Tau Ceti pin
-`numTransitiveGroups n = 0` above degree five. The same family in degrees `6` to `11`, which
-Layer 1.6 and the `6T6` record of Layer 14.6 need, is a declared gap of that supplier
-(`gap:transitive-groups-degree-six-to-eleven`, §What Tau Ceti supplies); this roadmap adds no
+Its Layer 6 supplies the reference family in degrees `1` to `5`, and at Tau Ceti revision
+`2fd255d997f4`, `numTransitiveGroups n = 0` above degree five. The same family in degrees `6` to `11`, which
+Layer 1.6 and the `6T6` record of Layer 14.6 need, is stated by
+[PolynomialGaloisGroupsPartIII](../PolynomialGaloisGroupsPartIII/README.md) Layer 1.3, which
+extends it in place (§What Tau Ceti supplies); this roadmap adds no
 second family. Layer 1 here consumes them for LMFDB label semantics and adds no second `nTj`
 predicate and no second cycle-type-with-fixed-points definition. Blocks, primitivity, and transitivity are
 always Mathlib's `MulAction.IsBlock`, `MulAction.IsPreprimitive`, `MulAction.IsPretransitive`,
@@ -286,7 +290,8 @@ branch-point `S₃`-action on ordered passports; the executable
 enumeration and the small complete tables; the Frobenius product-one formula, generating
 counts and the normalizer counting formula; `TriangleGroup` with its trichotomy.
 *Imports:* Mathlib permutations, group actions, free and presented groups;
-PolynomialGaloisGroups' `fullCycleType` and transitive-group data; CharacterTheory's class
+PolynomialGaloisGroups' `fullCycleType` and transitive-group data, with
+PolynomialGaloisGroupsPartIII Layer 1.3 in degrees `6` to `11`; CharacterTheory's class
 sums, structure constants, character table and central characters. **Nothing topological.**
 
 **B. Topology and geometry — Layers 5–11.**
@@ -309,7 +314,7 @@ definition, Weil descent, and `trueOrbitSize`.
 4.6            the normality criterion                      6.5
 ```
 
-and nothing else; UniversalCovers; AlgebraicTopology Stage 1; ConformalMapping L0;
+and nothing else; UniversalCovers; AlgebraicTopology Stage 1; ConformalMapping Layer 0;
 ComplexManifolds; FuchsianOrbifolds Layer 5; ModularForms §10B; AlgebraicCurves. ⚠ `4.6` belongs on this list: Layer 6.5 classifies regular covers by
 normality of the point stabilizer, which is Layer 4.6's criterion, so section B is not
 independent of Layer 4.
@@ -560,21 +565,21 @@ prose in their roadmap, and no supplier's object has a local copy here.
 | Consumer | Supplier | Object | Exact name, or local interface signature |
 | --- | --- | --- | --- |
 | 0.5, 1.1 | `PolynomialGaloisGroups` Layer 0 | cycle type with fixed points | `Equiv.Perm.fullCycleType`, computed by `Equiv.Perm.computedCycleType` (`Equiv.Perm.computedCycleType_eq_fullCycleType`) |
-| 1.6, 14.1, 14.5 | `PolynomialGaloisGroups` Layer 6 | the transitive reference family and label predicate in degrees `1` to `5` | `TauCeti.numTransitiveGroups`, `TauCeti.TransitiveGroupIndex`, `TauCeti.referenceSubgroup`, `TauCeti.TransitiveGroupLabel`; `numTransitiveGroups n = 0` for `n > 5` at the pin, and degrees `6` to `11` are the gap below |
+| 1.6, 14.1, 14.5 | `PolynomialGaloisGroups` Layer 6 | the transitive reference family and label predicate in degrees `1` to `5` | `TauCeti.numTransitiveGroups`, `TauCeti.TransitiveGroupIndex`, `TauCeti.referenceSubgroup`, `TauCeti.TransitiveGroupLabel`; `numTransitiveGroups n = 0` for `n > 5` at Tau Ceti revision `2fd255d997f4`, and degrees `6` to `11` are the `PolynomialGaloisGroupsPartIII` row below |
 | 3.2 | CharacterTheory Layer 1 | class sums and structure constants | `TauCeti.classSum`, `TauCeti.structureConstant`, `TauCeti.classSum_mul` |
 | 3.2 | CharacterTheory Layer 3 | the character table and column orthogonality | `TauCeti.characterTable`, `TauCeti.card_conjClass_mul_sum_characterTable_mul_characterTable_inv` |
 | 3.2 | CharacterTheory Layer 4 | central characters, and the conversion to class sizes | `TauCeti.Representation.centralCharacter`; the character formula for structure constants that the conversion feeds is proved directly as `TauCeti.structureConstant_eq_sum_characterTable` |
 | 5.1, 6.2 | UniversalCovers milestone 2 | semilocal simple connectivity | `TauCeti.SemilocallySimplyConnectedSpace` (`TauCeti/AlgebraicTopology/SemilocallySimplyConnected/Basic.lean`); no local copy is exported |
-| 5.6 | AlgebraicTopology Stage 1 | Seifert–van Kampen for two open sets with simply connected intersection | `TauCeti.vanKampenLift`, `TauCeti.vanKampenLift_bijective`, `TauCeti.vanKampenEquiv` and `TauCeti.vanKampenEquiv_toMonoidHom` (`TauCeti/AlgebraicTopology/FundamentalGroup/VanKampen.lean`), with the hypotheses of Layer 5.5. This roadmap exports no copy: Layer 5.6 is the instantiation, not the theorem. |
+| 5.6 | AlgebraicTopology Stage 1 | Seifert–van Kampen for two open sets with simply connected intersection | `TauCeti.vanKampenLift`, `TauCeti.vanKampenLift_bijective`, `TauCeti.vanKampenEquiv` and `TauCeti.vanKampenEquiv_toMonoidHom` (`TauCeti/AlgebraicTopology/FundamentalGroup/VanKampen/Basic.lean`), with the hypotheses of Layer 5.5. This roadmap exports no copy: Layer 5.6 is the instantiation, not the theorem. |
 | 5.7, 6.3 | UniversalCovers milestone 7 | basepoint change on subgroups, and the recovered subgroup under a change of lift | `FundamentalGroup.basepointChangeSubgroup` (conjugation of a subgroup along a path); `IsCoveringMap.range_mapOfEq_monodromy` (moving the lift along a loop conjugates the recovered subgroup); `IsCoveringMap.range_mapOfEq_monodromy_path` (moving it along a path applies `basepointChangeSubgroup`) |
 | 6.2 | UniversalCovers milestones 2, 3 | the universal cover, its covering map, and the free properly discontinuous `π₁`-action | `TauCeti.UniversalCover x₀`, `TauCeti.UniversalCover.proj`, `TauCeti.UniversalCover.isCoveringMap`, `TauCeti.UniversalCover.simplyConnectedSpace`, `TauCeti.UniversalCover.isQuotientCoveringMap` |
 | 6.2 | UniversalCovers milestone 8 | the associated cover of an arbitrary discrete `π₁`-set, its covering map, its fiber and its monodromy | `TauCeti.UniversalCover.ActionCover x₀ A`, `TauCeti.UniversalCover.actionCoverProj`, `TauCeti.UniversalCover.isCoveringMap_actionCoverProj`, `TauCeti.UniversalCover.actionCoverFiberEquiv : A ≃ actionCoverProj x₀ A ⁻¹' {x₀}`, `TauCeti.UniversalCover.monodromy_actionCoverFiberEquiv`, `TauCeti.BalancedProduct.isQuotientCoveringMap_mk`; bundled, `TauCeti.UniversalCover.actionCoveringSpace` with `actionCoveringSpaceFiberEquiv` and `actionCoveringSpaceFiberEquiv_apply_monodromy`; as equivalences of categories, `TauCeti.CoveringSpace.fiberActionEquivalence` and `TauCeti.ConnectedCoveringSpace.transitiveFiberActionEquivalence` |
 | 6.3 | UniversalCovers milestone 8 | the pointed and unpointed subgroup correspondences, and sheet number as index | `TauCeti.UniversalCover.existsUnique_subgroup_homeomorph_subgroupQuotient`, `TauCeti.UniversalCover.exists_homeomorph_subgroupQuotient_comp_eq_iff_exists_eq_map_conj`, `IsCoveringMap.stabilizer_eq_range`, `IsCoveringMap.card_fiber_eq_index` |
 | 6.4 | UniversalCovers milestones 4, 5 | deck groups, and deck group of the universal cover `≃* (π₁)ᵐᵒᵖ` | Mathlib's `deck p : Subgroup (E ≃ₜ E)`; `TauCeti.UniversalCover.deckFundamentalGroupEquiv x₀ : deck proj ≃* (FundamentalGroup X x₀)ᵐᵒᵖ`, and for any regular simply connected cover `TauCeti.Deck.IsRegular.deckFundamentalGroupEquiv` |
 | 6.5 | UniversalCovers milestone 8 | regular covers, and the deck groups `N(H)/H` and `π₁/H` | `TauCeti.Deck.isRegular_iff_fiber_isPretransitive`, `TauCeti.UniversalCover.isRegular_subgroupQuotientProj_iff_normal`, `TauCeti.UniversalCover.deckSubgroupQuotientProjEquiv`, `TauCeti.UniversalCover.deckSubgroupQuotientProjEquivOfNormal` |
-| 8.2 | ConformalMapping L0 | the local degree of a holomorphic map | `TauCeti.exists_localDegree`, and the holomorphic branch-root extraction beside it |
-| 8.1–8.3 | ComplexManifolds; FuchsianOrbifolds Layer 5 | the Riemann sphere as a complex manifold, finite holomorphic maps, local multiplicity, degree, branch values, Riemann–Hurwitz | `OnePoint.instChartedSpace` and the `IsManifold 𝓘(ℂ) ω (OnePoint ℂ)` instance, `TauCeti.RiemannSurface.FiniteHolomorphicMap`, `TauCeti.RiemannSurface.localMultiplicity`, `TauCeti.RiemannSurface.degree`, `TauCeti.RiemannSurface.degree_eq_fiber_sum`, `TauCeti.RiemannSurface.FiniteHolomorphicMap.branchValues`; Riemann–Hurwitz is FuchsianOrbifolds Layer 5 item 3, with no Tau Ceti declaration at the pin |
-| 9.2–9.4, 10.7, 11.4 | ModularForms §10B | analytic cohomology, analytic Riemann–Roch, Serre duality, equality of analytic and topological genus | prose milestones of that roadmap; no Tau Ceti declaration at the pin |
+| 8.2 | ConformalMapping Layer 0 | the local degree of a holomorphic map | `TauCeti.exists_localDegree`, and the holomorphic branch-root extraction beside it |
+| 8.1–8.3 | ComplexManifolds; FuchsianOrbifolds Layer 5 | the Riemann sphere as a complex manifold, finite holomorphic maps, local multiplicity, degree, branch values, Riemann–Hurwitz | `OnePoint.instChartedSpace` and the `IsManifold 𝓘(ℂ) ω (OnePoint ℂ)` instance, `TauCeti.RiemannSurface.FiniteHolomorphicMap`, `TauCeti.RiemannSurface.localMultiplicity`, `TauCeti.RiemannSurface.degree`, `TauCeti.RiemannSurface.degree_eq_fiber_sum`, `TauCeti.RiemannSurface.FiniteHolomorphicMap.branchValues`; Riemann–Hurwitz is FuchsianOrbifolds Layer 5 item 3, with no declaration at Tau Ceti revision `2fd255d997f4` |
+| 9.2–9.4, 10.7, 11.4 | ModularForms §10B | analytic cohomology, analytic Riemann–Roch, Serre duality, equality of analytic and topological genus | prose milestones of that roadmap; no declaration at Tau Ceti revision `2fd255d997f4` |
 | 9.1, 9.4, 9.6 | `AlgebraicCurves` Layers 0, 1 | function fields, places, and divisors | `TauCeti.IsFunctionField`, Mathlib's `IsIntegrallyClosedIn`, `TauCeti.Place`, `TauCeti.Divisor` |
 | 9.1, 9.4, 9.6 | `AlgebraicCurves` Layer 6 | ramification index, residue degree, and the fundamental identity | `TauCeti.Place.ramificationIdx`, `TauCeti.Place.relativeDegree`; the fundamental identity as that layer states it |
 | 9.5, 10.7, 11.4 | `AlgebraicCurves` Layer 5 | Riemann–Roch and genus | `TauCeti.riemannRochSpace`, `TauCeti.genus` |
@@ -582,17 +587,11 @@ prose in their roadmap, and no supplier's object has a local copy here.
 | 9.1, 9.5 | `AlgebraicCurves` Layer 12 | the regular projective model and the anti-equivalence | prose milestones of that roadmap; **this roadmap never analytifies a scheme** — Layer 9.6 works with places, so only the place set and its `(e,f)` data are consumed, never a scheme-theoretic fiber |
 | 12.7, 13.1 | Tau Ceti | free profinite and free pro-`p` groups, the maximal pro-`p` quotient, and the maximal pro-`ℓ` quotient of `ẑ`, as `ProfiniteProPGroups` Layers 3 and 4 specify them | exact declarations: `TauCeti.freeProfiniteGroup`, `TauCeti.freeProfiniteGroup.of`, `TauCeti.freeProP`, `TauCeti.freeProP.of`, `TauCeti.freeProP.lift`, `TauCeti.proPKernel`, `TauCeti.map_proPKernel_eq`, `TauCeti.maximalProPQuotient`, `TauCeti.zHat.maximalProPQuotientEquivPadicInt`; this roadmap exports no aliases or copies. |
 | 12.1–12.3 | `ProfiniteArithmetic`, the generic successor of `ProfiniteProPGroups` | the ring structure on Tau Ceti's `TauCeti.zHat`, the `ẑ`-power `x ^ᶻ a = TauCeti.zHat.lift x a` with its `ℤ_ℓ` comparison, and the continuous outer-automorphism carrier | implemented in Tau Ceti: the projections `TauCeti.zHat.toZMod` at positive moduli `n : ℕ+`, their compatibility `TauCeti.zHat.castHom_comp_toZMod`, the assembly `TauCeti.zHat.ringLift`, and the powers `TauCeti.zHat.lift`; these are generic group theory, not Belyi mathematics, and no alias or copy is exported here. |
-
-What PolynomialGaloisGroups must provide (gap:transitive-groups-degree-six-to-eleven): the same
-family `TauCeti.numTransitiveGroups`, `TauCeti.TransitiveGroupIndex`, `TauCeti.referenceSubgroup`,
-`TauCeti.TransitiveGroupLabel` extended through degree `11`, with one proved generator row per
-conjugacy class of transitive subgroups (the counts are `16, 7, 50, 34, 45, 8` in degrees `6` to
-`11`), completeness of the list up to conjugacy in `S_n`, and the values in degrees `1` to `5`
-unchanged.
+| 1.6, 14.1, 14.3, 14.5, 14.6 | `PolynomialGaloisGroupsPartIII` Layers 1.3 and 1.4 | the same reference family and label predicate extended through degree `11`, with one proved generator row per conjugacy class of transitive subgroups (the counts are `16, 7, 50, 34, 45, 8` in degrees `6` to `11`), completeness of the list up to conjugacy in `S_n`, and the values in degrees `1` to `5` unchanged | `TauCeti.numTransitiveGroups`, `TauCeti.TransitiveGroupIndex`, `TauCeti.referenceSubgroup`, `TauCeti.TransitiveGroupLabel`, extended in place; degrees `6` to `11` are a prose milestone of that roadmap, of which Tau Ceti revision `f98bd9c3c208` has the sixteen degree-`6` rows (`numTransitiveGroups 6 = 16`) but not the classification up to conjugacy by them |
 
 Every row naming a Tau Ceti declaration, and every *Tau Ceti:* line of a milestone, names
 declarations that exist at Tau Ceti revision `2fd255d997f4`, with Mathlib revision
-`1b1ccf4b088b`: the revisions pinned by `lake-manifest.json` on this repository's main branch. A
+`1b1ccf4b088b`. A
 consumer fails on a spelling or carrier change rather than selecting a local replacement. The rows whose
 right-hand column is a prose milestone of a named roadmap (analytic cohomology in ModularForms
 §10B, Riemann–Hurwitz in FuchsianOrbifolds Layer 5, the regular model in AlgebraicCurves Layer
@@ -617,7 +616,9 @@ is the one remaining headline with a native statement, `FaithfulSMul` of
 `AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ` on
 `TauCeti.AlgebraicBelyiPair.IsoClass (AlgebraicClosure ℚ)`; the file states it as
 `faithfulSMul_absoluteGaloisGroup_isoClass` and imports
-`TauCeti.FieldTheory.FunctionField.Belyi.GaloisAction` for the action.
+`TauCeti.FieldTheory.FunctionField.Belyi.GaloisAction` for the action. The universal property
+of induction in 6.2, a supplementary target rather than a headline, is stated as
+`bijOn_balancedProduct_lift`.
 
 ### Layer 0: permutation triples
 
@@ -998,8 +999,8 @@ passport row.
 
 For every degree `n` at which the PolynomialGaloisGroups reference family has entries,
 interpret the group component of an LMFDB passport label through that single family: degrees
-`1` to `5` through its Layer 6, and degrees `6` to `11` once the declared gap
-`gap:transitive-groups-degree-six-to-eleven` is filled. The external string `nTj` denotes native
+`1` to `5` through its Layer 6, and degrees `6` to `11` through PolynomialGaloisGroupsPartIII
+Layer 1.3. The external string `nTj` denotes native
 zero-based index `j-1`; validity requires `1 ≤ j ≤ numTransitiveGroups n` and ambient
 conjugacy of the passport's monodromy subgroup to `referenceSubgroup n (j-1)`. The
 label-semantics predicate is the existing `PassportSpec.HasLabel` on the stable data:
@@ -1009,7 +1010,7 @@ of the label fields read from any connected triple in the passport. A final orbi
 is an external enumeration inside that passport, not a mathematical invariant (14.5).
 
 The degree `6` to `11` representatives, their completeness and their label order belong to
-PolynomialGaloisGroups through that gap (§What Tau Ceti supplies); this roadmap adds no second
+PolynomialGaloisGroupsPartIII Layers 1.3 and 1.4 (§What Tau Ceti supplies); this roadmap adds no second
 `nTj` predicate or subgroup table. The extension has counts `16, 7, 50, 34, 45, 8` in degrees
 `6` to `11` and keeps the fourteen reference groups of degrees `1` to `5` unchanged. The
 `6T6` record of 14.6 is identified with the subgroup generated, in zero-based cycles, by
@@ -1020,15 +1021,19 @@ not merely of the same order or abstract type.
 - In degree `3` the label `3T2` denotes `S₃` and `3T1` denotes `A₃`; a triple with monodromy
   `S₃` has label `3T2` and not `3T1`, and swapping the two reference indices would give the
   wrong label on `s3Triple`.
-- At degree `6`, where `numTransitiveGroups 6 = 0` at the pin, the index type is empty: no label
-  is asserted, and a construction producing an element of it would be a false use of `Fin 0`.
+- At degree `6`, where `numTransitiveGroups 6 = 0` at Tau Ceti revision `2fd255d997f4`, the
+  index type is empty: no label is asserted, and a construction producing an element of it
+  would be a false use of `Fin 0`.
 
-*Prerequisites:* Layer 1.1; PolynomialGaloisGroups Layer 6, and the gap
-`gap:transitive-groups-degree-six-to-eleven` for degrees `6` to `11`.
+*Prerequisites:* Layer 1.1; PolynomialGaloisGroups Layer 6, and PolynomialGaloisGroupsPartIII
+Layers 1.3 and 1.4 for degrees `6` to `11`.
 
 *Tau Ceti:* `TauCeti.PassportLabel`, `TauCeti.PassportSpec.HasLabel` and
 `hasLabel_conjugate_iff` implement these semantics in degrees `1` to `5`. The degrees `6` to
-`11` remain, behind the gap.
+`11` remain; they rest on PolynomialGaloisGroupsPartIII Layers 1.3 and 1.4. At Tau Ceti revision
+`f98bd9c3c208` the same declarations apply in degree `6`, where `numTransitiveGroups 6 = 16`,
+and only the classification up to conjugacy by those sixteen rows and the degrees `7` to `11`
+rest on those layers.
 
 ### Layer 2: dessins as finite bipartite ribbon graphs
 
@@ -1112,7 +1117,30 @@ dessins reduces along this bijection to Layer 3.
 
 *Tau Ceti:* `TauCeti.PermutationTriple.toPermutationTriple_ribbonGraph`,
 `TauCeti.BipartiteRibbonGraph.isoRibbonGraph`, `isoClassEquiv`, `connectedIsoClassEquiv` and
-`autEquivAutomorphismGroup`.
+`autEquivAutomorphismGroup`. The equivalence of categories below remains.
+
+**The equivalence of categories.** Make finite bipartite ribbon graphs, with their `Hom`, a
+category, and prove that the edge functor, sending `Γ` to `Γ.E` with the generators `0` and `1`
+of `FreeGroup (Fin 2)` acting by `rotB` and `rotW`, is an equivalence onto Mathlib's
+`Action FintypeCat (FreeGroup (Fin 2))`, hence also of the groupoids of isomorphisms. It is
+faithful by `TauCeti.BipartiteRibbonGraph.Hom.ext`; it is full because the vertices are the
+cycles of the rotations (`blackEnd_eq_blackEnd_iff`, `whiteEnd_eq_whiteEnd_iff`), so an
+equivariant edge map induces the vertex maps; it is essentially surjective by the construction of
+2.2 applied to any finite action, the empty one included. Then `isoClassEquiv` is the induced
+bijection on isomorphism classes, through the actions of `FreeGroup (Fin 2)` on `Fin n` up to
+relabeling (the triples of Layer 0.2), and `autEquivAutomorphismGroup` is its effect on
+automorphism groups; connected graphs correspond to nonempty transitive actions. Source:
+Lando–Zvonkin, §1.3 and §1.5, which the pinned
+`TauCeti/Combinatorics/RibbonGraph/Classification.lean` cites for the bijection this refines.
+
+*Prerequisites:* Layers 2.1–2.4; Mathlib `Action`, `FintypeCat`, `FreeGroup`.
+
+**Checks.**
+- The empty graph goes to the empty action, and the graph with one edge, one black and one
+  white vertex to the one-point action.
+- The surjectivity fields of 2.1 are needed: a graph with no edges and one black vertex would
+  have the same image as the empty graph but admit no morphism to it, so the functor would not
+  be full.
 
 #### 2.5 Genus of a dessin
 
@@ -2457,18 +2485,33 @@ supplied. Owned here, each a target of this milestone:
   that triple.
 - *Edge cases.* `S` empty, where the cover is empty; `S` with a non-transitive action, where
   the cover is disconnected and decomposes as the coproduct over the orbits.
+- *Induction of `π₁`-sets.* For a subgroup `K` of a group `G` (here `G = π₁(X, x)`) and a
+  `K`-set `Z`, the balanced product `G ×_K Z`, the quotient of `G × Z` by
+  `(g, z) ∼ (g h, h⁻¹ • z)` with `G` acting on the left factor, is the value at `Z` of a functor
+  `Action (Type u) K ⥤ Action (Type u) G` left adjoint to Mathlib's restriction
+  `Action.res (Type u) K.subtype`. The hom-equivalence sends a `G`-map `f` to `z ↦ f ⟦1, z⟧`,
+  with inverse `ι ↦ (⟦g, z⟧ ↦ g • ι z)`. At the pin, `TauCeti.BalancedProduct K G Z` is the
+  quotient by `h • (g, z) = (h g, h • z)`, which is `G ×_K Z` through `⟦g, z⟧ ↦ ⟦g⁻¹, z⟧`; there
+  the bijection says that `z ↦ ⟦1, z⟧` is a universal arrow from `Z` to restriction
+  (`bijOn_balancedProduct_lift` in `Suggested.lean`), and Mathlib's
+  `CategoryTheory.Adjunction.adjunctionOfEquivLeft` assembles these arrows into the functor and
+  the adjunction. That restriction has some left adjoint is already Mathlib's, by left Kan
+  extension (`CategoryTheory.Functor.lanAdjunction`); the target is that the balanced product is
+  it. Induced `G`-sets are standard and no source locator is cited. *Checks:* `Z` a point gives `G ⧸ K`;
+  `Z = K` by left translation gives `G` by left translation; `K = G` gives `Z` back, the unit
+  `z ↦ ⟦1, z⟧` being then a bijection.
 - *Downstream interfaces.* Layers 6.3, 6.5, 7.2.
 
 *Prerequisites:* Layers 5.3, 5.6; Tau Ceti `TauCeti.UniversalCover.ActionCover`,
 `TauCeti.UniversalCover.isCoveringMap_actionCoverProj`, `TauCeti.UniversalCover.actionCoverFiberEquiv`,
 `TauCeti.UniversalCover.monodromy_actionCoverFiberEquiv`, `TauCeti.BalancedProduct.isQuotientCoveringMap_mk`,
 `IsCoveringMap.pathConnectedSpace_iff` (UniversalCovers milestones 3, 5, 8); Mathlib
-`IsQuotientCoveringMap`, `MulAction`, `LocallyPathConnectedSpace`.
+`IsQuotientCoveringMap`, `MulAction`, `LocallyPathConnectedSpace`, `Action.res`.
 
 *Tau Ceti:* the supplier API above, and the finite corollary as the existence statement
 `TauCeti.ConnectedFiberNumberedCover.exists_permCongrHom_comp_monodromyPerm_eq`. The items owned
 here, finiteness of the fiber, functoriality with the natural isomorphism and coproducts, the
-examples and the edge cases, remain.
+examples, the edge cases and induction, remain.
 
 #### 6.3 The classification, at three levels of rigidification
 
@@ -3056,7 +3099,7 @@ there are charts at `x` and at `f x` in which `f` is `w ↦ w^e`, with `e ≥ 1`
 
 Route, in proof order: in charts, the pin's `analyticOrderAt` gives the order of vanishing
 of `f(·) − f(x)`, finite because `f` is nonconstant and the surface is connected (the
-identity theorem); ConformalMapping L0's local-degree statement `TauCeti.exists_localDegree`
+identity theorem); ConformalMapping Layer 0's local-degree statement `TauCeti.exists_localDegree`
 and its holomorphic root extraction produce a chart in which the map is exactly `w^e`.
 
 **New object: `ramificationIndex`.** Basic API: the definition and its
@@ -3075,7 +3118,7 @@ the multiplicity exceeds `1`.
 cardinality is the **sum** of the indices over the fiber, and equals `e` only locally, near
 `x`. The distinction is exactly what makes 8.3's degree statement a theorem.
 
-*Prerequisites:* Layer 8.1; ConformalMapping L0 (`TauCeti.exists_localDegree`, branch
+*Prerequisites:* Layer 8.1; ConformalMapping Layer 0 (`TauCeti.exists_localDegree`, branch
 roots); Mathlib `analyticOrderAt`, `MeromorphicNFAt`, the identity theorem.
 
 *Tau Ceti:* `ramificationIndex` is FuchsianOrbifolds Layer 5's local multiplicity
@@ -3234,10 +3277,10 @@ groups match through all four descriptions.
 `β`, with the genus of `OnePoint ℂ` computed here as the worked instance on 8.1's sphere
 (`g = 0`), to get the topological genus of `X`, which ModularForms §10B identifies with the
 analytic genus; it equals the combinatorial genus of
-Layer 0.6. Both sides are `Σ (e − 1)` over the three fibers, by 7.5 on the topological side
-and by 8.3 on the analytic side, so the reconciliation is an equality of two computations
-of the same sum — the milestone states it that way rather than as a coincidence of two
-formulas.
+Layer 0.6. Both sides are read off `2g − 2 = −2n + Σ (e − 1)`, the sum over the three fibers,
+by 7.5 on the topological side and by 8.3 on the analytic side, so the reconciliation is an
+equality of two computations of the same sum — the milestone states it that way rather than
+as a coincidence of two formulas.
 
 ⚠ *Nearby false statement:* Riemann existence in this form is a statement about covers
 **with prescribed branch values**, not about arbitrary compact Riemann surfaces. It does not
@@ -3483,14 +3526,14 @@ application, the resulting inverse-on-Hom proof, and its Belyi ramification cons
 AlgebraicCurves' Layer 8 package for **algebraic** constant extensions is consumed only at that
 scope; it is not substituted for transcendental constant extension. No full faithfulness of
 all curve morphisms, or of constant extension from an arbitrary number field, is claimed. No
-new generic carrier is defined here.
+new generic carrier is defined here. The supplier items listed below have no premise in Layers
+9.2–14 of this roadmap.
 
 *Prerequisites:* AlgebraicCurves Layers 0 and 6 (finite separable function fields and
 normalized places), its Layer 8 item 2 and its Layer 12 items 12B.0a, 12B.0b and 12B.0d;
 Mathlib tensor products, fraction fields, algebraic extensions and flat base change. For the
 local formulas the residue extensions are separable (here the closed-point residues are the
-algebraically closed characteristic-zero constant field). These supplier items have no premise
-in Layers 9.2–14 of this roadmap.
+algebraically closed characteristic-zero constant field).
 
 #### 9.2 The meromorphic function field
 
@@ -4153,8 +4196,8 @@ subgroups and its inequality clause carries hypotheses. Statement 3 is the whole
 **The moduli field of a pair.** For an algebraic Belyi pair `(F, ℂ(t) ↪ F)` over `ℂ`, and
 `σ ∈ Aut(ℂ)`, let `(F, ℂ(t) ↪ F)^σ` be the conjugate pair — the same abstract field with
 its `ℂ`-algebra structure precomposed by `σ⁻¹` and the same distinguished `t`. That
-construction is **defined here**, for the abstract group `Aut(ℂ)`; Layer 11 restricts it to
-`Gal(ℚ̄/ℚ)` and adds nothing to it. Set
+construction is **defined here**, for the abstract group `Aut(ℂ)`; 11.1 takes the same
+construction at the constant field `ℚ̄`, for `σ ∈ Gal(ℚ̄/ℚ)`. Set
 
 ```text
 U(F, t) := {σ ∈ Aut(ℂ) | (F, t)^σ ≅ (F, t) as pairs} ,
@@ -4171,8 +4214,7 @@ three group-theoretic statements, and **(2.1) Definition** for `M(X, t)`, there 
 the commuting square `t ∘ f_σ = Proj(σ) ∘ t^σ`.
 
 *Prerequisites:* Layer 9.1; Mathlib field automorphisms, `IntermediateField`, infinite
-Galois theory. The conjugation of pairs is defined here for the abstract group `Aut(ℂ)`;
-Layer 11 restricts it to `Gal(ℚ̄/ℚ)` and consumes it there.
+Galois theory.
 
 *Tau Ceti:* statement 1 as `TauCeti.IsAlgClosed.fixedField_top_eq_bot`, statement 2 as
 `IntermediateField.fixingSubgroup_fixedField_of_fixingSubgroup_le`, statement 3 as
@@ -4301,9 +4343,9 @@ inference needs an isomorphism scheme, constructibility, or a rigidity theorem, 
 which this roadmap has, and the specialization-and-pigeonhole route is not used for that
 reason.
 
-*Source:* Köck **(2.2) Theorem** for steps 1–5 — "the curve `X/C` and the morphism `t` are
-defined over a finite extension of `M(X, t)`, and over `M(X, t)` itself if `t` is a Galois
-covering" — and **(3.3) Theorem** for the assembly with 10.6. ⚠ Köck's (2.2) needs neither
+*Source:* Köck **(2.2) Theorem** for steps 1–5 (the pair has a model over some finite
+extension of `M(F, t)`, and over `M(F, t)` itself when the covering is Galois) and
+**(3.3) Theorem** for the assembly with 10.6. ⚠ Köck's (2.2) needs neither
 his (1.8) (which he cites without proof) nor Weil descent: the general case is the explicit
 `z` above plus 10.5 statement 3, and his (1.9) Weil criterion enters only in his §1 material
 on the *absolute* moduli field, which this roadmap consumes at Layer 11.4 for a different
@@ -4347,7 +4389,7 @@ with composition of the underlying maps.
 fix the attached triple. That it moves them is the entire subject: Layer 13.5 proves the
 action is faithful.
 
-*Prerequisites:* Layers 9.1, 9.8; Mathlib `Field.absoluteGaloisGroup`.
+*Prerequisites:* Layers 9.1, 9.8, 10.5; Mathlib `Field.absoluteGaloisGroup`.
 
 *Tau Ceti:* `TauCeti.AlgebraicBelyiPair.conj` with `conjAlgEquiv`, `conjRefl`, `conjTrans` and
 `finrank_conj`, and on classes `TauCeti.AlgebraicBelyiPair.IsoClass.conj` with its `MulAction`
@@ -4483,7 +4525,10 @@ to construct that datum. Mere invariance of the isomorphism class is not a desce
 
 The positive theorem, proved: **if the automorphism group of the pair is trivial, the field
 of moduli is a field of definition.** With trivial automorphisms, the isomorphism `f_σ` from
-the `σ`-conjugate is unique, so the family is automatically a cocycle and 11.4 applies.
+the `σ`-conjugate is unique, so the family is automatically a cocycle. It is also locally
+constant, as 11.4 requires: for `σ` fixing a number field over which 10.7 gives a model, the
+identity of that model induces an isomorphism from the `σ`-conjugate, which is therefore `f_σ`,
+so the family is the identity on an open subgroup, and 11.4 applies.
 
 ⚠ **The descended object need not live on `ℙ¹`, even in genus zero.** Couveignes' positive
 result (*Calcul et rationalité de fonctions de Belyi en genre 0*, Ann. Inst. Fourier 44
@@ -4501,7 +4546,7 @@ warning with that citation and constructs no counterexample. **No milestone anyw
 roadmap assumes the two fields agree**, and Layer 14.2 keeps the LMFDB's stored `base_field`
 distinct from the field of moduli for exactly this reason.
 
-*Prerequisites:* Layers 11.4, 11.5.
+*Prerequisites:* Layers 10.7, 11.4, 11.5.
 
 #### 11.7 Orbit sizes and embeddings
 
@@ -5336,8 +5381,8 @@ together with a validity predicate tying each field to this roadmap's mathematic
 - `deg`, `lambdas`, `abc`, `g`, `geomtype` to the Layer 0.5–0.7 invariants of the passport
   (Layer 1.5);
 - `group` to Layer 1.6's label semantics through the single PolynomialGaloisGroups family:
-  for `1 ≤ deg ≤ 5` through its Layer 6, for `6 ≤ deg ≤ 11` through the gap
-  `gap:transitive-groups-degree-six-to-eleven`; above degree `11` it is parsed data with no group
+  for `1 ≤ deg ≤ 5` through its Layer 6, for `6 ≤ deg ≤ 11` through PolynomialGaloisGroupsPartIII
+  Layer 1.3; above degree `11` it is parsed data with no group
   certificate, rather than a false use of `Fin 0`;
 - `pass_size` to Layer 3.4;
 - `is_primitive` to Layer 1.4;
@@ -5403,7 +5448,7 @@ under the swap — `σ1 = σ0` and `σinf = 1`, say — satisfies both relations
 **Embeddings and orbit size — two counts, kept apart.** Introduce
 
 ```lean
-def trueOrbitSize (c : IsoClass n) : ℕ := Nat.card (Gal(ℚ̄/ℚ) · c)          -- Layer 11.7
+def trueOrbitSize (c : AlgebraicBelyiPair.IsoClass ℚ̄) : ℕ := Nat.card (Gal(ℚ̄/ℚ) · c) -- Layer 11.7
 def storedEmbeddingCount (r : BelyiRecord) : ℕ := r.embeddings.length      -- a stored count
 ```
 
@@ -5478,7 +5523,7 @@ The rows that are easy to get wrong, and what they must say:
 
 | field | level | what the certificate must supply |
 | --- | --- | --- |
-| `group` / `nTj` | finite certificate for `1 ≤ deg ≤ 11` (degrees `6` to `11` behind the gap `gap:transitive-groups-degree-six-to-eleven`); parsed only above degree `11` | an **exact parser** and a proof that the index in the single reference family has `referenceSubgroup` conjugate to the passport's monodromy group (Layer 1.6) — not a string or abstract-name comparison |
+| `group` / `nTj` | finite certificate for `1 ≤ deg ≤ 11` (degrees `6` to `11` through PolynomialGaloisGroupsPartIII Layer 1.3); parsed only above degree `11` | an **exact parser** and a proof that the index in the single reference family has `referenceSubgroup` conjugate to the passport's monodromy group (Layer 1.6) — not a string or abstract-name comparison |
 | `aut_group` | finite certificate **or** carrier only | either parse its generators and prove the generated subgroup equals the triple's centralizer (Layer 0.4), or mark it carrier-only; the roadmap does not accept the name alone as evidence |
 | `curve`, `map` | finite certificate | a parsed algebraic Belyi pair over the stored base field (Layer 9.1) whose invariants match the record; without the parse, carrier-only |
 | `primitivization` | finite certificate | a block system, the quotient triple it induces (Layer 1.4), and a proof that the quotient's passport is the referenced record's — not a label lookup |
@@ -5551,7 +5596,7 @@ which is where the one-representative-per-`S₃`-orbit tabulation is specified.
 
 The grammar of passport and map labels, with the mathematical meaning of each component:
 degree, the `nTj` group through Layer 1.6 for degrees `1` through `11`, degrees `6` to `11`
-behind the gap of Layer 1.6 (above degree `11` the group
+through PolynomialGaloisGroupsPartIII Layer 1.3 (above degree `11` the group
 component is parsed without a group certificate), and the three partitions. Prove that a valid record's
 label components agree with its certified invariants. ⚠ The trailing orbit letter
 is an external enumeration of the Galois orbits inside a passport — carrier-only in 14.3's
@@ -5615,7 +5660,7 @@ None of the following is part of this roadmap, at any layer, and none is "deferr
   `Gal(ℚ̄_p/ℚ_p) → Out`;
 - Grothendieck–Teichmüller theory and anabelian reconstruction;
 - LMFDB `nTj` group certificates above degree `11`; degrees `6` to `11` are in scope, through
-  the gap `gap:transitive-groups-degree-six-to-eleven` of §What Tau Ceti supplies;
+  PolynomialGaloisGroupsPartIII Layer 1.3;
 - the inverse Galois problem beyond the monodromy groups the constructions here realize;
 - formalized counterexamples where Layer 11.6 records a cited structural warning.
 
@@ -5639,7 +5684,7 @@ to a prerequisite line that contradicts this section makes the section wrong.
 - **Track A (finite mathematics):** a chain, `Layer 0 → Layer 1 → Layer 2 → Layer 3 →
   Layer 4`. ⚠ Layers 2, 3 and 4 are **not** mutually independent: 3.1 needs 1.1, 1.2 and
   1.4, and 3.5 needs 2.6's branch-point action to state the one-representative-per-orbit
-  comparison with the database; 4.3 needs 3.1 for the finite decision procedure it reuses. Startable immediately; everything elaborates against the pin plus the two
+  comparison with the database; 4.3 needs 3.1 for the finite decision procedure it reuses. Startable immediately; everything elaborates against the pin plus the three
   finite-supplier roadmaps.
 - **Track B (geometry):** Layer 5 → Layer 6 → Layer 7 → Layer 8 → Layer 9 → Layer 10 →
   Layer 11. It imports from Track A at exactly five places:

@@ -241,7 +241,7 @@ as smooth subbundles, compared fibrewise with these pointwise type projections, 
 convention N′=N/4, the corresponding evaluation formulas without the factor 1/4.
 
 *Needs:* Tau Ceti's type forms and Nijenhuis tensor (`SmoothAlmostComplexStructure.typeProjection`,
-`SmoothAlmostComplexStructure.nijenhuis`); SmoothBundlesConnections B2's complexification of TM;
+`SmoothAlmostComplexStructure.nijenhuis`); SmoothBundlesConnections Layer 2's complexification of TM;
 DifferentialGeometry's determinant wedge.
 
 ### 1.4 The Newlander–Nirenberg theorem
@@ -343,8 +343,8 @@ and smoothness hypotheses: the Cauchy–Pompeiu formula `u=(2π)⁻¹∫(w−z)�
 the equation `∂̄_w∫(w−z)⁻¹f(z)dλ(z)=πf(w)`, so that `∂̄ T f=f`
 (`HasCompactSupport.conjWirtingerDeriv_integral_sub_inv_smul_apply_one`), the derivative of the
 transform as the transform of the derivative (`HasCompactSupport.hasFDerivAt_integral_sub_inv_smul`)
-and holomorphy of the transform off any compact set outside which f vanishes
-(`TauCeti.differentiableOn_integral_sub_inv_smul_compl`).
+and holomorphy of the transform off the closed support of f
+(`TauCeti.differentiableOn_cauchyTransform_compl_tsupport`).
 
 *Needs:* Tau Ceti's Dolbeault calculus
 (`TauCeti.Geometry.Manifold.DifferentialForm.Dolbeault.Basic`) and Cauchy transform
@@ -411,7 +411,7 @@ with s a chart of P times Q, to `g(p,q,·)=χ f(p,q,·)` extended by zero for a 
 independent of all parameters and `k=tsupport χ`: the map `(p,q,z)↦T(χ f(p,q,·))(z)` is jointly
 `C^∞`, every smooth derivative in p commutes with T, `∂̄_(q_j)T(χ f)=T(χ ∂̄_(q_j)f)`,
 `∂̄_z T(χ f)=χ f` by the pinned scalar identity, and `T(χ f)` is holomorphic on `ℂ∖tsupport χ`
-(`TauCeti.differentiableOn_integral_sub_inv_smul_compl`), a region independent of p and q. In
+(`TauCeti.differentiableOn_cauchyTransform_compl_tsupport`), a region independent of p and q. In
 particular `T(χ f)` is holomorphic in Q when f is; for `f(q,z)=q̄` and `χ≠0`, instead,
 `∂̄_q T(χ f)=T(χ)`, which is not identically zero because `∂̄ T(χ)=χ≠0`, so the holomorphic
 input is needed. Apply this to each fixed shell cutoff `χ_j`.
@@ -496,17 +496,31 @@ projections and `kerDelBarZeroEquiv`; Mathlib's `ModuleCat`.
 ### 2.5 Holomorphic-form sheaves and the Dolbeault theorem
 
 Construct the sheaves
-Ω^p and smooth type forms, prove the latter fine/acyclic using partitions of unity, and
-prove the Dolbeault theorem `H^q(M;Ω^p)≃H^(p,q)_∂̄(M)` with naturality and products
+Ω^p and smooth type forms; the latter are sheaves of modules over the smooth real functions,
+hence soft and acyclic by SmoothBundlesConnections B6.1 (soft sheaves on paracompact Hausdorff
+spaces are acyclic, and its module form). Prove the Dolbeault theorem
+`H^q(M;Ω^p)≃H^(p,q)_∂̄(M)` with naturality and products
 (Demailly, Chapter IV, (6.13)–(6.15), p. 216, for the isomorphism). Build
 the needed analytic-sheaf/Čech/derived comparison using Mathlib's Ext-based sheaf
-cohomology carrier. Prove fine-implies-acyclic on the paracompact Hausdorff manifolds here
-and the Čech comparison for acyclic covers (Demailly, Chapter IV, (5.17), p. 209). Also prove
+cohomology carrier. Prove the Čech comparison for acyclic covers (Demailly, Chapter IV, (5.17), p. 209),
+which extends Tau Ceti's Leray theorem for finite covers, `TauCeti.Topology.homologyCechComplexIsoH`,
+to arbitrary open covers. Also prove
 that for every abelian sheaf on a paracompact Hausdorff manifold, the colimit of Čech
 cohomology over locally finite open refinements agrees with native derived
-sheaf cohomology (Demailly, Chapter IV, (5.21), p. 211). Construct refinement maps, prove independence up to cochain
-homotopy, use paracompact shrinking for exactness after refinement, and compare
-with an injective/flabby resolution. No coherent Cartan B is an input.
+sheaf cohomology (Demailly, Chapter IV, (5.21), p. 211). Consume Tau Ceti's refinement maps of
+Čech complexes and their independence up to cochain homotopy
+(`TauCeti.CategoryTheory.cechComplexMap`, `TauCeti.CategoryTheory.cechComplexMapHomotopy`,
+`TauCeti.CategoryTheory.cechComplexHomologyMap_eq`) and its Čech cohomology over a system of
+covers (`TauCeti.CategoryTheory.cechCohomologyDiagram` and its colimit
+`TauCeti.CategoryTheory.cechCohomology`), with the long exact coefficient sequence of that colimit
+(`TauCeti.CategoryTheory.cechCohomologyδ`, `TauCeti.CategoryTheory.cechCohomology_exact₁`,
+`TauCeti.CategoryTheory.cechCohomology_exact₂`, `TauCeti.CategoryTheory.cechCohomology_exact₃`)
+and its vanishing once every class dies on a finer cover
+(`TauCeti.CategoryTheory.isZero_cechCohomology_obj_of_forall_exists_homologyMap_eq_zero`), for
+the locally finite open covers ordered by refinement; prove here the paracompact shrinking for
+exactness after refinement, which extends Tau Ceti's compact-normal case
+`TauCeti.Topology.exists_cechComplexMap_f_eq_zero_of_locally_eq_zero` to paracompact Hausdorff
+manifolds, and the comparison with an injective/flabby resolution. No coherent Cartan B is an input.
 RealAnalyticGeometry R3.2 consumes this colimit theorem after proving vanishing
 on an arbitrarily fine cofinal family of finite-order Stein covers; it does
 not assume F is already acyclic on their intersections.
@@ -525,8 +539,11 @@ connectedness hypothesis. Do not assert global constancy for disconnected manifo
 
 *Needs:* 2.4; Mathlib's Ext-based sheaf cohomology,
 `MDifferentiable.exists_eq_const_of_compactSpace` and `MDifferentiable.isLocallyConstant`;
-SmoothBundlesConnections B6's scalar good-cover comparison; 4.1's `𝒪(E)` and ∂̄_E for the
-bundle-valued comparison; K7.1's `Projectivization ℂ (Fin 2 → ℂ)` for the acceptance check.
+Tau Ceti's Čech refinement maps, their homotopies, the cover colimit, its long exact coefficient
+sequence and its vanishing by refinement named above;
+SmoothBundlesConnections Layer 6's scalar good-cover comparison and
+SmoothBundlesConnections §B6.1's acyclicity of soft sheaves
+with its module form; 4.1's `𝒪(E)` and ∂̄_E for the bundle-valued comparison; K7.1's `Projectivization ℂ (Fin 2 → ℂ)` for the acceptance check.
 
 ### Examples
 
@@ -537,7 +554,8 @@ nonpositive radius; no nonzero holomorphic one-form on ℂP¹.
 ### Dependencies
 
 Layer 1; 3.1 (K3.0); the pinned Dolbeault calculus and Cauchy transform; GlobalHolomorphicFunctions
-Layer 2.5's finite-rank Runge operator; Mathlib's sheaf cohomology; SmoothBundlesConnections B6.
+Layer 2.5's finite-rank Runge operator; Mathlib's sheaf cohomology; Tau Ceti's Čech refinement
+maps, cover colimit and its long exact coefficient sequence; SmoothBundlesConnections B6.
 Layer 2 precedes Layer 4's holomorphic bundles and connections; 2.5's
 bundle-valued comparison follows 4.1, and its Čech-colimit comparison is consumed by
 RealAnalyticGeometry R3.2.
@@ -834,6 +852,44 @@ formula; Layer 1's holomorphic charts.
   holomorphic function on `ℂ²∖{0}` extends, and a function bounded near a hypersurface
   such as `{z=0}` extends by the Riemann extension theorem, while `1/z` is unbounded there.
 
+### 3.5a Extension of `∂̄`-equations across analytic sets
+
+Prove the following, on an open subset `Ω` of `ℂⁿ` with a nowhere-dense closed analytic subset `Z`. Let `u` be
+a form of type `(p,q)` and `v` a form of type `(p,q+1)` on `Ω` with measurable coefficients, those of `u`
+locally square-integrable and those of `v` locally integrable. Suppose that
+`∫_Ω v ∧ α = (−1)^(p+q+1) ∫_Ω u ∧ ∂̄α` for every smooth form `α` of type `(n−p, n−q−1)` with compact support
+in `Ω∖Z`; this is the equation `∂̄u = v` on `Ω∖Z` in the weak sense. Then the identity holds for every such `α`
+with compact support in `Ω` (Demailly, Chapter VIII, Lemma 7.3, pp. 382–383; Demailly 1982, Lemme 6.9,
+pp. 485–486). Prove also that a locally square-integrable function on `Ω` that is holomorphic on `Ω∖Z` agrees
+almost everywhere with a holomorphic function on `Ω` (Skoda 1972, Lemme 2, p. 560, for a hypersurface). This
+is the `L²_loc` form of 3.5's Riemann extension theorem. Both statements are local, so they hold chart by
+chart on a complex manifold.
+
+One route to the first statement is Demailly's. The singular locus of `Z` is a closed analytic subset of
+smaller dimension (3.4), so by induction on `dim Z` it is enough to prove the identity near a regular point
+of `Z`, where holomorphic coordinates put `Z` inside `{z₁ = 0}`. Take `λ` smooth on `ℝ` with `λ = 0` on
+`(−∞, 1/2]` and `λ = 1` on `[1, ∞)`, put `λ_ε(z) = λ(|z₁|/ε)`, and apply the hypothesis to `λ_ε α`. The terms
+`∫ λ_ε v ∧ α` and `∫ λ_ε u ∧ ∂̄α` converge by dominated convergence. By Cauchy–Schwarz,
+`|∫ u ∧ ∂̄λ_ε ∧ α|² ≤ ∫_(|z₁|≤ε) |u ∧ α|² · ∫_(Supp α) |∂̄λ_ε|²`. The first factor tends to zero because the
+coefficients of `u` are locally square-integrable, and the second is at most
+`C ε^(−2)·Vol(Supp α ∩ {|z₁| ≤ ε})`, which is bounded.
+
+For the second statement, `Z` lies locally in a hypersurface `V(f)` with `f ≢ 0`. Near a regular point of
+`V(f)`, in coordinates with `V(f) = {z_n = 0}`, expand the function in `z_n` by its circle Laurent
+coefficients (3.3). The expansion with coefficients holomorphic in the other variables is proved as part of
+this target: prove that for `g` holomorphic on the product of a polydisc and a punctured disc the circle
+Laurent coefficients of 3.3 in `z_n` are holomorphic in the other variables, and that `g` extends
+holomorphically across `z_n = 0` when all coefficients of negative order vanish. By Fubini's theorem the
+integral of the squared modulus of the function over a small punctured disc in `z_n` is finite for almost
+every value of the other variables, which forces the coefficients of negative order to vanish for those
+values, hence for all values, since they are holomorphic in the other variables; so the function extends
+across the regular points of `V(f)`. It then extends across the singular locus of `V(f)`, of codimension at
+least two (3.4), by 3.5's Hartogs extension.
+
+*Needs:* 3.3's circle Laurent coefficients; 3.4's singular locus with its smaller dimension; 3.5's Hartogs
+extension; DifferentialGeometry 5.2's integration of top-degree forms; 1.1's complex orientation; Mathlib's
+one-variable Cauchy integral formula, local integrability and Fubini theorem.
+
 ### Examples
 
 `w²−z` for preparation and division; `{zw=0}` against its nonreduced equation `(zw)²`; the node
@@ -843,7 +899,8 @@ against the Hartogs and Riemann extension theorems.
 ### Dependencies
 
 Tau Ceti's several-variable Cauchy theory, realified atlas, holomorphic structure sheaf, stalk API
-and meromorphic germ field; ContourIntegration; Layer 1; RealAnalyticGeometry R1 for the finite
+and meromorphic germ field; ContourIntegration; DifferentialGeometry 5.2's integration of top-degree
+forms, for 3.5a; Layer 1; RealAnalyticGeometry R1 for the finite
 regular-piece partition. 3.1 (K3.0) precedes Layer 1; the convergent local algebra and
 singular-locus targets precede RealAnalyticGeometry R1, which does not consume the later partition,
 and RealAnalyticGeometry R5 applied to that finite family supplies Layer 6's triangulation. The rest
@@ -889,7 +946,7 @@ prefix, using K1's manifold inverse/implicit function theorem.
 consumes that prefix for its fixed-model manifold, tangent/derivation, toric,
 group and gauge applications. K4 does not construct algebraic analytification.
 
-*Needs:* ComplexManifolds Milestone 7; SmoothBundlesConnections B2; 3.1's `smoothSheafCommRing`;
+*Needs:* ComplexManifolds Milestone 7; SmoothBundlesConnections Layer 2; 3.1's `smoothSheafCommRing`;
 Mathlib's `SheafOfModules` and `Opens.overPullbackSheafEquivOver`.
 
 **Checks.**
@@ -929,7 +986,91 @@ nonlinear rank-r solvability step rather than assuming scalar ∂̄ solves a mat
 This supplies GeometricQuantization's holomorphic prequantum line dictionary.
 
 *Needs:* 4.1; 1.4's Newlander–Nirenberg theorem and 1.2's holomorphic implicit function theorem;
-SmoothBundlesConnections B3–B4's connections and curvature.
+SmoothBundlesConnections Layers 3–4's connections and curvature.
+
+### 4.2a Curvature of sub-bundles and quotient bundles
+
+Let `E` be a Hermitian holomorphic bundle over a complex manifold `X`, with 4.2's Chern connection
+`D_E = D'_E + ∂̄_E` and curvature `Θ(E) = D_E² = Σ_(j,k) Θ_(jk̄) dz_j ∧ dz̄_k` in local coordinates, the `Θ_(jk̄)`
+being sections of `End E`. In this section `⟨a, b⟩` denotes the fibre metric written linear in `a` and
+conjugate-linear in `b`, as in Demailly, Chapter V. In the convention of this roadmap it is `h(b, a)`. The
+*Griffiths form* of `E` is `θ_E(ξ ⊗ v) = Σ_(j,k) ξ_j ξ̄_k ⟨Θ_(jk̄) v, v⟩` for `ξ ∈ T^(1,0)_x X` and `v ∈ E_x`.
+`E` is Griffiths semipositive (seminegative) when `θ_E(ξ ⊗ v) ≥ 0` (`≤ 0`) for all `ξ` and `v`. For
+`u = Σ_j ∂/∂z_j ⊗ u_j ∈ T^(1,0)_x X ⊗ E_x` put `θ_E(u) = Σ_(j,k) ⟨Θ_(jk̄) u_j, u_k⟩`; `E` is Nakano
+semipositive (seminegative) when `θ_E(u) ≥ 0` (`≤ 0`) for all `u` (Demailly, Chapter VII, (6.1)–(6.4),
+pp. 338–339, where Definition (6.4) credits Griffiths positivity to Griffiths 1969).
+
+Prove the following.
+
+(a) *Sub-bundles and quotients.* Define a holomorphic sub-bundle `S ⊂ E` of a holomorphic bundle as a
+subset that meets each fibre in a linear subspace and is spanned, near every point, by part of a
+holomorphic frame of `E`. Construct the holomorphic bundle structures on `S` and on the fibrewise quotient
+`Q = E/S` for which the inclusion and the projection are holomorphic bundle maps; this definition and
+this construction are the standard ones, in this roadmap's formulation. Construct the induced metric on
+`S`, the smooth orthogonal complement `S^⊥`, and the quotient metric on `Q`, for which the projection
+`S^⊥ → Q` is an isometry (Demailly, Chapter V, §14, p. 273, for a given exact sequence of holomorphic
+bundles `0 → S → E → Q → 0`). Let `S ⊂ E` be a holomorphic sub-bundle with
+the induced metric, and `Q = E/S` with the quotient metric, identified with `S^⊥` as a smooth bundle. The
+*second fundamental form* `β` is defined by letting `β(s)` be the `S^⊥`-component of `D_E s` for smooth
+sections `s` of `S`. It is a `(1,0)`-form with values in `Hom(S, Q)`, `β = Σ_j β_j dz_j`. Its adjoint is
+`β* = Σ_j β_j* dz̄_j`, a `(0,1)`-form with values in `Hom(Q, S)`, where `β_j*` is the adjoint of `β_j` for the
+metrics of `S` and `Q`. With respect to `E = S ⊕ S^⊥`, `D_E = (D_S, −β*; β, D_Q)` with `D_S` and `D_Q` the
+Chern connections of `S` and `Q`, and `Θ(S) = Θ(E)|_S + β* ∧ β`, `Θ(Q) = Θ(E)|_Q + β ∧ β*`, where `Θ(E)|_S`
+and `Θ(E)|_Q` are the diagonal blocks of `Θ(E)`. Hence, for `v ∈ S_x`, for `w ∈ Q_x` with lift `w̃ ∈ S^⊥_x`
+and for `u ∈ T^(1,0)_x X ⊗ S_x`:
+
+- `θ_S(ξ ⊗ v) = θ_E(ξ ⊗ v) − |β(ξ)v|²`;
+- `θ_S(u) = θ_E(u) − |Σ_j β_j u_j|²`;
+- `θ_Q(ξ ⊗ w) = θ_E(ξ ⊗ w̃) + |β(ξ)* w|²`.
+
+So curvature decreases on sub-bundles and increases on quotients: Griffiths and Nakano seminegativity pass to
+sub-bundles, and Griffiths semipositivity passes to quotients. (Demailly, Chapter V, Th. 14.3 and 14.5 and
+(14.6)–(14.7), pp. 273–275, for the block form and the curvature of `S` and `Q`; Chapter VII, Proposition (6.10),
+p. 340, for the three formulas and the statements on semipositivity and seminegativity; Griffiths 1970, §4,
+Lemmas 4.3, 4.5, 4.13 and 4.14, pp. 137–139.)
+
+(b) *Flat bundles with an indefinite form.* Let `V` be a holomorphic vector bundle with a flat connection `∇` such
+that `∇^(0,1) = ∂̄_V`, and with a `∇`-parallel nondegenerate Hermitian form `k_V`. Let `S ⊂ V` be a holomorphic
+sub-bundle on which `k_V` is positive definite, so that its `k_V`-orthogonal `S^(⊥k)` is a complement. Let
+`σ = Σ_j σ_j dz_j`, where `σ(s)` is the `S^(⊥k)`-component of `∇s`. Assume that `k_V` is negative definite on a
+smooth sub-bundle `W ⊂ S^(⊥k)` that contains the image of every `σ_j` (for instance `W = S^(⊥k)` when `k_V` is
+negative definite there). Give `S` the metric `k_V|_S` and `W` the metric `−k_V`. Then `Θ(S) = −σ* ∧ σ`, with `σ`
+read as a form with values in `Hom(S, W)`. Thus `θ_S(ξ ⊗ v) = |σ(ξ)v|²` and `θ_S(u) = |Σ_j σ_j u_j|²`, so `S` is
+Griffiths semipositive and Nakano semipositive. (Griffiths 1970, Lemma 4.13, p. 138, where the metric is only
+assumed non-singular on the sub-bundle, and Theorem 5.2, p. 139.)
+
+*Route.* (a) For a holomorphic section `s` of `S`, which is a holomorphic section of `E`, `D'_E s = D'_S s + βs`
+with `D'_S s = π_S D'_E s`, and the two terms are orthogonal. The identity
+`∂_j ∂̄_k |s|² = ⟨D'_j s, D'_k s⟩ − ⟨Θ_(jk̄) s, s⟩` holds both in `E` and in `S`, and subtracting the two gives the
+Griffiths form of `S`. For the blocks:
+
+- `β` is of type `(1,0)` because `∂̄s ∈ S`;
+- for a section `t` of `S^⊥`, `⟨D_E t, s⟩ = −⟨t, βs⟩` gives the block `−β*`;
+- squaring the block matrix gives the diagonal blocks of `Θ(E)`;
+- `(β* ∧ β)_(jk̄) = −β_k* β_j` and `(β ∧ β*)_(jk̄) = β_j β_k*` give the three formulas.
+
+(b) Use the same block decomposition of `∇` in `V = S ⊕ S^(⊥k)`. Here `π_S ∇` is the Chern connection of
+`(S, k_V|_S)`: it preserves `k_V` and its `(0,1)`-part is `∂̄_S`. The block `τ` from `S^(⊥k)` to `S` satisfies
+`k_V(σs, t) + k_V(s, τt) = 0`, because `k_V` is parallel. So on `W`, `τ` is the `k_V`-adjoint of `−σ`, which is
+`+σ*` since `k_V` is `−1` times the metric on `W`. The `S`-block of `∇² = 0` is `Θ(S) + τ ∧ σ = 0`, and `σ` takes
+values in `W`, so `Θ(S) = −σ* ∧ σ`.
+
+*Needs:* 4.1–4.2; SmoothBundlesConnections B2.2's fibre metrics and SmoothBundlesConnections Layers 3–4's connections, flatness and curvature.
+
+**Checks.**
+
+- `S = O(−1) ⊂ ℂ² ⊗ O` over `ℂP¹` with the flat metric: `θ_S = −|β|² < 0` and `θ_Q = |β*|² > 0` for `Q = O(1)`.
+  The induced metric on `O(−1)` and the quotient metric on `O(1)` are the Fubini–Study metrics of 7.2, with
+  curvature forms of opposite signs. A formula with `+|β|²` for the sub-bundle would make `O(−1)` positive.
+- `E = O^p` on an open set of `ℂⁿ` with the flat metric, `g = (g_1, …, g_p)` holomorphic without common zero,
+  `S = ker(g : O^p → O)`: the quotient `Q = O^p/S ≅ O` (via `g`) has quotient metric `|g|^(−2)`, and
+  `θ_Q = |β*|²` is `|g|^(−2)|w|²·Σ_(j,k) (∂_j∂̄_k log|g|²) ξ_j ξ̄_k`, with `w ∈ Q_x` read as a number
+  through `g`, so that `|g|^(−2)|w|²` is its quotient norm; this is nonnegative, as the semipositivity of (a)
+  requires. For `g = (1, z)` on `ℂ` it is `|w|²|ξ|²(1+|z|²)^(−3)`; dropping the quotient norm would give the
+  exponent `−2`.
+- In (b) the sign of `θ_S` is that of `−k_V` on the image of `σ`: when `k_V` is positive definite on all of `V`,
+  (a) applies with `β = σ` and gives `θ_S = −|σ|² ≤ 0`. So when `k_V` is positive somewhere on `S^(⊥k)`,
+  `W = S^(⊥k)` is not available, and the hypothesis on `W` is needed.
 
 ### 4.3 Holomorphic connections and local systems
 
@@ -955,7 +1096,7 @@ from Mathlib's `FundamentalGroupoid M` to `ModuleCat ℂ` whose value at every
 object has dimension r. Include all connection-preserving fibrewise linear
 maps and natural transformations, not only isomorphisms.
 
-*Needs:* 4.1–4.2; SmoothBundlesConnections B5's parallel transport and holonomy; Mathlib's
+*Needs:* 4.1–4.2; SmoothBundlesConnections Layer 5's parallel transport and holonomy; Mathlib's
 `FundamentalGroupoid` and `ModuleCat`.
 
 ### 4.4 Componentwise finite-rank assembly and bundle-valued forms (K4.ComponentwiseFiniteRankAssembly)
@@ -1015,8 +1156,8 @@ consuming existing covariant-derivative curvature and torsion APIs and translati
 conventions. These include the dual and tensor-connection exercises as specializations of
 B3 rather than new connection objects.
 
-*Needs:* 4.1–4.3; the connected components of the base; SmoothBundlesConnections B3's
-covariant-derivative curvature and torsion.
+*Needs:* 4.1–4.3; the connected components of the base; SmoothBundlesConnections Layers 3–4's
+induced covariant derivatives and their curvature; Mathlib's `CovariantDerivative.torsion`.
 
 **Checks.**
 
@@ -1061,7 +1202,8 @@ tensor product, with the trivial line as unit and the dual as inverse, and with
 pullback homomorphisms f*:Pic_hol(M)→Pic_hol(N) for holomorphic f:N→M,
 functorial in f and compatible with restriction to open subsets. Construct the
 frame 𝒪×-torsor and its inverse by gluing trivial lines, including the actual
-overlap cocycles, coboundary changes of frames and refinement maps, in the frame
+overlap cocycles and coboundary changes of frames, with a refinement of frame covers acting on
+cocycles by Tau Ceti's `TauCeti.CategoryTheory.cechComplexMap` (𝒪× written additively), in the frame
 convention e_j=e_i g_ij, so that g_ij carries j-coordinates to i-coordinates.
 Prove the group isomorphism Pic_hol(M)≃H¹(M,𝒪×), with tensor, dual, trivial-line
 and pullback laws (Demailly, Chapter V, (8.2), p. 264, is the smooth statement;
@@ -1102,9 +1244,10 @@ of `0→ℤ→C⁰_ℂ→C⁰_ℂ×→1` and `0→ℤ→C^∞_ℂ→C^∞_ℂ×�
 nonvanishing continuous function on a chart ball has a continuous logarithm by
 Mathlib's `IsCoveringMap.existsUnique_continuousMap_lifts` for
 `Complex.isCoveringMap_exp`, and that logarithm is smooth when the function is,
-since exp is a local diffeomorphism. Both function sheaves are fine, by continuous
-partitions of unity (`PartitionOfUnity.exists_isSubordinate`) and by smooth ones, so
-K2's fine-implies-acyclic theorem gives `H^q(M;C⁰_ℂ)=H^q(M;C^∞_ℂ)=0` for q≥1
+since exp is a local diffeomorphism. Both function sheaves are soft: `C⁰_ℂ` by continuous
+partitions of unity (`PartitionOfUnity.exists_isSubordinate`), and `C^∞_ℂ` as a module over the
+smooth real functions; so SmoothBundlesConnections B6.1's acyclicity of soft sheaves gives
+`H^q(M;C⁰_ℂ)=H^q(M;C^∞_ℂ)=0` for q≥1
 (Demailly, Chapter IV, (4.11)–(4.12), p. 204, and (4.15), p. 205). Hence both
 connecting maps `H¹(M;C^∞_ℂ×)→H²(M;ℤ)` and `H¹(M;C⁰_ℂ×)→H²(M;ℤ)` are isomorphisms.
 The inclusion `C^∞_ℂ⊂C⁰_ℂ` is a morphism of the two sequences that is the identity
@@ -1147,7 +1290,8 @@ SmoothBundlesConnections B6.1 owns the manifold good-cover/sheaf/singular compar
 SmoothBundlesConnections B6's smooth line classification and curvature comparisons through it.
 AlgebraicTopology supplies singular cochains and their coefficient exact
 sequences, not a second manifold sheaf/singular bridge. The continuous-line
-corollary additionally uses K2's fine-implies-acyclic theorem, continuous partitions of
+corollary additionally uses SmoothBundlesConnections B6.1's acyclicity of soft sheaves and its
+module form, continuous partitions of
 unity and the covering-space logarithm specified above. These are its explicit lower
 inputs. Its conditional Picard isomorphism uses supplied vanishing and does
 not assume Borel–Weil, Kodaira embedding, flag cohomology or K7's section
@@ -1164,11 +1308,12 @@ root-degree basis. SchubertGeometry S5's vanishing on Schubert
 varieties is algebraic coherent cohomology; it uses no holomorphic Picard group
 and is neither an input nor a consumer of K4.P.
 
-*Needs:* K2's local ∂̄/Dolbeault resolution, Čech/derived comparison and
-fine-implies-acyclic theorem; K3's function sheaf; K4's line bundles;
-SmoothBundlesConnections B6.1–B6.3; AlgebraicTopology's singular cochains;
+*Needs:* K2's local ∂̄/Dolbeault resolution and Čech/derived comparison; K3's function sheaf;
+K4's line bundles; SmoothBundlesConnections B6.1–B6.3, with B6.1's acyclicity of soft sheaves and
+its module form; AlgebraicTopology's singular cochains;
 Mathlib `Sheaf.H.δ`, `Additive`, `PartitionOfUnity.exists_isSubordinate`,
-`Complex.isCoveringMap_exp` and `IsCoveringMap.existsUnique_continuousMap_lifts`.
+`Complex.isCoveringMap_exp` and `IsCoveringMap.existsUnique_continuousMap_lifts`; Tau Ceti
+`TauCeti.CategoryTheory.cechComplexMap`.
 
 **Checks.**
 
@@ -1193,7 +1338,7 @@ Mathlib `Sheaf.H.δ`, `Additive`, `PartitionOfUnity.exists_isSubordinate`,
   `H¹(ℝP²;ℤ/2)→H²(ℝP²;ℤ)` is injective (`H¹(ℝP²;ℤ)=0`); it is smoothly and continuously
   nontrivial although its real curvature class vanishes, and a de Rham-valued `c₁` would
   call it trivial.
-- The connecting maps need the fine function sheaves: on `S¹` the locally constant sheaf ℂ
+- The connecting maps need the soft function sheaves: on `S¹` the locally constant sheaf ℂ
   has `H¹=ℂ≠0`, while `C⁰_ℂ` and `C^∞_ℂ` are acyclic; and classifying complex lines on `S²`
   by `H¹(S²;ℤ/2)=0` (the real-line classification) would miss the lines `O(k)`, `k≠0`.
 
@@ -1206,10 +1351,11 @@ sequences and `F_M`.
 
 ### Dependencies
 
-ComplexManifolds Milestone 7; SmoothBundlesConnections B2–B6; Layers 1–3; 2.5's Čech/derived
-comparison and fine-implies-acyclic theorem for 4.5; AlgebraicTopology's singular cochains. None of
-these uses 4.5; 4.5's ℂP¹ normalization check uses K7.1's charts, and K7.FlatDegreeZero consumes
-4.5.
+ComplexManifolds Milestone 7; SmoothBundlesConnections B2–B6, with B6.1's acyclicity of soft
+sheaves for 4.5; Layers 1–3; 2.5's Čech/derived comparison for 4.5; AlgebraicTopology's singular
+cochains. None of
+these uses 4.5; 4.5's ℂP¹ normalization check uses K7.1's charts, 4.2a's first Check uses 7.2's
+tautological bundles and metrics, and K7.FlatDegreeZero consumes 4.5.
 
 ## Layer 5: compact Hermitian elliptic theory and Serre duality (K5)
 
@@ -1221,8 +1367,9 @@ AlgebraicTopology, Mathlib, Tau Ceti's abstract spectral theory (the Lax–Milgr
 variational eigenbasis theorems, von Neumann's self-adjointness criterion and the eigenbasis of a
 self-adjoint operator with compact resolvent, cited where they are applied below), and HopfRinow
 Layer 1's Levi-Civita connection through PseudodifferentialOperators P1.0. Its orientation line and
-density bundle precede PseudodifferentialOperators P1.0; its pointwise star is Tau Ceti's. Its distributional operator action and
-Laplace analysis then consume P1.0's operator and symbol core. It precedes the complex-manifold
+density bundle precede PseudodifferentialOperators P1.0; its pointwise star is Tau Ceti's. The
+distributional operator action on its carriers is 5.11's, and the Laplace analysis of 5.4 and 5.7
+consumes P1.0's operator and symbol core. It precedes the complex-manifold
 and holomorphic-bundle applications in K5b.
 
 Consume SmoothBundlesConnections B2's RCLike L² section construction. The
@@ -1256,7 +1403,7 @@ oriented-isometry naturality and orientation-reversal sign (`hodgeStar_neg_orien
 `koszulDifferential_hodgeStar`, `…HodgeStar.Contraction`) and the smooth transport to real
 forms on an oriented Riemannian manifold, `TauCeti.SmoothForm.hodgeStar` for DifferentialGeometry 2.1's
 `Manifold.Orientation` and the Riemannian tangent bundle with `α∧*β=⟨α,β⟩vol` and
-`**=(−1)^(kl)` pointwise (`TauCeti.Geometry.Manifold.Riemannian.HodgeStar`), are pinned.
+`**=(−1)^(kl)` pointwise (`TauCeti.Geometry.Manifold.Riemannian.HodgeStar.Basic`), are pinned.
 Construct the orientation line from the sign-of-determinant tangent-frame
 transition cocycle, identifying its square with the trivial line and its
 oriented trivializations with DifferentialGeometry's orientations. Without orientation the
@@ -1306,9 +1453,7 @@ Consume Mathlib `TestFunction Ω F ⊤`, its LF topology and
 Build frame/chart/restriction/gluing comparisons with native real-test
 F-valued distributions. For 𝕜=ℂ, complex-linearly extend real tests; prove
 compatibility with `TemperedDistribution`'s complex-test convention.
-After PseudodifferentialOperators P1.0's differential-operator and density-transpose core, construct
-the action of differential operators on distributions by the
-bilinear transpose on E*⊗density tests. Prove compactly supported
+Prove compactly supported
 Euclidean distributions extend uniquely to tempered distributions after
 cutoff, with the explicit test-pairing and cutoff-independence on their
 support. Prove finite derivative order on each fixed compact support.
@@ -1316,8 +1461,7 @@ support. Prove finite derivative order on each fixed compact support.
 *Needs:* DifferentialGeometry 0.3, 5.5's `RoughDensity` and 12.4; SmoothBundlesConnections
 B2.2–B2.4; Tau Ceti's pointwise Hodge star (`TauCeti.Analysis.InnerProductSpace.HodgeStar.Basic`)
 and Riemannian volume (`TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Volume`); Mathlib's
-`TestFunction`, `Distribution` and `TemperedDistribution`; PseudodifferentialOperators P1.0 for the
-operator action.
+`TestFunction`, `Distribution` and `TemperedDistribution`.
 
 ### 5.2 Distribution local structure (K5a.DistributionLocalStructure)
 
@@ -1643,7 +1787,8 @@ real de Rham instantiation on this shared API.
 *Needs:* 5.1–5.3; PDE §1.3 (A3); Mathlib's `BesselPotentialSpace`,
 `TemperedDistribution.MemSobolev`, `fourierMultiplierCLM` and
 `Complex.HadamardThreeLines.norm_le_interp_of_mem_verticalClosedStrip'`; PseudodifferentialOperators
-P1.0's operator and symbol core; SmoothBundlesConnections B2–B4.
+P1.0's operator and symbol core; 5.11's distributional action for agreement on distributions;
+SmoothBundlesConnections Layers 2–4.
 
 ### 5.5 Complex-coefficient integration and de Rham cohomology (K5a)
 
@@ -1839,12 +1984,13 @@ the realification adapter and smoothness are owned here. Apply the same construc
 additional estimates.
 
 The codifferential on real forms is Tau Ceti's `TauCeti.SmoothForm.codifferential`
-(`TauCeti.Geometry.Manifold.Riemannian.Codifferential`), `d*=(−1)^(m(k+1)+1)*d*` on k-forms of
+(`TauCeti.Geometry.Manifold.Riemannian.Codifferential.Basic`), `d*=(−1)^(m(k+1)+1)*d*` on k-forms of
 an oriented Riemannian m-manifold, with `d*d*=0` (`codifferential_codifferential`),
 independence of the orientation (`codifferential_neg_orientation`), Green's formula
 `d(α∧*β)=⟨dα,β⟩vol−⟨α,d*β⟩vol` (`mextDeriv_wedge_hodgeStar`) and formal adjointness
 `∫⟨dα,β⟩vol=∫⟨α,d*β⟩vol` on a boundaryless Hausdorff σ-compact manifold when one of the two
-forms has compact support (`integralTopForm_inner_mextDeriv_eq_inner_codifferential`). Prove
+forms has compact support (`integralTopForm_inner_mextDeriv_eq_inner_codifferential`). Both
+Green-formula lemmas are in `TauCeti.Geometry.Manifold.Riemannian.Codifferential.Green`. Prove
 that this `d*` is the L² adjoint of `d` in B2's L² sections and define the nonnegative Hodge
 Laplacian `Δ=d*d+dd*`, `σ_F(Δ_d)=|ξ|²_g Id`. Prove its self-adjoint realization with
 domain H² and compact resolvent by the shared estimates/weak-domain
@@ -1867,9 +2013,9 @@ Own `*Δ_d=Δ_d*` on real forms of an oriented m-manifold, from the pinned sign 
 P1.1, RiemannianGeometry R7.4 and K5b consume this identity and that sign.
 
 *Needs:* PseudodifferentialOperators P1.0; HopfRinow Layer 1's Levi-Civita connection; 5.4's Sobolev
-scale; Tau Ceti's variational and compact-resolvent spectral theory
+scale; 5.11's distributional action; Tau Ceti's variational and compact-resolvent spectral theory
 (`TauCeti.Analysis.InnerProductSpace.Variational.Spectrum`, `LinearPMap.HasCompactResolvent`) and
-codifferential (`TauCeti.Geometry.Manifold.Riemannian.Codifferential`); DifferentialGeometry 8.5.
+codifferential (`TauCeti.Geometry.Manifold.Riemannian.Codifferential.Basic`); DifferentialGeometry 8.5.
 
 **Checks.**
 
@@ -1965,7 +2111,7 @@ where appropriate. None of these finite-component estimates supplies a
 uniform rank, shift or analytic constant for an arbitrary noncompact base;
 K4 retains its unbounded-rank componentwise scope there.
 
-*Needs:* 5.1–5.7 on each component; 4.4's componentwise assembly for the holomorphic input.
+*Needs:* 5.1–5.7 and 5.11 on each component; 4.4's componentwise assembly for the holomorphic input.
 
 **Checks.**
 
@@ -2102,6 +2248,15 @@ bundle; DifferentialGeometry 5's `integralTopForm`.
 - Complex-linear versus conjugate-linear star: on ℂ, `*dz` is a multiple of `dz` (type
   `(n−q,n−p)=(1,0)`), while `barStar dz` is a multiple of `dz̄` (type `(n−p,n−q)=(0,1)`).
 
+### 5.11 Differential operators on bundle distributions (K5a.DistributionalAction)
+
+After PseudodifferentialOperators P1.0's differential-operator and density-transpose core, construct
+the action of differential operators on 5.1's distributions by the
+bilinear transpose on E*⊗density tests.
+
+*Needs:* 5.1's test and distribution carriers and density bundle; PseudodifferentialOperators
+P1.0's differential operators and bilinear density transpose.
+
 ### Examples
 
 The orientation and density lines of `ℝP²`; the delta and its derivatives on ℝ; the flat torus
@@ -2116,9 +2271,9 @@ pointwise star, abstract spectral theory and codifferential; HopfRinow Layer 1 t
 PseudodifferentialOperators P1.0. 5.1's orientation line and density bundle use
 DifferentialGeometry, SmoothBundlesConnections B2 and Tau Ceti's pointwise star independently of
 P1.0 and Layers 1–4, and P1.0 consumes that density bundle; 5.1's test and distribution carriers and
-5.3 use chart/frame analysis and SmoothBundlesConnections B3–B4, independently of P1.0; the operator
-action, 5.4 and 5.7 consume P1.0. 5.6 follows 5.5 and GlobalHolomorphicFunctions Layer 7.2. 5.8
-follows 5.1–5.7 and 4.4 and
+5.3 use chart/frame analysis and SmoothBundlesConnections B3–B4, independently of P1.0; 5.11's
+operator action on those carriers, 5.4 and 5.7 consume P1.0, and 5.4 and 5.7 consume 5.11. 5.6
+follows 5.5 and GlobalHolomorphicFunctions Layer 7.2. 5.8 follows 5.1–5.7, 5.11 and 4.4 and
 feeds 5.10. 5.9–5.10 use Layers 1, 2 and 4. PseudodifferentialOperators P1.1 and P2 onward consume
 this layer's analysis.
 
@@ -2199,8 +2354,8 @@ Chapter VII, (1.1) with τ=0, p. 329), the Akizuki–Nakano identity
 Bochner–Kodaira–Nakano identity on compactly supported smooth forms. On `(n,k)`
 forms, for any Hermitian ω, prove the pointwise curvature lower bound: if
 `iΘ(E)≥aω⊗Id_E` in Nakano sense, then `[iΘ(E),Λ]≥ka Id` for `k≥1`, with the
-corresponding pointwise bounds for scalar weight curvature. Define Nakano positivity
-by its Hermitian form on `T^(1,0)M⊗E`; prove the contraction/eigenvalue calculation
+corresponding pointwise bounds for scalar weight curvature. Nakano positivity is that of 4.2a's
+Hermitian form on `T^(1,0)M⊗E`; prove the contraction/eigenvalue calculation
 in a unitary frame. This local layer consumes K1/K2 type calculus, K4 Chern
 connections, and K5a's local formal-adjoint comparison. It uses no compact Hodge
 theorem, analytic-set triangulation or RealAnalyticGeometry R5. RealAnalyticGeometry
@@ -2558,7 +2713,7 @@ they differ by a unit scalar). Its charts `affineChart k` read the homogeneous r
 `ratio k (k.succAbove j)` on `affineOpen k={v_k≠0}`, with inverse `affineParam k` inserting the
 coordinate one (`TauCeti.Topology.ComplexProjectiveSpace.Charts`); they form `instChartedSpace`
 with model `Fin n → ℂ`, and `instIsManifold r` holds for every `r` including ω
-(`TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace`). These are the coordinate
+(`TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Basic`). These are the coordinate
 conventions above. Own the comparison of the two models, which neither pin has: through the
 identification of `Fin (n+1) → ℂ` with `EuclideanSpace ℂ (Fin (n+1))`, the map
 `[v]↦[v/‖v‖]` from `Projectivization ℂ (Fin (n+1) → ℂ)` to `TauCeti.ComplexProjectiveSpace n`
@@ -2610,7 +2765,7 @@ comparison (`TauCeti.Topology.Algebra.Projectivization`,
 `TauCeti.Geometry.Manifold.Instances.OnePoint.Projectivization`), whose proofs 7.1 repeats on
 Mathlib's instance; its sphere-quotient model with its instances, charts and manifold structure
 (`TauCeti.Topology.ComplexProjectiveSpace.Basic`, `TauCeti.Topology.ComplexProjectiveSpace.Charts`,
-`TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace`), and its Euler characteristic
+`TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Basic`), and its Euler characteristic
 `TauCeti.eulerChar_complexProjectiveSpace` with `Homeomorph.finiteCWType` and
 `Homeomorph.eulerChar_eq`.
 
@@ -3390,9 +3545,11 @@ This roadmap owns, by layer:
   field, Noetherianity, regularity, Krull dimension and factoriality of the local rings, local
   parametrization, Rückert's Nullstellensatz, Oka and Cartan coherence in primitive local form,
   reduced analytic subsets with their regular and singular loci and the finite regular-piece
-  partition, and the Riemann and Hartogs extension theorems.
+  partition, the Riemann and Hartogs extension theorems, and the extension of `∂̄`-equations with
+  `L²_loc` solutions across nowhere-dense analytic subsets.
 - **Layer 4 (K4):** holomorphic sections and the section/reconstruction equivalence, Chern
-  connections, Koszul–Malgrange, holomorphic connections and local systems, the componentwise
+  connections, Koszul–Malgrange, holomorphic sub-bundles and quotient bundles with their induced and
+  quotient metrics and curvature, holomorphic connections and local systems, the componentwise
   finite-rank assembly, and (K4.P) the unit sheaf, `Pic_hol`, the holomorphic exponential
   sequence, the conditional `c₁` isomorphism and the smooth/continuous line comparison F_M on every
   complex manifold.
@@ -3441,7 +3598,9 @@ It leaves to named roadmaps and to the pins:
 - SmoothBundlesConnections: real smooth bundles with complex structure, tensor, dual, Hom and
   complexification, Hermitian fibre metrics and square-integrable sections, connections,
   curvature, parallel transport and their principal-bundle comparisons; its B6.1 owns the manifold
-  good-cover/sheaf/singular comparison, B6.2 the circle-bundle classification by `H²(M;ℤ)`,
+  good-cover/sheaf/singular comparison and the acyclicity of soft sheaves on paracompact Hausdorff
+  spaces with the softness of sheaves of modules over the smooth functions (consumed in 2.5 and
+  K4.P), B6.2 the circle-bundle classification by `H²(M;ℤ)`,
   which B2's associated-bundle comparison turns into the smooth complex-line classification
   consumed in K4.P, and B6.3 the rank-one Chern–Weil comparison of the real first Chern class
   with the curvature class, consumed in K4.P and in 7.3's comparison of the hyperplane class with
@@ -3551,6 +3710,32 @@ them.
   sequence of a filtered cochain complex `CochainComplex.spectralSequence` with its first page,
   finite-filtration convergence, naturality and comparison theorem; K8 owns only its Frölicher and
   base-degree filtration adapters (Layers 6–8).
+- Čech complexes (`TauCeti/CategoryTheory/Sites/SheafCohomology/Cech/Basic.lean` and
+  `Cech/Colimit.lean`): the map of Čech complexes induced by a morphism of families
+  `TauCeti.CategoryTheory.cechComplexMap`, the homotopy between the maps of two such morphisms
+  `TauCeti.CategoryTheory.cechComplexMapHomotopy` with their equality on cohomology
+  `TauCeti.CategoryTheory.cechComplexHomologyMap_eq`, and the Čech cohomology over a system of
+  families indexed by a preorder, `TauCeti.CategoryTheory.cechCohomologyDiagram` with its colimit
+  `TauCeti.CategoryTheory.cechCohomology`; they hold for every presheaf with values in a
+  preadditive category with products (with homology for the last three, and with colimits
+  indexed by the preorder for the colimit), with no sheaf condition and no hypothesis on the
+  space, and are consumed in 2.5 and K4.P.
+- Čech cohomology results (`Cech/LongExactSequence.lean` and `Cech/ModuleCat.lean` in the same
+  directory, `TauCeti/Topology/Sheaves/Leray/Basic.lean` and `TauCeti/Topology/Sheaves/Cech/LocallyZero.lean`):
+  the connecting map `TauCeti.CategoryTheory.cechCohomologyδ` of the cover colimit with
+  `TauCeti.CategoryTheory.cechCohomology_exact₁`, `TauCeti.CategoryTheory.cechCohomology_exact₂`
+  and `TauCeti.CategoryTheory.cechCohomology_exact₃`, the long exact sequence for an abelian target
+  with products, a coefficient sequence whose Čech complexes are short exact on every family of the system and
+  exact colimits of the preorder's shape; the vanishing of the colimit of a presheaf of modules once
+  every class of every family dies on a finer family,
+  `TauCeti.CategoryTheory.isZero_cechCohomology_obj_of_forall_exists_homologyMap_eq_zero`; Leray's
+  theorem `TauCeti.Topology.homologyCechComplexIsoH` for a finite open cover on whose nonempty
+  finite intersections the abelian sheaf has no cohomology in positive degrees; and
+  `TauCeti.Topology.exists_cechComplexMap_f_eq_zero_of_locally_eq_zero`, which kills every Čech
+  cochain of a locally zero presheaf of modules with zero sections on the empty set by a refinement,
+  on a compact normal space. The first two are consumed in 2.5, whose Leray comparison and
+  paracompact shrinking extend the last two to arbitrary open covers and to paracompact Hausdorff
+  manifolds.
 - Examples: the affine atlas and the Riemann-sphere diffeomorphism
   `OnePoint.diffeomorphProjectivization`
   (`TauCeti.Topology.Algebra.Projectivization`, `TauCeti.Geometry.Manifold.Instances.Projectivization`,
@@ -3610,7 +3795,9 @@ B1 (principal bundles, for K8's torus bundles), B2 (associated bundles, complexi
 RCLike square-integrable sections and B2.2's continuous fibre metrics h with
 `h.inner x : E x →L⋆[𝕜] E x →L[𝕜] 𝕜`), B3–B4 (connections, curvature, gauge), B5 (parallel
 transport and holonomy) and B6.1–B6.3 (the manifold sheaf/singular comparison, the circle-bundle
-classification and the rank-one Chern–Weil comparison).
+classification and the rank-one Chern–Weil comparison), including B6.1's acyclicity of soft
+sheaves on paracompact Hausdorff spaces and softness of every sheaf of modules over the smooth
+real functions.
 
 ### From TauCetiRoadmap.PDE
 
@@ -3675,9 +3862,25 @@ connection, through P1.0) and HodgeStructures (linear Hodge structures).
   the flat Kähler metrics of complex tori; Chapter VI, (6.4)–(6.6), pp. 305–306, for the Kähler
   identities and `Δ_d=2Δ_∂=2Δ_∂̄`, (6.8), pp. 306–307, and (6.15), p. 309, for their torsion terms on
   non-Kähler Hermitian manifolds, and Chapter VII, (1.1)–(1.3), pp. 329–330, for the twisted identities
-  and the Akizuki–Nakano identity of K6.0.
+  and the Akizuki–Nakano identity of K6.0; Chapter V, §14, p. 273, Th. 14.3 and 14.5 and
+  (14.6)–(14.7), pp. 273–275, for the induced and quotient metrics of an exact sequence, the
+  second fundamental form and the curvature of sub-bundles and quotient bundles in 4.2a; Chapter VII,
+  (6.1)–(6.4) and (6.10), pp. 338–340, for the Griffiths and Nakano forms and the curvature formulas
+  of 4.2a; Chapter VIII, Lemma 7.3, pp. 382–383, for 3.5a.
+- Demailly, *Estimations L² pour l'opérateur ∂̄ d'un fibré vectoriel holomorphe semi-positif
+  au-dessus d'une variété kählérienne complète*, Ann. Sci. École Norm. Sup. (4) 15 (1982), 457–511,
+  Lemme 6.9, pp. 485–486, for 3.5a.
+- Skoda, *Application des techniques L² à la théorie des idéaux d'une algèbre de fonctions
+  holomorphes avec poids*, Ann. Sci. École Norm. Sup. (4) 5 (1972), 545–579, Lemme 2, p. 560, for
+  the function statement of 3.5a for a hypersurface.
 - Koszul and Malgrange, *Sur certaines structures fibrées complexes*, Arch. Math. 9 (1958),
   102–109, for the holomorphic structure defined by an integrable `(0,1)` connection in 4.2.
+- Griffiths, *Hermitian differential geometry, Chern classes, and positive vector bundles*, in
+  *Global Analysis. Papers in Honor of K. Kodaira* (D. C. Spencer and S. Iyanaga, eds.), University
+  of Tokyo Press and Princeton University Press, 1969, 185–251, for the notion of Griffiths positivity in
+  4.2a, which Demailly, Chapter VII, Definition (6.4), credits to it.
+- Griffiths, *Periods of integrals on algebraic manifolds III*, Publ. Math. IHÉS 38 (1970),
+  125–180, §4, Lemmas 4.3, 4.5, 4.13 and 4.14, pp. 137–139, and Theorem 5.2, p. 139, for 4.2a.
 - Webster, *A new proof of the Newlander–Nirenberg theorem*, Math. Z. 201 (1989), 303–316, for the convex-domain homotopy and rapidly converging iteration route.
 - [Rainer, *Advanced Complex Analysis*, lecture notes, Universität Wien](https://www.mat.univie.ac.at/~armin/lect/advanced_complex_analysis.pdf),
   Theorem 12.2, p. 31, for the scalar `∂̄` solver on a domain, the parameter-free case of the

@@ -39,8 +39,11 @@ DifferentialGeometry, ComplexKahlerGeometry, AlgebraicTopology,
 GeometricTopology, GeometricCurrents, CharacteristicClasses,
 FuchsianOrbifolds, LieGroups, HopfRinow, RiemannianGeometry, PDE,
 PseudoholomorphicCurveAnalysis,
-SelfAdjointSpectralTheory, DGAInfinity and CombinatorialHeegaardFloer, each
-cited by section where it is used. Nothing is taken from CalibratedGeometry
+SelfAdjointSpectralTheory, DGAInfinity, CombinatorialHeegaardFloer and
+CerfTheory, each cited by section where it is used. CerfTheory owns the
+one-parameter Cerf theorem on closed manifolds, birth–death genericity and
+the family normal form at a birth–death point (its §§2.2 and 2.5); M.5 owns
+the continuation maps and the Morse chain changes at the Cerf events. Nothing is taken from CalibratedGeometry
 or from SmoothBundlesConnections: the integral-chain comparison of M.4 runs
 through GeometricCurrents G3's integral-current homology isomorphism, the
 smooth-family primitive of F2.1 is built from ComplexKahlerGeometry K5a's
@@ -53,7 +56,7 @@ submanifolds belong to CalibratedGeometry; smooth good covers with their
 input to a target here.
 DGFloer, MorseNovikov, AnalyticStableMaps, ComplexCurveModuli,
 ConvexityToric, CotangentLagrangian, HamiltonianReduction,
-HamiltonianSystems, HamiltonianFloerOperations, FukayaTheory and the
+HamiltonianFloerOperations, FukayaTheory and the
 gauge-theoretic roadmaps consume this roadmap and supply nothing to it; the
 finite-filtration adapter of M.8 and the local return germ of F0.6 are
 constructed here to precede the trajectory applications. DGFloer Layer 1
@@ -122,6 +125,10 @@ Lane F5 (F5.k is §7.k) and Layer 8 holds the reconciliations R1–R3
 
 ### From Tau Ceti
 
+- **Symplectic normal forms and sphere automorphisms:** flat Darboux
+  `TauCeti.exists_diffeomorph_eventually_compContinuousLinearMap_fderiv_eq`
+  (F2.1 transfers it through charts) and sharp triple transitivity
+  `OnePoint.existsUnique_psl_smul_zero_one_infty_eq` (F2.6a at K=ℂ).
 - **Sard and nonlinear Fredholm maps:** consume Tau Ceti's
   `ContDiff.addHaar_image_criticalPoints_eq_zero`, `Fredholm.NormalForm`,
   `Fredholm.Proper`, `isMeagre_image_criticalPoints_of_isFredholm`,
@@ -172,6 +179,13 @@ with DifferentialGeometry 8.5's de Rham cohomology, the sign law
 Green-operator Sobolev bound in F2.1 from this estimate on the harmonic complement; Layer 1's Hodge-Laplacian target and F2.1's primitive
 selector use them.
 
+### From TauCetiRoadmap.CerfTheory
+
+§2.2 (the family normal form `c(t)+x₁³+σ(t)x₁+Q_k(x′)` at a birth–death
+point, with its conversion to the halved normalization of M.5) and §2.5 on
+closed manifolds (birth–death genericity for paths fixed in endpoint germs
+with Morse ends, generic approximation and joining), for M.5.
+
 ## How to read the build
 
 F0.S supplies sharp finite-dimensional Sard before F0.0's Fredholm reduction.
@@ -203,7 +217,9 @@ ordinary splitting theory; neither supplier asserts these smooth identifications
 The analytic foundation is PDE/domain Sobolev theory and F1's linear estimates,
 then F0's nonlinear sections and genericity. M.0a's local dynamics and λ-lemma
 precede F0.4, the sole owner of metric existence/genericity. M.0b consumes
-that theorem; comparison with arbitrary Morse–Smale metrics is in M.5. Ordinary M.1–M.5 then precede Bott
+that theorem; comparison with arbitrary Morse–Smale metrics is in M.5. M.0c's Euclidean function-perturbation genericity
+consumes only Tau Ceti's native Euclidean Morse–Smale, perturbation and Sard
+modules and F0.S, independently of F0.4. Ordinary M.1–M.5 then precede Bott
 M.6's conditional trajectory/normal-bundle constructions then precede
 F0.7's Bott genericity, which precedes M.7 gluing/complex/continuation and
 M.8–M.10 comparisons. F0.5 follows F1's surface estimates and precedes
@@ -296,6 +312,98 @@ smooth automatically.
 - The metric 2(dx²+dy²) gives rates ±1 and therefore fails the prescribed Euclidean-germ condition, despite agreeing in index.
 
 *Needs:* F0.4's smooth relative Morse–Smale residual theorem; MorseTheory M1's normalized charts; M.0a's local dynamics; Wehrheim, Definition 1.1 and Theorem 2.6(iv) (source).
+
+### 1.0c Euclidean Morse–Smale genericity by function perturbation (M.0c)
+
+Work on a finite-dimensional real inner product space E with a C^r
+function f whose gradient is globally Lipschitz, whose critical points are
+nondegenerate and whose sublevel sets {f≤c} are compact. These are the
+trapping hypotheses of the compact-band versions above; they make the
+negative-gradient flow global and the critical set finite in each band.
+Consume Tau Ceti's `TauCeti.IsMorseSmale f hf`; finite families
+`h : ι → E → ℝ` with `TauCeti.IsAdmissiblePerturbation f (h i)` for each i
+(C², compact support, support disjoint from the critical set); the perturbed
+function `TauCeti.perturb f h s = f + Σᵢ sᵢhᵢ` with its perturbed flow,
+jointly C^(r−1) for C^r data (`TauCeti.contDiff_perturbedFlow_of_contDiff`);
+the global stable and unstable charts (`Morse/GlobalChart.lean`); and
+universal transversality (`Morse/MorseSmale/Surjective.lean`).
+Perturb the function, not the metric; this theorem is independent of
+F0.4. The route is Smale's slab-by-slab induction (Audin–Damian,
+*Théorie de Morse et homologie de Floer*, Théorème 2.2.5, pp. 37–38,
+and Lemme 2.2.8, p. 38), which perturbs a pseudo-gradient field in the
+slab f⁻¹([α_j+ε,α_j+2ε]) above each critical value α_j; here the
+perturbation is of the function, and each slab step is a Sard argument
+on a finite-dimensional parameter.
+
+Prove three results, with the index difference truncated at0 in ℕ.
+
+- **Single pair on a slab.** Let p≠q be critical points, c₁<c₂ regular
+  values with no critical value in [c₁,c₂], C a compact subset of
+  W^u(p)∩{f=c₂}, and h a family of C^r admissible functions, each with
+  support in f⁻¹((c₁,c₂)), with r≥max(ind p−ind q,0)+2. Suppose every
+  trajectory of W^u(p)∩W^s(q) passes through C; that for a fixed time T,
+  f<c₁ on φ_T(C); and that at every x∈C the parameter derivatives of
+  s↦φ^(f_s)_T(x) at s=0, together with dφ_T(T_x(W^u(p)∩{f=c₂})), span E,
+  so that the universal map (s,x)↦φ^(f_s)_T(x) is a submersion along
+  {0}×C. No compactness of {x∈C : φ_T(x)∈W^s(q)} is needed, so
+  trajectories that break at an intermediate critical point are allowed.
+  Then for some ε>0 and almost every s with ‖s‖<ε,
+  W^u(p) and W^s(q) of f_s are transverse at every point of
+  φ^(f_s)_T(C). Since the supports lie in the open slab,
+  `TauCeti.mem_unstableSet_perturb_iff` and
+  `TauCeti.mem_stableSet_perturb_iff` give C⊂W^u(p) for f_s and
+  W^s(q)∩{f<c₁} the same for f and f_s. By compactness of C, the
+  universal map stays a submersion with values in {f<c₁} for ‖s‖<ε, so
+  it is transverse to the submanifold W^s(q) (closed or not), and the
+  universal space {(s,x) : x∈C, φ^(f_s)_T(x)∈W^s(q)} is a manifold. Apply
+  sharp finite-dimensional Sard to its projection to the parameter, whose
+  fiber dimension is ind p−ind q−1. This is the mirror of Audin–Damian's
+  Lemme 2.2.8, which perturbs in a slab above a critical value to make the
+  stable sphere transverse to every unstable manifold at once.
+- **All pairs.** If r≥dim E+2 and f has finitely many critical points,
+  there is an admissible C^r family h such that, for some ε>0 and almost
+  every s with ‖s‖<ε, f_s has the same critical points as f and is
+  Morse–Smale. Without finiteness, prove the band form: for each c there
+  are an admissible C^r family h and ε>0 such that, for almost every
+  s with ‖s‖<ε, W^u(p) and W^s(q) of f_s are transverse for all
+  critical points p,q in {f≤c}. Order the critical values, apply the
+  single-pair step in a slab just below each of them, and use that a
+  perturbation supported above f(p) leaves W^u(p) unchanged and that
+  transversality along compact pieces is open in s. This mirrors the
+  source's induction: it works in the slabs below the critical values and
+  moves W^u(p), with C the compact sphere W^u(p)∩{f=c₂} just below f(p),
+  where the source works in the slabs above them and moves W^s.
+- **Corollary.** Every C^∞ function f as above with finitely many critical
+  points has, in every neighbourhood of 0 in the C^∞ topology of
+  compactly supported functions, a perturbation g with f+g Morse–Smale.
+
+**Checks.**
+
+- For f=x²−y² on ℝ², −∇f=(−2x,2y); at p=q=0, W^s is the x-axis and W^u
+  the y-axis, which span ℝ². This is the case p=q of `IsMorseSmale`.
+- Two different saddles p,q in ℝ² have ind p=ind q=1. Along a connecting
+  trajectory both W^u(p) and W^s(q) are curves containing the flow
+  direction, so their tangent lines coincide and do not span ℝ²; a
+  Morse–Smale f on ℝ² has no saddle–saddle trajectory. The threshold for
+  this pair is r≥max(0,0)+2=2.
+- For ind p=0 and ind q=1 the threshold is max(−1,0)+2=2, not
+  −1+2=1: the perturbed flow and its parameter derivative need C².
+- Finiteness is needed in the all-pairs form. On ℝ² let f=|x|²/2 off the
+  balls B(4ⁱe₁,4ⁱ/10), i≥1, and f=4²ⁱk(x/4ⁱ) inside them, for a Morse
+  function k>0 on B(e₁,1/10), equal to |y|²/2 near its boundary, even in
+  the second coordinate, with a saddle–saddle trajectory on the first axis.
+  The Hessian is bounded and the sublevels are compact, but every
+  compactly supported perturbation misses some ball, so f+g is never
+  Morse–Smale; the band form holds, since {f≤c} meets finitely many balls.
+- On an infinite-dimensional Hilbert space a continuous compactly
+  supported function is0
+  (`HasCompactSupport.eq_zero_or_finiteDimensional`), so every admissible
+  family is trivial there; the finite-dimensional hypothesis is essential.
+
+*Needs:* Tau Ceti's `Analysis/Calculus/Morse/MorseSmale/{Basic,Perturbation,Surjective}.lean`,
+`Analysis/Calculus/Morse/{CompactSublevel,GlobalChart}.lean` (with `morseIndex`) and
+`Analysis/Calculus/Sard/`; F0.S's sharp finite-dimensional Sard; Audin–Damian,
+Théorème 2.2.5 and Lemme 2.2.8 (source).
 
 ### 1.1 Parametrized and unparametrized trajectories (M.1)
 
@@ -405,7 +513,7 @@ The geometric route is Hutchings,
 Theorem 3.1 and Proposition 3.2, pp. 13–14. Smooth compactified evaluation
 is a proof target here under M.0b's local-model hypotheses; the source's
 footnote 13 does not establish it for arbitrary original metrics. Consume
-[GeometricCurrents G1–G4a](../GeometricCurrents/README.md)'s integral carriers,
+[GeometricCurrents G1–G3a and G4a](../GeometricCurrents/README.md)'s integral carriers,
 boundary/pushforward, transverse pullback, dimension-drop and homology
 comparison, and G3's isomorphism between integral-current homology and
 singular homology with integral coefficients, which carries the integral
@@ -462,7 +570,7 @@ the f-vector alone is not the compactification theorem.
 - The vertex-truncated square has eight edges and eight vertices, so its boundary has Euler characteristic 8−8=0, whereas the untruncated square has only four of each and misses the break faces.
 - The three-dimensional quartic model has V−E+F=48−72+(6+12+8)=2; its boundary is a sphere, and counting only six original faces gives −18.
 
-*Needs:* M.3's complex; GeometricCurrents G1–G4a (G3's integral homology comparison); MorseTheory M2's homotopy CW tower; Mathlib's singular homology; M.0b's local models for the smooth compactified evaluation.
+*Needs:* M.3's complex; GeometricCurrents G1–G3a and G4a (G3's integral homology comparison); MorseTheory M2's homotopy CW tower; Mathlib's singular homology; M.0b's local models for the smooth compactified evaluation.
 
 ### 1.5 Continuation and ordinary Cerf families (M.5)
 
@@ -529,15 +637,18 @@ These examples use the positive-field construction; compare them with the
 large-constant product realization through the stated M.5 comparison.
 
 Give the birth/death and handle-slide chain changes and their comparison
-with these continuation maps. Own the ordinary one-parameter Cerf theorem
-here. Construct relative transversality for partial spatial jets through
-order3 of smooth families f_t, fixed in endpoint germs, using localized
-polynomial perturbations, finite-dimensional Sard and compact exhaustion
-of jet charts. Prove a residual set has only isolated A₂ degeneracies:
-`d_xf_t=0`, spatial Hessian corank1, and for a kernel vector v≠0,
-`D_x³ f_t(v,v,v)≠0` and `∂_t(d_xf_t)(v)≠0`. Exclude the higher-corank
-and higher-degeneracy strata by their codimensions, and prove the
-parameterized normal form. This produces birth/death folds with
+with these continuation maps. The ordinary one-parameter Cerf theorem is
+consumed from CerfTheory, in its form on closed manifolds (CerfTheory §2.5,
+closed manifolds): for smooth families f_t fixed in endpoint germs with
+Morse ends, birth–death genericity gives, densely, families whose only
+degeneracies are isolated A₂ points: `d_xf_t=0`, spatial Hessian corank1,
+and for a kernel vector v≠0, `D_x³ f_t(v,v,v)≠0` and `∂_t(d_xf_t)(v)≠0`;
+generic approximation and joining give the excellent-ended generic paths.
+CerfTheory §2.2's family normal form `c(t)+x₁³+σ(t)x₁+Q_k(x′)` with
+`σ(t₀)=0`, `σ′(t₀)≠0`, after a reparametrization of t near t₀ making σ
+linear, a positive rescaling of x₁ and of the quadratic coordinates by√2
+and subtraction of c(t) (CerfTheory §Conventions 7), gives the
+birth/death folds with
 local potential `x₁³/3±(t−t₀)x₁−Σ_(j=2)^i x_j²/2+Σ_(j>i)x_j²/2`;
 full function/metric or horizontal-lift variation gives transverse handle
 slides. In that normal form require i≥1; its half-quadratic transverse
@@ -631,7 +742,7 @@ in these applications silently changes its base projection.
 - The small-δ path r=πρ has continuation I but critical-point tracking S, and I(1,0)=(1,0)≠(0,1)=S(1,0).
 - For the product continuation potential with constant f_t, the time eigenvalues are −C and 2C: the endpoint index shifts are 1 and 0, not two equal shifts.
 
-*Needs:* M.2's gluing; M.3's signs; M.4's singular comparison; F0.4's relative slab-potential and fixed-regular-base lift transversality theorems; M.0a's uniform λ-lemma; F0.S's finite-dimensional Sard theorem for the Cerf jet transversality.
+*Needs:* M.2's gluing; M.3's signs; M.4's singular comparison; F0.4's relative slab-potential and fixed-regular-base lift transversality theorems; M.0a's uniform λ-lemma; CerfTheory §2.2 (the family normal form at a birth–death point) and §2.5 (birth–death genericity, generic approximation and joining, on closed manifolds).
 
 ### 1.5a Relative Morse-cobordism application (M.5a)
 
@@ -1344,7 +1455,7 @@ are new targets; K5a supplies the generic closed elliptic realization.
 
 ### Dependencies
 
-MorseTheory M1–M6; DifferentialGeometry Layers 2, 3, 8 and 10; AlgebraicTopology Stages 5–6 and its local-coefficient cellular comparison; GeometricCurrents G1–G4a; ComplexKahlerGeometry K5a and K7.1–K7.2; CharacteristicClasses C2.3; Mathlib's chain complexes, singular homology and spectral-sequence carriers. Within this roadmap: F0.S, F0.0, F0.3, F0.4 and F0.7 for genericity and transversality, F1.4 for determinant lines.
+MorseTheory M1–M6; DifferentialGeometry Layers 2, 3, 8 and 10; AlgebraicTopology Stages 5–6 and its local-coefficient cellular comparison; GeometricCurrents G1–G3a and G4a; ComplexKahlerGeometry K5a and K7.1–K7.2; CharacteristicClasses C2.3; Mathlib's chain complexes, singular homology and spectral-sequence carriers. Within this roadmap: F0.S, F0.0, F0.3, F0.4 and F0.7 for genericity and transversality, F1.4 for determinant lines.
 
 ## Layer 2: the nonlinear-analysis substrate
 
@@ -2089,7 +2200,7 @@ the norms and composition estimates in the form F0/F2 use.
 - For k=1,p=3 the multiplication threshold is kp=3>2; k=1,p=2 gives 2 and does not satisfy the advertised embedding/algebra premise.
 - On the infinite cylinder, the constant section has infinite L² norm, while e^(−sqrt(1+s²)) is square-integrable; a finite-chart construction must not silently admit all constants on the ends.
 
-*Needs:* PH1, PH6.1; DifferentialGeometry Layer 0's bundle calculus.
+*Needs:* PseudoholomorphicCurveAnalysis Layer 1, PseudoholomorphicCurveAnalysis §6.1; DifferentialGeometry Layer 0's bundle calculus.
 
 ### 3.2 Interior estimates, planar operators and the similarity principle (F1.2)
 
@@ -2145,7 +2256,7 @@ These direct disc constructions use no closed-surface RR theorem.
 - In the full kernel a₀+a₁z+conj(a₁)z²+conj(a₀)z³, vanishing center and first jet force a₀=a₁=0 and hence h=0.
 - With ∂̄=(∂s+i∂t)/2, ∂̄conj z=1 and ∂̄z=0; omitting the factor 1/2 would give 2 for the first value.
 
-*Needs:* PH2.3–PH2.4, PH3, PH6.1, PH6.3, PH7.2's disc computation; Mathlib's Cauchy integral
+*Needs:* PseudoholomorphicCurveAnalysis §§2.3–2.4, PseudoholomorphicCurveAnalysis Layer 3, PseudoholomorphicCurveAnalysis §6.1, PseudoholomorphicCurveAnalysis §6.3, PseudoholomorphicCurveAnalysis §7.2's disc computation; Mathlib's Cauchy integral
 formula and one-variable complex analysis; the Hölder boundary problem and its Neumann-series
 perturbation are owned here.
 
@@ -2165,7 +2276,8 @@ Hilbert norm on D, C¹ dependence in `D→L H`, self-adjointness on D
 and limits at ±∞ in L(D,H), invertible as maps D→H. Supply
 uniform graph-norm estimates, dichotomies and adjoint-cokernel control.
 The operator `∂s−A(s)` on `W¹,²(ℝ;H)∩L²(ℝ;D)` is Fredholm with
-index `−SF(A)`; prove the actual domain/range estimate and index theorem.
+index `−SF(A)` (Robbin–Salamon, *The spectral flow and the Maslov index*,
+Theorem 4.21, with `D_A=d/dt−A(t)`); prove the actual domain/range estimate and index theorem.
 Give graph-gap transport for changes of trivialization satisfying those
 domain hypotheses, not an assertion for arbitrary discontinuous domains.
 Check A(s)=tanh(s): kernel0, cokernel span(sech(s)), index−1.
@@ -2416,7 +2528,7 @@ the moduli-space dimension and orientation applications.
 - On the disc with constant real boundary, n=1, χ=1 and μ=0 give index 1, agreeing with the real constant kernel.
 - For the boundary line e^(3iθ/2)ℝ, μ=3 and the disc index is 4, agreeing with the four real coefficients in the F1.2 kernel; using twice the native Maslov index would give 7.
 
-*Needs:* PH6–PH7; F1.2's local estimates and similarity principle; F1.3–F1.4; CharacteristicClasses C2.3 and C3.2; AlgebraicTopology Stage 7.1 and Stage 8.7; F0.0's determinant gluing.
+*Needs:* PseudoholomorphicCurveAnalysis Layers 6–7; F1.2's local estimates and similarity principle; F1.3–F1.4; CharacteristicClasses C2.3 and C3.2; AlgebraicTopology Stage 7.1 and Stage 8.7; F0.0's determinant gluing.
 
 ### Examples
 
@@ -2430,9 +2542,13 @@ PseudoholomorphicCurveAnalysis PH1–PH7, which consume PDE Lane A; Differential
 
 ## Layer 4: J-holomorphic curves
 
-McDuff–Salamon (*J-holomorphic Curves and Symplectic Topology*, 2nd ed.) as spine,
-with boundary versions from Oh, and with Floer–Hofer–Salamon's cylinder transversality
-adapted to strips:
+This layer builds the J-holomorphic analysis that the Floer strips need: symplectic and
+almost-complex foundations, local theory, compactness, transversality and gluing for
+strips (4.1–4.5), then the sphere domains, simple maps, energy, degree and
+four-dimensional curve theory of 4.6. The arrangement is this roadmap's own; each
+target cites its source (McDuff–Salamon, *J-holomorphic Curves and Symplectic Topology*,
+2nd ed., for closed curves; Oh for boundary conditions; Floer–Hofer–Salamon for
+transversality, adapted from cylinders to strips).
 
 ### 4.1 Symplectic and almost-complex foundations (F2.1)
 
@@ -2453,9 +2569,7 @@ alternating maps, whose calculus that layer builds.
 Build the shared strongly nondegenerate contraction inverse and smooth base
 dependence required here: this prerequisite is an explicit F2.1 target in
 Tau Ceti's shared symplectic API, and the Hamiltonian df case and the
-generic-form migration consume that same construction. HamiltonianSystems
-Layer 1 specializes this inverse to differentials of Hamiltonians (see
-Downstream consumers). The inverse prototypes pin
+generic-form migration consume that same construction. The inverse prototypes pin
 the transport interface. Prove their comparison
 through the generic-form migration. Its linear-equivalence
 interface acts on arbitrary covectors. For
@@ -2491,9 +2605,12 @@ Derive the smooth-parameter local primitive corollary from DG 5.4's
 homotopyOperator under radial chart contraction centred at x₀, with
 primitive vanishing at x₀, using its smooth regularity and slice naturality.
 Darboux uses the affine form path and one such
-primitive; the parameterized lemma is the interface for C4's families. Prove **Darboux** on
-finite-dimensional boundaryless manifolds using this local
-Moser lemma, shrinking the domain to guarantee flow through [0,1].
+primitive; the parameterized lemma is the interface for C4's families. Tau Ceti's
+`TauCeti.exists_diffeomorph_eventually_compContinuousLinearMap_fderiv_eq`
+(`Geometry/Symplectic/Darboux/Basic.lean`) is Darboux on an open subset of a
+finite-dimensional normed space; transfer it through charts to prove **Darboux** on
+finite-dimensional boundaryless manifolds, using this local Moser lemma only for the
+parameterized families, and shrink the domain to guarantee flow through [0,1].
 Every point has a partial diffeomorphism pulling back a constant
 nondegenerate form to ω. Consume
 `LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J`, `IsAlt.even_finrank`
@@ -2639,7 +2756,7 @@ Construct Oh's boundary-injectivity for totally real boundary separately.
 - For u₀(z)=(z,0), u₁(ζ)=(ζ²,0), the coincidence factorization is φ(ζ)=ζ², whose derivative at 0 is 0; the second branch need not be immersed.
 - The constant zero map has an entire disc of zeros and critical points, so the nonconstant hypothesis excludes it from the isolated-zero statement.
 
-*Needs:* F1.2's vector similarity principle (PH3.5) and PH5.1's elliptic regularity; F1.1's Sobolev adapters; McDuff–Salamon Lemmas 2.4.1–2.4.3 (source, by locator).
+*Needs:* F1.2's vector similarity principle (PseudoholomorphicCurveAnalysis §3.5) and PseudoholomorphicCurveAnalysis §5.1's elliptic regularity; F1.1's Sobolev adapters; McDuff–Salamon Lemmas 2.4.1–2.4.3 (source, by locator).
 
 ### 4.3 Compactness (F2.3)
 
@@ -2758,7 +2875,8 @@ jointly continuous/holomorphic Möbius action, including infinity, and its
 comparison with biholomorphic self-maps. Compare the SL/center quotient
 topology with the open determinant-nonzero locus in ℂP³. Normalize determinants
 by local square-root branches and descent; no global continuous square root
-on ℂ* is used. Prove sharp triple transitivity (`sphereAut_existsUnique_map_triple`) and
+on ℂ* is used. Sharp triple transitivity is Tau Ceti's
+`OnePoint.existsUnique_psl_smul_zero_one_infty_eq` at K=ℂ; prove
 the biholomorphism from PSL to ordered triples of distinct sphere points. For surjectivity onto all
 automorphisms, normalize infinity, use degree/local multiplicity one and
 Cauchy estimates to show the resulting entire map is affine.
@@ -2910,7 +3028,7 @@ The constructions above have the following compatibility laws.
 - The parametrization t↦(t²−1, t(t²−1)) of the nodal cubic is simple (d=1) but not injective, since t=±1 both map to the origin; its noninjective set {±1} is finite and the two branches at the node are separate Γ-classes, so simplicity is weaker than injectivity.
 - A constant sphere has no simple factor and the theorem is not applied to it; a definition applying the factorization to it would need d=0, and a definition taking B to be Crit(u) alone would miss the noncritical partner of a critical point for z↦z²(z−1) composed with a line.
 
-*Needs:* F2.2a–c; F2.3's removal of singularities; F2.6a's genus-zero identification and `PSL(2,ℂ)` action; Tau Ceti `FiniteHolomorphicMap` and `degree`; FuchsianOrbifolds Layer 5; F0.0's determinant orientation; F1.1's reparametrization regularity; Wendl Proposition 4.3 (source).
+*Needs:* §4.2; F2.3's removal of singularities; F2.6a's genus-zero identification and `PSL(2,ℂ)` action; Tau Ceti `FiniteHolomorphicMap` and `degree`; FuchsianOrbifolds Layer 5; F0.0's determinant orientation; F1.1's reparametrization regularity; Wendl Proposition 4.3 (source).
 
 ### 4.6c Energy and compactness (F2.6c)
 
@@ -3199,7 +3317,7 @@ Its total area is a. Pass ε→0 and r′→r to obtain r≤R. Product-sphere
 compactifications require their full spherical-area subgroup calculation;
 large unrelated factor areas alone do not establish the same area gap.
 
-*Needs:* F2.1's relative compatible-structure extension; F1's line
+*Needs:* F2.1's relative compatible-structure extension; Layer 3's line
 Riemann–Roch; F2.6c–d's compactness and evaluation degree; F2.2's
 holomorphic monotonicity with local multiplicity.
 
@@ -3524,7 +3642,7 @@ Hamiltonian invariance carries those allowed-family witnesses.
 - A constant strip at a generator inside {ρ<R} has energy 0 and stays there; exactness alone would also hold for constants placed arbitrarily far out in the ambient end, so fixed asymptotics matter.
 - For a subharmonic radial function with boundary and asymptotic values at most R, an interior maximum R+1 contradicts the maximum principle; a formula with the opposite Laplacian sign would not give this conclusion.
 
-*Needs:* F1–F2's local estimates, removal and fixed-domain compactness (F2.3); the Liouville-domain geometry stated here; PDE Lane C.13's maximum principle; Abouzaid–Seidel Lemma 7.2 (source).
+*Needs:* Layers 3–4's local estimates, removal and fixed-domain compactness (F2.3); the Liouville-domain geometry stated here; PDE Lane C.13's maximum principle; Abouzaid–Seidel Lemma 7.2 (source).
 
 ### 5.2 Action, energy, the strip complex and invariance (F3)
 
@@ -3869,7 +3987,7 @@ its later link-hypercube or bordered pairing theorems.
 - For a balanced sphere class with b basepoints the Maslov index is 2b: at b=1 it is 2, at b=2 it is 4.
 - The twisted differential 1+t becomes 0 at t=1, so augmentation restores two generators; it cannot be applied to quotient homology as though it were exact.
 
-*Needs:* F4.A–C; CombinatorialHeegaardFloer Lane H; F1–F2's local estimates for the bigon/rectangle count; Ozsváth–Stipsicz–Szabó Theorems 10.2–10.4 (sources).
+*Needs:* F4.A–C; CombinatorialHeegaardFloer Lane H; Layers 3–4's local estimates for the bigon/rectangle count; Ozsváth–Stipsicz–Szabó Theorems 10.2–10.4 (sources).
 
 ### 6.5 Symmetric-product geometry and the Lagrangian realization (F4.1)
 
@@ -4361,7 +4479,7 @@ The constructions above have the following compatibility laws.
   limits. Level translations change the a-coordinate, not these V-points.
 
 *Needs:* F5.0's labelled-domain, stabilization and plumbing interfaces;
-F1's weighted-end estimates and zero-mode matching; F2's local energy,
+Layer 3's weighted-end estimates and zero-mode matching; Layer 4's local energy,
 monotonicity and removal results; F4.C's admissibility for the exclusions
 in the HF count; F5.1's corrected indices, degree and boundary conditions.
 The topology and stability use domain data before the regular-count
@@ -4787,7 +4905,7 @@ theorem and its proof](https://arxiv.org/html/2111.14962v4).
 - In 𝔽₂[[U]], (1+U)(1+U+U²+⋯)=1, whereas no polynomial is an inverse of 1+U in 𝔽₂[U].
 - For the two-term acyclic pair with differential 1 and h=−1, dh+hd=−id=ip−id for i=p=0; the opposite homotopy sign gives +id over ℤ.
 
-*Needs:* F4.5's flavors, triangles and surgery maps; F5's multi-diagram hypercubes; CombinatorialHeegaardFloer Lane L; Zemke (source).
+*Needs:* F4.5's flavors, triangles and surgery maps; Layer 7's multi-diagram hypercubes; CombinatorialHeegaardFloer Lane L; Zemke (source).
 
 ### 8.3 Grid homology equals knot Floer homology (R3)
 
@@ -4854,7 +4972,6 @@ None is an input to this roadmap.
   invariant regular-current hypotheses there. **CotangentLagrangian C4**
   and **HamiltonianReduction** use relative Moser constructions;
   their specialization of F2.1 must retain the primitive and domain data.
-  **HamiltonianSystems Layer 1** specializes contraction inversion to df.
 - **HamiltonianFloerOperations H7** constructs its Morse-incidence quantum
   comparison. The ordinary constant-class endpoint is to be compared with
   M.9a's cup product, including coefficients and signs.
@@ -4930,6 +5047,9 @@ Concrete checks that rule out vacuous or mis-stated definitions:
   holomorphic discs under the perturbation of boundary conditions*, Math. Z. 222 (1996),
   505–520, by locator: generic regularity of discs with totally real boundary through
   boundary injective points (F2.4).
+- M. Audin, M. Damian, *Théorie de Morse et homologie de Floer*, EDP Sciences,
+  2010, Théorème 2.2.5, pp. 37–38, and Lemme 2.2.8, p. 38: Smale's slab-by-slab
+  route for M.0c.
 - M. Audin, M. Damian, *Morse Theory and Floer Homology*, April 23, 2013
   author draft, Proposition 2.1.5, p. 28; M. Schwarz, *Morse Homology*,
   Birkhäuser, 1993; K. Wehrheim,
@@ -4948,7 +5068,8 @@ Concrete checks that rule out vacuous or mis-stated definitions:
   [*On the local behavior of solutions of non-parabolic partial differential equations*](https://doi.org/10.2307/2372496),
   Amer. J. Math.75(1953),449–476: F2.6e's local normal-form and elliptic expansion.
 - J. Robbin, D. Salamon, *The Maslov index for paths*, Topology 32 (1993);
-  *The spectral flow and the Maslov index*, Bull. LMS 27 (1995): F1.3.
+  *The spectral flow and the Maslov index*, Bull. LMS 27 (1995), 1–33, Theorem 4.21
+  (index `D_A = −μ(A)`): F1.3.
 - T. Perutz, [arXiv:0801.0564v2](https://arxiv.org/abs/0801.0564), Proposition 1.1,
   p. 3, and Theorem 1.2, p. 4: the Lagrangian Heegaard tori and handleslides as
   Hamiltonian isotopies under the area equation (F4.1, F4.4).

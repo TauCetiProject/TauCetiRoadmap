@@ -1,0 +1,35 @@
+<!--tauceti-status:v1 {"roadmap":"SymmetricChainDecompositions","to_sha":"a6aa384582d87000366d08332f0d2562829cbe9d","ts":"2026-12-22T20:08:48Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"}],"readme_sha":"c807f7ae45afff854fa6d16e48f245773af801a18f128af4fb7527ca7035bbae","roadmap":"SymmetricChainDecompositions","to_sha":"a6aa384582d87000366d08332f0d2562829cbe9d"}-->
+# Status: SymmetricChainDecompositions
+
+This file documents the status of the SymmetricChainDecompositions roadmap up until `a6aa384` (2026-12-22T20:08:48Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** All four layers are done. That covers the abstract theory of symmetric chain decompositions, the de Bruijn–Tengbergen–Kruyswijk decomposition of products of chains, Sperner's theorem for divisors, and both bounds of Hansel's theorem on Dedekind numbers. What remains is cosmetic: the two halves of Hansel's inequality are separate theorems, and one sanity check from the README is not formalised.
+
+### Named results
+
+- **Hansel's theorem** — the number of monotone Boolean functions of `n` variables is at most `3^C(n, ⌊n/2⌋)` ([`dedekind_le_three_pow_choose`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SetFamily/Dedekind.html#TauCeti.dedekind_le_three_pow_choose)) and at least `2^C(n, ⌊n/2⌋)` ([`two_pow_choose_le_dedekind`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SetFamily/Dedekind.html#TauCeti.two_pow_choose_le_dedekind)). The lower bound holds because every subset of the middle level is an antichain.
+- **The de Bruijn–Tengbergen–Kruyswijk theorem** — the explicit hook construction is a symmetric chain decomposition of every finite product of chains `{0,…,t₁} × ⋯ × {0,…,tₙ}` ([`isSymmetricChainDecomposition_deBruijnTengbergenKruyswijk`](https://taucetiproject.org/docs/TauCeti/Order/SymmetricChainDecomposition/ProductOfChains.html#TauCeti.isSymmetricChainDecomposition_deBruijnTengbergenKruyswijk)). As a consequence, no antichain of the product is larger than its middle level ([`card_le_of_isAntichain_piFin`](https://taucetiproject.org/docs/TauCeti/Order/SymmetricChainDecomposition/ProductOfChains.html#TauCeti.card_le_of_isAntichain_piFin)).
+- **The strong Sperner property** — in any finite graded order with a symmetric chain decomposition, a family with no chain of `k + 1` elements is no larger than the `k` largest rank levels together ([`card_le_sum_of_forall_isChain`](https://taucetiproject.org/docs/TauCeti/Order/SymmetricChainDecomposition/Sperner.html#Finpartition.IsSymmetricChainDecomposition.card_le_sum_of_forall_isChain)).
+- **Sperner's theorem for divisors** — a set of divisors of `m`, none dividing another, has at most as many elements as the divisors `d` with `Ω(d) = ⌊Ω(m)/2⌋`. It holds for every `m`, including `0` ([`IsAntichain.sperner_divisors`](https://taucetiproject.org/docs/TauCeti/Order/SymmetricChainDecomposition/Divisors.html#IsAntichain.sperner_divisors)).
+- **Hansel's complement property** — if `A ⊂ B ⊂ C` are consecutive members of a chain of the Boolean decomposition, then `A ∪ (C \ B)` lies in a chain with two fewer elements ([`CovBy.card_part_booleanDecomposition_union_sdiff`](https://taucetiproject.org/docs/TauCeti/Order/SymmetricChainDecomposition/Hansel.html#CovBy.card_part_booleanDecomposition_union_sdiff)). An [explicit decomposition of the subsets of a four-element set](https://taucetiproject.org/docs/TauCeti/Examples/Order/SymmetricChainDecomposition.html#TauCeti.Examples.SymmetricChainDecomposition.exists_card_part_hanselCounterexample_union_sdiff_ne) shows that some other symmetric chain decompositions lack the property.
+
+### Notable definitions and infrastructure
+
+- **Symmetric chain decompositions** ([`Finpartition.IsSymmetricChainDecomposition`](https://taucetiproject.org/docs/TauCeti/Order/SymmetricChainDecomposition/Basic.html#Finpartition.IsSymmetricChainDecomposition)) — every Sperner-type statement in the roadmap follows from this one hypothesis. Decompositions [transport along grade-preserving order isomorphisms](https://taucetiproject.org/docs/TauCeti/Order/SymmetricChainDecomposition/Basic.html#Finpartition.IsSymmetricChainDecomposition.comap_orderIso), which is how the product-of-chains result reaches the Boolean lattice and the divisors.
+- **The hook decomposition** ([`hookDecomposition`](https://taucetiproject.org/docs/TauCeti/Order/SymmetricChainDecomposition/Hook.html#Finpartition.IsSymmetricChainDecomposition.hookDecomposition)) — it turns a symmetric chain decomposition of `α` into one of `α × {0,…,k}`. This is the inductive step of the de Bruijn–Tengbergen–Kruyswijk construction, and its explicit shape is what makes Hansel's complement property provable.
+- **Hansel's counting argument in general form** ([`natCard_monotone_bool_le_three_pow_card_parts`](https://taucetiproject.org/docs/TauCeti/Order/SymmetricChainDecomposition/Hansel.html#Finpartition.natCard_monotone_bool_le_three_pow_card_parts)) — take any partition of a finite order into chains in which every three consecutive elements of a chain have an element of a shorter chain between them. Then it has at most `3^(number of chains)` monotone Boolean functions.
+
+### Roadmap coverage
+
+All four layers are done. Layer 1 has the definition with its basic API, the count of parts, symmetry, unimodality and the strong Sperner property. The plain Sperner bound 1.2 for an arbitrary decomposition comes from the Peck-order API: a decomposition [makes the order Peck](https://taucetiproject.org/docs/TauCeti/Order/Peck/Basic.html#Finpartition.IsSymmetricChainDecomposition.isPeck), and [Peck orders are Sperner](https://taucetiproject.org/docs/TauCeti/Order/Peck/Basic.html#TauCeti.IsPeck.card_le_of_isAntichain). Layer 2 has the grading of products, the hook decomposition, the de Bruijn–Tengbergen–Kruyswijk decomposition with all its consequences, and the Boolean decomposition. Layer 3 has the [divisor order isomorphism](https://taucetiproject.org/docs/TauCeti/Data/Nat/Factorization/Divisors.html#Nat.divisorsFactorizationRelIso) of 3.1 and Sperner's theorem for divisors. Layer 4 has [Dedekind numbers](https://taucetiproject.org/docs/TauCeti/Combinatorics/SetFamily/Dedekind.html#TauCeti.dedekind) with their antichain and up-set bijections, the values up to `D(4) = 168`, the complement property together with the counterexample from the README's check, and both bounds of Hansel's theorem.
+
+## The frontier
+
+- **Hansel's theorem as one statement** — both inequalities are proved, but no declaration states `2^C(n, ⌊n/2⌋) ≤ D(n) ≤ 3^C(n, ⌊n/2⌋)` as a single result. Combining them takes one line.
+- **Recovering Mathlib's Sperner theorem** — the check in 2.5 would derive `IsAntichain.sperner` from the product-of-chains bound through the Boolean decomposition. A search of the index finds no such declaration. It is a sanity check rather than a milestone.

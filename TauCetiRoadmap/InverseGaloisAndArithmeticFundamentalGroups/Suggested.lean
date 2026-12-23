@@ -1,7 +1,7 @@
 module
 
 import Mathlib
-import TauCeti.Topology.Algebra.Group.Generation
+import TauCeti.Topology.Algebra.Group.Generation.Basic
 import TauCeti.Topology.Algebra.Group.Profinite.EmbeddingProblem.Basic
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Basic
 import TauCeti.FieldTheory.FunctionField.RiemannRoch.Genus

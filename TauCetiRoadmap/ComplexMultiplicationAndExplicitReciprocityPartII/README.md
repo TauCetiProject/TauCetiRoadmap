@@ -146,7 +146,7 @@ The torus has dimension d+1 and T_so has dimension d; the scalar-kernel map is d
 - For d=2, the diagonal factors through squaring on the kernel G_m and has kernel μ₂.
 - For any d, the vector supported on one embedding alone is not a T-character when d>1, whereas each CM-type characteristic vector is.
 
-*Needs:* ComplexMultiplicationAndExplicitReciprocity §§0.1–0.2; ShimuraVarieties §§4.1–4.6; ShimuraData Layer 3; ReductiveGroups Layer 4; ReductiveGroupsPartII §RG2.0a.2; `NumberField.IsCMField`; `NumberField.IsCMField.complexConj`; `NumberField.IsCMField.complexConj_apply_apply`.
+*Needs:* ComplexMultiplicationAndExplicitReciprocity §§0.1–0.2; ShimuraVarieties §§4.1–4.6; ReductiveGroups Layer 4; ReductiveGroupsPartII §RG2.0a.2; `NumberField.IsCMField`; `NumberField.IsCMField.complexConj`; `NumberField.IsCMField.complexConj_apply_apply`.
 
 ### 1.2 The compact integral level
 
@@ -245,7 +245,7 @@ One proof route is as follows. Identify the inertia character with the unit char
 
 The representation is N_p,y[1/p]; the undefined symbol Λ in the printed proposition is not a new lattice.
 
-*Needs:* §1.3 finite étale cm models; LubinTateFormalModulesAndQuasiCanonicalLifts LT.2, “Lubin–Tate character” and “Comparison with local reciprocity”; FiniteFlatGroupsAndIntegralPadicHodgeTheory Layer R07.4.
+*Needs:* §1.3 finite étale cm models; LubinTateFormalModulesAndQuasiCanonicalLifts Layer 2, “Lubin–Tate character” and “Comparison with local reciprocity”; FiniteFlatGroupsAndIntegralPadicHodgeTheory Layer R07.4.
 
 ### 2.2 CM Breuil–Kisin comparison
 
@@ -319,7 +319,7 @@ One proof route is as follows. Apply the local reciprocity character to the q-fa
 
 The local decomposition includes factors not above q, rather than treating the whole representation as one Lubin–Tate character.
 
-*Needs:* §2.1 local cm representations are crystalline; §2.2 cm breuil–kisin comparison; §2.4 cm bundles and crystals; §2.6 the standard cm quadratic line; LubinTateFormalModulesAndQuasiCanonicalLifts LT.2, “Lubin–Tate character” and “Comparison with local reciprocity”; FiniteFlatGroupsAndIntegralPadicHodgeTheory Layer R07.4.
+*Needs:* §2.1 local cm representations are crystalline; §2.2 cm breuil–kisin comparison; §2.4 cm bundles and crystals; §2.6 the standard cm quadratic line; LubinTateFormalModulesAndQuasiCanonicalLifts Layer 2, “Lubin–Tate character” and “Comparison with local reciprocity”; FiniteFlatGroupsAndIntegralPadicHodgeTheory Layer R07.4.
 
 ### 2.8 Nonsplit CM crystals and supersingularity
 
@@ -502,7 +502,7 @@ Goodness is a local unit condition and survives multiplying a by a principal ide
 
 ### 4.2 GSpin data and special divisors
 
-Construct the orthogonal arithmetic intersection data for every rational quadratic space of signature (n,2), n≥1, with a maximal integral lattice L: its normal flat GSpin integral model, Kuga–Satake abelian realization at suitable finite level, Hodge line ω with squared metric ‖z‖²=−B(z,z̄) on the negative-plane domain, for nonzero isotropic z with B(z,z̄)<0, where B(x,y)=Q(x+y)−Q(x)−Q(y), and special divisors Z(m,μ) for special endomorphisms of positive norm m in the coset μ∈L∨/L. Descent to a stack retains automorphism weights. For a harmonic weak Maass form f of weight 1−n/2 in the lattice Weil representation with integral principal part, form the finite principal-part sum Z(f) and its regularized theta Green function Φ(f). Their pair is an arithmetic divisor. The CM pairing is pullback to the finite CM stack followed by weighted arithmetic degree. ([A], §§4.1–4.7, pp. 431–454; metric §4.6, p. 452; A line 2487; arithmetic divisor (4.7.4); A line 2574.)
+Construct the orthogonal arithmetic intersection data for every rational quadratic space of signature (n,2), n≥1, with a maximal integral lattice L: its normal flat GSpin integral model, Kuga–Satake abelian realization at suitable finite level, Hodge line ω with squared metric ‖z‖²=−B(z,z̄) on the negative-plane domain, for nonzero isotropic z with B(z,z̄)<0, where B(x,y)=Q(x+y)−Q(x)−Q(y), and special divisors Z(m,μ) for special endomorphisms of positive norm m in the coset μ∈L∨/L. Descent to a stack retains automorphism weights. For a harmonic weak Maass form f ∈ H⁺ of weight 1−n/2 (its shadow a cusp form) in the lattice Weil representation with integral principal part, form the finite principal-part sum Z(f) and its regularized theta Green function Φ(f), the integral being regularized as in GrossZagierAndArithmeticHeights §6.19a. Their pair is an arithmetic divisor. The CM pairing is pullback to the finite CM stack followed by weighted arithmetic degree. ([A], §§4.1–4.7, pp. 431–454; metric §4.6, p. 452; A line 2487; arithmetic divisor (4.7.4); A line 2574.)
 
 Its API comprises:
 
@@ -518,7 +518,7 @@ Its API comprises:
 
 One proof route constructs the integral model and realization, defines special divisors through special endomorphisms and applies the regularized theta lift with the stated Hodge metric.
 
-*Needs:* ShimuraVarieties §§6.1–6.2 for Hodge-type canonical models; AbelianSchemesAndArithmeticModuli §§A4.3, A6.38 for the abelian realization and Hodge line; MetaplecticAutomorphicForms Layers 4–7 for the Weil representation and theta/Whittaker framework; QSeriesPartitionsAndMockModularForms §§8.3, 8.5 for harmonic weak Maass forms of Weil type and their holomorphic parts; OrthogonalSpinGroups milestones 1A–1C for the Clifford norm and the vector representation behind the GSpin group; ArakelovGeometryAndAbelianHeights §§1.3, 1.11 for arithmetic degree.
+*Needs:* ShimuraVarieties §§6.1–6.2 for Hodge-type canonical models; AbelianSchemesAndArithmeticModuli §§A4.3, A6.38 for the abelian realization and Hodge line; MetaplecticAutomorphicForms Layers 4–7 for the Weil representation and theta/Whittaker framework; QSeriesPartitionsAndMockModularForms §§8.3, 8.5 for harmonic weak Maass forms of Weil type and their holomorphic parts; OrthogonalSpinGroups milestones 1A–1C for the Clifford norm and the vector representation behind the GSpin group; ArakelovGeometryAndAbelianHeights §§1.3, 1.11 for arithmetic degree; GrossZagierAndArithmeticHeights §6.19a for the regularized integral.
 
 ### 4.2a Borcherds section and vertical support
 
@@ -542,7 +542,7 @@ One proof route descends the imported product from a neat level to the integral 
 
 ### 4.2b Big-CM arithmetic degree
 
-For d≥2, the auxiliary quadratic space of signature (2d−2,2), its maximal lattice L and CM cycle Y, prove the arithmetic degree formula for every harmonic weak Maass form f of weight 2−d with integral principal part:
+For d≥2, the auxiliary quadratic space of signature (2d−2,2), its maximal lattice L and CM cycle Y, prove the arithmetic degree formula for every harmonic weak Maass form f ∈ H⁺ of weight 2−d (its shadow a cusp form) with integral principal part:
 
 `[Z_hat(f):Y]/deg_C(Y) = (-L_shadow'(0,xi(f)) + a(0,0)*c_f^+(0,0))/Lambda(0,chi)`
 
@@ -601,7 +601,7 @@ Prove the following. For every finite set S of rational primes, auxiliary (a,ξ)
 
 One proof route is as follows. Apply the narrow-class norm image theorem supplied by class field theory. Use the narrow-class different-character identity in the supplier contract to satisfy the sign obstruction in the unramified case. Choose ideal representatives avoiding S, solve the sign condition and glue the prescribed local lattices to a global maximal lattice.
 
-*Needs:* §4.1 auxiliary cm quadratic data; ClassFieldTheory Layer 13 (gap:narrow-cm-norm-different); GeometryOfNumbersAndQuadraticArithmetic §§2.2, 2.7–2.9.
+*Needs:* §4.1 auxiliary cm quadratic data; ClassFieldTheory §13.3; ClassFieldTheory Layer 13 (gap:narrow-cm-norm-different); GeometryOfNumbersAndQuadraticArithmetic §§2.2, 2.7–2.9.
 
 ### 4.5 Eliminate each bad-prime coefficient
 
@@ -631,7 +631,7 @@ With F_v=ℚ_p, E_v/F_v unramified quadratic and ξ=−p², the quadratic lattic
 
 ### Dependencies
 
-§2.6 the standard cm quadratic line; §3.8 total reflex height and the standard line; AutomorphicBundles §§3.1, 3.4–3.8; §0.3 average cm character; ArakelovGeometryAndAbelianHeights §§1.3, 1.11; ComplexMultiplicationAndExplicitReciprocity §§2.1–2.3; GeometryOfNumbersAndQuadraticArithmetic §§2.2, 2.7–2.9; ClassFieldTheory Layer 13 (gap:narrow-cm-norm-different); ShimuraVarieties §§6.1–6.2; AbelianSchemesAndArithmeticModuli §§A4.3, A6.38; MetaplecticAutomorphicForms Layers 4–7; §2.4 cm bundles and crystals; §1.2 the compact integral level; §1.3 finite étale cm models; ArakelovGeometryAndAbelianHeights §§3.4–3.5; ArakelovGeometryAndAbelianHeights §§2.1, 2.7, 2.10; §0.1 cm class functions and analytic heights; AnalyticNumberTheoryPartI §§2.31d–2.32, 2.44–2.46, 3.27; GrossZagierAndArithmeticHeights §6.20a(e)–(f); QSeriesPartitionsAndMockModularForms §§8.3, 8.5; OrthogonalSpinGroups milestones 1A–1C.
+§2.6 the standard cm quadratic line; §3.8 total reflex height and the standard line; AutomorphicBundles §§3.1, 3.4–3.8; §0.3 average cm character; ArakelovGeometryAndAbelianHeights §§1.3, 1.11; ComplexMultiplicationAndExplicitReciprocity §§2.1–2.3; GeometryOfNumbersAndQuadraticArithmetic §§2.2, 2.7–2.9; ClassFieldTheory §13.3; ClassFieldTheory Layer 13 (gap:narrow-cm-norm-different); ShimuraVarieties §§6.1–6.2; AbelianSchemesAndArithmeticModuli §§A4.3, A6.38; MetaplecticAutomorphicForms Layers 4–7; §2.4 cm bundles and crystals; §1.2 the compact integral level; §1.3 finite étale cm models; ArakelovGeometryAndAbelianHeights §§3.4–3.5; ArakelovGeometryAndAbelianHeights §§2.1, 2.7, 2.10; §0.1 cm class functions and analytic heights; AnalyticNumberTheoryPartI §§2.31d–2.32, 2.44–2.46, 3.27; GrossZagierAndArithmeticHeights §§6.19a, 6.20a(e)–(f); QSeriesPartitionsAndMockModularForms §§8.3, 8.5; OrthogonalSpinGroups milestones 1A–1C.
 
 ## Layer 9: The averaged Colmez formula
 
@@ -745,9 +745,9 @@ ComplexMultiplicationAndExplicitReciprocity §§2.1–2.3; AbelianSchemesAndArit
 
 ### 12.1 The center order of a CM point
 
-Use the following definition. For a principally polarized CM point x∈A_g(ℚ̄), put R_x=Z(End(A_x)). After an isogeny decomposition A_x∼∏_i A_i^n_i into pairwise nonisogenous simple CM factors, R_x is a full order in E_x=∏_i K_i with maximal order O_x=∏_i O_Ki. A repeated isotypic power contributes its field once; nonisogenous factors with isomorphic abstract CM fields retain separate factors. Set D_x=|disc_Z R_x| using the trace form on E_x, and J_x=[O_x:R_x]. Use the full-order discriminant contract to obtain D_x=J_x²∏D_Ki, including an order that couples the product factors. This equality involves J_x, whereas the Mumford–Tate compact index I_x enters only the separate comparison in §12.3. ([T], §5, p. 385; T line 250; [T12], §7.1–7.2, preprint pp. 15–18; T12 line 596.)
+Use the following definition. For a principally polarized CM point x∈A_g(ℚ̄), put R_x=Z(End(A_x)). After an isogeny decomposition A_x∼∏_i A_i^n_i into pairwise nonisogenous simple CM factors, R_x is a full order in E_x=∏_i K_i with maximal order O_x=∏_i O_Ki. A repeated isotypic power contributes its field once; nonisogenous factors with isomorphic abstract CM fields retain separate factors. Set D_x=|disc_Z R_x| using the trace form on E_x, and J_x=[O_x:R_x]. Prove D_x=J_x²∏D_Ki, including for an order that couples the product factors. This equality involves J_x, whereas the Mumford–Tate compact index I_x enters only the separate comparison in §12.3. ([T], §5, p. 385; T line 250; [T12], §7.1–7.2, preprint pp. 15–18; T12 line 596.)
 
-One proof route is as follows. Use complete reducibility to identify End⁰ with a product of matrix algebras over CM fields. Take its center and intersect the integral endomorphism order. Use the native trace discriminant of the full ℤ-order, not the discriminant of one selected maximal field.
+One proof route is as follows. Use complete reducibility to identify End⁰ with a product of matrix algebras over CM fields. Take its center and intersect the integral endomorphism order. Use the native trace discriminant of the full ℤ-order, not the discriminant of one selected maximal field. For D_x=J_x²∏D_Ki, take a ℤ-basis of O_x made of ℤ-bases of the O_Ki and the integer matrix P expressing a ℤ-basis of R_x in it: |det P|=J_x (Mathlib `Submodule.natAbs_det_basis_change`) and disc R_x=(det P)²·disc O_x (Mathlib `Algebra.discr_of_matrix_vecMul`); the trace of E_x is the sum of the traces of the K_i (Mathlib `Algebra.trace_prod_apply`, by induction on the number of factors), so the trace matrix of that basis of O_x is block diagonal and disc O_x=∏disc K_i (Mathlib `NumberField.discr_eq_discr`). No step asks R_x to be a product of orders of the K_i.
 
 Its API comprises:
 
@@ -765,7 +765,7 @@ The invariant is unchanged under geometric isomorphism and Galois conjugation.
 - For A₀^n with A₀ simple CM, Z(End⁰(A₀^n)) is one CM field. The integral center is Z(End(A₀)), an order, and equals O_E only when End(A₀)=O_E; it is never an n-fold product.
 - Two nonisogenous simple CM factors with isomorphic underlying fields still give two center factors.
 
-*Needs:* AbelianSchemesAndArithmeticModuli §§A6.22, A6.25, A6.37–A6.38; ComplexMultiplicationAndExplicitReciprocity §§0.1–0.2; GlobalNumberFields Layer 11 (gap:etale-order-discriminant).
+*Needs:* AbelianSchemesAndArithmeticModuli §§A6.22, A6.25, A6.37–A6.38; ComplexMultiplicationAndExplicitReciprocity §§0.1–0.2; Mathlib `Submodule.natAbs_det_basis_change`, `Algebra.discr_of_matrix_vecMul`, `Algebra.trace_prod_apply`, `NumberField.discr_eq_discr` for D_x=J_x²∏D_Ki.
 
 ### 12.2 Primitive reciprocity image from the absolute orbit
 
@@ -800,7 +800,7 @@ One proof route is as follows. After a dimension-bounded rigid level change use 
 
 No hypothesis is restricted to primitive types only in dimension exactly g; all h≤g are included.
 
-*Needs:* IntegralIwasawaTheory §3.4 (`classNorm_cokernel`, n=0); §12.3 the cm compact-index comparison; GlobalNumberFields Layer 11 (gap:etale-order-discriminant); ShimuraVarieties §§4.1–4.6 (gap:quantitative-cm-torus-orbit); PELModuli §§M6.1, M6.8, M6.10.
+*Needs:* IntegralIwasawaTheory §3.4 (`classNorm_cokernel`, n=0); §12.3 the cm compact-index comparison; §12.1 the center order of a cm point; ShimuraVarieties §§4.1–4.6 (gap:quantitative-cm-torus-orbit); PELModuli §§M6.1, M6.8, M6.10.
 
 ### 12.5 Galois-orbit bound for every CM point
 
@@ -818,7 +818,7 @@ For an elliptic order ℤ+2ℤ[i], J=2 and D_x=2²·4=16. For Bⁿ with B simple
 
 ### Dependencies
 
-AbelianSchemesAndArithmeticModuli §§A6.22, A6.25, A6.37–A6.38; ComplexMultiplicationAndExplicitReciprocity §§0.1–0.2; GlobalNumberFields Layer 11 (gap:etale-order-discriminant); IntegralIwasawaTheory §3.4 (`classNorm_cokernel`, n=0); §11.3 primitive maximal-cm orbit bound; ComplexMultiplicationAndExplicitReciprocity §§2.1–2.3; PELModuli §§M6.1, M6.8, M6.10; ShimuraVarieties §§4.1–4.6 (gap:quantitative-cm-torus-orbit).
+AbelianSchemesAndArithmeticModuli §§A6.22, A6.25, A6.37–A6.38; ComplexMultiplicationAndExplicitReciprocity §§0.1–0.2; Mathlib `Submodule.natAbs_det_basis_change`, `Algebra.discr_of_matrix_vecMul`, `Algebra.trace_prod_apply`, `NumberField.discr_eq_discr`; IntegralIwasawaTheory §3.4 (`classNorm_cokernel`, n=0); §11.3 primitive maximal-cm orbit bound; ComplexMultiplicationAndExplicitReciprocity §§2.1–2.3; PELModuli §§M6.1, M6.8, M6.10; ShimuraVarieties §§4.1–4.6 (gap:quantitative-cm-torus-orbit).
 
 ## Layer 13: CM lift heights and bounded-degree finiteness
 
@@ -846,9 +846,9 @@ For ℚ(i), O_E has covolume 1: 2⁻¹√4=1; the printed discriminant without i
 
 Prove the following. Fix g and the chosen standard Siegel fundamental set F_g. Starting with the order-sensitive CM lattice and principal Riemann form, construct a symplectic period matrix whose coordinate heights, real sizes and reciprocal imaginary determinant are polynomial in D_x. A symplectic integral reduction into F_g preserves a polynomial bound on the algebraic coordinate heights. The reduction input uses h₀(Z)=max(max_ij|z_ij|,1/det Im Z); this analytic size is distinct from algebraic Weil height. Retain e_R=[O_x:R_x] in the product-decomposition isogeny and the hermitian balancing of every repeated block. Only the final polynomial in D_x absorbs these indices. A bound depending just on the maximal algebra discriminant does not control this step. ([PT], Pila–Tsimerman (2013), §3, Lemmas 3.4–3.7, preprint pp. 5–9; PT line 160.)
 
-One proof route is as follows. Balance the positive polarization using a bounded totally imaginary element and the unit action, retaining its multiplier order. For repeated simple factors use the quantitative hermitian lattice contract on the full isotypic lattice, retaining the finite index [L:Σ_i Rv_i]; the independent vectors need not give a unimodular R-basis. Glue distinct factors with the center-order index bound. Use the owner’s Siegel reduction matrix estimate polynomial in h₀, together with algebraic height rules for sums, products and inverses.
+One proof route is as follows. Balance the positive polarization using a bounded totally imaginary element and the unit action, retaining its multiplier order. For repeated simple factors use GeometryOfNumbersAndQuadraticArithmetic §2.11 on the full isotypic lattice, retaining the finite index [L:Σ_i Rv_i]; the independent vectors need not give a unimodular R-basis. Glue distinct factors with the center-order index bound. Use the owner’s Siegel reduction matrix estimate polynomial in h₀, together with algebraic height rules for sums, products and inverses.
 
-For the general-lattice index argument use disc R, not the discriminant of the maximal algebra independent of its order. More precisely, the center-order product decomposition gives a sublattice of polynomial index in the original principally polarized lattice. The restrictions ψ to its isotypic blocks are integral alternating forms with positive determinants bounded by that index squared. On a block L⊂E^r with conjugation-stable acting order R, choose an integral totally imaginary ζ with the CM-type signs making h=ζH_ψ positive definite, where ψ=Tr_E/ℚ H_ψ. The bounded-element argument of [PT], preprint p. 9 (PT lines 353–379), bounds every conjugate of ζ by a power of D_x; since ζ is a nonzero algebraic integer, the norm product also bounds every conjugate of ζ⁻¹ by a power of D_x. Take N=[O_E:R], so Nζ∈R and q=N Tr h is integral on L. In rank 2nr over ℤ, det Gram_L(q)=N^(2nr)|Nm_E/ℚ(ζ)|^r det Gram_L(ψ). Thus |disc R|, N and this determinant, and hence the balancing parameter D, are polynomial in D_x. Apply the independent-vector argument of [PT], Lemma 3.7, preprint p. 9 (PT lines 362–385), with its finite index bounded by the quantitative supplier contract.
+For the general-lattice index argument use disc R, not the discriminant of the maximal algebra independent of its order. More precisely, the center-order product decomposition gives a sublattice of polynomial index in the original principally polarized lattice. The restrictions ψ to its isotypic blocks are integral alternating forms with positive determinants bounded by that index squared. On a block L⊂E^r with conjugation-stable acting order R, choose an integral totally imaginary ζ with the CM-type signs making h=ζH_ψ positive definite, where ψ=Tr_E/ℚ H_ψ. The bounded-element argument of [PT], preprint p. 9, bounds every conjugate of ζ by a power of D_x; since ζ is a nonzero algebraic integer, the norm product also bounds every conjugate of ζ⁻¹ by a power of D_x. Take N=[O_E:R], so Nζ∈R and q=N Tr h is integral on L. In rank 2nr over ℤ, det Gram_L(q)=N^(2nr)|Nm_E/ℚ(ζ)|^r det Gram_L(ψ). Thus |disc R|, N and this determinant, and hence the balancing parameter D, are polynomial in D_x. Apply the independent-vector argument of [PT], Lemma 3.7, preprint p. 9, with its finite index bounded by GeometryOfNumbersAndQuadraticArithmetic §2.11.
 
 **Checks.**
 
@@ -857,7 +857,7 @@ For the general-lattice index argument use disc R, not the discriminant of the m
 - In L=ℤ[i] the independent vector 2 instead spans index 4, so independence does not imply unimodularity. With ψ(x,y)=Im(x̄y), ζ=i and H_ψ(x,y)=−i x̄y/2, h=x̄y/2 and q=Re(x̄y); det Gram(q)=1=|Nm(i)| det Gram(ψ). Changing ζ to −i makes q negative definite and violates the positivity hypothesis.
 - In genus one, for an integer M≥1 the matrix ((1,−M),(0,1)) sends Z=M+i to i, with h₀(Z)=√(M²+1) and largest matrix entry M. The matrix ((0,−1),(1,0)) sends Z=i/M to iM, with h₀(Z)=M and largest entry 1. Both have determinant 1; the reduction matrix must account for translations as well as inversion.
 
-*Needs:* §13.2 a bounded basis for cm lattices; §13.1 uniform degree of cm period coordinates; ComplexMultiplicationAndExplicitReciprocity §§2.1–2.3; GeometryOfNumbersAndQuadraticArithmetic §2.7 (gap:quantitative-siegel-hermitian-reduction; gap:quantitative-hermitian-lattice-balancing); AbelianSchemesAndArithmeticModuli §§A6.22, A6.25, A6.37–A6.38.
+*Needs:* §13.2 a bounded basis for cm lattices; §13.1 uniform degree of cm period coordinates; ComplexMultiplicationAndExplicitReciprocity §§2.1–2.3; GeometryOfNumbersAndQuadraticArithmetic §2.7 (gap:quantitative-siegel-hermitian-reduction); GeometryOfNumbersAndQuadraticArithmetic §2.11; AbelianSchemesAndArithmeticModuli §§A6.22, A6.25, A6.37–A6.38.
 
 ### 13.4 Polynomial height of CM lifts
 
@@ -885,7 +885,7 @@ The safe real-coordinate degree bounds 2(2g)! are 4 for g=1 and 48 for g=2. A si
 
 ### Dependencies
 
-§12.1 the center order of a cm point; ComplexMultiplicationAndExplicitReciprocity §§2.1–2.3; AbelianSchemesAndArithmeticModuli §§A6.22, A6.25, A6.37–A6.38; SuccessiveMinima Layer 1; IntegralLattices milestone 2F; HeightsAndUnits §2.1; GeometryOfNumbersAndQuadraticArithmetic §1.2; GeometryOfNumbersAndQuadraticArithmetic §2.7 (gap:quantitative-siegel-hermitian-reduction; gap:quantitative-hermitian-lattice-balancing); GlobalNumberFields Layer 11; `NumberField.exists_ideal_in_class_of_norm_le`; `NumberField.mixedEmbedding.covolume_integerLattice`; `ZLattice.covolume_div_covolume_eq_relIndex'`; HeightsRationalPointsAndObstructions §§0.11–0.13, 0.16; §12.5 galois-orbit bound for every cm point.
+§12.1 the center order of a cm point; ComplexMultiplicationAndExplicitReciprocity §§2.1–2.3; AbelianSchemesAndArithmeticModuli §§A6.22, A6.25, A6.37–A6.38; SuccessiveMinima Layer 1; IntegralLattices milestone 2F; HeightsAndUnits §2.1; GeometryOfNumbersAndQuadraticArithmetic §1.2; GeometryOfNumbersAndQuadraticArithmetic §2.7 (gap:quantitative-siegel-hermitian-reduction); GeometryOfNumbersAndQuadraticArithmetic §2.11; GlobalNumberFields Layer 11; `NumberField.exists_ideal_in_class_of_norm_le`; `NumberField.mixedEmbedding.covolume_integerLattice`; `ZLattice.covolume_div_covolume_eq_relIndex'`; HeightsRationalPointsAndObstructions §§0.11–0.13, 0.16; §12.5 galois-orbit bound for every cm point.
 
 ## Downstream consumers
 
@@ -937,7 +937,7 @@ The embeddings of the product center algebra number at most 2g. Its normal closu
 
 ComplexMultiplicationAndExplicitReciprocity stops at reflex pairs and orders (§§0.1–0.2), polarized CM lattices and marked reciprocity (§§2.1–2.3), and CM characters and reduction (Layers 4–5). This Part II owns CM height linearity, total reflex integral realizations, the CM-specific determinant and conductor comparisons, the averaged-height proof, its quantitative CM consequences, and the center order attached to a polarized CM point. Its relative class-number estimate covers arbitrary CM fields; the abelian character-product results of CyclotomicClassGroupsAndStickelberger §3.4 have a different hypothesis and conclusion.
 
-The native CM field and conjugation, class number, regulator ratio, Minkowski representatives and coarse ideal count are already in the library, as are complex abelian varieties, their endomorphism rings, isogenies and the rank of a finite flat morphism. Their exact declarations are in the supplier contracts. The field-order index-square discriminant identity and the squared-norm successive minima with simultaneous attainment are also in the library; GlobalNumberFields Layer 11 owns the finite étale order extension, and IntegralLattices milestone 2F owns the Minkowski product estimate. The class-group norm cokernel bound is stated by IntegralIwasawaTheory §3.4, in the case n=0. The varying-base quadratic Hecke estimates and near-linear ideal count are stated by AnalyticNumberTheoryPartI §§2.31f, 2.44–2.46 and 3.27. These are consumed here; the exponent argument is the kept specialization.
+The native CM field and conjugation, class number, regulator ratio, Minkowski representatives and coarse ideal count are already in the library, as are complex abelian varieties, their endomorphism rings, isogenies and the rank of a finite flat morphism. Their exact declarations are in the supplier contracts. The field-order index-square discriminant identity and the squared-norm successive minima with simultaneous attainment are also in the library; the extension of that identity to the center order of a CM point, a full order in a finite product of CM fields, is proved in §12.1 above from the Mathlib declarations of the supplier contracts below, and IntegralLattices milestone 2F owns the Minkowski product estimate. The class-group norm cokernel bound is stated by IntegralIwasawaTheory §3.4, in the case n=0. The varying-base quadratic Hecke estimates and near-linear ideal count are stated by AnalyticNumberTheoryPartI §§2.31f, 2.44–2.46 and 3.27. These are consumed here; the exponent argument is the kept specialization.
 
 ArakelovGeometryAndAbelianHeights §§1.11, 2.7, 3.4–3.5 and 6.5 own weighted degrees, metric adapters, stable heights and the uniform lower bound. FaltingsFinitenessAndIsogenyTheoremsPartII §5.5 owns geometric isogeny estimates. AbelianSchemesAndArithmeticModuli owns abelian schemes, polarizations, Tate and de Rham realizations and the CM isotypic decomposition. ShimuraVarieties owns canonical CM stacks and reciprocity. Quantitative hermitian/Siegel reduction belongs to GeometryOfNumbersAndQuadraticArithmetic, successive minima and the basis from the minima to SuccessiveMinima Layer 1, IntegralLattices milestone 2F and HeightsAndUnits §2.1, and the absolute scalar height, minimal-polynomial comparison and bounded-degree Northcott theorem to DiophantineApproximationAndTranscendence §§0.2–0.3. IntegralLattices and OrthogonalSpinGroups own lattice duality and orthogonal group algebra. The orthogonal special-divisor intersection and support theorems in §§4.2–4.2c, 4.3 and 4.5 are included here: the underlying lattice and group theory are supplied by IntegralLattices and OrthogonalSpinGroups. GrossZagierAndArithmeticHeights §6.20a(e)–(f) owns the Borcherds products over ℚ with their generic-fibre divisors and Borcherds' criterion for prescribed principal parts; §4.2a keeps their integral descent, metric identity and vertical support. QSeriesPartitionsAndMockModularForms §§8.3 and 8.5 own harmonic weak Maass forms of Weil type and the shadow operator.
 
@@ -955,13 +955,15 @@ Use `NumberField.classNumber`, `NumberField.classNumber_pos` and `NumberField.ex
 
 Use `AlgebraicGeometry.Scheme.Hom.finrank` in `Mathlib/AlgebraicGeometry/Morphisms/FlatRank.lean` (line 89), the rank of a morphism at a point of its target, computed on an affine neighbourhood as the local rank of the algebra the morphism defines. For a finite flat morphism it is at least 1 everywhere exactly when the morphism is surjective (`AlgebraicGeometry.Scheme.Hom.one_le_finrank_iff_surjective`, line 202), and it is locally constant when the morphism is also locally of finite presentation (`AlgebraicGeometry.Scheme.Hom.isLocallyConstant_finrank`, line 232). It is the degree of an isogeny in `distant_cm_isogenies`; the library does not prove that isogenies are flat, and the theorem only evaluates it on isogenies. `NumberField.RingOfIntegers` supplies the maximal order O_E.
 
+For §12.1 use `Submodule.natAbs_det_basis_change` in `Mathlib/LinearAlgebra/FreeModule/Finite/CardQuotient.lean` (line 85): for a ℤ-basis of a finite free ℤ-module M and a basis, indexed by the same type, of a submodule N, the absolute value of the determinant of the second in the first is the order of M/N. `Algebra.discr_of_matrix_vecMul` in `Mathlib/RingTheory/Discriminant.lean` (line 107) multiplies the discriminant of a family by det(P)² when the family is changed by a square matrix P over the base ring. `Algebra.trace_prod_apply` in `Mathlib/RingTheory/Trace/Defs.lean` (line 150) writes the trace of S×T, each factor finite and free over the base, as the sum of the two traces. `NumberField.discr_eq_discr` in `Mathlib/NumberTheory/NumberField/Discriminant/Defs.lean` (line 49) identifies the discriminant of any ℤ-basis of O_K with `NumberField.discr`.
+
 ### From Tau Ceti
 
 `NumberField.card_ideal_absNorm_le`, `TauCeti/NumberTheory/EffectiveBounds/IdealCount/Basic.lean`, line 399, gives a finite count bounded by X²2^[E:ℚ] for X≥1. `NumberField.abs_discr_le_of_basis_isIntegral`, `TauCeti/NumberTheory/EffectiveBounds/Discriminant/Basic.lean`, line 61, bounds the field discriminant by the trace discriminant of an integral rational basis. The near-linear count comes from the analytic contract below.
 
-`TauCeti.AlgebraicGeometry.AbelianVariety` (`TauCeti/AlgebraicGeometry/AbelianVariety/Basic.lean`, line 95) is a proper geometrically integral group scheme over a field; `TauCeti.AlgebraicGeometry.AbelianVariety.dim` (line 118) is the Krull dimension of the underlying scheme and `TauCeti.AlgebraicGeometry.AbelianVariety.zeroPoint` (line 171) is the identity point. `TauCeti.AlgebraicGeometry.AbelianVariety.End` (`TauCeti/AlgebraicGeometry/AbelianVariety/End/Basic.lean`, line 74) is the endomorphism ring, with `TauCeti.AlgebraicGeometry.AbelianVariety.End.toHom` (line 83) recovering the endomorphism. `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny` (`TauCeti/AlgebraicGeometry/AbelianVariety/Isogeny.lean`, line 61) says that the underlying scheme morphism `TauCeti.AlgebraicGeometry.AbelianVariety.Hom.toSchemeHom` (`TauCeti/AlgebraicGeometry/AbelianVariety/Hom/Basic.lean`, line 133) is finite and surjective; it does not record a degree. These are the native carriers of `distant_cm_isogenies`.
+`TauCeti.AlgebraicGeometry.AbelianVariety` (`TauCeti/AlgebraicGeometry/AbelianVariety/Basic.lean`, line 95) is a proper geometrically integral group scheme over a field; `TauCeti.AlgebraicGeometry.AbelianVariety.dim` (line 118) is the Krull dimension of the underlying scheme and `TauCeti.AlgebraicGeometry.AbelianVariety.zeroPoint` (line 171) is the identity point. `TauCeti.AlgebraicGeometry.AbelianVariety.End` (`TauCeti/AlgebraicGeometry/AbelianVariety/End/Basic.lean`, line 74) is the endomorphism ring, with `TauCeti.AlgebraicGeometry.AbelianVariety.End.toHom` (line 83) recovering the endomorphism. `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny` (`TauCeti/AlgebraicGeometry/AbelianVariety/Isogeny/Basic.lean`, line 61) says that the underlying scheme morphism `TauCeti.AlgebraicGeometry.AbelianVariety.Hom.toSchemeHom` (`TauCeti/AlgebraicGeometry/AbelianVariety/Hom/Basic.lean`, line 133) is finite and surjective; it does not record a degree. These are the native carriers of `distant_cm_isogenies`.
 
-Use `TauCeti.GlobalNumberFields.NumberFieldOrder.index`, `TauCeti.GlobalNumberFields.NumberFieldOrder.discr` and `TauCeti.GlobalNumberFields.NumberFieldOrder.discr_eq_index_sq_mul` in `TauCeti/NumberTheory/NumberField/Global/Orders/Discriminant.lean` (lines 70, 85 and 115). For a full order O in a number field K, these give disc O=[O_K:O]² disc K. The finite-product extension below must also handle orders that couple the factors.
+Use `TauCeti.GlobalNumberFields.NumberFieldOrder.index`, `TauCeti.GlobalNumberFields.NumberFieldOrder.discr` and `TauCeti.GlobalNumberFields.NumberFieldOrder.discr_eq_index_sq_mul` in `TauCeti/NumberTheory/NumberField/Global/Orders/Discriminant.lean` (lines 70, 85 and 115). For a full order O in a number field K, these give disc O=[O_K:O]² disc K. The finite-product case, orders that couple the factors included, is §12.1's, from the Mathlib contract above.
 
 Use `TauCeti.IntegralLattice.successiveMinimum`, `TauCeti.IntegralLattice.successiveMinimum_le_iff`, `TauCeti.IntegralLattice.IsPosSemidef.exists_linearIndependent_integralNorm_eq_successiveMinimum` and `TauCeti.IntegralLattice.IsPosDef.successiveMinimum_pos` in `TauCeti/LinearAlgebra/IntegralLattice/PosDef/SuccessiveMinima.lean` (lines 47, 84, 186 and 255). Their carrier is the full integral symmetric bilinear lattice `TauCeti.IntegralLattice`; positive semidefiniteness is required for simultaneous equality with the squared norms, and positive definiteness for positivity. The attaining vectors are independent, without a basis assertion. The real-minimum comparison, Minkowski product estimate and bounded basis are the separate supplier contracts below.
 
@@ -1027,9 +1029,9 @@ Consume §5.5, “Geometric isogeny estimate”: for geometrically isogenous dim
 
 ### From TauCetiRoadmap.ClassFieldTheory
 
-Consume Layer 13 for Hilbert and narrow Hilbert class fields and their Artin identifications. The narrow quadratic sign input is required in the following exact form.
+Consume Layer 13 for Hilbert and narrow Hilbert class fields and their Artin identifications, and §13.3 for norms from a CM quadratic extension: for F totally real of degree g and E/F quadratic with E totally imaginary, the relative norm induces Nm: Cl(E)→Cl⁺(F), which is surjective if some finite prime of F ramifies in E; otherwise E lies in the narrow Hilbert class field of F, the image of Nm is the kernel of the character χ_E/F: Cl⁺(F)→{±1} cut out by E, of index 2, and g is even. The narrow quadratic sign input is required in the following exact form.
 
-What ClassFieldTheory must provide (gap:narrow-cm-norm-different): For quadratic CM E/F, identify Nm Cl(E) in Cl⁺(F) as all of Cl⁺(F) if some finite place ramifies and as ker χ_E/F otherwise, and in the latter case prove g even and χ_E/F(d_F)=(-1)^(g/2).
+What ClassFieldTheory must provide (gap:narrow-cm-norm-different): For quadratic CM E/F with no finite prime of F ramified in E, χ_E/F(d_F)=(-1)^(g/2), where d_F is the class of the different of F in Cl⁺(F) and χ_E/F is the character of §13.3.
 
 ### From TauCetiRoadmap.IntegralIwasawaTheory
 
@@ -1038,8 +1040,6 @@ Consume §3.4, `classNorm_cokernel`, at n=0: for every finite number-field exten
 ### From TauCetiRoadmap.GlobalNumberFields
 
 Consume Layer 11 for full orders, multiplier rings and the distinction between proper and invertible ideals; use the pinned field-order discriminant declarations in the Tau Ceti contract for its field case.
-
-What GlobalNumberFields must provide (gap:etale-order-discriminant): Extend the trace-discriminant index-square formula to a full ℤ-order R in a finite product ∏K_i, giving |disc R|=[∏O_Ki:R]²∏|disc K_i| with no assumption that R decomposes as a product.
 
 ### From TauCetiRoadmap.GeometryOfNumbersAndQuadraticArithmetic
 
@@ -1051,9 +1051,9 @@ Consume SuccessiveMinima Layer 1 for the real successive minima of a discrete fu
 
 What GeometryOfNumbersAndQuadraticArithmetic must provide (gap:quantitative-siegel-hermitian-reduction): For each fixed g≥1 there are C_g,a_g>0 such that every Z in genus-g Siegel space admits γ∈Sp_(2g)(ℤ) with γZ in the chosen standard fundamental set and every entry of γ bounded in absolute value by C_g max(1,max_ij|z_ij|,1/det Im Z)^a_g.
 
-What GeometryOfNumbersAndQuadraticArithmetic must provide (gap:quantitative-hermitian-lattice-balancing): For fixed n,r≥1 there are C_n,r,a_n,r>0 such that, for every degree-2n CM field E, conjugation-stable full order R⊂E, full R-stable lattice L⊂E^r, hermitian form h positive definite at every archimedean place, and integer N≥1 for which q=N Tr_E/ℚ h is integral on L, setting D=max(2,|disc R|,N,det Gram_L(q)), there are E-linearly independent v₁,…,v_r∈L for which every |σ(h(v_i,v_j))| and the finite index [L:Σ_i Rv_i] are at most C_n,r D^a_n,r.
+Consume GeometryOfNumbersAndQuadraticArithmetic §2.11 for short independent vectors of hermitian lattices over CM orders: for fixed n,r≥1 there are C_n,r,a_n,r>0 such that, for every degree-2n CM field E, conjugation-stable full order R⊂E, full R-stable lattice L⊂E^r, hermitian form h positive definite at every archimedean place, and integer N≥1 for which q=N Tr_E/ℚ h is integral on L, setting D=max(2,|disc R|,N,det Gram_L(q)), there are E-linearly independent v₁,…,v_r∈L for which every |σ(h(v_i,v_j))| and the finite index [L:Σ_i Rv_i] are at most C_n,r D^a_n,r.
 
-The Siegel matrix estimate uses [PT], Lemmas 3.4–3.5, preprint pp. 6–7 (PT lines 213–284). The independent-vector argument for hermitian balancing uses [PT], Lemma 3.7 and its proof, preprint p. 9 (PT lines 362–385); the contract also retains the index of the generated R-lattice.
+The Siegel matrix estimate uses [PT], Lemmas 3.4–3.5, preprint pp. 6–7. The independent-vector argument for hermitian balancing uses [PT], Lemma 3.7 and its proof, preprint p. 9; GeometryOfNumbersAndQuadraticArithmetic §2.11 also retains the index of the generated R-lattice.
 
 ### From TauCetiRoadmap.MetaplecticAutomorphicForms
 
@@ -1073,7 +1073,7 @@ Consume §§8.3 and 8.5: for a nondegenerate even lattice, a weight k∈½ℤ wi
 
 ### From TauCetiRoadmap.GrossZagierAndArithmeticHeights
 
-Consume §6.20a(e)–(f), over ℚ, for a rational quadratic space of signature (p,2) with p≥3, an even lattice Λ in it and a neat level that fixes Λ̂ and acts trivially on its discriminant module. Part (e): for a weakly holomorphic form f of weight 1−p/2 and type ρ_Λ⁻, the Weil representation of (Λ,−Q) and the type of §§4.2–4.5, with integral principal part, each connected component carries a Borcherds product, automorphic of weight c_f(0,0)/2 with a character of finite order, whose divisor lies on the special divisors λ^⊥ with multiplicities read from the principal part along one ray; its square has divisor Z(f), and Z(f)=c_f(0,0)·c₁(ω) in the rational Chow group of the canonical model, ω being the tautological line. Part (f): a formal series of weight 1+p/2 and type ρ_Λ is a holomorphic modular form exactly when it pairs to zero with every weakly holomorphic form of weight 1−p/2 and type ρ_Λ⁻, and the holomorphic forms have a basis with rational coefficients; by linear duality, finitely many coefficients c(−m,μ), m≥0, are the principal part and constant terms of a weakly holomorphic form exactly when they pair to zero with every holomorphic form, which is the criterion §4.5 uses. The supplier states no Green-function identity and nothing over ℤ: the descent to the integral model of §4.2, the metric identity and the vertical support are §4.2a here.
+Consume §6.20a(e)–(f), over ℚ, for a rational quadratic space of signature (p,2) with p≥3, an even lattice Λ in it and a neat level that fixes Λ̂ and acts trivially on its discriminant module. Part (e): for a weakly holomorphic form f of weight 1−p/2 and type ρ_Λ⁻, the Weil representation of (Λ,−Q) and the type of §§4.2–4.5, with integral principal part, each connected component carries a Borcherds product, automorphic of weight c_f(0,0)/2 with a character of finite order, whose divisor lies on the special divisors λ^⊥ with multiplicities read from the principal part along one ray; its square has divisor Z(f), and Z(f)=c_f(0,0)·c₁(ω) in the rational Chow group of the canonical model, ω being the tautological line. Part (f): a formal series of weight 1+p/2 and type ρ_Λ is a holomorphic modular form exactly when it pairs to zero with every weakly holomorphic form of weight 1−p/2 and type ρ_Λ⁻, and the holomorphic forms have a basis with rational coefficients; by linear duality, finitely many coefficients c(−m,μ), m≥0, are the principal part and constant terms of a weakly holomorphic form exactly when they pair to zero with every holomorphic form, which is the criterion §4.5 uses. Consume §6.19a, the Borcherds regularized integral over SL₂(ℤ)∖ℍ, by which §4.2 regularizes its theta Green functions. The supplier states no Green-function identity and nothing over ℤ: the descent to the integral model of §4.2, the metric identity and the vertical support are §4.2a here.
 
 ### From TauCetiRoadmap.HeightsRationalPointsAndObstructions
 

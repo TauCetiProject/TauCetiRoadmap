@@ -1,0 +1,44 @@
+<!--tauceti-status:v1 {"roadmap":"VectorBundlesAndIsocrystals","to_sha":"02914fb202af6e52004f565026b67287c163bdb3","ts":"2026-12-21T17:13:38Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"Teichmüller/strict-lift theory and Verschiebung for ramified Witt vectors, relative annuli, period domains, X_S, Cartier divisors, O(n) twists and Proj charts","state":"partial"},{"id":"Layer 1","remaining":"existence half of Dieudonné–Manin, reduced tensor formula, division algebra and Brauer invariant, mixed-char comparison, ramified extension with trace adjunction","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","remaining":"constant functors and period objects on sympathetic algebras, BC presentations, the abelian BC category and all diamond-level Banach–Colmez geometry","state":"partial"},{"id":"Layer 6","state":"untouched"}],"readme_sha":"eae3afda07bce741e3784b5ac7aa29b766e6ac11e2b3aa8c4dc1b49a69bcf614","roadmap":"VectorBundlesAndIsocrystals","to_sha":"02914fb202af6e52004f565026b67287c163bdb3"}-->
+# Status: VectorBundlesAndIsocrystals
+
+This file documents the status of the VectorBundlesAndIsocrystals roadmap up until `02914fb` (2026-12-21T17:13:38Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 1 is the most advanced layer. Finite isocrystals form an abelian rigid tensor category, now identified with Mathlib's Witt isocrystals, and Lang's theorem, splitting, Hom vanishing, simplicity of coprime blocks and slope uniqueness are proved. The existence of the Dieudonné–Manin decomposition is not proved, and neither are the division-algebra and Brauer statements. Layers 0 and 5 each have a first foundation. Layers 2, 3, 4 and 6 have not begun.
+
+### Named results
+
+- **Lang's theorem for GLₙ**: over an algebraically closed field of characteristic p, with σ a positive power of Frobenius acting entrywise, every invertible matrix is B·σ(B)⁻¹ for an invertible B ([`Matrix.exists_isUnit_mul_map_iterateFrobenius_eq`](https://taucetiproject.org/docs/TauCeti/FieldTheory/IsAlgClosed/FrobeniusFixedPoints.html#Matrix.exists_isUnit_mul_map_iterateFrobenius_eq)).
+- **Splitting of isocrystal extensions**: over k((X)), with k algebraically closed and σ raising coefficients to a power p^f with f > 0, every epimorphism of finite isocrystals splits ([`FiniteIsocrystal.isSplitEpi_of_epi`](https://taucetiproject.org/docs/TauCeti/Algebra/Category/FiniteIsocrystal/EqualCharacteristic.html#TauCeti.FiniteIsocrystal.isSplitEpi_of_epi)).
+- **Simplicity of the standard blocks**: if σ preserves a rank-one discrete valuation and fixes a uniformizer π, then D(s,r) with r > 0 is simple exactly when s and r are coprime ([`FiniteIsocrystal.simple_standardBlock_iff`](https://taucetiproject.org/docs/TauCeti/Algebra/Category/FiniteIsocrystal/StandardBlock/Simple.html#TauCeti.FiniteIsocrystal.simple_standardBlock_iff)).
+- **Uniqueness of slopes**: if σ fixes π and preserves a valuation with v(π) ≠ 1, any two tuples of Newton slopes of Φ agree with multiplicity ([`HasNewtonSlopes.card_filter_eq`](https://taucetiproject.org/docs/TauCeti/RingTheory/Isocrystal/DecentBasis.html#LinearMap.HasNewtonSlopes.card_filter_eq)). For a sum of standard blocks, the number of blocks of each slope is read off from them ([`card_filter_eq_den_mul_of_standardBlockFrobenius`](https://taucetiproject.org/docs/TauCeti/RingTheory/Isocrystal/DecentBasis/Realization.html#LinearMap.HasNewtonSlopes.card_filter_eq_den_mul_of_standardBlockFrobenius)).
+- **End(D(s,r)) as a cyclic crossed product**: the endomorphism algebra of D(s,r) is the cyclic crossed product with parameter π^(−s), with the generator going to the inverse shift ([`FiniteIsocrystal.standardBlockCrossedProductEquiv`](https://taucetiproject.org/docs/TauCeti/Algebra/Category/FiniteIsocrystal/StandardBlock/CrossedProduct.html#TauCeti.FiniteIsocrystal.standardBlockCrossedProductEquiv)).
+
+### Notable definitions and infrastructure
+
+- **The category of finite isocrystals** ([`FiniteIsocrystal`](https://taucetiproject.org/docs/TauCeti/Algebra/Category/FiniteIsocrystal/Basic.html#TauCeti.FiniteIsocrystal)) works over any field L with an automorphism σ fixing E, so both characteristics share it. It is abelian, rigid and monoidal closed. For E = ℚ_p it is now the finite part of Mathlib's `WittVector.Isocrystal`: [`ofWitt`](https://taucetiproject.org/docs/TauCeti/Algebra/Category/FiniteIsocrystal/Witt/Comparison.html#TauCeti.FiniteIsocrystal.ofWitt) and [`toWitt`](https://taucetiproject.org/docs/TauCeti/Algebra/Category/FiniteIsocrystal/Witt/Comparison.html#TauCeti.FiniteIsocrystal.toWitt) are mutually inverse, and morphisms and isomorphisms correspond.
+- **Galois descent of difference modules**: with the twisted compatibility ρ(γg)∘Φ = Φ∘ρ(g) the roadmap requires, descent to invariants is [fully faithful](https://taucetiproject.org/docs/TauCeti/Algebra/Category/FrobeniusModuleCat/GaloisDescent/Basic.html#TauCeti.FrobeniusModuleCat.GaloisDescentData.descendHomEquiv) and inverse to scalar extension ([`descendOfExtendScalarsIso`](https://taucetiproject.org/docs/TauCeti/Algebra/Category/FrobeniusModuleCat/GaloisDescent/ExtendScalars.html#TauCeti.FrobeniusModuleCat.descendOfExtendScalarsIso)). It respects tensor products and short exactness.
+- **Ramified Witt vectors** ([`RamifiedWittVector`](https://taucetiproject.org/docs/TauCeti/RingTheory/WittVector/Ramified/Basic.html#TauCeti.RamifiedWittVector)) are the first Layer 0 coefficient ring W_π(A). They come with a [Frobenius](https://taucetiproject.org/docs/TauCeti/RingTheory/WittVector/Ramified/Frobenius.html#TauCeti.RamifiedWittVector.frobenius) and a [comparison with p-typical Witt vectors](https://taucetiproject.org/docs/TauCeti/RingTheory/WittVector/Ramified/PTypical.html#TauCeti.RamifiedWittVector.ringEquivWittVector).
+
+### Roadmap coverage
+
+**Layer 1 is partial.** Proved: the category and standard blocks, splitting, Hom vanishing, simplicity, slope uniqueness, the block tensor and dual formulas, the crossed-product End(D(s,r)), unramified coefficient extension, the Witt comparison, and Galois descent (for difference modules, not packaged as an equivalence of isocrystal categories). The tree index does not hold the existence half of Dieudonné–Manin, the reduced tensor formula, End(D(s,r)) as a central division algebra, the Brauer invariant, the mixed-characteristic supplier comparison, or ramified coefficient extension with the trace adjunction.
+
+**Layer 0 is partial.** Ramified Witt vectors exist, and so does a [ramified Fontaine map θ](https://taucetiproject.org/docs/TauCeti/RingTheory/Perfectoid/PreTilt/Twisted/FontaineTheta.html#TauCeti.RamifiedWittVector.fontaineTheta) on twisted pretilts. The Teichmüller and strict-lift theory over perfect algebras, Verschiebung, relative annuli, period domains, X_S, Cartier divisors, the twists 𝒪(n) and the Proj charts do not. The fixed-field Fargues–Fontaine space it imports is in the tree; the relative version is not.
+
+**Layer 5 is partial only in its first target.** Sympathetic algebras, the [Sympathetic Vector Spaces](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Algebra/Sympathetic/VectorSpace.html#TauCeti.SympatheticVectorSpace) 𝕍^d and objectwise exactness are in. Constant functors, the period objects B_dR⁺(Λ), Banach–Colmez presentations and the rest are not.
+
+**Layers 2, 3, 4 and 6 are untouched.**
+
+## The frontier
+
+- **Equal-characteristic Dieudonné–Manin, existence** (`dieudonneManinEqualChar` in Suggested.lean): show that every finite isocrystal over k((π)) is a direct sum of coprime blocks. Its uniqueness clause can be assembled from the Newton-slope results above.
+- **Witt transport and the mixed-characteristic comparison**: transport Mathlib's Witt classification to `FiniteIsocrystal` through the new comparison. Then build R = W(k)⊗𝒪_E ≅ W_𝒪_E(k), carrying the supplier's blocks to D(s,r).
+- **Division endomorphisms and the Brauer invariant**: prove that the crossed product End(D(s,r)) is a central division algebra of dimension r² for coprime (s,r). Then compute its invariant with the local invariant, checking the sign convention inv = −s/r.
+- **Reduced tensor formula and ramified coefficient extension**: split D(ks,kr) into k copies of D(s,r) to reach D_a ⊗ D_b ≅ D_{a+b}^{⊕ h_a h_b / h_{a+b}}. Then extend pull and induction to ramified E′/E with the trace adjunction.
+- **Ramified Witt vectors over perfect algebras and the relative curve**: the Teichmüller expansion, completeness and Verschiebung come first, then the relative annuli and X_S. Layers 2–4 and 6 wait on these.

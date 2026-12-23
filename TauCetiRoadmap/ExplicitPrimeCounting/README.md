@@ -808,9 +808,8 @@ established here: each theorem that uses one carries it as an explicit hypothesi
 of this roadmap performs, checks or plans the computation behind it. Each is listed once, with
 what it asserts and where its source states it. The bounded-height propositions `RH(H)` and
 `GRH(f, H)`, with their laws, the recorded verifications and Platt's two records, are
-ExplicitZetaBounds §§0.2–0.4b (`gap:rh-up-to-height`, `gap:grh-up-to-height`), and the real-zero
-gap with its instances is its
-§7.9 (`gap:real-zero-gap`): §§1.1, 1.2 and 1.7 cite them and fix the names this roadmap uses for
+ExplicitZetaBounds §§0.2–0.4b, and the real-zero gap with its instances is its §7.9: §§1.1, 1.2
+and 1.7 cite them and fix the names this roadmap uses for
 them. Every proposition this layer states mentions only Layer 0, the pinned libraries and the gap
 records defined in §1.4.
 
@@ -873,7 +872,7 @@ counted with the multiplicity `analyticOrderNatAt riemannZeta ρ` (that of Zeros
 `M` is strictly increasing on `(2π, ∞)` from `M(2π) = −1/8`, so the heights `A₀` and `A₁` exist and
 are unique.
 
-*Needs:* ExplicitZetaBounds §§0.2, 0.4 (`gap:rh-up-to-height`) and 0.4b (the three records); Mathlib
+*Needs:* ExplicitZetaBounds §§0.2, 0.4 and 0.4b (the three records); Mathlib
 `riemannZeta`, `analyticOrderNatAt`; ZerosOfLFunctions §4.1.
 
 **Checks.**
@@ -919,7 +918,7 @@ of ExplicitZetaBounds §0.3: every `f ∣ q` with `f ≥ 2` has `f ≤ q` and `H
 lines 29–36; the moduli Ramaré takes from it are listed at `ramare-2002` lines 152–159, the largest
 being `486`), which is therefore not a hypothesis of any theorem here.
 
-*Needs:* ExplicitZetaBounds §§0.2–0.4b (`gap:grh-up-to-height`); Mathlib
+*Needs:* ExplicitZetaBounds §§0.2–0.4b; Mathlib
 `DirichletCharacter.LFunction`, `DirichletCharacter.IsPrimitive`.
 
 **Checks.**
@@ -1087,7 +1086,7 @@ being `486`), which is therefore not a hypothesis of any theorem here.
   `200 ≤ x ≤ x₁`, `44 ≤ x ≤ x₁`; and the values `θ(x₁)` and `π_r(x₁)`, `r ∈ {2, 3, 4, 5}`, that
   enter the constants `C₀` (`deleglise-nicolas-2019-landau` lines 706–750, 758–762, 771, 785–787).
 
-*Needs:* the carriers of Layer 0; Mathlib `Nat.nth Nat.Prime`.
+*Needs:* §0.3a (`li`); §0.4 (Büthe's constant `A` and transfer); AnalyticNumberTheoryPartI §0.8 (the constant `E`); Tau Ceti `TauCeti.LFunctions.mertensConstant`; Mathlib `Nat.nth Nat.Prime`.
 
 ### 1.4 Prime-gap verifications
 
@@ -1214,7 +1213,7 @@ conductor `d ∣ q`, `3 ≤ d ≤ q`, with the same real zeros (Conventions), an
 `(1 − β) log q ≥ (1 − β) log d`; the principal character has no real zero in `(0, 1)`, `ζ` having
 none.
 
-*Needs:* ExplicitZetaBounds §7.9 (`gap:real-zero-gap`), §0.3 (`LFunction_ne_zero_of_platt`, for the
+*Needs:* ExplicitZetaBounds §7.9, §0.3 (`LFunction_ne_zero_of_platt`, for the
 trivial case) and §0.4b (*LuZamanZhaoRecord*); Mathlib `DirichletCharacter.LFunction`,
 `DirichletCharacter.IsPrimitive`, `DirichletCharacter.conductor`.
 
@@ -1223,6 +1222,42 @@ trivial case) and §0.4b (*LuZamanZhaoRecord*); Mathlib `DirichletCharacter.LFun
 - The passage to a modulus is one-way in `log`: the character modulo `6` induced by `χ₋₃` has the
   real zeros of `L(s, χ₋₃)`, and the bound `(1 − β) log 6 ≥ c` it gets is weaker than
   `(1 − β) log 3 ≥ c` at the conductor, never stronger.
+
+### 1.8 Further finite-range verifications
+
+- *RamarePsiRange*: `|ψ(x) − x| ≤ 0.8 √x` for `1500 ≤ x ≤ 10¹⁰` (`ramare2013aa` lines 205–207,
+  (4.1)–(4.2), quoted there from the tabulation of `ψ` up to `10¹⁰` of `ramare-rumely-1996` §5.2,
+  the note to Table 2, p. 423; the other clause of (4.1)–(4.2) is the consequence below). On that
+  range *ButheFinerRange* gives only
+  `−0.8 √x ≤ x − ψ(x) ≤ 0.81 √x`.
+- *Axler2018MertensRange*: with `η_A(x) = 1/(20 log³ x) + 3/(16 log⁴ x)`,
+  `∑_{p ≤ x} 1/p − log log x − B ≥ −η_A(x)` for `1 < x ≤ 19 035 709 163` and
+  `∑_{p ≤ x} 1/p − log log x − B ≤ η_A(x)` for `46 909 074 ≤ x ≤ 19 035 709 163` (the direct
+  computation on which `axler-2018` Proposition 5.1 of arXiv 1703.08032, Proposition 7 in print,
+  rests below the range of the `θ`-bound `0.15 x/log³ x` of §3.7).
+- *SchoenfeldMertensRange*: `|∑_{p ≤ x} 1/p − log log x − B| < (3 log x + 4)/(8π√x)` for
+  `13.5 ≤ x ≤ 2657` (`schoenfeld-1976`, the proof of Corollary 2: Theorem 20 of
+  `rosser-schoenfeld-1962` on `[32.5, 2657]` and a direct check on `[13.5, 32.5]`).
+
+Consequence, a theorem of this section: under `ButheVerified`, `|ψ(x) − x| ≤ √x` for every real
+`x` with `8 ≤ x ≤ 10¹⁹`; on `[8, 10¹⁰]` this is the other clause of `ramare2013aa` (4.1)–(4.2).
+Route:
+`ButheVerified` on `(11, 10¹⁹]`; on `[8, 11]`, `ψ(x) ≤ x` and `ψ` is `log 840` on `[8, 9)`,
+`log 2520` on `[9, 11)` and `log 27 720` at `11`, while `x − √x` increases, so `x − ψ(x) ≤ √x`
+follows from `9 − √9 = 6 < log 840 = 6.733`, `11 − √11 = 7.683 < log 2520 = 7.832` and
+`11 − √11 < log 27 720 = 10.230`.
+
+*Needs:* §1.3 (`ButheVerified`); Tau Ceti `TauCeti.LFunctions.mertensConstant`; Mathlib
+`Chebyshev.psi`.
+
+**Checks.**
+
+- The constant `0.8` of *RamarePsiRange* does not hold from `100`: as `x → 1423⁻`,
+  `(x − ψ(x))/√x` tends to `0.8032…`, which is why *ButheFinerRange*, from `100`, has `0.81`.
+- The consequence does not extend below `7`: at `x = 6.99`, `ψ(x) = log 60 = 4.094` and
+  `x − ψ(x) = 2.896 > √6.99 = 2.644`.
+- *SchoenfeldMertensRange* cannot start at `13`: at `x = 13` the left side is `0.1406` and the
+  right side `0.1291`; at `x = 13.5` they are `0.1260` and `0.1279`.
 
 ### Examples
 
@@ -1234,8 +1269,7 @@ trivial case) and §0.4b (*LuZamanZhaoRecord*); Mathlib `DirichletCharacter.LFun
 
 Mathlib `riemannZeta`, `analyticOrderNatAt`, `DirichletCharacter.LFunction`,
 `DirichletCharacter.IsPrimitive`, `Real.eulerMascheroniConstant`, `Nat.nth`; Tau Ceti
-`TauCeti.LFunctions.mertensConstant`; ExplicitZetaBounds §§0.2–0.4b, 7.9 (the gaps
-`rh-up-to-height`, `grh-up-to-height`, `real-zero-gap`); ZerosOfLFunctions §4.1;
+`TauCeti.LFunctions.mertensConstant`; ExplicitZetaBounds §§0.2–0.4b, 7.9; ZerosOfLFunctions §4.1;
 AnalyticNumberTheoryPartI §§0.2, 0.8, 0.21, 0.34, 1.6; Layer 0. No later layer is used; the
 instance of §1.6's enclosure of `B` at the elementary constants is stated in §4.1.
 
@@ -1290,7 +1324,7 @@ explicit formula with a numerical error below, and from explicit bounds for sums
 - The truncated explicit formula with a numerical error (`cully-hugill-johnston-2021` lines 83–93,
   Theorem 1.2, arXiv v5 numbering). Assume `RH(3 000 175 332 800)`, the classical-shape region with
   `R₀ = 5.5666305` (`gap:classical-zero-free-constants`), Ford's region of ExplicitZetaBounds §7.2
-  for `t ≥ 1.88·10¹⁴`, the region of `gap:vinogradov-korobov-constants`, and *PsiThetaUpper*
+  for `t ≥ 1.88·10¹⁴`, the region of ExplicitZetaBounds §7.6 (constant `57.54`), and *PsiThetaUpper*
   `(1 + 1.93378·10⁻⁸, 1.04320, e⁴⁰)` (§2.2). For `α ∈ (0, 1/2]`, `λ ≥ θ'/T` and `x_M ≥ e⁴⁰`, every
   `x ≥ x_M` and every `T` with `max(51, log x) < T < (x^α − 2)/2` satisfy
   `|ψ(x) − x + ∑_{|γ| ≤ T} x^ρ/ρ| ≤ E(x, T)`, the sum over the zeros with multiplicity, where `E` is
@@ -1370,8 +1404,8 @@ explicit formula with a numerical error below, and from explicit bounds for sums
 ExplicitZetaBounds §5.4; for the sums over the ordinates, §1.1 (*FioriKadiriSwidinskyZeroSums*,
 `ZetaZeroReciprocalSum`, `ZetaZeroCountLowRange`); for the truncated explicit formula, ExplicitZetaBounds §6.1 (the
 Perron formula), §3.4 (Delange's inequality) and §7.2 (Ford's region), §0.1 (`brun_titchmarsh`),
-*PsiThetaUpper* (§2.2), `gap:rh-up-to-height`, `gap:classical-zero-free-constants`,
-`gap:vinogradov-korobov-constants`; for *DudekExplicitFormula*, ExplicitZetaBounds §6.1,
+*PsiThetaUpper* (§2.2), ExplicitZetaBounds §§0.2, 0.4, `gap:classical-zero-free-constants`,
+ExplicitZetaBounds §7.6; for *DudekExplicitFormula*, ExplicitZetaBounds §6.1,
 ZerosOfLFunctions §5.6, Mathlib `riemannZeta_one_sub` (the functional equation), §0.1 and
 `gap:explicit-zero-count-error`.
 
@@ -1716,7 +1750,7 @@ continuous at `0` and has `|𝓕φ(y)| ≤ C |y|^{−β}` for `y ≠ 0`.
 *Needs:* §1.1 (`ZetaZeroCountLowRange`); §2.1 (the zero sums); Mathlib `riemannZeta`, `mellin`,
 `Real.fourier_real_eq`; Tau Ceti `TauCeti.Contour.Cycle.classicalResidueTheorem_nullHomologous`;
 ExplicitZetaBounds §5.2 (`gap:explicit-zero-count-error`) and §6.3a (the extremal approximants and
-the bounds for `(z coth z)′`); `gap:rh-up-to-height`.
+the bounds for `(z coth z)′`); ExplicitZetaBounds §§0.2, 0.4.
 
 **Checks.**
 
@@ -1735,8 +1769,8 @@ the bounds for `(z coth z)′`); `gap:rh-up-to-height`.
 
 ZerosOfLFunctions §§4.1, 4.5, 5.6, 8.4; Mathlib `RiemannHypothesis`, `mellin`; Layers 0 (§0.1 for
 §§2.1 and 2.5) and 1; ExplicitZetaBounds §5.4 (the weighted sums over ordinates) and §§3.4, 6.1
-and 7.2 (for the truncated explicit formula of §2.1); the gaps `rh-up-to-height`,
-`classical-zero-free-constants`, `vinogradov-korobov-constants`, `explicit-zero-count-error`. No
+and 7.2 (for the truncated explicit formula of §2.1); ExplicitZetaBounds §§0.2, 0.4, 7.6; the
+gaps `classical-zero-free-constants`, `explicit-zero-count-error`. No
 later layer is used; the hypothesis
 *PsiThetaUpper* of §§2.1–2.2 is a statement about Layer 0 objects, discharged in §3.7 by a route
 that does not use §2.1.
@@ -1751,7 +1785,7 @@ from the general scheme of §3.1, that is from (c) or (d), or from one of the de
 of the paper's table proposition, under the height `RH(H)` and the zero-free region the paper used.
 The hypotheses of each instance are therefore: the named `RH(H)`, the region
 (`gap:classical-zero-free-constants`, or the region a section names), the zero-counting error
-(`gap:explicit-zero-count-error`), the zero density the source uses (`gap:explicit-zero-density`
+(`gap:explicit-zero-count-error`), the zero density the source uses (ExplicitZetaBounds §§8.1, 8.3
 where the supplier states it at the source's height, a zero input of this roadmap otherwise), for
 (d) the truncated explicit formula the source uses (§2.1, or a zero input), the paper's table
 proposition, `ButheVerified`, and the paper's finite-range proposition.
@@ -1773,7 +1807,7 @@ instances evaluate. The `θ` and `π` forms follow by §0.5.
   (`ClassicalZeroFreeRegion R (2π)`, the predicate of ExplicitZetaBounds §7.3a; the classical-shape
   region with constant `R` implies it) and
   no zero in the critical strip with `|t| ≤ 14` (the low-height verification named in
-  `gap:rh-up-to-height`), and suppose `ZetaZeroCubeSum` (§1.1), the bound for the sum of `1/γ³`
+  ExplicitZetaBounds §0.4), and suppose `ZetaZeroCubeSum` (§1.1), the bound for the sum of `1/γ³`
   over the zeros that the source's Lemma 3.4 takes from Rosser (`dusart-2016` line 460). Put
   `X = √(log x/R)` and `ε_R(x) = √(8/π) X^{1/2} e^{−X}`. Then
   `max(|θ(x) − x|, |ψ(x) − x|) < x ε_R(x)` whenever `X ≥ max(8.36, 8/R)`. The statement at
@@ -1829,7 +1863,7 @@ instances evaluate. The `θ` and `π` forms follow by §0.5.
   1201–1267, Theorem 13; `fiori-kadiri-swidinsky-2023-psi` Theorems 1.1–1.2).
   Let `H ≥ 4πe` with `RH(H)`; let `ν > 0` on `[H, ∞)` be such that `ζ` has no zero with `|γ| ≥ H`
   and `β ≥ 1 − ν(|γ|)` (the classical shape `ν(t) = 1/(R₀ log t)`, the region `ν₂` of §3.4, or the
-  Vinogradov–Korobov shape of `gap:vinogradov-korobov-constants`); let `1/2 < σ < 1` and `D`
+  Vinogradov–Korobov shape of ExplicitZetaBounds §7.6); let `1/2 < σ < 1` and `D`
   continuous and nondecreasing with `N°(σ, t) ≤ D(t)` for `t ≥ H`; and let `x`, `T` satisfy a
   truncated explicit formula with relative error `ε₁`, that is
   `|ψ(x) − x + ∑_{|γ| ≤ T*} x^ρ/ρ| ≤ ε₁ x` for some `T* ≤ T` (`T* = T` in the forms of §2.1). Then
@@ -1952,15 +1986,15 @@ propositions of this section; the rows are data in the statement:
   instance at a row carries *OdlyzkoZeroSums* for `s₀`: the rows `(b₀, σ₀, m, δ, T₁, ε₀)`, each with the density constants `(c₁, c₂, c₃)` of Kadiri's
   table at `σ₀` (`faber-kadiri-2015` lines 818–848, Table 2: the left column for `b₀ < 45` and
   `b₀ > 1000`, the right column, small at `T = H`, for `45 ≤ b₀ ≤ 1000`, as the corrigendum's lines
-  90–93 say). It asserts that the general form of `gap:explicit-zero-density` (ExplicitZetaBounds
-  §8.1) at `σ₀`, `H = H₀ − 1` and Kadiri's auxiliary abscissa (`faber-kadiri-2015` lines 849–850)
+  90–93 say). It asserts that the general form of ExplicitZetaBounds §8.1 at `σ₀`, `H = H₀ − 1`
+  and Kadiri's auxiliary abscissa (`faber-kadiri-2015` lines 849–850)
   is at most `c₁ T + c₂ log T + c₃` for `T ≥ H₀`, and that `ε` of (c) at the row is at most `ε₀`; in
   particular the row `(20, 0.89, 4, 1.363·10⁻⁵, 1 132 491, 5.3688·10⁻⁴)` with
   `(c₁, c₂, c₃) = (0.4617, 0.6644, −340 272)` (line 838; `kadiri-2013-density` line 659).
 - *PlattTrudgianTable* (`platt-trudgian-2021-error` lines 81–92, Table 1, `R = 5.573412`), for (d)
   with `H = 3·10¹²`, the classical-shape region, the Dudek-shape
   error `ε₁ = 2 log² x/T` of §2.1, `T = exp(2 √(log x/R))`, and the density of
-  `gap:explicit-zero-density` at its §8.3 parameters (`platt-trudgian-2021-error` lines 131–141,
+  ExplicitZetaBounds §8.3 at the paper's parameters (`platt-trudgian-2021-error` lines 131–141,
   Lemma 5): the rows `(X, σ, A, B, C, ε₀)`, in particular
   `(1000, 0.98, 461.9, 1.52, 1.89, 1.20·10⁻⁵)` and `(10 000, 0.99, 535.4, 1.51, 1.94, 6.78·10⁻²⁹)`.
 - *JohnstonYangTable* (`johnston-yang-2023` lines 95–113, Table 1), for (d) with
@@ -2003,7 +2037,7 @@ propositions of this section; the rows are data in the statement:
   next row. The rows `b ≤ 2000` are for Büthe's general theorem of §2.3 at the height
   `2 445 999 556 030`; the rows `b ≥ 2500` are for (d) in the form of their Theorem 13, with the
   Dudek-shape error of §2.1, the classical-shape region, `s₂` of their (A.14) and the density of
-  `gap:explicit-zero-density` at its §8.3 parameters (their Table 7, lines 1180–1200). In particular
+  ExplicitZetaBounds §8.3 at the paper's parameters (their Table 7, lines 1180–1200). In particular
   `ε(20) = 4.26760·10⁻⁵`, `ε(30) = 2.87549·10⁻⁷`, `ε(40) = 1.93378·10⁻⁸`, `ε(45) = 1.09073·10⁻⁸`,
   `ε(50) = 1.11990·10⁻⁹`, `ε(100) = 2.45299·10⁻¹²`, `ε(200) = 2.18154·10⁻¹²`,
   `ε(2000) = 1.92279·10⁻¹²` and `ε(2500) = 9.06304·10⁻¹³`.
@@ -2031,8 +2065,8 @@ full range of Broadbent–Kadiri–Lumley–Ng–Wilk's form and for Fiori–Kad
 general theorem, for the rows `b ≤ 2000` of *BKLNWPsiTable*); §1.1 (with
 *FioriKadiriSwidinskyZeroSums*); ExplicitZetaBounds §8.3a (the density predicate); ExplicitZetaBounds
 §§5.2a and 7.3a (the zero-count and classical-region predicates); `gap:classical-zero-free-constants`;
-`gap:vinogradov-korobov-constants` (for (d) in that shape); ExplicitZetaBounds §5.2
-(`gap:explicit-zero-count-error`); ExplicitZetaBounds §§8.1, 8.3 (`gap:explicit-zero-density`);
+ExplicitZetaBounds §7.6 (for (d) in that shape); ExplicitZetaBounds §5.2
+(`gap:explicit-zero-count-error`); ExplicitZetaBounds §§8.1, 8.3;
 ExplicitZetaBounds §5.4; Mathlib `Real.exp`, `Real.sqrt`, `Real.log`.
 
 **Checks.**
@@ -2114,7 +2148,8 @@ triple), *DusartThesisTable*, *RosserSchoenfeld1962Range*, `Schoenfeld1976Range`
 
 *Needs:* §3.1(b); §0.3; §0.5; §1.1; §1.3 (`ButheVerified`, `Schoenfeld1976Range`,
 *RosserSchoenfeld1962Range*, *SchoenfeldTheorem7Range*); AnalyticNumberTheoryPartI §0.3 (the
-statement of *SchoenfeldFiniteRangeInput*); `gap:rh-up-to-height`; `gap:classical-zero-free-constants`;
+statement of *SchoenfeldFiniteRangeInput*); ExplicitZetaBounds §§0.2, 0.4;
+`gap:classical-zero-free-constants`;
 ExplicitZetaBounds §5.2 (`gap:explicit-zero-count-error`, Rosser's bound).
 
 ### 3.3 Dusart's bounds
@@ -2176,7 +2211,7 @@ Under the hypotheses of §3.1(b) at Dusart's parameters (`RH(30 610 046 000)`,
   `(1 + 1.93378·10⁻⁸) √x + 1.777745 x^{1/3}`, which implies both upper forms.
 
 *Needs:* §3.1(a), (b); §3.7; §0.3; §0.5; §1.1; §1.3; AnalyticNumberTheoryPartI §0.3;
-`gap:rh-up-to-height`; `gap:classical-zero-free-constants`; `gap:explicit-zero-count-error`.
+ExplicitZetaBounds §§0.2, 0.4; `gap:classical-zero-free-constants`; `gap:explicit-zero-count-error`.
 
 ### 3.4 Faber–Kadiri, Trudgian, Platt–Trudgian, Johnston–Yang and Fiori–Kadiri–Swidinsky
 
@@ -2184,7 +2219,7 @@ Under the hypotheses of §3.1(b) at Dusart's parameters (`RH(30 610 046 000)`,
   `faber-kadiri-2018-corrigendum` line 98): under `RH(30 610 046 000)`, the
   classical-shape region with `R₀ = 5.69693`, Rosser's zero-count triple, Kadiri's density
   `N(σ₀, T) ≤ c₁ T + c₂ log T + c₃` for `T ≥ H₀` at the abscissa `σ₀` of each row (`0.89` at
-  `b₀ = 20`), from the general form of `gap:explicit-zero-density` (ExplicitZetaBounds §8.1) with
+  `b₀ = 20`), from the general form of ExplicitZetaBounds §8.1 with
   the constants `(c₁, c₂, c₃)` that *FaberKadiriTable* records for the row
   (`faber-kadiri-2018-corrigendum` lines 90–93 and 98; `faber-kadiri-2015` lines 818–848, Table 2),
   *OdlyzkoZeroSums* (for `T₀ = 1 132 491` and `s₀`), *FaberKadiriTable* and `ButheVerified`:
@@ -2246,7 +2281,7 @@ Under the hypotheses of §3.1(b) at Dusart's parameters (`RH(30 610 046 000)`,
   Corollary 2): under `RH(3 000 175 332 800)`, the classical-shape region with
   `R = 5.573412`, the zero-count error, the density bounds
   `N°(σ, T) ≤ C₁(σ) T^{8(1−σ)/3} log^{5−2σ} T + C₂(σ) log² T` for `T ≥ H₀` of
-  `gap:explicit-zero-density` (ExplicitZetaBounds §8.3 at the paper's parameters,
+  ExplicitZetaBounds §8.3 (at the paper's parameters,
   `platt-trudgian-2021-error` lines 131–141), the truncated explicit formula of §2.1 in its Dudek
   shape under that section's hypotheses (the paper's Lemma 1, lines 101–112, quotes Dudek's
   statement; for `log x ≥ 1000` and its `T = exp(2 √(log x/R))` the shape of §2.1 gives the same
@@ -2372,9 +2407,9 @@ Zero inputs of this section:
 *Needs:* §3.1(b), (c), (d) and their table propositions; §2.1 (the truncated explicit formula, for
 Platt–Trudgian and Fiori–Kadiri–Swidinsky); §3.2 (the argument of Schoenfeld's Theorem 11);
 §§3.3, 3.7 (the `ψ − θ` bound of Platt–Trudgian's `θ` form, and *PsiThetaUpper*); §0.3; §0.4;
-§0.5; §1.1; §1.3; `gap:rh-up-to-height`; `gap:classical-zero-free-constants`; ExplicitZetaBounds
+§0.5; §1.1; §1.3; ExplicitZetaBounds §§0.2, 0.4; `gap:classical-zero-free-constants`; ExplicitZetaBounds
 §7.2 (Ford's region, for `ν₂`); ExplicitZetaBounds §5.2 (`gap:explicit-zero-count-error`);
-ExplicitZetaBounds §§8.1, 8.3 (`gap:explicit-zero-density`); the zero inputs
+ExplicitZetaBounds §§8.1, 8.3; the zero inputs
 *JohnstonYangDensityTable*, *JohnstonYangExplicitFormula* and *FioriKadiriSwidinskyDensity*.
 
 ### 3.4a The admissible shape, its conversions and the numerical π-transfer
@@ -2667,7 +2702,7 @@ statement of *RosserSchoenfeldFiniteRangeInput*); ZerosOfLFunctions §§8.5, 8.9
 
 ### 3.6 Bounds from a Vinogradov–Korobov region
 
-Under `RH(3 000 175 332 800)`, the region of `gap:vinogradov-korobov-constants` (constant
+Under `RH(3 000 175 332 800)`, the region of ExplicitZetaBounds §7.6 (constant
 `57.54`), the zero-count error, the zero inputs *JohnstonYangDensityTable* and
 *JohnstonYangExplicitFormula* of §3.4, the table proposition *JohnstonYangVKRow* below, the
 hypotheses of Johnston–Yang's Theorem 1.1 in §3.4 (among them the classical-shape region with
@@ -2712,7 +2747,7 @@ function `s₁ + s₂ + ε₁` of §3.1(d) is at most
 
 Fiori–Jaskari (`fiori-jaskari-2026` Theorem 1.1, *(preprint)*), under `RH(3 000 175 332 800)` and
 the Vinogradov–Korobov-type region and zero-density inputs of that paper, taken with the paper's
-constants as parameters of `gap:vinogradov-korobov-constants` and `gap:explicit-zero-density`: for
+constants as parameters of ExplicitZetaBounds §7.6 and §§8.1, 8.3: for
 every `x₀ ≥ e³` there is an explicit `L(x₀)`, with `L(e³) = 0.239` and `L(e⁵⁰⁰⁰) = 8.638·10⁻¹¹`,
 such that for `x ≥ x₀`
 `|ψ(x) − x| < L(x₀) x exp(−0.1982767 (1 + log log log x/(15 log log x)) (log x)^{3/5} (log log x)^{−1/5})`.
@@ -2723,7 +2758,7 @@ conditional bounds that assume the zero-free half-plane `Re s > 7/8` are not sta
 *Needs:* §3.1(d) with the Vinogradov–Korobov region in place of the classical one; §3.4 (the
 rows of Theorem 1.1, *JohnstonYangDensityTable*, *JohnstonYangExplicitFormula*); §2.3; §3.1
 (*BKLNWPsiTable*); §3.7 (*PsiThetaUpper*); §1.3 (`ButheVerified`, *JohnstonYangRange*);
-`gap:rh-up-to-height`; `gap:vinogradov-korobov-constants`; `gap:explicit-zero-count-error`;
+ExplicitZetaBounds §§0.2, 0.4, 7.6; `gap:explicit-zero-count-error`;
 §0.3; §0.4.
 
 **Checks.**
@@ -2734,11 +2769,11 @@ rows of Theorem 1.1, *JohnstonYangDensityTable*, *JohnstonYangExplicitFormula*);
 ### 3.7 The θ-tables of Broadbent–Kadiri–Lumley–Ng–Wilk and Axler's θ-bound
 
 Under `RH(3 000 175 332 800)`, the classical-shape region with `R = 5.573412`, the zero count, the
-density bounds of `gap:explicit-zero-density`, the hypotheses of the truncated explicit formula of
+density bounds of ExplicitZetaBounds §§8.1, 8.3, the hypotheses of the truncated explicit formula of
 §2.1 other than *PsiThetaUpper* (the classical-shape region with `R₀ = 5.5666305`, Ford's region of
-ExplicitZetaBounds §7.2 for `t ≥ 1.88·10¹⁴` and the region of `gap:vinogradov-korobov-constants`),
+ExplicitZetaBounds §7.2 for `t ≥ 1.88·10¹⁴` and the region of ExplicitZetaBounds §7.6 (constant `57.54`)),
 which the rows `b ≥ 2500` of *BKLNWPsiTable* use, `ZetaZeroCubeSum` (§1.1) and the absence of zeros
-with `0 < Re s < 1` and `|Im s| ≤ 14` (`gap:rh-up-to-height`), which §3.1(a) uses in the discharge
+with `0 < Re s < 1` and `|Im s| ≤ 14` (ExplicitZetaBounds §0.4), which §3.1(a) uses in the discharge
 of *PsiThetaUpper* below, *BKLNWPsiTable* (§3.1), *BKLNWThetaTables* below, `ButheVerified` and
 *BKLNWRange* (`broadbent-kadiri-lumley-ng-wilk-2021`, arXiv v2: Theorem 1, Corollaries 2.1, 5.1 and
 11.1, Tables 8, 14, 15). These are *the hypotheses of §3.7*; a statement
@@ -2837,12 +2872,12 @@ Table propositions of this section:
   `1.70330·10⁻⁴` being the value with the constants of the first block).
 
 *Needs:* §3.1(a), (d) and *BKLNWPsiTable*; §2.3 (Büthe's general theorem); §2.1 (for the rows
-`b ≥ 2500`, with its hypotheses: ExplicitZetaBounds §7.2, `gap:vinogradov-korobov-constants`);
+`b ≥ 2500`, with its hypotheses: ExplicitZetaBounds §§7.2, 7.6);
 §0.3 (the general-input bounds); Mathlib `Chebyshev.psi_sub_theta_le_psi_add_psi_add_psi`; §1.1
 (`ZetaZeroCubeSum`); §1.3
 (`ButheVerified`, *ButheFinerRange*, *BKLNWRange*, *Axler2024Range*);
-`gap:rh-up-to-height` (with the absence of zeros up to height `14`);
-`gap:classical-zero-free-constants`; `gap:explicit-zero-count-error`; `gap:explicit-zero-density`.
+ExplicitZetaBounds §§0.2, 0.4 (with the absence of zeros up to height `14`);
+`gap:classical-zero-free-constants`; `gap:explicit-zero-count-error`; ExplicitZetaBounds §§8.1, 8.3.
 
 **Checks.**
 
@@ -2862,7 +2897,76 @@ Table propositions of this section:
 refereed bounds of the same shape are §3.3's rows and §3.7's `57.184 x/log⁴ x` (for `θ`, from
 `2·10¹¹`).
 
-*Needs:* §2.6; §3.4; §1.3 (`ButheVerified`, *ChirreHelfgottRange*); `gap:rh-up-to-height`.
+*Needs:* §2.6; §3.4; §1.3 (`ButheVerified`, *ChirreHelfgottRange*); ExplicitZetaBounds §§0.2, 0.4.
+
+### 3.9 Relative bounds for ψ from 10⁸, e²¹ and 10¹⁹
+
+Under the hypotheses of §3.7:
+
+- `|ψ(x) − x| ≤ 8·10⁻⁵ x` for every real `x ≥ 10⁸`, given also *RamarePsiRange* (§1.8). Route: on
+  `[10⁸, 10¹⁰]`, `0.8 √x ≤ 8·10⁻⁵ x` because `√x ≥ 10⁴`; from `10¹⁰` on, Corollary 15.1 of §3.7 at
+  `b = log 10¹⁰` gives `max(0.94·10⁻⁵, 1.93378·10⁻⁸) x = 9.4·10⁻⁶ x`.
+- `|ψ(x) − x| ≤ 2.58843·10⁻⁵ x` for every real `x ≥ e²¹`: Corollary 15.1 of §3.7 at `b = 21`,
+  since `0.94 e^{−10.5} = 2.588426…·10⁻⁵`.
+- `|ψ(x) − x| < 9·10⁻⁷ x/log x` for every real `x ≥ 10¹⁹`. Route:
+  `|ψ(x) − x| ≤ |θ(x) − x| + (ψ(x) − θ(x))`, with `|θ(x) − x| < 3.7979·10⁻⁵ x/log² x` for
+  `x ≥ 10¹⁹` and, by Corollary 5.1 at `b = 40`,
+  `ψ(x) − θ(x) < (1 + 1.93378·10⁻⁸) √x + 1.04320 x^{1/3}` (both §3.7). Multiplied by `log x/x` the
+  right side is `3.7979·10⁻⁵/log x + log x ((1 + 1.93378·10⁻⁸) x^{−1/2} + 1.04320 x^{−2/3})`, each
+  of whose terms decreases for `log x ≥ 2`; at `x = 10¹⁹` it is
+  `8.6811·10⁻⁷ + 1.3835·10⁻⁸ + 9.8·10⁻¹² < 8.82·10⁻⁷`.
+
+*Needs:* §3.7 (Corollaries 5.1 and 15.1, and the `θ`-bound `3.7979·10⁻⁵ x/log² x`); §1.8
+(*RamarePsiRange*); §1.3 (`ButheVerified`).
+
+**Checks.**
+
+- At `b = 20` Corollary 15.1 gives `0.94 e^{−10} = 4.267593…·10⁻⁵`, the row `ε(20) = 4.26760·10⁻⁵`
+  of *BKLNWPsiTable* rounded up; the second item is the same corollary at `b = 21`.
+- The first item needs *RamarePsiRange* (negative control): with the `0.81` of *ButheFinerRange*
+  the route gives `8.1·10⁻⁵ x` at `x = 10⁸`, and Corollary 15.1 at `b = log 10⁸` gives
+  `9.4·10⁻⁵ x`.
+- The relative bound `1.93378·10⁻⁸ x` of §3.7 gives the third item only while
+  `1.93378·10⁻⁸ log x ≤ 9·10⁻⁷`, that is `log x ≤ 46.54`; the route through `θ` holds at every
+  `x ≥ 10¹⁹`.
+
+### 3.10 Bounds of the shape x/log^β x for ψ(x) − ⌊x⌋ *(preprint)*
+
+`|ψ(x) − ⌊x⌋| < B_β x/log^β x` for every real `x ≥ e²⁰` and `β = 1, 2, 3, 4`, with
+`(B₁, B₂, B₃, B₄) = (8.96237·10⁻⁴, 0.0188209, 0.395239, 75.1090)` (`johnstonLeongTudzi2024`
+Lemma A.5, *(preprint)*), under the hypotheses of §3.7, which include *BKLNWPsiTable* and the
+hypotheses of its rows, the hypotheses of Fiori–Kadiri–Swidinsky's `ψ` bound of §3.4, and the
+table proposition *JohnstonLeongTudziTable* below. Route (the source's, from the tables of
+Broadbent et al. up to `e³⁰⁰⁰` and Fiori–Kadiri–Swidinsky's bound beyond):
+`|ψ(x) − ⌊x⌋| ≤ |ψ(x) − x| + {x}` with `{x} < 1`. For `e^b ≤ x ≤ e^{b⁺}`, where `b` is a row of
+*BKLNWPsiTable* with `20 ≤ b < 3000` and `b⁺` is the smaller of the next row and `3000`, the row
+gives `|ψ(x) − x| < ε(b) x`, so `(log^β x/x) |ψ(x) − ⌊x⌋| < L^β (ε(b) + e^{−L})` with
+`L = log x ∈ [b, b⁺]`, which the table proposition bounds by `B_β`. For `x ≥ e³⁰⁰⁰`,
+Fiori–Kadiri–Swidinsky's `|ψ(x) − x| ≤ 9.22022 x (log x)^{3/2} exp(−0.8476836 √log x)` (§3.4)
+gives at most `L^β (9.22022 L^{3/2} e^{−0.8476836 √L} + e^{−L})`, which decreases in `L` for
+`L ≥ 169` and at `L = 3000` is below `3.2·10⁻¹¹`, `9.4·10⁻⁸`, `2.9·10⁻⁴` and `0.85` for
+`β = 1, 2, 3, 4`, each below `B_β`. The refereed bounds of nearby shapes are the third item of §3.9
+and the rows of §3.3 for `ψ`, and the strip constants of §3.7 for `θ`.
+
+Table proposition of this section:
+
+- *JohnstonLeongTudziTable*: for `β = 1, 2, 3, 4` and every row `b` of *BKLNWPsiTable* with
+  `20 ≤ b < 3000`, with `b⁺` as above, `L^β (ε(b) + e^{−L}) ≤ B_β` for every `L ∈ [b, b⁺]`
+  (`johnstonLeongTudzi2024` Lemma A.5, *(preprint)*).
+
+*Needs:* §3.7 (its hypotheses, with *BKLNWPsiTable* of §3.1); §3.4 (Fiori–Kadiri–Swidinsky's `ψ`
+bound and its hypotheses); Mathlib `Int.floor`, `Real.exp`, `Real.log`.
+
+**Checks.**
+
+- The sizes of the constants, and what the proposition asks of the table: with the row
+  `ε(20) = 4.26760·10⁻⁵` at `L = 21`, `L^β (ε(20) + e^{−L})` is `8.96212·10⁻⁴`, `0.0188205` and
+  `0.395229` for `β = 1, 2, 3`, just below `B₁`, `B₂`, `B₃`, and at `L = 21.001` it is
+  `8.96255·10⁻⁴`, `0.0188222` and `0.395286`, above them; `2500⁴ ε(2000) = 75.10898…` is just below
+  `B₄`, and `2500.001⁴ ε(2000) = 75.10910…` is above it. So *JohnstonLeongTudziTable* holds only if
+  the row after `b = 20` is at most `21` and the row after `b = 2000` is at most `2500`.
+- A row is used only on its own strip: on `[e²⁰⁰⁰, e³⁰⁰⁰]` the row `ε(2000) = 1.92279·10⁻¹²` alone
+  would give `3000⁴ ε(2000) = 155.75` for `β = 4`, above `B₄`.
 
 ### Examples
 
@@ -2879,9 +2983,8 @@ Layers 0–2 (§2.1's truncated explicit formula for §3.1(d), §2.3's general t
 statements of the inputs proved in §§3.2, 3.5); ExplicitZetaBounds §5.4 (the weighted sums over
 ordinates), §7.2 (the region `ν₂` of §3.4, and Ford's region among the hypotheses of §2.1 that
 §3.7 carries) and §§5.2a, 7.3a (the zero-count and classical-region predicates); the gaps
-`rh-up-to-height`,
-`classical-zero-free-constants`, `explicit-zero-count-error`, `explicit-zero-density`,
-`vinogradov-korobov-constants`; the zero
+`classical-zero-free-constants`, `explicit-zero-count-error`; ExplicitZetaBounds §§0.2, 0.4, 7.6,
+8.1 and 8.3; the zero
 inputs *ZeroCountBound* at Trudgian's and Platt–Trudgian's triples (§3.1, ExplicitZetaBounds
 §5.2a's predicate), *JohnstonYangDensityTable*, *JohnstonYangExplicitFormula* and
 *FioriKadiriSwidinskyDensity* (§3.4). No later layer is used.
@@ -2961,7 +3064,7 @@ Mathlib's constant for `ψ`), which need no hypothesis:
   `1.44/√x + 1.75·10⁻¹² ≤ 113.67/√x + 1.047·10⁻¹²`. It is sharper than Ramaré's `0.0067/log x` from
   `x = 1.95·10¹¹` on, and is stated beside Ramaré's forms, not in their place.
 - Broadbent–Fiori–Kadiri–Ng–Wilk (`broadbent-fiori-kadiri-ng-wilk-2026` Theorem 4 and its table,
-  *(preprint)*), from the bounds of §§3.4 and 3.7 and the density of `gap:explicit-zero-density`:
+  *(preprint)*), from the bounds of §§3.4 and 3.7 and the density of ExplicitZetaBounds §§8.1, 8.3:
   `∑_{n ≤ x} Λ(n)/n = log x − γ + O*(C_ℓ/log^ℓ x)` for `x ≥ x₀` with `(ℓ, C_ℓ, x₀) = (1, 0.2967, 23)`,
   `(1, 5.86·10⁻⁴, e²⁰)`, `(1, 1.57·10⁻⁴, 10¹⁰)`, `(2, 1.28, 2)`, `(2, 0.0118, e²⁰)`; and the
   exponential form `O*(9.2203 (log x)^{3/2} exp(−0.84768 √log x))` for `x ≥ 2`, stated with the
@@ -2969,7 +3072,7 @@ Mathlib's constant for `ψ`), which need no hypothesis:
   larger than that `C`; the form with `0.84768`, implied by either reading, is the one stated).
 
 *Needs:* §0.7; §2.1; §2.6; §3.3; §3.4; §3.7; §1.1; §1.3; `gap:classical-zero-free-constants`;
-`gap:explicit-zero-density`; ExplicitZetaBounds §5.4; ZerosOfLFunctions §5.6.
+ExplicitZetaBounds §§8.1, 8.3; ExplicitZetaBounds §5.4; ZerosOfLFunctions §5.6.
 
 **Checks.**
 
@@ -3039,7 +3142,7 @@ Mathlib's constant for `ψ`), which need no hypothesis:
   `|∑_{p ≤ x} 1/p − log log x − B| ≤ (0.024334/(3 log³ x))(1 + 15/(4 log x))` and
   `|∑_{p ≤ x} (log p)/p − log x − E| ≤ (0.024334/(2 log² x))(1 + 2/log x)`.
 - Broadbent–Fiori–Kadiri–Ng–Wilk (`broadbent-fiori-kadiri-ng-wilk-2026` Theorem 2 and its table,
-  *(preprint)*), from the bounds of §§3.4 and 3.7 and the density of `gap:explicit-zero-density`,
+  *(preprint)*), from the bounds of §§3.4 and 3.7 and the density of ExplicitZetaBounds §§8.1, 8.3,
   improving every one of Vanlalngaia's constants:
   `|∑_{p ≤ x} 1/p − log log x − B| ≤ A₃/log³ x` for `x ≥ x₀` with `(A₃, x₀) = (3.69, 2)`,
   `(2.2465, 1000)`, `(0.99944, 24 284)`, `(0.19992, 2 278 383)`, `(0.060610, 46 909 074)`; and
@@ -3071,9 +3174,9 @@ Mathlib's constant for `ψ`), which need no hypothesis:
 *Needs:* §0.3; §1.3 (`VanlalngaiaRange`, *Dusart2018Range*); §4.1 (the elementary bounds) and
 AnalyticNumberTheoryPartI §0.26a (the constant `γ`) for the elementary forms; for the instances
 §3.3, §3.4, §3.7 and, for the input of AnalyticNumberTheoryPartI, §1.6; for Vanlalngaia's Corollaries 2 and 3, §3.1(a),
-ZerosOfLFunctions §§8.3–8.4, `gap:classical-zero-free-constants`, `gap:rh-up-to-height` (the
-recorded verifications of ExplicitZetaBounds §0.4) and `gap:explicit-zero-count-error`;
-AnalyticNumberTheoryPartI §§0.8, 0.19, 0.25; `gap:explicit-zero-density` (the preprint instance
+ZerosOfLFunctions §§8.3–8.4, `gap:classical-zero-free-constants`, ExplicitZetaBounds §0.4 (the
+recorded verifications) and `gap:explicit-zero-count-error`;
+AnalyticNumberTheoryPartI §§0.8, 0.19, 0.25; ExplicitZetaBounds §§8.1, 8.3 (the preprint instance
 only); Tau Ceti
 `TauCeti.LFunctions.mertensConstant`, `TauCeti.LFunctions.tendsto_primeSummatory_inv_absNorm_sub_log_log`;
 ZerosOfLFunctions §8.5; Mathlib Abel summation.
@@ -3241,6 +3344,96 @@ gives at most `(3 log x − 3.33541) log x + 0.88612` over `8π√x` for the fir
   the tail `∫ₓ^∞ log t/(8π t^{3/2}) dt ≈ 2 log x/(8π√x)`; with the `log log x` saving of §2.2 the
   sum stays below `3 log x/(8π√x)` from `x = 10¹⁹`.
 
+### 4.8 Vanlalngaia's bound for the integral of ψ(t) − t
+
+Vanlalngaia's sharper form of Ramaré's first bound in §4.2: under `RH(3 000 175 332 800)` and
+*EulerGammaEnclosure* (§1.6), for every real
+`x ≥ 394 385`, `|∫ₓ^∞ (ψ(t) − t)/t² dt| ≤ 0.05/√x + 1.75·10⁻¹²`. By the exact form of §4.2,
+`r(x) − (ψ(x) − x)/x = −∫ₓ^∞ (ψ(t) − t)/t² dt` for `r(x) = ∑_{n ≤ x} Λ(n)/n − log x + γ`, so this
+is `|r(x) − (ψ(x) − x)/x| ≤ 0.05/√x + 1.75·10⁻¹²` on the same range. It is implied by
+`vanlalngaia-2017` Theorem 9, second part, which bounds `|r(x) − (ψ(x) − x)/x|` by
+`0.047/√x + 1.884/x + 1.75·10⁻¹²` for every `x ≥ 2`, with the zeros of `ζ` verified to height
+`2.44·10¹²`: `RH(3 000 175 332 800)` is stronger, and `1.884/x ≤ 0.003/√x` from `x = 628² = 394 384`.
+
+Route: by the exact form of §4.2 the integral is `log x − γ − 1 − ∑_{n ≤ x} (Λ(n)/n)(1 − n/x)`. The
+contour shift of ZerosOfLFunctions §8.2 for `−ζ′/ζ` with the kernel `x^{s−1}/(s(s − 1))` in place of
+`x^s/s`, whose residues are `log x − γ − 1` at `s = 1`, `x^{ρ−1}/(ρ(1 − ρ))` at each zero `ρ`,
+`(log 2π)/x` at `s = 0` and `−x^{−2r−1}/(2r(2r + 1))` at `s = −2r`, `r ≥ 1` (their sum over `r` is
+minus the last integral below), gives
+`∫ₓ^∞ (ψ(t) − t)/t² dt = −∑_ρ x^{ρ−1}/(ρ(1 − ρ)) − (log 2π)/x + ∫ₓ^∞ (−(1/2) log(1 − t^{−2})) t^{−2} dt`,
+the zero sum converging absolutely. Write `H = 3 000 175 332 800`. The zeros with `|γ| ≤ H` lie on
+the line and contribute at most `x^{−1/2} ∑_{|γ| ≤ H} 1/|ρ|²`, which is at most
+`(2 + γ − log 4π) x^{−1/2} < 0.04620 x^{−1/2}` (§2.1, with *EulerGammaEnclosure*), every term
+`1/(ρ(1 − ρ))` of the sum of §2.1 having positive real part. The zeros with `|γ| > H` are permuted
+by `ρ ↦ 1 − ρ̄`, which keeps `γ` and `|ρ(1 − ρ)|`, and `|ρ(1 − ρ)| ≥ γ²`; since
+`x^{β−1} + x^{−β} ≤ 1 + 1/x` for `0 < β < 1`, they contribute at most
+`(1 + 1/x) ∑_{γ > H} γ^{−2}`; Stieltjes integration against
+Rosser's count (ExplicitZetaBounds §5.2, from `1467` with no record), as in §2.2, bounds
+`∑_{γ > H} γ^{−2}` by `(log(H/2π) + 1)/(2πH) + (0.56 log H + 0.14)/H² < 1.48·10⁻¹²`. The last two
+terms are at most `1.84/x + 1/x³ ≤ 0.00293/√x` for `x ≥ 394 385`. In total the integral is at most
+`0.04913/√x + 1.48·10⁻¹²` in absolute value.
+
+*Needs:* §4.2 (the exact form); §2.1 (the sum `2 + γ − log 4π`); §2.2 (the tail of `∑ γ^{−2}`);
+§1.6 (*EulerGammaEnclosure*); ZerosOfLFunctions §8.2; ExplicitZetaBounds §§0.4, 5.2 (the recorded
+verification and Rosser's count).
+
+**Checks.**
+
+- At `x = 394 385` the bound's first term is `0.05/√x = 7.962·10⁻⁵`, a tenth of Ramaré's
+  `1/(2√x) = 7.962·10⁻⁴` there.
+- The route reaches the constant `0.05` once `1.84/√x ≤ 0.05 − 0.04620`, that is from
+  `x = 2.35·10⁵`; the threshold `394 385` lies beyond it and comes from the source's form, whose
+  term `1.884/x` is at most `0.003/√x` once `√x ≥ 628`. The term `1.75·10⁻¹²` is the room left
+  for the zeros above `H`, which `RH(H)` does not place on the line.
+
+### 4.9 Axler's two-sided bound for the sum ∑ 1/p
+
+Axler's bound (`axler-2018` Proposition 5.1 of arXiv 1703.08032, Proposition 7 in print): with
+`η_A(x) = 1/(20 log³ x) + 3/(16 log⁴ x)`, under the hypotheses of §3.7 and
+*Axler2018MertensRange* (§1.8), `∑_{p ≤ x} 1/p − log log x − B ≥ −η_A(x)` for every real `x > 1`
+and `∑_{p ≤ x} 1/p − log log x − B ≤ η_A(x)` for every real `x ≥ 46 909 074`. Route: `η_A` is the
+transfer of §4.3 at `η = 0.15`, `k = 3`, `0.15 (1/3 + 5/(4 log x))/log³ x = η_A(x)`; its input
+`|θ(t) − t| ≤ 0.15 t/log³ t` for every `t ≥ 19 035 709 163` is the Corollary 11.1 pair of §3.7
+(`θ(t) − t < 0.024334 t/log³ t` for `t > 1` and `t − θ(t) < 0.15 t/log³ t` from
+`19 035 709 163`), so both inequalities hold for `x ≥ 19 035 709 163`; below, they are
+*Axler2018MertensRange*.
+
+*Needs:* §4.3 (the exact form and the transfer); §3.7 (the Corollary 11.1 pair); §1.8
+(*Axler2018MertensRange*); Tau Ceti `TauCeti.LFunctions.mertensConstant`.
+
+**Checks.**
+
+- `η_A` is the transfer exactly: `0.15/3 = 1/20` and `0.15 · 5/4 = 3/16`.
+- `η_A(x) log³ x = 0.05 + 0.1875/log x` decreases from `0.060615` at `x = 46 909 074`
+  (`log x = 17.66372`) towards `0.05`; it is below the preprint row `(0.060610, 46 909 074)` of §4.3
+  from `log x = 17.672`, that is `x ≈ 4.73·10⁷`, on.
+
+### 4.10 Schoenfeld's bound for the sum ∑ 1/p under the Riemann hypothesis
+
+Schoenfeld's second Mertens theorem under the Riemann hypothesis (`schoenfeld-1976` lines 127–136,
+Corollary 2, (6.21)): under `RiemannHypothesis`, `ButheVerified`, `Schoenfeld1976Range` and
+*SchoenfeldMertensRange* (§1.8), `|∑_{p ≤ x} 1/p − log log x − B| < (3 log x + 4)/(8π√x)` for every
+real `x ≥ 13.5`. Lee–Nosal's bound of §4.7 is sharper from `x = 24.4` on and takes further
+hypotheses; this one starts lower and uses no record of ExplicitZetaBounds §0.4b.
+
+Route (the source's): Abel summation of `1/p` against `π − li` gives, for `x ≥ 2`,
+`∑_{p ≤ x} 1/p − log log x − B = (π(x) − li x)/x − ∫ₓ^∞ (π(t) − li t)/t² dt`, the constant being
+fixed as the limit, as in §4.3. For `x > 2657` the bound `|π(t) − li t| < √t log t/(8π)` of §2.2 for
+every `t ≥ x` (under `RiemannHypothesis`, `ButheVerified` and `Schoenfeld1976Range`) bounds the first
+term by `log x/(8π√x)` and the integral by `(1/(8π)) ∫ₓ^∞ t^{−3/2} log t dt = (2 log x + 4)/(8π√x)`;
+on `[13.5, 2657]` the bound is *SchoenfeldMertensRange*.
+
+*Needs:* §2.2 (`schoenfeld_of_riemannHypothesis`, its `π` bound); §0.3a (`li`); §4.3 (the constant
+`B`); §1.3 (`ButheVerified`, `Schoenfeld1976Range`); §1.8 (*SchoenfeldMertensRange*); Tau Ceti
+`TauCeti.LFunctions.mertensConstant`; Mathlib `RiemannHypothesis`, Abel summation.
+
+**Checks.**
+
+- The constant `3 log x + 4`: the first term gives `log x` and the integral
+  `∫ₓ^∞ t^{−3/2} log t dt = (2 log x + 4)/√x`; at `x = 2657` the bound is `0.021347`.
+- The bound fails at `x = 13` (§1.8, Checks), so the range cannot start there; where Lee–Nosal's
+  `3 log x/(8π√x)` of §4.7 also holds, the bound here is weaker by `4/(8π√x)`.
+
 ### Examples
 
 - `∑_{n ≤ x} Λ(n)/n = log x − γ + (ψ(x) − x)/x − ∫ₓ^∞ (ψ(t) − t)/t² dt` for `x ≥ 1` (§4.2).
@@ -3251,7 +3444,7 @@ gives at most `(3 log x − 3.33541) log x + 0.88612` over `8π√x` for the fir
 
 Layers 0–3; AnalyticNumberTheoryPartI §§0.8, 0.19, 0.25; ZerosOfLFunctions §§5.6, 8.5; Tau
 Ceti `TauCeti.LFunctions.mertensConstant`; Mathlib `RiemannHypothesis`; ExplicitZetaBounds §5.4; the
-gaps `rh-up-to-height`, `classical-zero-free-constants`, `explicit-zero-density`.
+gap `classical-zero-free-constants`; ExplicitZetaBounds §§0.2, 0.4, 8.1, 8.3.
 
 ## Layer 5: the n-th prime
 
@@ -3270,14 +3463,14 @@ Throughout, `p_n = Nat.nth Nat.Prime (n − 1)` for `n ≥ 1`, so `p_1 = 2`, `π
   `log p_n < log n + log(log p_n − c') ≤ log n + log(L − c')`. The upper half needs an upper bound
   `L` for `log p_n`; a lower bound for `log p_n`, such as the one of the lower half, cannot be
   substituted. For instance `L = log n + log(log n + log log n)` for `n ≥ 6`, from
-  `p_n < n(log n + log log n)` (§5.2).
+  `p_n < n(log n + log log n)` (§5.2); that instance is an example only, and the general statement
+  does not depend on §5.2.
 - From `θ`: if `|θ(x) − x| ≤ κ x/log x` for `x ≥ a`, then for `p_n ≥ a`,
   `|∑_{i ≤ n} log p_i − p_n| ≤ κ p_n/log p_n`, the form Dusart's proof uses (`dusart-1999-mc` lines
   119–125).
 
 *Needs:* Mathlib `Nat.nth`, `Nat.primeCounting'_nth_eq`, `Nat.prime_nth_prime`;
-`Nat.primeCounting_nth_prime` (Tau Ceti); §3.5. The instance of `L` above is an example only, so
-the general statement does not depend on §5.2.
+`Nat.primeCounting_nth_prime` (Tau Ceti); §3.5.
 
 **Checks.**
 
@@ -3472,7 +3665,8 @@ AnalyticNumberTheoryPartI §0.2; `φ` is `Nat.totient`.
 - *Shape of Ramaré–Rumely and Dusart* (`ramare-rumely-1996` lines 58–65, Theorem 1, and its
   Theorem 4.3.2; `dusart-2002` lines 989–1012, Theorem 5). Let `q > 1`, `H > 1000` with
   `GRH*(q, H)`, and `9.14 ≤ C₁(q) ≤ 32π` with *RamareRumelyRegion* `q H C₁(q)` (the region for a
-  modulus below, at `C = C₁(q)`), with `R = 9.645908801`. With
+  modulus below, at `C = C₁(q)`), with `R = 9.645908801`, and assume
+  *BennettMartinOBryantRechnitzerRecord* (ExplicitZetaBounds §0.4b). With
   `X = √(log x/R)` and `ε(X) = 3 √(q/(φ(q) C₁(q))) X^{1/2} e^{−X}` (the display of lines
   999–1002, the radical spanning the quotient as in Theorem 4's display at lines 702–707), for
   every `x` with `X > X₄(q, H)`, the
@@ -3491,7 +3685,7 @@ AnalyticNumberTheoryPartI §0.2; `φ` is `Nat.totient`.
   this shape carry the hypotheses of the item they use. For `q` not exceptional with `q > 10^b`,
   `a` a unit, and `(ε, b)` an entry of McCurley's Table 1 with its `c`, `|ψ(x; q, a) − x/φ(q)| < ε x/φ(q)` and
   `|θ(x; q, a) − x/φ(q)| < ε x/φ(q)` for `x ≥ exp(c log² q)`, under the table proposition
-  *McCurleyTable*.
+  *McCurleyTable* and *BennettMartinOBryantRechnitzerRecord*.
 - *Ramaré–Rumely's region for a modulus.* Write *RamareRumelyRegion* `q H C`, for an integer
   `q ≥ 1` and reals `H, C > 0`, for: for every Dirichlet character `χ` modulo `q` and every zero
   `β + iγ` of `L(s, χ)` with `0 < β < 1` and `|γ| ≥ H`, `1 − β ≥ 1/(R log(q|γ|/C))`, with
@@ -3515,7 +3709,7 @@ AnalyticNumberTheoryPartI §0.2; `φ` is `Nat.totient`.
   formula of §2.1 for each `ψ(x, χ)` (ZerosOfLFunctions §8.6 at `K = ℚ` through
   AnalyticNumberTheoryPartI §0.30, extended to the kernel class), `GRH*(q, H)` for the low zeros,
   the region and ExplicitZetaBounds §5.4 for the high zeros, and
-  `gap:dirichlet-zero-count-error` for the counts.
+  ExplicitZetaBounds §5.3, given *BennettMartinOBryantRechnitzerRecord*, for the counts.
 
 Table propositions of this section, each asserting that the error function of the shape it names,
 at the parameters of every entry of the table, is at most the entry's value:
@@ -3533,14 +3727,16 @@ at the parameters of every entry of the table, is at most the entry's value:
 
 The theta clause of *ModEightFiniteInput* of AnalyticNumberTheoryPartI §0.16
 (`|θ(x; 8, a) − x/4| ≤ 0.002811 x/4` for `a ∈ {3, 5}` and `10¹⁰ ≤ x < exp 10000`) follows from the
-first shape at the row `(8, 0.002811, 10¹⁰)` of *RamareRumelyTable1*, under `GRH*(8, 10 000)`, with
+first shape at the row `(8, 0.002811, 10¹⁰)` of *RamareRumelyTable1*, under `GRH*(8, 10 000)` and
+*BennettMartinOBryantRechnitzerRecord*, with
 *RamareRumelyRegion* `8 10 000 C₁(8)` from the region for a modulus (above).
 
 *Needs:* §2.1; §0.3; §1.2; AnalyticNumberTheoryPartI §§0.2, 0.16, 0.30; ZerosOfLFunctions §8.6;
-`gap:grh-up-to-height`; ExplicitZetaBounds §7.5 (`gap:dirichlet-zero-free-constants`: the form for
+ExplicitZetaBounds §§0.2, 0.3, 0.4b; ExplicitZetaBounds §7.5
+(`gap:dirichlet-zero-free-constants`: the form for
 a modulus that ends its fifth item, for *RamareRumelyRegion*; Kadiri's `6.4355` item and McCurley's
 item for the second shape, with the hypotheses listed there) and §0.2 (the passage to imprimitive
-characters); `gap:rh-up-to-height`; `gap:dirichlet-zero-count-error`; ExplicitZetaBounds §5.4;
+characters); ExplicitZetaBounds §§0.2, 0.4 and 5.3; ExplicitZetaBounds §5.4;
 Mathlib `Nat.totient`, `DirichletCharacter.sum_char_inv_mul_char_eq`,
 `DirichletCharacter.conductor_dvd_level`.
 
@@ -3583,7 +3779,7 @@ Kadiri's region with `R = 5.60` for the nonprincipal primitive characters of con
 `3 ≤ f ≤ 400 000`, in `gap:dirichlet-zero-free-constants`, and the classical-shape region for `ζ`
 with `R = 5.573412`, in `gap:classical-zero-free-constants`; for `q > 10⁵`, McCurley's region with
 its exceptional clause, in `gap:dirichlet-zero-free-constants`, which the region with `R = 6.4355`
-implies, §6.1), the Dirichlet zero count (`gap:dirichlet-zero-count-error`), the exceptional clause
+implies, §6.1), the Dirichlet zero count (ExplicitZetaBounds §5.3), the exceptional clause
 below, and *BMORTables* (`bennett-martin-obryant-rechnitzer-2018` lines 165–195, Theorems
 1.1–1.3): for `q ≥ 3` and `a` a unit modulo `q`, with
 `c₀(q) = 1/840` for `3 ≤ q ≤ 10⁴` and `1/160` for `q > 10⁴`, and `x₀(q) = 8·10⁹` for `3 ≤ q ≤ 10⁵`
@@ -3646,9 +3842,9 @@ Table proposition of this section:
 
 *Needs:* §6.1; §6.7; §0.3; §0.4; §1.2 (*PlattRecord*, *PlattCentralRecord*); ExplicitZetaBounds
 §0.3 (`LFunction_ne_zero_of_platt`) and §7.9 (its trivial case);
-`gap:grh-up-to-height`; `gap:rh-up-to-height`; `gap:dirichlet-zero-free-constants` (Kadiri's `5.60`
+ExplicitZetaBounds §§0.2, 0.3, 0.4, 0.4b; `gap:dirichlet-zero-free-constants` (Kadiri's `5.60`
 item for `q ≤ 10⁵`, McCurley's item for `q > 10⁵`); `gap:classical-zero-free-constants` (the
-`5.573412` region); `gap:dirichlet-zero-count-error`; `gap:real-zero-gap`;
+`5.573412` region); ExplicitZetaBounds §§5.3, 7.9;
 AnalyticNumberTheoryPartI §0.7 (for the paper's own form of the exceptional clause).
 
 **Checks.**
@@ -3691,8 +3887,9 @@ AnalyticNumberTheoryPartI §0.7 (for the paper's own form of the exceptional cla
   bounds give (lines 137–139).
 - Instances: under `GRH*(q, 2500)` for `q` in Rumely's list (§1.2), *RamareRumelyTable1* (the rows
   for every divisor of `q`, as `η_d` with `L₀ = 10¹⁰`), *RamareRumelyTabulation* (as `η_q = 1.745`
-  on `[1, 10¹⁰]`), *Ramare2002Tabulation* (§1.5) and *Ramare2002Tables* below: for every `q` in
-  Rumely's list and every unit `a` modulo `q`,
+  on `[1, 10¹⁰]`), *Ramare2002Tabulation* (§1.5), *Ramare2002Tables* below and
+  *BennettMartinOBryantRechnitzerRecord* (ExplicitZetaBounds §0.4b, which the first shape of §6.1
+  assumes): for every `q` in Rumely's list and every unit `a` modulo `q`,
   - `|logPsiAP q a x − log x/φ(q) − C(q, a)| ≤ 1` for every `x ≥ 1` (`ramare-2002` lines 181–187,
     Corollaire 5);
   - `|logPsiAP q a x − log x/φ(q) − C(q, a)| ≤ ε♯(q) ≤ 2/9` for `x ≥ 182` (lines 174–180,
@@ -3709,7 +3906,7 @@ the rows of *RamareRumelyTable1*, `η_q = 1.745` and the paper's `θ_d` is at mo
 of the final tables.
 
 *Needs:* §0.2; §1.2; §1.5; §6.1 (*RamareRumelyTable1*); Mathlib `DirichletCharacter.LFunction`;
-AnalyticNumberTheoryPartI §0.2; `gap:grh-up-to-height`.
+AnalyticNumberTheoryPartI §0.2; ExplicitZetaBounds §§0.2, 0.3, 0.4b.
 
 **Checks.**
 
@@ -3726,10 +3923,12 @@ AnalyticNumberTheoryPartI §0.2; `gap:grh-up-to-height`.
   `log p/(p − 1) − (log p)/2` is `(log 2)/2` at `p = 2`, `0` at `p = 3` and negative for `p ≥ 5`.
 - Bach–Sorenson's explicit Chebotarev bound at a cyclotomic field (lines 802–811, Theorem 5.1 at
   `E = ℚ(ζ_q)`, `K = ℚ`): under `DirichletGRH χ` for every `χ` modulo `q` (AnalyticNumberTheoryPartI
-  §1.6), for every unit `m` modulo `q` there is a prime `p ≡ m (mod q)` with
+  §1.6) and *BennettMartinOBryantRechnitzerRecord*, for every unit `m` modulo `q` there is a prime
+  `p ≡ m (mod q)` with
   `p ≤ (4 log |disc ℚ(ζ_q)| + 2.5 φ(q) + 5)²`. Route: the weighted explicit formula of §2.1 for
   `∑_χ conj χ(m) ψ(x, χ)` with the kernel of the paper's §4, the zeros on the line by hypothesis,
-  the Dirichlet zero count (`gap:dirichlet-zero-count-error`) summed over the characters, the sum
+  the Dirichlet zero count (ExplicitZetaBounds §5.3, given
+  *BennettMartinOBryantRechnitzerRecord*) summed over the characters, the sum
   of the logarithms of their conductors being `log |disc ℚ(ζ_q)|` by the conductor–discriminant
   formula (ClassFieldTheory Layer 13), and the removal of prime powers; the Frobenius of `p` in
   `Gal(ℚ(ζ_q)/ℚ) = (ℤ/q)^×` is the class of `p`.
@@ -3753,7 +3952,8 @@ AnalyticNumberTheoryPartI §0.2; `gap:grh-up-to-height`.
 *Needs:* §2.1; §0.3; §1.3 (`LamzouriLiSoundararajanRange`); AnalyticNumberTheoryPartI §§0.2, 1.6
 (`DirichletGRH`); Mathlib `NumberField.discr`, `IsCyclotomicExtension`,
 `IsCyclotomicExtension.Rat.natAbs_discr`; ClassFieldTheory Layer 13 (the conductor–discriminant
-formula, for Bach–Sorenson's route); `gap:dirichlet-zero-count-error`.
+formula, for Bach–Sorenson's route); ExplicitZetaBounds §5.3 and §0.4b
+(*BennettMartinOBryantRechnitzerRecord*).
 
 **Checks.**
 
@@ -3778,7 +3978,7 @@ formula, for Bach–Sorenson's route); `gap:dirichlet-zero-count-error`.
   is the quotation, and the instances below carry it as a hypothesis.
 - Existence (`kadiri-2008` lines 128–131, Theorem 1.1, with `α` uniform in the modulus as its Table 1
   gives it): under `RH(3·10¹²)`, the region of `gap:dirichlet-zero-free-constants`,
-  *LiuWangFourZeros* and the Dirichlet zero count of `gap:dirichlet-zero-count-error`, for every
+  *LiuWangFourZeros* and the Dirichlet zero count of ExplicitZetaBounds §5.3, for every
   `ε > 0` there is `α > 0` such that for every `q ≥ 3`
   not exceptional in Kadiri's sense, every unit `a` modulo `q` and every `x ≥ α log² q`, the
   interval `[eˣ, e^{x+ε}]` contains a prime `p ≡ a (mod q)`. Route: for `q ≥ 8·10⁹`, where
@@ -3800,7 +4000,7 @@ formula, for Bach–Sorenson's route); `gap:dirichlet-zero-count-error`.
   being `ε′ = 10⁻⁵`, and the argument through it needs `ε′ < (1 − e^{−ε})/(2e^ε)`.
 - The quantitative instances (Table 1, lines 140–162): under `RH(3·10¹²)`, the region of
   `gap:dirichlet-zero-free-constants`, *LiuWangFourZeros*, the Dirichlet zero count
-  (`gap:dirichlet-zero-count-error`) and *Kadiri2008Table*:
+  (ExplicitZetaBounds §5.3) and *Kadiri2008Table*:
   for every entry `(q₀, ε) ↦ α(q₀, ε)`, every `q ≥ max(q₀, 8·10⁹)` not exceptional in Kadiri's
   sense, every unit `a` and every `x ≥ α(q₀, ε) log² q`, the interval `[eˣ, e^{x+ε}]` contains a
   prime `p ≡ a (mod q)`. Route: the smoothed lower bound of lines 102–125 for the weighted sum over
@@ -3825,7 +4025,7 @@ every entry, the explicit lower bound of the paper's §§3–4 for the weighted 
 from `q₀`).
 
 *Needs:* §0.3; ExplicitZetaBounds §7.5 (`gap:dirichlet-zero-free-constants`) with `RH(3·10¹²)`
-(`gap:rh-up-to-height`); *LiuWangFourZeros*; `gap:dirichlet-zero-count-error`; for the existence
+(ExplicitZetaBounds §§0.2, 0.4); *LiuWangFourZeros*; ExplicitZetaBounds §5.3; for the existence
 clause also Tau Ceti
 `NumberField.Chebotarev.primeCount_primesCongruent_isEquivalent_logIntegral`.
 
@@ -3879,13 +4079,56 @@ The qualitative statement that some absolute `c > 0` exists is AnalyticNumberThe
 (the uniform exclusion of Landau–Siegel zeros, `openai-2026-siegel`); it gives no numerical `c` and
 discharges nothing here on its own.
 
-*Needs:* §1.7; §6.1; §6.6; `gap:real-zero-gap`; `gap:dirichlet-zero-free-constants`;
+*Needs:* §1.7; §6.1; §6.6; ExplicitZetaBounds §7.9; `gap:dirichlet-zero-free-constants`;
 AnalyticNumberTheoryPartI §0.34; Mathlib `DirichletCharacter.LFunction`.
 
 **Checks.**
 
 - The functional equation pairs `β` with `1 − β`, so a gap statement for zeros near `1` is also one
   for zeros near `0`; neither affects the zeros off the real axis, which the regions of §6.1 handle.
+
+### 6.8 Bach's weighted sums for a prime modulus under the generalised Riemann hypothesis
+
+For a prime `p` and real `x ≥ 1` put
+`c(p, x) = (2/3)(1 + 2/√x + 3/x^{3/2})(1 + 5/(3 log p)) + (log x + 2)/(√x log p)`. Bach's lemma
+(`mcgowntrevinotrudgian2016` lines 70–76):
+
+- under *ZetaLogDerivRecord* (ExplicitZetaBounds §0.4b), for a nonprincipal Dirichlet character
+  `χ` modulo a prime `p` with `DirichletGRH χ` (AnalyticNumberTheoryPartI §1.6) and every real
+  `x ≥ 1`, `|∑_{n < x} Λ(n) χ(n) (1 − n/x)| ≤ c(p, x) √x log p`;
+- under `RiemannHypothesis`, *EulerGammaEnclosure* (§1.6) and *ZetaLogDerivRecord*, for every real
+  `x ≥ 1`, `|∑_{n < x} Λ(n) (1 − n/x) − x/2| ≤ √x/20 + 3`.
+
+Route: the contour shift of ZerosOfLFunctions §8.2 with the kernel `x^s/(s(s + 1))` in place of
+`x^s/s`, for `χ` through its Hecke instance §8.6 (`χ` is primitive, `p` being prime), writes the
+weighted sum as `−∑_ρ x^ρ/(ρ(ρ + 1))`, absolutely convergent, plus the residues at `s = 0`, at
+`s = −1` and at the trivial zeros. By the hypothesis `|x^ρ| = √x` for every nontrivial zero. For
+`χ`, with `a ∈ {0, 1}` its parity, every zero is `ρ = 1/2 + iγ`, so
+`1/|ρ(ρ + 1)| ≤ (4/3) Re(1/(3/2 − ρ))`; the partial fractions of `L′/L` from the Hadamard product of
+the completed `L(s, χ)`, of conductor `p` (ZerosOfLFunctions §5.6), give
+`∑_ρ Re(1/(3/2 − ρ)) = (1/2) log(p/π) + (1/2)(Γ′/Γ)((3/2 + a)/2) + Re (L′/L)(3/2, χ)`, at most
+`(1/2)(log p + 5/3)` because `|(L′/L)(3/2, χ)| ≤ −(ζ′/ζ)(3/2) < 1.51`, so
+`∑_ρ 1/|ρ(ρ + 1)| ≤ (2/3)(log p + 5/3)`. The same partial fractions compare the constant terms of
+`L′/L` at `s = 0` and at `s = −1` with `(L′/L)(2, χ)`, of absolute value below `0.57`: the first
+differs from it by `−2 ∑_ρ 1/(ρ(2 − ρ))`, with `|ρ(2 − ρ)| = |ρ(ρ + 1)|`, and by `1` more when `χ`
+is odd, and the second is at most `log p + 1.72` in absolute value; these give the terms `2/√x` and
+`3/x^{3/2}` of the first factor. The double pole, at `s = 0` when `χ` is even and at `s = −1` when
+`χ` is odd, gives the term in `log x`. For `ζ` the pole at `1` gives `x/2`, the zero sum is at most
+`√x ∑_ρ 1/|ρ|² = (2 + γ − log 4π) √x < √x/20` (§2.1, with *EulerGammaEnclosure*), and the other
+residues, `−log 2π + (ζ′/ζ)(−1)/x − ∑_{r ≥ 1} x^{−2r}/(2r(2r − 1))`, have absolute value below `3`
+for `x ≥ 1`.
+
+*Needs:* AnalyticNumberTheoryPartI §1.6 (`DirichletGRH`); §2.1 (the sum `2 + γ − log 4π`); §1.6
+(*EulerGammaEnclosure*); ZerosOfLFunctions §§5.6, 8.2, 8.6; ExplicitZetaBounds §0.4b
+(*ZetaLogDerivRecord*, for `(ζ′/ζ)(3/2)`, `(ζ′/ζ)(2)` and `(ζ′/ζ)(−1)`); Mathlib `RiemannHypothesis`,
+`ArithmeticFunction.vonMangoldt`.
+
+**Checks.**
+
+- The weight `1 − n/x` makes the zero sum converge absolutely, which gives a bound linear in
+  `log p`; for the unweighted sum the hypothesis gives only `O(√x log²(px))`.
+- For large `x`, `c(p, x) √x log p = (2/3) √x log p + (10/9) √x + O(log(px))`.
+- At `x = 1` both sums are empty: the second clause reads `1/2 ≤ 1/20 + 3`.
 
 ### Examples
 
@@ -3902,14 +4145,14 @@ Layers 0–3; AnalyticNumberTheoryPartI §§0.2, 0.7, 0.16, 0.30, 0.34, 1.6; Zer
 LFunctions Layer 4 (`dirichletData`, through ZerosOfLFunctions §8.6); ClassFieldTheory Layer 13
 (the conductor–discriminant formula, §6.5); ExplicitZetaBounds §0.2 (the passage to imprimitive
 characters, §6.1), §0.3 (`LFunction_ne_zero_of_platt`, §6.3), §0.4b (*PlattRecord*,
-*PlattCentralRecord*, *BrentPlattTrudgianRecord*, *BordignonRecord*, *LuZamanZhaoRecord*, and,
-for the items of §7.5 and §5.3 named in the contracts, *BennettMartinOBryantRechnitzerRecord*,
+*PlattCentralRecord*, *BrentPlattTrudgianRecord*, *BordignonRecord*, *LuZamanZhaoRecord*,
+*ZetaLogDerivRecord* (§6.8), and, for the items of §7.5 and §5.3 named in the contracts, *BennettMartinOBryantRechnitzerRecord*,
 *HiaryRecord*, *PatelRecord*, *YangRecord*), §§5.4, 7.9; Mathlib
 `IsCyclotomicExtension.Rat.natAbs_discr`, `DirichletCharacter.conductor_dvd_level`; the gaps
-`rh-up-to-height`, `grh-up-to-height`, `classical-zero-free-constants` (the `5.573412` region,
+`classical-zero-free-constants` (the `5.573412` region,
 §6.3), `dirichlet-zero-free-constants` (with Kadiri's `5.60` region for §6.3 and Ramaré–Rumely's
-region in both forms, the fifth item of its §7.5 and its end), `dirichlet-zero-count-error`,
-`real-zero-gap`; the zero input *LiuWangFourZeros* (§6.6). No later layer is used.
+region in both forms, the fifth item of its §7.5 and its end); ExplicitZetaBounds §§0.2, 0.3, 0.4,
+0.4b, 5.3 and 7.9; the zero input *LiuWangFourZeros* (§6.6). No later layer is used.
 
 ## Layer 7: short intervals containing a prime, unconditionally
 
@@ -3960,7 +4203,7 @@ Table proposition of this section:
   smoothing argument at the paper's kernel parameters and height is positive for every `x ≥ x₀`
   (`ramare-saouter-2003`, cited by locator; the first row as quoted at `dudek-2016` line 815).
 
-*Needs:* §7.3; §1.1; `gap:rh-up-to-height`; `gap:classical-zero-free-constants`;
+*Needs:* §7.3; §1.1; ExplicitZetaBounds §§0.2, 0.4; `gap:classical-zero-free-constants`;
 `gap:explicit-zero-count-error`.
 
 ### 7.3 The Kadiri–Lumley theorem and its tables
@@ -3984,7 +4227,7 @@ Table proposition of this section:
 - Kadiri–Lumley's rows (lines 28–29, Theorem 1.1; Table 2), under `RH(30 610 046 000)`, the
   classical-shape region with `R₀ = 5.69693`, Kadiri's density `N(σ₀, T) ≤ c₁ T + c₂ log T + c₃`
   for `T ≥ H` at the abscissa `σ₀` of each row (`0.92`, `0.93` or `0.96`), from the general form of
-  `gap:explicit-zero-density` (ExplicitZetaBounds §8.1) with the constants that make
+  ExplicitZetaBounds §8.1 with the constants that make
   `c₁ H + c₂ log H + c₃` small (`kadiri-lumley-2014` lines 591–605, which are the right-hand column
   of `faber-kadiri-2015` Table 2), the zero-count error with Rosser's triple
   (`kadiri-lumley-2014` line 590), *OdlyzkoZeroSums* for `(T₀, N₀, S₀)` (lines 584–586) and
@@ -3995,7 +4238,7 @@ Table proposition of this section:
   the corrigendum `cully-hugill-lee-2024`, Math. Comp. 93, reproduced in the arXiv v3 text
   2103.05986v3, which is the authority for the rows), under `RH(3 000 175 332 800)`, *HiaryRecord*,
   the region with `R = 5.573412`, Kadiri–Lumley–Ng's density of ExplicitZetaBounds §8.3 at the
-  verification height `H₀ = 3 000 175 332 800` (`gap:explicit-zero-density`, given `RH(H₀)` and
+  verification height `H₀ = 3 000 175 332 800` (given `RH(H₀)` and
   *HiaryRecord*; the paper evaluates the closed forms (4.72)–(4.73) at Platt–Trudgian's height,
   `cully-hugill-lee-2022` lines 157–166), the zero count *ZeroCountBound* `0.110 0.290 2.290 0 e` (§3.1, the
   Platt–Trudgian triple the paper uses, lines 150–156 and 177–179), *LMFDBZeroSums* (§1.1) for its
@@ -4021,10 +4264,10 @@ Table propositions of this section, each a hypothesis of the rows that use it:
   in `cully-hugill-lee-2024`, whose rows are those of the arXiv v3 Table 2).
 
 *Needs:* §2.1; §1.1 (*OdlyzkoZeroSums*, for Kadiri–Lumley's rows); §3.1 (*ZeroCountBound*);
-`gap:rh-up-to-height`;
+ExplicitZetaBounds §§0.2, 0.4;
 `gap:classical-zero-free-constants`; ExplicitZetaBounds §5.2 (`gap:explicit-zero-count-error`,
 Rosser's triple, for Kadiri–Lumley's rows: `kadiri-lumley-2014` line 590); ExplicitZetaBounds
-§8.1 (`gap:explicit-zero-density`, for Kadiri–Lumley's rows); ExplicitZetaBounds §8.3 at
+§8.1 (for Kadiri–Lumley's rows); ExplicitZetaBounds §8.3 at
 `H₀ = 3 000 175 332 800` with its §0.4b (*HiaryRecord*) and *LMFDBZeroSums* (for Cully-Hugill–Lee's
 rows); ExplicitZetaBounds §5.4.
 
@@ -4124,7 +4367,7 @@ and Mathlib `Chebyshev.theta`, `Nat.nth Nat.Prime`.
 Each statement of this section is proved from the truncated explicit formula of §2.1, applied at
 `x` and at `x + h`, and holds under that section's hypotheses: `RH(3 000 175 332 800)`, the
 classical-shape region with `R₀ = 5.5666305` (`gap:classical-zero-free-constants`), Ford's region
-of ExplicitZetaBounds §7.2 for `t ≥ 1.88·10¹⁴`, the region of `gap:vinogradov-korobov-constants`
+of ExplicitZetaBounds §7.2 for `t ≥ 1.88·10¹⁴`, the region of ExplicitZetaBounds §7.6 (constant `57.54`)
 and *PsiThetaUpper* `(1 + 1.93378·10⁻⁸, 1.04320, e⁴⁰)`, discharged in §3.7; under
 *CullyHugillJohnstonTable* (§2.1) at the row each item names; and under the density bound and the
 zero count each item names.
@@ -4155,7 +4398,7 @@ zero count each item names.
   `X = ⌊x + 1/2⌋ + 1/2`, which gives only `(x, X + 3X^{2/3}]`, lines 662–665).
 - Dudek (`dudek-2016` line 63, Theorem 1.1, arXiv text; the journal version prints
   `33.3`; the argument at lines 619–828), at the row `(40, 1/2, 0.48, 6.431)`, under the region of
-  `gap:vinogradov-korobov-constants` (Ford's `57.54`, the paper's Lemma 3.3, lines 702–706) and
+  ExplicitZetaBounds §7.6 (Ford's `57.54`, the paper's Lemma 3.3, lines 702–706) and
   Rosser's zero count of ExplicitZetaBounds §5.2: if
   `N°(σ, T) ≤ A (3T)^{8(1−σ)/3} log^{5−2σ} T + 103 log² T` for `T ≥ 2000` and `σ ≥ 0.52`, then for
   every real `x` with `x^{1/3} ≥ exp(exp(c_A))` the interval `(x, x + 3x^{2/3}]` contains a prime,
@@ -4178,56 +4421,56 @@ zero count each item names.
   (`N(T) < (T/2π) log T` for `T > 15`, line 690) follow from Rosser's bound of ExplicitZetaBounds
   §5.2, since `(T/2π) log 2π + T/2π − 7/8` exceeds Rosser's right side from `T = 15` on.
 - Cully-Hugill (`cully-hugill-2021`, published as J. Number Theory 247 (2023); line 28, Theorem 1;
-  line 662), at the row `(40, 1/2, 0.48, 6.431)`, under the region of
-  `gap:vinogradov-korobov-constants` (the paper's `ν₂`, the only region its cube argument uses,
-  lines 671–672), the zero input *CullyHugillDensity* below (the paper's recomputation of
-  Kadiri–Lumley–Ng's density, lines 113–118 and 654–660) and the zero count of ExplicitZetaBounds
-  §5.2 given *HiaryRecord*, *PatelRecord* and *YangRecord*: the paper quotes
-  Hasanalizade–Shen–Wong's triple `(0.1038, 0.2573, 9.3675)` against `M(T)` with the `7/8` (lines
-  104–111), and Bellotti–Wong's first bound with `7/8` added, `(0.10076, 0.24460, 8.95844)`, is
-  below it at every `T ≥ e` (§2.2), which ExplicitZetaBounds §5.2 states given those three records
-  for `T ≥ 30 610 046 000` and, below that height, given also its recorded bound for `S(T)` (its
-  §0.4): for every real `x ≥ exp(exp(33.990))` the interval `(x, x + 3x^{2/3}]` contains a prime;
-  consequently there is a prime between `n³` and `(n + 1)³` for every `n ≥ exp(exp(32.892))`, since
-  `n³ + 3n² < (n + 1)³` and `exp(exp(33.990))^{1/3} = exp(exp(32.892))`; and, under also the row
-  `(1000, 1/100, 1.80, 0.6651)`, Ford's intermediate region of ExplicitZetaBounds §7.2 (the region
-  `ν₁` of the paper's (1), which is the wider one at the heights `T = x^α` where its (21) is solved
-  for `m = 155`, lines 671–678) and the rows of *CullyHugillLeeTable* at `x₀ = 4·10¹⁸` and
-  `log x₀ = 600` with the hypotheses of those rows (§7.3), there is a prime in `(n¹⁵⁵, (n + 1)¹⁵⁵)`
-  for every `n ≥ 1`. For `m = 155` the paper's (21) holds from `x = e^{4810}` at `α = 0.0080146`
-  (line 683); Cully-Hugill–Lee's interval `(y(1 − Δ⁻¹), y]` at `y = x + 155 x^{154/155}` lies inside
+  line 662), at the row `(40, 1/2, 0.48, 6.431)`, under the region of ExplicitZetaBounds §7.6
+  (constant `57.54`; the paper's `ν₂`, the only region its cube argument uses, lines 671–672), the
+  zero input *CullyHugillDensity* below (the paper's recomputation of Kadiri–Lumley–Ng's density,
+  lines 113–118 and 654–660) and the zero count of ExplicitZetaBounds §5.2 given *HiaryRecord*,
+  *PatelRecord* and *YangRecord*: the paper quotes Hasanalizade–Shen–Wong's triple `(0.1038, 0.2573,
+  9.3675)` against `M(T)` with the `7/8` (lines 104–111), and Bellotti–Wong's first bound with `7/8`
+  added, `(0.10076, 0.24460, 8.95844)`, is below it at every `T ≥ e` (§2.2), which
+  ExplicitZetaBounds §5.2 states given those three records for `T ≥ 30 610 046 000` and, below that
+  height, given also its recorded bound for `S(T)` (its §0.4): for every real `x ≥ exp(exp(33.990))`
+  the interval `(x, x + 3x^{2/3}]` contains a prime; consequently there is a prime between `n³` and
+  `(n + 1)³` for every `n ≥ exp(exp(32.892))`, since `n³ + 3n² < (n + 1)³` and
+  `exp(exp(33.990))^{1/3} = exp(exp(32.892))`; and, under also the row `(1000, 1/100, 1.80,
+  0.6651)`, Ford's intermediate region of ExplicitZetaBounds §7.2 (the region `ν₁` of the paper's
+  (1), which is the wider one at the heights `T = x^α` where its (21) is solved for `m = 155`, lines
+  671–678) and the rows of *CullyHugillLeeTable* at `x₀ = 4·10¹⁸` and `log x₀ = 600` with the
+  hypotheses of those rows (§7.3), there is a prime in `(n¹⁵⁵, (n + 1)¹⁵⁵)` for every `n ≥ 1`. For
+  `m = 155` the paper's (21) holds from `x = e^{4810}` at `α = 0.0080146` (line 683);
+  Cully-Hugill–Lee's interval `(y(1 − Δ⁻¹), y]` at `y = x + 155 x^{154/155}` lies inside
   `(x, x + 155 x^{154/155}]` exactly when `log x ≤ 155 log(155(Δ − 1))`, that is for
   `4·10¹⁸ ≤ x ≤ e^{3491.4}` at the row `x₀ = 4·10¹⁸` (`Δ = 3.90970·10⁷`) and for
-  `e⁶⁰⁰ ≤ x ≤ e^{4850.9}` at the row `log x₀ = 600` (`Δ = 2.51949·10¹¹`) (the paper names
-  `e^{1200}`, lines 684–686, a row the corrected table of §7.3 does not have); and below `4·10¹⁸`
-  only `n = 1` occurs, `(1, 2¹⁵⁵)` containing `2`. The `x`-form implies the weaker
-  `(x, x + 3(x + 1)^{2/3} + 1]` of the arXiv text (lines 662–665). Route: the common route at the
-  paper's `T = x^α` (`α = 1/3 + 10⁻¹⁰` for cubes, line 662; `α = 0.0080146` for `m = 155`, line
-  683), with `h = m x^{1 − 1/m}` (`h = 3x^{2/3}` for cubes), the zeros above the verified height
-  through the regions `ν₁` and `ν₂`, those with `0.6 ≤ β < 1 − ν(T)` through the density bound,
-  split at `σ₁ = 0.6` (lines 613–627), and those below `σ₁` through the zero count.
+  `e⁶⁰⁰ ≤ x ≤ e^{4850.9}` at the
+  row `log x₀ = 600` (`Δ = 2.51949·10¹¹`) (the paper names `e^{1200}`, lines 684–686, a row the
+  corrected table of §7.3 does not have); and below `4·10¹⁸` only `n = 1` occurs, `(1, 2¹⁵⁵)`
+  containing `2`. The `x`-form implies the weaker `(x, x + 3(x + 1)^{2/3} + 1]` of the arXiv text
+  (lines 662–665). Route: the common route at the paper's `T = x^α` (`α = 1/3 + 10⁻¹⁰` for cubes,
+  line 662; `α = 0.0080146` for `m = 155`, line 683), with `h = m x^{1 − 1/m}` (`h = 3x^{2/3}` for
+  cubes), the zeros above the verified height through the regions `ν₁` and `ν₂`, those with `0.6 ≤ β
+  < 1 − ν(T)` through the density bound, split at `σ₁ = 0.6` (lines 613–627), and those below `σ₁`
+  through the zero count.
 - Cully-Hugill–Johnston (`cully-hugill-johnston-2021` lines 95–96, Theorem 1.3; the argument at
   lines 902–926), under the inputs of the `155`-th powers in the preceding item, at the same row
-  `(1000, 1/100, 1.80, 0.6651)`: `RH(3 000 175 332 800)`, the classical-shape region with
-  `R₀ = 5.5666305`, Ford's intermediate region of ExplicitZetaBounds §7.2 and the region of
-  `gap:vinogradov-korobov-constants`, which make up the paper's `ν` (its §3, lines 334–376; the
-  supplier's form of Ford's region, with `log 0.618` and from `1.88·10¹⁴`, is at least as wide as
-  the paper's `ν₂`, with `log 0.63`, wherever `ν₂` exceeds `ν₁`, which is from `t = e^{46.3}`,
+  `(1000, 1/100, 1.80, 0.6651)`: `RH(3 000 175 332 800)`, the classical-shape region with `R₀ =
+  5.5666305`, Ford's intermediate region of ExplicitZetaBounds §7.2 and the region of
+  ExplicitZetaBounds §7.6 (constant `57.54`), which make up the paper's `ν` (its §3, lines 334–376;
+  the supplier's form of Ford's region, with `log 0.618` and from `1.88·10¹⁴`, is at least as wide
+  as the paper's `ν₂`, with `log 0.63`, wherever `ν₂` exceeds `ν₁`, which is from `t = e^{46.3}`,
   line 376); *CullyHugillDensity* and the zero count of the preceding item, through the paper's
   `F(x)`, which is (19) of `cully-hugill-2021` with this `ν` (lines 916–919); and the rows of
   *CullyHugillLeeTable* at `x₀ = 4·10¹⁸` and `log x₀ = 600` with the hypotheses of those rows
   (§7.3): for every real `x ≥ 4·10¹⁸` the interval `(x, x + 140 x^{139/140}]` contains a prime;
-  consequently there is a prime in `(n¹⁴⁰, (n + 1)¹⁴⁰)` for every `n ≥ 1`, since
-  `n¹⁴⁰ + 140 n¹³⁹ < (n + 1)¹⁴⁰` and `n = 1`, the only `n` with `n¹⁴⁰ < 4·10¹⁸`, has
-  `2 ∈ (1, 2¹⁴⁰)`. Route: the common route at `T = x^{0.0080155}` with `h = 140 x^{139/140}`, the
-  zeros split at `σ₁ = 0.6`, for `log x ≥ 4242`, where the paper's inequality (6.2) holds (lines
-  920–922); the common route's lower bound is `h` times the left side of (6.2) with the paper's
-  `E(x)` (its bounds for `ψ − θ`, (20) of `cully-hugill-2021`, and `E(x) < 0`) replaced by
-  `−2 √(x + h) log(x + h)`, which lowers it by less than `e^{−2086} h` there (Checks); and
-  Cully-Hugill–Lee's interval `(y(1 − Δ⁻¹), y]` at `y = x + 140 x^{139/140}`, which lies inside
-  `(x, x + 140 x^{139/140}]` when `log x ≤ 140 log(140(Δ − 1))`, that is for
-  `4·10¹⁸ ≤ x ≤ e^{3139.2}` at the row `x₀ = 4·10¹⁸` and for `e⁶⁰⁰ ≤ x ≤ e^{4367.1}` at the row
-  `log x₀ = 600` (the paper uses the same two rows, lines 922–926).
+  consequently there is a prime in `(n¹⁴⁰, (n + 1)¹⁴⁰)` for every `n ≥ 1`, since `n¹⁴⁰ + 140 n¹³⁹ <
+  (n + 1)¹⁴⁰` and `n = 1`, the only `n` with `n¹⁴⁰ < 4·10¹⁸`, has `2 ∈ (1, 2¹⁴⁰)`. Route: the common
+  route at `T = x^{0.0080155}` with `h = 140 x^{139/140}`, the zeros split at `σ₁ = 0.6`, for `log x
+  ≥ 4242`, where the paper's inequality (6.2) holds (lines 920–922); the common route's lower bound
+  is `h` times the left side of (6.2) with the paper's `E(x)` (its bounds for `ψ − θ`, (20) of
+  `cully-hugill-2021`, and `E(x) < 0`) replaced by `−2 √(x + h) log(x + h)`, which lowers it by less
+  than `e^{−2086} h` there (Checks); and Cully-Hugill–Lee's interval `(y(1 − Δ⁻¹), y]` at
+  `y = x + 140 x^{139/140}`, which lies inside `(x, x + 140 x^{139/140}]` when `log x ≤ 140 log(140(Δ − 1))`,
+  that is for `4·10¹⁸ ≤ x ≤ e^{3139.2}` at the row `x₀ = 4·10¹⁸` and for `e⁶⁰⁰ ≤ x ≤ e^{4367.1}` at
+  the row `log x₀ = 600` (the paper uses the same two rows, lines 922–926).
 
 Zero inputs of this section:
 
@@ -4251,8 +4494,9 @@ Zero inputs of this section:
 *Needs:* §2.1 (the truncated explicit formula and *CullyHugillJohnstonTable*, at the rows
 `(40, 1/2, 0.48, 6.431)` and `(1000, 1/100, 1.80, 0.6651)`); §3.7 (the discharge of
 *PsiThetaUpper*); §3.6; §1.1; §7.3 (Cully-Hugill–Lee's rows at `x₀ = 4·10¹⁸` and `log x₀ = 600`,
-for the `140`-th and `155`-th powers); `gap:rh-up-to-height`; `gap:classical-zero-free-constants`;
-`gap:vinogradov-korobov-constants`; ExplicitZetaBounds §7.2 (Ford's intermediate region);
+for the `140`-th and `155`-th powers); ExplicitZetaBounds §§0.2, 0.4;
+`gap:classical-zero-free-constants`;
+ExplicitZetaBounds §7.6; ExplicitZetaBounds §7.2 (Ford's intermediate region);
 ExplicitZetaBounds §5.2 (`gap:explicit-zero-count-error`) with its §§0.4 and 0.4b
 (*HiaryRecord*, *PatelRecord*, *YangRecord*); *CullyHugillDensity*; *RamareRevisedDensity*; Mathlib
 `Chebyshev.theta_le_psi`, `Chebyshev.abs_psi_sub_theta_le_sqrt_mul_log`.
@@ -4320,8 +4564,8 @@ ExplicitZetaBounds §5.2 (`gap:explicit-zero-count-error`) with its §§0.4 and 
 ### Dependencies
 
 Layers 0–3 (for §7.5, the truncated explicit formula of §2.1 with *CullyHugillJohnstonTable*, and
-§3.7 for *PsiThetaUpper*); ExplicitZetaBounds §5.4; the gaps `rh-up-to-height`, `classical-zero-free-constants`,
-`explicit-zero-count-error`, `explicit-zero-density`, `vinogradov-korobov-constants`; the zero
+§3.7 for *PsiThetaUpper*); ExplicitZetaBounds §5.4; the gaps `classical-zero-free-constants`,
+`explicit-zero-count-error`; ExplicitZetaBounds §§0.2, 0.4, 7.6, 8.1 and 8.3; the zero
 inputs *ZeroCountBound* at Platt–Trudgian's triple (§3.1, for §7.3), *CullyHugillDensity* and
 *RamareRevisedDensity* (§7.5);
 ExplicitZetaBounds §8.3 at `H₀ = 3 000 175 332 800` (for §7.3), §7.2 (for §7.5) and the records
@@ -4445,10 +4689,13 @@ ExplicitZetaBounds §8.3 at `H₀ = 3 000 175 332 800` (for §7.3), §7.2 (for �
   (§§8.3–8.4), the prime number theorem with error term and its progression form (§§8.5, 8.7),
   the certificate semantics `AllOnCriticalLine` and `GRH` (Layer 9). The decimal constants of the
   zero-free regions, the explicit zero-counting errors and the zero-density bounds are the business
-  of ExplicitZetaBounds and are listed as gaps in the supplier contracts, except the
-  source-specific inputs that it leaves to this roadmap (Owned here); its weighted sums over the
-  ordinates (§5.4), its Perron formula with a free cut-off (§6.1) and Ford's intermediate region
-  (§7.2) are consumed by contract. The truncated explicit formula for `ψ` with a numerical error, which ZerosOfLFunctions
+  of ExplicitZetaBounds, except the source-specific inputs that it leaves to this roadmap (Owned
+  here). Its zero-density bounds (§§8.1, 8.3), its explicit zero count for primitive Dirichlet
+  L-functions (§5.3), its Vinogradov–Korobov region (§7.6), its numerical real-zero gap (§7.9), its
+  weighted sums over the ordinates (§5.4), its Perron formula with a free cut-off (§6.1) and Ford's
+  intermediate region (§7.2) are consumed by contract; its other zero-free constants, for `ζ` and
+  for `L(s, χ)`, and its zero-counting errors for `ζ` are listed as gaps in the supplier contracts.
+  The truncated explicit formula for `ψ` with a numerical error, which ZerosOfLFunctions
   §8.3 states with an inexplicit `O`, is §2.1 here.
 - The bounded-height propositions `RH(H)` (`RiemannHypothesisUpTo`) and `GRH(f, H)` (primitive
   characters modulo `f`), their antitonicity in `H`, their limits `RiemannHypothesis` and
@@ -4457,7 +4704,7 @@ ExplicitZetaBounds §8.3 at `H₀ = 3 000 175 332 800` (for §7.3), §7.2 (for �
   *PlattCentralRecord* (`L(1/2, χ) ≠ 0` for primitive `χ` modulo `2 ≤ f ≤ 2·10⁶`) with the
   corollaries given them, and the recorded verifications of `ζ` (the heights `545 439 823`,
   `30 610 046 000` and `3 000 175 332 800`, and the absence of zeros up to height `14`):
-  ExplicitZetaBounds §§0.2–0.4b (`gap:rh-up-to-height`, `gap:grh-up-to-height`).
+  ExplicitZetaBounds §§0.2–0.4b.
   §§1.1–1.2 cite them; `Suggested.lean` carries verbatim copies of `RiemannHypothesisUpTo` and of
   the records `HiaryRecord`, `PatelRecord` and `YangRecord` (§0.4b there) only to make its headlines
   statable.
@@ -4485,8 +4732,8 @@ ExplicitZetaBounds §8.3 at `H₀ = 3 000 175 332 800` (for §7.3), §7.2 (for �
   of every primitive real `L(s, χ)` of conductor `q ≥ 3` (the uniform exclusion of Landau–Siegel
   zeros, with no numerical value of `c`): AnalyticNumberTheoryPartI §0.34. The proposition with a
   numerical `c` and a conductor cap `Q`, *HasLandauSiegelGap* `c Q`, and the two of its instances
-  used here, a computation and an argument with explicit constants: ExplicitZetaBounds §7.9
-  (`gap:real-zero-gap`), cited in §1.7; this roadmap owns only the consequences for its
+  used here, a computation and an argument with explicit constants: ExplicitZetaBounds §7.9,
+  cited in §1.7; this roadmap owns only the consequences for its
   progression theorems (§6.7).
 - The four finite-range inputs `SchoenfeldFiniteRangeInput`, `RosserSchoenfeldFiniteRangeInput`,
   `PrimeProductFiniteInput` and the theta clause of `ModEightFiniteInput` of
@@ -4720,6 +4967,8 @@ as that roadmap states them:
   without any record).
 - §0.4, the recorded verifications `RH(545 439 823)`, `RH(30 610 046 000)` and
   `RH(3 000 175 332 800)`, and the absence of zeros of `ζ` with `0 < Re s < 1` and `|Im s| ≤ 14`.
+- §0.4b, *ZetaLogDerivRecord*: `(ζ′/ζ)(2) = −0.569961`, `(ζ′/ζ)(3/2) = −1.505235` and
+  `(ζ′/ζ)(−1) = 1.985054`, each up to `O*(10⁻⁶)`, the values the route of §6.8 uses.
 - §5.2a, the zero-count predicate *ZetaZeroCountBound* `κ a₁ a₂ a₃ a₄ T₀`: for every `T ≥ T₀`,
   `|N(T) − (T/2π) log(T/(2πe)) − κ| ≤ a₁ log T + a₂ log log T + a₃ + a₄/T`, with its monotonicity
   (larger `a_i`, and `T₀' ≥ max(T₀, e)`), its shift (from `κ` to `κ'` at the cost `|κ − κ'|` in
@@ -4774,28 +5023,36 @@ as that roadmap states them:
   `σ ∈ S`, `N°(σ, T) ≤ c₁(σ) T^{p(σ)} (log T)^{q(σ)} + c₂(σ) log² T`), with its laws and the
   Kadiri–Lumley–Ng instances of its §8.3 at every verification height `H₀` (given `RH(H₀)` and
   *HiaryRecord*). It is the density input of the lemmas of §3.1(d).
+- §5.3, the explicit zero count for primitive Dirichlet L-functions, given
+  *BennettMartinOBryantRechnitzerRecord* (which covers `ℓ ≤ 6`): for a primitive character `χ` of
+  conductor `q > 1` and `T ≥ 5/7` with `ℓ = log(q(T + 2)/(2π)) > 1.567`, the number of zeros of
+  `L(s, χ)` with `0 < Re ρ < 1` and `|Im ρ| ≤ T`, counted with multiplicity, is
+  `(T/π) log(qT/(2π)) − T/π − χ(−1)/4 + O*(0.22737 ℓ + 2 log(1 + ℓ) − 0.5)`.
+- §7.6, Ford's Vinogradov–Korobov region: given `RH(3·10¹²)`, *BrentPlattTrudgianRecord*,
+  *HiaryRecord*, *PatelRecord* and *YangRecord*, for `|t| ≥ 3`, `ζ` has no zero with
+  `σ ≥ 1 − 1/(57.54 (log |t|)^(2/3) (log log |t|)^(1/3))`.
+- §§8.1 and 8.3, the zero densities: given `RH(30 610 046 000)`, Kadiri's bound
+  `N(σ, T) ≤ 0.5561 T + 0.7586 log T − 268 658` for `σ ≥ 17/20` and `T ≥ 3.061·10¹⁰`, with `N(σ, T)`
+  the number of zeros of `ζ` with `σ ≤ Re ρ < 1` and `0 < Im ρ ≤ T` counted with multiplicity, and
+  the general form `b₁(T − H) + b₂ log(T/H) + b₃` of her Theorem 1.1 (its §8.1); and, at every
+  verification height `H₀` (the range `10⁹/H₀ ≤ k ≤ 1` forcing `H₀ ≥ 10⁹`), given `RH(H₀)` and
+  *HiaryRecord*, Kadiri–Lumley–Ng's bound for the count `N°(σ, T)` of the zeros with
+  `σ < Re ρ < 1` and `0 < Im ρ < T`,
+  `N°(σ, T) ≤ (C₁/(2πd)) (log kT)^{2σ} (log T)^{5−4σ} T^{8(1−σ)/3} + (C₂/(2πd)) log² T` for
+  `T ≥ H₀`, with `C₁`, `C₂` their closed forms (4.72)–(4.73) in the parameters of their Theorem
+  1.1, evaluated at `H₀` (`kadiri-lumley-ng-2018` lines 74–81), and its instance at
+  `H₀ = 3.0610046·10¹⁰`, `N°(9/10, T) < 11.499 (log T)^{16/5} T^{4/15} + 3.186 log² T` for
+  `T ≥ H₀`, given `RH(30 610 046 000)` and *HiaryRecord* (its §8.3).
 
 Each item below is cited as a gap (`gap:<slug>`) wherever a theorem needs it; the general
 theorems of Layers 3, 6 and 7 take the corresponding object as an explicit parameter, so only
 their instances wait for these items.
 
-What ExplicitZetaBounds must provide (gap:rh-up-to-height): For real `H`, the proposition `RH(H)` that every zero `s` of `riemannZeta` with `0 < Re s < 1` and `|Im s| ≤ H` has real part `1/2`, antitone in `H` and implied by Mathlib's `RiemannHypothesis`, with the recorded verifications at `H = 545 439 823`, `30 610 046 000` and `3 000 175 332 800` and the recorded verification that `ζ` has no zero `s` with `0 < Re s < 1` and `|Im s| ≤ 14`. Required location: target 20 (its §§0.2 and 0.4).
-
-What ExplicitZetaBounds must provide (gap:grh-up-to-height): For each modulus `f ≥ 1` and real `H`, the proposition `GRH(f, H)` that every zero of `L(s, χ)` with `0 < Re s < 1` and `|Im s| ≤ H` has real part `1/2` for every primitive character `χ` modulo `f`, antitone in `H`, with the passage to imprimitive characters (every character modulo `q` has its zeros of the open strip up to height `H` on the line iff `GRH(f, H)` holds for every `f ∣ q`), Platt's record *PlattRecord*, the proposition `GRH(f, H(f))` for every `2 ≤ f ≤ 400 000`, `H(f) = max(10⁸/f, 7.5·10⁷/f + 200)` for even `f` and `max(10⁸/f, 3.75·10⁷/f + 200)` for odd `f` (`platt-2016` Theorem 7.1, arXiv numbering), whose ranges contain Rumely's (`rumely-1993` lines 29–36), with its corollaries at the heights `10⁸/f`, `10 000` and `2500`, and Platt's central record *PlattCentralRecord*, the proposition that `L(1/2, χ) ≠ 0` for every primitive `χ` modulo `2 ≤ f ≤ 2·10⁶` (`platt-2016` Theorem 7.2). Required location: target 20 (its §§0.2, 0.3 and 0.4b).
-
 What ExplicitZetaBounds must provide (gap:classical-zero-free-constants): For `ζ`, given `RH(30 610 046 000)`, that no zero has `|t| ≥ 2` and `σ ≥ 1 − 1/(5.69693 log |t|)`; given `RH(3·10¹²)` and *BrentPlattTrudgianRecord*, that no zero has `|t| ≥ 2` and `σ ≥ 1 − 1/(R log |t|)` for each of `R = 5.573412` and `5.5666305` (both from the `5.558691` region of its §7.3), and that no zero has `|t| ≥ 21` and `σ ≥ 1 − 1/(9.645908801 log(|t|/17))`. Required location: target 16 (its §7.3).
 
 What ExplicitZetaBounds must provide (gap:dirichlet-zero-free-constants): Given `RH(3·10¹²)`, *BrentPlattTrudgianRecord* and *PlattRecord*, for `q ≥ 2`, that the product of the `L(s, χ)` over the characters `χ` modulo `q` has at most one zero with `σ > 1 − 1/(6.4355 log max(q, q|t|, 1.7367))`, that zero being real, simple and of a real nonprincipal character (Kadiri); given `RH(545 439 823)`, *PlattRecord*, *BennettMartinOBryantRechnitzerRecord*, *HiaryRecord*, *PatelRecord* and *YangRecord*, for `3 ≤ q ≤ 400 000` and `χ` nonprincipal primitive modulo `q`, that `L(s, χ) ≠ 0` for `Re s ≥ 1 − 1/(5.60 log(q max(1, |Im s|)))`, with no exceptional zero (Kadiri's 2018 region, the second item of its §7.5, the region of `bennett-martin-obryant-rechnitzer-2018` Proposition 4.34 for the conductors `q ≥ 3`); given `RH(545 439 823)` and *PlattRecord*, for `q ≥ 3`, that the same product has at most one zero with `σ ≥ 1 − 1/(9.645908801 log max(q, q|t|))` (McCurley), and Thorner–Zaman's form over the primitive characters of conductor at most `Q`, whose possible exceptional zero `β₁`, a zero of `L(s, χ₁)` for one primitive `χ₁` of conductor `q₁ ∈ (400 000, Q]`, satisfies, given also *BordignonRecord*, `β₁ ≤ 1 − 100/(√q₁ log² q₁)` (`thorner-zaman-2024` Theorem 2.6); and, given `RH(545 439 823)` and *LuZamanZhaoRecord*, for `q ≤ 10¹⁰`, that the product has no zero with `σ > 1 − 1/(10 log max(q, q|t|, 10))` (`lu-zaman-zhao-2026` Corollary 1.2); and Ramaré–Rumely's region (`ramare-rumely-1996` lines 822–838, Theorem 3.6.3): for `χ` primitive of conductor `k ≥ 1` (at `k = 1`, `L(s, χ) = ζ(s)`) and `H ≥ 1000`, every zero `β + iγ` of `L(s, χ)` with `|γ| ≥ H` satisfies `1 − β ≥ 1/(9.645908801 log(k|γ|/C₁(k, H)))`, where `C₁(k, H) ≥ C₁ = 4.171838431` is the closed form of that theorem, a function of `H` and of the conductor through the local constants `D*(k, σ)` of their (3.4.3), with no record; and its form for a modulus, which ends that item: for `q ≥ 1`, `H ≥ 1000` and real `C` with `0 < C ≤ C₁(k_χ, H)` for the conductor `k_χ` of every character `χ` modulo `q`, every zero `β + iγ` of `L(s, χ)`, `χ` modulo `q`, with `0 < β < 1` and `|γ| ≥ H` satisfies `1 − β ≥ 1/(9.645908801 log(q|γ|/C))`. Required location: its §7.5.
 
-What ExplicitZetaBounds must provide (gap:real-zero-gap): For real `c` and a conductor cap `Q ∈ ℕ ∪ {∞}`, the proposition *HasLandauSiegelGap* `c Q` that every real zero `β ∈ (0, 1)` of `L(s, χ)`, for every primitive real nonprincipal character `χ` of conductor `q` with `3 ≤ q ≤ Q`, satisfies `(1 − β) log q ≥ c`, with the named instances `(c, Q) = (1/5, 10¹⁰)` (the computation of `lu-zaman-zhao-2026`, Theorem 1.1) and `(c, Q) = (3.0·10⁻³, ∞)` (`banks-2026`, Theorem 1.1, with the first instance). Required location: target 18 and target 20 (its §7.9).
-
-What ExplicitZetaBounds must provide (gap:vinogradov-korobov-constants): Given `RH(3·10¹²)`, *BrentPlattTrudgianRecord*, *HiaryRecord*, *PatelRecord* and *YangRecord*, for `|t| ≥ 3`, that `ζ` has no zero with `σ ≥ 1 − 1/(57.54 (log |t|)^(2/3) (log log |t|)^(1/3))`. Required location: target 17 (its §7.6).
-
 What ExplicitZetaBounds must provide (gap:explicit-zero-count-error): With `N(T)` the number of zeros of `ζ` with `0 < Re ρ < 1` and `0 < Im ρ ≤ T` counted with multiplicity and `M(T) = (T/2π) log(T/2π) − T/2π + 7/8`, Rosser's bound `|N(T) − M(T)| ≤ 0.137 log T + 0.443 log log T + 1.588` for `T ≥ 2`, and, given *HiaryRecord*, *PatelRecord* and *YangRecord*, Bellotti–Wong's bounds `|N(T) − (T/2π) log(T/(2πe))| ≤ 0.10076 log T + 0.24460 log log T + 8.08344` and `≤ 0.11200 log T + 0.12567 log log T + 3.77417` for `T ≥ 30 610 046 000` (and for every `T ≥ e` given also its recorded bound for `S(T)`), which against `M(T)` hold with `7/8` added to the constants. Required location: its §5.2.
-
-What ExplicitZetaBounds must provide (gap:dirichlet-zero-count-error): Given *BennettMartinOBryantRechnitzerRecord* (which covers `ℓ ≤ 6`), for a primitive character `χ` of conductor `q > 1` and `T ≥ 5/7` with `ℓ = log(q(T + 2)/(2π)) > 1.567`, that the number of zeros of `L(s, χ)` with `0 < Re ρ < 1` and `|Im ρ| ≤ T`, counted with multiplicity, is `(T/π) log(qT/(2π)) − T/π − χ(−1)/4 + O*(0.22737 ℓ + 2 log(1 + ℓ) − 0.5)`. Required location: target 9.
-
-What ExplicitZetaBounds must provide (gap:explicit-zero-density): Given `RH(30 610 046 000)`, Kadiri's bound `N(σ, T) ≤ 0.5561 T + 0.7586 log T − 268 658` for `σ ≥ 17/20` and `T ≥ 3.061·10¹⁰`, with `N(σ, T)` the number of zeros of `ζ` with `σ ≤ Re ρ < 1` and `0 < Im ρ ≤ T` counted with multiplicity, and the general form `b₁(T − H) + b₂ log(T/H) + b₃` of her Theorem 1.1 (its §8.1); and, at every verification height `H₀` (the range `10⁹/H₀ ≤ k ≤ 1` forcing `H₀ ≥ 10⁹`), given `RH(H₀)` and *HiaryRecord*, Kadiri–Lumley–Ng's bound for the count `N°(σ, T)` of the zeros with `σ < Re ρ < 1` and `0 < Im ρ < T`, `N°(σ, T) ≤ (C₁/(2πd)) (log kT)^{2σ} (log T)^{5−4σ} T^{8(1−σ)/3} + (C₂/(2πd)) log² T` for `T ≥ H₀`, with `C₁`, `C₂` their closed forms (4.72)–(4.73) in the parameters of their Theorem 1.1, evaluated at `H₀` (`kadiri-lumley-ng-2018` lines 74–81), and its instance at `H₀ = 3.0610046·10¹⁰`, `N°(9/10, T) < 11.499 (log T)^{16/5} T^{4/15} + 3.186 log² T` for `T ≥ H₀` given `RH(30 610 046 000)` (its §8.3). Required location: its §§8.1 and 8.3.
 
 ## References
 
@@ -4937,3 +5194,9 @@ theorem named, through the quotation named where there is one.
   `kadiri-2013-density`: the zero density used by Faber–Kadiri; `kadiri-lumley-ng-2018` H. Kadiri,
   A. Lumley, N. Ng, Explicit zero density for the Riemann zeta function, J. Math. Anal. Appl. 465
   (2018), arXiv 2101.12263 (its display (1.5) and footnote 1, Ramaré's revised density).
+- `ramare2013aa` O. Ramaré, From explicit estimates for the primes to explicit estimates for the
+  Möbius function, Acta Arith. 157 (2013).
+- `johnstonLeongTudzi2024` D. R. Johnston, N. Leong, S. Tudzi, New bounds and progress towards a
+  conjecture on the summatory function of `(−2)^{Ω(n)}`, arXiv 2408.04143 v3, preprint.
+- `mcgowntrevinotrudgian2016` K. McGown, E. Treviño, T. Trudgian, Resolving Grosswald's conjecture
+  on GRH, Funct. Approx. Comment. Math. 55 (2016).

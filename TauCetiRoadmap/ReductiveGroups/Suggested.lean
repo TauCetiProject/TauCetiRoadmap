@@ -3,6 +3,7 @@ import TauCeti.Algebra.AlgebraicGroup.Reductive.Basic
 import TauCeti.Algebra.AlgebraicGroup.LinearlyReductive
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Construction
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.Basic
+import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.Quotient
 import TauCeti.Algebra.AlgebraicGroup.Connected.CommHopfAlgCat
 import TauCeti.Algebra.AlgebraicGroup.Connected.GroupScheme
 import TauCeti.Algebra.AlgebraicGroup.Torus.Basic
@@ -21,6 +22,10 @@ import TauCeti.GroupTheory.TitsSystem.Basic
 import TauCeti.GroupTheory.SpecificGroups.Braid.Basic
 import TauCeti.GroupTheory.Coxeter.Artin
 import TauCeti.LinearAlgebra.RootSystem.Coxeter.Matrix
+import TauCeti.Algebra.AlgebraicGroup.Derived.Semisimple
+import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Vanishing
+import TauCeti.Algebra.AlgebraicGroup.Representation.SemisimplePoint.Basic
+import TauCeti.Algebra.AlgebraicGroup.SimplyConnected.Basic
 
 /-!
 # Reductive algebraic groups: target signatures
@@ -30,7 +35,9 @@ theorems against the pinned Mathlib and Tau Ceti APIs, each admitted with `sorry
 
 Stated here, because every carrier exists at the pins: Layer 3's quotient theorem for a normal
 closed subgroup of a finite-type affine group over a field, nonreduced groups included, as the
-representing coinvariant algebra together with faithful flatness; Layer 3A's local closedness
+representing coinvariant algebra together with faithful flatness, and the two identities that make
+the Takeuchi Galois connection between Hopf subalgebras and normal Hopf ideals an order
+isomorphism; Layer 3A's local closedness
 of the orbit of a rational point under a finite-type group acting on a finite-type scheme over an
 arbitrary field; Layer 6's characteristic-zero
 criterion that an affine group is linearly reductive exactly when its identity component is
@@ -41,7 +48,11 @@ radical's defining ideal; Layer 7's conjugacy of maximal tori by rational points
 algebraically closed field, for every finite-type affine group, its Bruhat decomposition of a
 split reductive group over an arbitrary field in Tits-system form, and its Levi decomposition of a
 parabolic subgroup of a connected reductive group over an arbitrary field, in the same
-coinvariant form as Layer 6A's; Layer 7a's Lang surjectivity for smooth geometrically connected
+coinvariant form as Layer 6A's; §7.5's reductivity of the identity component of the
+centralizer of a semisimple element of a connected reductive group over an algebraically closed
+field, and the connectedness of that centralizer when the derived group is simply connected, the
+centralizer being cut out by the functions vanishing at the points that commute with the element;
+Layer 7a's Lang surjectivity for smooth geometrically connected
 groups over finite fields; Layer 11A's plane-configuration fundamental-group/braid-group
 equivalence, sending half-twist loops to the standard generators; and Layer 11B's finite
 Weyl-arrangement theorem, on the orbit space of the root-hyperplane complement in an arbitrary
@@ -73,7 +84,7 @@ conjugacy of Borel subgroups, `TauCeti.HopfIdeal.IsBorelOverAlgClosed.exists_con
 Layer 9A's signed Lie algebra of an ADE lattice over `ℤ` with its Jacobi identity and Serre
 presentation, `Matrix.ShellLieAlgebra.lieRing` and `Matrix.ShellLieAlgebra.serreLift_surjective`,
 and the folded Serre frame of a diagram automorphism,
-`Matrix.ShellLieAlgebra.isSerreSystem_folded`; and Layer 9B's special isogenies of the short-root
+`Matrix.ShellLieAlgebra.isSerreSystem_folded`; and §9B.9's special isogenies of the short-root
 `G₂` and `F₄` carriers, `TauCeti.G2ShortRoot.PrimeField.specialIsogenyHom_comp_self` and
 `TauCeti.F4ShortRoot.PrimeField.specialIsogenyHom_comp_self`.
 
@@ -106,6 +117,13 @@ Not statable at the pins, hence not stated, with the missing carrier named:
   scheme. The pinned dynamic decomposition `TauCeti.Cocharacter.leviDecompositionMulEquiv` is
   a statement about the point subgroups of one cocharacter over one value algebra and carries
   no Frobenius-stability datum.
+* Layers 7h–7i: the partition of the irreducible representations of `G^F` into Harish-Chandra
+  series, the endomorphism algebras of Harish-Chandra induced cuspidal representations and the
+  multiplicity one of Gelfand–Graev representations. They lack the carrier Layers 7c–7f lack,
+  an `F`-stable Levi complement of an `F`-stable parabolic subgroup as a closed subgroup scheme;
+  Layer 7i also lacks the root subgroups of a connected reductive group given by its coordinate
+  Hopf algebra, which generate the subgroup `U₀*` defining regular characters: the pinned root
+  subgroups belong to the Chevalley groups built from Kostant forms and to specific groups.
 * Layer 9E: Lang–Steinberg surjectivity for a Steinberg endomorphism. The missing carrier is an
   `𝔽_q′`-structure on the group whose `q′`-Frobenius is a positive power of the endomorphism;
   the pinned `TauCeti.FiniteField.frobeniusPoints` is the `q^n`-Frobenius of a given
@@ -136,6 +154,7 @@ namespace TauCetiRoadmap.ReductiveGroups
 namespace StructureAcceptance
 
 universe v
+universe u
 
 /-! ## Layer 3: quotients by normal closed subgroups -/
 
@@ -154,6 +173,34 @@ theorem isIso_coinvariantsQuotient_of_isNormal {k : Type v} [Field k]
     (I : TauCeti.HopfIdeal k H) (hI : I.IsNormal) :
     CategoryTheory.IsIso I.fppfHomogeneousQuotientToCoinvariantsPoints ∧
       I.coinvariants.val.toRingHom.FaithfullyFlat := by
+  sorry
+
+/-- **Takeuchi correspondence, quotient side.** For a normal Hopf ideal `I` of a finite-type
+commutative Hopf algebra over a field, the kernel of the projection `G → G/N` onto the
+coinvariants is exactly `N`: the kernel Hopf ideal of the inclusion of the right
+`I`-coinvariants is `I`. The pinned `TauCeti.CommHopfAlgCat.kernelHopfIdeal_coinvariantsι_le`
+is the inclusion `≤`, and the pinned `TauCeti.CommHopfAlgCat.kernelHopfIdeal_coinvariantsι_eq`
+is this identity for geometrically reduced `H`; here nonreduced `H` is included. -/
+theorem kernelHopfIdeal_coinvariantsι {k : Type v} [Field k]
+    {H : _root_.CommHopfAlgCat.{v} k} [Algebra.FiniteType k H]
+    (I : TauCeti.HopfIdeal k H) (hI : I.IsNormal) :
+    TauCeti.CommHopfAlgCat.kernelHopfIdeal (TauCeti.CommHopfAlgCat.coinvariantsι hI) = I := by
+  sorry
+
+/-- **Takeuchi correspondence, subalgebra side.** A Hopf subalgebra `B` of a finite-type
+commutative Hopf algebra `A` over a field is the algebra of right coinvariants of the Hopf ideal
+`A·B⁺` it generates, the kernel Hopf ideal of its inclusion (Takeuchi 1972, Corollary 3.10 and
+its proof, p. 259, and Lemma 4.4, p. 261). The pinned
+`TauCeti.CommHopfAlgCat.coinvariants_kernelHopfIdeal_eq_range` gives it once `A` is known to be
+faithfully flat over `B` (Takeuchi 1972, Theorem 3.1, p. 253). With
+`kernelHopfIdeal_coinvariantsι` and the pinned Galois connection
+`TauCeti.HopfIdeal.forall_hom_mem_coinvariants_iff`, this makes `B ↦ A·B⁺` an order isomorphism
+from Hopf subalgebras onto normal Hopf ideals (Takeuchi 1972, Theorem 4.3, p. 261). -/
+theorem coinvariants_kernelHopfIdeal_hopfSubalgebraι {k : Type v} [Field k]
+    {H : _root_.CommHopfAlgCat.{v} k} [Algebra.FiniteType k H]
+    {B : Subalgebra k H} (hB : B.IsHopfSubalgebra) :
+    (TauCeti.CommHopfAlgCat.kernelHopfIdeal
+      (TauCeti.CommHopfAlgCat.hopfSubalgebraι hB)).coinvariants = B := by
   sorry
 
 /-! ## Layer 3A: algebraic orbits -/
@@ -315,6 +362,42 @@ theorem exists_levi_complement_of_isParabolic {k : Type v} [Field k]
         ((Ideal.Quotient.mkₐ k J.toIdeal).comp
           (TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal
             (TauCeti.FiniteTypeCommHopfAlgCat.quotient H I)).coinvariants.val) := by
+  sorry
+
+open TauCeti in
+/-- **Centralisers of semisimple elements are reductive** (7.5 (a)). Let `G` be a connected
+reductive group over an algebraically closed field `k`, with coordinate Hopf algebra `H`, and let
+`s ∈ G(k)` be semisimple. Then the identity component `C_G(s)°` of the centraliser of `s` is a
+connected reductive group. Here `C_G(s)` is the closed subgroup of `G` cut out by the functions
+vanishing at every element of `G(k)` that commutes with `s`. -/
+theorem reductive_identityComponent_centralizer {k : Type u} [Field k] [IsAlgClosed k]
+    (H : FiniteTypeCommHopfAlgCat.{u, u} k) (hH : reductiveCommHopfAlgProperty k H)
+    (s : WithConv (H →ₐ[k] k)) (hs : HopfAlgebra.IsSemisimplePoint s) :
+    reductiveCommHopfAlgProperty k
+      (FiniteTypeCommHopfAlgCat.identityComponent
+        (FiniteTypeCommHopfAlgCat.quotient H
+          (HopfIdeal.vanishingIdeal (Subgroup.centralizer {s})))) := by
+  sorry
+
+open TauCeti in
+/-- **Steinberg's connectedness theorem** (7.5 (c)). Let `G` be a connected reductive group over
+an algebraically closed field `k`, with coordinate Hopf algebra `H`, whose derived group is simply
+connected, and let `s ∈ G(k)` be semisimple. Then the centraliser `C_G(s)` is connected. Here the
+derived group is the scheme-theoretic derived subgroup, which is semisimple, and `C_G(s)` is the
+closed subgroup of `G` cut out by the functions vanishing at every element of `G(k)` that commutes
+with `s`. Writing `s = zs′` with `z` in the connected centre `Z°` and `s′` in the derived group,
+`C_G(s) = Z°·C_{G^der}(s′)`, and `C_{G^der}(s′)` is connected by Steinberg's theorem for simply
+connected semisimple groups (Steinberg, *Endomorphisms of linear algebraic groups*, Theorem 8.1). -/
+theorem geometricallyConnected_centralizer_of_simplyConnected {k : Type u} [Field k]
+    [IsAlgClosed k] (H : FiniteTypeCommHopfAlgCat.{u, u} k)
+    (hH : reductiveCommHopfAlgProperty k H)
+    (hder : simplyConnectedSemisimpleCommHopfAlgProperty k
+      ⟨FiniteTypeCommHopfAlgCat.quotient H (CommHopfAlgCat.derivedDefiningIdeal H.obj),
+        hH.semisimple_derived⟩)
+    (s : WithConv (H →ₐ[k] k)) (hs : HopfAlgebra.IsSemisimplePoint s) :
+    geometricallyConnectedCommHopfAlgProperty k
+      (FiniteTypeCommHopfAlgCat.quotient H
+        (HopfIdeal.vanishingIdeal (Subgroup.centralizer {s}))).obj := by
   sorry
 
 /-! ## Layer 7a: finite-field Lang surjectivity -/

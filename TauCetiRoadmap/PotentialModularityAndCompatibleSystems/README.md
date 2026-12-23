@@ -53,7 +53,7 @@ The comparison API is:
 
 The sources are [BLGGT v1][blggt-2014], §5.1, definition of a weakly compatible system, p. 51 (arXiv v1; printed page = PDF page); [Taylor, degree-two L-functions][taylor-2006-meromorphic-continuation], §6, rank d weakly compatible systems over `ℚ, p`. 773 (PDF page 45).
 
-*Needs:* §1.2 (the KW carrier, before this comparison); SmallRamificationAndAbelianVarietyBaseCases §5.0d (`AutomorphicSystemData`); AutomorphicGaloisRepresentationsPartII AG2.P, “Arbitrary-rank compatible data and operations” (`Weak`); AutomorphicGaloisRepresentations §7.1; ArithmeticGaloisRepresentations Layer 1; ArithmeticGaloisRepresentations §§1.7–1.9 and Layer 5; PadicHodgeTheory Layer 3; PadicHodgeTheory §§5.3–5.4; `mathlib:Representation`; `mathlib:Field.absoluteGaloisGroup`; `mathlib:LinearMap.charpoly`; `mathlib:NumberField.FinitePlace`; `mathlib:NumberField.FinitePlace.embedding`.
+*Needs:* §1.2 (the KW carrier, before this comparison); SmallRamificationAndAbelianVarietyBaseCases §5.0d (`AutomorphicSystemData`); AutomorphicGaloisRepresentationsPartII AG2.P, “Arbitrary-rank compatible data and operations” (`Weak`); AutomorphicGaloisRepresentations §7.1; ArithmeticGaloisRepresentations §§1.1 and 1.2 (continuous representations, coefficient extension, duals and Tate twists); ArithmeticGaloisRepresentations §§1.7–1.9; ArithmeticGaloisRepresentations §§5.3 and 5.4 (recognition by Frobenius polynomials); PadicHodgeTheory Layer 3; PadicHodgeTheory §§5.3–5.4; `mathlib:Representation`; `mathlib:Field.absoluteGaloisGroup`; `mathlib:LinearMap.charpoly`; `mathlib:NumberField.FinitePlace`; `mathlib:NumberField.FinitePlace.embedding`.
 
 ### 1.2 Rank-two plain, almost-strict and strict families
 
@@ -82,7 +82,7 @@ The additional API specializes the supplied carrier without reconstructing its a
 
 The sources are [KW I][kw-serre-modularity-I], §5, p. 7 of the preprint, §5, p. 8 of the preprint; [Dieulefait–Pacetti v2][dieulefait-pacetti], Definition 1.10 and after, pp. 6–7 of the arXiv version.
 
-*Needs:* AutomorphicGaloisRepresentationsPartII AG2.P, “Arbitrary-rank compatible data and operations” (`Strict`); AutomorphicGaloisRepresentations §7.1 (almost-strict compatibility); PadicHodgeTheory §§5.3–5.4; ArithmeticGaloisRepresentations Layer 2; ArithmeticGaloisRepresentations §§1.7–1.9 and Layer 5; ArithmeticGaloisRepresentations Layer 1; `mathlib:Representation`; `mathlib:Field.absoluteGaloisGroup`.
+*Needs:* AutomorphicGaloisRepresentationsPartII AG2.P, “Arbitrary-rank compatible data and operations” (`Strict`); AutomorphicGaloisRepresentations §7.1 (almost-strict compatibility); PadicHodgeTheory §§5.3–5.4; ArithmeticGaloisRepresentations Layer 2; ArithmeticGaloisRepresentations §§1.7–1.9; ArithmeticGaloisRepresentations §§5.3 and 5.4 (recognition by Frobenius polynomials); ArithmeticGaloisRepresentations §§1.1 and 1.2 (continuous representations and coefficient extension); `mathlib:Representation`; `mathlib:Field.absoluteGaloisGroup`.
 
 ### 1.3 Very weak and extremely weak families
 
@@ -147,7 +147,7 @@ The construction has the following API:
 
 The sources are [BLGGT v4][blggt-2014-v4], §2.1, p.31; §5.1, p.62.
 
-*Needs:* §1.1 (weakly compatible families of arbitrary rank); ArithmeticGaloisRepresentations Layer 7 (§7.4, `PolarizedRep`, `IsTotallyOdd`).
+*Needs:* §1.1 (weakly compatible families of arbitrary rank); ArithmeticGaloisRepresentations §7.4 (`PolarizedRep`, `IsTotallyOdd`).
 
 ### 1.6 Regularity, purity, strictness and automorphy
 
@@ -179,7 +179,7 @@ The construction has the following API:
 
 The sources are [BLGGT v1][blggt-2014], §5.1, the subsidiary definitions, p. 51 (arXiv v1; printed page = PDF page), §5.1, strict compatibility and purity, p. 52 (arXiv v1; printed page = PDF page), §5.1, automorphy, p. 53 (arXiv v1; printed page = PDF page); [Taylor, degree-two L-functions][taylor-2006-meromorphic-continuation], §6, Taylor's remark on motives, p. 773 (PDF page 45).
 
-*Needs:* §1.1 (weakly compatible families of arbitrary rank); PadicHodgeTheory §§5.3–5.4; ArithmeticGaloisRepresentations Layer 7; §1.5 (polarized weakly compatible families).
+*Needs:* §1.1 (weakly compatible families of arbitrary rank); PadicHodgeTheory §§5.3–5.4; ArithmeticGaloisRepresentations §7.4 (polarizations, signs and total oddness); ArithmeticGaloisRepresentations §2.6 (purity of Weil–Deligne representations); §1.5 (polarized weakly compatible families).
 
 ### 1.7 Linear-algebra operations on families
 
@@ -700,7 +700,7 @@ Prove it by twisting and the Lang–Weil estimate. Let X be a smooth geometrical
 
 The sources are [Poonen, rational points][poonen-qpoints], Theorem 7.7.1 (Lang–Weil) and its proof, pp. 222–223; [BHKT][bhkt-published], proof of Proposition 9.2, published p. 78, where the result is applied with two coprime degrees.
 
-*Needs:* SchemeAndStackFoundations §5.11 (`weil_bound`), applied to smooth proper models of the finitely many geometric curve components, with bounded boundary error; SchemeAndStackFoundations §§1.15–1.16 (finite étale Galois covers and twists of torsors); EtaleCohomologyFoundations §§F.0, F.0.A2 (finite covers, monodromy and the arithmetic fundamental-group sequence).
+*Needs:* SchemeAndStackFoundations §5.11 (`weil_bound`), applied to smooth proper models of the finitely many geometric curve components, with bounded boundary error; SchemeAndStackFoundations §§1.15–1.16 (finite étale Galois covers and twists of torsors); EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A2 (finite covers, monodromy and the arithmetic fundamental-group sequence).
 
 ### 2.12 Generating Frobenius primes
 
@@ -810,7 +810,7 @@ The API returns the chosen field and point, the local F_v-algebra isomorphisms, 
 
 The sources are [Bianchi potential automorphy][bianchi], Proposition 4.5.1 and proof, pp. 48–49; [BLGGT v4][blggt-2014-v4], Proposition 3.1.1 and proof, p.41 (the preliminary soluble field and normal-closure/local-conjugacy comparison).
 
-*Needs:* §2.17 (three kinds of local conditions); §2.16 (soluble prescribed-completion extensions); AbelianSchemesAndArithmeticModuli Layer A6; InverseGaloisAndArithmeticFundamentalGroups IG.2.5, “The Lang–Weil estimate”, including its bounded-family argument; EtaleCohomologyFoundations §§F.0, F.0.A2 (finite covers, monodromy, the arithmetic sequence and path-dependent point sections); §2.11 (Chebotarev density for global function fields) (the twisting count); Chebotarev Layer 10; AbelianSchemesAndArithmeticModuli §§A6.30–A6.31; `ReductiveGroupsPartII` RG2.0a.2 (`weil-restriction-smoothness-and-immersions`, `weil-restriction-points-topology`); AlgebraicModuliForArithmeticGeometry §3.4 (relative Hom and Weil restriction, including base change).
+*Needs:* §2.17 (three kinds of local conditions); §2.16 (soluble prescribed-completion extensions); AbelianSchemesAndArithmeticModuli Layer A6; InverseGaloisAndArithmeticFundamentalGroups IG.2.5, “The Lang–Weil estimate”, including its bounded-family argument; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A2 (finite covers, monodromy, the arithmetic sequence and path-dependent point sections); §2.11 (Chebotarev density for global function fields) (the twisting count); Chebotarev Layer 10; AbelianSchemesAndArithmeticModuli §§A6.30–A6.31; `ReductiveGroupsPartII` RG2.0a.2 (`weil-restriction-smoothness-and-immersions`, `weil-restriction-points-topology`); AlgebraicModuliForArithmeticGeometry §3.4 (relative Hom and Weil restriction, including base change).
 
 ### 2.21 The function-field isomorphism torsor
 
@@ -825,7 +825,7 @@ Let X,Y be smooth geometrically connected curves over `F_q, K=F_q(X), F=F_q(Y), 
 
 The sources are [BHKT][bhkt-published], Lemma 9.1 and diagram (9.1), published pp. 76–77; [Beuzart-Plessis–Harris–Thorne][bhkt-correction], p. 28, Isom-scheme paragraph.
 
-*Needs:* SchemeAndStackFoundations §§1.15–1.16 (finite étale torsors and Isom schemes); EtaleCohomologyFoundations §§F.0, F.0.A2 (finite covers, geometric monodromy and the arithmetic sequence).
+*Needs:* SchemeAndStackFoundations §§1.15–1.16 (finite étale torsors and Isom schemes); EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A2 (finite covers, geometric monodromy and the arithmetic sequence).
 
 ### 2.22 Function-field points with fixed constants
 
@@ -843,7 +843,7 @@ Let K be a global field, S a finite set of places, H a finite group, and `M_v/K_
 
 The sources are [BHKT][bhkt-published], Theorem 9.3, published pp. 78–79; [Calegari][calegari], Proposition 3.2 and proof, author pp. 5–6.
 
-*Needs:* §2.17 (three kinds of local conditions); §2.21 (the function-field isomorphism torsor); §2.22 (function-field points with fixed constants); SchemeAndStackFoundations §§1.15–1.16; EtaleCohomologyFoundations §§F.0, F.0.A1–F.0.A2.
+*Needs:* §2.17 (three kinds of local conditions); §2.21 (the function-field isomorphism torsor); §2.22 (function-field points with fixed constants); SchemeAndStackFoundations §§1.15–1.16; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2.
 
 ### Examples
 
@@ -1194,7 +1194,7 @@ Consume ClassicalSerreModularity `I.0/controlled-residual-potential-modularity`.
 
 The sources are [KW II][kw-serre-modularity-II], section 6, Theorem 6.1, pp. 53-54, Theorem 6.1(ii), p. 54, proof of Theorem 6.1, solvable case, p. 54, proof of Theorem 6.1, non-solvable case, p. 54, proof of Theorem `6.1, p = 2` and k(rho-bar) `= 4`, pp. 55-56, proof of Theorem 6.1, ordinary k(rho-bar) `= 2` branch, p. 56, proof of Theorem `6.1, p = 3` branch, p. 56, proof of Theorem 6.1, weight adjustment, p. 57.
 
-*Needs:* ClassicalSerreModularity `I.0/controlled-residual-potential-modularity`; AutomorphicGaloisRepresentations §§3.10–3.14; AlgebraicModularFormsAndSerreWeights R15.4.
+*Needs:* ClassicalSerreModularity `I.0/controlled-residual-potential-modularity`; AutomorphicGaloisRepresentations §§3.10–3.14; AlgebraicModularFormsAndSerreWeights Layer 4.
 
 ### 4.14 The ordinary Annals variant
 
@@ -1293,7 +1293,7 @@ Let E′/E and F_avoid/E be finite and linearly disjoint, and prescribe a finite
 
 The sources are [Boxer–Calegari–Gee–Pilloni][bcgp-published], Proposition 9.1.12 and proof, pp. 458–459.
 
-*Needs:* §2.23 (potential realization of local Galois data); AbelianSchemesAndArithmeticModuli §§A6.30–A6.31; `ReductiveGroupsPartII` RG2.0a.2 (`weil-restriction-smoothness-and-immersions`, `weil-restriction-points-topology`); AlgebraicModuliForArithmeticGeometry §3.4 (relative Hom and Weil restriction, including base change); §2.17 (three kinds of local conditions); EtaleCohomologyFoundations §§F.0, F.0.A1–F.0.A2; InverseGaloisAndArithmeticFundamentalGroups IG.2.6.
+*Needs:* §2.23 (potential realization of local Galois data); AbelianSchemesAndArithmeticModuli §§A6.30–A6.31; `ReductiveGroupsPartII` RG2.0a.2 (`weil-restriction-smoothness-and-immersions`, `weil-restriction-points-topology`); AlgebraicModuliForArithmeticGeometry §3.4 (relative Hom and Weil restriction, including base change); §2.17 (three kinds of local conditions); EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2; InverseGaloisAndArithmeticFundamentalGroups IG.2.6.
 
 ### Examples
 
@@ -1643,7 +1643,7 @@ The comparison has the following API, using the owner’s prescriptions and the 
 
 The sources are [KW I][kw-serre-modularity-I], Theorem 5.1, p. 9 of the preprint, Theorem 5.1(4), p. 10 of the preprint, Remark after Theorem 5.1, p. 10.
 
-*Needs:* ClassicalSerreModularity `I.3/prescribed-lifts`; LocalGaloisDeformationRings §§8.2 and 8.19; GlobalGaloisDeformations §6.1; GlobalGaloisDeformations §6.3; AlgebraicModularFormsAndSerreWeights Layer R15.6; ArithmeticGaloisRepresentations Layer 1; ArithmeticGaloisRepresentations Layer 2.
+*Needs:* ClassicalSerreModularity `I.3/prescribed-lifts`; LocalGaloisDeformationRings §§8.2 and 8.19; GlobalGaloisDeformations §6.1; GlobalGaloisDeformations §6.3; AlgebraicModularFormsAndSerreWeights Layer 7; ArithmeticGaloisRepresentations Layer 1; ArithmeticGaloisRepresentations Layer 2.
 
 ### 10.6 Minimal crystalline lifts
 
@@ -1733,7 +1733,7 @@ For a modular S-type `ρ̄` satisfying the image hypotheses of KW I Theorem 4.1,
 
 The sources are [KW II][kw-serre-modularity-II], §10.2, p. 92 of the preprint.
 
-*Needs:* GL2ModularityLifting §§1.2 and 5.1; SerreWeightAndLevelOptimisation Layer 6; AlgebraicModularFormsAndSerreWeights Layer R15.4; GL2AutomorphicRepresentationsAndTransfer Layer R17.4; GL2ModularityLifting §5.3; GL2ModularityLifting §5.5; GL2ModularityLifting §1.3.
+*Needs:* GL2ModularityLifting §§1.2 and 5.1; SerreWeightAndLevelOptimisation Layer 6; AlgebraicModularFormsAndSerreWeights Layer 4; GL2AutomorphicRepresentationsAndTransfer Layer R17.4; GL2ModularityLifting §5.3; GL2ModularityLifting §5.5; GL2ModularityLifting §1.3.
 
 ### 11.2 The full rational-field lifting theorem
 
@@ -1822,7 +1822,7 @@ The `q=2` order-three application has its separate KW argument giving residual w
 
 The sources are [KW I][kw-serre-modularity-I], Theorem 5.1, p. 9 of the preprint, Remark after Theorem 5.1, p. 10, Proof of Theorem 9.1, pp. 18–19 of the preprint; [KW II][kw-serre-modularity-II], §10.3.2, p. 94; [Savitt, corrected][savitt-corrected], Theorems 6.11–6.12, pp.35–37, Lemma 6.13, p.38, Corollary 6.15, pp.38–39, Remark 6.17, p.39; [Savitt's corrigendum][savitt-corrigendum], pp. 1–3.
 
-*Needs:* ClassicalSerreModularity `I.3/prescribed-lifts` and `I.3/families-through-prescribed-lifts`; §1.2 (rank-two plain, almost-strict and strict families); §10.5 (the four required lift types); AlgebraicModularFormsAndSerreWeights Layer R15.4; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.5.9–R07.5.10; §12.3 (all-place strictness of the Hilbert–Brauer family).
+*Needs:* ClassicalSerreModularity `I.3/prescribed-lifts` and `I.3/families-through-prescribed-lifts`; §1.2 (rank-two plain, almost-strict and strict families); §10.5 (the four required lift types); AlgebraicModularFormsAndSerreWeights Layer 4; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.5.9–R07.5.10; §12.3 (all-place strictness of the Hilbert–Brauer family).
 
 ### 12.5 Families through given lifts
 
@@ -1870,7 +1870,7 @@ For `q≠l` the residual Artin conductor divides that of `r_q`. Finite inertia o
 
 The sources are [KW I][kw-serre-modularity-I], Proof of Theorem 10.1, p. 20 of the preprint, §8.4, p. 17 of the preprint, Lemma 6.2(ii), p. 11 of the preprint, §1, p. 2 of the preprint; §10.1, p. 20; [Swinnerton-Dyer][swinnerton-dyer-1973], §2, Corollary 1, p. 15; §4, Theorem 4 and its corollary, pp. 31–33, which use the weight-12 congruences (2)–(3) of p. 4; [Dieulefait–Pacetti v2][dieulefait-pacetti], Lemma 1.14, proof, p. 9 of arXiv:2108.07577v2.
 
-*Needs:* §1.2 (rank-two plain, almost-strict and strict families); ArithmeticGaloisRepresentations Layer 3; ArithmeticGaloisRepresentations Layer 4; PadicHodgeTheory §§6.1–6.2; AlgebraicModularFormsAndSerreWeights Layer R15.4; §1.21 (density-one residual irreducibility); §12.3 (all-place strictness of the Hilbert–Brauer family); ArithmeticGaloisRepresentations Layer 1; ArithmeticGaloisRepresentations §§1.7–1.9 and Layer 5; AlgebraicModularFormsAndSerreWeights §4.12 (Fontaine–Laffaille weights); AlgebraicModularFormsAndSerreWeights §4.2 (the tame weight table).
+*Needs:* §1.2 (rank-two plain, almost-strict and strict families); ArithmeticGaloisRepresentations Layer 3; ArithmeticGaloisRepresentations Layer 4; PadicHodgeTheory §§6.1–6.2; AlgebraicModularFormsAndSerreWeights Layer 4; §1.21 (density-one residual irreducibility); §12.3 (all-place strictness of the Hilbert–Brauer family); ArithmeticGaloisRepresentations Layer 1; ArithmeticGaloisRepresentations §§1.7–1.9 and Layer 5; AlgebraicModularFormsAndSerreWeights §4.12 (Fontaine–Laffaille weights); AlgebraicModularFormsAndSerreWeights §4.2 (the tame weight table).
 
 ### 13.2 Local information at the coefficient prime
 
