@@ -12,11 +12,11 @@ The fourth main theorem is Mellit's: for every finite field k, every smooth prop
 
 In the last layer, counts of bundles with flags at distinct rational points, or with slopes bounded below or above, also come from unique elements of K_g. The last layer also formulates four conjectures, which it does not prove.
 
-The roadmap builds on GlobalShtukasAndFunctionFieldLanglands for Harder–Narasimhan theory and the bundle mass formulas, on ClassicalGroupsPartII for the character ring of the symplectic similitude group behind R_g, and on EndoscopicTransferAndUnitaryTraceComparison for coherent Higgs sheaves. It asks QSeriesPartitionsAndMockModularForms for Mellit's deformation theorem on modified Macdonald functions, used for degree independence. TopologicalMirrorSymmetryForHitchinSystems uses its stable Higgs moduli and their purity. The layers, guided in the next section, follow the order of the proof.
+The roadmap builds on GlobalShtukasAndFunctionFieldLanglands for Harder–Narasimhan theory and the bundle mass formulas, on ClassicalGroupsPartII for the character ring of the symplectic similitude group behind R_g, and on EndoscopicTransferAndUnitaryTraceComparison for coherent Higgs sheaves. It takes the modified Macdonald functions from MacdonaldParkingFunctions and proves Mellit's deformation theorem for them, used for degree independence. TopologicalMirrorSymmetryForHitchinSystems uses its stable Higgs moduli and their purity. The layers, guided in the next section, follow the order of the proof.
 
 ## How to read the build
 
-Layers 0–2 fix coefficients and residues, apply categorical decomposition to coherent sheaves, and express nilpotent-pair masses by Jordan flags and a finite-field tower exponential. Layers 3–5 turn those flags into Hall pairings, construct the universal spherical form and evaluate the pairings by ordered shuffle residues. Layer 6 extracts bundle counts and their origin constants. Layers 7–8 build coherent canonical Higgs geometry and the stable Higgs moduli, prove the Białynicki-Birula–Hesselink strata theorem, and compare Higgs and bundle counts in every characteristic by positive Higgs HN integration. Layer 9 converts those counts into pure cohomology, positivity and nilpotent-cone invariants. Layer 10 applies the supplied Macdonald theorem to the curve kernel to prove Laurent integrality and degree independence. Layer 11 treats quasi-parabolic counts, exact HN types and constructible Hall theory. Within a layer, named dependencies determine the construction order. Suggested.lean states the finite-field nilpotent matrix count and degree independence of the native absolute bundle count; its docstring identifies the other headlines and their missing carriers.
+Layers 0–2 fix coefficients and residues, apply categorical decomposition to coherent sheaves, and express nilpotent-pair masses by Jordan flags and a finite-field tower exponential. Layers 3–5 turn those flags into Hall pairings, construct the universal spherical form and evaluate the pairings by ordered shuffle residues. Layer 6 extracts bundle counts and their origin constants. Layers 7–8 build coherent canonical Higgs geometry and the stable Higgs moduli, prove the Białynicki-Birula–Hesselink strata theorem, and compare Higgs and bundle counts in every characteristic by positive Higgs HN integration. Layer 9 converts those counts into pure cohomology, positivity and nilpotent-cone invariants. Layer 10 proves Mellit's integrality and deformation theorems for the generic kernel and applies them to the curve kernel to prove Laurent integrality and degree independence. Layer 11 treats quasi-parabolic counts, exact HN types and constructible Hall theory. Within a layer, named dependencies determine the construction order. Suggested.lean states degree independence of the native absolute bundle count; its docstring identifies the other headlines and their missing carriers.
 
 ## Conventions
 
@@ -66,14 +66,16 @@ One route is as follows. Base-change the supplier lattice and invariant presenta
 
 ### 0.2 geometrically indecomposable counts
 
-For the native headline, let k be a field and X a scheme over Spec k in the same universe. On `FiniteLocallyFreeSheaf.FixedRank X r`, define `bundleDegree` as χ₂(E)−rχ₂(O_X), where χ₂ is `Scheme.Modules.eulerCharBelow` with truncation 2. This is the fixed-rank specialization of SchemeAndStackFoundations §3.3's degree formula; the general degree theory remains there. On the smooth proper geometrically connected curves used below, coherent cohomology is finite-dimensional and vanishes above degree one, so this is the usual degree (S16, §2.1, pp.306–307; S16 line 520).
+For the native headline, let k be a field and X a scheme over Spec k in the same universe. On `FiniteLocallyFreeSheaf.FixedRank X r`, define the bundle degree as χ₂(E)−rχ₂(O_X), where χ₂ is `Scheme.Modules.eulerCharBelow` with truncation 2. This is the fixed-rank specialization of SchemeAndStackFoundations §3.3's degree formula; the general degree theory remains there. On the smooth proper geometrically connected curves used below, coherent cohomology is finite-dimensional and vanishes above degree one, so this is the usual degree (S16, §2.1, pp.306–307; S16 line 520).
 
 On smooth proper geometrically connected curves, its interface has the following properties.
 
 - Isomorphic fixed-rank bundles have the same degree.
 - Finite sums have additive degree and the trivial rank-r bundle has degree zero.
 - On the intended curves the formula agrees with determinant degree by Riemann–Roch.
-- In rank one, on every scheme over k and not only on curves, `bundleDegree` is Tau Ceti's `InvertibleSheaf.eulerDegree` of the invertible sheaf that `InvertibleSheaf.fixedRankOneEquiv` attaches to E, since that equivalence keeps the underlying sheaf; SchemeAndStackFoundations §3.3 records the same rank-one comparison for its general degree.
+- In rank one, on every scheme over k and not only on curves, the bundle degree is Tau Ceti's `InvertibleSheaf.eulerDegree` of the invertible sheaf that `InvertibleSheaf.fixedRankOneEquiv` attaches to E, since that equivalence keeps the underlying sheaf; SchemeAndStackFoundations §3.3 records the same rank-one comparison for its general degree.
+
+*In Tau Ceti:* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.vectorBundleDegree`, `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.vectorBundleDegree_congr`, `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.vectorBundleDegree_biprod_of_isProper`, `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.vectorBundleDegree_free`, `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.vectorBundleDegree_eq_eulerDegree_toInvertible`.
 
 **Checks.**
 
@@ -119,7 +121,7 @@ Prove that for every coherent F on the finite-field curve and every field extens
 
 One route is as follows. Define the isomorphism-invariant geometric predicate and its class cardinality. For HN compatibility, uniqueness over k̄ makes the geometric filtration invariant under Galois; its finite-presentation data descend over a finite extension and then effectively to k. For an extension beyond k̄, a new destabilizing quotient would give a point of a fixed projective Quot scheme over an algebraically closed extension; its nonempty finite-type locus has a k̄-point, contradicting geometric semistability. Separate the torsion subobject first. Use these HN subcategories for decorated counts; finiteness is §1.10. This uses GlobalShtukasAndFunctionFieldLanglands §0.5 for existence and uniqueness and SchemeAndStackFoundations §§1.18–1.21 and 4.14 for descent and Quot.
 
-*Needs:* GlobalShtukasAndFunctionFieldLanglands §§0.1, 0.5–0.6, 0.13; SchemeAndStackFoundations §§1.18–1.21, 3.3 and 4.14; `FiniteLocallyFreeSheaf.FixedRank`; `FiniteLocallyFreeSheaf.FixedRank.pullback`; `Scheme.Modules.eulerCharBelow`; `InvertibleSheaf.eulerDegree`; `InvertibleSheaf.fixedRankOneEquiv`; `Indecomposable`; §0.1.
+*Needs:* GlobalShtukasAndFunctionFieldLanglands §§0.1, 0.5–0.6, 0.13; SchemeAndStackFoundations §§1.18–1.21, 3.3 and 4.14; `FiniteLocallyFreeSheaf.FixedRank`; `FiniteLocallyFreeSheaf.FixedRank.pullback`; `FiniteLocallyFreeSheaf.FixedRank.vectorBundleDegree`; `Scheme.Modules.eulerCharBelow`; `InvertibleSheaf.eulerDegree`; `InvertibleSheaf.fixedRankOneEquiv`; `Indecomposable`; §0.1.
 
 **Checks.**
 
@@ -137,6 +139,8 @@ The interface has the following properties.
 - rRes and dRes are linear over the coefficient field.
 - For f with pole order ≤1 at u, dRes(f dz/z)=−rRes f.
 - The descending list of variables and pole equations is part of an iterated residue operation, not a permutation-invariant set.
+
+*In Tau Ceti:* `TauCeti.normalizedResidue`, `TauCeti.differentialResidue`, `TauCeti.differentialResidue_eq_neg_normalizedResidue`, `TauCeti.normalizedResidue_inv_one_sub_X_div_C`, `TauCeti.differentialResidue_inv_one_sub_X_div_C`, `TauCeti.normalizedResidue_one_sub_X_div_C_zpow`, `TauCeti.differentialResidue_one_sub_X_div_C_zpow_neg_two`, `TauCeti.normalizedResidue_eq_zero_of_mem_integers`, `TauCeti.differentialResidue_eq_zero_of_mem_integers` (the one-variable residues on rational functions, their simple-pole relation and the three Checks below); the iterated block residue is not part of them.
 
 One route is as follows. Use the local Laurent expansion at a nonzero point. For differential residue substitute dz/z=−dh/(1−h). Iterate one-variable normalized residues in the exact block order.
 
@@ -194,9 +198,11 @@ One route is as follows. Write composition in block matrices and identify the id
 
 ### 1.4 finite-field nilpotent matrix count
 
-Prove the following statement. For a finite field K of cardinality Q and n≥0, `#{u∈M_n(K):u is nilpotent}=Q^{n(n−1)}`. The empty matrix counts once. The unit denominator used in §1.5 is the supplied general-linear-group cardinality. The headline `nilpotent_matrix_count` states the formula for every field K with a finite underlying type and every natural n. (S16, §2.2, Corollary 2.5, p.309; Appendix A, p.356 (Fine–Herstein input); S16 line 615).
+Prove the following statement. For a finite field K of cardinality Q and n≥0, `#{u∈M_n(K):u is nilpotent}=Q^{n(n−1)}`. The empty matrix counts once. The unit denominator used in §1.5 is the supplied general-linear-group cardinality. (S16, §2.2, Corollary 2.5, p.309; Appendix A, p.356 (Fine–Herstein input); S16 line 615).
 
 The supporting input is FH58, Theorem 1, p.499, proof pp.499–503; the same count is stated in S16, Corollary 2.5, p.309.
+
+*In Tau Ceti:* `TauCeti.nilpotent_matrix_count`, for every field K with a finite underlying type and every natural n.
 
 One route is as follows. Classify nilpotent modules by Jordan partitions and compute their centralizer units. Sum the reciprocal centralizer masses by the q-binomial/Heine identity. Multiply by #GL_n(K); the exact primary proof of the partition summation is part of the enumeration proof.
 
@@ -210,7 +216,7 @@ One route is as follows. Classify nilpotent modules by Jordan partitions and com
 
 Prove the following statement. For the decomposition above, `#End_nil(M)/#Aut(M)=∏_i Q_i^{n_i(n_i−1)}/#GL_{n_i}(F_{Q_i})`, where `Q_i=#k_{M_i}`. The identical radical-fibre factor cancels from numerator and denominator. (S16, §2.2, Corollary 2.5, p.309; S16 line 615).
 
-One route is as follows. Push nilpotents and units to the semisimple quotient; both maps have fibres of size #rad. Factor over simple matrix components and apply the matrix count.
+One route is as follows. Push nilpotents and units to the semisimple quotient; both maps have fibres of size #rad. Factor over simple matrix components and apply the matrix count. For a finite ring with a surjection onto `∏_i M_{n_i}(K_i)`, the K_i finite fields, whose kernel consists of nilpotents, this is Tau Ceti's `RingHom.natCard_isNilpotent_div_natCard_units`; §1.3 supplies that surjection for End(M).
 
 *Needs:* §1.3; §1.4.
 
@@ -264,7 +270,7 @@ Prove the following statement. If M is an indecomposable vector bundle of rank r
 
 One route is as follows. A larger slope gap kills the relevant Ext¹ by Serre duality and forces a direct-sum decomposition. Bound the spread of at most r positive-rank HN factors and compare the mean degree to the minimum. Use genus-zero splitting for the exceptional negative value of 2g−2.
 
-*Needs:* GlobalShtukasAndFunctionFieldLanglands §§0.1, 0.5–0.6, 0.13; SchemeAndStackFoundations §§2.20, 3.3, 3.6–3.7 and its coherent-duality contract; §1.2.
+*Needs:* GlobalShtukasAndFunctionFieldLanglands §§0.1, 0.5–0.6, 0.13; SchemeAndStackFoundations §§2.19–2.21, 3.3, 3.6–3.7; §1.2.
 
 **Checks.**
 
@@ -276,7 +282,7 @@ Prove the following statement. For r>0 the count is finite, A_X(r,d+r)=A_X(r,d),
 
 One route is as follows. Tensor with O(D_1) for a degree-one integer divisor, preserving all decompositions after base change. Dualization reverses degree and preserves absolute indecomposability. Use the Picard torsor and finite-field descent for rank one; use the genus-zero splitting theorem for higher ranks. Finiteness follows from §1.9 and HN boundedness.
 
-*Needs:* §0.2; FunctionFieldArithmetic §0.2; FunctionFieldArithmetic §§5.1–5.4; GlobalShtukasAndFunctionFieldLanglands §§0.1, 0.5–0.6, 0.13; SchemeAndStackFoundations §§2.20, 3.3, 3.6–3.7 and its coherent-duality contract; §1.9.
+*Needs:* §0.2; FunctionFieldArithmetic §0.2; FunctionFieldArithmetic §§5.1–5.4; GlobalShtukasAndFunctionFieldLanglands §§0.1, 0.5–0.6, 0.13; SchemeAndStackFoundations §§2.19–2.21, 3.3, 3.6–3.7; §1.9.
 
 **Checks.**
 
@@ -289,7 +295,7 @@ Over 𝔽₂ the four nilpotent 2×2 matrices are the zero matrix and the three 
 ### Dependencies
 
 - GlobalShtukasAndFunctionFieldLanglands §§0.1, 0.5–0.6, 0.13.
-- SchemeAndStackFoundations §§2.20, 3.3, 3.6–3.7 and its coherent-duality contract.
+- SchemeAndStackFoundations §§2.19–2.21, 3.3, 3.6–3.7.
 - RepresentationTheory/ArtinAlgebras §§0.1, 0.3–0.4 and 0.6.
 - SchemeAndStackFoundations §2.6.
 - `Finite.isDomain_to_isField`.
@@ -424,7 +430,7 @@ Prove the following statement. Write E(α,β)=(1−g)rr′+rd′−r′d and S(�
 
 One route is as follows. Build the nilpotent diagram from its last nonzero step by extension torsors. At each stage the automorphisms and possible lifts contribute q^(dim Ext¹−dim Hom). Apply Euler–Riemann–Roch and telescope to the displayed exponents; apply Fubini to the cutoff square.
 
-*Needs:* §2.6; §2.1; SchemeAndStackFoundations §§2.20, 3.3, 3.6–3.7 and its coherent-duality contract.
+*Needs:* §2.6; §2.1; SchemeAndStackFoundations §§2.19–2.21, 3.3, 3.6–3.7.
 
 **Checks.**
 
@@ -444,7 +450,7 @@ For a single absolute line species over 𝔽₂, multiplicity two contributes 2/
 - §1.7.
 - HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
 - `YoungDiagram`.
-- SchemeAndStackFoundations §§2.20, 3.3, 3.6–3.7 and its coherent-duality contract.
+- SchemeAndStackFoundations §§2.19–2.21, 3.3, 3.6–3.7.
 
 ## Layer 3: the curve Hall algebra and flag masses
 
@@ -461,7 +467,7 @@ The interface has the following properties.
 
 One route is as follows. Push and pull along the groupoid of short exact sequences, using homotopy-fibre mass. Identify the product with actual subobjects and the coproduct with extension classes divided by Hom. Adjoin the numerical group algebra and prove the stated commutation relations.
 
-*Needs:* §2.1; GlobalShtukasAndFunctionFieldLanglands §§0.1, 0.5–0.6, 0.13; SchemeAndStackFoundations §§2.20, 3.3, 3.6–3.7 and its coherent-duality contract.
+*Needs:* §2.1; GlobalShtukasAndFunctionFieldLanglands §§0.1, 0.5–0.6, 0.13; SchemeAndStackFoundations §§2.19–2.21, 3.3, 3.6–3.7.
 
 **Checks.**
 
@@ -475,7 +481,7 @@ Prove the following statement. The extended curve Hall algebra with the specifie
 
 One route is as follows. Compare two-step exact-sequence diagrams and their homotopy fibres; hereditary Coh(X) eliminates Ext². Prove Green’s coefficient identity with the numerical Euler twist. Verify pairing adjunction on delta functions and extend to the stated support domains.
 
-*Needs:* §3.1; GlobalShtukasAndFunctionFieldLanglands §§0.1, 0.5–0.6, 0.13; SchemeAndStackFoundations §§2.20, 3.3, 3.6–3.7 and its coherent-duality contract.
+*Needs:* §3.1; GlobalShtukasAndFunctionFieldLanglands §§0.1, 0.5–0.6, 0.13; SchemeAndStackFoundations §§2.19–2.21, 3.3, 3.6–3.7.
 
 **Checks.**
 
@@ -521,7 +527,7 @@ On P¹/𝔽₂, the sheaf O² has three O-subobjects with quotient O and six aut
 
 - §2.1.
 - GlobalShtukasAndFunctionFieldLanglands §§0.1, 0.5–0.6, 0.13.
-- SchemeAndStackFoundations §§2.20, 3.3, 3.6–3.7 and its coherent-duality contract.
+- SchemeAndStackFoundations §§2.19–2.21, 3.3, 3.6–3.7.
 - §2.5.
 
 ## Layer 4: Eisenstein series and universal Hall forms
@@ -982,7 +988,7 @@ The interface has the following properties.
 
 One route is as follows. Use the supplied coherent Higgs carrier and identify its locally free locus with the bundle carrier. The invariant torsion subsheaf supplies the first ordinary HN factor; apply the supplied bundle HN theorem to its quotient. For the coherent deformation comparison, totalize the two columns of derived Hom, obtaining the long exact sequence of MS14 Theorem 2.1. Restrict to the HN-nonnegative exact category and establish its relative HN induction using positive quotients and bounded slopes. For a semistable Higgs bundle of rank s, consecutive underlying HN slopes differ by at most 2g−2. The binomial degree bound forces positivity; applying the same bound to a semistable destabilizer proves the converse comparison of the two stability conditions (MS14 Corollary 3.3).
 
-*Needs:* GlobalShtukasAndFunctionFieldLanglands §§0.1, 0.5–0.6, 0.13; SchemeAndStackFoundations §§2.20, 3.3, 3.6–3.7 and its coherent-duality contract; SchemeAndStackFoundations §§1.18–1.21; EndoscopicTransferAndUnitaryTraceComparison §3.6; EndoscopicTransferAndUnitaryTraceComparison §3.7. AutomorphicSpectralTheory §§6.22c, 6.24; SchemeAndStackFoundations §2.18.
+*Needs:* GlobalShtukasAndFunctionFieldLanglands §§0.1, 0.5–0.6, 0.13; SchemeAndStackFoundations §§2.19–2.21, 3.3, 3.6–3.7; SchemeAndStackFoundations §§1.18–1.21; EndoscopicTransferAndUnitaryTraceComparison §3.6; EndoscopicTransferAndUnitaryTraceComparison §3.7; EndoscopicTransferAndUnitaryTraceComparison §3.20. AutomorphicSpectralTheory §§6.22c, 6.24; SchemeAndStackFoundations §2.18.
 
 **Checks.**
 
@@ -996,11 +1002,11 @@ One route is as follows. Use the supplied coherent Higgs carrier and identify it
 
 ### 7.2 Serre-dual Higgs criterion
 
-Use the natural coherent isomorphism Ext¹(V,W)*≃Hom(W,V⊗Ω_X) from the coherent Ext–Serre duality contract. Prove its Higgs-invariance application: for a subsheaf W⊂V, write a:Ext¹(V,V)*→Ext¹(V,W)* and b:Ext¹(W,W)*→Ext¹(V,W)* for the dual restriction and pushout maps. A functional ν corresponds to a Higgs field preserving W iff a(ν)∈im b. (S16, §6.2, equation (6.1), p.337; S16 line 2408).
+Use the natural coherent isomorphism Ext¹(V,W)*≃Hom(W,V⊗Ω_X) that SchemeAndStackFoundations §§2.19 and 2.21 give (see the supplier contracts below). Prove its Higgs-invariance application: for a subsheaf W⊂V, write a:Ext¹(V,V)*→Ext¹(V,W)* and b:Ext¹(W,W)*→Ext¹(V,W)* for the dual restriction and pushout maps. A functional ν corresponds to a Higgs field preserving W iff a(ν)∈im b. (S16, §6.2, equation (6.1), p.337; S16 line 2408).
 
 One route is as follows. Import Serre duality in its natural coherent form, not an isomorphism chosen separately for each pair. Identify the two maps with restriction and the inclusion of W⊗Ω in V⊗Ω. Read preservation as factorization.
 
-*Needs:* §7.1; SchemeAndStackFoundations §§2.20, 3.3, 3.6–3.7 and its coherent-duality contract.
+*Needs:* §7.1; SchemeAndStackFoundations §§2.19–2.21, 3.3, 3.6–3.7.
 
 **Checks.**
 
@@ -1020,7 +1026,7 @@ The interface has the following properties.
 
 One route is as follows. Use stable Higgs sheaf GIT and fixed-degree boundedness for the coarse moduli problem, retaining the scalar gerbe. Compute the tangent-obstruction complex; scalar automorphisms and their dual obstruction give the smooth coarse dimension 2D. Prove canonical Hitchin properness, geometric connectedness and the pure-D-dimensional nilpotent Lagrangian theorem, in every characteristic; §§8.1 and 9.1 use them.
 
-*Needs:* §7.1; SchemeAndStackFoundations §§1.18–1.21; AlgebraicModuliForArithmeticGeometry §1.3; SchemeAndStackFoundations §4.14; AlgebraicModuliForArithmeticGeometry §4.19 and its reductive-character-GIT contract; EndoscopicTransferAndUnitaryTraceComparison §§3.6–3.7 and its locally-free-locus contract; SchemeAndStackFoundations §§4.1, 4.5.
+*Needs:* §7.1; SchemeAndStackFoundations §§1.18–1.21; AlgebraicModuliForArithmeticGeometry §1.3; SchemeAndStackFoundations §4.14; AlgebraicModuliForArithmeticGeometry §4.19; §7.4; EndoscopicTransferAndUnitaryTraceComparison §§3.6–3.7, 3.20; SchemeAndStackFoundations §§4.1, 4.5.
 
 **Checks.**
 
@@ -1029,6 +1035,29 @@ One route is as follows. Use stable Higgs sheaf GIT and fixed-degree boundedness
 - For rank two, trace scales with weight 1 and determinant with weight 2; the whole Hitchin base does not have weight 1.
 - In characteristic two on a genus-one curve, a stable rank-two degree-one bundle has scalar fields θ=a·Id after trivializing Ω. Their polynomial is t²+a², so the Hitchin fibre is locally Pic¹×Spec k[a]/(a²), whereas Λ=Pic¹ and D=1. Locally du∧da restricts nontrivially to the thickened fibre, but vanishes on its reduced core; only the latter is asserted Lagrangian.
 - Over k[ε]/(ε²), the rank-one field θ=ε is nilpotent but its characteristic polynomial t−ε has nonzero coefficient. It does not lie in Λ_sch, whose rank-one equation is θ=0. Nilpotence alone does not define the scheme-theoretic fibre on families.
+
+### 7.4 character quotients for products of general linear groups
+
+Define the following objects and their indicated structure. Let k be a field, `G=∏_(i∈I)GL_(n_i)` for a finite set I with some n_i≥1, Δ≅G_m the central torus of scalars (t,…,t) in G, and X an affine k-scheme of finite type with a G-action on which Δ acts trivially. For θ∈ℤ^I put `χ_θ(g)=∏_i det(g_i)^(θ_i)`. A semi-invariant of weight `χ_θ^m` is an f∈O(X) with `f(g·x)=χ_θ(g)^m f(x)`, as an identity of the coaction. Put `R_θ=⊕_{m≥0}O(X)^(G,χ_θ^m)`, graded by m, so that its degree-zero part is O(X)^G; put `X//G=Spec O(X)^G` and `X//_θ G=Proj R_θ`. A point of X is χ_θ-semistable when some semi-invariant of weight `χ_θ^m` with m>0 does not vanish at it; these points form an open G-invariant subscheme `X^ss_θ`. The free stable locus `X^fs_θ⊂X^ss_θ` consists of the points over which a geometric point has closed G-orbit in the semistable locus and stabiliser group scheme exactly Δ. On the representation space of Kronecker modules this is the construction of the moduli of semistable modules, in every characteristic (ACK07, arXiv v2, §4.3 and Theorem 4.8 with its proof, pp.16–21; KING94, Proposition 2.5). The section belongs with the moduli constructions of AlgebraicModuliForArithmeticGeometry Layer 1; it is stated here because its route uses ArithmeticGaloisRepresentations §1.11 and LanglandsParameterStacks §2.2, which come after that roadmap in the order of supply.
+
+The interface has the following properties.
+
+- `R_θ` is a finitely generated graded k-algebra, so `X//_θ G` is projective over `X//G` through the inclusion of the degree-zero part. For θ=0, `R_θ=O(X)^G[s]` with s in degree one, `X//_0 G=X//G` and every point is semistable.
+- The quotient map `X^ss_θ→X//_θ G`, given over the open `D_+(f)` of a semi-invariant f of positive degree by `D_X(f)→D_X(f)//G=D_+(f)`, is G-invariant, affine and surjective. Closed G-invariant subsets of `X^ss_θ` have closed images, disjoint ones have disjoint images, and two geometric points have the same image exactly when their orbit closures in the semistable locus meet.
+- If `X^ss_θ` is nonempty then `∑_i θ_i n_i=0`: a semi-invariant f of weight `χ_θ^m`, m>0, satisfies `f=t^(m∑θ_i n_i) f` for the scalar t∈Δ, which acts trivially.
+- Hilbert–Mumford criterion: if k is algebraically closed, a point x∈X(k) is χ_θ-semistable exactly when `⟨χ_θ,λ⟩≥0` for every cocharacter λ:G_m→G for which `lim_{t→0}λ(t)·x` exists in X, where `χ_θ(λ(t))=t^⟨χ_θ,λ⟩` (KING94, Proposition 2.5).
+- `X^fs_θ` is open and G-invariant and is the full preimage of its image U, an open subscheme of `X//_θ G`, hence quasi-projective over k. The map `X^fs_θ→U` is a principal G/Δ-bundle, so U is a geometric quotient and the quotient stack `[X^fs_θ/G]` is a gerbe over U banded by Δ≅G_m (ACK07, proof of Proposition 6.7, p.37; MFK94, Proposition 0.9).
+- For a field extension K/k, `R_θ⊗_k K` is the ring of semi-invariants of `X_K`; hence `X//G`, `X//_θ G`, `X^ss_θ`, `X^fs_θ` and U commute with extension of the field.
+
+One route is as follows. Let G act on X×𝔸¹ by `g·(x,z)=(g·x,χ_θ(g)⁻¹z)`. Then `f z^m` is invariant exactly when f is a semi-invariant of weight `χ_θ^m`, so `R_θ` is the invariant ring of X×𝔸¹, graded by the degree in z, and is finitely generated by LanglandsParameterStacks §2.2. The degree-zero part of the localisation of `R_θ` at a semi-invariant f of positive degree is `O(D_X(f))^G`, so the affine quotients of LanglandsParameterStacks §2.2 over the `D_X(f)` glue, along the relative Proj of SchemeAndStackFoundations §0.3, to the semistable quotient with the separation properties above. The same invariant functions show that x is semistable exactly when the orbit closure of (x,1) misses X×{0}; since `λ(t)·(x,1)=(λ(t)·x,t^(−⟨χ_θ,λ⟩))`, King's cocharacter argument turns this into the criterion. Flat base change of invariants (ArithmeticGaloisRepresentations §1.11) gives the last property. On the free stable locus the induced action of G/Δ is free, and the principal bundle and its gerbe come from the torsors, geometric quotients and quotient stacks of SchemeAndStackFoundations §§1.15, 1.17 and 1.21.
+
+*Needs:* LanglandsParameterStacks §2.2; ArithmeticGaloisRepresentations §1.11; SchemeAndStackFoundations §§0.3, 1.15, 1.17, 1.21.
+
+**Checks.**
+
+- Let `G=GL_1×GL_1` act on X=𝔸¹, the representations of the quiver with one arrow in dimension vector (1,1), by `(g_0,g_1)·a=g_1 a g_0⁻¹`. The semi-invariant `a^m` has weight `χ_θ^m` for θ=(−1,1). For θ=(−1,1), `R_θ=k[a]`, `X^ss_θ=X^fs_θ={a≠0}`, and over the quotient point `{a≠0}` is a principal bundle under `G/Δ≅G_m`; for θ=(1,−1) no semi-invariant of positive degree exists and `X^ss_θ` is empty. The opposite sign convention for semi-invariants would exchange the two answers.
+- In the same example the cocharacter `λ(t)=(t^p,t^r)` sends a to `t^(r−p)a`, whose limit exists when a=0 or r≥p, and `⟨χ_θ,λ⟩=r−p` for θ=(−1,1). For a≠0 every λ with a limit has `⟨χ_θ,λ⟩≥0`; for a=0, λ(t)=(t,1) gives `⟨χ_θ,λ⟩=−1`, so 0 is unstable, as the vanishing of every `a^m` at 0 requires.
+- For θ=0 in the same example every point is semistable and the quotient is a point, but the orbit {a≠0} is not closed in X and the closed orbit {0} has stabiliser G, so `X^fs_0` is empty. Without the closed-orbit condition {a≠0} would be included, and its image, the point, has all of X as preimage.
 
 ### Examples
 
@@ -1039,13 +1068,14 @@ For rank one, H=Pic^d×A^g and Λ=Pic^d; its scalar stack has one fewer dimensio
 - AutomorphicSpectralTheory §§6.22c, 6.24.
 - SchemeAndStackFoundations §2.18.
 - GlobalShtukasAndFunctionFieldLanglands §§0.1, 0.5–0.6, 0.13.
-- SchemeAndStackFoundations §§2.20, 3.3, 3.6–3.7 and its coherent-duality contract.
+- SchemeAndStackFoundations §§2.19–2.21, 3.3, 3.6–3.7.
 - SchemeAndStackFoundations §§1.18–1.21.
 - EndoscopicTransferAndUnitaryTraceComparison §3.6.
 - EndoscopicTransferAndUnitaryTraceComparison §3.7.
 - AlgebraicModuliForArithmeticGeometry §1.3; SchemeAndStackFoundations §4.14.
-- AlgebraicModuliForArithmeticGeometry §4.19 and its reductive-character-GIT contract.
-- EndoscopicTransferAndUnitaryTraceComparison §§3.6–3.7 and its locally-free-locus contract.
+- AlgebraicModuliForArithmeticGeometry §4.19.
+- LanglandsParameterStacks §2.2; ArithmeticGaloisRepresentations §1.11; SchemeAndStackFoundations §§0.3, 1.15, 1.17.
+- EndoscopicTransferAndUnitaryTraceComparison §§3.6–3.7, 3.20.
 - SchemeAndStackFoundations §§4.1, 4.5.
 
 ## Layer 8: Białynicki-Birula strata and all-characteristic Higgs counting
@@ -1078,7 +1108,7 @@ Prove the following statement. For g≥1 use A_K^+ and its relative semistabilit
 
 One route is as follows. Use AutomorphicSpectralTheory §§6.22c and 6.24 for the bundle deformation complex, Serre duality and Ext² vanishing for usual semistable factors in the displayed slope order. Apply MS14 Theorem 1.2 and §3.1 to the positive-category HN factorization, with relative semistable factors and the normalization `q^{(1−g)r²}`; keep this separate from any claim that relative semistability is usual semistability. For slope zero use the z⁰ extraction just stated; then take the coefficientwise plethystic logarithm and its slope factors to define Ω_K^+. Define Ω_K by the independent usual-semistable same-slope formula; compare them only in the eventual degree range.
 
-*Needs:* §7.1; §3.1; §4.5; AutomorphicSpectralTheory §§6.22c, 6.24; SchemeAndStackFoundations §§2.20, 3.3, 3.6–3.7 and its coherent-duality contract; HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
+*Needs:* §7.1; §3.1; §4.5; AutomorphicSpectralTheory §§6.22c, 6.24; SchemeAndStackFoundations §§2.19–2.21, 3.3, 3.6–3.7; HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
 
 **Checks.**
 
@@ -1114,7 +1144,7 @@ For rank one, the scaling action on H_(1,d)=Pic^d×A^g has the single fixed comp
 - §3.1.
 - §4.5.
 - AutomorphicSpectralTheory §§6.22c, 6.24.
-- SchemeAndStackFoundations §§2.20, 3.3, 3.6–3.7 and its coherent-duality contract.
+- SchemeAndStackFoundations §§2.19–2.21, 3.3, 3.6–3.7.
 - HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
 - §2.3.
 - §1.7.
@@ -1131,7 +1161,7 @@ Prove the following statement. For g≥1,r>0,gcd(r,d)=1 and ℓ≠p, the geometr
 
 One route is as follows. The proper weighted Hitchin map gives limits and projective smooth fixed components. Use the symplectic form of scaling weight one to pair tangent weights a and 1−a and obtain the dimension identities. Apply the BB filtrations and the compact cohomology of affine bundles. Purity of the projective bases forces the spectral sequences to degenerate by weights; use the opposite action on the reduced core Λ. The comparisons with Λ_sch use reduction invariance, not affine strata on the thickening.
 
-*Needs:* §7.3; §8.1; DeligneWeightsAndPurity §§0.10, 0.12, 0.16–0.18, 1.7; EtaleDualityAndPerverseSheaves §§0.4, 0.6–0.7; EtaleCohomologyFoundations §§0.7–0.8, F.2.4–F.2.5, F.3, F.4.5–F.4.6; InverseGaloisAndArithmeticFundamentalGroups §§IG.0.T3–IG.0.T4; DeligneWeightsAndPurity §§7.15, 8.8–8.11; EtaleDualityAndPerverseSheaves, affine-bundle contract.
+*Needs:* §7.3; §8.1; DeligneWeightsAndPurity §§0.10, 0.12, 0.16–0.18, 1.7; EtaleDualityAndPerverseSheaves §§0.4, 0.6–0.7; EtaleCohomologyFoundations §§0.7–0.8, F.2.4–F.2.5, F.3, F.4.5–F.4.6; InverseGaloisAndArithmeticFundamentalGroups §§IG.0.T3–IG.0.T4; DeligneWeightsAndPurity §§7.15, 8.8–8.11; EtaleCohomologyFoundations §§G.2, 0.11, F.2.7 (the affine-bundle comparison, with EtaleDualityAndPerverseSheaves §0.4).
 
 **Checks.**
 
@@ -1190,7 +1220,7 @@ In rank one and genus two, the signed compact polynomial is t⁴(1−t)⁴ and t
 - EtaleDualityAndPerverseSheaves §§0.4, 0.6–0.7.
 - EtaleCohomologyFoundations §§0.7–0.8, F.2.4–F.2.5, F.3, F.4.5–F.4.6; InverseGaloisAndArithmeticFundamentalGroups §§IG.0.T3–IG.0.T4.
 - DeligneWeightsAndPurity §§7.15, 8.8–8.11.
-- EtaleDualityAndPerverseSheaves, affine-bundle contract.
+- EtaleCohomologyFoundations §§G.2, 0.11, F.2.7 (affine-bundle comparison).
 - §8.3.
 - §4.9.
 - §0.1.
@@ -1212,7 +1242,7 @@ The interface has the following properties.
 
 One route is as follows. Form the partition products over the existing finite Young diagrams. Work coefficientwise in T over the generic rational function field, then apply the imported plethystic logarithm. Check reciprocal-coordinate and normalization compatibility with the S16 kernel.
 
-*Needs:* §0.1; HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §3.5 and its Macdonald contract; `YoungDiagram.armLength`; `YoungDiagram.legLength`.
+*Needs:* §0.1; HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §3.5; §10.6; `YoungDiagram.armLength`; `YoungDiagram.legLength`.
 
 **Checks.**
 
@@ -1226,7 +1256,7 @@ Prove the following statement. Write `N_λ(u)=∏_{s∈λ}(z^{a(s)}−u q^{l(s)+
 
 One route is as follows. Rewrite the S16 J and H factors using the explicit permutation shuffle sum in equation (5); verify the factors rather than identify similarly named kernels. Prove the pole cancellation and padding identity from §4. Use the degree bound of the symmetric shuffle numerator to obtain f_λ(0)=1 and bounded denominators.
 
-*Needs:* §5.9; §10.1; §5.10; HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §3.5 and its Macdonald contract.
+*Needs:* §5.9; §10.1; §5.10; HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §3.5; §10.6.
 
 **Checks.**
 
@@ -1236,9 +1266,9 @@ One route is as follows. Rewrite the S16 J and H factors using the explicit perm
 
 Prove the following statement. For every g≥1,r>0, `H_{g,r}` belongs to Z[q±1,z±1,α_1±1,…,α_g±1]. In particular it is regular at z=1. Separately, let `H^Sch_{g,r}=(1−z)A_{g,r}(z)`, where `A_{g,r}(z)` is the Schiffmann logarithmic count series of §6.3. Mellit Theorem 5.2(i), with q_M=z and t_M=q, gives `H^Sch_{g,r}∈Q(q)[z±1,α_1±1,…,α_g±1]`. Theorem 5.2(ii) gives `H^Sch_{g,r}(z=1;q,α)=H_{g,r}(z=1;q,α)`. Thus `A_{g,r}(z)` has no poles at nonzero finite z other than possibly z=1. No integral-coefficient assertion for H^Sch before specialization is inferred. (M20, §5, Theorem 5.2(i)–(ii), pp.319–321; M18, §7, Theorem 7.1 and Corollary 7.2, pp.29–31; M18 line 1287).
 
-One route is as follows. Apply HLV-kernel admissibility to remove denominators from H_g. Apply the regular-sequence deformation and finite denominator bounds to obtain the global Laurent conclusion of Mellit Theorem 5.2(i); use part (ii) for equality at z=1. Keep q_M=z and t_M=q throughout. Upgrade rational coefficients to integral coefficients through the integral modified-Macdonald expansion. Use the integral HLV supplier theorem.
+One route is as follows. Apply HLV-kernel admissibility to remove denominators from H_g. Apply the regular-sequence deformation and finite denominator bounds to obtain the global Laurent conclusion of Mellit Theorem 5.2(i); use part (ii) for equality at z=1. Keep q_M=z and t_M=q throughout. Upgrade rational coefficients to integral coefficients through the integral HLV theorem of §10.6.
 
-*Needs:* supplier contract for QSeriesPartitionsAndMockModularForms (Macdonald admissibility contract) on the stable ring of RepresentationTheory/SchurWeyl §7.5; §10.2; §10.1; HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §3.5 and its Macdonald contract.
+*Needs:* §10.6; §10.2; §10.1; HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §3.5.
 
 **Checks.**
 
@@ -1246,7 +1276,7 @@ One route is as follows. Apply HLV-kernel admissibility to remove denominators f
 
 ### 10.4 degree-independent universal bundle count
 
-Prove the following statement. For every g≥1,r>0,d∈Z, `A_{g,r,d}=H_{g,r}(z=1;q,α)∈R_g`. Thus A_X(r,d) is independent of d, and the universal count lies in the unlocalized invariant Laurent ring, with integral Laurent coefficients. The native headline `absIndecCount_eq_of_degree` states that, for every finite field k and every proper, smooth geometrically connected relative-dimension-one X/k, `absIndecCount` at (r,d) equals its value at (r,d′) for all r∈ℕ and d,d′∈ℤ. It uses `bundleDegree` and `IsAbsolutelyIndecomposable` of §0.2; at r=0 both sides are zero. Genus zero has the separate rank-one/empty classification. Together with the coprime result, degree independence transfers positivity and origin regularity to all degrees. It supplies no analogous theorem for parabolic or fixed-HN counts. (M20, Mellit 2020 §1, Theorem 1.1, pp.302–303; §5, Theorem 5.2, pp.319–321).
+Prove the following statement. For every g≥1,r>0,d∈Z, `A_{g,r,d}=H_{g,r}(z=1;q,α)∈R_g`. Thus A_X(r,d) is independent of d, and the universal count lies in the unlocalized invariant Laurent ring, with integral Laurent coefficients. The native headline `absIndecCount_eq_of_degree` states that, for every finite field k and every proper, smooth geometrically connected relative-dimension-one X/k, `absIndecCount` at (r,d) equals its value at (r,d′) for all r∈ℕ and d,d′∈ℤ. It uses the bundle degree and `IsAbsolutelyIndecomposable` of §0.2; at r=0 both sides are zero. Genus zero has the separate rank-one/empty classification. Together with the coprime result, degree independence transfers positivity and origin regularity to all degrees. It supplies no analogous theorem for parabolic or fixed-HN counts. (M20, Mellit 2020 §1, Theorem 1.1, pp.302–303; §5, Theorem 5.2, pp.319–321).
 
 One route is as follows. Compare the S16 logarithmic numerator and Mellit H using the regular deformation. Global Laurentness of H^Sch=(1−z)A removes every nonzero finite pole of A except possibly 1. The Layer 6 Taylor expansion at 0 removes negative powers there. Its rational form is therefore a polynomial plus H^Sch(1)/(1−z); the polynomial changes only finitely many truncated coefficients. Fourier residue extraction gives the same eventual count H(1) in every degree class. Use universal density to promote equality at every curve to equality in R_g.
 
@@ -1268,6 +1298,29 @@ One route is as follows. Apply degree independence with d′=1, which is coprime
 
 - r=2,d=0 and1; genus2 origin: gcd(2,1)=1; universal counts equal and both origin2; no equality of noncoprime and coprime stable spaces asserted. Transfer the universal function, not moduli.
 
+### 10.6 generic HLV integrality and Mellit deformation
+
+Define the following objects and their indicated structure. Work on the stable ring Λ of RepresentationTheory/SchurWeyl §7.5 with the modified Macdonald basis `H̃_λ[X;q,t]` over ℚ(q,t) of MacdonaldParkingFunctions (its Conventions), q and t being line elements for the Adams operations of SchemeKTheoryOperations §6.2.2. Put `S(q,t)=−(q−1)(t−1)`. The S-twisted Hall pairing is `(p_λ,p_μ)_S=(p_λ,p_μ)∏_i S(q^(λ_i),t^(λ_i))`; equivalently `(f,g)_S=(f,g[SX])`, where g↦g[SX] is the algebra map with `p_k↦S(q^k,t^k)p_k`. For a partition λ put `N_λ(u)=∏_{s∈λ}(q^{a(s)}−u t^{l(s)+1})(q^{a(s)+1}−u⁻¹t^{l(s)})`. For g≥0 the HLV kernel without punctures is `Ω^g=∑_λ T^{|λ|}∏_{i=1}^g N_λ(u_i)/N_λ(1)` and its logarithm is `H^g=−(q−1)(t−1)Log Ω^g`, formed with the plethystic logarithm of HabiroNahmSeries §§5.1, 5.8, the u_i and T being line elements too. A regular sequence is a family of symmetric Laurent polynomials f_n(x_1,…,x_n), n≥0, with `f_{n+1}(1,x_1,…,x_n)=f_n(t x_1,…,t x_n)`; for a partition λ, f_λ is f_n evaluated at the n monomials `q^(λ_i)t^(i−n)`, 1≤i≤n, for any n≥ℓ(λ), and by the sequence condition it does not depend on n (M18, equations (1)–(3), pp.1–2; M20, Definition 5.1, pp.315–319). The section belongs to this roadmap: it is the generic form of the counting kernels of Layer 10, which texts on q-series or on Macdonald polynomials do not state.
+
+Prove the following statements.
+
+- `(H̃_λ,H̃_λ)_S=N_λ(1)`, a nonzero element of ℤ[q,t] (M18, p.2).
+- For every g≥0, each T-coefficient of `H^g` lies in `ℤ[q,t,u_1^(±1),…,u_g^(±1)]` (M18, Theorem 7.1, p.30, and Corollary 7.2, p.31).
+- Let R be a rational λ-ring containing ℚ(t)[q^(±1)] whose localisation map `R→R⊗_{ℚ(t)[q^(±1)]}ℚ(q,t)` is injective, and let `Ω=∑_λ c_λ H̃_λ`, formed over that localisation, have `c_∅=1` and `(q−1)Log Ω` with coefficients in R. For `f(u)=1+∑_{j>0}u^j f^(j)` with every `f^(j)` a regular sequence over R, put `f_λ(u)=1+∑_{j>0}u^j f^(j)_λ`. Then the deformed series `Ω_f=∑_λ c_λ f_λ(u)H̃_λ` has `(q−1)Log Ω_f` with coefficients in R[[u]], with the same reduction modulo q−1 as `(q−1)Log Ω` (M20, Definition 5.1 and Lemma 5.1, pp.315–319).
+
+Layer 10 applies these with q_M=z and t_M=q, so that the deformation variable q becomes z: the sequence condition becomes the q-scaling condition of §10.2, and `Ω^g` and `H^g` become Ω_g and H_g of §10.1 with `u_i=α_i⁻¹`.
+
+One route is M18's. The kernel of Tesler's operator ∇τ*τ is S-admissible, where `∇H̃_λ=(−1)^{|λ|}q^{n(λ′)}t^{n(λ)}H̃_λ`, `(τF)[X]=F[X+1]` and `(τ*F)[X]=F[X]Exp[X/S]`. Apply it to the Cauchy kernel `Exp[XY/S]=∑_λ H̃_λ[X]H̃_λ[Y]/N_λ(1)`, substitute a sum of 2g alphabets for X and T for Y, apply `τ*⁻¹∇⁻¹`, discard the terms of lower degree in an alphabet than in T, shift the alphabets and take S-traces over pairs of them; this gives `Ω^g`, admissible over ℚ[q^(±1),t^(±1),u_i^(±1)]. The coefficients of `H^g` therefore lie in that Laurent ring and, like those of `Ω^g`, in ℚ(q,t)∩ℚ((q))[[t]]∩ℚ((t))[[q]], so they are polynomials in q and t. They lie in ℤ((q))[[t]] because every factor of N_λ(1) is invertible there and Log preserves integer coefficients, hence in ℤ[q,t,u_i^(±1)] (M18, equations (15) and (21), pp.23 and 29, and the proof of Theorem 7.1 with the paragraph before Corollary 7.2, pp.30–31). The deformation theorem is M20's Lemma 5.1.
+
+*Needs:* RepresentationTheory/SchurWeyl §7.5; MacdonaldParkingFunctions, Conventions; SchemeKTheoryOperations §§6.2.1–6.2.2; HabiroNahmSeries §§5.1, 5.8.
+
+**Checks.**
+
+- For the one-box function `H̃_(1)=p₁`, `(p₁,p₁)_S=S(q,t)=(1−t)(q−1)=N_(1)(1)`; the untwisted Hall pairing gives 1. For p₂, `(p₂,p₂)_S=2S(q²,t²)=−2(q²−1)(t²−1)`; applying S(q,t) to every part would give `−2(q−1)(t−1)` (M18, equation (2), p.2).
+- The T-coefficient of `H^g` is `∏_{i=1}^g(1−u_i t)(q−u_i⁻¹)`, which is 1 for g=0. Under q_M=z, t_M=q and `u_i=α_i⁻¹` it becomes `∏_i(1−q/α_i)(z−α_i)`, the one-box coefficient of §10.1.
+- The sequence `f₁(x)=x`, `f₂(x,y)=t(x+y−1)` is regular at n=1: `f₂(1,x)=tx=f₁(tx)`. At q_M=2, t_M=3 and x=5, `f₂(1,5)=15=f₁(3·5)`, whereas replacing the t_M shift by q_M gives 10. This pins the generic-to-curve variable exchange.
+- For λ=(1) the same sequence gives `f₁(q)=q` at n=1 and `f₂(qt⁻¹,1)=t(qt⁻¹+1−1)=q` at n=2. The exponents `t^(n−i)` would give `f₂(qt,1)=qt²` at n=2, so the evaluation would depend on n.
+
 ### Examples
 
 The one-box Mellit coefficient is ∏ᵢ(z−aᵢ)(1−q/aᵢ); its value at z=1 is P(1). A rational function may be regular at 1 and still have another root-of-unity pole: 1/(1+z) has a pole at −1. The global Laurent numerator theorem, rather than local regularity alone, removes the degree dependence (M20, Theorems 1.1 and 5.2, pp.302–303,319–321).
@@ -1275,12 +1328,12 @@ The one-box Mellit coefficient is ∏ᵢ(z−aᵢ)(1−q/aᵢ); its value at z=1
 ### Dependencies
 
 - §0.1.
-- HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §3.5 and its Macdonald contract.
+- HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §3.5.
 - `YoungDiagram.armLength`.
 - `YoungDiagram.legLength`.
 - §5.9.
 - §5.10.
-- supplier contract for QSeriesPartitionsAndMockModularForms (Macdonald admissibility contract).
+- MacdonaldParkingFunctions, Conventions (the modified Macdonald basis and ∇); SchemeKTheoryOperations §§6.2.1–6.2.2.
 - RepresentationTheory/SchurWeyl §§7.3–7.6.
 - §6.3.
 - §6.2.
@@ -1439,25 +1492,25 @@ For the origin formula in genus two, the rank-one logarithmic coefficient is z/(
 
 ## Scope and ownership
 
-This roadmap owns coherent nilpotent pairs and their Jordan correspondences, the finite-field nilpotent enumeration, curve Hall convolution and its spherical generic form, ordered shuffle residues, the curve partition kernels, the positive canonical Higgs exact category and its coherent comparisons, the stable canonical Higgs coarse geometry and its Białynicki-Birula strata, the all-characteristic Higgs count, the Higgs cohomological formulas, and the curve-specific Mellit deformation and its consequences. The positive exact category and stable canonical coarse geometry extend the supplied coherent Higgs carrier and the supplied bundle HN and deformation theory. The coprime Higgs count is the all-characteristic Hall comparison of §8.3. The framed central deformation of S16 §§6.6–6.9 is not a route here: it takes affine GIT quotients of a cotangent space of the singular closure of a framed Quot chart, formed fibre by fibre as ambient covectors modulo conormal covectors, and that fibrewise quotient is not a separated scheme receiving the natural projection (S16, §6.6, p.342; S16 line 2638).
+This roadmap owns coherent nilpotent pairs and their Jordan correspondences, the finite-field nilpotent enumeration, curve Hall convolution and its spherical generic form, ordered shuffle residues, the curve partition kernels, the positive canonical Higgs exact category and its coherent comparisons, the stable canonical Higgs coarse geometry and its Białynicki-Birula strata, the all-characteristic Higgs count, the Higgs cohomological formulas, the character quotients for products of general linear groups (§7.4), Mellit's generic HLV integrality and deformation theorems (§10.6), and the curve-specific Mellit deformation and its consequences. Section 7.4 is not stated in AlgebraicModuliForArithmeticGeometry, which states no quotient by a reductive group and comes before ArithmeticGaloisRepresentations §1.11 and LanglandsParameterStacks §2.2 in the order of supply, so it cannot derive the character quotient from the affine reductive quotients those sections own. The positive exact category and stable canonical coarse geometry extend the supplied coherent Higgs carrier and the supplied bundle HN and deformation theory. The coprime Higgs count is the all-characteristic Hall comparison of §8.3. The framed central deformation of S16 §§6.6–6.9 is not a route here: it takes affine GIT quotients of a cotangent space of the singular closure of a framed Quot chart, formed fibre by fibre as ambient covectors modulo conormal covectors, and that fibrewise quotient is not a separated scheme receiving the natural projection (S16, §6.6, p.342; S16 line 2638).
 
 The following constructions belong to the named suppliers and have no second construction here. The fixed-rank degree in §0.2 is only the native specialization needed to state the absolute-count headline; its rank-one case is Tau Ceti's `InvertibleSheaf.eulerDegree`, and the general degree and Riemann–Roch API belongs to SchemeAndStackFoundations §3.3.
 
 - AlgebraicVectorBundles Layers L0A–L2B owns finite locally free sheaves, ranks, tensor and dual, pullback and geometric total spaces. RepresentationTheory/ArtinAlgebras Layer 0 owns Krull–Schmidt categories: local endomorphism rings of indecomposables (§0.1), uniqueness of decompositions (§0.3), recognition (§0.4) and the radical as a morphism ideal with its matrix description (§0.6). RepresentationTheory/QuiverRepresentations Layer 2 owns the module-level Krull–Schmidt theorem that Layer 0 generalizes. Sections 1.2–1.3 consume the categorical results; their targets concern the finite residue fields and nilpotence in coherent endomorphism algebras.
-- SchemeAndStackFoundations §§1.18–1.21, 2.20, 3.3, 3.6–3.7 and 4.14 owns stacks and descent, duality, degree and Riemann–Roch, Picard torsors and Quot. GlobalShtukasAndFunctionFieldLanglands §§0.5–0.6 and 0.13 owns coherent HN theory, boundedness and the bundle/torsion mass formulas. Those masses are consumed in Hall pairings; their construction is not a target here.
+- SchemeAndStackFoundations §§1.18–1.21, 2.19–2.21, 3.3, 3.6–3.7 and 4.14 owns stacks and descent, duality, degree and Riemann–Roch, Picard torsors and Quot. GlobalShtukasAndFunctionFieldLanglands §§0.5–0.6 and 0.13 owns coherent HN theory, boundedness and the bundle/torsion mass formulas. Those masses are consumed in Hall pairings; their construction is not a target here.
 - WeilConjectures WC.1, “Finite groupoid mass”, owns rational finite groupoid mass, equivalence invariance, products, unions and action-groupoid cardinality. Section 2.1 adds homotopy-fibre Fubini for the Jordan correspondences, using that mass.
-- EndoscopicTransferAndUnitaryTraceComparison §3.6 owns the reductive bundle Higgs stack in characteristic prime to the Weyl order; §3.7 owns the all-field coherent canonical Higgs carrier with ordinary slope stability, existential good lines and the bounded Quot presentations of Higgs sheaves. AutomorphicSpectralTheory §6.22c owns ordinary bundle Higgs HN theory and coprime stability; §6.24 owns the canonical bundle Higgs deformation complex and strict-slope extension formula. Section 7.1 here adds the positive exact category and the coherent derived comparison. ReductiveGroupsPartII §RG2.3.7 owns Lang's theorem; the descent-gerbe neutrality statement of §1.6 is a separate theorem.
+- EndoscopicTransferAndUnitaryTraceComparison §3.6 owns the reductive bundle Higgs stack in characteristic prime to the Weyl order; §3.7 owns the all-field coherent canonical Higgs carrier with ordinary slope stability, existential good lines and the bounded Quot presentations of Higgs sheaves; §3.20 owns the stack of coherent canonical Higgs sheaves with its good-line charts, its locally free open substack, and the identification of that open with the GL_r Hitchin stack of §3.6 over finite fields whose characteristic does not divide r!. AutomorphicSpectralTheory §6.22c owns ordinary bundle Higgs HN theory and coprime stability; §6.24 owns the canonical bundle Higgs deformation complex and strict-slope extension formula. Section 7.1 here adds the positive exact category and the coherent derived comparison. ReductiveGroupsPartII §RG2.3.7 owns Lang's theorem; the descent-gerbe neutrality statement of §1.6 is a separate theorem.
 - ClassicalGroupsPartII §§CG.0.4–CG.0.5 and CG.2.4–CG.2.6 owns the reciprocal torus, Weyl action and full character ring. Section 0.1 specializes them to counting coefficients. FunctionFieldArithmetic §§0.2–0.3 and 5.1–5.4 owns the degree-one divisor, Picard comparison and zeta formulas.
 - SchemeKTheoryOperations §§6.2.1–6.2.2 owns special λ-rings and Adams operations. HabiroNahmSeries §5.1 owns the augmentation-complete ordinary multivariate logarithm and exponential over a ℚ-algebra and the plethystic coefficient family over ℚ(q), including uniqueness and admissibility. HabiroCyclotomicCompletions §1.1 owns elementary simultaneous q-and-series Adams substitution and its plethystic exponential on tℚ((q))[[t]]. HabiroNahmSeries §5.8 extends the supplied plethystic calculus to complete Adams-filtered algebras and their coefficient parameters.
-- QSeriesPartitionsAndMockModularForms §§2.4 and 3.5 owns q-binomial and ordinary partition-series interfaces. Its Macdonald admissibility contract below asks that one roadmap for both generic modified Macdonald admissibility and Mellit's regular-sequence deformation theorem. RepresentationTheory/SchurWeyl Layer 7 supplies finite-variable Schur polynomials and the Frobenius characteristic, and its §§7.5–7.6 supply the stable ring Λ_R with its Hall pairing, finite-alphabet specializations and stable Frobenius characteristic. The Macdonald contract is stated on that ring, with no second symmetric-function carrier. The generic theorem is an input to Layer 10, whose own deformation is the curve partition identity.
-- DeligneWeightsAndPurity §§0.10, 0.12, 0.16–0.18, 7.15 and 10.5 owns Frobenius linear algebra, projective purity and equidistribution. EtaleDualityAndPerverseSheaves §§0.4 and 0.6–0.7 owns duality and trace comparisons. EtaleCohomologyFoundations §§0.7–0.8, F.2.4–F.2.5, F.3 and F.4.5–F.4.6 owns compact cohomology, its base change and its rational realization; InverseGaloisAndArithmeticFundamentalGroups §§IG.0.T3–IG.0.T4 owns the trace formula; ComplexComparisonPartII §C6.6 owns comparison. Section 9.3 compares the compact cohomology of a fixed complex Higgs space with a finite-field fibre of its spread-out.
+- QSeriesPartitionsAndMockModularForms §§2.4 and 3.5 owns q-binomial and ordinary partition-series interfaces. MacdonaldParkingFunctions owns the modified Macdonald basis and ∇ on the stable ring (its Conventions); §10.6 adds the S-twisted pairing, the HLV kernels and Mellit's theorems on them. RepresentationTheory/SchurWeyl Layer 7 supplies finite-variable Schur polynomials and the Frobenius characteristic, and its §§7.5–7.6 supply the stable ring Λ_R with its Hall pairing, finite-alphabet specializations and stable Frobenius characteristic. Section 10.6 is stated on that ring, with no second symmetric-function carrier. Its generic theorems are inputs to the rest of Layer 10, whose own deformation is the curve partition identity.
+- DeligneWeightsAndPurity §§0.10, 0.12, 0.16–0.18, 7.15 and 10.5 owns Frobenius linear algebra, projective purity and equidistribution. EtaleDualityAndPerverseSheaves §§0.4 and 0.6–0.7 owns duality and trace comparisons. EtaleCohomologyFoundations §§G.2, 0.7–0.8, 0.11, F.2.4–F.2.5, F.2.7, F.3 and F.4.5–F.4.6 owns compactification, compact cohomology, its base change, the smooth trace, compact Künneth and its rational realization; InverseGaloisAndArithmeticFundamentalGroups §§IG.0.T3–IG.0.T4 owns the trace formula; ComplexComparisonPartII §C6.6 owns comparison. Section 9.3 compares the compact cohomology of a fixed complex Higgs space with a finite-field fibre of its spread-out.
 - Mathlib already has Young diagrams, transpose, Jacobson-radical structure and the general-linear-group cardinality; Tau Ceti already has arm and leg lengths; these are used with their pinned hypotheses. No second partition carrier or general-linear-group counting theorem is planned.
 
 Mellit's parabolic theorem is outside this roadmap. It states that every marked count of §11.1, with flags padded by zero jumps to a common length, is the corresponding coefficient of the plethystic logarithm H^HLV of the genus-g Hausel–Letellier–Rodriguez-Villegas kernel with one puncture per marked point, taken at t=1. That coefficient lies in ℚ[q,σ_1^(±1),…,σ_g^(±1)], where σ_i is one Frobenius coordinate from each reciprocal pair; its average over the reciprocal Weyl group is an element of R_g with the same curve specializations, and the coefficient does not depend on the degree (M20P, arXiv v1, Theorem 7.1 and Corollary 7.4, pp.54–55; M20P line 2433 and M20P line 2503). Its route goes through parabolic sheaves with nilpotent endomorphisms and the affine Springer fibre interpretation of modified Macdonald polynomials; §11.2 proves the K_g statement by the parabolic Hall route.
 
 ## Exact supplier contracts
 
-The named sections specify the material consumed. Each paragraph labelled with a gap specifies additional mathematics needed from the named owner, beyond the cited section; extensions of an existing roadmap belong to its Part II, and the contract does not attribute them to the base roadmap. The scope of each counting theorem includes the corresponding contract.
+The named sections specify the material consumed.
 
 ### From Mathlib
 
@@ -1469,7 +1522,7 @@ Use `YoungDiagram` and `YoungDiagram.transpose` in `Mathlib/Combinatorics/Young/
 
 ### From Tau Ceti
 
-`FiniteLocallyFreeSheaf.FixedRank` and `FiniteLocallyFreeSheaf.FixedRank.pullback` in `TauCeti/AlgebraicGeometry/VectorBundle/FixedRank.lean` supply the native fixed-rank carrier and field-base-change functor. `Scheme.Modules.eulerCharBelow` in `TauCeti/AlgebraicGeometry/Cohomology/EulerCharacteristic.lean` is the truncated alternating finrank, with no cohomological finiteness or vanishing hypotheses. `InvertibleSheaf.trivial` in `TauCeti/AlgebraicGeometry/LineBundle/Basic.lean` supplies O_X. `InvertibleSheaf.eulerDegree` in `TauCeti/AlgebraicGeometry/LineBundle/Degree.lean` is the rank-one degree χ₂(L)−χ₂(O_X) with the same truncation, and `InvertibleSheaf.fixedRankOneEquiv` in `TauCeti/AlgebraicGeometry/VectorBundle/FixedRank.lean` identifies invertible sheaves with fixed-rank-one sheaves; its inverse keeps the underlying sheaf, by `InvertibleSheaf.fixedRankOneEquiv_inverse_obj_obj` in the same file. The fixed-rank degree of §0.2 is therefore `InvertibleSheaf.eulerDegree` in rank one; its weight r on χ₂(O_X) is what it adds in higher rank. The proper smooth curve hypotheses in §10.4 ensure that truncation 2 computes χ; an infinite-dimensional finrank would otherwise contribute its total-function value zero.
+`FiniteLocallyFreeSheaf.FixedRank` and `FiniteLocallyFreeSheaf.FixedRank.pullback` in `TauCeti/AlgebraicGeometry/VectorBundle/FixedRank.lean` supply the native fixed-rank carrier and field-base-change functor. `Scheme.Modules.eulerCharBelow` in `TauCeti/AlgebraicGeometry/Cohomology/EulerCharacteristic.lean` is the truncated alternating finrank, with no cohomological finiteness or vanishing hypotheses. `InvertibleSheaf.trivial` in `TauCeti/AlgebraicGeometry/LineBundle/Basic.lean` supplies O_X. `InvertibleSheaf.eulerDegree` in `TauCeti/AlgebraicGeometry/LineBundle/Degree.lean` is the rank-one degree χ₂(L)−χ₂(O_X) with the same truncation, and `InvertibleSheaf.fixedRankOneEquiv` in `TauCeti/AlgebraicGeometry/VectorBundle/FixedRank.lean` identifies invertible sheaves with fixed-rank-one sheaves; its inverse keeps the underlying sheaf, by `InvertibleSheaf.fixedRankOneEquiv_inverse_obj_obj` in the same file. The fixed-rank degree of §0.2 is therefore `InvertibleSheaf.eulerDegree` in rank one; its weight r on χ₂(O_X) is what it adds in higher rank. That degree is `FiniteLocallyFreeSheaf.FixedRank.vectorBundleDegree` in `TauCeti/AlgebraicGeometry/VectorBundle/Degree.lean`, defined with the same truncation and no finiteness hypothesis, and `FiniteLocallyFreeSheaf.FixedRank.vectorBundleDegree_eq_eulerDegree_toInvertible` in the same file is its rank-one comparison. The proper smooth curve hypotheses in §10.4 ensure that truncation 2 computes χ; an infinite-dimensional finrank would otherwise contribute its total-function value zero.
 
 `YoungDiagram.armLength` and `YoungDiagram.legLength` in `TauCeti/Combinatorics/Young/HookLength/Basic.lean` are the row and column lengths minus the cell coordinate and one. They are total natural-number functions; statements about cells retain membership. For λ=(2), its left cell has arm 1 and leg 0; for λ=(1,1), its upper indexed cell has arm 0 and leg 1. An out-of-diagram coordinate is not used in a product.
 
@@ -1503,21 +1556,19 @@ WC.1, “Finite groupoid mass”, supplies the mass of an essentially finite gro
 
 Sections 1.18–1.21 give effective coherent and flag descent, quotient stacks, stabilizers, gerbes and atlas independence. Sections 2.6, 2.18, 2.20 and 3.3 give finite-dimensional proper coherent cohomology, derived Hom and direct image, natural duality, degree and Riemann–Roch. Sections 3.6–3.7 give Picard torsors and stacks, and §4.14 gives projective Quot with a fixed source. Sections 4.1 and 4.5 supply natural infinitesimal deformation maps and their tangent-obstruction sequences.
 
-What SchemeAndStackFoundations must provide (gap:coherent-ext-serre-duality): For every smooth projective geometrically connected curve and coherent U,V, provide a natural isomorphism Ext¹(U,V)* ≃ Hom(V,U⊗Ω), compatible with restriction, pushout and field extension, without requiring U locally free.
+Sections 2.19 and 2.21 give the coherent Ext–Serre duality. Let f : X → Spec k be a smooth projective geometrically connected curve and U, V coherent sheaves on X, U not necessarily locally free. Global duality for the proper f (§2.19), with f^!k ≅ Ω[1] because f is smooth of relative dimension one (§2.19), gives `RHom_X(RHom(U,V), Ω[1]) ≅ RHom_k(RΓ(X, RHom(U,V)), k)`; in degree −1 this is `Hom(RHom(U,V), Ω) ≅ Ext¹(U,V)*`, the Hom taken in the derived category of X. The local rings of X are fields or discrete valuation rings, over which every finitely generated module has a free resolution of length at most one, so U is perfect, `RHom(RHom(U,V), Ω) ≅ RHom(V, U⊗Ω)` and that Hom is Hom(V, U⊗Ω). The resulting isomorphism `Ext¹(U,V)* ≃ Hom(V, U⊗Ω)` is natural in U and V, hence compatible with restriction and pushout; the flat base change of f^! (§2.19) and of the trace (§2.21) make it compatible with field extension.
 
 The general coherent Ext–Hom contract is restricted here to smooth curves: on a nodal cubic the node skyscraper has Ext¹ dimension 2 but self-Hom dimension 1. On a smooth local curve k[t], Ext¹(k,k) and Hom(k,k) both have dimension 1. Strong generation means both Ext¹(L,F)=0 and surjectivity of Hom(L,F)⊗L→F; on P¹ the line O(−1) has Ext¹(O,O(−1))=0 but zero evaluation.
 
 ### From TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry
 
-Section 1.3 supplies coherent quotients and relative partial flags. The fixed-source Quot construction of SchemeAndStackFoundations §4.14 supplies the charts and their family base change. Section 4.19's affine-stabilizer quotients require the following reductive character-quotient extension; finite-inertia coarse-space results alone cannot quotient a scalar G_m stabilizer.
-
-What AlgebraicModuliForArithmeticGeometry must provide (gap:reductive-character-git): Provide character-linearized reductive GIT for products of general linear groups, the Hilbert–Mumford criterion, geometric free projective-group quotients, base change and the projective morphism from the character quotient to the affine quotient.
+Section 1.3 supplies coherent quotients and relative partial flags. The fixed-source Quot construction of SchemeAndStackFoundations §4.14 supplies the charts and their family base change. Section 4.19 supplies affine-stabilizer quotients of gerbes. The coarse space of the stable Higgs stack is the character quotient of §7.4 above, since finite-inertia coarse-space results alone cannot quotient a scalar G_m stabilizer.
 
 ### From TauCetiRoadmap.EndoscopicTransferAndUnitaryTraceComparison
 
 Section 3.7 supplies coherent canonical Higgs sheaves and ordinary geometric slope (semi)stability over every field, and the bounded good-line presentation: the strongly L₁-generated sheaves of class α form the quotient of the single-frame Quot open by GL_N, N=χ(L₁,F), and §3.7(a) puts every semistable Higgs bundle of class α there. Section 3.6 supplies the general reductive bundle Higgs stack, with its stated restriction on the characteristic and Weyl order. Use the coherent GL_r carrier of §3.7 with this bounded presentation for the stable moduli of §7.3. The locally free open gives the all-characteristic bundle carrier; comparison with §3.6 uses that section’s characteristic restriction.
 
-What EndoscopicTransferAndUnitaryTraceComparison must provide (gap:fixed-source-good-lines): For every field, construct the canonical GL_r Higgs bundle stack as the locally free open substack of the coherent canonical Higgs carrier of §3.7, with its bounded Quot charts; over finite fields identify it with the GL_r Hitchin stack of §3.6 when the characteristic does not divide r!.
+Section 3.20 supplies, for every field, the canonical GL_r Higgs bundle stack as the locally free open substack of the stack of coherent canonical Higgs sheaves, with its bounded Quot charts over the good-line opens of §3.7; over finite fields it identifies this stack with the GL_r Hitchin stack of §3.6 when the characteristic does not divide r!.
 
 The stable canonical coarse geometry and the positive exact category are targets here. The generic higher-degree-twist smoothness and anisotropic properness results are not used as canonical-twist stable coarse theorems. For r=1 every Higgs bundle of class (1,d) is semistable and lies in the presentation. On P¹ with L₁=O(−n), the bundle O(a)⊕O(−a) with a≥n+2 has Ext¹(L₁,O(−a))=H¹(O(n−a))≠0 and lies outside it; every Higgs field on it leaves O(a) invariant, since O(a)→O(−a−2) vanishes, so it is unstable, as §3.7(a) requires.
 
@@ -1547,17 +1598,25 @@ Section 1.1 supplies the simultaneous substitutions q↦q^m, t↦t^m on tℚ((q)
 
 Sections 7.3–7.4 supply finite-variable Schur polynomials, the degree-n Frobenius characteristic in N≥n variables and the Hall form on finite symmetric polynomials. Section 7.5 supplies, for every commutative ring R, the stable ring Λ_R whose degree-n part consists of families of symmetric homogeneous degree-n polynomials in N variables, N≥0, compatible under setting the last variable to zero: its graded R-algebra structure, the algebra specialization maps to every finite alphabet, with projection in degree n an isomorphism onto the degree-n symmetric polynomials in N≥n variables, the stable Schur basis, the stable elementary, complete and power-sum families with their specialization identities (p_j specializing to ∑ᵢxᵢʲ for j>0, and no stable p₀), the involution ω, the degreewise Hall form in which the Schur basis is orthonormal and distinct degrees pair to zero, the identity ⟨p_μ,p_ν⟩=δ_(μν)z_μ with z_μ=∏_(j≥1)j^(m_j)m_j! and m_j the multiplicity of j in μ, naturality under coefficient change, and over a ℚ-algebra the presentation of Λ_R as the free polynomial ring on p₁,p₂,…. Section 7.6 supplies over ℂ the degree-n stable Frobenius characteristic from class functions of S_n to Λ_(ℂ,n), sending χ^λ to s_λ, projecting at every N≥n to the finite-variable characteristic of §7.3, and isometric for the bilinear pairing (f,g)=(1/n!)∑_(σ∈S_n)f(σ)g(σ⁻¹), the native `TauCeti.ClassFunction.characterPairing`. The same ring and Hall pairing are the ones of M20P (§2.1, Proposition 2.1, pp.6–7, and §2.3, pp.10–11; M20P line 203 and M20P line 415).
 
-This is the single stable carrier used by the Macdonald admissibility contract; no second symmetric-function carrier is built here. The Hall pairing is used as a perfect pairing on each homogeneous part, and no identification with the full dual of the infinite direct sum is asserted. The degree completion of Λ_R is formed here only under the convergence conditions of HabiroNahmSeries §5.8. Over ℚ in degree two, p₂=s_(2)−s_(1,1) and p₁²=s_(2)+s_(1,1) have norms 2 and 2 and mixed pairing 0, while in one variable both specialize to x² and s_(1,1) specializes to 0 although its stable norm is 1: the stable dimension 2 drops to 1, so the Hall pairing is never transported through a specialization with N<n. Over 𝔽₂, p₂=p₁² while s_(2) and s_(1,1) stay independent, so the power-sum presentation needs rational coefficients. For S₂ the trivial and sign characters have pairing (1−1)/2=0 and self-pairings (1+1)/2=1, matching s_(2) and s_(1,1); multiplying the trivial character by i gives self-pairing −1 on both sides, whereas a Hermitian convention would give +1 and is excluded.
+This is the single stable carrier used by §10.6; no second symmetric-function carrier is built here. The Hall pairing is used as a perfect pairing on each homogeneous part, and no identification with the full dual of the infinite direct sum is asserted. The degree completion of Λ_R is formed here only under the convergence conditions of HabiroNahmSeries §5.8. Over ℚ in degree two, p₂=s_(2)−s_(1,1) and p₁²=s_(2)+s_(1,1) have norms 2 and 2 and mixed pairing 0, while in one variable both specialize to x² and s_(1,1) specializes to 0 although its stable norm is 1: the stable dimension 2 drops to 1, so the Hall pairing is never transported through a specialization with N<n. Over 𝔽₂, p₂=p₁² while s_(2) and s_(1,1) stay independent, so the power-sum presentation needs rational coefficients. For S₂ the trivial and sign characters have pairing (1−1)/2=0 and self-pairings (1+1)/2=1, matching s_(2) and s_(1,1); multiplying the trivial character by i gives self-pairing −1 on both sides, whereas a Hermitian convention would give +1 and is excluded.
 
 ### From TauCetiRoadmap.QSeriesPartitionsAndMockModularForms
 
-Sections 2.4 and 3.5 supply q-binomial and Euler series and native partition adapters. Use the formal Euler specialization at base v=q⁻¹ for Heine summation; the corresponding logarithm is formed with the ordinary augmentation calculus supplied by HabiroNahmSeries §5.1, and the Laurent-series specialization agrees with HabiroCyclotomicCompletions §1.1. The symmetric-function continuation has the following exact contract (M20, Definition 5.1 and Lemma 5.1, pp.315–319).
+Sections 2.4 and 3.5 supply q-binomial and Euler series and native partition adapters. Use the formal Euler specialization at base v=q⁻¹ for Heine summation; the corresponding logarithm is formed with the ordinary augmentation calculus supplied by HabiroNahmSeries §5.1, and the Laurent-series specialization agrees with HabiroCyclotomicCompletions §1.1.
 
-What QSeriesPartitionsAndMockModularForms must provide (gap:macdonald-admissibility): On the stable ring Λ_R and Hall pairing of RepresentationTheory/SchurWeyl §7.5, provide modified Macdonald functions, the S-twisted Hall pairing `(p_λ,p_μ)_S=(p_λ,p_μ)∏_i S(q^(λ_i),t^(λ_i))` with S(q,t)=−(q−1)(t−1), equivalently (f,g)_S=(f,g[SX]) under plethystic substitution, ∇ and τ, integral HLV logarithms and Mellit’s regular symmetric Laurent sequence deformation theorem over rational λ-rings with injective localization.
+For a single degree variable T, Exp(T)=1+T+T²+⋯; fixing T under Adams would give exp(T) instead, whose T² coefficient is 1/2. For q=2, ψ₂((q−1)⁻¹)=1/3, not 1. These witnesses apply also to the Hall and Mellit series.
 
-Specifically, for a rational λ-ring R containing ℚ(t)[q±1], with injective localization `R→R⊗_{ℚ(t)[q±1]}ℚ(q,t)`, take Ω=∑c_λ H̃_λ with c_empty=1 and (q−1)Log Ω integral over R. For a regular symmetric Laurent sequence `f(u)=1+∑_{j>0}u^j f^(j)`, the deformed Ω_f has (q−1)Log Ω_f in R[[u]], with the same reduction modulo q−1. Here q is the deformation variable, which becomes z in Layer 10; the Hall pairing uses S=−(q−1)(t−1). In these generic variables the sequence condition is `f_{n+1}(1,x1,...,xn)=f_n(t*x1,...,t*xn)`. Under q_M=z and t_M=q this becomes the q-scaling condition of §10.2. The same contract also asks for the integral HLV conclusion (M20, Definition 5.1 and Lemma 5.1, pp.315–319; M18, Theorem 7.1 and Corollary 7.2, pp.29–31). Layer 10 consumes this generic theorem under the stated contract.
+### From TauCetiRoadmap.MacdonaldParkingFunctions
 
-For a single degree variable T, Exp(T)=1+T+T²+⋯; fixing T under Adams would give exp(T) instead, whose T² coefficient is 1/2. For q=2, ψ₂((q−1)⁻¹)=1/3, not 1. These witnesses apply also to the Hall and Mellit series. For the nonconstant regular-sequence witness f₁(x)=x and f₂(x,y)=t(x+y−1), take q_M=2, t_M=3 and x=5: f₂(1,5)=15=f₁(3·5), whereas replacing the t_M shift by q_M gives 10. This pins the generic-to-curve variable exchange. For the one-box function H̃_(1)=p₁, (p₁,p₁)_S=S(q,t)=−(q−1)(t−1), the S-norm of H̃_(1); the untwisted Hall pairing gives 1. For p₂, (p₂,p₂)_S=2S(q²,t²)=−2(q²−1)(t²−1); applying S(q,t) to every part would give −2(q−1)(t−1) (M18, equation (2) and the norm formula following it, p.2; M18 line 51 and M18 line 58).
+Its Conventions supply, on the stable ring Λ of RepresentationTheory/SchurWeyl §7.5 over ℚ(q,t), the modified Macdonald basis `H̃_μ[X;q,t]=t^(n(μ))J_μ[X/(1−t⁻¹);q,t⁻¹]` and the operator with `∇_0H̃_μ=q^(n(μ′))t^(n(μ))H̃_μ`; the operator ∇ of §10.6 is its signed form `(−1)^(|μ|)∇_0`. Only the basis over ℚ(q,t) is used: §10.6 forms its series over a localisation containing ℚ(q,t) and asserts no integrality of the H̃_μ. For μ=(1), `J_(1)=(1−t)p₁` gives `H̃_(1)=(1−t⁻¹)p₁/(1−t⁻¹)=p₁`, on which ∇_0 has eigenvalue 1 and ∇ eigenvalue −1.
+
+### From TauCetiRoadmap.LanglandsParameterStacks
+
+Section 2.2 supplies, for a connected reductive group over a field acting on an affine scheme of finite type, reducible or nonreduced allowed, finite generation of the invariants, closed images and separation of invariant closed subsets, a unique closed orbit in every geometric fibre and universal submersiveness of the quotient map. Section 7.4 applies it to `G=∏GL_(n_i)` on X×𝔸¹ and on the opens `D_X(f)`.
+
+### From TauCetiRoadmap.ArithmeticGaloisRepresentations
+
+Section 1.11, **Reductive quotients over fields and DVRs**, supplies the quotient `X//G=Spec O(X)^G` with its universal property and the commutation of invariants with flat base change, used in §7.4 for extension of the field; invariants are the equaliser of the coaction and the trivial coaction, so the commutation holds for every affine X with G-action. For `G_m` acting on 𝔸² with weights 1 and −1 the quotient coordinate is xy, the Check that section records.
 
 ### From TauCetiRoadmap.DeligneWeightsAndPurity
 
@@ -1571,13 +1630,13 @@ Section 5.17, “Mod l hyperelliptic monodromy is symplectic”, “Integral lif
 
 Sections 0.4 and 0.6–0.7 supply Frobenius-equivariant duality and integration. For smooth projective Z of dimension m, H^(2m−j)(Z)*(−m)≃H^j(Z), with geometric Frobenius.
 
-What EtaleDualityAndPerverseSheaves must provide (gap:affine-bundle-compact-shift): Export the Frobenius-equivariant compact-cohomology comparison for every Zariski locally trivial rank-a affine bundle, with degree shift 2a, twist −a and compatibility with base change and the localization filtration.
+Section 0.4, with EtaleCohomologyFoundations §§G.2, 0.11, F.2.4 and F.2.7, gives the compact cohomology of affine bundles. Let π : E → Y be a Zariski locally trivial bundle with fibre 𝔸^a over a quasi-compact quasi-separated scheme Y on which n is invertible, and Λ = ℤ/n. Then π is affine, flat and of finite presentation with all fibres of dimension a, hence compactifiable (EtaleCohomologyFoundations §G.2) and of type `(∗)_a`, and §0.4 gives the derived trace `Tr_π : Rπ_!Λ(a)[2a] → Λ`, compatible with base change by (Var 2). It is an isomorphism: by the base change of compact direct images (EtaleCohomologyFoundations §F.2.4) this is checked on the geometric fibres, each 𝔸^a over an algebraically closed field, where the compact Künneth formula (EtaleCohomologyFoundations §F.2.7), the value `RΓ_c(𝔸¹, Λ) = Λ(−1)[−2]` that the curve duality of EtaleCohomologyFoundations §0.11 gives and the Künneth compatibility `Tr_(f×g) = Tr_f ⊗ Tr_g` of §0.4 reduce it to the trace of the affine line, the isomorphism of (Var 4)(II). Hence `Rπ_!Λ ≅ Λ(−a)[−2a]`. For Y separated of finite type over 𝔽_q this gives `H^i_c(E_k̄, Λ) ≅ H^(i−2a)_c(Y_k̄, Λ)(−a)`, compatible with geometric Frobenius; by (Var 2) it commutes with base change, in particular with restriction to an open subscheme of Y and to its closed complement, hence with the localization sequences of EtaleCohomologyFoundations §0.7. Passing to n = ℓ^m and to the rational realization of EtaleCohomologyFoundations §F.4.5 gives the same comparison with ℚ_ℓ coefficients.
 
 Section 0.4 supplies top cohomology on the geometric components, including Frobenius descent; §0.6 supplies rational realization. Its dimension counts geometric components even if Frobenius permutes them; its trace counts the fixed components. For two exchanged components the top representation has dimension 2 and trace 0 at the first Frobenius power, so dimension is not inferred from that trace alone.
 
 ### From TauCetiRoadmap.EtaleCohomologyFoundations
 
-Sections 0.7–0.8 and F.2.4–F.2.5 supply compactly supported cohomology of separated finite-type schemes, with localization triangles, Mayer–Vietoris, proper comparison and arbitrary base change of the compact direct image. Section F.3 supplies bounded constructibility of the compact direct image and finite, bounded, perfect geometric compact cohomology. Sections F.4.5–F.4.6 supply the rational realization, finite-dimensional H_c^i with continuous Galois action, and the finite-field Frobenius actions on it. Sections F.10.1–F.10.2b supply rational points as Frobenius fixed points and the scheme-Frobenius/geometric-Galois convention bridge. Use the constructible compact direct-image complexes of §§F.3 and F.4.5 and the coefficient comparisons below in finite-type spread-outs.
+Sections 0.7–0.8 and F.2.4–F.2.5 supply compactly supported cohomology of separated finite-type schemes, with localization triangles, Mayer–Vietoris, proper comparison and arbitrary base change of the compact direct image. Section F.3 supplies bounded constructibility of the compact direct image and finite, bounded, perfect geometric compact cohomology. Sections F.4.5–F.4.6 supply the rational realization, finite-dimensional H_c^i with continuous Galois action, and the finite-field Frobenius actions on it. Sections F.10.1–F.10.2b supply rational points as Frobenius fixed points and the scheme-Frobenius/geometric-Galois convention bridge. Use the constructible compact direct-image complexes of §§F.3 and F.4.5 and the coefficient comparisons below in finite-type spread-outs. Sections G.2, 0.11 and F.2.7 supply Nagata compactification, the curve duality that gives `RΓ_c(𝔸¹, Λ) = Λ(−1)[−2]` over an algebraically closed field, and the compact Künneth formula used in the affine-bundle comparison above.
 
 ### From TauCetiRoadmap.InverseGaloisAndArithmeticFundamentalGroups
 
@@ -1604,4 +1663,7 @@ Section 9.3 uses a dense open with locally constant compact-cohomology ranks in 
 - **FH58.** N. J. Fine, I. N. Herstein, [The probability that a matrix be nilpotent](https://doi.org/10.1215/ijm/1255454112), 1958. Theorem 1, p.499, proof pp.499–503. The same count is stated in S16, Corollary 2.5, p.309. Cited by theorem and page locator.
 - **SPR66.** T. A. Springer, [Nonabelian H² in Galois cohomology](https://www-fourier.univ-grenoble-alpes.fr/~panchish/ETE%20LAMA%202018-AP/Borel_Algebraic%20Groups%20and%20Discontinuous%20Subgroups.pdf), 1966. Theorem 3.5, p.179; SPR66 line 6739.
 - **HES81.** W. H. Hesselink, [Concentration under actions of algebraic groups](https://doi.org/10.1007/BFb0090380), 1981. Theorem 5.7, pp.55–89. Cited by theorem and page locator.
+- **ACK07.** Luis Álvarez-Cónsul and Alastair King, [A functorial construction of moduli of sheaves](https://arxiv.org/abs/math/0602032v2), 2006. arXiv:math/0602032v2, §4.3, Theorem 4.8 and its proof, pp.16–21, and the proof of Proposition 6.7, p.37; the numbering is that of the version read.
+- **KING94.** A. D. King, [Moduli of representations of finite dimensional algebras](https://doi.org/10.1093/qmath/45.4.515), 1994. Proposition 2.5. Cited by its locator.
+- **MFK94.** David Mumford, John Fogarty and Frances Kirwan, [Geometric invariant theory](https://doi.org/10.1007/978-3-642-57916-5), third edition, 1994. Proposition 0.9. Cited by its locator.
 - **STACKS.** The Stacks Project Authors, [Topological invariance of the small étale site](https://stacks.math.columbia.edu/tag/04DY), §59.45, Theorem 59.45.2 (Tag 04DZ) and Proposition 59.45.4 (Tag 03SI); STACKS line 3033 and STACKS line 3130.

@@ -83,7 +83,9 @@ and its route use, so that a target proved another way is not blocked behind an 
    Poisson-commuting components, regular points dense, and 2·|ι| = dim M. A point is regular when
    dF_x is surjective (`TauCeti.IsRegularPoint`); dense regularity is part of the data, and a
    statement at one regular point does not establish it. A function g is a first integral of f when
-   {g, f} = 0 (`TauCeti.SmoothTwoForm.IsFirstIntegral`).
+   {g, f} = 0 (`TauCeti.SmoothTwoForm.IsFirstIntegral`). For a nondegenerate form, f of class C²
+   and g differentiable, {g, f} = 0 holds exactly when g is constant along every integral curve of
+   X_f on an open interval (`TauCeti.SmoothTwoForm.IsNondegenerate.isFirstIntegral_iff_forall_isMIntegralCurveOn`).
 5. **Circles and tori.** The circle of period p > 0 is Mathlib's `AddCircle p` with quotient map
    q_p(t) = [t]_p and the smooth structure of §2.0. Angles have period 2π by default; the angle
    θ = 2πt/p on `AddCircle p` has dt_p = (p/2π) dθ. The angle torus is `Fin n → AddCircle p`;
@@ -653,9 +655,10 @@ identifying fibres topologically; dense regularity is checked as part of each sy
 
 The free particle has H = ‖p‖²/(2m), m > 0, on T*ℝⁿ, with linear flow (q, p) ↦ (q + (t/m)p♯, p).
 Prove that, in CotangentLagrangian's convention with (q, p) the source, S(q, Q) = −m‖q − Q‖²/(2t),
-t ≠ 0, generates the time-t map; the unit-mass case is Tau Ceti's
+t ≠ 0, generates the time-t map; Tau Ceti proves it for every mass m ≠ 0 on a real Hilbert space
 (`TauCeti.freeParticleGeneratingFunction`,
-`TauCeti.cotangentGeneratingTarget_freeParticleGeneratingFunction_eq_cotangentGeneratingSource`).
+`TauCeti.cotangentGeneratingTarget_freeParticleGeneratingFunction`,
+`TauCeti.cotangentGeneratedMap_freeParticleGeneratingFunction_eventuallyEq`).
 For n uncoupled oscillators Hᵢ = (pᵢ²/mᵢ + mᵢνᵢ²qᵢ²)/2 with positive masses and angular frequencies
 (Tau Ceti `TauCeti.oscillatorHamiltonian`), the action–angle parametrization, the actions Eᵢ/νᵢ, the
 angles, the period lattice (2π/ν)ℤ of a single oscillator, the embedded invariant tori and the
@@ -1218,7 +1221,7 @@ Legendre map, energy, fibre Hessian, regularity, Cartan forms, mechanical Lagran
 and the cotangent-lift moment map with the Hamiltonian Noether theorem (Tau Ceti); the central-force
 Hamiltonian, angular momentum and its conservation, independence and integrability of (H, L), radial reduction, the Runge–Lenz vector,
 Kepler orbits, radial actions, periods and apsidal angles for Kepler and the isotropic oscillator,
-the oscillator action–angle parametrization, period lattice and resonance, and the unit-mass
+the oscillator action–angle parametrization, period lattice and resonance, and the
 free-particle generating function (Tau Ceti); translation numbers of circle lifts and the
 Levi–Civita connection (Mathlib); flows, time-dependent flows and completeness of compactly
 supported fields (Tau Ceti, as recorded by DifferentialGeometry Layer 3).
@@ -1278,6 +1281,7 @@ All the declarations below are proved at the pin.
   `TauCeti.SmoothTwoForm.IsNondegenerate.isCoisotropic_ker_mfderiv_iff`,
   `TauCeti.SmoothTwoForm.IsNondegenerate.two_mul_card_le_finrank`,
   `TauCeti.SmoothTwoForm.IsNondegenerate.ker_mfderiv_eq_span_hamiltonianVectorField`,
+  `TauCeti.SmoothTwoForm.IsNondegenerate.isFirstIntegral_iff_forall_isMIntegralCurveOn` (on a boundaryless manifold),
   `TauCeti.isIntegrableSystem_harmonicOscillator`.
 - *Rank and regular fibres*: `TauCeti.IsRegularPoint`, `TauCeti.mfderivRank`,
   `TauCeti.isRegularPoint_iff_mfderivRank_eq`, `TauCeti.not_isRegularPoint_iff_mfderivRank_lt`,
@@ -1338,8 +1342,9 @@ All the declarations below are proved at the pin.
   `TauCeti.oscillatorAction`, `TauCeti.oscillatorAngle`, `TauCeti.oscillatorActionAngle_add_eq_self_iff`,
   `TauCeti.isClosedEmbedding_oscillatorTorusEmbedding`, `TauCeti.closure_range_oscillatorActionAngle_eq_iff`,
   `TauCeti.freeParticleGeneratingFunction`,
-  `TauCeti.cotangentGeneratingTarget_freeParticleGeneratingFunction_eq_cotangentGeneratingSource`
-  (on a real Hilbert space, unit mass, t ≠ 0).
+  `TauCeti.cotangentGeneratingTarget_freeParticleGeneratingFunction`,
+  `TauCeti.cotangentGeneratedMap_freeParticleGeneratingFunction_eventuallyEq`
+  (on a real Hilbert space, m ≠ 0, t ≠ 0).
 - *Central forces*: `TauCeti.centralForceHamiltonian`, `TauCeti.angularMomentum`,
   `TauCeti.stdSymplecticForm_poissonBracket_centralForceHamiltonian_angularMomentum` (q ≠ 0, the
   potential differentiable at ‖q‖), `TauCeti.isRegularPoint_centralForceEnergyMomentum_iff`

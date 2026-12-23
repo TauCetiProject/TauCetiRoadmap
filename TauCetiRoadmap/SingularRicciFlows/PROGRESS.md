@@ -1,0 +1,12 @@
+# Progress log: SingularRicciFlows
+
+An append-only record of what landed on the SingularRicciFlows roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"540e534531ec544288f355f933bef0fb32b04991","prs":[60526],"roadmap":"SingularRicciFlows","to_sha":"c3634970602cfda496efbee292a0eebe0784534c"}-->
+## SingularRicciFlows: 2026-12-15 to 2026-12-15 (`540e534` to `c363497`)
+
+The first work on this roadmap is the worldline layer of §1.1, built on a bare [`SpacetimeClock`](https://taucetiproject.org/docs/TauCeti/Geometry/RicciFlow/Spacetime/Worldline.html#TauCeti.SpacetimeClock), the temporal data of a spacetime: a time function and time vector field, with no metric yet (TauCeti#60526). Through each point it takes the maximal [`worldline`](https://taucetiproject.org/docs/TauCeti/Geometry/RicciFlow/Spacetime/Worldline.html#TauCeti.SpacetimeClock.worldline), an integral curve of `∂_t` parametrized by time, and proves what Kleiner–Lott and Bamler–Kleiner use about it. The survival set is an interval that is relatively open around each of its times, it cannot reach negative times, and it does not depend on which point of the worldline you start from. The worldline is an integral curve on all of it, with a one-sided derivative at time zero, and it is [unique there](https://taucetiproject.org/docs/TauCeti/Geometry/RicciFlow/Spacetime/Worldline.html#TauCeti.SpacetimeClock.eqOn_worldline). Existence on segments needs no Hausdorff assumption. Bad worldlines, those born at a positive time, are [characterised](https://taucetiproject.org/docs/TauCeti/Geometry/RicciFlow/Spacetime/Worldline.html#TauCeti.SpacetimeClock.isBadWorldline_iff_exists_notMem) as those missing some earlier positive time, and a bad worldline never contains its own birth time.
+
+Product domains come with the same care. A set of starting points has a product-domain image exactly when every point survives over the whole interval, and each slice parametrizes the domain bijectively. There is also a [maximal product domain](https://taucetiproject.org/docs/TauCeti/Geometry/RicciFlow/Spacetime/Worldline.html#TauCeti.SpacetimeClock.isGreatest_productDomain) with a given slice inside any time window. This is the set-theoretic half of Bamler–Kleiner's Lemma 2.10. The other half, identifying that domain with the maximal Ricci flow on the slice, needs the metric and the Ricci equation, which the clock does not yet carry.

@@ -1068,6 +1068,12 @@ Develop sphere area/energy, weak conformality, branched minimal spheres and
 the bubble-compactness analysis needed for the least nontrivial sphere-area
 theorem. If `π₂(M)` is nonzero and `M` is closed, prove a positive least area
 among all non-nullhomotopic sphere maps, attained by a branched minimal sphere.
+Branch points and branched minimal spheres are those of MinimalSurfaces §6.3b: a
+branched minimal sphere is a branched minimal immersion of the Riemann sphere.
+When `M` is a surface, outside the range `m ≥ 3` of §6.3b, a branched minimal
+sphere is a nonconstant smooth map of the Riemann sphere satisfying the same three
+equations in every holomorphic coordinate, and its branch points are the zeros of
+its differential.
 The minimization ranges over all nontrivial classes. Build the
 Sobolev compactness, harmonic replacement, removable-singularity and energy
 quantization arguments from the cited PDE/GMT and Riemannian area suppliers.
@@ -1089,7 +1095,8 @@ Lemmas 18.10 and 18.11.
 - On a closed manifold with π₂=0 the nontrivial-class minimization has no competitors.
 - In dimension three the Gauss–Bonnet term in the sphere inequality is −4π.
 
-*Needs:* 9.2–9.3; PDE harmonic-map compactness; RiemannianGeometry area variation.
+*Needs:* 9.2–9.3; PDE §§1.4 and 1.6 (Sobolev embeddings, Rellich compactness); RiemannianGeometry area variation;
+MinimalSurfaces §6.3b (branched minimal immersions of Riemann surfaces).
 
 ### 9.6. Family and homotopy-class width
 
@@ -1136,7 +1143,7 @@ nullhomotopic in the product. A round two-sphere in the product S²×S¹ represe
 ### Dependencies
 
 Layer 1; AlgebraicTopology based-loop inputs; DifferentialGeometry smoothing; Riemannian
-area calculus; PDE/GMT weak compactness.
+area calculus; PDE/GMT weak compactness; MinimalSurfaces §6.3b (for 9.5).
 
 ## Layer 10: Moving-curve estimates, ramps and family deformation
 
@@ -1391,7 +1398,7 @@ in the identification when transporting a factor diffeomorphism.
 Induct on the finite assembly while keeping smooth identifications of untouched
 components. Connectedness and nonemptiness give one final sphere.
 
-Assemble `poincare_3d_smooth` with exactly the hypotheses displayed in
+Assemble `nonempty_diffeomorph_sphere_three` with exactly the hypotheses displayed in
 `Suggested.lean`. Choose the initial metric and normalized scale, construct the
 budget-compatible flow, prove its extinction, reconstruct it and classify its
 factors. Quantify over the closed simply connected smooth manifold in the
@@ -1525,7 +1532,7 @@ comparison, item 1. Target 15.1 consumes 14.1.
 Transport compactness, Hausdorffness, connectedness and simple connectedness
 through the target 14.1 identification. Apply Layer 13 to the resulting smooth
 manifold and forget the smooth structure of its diffeomorphism to obtain
-`poincare_3d_topological`, the exact topological `Homeomorph` endpoint in
+`nonempty_homeomorph_sphere_three`, the exact topological `Homeomorph` endpoint in
 `Suggested.lean`. A new atlas on the same topological carrier preserves
 these properties. Expose the general
 homeomorphism/diffeomorphism transport lemmas used in this assembly.
@@ -1578,7 +1585,7 @@ Mathlib's existing predicate
 `ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere M 3`. It quantifies over
 all compatible smooth atlases and assumes neither compactness nor simple
 connectedness as an extra input. Apply 15.1 in the topological presentation to
-prove `poincare_3d_topological_homotopyEquiv` from `Suggested.lean`, the
+prove `nonempty_homeomorph_sphere_three_of_homotopyEquiv` from `Suggested.lean`, the
 dimension-three case of the wanted contract
 `ContinuousMap.HomotopyEquiv.nonempty_homeomorph_sphere` in
 `Wanted/Geometry/Manifold/PoincareConjecture.lean`.
@@ -1692,6 +1699,7 @@ statements and does not supply their proofs.
 | [DifferentialGeometry](../DifferentialGeometry/README.md), Layers 0–3, 5–10, 12 | Tensor/form calculus, orientations, smooth flows, Sard, integration/Stokes, metric density and scalar operators | Ricci-flow and moving-curve specializations |
 | [HopfRinow](../../Completed/HopfRinow/README.md), Layers 0–4 | Levi-Civita connection, geodesic flow, normal balls, length and metric completeness | Time-dependent comparisons, reduced paths, complete pointed flow limits |
 | [RiemannianGeometry](../RiemannianGeometry/README.md), R1–R5a and R7.0 | Tensor/curvature conventions, variations, Jacobi fields, comparison geometry, model metrics, immersion area calculus and scalar Bochner identity | Ricci-surgery estimates, branched sphere/filling analysis and curve shortening in a moving ambient three-manifold |
+| [MinimalSurfaces](../RiemannianGeometry/MinimalSurfaces/README.md), §6.3b | Branched minimal immersions of Riemann surfaces and their branch points | Least-area branched minimal spheres, their bubbling analysis and area variation |
 | [PDE](../PDE/README.md), Lanes A, C–F; [ComplexKahlerGeometry](../ComplexKahlerGeometry/README.md), K5a | Sobolev/weak compactness, elliptic/parabolic regularity, scalar maximum principles and real compact-bundle Sobolev/elliptic theory | The noncompact cap construction and moving-curve nonlinear problems, with their extra localization/compactness estimates |
 | [RicciFlow](../RicciFlow/README.md), Layers 1–5 (R1–R5) | Metric variation, compact-bundle parabolic theory, DeTurck, compact-flow existence/uniqueness/continuation, global Shi estimates and curvature evolution/maximum principles on closed manifolds | Localized Shi estimates and their complete noncompact applications in Layer 2, Hamilton–Ivey and differential Harnack specializations, pointed compactness, reduced geometry, ancient solutions and all surgery/extinction targets above |
 

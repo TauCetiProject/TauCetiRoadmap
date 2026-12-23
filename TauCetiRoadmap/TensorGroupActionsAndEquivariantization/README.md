@@ -8,6 +8,10 @@ Rep(G), fully faithful after forgetting the centre, is the equivariantization
 of a fusion category with a G-action. In the braided setting the correct
 inverse object is a braided G-crossed category; an ordinary braiding on the
 inverse is obtained when Rep(G) lies in the Müger centre.
+The basic coherent-action data, equivariant tensor product, unit and
+forgetful functor, and Hopf-automorphism smash comparison work for arbitrary
+discrete groups; finite-group dimension and averaging conclusions are stated
+separately.
 
 FiniteTensorAndExactModuleCategories supplies finite abelian categories and
 exact module categories. TensorMoritaAndCentres supplies balanced products,
@@ -34,9 +38,14 @@ mathematical sources.
 
 ## Conventions
 
-G is a finite group, multiplication is ordered gh. The action constructions
-of §0.1 and the abelian and tensor constructions of §1.1 are over an arbitrary
-field k. Unless a section explicitly specifies a different field, the
+G is a finite group except in the basic constructions of §0.1, the tensor
+product, unit and forgetful functor of §1.1, and §1.1a, where G is an arbitrary
+discrete group; multiplication is ordered gh. Induction, its adjunctions,
+finiteness, averaging, semisimplicity and FP-dimension conclusions in §1.1
+retain finite G.
+The action constructions of §0.1 and the abelian and tensor constructions
+of §§1.1/1.1a are over an arbitrary field k. Unless a section explicitly
+specifies a different field, the
 remaining constructions in Layers 0–1, including §§0.2–0.4, 1.2 and 1.3,
 are over an algebraically closed field of arbitrary characteristic. Their
 finite-category and FP-dimension conclusions retain the algebraically
@@ -64,7 +73,7 @@ existing Drinfeld-centre API: for central A its native
 
 ### 0.1 Action objects, morphisms and equivalences
 
-Construct the action category using existing functor, natural isomorphism
+For any discrete group G, construct the action category using existing functor, natural isomorphism
 and monoidal-functor structures. State and prove the associativity and unit
 diagrams for η, the compatibility with each tensorator, and the action on
 morphisms. An action-intertwining tensor functor F has isomorphisms
@@ -183,22 +192,35 @@ from an equivariant structure.
 ### 1.1 The equivariantization category
 
 Consume the equivariant-object and morphism category of
-SheafTheoreticSmithTheory §7.3, comparing its action coherence to 0.1.
-Extend this existing category to `C^G` as a tensor category. Construct limits and colimits used
-for its abelian structure on the underlying category, then the tensor
-product and unit with equivariant structures, and duals when C has them.
-The abelian/monoidal/braided constructions also apply to the semisimple
-setting of 0.3 without finiteness of simple classes or finite-length objects; the
-finiteness and FP-dimension conclusions below retain finite tensor C. Prove
-that the forgetful functor U: C^G → C is exact, faithful and strong
-monoidal. Construct induction I(X)=⊕_g T_g(X) and both adjunctions with U,
-with the action on summands dictated by η. Prove finiteness for finite C,
-including enough projectives. Prove semisimplicity when C is semisimple
-and |G| is invertible in k by averaging a splitting. For a coherent braided
-action, equip C^G with the underlying braiding of C and prove it is an
-equivariant morphism, with both hexagons inherited through the faithful
-forgetful functor. This ordinary braided-action construction supplies 0.4;
-1.1a gives its separate Hopf-automorphism specialization.
+SheafTheoreticSmithTheory §7.3, comparing its action coherence to §0.1.
+For any discrete group G, construct its monoidal structure here. On
+`(X,u) ⊗ (Y,v)` put `w_g = (u_g ⊗ v_g) J_g(X,Y)⁻¹`, where
+`J_g(X,Y):T_g(X) ⊗ T_g(Y) → T_g(X ⊗ Y)` is the strong tensorator.
+If `J_g⁰:1 → T_g(1)` is the unit comparison, the unit object's equivariance
+is `(J_g⁰)⁻¹:T_g(1) → 1`. Prove the equivariance cocycle and unit condition
+from the monoidality of η and the action's unit comparison. Lift the
+underlying tensor on morphisms, associator and unitors; verify they are
+equivariant and prove the pentagon and triangles through the faithful
+forgetful functor `U:C^G → C`. Give U its strong monoidal structure with
+identity tensor and unit comparisons. These constructions use no sum over
+G, no division by its order and no finiteness of G or of the simple classes
+of C. The additive equivariant-object supplier is not claimed to provide
+this monoidal refinement. Source: [EGNO] Definitions 2.7.1–2.7.2 and the
+monoidal-equivariantization statement following them, pp. 35–36; §4.15.
+
+For finite G, construct limits and colimits used for the abelian structure
+on the underlying category and duals when C has them. The abelian,
+monoidal and braided constructions also apply to the semisimple setting
+of §0.3 without finiteness of simple classes or finite-length objects;
+the finiteness and FP-dimension conclusions retain finite tensor C.
+Prove U is exact. Construct induction `I(X)=⊕_g T_g(X)` and both
+adjunctions with U, with the action on summands dictated by η. Prove
+finiteness for finite C, including enough projectives. Prove semisimplicity
+when C is semisimple and |G| is invertible in k by averaging a splitting.
+For a coherent braided action, equip C^G with the underlying braiding of C
+and prove it is an equivariant morphism, with both hexagons inherited
+through U. This ordinary braided-action construction supplies §0.4;
+§1.1a gives its separate Hopf-automorphism specialization.
 
 Give the canonical tensor embedding Rep_k(G) → C^G via V ⊗ 1 and its
 braided lift to Z(C^G). Prove full faithfulness when End_C(1)=k and
@@ -214,8 +236,8 @@ and its adjoints with the weighted regular element, without averaging.
 
 ### 1.1a Hopf automorphism actions and the smash algebra
 
-Let H be a Hopf k-algebra and let φ:G→Aut_Hopf(H) be a specified finite
-group action, preserving every algebra/coalgebra map. This basic specialization
+Let H be a Hopf k-algebra and let φ:G→Aut_Hopf(H) be a specified action
+of an arbitrary discrete group, preserving every algebra/coalgebra map. This basic specialization
 works over any field, without finite-dimensional H or semisimplicity.
 For an H-module with action π, define T_g on the same vector space by
 `π_g(h)=π(φ_(g^-1)(h))`, and on maps by the same linear map. Prove
@@ -234,19 +256,41 @@ on this same algebra:
 
 Prove multiplicativity, both antipode identities and the generator embeddings
 from the Hopf-automorphism laws, without dividing by |G|. For example the
-left antipode product is `h_1 S_H(h_2)#e`; the right is
-`φ_(g^-1)(S_H(h_1)h_2)#e`. This equips that supplied algebra with its Hopf maps.
+left antipode product m(S⊗id)Δ is
+`φ_(g^-1)(S_H(h_1)h_2)#e`; the right product m(id⊗S)Δ is
+`h_1 S_H(h_2)#e`. This equips that supplied algebra with its Hopf maps.
 
-Construct the k-linear tensor equivalence
-`Rep_fd(H#k[G]) ≃ Rep_fd(H)^G` with action
+Prove uniqueness of the Hopf structure on this fixed smash algebra when
+the two specified embeddings of H and k[G] are Hopf maps. Their images
+generate the algebra, with `h#g=(h#e)(1#g)`, so the coproduct and counit
+algebra maps are determined by their values on these embeddings. The
+antipode is then unique as the convolution inverse of the identity.
+State equality of these structure maps, not merely an unmarked Hopf
+isomorphism. No finite-group, averaging or finite-dimensional-H
+hypothesis enters this uniqueness statement. Source: [EGNO] Exercise
+5.5.10(i), p. 101; the construction and uniqueness proof are targets here.
+
+Construct the k-linear tensor equivalence on all modules, following
+[EGNO] Exercise 5.5.10(ii), p. 101, with its all-module refinement here:
+`Rep_all(H#k[G]) ≃ Rep_all(H)^G` and restrict it to
+`Rep_fd(H#k[G]) ≃ Rep_fd(H)^G`, with action
 `(h#g)v=π(h)u_g(v)` and inverse restrictions h#e and 1#g. Prove actual
 inverse functors, morphism/forgetful comparisons and the tensor/unit diagrams.
+Use the general discrete equivariant-object category from
+SheafTheoreticSmithTheory §7.3 with the specific T_g action, and apply the
+arbitrary-discrete-group tensor product, unit and strong monoidal
+forgetful functor constructed in §1.1. There is no
+topology or continuity condition on these discrete groups. In particular,
+the finite-dimensional restriction means finite-dimensional underlying
+vector spaces, not finite-dimensionality of the smash algebra or finiteness
+of its set of simple objects.
 The tensor action is `sum π_V(h_1)u_g(v)⊗π_W(h_2)u_g(w)`, exactly the
 equivariant tensor action. Reuse QuantumGroups §8.5/HopfologicalAlgebra
 §2.1's module tensor carriers; compare actual duals when S_H is bijective.
-For finite H, dim(H#k[G])=|G|dimH; finite-category results retain their
-supplier's field/category hypotheses. Semisimplicity for semisimple H uses
-|G| invertible through 1.1's averaging theorem, while the tensor equivalence
+For finite G and finite-dimensional H, dim(H#k[G])=|G|dimH;
+finite-category results retain their supplier's field/category hypotheses.
+For finite G, semisimplicity for semisimple H uses |G| invertible through
+1.1's averaging theorem, while the tensor equivalence
 does not. H=k and G=C_p in characteristic p retains the equivalence and
 fails semisimplicity.
 
@@ -259,19 +303,44 @@ ribbon v also require φ_g(v)=v, then compare the actual duals, twist v^-1
 and pivot u v^-1. R invariance alone does not preserve a chosen v.
 Consume HopfBraidingAndDoubles §§0.1, 1.1, 2.1–2.2; no ribbon existence is asserted.
 
+The declarations `CompatibleAction` and `smashPureAction` record the
+covariance `u_g π(h)=π(φ_g(h))u_g` and the action `π(h)u_g` on pure smash
+elements. The three theorems `smashPureAction_mul`, `smashPureAction_one`
+and `compatibleAction_conjugation` are sanity checks of this orientation,
+not additional roadmap targets. Consume the more general pinned
+`TauCeti.LeftModuleAlgebra.SmashCompatible` and `IsCompatibleAction`
+(`TauCeti/Algebra/Bialgebra/ModuleAlgebra/Compatibility.lean`),
+`SmashProduct.pure_mul_pure` and `pure_one_one`
+(`.../ModuleAlgebra/SmashProduct.lean`), and `SmashProduct.lsmulAlgHom_pure`
+and `moduleEquiv` (`.../ModuleAlgebra/SmashProduct/Module.lean`). Specializing
+the bialgebra factor to k[G] with grouplike g makes the library covariance
+exactly the displayed one; the complete Hopf structure and monoidal
+comparison remain the constructions of this section.
+
 **Checks.** H=k recovers Rep_k(G); G={e} recovers Rep_fd(H).
+For G=ℤ and H=k, the smash algebra is k[t,t⁻¹]: its one-dimensional
+modules already give infinitely many simple classes when k is infinite.
+The finite-dimensional tensor equivalence still holds; neither a finite
+algebra dimension nor a finite tensor category follows. For H=ℚ[x] with
+x primitive, φ_m(x)=2^m x gives a nontrivial ℤ-action. On ℚ² let x act
+by [[0,1],[0,0]] and u_m=diag(2^m,1); the covariance is
+u_m π(x)=π(φ_m(x))u_m, which distinguishes it from inverse-action covariance.
 The trivial action gives the tensor-product algebra. The inversion action
 of C₂ on k[C₃] gives the semidirect-group algebra k[S₃], with noncommuting
 mixed factors. The general coherent action of 0.1, including nontrivial η,
 is not replaced by this strict Hopf-automorphism specialization; 1.1b
 retains nontrivial coherence for finite normal extensions.
 
-*Needs:* §§0.1/1.1; HopfologicalAlgebra §§2.1, 3.1 for module tensor/dual
+*Needs:* §§0.1/1.1; SheafTheoreticSmithTheory §7.3;
+HopfologicalAlgebra §§2.1, 3.1 for module tensor/dual
 structures, the smash algebra, universal property and compatible modules;
 QuantumGroups §8.5 for its module tensor carriers; HopfBraidingAndDoubles
 §§0.1, 1.1, 2.1–2.2 for quasitriangular structures, duals, the pivot and ribbon
-twist. [EGNO] §4.15 gives the action formalism; the explicit comparison is
-proved here from these suppliers.
+twist.
+Source: [EGNO] §4.15 gives the action formalism; Exercise 5.5.10(i) gives
+the Hopf-structure uniqueness target and 5.5.10(ii) the equivariantization
+comparison, both on p. 101. They are exercises, with explicit proofs to
+be constructed here from these suppliers.
 
 ### 1.1b Finite normal extensions and nontrivial action coherence
 
@@ -872,7 +941,9 @@ the smash algebra with its compatible-module dictionary. QuantumGroups
 §§2.1–2.2 supplies the grouplike pivot g=u v⁻¹ and ribbon twist v⁻¹ with
 their exact hypotheses. Section 1.1a here owns the Hopf-automorphism
 specialization, the Hopf structure on that smash algebra and the actual
-equivariant tensor comparison. Bijective antipodes, R/v invariance and
+all-module equivariant tensor comparison for arbitrary discrete groups,
+with its finite-dimensional restriction. Cardinality and averaging formulas
+use finite G. Bijective antipodes, R/v invariance and
 semisimplicity remain separate assumptions for the conclusions using them.
 
 ### From TensorMoritaAndCentres
@@ -926,7 +997,7 @@ Use existing Representation and group algebra APIs for Rep_k(G).
 ## References
 
 - [EGNO] P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor Categories*,
-  AMS, 2015: §§2.7, 4.15, 7.12, 8.23–8.24.
+  AMS, 2015: §§2.7, 4.15, Exercise 5.5.10, §§7.12, 8.23–8.24.
   Errata: https://math.mit.edu/~etingof/EGNOcorr.pdf; the correction to
   Definition 8.24.1 is applied to the crossed tensorator indices.
 - [DGNO] V. Drinfeld, S. Gelaki, D. Nikshych, V. Ostrik, *On braided fusion

@@ -1511,6 +1511,52 @@ are those furnished by the elliptic-unit argument of Kato §§15.12–15.17.
 (the twist `f ⊗ χ` and the conjugate newform, for the inner twists); Mathlib linear
 algebra.
 
+### 4.1a Splitting of Momose's algebra at ordinary places
+
+Let f be a non-CM newform of weight `k ≥ 2` and level N, with F, Γ, `F⁰` and B as in 4.1. Let λ be a
+place of F above a prime `p ∤ N` at which f is ordinary, that is, `a_p(f)` is a λ-adic unit, and let
+`λ₀` be the place of `F⁰` below λ. Prove momose_splits_of_ordinary: B splits at `λ₀`, that is,
+`B ⊗_(F⁰) F⁰_(λ₀) ≅ M₂(F⁰_(λ₀))` (Brown–Ghate, Theorem 3.3.1, p. 1656; for `k = 2`, Ribet,
+Progr. Math. 12 (1981), Theorem 6, p. 274).
+
+The sources state this for the crossed-product algebra X of the inner twists, a central simple
+algebra over `F⁰` which Brown–Ghate embed in the endomorphism algebra of the motive of f
+(Brown–Ghate, Theorem 2.3.8, p. 1630) and which is that endomorphism algebra in weight two (Ribet,
+Math. Ann. 253 (1980), Theorem 5.1, and Momose, Theorem 4.1, as stated in Brown–Ghate, Theorem
+2.3.6, p. 1629); its class in the Brauer group of `F⁰` is that of B (Ribet 1985, §3, pp. 190–191),
+the identification under which 4.1 (2) takes the ramification bound of B from
+Ghate–González-Jiménez–Quer. Brown–Ghate let X act on the crystalline realization of the motive at
+p and count the slopes of Frobenius equal to 0.
+
+The statement follows from 4.1 and the ordinary filtration alone. Put `t = [F : F⁰]` and
+`V_(λ₀) = ⊕_(λ'|λ₀) V_(λ')(f)`, of dimension `2t` over `F⁰_(λ₀)`. Through `B → M₂(F)` the algebra
+`B_(λ₀) = B ⊗_(F⁰) F⁰_(λ₀)` acts on `V_(λ₀)`, and `ρ_f(H) ⊂ B_(λ₀)^×` (4.1). Let C be the
+commutant of `B_(λ₀)` in `End_(F⁰_(λ₀))(V_(λ₀))`. If `B_(λ₀)` were a division algebra, `V_(λ₀)`
+would be free of rank `t/2` over it, C would be `M_(t/2)(B_(λ₀)^op)`, and every nonzero C-stable
+subspace would have dimension divisible by `2t`. Choose τ in an inertia group at p with `τ ∈ H`
+and `κ(τ)^(k−1) ≠ 1`, which exists because H is open and κ maps inertia onto `ℤ_p^×`. The ordinary
+filtration of `V_λ(f)` (`AutomorphicGaloisRepresentations` §5.1) has an unramified graded piece,
+on which τ acts trivially, and the reduced norm of `ρ_f(τ)` is `κ(τ)^(1−k)` (4.1); so `ρ_f(τ)` has
+the distinct eigenvalues 1 and `c = κ(τ)^(1−k)` on `V_λ(f)`. Hence
+`ker(ρ_f(τ) − c)` is a nonzero proper subspace of `V_(λ₀)`, and it is C-stable because
+`ρ_f(τ) ∈ B_(λ₀)^×` commutes with C. Its dimension lies strictly between 0 and `2t`, so `B_(λ₀)`
+is split.
+
+**Checks.**
+
+- If Γ is trivial, `F⁰ = F` and B is split at every place (4.1), so the statement holds there with
+  no hypothesis at p.
+- For the primitive form `f ∈ S₃(38, χ₋₁₉)` with Hecke orbit of size 2 (inner twist by `χ₋₁₉`,
+  `F⁰ = ℚ`), `a₅ = −1` is a 5-adic unit and B is split at 5; B is ramified at 2 and at ∞
+  (Brown–Ghate, Example 4.3.4).
+- The hypothesis at p cannot be dropped: for the primitive form `f ∈ S₂(57, χ₅₇)` with Hecke
+  orbit of size 4 (inner twists by `χ₋₃`, `χ₋₁₉` and `χ₅₇`, `F⁰ = ℚ`), `5 ∤ 57` and `a₅² = −5`,
+  so f is not ordinary at 5, and B is ramified at 5 and at 2 (Brown–Ghate, Example 4.3.2).
+
+*Needs:* 4.1 (F, Γ, `F⁰`, H, B, the embedding `B → M₂(F)`, and `ρ_f(H) ⊂ B(F⁰ ⊗ ℚ̂)^×` with
+reduced norm `κ̂^(1−k)`); `AutomorphicGaloisRepresentations` §5.1 (the ordinary filtration at
+`p ∤ N`).
+
 ### 4.2 Nonvanishing of twisted critical values
 
 Use (1) the boundary nonvanishing supplied by
@@ -1852,6 +1898,64 @@ then clause (1) of ribetMomoseOpenImage and integralImage_almostAll (4.1) at the
 *Needs:* §4.1; `NoncommutativeAndEquivariantIwasawa` §4.0;
 `ModularCurves` §2.5; `EllipticCurves` Layers 4 and 6; `EllipticCurveModularity` R29.4–R29.6.
 
+### 4.10 Local cohomology of the critical twists at p
+
+Let f be a normalized newform of weight `k ≥ 2`, p any prime, λ any place of F above p, with no
+admissibility, reduction or parity hypothesis, and `1 ≤ r ≤ k − 1`. Write `V = V_λ(f)(r)`,
+restricted to `G_(ℚ_p)`, and `H¹_f` for the Bloch–Kato condition of `PadicHodgeRegulators` §1.1.
+Prove criticalLocalDimensions:
+
+```text
+H⁰(ℚ_p, V) = 0,   H²(ℚ_p, V) = 0,   dim_E H¹(ℚ_p, V) = 2,   dim_E H¹_f(ℚ_p, V) = 1
+```
+
+(Kato Proposition 14.12, pp. 241–242). As `f*` is again a normalized newform of weight k, the
+same holds for `V_λ(f*)(r)`. This is the local computation quoted in the proof of
+blochKatoSelmer_finite (7.9).
+
+Proof: `V_λ(f)` is the cohomological realization of `AutomorphicGaloisRepresentations` §1.5 (the
+Frobenius polynomials of the Conventions agree), of type `(k, k−2)`. Its Hodge–Tate degrees in
+that roadmap's grading are 0 and `k − 1`; at the coefficient prime its local parameter is pure of
+weight `k − 1` when the monodromy N is zero, and when `N ≠ 0` the monodromy kernel has weight
+`k − 2` (§§4.5, 7.2 there). The twist by r shifts the degrees by `−r` and lowers the weights by
+`2r`, φ being multiplied by `p^(−r)` (`PadicHodgeRegulators` §0.1). A nonzero `G_(ℚ_p)`-invariant
+v of V gives the nonzero invariant `v ⊗ 1` of `V ⊗ ℂ_p`, so 0 is a Hodge–Tate degree of V and
+`r = k − 1`; it also gives `1 ⊗ v ∈ D_st(V)`, fixed by φ and by inertia and killed by N, a
+vector of weight 0 in the monodromy kernel of `D_pst(V)`. At `r = k − 1` the weights there are
+`−(k − 1)` or `−k`, so `H⁰(ℚ_p, V) = 0`. By local duality (`ArithmeticGaloisDuality` §D7.4),
+`H²(ℚ_p, V)` is dual to `H⁰(ℚ_p, Hom_E(V, E)(1))`, and `Hom_E(V, E)(1) ≅ V_λ(f*)(k − r)` by
+`V(f*) ≅ Hom_E(V(f),E)(1−k)`; as `1 ≤ k − r ≤ k − 1`, the first step for `f*` gives `H² = 0`.
+The formulas of `PadicHodgeRegulators` §1.5, applied to V as a `ℚ_p`-representation of
+dimension `2[E:ℚ_p]`, give `dim H¹ = 2[E:ℚ_p]` and `dim H¹_f = dim D_dR(V)/Fil⁰ = [E:ℚ_p]` over
+`ℚ_p`: `Fil⁰D_dR(V) = F^rD_dR(V_λ(f))` is the line `S(f) ⊗_F E` of 3.1 inside the
+two-dimensional `D_dR(V_λ(f))`. All these groups are E-vector spaces.
+
+*Needs:* §3.1; `AutomorphicGaloisRepresentations` §§1.5, 4.5, 7.2; `PadicHodgeRegulators`
+§§0.1, 1.1, 1.5; `ArithmeticGaloisDuality` §D7.4. The Checks below also use 7.2 and 7.9 of
+this roadmap; the statement and its proof do not.
+
+**Checks.**
+
+- At `k = 2`, with f the newform of an elliptic curve E over ℚ, `r = 1` gives `V = V_pE`
+  (`T_pE = T(1)`, 7.9). Its invariants vanish because `E(ℚ_p)` has finite torsion, `H²` vanishes
+  by the Weil pairing `V_pE ≅ Hom(V_pE, ℚ_p)(1)`, and `H¹_f` is the Kummer image of `E(ℚ_p)`
+  (abelianBlochKatoComparison, 7.9), a line because `E(ℚ_p)` has an open subgroup isomorphic to
+  `ℤ_p`; with `dim H¹ = 2` the quotient `H¹/H¹_f` is a line.
+- The range of r cannot be widened. For a curve E with split multiplicative reduction at p,
+  `V_pE` is a nonsplit extension of `ℚ_p` by `ℚ_p(1)`, so `V_λ(f) = V_pE(−1)` contains the trivial
+  representation and `H⁰(ℚ_p, V_λ(f)) ≠ 0` at `r = 0`; dually `H²(ℚ_p, V_λ(f)(2)) ≠ 0` at
+  `r = k = 2`.
+- Hodge–Tate degrees alone do not give the vanishing at `r = k − 1`: for the same curve,
+  `V_pE = V_λ(f)(1)` has Hodge–Tate degree 0 and the trivial representation as a quotient. The
+  monodromy kernel of `D_st(V_pE)` is the line of `ℚ_p(1)`, with `φ = p^(−1)`, of weight `−2 = −k`,
+  and N is nonzero, so no invariant vector exists.
+- At `k = 2` and f not potentially of good reduction at p, the local term of 7.2 is supported at
+  the kernels of `κ^(−2)χ` with χ of finite order, while the specialization at `r = 1` in 7.9 is at
+  the kernel of `κ^(−1)`. These differ for every such χ: equality would give `κ = χ`, of finite
+  order, whereas κ maps `G_∞` onto `ℤ_p^×`. Accordingly `H²(ℚ_p, V_λ(f)(1)) = 0`, although for the
+  split multiplicative curve above the local Iwasawa `H²` of `V_pE` is nonzero, its subspace
+  `ℚ_p(1)` being fixed by `G_(ℚ_p(μ_(p^∞)))`.
+
 ### Examples
 
 A nonzero rational unipotent parameter gives Kato's hypothesis; a nonunit integral
@@ -1864,7 +1968,7 @@ two. Over `ℚ_3(ζ_3)` the Tate twist has a cup-product generator in `μ_3` but
 
 ### Dependencies
 
-Layer 2; §4.2b; `AutomorphicGaloisRepresentations` §§1.5–1.6, 4.8,
+Layer 2; §4.2b; `AutomorphicGaloisRepresentations` §§1.5–1.6, 4.8, 5.1,
 7.2, 7.5; `EllipticCurveModularity` R29.4–R29.6; `ModularForms` Layers 7 and 9;
 `AutomorphicLFunctionsAndLocalFactors` §AL.3.6.3, “Rankin–Selberg nonvanishing on the boundary”;
 `GL2AutomorphicRepresentationsAndTransfer` §R16.5.3; `EulerSystemsAndKolyvaginSystems` §§2.5, 8.2–8.3,
@@ -1872,6 +1976,8 @@ Layer 2; §4.2b; `AutomorphicGaloisRepresentations` §§1.5–1.6, 4.8,
 `ArithmeticGaloisDuality` §§R02.1.2, R02.4.2–R02.4.4; `PadicMeasuresIwasawaAlgebras`
 §§4.1–4.3; `ModularCurves` §2.5; `EllipticCurves` Layers 4 and 6;
 `NoncommutativeAndEquivariantIwasawa` §4.0.
+Section 4.10 uses §3.1; `AutomorphicGaloisRepresentations` §4.5; `PadicHodgeRegulators`
+§§0.1, 1.1, 1.5; `ArithmeticGaloisDuality` §D7.4.
 
 ## Layer 5: canonical zeta morphisms
 
@@ -2892,8 +2998,8 @@ generates `H¹(V(f))_𝔭`, the local term of 7.2 vanishes at 𝔭 (it can be no
 `k = 2`, and then `r = 1` and 𝔭 is the kernel of `κ^(−1)`, which is not of the form `κ^(−2)χ`),
 and 7.2 gives `H²(V(f))_𝔭 = 0`. Specialization at 𝔭 gives `H²(ℤ[1/p], V(f)(r)) = 0`, so
 `H²(ℤ[1/p],T)` is finite and `H¹(ℤ[1/p],T)` has rank one, its `H⁰` being zero. Locally,
-`H¹(ℚ_p, V(f)(r))` has dimension two, `H¹_f` has dimension one, and `H⁰` and `H²` vanish (Kato
-Proposition 14.12, pp. 241–242, from the local computation in the proof of 12.5(3)); the dual
+`H¹(ℚ_p, V(f)(r))` has dimension two, `H¹_f` has dimension one, and `H⁰` and `H²` vanish (4.10;
+Kato Proposition 14.12, pp. 241–242, from the local computation in the proof of 12.5(3)); the dual
 exponential kills `H¹_f`, so z is nonzero in the one-dimensional quotient. The Poitou–Tate
 sequences with Bloch–Kato conditions at p (`SelmerIwasawaCohomology` §§2.19–2.20 with §4.9; Kato
 (14.9.3)–(14.9.4), pp. 239–240, exact for p odd and exact up to multiplication by 2 for `p = 2`,
@@ -3102,7 +3208,7 @@ conjugate of `L(f,s)` at real s.
 - For `m = 1` the union of the m-power cyclotomic layers is `A(ℚ)`, and the statement is
   Mordell–Weil.
 
-*Needs:* 4.1–4.2, 5.1, 5.3, 7.2–7.3; `SelmerIwasawaCohomology` §§2.12a,
+*Needs:* 4.1–4.2, 4.10, 5.1, 5.3, 7.2–7.3; `SelmerIwasawaCohomology` §§2.12a,
 2.19–2.20, 4.9, 4.26; `AutomorphicGaloisRepresentations` §6.1;
 `ModularCurvesPartII` §16.2; `EllipticCurveModularity` R29.4–R29.6 for the elliptic
 specializations; `HeightsRationalPointsAndObstructions` §1.7; `ModularForms` Layers 7 and 9.
@@ -3149,6 +3255,9 @@ supplies the CM instances of the structural and bound hypotheses. Its
 CM finiteness, Theorem 14.5(1)–(2), and the ordinary Selmer results.
 `EulerSystemsAndKolyvaginSystems` supplies the general Euler-system bounds;
 §§2.1 and 4.3 supply the classes and verify the hypotheses in Kato's setting.
+
+`CMRankZeroConverse` uses in its §§1.2 and 1.4 the local dimensions of 4.10 for f and `f*` at
+the central twist.
 
 ## Scope and ownership
 
@@ -3205,6 +3314,7 @@ that image for all but finitely many p over ℚ follows in §4.7 from §4.1 and 
 AdelicImagesAndModularCurves §4.3 gives the surjectivity theorem over an arbitrary number field.
 
 The finiteness of `A_f(ℚ)` for a weight-two newform f with trivial character and `L(f,1) ≠ 0`,
+in every coefficient degree and including CM forms,
 in particular of `E(ℚ)` when `L(E,1) ≠ 0`, is a downstream application in `EllipticCurveModularityPartII` §6.0e. Section 7.9
 keeps Kato's general theorem, over every finite abelian K, for the χ-parts of Selmer and
 Mordell–Weil groups at every admissible p, for arbitrary nebentypus and every critical
@@ -3437,6 +3547,8 @@ there. At conductors `p^n` with `n ≤ m(Δ)`, in particular at the trivial char
 regulator is supplied and only `𝔐_z` is used; the de Rham regulator itself does not
 extend to all of weight space. Also the containment of the split
 multiplicative Coleman image in the augmentation ideal for odd p (§9.36).
+The twist conventions for `D_dR` and `D_cris` (§0.1), the Bloch–Kato local conditions (§1.1)
+and their dimension formulas over a finite extension of `ℚ_p` (§1.5), used in 4.10.
 
 ### From ModularSymbolsPadicLFunctions
 
@@ -3569,10 +3681,16 @@ All statements here are paraphrases. Page numbers refer to the stated edition.
 - A. F. Brown and Eknath Ghate, [*Endomorphism algebras of motives attached to
   elliptic modular forms*](https://aif.centre-mersenne.org/articles/10.5802/aif.1989/),
   Ann. Inst. Fourier **53** (2003), 1615–1676, Theorems 2.5.1 and 3.1.1
-  (the endomorphism algebra and its commutant).
+  (the endomorphism algebra and its commutant); Theorems 2.3.6 (p. 1629) and 2.3.8 (p. 1630),
+  Theorem 3.3.1 (p. 1656) and Examples 4.3.2 and 4.3.4 (p. 1674).
+  [Numdam](https://www.numdam.org/item/AIF_2003__53_6_1615_0.pdf). Correction used here: Example
+  4.3.4 prints `a₅² = −8`, which is `a₃²`; the form there has `a₅ = −1` (4.1a).
 - Xavier Guitart, [*Fields of definition of building blocks with quaternionic
   multiplication*](https://www.impan.pl/shop/en/publication/transaction/download/product/82108#page=11),
   Acta Arith. **153** (2012), 1–14, §4, p. 11 (the level-243 example).
+- Kenneth A. Ribet, *Endomorphism algebras of abelian varieties attached to newforms of weight 2*,
+  Seminar on Number Theory, Paris 1979–80, Progr. Math. **12**, Birkhäuser, 1981, 263–276,
+  Theorem 6 (p. 274). [Author's site](https://math.berkeley.edu/~ribet/Articles/dpp1.pdf).
 - Jean-Pierre Serre, *Propriétés galoisiennes des points d'ordre fini des courbes
   elliptiques*, Invent. Math. **15** (1972), 259–331, Théorèmes 2–3.
 - David E. Rohrlich, *L-functions and division towers*,

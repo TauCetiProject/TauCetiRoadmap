@@ -1,0 +1,707 @@
+# Roadmap: the Lévy–Itô decomposition
+
+**Summary.** A real Lévy process `X` on `[0, ∞)` with càdlàg paths has, by the Lévy–Khintchine
+formula, a triplet `(b, σ², ν)`: a drift, a Gaussian variance and a Lévy measure. The Lévy–Itô
+decomposition reads the triplet off the paths. Its first half says that the jumps of `X`, the
+points `(s, ΔX_s)` of the plane, form a Poisson random measure of intensity `ds ⊗ ν(dr)`. Its
+second half splits `X_t = G_t + M_t + L_t`: `L_t` sums the jumps of size larger than `1` up to
+time `t`, `M_t` is the compensated sum of the jumps of size at most `1`, the almost sure limit,
+uniform on every bounded time interval, of `∑ ΔX_s − t ∫ r ν(dr)` over the jumps of size between
+`1/(n + 1)` and `1`, and `G` is a
+Lévy process with continuous paths, `G_t ∼ N(bt, σ²t)`, independent of all the jumps; for
+`σ² > 0`, `(G_t − bt)/σ` is a standard Brownian motion. The threshold `1` and the inclusion of
+the jumps of size exactly `1` in the compensated part match the truncation `x 1{|x| ≤ 1}` of the
+library's triplet; the other convention changes the drift. Conversely, a drift, a Brownian motion
+and an independent Poisson random measure assemble into a Lévy process with a given triplet.
+
+It builds on the library's Lévy processes, triplets, càdlàg paths and Poisson random measures;
+on the supremum of stable processes, for the jump measure of a path and the compensation
+formula; on Lévy processes, for the law at time `t` and the Brownian criterion; and on shot
+noise, for Poisson integrals. It feeds the stable height process, which needs a driftless
+subordinator to be the sum of its jumps.
+
+Layer 1 measures the jumps and proves a pathwise covariation lemma. Layer 2 shows that a counting
+process with unit jumps is Poisson and that jumps in a set away from `0` split off independently.
+Layer 3 proves that the jumps form a Poisson random measure and builds the compensated sum.
+Layer 4 is the decomposition and the synthesis. Layer 5 treats finite variation and compound
+Poisson processes.
+
+## Conventions
+
+- Time is `ℝ≥0`; Lebesgue measure on it is the library's half-line measure. A Lévy process is the
+  library's notion: measurable coordinates, `X_0 = 0` almost surely, independent and stationary
+  increments, continuity in probability and almost surely càdlàg paths. Theorems about the jumps
+  of `X` assume in addition that every path is càdlàg. This costs nothing: the paths fail to be
+  càdlàg only on an event contained in a measurable null set `E`, and `X 1_{Eᶜ}` is a Lévy
+  process with the same finite-dimensional laws and every path càdlàg.
+- A triplet `T = (b, σ², ν)` is the library's: `σ² ≥ 0`, `ν{0} = 0`, `∫ min(1, x²) dν < ∞`, with
+  exponent `ψ(u) = ibu − σ²u²/2 + ∫ (e^{iux} − 1 − iux 1{|x| ≤ 1}) ν(dx)`. "`T` is a triplet of
+  `X`" means that the characteristic function of `X_1` is `exp ψ`.
+- `ΔX_s = X_s − X_{s−}`, with `X_{0−} = X_0`: there is no jump at time `0`. The jump measure of a
+  path `x` is `∑ δ_{(s, Δx_s)}` over the times `s` with `Δx_s ≠ 0`. The jump measure of a process
+  at `ω` is that of its path; a path that is not càdlàg is read as the constant path at its value
+  at `0`, which has no jumps.
+- Shells: `S_n = {r : 1/(n + 1) < |r| ≤ 1}` for `n ≥ 0`. For a random measure `N` on `ℝ≥0 × ℝ`
+  and a measure `ν` on `ℝ`, the shell sum is
+  `M^n_t = ∫_{(0,t] × S_n} r N(ds, dr) − t ∫_{S_n} r ν(dr)`, the compensated small-jump sum
+  `M_t` is the limit of `M^n_t` as `n → ∞` at the outcomes `ω` where it exists and `0` at the
+  others (so `M_t` is measurable when every `M^n_t` is), and the
+  large-jump sum is `L_t = ∫_{(0,t] × {|r| > 1}} r N(ds, dr)`. Integrals of non-integrable
+  functions are `0`, as in Mathlib.
+- For a Lévy process `X` with jump measure `N` and triplet `(b, σ², ν)`, the Gaussian part is
+  `G_t = X_t − M_t − L_t`, with `M` and `L` built from `N` and `ν`.
+- Unless a sentence says otherwise, an identity between random measures or processes, or a
+  statement about their paths, made in a Check or a route holds almost surely, simultaneously for
+  all indicated times. A sentence about every path, or about a named outcome such as `ω₀`, means
+  every path or that outcome.
+
+## Layer 1: the jumps of a path
+
+### 1.1 The jump measure is measurable
+
+The jump measure of a path is StableSupremumLadder's `jumpPointMeasure`, copied here on the
+library's càdlàg paths; `levyJumpMeasure X ω` is the jump measure of the path `t ↦ X_t(ω)`.
+
+**Theorem** (`measurable_levyJumpMeasure`). If every coordinate `X_t` is measurable and every
+path of `X` is càdlàg, then `ω ↦ levyJumpMeasure X ω` is measurable for the Giry σ-algebra on
+measures on `ℝ≥0 × ℝ`. (Proved here.)
+
+*Needs:* StableSupremumLadder §1.2; SkorokhodSpace §1.4; Tau Ceti `TauCeti.Cadlag.coe_ofFun`.
+
+Route: every path is càdlàg, so the path map `ω ↦ (t ↦ X_t(ω))` takes values in càdlàg paths, and
+its composite with the evaluation at `t` is `X_t`, measurable. The Borel σ-algebra of the
+Skorokhod space is generated by the evaluations (SkorokhodSpace §1.4,
+`Cadlag.measurableSpace_eq_iSup_comap_eval`), so the path map is measurable, and its composite
+with the measurable map `jumpPointMeasure` (StableSupremumLadder §1.2,
+`measurable_jumpPointMeasure`) is `levyJumpMeasure X`: on a càdlàg path the library's
+`Cadlag.ofFun` returns the path itself (`TauCeti.Cadlag.coe_ofFun`), and both copies of
+`jumpPointMeasure` are then the same sum of Dirac masses over the jumps of the same function.
+
+### 1.2 Covariation along uniform grids
+
+**Theorem** (`tendsto_sum_mul_grid`). Let `f, g : ℝ≥0 → ℝ` be càdlàg, `s ≤ t`, and `f` of bounded
+variation on `[s, t]`. With `t_k = s + k(t − s)/(n + 1)`,
+the family `|Δf_u Δg_u|`, `u ∈ (s, t]`, is summable (it vanishes off the countably many common
+jump times), and `∑_{k ≤ n} (f(t_{k+1}) − f(t_k))(g(t_{k+1}) − g(t_k)) → ∑_{u ∈ (s, t]} Δf_u Δg_u`
+as `n → ∞`. (Proved here.)
+
+*Needs:* Mathlib `StieltjesFunction.measure`, `StieltjesFunction.measure_singleton`,
+`MeasureTheory.tendsto_integral_of_dominated_convergence`.
+
+**Checks.**
+
+- `f = g = 1_{[1, ∞)}`, `s = 0`, `t = 2`: for every `n` exactly one cell contains `1`, the sum is
+  `1`, and the limit is `Δf_1 Δg_1 = 1`.
+- `s = t`: every cell has length `0`, every term is `0`, and `(s, t]` is empty.
+
+Route:
+
+1. `f` right-continuous of bounded variation on `[s, t]` is `f₁ − f₂` with `f_i` nondecreasing
+   and right-continuous there (the variation function `u ↦ Var_{[s,u]} f` is right-continuous
+   where `f` is). Let `μ_i` be the Stieltjes measure of `f_i` on `(s, t]`, so
+   `μ_i(a, b] = f_i(b) − f_i(a)` and `μ_i{u} = f_i(u) − f_i(u−)`.
+2. Let `h_n(r) = g(t_{k+1}) − g(t_k)` for `r ∈ (t_k, t_{k+1}]`. Then the grid sum is
+   `∫ h_n dμ₁ − ∫ h_n dμ₂`.
+3. For fixed `r ∈ (s, t]` the cell `(t_k, t_{k+1}]` of `r` has `t_{k+1} ≥ r`, `t_k < r` and length
+   `(t − s)/(n + 1) → 0`, so `g(t_{k+1}) → g(r)` by right-continuity and `g(t_k) → g(r−)`:
+   `h_n(r) → Δg_r`. A càdlàg `g` is bounded on `[s, t]`, so `|h_n| ≤ 2 sup |g|`, and dominated
+   convergence gives the limit `∫ Δg dμ₁ − ∫ Δg dμ₂`.
+4. *Summability.* For jump times `u_1 < … < u_m` in `(s, t]`, choose `v_i < u_i` in
+   `(max(s, u_{i−1}), u_i)` (with `u_0 = s`); then `∑_i |f(u_i) − f(v_i)|` is at most the variation
+   `V` of `f` on `[s, t]`, and letting `v_i ↑ u_i` gives `∑_i |Δf_{u_i}| ≤ V`. A left limit at
+   `u ∈ (s, t]` is a limit of values on `(s, u)`, so `|Δg_u| ≤ 2 sup_{[s,t]} |g|`. Every finite sum
+   of `|Δf_u Δg_u|` is therefore at most `2 sup_{[s,t]} |g| · V`, and the family is summable.
+5. `Δg` vanishes off a countable set, where each `μ_i` is the sum of its atoms; so the limit is
+   `∑_u Δg_u (Δf₁_u − Δf₂_u) = ∑_u Δf_u Δg_u`, a sum of a summable family by step 4.
+
+### Dependencies
+
+§1.1 uses StableSupremumLadder §1.2 and SkorokhodSpace §1.4. §1.2 uses Mathlib only.
+
+## Layer 2: Poisson counts and independent jumps
+
+### 2.1 Unit jumps give a Poisson process
+
+**Theorem** (`exists_hasLaw_sub_poissonMeasure_of_jump_le_one`). Let `Y : ℝ≥0 → Ω → ℕ` have
+independent increments and stationary increments (`Y_{s+t} − Y_s` has the law of `Y_t`), and let
+almost every path be nondecreasing and right-continuous with jumps at most `1`. Then there is
+`r ≥ 0` such that `Y_t − Y_s` is Poisson of mean `r(t − s)` for all `s ≤ t`. (Schilling,
+Theorem 8.1, for Lévy processes through the strong Markov property. Proved here, by a binomial
+approximation instead.)
+
+*Needs:* Mathlib `ProbabilityTheory.tendsto_choose_mul_pow_of_tendsto_mul_atTop`,
+`ProbabilityTheory.HasIndepIncrements`.
+
+**Checks.**
+
+- `Y ≡ 0` satisfies the hypotheses with `r = 0`; Poisson of mean `0` is the point mass at `0`.
+- Negative control for jumps at most `1`: `Y = 2Ñ`, `Ñ` a Poisson process of rate `1`, has
+  independent stationary increments and nondecreasing right-continuous paths with jumps `2`. Then
+  `P(Y_1 = 0) = e^{−1}` forces `r = 1`, but `P(Y_1 = 1) = 0 ≠ e^{−1}`: the conclusion fails.
+
+Route:
+
+1. Stationarity at `s = t = 0` gives `Y_0 =ᵈ Y_0 − Y_0 = 0`, so `Y_0 = 0` almost surely.
+2. Let `f(t) = P(Y_t = 0)`. Paths are nondecreasing, so `{Y_{s+t} = 0}` is
+   `{Y_s = 0} ∩ {Y_{s+t} − Y_s = 0}` almost surely; the two increments `Y_s − Y_0` and
+   `Y_{s+t} − Y_s` are independent and the second has the law of `Y_t`, so `f(s + t) = f(s) f(t)`.
+   Also `f(0) = 1` and `f` is nonincreasing.
+3. Right-continuity of the `ℕ`-valued paths at `0` gives `Y_h = 0` for small `h` almost surely, so
+   `f(h) → 1` as `h → 0` by dominated convergence. If `f(t) = 0`, then `f(t/2^m)^{2^m} = 0` for
+   every `m`, against `f(t/2^m) → 1`. So `f > 0`, `−log f` is additive and nondecreasing, hence
+   equal to `q ↦ q(−log f(1))` on rationals and, by monotonicity, `f(t) = e^{−rt}` with
+   `r = −log f(1) ≥ 0`.
+4. Fix `t > 0` and `n ≥ 1`. The increments `D_k = Y_{(k+1)t/n} − Y_{kt/n}`, `k < n`, are
+   independent with the law of `Y_{t/n}`, so `K_n = #{k : D_k ≥ 1}` is binomial with parameters
+   `n` and `p_n = 1 − e^{−rt/n}`, and `n p_n → rt`.
+5. On almost every path the jump times in `(0, t]` are finitely many, `0 < τ_1 < … < τ_m ≤ t`,
+   each of size `1`, and `Y_b − Y_a` counts those in `(a, b]`. Once `t/n` is below the smallest
+   gap and below `τ_1`, each cell holds at most one jump time, so `D_k ∈ {0, 1}` and
+   `K_n = Y_t`. Hence `P(K_n = j) → P(Y_t = j)` by dominated convergence, and by Mathlib's Poisson
+   limit `P(Y_t = j) = e^{−rt}(rt)^j/j!`. For `s ≤ t`, stationarity gives
+   `Y_t − Y_s =ᵈ Y_{t−s}`.
+
+### 2.2 Jumps in a set bounded away from 0 split off independently
+
+**Theorem** (`indepFun_restrict_levyJumpMeasure`). Let `X` be a Lévy process every path of which
+is càdlàg, `N` its jump measure, and `U` a Borel set with `|r| ≥ ε` on `U` for some `ε > 0`. Let
+`J^U_t = ∫_{(0,t] × U} r N(ds, dr)`, the sum of the jumps in `U` up to time `t`. Then `X − J^U`
+is a Lévy process, and its path is independent of the restriction of `N` to `ℝ≥0 × U`.
+(Schilling, Theorem 9.9, with the exponential martingales of Lemma 9.8; Bretagnolle,
+Theorem 2.1, for the vanishing covariation, and Corollary 3.8 and the paragraph after it.)
+
+*Needs:* §1.1, §1.2, §2.1; Tau Ceti `TauCeti.IsLevyProcessInLaw.charFun_map_ne_zero`,
+`TauCeti.IsLevyProcessInLaw.charFun_map_eq_cexp_mul_distLog`,
+`TauCeti.IsLevyProcessInLaw.map_path_eq`; Mathlib `ProbabilityTheory.iIndepFun_iff_charFun_pi`,
+`ProbabilityTheory.IndepSets.indep`.
+
+**Checks.**
+
+- `X` a Poisson process of rate `λ`, `U = {1}`: `J^U = X`, `X − J^U = 0`, which is independent of
+  everything.
+- `X` a Brownian motion: `N = 0`, `J^U = 0`, and the statement is that `X` is a Lévy process.
+
+Route:
+
+1. *Windows.* Along every path, the jumps in `(a, b]` and their sum are functions of the window
+   path `u ↦ X_{a+u} − X_a`, `u ≤ b − a`, measurable by §1.1 (applied to the window process) and
+   by the measurability of integrals against a measurable family of measures. Windows over
+   disjoint intervals are independent (independent increments and a π–λ argument over finitely
+   many times), and the window path has the law of the initial piece of `X`
+   (`TauCeti.IsLevyProcessInLaw.map_path_eq`). So `Y = X − J^U` and `J = J^U` have independent and
+   stationary increments, also jointly: the pair `(Y, J)` has independent stationary increments.
+2. *Lévy.* `Y_0 = X_0` and `J_0 = 0`; a càdlàg path has no jump of size `≥ ε` on some `(0, h]`,
+   so `P(J_t ≠ 0) → 0` as `t → 0`, and continuity in probability follows from that of `X`;
+   every path of `Y` and `J` is càdlàg. Both are Lévy processes.
+3. *Counts.* The number of jumps of `J` in `(0, t]` satisfies the hypotheses of §2.1, so it is
+   Poisson and has finite mean.
+4. *One time.* For real `u, v`, the characteristic functions `φ_s(u) = E e^{iuY_s}` and
+   `χ_s(v) = E e^{ivJ_s}` are nonzero and of the form `exp(s ℓ)`
+   (`TauCeti.IsLevyProcessInLaw.charFun_map_ne_zero`, `charFun_map_eq_cexp_mul_distLog`). So
+   `C_s = e^{iuY_s}/φ_s(u)` and `D_s = e^{ivJ_s}/χ_s(v)` are bounded martingales on `[0, t]` for
+   the natural filtration of `X`. Telescoping over the grid `t_k = kt/(n + 1)` and the martingale
+   property give `E[C_t D_t] − 1 = E ∑_k (C_{t_{k+1}} − C_{t_k})(D_{t_{k+1}} − D_{t_k})`.
+5. `D` has bounded variation on `[0, t]`: `s ↦ 1/χ_s(v)` is smooth and `e^{ivJ_s}` is a step
+   function with at most as many steps as jumps of `J` (a jump `j` with `vj ∈ 2πℤ` leaves it
+   unchanged). By §1.2 (real and imaginary parts) the grid sums
+   tend to `∑_s ΔC_s ΔD_s`, which is `0`: a jump of `X` in `U` is a jump of `J` and not of `Y`,
+   and a jump of `X` off `U` is a jump of `Y` and not of `J`. The grid sums are bounded by
+   `2 sup |C| · Var D ≤ c(1 + number of jumps of J in (0, t])`, integrable by step 3; dominated
+   convergence gives `E e^{iuY_t + ivJ_t} = E e^{iuY_t} E e^{ivJ_t}`.
+6. *Finite times.* For `t_0 = 0 < t_1 < … < t_k`, step 1 factors
+   `E exp(i ∑_j (u_j ΔY_j + v_j ΔJ_j))` over `j` (`ΔY_j`, `ΔJ_j` the increments over
+   `(t_{j−1}, t_j]`), step 5 (with stationarity) factors each factor, and step 1 reassembles: the
+   finite-dimensional laws of `(Y, J)` are products (`ProbabilityTheory.iIndepFun_iff_charFun_pi`).
+   Cylinder sets form π-systems, so the paths of `Y` and `J` are independent
+   (`ProbabilityTheory.IndepSets.indep`).
+7. The restriction of `N` to `ℝ≥0 × U` is the jump measure of the path of `J`, a measurable
+   function of that path by §1.1.
+
+### Dependencies
+
+§2.1 uses Mathlib only. §2.2 uses §§1.1–1.2 and §2.1.
+
+## Layer 3: the Poisson random measure of jumps and the compensated sum
+
+### 3.1 The jumps form a Poisson random measure
+
+**Theorem** (`isPoissonRandomMeasure_levyJumpMeasure`). Let `X` be a Lévy process every path of
+which is càdlàg, with triplet `(b, σ², ν)`. Its jump measure is a Poisson random measure on
+`ℝ≥0 × ℝ` with intensity `ds ⊗ ν(dr)`, in the library's sense: measurable, with independent
+Poisson counts on disjoint sets of finite intensity and almost surely infinite counts on sets of
+infinite intensity. (Schilling, Lemma 9.4 and Corollary 9.10; Bretagnolle, Corollary 3.8.
+The extension from rectangles to all sets is proved here.)
+
+*Needs:* §1.1, §2.1, §2.2; StableSupremumLadder §1.2; SkorokhodSpace §1.4; Tau Ceti
+`TauCeti.Cadlag.finite_setOf_jumpSize_gt`,
+`TauCeti.Probability.isPoissonRandomMeasure_of_laplaceFunctional`.
+
+**Checks.**
+
+- `X` a Poisson process of rate `λ`: `ν = λδ_1` and the jump measure is the set of points
+  `(τ_i, 1)` at the arrival times, a Poisson random measure of intensity `λ ds ⊗ δ_1`.
+- `X ≡ 0`: the only triplet is `(0, 0, 0)` and the jump measure is `0`, the Poisson random
+  measure of intensity `0`.
+
+Route:
+
+1. `ν` is σ-finite: `ν{0} = 0` and `ν{|x| > 1/m} ≤ max(1, m²) ∫ min(1, x²) dν < ∞`.
+2. For Borel `B` with `|r| > ε` on `B`, the count `t ↦ N((0, t] × B)` satisfies the hypotheses of
+   §2.1 (finitely many jumps of size `> ε` on bounded intervals,
+   `TauCeti.Cadlag.finite_setOf_jumpSize_gt`; distinct jump times; independent stationary
+   increments by the window argument of §2.2, step 1), so it is Poisson with some rate `r_B`.
+   The compensation formula is stated on SkorokhodSpace's path space; it applies to the law `Q`
+   there of the path of `X` (measurable as in the route of §1.1), under which the coordinate
+   process is a Lévy process whose time-`1` law has the triplet `(b, σ², ν)`: the supplier's
+   Lévy processes and triplets have the same fields as the library's, and each field depends only
+   on the finite-dimensional laws, the measurability of the coordinates (SkorokhodSpace §1.4) and
+   the càdlàg paths. By the route of §1.1 the jump measure of `X` at `ω` is the supplier's
+   `jumpPointMeasure` of that path. The compensation formula (StableSupremumLadder §1.2,
+   `lintegral_jumpPointMeasure`, with `G(s, x, r) = 1_{(0,1]}(s) 1_B(r)`, the path stopped
+   before `s` playing no role) gives
+   `E N((0, 1] × B) = ν(B)`, so `r_B = ν(B)`. The same formula with `G = 1_A(s, r)` gives
+   `E N(A) = Λ(A)` for every measurable `A`, where `Λ = ds ⊗ ν`.
+3. For disjoint `B_1, …, B_m` bounded away from `0`: §2.2 with `U = B_1` makes `N` restricted to
+   `ℝ≥0 × B_1` independent of the path of `X − J^{B_1}`, whose jump measure is `N` restricted to
+   the complement; applying §2.2 to the Lévy process `X − J^{B_1}` with `U = B_2`, and so on,
+   makes the restrictions to `ℝ≥0 × B_j` independent.
+4. For `f = ∑ c_{ij} 1_{I_i × B_j}` with `c_{ij} ≥ 0`, disjoint intervals `I_i = (a_i, b_i]` and
+   disjoint `B_j` bounded away from `0`, steps 2 and 3 give
+   `E e^{−∫ f dN} = ∏ exp(−|I_i| ν(B_j)(1 − e^{−c_{ij}})) = exp(−∫ (1 − e^{−f}) dΛ)`.
+5. For bounded measurable `f ≥ 0` vanishing off `K = [0, T] × {|r| > ε}`, where `Λ(K) < ∞`, take
+   functions `f_n ≥ 0` of the form in step 4, vanishing off `K`, with `f_n → f` in `L¹(Λ)`
+   (rectangles form a semiring generating the product σ-algebra). By step 2,
+   `E|∫ f_n dN − ∫ f dN| ≤ ∫ |f_n − f| dΛ → 0`; with `|e^{−x} − e^{−y}| ≤ |x − y|` on `x, y ≥ 0`,
+   both sides of step 4 pass to the limit.
+6. For measurable `f : ℝ≥0 × ℝ → [0, ∞]`, `f_k = min(f, k) 1_{[0,k] × {|r| > 1/k}}` increases to
+   `f 1_{r ≠ 0}`, and `N` and `Λ` give no mass to `ℝ≥0 × {0}` (jumps are nonzero, `ν{0} = 0`).
+   Monotone convergence on both sides gives the Laplace functional of a Poisson random measure of
+   intensity `Λ` for every `f`, and `N` is measurable by §1.1; conclude with
+   `TauCeti.Probability.isPoissonRandomMeasure_of_laplaceFunctional`.
+
+### 3.2 The compensated sum converges uniformly on bounded time intervals
+
+**Theorem** (`ae_tendstoUniformlyOn_compensatedShellSum`). Let `N` be a Poisson random measure on
+`ℝ≥0 × ℝ` with intensity `ds ⊗ ν`, `ν` s-finite with `∫_{|r| ≤ 1} r² dν < ∞`. Almost surely, the
+shell sums `M^n` (`compensatedShellSum`) converge to `M` (`compensatedSmallJumps`) uniformly on
+every `[0, T₀]`, and `M` has càdlàg paths. (Schilling, the proof of Theorem 9.12, steps 2 and 3,
+for the jump measure of a Lévy process. Proved here for any Poisson random measure.)
+
+*Needs:* ShotNoiseAndCampbellTheorem §1.6, §1.7; Tau Ceti
+`TauCeti.Probability.IsPoissonRandomMeasure.iIndepFun_restrict`,
+`MeasureTheory.Martingale.integral_sq_partialSups_norm_le`.
+
+**Checks.**
+
+- `ν = 0`: almost surely `N = 0`, every shell sum is `0` and so is `M`. The qualifier is needed.
+  Let `Ω = {ω₀, ω₁}` with `P{ω₁} = 1`, `N(ω₁) = 0` and `N(ω₀) = ∑_{k ≥ 1} δ_{(1, 1/k)}`; this is a
+  Poisson random measure of intensity `0`, and `M^n_1(ω₀) = ∑_{k ≤ n} 1/k → ∞`, so `M_1(ω₀) = 0`
+  by the convention for a divergent limit, while `M^n_1(ω₀) ≠ 0` for `n ≥ 1`.
+- `ν = δ_1` (a Poisson random measure of rate `1` with marks `1`): `S_0` is empty and `M^0 = 0`;
+  for `n ≥ 1`, `1 ∈ S_n`, the shell sum is almost surely `N((0, t] × ℝ) − t`, and so is `M_t`,
+  the compensated Poisson process.
+
+Route:
+
+1. `ν(S_n) ≤ (n + 1)² ∫_{S_n} r² dν < ∞`, so `r 1_{(0,t] × S_n}` lies in `L¹(Λ) ∩ L²(Λ)` for
+   `Λ = ds ⊗ ν`. ShotNoiseAndCampbellTheorem §1.6 and §1.7 give `E M^n_t = 0` and
+   `E(M^n_t − M^m_t)² = t ∫_{S_n ∖ S_m} r² dν` for `m ≤ n`.
+2. In `t`: the increment of `M^n` over `(s, t]` is a function of `N` restricted to
+   `(s, t] × ℝ`, independent of `N` restricted to `[0, s] × ℝ`
+   (`TauCeti.Probability.IsPoissonRandomMeasure.iIndepFun_restrict`), with mean `0`; so `M^n` is
+   a martingale. In `n`: for a finite set of times `F ⊂ [0, T₀]`, the vector `(M^n_t)_{t ∈ F}`
+   gains the independent mean-zero term from the marks in `S_{n+1} ∖ S_n`; so it is a martingale
+   in `n` with values in `ℓ^∞(F)`.
+3. Doob's `L²` inequality (`MeasureTheory.Martingale.integral_sq_partialSups_norm_le`), first in
+   `n` and then in `t`, gives
+   `E max_{n_k ≤ n ≤ n_{k+1}} max_{t ∈ F} |M^n_t − M^{n_k}_t|² ≤ 16 T₀ ε_k`, with
+   `ε_k = ∫_{0 < |r| ≤ 1/(n_k + 1)} r² dν`. Almost surely every `M^n` has càdlàg paths on
+   `[0, T₀]`: `N((0, T₀] × S_n)` is almost surely finite, being Poisson of mean `T₀ ν(S_n)`, and
+   `|r| ≤ 1` on `S_n`, so `t ↦ ∫_{(0,t] × S_n} r dN` is càdlàg by dominated convergence, and the
+   compensator is linear. Letting `F` increase to the dyadic times and `T₀` then gives the same
+   bound for the supremum over `[0, T₀]` by monotone convergence.
+4. `ε_k → 0` by dominated convergence; choose `n_k` with `ε_k ≤ 8^{−k}`. Chebyshev's inequality
+   bounds the probability that the maximum exceeds `2^{−k}` by `16 T₀ 2^{−k}`, and Borel–Cantelli
+   makes `(M^n)` almost surely uniformly Cauchy on `[0, T₀]`, for each `T₀ ∈ ℕ`. The limit is the
+   value of the limit in the definition of `M`.
+5. A uniform limit of càdlàg functions is càdlàg: right limits and left limits pass to the limit
+   by the `ε/3` argument.
+
+### 3.3 The compensated sum is a Lévy process
+
+**Theorem** (`isLevyProcess_compensatedSmallJumps`). Under the hypotheses of §3.2, `M` is a Lévy
+process with `E e^{iuM_t} = exp(t ∫_{|r| ≤ 1} (e^{iur} − 1 − iur) ν(dr))`, `M_t` is square
+integrable and `E M_t² = t ∫_{|r| ≤ 1} r² dν`. (Schilling, Corollaries 9.10 and 9.11 and the
+proof of Theorem 9.12. Proved here.)
+
+*Needs:* §3.2; ShotNoiseAndCampbellTheorem §1.5, §1.7; Tau Ceti
+`TauCeti.Probability.IsPoissonRandomMeasure.iIndepFun_restrict`,
+`TauCeti.Probability.IsPoissonRandomMeasure.map`,
+`TauCeti.Probability.IsPoissonRandomMeasure.restrict`,
+`TauCeti.Probability.IsPoissonRandomMeasure.identDistrib`; Mathlib
+`MeasureTheory.StronglyMeasurable.limUnder`,
+`MeasureTheory.StronglyMeasurable.measurableSet_exists_tendsto`.
+
+**Checks.**
+
+- `ν = δ_1`: `E e^{iuM_t} = exp(t(e^{iu} − 1 − iu))`, the characteristic function of `Ñ_t − t`
+  for `Ñ_t` Poisson of mean `t`, and `E M_t² = t`.
+- Mass of `ν` at `0` does not matter: the integrands vanish at `r = 0`.
+
+Route:
+
+1. Each `M^n_t` is measurable (an integral against the measurable `N`), so the set of outcomes
+   where `(M^n_t)_n` converges is measurable
+   (`MeasureTheory.StronglyMeasurable.measurableSet_exists_tendsto`), the limit is measurable
+   (`MeasureTheory.StronglyMeasurable.limUnder`), and so is `M_t`, the limit times the indicator of
+   that set; `M_0 = 0` since `(0, 0]` is empty.
+2. Increments over disjoint intervals are almost sure limits of functions of the restrictions of
+   `N` to disjoint time strips, independent by
+   `TauCeti.Probability.IsPoissonRandomMeasure.iIndepFun_restrict`; independence passes to almost
+   sure limits through characteristic functions. The shift `(s, t] → (0, t − s]` carries the
+   restriction of `N` to a Poisson random measure of the shifted intensity
+   (`IsPoissonRandomMeasure.restrict`, `IsPoissonRandomMeasure.map`, translation invariance of
+   Lebesgue measure), and Poisson random measures of equal intensity have equal laws, with no
+   σ-finiteness asked of the intensity (`TauCeti.Probability.IsPoissonRandomMeasure.identDistrib`):
+   the increments are stationary.
+3. ShotNoiseAndCampbellTheorem §1.5 with `f = u r 1_{(0,t] × S_n}` gives
+   `E e^{iuM^n_t} = exp(t ∫_{S_n} (e^{iur} − 1 − iur) dν)`; `|e^{iur} − 1 − iur| ≤ u²r²/2` and
+   dominated convergence give the limit, and almost sure convergence gives the left side.
+4. By §3.2, step 1, `(M^n_t)_n` is Cauchy in `L²`; its `L²` limit is the almost sure limit `M_t`,
+   and `E M_t² = lim t ∫_{S_n} r² dν = t ∫_{|r| ≤ 1} r² dν`. Continuity in probability follows
+   from `E(M_t − M_s)² = |t − s| ∫_{|r| ≤ 1} r² dν`; càdlàg paths from §3.2.
+
+### Dependencies
+
+§3.1 uses §1.1, §§2.1–2.2, StableSupremumLadder §1.2 and SkorokhodSpace §1.4. §3.2 uses
+ShotNoiseAndCampbellTheorem §1.6 and §1.7. §3.3 uses §3.2 and ShotNoiseAndCampbellTheorem §1.5
+and §1.7.
+
+## Layer 4: the decomposition
+
+### 4.1 The Lévy–Itô decomposition
+
+**Theorem** (`levyIto`). Let `X` be a Lévy process every path of which is càdlàg, with triplet
+`(b, σ², ν)`, and `G = X − M − L` its Gaussian part (`levyGaussianPart`). Then `G` is a Lévy
+process with almost surely continuous paths, `G_t ∼ N(bt, σ²t)` for every `t`, the path of `G` is
+independent of the jump measure of `X`, and for `σ² > 0`, `((G_t − bt)/σ)_t` is a standard
+Brownian motion (Mathlib's `ProbabilityTheory.IsBrownianReal`). (Schilling, Theorem 9.12, with the
+split at `|r| < 1`; Bretagnolle, Theorem 3.12. Here the split is at `|r| ≤ 1`.)
+
+*Needs:* §2.2, §§3.1–3.3; LevyProcesses §1.2, §2.2; ShotNoiseAndCampbellTheorem §1.5; Tau Ceti
+`TauCeti.Probability.IsPoissonRandomMeasure.iIndepFun_restrict`; Mathlib
+`MeasureTheory.Measure.ext_of_charFun`, `ProbabilityTheory.IndepSets.indep`.
+
+**Checks.**
+
+- The convention. `X` a Poisson process of rate `1`: `ψ(u) = e^{iu} − 1 = ibu + (e^{iu} − 1 − iu)`
+  forces the triplet `(1, 0, δ_1)`. The jump `1` is a small jump, so `M_t = X_t − t`, `L = 0`
+  and `G_t = t = bt`, as the theorem says. Splitting at `|r| < 1` instead would give `M = 0`,
+  `L = X` and `G = 0 ≠ bt`.
+- `X` a Brownian motion with drift `b` and variance `σ²`: `ν = 0`, `M = L = 0` and `G = X`.
+- `X ≡ 0`: the triplet is `(0, 0, 0)` and `G = 0 ∼ N(0, 0)`.
+
+Route:
+
+1. By §3.1, `N` is a Poisson random measure of intensity `ds ⊗ ν`, and
+   `∫_{|r| ≤ 1} r² dν ≤ ∫ min(1, r²) dν < ∞`, so §§3.2–3.3 apply to `M`. Let
+   `G^n = X − M^n − L`.
+2. *Continuity.* On every path, `M^n` jumps exactly at the jumps of `X` in `S_n`, with the same
+   sizes, and `L` at the jumps of size larger than `1`; so `G^n` has jumps of size at most
+   `1/(n + 1)`.
+   Almost surely `G^n → G` uniformly on every `[0, T₀]` (§3.2), so `|ΔG_s| = lim |ΔG^n_s| = 0`, and
+   a càdlàg path without jumps is continuous.
+3. *Lévy.* As in §2.2, step 1, the increments of `G` are almost surely functions of the window
+   paths of `X`: independent and stationary; `G_0 = 0` almost surely; continuity in probability
+   from that of `X`, `M` and `L`.
+4. *Independence.* `G^n` differs from `X − J^{U_n}`, `U_n = {|r| > 1/(n + 1)}`, by the
+   deterministic `t ∫_{S_n} r dν`, so §2.2 makes `G^n` independent of `N` restricted to
+   `ℝ≥0 × U_m` for `m ≤ n`. Characteristic functions of finite-dimensional vectors pass this to
+   `G`. The σ-algebras of the restrictions to `ℝ≥0 × U_m` increase with `m` and their union
+   generates that of `N`, since `N(A) = lim_m N(A ∩ (ℝ≥0 × U_m))`; cylinder sets generate the
+   σ-algebra of paths; `ProbabilityTheory.IndepSets.indep` concludes.
+5. *Law.* LevyProcesses §1.2 gives `E e^{iuX_t} = exp(tψ(u))`. `G_t` is independent of `(M_t, L_t)`
+   (step 4) and `M_t` of `L_t` (disjoint marks), so `E e^{iuX_t}` is the product of the three
+   characteristic functions. §3.3 gives that of `M_t`, ShotNoiseAndCampbellTheorem §1.5 that of
+   `L_t`, `exp(t ∫_{|r| > 1} (e^{iur} − 1) dν)`; both are nonzero, and dividing leaves
+   `exp(ibtu − σ²tu²/2)`, the characteristic function of `N(bt, σ²t)`
+   (`MeasureTheory.Measure.ext_of_charFun`).
+6. *Brownian motion.* `G` is a Lévy process with triplet `(b, σ², 0)`; for `σ² > 0`,
+   LevyProcesses §2.2 makes `((G_t − bt)/σ)_t` a standard Brownian motion.
+
+### 4.2 A Lévy process from a triplet
+
+**Theorem** (`isLevyProcess_drift_add_brownian_add_jumps`). Let `(b, σ², ν)` be a triplet, `N` a
+Poisson random measure of intensity `ds ⊗ ν`, and `B` a standard Brownian motion with measurable
+coordinates whose path is independent of `N`. Then `Y_t = bt + σB_t + M_t + L_t` is a Lévy
+process and `(b, σ², ν)` is a triplet of `Y_1`. (Schilling, Theorem 7.5, which builds such a
+process piece by piece. Proved here.)
+
+*Needs:* §§3.2–3.3; ShotNoiseAndCampbellTheorem §1.4, §1.5; Tau Ceti
+`TauCeti.Probability.IsPoissonRandomMeasure.iIndepFun_restrict`.
+
+**Checks.**
+
+- `ν = 0`, `σ² = 1`, `b = 0`: `Y = B`, a Lévy process with triplet `(0, 1, 0)`.
+- `ν = δ_1`, `σ² = 0`, `b = 1`: `M_t = N((0, t] × ℝ) − t`, `L = 0`, and `Y_t = N((0, t] × ℝ)`, the
+  Poisson process of rate `1`.
+
+Route:
+
+1. Coordinates are measurable (the hypothesis on `B`, §3.3, and integrals against `N`);
+   `Y_0 = 0` almost surely since `B_0 ∼ N(0, 0)`.
+2. Increments of `Y` over disjoint intervals combine the increments of `B` (independent, and
+   independent of `N`) with functions of the restrictions of `N` to disjoint time strips
+   (`TauCeti.Probability.IsPoissonRandomMeasure.iIndepFun_restrict`); stationarity holds for each
+   part (§3.3, step 2, for `N`). Continuity in probability holds for each summand.
+3. Paths are almost surely càdlàg: `B` is continuous, `M` by §3.2, and `L` as follows. For
+   `T ∈ ℕ` let `f_T(s, r) = |r| 1_{(0,T]}(s) 1{|r| > 1}`. Then `min(f_T, 1) = 1_{(0,T] × {|r| > 1}}`
+   and `∫ min(f_T, 1) d(ds ⊗ ν) = T ν{|r| > 1} ≤ T ∫ min(1, r²) dν < ∞`, so by
+   ShotNoiseAndCampbellTheorem §1.4 `f_T` is almost surely integrable against `N`, for all `T ∈ ℕ`
+   at once. On that event `r 1_{(0,t]}(s) 1{|r| > 1}` is dominated by `f_T` for `t ≤ T`, and
+   dominated convergence makes `t ↦ L_t` right-continuous with left limits.
+4. `E e^{iuY_1} = e^{ibu} e^{−σ²u²/2} E e^{iuM_1} E e^{iuL_1}` (independence of `B` and `N`, and
+   of the disjoint marks), which is `exp ψ(u)` by §3.3 and ShotNoiseAndCampbellTheorem §1.5.
+
+### Dependencies
+
+§4.1 uses §2.2, §§3.1–3.3, LevyProcesses §1.2 and §2.2, and ShotNoiseAndCampbellTheorem §1.5.
+§4.2 uses §§3.2–3.3 and ShotNoiseAndCampbellTheorem §§1.4–1.5.
+
+## Layer 5: paths of finite variation
+
+### 5.1 Drift plus jumps
+
+**Theorem** (`ae_eq_drift_add_jumps`). Let `X` be a Lévy process every path of which is càdlàg,
+with triplet `(b, 0, ν)` and `∫ min(1, |x|) dν < ∞`, and `N` its jump measure. Almost surely,
+for every `t`, `r` is integrable against `N` on `(0, t] × ℝ` (the jumps up to time `t` are
+absolutely summable) and `X_t = (b − ∫_{|x| ≤ 1} x dν) t + ∫_{(0,t] × ℝ} r N(ds, dr)`.
+(Proved here.)
+
+*Needs:* §3.1, §4.1; ShotNoiseAndCampbellTheorem §1.4; Tau Ceti
+`TauCeti.Cadlag.finite_setOf_jumpSize_gt`.
+
+**Checks.**
+
+- `X` a Poisson process of rate `1`, triplet `(1, 0, δ_1)`: the drift is `1 − 1 = 0` and
+  `X_t = N((0, t] × ℝ)`, the number of jumps.
+- `X_t = ct`: `ν = 0`, `b = c`, and the jump integral is `0`.
+
+Route:
+
+1. `N` is a Poisson random measure of intensity `ds ⊗ ν` (§3.1). For `T ∈ ℕ` let
+   `f_T(s, r) = |r| 1_{(0,T]}(s) 1{|r| ≤ 1}`. Then `min(f_T, 1) = f_T` and
+   `∫ min(f_T, 1) d(ds ⊗ ν) = T ∫_{|r| ≤ 1} |r| dν ≤ T ∫ min(1, |x|) dν < ∞` by the hypothesis on
+   `ν`, so by ShotNoiseAndCampbellTheorem §1.4 `f_T` is almost surely integrable against `N`.
+   Almost surely, for every `T ∈ ℕ`, the sum of the jumps of size at most `1` on `(0, T]` is
+   therefore absolutely convergent; a càdlàg path has finitely many jumps of size larger than `1` on
+   `[0, T]` (`TauCeti.Cadlag.finite_setOf_jumpSize_gt`), so `r` is integrable against `N` on
+   `(0, t] × ℝ` for all `t ≤ T`. By dominated convergence
+   `M_t = ∫_{(0,t] × {|r| ≤ 1}} r dN − t ∫_{|r| ≤ 1} r dν` for all `t ≤ T`.
+2. By §4.1, `G_t ∼ N(bt, 0)`, the point mass at `bt`, so `G_t = bt` almost surely for every
+   rational `t`, and for all `t` at once by continuity of `G`. Then
+   `X_t = G_t + M_t + L_t` is the stated formula.
+
+### 5.2 Paths of finite variation
+
+**Theorem** (`ae_boundedVariationOn_iff`). Let `X` be a Lévy process every path of which is
+càdlàg, with triplet `(b, σ², ν)`. Almost every path has bounded variation on every `[0, t]` iff
+`σ² = 0` and `∫ min(1, |x|) dν < ∞`. (Proved here.)
+
+*Needs:* §3.1, §4.1, §5.1; ShotNoiseAndCampbellTheorem §1.4; Tau Ceti
+`ProbabilityTheory.IsBrownianReal.tendstoInMeasure_quadraticSum_add_of_boundedVariationOn`.
+
+**Checks.**
+
+- A Gamma subordinator, `ν(dx) = x^{−1} e^{−x} 1{x > 0} dx`, `σ² = 0`: `∫ min(1, x) dν < ∞`, and
+  its paths are nondecreasing, so of bounded variation.
+- Negative control for `σ² = 0`: Brownian motion has `ν = 0` but `σ² = 1`, and its paths have
+  unbounded variation.
+- Negative control for `∫ min(1, |x|) dν < ∞`: the symmetric `1`-stable (Cauchy) process,
+  `ν(dx) = |x|^{−2} dx/π`, has `σ² = 0` and `∫ min(1, |x|) dν = ∞`, and its paths have unbounded
+  variation.
+
+Route:
+
+1. (`⇐`) By §5.1, almost every path is a linear term plus an absolutely convergent sum of jumps,
+   of variation at most `|b − ∫_{|x| ≤ 1} x dν| t + ∑_{s ≤ t} |ΔX_s|` on `[0, t]`.
+2. (`⇒`) On a path of bounded variation on `[0, 1]`, `∑_{s ≤ 1} |ΔX_s|` is at most the
+   variation, so `|r|` is integrable on `(0, 1] × ℝ` for `N(ω)`, almost surely. The dichotomy of
+   ShotNoiseAndCampbellTheorem §1.4 for the Poisson random measure `N` of §3.1 and
+   `f = |r| 1_{(0,1]}(s)` forces
+   `∫ min(1, |x|) dν < ∞`.
+3. Step 1 of §5.1 does not use `σ² = 0`: with it,
+   `G_t = X_t − ∫_{(0,t] × ℝ} r dN + t ∫_{|r| ≤ 1} r dν`, so almost every path of `G` is
+   continuous and of bounded variation on `[0, 1]`. If `σ² > 0`, `W = (G − bt)/σ` is a Brownian
+   motion (§4.1) with the same property. Tau Ceti's quadratic-variation theorem with `A = 0` makes
+   the quadratic sums of `W` over `[0, 1]` tend to `1` in measure, while for a continuous path
+   of bounded variation they are at most the largest increment times the variation, which tends
+   to `0`. So `σ² = 0`.
+
+### 5.3 Compound Poisson processes
+
+**Theorem** (`ae_eq_jumps_iff`). Let `X` be a Lévy process every path of which is càdlàg, with
+triplet `(b, σ², ν)` and jump measure `N`. Almost surely, for every `t`, `N([0, t] × ℝ) < ∞` and
+`X_t = ∫_{(0,t] × ℝ} r N(ds, dr)`, iff `σ² = 0`, `ν` is finite and `b = ∫_{|x| ≤ 1} x dν`.
+(Proved here.)
+
+*Needs:* §3.1, §5.1, §5.2.
+
+**Checks.**
+
+- `X` a Poisson process of rate `1`, triplet `(1, 0, δ_1)`: `b = 1 = ∫_{|x| ≤ 1} x δ_1(dx)`.
+- Negative control for the drift: `X_t = P_t + t`, `P` a Poisson process of rate `1`, has triplet
+  `(2, 0, δ_1)` and finitely many jumps on bounded intervals; its jump integral at time `t` is
+  `P_t`, and `X_t − P_t = t ≠ 0` for `t > 0`; and `b = 2 ≠ 1`.
+
+Route:
+
+1. (`⇐`) `∫ min(1, |x|) dν ≤ ν(ℝ) < ∞` and the drift in §5.1 is `0`, so `X_t` is the jump
+   integral for all `t`, almost surely. `N([0, t] × ℝ) = N((0, t] × ℝ)` (no jump at `0`) is
+   Poisson of mean `t ν(ℝ)` by §3.1, hence finite; for all `t` at once by monotonicity in `t` and
+   integer `t`.
+2. (`⇒`) Almost every path is a finite sum of jumps on each `[0, t]`, so of bounded variation, and
+   §5.2 gives `σ² = 0` and `∫ min(1, |x|) dν < ∞`. If `ν(ℝ) = ∞`, then `(0, 1] × ℝ` has infinite
+   intensity and `N((0, 1] × ℝ) = ∞` almost surely by §3.1, against the hypothesis. Comparing
+   with §5.1 at `t = 1` gives `b − ∫_{|x| ≤ 1} x dν = 0`.
+
+### Dependencies
+
+§5.1 uses §3.1, §4.1 and ShotNoiseAndCampbellTheorem §1.4. §5.2 uses §3.1, §4.1, §5.1 and
+ShotNoiseAndCampbellTheorem §1.4. §5.3 uses §3.1 and §§5.1–5.2.
+
+## Scope and ownership
+
+Owned here: the jump measure of a process (`levyJumpMeasure`), the shell sums, the compensated
+small-jump sum and the large-jump sum, the Gaussian part, the pathwise covariation lemma, the
+unit-jump characterisation of Poisson processes, the splitting of jumps in a set bounded away
+from `0`, the Poisson random measure of jumps, the Lévy–Itô decomposition, one synthesis corollary,
+and the finite-variation and compound Poisson criteria. Real-valued processes only: the library's
+Lévy processes take real values; the sources treat `ℝ^d`.
+
+Stated elsewhere and used here: the jump measure of a path, its measurability and the compensation
+formula (StableSupremumLadder §1.2; `jumpPointMeasure` is copied verbatim); the Borel σ-algebra of
+the Skorokhod space (SkorokhodSpace §1.4); the law at time `t` and the Brownian criterion
+(LevyProcesses §1.2, §2.2); integrals against Poisson random measures (ShotNoiseAndCampbellTheorem
+§§1.4–1.7). Not treated here: existence and uniqueness of Lévy laws on the path space
+(SkorokhodSpace §4.4), the strong Markov property (LevyProcesses §5.1), subordinators and their
+Laplace exponent (LevyProcesses §§3.1–3.2), and the characterisation of Poisson processes by
+small-time rates (MarkovChainsAndRenewal §7.2, for positive rates; the library has it as
+`ProbabilityTheory.HasIndepIncrements.hasLaw_sub_poissonMeasure_iff_stationary_small_time`, rate
+`0` included). §2.1 differs from both: it assumes jumps of size at most `1` instead of small-time
+rates.
+
+Consumers. StableHeightProcess §1.3, route step 1, uses that a subordinator `J` without drift is
+the sum of its jumps and works around it: "The exponent of `J` alone does not give this (that is
+Lévy–Itô, which no supplier states)". §5.1 gives it. StableSupremumLadder §1.2 proves its
+compensation formula "without the Lévy–Itô decomposition, which no supplier states"; the
+dependency here is one way, from that section to this roadmap.
+
+Prior formalization. google-deepmind/formal-papers (Apache-2.0): `PaperLib`
+defines a predicate `ProbabilityTheory.IsLevyItoDecomposition` (time `ℝ`, split at `|x| < 1`;
+the Poisson random measure is not tied to the jumps of `X` and independence is not required) and
+proves `isLevyProcess_fvPrmProcess` (a finite-variation process built from a Poisson random
+measure is a Lévy process) and, in `JumpThinning.lean`, the law of the jumps above a positive
+threshold at a fixed time; it has no theorem that the jumps of a Lévy process form a Poisson
+random measure. google-deepmind/formal-papers-2024 (Apache-2.0), arXiv 2410.18614,
+`SmallJumpProcess.lean`: for the canonical Poisson random measure on `ℝ × ℝ^d` whose Lévy measure
+lives in the unit ball with dyadic shell bounds `∫_{shell k} |x|² dν ≤ C 2^{−kδ}`, the compensated
+small-jump path is càdlàg with independent increments, the expected characteristic exponent and
+second moment (compare §§3.2–3.3, which take any Poisson random measure and only
+`∫_{|r| ≤ 1} r² dν < ∞`); `LevyItoSplitting.lean` treats the synthesis direction in that setting.
+slink/LeanLevy (MIT), `LevyJumpPath.lean`: for any Poisson point family (counts and arrays of
+points) of intensity `volume ⊗ ν` on `ℝ × ℝ`, `ν` a σ-finite Lévy measure, it builds the
+compensated small-jump path as an almost sure limit along a fast subsequence of the annuli
+`1/(n + 1) ≤ |x| < 1`, set to `0` off a good event, adds a drift and the jumps with `|x| ≥ 1`, and
+proves the sum a Lévy process with the exponent of the triplet `(b, 0, ν)`
+(`ProbabilityTheory.isLevyProcess_levyJumpPath`); compare §§3.2–3.3 and §4.2 with `σ² = 0`,
+which take a random measure of intensity `ds ⊗ ν` with `ν` s-finite and `∫_{|r| ≤ 1} r² dν < ∞`,
+the whole sequence of shells and the split at `|r| ≤ 1`.
+No public Lean development proves the decomposition of a given Lévy process. None of these is a
+dependency of Tau Ceti, so everything is stated here.
+
+## Exact supplier contracts
+
+### From Mathlib
+
+- `ProbabilityTheory.IsBrownianReal` (`Mathlib/Probability/BrownianMotion/Basic.lean`):
+  pre-Brownian finite-dimensional laws and almost surely continuous paths.
+- `ProbabilityTheory.gaussianReal`, `ProbabilityTheory.poissonMeasure`,
+  `ProbabilityTheory.HasIndepIncrements`.
+- `ProbabilityTheory.tendsto_choose_mul_pow_of_tendsto_mul_atTop`
+  (`Mathlib/Probability/Distributions/Poisson/PoissonLimitThm.lean`): `n p_n → r` gives
+  binomial point probabilities tending to Poisson ones.
+- `MeasureTheory.StronglyMeasurable.limUnder`,
+  `MeasureTheory.StronglyMeasurable.measurableSet_exists_tendsto`
+  (`Mathlib/MeasureTheory/Constructions/Polish/StronglyMeasurable.lean`): for strongly measurable
+  `f_n` into a completely metrizable space, the pointwise limit and the set where it exists are
+  measurable.
+- `StieltjesFunction.measure`, `StieltjesFunction.measure_singleton`,
+  `MeasureTheory.tendsto_integral_of_dominated_convergence`, `MeasureTheory.Measure.ext_of_charFun`,
+  `ProbabilityTheory.iIndepFun_iff_charFun_pi`, `ProbabilityTheory.IndepSets.indep`, `IsCadlag`,
+  `Function.leftLim`, `BoundedVariationOn`.
+
+### From Tau Ceti
+
+- `TauCeti.IsLevyProcess`, `TauCeti.IsLevyProcessInLaw`
+  (`TauCeti/Probability/LevyProcesses/Basic.lean`).
+- `TauCeti.LevyTriplet` (`TauCeti/Probability/InfinitelyDivisible/LevyTriplet.lean`): `ν{0} = 0`
+  and `∫ min(1, x²) dν < ∞`. `TauCeti.LevyTriplet.exponent`, `TauCeti.levyIntegrand` (truncation
+  `|x| ≤ 1`), `TauCeti.HasLevyTriplet` (`TauCeti/Probability/InfinitelyDivisible/Exponent.lean`).
+- `TauCeti.IsLevyProcessInLaw.charFun_map_ne_zero`,
+  `TauCeti.IsLevyProcessInLaw.charFun_map_eq_cexp_mul_distLog`
+  (`TauCeti/Probability/LevyProcesses/CharFun.lean`); `TauCeti.IsLevyProcessInLaw.map_path_eq`
+  (`TauCeti/Probability/LevyProcesses/PathLaw.lean`).
+- `TauCeti.Cadlag`, `TauCeti.Cadlag.ofFun`, `TauCeti.Cadlag.coe_ofFun`,
+  `TauCeti.Cadlag.finite_setOf_jumpSize_gt`
+  (`TauCeti/Probability/Process/SkorokhodSpace/Basic.lean`).
+- `TauCeti.nnvolume` (`TauCeti/MeasureTheory/Measure/NNReal.lean`).
+- `TauCeti.Probability.IsPoissonRandomMeasure`, `.restrict`, `.map`
+  (`TauCeti/Probability/PointProcess/Poisson/Basic.lean`);
+  `TauCeti.Probability.IsPoissonRandomMeasure.iIndepFun_restrict` (`…/Poisson/Independence.lean`,
+  disjoint measurable sets); `TauCeti.Probability.isPoissonRandomMeasure_of_laplaceFunctional`
+  (`…/Poisson/LaplaceCharacterization.lean`, measurable `N` and the Laplace functional for every
+  measurable `f ≥ 0`); `TauCeti.Probability.IsPoissonRandomMeasure.identDistrib`
+  (`…/Poisson/Law.lean`: two Poisson random measures of the same intensity, on any measurable
+  space and with no σ-finiteness assumed, are identically distributed).
+- `MeasureTheory.Martingale.integral_sq_partialSups_norm_le`
+  (`TauCeti/Probability/Martingale/MaximalInequality/L2.lean`).
+- `ProbabilityTheory.IsBrownianReal.tendstoInMeasure_quadraticSum_add_of_boundedVariationOn`
+  (`TauCeti/Probability/BrownianMotion/QuadraticVariation/Basic.lean`): for a Brownian `B` and `A`
+  almost surely continuous of bounded variation, quadratic sums of `B + A` along grids of mesh
+  tending to `0` tend to the length of the interval in measure.
+
+### From TauCetiRoadmap.StableSupremumLadder
+
+- §1.2: `jumpPointMeasure` (copied verbatim), `measurable_jumpPointMeasure`, and the compensation
+  formula `lintegral_jumpPointMeasure`, for a Lévy process on the path space whose time-`1` law has
+  a triplet with Lévy measure `ν` and measurable `G ≥ 0`.
+
+### From TauCetiRoadmap.SkorokhodSpace
+
+- §1.4: `Cadlag.measurableSpace_eq_iSup_comap_eval`, the Borel σ-algebra of the J1 topology is
+  generated by the evaluations at the times of a dense set.
+
+### From TauCetiRoadmap.LevyProcesses
+
+- §1.2: `IsLevyProcessInLaw.charFun_map`, `E e^{iuX_t} = exp(tψ(u))` for a triplet of `X_1`.
+- §2.2: `IsLevyProcess.ae_continuous_iff`, with `ν = 0` and `σ² > 0`, `((X_t − bt)/σ)_t` is a
+  standard Brownian motion.
+
+### From TauCetiRoadmap.ShotNoiseAndCampbellTheorem
+
+- §1.4 `integrable_dichotomy`, §1.5 `integral_cexp_integral`, §1.6 `mean_poissonIntegral`,
+  §1.7 `covariance_poissonIntegral`: for a Poisson random measure of intensity `Λ` on any
+  measurable space, integrability of `∫ f dN` according as `∫ min(|f|, 1) dΛ` is finite, its
+  characteristic functional, mean and covariance.
+
+## References
+
+- R. L. Schilling, *An introduction to Lévy and Feller processes*, arXiv:1603.00251v2:
+  Theorems 7.5 and 8.1, Lemmas 9.4 and 9.8, Theorem 9.9, Corollaries 9.10 and 9.11,
+  Theorem 9.12.
+  https://arxiv.org/abs/1603.00251v2
+- J. L. Bretagnolle, *The Lévy–Itô decomposition theorem*, translation and notes by P. Ouwehand
+  of *Processus à accroissements indépendants*, Chapitre I, École d'Été de Probabilités, Lecture
+  Notes in Mathematics 307, Springer, 1973; arXiv:1506.06624v1: Theorem 2.1, Corollary 3.8,
+  Theorem 3.12. https://arxiv.org/abs/1506.06624v1

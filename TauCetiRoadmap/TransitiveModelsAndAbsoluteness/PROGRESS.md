@@ -1,0 +1,12 @@
+# Progress log: TransitiveModelsAndAbsoluteness
+
+An append-only record of what landed on the TransitiveModelsAndAbsoluteness roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"9cb2f46f7d9d498d91fe1797a007b64e1a27604f","prs":[62359],"roadmap":"TransitiveModelsAndAbsoluteness","to_sha":"02914fb202af6e52004f565026b67287c163bdb3"}-->
+## TransitiveModelsAndAbsoluteness: 2026-12-19 to 2026-12-21 (`9cb2f46` to `02914fb`)
+
+The roadmap's first piece of work completes §0.1 in one pull request (TauCeti#62359). Its main result is the absoluteness of bounded formulas for transitive classes: a `Δ₀` formula holds in a transitive class, with the membership it inherits, exactly when it holds in the universe at the same elements ([`ZFClass.IsTransitive.realize_val_comp`](https://taucetiproject.org/docs/TauCeti/ModelTheory/SetTheory/Class.html#ZFClass.IsTransitive.realize_val_comp)), and also exactly when it holds in any larger class ([`ZFClass.IsTransitive.realize_inclusion_comp`](https://taucetiproject.org/docs/TauCeti/ModelTheory/SetTheory/Class.html#ZFClass.IsTransitive.realize_inclusion_comp)). Before this, the library had these statements only for transitive sets. The same work shows that every transitive class satisfies Extensionality ([`ZFClass.IsTransitive.realize_extensionality`](https://taucetiproject.org/docs/TauCeti/ModelTheory/SetTheory/Class.html#ZFClass.IsTransitive.realize_extensionality)) and every class satisfies Foundation ([`ZFClass.realize_foundation`](https://taucetiproject.org/docs/TauCeti/ModelTheory/SetTheory/Class.html#ZFClass.realize_foundation)).
+
+Underneath this is the basic setup. There is the predicate [`ZFClass.IsTransitive`](https://taucetiproject.org/docs/TauCeti/SetTheory/ZFC/Class/Transitive.html#ZFClass.IsTransitive), with its closure under unions and intersections, and the fact that the class of all ordinals is transitive. A class becomes a structure for the language of set theory, with inclusion embeddings into larger classes and into the universe. A set and the class of its members carry isomorphic structures ([`ZFSet.coeClassEquiv`](https://taucetiproject.org/docs/TauCeti/ModelTheory/SetTheory/Class.html#ZFSet.coeClassEquiv)). The rest of Layer 0, covering relative cardinals, the closure properties of `V_λ`, the transitive closure and `H_κ`, has not started.

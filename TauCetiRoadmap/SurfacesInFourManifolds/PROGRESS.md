@@ -1,0 +1,12 @@
+# Progress log: SurfacesInFourManifolds
+
+An append-only record of what landed on the SurfacesInFourManifolds roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"21d3314ea9b12ed4c45cf4fed1faad9bdc454287","prs":[61058],"roadmap":"SurfacesInFourManifolds","to_sha":"c30a3a6b07ddb65b179720eec14e38e17bef8f4a"}-->
+## SurfacesInFourManifolds: 2026-12-17 to 2026-12-17 (`21d3314` to `c30a3a6`)
+
+The first work on this roadmap gives the cylinder `Y × [a, b]` the structure of an ambient manifold with boundary, the product structure of Layer 1.1 (TauCeti#61058). Every value of the second projection on `Y × ℝ` is [regular](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/RegularValue.html#TauCeti.isRegularValue_snd). The resulting regular-band atlas is transported to `Y × Set.Icc a b` as a [half-space atlas](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Instances/Icc/Product.html#ModelWithCorners.prodIccBandChartedSpace), which makes the cylinder a [manifold with boundary](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Instances/Icc/Product.html#ModelWithCorners.isManifold_prodIccBand) whose boundary is [exactly the two end faces](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Instances/Icc/Product.html#ModelWithCorners.boundary_prodIccBand). The two copies of `Y` are [diffeomorphic to that boundary](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Instances/Icc/Product.html#ModelWithCorners.prodIccBandBoundaryDiffeomorph), lower face first. A [comparison diffeomorphism](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Instances/Icc/Product.html#ModelWithCorners.prodIccBandDiffeomorph) is the identity on points, and the [affine rescaling](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Instances/Icc/Rescale.html#TauCeti.iccDiffeomorph) `[a, b] ≅ [c, d]` is a diffeomorphism.
+
+The rest of the change supports this. The boundary inclusion is [smooth in the induced charts](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Boundary/SmoothMap.html#TauCeti.contMDiff_subtypeVal_boundary), there are chart computations for height bands, and the existing collar and boundary-metric files were adjusted. The interval-first orientation of the cylinder, the product collar and the rest of Layer 1 have not appeared yet.

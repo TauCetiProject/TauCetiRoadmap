@@ -1,3 +1,5 @@
+import Mathlib.Analysis.Asymptotics.Defs
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.NumberTheory.ModularForms.Basic
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
@@ -18,6 +20,11 @@ clears their poles. Its Laurent cutoff is an integer B-mN, with B the native
 finite-index Sturm bound and N the principal subgroup's strict width.
 The hweight hypothesis is kept to match §4.1's nonnegative clearing-weight
 convention; it is redundant for truth of the comparison theorem.
+
+Sections 1.5 and 3.3 are accepted through the representation-dependent coefficient
+growth, cuspidal growth, lower-weight vanishing, nonnegative cuspidal vanishing
+and weight-zero invariant-constancy signatures below. They use the actual
+full rational entire expansions, without a unitarity or congruence premise.
 
 The general augmented principal-part headline is not statable because no native
 fixed-gauge cusp-coefficient carrier exists at the pins. QSeriesPartitionsAndMockModularForms
@@ -87,6 +94,55 @@ theorem compare_via_scalar_sturm
         (fun τ ↦ G τ j)).coeff ell) :
     F = G := by
   sorry
+
+/-- Section 1.5: one representation-dependent exponent works for all integer
+weights and all actual entire forms, with a stronger cuspidal bound and lower-weight
+vanishing. Full sums identify the coefficients of the same actual function. -/
+theorem representation_dependent_coefficient_growth
+    {d : ℕ} (ρ : SL(2, ℤ) →* GL (Fin d) ℂ) :
+    ∃ A : ℝ, 0 ≤ A ∧ ∀ (k : ℤ) (F : ℍ → Fin d → ℂ),
+      (∀ j, MDiff (fun τ ↦ F τ j)) →
+      (∀ (γ : SL(2, ℤ)) (τ : ℍ) (j : Fin d),
+        SlashAction.map k γ (fun z ↦ F z j) τ = (ρ γ).val.mulVec (F τ) j) →
+      ∀ (N : Fin d → ℕ), (∀ j, 0 < N j) → ∀ (a : Fin d → ℕ → ℂ),
+      (∀ (j : Fin d) (τ : ℍ), HasSum
+        (fun n : ℕ ↦ a j n * Complex.exp (2 * (Real.pi : ℂ) * Complex.I * n * τ / N j)) (F τ j)) →
+      (∀ j, (fun n ↦ a j n) =O[atTop]
+        (fun n : ℕ ↦ (n : ℝ) ^ ((k : ℝ) + 2 * A))) ∧
+      ((∀ j, a j 0 = 0) → ∀ j, (fun n ↦ a j n) =O[atTop]
+        (fun n : ℕ ↦ (n : ℝ) ^ ((k : ℝ) / 2 + A))) ∧
+      ((k : ℝ) < -2 * A → F = 0) := by
+  sorry
+
+/-- Section 3.3: complete nonnegative entire coefficients and zero constants
+force vanishing for any integer weight, without a unitary representation. -/
+theorem nonneg_cuspidal_vanishes
+    {d : ℕ} (k : ℤ) (ρ : SL(2, ℤ) →* GL (Fin d) ℂ)
+    (F : ℍ → Fin d → ℂ) (hol : ∀ j, MDiff (fun τ ↦ F τ j))
+    (haut : ∀ (γ : SL(2, ℤ)) (τ : ℍ) (j : Fin d),
+      SlashAction.map k γ (fun z ↦ F z j) τ = (ρ γ).val.mulVec (F τ) j)
+    (N : Fin d → ℕ) (hN : ∀ j, 0 < N j)
+    (a : Fin d → ℕ → ℝ) (ha : ∀ j n, 0 ≤ a j n)
+    (hexp : ∀ (j : Fin d) (τ : ℍ), HasSum
+      (fun n : ℕ ↦ (a j n : ℂ) * Complex.exp (2 * (Real.pi : ℂ) * Complex.I * n * τ / N j)) (F τ j))
+    (h0 : ∀ j, a j 0 = 0) : F = 0 := by
+  sorry
+
+/-- Section 3.3: at weight zero complete nonnegative entire coefficients
+force an invariant constant, without imposing zero constant coefficients. -/
+theorem nonneg_weight_zero_is_invariant_constant
+    {d : ℕ} (ρ : SL(2, ℤ) →* GL (Fin d) ℂ)
+    (F : ℍ → Fin d → ℂ) (hol : ∀ j, MDiff (fun τ ↦ F τ j))
+    (haut : ∀ (γ : SL(2, ℤ)) (τ : ℍ) (j : Fin d),
+      SlashAction.map (0 : ℤ) γ (fun z ↦ F z j) τ = (ρ γ).val.mulVec (F τ) j)
+    (N : Fin d → ℕ) (hN : ∀ j, 0 < N j)
+    (a : Fin d → ℕ → ℝ) (ha : ∀ j n, 0 ≤ a j n)
+    (hexp : ∀ (j : Fin d) (τ : ℍ), HasSum
+      (fun n : ℕ ↦ (a j n : ℂ) * Complex.exp
+        (2 * (Real.pi : ℂ) * Complex.I * n * τ / N j)) (F τ j)) :
+    ∃ v : Fin d → ℂ, (∀ τ, F τ = v) ∧ ∀ γ, (ρ γ).val.mulVec v = v := by
+  sorry
+
 
 end
 

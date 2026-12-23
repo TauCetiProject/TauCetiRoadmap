@@ -1,0 +1,12 @@
+# Progress log: ApproximateNashEquilibria
+
+An append-only record of what landed on the ApproximateNashEquilibria roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"0200c65e7a8a25dd2aaa1880963b936333672731","prs":[59779],"roadmap":"ApproximateNashEquilibria","to_sha":"ec0b2391049c65f769596bc04b3403a83c2e617e"}-->
+## ApproximateNashEquilibria: 2026-12-15 to 2026-12-16 (`0200c65` to `ec0b239`)
+
+The roadmap's first contribution (TauCeti#59779) proves both of its Layer 2 constructions for bimatrix games with payoffs in `[0, 1]`. The [Daskalakis-Mehta-Papadimitriou construction](https://taucetiproject.org/docs/TauCeti/GameTheory/Bimatrix/Approximate.html#Matrix.isApproxNash_half) takes any row, a best-responding column and a best-responding row, and mixes the two rows evenly, giving a `1/2`-approximate equilibrium with supports of size at most two and one. A [variant](https://taucetiproject.org/docs/TauCeti/GameTheory/Bimatrix/Approximate.html#Matrix.isApproxNash_half_of_le_add_one) replaces the normalisation with unit bounds on two of the payoff gaps. The [passage from approximate to well-supported equilibria](https://taucetiproject.org/docs/TauCeti/GameTheory/Bimatrix/Approximate.html#Matrix.exists_isWellSupportedNash_of_isApproxNash) turns every `ε²/8`-approximate equilibrium into an `ε`-well-supported one inside the original supports. Here the tolerance does not depend on the number of actions, unlike Chen, Deng and Teng's `ε²/(8n)`.
+
+Underneath these sit the two notions themselves, [approximate](https://taucetiproject.org/docs/TauCeti/GameTheory/Bimatrix/Approximate.html#Matrix.IsApproxNash) and [well-supported](https://taucetiproject.org/docs/TauCeti/GameTheory/Bimatrix/Approximate.html#Matrix.IsWellSupportedNash) Nash equilibria, with all the relations Layer 1.1 asks for: well-supported implies approximate, pure deviations suffice, the two notions agree at tolerance zero, and a positive affine change of payoffs scales the tolerance. Supporting lemmas on the probability simplex cover deleting a set of actions and renormalising, and bound how far that moves expected payoffs. Still missing are the link to the two-player Nash equilibria of RegretMinimizationAndEquilibria, the theorem that approximate equilibria lie close to exact ones, and all of Layer 3.

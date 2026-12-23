@@ -1,0 +1,12 @@
+# Progress log: GroebnerEliminationAndBezout
+
+An append-only record of what landed on the GroebnerEliminationAndBezout roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"e1f472b044a822c27d22a047a6343cfacd455f2a","prs":[60691],"roadmap":"GroebnerEliminationAndBezout","to_sha":"26520af7be1ec35e02113003d384b1b82e7e73b9"}-->
+## GroebnerEliminationAndBezout: 2026-12-16 to 2026-12-16 (`e1f472b` to `26520af`)
+
+The roadmap's first result is in: [Buchberger's first criterion](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Groebner/ProductCriterion.html#MonomialOrder.isRemainder_sPolynomial_zero_of_degree_inf_degree_eq_zero), the product criterion (TauCeti#60691). Over a ring without zero divisors, if two polynomials have coprime leading monomials, then zero is a remainder of their S-polynomial on division by any set containing both. A [companion version](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Groebner/ProductCriterion.html#MonomialOrder.isRemainder_sPolynomial_zero_of_degree_inf_degree_eq_zero_of_mem_nonZeroDivisors) only asks the two leading coefficients to be non-zero-divisors. The proof goes through the [identity](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Groebner/ProductCriterion.html#MonomialOrder.sPolynomial_eq_sub_leadingTerm_mul_sub_sub_leadingTerm_mul_of_degree_inf_degree_eq_zero) that writes such an S-polynomial as the difference of each polynomial's tail times the other polynomial, which is the route the roadmap describes.
+
+Both of the README's corollaries follow, for generating sets whose nonzero members have unit leading coefficients. Buchberger's test [may skip every pair with coprime leading monomials](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Groebner/ProductCriterion.html#MonomialOrder.isGroebnerBasis_span_iff_pairwise_degree_inf_degree_ne_zero_imp_isRemainder_sPolynomial_zero), and a set whose leading monomials are [pairwise coprime is a Gröbner basis](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Groebner/ProductCriterion.html#MonomialOrder.isGroebnerBasis_span_of_pairwise_degree_inf_degree_eq_zero) of its span. The rest of Layer 1 has not landed: `t`-representations, the criterion with representations below the lcm, and the second (chain) criterion.

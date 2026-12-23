@@ -109,13 +109,13 @@ def naturalExtensionEquiv (T : X → X) (hT : Measurable T) :
     intro n
     by_cases hn : n = 0
     · simpa [naturalExtensionForward, hn, Function.comp_def] using
-        hT.comp ((measurable_pi_apply 0).comp measurable_subtype_coe)
+        hT.comp ((measurable_pi_apply 0).comp measurable_subtypeVal)
     · simpa [naturalExtensionForward, hn, Function.comp_def] using
-        (measurable_pi_apply (n - 1)).comp measurable_subtype_coe
+        (measurable_pi_apply (n - 1)).comp measurable_subtypeVal
   measurable_invFun := by
     apply Measurable.subtype_mk
     exact Measurable.of_eval fun n =>
-      (measurable_pi_apply (n + 1)).comp measurable_subtype_coe
+      (measurable_pi_apply (n + 1)).comp measurable_subtypeVal
 
 /-- Layer 0.7: the history law is the unique probability on the history space that is invariant
 under the history dynamics and projects to `μ` (Sarig, Lemma 1.2). -/

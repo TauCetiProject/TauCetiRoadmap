@@ -30,7 +30,7 @@ rings, Hecke operators, `L`-functions, lifts, paramodular forms, and the LMFDB i
 
 ## How to read the build
 
-The layers are in build order; each layer's *Dependencies* lists what its *Needs:* lines name. Layer 0 (groups, half-space, action, automorphy factor, arithmetic and paramodular groups) rests on Mathlib, Tau Ceti's `GLSymplectic` and `SymplecticMultiplier`, `ClassicalGroupsPartII` CG.0.1 and, for the comparisons of 0.2 and 0.3, `AutomorphicFormsOnReductiveGroups` §6.4 and `MetaplecticAutomorphicForms` 8.10; Layer 1 (weights, slash operators, bundled forms) needs Layer 0; Layer 2 (half-integral matrices, Fourier expansion, Koecher, bounds, singular forms) needs Layers 0–1 and `IntegralLattices` *Layer 2* for 2.1, and 2.1 itself is independent of Layers 0–1; Layer 3 (`Φ`, cusp forms, fundamental domain, Petersson, finite dimensionality) needs Layers 0–2 and `IntegralLattices` *Layer 2* for 3.3, with `LevelOneAutomorphicFormsForClassicalGroups` §6.1 and `AutomorphicBundles` §11.9 for the level-one comparison of 3.2; Layer 4 (Eisenstein series) needs Layers 0–3 and the Jacobi suppliers; 4.2 first constructs the Jacobi Eisenstein series and general Maass lift and then derives the Siegel coefficient formula, which anchors Layer 6; Layer 5 (theta series, theta constants) needs Layers 0–3 and the theta-series roadmap, with `LevelOneAutomorphicFormsForClassicalGroups` §§6.4, 6.7, `MetaplecticAutomorphicForms` 8.18 and `LatticePackingsAndPerfectForms` 5.6 for comparisons, and is independent of Layer 4; Layer 6 (degree-two rings) needs Layers 0–5, `PELModuli` M5 for 6.9 and `LevelOneAutomorphicFormsForClassicalGroups` §7.9 for the odd degree-four weights of 6.9; Layer 7 (Hecke operators, Satake parameters) needs Layers 0–3 and Mathlib's `HeckeRing` with Tau Ceti's ring structure on it for 7.1–7.5, while 7.6 needs Layers 4 and 6 and `LevelOneAutomorphicFormsForClassicalGroups` §6.1; Layer 8 (`L`-functions) needs Layers 2–7, the modular-forms roadmap's *Layer 7*, `LFunctions` *Layer 0*, and for the standard `L`-function `AutomorphicLFunctionsAndLocalFactorsPartII` §§9.1–9.3, `AdelicAlgebraicGroups` §§2.2–2.3 and `AutomorphicFormsOnReductiveGroups` §§3.1–3.2, and nothing of Layer 9; Layer 9 (Fourier–Jacobi, Maass lift, Saito–Kurokawa and the analytic statements on the Maass space, lifts) needs Layers 0–8 and the Jacobi suppliers; Layer 10 (paramodular) needs Layers 0–3 and 7–9, `SmoothRepresentationsOfLocalGroups`, `LFunctions` *Layer 0* and the abelian-surface suppliers; Layer 11 (LMFDB invariants) needs everything above. After Layer 3, Layer 5 is independent of Layer 4 and 7.1–7.5 are independent of Layers 4–6; Layer 6 joins Layers 4 and 5, 7.6 and Layer 8 join Layers 4–7, Layer 9 joins everything through Layer 8, and Layers 10–11 close. What each layer delivers: The positive similitude group and the Siegel upper half-space with its action; holomorphic weights and slash operators; Siegel modular forms of degree `g ≥ 2` with and without character; Fourier expansions over half-integral matrices, Koecher's principle, the coefficient bounds and singular forms; the `Φ`-operator, cusp forms, the Petersson product, Siegel's fundamental domain and finite dimensionality; Siegel and Klingen Eisenstein series and the degree-two Maass–Cohen coefficient formula; degree-`g` theta series of lattices, pluriharmonic theta series and theta constants; `ψ₄, ψ₆, χ₁₀, χ₁₂, χ₃₅` and Igusa's theorem; Satoh's module, Tsushima's formula and the `Γ(2)`, `Γ₀(2)`, `Γ₀(3)`, `Γ₀(4)` rings; the Hecke algebra of `(Γ_g, GSp⁺_{2g}(ℚ))`, its action, eigenforms, Satake parameters and the degree-two coefficient formula; spinor and standard `L`-functions; the Fourier–Jacobi expansion, the Jacobi Eisenstein series and `V_l`, the Maass lift and the Saito–Kurokawa theorem, and the statements of the Gritsenko, Ikeda and Miyawaki lifts; paramodular groups, forms, level raising, newforms, the Roberts–Schmidt and Poor–Yuen statements and the paramodular conjecture; the LMFDB invariants.
+The layers are in build order; each layer's *Dependencies* lists what its *Needs:* lines name. Layer 0 (groups, half-space, action, automorphy factor, arithmetic and paramodular groups) rests on Mathlib, Tau Ceti's `GLSymplectic` and `SymplecticMultiplier`, `ClassicalGroupsPartII` CG.0.1 and, for the comparisons of 0.2 and 0.3, `AutomorphicFormsOnReductiveGroups` §6.4 and `MetaplecticAutomorphicForms` 8.10; Layer 1 (weights, slash operators, bundled forms) needs Layer 0; Layer 2 (half-integral matrices, Fourier expansion, Koecher, bounds, singular forms) needs Layers 0–1 and `IntegralLattices` *Layer 2* for 2.1, and 2.1 itself is independent of Layers 0–1; Layer 3 (`Φ`, cusp forms, fundamental domain, Petersson, finite dimensionality) needs Layers 0–2 and `IntegralLattices` *Layer 2* for 3.3, with `LevelOneAutomorphicFormsForClassicalGroups` §6.1 and `AutomorphicBundles` §11.9 for the level-one comparison of 3.2; Layer 4 (Eisenstein series) needs Layers 0–3 and the Jacobi suppliers; 4.2 first constructs the Jacobi Eisenstein series and general Maass lift and then derives the Siegel coefficient formula, which anchors Layer 6; Layer 5 (theta series, theta constants) needs Layers 0–3 and the theta-series roadmap, with `LevelOneAutomorphicFormsForClassicalGroups` §§6.4, 6.7, `MetaplecticAutomorphicForms` 8.18 and `LatticePackingsAndPerfectForms` 5.6 and 5.10 for comparisons, and is independent of Layer 4; Layer 6 (degree-two rings) needs Layers 0–5, `PELModuli` M5 for 6.9 and `LevelOneAutomorphicFormsForClassicalGroups` §7.9 for the odd degree-four weights of 6.9; Layer 7 (Hecke operators, Satake parameters) needs Layers 0–3 and Mathlib's `HeckeRing` with Tau Ceti's ring structure on it for 7.1–7.5, while 7.6 needs Layers 4 and 6 and `LevelOneAutomorphicFormsForClassicalGroups` §6.1; Layer 8 (`L`-functions) needs Layers 2–7, the modular-forms roadmap's *Layer 7*, `LFunctions` *Layer 0*, and for the standard `L`-function `AutomorphicLFunctionsAndLocalFactorsPartII` §§9.1–9.3, `AdelicAlgebraicGroups` §§2.2–2.3 and `AutomorphicFormsOnReductiveGroups` §§3.1–3.2, and nothing of Layer 9; Layer 9 (Fourier–Jacobi, Maass lift, Saito–Kurokawa and the analytic statements on the Maass space, lifts) needs Layers 0–8 and the Jacobi suppliers; Layer 10 (paramodular) needs Layers 0–3 and 7–9, `SmoothRepresentationsOfLocalGroups`, `LFunctions` *Layer 0* and the abelian-surface suppliers; Layer 11 (LMFDB invariants) needs everything above. After Layer 3, Layer 5 is independent of Layer 4 and 7.1–7.5 are independent of Layers 4–6; Layer 6 joins Layers 4 and 5, 7.6 and Layer 8 join Layers 4–7, Layer 9 joins everything through Layer 8, and Layers 10–11 close. What each layer delivers: The positive similitude group and the Siegel upper half-space with its action; holomorphic weights and slash operators; Siegel modular forms of degree `g ≥ 2` with and without character; Fourier expansions over half-integral matrices, Koecher's principle, the coefficient bounds and singular forms; the `Φ`-operator, cusp forms, the Petersson product, Siegel's fundamental domain and finite dimensionality; Siegel and Klingen Eisenstein series and the degree-two Maass–Cohen coefficient formula; degree-`g` theta series of lattices, pluriharmonic theta series and theta constants; `ψ₄, ψ₆, χ₁₀, χ₁₂, χ₃₅` and Igusa's theorem; Satoh's module, Tsushima's formula and the `Γ(2)`, `Γ₀(2)`, `Γ₀(3)`, `Γ₀(4)` rings; the Hecke algebra of `(Γ_g, GSp⁺_{2g}(ℚ))`, its action, eigenforms, Satake parameters and the degree-two coefficient formula; spinor and standard `L`-functions; the Fourier–Jacobi expansion, the Jacobi Eisenstein series and `V_l`, the Maass lift and the Saito–Kurokawa theorem, and the statements of the Gritsenko, Ikeda and Miyawaki lifts; paramodular groups, forms, level raising, newforms, the Roberts–Schmidt and Poor–Yuen statements and the paramodular conjecture; the LMFDB invariants.
 
 ---
 
@@ -1133,11 +1133,15 @@ pluriharmonics", states the scalar case). The reason is the formula
 set to `0` (the terms with `v_g ≠ 0` decay as `exp(−π t ⟪v_g, v_g⟫)`), applied after every slash by
 `Sp_{2g}(ℚ)`, which carries `θ_{L,P}` to a combination of theta series of cosets of lattices
 commensurable with `L` with the same `P` (5.2). For `λ_g = 0` the series need not be cuspidal,
-see the Checks. At `g = 1`, `L` even unimodular and `P` harmonic of degree `d > 0`,
-`θ_{L,P}^{(1)}`
-is the sibling `LatticePackingsAndPerfectForms`' `Θ_{L,P}` (its 5.6, a cusp form of weight
-`m/2 + d` for `SL₂(ℤ)`), consumed by comparison exactly as 5.1 consumes the scalar degree-one theta
-series, not reproved. For arbitrary genus, the even-unimodular scalar-weight case
+see the Checks. At `g = 1` and `P` harmonic of degree `d > 0`, `θ_{L,P}^{(1)}` is built from the
+sibling `LatticePackingsAndPerfectForms`' series `Θ_{A,Q}`, which reads a real polynomial `Q` at
+lattice coordinates: for `A = BᵀB` the Gram matrix and `P(Bx) = P₁(x) + i P₂(x)` with `P₁`, `P₂`
+real, homogeneous of degree `d` and harmonic for the Gram Laplacian `∑ (A⁻¹)ᵢⱼ ∂ᵢ∂ⱼ` (which
+carries `x ↦ P(Bx)` to the Laplacian of `P` at `Bx`, as `B A⁻¹ Bᵀ = 1`),
+`θ_{L,P}^{(1)} = Θ_{A,P₁} + i Θ_{A,P₂}`. Each is a cusp form by its 5.10 for `L` even of even rank
+`m` and level `ℓ`, of weight `m/2 + d` on `Γ₀(ℓ)` with character `χ_L`, and by its 5.6 for `L` even
+unimodular, on `SL₂(ℤ)`; both are consumed by comparison exactly as 5.1 consumes the scalar
+degree-one theta series, not reproved. For arbitrary genus, the even-unimodular scalar-weight case
 is compared with `LevelOneAutomorphicFormsForClassicalGroups` §6.7;
 this section extends it to general lattices and polynomial representations. Acceptance:
 Ibukiyama's form `F ∈ S_{8,6}(Γ₂)` (weight `(k, j) = (8, 6)`) from the rank-16 lattice
@@ -1151,7 +1155,7 @@ lattice `S` and the explicitly specified quartic `P` of 6.6, a quadratic form in
 `2 × 2` minors of `X`, so `P(XA) = det(A)² P(X)` and `ν = 2 ≥ 1`.
 
 *Needs:* 1.1, 3.2, 5.2; `LevelOneAutomorphicFormsForClassicalGroups` §6.7 and
-`LatticePackingsAndPerfectForms` 5.6 for the comparisons only.
+`LatticePackingsAndPerfectForms` 5.6 and 5.10 for the comparisons only.
 
 **Checks.**
 
@@ -1183,9 +1187,13 @@ lattice `S` and the explicitly specified quartic `P` of 6.6, a quadratic form in
   `c Δ X₀⁸` with `c = ∑_{r root} (r, a)⁸`, which is nonzero for a suitable isotropic `a` because
   the `240` roots form a spherical `7`-design and not an `8`-design (a tight `7`-design,
   `240 = 2 · C(10, 3)`); so `θ_{E₈,P} ∈ M_{4,8}(Γ₂)` is not a cusp form although `ρ` is nontrivial.
-- At `g = 1` the series is `LatticePackingsAndPerfectForms` 5.6's `Θ_{L,P}` for `d > 0`, a cusp form of weight
-  `m/2 + d`; at `d = 0`, use ThetaSeries Layers 3 and 5 instead: `P = 1`,
-  `L = E₈` gives `E₄` with constant coefficient `1`, so it is not cuspidal.
+- At `g = 1` the series is `Θ_{A,P₁} + i Θ_{A,P₂}` with `LatticePackingsAndPerfectForms` 5.6's
+  series (5.10's at level `ℓ > 1`) for `d > 0`, a cusp form of weight `m/2 + d`; at `d = 0`, use
+  ThetaSeries Layers 3 and 5 instead: `P = 1`, `L = E₈` gives `E₄` with constant coefficient `1`,
+  so it is not cuspidal. The coordinates matter: for `L = √2 ℤ²` (`A = 2·1₂`, `B = √2·1₂`) and
+  `P(y) = Re (y₁ + i y₂)⁴`, `P₁ = 4P`, `P₂ = 0` and, with `q = e^{2πiτ}`, the series is
+  `16q − 64q² + 256q⁴ − 224q⁵ + …`, whereas the sibling's `Θ_{A,P}`, which reads `P` itself at
+  lattice coordinates, is `4q − 16q² + 64q⁴ − 56q⁵ + …`.
 
 
 ### 5.4 Theta constants with characteristics
@@ -1242,9 +1250,9 @@ statement `fourierCoeff_siegelTheta` for even lattices and 5.2's even-rank inver
 Layers 0–3; the theta-series roadmap's *Layers 1–3, 5–7* (Poisson summation, the real lattice
 model, `thetaSeries L`, the level theory and the two modularity theorems); `IntegralLattices` 6D
 for `D₁₆⁺`; for the comparisons only, `LevelOneAutomorphicFormsForClassicalGroups` §6.4 (5.1) and
-§6.7 (5.3), `MetaplecticAutomorphicForms` 8.18 (5.1) and `LatticePackingsAndPerfectForms` 5.6 (the
-`g = 1` case of 5.3); Mathlib's `IsZLattice`, `SchwartzMap` and `jacobiTheta₂`. Independent of
-Layer 4.
+§6.7 (5.3), `MetaplecticAutomorphicForms` 8.18 (5.1) and `LatticePackingsAndPerfectForms` 5.6 and
+5.10 (the `g = 1` case of 5.3); Mathlib's `IsZLattice`, `SchwartzMap` and `jacobiTheta₂`.
+Independent of Layer 4.
 
 ## Layer 6: the degree-two rings
 
@@ -3291,7 +3299,8 @@ The paramodular conjecture and explicitly identified nonvanishing conjectures re
   of 6.3, 6.4 and 6.9 are proved here by Igusa's, Tsushima's, Tsuyumine's and Poor–Yuen's routes
   and compared with §7.9 (Checks of 6.3 and 6.9).
 - Degree-one theta series with harmonic coefficients, spherical designs and Venkov's theorem: the
-  sibling `LatticePackingsAndPerfectForms` (its Layer 5); 5.3 specializes to its 5.6 at `g = 1`.
+  sibling `LatticePackingsAndPerfectForms` (its Layer 5); 5.3 specializes to its 5.6 and 5.10 at
+  `g = 1`.
 - Label components beyond the intrinsic prefix, orderings fixed by convention, stored lists, and
   the completeness of database tables are not targets: the LMFDB label index, the ordering of
   Galois orbits within a space, sample names. Layer 11 states only the
@@ -3599,6 +3608,7 @@ with `gaussian` and
 ### From TauCetiRoadmap.LatticePackingsAndPerfectForms
 
 - Its 5.6: the degree-one theta series `Θ_{L,P}` of an even unimodular lattice with a harmonic polynomial `P` of degree `d > 0`, a cusp form of weight `m/2 + d` on `SL₂(ℤ)`; 5.3 below specializes to it at `g = 1` by comparison and does not reprove it.
+- Its 5.10: the same series for an even lattice `L` of even rank `m` and level `ℓ` and `P` harmonic of degree `d > 0`, a cusp form of weight `m/2 + d` on `Γ₀(ℓ)` with character `χ_L`; 5.3 below specializes to it at `g = 1` by comparison and does not reprove it.
 
 ### From TauCetiRoadmap.HyperellipticCurves and TauCetiRoadmap.AbelianVarietiesOverFiniteFields
 

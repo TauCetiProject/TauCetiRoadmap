@@ -722,6 +722,65 @@ SchemeAndStackFoundations §2.7 (depth), §2.21 (localization shifts); the caten
 - For `M = 0`, the convention `a(M) = R` gives the empty defect set without a natural
   support-dimension cutoff.
 
+### K0.8 Systems of parameters along local homomorphisms
+
+**Transport of systems of parameters.** A system of parameters of a Noetherian local ring
+`(R, 𝔪)` is a list `x = (x₁, …, x_d)` with `d = dim R` whose ideal `(x)` has radical `𝔪`, Tau
+Ceti's `TauCeti.IsSystemOfParameters R x`; its entries lie in `𝔪`. Let `φ : R → S` be a ring
+homomorphism to a local ring `(S, 𝔫)` such that the ideal `φ(𝔪)S` has radical `𝔫` (so `φ` is
+local) and `dim S = dim R`. Then for every system of parameters `x` of `R` the list
+`(φ(x₁), …, φ(x_d))` is a system of parameters of `S`.
+
+*Hypotheses.* `R` Noetherian local; `S` local, not necessarily Noetherian, in the criterion; the
+four cases below add their own hypotheses.
+
+The API:
+
+- The criterion above.
+- Completion: the `𝔪`-adic completion `R̂` is local with maximal ideal `𝔪R̂` and `dim R̂ = dim R`,
+  so systems of parameters of `R` map to systems of parameters of `R̂`.
+- Quotients: for an ideal `I` of `R` with `dim R/I = dim R`, in particular a prime `P` with
+  `dim R/P = dim R`, systems of parameters of `R` map to systems of parameters of `R/I`.
+- Finite maps: for a finite homomorphism `φ : R → S` to a local ring `S` with `dim S = dim R`,
+  systems of parameters of `R` map to systems of parameters of `S`; `φ` is then local, and
+  `dim S = dim R` holds whenever `φ` is injective.
+- Flat maps: for a flat local homomorphism `φ : R → S` of Noetherian local rings such that `𝔪S`
+  has radical `𝔫`, in particular when `𝔪S = 𝔫`, `dim S = dim R`, so systems of parameters of `R`
+  map to systems of parameters of `S`.
+
+*Proof sketch.* A power `𝔪^N` lies in `(x)`, so `φ(𝔪)^N S ⊆ (φ(x))S ⊆ 𝔫`; the radical of the left
+side is that of `φ(𝔪)S`, which is `𝔫`, so `(φ(x))S` has radical `𝔫`, and the list has length
+`d = dim S`. In the completion case use `TauCeti.AdicCompletion.maximalIdeal_eq_map_of_le` and
+`TauCeti.AdicCompletion.ringKrullDim_eq` at `I = 𝔪`. For a quotient the maximal ideal of `R/I` is
+`𝔪(R/I)`. For a finite map, `S/𝔪S` is a finite algebra over the residue field of `R`, hence
+Artinian, and it is local and nonzero, so its maximal ideal is nilpotent and `𝔪S` has radical
+`𝔫`; the contraction of `𝔫` is maximal because `S` is integral over the image of `R`; an injective
+finite map is integral and faithful, so it keeps the dimension. A flat map has going down, and the
+dimension formula `dim S = dim R + dim S/𝔪S` with `dim S/𝔪S = 0` gives `dim S = dim R`.
+
+*Needs:* Tau Ceti `TauCeti.IsSystemOfParameters`, `TauCeti.IsSystemOfParameters.exists_pow_le`,
+`TauCeti.AdicCompletion.maximalIdeal_eq_map_of_le`, `TauCeti.AdicCompletion.ringKrullDim_eq`,
+`TauCeti.ringKrullDim_eq_of_isIntegral_of_faithfulSMul` and
+`TauCeti.ringKrullDim_eq_ringKrullDim_add_ringKrullDim_quotient_map_maximalIdeal`; Mathlib
+`AdicCompletion`, `IsArtinianRing.of_finite`, `Algebra.HasGoingDown.of_flat`.
+
+**Checks.**
+
+- The dimension condition cannot be dropped. For `R = k⟦x, y, z⟧/(xy, xz)` (`dim R = 2`) the list
+  `(x + y, z)` is a system of parameters, since `R/(x + y, z) ≅ k⟦x⟧/(x²)`. Its image `(x, 0)` in
+  `R/(y, z) = k⟦x⟧`, of dimension `1`, has the radical `(x)` but length `2`; its image `(y, z)` in
+  `R/(x) = k⟦y, z⟧`, of dimension `2`, is a system of parameters.
+- The radical condition cannot be dropped: the local homomorphism `k⟦x⟧ → k⟦y⟧`, `x ↦ 0`, between
+  rings of dimension `1`, sends the system of parameters `(x)` to `(0)`, whose radical is
+  `(0) ≠ (y)`. For the flat local map `k → k⟦y⟧` the closed fibre `k⟦y⟧` has dimension `1`, and
+  the empty system of parameters of `k` maps to the empty list, which is not one of `k⟦y⟧`.
+- A finite map needs `dim S = dim R`: `k⟦x⟧ → k`, `x ↦ 0`, is finite and local, and `(x)` maps to
+  `(0)`, of length `1 > dim k = 0`. For the injective finite map `k⟦u, v⟧ → k⟦x, y⟧`, `u ↦ x²`,
+  `v ↦ y²`, the system of parameters `(u, v)` maps to `(x², y²)`, a system of parameters.
+- In dimension `0` the empty list is the only system of parameters (Tau Ceti
+  `TauCeti.IsSystemOfParameters.eq_nil_of_ringKrullDim_eq_zero`), and it maps to the only system of
+  parameters of `S` whenever `dim S = 0`.
+
 ### Examples
 
 - For `R = k⟦x, y⟧/(x², xy)`, `a(R) = 𝔪`: the non-Cohen–Macaulay locus is the closed point. A
@@ -1425,7 +1484,7 @@ its restriction over each chart `Spec R[I/a]`, and
 `J𝒪` the sections `J·R[I/a]` on that chart; Mathlib
 `AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop` and
 `AlgebraicGeometry.Scheme.IdealSheafData.comap` for `J𝒪`, and
-`AlgebraicGeometry.Scheme.OpenCover.glueMorphisms`.
+`AlgebraicGeometry.Scheme.Cover.glueMorphisms`.
 
 **Checks.**
 
@@ -2021,6 +2080,8 @@ TauCetiRoadmap StableReduction (Layer 4); Tau Ceti (affine blow-up charts).
 
 DeformationAndDerivedPatchingAlgebra consumes K0.1 and K0.4–K0.7 for local cohomology and K3.1
 for Rees modules. Macaulayfication is outside this roadmap's scope.
+DirectSummandsAndBigCohenMacaulay consumes K0.8 for the transport of systems of parameters along
+completion, quotients and flat maps in its §4.7, and along finite maps in its §0.4.
 
 ## Worked examples
 
@@ -2124,7 +2185,7 @@ is introduced.
 
 ## Exact supplier contracts
 
-### From Mathlib (pinned at `1b1ccf4b088b32fa3f23f2de1127433254a81e1e`)
+### From Mathlib (pinned at `9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52`)
 
 - Local cohomology: `localCohomology (J : Ideal R) (i : ℕ) : ModuleCat R ⥤ ModuleCat R`, and
   `localCohomology.isoOfSameRadical` (ideals with the same radical give isomorphic functors over a
@@ -2150,7 +2211,7 @@ is introduced.
 - Geometry: `AlgebraicGeometry.Proj`, `AlgebraicGeometry.projIsoSpec`,
   `AlgebraicGeometry.Scheme.Modules` with `Scheme.Modules.pullback` and `Scheme.Modules.presheaf`,
   `AlgebraicGeometry.tilde` and `tilde.map`, `PrimeSpectrum.zeroLocus`;
-  `AlgebraicGeometry.Scheme.OpenCover.glueMorphisms` in `Mathlib.AlgebraicGeometry.Gluing`;
+  `AlgebraicGeometry.Scheme.Cover.glueMorphisms` in `Mathlib.AlgebraicGeometry.Gluing`;
   `AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop` in `Mathlib.AlgebraicGeometry.IdealSheaf.Basic`
   (the ideal sheaf of an ideal of global sections) and
   `AlgebraicGeometry.Scheme.IdealSheafData.comap` in `Mathlib.AlgebraicGeometry.IdealSheaf.Functorial`
@@ -2166,7 +2227,7 @@ is introduced.
   `Ext^n(κ, M) ≠ 0`, equal to `⊤` on the zero module (`IsLocalRing.depth_eq_top_of_subsingleton`).
 - Injectivity: `CategoryTheory.Injective` in `ModuleCat R`.
 
-### From Tau Ceti (pinned at `2fd255d997f47c0b5d834ee416c7015d55444ce5`)
+### From Tau Ceti (pinned at `f98bd9c3c208db35fc8f57a4d28b8c152fb83008`)
 
 The chart rings, the Rees grading, the chart immersions and the Cohen–Macaulay predicate are
 supplied by the following individual modules; the scheme `Proj (reesAlgebra.grade I)` is an
@@ -2211,10 +2272,25 @@ existing carrier.
   `AlgebraicGeometry.Scheme.IdealSheafData.ideal_comap_ofIdealTop_map_ΓSpecIso_inv`: for a
   morphism `X → Spec R` and an ideal `J` of `R`, the pulled-back ideal sheaf `J𝒪_X` has sections
   `J·Γ(X, U)` on every affine open `U` of `X`.
-  `TauCeti.AlgebraicGeometry.Blowup.ExceptionalDivisor` supplies
+  `TauCeti.AlgebraicGeometry.Blowup.EffectiveCartier` supplies
   `AlgebraicGeometry.Scheme.IdealSheafData.isEffectiveCartier_comap_blowupToBase` without a
   finite-type hypothesis. K3.4 uses this exceptional divisor; K3.5 uses the blow-up of the
   non-affine scheme `Bl_I(Spec R)` along `J𝒪` and its charts.
+- `TauCeti.RingTheory.LocalRing.SystemOfParameters`, `TauCeti.RingTheory.AdicCompletion.LocalRing`,
+  `TauCeti.RingTheory.KrullDimension.Integral` and `TauCeti.RingTheory.KrullDimension.Fiber`, read
+  at the Tau Ceti commit `f98bd9c3c208db35fc8f57a4d28b8c152fb83008`, supply what K0.8 uses:
+  `TauCeti.IsSystemOfParameters R xs` over a local ring `R` (the length of `xs` is `dim R` and the
+  ideal `(xs)` has radical `𝔪`), `TauCeti.IsSystemOfParameters.exists_pow_le` (over a Noetherian
+  local ring some power `𝔪ⁿ` lies in `(xs)`) and
+  `TauCeti.IsSystemOfParameters.eq_nil_of_ringKrullDim_eq_zero` (in dimension `0` a system of
+  parameters is the empty list); `TauCeti.AdicCompletion.maximalIdeal_eq_map_of_le` (for a
+  finitely generated ideal `I ⊆ 𝔪` of a local ring the maximal ideal of the `I`-adic completion
+  `R̂` is `𝔪R̂`) and `TauCeti.AdicCompletion.ringKrullDim_eq` (for `R` Noetherian local and
+  `I ⊆ 𝔪`, `dim R̂ = dim R`); `TauCeti.ringKrullDim_eq_of_isIntegral_of_faithfulSMul` (an integral
+  `R`-algebra `S` with `R → S` injective has `dim S = dim R`); and
+  `TauCeti.ringKrullDim_eq_ringKrullDim_add_ringKrullDim_quotient_map_maximalIdeal` (for a local
+  homomorphism `R → S` of local rings with going down and `S` Noetherian,
+  `dim S = dim R + dim S/𝔪S`).
 
 `Suggested.lean` imports `TauCeti.RingTheory.CohenMacaulay.Basic` and
 `TauCeti.RingTheory.Ideal.AffineBlowup.Basic`, and uses `ChartRing I a` as a type synonym for the

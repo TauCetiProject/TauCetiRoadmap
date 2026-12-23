@@ -1,8 +1,9 @@
 import Mathlib
-import TauCeti.Algebra.Category.ModuleCat.Sheaf.ExteriorPower.Basic
 import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Closed
-import TauCeti.AlgebraicGeometry.Modules.Differentials.Basic
+import TauCeti.AlgebraicGeometry.Modules.Differentials.Forms.Basic
 import TauCeti.AlgebraicGeometry.Cohomology.Module.Base
+import TauCeti.AlgebraicGeometry.K3Surface.Basic
+import TauCeti.AlgebraicGeometry.K3Surface.Symplectic
 import TauCeti.AlgebraicGeometry.LineBundle.Ample
 import TauCeti.AlgebraicGeometry.LineBundle.Basic
 import TauCeti.AlgebraicGeometry.LineBundle.Class
@@ -10,25 +11,30 @@ import TauCeti.AlgebraicGeometry.LineBundle.Functoriality
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Polynomial.Quotient
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver.Basic
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.Basic
+import TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.Mathieu.TwentyFour.PermutationModel
 
 /-!
 # K3SurfacesAndSymplecticBoundedness: target signatures
 
 The roadmap is README.md; this file is not the roadmap. It states the roadmap's
-headline theorems against the pinned APIs: invariance under field extension,
-projectivity over the ground field, the K3 property and Hilbert polynomial of a
+headline theorems against the pinned APIs: projectivity over the ground field,
+the K3 property and Hilbert polynomial of a
 smooth quartic, vanishing of one-forms and vector fields,
 the Hodge diamond, finite freeness of
 the Picard group, Picard-rank bounds, bounded rank-revealing extensions,
 finiteness of the polarized automorphism group, the
 wild-prime bound, rank-22 Picard faithfulness, the universal bound on finite
-automorphism subgroups and the vanishing of the higher cohomology of an ample
-line bundle.
+automorphism subgroups, Mukai's bound, tame M₂₃ containment and the vanishing of
+the higher cohomology of an ample line bundle.
+The K3 predicate and the sheaves of differential forms of §1.1 are Tau Ceti's
+`TauCeti.AlgebraicGeometry.IsK3` and `TauCeti.AlgebraicGeometry.differentialForms`,
+opened below, and invariance under field extension (§1.2) is proved at the pin
+as `TauCeti.AlgebraicGeometry.isK3_fieldExtension_iff`; none is restated here.
 This is the arbitrary-field and all-characteristic Part II of K3Surfaces.
 Its geometric algebraic specialization and complex/Betti inputs are consumed from
 K3Surfaces Conventions, K0, K0.A and K1–K2 through the adapter in README §1.3.
-The definitions specialize native exterior powers, cohomology, schemes and
-line-bundle classes; they do not supply any geometric theorem as data.
+The two definitions below specialize native homogeneous ideals and line-bundle
+classes; they do not supply any geometric theorem as data.
 
 The remaining headline theorems are not statable at the pins:
 * §1.6: the self-intersection H²=4 of the hyperplane class of a smooth quartic
@@ -51,9 +57,11 @@ The remaining headline theorems are not statable at the pins:
   with its comparison maps; the complex and integral Betti inputs are
   K3Surfaces K1–K2, rather than further headline targets here.
 * §§5.3–5.4: the finite étale polarized automorphism scheme with its symplectic
-  kernel, and the infinite symplectic Wehler action, lack the automorphism
-  group scheme and the pullback action on canonical forms. The finiteness of
-  the polarized automorphism group of §5.3 is stated below.
+  kernel lacks the automorphism group scheme, and the infinite symplectic
+  Wehler action lacks complete intersections in ℙ²×ℙ² with their two
+  projections and deck involutions; the symplectic subgroup itself is Tau
+  Ceti's `symplecticAut`. The finiteness of the polarized automorphism group
+  of §5.3 is stated below.
 * §6.0b: numerical restriction and determinant laws for general regular
   Jacobians lack the genus-one surface fibration, regular Jacobian and
   geometric numerical divisor lattice with its intersection pairing.
@@ -68,9 +76,12 @@ The remaining headline theorems are not statable at the pins:
   §6.6, whose statement needs only the automorphism group, is stated below.
 * §6.7d: the tame involution lift and its genus-one pencil lack the marked
   equivariant deformation carrier and geometric Picard specialization map.
-* §§6.8a–6.11: invariant-dimension bounds, the tame Mathieu character,
-  Mukai's bound and tame M₂₃ containment lack the K3 cohomology action,
-  quotient correspondence and Mathieu permutation model.
+* §§6.8a–6.9: invariant-dimension bounds and the tame Mathieu character lack
+  the K3 cohomology action and quotient correspondence. Mukai's bound (§6.10)
+  and tame M₂₃ containment (§6.11) are stated below on Tau Ceti's M₂₄ model and
+  `symplecticAut`; membership in one of Mukai's eleven groups lacks those
+  groups, and the Artin-invariant branch of §6.11 lacks the minimal resolution
+  of the quotient and the geometric Picard lattice with its discriminant.
 * §§7.2–7.7: primitive openness, the polynomial χ(L^t)=dt²+2, cubic embeddings
   and the finite-type covering family lack the relative Picard space, the
   surface intersection pairing and the surface Hilbert-scheme carriers. The
@@ -87,36 +98,11 @@ NoncommutativeAndEquivariantIwasawa §0.1.
 namespace TauCetiRoadmap.K3SurfacesAndSymplecticBoundedness
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open TauCeti.AlgebraicGeometry (IsK3 differentialForms)
 
 universe u
 
 /-! ## Layer 1: Native surfaces and the K3 predicate -/
-
-/-- The sheaf of relative differential p-forms is the p-th exterior power of
-relative Kähler differentials for the specified structure morphism. -/
-noncomputable def differentialForms (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (p : ℕ) : X.Modules :=
-  letI : X.Over (Spec (.of k)) := ⟨f⟩
-  (SheafOfModules.exteriorPower X.sheaf p).obj (X.relativeDifferentials k)
-
-/-- A K3 surface over k is smooth of relative dimension two, proper and
-geometrically integral, with trivial canonical sheaf and H¹(O) = 0.
-Canonical triviality is existence of an isomorphism, with none chosen.
-Huybrechts, Chapter 1, Definition 1.1, p.7. -/
-def IsK3 (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) : Prop :=
-  SmoothOfRelativeDimension 2 f ∧ IsProper f ∧ GeometricallyIntegral f ∧
-    Nonempty (differentialForms k f 2 ≅ SheafOfModules.unit X.ringCatSheaf) ∧
-    Subsingleton (TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology
-      (SheafOfModules.unit X.ringCatSheaf) 1)
-
-/-- The unpolarized K3 condition is preserved and reflected by every field
-extension, including inseparable extensions. Huybrechts, Chapter 17, §2.1. -/
-theorem isK3_fieldExtension_iff (k K : Type u) [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) :
-    IsK3 K (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) ↔
-      IsK3 k f := by
-  sorry
 
 /-- Every K3 surface over every field k is projective over k: X admits a closed
 immersion over k into the projective spectrum of the symmetric algebra of a
@@ -285,6 +271,42 @@ theorem IsK3.finiteSubgroup_card_le (k : Type u) [Field k] {X : Scheme.{u}}
     (G : Subgroup (Aut (Over.mk f))) [Finite G] :
     Nat.card G ≤ max (Nat.card (Matrix.GeneralLinearGroup (Fin 22) (ZMod 3)))
       (Nat.card (Matrix.GeneralLinearGroup (Fin 22) (ZMod 5))) := by
+  sorry
+
+/-- Mukai's bound: a finite group G of symplectic automorphisms of a K3 surface
+over a field of characteristic zero is isomorphic to a subgroup H of the Mathieu
+group M₂₃, the stabilizer of the letter 0 in the permutation model
+`TauCeti.Sporadic.M24` of M₂₄, such that H has at least five orbits on the 24
+letters, the stabilized letter included; and |G| ≤ 960. Symplectic means trivial
+on global two-forms (`TauCeti.AlgebraicGeometry.symplecticAut`). Membership in
+one of Mukai's eleven groups is not stated. Mukai, Theorems (0.3) and (0.6),
+Example (0.4), pp.184–185. -/
+theorem IsK3.mukaiMathieuBound (k : Type u) [Field k] [CharZero k] {X : Scheme.{u}}
+    [X.Over (Spec (.of k))] (hX : IsK3 k (X ↘ Spec (.of k)))
+    (G : Subgroup (Aut (Over.mk (X ↘ Spec (.of k))))) [Finite G]
+    (hG : G ≤ TauCeti.AlgebraicGeometry.symplecticAut k X) :
+    (∃ H : Subgroup (Equiv.Perm (Fin 24)),
+      H ≤ (MulAction.stabilizer TauCeti.Sporadic.M24 (0 : Fin 24)).map
+        (TauCeti.Sporadic.M24).subtype ∧
+      Nonempty (G ≃* H) ∧ 5 ≤ Nat.card (MulAction.orbitRel.Quotient H (Fin 24))) ∧
+    Nat.card G ≤ 960 := by
+  sorry
+
+/-- Tame Mathieu containment: a finite group G of symplectic automorphisms, of
+order prime to p, of a K3 surface over an algebraically closed field of
+characteristic p > 0 is isomorphic to a subgroup of M₂₃, the stabilizer of the
+letter 0 in `TauCeti.Sporadic.M24`; hence |G| ≤ 10200960. No orbit count is
+asserted: an exceptional group has four orbits. Dolgachev–Keum, Theorem 4.7,
+Theorem 5.2 and Proposition 5.14. -/
+theorem IsK3.tameMathieuEmbedding (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}}
+    [X.Over (Spec (.of k))] (hX : IsK3 k (X ↘ Spec (.of k))) (hp : ringChar k ≠ 0)
+    (G : Subgroup (Aut (Over.mk (X ↘ Spec (.of k))))) [Finite G]
+    (hG : G ≤ TauCeti.AlgebraicGeometry.symplecticAut k X)
+    (htame : ¬ ringChar k ∣ Nat.card G) :
+    ∃ H : Subgroup (Equiv.Perm (Fin 24)),
+      H ≤ (MulAction.stabilizer TauCeti.Sporadic.M24 (0 : Fin 24)).map
+        (TauCeti.Sporadic.M24).subtype ∧
+      Nonempty (G ≃* H) := by
   sorry
 
 /-! ## Layer 7: Polarizations and a finite-type atlas -/

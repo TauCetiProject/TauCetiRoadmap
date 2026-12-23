@@ -1,6 +1,7 @@
 import Mathlib
-import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.InternalEnergy.Basic
-import TauCeti.Probability.Distributions.Gaussian.Density
+import TauCeti.InformationTheory.DifferentialEntropy.Basic
+import TauCeti.InformationTheory.FisherInformation.Basic
+import TauCeti.Probability.DenoisingDiffusion.SmoothedDensity
 import TauCeti.Probability.Moments.Covariance
 
 /-!
@@ -8,24 +9,28 @@ import TauCeti.Probability.Moments.Covariance
 
 **This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
 headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the
-definitions they need; every definition has a real body. Every headline theorem of the README is
-statable at the pins and is stated here: the affine change of variables (1.2), the divergence from
-a Gaussian and the Gaussian maximum entropy (1.3), the monotonicity under convolution (1.4), de
-Bruijn's identity (2.2), the two ends of the heat flow (2.3), the weighted and the reciprocal forms
-of Stam's inequality for smoothed laws (3.2, 3.3), Lieb's form (4.1) and the entropy power
-inequality (4.2). The lemmas recorded in 2.1 and 3.1 of the README, its API lists and its Checks
-are not restated.
+one definition they need that the pinned Tau Ceti lacks, the entropy power, which has a real body.
+Every headline theorem of the README is statable at the pins. The affine change of variables (1.2)
+is proved in the pinned Tau Ceti as `TauCeti.differentialEntropy_map_affine` and is not restated.
+The others are stated here: the divergence from a Gaussian and the Gaussian maximum entropy (1.3),
+the monotonicity under convolution (1.4), de Bruijn's identity (2.2), the two ends of the heat
+flow (2.3), the weighted and the reciprocal forms of Stam's inequality for smoothed laws (3.2,
+3.3), Lieb's form (4.1) and the entropy power inequality (4.2). The lemmas recorded in 2.1 and 3.1
+of the README, its API lists and its Checks are not restated.
 
-Laws are probability measures on `EuclideanSpace ℝ (Fin d)`. The differential entropy is the
-negative of Tau Ceti's signed Boltzmann entropy against Lebesgue measure, an extended real that is
-`⊥` for a law without a density. The law of `X + √t Z` is `μ ∗ multivariateGaussian 0 (t • 1)`,
-whose density is `smoothedDensity μ 1 √t`, the definition of DenoisingDiffusion 3.1 copied with
-the same body because a roadmap's Lean file does not import another roadmap.
+Laws are probability measures on `EuclideanSpace ℝ (Fin d)`. The differential entropy is Tau
+Ceti's `TauCeti.differentialEntropy`, the negative of its signed Boltzmann entropy against Lebesgue
+measure, an extended real that is `⊥` for a law without a density. The law of `X + √t Z` is
+`μ ∗ multivariateGaussian 0 (t • 1)`, whose density for `t > 0` is `smoothedDensity μ 1 √t`,
+with Tau Ceti's `TauCeti.Probability.smoothedDensity` (the definition of DenoisingDiffusion 3.1).
+The Fisher information `∫⁻ ‖∇p‖² / p` of a density is Tau Ceti's
+`TauCeti.locationFisherInformation`, which the README writes `fisherInformation`.
 -/
 
 noncomputable section
 
 open MeasureTheory ProbabilityTheory InformationTheory Real TauCeti.Probability
+open TauCeti (differentialEntropy locationFisherInformation)
 open scoped ENNReal NNReal Gradient RealInnerProductSpace
 
 namespace TauCetiRoadmap.DifferentialEntropyAndEntropyPower
@@ -36,19 +41,14 @@ local notation "E" => EuclideanSpace ℝ (Fin d)
 
 /-! ## Layer 1: differential entropy and the Gaussian maximum -/
 
-/-- 1.1 The differential entropy `h(μ) = −D(μ ‖ Lebesgue)`, the negative of Tau Ceti's signed
-Boltzmann entropy against `volume`; it is `⊥` when `μ` has no density. -/
-def differentialEntropy (μ : Measure E) : EReal :=
-  -TauCeti.boltzmannEntropy volume μ
+/- 1.1 The differential entropy `h(μ) = −D(μ ‖ Lebesgue)` is Tau Ceti's
+`TauCeti.differentialEntropy`, the negative of its signed Boltzmann entropy against `volume`; it
+is `⊥` when `μ` has no density. -/
 
-/-- 1.2 Affine change of variables: for every law `μ`, every invertible linear map `A` and every
-`b`, the image of `μ` under `x ↦ A x + b` has differential entropy `h(μ) + log |det A|`, in `EReal`
-(infinite values included). -/
-theorem differentialEntropy_map_affine (μ : Measure E) [IsProbabilityMeasure μ] (A : E ≃L[ℝ] E)
-    (b : E) :
-    differentialEntropy (μ.map fun x ↦ A x + b) =
-      differentialEntropy μ + ((Real.log |LinearMap.det (A : E →ₗ[ℝ] E)| : ℝ) : EReal) :=
-  sorry
+/- 1.2 The affine change of variables, by which the image of a law `μ` under `x ↦ A x + b` has
+differential entropy `h(μ) + log |det A|` in `EReal`, is Tau Ceti's
+`TauCeti.differentialEntropy_map_affine` (stated for the map `x ↦ c + A x` and a finite measure,
+with the shift `μ(E) log |det A|`). -/
 
 /-- 1.3 The divergence of a law with a finite second moment from an arbitrary nondegenerate
 Gaussian law, in `EReal`. -/
@@ -83,15 +83,11 @@ theorem differentialEntropy_le_conv (μ ν : Measure E) [IsProbabilityMeasure μ
 
 /-! ## Layer 2: Fisher information and the heat flow -/
 
-/-- 2.1 The density of `c • X + s • Z` for `X ~ μ₀` and an independent standard Gaussian `Z`;
-the definition of DenoisingDiffusion 3.1, with the same body. -/
-def smoothedDensity (μ₀ : Measure E) (c s : ℝ) (y : E) : ℝ :=
-  ∫ x, multivariateGaussianPDFReal 0 ((s ^ 2) • (1 : Matrix (Fin d) (Fin d) ℝ)) (y - c • x) ∂μ₀
-
-/-- 2.1 The Fisher information `∫ ‖∇p‖² / p` of a density, in `[0, ∞]`; it is meant for positive
-differentiable densities and is applied here to smoothed densities only. -/
-def fisherInformation (p : E → ℝ) : ℝ≥0∞ :=
-  ∫⁻ y, ENNReal.ofReal (‖∇ p y‖ ^ 2 / p y)
+/- 2.1 For `s ≠ 0`, the density `smoothedDensity μ₀ c s` of `c • X + s • Z`, for `X ~ μ₀` and an
+independent standard Gaussian `Z`, is Tau Ceti's `TauCeti.Probability.smoothedDensity`; the Fisher
+information `∫⁻ ‖∇p‖² / p` of a density, in `[0, ∞]`, is Tau Ceti's
+`TauCeti.locationFisherInformation`. It is meant for positive differentiable densities and is
+applied here to smoothed densities only. -/
 
 /-- 2.2 De Bruijn's identity: for a law with a finite second moment and `t > 0`, the entropy of
 `X + √u Z` has derivative half the Fisher information of `X + √t Z` at `u = t`. -/
@@ -99,7 +95,7 @@ theorem hasDerivAt_differentialEntropy_conv (μ : Measure E) [IsProbabilityMeasu
     (hμ : Integrable (fun x ↦ ‖x‖ ^ 2) μ) {t : ℝ} (ht : 0 < t) :
     HasDerivAt
       (fun u : ℝ ↦ (differentialEntropy (μ ∗ multivariateGaussian 0 (u • 1))).toReal)
-      ((fisherInformation (smoothedDensity μ 1 √t)).toReal / 2) t :=
+      ((locationFisherInformation (smoothedDensity μ 1 √t)).toReal / 2) t :=
   sorry
 
 /-- 2.3 Small times: for a law with a finite second moment, `h(X + √t Z) → h(X)` in `EReal` as
@@ -127,17 +123,17 @@ theorem tendsto_differentialEntropy_conv_sub_atTop (μ : Measure E) [IsProbabili
 theorem fisherInformation_conv_le (μ ν : Measure E) [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] {s u : ℝ} (hs : 0 < s) (hu : 0 < u) {l : ℝ} (hl₀ : 0 ≤ l)
     (hl₁ : l ≤ 1) :
-    fisherInformation (smoothedDensity (μ ∗ ν) 1 √(s + u)) ≤
-      ENNReal.ofReal (l ^ 2) * fisherInformation (smoothedDensity μ 1 √s) +
-        ENNReal.ofReal ((1 - l) ^ 2) * fisherInformation (smoothedDensity ν 1 √u) :=
+    locationFisherInformation (smoothedDensity (μ ∗ ν) 1 √(s + u)) ≤
+      ENNReal.ofReal (l ^ 2) * locationFisherInformation (smoothedDensity μ 1 √s) +
+        ENNReal.ofReal ((1 - l) ^ 2) * locationFisherInformation (smoothedDensity ν 1 √u) :=
   sorry
 
 /-- 3.3 Stam's inequality for smoothed laws: `1/J(X_s) + 1/J(Y_u) ≤ 1/J(X_s + Y_u)`. -/
 theorem inv_fisherInformation_add_le (μ ν : Measure E) [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] {s u : ℝ} (hs : 0 < s) (hu : 0 < u) :
-    (fisherInformation (smoothedDensity μ 1 √s))⁻¹ +
-        (fisherInformation (smoothedDensity ν 1 √u))⁻¹ ≤
-      (fisherInformation (smoothedDensity (μ ∗ ν) 1 √(s + u)))⁻¹ :=
+    (locationFisherInformation (smoothedDensity μ 1 √s))⁻¹ +
+        (locationFisherInformation (smoothedDensity ν 1 √u))⁻¹ ≤
+      (locationFisherInformation (smoothedDensity (μ ∗ ν) 1 √(s + u)))⁻¹ :=
   sorry
 
 /-! ## Layer 4: the entropy power inequality -/

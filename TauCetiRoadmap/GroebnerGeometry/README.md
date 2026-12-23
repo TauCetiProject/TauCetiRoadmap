@@ -397,6 +397,26 @@ Tau Ceti `MonomialOrder.IsGroebnerBasis.isRemainder_iff_eq_normalForm` and
 - Over `ℤ` in the same lexicographic order, dividing `2x³` by `{x² − y}` gives `2xy`.
 - Division by `{1}` gives zero, and division by the empty set returns the dividend.
 
+### 1.12 Base change for monic Gröbner bases
+
+Let `φ : R →+* S` be a map of commutative rings with `S` nontrivial. If `G` is a Gröbner basis
+of `I` and every nonzero member of `G` is monic, its coefficientwise image is a Gröbner basis
+of the extended ideal. The nonzero basis elements retain their leading exponents, the standard
+monomials agree, and normal form commutes with the coefficient map. A reduced Gröbner basis
+maps to a reduced Gröbner basis. For a monic polynomial the coefficient at the leading exponent
+remains one and the support can only shrink. For the basis assertion, extend the standard-monomial
+basis of the quotient along `φ`, using the polynomial quotient base-change isomorphism. Division
+by the images of the basis elements produces a remainder supported on those standard monomials.
+In the extended ideal that remainder must vanish by linear independence. This also identifies
+the normal form after base change.
+
+*Needs:* §§1.1–1.2, §1.5; Mathlib `Module.Basis.baseChange`;
+Tau Ceti `Ideal.tensorQuotientMvPolynomialEquiv`.
+
+**Check.** The reduced Gröbner basis `{x + y}` for lexicographic order `x > y` over `ℤ`
+specializes to the reduced basis `{x + y}` over `𝔽₂`. The polynomial `2x + y` has a nonunit
+leading coefficient over `ℤ`, and its leading exponent changes under the same map.
+
 ### Examples
 
 The reduced basis `{x − y, y² − 1}` of §1.4; the standard monomials of `(x² − y)` for two orders
@@ -1343,6 +1363,8 @@ quasi-coherent algebras; ClassicalGroups Layer 6.
 - McKaySkewGroup §7.2 consumes Layer 1's standard monomials and normal forms (§1.2).
 - MultivariateSignDetermination §1.2 uses §1.11 to identify quotient coordinates
   with the coefficients of a terminal remainder.
+- [ComprehensiveGroebnerSystemsAndCovers](../ComprehensiveGroebnerSystemsAndCovers/README.md)
+  uses §1.12 to specialize reduced monic bases on parameter charts.
 - TensorProductCombinatorics §1.5 consumes Layer 2's exponent monoid, generated lattice and
   cone, saturation and Gordan comparisons (§§2.1–2.3).
 - ReductiveGroups §10D consumes Layer 5's flag-minor algebra, its standard monomials and its
@@ -1374,6 +1396,8 @@ prove.
 
 Left to other roadmaps:
 
+- Parameter strata and the specialization of polynomial families over them belong to
+  [ComprehensiveGroebnerSystemsAndCovers](../ComprehensiveGroebnerSystemsAndCovers/README.md).
 - Identifications with Grassmannian and flag schemes, comparisons of sections and geometric Schubert
   ideals are SchubertGeometry's (Layer 6); they consume the polynomial results of Layer 5. No
   identification of a scheme with a homogeneous space is an input to this roadmap, and no Schubert or
@@ -1412,6 +1436,9 @@ Other roadmaps cite sections of this roadmap by the labels of its former numberi
   `MvPolynomial.renameEquiv`, `MvPolynomial.aeval`, `MvPolynomial.weightedHomogeneousComponent`,
   `MvPolynomial.weightedTotalDegree`, `MvPolynomial.weightedHomogeneousSubmodule`, `Finsupp.weight`,
   ideals, spans and quotients, and the Hilbert basis theorem.
+- **Extension of a basis.** `Module.Basis.baseChange` from
+  `Mathlib/LinearAlgebra/TensorProduct/Basis.lean` supplies the basis of the scalar extension
+  in §1.12.
 - **Monoid algebras and toric comparisons.** `AddMonoidAlgebra`, `AddMonoidAlgebra.single`,
   `AddMonoidAlgebra.mapDomainAlgHom`, `AddMonoidAlgebra.tensorEquiv`,
   `AddMonoidAlgebra.toMultiplicativeAlgEquiv`, `AddMonoidAlgebra.scalarTensorEquiv`,
@@ -1433,6 +1460,9 @@ in Mathlib would replace the corresponding Tau Ceti one.
 
 ### From Tau Ceti
 
+- **Base change of polynomial quotients.** `Ideal.tensorQuotientMvPolynomialEquiv` from
+  `TauCeti/RingTheory/MvPolynomial/Quotient/Basic.lean` identifies the scalar extension of the
+  quotient with the polynomial quotient by the extended ideal in §1.12.
 - **Gröbner bases** (`TauCeti/RingTheory/MvPolynomial/Groebner/`, namespace `MonomialOrder`):
   `IsRemainder`, `IsGroebnerBasis`, `exists_isRemainder`, `isGroebnerBasis_self`,
   `IsGroebnerBasis.mono`, `isGroebnerBasis_sdiff_singleton_zero`, `IsGroebnerBasis.ideal_eq_span`,

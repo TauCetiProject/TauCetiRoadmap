@@ -2,13 +2,16 @@
 
 **Summary.** This roadmap builds Euclidean geometric measure theory as a reusable library, from the
 length of a rectifiable curve to the structure of sets of finite perimeter and the Gauss–Green
-formula. Its objects are rectifiable curves; countably rectifiable sets with their approximate
-tangent planes; functions of bounded variation (BV) on an open set `Ω`, whose distributional
-derivative `Du` is a vector-valued Radon measure; and sets of locally finite perimeter, whose
-indicators are locally BV, with their essential boundary, reduced boundary `∂*E` and outer normal
-`ν_E`. Every ambient space is a finite-dimensional real inner product space of dimension `n` with
-Lebesgue measure, and `Hᵏ` is the `k`-dimensional Hausdorff measure normalized to agree with
-Lebesgue measure on `k`-planes.
+formula. Its objects are rectifiable curves and the integrals of functions along them with respect
+to arclength; countably rectifiable sets with their approximate tangent planes, and the Jones
+β-numbers that measure how far a set is from a plane at each scale; functions of bounded variation
+(BV) on an open set `Ω`, whose distributional derivative `Du` is a vector-valued Radon measure; and
+sets of locally finite perimeter, whose indicators are locally BV, with their essential boundary,
+reduced boundary `∂*E` and outer normal `ν_E`. Up to the last layer, every ambient space is a
+finite-dimensional real inner product space of dimension `n` with Lebesgue measure, and `Hᵏ` is the
+`k`-dimensional Hausdorff measure normalized to agree with Lebesgue measure on `k`-planes. The last
+layer states perimeter, sets of finite perimeter, clusters and the reduced boundary on a Riemannian
+manifold whose volume is weighted by a positive density `e^{−W}`.
 
 The headline theorems are these.
 
@@ -38,11 +41,12 @@ supplies the weak derivatives, Lipschitz domains and Sobolev trace that the BV t
 continuous curves, both used for planar Jordan domains; [Isoperimetry](../Isoperimetry/README.md)
 uses the whole roadmap for the sharp isoperimetric inequality.
 
-The layers below are built in order: Layer 1 curves and arclength; Layer 2 tangent planes,
-graphs and the coarea formula; Layer 3 the vector-measure derivative and operations on `BV(Ω)`;
-Layer 4 strict approximation, compactness and regular levels; Layer 5 the blow-up theorem and
-De Giorgi's and Federer's theorems; Layer 6 Gauss–Green, Lipschitz domains, BV traces and Jordan
-curves.
+The layers below are built in order: Layer 1 curves, arclength and the arclength integral; Layer 2
+tangent planes, graphs, the coarea formula and β-numbers; Layer 3 the vector-measure derivative and
+operations on `BV(Ω)`; Layer 4 strict approximation, compactness and regular levels; Layer 5 the
+blow-up theorem and De Giorgi's and Federer's theorems; Layer 6 Gauss–Green, Lipschitz domains, BV
+traces and Jordan curves; Layer 7 perimeter and the reduced boundary on weighted Riemannian
+manifolds.
 
 ## Conventions
 
@@ -55,7 +59,8 @@ curves.
    are stated in the generality their statements permit (metric, pseudometric or normed targets).
    Bounded Lipschitz domains are open sets of `WithLp 2 (ℝ × E)` satisfying
    `Set.IsLipschitzDomainWith`, the boundary-regularity and chart convention of PDE §1.6; their
-   dimension is `n = 1 + finrank ℝ E`.
+   dimension is `n = 1 + finrank ℝ E`. Layer 7 works on weighted Riemannian manifolds, with the
+   conventions stated at its start.
 2. **Measurability.** Lebesgue measurability of a set means `NullMeasurableSet E volume`;
    `MeasurableSet` is used for a Borel representative, and results transfer by equality almost
    everywhere. The perimeter theory accommodates every Lebesgue-measurable representative,
@@ -94,14 +99,18 @@ curves.
    indicator is in `BV_loc(Ω)`; the perimeter measure is `|Dχ_s|`, whose value on `Ω` is the
    perimeter. Finite perimeter on the whole space means `P(s; ⊤) < ∞` and does not require finite
    volume; membership of the indicator in `BV` requires finite volume as well. Every theorem says
-   which of the two it assumes. Complements have the same perimeter.
+   which of the two it assumes. Complements have the same perimeter. On a Riemannian manifold with a
+   weight, perimeter and finite and locally finite perimeter are those of §7.1 and §7.2, of which
+   these are the flat case with the weight `0`.
 8. **Boundaries and the normal.** The topological frontier, the essential boundary
    (`TauCeti.essentialBoundary`, the points at which `s` has neither density `0` nor density `1`,
    densities taken over closed balls as in `TauCeti.HasDensityAt`) and the
    reduced boundary (`TauCeti.reducedBoundary`) are distinct; the last two are independent of the
    a.e. representative. The outer normal is `TauCeti.outerNormal`, with the sign
    `Dχ_E = −ν_E |Dχ_E|`, so that `Dχ_E = −ν_E Hⁿ⁻¹⌊∂*E` once Layer 5 identifies the perimeter
-   measure.
+   measure. On a Riemannian manifold the perimeter measure, reduced boundary and outer normal are
+   those of §7.3, where the outer normal is likewise minus the limit of the averages of the polar
+   field.
 9. **Jacobians.** The Jacobian of a linear map between inner product spaces is Mathlib's
    [`LinearMap.normDet`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/NormDet.html#LinearMap.normDet),
    which is `0` on non-injective maps; the area Jacobian of `f` at `x` is `(fderiv ℝ f x).normDet`
@@ -120,7 +129,8 @@ curves.
 
 ## Layer 1: rectifiable curves and arclength
 
-This layer completes the comparison of the length of a curve with its derivative. Its inputs are
+This layer completes the comparison of the length of a curve with its derivative and integrates
+functions along rectifiable curves with respect to arclength (§1.2). Its inputs are
 the arclength factorization, the length formulas for absolutely continuous and `C¹` curves, the
 comparison of length with the `H¹` measure of the trace and the Banach indicatrix, all named in the
 supplier contracts (Layer 1 group), on Mathlib's `eVariationOn`, `variationOnFromTo` and
@@ -182,6 +192,67 @@ and the declarations named in the route.
   `γ = c ∘ s` holds; on `(1, 2)`, `γ' = 0 = s'` and the factorization identities say nothing about
   `c'`.
 
+### 1.2 The arclength integral
+
+Let `X` be a metric space with its Borel σ-algebra and `γ : ℝ → X` a curve continuous and of
+bounded variation on `[a, b]`, `a ≤ b`, with length `L = (eVariationOn γ (Icc a b)).toReal` and
+unit-speed reparametrization `c = naturalParameterization γ (Icc a b) a` (Convention 4). For a Borel
+`ρ : X → [0, ∞]`, define the arclength integral `∫_γ ρ ds = ∫⁻_{[0, L]} ρ(c(ℓ)) dℓ` (Hajłasz 2003,
+Theorem 3.2 and Definition 3.11); for a Borel
+`ρ : X → ℝ` with `∫_γ |ρ| ds < ∞` it is the Bochner integral of `ρ ∘ c` on `[0, L]`. The integral
+counts multiplicity: an arc of `X` traversed twice contributes twice. For a curve continuous on an
+interval `J` of any kind and a Borel `ρ : X → [0, ∞]`, define the extended arclength integral as
+the supremum, over compact `[a, b] ⊆ J`, of `∫_{γ|[a, b]} ρ ds` when `γ` has bounded variation on
+`[a, b]` and of `∞` otherwise; on a locally rectifiable curve (`LocallyBoundedVariationOn γ J`) it
+is the supremum of the arclength integrals of its compact subarcs, and a compact path that is not
+rectifiable has extended integral `∞` for every `ρ`, the convention used for the modulus of a family
+of curves: such a path imposes no condition on the admissible functions, and the modulus of a family
+is that of its rectifiable members (for families of nonconstant rectifiable curves, Hajłasz 2003,
+Definition 5.1). The arclength
+integral is not the line integral of a `1`-form along a rectifiable curve, which
+DifferentialGeometry's section *Rectifiable curves and geometric measure theory* builds and
+which changes sign when the curve is reversed. Prove:
+
+- *Speed formula.* If `X` is a finite-dimensional real normed space and `γ` is absolutely continuous
+  on `[a, b]`, then `∫_γ ρ ds = ∫⁻_{[a, b]} ρ(γ(t)) ‖γ'(t)‖ₑ dt`; for the graph `t ↦ (t, h(t))` of a
+  `C¹` function `h` in the Euclidean plane `EuclideanSpace ℝ (Fin 2)` the factor is `√(1 + h'(t)²)`.
+  For Lipschitz curves in a metric space, with the metric derivative in place of `‖γ'‖`, this is
+  Hajłasz 2003, Theorem 3.12.
+- *Reparametrization and additivity.* For `φ` continuous and monotone, increasing or decreasing,
+  from `[a', b']` onto `[a, b]`, `∫_{γ ∘ φ} ρ ds = ∫_γ ρ ds`; for `a ≤ b ≤ b'` the integral over
+  `[a, b']` is the sum of those over `[a, b]` and `[b, b']`; `ρ = 1` gives `L`. On a compact interval
+  on which `γ` has bounded variation, the extended integral is `∫_γ ρ ds`.
+- *Multiplicity.* If `X` is a finite-dimensional real inner product space,
+  `∫_γ ρ ds = ∫ ρ(y) #(γ⁻¹(y) ∩ [a, b]) dH¹(y)` with the fibre count in `[0, ∞]`; when `γ` is
+  injective on `(a, b)` this is `∫_{γ([a, b])} ρ dH¹`.
+
+*Route.* The speed formula is the change of variables `ℓ = s(t)`: `s` is absolutely continuous and
+monotone with `s' = ‖γ'‖` almost everywhere (§1.1), and the image of `s'(t) dt` on `[a, b]` under `s`
+is Lebesgue measure on `[0, L]`. Reparametrization and additivity follow from the uniqueness of the
+unit-speed factorization. For the multiplicity form, apply the weighted curve area formula to the
+`1`-Lipschitz `c` on `[0, L]`; the fibres of `c` are the images under `s` of those of `γ`, which
+differ from them in number only at the countably many values taken on intervals where `γ` is
+constant. *Needs:* §1.1; Mathlib `naturalParameterization`, `variationOnFromTo.comp_eq_of_monotoneOn`;
+Tau Ceti `LocallyBoundedVariationOn.naturalParameterization_variationOnFromTo`,
+`BoundedVariationOn.image_variationOnFromTo_Icc`, `BoundedVariationOn.eqOn_naturalParameterization`,
+`BoundedVariationOn.eqOn_naturalParameterization_comp_of_monotoneOn`,
+`BoundedVariationOn.eqOn_naturalParameterization_comp_of_antitoneOn`,
+`AbsolutelyContinuousOnInterval.map_withDensity_deriv_of_monotoneOn`,
+`LipschitzOnWith.lintegral_enorm_deriv_mul_eq_lintegral_tsum`.
+
+**Checks.**
+- `γ(t) = (t, t)` on `[0, 1]` in `EuclideanSpace ℝ (Fin 2)` and `ρ(x, y) = x`:
+  `∫_γ ρ ds = ∫_0^1 t √2 dt = √2/2`, and through `c(ℓ) = (ℓ/√2, ℓ/√2)` on `[0, √2]` also
+  `∫_0^{√2} ℓ/√2 dℓ = √2/2`; the reparametrization
+  `t ↦ (t², t²)` gives `∫_0^1 t² · 2√2 t dt = √2/2` again. The integral without the speed,
+  `∫_0^1 ρ(γ(t)) dt`, gives `1/2` for the first parametrization and `1/3` for the second.
+- `γ(t) = t` on `[0, 1]` and `2 − t` on `[1, 2]` in `ℝ`, with `ρ = 1`: `∫_γ ρ ds = 2` while
+  `H¹(γ([0, 2])) = 1`, so the integral is not an integral over the trace; a constant path has integral
+  `0` for every `ρ`.
+- `γ(t) = (t, t sin(1/t))`, `γ(0) = 0`, is continuous on `[0, 1]` and not rectifiable there: its
+  extended integral on `[0, 1]` is `∞` even for `ρ = 0`, while on `(0, 1]`, where it is locally
+  rectifiable, the extended integral of `ρ = 0` is `0`.
+
 ### Examples
 
 - The circle traversed twice, `t ↦ exp(it)` on `[0, 4π]`, has fibre multiplicity
@@ -196,16 +267,17 @@ and the declarations named in the route.
 
 ### Dependencies
 
-Mathlib's variation, constant-speed and absolutely continuous APIs and the supplier contracts of the
-Layer 1 group; no other layer.
+Mathlib's variation, constant-speed and absolutely continuous APIs, its Lebesgue integral for §1.2,
+and the supplier contracts of the Layer 1 group; no other layer.
 
 ## Layer 2: rectifiability, area and coarea
 
 This layer gives countably rectifiable sets their tangent structure and completes the area and
 coarea formulas: approximate tangent planes and the density theorem, graphs in every codimension,
 tangential differentiation with the tangential area formula, and the coarea formula for every
-Lipschitz map. It uses countable rectifiability with its closure and transport API, the area formula
-for Lipschitz maps with weights and extended multiplicity, sphere measure, polar integration, slicing,
+Lipschitz map; it also defines the Jones β-numbers, which measure how far a set is from a plane at
+each scale (§2.5). It uses countable rectifiability with its closure and transport API, the area
+formula for Lipschitz maps with weights and extended multiplicity, sphere measure, polar integration, slicing,
 and the coarea formulas for linear maps and for maps with surjective derivative, all named in the
 supplier contracts (Layer 2 group). The differentiability, covering, measurability and approximation
 lemmas these targets need are targets of this layer, using Mathlib's Rademacher theorem rather than
@@ -365,6 +437,66 @@ Mathlib `LipschitzWith.ae_differentiableAt`, `exists_partition_approximatesLinea
 - For `dim F = dim E` the fibres carry `H⁰`, counting measure, and the formula is the area formula
   with multiplicity.
 
+### 2.5 Jones β-numbers
+
+Let `X` be a metric space with its Borel σ-algebra, `Σ ⊆ X`, `σ` a locally finite Borel measure on
+`X`, `A ⊆ X` a Borel observation set, `r > 0` a scale and `𝒫` a nonempty family of nonempty subsets
+of `X`, the competitors; write `d(y, H) = Metric.infEDist y H`. Define, for `1 ≤ p < ∞` and
+`0 < σ(A) < ∞`, `β_p(σ; A, r, 𝒫) = inf_{H ∈ 𝒫} (⨍⁻_A (d(y, H)/r)^p dσ(y))^{1/p}`, the average being
+Mathlib's `MeasureTheory.laverage` of `σ` restricted to `A`, and
+`β_∞(Σ; A, r, 𝒫) = inf_{H ∈ 𝒫} sup_{y ∈ Σ ∩ A} d(y, H)/r`, the supremum over the empty set being `0`;
+both take values in `[0, ∞]`. The observation set and the scale are separate parameters, so that
+each convention below is an instance with all its multipliers explicit.
+
+- *Euclidean numbers.* For a finite-dimensional real inner product space `E`, `0 ≤ k ≤ dim E`,
+  `x ∈ E` and `r > 0`, `β_{k,p}(σ; x, r)` and `β_{k,∞}(Σ; x, r)` take `A = closedBall x r` and for `𝒫`
+  the affine subspaces of `E` whose direction has dimension `k` (`AffineSubspace`).
+- *Numbers of cubes.* In `EuclideanSpace ℝ (Fin n)`, for a closed cube
+  `Q = ∏ᵢ [aᵢ, aᵢ + ℓ]`, `ℓ > 0`, and `3Q = ∏ᵢ [aᵢ − ℓ, aᵢ + 2ℓ]`, `β_{k,Σ}(Q) = β_∞(Σ; 3Q, ℓ√n, 𝒫)`
+  with `ℓ√n = diam Q` and `𝒫` the `k`-dimensional affine subspaces meeting `3Q`; the numbers of cubes
+  of a planar set are the case `n = 2`, `k = 1`.
+- *Parabolic numbers.* On Tau Ceti's `TauCeti.ParabolicSpaceTime E`, space-time `E × ℝ` with the
+  distance `‖x − y‖ + |t − s|^{1/2}`, the competitors are the time-independent planes `H × ℝ` for the
+  affine subspaces `H` of `E` of dimension `k` (`k = dim E − 1` for hyperplanes), and the observation
+  set is the closed parabolic ball about `(x, t)` of radius `r`; with them `β_p` and `β_∞` are the
+  parabolic numbers `β_{k,p}(σ; (x, t), r)` and `β_{k,∞}(Σ; (x, t), r)`.
+
+The numbers of the literature are instances with other multipliers. Jones's number of a dyadic
+square `Q` of side `ℓ` in the plane, the width of the narrowest strip containing `Σ ∩ 3Q` divided by
+`ℓ` (Jones 1990, §1, p. 2), is `β_∞(Σ; 3Q, ℓ/2, 𝒫) = 2√2 β_{1,Σ}(Q)`, and the number `β_Σ(3Q)` of
+the traveling salesman theorem in `ℝⁿ` (Badger–Schul 2017, Definition 3.3 and Theorem 3.4) is
+`β_∞(Σ; 3Q, 3ℓ√n, 𝒫) = β_{1,Σ}(Q)/3`, with `𝒫` the lines. The `L^p` numbers of a bounded Borel set
+`E ⊆ ℝⁿ` of positive diameter with `σ(E) > 0` (Badger–Schul 2017, (1.6), (1.7) and the sentence
+after them) are `β_p(σ; E, diam E, 𝒫)` with `𝒫` the `k`-dimensional affine subspaces, so that
+`β_{k,p}(σ; x, r)` is twice their number of `closedBall x r`; a number that integrates against `r⁻ᵏ σ` instead of averaging
+is `(σ(A)/rᵏ)^{1/p}` times the averaged number of the same scale (Badger–Schul 2017, (1.9), for
+`p = 2`). The parabolic numbers `γ` of Bortz, Hoffman, Hofmann, Luna-Garcia and Nyström (Bortz et al.
+2023, Definition 2.9 and the definition of `γ` before (2.17)) are `β_2(σ; A, r, 𝒫)` with `𝒫` the
+hyperplanes `H × ℝ`, `σ` the parabolic surface measure of `Σ`, and for `A` the open parabolic cube
+`{(y, s) : |yᵢ − xᵢ| < r, |s − t| < r²}` in place of the ball.
+
+Prove that the parabolic distance from `(y, s)` to `H × ℝ` is the Euclidean distance from `y` to `H`;
+that if `σ(A ∖ Σ) = 0` and `0 < σ(A) < ∞`, then `β_p ≤ β_q ≤ β_∞` for `1 ≤ p ≤ q < ∞`, by Hölder's
+inequality for the probability measure `σ(A)⁻¹ σ⌊A`; and that the numbers are unchanged when an
+isometry of `X` onto another metric space is applied to `Σ`, `σ`, `A` and `𝒫` together, and, on `E`
+and on parabolic space-time, when the dilation `y ↦ λy`, respectively `(y, s) ↦ (λy, λ²s)`, `λ > 0`,
+is applied to them and the scale `r` is replaced by `λr`. *Needs:* Mathlib `MeasureTheory.laverage`,
+`Metric.infEDist`, `AffineSubspace`; Tau Ceti `TauCeti.ParabolicSpaceTime`.
+
+**Checks.**
+- In `ℝ²`, `k = 1`, `σ` the counting measure on `Σ = {(−1, 0), (1, 0), (0, 1)}`, `x = 0` and `r = 2`:
+  the mean-square best line passes through the centroid `(0, 1/3)` parallel to the first axis, with
+  mean squared distance `2/9`, so `β_{1,2} = (2/9)^{1/2}/2 = √2/6 = 0.235702`, while
+  `β_{1,∞} = 1/4`, half the least altitude `1` of the triangle divided by `r`. Normalizing by
+  `r⁻¹ = 1/2` instead of `σ(A)⁻¹ = 1/3` would give `(1/12)^{1/2} = 0.288675`, larger than `β_{1,∞}`.
+- On `TauCeti.ParabolicSpaceTime ℝ`, `k = 0`, the line `Σ = {(s, s)}` meets the closed parabolic
+  ball of radius `2` about the origin in `{(s, s) : |s| ≤ 1}`, since `|s| + |s|^{1/2} ≤ 2` exactly when
+  `|s| ≤ 1`; the best competitor is `{0} × ℝ` and `β_∞ = 1/2`. As a subset of `ℝ²` the same line has
+  Euclidean `β_{1,∞} = 0` at every scale: the time-independent competitors are what detect its
+  motion.
+- A set contained in one competitor has `β_∞ = 0`, and `β_p = 0` for every measure `σ` with
+  `σ(A ∖ Σ) = 0`.
+
 ### Examples
 
 - Prove that the graph of the identity of `ℝ²` over a measurable `s ⊆ ℝ²`, the image of `s` under
@@ -379,7 +511,9 @@ Mathlib `LipschitzWith.ae_differentiableAt`, `exists_partition_approximatesLinea
 
 ### Dependencies
 
-Layer 1 is not used. The supplier contracts of the Layer 2 group and Mathlib's Rademacher theorem.
+Layer 1 is not used. The supplier contracts of the Layer 2 group and Mathlib's Rademacher theorem;
+§2.5 uses only Mathlib's affine subspaces, distances to sets and averages and Tau Ceti's parabolic
+space-time.
 
 <a id="g3--distributional-bv-and-variation-measures"></a>
 
@@ -709,7 +843,7 @@ sections) are proved directly; in dimension zero the reduced boundary is empty.
 
 ### 5.3 De Giorgi's structure theorem
 
-Prove `countablyRectifiable_reducedBoundary`: the reduced boundary of a set of locally finite perimeter
+Prove that the reduced boundary of a set of locally finite perimeter
 in `Ω` is countably `(n − 1)`-rectifiable; and `variationMeasure_indicator_eq_comap_restrict_reducedBoundary`:
 its perimeter measure `|Dχ_s|` on `Ω` is `Hⁿ⁻¹` restricted to the reduced boundary (Simon 1983,
 Theorem 14.3, p. 72, for a set of locally finite perimeter in an open set).
@@ -736,6 +870,9 @@ lives on the subtype `Ω`, and the comparison transports `Hⁿ⁻¹⌊∂*s` alo
 `TauCeti.ae_tendsto_euclideanHausdorffMeasure_inter_closedBall_div`, `TauCeti.ae_mem_reducedBoundary`,
 `TauCeti.ae_outerNormal_eq`; Mathlib `Besicovitch.ae_tendsto_rnDeriv`.
 
+*In Tau Ceti:* (the rectifiability, for every `s` and every additive Haar measure)
+`TauCeti.countablyRectifiable_reducedBoundary`.
+
 **Checks.**
 - The ball of radius `r` about `c`: the reduced boundary is the sphere, `Dχ = −((x − c)/r) Hⁿ⁻¹⌊sphere`
   and `|Dχ|(ℝⁿ) = Hⁿ⁻¹(sphere) = n ω_n r^{n−1}`, agreeing with `TauCeti.perimeter_ball` and
@@ -754,8 +891,7 @@ finite perimeter in `Ω`, the points of `Ω` in the essential boundary and outsi
 form an `Hⁿ⁻¹`-null set (Maggi 2012, Chapter 16, pp. 183–184, for sets of locally finite perimeter in
 the whole space; the form in `Ω` follows by applying it to `s ∩ B` for balls `B` with closure in `Ω`,
 whose radii are chosen, by the truncation inequality of §5.1, so that `s ∩ B` has finite perimeter).
-Prove
-`perimeter_le_euclideanHausdorffMeasure_essentialBoundary_inter`:
+Prove that
 for every Lebesgue-measurable `s` and open `Ω`, `P(s; Ω) ≤ Hⁿ⁻¹(∂ᴹs ∩ Ω)` in `[0, ∞]`, where `∂ᴹs` is the
 essential boundary. It is derived here from the criterion below: when `s` has locally finite perimeter
 in `Ω`, De Giorgi's theorem (§5.3) and the inclusion `∂*s ⊆ ∂ᴹs` give it, and otherwise the criterion
@@ -775,6 +911,8 @@ about the perimeter, never a smoothness hypothesis. *Needs:* §5.1, §5.3; Tau C
 `TauCeti.measure_essentialBoundary`, `TauCeti.reducedBoundary_subset_essentialBoundary`,
 `TauCeti.essentialBoundary_subset_frontier`, `TauCeti.min_measure_inter_measure_sdiff_rpow_le_perimeter`,
 `TauCeti.perimeter_le_liminf`.
+
+*In Tau Ceti:* (the bound) `TauCeti.perimeter_le_euclideanHausdorffMeasure_essentialBoundary_inter`.
 
 **Checks.**
 - `s` the unit ball together with `ℚⁿ` outside it, a null dense set: `P(s) = n ω_n`, the essential
@@ -992,6 +1130,207 @@ Layers 1, 4 and 5; PDE §1.6 for Lipschitz domains and the Sobolev trace; Confor
 §5.3–§5.6, ContourIntegration Layer 0 and DifferentialGeometry 5.6.1 and 5.6.3 for §6.4;
 DifferentialGeometry 12.5 for the smooth-domain comparison of §6.2 only.
 
+## Layer 7: perimeter on weighted Riemannian manifolds
+
+This layer states perimeter on a Riemannian manifold whose volume carries a positive density: the
+weighted perimeter, sets of finite and of locally finite perimeter with clusters, and the perimeter
+measure, outer normal and reduced boundary. On a flat space with the weight `0` they are the notions
+of Conventions 7 and 8. Throughout, `M` is a smooth manifold of dimension `n` without boundary,
+Hausdorff and second countable, modelled through a boundaryless model with corners `I` on a
+finite-dimensional real normed space, with a smooth Riemannian metric `g` (Mathlib's
+`RiemannianBundle` and `IsContMDiffRiemannianBundle`), its Borel σ-algebra and its Riemannian
+distance (`IsRiemannianManifold`). Its volume `vol_g` is Tau Ceti's orientation-free
+`TauCeti.riemannianVolume I M`, and the divergence `div X` of a `C¹` vector field is
+`TauCeti.Manifold.divergence I X`, the trace of its Levi-Civita covariant derivative. A weight is a
+function `W : M → ℝ` of class `C¹`, with measure `μ = e^{−W} vol_g` and weighted divergence
+`div_μ X = div X − dW(X)`, where `dW(X)` at `x` is Mathlib's `mvfderiv I W x (X x)`, so that
+`div(e^{−W} X) = e^{−W} div_μ X`. A set is Lebesgue measurable when it is `NullMeasurableSet` for
+`vol_g`, equivalently for `μ`. The unit round sphere `Sⁿ`, `n ≥ 1`, is the unit sphere of `ℝⁿ⁺¹`
+with Tau Ceti's round metric `TauCeti.sphereRoundMetric` and the distance of that metric, the angle
+between two points (`TauCeti.riemannianEDist_sphere`), not the chordal distance its points inherit
+from `ℝⁿ⁺¹`; its volume is `(n + 1) ω_{n+1}` (`TauCeti.riemannianTotalVolume_sphere`), and its
+normalized volume `vol_g / vol_g(Sⁿ)` is the measure of the constant weight `log vol_g(Sⁿ)`. A
+flat space is a finite-dimensional real inner product space `E` with the model `𝓘(ℝ, E)` and its
+standard metric; there `vol_g = volume` (`TauCeti.riemannianVolume_eq_volume`) and
+`div X` is the trace of the derivative (`TauCeti.Manifold.divergence_eq_trace_fderiv_model_space`).
+The Tau Ceti inputs are named in the supplier contracts (Layer 7 group).
+
+### 7.1 Weighted perimeter on a Riemannian manifold
+
+For a weight `W`, an open `U ⊆ M` and a Lebesgue-measurable `s ⊆ M`, define the weighted perimeter
+`P_μ(s; U) ∈ [0, ∞]` of `s` in `U` as the supremum of `∫_s div_μ X dμ` over the smooth vector fields
+`X` with compact support in `U` and `g(X, X) ≤ 1` everywhere; `P_μ(s) = P_μ(s; M)`, and the
+Riemannian perimeter `P_g(s; U)` is the case `W = 0`. For an oriented and connected `M`, a smooth `W` and
+`μ(s ∩ U) < ∞` this is the supremum (12) of Ambrosio–Ghezzi–Magnani 2015 for the indicator of `s`
+and the volume form `e^{−W}` times that of `g`, whose divergence (5) is `div_μ`; it is finite
+exactly when `s` has finite perimeter in `U` in their Definition 2.1 (Riemannian manifolds are a
+case of their setting by Remark 2). A constant weight `c` gives `e^{−c} P_g`, so the
+perimeter for the normalized volume of `Sⁿ` is `P_g / vol_g(Sⁿ)`. On a flat space this is the
+weighted perimeter `TauCeti.weightedPerimeter W U s` of GaussianIsoperimetryAndClusters §2.1, and
+with the weight `0` the perimeter `TauCeti.perimeter volume U s` of Convention 7. Prove:
+
+- *Null sets, complements and monotonicity.* `P_μ(s; U)` depends only on `s ∩ U` up to null sets;
+  `P_μ(M ∖ s; U) = P_μ(s; U)` and `P_μ(∅; U) = P_μ(M; U) = 0`, since
+  `∫_M div_μ X dμ = ∫_M div(e^{−W} X) dvol_g = 0`; and `P_μ(s; U) ≤ P_μ(s; U')` for open `U ⊆ U'`.
+- *`C¹` fields.* The supremum is the same over the `C¹` vector fields with compact support in `U`
+  and `g(X, X) ≤ 1`.
+- *Flat case.* On a flat space `P_μ(s; U) = TauCeti.weightedPerimeter W U s`, and for `W = 0`,
+  `P_g(s; U) = TauCeti.perimeter volume U s`.
+
+*Route.* The complement law is the product rule `TauCeti.Manifold.divergence_smul_function` with the
+divergence theorem `TauCeti.Manifold.integral_divergence_eq_zero` for the compactly supported `C¹`
+field `e^{−W} X`. For `C¹` fields, a partition of unity subordinate to charts splits a field into
+finitely many fields supported in chart domains; mollifying their chart coefficients gives smooth
+fields converging with their divergences uniformly on a fixed compact set, and a factor `(1 + ε)⁻¹`
+restores the bound. The flat case unfolds the definitions through
+`TauCeti.riemannianVolume_eq_volume` and `TauCeti.Manifold.divergence_eq_trace_fderiv_model_space`.
+*Needs:* Tau Ceti `TauCeti.riemannianVolume`, `TauCeti.Manifold.divergence`,
+`TauCeti.Manifold.divergence_smul_function`, `TauCeti.Manifold.integral_divergence_eq_zero`,
+`TauCeti.riemannianVolume_eq_volume`, `TauCeti.Manifold.divergence_eq_trace_fderiv_model_space`,
+`TauCeti.weightedPerimeter`, `TauCeti.perimeter`, `TauCeti.sphereRoundMetric`,
+`TauCeti.riemannianTotalVolume_sphere`; Mathlib `mvfderiv`.
+
+**Checks.**
+- On a flat `ℝⁿ` with the weight `0` the ball of radius `r` has perimeter `n ω_n r^{n−1}`
+  (`TauCeti.perimeter_ball`). For the Gaussian weight `‖x‖²/2 + (n/2) log(2π)` the half-space
+  `{x₁ < 0}` has perimeter `φ(0) = (2π)^{−1/2} = 0.398942`, with `φ(t) = (2π)^{−1/2} e^{−t²/2}` the
+  standard normal density, the value of GaussianIsoperimetryAndClusters §2.3.
+- On the unit round `Sⁿ`, `n ≥ 1`, the hemisphere `{x_{n+1} > 0}` has `P_g` equal to the area
+  `n ω_n` of the equator `S^{n−1}`: by the divergence theorem on the closed hemisphere no admissible
+  field gives more, and fields equal near the equator to the unit field
+  `−(e_{n+1} − x_{n+1} x)/(1 − x_{n+1}²)^{1/2}`, the outer normal there, give exactly that. For the
+  normalized volume the perimeter is `n ω_n/((n + 1) ω_{n+1})`: `1/2` on `S²` and `1/π` on `S¹`.
+- Leaving out the term `−dW(X)`: for the Gaussian weight on `ℝ` the whole line would get
+  `sup ∫ X' φ dt = ∫ |t| φ(t) dt = 0.797885` instead of `0`, while the empty set gets `0`, so
+  complements would not have equal perimeters.
+
+### 7.2 Sets of finite and locally finite perimeter on a Riemannian manifold
+
+A Lebesgue-measurable `s ⊆ M` has finite `μ`-perimeter in an open `U` when `P_μ(s; U) < ∞`, and
+locally finite perimeter in `U` when every compact `K ⊆ U` has an open neighbourhood `V ⊆ U` with
+`P_g(s; V) < ∞`, equivalently when `P_g(s; V) < ∞` for every open `V` whose closure is compact and
+contained in `U`. Both properties are invariant under null modifications of `s`. For `q ≥ 1`, a
+`q`-cluster of `(M, μ)` is a `q`-tuple of pairwise disjoint Lebesgue-measurable cells `Ω_i` covering
+`M` up to a null set, each of finite `μ`-perimeter in `M`; its total perimeter is
+`½ Σᵢ P_μ(Ω_i; M)`, the normalization of GaussianIsoperimetryAndClusters §3.1. On a flat space
+these are the locally finite and finite perimeter of Convention 7 and Tau Ceti's
+`TauCeti.Cluster W q` with `TauCeti.Cluster.perimeter`, the clusters of
+GaussianIsoperimetryAndClusters §3.1. Prove:
+
+- *Weights.* For an open `V` with compact closure in `U`,
+  `(min_{cl V} e^{−W}) P_g(s; V) ≤ P_μ(s; V) ≤ (max_{cl V} e^{−W}) P_g(s; V)`; so locally finite
+  perimeter does not depend on the weight, while finite `μ`-perimeter in `U` does.
+- *Closed manifolds.* On a compact `M`, a set of locally finite perimeter in `M` has finite
+  `μ`-perimeter in `M` for every weight.
+- *Flat case.* On a flat space, locally finite perimeter in `U` is the membership of the indicator in
+  `BV_loc(U)` of Convention 6, and `q`-clusters with their total perimeters are those of
+  `TauCeti.Cluster`.
+
+*Route.* If `X` is admissible for `P_μ(s; V)`, then `e^{−W} X / max_{cl V} e^{−W}` is a `C¹` field
+admissible for `P_g(s; V)`, and if `Y` is admissible for `P_g(s; V)`, then
+`(min_{cl V} e^{−W}) e^{W} Y` is a `C¹` field admissible for `P_μ(s; V)`; both comparisons use the
+`C¹` form of §7.1 and `div(e^{−W} X) = e^{−W} div_μ X`. *Needs:* §7.1; Tau Ceti `TauCeti.Cluster`,
+`TauCeti.Cluster.perimeter`, `TauCeti.perimeter`, `TauCeti.sphereRoundMetric`.
+
+**Checks.**
+- On the open interval `M = (0, 1)` of `ℝ` with the induced metric,
+  `s = ⋃_{k ≥ 1} (1/(2k + 1), 1/(2k))` has locally finite perimeter, since an open set with compact
+  closure in `(0, 1)` contains finitely many endpoints, while `P_g(s; M) = ∞`;
+  so a bounded open set whose frontier in `M` is a smooth submanifold need not have finite perimeter
+  when its closure in `M` is not compact. On `M = (−1, 1)` the same `s` does not have locally finite
+  perimeter: every neighbourhood of `0` contains infinitely many endpoints.
+- In `ℝ²` with the Gaussian weight, the half-plane `{x₁ < 0}` has finite `μ`-perimeter `0.398942` and
+  infinite perimeter for the weight `0`; it has locally finite perimeter for both.
+- On the unit round `S²` with the weight `0`, the cells `{x₃ > 0}`, `{x₃ < 0, x₁ > 0}` and
+  `{x₃ < 0, x₁ < 0}` form a `3`-cluster whose cells all have perimeter `2π`; its total perimeter `3π` is
+  the sum of the lengths `π`, `π`, `π` of its three interfaces, the two halves of the equator and the
+  lower half of the great circle `{x₁ = 0}`, while the sum `6π` of the cell perimeters counts each
+  interface twice.
+
+### 7.3 The perimeter measure, the normal and the reduced boundary on a Riemannian manifold
+
+Prove that for `s` of locally finite perimeter in an open `U ⊆ M` there are a Radon measure `|Dχ_s|`
+on `U`, a measure on the subtype `U` as for Tau Ceti's `TauCeti.variationMeasure`, and a Borel field
+`σ_s` with `σ_s(y) ∈ T_yM` and `g(σ_s, σ_s) = 1` `|Dχ_s|`-almost everywhere, such that
+`∫_s div X dvol_g = −∫_U g(X, σ_s) d|Dχ_s|` for every `C¹` vector field `X` with compact support in
+`U`. The measure is unique and `σ_s` is unique `|Dχ_s|`-almost everywhere; `|Dχ_s|(V) = P_g(s; V)` for
+every open `V ⊆ U`, and `P_μ(s; V) = ∫_V e^{−W} d|Dχ_s|` for every weight `W`. This is the
+perimeter measure, and `Dχ_s = σ_s |Dχ_s|` the derivative of the indicator, as in Convention 6.
+When `M` is oriented and connected and `s ∩ U` has finite volume and finite perimeter in `U`, the measure and the
+field are those of the polar decomposition for the Riemannian volume form in
+Ambrosio–Ghezzi–Magnani 2015, Theorem 3.3.
+
+Define the reduced boundary `∂*s` of `s` in `U` as the set of points `x ∈ U` at which, read through
+Mathlib's trivialization `FiberBundle.trivializationAt` of the tangent bundle at `x`, the
+`|Dχ_s|`-averages of `σ_s` over the closed balls about `x` of radius `r` of the Riemannian distance
+(averages in the sense of Mathlib's `MeasureTheory.average`, so that the average over a ball of
+`|Dχ_s|`-measure `0` is `0`) converge, as `r → 0⁺`, to the image of a vector `v ∈ T_xM` with
+`g(v, v) = 1`; the outer normal at such a point is `ν_s(x) = −v`, minus the limit, which is the sign
+of `TauCeti.outerNormal` in Convention 8. When `s` does not have locally finite perimeter in `U`,
+`∂*s` is empty. Prove:
+
+- *Charts.* Let `D` be the domain of the chart of `M` at a point `α`, `G` the Gram matrix
+  `Riemannian.Tensor.chartGramMatrix α` of `g` in the chart frame, which is built from the basis
+  `Module.finBasis` of the model space, and `ρ = TauCeti.chartVolumeDensity α = (det G)^{1/2}` the
+  volume density; give the model space the inner product in which that basis is orthonormal. For an
+  open `V ⊆ D`, with `Ṽ` the chart image of `V` and `s̃` that of `s ∩ D`: `s` has locally finite
+  perimeter in `V` if and only if `s̃` has locally finite perimeter in `Ṽ` (Convention 7), and then
+  the perimeter measure `|Dχ_s|` of `s` in `V` is the image under the inverse chart of
+  `ρ (σᵀ G⁻¹ σ)^{1/2} |Dχ_s̃|`, and `|Dχ_s|`-almost everywhere on `V` the field `σ_s` has the
+  coefficients `G⁻¹ σ / (σᵀ G⁻¹ σ)^{1/2}` in the chart frame. Here `|Dχ_s̃|` and `σ` are the variation
+  measure and the polar density of the indicator of `s̃` on `Ṽ` (Convention 6), `σ` is written in
+  the basis, and `ρ` and `G` are taken at the corresponding point of `D`.
+- *Frames.* Replacing that trivialization by any continuous local trivialization of the tangent
+  bundle near `x`, a continuous local orthonormal frame for instance, changes neither `∂*s` nor
+  `ν_s`.
+- *Null sets and complements.* `|Dχ_s|`, `σ_s`, `∂*s` and `ν_s` depend only on `s ∩ U` up to null
+  sets; `M ∖ s` has the same perimeter measure and reduced boundary, with `σ_{M∖s} = −σ_s` and
+  `ν_{M∖s} = −ν_s`.
+- *Flat case.* On a flat space `|Dχ_s|`, `σ_s`, `∂*s` and `ν_s` are
+  `TauCeti.variationMeasure volume U (s.indicator 1)`, `TauCeti.polarDensity volume U (s.indicator 1)`,
+  `TauCeti.reducedBoundary volume U s` and `TauCeti.outerNormal volume U s`.
+
+*Route.* Existence is built in charts, in the notation of *Charts*. The identity
+`ρ div X = Σ_k ∂_k(ρ Xᵏ)` (`TauCeti.chartVolumeDensity_mul_divergence`) turns `∫_s div X dvol_g`
+into the Euclidean integral of `div(ρ X̃)` over `s̃`, and the Euclidean polar decomposition
+`TauCeti.integral_trace_fderiv_mul_eq_neg_integral_inner_polarDensity` turns that into
+`−∫ ρ ⟪X̃, σ⟫ d|Dχ_s̃|`; as `g(X, Y) = X̃ᵀ G Ỹ`, the measure and the field of *Charts* represent it.
+The norms of the admissible fields of the two perimeters differ by factors bounded on compact
+subsets of `D`, which gives the equivalence of local finiteness. The chart measures are glued over a
+countable atlas by `TauCeti.existsUnique_restrict_eq`, and uniqueness reduces in charts to that of
+§3.1. The frame statement holds because two continuous trivializations differ near `x` by
+a continuous family of linear isomorphisms, whose deviation from its value at `x` averages to `0`.
+*Needs:* §3.1, §7.1, §7.2; Tau Ceti `TauCeti.chartVolumeDensity_mul_divergence`,
+`TauCeti.chartVolumeDensity`, `Riemannian.Tensor.chartGramMatrix`,
+`TauCeti.variationMeasure`, `TauCeti.polarDensity`,
+`TauCeti.integral_trace_fderiv_mul_eq_neg_integral_inner_polarDensity`,
+`TauCeti.existsUnique_restrict_eq`, `TauCeti.reducedBoundary`, `TauCeti.outerNormal`,
+`TauCeti.sphereRoundMetric`, `TauCeti.riemannianEDist_sphere`; Mathlib
+`FiberBundle.trivializationAt`, `IsRiemannianManifold`, `MeasureTheory.average`.
+
+**Checks.**
+- On a flat space the closed Riemannian balls are the closed balls of the norm and the
+  trivialization is the identity, so the definition is that of Convention 8: the unit square
+  `(0, 1)²` keeps its reduced boundary, the frontier without the four corners (second Check of §5.3).
+- On the unit round `Sⁿ`, `n ≥ 1`, the cap `s = {x_{n+1} > t}`, `−1 < t < 1`, has as perimeter measure
+  the measure whose image under the inclusion `Sⁿ → ℝⁿ⁺¹` is `Hⁿ⁻¹` of `ℝⁿ⁺¹` restricted to the
+  sphere `Γ = {x_{n+1} = t}`, of total mass `n ω_n (1 − t²)^{(n−1)/2}`, and reduced boundary `Γ`,
+  with outer normal `ν_s(x) = −(e_{n+1} − t x)/(1 − t²)^{1/2}`, which points into `{x_{n+1} < t}`;
+  points off `Γ` carry no perimeter measure nearby, so the averages there are `0`.
+- On the unit round `S²`, the lune `s = {x₁ > 0, x₂ > 0}` has as perimeter measure the measure whose
+  image in `ℝ³` is `H¹` of `ℝ³` restricted to its two sides, the great semicircles from `e₃` to `−e₃`
+  through `e₂` and through `e₁`, on which `σ_s = e₁` and `σ_s = e₂`. Each side meets the closed ball
+  of radius `r < π` about `e₃` in an arc of length `r`, so, read in the chart `(x₁, x₂)` near `e₃`
+  that the frame statement allows, the averages of `σ_s` are `(1/2, 1/2)` for every small `r`, of
+  norm `2^{−1/2}`: the vertex `e₃` is not in `∂*s`, while every point of the open sides is.
+
+### Dependencies
+
+§3.1 for the uniqueness in §7.3, and §5.3 for the first Check of §7.3 only; the supplier contracts of
+the Layer 7 group, and Tau Ceti's
+variation measure, polar density, reduced boundary and outer normal for the flat case and the chart
+construction of §7.3. No other section of this roadmap is used.
+
 ## Downstream consumers
 
 - **Isoperimetry** consumes Layers 1–2 (arclength, Hausdorff length, surface measure, area and coarea,
@@ -1005,11 +1344,12 @@ DifferentialGeometry 12.5 for the smooth-domain comparison of §6.2 only.
 - **Varifolds** consumes Layer 2 (approximate tangent planes, tangential differentiation, the area
   formula with multiplicity and `C¹` graphs).
 - **GeometricCurrents** consumes Layers 2–6 (rectifiability and approximate tangents, BV and local
-  perimeter, De Giorgi's structure theorem, traces and Gauss–Green).
+  perimeter, De Giorgi's structure theorem, traces and Gauss–Green) and §7.1–§7.3 (perimeter, perimeter
+  measure and their charts for a Riemannian metric).
 - **SobolevDifferentialForms** consumes §6.1–§6.3 (Gauss–Green, the outer normal of Lipschitz
   domains, BV traces and gluing).
 - **RiemannianGeometry** consumes Layer 1 and §6.4 (arclength, the Jordan index and the area-null
-  trace) and Layers 3–5; its sub-roadmap
+  trace), Layers 3–5, and §7.1–§7.3 for the finite-perimeter sets of the round sphere; its sub-roadmap
   [RiemannianGeometry/Surfaces](../RiemannianGeometry/Surfaces/README.md) consumes the arclength of
   Layer 1 and the area and coarea formulas of Layer 2.
 - **OptimalTransport** consumes the weighted area formula of Layer 2; **Yamabe** and
@@ -1018,14 +1358,16 @@ DifferentialGeometry 12.5 for the smooth-domain comparison of §6.2 only.
 
 ## Scope and ownership
 
-This roadmap owns the targets of Layers 1–6 above: the metric theory of rectifiable curves (length,
-arclength and their comparisons with Hausdorff measure), countable rectifiability with approximate
-tangents, tangential differentiation, area and coarea formulas,
-distributional BV and its comparison with Sobolev functions, approximation and compactness, the
-scalar coarea formula, the perimeter API, De Giorgi's and Federer's structure theorems, BV traces and
-the Gauss–Green formula, and the perimeter and normal of rectifiable Jordan domains. The scope is
-finite-dimensional real inner product spaces, with metric curve results in the generality their
-statements permit.
+This roadmap owns the targets of Layers 1–7 above: the metric theory of rectifiable curves (length,
+arclength and their comparisons with Hausdorff measure) and the arclength integral, countable
+rectifiability with approximate tangents, tangential differentiation, area and coarea formulas, the
+Jones β-numbers, distributional BV and its comparison with Sobolev functions, approximation and
+compactness, the scalar coarea formula, the perimeter API, De Giorgi's and Federer's structure
+theorems, BV traces and the Gauss–Green formula, the perimeter and normal of rectifiable Jordan
+domains, and on weighted Riemannian manifolds the weighted perimeter, sets of finite and locally
+finite perimeter, clusters, the perimeter measure, the reduced boundary and the outer normal. The
+scope is finite-dimensional real inner product spaces, with metric curve results and β-numbers in
+the generality their statements permit, and weighted Riemannian manifolds in Layer 7.
 
 Other roadmaps cite the layers by their former labels G1–G6; each label names the same layer:
 
@@ -1071,6 +1413,10 @@ with their hypotheses under the supplier contracts, grouped by layer:
   absolutely continuous curves (vanishing on the unbounded component, invariance under monotone
   reparametrization) named in DifferentialGeometry 5.6.1; and the Green identity of
   DifferentialGeometry 5.6.3.
+- Layer 7: the Riemannian volume, divergence, divergence theorem and chart formula for the
+  divergence, the chart Gram matrix and volume density, the round sphere with its distance and
+  volume, the gluing of measures from a countable cover, and the flat weighted perimeter and
+  clusters.
 
 Owned elsewhere and consumed here:
 
@@ -1089,7 +1435,8 @@ Owned elsewhere and consumed here:
 - [DifferentialGeometry](../DifferentialGeometry/README.md), Layer 5.6, owns planar curve integrals,
   the index calculus of absolutely continuous curves (5.6.1) and Green's area identity for them
   (5.6.3), and its section *Rectifiable curves and geometric measure theory* owns the geometric line integral of rectifiable
-  curves built on Layer 1's factorization; Layer 1 does not use those integrals. Its 12.5 owns the
+  curves built on Layer 1's factorization; Layer 1 does not use those integrals, and its arclength
+  integral of §1.2 integrates functions, not forms. Its 12.5 owns the
   divergence theorem on manifolds with boundary, compared with §6.2 here; the flat theory does not
   require manifold Stokes.
 - [Isoperimetry](../Isoperimetry/README.md) owns the sharp Euclidean isoperimetric constants,
@@ -1099,9 +1446,13 @@ Owned elsewhere and consumed here:
   Ceti's `TauCeti.signedArea_eq_intCast_mul_volume_real_of_windingNumber_eq` gives it from the
   index). The nonsharp relative estimate of Layer 4 is a foundation of Layer 5, not a dependency on
   the sharp theorem.
+- [GaussianIsoperimetryAndClusters](../GaussianIsoperimetryAndClusters/README.md) §2.1 and §3.1 own
+  weighted perimeter and clusters on Euclidean spaces with their theory (Tau Ceti's
+  `TauCeti.weightedPerimeter` and `TauCeti.Cluster`); §7.1 and §7.2 here state the same notions on
+  weighted Riemannian manifolds, of which those are the flat case.
 - Currents, varifolds and the regularity theory of minimizing hypersurfaces are outside this roadmap;
   [Varifolds](../Varifolds/README.md) builds them on Layer 2 and
-  [GeometricCurrents](../GeometricCurrents/README.md) on Layers 2–6.
+  [GeometricCurrents](../GeometricCurrents/README.md) on Layers 2–6 and §7.1–§7.3.
 
 ## Exact supplier contracts
 
@@ -1153,6 +1504,14 @@ Owned elsewhere and consumed here:
   Hausdorff, is integration against `RealRMK.rieszMeasure`).
 - *Covering and density:* `Besicovitch.ae_tendsto_measure_inter_div` and the Vitali families of
   `Mathlib/MeasureTheory/Covering/`; `cantorSet` and `cantorSetEquivNatToBool`.
+- *Flatness (§2.5):* `MeasureTheory.laverage` (the average `⨍⁻` of a function into `[0, ∞]`, `0` for
+  a measure of total mass `0` or `∞`), `Metric.infEDist` (the extended distance from a point to a
+  set) and `AffineSubspace`.
+- *Manifolds (Layer 7):* `ModelWithCorners`, `ChartedSpace`, `IsManifold`, `RiemannianBundle`,
+  `IsContMDiffRiemannianBundle`, `IsRiemannianManifold` (the distance of `M` is the Riemannian
+  distance `riemannianEDist`), `mvfderiv` (the differential of a real function as a linear form on
+  each tangent space), `FiberBundle.trivializationAt` and `MeasureTheory.average` (the average `⨍`,
+  `0` for a measure of total mass `0` or `∞`).
 
 ### From Tau Ceti
 
@@ -1190,6 +1549,10 @@ Paths are under `TauCeti/`. All the declarations below are proved.
   `BoundedVariationOn.exists_arclength_factorization` (a `1`-Lipschitz `g` on `[0, L]` with
   `g ∘ variationOnFromTo = γ` and unit speed), `BoundedVariationOn.eqOn_naturalParameterization` (every
   such `g` agrees with the natural parametrization on `[0, L]`),
+  `BoundedVariationOn.eqOn_naturalParameterization_comp_of_monotoneOn` and
+  `BoundedVariationOn.eqOn_naturalParameterization_comp_of_antitoneOn` (for `φ` continuous and
+  increasing, respectively decreasing, from `[c, d]` onto `[a, b]`, the natural parametrization of
+  `γ ∘ φ` on `[c, d]` is, on `[0, L]`, that of `γ`, respectively `ℓ ↦` its value at `L − ℓ`),
   `BoundedVariationOn.hasUnitSpeedOn_naturalParameterization`,
   `BoundedVariationOn.exists_arclength_homeomorph` (`γ` injective on `Ioo a b`: a strictly increasing
   homeomorphism `Icc a b ≃ₜ Icc 0 L` equal to the cumulative arclength),
@@ -1281,6 +1644,9 @@ Paths are under `TauCeti/`. All the declarations below are proved.
   inequality `LipschitzOnWith.lintegral_hausdorffMeasure_inter_preimage_le` with
   `LipschitzOnWith.ae_euclideanHausdorffMeasure_inter_preimage_lt_top`; unweighted fibre measurability
   `LipschitzOnWith.aemeasurable_euclideanHausdorffMeasure_inter_preimage`.
+- Parabolic space-time for §2.5: `TauCeti.ParabolicSpaceTime`
+  (`Analysis/PDE/Parabolic/SpaceTime/Basic.lean`; `E × ℝ` as the `WithLp 1` product of `E` with the
+  half-power snowflake of time, so with the distance `dist x y + √|t − s|` and the product topology).
 
 **Layer 3 group** (`Analysis/BoundedVariation/`; `E` a finite-dimensional real inner product space,
 `Ω : Opens E`, Haar-dependent statements with `[μ.IsAddHaarMeasure]`, used here with `volume`).
@@ -1445,6 +1811,44 @@ Paths are under `TauCeti/`. All the declarations below are proved.
   `[a, b]`, `a < b`, whose index is an integer `n` throughout the inside of its trace, the signed area
   is `n` times the area of the inside).
 
+**Layer 7 group.**
+- Riemannian volume (`Geometry/Manifold/Riemannian/VolumeDensity/`): `TauCeti.riemannianVolume`
+  (`…/Volume.lean`; a `C¹` manifold with a continuous Riemannian metric, its Borel σ-algebra and the
+  Lindelöf property: the orientation-free measure equal in each chart to coordinate Lebesgue measure
+  weighted by the square root of the Gram determinant) and `TauCeti.riemannianVolume_eq_volume`
+  (`…/InnerProductSpace.lean`; on a flat space it is `volume`).
+- Divergence (`Geometry/Manifold/Riemannian/Laplacian.lean`; a `C²` manifold with a `C¹` metric):
+  `TauCeti.Manifold.divergence` (the trace of the Levi-Civita covariant derivative of a vector field),
+  `TauCeti.Manifold.divergence_smul_function` (`div(f X) = f div X + df(X)` at a point where `f` and
+  `X` are differentiable) and `TauCeti.Manifold.divergence_eq_trace_fderiv_model_space` (on a flat
+  space, the trace of the derivative); `TauCeti.chartVolumeDensity_mul_divergence`
+  (`…/VolumeDensity/Divergence.lean`; in the chart frame at `α`, with volume density `ρ`,
+  `ρ div X = Σ_k ∂_k(ρ Xᵏ)` at the points of the chart domain where `X` is differentiable).
+- Chart frame: `Riemannian.Tensor.chartGramMatrix`
+  (`Geometry/Manifold/VectorBundle/Riemannian/ChartGram.lean`; the Gram matrix of the frame
+  `Riemannian.Tensor.chartLocalFrame α` of the tangent-bundle trivialization at `α` built from the
+  basis `Module.finBasis` of the model space) and `TauCeti.chartVolumeDensity`
+  (`Geometry/Manifold/Riemannian/VolumeDensity/Basic.lean`; the square root of its determinant).
+- Round sphere (`Geometry/Manifold/Riemannian/Sphere/`; the unit sphere of a real inner product
+  space `E` of dimension `n + 1`, modelled on `EuclideanSpace ℝ (Fin n)`): `TauCeti.sphereRoundMetric`
+  with the instance `TauCeti.instRiemannianBundleSphere` (`Basic.lean`; the analytic metric induced by
+  the inclusion into `E`), `TauCeti.riemannianEDist_sphere` (`Distance.lean`; for `n ≠ 0` the
+  Riemannian distance is the angle `arccos ⟪x, y⟫`) and `TauCeti.riemannianTotalVolume_sphere`
+  (`Volume.lean`; the total volume is `TauCeti.roundSphereVolume n`, the `Hⁿ` measure of the unit
+  sphere of `ℝⁿ⁺¹`).
+- `TauCeti.Manifold.integral_divergence_eq_zero` (`Geometry/Manifold/Riemannian/DivergenceTheorem/Basic.lean`;
+  a boundaryless model, a Hausdorff Lindelöf `C²` manifold and a `C¹` metric: the divergence of a
+  compactly supported `C¹` vector field has integral `0` against the Riemannian volume).
+- `TauCeti.existsUnique_restrict_eq` (`MeasureTheory/Measure/Glue.lean`; measures prescribed on the
+  measurable sets of a family with a countable subcover, agreeing on overlaps, are the restrictions of
+  a unique measure).
+- Flat weighted perimeter and clusters, the targets of GaussianIsoperimetryAndClusters §2.1 and §3.1:
+  `TauCeti.weightedPerimeter` (`Analysis/BoundedVariation/Weighted/Basic.lean`; the supremum over test
+  fields `X` with `‖X‖ ≤ 1` of `∫_s (div X − DW X) e^{−W}`), `TauCeti.Cluster` and
+  `TauCeti.Cluster.perimeter` (`…/Weighted/Cluster/Basic.lean`; pairwise disjoint Lebesgue-measurable
+  cells covering up to a null set, each of finite weighted perimeter, with total perimeter half the
+  sum of the cell perimeters).
+
 ### From TauCetiRoadmap.PDE
 
 §1.1–§1.3 (weak derivatives, `W^{1,p}`, density) and §1.6 (the Lipschitz-domain predicate, boundary
@@ -1493,6 +1897,26 @@ for §6.4; 12.5, the divergence theorem on a manifold with boundary, for the smo
 - Herbert Federer, [*A note on the Gauss–Green theorem*](https://doi.org/10.1090/S0002-9939-1958-0095245-2),
   Proc. Amer. Math. Soc. 9 (1958), 447–451: the perimeter of planar regions bounded by simple closed
   curves (§6.4).
+- Piotr Hajłasz, [*Sobolev spaces on metric-measure spaces*](https://sites.pitt.edu/~hajlasz/OriginalPublications/Hajlasz-SobolevSpaces-ContempMath-338-2003-173-218.pdf),
+  Contemp. Math. 338, Amer. Math. Soc., 2003, 173–218: the arc-length parametrization (Theorem 3.2),
+  the integral along a rectifiable curve (Definition 3.11 and Theorem 3.12) and the modulus of a
+  family of curves (Definition 5.1), §1.2.
+- Peter W. Jones, [*Rectifiable sets and the traveling salesman problem*](https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0102/LOG_0007.pdf),
+  Invent. Math. 102 (1990), 1–15, DOI 10.1007/BF01233418: the β-numbers of squares (§1), §2.5.
+- Matthew Badger and Raanan Schul, [*Multiscale analysis of 1-rectifiable measures II: characterizations*](https://arxiv.org/abs/1602.03823v3),
+  Anal. Geom. Metr. Spaces 5 (2017), 1–39, cited in the numbering of arXiv:1602.03823v3: the `L^p`
+  numbers ((1.6), (1.7)), the comparison of their normalizations ((1.9)) and the numbers of the
+  traveling salesman theorem (Definition 3.3 and Theorem 3.4), §2.5.
+- Simon Bortz, John Hoffman, Steve Hofmann, José Luis Luna-Garcia and Kaj Nyström,
+  [*Corona decompositions for parabolic uniformly rectifiable sets*](https://arxiv.org/abs/2103.12497v3),
+  J. Geom. Anal. 33 (2023), no. 3, 96, DOI 10.1007/s12220-022-01176-8, cited in the numbering of
+  arXiv:2103.12497v3: the time-independent planes (Definition 2.9) and the parabolic numbers `γ` (§2),
+  §2.5.
+- Luigi Ambrosio, Roberta Ghezzi and Valentino Magnani,
+  [*BV functions and sets of finite perimeter in sub-Riemannian manifolds*](http://www.numdam.org/item/AIHPC_2015__32_3_489_0/),
+  Ann. Inst. H. Poincaré Anal. Non Linéaire 32 (2015), 489–517, DOI 10.1016/j.anihpc.2014.01.005:
+  perimeter for a volume form and a metric ((5), Definition 2.1, (12) and Remark 2) and the polar
+  decomposition (Theorem 3.3), §7.1 and §7.3.
 - Prior formalizations, sources of mathematical and API evidence rather than dependencies or prescribed
   proofs: [MovingSofa](https://github.com/deancureton/MovingSofa) (Jordan-curve area and Hausdorff-length
   developments, Layers 1 and 6); the [Humanfia public source archive](https://huggingface.co/datasets/humanfia-lab/lean-eval-source/tree/main/problems/isoperimetric_inequality),

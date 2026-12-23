@@ -30,6 +30,11 @@ The following headline theorems are not statable at the pins:
   on Σ∞_+ of maps of π-finite spaces that are equivalences on n-th Postnikov
   sections (§4.4): missing the stable homotopy category, Morava K-theories and
   the type of a finite spectrum.
+- The 0-affineness of the elliptic spectral stacks, QCoh(M̄_ell,Otop)≃Mod(Tmf)
+  and QCoh(M_ell,Otop)≃Mod(TMF), and of M_ell[1/N] with global sections
+  TMF[1/N] for every N≥1 (§5.0): missing Deligne–Mumford stacks with sheaves
+  of E∞ rings, their limit categories of quasicoherent modules, and the spectra
+  Tmf and TMF.
 - Faithful full-level spectral Galois extensions TMF[1/N]→TMF(N) for every N≥1
   (§5.1): missing spectral level stacks, E∞ spectral algebras, relative tensor
   and coherent homotopy fixed points.

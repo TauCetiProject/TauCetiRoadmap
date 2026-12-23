@@ -1,52 +1,47 @@
-<!--tauceti-status:v1 {"roadmap":"HyperbolicDynamicsAndThermodynamicFormalism","to_sha":"f98bd9c3c208db35fc8f57a4d28b8c152fb83008","ts":"2026-12-07T14:32:33Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"unassessed"},{"id":"Layer 2","remaining":"strong implies weak specification, transitivity and conjugacy invariance of weak specification; remaining checks of 2.1 and 2.2","state":"partial"},{"id":"Layer 3","state":"unassessed"},{"id":"Layer 4","remaining":"equilibrium states of time-t maps and rescaled flows; flow coboundaries","state":"partial"},{"id":"Layer 5","state":"unassessed"},{"id":"Layer 6","remaining":"shadowing, closing and periodic points (6.2); spectral decomposition, specification, Bowen property and the flow sections 6.3-6.8","state":"partial"},{"id":"Layer 7","remaining":"adapted metrics (7.6); continuity of the flow splitting; eigenvalue criterion for fixed points and periodic orbits","state":"partial"},{"id":"Layer 8","state":"unassessed"},{"id":"Layer 9","state":"unassessed"},{"id":"Layer 10","state":"unassessed"},{"id":"Layer 11","state":"unassessed"}],"readme_sha":"86db5ff0bb86e66c8cc8f1e115395b01fb4ec1b5a764eb1c399d94bcc5af85ea","roadmap":"HyperbolicDynamicsAndThermodynamicFormalism","to_sha":"f98bd9c3c208db35fc8f57a4d28b8c152fb83008"}-->
+<!--tauceti-status:v1 {"roadmap":"HyperbolicDynamicsAndThermodynamicFormalism","to_sha":"a6aa384582d87000366d08332f0d2562829cbe9d","ts":"2026-12-22T20:08:48Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"flow distances d_t, the two-sided sets Γ_ε, and §1.3's consequences of flow expansivity","state":"partial"},{"id":"Layer 2","remaining":"comparison with ClassicalErgodicTheory's specification; irrational rotation check","state":"partial"},{"id":"Layer 3","remaining":"partition formula and upper semicontinuity of measure entropy for expansive flows","state":"untouched"},{"id":"Layer 4","remaining":"equilibrium states of time-t maps, rescaled flows and coboundary perturbations","state":"partial"},{"id":"Layer 5","remaining":"Bowen's criterion for homeomorphisms (§5.2) and for flows (§5.3) under weak specification","state":"partial"},{"id":"Layer 6","remaining":"closing and dense periodic orbits for flows (§6.6), flow Bowen property (§6.7), uniqueness corollaries (§6.8), global stable sets (§6.9)","state":"partial"},{"id":"Layer 7","remaining":"adapted metrics for flows; converse eigenvalue criterion; §§7.8–7.12","state":"partial"},{"id":"Layer 8","remaining":"C¹ graphs in Hadamard–Perron; §§8.2–8.16","state":"partial"},{"id":"Layer 9","remaining":"toral automorphisms as Anosov diffeomorphisms; variable time changes and roofs (§9.2b–c); geodesic flows","state":"partial"},{"id":"Layer 10","state":"untouched"},{"id":"Layer 11","state":"untouched"}],"readme_sha":"1ab3397aec0dabe47e166be1e7d2dde81d446d5262b8e7732a60de2a85744414","roadmap":"HyperbolicDynamicsAndThermodynamicFormalism","to_sha":"a6aa384582d87000366d08332f0d2562829cbe9d"}-->
 # Status: HyperbolicDynamicsAndThermodynamicFormalism
 
-This file documents the status of the HyperbolicDynamicsAndThermodynamicFormalism roadmap up until `f98bd9c` (2026-12-07T14:32:33Z). There may have been subsequent updates.
+This file documents the status of the HyperbolicDynamicsAndThermodynamicFormalism roadmap up until `a6aa384` (2026-12-22T20:08:48Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Most of the linear theory of hyperbolic sets (Layer 7) is in place; adapted metrics and the flow half of continuity are still missing. Topological mixing of flows (§2.1) has its full API. Weak specification (§2.2), abstract hyperbolic dynamics (Layer 6) and time rescaling of flows (Layer 4) are partial. None of the summit theorems has appeared in the supplied material: Bowen's uniqueness criterion, the Bowen–Ruelle theorem and the SRB theorem are all still open.
+**At a glance.** Bowen's abstract hyperbolic dynamics for homeomorphisms is done through §6.4. That covers shadowing, closing, Axiom A\*, spectral decomposition, specification and the Bowen property of Hölder potentials. The flow analogues are in up to expansivity, shadowing and weak specification, and the linear theory of hyperbolic sets is largely in. The uniqueness theory itself has not begun: Bowen's criterion, the Bowen–Ruelle theorem and the SRB theorem are all open.
 
 ### Named results
 
-- **Mixing of a flow is mixing of its time-t maps.** A real flow is topologically mixing exactly when its time-t map is, for any one t > 0 ([`isTopologicallyMixing_iff_apply`](https://taucetiproject.org/docs/TauCeti/Dynamics/Flow/TopologicalMixing.html#Flow.isTopologicallyMixing_iff_apply)).
-- **Metric independence of hyperbolicity.** A set that is hyperbolic for one continuous Riemannian metric is hyperbolic for any other, with the same splitting and rate. This holds for diffeomorphisms ([`IsHyperbolicSet.of_riemannianMetric`](https://taucetiproject.org/docs/TauCeti/Dynamics/HyperbolicSet/MetricChange.html#TauCeti.IsHyperbolicSet.of_riemannianMetric)) and for flows ([`IsFlowHyperbolicSet.of_riemannianMetric`](https://taucetiproject.org/docs/TauCeti/Dynamics/HyperbolicSet/MetricChange.html#TauCeti.IsFlowHyperbolicSet.of_riemannianMetric)).
-- **Dynamical characterisation of a flow's stable bundle.** A tangent vector lies in E^s exactly when its forward derivative orbit tends to zero, so any two hyperbolic splittings of a flow coincide ([`mem_stable_iff_tendsto_norm_mfderiv`](https://taucetiproject.org/docs/TauCeti/Dynamics/HyperbolicSet/Flow/Uniqueness.html#TauCeti.FlowHyperbolicSplitting.mem_stable_iff_tendsto_norm_mfderiv)).
-- **Expansivity from hyperbolic local product structure.** This is Bowen's Lemma 2.3: under axioms (A2) and (A3), two points whose orbits stay close at all integer times are equal ([`exists_isExpansive`](https://taucetiproject.org/docs/TauCeti/Dynamics/LocalProduct.html#Homeomorph.HasHyperbolicLocalProductStructure.exists_isExpansive)).
-- **Pressure of time-t maps.** For t > 0, the time-t map of a flow, with the orbit integral F_t as its potential, has t times the flow's pressure ([`topologicalPressure_flow_of_pos`](https://taucetiproject.org/docs/TauCeti/Dynamics/Entropy/Pressure/Flow/TimeChange.html#TauCeti.topologicalPressure_flow_of_pos)).
+- **Bowen's spectral decomposition** — a homeomorphism of a compact metric space with hyperbolic local product structure and dense periodic points splits into finitely many closed pieces, permuted cyclically, on which the return maps are mixing ([`exists_isSpectralDecomposition`](https://taucetiproject.org/docs/TauCeti/Dynamics/LocalProduct/SpectralDecomposition.html#Homeomorph.HasHyperbolicLocalProductStructure.exists_isSpectralDecomposition)).
+- **Bowen's specification property** — for such a map that is also mixing, any finite family of orbit segments with long enough gaps is shadowed by a single periodic point ([`exists_isPeriodicPt_forall_dist_zpow_lt`](https://taucetiproject.org/docs/TauCeti/Dynamics/LocalProduct/Specification.html#Homeomorph.HasHyperbolicLocalProductStructure.exists_isPeriodicPt_forall_dist_zpow_lt)). Transitive maps get weak specification from it, the hypothesis of Bowen's criterion.
+- **Hölder potentials have the Bowen property** — under hyperbolic local product structure, Birkhoff sums of a Hölder potential along close orbit segments differ by a bounded amount ([`hasBowenProperty`](https://taucetiproject.org/docs/TauCeti/Dynamics/LocalProduct/BowenProperty.html#Homeomorph.HasHyperbolicLocalProductStructure.hasBowenProperty)).
+- **The shadowing and closing lemmas** — every bi-infinite pseudo-orbit is shadowed by a true orbit, unique at small scales ([`existsUnique_forall_dist_zpow_le`](https://taucetiproject.org/docs/TauCeti/Dynamics/LocalProduct/Shadowing.html#Homeomorph.HasHyperbolicLocalProductStructure.existsUnique_forall_dist_zpow_le)), and near-returns are shadowed by periodic points. Shadowing also holds for flows ([`exists_forall_int_dist_apply_le`](https://taucetiproject.org/docs/TauCeti/Dynamics/Flow/LocalProduct/Shadowing.html#TauCeti.HasFlowHyperbolicLocalProductStructure.exists_forall_int_dist_apply_le)).
+- **The Hadamard–Perron theorem for sequences, Lipschitz form** — perturbed split maps on complete spaces have a unique invariant family of Lipschitz unstable graphs, characterised by backward exponential decay ([`existsUnique_invariantGraphs`](https://taucetiproject.org/docs/TauCeti/Dynamics/HadamardPerron/InvariantFamily.html#TauCeti.HadamardPerron.existsUnique_invariantGraphs)).
 
 ### Notable definitions and infrastructure
 
-- **Hyperbolic sets of diffeomorphisms** ([`IsHyperbolicSet`](https://taucetiproject.org/docs/TauCeti/Dynamics/HyperbolicSet/Basic.html#TauCeti.IsHyperbolicSet)). The definition does not require the splitting to be continuous; continuity is proved as a theorem. For a linear automorphism, a supplied hyperbolic splitting can be packaged as data ([`hyperbolicSplittingSingletonZero`](https://taucetiproject.org/docs/TauCeti/Dynamics/HyperbolicSet/Linear.html#ContinuousLinearEquiv.hyperbolicSplittingSingletonZero)). diag(2, 1/2) and the cat map on ℝ² are worked examples.
-- **Hyperbolic local product structure** ([`HasHyperbolicLocalProductStructure`](https://taucetiproject.org/docs/TauCeti/Dynamics/LocalProduct.html#Homeomorph.HasHyperbolicLocalProductStructure)). These are Bowen's axioms (A2) and (A3) for homeomorphisms of compact metric spaces. They are the interface through which Layers 7–8 are meant to reach the uniqueness theory of Layer 5.
-- **Topological mixing of flows** ([`Flow.IsTopologicallyMixing`](https://taucetiproject.org/docs/TauCeti/Dynamics/Flow/TopologicalMixing.html#Flow.IsTopologicallyMixing)). It comes with forward transitivity, conjugacy invariance and passage to factors. Layer 9's suspension flows are meant to fail it.
+- **Hyperbolic local product structure**, for [homeomorphisms](https://taucetiproject.org/docs/TauCeti/Dynamics/LocalProduct.html#Homeomorph.HasHyperbolicLocalProductStructure) and for [flows](https://taucetiproject.org/docs/TauCeti/Dynamics/Flow/LocalProduct.html#TauCeti.HasFlowHyperbolicLocalProductStructure). These are Bowen's axioms, from which all of Layer 6 is derived. The two-sided full shift is a verified instance.
+- **Weak specification** ([`HasWeakSpecification`](https://taucetiproject.org/docs/TauCeti/Dynamics/Specification/Basic.html#TauCeti.HasWeakSpecification)). It is now derived both for transitive maps and for transitive flows with local product structure, so Bowen's criterion has inputs to apply to.
+- **The lower Gibbs property of flows** ([`HasLowerGibbsProperty`](https://taucetiproject.org/docs/TauCeti/Dynamics/Entropy/Pressure/Flow/LowerGibbs.html#Flow.HasLowerGibbsProperty)). It comes with the passage from large times to all times and to larger scales, positivity on open sets, and invariance under constants and coboundaries. This is the conclusion shape of §5.3.
 
 ### Roadmap coverage
 
-**Layer 7 is partial.**
-- Done: §7.3, §7.7 and the flow half of §7.4.
-- §7.1–7.2 have the definitions, restriction to subsets, C¹ conjugacy of flows and linear fixed points with a supplied splitting. The no-eigenvalue-of-modulus-1 criterion is missing.
-- §7.5 is done for diffeomorphisms. For flows only closedness of E^s and E^u is in.
-- Nothing from §7.6 has appeared.
-
-**Layer 2 is partial.**
-- §2.1 has its whole API, including the iterate criterion for continuous maps. Of its checks, only the periodic orbit has landed.
-- §2.2 has the short-segment lemma for flows, the swap check and the one-sided full shift's strong specification. Strong ⇒ weak, transitivity and conjugacy invariance have not appeared in the supplied material.
-
-**Layers 6 and 4 are partial.**
-- Layer 6: §6.1 is essentially done, §6.2 has only expansivity, and §§6.3–6.8 have not appeared.
-- Layer 4: the pressure-rescaling item is done, but equilibrium states and flow coboundaries are not.
-
-**Not assessed.** The supplied material does not allow a judgement on Layers 1, 3, 5 and 8–11.
+- **Layer 6 is partial.** §§6.1–6.5 are done. §6.6 has expansivity, shadowing and weak specification, but not the closing lemma or density of periodic orbits for flows. Nothing was found for §§6.7–6.9: the flow Bowen property, the uniqueness corollaries, and global stable sets.
+- **Layer 7 is partial.** §§7.3, 7.5 and 7.7 are done, as is §7.4 for flows. Adapted metrics (§7.6) are in for diffeomorphisms but not for flows. Missing are the converse eigenvalue criterion of §7.1 and all of §§7.8–7.12.
+- **Layers 1, 2, 4, 5, 8 and 9 are partial.**
+  - Layer 1 now has entropy-expansiveness (§1.2) with Bowen's finiteness theorem. It lacks flow distances d_t, the sets Γ_ε, and §1.3's consequences of flow expansivity.
+  - Layer 2 lacks the comparison with ClassicalErgodicTheory's specification and the irrational-rotation check.
+  - Layer 4 has pressure rescaling and coboundary invariance, but none of the equilibrium-state statements.
+  - Layer 5 has §5.1 only.
+  - Layer 8 has §8.1 in Lipschitz form and a local λ-lemma.
+  - Layer 9 has §9.2(a): the [suspension of an Anosov diffeomorphism is an Anosov flow](https://taucetiproject.org/docs/TauCeti/Dynamics/HyperbolicSet/Flow/Suspension.html#TauCeti.SmoothMappingTorus.isAnosovFlow_flow_of_isAnosov) and is not mixing.
+- **Untouched:** Layers 3, 10 and 11. Searches found none of their milestones.
 
 ## The frontier
 
-- **Adapted metrics (§7.6).** The adapted norm on Λ still has to be built by the series/integral construction and then extended to M by partitions of unity. The diffeomorphism-side continuity it needs is in place.
-- **Continuity of the flow splitting (§7.5).** Still to prove for flows: closedness of E^s ⊕ ℝX and E^u ⊕ ℝX, local constancy of dimensions and bounded projections.
-- **Hyperbolic fixed points and toral automorphisms (§§7.1, 9.1).** The criterion "Df_p has no eigenvalue of modulus 1" is still missing as an equivalence, including the construction of the splitting from generalised eigenspaces. Once it is in place, the linear cat map computations on ℝ² can be lifted to the Anosov automorphism of the torus.
-- **Rest of weak specification (§2.2).** Still to prove: strong ⇒ weak, the comparison with ClassicalErgodicTheory's specification, transitivity from weak specification, and conjugacy invariance. The two-sided full shift and the irrational rotation are not yet covered either.
-- **Shadowing and closing (§6.2).** Next come shadowing of pseudo-orbits, the closing lemma, and density of periodic points under forward transitivity. The bracket and expansivity they rest on are already in place.
+- **Bowen's criterion for maps (§5.2).** Expansivity, weak specification and the Bowen property are all available, and transitive hyperbolic systems now supply them. What remains is the uniqueness argument itself: the weighted orbit averages, the Gibbs bounds, absolute continuity and ergodicity. §6.8(a) would then follow.
+- **Closing for flows (§6.6).** What remains is the closing lemma with a period error and density of periodic orbits for transitive flows. Shadowing is already in.
+- **Hölder potentials for flows (§6.7).** This needs the bracket estimate fed into the flow orbit integrals, as was done for maps.
+- **C¹ Hadamard–Perron and local manifolds (§§8.1–8.2).** The graphs have to be C¹ with |Dφ_n| < γ, then applied along orbits of a hyperbolic set.
+- **Hyperbolic toral automorphisms (§§7.1, 9.1).** Still missing: the converse eigenvalue criterion, and f_A as an Anosov diffeomorphism. Their expansivity is already in.

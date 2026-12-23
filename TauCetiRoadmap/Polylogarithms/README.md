@@ -491,6 +491,29 @@ This consequence needs containment of period images; it does not need or prove a
 - For a zero family or two equal columns, the every-family formula has scalar zero. It cannot be rewritten as `ζ_F(3)=q·Z₃` for every family.
 - Rational column change by a matrix `A` multiplies `Z₃` by `det A`; singular `A` is allowed in the every-family statement. Full real rank alone would not imply rationality of those coordinates.
 
+### 3.9 Decorated flags of every length and their generic complexes
+
+For a field `F`, `N≥1` and `1≤k≤N`, a decorated `k`-flag in an `N`-dimensional `F`-space `V` is a chain `0=F₀⊂F₁⊂…⊂F_k` with `dim Fᵢ=i`, together with nonzero decorations `fᵢ∈Fᵢ/Fᵢ₋₁` for `1≤i≤k`. An ordered `m`-tuple of decorated `k`-flags `F_{1,•},…,F_{m,•}` is generic when every sum `F_{1,a₁}+⋯+F_{m,a_m}` with `0≤aᵢ≤k` and `Σaᵢ≤N` is direct (Goncharov–Rudenko [GR], §7.1, (131)–(132), p. 63). Define decoratedFlag F N k, genericFlagTuple and the augmented complex decoratedFlagComplex F N k: in degree `m≥0` the free rational module on the generic `m`-tuples in `F^N`, the empty tuple spanning degree zero, with the deletion differential `∂=∑_{i=0}^{m-1}(-1)^i delete_i`. A face of a generic tuple is generic. `GL_N(F)` acts by `g·(Fᵢ,fᵢ)=(gFᵢ,gfᵢ)`, preserving genericity and commuting with `∂`; a field embedding `F→F′` sends generic tuples in `F^N` to generic tuples in `F′^N`, since base change preserves dimensions and the directness of sums. The complex is not passed to `GL_N(F)`-coinvariants.
+
+For an infinite field `F`, prove decoratedFlagComplex_exact: the augmented complex is exact in every degree, degree zero included. Given finitely many generic tuples, among them the empty tuple, choose a decorated flag `x` such that `(x,y)` is generic for each of them. Write `x` through vectors `v₁,…,v_k`, with `F_{x,i}=⟨v₁,…,vᵢ⟩` and `f_{x,i}` the class of `vᵢ`. For a tuple `y` and indices with `a+Σaᵢ≤N`, the sum `F_{x,a}+⊕ᵢF_{i,aᵢ}` is direct where a chosen maximal minor of the matrix of `v₁,…,v_a` and a basis of `⊕ᵢF_{i,aᵢ}` does not vanish; choose a minor that is not the zero polynomial in the coordinates of the `vⱼ`, which exists because that basis extends by `a` vectors to a linearly independent family. The product of these finitely many nonzero polynomials does not vanish everywhere on `F^{Nk}`, F being infinite (Mathlib `MvPolynomial.funext`). With such an `x`, the map `h(y)=(x,y)` on these tuples and their faces satisfies `∂h(y)=y−h(∂y)`, so a cycle `z` among them is the boundary of `h(z)`.
+
+For an infinite field `F`, prove decoratedFlagComparison: for a projective resolution `P_•→ℚ` of the trivial `ℚ[GL_N(F)]`-module there is a `GL_N(F)`-equivariant chain map from `P_•` to the complex with the generic `(j+1)`-tuples in degree `j`, lifting the identity of ℚ through the augmentation, and any two such maps are equivariantly chain homotopic. Use Mathlib `CochainComplex.isKProjective_of_projective` and `CochainComplex.IsKProjective.Qh_map_bijective` in the category of `ℚ[GL_N(F)]`-modules. Extend the source resolution and the nonaugmented flag complex by zero to cochain complexes in nonpositive degrees. Their augmentations are quasi-isomorphisms to ℚ concentrated in degree zero, so the derived morphism corresponding to the identity of ℚ has a unique homotopy class of representatives from the source. These representatives commute with the augmentations: a homotopy from a nonpositive complex to ℚ concentrated in degree zero has every component zero. No projectivity of the flag modules is required. Prove decoratedFlagComparison_natural: for a field embedding `σ:F→F′`, comparison maps `φ` for `F` and `φ′` for `F′`, and a chain map `ρ:P_•(F)→P_•(F′)` over the identity of ℚ, equivariant along `GL_N(F)→GL_N(F′)`, which exists by the same argument since `P_•(F′)` is exact, the maps `σ∘φ` and `φ′∘ρ` both lift the identity of ℚ into the exact complex for `F′` and are therefore homotopic. After `GL_N(F)`-coinvariants the induced maps from `H_•(GL_N(F),ℚ)` are independent of the choices and natural in `σ`. No compatibility between different ranks `N` is asserted. The acyclic generic resolution of §3.4 and the decorated-flag resolution of §3.7 are this complex for `N≥3` and `k=N−2`, the flag length of the map to the weight-three Bigrassmannian (Goncharov–Rudenko [GR], §7.1, (133)–(134), p. 63, at weight three); the compatibility with stabilization asserted in §§3.4 and 3.7 belongs to stabilizedConfigurationComparison and configurationHomologyMap_i, not to decoratedFlagComparison.
+
+The decorated-flag API requires the following facts.
+
+- A decorated flag is determined by its subspaces and its decorations, each a class modulo the previous step: changing a representative of `fᵢ` by an element of `Fᵢ₋₁` gives the same flag.
+- Faces of generic tuples are generic, `∂²=0`, and the `GL_N(F)`-action and the maps induced by field embeddings commute with `∂`.
+- Over an infinite field the augmented complex is exact, and the comparison maps exist, are unique up to equivariant chain homotopy and are natural in field embeddings.
+
+*Needs:* Mathlib `MvPolynomial.funext`, `CategoryTheory.ProjectiveResolution`, `CochainComplex.isKProjective_of_projective`, `CochainComplex.IsKProjective.Qh_map_bijective`, `groupHomology`.
+
+**Checks.**
+
+- For `k=1` a decorated flag is a nonzero vector, and a tuple is generic exactly when every at most `N` of its vectors are linearly independent: these are the configurations genericVectorConfig m N of §3.4, and the coinvariants of the complex in degree `m` are `C_m(N)`.
+- For `N=5` and `k=2`, two flags with the same first line are not generic: `F_{1,1}+F_{2,1}` is not direct although `1+1≤5`.
+- The field must be infinite. Over `𝔽₂` with `N=2` and `k=1` the decorated flags are the three nonzero vectors and the generic tuples are those with distinct entries, so the augmented complex has ranks `1,3,6,6` in degrees `0,…,3` and zero above; its Euler characteristic `1−3+6−6=−2` is nonzero, and it is not exact.
+- The modules need not be projective. The stabilizer `H` of the one-tuple `(e₁)` in `GL₂(ℚ)` contains the infinite group of matrices `[[1,b],[0,1]]`; restricted to `H`, the permutation module of its orbit has the trivial module ℚ as a direct summand, which is not projective over `ℚ[H]` for infinite `H`. The comparison uses exactness of the target; it requires neither projectivity of the flag modules nor a homotopy equivalence of projective resolutions.
+
 ### Examples
 
 The endpoint `[1]₃` simultaneously detects the correct odd-weight quotient, supplies a nonzero regulator period and fixes the number of archimedean rows. The rational prime wedges in §§3.2 and 3.5 detect differential signs before any real regulator is applied. The generic configuration with triple ratio one explains why admissibility must allow that endpoint.
@@ -1155,36 +1178,30 @@ The chain-map dictionary obligation of §5.5 applies to the raw cone; alternativ
 - At n=1, a divisor has C-degree 2 and its Green function D-degree 1, so their pair lies in fiber degree 2; at n=2 the degrees are 4,3 and 4. An unshifted cone would put these pairs in degrees 1 and 3. If H⁰ notation is desired, the entire fiber must additionally be shifted by [2n].
 - In Green pair coordinates, `d(W,0)=(div f,-P(W))` for the graph of f; with the normalized positive unit regulator this is `(div f,-log|f|)`. The second component of d² is `-Pdc+d_DP c=0`, fixing the coordinate sign.
 
-### 5.13 Curve complexes, tame symbols and unramified regulators
+<a id="513-curve-complexes-tame-symbols-and-unramified-regulators"></a>
 
-Let `X/k` be a smooth proper geometrically integral curve in characteristic zero, with function field `F`. Define the weight-`n` curve complex, for `n=2,3`, as the unramified homotopy fibre of the sum of closed-point residues,
+### 5.13 Signed tame symbols and the unramified eta regulator
 
-```text
-Γ(X,n) = Cone(Γ(F,n) → ⊕x∈X⁽¹⁾ Γ(k(x),n−1)[−1])[−1].
-```
-
-The displayed residue map is a degree-zero map into a shifted complex, using the shift differential of §3.3. In degree one its cohomology is the kernel of the cohomological residue, not a claim that each individual symbol is unramified. In higher degrees use the full localization sequence, retaining the adjacent residue-cohomology boundary term. Export curvePolylogComplex_restrict, curvePolylogComplex_unramified and a localization sequence. Finite curve pullback multiplies local residues by the ramification index. Pushforward would need a transfer on the whole complex, which exists only conjecturally (§4.7), so it is not part of this construction; a mere sum of field norms does not define it. (Goncharov [G04], §6.1, (75), p.52; Goncharov [D96], §2, pp.5–7.) *Needs:* §§3.2–3.3, 4.1–4.2, finite-place valuations and the supplied function-field/closed-point correspondence.
-
-On a complex curve and away from the divisors of nonzero rational functions `f,g`, define
+Let `X/k` be a smooth geometrically integral algebraic curve with an embedding `k ↪ ℂ`, and let `F=k(X)`. The form and current formulas also apply when `X` is open. On `X(ℂ)`, away from the divisors of `f,g ∈ Fˣ`, define
 
 ```text
 η(f,g) = log|f| darg g − log|g| darg f.
 ```
 
-Its pointwise jet on values `f,g` and derivatives `df,dg` is `log|f| Im(dg/g)-log|g| Im(df/f)` on the unit locus. Prove antisymmetry and multiplicative bilinearity, `r₁(f∧g)=iη(f,g)`, closedness on the punctured curve, and the current equation
+Its pointwise jet on values `f,g` and derivatives `df,dg` is `log|f| Im(dg/g)-log|g| Im(df/f)` on the unit locus. Prove antisymmetry and multiplicative bilinearity, `r₁(f∧g)=iη(f,g)`, closedness on the punctured curve, and the current equation on `X(ℂ)`
 
 ```text
-d[η(f,g)] = 2π Σx log|tameₓ(f,g)| δx.
+d[η(f,g)] = 2π Σ_(x∈X(ℂ)) log|tameₓ(f,g)| δx.
 ```
 
-Here the tame symbol is fixed by `tameₓ(π,u)=u(x)⁻¹`; explicitly it is `(-1)^(v(f)v(g))·u_f^v(g)/u_g^v(f)` with `u_f=fπ^(-v(f))`. The sign disappears after the real logarithm, but it cannot be deleted from the integral tame-symbol theorem. The rational exterior residue in §3.3 is the inverse convention on units and also omits this sign; its comparison is made after rationalization. Use PolylogarithmFunctions §5.4’s Steinberg one-form identity `η(f,1-f)=dD(f)` on the complement, and prove its locally integrable current extension here. These give curveEtaRegulator from unramified weight-two classes to real de Rham cohomology, with the appropriate real-conjugation eigenspace for curves defined over ℝ. (Goncharov [G04], §6.1, p.52, and §6.3, (85), p.57; Zagier [Z07], §2, pp.6–8.)
+At a complex point, evaluate the tame symbol after base change to ℂ.
 
-State the Chern comparison separately: the symbol regulator above represents the unramified Beilinson regulator only after composing the specified rational Chern character and Deligne/de Rham comparison. Fix the convention by `ch₂,₂=-c₂,₂` and the cup product representing `iη`; under the corresponding product-symbol convention the minus sign in `c₂,₂` gives the positive displayed η regulator. Export curveEtaRegulator_beilinson, with the sign included, rather than calling every exterior symbol an integral `K₂` element. (Nekovář [NEK], §7.3, (7.3.2), and §7.4, (7.4.1), pp.23–24, for the curve differential; Schneider [SCH], §4, p.28, for the rational Chern-character sign and multiplicativity.) *Needs:* PolylogarithmFunctions §5.4’s Bloch–Wigner differential and PolylogarithmFunctions.blochWigner_fiveTerm, §§5.1–5.2, 5.9 and the early MotivicEtaleKTheory §§7.1–7.4 Chern-character and unit/product conventions.
+Use the signed tame symbol of K2SymbolsBrauer §9.5, fixed by `tameₓ(π,u)=u(x)⁻¹`; explicitly it is `(-1)^(v(f)v(g))·u_f^v(g)/u_g^v(f)` with `u_f=fπ^(-v(f))`. The sign disappears after the real logarithm, but it cannot be deleted from the integral tame-symbol theorem. Use PolylogarithmFunctions §5.4’s Steinberg one-form identity `η(f,1-f)=dD(f)` on the complement, and prove its locally integrable current extension here. These give curveEtaRegulator from the kernel of `K₂ᴹ(F)⊗ℚ → ⊕_(x∈X⁽¹⁾) k(x)ˣ⊗ℚ` to `H¹_dR(X(ℂ),ℝ)`, with residues at the closed points of `X` and the real-conjugation eigenspace for curves defined over ℝ. A missing boundary point of an open curve contributes no residue on that curve. (Goncharov [G04], §6.1, p.52, and §6.3, (85), p.57; Zagier [Z07], Part I, §3, pp.10–11; Kato [Kato04], §2.10, p.130, for the open-curve regulator.)
 
-The curve-complex and one-form API requires the following facts.
+For smooth proper `X`, compare the regulator on the tame kernel with the unramified Beilinson regulator through the specified rational Chern character and Deligne/de Rham comparison. For two units on a smooth open curve, use the same comparison on their product symbol, by multiplicativity of the unit Chern classes on the open curve. Fix the convention by `ch₂,₂=-c₂,₂` and the cup product representing `iη`; under the corresponding product-symbol convention the minus sign in `c₂,₂` gives the positive displayed η regulator. Export curveEtaRegulator_beilinson, with the sign included, rather than calling every exterior symbol an integral `K₂` element. (Nekovář [NEK], §7.3, (7.3.2), and §7.4, (7.4.1), pp.23–24, for the curve differential; Schneider [SCH], §4, p.28, for the rational Chern-character sign and multiplicativity.) *Needs:* PolylogarithmFunctions §5.4’s Bloch–Wigner differential and PolylogarithmFunctions.blochWigner_fiveTerm, §§5.1–5.2 and 5.9, K2SymbolsBrauer §9.5 (signed tame symbols), and the early MotivicEtaleKTheory §§7.1–7.4 Chern-character and unit/product conventions.
 
-- Restriction from the unramified homotopy fiber has the full localization sequence and the declared first-cohomology kernel interpretation.
-- Finite curve pullback commutes with local residues after multiplication by ramification index; pushforward is not part of the API.
+The one-form API requires the following facts.
+
 - The eta form is alternating and multiplicatively bilinear on nonzero rational functions, and is closed off their divisors on the complex curve.
 - Its current differential has the stated signed tame-logarithm residues; the Steinberg identity extends as a locally integrable current.
 - Unramified classes induce the stated de Rham regulator, and its Beilinson comparison uses the declared rational Chern character and sign.
@@ -1194,9 +1211,32 @@ The curve-complex and one-form API requires the following facts.
 - `η(2,e^{it})=log 2·dt`. A constant first function does not make η zero. The jet values `(f,g,df,dg)=(2,i,0,-1)` give `log 2`, pinning the sign at `t=π/2`.
 - On a punctured disk, `η(z,c)=-log|c| darg z`; its current differential is `-2π log|c|δ₀`. Since `tame₀(z,c)=c⁻¹`, the displayed current formula has this sign.
 - `η(f,1-f)` is dD(f), by PolylogarithmFunctions §5.4’s Bloch–Wigner differential. Reversing the two factors gives `-dD(f)` and would reverse the Steinberg identity.
-- On `ℙ¹`, take `f=t`, `g=t-a`, `a≠0`. The unsigned exterior residues at `0,a,∞` are `-a,a⁻¹,1`, with product `-1`. The signed integral tame product is `1`, because the infinity symbol contributes `-1`. The rational chain identity must not be misrepresented as the unsigned integral Weil reciprocity theorem.
-- The fibre of a zero residue map is `Γ(F,n)⊕(⊕Γ(k(x),n-1)[-1])[-1]` with the cone grading. Replacing the homotopy fibre by the literal kernel loses this second summand and its localization sequence.
+- On `ℙ¹`, take `f=t`, `g=t-a`, `a≠0`. With the displayed tame convention the symbols at `0,a,∞` are `(-a)⁻¹,a,-1`, with product `1`.
 - A symbol whose tame logarithm is nonzero at a point does not define a closed current. A finite sum may be closed because its residues cancel, even if its summands are ramified.
+
+### 5.13a Unramified curve complexes in weights two and three
+
+Let `X/k` be a smooth proper geometrically integral curve in characteristic zero, with function field `F`. Define the weight-`n` curve complex, for `n=2,3`, as the unramified homotopy fibre of the sum of closed-point residues,
+
+```text
+Γ(X,n) = Cone(Γ(F,n) → ⊕x∈X⁽¹⁾ Γ(k(x),n−1)[−1])[−1].
+```
+
+The displayed residue map is a degree-zero map into a shifted complex, using the shift differential of §3.3. In degree one its cohomology is the kernel of the cohomological residue, not a claim that each individual symbol is unramified. In higher degrees use the full localization sequence, retaining the adjacent residue-cohomology boundary term. Export curvePolylogComplex_restrict, curvePolylogComplex_unramified and a localization sequence. Finite curve pullback multiplies local residues by the ramification index. Pushforward would need a transfer on the whole complex, which exists only conjecturally (§4.7), so it is not part of this construction; a mere sum of field norms does not define it. (Goncharov [G04], §6.1, (75), p.52; Goncharov [D96], §2, pp.5–7.) *Needs:* §§3.2–3.3, 4.1–4.2, finite-place valuations and the supplied function-field/closed-point correspondence.
+
+In weight two the rational exterior residue of §3.3 uses the inverse of the unit convention in §5.13 and omits the integral sign. Compare the residues after rationalization. On the kernel of the cohomological residue in degree two, the resulting unramified weight-two classes give the domain of the regulator in §5.13.
+
+*Needs:* §§3.3 and 5.13.
+
+The curve-complex API requires the following facts.
+
+- Restriction from the unramified homotopy fiber has the full localization sequence and the declared first-cohomology kernel interpretation.
+- Finite curve pullback commutes with local residues after multiplication by ramification index; pushforward is not part of the API.
+
+**Checks.**
+
+- For the `ℙ¹` example of §5.13 the unsigned exterior residues at `0,a,∞` are `-a,a⁻¹,1`, with product `-1`. The signed tame symbols have product `1`.
+- The fibre of a zero residue map is `Γ(F,n)⊕(⊕Γ(k(x),n-1)[-1])[-1]` with the cone grading. Replacing the homotopy fibre by the literal kernel loses this second summand and its localization sequence.
 
 ### 5.14 Chow dilogarithms and the two reciprocity triangles
 
@@ -1266,7 +1306,7 @@ Construct rationalCurveReciprocity on `ℙ¹` by factoring divisors into points 
 
 - Every auxiliary point outside the finite divisor support gives the same rational pre-Bloch class.
 - The constructed map satisfies both residue triangles, including the Steinberg tensor triangle.
-- Projective linear changes of coordinate transport the map equivariantly. (Goncharov [G04], §6.3, Theorem 6.5 and Propositions 6.6 and 6.8, pp.54–57.) *Needs:* PolylogarithmFunctions.blochWigner_fiveTerm, §§3.3, 5.13–5.14 and rational functions/divisors on `ℙ¹`.
+- Projective linear changes of coordinate transport the map equivariantly. (Goncharov [G04], §6.3, Theorem 6.5 and Propositions 6.6 and 6.8, pp.54–57.) *Needs:* PolylogarithmFunctions.blochWigner_fiveTerm, §§3.3, 5.13, 5.13a and 5.14 and rational functions/divisors on `ℙ¹`.
 
 For an algebraic family of smooth proper curves, with three rational functions and the open parameter locus where their divisors have controlled proper incidence, prove that the real Chow dilogarithm is locally a finite rational combination `Σᵢ qᵢ D(φᵢ)` of rational functions on that locus. The statement concerns a local expression on the good locus; no global single-valued rational lift or chosen expression invariant under every degeneration is promised. The differential is the pullback of dD from PolylogarithmFunctions §5.4’s Bloch–Wigner differential. Export chowDilog_family, its restriction and change-of-expression lemmas, and a fibrewise specialization theorem when the same support hypotheses persist. (Goncharov [G04], Theorem 6.10, pp.57–58.)
 
@@ -1331,13 +1371,13 @@ Thus the negative sign of `h_E` agrees with `P₂=-∫r₂/(2π)`. The integral 
 
 ### 5.17 Weight-three curve regulators and higher reciprocity
 
-The one-current `ρ₂` of §5.14 descends through the five-term presentation in its `B₂(F)` argument. The proof uses both `ΣD(fᵢ)=0` and `Σ(1-fᵢ)∧fᵢ=0`; the second identity kills the logarithmic `α` correction. Pair it with `ρ₃=r₂` and the weight-three zero-form `L₃` to obtain the curve regulator chain map, with the residue currents and cochain signs declared in §§3.3 and 5.13. In particular,
+The one-current `ρ₂` of §5.14 descends through the five-term presentation in its `B₂(F)` argument. The proof uses both `ΣD(fᵢ)=0` and `Σ(1-fᵢ)∧fᵢ=0`; the second identity kills the logarithmic `α` correction. Pair it with `ρ₃=r₂` and the weight-three zero-form `L₃` to obtain the curve regulator chain map, with the residue currents and cochain signs declared in §§3.3, 5.13 and 5.13a. In particular,
 
 ```text
 ρ₂({f}₂⊗f) = −d L₃(f).
 ```
 
-Prove the formula directly from the Bernoulli differential, retaining the logarithmic correction even for a constant second argument. Export curveRho2_fiveTerm, curveRho2_residue, curveRho2_diagonal, curveWeightThreeRegulator and their real-conjugation rules. In Goncharov's general regulator notation the weight-three degree-two component is `-ρ₂`; changing that sign without changing the complex differential breaks the comparison. (Goncharov [G00], Proposition 4.1, (28), pp.17–20; Goncharov [D96], §3.6–3.7, pp.21–23.) *Needs:* PolylogarithmFunctions' `L₃` with PolylogarithmFunctions §4.5’s general single-valued differential, §§3.2–3.3, 5.13–5.14 and the declared current model.
+Prove the formula directly from the Bernoulli differential, retaining the logarithmic correction even for a constant second argument. Export curveRho2_fiveTerm, curveRho2_residue, curveRho2_diagonal, curveWeightThreeRegulator and their real-conjugation rules. In Goncharov's general regulator notation the weight-three degree-two component is `-ρ₂`; changing that sign without changing the complex differential breaks the comparison. (Goncharov [G00], Proposition 4.1, (28), pp.17–20; Goncharov [D96], §3.6–3.7, pp.21–23.) *Needs:* PolylogarithmFunctions' `L₃` with PolylogarithmFunctions §4.5’s general single-valued differential, §§3.2–3.3, 5.13, 5.13a and 5.14 and the declared current model.
 
 For a smooth proper curve over a number field, construct the rational Chern map from `K₄` of its function field to `H²Γ(F,3)` by projecting to Adams weight three and using §4.7’s nextToMilnorMotivicComparison, with nextToMilnorComparison_residue for Quillen residues and a separate comparison with the Borel regulator. Restrict to the unramified fibre to obtain the corresponding curve regulator comparison. The weight-three Adams piece is isomorphic to that cohomology; no isomorphism from all of `K₄` is asserted. The precise Adams-weight projection, source convention and Deligne normalization are part of the comparison theorem. (Goncharov [D96], Theorem 2.1, pp.6–7, and §3.7, pp.22–23.) Export curveWeightThreeChern, curveWeightThreeChern_residue and curveWeightThreeChern_regulator. The higher Chern-character machinery is consumed from MotivicEtaleKTheory §§2.1–2.4 and 7.2–7.4; this layer owns the explicit polylogarithmic representative and its compatibility proof.
 
@@ -1401,7 +1441,7 @@ The Fourier-pairing API requires the following facts.
 - Pairing the curve representative with a holomorphic or antiholomorphic one-form gives the stated factor minus four thirds.
 - Every nonzero logarithm Fourier coefficient is the displayed divisor-character sum divided by the squared frequency norm.
 - Finite Fourier polynomials satisfy the pairing with the exact displayed area and period constants.
-- A common compatible regularization extends this equality to the stated logarithmic cycle sums, with a real/conjugate decomposition. This is an explicit regulator formula. A weight-three Beilinson special-value statement for elliptic curves is kept conjectural, with its cycle-rank and period-normalization hypotheses, and is not inferred from the kernel formula. *Needs:* §§5.13–5.17, compact torus Fourier integration and regularization, the cycle condition and the stated analytic limit obligations.
+- A common compatible regularization extends this equality to the stated logarithmic cycle sums, with a real/conjugate decomposition. This is an explicit regulator formula. A weight-three Beilinson special-value statement for elliptic curves is kept conjectural, with its cycle-rank and period-normalization hypotheses, and is not inferred from the kernel formula. *Needs:* §§5.13, 5.13a, 5.14–5.17, compact torus Fourier integration and regularization, the cycle condition and the stated analytic limit obligations.
 
 **Checks.**
 
@@ -1425,7 +1465,7 @@ For an elliptic Fourier calculation, first use a finite collection of nonzero tr
 
 ### Dependencies
 
-This layer uses PolylogarithmFunctions, Layers 2–4, DifferentialGeometry's form/integration interfaces, the lattice-specific Fourier adapter of §5.18, AlgebraicModuliForArithmeticGeometry §1.6 and Layer 9 for Chow parameters and resolutions, ComplexComparisonPartII §C−1.1 for analytification, MotivesAndAlgebraicCycles §§4.8a and 4.14 for relative cycles, algebraic curve and elliptic-curve geometry, and the early cycle/Chern/Deligne interfaces of MotivicEtaleKTheory §§1.1–1.4, 2.1–2.4, 6.1–6.3 and 7.1–7.4. Its analytic inputs include GeometricCurrents G1, ComplexKahlerGeometry K5a and ComplexComparisonPartII §C5.4; its additional targets are the BFT normalized-current dictionary, logarithmic polylogarithmic forms and explicit regulator comparisons. The multiplicity-bearing admissible incidence construction in §5.3 supplies the additional family input for the parameter-space forms of §5.11. Its chain comparison requires the raw/normalized dictionary and the universal Chern-character convention; its elliptic endpoint additionally requires the regularization and normalization obligations just stated.
+This layer uses PolylogarithmFunctions, Layers 2–4, K2SymbolsBrauer §9.5 for the signed tame symbol, DifferentialGeometry's form/integration interfaces, the lattice-specific Fourier adapter of §5.18, AlgebraicModuliForArithmeticGeometry §1.6 and Layer 9 for Chow parameters and resolutions, ComplexComparisonPartII §C−1.1 for analytification, MotivesAndAlgebraicCycles §§4.8a and 4.14 for relative cycles, algebraic curve and elliptic-curve geometry, and the early cycle/Chern/Deligne interfaces of MotivicEtaleKTheory §§1.1–1.4, 2.1–2.4, 6.1–6.3 and 7.1–7.4. Its analytic inputs include GeometricCurrents G1, ComplexKahlerGeometry K5a and ComplexComparisonPartII §C5.4; its additional targets are the BFT normalized-current dictionary, logarithmic polylogarithmic forms and explicit regulator comparisons. The multiplicity-bearing admissible incidence construction in §5.3 supplies the additional family input for the parameter-space forms of §5.11. Its chain comparison requires the raw/normalized dictionary and the universal Chern-character convention; its elliptic endpoint additionally requires the regularization and normalization obligations just stated.
 
 ## Layer 6: regulator diagnostics
 
@@ -1486,6 +1526,8 @@ Arakelov-comparison and higher-regulator consumers use the explicit higher Chow 
 
 HabiroNahmSeries evaluates blochWignerDesc and weightTwoRegulator of §2.1 on its Nahm Bloch classes, with the Borel normalization of §2.3, and uses the rational injectivity of §2.6 to read the torsion of those classes from their embedding values and their vanishing from an algebraic closure.
 
+Polylogarithms, Part II (`ZagierConjecturePolylogarithms`) uses in its §§4.2–4.4 the decorated flags of length `N−3`, the exactness of their generic complexes and the comparison maps of §3.9.
+
 ## Scope and ownership
 
 This roadmap owns the regulator theory of the classical polylogarithms: descent of their real single-valued combinations to Bloch groups, the explicit trilogarithmic presentation and configuration maps, the rational-curve construction of higher Bloch groups, the associated polylogarithmic complexes and the Zagier determinant with its existence and every-family assertions. It also owns the concrete logarithmic forms, currents, Chow polylogarithms, regulator formulas and low-weight reciprocity homotopies used here. Its last layer tests those formulas against supplied completed-unit and local-logarithm interfaces. The layers are numbered 2 to 6; the analytic layer that precedes them is the roadmap PolylogarithmFunctions.
@@ -1502,7 +1544,7 @@ The following boundaries are part of the specification.
 - **KTheoryFiniteLocalFields** §3.0a owns the shared simplicial Bloch-cycle and higher Chow complexes and localization. **MotivesAndAlgebraicCycles** §§4.8a and 4.14 owns relative-cycle specialization, arbitrary base pullback, admissible Cartier intersection, equidimensional cycles and transfers. **MotivicEtaleKTheory**, §§1.1–1.4, 2.1–2.4, 3.3–3.4, 4.1–4.2, 5.1–5.4, 6.1–6.3 and 7.1–7.4, owns cubical and mixed-model comparisons, the rational K-theory/Chern comparison, logarithmic Deligne theory and products, the shared support diagrams and abstract supported regulator, and the independently normalized Beilinson character. Section 5.2 here transports those diagrams through the cube orientation change and owns the full normalized-current dictionary, the shifted comparison complex D_AH, its base map β and concrete current-comparison adapters; §5.3 owns logarithmic Green forms. The explicit Wang/Goncharov maps and their comparison with the universal map remain here; neither universal construction uses these formulas or their comparison.
 - **IntegralIwasawaTheory**, §2.2 and §§4.1–4.4, owns completed global-to-local units, the rational logarithm map, its all-embeddings matrix and rank/minor criterion, the totally real/CM scalar regulator and the abelian consequence of Baker–Brumer. **ColemanIntegration**, L0.F and L0.15–L0.18, owns formal rational polylogarithm series and the logarithm branches on ℂp, including the Iwasawa branch and agreement with finite-extension logarithms. The present complex analytic realization and its regulator formulas add no second formal power-series object; only this early prefix of ColemanIntegration is used.
 
-The weight-four theorem is not proved here. It is owned downstream by **Polylogarithms, Part II: the weight-four Zagier theorem** (`ZagierConjecturePolylogarithms`), which imports Layers 2–4 of this roadmap. That roadmap owns the combinatorial weight-four Lie coalgebra and its single-symbol subspace, the explicit weight-four complex built from them, motivic correlators, decorated flags, the canonical period `L₄*` and its conversion on cycles, the regulator input `κ:K₇(F)_ℚ→ker δ₄`, the existence and every-family theorems for the explicit weight-four cycles of §4.5, and the presentation map to the inductive complex together with its weight-four cycle obstruction. It comes after this roadmap, and no target in Layers 2–6 depends on it.
+The weight-four theorem is not proved here. It is owned downstream by **Polylogarithms, Part II: the weight-four Zagier theorem** (`ZagierConjecturePolylogarithms`), which imports Layers 2–4 of this roadmap. That roadmap owns the combinatorial weight-four Lie coalgebra and its single-symbol subspace, the explicit weight-four complex built from them, motivic correlators, the maps from the generic decorated flags of §3.9 to the weight-four complexes, the canonical period `L₄*` and its conversion on cycles, the regulator input `κ:K₇(F)_ℚ→ker δ₄`, the existence and every-family theorems for the explicit weight-four cycles of §4.5, and the presentation map to the inductive complex together with its weight-four cycle obstruction. It comes after this roadmap, and no target in Layers 2–6 depends on it.
 
 ## Exact supplier contracts
 
@@ -1596,6 +1638,7 @@ The references specify the editions used by the locators. Page locators for prep
 - **[D96]** Alexander B. Goncharov, *Deninger's conjecture on L-functions of elliptic curves at s=3*, [arXiv:alg-geom/9512016v2](https://arxiv.org/abs/alg-geom/9512016v2) (1996), printed pp.0–36. The generalized elliptic series and regulator pairing are compared with the explicit normalization of §5.18.
 - **[DEM]** Jean-Pierre Demailly, *Complex Analytic and Differential Geometry*, [author's public manuscript](https://www-fourier.univ-grenoble-alpes.fr/~demailly/manuscripts/agbook.pdf). Chapters I and III provide test forms, currents, analytic cycle integration and the Poincaré–Lelong formula with explicit conventions.
 - **[BUR]** José Ignacio Burgos Gil, *Arithmetic Chow rings and Deligne–Beilinson cohomology*, [author's public thesis](https://www.icmat.es/miembros/burgos/files/tesis.pdf). Chapter II supplies support classes, logarithmic forms and Green representatives.
+- **[Kato04]** Kazuya Kato, *p-adic Hodge theory and values of zeta functions of modular forms*, [Astérisque 295 (2004), pp. 117–290](https://www.numdam.org/item/AST_2004__295__117_0/), §2.10, p. 130 for the regulator on smooth open curves.
 - **[NEK]** Jan Nekovář, *Beilinson's conjectures*, [public seminar reference](https://math.stanford.edu/~conrad/BSDseminar/refs/BeilinsonintroII.pdf), especially §§7.3–7.5 for the symbol/Chern normalization.
 - **[SCH]** Peter Schneider, *Introduction to the Beilinson conjectures*, [institutional seminar copy](https://math.stanford.edu/~conrad/BSDseminar/refs/BeilinsonintroI.pdf), §4, p.28, for the rational Chern-character sign and multiplicativity.
 - **[SHA]** Romyar Sharifi, *Iwasawa theory*, 189-page author notes, [author PDF](https://www.math.ucla.edu/~sharifi/iwasawa.pdf), §1.5, Proposition 1.5.6, Theorem 1.5.7 and Definitions 1.5.9–1.5.10, pp.31–32. The completed-unit and local-logarithm constructions are supplied by the named Iwasawa roadmaps; §6.1 uses the transposed all-embeddings matrix of IntegralIwasawaTheory §4.1.

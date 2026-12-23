@@ -1,0 +1,10 @@
+# Progress log: UniformQuantifierEliminationForRealClosedFields
+
+An append-only record of what landed on the UniformQuantifierEliminationForRealClosedFields roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"ccd486b4a5fe9869c9b9709624ac5da24cce0624","prs":["forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#16509"],"roadmap":"UniformQuantifierEliminationForRealClosedFields","to_sha":"9c8134debbbd9deaa4c9e0b0bf056a122a438d8a"}-->
+## UniformQuantifierEliminationForRealClosedFields: 2026-12-18 to 2026-12-19 (`ccd486b` to `9c8134d`)
+
+A quiet window, confined to Layer 1's sampling on the line. The one new result is an elementary root bound, [`Polynomial.abs_lt_sum_abs_roots_add_one`](https://taucetiproject.org/docs/TauCeti/Algebra/Polynomial/Roots.html#Polynomial.abs_lt_sum_abs_roots_add_one): over an ordered ring, every root of a polynomial has absolute value less than one plus the sum of the absolute values of its distinct roots, which gives an explicit point beyond all of them. The same change reworked the sampling theorem [`Polynomial.exists_mem_signSamples`](https://taucetiproject.org/docs/TauCeti/Algebra/Polynomial/RealClosed/Sampling.html#Polynomial.exists_mem_signSamples), which says every point is a root sample or shares a root-free closed interval with a sample, and realizability on the line, [`exists_sign_eval_eq_iff`](https://taucetiproject.org/docs/TauCeti/Geometry/RealAlgebraic/SignDetermination/WholeLine.html#TauCeti.SignDetermination.exists_sign_eval_eq_iff): a sign condition is realized somewhere exactly when it is realized at a root of `C C′` or is the sign condition at `+∞` or `−∞` (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/16509). Both of those already existed and stay in place. Nothing landed for the projection theorem over an arbitrary real closed field, for transfer or for the extension of semialgebraic sets.

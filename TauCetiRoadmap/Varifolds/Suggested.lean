@@ -47,8 +47,15 @@ Not statable at the pins, and not stated:
   `EMetricSpace.ofRiemannianMetric` gives the Riemannian extended distance with
   `IsRiemannianManifold` (its `T3Space` hypothesis transported from `M` along
   `TauCeti.WithMetric.homeomorph`), and `C²` convergence of metrics is
-  `Bundle.ContMDiffRiemannianMetric.chartC2Topology`. What is missing is the identification of
-  §1.2 between the Grassmann bundles of two metrics, through which `V_i → V` is read;
+  `Bundle.ContMDiffRiemannianMetric.chartC2Topology`. The identification of §1.2 between the
+  Grassmann bundles of two metrics is at the pins as well
+  (`TauCeti.grassmannBundle.metricChangeHomeomorph`), but for the copies
+  `TauCeti.WithFiberMetric g` of the fibres of one vector bundle over one base, and no declaration
+  at the pins relates them to the copies `TauCeti.WithMetric g`, which carry `g` as the
+  `RiemannianBundle` instance from which this file's first variation, distance and Hausdorff
+  measure are built. What is missing is a Grassmann bundle of a metric given as data on which both
+  that identification and this first variation, distance and Hausdorff measure are defined, so
+  that `V_i → V` can be read across the metrics;
 * the comparison §5.2 for an embedded `M ⊆ ℝ^L`: the push-forward `ι_#` of §3.1 into
   `W × G(ℝ^L, k)` (the image-plane map `P ↦ dι P dι*`) and the second fundamental form of `M` as a
   tensor on `TM` are not at the pins (`TauCeti.secondFundamentalForm` is the form of a map out of

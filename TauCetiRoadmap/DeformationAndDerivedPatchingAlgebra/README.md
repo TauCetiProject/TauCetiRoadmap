@@ -748,6 +748,33 @@ The raw extraction `multiplicityCoefficient d P=d!·coeff_d(P)` is defined for e
 
 is §0.5's. The sum ranges only over the finitely many top-dimensional minimal support primes, and all localized lengths are finite before conversion to integers. Prove the scaling and vanishing theorems above and the following comparisons. Completion preserves Hilbert functions and multiplicities. A flat local map with `m_B=m_A B` preserves them under scalar extension, with lengths measured in their own residue fields. For a finite local map use the factor `[k_B:k_A]` in length and multiplicity, and retain the ideal `m_A B` rather than substituting `m_B` without equality. Source: Stone, Lemma 8, Theorem 10 and Proposition 14, pp. 9–10, 13–14, 18–20; Emerton–Gee, Lemma 2.2.8, p. 7; Stacks, Algebra §§10.52, 10.97. Needs: §3.11, PadicLocalLanglandsForGL2Qp §0.5's dimension-normalized multiplicity, associativity formula and intrinsic/ambient comparison, native finite-length additivity and completion.
 
+### 3.12a The order of an element on a module free of finite rank over a discrete valuation ring
+
+Let `O` be a discrete valuation ring, not necessarily complete and of any characteristic, with fraction field `E` and normalized valuation `v`. Let `B` be a commutative `O`-algebra, `M` a `B`-module that is free of finite rank over `O`, and `a∈B` an element acting injectively on `M⊗_O E`. Then `a` is injective on `M`, `M/aM` has finite length over `O`, and
+
+`θ(a;M) := length_O(M/aM) = v(det_E(a|M⊗_O E))`.
+
+This determinant form is Tau Ceti's `Matrix.length_quotient_range_mulVecLin_eq_ord_det` read in a basis of `M`, with Mathlib's `Ring.ord_eq_addVal`; Stacks 02MI is its form for the lattice `M` and its image `aM⊆M`. The target of this section is the expression of `θ(a;M)` by primes,
+
+`θ(a;M) = Σ_P length_(B_P)(M_P)·v(N_(κ(P)/E)(ā))`,
+
+which holds since `v(det_E(a|·))` is additive along a composition series of `M⊗_O E` whose factors are the `κ(P)`, each occurring `length_(B_P)(M_P)` times, and `det_E(ā)=N_(κ(P)/E)(ā)` on `κ(P)`. The sum runs over the finitely many primes `P` of `B` in the support of `M` with `P∩O=0`. Their residue fields `κ(P)` are finite over `E`, and `ā` is the image of `a` in `κ(P)`.
+
+**Checks.**
+
+- `O` complete, `B=O[[X]]`, `M=B/(X(X-πⁿ))` with `n≥1` (free of rank `2` over `O` by Weierstrass division), `a=X+π^m` with `m≠n`. The two points `X=0` and `X=πⁿ` give `θ=m+min(m,n)`. Directly, `M/aM=O/(π^m(π^m+πⁿ))` has length `m+min(m,n)`. Without completeness `M` need not be finitely generated over `O`: for `O=Z_(p)`, `O[[X]]/(X-p)≅Z_p`. Polynomials in place of power series avoid this.
+- For `a=X` the hypothesis fails, because `a` vanishes at the point `X=0`, and `M/aM≅O` has infinite length.
+
+The route is as follows.
+
+- `B` acts on `M` through `B̄:=B/Ann_B(M)`, a subalgebra of `End_O(M)` that is finite over `O`.
+- In a basis of `M` over `O`, `a` acts by a square matrix `A` over `O` with `det A=det_E(a|M⊗_O E)`, nonzero because `a` is injective on `M⊗_O E`. `Matrix.length_quotient_range_mulVecLin_eq_ord_det` gives `length_O(M/aM)=Ring.ord O (det A)`, which `Ring.ord_eq_addVal` identifies with `v(det A)`, finite since `det A≠0`. The element `a` is injective on `M` because `M` embeds in `M⊗_O E`.
+- `B̄⊗_O E⊆End_E(M⊗E)` is finite-dimensional over `E`, hence Artinian. `B⊗E` itself need not be: take `B=O[X]` and `M=O` with `XM=0`.
+- `M⊗E` is a module of finite length over `B̄⊗_O E`, with a composition series whose factors are the `κ(P)`, `P` as above, each occurring `length_(B_P)(M_P)` times. The primes of `B̄⊗E` are those of `B` that contain `Ann_B(M)` and meet `O` in `0`.
+- On `κ(P)`, `det_E(ā)=N_(κ(P)/E)(ā)`. Tau Ceti's `LinearMap.det_restrictScalars_lsmul_eq_norm_residue_pow_length` gives the local step at once: `M⊗E` is the product of its localizations `(M⊗E)_P` over the local factors `(B̄⊗E)_P` of the Artinian ring `B̄⊗E`, and on each of them the determinant of `a` over `E` is `N_(κ(P)/E)(ā)^length_(B_P)(M_P)`. When `M⊗E` is the algebra `B̄⊗E` itself, the whole product over primes is Tau Ceti's `TauCeti.Algebra.norm_eq_finprod_norm_residue_pow_length`.
+
+Source: Stacks, Algebra, Lemma 10.121.7, tag 02MI, for the determinant form for lattices. The sum over primes is an elementary adapter, proved from the determinant form by the route above. Needs: Tau Ceti `Matrix.length_quotient_range_mulVecLin_eq_ord_det` and `LinearMap.det_restrictScalars_lsmul_eq_norm_residue_pow_length`; Mathlib `Ring.ord_eq_addVal`, `Module.length` with its additivity in short exact sequences, `LinearMap.det` and `Algebra.norm`.
+
 ### 3.13 Parameters and initial-form inequalities
 
 For nonzero finite `M` of dimension `d` and a parameter list `x` of length `d`, its Koszul homologies have finite length and
@@ -852,7 +879,7 @@ The DVR computes every shift in local duality and separates intrinsic from ambie
 
 ### Dependencies
 
-Layer 1; the depth, CM, Serre and excellence contracts of SchemeAndStackFoundations; PadicLocalLanglandsForGL2Qp §0.5's Hilbert–Samuel polynomial and multiplicity; ModularCurves §0.9; the supplied native Koszul and module tensor/Hom/completion interfaces; native projective resolutions, Ext, local cohomology and finite length; Tau Ceti injective envelopes, Artin–Rees and the pinned regular-local results.
+Layer 1; the depth, CM, Serre and excellence contracts of SchemeAndStackFoundations; PadicLocalLanglandsForGL2Qp §0.5's Hilbert–Samuel polynomial and multiplicity; ModularCurves §0.9; the supplied native Koszul and module tensor/Hom/completion interfaces; native projective resolutions, Ext, local cohomology, finite length, determinants, orders of vanishing and field norms; Tau Ceti injective envelopes, Artin–Rees, the cokernel length of a square matrix over a principal ideal domain, the determinant of an element of a local algebra on a finite-dimensional module and the pinned regular-local results.
 
 ## Layer 4: Finiteness, integral points and completed local coordinates
 
@@ -977,6 +1004,34 @@ For finite `M` and an integral point `x:A→O'`, define its **torsion-free speci
 - A finite rank-one torsion-free quotient of an image can be the proper ideal `π'^vO'`; torsion-free does not force surjectivity onto `O'`.
 
 Source: Khare–Wintenberger II, Corollary 2.3, pp. 9–10; Iyengar–Khare–Manning, §2.1, p. 13; Le–Le Hung–Levin–Morra, before (5.9), p. 126. Needs: §§4.2–4.4, native torsion submodule and finite-module structure over a DVR.
+
+### 4.8 Reduced completed tensor products of flat coefficient rings
+
+Let `O` be the ring of integers of a finite extension `E/ℚ_p`, with residue field `k`, and let `A,B` be complete Noetherian local `O`-algebras with residue field `k`, flat over `O`, with completed tensor product `A⊗̂_O B` of §1.12. Then `A⊗̂_O B` is again complete Noetherian local, `O`-flat, with residue field `k`. For `x∈A`, `y∈B` and each property P among reduced, normal, Cohen–Macaulay and regular: if `A[1/(px)]` and `B[1/(py)]` have P, then `(A⊗̂_O B)[1/(pxy)]` has P. In particular, if `A` and `B` are reduced then `A⊗̂_O B` is reduced, since it is `O`-flat with reduced generic fibre. No geometric hypothesis on the factors enters: their generic fibres are algebras over a field of characteristic zero, where reduced and geometrically reduced agree. The completed tensor product does not commute with inverting `p`, and `A[1/p]` is not local, so the generic fibres are compared through Serre's conditions `(R_i)` and `(S_i)`; the statement is Caraiani–Emerton–Gee–Geraghty–Paškūnas–Shin, Proposition A.1 for these conditions and Corollary A.2, and it is not derived in this section.
+
+**Checks.**
+
+- `O[[X]]⊗̂_O O[[Y]]=O[[X,Y]]`, a regular domain.
+- For every `p`, `A=B=O[[x]]/(x²−p)` with `p` not a square in `E` gives `A⊗̂_O B=O[[x,y]]/(x²−p,y²−p)`. Its generic fibre `E(√p)⊗_E E(√p)≅E(√p)×E(√p)` is reduced, so the ring is reduced; it is not a domain, since `(x−y)(x+y)=0` with both factors nonzero. Reducedness is preserved, integrality is not (§4.9).
+- Flatness cannot be dropped: `A=k[[x]]` is reduced but killed by `π`, `B=O[[y]]/(y²−π)` is a domain, and `A⊗̂_O B=k[[x,y]]/(y²)` contains the nonzero nilpotent `y`.
+
+Source: Caraiani–Emerton–Gee–Geraghty–Paškūnas–Shin, Appendix A, Proposition A.1 and Corollary A.2, pp. 82–84.
+
+*Needs:* §1.12; `SchemeAndStackFoundations` §0.17 (Serre conditions and Cohen–Macaulay rings); native localization.
+
+### 4.9 Geometrically integral components after a finite coefficient extension
+
+Let `O` be the ring of integers of a finite extension `E/ℚ_p`, with residue field `k`, and `A` a complete Noetherian local `O`-flat algebra with residue field `k`. For a finite extension `E′/E` with integers `O′`, the algebra `A′=A⊗_O O′` is finite and flat over `A`, complete Noetherian local and `O′`-flat, with the residue field of `O′`. Such an `A` is geometrically integral when `A⊗_O O′` is a domain for every finite `E′/E`. This is weaker than Mathlib's `AlgebraicGeometry.GeometricallyIntegral` for `Spec A→Spec O`, which also asks the special fibre to be geometrically integral: `O[[x,y]]/(xy−π)` is geometrically integral here, while its special fibre `k[[x,y]]/(xy)` is not a domain, and (3) fails for Mathlib's notion. Then: (1) the minimal primes of `A′` are exactly the primes lying over minimal primes of `A`, and `A` is equidimensional exactly when `A′` is; (2) if `A` is a domain, the number of minimal primes of `A⊗_O O′` is bounded independently of `E′`, and `A⊗_O O′` is a domain as soon as it has a single minimal prime; (3) there is a finite extension `E′/E` such that `A′/𝔓` is geometrically integral over `O′` for every minimal prime `𝔓` of `A′`; every `E′` maximizing the number of minimal primes of `A′` has this property, and so does every finite extension of such an `E′`. The statement is Hu–Paškūnas, Lemmas A.2–A.5; it is not derived in this section. In (1), going down for the flat extension `A→A′` and lying over for the finite one give the minimal primes and their dimensions; the bound in (2) is the generic degree of `A` over a power series subring `O[[x_1,…,x_d]]` over which it is finite; and (3) follows from (1) and (2), since a further extension that split some `A′/𝔓` would increase the number of minimal primes.
+
+**Checks.**
+
+- `A=O[[x]]/(x²−π)` is a domain. Over `E′=E(a)` with `a²=π`, `A′=O′[[x]]/((x−a)(x+a))` has the two minimal primes `(x−a)` and `(x+a)`, distinct since `2a≠0`, with quotients `O′`, which are geometrically integral.
+- `A=O[[u,v]]/(uv)` already has the geometrically integral minimal-prime quotients `O[[u]]` and `O[[v]]`; no extension is needed, and both have dimension 2.
+- Flatness cannot be dropped: for `A=k[[x]]`, killed by `π`, the minimal-prime quotient of `A⊗_O O′` is `k′[[x]]`, and `k′[[x]]⊗_{O′}O″=(O″/π′O″)[[x]]` has nonzero nilpotents for every ramified `E″/E′`, so no finite extension makes it geometrically integral.
+
+Source: Hu–Paškūnas, Appendix A, Lemmas A.2–A.5, pp. 49–50; Böckle–Iyengar–Paškūnas, proof of Lemma 6.3, applies (3) to the auxiliary factors of a patched ring.
+
+*Needs:* §§1.12, 1.14, 4.1, 4.6, with §4.1 applied to lifts `x_i` of a system of parameters of `A/πA` (`TauCeti.exists_isSystemOfParameters`) for the finite power series subring in (2), injective because the domain `A` and `O[[x_1,…,x_d]]` both have dimension `d+1` (`TauCeti.ringKrullDim_eq_of_isIntegral_of_faithfulSMul`); native going down for flat extensions, lying over and incomparability for integral extensions, and minimal primes.
 
 ### Examples
 
@@ -1883,7 +1938,7 @@ The arithmetic interface for `LocalGaloisDeformationRings` §F.0.1 specializes �
 
 The common interface for `PadicFamilies` §0a.0 uses §7.3's `IsMinimal` on native complexes and its chosen finite-free retracts; §7.5's `CompleteFlatComplex`, completed direct sum, the completed residue-basis comparison, the matrix comparison for complete flat modules and minimal retracts; and §7.8's completion comparison for finite derived Hom preserving identity and composition. Application names for these predicates and comparisons are aliases or specializations of this package. A decreasing open-ideal tower cofinal with maximal-ideal powers uses the supplied cofinal-limit comparison to transport §7.8's equivalence, retaining the coefficient projections. Compatible perfect-system effectivity and based models use `DerivedModuleAlgebra` §§1.E.0–1.E.1; applying §7.3 to choose minimal representatives and retaining their given reduction identifications is the extra minimal-model comparison. Ordinary projectors, operator-equivariant comparisons and their coherent coefficient-tower diagrams are application targets.
 
-Arithmetic patching applications supply the complexes, dimension bounds, component calculations, residual comparisons and characteristic-zero seed. Freeness and support results here apply with those data; they do not assert an automorphy lifting theorem by themselves.
+Arithmetic patching applications supply the complexes, dimension bounds, component calculations, residual comparisons and characteristic-zero seed. Freeness and support results here apply with those data; they do not assert an automorphy lifting theorem by themselves. CompletedCohomologyAndLocalGlobalCompatibilityPartII §2.1 uses §4.8 for the reducedness of a completed tensor product of reduced flat factors and §4.9 for the coefficient extension that makes their components geometrically integral.
 
 `LocalGaloisDeformationRingsPartII` §6.3 uses §1.17 to remove formal variables from both sides of an isomorphism of complete local `𝔽`-algebras, with the coefficient field of its second paragraph.
 
@@ -1903,7 +1958,7 @@ The rest of these folders is outside this roadmap. Abstract deformation categori
 
 ## Scope and ownership
 
-This is Part I. It owns coefficient-category adapters, relative local presentations and their relation spaces; the commutative algebra needed to use finite actions; canonical CM duals and explicit duality comparisons; graded Hilbert series and multiplicity comparisons on the shared Hilbert–Samuel polynomial; the algebraic finiteness and point arguments for complete local rings; balanced module patching; component and specialization comparisons; finite-order approximation and coefficient comparisons; and the simultaneous patching and support arguments themselves.
+This is Part I. It owns coefficient-category adapters, relative local presentations and their relation spaces; the commutative algebra needed to use finite actions; canonical CM duals and explicit duality comparisons; graded Hilbert series and multiplicity comparisons on the shared Hilbert–Samuel polynomial, and the expression by primes of the order of an element on a module free of finite rank over a discrete valuation ring (§3.12a; its determinant form is Tau Ceti's); the algebraic finiteness and point arguments for complete local rings; balanced module patching; component and specialization comparisons; finite-order approximation and coefficient comparisons; and the simultaneous patching and support arguments themselves.
 
 The following boundaries are part of the specification. They prevent two constructions with the same mathematical meaning from acquiring incompatible APIs.
 
@@ -1926,7 +1981,7 @@ The following boundaries are part of the specification. They prevent two constru
 
 ### From Mathlib
 
-At Mathlib `1b1ccf4b088b32fa3f23f2de1127433254a81e1e`, use `Ideal`, `Submodule`, quotient maps, `Localization.AtPrime`, `PrimeSpectrum`, `Module.support`, associated primes, `Module.length` and finite-length additivity. The intended carriers are the native modules, ideals and spectra; set-theoretic support is not replaced by a new spectrum.
+At Mathlib `9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52`, use `Ideal`, `Submodule`, quotient maps, `Localization.AtPrime`, `PrimeSpectrum`, `Module.support`, associated primes, `Module.length` and finite-length additivity. Section 3.12a also uses `LinearMap.det`, `Algebra.norm`, `Ring.ord` (the length of `O/dO`) and `Ring.ord_eq_addVal` (in `Mathlib.RingTheory.OrderOfVanishing.Noetherian`), which on a discrete valuation ring identifies `Ring.ord` with the normalized valuation `IsDiscreteValuationRing.addVal`. The intended carriers are the native modules, ideals and spectra; set-theoretic support is not replaced by a new spectrum.
 
 `RingTheory.Sequence.IsWeaklyRegular`, `RingTheory.Sequence.IsRegular`, their flat-base-change API, `Module.Flat`, `Module.FaithfullyFlat`, `Module.Projective`, `Module.Free`, `IsRegularLocalRing`, `ringKrullDim`, and `CategoryTheory.projectiveDimension` supply the basic predicates. `ModuleCat.exists_isRegular_tfae` already identifies regular sequences in an ideal with the corresponding finite-module Ext vanishings under `IM<M`; its two directional theorems in `RingTheory.Depth.Rees` are used rather than replanned. In particular `ModuleCat.projectiveDimension_quotSMulTop_eq_succ_of_isSMulRegular` and `ModuleCat.projectiveDimension_quotient_eq_length` are already available; only the missing local comparisons and end formulas are built here.
 
@@ -1938,13 +1993,13 @@ Use native `Ultrafilter`, germs, localization, finite products and cofiltered fi
 
 ### From Tau Ceti
 
-At Tau Ceti `2fd255d997f47c0b5d834ee416c7015d55444ce5`, use `TauCeti.ArtinRees.exists_controlled_lift`, the finite-length comparisons in `TauCeti.RingTheory.Length`, finite integral dimension comparison `TauCeti.ringKrullDim_eq_of_isIntegral_of_faithfulSMul`, and `TauCeti.RingTheory.MvPowerSeries.Evaluation` for adic evaluation bounds. `TauCeti.IsInjectiveEnvelope` and `TauCeti.IsInjectiveEnvelope.exists_linearEquiv` in `TauCeti.Algebra.Module.Injective.Envelope.Basic` supply the injective-envelope predicate and uniqueness used when selecting the residue injective hull. `TauCeti.fittingIdeal` in `TauCeti.RingTheory.FittingIdeal.Basic` supplies Fitting ideals of finite modules; `TauCeti.fittingIdeal_baseChange` in `TauCeti.RingTheory.FittingIdeal.BaseChange` supplies arbitrary scalar extension. Their presentation and base-change calculus is consumed in §9.1. `TauCeti.linearHomComplexEnrichedCategory` supplies the linear Hom-complex enrichment and its actual composition signs.
+At Tau Ceti `f98bd9c3c208db35fc8f57a4d28b8c152fb83008`, use `TauCeti.ArtinRees.exists_controlled_lift`, the finite-length comparisons in `TauCeti.RingTheory.Length`, finite integral dimension comparison `TauCeti.ringKrullDim_eq_of_isIntegral_of_faithfulSMul`, and `TauCeti.RingTheory.MvPowerSeries.Evaluation.Basic` for adic evaluation bounds. `TauCeti.IsInjectiveEnvelope` and `TauCeti.IsInjectiveEnvelope.exists_linearEquiv` in `TauCeti.Algebra.Module.Injective.Envelope.Basic` supply the injective-envelope predicate and uniqueness used when selecting the residue injective hull. `TauCeti.fittingIdeal` in `TauCeti.RingTheory.FittingIdeal.Basic` supplies Fitting ideals of finite modules; `TauCeti.fittingIdeal_baseChange` in `TauCeti.RingTheory.FittingIdeal.BaseChange` supplies arbitrary scalar extension. Their presentation and base-change calculus is consumed in §9.1. `TauCeti.linearHomComplexEnrichedCategory` supplies the linear Hom-complex enrichment and its actual composition signs. `Matrix.length_quotient_range_mulVecLin_eq_ord_det` in `TauCeti.RingTheory.Length.Determinant` supplies, over a principal ideal domain, the length of the cokernel of a square matrix with nonzero determinant as `Ring.ord` of its determinant; §3.12a reads it in a basis of `M`. `LinearMap.det_restrictScalars_lsmul_eq_norm_residue_pow_length` in `TauCeti.RingTheory.Norm.FiniteAlgebra` supplies, for a local algebra over a field acting compatibly on a finite-dimensional vector space, the determinant of an element as the field norm of its residue raised to the length of the space over the algebra; §3.12a applies it to the local pieces of `M⊗E`.
 
 Tau Ceti also supplies `TauCeti.IsRegularLocalRing.isDomain`, `TauCeti.IsRegularLocalRing.quotient_span_singleton`, `TauCeti.IsRegularLocalRing.quotient_span_singleton_iff`, and `TauCeti.IsRegularLocalRing.isDiscreteValuationRing_iff_ringKrullDim_eq_one` in `RingTheory.RegularLocalRing.Basic`. Their hypotheses include regular locality, and the quotient equivalence requires a nonzero element in `m`. These are supplier statements, including the regular-parameter example, rather than new goals.
 
 `TauCeti.RingTheory.ReesAlgebra.Grading` provides the grading of the existing Rees algebra, `reesAlgebra.grade`, `reesAlgebra.isInternal_grade`, its degree-zero equivalence and degree-one generators. `RingTheory.GradedAlgebra.Homogeneous.Quotient` supplies the quotient grading of a homogeneous ideal, and `RingTheory.GradedAlgebra.Completion` supplies its graded-component series map. Above only identification of the **ordinary adic quotient and module**, their native degree pieces and their coefficient-change comparisons are additional. Generic internal-decomposition, orthogonality and homogeneous-quotient machinery is consumed through these interfaces.
 
-`TauCeti.RingTheory.Length` also supplies `Ideal.isFiniteLength_quotient_of_radical_eq_maximalIdeal` for a Noetherian local ring, and `TauCeti.length_self_eq_top_of_ringKrullDim_pos`. The module annihilator and coefficient comparisons above extend these ring-quotient statements.
+`TauCeti.RingTheory.Length` also supplies `Ideal.isFiniteLength_quotient_of_isMaximal_radical` for an ideal of a Noetherian ring whose radical is maximal, and `TauCeti.length_self_eq_top_of_ringKrullDim_pos`. The module annihilator and coefficient comparisons above extend these ring-quotient statements.
 
 `TauCeti.residueFieldSection` and `TauCeti.eq_residueFieldSection` in `TauCeti.RingTheory.LocalRing.CoefficientField` supply, for a local `k`-algebra complete for its maximal ideal, a `k`-algebra section of reduction when the residue field is formally smooth over `k`, and its uniqueness when the residue field is moreover formally unramified over `k`. §1.17 uses them with `k=ZMod p` and a finite residue field.
 
@@ -2010,3 +2065,5 @@ Page numbers below refer to the versions specified here. Stacks tags are the sta
 - D. Clausen, A. Mathew and M. Morrow, [*K-theory and topological cyclic homology of henselian pairs*](https://arxiv.org/pdf/1803.10897v2), arXiv:1803.10897v2, Definition 5.1 and Example 6.7, pp. 38, 53; B. Bhatt and A. Mathew, [*Syntomic complexes and p-adic étale Tate twists*](https://arxiv.org/pdf/2202.04818v2), arXiv:2202.04818v2, §4.4, pp. 20–21.
 - L. W. Christensen and S. B. Iyengar, [*Dimension of finite free complexes over commutative Noetherian rings*](https://www.math.ttu.edu/~lchriste/download/codim.pdf), author copy dated 9 September 2020, published Contemp. Math. 773 (2021), 11–17; citations use author pp. 2–5.
 - E. Hamann, [*On power-invariance*](https://msp.org/pjm/1975/61-1/pjm-v61-n1-p17-p.pdf), Pacific J. Math. 61 (1975), 153–159, Theorems 4 and 5, pp. 155–156, and Theorem 8, p. 158.
+- A. Caraiani, M. Emerton, T. Gee, D. Geraghty, V. Paškūnas and S. W. Shin, [*Patching and the p-adic local Langlands correspondence*](https://arxiv.org/pdf/1310.0831v5), arXiv:1310.0831v5 (2016), published Camb. J. Math. 4 (2016); Appendix A, Proposition A.1 and Corollary A.2, pp. 82–84.
+- Y. Hu and V. Paškūnas, [*On crystabelline deformation rings of Gal(Q̄_p/ℚ_p)*](https://arxiv.org/pdf/1702.06019v2), arXiv:1702.06019v2 (2018); Appendix A, Lemmas A.2–A.5, pp. 49–50.
