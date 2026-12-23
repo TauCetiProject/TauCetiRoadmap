@@ -3064,15 +3064,21 @@ Lemma 66.4.3 (03H4), p. 5298). The stack extension of this construction is `Stac
 ### 1.8 Fibre products and étale-local properties of morphisms
 
 Prove `isAlgebraicSpace_pullback`: fibre products of algebraic spaces are algebraic spaces.
-`EtaleLocal.baseChange` gives `EtaleLocal P (AlgSpace.pullbackSnd f g)` for `P` with Mathlib's
+`EtaleLocal.baseChange` gives `EtaleLocal P snd` for the second projection `snd` of every pullback
+square over `f` and `g` in the category of algebraic spaces, for `P` with Mathlib's
 `IsLocalAtSource` and `IsLocalAtTarget` for `Scheme.etalePrecoverage` and `IsStableUnderBaseChange`;
 its route uses only the last: pulling the square back along an atlas `h_W → G` gives the square
 `U ×_H W → V ×_H W` over `F ×_H G → G`, whose top arrow is a base change of the given one.
 `spacePresentation`
 identifies the quotient projection with the chosen atlas, and
 *ofScheme_preservesPullback* identifies both projections under its comparison
-isomorphism (Stacks, §65.7 and §67.22 (03MJ, 04RD)). The named fibre-product API is
-`AlgSpace.pullbackObj`, *pullbackFst*, `pullbackSnd`, *ofScheme_preservesPullback*, and
+isomorphism (Stacks, §65.7 and §67.22 (03MJ, 04RD)). Fibre products of algebraic spaces are
+Mathlib's `pullback`, `pullback.fst`, `pullback.snd` and `IsPullback` in the full subcategory
+`AlgSpace`, and no wrapper is named. By `isAlgebraicSpace_pullback` that subcategory is closed under
+fibre products of presheaves; state this as an instance of Mathlib's
+`ObjectProperty.IsClosedUnderLimitsOfShape` for `WalkingCospan`, so that Mathlib's instances for full
+subcategories give the pullbacks of `AlgSpace` and show that its inclusion into presheaves creates
+them. The named fibre-product API is *ofScheme_preservesPullback* and
 *ofScheme_relativelyRepresentable* (every `h_U → F` is relatively representable); chart products:
 for atlases `U → F`, `V → G`, the scheme representing `U ×_H V`
 exists by the representable diagonal of `H` (for a presheaf, a representable diagonal is
@@ -3096,11 +3102,12 @@ conditions prove *EtaleLocal.iff_forall_square* (independence of the square), *E
 (agreement with `MorphismProperty.presheaf P` when `f` is representable) when `P` is moreover stable
 under base change and fppf local on the base, the hypotheses of the last clause of Lemma 67.22.1
 (03MJ). *Needs:* §1.3, §1.6; Mathlib `IsLocalAtSource`, `IsLocalAtTarget`,
-`IsStableUnderBaseChange`, `IsStableUnderComposition`.
+`IsStableUnderBaseChange`, `IsStableUnderComposition`, `ObjectProperty.IsClosedUnderLimitsOfShape`,
+`IsPullback`.
 
 **Checks.**
-- A consumer obtains `P` for the specified
-  second pullback projection directly from the theorem.
+- A consumer obtains `P` for the second projection of any pullback square of algebraic spaces,
+  in particular for Mathlib's `pullback.snd f g`, directly from the theorem.
 
 - Take `F = G = H = Spec k` and `W = Spec k ⊔ Spec k`.
   Lift `U = V = Spec k` to different components of `W`. Then `U ×_W V = ∅`,
@@ -3124,9 +3131,8 @@ under base change and fppf local on the base, the hypotheses of the last clause 
   square (`h = f`) fails `P` as well. The third condition excludes this `P`: `𝟙_X` has `P`, while its
   composite with the open immersion `X ⊂ Y` does not.
 
-*Lean:* `Spaces.isAlgebraicSpace_pullback`, `Spaces.AlgSpace.pullbackObj`,
-`Spaces.AlgSpace.pullbackSnd`, `Spaces.EtaleLocal`, `Spaces.EtaleLocal.baseChange` (its conclusion
-is about the specified second projection `AlgSpace.pullbackSnd f g`). *pullbackFst*, the
+*Lean:* `Spaces.isAlgebraicSpace_pullback`, `Spaces.EtaleLocal`, `Spaces.EtaleLocal.baseChange` (its
+conclusion is about the second projection of an arbitrary `IsPullback` square in `AlgSpace`). The
 comparisons with schemes and the rest of the `EtaleLocal` API are specified in this README only.
 
 ### 1.9 Separation and properness

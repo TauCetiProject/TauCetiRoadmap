@@ -562,16 +562,6 @@ theorem isAlgebraicSpace_pullback {F G H : SchemePresheaf.{u}} (f : F ⟶ H) (g 
     IsAlgebraicSpace (pullback f g) := by
   sorry
 
-/-- The fibre product in `AlgSpace`. -/
-def AlgSpace.pullbackObj {F G H : AlgSpace.{u}} (f : F ⟶ H) (g : G ⟶ H) : AlgSpace.{u} :=
-  ⟨pullback (isAlgebraicSpace.ι.map f) (isAlgebraicSpace.ι.map g),
-    isAlgebraicSpace_pullback _ _ F.property G.property H.property⟩
-
-/-- The second projection of the fibre product. -/
-def AlgSpace.pullbackSnd {F G H : AlgSpace.{u}} (f : F ⟶ H) (g : G ⟶ H) :
-    AlgSpace.pullbackObj f g ⟶ G :=
-  ObjectProperty.homMk (pullback.snd (f.hom : F.obj ⟶ H.obj) (g.hom : G.obj ⟶ H.obj))
-
 /-- A property of scheme morphisms, read on one square: an étale atlas `a : h_U → F`, an étale
 `b : h_V → G` and `h : U → V` over `f` with `P h` (Stacks, Lemma 67.22.1 (03MJ) (2) and
 Definition 67.22.2 (04RD)). It is independent of the square, and agrees with `P` on morphisms of
@@ -583,13 +573,15 @@ def EtaleLocal (P : MorphismProperty Scheme.{u}) {F G : AlgSpace.{u}} (f : F ⟶
       a ≫ isAlgebraicSpace.ι.map f = yoneda.map h ≫ b ∧ P h
 
 /-- For `P` étale local on the source and on the target (Mathlib's two classes for
-`Scheme.etalePrecoverage`) and stable under base change, `P` passes to the specified second
-projection of a fibre product: the square pulled back along an atlas of `G` has top arrow a base
-change of the given one. Stacks, §67.22 (03MJ, 04RD). -/
+`Scheme.etalePrecoverage`) and stable under base change, `P` passes to the second projection of
+every pullback square of algebraic spaces: the square pulled back along an atlas of `G` has top
+arrow a base change of the given one. Fibre products in `AlgSpace` are Mathlib's; no wrapper is
+defined. Stacks, §67.22 (03MJ, 04RD). -/
 theorem EtaleLocal.baseChange (P : MorphismProperty Scheme.{u})
     [P.IsLocalAtSource Scheme.etalePrecoverage] [P.IsLocalAtTarget Scheme.etalePrecoverage]
-    [P.IsStableUnderBaseChange] {F G H : AlgSpace.{u}} (f : F ⟶ H) (g : G ⟶ H)
-    (hf : EtaleLocal P f) : EtaleLocal P (AlgSpace.pullbackSnd f g) := by
+    [P.IsStableUnderBaseChange] {F G H X : AlgSpace.{u}} {f : F ⟶ H} {g : G ⟶ H}
+    {fst : X ⟶ F} {snd : X ⟶ G} (sq : IsPullback fst snd f g)
+    (hf : EtaleLocal P f) : EtaleLocal P snd := by
   sorry
 
 end Spaces
