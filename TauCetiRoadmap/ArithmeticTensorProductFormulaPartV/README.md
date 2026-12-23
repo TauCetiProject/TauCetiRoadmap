@@ -992,7 +992,7 @@ The parameter inequalities at S = 11 (10.1); scales in every dimension k ≥ 1 a
 
 - *The line class.* Pull-backs of the distance of ℝ form a class that contains the 1-cube and excludes every larger cube (1.4). Every class with a nonzero member contains it (2.3). In it, two isometric charts of ℝ at bounded distance coincide up to translation (3.2). The hypercube with coordinate flips is not a mesh for it once there are 2^64 ports (6.1).
 - *Two parallel lines in the plane* at height 0.8: the nearest offset is −0.3 and the squared cross distances are 0.64 + (x − y)², as 3.1 says. The configuration contains a square, so it lies in no class that excludes the 2-cube (3.2).
-- *The return rail* on k axes with 2^n letters is paid at 2k·n, and every price at a tariff with c_C = 0 gives it exactly 2k·n·ln 2 (9.1). So the obstruction 9.3 forbids any cost below 2k·n − 3(4k + 2) − t·(m + k·n) for an approximation of it.
+- *The return rail* on k axes with 2^n letters is paid at 2k·n, and every price at a tariff with c_C = 0 gives it exactly 2k·n·ln 2 (9.1). So, given an exact price H on ℝ^k over ℚ, a family φ of coefficient fields at the places of ℚ and a thermal family for (H, φ, t) with 0 < t ≤ 1, the obstruction 9.3 forbids any cost below 2k·n − 3(4k + 2) − t·(m + k·n) on the rail view for a rational approximation f of it with Near_z(ret, f) and |f| ≤ 2^m, for every m ∈ ℕ and every precision z ∈ ℕ with 3(4k + 2) ≤ t·(z − k·n).
 
 ## Downstream consumers
 
