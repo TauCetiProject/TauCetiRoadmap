@@ -91,12 +91,23 @@ of R_fgh through the distributivity maps, and a permutation π of the
 copies of a sum m R has `det_C = sgn(π) ^ D`. Construct the
 {±1}-valued sign 3-cochain ε of the specified distributivity maps and
 prove that taking determinants of the pentagon gives the 3-cocycle
-identity for a_C up to ε. Hence a_C² is a normalized 3-cocycle, and
-a_C itself is one whenever D is even. Prove that the cohomology class
-of a_C² is invariant under grading-preserving tensor equivalence, and
-construct the explicit 2-cochain relating two choices of comparisons.
+identity for a_C up to ε. Hence a_C² is a 3-cocycle, and a_C itself is
+one whenever D is even ([GN] Propositions 4.2–4.3 and Example 4.4,
+which assert a 3-cocycle, not a normalized one). These cocycles need not
+be normalized: R_e is not the tensor unit, so nothing ties the pair maps
+p_e,g and p_g,e to the unit constraints. Prove that every 3-cocycle is
+cohomologous to a normalized one, and that rescaling the pair maps p_f,g
+by scalar automorphisms of D R_fg changes a_C² (and a_C for even D) by
+the coboundary of a 2-cochain; since k is algebraically closed, choosing
+the needed roots realizes every 2-cochain in this way. Hence the pair
+maps can be chosen so that a_C² (and a_C for even D) is normalized;
+construct this change of comparisons explicitly. Prove that the
+cohomology class of a_C² is invariant under grading-preserving tensor
+equivalence, and give the explicit 2-cochain relating two choices of
+comparisons ([GN] Proposition 4.3 and Remark 4.5).
 
-*Needs:* BasedRingsAndFusionGradings Layer 1 and §§2.1, 3.1;
+*Needs:* BasedRingsAndFusionGradings Layer 1 and
+BasedRingsAndFusionGradings §§2.1, 3.1;
 FusionArithmeticAndLifting §0.1; PivotalSpherical §3.3 (split simple
 families); FiniteTensorAndExactModuleCategories §0.5 (Frobenius–Perron
 dimensions); Mathlib finite-dimensional linear maps, determinants,
@@ -112,6 +123,15 @@ ordinary determinant −1 (the flip is −1 on the three-dimensional Λ²V).
 No gauge changes this automorphism of R⊗R, so sign-free determinant
 equations cannot hold for odd D.
 
+The raw determinant cocycle need not be normalized even when ω is.
+Take G = C₂ × C₂, N = C₂ × 0, n = (1,0), u = (0,1), and
+ω = δq for the normalized 2-cochain with q(n,u) = 2 and all other
+values 1. In the G/N-grading of Vec_G^ω the product in the formula
+above is 4, so a_C(N,N,N+u) = 4² = 16 although the first argument is
+neutral; a_C² has value 256 there. This cocycle is not normalized for
+the chosen pair maps; §0.2 uses the normalized representative obtained
+by changing the pair maps.
+
 ### 0.2 Crossed determinant data and the corrected gauge exponent
 
 For an integral braided G-crossed category construct
@@ -124,18 +144,21 @@ with typed regular-word identifications. Derive their coherence
 equations by taking determinants of the original coherence diagrams,
 including the specified action directions; these equations hold up to
 the sign cochains of the comparisons from §0.1. Prove that the squares
-m², v², b² and a_C² define a braided G-crossed pointed category with
-associator a_C², and that for even D the unsquared data and a_C already
-do.
+m², v², b² and a_C², computed with the normalizing pair maps of §0.1,
+define a braided G-crossed pointed category with associator a_C², and
+that for even D the unsquared data and a_C already do. Compute m, v and
+b with the same pair maps, so that all data refer to one choice of
+comparisons.
 
 Construct a grading-preserving crossed equivalence to a model in which
 these scalar data are roots of unity. Prove the finite-group cochain
 normalization theorem and the induced changes of action tensorators,
 compositors and crossed braiding. For a scalar associator change ω,
 prove `a_C(ω) = a_C · ω ^ D⁴`, where C(ω) is C with associator
-multiplied by ω. If `a_C² · δr` has |G|-th-root values, choose the
-normalized 2-cochain t with `t ^ (2 D⁴) = r` and use δt (for even D,
-work with a_C and `t ^ D⁴ = r`). This repairs the exponent mismatch in
+multiplied by ω. If `a_C² · δr` has |G|-th-root values (a_C²
+normalized as in §0.1), choose the normalized 2-cochain t with
+`t ^ (2 D⁴) = r` and use δt (for even D, work with a_C and
+`t ^ D⁴ = r`). This repairs the exponent mismatch in
 [GN] Remark 4.6; `t ^ D = r` does not give its claimed determinant
 change.
 
@@ -166,8 +189,9 @@ does not divide |G|D² = 9 but divides 2|G|D² = 18.
 
 ### 1.1 Crossed fibre products and a pointed Lagrangian witness
 
-Construct C ⊠_G D on matched simple degrees, with its finite additive
-completion, Hom spaces, tensor product, duals and diagonal action.
+Construct C ⊠_G D on matched simple degrees ([GN] Definition 6.1),
+with its finite additive completion, Hom spaces, tensor product, duals
+and diagonal action.
 Prove closure and the crossed braiding formula
 `c_(X⊠Y, X'⊠Y') = c_(X,X') ⊠ c_(Y,Y')`.
 Construct the equivariantization and compare induced objects and their
@@ -189,8 +213,8 @@ Prove it is Tannakian and Lagrangian using the actual metric/cocycle
 data and dimension |Irr(C_e)|, then prove its equivariantization is
 a Lagrangian subcategory of the full equivariantized fibre product.
 Apply the centre-of-pointed recognition theorem, with its explicit
-twisted-double equivalence. The criterion is Tannakian, not just
-symmetric and self-centralizing.
+twisted-double equivalence ([GN] Lemma 6.3 and Proposition 6.4).
+The criterion is Tannakian, not just symmetric and self-centralizing.
 
 *Needs:* FiniteTensorAndExactModuleCategories §0.4;
 TensorGroupActionsAndEquivariantization §§1.1–1.2, 3.1–3.2;
@@ -199,8 +223,13 @@ FusionArithmeticAndLifting §1.1; BraidedFusionAndModularData §§0.1, 1.2.
 
 ### 1.2 Integral paired-image transfer
 
-For integral braided G-crossed C,D prove: if (C ⊠_G D)^G has
-property F, then C^G and D^G have property F. Use the induced
+For integral braided G-crossed C,D whose G-gradings are both faithful
+prove: if (C ⊠_G D)^G has property F, then C^G and D^G have property F
+([GN] Proposition 7.1, with the permutation action at the start of
+[GN] Section 7). Faithfulness is needed: the argument reads the scalar of
+C on the block T_g(R_h) ⊠ T_g(S_h), which is zero when D_h = 0 and
+C_h ≠ 0. Equal supports of the two gradings would suffice; [GN]
+Proposition 7.1 states no such hypothesis. Use the induced
 homogeneous regular objects as additive generators; every object is
 a summand of a finite sum of copies of these generators.
 
@@ -221,9 +250,9 @@ nonzero blocks. Use §0.2's block determinant bound and
 The target paired image is finite by hypothesis and the kernel is
 finite by that bound, so both factor images on K are finite. Finish
 by finite index, additive generators and summand transport.
-Discard zero blocks before the reciprocal-scalar lemma.
+With faithful gradings every block T_g(R_h) ⊠ T_g(S_h) is nonzero.
 
-*Needs:* §§0.1–0.2, 1.1; BraidImageFiniteness §§0.1–0.2;
+*Needs:* §§0.1–0.2, 1.1; BraidImageFiniteness §0.1;
 TensorGroupActionsAndEquivariantization §1.1;
 Mathlib tensor-product linear maps, group homomorphisms and finite index.
 
@@ -273,8 +302,9 @@ the fibre square. The paired image is finite. To control reciprocal
 scalar kernel, prove that the factor pure image has finite
 abelianization: it is generated by finitely many conjugates of
 double-braid generators of finite order, using the finite-order
-twist/monodromy theorem. Construct the canonical positive spherical
-structure from weak integrality before applying that theorem. Apply
+twist/monodromy theorem of BraidedFusionAndModularData §4.1, which
+gives one exponent killing all double braidings of an arbitrary braided
+fusion category over k and needs no positive spherical structure. Apply
 the ordinary determinant on any nonzero
 finite-dimensional Hom(Z,X₁⊗⋯⊗Xₙ). Its determinant image is finite,
 so a scalar in the pure image has bounded finite order. This is the
@@ -292,7 +322,7 @@ sufficiency is claimed.
 
 *Needs:* §§1.1–1.2, 2.1; BasedRingsAndFusionGradings §3.3;
 FusionArithmeticAndLifting §§0.2–0.3;
-BraidedFusionAndModularData §§4.1–4.2; BraidImageFiniteness §§0.1–0.2;
+BraidedFusionAndModularData §4.1; BraidImageFiniteness §0.1;
 Mathlib determinants, finite generation and abelianization.
 
 **Check.** Ising has total FP dimension 4 and simples of dimensions
@@ -322,8 +352,8 @@ S/T representation alone imply finite braid images.
 
 ### From BraidImageFiniteness
 
-§0.1 supplies actual tensor-power braid representations, transport and
-the mixed pure formulation; §0.2 finite-image/summand/finite-index
+§0.1 supplies actual tensor-power braid representations, transport, the
+mixed pure formulation and the summand, quotient and pure-to-full image
 comparisons; §1.1 finite-root scalar gauges; §2.1 the group-theoretical
 theorem. The new determinant and crossed transfer targets are not
 supplied by its monomial proof.
@@ -344,8 +374,7 @@ FusionArithmeticAndLifting §§0.1–0.3 supply categorical gradings,
 Morita/extension witnesses, weak-integrality and closure; §1.1
 supplies Tannakian Lagrangian recognition. BasedRingsAndFusionGradings
 §§2.1, 3.1, 3.3 supply regular rays, faithful grading and square
-classes, including the independent §4.3 core target of
-BraidedFusionWittAndCores.
+classes.
 
 ### From the category, trace and algebraic library
 
@@ -355,12 +384,11 @@ and transport. ConcreteFusionCategories §§0.1, 2.1–2.2 supplies pointed
 cochain and metric models. PivotalSpherical §3.3 supplies split simple
 families, and FiniteTensorAndExactModuleCategories §0.5 the
 Frobenius–Perron dimensions. BraidedFusionAndModularData §4.1 supplies
-finite-order monodromy data, §4.2 the canonical positive structure used
-in the weak-integral reduction, and §§0.1, 1.2 centralizers and
-dimensions. CohomologyOfGroups §6.1 supplies normalized scalar
-cochains. Use Mathlib linear maps, determinants, tensor products,
-subgroups, finite index and group homomorphisms, and the native braid
-group of BraidImageFiniteness.
+finite-order monodromy data for arbitrary braided fusion categories over
+k, and §§0.1, 1.2 centralizers and dimensions. CohomologyOfGroups §6.1
+supplies normalized scalar cochains. Use Mathlib linear maps,
+determinants, tensor products, subgroups, finite index and group
+homomorphisms, and the native braid group of BraidImageFiniteness.
 
 ## References
 
@@ -375,7 +403,12 @@ group of BraidImageFiniteness.
   braided G-crossed pointed category omit the signs of summand
   permutations; §0.2 squares the data (trivial group, Rep(C₃)).
   Section 7's permutation kernel is intersected with Pₙ to retain its
-  asserted pure-subgroup inclusion also for G = 1.
+  asserted pure-subgroup inclusion also for G = 1. Proposition 7.1 is
+  stated without faithful (or equal-support) gradings, which its proof
+  needs; §1.2 adds the hypothesis. The proof of Theorem 7.2 writes the
+  determinant of a scalar λ as λ^(N d(X₁)⋯d(Xₙ)), whose exponent need
+  not be an integer; §2.2 uses an ordinary determinant on a nonzero Hom
+  space instead.
 - Natale, [*The core of a weakly group-theoretical braided fusion
   category*](https://arxiv.org/abs/1704.03523), arXiv v1,
   Theorem 1.1 and Theorems 4.1–4.2; the core classification remains
