@@ -20,9 +20,11 @@ Mathlib's RightFreyd construction supplies an additive quotient and
 cokernels; its Serre-class localization supplies the quotient API.
 MotivesAndAlgebraicCycles builds the different, finite-vector-space
 diagram realization; the general construction here also applies when
-the target is a fusion category without such a fiber functor. The
-resulting library supplies the abelian stage of relative tensor
-reconstruction and accessible braid-tower constructions.
+the target is a fusion category without such a fiber functor. In
+Galindo–Rowell–Ruan's proof of the converse direction of the Rowell–Wang
+localization conjecture, this library supplies the abelian factorization
+step of Proposition 5.5: a localizable object generates a weakly integral
+fusion category.
 
 Layer 0 constructs the additive presentation model and free abelian
 hull. Layer 1 forms the Serre factorization and its functoriality.
@@ -89,6 +91,10 @@ is not declared abelian merely because it has cokernels.
 In the linear version show the homotopy relation is stable under scalar
 multiplication and construct the R-linear quotient and comparison.
 
+Source: Mathlib's `Preadditive.FreydCategory.Homotopy` and
+`Preadditive.FreydCategory.RightFreyd` modules give the native presentation
+model; [Posur] gives its constructive Freyd-category model.
+
 *Needs:* Mathlib Preadditive.RightFreyd, its Homotopy and RightFreyd
 modules, additive Yoneda, functor categories, Arrow, finite biproducts,
 ModuleCat and native categorical quotients.
@@ -103,6 +109,8 @@ Give the canonical fully faithful additive embedding j and the presentation
 of every object needed for kernel/cokernel generation. Prove the Freyd
 universal property: restriction along j is an equivalence between exact
 functors Ab(D)→C and additive functors D→C for every abelian C.
+In particular, prove that the image of j generates Ab(D) under finite sums,
+kernels and cokernels.
 Construct the extension first by cokernels on R(D), then by kernels
 of copresentations on L(R(D)); prove the resulting functor is exact
 and independent of both presentation choices.
@@ -148,7 +156,8 @@ Prove faithfulness of π when F is faithful, transport under equivalences
 of representations, and idempotence of the universal factorization.
 I is not assumed full. Source: [Terenzi] Definition 1.8, Proposition 1.10
 and Lemma 1.13 (idempotence); Terenzi credits the factorization to
-Barbieri-Viale and Prest [BVP18, §1.4].
+Barbieri-Viale and Prest. [BVP18] constructs it in §1.3 and gives the
+R-linear case in §1.4.
 
 *Needs:* §0.2; Mathlib ObjectProperty.IsSerreClass,
 Abelian.SerreClass.Localization, its abelian quotient and exact-functor
@@ -231,12 +240,16 @@ is killed precisely when every homogeneous summand is killed.
 Construct `A(F) ≃ ⊕ g, A(F|D g)` with its finite-support decomposition,
 degree projections and functoriality. F need not give a grading of C.
 
-If tensor on D adds/multiplies degrees, use biexactness and generation
-to prove the same tensor rule on A(F). For a group homomorphism φ:G→H,
+If tensor on D adds/multiplies degrees, use biexactness, the generation
+clause of §0.2 and the exact quotient of §1.1 to prove the same tensor rule
+on A(F). For a group homomorphism φ:G→H,
 the H-grading of D whose degree h is the finite-support sum of the D g
 with φ(g)=h gives the H-decomposition of A(F) whose degree h is the
 finite-support sum of the `A(F|D g)` with φ(g)=h. For G=ℤ retain all nonzero degrees; this
 construction does not turn an infinite graded category into a finite one.
+
+Source: [GRR] Proposition 5.5, proof pp. 22–23, uses the componentwise
+Serre kernel and the rule `D ℓ ⊗ D r ⊆ D (ℓ + r)` for its ℤ-graded category.
 
 *Needs:* §§0.2, 1.1, 2.2; Mathlib discrete families, finite biproducts
 and finitely supported functions.
@@ -253,8 +266,11 @@ When tensor compatibility or a homogeneous degree rule is specified
 for the input pair, prove the corresponding rule for the lift. Do not
 require an arbitrary natural idempotent to be monoidal. Include the
 zero and identity idempotents. This supplies lifting of a compatible
-transparent-summand projector; proving that projector belongs to a
-particular input category belongs to its reconstruction consumer.
+natural idempotent supplied by a consumer; constructing that idempotent
+in a particular input category belongs to the consumer.
+
+Source: [GRR] Proposition 5.5, proof p. 22, lifts its consumer's natural
+idempotents using [Terenzi] Proposition 3.4.
 
 *Needs:* §§1.1–1.2, 2.2, 3.1; Mathlib abelian images and splittings
 of idempotents.
@@ -277,7 +293,11 @@ and isomorphisms (the balanced-category instance of
 checking triangles of actual lifted duality maps. Neither faithfulness
 nor generation implies fullness, semisimplicity or a finite set of simples.
 
-*Needs:* §§0.2, 1.1, 2.2, 3.1–3.2; Mathlib Simple, exact functors
+Source: [GRR] Proposition 5.5, proof p. 23, uses generation by the image
+of π; the simple-unit statement here is the general Mathlib application
+described above.
+
+*Needs:* §§0.2, 1.1, 2.2; Mathlib Simple, exact functors
 and abelian subobjects.
 
 ## Scope and ownership
@@ -336,10 +356,16 @@ general theorem here keeps its realizing abelian category arbitrary.
   (Sections 2–3, functoriality); Propositions 4.3 and 4.6 (Section 4,
   multi-exact functors and their transformations); Proposition 6.4 and
   Lemmas 6.8 and 6.10 (Section 6, external tensor structures and their
-  associativity and commutativity constraints).
+  associativity and commutativity constraints). In the proof of Proposition
+  1.10 on p. 9, the displayed implication needed for descent is reversed;
+  the required direction follows because the realizing functor is faithful
+  and exact. Remark 2.3 on p. 11 and the recalled adjunction in §3.2 on
+  p. 21 have index reversals; use Definition 3.6 for the latter. The
+  [BVHP20] bibliography entry has volume 206 in place of 306.
 - [BVP18] Luca Barbieri-Viale and Mike Prest, *Definable categories and
-  T-motives*, Rend. Sem. Mat. Univ. Padova 139 (2018), 205–224, §1.4,
-  as cited by Terenzi.
+  T-motives*, Rend. Sem. Mat. Univ. Padova 139 (2018), 205–224. The
+  factorization is constructed in arXiv:1604.00153v2, §1.3; §1.4 is the
+  R-linear case cited by Terenzi.
 - [Freyd] Peter Freyd, *Representations in abelian categories*, Proceedings
   of the 1965 La Jolla conference, published 1966, pp. 95–120,
   Theorem 4.1, the free abelian category construction used by Terenzi.
