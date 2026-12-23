@@ -9,7 +9,7 @@ The roadmap is `README.md`; this file is not the roadmap and is not exhaustive. 
 for accessible weak factorization systems and for the pointed and copointed endofunctors of a
 functorial factorization, and states the roadmap's two headline theorems, each admitted with
 `sorry`. Algebraic weak factorization systems are in the roadmap
-`TauCetiRoadmap/AlgebraicWeakFactorizationSystems`, whose `Suggested.lean` imports this file.
+`TauCetiRoadmap/AlgebraicWeakFactorizationSystems`.
 -/
 
 @[expose] public section
