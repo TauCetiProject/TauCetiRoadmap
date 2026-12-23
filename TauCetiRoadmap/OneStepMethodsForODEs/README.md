@@ -969,6 +969,38 @@ and to Suris; proved here.)
 `TauCeti.SymplecticForm.contDiff_hamiltonianVectorField`,
 `TauCeti.SymplecticForm.apply_fderiv_hamiltonianVectorField_add`.
 
+### 6.4 Unconditional linear Cayley steps and metric-conditioned gain
+
+For a real inner product space and a linear generator A with ⟪Az,z⟫ = 0 for every z, prove
+the two squared norm identities for z ± H Az and deduce equality of those norms for every
+real H. In particular I − HA is injective for every H. In finite dimension, injectivity makes
+it surjective, so the linear map R = (I + HA)(I − HA)⁻¹ exists and preserves norms. The
+composition of two linear norm-preserving maps preserves norms. With h = 2H this is the
+linear implicit midpoint step; unlike the Lipschitz small-step construction, it has
+no restriction on h.
+
+For a symmetric real linear map G, assume 0 < m, m‖z‖² ≤ ⟪Gz,z⟫ ≤ M‖z‖² for all z and
+⟪GAz,z⟫ = 0. Prove that
+‖z + H Az‖ ≤ √(M/m) ‖z − H Az‖ for every z and H. The proof expands the two equal
+G-energies, then takes square roots of the lower and upper energy comparisons.
+This is a quantitative ordinary-norm estimate, even when the ordinary norm itself
+is not invariant. No floating-point or splitting-error conclusion is implied. The
+quadratic conservation principle of §6.2 is not a new result; the new target is its
+unconditional linear solvability and quantitative norm comparison.
+
+*Needs:* Mathlib real inner product spaces, linear maps, finite-dimensional
+injective/surjective equivalence and square roots; §6.2 for comparison with the existing
+quadratic-invariant method.
+
+Provenance: Richard J. Reyes, Independent Researcher, Wave Confinement Theory
+(WCT), [ORCID 0009-0005-5975-8718](https://orcid.org/0009-0005-5975-8718),
+[research website](https://rickyjreyes.github.io), 2026, [Propagators.lean at
+36b03a753811f1cc080b6e8c59c523438e2ac5cf](https://github.com/rickyjreyes/wct-pde/blob/36b03a753811f1cc080b6e8c59c523438e2ac5cf/formal/D4Certificates/Propagators.lean).
+The seven source theorems are migrated into the accompanying suggested forms with the original
+MIT notice preserved; the originating repository is access-restricted. AI-assisted migration
+with ChatGPT. No claims about a particular PDE or original discovery of the classical Cayley
+transform are made.
+
 ### Examples
 
 The harmonic oscillator and the free rigid body with the implicit midpoint method and the
