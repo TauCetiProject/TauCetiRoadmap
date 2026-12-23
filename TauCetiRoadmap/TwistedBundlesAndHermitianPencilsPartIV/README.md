@@ -6,8 +6,8 @@ Frobenius-fixed part of H²(X_F̄, ℚ_ℓ(1)), which TwistedBundlesAndHermitian
 exclusion statement, and through it the finiteness of Tate–Shafarevich groups and the rank and
 leading-coefficient formula for abelian varieties over global function fields, which
 DivisorClassesOnSurfacesOverFiniteFields deduces from that conjecture for surfaces. It is the fourth
-part of the TwistedBundlesAndHermitianPencils series; the planned Part V stands between it and that
-goal, proving the exclusion statement from the geometric deformation statement of
+part of the TwistedBundlesAndHermitianPencils series; TwistedBundlesAndHermitianPencilsPartV stands
+between it and that goal, proving the exclusion statement from the geometric deformation statement of
 TwistedBundlesAndHermitianPencilsPartIII and the compression statement derived here, and proving
 the three endpoint statements from which, with the extraction statement, this roadmap derives it.
 
@@ -149,9 +149,8 @@ it (Conventions (vi)), as in the formal library.
 stated exactly; no statement of this roadmap asserts one, and the statements that use them take them
 as hypotheses: the first three in 6.2 (second clause), 6.3, 7.1, 8.4, 9.1, 9.4, 9.5, 12.1 and 12.2,
 the extraction statement in 5.3, 6.2, 6.3, 8.3(ii), 9.1, 9.4, 9.5, 12.1 and 12.2.
-TwistedBundlesAndHermitianPencils, Part V, a planned continuation of this series, is to prove the
-first three; the extraction statement is the subject of RankTestsAndBlockApproximationPartII. Every
-other classical input is a cited theorem.
+TwistedBundlesAndHermitianPencilsPartV proves the first three; the extraction statement is the
+subject of RankTestsAndBlockApproximationPartII. Every other classical input is a cited theorem.
 
 **(vii) Section ids.** Sections are numbered k.n; a citation §k(x), x the j-th letter of the
 alphabet, means §k.j, as in TwistedBundlesAndHermitianPencils, so that §2(d) is 2.4 and §12(a) is
@@ -651,7 +650,7 @@ Locator: OAI26lib, HermitianEndpoint/Spec.lean (Abundant, Available); an instanc
 HermitianEndpoint/Proof.lean, which takes the étale base-change package of RankGapsOnThickCrosses
 Conventions (iii) in universe 1 as a class, and the closed term in Assembly/TateSurface.lean
 (Endpoint.Available.functionBSD).
-Status: named statement; route in TwistedBundlesAndHermitianPencils, Part V; proved in the
+Status: named statement; route in TwistedBundlesAndHermitianPencilsPartV; proved in the
 collection's Lean development.
 
 *Needs:* §§2.1, 2.2 and 2.3; RankGapsOnThickCrosses §1.2; TwistedBundlesAndHermitianPencilsPartII
@@ -687,7 +686,7 @@ characteristic.
 Locator: OAI26lib, HermitianEndpoint/PushSpec.lean (PushLaws, PushGood); the instance at
 HermitianEndpoint/PushProof.lean and the closed term Endpoint.PushGood.functionBSD in
 Assembly/TateSurface.lean.
-Status: named statement; route in TwistedBundlesAndHermitianPencils, Part V; proved in the
+Status: named statement; route in TwistedBundlesAndHermitianPencilsPartV; proved in the
 collection's Lean development.
 
 *Needs:* §§1.1 and 1.2; RankGapsOnThickCrosses §1.2; TwistedBundlesAndHermitianPencilsPartIII §20.1;
@@ -726,7 +725,7 @@ closed field of prime characteristic.
 Locator: OAI26lib, HermitianEndpoint/DilateSpec.lean (DilateLaws, DilateVanish); the instance at
 HermitianEndpoint/DilateProof.lean, which takes no class input, and the closed term
 Endpoint.DilateVanish.functionBSD in Assembly/TateSurface.lean.
-Status: named statement; route in TwistedBundlesAndHermitianPencils, Part V; proved in the
+Status: named statement; route in TwistedBundlesAndHermitianPencilsPartV; proved in the
 collection's Lean development.
 
 *Needs:* §1.1; RankGapsOnThickCrosses §1.1; TwistedBundlesAndHermitianPencilsPartIII §20.2;
@@ -1784,15 +1783,15 @@ and 24.2 and TwistedBundlesAndHermitianPencils §4.4. 12.2 uses §§2.4, 3.1, 3.
 and RankTestsAndBlockApproximationPartII §6.4.
 ## Downstream consumers
 
-- TwistedBundlesAndHermitianPencils, Part V, a planned continuation of this series, is to prove the
+- TwistedBundlesAndHermitianPencilsPartV proves the
   three named statements 2.4, 3.1 and 3.2, hence, with the extraction statement that
   RankTestsAndBlockApproximationPartII proves, the compression statement 12.1 with no hypothesis,
   and from it, the geometric deformation statement of TwistedBundlesAndHermitianPencilsPartIII §25.1
   and the bounded exponent of RankGapsOnThickCrossesPartII §15.3, the exclusion statement of
-  TwistedBundlesAndHermitianPencils §4.5. It is planned to cite 0.3, 0.4, 0.7, 1.1, 1.2, 2.1–2.4,
-  3.1, 3.2 and 12.1.
+  TwistedBundlesAndHermitianPencils §4.5. It cites the Conventions and 0.3, 0.4, 0.7, 1.1, 1.2,
+  2.1–2.4, 3.1, 3.2 and 12.1.
 - RankGapsOnThickCrossesPartII §15.3 quantifies over compressed families, which the geometric form
-  of 12.1 produces; it reaches this roadmap only through Part V.
+  of 12.1 produces; it reaches this roadmap only through TwistedBundlesAndHermitianPencilsPartV.
 - Any roadmap that needs classes and pair classes on the cochain model (Layer 0), the 𝔾_m-gerbe of a
   cochain gerbe (0.5), twisted bundles of a common rank (7.5), or codes of coherent modules at marked
   points (§§4–5), and the general sections this roadmap adds to its suppliers: twisted modules on
@@ -1828,7 +1827,7 @@ It leaves:
 - *TwistedBundlesAndHermitianPencilsPartIII.* Paths and jets (§20.1), dilated families (§20.2),
   evaluations (§20.3), travels (§20.4), deformation data (§24.1), sufficiency (§24.2) and the geometric
   deformation statement (§25.1).
-- *TwistedBundlesAndHermitianPencils, Part V*, the planned continuation: the routes of the three named
+- *TwistedBundlesAndHermitianPencilsPartV.* The routes of the three named
   statements of Layer 1, the unconditional compression statement and the instance of the exclusion
   statement. No statement here asserts any of them.
 - *RankGapsOnThickCrosses.* Flags, panels and marked points (§§1.1–1.2); the cochain rings, twisted
@@ -1905,7 +1904,7 @@ nothing here asserts its theorems. Its numbers and pages are printed ones.
 | A general line bundle of the degree of two divisors, semicontinuity, kernels ≤ h⁰ and cokernels ≤ h¹ (Lemma 12.1, p. 57) | The explicit bundle route: a one-sided codimension bound long·r, relations carried exactly by one signal section, vanishing from the dilation laws (8.3, 3.2) |
 | The scales (12.1) (p. 56), J = Q ≥ (Pd)² | J, long and short of 8.2, short times the section bound being ≤ long·r |
 | The comparison (12.2) (p. 58) | 8.3(ii) and the descent of 9.4, errors 2/N′ and 1/N′, from the right jets to the left fibre |
-| Rounding and sampling (§§12.2–12.3, pp. 58–61) | Availability (2.4), a named statement whose route is planned for Part V |
+| Rounding and sampling (§§12.2–12.3, pp. 58–61) | Availability (2.4), a named statement whose route is in TwistedBundlesAndHermitianPencilsPartV |
 
 *Relation to DivisorClassesOnSurfacesOverFiniteFields.* That roadmap states the manuscript's joint
 statement J7 in the manuscript's form, as a named input (its §8.4: transition matrices on a cross from
