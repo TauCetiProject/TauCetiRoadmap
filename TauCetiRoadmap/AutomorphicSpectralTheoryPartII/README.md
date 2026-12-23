@@ -301,9 +301,9 @@ A proof route is as follows. Construct the crossed-product action with the chose
 
 ### 0.10 Holomorphic extension and strip estimates
 
-Every S∈S_pol extends uniquely to a continuous operator on entire functions with their compact-open topology. There are M_S>0 and a real exponent shift r_S≥0 such that, for every M>0 and r∈ℝ there is `C_{S,M,r}>0` with `p_{1,M,r}(Sμ)≤C_{S,M,r}p_{1,M+M_S,r+r_S}(μ)` for every entire μ. For a real-form coset θ the same quantifier order gives `max_{ϑ∈θ}p_{ϑ,M,r}(Sμ)≤C_{S,M,r}max_{ϑ∈θ}p_{ϑ,M+M_S,r+r_S}(μ)`, enlarging the constant if necessary. A rational-coefficient difference operator preserving polynomials has poles only along affine reflection hyperplanes and belongs to S. If μ vanishes on H_s, μ/ℓ_s is entire and satisfies the corresponding widened-strip estimate without an extra polynomial exponent. (BPLZZ §2.4, Lemmas 2.20–2.21, pp.14–16; Lemma 2.23, p.17).
+Every S∈S_pol extends uniquely to a continuous operator on entire functions with their compact-open topology. Take the seminorms of §0.5 with a fixed W-invariant Euclidean norm on h*ℂ. There are M_S>0 and a real exponent shift r_S≥0 such that, for every M>0 and r∈ℝ there is `C_{S,M,r}>0` with `p_{1,M,r}(Sμ)≤C_{S,M,r}p_{1,M+M_S,r+r_S}(μ)` for every entire μ. For a real-form coset θ the same quantifier order gives `max_{ϑ∈θ}p_{ϑ,M,r}(Sμ)≤C_{S,M,r}max_{ϑ∈θ}p_{ϑ,M+M_S,r+r_S}(μ)`, enlarging the constant if necessary. For any other norm on h*ℂ both estimates hold with the width `M+M_S` replaced by `cM+M_S`, where c≥1 depends only on the norm; the additive form can fail (last check). A rational-coefficient difference operator preserving polynomials has poles only along affine reflection hyperplanes and belongs to S. If μ vanishes on H_s, μ/ℓ_s is entire and satisfies the corresponding widened-strip estimate without an extra polynomial exponent. (BPLZZ §2.4, choice of the norm, p.13; Lemmas 2.20–2.21, pp.14–16; Lemma 2.23, p.17).
 
-A proof route is as follows. Use Taylor polynomials for compact-open density and integral division in a transverse direction for a vanishing numerator. Bound the whole unit disk in that direction, not only a fixed endpoint. When a reflection commutes with ϑ use the companion involution sϑ in the same real-form coset; the general finite W-stable set alone does not justify this step. For the localization criterion compare values of polynomials at affine translates at a generic pole and use interpolation to exclude a nonreflection pole.
+A proof route is as follows. Use Taylor polynomials for compact-open density and integral division in a transverse direction for a vanishing numerator. Bound the whole unit disk in that direction, not only a fixed endpoint. When a reflection commutes with ϑ use the companion involution sϑ in the same real-form coset; the general finite W-stable set alone does not justify this step. For the localization criterion compare values of polynomials at affine translates at a generic pole and use interpolation to exclude a nonreflection pole. For a norm that is not W-invariant, bound it above and below by multiples of an invariant one; strips and weights then change by constants.
 
 *Needs:* §0.9; §0.5.
 
@@ -312,6 +312,8 @@ A proof route is as follows. Use Taylor polynomials for compact-open density and
 - The rank-one divided difference is entire at 0 and its value there is 2f′(0).
 
 - The estimates use extended seminorms; an arbitrary entire function need not have a finite right-hand side.
+
+- The norm matters. On ℂ² let w swap the coordinates (the Weyl group of GL₂), take the norm ‖(x,y)‖²=|x|²+4|y|², which is Euclidean but not W-invariant, S=w and μ_N(z)=exp(Nz₂). Evaluating at (M,0) gives `p_{1,M,r}(Sμ_N)≥exp(NM)(1+M)^r`, while `p_{1,M′,0}(μ_N)=exp(NM′/2)`. Whatever M_S and r_S are, the additive estimate with M>M_S and r=−r_S would bound exp(NM)(1+M)^{−r_S} by a constant times exp(N(M+M_S)/2) for all N, which is false.
 
 ### 0.11 Pullback of sharp symbols along Weyl-compatible linear maps
 

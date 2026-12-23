@@ -1,0 +1,7 @@
+[[section]]
+key = "AutomorphicSpectralTheoryPartII.0.10"
+from_fp = "d86ecf87eac2"
+to_fp = "7d11f07450da"
+fp_rule = 1
+kind = "strengthened"
+note = "the additive strip estimates are stated for a fixed W-invariant Euclidean norm in place of an arbitrary Euclidean norm, for which they are false; the section now also requires the form that holds for any norm and the counterexample"
