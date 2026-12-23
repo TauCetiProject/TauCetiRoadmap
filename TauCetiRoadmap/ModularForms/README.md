@@ -48,8 +48,8 @@ Layer 0 builds Eisenstein series with characters in weights one and two. It prov
 times the principal square root of cτ+d. A criterion for eta quotients to be modular forms
 follows: η(z)η(23z), for instance, is a weight-one cusp form of level 23 with the odd quadratic
 character modulo 23. Layer 1 treats orders of vanishing on the quotient. Layer 2 shows that for
-n≥1 and p prime the p-local integral Hecke ring of GLₙ is a polynomial ring over ℤ on its diagonal
-prime cosets. Layers 3 to 7 extend the theory of newforms and L-series, and Layers 8 and 9 the
+every n≥0 and p prime the p-local integral Hecke ring of GLₙ is a polynomial ring over ℤ on its
+diagonal prime cosets. Layers 3 to 7 extend the theory of newforms and L-series, and Layers 8 and 9 the
 coefficient arithmetic and twists. Layer 10 holds the geometry and the dimensions, and Layer 11
 the trace formula. The next section explains the order and maps older layer labels.
 
@@ -349,7 +349,7 @@ The native order and norm APIs precede the dictionary; compact-surface cohomolog
 
 ### 2.1 Polynomiality in arbitrary rank
 
-For every n≥0 and prime p, prove `integralHeckePolynomiality`: the native evaluation map
+For every n≥0 and prime p, prove that the native evaluation map
 `HeckeRing.GLn.evalHomLocal n p` from ℤ[X₁,…,Xₙ] to the p-local integral Hecke ring is bijective.
 For n≥1 this is Shimura, Theorem 3.20; in rank zero there are no variables and both rings are ℤ.
 Its variables map to the diagonal cosets with respectively one,
@@ -357,6 +357,9 @@ two, …, n entries equal to p. This extends the rank-one and rank-two results t
 rank. A triangular proof must identify the leading elementary-divisor vector and recover
 its exponents, prove well-foundedness of the chosen dominance order, and prove that the
 leading coefficient is 1 over ℤ; a rational triangular inverse is insufficient.
+
+*In Tau Ceti:* `HeckeRing.GLn.evalHomLocal_injective`, `HeckeRing.GLn.evalHomLocal_surjective`,
+`HeckeRing.GLn.polynomialRingEquiv`.
 
 **Checks.**
 - At rank one, XᵃXᵇ maps to the coset of p^(a+b), so the coefficient of that coset is 1.
