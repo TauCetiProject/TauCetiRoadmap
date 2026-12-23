@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"SaturationAndQuantifierElimination","to_sha":"c30a3a6b07ddb65b179720eec14e38e17bef8f4a","ts":"2026-12-17T03:03:35Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"finite structures and the 0.1 checks on ℕ, ℚ, ℝ; universality and uniqueness (0.2); saturated elementary extensions (0.3)","state":"partial"},{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"elementary extension pairs (2.2), the saturated extension test (2.3), the diag(M) criterion (2.5), model companions (2.7)","state":"partial"},{"id":"Layer 3","remaining":"the language and theory of ordered groups, DOAG elimination and completeness, Presburger elimination for Z-groups, definability (3.4)","state":"partial"},{"id":"Layer 4","state":"untouched"}],"readme_sha":"a731b8919ba1e178b2006ad7ea54ceae328f199e1c2fcb9469e1889c11ee02a8","roadmap":"SaturationAndQuantifierElimination","to_sha":"c30a3a6b07ddb65b179720eec14e38e17bef8f4a"}-->
+# Status: SaturationAndQuantifierElimination
+
+This file documents the status of the SaturationAndQuantifierElimination roadmap up until `c30a3a6` (2026-12-17T03:03:35Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Back-and-forth families (Layer 1) are done. Quantifier elimination and model completeness (Layer 2) have their definitions, Robinson's test and both completeness criteria, but not elementary extension pairs, the saturated extension test or model companions. Saturation (Layer 0) has Keisler's theorem but neither universality nor the existence of saturated extensions. Ordered abelian groups (Layer 3) have only the algebra of `ℤ`-groups, and decidability (Layer 4) has not begun.
+
+### Named results
+
+- **Keisler's theorem** — over a countable language, an ultraproduct along an ultrafilter that is not countably complete, for instance a nonprincipal one on `ℕ`, is ℵ₁-saturated ([`Ultraproduct.isSaturated_aleph_one_product`](https://taucetiproject.org/docs/TauCeti/ModelTheory/Saturation/Ultraproduct.html#FirstOrder.Language.Ultraproduct.isSaturated_aleph_one_product)).
+- **Robinson's test** — model completeness is characterized by the preservation of existential formulas along embeddings and by every formula reducing to an existential, or a universal, one (Tent–Ziegler Lem. 3.2.7; [`isModelComplete_tfae`](https://taucetiproject.org/docs/TauCeti/ModelTheory/ModelCompleteness.html#FirstOrder.Language.Theory.isModelComplete_tfae)).
+- **The Łoś–Tarski preservation theorem, relative to a theory** — a formula is equivalent modulo `T` to a universal formula exactly when it passes down along embeddings between models of `T` ([`exists_isUniversal_iff_realize_of_embeddings`](https://taucetiproject.org/docs/TauCeti/ModelTheory/ModelCompleteness.html#FirstOrder.Language.Theory.exists_isUniversal_iff_realize_of_embeddings)). The existential form, for formulas that pass up, is [`exists_isExistential_iff_realize_of_embeddings`](https://taucetiproject.org/docs/TauCeti/ModelTheory/ModelCompleteness.html#FirstOrder.Language.Theory.exists_isExistential_iff_realize_of_embeddings).
+- **The witness-transfer criterion** — a theory eliminates quantifiers once existential witnesses over a common substructure transfer between its models (Tent–Ziegler Thm. 3.2.5; [`hasQuantifierElimination_of_exists_realize_of_embeddings`](https://taucetiproject.org/docs/TauCeti/ModelTheory/QuantifierElimination/Embeddings.html#FirstOrder.Language.Theory.hasQuantifierElimination_of_exists_realize_of_embeddings)).
+- **Elementary equivalence from a back-and-forth family** — every member of a back-and-forth family preserves all formulas, so the two structures are elementarily equivalent ([`IsBackAndForth.elementarilyEquivalent`](https://taucetiproject.org/docs/TauCeti/ModelTheory/BackAndForth/Family.html#TauCeti.IsBackAndForth.elementarilyEquivalent)).
+
+### Notable definitions and infrastructure
+
+- **Model completeness** ([`IsModelComplete`](https://taucetiproject.org/docs/TauCeti/ModelTheory/ModelCompleteness.html#FirstOrder.Language.Theory.IsModelComplete)) quantifies over nonempty models, as the roadmap requires, and comes with the passage from embeddings to elementary embeddings. It is what LogicAndDefinabilityInNumberTheory and PadicallyClosedFields consume.
+- **The one-step extension in a saturated structure** ([`IsSaturated.exists_realize_formula_iff_sum_unit`](https://taucetiproject.org/docs/TauCeti/ModelTheory/Saturation/FiniteTypes.html#FirstOrder.Language.IsSaturated.exists_realize_formula_iff_sum_unit)) matches one more element when two small parameter assignments agree on all formulas. It is the engine of universality (0.2), which is not yet stated.
+- **`ℤ`-groups** ([`IsPresburgerGroup`](https://taucetiproject.org/docs/TauCeti/Algebra/Order/Group/Presburger.html#TauCeti.IsPresburgerGroup)) are defined and characterized by a least element above `1` together with `[Γ : Γⁿ] = n`. This is the algebraic side of Presburger's theorem.
+
+### Roadmap coverage
+
+Layer 1 is done. Layer 2 is partial. 2.1 and 2.4 are complete. 2.2 has four of its five criteria, and the elementary extension pairs are missing. 2.5 has the definition, Robinson's test and [quantifier elimination implies model completeness](https://taucetiproject.org/docs/TauCeti/ModelTheory/ModelCompleteness.html#FirstOrder.Language.Theory.HasQuantifierElimination.isModelComplete), but not the characterization through `T ∪ diag(M)`. 2.6, [completeness from model completeness](https://taucetiproject.org/docs/TauCeti/ModelTheory/ModelCompleteness.html#FirstOrder.Language.Theory.IsModelComplete.isComplete_of_embedding), is proved. 2.3 (the saturated extension test) and 2.7 (model companions) are untouched. Layer 0 is partial. 0.4 (Keisler's theorem) is done, and so is the principal-ultrapower half of its check. 0.1 has n-types and partial types for infinite κ, but not finite structures or the checks on `ℕ`, `ℚ` and `ℝ`. 0.2 has only the one-step extension lemma, and 0.3 (existence) is untouched. Layer 3 is partial only in its algebra: the `ℤ`-group definition, the index computation and the lexicographic checks of 3.3 are in, while 3.1, 3.2, Presburger elimination and 3.4 are untouched. Layer 4 is untouched.
+
+## The frontier
+
+- **Universality and uniqueness of saturated models (0.2)** — package the one-step extension as extension of partial elementary maps, then prove that small elementarily equivalent structures embed elementarily and that saturated models of the same cardinality are isomorphic. With Keisler's theorem now in, this is what AxKochenErshov still needs from this layer.
+- **Saturated elementary extensions (0.3)** — the elementary chain construction. It needs the bridge between `ElementaryEmbedding` and `AElementary` for the first-order image fragment, from InfinitaryModelExistence. With it, the saturated extension test (2.3) follows from the witness-transfer criterion.
+- **The language of ordered groups and `Theory.doag` (3.1–3.2)** — the theory of ordered abelian groups with its bridge to `IsOrderedMonoid`. With it, the elimination criteria and Robinson's test apply directly to divisible groups and, in `zGroupLang`, to Presburger's elimination for `ℤ`-groups.
+- **Elementary extension pairs (2.2)** — the last Mathlib-series criterion, with its finitely generated and `< κ`-generated variants.
+- **Model companions and the diagram criterion (2.5, 2.7)** — uniqueness of the model companion, and model completeness as completeness of `T ∪ diag(M)` for every model `M`. Both build directly on the model completeness API now in place.

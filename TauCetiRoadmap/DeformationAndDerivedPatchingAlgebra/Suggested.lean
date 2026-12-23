@@ -17,8 +17,8 @@ Finite projective representatives express Tor amplitude on native cochain comple
 regular-base CM concentration is expressed by native local cohomology. Residue Ext
 defines the depth used in the CM-base action theorem.
 
-The hull equation bound (§2.5) needs labelled Artinian coefficient categories, hulls
-and complete socle obstruction theories, absent from the pins. The complete patch
+The hull equation bound (§2.5) needs complete socle obstruction theories, absent from the
+pins (Tau Ceti has the labelled Artinian coefficient category and hulls). The complete patch
 and its duality functor (§§8.4–8.6, 9.3) need decorated perfect systems and compatible
 actions, and normalized dualizing complexes for the canonical comparison; these
 carriers are also absent. The Hilbert–Samuel polynomial is that of
@@ -28,8 +28,8 @@ comparisons. These headline statements are not statable at the pins without thos
 objects and constructions; coefficient-support equalities do not substitute
 for the spectral support theorem.
 
-Mathlib 1b1ccf4b088b32fa3f23f2de1127433254a81e1e;
-Tau Ceti 2fd255d997f47c0b5d834ee416c7015d55444ce5.
+Mathlib 9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52;
+Tau Ceti f98bd9c3c208db35fc8f57a4d28b8c152fb83008.
 Cochains have C[n]^i = C^(i+n); a module in degree b is M[-b].
 -/
 

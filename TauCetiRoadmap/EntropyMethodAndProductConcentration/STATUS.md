@@ -1,0 +1,37 @@
+<!--tauceti-status:v1 {"roadmap":"EntropyMethodAndProductConcentration","to_sha":"4439b07132087ce79efeeea6c9398909eb6a6baf","ts":"2026-12-22T12:04:06Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","remaining":"Talagrand's convex distance inequality (5.3): the one-variable inequality, the exponential form and the tail form","state":"partial"},{"id":"Layer 6","remaining":"the Bernstein-type inequality for bounded processes (6.2, hasSubgammaMGF_sup_sum)","state":"partial"},{"id":"Layer 7","remaining":"the Hoffmann-Jørgensen inequalities (7.3) for independent normed-space summands","state":"partial"}],"readme_sha":"3ba49b5695a63899053e7b1a31758b5ba2aa409ab6bdc2138fa9d01fd30b78ec","roadmap":"EntropyMethodAndProductConcentration","to_sha":"4439b07132087ce79efeeea6c9398909eb6a6baf"}-->
+# Status: EntropyMethodAndProductConcentration
+
+This file documents the status of the EntropyMethodAndProductConcentration roadmap up until `4439b07` (2026-12-22T12:04:06Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layers 1 to 4 are done: sub-gamma calculus, the entropy functional, entropy on products, and the entropy method through the exponential Efron–Stein inequality. Layers 5, 6 and 7 are each missing one section: Talagrand's convex distance inequality, the Bernstein-type inequality for bounded processes, and the Hoffmann-Jørgensen inequalities.
+
+### Named results
+
+- **Han's inequality for relative entropies** — for `Q` on a product of `n` probability spaces, the relative entropies of the marginals that drop one coordinate sum to at most `(n - 1) D(Q ‖ P)`. The coordinate spaces are arbitrary, not countable as in the source ([`sum_klDiv_map_restrict_le`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Integral/Entropy/Han.html#MeasureTheory.Measure.sum_klDiv_map_restrict_le)).
+- **The exponential Efron–Stein inequality** — the centred log moment generating function of a function on a product space is bounded by exponential moments of `V⁺`, the sum of the mean squared positive drops under resampling one coordinate ([`log_mgf_le_of_efronStein`](https://taucetiproject.org/docs/TauCeti/Probability/Concentration/EntropyMethod/ExponentialEfronStein.html#TauCeti.log_mgf_le_of_efronStein)).
+- **Marton's inequality** — on a product of standard Borel spaces, any law `Q` can be coupled with the product law so that the squared coordinate disagreement probabilities are controlled by the relative entropy `D(Q ‖ P)` ([`marton`](https://taucetiproject.org/docs/TauCeti/Probability/Concentration/EntropyMethod/Marton.html#MeasureTheory.Measure.marton)).
+- **Bousquet's inequality** — for the maximum of the coordinate sums of i.i.d. vectors bounded above by one, this is a Bennett-type bound on the moment generating function and the upper tail ([`bousquet_mgf_le`](https://taucetiproject.org/docs/TauCeti/Probability/Concentration/EntropyMethod/Bousquet.html#TauCeti.bousquet_mgf_le), [`bousquet_measureReal_ge_le`](https://taucetiproject.org/docs/TauCeti/Probability/Concentration/EntropyMethod/Bousquet.html#TauCeti.bousquet_measureReal_ge_le)).
+- **Lévy's inequalities** — for independent symmetric summands in a normed space, the probability that the maximal partial sum, or the maximal summand, exceeds `t` is at most twice the probability that the full sum does ([`measure_exists_lt_norm_partialSum_le`](https://taucetiproject.org/docs/TauCeti/Probability/IndependentSeries/SymmetricMaximal.html#ProbabilityTheory.iIndepFun.measure_exists_lt_norm_partialSum_le), [`measure_exists_lt_norm_le`](https://taucetiproject.org/docs/TauCeti/Probability/IndependentSeries/SymmetricMaximal.html#ProbabilityTheory.iIndepFun.measure_exists_lt_norm_le)).
+
+### Notable definitions and infrastructure
+
+- **Sub-gamma variables** ([`HasSubgammaMGF`](https://taucetiproject.org/docs/TauCeti/Probability/Moments/SubGamma.html#TauCeti.HasSubgammaMGF)) are the common target of the tail bounds. Bennett's and Bernstein's inequalities and every consequence of the entropy method land in them.
+- **Measurable selection of couplings** ([`Kernel.exists_ae_isCoupling_and`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/OptimalTransport/Kernel.html#ProbabilityTheory.Kernel.exists_ae_isCoupling_and)) turns pointwise couplings of kernel laws into a Markov kernel over standard Borel spaces. This is the gluing step that made the tensorization of transport inequalities possible.
+- **Talagrand's convex distance** ([`convexDistance`](https://taucetiproject.org/docs/TauCeti/Probability/Concentration/ConvexDistance.html#TauCeti.convexDistance)) has its [convex-hull form](https://taucetiproject.org/docs/TauCeti/Probability/Concentration/ConvexDistance.html#TauCeti.convexDistance_eq_infDist_convexHull), which is the geometric input to the induction for 5.3.
+
+### Roadmap coverage
+
+Layers 1 to 4 are done. They cover Bennett, Bernstein and Paley–Zygmund; entropy duality, Herbst's argument and the transportation lemma; subadditivity and Han's inequality; and the modified log-Sobolev inequality with all its consequences, including self-bounding functions and the exponential Efron–Stein inequality. Layer 5 is partial. The Bobkov–Götze theorem (5.1) is done, and so is 5.2: the maximal coupling, the tensorization and Marton's inequality. In 5.3, only the convex distance and its convex-hull form exist. Layer 6 is partial: Bousquet's elementary inequality and Bousquet's inequality (6.1, 6.3) are done, and the Bernstein-type inequality for bounded processes (6.2) is absent. Layer 7 is partial: Freedman's inequality (7.1) and Lévy's inequalities (7.2) are done, and the Hoffmann-Jørgensen inequalities for independent summands (7.3) are absent.
+
+## The frontier
+
+- **The Bernstein-type inequality for bounded processes** (6.2) — `Z - E Z` is sub-gamma with variance factor `2(Σ² + σ²)` and scale `2`. Both prerequisites, the self-bounding bound and the exponential Efron–Stein inequality, are in place, and so is the maximum-coordinate infrastructure built for Bousquet's inequality.
+- **Talagrand's convex distance inequality** (5.3) — the one-variable inequality, the exponential form `P(A) · E exp(d_T²/4) ≤ 1` by induction on coordinates, and the tail form. The induction needs the projection of `A` to be universally measurable over standard Borel coordinates. The library's [Talagrand distance bound](https://taucetiproject.org/docs/TauCeti/Probability/Concentration/Talagrand.html#TauCeti.Probability.measureReal_mul_integral_exp_infDist_sq_div_four_le) covers only real coordinates in intervals of length one.
+- **The Hoffmann-Jørgensen inequalities** (7.3) — the tail form, the symmetric tail form and the moment form for independent summands in a normed space. Lévy's inequalities, which the symmetric form uses, are now available. Only [forms for Rademacher sums of fixed vectors](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Module/RademacherSum/Levy.html#TauCeti.ncard_two_mul_add_norm_toLp_top_lt_norm_sum_div_le) exist.
+- **Tensorization of `T₁`** (the prose corollary to 5.2) — products of `T₁(C)` measures satisfy `T₁(C)` for weighted sums of the metrics. It should follow from the tensorization theorem and Cauchy–Schwarz, and no statement of it exists yet.

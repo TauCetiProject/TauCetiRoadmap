@@ -530,61 +530,101 @@ Use the following maps and laws:
 
 ### 1.23 Integer coordinate scaling on the torus
 
-For a commutative B, unit q∈B× and C=B[ℤ^d], set σ_a(x^m)=q^⟨a,m⟩x^m for a,m∈ℤ^d, fixing B. Construct this B-algebra automorphism for every a, including negative coordinates, and prove σ_0=id, `σ_{a+b}=σ_aσ_b` and `σ_{−a}=σ_a^(−1)`. This is the integer coordinate-scaling action, used for a quotient prestack rather than a coarse orbit space. It extends the framed action to Laurent coordinates and a unit parameter, with no smoothness or h-completion requirement. The endomorphism σ_a is the native `torusScaleHom q a`, obtained from Mathlib's `AddMonoidAlgebra.lift` and the character m↦single m `q^{Σ_i a_i m_i}`. Its action law is `torusScaleHom_action`, and `torusScale_exists_unique` states the invertible refinement.
+Let B be any commutative ring, q∈B× and d≥0. Write C=B[ℤ^d] for the Laurent ring
+`TauCeti.LaurentRing B (Fin d)`. For a∈ℤ^d let σ_a be the B-algebra automorphism
+`LaurentRing.torusScale q a`. Its value on a monomial is
 
-(See Sch §8, p.16, coordinate torus action; §7, Definition 7.3, p.15, for the framed connection application.)
+    σ_a(r x^m) = r q^⟨a,m⟩ x^m,     ⟨a,m⟩ = ∑ᵢ aᵢ mᵢ.
 
-This uses Mathlib AddMonoidAlgebra, Mathlib AlgEquiv, HQ.1.
+Use the uniqueness of the automorphism with this formula and the laws σ_0=id,
+σ_{a+b}=σ_a σ_b and σ_{−a}=σ_a⁻¹ to give C its lattice action. Write σ_i for
+the shift by the i-th standard basis vector. Keep the whole acting lattice even
+when the character a↦(q^{a_i}) has a kernel. The action commutes with change
+of coefficients B→B′ carrying q to q′.
 
-Use the following maps and laws:
+(See Sch §8, p.16, coordinate torus action and §7, Definition 7.3, p.15.)
 
-- `torusScale_exists_unique`: There is exactly one native B-algebra equivalence of B[ℤ^d] sending each single monomial (m,1) to `(m,q^{Σ_i a_i m_i})`.
-- `torusScaleHom`: The native B-algebra endomorphism of AddMonoidAlgebra B (Fin d→ℤ) lifting that character; σ_a is its invertible refinement.
-- `torusScaleHom_action`: torusScaleHom q 0 is the identity and torusScaleHom q (a+b) is the composite of torusScaleHom q a after torusScaleHom q b.
-- The B-algebra automorphism σ_a of AddMonoidAlgebra B (Fin d→ℤ), whose existence and uniqueness is the native `torusScale_exists_unique`; its underlying map is the native `torusScaleHom q a`.
-- σ_a(single m r)=single m `(r·q^{Σ_i a_i m_i})`, with integer powers of the unit q.
-- σ_0 is the identity B-algebra equivalence.
-- `σ_{a+b}(f)=σ_a(σ_b(f))` for every Laurent polynomial f.
-- `σ_{−a}` equals the inverse equivalence σ_a⁻¹.
-- Any B-algebra automorphism with the same single-monomial formula equals σ_a.
+*Needs:* Tau Ceti `LaurentRing.torusScale`, `torusScale_single`,
+`torusScale_add`, `torusScale_symm` and `torusScale_exists_unique`;
+Mathlib `MulSemiringAction`.
 
 **Checks.**
 
-- For d=0 every σ_a is the identity, using the native B[Z^0] carrier.
-- For q=1 and any d,a, σ_a is identity. The group of labels still exists.
-- For d=1, a=(1), m=(−1), σ_a(single m 1)=single m q⁻¹.
-- For d=2, a=(2,−1) and m=(−1,3), σ_a(single m 1)=single m q⁻⁵.
+- For d=0 the lattice is trivial and C≃B. For q=1 every σ_a is the identity.
+- For d=1, σ_1(x⁻¹)=q⁻¹x⁻¹. For a=(2,−1) and m=(−1,3) the multiplier is q⁻⁵.
 
 ### 1.24 Modified q-connections on a Habiro torus
 
-A modified connection on C=B[x_1^±1,…,x_d^±1] is a C-module with commuting invertible σ_i-semilinear Γ_i. Define ∇̃_i=x_i^(−1)(Γ_i−id); its rule is ∇̃_i(fm)=σ_i(f)∇̃_i(m)+x_i^(−1)(σ_i(f)−f)m. Tensor products use Γ_i⊗Γ_i. All modules give the descent heart and finite projectives give vector bundles. There is no congruence modulo h and no division by h. Recovering an ordinary q-connection from Γ_i=id+hx_i∇_i requires h-completeness, continuity, regularity and the divisibility congruence as additional assumptions.
+A modified q-connection is a C-module equivariant for the lattice action of §1.23.
+Use `TauCeti.EquivariantModuleCat` for its objects and morphisms. The category
+contains all such modules. Its vector bundles are the objects whose underlying
+C-module is finite projective.
 
-(See Sch Definition 7.3 and Remark 7.4, §7, p.15, for the ordinary framed notion; the invertible semilinear variant here is the algebraic action used in the quotient construction below.)
+Write Γ_i for the action of the i-th standard generator. Prove that the Γ_i
+are commuting invertible σ_i-semilinear maps and that any such family on a
+C-module M extends uniquely to this action by a↦∏ᵢ Γ_i^{a_i}. A C-linear
+map is horizontal exactly when it intertwines every Γ_i. In one coordinate
+the action is given by the integer powers of a single operator Γ.
 
-This uses HQ.1, Mathlib LinearEquiv.
+Use the diagonal action on M⊗_C N and σ_i on the unit C. Verify balancing
+and give the inverse tensor operators. On finite projectives give the dual
+action f↦σ_i ∘ f ∘ Γ_i⁻¹ and verify horizontality of evaluation and coevaluation.
+For B→B′ as in §1.23 put C′=B′[ℤ^d]. On C′⊗_C M use
+Γ′_i(c′⊗m)=σ′_i(c′)⊗Γ_i(m). Compare identities, composition, tensor and
+finite projective duals under this extension.
 
-Use the following maps and laws:
+Define the modified derivatives ∇̃_i=x_i⁻¹(Γ_i−id). Prove that they commute,
+that Γ_i=id+x_i∇̃_i and that
 
-- Commuting invertible σ_i-semilinear automorphisms of a C-module.
-- ∇̃_i(m)=x_i⁻¹·(Γ_i(m)−m).
-- Γ_i(m)=m+x_i·∇̃_i(m).
-- Balanced semilinear tensor action with inverse; target on M⊗_C N.
-- On complete formal modules Γ_i=id+h x_i∇_i; ∇̃=h∇, subject to the stated completeness and regularity hypotheses.
+    ∇̃_i(fm) = σ_i(f)∇̃_i(m) + x_i⁻¹(σ_i(f)−f)m.
+
+*Needs:* §1.23; Tau Ceti `EquivariantModuleCat`; Mathlib semilinear
+`LinearEquiv`, module tensor products, duals and scalar extension.
 
 **Checks.**
 
-- On M=C with Γ=σ, ∇̃(x^n)=(q^n−1)x^(n−1); no q−1 denominator.
-- id+x_i∇̃_i returns Γ_i, including on negative Laurent exponents.
-- Γ((fm)⊗n)=σ(f)Γ(m)⊗Γ(n)=Γ(m)⊗σ(f)Γ(n).
-- On C=Q[x±1]⟦h⟧ with q=1+h, Γ(f)=2σ(f) is invertible but Γ(1)−1=1 is not divisible by h; it is not from an ordinary q-connection.
+- On the unit, ∇̃(x^n)=(q^n−1)x^(n−1) for every integer n.
+- Γ_i((fm)⊗n)=σ_i(f)Γ_i(m)⊗Γ_i(n)=Γ_i(m)⊗σ_i(f)Γ_i(n).
+- For q=1 over ℚ in one coordinate, Γ=2 id on C defines a modified connection.
+  Replacing the lattice by its image in Aut(C) would exclude this example.
+
+### 1.24a Framed flat q-connections on the completed torus
+
+Take S=A[x_1^±1,…,x_d^±1], h a formal parameter, q=1+h and Ĉ=S[[h]].
+Use the continuous extensions of the coordinate shifts to Ĉ. On a finite
+projective, h-adically complete and separated Ĉ-module M with h regular,
+identify framed flat q-connections with continuous commuting invertible
+σ_i-semilinear operators Γ_i satisfying (Γ_i−id)M⊆hM. The formulas are
+
+    Γ_i = id + h x_i ∇_i,     ∇̃_i = h ∇_i.
+
+Prove invertibility by h-adic convergence and recover ∇_i by unique division
+by h x_i. Check the twisted Leibniz rule, commutation for distinct coordinates
+and equality of the two conditions on horizontal maps. Here the operators
+act on the completed Laurent ring, with the same generator formulas as in §1.24.
+
+(See Sch Definition 7.3 and Remark 7.4, §7, p.15.)
+
+*Needs:* §§1.22–1.24; Mathlib adic completeness and separatedness.
+
+**Check.** On ℚ[x^±1][[h]], Γ=2σ is invertible but Γ(1)−1=1 is not divisible by h.
 
 ### 1.25 Torus descent for modified q-connections
 
-The ordinary equivariant-module category for the lattice action is the category of modified connections, equivalently modules over C⋊ℤ^d. Its enhanced analogue is QCoh([Spec `C/ℤ^d])≃D(C)^{hℤ^d}`. Here homotopy fixed points mean coherent descent, not commuting maps in the homotopy category. The action need not be free. The following two targets specify the enhanced import and its heart; this quotient comparison says nothing about analytic Habiro cohomology.
+For the lattice action of §1.23 specialize the equivalence between equivariant
+modules and left modules over the skew group ring to the category of §1.24.
+On a modified connection the element c[a] of C⋊ℤ^d acts by
+m↦c(∏ᵢ Γ_i^{a_i})(m). Recover Γ_i from the corresponding basis element.
+Compare the underlying C-modules and horizontal maps. Freeness of the action
+on the torus is unnecessary.
 
-(See DAG VIII Proposition 2.7.6 and Definition 2.7.8, §2.7, p.71; Remark 2.7.10 and Proposition 2.7.14, §2.7, p.72, for the enhanced descent construction.)
+Sections 1.26–1.28 give the enhanced descent statement and identify its heart.
+Homotopy fixed points there encode coherent descent data.
 
-This uses HQ.1.
+(See DAG VIII Proposition 2.7.6 and Definition 2.7.8, §2.7, p.71 and
+Remark 2.7.10 and Proposition 2.7.14, §2.7, p.72.)
+
+*Needs:* §§1.23–1.24; Tau Ceti `EquivariantModuleCat.equivalenceModuleSkewMonoidAlgebra`.
 
 ### 1.26 Derived modified q-connections on a torus
 
@@ -943,9 +983,9 @@ For smooth S over perfectly covered A, prove the canonical E∞-equivalence `qΩ
 
 For p prime, a≥1 and smooth S over perfectly covered A, define N^n `qW_{p^a}Ω` in degree i<n by `p^(n−1−i)V_p(qW_{p^{a−1}}Ω^i)`, and in degree i≥n by the full `qW_{p^a}Ω^i`. Verify a subcomplex and descending filtration compatible with products. At n=0 it is the whole complex. At degree zero the first two positive steps are im V_p and p·im V_p.
 
-(See QH Paragraph 3.21, §3, p.32.)
+(See QH Paragraph 3.21, §3, p.32.) Smooth agreement of the animated filtration is the theorem of §3.26, and its prismatic comparison is §3.28.
 
-*Needs:* QWittVectors §§7.2–7.6 and 10.1, §3.18 and EnhancedDerivedSheaves E5:animation; smooth agreement of the animated filtration is the theorem of §3.26, and its prismatic comparison is §3.28.
+*Needs:* QWittVectors §§7.2–7.6 and 10.1, §3.18 and EnhancedDerivedSheaves E5:animation.
 
 Use the following maps and laws:
 
@@ -1212,13 +1252,13 @@ This uses HQ.2.
 
 ### 4.8 The framed q-Hodge filtration and its explicit Koszul model
 
-For smooth S with étale framing, use the filtration whose i-th step in form degree j is h^max(i−j,0)Ω^j[[h]], pulled back from the framed qΩ model to qdR. Construct all four comparison data to obtain a pair. Its qHdg is the coordinate Koszul complex with differential hD_i. The toric Adams operations are ψ^m(x_i)=x_i^m. The pair has an E_0-structure; stronger commutative structure needs additional input. Comparison with HQ.4's uncompleted framed Habiro Koszul complex is a separate source assertion without a supplied proof, and remains an open target.
+For smooth S with étale framing, use the filtration whose i-th step in form degree j is h^max(i−j,0)Ω^j[[h]], pulled back from the framed qΩ model to qdR. Construct all four comparison data to obtain a pair. Its qHdg is the coordinate Koszul complex with differential hD_i. The toric Adams operations are ψ^m(x_i)=x_i^m. The pair has an E_0-structure; stronger commutative structure needs additional input. Comparison with HQ.4's uncompleted framed Habiro Koszul complex is a separate source assertion without a supplied proof, and remains an open target. The separate uncompleted comparison is §4.17a.
 
 Now let the base be a Λ-ring R that is flat over ℤ, so A=R, and let the framing R[x_1,…,x_d]→S be a formally étale map of Λ-rings with every x_i of rank one. Then the coordinate q-Hodge complex `(Ω^•_{S/R}⟦q−1⟧,(q−1)∇_q)` is quasi-isomorphic, by an R⟦q−1⟧-linear zigzag, to Pridham's completed q-cohomology of S as a Λ-algebra over R. That cohomology is built from q-stratifications by flat (q−1)-complete Λ-rings and is functorial in Λ-maps over R. Its décalage `Lη_{q−1}` is the coordinate q-de Rham complex, and both reductions modulo q−1 are independent of the framing. Record this as the framed Λ-compatible comparison. It is the first appearance of the coordinate q-Hodge complex, which QH credits to Pridham. Pridham's functoriality is for Λ-maps between Λ-algebras with rank-one framings, so it does not conflict with §3.14, which concerns functors on all smooth algebras.
 
 (See QH Example 3.12, §3.2, pp.25–26; Paragraph 1.10, §1, p.6 · Pridham Theorem 1.23, §1.3, p.9; Theorem 1.17, §1.2, p.7, for polynomial rings.)
 
-*Needs:* §1.14, §2.7, §§4.1 and 4.4, and QWittVectors §§8.1–8.3; the separate uncompleted comparison is §4.17a.
+*Needs:* §1.14, §2.7, §§4.1 and 4.4, and QWittVectors §§8.1–8.3.
 
 Use the following maps and laws:
 
@@ -1509,11 +1549,11 @@ Use the following maps and laws:
 
 ### 4.26 Finite-projective base change of the twisted q-Hodge filtrations
 
-Under the same finite-projective hypotheses, target equivalences `E_fF_{A,m}≃F_{B,m}` for every m, compatible with divisor transitions and lax monoidal structures. This requires finite-projective compatibility of relative Frobenius and Nygaard from PrismaticCohomologyPartII §§3.13–3.16 and filtered décalage from AI.1. These are `gap:finite-projective-nygaard` and `gap:finite-projective-filtered-decalage`; the equivalences are conditional on those precise contracts.
+Under the same finite-projective hypotheses, target equivalences `E_fF_{A,m}≃F_{B,m}` for every m, compatible with divisor transitions and lax monoidal structures. They rest on the base change of the twisted inputs, stated here: for every animated A-algebra R and `R_B=R⊗^L_A B`, equivalences of E∞-algebras `qdR^(m)_{R/A}⊗^L_A B≃qdR^(m)_{R_B/B}` for every m, natural in R, coherent under identity and composition of such maps f, and compatible with the divisor maps of §3.15 and, for m=p^a with a≥1, with the relative Frobenius and the prismatic Nygaard filtration of §3.22 on the p-completions. Route: since f∘ψ^d=ψ^d∘f, `(M⊗_{A[q],ψ^d}A[q])⊗_A B≃(M⊗_A B)⊗_{B[q],ψ^d}B[q]`; qΩ base-changes by §1.15; −⊗_A B carries polynomial A-algebras to polynomial B-algebras and preserves sifted colimits, so it commutes with animation; and B is dualizable (§4.25), so −⊗_A B preserves all limits, hence the gluings and fracture squares of §§3.15–3.16, the preimage of §3.22, the recursion of §4.9 and the gluing of §4.12. From the suppliers: `Lη_{[m/d]_q}` and every step of its décalage filtration commute coherently with the flat map A[q]→B[q], and derived completions commute with −⊗_A B (AInfCohomology §AI.1.8); the relative Frobenius and the relative Nygaard filtration base-change coherently (PrismaticCohomologyPartII §3.27).
 
 (See QH Construction 3.38, §3, p.42.)
 
-This uses HQ.3, HQ.4, DerivedModuleAlgebra §§1.1–1.4, PrismaticCohomologyPartII §§3.13–3.16, AInfCohomology AI.1.
+This uses HQ.1 (§1.15), HQ.3, HQ.4, DerivedModuleAlgebra §§1.1–1.4, PrismaticCohomologyPartII §§3.13–3.16 and 3.27, AInfCohomology AI.1, including §AI.1.8.
 
 ### 4.27 Finite-projective base change of the Habiro–Hodge complex
 
@@ -1544,7 +1584,7 @@ Use the following maps and laws:
 
 ### 4.28 The exported q-Hodge and Habiro–Hodge interface
 
-Fix a perfectly covered Λ-ring A. For every object (R,F) of the category of pairs of §4.1, export the following objects as one package, functorial on pairs. Every item is built in §§2.1–2.7 and §§4.1–4.27 from Layer 0, QWittVectors, DerivedDeRhamCohomology, EnhancedDerivedSheaves, AInfCohomology AI.1, PrismaticCohomology Layers 0–2 and PrismaticCohomologyPartII §§3.13–3.16, 5.2–5.21, CrystallineCohomology and PerfectoidSpaces §P4.15.2. The package carries no lift, resolution or prime-inversion hypothesis. Additional hypotheses belong to the theorems that produce particular pairs: the framed pairs of §4.8, the étale pairs of §4.21, the canonical sections of §5.8 and §5.22, the finite-coefficient pairs of §5.26, or a pair that a consumer constructs and verifies against Definition 3.2 itself.
+Fix a perfectly covered Λ-ring A. For every object (R,F) of the category of pairs of §4.1, export the following objects as one package, functorial on pairs. Every item is built in §§2.1–2.7 and §§4.1–4.27 from Layer 0, QWittVectors, DerivedDeRhamCohomology, EnhancedDerivedSheaves, AInfCohomology AI.1, PrismaticCohomology Layers 0–2 and PrismaticCohomologyPartII §§3.13–3.16, 3.27, 5.2–5.21, CrystallineCohomology and PerfectoidSpaces §P4.15.2. The package carries no lift, resolution or prime-inversion hypothesis. Additional hypotheses belong to the theorems that produce particular pairs: the framed pairs of §4.8, the étale pairs of §4.21, the canonical sections of §5.8 and §5.22, the finite-coefficient pairs of §5.26, or a pair that a consumer constructs and verifies against Definition 3.2 itself.
 
 Consumer note: RefinedTraceMethods imports this interface for its finite-coefficient TC⁻ computation, its ku and KU comparisons and its homotopical Habiro descent. HabiroCohomologyFoundationsPartII then imports this interface and those trace theorems for trace pairs, their Habiro descent and the number-field trace comparison. Those downstream comparisons retain their own lift, resolution and prime-inversion hypotheses (TC Paragraph 1.8, §1.2, p.5; Corollary 3.8, §3.1, p.32 · KU Theorem 1.14, §1.2, p.7).
 
@@ -1558,7 +1598,7 @@ Consumer note: RefinedTraceMethods imports this interface for its finite-coeffic
 (iii) the Habiro–Hodge object H(R,F)=lim_k `T_{k!}`, with `H^∧_{q^m−1}≃T_m` for every m and `H^∧_{q−1}≃qHdg(R,F)` (§4.17);
 (iv) on H/(q^m−1) the exhaustive ascending q-Witt filtration with `gr^i≃Σ^{−i}qW_m` `dR^i_{R/A}`, which is the conjugate filtration at m=1 (§4.6 and §4.20); for smooth S, `H^*(H/(q^m−1))≅qW_mΩ^*_{S/A}` with the Bockstein as differential (§4.24);
 (v) strict symmetric monoidality for the completed tensor of §0.1 (§4.18); for a pair equipped with a compatible E_n-structure, including its comparison data, the E_n-upgrade, and for a filtered derived commutative lift the corresponding upgrade, under exactly the hypotheses of §4.23;
-(vi) finite-projective scalar extension of pairs, of the twisted filtrations and of H, with the projection, identity, composition and Künneth laws, under the relative Frobenius/Nygaard and filtered décalage compatibilities specified in §§4.25–4.27. Item (vi), including its export, is conditional on `gap:finite-projective-nygaard` and `gap:finite-projective-filtered-decalage`; it is not an unconditional consequence of items (i)–(v).
+(vi) finite-projective scalar extension of pairs, of the twisted filtrations and of H, with the projection, identity, composition and Künneth laws, under the relative Frobenius/Nygaard and filtered décalage compatibilities specified in §§4.25–4.27. Item (vi) is not a consequence of items (i)–(v) alone: it also uses the base change of the twisted inputs in §4.26, which rests on PrismaticCohomologyPartII §3.27 and AInfCohomology §AI.1.8.
 Construct the twisted filtrations and T_m as homotopy-coherent diagrams on positive integers with arrows m→n for n|m, natural in the pair. Their quotient and completion comparisons must be natural transformations, compatible with the monoidal structure and with the scalar extensions in (vi). For ℓ|n|m, the direct transition m→ℓ and the composite m→n→ℓ agree with the specified homotopy, coherently on longer chains. QH Paragraph 3.41 (§3.5, pp.44–45) constructs the individual natural transformations and explicitly leaves their full divisibility functoriality unwritten. Supply that construction here: use a common arithmetic fracture diagram of §4.12 for any finite divisor chain, use its projection and relative Frobenius maps, and apply the enhanced pullback functor. Composition and higher compatibility come from that diagram; independence of the auxiliary integer N is the compatible refinement of the same diagrams (QH Paragraph 3.38, pp.42–44). Pass to the completed localisations by §4.16. Restriction to factorials then computes the same limit by cofinality (§4.17); it does not discard the divisor comparisons required by consumers.
 
 The β-periodic Habiro–Hodge object is `H(R,F)⊗_ℤℤ[β^{±1}]`, graded with |β|=1. Its degreewise derived (q−1)-completion is the β-periodic q-Hodge object above, and its degreewise (q^m−1)-completions are `T_m⊗_ℤℤ[β^{±1}]`.
@@ -2316,7 +2356,7 @@ CohomologyComparisons §§1.2, 1.4, 1.7–1.9 and 6.10. The analytic problem doe
 
 ## Scope and ownership
 
-The following ownership conventions keep the constructions reusable. Polynomial Jackson calculus, the initial differential q-Witt system, generic completion and regular-sequence Koszul acyclicity belong to the named suppliers below. Cyclotomic radical comparison and comaximal coefficient splitting belong to QWittVectors §6.2 and HabiroCyclotomicCompletions §5.2; this roadmap owns their enhanced closed-cover application. Split-torus character evaluation belongs to Tau Ceti; §1.23 adds its Laurent-algebra automorphisms over an arbitrary commutative ring and unit parameter.
+The following ownership conventions keep the constructions reusable. Polynomial Jackson calculus, the initial differential q-Witt system, generic completion and regular-sequence Koszul acyclicity belong to the named suppliers below. Cyclotomic radical comparison and comaximal coefficient splitting belong to QWittVectors §6.2 and HabiroCyclotomicCompletions §5.2; this roadmap owns their enhanced closed-cover application. Sections 1.23–1.25 use Tau Ceti’s Laurent scalings and equivariant modules to supply modified q-connections over any commutative ring with a unit parameter.
 
 | Supplier | Imported mathematics and use |
 | --- | --- |
@@ -2327,7 +2367,7 @@ The following ownership conventions keep the constructions reusable. Polynomial 
 | DerivedModuleAlgebra §§0.4, 0.8–0.14, 1.1–1.4; DerivedDeRhamCohomology §§1.14–1.17, 1.22, 2.22–2.27, 3.2–3.6, 4.6 | Full cotangent complexes, derived powers and generic enhanced completion; filtered completion, derived de Rham, conjugate filtrations and the torsion boundary. |
 | EnhancedDerivedSheaves E0, E1, E2 and E5 | Enhanced categories, affine/étale descent, animation, presentability and monoidal transport. The additional dual-cartesian/oplax interface is the declared gap below. E4 uses the completion of DerivedModuleAlgebra §§1.1–1.4. |
 | AInfCohomology AI.1; DerivedModuleAlgebra §0.K.1 | Generic Koszul complexes, weak-regular-sequence acyclicity, Berthelot–Ogus décalage and its filtered and completion properties. |
-| PrismaticCohomology Layers 0–2; PrismaticCohomologyPartII §§3.13–3.16, 5.2–5.11, 5.13–5.25; PerfectoidSpaces §P4.15.2 | δ-rings, bounded prisms and derived prismatic descent; relative Frobenius/Nygaard; local q-PD envelopes, framed, AΩ and uniqueness comparisons; perfect prisms and integral perfectoid rings. |
+| PrismaticCohomology Layers 0–2; PrismaticCohomologyPartII §§3.13–3.16, 3.27, 5.2–5.11, 5.13–5.25; PerfectoidSpaces §P4.15.2 | δ-rings, bounded prisms and derived prismatic descent; relative Frobenius/Nygaard and its base change; local q-PD envelopes, framed, AΩ and uniqueness comparisons; perfect prisms and integral perfectoid rings. |
 | AInfCohomology AI.3–AI.5, DerivedDeRhamCohomology §PD.6, CrystallineCohomology CR.2/CR.4 and CohomologyComparisons §§1.2, 1.4, 1.7–1.9 and 6.10 | AΩ, canonical perfectoid specializations, ordinary PD envelopes and the PD Poincaré lemma, ordinary de Rham–Witt/crystalline comparison and their normalization. |
 | This roadmap, Layer 6 | The analytic comparison problem and its required input specification; it exports no analytic construction or algebraic prerequisite. |
 
@@ -2346,9 +2386,7 @@ new construction in HQ.1.
 
 CohomologyComparisons §1.7 owns compatibility of the local AΩ/prismatic specializations. Sections 8.18–8.19 here instead compare those supplied maps with the composite β_S from the global arithmetic qΩ construction. HabiroRings §§0.1–0.6 own general ordinary marked étale deformations; §0.3 here constructs the enhanced cohomological coefficient lifts and their full cyclotomic descent.
 
-The native algebraic starting point is Mathlib at
-`1b1ccf4b088b32fa3f23f2de1127433254a81e1e`, with Tau Ceti at
-`2fd255d997f47c0b5d834ee416c7015d55444ce5`. Reuse `Polynomial`, `PowerSeries`,
+Use Mathlib and Tau Ceti for `Polynomial`, `PowerSeries`,
 `MvPolynomial`, modules, linear maps, monoid algebras, finite projectivity,
 ordinary categorical diagrams, Kähler differentials, étale and smooth
 algebras, cyclotomic polynomials and degree-zero Witt vectors. In particular:
@@ -2377,13 +2415,9 @@ HQ.4 precedes HQ.3 in construction order: its twisted q-Witt and Nygaard
 objects are inputs to the chosen-filtration descent, while its framed
 constructions do not use that descent.
 
-Tau Ceti at the pin supplies general split-torus character evaluation in
-`TauCeti/LinearAlgebra/Basis/DiagonalTorus/Basic.lean`:
-`TauCeti.torusCharacter`, `torusCharacter_add`, `torusCharacter_neg` and
-`torusCharacter_zsmul`. For the point with coordinates `q^{a_i}`, its value
-on m is `q^{Σ_i a_i m_i}`; no new character-evaluation theory is proposed.
-The torus application above instead constructs the associated algebra
-automorphisms and their coherent module descent. AlgebraicVectorBundles
+The coordinate action evaluates a character at the point with coordinates
+`q^{a_i}`. Sections 1.23–1.25 describe this action on modules by generators
+and give its modified derivatives. AlgebraicVectorBundles
 Layers L0B and L2B own ordinary finite locally free sheaves and their
 geometric total spaces; the lattice application uses that dictionary and
 adds its specified semilinear equivariance.
@@ -2392,11 +2426,15 @@ adds its specified semilinear equivariance.
 
 ### From Mathlib
 
-Use the native algebraic interfaces listed in Scope and ownership. `AddMonoidAlgebra.lift` in `Mathlib/Algebra/MonoidAlgebra/Basic.lean` makes the Laurent coefficient character into a B-algebra homomorphism; no domain or nonzero-ring hypothesis is needed. `Polynomial.cyclotomic_prime` in `Mathlib/RingTheory/Polynomial/Cyclotomic/Basic.lean` gives the geometric-sum formula with `[Fact p.Prime]`; `Polynomial.eval_one_cyclotomic_prime` in `Mathlib/RingTheory/Polynomial/Cyclotomic/Eval.lean` gives its value p at one. `Algebra.Etale` and `Algebra.Smooth` in `Mathlib/RingTheory/Etale/Basic.lean` and `Mathlib/RingTheory/Smooth/Basic.lean` include finite presentation. `IsAdicComplete` in `Mathlib/RingTheory/AdicCompletion/Basic.lean` includes ordinary separatedness and completeness, with no enhanced derived-completion data.
+Use the native algebraic interfaces listed in Scope and ownership. `MulSemiringAction` records the lattice action on the Laurent ring. `Polynomial.cyclotomic_prime` in `Mathlib/RingTheory/Polynomial/Cyclotomic/Basic.lean` gives the geometric-sum formula with `[Fact p.Prime]`; `Polynomial.eval_one_cyclotomic_prime` in `Mathlib/RingTheory/Polynomial/Cyclotomic/Eval.lean` gives its value p at one. `Algebra.Etale` and `Algebra.Smooth` in `Mathlib/RingTheory/Etale/Basic.lean` and `Mathlib/RingTheory/Smooth/Basic.lean` include finite presentation. `IsAdicComplete` in `Mathlib/RingTheory/AdicCompletion/Basic.lean` includes ordinary separatedness and completeness, with no enhanced derived-completion data.
 
 ### From Tau Ceti
 
-Use `TauCeti.torusCharacter` and its addition, negation and integer-scaling laws in `TauCeti/LinearAlgebra/Basis/DiagonalTorus/Basic.lean`, as specified in Scope and ownership. These evaluate a unit-valued character of a finite lattice; the Laurent-algebra action and its coherent module descent are the distinct constructions of §§1.23–1.28.
+Use `TauCeti.LaurentRing.torusScale` from `TauCeti/Algebra/MvPolynomial/Laurent/Scale.lean`
+for coordinate scaling, including its monomial formula, action laws and uniqueness.
+Use `TauCeti.EquivariantModuleCat` and its equivalence with modules over the skew
+monoid algebra from `TauCeti/Algebra/Category/EquivariantModuleCat/Basic.lean`
+for the ordinary categories of §§1.24–1.25.
 
 ### From TauCetiRoadmap: algebraic and cohomological interfaces
 
@@ -2443,7 +2481,7 @@ convergence estimates; γ and γ_q are the associated actual operations.
 Rational h-completion has q↦1+h. This is the construction of QH Lemma A.4
 (§A.1, p.70), using BS Lemma 16.10 (§16.1, pp.110–111). Its envelope flatness theorem uses completely regular generators relative to the base in the local presentations; four independently
 chosen rings do not satisfy this contract. From **PrismaticCohomologyPartII §§3.13–3.16**, use actual relative
-prismatic Frobenius and its Nygaard-divisibility/descent functors.
+prismatic Frobenius and its Nygaard-divisibility/descent functors. From **PrismaticCohomologyPartII §3.27**, use the coherent completed base-change equivalences for the relative Nygaard filtration along every map of bounded prisms, compatible with products, graded pieces and the relative and filtered Frobenius, with no completion needed for finite projective maps; §4.26 applies them to the twisted inputs of this roadmap's §§3.15 and 3.22.
 
 From **PrismaticCohomology §§1.4–1.10, 2.1–2.4 and 2.17**, use prismatic cohomology for a bounded prism and its
 derived (p,I)-complete animation, conjugate filtration and quasisyntomic
@@ -2454,7 +2492,7 @@ requires δ(ξ) to be a unit and uses its canonical q-divided-power monomials.
 
 From **DerivedModuleAlgebra §§0.4, 0.8–0.14 and 1.1–1.4**, use the full cotangent complex, derived exterior powers, generic module completion reflector and quotient towers. EnhancedDerivedSheaves §§0.1–0.3 and E5:animation provide coherent diagrams and animated rings. From **DerivedDeRhamCohomology §§1.14–1.17, 1.22 and 2.22–2.27**, use filtered completion/tensor, valid exchanges of derived operations, and derived de Rham with its Hodge filtration and completed base changes; §§3.2–3.6 supply conjugate filtrations, §§5.1–5.7 quasisyntomic descent, and §4.6 the torsion boundary. The arithmetic-square arrows are the natural maps of these constructions, including Adams twists. Finite-projective extension uses dualizability to exchange the entire enhanced limit and completion diagrams; ordinary flatness alone does not supply this exchange.
 From **AInfCohomology AI.1**, use the actual Koszul and Lη constructions with the
-stated regularity, filtration and completion properties.
+stated regularity, filtration and completion properties. From **AInfCohomology §AI.1.8**, use that every step of the filtered décalage commutes with pullback along a flat map of ringed topoi, with identity, composition and monoidal coherence, and with derived completion when the map is finite projective; §4.26 applies this to the twisted inputs of this roadmap's §§3.15 and 3.22, with their Adams twists and divisor maps.
 
 In particular, **DerivedDeRhamCohomology §4.6** retains the torsion boundary for derived de Rham
 cohomology of 𝔽_p over ℤ_p. Its derived p-completed two-term divided-power
@@ -2489,10 +2527,6 @@ From **QWittVectors §6.2**, use equality of the radicals of (p,Φ_d) and (p,Φ_
 The following are required extensions, not assertions that the base roadmaps already state these interfaces. Their Part II ownership preserves the earlier suppliers; the affected targets above are conditional on these contracts.
 
 What CrystallineCohomology must provide (gap:relative-witt-factorization): For every Λ-ring A that is a ℤ_(p)-algebra and every A-algebra R, prove that the absolute restriction-free FV map W_(a+1)Ω_(R/ℤ_(p))→qW_(pᵃ)Ω_(R/A), for all a≥0, kills the differentials of the image of W_(a+1)(A), hence factors through the relative ordinary complex, compatibly with Frobenius and Verschiebung. Required extension: Part II: relative restriction-free de Rham–Witt, extending CR.4.
-
-What PrismaticCohomologyPartII must provide (gap:finite-projective-nygaard): For a finite-projective Λ-map A→B of perfectly covered bases, supply coherent completed scalar-extension equivalences for the actual relative Frobenius and Nygaard filtration of every twisted smooth q-de Rham input of §§3.15 and 3.22, natural in smooth algebras and compatible with divisor maps, products, identity and composition. Required extension: finite-projective Frobenius/Nygaard transport beyond PrismaticCohomologyPartII §§3.13–3.16, owned by a further Part II extension of that roadmap.
-
-What AInfCohomology must provide (gap:finite-projective-filtered-decalage): For the finite-projective Λ-base changes and twisted q-de Rham inputs of §4.26, supply natural scalar-extension equivalences for Lη and its entire décalage filtration, with the displayed regular parameters, completed tensors, coefficient twists and coherence under identity, composition and tensor products. Required extension: Part II: finite-projective filtered décalage transport, extending AI.1.
 
 What EnhancedDerivedSheaves must provide (gap:unbounded-derived-commutative): For every commutative coefficient ring B, construct the unbounded derived commutative category DAlg_B and a conservative forgetful functor to CAlg(D(B)) creating limits and colimits, naturally under coefficient extension, with the static-ring and cosimplicial-envelope realizations used in §1.18; this is distinct from connective animated rings. Required extension: Part II: unbounded derived commutative algebras, extending E5:animation.4.
 

@@ -1,38 +1,66 @@
-<!--tauceti-status:v1 {"roadmap":"CharacteristicClasses","to_sha":"bf5b062a82c430e6c3f39b8852bf98ffdcef428f","ts":"2026-11-18T04:36:49Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"C1","remaining":"universal classifiers, clutching, Bockstein and compact-support foundations, line-bundle classification","state":"partial"},{"id":"C2","remaining":"Thom isomorphism over general bases and rank 1, genuine Whitney product, Gysin sequence, primary obstruction, e(TM)[M] = chi(M), C2.4-C2.6","state":"partial"},{"id":"C3","remaining":"determinant line and tensor additivity of c1, Leray-Hirsch for nontrivial bundles, Stiefel-Whitney, Chern and Pontryagin classes","state":"partial"},{"id":"C4","state":"untouched"},{"id":"C5","state":"untouched"},{"id":"C5a","state":"untouched"},{"id":"C6","remaining":"evaluating the formal series and Chern character on bundles; suspension characters, Thom correction, Riemann-Roch","state":"partial"},{"id":"C7","state":"untouched"}],"readme_sha":"536da2b0d6cbee220455a5f004cee809f994eccbcc58db6ed096be4490d11b95","roadmap":"CharacteristicClasses","to_sha":"bf5b062a82c430e6c3f39b8852bf98ffdcef428f"}-->
+<!--tauceti-status:v1 {"roadmap":"CharacteristicClasses","to_sha":"4439b07132087ce79efeeea6c9398909eb6a6baf","ts":"2026-12-22T12:04:06Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"C1","remaining":"H*(RP∞;Z), classification by B_join(G), C1.5a Eilenberg–MacLane comparisons, C1.6 line classification, Čech/singular comparison","state":"partial"},{"id":"C2","remaining":"integral Thom iso over general bases, primary obstruction, transverse zero loci in general rank, Gysin composition, C2.5-C2.6","state":"partial"},{"id":"C3","remaining":"complex line class on P(E) and Chern classes c_i (i≥2) with Whitney law, general tensor additivity of c1, Pontryagin classes, C3.3-C3.6","state":"partial"},{"id":"C4","state":"untouched"},{"id":"C5","state":"untouched"},{"id":"C5a","state":"untouched"},{"id":"C6","remaining":"attaching the multiplicative series and Chern character to bundles; suspension characters, Thom correction, Riemann-Roch","state":"partial"},{"id":"C7","remaining":"transport L3 and the pinned genus polynomials to bundle classes and pair with fundamental classes; C7.2-C7.6","state":"partial"}],"readme_sha":"c19f0cdf2661f68b1e1791c70c941d8cdff9e2285b3d5f8a7424fb86ee8a72c0","roadmap":"CharacteristicClasses","to_sha":"4439b07132087ce79efeeea6c9398909eb6a6baf"}-->
 # Status: CharacteristicClasses
 
-This file documents the status of the CharacteristicClasses roadmap up until `bf5b062` (2026-11-18T04:36:49Z). There may have been subsequent updates.
+This file documents the status of the CharacteristicClasses roadmap up until `4439b07` (2026-12-22T12:04:06Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** For real bundles, the Thom class, the Thom isomorphism over compact bases and the Euler number as a sum of local indices are proved. The Whitney product formula, the complex classes and Leray–Hirsch (products only) are partial. Higher characteristic classes, Chern–Weil theory and the compact-Lie layers have not begun.
+**At a glance.** The real Thom–Euler–Gysin layer is well along, and mod 2 Stiefel–Whitney classes satisfy the Whitney sum formula over compact bases. The complex side has c₁, the cohomological projective-bundle formula and the ring H\*(CP∞; ℤ) = ℤ[h], but no higher Chern classes. The degree-twelve L-polynomial is proved formally. The classification theorem, Pontryagin classes, Chern–Weil theory and the compact-Lie layers have not begun.
 
 ### Named results
 
-- **The Thom class and the Thom isomorphism** — an oriented real vector bundle over any base has a unique integral [Thom class](https://taucetiproject.org/docs/TauCeti/Topology/VectorBundle/Orientation/ThomClass.html#TauCeti.VectorBundleOrientation.thomClass), and every bundle has a unique mod 2 one. The Thom map a ↦ π\*a ⌣ u is proved bijective in rank 0 and in rank at least 2 over any base covered by finitely many trivializing opens, such as a compact one.
-- **The Euler number is the sum of the local indices** — on a compact oriented (n + 1)-manifold, a continuous section with finitely many zeros of an oriented rank-(n + 1) bundle [computes ⟨e(E), [M]⟩ as the sum of its local indices](https://taucetiproject.org/docs/TauCeti/Topology/VectorBundle/Orientation/SectionIndex.html#TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_eq_sum_sectionIndex). At a transverse zero, [the index is the sign of the Jacobian](https://taucetiproject.org/docs/TauCeti/Topology/VectorBundle/Orientation/SectionIndex/Degree.html#TauCeti.VectorBundleOrientation.sectionIndex_eq_sign_det_of_hasFDerivAt).
-- **The Euler class and its first properties** — the [Euler class](https://taucetiproject.org/docs/TauCeti/Topology/VectorBundle/Orientation/EulerClass.html#TauCeti.VectorBundleOrientation.eulerClass) is [natural under bundle maps](https://taucetiproject.org/docs/TauCeti/Topology/VectorBundle/Orientation/FiberwiseEquiv.html#TauCeti.VectorBundleOrientation.eulerClass_comap). It changes sign when the orientation is reversed and is [2-torsion in odd rank](https://taucetiproject.org/docs/TauCeti/Topology/VectorBundle/Orientation/EulerClass.html#TauCeti.VectorBundleOrientation.two_smul_eulerClass). A nowhere-zero section makes it vanish, and its [Whitney product formula](https://taucetiproject.org/docs/TauCeti/Topology/VectorBundle/Orientation/Whitney.html#TauCeti.VectorBundleOrientation.eulerClass_thomClassOfModel_prod) is proved for normalized classes.
-- **The Euler class of a complex bundle** — the [complex Euler class](https://taucetiproject.org/docs/TauCeti/Topology/VectorBundle/Orientation/Complex/EulerClass.html#TauCeti.complexEulerClass) uses the canonical orientation (v₁, iv₁, …). On a line it is the roadmap's c₁, and it [changes sign under conjugation](https://taucetiproject.org/docs/TauCeti/Topology/VectorBundle/Orientation/Complex/FiberwiseEquiv.html#TauCeti.complexEulerClass_eq_neg_of_finrank_eq_one_of_conjugateFiberwise).
-- **Leray–Hirsch for a product** — when the fibre's homology is projective and finitely generated, [H\*(X × F) is free over H\*(X)](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Cohomology/LerayHirsch/FiberwiseBasis.html#TopCat.lerayHirschProdOfClasses_bijective) on any classes that restrict to a basis on every fibre.
+- **The Euler characteristic theorem** — on a compact boundaryless oriented smooth manifold, the Euler class of the tangent bundle [evaluates on the fundamental class to χ(M)](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/VectorBundle/Tangent/EulerClass.html#TauCeti.Manifold.Orientation.evalFundamentalClass_eulerClass_eq_eulerChar).
+- **The Thom isomorphism** — a ↦ π\*a ⌣ u is bijective in all degrees [over a compact base](https://taucetiproject.org/docs/TauCeti/Topology/VectorBundle/Thom/Isomorphism.html#TauCeti.bijective_thomMap_of_compactSpace), and [over any base with field coefficients](https://taucetiproject.org/docs/TauCeti/Topology/VectorBundle/Thom/Homology.html#TauCeti.bijective_thomMap_of_field).
+- **The Whitney sum formula for Stiefel–Whitney classes** — for real bundles with fibre metrics over a compact base, [w(E₁ ⊕ E₂) = w(E₁)w(E₂)](https://taucetiproject.org/docs/TauCeti/Topology/VectorBundle/Projectivization/WhitneySum.html#TauCeti.stiefelWhitneyClass_hermitianSum).
+- **The projective-bundle formula** — over a compact base, H\*(P(E)) is free over the base on the powers of the line class, [mod 2 for real bundles](https://taucetiproject.org/docs/TauCeti/Topology/VectorBundle/Projectivization/LineClass.html#TauCeti.ProjectiveBundle.lerayHirsch_singularCohomologyPow_modTwoLineClass_bijective), and [with any coefficients for complex bundles](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Cohomology/LerayHirsch/ComplexProjective.html#TauCeti.ProjectiveBundle.lerayHirsch_singularCohomologyPow_bijective_complex), given a degree-two class that generates on each fibre.
+- **The cohomology of CP∞** — for any generator c of H²(CP∞; K), [K[X] ≅ ⨁ H²ⁱ(CP∞; K)](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Cellular/ComplexProjective/Cohomology/Infinite.html#TauCeti.ComplexProjectiveSpace.Infinite.evenSingularCohomologyAlgEquiv), and odd degrees vanish. With K = ℤ this is H\*(CP∞; ℤ) = ℤ[h], beside the earlier [H\*(RP∞; 𝔽₂) = 𝔽₂[a]](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Cellular/RealProjective/Cohomology/Infinite.html#TauCeti.RealProjectiveSpace.Infinite.singularCohomologyAlgEquiv).
 
 ### Notable definitions and infrastructure
 
-- The orthonormal frames [form a fibre bundle with unitary fibre](https://taucetiproject.org/docs/TauCeti/Topology/VectorBundle/OrthonormalFrame/Principal.html#TauCeti.OrthonormalFrameBundle.instFiberBundleFiber), and the oriented frames form [a principal SO(n)-bundle](https://taucetiproject.org/docs/TauCeti/Topology/VectorBundle/Orientation/OrientedFrame.html#TauCeti.OrthonormalFrameBundle.exists_trivialization_orientedFrames). The canonical metric change transport, which is continuous and smooth in the metric, makes them independent of the chosen metric. These are the carriers the universal classifiers will need.
-- Given a reference trivialization of a principal bundle, homotopy classes of trivializations [correspond to homotopy classes of maps to the structure group](https://taucetiproject.org/docs/TauCeti/Topology/FiberBundle/Principal/Trivialization/Homotopy.html#TauCeti.PrincipalBundle.GlobalTrivialization.homotopyClassEquiv), with a relative version. This is the input C1.1d needs for clutching.
-- The formal multiplicative side is ready for bundles. It has Hirzebruch's [multiplicative sequences](https://taucetiproject.org/docs/TauCeti/RingTheory/PowerSeries/MultiplicativeSequence.html#PowerSeries.multiplicativeSequence) with their Whitney formula, the L, Â and Todd series, and the [Chern character polynomials](https://taucetiproject.org/docs/TauCeti/RingTheory/PowerSeries/ChernCharacter.html#TauCeti.chernCharacterPolynomial) with root, additivity, multiplicativity, dual and line-twist identities.
+- The [Stiefel–Whitney classes](https://taucetiproject.org/docs/TauCeti/Topology/VectorBundle/Projectivization/StiefelWhitney.html#TauCeti.stiefelWhitneyClass) of a real bundle with fibre metric over a compact base are defined by the projective relation in H\*(P(E); 𝔽₂). They are unique and metric-independent.
+- The [first Chern class](https://taucetiproject.org/docs/TauCeti/Topology/VectorBundle/Orientation/Complex/FirstChernClass.html#TauCeti.firstChernClass) of a complex bundle is c₁ of its determinant line; for a line it is the Euler class.
+- [Milnor's classifying space](https://taucetiproject.org/docs/TauCeti/Topology/FiberBundle/Principal/MilnorJoin/Bundle.html#TauCeti.MilnorClassifyingSpace) B_join(G) carries a principal bundle with contractible total space. For metrizable G its base is [paracompact](https://taucetiproject.org/docs/TauCeti/Topology/FiberBundle/Principal/MilnorJoin/Metrizable.html#TauCeti.instParacompactSpaceMilnorClassifyingSpace).
 
 ### Roadmap coverage
 
-**C1** is partial. Most of C1.0 and C1.1a (frames, metric change and orientation covers) are in place, as is the homotopy part of C1.1d. The universal classifiers, clutching, the Bockstein and support foundations, and the classification of line bundles are not. **C2** is partial. C2.1 has its Thom classes and the Thom isomorphism over finitely trivialized bases, but not over general bases, in rank 1, or with local coefficients. C2.2 has naturality, reversal and torsion, but its Whitney formula is only for normalized classes, and the Gysin sequence and obstruction theory are missing. C2.3 has the sum-of-indices formula but not e(TM)[M] = χ(M), and C2.4–C2.6 are untouched. **C3** is partial. C3.0 has c₁ of a line with its first theorems, but not the determinant line, the dual or tensor additivity, and C3.1 has only the product case of Leray–Hirsch. **C6** is partial, on the formal side of C6.1–C6.2 only. **C4, C5, C5a and C7** are untouched.
+**C1** is partial. It has:
+
+- the frame and metric material of C1.0–C1.1a, with continuous fibrewise Gram–Schmidt;
+- the Milnor join;
+- compact-support Bocksteins;
+- the cell structures of CPⁿ and RPⁿ, and the rings of CPⁿ, CP∞ and RP∞ (mod 2);
+- the torus models;
+- w₁ for real lines.
+
+It does not have H\*(RP∞; ℤ), the classification theorem, the comparisons of C1.5a or the line-bundle classification of C1.6. For C1.2b, a flasque sheafified singular-cochain complex is [exact in positive degrees on locally contractible spaces](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Cohomology/Sheaf/Exact.html#TopCat.isZero_singularCochainSheafComplex_homology_of_locallyContractible), but the Čech/singular comparison is not in.
+
+**C2** is partial. It has:
+
+- the Thom isomorphism over compact bases, over finite trivializing covers and with field coefficients;
+- the Gysin sequence;
+- the integral Thom and Euler product formulas;
+- e(TM)[M] = χ(M);
+- for C2.4, [the Gysin map of a tube](https://taucetiproject.org/docs/TauCeti/Topology/VectorBundle/Thom/Tube/Basic.html#TauCeti.tubeGysinMap), with isotopy invariance, base change, and the projection and self-intersection formulas.
+
+It is missing the integral Thom isomorphism over general bases, the primary obstruction, transverse zero loci in general rank, the composition law for Gysin maps, and C2.5–C2.6.
+
+**C3** is partial:
+
+- C3.0 has c₁ in every rank, with tensor additivity only for lines that have sections with disjoint zero sets.
+- C3.1 has Leray–Hirsch over finitely trivialized bases and both projective-bundle formulas.
+- C3.2 has Stiefel–Whitney classes with their Whitney law over compact bases, but no complex line class on P(E) and no cᵢ for i ≥ 2.
+- C3.3–C3.6 are untouched.
+
+**C6** is formal only: multiplicative sequences, the L, Â and Todd series and the Chern character polynomials, none attached to bundles. **C7** is partial: only C7.1's L₃ identity is proved, in the formal setting. **C4, C5 and C5a** are untouched.
 
 ## The frontier
 
-- **The genuine Whitney product formula** — prove that the cross product of fibre generators generates the cohomology of the product fibre pair. The normalized product formulas then give U(E ⊕ F) = U(E) × U(F) and e(E ⊕ F) = e(E) ⌣ e(F).
-- **e(TM)[M] = χ(M)** — the sum-of-indices formula is in place. What remains is the tangent-bundle Thom class with the matching orientation, and the diagonal and Künneth argument the roadmap prescribes.
-- **Thom isomorphism in general, and the Gysin sequence** — extend bijectivity to rank 1 and to bases without a finite trivializing cover, then combine it with the existing disc–sphere comparison to get the sphere-bundle Gysin sequence.
-- **Leray–Hirsch for locally trivial bundles** — the cell-by-cell and Milnor-sequence argument for general bases, and then the projective-bundle specialization, are the gate to Stiefel–Whitney, Chern and Pontryagin classes.
-- **c₁ beyond its definition** — construct the determinant line, then prove c₁(L\*) = −c₁(L) and tensor additivity c₁(L ⊗ L′) = c₁(L) + c₁(L′).
+- **Chern classes in every degree.** The complex projective-bundle formula takes any fibrewise generator c ∈ H²(P(E)). What remains is to build c as c₁ of the tautological line on complex P(E), read off the classes cᵢ, and match the degree-two term with C3.0's c₁.
+- **Line-bundle classification and tensor additivity of c₁.** H\*(CP∞; ℤ) = ℤ[h] is proved. What remains is C1.5a's CP∞ ≃ K(ℤ, 2) and RP∞ ≃ K(ℤ/2, 1), then C1.6's classification of lines, which gives general tensor additivity.
+- **Classification by B_join(G).** Numerable principal G-bundles should correspond to homotopy classes of maps into Milnor's classifying space.
+- **The Čech/singular comparison.** The sheafified cochain complex still needs exactness in degree zero, acyclicity on paracompact spaces and the comparison map to Čech cohomology.
+- **The rest of C2.2–C3.2.** The integral Thom isomorphism over general bases, the Euler class as primary obstruction, w_n = e(E) mod 2, and w₁ as the orientation-cover class.

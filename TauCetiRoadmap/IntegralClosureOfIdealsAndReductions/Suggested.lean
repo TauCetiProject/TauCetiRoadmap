@@ -1,0 +1,218 @@
+import Mathlib
+
+/-!
+# Integral closure of ideals and reductions: target signatures
+
+The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's targets against
+the pinned Mathlib, with the definitions they need; every theorem is `sorry` and every definition
+has a real body.
+
+The headlines are the Northcott–Rees count of minimal reductions by the analytic spread
+(`minimalReduction_spanFinrank_eq_analyticSpread`), Rees's characterization of analytically
+unramified local rings by integral closures of powers (`isReduced_completion_tfae`), the
+finiteness of the integral closure of a Rees algebra over such a ring
+(`finite_integralClosure_reesAlgebra`), and the invariance of multiplicity under integral closure
+(`multiplicityCoefficient_eq_of_idealIntegralClosure_eq`).
+
+A ring is commutative with identity. The Rees algebra is Mathlib's `reesAlgebra I`, the
+subalgebra of `R[X]` whose coefficient of `X ^ n` lies in `I ^ n`. Analytic unramifiedness of a
+Noetherian local ring is stated as reducedness of `AdicCompletion (maximalIdeal R) R`.
+-/
+
+noncomputable section
+
+universe u v
+
+open Polynomial IsLocalRing
+
+namespace TauCetiRoadmap.IntegralClosureOfIdealsAndReductions
+
+/-! ## Layer 1: integral closure of an ideal -/
+
+section Closure
+
+variable {R : Type*} [CommRing R]
+
+/-- §1.1 An element `x` is integral over the ideal `I` when it is a root of a monic polynomial
+whose coefficient of `X ^ i` lies in `I ^ (deg - i)`; outside the zero ring such a polynomial has
+positive degree, since the only monic constant is `1`. -/
+def IsIntegralOverIdeal (I : Ideal R) (x : R) : Prop :=
+  ∃ p : R[X], p.Monic ∧
+    (∀ i, p.coeff i ∈ I ^ (p.natDegree - i)) ∧ p.eval x = 0
+
+/-- §1.1 The integral closure of an ideal, as the ideal spanned by the elements integral over it;
+§1.1 says that these elements already form an ideal. -/
+def idealIntegralClosure (I : Ideal R) : Ideal R :=
+  Ideal.span {x | IsIntegralOverIdeal I x}
+
+/-- §1.3 `J` is a reduction of `I`: `J ≤ I` and `I ^ (n + 1) ≤ J * I ^ n` for some `n`. -/
+def IsReductionOf (J I : Ideal R) : Prop :=
+  J ≤ I ∧ ∃ n : ℕ, I ^ (n + 1) ≤ J * I ^ n
+
+/-- §2.2 A minimal reduction: a reduction containing no strictly smaller reduction. -/
+def IsMinimalReductionOf (J I : Ideal R) : Prop :=
+  IsReductionOf J I ∧ ∀ K : Ideal R, K ≤ J → IsReductionOf K I → K = J
+
+/-- §1.1 The elements integral over `I` form an ideal (Huneke–Swanson, Corollary 1.3.1). -/
+theorem mem_idealIntegralClosure_iff (I : Ideal R) (x : R) :
+    x ∈ idealIntegralClosure I ↔ IsIntegralOverIdeal I x := by
+  sorry
+
+/-- §1.2 Closure laws: `I ≤ Ī ≤ √I`, `Ī` is integrally closed, and `Ī * J̄ ≤ (I * J)‾`. -/
+theorem idealIntegralClosure_laws (I J : Ideal R) :
+    I ≤ idealIntegralClosure I ∧ idealIntegralClosure I ≤ I.radical ∧
+      idealIntegralClosure (idealIntegralClosure I) = idealIntegralClosure I ∧
+      idealIntegralClosure I * idealIntegralClosure J ≤ idealIntegralClosure (I * J) := by
+  sorry
+
+/-- §1.3 For finitely generated `I`, `J` is a reduction of `I` exactly when `J ≤ I ≤ J̄`
+(Huneke–Swanson, Corollary 1.2.5). -/
+theorem isReductionOf_iff {J I : Ideal R} (hI : I.FG) :
+    IsReductionOf J I ↔ J ≤ I ∧ I ≤ idealIntegralClosure J := by
+  sorry
+
+/-- §1.4 The integral closure of the Rees algebra `R[It]` in `R[t]` is `⊕ (I ^ n)‾ t ^ n`
+(Huneke–Swanson, Proposition 5.2.1). -/
+theorem mem_integralClosure_reesAlgebra_iff (I : Ideal R) (f : R[X]) :
+    f ∈ integralClosure (reesAlgebra I) R[X] ↔
+      ∀ n : ℕ, f.coeff n ∈ idealIntegralClosure (I ^ n) := by
+  sorry
+
+/-- §1.5 Integral closure is tested modulo the minimal primes (Huneke–Swanson,
+Proposition 1.1.5 (2)). -/
+theorem mem_idealIntegralClosure_iff_forall_minimalPrimes (I : Ideal R) (x : R) :
+    x ∈ idealIntegralClosure I ↔
+      ∀ P ∈ minimalPrimes R,
+        Ideal.Quotient.mk P x ∈ idealIntegralClosure (I.map (Ideal.Quotient.mk P)) := by
+  sorry
+
+/-- §1.6 Integral closure contracts from a faithfully flat algebra (Huneke–Swanson,
+Proposition 1.6.2). -/
+theorem comap_idealIntegralClosure_map_of_faithfullyFlat (S : Type*) [CommRing S] [Algebra R S]
+    [Module.FaithfullyFlat R S] (I : Ideal R) :
+    (idealIntegralClosure (I.map (algebraMap R S))).comap (algebraMap R S) =
+      idealIntegralClosure I := by
+  sorry
+
+end Closure
+
+/-! ## Layer 2: the fibre cone, analytic spread and minimal reductions -/
+
+section FibreCone
+
+variable {R : Type*} [CommRing R] [IsLocalRing R]
+
+/-- §2.1 The fibre cone `R[It] / m R[It] = ⊕ I ^ n / m I ^ n` of an ideal of a local ring. -/
+abbrev fibreCone (I : Ideal R) : Type _ :=
+  reesAlgebra I ⧸ (maximalIdeal R).map (algebraMap R (reesAlgebra I))
+
+/-- §2.1 The class in degree one of an element of `I`. -/
+def fibreConeDegreeOne (I : Ideal R) (x : I) : fibreCone I :=
+  Ideal.Quotient.mk _
+    ⟨monomial 1 (x : R), reesAlgebra.monomial_mem.mpr (by simp)⟩
+
+/-- §2.1 The subalgebra of the fibre cone generated by the degree-one classes of `J`. -/
+def fibreConeSubalgebra (I J : Ideal R) : Subalgebra R (fibreCone I) :=
+  Algebra.adjoin R (fibreConeDegreeOne I '' {x : I | (x : R) ∈ J})
+
+/-- §2.1 The analytic spread: the Krull dimension of the fibre cone. -/
+def analyticSpread (I : Ideal R) : WithBot ℕ∞ :=
+  ringKrullDim (fibreCone I)
+
+/-- §2.1 A subideal `J ≤ I` is a reduction exactly when the fibre cone of `I` is a finite module
+over the subalgebra generated by the classes of `J` (Huneke–Swanson, Proposition 8.2.4). -/
+theorem isReductionOf_iff_finite_fibreCone [IsNoetherianRing R] {J I : Ideal R} (hJI : J ≤ I) :
+    IsReductionOf J I ↔ Module.Finite (fibreConeSubalgebra I J) (fibreCone I) := by
+  sorry
+
+/-- §2.2 Northcott–Rees: over a Noetherian local ring with infinite residue field, every minimal
+reduction is minimally generated by `ℓ(I)` elements, and every reduction contains a reduction
+generated by `ℓ(I)` elements (Huneke–Swanson, Proposition 8.3.7). -/
+theorem minimalReduction_spanFinrank_eq_analyticSpread [IsNoetherianRing R]
+    [Infinite (ResidueField R)] (I : Ideal R) :
+    (∀ K : Ideal R, IsMinimalReductionOf K I →
+        (K.spanFinrank : WithBot ℕ∞) = analyticSpread I) ∧
+      ∀ J : Ideal R, IsReductionOf J I →
+        ∃ K ≤ J, IsReductionOf K I ∧ (K.spanFinrank : WithBot ℕ∞) = analyticSpread I := by
+  sorry
+
+/-- §2.3 Every reduction of `I` needs at least `ℓ(I)` generators (Huneke–Swanson,
+Corollary 8.2.5). -/
+theorem analyticSpread_le_spanFinrank [IsNoetherianRing R] {J I : Ideal R}
+    (hJ : IsReductionOf J I) :
+    analyticSpread I ≤ (J.spanFinrank : WithBot ℕ∞) := by
+  sorry
+
+end FibreCone
+
+/-! ## Layer 3: analytically unramified local rings -/
+
+section Unramified
+
+variable {R : Type*} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
+
+/-- §3.1 In a complete Noetherian local domain the integral closures of the powers of `I` are
+eventually a power of `I` times a fixed integral closure (Huneke–Swanson, Proposition 5.3.4). -/
+theorem exists_idealIntegralClosure_pow_add_eq_of_isAdicComplete [IsDomain R]
+    [IsAdicComplete (maximalIdeal R) R] (I : Ideal R) :
+    ∃ k : ℕ, ∀ n : ℕ,
+      idealIntegralClosure (I ^ (n + k)) = I ^ n * idealIntegralClosure (I ^ k) := by
+  sorry
+
+/-- §3.2 Rees: the completion is reduced iff the integral closures of the powers of every ideal
+are uniformly comparable with its powers, iff this holds for one `m`-primary ideal
+(Huneke–Swanson, Theorem 9.1.2). -/
+theorem isReduced_completion_tfae :
+    List.TFAE
+      [IsReduced (AdicCompletion (maximalIdeal R) R),
+        ∀ I : Ideal R, ∃ k : ℕ, ∀ n : ℕ, idealIntegralClosure (I ^ (n + k)) ≤ I ^ n,
+        ∃ J : Ideal R, J.radical = maximalIdeal R ∧
+          ∃ k : ℕ, ∀ n : ℕ, idealIntegralClosure (J ^ (n + k)) ≤ J ^ n] := by
+  sorry
+
+/-- §3.3 Over an analytically unramified local ring the integral closure of `R[It]` in `R[t]` is a
+finite `R[It]`-module, and some power `I ^ ℓ` has normal integral closure (Huneke–Swanson,
+Corollary 9.2.1). -/
+theorem finite_integralClosure_reesAlgebra
+    (hR : IsReduced (AdicCompletion (maximalIdeal R) R)) (I : Ideal R) :
+    Module.Finite (reesAlgebra I) (integralClosure (reesAlgebra I) R[X]) ∧
+      ∃ ℓ : ℕ, ∀ n : ℕ,
+        idealIntegralClosure (I ^ (n + ℓ)) = I ^ n * idealIntegralClosure (I ^ ℓ) ∧
+          idealIntegralClosure (I ^ ℓ) ^ n = idealIntegralClosure (I ^ (ℓ * n)) := by
+  sorry
+
+end Unramified
+
+/-! ## Layer 4: multiplicity -/
+
+section Multiplicity
+
+variable (A : Type u) [CommRing A]
+variable (M : Type v) [AddCommGroup M] [Module A M]
+
+/-- §4.1 (copied verbatim from DeformationAndDerivedPatchingAlgebra §3.11) The cumulative length
+of PadicLocalLanglandsForGL2Qp §0.5, using `I ^ (n + 1)`; finiteness is a separate hypothesis. -/
+def hilbertSamuelFunction (I : Ideal A) (n : ℕ) : ℕ∞ :=
+  Module.length A (M ⧸ (I ^ (n + 1) • (⊤ : Submodule A M)))
+
+/-- §4.1 (copied verbatim from DeformationAndDerivedPatchingAlgebra §3.12) Extract `d!` times
+coefficient `d`. -/
+def multiplicityCoefficient (d : ℕ) (P : Polynomial ℚ) : ℚ :=
+  (Nat.factorial d : ℚ) * P.coeff d
+
+/-- §4.1 Ideals with the same integral closure have the same multiplicity on every finite module
+(Huneke–Swanson, Proposition 11.2.1), at every bound `D ≥ dim Supp M`. -/
+theorem multiplicityCoefficient_eq_of_idealIntegralClosure_eq [IsLocalRing A] [IsNoetherianRing A]
+    [Module.Finite A M] {I J : Ideal A} (hI : I.radical = maximalIdeal A)
+    (hIJ : idealIntegralClosure I = idealIntegralClosure J) (P Q : Polynomial ℚ)
+    (hP : ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
+      ∃ t : ℕ, hilbertSamuelFunction A M I n = t ∧ P.eval (n : ℚ) = (t : ℚ))
+    (hQ : ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
+      ∃ t : ℕ, hilbertSamuelFunction A M J n = t ∧ Q.eval (n : ℚ) = (t : ℚ))
+    (D : ℕ) (hD : Module.supportDim A M ≤ (D : WithBot ℕ∞)) :
+    multiplicityCoefficient D P = multiplicityCoefficient D Q := by
+  sorry
+
+end Multiplicity
+
+end TauCetiRoadmap.IntegralClosureOfIdealsAndReductions

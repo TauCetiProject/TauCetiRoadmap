@@ -7,7 +7,7 @@ images of the target forms on a unitary group `U(Y_0)` under the chains `Θ_ϑ` 
 one chain for each twist `ϑ` (OneSidedPrimeSumBoundsAndAdmissibleData §3.2 (the data), §3.4 (the twists)). For the upper
 bound the target forms are spanned by the normalised images under the Poincaré map `𝒫` (2.19) of short integral source
 forms on the definite group `U(X_0)` (CompositeThetaLiftsAndShortForms, SecondMomentsOfPoincareSeries), and the image
-under `Θ_ϑ` of such an image is computed by the seesaw identity of this roadmap: it is a constant, the same for all
+under `Θ_ϑ` of such an image is computed by the chain identity of this roadmap: it is a constant, the same for all
 twists, times a composite lift of the source form, a finite combination of chains of `m` theta lifts between definite spaces `X_0 → X_1 → ⋯ → X_m`
 restricted to the definite space `Y_m ⊂ X_m`, whose data have controlled support, denominators and size. The
 divisibility and the size of the composite lift (CompositeThetaLiftsAndShortForms) then bound the index of the lattice.
@@ -19,10 +19,10 @@ Layer 2 defines the main objects of the argument, which several roadmaps of this
 `W_j`, `V_j` and the grids of spaces, their weights and parameters, the good idempotent `e₀` and the target forms, the
 source forms and the ramified source forms, the lifts between the `X_j` and their chain data, the glued tensor and the
 composite lift, the lower chain `Θ_ϑ` along the `Y_j`, the descent pairs `(W_j, V_j)`, and the Poincaré map `𝒫`. Layer
-3 proves the seesaw identity by unfolding the pairing of `Θ_ϑ(𝒫φ)` with a form on `Y_m` one pair of lifts at a time,
+3 proves the chain identity by unfolding the pairing of `Θ_ϑ(𝒫φ)` with a form on `Y_m` one pair of lifts at a time,
 evaluating the finite data place by place through lattices of graded spaces, and summing the outer variables over
 finite cuts. Layer 4 compares the objects of the route with the standard ones: it states which steps of the proof of
-the seesaw identity are instances of the seesaw identity of the literature, the Poincaré map as the projection of a
+the chain identity are instances of the seesaw identity of the literature, the Poincaré map as the projection of a
 Poincaré series along a Bessel subgroup, and the lifts between the `X_j` as theta lifts.
 
 The standard theory is the reference for the objects of this roadmap: cusp forms on unitary groups that generate
@@ -32,18 +32,18 @@ seesaw pair of dual pairs. The route works with forms of a discrete-series type,
 own realisation of the Weil representation, with edges (Fock vectors whose lifts carry forms of one type to forms of
 another), with the Poincaré map defined as a Riesz representative, and with lifts between definite spaces written as
 class sums of jet matrices; its statements and proofs are made on these objects. Layer 4 states the Poincaré map and
-the lifts between definite spaces in standard terms and relates the seesaw identity of this roadmap to that of the
+the lifts between definite spaces in standard terms and relates the chain identity to the seesaw identity of the
 literature; it rests on the comparisons of the other objects that other roadmaps state, which the Conventions recall.
 
-**The seesaw identity (3.20).** For the data of OneSidedPrimeSumBoundsAndAdmissibleData §3.2, a linear form `t` on the
+**The chain identity (3.20).** For the data of OneSidedPrimeSumBoundsAndAdmissibleData §3.2, a linear form `t` on the
 values of the forms on `X_0` and an archimedean point `g` of `U(Y_0)` there is `c ∈ ℂ^×` such that every twist `ϑ` has
 a chain datum `Ψ` (translations in its support vanish at the places not dividing `M q_ϑ` and have `π̄_M x_j` integral
 at the places not dividing `q_ϑ`; values integral away from `q_ϑ`; `Σ_x |σ(Ψ(x))| ≤ M^{3 f m n_m²}` for every
 automorphism `σ` of `ℂ` when `Q(ϑ) = ∅`; glued tensor invariant under the levels) with
-`Θ_ϑ(𝒫_{g,t}φ) = c·comp_ϑ(Ψ)(φ)` for every ramified source form `φ`. Neither side is asserted to be nonzero. Here *the
-seesaw identity* is this roadmap's name for 3.20, an identity of forms on `U(Y_m)` between a chain of theta lifts
-along the `Y_j` and a combination of chains of theta lifts along the `X_j`, proved by unfolding Bessel periods,
-whereas in the literature the seesaw identity is, for two dual pairs `(G₁, H₁)` and `(G₂, H₂)` in one symplectic space
+`Θ_ϑ(𝒫_{g,t}φ) = c·comp_ϑ(Ψ)(φ)` for every ramified source form `φ`. Neither side is asserted to be nonzero. The chain
+identity is an identity of forms on `U(Y_m)` between a chain of theta lifts along the `Y_j` and a combination of
+chains of theta lifts along the `X_j`, proved by unfolding Bessel periods, whereas in the literature the seesaw
+identity is, for two dual pairs `(G₁, H₁)` and `(G₂, H₂)` in one symplectic space
 with `G₂ ⊂ H₁` and `G₁ ⊂ H₂` (a seesaw pair) and Weil representations of the two pairs that agree on `G₁ × G₂`
 (compatible splitting characters), with one theta kernel, the equality of the pairing of a form on `G₂` with the
 restriction to `G₂` of the theta lift to `H₁` of a form on `G₁` and the pairing of that form on `G₁` with the
@@ -1221,7 +1221,14 @@ For an archimedean point `g` of `U(Y_0)`, the *Poincaré map* `𝒫 = 𝒫_{g,t}
 
 **In standard terms.** By 4.2, for every archimedean point `g` and linear form `t`, `𝒫_{g,t}φ` is the orthogonal
 projection to `𝒜(Y_0)` of the Poincaré series along `R_0` of a function on `U(Y_0)(𝔸)` that transforms on the left by
-`ψ_U` under the unipotent radical of `R_0`.
+`ψ_U` under the unipotent radical of `R_0`. Number the string of `Y_0` (2.1, 3.7) as `e_0, …, e_{2ϱ}`, with `e_i` paired
+to `e_{2ϱ−i}` and `e_ϱ = z` of norm `−N`. Then `R_0` is the Bessel subgroup `H` of GanGrossPrasadUnitaryGroups §1.2 (the
+unipotent radical of the stabiliser of the isotropic flag, extended by `U(W)`) for the relevant pair
+`W = X_0 ⊂ V = Y_0`, with `r = ϱ` and the line `L = ⟨z⟩`, framed by `v_j = e_{j−1}`, `v_j^* = e_{2ϱ+1−j}` (`1 ≤ j ≤ ϱ`)
+and `z` (the forms there are linear in the first variable, `h(x, y) = ⟨y, x⟩`); and `ψ_U(u) = ψ(c_Y ȷ·b(u))` for the
+function `b` of that section and the constant `c_Y` of 3.7. So, up to the normalisation of the Haar measure,
+`⟨y, 𝒫_{g,t}φ⟩` is the global Bessel period of GanGrossPrasadUnitaryGroups §4.1 of the cusp form
+`(h, a) ↦ conj y(hg)·t(φ)(a)` on `U(Y_0) × U(X_0)`, for the additive character `x ↦ ψ(−c_Y ȷ x)` of `𝔸_E/E`.
 
 [ShortProof], `New/UpperBound/Objects/PoincareMap.lean` (`New.Data.besselPeriod`, `New.Data.poincareAt`,
 `New.Data.inner_poincareAt`, `New.Data.poincareAt_smul`, `New.Data.integral_mul_poincareAt`,
@@ -1229,7 +1236,7 @@ projection to `𝒜(Y_0)` of the Poincaré series along `R_0` of a function on `
 
 *Needs:* 2.7, 2.8, 3.7; WeilRepresentationsOnBanachSpacesOfData §§8.1, 8.2, 8.5, 8.6 (graded spaces `X ⊕ string` and their Bessel subgroups: a grading of `V` presents its basis as `X` and a string of `s` vectors such that the Gram matrix is `1` on `X` and pairs the string vector `i` only with the string vector `s − 1 − i`, to `1`, or to `−N` for the middle vector, with `N = N̄ ≠ 0`, together with a constant `c = c̄ ≠ 0`; the Bessel subgroup `R` consists of the `g` whose matrix in rational coordinates sends each string vector of grade at least `0` to itself plus string vectors of higher grade; the rational points are cocompact in `R(𝔸)`, so that the Haar measure of `R(𝔸)` is right invariant and gives `[R]` a finite measure; the lattice of a finite point `x` consists of the vectors whose coordinates in the frame of `x` are integral, `Λ_x⁻` is its intersection with `X^⊥` and `Λ_x⁺` its projection to `X^⊥`; `ψ_U(u) = ψ(½ȷ tr(𝔢u))` for the shift `𝔢` of the grading; and the function `𝒲_φ` on `R(𝔸)` of an algebraic form `φ` on `U(I_X)` and a linear form `t` on its values satisfies `𝒲_φ(u·inc_X(a)) = ψ_U(u)·t(ρ(a_∞⁻¹)φ(a_f))` for `u` in the unipotent subgroup and `a ∈ U(I_X)(𝔸)`).
 
-## Layer 3: The seesaw identity
+## Layer 3: The chain identity
 
 The pairing of `Θ_ϑ(𝒫φ)` with a form on `Y_m` is moved down the lower chain by transposing the lifts one at a time;
 each transposed lift is unfolded against the Bessel function of the previous stage. Two steps of unfolding turn a pair of
@@ -1568,8 +1575,8 @@ conclusion holds with `P = P_N`, `π` the principal idele of `π_N`, `β = π_M`
 
 ### 3.12 Evaluated data as admissible combinations of glued translates
 
-*Origin:* particular to this proof: the tensor of the evaluated data of all pairs of the chain is an admissible
-combination of glued vacua with denominators prime to the modulus and bounded size for the trivial twist.
+*Origin:* particular to this proof: the tensor product of the evaluated data of all pairs of the chain is an
+admissible combination of glued vacua with denominators prime to the modulus and bounded size for the trivial twist.
 
 *Method of the formal proof:* the data `Υ_k` moved by points integral away from `q_ϑ` are admissible combinations of
 translates of the vacuum (1.2 (e)); 3.11 evaluates each pair, and 1.2 (b) takes the tensor product.
@@ -1710,10 +1717,13 @@ For every linear form `t` on `V_{μ(X_m)}` there is `C ∈ ℂ` such that for ev
 
 *Needs:* 2.2, 2.12, 2.15; ThetaLiftsForDefiniteUnitaryGroups §1.2; IntegralRepresentationsOfGeneralLinearGroups §2.4 (Schur orthogonality on the compact group `U(n)^Φ`, with Haar measure of mass one, for the conjugate action `ρ(x) = ρ_{κ,e}(x̄)` of the algebraic representation `ρ_{κ,e}` of weight `(κ, e)`, which is the action on the values of forms used here, and not for `ρ_{κ,e}` itself: `∫ ⟨a, ρ(x⁻¹)b⟩·f(ρ(x)c) dx = (dim ρ)⁻¹·⟨a, c⟩·f(b)` for a linear form `f` and the invariant Hermitian form `⟨·, ·⟩`).
 
-### 3.18 The outer integrals of the seesaw
+### 3.18 The outer integrals as cut sums
 
 *Origin:* particular to this proof: the pairing of the image of the Poincaré map under the first `k + 1` lifts with a form
 on `Y_{k+1}` is a constant, independent of the twist and the source form, times a weighted cut sum of unfolded periods.
+Statement (a) is the transposition of the lift and the transposed lift of a datum that is an arrow both ways
+(WeilRepresentationsOnBanachSpacesOfData §7.3 (c)), with the right invariance of the descent from 2.15 (b); 4.1 (b)
+reads it as an instance of the seesaw identity of the literature.
 
 *Method of the formal proof:* lift and descent are transposes; the first step unfolds the Poincaré map (2.19 (b)), the sum
 over `J_M/J_ϑ(Y_0)` being the cut `Ω_0`; each further step unfolds by 3.14 (a) and turns the outer integral into a cut sum
@@ -1735,18 +1745,19 @@ of `Y′`) for all outer variables `(ξ, y)` with `y_0 ∈ J_M` and `y_m = 1`:
 `New.Data.hasLevel_transposedLiftY`, `New.Data.integral_mul_liftY_poincareAt`,
 `New.Data.exists_integral_mul_lowerChainUpTo_eq_cutSum`).
 
-*Needs:* 2.15, 2.19, 3.1, 3.14, 3.15, 3.16.
+*Needs:* 2.15, 2.19, 3.1, 3.14, 3.15, 3.16; WeilRepresentationsOnBanachSpacesOfData §7.3 (transposition of the lifts
+of a datum that is an arrow both ways).
 
-### 3.19 The seesaw tensor
+### 3.19 The cut sum of evaluated data
 
-*Origin:* particular to this proof: the tensor of data for the upper chain that the seesaw produces, its invariance, the
-identity of chains it gives, and its expansion in glued vacua.
+*Origin:* particular to this proof: the tensor of data for the upper chain that the unfolding produces, its
+invariance, the identity (b) that it gives, and its expansion in glued vacua.
 
 *Method of the formal proof:* at the top, 3.14 (b) and 3.17 identify the unfolded period with the pairing of the restricted
 double-lift chain; 3.18 (b) sums it over the cuts, which is linear in the tensor; invariance by the equivariance of the finite
 evaluation (3.8 (c)) and of the cut sum (3.16 (b)); admissibility by 3.12 and 3.16 (c).
 
-Let `ϑ` be a tame character. The *seesaw tensor* is
+Let `ϑ` be a tame character. The *cut sum of evaluated data*, which [ShortProof] calls `New.Data.seesawDatum`, is
 `φ_ϑ := Σ_m(c ↦ ⊗_{i≤ϱ} evaluated datum of pair i at representatives of c)`, a tensor of data for the `ϱ + 1`
 double lifts `X_{2i} → X_{2i+1} → X_{2i+2}`. (a) `φ_ϑ` is jointly invariant for `ϑ`. (b) For `t` and an archimedean point `g` of `U(Y_0)` there is `c_{g,t} ∈ ℂ` with
 `ι_m^ϑ ∘ ⋯ ∘ ι_1^ϑ(𝒫_{g,t}φ) = c_{g,t}·res(C_m(φ_ϑ)φ)` for every tame character `ϑ` and every `φ ∈ 𝒮_X^{ram}`. (c) There is
@@ -1758,7 +1769,7 @@ double lifts `X_{2i} → X_{2i+1} → X_{2i+2}`. (a) `φ_ϑ` is jointly invarian
 
 *Needs:* 2.9, 2.12, 3.8, 3.12, 3.14, 3.16, 3.17, 3.18.
 
-### 3.20 The seesaw identity
+### 3.20 The chain identity
 
 *Origin:* particular to this proof: the `m`-fold lower chain of the image under the Poincaré map of a ramified source form
 is a nonzero constant, the same for all twists, times a composite lift of the source form with a chain datum of the
@@ -1781,10 +1792,16 @@ lifts `ι_j^ϑ`, multiples of theta lifts along `Y_0 → ⋯ → Y_m` (2.15); an
 definite groups `U(X_0), …, U(X_m)`, read on coefficients. So 3.20 says that the composite of the theta lifts along
 the `Y_j` of the projected Poincaré series of `φ` is `c` times the restriction to `U(Y_m)` of a combination of
 composites of theta lifts of `φ` along the `X_j`, with one `c` for all twists and a chain datum controlled as stated.
-It is not the seesaw identity of the literature: 4.1 states the two steps of its proof that are instances of that
-identity, the joining of two lifts in 3.14 (b), for Weil representations of the seesaw pair that differ from those of
-the two lifts by a character of a determinant, and the adjointness of 3.18 (a), and this roadmap does not derive 3.20
-from that identity.
+[ShortProof] calls 3.20 the seesaw identity (`New.Data.seesaw_identity`); it is not the seesaw identity of the
+literature: 4.1 states the two steps of its proof that are instances of that identity, the joining of two lifts in
+3.14 (b), for Weil representations of the seesaw pair that differ from those of the two lifts by a character of a
+determinant, and the adjointness of 3.18 (a), and this roadmap does not derive 3.20 from that identity. Nor does 3.20
+follow from the transfer of Bessel and Fourier–Jacobi periods under theta lifts (SeesawForThetaChains §§6.2a–6.2d):
+along the chain, that transfer gives Schwartz–Bruhat functions for the pairs of the definite parts (with the middle
+line at the even stages), one for each value of the outer variables, but not that their integral over the outer
+variables is a finite combination of glued translates of the vacuum with the support, the denominators and the size of
+a chain datum; and the divisibility and the size of the composite lift are proved for chain data
+(CompositeThetaLiftsAndShortForms §4.9 (d), §5.4 (b), (c)).
 
 [ShortProof], `New/UpperBound/Seesaw/SeesawIdentity.lean` (`New.Data.seesaw_identity`).
 
@@ -1793,8 +1810,8 @@ from that identity.
 ## Layer 4: Comparison with the standard theory
 
 The route states its results on objects of its own: a Poincaré map defined as the Riesz representative of a Bessel
-period, lifts between definite spaces whose kernels are jet matrices, and an identity between two chains of lifts that
-it calls the seesaw identity (3.20). This layer relates them to the standard objects. 4.1 states which steps of the
+period, lifts between definite spaces whose kernels are jet matrices, and an identity between two chains of lifts, the
+chain identity (3.20). This layer relates them to the standard objects. 4.1 states which steps of the
 proof of 3.20 are instances of the seesaw identity of the literature, for which seesaw pairs, and which steps are of
 another kind; 4.2 states the Poincaré map as the orthogonal projection of a Poincaré series along a Bessel subgroup;
 4.3 states the lifts between the `X_j` as theta lifts with the Fock vectors of Schur coefficient polynomials. It rests
@@ -1806,9 +1823,9 @@ WeilRepresentationsOnBanachSpacesOfData §§10.2, 10.4, 10.7, 10.9; the block ru
 completed Fock space of an oscillator pair into discrete series, in HolomorphicDiscreteSeriesOfUnitaryGroups §8.2 (a)
 and §9.9. The route does not use this layer.
 
-### 4.1 The seesaw identity of 3.20 and the seesaw identity of the literature
+### 4.1 The chain identity and the seesaw identity of the literature
 
-*Origin:* this roadmap's own formulation: the comparison of 3.20, which this roadmap calls the seesaw identity, with
+*Origin:* this roadmap's own formulation: the comparison of the chain identity (3.20) with
 the seesaw identity of the literature (MetaplecticAutomorphicForms §6.15 (Global see-saw and spectral projection));
 (a) is the step of 3.14 (b) that joins two lifts, which [ShortProof] proves without reference to a seesaw pair.
 
@@ -1820,9 +1837,22 @@ invariant under the rational points of their groups (WeilRepresentationsOnBanach
 so Fubini's theorem applies. Integrating first over `[U(X)]` gives `z_⋆·L_f𝔵(r)·θ(ω_{b_{X′},b_{X″}}(r, k)f′)`, a
 continuous function of `r` invariant under `U(X′)(F)`, and then over `[U(X′)]` gives `z_⋆·L_{f′}(L_f𝔵)(k)`;
 integrating against `𝔶`, over `[U(X″)]` before `[U(X′)]`, gives the second identity. The reading as a seesaw identity
-follows from §6.15 (a), (c) and the characters computed after (a). (b) Both sides of 3.18 (a) are `[K° : J_ϑ(Y_j)]`
-times the integral of `θ(ω(g, h)Φ_j^ϑ)·f(g)·z(h)` over `[U(Y_j)] × [U(Y_{j+1})]`
-(WeilRepresentationsOnBanachSpacesOfData §6.4 (c)), the two sides of the seesaw identity of the stated pair. (c) In
+follows from §6.15 (a), (c) and the characters computed after (a). (b) The first sentence is 3.18 (a). With the
+definition of a seesaw identity given below, it is the seesaw identity of the stated pair on the space of data: the
+integral of `θ(ω(g, h)Φ_j^ϑ)·f(g)·z(h)` converges absolutely on `[U(Y_j)] × [U(Y_{j+1})]`, the forms `f` and `z` being
+rapidly decreasing (2.15 (a); WeilRepresentationsOnBanachSpacesOfData §6.4 (d), with the identity map of
+`U(Y_{j+1})(𝔸)` and the weight `1`). On Schwartz–Bruhat functions: `Φ_j^ϑ = v_{H_j} ⊗ Υ_{j+1}` is the Fock vector of a
+polynomial tensored with a datum modulo the product of the level places, which is prime to its conjugate (2.6); so,
+for a rational Lagrangian decomposition `𝒳 ⊕ 𝒴` of the symplectic space of `Hom(Y_j, Y_{j+1})`, it is the image of a
+Schwartz–Bruhat function `φ_j` on `𝒳(𝔸)` (WeilRepresentationsOnBanachSpacesOfData §10.4 (b)). As both ranks are
+positive, `θ(ω(g, h)Φ_j^ϑ) = 𝔠·θ(g, h; φ_j)` for all `g`, `h`, with `|𝔠| = 1` (§§10.6 (b), 10.7 (e) there), where
+`θ(g, h; φ_j)` is the theta kernel of MetaplecticAutomorphicForms §5.1 for the global Weil representation of the pair
+with the splitting characters `x ↦ a(x/x̄)·υ(x)^{−rank Y_j}` and `x ↦ b(x/x̄)·υ(x)^{−rank Y_{j+1}}`, `a` and `b` being
+the characters of 2.15 (§10.7 (b) there). So the two sides of 3.18 (a) are `[K° : J_ϑ(Y_j)]·𝔠` times the two iterated
+integrals of `θ(g, h; φ_j)·f(g)·z(h)`. These are the theta pairings that MetaplecticAutomorphicForms §6.15 equates,
+for this seesaw pair with one Weil representation for both dual pairs and for the functions `conj f` and `conj z` (the
+global theta lift of MetaplecticAutomorphicForms §5.6 integrates the kernel against the conjugate of its argument).
+Both sides are linear in each of the Haar measures of the two groups, so their normalisation does not enter. (c) In
 3.14 (b), the double theta integral of 3.13 carries the datum `Z(sh·(f ⋆ f′))` on `Hom(X′, X⁻ ⊕ X″)`, whose finite
 part is a sum of joins of finite data (3.8 (b); WeilRepresentationsOnBanachSpacesOfData §6.15 (d)) and whose Fock
 vector is a limit of polynomial vectors (WeilRepresentationsOnBanachSpacesOfData §2.2 (d)). A polynomial in the
@@ -1836,8 +1866,11 @@ of the product (§2.1 (d)). For the data `v_{P^♭·Q} ⊗ (Φ ⋆ Φ′)`, (a) 
 applied to each of the two lifts, turn that integral into a coefficient of the composite of the two lifts between
 definite spaces, at a linear form that depends linearly on the polynomial. The integral is continuous in the Fock
 vector, and the functions that are coefficients of the composite form a finite-dimensional, hence closed, space; so
-the same holds for every Fock vector, and by linearity for every datum of the finite part. The other steps are read
-off the statements and methods of the sections named.
+the same holds for every Fock vector, and by linearity for every datum of the finite part. For the last pair, every
+grade of `Y_{m−2}` and of `Y_{m−1}` is `0`, so the constant term of WeilRepresentationsOnBanachSpacesOfData §8.7 (b)
+has no entry of positive degree and is the value of the theta functional, and the Bessel group of `Y_{m−2}` fixes its
+one string vector `z`; 3.8 (b) gives no plane for `s = 1`. The other steps are read off the statements and methods of
+the sections named.
 
 Let `X`, `X′`, `X″` be standard definite spaces over `E` and `X⁻` the space `X` with its form negated, so that
 `U(X⁻) = U(X)`. Let `a`, `b` be automorphic characters of `U(1)`, `a_X`, `a_{X′}`, `b_{X′}`, `b_{X″}` their rank
@@ -1895,31 +1928,41 @@ characters of WeilRepresentationsOnBanachSpacesOfData §10.7 (b), and their thet
 of the theta kernels of these (§10.7 (e)); a twist by a character of a determinant is a change of splitting character
 (MetaplecticAutomorphicForms §3.3 (Unitary dual-pair splittings)).
 
-(b) *The degenerate seesaw.* For `j < m`, the identity of 3.18 (a) is the seesaw identity of the seesaw pair formed by
-the dual pair `(U(Y_j), U(Y_{j+1}))` in `Hom(Y_j, Y_{j+1})` and the same pair with its members exchanged
-(`G₁ = H₂ = U(Y_j)`, `G₂ = H₁ = U(Y_{j+1})`), with the Weil representation of 2.15 for both and the datum `Φ_j^ϑ`: it
-is the adjointness of the lift `ι_{j+1}^ϑ` and its transposed lift.
+(b) *Adjointness.* For `j < m`, the identity of 3.18 (a) is the adjointness of the lift `ι_{j+1}^ϑ` and its transposed
+lift. It is the seesaw identity of the seesaw pair formed by the dual pair `(U(Y_j), U(Y_{j+1}))` in
+`Hom(Y_j, Y_{j+1})` and the same pair with its members exchanged (`G₁ = H₂ = U(Y_j)`, `G₂ = H₁ = U(Y_{j+1})`), with
+the Weil representation of 2.15 for both and the datum `Φ_j^ϑ`; for the Schwartz–Bruhat function of which `Φ_j^ϑ` is
+the image, it is an instance of MetaplecticAutomorphicForms §6.15.
 
 (c) *The seesaw in the proof of 3.20.* In the proof of 3.20, (a) is the step of 3.14 (b) at each pair of lifts
 `Y_{2i} → Y_{2i+1} → Y_{2i+2}`, in which the double theta integral of 3.13 over `[U(X)]` and `[U(X′)]`, against the
 joint Weil operator, becomes a coefficient of the composite of the two lifts `X_{2i} → X_{2i+1} → X_{2i+2}`; and (b)
-is 3.18 (a) at each lift. The other steps are of another kind and are not stated here as seesaw identities: they are
-the unfolding of the Bessel periods of theta lifts along the Bessel subgroups (2.19 (b), 3.13, 3.14 (a), through
-WeilRepresentationsOnBanachSpacesOfData §8.8, adapted from Wang (2025), Theorem 4.5), the finite evaluation of the
-data along an isotropic frame (3.8, 3.11, 3.12), the sums over cuts (3.1, 3.16, 3.18 (b)) and Schur orthogonality at
-the top of the chain (3.17), with the lattice statements of 3.2 to 3.7 and 3.15 that these use. This roadmap does not
-derive 3.20 from the seesaw identity of the literature.
+is 3.18 (a) at each lift. For the last pair (`i = ϱ`, strings of lengths `1`, `0`, `0`) there is no unfolding: the
+Bessel subgroups of `Y_{m−2}` and `Y_{m−1}` are `inc_X(U(X_{m−2}))` and `U(Y_{m−1})`, both string maps are `0`, the
+constant terms at them are the theta kernels themselves and the splitting of 3.8 (b) has no plane, so that 3.13 is the
+factorisation of the theta kernel of the pair `(Y_{m−1}, Y_{m−2}⁻ ⊕ Y_m)` on a join
+(WeilRepresentationsOnBanachSpacesOfData §6.15 (a), (c)), carried to `X_{m−2}⁻ ⊕ X_m` by the isometry `i` of the pair
+(compare the seesaw of kernels of SeesawForThetaChains §6.3 (a)). The other steps are of another kind and are not
+stated here as seesaw identities: they are the unfolding of the Bessel periods of theta lifts along the Bessel
+subgroups (2.19 (b), 3.13 for the middle pairs, 3.14 (a), through WeilRepresentationsOnBanachSpacesOfData §8.8,
+adapted from Wang (2025), Theorem 4.5), the finite evaluation of the data along an isotropic frame (3.8, 3.11, 3.12),
+the sums over cuts (3.1, 3.16, 3.18 (b)) and Schur orthogonality at the top of the chain (3.17), with the lattice
+statements of 3.2 to 3.7 and 3.15 that these use. This roadmap does not derive 3.20 from the seesaw identity of the
+literature.
 
-*Needs:* 2.15, 2.19, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.11, 3.12, 3.13, 3.14, 3.15, 3.16, 3.17, 3.18, 3.20,
-4.3; WeilRepresentationsOnBanachSpacesOfData §2.1 (the Fock vector of a product of polynomials in two blocks of
+*Needs:* 2.6, 2.15, 2.19, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.11, 3.12, 3.13, 3.14, 3.15, 3.16, 3.17, 3.18,
+3.20, 4.3; WeilRepresentationsOnBanachSpacesOfData §2.1 (the Fock vector of a product of polynomials in two blocks of
 variables), §2.2 (density of the polynomial vectors in the Fock space), §3.8 (products of data and real insertion),
-§6.2 (continuity and invariance under rational points of the theta kernels of a pair), §6.4 (adjointness of a lift and
-its transposed lift), §6.8 (the flip of a pair: its Weil action and its effect on polynomial vectors), §6.15 (two
-edges joined into one datum: the constant `z_⋆`, the joint Weil operator `ω₃`, and the finite parts of joins), §8.8
-(one step of the seesaw unfolding), §10.4 (data that are images of Schwartz–Bruhat functions), §10.7 (the Weil
-representation of a pair and the standard splittings); AdelicUnitaryGroupsAndAlgebraicModularForms §1.1 (quotient
-integrals; compact quotients have finite volume), §4.4 (definite quotients are compact); MetaplecticAutomorphicForms
-§3.3 (Unitary dual-pair splittings), §3.8 (Local see-saw identity), §6.15 (Global see-saw and spectral projection).
+§6.2 (continuity and invariance under rational points of the theta kernels of a pair), §6.4 (growth of theta kernels:
+integrability against rapidly decreasing functions, and continuity of theta integrals in the datum), §6.8 (the flip of
+a pair: its Weil action and its effect on polynomial vectors), §6.15 (two edges joined into one datum: the constant
+`z_⋆`, the joint Weil operator `ω₃`, and the finite parts of joins), §8.7 (constant terms along maps of positive
+degree), §8.8 (one step of the unfolding over a Bessel group), §10.4 (data that are images of Schwartz–Bruhat
+functions), §10.6 (theta functionals and the theta distribution), §10.7 (the Weil representation of a pair and the
+standard splittings); AdelicUnitaryGroupsAndAlgebraicModularForms §1.1 (quotient measures; compact quotients have
+finite volume), §4.4 (definite quotients are compact); MetaplecticAutomorphicForms §3.3 (Unitary dual-pair
+splittings), §3.8 (Local see-saw identity), §5.1 (Theta kernel), §5.6 (Global theta lift), §6.15 (Global see-saw and
+spectral projection).
 
 ### 4.2 The Poincaré map as the projection of a Poincaré series
 
@@ -1987,7 +2030,7 @@ measurable function `y` on `G` left invariant under `Γ_{Y_0}`,
 along `R_0` of `𝔣_φ`. In particular `Poin(𝔣_φ) = 𝒫_{g,t}φ` whenever `Poin(𝔣_φ)` agrees almost everywhere with a form
 in `𝒜(Y_0)`.
 
-*Needs:* 2.7, 2.19, 3.7; AdelicUnitaryGroupsAndAlgebraicModularForms §1.1 (quotient integrals by cutoffs and moving
+*Needs:* 2.7, 2.19, 3.7; AdelicUnitaryGroupsAndAlgebraicModularForms §1.1 (quotient measures, cutoffs and moving
 the quotient), §1.3 (orbit unfolding), §3.2 (the rational points are discrete), §4.3 (finite volume), §4.4 (definite
 quotients are compact), §5.1 (right convolution, idempotent and cusp kernels, forms of a type);
 WeilRepresentationsOnBanachSpacesOfData §8.5 (cocompactness of the rational Bessel group, unimodularity of `R(𝔸)` and
@@ -2054,7 +2097,7 @@ DivisibilityOfThetaDerivatives §4.2 (the jet scale, which is nonzero).
   chain data, the glued datum at `N` and the lifts above `N` (2.11 to 2.14).
 - OneSidedPrimeSumBoundsAndAdmissibleData §§5.1–5.4 use the gauge of a vector of a Weyl module (1.1), the spaces (2.1),
   `𝖦` and `e₀` (2.5), the target forms (2.7), source forms (2.8), trivial stabilisers at free levels (2.10), the lower
-  chain (2.15), the Poincaré map (2.19) and the seesaw identity (3.20).
+  chain (2.15), the Poincaré map (2.19) and the chain identity (3.20).
 - SecondMomentsOfPoincareSeries uses the spaces, the grids and the target parameter (2.1, 2.4), `e₀`, good forms and
   target forms (2.5, 2.7), source forms (2.8), free levels (2.10) and the Poincaré map (2.19).
 - DeterminantsOfThetaLiftChains and CongruencesOfTwistedThetaLifts use the spaces and grids (2.1, 2.4), labels and `e₀`
@@ -2073,8 +2116,8 @@ DivisibilityOfThetaDerivatives §4.2 (the jet scale, which is nonzero).
 - The objects of the chain: the spaces `X_j`, `Y_j`, `W_j`, `V_j`, their weights and grids, labels and the good
   idempotent, levels, good forms and target forms, source forms and ramified source forms, the lifts and chain data,
   the composite lift, the lower chain, descent pairs and the Poincaré map (Layer 2).
-- The seesaw identity and the unfolding that proves it (Layer 3).
-- The relation of the seesaw identity of 3.20 to the seesaw identity of the literature, the Poincaré map as the
+- The chain identity and the unfolding that proves it (Layer 3).
+- The relation of the chain identity of 3.20 to the seesaw identity of the literature, the Poincaré map as the
   projection of a Poincaré series, and the lifts between definite spaces as theta lifts (Layer 4).
 
 ### Not owned here
@@ -2127,7 +2170,8 @@ ThetaLiftsForDefiniteUnitaryGroups §1.2 (algebraic forms on a definite group an
 kernel as a Fock pairing); FiniteReductiveGroups §5.7 (the characters and the central idempotent of a label);
 HermitianFormsAndLattices §4.9, §5.2 (lattices and the orders of finite stabilisers);
 IntegralWeylModulesOfGeneralLinearGroups §1.1 (integral branching); MetaplecticAutomorphicForms §3.3 (Unitary
-dual-pair splittings), §3.8 (Local see-saw identity), §6.15 (Global see-saw and spectral projection).
+dual-pair splittings), §3.8 (Local see-saw identity), §5.1 (Theta kernel), §5.6 (Global theta lift), §6.15 (Global
+see-saw and spectral projection).
 
 ## References
 

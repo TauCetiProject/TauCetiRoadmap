@@ -869,7 +869,7 @@ at `ℓ`*, whose irreducibility premise for `n ≥ 2` is proved by ModularityAnd
 *Route.* AutomorphicGaloisRepresentationsPartII AG2.6 *Full polarized local–global compatibility at `ℓ`* with
 ModularityAndLanglandsExtensions §2.43: `N = 0` in `rec^T(π_w)` gives `N = 0` in `WD(D_pst(r|_{G_{E_w}}))`, so `r|_{G_{E_w}}`, de Rham
 (AutomorphicGaloisRepresentationsPartII AG2.6 *Polarized admissibility at the coefficient prime*) and hence potentially semistable
-(NoncommutativeAndEquivariantIwasawa §F.6), is potentially crystalline. Steps (0)–(8) are an alternative route that does not use
+(NoncommutativeAndEquivariantIwasawa §F.6.3), is potentially crystalline. Steps (0)–(8) are an alternative route that does not use
 that irreducibility input.
 (0) The equivalence in the hypothesis: an irreducible `Ind_{W_{E_{w,d}}}^{W_{E_w}}η` with `E_{w,d}/E_w` unramified
 restricts to `W_{E_{w,N}}`, `d ∣ N`, as the sum of the conjugates of `η|_{W_{E_{w,N}}}` (Mackey); conversely, if an irreducible
@@ -923,7 +923,7 @@ irreducible `ι⁻¹Ind ξ` of the same dimension.
 *Needs:* AutomorphicGaloisRepresentationsPartII AG2.6 *Full polarized local–global compatibility at `ℓ`*; ModularityAndLanglandsExtensions §2.43;
 AutomorphicGaloisRepresentationsPartII AG2.2 *Twisting an essentially self-dual form into unitary type*, *Attachment under cuspidal solvable base
 change*; AutomorphicGaloisRepresentationsPartII AG2.3 *The automorphic S-general extension family*; AutomorphicGaloisRepresentationsPartII AG2.6 *Polarized admissibility at the coefficient prime*; AutomorphicGaloisRepresentationsPartII AG2.0 *The `l`-adic character `r_{l,ι}(χ)`*;
-PadicHodgeTheory §5.3 (`WD(D_pst)` and restriction); NoncommutativeAndEquivariantIwasawa §F.6
+PadicHodgeTheory §5.3 (`WD(D_pst)` and restriction); NoncommutativeAndEquivariantIwasawa §F.6.3
 (stage 3: a de Rham representation is potentially semistable); ArithmeticGaloisDuality §R02.4.6 (Grunwald–Wang);
 EndoscopicTransferAndUnitaryTraceComparison §6.24, EndoscopicTransferAndUnitaryTraceComparison §10.20; LocalFactorsOfTwistsAndTypes §6.3;
 SmoothRepresentationsOfLocalGroups SR.5.2 (*modular-generic-segments*); ArithmeticGaloisRepresentations §§2.4–2.6;
@@ -967,7 +967,7 @@ For `n = 2` and `π_w` a depth-zero supercuspidal representation with `θ` of or
 
 ### Dependencies
 
-Layer 14 (14.1); AutomorphicGaloisRepresentationsPartII AG2.0, AG2.2, AG2.3, AG2.6; ModularityAndLanglandsExtensions §2.43; PadicHodgeTheory §5.3; NoncommutativeAndEquivariantIwasawa §F.6; ArithmeticGaloisDuality §R02.4.6; EndoscopicTransferAndUnitaryTraceComparison §§6.24, 10.20; LocalFactorsOfTwistsAndTypes §6.3; SmoothRepresentationsOfLocalGroups SR.5.2; ArithmeticGaloisRepresentations §§2.4–2.6; InductionRestriction Layers 3 and 5.
+Layer 14 (14.1); AutomorphicGaloisRepresentationsPartII AG2.0, AG2.2, AG2.3, AG2.6; ModularityAndLanglandsExtensions §2.43; PadicHodgeTheory §5.3; NoncommutativeAndEquivariantIwasawa §F.6.3; ArithmeticGaloisDuality §R02.4.6; EndoscopicTransferAndUnitaryTraceComparison §§6.24, 10.20; LocalFactorsOfTwistsAndTypes §6.3; SmoothRepresentationsOfLocalGroups SR.5.2; ArithmeticGaloisRepresentations §§2.4–2.6; InductionRestriction Layers 3 and 5.
 
 ## Layer 16: Galois representations of definite unitary groups
 
@@ -1162,7 +1162,7 @@ Layer 9: local reciprocity and the Weil group, norm compatibility of the local A
 
 ### From TauCetiRoadmap.NoncommutativeAndEquivariantIwasawa
 
-§F.6, stage 3: a de Rham representation of the absolute Galois group of a finite extension of `ℚ_p` is potentially semistable.
+§F.6.3: a de Rham representation of the absolute Galois group of a finite extension of `ℚ_p` is potentially semistable.
 
 ### From TauCetiRoadmap.ArithmeticGaloisDuality
 
