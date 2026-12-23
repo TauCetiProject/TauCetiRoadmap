@@ -2015,126 +2015,6 @@ kind = "strengthened"
 note = "The source of the 2d-2 critical-point count in the route moved from FatouComponents 0.1 to a Tau Ceti theorem added to Needs."
 
 [[section]]
-key = "QuasiregularMaps.1.1"
-from_fp = "ed3bda263060"
-to_fp = "997840b0339b"
-fp_rule = 1
-kind = "editorial"
-note = "An In Tau Ceti line names LinearMap.minimalStretch, and Suggested.lean drops its own declaration of it; Layer 1 Dependencies changed only the source of J(A), which 1.1 does not use; statement and Needs unchanged."
-
-[[section]]
-key = "QuasiregularMaps.1.2"
-from_fp = "0692178166c0"
-to_fp = "a884c830ee67"
-fp_rule = 1
-kind = "strengthened"
-note = "J(A) and its Needs move from SobolevMapsBetweenManifolds 6.1 to Tau Ceti Orientation.orientedJacobian lemmas (supplier replaced); an In Tau Ceti line names the two distortions."
-
-[[section]]
-key = "QuasiregularMaps.1.3"
-from_fp = "e1671bd33fc0"
-to_fp = "dd95d13bb96b"
-fp_rule = 1
-kind = "strengthened"
-note = "Needs: SobolevMapsBetweenManifolds 6.1 replaced by Tau Ceti Orientation.abs_orientedJacobian; J(A) now Tau Ceti's."
-
-[[section]]
-key = "QuasiregularMaps.1.4"
-from_fp = "5d3698871faa"
-to_fp = "b62b4a2ee7cf"
-fp_rule = 1
-kind = "strengthened"
-note = "q_S is defined through J(A), whose supplier the layer Dependencies changed from SobolevMaps 6.1 to Tau Ceti orientedJacobian."
-
-[[section]]
-key = "QuasiregularMaps.1.5"
-from_fp = "af3d36e6643f"
-to_fp = "475a67a79ac3"
-fp_rule = 1
-kind = "strengthened"
-note = "Needs: SobolevMapsBetweenManifolds 6.1 replaced by Tau Ceti Orientation.orientedJacobian_self; J(A) now Tau Ceti's; an In Tau Ceti line names the planar formula."
-
-[[section]]
-key = "QuasiregularMaps.2.25"
-from_fp = "c76fcafe7b46"
-to_fp = "6bcb960879bb"
-fp_rule = 1
-kind = "strengthened"
-note = "The (2.25) inequalities use q_O, q_I built on J(A), whose supplier the layer Dependencies changed to Tau Ceti orientedJacobian."
-
-[[section]]
-key = "QuasiregularMaps.2.7"
-from_fp = "d0fc501bcb77"
-to_fp = "afc437dc905d"
-fp_rule = 1
-kind = "editorial"
-note = "Needs gains SobolevMapsBetweenManifolds 3.1; no supplier removed; statements unchanged."
-
-[[section]]
-key = "QuasiregularMaps.2.9"
-from_fp = "7e2b80839041"
-to_fp = "b8f24d007987"
-fp_rule = 1
-kind = "editorial"
-note = "An In Tau Ceti line names TauCeti.IsQuasiregularOn, and Suggested.lean drops its own declaration of it; README statement and Needs unchanged."
-
-[[section]]
-key = "QuasiregularMaps.3.2"
-from_fp = "2c20e39e6823"
-to_fp = "25598115e0c7"
-fp_rule = 1
-kind = "editorial"
-note = "An In Tau Ceti line names the two Tau Ceti theorems, and Suggested.lean drops its own declarations of them and of IsQuasiregularOn; README statements and Needs unchanged."
-
-[[section]]
-key = "QuasiregularMaps.4.1"
-from_fp = "a0c1a757a5f7"
-to_fp = "6ed6f81509a0"
-fp_rule = 1
-kind = "editorial"
-note = "The route's citation of HeikkilaPankka2025 gains the locator (1.1) and says the comparison is applied to the definition; statements and Needs unchanged."
-
-[[section]]
-key = "QuasiregularMaps.4.2"
-from_fp = "6a75a821b653"
-to_fp = "8426b903fc80"
-fp_rule = 1
-kind = "editorial"
-note = "The route's citation of HeikkilaPankka2025 gains the locator (1.1) and says the sign law is applied to the definition; statements and Needs unchanged."
-
-[[section]]
-key = "QuasiregularMaps.5.1"
-from_fp = "447adffb56cd"
-to_fp = "b310b6220e5a"
-fp_rule = 1
-kind = "editorial"
-note = "An In Tau Ceti line names TauCeti.formalDeriv, TauCeti.IsACLOn and TauCeti.IsACLpOn, and Suggested.lean drops its own declarations of the three; README statements unchanged."
-
-[[section]]
-key = "QuasiregularMaps.5.2"
-from_fp = "368d485302d4"
-to_fp = "5912befc58e5"
-fp_rule = 1
-kind = "editorial"
-note = "The two results carry their Tau Ceti names (an In Tau Ceti line, and TauCeti.HasWeakFDerivOn.ae_hasLineDerivAt in the text), and Suggested.lean drops its own declarations of them; README statements unchanged."
-
-[[section]]
-key = "QuasiregularMaps.5.3"
-from_fp = "5a1c5183099b"
-to_fp = "14b4c395f9d1"
-fp_rule = 1
-kind = "editorial"
-note = "Suggested.lean states the theorem with Tau Ceti's IsACLpOn in place of the roadmap's own declaration of the predicate (arguments reordered); the README text is unchanged."
-
-[[section]]
-key = "QuasiregularMaps.Layer1"
-from_fp = "8ddbd60e7d62"
-to_fp = "df06fe18710b"
-fp_rule = 1
-kind = "strengthened"
-note = "Layer Dependencies: J(A) now from Tau Ceti Orientation.orientedJacobian instead of SobolevMapsBetweenManifolds 6.1 (supplier replaced)."
-
-[[section]]
 key = "ThompsonGroupF.1.1"
 from_fp = "d5ff481212e6"
 to_fp = "cb0e17276881"
@@ -2517,3 +2397,131 @@ to_fp = "dc7af0b3c1eb"
 fp_rule = 1
 kind = "editorial"
 note = "Opening edits only: ZF axioms called weak forms (was Kunen's formulation) and Tau Ceti's IsDeltaZero described as including bottom; same definitions."
+
+[[section]]
+key = "QuasiregularMaps.1.1"
+from_fp = "ed3bda263060"
+to_fp = "7577a88e93ab"
+fp_rule = 1
+kind = "editorial"
+note = "An In Tau Ceti line names LinearMap.minimalStretch, and Suggested.lean drops its own declaration of it; Layer 1 Dependencies changed only the source of J(A), which 1.1 does not use; statement and Needs unchanged."
+
+[[section]]
+key = "QuasiregularMaps.1.2"
+from_fp = "0692178166c0"
+to_fp = "ea3016d016ba"
+fp_rule = 1
+kind = "strengthened"
+note = "J(A) and its Needs move from SobolevMapsBetweenManifolds 6.1 to Tau Ceti Orientation.orientedJacobian lemmas (supplier replaced); an In Tau Ceti line names the two distortions."
+
+[[section]]
+key = "QuasiregularMaps.1.3"
+from_fp = "e1671bd33fc0"
+to_fp = "8912f09c7c19"
+fp_rule = 1
+kind = "strengthened"
+note = "Needs: SobolevMapsBetweenManifolds 6.1 replaced by Tau Ceti Orientation.abs_orientedJacobian; J(A) now Tau Ceti's."
+
+[[section]]
+key = "QuasiregularMaps.1.4"
+from_fp = "5d3698871faa"
+to_fp = "a787fed8b129"
+fp_rule = 1
+kind = "strengthened"
+note = "q_S is defined through J(A), whose supplier the layer Dependencies changed from SobolevMaps 6.1 to Tau Ceti orientedJacobian."
+
+[[section]]
+key = "QuasiregularMaps.1.5"
+from_fp = "af3d36e6643f"
+to_fp = "76895045a486"
+fp_rule = 1
+kind = "strengthened"
+note = "Needs: SobolevMapsBetweenManifolds 6.1 replaced by Tau Ceti Orientation.orientedJacobian_self; J(A) now Tau Ceti's; an In Tau Ceti line names the planar formula."
+
+[[section]]
+key = "QuasiregularMaps.2.25"
+from_fp = "c76fcafe7b46"
+to_fp = "40ae302347d1"
+fp_rule = 1
+kind = "strengthened"
+note = "The (2.25) inequalities use q_O, q_I built on J(A), whose supplier the layer Dependencies changed to Tau Ceti orientedJacobian."
+
+[[section]]
+key = "QuasiregularMaps.2.7"
+from_fp = "d0fc501bcb77"
+to_fp = "c17d29d2a334"
+fp_rule = 1
+kind = "editorial"
+note = "Needs gains SobolevMapsBetweenManifolds 3.1; no supplier removed; statements unchanged."
+
+[[section]]
+key = "QuasiregularMaps.2.9"
+from_fp = "7e2b80839041"
+to_fp = "001e7d8fa7ae"
+fp_rule = 1
+kind = "editorial"
+note = "An In Tau Ceti line names TauCeti.IsQuasiregularOn, and Suggested.lean drops its own declaration of it; README statement and Needs unchanged."
+
+[[section]]
+key = "QuasiregularMaps.3.2"
+from_fp = "2c20e39e6823"
+to_fp = "2ccb3cdfe622"
+fp_rule = 1
+kind = "editorial"
+note = "An In Tau Ceti line names the two Tau Ceti theorems, and Suggested.lean drops its own declarations of them and of IsQuasiregularOn; README statements and Needs unchanged."
+
+[[section]]
+key = "QuasiregularMaps.4.1"
+from_fp = "a0c1a757a5f7"
+to_fp = "826d96fde4b6"
+fp_rule = 1
+kind = "editorial"
+note = "The route's citation of HeikkilaPankka2025 gains the locator (1.1) and says the comparison is applied to the definition; statements and Needs unchanged."
+
+[[section]]
+key = "QuasiregularMaps.4.2"
+from_fp = "6a75a821b653"
+to_fp = "d5441cfab786"
+fp_rule = 1
+kind = "editorial"
+note = "The route's citation of HeikkilaPankka2025 gains the locator (1.1) and says the sign law is applied to the definition; statements and Needs unchanged."
+
+[[section]]
+key = "QuasiregularMaps.5.1"
+from_fp = "447adffb56cd"
+to_fp = "41891a2427ae"
+fp_rule = 1
+kind = "editorial"
+note = "An In Tau Ceti line names TauCeti.formalDeriv, TauCeti.IsACLOn and TauCeti.IsACLpOn, and Suggested.lean drops its own declarations of the three; README statements unchanged."
+
+[[section]]
+key = "QuasiregularMaps.5.2"
+from_fp = "368d485302d4"
+to_fp = "02004c97d044"
+fp_rule = 1
+kind = "editorial"
+note = "The two results carry their Tau Ceti names (an In Tau Ceti line, and TauCeti.HasWeakFDerivOn.ae_hasLineDerivAt in the text), and Suggested.lean drops its own declarations of them; README statements unchanged."
+
+[[section]]
+key = "QuasiregularMaps.5.3"
+from_fp = "5a1c5183099b"
+to_fp = "de72be36e119"
+fp_rule = 1
+kind = "editorial"
+note = "Suggested.lean states the theorem with Tau Ceti's IsACLpOn in place of the roadmap's own declaration of the predicate (arguments reordered); the README text is unchanged."
+
+[[section]]
+key = "QuasiregularMaps.Layer1"
+from_fp = "8ddbd60e7d62"
+to_fp = "7934eb79a892"
+fp_rule = 1
+kind = "strengthened"
+note = "Layer Dependencies: J(A) now from Tau Ceti Orientation.orientedJacobian instead of SobolevMapsBetweenManifolds 6.1 (supplier replaced)."
+
+[[roadmap]]
+roadmap = "QuasiregularMaps"
+kind = "editorial"
+fp_rule = 1
+sections = 35
+digest = "954f6bd4f6bc7b9f41fbe1414e87094816d267c021476c343e2d5c1ac8672d54"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
