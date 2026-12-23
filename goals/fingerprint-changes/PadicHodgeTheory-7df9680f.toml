@@ -1,6 +1,48 @@
 [[section]]
+key = "PadicHodgeTheory.Layer0"
+from_fp = "582d5d98531b"
+to_fp = "60d3d5ad0a5c"
+fp_rule = 1
+kind = "editorial"
+
+[[section]]
+key = "PadicHodgeTheory.0.1"
+from_fp = "6050681e1bd3"
+to_fp = "58d511483d01"
+fp_rule = 1
+kind = "editorial"
+
+[[section]]
+key = "PadicHodgeTheory.0.2"
+from_fp = "3988654fe5e9"
+to_fp = "92220624fbd3"
+fp_rule = 1
+kind = "editorial"
+
+[[section]]
+key = "PadicHodgeTheory.0.3"
+from_fp = "cd361dfa887c"
+to_fp = "aac7fee95289"
+fp_rule = 1
+kind = "editorial"
+
+[[section]]
+key = "PadicHodgeTheory.0.4"
+from_fp = "48881bb6ff3b"
+to_fp = "947d7bd50926"
+fp_rule = 1
+kind = "editorial"
+
+[[section]]
 key = "PadicHodgeTheory.0.5"
 from_fp = "cda61fba36aa"
-to_fp = "c6d69e8be2b4"
+to_fp = "472c208b0f69"
 fp_rule = 1
 kind = "strengthened"
+
+[[section]]
+key = "PadicHodgeTheory.0.6"
+from_fp = "1c888c7f9870"
+to_fp = "80937093539c"
+fp_rule = 1
+kind = "editorial"

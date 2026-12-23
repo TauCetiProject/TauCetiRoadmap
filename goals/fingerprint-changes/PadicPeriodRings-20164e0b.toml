@@ -1,9 +1,30 @@
 [[section]]
 key = "PadicPeriodRings.5.2"
 from_fp = "31194407d9a0"
-to_fp = "594399dbd51b"
+to_fp = "0d90843c878b"
 fp_rule = 1
 kind = "strengthened"
+
+[[section]]
+key = "PadicPeriodRings.5.5"
+from_fp = "9e152b56c522"
+to_fp = "8e203dbc68f4"
+fp_rule = 1
+kind = "editorial"
+
+[[section]]
+key = "PadicPeriodRings.7.5"
+from_fp = "2d5ff9ecf095"
+to_fp = "19b75cf822b8"
+fp_rule = 1
+kind = "editorial"
+
+[[section]]
+key = "PadicPeriodRings.7.5.3"
+from_fp = "e1b6aaaea5a2"
+to_fp = "ba27db4bd3ad"
+fp_rule = 1
+kind = "editorial"
 
 [[section]]
 key = "PadicPeriodRings.5.7"
