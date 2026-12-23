@@ -2401,10 +2401,10 @@ Supplied by EtaleCohomologyFoundations §F.3 /
 `VanishingCycles.etaleCohomologicalDimension`, `VanishingCycles.etaleFiniteness`; §F.2 /
 `VanishingCycles.etaleKunneth`; §F.4 / `VanishingCycles.classicalAdicRealization`,
 `VanishingCycles.adicFiniteness`; Mathlib `DividedPowers`.
-A4.1 uses EtaleCohomologyFoundations §§F.0.1–F.0.3 and §F.4.1 for finite lisse sheaves,
-monodromy, and the Tate module and Tate twist as lisse adic systems.
 A4.4 uses these geometric contracts on proper `A` over algebraically closed `k`, with
 invertible `ℓ` and normalized constant coefficients at all finite levels.
+A4.1 uses EtaleCohomologyFoundations §§F.0.1–F.0.3 and §F.4.1 for finite lisse sheaves,
+monodromy, and the Tate module and Tate twist as lisse adic systems.
 
 
 ## Layer A5: Complex uniformization and families
