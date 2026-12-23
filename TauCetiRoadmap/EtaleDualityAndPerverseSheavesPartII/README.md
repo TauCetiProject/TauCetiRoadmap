@@ -58,13 +58,13 @@ Its interface consists of the following facts.
 
 - For a flat S′ → S with S′ locally noetherian, X ↦ (X ×_S S′)_red defines a functor alt/S → alt/S′ (ILO II 1.2.3).
 
-- The predicate of maximal ℓ′-finiteness of a morphism. It is stable under base change in alt (ILO II 1.2.7). The composite g ∘ f of maximally ℓ′-finite morphisms f : X → Y and g : Y → Z is maximally ℓ′-finite when f is maximally dominant and every maximal point of Y lies in the image of f; for morphisms of alt/S, which are maximally dominant (ILO II 1.1.10), this covers every surjective f. Neither hypothesis can be dropped (last two checks).
+- The predicate of maximal ℓ′-finiteness of a morphism. It is stable under base change in alt (ILO II 1.2.7). The composite g ∘ f of maximally ℓ′-finite morphisms f : X → Y and g : Y → Z is maximally ℓ′-finite when f is maximally dominant and every maximal point of Y lies in the image of f; for morphisms of alt/S, which are maximally dominant (ILO II 1.1.10), this covers every surjective f. For ℓ ≠ 1 neither hypothesis can be dropped (last two checks: the first for ℓ = 2 and ℓ = ∞, and for an odd prime ℓ with ℚ(i) replaced by a field of degree ℓ over ℚ; the second for every ℓ, its two factors having residue degree 1 at every maximal point). For ℓ = 1, where the second condition is empty, maximal dominance of f suffices.
 
 - For reduced maximally dominant U of finite type over S, every S-map U → T factors uniquely through T^md → T. This gives the fibre-product universal property after applying md to an ordinary product of objects of alt/S.
 
-A proof route is as follows. Define the subcategory and the functor T ↦ T^md on finite-type S-schemes; T^md is right adjoint to the inclusion of reduced maximally dominant finite-type S-schemes (ILO II 1.2.5). Existence of fibre products in alt/S: apply (−)^md to the ordinary fibre product and use the adjunction (ILO II 1.2.6). Every morphism of alt/S is maximally finite dominant (ILO II 1.1.10), and S_red is final (ILO II 1.2.3).
+A proof route is as follows. Define the subcategory and the functor T ↦ T^md on finite-type S-schemes; T^md is right adjoint to the inclusion of reduced maximally dominant finite-type S-schemes (ILO II 1.2.5). Existence of fibre products in alt/S: apply (−)^md to the ordinary fibre product and use the adjunction (ILO II 1.2.6). Every morphism of alt/S is maximally finite dominant (ILO II 1.1.10), and S_red is final (ILO II 1.2.3). For the composite g ∘ f, maximal dominance of f sends each maximal point η of X to a maximal point of Y, so κ(η) is finite over κ(f(η)) (by f) and κ(f(η)) over κ(g(f(η))) (by g); over a maximal point μ of Z in the image of g ∘ f, g gives a maximal point ν of Y above μ with [κ(ν) : κ(μ)] ∈ ℓ′, ν lies in the image of f, f gives a maximal point x of X above ν with [κ(x) : κ(ν)] ∈ ℓ′, and [κ(x) : κ(μ)] = [κ(x) : κ(ν)]·[κ(ν) : κ(μ)] ∈ ℓ′ (Tau Ceti `AlgebraicGeometry.Scheme.Hom.residueDegree_comp`).
 
-*Needs:* AdicCoefficientsAndComparisonsPartII §§0.2–0.8, §0.11; Mathlib `AlgebraicGeometry.LocallyOfFiniteType`; Mathlib `AlgebraicGeometry.IsReduced`.
+*Needs:* AdicCoefficientsAndComparisonsPartII §§0.2–0.8, §0.11; Mathlib `AlgebraicGeometry.LocallyOfFiniteType`; Mathlib `AlgebraicGeometry.IsReduced`; Tau Ceti `AlgebraicGeometry.Scheme.Hom.residueDegree_comp`.
 
 **Checks.**
 
@@ -1594,6 +1594,8 @@ The tilting signature of §8.5 uses `Perfection` and `Perfection.coeff` in `Math
 The headline signatures in `Suggested.lean` import exactly three Tau Ceti modules, `TauCeti.RingTheory.RegularLocalRing.GRing`, `TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.Basic` and `TauCeti.RingTheory.Perfectoid.Integral.Basic`.
 
 `TauCeti.RingTheory.AdicCompletion.LocalRing`, `TauCeti.AdicCompletion.ringKrullDim_eq`: for a noetherian local ring A, the completion Â along the maximal ideal has the same Krull dimension as A. The route of §5.7 uses it to apply the excellent case to Â.
+
+`TauCeti.AlgebraicGeometry.ResidueDegree`, `AlgebraicGeometry.Scheme.Hom.residueDegree_comp`: for scheme morphisms f : X → Y and g : Y → Z and a point x of X, the residue degree of g ∘ f at x is the product of that of g at f(x) and that of f at x, where Mathlib's `AlgebraicGeometry.Scheme.Hom.residueDegree` is [κ(x) : κ(f(x))] when this is finite and 0 otherwise. The route of §0.1 uses it to compose maximally ℓ′-finite morphisms.
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
