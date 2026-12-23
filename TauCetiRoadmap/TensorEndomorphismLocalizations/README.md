@@ -35,8 +35,9 @@ Use Mathlib Category, Preadditive, Linear ℂ, MonoidalCategory,
 BraidedCategory, rigid categories, Iso, biproducts, Karoubi, ModuleCat,
 LinearMap, LinearEquiv, TensorProduct and AlgHom. Objects of C are not
 vector spaces: K⊙U denotes the finite copower of U by a complex vector
-space K. Construct the copower functor and its canonical comparisons
-from finite biproducts and linear Hom spaces, transporting between bases.
+space K. PivotalSpherical §6.5 supplies this finite copower and its
+basis-independent comparison. Construct here only the additional tensor,
+endomorphism-algebra and Hilbert-space comparisons used below.
 All printed tensor formulas carry native associators and unitors.
 
 Write Xⁿ=X⊗ⁿ, X⁰=1, and X̄ for a chosen left dual. Fusion means finite,
@@ -111,10 +112,12 @@ Construct the fusion subcategory ⟨X⟩ and prove that each of its simples
 occurs in a positive power of X. Include dual closure of the subcategory
 of summands of finite sums of positive powers, so that this is not a
 generation convention silently excluding duals (Galindo–Rowell–Ruan
-§2.1; EGNO Corollary 4.11.4, p. 80). Build finite copowers
-K⊙U, their evaluation maps, tensor comparisons and the natural algebra
-identification End(K⊙U)≃End(K)⊗End(U). For U nonzero, prove injectivity
-of T↦T⊙1_U and of tensoring endomorphisms by 1_U.
+§2.1; EGNO Corollary 4.11.4, p. 80). Use the finite copower K⊙U and its
+basis-independent comparison from PivotalSpherical §6.5. Build its evaluation
+maps and the additional tensor comparisons
+U⊗(K⊙V)≃K⊙(U⊗V)≃(K⊙U)⊗V, together with the natural algebra identification
+End(K⊙U)≃End(K)⊗End(U). For U nonzero, prove injectivity of T↦T⊙1_U
+and of tensoring endomorphisms by 1_U.
 
 Construct Tr_FP and its cyclicity, direct-sum and tensor identities,
 independence of simple representatives and decompositions, positivity
@@ -130,7 +133,8 @@ fusion matrix is primitive on the entire simple set. Deduce strict
 positivity of the resulting FP trace on nonzero idempotents
 (Galindo–Rowell–Ruan, Lemma 2.5).
 
-*Needs:* FiniteTensorAndExactModuleCategories §§0.1–0.2, 0.5;
+*Needs:* PivotalSpherical §6.5;
+FiniteTensorAndExactModuleCategories §§0.1–0.2, 0.5;
 BasedRingsAndFusionGradings §§1.1–1.2, 3.1–3.2.
 
 ### 0.3 Integral summands and the regular category
@@ -283,10 +287,12 @@ Construct the finite copower Hilbert structure and prove
 compatibility with orthogonal sums, tensor products and adjoints.
 
 Deduce Φₙ(u†)=Φₙ(u)† and that R is unitary, using unitarity of
-the braiding on a unitary fusion category. Prove that every braiding
+the braiding on a unitary fusion category. Consume from
+CategoricalOperatorAlgebras, layer CA2, the theorem that every given braiding
 of a unitary fusion category is unitary against the native C*-tensor
-interfaces (Galindo, Theorem 3.2, using the corrected proof in
-arXiv:1209.2022v3). This theorem is a target of §4.1.
+interfaces (Galindo, Theorem 3.2, with the corrected proof in
+arXiv:1209.2022v3). The theorem is proved once in that analytic home;
+this section applies it to the already constructed maps.
 Transport the construction along a tensor equivalence
 from a unitarizable input category, carrying the braiding explicitly.
 
@@ -298,8 +304,11 @@ Mathlib finite-dimensional inner-product spaces and polar decomposition.
 
 This roadmap owns the constructive sufficient localization theorem,
 its full endomorphism-tower realization, kernel/image APIs, normalized
-traces and the regular-method dimension controls. It also owns the
-braiding-unitarity theorem needed by §4.1. It does not require
+traces and the regular-method dimension controls. CategoricalOperatorAlgebras,
+layer CA2, owns the braiding-unitarity theorem consumed by §4.1. PivotalSpherical
+§6.5 owns finite copowers and their basis-independent comparison; this roadmap
+owns the additional tensor, endomorphism and Hilbert comparisons needed by
+the localization construction. It does not require
 semisimplicity of the braid-image subalgebras.
 
 BraidImageFiniteness owns the categorical braid representation and its
@@ -342,9 +351,17 @@ constructs the application to ⟨X⊗X̄⟩. Use one fusion-ring proof.
 ### From CategoricalOperatorAlgebras
 
 CA1a supplies native C*-categories, dagger, positivity and unitary
-arrows. CA2a supplies unitary tensor categories and duality. Layer 4
-constructs its finite copower Hilbert structures, unitary η and the
-adjoint-preserving tower maps and proves braiding unitarity in §4.1.
+arrows. CA2a supplies unitary tensor categories and duality. Layer CA2 supplies
+unitarity of every given braiding on a unitary fusion category. Layer 4
+constructs the finite-copower Hilbert comparisons, unitary η and the
+adjoint-preserving tower maps, then consumes that theorem for the final braiding step.
+
+### From PivotalSpherical
+
+§6.5 supplies finite copowers and their basis-independent comparison. This
+roadmap adds the evaluation and tensor comparisons, the endomorphism-algebra
+identification, the injectivity statements and the Hilbert structures needed
+by the coherent tower; it does not construct a second copower API.
 
 ### From Mathlib and Tau Ceti
 
@@ -380,5 +397,3 @@ frobeniusPerronDim connect the categorical and based-ring carriers.
   [arXiv:1209.2022v3](https://arxiv.org/abs/1209.2022v3),
   6 December 2024, for the corrected proof, which does not identify the
   unitary centre with the ordinary centre as equal subcategories.
-
-Prepared aided by Muse Spark and Codex.
