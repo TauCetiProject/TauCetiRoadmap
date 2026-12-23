@@ -8,7 +8,7 @@ judgement is worth the most, so that is what this repository asks of you.
 
 There are three ways to contribute, in rough order of how much they ask of you:
 
-- **Register an intention** to work on part of an existing roadmap, and claim it. See
+- **Register an intention** to work on part of an existing roadmap; registering claims it. See
   [Coordinating work](README.md#coordinating-work-intentions-and-claims).
 - **Report a problem** with a roadmap's content, using the **Roadmap issue** template, or with
   how this repository operates, using the **Meta** template.
@@ -166,6 +166,14 @@ if it is in a core area, as described under [Filing a roadmap](README.md#filing-
 `build` check fails without one; run `python3 .github/scripts/check_roadmap_topics.py` to see the
 error, and the list of classes, before you push.
 
+**A change to an existing section's fingerprint is classified in the same pull request** (a numbered
+item or labelled paragraph inside a section has a fingerprint of its own, and is classified beside it), as
+`editorial` or `strengthened`, as described under [Changing a section](README.md#changing-a-section).
+Run `python3 .github/scripts/check_fingerprint_changes.py --base main` for the entries to add, save
+them in a new file `goals/fingerprint-changes/NAME.toml` (the check suggests a name), and choose each
+entry's kind; the goals workflow fails while one is missing or unchosen. Reviewers check that each `editorial` entry really leaves
+what must be proved unchanged.
+
 ## The review workflow: labels
 
 Two labels track whose turn it is. Keeping them accurate is the single most useful thing you
@@ -246,9 +254,6 @@ demonstrably moved a roadmap forward.
 
 ## Building
 
-The Lean files in this repository are checked by the `build` check.
-
-```bash
-lake exe cache get
-lake build
-```
+The Lean files in this repository are checked by the `build` check. To build them locally, follow
+[Building](README.md#building) in the README: it fetches Tau Ceti's compiled modules from its
+public cache, without which `lake build` compiles them from source.

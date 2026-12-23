@@ -617,7 +617,7 @@ Definition 2.20; Prywes2019 §1, p. 1). Route: SobolevMapsBetweenManifolds §7.1
 `TauCeti.HasWeakFDerivOn.ae_eq`, `TauCeti.HasWeakFDerivOn.mono`,
 `TauCeti.hasWeakFDerivOn_of_differentiableOn`,
 `TauCeti.hasWeakFDerivOn_of_hasFDerivAt_off_countable` and Mathlib `LinearMap.det`; for the
-agreement with §2.1, the definition of §2.1 and SobolevMapsBetweenManifolds §7.1.
+agreement with §2.1, the definition of §2.1 and SobolevMapsBetweenManifolds §6.2, §7.1.
 
 ### 2.10 The plane and the Beltrami equation
 
@@ -1933,19 +1933,29 @@ The class: its §4.2 (the class and its independence of the atlases), §4.4 (`C�
 §4.5 (restriction, locality and metric copies). In Lean: `IsSobolevMap`,
 `isSobolevMap_iff_forall_maximalAtlas`, `isSobolevMap_of_contMDiff` and `IsSobolevMap.of_locally`.
 
-Used from these sections: For continuous maps between Hausdorff, second countable, boundaryless manifolds and `1 ≤ p ≤ ∞`, the chartwise class `W^{1,p}_loc(M, N)`, independent of the atlases and of the metrics, closed under restriction to open submanifolds, local for open covers, and containing every `C¹` map with `Df = mfderiv f` almost everywhere.
+What this roadmap uses: for continuous maps between Hausdorff, second countable, boundaryless
+manifolds and `1 ≤ p ≤ ∞`, the chartwise class `W^{1,p}_loc(M, N)` and its independence of the
+atlases (its §4.2); its independence of the metrics, its closure under restriction to open
+submanifolds and its locality for open covers (its §4.5); and the membership of every `C¹` map,
+with `Df = mfderiv f` almost everywhere (its §4.4).
 
 The weak differential and null sets: its §4.3 (the weak differential) and §3.1 (chartwise null
 sets are Riemannian null sets, and the null sets of every positive continuous density measure).
 In Lean: `HasWeakMFDeriv`, `IsSobolevMap.exists_hasWeakMFDeriv` and `HasWeakMFDeriv.ae_eq`.
 
-Used from these sections: For `f ∈ W^{1,p}_loc(M, N)`, the almost-everywhere unique, chart-measurable weak differential `Df(x) : T_xM → T_{f(x)}N` with its chart formula, and the agreement of chartwise `TauCeti.IsNullSet` null sets with the null sets of `TauCeti.riemannianVolume` for every continuous metric.
+What this roadmap uses: for `f ∈ W^{1,p}_loc(M, N)`, the almost-everywhere unique,
+chart-measurable weak differential `Df(x) : T_xM → T_{f(x)}N` with its chart formula (its §4.3),
+and the agreement of chartwise `TauCeti.IsNullSet` null sets with the null sets of
+`TauCeti.riemannianVolume` for every continuous metric (its §3.1).
 
 The norm: its §5.1 (the norm `‖Df‖`), §5.2 (the `L^p` characterisation) and §5.3 (comparable
 metrics). The supplier states §5.1 for compatible continuous tangent norms; this roadmap uses
 the norms of Riemannian metrics.
 
-Used from these sections: For Riemannian `M` and `N`, the measurability of `x ↦ ‖Df(x)‖` and, for continuous `f` with local representatives in `W^{1,1}_loc`, the equivalence of `f ∈ W^{1,p}_loc(M, N)` with `‖Df‖ ∈ L^p_loc(M)`, with `‖Df‖` changed only by bounded factors under uniformly comparable metrics.
+What this roadmap uses: for Riemannian `M` and `N`, the measurability of `x ↦ ‖Df(x)‖` (its
+§5.1) and, for continuous `f` with local representatives in `W^{1,1}_loc`, the equivalence of
+`f ∈ W^{1,p}_loc(M, N)` with `‖Df‖ ∈ L^p_loc(M)` (its §5.2), with `‖Df‖` changed only by bounded
+factors under uniformly comparable metrics (its §5.3).
 
 The Jacobian: its §6.1 (the oriented Jacobian of a linear map), §6.2 (the Jacobian of a Sobolev
 map) and §6.3 (Hadamard's inequality and integrability). In Lean:
@@ -1955,19 +1965,32 @@ pinned Tau Ceti as `Orientation.orientedJacobian`, with `Orientation.orientedJac
 `Orientation.abs_orientedJacobian`, `Orientation.abs_orientedJacobian_le` and
 `Orientation.orientedJacobian_self` (From Tau Ceti, above), and Layer 1 takes `J(A)` from there.
 
-Used from these sections: For oriented inner product spaces of one dimension `n`, the oriented Jacobian `J(A)` with `A^*(o_W.volumeForm) = J(A) · o_V.volumeForm`, multiplicative, negated by reversing one orientation, with `|J(A)| = normDet(A) ≤ ‖A‖ⁿ` and `J(A) = det A` for an endomorphism with one orientation on both sides; and, for `f ∈ W^{1,p}_loc(M, N)` between oriented Riemannian `n`-manifolds, the measurable Jacobian `J_f = J(Df)` almost everywhere, with `|J_f| ≤ ‖Df‖ⁿ` and `J_f ∈ L¹_loc(M)` when `p ≥ n`.
+What this roadmap uses: for oriented inner product spaces of one dimension `n`, the oriented
+Jacobian `J(A)` with `A^*(o_W.volumeForm) = J(A) · o_V.volumeForm`, multiplicative, negated by
+reversing one orientation, with `|J(A)| = normDet(A) ≤ ‖A‖ⁿ` and `J(A) = det A` for an
+endomorphism with one orientation on both sides (its §6.1); and, for `f ∈ W^{1,p}_loc(M, N)`
+between oriented Riemannian `n`-manifolds, the measurable Jacobian `J_f = J(Df)` almost
+everywhere (its §6.2), with `|J_f| ≤ ‖Df‖ⁿ` and `J_f ∈ L¹_loc(M)` when `p ≥ n` (its §6.3).
 
 The chain rules: its §4.6 (a)–(b) (chain rules on manifolds), with §3.3 (null sets under `C¹`
 maps of manifolds). In Lean: `IsSobolevMap.comp_submersion` and `HasWeakMFDeriv.comp_submersion`
 for §4.6 (a), which is stated for `C¹` submersions and used here for local diffeomorphisms, and
 `IsSobolevMap.comp_contMDiff` and `HasWeakMFDeriv.comp_contMDiff` for §4.6 (b).
 
-Used from these sections: For a `C¹` local diffeomorphism `θ : M' → M`, `f ∘ θ ∈ W^{1,p}_loc(M', N)` with `D(f ∘ θ)(y) = Df(θ y) ∘ dθ_y` almost everywhere and null preimages of null sets, and for a `C¹` map `g : N → P`, `g ∘ f ∈ W^{1,p}_loc(M, P)` with `D(g ∘ f)(x) = dg_{f(x)} ∘ Df(x)` almost everywhere, with no bound on `dθ` or `dg`.
+What this roadmap uses: for a `C¹` local diffeomorphism `θ : M' → M`,
+`f ∘ θ ∈ W^{1,p}_loc(M', N)` with `D(f ∘ θ)(y) = Df(θ y) ∘ dθ_y` almost everywhere (its §4.6 (a))
+and null preimages of null sets (its §3.3), and for a `C¹` map `g : N → P`,
+`g ∘ f ∈ W^{1,p}_loc(M, P)` with `D(g ∘ f)(x) = dg_{f(x)} ∘ Df(x)` almost everywhere (its
+§4.6 (b)), with no bound on `dθ` or `dg`.
 
 The Euclidean case: its §1.2 (the class `W^{1,p}_loc(Ω; F)` on a Euclidean domain) and §7.1
 (Euclidean compatibility). In Lean: `MemW1pLoc` for §1.2.
 
-Used from these sections: For an open `Ω` of an `n`-dimensional real inner product space `E` with identity charts and flat metrics, `f ∈ W^{1,p}_loc(Ω, E)` if and only if `f` is continuous on `Ω` with a `TauCeti.HasWeakFDerivOn` derivative `Du` such that `‖Du‖ ∈ L^p_loc(Ω)`, and then `Df = Du` almost everywhere and, for one orientation on both sides, `J_f = det Du` almost everywhere.
+What this roadmap uses: for an open `Ω` of an `n`-dimensional real inner product space `E` with
+identity charts and flat metrics, `f ∈ W^{1,p}_loc(Ω, E)` if and only if `f` is continuous on `Ω`
+with a `TauCeti.HasWeakFDerivOn` derivative `Du` such that `‖Du‖ ∈ L^p_loc(Ω)`, and then
+`Df = Du` almost everywhere and, for one orientation on both sides, `J_f = det Du` almost
+everywhere (its §7.1).
 
 ### From TauCetiRoadmap.DifferentialGeometry
 
