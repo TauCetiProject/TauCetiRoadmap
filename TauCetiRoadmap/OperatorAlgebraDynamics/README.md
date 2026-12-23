@@ -3812,13 +3812,40 @@ restriction/comparison, time-dependent bounds with sup_t N_μ(Φ_t)≤a,
 and norm-contractive conditional-expectation localization. For periodic
 cubic lattices prove the shell/counting estimates in each fixed dimension.
 
-There is no general comparison with D9.Core's cardinality norm M_λ.
-For interactions supported on intervals of ℤ, |Z|−1≤diam Z yields
-M_λ(Φ)≤N_μ(Φ) when 0<λ≤μ. Keep the interval hypothesis: on ℤ² full
-r×r squares with strength exp(−3μr) have finite N_μ but infinite M_λ,
-whereas long pairs on ℤ with strength n⁻² have finite M_λ and infinite
-N_μ. Finite-range comparisons require an explicit diameter/cardinality
-bound; mere finiteness of both norms supplies no inequality.
+For the comparison with D9.Core's cardinality norm on ℤ, extend the
+same per-site supremum defining N_μ to all sites, or use the suprema
+over all finite-volume restrictions. For interval-supported Φ let
+a_n(u)=Σ_(Z∋u, |Z|=n+1) ‖Φ(Z)‖. Here diam Z=n, so prove
+
+    M_λ(Φ) = Σ_(n≥0) exp(λn) sup_u a_n(u),
+    N_μ(Φ) = sup_u Σ_(n≥0) (n+1) exp(μn) a_n(u).
+
+For a translation-invariant infinite-volume interaction a_n is constant
+in u. Hence M_λ(Φ)≤N_μ(Φ) for 0<λ≤μ. For an arbitrary interval-supported
+interaction use (n+1)exp(μn)a_n(u)≤N_μ(Φ) at each site to prove
+
+    M_λ(Φ) ≤ C(μ−λ) N_μ(Φ),   0<λ<μ,
+    C(δ) = Σ_(n≥0) exp(−δn)/(n+1) ≤ 1/(1−exp(−δ)).
+
+If all nonzero intervals have diameter at most R, the same proof at
+λ=μ gives the finite factor Σ_(n=0)^R 1/(n+1).
+
+**Check.** Take self-adjoint terms of norms 1 on {0} and exp(−μ)/2 on
+{10,11}, and zero elsewhere. Each nonzero site's weighted sum is 1,
+so N_μ=1, whereas M_λ=1+exp(λ−μ)/2. At λ=μ, put a term of norm
+exp(−μn)/(n+1) on each of finitely many pairwise disjoint intervals of
+length n+1 for 0≤n≤R. Then N_μ=1 and M_μ=Σ_(n=0)^R 1/(n+1), which
+excludes a uniform factor as R grows. The same family over all n≥0
+gives N_μ=1 and M_μ=∞. These norms are realized by the indicated multiples
+of tensor products of the one-site Pauli Z.
+
+The interval comparison uses the relation between cardinality and
+diameter. With the ℓ¹ distance on ℤ², all translates of r×r squares
+with strength exp(−3μr) have finite N_μ but infinite M_λ: the per-site
+contribution at scale r to N_μ is r⁴exp(2μ(r−1)−3μr), whereas
+the weight in M_λ includes exp(λ(r²−1)). On ℤ the pairs {0,n}, n≥1,
+with strength n⁻² have finite M_λ at cardinality two and infinite N_μ
+because of exp(μn).
 
 Define a local decomposition as data O=Σ_(1≤r≤L)Σ_x ι_(A(r,x)) O_(r,x),
 with A(r,x) the specified periodic r-cube; r=L is retained, even though
@@ -3844,7 +3871,42 @@ p.30; (7.12)–(7.13), p.37. The finite-volume iterated-commutator and
 convolution proof is a construction target, rather than a premise obtained
 from the consuming TQO theorem.
 
-### D9.SecondOrder Local second-order unitary conjugation
+### D9.SecondOrder Local commutators and second-order unitary conjugation
+
+On the periodic lattice (ℤ/Lℤ)^D with D≥1 and L≥1, take the supported
+decompositions of D9.LiebRobinson of S and V with respective
+(K,μ,α)- and (J,μ,β)-decay, μ>0. For α,β≥2D, construct a
+(c(D,μ)KJ,μ,0)-decaying decomposition of their commutator:
+
+    [S,V] = Σ_(1≤r≤L) Σ_z ι_(A(r,z)) D_(r,z),
+    ‖D_(r,z)‖ ≤ c(D,μ)KJ exp(−μr),
+    c(D,μ) = 2^(2D+2) ζ(2)/(1−exp(−μ)).
+
+The bound in dimension two has α,β≥4. Assign each intersecting pair
+of labelled input cubes A(p,x), A(q,y), 1≤p,q≤L, to a containing cube
+of side r=min(p+q,L), and use local inclusions to sum its commutator
+there. At r=L use the label of the larger input cube, taking the first
+label at a tie. This retains all full-volume input labels. For r<L
+count the p- and q-cube corners in the chosen output cube, including
+both ends of the allowed corner range. For r=L and fixed p,q and z
+one input corner is fixed, so there are at most L^D remaining pairs.
+Use these counts and the factors p^(−α)q^(−β)exp(−μ(p+q)) to prove the
+bound, summing over p+q≥L at the full-volume scale. Disjoint inputs
+commute. Termwise S†=−S and V†=V give Hermitian output terms.
+
+For D=2 the same bound also holds with α≥2 and β≥4, or with the
+roles of the two exponents exchanged. Use the bound
+2^(2D)p^D q^D on the number of pairs at fixed p,q and output label,
+then sum q^(2−β) when α≥2 and β≥4. When p≥2, choose the output
+cube to contain the second input cube enlarged by one site at each end
+of every cyclic coordinate interval. This collar is used for [S⁽ⁱ⁾,W].
+The TQO consumer verifies the extra commutation and block-diagonality
+conditions for its terms.
+
+**Check.** For Pauli matrices X,Y,Z and the identity I,
+[iX⊗I,Z⊗Z]=2Y⊗Z, while [iX⊗I,I⊗Z]=0. The overlapping case is a
+Hermitian first-order term and attains the factor 2 in the pairwise
+commutator norm estimate.
 
 For the supported local decompositions defined in D9.LiebRobinson, with
 S anti-Hermitian, construct R_S(O)=exp(S)O exp(−S)−O−[S,O]. Prove its
@@ -3868,12 +3930,18 @@ This fixed-D estimate is a construction target extending the explicit
 D=2 calculation, not a theorem proved in the cited source. Its polynomial
 r^(D−1) is retained in the consuming flow estimates. No total-norm smallness substitutes for local K≤c₁.
 
-*Needs:* D9.LiebRobinson; Mathlib operator exponentials, commutators,
+*Needs:* D9.LiebRobinson for supported periodic decompositions and cube
+counting; Mathlib operator commutators and norm bounds, exponentials,
 Bochner integrals and finite/convergent sums.
 
-Source: BHM v1 Lemmas 6.1–6.2, p.30; local decomposition and collar
-estimates (6.20)–(6.26), p.33. The explicit source proof is two-dimensional;
-the fixed-dimensional counting extension is a construction target here.
+Source for the commutator: BHM v1 Lemma 4.1 and (4.9)–(4.13), pp.18–19;
+application to [S,V] in (4.23), p.21; Lemma 5.1 and Proposition 5.2,
+pp.23–28, especially (5.20)–(5.21), p.26; Corollary 5.1 and
+(5.41)–(5.44), pp.28–29. The asymmetric bound, labelled full-volume
+count and fixed-dimensional version use the counts specified above.
+Source for the remainder: BHM v1 Lemmas 6.1–6.2, p.30; local decomposition
+and collar estimates (6.20)–(6.26), p.33. The fixed-dimensional remainder
+estimate is a construction target extending the two-dimensional proof.
 
 ### D9.SpectralFlow Exact finite-volume band transport
 
@@ -3899,10 +3967,36 @@ norm-convergent Picard/Dyson integrals. Prove uniqueness, unitarity and
 P′=[A_s,P], hence P(s)=U_sP(0)U_s†, and parameter-path composition.
 Equivalently G_s=−iA_s is Hermitian and U′=iG_sU; multiplying by i again
 with the opposite sign changes the transported projector. Establish
-quasi-locality of both U_s and U_s† under uniform bounds N_μ(H_s)≤a and N_μ(H′_s)≤J
-on their chosen local decompositions, with a specified superpolynomial decay function and supported
-generator approximants. An exact filter is not assumed exponentially
-localized, and band transport is not preservation of each eigenvalue.
+quasi-locality for a family of finite lattices with a uniform polynomial
+ball bound |B(u,r)|≤C(1+r)^D. Choose norm-measurable families of
+interactions Φ_s and Ψ_s representing H_s=H_(Φ_s) and H′_s=H_(Ψ_s),
+respectively, and assume
+N_μ(Φ_s)≤a and N_μ(Ψ_s)≤J uniformly in s and volume. Write A_(s,Z)
+for the filter integral with Ψ_s(Z) in place of H′_s. Form its supported
+approximant E_(Z^r)(A_(s,Z)) by conditional expectation onto the
+r-neighbourhood Z^r and prove
+
+    ‖A_(s,Z) − E_(Z^r)(A_(s,Z))‖ ≤ g(r) |Z| ‖Ψ_s(Z)‖,
+    g(r) = 2‖F‖₁ exp(−μr/2) + 2∫_(|t|>r/(2ν)) |F(t)| dt,
+    ν = max(1,2a/μ).
+
+Prove the estimate by splitting the time integral at r/(2ν), and
+decompose the generator by successive differences of the expectations.
+For nonempty supports A,B, local observables O_A,O_B and every s∈[0,1], prove
+
+    max(‖[U_s O_A U_s†,O_B]‖, ‖[U_s† O_A U_s,O_B]‖)
+      ≤ h(dist(A,B)) |A| ‖O_A‖ ‖O_B‖,
+
+with h depending only on μ,a,J,γ and the uniform ball-growth constants,
+using a fixed cutoff profile scaled by γ. Obtain a bound
+C_k(1+r)^(−k) for every integer k≥1 and take
+h(r)=inf_(k≥1) C_k(1+r)^(−k). For the affine path H₀+sV, the bounds on
+the chosen interactions of H₀ and V imply these hypotheses by
+subadditivity, with a increased by at most the bound on V. This is the
+application of (7.12)–(7.15) to BHM's path. A cubic consumer verifies
+these spatial bounds by counting cubes in its chosen decompositions.
+The exact filter has superpolynomial tails, and the unitary transports the
+band projector.
 
 *Needs:* D9.LiebRobinson; Mathlib finite-dimensional self-adjoint functional
 calculus, Schwartz Fourier transforms, smooth cutoffs, Bochner integrals,
@@ -3915,8 +4009,8 @@ D=iA together with U′=iDU instead gives its negative; D is Hermitian,
 not anti-Hermitian. This determines the corrected sign convention.
 
 Source: BHM v1 (7.2)–(7.4), p.34; Lemma 7.1 and (7.5)–(7.8), p.35;
-(7.12)–(7.13), Lemma 7.2 and (7.14)–(7.17), p.37. Its original i/Hermitian prose and derivative signs are checked
-through the displayed actual matrix identity.
+(7.12)–(7.17) and Lemma 7.2, p.37; the proof of (7.21) on p.38 uses
+lattice geometry. The displayed matrix check fixes the generator convention.
 
 ### Examples
 
@@ -3932,6 +4026,8 @@ quantum spin systems and matrix entropy as in the supplier contract; Mathlib mat
 (`Matrix.trace`,
 `Matrix.PosSemidef`, the exponential `NormedSpace.exp` and the logarithm
 of a positive-definite matrix through the Hermitian functional calculus).
+Within D9, D9.LiebRobinson uses D9.Core, and D9.SecondOrder and
+D9.SpectralFlow both use D9.LiebRobinson.
 
 ## Downstream consumers
 
@@ -4653,7 +4749,7 @@ the one fixed in Conventions and D1.Modules.
 
 ## References
 
-- Bravyi–Hastings–Michalakis, [Topological quantum order: stability under local perturbations](https://arxiv.org/abs/1001.0344v1), v1 Definitions 4.1–4.2 (p.18), Lemmas 6.1–6.2 (p.30), and Section 7.1 (pp.34–38), for finite-volume locality and exact spectral flow.
+- Bravyi–Hastings–Michalakis (BHM), [Topological quantum order: stability under local perturbations](https://arxiv.org/abs/1001.0344v1), v1 Definitions 4.1–4.2 (p.18), Lemmas 6.1–6.2 (p.30), and Section 7.1 (pp.34–38), for finite-volume locality and exact spectral flow.
 
 - Dana Williams, *Crossed Products of C*-Algebras*, draft 3.1 (the author's
   page at Dartmouth; page numbers are the printed ones):

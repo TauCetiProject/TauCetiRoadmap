@@ -65,19 +65,25 @@ assumed.
 
 ### 0.1 Cubic blocks, collars and native supports
 
-Construct periodic cubic blocks, embedded proper blocks, collars, distances
-and diameter using the actual site geometry. Prove overlap, enlargement,
-covering and counting estimates uniformly in lattice size, with all
-wraparound and small-size exceptions explicit. Insert local observables
-with native support inclusions. Reuse inclusion_inclusion, commute_inclusion_inclusion,
-partialTrace, partialTrace_inclusion, expectation, expectation_expectation
-and Matrix.PosSemidef.quantumSpinPartialTrace from the native QuantumSpin
-local algebra. Develop the new norm contraction of expectations, cube
-geometry/counting and finite-volume bounded-dimension tensor comparisons. Treat heterogeneous local spaces through
-a fixed bounded-dimension tensor model and give the constant-dimension
+Use the periodic cube and collar constructions, uniform counting and
+norm-contractive localization of D9.LiebRobinson. Prove that the TQO
+blocks and their one-site collars are embedded proper blocks at the
+chosen scale. With corner x and side r satisfying 1≤r and r+2<L, the
+collared block has corner x−1 and side r+2. Use the lift of this box to
+ℤᴰ to handle wraparound. The scale r≤cL with c≤1/4 and L≥4 in §3.5
+ensures r+2<L. The `cube` and `fullTerm` in
+Suggested.lean instantiate the geometry and native support inclusion
+used in the finite-volume prototype.
+
+Reuse `inclusion_inclusion`, `commute_inclusion_inclusion`, `partialTrace`,
+`partialTrace_inclusion`, `expectation`, `expectation_expectation` and
+`Matrix.PosSemidef.quantumSpinPartialTrace` from the native QuantumSpin
+local algebra. Prove the finite-volume bounded-dimension tensor
+comparisons. Treat heterogeneous local spaces through a fixed
+bounded-dimension tensor model and give the constant-dimension
 QuantumSpin adapter.
 
-*Needs:* TauCetiRoadmap.OperatorAlgebraDynamics D9.Core;
+*Needs:* TauCetiRoadmap.OperatorAlgebraDynamics §§D9.Core and D9.LiebRobinson;
 Mathlib finite sets, ZMod, finite-dimensional Hilbert spaces and distances;
 Tau Ceti QuantumSpin support inclusions and partial traces.
 
@@ -149,6 +155,15 @@ P makes TQO-1 automatic; it does not by itself prove local consistency.
 *Needs:* §1.1; TauCetiRoadmap.QuantumErrorCorrection §§1.1–1.4, 2.1–2.3, 3.1–3.3;
 Mathlib finite group averages and matrix projections.
 
+**Check.** In the ordinary toric code the four plaquettes of a 2×2 patch
+generate their boundary operator: each internal edge occurs twice and
+each boundary edge once. In the modified model take an even number of
+plaquettes and a proper collar away from the selected plaquette p*. The
+local plaquette-pair generators have even plaquette parity, and the
+global relation using all plaquettes also has even parity. Local star
+generators contribute only X factors. A single plaquette in A is thus
+a global stabilizer outside the subgroup generated in the collar.
+
 Source: BHM v1 Lemma 2.1, §2.3, p.10, and §2.4, p.11;
 BPT v1 Corollary 1 and its cube-enlargement argument, p.3, Lemma 1
 (Disentangling), p.4, and Lemma 2 (Union), p.5.
@@ -157,33 +172,64 @@ BPT v1 Corollary 1 and its cube-enlargement argument, p.3, Lemma 1
 
 ### 2.1 Decaying decompositions with retained support data
 
-Use D9.LiebRobinson's supported (J,μ,α)-decaying decomposition data,
-with the periodic cubes and support adapter of §0.1. Develop finite
-range, sums, collar enlargement, support truncation and the volume-bound
-remainder. Prove conversion between per-block bounds and weighted per-site
-bounds with the actual dimension-dependent counting constants. Track
-losses of decay rate and polynomial powers; representations of the same
-operator are not identified without a comparison theorem. An extensive
-operator can have small local strength and large global norm.
+Use D9.LiebRobinson's supported (J,μ,α)-decaying decompositions and
+its restriction, sums, collar enlargement and per-site conversion
+estimates. Apply the proper-collar criterion of §0.1 to the retained
+labels. For an integer cutoff c_tail L≤L* and L*+2<L, split the chosen sum
+at L*, with c_tail>0 independent of L. For the scale c of §3.5 use
+L*=⌊cL⌋ and c_tail=c/2 once L≥2/c.
+Retain every label at r>L* in the error, including all labels at r=L.
+Isometric inclusions and the Lᴰ corner labels at each scale give
+
+    ‖O_tail‖ ≤ J Lᴰ Σ_(L*<r≤L) r^(−α) exp(−μr)
+             ≤ J L^(D+1+max(0,−α)) exp(−μc_tail L).
+
+Use this finite-sum bound when the flow rate varies. The α=0 bound
+has volume factor L^(D+1), while α=−1 costs one further factor of L.
+
+For a degree increment a>0 and 0<ε<1, apply Lemma 4.2 to
+(J,μ,β)-decay with J>0 and μ>J^(ε/a). The same terms have
+(cₐ J^(1−ε), μ−J^(ε/a), β+a)-decay, with cₐ=sup_(t≥0)t^a exp(−t).
+The J=0 decomposition is zero. Apply Lemma 4.3 to the retained terms
+using the one-site collar of §0.1. Reindex each (r,x) as (r+2,x−1) and
+include its operator as the identity on the added layer. This preserves
+the operator sum and costs at most 3^max(α,0) exp(2μ) in strength at
+the same decay rate and degree α. A term that cannot be padded as a
+proper block is carried in the error when properness is required.
+If a step needs its padded labels to satisfy r+2≤L*, use the pre-padding
+cutoff L*−2 and account for its discarded terms by the same tail bound.
+With L*=⌊cL⌋, L≥6/c still allows c_tail=c/2 for that cutoff. For the raw
+flow cutoff use the labels of the raw decompositions, including any
+collar enlargement already used to construct them.
 
 *Needs:* §0.1; TauCetiRoadmap.OperatorAlgebraDynamics D9.LiebRobinson;
 Mathlib finite sums, norm inequalities and exponential functions.
 
-Source: BHM v1 Definitions 4.1–4.2 and Lemmas 4.2–4.3, pp.18–20.
+Source: BHM v1 §4.1, p.18, for the cutoff; Definitions 4.1–4.2
+and Lemmas 4.2–4.3, pp.18–20, for decay and padding; (4.26), p.21,
+for application to the two raw tails.
 
 ### 2.2 Local commutators and second-order conjugation
 
-Apply D9.SecondOrder to actual anti-Hermitian supported S and to
-H₀,W,V satisfying the displayed local-strength hypotheses. Verify its chosen-support, overlap,
-local-strength and collar hypotheses using §2.1; carry its actual remainder
-terms and finite-volume boundary error into §3.4. In dimension two use
-α,β≥6 and K≤c₁(μ), yielding order JK² r exp(−μr/2); retain all losses
-in the flow recurrence. The generic commutator/exponential construction
-and second-order theorem have their sole owner in D9.SecondOrder; this
-section owns the Hamiltonian-flow application and support adapter.
+Use the first-order commutator decomposition and the second-order
+conjugation remainder from D9.SecondOrder as separate inputs. Apply the
+commutator decomposition to [S,V] in §3.4, with both input degrees
+at least 4 in dimension two. It preserves μ and gives strength
+cKJ. For [S⁽ⁱ⁾,W] in §§3.2–3.3, use its asymmetric two-dimensional
+case, since the degree β of S⁽ⁱ⁾ may be 2 and the degree α of W is
+at least β+4. Take the padded placement from D9.SecondOrder and
+verify the outside-term commutations required for the local reset.
 
-*Needs:* §2.1; TauCetiRoadmap.OperatorAlgebraDynamics D9.LiebRobinson,
-D9.SecondOrder; Mathlib commutators and operator exponentials.
+For the remainder apply D9.SecondOrder to anti-Hermitian supported S and
+to H₀,W,V with its local-strength hypotheses. Verify the chosen supports
+and collars with the geometry and decompositions of §§0.1, 2.1. In
+dimension two the remainder uses α,β≥6 and K≤c₁(μ), with a bound of
+order JK² r exp(−μr/2). Carry these losses and the finite-volume error
+into §3.4. D9.SecondOrder owns both generic results. This section owns
+their Hamiltonian-flow application.
+
+*Needs:* §2.1; TauCetiRoadmap.OperatorAlgebraDynamics §§D9.LiebRobinson and D9.SecondOrder;
+Mathlib commutators and operator exponentials.
 
 Source: BHM v1 Lemma 4.1, pp.18–19; Lemmas 6.1–6.2, p.30.
 
@@ -225,8 +271,10 @@ kernel and the source off-diagonal map E_A on a supported operator.
 Prove its norm bound and anti-Hermitian correction properties from the
 unit local gap. Solve Q([S,H₀+W]+V)P=0 by the source convergent recursive
 local construction, with each S term off-diagonal and with the stated
-commutation outside its block. Prove the actual recursion, convergence,
-strength bounds and dependence on W,V. This is not inversion of H₀ on
+commutation outside its block. In dimension two use β≥2, α≥β+4, and c₂J_d<1. Prove the
+recursive strength bound K≤c₁J/(1−c₂J_d), using the padded
+commutator placement of §2.2 and verifying the outside-term
+commutations. Track the changed counting hypotheses in fixed D. This is not inversion of H₀ on
 its whole space, where it has a kernel.
 
 *Needs:* §§0.2, 1.1, 2.1–2.2, 3.1;
@@ -237,23 +285,35 @@ pp.23–28.
 
 ### 3.3 Resetting supports and transformed block-diagonal terms
 
-Construct the local decomposition of [S,H₀+W]+V with each term
-block-diagonal relative to P, including the source local/global reset
-comparison, boundary remainder and collar enlargement. Prove its strength,
-polynomial/decay-rate conversion and finite-volume norm bounds. Verify
-that repeated support changes preserve the actual operator sum and its
-support assertions; this is the bridge used at every flow step.
+For V of (J,μ,β)-decay, locally block-diagonal W of (J_d,μ,α)-decay,
+and S chosen by §3.2, take β≥2, α≥β+4 and cJ_d<1 in dimension two.
+Construct the supported decomposition of W̃=[S,H₀+W]+V with Hermitian
+terms satisfying (1−P)W̃_(r,A)P=0. Establish (J̃_d,μ,0)-decay with
+J̃_d≤cJ/(1−cJ_d), for a volume-independent c and with the scalar
+normalizations and padding costs included.
+
+Start with the compression of V_(r,A) to the diagonal blocks of P_A.
+For each later term, use the supplied decomposition of [S⁽ⁱ⁾,W]
+from §2.2 and compress its local term D_(r,A) to
+P_A D_(r,A)P_A+(1−P_A)D_(r,A)(1−P_A). Use §3.2's outside-term
+commutations to obtain block diagonality relative to global P.
+The compression has norm at most ‖D_(r,A)‖. Sum the strengths
+controlled by Kᵢ from the recursive S⁽ⁱ⁾ to obtain the stated bound.
+In the fixed-D extension, track the recursive counting hypotheses
+of §3.2 and use the fixed-D commutator contract of §2.2. Apply the
+cutoff and degree reset only when preparing the next flow step.
 
 *Needs:* §§1.1, 2.1–2.2, 3.2;
 Mathlib finite sums and norm-convergent series.
 
-Source: BHM v1 Corollary 5.1, p.29, and Lemmas 4.2–4.3, pp.19–20.
+Source: BHM v1 Corollary 5.1 and (5.34)–(5.44), pp.28–29.
 
 ### 3.4 Multiscale Hamiltonian flow
 
 Construct the finite sequence of actual unitary conjugations sending
-H₀+V, up to explicit scalar shifts, to H₀+W(n)+V(n)+E(n). Prove the
-source coupled recurrences for local strengths J(n),J_d(n), decay μ(n)
+H₀+V, up to explicit scalar shifts, to H₀+W(n)+V(n)+E(n). Start with
+W(0)=0, V(0) the admissible part of V and E(0) its discarded tail.
+Prove the source coupled recurrences for local strengths J(n),J_d(n), decay μ(n)
 and global remainder ‖E(n)‖, including the reset and second-order terms.
 Choose the positive slack exponent and stopping scale explicitly; μ loses
 approximately a factor two per step and cannot be kept fixed, and the
@@ -261,7 +321,11 @@ slack cannot be set to zero. Use an actual recurrence θ=2(1−ε)<2
 and a positive decay lower bound b^n with b<1/2. Choose small ε and the
 decay slack so log θ/(log θ−log b)>3/8, then balance θ^n against Lb^n;
 do not replace θ by 2 or μ(n) by μ2^(−n) as exact equalities. Prove threshold and termination estimates
-uniformly in L. Derive a stated polynomial-volume times
+uniformly in L. Carry both raw tails into the unitarily transported
+error. For a raw term family of degree −1 in D=2, retain its r factor
+in the tail bound of §2.1. Track any dependence of the supplier
+constants on the running rate μ(n) in the stopping estimate. Derive a
+stated polynomial-volume times
 exp(−c₂L^(3/8)) bound in the source model, with all constants and
 scale hypotheses explicit, and the fixed-dimensional counting extension.
 
@@ -285,23 +349,38 @@ such that for J≤J₀ and L≥L₀, after a scalar energy shift,
     δ(L)≤C L^p exp(−c₂L^(3/8)).
 
 The constants J₀,c₁,c₂,C,p,L₀ depend only on D,d,μ,c,g and the fixed
-geometry, never on L,S,G,V or J. The prototype states the native periodic-
-cube, full/collared ground-projector and both TQO hypotheses explicitly.
-The source writes out the D=2 proof; constructing and tracking the fixed-D
-counting extension is part of §§2.1–3.4, not a claim that that proof is in
-the paper. For projectors k is integral; for general positive G_A it need not be.
-Prove the isolated low-energy band has the rank of P along H₀+sV,
-0≤s≤1, when the explicit separation inequality holds. Give the gap above
-that whole band and its width ≤2δ(L). For any fixed excited band specify
+geometry, independent of L,S,G,V and J. The `spectral_band` prototype
+states the periodic-cube hypotheses and
+uses `IsLocalGroundProjector` for the full and collared ground projectors,
+`IsLocallyIndistinguishable` for TQO-1, and `ReducedKernelsAgree` for
+TQO-2. The source writes out the D=2 proof. Use D9's fixed-D locality
+estimates and track their losses through §§2.1–3.4. For the projector
+specialization k is integral; for general positive G_A the theorem uses
+the actual spectrum.
+For the same shift E and radius δ(L), prove that exactly rank(P)
+eigenvalues of H₀+V, counted with multiplicity, lie in [E−δ(L), E+δ(L)]
+when 2δ(L)<1−c₁J. Every remaining eigenvalue is at least
+E+1−c₁J−δ(L). Prove this count using the final block-diagonal model in
+§3.4: its scalar-normalized ground block is zero on P, and §2.3 applied on its
+complement gives gap at least 1−c₁J. Control the ordered
+eigenvalues across the norm-bounded remainder and carry the shift E
+through the unitary conjugations. Apply the same estimates to H₀+sV,
+0≤s≤1, with strength sJ and the same bound δ(L).
+The ground band has width at most 2δ(L) and gap at least
+1−c₁J−2δ(L) to the remaining spectrum. For any fixed excited band specify
 the stronger smallness/separation inequality before transporting it;
 large excited bands can overlap. Retain both TQO hypotheses, the
 constant-scale collar restrictions, and the scalar energy shift.
 
 *Needs:* §§2.3, 3.1, 3.4;
-Mathlib spectral continuity, finite-dimensional projections and real intervals.
+Mathlib ordered Hermitian eigenvalues, norm perturbation bounds,
+finite-dimensional projections and real intervals.
 
-Source: BHM v1 Theorem 1, p.5, and proof §4.3, pp.20–22; its proof's general positive-term convention is
-separate from the introduction's integer projector spectrum.
+Source: BHM v1 Theorem 1 and its ground-band discussion, pp.5–6;
+the scalar-normalized model and norm error in §4.3, (4.29)–(4.31),
+p.22. The multiplicity assertion follows from the ordered-eigenvalue
+comparison with that model. For general positive terms use the actual
+unperturbed spectrum.
 
 ## Layer 4: exact spectral flow and logical operators
 
@@ -321,15 +400,32 @@ D9.SpectralFlow; this section owns these band-specific hypotheses.
 *Needs:* §3.5; TauCetiRoadmap.OperatorAlgebraDynamics D9.SpectralFlow;
 Mathlib linear equivalences and orthogonal projections.
 
-Source: BHM v1 (7.2)–(7.7) and Lemma 7.1, pp.34–35; the original
+**Check.** For Hₛ=diag(0,g)+sX with g>0 inside the regime where
+F̂(±g)=−1/(±g), the generator at zero has entries A₀₁=1/g and
+A₁₀=−1/g. Thus [A,P] for P=diag(1,0) has both off-diagonal entries
+−1/g, agreeing with the derivative of the low-energy projector.
+
+Source: BHM v1 (7.2)–(7.8) and Lemma 7.1, pp.34–35; the original
 i/Hermitian inconsistency is resolved by the typed derivative identity.
 
 ### 4.2 Quasi-locality of spectral flow in both directions
 
 Verify D9.LiebRobinson's uniform per-site hypotheses for the chosen
-decompositions of H₀ and V by the cube-count conversion in §2.1, with
-N_μ(H₀)≤a and N_μ(V)≤J_LR. The upper local-norm bound on G_A is
-an additional family hypothesis and does not follow from G_A²≥G_A.
+decompositions of H₀ and V using its cube-count conversion and the
+supported decompositions retained in §2.1. For the ℓ¹ lattice metric,
+choose a spatial rate 0<ν<μ/D. A site belongs to at most rᴰ labelled
+r-cubes, each of volume at most rᴰ and diameter at most D(r−1), so
+for the chosen interactions Φ₀ and Ψ representing H₀ and V prove
+
+    N_ν(Φ₀) ≤ 4ᴰ g exp(νD),
+    N_ν(Ψ) ≤ J Σ_(r≥1) r^(2D) exp(νD(r−1)−μr) =: J_LR.
+
+The series converges since νD<μ, uniformly in L, including the r=L
+labels. Subadditivity gives N_ν(Φ₀+sΨ)≤4ᴰg exp(νD)+J_LR and
+N_ν(Ψ)≤J_LR for all s∈[0,1]. Apply D9.SpectralFlow at rate ν, not
+by identifying the cube decay rate with the spatial one. The upper
+local-norm bound on G_A is an additional family hypothesis and does
+not follow from G_A²≥G_A.
 Apply D9.SpectralFlow's forward/inverse quasi-locality and supported
 generator approximants with these constants. Express the resulting
 superpolynomial function and region/cardinality factors in the lattice
@@ -337,8 +433,7 @@ model, uniformly in L and s. This section owns the TQO-family verification
 and specialization; the generic quasi-locality theorem has sole owner
 D9.SpectralFlow. Exact-filter tails are not promoted to exponential ones.
 
-*Needs:* §§2.1, 4.1; TauCetiRoadmap.OperatorAlgebraDynamics
-D9.LiebRobinson, D9.SpectralFlow;
+*Needs:* §§2.1, 4.1; TauCetiRoadmap.OperatorAlgebraDynamics §§D9.LiebRobinson and D9.SpectralFlow;
 Mathlib Bochner integrals, commutator norms and decay estimates.
 
 Source: BHM v1 (7.12)–(7.17) and Lemma 7.2, p.37.
@@ -389,7 +484,8 @@ Source: BHM v1 §§2.3–2.4, pp.10–11; Kitaev v1 §1, pp.2–6,
 This roadmap owns the full TQO conditions, local block-diagonalization,
 Hamiltonian flow, uniform band theorem and toric stability application.
 OperatorAlgebraDynamics owns generic spin locality/Lieb–Robinson,
-second-order conjugation and exact finite-volume spectral flow. The
+commutator closure for decaying decompositions, second-order conjugation
+and exact finite-volume spectral flow. The
 finite-group lattice roadmap retains its finite gauge/ribbon/protected-
 state construction and QuantumErrorCorrection its general code theory.
 
@@ -408,9 +504,10 @@ not those broader physical claims.
 Use D9.Core for native local spin algebras, support inclusions, partial traces,
 finite-volume Hamiltonians/dynamics and interaction comparison. Use
 D9.LiebRobinson, D9.SecondOrder and D9.SpectralFlow for the actual
-finite-volume locality, nonlinear conjugation remainder and exact isolated-
-band unitary. D9.LiebRobinson defines the decomposition decay class and spatial per-site
-norm independently of this consumer. Its interval-only cardinality-norm
+finite-volume locality, commutator decomposition and nonlinear conjugation
+remainder, and exact isolated-band unitary, respectively. D9.LiebRobinson
+supplies the periodic cube and collar geometry, decomposition decay class
+and weighted per-site estimates. Its interval-only cardinality-norm
 comparison is not assumed for cubic interactions.
 
 ### From QuantumErrorCorrection and FiniteGroupLatticeAnyons
@@ -422,11 +519,12 @@ braid comparison or by the word topological.
 
 ### From Mathlib and Tau Ceti
 
-Use TauCeti.Analysis.CStarAlgebra.QuantumSpin.LocalAlgebra:
-TauCeti.QuantumSpin.inclusion_inclusion, commute_inclusion_inclusion,
-partialTrace, partialTrace_inclusion, expectation, expectation_expectation
-and Matrix.PosSemidef.quantumSpinPartialTrace. Use Mathlib's
-Unitary.conjStarAlgAut for dressed operators; its product/commutation
+Use `TauCeti.Analysis.CStarAlgebra.QuantumSpin.LocalAlgebra` and the
+native declarations `TauCeti.QuantumSpin.inclusion_inclusion`,
+`commute_inclusion_inclusion`, `partialTrace`, `partialTrace_inclusion`,
+`expectation`, `expectation_expectation` and
+`Matrix.PosSemidef.quantumSpinPartialTrace`. Use Mathlib's
+`Unitary.conjStarAlgAut` for dressed operators; its product/commutation
 identities are sanity checks. Use native finite-dimensional Hilbert operators,
 C*-matrix norms, positive
 and self-adjoint spectral calculus, partial traces, finite sums, convergent

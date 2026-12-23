@@ -1,6 +1,8 @@
 module
 
-import Mathlib
+import Mathlib.Analysis.Matrix.Order
+import Mathlib.Analysis.Matrix.Spectrum
+import Mathlib.Data.ZMod.Basic
 import TauCeti.Analysis.CStarAlgebra.QuantumSpin.LocalAlgebra
 
 /-!
@@ -10,14 +12,14 @@ The roadmap is README.md; this file is not the roadmap. These suggested
 signatures are aids, not an exhaustive checklist, and README.md is definitive.
 The full spectral-band signature below uses native periodic cubes, support
 inclusions, positive matrices, local/common-kernel projectors and real spectra.
-Its proof and the TQO-2 corollary are admitted construction targets. Dressed
+The spectral inclusion, the isolated ground-band count with multiplicity,
+and the TQO-2 corollary are admitted construction targets. Dressed
 product/commutation identities are proved sanity checks using the native
-conjugation automorphism. Section 4.1 applies OperatorAlgebraDynamics's native
-finite-dimensional ODE/spectral-projector construction; this file does not
-restate that supplier theorem. Section 5.1 constructs the toric Hamiltonian
-through FiniteGroupLatticeAnyons, whose unmerged model declarations are not
-imported here. These omissions do not assert that either theorem is unstatable.
-No missing condition is replaced by a Prop-valued placeholder.
+conjugation automorphism. The quasi-local unitary of Sections 4.1–4.2 uses
+the spectral-flow construction specified in OperatorAlgebraDynamics D9.SpectralFlow.
+The toric Hamiltonian of Section 5.1 uses the model specified in
+FiniteGroupLatticeAnyons. Both constructions are roadmap targets outside
+the pinned imports.
 -/
 
 open Matrix TauCeti.QuantumSpin
@@ -84,12 +86,14 @@ section SpectralBand
 
 open scoped Matrix.Norms.L2Operator
 
-/-- A periodic cube with corner x and r sites in each coordinate. -/
+/-- The finite-volume prototype of D9.LiebRobinson's periodic cube,
+with corner x and side parameter r. -/
 def cube (D L r : ℕ) [NeZero L] (x : Fin D → ZMod L) :
     Finset (Fin D → ZMod L) := by
   classical
   exact Finset.univ.filter fun y => ∀ i, (y i - x i).val < r
 
+/-- Configurations of the local basis on the entire periodic lattice. -/
 abbrev FullConfiguration (D L : ℕ) [NeZero L] (S : Type*) :=
   ({x : Fin D → ZMod L // x ∈ (Finset.univ : Finset (Fin D → ZMod L))} → S)
 
@@ -113,8 +117,8 @@ def IsLocalGroundProjector {D L : ℕ} [NeZero L] {S : Type*} [Fintype S] [Decid
         ∀ x, cube D L 2 x ⊆ B → fullTerm 2 x (G x) *ᵥ v = 0
 
 /-- README 3.5: uniform constants precede every lattice and Hamiltonian.
-The two-dimensional primary proof and its fixed-dimensional counting extension
-are construction targets; the general stability proof is explicitly admitted. -/
+The same shift and radius govern the spectrum inclusion and the conditional
+ground-band eigenvalue count. The proof is an admitted construction target. -/
 theorem spectral_band (D d : ℕ) (μ c g : ℝ)
     (hD : 1 ≤ D) (hd : 1 ≤ d) (hμ : 0 < μ) (hc : 0 < c)
     (hcsmall : c ≤ 1 / 4) (hg : 0 < g) :
@@ -142,13 +146,14 @@ theorem spectral_band (D d : ℕ) (μ c g : ℝ)
         ∃ Q : Matrix (FullConfiguration D L S) (FullConfiguration D L S) ℂ,
           IsLocalGroundProjector G (cube D L (r + 2) (x - 1)) Q ∧
           ReducedKernelsAgree (Finset.subset_univ (cube D L r x)) P Q) →
-      ∃ E : ℝ,
-        ∀ lam ∈ spectrum ℝ
-          ((∑ x, fullTerm 2 x (G x)) +
-            ∑ r ∈ Finset.Icc 1 L, ∑ x, fullTerm r x (V r x)),
-          ∃ k ∈ spectrum ℝ (∑ x, fullTerm 2 x (G x)),
-            |lam - E - k| ≤ c₁ * J * k +
-              C * (L : ℝ) ^ p * Real.exp (-c₂ * (L : ℝ) ^ (3 / 8 : ℝ)) := by
+      let H₀ := ∑ x, fullTerm 2 x (G x)
+      let H := H₀ + ∑ r ∈ Finset.Icc 1 L, ∑ x, fullTerm r x (V r x)
+      let δ := C * (L : ℝ) ^ p * Real.exp (-c₂ * (L : ℝ) ^ (3 / 8 : ℝ))
+      ∃ (E : ℝ) (hH : H.IsHermitian),
+        (∀ lam ∈ spectrum ℝ H, ∃ k ∈ spectrum ℝ H₀,
+          |lam - E - k| ≤ c₁ * J * k + δ) ∧
+        (2 * δ < 1 - c₁ * J →
+          (Finset.univ.filter fun i => |hH.eigenvalues i - E| ≤ δ).card = P.rank) := by
   sorry
 
 end SpectralBand
