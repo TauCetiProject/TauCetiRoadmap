@@ -10,9 +10,10 @@ conventions of the README's Conventions and §1.1 on the native algebra
 `TauCeti.TypeAHeckeAlgebra ℂ μ n`: Jordans' generator `g_i = μ T_i` (`jordansGenerator`), with
 Hecke parameter `Q = μ²`, and the exterior projection `a_i = (Q − g_i)/(1 + Q)`
 (`exteriorProjection`), which is Wenzl's projection of TypeAHeckeAlgebras (Conventions item 4).
-The three theorems are sanity checks of these conventions. They are one-step consequences of the
-native quadratic relation `TauCeti.TypeAHeckeAlgebra.T_mul_self`; for the infinite tower, Tau
-Ceti already proves the idempotence and the inversion formula as
+The three theorems are sanity checks of these conventions. The first two follow from the native
+quadratic relation `TauCeti.TypeAHeckeAlgebra.T_mul_self`; the third follows from the definitions
+when `1 + μ² ≠ 0`. For the infinite tower, Tau Ceti already proves the idempotence and the
+inversion formula as
 `TauCeti.InfiniteTypeAHeckeAlgebra.isIdempotentElem_wenzlProjection` and
 `TauCeti.InfiniteTypeAHeckeAlgebra.smul_T_eq_smul_one_sub_wenzlProjection_sub`.
 

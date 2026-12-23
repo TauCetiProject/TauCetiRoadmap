@@ -132,8 +132,8 @@ Tau Ceti `TauCeti.KnotTheory.jimboGenerator`.
 
 Sources: [J] Notation 4.1 (the operators T and S, display (4.2)) and
 Proposition 4.4; the SU(d)-type statement is the opening of [J] §4,
-which cites the quantum-group dimension comparison of Chari–Pressley
-§10.1; [NY] §§1.1, 2.1 and 4.1. The norm is the square root of
+which cites the quantum-group dimension comparison of [CP] §10.1;
+[NY] §§1.1, 2.1 and 4.1. The norm is the square root of
 [d]_(1/Q)!; the computation after [J] (4.2) prints ‖S‖=[d]_(1/q)!
 where it has computed ‖S‖².
 
@@ -145,37 +145,34 @@ For an arbitrary SU(d)-type C*-category use the projection a onto the
 exterior-square simple in X⊗X. Prove the three-strand relation
 a₁a₂a₁−γa₁=a₂a₁a₂−γa₂ for a scalar γ∈(0,1], including γ≠0.
 Define the provisional parameter Q by γ=Q/(1+Q)², normalized under
-Q↔Q⁻¹, and prove Q∈(0,1] or Q=e^(iα) with 0<α<2π/3. Fix the square
+Q↔Q⁻¹, and prove Q∈(0,1] or Q=e^(iα) with 0<α≤2π/3. Fix the square
 root μ of Q in (0,1] or μ=e^(iα/2), and give H_n(μ) the involution of
 TypeAHeckeAlgebras §3.1 for that regime (real or unit-circle); in both
 a_i is self-adjoint. Construct the *-representation of the tower
 θ:H_n(μ)→End(X^n) by g_i↦Q−(1+Q)a_i, or equivalently
 T_i↦μ⁻¹(Q−(1+Q)a_i). Prove dagger compatibility, all generator
-relations and tensor/tower naturality. Prove that a unit-circle
-parameter Q=e^(iα) with 0<α<π is a root of unity: θ is a
-*-representation for every n that is not a direct sum of the two
-representations sending every a_i to 0 or every a_i to 1, and Wenzl's
-bound on the length of the tower of such representations at unit-circle
-parameters that are not roots of unity (TypeAHeckeAlgebras §3.7)
-excludes this. Section 1.2 proves Q∈(0,1].
+relations and tensor/tower naturality. Section 1.2 uses the positive
+Markov trace to prove Q∈(0,1].
 
-*Needs:* §§0.1–0.2; TypeAHeckeAlgebras §§1.1, 3.1, 3.7;
+*Needs:* §§0.1–0.2; TypeAHeckeAlgebras §§1.1, 3.1;
 CategoricalOperatorAlgebras §CA2a; Mathlib `CategoryTheory.Linear` and
 the algebra structure on `CategoryTheory.End`.
 
 Sources: [J] Lemma 5.2 (projection relation, with [KW] Proposition 4.2
 for γ≠0), Notation 5.3 (normalization), Lemma 5.5 (range of the
-provisional parameter), Corollary 5.6 (the *-representation) and
-Lemma 5.7 (unit-circle parameters are roots of unity).
+provisional parameter) and Corollary 5.6 (the *-representation).
 
 ### 1.2 Standard traces, kernels and full endomorphism algebras
 
 Use the standard conjugate solutions to construct normalized traces on
 End(X^n). Show their pullbacks along 1.1's θ are compatible Markov traces,
-positive for 1.1's involution. Prove that the provisional parameter of 1.1
-lies in (0,1]: at a unit-circle parameter, a root of unity by 1.1, the
-positive Markov traces of TypeAHeckeAlgebras §3.7 have quotients too small
-for the infinite SU(d) tensor multiplicities of 0.1. Then compute
+positive for 1.1's involution. At a unit-circle parameter, prove that
+tr(a₁) is neither 0 nor 1: the categorical trace is faithful, while the
+exterior-square projection a is neither zero nor the identity. By
+TypeAHeckeAlgebras §3.7, deduce that Q=e^(±2πi/l), with Wenzl parameter
+a_(−k)(Q) for 2≤k≤l−2. Its positive quotient is too small for the
+infinite SU(d) tensor multiplicities of 0.1, so the provisional parameter
+lies in (0,1]. Then compute
 tr(g₁)=Q^d/[d]_Q, using TypeAHeckeAlgebras §3.6 at the real parameter. In
 the native T convention this
 is tr(T₁)=μ^d/(μ^(d−1)+μ^(d−3)+⋯+μ^(1−d)). Compare with the
@@ -500,5 +497,7 @@ group/representation, based-ring and monoidal APIs throughout.
   its final section's determinant normalization and printed Lemma 8.1.
 - [FH] W. Fulton and J. Harris, *Representation Theory*, §15;
   classical source consumed through the supplied representation interfaces.
+- [CP] V. Chari and A. Pressley, *A Guide to Quantum Groups*, Cambridge
+  University Press, 1994, §10.1.
 - [EGNO] P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik,
   *Tensor Categories*, AMS 2015, §8.27.5, the categorification application.
