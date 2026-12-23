@@ -3855,21 +3855,27 @@ Use the actual support labels, and distinguish this per-cube norm from
 N_μ. Prove sums, restriction, collar and per-site conversion estimates
 using volume-independent counting; no consumer input defines this class.
 
-For anti-Hermitian S of weak local strength, construct supported
-approximants to exp(tS)O_B exp(−tS) using S restricted to a collar.
-Prove the difference and first-derivative bounds uniformly on t∈[0,1].
-In two dimensions keep the explicit assumptions and constants of Lemma
-6.2: S (K,μ,α)-decaying, α≥6, K≤c₁(μ), B a q-square, collar width j,
-and remainder error ≤c₀(μ)(q+j)q⁴K²‖O_B‖exp(−μj).
+For a (K,μ,α)-decaying generator S with anti-Hermitian terms on
+(ℤ/Lℤ)^D, use the periodic ℓ∞ distance. Sum the labels on each support
+to obtain the interaction representing −iS. Show that
+N_μ≤KΣ_(p≥1)p^(2D−α) using at most p^D p-cube labels through each site.
+This estimate applies to every restriction to terms supported in a
+collar. For a proper cube of side s, bound the number of p-cube labels
+crossing its boundary by 2D s^(D−1)p^D by counting boundary edges.
+A full-volume collar has no crossing terms. For a q-cube B and its
+j-collar C, use the interaction restricted to C to approximate
+exp(tS)O_B exp(−tS) on C. Under α≥2D+2 and bounded K, prove the Duhamel
+error bound c t (q+j)^(D−1)q^D K‖O_B‖exp(−μj) for 0≤t≤1, with c
+uniform in L. D9.SecondOrder uses the same counts for the localized
+remainder and its derivative.
 
 *Needs:* D9.Core; Mathlib C*-operator norms, finite-dimensional exponentials,
 commutators, sums and exponential estimates; Tau Ceti QuantumSpin inclusions,
 disjoint-support commutation and conditional expectations.
 
-Source: BHM v1 Definitions 4.1–4.2, p.18; Lemma 6.2 and (6.2)–(6.6),
-p.30; (7.12)–(7.13), p.37. The finite-volume iterated-commutator and
-convolution proof is a construction target, rather than a premise obtained
-from the consuming TQO theorem.
+Source: BHM v1 Definitions 4.1–4.2, p.18; collar counting and the
+velocity estimate in the proof of Lemma 6.2, pp.31–32; (7.12)–(7.13), p.37.
+Prove the finite-volume iterated-commutator bound directly with N_μ.
 
 ### D9.SecondOrder Local commutators and second-order unitary conjugation
 
@@ -3908,29 +3914,58 @@ conditions for its terms.
 Hermitian first-order term and attains the factor 2 in the pairwise
 commutator norm estimate.
 
-For the supported local decompositions defined in D9.LiebRobinson, with
-S anti-Hermitian, construct R_S(O)=exp(S)O exp(−S)−O−[S,O]. Prove its
-integral second-derivative formula and construct the successive-collar
-decomposition with norm and support bounds. In dimension two, if S is
-(K,μ,α)-decaying and O is (J,μ,β)-decaying, α,β≥6, μ>0 and K≤c₁(μ),
-prove that R_S(O) has a (c(μ)JK²,μ/2,−1)-decaying decomposition:
+For the conjugation remainder use an anti-Hermitian S, replacing each
+supported input term S_(p,x) by (S_(p,x)−S_(p,x)†)/2. This preserves its
+support and decay bound and sums to S. Write τ_S^t=Ad exp(tS). Construct
 
-    ‖R_(r,x)‖ ≤ c(μ) J K² r exp(−μr/2),   1≤r≤L.
+    R_S(O)=τ_S^1(O)−O−[S,O]
+          = ∫₀¹ (1−t) τ_S^t([S,[S,O]]) dt.
 
-The power −1 means growth by r, not decay by r⁻¹. Keep the largest-scale
-terms, truncation error, finite-volume norm bound and original operator
-sum. For fixed D≥1, construct the counting extension with α,β≥2D+2 and
-K≤c₁(D,μ), and prove the dimension-dependent target
-‖R_(r,x)‖≤c(D,μ)JK² r^(D−1)exp(−μr/2). Establish the collar estimate
-c₀(D,μ)(q+j)^(D−1)q^(2D)K²‖O_B‖exp(−μj) first, with the full-volume
-boundary cases explicit. The sums Σ_(n≥1)n^(2D−α) and
-Σ_(n≥1)n^(2D−β) converge under these displayed exponents; prove that
-these bounds cover every geometric multiplicity in the construction.
-This fixed-D estimate is a construction target extending the explicit
-D=2 calculation, not a theorem proved in the cited source. Its polynomial
-r^(D−1) is retained in the consuming flow estimates. No total-norm smallness substitutes for local K≤c₁.
+For O supported on a q-cube B=A(q,x), let B_j be its j-neighbourhood for
+the periodic ℓ∞ distance, of side min(q+2j,L). Set S_(B_j) equal to the sum
+of the terms whose labelled supports lie in B_j and use it to form the
+supported remainder R_(S_(B_j))(O). For a collar C=B_j, set
+f(t)=τ_(S_C)^t(O)−τ_S^t(O)−t[S_C−S,O]. Use f(0)=f′(0)=0 and the
+inhomogeneous equation for f′ from (6.12) to prove, for 0≤t≤1,
 
-*Needs:* D9.LiebRobinson for supported periodic decompositions and cube
+    E_j=c₀(D,μ)(q+j)^(D−1)q^(2D) K² ‖O‖ exp(−μj),
+    ‖f′(t)‖≤t E_j,   ‖f(t)‖≤t² E_j/2.
+
+Assume μ>0, α≥2D+2 and local strength K≤c₁(D,μ), with uniform constants.
+Count the first commutator's overlapping terms and the second
+commutator's boundary-crossing terms using D9.LiebRobinson. The collar
+error at t=1 has power (q+j)q⁴ in dimension two as in Lemma 6.2. Once
+C is full, S_C=S and the error is zero.
+
+Define the initial shell as R_(S_B)(O). Bound it by 2‖S_B‖²‖O‖,
+using ‖S_B‖≤c(D,μ)q^D K. For 1≤j≤⌈(L−q)/2⌉ define the j-th
+shell as R_(S_(B_j))(O)−R_(S_(B_(j−1)))(O). The shells telescope to
+R_S(O) and have norms at most c(D,μ)E_j. Assign the shell to
+(r,z)=(min(q+2j,L), x−j·(1,…,1)) modulo L, including the first full
+collar. For each q and output label there is at most one input label
+and radius j. This uses the corner labels also at r=L, where two
+parities can give q+2j=L or L+1.
+
+Apply the shells to a (J,μ,β)-decaying decomposition of O with
+β≥2D+2. Since q+j≤r, q+j≥r/2 and Σ_(q≥1)q^(2D−β) converges,
+prove that the grouped terms sum to R_S(O) and satisfy
+
+    ‖R_(r,z)‖ ≤ c(D,μ) J K² r^(D−1) exp(−μr/2),   1≤r≤L.
+
+The D=2 bound is (c(μ)JK²,μ/2,−1)-decay under α,β≥6, so the
+polynomial factor is r. Prove that truncating the output at side m
+leaves a remainder of norm at most
+c(D,μ) J K² L^D Σ_(m<r≤L) r^(D−1) exp(−μr/2), also giving the
+finite-volume norm bound at m=0. The fixed-D proof target extends
+BHM's two-dimensional calculation.
+
+**Check.** For Pauli matrices take S=iθZ and O=X. Then
+R_S(X)=(cos(2θ)−1)X+(2θ−sin(2θ))Y. This has a quadratic leading
+term −2θ²X. If B already equals the full volume the initial shell
+is the entire remainder and the collar error vanishes.
+
+*Needs:* D9.LiebRobinson for supported periodic decompositions,
+restrictions, the uniform finite-volume Lieb–Robinson bound and cube
 counting; Mathlib operator commutators and norm bounds, exponentials,
 Bochner integrals and finite/convergent sums.
 
@@ -3939,9 +3974,11 @@ application to [S,V] in (4.23), p.21; Lemma 5.1 and Proposition 5.2,
 pp.23–28, especially (5.20)–(5.21), p.26; Corollary 5.1 and
 (5.41)–(5.44), pp.28–29. The asymmetric bound, labelled full-volume
 count and fixed-dimensional version use the counts specified above.
-Source for the remainder: BHM v1 Lemmas 6.1–6.2, p.30; local decomposition
-and collar estimates (6.20)–(6.26), p.33. The fixed-dimensional remainder
-estimate is a construction target extending the two-dimensional proof.
+Source for the remainder: BHM v1 Lemmas 6.1–6.2 and (6.1)–(6.6),
+pp.29–30; differentiated equation (6.12) and commutator estimates
+(6.15)–(6.16), pp.31–32; collar shells (6.20)–(6.26), p.33, and their
+regrouping (6.27)–(6.29), pp.33–34. The capped corner-label construction
+extends the proper-square counting at the full-volume layer.
 
 ### D9.SpectralFlow Exact finite-volume band transport
 

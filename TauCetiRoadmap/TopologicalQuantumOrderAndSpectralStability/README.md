@@ -274,7 +274,14 @@ local construction, with each S term off-diagonal and with the stated
 commutation outside its block. In dimension two use β≥2, α≥β+4, and c₂J_d<1. Prove the
 recursive strength bound K≤c₁J/(1−c₂J_d), using the padded
 commutator placement of §2.2 and verifying the outside-term
-commutations. Track the changed counting hypotheses in fixed D. This is not inversion of H₀ on
+commutations. After the idle-layer padding of §2.1, start V and S⁽¹⁾
+with labels of side at least 3, as in (5.10) and (5.16). Preserve this
+minimum side in the recursion (5.19) and (5.22): the supplied padded
+commutator has output side min(p+q,L), with p≥3, q≥1 and L≥4.
+Thus Proposition 5.2's required p≥2 holds at every step. Carry
+improper or over-cutoff outputs in the retained error of §2.1;
+do not replace this support induction by an assumed commutator bound.
+Track the changed counting hypotheses in fixed D. This is not inversion of H₀ on
 its whole space, where it has a kernel.
 
 *Needs:* §§0.2, 1.1, 2.1–2.2, 3.1;
