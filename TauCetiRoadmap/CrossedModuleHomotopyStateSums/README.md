@@ -6,9 +6,7 @@ for arbitrary groups E and H. The input records degrees of both objects
 and morphisms, and the output is a symmetric strong monoidal functor on
 oriented bordisms carrying maps to the crossed module's classifying space.
 Prove independence of geometric skeletons, relative gluing and the
-cylinder-projector construction of state spaces. For the crossed
-module 1 → G the input and target specialize to spherical G-fusion
-categories and pointed maps to BG.
+cylinder-projector construction of state spaces.
 
 TuraevViroStateSum supplies realized skeletons, their primary moves and
 the ungraded contraction and projector comparisons. PivotalSpherical
@@ -301,8 +299,11 @@ For S¹×S², take a point p ∈ S¹, an embedded loop γ ⊂ S², and the
 one-vertex, one-edge skeleton P = ({p}×S²) ∪ (S¹×γ), with two disk
 regions, one annulus region and two complementary balls. A χ-labeling
 of P is a tuple ℓ = (x,y,z,e) ∈ H³ × E with χ(e) = z⁻¹xzy, where x,y
-label the disks and z the annulus; let `g_ℓ` be the class it
-represents. Prove `Z_C(S¹×S²,g_ℓ) = 1` for every such ℓ. Because P
+label the disks, z the annulus, and e is the E-label of the edge for a
+fixed orientation of the edge and the regions and a fixed choice of
+adjacent ball branch ([SV] Example 7.2 fixes them by a picture); let
+`g_ℓ` be the class it represents. The value below does not depend on
+these choices. Prove `Z_C(S¹×S²,g_ℓ) = 1` for every such ℓ. Because P
 has an annulus region, Lemma 6.1 gives only injectivity here: the
 classes `g_ℓ` need not exhaust [S¹×S²,Bχ], and no value is asserted
 for other classes. §3.1's Check exhibits a class with invariant 0.
@@ -403,17 +404,7 @@ argument in the gluing formula.
 
 ## Layer 3: comparisons and explicit inputs
 
-### 3.1 Aspherical targets, constant maps and phantom-map controls
-
-For χ = (1 → G), with G an arbitrary group, construct the comparison
-Bχ ≃ BG and the equivalence of χ-surfaces/bordisms with pointed
-surfaces/bordisms carrying pointed maps to BG. Compare the filtered
-homotopy relation with ordinary pointed homotopy, and the graded
-algebra input with ordinary spherical G-fusion categories. These
-identifications specialize the closed invariants and the HQFT of
-§§1.2 and 2.2 to χ = (1 → G), with the same neutral D normalization.
-Their comparison with any separately constructed G-skeleton state sum
-is not a target of this roadmap.
+### 3.1 Constant maps, push-forwards and phantom-map controls
 
 For any χ, restrict to constant target maps and prove the symmetric
 monoidal comparison with the ordinary Turaev–Viro theory of `C¹₁`.
@@ -458,7 +449,8 @@ this expression. Deduce that the invariant is nonzero exactly when
 g lifts through i.
 
 Give Example 7.10 with k = ℚ, E = C₂,
-H = C₂×C₃, χ(a) = (a,1), and the push-forward to χ' : C₂ → 1.
+H = C₂×C₃, χ(a) = (a,1), and the push-forward of the linearized
+model of §0.2 to χ' : C₂ → 1.
 For target Bχ' ≃ K(C₂,2) compute the RP³ invariant as 1/3 on
 the null class and 0 on the other class. Prove H²(C₃,C₂) = 0
 by the finite cyclic cohomology comparison with trivial action;
@@ -497,16 +489,22 @@ PL manifolds and boundary gluing retain their supplier owners. The
 native crossed-module groupoid is reused; its monoidal structure is
 supplied by GrCategoriesAndCrossedModules. The geometric nerve of the
 crossed module's categorical group, its realization and its absolute
-homotopy groups are owned by HigherGroupoidClassifyingSpaces. The
-graph-free G-skeleton state sum of a spherical G-fusion category for
-arbitrary G, and every comparison of it with the χ = (1 → G)
-specialization of §3.1, belong to GradedCentresAndHQFTComparison; this
-roadmap neither consumes nor rebuilds them. No Gr-category cohomological classification is
-required here.
+homotopy groups are owned by HigherGroupoidClassifyingSpaces. No
+Gr-category cohomological classification is required here.
 
-Through χ = (1 → G) the target recovers the Turaev–Virelizier
-state-sum invariant and HQFT of a spherical G-fusion category, as
-restated in [SV] after Theorem 7.1 and in §8.8. The surgery HQFT,
+The χ = (1 → G) specialization is owned by
+GradedCentresAndHQFTComparison §3.3, which consumes §§1.2 and 2.2
+here: the comparison B(1 → G) ≃ BG, the equivalence of χ-surfaces and
+χ-bordisms with pointed surfaces and bordisms carrying pointed maps to
+BG, the comparison of the filtered homotopy relation with pointed
+homotopy, the identification of the χ-fusion input with spherical
+G-fusion input, and hence the recovery of the Turaev–Virelizier
+state-sum invariant and HQFT ([SV] after Theorem 7.1 and §8.8). The
+graph-free G-skeleton state sum for arbitrary G and its comparisons
+belong to that roadmap as well. This roadmap neither consumes nor
+rebuilds any of them, and no section here depends on that roadmap.
+
+The surgery HQFT,
 graded-centre comparison, complete classification of HQFTs, extended
 theories with corners and the cocycle-twisted cohomological conjecture
 of [SV] §7.4 are outside this specification.
@@ -561,9 +559,10 @@ and Kan comparisons, and §§8.8, 8.11 the group-classifying and mapping-
 space comparisons. §§4.1–4.3 and 8.10 supply the cellular and ordinary
 cohomological representability comparisons used in the RP³ and S¹×S²
 examples. The relative crossed module of the filtered pair is an
-explicit target here. ClassifyingSpaces §§1.1–1.3
-supplies the pointed aspherical comparison for the χ = (1 → G)
-specialization, and §2.2 compares BG cohomology with group cohomology.
+explicit target here. ClassifyingSpaces §§1.1–1.3 supplies the
+pointed classification of maps into BH, used for the lift set
+[M,BH]_* of the χ-vect formula in §3.1, and §2.2 compares BG
+cohomology with group cohomology.
 None of these suppliers is taken to classify all
 connected 2-types by itself.
 
@@ -598,8 +597,9 @@ Ceti's `TauCeti.CrossedModule.boundary`, `TauCeti.CrossedModule.act`,
   targets.
 - Turaev and Virelizier, *On 3-dimensional Homotopy Quantum Field
   Theory, Part I*, International Journal of Mathematics 23 (2012),
-  1250094. The aspherical comparison above uses its restatement in
-  [SV] Remark 4.11, §8.8 and the remark after Theorem 7.1.
+  1250094, cited through its restatement in [SV] Remark 4.11, §8.8
+  and the remark after Theorem 7.1; its comparison with the
+  χ = (1 → G) specialization is outside this roadmap (see Scope).
 - Sözer and Virelizier, [*3d TQFTs and 3-manifold invariants*](https://arxiv.org/abs/2401.10587),
   arXiv v1, §7.3, for the distinction between homotopy 1-type and
   2-type constructions and the separate graded-centre comparison.
