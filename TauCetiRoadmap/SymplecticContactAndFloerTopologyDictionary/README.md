@@ -1877,7 +1877,8 @@ On the global Coulomb slice `W` of §8.3 the downward gradient flow of `CSD` is 
 circle acting on spinors (LM18 §3.3). Let `V^µ_λ` be the span of the eigenvectors of `l` with
 eigenvalues in `(λ, µ]`, and `p^µ_λ` the projection onto it. For `λ ≪ 0 ≪ µ` and `R` with every
 finite-energy trajectory in the ball `B(R)`, let `u^µ_λ` be a compactly supported smooth function
-on `V^µ_λ`, equal to `1` on `B(3R)` and invariant under the circle, for example `ρ(‖x‖²)` with `ρ`
+on `V^µ_λ`, equal to `1` on `B(3R)` (Man03 §6, printed p. 907) and invariant under the circle,
+for example `ρ(‖x‖²)` with `ρ`
 smooth, compactly supported and equal to `1` on `[0, 9R²]`, the constant circle acting by
 isometries of the Sobolev norm that defines the balls (LM18 §3.5). Let `φ^µ_λ` be the flow on
 `V^µ_λ` of the downward field `−u^µ_λ (l + p^µ_λ c)`, whose trajectories in `B(3R)` solve
