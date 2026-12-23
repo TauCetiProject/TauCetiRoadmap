@@ -65,7 +65,9 @@ theorem, and the fourth the results on abelian groups and Takai duality
 `(A⋊_αG)⋊_α̂Ĝ≅A⊗K(L²(G))`. The fifth and sixth build groupoid C*-algebras,
 disintegrate their representations and prove that equivalent groupoids have
 Morita equivalent C*-algebras; the sixth also obtains the simplicity of the
-Cuntz algebras `O_n`, n≥2, from a groupoid model. The last three prove that
+Cuntz algebras `O_n`, n≥2, from a groupoid model, and defines the
+topological full groups of ample groupoids and the amenable actions of
+groups on spaces and on C*-algebras. The last three prove that
 `K_β`, when nonempty, is a Choquet simplex, build the CAR and Weyl algebras
 with their free equilibrium states, and study quantum spin systems, including
 the thermodynamic limit and the variational principle.
@@ -83,7 +85,9 @@ the full/reduced agreement and, with V11's Plancherel and Pontryagin
 duality theorems, builds the identification `C*(Ĝ)≅C₀(G)` that D4.LCAWeyl
 and D4.Takai use. D5–D6 use D1's integration tools, D1.Modules and the
 standard-fibre model of D5.Fields over VonNeumannAlgebras V4.0.Fields'
-measurable fields, and compare transformation groupoids with D1–D2. D7–D9
+measurable fields, and compare transformation groupoids with D1–D2.
+§D6.FullGroups and §D6.AmenableActions come after the rest of D6, the
+second also using D2's standard module `L²(G,A)` and Reiter criteria. D7–D9
 form the equilibrium development on Tau Ceti's KMS, ground-state and
 finite-volume spin theory. Operator K-theory consumes crossed products and
 duality. The dependency order of the twisted sections is
@@ -104,7 +108,8 @@ headline theorems that are not statable and the carrier each lacks.
 C*-algebras are complex and may be nonunital. Groups in D1–D4 are arbitrary
 locally compact Hausdorff groups; separability and second countability are not
 standing assumptions there. Groupoids in D5–D6 are second-countable locally
-compact Hausdorff topological groupoids with Haar systems. Equilibrium theory
+compact Hausdorff topological groupoids with Haar systems, except in
+§D6.FullGroups, which states its own wider hypotheses. Equilibrium theory
 in D7 allows nonunital algebras except where unitality is specified; the CAR,
 Weyl, and spin algebras in D8–D9 are unital.
 
@@ -269,7 +274,7 @@ proving that the two universal properties induce inverse maps.
   projection being the first summand; for `I=A` the quotient is 0 and the
   first map is an isomorphism.
 
-*Needs:* BanachAlgebras A7 (vector integration, Haar modular identities,
+*Needs:* BanachAlgebras Layer 7 (vector integration, Haar modular identities,
 localized Fubini); Tau Ceti `NonUnitalStarAlgHom.multiplierExtension`
 (the Hilbert-space multiplier extension); CStarAlgebras C1.7
 (extensions into `M(B)` and the strict topology); CStarAlgebras C5.1–C5.2
@@ -384,7 +389,7 @@ spans a dense subspace when the pairing has dense range, since
 *Needs:* Mathlib `CStarModule`, `WithCStarModule.instCStarModuleComplex` and
 `CStarMatrix` (the carrier of the Gram-matrix Check); the induced Hilbert
 spaces, induced representations and imprimitivity bimodules of
-HilbertModules H3, with H1's completion over dense *-subalgebras; Mathlib
+HilbertModules Layer 3, with H1's completion over dense *-subalgebras; Mathlib
 `CStarAlgebra.approximateUnit`.
 
 ### D1.CentralTwists. Continuous central multiplier cocycles
@@ -675,8 +680,8 @@ CStarAlgebras C1.7 (the strict topology, multiplier
 extensions into `M(B)`); Tau Ceti `TauCeti.CStarAction.multiplier` and
 `NonUnitalStarAlgHom.multiplierExtension` (π̃ and ρ̃); Mathlib
 `CStarAlgebra.approximateUnit`;
-BanachAlgebras A7 (Haar integration, modular character, localized Fubini);
-D1.Modules with the induced Hilbert spaces of HilbertModules H3;
+BanachAlgebras Layer 7 (Haar integration, modular character, localized Fubini);
+D1.Modules with the induced Hilbert spaces of HilbertModules Layer 3;
 Tau Ceti `twistedMonoidAlgebra` and `TwistedMonoidAlgebra.equivOfCoboundary`
 for the discrete scalar comparison; Mathlib `DoubleCentralizer` and `unitary`.
 
@@ -823,7 +828,7 @@ statement here uses the projective quotient `U(H)_s/𝕋`.
 `MeasureTheory.Measure.div_mem_nhds_one_of_haar_pos`, `MonoidHom.isOpenMap_of_sigmaCompact`,
 `PolishSpace`, `MeasureTheory.AnalyticSet`, `MeasurableEquiv`, `MeasurableMul₂`,
 `MeasurableInv`, `MeasureTheory.Measure.IsHaarMeasure` and `StandardBorelSpace`;
-BanachAlgebras A7 (Haar integration and Fubini); Mathlib `unitary`; Williams, Appendix D as cited at each claim.
+BanachAlgebras Layer 7 (Haar integration and Fubini); Mathlib `unitary`; Williams, Appendix D as cited at each claim.
 
 ### D1.TwistedBorel. Scalar Borel fibers of circle extensions
 
@@ -889,7 +894,7 @@ unqualified set-theoretic central cocycle.
 
 *Needs:* D1.BorelPrefix (Mackey topology, coefficient comparison,
 automatic continuity, strong-Borel correspondence); D1 (full completion,
-approximate units, pair recovery); BanachAlgebras A7 (lcsc scalar Fubini);
+approximate units, pair recovery); BanachAlgebras Layer 7 (lcsc scalar Fubini);
 CStarAlgebras C1.7 (multipliers of `C*(E_ω)`).
 
 ### Examples
@@ -1021,9 +1026,9 @@ RepresentationTheory/CompactGroups.
 
 *Needs:* Tau Ceti's regular covariant representation, integrated forms and
 full crossed product with its canonical multipliers; D1 (the universal
-property into multiplier algebras, the ideal short exact sequence); D1.Modules with HilbertModules H3
+property into multiplier algebras, the ideal short exact sequence); D1.Modules with HilbertModules Layer 3
 (induced Hilbert spaces through a module with a left action by adjointable
-maps); BanachAlgebras A7 (Haar
+maps); BanachAlgebras Layer 7 (Haar
 integration, `L¹(G)` convolution, the Fubini and support arguments);
 AmenableGroups (invariant means on Haar `L∞`, Layer 7's `L¹` approximation
 and Layer 5's Følner sets); CStarAlgebras C5.1–C5.2 (minimal and maximal
@@ -1230,7 +1235,7 @@ on them or on von Neumann crossed-product duality.
 
 *Needs:* D1.CentralTwists (twisted L¹, full completion, multiplier maps,
 cochain transport); D2 (regular module, expectation, P₁/P₂ approximation,
-tensor identification); D1.Modules with HilbertModules H3
+tensor identification); D1.Modules with HilbertModules Layer 3
 (induced Hilbert spaces); CStarAlgebras C5.1–C5.2 (tensor products) and
 C6.1–C6.2, C6.5 and C7.1 (nuclearity, exactness); Mathlib `PontryaginDual` (compact for discrete G) and
 `CharacterModule.exists_character_apply_ne_zero_of_ne_zero`.
@@ -1690,9 +1695,9 @@ H3's.
 
 *Needs:* D1 (crossed products, universal property, integrated forms,
 multiplier maps); D1.Modules (the module conventions, the stage lemma) with
-HilbertModules H1 and H3 (imprimitivity bimodules, their completion,
+HilbertModules Layer 1 and Layer 3 (imprimitivity bimodules, their completion,
 induced Hilbert spaces); D2 (regular representations, for the compact
-operator identification); BanachAlgebras A7 (Haar measures on G and H,
+operator identification); BanachAlgebras Layer 7 (Haar measures on G and H,
 modular identities); Mathlib Haar measure on `G/H` and the quotient
 integral formula, with the quasi-invariant-measure version for a closed
 non-normal H as a target here; CStarAlgebras C1.7
@@ -1848,11 +1853,11 @@ measure.
 *Needs:* BanachAlgebras A7.CharactersAndUniqueness (`L¹(G)`, the
 character correspondence with its topology, Riemann–Lebesgue); Tau Ceti
 `TauCeti.CStarAction.FullCrossedProduct` (`C*(G)=ℂ⋊G`, its universal norm
-and canonical unitaries, the integrated form of λ); VonNeumannAlgebras V11
+and canonical unitaries, the integrated form of λ); VonNeumannAlgebras Layer 11
 (the Fourier transform on `L¹(G)` and the Fourier isomorphism
 `C*_r(G)≅C₀(Ĝ)` with `‖λ(f)‖=sup|f̂|`); D2 (the amenable comparison) and
 Tau Ceti `TauCeti.Amenable.of_commGroup` (abelian groups are amenable); the dual Haar measure, Plancherel unitary, Fourier inversion
-and Pontryagin duality theorem of VonNeumannAlgebras V11; Mathlib
+and Pontryagin duality theorem of VonNeumannAlgebras Layer 11; Mathlib
 `PontryaginDual`, `Circle`, Haar measure with `Measure.IsHaarMeasure` and
 `Measure.Regular`, and `Lp`; Tau Ceti `TauCeti.circleEquivPontryaginDualInt`
 and Mathlib `Real.instFourierTransform` with `Real.fourier_eq'` for the
@@ -1933,7 +1938,7 @@ second real-case proof is given here.
 
 *Needs:* D3 (`C₀(G)⋊G≅K(L²G)` with its integral kernels); D4.Harmonic
 (the dual group and `C*(Ĝ)≅C₀(G)`); the Pontryagin duality theorem and the
-dual Haar measure of VonNeumannAlgebras V11; Tau Ceti's integrated forms
+dual Haar measure of VonNeumannAlgebras Layer 11; Tau Ceti's integrated forms
 and `NonUnitalStarAlgHom.multiplierExtension` (the extension of π to
 multipliers); CStarAlgebras C2.3–C2.4 (the representation theory of compact
 operators); Mathlib `PontryaginDual`, `Lp`, `lp` and
@@ -1986,7 +1991,7 @@ specified maps, not merely an abstract Morita equivalence.
 the amenable comparison for abelian G); D3 (`C₀(G)⋊G≅K(L²G)` by integral
 kernels); D4.Harmonic (`C*(Ĝ)≅C₀(G)`, the full/reduced agreement); the dual
 Haar measure with the Plancherel unitary, Fourier inversion and the
-Pontryagin duality theorem of VonNeumannAlgebras V11; Mathlib
+Pontryagin duality theorem of VonNeumannAlgebras Layer 11; Mathlib
 `PontryaginDual`.
 
 ### Examples
@@ -2072,7 +2077,7 @@ and almost-everywhere equality rather than an independent measure language.
 
 *Needs:* LieGroupoidsPoisson G0.0
 (the total-arrow and composable-arrow topologies); D1–D2
-(the group and transformation-groupoid comparisons); BanachAlgebras A7
+(the group and transformation-groupoid comparisons); BanachAlgebras Layer 7
 (Haar measure and modular identities); CStarAlgebras C1.7
 (multipliers); Tau Ceti `TauCeti.CStarAction.FullCrossedProduct` (full
 completions); Mathlib Radon measures, `Measure.rnDeriv`, measurable maps
@@ -2377,11 +2382,21 @@ along `Z₁`, naturally in both factors.
 
 *Needs:* D5 (Haar systems, the convolution algebras, full and reduced
 completions, the regular representations); D1.Modules (the module
-conventions, the stage lemma) with HilbertModules H1 and H3
+conventions, the stage lemma) with HilbertModules Layer 1 and Layer 3
 (imprimitivity bimodules, their completion); D2 (the regular kernel);
 CStarAlgebras C1.3 and C1.7 (ideals, multipliers).
 
-For étale groupoids use the canonical counting Haar system. Develop open
+A groupoid G of D5, a second-countable locally compact Hausdorff
+topological groupoid whose unit space `G⁰` is identified with the set of
+identity arrows, is étale when its range and source maps `r,s:G→G⁰` are
+local homeomorphisms (Mathlib's `IsLocalHomeomorph`; Sims, Definition
+2.4.1, p. 12, asks it of r); either condition
+implies the other, since inversion is a homeomorphism of G exchanging r
+and s. Prove that `G⁰` is then open in G (Sims, Lemma 2.4.2, p. 12), as
+the image of a continuous section of s, and closed, since G is Hausdorff
+(Sims, Lemma 2.3.2, p. 11), and that every range
+fibre `Gᵘ=r⁻¹(u)` is discrete. For étale groupoids use the canonical
+counting Haar system. Develop open
 bisections, their product and inverse, locally finite compact-support
 decompositions, and the ample specialization using compact open bisections.
 Construct the injective coefficient-function map `j:Cr*(G)→C₀(G)` extending
@@ -2465,7 +2480,7 @@ algebras, regular representations); D2 (the expectation on discrete group
 algebras, amenability); CStarAlgebras C1.3 (ideals) and
 C6.1–C6.2 and C6.5 (nuclearity, completely positive
 approximations); Mathlib `CStarAlgebra.approximateUnit`; Mathlib `IsOpen`,
-`interior` and locally finite partitions of unity.
+`interior`, `IsLocalHomeomorph` and locally finite partitions of unity.
 
 Construct the tail-equivalence groupoid of a Bratteli diagram with a single
 initial vertex, finite levels and edge sets, every vertex reachable from
@@ -2596,20 +2611,299 @@ the O_n target above.
 *Needs:* Mathlib `HilbertBasis`, `HilbertBasis.repr`, `exists_hilbertBasis`,
 `Nat.divModEquiv`, `ContinuousLinearMap.adjoint`.
 
+### D6.FullGroups. Ample groupoids and topological full groups
+
+Let G be a topological groupoid of LieGroupoidsPoisson G0.0 whose unit
+space G⁰, identified with the set of identity arrows, is locally compact
+Hausdorff, and which is étale in D6's sense: its range and source maps
+`r,s:G→G⁰` are local homeomorphisms. G itself need not be Hausdorff, and
+neither G nor G⁰ need be second countable; no Haar system enters this
+section. The étale groupoids of D6 are the second-countable Hausdorff
+ones. As in D6, G⁰ is open in G, as the image of a continuous section of
+s. Prove that G⁰ is closed in G exactly when G is Hausdorff (Sims, Lemma
+2.3.2, p. 11, for the locally compact groupoids with Hausdorff unit space
+of his Definition 2.3.1, p. 10, which include these): arrows with
+different sources are separated through s; for γ≠η with `s(γ)=s(η)` the
+arrow `γη⁻¹` is not a unit, and if G⁰ is closed, continuity of
+`(γ,η)↦γη⁻¹` on pairs with a common source gives neighbourhoods of γ and
+η with no common element ξ, since `ξξ⁻¹` is a unit. The open bisections
+are, as in D6, the open sets U⊆G on which r and s are injective, hence
+homeomorphisms onto open subsets of G⁰, with the products
+`UV={γη : γ∈U, η∈V, s(γ)=r(η)}` and inverses `U⁻¹={γ⁻¹ : γ∈U}`. Prove
+that the product of two compact open bisections is a compact open
+bisection: UV is open, being the set of ξ with `r(ξ)∈r(U)` and `δ⁻¹ξ∈V`
+for the arrow δ of U with `r(δ)=r(ξ)`, and it is the image under
+multiplication of `(U×V)∩{(γ,η) : s(γ)=r(η)}`, which is compact because
+G⁰ is Hausdorff. Call G ample when its compact open bisections form a
+basis of its topology. Prove that G is ample exactly when G⁰ is totally
+disconnected: the compact open bisections inside the open set G⁰ are
+compact open subsets of G⁰; conversely a locally compact Hausdorff
+totally disconnected space is zero-dimensional (Mathlib's
+`ZeroDimensionalSpace` instance for such spaces, with
+`isTopologicalBasis_isClopen`), so it has a basis of compact open sets,
+and for γ in an open bisection U the inverse of `r|_U` carries a compact
+open neighbourhood of `r(γ)` inside `r(U)` onto a compact open bisection
+through γ inside U. In an ample G every compact subset of G⁰ lies in a
+compact open one, and for a compact open `K⊆G⁰` the reduction
+`G|_K=r⁻¹(K)∩s⁻¹(K)`, the restriction of LieGroupoidsPoisson G0.0 to the
+subset K of objects and D5's reduction when G is a groupoid of D5, is
+open and closed in G, since K is open and closed in G⁰, and is an ample
+groupoid with compact unit space K.
+
+A full bisection is a bisection σ with `s(σ)=r(σ)=G⁰`; for it
+`σ⁻¹σ=s(σ)` and `σσ⁻¹=r(σ)` are both the unit space. When G⁰ is
+compact, the topological full group `[[G]]` of an ample G is the set of
+compact open full bisections (Nekrashevych, Definition 2.3, p. 4, for a
+Cantor unit space), a group under the product of bisections,
+with identity G⁰ and inverse `σ↦σ⁻¹`. When G⁰ is only locally compact,
+`[[G]]` is the set of open full bisections σ such that `σ∖G⁰` lies in a
+compact subset of G. Prove that each such σ is `τ⊔(G⁰∖K)` for a compact
+open `K⊆G⁰` and some `τ∈[[G|_K]]`, so that `[[G]]` is the directed
+union, over the compact open `K⊆G⁰` ordered by inclusion, of the groups
+`[[G|_K]]`, embedded by `τ↦τ⊔(G⁰∖K)` and for `K⊆K'` into each other by
+`τ↦τ⊔(K'∖K)`; for compact G⁰ the two descriptions agree, by `K=G⁰`. No
+effectiveness is assumed: the elements of `[[G]]` are sets of arrows,
+and distinct elements may move the units in the same way (the remark
+after Nekrashevych's Definition 2.3 sets this against the definition of
+the full group as a group of homeomorphisms of G⁰).
+
+Each `σ∈[[G]]` defines the homeomorphism `θ_σ=r∘(s|_σ)⁻¹` of G⁰, the
+identity outside a compact open set. Prove that `σ↦θ_σ` is a group
+homomorphism into Mathlib's `Homeomorph G⁰ G⁰`, `θ_(στ)=θ_σ∘θ_τ`, whose
+kernel consists of the elements of `[[G]]` contained in the isotropy
+`{γ : r(γ)=s(γ)}`, and that it is injective exactly when G is effective
+in D6's sense, `interior{γ : r(γ)=s(γ)}=G⁰`. If G is not effective, a
+non-unit arrow in the interior of the isotropy lies in a compact open
+bisection V contained in the isotropy, and `V⊔(G⁰∖s(V))` is a
+nontrivial element of the kernel: the union is disjoint, since a unit
+u∈V has `u=s(u)∈s(V)`, and `G⁰∖s(V)` is open, since the compact set s(V)
+is closed in G⁰. When G is not Hausdorff, V cannot always be chosen
+disjoint from G⁰ (Checks).
+
+For a group Γ acting on a topological space X by homeomorphisms, the
+full group `[[Γ|X]]` is the set of homeomorphisms h of X that locally
+agree with Γ: every x∈X has an open neighbourhood U and some γ∈Γ with
+`h(y)=γy` for all y∈U. Prove that it is a subgroup of `Homeomorph X X`
+containing the image of Γ (if h agrees with γ on U∋x and k with δ on
+V∋h(x), then kh agrees with δγ on `U∩h⁻¹(V)`, and `h⁻¹` agrees with
+`γ⁻¹` on the open set `h(U)`) and that it is its own full group. Write
+`[[Γ|X]]_c` for its subgroup of elements equal to the identity outside a
+compact subset of X; for compact X the two coincide. A group Γ of
+homeomorphisms of X is full when `[[Γ|X]]=Γ`. On a compact Hausdorff
+totally disconnected X local agreement is agreement on the pieces of a
+finite clopen partition, by compactness and a clopen basis. The definition uses
+no groupoid. The full group `[R]` of a measured equivalence relation,
+made of measurable automorphisms modulo null sets, is VonNeumannAlgebras
+§11.15's and is a different object.
+
+For a countable discrete Γ acting on a second-countable locally compact
+Hausdorff totally disconnected X, the transformation groupoid `Γ⋉X` of
+D5, with arrows `(g,x):x→gx`, is ample. Prove that `σ↦θ_σ` maps
+`[[Γ⋉X]]` onto `[[Γ|X]]_c`: an element h of `[[Γ|X]]_c` equal to the
+identity outside a compact open K maps K onto itself, and if h agrees
+with `γ_1,…,γ_n` on the pieces of a clopen partition `K=U_1⊔⋯⊔U_n`, then
+`h=θ_σ` for `σ=({γ_1}×U_1)⊔⋯⊔({γ_n}×U_n)⊔({e}×(X∖K))`. Its kernel is
+trivial exactly when the fixed-point set of every g≠e has empty
+interior, which is the effectiveness of `Γ⋉X`, since the isotropy is the
+union of the sets `{g}×Fix(g)` and each `{g}×X` is open.
+
+*Needs:* LieGroupoidsPoisson G0.0 (topological groupoids, restriction to
+a subset of objects); D6 (the étale condition, open bisections with their
+products and inverses, effectiveness); D5 (reductions, transformation
+groupoids); Mathlib `IsLocalHomeomorph`, `TotallyDisconnectedSpace`,
+`ZeroDimensionalSpace`, `isTopologicalBasis_isClopen`, `IsClopen` and
+`Homeomorph`.
+
+**Checks.**
+
+- The pair groupoid of an n-point discrete X: the full bisections are
+  the graphs `σ_π={(π(x),x) : x∈X}` of the permutations π of X, and
+  `σ_πσ_ρ=σ_(πρ)` because `(π(y),y)(ρ(x),x)` is defined exactly for
+  `y=ρ(x)` and equals `(πρ(x),x)`; so `[[X×X]]≅S_n`, with `θ_(σ_π)=π`,
+  and the homomorphism to homeomorphisms is injective, the pair groupoid
+  being effective.
+- A discrete group H as a one-unit groupoid: a full bisection is a
+  singleton `{h}` and `{h}{k}={hk}`, so `[[H]]≅H`, while the only
+  homeomorphism of the one-point unit space is the identity. The kernel
+  of `σ↦θ_σ` is all of H, matching the fact that H, whose isotropy is
+  all of H, is effective only when trivial; a definition of the full
+  group as a group of homeomorphisms of G⁰ would lose H.
+- A noncompact unit space: for the pair groupoid of ℕ, discrete, the
+  compact open K are the finite sets, `[[G|_K]]` is the symmetric group
+  of K, and `[[G]]` is the countable group of permutations of ℕ moving
+  finitely many points. The graph of every permutation of ℕ is an open
+  full bisection, so dropping the condition that `σ∖G⁰` lie in a compact
+  set would give the uncountable group of all permutations.
+- A groupoid that is not Hausdorff: let `X={0}∪{1/n : n≥1}⊆ℝ` and let G
+  consist of the units X and one more arrow γ from 0 to 0 with `γγ=0`, the
+  sets `{γ}∪{1/n : n≥N}` forming a basis of neighbourhoods of γ and X
+  being open in G with its own topology. The structure maps are continuous, and r and
+  s map each of these neighbourhoods homeomorphically onto a neighbourhood
+  of 0 in X, so G is étale, and ample with compact unit space X. Every
+  neighbourhood of γ meets every neighbourhood of the unit 0, so G is not
+  Hausdorff and γ lies in the closure of G⁰. The full bisections are X and
+  `X_γ=(X∖{0})∪{γ}`, both compact and open, and `X_γX_γ=X`, so
+  `[[G]]≅ℤ/2`, while `θ` is trivial. The isotropy is all of G, an open
+  set, so G is not effective, and `X_γ=V⊔(G⁰∖s(V))` for the compact open
+  bisection `V={γ}∪{1/n : n≥N}`, which contains units; no compact open
+  bisection through γ misses G⁰.
+- `Γ=ℤ/2` acting on `X={1,2,3,4}` by `(1 2)(3 4)`: `[[Γ|X]]` consists of
+  the identity, `(1 2)`, `(3 4)` and `(1 2)(3 4)`, each of which agrees at
+  every point with the identity or the generator, so `[[Γ|X]]≅(ℤ/2)²` and
+  Γ is not full, while `[[Γ|X]]` is. The action is free, so `Γ⋉X` is
+  effective, and `[[Γ⋉X]]≅(ℤ/2)²` as well: a full bisection chooses the
+  identity or the generator on each of the two orbits.
+
+### D6.AmenableActions. Topologically amenable actions and amenable actions on C*-algebras
+
+Let a discrete group Γ act on a locally compact Hausdorff space X by
+homeomorphisms. Write `Prob(Γ)` for the probability vectors of `ℓ¹(Γ)`,
+the nonnegative `m∈lp (fun _ : Γ => ℝ) 1` with `Σ_h m(h)=1`, with the ℓ¹
+metric, which on `Prob(Γ)` gives the topology of pointwise convergence,
+and let Γ act on it by `(g·m)(h)=m(g⁻¹h)`. The action on X is
+topologically amenable when there is a net of continuous maps
+`m_i:X→Prob(Γ)` with `sup_(x∈C)‖g·m_i(x)−m_i(gx)‖₁→0` for every g∈Γ and
+every compact C⊆X; for compact X the convergence is uniform on X. Prove
+that for countable Γ and second-countable X this is D6's topological
+amenability of the transformation groupoid `Γ⋉X` of D5: identifying the
+range fibre `{(h,h⁻¹x) : h∈Γ}` over x with Γ by `(h,h⁻¹x)↦h`, the
+push-forward along the arrow `(g,x)` is left translation by g, every
+compact set of arrows lies in some `F×C` with F finite and C compact,
+and continuity of the system, tested on `C_c(Γ⋉X)`, is continuity of
+each `x↦m_i(x)(h)`. Prove that topological amenability passes to closed
+invariant subsets and pulls back along continuous equivariant maps
+`Y→X` by composition with the `m_i`, and that every action of an
+amenable discrete group is topologically amenable, through the constant
+maps whose values are the Reiter functions of D2's P₁ criterion.
+
+Let α be an action of a locally compact Hausdorff group G on a
+C*-algebra A (Tau Ceti's `TauCeti.CStarAction`), and μ a left Haar
+measure. On D2's standard module `L²(G,A)`, the completion of `C_c(G,A)`
+for `⟨ξ,η⟩_A=∫ξ(s)*η(s)dμ(s)` with `(ξa)(s)=ξ(s)a` and
+`‖ξ‖₂=‖⟨ξ,ξ⟩_A‖^(1/2)`, let A act on the left by `(aξ)(s)=aξ(s)` and G by
+the diagonal action `(α̃_gξ)(s)=α_g(ξ(g⁻¹s))`. Prove that left
+multiplication by a is adjointable, with adjoint left multiplication by
+`a*` and norm at most `‖a‖`, that `α̃_g` preserves `C_c(G,A)` and
+satisfies `⟨α̃_gξ,α̃_gη⟩_A=α_g(⟨ξ,η⟩_A)` by left invariance of μ, hence
+is isometric, and that `α̃_g(aξb)=α_g(a)(α̃_gξ)α_g(b)`. The action α is
+amenable when there is a net `(ζ_i)` in `C_c(G,A)` with
+
+```
+‖ζ_i‖₂ ≤ 1,
+⟨ζ_i,ζ_i⟩_A a → a                      for every a∈A,
+‖aζ_i − ζ_i a‖₂ → 0                     for every a∈A,
+sup_(g∈K) ‖(ζ_i − α̃_g ζ_i) a‖₂ → 0     for every compact K⊆G and a∈A.
+```
+
+The second condition says that `⟨ζ_i,ζ_i⟩_A→1` strictly in `M(A)`, its
+mirror `a⟨ζ_i,ζ_i⟩_A→a` following by taking adjoints. The four conditions
+are an equivalent form of the quasi-central approximation property of
+Buss–Echterhoff–Willett (Remark 4.2, p. 42), which asks for
+`⟨ζ_i,α̃_gζ_i⟩_A→1` strictly, uniformly for g in compact sets, in place of
+the second and fourth: the two forms agree by expanding
+`‖(ζ−α̃_gζ)a‖₂²` and by `⟨ζ,α̃_gζ⟩_Aa−a=⟨ζ,(α̃_gζ−ζ)a⟩_A+(⟨ζ,ζ⟩_Aa−a)`.
+By their Theorem 1.6 (p. 7), which rests on Ozawa–Suzuki, that property
+is equivalent to amenability of α in their sense (Definition 1.3, p. 6),
+so the definition here is the literature's. Replacing μ by
+cμ replaces `ζ_i` by `c^(−1/2)ζ_i`, so the notion does not depend on the
+choice of Haar measure. Prove that every action of an amenable G is
+amenable: for `η∈C_c(G)` with `‖η‖₂=1` and `sup_(g∈K)‖λ_gη−η‖₂` small,
+which D2's P₂ criterion and the density of `C_c(G)` in `L²(G)` supply,
+and e along Mathlib's increasing approximate unit
+`CStarAlgebra.approximateUnit` of A, the function `ζ(s)=η(s)e` has
+`⟨ζ,ζ⟩_A=e²`, `‖aζ−ζa‖₂=‖ae−ea‖` and
+`‖(ζ−α̃_gζ)a‖₂≤‖η−λ_gη‖₂‖a‖+‖ea−a‖+‖α_(g⁻¹)(a)−eα_(g⁻¹)(a)‖`, whose
+last term is small uniformly on K because `{α_(g⁻¹)(a) : g∈K}` is
+compact.
+
+Prove that for a discrete Γ acting on a locally compact Hausdorff X, the
+action `α_g(f)(x)=f(g⁻¹x)` on `A=C₀(X)` is amenable exactly when the
+action on X is topologically amenable (Buss–Echterhoff–Willett, Theorem
+5.15, (1)⇔(3), pp. 56–57). With counting measure on Γ,
+`⟨ζ,ζ⟩_A(x)=Σ_h|ζ(h)(x)|²` and `(α̃_gζ)(h)(x)=ζ(g⁻¹h)(g⁻¹x)`, and the
+third condition holds for every ζ because A is commutative. From a net
+`(ζ_i)` take `m_i(x)(h)=|ζ_i(h)(x)|²+(1−⟨ζ_i,ζ_i⟩_A(x))δ_e(h)`; then
+`‖g·m_i(x)−m_i(gx)‖₁` is at most
+`‖|u|²−|v|²‖₁+(1−⟨ζ_i,ζ_i⟩_A(x))+(1−⟨ζ_i,ζ_i⟩_A(gx))` for
+`u=ζ_i(·)(gx)` and `v=ζ_i(g⁻¹·)(x)`, with
+`‖|u|²−|v|²‖₁≤‖u−v‖₂(‖u‖₂+‖v‖₂)≤2‖u−v‖₂`, and testing the second and
+fourth conditions on an `a∈C_c(X)` with `0≤a≤1` equal to 1 on `C∪gC`
+bounds these terms uniformly for x∈C.
+Conversely, given a compact `C⊆X`, a finite `F₀⊆Γ` and ε>0, let
+`C₁=C∪⋃_(g∈F₀)g⁻¹C`, take an index i with
+`sup_(y∈C₁)‖g·m_i(y)−m_i(gy)‖₁<ε²` for g∈F₀, a finite `F⊆Γ` with
+`Σ_(h∉F)m_i(y)(h)<ε²` for y∈C₁ (the compact subset `m_i(C₁)` of `ℓ¹(Γ)`
+has uniformly small tails) and `φ∈C_c(X)` with `0≤φ≤1` equal to 1 on
+`C₁`, and put `ζ(h)(x)=1_F(h)φ(x)m_i(x)(h)^(1/2)`. By
+`‖p^(1/2)−q^(1/2)‖₂²≤‖p−q‖₁` the vectors `ζ(·)(x)` and `ζ(g⁻¹·)(g⁻¹x)` of
+`ℓ²(Γ)` are within 3ε for x∈C and g∈F₀, so
+`‖⟨ζ,ζ⟩_Aa−a‖≤ε²‖a‖+sup_(x∉C)|a(x)|` and
+`‖(ζ−α̃_gζ)a‖₂≤3ε‖a‖+2sup_(x∉C)|a(x)|`; indexed by `(C,F₀,ε)`, these ζ
+satisfy the four conditions, since every a∈A is small off some compact
+set. Topological amenability is defined here for discrete groups only,
+and for a nondiscrete G no comparison of amenability on `C₀(X)` with a
+property of the action on X is stated.
+
+*Needs:* D2 (the standard module `L²(G,A)`, Reiter's P₁ and P₂
+criteria); D5 (transformation groupoids); D6 (topological amenability of
+étale groupoids); AmenableGroups §§2.4 and 3.5 (the discrete
+characterization of amenability, the free group); Tau Ceti
+`TauCeti.CStarAction` and `TauCeti.Amenable`; Mathlib `lp`,
+`ZeroAtInftyContinuousMap`, `exists_continuous_one_zero_of_isCompact` and
+`CStarAlgebra.approximateUnit`.
+
+**Checks.**
+
+- `A=ℂ` with the trivial action: `aζ=ζa`, `⟨ζ,ζ⟩_ℂ=‖ζ‖₂²` and `α̃_g=λ_g`,
+  so the conditions ask for `ζ_i∈C_c(G)` with `‖ζ_i‖₂≤1`, `‖ζ_i‖₂→1`
+  and `sup_(g∈K)‖ζ_i−λ_gζ_i‖₂→0`: the trivial action on ℂ is amenable
+  exactly when G is amenable, by D2's P₂ criterion. Without the condition
+  `⟨ζ_i,ζ_i⟩_A a→a` the net `ζ_i=0` would make every action amenable,
+  the trivial action of `F₂` on ℂ included.
+- A unital A with an action of an amenable G: `ζ_i(s)=η_i(s)1` for unit
+  vectors `η_i∈C_c(G)` as in the first Check gives `⟨ζ_i,ζ_i⟩_A=1`,
+  `aζ_i=ζ_ia`, `(α̃_gζ_i)(s)=(λ_gη_i)(s)1` and
+  `‖(ζ_i−α̃_gζ_i)a‖₂=‖η_i−λ_gη_i‖₂‖a‖`.
+- The translation action `α_g(f)(h)=f(g⁻¹h)` of a discrete Γ on `c₀(Γ)`:
+  for finite nonempty F⊆Γ put `ζ_F(g)=1_F(g)δ_g`; then
+  `⟨ζ_F,ζ_F⟩_A=1_F`, `(α̃_gζ_F)(h)=1_(gF)(h)δ_h` and
+  `‖(ζ_F−α̃_gζ_F)a‖₂=sup_(h∈F△gF)|a(h)|`, which tends to 0 as F increases,
+  because `F△gF` misses any finite E once F contains E and `g⁻¹E`. On the
+  space Γ the translation action is topologically amenable with the single
+  map `m(x)=δ_x`, since `g·δ_x=δ_(gx)`. Both hold for `Γ=F₂`, which is not
+  amenable and so carries no left-invariant finitely additive probability
+  on its subsets (AmenableGroups §§2.4 and 3.5): amenability of an action
+  is not the existence of an invariant mean on the space acted on.
+- `Γ=ℤ` acting on a compact X: the constant maps `m_n(x)=1_(F_n)/(n+1)`,
+  `F_n={0,…,n}`, have `‖g·m_n(x)−m_n(gx)‖₁=|(g+F_n)△F_n|/(n+1)≤2|g|/(n+1)`
+  for every x, so the action is topologically amenable. For X a point the
+  condition is Reiter's P₁ condition, so the trivial action of `F₂` on a
+  point is not topologically amenable, by D2's P₁ criterion.
+
 ### Examples
 
 Groups as self-equivalences; the pair groupoid against the point; the
 irrational rotation, `ℤ/2` on a point and ℤ on `ℤ⊔{+∞}` as the three
 hypotheses of the simplicity and ideal-lattice theorems; UHF algebras from
 Bratteli diagrams; the full shift and `O_n` with the residue-class family
-on a separable Hilbert space.
+on a separable Hilbert space; the symmetric groups and the finitary
+permutations of ℕ as topological full groups of pair groupoids, a
+discrete group as the full group of its one-unit groupoid, and `ℤ/2` on
+four points as a group that is not full; the translation actions of a
+discrete group Γ on itself and on `c₀(Γ)`, amenable also when Γ is not.
 
 ### Dependencies
 
 D5 and D5.Fields; D1.Modules with HilbertModules H1 and H3; D2;
 CStarAlgebras C1.3, C1.7, C2.2–C2.3, C5.4, C6.1–C6.2 and C6.5; Mathlib
 `HilbertBasis`, `Nat.divModEquiv`, `ContinuousLinearMap.adjoint`, `IsSimpleRing` and
-point-set topology.
+point-set topology, with `IsLocalHomeomorph`, `TotallyDisconnectedSpace`,
+`ZeroDimensionalSpace`, `IsClopen`, `Homeomorph`, `lp`,
+`ZeroAtInftyContinuousMap`, `exists_continuous_one_zero_of_isCompact` and
+`CStarAlgebra.approximateUnit`; Tau Ceti `TauCeti.CStarAction` and
+`TauCeti.Amenable`. Within the layer: D6 → §D6.FullGroups and
+D6 → §D6.AmenableActions; §D6.FullGroups also uses LieGroupoidsPoisson
+G0.0; §D6.AmenableActions also uses D2 and AmenableGroups §§2.4 and 3.5.
 
 ## D7. Analytic dynamics, KMS states, and the KMS simplex
 
@@ -2872,9 +3166,9 @@ and SA-B79 (the PVM carrier, integration, null sets, commutative
 representations); D5.Fields with VonNeumannAlgebras V4.0.Fields
 (measurable fields and direct integrals for separable A);
 CStarAlgebras C2.1–C2.2 (states and their GNS representations);
-VonNeumannAlgebras V1 (Kaplansky density in its strong-star form, for the
-strip condition on M), V10.ModularTheory (the standard form and natural
-cone of a cyclic separating vector) and V10.KMS (the KMS characterization
+VonNeumannAlgebras Layer 1 (Kaplansky density in its strong-star form, for the
+strip condition on M), §V10.ModularTheory (the standard form and natural
+cone of a cyclic separating vector) and §V10.KMS (the KMS characterization
 of the modular group), for `σ^ω̄_t=τ̄_(−βt)` and the bounded perturbations
 `Ω^Q`; Tau Ceti `NonUnitalStarAlgHom.multiplierExtension` (π̃_ω);
 Tau Ceti `TauCeti.CStarAction.kmsStates` (the set `K_β` in the weak-* dual);
@@ -3271,7 +3565,7 @@ hypothesis.
 CStarAlgebras C2.1–C2.2 (states) and C5.1–C5.2 and C5.4
 (tensor products, inductive limits);
 RepresentationTheory/SpinRepresentations (finite-dimensional Clifford and
-exterior algebras); VonNeumannAlgebras V2 (the completed Hilbert tensor
+exterior algebras); VonNeumannAlgebras Layer 2 (the completed Hilbert tensor
 product with `commIsometry` and `assocIsometry` on the completions, iterated
 to the powers `h^(⊗̂n)`); Tau Ceti `PiTensorProduct.reindexRepresentation`
 (the permutation action on algebraic tensor powers);
@@ -3651,7 +3945,13 @@ algebra, with the identification
 of D4.LCAWeyl and Takai duality (D4); Haar groupoids, their convolution
 algebras, the standard-fibre model of D5.Fields, disintegration and
 equivalence (D5–D6), with the concrete orbit, sequence, saddle-flow and residue-class
-models of D2 and D6; tensor products of KMS states, the extension of the
+models of D2 and D6; étale groupoids, whose range and source maps are
+local homeomorphisms (D6); ample groupoids, Hausdorff or not, with their
+topological full groups, and the full groups of groups of homeomorphisms
+(§D6.FullGroups);
+topological amenability of actions of discrete groups on locally compact
+spaces, and amenability of actions of locally compact groups on
+C*-algebras (§D6.AmenableActions); tensor products of KMS states, the extension of the
 dynamics to the GNS von Neumann algebra with its invariant vector state,
 Araki's bounded perturbations of faithful normal states and of KMS states,
 the zero-temperature limit of Gibbs states and the KMS simplex (D7); CAR
@@ -3750,8 +4050,10 @@ It leaves to named roadmaps:
 
 D8 is the single owner of the CCR/CAR and Weyl algebraic relations, their regular representations and field operators, of the permutation unitaries `U_σ` of the completed tensor powers `h^(⊗̂n)` of VonNeumannAlgebras V2 (the extensions of Tau Ceti's permutation action `PiTensorProduct.reindexRepresentation` on algebraic tensor powers) with the symmetrizing and antisymmetrizing projections `P_s` and `P_a` and their ranges `Symⁿ(h)` and `Λⁿ(h)`, of the antisymmetric Hilbert Fock carrier with its vacuum, creation and annihilation operators and faithful CAR representation, and of the symmetric Hilbert Fock carrier `F_s(h)` with its vacuum, its exponential vectors, and the Fock Weyl representation `π_F`, defined on exponential vectors, with its regularity, its field operators `Φ(f)` as Stone generators, its vacuum characteristic function and the cyclicity of its vacuum. QuantumFoundations §6.3 owns second quantization `Γ(U)` and `dΓ(A)` with their domains and the number operator `N` with `D(N)` and `D(N^(1/2))`. QuantumFoundations §6.4 owns the bosonic finite-particle domain `D_fin` of `F_s(h)` with the creation and annihilation operators `a(f)` and `a†(f)` on it, the CCR on `D_fin` and on `D(N)`, the closures of `a(f)` and `a†(f)`, the Segal field `(a(f)+a†(f))/√2` on `D_fin` with its essential self-adjointness and the identification of its closure with `Φ(f)`, the strong continuity of `f↦π_F(W(f))` in the norm of `h`, and the irreducibility of `π_F`. Both consume the D8 carriers and identities; D8 uses none of their results. Quantum-statistical and quantum-field-theoretic developments consume these D8 results; unitary implementability of Bogoliubov automorphisms in Fock representations is not a target of this roadmap.
 
-General non-Hausdorff groupoids, groupoid primitive-ideal classification and
-interacting continuum gases are outside this roadmap. So are the dual Haar
+Non-Hausdorff groupoids are outside this roadmap, except for the étale
+ones with locally compact Hausdorff unit space, their bisections and the
+topological full groups of the ample ones (§D6.FullGroups); so are groupoid
+primitive-ideal classification and interacting continuum gases. So are the dual Haar
 measure, the Plancherel unitary, Fourier inversion and the Pontryagin
 duality theorem of a locally compact abelian group, the Fourier
 isomorphism `C*_r(G)≅C₀(Ĝ)` of its reduced group C*-algebra, and Bochner's
@@ -3808,11 +4110,19 @@ C*-classification is a prerequisite here.
   `Measure.Regular`, `Lp` and `lp`, and the Fourier transform `𝓕` on ℝ
   (`Real.instFourierTransform`, with `Real.fourier_eq'` giving the kernel
   `exp(−2πi⟪v,w⟫)`, against which D4.Harmonic's convention is checked),
-  used by D4; the C*-algebra instances on
+  used by D4, `lp` also by §D6.AmenableActions; the C*-algebra instances on
   `lp A ∞` for C*-algebras `A i`, commutative and unital when every `A i`
   is commutative and nontrivial (`Mathlib/Analysis/CStarAlgebra/lpSpace.lean`),
   which make `lp (fun _ : ℤ => ℂ) ∞` the unital C*-algebra `ℓ∞(ℤ)` of
-  D2.BoundedSequenceTranslation and D2.SequenceToeplitz; `DoubleCentralizer`, the
+  D2.BoundedSequenceTranslation and D2.SequenceToeplitz;
+  `TotallyDisconnectedSpace` with the `ZeroDimensionalSpace` instance of a
+  locally compact Hausdorff totally disconnected space and
+  `isTopologicalBasis_isClopen` (its basis of clopen sets), `IsClopen` and
+  `Homeomorph`, used by §D6.FullGroups; `IsLocalHomeomorph`, used by D6 for
+  étale groupoids; `ZeroAtInftyContinuousMap` (the algebra `C₀(X)`) and
+  `exists_continuous_one_zero_of_isCompact` (a compactly supported
+  function between 0 and 1 equal to 1 on a given compact set), used by
+  §D6.AmenableActions; `DoubleCentralizer`, the
   multiplier algebra `𝓜(ℂ,A)`, and `Filter.IsIncreasingApproximateUnit`
   with `CStarAlgebra.approximateUnit`, the increasing contractive
   approximate unit of a C*-algebra, used throughout.
@@ -4042,7 +4352,10 @@ C*-classification is a prerequisite here.
   topologies with continuous composition, inversion, range and source, and
   names D5 as the consumer of that layer. D5 consumes it and builds Haar,
   integration and representation interfaces; smooth structures are not
-  prerequisites.
+  prerequisites. §D6.FullGroups uses the same topological groupoids, with
+  their restrictions to subsets of objects, for étale groupoids whose unit
+  space is locally compact Hausdorff, without Hausdorffness of the arrow
+  space or second countability.
 
 Further cited suppliers on main:
 
@@ -4189,6 +4502,12 @@ C*-algebraic foundations used throughout:
   `0→K(ℓ²(ℕ))→T→C(𝕋)→0` whose symbol map sends S to the coordinate
   function z (C8.4).
 
+AmenableGroups supplies, cited by section, for the third Check of
+§D6.AmenableActions: in AmenableGroups §2.4, that a discrete group is
+amenable exactly when it carries a left-invariant finitely additive
+probability on all of its subsets, and in AmenableGroups §3.5, that the
+free group on two generators is not amenable.
+
 General API: Mathlib's star-algebra equivalences, nonunital star
 homomorphisms, positive continuous linear functionals, `ContinuousMap`,
 compactly supported functions, Lp, Bochner integrals, `CStarModule`,
@@ -4275,12 +4594,27 @@ the one fixed in Conventions and D1.Modules.
   the independent representation-theoretic Cuntz universal identification;
   D6's gauge-core route also constructs its injectivity proof.
 - Aidan Sims, *Hausdorff étale groupoids and their C*-algebras*, lecture
-  notes (2017, the author's page):
+  notes (2017, the author's page; page numbers are the printed ones):
+  Definition 2.3.1 (p. 10), Lemma 2.3.2 (p. 11), Definition 2.4.1 and
+  Lemma 2.4.2 (p. 12) for topological and étale groupoids and their unit
+  spaces, in D6 and §D6.FullGroups;
   §§4.1–4.3 for amenability, diagonal uniqueness, exact sequences, strong
   effectiveness and ideal lattices (Theorem 4.1.5, Lemma 4.2.3,
   Proposition 4.2.6, Theorem 4.2.7, Propositions 4.3.2 and 4.3.7, Theorems
   4.3.3 and 4.3.6); §5.1 for diagonal regularity and maximal abelianness
   (Proposition 5.1.14). Keep the hypotheses of these modern formulations.
+- Volodymyr Nekrashevych, *Simple groups of dynamical origin*,
+  arXiv:1511.08241v2 (numbering and pages of that version): Definitions
+  2.1 and 2.3, with the remark after the latter (pp. 3–4), for compact open
+  bisections and the topological full group of an étale groupoid with
+  Cantor unit space, in §D6.FullGroups.
+- Alcides Buss, Siegfried Echterhoff and Rufus Willett, *Amenability and
+  weak containment for actions of locally compact groups on C*-algebras*,
+  arXiv:2003.03469v7 (numbering and pages of that version): Definition 1.3
+  (p. 6) for amenable actions, Theorem 1.6 (p. 7), with Ozawa–Suzuki, and
+  Remark 4.2 (p. 42) for the quasi-central approximation property, and
+  Theorem 5.15 (pp. 56–57) for actions on commutative C*-algebras, in
+  §D6.AmenableActions.
 - Bratteli–Robinson, *Operator Algebras and Quantum Statistical Mechanics 2*,
   second edition: §5.2 for the CAR and Weyl algebras with their uniqueness
   and simplicity, Bogoliubov automorphisms and quasi-free states, with

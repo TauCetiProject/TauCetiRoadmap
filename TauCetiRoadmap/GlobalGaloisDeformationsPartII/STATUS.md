@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"GlobalGaloisDeformationsPartII","to_sha":"9c8134debbbd9deaa4c9e0b0bf056a122a438d8a","ts":"2026-12-19T06:57:19Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"§§0.1–0.4 (lifting datum, oddness, C1–C4, trivial primes) and §0.7 specialised to K∞=K(μ_{p^∞}), including function fields","state":"partial"},{"id":"Layer 1","remaining":"the Lie U comparison in §1.4 and the residual-image criteria of §§1.1–1.2, 1.5–1.12","state":"partial"},{"id":"Layer 2","state":"unassessed"},{"id":"Layer 3","state":"unassessed"},{"id":"Layer 4","state":"unassessed"},{"id":"Layer 5","state":"unassessed"},{"id":"Layer 6","state":"unassessed"},{"id":"Layer 7","state":"unassessed"},{"id":"Layer 8","state":"unassessed"},{"id":"Layer 9","state":"unassessed"},{"id":"Layer 10","state":"unassessed"}],"readme_sha":"36508a7089fbe56df7c171172673fb04b65cc5096966b86e3faa6b509d46abd5","roadmap":"GlobalGaloisDeformationsPartII","to_sha":"9c8134debbbd9deaa4c9e0b0bf056a122a438d8a"}-->
+# Status: GlobalGaloisDeformationsPartII
+
+This file documents the status of the GlobalGaloisDeformationsPartII roadmap up until `9c8134d` (2026-12-19T06:57:19Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The field-theoretic part of Layer 0 is nearly finished. Cocycle fields and strong linear disjointness (§0.5) and trivial conjugation on an abelian compositum (§0.6) are done. Both assertions of §0.7 now hold for an abstract ℤ_p-extension, but they have not been specialised to the cyclotomic tower. On the group side, the abstract Jordan–Hölder half of §§1.3–1.4 is proved. Nothing yet touches the lifting datum, the residual conditions C1–C4, Selmer images or the lifting theorems themselves. The README notes that those lifting headlines cannot yet be stated at the current pins.
+
+### Named results
+
+- **The first-layer dichotomy for cocycle fields** — if p kills the coefficients, a cocycle field meets any ℤ_p-extension K′ of K either in K or in the degree-p layer of K′. This is the dichotomy of §0.7 (FKP22 §3), stated for an abstract ℤ_p-extension rather than for K∞ ([`cocycleField_inf_eq_bot_or_eq_lift_layer_one`](https://taucetiproject.org/docs/TauCeti/FieldTheory/Galois/CocycleField.html#IntermediateField.cocycleField_inf_eq_bot_or_eq_lift_layer_one)).
+- **Disjointness of a cocycle field from an abelian compositum** — if the values of a class have no nonzero quotient on which Gal(Ω/F) acts trivially, then any field lying in both K_x and K·A is K itself, for every abelian normal A/F. This is the other assertion of §0.7 ([`eq_bot_of_le_cocycleField_of_le_sup`](https://taucetiproject.org/docs/TauCeti/FieldTheory/Galois/CocycleField.html#IntermediateField.eq_bot_of_le_cocycleField_of_le_sup)).
+- **The Galois group of a cocycle field** — restriction identifies Gal(K_x/K) with the image of x on Gal(Ω/K), and conjugation acts on that image through the module action ([`cocycleFieldGalEquiv`](https://taucetiproject.org/docs/TauCeti/FieldTheory/Galois/CocycleField.html#IntermediateField.cocycleFieldGalEquiv)).
+- **Jordan–Hölder for Γ-chief series** — two Γ-chief series of a group with the same endpoints have the same length, and their factors correspond under Γ-equivariant isomorphisms ([`StableChiefSeries.exists_equiv_factorIso`](https://taucetiproject.org/docs/TauCeti/GroupTheory/NormalSubgroup/StableChiefSeries.html#TauCeti.StableChiefSeries.exists_equiv_factorIso)).
+- **Trivial conjugation on an abelian compositum** — for normal L/F and abelian normal A/F, automorphisms of LA over L commute with every automorphism of LA over F (FKP22, Lemma 2.1) ([`commutatorElement_sup_restrictScalars_eq_one`](https://taucetiproject.org/docs/TauCeti/FieldTheory/Galois/Abelian/Compositum.html#IntermediateField.commutatorElement_sup_restrictScalars_eq_one)).
+
+### Notable definitions and infrastructure
+
+- **Cocycle fields** ([`IntermediateField.cocycleField`](https://taucetiproject.org/docs/TauCeti/FieldTheory/Galois/CocycleField.html#IntermediateField.cocycleField)) are defined from a class in continuous H¹, so they do not depend on the cocycle representative. They come with a universal property, a degree formula and the fact that an exponent of V kills their Galois group. Layers 2 and 3 will apply ramification classes and doubling to these fields.
+- **Strong linear disjointness** ([`IntermediateField.StronglyLinearDisjoint`](https://taucetiproject.org/docs/TauCeti/FieldTheory/Galois/StronglyLinearDisjoint.html#IntermediateField.StronglyLinearDisjoint)) asks that restriction be an isomorphism onto the product of the Galois groups. It reduces to finite subfamilies and, for finite Galois members, to [a degree criterion](https://taucetiproject.org/docs/TauCeti/FieldTheory/Galois/StronglyLinearDisjoint.html#IntermediateField.stronglyLinearDisjoint_iff_finrank_eq). §§2.8–2.9 rely on it.
+- **Layers of ℤ_p-extensions** ([`TauCeti.ZpExtension`](https://taucetiproject.org/docs/TauCeti/FieldTheory/Galois/ZpExtension.html#TauCeti.ZpExtension)) are the fixed fields of Γ^{pⁿ}. A subextension lies in the n-th layer exactly when its Galois group is killed by pⁿ. This turns the exponent bound for cocycle fields into the §0.7 dichotomy.
+
+### Roadmap coverage
+
+Layer 0 is partial. §§0.5 and 0.6 are done. §0.7 has both its assertions for an arbitrary abelian compositum and an arbitrary ℤ_p-extension. Still missing are the specialisation to K∞ = K(μ_{p^∞}), with the degree-p layer named as K(μ_{p^{D+1}}), and the function-field case. A search of the tree index found nothing realising the lifting datum, oddness, C1–C4 or trivial primes (§§0.1–0.4). The index has only GL₂ oddness, not the G-valued oddness of §0.2. Layer 1 is partial. §1.3 is essentially done, and §1.4 has the Jordan–Hölder comparison but not the Lie U comparison. Searches found no residual-image criteria from §§1.1–1.2 or §§1.5–1.12. Targeted searches for Layers 2–10, from inertia-generated disjointness and §4.4 uniform torsion to the lifts and their applications, found nothing. They were not exhaustive, so these layers stay unassessed.
+
+## The frontier
+
+- **The cyclotomic case of §0.7** — apply the abstract dichotomy to K∞. When μ_p ⊂ K, identify K∞ as a ℤ_p-extension whose first layer is K(μ_{p^{D+1}}). The index already shows that the [cyclotomic fixed field of a number field is a ℤ_p-extension](https://taucetiproject.org/docs/TauCeti/NumberTheory/Cyclotomic/ZpExtension.html#TauCeti.nonempty_zpExtension_cyclotomicZpExtension). The function-field case, through the constant field, has nothing yet.
+- **Inertia-generated disjointness (§2.8)** — derive strong linear disjointness from inertia generation, using the restriction-isomorphism API applied to cocycle fields. §2.9 is only claimed conditionally, because of an arithmetic obstruction the README records.
+- **The lifting datum and residual conditions (§§0.1–0.4)** — the fixed-multiplier datum, oddness, C1–C4 and trivial primes with chosen local generators. These depend on GlobalGaloisDeformations and ReductiveGroups.
+- **The Lie-algebra half of §1.4** — show that, for large p, the central factors of a subgroup of U(k) normalized by P(k) are F_p[Γ]-subquotients of Lie U. This is blocked on the large-prime unipotent exponential contract from ReductiveGroupsPartII RG2.1.
+- **Uniform torsion in compact Lie-group cohomology (§4.4)** — the degree-one and all-degree statements are written in `Suggested.lean` and need only proofs.

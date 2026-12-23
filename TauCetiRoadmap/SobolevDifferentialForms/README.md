@@ -354,7 +354,7 @@ For a bounded Lipschitz domain `Ω` and a form `u` continuous on `closure Ω`, t
 restriction of `u x` to the approximate tangent space, defined `μHE[n−1]`-a.e. through the outward
 normal of G6.
 
-*Needs:* §1.1; Tau Ceti `Set.IsLipschitzDomainWith`; GeometricMeasureTheory G6.
+*Needs:* §1.1; Tau Ceti `Set.IsLipschitzDomainWith`; GeometricMeasureTheory Layer 6.
 
 **Checks.**
 
@@ -370,7 +370,7 @@ domain:
 the outward normal), from
 G6's integration by parts applied to the components (Arnold–Falk–Winther 2006, §2).
 
-*Needs:* §2.3, §3.1, §5.1; GeometricMeasureTheory G6.
+*Needs:* §2.3, §3.1, §5.1; GeometricMeasureTheory Layer 6.
 
 **Checks.**
 
@@ -404,7 +404,7 @@ For `k = 0`, with §3.5, a function Lipschitz on each piece is in `W^{1,p}(Ω)` 
 traces agree on interfaces, from G6's
 BV gluing and `W1p.frontierTrace`.
 
-*Needs:* §3.5, §5.1, §5.2; GeometricMeasureTheory G6.
+*Needs:* §3.5, §5.1, §5.2; GeometricMeasureTheory Layer 6.
 
 **Checks.** With `Ω₁ = (−1,0) × (0,1)`, `Ω₂ = (0,1) × (0,1)`, and `Ω` the interior of their closure:
 

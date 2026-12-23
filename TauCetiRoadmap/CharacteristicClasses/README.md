@@ -913,8 +913,8 @@ m≥1. No new infinite-projective carrier, characteristic-class definition
 or finite-projective comparison is constructed here; C1.6 consumes these
 comparisons. *Needs:* T1.6's carriers with their universal double cover
 and principal circle bundle and the contractibility of their sphere total
-spaces; C1.1b's homotopy exact sequence; AT8.3, AT8.5, AT8.8, AT8.10
-and AT8.12; CKG K7.2's u normalized on CP¹.
+spaces; C1.1b's homotopy exact sequence; AlgebraicTopology §8.3, AlgebraicTopology §8.5, AlgebraicTopology §8.8, AlgebraicTopology §8.10
+and AlgebraicTopology §8.12; CKG K7.2's u normalized on CP¹.
 
 **Checks.**
 - The composite CP¹→CP∞→K(ℤ,2) represents the generator of
@@ -1096,26 +1096,29 @@ uniqueness `singularCohomology_thomPairOver_biUnion_ext`, the directed-union
 gluing `TauCeti.existsUnique_singularCohomology_thomPairOver_iUnion` over an
 arbitrary trivializing cover (`MayerVietoris/Basic.lean`,
 `MayerVietoris/DirectedUnion.lean`), pullback of Thom classes along fibrewise
-isomorphisms `TauCeti.IsThomClass.pullback`, the compact-base existence
-`TauCeti.VectorBundleOrientation.exists_isThomClass` for an oriented bundle
-with any commutative coefficient ring, and the compact-base mod2 existence
-`TauCeti.exists_isThomClass_of_compactSpace` without an orientation for a
-coefficient ring with a single unit (`Orientation/ThomClass.lean`,
-`MayerVietoris/Basic.lean`). Prove, over an arbitrary base and
+isomorphisms `TauCeti.IsThomClass.pullback`, the existence over an arbitrary
+base `TauCeti.VectorBundleOrientation.exists_isThomClass` for an oriented bundle
+with any commutative coefficient ring, and the mod2 existence over an
+arbitrary base `TauCeti.exists_isThomClass_of_two_eq_zero` without an
+orientation for a commutative coefficient ring in which 2=0
+(`Orientation/ThomClass.lean`,
+`MayerVietoris/DirectedUnion.lean`). Prove, over an arbitrary base and
 with coefficients `Hom(C(−;R),M)` for R a projective K-module, that an
 orientation o of E and an orientation ω of the model fibre F determine, for
 every class g of `H^n(F,F∖0;R,M)`, exactly one class of `H^n(E,E∖0;R,M)`
 whose restriction to each fibre pair is the pull-back of g along every
 linear trivialization carrying o to ω, and the negative of that pull-back
-along every linear trivialization carrying o to −ω
-(`existsUnique_singularCohomology_thomPair_fiber`, read through the pinned
-`Bundle.Trivialization.mapOrientation`); a generator g gives the Thom class
+along every linear trivialization carrying o to −ω (realized by the pinned
+`TauCeti.VectorBundleOrientation.existsUnique_singularCohomology_thomPair_fiber`,
+read through the pinned `Bundle.Trivialization.mapOrientation`); a generator g gives the Thom class
 of the orientation. Prove that every
 oriented bundle has a Thom class with any commutative coefficient ring
-(`exists_isThomClass_of_orientation`), by the directed-union gluing of the
-local classes of the compact-base proof (Milnor–Stasheff Thm 10.4,
+(realized by the pinned `TauCeti.VectorBundleOrientation.exists_isThomClass`
+consumed above), by the directed-union gluing of the classes over finite
+unions of trivializing open sets (Milnor–Stasheff Thm 10.4,
 existence and uniqueness); extend the mod2 existence to an arbitrary base
-the same way. Prove coefficient naturality and the Thom module
+the same way (realized by the pinned `TauCeti.exists_isThomClass_of_two_eq_zero`
+consumed above). Prove coefficient naturality and the Thom module
 isomorphism with any local coefficient system L, twisting by o(E).
 Construct the orientation-valued
 class before choosing a deck-equivariant representative: prove relative
@@ -1149,7 +1152,7 @@ deleted-total-space and Thom-space pairs with actual bundle maps.
   function of the orientation; on two components with opposite signs it
   is `(1,−1)`, which no constant class gives.
 - On the Möbius line bundle over the circle with coefficients `ℤ/2` the
-  pinned compact-base existence gives a Thom class without orientation;
+  pinned mod2 existence gives a Thom class without orientation;
   with `ℤ` the bundle is not orientable
   (`VectorBundleOrientation.nonempty_iff_not_connectedSpace`: the cover is
   connected), so no integral Thom class exists, which a definition
@@ -1216,7 +1219,7 @@ of `H_(n+1)(E,E∖0;ℤ)` that the tangent orientation selects
 (`Singular/LocalHomology/Orientation/Linear.lean`). The local homology
 orientation at each point is the pinned
 `TauCeti.localOrientationOfManifoldOrientation`
-(`Singular/LocalHomology/Orientation/Chart.lean`), the oriented-chart
+(`Singular/LocalHomology/Orientation/Smooth.lean`), the oriented-chart
 generator for the chart orientation at that point, which is the tangent
 orientation there. Package these local orientations as a
 `TauCeti.HomologicalOrientation` by proving their compatibility with
@@ -1356,7 +1359,7 @@ self-intersection and the projection formula (Bott–Tu, *Differential Forms
 in Algebraic Topology*, §6, for the Thom isomorphism, the Thom class of a
 normal bundle as the dual class of the submanifold, and the projection
 formula). Consume the pinned intrinsic normal
-bundle `TauCeti.SmoothEmbedding.NormalSpace` and tubular neighbourhood theorem
+bundle `Manifold.IsImmersion.NormalSpace` and tubular neighbourhood theorem
 `TauCeti.SmoothEmbedding.exists_diffeomorph_normalBundle_subset`, which needs no
 compactness or closed image, and GeometricTopology §1.5's uniqueness of tubes up
 to isotopy for the independence statement; supply orientation/support comparisons. Noncompact embeddings use
@@ -1485,9 +1488,9 @@ chosen classifying-map representative in this embedded-bordism sense. It
 does not identify all smooth submanifolds with their homology classes. The
 circle case of this bordism, with c=1, is AT8.13's.
 
-*Needs:* AT6.4, AT8.7's dimension-m triangulation, AT8.10, AT8.12 and
-AT8.13's smoothing, parametric and relative transversality and transverse
-circle classifying map; AT4.5's cellular approximation and AT4.6's
+*Needs:* AlgebraicTopology §6.4, AlgebraicTopology §8.7's dimension-m triangulation, AlgebraicTopology §8.10, AlgebraicTopology §8.12 and
+AlgebraicTopology §8.13's smoothing, parametric and relative transversality and transverse
+circle classifying map; AlgebraicTopology §4.5's cellular approximation and AlgebraicTopology §4.6's
 real-projective atlas; CKG K7.1's complex-projective atlas; C1.5's classes
 and finite-stage comparisons, C1.5a and C2.1–C2.4.
 
@@ -1742,7 +1745,7 @@ surjective in every degree, `TauCeti.ComplexTower.limOneToHomology_injective`,
 `TauCeti.ComplexTower.homologyToLim_surjective`
 (`Algebra/Category/ModuleCat/Tower/Milnor/Basic.lean`), and the
 Mittag–Leffler vanishing `TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`
-(`Tower/MittagLeffler.lean`), as AT Stage 6.0 does, then prove the needed
+(`Tower/MittagLeffler/Basic.lean`), as AT Stage 6.0 does, then prove the needed
 skeletal stabilization.
 For a general base apply the singular-counit pullback of the relative
 comparison below with C=B. Do not presume cohomological Leray–Hirsch from the homology Serre
@@ -2775,6 +2778,71 @@ The KKS root-plane Hessian/Morse comparison is a symplectic application at
 the HamiltonianReduction/SchubertGeometry boundary, not a prerequisite for
 the constructions here or an additional generic characteristic-class owner.
 
+### 5a.8 Indecomposables of connected graded algebras (C5a.8)
+
+Unlike the rest of C5a, this section is graded algebra over an arbitrary
+field k, characteristic two included; a compact group enters it only
+through the invariant-polynomial algebra of §5a.2, where k is ℚ or ℝ.
+Let A be a connected ℕ-graded associative unital k-algebra.
+Extend its grading to ℤ by zero in negative degrees and use Tau Ceti's
+`positivePart` and `Indecomposables` for A₊ and Q(A)=A₊/(A₊·A₊). Consume
+its homogeneous quotient, two-sided-ideal and functoriality results. For
+q>0 the homogeneous quotient is A^q/Σ_(i+j=q, i,j>0)A^iA^j; Q⁰(A)=0. Apply
+`TauCeti.Indecomposables.lift` after extending a linear map on A₊ by zero
+on A⁰, and use `TauCeti.Indecomposables.hom_ext` for uniqueness. For a
+degree-preserving map use `TauCeti.Indecomposables.homogeneousMap`.
+
+Consume `TauCeti.Indecomposables.baseChangeEquiv`, its naturality theorem
+and `TauCeti.Indecomposables.homogeneousBaseChangeEquiv` for field
+extension. Identify the comparisons for successive extensions by their
+common formula on pure tensors. For the invariant-polynomial algebra I
+of §5a.2, identify this supplied quotient with QI, since its decomposable
+submodule is (I₊)². In the commutative case compare it with Mathlib's
+`Ideal.Cotangent` and its induced maps with `Ideal.mapCotangent`.
+
+For a graded k-vector space V concentrated in positive odd degrees, equip
+Mathlib's `ExteriorAlgebra k V` with total degree and prove that the
+canonical map V→Q(Λ(V)) is a natural graded isomorphism, including in
+characteristic two. Its graded commutativity follows from the exterior
+relations. The positive part is spanned by exterior words of positive
+length, and its square by words of length at least two; consequently the
+quotient is its length-one part V. The map
+`ExteriorAlgebra.toTrivSqZeroExt` kills products of positive-length words
+and supplies the inverse on the quotient, with
+`ExteriorAlgebra.ι_leftInverse` checking the generator composite. Where 2
+is invertible, compare this canonical map with the supplied
+`TauCeti.IsFreeGradedCommutative.indecomposablesBasis` and
+`TauCeti.IsFreeGradedCommutative.homogeneousIndecomposablesBasis`.
+
+*Needs:* §5a.2; Tau Ceti `TauCeti.positivePart`,
+`TauCeti.positivePart_mul_positivePart_eq_iSup`,
+`TauCeti.inf_positivePart_mul_positivePart`,
+`TauCeti.mul_mem_positivePart_mul_positivePart_of_left`,
+`TauCeti.mul_mem_positivePart_mul_positivePart_of_right`,
+`TauCeti.Indecomposables`, `TauCeti.Indecomposables.lift`,
+`TauCeti.Indecomposables.hom_ext`, `TauCeti.Indecomposables.map_id`,
+`TauCeti.Indecomposables.map_comp`,
+`TauCeti.Indecomposables.homogeneousSubmoduleEquiv`,
+`TauCeti.Indecomposables.homogeneousMap`,
+`TauCeti.Indecomposables.baseChangeEquiv`,
+`TauCeti.Indecomposables.baseChangeEquiv_comp_baseChange_map`,
+`TauCeti.Indecomposables.homogeneousBaseChangeEquiv`,
+`TauCeti.IsFreeGradedCommutative.indecomposablesBasis`,
+`TauCeti.IsFreeGradedCommutative.homogeneousIndecomposablesBasis`; Mathlib
+`ExteriorAlgebra`, `ExteriorAlgebra.ι`, `ExteriorAlgebra.toTrivSqZeroExt`,
+`ExteriorAlgebra.ι_leftInverse`, `Ideal.Cotangent`, `Ideal.mapCotangent`.
+
+**Checks.**
+- For Λ(x₃,x₅), with generators of degrees 3 and 5, A⁸ is spanned by
+  x₃x₅ but Q⁸=0, while Q³ and Q⁵ are one-dimensional; using all of A⁸
+  would give dimension 1 instead of 0.
+- For k[u] with |u|=2, Q²=k·u and Q⁴=0 although u²≠0, so the
+  construction is not limited to exterior algebras; for A=k in degree 0,
+  Q(A)=0 in every degree.
+- The tensor algebra on one generator x of degree 1 has x²≠0, so it is not
+  graded-commutative unless the characteristic is 2; Q is still defined
+  and is k·x in degree 1.
+
 ### Examples
 
 For u(1) the Weil algebra ℝ[Ω]⊗Λ[θ] has cohomology ℝ in degree 0, and P(a)=a² gives
@@ -2797,6 +2865,8 @@ C5.2–C5.3 and is not an input to them. C5a.7 uses C5a.2–C5a.5, C1.5, Reflect
 §4's root-theoretic degrees and exponents only, and SchubertGeometry S9.6; its integral unitary
 examples use their own sphere-fibration induction. No KKS moment-Morse application, analytic index or Floer count
 enters these compact constructions.
+C5a.8 consumes Tau Ceti's graded indecomposables and base-change API, Mathlib's exterior algebra
+and cotangent quotient, and C5a.2.
 
 ## C6: Multiplicative series, Chern character and the Thom correction
 
@@ -2985,6 +3055,56 @@ index equality is a separate consumer.
 - Restricting to the submanifold, `f*f!_K a = a·λ_(−1)(ν*)` and `f*f!_H b = b·e(ν)`; for a line ν
   with c₁=x both sides of the formula then give ch(a)·(1−e^(−x)).
 
+### 6.6 The suspended character on the Bott generators (C6.6)
+
+For m≥1 and a compact Hausdorff X, let Φ_X send the homotopy class of a
+map f:X→U(m) to the class in K^(−1)(X) of the bundle on the right
+suspension of X⁺ obtained by TopK T1's clutching of two trivial rank-m
+bundles over its two cone halves along f, in T3.4's cone order, minus the
+trivial bundle; Φ is natural in X and compatible with U(m)⊂U(m+1).
+Define the suspended character s(chₙ)∈H^(2n−1)(U(m);ℚ), n≥1, as the
+coefficient of v^n in ch^(−1)(Φ_(U(m))(id))∈Hper^(−1)(U(m)) of §6.3;
+equivalently, it is the desuspension by §6.3's right suspension of
+σ^*chₙ, where σ:Σ(U(m)⁺)→BU(m) classifies the clutched bundle. Orient
+S^(2n−1) by its ordered coordinates x₁,y₁,…,x_n, so that its right
+suspension in y_n is S^(2n) with the product orientation of the n planes
+(x_j,y_j)↦x_j+iy_j, and let Hur be the Hurewicz map for this
+orientation. Identify π_(2n−1)U(m) with the free homotopy classes
+S^(2n−1)→U(m), U(m) being a connected group. Prove:
+
+- for m≥n, Φ is a group isomorphism from π_(2n−1)U(m)≅ℤ onto
+  K^(−1)(S^(2n−1)), which the ordered right suspensions identify with
+  K^(−2n)(pt)=ℤ·u^n; write clutch(u^n) for the class corresponding to
+  u^n and εₙ=(−1)^n clutch(u^n), a generator, compatible with
+  stabilization in m and, for n≥2, the image of a generator of
+  π_(2n−1)SU(m);
+- ⟨s(chₙ),Hur(εₙ)⟩=1; consequently (2πi)^n s(chₙ), with complex
+  coefficients, takes the value (2πi)^n on Hur(εₙ).
+
+For the first bullet, use the sphere fibrations U(m)→U(m+1)→S^(2m+1) and
+their homotopy exact sequences to identify π_(2n−1)U(m) with its stable
+value when m≥n. Identify stable clutching with TopologicalKTheory §T1's
+stable bundle classification, then apply TopologicalKTheory §T4.8. The
+determinant fibration SU(m)→U(m)→S¹ identifies the SU and U groups in the
+indicated degrees when n≥2. The proof is naturality of Φ and of ch^(−1)
+along a representative of εₙ, the definition of ch in negative degrees by
+the ordered right suspension, and ch((−1)^n u^n)=(−1)^n(−v)^n=v^n, from
+ch(u)=−v and the multiplicativity of ch.
+
+*Needs:* §6.2 and §6.3; TopologicalKTheory §T1, §T3.4 and §T4.8;
+AlgebraicTopology §5.5 and §8.3.
+
+**Checks.**
+- At n=2, ε₂=clutch(u²) and ch(u²)=(−v)²=v², giving the value 1; at n=3,
+  ε₃=−clutch(u³) and ch(−u³)=−(−v)³=v³, giving 1, whereas clutch(u³)
+  alone gives −1.
+- With complex coefficients the values of (2πi)^n s(chₙ) on εₙ are
+  (2πi)²=−4π² at n=2 and (2πi)³=−8π³i at n=3; twice the class gives twice
+  these values.
+- π₁SU(m)=0 while π₁U(m)=ℤ, so the SU form needs n≥2; at n=1 the value on
+  ε₁=−clutch(u) is still 1, and omitting the sign (−1)^n would give −1,
+  as ch(u)=−v.
+
 ### Examples
 
 On CP², ch(O(1))=1+h+h²/2 and ch(TCP²)=2+3h+3h²/2 (C6.2); Td₁(TCP¹)=h, L₁(TCP²)=h² and
@@ -2997,6 +3117,7 @@ principle. C6.2 uses C3.2–C3.4, C1.2's excisive couples and TopologicalKTheory
 C6.3 uses C6.2 and TopologicalKTheory T3.4 and T4.8. C6.4 uses C6.1–C6.3 and TopologicalKTheory
 T5's dual-Koszul Thom class. C6.5 uses C6.4, C2.4 and TopologicalKTheory T5 item 5's embedding
 pushforward.
+C6.6 uses C6.2–C6.3, TopologicalKTheory T1, T3.4 and T4.8 and AlgebraicTopology §§5.5 and 8.3.
 
 ## C7: Characteristic formulas and acceptance calculations
 
@@ -3354,6 +3475,8 @@ theorem and Mathlib's `onePointEquivSphereOfFinrankEq`, independently of C2–C6
   roadmap's classes, carriers and Thom/Gysin maps and AlgebraicTopology's supported cochains,
   Eilenberg–MacLane models, transversality targets and Serre-fibration theorem; they consume
   those sections, and none of them is an input to AlgebraicTopology.
+- BorelRegulators consumes C5a.8's indecomposables of connected graded algebras in its §4.1,
+  and C6.6's value of the suspended characters on εₙ in its §§2.1, 2.3, 5.2 and 6.0a.
 
 ## Scope and ownership
 
@@ -3418,7 +3541,7 @@ Left to other roadmaps:
 | Supplier | Exact interface consumed |
 | --- | --- |
 | Mathlib, at the pin | `FiberBundle`, `VectorBundle`, `VectorBundleCore`, `Bundle.TotalSpace` and `ContMDiffVectorBundle` with their pullback and Hom/dual constructions; `CompactlyGenerated` and `CompactlyGenerated.compactlyGeneratedToTop`; `sSetTopAdj`, `SSet.KanComplex` and `SSet.π₀`; `cechComplexFunctor` and `CategoryTheory.Sheaf.H`; `MvPolynomial.symmetricSubalgebra`, `esymm`, `psum` and `esymmAlgEquiv`; `LieAlgebra.HasCentralRadical`, `LieAlgebra.IsKilling` and `LieModule.Cohomology.d₁₂_apply_apply_ofTrivial`; `exists_embedding_euclidean_of_compact`; `bernoulli'PowerSeries` and `bernoulliPowerSeries`; `Projectivization`; `Manifold.IsSmoothEmbedding` (C2.4a); `Manifold.IsImmersion`, `Manifold.IsImmersion.id`, `MulAction.instChartedSpaceQuotient`, `contMDiff_neg_sphere` and `contMDiff_id` (C7.3a); `onePointEquivSphereOfFinrankEq` and `Diffeomorph.toHomeomorph` (C7.6). |
-| Tau Ceti, at the pin | Singular cohomology `TopCat.singularCohomology`, `TopPair.singularCohomology`, `singularCohomologyMap`, `singularCup` and `singularCohomologyδ`, and the Bocksteins `TopCat.singularCohomologyBockstein` and `TopPair.singularCohomologyBockstein` (C1.2); the Serre-fibration class `TauCeti.TopCat.serreFibrations` with its membership theorems (C1.1b, C3.1); `TauCeti.OrthonormalFrameBundle`, the orientation cover `TauCeti.VectorBundleOrientationCover` with its sign local system, and `TauCeti.VectorBundleOrientation` (C1.0, C1.1a); the principal-bundle class `TauCeti.PrincipalBundle` with its division map `TauCeti.PrincipalBundle.division` and the trivialization `TauCeti.PrincipalBundle.trivializationOfSection` of a section (C1.1d); the finite Grassmannians `TauCeti.finiteGrassmannian` and `TauCeti.finiteOrientedGrassmannian` (C1.1a); `TauCeti.thomPair`, `TauCeti.IsThomClass`, `TauCeti.eulerClass` and the Thom-class gluing and existence theorems (C2.1–C2.2); `TauCeti.FiberBundle.t2Space_totalSpace` and `TauCeti.hasHomotopyExtensionProperty_base` (C2.0); `TauCeti.HomologicalOrientation.evalFundamentalClass`, `TauCeti.localOrientationOfManifoldOrientation`, `Orientation.localOrientation`, `TauCeti.eulerChar`, `TauCeti.FiniteCWType` and `TauCeti.Manifold.Orientation.toVectorBundleOrientation` (C2.3); the intrinsic normal bundle `TauCeti.SmoothEmbedding.NormalSpace` and the tubular neighbourhood theorem `TauCeti.SmoothEmbedding.exists_diffeomorph_normalBundle_subset` (C2.4); `TauCeti.HomologicalOrientation.mapFundamentalClass` and `TauCeti.HomologicalOrientation.fundamentalClass` (C2.4a); the weak Whitney topology `ContMDiffMap.manifoldWeakWhitneyTopology` and its agreement with the strong Whitney topology on compact sources, `ContMDiffMap.manifoldStrongWhitneyTopology_eq_manifoldWeakWhitneyTopology` (C2.5); the Milnor sequence of a tower of complexes and the Mittag–Leffler vanishing (C3.1); the real Clifford spin-cover declarations (C3.5); `TauCeti.lieCartanRestriction`, `LieSubalgebra.lieChevalleyRestrictionIso` and the Killing symmetric-algebra maps (C5.1); `PowerSeries.multiplicativeSequence`, `TauCeti.aHatSeries`, `TauCeti.hirzebruchLSeries` and the genus polynomials (C6.1, C7.1); `Quaternion.toComplexMatrix` and `Quaternion.unitaryEquivSpecialUnitaryGroup` (C7.AdjointHopfObstruction); `TauCeti.FiniteRankBundleCore.ofBundle`, `TauCeti.RealProjectiveSpace` and `TauCeti.instIsManifoldQuotient` (C7.3a); the sphere-quotient model `TauCeti.ComplexProjectiveSpace` (C7.6). Each item names the files and the exact declarations it consumes. |
+| Tau Ceti, at the pin | Singular cohomology `TopCat.singularCohomology`, `TopPair.singularCohomology`, `singularCohomologyMap`, `singularCup` and `singularCohomologyδ`, and the Bocksteins `TopCat.singularCohomologyBockstein` and `TopPair.singularCohomologyBockstein` (C1.2); the Serre-fibration class `TauCeti.TopCat.serreFibrations` with its membership theorems (C1.1b, C3.1); `TauCeti.OrthonormalFrameBundle`, the orientation cover `TauCeti.VectorBundleOrientationCover` with its sign local system, and `TauCeti.VectorBundleOrientation` (C1.0, C1.1a); the principal-bundle class `TauCeti.PrincipalBundle` with its division map `TauCeti.PrincipalBundle.division` and the trivialization `TauCeti.PrincipalBundle.trivializationOfSection` of a section (C1.1d); the finite Grassmannians `TauCeti.finiteGrassmannian` and `TauCeti.finiteOrientedGrassmannian` (C1.1a); `TauCeti.thomPair`, `TauCeti.IsThomClass`, `TauCeti.eulerClass` and the Thom-class gluing and existence theorems (C2.1–C2.2); `TauCeti.FiberBundle.t2Space_totalSpace` and `TauCeti.hasHomotopyExtensionProperty_base` (C2.0); `TauCeti.HomologicalOrientation.evalFundamentalClass`, `TauCeti.localOrientationOfManifoldOrientation`, `Orientation.localOrientation`, `TauCeti.eulerChar`, `TauCeti.FiniteCWType` and `TauCeti.Manifold.Orientation.toVectorBundleOrientation` (C2.3); the intrinsic normal bundle `Manifold.IsImmersion.NormalSpace` and the tubular neighbourhood theorem `TauCeti.SmoothEmbedding.exists_diffeomorph_normalBundle_subset` (C2.4); `TauCeti.HomologicalOrientation.mapFundamentalClass` and `TauCeti.HomologicalOrientation.fundamentalClass` (C2.4a); the weak Whitney topology `ContMDiffMap.manifoldWeakWhitneyTopology` and its agreement with the strong Whitney topology on compact sources, `ContMDiffMap.manifoldStrongWhitneyTopology_eq_manifoldWeakWhitneyTopology` (C2.5); the Milnor sequence of a tower of complexes and the Mittag–Leffler vanishing (C3.1); the real Clifford spin-cover declarations (C3.5); `TauCeti.lieCartanRestriction`, `LieSubalgebra.lieChevalleyRestrictionIso` and the Killing symmetric-algebra maps (C5.1); `PowerSeries.multiplicativeSequence`, `TauCeti.aHatSeries`, `TauCeti.hirzebruchLSeries` and the genus polynomials (C6.1, C7.1); `Quaternion.toComplexMatrix` and `Quaternion.unitaryEquivSpecialUnitaryGroup` (C7.AdjointHopfObstruction); `TauCeti.FiniteRankBundleCore.ofBundle`, `TauCeti.RealProjectiveSpace` and `TauCeti.instIsManifoldQuotient` (C7.3a); the sphere-quotient model `TauCeti.ComplexProjectiveSpace` (C7.6). Each item names the files and the exact declarations it consumes. |
 | AlgebraicTopology | Stages 2–6 and 8.1–8.7: singular chains and cochains, local systems, cup, cap and cross products, pair sequences, excision, cellular comparison and Künneth; Stage 2.5 (the sup-ball disk homeomorphism), 4.5 (the relative CW pushouts), 4.6 (the finite real projective spaces), 4.8 (compact generation), 4.10 (CW approximation and the connected-map comparison), 5.5 (the fibration homotopy sequence and the Serre spectral sequences), 6.0–6.2 (the tower Milnor sequence, local-coefficient cochains, the Bockstein, products on excisive couples) and its supported-cellular supplement, 6.4 (Poincaré duality), 7 (the Euler characteristic of a triangulation); Stages 8.2, 8.3, 8.5, 8.7, 8.8, 8.9, 8.10, 8.12, 8.13 and 8.16 (the Kan/cubical comparison, Hurewicz, Whitehead, manifold triangulations with their dimension bound, the bar model of ℤ/2 with its normalized π₁ identification and its classification of pointed maps, primary obstructions, the ordinary Eilenberg–MacLane models and representability, the native circle comparison, the smoothing, transversality and transverse circle classifying-map targets, the essential map T³→S² through a Serre fibration S³→S²). |
 | TopologicalKTheory | T1 (continuous finite-rank bundles, metrics, embeddings), T1.3–T1.4 (fibre metrics and the disk-bundle homotopy invariance), T1.5 and T1.5a (finite Grassmannians, Stiefel quotients, the sphere-bundle sequences of SO(k) and π₁(SO(k))), T1.6 and T1.6a (BO(n), BU(n), the finite oriented carriers and their colimits, the countable-colour producer), T2–T5 (K-rings, relative K-theory, compact supports, λ-operations, Bott periodicity, the dual-Koszul Thom class and the embedding pushforward of T5 item 5), T3.4 and T4.8 (right suspension and cone boundary), T6.4 (continuous principal and associated bundles), T7.4 (the doubled-space kernel comparison). |
 | DifferentialGeometry | Layers 0–2 and 5–10: forms, wedge, d, orientations, integration and Stokes, compact supports, the multiplicative singular/de Rham comparison (Layer 8) and the manifold Sard theorem (10.2). |
@@ -3434,6 +3557,7 @@ Left to other roadmaps:
 | TopologicalSheafCohomology | TS1.1–TS1.2 (fixed-cover Čech complexes, refinement maps and their homotopies). |
 | ClassifyingSpaces | the weak-topology join model of a discrete group. |
 | SpinRepresentations | exterior and half-spin modules and their weight characters. |
+| Tau Ceti and Mathlib, at the pin, for C5a.8 | The graded indecomposables, base-change, exterior-algebra and cotangent declarations named in §5a.8. |
 
 Every declaration named in this table is consumed, never restated. The contract with each
 supplier roadmap in detail:

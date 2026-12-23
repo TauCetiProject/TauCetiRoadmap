@@ -44,12 +44,12 @@ namespace TauCetiRoadmap.RefinedTraceMethodsPartII
 /-! ## Layer 1: Indexing arithmetic and Witt bookkeeping -/
 
 /-- The cusp counting function `ℓ(a,b,m)`: the number of pairs `(i,j)` of positive integers with
-`a * i + b * j = m` (hn-cusp line 20). For positive `a` and `b` every such pair has `i, j ≤ m`. -/
+`a * i + b * j = m` (hn-cusp, p. 1). For positive `a` and `b` every such pair has `i, j ≤ m`. -/
 def cuspCount (a b m : ℕ) : ℕ :=
   ((Finset.Icc 1 m ×ˢ Finset.Icc 1 m).filter (fun ij => a * ij.1 + b * ij.2 = m)).card
 
 /-- The cusp truncation set `S(a,b,r) = {m ≥ 1 : ℓ(a,b,m) ≤ r}` (hesselholt-cusp-polytopes
-line 384). -/
+§1, before Corollary 1.6). -/
 def cuspTruncationSet (a b r : ℕ) : Set ℕ :=
   {m | 1 ≤ m ∧ cuspCount a b m ≤ r}
 

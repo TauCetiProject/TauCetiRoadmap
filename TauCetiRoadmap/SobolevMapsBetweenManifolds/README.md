@@ -1099,7 +1099,7 @@ is a weak differential in the sense of §4.3.
 - At `p ≤ 2` the two definitions are not compared: PH4.1 requires `kp > 2`.
 - The holomorphic map `z ↦ z²` of `ℂ` lies in both classes with `du = 2z dz`.
 
-*Needs:* §4.2–§4.3; PseudoholomorphicCurveAnalysis PH4.1.
+*Needs:* §4.2–§4.3; PseudoholomorphicCurveAnalysis §4.1.
 
 ### 7.3 Compact manifolds and the bundle carrier
 
@@ -1598,7 +1598,7 @@ integrals converge by §8.1, since `f_j^♯ω → f^♯ω` in `L¹`.
   `W^{1,n}` (`‖Df‖ⁿ ≈ |x|^{n(a−1)}` is integrable), `J_f` is unbounded near the centre, and
   `∫ J_f = vol(Sⁿ)`.
 
-*Needs:* §6.3, §8.1, §9.3; DifferentialGeometry 10.4–10.5.
+*Needs:* §6.3, §8.1, §9.3; DifferentialGeometry 10.3–10.5.
 
 ### 11.2 The degree of a `W^{1,n}` map
 

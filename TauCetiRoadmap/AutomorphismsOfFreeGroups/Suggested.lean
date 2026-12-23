@@ -1,7 +1,7 @@
 module
 
 import Mathlib
-import TauCeti.GroupTheory.FreeGroup.Nielsen
+import TauCeti.GroupTheory.FreeGroup.Nielsen.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Transvection
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Transvection
 

@@ -1,59 +1,38 @@
-<!--tauceti-status:v1 {"roadmap":"IntegralLattices","to_sha":"b2350004c40546f72a9ed4f47921b94b9517174e","ts":"2026-11-19T18:22:01+11:00"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","state":"done"}],"readme_sha":"62339299e53699fc1778e9ce2bde6b15820d64f08460a86c36dce9e061b04d3f","roadmap":"IntegralLattices","to_sha":"b2350004c40546f72a9ed4f47921b94b9517174e"}-->
+<!--tauceti-status:v1 {"roadmap":"IntegralLattices","to_sha":"9c8134debbbd9deaa4c9e0b0bf056a122a438d8a","ts":"2026-12-19T06:57:19Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","state":"done"}],"readme_sha":"acfcb42cf086cfb35062194ed72971c20f6df3ec9929f3d84e45262ccef0a72e","roadmap":"IntegralLattices","to_sha":"9c8134debbbd9deaa4c9e0b0bf056a122a438d8a"}-->
 # Status: IntegralLattices
 
-This file documents the status of the IntegralLattices roadmap up until `b235000` (2026-11-19T18:22:01+11:00). There may have been subsequent updates.
+This file documents the status of the IntegralLattices roadmap up until `9c8134d` (2026-12-19T06:57:19Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** All five layers are done. The lattice and finite-form APIs support the overlattice correspondence, the ADE discriminant tables and the `D₈⁺ ≅ E₈` glue isometry. Beyond the charter, Tau Ceti has the unimodular classification up to rank nine, a table of the 24 Niemeier lattices, and masses and class numbers of explicit genera. Still missing are a general dyadic normal form, Nikulin's existence theorems and the mass formula itself.
+**At a glance.** All five layers are done, and the summit is the `D₈⁺ ≅ E₈` glue isometry. Beyond the charter, Tau Ceti has a local theory at every prime that ends in a canonical 2-adic symbol, Hasse–Minkowski over `ℚ`, gluing along discriminant forms and the failure of cancellation over `ℤ`. Still missing are a complete classification of 2-primary finite quadratic modules, Nikulin's existence theorems, spinor genera inside a genus, the general mass formula, and any complete classification in ranks ten and above.
 
 ### Named results
 
-- **[The `D₈⁺ ≅ E₈` isometry](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/IntegralLattice/RootLattice/D8Plus/Isometry.html#TauCeti.IntegralLattice.typeE₈IsometryD8Plus)**: spinor glue enlarges `D₈` to a lattice explicitly isometric to the `E₈` root lattice. This is the summit of the roadmap.
-- **[Nikulin's even-overlattice correspondence](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/IntegralLattice/Overlattice/Isotropic.html#TauCeti.IntegralLattice.evenIntermediateCarrierOrderIsoIsotropicSubgroup)**: the even overlattices of an even lattice correspond to the quadratic-isotropic subgroups of its discriminant module. An overlattice is unimodular exactly when its subgroup is Lagrangian, [in the integral case](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/IntegralLattice/Overlattice/Dual.html#TauCeti.IntegralLattice.isUnimodular_iff_isLagrangian_discriminantSubgroup_toIntermediateCarrier) as well as the even one.
-- **[Milgram's theorem](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/IntegralLattice/Milgram.html#TauCeti.IntegralLattice.gaussSign_discriminantQuadraticModule_eq_sigPos_sub_sigNeg)**: the Gauss-sum invariant of the discriminant form of an even nondegenerate lattice equals its signature `t₊ - t₋` mod 8.
-- **[Unimodular lattices of rank at most nine](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/IntegralLattice/PosDef/SmallRankUnimodular.html#TauCeti.IntegralLattice.IsPosDef.nonempty_isometry_of_isUnimodular_of_finrank_le_nine)**: a positive definite unimodular lattice of rank at most nine is `Iₙ`, `E₈`, or `I₁ ⊕ E₈`.
-- **[The Niemeier lattices are distinct](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/IntegralLattice/Rank24/ReferenceLattices.html#TauCeti.NiemeierType.nonempty_isometry_lattice_iff)**: the 24 tabulated even unimodular lattices of rank 24 are pairwise non-isometric, and [Leech is the only one without roots](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/IntegralLattice/Rank24/ReferenceLattices.html#TauCeti.NiemeierType.vectorsOfNorm_two_lattice_eq_empty_iff).
+- **The `D₈⁺ ≅ E₈` isometry** — spinor glue enlarges `D₈` to a lattice that is [explicitly isometric to the `E₈` root lattice](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/IntegralLattice/RootLattice/D8Plus/Isometry.html#TauCeti.IntegralLattice.typeE₈IsometryD8Plus).
+- **Nikulin's even-overlattice correspondence** — [the even overlattices of an even lattice correspond to the quadratic-isotropic subgroups `H` of its discriminant module](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/IntegralLattice/Overlattice/Isotropic.html#TauCeti.IntegralLattice.evenIntermediateCarrierOrderIsoIsotropicSubgroup), with discriminant form `H⊥/H`.
+- **Milgram's theorem** — for an even nondegenerate lattice, [the Gauss-sum invariant of the discriminant form is `t₊ - t₋` mod 8](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/IntegralLattice/Milgram.html#TauCeti.IntegralLattice.gaussSign_discriminantQuadraticModule_eq_sigPos_sub_sigNeg). Hence [positive definite even unimodular lattices exist exactly in ranks divisible by eight](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/IntegralLattice/PosDef/EvenUnimodular.html#TauCeti.IntegralLattice.exists_isEven_isUnimodular_isPosDef_iff).
+- **Nikulin's comparison theorem** — [two nondegenerate finite quadratic modules are isometric exactly when their polar pairings are isometric and their Gauss-sum invariants agree](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/FiniteBilinearModule/Comparison.html#TauCeti.FiniteQuadraticModule.nonempty_isometry_iff_bilinear_isometry_and_gaussSign_eq).
+- **The Hasse–Minkowski theorem over `ℚ`** — [two rational quadratic forms are isometric exactly when they are isometric over every `ℚ_p` and have the same signature](https://taucetiproject.org/docs/TauCeti/NumberTheory/QuadraticForm/Global/Rat.html#QuadraticForm.equivalent_iff_forall_padic_and_sigPos_eq_and_sigNeg_eq).
 
 ### Notable definitions and infrastructure
 
-- [Integral lattices](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/IntegralLattice/Basic.html#TauCeti.IntegralLattice) use a single carrier for definite, indefinite and degenerate forms. The radical quotient and restriction constructions let the general API reach each case.
-- The [discriminant quadratic module](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/IntegralLattice/Discriminant/Quadratic.html#TauCeti.IntegralLattice.discriminantQuadraticModule) connects an even lattice to its finite form. The gluing theorem, the ADE calculations and Milgram's theorem all rest on it, and isometry of such modules [can be checked prime by prime](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/FiniteBilinearModule/Primary/Decomposition.html#TauCeti.FiniteQuadraticModule.nonempty_isometry_of_forall_primaryComponent).
-- The [mass](https://taucetiproject.org/docs/TauCeti/NumberTheory/IntegralLattice/Mass.html#TauCeti.IntegralLattice.mass) of a genus, together with class numbers and proper class numbers, is what a mass formula would compute. A [mass check](https://taucetiproject.org/docs/TauCeti/NumberTheory/IntegralLattice/Mass.html#TauCeti.IntegralLattice.sum_inv_natCard_isometry_eq_mass_iff) certifies that a set of class representatives is complete.
+- [Integral lattices](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/IntegralLattice/Basic.html#TauCeti.IntegralLattice) use one carrier for definite, indefinite and degenerate forms. The degenerate ones reach the nondegenerate theory through the radical quotient.
+- [Gluing along discriminant forms](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/IntegralLattice/Overlattice/Graph.html#TauCeti.IntegralLattice.glueAlongDiscriminant) joins two even lattices along an isometry between one discriminant form and the negative of the other. The result is even and unimodular, and both factors embed primitively.
+- The **2-adic symbol** of a dyadic Jordan splitting records scale, rank, type, sign and oddity. Oddity fusion and sign walking bring it to canonical form, and [the canonical symbol is a complete invariant over `ℤ₂`](https://taucetiproject.org/docs/TauCeti/NumberTheory/IntegralLattice/Dyadic/Symbol/Canonical.html#LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_of_eqvGen_move_of_isCanonical). For a lattice of odd determinant it is now computed in closed form: one constituent of scale `1`, with [sign `χ₈(det L)`](https://taucetiproject.org/docs/TauCeti/NumberTheory/IntegralLattice/Dyadic/Symbol/Unimodular.html#TauCeti.IntegralLattice.twoAdicSymbol_sign_of_isUnit_determinant) and the norm of a characteristic vector modulo 8 as its oddity. It is checked on `E₈`, `I₈`, the hyperbolic plane and small binary forms.
 
 ### Roadmap coverage
 
-All five layers are done.
-
-- **Layers 1 to 3** supply the lattice, duality, discriminant-group and finite-form APIs, with Smith invariant factors for every nondegenerate lattice.
-- **Layer 4** includes the quadratic and bilinear `H⊥/H` comparisons and their orthogonal-sum versions, and the Lagrangian criterion for unimodular overlattices in both the integral and the even setting.
-- **Layer 5** verifies every rank-one and [ADE table row](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/IntegralLattice/RootLattice/TypeD/Basic.html#TauCeti.IntegralLattice.checkerboardDiscriminantQuadraticIsometry) as a finite quadratic module, as well as the `D₈⁺ ≅ E₈` isometry.
-
-Outside the charter, Tau Ceti has:
-
-- Nikulin's odd-order decomposition and the classification of 2-elementary and cyclic dyadic finite quadratic modules;
-- van der Blij's congruence and the genus of a unimodular lattice;
-- the fact that a genus determines both discriminant forms;
-- local densities at every prime, with closed forms at odd primes and the rank-two good-prime factor in terms of the Kronecker character;
-- exact masses, including [`1/696729600` for `E₈`](https://taucetiproject.org/docs/TauCeti/NumberTheory/IntegralLattice/E8Genus.html#TauCeti.IntegralLattice.mass_typeE₈RootLattice) and `3/4` for the two-class genus of determinant 23;
-- Eichler's unique decomposition into indecomposables;
-- binary forms through the ring class field and Gauss reduction.
+Layers 1 to 5 are all done, including every rank-one and ADE row of Layer 5's table and the `D₈ ⊂ E₈` glue calculation. Beyond the charter, Jordan splittings [exist at every prime](https://taucetiproject.org/docs/TauCeti/NumberTheory/IntegralLattice/JordanSplitting.html#TauCeti.IntegralLattice.exists_isJordanSplitting_localIntegralForm) and classify localizations at odd primes. The genus is characterized through the genus symbol and the rational form, and [cancellation fails over `ℤ`](https://taucetiproject.org/docs/TauCeti/NumberTheory/IntegralLattice/Cancellation.html#TauCeti.IntegralLattice.not_forall_nonempty_isometry_of_orthogonalSum). Other results outside the charter are [van der Blij's congruence](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/IntegralLattice/Characteristic/VanDerBlij.html#TauCeti.IntegralLattice.vanDerBlij), Hermite's finiteness theorem, and the classification of positive definite unimodular lattices up to rank nine.
 
 ## The frontier
 
-- **General dyadic normal form**: [sign walking](https://taucetiproject.org/docs/TauCeti/NumberTheory/Padics/BilinearForm/SignWalking.html#LinearMap.BilinForm.IsJordanSplitting.exists_signWalk_add_two_of_odd_of_odd) and [oddity fusion](https://taucetiproject.org/docs/TauCeti/NumberTheory/Padics/BilinearForm/Oddity/Fusion.html#LinearMap.BilinForm.IsJordanSplitting.exists_oddityFusion_succ) are proved for Jordan splittings over `ℤ₂`, and lattices whose constituents are all of type II are classified. Still needed:
-  - assembling these moves into a canonical 2-adic symbol and an isometry criterion that allows type I constituents;
-  - the matching classification of arbitrary 2-primary finite quadratic modules across several exponents.
-- **The dyadic local density and the mass formula**: at 2, only the rank-one and hyperbolic-plane densities are computed. A Smith-Minkowski-Siegel formula also needs the adelic volume comparison for `SO(V)`, which the active `IntegralLattices` roadmap assigns to its successor `OrthogonalTamagawaAndLatticeMass`.
-- **Nikulin's existence theorems and primitive embeddings**: [primitive embeddings](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/IntegralLattice/PrimitiveEmbedding.html#TauCeti.IntegralLattice.IsPrimitiveEmbedding) are defined, but the only example is the rank-one lattice inside the hyperbolic plane. Three results remain open:
-  - existence of an even lattice with a given signature and discriminant form;
-  - the existence half of Theorem 3.6.2;
-  - the converse of Corollary 1.9.4.
-
-  The uniqueness theorems go through Eichler's theorem, which the active roadmap places outside its scope.
-- **Completeness of the Niemeier table**: the 24 lattices are known to be distinct, but nothing yet proves that every even unimodular lattice of rank 24 is among them. Nor is there any classification in ranks ten to twenty-three, including the even rank-sixteen pair.
-- **Pinned root-data bridge**: only `E₈` is identified with the weight lattice of the pinned root datum. The other ADE types are still built from coordinates.
+- **Classification of 2-primary finite quadratic modules, and Nikulin's existence theorems**: cyclic dyadic modules, 2-elementary modules and fixed-exponent sums of dyadic planes are classified, and every module decomposes into Nikulin's generators. Missing is a complete invariant for sums across several exponents. No theorem yet produces an even lattice with a prescribed signature and discriminant form.
+- **Indefinite unimodular classification**: an even unimodular lattice with isotropic rational form [splits off a hyperbolic plane](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/IntegralLattice/Orthogonal/Isotropic.html#TauCeti.IntegralLattice.IsUnimodular.exists_isometry_hyperbolicPlane_orthogonalSum). The induction that classifies these lattices by rank, signature and type has not been done.
+- **Spinor genera in a genus**: the [group of proper spinor genera](https://taucetiproject.org/docs/TauCeti/NumberTheory/IntegralLattice/Localization/SpinorGenusClassGroup.html#TauCeti.IntegralLattice.ProperSpinorGenusClassGroup) is finite in rank at least two, and its exponent divides two. Nothing yet identifies it with the spinor genera inside a genus.
+- **The dyadic local density and the mass formula**: local densities are computed at primes not dividing `2 det`, but at 2 only for rank one and the hyperbolic plane. A Smith–Minkowski–Siegel formula also needs a comparison of adelic volumes for `SO(V)`.
+- **Completeness of the Niemeier table**: nothing yet proves that every even unimodular lattice of rank 24 is one of the 24 tabulated ones, and ranks ten to twenty-three are unclassified.
