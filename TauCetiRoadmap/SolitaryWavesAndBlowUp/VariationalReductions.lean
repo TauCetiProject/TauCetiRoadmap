@@ -7,6 +7,11 @@
 import Mathlib.Topology.MetricSpace.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+
+open MeasureTheory
 
 namespace TauCetiRoadmap.SolitaryWavesAndBlowUp.VariationalReductions
 
@@ -43,6 +48,38 @@ theorem strict_split_of_specific_energy (I : ℝ → ℝ) (m u : ℝ)
   apply (mul_lt_mul_iff_of_pos_left hm).mp
   nlinarith [hleft, hright]
 
+
+/-- Exact residual square for the cubic–quintic potential at density q. -/
+theorem potential_completion (β γ q : ℝ) (hγ : γ ≠ 0) :
+    γ / 3 * q^3 - β / 2 * q^2 + (3*β^2/(16*γ))*q =
+      γ / 3 * q * (q - 3*β/(4*γ))^2 := by
+  field_simp
+  ring
+
+/-- A lower bound proportional to the mass density (sharp for β ≥ 0). -/
+theorem potential_lower_bound (β γ q : ℝ) (hγ : 0 < γ) (hq : 0 ≤ q) :
+    -(3*β^2/(16*γ))*q ≤ γ / 3 * q^3 - β / 2 * q^2 := by
+  have he := potential_completion β γ q hγ.ne'
+  have h : 0 ≤ γ / 3 * q * (q - 3*β/(4*γ))^2 := by positivity
+  linarith
+
+/-- Transport the pointwise estimate to arbitrary integrable nonnegative densities. -/
+theorem integral_potential_lower_bound {X : Type*} [MeasurableSpace X]
+    (μ : MeasureTheory.Measure X) (β γ : ℝ) (hγ : 0 < γ) (q : X → ℝ)
+    (hq : ∀ᵐ x ∂μ, 0 ≤ q x)
+    (h1 : MeasureTheory.Integrable q μ)
+    (h2 : MeasureTheory.Integrable (fun x => q x ^ 2) μ)
+    (h3 : MeasureTheory.Integrable (fun x => q x ^ 3) μ) :
+    -(3*β^2/(16*γ)) * (∫ x, q x ∂μ) ≤
+      (∫ x, γ / 3 * q x^3 - β / 2 * q x^2 ∂μ) := by
+  rw [← MeasureTheory.integral_const_mul]
+  apply MeasureTheory.integral_mono_ae (h1.const_mul _) ((h3.const_mul _).sub (h2.const_mul _))
+  filter_upwards [hq] with x hx
+  exact potential_lower_bound β γ (q x) hγ hx
+
+#print axioms potential_completion
+#print axioms potential_lower_bound
+#print axioms integral_potential_lower_bound
 #print axioms stable_of_uniform_estimates
 #print axioms strict_split_of_specific_energy
 end TauCetiRoadmap.SolitaryWavesAndBlowUp.VariationalReductions

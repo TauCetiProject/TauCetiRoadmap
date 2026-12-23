@@ -1527,6 +1527,26 @@ reductions are based on his existing mathematical development, particularly
 Fresh AI-assisted proofs are supplied here. The original Cazenave–Lions attribution and
 all the mathematical requirements of §§6.1–6.4 remain unchanged.
 
+### 6.6 Cubic–quintic energy density lower bound
+
+Let q be a real density, β real and γ > 0. Complete the square in the density:
+γq³/3 − βq²/2 + (3β²/(16γ))q = γq(q−3β/(4γ))²/3. At q ≥ 0 this yields the bound
+γq³/3 − βq²/2 ≥ −(3β²/(16γ))q. For β ≥ 0 the coefficient is attained at
+q = 3β/(4γ), including q=0 when β=0; for negative β no claim of sharpness is made.
+
+For an arbitrary measure space and nonnegative almost-everywhere density q, with q, q²,
+and q³ integrable, integrate the inequality to obtain the corresponding lower bound by
+−(3β²/(16γ))∫q. This is the mass-density lower bound used for focusing-cubic,
+defocusing-quintic energy functionals; it does not itself prove the compactness,
+strict binding or existence of a minimizer.
+
+*Needs:* Mathlib ordered-field arithmetic, Bochner integral monotonicity and linearity.
+
+Source: Richard J. Reyes, WCT, [VariationalBinding.lean](https://github.com/rickyjreyes/math/blob/b59519cbaa8936bee3f3184973503e2cf151aff9/lean/MathProofs/VariationalBinding.lean),
+2026-10-26, source theorems cubic_quintic_potential_square and cubic_quintic_potential_lower.
+The suggested forms use freshly written algebra and add the measure-space integral transport.
+The original research author and source code rights are preserved.
+
 ### Examples
 
 The acceptance examples of this layer are the two solutions of §6.1, which show that the phase and
