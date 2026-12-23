@@ -7,8 +7,9 @@ import TauCeti.Combinatorics.Network.Walk
 **This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
 headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the
 few definitions they need; every definition has a real body. Every headline theorem of the README
-is statable at the pins and is stated here. The README's remaining targets, API lists and Checks
-are not restated.
+is statable at the pins and is stated here, as are the characteristic-polynomial and eigenvalue
+forms of 2.4 and 5.3 and the count in 5.2 of de Bruijn sequences beginning with `0ⁿ`. The README's
+remaining targets, API lists and Checks are not restated.
 
 Weighted digraphs are weight functions `w : V → V → R` on a finite vertex type, `w u v` being the
 weight of the arcs from `u` to `v`; loops (`w v v`) are allowed. A spanning arborescence converging
@@ -59,6 +60,25 @@ theorem det_submatrix_outLaplacian {R : Type*} [CommRing R] (w : V → V → R) 
 Laplacian has every entry of its column `j` equal to the arborescence sum at `j`. -/
 theorem adjugate_outLaplacian {R : Type*} [CommRing R] (w : V → V → R) :
     (outLaplacian w).adjugate = Matrix.of fun _ j => arborescenceSum w j := by
+  sorry
+
+/-- 2.4 **The characteristic polynomial of the Laplacian.** Over any commutative ring, the sum of
+the arborescence sums over all roots is `(−1)^(n − 1)` times the coefficient of `X` in the
+characteristic polynomial of the out-degree Laplacian, `n` being the number of vertices. -/
+theorem sum_arborescenceSum_eq_coeff_charpoly {R : Type*} [CommRing R] [Nonempty V]
+    (w : V → V → R) :
+    ∑ r, arborescenceSum w r =
+      (-1) ^ (Fintype.card V - 1) * (outLaplacian w).charpoly.coeff 1 := by
+  sorry
+
+/-- 2.4 **The eigenvalue form for balanced weights.** If the characteristic polynomial of the
+out-degree Laplacian splits and the weights are balanced, the number of vertices times the
+arborescence sum at any root is the product of the eigenvalues with one copy of `0` removed. -/
+theorem card_mul_arborescenceSum_eq_prod_roots {F : Type*} [Field F] [DecidableEq F]
+    (w : V → V → F) (hbal : ∀ v, ∑ u, w v u = ∑ u, w u v)
+    (hsplit : (outLaplacian w).charpoly.Splits) (r : V) :
+    (Fintype.card V : F) * arborescenceSum w r =
+      ((outLaplacian w).charpoly.roots.erase 0).prod := by
   sorry
 
 /-! ## Layer 3: the Markov chain tree theorem -/
@@ -116,6 +136,21 @@ theorem card_isEulerianCircuit_head_eq (hbal : ∀ v, inDegree Q v = outDegree Q
         ∏ v, (outDegree Q v - 1).factorial := by
   sorry
 
+/-- 5.3 **The eigenvalue form of the BEST theorem.** Under the hypotheses of 5.1, over a field
+in which the characteristic polynomial of the out-degree Laplacian of the arrow
+counts splits, the number of vertices times the number of Eulerian circuits with first arrow `e` is
+the product of the eigenvalues with one copy of `0` removed times the product of
+`(outdeg v − 1)!`. -/
+theorem card_mul_card_isEulerianCircuit_head_eq_prod_roots {F : Type*} [Field F] [DecidableEq F]
+    (hbal : ∀ v, inDegree Q v = outDegree Q v) (hpos : ∀ v, 0 < outDegree Q v)
+    (hsplit : (outLaplacian fun a b => (Fintype.card (Q a b) : F)).charpoly.Splits)
+    {s t : V} (e : Q s t) :
+    (Fintype.card V : F) * Nat.card {c : TauCeti.ArrowWalk Q s s //
+        IsEulerianCircuit c ∧ c.arrows.head? = some ⟨s, t, e⟩} =
+      ((outLaplacian fun a b => (Fintype.card (Q a b) : F)).charpoly.roots.erase 0).prod *
+        ∏ v, ((outDegree Q v - 1).factorial : F) := by
+  sorry
+
 end Arrows
 
 /-- 5.2 A de Bruijn sequence of order `n` on `k` letters: a word of length `kⁿ` in which every
@@ -128,6 +163,14 @@ def IsDeBruijn (k n : ℕ) (s : Fin (k ^ n) → Fin k) : Prop :=
 there are `(k!)^(k^(n − 1))` de Bruijn sequences of order `n` on `k` letters. -/
 theorem card_isDeBruijn (k n : ℕ) (hn : 1 ≤ n) :
     Nat.card {s : Fin (k ^ n) → Fin k // IsDeBruijn k n s} = k.factorial ^ k ^ (n - 1) := by
+  sorry
+
+/-- 5.2 **De Bruijn sequences beginning with `0ⁿ`.** For `k, n ≥ 1`, `kⁿ` times the number of de
+Bruijn sequences whose first `n` letters, read cyclically, are `0` is `(k!)^(k^(n − 1))`. -/
+theorem card_isDeBruijn_initial (k n : ℕ) (hk : 1 ≤ k) (hn : 1 ≤ n) :
+    k ^ n * Nat.card {s : Fin (k ^ n) → Fin k // IsDeBruijn k n s ∧
+        ∀ j : Fin n, s ⟨(j : ℕ) % k ^ n, Nat.mod_lt _ (Nat.pow_pos hk)⟩ = ⟨0, hk⟩} =
+      k.factorial ^ k ^ (n - 1) := by
   sorry
 
 end TauCetiRoadmap.DirectedMatrixTreeAndBEST

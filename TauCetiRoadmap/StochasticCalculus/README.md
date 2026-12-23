@@ -3307,7 +3307,16 @@ Construct SDE solution-law kernels measurable in
 Following Karatzas–Shreve, §5.4, and Revuz–Yor, Chapter VII, §1, define
    `Lf=⟨b,Df⟩+½trace(σσ*D²f)` on its declared smooth test domain and prove
    `f(X_t)−f(X₀)−∫Lf(X_s)ds` local martingale, integrable Dynkin identities and stopped
-   occupation formulas. Equivalence of weak SDE laws with the specified martingale problem. For the reverse
+   occupation formulas. A solution of the martingale problem for `L` is a law on
+   `C([0,∞);ℝ^d)` under which `f(X_t)−f(X₀)−∫_0^t Lf(X_s)ds` is a martingale of the natural
+   filtration for every `f ∈ C_c^∞`; the problem is well posed when there is exactly one solution
+   from every initial law. This form is for coefficients that are deterministic Borel functions of
+   `(t, x)`, locally bounded in time and space; when they depend on `t`, the test functions are
+   `f ∈ C_c^∞` of `(t, x)`, `Lf` includes `∂_t f`, and solutions start at every time `s`. For these
+   coefficients prove the equivalence of weak SDE laws with this
+   martingale problem, for existence and for uniqueness in law (Ethier–Kurtz, Corollary 5.3.4,
+   p. 295). For S9's progressive coefficients, only the local-martingale property of
+   `f(X_t)−f(X₀)−∫Lf(X_s)ds` is claimed: the state alone need not be Markov. For the reverse
    direction consume the unique finite-dimensional Moore–Penrose inverse σ⁺ from
    OperatorTheory/PolarDecomposition PD-C19–PD-C27. Prove Borel measurability of
    A↦A⁺, including rank changes, by identifying that existing inverse with the
@@ -3328,7 +3337,13 @@ Following Karatzas–Shreve, §5.4, and Revuz–Yor, Chapter VII, §1, define
    characterization. A bare-locality input first uses S5.5's predictable-version interface;
    do not claim the arbitrary raw representative is adapted. Rank-changing/degenerate σ must
    not be treated as invertible. Prove conditional-law measurability and strong-Markov
-   well-posedness. For autonomous bounded spatial C_b^4 coefficients prove that C_c^∞ is a
+   well-posedness: in the deterministic coefficient regimes where S9 gives, from every starting
+   time and initial law, a global weak solution (S9.1, S9.3, or S9.2 with its nonexplosion
+   criteria) and uniqueness in law, prove through the equivalence with weak SDE laws that this
+   problem is well posed, that `x ↦ P_x` is measurable and that the solutions are strong Markov.
+   Local Lipschitz continuity alone does not suffice:
+   for `b(x)=x²`, `σ=0` and `X₀=1` the solution `1/(1−t)` explodes at time `1`.
+   For autonomous bounded spatial C_b^4 coefficients prove that C_c^∞ is a
    core for the C₀ Feller generator. Use OneParameterSemigroups Part A's single
    StronglyContinuousSemigroup/LinearPMap generator and resolvent API, including
    the native resolvent API. State and prove here the exact equivalence for this generator: for λ in the resolvent set and linear D≤A.domain, density of (λI−A)(D) is equivalent to graph-norm density of D, expressed by density inside native A.graph.
@@ -3346,6 +3361,10 @@ Following Karatzas–Shreve, §5.4, and Revuz–Yor, Chapter VII, §1, define
    coefficients continuous in time, S9.5 flow derivatives and dominated differentiation
    construct the backward C^(1,2) solution for C_b^4 terminal data; prove the time
    derivative using the Markov/difference-quotient argument, not a missing PDE theorem.
+
+*Needs:* §3.3 for the selected progressive integrals; Layer 5 for Itô's formula, with §5.5
+for the vector Lévy characterization and the predictable-version interface; Layers 4.3, 6 and 9;
+10.1; OneParameterSemigroups Part A; OperatorTheory/PolarDecomposition PD-C19–PD-C27.
 
 **Checks.**
 
@@ -3790,6 +3809,10 @@ corresponding API.
 
 ## Downstream consumers
 
+MarkovProcesses uses §§1.2 and 2.2–2.4 (Wiener measure, regularization,
+optional sampling and local martingales); its §6.9 identifies §10.2's martingale problem with
+its general martingale problem on `D([0,∞);E)`, and its §§7.5 and 10.1 take well-posed diffusion
+problems as hypotheses.
 FinancialMathematics M0.1 uses the progressive-coefficient linear SDE in §9.4;
 M0.4 uses §6.2's full and truncated Gaussian exponential expectations. Its call/put
 results retain positive volatility, spot, strike and remaining maturity, while the
@@ -4037,6 +4060,9 @@ Mathlib supplies them.
   discussion, consult the [Brownian project channel](https://leanprover.zulipchat.com/#narrow/channel/509433-Brownian-motion).
 
 ## References
+
+- S. N. Ethier and T. G. Kurtz, *Markov Processes: Characterization and Convergence*, Wiley, 1986:
+  Corollary 5.3.4, p. 295 (weak SDE laws and the martingale problem), for §10.2.
 
 - Steven P. Lalley, [*Introduction to Brownian Motion*](https://galton.uchicago.edu/~lalley/Courses/383/BrownianMotion.pdf),
   Theorem 1 (existence), Theorem 5, p.13 (strong Markov), equation (32), p.16

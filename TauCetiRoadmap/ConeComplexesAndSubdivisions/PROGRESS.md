@@ -1,0 +1,12 @@
+# Progress log: ConeComplexesAndSubdivisions
+
+An append-only record of what landed on the ConeComplexesAndSubdivisions roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"be94eb7eed54aff17cedb5a0e76fb4cbba3d6d98","prs":[65548],"roadmap":"ConeComplexesAndSubdivisions","to_sha":"acc4df3b149481dc82c441d5709f5221ef8b31c3"}-->
+## ConeComplexesAndSubdivisions: 2026-12-23 to 2026-12-23 (`be94eb7` to `acc4df3`)
+
+The roadmap's first work gives the notion that everything else is glued with: face morphisms of cones with integral structure (TauCeti#65548). A [face morphism](https://taucetiproject.org/docs/TauCeti/Geometry/Toric/Algebraic/Cone/FaceMorphism.html#TauCeti.Toric.IsFaceMorphism) is an injective lattice map whose real extension carries the source cone onto a face of the target and whose image is the whole lattice of that face. That last condition rules out maps like the inclusion `2ℤ → ℤ` of a ray into a ray. Identities and composites are face morphisms, and so is the inclusion of a face with [its own lattice and span](https://taucetiproject.org/docs/TauCeti/Geometry/Toric/Algebraic/Cone/FaceMorphism.html#TauCeti.Toric.isFaceMorphism_coneSublattice_subtype). Such a morphism [identifies the faces of its source](https://taucetiproject.org/docs/TauCeti/Geometry/Toric/Algebraic/Cone/FaceMorphism.html#TauCeti.Toric.IsFaceMorphism.faceOrderIso) with the faces of the target lying below the image face, preserving dimension, and it [sends primitive ray generators to primitive ray generators](https://taucetiproject.org/docs/TauCeti/Geometry/Toric/Algebraic/Cone/FaceMorphism.html#TauCeti.Toric.IsFaceMorphism.map_primitiveGenerator). Two face morphisms onto the same face [differ by a unique lattice isomorphism](https://taucetiproject.org/docs/TauCeti/Geometry/Toric/Algebraic/Cone/FaceMorphism.html#TauCeti.Toric.IsFaceMorphism.existsUnique_addEquiv_of_map_eq) of the source cone.
+
+The supporting work does two things. It gives the same face and ray correspondences for any injective linear map onto a face of a pointed cone, and it shows that a rational cone's sublattice is an integral lattice in the cone's real span, so that a toric cone stays toric there. The cell-level rest of Layer 0 has not started: barycentres, and the descriptions of simplicial and regular cones by their primitive generators. Neither have cone complexes themselves.

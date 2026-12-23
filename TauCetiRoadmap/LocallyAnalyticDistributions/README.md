@@ -869,7 +869,7 @@ The Amice transform of `δ_a` is `(1+T)^a`; the derivative transposes to multipl
 
 ### Dependencies
 
-Layer 0 (stages, distributions, charts); RestrictedPowerSeries §§7.1 and 2.1 (open-disc algebra and evaluation); Mathlib `PowerSeries`, `AbstractMeasure.amiceTransform`; PadicMeasuresIwasawaAlgebras Layer 2 (bounded Amice transform, φ, ψ, dilation, residue restriction) and §3.1 (pseudo-measures); PadicFunctionalAnalysis §4.7 (the unbounded Amice transform, point masses and convolution); PadicLocalLanglandsForGL2Qp §0.1 (pushforward and `distributionConvolution` on strong duals).
+§§0.0, 0.1 and 0.3 (projective limits, stages, distributions and charts); RestrictedPowerSeries §§7.1 and 2.1 (open-disc algebra and evaluation); Mathlib `PowerSeries`, `AbstractMeasure.amiceTransform`; PadicMeasuresIwasawaAlgebras Layer 2 (bounded Amice transform, φ, ψ, dilation, residue restriction) and §3.1 (pseudo-measures); PadicFunctionalAnalysis §4.7 (the unbounded Amice transform, point masses and convolution); PadicLocalLanglandsForGL2Qp §0.1 (pushforward and `distributionConvolution` on strong duals).
 
 ## Layer 2: admissible growth, vector order and uniqueness
 
@@ -1116,7 +1116,7 @@ Hypotheses shared by several targets of this subsection, cited by letter below: 
 
 ### Dependencies
 
-Layers 0 and 1; Mathlib `LocallyConstant`, `PadicInt.mahlerEquiv`; PadicMeasuresIwasawaAlgebras Layers 0 and 2.
+§0.3 (analytic charts and their changes); §1.4 (differentiation and twists); Mathlib `LocallyConstant`, `PadicInt.mahlerEquiv`; PadicMeasuresIwasawaAlgebras Layers 0 and 2.
 
 ## Layer 3: character spaces and Mellin transforms
 
@@ -1326,7 +1326,7 @@ For the trivial finite character and `μ = δ_u` the component Mellin series is 
 
 ### Dependencies
 
-Layers 1 and 2; PhiGammaModulesAndIwasawaCohomology §2.7 (compact abelian character space, strong-dual Mellin and finite-component descent), with its §2.8 relative Γ-ring interface; PadicMeasuresIwasawaAlgebras §3a.1 (pointwise characters, algebraic universal character, the decompositions at odd p and p = 2) and §3.1 (pseudo-measures and clearing); AdicSpaces §0.5 and §§5.1, 5.3 (weighted series, opens and gluing); AdicSpacesPartII §§R1.1, R1.7 (rigid carriers, sections and rigid–adic comparison) for §3.3–§3.4.
+§§1.2 and 1.3 (analytic series and distribution operations); §0.3 (compact analytic charts); PhiGammaModulesAndIwasawaCohomology §2.7 (compact abelian character space, strong-dual Mellin and finite-component descent), with its §2.8 relative Γ-ring interface; PadicMeasuresIwasawaAlgebras §3a.1 (pointwise characters, algebraic universal character, the decompositions at odd p and p = 2) and §3.1 (pseudo-measures and clearing); AdicSpaces §0.5 and §§5.1, 5.3 (weighted series, opens and gluing); AdicSpacesPartII §§R1.1, R1.7 (rigid carriers, sections and rigid–adic comparison) for §3.3–§3.4.
 
 ## Layer 4: analytic families, Fredholm theory and finite-slope complexes
 
@@ -2361,7 +2361,7 @@ For exact rational h=a/b, b>0, choose rational c₋<h<c₊ avoiding fibre slopes
 
 For a finite collection of degree operators of a bounded complex, choose cutoffs avoiding the union of their fibre slopes, intersect their finitely many neighborhoods and refine to a rational affinoid containing x. Restrict all factors and projectors there, and impose the finitely many exact-band inequalities together when h is fixed. This supplies common degreewise windows; the product of the selected degree factors is the selected factor of the representative product. This statement concerns neighborhoods of rank-one points and makes no covering assertion for higher-rank points.
 
-*Needs:* CompactOperators §1.5 and §1.7 (Fredholm determinant and coefficient base change), §4.1–§4.3 (finite fibre slope bands and field factorization), §3.4 (Riesz decomposition from coprime factors); §4.16 the fredholm factorization and numerical summands; AdicSpacesPartII §R1.7 (affinoid rigid–adic comparison); AdicSpaces rational localization and gluing (§§3.1, 5.1); RigidAnalyticGeometry Layer 2 (spectral/supremum comparison). The localization and band-separation construction is part of this target, rather than an application of the norm-level dominant-index hypothesis of CompactOperators §4.3.
+*Needs:* CompactOperators §§1.5, 1.7, 3.4 and 4.1–4.3 (Fredholm determinant, coefficient base change, Riesz decomposition, and finite-fibre slope bands and field factorization); §4.16 the fredholm factorization and numerical summands; AdicSpacesPartII §R1.7 (affinoid rigid–adic comparison); AdicSpaces rational localization and gluing (§§3.1, 5.1); RigidAnalyticGeometry Layer 2 (spectral/supremum comparison). The localization and band-separation construction is part of this target, rather than an application of the norm-level dominant-index hypothesis of CompactOperators §4.3.
 
 **Checks.**
 
@@ -2513,11 +2513,11 @@ The identity on c₀(ℕ, A) is not completely continuous, while the identity on
 
 ### Dependencies
 
-Layers 0–3 for the families and complexes; Mathlib `ZeroAtInftyContinuousMap`, `PowerSeries` with `IsRestricted` and `gaussNorm`, `Polynomial` with `resultant`, `hasseDeriv`, `charpolyRev`, `AdjoinRoot`, `ModuleCat`, `CochainComplex`, `Homotopy`; Tau Ceti `AdjoinRoot.norm_mk_eq_resultant`, `Polynomial.Monic.resultant_of_le`, `TauCeti.PowerSeries` (restricted series, Gauss norm); PadicFunctionalAnalysis §1.4, §2.1–§2.2 and §2.6 (Banach modules, c₀, orthonormalizable and (Pr) modules); CompactOperators Layers 0–3 (complete continuity, Fredholm determinants, resolvents, Riesz projectors and Coleman's transform); RestrictedPowerSeries §§1.1, 2.1, 2.3 and 7.2 (Gauss completeness and generic entire algebra); RigidAnalyticGeometry §7.2 (the common module-level slope decomposition), with the fibre comparison and local Fredholm-window existence of §4.16; AdicSpacesPartIII §R3.6 (complete continuity over affinoids) and §R3.4 (quasi-Stein spaces); ReductiveGroups Layers 4 and 7 and ReductiveGroupsPartII §RG2.1.2 (torus, roots and apartment translation), with the additional slope comparisons specified in §4.17.
+§§0.0 and 0.3 for completed tensors and analytic stages; §1.3 for operations on distributions; §3.3 for Mellin and character evaluation; Mathlib `ZeroAtInftyContinuousMap`, `PowerSeries` with `IsRestricted` and `gaussNorm`, `Polynomial` with `resultant`, `hasseDeriv`, `charpolyRev`, `AdjoinRoot`, `ModuleCat`, `CochainComplex`, `Homotopy`; Tau Ceti `AdjoinRoot.norm_mk_eq_resultant`, `Polynomial.Monic.resultant_of_le`, `TauCeti.PowerSeries` (restricted series, Gauss norm); PadicFunctionalAnalysis §1.4, §2.1–§2.2 and §2.6 (Banach modules, c₀, orthonormalizable and (Pr) modules); CompactOperators Layers 0–3 (complete continuity, Fredholm determinants, resolvents, Riesz projectors and Coleman’s transform) and §§4.1–4.3 (slope bands and factorization); RestrictedPowerSeries §§1.1, 2.1, 2.3 and 7.2 (Gauss completeness and generic entire algebra); RigidAnalyticGeometry §7.2 (the common module-level slope decomposition), with the fibre comparison and local Fredholm-window existence of §4.16; AdicSpacesPartIII §R3.6 (complete continuity over affinoids) and §R3.4 (quasi-Stein spaces); ReductiveGroups Layers 4 and 7 and ReductiveGroupsPartII §RG2.1.2 (torus, roots and apartment translation), with the additional slope comparisons specified in §4.17.
 
 ## Downstream consumers
 
-The constructions of p-adic L-functions on ray-class groups (ray-class character spaces, growth adapters and evaluation, Layers 2 and 3), the p-adic L-functions of modular symbols (the strict slope threshold of §2.1 and the operator theorems of Layer 4), p-adic families and eigenvarieties (the Banach stages of Layer 0 and slope decompositions compatible with specialisation on slope-adapted affinoids, Layer 4), Coleman integration (local primitives and the open-disc series of Layer 1), Dirichlet p-adic L-functions (branches, logarithms and poles, Layers 1 and 3), p-adic regulators (the Amice toolbox of Layer 1), the Iwasawa cohomology of (φ, Γ)-modules (finite-slope complexes, §4.16) and the removal of auxiliary geometric hypotheses by finite-slope base change for automorphic Galois representations (§4.16) consume this roadmap through the targets named in each layer. None of them is a prerequisite of anything here.
+The constructions of p-adic L-functions on ray-class groups (ray-class character spaces, growth adapters and evaluation, §§2.2–2.3 and 3.3), the p-adic L-functions of modular symbols (the strict slope threshold of §§2.1 and 2.3 and the operator theorems of §§4.1, 4.7–4.8 and 4.14–4.16), p-adic families and eigenvarieties (the Banach stages of §§0.1 and 0.3 and specialization of finite-slope decompositions in §§4.14–4.16), Coleman integration (local primitives and open-disc series, §§1.2 and 1.5), Dirichlet p-adic L-functions (Amice, distribution operations and character evaluation, §§1.1–1.4 and 3.1–3.2), p-adic regulators (the Amice transform and its operator dictionary, §§1.1 and 1.4), the Iwasawa cohomology of (φ, Γ)-modules (finite-slope complexes, §4.16) and the removal of auxiliary geometric hypotheses by finite-slope base change for automorphic Galois representations (§4.16) consume this roadmap through the targets named in each layer. None of them is a prerequisite of anything here.
 
 LocallyAnalyticRepresentationsOfLocalGroups §§0.2, 0.3 and 0.5 use §0.0 (*Barrelled spaces*, *Banach–Steinhaus for barrelled spaces*), and its §§0.9 and 1.5 use §0.0 (*Exactness of the compact-type completed tensor*).
 

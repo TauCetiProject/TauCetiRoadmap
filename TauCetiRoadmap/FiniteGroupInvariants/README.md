@@ -771,8 +771,9 @@ contain `frattini G` (hall-1936, pp. 134–151; the vanishing theorem is restate
 dallavolta-lucchini-2021, p. 3). Route for the vanishing: the coatoms of the
 interval `[H, G]` of `Subgroup G` are the maximal subgroups containing `H`, and by the crosscut
 theorem `μ(H, G) = ∑_k (−1)^k N_k`, with `N_k` the number of `k`-element sets of these coatoms whose
-intersection is `H`; every `N_k` is `0` when `H` is no such intersection. *Needs:* Mathlib
-`IncidenceAlgebra.mu`, `frattini`.
+intersection is `H`; every `N_k` is `0` when `H` is no such intersection.
+
+*Needs:* Mathlib `IncidenceAlgebra.mu`, `frattini`; IncidenceAlgebrasAndBinomialPosets §3.2.
 
 **Checks.**
 - `A₄`: `μ(C₃) = μ(V₄) = −1`, `μ(C₂) = −(1 − 1) = 0`, `μ(1) = −(1 − 1 − 4 + 0) = 4`.
@@ -1776,6 +1777,11 @@ field, multiplicative and compatible with completions), §7.21 (`IntegralOrder.I
 §7.49 (for an order `Λ` in an algebra with nondegenerate regular trace there is `r ≠ 0` with
 `r Λ' ⊆ Λ` for every overorder `Λ'`) and §7.56 (every such order lies in a maximal order). Used in
 9.1.
+
+### From IncidenceAlgebrasAndBinomialPosets
+
+§3.2 (the crosscut theorem: for `s ≤ t` in a locally finite lattice, `μ(s, t)` is the sum of `(−1)^k`
+over the `k`-element sets of coatoms of `[s, t]` whose meet with `t` is `s`). Used in 5.1.
 
 ## References
 

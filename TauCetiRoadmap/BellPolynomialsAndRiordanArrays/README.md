@@ -19,7 +19,10 @@ Over a commutative semiring, the partial Bell polynomial `B_{n,k}(x₁, x₂, �
 partitions of an `n`-element set into `k` blocks of `∏ x_{|B|}`. This roadmap proves:
 
 - Mathlib's closed form `Multiset.bell` counts the set partitions with prescribed block sizes.
-- From that count follows the multinomial formula.
+- From that count follows the multinomial formula, and, with the fibre decomposition of
+  [StirlingLahAndBellNumbers], the number of maps with prescribed fibre sizes: for `∑ⱼ j aⱼ = n` and
+  `k = ∑ⱼ aⱼ`, there are `m(m − 1)⋯(m − k + 1) n!/∏ⱼ ((j!)^{aⱼ} aⱼ!)` maps from an `n`-element set
+  to an `m`-element set with exactly `aⱼ` fibres of size `j` for every `j ≥ 1`.
 - `B_{n,k}` is homogeneous of degree `k` and of weight `n`.
 - It satisfies the scaling law and the recurrence
   `B_{n+1,k+1} = ∑ᵣ (n choose r) x_{r+1} B_{n−r,k}`.
@@ -416,7 +419,8 @@ nonempty blocks, so `m ≤ n − k + 1`.
 
 ### 4.2 Block sizes and the multinomial formula
 
-*Needs:* 4.1; Mathlib `Multiset.bell`, `Multiset.bell_eq`, `Nat.Partition`.
+*Needs:* 4.1; StirlingLahAndBellNumbers §3.6; Mathlib `Multiset.bell`, `Multiset.bell_eq`,
+`Nat.Partition`, `Fintype.card_embedding_eq`.
 
 - **Partitions with given block sizes**
   (`Finpartition.card_filter_map_card_parts_eq_bell`): if `m` is a multiset of positive integers
@@ -425,12 +429,20 @@ nonempty blocks, so `m ≤ n − k + 1`.
 - **Multinomial formula** (`MvPolynomial.partialBell_eq_sum_partition`):
   `B_{n,k} = ∑_p (Multiset.bell p) ∏_{i ∈ p} xᵢ`, over the partitions `p` of `n` into `k` parts
   (Comtet, Theorem 3.3A, [3d]–[3e], p. 134; Charalambides, Definition 11.2, (11.2), p. 412).
+- **Maps with given fibre sizes** (`card_fibreSizes_eq_descFactorial_mul_bell`): let `μ` be a
+  multiset of `k` positive integers with sum `|N|`. The maps `N → X` whose nonempty fibres have the
+  sizes `μ` number `m(m − 1)⋯(m − k + 1) · Multiset.bell μ`, where `m = |X|`. By `Multiset.bell_eq`
+  this is `m(m − 1)⋯(m − k + 1) n!/∏ⱼ ((j!)^{aⱼ} aⱼ!)` for `n = |N|` and `aⱼ` the multiplicity of
+  `j` in `μ`.
 
 *Proof route.* Counting: strong induction on `|s|`. The block containing a fixed element `b` has a
 size `j ∈ m` and is chosen in `(|s| − 1 choose j − 1)` ways, and the rest is a partition of the
 complement with sizes `m − {j}`. `Multiset.bell` satisfies the same recursion by its closed form
 `Multiset.bell_eq`. Multinomial formula: group the partitions of `Fin n` by their multiset of
-block sizes, a partition of `n`.
+block sizes, a partition of `n`. Maps: by the profile refinement of [StirlingLahAndBellNumbers]
+§3.6 the maps correspond to the pairs of a partition of `N` with block sizes `μ` and an injection of
+its `k` blocks into `X`. There are `Multiset.bell μ` partitions by the first target, and
+`m(m − 1)⋯(m − k + 1)` injections for each (`Fintype.card_embedding_eq`).
 
 **Checks.**
 - `Multiset.bell {2, 2} = 3`: the three pairings of a `4`-element set.
@@ -439,6 +451,11 @@ block sizes, a partition of `n`.
 - `n = 0`: the empty partition, with `Multiset.bell 0 = 1`, gives `B_{0,0} = 1`.
 - Negative control: `m = {0}`, `s = ∅`: the sum is `0 = |s|`, but no partition has a block of
   size `0`, while `Multiset.bell {0} = 1`; the hypothesis `0 ∉ m` is needed.
+- Maps, `n = 4`, `m = 3`: the fibre sizes `{4}`, `{3, 1}`, `{2, 2}`, `{2, 1, 1}` give
+  `3·1 + 6·4 + 6·3 + 6·6 = 81 = 3⁴`.
+- Maps, `n = m = 0`, `μ = 0`: one map. For `k > m` both sides are `0`.
+- The count of maps holds for every `μ` with `n ≤ 6`, `m ≤ 4` (brute force).
+- Negative control: without the factors `aⱼ!` the count for `{2, 2}` would be `6·6 = 36`, not `18`.
 
 ### 4.3 Homogeneity, weight and scaling
 
@@ -532,7 +549,7 @@ sum, with `(n choose k)` sets `S` of size `k`.
 
 ### Dependencies
 
-Mathlib; [ExponentialFormulaAndLabelledStructures] 1.1.
+Mathlib; [ExponentialFormulaAndLabelledStructures] 1.1; [StirlingLahAndBellNumbers] §3.6 for 4.2.
 
 ## Layer 5: Faà di Bruno, Bell matrices and cumulants
 
@@ -820,7 +837,8 @@ Owned here:
 - `RiordanGroup.aSeries`, the `A`-sequence recurrence, Rogers' theorem and the `Z`-sequence
   (Layer 3);
 - `MvPolynomial.partialBell` with its API, the counting interpretation of `Multiset.bell`, the
-  multinomial formula, homogeneity, weight, scaling and the recurrence, and
+  multinomial formula, the number of maps with given fibre sizes, homogeneity, weight, scaling and
+  the recurrence, and
   `MvPolynomial.completeBell` with its binomial convolution (Layer 4);
 - the Faà di Bruno formula, the multiplicativity of Bell matrices, the inverse moment–cumulant
   formula, and the special values of partial Bell polynomials (Layer 5);
@@ -909,7 +927,7 @@ Owned here:
   `MonoidHom.normal_ker`, `MulEquiv.inv'`: the group structure (Layer 2).
 - `Matrix.submatrix`: truncations (2.2).
 - `Finpartition`, `Nat.Partition`, `Multiset.bell`, `Multiset.bell_eq`: set partitions and
-  their counts (Layer 4).
+  their counts (Layer 4); `Fintype.card_embedding_eq`: the number of injections (4.2).
 - `MvPolynomial.IsHomogeneous`, `MvPolynomial.IsWeightedHomogeneous`, `MvPolynomial.eval`:
   polynomials (Layer 4).
 - `PowerSeries.map`, `MvPolynomial.map`, `MvPolynomial.map_injective`: the universal-coefficient
@@ -962,6 +980,8 @@ Owned here:
 
 ### From [StirlingLahAndBellNumbers]
 
+- 3.6: the bijection from the maps `N → X` with fibre sizes `μ` onto the pairs of a partition of `N`
+  with block sizes `μ` and an injection of its blocks into `X` (4.2).
 - 1.1: the signed Stirling numbers of the first kind `s(n, k) = (−1)^(n−k) [n k]` (6.4, prose).
 - 1.4: orthogonality of the Stirling numbers (6.4, prose).
 - 4.2: `k! egf [· k] = (log(1/(1 − t)))ᵏ` and `k! egf s(·, k) = (log(1 + t))ᵏ` (5.4, 6.4).

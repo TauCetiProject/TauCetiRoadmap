@@ -95,7 +95,15 @@ all modules is abelian. Use the underlying short exact sequences for the exact s
 projectives. Over a field the finite-dimensional subcategory is abelian. For `σ = id` recover
 modules with a linear automorphism.
 
-*Needs:* [PhiGammaModulesAndIwasawaCohomology §0.1][pg-linear], Mathlib's semilinear
+Use `TauCeti.FrobeniusModuleCat` for the difference modules. Let ℤ act on R by
+`j ↦ σ^j`. Give the equivalence from these linearized modules to
+Tau Ceti's `EquivariantModuleCat` for this action. The action on M is `j ↦ Φ_M^j`,
+and the inverse uses the positive generator in the formula for L. Both functors
+preserve the underlying modules and maps, with identity comparisons there.
+Restrict the equivalence to finite projectives.
+
+*Needs:* [PhiGammaModulesAndIwasawaCohomology §0.1][pg-linear], Tau Ceti `FrobeniusModuleCat` and
+`EquivariantModuleCat`; Mathlib's semilinear
 [`LinearMap`][ml-semilinear-map] and [`LinearEquiv`][ml-linear], module categories and short
 exact sequences. Use the two inverse identities for `σ` and `σ⁻¹` in the semilinear API.
 
@@ -144,6 +152,33 @@ automorphism of the model whose extension is the identity on `M`.
 structure and scalar extension pseudofunctor, Tau Ceti's finite projective duality, and Mathlib's
 [categorical pullback][ml-cat-pullback] and [core][ml-core].
 
+### 0.2a Laurent q-difference modules
+
+Let `B` be a commutative ring, `q ∈ Bˣ` and `R = B[z,z⁻¹]`. A Laurent
+`q`-difference module is the one-coordinate modified q-connection of
+[HabiroCohomologyFoundations §1.24](../HabiroCohomologyFoundations/README.md#124-modified-q-connections-on-a-habiro-torus). Use that category for
+objects and horizontal maps. Write `Φ` for the action of the positive generator.
+
+Identify the one-coordinate torus ring with `R` by `x₁^n ↦ z^n` and its acting
+lattice with ℤ by `e₁ ↦ 1`. Prove that scaling by `j e₁` corresponds to
+`z^n ↦ q^(jn) z^n`, including negative exponents. Under these identifications
+apply §0.1 with `σ_q(z) = qz`. The resulting linearization sends
+`a ⊗ m ↦ a Φ(m)`. Compare the unit, tensor product, finite projective duals
+and coefficient changes `B → B′` with §0.2 on objects and horizontal maps.
+
+For an equivariant ring map `R → S` with automorphism `τ` of S, use this linearization
+followed by §0.2 scalar extension. The operator on `S ⊗_R N` sends
+`s ⊗ n ↦ τ(s) ⊗ Φ(n)`. Use this composite functor on finite projectives in
+the model construction of §0.2. Thus a Laurent model of M over S consists of a
+finite projective modified q-connection N and a horizontal isomorphism
+`S ⊗_R N ≃ M`. Give the comparison for successive extensions.
+
+*Needs:* §§0.1–0.2; HabiroCohomologyFoundations §§1.23–1.24;
+Mathlib Laurent polynomials and additive monoid algebras.
+
+**Check.** For `B = ℚ`, `q = 2` and `Φ = 3σ_q` on R, the operator sends
+`z⁻¹` to `(3/2)z⁻¹` and the linearization sends `1 ⊗ 1` to 3.
+
 ### 0.3 Matrix presentations, gauge, and reversal
 
 Over a field `K`, identify the category of matrix systems with arbitrary rectangular horizontal
@@ -168,9 +203,11 @@ multiplication by `r`.
 
 For `q ≠ 0` construct the shift on `ℂ(z)`, `K`, `K̂`, and the meromorphic function
 field of `ℂˣ`. Construct the equivariant embeddings
-`ℂ(z) → K → K̂` by localization and Laurent expansion, and compare them with
-localization at infinity and reversal. The local shifts preserve valuation and are continuous for
-the formal valuation topology. If `q` has infinite order, coefficient comparison gives constants
+`ℂ[z,z⁻¹] → ℂ(z) → K → K̂` by localization and Laurent expansion. Show that the
+first embedding intertwines the coordinate action of §0.2a with the rational shift.
+Compare the resulting scalar extensions of Laurent modules with direct extension
+to each field. Compare the embeddings with localization at infinity and reversal.
+The local shifts preserve valuation and are continuous for the formal valuation topology. If `q` has infinite order, coefficient comparison gives constants
 `ℂ` for the rational, analytic local and formal fields.
 
 For `z = u^r` and `p^r = q`, construct equivariant finite Galois extensions in the analytic and formal
@@ -178,7 +215,7 @@ cases. The basis is `1,u,…,u^(r − 1)` and the deck group is `μᵣ`. In the 
 Laurent coefficients by exponent modulo `r` and prove convergence of each grouped series.
 [RSZ13, §2.1.1][RSZ13], [VPR07, §1][VPR07].
 
-*Needs:* §0.2, Mathlib's [`RatFunc`][ml-rat] and [`LaurentSeries`][ml-laurent], Tau Ceti's
+*Needs:* §§0.2 and 0.2a, Mathlib's [`RatFunc`][ml-rat] and [`LaurentSeries`][ml-laurent], Tau Ceti's
 meromorphic germs and pullback, FormalLaurentPuiseux L1, L4 and L6, and ComplexKahlerGeometry
 §§3.2–3.3.
 
@@ -190,14 +227,16 @@ exponents with [`SkewPolynomial R`][ml-skewpoly] and prove the universal propert
 inverse of `Φ` using `liftNCRingHom`. The action is supplied explicitly. If a coefficient ring is
 fixed by `σ`, use its central action.
 
-Identify all difference modules with left `D`-modules via `(aΦ^j)m = aΦ_M^j(m)`, with the finite
+Compose §0.1 with Tau Ceti's equivalence for the skew group ring to identify
+all difference modules with left `D`-modules via `(aΦ^j)m = aΦ_M^j(m)`, with the finite
 projective or finite-dimensional condition on restriction to `R`. Compare reversal with
 `j ↦ −j`. Over each field in §0.4 with constants `ℂ`, prove the cyclic vector theorem
 for infinite-order `q` and rank `n > 0`. The vectors `e,Φ e,…,Φ^(n − 1)e` give a basis and a
 presentation `D/DP`, with `P` monic of degree `n` and with nonzero constant coefficient. Give the
 companion matrix construction and its inverse on cyclic presentations. [RSZ13, Lemma 2.1.1][RSZ13].
 
-*Needs:* §§0.1–0.4 and Mathlib's skew monoid algebra product, coefficient inclusion and lifting API.
+*Needs:* §§0.1–0.4; Tau Ceti `EquivariantModuleCat.equivalenceModuleSkewMonoidAlgebra`;
+Mathlib's skew monoid algebra product, coefficient inclusion and lifting API.
 
 ### Examples
 
@@ -313,9 +352,10 @@ On `ℙ¹_B` with `σ_X(z) = qz` for a unit `q ∈ Γ(B,𝒪_B)ˣ` this is the r
 rational `q`-connection. On `𝔾_(m,B)` with `D = 0` it is the Laurent system
 `A: E ≃ σ_S^*E` on the multiplicative group. For an algebraic test base `S = Spec C`
 with `C` any commutative coefficient ring, use the affine bundle equivalence to identify
-such systems with finite projective linearized modules over `C[z,z⁻¹]`. The correspondence
-sends `A` to the inverse of the linearization `L`. Compare all horizontal maps, base
-change, tensor and dual. The geometric Laurent system is defined on `𝔾_m` itself.
+such systems with the finite projective Laurent q-difference modules of §0.2a over
+`C[z,z⁻¹]`. Under §0.1 the bundle map `A` is the inverse of the linearization `L`.
+Compare all horizontal maps, base change, tensor and dual.
+The geometric Laurent system is defined on `𝔾_m` itself.
 
 Construct pullback along `S′ → S` by pulling back both the sheaf and the divisor. The same
 construction works for an equivariant map `h: X′ → X_S` when `h^*D` is effective
@@ -345,7 +385,7 @@ For the projection `π: X → B` the bundle `π^*𝒪_B(1)` has its natural shif
 isomorphism. Its restriction along the section `z = 1` is `𝒪_B(1)`, so the Laurent
 system has a nontrivial underlying bundle.
 
-*Needs:* §§0.1–0.2, [Tau Ceti's affine bundle equivalence][tc-bundle-affine],
+*Needs:* §§0.1–0.2 and 0.2a, [Tau Ceti's affine bundle equivalence][tc-bundle-affine],
 AlgebraicVectorBundles §§1.1–1.2 and 2.1–2.2, SchemeAndStackFoundations §§1.1 and 1.18,
 ComplexComparisonPartII §§C-1.1, C0.1–C0.2 and C0.4. Use §§1.1–1.4 for the comparison
 with rational connections, lattices and modifications.
@@ -623,7 +663,8 @@ projective presentation and Baer sum comparisons.
 
 ### 3.6 Laurent-polynomial models of pure modules
 
-For `R = ℂ[z,z⁻¹]` and `K = ℂ({z})`, use the model category of §0.2 along `R → K`.
+For `R = ℂ[z,z⁻¹]` and `K = ℂ({z})`, use the Laurent models of §0.2a
+along the equivariant embedding `R → K` of §0.4.
 For pure `P` of slope `a/r` in lowest terms, construct a model `(P_global,P,α)`.
 Finite projective modules over the Laurent PID `R` are free, and
 `P_global → K ⊗_R P_global` is injective. Use `α` to realize the model in `P` as the
@@ -636,7 +677,7 @@ Compare all maps of pure modules with the Laurent models, and give the tensor, d
 split direct-sum, ramification and descent comparisons. A matrix of the model belongs to
 `GLₙ(R)` and has determinant `cz^d` with `c ≠ 0`.
 
-*Needs:* §§0.2 and 3.1–3.4, the PID property of the Laurent polynomial ring over a field, and
+*Needs:* §§0.2, 0.2a, 0.4 and 3.1–3.4, the PID property of the Laurent polynomial ring over a field, and
 generalized eigenspaces.
 
 ### 3.7 Pure elliptic bundles and their cohomology
@@ -880,7 +921,7 @@ comparison is over `ℂ`. The quotient stack uses the coefficient functor over
 
 ### 5.1 Laurent models for mixed local modules and extension of maps
 
-Use the models of §0.2 for `R = ℂ[z,z⁻¹]` and `K = ℂ({z})`. Over the PID `R`
+Use the Laurent models of §0.2a for `R = ℂ[z,z⁻¹]` and `K = ℂ({z})`. Over the PID `R`
 a finite projective module is free. Call such a difference module globally pure of slope
 `μ` if its localizations are pure of slope `μ` at zero and raw slope `−μ` at infinity.
 At infinity, the same subobjects indexed by decreasing raw slopes are indexed by increasing slopes
@@ -901,7 +942,7 @@ using `H(z) = B(z)⁻¹H(qz)A(z)`. Iterate from a sufficiently small `q^k z` to 
 meromorphic map on `ℂ`. From infinity use `H(qz) = B(z)H(z)A(z)⁻¹` to extend to `ℙ¹ ∖ {0}`. Include maps of arbitrary ranks
 and compare their compositions and inverses where defined.
 
-*Needs:* §§0.2–0.4, 3.2–3.6 and 4.1–4.2, and meromorphic continuation by the identity principle.
+*Needs:* §§0.2a, 0.3–0.4, 3.2–3.6 and 4.1–4.2, and meromorphic continuation by the identity principle.
 
 ### 5.2 Meromorphic Birkhoff factorization
 
@@ -1338,7 +1379,9 @@ over a general parameter base has its own existence, base-change and regularity 
 
 This roadmap owns the automorphism comparison with invertible semilinear operators, the
 model construction along difference scalar extension, and the relative difference connections of
-§1.6. It supplies the `q`-shift, local slope and Stokes theory, the global comparison, coherent
+§1.6. It uses the torus action and modified q-connections of
+[HabiroCohomologyFoundations §§1.23–1.24](../HabiroCohomologyFoundations/README.md#124-modified-q-connections-on-a-habiro-torus). It supplies the shifts on
+rational, analytic and formal coefficient fields, local slope and Stokes theory, the global comparison, coherent
 transport and polynomial transformations. Its analytic classification and global comparison allow resonance,
 nonsemisimple factors, and arbitrary rational slopes. The separated spectral type is the domain of
 the polynomial transformation theorem. Individual `q`-Painlevé equations, stability conditions and
@@ -1384,7 +1427,8 @@ time directions in Layer 6 act on a system with a single spatial shift.
 | Supplier | Contract used here |
 | --- | --- |
 | [Mathlib semilinear equivalences][ml-linear] and [module scalar change][ml-scalars] | `LinearMap` and `LinearEquiv` implement semilinearity with a `RingHomInvPair` for the inverse. `ModuleCat` supplies tensor operations, scalar restriction and extension, and the scalar change comparisons for §0.2. |
-| [Mathlib skew monoid algebras][ml-skew], [lifting][ml-lift], and [skew polynomials][ml-skewpoly] | `single_mul_single`, `singleOneRingHom`, `of` and `liftNCRingHom` supply the carrier and universal map. §0.5 supplies the action, its module comparison, and the cyclic-vector theorem. |
+| [Mathlib skew monoid algebras][ml-skew], [lifting][ml-lift], and [skew polynomials][ml-skewpoly] | `single_mul_single`, `singleOneRingHom`, `of` and `liftNCRingHom` supply the carrier and universal map. Section 0.5 supplies the action and the cyclic-vector theorem. |
+| Tau Ceti `FrobeniusModuleCat` and `EquivariantModuleCat` | Section 0.1 uses linearization and the category of equivariant modules for the action by powers of the shift. Section 0.5 uses `EquivariantModuleCat.equivalenceModuleSkewMonoidAlgebra` with this action. |
 | [Mathlib categorical pullback][ml-cat-pullback] and [core][ml-core] | The categorical pullback has both projections and a comparison natural isomorphism, and carries every compatible pair of maps. The core gives isomorphism groupoids and the induced functors. Section 0.2 applies these to scalar extension, and §1.6 uses the same comparisons for geometric pullback. |
 | [Tau Ceti's affine bundle equivalence][tc-bundle-affine] | `FiniteLocallyFreeSheaf.finiteProjectiveEquiv` identifies finite projective modules over a commutative ring with finite locally free sheaves on its spectrum, with all linear maps. Section 1.6 uses the associated sheaf and global sections, the pullback and scalar extension comparison, and the inverse orientation for the connection. |
 | [Tau Ceti dualizability][tc-fpd] and [dual tensor and internal Hom][tc-dual-ihom] | `ModuleCat.hasLeftDualOfFiniteProjective` and `ModuleCat.hasRightDualOfFiniteProjective` give categorical duals. `ModuleCat.dualTensorIhom_app_eq` identifies the comparison with contraction on modules. Section 0.2 uses these comparisons for the horizontal structures. |
@@ -1399,6 +1443,11 @@ time directions in Layer 6 act on a system with a single spatial shift.
 | [Mathlib generalized eigenspaces][ml-eigenspace] and [triangularization inputs][ml-triangular] | Use the spanning result and the behavior under intertwiners for the Sylvester map. §7.1 adds the factorization, and §7.3 applies triangularization to `L`. |
 
 ### From other roadmaps
+
+[HabiroCohomologyFoundations §§1.23–1.24](../HabiroCohomologyFoundations/README.md#124-modified-q-connections-on-a-habiro-torus) supplies the integer
+coordinate action on the Laurent ring and its equivariant modules with horizontal
+maps, tensor, finite projective dual and coefficient extension. Section 0.2a
+uses one coordinate over an arbitrary commutative ring with a unit parameter.
 
 [PhiGammaModulesAndIwasawaCohomology §0.1][pg-linear] supplies the linearized module category for
 a commutative ring with a unital endomorphism, its horizontal maps and finite projective

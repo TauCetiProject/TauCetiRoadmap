@@ -2,7 +2,10 @@ module
 
 public import Mathlib
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Tannaka.GroupFunctor
+public import TauCeti.Algebra.AlgebraicGroup.Representation.Comodule.Equivalence
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Basic
+public import TauCeti.CategoryTheory.Sites.LocallyConstant.Tensor
+public import TauCeti.CategoryTheory.Sites.LocallyConstant.Module
 
 /-!
 # Tannakian categories over general bases: target signatures
@@ -23,6 +26,8 @@ The stated headlines are the following.
   `TauCeti.tangentKer`), now read off the fiber functor.
 * `exists_faithfullyFlat_monoidalIso` (§2.3): two fiber functors on a tensor category over the
   same nonzero base ring become monoidally isomorphic after a faithfully flat extension.
+* `stalk_faithful` (§6.3): a stalk on finite-dimensional local systems on a connected
+  topological space is faithful, using the actual open-cover site and native sheaf inclusion.
 * `tannakian_iff_dim_nat` (§4.4): Deligne's dimension criterion in characteristic zero, the
   equivalence of (i) and (ii).
 
@@ -167,5 +172,42 @@ theorem tannakian_iff_dim_nat [CharZero k]
   sorry
 
 end TensorCategory
+
+/-- README §6.1: native natural actions on every algebra-valued point.
+The point-action/comodule dictionary is supplied by Tau Ceti; §6.1 develops the
+all-object monoidal extension and characteristic-zero additive-group exponential. -/
+abbrev RationalRep (k H : Type u) [Field k] [CommRing H] [HopfAlgebra k H] :=
+  TauCeti.PointRepresentationCat.{u, u, u} k H
+
+/-- README §6.1: finite-dimensional natural point actions, whose native
+comodule equivalence already supplies the finite monoidal and rigid comparison. -/
+abbrev FiniteRationalRep (k H : Type u) [Field k] [CommRing H] [HopfAlgebra k H] :=
+  TauCeti.FGPointRepresentationCat.{u, u, u} k H
+
+/-- README 6.3: an actual finite-local-constancy property on native sheaves.
+For §6.3 the site is `Opens X` with `Opens.grothendieckTopology X`.
+Section §6.3 develops the topological-site instances and tensor/stalk comparisons. -/
+def finiteLocalSystemProperty (C : Type u) [Category.{v} C]
+    (J : GrothendieckTopology C) (k : Type u) [Field k]
+    [HasWeakSheafify J (ModuleCat.{u} k)] :
+    ObjectProperty (Sheaf J (ModuleCat.{u} k)) :=
+  fun F => F.IsLocallyConstantIn J fun M : ModuleCat.{u} k => Module.Finite k M
+
+/-- README 6.3: all sheaf morphisms between finite-dimensional local systems. -/
+abbrev FiniteLocalSystems (C : Type u) [Category.{v} C]
+    (J : GrothendieckTopology C) (k : Type u) [Field k]
+    [HasWeakSheafify J (ModuleCat.{u} k)] :=
+  (finiteLocalSystemProperty C J k).FullSubcategory
+
+open TopologicalSpace in
+/-- **Faithfulness of a stalk on a connected space** (README §6.3;
+EGNO Example 5.1.4, p.91). The point `x` supplies nonemptiness. This is the
+actual native-sheaf inclusion followed by the presheaf stalk functor;
+it assumes no monodromy classification or local path-connectedness. -/
+theorem stalk_faithful (X : TopCat.{u}) [ConnectedSpace X] (x : X)
+    (k : Type u) [Field k] :
+    ((finiteLocalSystemProperty (Opens X) (Opens.grothendieckTopology X) k).ι ⋙
+      sheafToPresheaf _ _ ⋙ TopCat.Presheaf.stalkFunctor (ModuleCat.{u} k) x).Faithful :=
+  sorry
 
 end TauCetiRoadmap.TannakianCategories

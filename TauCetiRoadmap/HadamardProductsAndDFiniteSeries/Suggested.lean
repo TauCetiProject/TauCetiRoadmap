@@ -24,8 +24,12 @@ definitions they need. Its theorems are of three kinds.
   `PowerSeries.exists_equation_le_natDegree`, `PowerSeries.IsDFinite.subst`).
 * Supporting targets, with `sorry`, which the routes of the headline theorems use: the diagonals
   of `f(x) g(y)` and of `f(x y)` (1.2); arbitrary denominators and rescaling of rational series
-  (2.1); the inverse and the one-variable case of rational series in several variables (2.3);
-  the binomial identity (4.1); and shifts, tails and partial sums of P-recursive sequences (5.1).
+  (2.1); the inverse, the one-variable case and the normal form of rational series in several
+  variables (2.3); the binomial identity (4.1); and shifts, tails and partial sums of
+  P-recursive sequences (5.1).
+* Further targets, with `sorry`: the degree of an algebraic series and the iterated derivatives in
+  `K(X)(f)` (3.2), the span and inhomogeneous characterizations of D-finiteness (5.3), and the
+  inhomogeneous order bound (6.2).
 * Proved API, which asks an implementer for nothing and fixes the intended forms: every other
   theorem of the file. These are the coefficient lemmas and the algebraic identities of the
   Hadamard product (1.1), the coefficient lemma, bundled form, unit and one-variable case of
@@ -513,10 +517,93 @@ theorem IsDFinite.subst {f g : K⟦X⟧} (hf : IsDFinite K f) (hg : IsAlgebraic 
 
 end PowerSeries
 
+/-! ## Additions: the normal form in several variables (2.3), the degree of an algebraic series
+(3.2), spans of derivatives and inhomogeneous equations (5.3), the inhomogeneous order bound
+(6.2) -/
+
+namespace MvPowerSeries
+
+open _root_.MvPowerSeries
+
+/-- 2.3: in finitely many variables, a rational series has a denominator with nonzero constant
+coefficient. -/
+theorem IsRational.exists_constantCoeff_ne_zero {σ K : Type*} [Field K] [Finite σ]
+    {F : MvPowerSeries σ K} (hF : IsRational F) :
+    ∃ P Q : MvPolynomial σ K, MvPolynomial.constantCoeff Q ≠ 0 ∧
+      (Q : MvPowerSeries σ K) * F = P := by
+  sorry
+
+end MvPowerSeries
+
+namespace PowerSeries
+
+open _root_.PowerSeries
+open scoped RatFunc LaurentSeries
+
+variable {K : Type*} [Field K]
+
+/-- 3.2: the degree of an algebraic series: the degree of its minimal polynomial over `K(X)`,
+read in `K⸨X⸩`; `0` for a transcendental series. -/
+def algDegree (f : K⟦X⟧) : ℕ :=
+  (minpoly (RatFunc K) (f : K⸨X⸩)).natDegree
+
+/-- 3.2: the degree is positive exactly for algebraic series. -/
+theorem algDegree_pos_iff {f : K⟦X⟧} : 0 < algDegree f ↔ IsAlgebraic K[X] f := by
+  sorry
+
+/-- 3.2: the degree is the degree of the field `K(X)(f)` over `K(X)`. -/
+theorem algDegree_eq_finrank {f : K⟦X⟧} (hf : IsAlgebraic K[X] f) :
+    algDegree f =
+      Module.finrank (RatFunc K) (IntermediateField.adjoin (RatFunc K) {(f : K⸨X⸩)}) := by
+  sorry
+
+/-- 3.2: every nonzero annihilator in `K[X][Y]` has degree at least the degree. -/
+theorem algDegree_le_natDegree {f : K⟦X⟧} {P : K[X][X]} (hP : P ≠ 0)
+    (hPf : Polynomial.aeval f P = 0) : algDegree f ≤ P.natDegree := by
+  sorry
+
+/-- 3.2: some nonzero annihilator in `K[X][Y]` has degree exactly the degree. -/
+theorem exists_natDegree_eq_algDegree {f : K⟦X⟧} (hf : IsAlgebraic K[X] f) :
+    ∃ P : K[X][X], P ≠ 0 ∧ Polynomial.aeval f P = 0 ∧ P.natDegree = algDegree f := by
+  sorry
+
+/-- 3.2: the series of degree one are the rational series. -/
+theorem algDegree_eq_one_iff {f : K⟦X⟧} : algDegree f = 1 ↔ Sequences.IsRational f := by
+  sorry
+
+/-- 3.2, (6.12): in characteristic zero every iterated derivative of an algebraic series lies in
+`K(X)(f)`. -/
+theorem iterate_derivative_mem_adjoin [CharZero K] {f : K⟦X⟧} (hf : IsAlgebraic K[X] f) (i : ℕ) :
+    (((d⁄dX)^[i] f : K⟦X⟧) : K⸨X⸩) ∈ IntermediateField.adjoin (RatFunc K) {(f : K⸨X⸩)} := by
+  sorry
+
+/-- 5.3: D-finite exactly when the derivatives span a finite-dimensional `K(X)`-space. -/
+theorem isDFinite_iff_finiteDimensional_span {f : K⟦X⟧} :
+    IsDFinite K f ↔ FiniteDimensional (RatFunc K)
+      (Submodule.span (RatFunc K) (Set.range fun i : ℕ => (((d⁄dX)^[i] f : K⟦X⟧) : K⸨X⸩))) := by
+  sorry
+
+/-- 5.3: D-finite exactly when an inhomogeneous equation with polynomial right side holds. -/
+theorem isDFinite_iff_exists_inhomogeneous {f : K⟦X⟧} :
+    IsDFinite K f ↔ ∃ (n : ℕ) (q : Fin (n + 1) → K[X]) (p : K[X]), q (Fin.last n) ≠ 0 ∧
+      ∑ i, q i • (d⁄dX)^[i] f = (p : K⟦X⟧) := by
+  sorry
+
+/-- 6.2: in characteristic zero, a series annihilated by a nonzero `P ∈ K[X][Y]` of degree `d`
+satisfies an inhomogeneous equation of order less than `d`. -/
+theorem exists_inhomogeneous_equation_lt_natDegree [CharZero K] {f : K⟦X⟧} {P : K[X][X]}
+    (hP : P ≠ 0) (hPf : Polynomial.aeval f P = 0) :
+    ∃ n < P.natDegree, ∃ (c : Fin (n + 1) → K[X]) (p : K[X]), c (Fin.last n) ≠ 0 ∧
+      ∑ i, c i • (d⁄dX)^[i] f = (p : K⟦X⟧) := by
+  sorry
+
+end PowerSeries
+
 -- Names of the pinned Tau Ceti that the README cites.
 
 #check @PowerSeries.IsDFinite
 #check @PowerSeries.isDFinite_iff_exists_smul_iterate_mem_span
+#check @PowerSeries.isDFinite_iff_not_linearIndependent
 #check @PowerSeries.IsDFinite.add
 #check @PowerSeries.IsDFinite.neg
 #check @PowerSeries.IsDFinite.mul
@@ -578,5 +665,12 @@ end PowerSeries
 #check @ZMod.pow_card
 #check @PowerSeries.inv
 #check @MvPowerSeries.inv
+#check @minpoly
+#check @minpoly.dvd
+#check @IntermediateField.adjoin.finrank
+#check @IsFractionRing.isAlgebraic_iff
+#check @RatFunc.liftAlgebra
+#check @Ideal.iInf_pow_eq_bot_of_isLocalRing
+#check @Localization.AtPrime
 
 end TauCetiRoadmap.HadamardProductsAndDFiniteSeries

@@ -3363,7 +3363,8 @@ and Theorems A–B belong to AdicSpacesPartIII §R3.4.
 The bounded measure algebra, its Iwasawa coordinates and characteristic-ideal theory belong to
 PadicMeasuresIwasawaAlgebras. The compact abelian character spaces and scalar Mellin comparison needed for
 `Γ` and `K^×` are constructed in §2.7; the relative affinoid and Robba-type `Γ` extensions are §2.8. The wider
-locally analytic manifold and distribution theory belongs to LocallyAnalyticDistributions Layers 0–3. The
+analytic manifold charts, distribution operations and Mellin comparison are in
+LocallyAnalyticDistributions §§0.3, 1.3 and 3.3. The
 local derived inverse-limit tower and its Shapiro comparison are constructed independently of `ψ` in §5.0.
 SelmerIwasawaCohomology Layer 3 uses this local interface in its global theory. Finite discrete cochains come
 from ProfiniteCohomology; NoncommutativeAndEquivariantIwasawa §F.3 supplies compact and rational cochains,

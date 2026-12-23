@@ -40,16 +40,17 @@ draws the consequences for fixed points and for mixing.
 ## Conventions
 
 - **Words and standardization.** A word of length `n` on a linearly ordered alphabet `α` is a
-  function `i : Fin n → α`. Its standardization `standardize i` is the inverse of Mathlib's stable
-  sort `Tuple.sort i`: it sends a position `j` to the rank of the pair `(i j, j)` in the
-  lexicographic order, so positions holding equal letters are ranked from left to right. Thus
-  `Tuple.sort i` sends a rank `r` to the position of the `r`-th smallest letter.
+  function `i : Fin n → α`. Its standardization `standardize i` (WordAndPermutationStatistics §1.1)
+  is the inverse of Mathlib's stable sort `Tuple.sort i`: it sends a position `j` to the rank of the
+  pair `(i j, j)` in the lexicographic order, so positions holding equal letters are ranked from
+  left to right. Thus `Tuple.sort i` sends a rank `r` to the position of the `r`-th smallest letter.
 - **Permutations.** `S_n` is `Equiv.Perm (Fin n)` with `(σ * τ) x = σ (τ x)`, every set of
   permutations measurable (two instances copied from RandomWalksOnFiniteGroups). The descent set
-  `descentSet u` of a permutation `u` is the set of `j` with `j + 1 < n` and `u (j + 1) < u j`,
-  counted from `0` as in SymmetricFunctions; `des u` is its cardinality. The cycle type of `σ`,
-  fixed points included, is the multiset `σ.partition.parts` (Mathlib's `Equiv.Perm.partition`;
-  Mathlib's `cycleType` omits the fixed points).
+  `descentSet u` of a permutation `u` is WordAndPermutationStatistics §1.1's descent set of the word
+  `⇑u`: the set of `j` with `j + 1 < n` and `u (j + 1) < u j`, counted from `0` as in
+  SymmetricFunctions; `des u` is its cardinality. The cycle type of `σ`, fixed points included, is
+  the multiset `σ.partition.parts` (Mathlib's `Equiv.Perm.partition`; Mathlib's `cycleType` omits
+  the fixed points).
 - **The shuffle.** `riffleShuffle q n` is the image under standardization of the uniform law
   `Measure.uniformOfFinset univ` on the `qⁿ` words of length `n` on `Fin q`. For `q = 0` and
   `n ≥ 1` there is no word and this is the zero measure, so the statements that are about a
@@ -81,7 +82,7 @@ draws the consequences for fixed points and for mixing.
 
 ### 1.1 The generating polynomial of a standardization class
 
-Define `standardize` and `descentSet` as in the Conventions. Prove
+With `standardize` and `descentSet` of WordAndPermutationStatistics §1.1, prove
 `sum_prod_X_filter_standardize_eq`: for all `d`, `n`, every commutative semiring `R` and every
 permutation `w` of `Fin n`, the sum of the monomials `x_{i 0} ⋯ x_{i (n−1)}` in
 `MvPolynomial (Fin d) R`, over the words `i : Fin n → Fin d` with `standardize i = w`, is
@@ -117,7 +118,7 @@ and it preserves the monomial, since `∏_j x_{i j} = ∏_r x_{f r}` after reind
   letters).
 
 *Needs:* Mathlib `Tuple.sort`, `Tuple.eq_sort_iff`, `IsStable`; SymmetricFunctions 5.1
-(`fundamentalQuasisymmetric`).
+(`fundamentalQuasisymmetric`); WordAndPermutationStatistics §1.1 (`standardize`, `descentSet`).
 
 ### 1.2 The Bayer–Diaconis formula
 
@@ -186,7 +187,8 @@ Fulman's proof of his Proposition 1 written for standardizations.)
   `riffleShuffle b n ∗ riffleShuffle a n` are equal, both being the `ab`-shuffle, although
   convolution on `S_n` is not commutative in general.
 
-*Needs:* 1.1 (`standardize`); Mathlib `Measure.mconv`, `Tuple.eq_sort_iff`.
+*Needs:* WordAndPermutationStatistics §1.1 (`standardize`); Mathlib `Measure.mconv`,
+`Tuple.eq_sort_iff`.
 
 ### Examples
 
@@ -195,8 +197,9 @@ above.
 
 ### Dependencies
 
-Layer 1 uses SymmetricFunctions 5.1 for the definition of the fundamental quasisymmetric
-polynomials, and Mathlib's stable sort, uniform measures and convolution of measures.
+Layer 1 uses WordAndPermutationStatistics §1.1 for the standardization and the descent set of a
+word, SymmetricFunctions 5.1 for the definition of the fundamental quasisymmetric polynomials, and
+Mathlib's stable sort, uniform measures and convolution of measures.
 
 ## Layer 2: monic irreducible polynomials and Lyndon words
 
@@ -314,7 +317,8 @@ position `j` let `R(j)` be the infinite word `i j, i (τ j), i (τ² j), …` re
   the multisets of Lyndon words with these data are equally many, and the map of (c) and the
   inverse of (e) are mutually inverse.
 
-*Needs:* 1.1 (`standardize`); CombinatoricsOfWords 2.1 (`IsLyndon`, and Lyndon words by rotations);
+*Needs:* WordAndPermutationStatistics §1.1 (`standardize`); CombinatoricsOfWords 2.1 (`IsLyndon`,
+and Lyndon words by rotations);
 Mathlib `Equiv.Perm.partition`, `Equiv.Perm.parts_partition`, `Tuple.sort`.
 
 ### 3.2 Cycle type of a standardization and Chen–Fox–Lyndon lengths
@@ -488,8 +492,9 @@ theorem, the comparison with Chen–Fox–Lyndon factor lengths, and the two con
   `Σ_{d ∣ n} d L(k, d) = kⁿ` are CombinatoricsOfWords 2.1, 3.1 and 4.1; the fundamental
   quasisymmetric polynomials are SymmetricFunctions 5.1; convolution powers are
   RandomWalksOnFiniteGroups 1.1; the comparison of total variation with separation distance is
-  MarkovChainMixing 5.1. Their definitions used here are copied verbatim into `Suggested.lean`
-  and none of their theorems is restated.
+  MarkovChainMixing 5.1; the standardization and the descent set of a word are
+  WordAndPermutationStatistics §1.1. Their definitions used here are copied verbatim into
+  `Suggested.lean` and none of their theorems is restated.
 - **Related roadmaps.** RandomWalksOnFiniteGroups places riffle shuffles outside its scope;
   MarkovChainMixing 5.3 treats the top-to-random shuffle, a different walk.
   CharacterSumsOverFiniteFields 3.1 has the Euler product over monic irreducible polynomials
@@ -558,6 +563,11 @@ the route of 2.1.
   exactly when it is nonempty and strictly smaller than its nontrivial rotations); 3.1
   `IsCFLFactorization` (copied verbatim) and `existsUnique_isCFLFactorization`; 4.1 `sum_divisors_mul_card_lyndon`, for
   `n ≥ 1`.
+
+### From TauCetiRoadmap.WordAndPermutationStatistics
+
+- 1.1 `standardize` and `descentSet` (copied verbatim), the descent set of a word `w : Fin n → α`,
+  zero-indexed; a permutation `u` is read as the word `⇑u`.
 
 ### From TauCetiRoadmap.SymmetricFunctions
 

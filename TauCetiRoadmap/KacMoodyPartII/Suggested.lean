@@ -20,7 +20,8 @@ Stated here: the Kashiwara embedding `f → U` and the identification of the two
 `(K, q)` (1.2–1.3); the existence and uniqueness of Kashiwara's
 operators on modules in `O_int` (2.1); Kashiwara's derivation `e'ᵢ` on `f` (3.1); the existence and
 uniqueness of the crystal basis of `V(λ)` (3.3); the balanced triple of `V(λ)`, which gives its
-global basis (5.3); Lusztig's operators, their comparison with Kashiwara's, bases at `v = ∞`,
+global basis (5.3); the integrality of that global basis over `ℤ[v, v⁻¹]` (5.5); Lusztig's
+operators, their comparison with Kashiwara's, bases at `v = ∞`,
 based modules, and `V(λ)` as a based module over `ℚ[v, v⁻¹]`, and over `ℤ[v, v⁻¹]` in finite type
 (7.1, 7.4, 7.8).
 
@@ -35,14 +36,14 @@ Not statable at the pins:
   existence is a theorem (3.1);
 * the strict isomorphism `B_path(λ) ≅ B(λ)` (Layer 4): KacMoody's path crystal (its Layers 5–6)
   is not at the pins;
-* the integrality of the global bases over `ℚ[v, v⁻¹]` and almost orthonormality (5.5–5.6): they
-  need the crystal `B(∞)`, the form `f_(A_ℚ)`, the bar involution of `f` and Lusztig's form on `f`,
-  none of which is a definition at the pins;
+* the integrality of the global basis of `f` over `ℚ[v, v⁻¹]` and `ℤ[v, v⁻¹]`, almost
+  orthonormality and Lusztig's characterization of the canonical basis (5.5–5.6): they need the
+  crystal `B(∞)`, the forms `f_(A_ℚ)` and `f_A`, the bar involution of `f` and Lusztig's form on
+  `f`, none of which is a definition at the pins;
 * Saito's PBW theorem and its consequences (6.2–6.3), including the unitriangularity of the bar
-  involution on PBW bases, the integrality of the global basis over `ℤ[v, v⁻¹]` and the
-  characterization of the canonical basis: the root vectors of QuantumEnvelopingAlgebras 2.2 need
-  a reduced expression of the longest element of the Weyl group of the datum, which is not at the
-  pins;
+  involution on PBW bases and the PBW route to integrality: the root vectors of
+  QuantumEnvelopingAlgebras 2.2 need a reduced expression of the longest element of the Weyl group
+  of the datum, which is not at the pins;
 * the comparison with Lusztig's divided-power form (6.4): the integral form `U_A`, its
   specialization at `v = 1` and the map `Φ_λ` of QuantumEnvelopingAlgebras 4.2 are constructions
   not at the pins;
@@ -284,6 +285,9 @@ def Ainf : Subring (RatFunc ℚ) :=
 
 /-- The Laurent polynomials `ℚ[v, v⁻¹]` inside `ℚ(v)`. -/
 def laurentQ : Subalgebra ℚ (RatFunc ℚ) := Algebra.adjoin ℚ {v, v⁻¹}
+
+/-- The Laurent polynomials `A = ℤ[v, v⁻¹]` inside `ℚ(v)`. -/
+def laurentZ : Subring (RatFunc ℚ) := Subring.closure {v, v⁻¹}
 
 /-- The bar involution of `ℚ(v)`, `v ↦ v⁻¹`: the lift of `Polynomial.aeval v⁻¹`, which is
 injective because `v⁻¹` is transcendental over `ℚ`. -/
@@ -559,6 +563,28 @@ theorem isBalancedTriple_irreducible (lam : X) (hlam : IsDominant D lam)
         IsBalancedTriple VQ (crystalLattice D lam fT) Linf := by
   sorry
 
+/-- **Integrality of the global basis of `V(λ)`** (5.5; Kashiwara 1991, §7 and Theorem 7 with
+`n = 0`, over `ℤ[q, q⁻¹]`): for every symmetrizable datum, the Weyl lattice `V_A(λ) = U⁻_A u_λ` (the
+`ℤ[v, v⁻¹]`-span of all `fᵢ`-divided-power words on `u_λ`) has an `A`-basis of `β`-invariant
+vectors of the crystal lattice `L(λ)`, each congruent modulo `vL(λ)` to a Kashiwara-operator word
+on `u_λ`: the nonzero `G_λ(b)`. -/
+theorem exists_integralBasis_irreducible (lam : X) (hlam : IsDominant D lam)
+    (eT fT : ι → Module.End (RatFunc ℚ) (IrreducibleIntegrable D v lam))
+    (hop : ∀ i, IsKashiwaraOperators D v (IrreducibleIntegrable D v lam) i (eT i) (fT i))
+    (β : IrreducibleIntegrable D v lam →+ IrreducibleIntegrable D v lam)
+    (hβ : β (highestVector D lam) = highestVector D lam ∧
+      (∀ (c : RatFunc ℚ) m, β (c • m) = barRat c • β m) ∧
+      ∀ i m, β (kF D v i • m) = kF D v i • β m) :
+    ∃ (κ : Type) (G : κ → IrreducibleIntegrable D v lam),
+      LinearIndependent laurentZ G ∧
+      Submodule.span laurentZ (Set.range G) = Submodule.span laurentZ {m | ∃ (w : List (ι × ℕ)),
+        m = (w.map (fun p => dividedPower (v ^ D.symmetrizer p.1) (kF D v p.1) p.2)).prod •
+          highestVector D lam} ∧
+      ∀ k, G k ∈ crystalLattice D lam fT ∧ β (G k) = G k ∧
+        ∃ w : List ι, G k - (w.map fT).prod (highestVector D lam) ∈
+          (Ideal.span {vA₀} : Ideal A₀) • crystalLattice D lam fT := by
+  sorry
+
 /-! ## Layer 7: bases at `v = ∞` and based modules -/
 
 /-- A **basis at `v = ∞`** (7.1) for given Lusztig operators `Ẽᵢ = eT i`, `F̃ᵢ = fT i`: a free
@@ -584,9 +610,6 @@ structure BasisAtInfty (M : Type*) [AddCommGroup M] [Module (U D v) M] [Module (
   f_B (i : ι) (b : M) : b ∈ B → v • fT i b ∈ L ∨ ∃ b' ∈ B, v • (fT i b - b') ∈ L
   f_iff_e (i : ι) (b b' : M) : b ∈ B → b' ∈ B →
     (v • (fT i b - b') ∈ L ↔ v • (eT i b' - b) ∈ L)
-
-/-- The Laurent polynomials `ℤ[v, v⁻¹]` inside `ℚ(v)`. -/
-def laurentZ : Subring (RatFunc ℚ) := Subring.closure {v, v⁻¹}
 
 /-- A **based module** over `R = 𝕜[v, v⁻¹]` (7.4; Lusztig 1993, 27.1.2, conditions (a)–(d), with
 integrability in place of finite dimension as in Bao–Wang 2016, §2.1), for given Lusztig operators
