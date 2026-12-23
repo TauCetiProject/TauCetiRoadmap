@@ -225,7 +225,7 @@ def IsThin (Q : Type*) [PartialOrder Q] : Prop :=
 
 /-- 3.1 Internal diamonds only: the rank-two intervals of `P` itself have four elements, that is,
 `IsThin` asked of `P` and not of its augmentation. This is the unaugmented thinness of Dorn–Douglas
-(Terminology 3.3.22, used in their Proposition 3.3.19); it says nothing at the end ranks. -/
+(Terminology 3.29, used in their Proposition 3.28); it says nothing at the end ranks. -/
 def IsThinInterior (P : Type*) [PartialOrder P] : Prop :=
   IsThin P
 
