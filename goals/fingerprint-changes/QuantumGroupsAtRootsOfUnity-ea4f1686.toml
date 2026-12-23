@@ -1,7 +1,7 @@
 [[section]]
 key = "QuantumGroupsAtRootsOfUnity.9.3"
 from_fp = "622afc4f5c06"
-to_fp = "2f818243187c"
+to_fp = "96351aa657fa"
 fp_rule = 1
 kind = "editorial"
 note = "corrects a step of the proof route; the statement of 9.3 is unchanged"
