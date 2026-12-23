@@ -4,8 +4,7 @@
 function in the incidence algebra. On lattices it can often be computed in closed form, and its
 values carry combinatorial and topological information. This roadmap builds the classical
 theory of Möbius functions of lattices on Mathlib's incidence algebra, with integer values,
-together with the R-labelings that interpret them by counting chains. The results are in
-Stanley's *Enumerative Combinatorics*, volume 1, cited by locator below.
+together with the R-labelings that interpret them by counting chains.
 
 The headline theorems are these.
 
@@ -16,10 +15,10 @@ The headline theorems are these.
   finite lattices, Stanley's weaker definition of semimodularity is equivalent to this one.
 - *Subspaces, partitions, distributive lattices.* For subspaces `W ≤ W'` of a vector space over
   a field with `q` elements such that `W'/W` has finite dimension `m`, the interval `[W, W']` has
-  `μ(W, W') = (−1)^m q^(m choose 2)`. For set partitions `σ ≤ π` of a finite set, `μ(σ, π)` is the product
-  over the blocks of `π` of `(−1)^(k−1) (k−1)!`, `k` the number of blocks of `σ` in the block. In
-  a locally finite lattice `μ(s, t) = 0` when `t` is not the join of the atoms of `[s, t]`; in a
-  distributive one `μ(s, t) = (−1)^k` otherwise, `k` the number of those atoms.
+  `μ(W, W') = (−1)^m q^(m choose 2)`. For set partitions `σ ≤ π` of a finite set, `μ(σ, π)` is the
+  product over the blocks of `π` of `(−1)^(k−1) (k−1)!`, `k` the number of blocks of `σ` in the
+  block. In a locally finite lattice `μ(s, t) = 0` when `t` is not the join of the atoms of
+  `[s, t]`; in a distributive one `μ(s, t) = (−1)^k` otherwise, `k` the number of those atoms.
 - *R-labelings.* If the covering pairs of a finite bounded graded poset of rank `n` are labelled
   by integers so that every interval has exactly one saturated chain with weakly increasing
   labels, then for `S ⊆ {1, …, n − 1}` the flag h-vector `β(S)` counts the maximal chains whose
@@ -40,8 +39,8 @@ h-vectors.
 
 - `μ` is Mathlib's `IncidenceAlgebra.mu ℤ` on a partial order with decidable equality and a
   `LocallyFiniteOrder` instance. For partition lattices and for intervals of subspaces the
-  instance is a hypothesis of the statements; Mathlib proves that any two `LocallyFiniteOrder` instances
-  on a type are equal (a `Subsingleton` instance), so `μ` does not depend on the choice.
+  instance is a hypothesis of the statements; Mathlib proves that any two `LocallyFiniteOrder`
+  instances on a type are equal (a `Subsingleton` instance), so `μ` does not depend on the choice.
 - `[s, t]` is the interval `Set.Icc s t`. An *atom* of `[s, t]` is an `a` with `s ⋖ a ≤ t`, a
   *coatom* is a `u` with `s ≤ u ⋖ t`. When `s = t` there are none.
 - *Semimodular.* Mathlib's `IsUpperModularLattice`: `a ⊓ b ⋖ a` implies `b ⋖ a ⊔ b`.
@@ -68,7 +67,7 @@ h-vectors.
 - *Flag vectors.* For a finite set `S` of naturals, `α(S)` (`flagF`) is the number of chains of
   `P` (sets of pairwise comparable elements) whose set of ranks is exactly `S`, and
   `β(S) = ∑_{T ⊆ S} (−1)^(#(S \ T)) α(T)` (`flagH`). Both definitions are copied verbatim from
-  EulerianPosetsAndCdIndex §3.1. For `S ⊆ [n − 1] = {1, …, n − 1}` they are Stanley's
+  EulerianPosetsAndCdIndex §1.2. For `S ⊆ [n − 1] = {1, …, n − 1}` they are Stanley's
   flag f- and h-vectors [EC1, §3.13].
 
 ## Layer 1: intervals and products
@@ -102,7 +101,8 @@ onto `[c, d)`, and for `x ∈ [a, b)` the interval `[a, x]` is smaller than `[a,
 For a finite index type `ι` and locally finite posets `P i`, the Möbius function of the product
 `∀ i, P i` (componentwise order) is `μ(x, y) = ∏_i μ(x i, y i)`.
 
-*Route.* ([EC1, Prop. 3.8.2], there for two factors; the same computation for `#ι` factors.) Put
+*Route.* ([EC1, Prop. 3.8.2] and [Rota, §3, Prop. 5], there for two factors; the same computation
+for `#ι` factors.) Put
 `ν(x, y) = ∏_i μ(x i, y i)`. If `x ≰ y`, some `x i ≰ y i` and both sides are `0`. For `x ≤ y`,
 Mathlib's `Pi.Icc_eq` writes `[x, y]` as the set of `z` with `z i ∈ [x i, y i]` for every `i`, so
 by `Finset.prod_univ_sum` and `IncidenceAlgebra.sum_Icc_mu_right` in each factor
@@ -185,7 +185,7 @@ element `u`. Tau Ceti's Weisner theorem in `I`, with the element `a ≠ s`, give
 `x ⊔ a = u`. Hence the sum is `μ(s, u) + ∑ μ(s, t)` over the coatoms `t` of `[s, u]` with
 `a ≰ t`.
 
-*Needs:* 1.1; Tau Ceti `IncidenceAlgebra.sum_filter_sup_eq_top_mu_bot_eq_zero`; Mathlib
+*Needs:* 1.1; Tau Ceti `IncidenceAlgebra.sum_filter_sup_eq_mu_eq_zero`; Mathlib
 `Set.Icc.lattice`, `Subtype.instLocallyFiniteOrder`, `IsUpperModularLattice`.
 
 **Checks.**
@@ -203,10 +203,10 @@ element `u`. Tau Ceti's Weisner theorem in `I`, with the element `a ≠ s`, give
 If `L` is an upper semimodular locally finite lattice with a grading `ρ`, then
 `(−1)^(ρ(t) − ρ(s)) μ(s, t) ≥ 0` for all `s ≤ t`.
 
-*Route.* ([EC1, Prop. 3.10.1].) Induction on the number of elements of `[s, t]`. For `s = t` the
-value is `1`. For `s < t`, the finite interval `[s, t]` has an atom `a` (a minimal element of
-`[s, t] \ {s}`). By 2.2, `μ(s, t) = −∑ μ(s, x)` over coatoms `x` of `[s, t]` with `a ≰ x`. Each
-such `x` has `ρ(t) = ρ(x) + 1` and `ρ(s) ≤ ρ(x)`, so
+*Route.* ([EC1, Prop. 3.10.1]; [Rota, §7, Thm. 4] for geometric lattices.) Induction on the number
+of elements of `[s, t]`. For `s = t` the value is `1`. For `s < t`, the finite interval `[s, t]` has
+an atom `a` (a minimal element of `[s, t] \ {s}`). By 2.2, `μ(s, t) = −∑ μ(s, x)` over coatoms `x`
+of `[s, t]` with `a ≰ x`. Each such `x` has `ρ(t) = ρ(x) + 1` and `ρ(s) ≤ ρ(x)`, so
 `(−1)^(ρ(t) − ρ(s)) μ(s, t) = ∑ (−1)^(ρ(x) − ρ(s)) μ(s, x)`, a sum of terms that are `≥ 0` by
 induction.
 
@@ -237,7 +237,8 @@ Let `K` be a finite field with `q` elements, `V` a `K`-vector space and `W ≤ W
 that `W'/W` has finite dimension `m`. Then in the interval `[W, W']`, ordered by inclusion,
 `μ(W, W') = (−1)^m q^(m choose 2)`.
 
-*Route.* ([EC1, Example 3.10.2], with the count of coatoms proved here.) *Step 1: reduction to
+*Route.* ([EC1, Example 3.10.2]; [Rota, §5, Example 2] and [Ardila, §4.5.4, item 8], by Weisner's
+theorem; with the count of coatoms proved here.) *Step 1: reduction to
 `μ(0, U)`.* Mathlib's `Submodule.mapIic W'` identifies the subspaces of `W'` with `Set.Iic W'`; it
 sends the subspaces containing `W.submoduleOf W'` onto `[W, W']`, and
 `Submodule.comapMkQRelIso` identifies those with the subspaces of `U = W'/W`. The composite is an
@@ -254,14 +255,14 @@ when `dim t = m − 1`: dimension is strictly monotone (`Submodule.finrank_lt_fi
 a modular, hence upper semimodular, lattice, so 2.2 gives `μ(0, U) = −∑ μ(0, t)` over the
 hyperplanes `t` with `v ∉ t`. For each, `Submodule.mapIic t` identifies `[0, t]` with
 `Submodule K t`, so by 1.1 and induction (`dim t = m − 1`)
-`μ(0, t) = (−1)^(m−1) q^((m−1) choose 2)`. *Count.* There are `q^(m−1)` such hyperplanes. They correspond bijectively to the
-linear forms `f` on `U` with `f(v) = 1`, by `f ↦ ker f`: `ker f` is a hyperplane missing `v`; `f`
-is determined by its kernel and `f(v) = 1`, since `U = ker f ⊕ K v`; and for a hyperplane `H`
-missing `v`, `U = H ⊕ K v` and the coefficient of `v` is such an `f`. The map `f ↦ f(v)` from the
-dual space, of dimension `m` (`Subspace.dual_finrank_eq`), to `K` is linear and onto, because some
-form does not vanish at `v ≠ 0` (`Module.forall_dual_apply_eq_zero_iff`); its fibres are the cosets
-of its kernel, so the fibre over `1` has `q^m / q = q^(m−1)` elements (`Module.card_eq_pow_finrank`).
-Finally `q^(m−1) · q^((m−1) choose 2) = q^(m choose 2)`.
+`μ(0, t) = (−1)^(m−1) q^((m−1) choose 2)`. *Count.* There are `q^(m−1)` such hyperplanes. They
+correspond bijectively to the linear forms `f` on `U` with `f(v) = 1`, by `f ↦ ker f`: `ker f` is a
+hyperplane missing `v`; `f` is determined by its kernel and `f(v) = 1`, since `U = ker f ⊕ K v`; and
+for a hyperplane `H` missing `v`, `U = H ⊕ K v` and the coefficient of `v` is such an `f`. The map
+`f ↦ f(v)` from the dual space, of dimension `m` (`Subspace.dual_finrank_eq`), to `K` is linear and
+onto, because some form does not vanish at `v ≠ 0` (`Module.forall_dual_apply_eq_zero_iff`); its
+fibres are the cosets of its kernel, so the fibre over `1` has `q^m / q = q^(m−1)` elements
+(`Module.card_eq_pow_finrank`). Finally `q^(m−1) · q^((m−1) choose 2) = q^(m choose 2)`.
 
 *Needs:* 1.1, 2.2; Mathlib `Submodule.mapIic`, `Submodule.comapMkQRelIso`, `Submodule.submoduleOf`,
 `Module.finite_of_finite`, `Fintype.toLocallyFiniteOrder`, `Submodule.instIsModularLattice`,
@@ -297,9 +298,8 @@ Let `α` be finite and `σ ≤ π` partitions of `α`. Then `μ(σ, π)` is the 
 `B` of `π`, of `(−1)^(k_B − 1) (k_B − 1)!`, where `k_B ≥ 1` is the number of blocks of `σ`
 contained in `B`. In particular, for `α` with `n ≥ 1` elements, `μ(⊥, ⊤) = (−1)^(n−1) (n − 1)!`.
 
-*Route.* ([EC1, Example 3.10.4]; the product decomposition, which [EC1] leaves to the reader, is
-written out here.) The partitions of a finite type are finitely many relations on it, so they
-form a finite lattice.
+*Route.* ([EC1, Example 3.10.4]; [Rota, §7, Example 1]; [Ardila, §4.5.4, item 5].) The partitions of
+a finite type are finitely many relations on it, so they form a finite lattice.
 *Step 1: `μ(⊥, ⊤)`.* Let `β` have `n ≥ 1` elements; we show `μ(⊥, ⊤) = (−1)^(n−1) (n − 1)!` by
 induction on `n`. For `n = 1`, `⊥ = ⊤` and `μ = 1`. For `n ≥ 2` fix `b ∈ β` and let `e` be the
 partition with the two blocks `β \ {b}` and `{b}`, so `e ≠ ⊤`. Tau Ceti's Weisner theorem in the
@@ -322,9 +322,10 @@ relates only elements of one block. By 1.1 and 1.2,
 factor. The blocks `c` of `ρ` correspond to the blocks `B` of `π`, `c` consisting of the blocks
 of `σ` contained in `B`, so `#c = k_B ≥ 1`.
 
-*Needs:* 1.1, 1.2; Tau Ceti `IncidenceAlgebra.sum_filter_sup_eq_top_mu_bot_eq_zero`; Mathlib
-`IncidenceAlgebra.mu_toDual`, `Setoid.completeLattice`, `Setoid.correspondence`,
-`Setoid.classes`, `Fintype.toLocallyFiniteOrder`.
+*Needs:* 1.1, 1.2; Tau Ceti
+`IncidenceAlgebra.sum_filter_sup_eq_mu_eq_zero`; Mathlib `IncidenceAlgebra.mu_toDual`,
+`Setoid.completeLattice`, `Setoid.correspondence`, `Setoid.classes`,
+`Fintype.toLocallyFiniteOrder`.
 
 **Checks.**
 
@@ -351,14 +352,16 @@ Layer 1; Tau Ceti Weisner theorem; Mathlib `Setoid`.
 Let `L` be a locally finite lattice and `s ≤ u < t` such that every atom of `[s, t]` is below
 `u`. Then `μ(s, t) = 0`.
 
-*Route.* (Proved here; [EC1, Cor. 3.9.5], second sentence, there derived from the crosscut
-theorem.) Induction on the number of elements of `[s, t]`, for all `s`, `u`, `t`. First `u ≠ s`:
-`[s, t]` is finite with `s < t`, so it has an atom (a minimal element of `[s, t] \ {s}`), and it
-lies below `u`. Take `x ∈ [s, t)` with `x ≰ u`, and put `u' = x ⊓ u`. Then `s ≤ u' < x`, and
-every atom of `[s, x]` is an atom of `[s, t]`, so it lies below `u` and `x`, hence below `u'`.
-The interval `[s, x]` is smaller, so `μ(s, x) = 0` by induction. Therefore
-`μ(s, t) = −∑_{x ∈ [s, t)} μ(s, x) = −∑_{x ∈ [s, u]} μ(s, x)`, because the `x ∈ [s, t)` with
-`x ≤ u` are exactly the `x ∈ [s, u]`. The last sum is `0` because `s ≠ u`
+Tau Ceti's `TauCeti.exists_finset_isAtom_sup_eq_of_mu_ne_zero` gives the case `s = ⊥`.
+
+*Route.* (Proved here; [EC1, Cor. 3.9.5], second sentence, and [Ardila, §4.5.4, (22)], there
+derived from the crosscut theorem.) Induction on the number of elements of `[s, t]`, for all `s`,
+`u`, `t`. First `u ≠ s`: `[s, t]` is finite with `s < t`, so it has an atom (a minimal element of
+`[s, t] \ {s}`), and it lies below `u`. Take `x ∈ [s, t)` with `x ≰ u`, and put `u' = x ⊓ u`. Then
+`s ≤ u' < x`, and every atom of `[s, x]` is an atom of `[s, t]`, so it lies below `u` and `x`, hence
+below `u'`. The interval `[s, x]` is smaller, so `μ(s, x) = 0` by induction. Therefore
+`μ(s, t) = −∑_{x ∈ [s, t)} μ(s, x) = −∑_{x ∈ [s, u]} μ(s, x)`, because the `x ∈ [s, t)` with `x ≤ u`
+are exactly the `x ∈ [s, u]`. The last sum is `0` because `s ≠ u`
 (`IncidenceAlgebra.sum_Icc_mu_right`).
 
 *Needs:* Mathlib `IncidenceAlgebra.mu_eq_neg_sum_Ico_of_ne`, `IncidenceAlgebra.sum_Icc_mu_right`.
@@ -376,7 +379,8 @@ Let `L` be a locally finite distributive lattice and `s ≤ t`. If `t` is the jo
 `[s, t]` (every `u ∈ [s, t]` above all of them is `t`) and there are `k` of them, then
 `μ(s, t) = (−1)^k`; otherwise `μ(s, t) = 0`.
 
-*Route.* ([EC1, Example 3.9.6], there for the lattice of order ideals of a finite poset; the
+*Route.* ([Rota, §5, Example 1] for locally finite distributive lattices; [EC1, Example 3.9.6] and
+[Ardila, §4.5.4, item 9] for the lattice of order ideals of a finite poset; the
 boolean structure of `[s, t]` is proved here for a distributive lattice.) If `t` is not the join
 of the atoms, 5.1 gives `0`. Otherwise let `A` be the set of atoms, `#A = k`, and
 `φ(B) = s ⊔ ⨆_{a ∈ B} a` for `B ⊆ A`; then `φ(A) = t`. For atoms `a ≠ b`, `a ⊓ b` lies in
@@ -422,20 +426,20 @@ chains whose label word has descent set `S`.
 If `λ` is an R-labelling and `S ⊆ [n − 1]`, then `β(S)` is the number of maximal chains whose
 label word has descent set `S`.
 
-*Route.* ([EC1, Thm. 3.14.2].) Let `T = {a₁ < ⋯ < a_r} ⊆ [n − 1]`. Given a chain
-`u₁ < ⋯ < u_r` with ranks `a₁, …, a_r`, put `u₀ = 0̂`, `u_(r+1) = 1̂`, and join the unique
-increasing saturated chains of the intervals `[u_(j−1), u_j]`: the result is a maximal chain
-whose label word can descend only at the positions `a_j`, so its descent set lies in `T`.
-Conversely, a maximal chain whose descent set lies in `T` restricts on the ranks in `T` to a chain
-with rank set `T`, and between consecutive positions its labels weakly increase, so each segment
-is the unique increasing chain of its interval. These maps are inverse, so `α(T)` is the number
-of maximal chains with descent set contained in `T`. Descent sets lie in `[n − 1]`, so
-`α(T) = ∑_{U ⊆ T} γ(U)`, where `γ(U)` is the number of maximal chains with descent set `U`.
-Substituting in the definition of `β` and exchanging the sums,
-`β(S) = ∑_{U ⊆ S} γ(U) ∑_{U ⊆ T ⊆ S} (−1)^(#(S \ T))`, and the inner sum is `1` if `U = S` and
-`0` otherwise (`Finset.sum_powerset_neg_one_pow_card`, applied to the subsets of `S \ U`).
+*Route.* ([EC1, Thm. 3.14.2]; [Wachs, §3.4], on ER-labelings after Thm. 3.4.1, in terms of
+rank-selected Möbius values.) Let `T = {a₁ < ⋯ < a_r} ⊆ [n − 1]`. Given a chain `u₁ < ⋯ < u_r` with
+ranks `a₁, …, a_r`, put `u₀ = 0̂`, `u_(r+1) = 1̂`, and join the unique increasing saturated chains
+of the intervals `[u_(j−1), u_j]`: the result is a maximal chain whose label word can descend only
+at the positions `a_j`, so its descent set lies in `T`. Conversely, a maximal chain whose descent
+set lies in `T` restricts on the ranks in `T` to a chain with rank set `T`, and between consecutive
+positions its labels weakly increase, so each segment is the unique increasing chain of its
+interval. These maps are inverse, so `α(T)` is the number of maximal chains with descent set
+contained in `T`. Descent sets lie in `[n − 1]`, so `α(T) = ∑_{U ⊆ T} γ(U)`, where `γ(U)` is the
+number of maximal chains with descent set `U`. Substituting in the definition of `β` and exchanging
+the sums, `β(S) = ∑_{U ⊆ S} γ(U) ∑_{U ⊆ T ⊆ S} (−1)^(#(S \ T))`, and the inner sum is `1` if `U = S`
+and `0` otherwise (`Finset.sum_powerset_neg_one_pow_card`, applied to the subsets of `S \ U`).
 
-*Needs:* EulerianPosetsAndCdIndex 3.1 (`flagF`, `flagH`, copied); Mathlib
+*Needs:* EulerianPosetsAndCdIndex §1.2 (`flagF`, `flagH`, copied); Mathlib
 `Finset.sum_powerset_neg_one_pow_card`, `Finset.sum_comm`.
 
 **Checks.**
@@ -453,20 +457,20 @@ If `λ` is an R-labelling, then `(−1)^n μ(0̂, 1̂)` is the number of maximal
 has descent set `[n − 1]`; for `n ≥ 1` these are the maximal chains with strictly decreasing
 labels.
 
-*Route.* (Proved here, after [EC1, (3.54)].) For `n = 0`, `0̂ = 1̂`, both sides are `1`: the one
-maximal chain has the empty word, with empty descent set `[n − 1] = ∅`. Let `n ≥ 1`.
-EulerianPosetsAndCdIndex 1.1 (`eval_zetaPoly`) at `m = 1` gives
+*Route.* (Proved here, after [EC1, (3.54)]; the case `S = [n − 1]` of [Wachs, §3.4].) For `n = 0`,
+`0̂ = 1̂`, both sides are `1`: the one maximal chain has the empty word, with empty descent set
+`[n − 1] = ∅`. Let `n ≥ 1`. EulerianPosetsAndCdIndex §1.1 (`eval_zetaPoly`) at `m = 1` gives
 `μ_ℚ(0̂, 1̂) = Z(0̂, 1̂; −1) = ∑_k c_k(0̂, 1̂) ((−1) choose k)`, where `c_k` counts chains of length
-`k` from `0̂` to `1̂`; here `μ_ℚ` is the rational Möbius function, and `μ_ℚ = μ` because the
-integer values satisfy Mathlib's defining recurrence (`IncidenceAlgebra.mu_apply`) in `ℚ` too.
-Evaluating `(X choose k)` at `−1` gives `(−1)^k`: `k! (X choose k)` is the falling factorial
-`X (X − 1) ⋯ (X − k + 1)` (`Ring.descPochhammer_eq_factorial_smul_choose`), whose value at `−1`
-is `(−1)^k k!`. A chain from `0̂` to `1̂` of length `k ≥ 1` is `C ∪ {0̂, 1̂}` for a chain `C` with
+`k` from `0̂` to `1̂`; here `μ_ℚ` is the rational Möbius function, and `μ_ℚ = μ` because the integer
+values satisfy Mathlib's defining recurrence (`IncidenceAlgebra.mu_apply`) in `ℚ` too. Evaluating
+`(X choose k)` at `−1` gives `(−1)^k`: `k! (X choose k)` is the falling factorial
+`X (X − 1) ⋯ (X − k + 1)` (`Ring.descPochhammer_eq_factorial_smul_choose`), whose value at `−1` is
+`(−1)^k k!`. A chain from `0̂` to `1̂` of length `k ≥ 1` is `C ∪ {0̂, 1̂}` for a chain `C` with
 `k − 1` elements and rank set in `[n − 1]`, and `c_0(0̂, 1̂) = 0`; so
 `μ(0̂, 1̂) = ∑_{T ⊆ [n−1]} (−1)^(#T + 1) α(T)`, and
 `(−1)^n μ(0̂, 1̂) = ∑_T (−1)^(n − 1 − #T) α(T) = β([n − 1])`. Now apply 6.1 with `S = [n − 1]`.
 
-*Needs:* 6.1; EulerianPosetsAndCdIndex 1.1 (`eval_zetaPoly`, `zetaPoly`, `numChains`);
+*Needs:* 6.1; EulerianPosetsAndCdIndex §1.1 (`eval_zetaPoly`, `zetaPoly`, `numChains`);
 Mathlib `IncidenceAlgebra.mu_apply`, `Ring.descPochhammer_eq_factorial_smul_choose`.
 
 **Checks.**
@@ -483,23 +487,26 @@ Mathlib `IncidenceAlgebra.mu_apply`, `Ring.descPochhammer_eq_factorial_smul_choo
 Let `Q` be a finite poset with `n` elements and `ω` a natural labelling, a bijection of `Q` with
 `{0, …, n − 1}` such that `x < y` implies `ω(x) < ω(y)`. A linear extension lists `Q` as
 `f(0), …, f(n − 1)` with smaller elements first. For `S ⊆ [n − 1]`, the flag h-vector of the
-lattice of lower sets of `Q`, graded by cardinality, is the number of linear extensions whose
-word `ω(f(0)) ⋯ ω(f(n − 1))` has descent set `S`.
+lattice of lower sets of `Q`, graded by cardinality (`instGradeMinOrderLowerSet`), is the number of
+linear extensions whose word `ω(f(0)) ⋯ ω(f(n − 1))` has descent set `S`.
 
-*Route.* ([EC1, Thm. 3.13.1].) The lower sets of `Q` form a lattice graded by cardinality
-(`instGradeMinOrderLowerSet`). Let `T = {a₁ < ⋯ < a_r} ⊆ [n − 1]`; `α(T)` counts the chains of
-lower sets `I₁ ⊂ ⋯ ⊂ I_r` with `#I_j = a_j`. Given such a chain, list the elements of `I₁` in
-increasing order of `ω`, then those of `I₂ \ I₁`, and so on, ending with `Q \ I_r`. This is a
-linear extension: if `x < y`, then `x` lies in every `I_j` that contains `y`, so it comes in an
-earlier segment or in the same one, and within a segment `ω(x) < ω(y)` puts it first. Its word
-increases within each segment, so its descent set lies in `T`. Conversely, from a linear
-extension with descent set in `T`, the first `a_j` elements form lower sets `I_j`, and listing
-each segment by increasing `ω` returns the extension, since its word increases within segments.
-So `α(T)` is the number of linear extensions with descent set contained in `T`, and inclusion and
-exclusion as in 6.1 gives the claim.
+*Route.* ([EC1, Thm. 3.13.1]; for an antichain, [Wachs, Example 3.4.3].) *Grading.* Cardinality is
+strictly monotone on lower sets. If `I ⋖ J` and `p` is a minimal element of `J \ I`, then
+`I ∪ {p}` is a lower set, the join of `I` and `LowerSet.Iic p`, so it is `J` and `#J = #I + 1`; and
+`0̂ = ∅` has cardinality `0`. *Count.* Let `T = {a₁ < ⋯ < a_r} ⊆ [n − 1]`; `α(T)` counts the chains
+of lower sets `I₁ ⊂ ⋯ ⊂ I_r` with `#I_j = a_j`. Given such a chain, list the elements of `I₁` in
+increasing order of `ω`, then those of `I₂ \ I₁`, and so on, ending with `Q \ I_r`. This is a linear
+extension: if `x < y`, then `x` lies in every `I_j` that contains `y`, so it comes in an earlier
+segment or in the same one, and within a segment `ω(x) < ω(y)` puts it first. Its word increases
+within each segment, so its descent set lies in `T`. Conversely, from a linear extension with
+descent set in `T`, the first `a_j` elements form lower sets `I_j`, and listing each segment by
+increasing `ω` returns the extension, since its word increases within segments. So `α(T)` is the
+number of linear extensions with descent set contained in `T`, and inclusion and exclusion as in 6.1
+gives the claim.
 
-*Needs:* EulerianPosetsAndCdIndex 3.1 (`flagF`, `flagH`, copied); Mathlib `LowerSet`,
-`GradeMinOrder`, `Finset.sum_powerset_neg_one_pow_card`.
+*Needs:* EulerianPosetsAndCdIndex §1.2 (`flagF`, `flagH`, copied); Mathlib `LowerSet`,
+`LowerSet.Iic`, `GradeMinOrder`, `Set.ncard`, `Nat.covBy_iff_add_one_eq`,
+`Finset.sum_powerset_neg_one_pow_card`.
 
 **Checks.**
 
@@ -524,7 +531,7 @@ exclusion as in 6.1 gives the claim.
 
 ### Dependencies
 
-EulerianPosetsAndCdIndex (1.1, 3.1); Mathlib `LowerSet`,
+EulerianPosetsAndCdIndex §§1.1 and 1.2; Mathlib `LowerSet`, `Set.ncard`,
 `Finset.sum_powerset_neg_one_pow_card`, `Ring.descPochhammer_eq_factorial_smul_choose`.
 
 ## Scope and ownership
@@ -535,11 +542,14 @@ EulerianPosetsAndCdIndex (1.1, 3.1); Mathlib `LowerSet`,
   modular lattice. It has no Möbius function of a finite product of more than two factors, of
   isomorphic intervals, of semimodular, subspace, partition or distributive lattices, and no
   R-labelings.
-- Tau Ceti owns Weisner's theorem (`IncidenceAlgebra.sum_filter_sup_eq_top_mu_bot_eq_zero`),
-  used here, and the Möbius function of the lattice of noncrossing partitions
-  (`TauCeti.NoncrossingPartition.mu_bot_top`), a different lattice from that of Layer 4.
+- Tau Ceti owns Weisner's theorem (`IncidenceAlgebra.sum_filter_sup_eq_mu_eq_zero`),
+  used here; P. Hall's theorem (`TauCeti.exists_finset_isAtom_sup_eq_of_mu_ne_zero`), that
+  `μ(⊥, x) ≠ 0` in a locally finite join-semilattice with `⊥` only if `x` is the supremum of a
+  finite set of atoms, which is 5.1 for `s = ⊥`; and the Möbius function of the lattice of
+  noncrossing partitions (`TauCeti.NoncrossingPartition.mu_bot_top`), a different lattice from that
+  of Layer 4.
 - EulerianPosetsAndCdIndex owns the zeta polynomial and Hall's theorem (its 1.1) and the
-  flag f- and h-vectors (its 3.1), which Layer 6 uses; it lists R-labelings and rank-selected
+  flag f- and h-vectors (its 1.2), which Layer 6 uses; it lists R-labelings and rank-selected
   Möbius invariants of distributive lattices [EC1, §3.13–3.14] as not treated there, and Layer 6
   treats them. TuttePolynomialAndArrangements uses Mathlib's Möbius function of
   intersection posets for characteristic polynomials. ArithmeticStatisticsPartIV §3.2 owns the
@@ -551,12 +561,19 @@ EulerianPosetsAndCdIndex (1.1, 3.1); Mathlib `LowerSet`,
 - *Generality.* 2.3 takes the grading as an instance. Every finite upper semimodular lattice has
   one (the graded step of the route of 2.1); a locally finite upper semimodular lattice with no
   `ℕ`-valued grading, such as `ℤ`, is outside 2.3.
-- Not treated here: the Möbius algebra [EC1, Thm. 3.9.2] (the crosscut theorem [EC1, Cor. 3.9.4]
-  is proved in atlas-lean and in google-deepmind/formal-papers, see below);
-  characteristic polynomials and the identity `∑_π μ(0̂, π) x^(#π) = x (x − 1) ⋯ (x − n + 1)`
-  for partitions [EC1, (3.38)]; the flag h-vector of the subspace lattice [EC1, Thm. 3.13.3];
-  R-labelings of supersolvable and of semimodular lattices [EC1, Examples 3.14.4 and 3.14.5],
-  which [EC1] states without proof; EL- and CL-labelings and shellability.
+- The grading of the lower sets of a finite poset by cardinality and the decomposition of an
+  interval of partitions on `Setoid` are proved here, in 6.3 and in the route of 4.1. The lattice
+  structure on `Finpartition` and its grading belong to GradedPosetsAndGeometricLattices (its 1.2),
+  and the interval decomposition on `Finpartition`, with a `Setoid` form stated as a target of its
+  own, to ExponentialStructuresAndPartitionLattice (its 1.1).
+- IncidenceAlgebrasAndBinomialPosets owns the Möbius algebra and the crosscut theorem [EC1,
+  Thm. 3.9.2, Cor. 3.9.4] (its 3.1–3.2), the identity
+  `∑_π μ(0̂, π) x^(#π) = x (x − 1) ⋯ (x − n + 1)` for partitions [EC1, (3.38)] (its 3.3), and the
+  characteristic polynomials of graded posets (its 3.4).
+- Not treated here: the flag h-vector of the subspace lattice [EC1, Thm. 3.13.3], which is
+  LabelledPosetsAndRankSelection §3.3; R-labelings of supersolvable and of semimodular lattices
+  [EC1, Examples 3.14.4 and 3.14.5], which [EC1] states without proof; EL- and CL-labelings and
+  shellability.
 - *Prior formalization.* The repository `facebookresearch/atlas-lean` (commit `f99a5a5dc`; its
   licence file restricts use for machine-learning development) proves, in
   `MathlibExt/Order/IncidenceAlgebra/Lattice.lean`, Weisner's theorem in meet form
@@ -570,18 +587,19 @@ EulerianPosetsAndCdIndex (1.1, 3.1); Mathlib `LowerSet`,
   (`mu_eq_sum_chainCount`); and `MathlibExt/Combinatorics/Poset/Basic.lean` defines flag f- and
   h-vectors (`flagFVector`, `flagHVector`) without theorems about them. The repository
   `n1stal/conjecture-lab` (commit `5dea44568b`, Apache-2.0) proves, in
-  `InverseZProjective/SubspaceMobius.lean`, `InverseZProjective.GaussianIncidence.subspace_mu_closed`:
-  for a finite-dimensional space over a finite field, `μ(U, W) = (−1)^m q^(m choose 2)` in the
-  whole subspace lattice, `m = dim W − dim U`, through a general Möbius formula for posets whose
-  layers are counted by Gaussian coefficients; 3.1 states the interval form without the
-  finite-dimensionality of `V` and is proved by the coatom recurrence. The repository
+  `InverseZProjective/SubspaceMobius.lean`,
+  `InverseZProjective.GaussianIncidence.subspace_mu_closed`: for a finite-dimensional space over a
+  finite field, `μ(U, W) = (−1)^m q^(m choose 2)` in the whole subspace lattice,
+  `m = dim W − dim U`, through a general Möbius formula for posets whose layers are counted by
+  Gaussian coefficients; 3.1 states the interval form without the finite-dimensionality of `V` and
+  is proved by the coatom recurrence. The repository
   `LStar404/tournament-hamiltonian-counts-20261028` (commit `7a3e3afae1`, no licence file) proves,
   in `formal/TournamentHamiltonian/PartitionWeights.lean`, invariance under order isomorphisms and
   the product formula for values `μ(⊥, x)` in finite posets with a least element
   (`mu_bottom_orderIso`, `mu_bottom_pi`), the restriction `mu_bottom_Iic`, and
-  `partition_mu_eq_product_blocks`, `μ(⊥, π) = ∏ μ(⊥, ⊤)` over the blocks of `π` on `Setoid κ`,
-  with the values for blocks of one and two elements; 1.1 and 1.2 treat arbitrary intervals of
-  locally finite posets, and 4.1 the general interval `[σ, π]` with its closed form. The repository
+  `partition_mu_eq_product_blocks`, `μ(⊥, π) = ∏ μ(⊥, ⊤)` over the blocks of `π` on `Setoid κ`, with
+  the values for blocks of one and two elements; 1.1 and 1.2 treat arbitrary intervals of locally
+  finite posets, and 4.1 the general interval `[σ, π]` with its closed form. The repository
   `cslib-community/cslib-frontier` (commit `2fa0fb67`, Apache-2.0) proves, in
   `CslibFrontier/Foundations/Combinatorics/SetPartition/JoinMatrix.lean`,
   `Cslib.SetPartition.mu_top`: on `Setoid α`, `μ(x, ⊤) = (−1)^(b−1) (b − 1)!` for a partition `x`
@@ -652,7 +670,8 @@ EulerianPosetsAndCdIndex (1.1, 3.1); Mathlib `LowerSet`,
 - `IncidenceAlgebra.mu`, `IncidenceAlgebra.mu_apply`, `IncidenceAlgebra.mu_eq_neg_sum_Ico_of_ne`,
   `IncidenceAlgebra.sum_Icc_mu_right`, `IncidenceAlgebra.mu_toDual`
   (`Mathlib/Combinatorics/Enumerative/IncidenceAlgebra.lean`; `[PartialOrder α]`,
-  `[LocallyFiniteOrder α]`, `[DecidableEq α]`, coefficients in a ring): 1.1, 1.2, 3.1, 4.1, 5.1, 6.2.
+  `[LocallyFiniteOrder α]`, `[DecidableEq α]`, coefficients in a ring): 1.1, 1.2, 3.1, 4.1, 5.1,
+  6.2.
 - `Pi.instLocallyFiniteOrder`, `Pi.Icc_eq` (`Mathlib/Data/Pi/Interval.lean`; `[Fintype ι]`,
   `[DecidableEq ι]`): 1.2. `Finset.prod_univ_sum`: 1.2.
 - `IsUpperModularLattice`, `IsWeakUpperModularLattice`, `IsModularLattice.to_isUpperModularLattice`
@@ -668,25 +687,27 @@ EulerianPosetsAndCdIndex (1.1, 3.1); Mathlib `LowerSet`,
   `Module.forall_dual_apply_eq_zero_iff`, `Module.card_eq_pow_finrank`
   (`Mathlib/FieldTheory/Finiteness.lean`; `[Fintype K]`, `[Fintype V]`): 3.1.
 - `Setoid.completeLattice`, `Setoid.correspondence` (`Mathlib/Order/Setoid/Basic.lean`),
-  `Setoid.classes` (`Mathlib/Order/Setoid/Partition.lean`), `Fintype.toLocallyFiniteOrder`: 3.1, 4.1.
+  `Setoid.classes` (`Mathlib/Order/Setoid/Partition.lean`), `Fintype.toLocallyFiniteOrder`: 3.1,
+  4.1.
 - `Finset.sum_powerset_neg_one_pow_card`, `Finset.sum_comm`: 6.1, 6.3.
 - `Ring.descPochhammer_eq_factorial_smul_choose` (`Mathlib/RingTheory/Binomial.lean`): 6.2.
-- `LowerSet`, `LowerSet.Iic`, `Set.ncard`, `Nat.covBy_iff_add_one_eq`: 6.3 and the grading
+- `LowerSet`, `LowerSet.Iic`, `Set.ncard`, `Nat.covBy_iff_add_one_eq`: 6.3, with the grading
   `instGradeMinOrderLowerSet`.
 
 ### From Tau Ceti
 
-- `IncidenceAlgebra.sum_filter_sup_eq_top_mu_bot_eq_zero`
-  (`TauCeti/Combinatorics/Enumerative/IncidenceAlgebra.lean`; `[Ring 𝕜]`, `[Lattice α]`,
-  `[BoundedOrder α]`, `[LocallyFiniteOrder α]`, `[DecidableEq α]`, `a ≠ ⊥`): Weisner's theorem
-  `∑_{x ⊔ a = ⊤} μ(⊥, x) = 0`; 2.2, 4.1.
+- `IncidenceAlgebra.sum_filter_sup_eq_mu_eq_zero`
+  (`TauCeti/Combinatorics/Enumerative/IncidenceAlgebra.lean`; `[AddCommGroup 𝕜]`, `[One 𝕜]`,
+  `[SemilatticeSup α]`, `[LocallyFiniteOrder α]`, `[DecidableEq α]`, `¬a ≤ c`): Weisner's theorem
+  `∑_{x ∈ [c, d], x ⊔ a = d} μ(c, x) = 0`; in a finite lattice with `c = ⊥`, `d = ⊤` the hypothesis
+  reads `a ≠ ⊥`; 2.2, 4.1.
 
 ### From TauCetiRoadmap.EulerianPosetsAndCdIndex
 
 - 1.1 `eval_zetaPoly` with `numChains` and `zetaPoly` (`[PartialOrder P]`, `[Fintype P]`,
   `[DecidableEq P]`, `[LocallyFiniteOrder P]`, `[DecidableLE P]`): at `m = 1`,
   `Z(a, b; −1) = μ(a, b)` over `ℚ`; 6.2.
-- 3.1 `flagF`, `flagH`: copied verbatim into this roadmap's namespace; 6.1, 6.2, 6.3.
+- 1.2 `flagF`, `flagH`: copied verbatim into this roadmap's namespace; 6.1, 6.2, 6.3.
 
 ## References
 
@@ -699,5 +720,14 @@ EulerianPosetsAndCdIndex (1.1, 3.1); Mathlib `LowerSet`,
   Cor. 3.13.2 (pp. 335–337), Definition 3.14.1, Thm. 3.14.2 and Example 3.14.3 (pp. 338–339),
   and the Notes to Chapter 3 (pp. 391–392), which attribute Prop. 3.10.1 to Rota (for geometric
   lattices) and (3.34) to P. Hall.
-- G.-C. Rota, *On the foundations of combinatorial theory I. Theory of Möbius functions*,
-  Z. Wahrscheinlichkeitstheorie 2 (1964), 340–368 (cited from [EC1]).
+- [Rota] G.-C. Rota, *On the foundations of combinatorial theory I. Theory of Möbius functions*,
+  Z. Wahrscheinlichkeitstheorie 2 (1964), 340–368: §3, Prop. 5 (products, p. 345); §5, Example 1
+  (distributive lattices, pp. 349–350), the Corollary of Prop. 4 (Weisner) and Example 2 (subspaces,
+  pp. 351–352); §7, Thm. 4 (the sign in geometric lattices, p. 357) and Example 1 (partitions,
+  p. 359).
+- [Ardila] F. Ardila, *Algebraic and geometric methods in enumerative combinatorics*, in M. Bóna
+  (ed.), *Handbook of Enumerative Combinatorics*, CRC Press, 2015, 3–172; arXiv:1409.2562, whose
+  numbering is used: Thm. 4.5.1 and §4.5.4, items 5, 8, 9 and (22).
+- [Wachs] M. L. Wachs, *Poset topology: tools and applications*, in *Geometric Combinatorics*,
+  IAS/Park City Math. Ser. 13, Amer. Math. Soc., 2007, 497–615; arXiv:math/0602226, whose numbering
+  is used: §3.4, Thm. 3.4.1, the remarks after it and Example 3.4.3.

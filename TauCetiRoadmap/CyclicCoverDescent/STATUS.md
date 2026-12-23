@@ -1,34 +1,41 @@
-<!--tauceti-status:v1 {"roadmap":"CyclicCoverDescent","to_sha":"d5573ad059a8028aea4cb19c15fa53e5197803b2","ts":"2026-12-08T23:35:00Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"R as coordinates of C minus ∞, ∞ a single rational point, the genus (p−1)(d−1)/2, and J(K) ≅ Cl(R) (0.2)","state":"partial"},{"id":"Layer 1","state":"untouched"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"}],"readme_sha":"e9b783b6b0066310374479d9b9ff281bb87561ee6e38bbac6d224675fd1ce1c1","roadmap":"CyclicCoverDescent","to_sha":"d5573ad059a8028aea4cb19c15fa53e5197803b2"}-->
+<!--tauceti-status:v1 {"roadmap":"CyclicCoverDescent","to_sha":"8e0c5c98c373868ba8b1426b4bba29228d2af29d","ts":"2026-12-17T08:57:54Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"R as the coordinate ring of C minus ∞, ∞ a single K-rational point, the genus stated for C, and J(K) ≅ Cl(R) (0.2)","state":"partial"},{"id":"Layer 1","remaining":"1+ζ+⋯+ζ^(p−1)=0 holds on Cl(R) only; φ in End(J), its degree, φ^(p−1)=up, the kernel basis and the Weil-pairing embedding","state":"partial"},{"id":"Layer 2","remaining":"the (x − T) map on classes, its norm condition, Schaefer's formula at y = 0, and the descent theorem 2.2","state":"partial"},{"id":"Layer 3","state":"untouched"}],"readme_sha":"e9b783b6b0066310374479d9b9ff281bb87561ee6e38bbac6d224675fd1ce1c1","roadmap":"CyclicCoverDescent","to_sha":"8e0c5c98c373868ba8b1426b4bba29228d2af29d"}-->
 # Status: CyclicCoverDescent
 
-This file documents the status of the CyclicCoverDescent roadmap up until `d5573ad` (2026-12-08T23:35:00Z). There may have been subsequent updates.
+This file documents the status of the CyclicCoverDescent roadmap up until `8e0c5c9` (2026-12-17T08:57:54Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Only the algebraic foundation has landed: the affine ring of `yⁿ = f(x)` is defined and proved to be a Dedekind domain, free of rank n over K[x]. The geometry of Layer 0 (the point at infinity, the genus, J(K) ≅ Cl(R)) and everything in Layers 1–3, including the descent theorem itself, have not begun.
+**At a glance.** The ring-theoretic groundwork is in place and growing. The affine ring R is a Dedekind domain, 1 + ζ + ⋯ + ζⁿ⁻¹ kills its class group, and principal ideals have n-th-power norm values at the roots of f. Nothing yet connects R to the projective curve or its Jacobian. The isogeny 1 − ζ as an endomorphism of J, the descent theorem and all of Layer 3 have not begun.
 
 ### Named results
 
-- **The affine ring of a cyclic cover is Dedekind** — if n is invertible in K, f is separable and n is coprime to deg f, then `K[x][y]/(yⁿ − f(x))` is a Dedekind domain ([`isDedekindDomain_coordinateRing_of_coprime`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/CyclicCover/CoordinateRing.html#TauCeti.CyclicCover.isDedekindDomain_coordinateRing_of_coprime)); a [version](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/CyclicCover/CoordinateRing.html#TauCeti.CyclicCover.isDedekindDomain_coordinateRing) assuming irreducibility of yⁿ − f(x) directly also holds. This is the roadmap's `isDedekindDomain_coordRing` target, in more generality than the odd-prime, characteristic-zero setting needs.
-- **The rank over K[x]** — the affine ring is free of rank n over K[x] with basis 1, y, …, yⁿ⁻¹ ([`finrank_coordinateRing`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/CyclicCover/CoordinateRing.html#TauCeti.CyclicCover.finrank_coordinateRing)).
-- **Irreducibility of Yⁿ − f** — over k[t], Yⁿ − f is irreducible when n is nonzero and coprime to deg f ([`irreducible_X_pow_sub_C_of_coprime_natDegree`](https://taucetiproject.org/docs/TauCeti/FieldTheory/FunctionField/Place/RatFunc/XPowSubCX.html#TauCeti.irreducible_X_pow_sub_C_of_coprime_natDegree)); this is what turns the hypothesis p ∤ d into the input of the Dedekind theorem.
+- **The affine ring of a cyclic cover is Dedekind**: if n is invertible in K, f is separable and n is coprime to deg f, then `K[x][y]/(yⁿ − f(x))` is a Dedekind domain ([`isDedekindDomain_coordinateRing_of_coprime`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/CyclicCover/CoordinateRing.html#TauCeti.CyclicCover.isDedekindDomain_coordinateRing_of_coprime)). It is [free of rank n over K[x]](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/CyclicCover/CoordinateRing.html#TauCeti.CyclicCover.finrank_coordinateRing).
+- **The norm relation on the class group**: for σ the automorphism y ↦ ζy, the endomorphism 1 + σ + ⋯ + σⁿ⁻¹ of Cl(R) is zero ([`sum_pow_classGroupMulEquiv_eq_zero`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/CyclicCover/ClassGroup.html#TauCeti.CyclicCover.sum_pow_classGroupMulEquiv_eq_zero)). This is the class-group form of the cyclotomic relation that 1.1 asks for in End(J).
+- **Conjugates and norms of ideals**: on a Kummer cover `A[y]/(yᵉ − f)` of Dedekind domains, I · σI ⋯ σᵉ⁻¹I is the extension of the relative norm of I ([`prod_map_standardTameCover_eq_map_relNorm`](https://taucetiproject.org/docs/TauCeti/RingTheory/AdjoinRoot/StandardTameCover/Norm.html#TauCeti.prod_map_standardTameCover_eq_map_relNorm)).
+- **Principal ideals go to n-th powers**: for f monic and n odd and prime to deg f, the monic generator g of the norm of a principal ideal (r) satisfies g(T) = (c·r(T, 0))ⁿ in K[T]/(f(T)) for some c in K ([`exists_mk_eq_smul_reduceModY_pow`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/CyclicCover/Norm.html#TauCeti.CyclicCover.exists_mk_eq_smul_reduceModY_pow)). This is the key step of 2.1.
+- **The genus of a superelliptic function field**: for f squarefree of degree m and n invertible in k, the field of `yⁿ = f(x)` has 2g = (n − 1)(m − 2) + n − gcd(n, m) ([`two_mul_genus_eq_of_pow_eq_of_squarefree`](https://taucetiproject.org/docs/TauCeti/FieldTheory/FunctionField/Radical/Genus.html#TauCeti.two_mul_genus_eq_of_pow_eq_of_squarefree)). When p ∤ d this is the genus (p − 1)(d − 1)/2 of 0.1. It is proved on the function-field side and is not yet stated for C.
 
 ### Notable definitions and infrastructure
 
-- **The coordinate ring R** ([`CoordinateRing`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/CyclicCover/CoordinateRing.html#TauCeti.CyclicCover.CoordinateRing)), the ring `K[x][y]/(yⁿ − f(x))`, whose ideal class group is where every later layer computes: the action of ζ, the kernel of 1 − ζ and the (x − T) map are all to be stated on Cl(R).
+- **The coordinate ring R** ([`CoordinateRing`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/CyclicCover/CoordinateRing.html#TauCeti.CyclicCover.CoordinateRing)), `K[x][y]/(yⁿ − f(x))`. Every later layer computes on its class group.
+- **Reduction modulo y** ([`reduceModY`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/CyclicCover/CoordinateRing.html#TauCeti.CyclicCover.reduceModY)), the surjection R → L = K[T]/(f(T)) with kernel (y). It is how values of the (x − T) map are computed from functions on the curve.
 
 ### Roadmap coverage
 
-Layer 0 is partial. Of 0.1, R is defined and shown to be a Dedekind domain, free of rank p over K[x]; still missing are its identification with the coordinate ring of C∖{∞}, the statement that ∞ is a single K-rational point totally ramified over x = ∞, and the genus `(p−1)(d−1)/2`. Section 0.2, `J(K) ≅ Cl(R)` compatible with ζ and base change, is untouched. Layers 1 (the isogeny φ = 1 − ζ, its kernel, the Weil-pairing embedding), 2 (the (x − T) map and the descent theorem) and 3 (local quotients, the φ-Selmer group and the rank formula) are untouched.
+**Layer 0 is partial.** From 0.1 we have that R is Dedekind and free of rank p over K[x]. The genus formula is available through the superelliptic genus theorem above. Three things are still missing: an identification of R with the coordinate ring of C∖{∞}, a proof that ∞ is a single K-rational point, and all of 0.2 (J(K) ≅ Cl(R)).
+
+**Layers 1 and 2 are partial, but only on the ring side.** Layer 1 has its cyclotomic relation on Cl(R), and nothing on J. Layer 2.1 has the fact that principal ideals go to p-th powers. Neither the map on classes nor the descent theorem 2.2 exists yet.
+
+**Layer 3 is untouched.**
 
 ## The frontier
 
-- **Genus and the point at infinity (0.1)** — prove ∞ is one K-rational point, totally ramified, and C has genus `(p−1)(d−1)/2`; this needs the Kummer genus data and Hurwitz formula from AlgebraicCurves §§7.4, 10.6, and the link between R and the function field of C.
-- **The (x − T) map on ideals (2.1)** — define `(x−T)[𝔞] = g(T)` from the monic norm generator of 𝔞 and show principal ideals go to p-th powers; this is purely ring-theoretic and can start now from R and Mathlib's `Ideal.relNorm` and `ClassGroup`, ahead of the geometry.
-- **J(K) ≅ Cl(R) (0.2)** — needs 0.1 and JacobianChallenge D.5, D.8 for the Jacobian and `J(K) = Pic⁰(C)`.
-- **The isogeny φ and its kernel (1.1, 1.2)** — wait on 0.2 and the canonical principal polarization from AbelianSchemesAndArithmeticModuli A2.
-- **The descent theorem (2.2)** — needs the Weil-pairing embedding of 1.3 (AbelianSchemesAndArithmeticModuli §A3.5) and the Kummer maps of HeightsRationalPointsAndObstructions §1.1.
+- **The (x − T) map on classes (2.1)**: define it from the monic norm generator. Then show three things: every class has a representative coprime to y, the norm of the image is a p-th power, and Schaefer's formula holds for the ideals (f₁(x), y). This is purely ring-theoretic and builds directly on reduction modulo y and the norm results.
+- **The point at infinity and the affine chart (0.1)**: prove that ∞ is a single K-rational point and that R is the coordinate ring of C∖{∞}, then state the genus of C from the superelliptic genus theorem.
+- **J(K) ≅ Cl(R) (0.2)**: this needs 0.1 and JacobianChallenge D.5 and D.8. With it, the relation on Cl(R) becomes the identity ζ satisfies in End(J).
+- **The isogeny φ and its kernel (1.1, 1.2)**: show that φ has degree p^(d−1), that φ^(p−1) is p times a unit, and that the points (αᵢ, 0) give a basis of J[φ]. This waits on 0.2 and the principal polarization from AbelianSchemesAndArithmeticModuli A2.
+- **The descent theorem (2.2)**: this needs the Weil-pairing embedding of 1.3 (AbelianSchemesAndArithmeticModuli §A3.5) and the Kummer maps of HeightsRationalPointsAndObstructions §1.1.
