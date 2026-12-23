@@ -1,7 +1,39 @@
 [[section]]
 key = "PerfectoidTowers.P8.13"
 from_fp = "f37d48c7f77e"
-to_fp = "b778c4a3e52c"
+to_fp = "b69d40fde8b1"
 fp_rule = 1
 kind = "strengthened"
 note = "the topological finite quotient chart is stated with the stabilizer of the image point in place of the stabilizer of the selected point, for which it is false, and the section now requires the comparison of the two stabilizers and a two-point negative control"
+
+[[section]]
+key = "PerfectoidTowers.LayerP9"
+from_fp = "059b72e49986"
+to_fp = "5a0928ea0a3d"
+fp_rule = 1
+kind = "editorial"
+note = "Layer P9 Dependencies write their supplier lists with section and layer signs; same suppliers."
+
+[[section]]
+key = "PerfectoidTowers.P9.4"
+from_fp = "ac356c35898f"
+to_fp = "72a4da4e1fe3"
+fp_rule = 1
+kind = "editorial"
+note = "Needs and the Layer P9 Dependencies write supplier lists with section signs; same suppliers; statements unchanged."
+
+[[section]]
+key = "PerfectoidTowers.P9.11"
+from_fp = "a52dd73a8cac"
+to_fp = "620c8f52163e"
+fp_rule = 1
+kind = "editorial"
+note = "Needs and the Layer P9 Dependencies write supplier lists with section and layer signs; same suppliers; statements unchanged."
+
+[[roadmap]]
+roadmap = "PerfectoidTowers"
+kind = "editorial"
+fp_rule = 1
+sections = 11
+digest = "3bb1ce6de144ffe2322b247ca158e0a90f709926a622c71c23ec41648e2e8f78"
+note = "Layer P9 Dependencies only: supplier lists written with section and layer signs; same suppliers; the text of these sections is unchanged."
