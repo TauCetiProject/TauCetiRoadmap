@@ -883,7 +883,7 @@ point; this is the case of P8.16.
 *subsetOrbitRel_empty* gives an empty quotient, and *subsetOrbitRel_two*
 gives a singleton quotient for the transitive permutation action on two points.
 *finite_quotient_chart_two* (negative control) takes that action on two discrete points,
-`f` the map to one point and `x` one of the two points: the whole target is clean at `f x`
+`f` the map to one point, `x` one of the two points and `V` the whole space: the whole target is clean at `f x`
 and `W` is both points, its quotient by the stabilizer of `x`, which is trivial, has two
 points, and its quotient by `G` has one. The stabilizer of `x` cannot replace that of `f x`.
 
