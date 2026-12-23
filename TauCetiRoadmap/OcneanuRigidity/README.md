@@ -1098,7 +1098,7 @@ category, not only numerical assignments to simples. An action trivial
 on objects need not be trivial on morphisms before a monoidal natural
 comparison is supplied.
 
-For `C` braided over `k` of characteristic other than 2 with a
+For `C` separable fusion and braided over `k` of characteristic other than 2 with a
 balanced structure `θ`, and `f` an invertible object of the transparent
 centre of `C` with `θ_f = −id_f`, prove `f ⊗ X ≇ X` for every simple
 `X`: transparency makes the double braiding of `f` with `X` the
@@ -1114,7 +1114,19 @@ degree 1 vanishes by the previous sentence; with
 is therefore zero. The coefficient complex, its tensor-constraint
 coboundary maps and the positive-degree vanishing are 3.1, 4.1 and 9.1
 and are not restated here ([GHS] Definition 3.3, p. 14; Corollary 3.18,
-p. 25).
+p. 25; Remark 3.19, p. 26, for algebraically closed k with nonzero
+global dimension of the source). The coefficients are the two objects
+of Z(id), not ungraded coefficient vector spaces. Vanishing of H²
+and of the degree-one cochain space together implies that every
+2-cocycle is zero: ker δ²=im δ¹=0.
+
+The free-action statement alone requires fusion, not separability;
+separability is used for the cohomology vanishing, and characteristic
+zero supplies it by 9.1. The consumer
+AccessibleTensorTowersAndCompactReconstruction §5.2 uses the intrinsic
+Drinfeld-isomorphism proof of [EGNO] Proposition 9.15.4(i), p. 318,
+over ℂ instead of choosing a balanced twist. Its §5.3 takes the
+coefficient vanishing directly from 3.1, 4.1 and 9.1.
 
 **Checks.**
 
@@ -1130,8 +1142,8 @@ p. 25).
   functor up to monoidal isomorphism.
 
 *Needs:* 0.1–0.4, 1.1, 3.1, 4.1, 4.2, 7.1–7.3, 9.1;
-BraidedFusionAndModularData 0.1; PivotalSpherical Layer 10;
-Tau Ceti `frobeniusPerronDim`.
+BraidedFusionAndModularData §0.1; PivotalSpherical Layer 10;
+Tau Ceti `frobeniusPerronDim`, `one_le_frobeniusPerronDim`.
 
 ### Examples
 
@@ -1177,6 +1189,9 @@ and their semisimple module categories.
   Davydov–Yetter cohomology can be nonzero ([GHS] Remark 5.2, p. 35); bimodule categories and
   Morita theory; weak Hopf algebras; unitary structures.
 
+The transparent centre and its simple classes are owned by
+BraidedFusionAndModularData §0.1, not by §9.2.
+
 ## Exact supplier contracts
 
 ### From Mathlib
@@ -1204,6 +1219,11 @@ Each item is implemented at the pin.
   `TauCeti.endAlgEquivOfSimple` (`CategoryTheory/Preadditive/Schur.lean`),
   `TauCeti.nonempty_iso_rightDual_rightDual` (`CategoryTheory/Semisimple/Rigid.lean`),
   `TauCeti.doubleRightDualFunctor`, `TauCeti.globalDim`, `TauCeti.globalDim_ne_zero`.
+- Frobenius–Perron dimensions: `TauCeti.frobeniusPerronDim` and
+  `TauCeti.one_le_frobeniusPerronDim`
+  (`CategoryTheory/Semisimple/FrobeniusPerron.lean`), for §9.2's multiplicity bound.
+- Balanced structure: `TauCeti.BalancedCategory`
+  (`CategoryTheory/Monoidal/Braided/Balanced/Basic.lean`), for §9.2's chosen-twist variant.
 - Duals along functors: `CategoryTheory.Functor.mapExactPairing`
   (`CategoryTheory/Monoidal/Rigid/Functor.lean`).
 - The centre: `CategoryTheory.Center.instAbelian`, `Center.rigidCategory`, `Center.pivotalCategory`.
@@ -1219,6 +1239,10 @@ Each item is implemented at the pin.
   `squaredNorm`, 6.2 `normGlobalDim` and `normGlobalDim_eq_globalDim`, 6.9
   `normGlobalDim_ne_zero` in characteristic zero, 11.1 the induction functor `I` of the absolute
   centre, 11.2 its averaging identity.
+  Layer 10 supplies the balanced structure used by §9.2, without
+  requiring its spherical-implies-ribbon theorem.
+- BraidedFusionAndModularData §0.1: the transparent centre and its
+  simple classes, with transparency expressed by the identity double braiding.
 - PresentationsOfMonoidalCategories: Layers 0 to 5 (`FSymbols`, `RSymbols`, `map`, `reindex`,
   `Model`, extraction and reconstruction, the gauge group and the
   classification, the rigidity criterion), and Layer 6 (`(simple a)ᘁᘁ = simple a`).
@@ -1240,6 +1264,8 @@ Each item is implemented at the pin.
   Surveys and Monographs 205 (2015): Proposition 7.1.6 (p. 133), Example 7.4.10 and Exercise 7.4.11 (p. 137),
   Example 7.22.5 (p. 184), Theorem 9.1.4 (p. 276), Corollaries 9.1.6 and 9.1.8 (p. 277),
   Lemma 9.3.1 and Theorem 9.3.2 (p. 279).
+  Proposition 9.15.4(i) (p. 318) gives the intrinsic free-action statement
+  consumed by AccessibleTensorTowersAndCompactReconstruction §5.2.
 - [BB] M. Barr, J. Beck, *Homology and standard constructions*, in Seminar on Triples and
   Categorical Homology Theory, Lecture Notes in Math. 80 (1969), §§1, 4.
 - A. Davydov, *Twisting of monoidal structures*, arXiv:q-alg/9703001.

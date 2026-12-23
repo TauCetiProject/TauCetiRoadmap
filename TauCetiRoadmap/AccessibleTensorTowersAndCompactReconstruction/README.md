@@ -89,6 +89,9 @@ juxtaposition of the tower, and prove compatibility with block braids
 and with the two parenthesizations using the canonical tensor
 constraints. Reducible Y is allowed; A₁ need not equal End(Y).
 
+Source: [GRR] Definition 4.1 (unit degrees and juxtaposition) and
+Proposition 4.2 (Φ₀ and tensor-product injectivity).
+
 *Needs:* BraidImageFiniteness §0.1; TensorEndomorphismLocalizations §0.1;
 FiniteTensorAndExactModuleCategories §§0.1–0.2;
 Mathlib algebra images, tensor products and monoidal coherence.
@@ -108,7 +111,9 @@ set {n : Hom(S,Yⁿ)≠0} is nonempty and has bounded gaps, with a bound
 c(S) depending only on S. Matrix traces on individual blocks are
 ordinary traces.
 
-Source: [GRR] Lemma 2.5.
+Sources: [GRR] §2.1 (isotypic projectors), Definition 4.9 (q_V),
+Proposition 4.5, display (10) (bounded return shifts), and Lemma 2.5
+(the imported positive trace uniqueness).
 
 *Needs:* §0.1; TensorEndomorphismLocalizations §0.2;
 FiniteTensorAndExactModuleCategories §0.5;
@@ -161,7 +166,8 @@ matrix blocks with their central idempotents from
 GeometricBraidedFunctorsAndSemisimplicity §4.1, which obtains them from
 the pure-braid multiplicity modules by finite-index ascent, not from
 A_n being a subalgebra of M_n; restrict them to the meridian groups by
-InductionRestriction §5.4. For b_n the largest
+InductionRestriction §5.2: these meridian subgroups are normal but need
+not have finite index. For b_n the largest
 dimension of a simple A_n-module and d=FPdim(Y), prove
 lim b_n^(1/n)=d and lim(dim A_n)^(1/n)=d². The upper bounds are
 b_n²≤dim A_n≤Σ_S(dim V_(n,S))²≤d^(2n).
@@ -180,7 +186,7 @@ from subsequences to the full limits using monotonicity of b_n.
 Source: [GRR] Lemma 4.4 and Proposition 4.5.
 
 *Needs:* §§0.1–0.2; GeometricBraidedFunctorsAndSemisimplicity §§0.1, 3.3, 4.1;
-InductionRestriction §5.4;
+InductionRestriction §5.2;
 ModularSchurWeyl Layer 0; Tau Ceti `SchurAlgebra.finrank`;
 Mathlib polynomial growth estimates and `Nat.multichoose_eq`.
 
@@ -216,7 +222,11 @@ the full End(Xⁿ) with End(Q(X)ⁿ). Prove the corresponding compact
 braid-algebra input transport, with actual multiplicity spaces and
 unitary-representation forms, before the analytic reconstruction.
 
-Source: [GRR] Proposition 2.2.
+Source: [GRR] Proposition 2.2; EGNO Theorem 8.23.3 and Definition
+8.23.4 (printed p. 250), Proposition 8.23.8 (printed p. 251), with
+finite J and the fully faithful central Tannakian embedding. The
+supplied quotient is the actual right Fun(J,ℂ)-module category,
+and Q is its braided free-module functor.
 
 *Needs:* §0.1; TensorGroupActionsAndEquivariantization §§1.1, 2.1–2.2, 3.2;
 TannakianCategories §4.4; BraidedFusionAndModularData §1.2;
@@ -309,13 +319,22 @@ same abelian quotient. For a degree-ℓ object represented at stage t,
 set ν(D)=w^(−ℓ)w_T^(−t) dim Ω_(ℓ,t)(D_t), w_T=dim ω₊(T)>0.
 Prove exact stage comparisons, positivity on nonzero objects, additive
 short-exact-sequence and multiplicative tensor laws, and independence
-of presentation. Obtain ν:K₀(D)→ℚ with ν(1)=1 and
+of presentation. Use the finite-presentation criterion of
+UniversalAbelianTensorFactorizations §1.2 and prove here that every
+object, morphism and isomorphism in a fixed-degree filtered quotient
+is represented at a finite common stage. Transport inverse equations
+to a later common stage. Under stabilization by T prove
+dim Ω_(ℓ,t+1)(D_(t+1))=w_T dim Ω_(ℓ,t)(D_t), so that the
+factor w_T^(−t) cancels; then compare arbitrary presentations through
+a common stage. These comparisons are targets here, not Mathlib APIs.
+Obtain ν:K₀(D)→ℚ with ν(1)=1 and
 ν(ι(p))=w^(−n)rank Θ_n(p). Do not call D a fusion category.
 
 Source: [GRR] Proposition 5.6.
 
 *Needs:* §§1.2, 3.3, 4.1; UniversalAbelianTensorFactorizations §§1.1, 2.1;
-Mathlib finite-dimensional rank and filtered presentation comparisons.
+UniversalAbelianTensorFactorizations §1.2;
+Mathlib finite-dimensional rank.
 
 ### 4.3 Rigidity by a constructed image, not an assumed dual
 
@@ -323,9 +342,17 @@ Construct Λ=S*⊗L^(k−1) in degree −1, with L the degree-one generator
 of §4.1, realized as S*⊗Y^(k−1), and actual maps
 α:1→L⊗Λ, β:Λ⊗L→1 from the positive corner inclusions/retractions
 and S cups/caps. Compute the two zigzag composites after realization.
-For the possibly nonidentity composite p on Λ, construct its image in
-D, split its induced idempotent and prove it is the right dual of L,
-with the evaluation and coevaluation through that image. Produce the
+For the composite a on Λ, whose realization is JK with J:F(L)*→F(Λ)
+monic and K:F(Λ)→F(L)* epic, take the abelian image I=im a in D.
+Use exactness to identify F(I) with F(L)*, with image factorization
+Λ→I→Λ realized by K and J. Factor the cup through the inclusion
+and descend the cap through the quotient:
+α=(1_L⊗i_I)α_I and β=β_I(p_I⊗1_L).
+Verify their realized duality maps and both triangles by faithfulness.
+The composite JK need not be idempotent. Only in the additional case
+of [GRR] Remark 5.9, where KJ is invertible, may polynomial
+interpolation replace the abelian image by an idempotent splitting.
+Produce the
 left dual using the given braiding. Prove closure of duals under finite
 sums, retracts, kernels and cokernels using exactness and finite length
 under the faithful realization. Obtain rigidity of D and F with its
@@ -362,9 +389,16 @@ Construct the algebra A=K_(L,L), its commuting left/right actions and
 Z=L*⊗_A L in D₀, with the actual coequalizer, evaluation and tensor
 constraints. Compute F(Z) by balanced matrix units: repeated copies
 of a simple constituent of Y contribute one copy of T_i*⊗T_i,
-not the square of its multiplicity. In sVec take the free action of
-the transparent fermion on simple objects from OcneanuRigidity §9.2
-and retain one representative for the relevant fermion orbits; give the
+not the square of its multiplicity. In sVec prove the free action of
+the transparent fermion f on simples by [EGNO] Proposition 9.15.4(i),
+p. 318, without choosing a balanced structure. For the natural
+Drinfeld isomorphism u_X:X→X** transparency gives
+u_(f⊗X)=u_f⊗u_X, with the coherent double-dual comparison.
+Its double-dual trace is invariant under isomorphism and multiplicative
+on this tensor product; u_f has trace −1. The trace of u_X for simple
+X is nonzero (PivotalSpherical §6.1 and [EGNO] Lemma 8.10.5).
+Thus an isomorphism f⊗X≅X would give T=−T with T≠0 over ℂ.
+Retain one representative for the relevant fermion orbits; give the
 full balancing formula and its parity.
 Prove evaluation descends nontrivially to Z→1 and that F(Z) generates
 M_ad. For simple Y identify A with the unit by faithfulness and
@@ -372,7 +406,7 @@ Z=L*⊗L. Existence of the nonzero map does not yet prove it splits.
 
 Source: [GRR] Lemma 6.1.
 
-*Needs:* §§4.3, 5.1; OcneanuRigidity §9.2; TensorMoritaAndCentres §0.1;
+*Needs:* §§4.3, 5.1; PivotalSpherical §6.1; TensorMoritaAndCentres §0.1;
 Mathlib relative algebra tensor products and finite matrix units.
 
 ### 5.3 Finite invariant Hom model and equivariantization embedding
@@ -386,8 +420,12 @@ Use finite π₀ Aut_⊗(M), and prove odd primitive derivations act
 trivially on the balanced words in the super case, with their actual
 Leibniz signs. Identify their tensor defect as the identity functor's
 Davydov–Yetter 2-cocycle with central coefficient f, and take the
-vanishing of those 2-cocycles and Nat(f⊗id,id)=0 from OcneanuRigidity
-§9.2, before the balancing calculation.
+positive-degree cohomology vanishing from OcneanuRigidity §§3.1, 4.1
+and 9.1. By §5.2, Hom(f⊗X,X)=0 on every simple X, hence the
+degree-one cochain space Nat(f⊗id,id) is zero. Consequently every
+2-cocycle is zero, before the balancing calculation. This uses the
+specified central coefficients and the complex fusion hypotheses;
+it does not consume §9.2's chosen-balanced-twist variant.
 Prove that characters/odd distributions detect the
 full coinvariant condition. Obtain
 F Hom_D(U,V)=Hom_M(F(U),F(V))^Γ and coherent equivariant structures.
@@ -398,7 +436,7 @@ solely from F:D→M being faithful or dominant.
 
 Source: [GRR] Lemma 6.4 and Proposition 6.5.
 
-*Needs:* §§5.1–5.2; OcneanuRigidity §9.2;
+*Needs:* §§5.1–5.2; OcneanuRigidity §§3.1, 4.1, 9.1–9.2;
 TensorGroupActionsAndEquivariantization §§0.1, 1.1;
 TannakianCategories §§1.2, 4.4; Mathlib Hopf coefficient coalgebras.
 
@@ -425,11 +463,14 @@ Mathlib algebraic integers and conjugate spectral bounds.
 
 ### 6.1 Accessible adjoints from inverse braids
 
-Assume each braid algebra has a finite-dimensional C*-structure
-with (Σ a_βρ(β))†=Σ conjugate(a_β)ρ(β⁻¹).
-Prove juxtaposition preserves this adjoint. Extend it uniquely to an
-admissible tower H_n of §3.1, and in particular to H_n=E_n, by
-factorization
+Fix a unital intermediate tower A_n⊆Ã_n⊆M_n with Ã₀=ℂ and
+Ã_n⊗Ã_m⊆Ã_(n+m). Assume each Ã_n is a finite-dimensional
+C*-algebra, all original braids are unitary, and juxtaposition
+preserves adjoints. On A_n the restriction is
+(Σ a_βρ(β))†=Σ conjugate(a_β)ρ(β⁻¹); verify tensor compatibility
+there by inverting juxtaposed braids. Define exactly
+H_n={x∈M_n : x⊗e∈Ã_(n+m) for some m≥0 and 0≠e=e²∈Ã_m}.
+Extend the adjoints uniquely to this accessible closure by factorization
 (x⊗e)†=x†⊗e†, contracting a nonzero rigidity map against a
 separating functional in the ambient category. No ambient positive
 categorical trace is assumed. Prove conjugate linearity, involutivity,
@@ -438,6 +479,9 @@ Replace e by the support projection of ee†; prove ep=p and embed
 H_n by x↦x⊗p into the positive finite-dimensional corner.
 Transport its C*-norm and prove independence. Extend to the finite
 matrix corners and realize all original braids as unitary morphisms.
+For Ã_n=A_n this gives H_n=E_n. It makes no uniqueness assertion
+about an arbitrary admissible H_n from §3.1 or an arbitrary extension
+to all of End(Yⁿ).
 
 Source: [GRR] Proposition 8.3.
 
@@ -446,20 +490,48 @@ Mathlib finite-dimensional C*-algebras and support projections.
 
 ### 6.2 Positive rectangular norms and unitary duality
 
-Repeat the transparent-denominator construction with orthogonal
-projections, and equip rectangular word Hom spaces with adjoints by
-conjugating their same-stage corner representatives. Stabilization
-tensors with a nonzero orthogonal projection and hence is isometric.
-Prove complete finite-dimensional Hom norms, the C*-identity, positive
-composition, monoidal adjoints and unitary braiding. Construct the actual
-dual of the generator as a positive image/retract using the open cup/cap
-composites. Give a rigid C*-tensor category U with faithful dominant
-braided realization F:U→M. Positive forms chosen independently on
-End(Yⁿ) do not establish these tensor and rectangular comparisons.
+First prove the generator change of [GRR] Lemma 8.2: choose split
+inclusions of each dual simple into a positive power of Y. Bend them
+to inject each simple multiplicity module into a unit-channel module,
+cable each word of simples into a power of Y, and pull back invariant
+forms for pure braids. Take orthogonal sums over words and average over
+PB_n∖B_n, whose index is n!, to obtain braid-invariant forms for
+V=⊕_i S_i, one copy of every simple of M. Put
+e_i:V→V for its summand idempotents, e_word=⊗ e_i and
+Ã_n=⟨im(ℂ[B_n]→End(Vⁿ)),e_word⟩. From a braid-invariant
+Hermitian form obtain (v,w)₁=Σ_word(e_word v,e_word w).
+The braids permute word projections, so this form is invariant and
+all e_word are orthogonal. Verify juxtaposition on both sets of
+generators and apply §6.1 to this Ã-tower.
 
-Source: [GRR] Lemma 8.4 and Proposition 8.5.
+Construct p=q_(V²)Σ_i e_i⊗e_(i*) in H₂. By §5.2 the fermion
+does not occur in S_i⊗S_i*, so p selects exactly the unit isotypic
+part; it is central and self-adjoint. Put P_i=(e_i⊗e_(i*))p and
+Π=⊗_i P_i in H_h, h=2|I|. Each im P_i and im Π is a copy of 1.
+Invert Π as in §3.3, with V,H in place of Y,E. For
+n−ha=m−hc and t≥max(a,c), keep the actual rectangular corner
+(1_(V^m)⊗Π^(t−c))H_N(1_(V^n)⊗Π^(t−a)),
+N=n+h(t−a)=m+h(t−c). Its adjoint exchanges the two corners;
+stabilization x_t↦x_t⊗Π is an injective *-homomorphism and isometric.
+Use unitary block braids for the tensor comparisons. Prove complete
+Hom norms, the C*-identity and monoidal adjoints, then take finite
+sums and orthogonal subobjects.
 
-*Needs:* §§3.2–3.3, 4.3, 6.1; CategoricalOperatorAlgebras CA1a, CA2a.
+For the summand L_i corresponding to S_i, let D_i⊆L_i⊗L_(i*)
+be selected by P_i. Since ⊗_i D_i is inverted, D_i is invertible.
+Set B_i=L_(i*)⊗D_i⁻¹ and construct the nonzero cup
+v_i:1→L_i⊗B_i and cap u_i=v_i†c_(B_i,L_i). Their realizations
+are nonzero scalar multiples of the simple duality maps. Rescale
+the cap and verify both triangles by faithfulness. These duals and
+the inverted Π generate a rigid C*-tensor category U with faithful
+dominant braided realization F:U→M. This construction separates
+the unit from f; it does not assume general transparent retracts
+or the algebraic zigzag composites of §4.3 are orthogonal projections.
+
+Source: [GRR] Lemmas 8.2 and 8.4 and Proposition 8.5.
+
+*Needs:* §§0.2, 2.3, 3.3, 5.2, 6.1; InductionRestriction Layer 2;
+CategoricalOperatorAlgebras CA1a, CA2a.
 
 ### 6.3 Recover all morphisms by the symmetric-kernel crossed product
 
@@ -469,11 +541,23 @@ defect, bending, simplicity and splitting to show R is transparent.
 Apply symmetric C*-category reconstruction to U′ and prove that an
 odd simple cannot have an even unit constituent under F, using the
 permutation-statistics relations. The kernel K therefore has an
-ordinary Hilbert fiber functor, with compact group G. Construct the
+ordinary Hilbert fiber functor F|K, with compact group G. Construct the
 crossed product U⋊K and its dagger/norm and actual Hom contractions.
+For CA2c's extension property fix the monoidal trivialization
+F|K≅Hom_M(1,F(−))⊗1_M given by evaluation. Retain this chosen
+trivialization in every factorization and comparison; dimensions alone
+do not determine the extension. On a simple γ∈K send a pure tensor
+u⊗v to F(u)(v⊗1), with the tensor constraints of F.
+Apply CA2c's underlying complex-linear extension here: M has not yet
+been given a C*-structure, so F is not assumed to be a unitary functor
+into M. Its given braiding and naturality with v:1→F(γ) give
+`c_(F(γ),F(ρ))(v⊗1)=1⊗v`, the mixed compatibility needed for the
+tensor contraction ([GRR] Lemma 8.6, equation (18), pp. 36–37).
 Prove its realization is full on maps from 1, then on every Hom by
 rigidity. Take sums/retracts to obtain the full unitary realization of M
-with the original braiding. Return to C by coherent equivariantization;
+with the original braiding: first obtain the complex-linear braided
+equivalence, then transport the dagger and Hom norms from U⋊K to M.
+Return to C by coherent equivariantization;
 unitarize the action and every tensorator by the compact/finite-group
 comparison, rather than assume the original F is already full.
 
@@ -490,8 +574,17 @@ of C=⟨X⟩; relative compactness of every B_n image in
 End_C(Xⁿ)^×; relative compactness of every PB_n image on
 Hom_C(1,Xⁿ). Prove the easy restrictions and the actual cabling
 embedding of each simple multiplicity module into a sufficiently large
-unit-channel pure-braid module, including dual-return degrees and
-finite-index ascent. For a compact closure K construct invariant
+unit-channel pure-braid module, using §6.2's generator change,
+dual-return degrees and finite-index ascent. For an H-invariant positive
+Hermitian form b_H and H≤G of finite index, define
+b(v,w)=∑_(r∈H\G)b_H(ρ(r)v,ρ(r)w), using right-coset representatives.
+H-invariance removes dependence on representatives; right multiplication
+r↦rg permutes H\G, proving G-invariance. Positivity follows from
+the identity coset and positivity of every summand. Apply this to
+H=PB_n≤B_n, whose index is n!, as in GRR Lemma 8.2. Consume
+InductionRestriction Layer 2's finite-coset carrier, without requiring
+G finite or using a normalized sum over all of G.
+For a compact closure K construct invariant
 positive-definite Hermitian forms by normalized Haar integration
 ∫_K⟨gv,gw⟩₀ dg. Prove positivity, invariance and continuity, then
 the inverse-braid C*-algebra condition and apply §§6.1–6.3.
@@ -501,7 +594,7 @@ in all endomorphisms. Every degree is quantified.
 Source: [GRR] Lemma 8.2 and Corollary 8.10.
 
 *Needs:* §§0.2, 6.1–6.3;
-InductionRestriction §5.4;
+InductionRestriction Layer 2;
 CategoricalOperatorAlgebras CA2a, CA2d;
 Mathlib compact group closures, Haar probability and finite-dimensional forms.
 
@@ -548,14 +641,11 @@ the canonical positive pivotal structure of PivotalSpherical §6.3.
 Derive weak integrality through §7.4: a finite subgroup is relatively
 compact, and by §7.4 property F for C gives relatively compact braid
 images in every scalar conjugate C^σ, which is that section's
-hypothesis. Do not route this through a positivity criterion that no
-target of this roadmap states.
+hypothesis.
 For a weakly group-theoretical fusion category C without a braiding,
-prove first that Z(C) is weakly group-theoretical: it is the dual of
-C⊠C^rev with respect to the regular module category C, so carry a
-weakly group-theoretical witness along the Deligne product and along
-that Morita equivalence, from the definition by a nilpotent faithful
-grading on a Morita-equivalent category. Then apply the finite-image
+take closure under centres from FusionArithmeticAndLifting §0.2
+([EGNO] Proposition 9.8.4, p. 290), which owns the closure theorem.
+Then apply the finite-image
 theorem for weakly group-theoretical braided categories to Z(C),
 unitarize that centre, and transport unitarity through the actual
 regular-bimodule Morita witness and unitary module-category theorem.
@@ -563,9 +653,15 @@ Restrict from C⊠C^rev to C. Preserve the distinction between existence
 of a unitary model and complete unitarity/uniqueness. Weak integrality
 implying property F remains a conjecture, not an admitted theorem.
 
-Source: [GRR] Corollaries 8.8 and 8.9.
+Sources: [GRR] Corollaries 8.8 and 8.9; Green–Nikshych,
+arXiv:1911.02633v1, Theorem 7.2 (preprint pp. 16–17), including
+its non-integral case. Consume this theorem from
+WeaklyGroupTheoreticalBraidImages §§2.1–2.2, rather than rebuilding
+the finite-image theorem here. The separate closure of the class
+under centres remains FusionArithmeticAndLifting §0.2.
 
 *Needs:* §§6.4, 7.4; WeaklyGroupTheoreticalBraidImages §§2.1–2.2;
+FusionArithmeticAndLifting §0.2;
 CategoricalOperatorAlgebras CA2a, CA2d;
 TensorMoritaAndCentres §§1.1, 2.2, 3.1;
 PivotalSpherical §6.3; Mathlib finite-group averaging.
@@ -588,7 +684,8 @@ hypothesis or braid-image finiteness.
 
 Source: [GRR] Remark 8.11.
 
-*Needs:* §6.4; PivotalSpherical §§6.1–6.3;
+*Needs:* §6.4; CategoricalOperatorAlgebras CA2a;
+PivotalSpherical §§6.1–6.3;
 Mathlib scalar extension, algebraic integers and field automorphisms.
 
 ## Checks
@@ -625,16 +722,34 @@ Mathlib scalar extension, algebraic integers and field automorphisms.
   version 2. Each section above carries its locator in that version.
 - Godfard, arXiv:2507.06318v2, Theorem 1.1; Rowell–Wang,
   *Localization of unitary braid group representations*, Theorem 4.5.
-- Terenzi, arXiv:2401.13583, exact abelian factorization and multilinear
-  tensor lifting; Deligne, *Catégories tannakiennes*, Theorem 8.17 and §8.19.
+- The exact abelian factorization and finite-stage comparisons used
+  here are located in [GRR] Propositions 5.5–5.6; their general
+  interface is owned by UniversalAbelianTensorFactorizations.
 - ENO, *On fusion categories*, Theorem 2.31; EGNO §§3.5, 4.14,
   7.9, 7.13, 8.23, 9.4–9.5 and 9.8.
-- Doplicher–Roberts, *A new duality theory for compact groups*, §7;
-  Müger, *Galois theory for braided tensor categories and the modular closure*.
-- Galindo, *On braided and ribbon unitary fusion categories*, Theorem 3.2;
+- [EGNO] Etingof, Gelaki, Nikshych, Ostrik, *Tensor Categories*, AMS 205
+  (2015), equation (8.30), Lemma 8.10.5, Proposition 9.8.4 (p. 290)
+  and Proposition 9.15.4(i) (p. 318), for the twist-free fermion input.
+- Müger, *Galois theory for braided tensor categories and the modular closure*,
+  arXiv:math/9812040v3, Definition 3.1, equations (3.4)–(3.7)
+  (preprint p. 11), Lemma 3.10 (pp. 20–21), Definitions 3.11–3.12
+  and Theorem 3.13 (pp. 21–22), for CA2c's actual crossed product
+  and completion; Proposition 3.14 (pp. 22–23) gives choice
+  independence. These are construction results, not the derived
+  mixed-compatible extension property; §6 (p. 36) explicitly leaves
+  a universal characterization of the modular closure open.
+  [GRR] Lemma 8.6 gives the explicit consumer map.
+- Galindo, *On braided and ribbon unitary fusion categories*,
+  arXiv:1209.2022v3, Theorem 3.2 (preprint p. 4);
   Carpi–Gaudio–Giorgetti–Hillier, *Haploid algebras in C*-tensor
-  categories and the Schellekens list*, Corollary 3.8;
+  categories and the Schellekens list*, arXiv:2211.12790v3,
+  Corollary 3.8 (p. 15), for the initial module model;
   Galindo–Hong–Rowell, *Generalized and quasi-localizations of braid
-  group representations*, Theorems 5.3 and 5.20.
-- Green–Nikshych, finite-image theorem for weakly group-theoretical
-  braided fusion categories, Theorem 7.2.
+  group representations*, arXiv:1105.5048v1, Theorem 5.3
+  (pp. 17–18), for the dual after that model. These inputs are
+  consumed through CategoricalOperatorAlgebras CA2d; Theorem 5.20
+  (p. 23) is the stronger complete-unitarity result and is not needed
+  for the unitarizability conclusion here.
+- J. Green, D. Nikshych,
+  [*On the braid group representations coming from weakly group-theoretical fusion categories*](https://arxiv.org/abs/1911.02633v1),
+  Theorem 7.2 (preprint pp. 16–17).

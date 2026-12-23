@@ -1,21 +1,25 @@
-# CategoricalOperatorAlgebras: the layer guide and the scope paragraph gain a clause naming the
-# new sections CA2c and CA2d, and the supplier-contract and reference lists gain entries for the
-# sources and roadmaps those sections cite. The opening material is part of every section's
-# fingerprint, which is why all fifteen appear; no existing section's statement, hypotheses or
-# cited sections change.
+# PR #6785: scope, supplier contracts, references, layer dependencies and target repairs.
+
 [[roadmap]]
 roadmap = "CategoricalOperatorAlgebras"
 kind = "editorial"
 fp_rule = 1
-sections = 15
-digest = "4f6985d4da9ae6e0fe5b132210483057ceb57844d09a237a210a6b5fb3161c6c"
+sections = 14
+digest = "3d0d9f6c63350e0ae148902a1b275caf4cfe1741181e6c8c650d77d817881321"
+note = "Guide, scope, contracts, references and explicit existing suppliers; target unchanged."
 
-# OcneanuRigidity: Layer 9 gains the new section 9.2, and its Dependencies block gains one
-# sentence naming the extra inputs of 9.2 alone. 9.1 keeps its own *Needs:* line and its
-# statement, so what must be proved is unchanged for it and for the layer's existing content.
+[[section]]
+key = "CategoricalOperatorAlgebras.CA10"
+from_fp = "4e196a2f3109"
+to_fp = "6b5d73670f0a"
+fp_rule = 1
+kind = "strengthened"
+note = "Corrected inputs and construction obligations; completion must be rechecked."
+
 [[roadmap]]
 roadmap = "OcneanuRigidity"
 kind = "editorial"
 fp_rule = 1
-sections = 2
-digest = "bce6aef62534ab21828bbbd9f7bd37c49c34d525eb70a73a75f6aa653c6c5494"
+sections = 3
+digest = "c61889ca4c085fca7e79fd30cb6ec60a8794fbb1319c71888af7c31981d4fde4"
+note = "Guide, scope, contracts, references and explicit existing suppliers; target unchanged."

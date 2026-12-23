@@ -631,8 +631,9 @@ when every simple object in it has parity `+1`.
 
 For an essentially small rigid symmetric C*-tensor category with simple
 unit, finite-dimensional Hom spaces, finite orthogonal sums and split
-orthogonal projections, construct a faithful unitary strong tensor
-fiber functor to `sHilb`. Prove, from the action of the symmetric
+orthogonal projections, take the unitary tensor fiber functor from
+RelativisticQuantumFieldTheory §4.6 and refine it to a symmetric
+functor to `sHilb`. Prove, from the action of the symmetric
 groups on tensor powers, that every simple object has an integer
 dimension and a parity `±1`, its Bose or Fermi statistics, and use the
 standard solutions of the conjugate equations of CA2a as its positive
@@ -650,7 +651,7 @@ many simple classes; `G` is not assumed finite. Forgetting parity gives
 a unitary tensor functor, not a symmetric functor to `Hilb_fd` in the
 fermionic case. This is not QuantumGroups §6.1: there a unitary fiber
 functor is given and a compact quantum group is reconstructed, while
-here the symmetric fiber functor is constructed and the output is a
+here the symmetric refinement is proved and the output is a
 compact group with a central involution.
 
 Let `C` be a braided C*-tensor category with conjugates and simple
@@ -666,14 +667,134 @@ category with conjugates, finite sums and subobjects (Müger, Theorem
 3.13), and that the braiding of `C` extends to it exactly when `S` lies
 in the Müger centre of `C` (Müger, Lemma 3.10); both hypotheses are
 used by the consumer, which asks for the enlargement with the original
-braiding. State and prove the universal property: which unitary tensor
-functors out of `C` factor through the enlargement, and uniquely up to
-what. Identify morphisms by actual coevaluation/evaluation
+braiding. Prove the following extension property here from the explicit
+Hom-space composition and tensor formulas; it is not attributed to
+Definition 3.1, Lemma 3.10 or Theorem 3.13 as an already stated
+universal property. For a C*-tensor category `D` with finite sums
+and split orthogonal projections, a unitary tensor functor `Φ:C→D`
+and a fixed unitary monoidal trivialization
+`t:Φ|S≅F(−)⊗1_D`, require its mixed compatibility: for every
+γ∈S and ρ∈C, the image of c_(γ,ρ), transported by Φ's
+tensorators and t_γ, is the canonical interchange
+`(F(γ)⊗1_D)⊗Φ(ρ)→Φ(ρ)⊗(F(γ)⊗1_D)`.
+Here this interchange is defined by finite sums of the unit and its
+unitors; D need not have a braiding. Under these data construct a unitary tensor extension
+`Φ̄:C⋊S→D` of `Φ` compatible with `t`. On `u⊗v`, compose
+`Φ(u)` with `t_γ⁻¹(v⊗1_Φ(ρ))` and the tensor constraints of `Φ`.
+Write `a_γ(v):1_D→Φ(γ)` for the map obtained from
+`t_γ⁻¹` and `v:1→F(γ)`. For each orthonormal family
+`V_(k,l)^(m,α):γ_m→γ_k⊗γ_l`, naturality and monoidality of
+`t` identify the contraction with `F(V_(k,l)^(m,α))*` with
+composition by `Φ(V_(k,l)^(m,α))*`. Summing over `(m,α)`
+inserts `∑ Φ(V) Φ(V)* = 1_(Φ(γ_k⊗γ_l))` and proves
+preservation of Müger's composition formula (3.5). This is a finite
+sum for each product even when G has infinitely many irreducibles.
+For formula (3.6), use the required mixed compatibility to move
+`a_(γ_l)(w)` past `Φ(ρ_1)`; the same resolution of the identity
+then gives the tensor product. For adjoints, write the chosen conjugate solutions as
+`R_γ:1→γ̄⊗γ` and `R̄_γ:1→γ⊗γ̄`, and use the inner product
+conjugate-linear in its first variable. Define
+`j_γ(v)=(v†⊗1)F(R̄_γ)Ω∈F(γ̄)`.
+The conjugate equations give the explicit cap identity
+`F(R_γ)†(j_γ(v)⊗w)=⟨v,w⟩Ω` for every `w∈F(γ)`.
+Transport this identity through the unitary monoidal `t`; with unitors
+and tensorators understood it reads
+`a_γ(v)†=Φ(R_γ)†(a_(γ̄)(j_γ(v))⊗1_(Φ(γ)))`.
+For `u:γ⊗ρ→σ`, formula (3.7) therefore maps to
+`Φ(R_γ)†(1⊗Φ(u)†)(a_(γ̄)(j_γ(v))⊗1_(Φ(σ)))`
+`=(a_γ(v)†⊗1_(Φ(ρ)))Φ(u)†`,
+which is the adjoint of `Φ(u)(a_γ(v)⊗1_(Φ(ρ)))`.
+Use interchange to obtain the displayed equality; check the suppressed
+coherence maps with the same tensorators used in the composition and
+tensor-product formulas. This proves adjoint preservation on elementary
+arrows, then on all arrows by conjugate linearity.
+
+For each fixed `ρ,σ`, Frobenius reciprocity identifies
+`Hom_C(γ_k⊗ρ,σ)` with `Hom_C(γ_k,σ⊗ρ̄)`; the finite simple
+decomposition of `σ⊗ρ̄` leaves only finitely many nonzero summands.
+Thus these Hom spaces are finite-dimensional even for an infinite
+compact `G` (Definition 3.1, remark 5). Use the positive adjoints of
+Lemma 3.8 and the finite-dimensional C*-norm construction of Proposition
+2.1. The extension is a unital *-homomorphism on each endomorphism
+algebra, hence contractive; the C*-identity then gives
+`‖Φ̄(x)‖²=‖Φ̄(x†x)‖≤‖x†x‖=‖x‖²` on arbitrary Hom spaces.
+These finite-dimensional spaces are already complete; no infinite
+sum over irreducible classes is added in taking the C*-completion.
+
+Extend to finite sums by matrices. For an orthogonal projection `p`
+on `ρ`, choose an isometry `s_p:D_p→Φ̄(ρ)` with
+`s_p s_p†=Φ̄(p)`, and send a corner arrow `x=qxp` to
+`s_q†Φ̄(x)s_p`. The tensorator on projection objects is
+`s_(p⊗q)† Φ̄₂(s_p⊗s_q)`: both isometries have range
+`Φ̄(p⊗q)`, so this map is unitary. Check its naturality, pentagon
+and unit identities by composing with the splitting isometries and
+using the corresponding identities before completion.
+Two choices of splitting are compared by the canonical unitary
+`s'_p†s_p`, and this comparison is natural and monoidal on the same
+corners. Every elementary arrow is generated by an arrow of C and a
+vector map `a_γ(v)`, so its image is forced by the specified
+identifications and `t`; finite sums and projection splittings then
+force the comparison on every object and arrow. Any two extensions
+with their specified identifications on `C` and `S` consequently have
+a unique unitary monoidal isomorphism compatible with those
+identifications. In the transparent case, when D is braided, require
+`Φ` braided and use the same symmetric trivialization to obtain a
+braided extension; naturality with maps from the unit then supplies
+the mixed compatibility.
+Identify morphisms by actual coevaluation/evaluation
 contractions, not just their dimensions.
 
+For the consumer in AccessibleTensorTowersAndCompactReconstruction §6.3,
+also prove the underlying complex-linear tensor extension into a
+complex-linear category with finite sums and split idempotents, using
+the same monoidal trivialization and mixed compatibility. This step
+does not require an adjoint or norm on the target. Its contraction,
+composition and tensor formulas are those of [GRR] Lemma 8.6,
+equation (18), printed pp. 36–37. After establishing the equivalence,
+transport the source's C*-structure to the target; do not assume that
+the target was already unitary in order to prove unitarizability.
+
+For finite `G` and central `S≃Rep(G)`, compare this enlargement with
+the de-equivariantization owned by TensorGroupActionsAndEquivariantization
+§§2.1, 3.2, on the actual Hom contractions and tensor constraints.
+On the fusion restriction of `C`, use EGNO Theorem 8.23.3 and
+Definition 8.23.4 (printed p. 250): the braided embedding
+`Rep(G)→Z(C)` must have fully faithful composite to `C`, and the
+de-equivariantization is the category of right `A`-modules for the
+image `A` of `Fun(G,ℂ)`. The free-module functor sends `X` to `X⊗A`.
+For a fully faithful braided embedding `Rep(G)→C′`, Proposition
+8.23.8 (printed p. 251) supplies the induced braiding and braided
+free-module functor. Compare those actual carriers and functors;
+do not infer this finite fusion theorem for arbitrary compact `G`
+or an infinite set of simple classes.
+That roadmap owns the finite central case; this section supplies the
+compact, possibly infinite-group C*-structure and the general
+noncentral enlargement, for which the original braiding need not extend.
+
+The original text of Müger, arXiv:math/9812040v3, supports the
+construction under the semisimple, simple-unit, even symmetric
+subcategory hypotheses (§3.1, preprint pp. 10–11). Definition 3.1,
+equations (3.4)–(3.7), supplies the Hom spaces, composition, tensor
+product and adjoints; notably (3.6) uses the mixed braiding
+c_(γ_l,ρ_1). Definitions 3.11–3.12 and Theorem 3.13 (pp. 21–22)
+give the orthogonal-projection completion and its conjugates, sums
+and subobjects. Lemma 3.10 (pp. 20–21) proves the stated condition
+for extension of the original braiding; Proposition 3.14 (pp. 22–23)
+gives independence of the section and fiber-functor choices.
+The compact-group and central-involution summary is actually in §2
+before Definition 2.8 (p. 9); reading this summary does not verify
+the original Doplicher–Roberts proof or a §7 locator. No finiteness
+assumption on G is introduced. The explicit extension property above
+remains a derived target, requiring the mixed compatibility and the
+completion argument: Müger's §6 (p. 36) lists a characterization of
+the modular closure by a universal property as an open question.
+All page numbers here refer to this 39-page preprint, not to the
+journal pagination.
+
 *Needs:* CA1a, CA2a; RelativisticQuantumFieldTheory §4.6;
-TannakianCategories §§2.2, 4.4;
-CompactGroups Layer 0, §§1.2, 2.2, 4.2;
+TannakianCategories §§1.2, 2.2, 4.4;
+CompactGroups Layer 0; CompactGroups §§1.2, 2.2, 4.2;
+TensorGroupActionsAndEquivariantization §§2.1, 3.2;
 Mathlib compact Hausdorff groups and the Stone–Weierstrass theorem.
 
 **Checks.** `Hilb_fd` with the flip gives `z = 1`; `sHilb` gives the
@@ -685,7 +806,25 @@ for `C = S = sHilb` with odd simple `f`, `S` is full, symmetric and
 transparent but not even, and making `f` a sum of units while keeping
 the braiding would turn its self-braiding `−1` into the `+1` of the
 unit. Transparency cannot be dropped either: for `S` outside the Müger
-centre of `C`, Lemma 3.10 gives the enlargement no braiding at all.
+centre of `C`, Lemma 3.10 prevents extension of the original braiding;
+it does not exclude a different braiding on the enlarged category.
+For `C=S=Rep(G)` the enlargement is `Hilb_fd`: without fixing `t`,
+the extensions of `F` retain the tensor-automorphism group `G`, so
+uniqueness without the chosen trivialization is false.
+Mixed compatibility cannot be omitted either. Take graded finite
+Hilbert spaces for H=(ℤ/2)², with trivial associator and braiding
+`c_(x,y)=(−1)^(x₁y₂+x₂y₁)` times the flip. This is a symmetric
+unitary braiding; the full subcategory S on `0,e₁` is even and
+transparent. The strict grading-forgetting tensor functor Φ to
+Hilb_fd has the identity monoidal trivialization on S, but sends
+c_(e₁,e₂) to minus the flip, violating mixed compatibility.
+In a braided enlargement making e₁ isomorphic to the unit,
+naturality with that isomorphism makes this braiding the unit
+interchange; a tensor extension of this Φ would send the same
+morphism to both plus and minus the flip. This contradicts
+characteristic zero. The pointed construction uses EGNO
+Exercises 8.4.3–8.4.4, printed p. 204; this is a derived negative
+check, not a universal-property theorem quoted from Müger.
 
 ### CA2d. Unitary semisimple modules and Morita transport
 
@@ -693,34 +832,65 @@ For a unitary fusion category C and an indecomposable finite semisimple
 C-module category M, construct a unitary model of the same module
 category. Realize it by modules over a connected Q-system, compare its
 ordinary separable algebra presentation and the actual action functor,
-and prove that the comparison is a module equivalence. Construct the
+and prove that the comparison is a module equivalence. Use the rigid
+haploid algebra presentation of M and the positive change of algebra
+coordinates in [CGGH] Theorem 3.2: for an invertible positive S, the
+new multiplication and unit are S⁻¹m(S⊗S) and S⁻¹η. Restriction
+along this algebra isomorphism gives an equivalence of the actual
+module categories, with the transported action constraints. If the
+resulting Q-system has mm†=λ1 with λ>0, replace m by λ⁻¹ᐟ²m
+and η by λ¹ᐟ²η to match CA3's convention mm†=1; the same
+rescaling of the module action preserves its unit and associativity
+laws. Take the unitary module realization of [CGGH] Corollary 3.8
+before applying [GHR] Theorem 5.3, whose hypothesis is already a
+module *-category. Construct the
 C*-structure on the dual category of module endofunctors, with adjoints
 on natural transformations, unitary composition constraints and positive
 duality. Deduce preservation of unitarizability under categorical Morita
 equivalence, reversed tensor product and full fusion subcategories.
 Prove that every braiding on a unitary fusion category is unitary;
 transport the actual given braiding rather than select a new one.
-Sources: Carpi, Gaudio, Giorgetti, Hillier, *Haploid algebras in
-C*-tensor categories and the Schellekens list*, Corollary 3.8;
-Galindo, Hong, Rowell, *Generalized and quasi-localizations of braid
-group representations*, Theorem 5.3; Galindo, *On braided and ribbon
-unitary fusion categories*, Theorem 3.2.
+Sources: [CGGH] Theorem 3.2 (preprint p. 11) and Corollary 3.8
+(p. 15); [GHR] Theorem 5.3 (pp. 17–18); [Galindo] Theorem 3.2
+(p. 4). The latter preserves every given braiding; its proof uses
+equivalence of the unitary centre with the ordinary centre, not
+equality of those categories ([Galindo] Remark 3.1, pp. 3–4).
 
 For a finite group action on a unitary fusion category, replace its
 tensor autoequivalences by unitary tensor autoequivalences (Reutter,
 *Uniqueness of unitary structure for unitarizable fusion categories*,
-Theorem 1) and transport the given compositors, proving they are
-unitary (his Theorem 2) and retain the action equations. Preserve a
-given braiding (his Theorem 5). The unitarization of equivariant
+Theorem 1, preprint p. 1) and transport the given compositors, proving they are
+unitary (his Theorem 2, p. 2) and retain the action equations. Preserve a
+given braiding (his Theorem 5, p. 2). Choose monoidal comparisons
+from each original autoequivalence to its unitary replacement and
+conjugate the compositors and unit comparison by them. The action
+pentagon and unit laws transport along these comparisons. Theorem 2
+applies to these monoidal natural isomorphisms between unitary
+equivalences of a fusion category; it is not a statement for arbitrary
+multitensor categories or module natural isomorphisms.
+The unitarization of equivariant
 objects is proved here, not in that paper: for an equivariant object
 (V,u), put b=|G|⁻¹Σ_g u_g u_g† and
 v_h=b⁻¹ᐟ²u_h T_h(b¹ᐟ²). Prove positivity and invertibility of b,
 unitarity and coherence of v, and closure of equivariant morphisms
-under adjoints. Thus equivariantization preserves unitarizability via
-the actual coherent action.
+under adjoints. With the convention κ_(h,g):T_hT_g⇒T_(hg), the
+original coherence is u_h T_h(u_g)=u_(hg)κ_(h,g). The unitarity of
+κ and permutation g↦hg give u_h T_h(b)u_h†=b. Consequently
+v_hv_h†=1; invertibility gives v_h†v_h=1, and substituting the
+formula for v gives v_h T_h(v_g)=v_(hg)κ_(h,g). The map
+b⁻¹ᐟ² intertwines u and v, and an equivariant arrow f is sent
+to b_W⁻¹ᐟ² f b_V¹ᐟ². These maps give a fully faithful,
+essentially surjective comparison with the original equivariant
+category. Adjoints of arrows intertwining unitary v are again
+equivariant. Tensor products use the original unitary tensorators
+and κ; they preserve these unitary structures and give the actual
+unitary fusion model. Thus equivariantization preserves unitarizability
+via the actual coherent action.
 
-*Needs:* CA1a, CA2a, CA2b; CA3 for the definition of a Q-system and of
-its modules, a forward reference that CA3 does not return;
+CA3 supplies the definition of a Q-system and its modules; this is a
+forward reference that CA3 does not return.
+
+*Needs:* CA1a, CA2a, CA2b; CA3;
 TensorMoritaAndCentres §§0.1–0.2, 1.1, 2.2;
 FiniteTensorAndExactModuleCategories §§1.1–1.2, 3.1;
 TensorGroupActionsAndEquivariantization §§0.1, 1.1;
@@ -749,6 +919,13 @@ the left-linear API `CategoryTheory.Functor.LeftLinear.comp`,
 `CategoryTheory.ObjectProperty.fullSubcategoryMonoidalLeftAction`;
 PivotalSpherical Layers 0–6 and 9, the Frobenius–Schur indicators of
 Layer 8 and the twist of Layer 10; Subfactors 5.1, 6.1–6.4 and 7.1–7.2.
+CA2c also needs RelativisticQuantumFieldTheory §4.6,
+CompactGroups Layer 0 and §§1.2, 2.2, 4.2,
+TannakianCategories §§1.2, 2.2, 4.4 and
+TensorGroupActionsAndEquivariantization §§2.1, 3.2.
+CA2d also needs TensorMoritaAndCentres §§0.1–0.2, 1.1, 2.2,
+FiniteTensorAndExactModuleCategories §§1.1–1.2, 3.1,
+TensorGroupActionsAndEquivariantization §§0.1, 1.1 and CA3's definitions.
 
 ## CA3. Q-systems and their bicategorical completion
 
@@ -1305,7 +1482,7 @@ map is `ι_*−[X]`: here ι:J_X→B is the inclusion and `[X]` is
 through the linking algebra `K_B(X⊕B)` (Katsura, Definition 8.3, p. 17,
 and Theorem 8.6, p. 18). Route: the inclusion of B as a full corner of
 `K_B(X⊕B)` induces a K-isomorphism, for separable B and X by
-OperatorKTheory K2.3's Morita invariance and full-corner comparison, and
+OperatorKTheory §2.3's Morita invariance and full-corner comparison, and
 in general by exhausting (B,X) by separable sub-pairs with K2.3's
 continuity (Katsura, Lemma B.2 and Proposition B.3, p. 23); hence every
 injective map onto a full hereditary subalgebra is a K-isomorphism
@@ -1381,7 +1558,7 @@ For an arbitrary graph, S(Λ,μ) is the closure of the directed union of
 the algebras of its finite edge-subgraphs on the same vertex set V, by
 the injectivity above; each of these is the direct sum of the algebra of
 a finite graph and `C₀` of the vertices meeting none of its edges, so
-OperatorKTheory K2.3's continuity over this directed system gives the
+OperatorKTheory §2.3's continuity over this directed system gives the
 isomorphism with no cardinality hypothesis.
 Define `a_μ(v)=Σ_w n(v,w)μ(w)`, a sum of positive terms with value in
 `[0,∞]`, infinite when v has infinite weighted degree, and
@@ -2369,14 +2546,19 @@ objects and α(C), reorder words by X's half-braiding, and use the
 finite relative-center/tube theory to bound the lifts to C′. Infinite
 Hilbert multiplicities of a single simple do not meet dualizability.
 
-Use `Z(C)=Z†(C)=Z_C(C)` with its proved native Center comparison.
+Use the unitary model `Z†(C)=Z_C(C)` with its specified braided
+equivalence to the native `Center C`; it is not a literal equality
+with all objects of the ordinary centre ([Galindo] Remark 3.1).
+In the balanced products below, `Z(C)` denotes this unitary model,
+and comparison with the algebraic centre is transported through
+that equivalence and its coherence maps.
 Pin balanced-product conventions once: `A⊠_V B` takes braided
 central functors `Ψ:V^rev→Z†(A)` and `Φ:V→Z†(B)`. Its balancing
 isomorphism is
 `((a⊗Forget Ψ(v))⊠b)≃(a⊠(Forget Φ(v)⊗b))`,
 natural in a,v,b and compatible with units and tensor products.
 For the classifier take `V=Z(C)^rev`, A=C, B=M: Ψ is the
-canonical identity lift `Z(C)→Z†(C)`, and Φ is the central
+identity lift of the chosen unitary model into `Z†(C)`, and Φ is the central
 action `Z(C)^rev→Z†(M)`. Thus write
 `E=C⊠_(Z(C)^rev)M`; construct the reversal equivalence
 `E≃M⊠_(Z(C))C` with its tensor and dagger comparisons. For the relative-center
@@ -2836,26 +3018,44 @@ structure to the actions, modules and bimodules, and CA6 uses that twist.
   supplies exact module categories and internal Hom for CA2d.
 - [TensorGroupActionsAndEquivariantization §§0.1, 1.1](../TensorGroupActionsAndEquivariantization/README.md)
   supplies the group action and equivariantization that CA2d unitarizes.
+  Its §§2.1, 3.2 also own finite-group central de-equivariantization,
+  which CA2c compares with its analytic crossed product.
 
 ## References
 
 - Müger, *Galois theory for braided tensor categories and the modular
-  closure*, Adv. Math. 150 (2000) 151–201, §3.1 before Definition 3.1 (evenness), Lemma 3.10 and Theorem 3.13, for
+  closure*, Adv. Math. 150 (2000) 151–201; arXiv:math/9812040v3,
+  §3.1 and Definition 3.1 (preprint pp. 10–11), Lemma 3.10
+  (pp. 20–21), Definitions 3.11–3.12 and Theorem 3.13 (pp. 21–22),
+  and Proposition 3.14 (pp. 22–23), for
   the crossed-product enlargement of CA2c and the condition under which
   the braiding extends.
 - Doplicher–Roberts, *A new duality theory for compact groups*, Invent.
-  Math. 98 (1989), §7, for the reconstruction with a central involution;
-  CA2c takes the embedding itself from RelativisticQuantumFieldTheory §4.6.
-- Carpi, Gaudio, Giorgetti, Hillier, *Haploid algebras in C*-tensor
-  categories and the Schellekens list*, Corollary 3.8, for the unitary model of a semisimple module category
-  (CA2d).
-- Galindo, Hong, Rowell, *Generalized and quasi-localizations of braid
-  group representations*, Theorem 5.3, for the Morita and subcategory transport of CA2d.
-- Galindo, *On braided and ribbon unitary fusion categories*,
-  Theorem 3.2, for unitarity of every braiding on a unitary fusion
+  Math. 98 (1989), 157–218, [DOI:10.1007/BF01388849](https://doi.org/10.1007/BF01388849).
+  This identifies the original article; its text has not been verified
+  here. CA2c takes the embedding and graded gauge pair from
+  RelativisticQuantumFieldTheory §4.6. Müger's §2, before Definition
+  2.8, summarizes Theorem 6.1 for the even case; this does not identify
+  a verified §7 locator for the general central involution.
+- [CGGH] S. Carpi, T. Gaudio, L. Giorgetti, R. Hillier,
+  [*Haploid algebras in C*-tensor categories and the Schellekens list*](https://arxiv.org/abs/2211.12790v3),
+  Theorem 3.2 (preprint p. 11), Corollary 3.8 and its proof (p. 15),
+  for the haploid Q-system and unitary model of the same semisimple
+  indecomposable module category (CA2d).
+- [GHR] C. Galindo, S.-M. Hong, E. C. Rowell,
+  [*Generalized and quasi-localizations of braid group representations*](https://arxiv.org/abs/1105.5048v1),
+  Theorem 5.3 (preprint pp. 17–18), for the dual of an already unitary
+  module category. It is used after the module model of [CGGH],
+  not as a replacement for that model.
+- [Galindo] C. Galindo,
+  [*On braided and ribbon unitary fusion categories*](https://arxiv.org/abs/1209.2022v3),
+  Remark 3.1 (preprint pp. 3–4) and Theorem 3.2 (p. 4),
+  for unitarity of every braiding on a unitary fusion
   category (CA2d).
-- Reutter, *Uniqueness of unitary structure for unitarizable fusion
-  categories*, Theorems 1, 2 and 5, for unitary tensor autoequivalences, unitarity of
+- D. Reutter,
+  [*Uniqueness of unitary structure for unitarizable fusion categories*](https://arxiv.org/abs/1906.09710v2),
+  Theorem 1 (preprint p. 1), Theorems 2 and 5 (p. 2),
+  with proofs in §§2.1–2.4 (pp. 7–11), for unitary tensor autoequivalences, unitarity of
   the compositors and the braided case (CA2d); the unitarization of
   equivariant objects is CA2d's own argument.
 - Jones–Penneys, [*Operator algebras in rigid C*-tensor categories*](https://arxiv.org/abs/1611.04620),

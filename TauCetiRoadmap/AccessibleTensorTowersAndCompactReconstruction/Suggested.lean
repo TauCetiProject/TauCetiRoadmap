@@ -1,9 +1,11 @@
-import Mathlib
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.LinearAlgebra.Matrix.Kronecker
+import Mathlib.LinearAlgebra.Matrix.Trace
 
 /-!
 # Accessible tensor towers: suggested matrix interfaces
 
-These are suggested forms, not an exhaustive checklist. `README.md` is the specification.
+`README.md` is the specification.
 The accessible algebras, corners, exact realization, finite core and compact
 reconstruction are required there; these matrix signatures do not replace them.
 
