@@ -6,8 +6,11 @@ factorizability and invertibility of the modular S-matrix. For modular
 categories it proves the S-matrix square identity, Verlinde formula, Gauss-sum
 relations and the resulting projective action of the modular group.
 
-Layers 0 and the pivot-free part of 1.2 work over any algebraically
-closed field `k` of characteristic zero. Trace/matrix Layers 1.1, 2 and §§3.1–3.2 work over `ℂ`;
+Layer 0, the pivot-free part of 1.2 and §1.3 work over any algebraically
+closed field `k` of characteristic zero; §1.3 identifies the invertible objects of a
+nondegenerate braided fusion category with the tensor automorphisms of its identity functor,
+so that such a category with no nontrivial invertible object has at most one pivotal
+structure, and that one is spherical. Trace/matrix Layers 1.1, 2 and §§3.1–3.2 work over `ℂ`;
 §3.3 proves the pre-modular fusion-character and transparent-centre
 criteria, followed by the modular matrix identities over general `k`,
 without a square-root normalization. Braided fusion categories need not start with a
@@ -16,7 +19,8 @@ structure and its ribbon twist. PivotalSpherical supplies traces, dimensions,
 ribbon compatibility and the fusion centre. Existing braided and centre APIs
 are reused. TensorMoritaAndCentres supplies broader centre comparisons but
 is not needed to derive Verlinde from a modular category. Layers 0–1 build
-centralizers and S-data; Layers 2–3 prove modular identities and the centre
+centralizers, S-data and the invertible-object results of §1.3; Layers 2–3
+prove modular identities and the centre
 example, followed by Gauss sums and the projective modular-group action.
 
 **Authorship and sources.** **Jin-Cheng Guu (@jcguu95)** selected the scope
@@ -115,13 +119,15 @@ Inv(C) for the group of isomorphism classes of invertible objects.
 **Half-braidings on the unit.** For a fusion category C over k, prove that a ↦ (𝟙, a), using
 the unitors to read a as a half-braiding on 𝟙, is an injective group homomorphism from
 Aut_⊗(id_C) to Inv(Z(C)). Prove that its image is the kernel of the map Inv(Z(C)) → Inv(C) induced
-by the forgetful functor.
+by the forgetful functor ([EGNO] Exercise 9.2.5, stated there for the invertible subobjects of
+the induction of 𝟙 to Z(C)).
 
 **Double braiding with an invertible object.** For a braided fusion category C and an invertible
 object Y, the double braiding on Y ⊗ X has the form id_Y ⊗ α(Y)_X for a unique automorphism
 α(Y)_X of X. Prove that α(Y) is a monoidal natural automorphism of id_C, that it depends only on the
 isomorphism class of Y, and that α : Inv(C) → Aut_⊗(id_C) is a group homomorphism whose kernel
-consists of the transparent invertible classes.
+consists of the transparent invertible classes ([DGNO] Lemma 3.31(i)–(ii); the kernel is the
+first step of the proof of (iii)).
 
 **The nondegenerate case.** If C′ ≃ Vec_k, prove that α is an isomorphism ([DGNO]
 Lemma 3.31(iii)). Injectivity is the preceding kernel computation. For surjectivity, take
@@ -131,10 +137,10 @@ objects. Take half-braidings in the direction A ⊗ X → X ⊗ A, as in Mathlib
 0.2 uses β_(Y,X) on Y and β^rev_(Z,X) = (β_(X,Z))⁻¹ on Z. By naturality of β at Y ⊗ Z ≅ 𝟙, the
 half-braiding on Y ⊗ Z is the inverse of the double braiding with Z, so a = α(Z)⁻¹ = α(Y).
 Combine α with `TauCeti.monoidalAutCharacterEquiv` to obtain a perfect pairing between Inv(C) and
-the universal grading group of C, with values in kˣ.
+the universal grading group of C, with values in kˣ ([DGNO] §3.3.4, pairing (47); [EGNO] (8.96)).
 
 **Pivotal structures.** By `TauCeti.PivotalCategory.instTorsor`, the pivotal structures on a fusion
-category form an empty set or a torsor under Aut_⊗(id_C). Deduce that a nondegenerate
+category form an empty set or a torsor under Aut_⊗(id_C) ([EGNO] Exercise 4.7.16). Deduce that a nondegenerate
 braided fusion category that admits a pivotal structure has exactly |Inv(C)| of them, and that a
 nondegenerate braided fusion category with no nontrivial invertible object has at most one.
 
