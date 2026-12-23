@@ -6,12 +6,12 @@ import TauCeti.CategoryTheory.Simple.Classes
 # Geometric braided functors and braid semisimplicity: suggested interfaces
 
 This file is not exhaustive: `README.md` is the definitive specification.
-The geometric-functor groupoid (§2.2), twisted-curve stacks and flat bundles (§§1.1–1.3),
+The geometric-functor groupoid (§2.4), twisted-curve stacks and flat bundles (§§1.1–1.3),
 and colored pure-braid action (§3.3) require the carrier constructions named there.
 The Artin action is owned by BraidImageFiniteness §0.1 and is not represented by an empty
 Prop field here. Section 4.1 already has native categorical carriers: tensor words below
 are objects of C and their braid generators are actual endomorphisms, including inverses.
-The headline theorem is admitted; its proof must establish comparison with that Artin action.
+Section 4.1 requires comparison with that Artin action.
 The separate faithful Artinian-module adapter is a proved sanity lemma, not the headline.
 -/
 
@@ -20,7 +20,7 @@ noncomputable section
 namespace TauCetiRoadmap.GeometricBraidedFunctorsAndSemisimplicity
 
 /-- README §0.1: any faithful semisimple module detects the radical of an Artinian ring.
-No coefficient field, finite-dimensional module or scalar tower is needed. -/
+-/
 theorem isSemisimpleRing_of_faithful_semisimple_module
     (A V : Type*) [Ring A] [IsArtinianRing A] [AddCommGroup V] [Module A V]
     [FaithfulSMul A V] [IsSemisimpleModule A V] : IsSemisimpleRing A := by

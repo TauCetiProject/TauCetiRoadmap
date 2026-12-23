@@ -137,9 +137,16 @@ Identify the orbifold fundamental groupoid of Mₙᵇ(r) with that of
 n-point disk configurations modulo the normal closure of Tδʳ for
 the specified boundary Dehn twists. Construct path comparisons
 compatible with gluing, forgetting, permutation and level change.
-Prove the root-stack van Kampen calculation and identify Pₙ as the
-pure mapping-class group of the punctured disk. Do not confuse an
-output section with a forgotten tangent direction.
+Take from ReductiveGroups Layer 11A the based comparison
+π₁(Confₙ(D),[b])≃Bₙ and the ordered-cover identification
+π₁(PConfₙ(D),b)≃Pₙ, compatible with the covering permutation
+Bₙ→Sₙ and the positive half-twist generators. Transport the plane
+basepoint through its specified Sₙ-equivariant plane-to-disc
+homeomorphism, and retain the supplier's loop-product/strand-stacking
+convention. This is the Artin-identification supplier, rather than a
+native fundamental-group comparison. Here prove the passage to framed
+configurations, the boundary full twist and the root-stack van Kampen
+quotient. Do not confuse an output section with a forgotten tangent direction.
 
 Construct the orbifold groupoid van Kampen comparison on the
 étale-chart realization: include objects, path generators, chart-change
@@ -156,12 +163,13 @@ groupoid with the punctured-disk mapping-class groupoid, retaining
 the boundary full twist. These constructions belong here; they are
 not supplied by the harmonic-metric theorem.
 
-Source: [God25] Remarks 2.3,2.5,2.7, pp. 5–7.
+Source: [God25] Remarks 2.3,2.5,2.7, pp. 5–7;
+[BB] §§1.1–1.2, pp. 4–5, through ReductiveGroups Layer 11A.
 
-*Needs:* §1.1; native fundamental groupoids and braid/pure-braid APIs;
+*Needs:* §1.1; ReductiveGroups §11A;
 CanonicalTensorDeformationsOfLocalSystems §3.1;
 MappingClassGroupsAndCanonicalRepresentations §§0.2–0.3;
-the orbifold van Kampen, root-chart and framed-groupoid constructions above.
+native fundamental groupoids and braid/pure-braid group carriers.
 
 ### 1.3 Flat bundles from finite-level representations
 
@@ -206,7 +214,7 @@ Source: [God25] Definition 2.12, pp. 8–9.
 
 *Needs:* §§1.1–1.3; native direct sums, tensor products and flat-bundle isomorphisms.
 
-### 2.2 Extraction, realization and full faithfulness
+### 2.2 Extraction of braided weak fusion data
 
 On the Λ-colored vector-space model define
 [λ]⊗[μ]=⊕ν N(ν;λ,μ)[ν], using the binary fibers and extending
@@ -214,7 +222,7 @@ bilinearly. Extract the associator by gluing comparisons and parallel
 transport between the two three-input boundary decompositions. Prove
 the pentagon, unit triangles and braided hexagons through configuration
 paths and structural identities. This gives braided weak fusion data,
-not rigidity. Apply §2.3 to obtain actual left and right duals.
+not rigidity. The actual duality maps are constructed in §2.3.
 
 Fix the three-input comparison using ordered marked points
 (0,t,1;∞), with t increasing from 0 to 1 and the output tangent
@@ -235,19 +243,10 @@ generator of the labeled μᵣ stabilizer. Prove the permutation
 descent and these subgroup maps, rather than replacing the quotient
 gerbe by a point or using only equal-colored braidings.
 
-Conversely realize Hom(μ,λ₁⊗⋯⊗λₙ) by §1.3 and define structural
-maps by partial composition and the unit. Construct the equivalence
-of geometric-functor and braided-fusion-category groupoids. For
-fullness, a braided equivalence gives comparisons on standard disks;
-conjugate along an identification of an arbitrary configuration with
-a standard one. Two choices differ by a braid, so equivariance proves
-independence and naturality. Every gluing is conjugate to a standard
-one, proving compatibility. Retain all actual inverses and label maps.
+Source: [God25] §2.4 and Figure 2.1, pp. 10–11;
+[God24] §5.1, pp. 32–33, the monoidal structure preceding Proposition 5.3.
 
-Source: [God25] Theorem 2.17 and Figure 2.1, pp. 10–11;
-[God24] §§5.1–5.3, Theorems 5.6,5.9, pp. 33–35.
-
-*Needs:* §§2.1,2.3,1.2–1.3; BraidImageFiniteness §0.1;
+*Needs:* §§2.1,1.2–1.3;
 Tau Ceti simple-family reconstruction; Mathlib braided coherence.
 
 ### 2.3 Rigidity of braided weak fusion data
@@ -262,13 +261,19 @@ the equivalence of the two conventions is the fusion-multiplicity
 criterion in [EP], p. 2, footnote 3.
 
 Prove the extracted category is Cauchy complete, ℂ-linear, Hom-finite,
-semisimple with simple unit and finitely many simple classes. Establish
-moderate growth: for each indecomposable x there exists m with
- dim End(xⁿ)≤a bⁿ for all n and a,b>0, hence dim End(xᵐ)<m!.
-Use finite fusion multiplicities to obtain the exponential bound; the
-factorial inequality is not an extra assumption on a chosen associator.
-Every simple x is non-negligible since 1 is a direct summand of its
-weak-dual tensor product. Apply [EP] Theorem 1.1 and Corollary 1.3,
+semisimple with simple unit, End(1)=ℂ, and finitely many simple classes. Establish
+moderate growth: for each indecomposable x there are real constants
+a,b>0 such that dim End(xⁿ)≤a bⁿ for every n≥0. On the finite
+simple-label basis let N_x be the tensor-by-x multiplicity matrix;
+the multiplicity vector is N_xⁿe₀ and its squared Euclidean norm is
+dim End(xⁿ). Choose b≥max(1,‖N_x‖²) and a≥1. Exponential growth
+is eventually smaller than factorial growth, so there is m≥1 with
+dim End(xᵐ)<m!. Prove this inequality from the finite multiplicities,
+without adding a hypothesis on a chosen associator.
+Every simple x is non-negligible: the r-category representing
+isomorphism sends id_x to a nonzero map from its weak-dual tensor
+product to 1, which splits by semisimplicity. Use the braiding to
+match the tensor order in the EP definition. Apply [EP] Theorem 1.1 and Corollary 1.3,
 pp. 1–2, to construct actual duality maps satisfying the triangle laws.
 Do this for every extracted category C_h of §3.1, including h=0:
 weak fusion data alone does not justify entering the rigid fusion locus.
@@ -276,8 +281,30 @@ weak fusion data alone does not justify entering the rigid fusion locus.
 Source: [God24] §5.1, p. 33, paragraph before Proposition 5.3;
 [God25] §2.4, p. 10, paragraph before Theorem 2.17; [EP], pp. 1–2.
 
-*Needs:* §2.1; Mathlib finite-dimensional linear algebra and braided
+*Needs:* §§2.1–2.2; Mathlib finite-dimensional linear algebra and braided
 monoidal categories; Tau Ceti finite semisimple decomposition and simple objects.
+
+### 2.4 Realization and full faithfulness after rigidity
+
+Apply §2.3 to the braided weak fusion data of §2.2 to obtain actual
+left and right duals. Retain the duality maps and triangle identities
+in the extracted braided fusion category.
+
+Conversely realize Hom(μ,λ₁⊗⋯⊗λₙ) by §1.3 and define structural
+maps by partial composition and the unit. Construct the equivalence
+of geometric-functor and braided-fusion-category groupoids. For
+fullness, a braided equivalence gives comparisons on standard disks;
+conjugate along an identification of an arbitrary configuration with
+a standard one. Two choices differ by a braid, so equivariance proves
+independence and naturality. Every gluing is conjugate to a standard
+one, proving compatibility. Retain all actual inverses and label maps.
+
+Source: [God25] Theorem 2.17 and Figure 2.1, pp. 10–11;
+[God24] §§5.1–5.4, Theorems 5.6,5.9, pp. 33–37; the fullness
+argument is §5.4, pp. 36–37.
+
+*Needs:* §§2.2–2.3,1.2–1.3; BraidImageFiniteness §0.1;
+Tau Ceti simple-family reconstruction and categorical equivalences.
 
 ## Layer 3: deformation and colored semisimplicity
 
@@ -311,14 +338,14 @@ over each fixed associator, so there are finitely many gauge orbits of
 associator/braiding pairs with these dimensions. Each pair orbit has the dimension of the associator orbit; prove
 that each is open and closed in the complex topology, and the continuous family over connected ℂ
 stays in one braided orbit. Retain compatibility with the fixed unit and braiding;
-choose an equivalence between the h=1 and h=0 categories. No continuous
+choose an equivalence between the h=1 and h=0 categories,
+using the extracted fusion-category comparison of §2.4. No continuous
 choice of an equivalence for all h is required for this endpoint theorem.
 
 Source: [God25] Theorem 4.1 and Corollary 4.2, pp. 20–21.
 
-*Needs:* §§3.1,2.3; OcneanuRigidity §§7.1–7.3,8.1–8.3,9.1;
-PresentationsOfMonoidalCategories §§3.1,4.3; the finite-type complex-point
-topology and connected-family comparison, constructed in this section.
+*Needs:* §§3.1,2.3–2.4; OcneanuRigidity §§7.1–7.3,8.1–8.3,9.1;
+PresentationsOfMonoidalCategories §§3.1,4.3.
 
 **Checks.** For fusion rules ℤ/2, the four pairs
 (1,±1),(−1,±i) are isolated associator/braiding choices.
@@ -326,7 +353,7 @@ Constancy of an associator orbit alone does not specify the braiding.
 
 ### 3.3 Every colored pure-braid multiplicity module is semisimple
 
-Use full faithfulness of §2.2 to lift the endpoint braided equivalence
+Use full faithfulness of §2.4 to lift the endpoint braided equivalence
 to an isomorphism N₁≅N₀ of geometric functors. Thus for every n,
 simple output μ and simple tuple (λ₁,…,λₙ), the Pₙ action on
 Hom(μ,λ₁⊗⋯⊗λₙ) is isomorphic to a semisimple representation.
@@ -336,7 +363,7 @@ decompositions and the resulting equivariant multiplicity formulas.
 
 Source: [God25] Theorem 1.1, p. 3, and §5, p. 21.
 
-*Needs:* §§3.1–3.2,2.2; §0.1; BraidImageFiniteness §0.1; native finite-semisimple decomposition and Hom APIs.
+*Needs:* §§3.1–3.2,2.4; §0.1; BraidImageFiniteness §0.1; native finite-semisimple decomposition and Hom APIs.
 
 ## Layer 4: full braid and image algebras
 
@@ -391,14 +418,13 @@ puts pivotal data on the original category.
 §4.1 supplies Vafa finite order over an algebraically closed field of
 characteristic zero, without S invertibility or positive dimensions,
 and its common exponent, mixed-color double braiding and boundary-full-twist
-refinement. This consumer uses that target; an arbitrary exponent matrix
-is not its proof and there is no separate determinant signature here.
+refinement. This consumer uses its common exponent and mixed-color monodromy identities.
 
 ### From BraidImageFiniteness
 
 §0.1 constructs the tensor-power Artin action, colored action between
 permuted tensor lists, associator comparisons, pure restriction and full-twist
-identities. It is used in §§0.2,1.3,2.2,3.3,4.1. Generic braid actions
+identities. It is used in §§0.2,1.3,2.4,3.3,4.1. Generic braid actions
 are constructed there, independently of this semisimplicity theorem.
 
 ### From CanonicalTensorDeformationsOfLocalSystems
@@ -432,6 +458,19 @@ output gerbe and its gluing comparisons are constructed in §1.1 here.
 §§3.3,3.6–3.10 supply stable-curve clutching, forgetting and contraction
 comparisons; §1.1 here lifts them to the specified twisted stacks.
 
+### From ReductiveGroups
+
+Section 11A of Layer 11 is the unique supplier of ordered and unordered plane and
+open-disc configurations, their Sₙ-equivariant homeomorphisms and
+based Artin identification. It sends the counterclockwise adjacent
+half-twist loop to sigma i and identifies the ordered cover with
+pureSubgroup n, with its covering permutation equal to permHom.
+Transport the chosen basepoint and loop multiplication as specified
+there; include n=0,1. Section 1.2 consumes these comparisons and owns
+the additional framed configuration, boundary full-twist and root
+quotient calculations. The supplier theorem is a roadmap construction
+target, not an assertion that the pinned libraries already prove it.
+
 ### From MappingClassGroupsAndCanonicalRepresentations
 
 §§0.2–0.3 supply pure mapping-class actions, Dehn twists and boundary
@@ -454,12 +493,13 @@ is proved directly from the native Jacobson annihilator criterion.
 - [God25] P. Godfard, *Semisimplicity of conformal blocks*,
   arXiv:2507.06318v2, Theorem 1.1 (p. 3), §§2–5 (pp. 5–21).
 - [God24] P. Godfard, *Hodge structures on conformal blocks*,
-  arXiv:2406.07459v2, §2.3 (p. 14), §§5.1–5.3 (pp. 32–35).
+  arXiv:2406.07459v2, §2.3 (p. 14), §§5.1–5.4 (pp. 32–37).
+- [BB] J. Birman and T. Brendle, *Braids: A Survey*,
+  arXiv:math/0409205v2, §§1.1–1.2 (pp. 4–5), through ReductiveGroups Layer 11A.
 - [EP] P. Etingof and D. Penneys, *Rigidity of non-negligible objects
   of moderate growth in braided categories*, arXiv:2412.17681v1,
   Theorem 1.1 and Corollary 1.3 (pp. 1–2).
 - [EGNO] P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik,
   *Tensor Categories*, AMS 2015, §§7.21,8.18,9.1.
 
-The Godfard and Etingof–Penneys sources are the specified preprints;
-these references do not assert a completed Lean formalization.
+The Godfard and Etingof–Penneys sources are the specified preprints.
