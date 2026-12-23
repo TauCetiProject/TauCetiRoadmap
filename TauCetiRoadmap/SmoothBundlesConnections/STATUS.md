@@ -1,57 +1,61 @@
-<!--tauceti-status:v1 {"roadmap":"SmoothBundlesConnections","to_sha":"73bedd1e65d124ebe1d7c604c8c39b36bbcce7d1","ts":"2026-12-12T21:15:54Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"path lifting for general Ehresmann connections and Ehresmann's fibration theorem (B1.5); explicit principal-bundle statement for G -\u003e G/K","state":"partial"},{"id":"Layer 2","remaining":"frame-bundle reductions; density of smooth sections in L2; operations on L2 sections (B2.3) and smooth densities (B2.4)","state":"partial"},{"id":"Layer 3","remaining":"the Atiyah sequence (B3.2); remaining parts of induced connections such as the frame-bundle description of Levi-Civita (B3.3)","state":"partial"},{"id":"Layer 4","remaining":"closed-manifold integration-by-parts formula; connection-preserving maps over base diffeomorphisms (B4.2)","state":"partial"},{"id":"Layer 5","remaining":"reconstruction from smooth transport (B5.1); holonomy groups, reduction theorem and flat classification (B5.2)","state":"partial"},{"id":"Layer 6","remaining":"integer-sheaf Cech comparisons (B6.1); first Chern class and circle-bundle classification, Chern-Weil, flat circle and torus bundles (B6.2-B6.6)","state":"partial"},{"id":"Layer 7","remaining":"the lens-space torsion test and p*Hopf holonomy computations; circle bundles and connections on the two-torus beyond flat trivial ones","state":"partial"}],"readme_sha":"fb13f623e2aff9874d01c11c86f35b96a01957eb45bd815ec569d76e932f65f2","roadmap":"SmoothBundlesConnections","to_sha":"73bedd1e65d124ebe1d7c604c8c39b36bbcce7d1"}-->
+<!--tauceti-status:v1 {"roadmap":"SmoothBundlesConnections","to_sha":"02914fb202af6e52004f565026b67287c163bdb3","ts":"2026-12-21T17:13:38Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"bundle charts and FiberBundle structure for Ehresmann's fibration theorem (B1.5); explicit principal-bundle statement for G -\u003e G/K","state":"partial"},{"id":"Layer 2","remaining":"orthonormal frames as the isometric frames; density of smooth sections in L2; operations on L2 sections (B2.3) and density measures (B2.4)","state":"partial"},{"id":"Layer 3","remaining":"the Atiyah sequence (B3.2); remaining parts of induced connections such as the frame-bundle description of Levi-Civita (B3.3)","state":"partial"},{"id":"Layer 4","remaining":"closed-manifold integration-by-parts formula; connection-preserving maps over base diffeomorphisms (B4.2)","state":"partial"},{"id":"Layer 5","remaining":"reconstruction from smooth transport (B5.1); holonomy groups and the reduction theorem (B5.2)","state":"partial"},{"id":"Layer 6","remaining":"first Chern class via the exponential connecting map and circle-bundle classification by H2(M;Z); Chern-Weil, flat circle and torus bundles (B6.2-B6.6)","state":"partial"},{"id":"Layer 7","remaining":"the lens-space torsion test and p*Hopf holonomy computations; circle bundles and connections on the two-torus beyond flat trivial ones","state":"partial"}],"readme_sha":"fb13f623e2aff9874d01c11c86f35b96a01957eb45bd815ec569d76e932f65f2","roadmap":"SmoothBundlesConnections","to_sha":"02914fb202af6e52004f565026b67287c163bdb3"}-->
 # Status: SmoothBundlesConnections
 
-This file documents the status of the SmoothBundlesConnections roadmap up until `73bedd1` (2026-12-12T21:15:54Z). There may have been subsequent updates.
+This file documents the status of the SmoothBundlesConnections roadmap up until `02914fb` (2026-12-21T17:13:38Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Layer 1's quotient, classification and slice theorems are in place; only Ehresmann's fibration theorem is still missing there. Principal connections are much further along than the last snapshot recorded: existence, the affine structure, local potentials, gauge action, horizontal lifts and holonomy are all present. The Atiyah sequence, holonomy groups, flat classification, Chern–Weil theory for circle bundles and the lens-space acceptance test have not landed.
+**At a glance.** Layer 1 lacks only Ehresmann's fibration theorem, whose fibre transport is now in place, and an explicit G → G/K bundle statement. Principal connections, their gauge action and holonomy are well developed, and flat connections are classified by holonomy. The Atiyah sequence, holonomy groups, reconstruction from transport, the first Chern class of circle bundles and the lens-space test have not landed.
 
 ### Named results
 
-- **The slice theorem** — every point of a proper action of a finite-dimensional Lie group has a linear slice, whose tube G ×_K V maps diffeomorphically onto a neighbourhood of the orbit ([`exists_isLinearSlice_of_finiteDimensional`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/GroupAction/Slice/Linear.html#TauCeti.exists_isLinearSlice_of_finiteDimensional), [`exists_partialDiffeomorph_smul_of_eventually`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/GroupAction/Slice/Tube.html#TauCeti.BalancedProduct.exists_partialDiffeomorph_smul_of_eventually)).
-- **The quotient manifold theorem** — a smooth, free, proper action has a manifold orbit space of dimension dim M − dim G, with orbits forming a principal bundle ([`exists_orbitRelQuotient_isSubmersion`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/GroupAction/Quotient.html#ProperSMul.exists_orbitRelQuotient_isSubmersion)).
-- **The classification of principal bundles by nonabelian Čech H¹** — two bundles over one cover are isomorphic exactly when their cocycles have the same class ([`mk_coordChange_eq_mk_coordChange_iff_exists_equivariant`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/FiberBundle/Principal/Classification.html#TauCeti.NonabelianCechH1.mk_coordChange_eq_mk_coordChange_iff_exists_equivariant)).
-- **Existence and uniqueness of horizontal lifts** — for a connection form on a bundle whose group is modelled on a complete space, paths lift uniquely and horizontally through any initial point ([`existsUnique_isHorizontalMap`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/FiberBundle/Principal/Connection/Horizontal/Lift.html#TauCeti.PrincipalBundle.IsConnectionForm.existsUnique_isHorizontalMap)), and transport around a loop is multiplication by the [holonomy](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/FiberBundle/Principal/Connection/Holonomy.html#TauCeti.PrincipalBundle.holonomy).
-- **Chern's curvature integral for a Hermitian line** — over a closed oriented surface, curvature integrates to −2π times the sum of local degrees at a section's zeros ([`integralTopForm_lineCurvatureForm_eq_neg_two_pi_mul_sum_degree`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/VectorBundle/CovariantDerivative/Curvature/HermitianLine/Degree.html#CovariantDerivative.IsHermitianLine.integralTopForm_lineCurvatureForm_eq_neg_two_pi_mul_sum_degree)).
+- **The quotient manifold theorem**: a smooth, free, proper action has a manifold orbit space of dimension dim M − dim G, and the orbits form a principal bundle ([`exists_orbitRelQuotient_isSubmersion`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/GroupAction/Quotient.html#ProperSMul.exists_orbitRelQuotient_isSubmersion)). It rests on the slice theorem for proper actions ([`exists_isLinearSlice_of_finiteDimensional`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/GroupAction/Slice/Linear.html#TauCeti.exists_isLinearSlice_of_finiteDimensional)).
+- **The classification of principal bundles by nonabelian Čech H¹**: two bundles over one cover are isomorphic exactly when their cocycles have the same class ([`mk_coordChange_eq_mk_coordChange_iff_exists_equivariant`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/FiberBundle/Principal/Classification.html#TauCeti.NonabelianCechH1.mk_coordChange_eq_mk_coordChange_iff_exists_equivariant)).
+- **Flat connections and representations of π₁**: on a fixed bundle, a gauge class of flat connections is determined by the conjugacy class of its holonomy ([`flatModuliHolonomy_injective`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/FiberBundle/Principal/Connection/Holonomy/Gauge.html#TauCeti.PrincipalBundle.flatModuliHolonomy_injective)). Conversely, every homomorphism ρ : π₁ → G arises as the holonomy of the flat connection on the bundle built from ρ ([`holonomy_flatConnection`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/FiberBundle/Principal/Connection/Holonomy/Representation.html#MonoidHom.holonomy_flatConnection)).
+- **Fibre transport for proper submersions**: for a proper submersion onto a connected base, any fibre is carried onto any other by a diffeomorphism of the total space ([`exists_diffeomorph_image_preimage_singleton_eq`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Submersion/EhresmannConnection/Flow.html#Manifold.IsSubmersion.exists_diffeomorph_image_preimage_singleton_eq)).
+- **Chern's curvature integral for a Hermitian line**: over a closed oriented surface, the curvature integrates to −2π times the sum of the local degrees at the zeros of a section ([`integralTopForm_lineCurvatureForm_eq_neg_two_pi_mul_sum_degree`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/VectorBundle/CovariantDerivative/Curvature/HermitianLine/Degree.html#CovariantDerivative.IsHermitianLine.integralTopForm_lineCurvatureForm_eq_neg_two_pi_mul_sum_degree)).
 
 ### Notable definitions and infrastructure
 
-- **The affine space of connections.** Connection forms exist over σ-compact bases ([`exists_isConnectionForm`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/FiberBundle/Principal/Connection.html#TauCeti.PrincipalBundle.exists_isConnectionForm)) and form an affine space over tensorial one-forms ([`isConnectionForm_iff_isAdTensorialForm_sub`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/FiberBundle/Principal/Connection/Affine.html#TauCeti.PrincipalBundle.IsConnectionForm.isConnectionForm_iff_isAdTensorialForm_sub)). This is the setting for curvature change, gauge orbits and deformation cohomology.
-- **Induced covariant derivatives.** [`AssociatedBundle.covariantDerivative`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/VectorBundle/Associated/CovariantDerivative.html#TauCeti.AssociatedBundle.covariantDerivative) connects principal connections to Mathlib's vector-bundle covariant derivatives, with local expressions, parallel invariant sections and induced curvature.
-- **The Maurer–Cartan equation.** [`mextDeriv_leftMaurerCartanForm_apply`](https://taucetiproject.org/docs/TauCeti/Geometry/Lie/MaurerCartan/Equation.html#TauCeti.mextDeriv_leftMaurerCartanForm_apply) makes the trivial connection and pure-gauge potentials flat. B5's flat bundles will need this.
+- **The affine space of connections.** Connection forms exist over σ-compact bases ([`exists_isConnectionForm`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/FiberBundle/Principal/Connection.html#TauCeti.PrincipalBundle.exists_isConnectionForm)) and form an affine space over tensorial one-forms, the setting for gauge orbits and flat moduli.
+- **Horizontal lifts and holonomy.** For a structure group modelled on a complete space, paths lift uniquely and horizontally ([`existsUnique_isHorizontalMap`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/FiberBundle/Principal/Connection/Horizontal/Lift.html#TauCeti.PrincipalBundle.IsConnectionForm.existsUnique_isHorizontalMap)), and transport around a loop is multiplication by the [holonomy](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/FiberBundle/Principal/Connection/Holonomy.html#TauCeti.PrincipalBundle.holonomy). For flat connections, the total space with its leaf topology covers the base.
+- **The Hopf principal circle bundle.** The [Hopf bundle](https://taucetiproject.org/docs/TauCeti/Topology/ComplexProjectiveSpace/Hopf/Principal.html#TauCeti.ComplexProjectiveSpace.hopfPrincipalBundle) is smooth over ℂPⁿ, with explicit sections and transitions. It is the test object for B6.2 and the lens-space computation.
 
 ### Roadmap coverage
 
-**Layer 1 is partial**:
-
-- B1.0–B1.4 are done. B1.4 has the slice theorem, [invariant metrics for compact actions](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Riemannian/Invariant.html#TauCeti.exists_contMDiffRiemannianMetric_inner_mfderiv), and homogeneous spaces G/K as manifolds with [submersive projection](https://taucetiproject.org/docs/TauCeti/Geometry/Lie/Subgroup/Quotient.html#Subgroup.isSubmersion_quotientMk). I did not find a separate statement that G → G/K is a principal K-bundle.
-- B1.5 has Ehresmann connections but no path lifting for general Ehresmann connections and no fibration theorem.
-
-**Layer 2 is partial.** It has complexification, tensor and complex Hom bundles, Lᵖ sections, frame bundles, extension of structure group and ad(P). Density of smooth sections in L² was not found, and B2.3–B2.4 are unclear.
-
-**Layers 3–5 are partial:**
-
-- B3.1 is done, including local potentials that [glue uniquely](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/FiberBundle/Principal/LocalPotential.html#TauCeti.PrincipalBundle.existsUnique_isConnectionForm_mpullback_eq). B3.3 is substantially there. B3.2 is absent.
-- Most of B4.1 is in place, including [Bianchi](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/DifferentialForm/Gauge/Bianchi.html#TauCeti.gaugeCovariantExtDeriv_gaugeCurvature). Most of B4.2 is too: the gauge action on connections and curvature, and stabilizers.
-- B5.0 is done. B5.1 is absent. B5.2 has only the fact that a connection's [stabilizer centralizes its holonomy](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/FiberBundle/Principal/Connection/Holonomy.html#TauCeti.PrincipalBundle.IsConnectionForm.commute_holonomy_of_mem_gaugeStabilizer).
-
-**Layer 6 is partial:**
-
-- B6.0–B6.1 have good covers, [soft-sheaf acyclicity](https://taucetiproject.org/docs/TauCeti/Topology/Sheaves/Soft.html#TopCat.Sheaf.IsSoft.subsingleton_H_of_pos), the [kernel of the exponential sequence](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Sheaf/Smooth/Exponential.html#TauCeti.smoothSheafAddCommGroup.coeAddCircle_app_eq_zero_iff) and Čech acyclicity of smooth functions.
-- Circle bundles on a good cover are [classified by transition classes](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/SmoothGoodCover/CircleBundle.html#TauCeti.SmoothGoodCover.transitionClass_mk_coordChange_eq_iff_exists_equivariant).
-- B6.2–B6.6 have not landed as specified.
-
-**Layer 7 is partial.** Flat connections on the trivial circle bundle over the torus are classified up to gauge; the lens-space torsion test is absent.
+- **Layer 1 is partial.**
+  - B1.0–B1.4 are done, and the Hopf example is done.
+  - B1.5 has Ehresmann connections, their restrictions, horizontal lifts of vector fields and fibre transport over proper maps.
+  - The bundle charts and the fibre-bundle structure of Ehresmann's fibration theorem were not found.
+  - No separate statement that G → G/K is a principal K-bundle was found.
+- **Layer 2 is partial.**
+  - It has complexification, Hom bundles, Lᵖ sections, frame bundles and ad(P).
+  - The homeomorphism from orthonormal frames onto the isometric frames was not found, and neither was density of smooth sections in L².
+  - The state of B2.3 and B2.4 is unclear.
+- **Layers 3 and 4 are partial.**
+  - B3.1 is done and B3.3 is substantially there.
+  - B3.2, the Atiyah sequence, is absent.
+  - Most of B4.1 and B4.2 is present.
+- **Layer 5 is partial.**
+  - B5.0 is done.
+  - B5.2 now has the classification of flat connections by holonomy and stabilizers as centralizers.
+  - Holonomy groups and the reduction theorem were not found.
+  - B5.1 is absent.
+- **Layer 6 is partial.**
+  - B6.0–B6.1 have good covers, soft-sheaf acyclicity, the exponential sequence on stalks and the classification of circle bundles on a good cover by transition classes.
+  - B6.2's first Chern class via the exponential connecting map, and B6.3–B6.6, have not landed as specified.
+- **Layer 7 is partial.**
+  - Flat connections on the trivial circle bundle over the torus are classified up to gauge.
+  - The lens-space torsion test is absent.
 
 ## The frontier
 
-- **Ehresmann's fibration theorem (B1.5).** Horizontal lifts on maximal intervals for arbitrary Ehresmann connections, radial transport over coordinate balls, and the bundle charts for a proper surjective submersion.
-- **The Atiyah sequence (B3.2).** Build TP/G, its exact sequence with ad(P) and TM, and the bracket defect of a splitting given by curvature. Connections and curvature are all in place.
-- **Holonomy groups and flat connections (B5.2).** Based holonomy and its identities exist. What remains is the holonomy group, the reduction theorem, and the classification of flat connections by representations of π₁.
-- **The first Chern class (B6.2).** Define c₁ through the exponential connecting map. Then prove ⟨c₁(Hopf), [ℂP¹]⟩ = 1 and the classification of circle bundles by H²(M; ℤ). The transition-class classification on good covers is the nearest supplier.
-- **Reconstruction from transport (B5.1).** This is untouched, and Schreiber–Waldorf's dictionary needs B5.0's transport for smooth path families.
+- **Ehresmann's fibration theorem (B1.5).** What remains is local product charts over coordinate balls, built by radial transport, and the assembled `FiberBundle` structure with its total-space diffeomorphism.
+- **The first Chern class (B6.2).** This needs c₁ of a principal circle bundle defined through the exponential connecting map, the normalisation ⟨c₁(Hopf), [ℂP¹]⟩ = 1, and classification by H²(M; ℤ). The smooth Hopf bundle and its cocycle are now available.
+- **Holonomy groups and the reduction theorem (B5.2).** Flat classification is in place, but the holonomy group, the restricted holonomy group and the reduction to the holonomy bundle are not.
+- **The Atiyah sequence (B3.2).** What remains is TP/G, its exact sequence with ad(P) and TM, and the curvature as the bracket defect of a splitting.
+- **Reconstruction from transport (B5.1).** This is untouched.
