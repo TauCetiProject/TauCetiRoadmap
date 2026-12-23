@@ -188,7 +188,7 @@ Further specializations and compatibility requirements are as follows.
 
 ### 0.12 Q-Teichmuller lift
 
-Define the Q-Teichmüller lift. Transport `(a,0,…)` through the twisted Witt comparison to define `[a]_Q∈W_OE(A)`. Its ghosts are `Q_n(a)`, it satisfies `Q([a]_Q)=[Q(a)]_Q`, and every element has a unique `V_π` expansion `ΣV_π^n[a_n]_Q`. For perfect `𝔽_q`-algebra `A` the `π` expansion is unique and `[a]_Q=lim_n Q_n(â_n)`, for any lifts a`̂_n` of `a^(q^(−n))`. The map is not generally multiplicative.
+Define the Q-Teichmüller lift. There is a unique map `[−]_Q:A→W_OE(A)`, natural in the `O_E`-algebra `A`, whose ordinary ghost components are `w_n([a]_Q)=Q_n(a)`. It satisfies `Q([a]_Q)=[Q(a)]_Q`, and every element has a unique `V_π` expansion `ΣV_π^n[a_n]_Q`. For perfect `𝔽_q`-algebra `A` the `π` expansion is unique and `[a]_Q=lim_n Q_n(â_n)`, for any lifts a`̂_n` of `a^(q^(−n))`. The map is not generally multiplicative.
 
 Arbitrary `O_E`-algebra `A` for the ghosts and `V` expansion; perfect residue algebra for the `π` expansion and limit.
 
@@ -199,9 +199,12 @@ The interface must support the following operations and laws.
 - Natural lift `A→W_OE(A)`.
 - `w_n([a]_Q)=Q_n(a)`.
 - `Q([a]_Q)=[Q(a)]_Q`.
+- If `Q(0)=0`, then `[a]_Q` is the image of the twisted vector `(a,0,…)` under the comparison of [§0.11](#011-q-twisted-witt-vectors). The hypothesis is needed: `w_(n,Q)(a,0,…)=Q_n(a)+Σ_(1≤i≤n−1)π^i Q_(n−i)(0)`, so in general the twisted coordinates of `[a]_Q` are not `(a,0,…)`.
 - For perfect residue A, `[a]_Q=lim_n Q_n(â_n)`.
 
-Apply the twisted comparison to coordinate-zero representatives.
+Construct the universal vector over the torsion-free algebra `O_E[X]` by the ramified Dwork criterion: `Q_(n+1)(X)≡Q_n(X^q)` modulo `π^(n+1)`, by the congruence lemma of [§0.11](#011-q-twisted-witt-vectors). Specialise it to arbitrary `A`. Uniqueness is among natural maps, since the ghost map is not injective on algebras with `π`-torsion.
+
+When `Q(0)=0`, identify the lift with the transport of `(a,0,…)` by comparing ghosts over `O_E[X]`.
 
 Use universal ghosts for the `Q` identity and coordinate induction for the `V` expansion.
 
@@ -212,6 +215,7 @@ Use contraction modulo successive powers of `π` for the perfect-residue limit a
 - For `Q=X^q`, `[a]_Q=[a]`.
 - For `E=ℚ_p` and `Q=(1+X)^p−1`, `[a]_Q=[1+a]−1`.
 - At `p=2` and `a=b=1` in `𝔽₂`, `[1]_Q=−1`, so [ab]`_Q≠[a]_Q[b]_Q`.
+- For `Q=X^q+π`, `A=O_E` and `a=0`: `w_1([0]_Q)=π`, so `[0]_Q≠0`; and the transport of `(0,0,…)` has second ghost `Q_2(0)+π²`, not `Q_2(0)`.
 
 Further specializations and compatibility requirements are as follows.
 
@@ -219,7 +223,7 @@ Further specializations and compatibility requirements are as follows.
 
 ([FF (2017)](https://www.imo.universite-paris-saclay.fr/~fontaine/courbe.pdf) Proposition 1.2.7 and Exemple 1.2.8, printed pp. 57–58.)
 
-*Needs:* [§0.11](#011-q-twisted-witt-vectors); [supplier contract](#ramified-coefficient-inputs); [supplier contract](#ramified-coefficient-inputs).
+*Needs:* [§0.2](#02-ramified-dwork-criterion); [§0.11](#011-q-twisted-witt-vectors); [supplier contract](#ramified-coefficient-inputs); [supplier contract](#ramified-coefficient-inputs).
 
 ### 0.13 Weak coefficient topology
 

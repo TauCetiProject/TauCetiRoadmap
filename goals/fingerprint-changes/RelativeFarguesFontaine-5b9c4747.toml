@@ -1,0 +1,7 @@
+[[section]]
+key = "RelativeFarguesFontaine.0.12"
+from_fp = "ff85276508da"
+to_fp = "116a07890001"
+fp_rule = 1
+kind = "strengthened"
+note = "The lift was defined as the transport of the twisted vector (a,0,...), which has the required ghosts Q_n(a) only when Q(0)=0. It is now the unique natural map with ghost components Q_n(a); the transport description is a law under Q(0)=0; Needs gains 0.2."
