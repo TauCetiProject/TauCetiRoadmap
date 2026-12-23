@@ -887,7 +887,7 @@ Page numbers are those of the printed editions named here.
   Press, 2013. Used: Theorem 14.2, p. 380; Lemma 14.38 with its proof, p. 409.
 
 [CharacterSumsOverFiniteFields]: ../CharacterSumsOverFiniteFields/README.md
-[CombinatoricsOfWords]: ../CombinatoricsOfWords/README.md
+[CombinatoricsOfWords]: ../../Completed/CombinatoricsOfWords/README.md
 [PolynomialMethodInCombinatorics]: ../PolynomialMethodInCombinatorics/README.md
 [CrystallineCohomologyPartII]: ../CrystallineCohomologyPartII/README.md
 [ComputationalNumberTheory]: ../ComputationalNumberTheory/README.md

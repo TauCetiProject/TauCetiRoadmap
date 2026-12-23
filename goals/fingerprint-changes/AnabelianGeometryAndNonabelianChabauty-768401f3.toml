@@ -1,0 +1,15 @@
+[[roadmap]]
+roadmap = "AnabelianGeometryAndNonabelianChabauty"
+kind = "editorial"
+fp_rule = 1
+sections = 17
+digest = "feaa1a449d75678991ec36263ce49c9c58f7371ee8601d17f03c104e46d3001d"
+note = "Only the links to CombinatoricsOfWords §2.1 move to Completed/."
+
+[[section]]
+key = "PolynomialsOverFiniteFields.1989"
+from_fp = "6baf08ae5c22"
+to_fp = "9edda07e2e56"
+fp_rule = 1
+kind = "editorial"
+note = "Only the reference link to CombinatoricsOfWords moves to Completed/."
