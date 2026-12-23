@@ -61,10 +61,10 @@ develops, and the regular cell complexes stratified in FiniteStratifications.
   every interval `[x, z]` containing a chain `x ⋖ y ⋖ z` of covers has exactly four elements; for a
   graded poset these are the intervals of rank `2`. Thinness is always asked of `P̂`, and the
   intervals involving `0̂` and `1̂` count: thinness of `P̂` is not a condition on the intervals of `P`
-  alone. The unaugmented condition of Dorn–Douglas, Terminology 3.3.22, used in their
-  Proposition 3.3.19 and Lemma 3.3.23, is the internal thinness of §3.1, which needs the end-rank
-  conditions beside it: with the unaugmented condition alone that proposition fails for the
-  two-element chain, which is pure, shellable and vacuously thin but realizes to an interval.
+  alone. The unaugmented condition of Dorn–Douglas, Terminology 3.29, used in their Proposition 3.28
+  (p. 147) and Lemma 3.27, is the internal thinness of §3.1, which needs the end-rank conditions
+  beside it: with the unaugmented condition alone that proposition fails for the two-element chain,
+  which is pure, shellable and vacuously thin but realizes to an interval.
 - *Shellings* are of finite simplicial complexes; dimension of a face is its cardinality minus
   one, *facets* are maximal faces, *ridges* are faces of dimension `d − 1` in a complex pure of
   dimension `d` (Tau Ceti `PreAbstractSimplicialComplex.IsPure`).
@@ -159,12 +159,11 @@ Let `C` be a finite regular CW complex in a Hausdorff space `X`, with face poset
 there is a homeomorphism `h : |Δ(P)| ≃ₜ C` such that, for every cell `c`, `h` carries `|Δ(P_≤c)|`
 onto `closedCell c`, `|Δ(P_<c)|` onto `cellFrontier c`, and the points whose support has maximum `c`
 onto `openCell c` (`IsRegular.exists_homeomorph_realization_orderComplex`; Björner 1984, §3, as
-recorded in Dorn–Douglas, Proposition 1.3.15(3), for the fundamental poset, in the entrance order).
-Construct `h` by induction on dimension: a homeomorphism of `|Δ(P_<c)|` onto the sphere
-`cellFrontier c`, compatible with those already chosen on its closed cells, extends to the cone
-`|Δ(P_≤c)|`, which is the cone on `|Δ(P_<c)|` with apex `c`, by coning into the closed ball through
-`map c`. The choices are explicit: the homeomorphism depends on the characteristic maps and on the
-radial structure of the ball.
+recorded in Dorn–Douglas, Proposition 1.206(3), in the entrance order). Construct `h` by induction
+on dimension: a homeomorphism of `|Δ(P_<c)|` onto the sphere `cellFrontier c`, compatible with those
+already chosen on its closed cells, extends to the cone `|Δ(P_≤c)|`, which is the cone on
+`|Δ(P_<c)|` with apex `c`, by coning into the closed ball through `map c`. The choices are explicit:
+the homeomorphism depends on the characteristic maps and on the radial structure of the ball.
 
 Prove also: an isomorphism of face posets of two finite regular CW complexes induces a homeomorphism
 carrying each closed cell onto the corresponding closed cell
@@ -189,8 +188,8 @@ cover); GeometricTopology §11.1.
 ### 2.2 Recognition of face posets
 
 For a finite poset `P` prove that the following are equivalent (Björner 1984, Prop. 3.1;
-Dorn–Douglas, Definition 1.3.13 and Proposition 1.3.15(1)–(2), for the fundamental poset, in the
-entrance order); the equivalence of 1 and 2 is `nonempty_orderIso_cells_iff`:
+Dorn–Douglas, Definition 1.204 and Proposition 1.206(1)–(2), in the entrance order); the
+equivalence of 1 and 2 is `nonempty_orderIso_cells_iff`:
 
 1. `P` is isomorphic to the face poset of a finite regular CW complex in a Hausdorff space;
 2. for every `x ∈ P`, `|Δ(P_<x)|` is homeomorphic to a sphere (of dimension `−1` when `x` is
@@ -210,8 +209,8 @@ the closed ball with piecewise-linear inverse on the closed cell (`TauCeti.IsPLO
 combinatorial sphere with the boundary of a simplex and the PL coning of `TauCeti.IsPLOn.coneMap`.
 Conversely, for such a structure each `Δ(P_<x)` is PL homeomorphic (`PLHomeomorphic`) to the
 boundary of a simplex. This form is derived from these pinned inputs, not taken from a source; the
-corresponding condition on posets is the PL cellularity of Dorn–Douglas, Definition 1.3.18, which is
-stronger than 2 (their Remark 1.3.19).
+corresponding condition on posets is the PL cellularity of Dorn–Douglas, Definition 1.219, which is
+stronger than 2 (their Remark 1.220).
 
 *Needs:* §2.1; Tau Ceti `IsCombinatorialSphere`, `IsCombinatorialSphere.plHomeomorphic_standardSimplexBoundary`,
 `PLHomeomorphic`, `TauCeti.IsPLOn.coneMap`; GeometricTopology §§1.6, 11.1.
@@ -416,12 +415,10 @@ Prove:
   299–320, arXiv:math/9911256: stellar balls and spheres (Definition 3.1, p. 304), starring of
   stellar balls (Definition 3.3, p. 305, and Theorem 3.6, p. 307), Lemma 3.7 (p. 307), Newman's
   theorem (Theorem 3.8, p. 308) and Alexander's theorem (Theorem 3.9, p. 308).
-- C. Dorn and C. L. Douglas, *Framed combinatorial topology*, book version, cited by its
-  chapter.section.item numbering (arXiv:2112.14700 is an earlier version, numbered differently):
-  cellular posets and regular cell complexes (Definition 1.3.13, Proposition 1.3.15), PL cellular
-  posets (Definition 1.3.18, Remark 1.3.19), and thin shellable posets with the unaugmented
-  thinness condition (Proposition 3.3.19, Terminologies 3.3.20–3.3.22, and their use in
-  Lemma 3.3.23).
+- C. Dorn and C. L. Douglas, *Framed combinatorial topology*, arXiv:2112.14700v1: cellular posets
+  and regular cell complexes (Definition 1.204, Proposition 1.206), PL cellular posets
+  (Definition 1.219, Remark 1.220), and thin shellable posets with the unaugmented thinness
+  condition (Proposition 3.28 and Terminology 3.29, p. 147, and their use in Lemma 3.27).
 - M. L. Wachs, *Poset topology: tools and applications*, lecture notes, arXiv:math/0602226v2: links
   and joins of shellable complexes (Theorems 3.1.5 and 3.1.6), the Danaraj–Klee theorem
   (Theorem 3.1.11) and Björner's thin shellable posets (Theorem 3.1.12).
