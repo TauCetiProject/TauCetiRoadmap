@@ -35,7 +35,9 @@ what each lacks. None of them is statable, so the file declares nothing.
   field of characteristic `p > 0`, given availability, good pushes, vanishing on dilated families and
   the extraction statement, deformation data for a panel admit one exponent `A` such that, for every
   `n` prime to `p` at which the data are sufficient and every curve-zero relative class `α`, twisted
-  bundles of every charge of a carrier of `c_D·α` form a family compressed of degree `A`. Besides the
+  bundles of every charge of a carrier of `c_D·α` form a family compressed through modules of degree
+  `A`, and compressed of degree `A` in the sense of RankGapsOnThickCrossesPartII §15.2 when the total
+  space of the panel is smooth. Besides the
   carriers above, the statement needs paths, jets, dilated families, travels, deformation data and
   sufficiency (TwistedBundlesAndHermitianPencilsPartIII §§20.1–20.4 and 24.1–24.2), curve-zero
   classes (TwistedBundlesAndHermitianPencils §4.4), repertoires and approximability

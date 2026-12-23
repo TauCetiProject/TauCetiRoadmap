@@ -36,9 +36,9 @@ families, pushed forward by Frobenius. The headline theorems:
   statement on codes). Then some A ∈ ℕ has this property: for every n prime to p at which D is
   sufficient, every root datum z of order n on Spec k and every curve-zero α ∈ H²(U.X, D_U; ℤ/n),
   some g carrying c_D·α along z and twisted bundles G_0, …, G_(n−1) of one rank, G_i of charge g^i,
-  form a family compressed of degree A, their Frobenius pushes being read as modules on the
-  thickened curve; when U.X is smooth over k, the family is compressed of degree A in the sense of
-  RankGapsOnThickCrossesPartII.
+  form a family compressed through modules of degree A, their Frobenius pushes being read as modules
+  on the thickened curve; when U.X is smooth over k, the family is compressed of degree A in the
+  sense of RankGapsOnThickCrossesPartII.
 
 RankGapsOnThickCrosses supplies panels and the cochain model; RankGapsOnThickCrossesPartII the frames,
 hits and compressed families that the output reads off; RankTestsAndBlockApproximationPartII codes,
@@ -318,9 +318,9 @@ TwistedBundlesAndHermitianPencils §3.1 for smooth irreducible k-schemes.
 
 **Checks.**
 
-- *Finite type is a hypothesis.* The affine line with infinitely many origins over k is smooth and
-  integral over k but not quasi-compact, hence not noetherian; it is outside 0.4, and outside 0.7,
-  which asks X noetherian, so the route makes no claim about it.
+- *Outside the scope of 0.4 and 0.7.* The affine line with infinitely many origins over k is smooth
+  and integral over k but not quasi-compact, hence not noetherian; it is outside 0.4, and outside
+  0.7, which asks X noetherian, so the route makes no claim about it.
 
 Locator: OAI26lib, Gerbes/GenericClass.lean (br_zero_generic), stated under the class Fld.Generic of
 FinitelyGeneratedFields/Generic.lean, the injectivity at the generic point that
@@ -785,8 +785,7 @@ Locator: OAI26lib, JetCompression/CornerCodes/Local.lean, JetCompression/CornerC
 JetCompression/Nodes.lean.
 Status: definitions.
 
-*Needs:* RankTestsAndBlockApproximationPartII 3.1, RankTestsAndBlockApproximationPartII 3.2 and
-RankTestsAndBlockApproximationPartII 3.3.
+*Needs:* RankTestsAndBlockApproximationPartII §§3.1, 3.2 and 3.3.
 
 ### 4.2 Codes of exact sequences, iterated extensions, base change and sums
 
@@ -835,8 +834,8 @@ JetCompression/CornerCodes/Code.lean (Node.Change.hom, for (iii)), JetCompressio
 and JetCompression/Nodes.lean.
 Status: T1; proved in the collection's Lean development.
 
-*Needs:* §4.1; RankTestsAndBlockApproximationPartII 2.1, RankTestsAndBlockApproximationPartII 3.2
-and RankTestsAndBlockApproximationPartII 3.3; SchemeAndStackFoundations §§0.4 and 2.6; Mathlib
+*Needs:* §4.1; RankTestsAndBlockApproximationPartII §§2.1, 3.2 and 3.3;
+SchemeAndStackFoundations §§0.4 and 2.6; Mathlib
 `QuotSMulTop.map_first_exact_on_four_term_exact_of_isSMulRegular_last`; Tau Ceti
 `AlgebraicGeometry.Scheme.Hom.cohomologyPushforwardIsoOfIsAffineHom`.
 
@@ -879,7 +878,7 @@ The difference d(s − j) − q.c is one of naturals with d(s − j) > 12P ≥ q
 Locator: OAI26lib, JetCompression/PanelCode.lean (Supports).
 Status: definition.
 
-*Needs:* §§1.1 and 4.3; RankTestsAndBlockApproximationPartII 3.1.
+*Needs:* §§1.1 and 4.3; RankTestsAndBlockApproximationPartII §3.1.
 
 ### 5.2 Supports from a cost bound
 
@@ -910,7 +909,7 @@ Locator: OAI26lib, JetCompression/Support.lean, SurfaceFlags/Interpolate.lean (m
 SurfaceFlags/FitEuler.lean.
 Status: T1 given SchemeAndStackFoundations §3.9; proved in the collection's Lean development.
 
-*Needs:* §5.1; RankGapsOnThickCrosses §1.2; RankTestsAndBlockApproximationPartII 3.1;
+*Needs:* §5.1; RankGapsOnThickCrosses §1.2; RankTestsAndBlockApproximationPartII §3.1;
 SchemeAndStackFoundations §§2.6, 3.3 and 3.9.
 
 ### 5.3 The code of a good module is good
@@ -953,8 +952,8 @@ Locator: OAI26lib, JetCompression/PanelCode.lean, SurfaceFlags/Basis.lean (the m
 SurfaceFlags/Interpolate.lean.
 Status: T2 given the extraction statement; proved in the collection's Lean development.
 
-*Needs:* §§1.1, 4.2, 4.3 and 5.1; RankGapsOnThickCrosses §1.2; RankTestsAndBlockApproximationPartII
-2.1, RankTestsAndBlockApproximationPartII 3.2 and RankTestsAndBlockApproximationPartII 4.1;
+*Needs:* §§1.1, 4.2, 4.3 and 5.1; RankGapsOnThickCrosses §1.2;
+RankTestsAndBlockApproximationPartII §§2.1, 3.2 and 4.1;
 WeightedBlowUps §6.2; SchemeAndStackFoundations §§2.6 and 2.26; Mathlib
 `Submodule.le_of_le_smul_of_le_jacobson`.
 
@@ -966,7 +965,7 @@ rank r* if M ⊗ H^s is suitable and code_R(M) is good of rank r.
 Locator: OAI26lib, JetCompression/EndpointCode.lean.
 Status: definition.
 
-*Needs:* §§4.1 and 4.3; RankTestsAndBlockApproximationPartII 3.2.
+*Needs:* §§4.1 and 4.3; RankTestsAndBlockApproximationPartII §3.2.
 
 ### 6.2 Iterated extensions on jets
 
@@ -991,7 +990,7 @@ Locator: OAI26lib, JetCompression/EndpointCode.lean.
 Status: T1 given the extraction statement and the cited sections; proved in the collection's Lean
 development.
 
-*Needs:* §§1.2, 2.1, 3.1, 4.2, 4.3, 5.3 and 6.1; RankTestsAndBlockApproximationPartII 4.4.
+*Needs:* §§1.2, 2.1, 3.1, 4.2, 4.3, 5.3 and 6.1; RankTestsAndBlockApproximationPartII §4.4.
 
 ### 6.3 The repertoire of jet templates
 
@@ -1031,9 +1030,7 @@ Locator: OAI26lib, JetCompression/EndpointCode.lean.
 Status: T1 given the extraction statement and the cited sections; proved in the collection's Lean
 development.
 
-*Needs:* §§1.2, 2.1, 4.2 and 6.2; RankTestsAndBlockApproximationPartII 3.3,
-RankTestsAndBlockApproximationPartII 3.5, RankTestsAndBlockApproximationPartII 4.3,
-RankTestsAndBlockApproximationPartII 4.4 and RankTestsAndBlockApproximationPartII 6.5;
+*Needs:* §§1.2, 2.1, 4.2 and 6.2; RankTestsAndBlockApproximationPartII §§3.3, 3.5, 4.3, 4.4 and 6.5;
 RankTestsAndBlockApproximation §§1.1, 1.2 and 1.3.
 
 ### Examples
@@ -1044,21 +1041,18 @@ RankTestsAndBlockApproximation §§1.1, 1.2 and 1.3.
   of O_(C_(j,m)) is an iterated extension of j copies of the code of O_(D_m) (6.2).
 
 ### Dependencies
-4.1 uses RankTestsAndBlockApproximationPartII 3.1, RankTestsAndBlockApproximationPartII 3.2 and
-RankTestsAndBlockApproximationPartII 3.3. 4.2 uses §4.1, RankTestsAndBlockApproximationPartII 2.1,
-RankTestsAndBlockApproximationPartII 3.2 and RankTestsAndBlockApproximationPartII 3.3,
-SchemeAndStackFoundations §§0.4 and 2.6, Mathlib and Tau Ceti. 4.3 uses §4.1, RankGapsOnThickCrosses
-§§1.1 and 1.2 and TwistedBundlesAndHermitianPencilsPartIII §20.1. 5.1 uses §§1.1 and 4.3 and
-RankTestsAndBlockApproximationPartII 3.1. 5.2 uses §5.1, RankGapsOnThickCrosses §1.2,
-RankTestsAndBlockApproximationPartII 3.1 and SchemeAndStackFoundations §§2.6, 3.3 and 3.9. 5.3
+4.1 uses RankTestsAndBlockApproximationPartII §§3.1, 3.2 and 3.3. 4.2 uses §4.1,
+RankTestsAndBlockApproximationPartII §§2.1, 3.2 and 3.3, SchemeAndStackFoundations §§0.4 and 2.6,
+Mathlib and Tau Ceti. 4.3 uses §4.1, RankGapsOnThickCrosses §§1.1 and 1.2 and
+TwistedBundlesAndHermitianPencilsPartIII §20.1. 5.1 uses §§1.1 and 4.3 and
+RankTestsAndBlockApproximationPartII §3.1. 5.2 uses §5.1, RankGapsOnThickCrosses §1.2,
+RankTestsAndBlockApproximationPartII §3.1 and SchemeAndStackFoundations §§2.6, 3.3 and 3.9. 5.3
 uses §§1.1, 4.2, 4.3 and 5.1, RankGapsOnThickCrosses §1.2,
-RankTestsAndBlockApproximationPartII 2.1, RankTestsAndBlockApproximationPartII 3.2 and
-RankTestsAndBlockApproximationPartII 4.1,
-WeightedBlowUps §6.2 and SchemeAndStackFoundations §§2.6 and 2.26. 6.1 uses §§4.1 and 4.3. 6.2
-uses §§1.2, 2.1, 3.1, 4.2, 4.3, 5.3 and 6.1 and RankTestsAndBlockApproximationPartII 4.4. 6.3
-uses §§1.2, 2.1, 4.2 and 6.2, RankTestsAndBlockApproximationPartII 3.3,
-RankTestsAndBlockApproximationPartII 3.5, RankTestsAndBlockApproximationPartII 4.3,
-RankTestsAndBlockApproximationPartII 4.4 and RankTestsAndBlockApproximationPartII 6.5 and
+RankTestsAndBlockApproximationPartII §§2.1, 3.2 and 4.1, WeightedBlowUps §6.2 and
+SchemeAndStackFoundations §§2.6 and 2.26. 6.1 uses §§4.1 and 4.3 and
+RankTestsAndBlockApproximationPartII §3.2. 6.2 uses §§1.2, 2.1, 3.1, 4.2, 4.3, 5.3 and 6.1 and
+RankTestsAndBlockApproximationPartII §4.4. 6.3 uses §§1.2, 2.1, 4.2 and 6.2,
+RankTestsAndBlockApproximationPartII §§3.3, 3.5, 4.3, 4.4 and 6.5 and
 RankTestsAndBlockApproximation §§1.1–1.3.
 ## Layer 3: carriers, interpolation and synthesis
 
@@ -1107,8 +1101,9 @@ unused.
   X-schemes by products and direct limits, and (g^m − 1)^(p^e) = g^(p^e·m) − 1 = 0. So on reduced
   schemes 7.2 concerns classes of order prime to p, through 0.5(i).
 - *The rank can exceed 1.* On X = Spec ℝ, a g whose class is that of the quaternions has no twisted
-  line of charge g (0.2(a)), so r = 1 fails; r = 2 works, the quaternion algebra being split by ℂ
-  with V(A) of rank 2, and the possible r are the even numbers.
+  line of charge g (0.2(a)), so r = 1 fails; r = 2 works, the quaternion algebra, split by ℂ, giving
+  a twisted sheaf of rank 2 on 𝒢_g and so a twisted bundle of index [2] and charge g (0.5(ii)), and
+  the possible r are the even numbers.
 
 Locator: OAI26lib, GabberTheorem/Statement.lean (Gabber); an instance at
 GabberTheorem/TwistedVectorBundles.lean, which takes the étale base-change package of
@@ -1264,7 +1259,7 @@ JetCompression/SheafCodes/Signal.lean.
 Status: definitions.
 
 *Needs:* §§3.2, 4.3 and 8.1; TwistedBundlesAndHermitianPencilsPartIII §§20.2, 20.3 and 20.4;
-RankTestsAndBlockApproximationPartII 3.1.
+RankTestsAndBlockApproximationPartII §3.1.
 
 ### 8.3 Interpolation along the base
 
@@ -1313,8 +1308,7 @@ Locator: OAI26lib, JetCompression/SheafCodes/Interpolate.lean, JetCompression/Sh
 and JetCompression/SheafCodes/Tube.lean.
 Status: T2, (ii) given the extraction statement; proved in the collection's Lean development.
 
-*Needs:* §§4.2, 4.3, 6.1, 8.1 and 8.2; RankTestsAndBlockApproximationPartII 3.4,
-RankTestsAndBlockApproximationPartII 3.5 and RankTestsAndBlockApproximationPartII 4.3;
+*Needs:* §§4.2, 4.3, 6.1, 8.1 and 8.2; RankTestsAndBlockApproximationPartII §§3.4, 3.5 and 4.3;
 RankTestsAndBlockApproximation §§1.2 and 1.3; SchemeAndStackFoundations §§2.6 and 2.26.
 
 ### 8.4 Readiness after large Frobenius
@@ -1359,20 +1353,22 @@ JetCompression/Synthesis.lean (Stable, stable).
 Status: T1 given the extraction statement and the cited sections; proved in the collection's Lean
 development.
 
-*Needs:* §§3.1, 5.3, 6.2, 7.1 and 8.1; RankTestsAndBlockApproximationPartII 4.4.
+*Needs:* §§3.1, 5.3, 6.2, 7.1 and 8.1; RankTestsAndBlockApproximationPartII §4.4.
 
 ### 9.2 Covering of slices
 
-In the situation of 9.1, suppose moreover that G has charge g with g^n = 1, n prime to p, and that
-jet templates on C_(j,m) of R sample at n the pullback of g to V.X. Prove: for all large e with
-p^e ≡ 1 mod n, the templates cover slice_(E,j)(pushed_L(G, e)) with multiplicity r·p^(3e).
+Let k have characteristic p > 0; let L be a dilated family of degree d over k, q a setup with
+m = q.m, E an evaluation of L at a path R of a panel V, j ≥ 1, and G a calm twisted bundle of index
+[r], r ≥ 1, on L.X with charge g, g^n = 1 for some n prime to p. Suppose that jet templates on
+C_(j,m) of R sample at n the pullback of g to V.X. Prove: for all large e with p^e ≡ 1 mod n, the
+templates cover slice_(E,j)(pushed_L(G, e)) with multiplicity r·p^(3e).
 
-Route (T1). Sampling applied to G_V, with g′ and G′ the pullbacks of g and G to the jet X_(j p^e),
-which restrict to the pullbacks to V.X, ι_j extending the fibre map. G′ has neutral restriction to
-C_(j p^e, m p^e), as sampling asks: G is calm, so its restriction to the D_(m p^e) of L is neutral,
-ι_(j p^e) maps C_(j p^e, m p^e) into that D_(m p^e), and the pullback of a neutral bundle is neutral,
-with module the pullback of its module (RankGapsOnThickCrosses §2.3). Then 8.1, covering being kept by
-isomorphism.
+Route (T1). Sampling applied to the pullback G_V of G to V.X, with g′ and G′ the pullbacks of g and
+G to the jet X_(j p^e), which restrict to the pullbacks to V.X, ι_j extending the fibre map. G′ has
+neutral restriction to C_(j p^e, m p^e), as sampling asks: G is calm, so its restriction to the
+D_(m p^e) of L is neutral, ι_(j p^e) maps C_(j p^e, m p^e) into that D_(m p^e), and the pullback of
+a neutral bundle is neutral, with module the pullback of its module (RankGapsOnThickCrosses §2.3).
+Then 8.1, covering being kept by isomorphism.
 
 Locator: OAI26lib, JetCompression/Synthesis.lean.
 Status: T1; proved in the collection's Lean development.
@@ -1422,7 +1418,7 @@ Status: T1 given the extraction statement and the cited sections; proved in the 
 development.
 
 *Needs:* §§3.1, 3.2, 5.3, 6.3, 7.1, 7.3, 8.3, 8.4, 9.1, 9.2 and 9.3;
-RankTestsAndBlockApproximationPartII 3.5 and RankTestsAndBlockApproximationPartII 6.5.
+RankTestsAndBlockApproximationPartII §§3.5 and 6.5.
 
 ### 9.5 Synthesis
 
@@ -1470,17 +1466,15 @@ AlgebraicModuliForArithmeticGeometry §4.3 and
 RankGapsOnThickCrosses §2.3. 8.1 uses §§4.3 and 7.1, TwistedBundlesAndHermitianPencilsPartIII
 §§20.1, 20.2 and 20.3 and the section of SchemeAndStackFoundations Layer 0 on Frobenius. 8.2 uses
 §§3.2, 4.3 and 8.1, TwistedBundlesAndHermitianPencilsPartIII §§20.2, 20.3 and 20.4 and
-RankTestsAndBlockApproximationPartII 3.1. 8.3 uses §§4.2, 4.3, 6.1, 8.1 and 8.2,
-RankTestsAndBlockApproximationPartII 3.4, RankTestsAndBlockApproximationPartII 3.5 and
-RankTestsAndBlockApproximationPartII 4.3, RankTestsAndBlockApproximation §§1.2 and 1.3,
+RankTestsAndBlockApproximationPartII §3.1. 8.3 uses §§4.2, 4.3, 6.1, 8.1 and 8.2,
+RankTestsAndBlockApproximationPartII §§3.4, 3.5 and 4.3, RankTestsAndBlockApproximation §§1.2 and 1.3,
 SchemeAndStackFoundations §§2.6 and 2.26. 8.4 uses §§3.2 and 8.2,
 TwistedBundlesAndHermitianPencilsPartIII §20.4 and SchemeAndStackFoundations §3.3. 9.1 uses §§3.1,
-5.3, 6.2, 7.1 and 8.1 and RankTestsAndBlockApproximationPartII 4.4. 9.2 uses §§2.3 and 8.1,
+5.3, 6.2, 7.1 and 8.1 and RankTestsAndBlockApproximationPartII §4.4. 9.2 uses §§2.3 and 8.1,
 TwistedBundlesAndHermitianPencilsPartIII §20.3 and RankGapsOnThickCrosses §2.3. 9.3 uses §§4.2 and
 4.3, TwistedBundlesAndHermitianPencilsPartIII §24.1, SchemeAndStackFoundations §0.29 and
 RankGapsOnThickCrosses §1.2. 9.4 uses §§3.1, 3.2, 5.3, 6.3, 7.1, 7.3, 8.3, 8.4 and 9.1–9.3 and
-RankTestsAndBlockApproximationPartII 3.5 and RankTestsAndBlockApproximationPartII 6.5. 9.5 uses
-§§2.4, 5.2, 6.3, 7.3 and 9.4.
+RankTestsAndBlockApproximationPartII §§3.5 and 6.5. 9.5 uses §§2.4, 5.2, 6.3, 7.3 and 9.4.
 ## Layer 4: output and compression
 
 An extracted tuple of a good code of a Frobenius push is read back, after a last Frobenius, as
@@ -1511,7 +1505,7 @@ read(germ of lift(v)) = ev(v).
 Locator: OAI26lib, JetCompression/Channel.lean.
 Status: definitions.
 
-*Needs:* RankTestsAndBlockApproximationPartII 2.1 and RankTestsAndBlockApproximationPartII 3.2;
+*Needs:* RankTestsAndBlockApproximationPartII §§2.1 and 3.2;
 RankGapsOnThickCrosses §1.2.
 
 ### 10.2 Section transitions
@@ -1575,7 +1569,7 @@ Locator: OAI26lib, JetCompression/Reify.lean, JetCompression/Coordinates.lean an
 JetCompression/Channel.lean.
 Status: (i) T1; (ii), (iii) T2; proved in the collection's Lean development.
 
-*Needs:* §§4.3, 7.1, 10.1 and 10.2; RankTestsAndBlockApproximationPartII 3.4;
+*Needs:* §§4.3, 7.1, 10.1 and 10.2; RankTestsAndBlockApproximationPartII §3.4;
 RankTestsAndBlockApproximation §1.1; RankGapsOnThickCrosses §2.3; RankGapsOnThickCrossesPartII
 §15.2; SchemeAndStackFoundations Layer 0 (its section on Frobenius on line bundles, thickenings and
 fibres); Tau Ceti `AlgebraicGeometry.Scheme.Hom.pushforwardTensorPullbackIso`; Mathlib
@@ -1621,7 +1615,7 @@ Locator: OAI26lib, JetCompression/Output.lean (Panel.output) and JetCompression/
 (HitsCarrier, Compressed).
 Status: definitions, and T1 given the cited sections; proved in the collection's Lean development.
 
-*Needs:* §§7.1 and 10.3; RankTestsAndBlockApproximationPartII 3.5; RankTestsAndBlockApproximation
+*Needs:* §§7.1 and 10.3; RankTestsAndBlockApproximationPartII §3.5; RankTestsAndBlockApproximation
 §§1.1 and 1.3; RankGapsOnThickCrossesPartII §15.2; RankGapsOnThickCrosses §2.3.
 
 ### 10.5 Hits on smooth panels
@@ -1683,7 +1677,7 @@ Locator: OAI26lib, JetCompression/Proof.lean (Request, Request.size, Request.tar
 Request.exists_pow, Request.polynomial).
 Status: T1; proved in the collection's Lean development.
 
-*Needs:* §9.5; RankTestsAndBlockApproximationPartII 3.1; Mathlib `Nat.log`,
+*Needs:* §9.5; RankTestsAndBlockApproximationPartII §3.1; Mathlib `Nat.log`,
 `Nat.lt_pow_succ_log_self`, `Nat.pow_log_le_self`.
 
 ### 12.1 The compression statement
@@ -1764,7 +1758,7 @@ Status: T1 given the four named statements and the cited sections, proved in the
 development; the clause for U.X smooth T1 given 10.5.
 
 *Needs:* §§2.4, 3.1, 3.2, 7.3, 9.5, 10.4, 10.5 and 11.1; RankGapsOnThickCrossesPartII §15.2;
-TwistedBundlesAndHermitianPencilsPartIII §24.1; RankTestsAndBlockApproximationPartII 6.4;
+TwistedBundlesAndHermitianPencilsPartIII §24.1; RankTestsAndBlockApproximationPartII §6.4;
 Mathlib `iterateFrobeniusEquiv`.
 
 ### Examples
@@ -1775,19 +1769,19 @@ Mathlib `iterateFrobeniusEquiv`.
   code on D_m as a corner on D_h modulo t^l (10.3(iii)).
 
 ### Dependencies
-10.1 uses RankTestsAndBlockApproximationPartII 2.1 and RankTestsAndBlockApproximationPartII 3.2 and
+10.1 uses RankTestsAndBlockApproximationPartII §§2.1 and 3.2 and
 RankGapsOnThickCrosses §1.2. 10.2 uses RankGapsOnThickCrosses §1.2 and RankGapsOnThickCrossesPartII
-§15.2. 10.3 uses §§4.3, 7.1, 10.1 and 10.2, RankTestsAndBlockApproximationPartII 3.4,
+§15.2. 10.3 uses §§4.3, 7.1, 10.1 and 10.2, RankTestsAndBlockApproximationPartII §3.4,
 RankTestsAndBlockApproximation §1.1, RankGapsOnThickCrosses §2.3, RankGapsOnThickCrossesPartII
 §15.2, the section of SchemeAndStackFoundations Layer 0 on Frobenius, Tau Ceti and Mathlib. 10.4
-uses §§7.1 and 10.3, RankTestsAndBlockApproximationPartII 3.5, RankTestsAndBlockApproximation §§1.1
+uses §§7.1 and 10.3, RankTestsAndBlockApproximationPartII §3.5, RankTestsAndBlockApproximation §§1.1
 and 1.3, RankGapsOnThickCrossesPartII §15.2 and RankGapsOnThickCrosses §2.3. 10.5 uses §§7.1 and
 10.4, RankGapsOnThickCrossesPartII §§15.1 and 15.2 and RankGapsOnThickCrosses §2.3. 11.1 uses §9.5
-and RankTestsAndBlockApproximationPartII 3.1. 12.1 uses §§0.3, 2.4, 3.1, 3.2, 7.3, 7.4, 10.4, 10.5
+and RankTestsAndBlockApproximationPartII §3.1. 12.1 uses §§0.3, 2.4, 3.1, 3.2, 7.3, 7.4, 10.4, 10.5
 and 12.2, RankGapsOnThickCrossesPartII §15.2, TwistedBundlesAndHermitianPencilsPartIII §§24.1
 and 24.2 and TwistedBundlesAndHermitianPencils §4.4. 12.2 uses §§2.4, 3.1, 3.2, 7.3, 9.5, 10.4,
 10.5 and 11.1, RankGapsOnThickCrossesPartII §15.2, TwistedBundlesAndHermitianPencilsPartIII §24.1
-and RankTestsAndBlockApproximationPartII 6.4.
+and RankTestsAndBlockApproximationPartII §6.4.
 ## Downstream consumers
 
 - TwistedBundlesAndHermitianPencils, Part V, a planned continuation of this series, is to prove the
@@ -1886,7 +1880,8 @@ them with that roadmap's notions on smooth panels.
 *The formal library's route for the common rank.* OAI26lib proves 7.2 by its own route
 (GabberTheorem): a finite set lies in an affine open; over a finite free extension a cochain gerbe is
 Zariski-locally a curvature; on an affine scheme a neutral bundle with free n-th tensor power has a free
-positive direct sum, through K-theory (the content of HeightsRationalPointsAndObstructions §2.6b);
+positive direct sum, by a convolution argument on cyclic families of tensor powers
+(HeightsRationalPointsAndObstructions §2.6b proves the same through K-theory);
 bundles near finite sets are glued point by point and pushed down (§2.6c there), and an induction on
 codimension with sections of an ample power glues kernels (§2.6d there, over an infinite field). The
 route of 7.5 goes through the Brauer comparison of PurityForFlatCohomology §7.10 instead, which holds
