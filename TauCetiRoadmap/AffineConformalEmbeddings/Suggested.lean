@@ -66,7 +66,11 @@ def currentState (a : K) (x : L) : VacuumModule Φ hΦ hΦs a :=
   envelopingAction Φ hΦ hΦs a (HahnSeries.single (-1) 1 ⊗ₜ x) (vacuum Φ hΦ hΦs a)
 
 /-- §2.2: a Lie algebra map that multiplies the invariant form by `d` induces a unique map from the
-universal affine vertex algebra at level `d * k` to the one at level `k`. -/
+universal affine vertex algebra at level `d * k` to the one at level `k`. The vacuum module with
+form `Φ` and central value `a` has `x₍₁₎ y₍₋₁₎|0⟩ = -a Φ(x, y) |0⟩`
+(`TauCeti.CurrentAlgebra.ncoeff_one_currentField_ncoeff_currentField_vacuum`), so the README's
+level `k` for the basic form `(-,-)` is the central value `k` for `Φ = -(-,-)`. The hypothesis `hj`
+is unchanged when both forms change sign, so the statement covers either convention. -/
 theorem existsUnique_vacuumHom (j : H →ₗ⁅K⁆ L) (d k : K)
     (hj : ∀ x y, Φ (j x) (j y) = d * Ψ x y) :
     ∃! f : (vacuumFormalVertexAxioms Ψ hΨ hΨs (d * k)).Hom (vacuumFormalVertexAxioms Φ hΦ hΦs k),
