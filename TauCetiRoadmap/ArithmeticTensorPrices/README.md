@@ -631,7 +631,7 @@ soft_w on two entries; diagonal tensors and diagonal matrices as block families;
 
 ### Dependencies
 
-8.1 uses Mathlib's `WithBot` and real logarithms, and the Tau Ceti soft maximum with its two bounds and the shift identity. 8.2 uses SpectralPointsOfPlacedTensors 1.3. 8.3 uses 8.2 and the Tau Ceti valuation subring of a nonarchimedean absolute value. 8.4 uses 8.1–8.3 and AsymptoticSpectra 3.2. 8.5 uses 8.4 and SpectralPointsOfPlacedTensors 8.1.
+8.1 uses Mathlib's `WithBot` and real logarithms, and the Tau Ceti soft maximum with its two bounds and the shift identity. 8.2 uses SpectralPointsOfPlacedTensors 1.3. 8.3 uses 8.2 and the Tau Ceti valuation subring of a nonarchimedean absolute value. 8.4 uses 8.1–8.3 and AsymptoticSpectra 3.2. 8.5 uses 8.4 and SpectralPointsOfPlacedTensors 8.1. 8.6 uses 8.1, and Mathlib's Hölder inequality and the case of equality in Young's inequality.
 
 ## Layer 9: Laws of local prices
 
@@ -906,6 +906,8 @@ The scalar 30 over ℚ; diag(1, 3) at v = 3, with its cut sample; identity matri
 ## Downstream consumers
 
 ArithmeticTensorPricesPartII continues this roadmap: it uses every layer, geometric prices on ℝ² and the predicates of Layer 11 at their natural rates.
+
+ArithmeticTensorProductFormulaPartIX uses 2.2, 8.1–8.4, 8.6, 9.1 and 9.2: its 4.1 reads the local prices of 8.4 with the laws of 9.1 and 9.2, its 6.2 the weights of 2.2, and its strip for one price, 5.3, the Hölder inequality of 8.6.
 
 Existing roadmaps could cite results here:
 
