@@ -39,8 +39,8 @@ field need a second source:
 
 - (meaning of `B(F,G)`, §6.3) `B(F,G)` classifies the exact tensor functors `Rep(G) → Isoc_F`. Over
   a nonarchimedean local field of characteristic zero this is Kottwitz's theorem on isocrystals with
-  `G`-structure; over a global field it is Iakovenko's Proposition 6.1. Without it the category `Isoc_F` and the set
-  `B(F,G)` have no stated relation for general `G`;
+  `G`-structure; over a global field it is Iakovenko's Proposition 6.1. Without it the category
+  `Isoc_F` and the set `B(F,G)` have no stated relation for general `G`;
 - (local-global principle, §6.4) the limit gerb is determined by its localizations. It is one of the
   main steps in the comparison with isoshtukas (Iakovenko 2022, p. 4);
 - (fibre functors, §6.5) `Isoc_F` is defined by a gerb and comes with no fibre functor over `F`. The
