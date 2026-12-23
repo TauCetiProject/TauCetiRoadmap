@@ -88,6 +88,25 @@ The purpose of this layer is to define vertex expansion and bipartite vertex exp
 - Define vertex expansion, as in Ref [2, Def 4.1], in terms of the growth of outgoing neighbourhoods of sufficiently small vertex subsets. Note that Ref [2, Def 4.1] has a minor error the orientation is reversed relative to [2].
 - Define bipartite vertex expansion as in [3, Def 27]
 
+### 2.1 Unique neighbours and peeling
+
+A *left-regular bipartite multigraph* with left vertices [n], right vertices [m] and left degree r is a map E : [n] × [r] → [m]: the edge (i, ℓ) goes from the left vertex i to the right vertex E(i, ℓ), and parallel edges are allowed. It is the multidigraph of Layer 1 on [n] ⊔ [m] with one edge from i to E(i, ℓ) for each pair (i, ℓ); m may differ from n. For S ⊆ [n], N(S) = E(S × [r]) is the set of distinct out-neighbours of S (`leftNeighbours`). The multigraph has *expansion A up to size K*, for K ∈ ℕ and a real number A (`IsLeftExpander`), if |N(S)| ≥ A·|S| for every S ⊆ [n] with |S| ≤ K. When m = n this is the bipartite vertex expansion of this layer: the multidigraph of E on [n] ⊔ [n], with left part [n], is a bipartite vertex expander with the parameters K and A if and only if E has expansion A up to size K. That definition asks for two parts of equal size, so the expansion is defined here for every m.
+
+For S ⊆ [n], a right vertex is a *unique neighbour* of S if exactly one edge of S × [r] ends at it, and S′ (`nonuniqueCore`) is the set of vertices of S none of whose edges ends at a unique neighbour of S. Put S_0 = S and S_(j+1) = (S_j)′.
+
+- (1) For every S, |N(S)| + |N(S′)| ≤ r·|S|. If the multigraph has expansion A up to size K and |S| ≤ K, then A·|S′| ≤ (r − A)·|S| (`card_nonuniqueCore_le`).
+- (2) *Peeling.* If the multigraph has expansion A up to size K with A > 0 and A ≥ 2r/3, and |S| ≤ K, then S_j = ∅ for j = ⌊log₂|S|⌋ + 1 (`iterate_nonuniqueCore_eq_empty`). For any S with S_J = ∅ for some J, choose for every j and every vertex of S_j ∖ S_(j+1) one of its edges ending at a unique neighbour of S_j; then distinct vertices of S have chosen edges with distinct right ends (`injOn_of_peel`). So the chosen edges form a matching that saturates S.
+
+Route. (1) Every right vertex of N(S) receives at least one edge of S × [r], and every right vertex of N(S′) at least two: one from S′, and it is not a unique neighbour of S. As N(S′) ⊆ N(S), the r·|S| edges of S × [r] number at least |N(S)| + |N(S′)|. Under expansion |N(S)| ≥ A·|S| and, as S′ ⊆ S, |N(S′)| ≥ A·|S′|; add the two. (2) For A > 0 and A ≥ 2r/3, (r − A)/A ≤ 1/2, and every S_j lies in S, so |S_j| ≤ 2^(−j)·|S| < 1 at j = ⌊log₂|S|⌋ + 1. The sets S_j decrease, so every vertex of S lies in exactly one difference S_j ∖ S_(j+1). A chosen edge of round j ends at a right vertex that receives exactly one edge of S_j × [r], namely itself; a chosen edge of a round j′ ≥ j starts in S_(j′) ⊆ S_j, so it ends elsewhere unless it is that edge.
+
+*Needs:* Layer 1 (multidigraphs and outgoing neighbourhoods) and the bipartite vertex expansion of this layer.
+
+Checks.
+
+- For r = 2, A = 1 and S = {i} with both edges at one right vertex y: N(S) = {y}, y is no unique neighbour, S′ = S, and |N(S)| + |N(S′)| = 2 = r·|S|, so the bound of (1) is attained.
+- Distinct out-neighbours, at m = n: for n = m = 2, r = 1 and E(0, 0) = E(1, 0) = 0, E has expansion 1 up to size 1, and the multidigraph of E with left part [2] is a bipartite vertex expander with K = 1 and A = 1 (every one-element set has one out-neighbour). With K = 2 both fail: the left part sends two edges but has the single out-neighbour 0, fewer than A·2 = 2. A count of out-neighbours with multiplicity, the multiset neighbourhood of Layer 1, would accept it.
+- Peeling can stall at A = r/2: with r = 2 and two left vertices whose edges both go to the same two right vertices, the expansion with A = 1 holds up to size 2, every right vertex receives two edges, and S′ = S, so the sets S_j never shrink.
+
 ## Layer 3: Random regular graphs are good expanders
 
 The purpose of this layer is to establish the existence of good expanders through probabilistic constructions.
@@ -190,6 +209,19 @@ Suggested.lean provides `pairingGraph`, `allPairings`, `goodPairings` and the he
 If a different model is preferred (for example a union of random matchings), a transfer lemma between the models must be proved or the choice justified, since the statement is sensitive to the treatment of loops and parallel edges.
 
 This result is a distinct milestone from the bipartite construction in Section 3.1.
+
+### 3.3 Unbalanced random bipartite expanders
+
+Let n, m, K ≥ 1 and r ≥ 2 be integers with K ≤ n, and A a real number with 1 ≤ A < r − 1, such that e^(1+A)·A^(r−A)·n·K^(r−A−1) ≤ m^(r−A)/3. The sample space is the set of tuples M : [r] → ([n] → [m]) with the uniform distribution, as in 3.1 with the right part enlarged to [m]; the multigraph of M is the left-regular bipartite multigraph E(i, ℓ) = M(ℓ)(i) of 2.1, and probabilities are proportions of tuples, not of distinct multigraphs. Then at least half of the tuples give a multigraph with expansion A up to size K in the sense of 2.1, and in particular one does (`unbalanced_bipartite_expanders_exist`).
+
+Route. First AK < m, as (AK)^(r−A) ≤ A^(r−A)·n·K^(r−A−1) < m^(r−A). If some S with 1 ≤ |S| = s ≤ K has |N(S)| < A·s, then |N(S)| ≤ t = ⌈As⌉ − 1, so the r·s edges of S × [r] end inside some set T of t right vertices, and t < As ≤ AK < m. For fixed S and T this happens for a proportion (t/m)^(rs) ≤ (As/m)^(rs) of the tuples (none when t = 0), the r·s values M(ℓ)(i) being independent and uniform on [m]. With C(n, s) ≤ (en/s)^s and C(m, t) ≤ (em/t)^t ≤ (em/(As))^(As) (the function t ↦ (em/t)^t increases for 0 < t ≤ m), the union bound over s, S and T gives at most Σ_(1≤s≤K) [e^(1+A)·A^(r−A)·n·s^(r−A−1)/m^(r−A)]^s ≤ Σ_(s≥1) 3^(−s) = 1/2, using s ≤ K and r − A − 1 > 0.
+
+*Needs:* 2.1; 3.1; Mathlib `Nat.choose_le_pow_div`, `Real.exp`.
+
+Checks.
+
+- For n = K = 1, m = 16, r = 4 and A = 2 the hypothesis reads 4e³ ≈ 80.3 ≤ 256/3 ≈ 85.3, and the union bound gives 80.3/256 ≈ 0.314; the true proportion of failures, all four edges at one right vertex, is 16/16^4 = 2^(−12).
+- The statement of 3.1 (m = n, K = n/(e³r⁴), A = r − 2, proportion 2/3) is not a case of this section: at m = n and A = r − 2 the hypothesis here asks K ≤ n/(3e^(r−1)·(r − 2)²), which is smaller than n/(e³r⁴) for large r. Both sections stand.
 
 ## Scope and ownership
 
