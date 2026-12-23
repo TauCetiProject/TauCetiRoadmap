@@ -52,9 +52,10 @@ theorem etaTransformation (γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) :
 
 /-! ## Layer 2: integral Hecke polynomiality -/
 
-/-- The integral p-local Hecke ring in every positive rank is the polynomial ring on its
-standard diagonal prime cosets (Shimura, Theorem 3.20). -/
-theorem integralHeckePolynomiality (n : ℕ) [NeZero n] (p : ℕ) (hp : p.Prime) :
+/-- The integral p-local Hecke ring in every rank is the polynomial ring on its standard
+diagonal prime cosets (Shimura, Theorem 3.20, in positive rank; in rank zero both rings are
+ℤ). -/
+theorem integralHeckePolynomiality (n : ℕ) (p : ℕ) (hp : p.Prime) :
     Function.Bijective (HeckeRing.GLn.evalHomLocal n p) := by
   sorry
 

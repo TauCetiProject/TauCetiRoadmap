@@ -347,11 +347,12 @@ The native order and norm APIs precede the dictionary; compact-surface cohomolog
 
 ## Layer 2: integral Hecke polynomiality and local comparison
 
-### 2.1 Polynomiality in arbitrary positive rank
+### 2.1 Polynomiality in arbitrary rank
 
-For every n≥1 and prime p, prove `integralHeckePolynomiality`: the native evaluation map
-`HeckeRing.GLn.evalHomLocal n p` from ℤ[X₁,…,Xₙ] to the p-local integral Hecke ring is bijective
-(Shimura, Theorem 3.20). Its variables map to the diagonal cosets with respectively one,
+For every n≥0 and prime p, prove `integralHeckePolynomiality`: the native evaluation map
+`HeckeRing.GLn.evalHomLocal n p` from ℤ[X₁,…,Xₙ] to the p-local integral Hecke ring is bijective.
+For n≥1 this is Shimura, Theorem 3.20; in rank zero there are no variables and both rings are ℤ.
+Its variables map to the diagonal cosets with respectively one,
 two, …, n entries equal to p. This extends the rank-one and rank-two results to arbitrary
 rank. A triangular proof must identify the leading elementary-divisor vector and recover
 its exponents, prove well-foundedness of the chosen dominance order, and prove that the
@@ -363,8 +364,9 @@ leading coefficient is 1 over ℤ; a rational triangular inverse is insufficient
   (b,a+b); its inverse is b=e₁, a=e₂−e₁ for e₁≤e₂.
 - For p=2 in rank two, T(1,2)²=T(1,4)+3T(2,2); the leading coefficient is 1,
   not 2 or 3. The lower term cannot be discarded in an integral presentation.
-- Rank zero is excluded explicitly; p=1 is excluded because its diagonal generators
-  collapse to the identity and polynomial evaluation is not injective.
+- In rank zero both rings are ℤ and `HeckeRing.GLn.evalHomLocal 0 p` is bijective for every p,
+  prime or not. For n≥1, p=1 is excluded because its diagonal generators collapse to the
+  identity and polynomial evaluation is not injective.
 
 *Needs:* native integral GLₙ Hecke ring, elementary-divisor parametrization, coprime
 factorization, transpose anti-involution, degree map and polynomial evaluation.
@@ -374,7 +376,7 @@ factorization, transpose anti-involution, degree map and polynomial evaluation.
 Identify the p-local integral ring with the double-coset ring of
 (GLₙ(ℤ_p), Mₙ(ℤ_p)∩GLₙ(ℚ_p)). The map sends a p-primary finite-index lattice to its
 ℤ_p-completion. Prove equality of structure constants by matching intermediate lattices,
-not just a bijection of double-coset bases. Inverting the central coset of pI gives the
+not just a bijection of double-coset bases. For n≥1, inverting the central coset of pI gives the
 full spherical ring ℤ[T₁,…,T_(n−1),Tₙ,Tₙ⁻¹]. State the integral inclusion separately from
 this localization equivalence (Rhodes–Shemanske, 12 June 1998 manuscript, §3.1 Proposition 3.2 and §3.2 Lemma 3.3).
 
@@ -1710,8 +1712,9 @@ Paths in this list start at `TauCeti/NumberTheory/` unless written in full.
 - The abstract Hecke convolution and coset API in `HeckeRing/Basic.lean`; the integral
   rank-n ring, elementary divisors, degree and transpose anti-involution in `HeckeRing/GLn/`.
   `HeckeRing.GLn.evalHomLocal` in `HeckeRing/GLn/PolynomialRing/Basic.lean` is the canonical
-  polynomial evaluation map. Its rank-one and rank-two surjectivity and the injectivity
-  results in `HeckeRing/GLn/PolynomialRing/Injective.lean` are inputs to the arbitrary-rank target.
+  polynomial evaluation map. `HeckeRing.GLn.evalHomLocal_injective` and
+  `HeckeRing.GLn.evalHomLocal_surjective` in `HeckeRing/GLn/PolynomialRing/Presentation.lean`
+  give its injectivity and surjectivity at every prime, with no hypothesis on the rank.
 - `HeckeRing.GL2.heckeTNat`, `HeckeRing.GL2.heckeTCuspNat` in
   `ModularForms/HeckeSlash/Operators.lean`, and the coefficient and recurrence API in
   `ModularForms/HeckeSlash/Nebentypus/`: the prime-index arithmetic operators. For arbitrary
