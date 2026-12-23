@@ -961,8 +961,12 @@ McGerty2006 Lemma 2.2 (line 161, after Lusztig1993 §31.1.3) for every `A`-algeb
 
     Eᵢ^(a)1_λFᵢ^(b) = Σ_(t=0)^min(a,b) [⟨λ,hᵢ⟩+a+b choose t]ᵢ Fᵢ^(b−t)1_(λ+(a+b−t)αᵢ)Eᵢ^(a−t)
 
-and its `F`/`E` analogue, and `R dot U` is a left module for `R U^+` and `R U^-`, so that every
-relation of the integral halves holds. Construct the same for the modified datum `(X*, Y*)` of 5.1.
+and its `F`/`E` analogue, and the module relations on both sides, for `u ∈ R U^+`:
+`(uEᵢ^(n))1_λ = (u1_(λ+nαᵢ))(Eᵢ^(n)1_λ)` and `1_λ(Eᵢ^(n)u) = (1_λEᵢ^(n))(1_(λ−nαᵢ)u)`, and the same
+for `R U^-` with `F` for `E` and `−nαᵢ` for `nαᵢ`, so that every relation of the integral halves
+holds. (That `R dot U` is a left module over `R U^+` and `R U^-`, as in the source, does not say
+this: in rank at least 2 it does not relate `1_λFᵢFⱼ`, `i ≠ j`, to products of the `Fᵢ1_μ` and
+`Fⱼ1_μ`.) Construct the same for the modified datum `(X*, Y*)` of 5.1.
 Then construct the surjective homomorphism
 
     Fr : R dot U(X, Y) → R dot U*(X*, Y*)

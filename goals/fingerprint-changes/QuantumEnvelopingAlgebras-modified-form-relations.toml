@@ -1,0 +1,7 @@
+[[section]]
+key = "QuantumEnvelopingAlgebras.5.3"
+from_fp = "d9914890e9f2"
+to_fp = "a4ba1fbf3877"
+fp_rule = 1
+kind = "strengthened"
+note = "The presentation of the modified form lists the module relations of the halves on both sides; the left module condition alone does not determine 1_λFᵢFⱼ."
