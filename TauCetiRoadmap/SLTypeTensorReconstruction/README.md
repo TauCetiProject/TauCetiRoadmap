@@ -80,7 +80,7 @@ those weights. Section 0.1 must construct that based-semiring marking,
 finite-support and model comparison, rather than treating the native
 Lie multiplicity as C's fusion coefficient. Once those carriers and
 laws are supplied, the native Hecke carrier and algebra homomorphisms
-can express §1.2's action and §1.3's surjection; the extraction and
+can express §1.2's action and §1.4's surjection; the extraction and
 surjectivity remain conclusions to prove, not fields of the marking.
 
 *Needs:* SchurWeyl §8.1; QuantumGroupsAtRootsOfUnity §§1.8, 3.3;
@@ -93,7 +93,8 @@ Mathlib finite supports, root data and monoidal categories.
 Construct specified parenthesized tensor powers, finite direct sums
 and idempotent corners with their comparison maps. From the marking
 prove Hom(X^m,X^n)=0 unless m≡n mod N and construct the unit
-summand of X^N. Give all simple isotypic projectors and their natural
+summand of X^N, with specified `ν:1→X^N`, `π:X^N→1` and `πν=1`.
+Give all simple isotypic projectors and their natural
 finite matrix-block descriptions. Prove independence under changes
 of representatives and bases, and coherent tensor padding. Include
 degree zero and the N=2 self-dual fundamental object.
@@ -113,8 +114,7 @@ here, not an assumed Prop field. Treat N=2's missing exterior-cube
 block explicitly. The complementary symmetric channel must not be
 mistaken for the exterior channel. No self-adjointness or positive
 range argument is available. Source: [KW] Proposition 4.2 as discussed
-in [J] §5, and [PR] §8, printed p. 20; [KW] itself has not been
-independently read.
+in [J] §5, and [PR] §8, printed p. 20.
 
 *Needs:* §§0.1–0.2; Mathlib finite matrix blocks, scalar multiplication
 and rigid tensor-category duality.
@@ -130,46 +130,63 @@ prove its reversed-sign quadratic relation and source operator formula.
 Transport each source
 idempotent and generator convention explicitly. The action on positive
 tensor powers is constructed without an input braiding on C. The
-extraction is the result attributed to [KW] Theorem 4.1 in [J]
-Theorem 5.10 and its proof, printed p. 18.
+choice of κ is [J] Notation 5.3, printed p. 16, and the action is
+[J] Corollary 5.6, relations (5.5)–(5.7), printed p. 17, following
+[KW] §4 and Proposition 4.2. The star-preserving conclusion in that
+C*-specialization is separate from the algebraic action constructed here.
 
-The source's final-section introductory expression for its generator
-must be compared with the explicit relation and operator in §3;
-it is not copied as a native-generator formula.
+[PR] §8's first paragraph, printed p. 20, writes `qa−(I−a)`,
+at its parameter `q=κ`. Its negative `(I−a)−κa` satisfies [PR] §3's
+`h²=(1−κ)h+κ`. Translate the idempotent, inverse generator and
+parameter explicitly rather than copying that misprint as the native T.
 
 *Needs:* §§0.2, 1.1; TypeAHeckeAlgebras §1.1;
 Mathlib complex algebraic closure and algebra homomorphisms.
 
-### 1.3 Algebraic left inverses, statistics and commutants
+### 1.3 Algebraic left inverses and statistics
 
-Construct compatible algebraic left inverses using the specified
-rigid pairings and determinant arrows; prove their normalization,
-module laws and tensor-padding formulas. Extract the statistics
+For r≥1, construct `φ_r:End(X^r)→End(X^(r−1))` by
+`φ_r(f)=(π⊗id_(X^(r−1)))(id_(X^(N−1))⊗f)(ν⊗id_(X^(r−1)))`,
+with associators and the unit-summand arrows of §0.2. Prove
+`φ_r(id_X⊗a)=a`, its two-sided module law and
+`φ_(r+s)(f⊗g)=φ_r(f)⊗g`. For
+`L_n(f)=(id_(X^n)⊗π)f(id_(X^n)⊗ν)` from `End(X^(n+N))`
+to `End(X^n)`, prove
+`L_n(a⊗νπ)=a` for `a∈End(X^n)`, and the module/tensor laws.
+Section 2.1 subsequently identifies `νπ=η_N(E_N)` and gives the
+Hecke corner-padding formula; that identification is not an input here.
+Extract the statistics
 parameter and compare the preferred positive-height-N convention
-with the complex finite-colour representation. Use native Ocneanu
+with the complex finite-colour representation. At this stage compare
+only generator and word conventions: the infinite-order commutant and
+normalized exterior projectors of GenericQuantumGroupTensorCategories
+§0.3 are not inputs before §1.4 excludes nontrivial roots. Use native Ocneanu
 trace uniqueness and multiplication-pairing radicals, not tr(h†h).
-Prove equality of the actual kernels and surjectivity onto End(X^n)
-in every degree, including all simple multiplicity blocks. Supply the
-algebraic nondegeneracy needed to compare those kernels. For the
-concrete model at general complex q, construct the full-block
-commutant comparison beyond the supplied positive-real and ℚ(s)
-instances of GenericQuantumGroupTensorCategories §0.3; identify
-these instances by their actual generator and module maps. [PR]'s
+Construct the induced multiplication pairings and their radicals;
+full kernel identification and surjectivity are conclusions of §1.4,
+after root exclusion, not inputs to it. [PR]'s
 discussion of quasiequivalence (§8, p. 21) and [KW] Theorem 4.1,
 as located by [J] Theorem 5.10 and its proof (p. 18), are the
 source targets. The trace values are attributed there to [KW]
-Proposition 3.1. A C*-trace argument does not prove them here.
+Proposition 3.1. The algebraic left-inverse formula is also given in
+[PR] Proposition 8.2's proof, printed p. 22; its module laws here
+follow from `πν=1` without the proposition's involution hypothesis.
+A C*-trace argument does not prove the abstract kernel comparison.
 
-*Needs:* §§0.2, 1.2; GenericQuantumGroupTensorCategories §0.3;
+*Needs:* §§0.2, 1.2;
 TypeAHeckeAlgebras §§1.2–1.3, 2.1–2.2, 2.4;
 Mathlib trace pairings and finite-dimensional algebra modules.
 
-### 1.4 Exclude nontrivial roots using infinite branching
+### 1.4 Exclude nontrivial roots and identify full commutants
 
 Prove that the extracted preferred κ is not a nontrivial root of
 unity. Compare finite Hecke blocks, trace radicals and Young branching
 with the arbitrarily high tensor powers demanded by the infinite
-SL_N marking. Do not infer the exclusion from positivity. Normalize
+SL_N marking. Before exclusion, prove the needed specialized
+trace-radical and branching bounds; do not use generic split-block
+dimension formulas at a root of unity, or assume the full abstract
+kernel identification or surjectivity. Do not infer the exclusion from
+positivity. Normalize
 the square-root choice so the concrete q model is generic or q=1,
 and construct the comparison for any alternate allowed choice.
 Quantum factorials are invertible on the generic fibre; at q=1 use
@@ -178,14 +195,30 @@ The exclusion is attributed to [KW] Theorem 4.1 by [J] Theorem 5.10
 and its proof, p. 18, rather than established by the positive argument
 in that C*-specialization.
 
+First establish the trace value and root exclusion by the infinite
+branching comparison, without assuming that η_n is onto End(X^n).
+Then compare the native trace-radical quotient on all simple blocks
+with the marked multiplicity blocks of X^n. Prove equality of the
+actual kernels and surjectivity onto End(X^n) in every degree,
+including the algebraic nondegeneracy needed for the kernel comparison.
+For the concrete model at general complex infinite-order q, consume
+GenericQuantumGroupTensorCategories §0.3's full tensor commutant,
+excluded Young-block kernel and both mixed-Hom presentations, and
+use its separate classical q=1 comparison. This
+section compares those with the abstract category; it does not supply
+a missing concrete commutant. Identify the actual generator/module
+maps and compare all simple blocks in the same tensor degree.
+
 *Needs:* §§0.1, 1.2–1.3; TypeAHeckeAlgebras §§1.2–1.4, 2.2;
+GenericQuantumGroupTensorCategories §0.3;
 Mathlib roots of unity and finite branching combinatorics.
 
 ## Layer 2: determinant and mixed-degree morphisms
 
 ### 2.1 Exterior idempotents and determinant normalization
 
-For the native generators define
+For the native generators, use A_r, D_r, E_r as in
+GenericQuantumGroupTensorCategories §0.3; recall their formulas:
 
     A_r=Σ_(w∈S_r) (−q⁻¹)^ℓ(w) T_w,
     D_r=Σ_(w∈S_r) q^(−2ℓ(w))=[r]!_(q⁻²),
@@ -197,11 +230,15 @@ Section 1.4 makes D_r≠0; at q=1 use D_r=r! over ℂ.
 In particular E_2=(1−q⁻¹T_1)/(1+q⁻²) is the exterior p of
 the conventions. Identify E_r with the exterior-channel projector for
 r≤N and prove the strand-image kernel relation for E_(N+1).
-Construct ν,π with πν=1 and νπ=η(E_N), retaining all quantum
-factorials and source letter reversals. Compute tensor padding,
-cups/caps and both snake identities with the chosen coherences in the
-concrete model using bases and dual bases; no Hermitian adjoint is
-introduced. Compare ν rescaling with π's inverse rescaling and prove
+Identify §0.2's ν,π with `νπ=η(E_N)`, retaining all quantum
+factorials and source letter reversals. Let `W_X=im η_(N−1)(E_(N−1))`.
+Restrict π to `W_X⊗X→1` and `X⊗W_X→1`, construct their inverse
+coevaluations `1→X⊗W_X` and `1→W_X⊗X`, and prove both snake
+identities for each pair. Compare these with the actual exterior image
+W of GenericQuantumGroupTensorCategories §0.3; the whole tensor
+power `V^(N−1)` is not the dual. Derive
+`L_n(η_n(x)⊗η_N(E_N))=η_n(x)` from §1.3's padding formula.
+No Hermitian adjoint is introduced. Compare ν rescaling with π's inverse rescaling and prove
 all invariant composites unchanged.
 
 *Needs:* §§0.2, 1.3–1.4; GenericQuantumGroupTensorCategories §0.3;
@@ -211,8 +248,8 @@ Mathlib dual bases and finite tensor products.
 ### 2.2 The corrected block scalar and phase relation
 
 Construct the N-by-N block crossing from the actual Hecke generators
-and prove it preserves the determinant line. Compute λ in the
-concrete vector-space model and transport it through the full
+and prove it preserves the determinant line. Take the model value of λ
+from GenericQuantumGroupTensorCategories §0.3 and transport it through the full
 commutant comparison: λ=q^(N(N−1)). Prove δ≠0 and δ^N=λ by
 the typed determinant transport equations. If a scalar normalization
 z with z^(N²)=λ is used, track the N² crossings and δ/z^N;
@@ -222,10 +259,10 @@ w=δ/q^(N−1), prove w^N=1 and compare the source cyclic phase
 and its preceding normalization argument; [NY], introduction, p. 1
 and footnote 1. These report the correction of [KW] Proposition 5.1
 and p. 135. NY's footnote points to [PR] §7 in its later version;
-the v2 cited here has §8 and the explicit Lemma 8.1. Keep the
-version and locator together.
+the v2 cited here has §8 and the explicit Lemma 8.1.
 
-*Needs:* §§1.3–1.4, 2.1; Mathlib scalar powers, roots and tensor coherence.
+*Needs:* §§1.3–1.4, 2.1; GenericQuantumGroupTensorCategories §0.3;
+Mathlib scalar powers, roots and tensor coherence.
 
 ### 2.3 Full cyclic associator twists and gauge maps
 
@@ -242,8 +279,9 @@ objects by central degree. Apply
 monoidal structure and its pentagon/unit laws. Supply the finite
 central-degree coproduct and tensor-coherence hypotheses of that API
 from finite biproducts of C, and compare with the model's tensor
-product. Use `Gauge`, its
-`equivalence` and `nonempty_gauge_iff_isMulCoboundary₃` from
+product. Use `TauCeti.GradedObject.TwistingCocycle.Gauge`, its
+`TauCeti.GradedObject.TwistingCocycle.Gauge.equivalence` and
+`TauCeti.GradedObject.TwistingCocycle.nonempty_gauge_iff_isMulCoboundary₃` from
 `TauCeti/CategoryTheory/GradedObject/Twisted/Equivalence.lean` for
 the cochain gauge equivalences. Prove that the model comparison is
 monoidal, construct both duals and prove rigidity of this twist.
@@ -256,8 +294,10 @@ this graded presentation of the entire model category.
 *Needs:* §§0.1–0.2, 2.1–2.2;
 TauCetiRoadmap.SUTypeUnitaryReconstruction §2.1; TemperleyLieb §8.3;
 PivotalSpherical §8.1; Tau Ceti `TauCeti.GradedObject.TwistingCocycle`,
-`TauCeti.TwistedGradedObject.instMonoidalCategory`, `Gauge.equivalence`,
-`nonempty_gauge_iff_isMulCoboundary₃`; Mathlib finite cyclic groups.
+`TauCeti.TwistedGradedObject.instMonoidalCategory`,
+`TauCeti.GradedObject.TwistingCocycle.Gauge.equivalence`,
+`TauCeti.GradedObject.TwistingCocycle.nonempty_gauge_iff_isMulCoboundary₃`;
+Mathlib finite cyclic groups.
 
 ### 2.4 Mixed Hom spaces and determinant-word reduction
 
@@ -268,12 +308,13 @@ relations that move determinant arrows across Hecke words and
 reduce insertion/removal pairs. Prove spanning, linear independence,
 composition and tensor-product compatibility, including cups/caps
 and zero-degree maps. Do not replace π by ν†. This construction
-extends the End comparison of §1.3 to every mixed Hom. This is the
-reconstruction step attributed to [KW] Theorem 4.1 in [J] Theorem 5.10
-and its proof, p. 18; [PR] §8, p. 21, fixes its Hecke convention using
+extends the End comparison of §1.4 to every mixed Hom. [J] Theorem 6.7
+with Lemma 6.8, printed p. 21, gives this reduction in its unitary
+setting and points to [KW] §2 and Proposition 2.2 b). [PR] §8,
+p. 21, fixes its Hecke convention using
 [KW] Proposition 3.1 and the corollary to Lemma 4.7.
 
-*Needs:* §§0.2, 1.3, 2.1–2.3;
+*Needs:* §§0.2, 1.3–1.4, 2.1–2.3;
 Mathlib idempotent corners, finite matrices and tensor coherence.
 
 ## Layer 3: full reconstruction and braidings
@@ -289,7 +330,7 @@ family. Compare both duals and the original inclusions/retractions.
 Every object is a finite sum even though there are infinitely many
 simple classes. No C*-completion or finite-fusion reconstruction is used. The general
 classification is the corrected restatement in [NY], introduction p. 1;
-[KW] Theorem 4.1 is located through [J] Theorem 5.10, p. 18.
+[J] Theorem 7.7, printed p. 24, states the unitary classification.
 
 *Needs:* §§0.1–0.2, 1.3–1.4, 2.3–2.4;
 GenericQuantumGroupTensorCategories §§0.1–0.3;
@@ -307,8 +348,8 @@ markings before identifying parameter pairs. Do not apply an
 unproved positive-real normalization to arbitrary complex q.
 The parameter assertion follows the explicit restatement in [NY];
 the original [KW] classification is the reconstruction source, located
-through [J] Theorem 5.10 and its proof (p. 18) and [PR] §8,
-Lemma 8.1 (p. 21), not a claim that the original KW volume was read.
+through [NY]'s introduction, [J] Theorem 7.7 (p. 24) and [PR] §8,
+Lemma 8.1 (p. 21), with their separate algebraic/unitary hypotheses.
 
 *Needs:* §§0.1, 1.2–1.4, 2.2–2.3, 3.1;
 Tau Ceti `TauCeti.SplitK0.simpleBasis`, `TauCeti.fusionCoeff`;
@@ -423,10 +464,14 @@ FiniteTypeAVOARealization owns finite VOA realization.
 ### From GenericQuantumGroupTensorCategories
 
 Sections 0.1–0.3 give the actual generic/classical type-A carriers,
-tensor multiplicities and determinant arrows. Section 0.3 consumes
-the commutant in its positive-real and ℚ(s) instances for the concrete
-mixed Hom comparison; §1.3 here supplies the remaining general
-complex full-block comparison. Sections 1.1 and 2.2 give the untwisted locally finite
+tensor multiplicities and determinant arrows. Section 0.3 proves the
+concrete type-A commutant and excluded Young-block kernel over every
+field at infinite-order q, together with both mixed Hom presentations
+and the classical complex q=1 comparison. It includes its own
+concrete Hecke parabolic Young-rule target; TypeAHeckeAlgebras §1.3
+is only a single-box branching supplier. Sections 1.3–1.4 here own the
+abstract-category trace/kernel comparison on every multiplicity block.
+Sections 1.1 and 2.2 give the untwisted locally finite
 R action and its representative-function interpretation used in §3.3.
 
 ### From TypeAHeckeAlgebras and SchurWeyl
@@ -434,8 +479,10 @@ R action and its representative-function interpretation used in §3.3.
 TypeAHeckeAlgebras §§1.1–1.4, 2.1–2.2 and 2.4 supply the native
 Hecke tower, finite blocks, trace comparisons and finite-colour action.
 SchurWeyl §8.1 supplies the characteristic-zero classical decomposition.
-The native `parabolicEigenSum` and its quasi-idempotence give A_r;
-this roadmap supplies the exterior normalization and determinant adapter.
+The native `TauCeti.TypeAHeckeAlgebra.parabolicEigenSum` and its quasi-idempotence give A_r;
+GenericQuantumGroupTensorCategories §0.3 supplies the model exterior
+normalization and determinant arrows. This roadmap compares them
+with the abstract category's projectors and determinant transport.
 
 ### From SUTypeUnitaryReconstruction
 
@@ -459,6 +506,8 @@ finitely supported Vec^ω_G comparison.
 - [KW] Kazhdan–Wenzl, *Reconstructing monoidal categories*,
   *I. M. Gelfand Seminar*, Adv. Soviet Math. 16, Part 2 (1993),
   111–136. General Hecke extraction, commutant and reconstruction theorem.
+  Its locators here are quoted from [J], [PR] and [NY]; the original
+  volume has not been independently read.
 - [NY] Neshveyev–Yamashita,
   [*Twisting the q-deformations of compact semisimple Lie groups*](https://arxiv.org/abs/1305.6949v2),
   introduction, §4.2 and Remark 4.4. Preferred complex parameter

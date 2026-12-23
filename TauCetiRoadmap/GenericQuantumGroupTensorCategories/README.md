@@ -62,7 +62,7 @@ flip, including the placement of E and F root vectors and R inverses.
 
 ### 0.1 The generic and divided-power models
 
-Consume `Rep_q(G)` of QuantumGroupsAtRootsOfUnity 1.1 with its weight,
+Consume `Rep_q(G)` of QuantumGroupsAtRootsOfUnity §1.1 with its weight,
 monoidal and rigid structures. For generic q, construct here the specialization comparison
 `U_q→k⊗_A U_A` by sending generators to their images and checking
 the relations, using the surjectivity route of QuantumGroupsAtRootsOfUnity
@@ -79,9 +79,11 @@ weights have distinct families of `K_y`-eigenvalues. Every module map
 therefore preserves weights in every characteristic; the graded morphisms
 of the supplier coincide with all module morphisms here.
 *Needs:* QuantumEnvelopingAlgebras §§1.1–1.3a, 2.3, 3.1–3.2;
-§2.3 supplies the graded dimensions of the positive and negative halves
-used for injectivity of the specialization comparison; QuantumGroupsAtRootsOfUnity
-§§1.1, 3.1. Source route: the suppliers' integral/PBW comparison; the
+QuantumGroupsAtRootsOfUnity §§1.1, 3.1.
+
+QuantumEnvelopingAlgebras §2.3 supplies the graded dimensions of the
+positive and negative halves used for injectivity of the specialization
+comparison. Source route: the suppliers' integral/PBW comparison; the
 generic specialization is an explicit target here, not a field map out of ℚ(v).
 
 Use also QuantumEnvelopingAlgebras §1.3a's actual generator-preserving
@@ -105,7 +107,7 @@ full group algebra of Y and their type-1 weight decomposition directly.
 ### 0.2 Highest weights and functorial comparisons
 
 Consume the generic simple classification and isotypic decomposition
-of QuantumGroupsAtRootsOfUnity 3.1–3.3 and KacMoodyPartII Layer 1.
+of QuantumGroupsAtRootsOfUnity §§3.1–3.3 and KacMoodyPartII Layer 1.
 Consume their identification of `Δ(λ)` with `V(λ)`, its highest vector,
 weight spaces and dual `V(-w₀λ)` from QuantumGroupsAtRootsOfUnity
 §3.1, and root-datum comparisons from §1.7. Transport them along
@@ -118,8 +120,9 @@ Changing a chosen root of q may change the braiding on weights outside
 the root lattice; compare that change through b rather than asserting
 a canonical braided equivalence. The generic parameter `q=2` is handled
 by the specialized integral algebra comparison, not a field map `ℚ(v)→k`.
-*Needs:* 0.1, QuantumGroupsAtRootsOfUnity §§1.2, 1.7, 3.1–3.3,
+*Needs:* §0.1; QuantumGroupsAtRootsOfUnity §§1.2, 1.7, 3.1–3.3,
 QuantumEnvelopingAlgebras §2.3 and KacMoodyPartII §§1.2–1.3.
+
 These supplier statements, rather than a second highest-weight theory,
 are the source of the transport target. Sources: Jantzen
 §5.5, equation (6), printed p. 73, for the split endomorphism argument,
@@ -145,15 +148,16 @@ algebra before these statements. These results supply an arbitrary-field,
 non-root-of-unity source route, retaining the actual comparisons of 0.1
 and the named highest-weight suppliers rather than a second theory here.
 
-For the source-model comparison, [Tan] (2.5)–(2.6), printed p. 4,
-misprints q_i in place of q in the torus-action exponents. Read these
-relations with q, as the root-space convention on the same page and
-the weight-space convention on p. 5 require. With t_i=d_i h_i, the
-printed relation gives q^(2d_i²) on e_i, whereas its root degree α_i
-and the supplier give q^(2d_i)=q_i². They differ whenever d_i≠1,
-including a scaled simply-laced datum. Use this consistent reading
-and 0.1's independent §1.3a presentation/localization route, retaining
-the full datum and the actual transport into the paper's category.
+For the source-model comparison, the extracted text of [Tan]
+(2.5)–(2.6), printed p. 4, has q_i in the torus-action exponents,
+whereas its root-space and weight-space conventions use q.
+With t_i=d_i h_i these readings give q^(2d_i²) and q^(2d_i) on e_i.
+The extraction is not sufficient to declare a typeset erratum: check
+the original page before using either reading for a scaled datum.
+For this section's standard type-A datum, d_i=1 and the readings agree.
+For other data retain 0.1's independent §1.3a presentation/localization
+route and the explicit algebra/weight-action comparison as a target;
+a source discrepancy cannot be silently used as that comparison.
 
 For the finite-type root datum, compare `h=Y⊗ℚ`, `h_ℤ=Y`,
 `t_i=d_i h_i` and `P=X`, retaining central and torus weights. After the
@@ -180,21 +184,67 @@ For the simply connected type-A_(N−1) datum, N≥2, construct the
 fundamental module V on the supplied type-1 carrier over the field k
 and infinite-order q of the conventions. Compare its finite-colour
 Hecke action with the native Jimbo operator, including the coproduct
-flip and letter reversal. Consume the tensor-power commutant and
-Young-block decomposition from TypeAHeckeAlgebras §4.7 over ℂ at
-positive real q≠1, and from DAHAQuantumInvariants §2.3 on its ℚ(s)
-model, after its parameter and fractional-power comparisons. Identify
-the actions and actual modules before applying either result; these
-are supplied instances, not commutants to prove again here.
-At q=1 use the complex classical model and SchurWeyl §8.1.
+flip and letter reversal. Prove, for every n≥0 and every such k and q,
 
-The determinant operators and exterior normalizations below are
-algebraic over k. The mixed Hom presentation consumes the commutant
-in the supplied instances just specified. No arbitrary-field
-commutant extension is included in this section. The general complex
-comparison needed by SLTypeTensorReconstruction is part of that
-roadmap's §1.3 trace/kernel and full-block reconstruction, beyond
-these supplied instances.
+    η_n(H_n(q))=End_U(V^n),
+    ker η_n=⊕_(μ⊢n, length(μ)>N) Mat_(f^μ)(k).
+
+Here the split blocks and Specht modules S^μ are those of
+TypeAHeckeAlgebras §1.2, and `f^μ=dim S^μ`. The required concrete
+tensor-character comparison has the following precise intermediate
+targets. For each content α=(α_1,…,α_N), `Σα_i=n`, identify the
+tensor-word weight space `(V^n)_α` as the Hecke permutation module
+induced from the trivial module of `H_α`; write its coset-basis map
+using the finite-colour operator. The original source for the parabolic
+Young rule is Mathas [Mat], §4.1, Definition 4.1, Theorem 4.5 and
+Corollary 4.6, printed pp. 28–30. At r=1 his right ideal `M^α=m_α H_n`
+is the induced trivial right module; its filtration has one Specht
+factor of shape μ for each semistandard tableau of shape μ and content α.
+Use his parameter `Q=q²` and generator `g_i=qT_i`, whose eigenvalues
+are Q and −1. Convert right modules to left modules through the
+anti-involution `g_w↦g_(w⁻¹)`, which fixes each simple generator;
+this uses word reversal, not the algebra inverse of a generator.
+Compare the actual coset and cellular Specht bases with the native
+TypeAHeckeAlgebras §1.2 modules. Then split the filtration using that
+section's split semisimplicity: the multiplicity of `S^μ` is the
+Kostka number `K_(μ,α)`. This concrete adapter, including the basis
+comparison, remains a target here. Section 1.3 of the supplier gives
+single-box branching, not a parabolic Young rule.
+
+For `W_μ=Hom_(H_n)(S^μ,V^n)`, deduce
+`ch W_μ=Σ_α K_(μ,α)x^α=s_μ(x_1,…,x_N)` on the fixed-degree
+weight lattice. Use SchurWeyl §7.3's native Kostka/Schur-polynomial
+identity over ℤ, `TauCeti.schurPoly_eq_sum_kostkaNumber_smul_msymm`.
+Characters record integer dimensions of weight spaces; they are not
+field-valued traces, whose reduction could lose information in positive
+characteristic. At this fixed n, contents α give distinct SL_N weights:
+their difference can only be a constant full-column shift, and its sum
+is zero. Use §0.2's split type-1 complete reducibility and
+highest-weight character comparison to prove that `W_μ=0` when
+`length(μ)>N`, and otherwise `W_μ` is the simple U-module of that
+highest weight. Two partitions of the same n cannot give the same
+SL_N highest weight unless they coincide: their difference would be
+a constant full-column shift, whose total size is zero. Thus the
+nonzero `W_μ` are pairwise nonisomorphic with endomorphism ring k.
+The decomposition `V^n=⊕_μ S^μ⊗W_μ` then proves the displayed
+commutant and kernel on every simple multiplicity block. This route
+requires the explicit Young-rule lemma and character comparison; a
+generic-fibre rank calculation or positive trace does not replace them.
+
+TypeAHeckeAlgebras §4.7's positive-real complex model and
+DAHAQuantumInvariants §2.3's ℚ(s) model are comparison instances
+after their actual generator/module maps are identified. They are not
+inputs to the arbitrary-field theorem or to its proof route.
+The separate q=1 comparison uses the classical complex Rep(SL_N)
+carrier of QuantumGroupsAtRootsOfUnity §1.8 and SchurWeyl §8.1,
+outside the infinite-order conventions. The commutant, kernel and both
+mixed-Hom presentations below are also asserted for this classical
+carrier; no positive-characteristic q=1 statement is included.
+
+The determinant operators and mixed Hom presentation below are over
+the same k and infinite-order q. SLTypeTensorReconstruction consumes
+this concrete comparison; it owns the comparison with its abstract
+category's Hecke trace, kernels and all multiplicity blocks.
 
 Define
 
@@ -203,44 +253,90 @@ Define
        =∏_(j=1,…,r) (1+q⁻²+⋯+q^(−2(j−1))).
 
 The native `TauCeti.TypeAHeckeAlgebra.parabolicEigenSum` at −q⁻¹,
-with the full parabolic subgroup, supplies A_r and A_r²=D_r A_r.
-Prove D_r≠0 from the infinite order of q, and set E_r=D_r⁻¹ A_r.
-Identify E_r with the exterior projector. In the supplied commutant
-instances, the kernel on V^n is zero for n≤N and is the ideal generated by the strand images of E_(N+1)
-for n>N. At q=1, D_r=r! and the characteristic-zero assumption
-makes this normalization valid. For r=2,
-E_2=(1−q⁻¹T_1)/(1+q⁻²), with eigenvalues 1 on T_1=−q⁻¹
-and 0 on T_1=q.
+with the full parabolic subgroup, supplies `A_r` and `A_r²=D_r A_r`.
+Prove `D_r≠0` from the infinite order of q, and set `E_r=D_r⁻¹ A_r`.
+Identify E_r with the exterior projector. The kernel on V^n is zero
+for `n≤N` and is the ideal generated by the strand images of `E_(N+1)`
+for `n>N`; identify this ideal with the excluded Young blocks using
+native branching. At `q=1`, `D_r=r!` and the characteristic-zero assumption
+makes this normalization valid. For `r=2`,
+`E_2=(1−q⁻¹T_1)/(1+q⁻²)`, with eigenvalues 1 on `T_1=−q⁻¹`
+and 0 on `T_1=q`.
 
-Construct ν:1→V^N and π:V^N→1 with πν=1 and νπ=η(E_N),
-putting the normalization on π; no square root of D_N is needed.
-Use a linear basis and its dual basis, and prove the evaluation,
-coevaluation and both snake identities with the chosen tensor coherences.
-For n=m+kN, k≥0, every f:V^n→V^m has the form
-(id_(V^m)⊗π^(⊗k))∘η_n(x), x∈H_n(q); every map in the reverse
-direction is η_n(y)∘(id_(V^m)⊗ν^(⊗k)), y∈H_n(q).
-Prove these presentations, their kernels, independence under common
-determinant padding, and their compatibility with composition and tensor
-product. Hom(V^m,V^n)=0 when m≢n mod N, including degree zero.
+Construct `ν:1→V^N` and `π:V^N→1` with `πν=1` and `νπ=η(E_N)`,
+putting the normalization on π; no square root of `D_N` is needed.
+Let `W=im η_(N−1)(E_(N−1))`, with its specified inclusion into
+`V^(N−1)`. Restrict π to `ev_L:W⊗V→1` and prove that its matrix is
+nondegenerate. Its inverse matrix defines `coev_L:1→V⊗W`; prove
+`(id_V⊗ev_L)(coev_L⊗id_V)=id_V` and
+`(ev_L⊗id_W)(id_W⊗coev_L)=id_W`. Likewise the restriction to
+`ev_R:V⊗W→1` gives `coev_R:1→W⊗V` and both right snake identities.
+Include the inclusions, projections and associators in these equations.
+These identify the actual exterior image W with the left and right
+dual of V; the whole tensor power `V^(N−1)` is not that dual. Compare
+the inverse matrices with ν explicitly, including normalization
+scalars; the condition `πν=1` alone is not a snake identity.
 
-Set h_i=qT_i⁻¹, so h_i²=(1−q²)h_i+q². Define δ and λ by
-(π⊗id_V)∘η_(N+1)(h_N⋯h_1)∘(id_V⊗ν)=δ id_V and
-(π⊗π)∘η_(2N)(c_(N,N))∘(ν⊗ν)=λ id_1.
-Here c_(N,N)=(h_N⋯h_1)(h_(N+1)⋯h_2)⋯(h_(2N−1)⋯h_N)
+For `n=m+kN`, `k≥0`, put `I=id_(V^m)⊗ν^(⊗k)` and
+`P=id_(V^m)⊗π^(⊗k)`, so `PI=id_(V^m)`. Let p∈H_n be the
+product of the k disjoint terminal strand copies of E_N; then
+`η_n(p)=IP`. Prove the surjections
+`x↦Pη_n(x):H_n→Hom_U(V^n,V^m)` and
+`y↦η_n(y)I:H_n→Hom_U(V^m,V^n)` using the full commutant above.
+Their kernels are respectively `(1−p)H_n+ker η_n` and
+`H_n(1−p)+ker η_n`, as one-sided subspaces, not two-sided ideals.
+Identify both quotient presentations and their composition and tensor
+products. Prove independence under common determinant padding using
+the left inverse below. `Hom_U(V^m,V^n)=0` when `m≢n mod N`,
+including degree zero, by comparing their fixed-degree highest weights.
+
+Set `h_i=qT_i⁻¹`, so `h_i²=(1−q²)h_i+q²`. Define δ and λ by
+`(π⊗id_V)∘η_(N+1)(h_N⋯h_1)∘(id_V⊗ν)=δ id_V` and
+`(π⊗π)∘η_(2N)(c_(N,N))∘(ν⊗ν)=λ id_1`.
+Here `c_(N,N)=(h_N⋯h_1)(h_(N+1)⋯h_2)⋯(h_(2N−1)⋯h_N)`
 is the N²-letter positive block crossing, with the rightmost factor
-acting first. Compute δ=q^(N−1) and λ=δ^N=q^(N(N−1)).
+acting first. Compute `δ=q^(N−1)` and `λ=δ^N=q^(N(N−1))`.
 These are the h-generator convention of Pinzari–Roberts §3,
 (3.3), and §8, (8.1) and Lemma 8.1, printed pp. 20–21, at their
-parameter q equal to this q². The contraction using native g_i=qT_i
-has a different value q^(N+1); it does not define δ.
-Establish the algebraic left inverses, their module and tensor-padding
-laws, and compare the multiplication pairings in the supplied instances.
-A positive trace does not establish a commutant over arbitrary k.
+parameter q equal to this `q²`. The contraction using native `g_i=qT_i`
+has a different value `q^(N+1)`; it does not define δ.
+For r≥1, define the algebraic left inverse
+`φ_r:End_U(V^r)→End_U(V^(r−1))` by
+
+    φ_r(f)=(π⊗id_(V^(r−1)))∘(id_(V^(N−1))⊗f)
+           ∘(ν⊗id_(V^(r−1))).
+
+Prove `φ_r(id_V⊗a)=a`, its two-sided module law for
+`id_V⊗End_U(V^(r−1))`, and
+`φ_(r+s)(f⊗g)=φ_r(f)⊗g`. This is the ν/π form of [PR] §8,
+Proposition 8.2's proof, printed p. 22; its algebraic laws here follow
+from `πν=1` and tensor interchange, without an involution.
+For `L_n(f)=(id_(V^n)⊗π)f(id_(V^n)⊗ν)` from
+`End_U(V^(n+N))` to `End_U(V^n)`, prove the corner-padding identity
+`L_n(η_n(x)⊗η_N(E_N))=η_n(x)` and its module/tensor laws.
+Compare the resulting multiplication pairings with the native Hecke
+trace on all blocks, without using positivity to prove the commutant.
 
 *Needs:* §§0.1–0.2; QuantumGroupsAtRootsOfUnity §§1.8, 3.3;
-SchurWeyl §8.1; TypeAHeckeAlgebras §§1.1–1.3, 2.1–2.2, 2.4, 4.7;
-DAHAQuantumInvariants §2.3; Tau Ceti `TauCeti.TypeAHeckeAlgebra.parabolicEigenSum`;
+SchurWeyl §§7.3, 8.1; TypeAHeckeAlgebras §§1.1–1.3, 2.1–2.2, 2.4;
+Tau Ceti `TauCeti.TypeAHeckeAlgebra.parabolicEigenSum`;
 Mathlib finite tensor products, dual bases and matrix algebras.
+
+*Checks:* For N=2 and n=3, the allowed shapes (3), (2,1) give
+`V³≅S^(3)⊗W_(3) ⊕ S^(2,1)⊗W_(2,1)`, with Specht dimensions 1,2
+and U-module dimensions 4,2. Hence `dim V³=8`, the commutant has
+dimension 5, and the kernel in the six-dimensional H_3 is its
+one-dimensional (1,1,1) block. Check the actual operators and maps for
+`k=ℂ`, `q=−2` and `q=2i`, as well as `k=𝔽_p(t)`, `q=t²`, including
+p=2. These are infinite-order parameters; the two algebraic complex
+values do not admit an injective specialization `ℚ(s)→ℂ` sending s
+to that value. Test n=0, `E_2`, `E_(N+1)` on V^(N+1), both normalized
+ν/π composites, all four snakes on the exterior image, and both
+one-sided kernels for one determinant padding. Check φ and L at
+the identity and at tensor products. The separate q=1 test is over ℂ
+only; a finite field has no infinite-order element of its unit group.
+Dimension counts are consequences of the source-supported route,
+not substitutes for the generator, basis and module comparisons.
 
 The fundamental checked-R operator is supplied by the Hecke roadmap;
 Layer 1's general R action is not an input to this section. The
@@ -256,7 +352,7 @@ would not establish a commutant at every specialization.
 
 ### 1.1 The locally finite R action
 
-Consume `Θ`, `D` and `c=τDΘ` of QuantumGroupsAtRootsOfUnity 2.1–2.2.
+Consume `Θ`, `D` and `c=τDΘ` of QuantumGroupsAtRootsOfUnity §§2.1–2.2.
 Its quasi-R factor is invertible, with `Θ_0=1⊗1`;
 only its positive-degree part acts locally nilpotently on finite modules. It has
 `Θ_(αᵢ)=(q_i-q_i⁻¹)F_i⊗E_i`, and `D` acts by `b(λ,μ)`.
@@ -277,8 +373,9 @@ The model and weight-action adapters in §§0.1–0.2 suffice for this
 transport. Section 0.3's commutant and determinant comparison is not
 an input to the R action, which DAHAQuantumInvariants §2.3 consumes.
 *Needs:* §§0.1–0.2, QuantumGroupsAtRootsOfUnity §§2.1–2.2,
-QuantumEnvelopingAlgebras §§1.4–1.5. Convention comparison:
-HopfBraidingAndDoubles §§1.1–1.3. Source for the coefficient-level dictionary: [EGNO]
+QuantumEnvelopingAlgebras §§1.4–1.5; HopfBraidingAndDoubles §§1.1–1.3.
+
+Source for the coefficient-level dictionary: [EGNO]
 Definition 8.3.19 and §5.4. General R existence and normalization remain
 the quantum-group supplier's statements; rank-one Exercise 8.3.23
 is only an example, not their proof. Jantzen §7.2, pp. 130–131,
@@ -298,7 +395,7 @@ via §§6.26 and 8.30 is consumed through QuantumGroupsAtRootsOfUnity §2.1.
 ### 1.2 Dual, ribbon and trace comparisons
 
 Consume the pivot `g=K_(−y_(2ρ))` and ribbon structure of
-QuantumGroupsAtRootsOfUnity 2.3. Prove the equivalence of 0.1 and
+QuantumGroupsAtRootsOfUnity §2.3. Prove the equivalence of 0.1 and
 braiding comparison of 1.1 preserve the double-dual isomorphism,
 Drinfeld isomorphism, twist and both traces. In the convention dictionary
 `θ=u⁻¹g`, so the action corresponding to a ribbon element is `v⁻¹`.
@@ -309,7 +406,9 @@ Identify the scalar `θ_(V(λ))=b(λ,λ+2ρ)` and the quantum dimension with
 the supplied Weyl dimension product under this comparison. Retain the
 distinction between field-valued categorical dimension and positive
 real FP dimension; no fusion-category FP ring is introduced.
-*Needs:* 0.1–0.2, 1.1, QuantumGroupsAtRootsOfUnity 0.4/2.3. Convention comparison:
+*Needs:* §§0.1–0.2, 1.1; QuantumGroupsAtRootsOfUnity §§0.4 and 2.3.
+
+Convention comparison:
 HopfBraidingAndDoubles §§2.1–2.2. Source for the transported
 operator dictionary: [EGNO] Definition 8.11.1, Proposition 8.11.2
 with the erratum replacing the action of v by v⁻¹. The highest-weight
@@ -344,12 +443,15 @@ Jacobson density simultaneously for each finite family of pairwise
 nonisomorphic split simples to prove coefficient injectivity and linear
 independence. Generic semisimplicity gives surjectivity. The full dominant
 lattice `X⁺`, rather than only root-lattice weights, indexes the sum.
-*Needs:* 0.1–0.2, KacMoodyPartII §§1.2–1.3, finite-dimensional linear
-algebra and the density theorem owned by Mathlib `jacobson_density` and
-`Module.Finite.toModuleEnd_moduleEnd_surjective`, with the simultaneous
-finite-family corollary derived here from the semisimple image algebra;
-RepresentationTheory/SemisimpleAlgebras Layer 3 supplies the general
-double-centralizer/density refinement.
+*Needs:* §§0.1–0.2; KacMoodyPartII §§1.2–1.3;
+RepresentationTheory/SemisimpleAlgebras Layer 3;
+NonsymmetricTannakaReconstruction §§1.1, 3.2;
+Mathlib finite-dimensional linear algebra, `jacobson_density` and
+`Module.Finite.toModuleEnd_moduleEnd_surjective`.
+
+The simultaneous finite-family corollary is derived here from the
+semisimple image algebra; the general density/double-centralizer
+refinement is supplied by RepresentationTheory/SemisimpleAlgebras Layer 3.
 Source: [EGNO] Definition 5.8.5 and Exercise 5.8.6 for the simply
 connected, algebraically closed example. The arbitrary-field proof here
 is the split-density and coefficient realization just described, using
@@ -412,8 +514,9 @@ the convolution inverse from R⁻¹ by finite dual-basis insertion, prove
 both ordered coquasitriangular leg identities, and identify the actual
 right-comodule map `v⊗w↦Σ w₀⊗v₀ r(v₁,w₁)` with τR under the tensor
 equivalence. Retain the inverse/flip adapter for left-comodule conventions.
-*Needs:* 0.1, 2.1, 1.1–1.2 and NonsymmetricTannakaReconstruction §§1.1–1.3,
+*Needs:* §§0.1, 2.1, 1.1–1.2; NonsymmetricTannakaReconstruction §§1.1–1.3,
 2.1–2.4, 3.1–3.3 for ordinary coend and braided reconstruction.
+
 Source: the arbitrary-field reconstruction input is
 NonsymmetricTannakaReconstruction §§1.1 and 3.2; this section constructs
 the split matrix-coalgebra inverse over `k`. [EGNO] Theorem 5.4.1
@@ -449,11 +552,11 @@ Exercise 8.3.23 treats SL₂ only and is a normalization check.
 This roadmap owns the generic/divided-power representation-model
 comparisons, their R/pivotal transport, and the coefficient Hopf algebra
 and finite-comodule equivalence. Section 0.3 owns normalized exterior
-and determinant arrows, and
-mixed-degree Hom comparisons consuming the positive-real and ℚ(s)
-commutant instances supplied by the Hecke and DAHA roadmaps. The
-general complex reconstruction comparison is owned by
-SLTypeTensorReconstruction §1.3. QuantumGroupsAtRootsOfUnity owns the
+and determinant arrows, the arbitrary-field type-A tensor commutant
+and its concrete Hecke Young-rule adapter, and both mixed-degree Hom
+presentations. SLTypeTensorReconstruction §§1.3–1.4 own the comparison
+with its abstract category's trace, kernels and multiplicity blocks.
+QuantumGroupsAtRootsOfUnity owns the
 type-1 category, R construction, ribbon/quantum dimension and generic
 semisimplicity; QuantumEnvelopingAlgebras owns the algebra, pairing, PBW and characters;
 KacMoodyPartII owns integrable complete reducibility. None is repeated
@@ -513,14 +616,20 @@ to infinite-dimensional `U_q`; no restricted-dual supplier is presumed.
 
 ### From SchurWeyl and TypeAHeckeAlgebras
 
-Use SchurWeyl §8.1 for classical characteristic-zero Schur–Weyl duality.
+Use SchurWeyl §7.3's native Kostka/Schur-polynomial identity over ℤ,
+and §8.1 for classical characteristic-zero Schur–Weyl duality.
 Use TypeAHeckeAlgebras §§1.1–1.3 for the native algebra and its split
 blocks, §§2.1–2.2 for trace uniqueness and radicals, §2.4 for the
-finite-colour operator, and §4.7 for the positive-real checked-R
-commutant. Section 0.3 supplies explicit determinant normalization and
-mixed-Hom adapters using these commutants. DAHAQuantumInvariants
-§2.3 supplies its ℚ(s) decomposition and commutant, after the
-parameter comparison. Neither instance is proved again here.
+finite-colour operator. Section 0.3 supplies the concrete parabolic
+weight-space identification and Hecke Young-rule lemma, then combines
+them with §0.2's U-module characters and complete reducibility to
+prove the arbitrary-field tensor commutant, excluded Young-block
+kernel and both determinant mixed-Hom presentations. Single-box
+branching in §1.3 is not a supplied parabolic Young rule. The
+positive-real checked-R commutant of §4.7 and the ℚ(s) model of
+DAHAQuantumInvariants §2.3 are comparison instances only; neither
+is a dependency of §0.3. The latter may depend on Layers 1–2 here
+without a cycle through the fundamental tensor commutant.
 
 ## References
 
@@ -536,9 +645,9 @@ parameter comparison. Neither instance is proved again here.
   The arbitrary-field reconstruction uses NonsymmetricTannakaReconstruction
   §§1.1 and 3.2 and the split-density proof in Layer 2.
 - [Tan] T. Tanisaki, *Characters of integrable highest weight modules over
-  a quantum group*, arXiv:1506.00826v3, 25 September 2016,
+  a quantum group*, arXiv:1506.00826, canonical PDF text,
   §§2–5, printed pp. 4 and 9–17, especially Theorems 5.4–5.6;
-  https://arxiv.org/abs/1506.00826v3.
+  https://arxiv.org/pdf/1506.00826.
   The arbitrary-field/non-root-of-unity statements use the displayed
   localized integral specialization and category `O^int(U_z)`. Actual
   finite-type model transport is required; Theorem 5.6 is stated with a reference to
@@ -556,6 +665,15 @@ parameter comparison. Neither instance is proved again here.
   Definition 8.3.19, Example 8.3.20, Definition 8.11.1 and Proposition
   8.11.2; https://math.mit.edu/~etingof/EGNOcorr.pdf.
 
+- [Mat] A. Mathas, *The representation theory of the Ariki-Koike and
+  cyclotomic q-Schur algebras*, arXiv:math/0204025v1, 2 April 2002,
+  §4.1, Definition 4.1, Theorem 4.5 and Corollary 4.6, printed pp. 28–30;
+  §3, Theorem 3.2, pp. 11–12, for the generator convention.
+  https://arxiv.org/abs/math/0204025v1. At r=1, specialize the integral-domain
+  and invertible-parameter statements to the field k with Q=q²; the
+  native split-semisimplicity condition follows from infinite order.
+  Its right-module filtration is transported to the native left modules
+  by the displayed anti-involution and cellular-basis comparison.
 - [PR] C. Pinzari and J. E. Roberts, *A rigidity result for extensions of braided
   tensor C*-categories derived from compact matrix quantum groups*,
   arXiv:1007.4480v2, §3, (3.1)–(3.3), and §8, (8.1) and Lemma 8.1,
