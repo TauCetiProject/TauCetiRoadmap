@@ -1,4 +1,5 @@
 import Mathlib
+import TauCeti.CategoryTheory.Monoidal.TensorPow.Basic
 import TauCeti.CategoryTheory.Semisimple.Rigid
 
 /-!
@@ -10,6 +11,13 @@ exhaustive list of the roadmap's targets.
 
 The unit is not assumed simple and the simple classes are not assumed finite. Products of matrices
 with finite rows are therefore written as sums over the finite support of a row.
+
+Every headline theorem of the README is statable at the pins. The first main theorem is stated in
+Layer 2. Of the second, the path count, the matching under duality and the finiteness at different
+roots are stated in Layer 3. The part of a fusion graph reachable from a root is connected by its
+definition; the graph is locally finite by the finiteness of rows and the transpose identity of
+Layer 2, and for a self-dual object it is undirected by the transpose identity and the invariance of
+the matrices under isomorphism.
 -/
 
 namespace TauCetiRoadmap.MultitensorFusionGraphs
@@ -19,6 +27,13 @@ open CategoryTheory MonoidalCategory TauCeti
 universe w v u
 
 variable (k : Type w) [Field k] {C : Type u} [Category.{v} C]
+
+/-! ## Layer 1: components and multiplicities -/
+
+/-- A simple object is isomorphic to its double dual, for any unit (1.2). -/
+theorem nonempty_iso_rightDual_rightDual [Abelian C] [IsFiniteSemisimpleCategory C]
+    [MonoidalCategory C] [MonoidalPreadditive C] [RigidCategory C] (z : C) [Simple z] :
+    Nonempty (z ≅ (zᘁ)ᘁ) := sorry
 
 /-! ## Layer 2: fusion matrices -/
 
@@ -36,9 +51,9 @@ of `y` in `z ⊗ x`. -/
 noncomputable def leftFusionMatrix (z : C) : Matrix (SimpleClasses C) (SimpleClasses C) ℕ :=
   Matrix.of fun x y ↦ Module.finrank k (z ⊗ x.repr ⟶ y.repr)
 
-/-- For the representative of a simple class the left fusion matrix is the one of the library. -/
-theorem leftFusionMatrix_repr (S : SimpleClasses C) :
-    leftFusionMatrix k S.repr = fusionMatrix k S := sorry
+/-- The left fusion matrix of the representative of a simple class is the library's fusion matrix
+of that class, so the two put `z` on the same side. -/
+example (S : SimpleClasses C) : leftFusionMatrix k S.repr = fusionMatrix k S := rfl
 
 end Matrices
 
@@ -69,9 +84,6 @@ section Rigid
 
 variable [RigidCategory C]
 
-/-- A simple object is isomorphic to its double dual, for any unit (1.2). -/
-theorem nonempty_iso_rightDual_rightDual (z : C) [Simple z] : Nonempty (z ≅ (zᘁ)ᘁ) := sorry
-
 /-- The transpose of a right fusion matrix is that of the dual object (2.2). -/
 theorem rightFusionMatrix_rightDual (z : C) :
     rightFusionMatrix k (zᘁ) = (rightFusionMatrix k z).transpose := sorry
@@ -84,27 +96,52 @@ end Rigid
 
 /-! ## Layer 3: fusion graphs -/
 
-/-- The vertices of the right fusion graph of `z` (3.1): the simple classes, with the object `z`
-recorded in the type. -/
+/-- The vertices of the right fusion graph of `z` over `k` (3.1): the simple classes, with the
+field and the object `z` recorded in the type, so that the arrows are an instance. -/
 @[nolint unusedArguments]
-def FusionGraph (_z : C) : Type _ := SimpleClasses C
+def FusionGraph (_k : Type w) (_z : C) : Type u := SimpleClasses C
 
 /-- The arrows from `x` to `y` in the right fusion graph of `z` are indexed by the multiplicity of
 `y` in `x ⊗ z` (3.1). -/
-@[reducible]
-noncomputable def fusionQuiver (z : C) : Quiver (FusionGraph z) where
+noncomputable instance fusionQuiver (z : C) : Quiver (FusionGraph k z) where
   Hom x y := Fin (rightFusionMatrix k z x y)
-
-/-- The right tensor powers `x ⊗ z ⊗ ⋯ ⊗ z`, bracketed to the left. -/
-def tensorPow (x z : C) : ℕ → C
-  | 0 => x
-  | n + 1 => tensorPow x z n ⊗ z
 
 /-- The number of paths of length `n` from `x` to `y` in the right fusion graph of `z` is the
 multiplicity of `y` in `x ⊗ z^n` (3.1). -/
 theorem card_path_eq_finrank (z : C) (x y : SimpleClasses C) (n : ℕ) :
-    letI := fusionQuiver k z
-    Nat.card {p : Quiver.Path (V := FusionGraph z) x y // p.length = n} =
-      Module.finrank k (tensorPow x.repr z n ⟶ y.repr) := sorry
+    Nat.card {p : Quiver.Path (V := FusionGraph k z) x y // p.length = n} =
+      Module.finrank k (x.repr ⊗ tensorPow z n ⟶ y.repr) := sorry
+
+/-- The vertices of the right fusion graph of `z` seen from the simple class `x` (3.2): the simple
+classes that occur in `x ⊗ z^n` for some `n`. -/
+def reachableClasses (z : C) (x : SimpleClasses C) : Set (SimpleClasses C) :=
+  {y | ∃ n, Module.finrank k (x.repr ⊗ tensorPow z n ⟶ y.repr) ≠ 0}
+
+section SelfDual
+
+variable [RigidCategory C]
+
+/-- **Matching** (3.3). Let `z` be self-dual, let `i` and `j` be the classes of two simple summands
+of the unit, and let `y` be a simple class of source `i` and target `j`, that is, with
+`i ⊗ y` and `y ⊗ j` nonzero. Then for every `n` the multiplicity of `y` in `i ⊗ z^n` is that of
+`y*` in `j ⊗ z^n`. So `y ↦ y*` is a depth-preserving bijection from the vertices of target `j`
+seen from `i` to the vertices of target `i` seen from `j`. -/
+theorem finrank_tensorPow_hom_eq_dual (z : C) (hz : Nonempty (z ≅ zᘁ))
+    (i j y : SimpleClasses C) (hi : simpleMultiplicities (𝟙_ C) i ≠ 0)
+    (hj : simpleMultiplicities (𝟙_ C) j ≠ 0) (hyi : ¬ Limits.IsZero (i.repr ⊗ y.repr))
+    (hyj : ¬ Limits.IsZero (y.repr ⊗ j.repr)) (n : ℕ) :
+    Module.finrank k (i.repr ⊗ tensorPow z n ⟶ y.repr) =
+      Module.finrank k (j.repr ⊗ tensorPow z n ⟶ y.dual.repr) := sorry
+
+/-- **Finiteness at different roots** (3.3). Let `z` be self-dual and let `i` and `j` be the
+classes of two simple summands of the unit such that `i ⊗ z^m ⊗ j` is nonzero for some `m`. Then
+the graph of `z` seen from `i` is finite exactly when the one seen from `j` is. -/
+theorem finite_reachableClasses_iff (z : C) (hz : Nonempty (z ≅ zᘁ))
+    (i j : SimpleClasses C) (hi : simpleMultiplicities (𝟙_ C) i ≠ 0)
+    (hj : simpleMultiplicities (𝟙_ C) j ≠ 0)
+    (hm : ∃ m, ¬ Limits.IsZero (i.repr ⊗ tensorPow z m ⊗ j.repr)) :
+    (reachableClasses k z i).Finite ↔ (reachableClasses k z j).Finite := sorry
+
+end SelfDual
 
 end TauCetiRoadmap.MultitensorFusionGraphs

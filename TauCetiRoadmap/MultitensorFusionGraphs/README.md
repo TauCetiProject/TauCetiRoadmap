@@ -21,8 +21,9 @@ from `1_i` with those of target i seen from `1_j`, at equal distance from the ro
 joins i to j, then the graph seen from `1_i` is finite exactly when the one seen from `1_j` is. Cayley
 graphs of groups, McKay graphs of finite groups and the principal graphs of subfactors are examples.
 
-The roadmap builds on Tau Ceti's semisimple categories, their simple classes and multiplicities, and extends
-the fusion coefficients and fusion matrices there from simple objects of a category with simple unit.
+The roadmap builds on Tau Ceti's semisimple categories, their simple classes and multiplicities. It extends
+the fusion coefficients and fusion matrices there, defined for simple objects, to arbitrary objects, and the
+double dual and the transitivity of the fusion rules, proved there for a simple unit, to any unit.
 [PrincipalGraphPathCalculus](../PrincipalGraphPathCalculus/README.md) applies it to a generator of a unitary
 multitensor category, whose two rooted fusion graphs are the principal graphs.
 [PivotalSpherical](../PivotalSpherical/README.md) treats categories with simple unit.
@@ -38,7 +39,7 @@ matrices and their algebra, with dimension functions and the Grothendieck ring. 
   on morphisms. This is a semisimple multitensor category (Etingof–Gelaki–Nikshych–Ostrik, Definition
   4.1.1). The set `Irr` of classes of simple objects, `TauCeti.SimpleClasses C`, may be infinite, and the
   unit need not be simple.
-- **Products.** `ab` means `a ⊗ b`. `z^n` is the n-fold tensor power, with `z^0 = 𝟙`.
+- **Products.** `ab` means `a ⊗ b`. `z^n` is the n-fold tensor power `TauCeti.tensorPow`, with `z^0 = 𝟙`.
 - **Duals.** `z*` is the right dual `zᘁ` of Mathlib, with `𝟙 → z z*` and `z* z → 𝟙`. In the source just
   cited this object is called the left dual.
 - **Multiplicity.** `[a : b] = dim_k Hom(a, b)`. For simple y, `[a : y]` is the multiplicity of y in a. The
@@ -96,11 +97,12 @@ Prove the following.
 - If a and b are nonzero of types `(i, j)` and `(j, l)`, then `ab ≠ 0` (Etingof–Gelaki–Nikshych–Ostrik,
   Exercise 4.3.11(1), p. 70). Route: `1_j` is a direct summand of `a* a`, so b is a direct
   summand of `a* a b`.
-- For a simple object z, `z*` is simple and `z ≅ z**` (Etingof–Gelaki–Nikshych–Ostrik, Proposition 4.8.1, p.
-  76). So `TauCeti.SimpleClasses.dual` is an involution of `Irr`, written `x ↦ x*`, and `z ≅ z**` for every
-  object z. The isomorphism is not claimed to be natural or monoidal. This extends
-  `TauCeti.nonempty_iso_rightDual_rightDual` and `TauCeti.SimpleClasses.dual_dual`, which assume that the
-  unit is simple; the route is the same, since the coevaluation of z is nonzero for any unit.
+- For a simple object z, `z*` is simple and `z ≅ z**` (`nonempty_iso_rightDual_rightDual`;
+  Etingof–Gelaki–Nikshych–Ostrik, Proposition 4.8.1, p. 76). So `TauCeti.SimpleClasses.dual` is an
+  involution of `Irr`, written `x ↦ x*`, and `z ≅ z**` for every object z. The isomorphism is not claimed
+  to be natural or monoidal. This extends `TauCeti.nonempty_iso_rightDual_rightDual` and
+  `TauCeti.SimpleClasses.dual_dual`, which assume that the unit is simple; the route is the same, since the
+  coevaluation of z is nonzero for any unit.
 - For simple z of type `(i, j)`, `1_i` has multiplicity one in `z z*` and `1_j` has multiplicity one in
   `z* z`, and no other summand of the unit occurs in either. For simple z and w, `Σ_i [zw : 1_i]` is 1 if
   `w ≅ z*` and 0 otherwise.
@@ -128,10 +130,10 @@ For all objects a, b, c prove the following.
 
 Routes: the first statement and associativity are the additivity of `Hom` in each variable with Schur's
 lemma. Reciprocity counts dimensions across the adjunctions (Etingof–Gelaki–Nikshych–Ostrik, Proposition
-2.10.8), using `b ≅ b**` of 1.2 for the second form. Duality is the contravariant equivalence `a ↦ a*`. For
-transitivity take a simple summand z of `x* y`, which is nonzero by 1.2. With simple a, b, c and simple unit
-these are `TauCeti.fusionCoeff_dual_left`, `TauCeti.fusionCoeff_dual_right` and
-`TauCeti.exists_fusionCoeff_pos_right`.
+2.10.8), using `a ≅ a**` of 1.2 for the second form. Duality is the contravariant equivalence `a ↦ a*`. For
+transitivity take a simple summand z of `x* y`, which is nonzero by 1.2. For simple a, b, c and any unit,
+reciprocity is `TauCeti.fusionCoeff_dual_left` and `TauCeti.fusionCoeff_dual_right`; with a simple unit,
+transitivity is `TauCeti.exists_fusionCoeff_pos_right` and `TauCeti.exists_fusionCoeff_pos_left`.
 
 *Needs:* §1.2; Tau Ceti `TauCeti.simpleMultiplicities`,
 `TauCeti.finrank_hom_simple_eq_simpleMultiplicities`,
@@ -151,9 +153,11 @@ None in this roadmap; Mathlib and Tau Ceti.
 
 ### 2.1 Left and right fusion matrices
 
-Define `R_z` and `L_z` of the Conventions for every object z of C. Prove the following.
+Define `R_z` and `L_z` of the Conventions for every object z of C, as `rightFusionMatrix` and
+`leftFusionMatrix`. Prove the following.
 
-- `R_z` and `L_z` depend only on the isomorphism class of z. Every row and every column has finite support.
+- `R_z` and `L_z` depend only on the isomorphism class of z. Every row and every column has finite support
+  (for the rows of `R_z`, `finite_support_rightFusionMatrix`).
 - `R_(a⊕b) = R_a + R_b` and `L_(a⊕b) = L_a + L_b`, so `R_z = Σ_(w∈Irr) [z : w] R_w`, and the same for L.
 - `L_z = TauCeti.fusionMatrix` at the class of z for simple z, and `R_z(x, y)` is then the fusion
   coefficient `N_(xz)^y`.
@@ -177,11 +181,12 @@ are rows of `R_(z*)`, by reciprocity; nonzero rows and columns come from 1.2.
 
 For all objects a and b prove the following, each product being a finite sum in each entry.
 
-- `R_a R_b = R_(ab) = Σ_(z∈Irr) [ab : z] R_z`, and `L_a L_b = L_(ba)`.
-- `L_a R_b = R_b L_a`, with `(x, y)` entry `[axb : y]`.
-- `R_(z*) = R_zᵀ` and `L_(z*) = L_zᵀ`.
-- **Conjugation.** `L_z(x, y) = R_(z*)(x*, y*)`. So the permutation `x ↦ x*` of `Irr` carries `L_z` to
-  `R_(z*)`.
+- `R_a R_b = R_(ab) = Σ_(z∈Irr) [ab : z] R_z`, and `L_a L_b = L_(ba)` (`finsum_rightFusionMatrix_mul`,
+  `finsum_leftFusionMatrix_mul`).
+- `L_a R_b = R_b L_a`, with `(x, y)` entry `[axb : y]` (`finsum_leftFusionMatrix_mul_rightFusionMatrix`).
+- `R_(z*) = R_zᵀ` (`rightFusionMatrix_rightDual`) and `L_(z*) = L_zᵀ`.
+- **Conjugation.** `L_z(x, y) = R_(z*)(x*, y*)` (`leftFusionMatrix_eq_rightFusionMatrix_dual`). So the
+  permutation `x ↦ x*` of `Irr` carries `L_z` to `R_(z*)`.
 - `R_a = R_b` only when `a ≅ b`, and the same for L.
 
 When `Irr` is finite, state them for `Matrix`. For simple z, `L_(z*) = L_zᵀ` is `TauCeti.fusionMatrix_dual`.
@@ -215,8 +220,9 @@ and `d(ab) = d(a) d(b)` for a of type `(i, j)` and b of type `(j, l)`. Prove the
 - For a commutative ring A, `a ↦ (d(a_ij))_(i,j)` is a bijection from dimension functions with values in A
   to the ring homomorphisms `K₀(C) → Mat_I(A)` that send the class of every object of type `(i, j)` to a
   multiple of the matrix unit `e_ij` and that send `[1_i]` to `e_ii`. When the unit is simple these are the
-  ring homomorphisms `K₀(C) → A`, and the first statement is
-  `TauCeti.SplitK0.fusionMatrix_map_mulVec_ringHom`.
+  ring homomorphisms `K₀(C) → A`. For simple z and finitely many simple classes, the left-matrix form of the
+  first statement is `TauCeti.SplitK0.fusionMatrix_map_mulVec_ringHom`, which is stated there for any unit
+  and every ring homomorphism from `K₀(C)`.
 
 A dimension function is not claimed to exist, and when there are several unit summands it is not a ring
 homomorphism to A. The statements without a citation are this roadmap's, from 1.1, 2.1 and 2.2.
@@ -241,14 +247,14 @@ Layer 1.
 ### 3.1 Fusion graphs and path counts
 
 For an object z define the right fusion graph `Γ(z)`, with vertex set `Irr` and `R_z(x, y)` arrows from x to
-y, and the left fusion graph `Γˡ(z)`, with `L_z(x, y)` arrows. More generally, for a family of objects
-`(z_c)_(c∈S)` define the graph with arrows labelled by S, the arrows with label c being those of `Γ(z_c)`.
-Prove the following.
+y (the instance `fusionQuiver` on the type `FusionGraph`, which records k and z), and the left fusion graph
+`Γˡ(z)`, with `L_z(x, y)` arrows. More generally, for a family of objects `(z_c)_(c∈S)` define the graph
+with arrows labelled by S, the arrows with label c being those of `Γ(z_c)`. Prove the following.
 
 - `Γ(z)` and `Γˡ(z)` are locally finite.
-- The number of paths in `Γ(z)` of length n from x to y is `[x z^n : y]`. For labels `c_1, …, c_n`, the
-  number of paths from x to y with these labels in order is `[x z_(c_1) ⋯ z_(c_n) : y]`. In `Γˡ(z)` the
-  number of paths of length n from x to y is `[z^n x : y]`.
+- The number of paths in `Γ(z)` of length n from x to y is `[x z^n : y]` (`card_path_eq_finrank`). For
+  labels `c_1, …, c_n`, the number of paths from x to y with these labels in order is
+  `[x z_(c_1) ⋯ z_(c_n) : y]`. In `Γˡ(z)` the number of paths of length n from x to y is `[z^n x : y]`.
 - **Reversal.** `Γ(z*)` has as many arrows from y to x as `Γ(z)` has from x to y. If `z ≅ z*`, then `Γ(z)`
   has as many arrows from x to y as from y to x, so it is an undirected multigraph.
 - **Conjugation.** `x ↦ x*` and a choice of bijections between arrows give an isomorphism of quivers
@@ -259,7 +265,7 @@ Prove the following.
 The statements are this roadmap's: the counts follow from 2.2 by induction on n, and the others are 2.1 and
 2.2 read as statements about arrows.
 
-*Needs:* §§2.1, 2.2; Mathlib `Quiver`, `Quiver.Path`.
+*Needs:* §§2.1, 2.2; Mathlib `Quiver`, `Quiver.Path`; Tau Ceti `TauCeti.tensorPow`.
 
 **Checks.**
 
@@ -270,9 +276,9 @@ The statements are this roadmap's: the counts follow from 2.2 by induction on n,
 
 ### 3.2 The graph seen from a vertex
 
-For a simple object x let `V(z, x)` be the set of simple classes y that occur in `x z^n` for some `n ≥ 0`,
-and let `Γ(z, x)` be the full subgraph of `Γ(z)` on it, with root x. The depth of `y ∈ V(z, x)` is the least
-such n. Prove the following.
+For a simple object x let `V(z, x)` (`reachableClasses`) be the set of simple classes y that occur in
+`x z^n` for some `n ≥ 0`, and let `Γ(z, x)` be the full subgraph of `Γ(z)` on it, with root x. The depth of
+`y ∈ V(z, x)` is the least such n. Prove the following.
 
 - `V(z, x)` is the set of vertices reachable from x by paths in `Γ(z)`, and the depth of y is the least
   length of such a path. The number of these shortest paths is `[x z^n : y]` at n the depth.
@@ -303,15 +309,16 @@ Suppose that `z ≅ z*`. Prove the following.
   of x′ and y lies in `V(z, 1_i)`. So the restrictions of these right fusion matrices to `V(z, 1_i)`
   satisfy the sum, product and transpose identities of 2.1 and 2.2 and the first statement of 2.3, with the
   sums taken over `V(z, 1_i)`.
-- **Matching.** `y ↦ y*` is a depth-preserving bijection from the vertices of target j of `Γ(z, 1_i)` to the
-  vertices of target i of `Γ(z, 1_j)`. In particular it is a depth-preserving involution of the vertices of
-  target i of `Γ(z, 1_i)`.
+- **Matching.** For y of source i and target j and every n, `[1_i z^n : y] = [1_j z^n : y*]`
+  (`finrank_tensorPow_hom_eq_dual`). So `y ↦ y*` is a depth-preserving bijection from the vertices of
+  target j of `Γ(z, 1_i)` to the vertices of target i of `Γ(z, 1_j)`. In particular it is a
+  depth-preserving involution of the vertices of target i of `Γ(z, 1_i)`.
 - **Left multiplication.** Let w be of type `(i, i)` and a finite direct sum of simple constituents of the
   `z^n`. For `b, c ∈ V(z, 1_i)` of target j, `[wb : c] = R_(w*)(b*, c*)`, an entry of a right fusion matrix
   restricted to `V(z, 1_j)`.
 - **Finiteness at different roots.** Let m be the least number with `1_i z^m 1_j ≠ 0`, supposing that there
-  is one. Then `V(z, 1_i)` is finite exactly when `V(z, 1_j)` is, and the largest depths of their vertices
-  then differ by at most m.
+  is one. Then `V(z, 1_i)` is finite exactly when `V(z, 1_j)` is (`finite_reachableClasses_iff`), and the
+  largest depths of their vertices then differ by at most m.
 - **Bipartite graphs.** Suppose that `z = u ⊕ u*` with u of type `(i, j)` and `i ≠ j`. Every edge of `Γ(z)`
   joins a vertex of target i and one of target j, so `Γ(z)` is bipartite. In `Γ(z, 1_i)` the depth of y is
   even when `t(y) = i` and odd when `t(y) = j`.
@@ -382,9 +389,11 @@ algebra is larger than k.
   `TauCeti.SimpleClasses.dual_dual`.
 - Fusion rules of simple classes: `TauCeti.fusionCoeff`, `TauCeti.fusionMatrix`,
   `TauCeti.fusionCoeff_eq_simpleMultiplicities`, `TauCeti.fusionCoeff_dual_left`,
-  `TauCeti.fusionCoeff_dual_right`, `TauCeti.fusionMatrix_dual`, `TauCeti.exists_fusionCoeff_pos_right`.
+  `TauCeti.fusionCoeff_dual_right`, `TauCeti.fusionMatrix_dual`. For a simple unit,
+  `TauCeti.exists_fusionCoeff_pos_right` and `TauCeti.exists_fusionCoeff_pos_left`.
 - The Grothendieck ring: `TauCeti.SplitK0`, `TauCeti.SplitK0.simpleBasis`,
   `TauCeti.SplitK0.simpleBasis_repr_of`, `TauCeti.SplitK0.fusionMatrix_map_mulVec_ringHom`.
+- Tensor powers: `TauCeti.tensorPow`.
 
 ## References
 
