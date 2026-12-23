@@ -8,8 +8,8 @@ module
 /-!
 # Reshetikhin–Turaev surgery invariants: target signatures
 
-These are suggested forms, not an exhaustive checklist. The mathematical specification is
-`README.md`; an implementation must cover its statements and their complete basic API.
+The roadmap is `README.md`. This file gives suggested forms, not an exhaustive checklist;
+it is not the mathematical specification.
 
 At the pinned Tau Ceti and Mathlib revisions, the following headlines cannot yet be stated
 against their actual carriers. Each omission below identifies the construction that must precede
@@ -31,8 +31,9 @@ for the category, geometric link evaluation, or surgery invariant.
   in the filled manifold and its transported neighborhood/framing data. The intended hypotheses
   quantify over orientation-preserving diffeomorphisms of the actual fillings or decorated pairs,
   and the conclusion is existence of the finite move sequence described in the README.
-  Consume TangentialBordism §8.4's integral geometric oriented four-bordism comparison and
-  CerfTheory §3.5 and §§6.1–6.2; do not replace these with signature numbers attached to a link.
+  Consume KirbyCalculus §3.4's absolute converse and Roberts' theorem with boundary. The
+  filling comparison and reduction through the exterior of a standard decorated unlink
+  belong here; the bordism and Cerf-theoretic completeness proofs belong to KirbyCalculus.
 
 * **Presentation independence of `WRT_C` (§1.2).**
   The scalar invariant is not yet defined: its missing inputs are the actual modular category's

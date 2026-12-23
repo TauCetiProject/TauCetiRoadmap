@@ -8,6 +8,7 @@ Extend the invariant to embedded colored framed links and compare the
 two normalizations below. DiagrammaticCoherence supplies framed ribbon-link
 evaluation, GeometricTopology supplies Dehn filling and surgery presentations,
 FourManifolds supplies framed-link handlebodies and their Kirby moves,
+KirbyCalculus supplies the completeness theorems for surgery presentations,
 and BraidedFusionAndModularData supplies the categorical modular identities.
 Layer 0 connects evaluation with geometric surgery; Layer 1 proves sliding
 and presentation independence; Layer 2 compares normalizations and extends
@@ -50,7 +51,7 @@ Prove disjoint-union multiplicativity and the values of zero-, positive-
 and negative-one-framed unknots colored by Ω: Dim(C), Δ+ and Δ−.
 
 *Needs:* DiagrammaticCoherence §§7.1, 8.1–8.2; PivotalSpherical §§2.1, 6.9, 10.1;
-BraidedFusionAndModularData §§1.1, 3.3; native simple objects, categorical
+BraidedFusionAndModularData §3.3; native simple objects, categorical
 traces, finite sums and scalar endomorphisms.
 
 **Checks.** In Vec, the Ω-colored zero-framed unknot evaluates to 1.
@@ -75,7 +76,8 @@ choices give compatible oriented diffeomorphisms. This comparison is the
 new bridge; it is not a second definition of Dehn filling or a matrix
 assigned to an abstract manifold.
 
-**Converse Kirby theorem.** For every two finite oriented integer-framed
+**Converse Kirby theorem.** Consume KirbyCalculus §3.4 in the following
+form. For every two finite oriented integer-framed
 links L and L′ in S³, if there exists an orientation-preserving
 diffeomorphism M_L ≅ M_L′, there exists a finite sequence from L to L′
 of framed ambient isotopies, component reordering/orientation changes,
@@ -89,24 +91,11 @@ every prescribed diffeomorphism on the nose. Combine this result with
 GeometricTopology §5.2's Lickorish–Wallace theorem to obtain surgery
 presentations of all closed connected oriented smooth 3-manifolds.
 
-Use Kirby's four-dimensional route (Theorem 1, p. 36; §2, pp. 36–37,
-and §3, pp. 37–46). Glue W_L to −W_L′ along an oriented
-boundary identification, equalize the signatures using the ±CP²
-stabilizations of FourManifolds §1.4, and use the integral, geometric
-signature isomorphism σ:Ω₄^SO ≅ ℤ with [CP²] ↦ 1 from
-TangentialBordism §8.4 to obtain an oriented five-dimensional bordism.
-Replace the bordism’s index-one/four critical points by index-three/two
-ones as in Kirby §2. Compare the resulting simply connected four-dimensional
-handlebodies after S²×S² or twisted S²-bundle stabilizations. Kirby §4,
-Proposition 2 and its corollary (p. 48), reduce these stabilizations to the
-supplied Kirby moves. Carry the remaining handle reductions back to framed
-diagrams, using CerfTheory
-§3.5's handle-move theorem and §§6.1–6.2's four-dimensional three-/four-handle
-comparisons. Prove the reduction to the displayed Kirby moves and the
-compatibility with the actual filling bridge here. A rational bordism
-calculation or a numerical equality of signatures alone is insufficient.
-TangentialBordism owns the bordism group and integral signature comparison;
-this roadmap consumes them and owns the completeness deduction.
+KirbyCalculus owns the completeness proof, including its bordism and
+handle reductions. Transport its filling model and move relation through
+the comparison above, checking the band framings and the oriented boundary
+identifications. This roadmap owns that transport, not another proof of
+the converse theorem.
 
 For Q_L(x)=xᵀ(B_L⊗ℝ)x on ℝ^m, set
 e+=sigPos Q_L and e−=sigNeg Q_L.
@@ -118,12 +107,12 @@ The matrix/filling comparison is required; the cokernel theorem and the
 inertia theory themselves remain with their suppliers.
 
 Source: Kirby, *A calculus for framed links in S³*, Inventiones
-Mathematicae 45 (1978), Theorem 1, p. 36, proof §§2–3, pp. 36–46,
-and §4, Proposition 2, p. 48; Sözer–Virelizier §4.1, p. 8.
+Mathematicae 45 (1978), Theorem 1, p. 36; KirbyCalculus §3.4;
+Sözer–Virelizier §4.1, p. 8.
 
 *Needs:* §0.1; FourManifolds §§1.4–1.5; GeometricTopology §5.2;
-DiagrammaticCoherence §7.1; CerfTheory §3.5 and §§6.1–6.2;
-TangentialBordism §8.4; Mathlib quadratic-form signature, equivalence
+DiagrammaticCoherence §7.1; KirbyCalculus §3.4;
+Mathlib quadratic-form signature, equivalence
 invariance, weighted sums of squares and finite-rank scalar extension.
 
 ## Layer 1: Kirby colors and the invariant
@@ -136,14 +125,17 @@ zero-framed loop encircling its strand. Prove its scalar is
 actual categorical Hopf-link S-matrix, simple-dimension nonvanishing and
 the native modular identities; no arbitrary numerical S/T datum suffices.
 
-Use this and the ribbon/fusion decomposition to prove invariance of the
-Ω-colored surgery-link evaluation under framed handle slides. Include
-the band orientation and framing correction, and the version with a
-fixed disjoint colored link carried through the slide. Give the finite
-sum/reindexing and morphism-level ribbon identities underlying sliding,
-not only an equation postulated for every pair of links.
+Use this and the ribbon/fusion decomposition to prove the Kirby-color
+sliding identity for a strand of every object X over an Ω-colored
+component. The two tangles give the same endomorphism of X, even when
+the Ω-colored arc belongs to a knotted component linked with other
+strands. Include the band orientation and transported framing, and
+retain any other colored strands. Extend the identity to formal colors
+by finite linearity; the Ω-over-Ω surgery-component slide is a consequence.
+Give the finite sum/reindexing and morphism-level ribbon identities
+underlying sliding, not only an equation postulated for closed links.
 
-*Needs:* §0.1; BraidedFusionAndModularData §§1.1, 2.1–2.2, 3.3;
+*Needs:* §0.1; BraidedFusionAndModularData §3.3;
 DiagrammaticCoherence §7.1; native finite simple decompositions and
 categorical traces.
 
@@ -213,14 +205,15 @@ In particular both values on S³ and S¹×S² are 1.
 
 **Relative surgery theorem.** For every closed connected oriented smooth
 3-manifold M and every finite embedded oriented framed C-colored link K
-in M, there exist disjoint links L and K̃ in S³, with L integer-framed and
-K̃ carrying the orientations, framings and colors of K, and an
-orientation-preserving diffeomorphism (M_L,K̃) ≅ (M,K). For any two such
+in M, there exist disjoint links L and K̃ in S³, with L oriented
+integer-framed and K̃ carrying the orientations, framings and colors of K,
+and an orientation-preserving diffeomorphism (M_L,K̃) ≅ (M,K). For any two such
 presentations (L,K̃) and (L′,K̃′), if their filled decorated pairs are
 orientation-preserving diffeomorphic preserving the component colors,
 orientations and framings, there exists a finite sequence of framed
-ambient isotopies of the pair, reorderings respecting the labels, Kirby
-moves on L in the complement of K̃, and slides of a component of K̃ over
+ambient isotopies of the pair, reorderings respecting the labels,
+orientation changes of surgery components preserving their integer framings,
+Kirby moves on L in the complement of K̃, and slides of a component of K̃ over
 a component of L, ending at (L′,K̃′). The decorated component retains its
 color; its orientation and framing are transported by the band slide.
 The inverse moves are included. A surgery component is not slid over a
@@ -230,26 +223,55 @@ identification of the filled decorated pairs.
 
 For existence, isotope K away from the surgery solid-torus cores and
 pull it back into the exterior of a Lickorish–Wallace presentation,
-using GeometricTopology §3.3's isotopy extension. For completeness,
-record the decorated strands throughout §0.2's handle comparison, using
-CerfTheory §3.5 and §§6.1–6.2 for the handle events. Prove a local lifting
-lemma: a generic framed isotopy through a filling solid torus is represented
-in the exterior by isotopies and decorated-over-surgery band slides, with
-its normal framing transported. Prove that the handle comparison for a
-chosen decorated-pair identification has no further diagram events, and
-that its final decorated link agrees up to framed colored isotopy. This
-realization and event analysis are additional targets here; the absolute
-converse does not realize a prescribed pair identification by itself.
+using GeometricTopology §3.3's isotopy extension. Prove completeness by
+the following reduction to Roberts' theorem, supplied by KirbyCalculus
+§3.4. Its ambient manifold has boundary; it is not the absolute S³ case.
 
-Kirby §5, Remark 4 (p. 53), explicitly rejects a relative version fixing a
-common surgery sublink, and its non-simply-connected obstruction prevents
-an automatic deduction by freezing a sublink in the handle argument.
-The present target permits decorated strands to move and to slide over
-surgery components; it does not fix a common surgery sublink. Establish
-the displayed relative reduction rather than assuming the absolute
-Theorem 1 or a frozen-region Cerf theorem proves it. Sözer–Virelizier
-§4.2, p. 8, supplies the colored invariant formula, not a theorem of
-relative completeness.
+1. **Decorated unlink reduction.** Every pair (L,K̃) is related by the
+   displayed moves to a pair (J,U), where U is a fixed standard oriented
+   unlink with prescribed component colors and standard zero framings.
+   Establish the local crossing-change and framing-change identities:
+   introduce a disjoint ±1 surgery unknot, slide the affected decorated
+   strands over it, and retain the resulting surgery components as needed.
+   Track the filled decorated pair and its normal framings in each identity.
+   A finite sequence of crossing changes unknots and separates the
+   decorated components; the framing identities give the stated framings.
+2. **Exterior comparison.** For E=S³∖int ν(U), an orientation-preserving
+   identification of the two filled framed colored pairs gives, after
+   matching labelled tubular neighborhoods and correcting their boundary
+   parametrizations by collar isotopies, a diffeomorphism E_J ≅ E_J′
+   equal to the identity on ∂E. The colors match the components; the
+   orientations and framings match the meridian/longitude parametrizations.
+   Prove that each boundary-torus map fixes the meridian and framed
+   longitude in homology, hence is isotopic to the identity by
+   GeometricTopology §1.7.2; extend the correction over a collar using
+   §§1.1, 3.3 after matching the tubes with §1.5. E is compact, connected
+   and oriented. Roberts'
+   Theorem 1 therefore gives a finite sequence of isotopies and O1, O2,
+   O3 moves on J inside E, with its boundary fixed.
+3. **Decorated elimination of O3.** Consume KirbyCalculus §1.2's
+   elimination of O3 in S³ and prove that it can be carried out with the
+   decorated strands retained. In the O3 pair, write A for the framed
+   surgery knot and μ for its small zero-framed surgery meridian.
+   Crossing changes involving A are implemented by slides over μ:
+   surgery strands use surgery-over-surgery slides, and a strand of U
+   uses a decorated-over-μ slide. Track the band framing in both cases.
+   Prove the framed-pair identity that, after these changes, the standard
+   S³ elimination removes the surgery pair and returns the decorated
+   strands by framed isotopy to those of the O3 endpoint. Each O3 step
+   must thereby factor through only the displayed moves, preserving the
+   filled decorated pair, its colors, orientations and normal framings.
+   This is the decorated factorization target; KirbyCalculus supplies
+   the generic S³ elimination.
+
+Compose these three comparisons, including the inverse unlink reductions,
+to obtain the stated relative theorem. The decorated link is allowed to
+move and slide over surgery components. Kirby §5, Remark 4, p. 53,
+concerns instead a calculus fixing a common surgery sublink; Roberts'
+boundary theorem supplies the missing general ambient-manifold input.
+The three decorated comparisons are targets of this roadmap, not the
+statement of Roberts' theorem. Sözer–Virelizier §4.2, p. 8, supplies
+the colored invariant formula.
 
 Define
 
@@ -269,25 +291,30 @@ with D=Δ+=Δ− (hence κ=1), and §13.2, Lemma 13.1, p. 55, for a
 genuine 3-dimensional TQFT and its canonical torus vector. The latter
 lemma is not the anomaly-free categorical formula or a relative
 Kirby-completeness theorem.
+For the exterior completeness input, use Roberts, *Kirby calculus in
+manifolds with boundary*, arXiv:math/9812086v1, Introduction, Theorem 1
+and proof, Stage 1; KirbyCalculus §§1.2, 3.4.
 
 *Needs:* §§0.1–0.2, 1.1–1.2; FourManifolds §§1.4–1.5;
-GeometricTopology §§3.3, 5.2; CerfTheory §3.5 and §§6.1–6.2;
-TangentialBordism §8.4; DiagrammaticCoherence §§7.1, 8.2;
+GeometricTopology §§1.1, 1.5, 1.7.2, 3.3, 5.2;
+KirbyCalculus §§1.2, 3.4; DiagrammaticCoherence §§7.1, 8.2;
 Mathlib scalar integer powers and finite sums.
 
 ## Scope and ownership
 
 This roadmap owns the finite formal-color construction, modular sliding,
-cross-model surgery bridge, Kirby completeness deduction,
+cross-model surgery bridge and transport of Kirby completeness,
 closed 3-manifold invariant, normalization and the
 embedded colored-link extension. DiagrammaticCoherence owns framed ribbon
 isotopy/evaluation, GeometricTopology owns generic Dehn filling and
 Lickorish–Wallace, and BraidedFusionAndModularData owns the categorical
-S/Gauss identities. FourManifolds owns framed-link handlebodies, linking
+S/Gauss identities. KirbyCalculus owns the absolute converse and Roberts'
+theorem for manifolds with boundary; this roadmap owns their application
+to the filling bridge and the decorated-pair reduction. FourManifolds owns
+framed-link handlebodies, linking
 matrices, Kirby moves, oriented boundary diffeomorphisms and the boundary
-homology computation; TangentialBordism owns geometric oriented bordism
-and its integral degree-four signature classification; CerfTheory owns
-the handle-move and three-/four-handle comparisons. Their implementations and specified
+homology computation. The bordism and Cerf-theoretic constructions needed
+by KirbyCalculus remain with its suppliers. Their implementations and specified
 constructions are reused at their existing generality.
 
 General surface state spaces, mapping-class actions, gluing, Maslov/weight
@@ -309,10 +336,10 @@ with geometric surgery presentations.
 
 ### From GeometricTopology
 
-Use §3.3 for isotopy extension and §5.2 for smooth links, solid-torus
-neighborhoods, Dehn filling and
-Lickorish–Wallace surgery presentations. Section 0.2 compares its actual
-fillings with FourManifolds' boundary model and deduces Kirby completeness;
+Use §§1.1, 1.5, 1.7.2 for collars, tubular neighborhoods and torus-isotopy
+classification; §3.3 for isotopy extension; and §5.2 for smooth links,
+Dehn filling and Lickorish–Wallace surgery presentations. Section 0.2 compares its actual
+fillings with FourManifolds' boundary model and transports Kirby completeness;
 §2.1 constructs and proves the relative decorated-pair comparison.
 
 ### From FourManifolds
@@ -324,24 +351,24 @@ boundary homology kernel/cokernel dictionary. Section 0.2 transports
 these supplied results through its filling bridge; it does not rebuild
 moves, boundary invariance or H₁.
 
-### From CerfTheory and TangentialBordism
+### From KirbyCalculus
 
-Use CerfTheory §3.5 for the handle-move theorem on its stated compact
-triads and §§6.1–6.2 for handles of index three and four in dimension four.
-Its relative handle theorem does not by itself supply §2.1’s decorated
-Kirby completeness; the realization and diagram-event analysis remain here.
-Use TangentialBordism §8.4 for the actual geometric oriented coefficient
-group Ω₄^SO≅ℤ with signature and CP² generator, including integral
-injectivity and geometric nullbordism witnesses. These inputs enter
-§0.2's Kirby reduction and §2.1's relative deduction; neither supplier is
-asked to implement another copy of the surgery invariant.
+Use §1.2 for the generic elimination of O3 in S³ and §3.4 for the converse
+Kirby theorem in S³ and Roberts' theorem for
+compact connected oriented 3-manifolds with boundary, with isotopy and
+O1, O2, O3 moves. Section 0.2 transports the S³ result through the actual
+filling comparison; §2.1 reduces decorated pairs to surgery in the
+exterior of a standard unlink and eliminates O3 using decorated slides.
+KirbyCalculus owns the completeness proofs and their bordism/handle
+constructions. This roadmap owns the geometric transport and the
+decorated reduction, including its local framed move identities.
 
 ### From PivotalSpherical and BraidedFusionAndModularData
 
 Use PivotalSpherical §2.1 for scalar traces, §6.9 for characteristic-zero
 nonvanishing, and §10.1 for the spherical-to-ribbon comparison. Their
 hypotheses are retained separately; Layer 10 alone is not a trace supplier.
-Use BraidedFusionAndModularData §§1.1, 2.1–2.2, 3.3 for finite simple classes,
+Use BraidedFusionAndModularData §3.3 for finite simple classes,
 nonzero simple dimensions, categorical S, twist and Gauss identities. In
 particular §3.3 supplies the general-field Δ+Δ− identity; positive or unitary
 specializations are not substituted. Section 1.1 proves the link-level
@@ -362,13 +389,15 @@ the actual filling, and no second inertia or homology library.
 
 ## References
 
-- Sözer and Virelizier, [3d TQFTs and 3-manifold invariants](https://arxiv.org/html/2401.10587v1),
+- Sözer and Virelizier, [3d TQFTs and 3-manifold invariants](https://arxiv.org/abs/2401.10587v1),
   §§2.5, 2.8, 4.1–4.3 and Theorem 4.1, pp. 4, 6–9; §6, p. 13.
 - Reshetikhin and Turaev, *Invariants of 3-manifolds via link polynomials
   and quantum groups*, Inventiones Mathematicae 103 (1991), 547–597.
 - Kirby, *A calculus for framed links in S³*, Inventiones Mathematicae 45
-  (1978), Theorem 1, p. 36; §§2–3, pp. 36–46; §4, Proposition 2,
-  p. 48; §5, Remark 4, p. 53.
+  (1978), Theorem 1, p. 36; §5, Remark 4, p. 53.
+- Roberts, [Kirby calculus in manifolds with boundary](https://arxiv.org/abs/math/9812086v1),
+  Turkish Journal of Mathematics 21 (1997), 111–117, arXiv:math/9812086v1,
+  Introduction, Theorem 1 and proof, Stage 1.
 - Turaev and Virelizier, [On two approaches to 3-dimensional TQFTs](https://arxiv.org/abs/1006.3501v4),
   arXiv:1006.3501v4, §11.1, p. 34, and §13.2, Lemma 13.1, p. 55.
 - Etingof, Gelaki, Nikshych and Ostrik, *Tensor Categories*, AMS, 2015,
