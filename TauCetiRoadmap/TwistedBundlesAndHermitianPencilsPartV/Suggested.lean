@@ -40,10 +40,11 @@ headline theorem lacks:
   TwistedBundlesAndHermitianPencilsPartIV §§2.1–2.4; neither library builds these cochain rings.
 * *Compression* (README §11.2(b)): over every algebraically closed field of characteristic `p`,
   deformation data for a panel with smooth surface admit one degree `A` such that, for every `n`
-  prime to `p` at which they are sufficient and every relative class vanishing on curves, a cochain
-  gerbe carrying the scaled class and twisted bundles of all its powers form a family compressed
-  of degree `A`. Besides `Gerb(X)` and twisted bundles, the statement needs deformation data and
-  sufficiency (TwistedBundlesAndHermitianPencilsPartIII §§24.1–24.2), classes of pairs carried by
+  prime to `p` at which they are sufficient, every root datum of order `n` on `Spec k` and every
+  relative class vanishing on curves, a cochain gerbe carrying the scaled class along that root
+  datum and twisted bundles of all its powers form a family compressed of degree `A`. Besides
+  `Gerb(X)` and twisted bundles, the statement needs deformation data and sufficiency
+  (TwistedBundlesAndHermitianPencilsPartIII §§24.1–24.2), classes of pairs carried by
   cochain gerbes along a root datum (TwistedBundlesAndHermitianPencilsPartIV §0.3,
   TwistedBundlesAndHermitianPencils §4.3) and the frames, letters, repertoires and compressed
   families of RankGapsOnThickCrossesPartII §15.2, none of which has a carrier at these pins.

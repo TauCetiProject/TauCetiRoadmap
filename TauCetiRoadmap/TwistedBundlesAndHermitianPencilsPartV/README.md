@@ -29,9 +29,10 @@ dilated families, and the maps the absolute p^q-Frobenius induces between them. 
   finite family of gerbes admissible for (L, n), some jet templates on C_(j,m) = {x^m = 0} ⊂ X_j with
   allowance c and limit (j + m)^A sample every member at n.
 - **Compression.** Let k be algebraically closed, U.X smooth over k and Δ deformation data for U.
-  There is A such that for every n ≥ 1 prime to p at which Δ is sufficient and every relative class
-  α of (U.X, D) vanishing on curves, some cochain gerbe g carrying c_Δ·α and twisted bundles of one
-  rank and charges 1, g, …, g^(n−1) form a family compressed of degree A.
+  There is A such that for every n ≥ 1 prime to p at which Δ is sufficient, every root datum z of
+  order n on Spec k and every relative class α of (U.X, D) vanishing on curves, some cochain gerbe g
+  carrying c_Δ·α along z and twisted bundles of one rank and charges 1, g, …, g^(n−1) form a family
+  compressed of degree A.
 - **Exclusion from bounded exponent.** Given injectivity at the generic point, compression and the
   geometric deformation statement, if every board over every algebraically closed field of
   characteristic p has bounded exponent, the exclusion statement holds in characteristic p.
@@ -132,10 +133,11 @@ lattice(v) = L_1^(v_1) ⊗ ⋯ ⊗ L_β^(v_β).
 **(iv) Panels, paths and their Frobenius maps.** For a panel U of degree d over k
 (RankGapsOnThickCrosses §1.2): X = U.X, the line bundle H (H_x = H on a panel), the sections x, y, w,
 D_m = {x^m = 0}, D = D_1, H_m = H|_(D_m), the axes, the corners K_(b,m,n) ⊂ D_m and the 2d marked
-points. A path R of U (TwistedBundlesAndHermitianPencilsPartIII §20.1) has a base curve
-B with a function τ cutting out a k-point, a total space 𝒳 proper over B with a split flag, and the
-fibre inclusion ι_R : X → 𝒳; t is the pull-back of τ to 𝒳, the jet X_j (j ≥ 1) is V(t^j) ⊂ 𝒳 with the
-pulled-back flag, and i_j : X → X_j is the closed fibre. As in Part IV, C_(j,m) is the subscheme
+points. A path R of U (TwistedBundlesAndHermitianPencilsPartIII §20.1) has a base B, an affine
+k-scheme smooth of relative dimension 1, with a function τ cutting out a k-point, a total space 𝒳
+proper over B with a split flag, and the fibre inclusion ι_R : X → 𝒳; t is the pull-back of τ to 𝒳,
+the jet X_j (j ≥ 1) is V(t^j) ⊂ 𝒳 with the pulled-back flag, and i_j : X → X_j is the closed fibre.
+As in Part IV, C_(j,m) is the subscheme
 {x^m = 0} of X_j (m ∈ ℕ; C_(j,0) is empty); i_(j,m) : D_m → C_(j,m) is the restriction of i_j and, for
 m ≥ 1, κ : D → C_(j,m) its composite with D ⊂ D_m; the marks of X_j and of C_(j,m) are the images of
 the marked points. Fr_(q,m) : D_(mp^q) → D_m, the jet Frobenius X_(jp^q) → X_j and
@@ -201,15 +203,16 @@ b ∈ ℤ. Prove:
   at d for K.
 
 This statement belongs in AlgebraicModuliForArithmeticGeometry Layer 1, after its section on
-regularity for an ample line bundle, with uniform constants, whose regular resolutions it uses; it is
-stated here, in a section of its own, for 4.1.
+regularity for an ample line bundle, with uniform constants, whose route constructs the regular
+resolutions it uses; it is stated here, in a section of its own, for 4.1.
 
 Route. (a) First fix the length: ℓ larger than the cohomological dimension of quasi-coherent modules
 on Y, which depends on Y only. By the regular resolutions of AlgebraicModuliForArithmeticGeometry
-Layer 1 (its section on regularity for an ample line bundle, with uniform constants), whose constants
-depend on (X, L) and the length, M has a resolution 0 → K_ℓ → F_(ℓ−1) → ⋯ → F_0 → M → 0 of that
-length whose kernels are locally free and whose terms are finite sums of line bundles L^(−c) with c in
-a finite interval I_ℓ fixed by (X, L), b and ℓ. Pull-back along f keeps the resolution exact, all its
+Layer 1 (its section on regularity for an ample line bundle, with uniform constants), which that
+section constructs in the step of its route on regular resolutions and does not list among its
+stated rules, and whose constants depend on (X, L) and the length, M has a resolution
+0 → K_ℓ → F_(ℓ−1) → ⋯ → F_0 → M → 0 of that length whose kernels are locally free and whose terms
+are finite sums of line bundles L^(−c) with c in a finite interval I_ℓ fixed by (X, L), b and ℓ. Pull-back along f keeps the resolution exact, all its
 terms being locally free. Each of the finitely many line bundles f^*L^(−c), c ∈ I_ℓ, is regular at some
 b_c for K by Serre vanishing (SchemeAndStackFoundations §2.6), and dimension shifting along the
 pulled-back resolution makes f^*M regular at C = max_c b_c, which depends on (X, L), (Y, K), f and b
@@ -1075,9 +1078,7 @@ the geometric form from Comp(k).
 TwistedBundlesAndHermitianPencilsPartIV §§0.3, 2.4, 3.1, 3.2 and 12.1;
 TwistedBundlesAndHermitianPencilsPartIII §§24.1 and 24.2; TwistedBundlesAndHermitianPencils
 Conventions (iii); TwistedBundlesAndHermitianPencils §4.4; RankGapsOnThickCrossesPartII §15.2;
-RankTestsAndBlockApproximationPartII 4.1, RankTestsAndBlockApproximationPartII 4.2,
-RankTestsAndBlockApproximationPartII 4.3, RankTestsAndBlockApproximationPartII 4.4 and
-RankTestsAndBlockApproximationPartII 6.4.
+RankTestsAndBlockApproximationPartII §§4.1–4.4 and 6.4.
 
 Locator: OAI26lib, Assembly/TateSurface.lean (Endpoint.PushGood.functionBSD, Endpoint.DilateVanish.functionBSD,
 Endpoint.Available.functionBSD, Coding.Extraction.functionBSD, Carrier.Compression.functionBSD). Status:
@@ -1110,9 +1111,7 @@ TwistedBundlesAndHermitianPencilsPartIV Conventions (v),
 TwistedBundlesAndHermitianPencilsPartIV §§0.3, 2.4, 3.1, 3.2 and 12.1,
 TwistedBundlesAndHermitianPencilsPartIII §§24.1 and 24.2, TwistedBundlesAndHermitianPencils
 Conventions (iii), TwistedBundlesAndHermitianPencils §4.4, RankGapsOnThickCrossesPartII §15.2 and
-RankTestsAndBlockApproximationPartII 4.1, RankTestsAndBlockApproximationPartII 4.2,
-RankTestsAndBlockApproximationPartII 4.3, RankTestsAndBlockApproximationPartII 4.4 and
-RankTestsAndBlockApproximationPartII 6.4.
+RankTestsAndBlockApproximationPartII §§4.1–4.4 and 6.4.
 
 ## Layer 4: the exclusion statement from bounded exponent
 
@@ -1584,10 +1583,12 @@ the routes above use; each cites only sections of that roadmap's own text and th
 ### From TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry
 
 - Layer 1, its section on regularity for an ample line bundle, with uniform constants, which
-  RankGapsOnThickCrosses supplies: regularity at b and bounds, existence, generation, tensor and pull-back
-  rules with constants independent of the bundle, and regular resolutions of every length, whose
-  constants depend on the length; 0.1, 3.1, 4.1, 8.1, 8.3, 10.3. 0.1 is the general statement that
-  belongs after it.
+  RankGapsOnThickCrosses supplies: regularity at b and bounds, and the existence, generation, tensor
+  and pull-back rules with constants independent of the bundle, which that section states; 0.1, 3.1,
+  4.1, 8.1, 8.3, 10.3. 0.1 also uses the regular resolutions of every length, whose constants depend
+  on the length, which are not among the stated rules: the route of that section constructs them in
+  its step on regular resolutions, and 0.1 rests on that step as it is written there. 0.1 is the
+  general statement that belongs after it.
 
 ### From TauCetiRoadmap.EtaleCohomologyFoundations
 
