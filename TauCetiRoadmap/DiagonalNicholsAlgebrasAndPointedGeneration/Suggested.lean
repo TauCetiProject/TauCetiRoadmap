@@ -1,15 +1,39 @@
 module
 
-import Mathlib
+import Mathlib.FieldTheory.IsAlgClosed.Basic
+import Mathlib.LinearAlgebra.Dimension.Finrank
+import Mathlib.RingTheory.Coalgebra.GroupLike
+import Mathlib.RingTheory.Coalgebra.Primitive
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import TauCeti.Algebra.Coalgebra.Subcoalgebra.Basic
 
 /-!
-These signatures are suggested forms, not an exhaustive checklist. The README is
- the definitive specification. Admitted proofs are targets, not completed results.
- The native braided tensor-Hopf, Nichols quotient and coradical diagram are built
- by the cited suppliers; they are not replaced here by empty Prop-valued records.
+Suggested signatures for diagonal Nichols algebras and pointed generation.
+
+The README is the definitive specification, and admitted proofs are targets rather
+than completed results.  This file states the pointed-generation headline using the
+native Hopf, group-like, skew-primitive and subcoalgebra interfaces.  The §2.2
+presentation headline and §3.2 pre-Nichols rigidity headline are not yet statable:
+the pinned libraries do not declare the required Yetter–Drinfeld category or Nichols
+quotient carriers.  The small coordinate and commutator results below are sanity
+checks for formulas used by those future carriers, not substitutes for the headlines.
 -/
 
 namespace TauCetiRoadmap.DiagonalNicholsAlgebrasAndPointedGeneration
+
+/-- A coalgebra is pointed when every simple subcoalgebra is one-dimensional. -/
+def IsPointedCoalgebra (k H : Type*) [Field k] [AddCommGroup H] [Module k H]
+    [Coalgebra k H] : Prop :=
+  ∀ D : TauCeti.Subcoalgebra k H, IsAtom D → Module.finrank k D.carrier = 1
+
+/-- The abelian-grouplike pointed-generation headline of README §3.3. -/
+theorem pointed_generation (k H : Type*) [Field k] [IsAlgClosed k] [CharZero k] [Ring H]
+    [HopfAlgebra k H] [FiniteDimensional k H] (hp : IsPointedCoalgebra k H)
+    (hab : ∀ g h : H, IsGroupLikeElem k g → IsGroupLikeElem k h → g * h = h * g) :
+    Algebra.adjoin k ({a : H | IsGroupLikeElem k a} ∪ {a : H | ∃ g h : H,
+      IsGroupLikeElem k g ∧ IsGroupLikeElem k h ∧
+        Coalgebra.IsSkewPrimitiveElem k g h a}) = ⊤ := by
+  sorry
 
 section Coordinates
 variable {I K : Type*} [Fintype I] [CommRing K]
