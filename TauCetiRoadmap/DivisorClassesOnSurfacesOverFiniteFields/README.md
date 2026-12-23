@@ -1981,7 +1981,9 @@ This roadmap owns:
   theorem of Kato and Trihan with the comparison of its normalization with that of Layer 4 (Layer 5);
 - the statements of the planar input, of its library form `(P_L)` and of the joint statements J6–J8,
   and the deduction of SurfaceTate(p) from them (Layers 6–9), with the classification of pointed
-  `μ_n`-gerbes by the groups of a pair (§8.1);
+  `μ_n`-gerbes by the groups of a pair (§8.1). That classification is not special to this roadmap: it
+  belongs with the gerbes of AlgebraicModuliForArithmeticGeometry Layer 4, and §8.1 states it because
+  the groups of a pair it uses are those of TwistedBundlesAndHermitianPencils §4.3;
 - the statement-file packages, their uniqueness and the two statement-file headlines, the two joints of
   the library's route and the function-field headline on that route (Layer 10).
 
