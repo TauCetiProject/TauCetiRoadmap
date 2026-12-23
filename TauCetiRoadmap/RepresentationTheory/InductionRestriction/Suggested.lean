@@ -16,7 +16,7 @@ The roadmap is `README.md`; this file is not the roadmap. It states the roadmap'
 theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the few
 definitions those statements need.
 
-The headline theorems are those of the README's overview:
+The four headline theorems are those of the README's overview:
 * Clifford's theorem over every field, in structural and in character form (README §5.2,
   `exists_resFDRep_iso_cliffordSum`, `clifford_restrict_character`);
 * the Clifford correspondence over every field (README §5.3, `clifford_correspondence`);
@@ -28,10 +28,11 @@ The headline theorems are those of the README's overview:
   proves that the multiplicity functor is fully faithful on these representations
   (`FDRep.cliffordMultiplicityFunctor_map_bijective`); the statement here,
   `exists_cliffordMultiplicityFunctor_obj_iso`, is that every finite-dimensional module is in its
-  essential image;
-* the supplied relative Maschke theorem, normal-core restriction and relative norm
-  (README §5.4), recorded by `#check` references. Their characteristic-zero equivalence is a
-  direct consequence; the normalized intertwining-map interface is specified in the README.
+  essential image.
+
+The library inputs of README §5.4 (relative Maschke, normal-core restriction and relative norm)
+are pinned by `#check` references. Its one target, normalized averaging on intertwining maps,
+is stated in the README only.
 
 The compatibility of that description with restriction and induction between intermediate
 subgroups `N ≤ T' ≤ T` (README §7.8) is not stated: the pins define the multiplicity functor only
@@ -152,7 +153,7 @@ theorem clifford_correspondence {k : Type u} {G : Type u} [Field k] [Group G]
         Nonempty (TauCeti.indFDRep U ≅ TauCeti.indFDRep U') → Nonempty (U ≅ U')) := by
   sorry
 
-/-! ## Layer 5.4: supplied finite-index semisimplicity and relative norm -/
+-- Library inputs of README §5.4: finite-index semisimplicity and relative norm.
 
 #check Subgroup.finiteIndex_normalCore
 #check Representation.isSemisimpleRepresentation_of_comp_subtype

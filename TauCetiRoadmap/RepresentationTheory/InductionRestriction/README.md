@@ -898,7 +898,7 @@ normal inclusion Pₙ ◁ Bₙ with quotient Sₙ, to pure/full braid semisimpli
 Those are consumers of the criterion; constructing the groups and any geometric descent
 belong to their respective roadmaps.
 
-*Needs:* §5.2; Tau Ceti `Representation.isSemisimpleRepresentation_of_comp_subtype`,
+*Needs:* Tau Ceti `Representation.isSemisimpleRepresentation_of_comp_subtype`,
 `Representation.isSemisimpleRepresentation_comp_subtype`,
 `Representation.isSemisimpleRepresentation_comp_subtype_of_normal_le`, `Representation.relNorm`,
 `Representation.relNormInvariants`, `Representation.relNorm_linHom_apply_comm`,
@@ -936,7 +936,8 @@ belong to their respective roadmaps.
 
 Layer 1's conjugation action for the inertia group; §5.2 for §5.3; Tau Ceti's orbit, inertia and
 multiplicity results, and its finite-dimensional induction and reciprocity for §5.3. Layer 4's
-criterion does not enter the proofs of §§5.2–5.3.
+criterion does not enter the proofs of §§5.2–5.3. Section §5.4 uses only Tau Ceti's relative
+Maschke theorem, normal restriction and relative norm, with their Mathlib inputs listed there.
 
 ## Layer 6: the virtual-character ring, Artin and Brauer induction
 
