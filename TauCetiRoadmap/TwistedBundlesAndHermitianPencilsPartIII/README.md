@@ -165,15 +165,39 @@ sections: the formal library's form (18.1, 19.1, 23.3) is said to follow from th
 19.2, 23.4).
 
 **(vii) Formal statements.** The pinned libraries have schemes and the morphism properties used,
-étale cohomology on the small étale site with extension by zero along étale morphisms (so that the
-relative groups of a pair can be formed), relative cohomology of a morphism of a site (Tau Ceti
-`CategoryTheory.Sheaf.relativeH'`, which gives cohomology with supports), invertible sheaves with
-their pullbacks, tensor products and duals, and total spaces. They lack the pullback of relative
-classes along a map of pairs (it needs the base change of extension by zero along a morphism of
-schemes), restriction maps of étale cohomology with supports along a closed immersion, the Kummer
-class c₁ (TwistedBundlesAndHermitianPencils Conventions (vi)), and the flags and panels of
-RankGapsOnThickCrosses. So none of the headline theorems is statable at the pins: `Suggested.lean`
-states none, and its module docstring records what each lacks.
+étale cohomology on the small étale site with pullback along morphisms of schemes (Tau Ceti
+`CategoryTheory.Sheaf.H.pullback` along `AlgebraicGeometry.Scheme.Hom.smallEtalePullback`) and
+extension by zero along étale morphisms (so that the relative groups of a pair can be formed),
+relative cohomology of a morphism of a site (Tau Ceti `CategoryTheory.Sheaf.relativeH'`, which
+gives cohomology with supports), invertible sheaves with their pullbacks, tensor products and duals,
+and total spaces. In `Suggested.lean` the constant sheaf ℤ/n is `constantZMod`, the coefficient
+sheaf j_!j^*ℤ/n of the pair (X, X ∖ U) of an open U is `pairCoefficients`, π is `pairToAbsolute`,
+the pullback H^i(Y; G) → H^i(X; f^*G) along f : X → Y is `etalePullbackH`, curves over k are
+`IsCurve` and vanishing on curves is `VanishesOnCurves` (Conventions (ii)). The pins do not invert
+the base-change morphism of extension by zero along a morphism of schemes, so the pullback of
+relative classes along a map of pairs is not formed there. For f : X → Y, an open U ⊂ Y with
+inclusion j_U, and V = f⁻¹(U) with inclusion j_V, the canonical morphism
+(j_V)_!(j_V)^*ℤ/n → f^*((j_U)_!(j_U)^*ℤ/n) is `pairExchange`: the transpose, under the adjunction
+(j_V)_! ⊣ (j_V)^*, of the identification of (j_V)^*ℤ/n with the restriction of
+f^*((j_U)_!(j_U)^*ℤ/n) to V. It is an isomorphism, both sides having stalk ℤ/n at the geometric
+points of V and 0 at the others. So for the map of pairs f : (X, X ∖ V) → (Y, Y ∖ U), whose
+boundary is the whole preimage of the boundary, "v = f^*u for some u" is `IsPairPullback`: the image
+of v under `pairExchange` is the pullback of some u. In this form `Suggested.lean` states 18.2 as
+`isPairPullback_of_vanishesOnCurves`, 18.1 as `isPairPullback_of_vanishesOnCurves_of_isAlgebraic`,
+19.2 as `exists_markedCover_extends` and 19.1 as `exists_markedCover_extends_of_isAlgebraic`. The
+pins lack restriction maps of étale cohomology with supports along a closed immersion, which 22.4
+needs; the flags and panels of RankGapsOnThickCrosses, which 23.3, 23.4 and 25.1 need; and the
+Kummer class c₁ (TwistedBundlesAndHermitianPencils Conventions (vi)), which 25.1 needs. So those
+headlines are not stated there, and the module docstring of `Suggested.lean` records what each
+lacks.
+
+**Checks.**
+
+- `pairExchange` is not the zero morphism, and the statements need that: for the structure
+  morphism f : ℙ¹ → Spec k over an algebraically closed k, n ≥ 2 invertible in k and U = Spec k,
+  `IsPairPullback` holds only for v = 0 in H²(ℙ¹; ℤ/n) ≅ ℤ/n, as H²(Spec k; ℤ/n) = 0 and
+  `pairExchange` is injective. With the zero morphism in its place it would hold for every v, and
+  18.2 would say nothing.
 
 ## Layer 1: transport of relative classes along finite maps and marked covers
 
@@ -183,10 +207,10 @@ marked fibre extend over a cover of the base curve (19.1–19.2).
 
 ### 17.1 Covers of a curve marked over a point
 
-Let S be a curve over k, U ⊂ S open and φ a k-point of S. A *cover of (S, U) marked over φ* consists
-of a curve B over k, a morphism f : B → S that is finite, flat, surjective and étale over U, an open
-set W ⊂ B and a k-point m of W with f(m) = φ and W = f⁻¹(U) ∪ {m}. Its *degree* is the rank of the
-finite locally free f.
+Let S be a curve over k, U ⊂ S open and φ a k-point of S. A *cover of (S, U) marked over φ*
+(`MarkedCover`) consists of a curve B over k, a k-morphism f : B → S that is finite, flat,
+surjective and étale over U, an open set W ⊂ B and a k-point m of W with f(m) = φ and
+W = f⁻¹(U) ∪ {m}. Its *degree* is the rank of the finite locally free f.
 
 Prove:
 
@@ -216,7 +240,8 @@ Locator: OAI26lib, SurfaceTate/Transport.lean (Cover). Status: definition.
 Let (X, Z) be a pair and p : X → S, with S, U and φ as in 17.1. For a cover (B, f, W, m) of (S, U)
 marked over φ, let X_W = X ×_S W with boundary Z_W, the preimage of Z, and X_m ⊂ X_W the fibre over
 m with boundary Z_m, the preimage of Z_W. The inclusion X_m → X_W is a map of pairs. The cover
-*extends (X, Z, p) at level n* if restriction H²(X_W, Z_W; ℤ/n) → H²(X_m, Z_m; ℤ/n) is onto.
+*extends (X, Z, p) at level n* (`MarkedCover.Extends`) if restriction
+H²(X_W, Z_W; ℤ/n) → H²(X_m, Z_m; ℤ/n) is onto.
 
 Prove:
 
@@ -886,8 +911,10 @@ n).
   §A1.0.4) gives h_α, depending only on a presentation of A_α/(x). Put
   N₀ = max_α (2h_α + 1) over all the charts and their finite intersections.
 - (2) *Reduction to the charts.* Let N ≥ N₀ and C, r, δ, (Y, f, b, y), E, n be as in 22.3. If
-  bad(δ) = ∅ there is nothing to prove. Otherwise r is nonconstant, since δ = (r^*g)^N ≠ 0 near
-  bad(δ). Choose an affine open W′ ⊂ C containing bad(δ), inside r⁻¹(U) and inside an open where
+  bad(δ) = ∅ there is nothing to prove. Otherwise r is nonconstant: δ = (r^*g)^N ≠ 0 near bad(δ)
+  excludes a constant r with value in bad(g), where r^*g would be the zero section, and if r were
+  constant with value in good(g), δ would generate near bad(δ), so bad(δ) would be empty. Choose an
+  affine open W′ ⊂ C containing bad(δ), inside r⁻¹(U) and inside an open where
   δ = (r^*g)^N, on which Δ is trivial; there δ = a·q^N for a unit a and q = r^*p, a nonzerodivisor on
   W′. By 22.1(a), restrict to b⁻¹(W′) ∩ f⁻¹(s⁻¹U), which contains Y_0 = b⁻¹(bad δ), as s∘f = r∘b;
   by 21.1(b)–(c) this is a dilatation of x|_(s⁻¹U) along r|_(W′) by q^N. By 22.1(c) and induction on
@@ -1473,7 +1500,10 @@ them, 18.1, 19.1 and 23.3, for fields and schemes in universe 0.
 ### From Mathlib
 
 - `CategoryTheory.Sheaf.H` on `AlgebraicGeometry.Scheme.smallEtaleTopology`: étale cohomology
-  (Conventions (i)).
+  (Conventions (i)), with `CategoryTheory.Sheaf.H.map` (the map induced by a morphism of sheaves) and
+  `CategoryTheory.constantSheaf`, for the relative groups and π of Conventions (vii).
+- `topologicalKrullDim` (dimension), `AlgebraicGeometry.IsAffineOpen`, `Algebra.IsAlgebraic` and
+  fibre products of schemes, for the statements of 18.1–19.2 named in Conventions (vii).
 - `AlgebraicGeometry.IsFinite`, `AlgebraicGeometry.Flat`, `AlgebraicGeometry.Etale`,
   `AlgebraicGeometry.IsProper`, `AlgebraicGeometry.IsAffineHom`, `AlgebraicGeometry.SmoothOfRelativeDimension`,
   `AlgebraicGeometry.UniversallyClosed` and `AlgebraicGeometry.UniversallyInjective`, with their
@@ -1485,7 +1515,19 @@ them, 18.1, 19.1 and 23.3, for fields and schemes in universe 0.
 ### From Tau Ceti
 
 - `AlgebraicGeometry.Scheme.Hom.smallEtaleExtensionByZero`: extension by zero along an étale morphism
-  (`TauCeti/AlgebraicGeometry/Sites/Etale/ExtensionByZero.lean`), Conventions (i).
+  (`TauCeti/AlgebraicGeometry/Sites/Etale/ExtensionByZero.lean`), Conventions (i); with
+  `AlgebraicGeometry.Scheme.Hom.smallEtaleExtensionByZeroAdjunction` (j_! ⊣ j^*) and
+  `AlgebraicGeometry.Scheme.Hom.smallEtaleExtensionByZeroCompSmallEtalePullbackIso` (j^*j_! ≅ id for
+  an étale monomorphism), for π and the exchange morphism of Conventions (vii).
+- `CategoryTheory.Sheaf.H.pullback` (`TauCeti/CategoryTheory/Sites/SheafCohomology/Pullback.lean`)
+  along the inverse image `AlgebraicGeometry.Scheme.Hom.smallEtalePullback`, with
+  `AlgebraicGeometry.Scheme.Hom.smallEtalePullbackConstantSheafIso` (the inverse image of a constant
+  sheaf) and `AlgebraicGeometry.Scheme.Hom.smallEtalePullbackSquareIso` (the inverse images along the
+  two sides of a commutative square) (`TauCeti/AlgebraicGeometry/Sites/Etale/Pullback.lean`): pullback
+  of étale cohomology along a morphism of schemes and the exchange morphism, Conventions (vii).
+- `TauCeti.AlgebraicGeometry.IsProjective` (`TauCeti/AlgebraicGeometry/Morphisms/Projective.lean`):
+  projective morphisms, as in TwistedBundlesAndHermitianPencils Conventions (ii), for curves over k
+  and for 18.1–18.2.
 - `CategoryTheory.Sheaf.relativeH'`: relative cohomology of a morphism of a site
   (`TauCeti/CategoryTheory/Sites/SheafCohomology/Relative.lean`), named in Conventions (vii).
 - `TauCeti.AlgebraicGeometry.InvertibleSheaf` (`TauCeti/AlgebraicGeometry/LineBundle/Basic.lean`) and
