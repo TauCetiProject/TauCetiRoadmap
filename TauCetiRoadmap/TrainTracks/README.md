@@ -154,7 +154,7 @@ Prove:
   `z⁻¹ ↦ x⁻¹`. The turn `{x, y}` is sent to the degenerate turn `{z, z}`, so it is illegal.
   The turns `{x, z}` and `{y, z}` are legal, as `{y, z} ↦ {z, x} ↦ {x, z} ↦ {z, x}`. A turn of
   a generator and an inverse of a generator is sent to a turn of the same kind, so it is
-  legal. The only illegal turn is `{x, y}` (clayMargalit17, §6.3).
+  legal. The only nondegenerate illegal turn is `{x, y}` (clayMargalit17, §6.3).
 - The images `z y`, `z`, `x` take only the turn `{z⁻¹, y}`, which is legal: a train track map.
 - For `a ↦ a b`, `b ↦ b⁻¹`: `dir` sends `a⁻¹` and `b` to `b⁻¹`, and the image `a b` takes the
   turn `{a⁻¹, b}`, which is illegal: not a train track map.
@@ -178,8 +178,8 @@ For `φ.IsTrainTrack` with `M = φ.transitionMatrix`, prove:
 
 - For `a ↦ a b`, `b ↦ a`: `norm ((φ ^ k) (of a)) = Nat.fib (k + 2)` and
   `norm ((φ ^ k) (of b)) = Nat.fib (k + 1)`.
-- For `a ↦ a b`, `b ↦ b⁻¹`, not a train track map: `φ ^ 2 = 1`, while the column sums of
-  `M ^ k` grow linearly.
+- For `a ↦ a b`, `b ↦ b⁻¹`, not a train track map: `φ ^ 2 = 1`, while the column sum of
+  `M ^ k` at `a` is `k + 1`.
 
 ### Dependencies
 
@@ -244,7 +244,7 @@ For `φ.IsTrainTrack` with irreducible `M = φ.transitionMatrix` and `λ = M.per
 ### 2.3 The growth rate
 
 Define `φ.growthRate : ℝ`, the limit of `(N k) ^ (1 / k)` for
-`N k = max over a of FreeGroup.norm ((φ ^ k) (of a))`. Prove:
+`N k = max over a of FreeGroup.norm ((φ ^ k) (of a))`, which is `0` for empty `α`. Prove:
 - the limit exists (`tendsto_growthRate`), as `N (j + k) ≤ N j * N k`;
 - `FreeGroup.norm ((φ ^ k) g) ≤ N k * FreeGroup.norm g`;
 - for `ψ : MulAut (FreeGroup α)`, the conjugate `ψ ∘ φ ∘ ψ⁻¹` has the growth rate of `φ`
@@ -260,8 +260,9 @@ Define `φ.growthRate : ℝ`, the limit of `(N k) ^ (1 / k)` for
 
 **Checks.**
 
-- An inner automorphism has growth rate `1`: `N k ≤ 2 k * FreeGroup.norm w + 1` for
-  conjugation by `w`.
+- For nonempty `α`, an inner automorphism has growth rate `1`:
+  `1 ≤ N k ≤ 2 k * FreeGroup.norm w + 1` for conjugation by `w`. For empty `α` the growth rate
+  is `0`.
 - For `a ↦ b`, `b ↦ b a b⁻¹`: the matrix `!![0, 1; 1, 2]` is irreducible with
   `λ = 1 + Real.sqrt 2`, and the growth rate is `1`, since `φ ^ 2` is conjugation by `b a`. The
   inequality of the fourth item is strict, and `φ` is not a train track map in this basis.
@@ -729,7 +730,8 @@ tightening of `π ∘ f ∘ s`, for the collapse `π` of `{b, b̄}`. Prove:
 - let `w` be a positive vector with `M *ᵥ w = λ(f) • w` for the matrix `M` of `f`, and suppose
   `w_a ≤ w_b`. Cleaning the valence-two homotopy that collapses `b` gives an irreducible
   representative `f'` on a graph with fewer edges, with `λ(f') ≤ λ(f)`, and strict inequality if
-  `w_a < w_b` (bestvinaHandel92, Lemma 1.13; lyman22, Lemma 2.5);
+  `w_a < w_b` (bestvinaHandel92, Lemma 1.13; lyman22, Lemma 2.5, which assumes that `Γ` has no
+  vertex of valence one; here `Γ` may have some, and cleaning removes them);
 - **small representatives**: if `ι` has `n ≥ 2` elements, then for every irreducible
   representative `f` of `φ` there is an irreducible representative `f'` with `λ(f') ≤ λ(f)` on a
   graph in which every vertex has valence at least three, so with at most `3n − 3` edges.
@@ -833,9 +835,13 @@ point `p` of `e` between `x` and `y` has valence two, and some iterate `D^k` of 
 identifies its two darts `d` and `d'`; take the least `k`.
 
 Perform a small fold (§6.5) along `D^(k−1) d` and `D^(k−1) d'`. The result is tight, as otherwise
-§6.5 gives a smaller eigenvalue. If `k ≥ 2`, these darts are not `d` and `d'`, as `D d ≠ D d'`; so
-`p` still has valence two, and `k` has decreased. Repeat. When `k = 1`, the fold identifies `d` and
-`d'`, so `p` has valence one, and §6.3 gives a smaller eigenvalue. This is a contradiction.
+§6.5 gives a smaller eigenvalue. If `k ≥ 2`, these darts are not `d` and `d'`, as `D d ≠ D d'`; and
+`p` has no other darts, so their common source is not `p`. By the small folds of §6.5, the image of
+`p` still has valence two, and the images of its two darts are first identified by the iterate
+`k − 1` of the new map on darts: an earlier pair `D^j d`, `D^j d'` is not the folded pair, as `D`
+does not identify it. Repeat with the new representative, which has the same eigenvalue. When
+`k = 1`, the fold identifies `d` and `d'`, so `p` has valence one, and §6.3 gives a smaller
+eigenvalue. This is a contradiction.
 
 *Needs:* §§2.1, 5.1–5.3, 6.1–6.5, 7.1.
 
@@ -1044,7 +1050,9 @@ Layers 2–7.
   groups*, Ann. of Math. 135 (1992), 1–51. §1 is the irreducible case; Layers 5–7 state its
   results in the form of lyman22, §2, which gives the numbers of its lemmas.
 - **lyman22.** R. A. Lyman, *Train track maps on graphs of groups*, Groups Geom. Dyn. 16 (2022),
-  1389–1422, arXiv:2102.02848. §2, for graphs with trivial vertex and edge groups.
+  1389–1422, arXiv:2102.02848. §2, for graphs with trivial vertex and edge groups, in the
+  numbering of arXiv:2102.02848v3. In the published version this is §3, and each number `2.n`
+  cited here is `3.n`.
 - **bestvina11.** M. Bestvina, *A Bers-like proof of the existence of train tracks for free
   group automorphisms*, Fund. Math. 214 (2011), 1–12, arXiv:1001.0325. Corollary 7, Remark 8
   and §3.1, in the numbering of arXiv:1001.0325v2.
