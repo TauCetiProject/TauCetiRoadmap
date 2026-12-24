@@ -48,9 +48,10 @@ Layer 1 proves the compactness theorems for bounded sequences in `H¹` and the b
 solutions that are continuous into `H¹`. Layer 2 studies the stationary equation, including the
 existence theorem of Berestycki and Lions for general nonlinearities. Layer 3 proves the sharp
 inequality and characterizes ground states through it. Layer 4 proves symmetry and uniqueness, and
-Layer 5 analyses the linearization. Layer 6 proves stability and Layer 7 instability and the lower
-bound on the blow-up rate. Layer 8 treats the mass-critical equation. Layer 9 treats the standing
-waves of the Klein–Gordon equation, and Layer 10 the excited states.
+Layer 5 analyses the linearization. Layer 6 proves stability, and defines the stability of a set
+for a general evolution equation, and Layer 7 proves instability and the lower bound on the blow-up
+rate. Layer 8 treats the mass-critical equation. Layer 9 treats the standing waves of the
+Klein–Gordon equation, and Layer 10 the excited states.
 
 ## Conventions
 
@@ -145,7 +146,7 @@ Route:
 
 *Needs:* Mathlib's `Function.IsRadial` and `MeasureTheory.integral_fun_norm_addHaar`; PDE §1.2
 (mollification); NonlinearSchrodingerEquations §3.2 (the `L^q` bounds); Tau Ceti's local
-compactness `TauCeti.W1p.isCompactOperator_valueL_restrictL`; and the weak compactness of bounded
+compactness `TauCeti.W1p.isCompactOperator_value_restrictL`; and the weak compactness of bounded
 sequences in `H¹`, from Tau Ceti and VariationalMethods §1.1 (supplier contracts).
 
 ### 1.2 The Brezis–Lieb lemma
@@ -831,7 +832,7 @@ solution is global.
 - For `y ∈ {−1, 0, 1}` the solution is constant. For `y = 0`, `v″ + ((ν − 1)/r)v′ = v`.
 
 *Needs:* Mathlib's contraction principle, implicit function theorem and Picard–Lindelöf theorem;
-Tau Ceti's `ODE.exists_contDiffAt_localFlow`.
+Tau Ceti's `ODE.exists_contDiffOn_localFlow`.
 
 ### 4.4 Uniqueness of the radial profile
 
@@ -1270,7 +1271,10 @@ arXiv:1010.1511, §2, pp. 3–4).
 If `φ ∈ X` and `𝓢_ω′(φ) = 0`, then `T(ωt)φ` is a solution, a **bound state** of the abstract
 equation. It is **stable** when for every `ε > 0` there is `δ > 0` such that every solution with
 `‖u(0) − φ‖_X < δ` exists for all `t ≥ 0` and stays within distance `ε` of `{T(s)φ : s ∈ ℝ}` in
-`X`. Otherwise it is **unstable**.
+`X`. Otherwise it is **unstable**. The `T(s)` are isometries of `X` (Ohta, §2, p. 3) and, by
+Ohta's (2.4), p. 4, map solutions to solutions, so by the statement on symmetries of §6.4 this is
+the stability of §6.4 of the orbit `{T(s)φ : s ∈ ℝ}`, with `𝕋 = [0, ∞)`, `X₀ = X` and
+`dist₀ = dist` the distance of `X`.
 
 **The assumptions** (Ohta, p. 6), for every `ω` in an open interval around a given `ω₀`:
 - (B1) `φ_ω ∈ X` depends on `ω` in a continuously differentiable way, with derivative `φ_ω′`.
@@ -1332,8 +1336,8 @@ needed.
   `G′(φ²/2) = ω`. The form `𝓢_ω″(φ)` is negative at `φ` and zero at `iφ`, and
   `𝔞″(ω) = −1/G″(φ²/2) > 0`. The orbits are the level sets of `𝓠`, so the bound states are stable.
 
-*Needs:* §5.5; §1.6, §4.5, §§5.2–5.4 and NonlinearSchrodingerEquations §5.1–§5.2 (for the Check on
-radial solutions); Tau Ceti's weak compactness; VariationalMethods §1.1.
+*Needs:* §5.5 and §6.4; §1.6, §4.5, §§5.2–5.4 and NonlinearSchrodingerEquations §5.1–§5.2 (for
+the Check on radial solutions); Tau Ceti's weak compactness; VariationalMethods §1.1.
 
 ### 6.3 The Lyapunov estimate
 
@@ -1368,17 +1372,129 @@ continuity in `t`, `u(t)` stays in the neighbourhood of `𝒪_{ω′}` where the
 
 *Needs:* §1.5, §4.5, §5.2 and §5.5; NonlinearSchrodingerEquations §3.4, §4.1, §5.1 and §8.1.
 
+### 6.4 Stability of invariant sets
+
+This section defines the stability of a set for a general evolution equation.
+
+**The setting.** `X` is a set with two functions `dist₀, dist : X × X → [0, ∞]`, called
+distances: `dist₀` measures the size of a perturbation of the data, and `dist` measures distances
+along solutions. The only condition is `dist₀(x, x) = 0` for every `x`. Neither function is
+assumed symmetric or to satisfy the triangle inequality, and `dist` need not vanish on the
+diagonal: every statement and Check of this section holds in this generality. Often `dist₀` and
+`dist` are one pseudometric. For `x ∈ X` and a nonempty `𝒜 ⊆ X`, `dist(x, 𝒜)` is the infimum of
+the `dist(x, a)` over `a ∈ 𝒜`, which is Mathlib's `Metric.infDist` when `dist` is a
+pseudometric, and `dist₀(x, 𝒜)` is defined in the same way. The time range `𝕋` is `[0, ∞)` or
+`ℝ`. The evolution is a predicate on pairs of an interval `I ⊆ 𝕋` with `0 ∈ I` and a map
+`u : I → X`, read as "`u` is a solution on `I`"; such a `u` *starts at* `u(0)`. Solutions need
+not be unique, and need not exist on all of `𝕋`. Data are taken from a set `X₀ ⊆ X` of
+*admissible data*, such as a level set of conserved quantities or a class of functions with a
+symmetry, and `𝒜 ⊆ X₀` is nonempty.
+
+**Stability** (`IsLyapunovStableSet`). The set `𝒜` is **stable** when for every `ε > 0` there is
+`δ > 0` such that every `x ∈ X₀` with `dist₀(x, 𝒜) < δ` satisfies two conditions:
+- some solution on `𝕋` starts at `x`;
+- every solution `u` on an interval `I ⊆ 𝕋` that starts at `x` satisfies `dist(u(t), 𝒜) < ε` for
+  every `t ∈ I`.
+
+Otherwise `𝒜` is **unstable**. For `𝕋 = [0, ∞)` this is stability forward in time, and for
+`𝕋 = ℝ` stability for all real times. When `𝒜` is the orbit of a point, or of a set of special
+solutions, under a group of symmetries of the equation, its stability is called **orbital
+stability**. Two further forms are used. The first is stronger than stability, and so is the
+second when `ℬ = 𝒜`; for a larger `ℬ` the second bounds the distance to `ℬ` only, and need not
+make `𝒜` stable.
+- `𝒜` is **Lipschitz stable** when there are `C, δ > 0` such that every `x ∈ X₀` with
+  `dist₀(x, 𝒜) < δ` is the start of some solution on `𝕋`, and every solution `u` that starts at
+  `x` satisfies `dist(u(t), 𝒜) ≤ C dist₀(x, 𝒜)` for every `t` in its interval.
+- For a set `ℬ ⊇ 𝒜`, `𝒜` is **stable with comparison solutions in `ℬ`** when there are
+  `C, δ > 0` with the following property. Every `x ∈ X₀` with `dist₀(x, 𝒜) < δ` is the start of
+  some solution on `𝕋`, and some solution `U` on `𝕋` with values in `ℬ` satisfies
+  `dist(u(t), U(t)) ≤ C dist₀(x, 𝒜)` for every solution `u` that starts at `x` and every `t` in
+  its interval.
+
+The stability of §6.1, §6.2 and §9.3 is that of the orbit, with `𝕋 = [0, ∞)`, `X₀ = X`, and
+`dist₀ = dist` the distance of `H¹`, of the space `X` of §6.2 and of `H¹ × L²`, for the solutions
+of those sections; for §6.2 see the statement on symmetries below. The second statement of §6.3,
+with the global existence of NonlinearSchrodingerEquations §8.1, is the Lipschitz stability of
+`𝒪_ω` in the setting of §6.1. LyapunovStabilityOfODEs §1.2 is the case of one point,
+`𝒜 = {x₀}`, with `X₀ = X = E`, `dist₀ = dist`, `𝕋 = [0, ∞)`, and the forward solutions of that
+roadmap as the solutions, all of them on `𝕋`.
+
+Prove the following.
+- **The three forms.** Stability with comparison solutions in `𝒜` implies Lipschitz stability,
+  and Lipschitz stability implies stability. For `𝒜 ⊆ ℬ ⊆ ℬ′`, stability with comparison
+  solutions in `ℬ` implies it in `ℬ′`, and gives `dist(u(t), ℬ) ≤ C dist₀(x, 𝒜)` for every
+  `x ∈ X₀` with `dist₀(x, 𝒜) < δ`, every solution `u` that starts at `x` and every `t` in its
+  interval. When `dist` is a pseudometric and `ℬ` lies in the closure of `𝒜`, it implies
+  Lipschitz stability. For other `ℬ` it need not imply that `𝒜` is stable (Checks).
+- **Invariance.** If `𝒜` is stable, some solution on `𝕋` starts at each point of `𝒜`, and every
+  solution `u` that starts in `𝒜` has `dist(u(t), 𝒜) = 0` for every `t` in its interval; when
+  `dist` is a pseudometric, `u` takes its values in the closure of `𝒜` for `dist`.
+- **Symmetries.** Let a group act on `X` by maps that preserve `X₀`, are isometries for `dist₀`
+  and for `dist`, and map every solution on an interval `I` to a solution on `I`. Let `𝒜` be the
+  orbit of a point `φ ∈ X₀`. Then `𝒜` is stable exactly when for every `ε > 0` there is `δ > 0`
+  such that every `x ∈ X₀` with `dist₀(x, φ) < δ` is the start of some solution on `𝕋`, and every
+  solution `u` on an interval `I ⊆ 𝕋` that starts at `x` satisfies `dist(u(t), 𝒜) < ε` for
+  `t ∈ I`.
+
+Route: for the first statement take `U` with values in `𝒜`, so that
+`dist(u(t), 𝒜) ≤ dist(u(t), U(t))`, and for the second take `δ ≤ ε/(2C)`. For a larger `ℬ`,
+`dist(u(t), ℬ) ≤ dist(u(t), U(t))` in the same way, and for `ℬ` in the closure of `𝒜` the
+distances to `𝒜` and to `ℬ` agree, since an infimum over a larger set is smaller and the distance
+to the closure is the distance to `𝒜` (Mathlib's `Metric.infDist_closure`). For invariance,
+`dist₀(x, 𝒜) ≤ dist₀(x, x) = 0` for `x ∈ 𝒜`, so `dist(u(t), 𝒜) < ε` for every `ε > 0`, and for
+a pseudometric Mathlib's `Metric.mem_closure_iff_infDist_zero` applies. For the symmetries,
+given `x` with `dist₀(x, 𝒜) < δ`, choose `g` in the group with `dist₀(x, gφ) < δ`.
+Then `g⁻¹x` lies within `δ` of `φ`, the solutions that start at `x` are the images under `g` of
+those that start at `g⁻¹x`, and `g` maps `𝒜` onto itself.
+
+**Checks.**
+
+In these Checks `X₀ = X` unless stated otherwise, and `dist₀ = dist` is the usual distance.
+
+- Forward and backward times. On `X = ℝ` let the solutions be the restrictions of
+  `t ↦ e^{−t}x` to intervals. The set `{0}` is Lipschitz stable for `𝕋 = [0, ∞)`, with `C = 1`,
+  and unstable for `𝕋 = ℝ`, since `|e^{−t}x| → ∞` as `t → −∞` when `x ≠ 0`.
+- Stability of a set is weaker than closeness to one solution. On `X = ℂ` let the solutions be the
+  restrictions of `t ↦ re^{i(θ + rt)}` with `r ≥ 0` and `θ ∈ ℝ`, a twist. Each circle
+  `𝒜 = {|z| = r}` with `r > 0` is Lipschitz stable for both time ranges, with `C = 1`, since
+  `dist(u(t), 𝒜) = ||u(0)| − r|` is constant. It is not stable with comparison solutions in `𝒜`.
+  If `|u(0)| = r + η` with `0 < |η| < r`, then for every solution `U` with values in `𝒜` the angle
+  between `u(t)` and `U(t)` runs through all values, so the supremum of `|u(t) − U(t)|` over
+  `t ≥ 0` is `2r + η`, which is not at most `C|η|` for small `η`. For the rotation
+  `t ↦ e^{it}x`, the same circles are stable with comparison solutions in `𝒜`, with
+  `U(t) = e^{it}rx/|x|` and `C = 1`. For both, a single point `z₀ ≠ 0` is unstable: by the
+  statement on invariance, the solution that starts at `z₀` would stay at `z₀`.
+- Admissible data matter. On `X = ℝ²` with `𝕋 = [0, ∞)`, let the solutions be the restrictions of
+  `t ↦ (e^{−t}a, e^{t}b)`. The set `{0}` is unstable for `X₀ = ℝ²` and Lipschitz stable for
+  `X₀ = ℝ × {0}`.
+- Comparison solutions in a larger set. On `X = ℝ` with `𝕋 = [0, ∞)`, let the solutions be the
+  restrictions of `t ↦ e^{t}x` to intervals. The set `{0}` is unstable, since `|e^{t}x| → ∞` as
+  `t → ∞` when `x ≠ 0`. It is stable with comparison solutions in `ℬ = ℝ`, with any `C, δ > 0`:
+  for each `x` take `U(t) = e^{t}x` on `𝕋`; every solution `u` that starts at `x` is a
+  restriction of `U`, so `dist(u(t), U(t)) = 0`.
+- Agreement with the library's notion. For a vector field `f` on a real normed space `E`, take
+  `X = E`, `𝕋 = [0, ∞)`, and as the solutions the restrictions to `[0, ∞)` of the members of Tau
+  Ceti's `TauCeti.forwardSolutions f x`, all of them on `𝕋`. Then `{x₀}` is stable exactly when
+  `TauCeti.IsLyapunovStable f x₀`: both ask, for every `ε > 0`, for a `δ > 0` such that every `x`
+  with `dist x x₀ < δ` has a forward solution and every forward solution `γ` from `x` has
+  `dist (γ t) x₀ < ε` for all `t ≥ 0`.
+
+*Needs:* Mathlib's `Metric.infDist`, `Metric.infDist_closure` and
+`Metric.mem_closure_iff_infDist_zero`; Tau Ceti's `TauCeti.forwardSolutions` and
+`TauCeti.IsLyapunovStable` (for the Check on the library's notion).
+
 ### Examples
 
 The acceptance examples of this layer are the two solutions of §6.1, which show that the phase and
-the translations are needed, the radial problem and the planar system of §6.2, and the family
-`λ^{d/2}Q(λ·)` at the mass-critical power.
+the translations are needed, the radial problem and the planar system of §6.2, the family
+`λ^{d/2}Q(λ·)` at the mass-critical power, and the twist of §6.4, whose circles are Lipschitz
+stable but not stable with comparison solutions in the circle itself.
 
 ### Dependencies
 
 Layers 1 and 3–5; NonlinearSchrodingerEquations §3.4, §4.1, §5.1–§5.2 and §8.1; VariationalMethods
-§1.1; Tau Ceti's weak compactness. §7.4 consumes the setting of §6.2, and §9.3 the routes of §6.2
-and §6.3.
+§1.1; Tau Ceti's weak compactness and its Lyapunov stability of equilibria; Mathlib's
+`Metric.infDist`. §7.4 consumes the setting of §6.2, and §9.3 the routes of §6.2 and §6.3.
 
 ## Layer 7: blow-up and instability
 
@@ -1851,8 +1967,11 @@ Let `d ≥ 2`. The orbit of a standing wave `(e^{iωt}φ, iωe^{iωt}φ)` is the
 there is `δ > 0` such that, if `(f, g) ∈ H¹ × L²` lies within distance `δ` of the orbit, then the
 maximal solution of SemilinearWaveEquations §2.1 with data `(f, g)` is global, and every solution
 with these data stays within distance `ε` of the orbit for all `t ≥ 0`. Otherwise it is
-**unstable**. Let `dα < 4` and `ω_c < |ω| < 1`, and let `𝒪` be the orbit of `Φ_ω`. Prove that `𝒪` is
-stable (`exists_energyDistSq_orbit_lt_of_lt_mul_sq`).
+**unstable**. This is the stability of §6.4 of the orbit, with `𝕋 = [0, ∞)`, `X₀ = X = H¹ × L²`
+and `dist₀ = dist` its distance; by the uniqueness of SemilinearWaveEquations §2.1, some solution
+on `[0, ∞)` starts at `(f, g)` exactly when the maximal solution is global. Let `dα < 4` and
+`ω_c < |ω| < 1`, and let `𝒪` be the orbit of `Φ_ω`. Prove that `𝒪` is stable
+(`exists_energyDistSq_orbit_lt_of_lt_mul_sq`).
 
 See Shatah 1983, Theorem 3.1, p. 324, and Theorem 4.1, p. 324, proved on p. 325. Shatah works in
 radial functions for `n ≥ 3` (pp. 313–314), with weak solutions that satisfy the energy inequality
@@ -1889,7 +2008,7 @@ Route (own; it covers `d = 2` and nonradial data), as in §6.2 and §6.3, with �
   Its `L²` distance to every translate of `e^{iωt}Q_c` is at least `‖Q_{c′}‖₂`, as in §6.1.
 - Step 2 needs `ω ≠ 0`. At `ω = 0`, `𝔞″(0) = −M(Q) < 0`, and §9.4 gives instability.
 
-*Needs:* §1.5, §4.5, §5.5, §6.2, §6.3, §9.1 and §9.2, and §6.1 for the Check;
+*Needs:* §1.5, §4.5, §5.5, §6.2, §6.3, §6.4, §9.1 and §9.2, and §6.1 for the Check;
 SemilinearWaveEquations §1.1, §2.1 and §3.1.
 
 ### 9.4 Strong instability
@@ -2272,6 +2391,9 @@ This roadmap owns:
   the positive radial solution;
 - the ground-state substitution of §5.2, and the spectrum, kernel, coercivity and generalized
   kernel of `L₊` and `L₋`;
+- the stability of a set for a general evolution equation, with possibly nonunique or local
+  solutions, admissible data and two distances, with its Lipschitz form and its form with
+  comparison solutions (§6.4);
 - orbital stability (Cazenave–Lions, the abstract theorem and the Lyapunov estimate), the invariant
   regions, the lower bound on the blow-up rate, instability by blow-up and the abstract
   instability theorem;
@@ -2326,6 +2448,9 @@ SemilinearWaveEquations that its statements need.
 - **LorentzianGeometry** (§1.1–§1.3) treats Lorentzian forms in finite dimension. For a
   nondegenerate form they include the algebraic lemma of §5.5, which allows any dimension and any
   radical.
+- **LyapunovStabilityOfODEs** owns the stability theory of equilibria of `C¹` vector fields on
+  finite-dimensional spaces. Its Lyapunov stability (§1.2) is the case of one point of the notion
+  of §6.4.
 
 Not part of this roadmap:
 - log-log blow-up, and the asymptotic stability of solitary waves;
@@ -2343,22 +2468,22 @@ Not part of this roadmap:
 
 ### From Mathlib
 
-At the revision `1b1ccf4` pinned by the content repository's `lake-manifest.json`:
+At the revision `9a422c5` pinned by the content repository's `lake-manifest.json`:
 
 - The Fourier transform on `L²`, `MeasureTheory.Lp.fourierTransformₗᵢ`
-  (`Mathlib/Analysis/Fourier/LpSpace.lean:51`), with Plancherel's theorem
-  `MeasureTheory.Lp.norm_fourier_eq` (`:90`). Used in the Conventions.
-- `SchwartzMap.toLp` (`Mathlib/Analysis/Distribution/SchwartzSpace/Basic.lean:1312`), the Laplacian
-  on Schwartz functions (`Mathlib/Analysis/Distribution/SchwartzSpace/Deriv.lean:191`) and the
+  (`Mathlib/Analysis/Fourier/LpSpace.lean:49`), with Plancherel's theorem
+  `MeasureTheory.Lp.norm_fourier_eq` (`:88`). Used in the Conventions.
+- `SchwartzMap.toLp` (`Mathlib/Analysis/Distribution/SchwartzSpace/Basic.lean:1339`), the Laplacian
+  on Schwartz functions (`Mathlib/Analysis/Distribution/SchwartzSpace/Deriv.lean:204`) and the
   Laplacian of a function (`Mathlib/Analysis/InnerProductSpace/Laplacian.lean:138`). Used in §2.1,
   §2.4, §4.5 and §5.4.
 - `Function.IsRadial` (`Mathlib/Analysis/Normed/Group/RadialFunction.lean:36`), and integration in
   polar coordinates for radial functions, `MeasureTheory.integral_fun_norm_addHaar`
-  (`Mathlib/MeasureTheory/Constructions/HaarToSphere.lean:297`). Used in §1.1, §4.5, §9.4, §10.3
+  (`Mathlib/MeasureTheory/Constructions/HaarToSphere.lean:299`). Used in §1.1, §4.5, §9.4, §10.3
   and §10.4.
 - Dominated convergence, `MeasureTheory.tendsto_integral_of_dominated_convergence`
   (`Mathlib/MeasureTheory/Integral/DominatedConvergence.lean:58`), and Fatou's lemma,
-  `MeasureTheory.lintegral_liminf_le` (`Mathlib/MeasureTheory/Integral/Lebesgue/Add.lean:237`). Used
+  `MeasureTheory.lintegral_liminf_le` (`Mathlib/MeasureTheory/Integral/Lebesgue/Add.lean:238`). Used
   in §1.2, §1.5 and §2.4.
 - The Arzelà–Ascoli theorem, `BoundedContinuousFunction.arzela_ascoli`
   (`Mathlib/Topology/ContinuousMap/Bounded/ArzelaAscoli.lean:113`). Used in §1.4.
@@ -2372,70 +2497,77 @@ At the revision `1b1ccf4` pinned by the content repository's `lake-manifest.json
   spaces, `ContDiffAt.implicitFunction`
   (`Mathlib/Analysis/Calculus/ImplicitContDiff.lean:55`) with
   `ContDiffAt.contDiffAt_implicitFunction` (`:91`). Used in §4.3.
+- The distance to a set, `Metric.infDist`, with `Metric.infDist_closure` and
+  `Metric.mem_closure_iff_infDist_zero`
+  (`Mathlib/Topology/MetricSpace/HausdorffDistance.lean:466`, `:568` and `:578` at the revision
+  `9a422c5`, all in `namespace Metric` for a `PseudoMetricSpace`). Used in §6.4.
 - The Tietze extension theorem, `ContinuousMap.exists_restrict_eq`
   (`Mathlib/Topology/TietzeExtension.lean:69`). Used in §10.1.
 - The gradient, `gradient` (`Mathlib/Analysis/Calculus/Gradient/Basic.lean:83`), and Hilbert bases,
-  `exists_hilbertBasis` (`Mathlib/Analysis/InnerProductSpace/l2Space.lean:593`). Used in §10.2 and
+  `exists_hilbertBasis` (`Mathlib/Analysis/InnerProductSpace/l2Space.lean:640`). Used in §10.2 and
   §10.3.
 - The unitary elements of a topological star monoid form a topological group
   (`Mathlib/Topology/Algebra/Star/Unitary.lean:28`), which is closed, `isClosed_unitary` (`:30`).
   The Haar measure, `MeasureTheory.Measure.haarMeasure`
-  (`Mathlib/MeasureTheory/Measure/Haar/Basic.lean:520`), and the invariance of `volume` under linear
+  (`Mathlib/MeasureTheory/Measure/Haar/Basic.lean:522`), and the invariance of `volume` under linear
   isometries, `LinearIsometryEquiv.measurePreserving`
-  (`Mathlib/MeasureTheory/Measure/Haar/InnerProductSpace.lean:151`). Used in §10.3.
+  (`Mathlib/MeasureTheory/Measure/Haar/InnerProductSpace.lean:154`). Used in §10.3.
 
 ### From Tau Ceti
 
-At the revision `2fd255d` pinned by the content repository's `lake-manifest.json` (file paths under
+At the revision `f98bd9c` pinned by the content repository's `lake-manifest.json` (file paths under
 `TauCeti/`). `Suggested.lean` imports no Tau Ceti module. The Sobolev spaces `TauCeti.W1p` consist
 of real functions. The results on them are applied to real and imaginary parts.
 
 - `TauCeti.hasWeakLineDerivOn_iff_lineDerivOp_toTemperedDistribution_eq`
-  (`Analysis/Sobolev/WeakDeriv/TemperedDistribution.lean:99`): weak directional derivatives are the
+  (`Analysis/Sobolev/WeakDeriv/TemperedDistribution.lean:140`): weak directional derivatives are the
   derivatives of tempered distributions. With Plancherel's theorem, this identifies `kineticEnergy`
   with `‖∇f‖₂²`. `TauCeti.W1p.norm_sq_eq_norm_value_sq_add_norm_gradient_sq`
-  (`Analysis/Sobolev/W1p/Basic.lean:517`): for `p = 2` the norm of `TauCeti.W1p` is the `H¹` norm of
+  (`Analysis/Sobolev/W1p/Basic.lean:678`): for `p = 2` the norm of `TauCeti.W1p` is the `H¹` norm of
   the Conventions. Used in the Conventions and Layer 1.
-- `TauCeti.W1p.isCompactOperator_valueL_restrictL`
-  (`Analysis/Sobolev/W1p/LocalCompactness.lean:111`): for `p < ∞`, the restriction from `W^{1,p}(Ω)`
+- `TauCeti.W1p.isCompactOperator_value_restrictL`
+  (`Analysis/Sobolev/W1p/LocalCompactness.lean:181`): for `p < ∞`, the restriction from `W^{1,p}(Ω)`
   to `Lᵖ(V)` is compact when `V` has compact closure in `Ω`. Used in §1.1, §1.3, §1.4 and §5.5.
-- `TauCeti.isCompact_closure_toWeakSpace`
-  (`Analysis/Normed/Module/Dual/Reflexive/WeakCompact.lean:64`) and
+- `TauCeti.isCompact_closure_toWeakSpace_of_isBounded`
+  (`Analysis/Normed/Module/DoubleDual.lean:87`) and
   `TauCeti.tendsto_subseq_toWeakSpace_of_isCompact_closure`
-  (`Analysis/Normed/Module/WeakSpace/SeqCompact.lean:136`): in a reflexive space, every bounded
+  (`Analysis/Normed/Module/WeakSpace/SeqCompact.lean:104`): in a reflexive space, every bounded
   sequence has a weakly convergent subsequence. VariationalMethods §1.1 gives the reflexivity of
   Hilbert spaces. Used in §1.1, §1.3, §1.4, §2.4, §5.5, §6.2, §7.4, §9.2 and §10.2.
-- `TauCeti.W1p.hasWeakFDerivOn_comp` (`Analysis/Sobolev/W1p/ChainRule.lean:375`): the chain rule for
-  `C¹` functions `ℝ → ℝ` with bounded derivative. `TauCeti.W1p.posPartAbove` (`:913`): for `k ≥ 0`,
+- `TauCeti.W1p.hasWeakFDerivOn_comp` (`Analysis/Sobolev/W1p/ChainRule.lean:277`): the chain rule for
+  `C¹` functions `ℝ → ℝ` with bounded derivative. `TauCeti.W1p.posPartAbove` (`:804`): for `k ≥ 0`,
   `(u − k)⁺` is in `W^{1,p}` with gradient `1_{u>k}∇u`. Used in §2.4.
 - `TauCeti.integral_eq_integral_toSphere_integral_Ioi`
-  (`MeasureTheory/Constructions/HaarToSphere.lean:143`): integration in polar coordinates. Used in
+  (`MeasureTheory/Constructions/HaarToSphere.lean:271`): integration in polar coordinates. Used in
   §5.4.
 - `TauCeti.eqOn_const_of_laplacian_add_fderiv_le_mul_of_isMinOn`
-  (`Analysis/InnerProductSpace/Laplacian/StrongMaximumPrinciple.lean:243`): the strong minimum
+  (`Analysis/InnerProductSpace/Laplacian/StrongMaximumPrinciple.lean:175`): the strong minimum
   principle for `Δu + ⟨b, ∇u⟩ ≤ cu` with `c ≥ 0`, at a nonpositive interior minimum. Used in §2.1,
   §2.4 and §5.3.
 - `TauCeti.eqOn_of_laplacian_add_fderiv_sub_mul_le_of_le_of_eq`
-  (`Analysis/InnerProductSpace/Laplacian/StrongMaximumPrinciple.lean:265`): the strong comparison
+  (`Analysis/InnerProductSpace/Laplacian/StrongMaximumPrinciple.lean:197`): the strong comparison
   principle, for `c` of any sign. Used in §4.2.
 - `TauCeti.fderiv_neg_of_laplacian_add_fderiv_le_mul_of_gt_ball_of_ge_sphere`
-  (`Analysis/InnerProductSpace/Laplacian/HopfLemma.lean:413`): Hopf's lemma at a minimum on the
+  (`Analysis/InnerProductSpace/Laplacian/HopfLemma.lean:391`): Hopf's lemma at a minimum on the
   boundary of a ball, for `0 ≤ c ≤ γ`. Used in §4.2.
 - `TauCeti.le_mul_exp_of_sq_mul_le_laplacian`
-  (`Analysis/InnerProductSpace/Laplacian/ExponentialDecay.lean:88`): a function that satisfies
+  (`Analysis/InnerProductSpace/Laplacian/ExponentialDecay.lean:215`): a function that satisfies
   `c²u ≤ Δu` outside a ball and tends to `0` at infinity is at most a multiple of `e^{−c|x|}`. Used
   in §2.1, §2.4 and §4.5.
-- `ContDiffAt.laplacian_comp_norm` (`Analysis/InnerProductSpace/NormPow.lean:386`): the Laplacian of
-  a radial function away from `0`. Used in §4.5 and §5.4.
-- `TauCeti.schwarzRearrangement` (`MeasureTheory/Function/SchwarzRearrangement.lean:129`), with
-  equimeasurability `TauCeti.addHaar_setOf_lt_schwarzRearrangement` (`:267`), its `Lᵖ` norms
-  `TauCeti.lintegral_rpow_schwarzRearrangement` (`:316`) and its contraction property
-  `TauCeti.eLpNorm_edist_schwarzRearrangement_le` (`:535`). Used in §2.4.
-- `TauCeti.integral_one_add_sq_rpow` (`Analysis/SpecialFunctions/Beta.lean:511`): for `s > 1/2`,
-  `∫(1 + x²)^{−s} dx = Β(1/2, s − 1/2)`. Used in §2.3.
-- `ODE.exists_contDiffAt_localFlow` (`Analysis/ODE/InitialCondition.lean:217`): the local flow of a
+- `ContDiffAt.laplacian_comp_norm` (`Analysis/InnerProductSpace/NormPow.lean:1059`): the Laplacian
+  of a radial function away from `0`. Used in §4.5 and §5.4.
+- `TauCeti.schwarzRearrangement` (`MeasureTheory/Function/SchwarzRearrangement.lean:163`), with
+  equimeasurability `TauCeti.addHaar_setOf_lt_schwarzRearrangement` (`:373`), its `Lᵖ` norms
+  `TauCeti.lintegral_rpow_schwarzRearrangement` (`:441`) and its contraction property
+  `TauCeti.eLpNorm_edist_schwarzRearrangement_le` (`:787`). Used in §2.4.
+- `TauCeti.integral_one_add_sq_rpow` (`Analysis/SpecialFunctions/Beta/Basic.lean:691`): for
+  `s > 1/2`, `∫(1 + x²)^{−s} dx = Β(1/2, s − 1/2)`. Used in §2.3.
+- `ODE.exists_contDiffOn_localFlow` (`Analysis/ODE/LocalFlow.lean:42`): the local flow of a
   `C^{n+1}` vector field is a `C^{n+1}` function of the initial value and the time. Used in §4.3
   with `n = 0`.
+- `TauCeti.forwardSolutions` (`Analysis/ODE/LyapunovStability/Basic.lean:52`, at the revision
+  `f98bd9c`) and `TauCeti.IsLyapunovStable` (`:110`): the forward solutions of a vector field on
+  a real normed space, and the Lyapunov stability of an equilibrium. Used in a Check of §6.4.
 
 ### From TauCetiRoadmap.NonlinearSchrodingerEquations
 

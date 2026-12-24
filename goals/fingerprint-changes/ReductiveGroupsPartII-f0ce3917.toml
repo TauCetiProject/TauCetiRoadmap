@@ -1,0 +1,23 @@
+[[section]]
+key = "ReductiveGroupsPartII.LayerRG2.5"
+from_fp = "62a5c98ba48a"
+to_fp = "2c9331c382ec"
+fp_rule = 1
+kind = "editorial"
+note = "The scope note that ends the layer introduction now excepts the canonical G_m-extension, whose dual embedding the new RG2.5.3 constructs. What the introduction says the layer proves is unchanged, and the new statements are those of RG2.5.3, a unit of its own."
+
+[[section]]
+key = "ReductiveGroupsPartII.RG2.5.1"
+from_fp = "2a34a84e6d95"
+to_fp = "9064b0abcd51"
+fp_rule = 1
+kind = "editorial"
+note = "Own text unchanged. The scope note of the layer introduction and the Dependencies paragraph gained only what the new RG2.5.3 uses: its suppliers and library declarations."
+
+[[section]]
+key = "ReductiveGroupsPartII.RG2.5.2"
+from_fp = "f29607bc7dfd"
+to_fp = "e1b7e9ea8f50"
+fp_rule = 1
+kind = "editorial"
+note = "Own text unchanged. The scope note of the layer introduction and the Dependencies paragraph gained only what the new RG2.5.3 uses: its suppliers and library declarations."

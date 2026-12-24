@@ -252,11 +252,11 @@ def Division : Type u := Quotient (divisionSetoid G)
 noncomputable instance : MulAction (ZMod (Monoid.exponent G))ˣ (ConjClasses G) where
   smul u := Quotient.map' (fun g : G => g ^ (Units.val u).val) fun _ _ h => IsConj.pow _ h
   one_smul C := by
-    induction C using Quotient.inductionOn' with | h g => ?_
+    induction C using Quotient.inductionOn with | h g => ?_
     change Quotient.mk'' (g ^ (1 : ZMod (Monoid.exponent G)).val) = Quotient.mk'' g
     rw [ZMod.val_one_eq_one_mod, ← Monoid.pow_eq_mod_exponent, pow_one]
   mul_smul u v C := by
-    induction C using Quotient.inductionOn' with | h g => ?_
+    induction C using Quotient.inductionOn with | h g => ?_
     change Quotient.mk'' (g ^ (Units.val (u * v)).val) =
       Quotient.mk'' ((g ^ (Units.val v).val) ^ (Units.val u).val)
     rw [Units.val_mul, ZMod.val_mul, ← Monoid.pow_eq_mod_exponent, ← pow_mul, mul_comm]

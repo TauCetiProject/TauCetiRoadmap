@@ -20,7 +20,7 @@ map, and `A_β` is the matrix whose `(u, w)` entry is the sum of `r_e^β` over t
 - *Invariant sets.* On a nonempty complete metric space, if every vertex is the source of an edge,
   there is exactly one family of nonempty compact sets `K_v`, one per vertex, such that each `K_v`
   is the union of the images of the sets of the targets of the edges leaving `v`. This follows
-  from the contraction mapping theorem; it is proved in full here and is not a target.
+  from the contraction mapping theorem; it is a target whose proof is given in full here.
 - *Dimension.* If the graph has a vertex and every vertex is the source of an edge, the spectral
   radius of `A_β` is a continuous strictly decreasing function of `β`, at least `1` at `β = 0`, and
   equals `1` at exactly one exponent `s`. If the graph is moreover strongly connected, every `K_v`
@@ -43,8 +43,8 @@ Hausdorff measure and the Hausdorff metric on nonempty compact sets.
 
 Layer 1 below bounds the Hausdorff measure on a self-similar set by every cover and shows that
 cylinders overlap in null sets; Layer 2 proves Schief's theorem and its corollary; Layers 3, 4 and 5
-treat graph-directed systems: invariant sets (definitions, and their existence, which is not a
-target), the Perron root, and dimension.
+treat graph-directed systems: invariant sets (definitions, and their existence, whose proof is
+given in full), the Perron root, and dimension.
 
 ## Conventions
 
@@ -384,8 +384,8 @@ Let `ι` be finite, `X` a nonempty complete metric space, and every vertex the s
 Then `G` has exactly one attractor, `GraphIFS.existsUnique_isAttractor` (Mauldin and Williams,
 Theorem 1, p. 812, proof p. 815, for compact subsets of `ℝᵐ` and cycle products below `1`). This
 is a consequence of Mathlib's contraction mapping theorem and Tau Ceti's
-`LipschitzWith.hausdorffEDist_image_le`, and not a target: `Suggested.lean` proves it in full, as
-in the argument below.
+`LipschitzWith.hausdorffEDist_image_le`, and a target whose proof is supplied in `Suggested.lean`,
+as in the argument below.
 
 *Proof.* `V` is finite, being the image of `src` (Mathlib `Finite.of_surjective`). Let `S` map a
 family `M : V → NonemptyCompacts X` to `v ↦ ⋃ {T_e(M (tgt e)) : src e = v}`, a finite union of
@@ -460,7 +460,8 @@ For `ι` finite define `GraphIFS.weightMatrix G β`, the matrix `A_β`;
 
 Let `V` be nonempty and finite, `ι` finite, and every vertex the source of an edge. Prove
 `GraphIFS.strictAnti_perronRoot`: `Φ` is strictly decreasing and continuous on `ℝ`, `1 ≤ Φ(0)`, and
-`Φ(s) = 1` for exactly one real `s` (Mauldin and Williams, Theorem 2, p. 812). The proof in the
+`Φ(s) = 1` for exactly one real `s` (Mauldin and Williams, Theorem 2, p. 812, there for graphs
+with one edge per ordered pair and cycle products below `1`). The proof in the
 source goes through a variational formula for `log Φ` and Varadhan's large-deviation theorem; the
 route here is a Perron–Frobenius argument, proved here.
 
@@ -634,8 +635,8 @@ This roadmap owns: the bound of Hausdorff measure by covers on subsets of an att
 overlap of incomparable cylinders, for systems with Lipschitz bounds (Layer 1); the strong open set
 condition, Schief's theorem and the interior of self-similar sets of positive volume (Layer 2);
 graph-directed systems, their attractors and their similarity condition (Layer 3; the existence
-and uniqueness of the attractor, 3.2, is proved in `Suggested.lean` from Mathlib and Tau Ceti and is
-not a target); the weighted incidence matrix, strong connectivity and the Perron root (Layer
+and uniqueness of the attractor, 3.2, is a target proved in `Suggested.lean` from Mathlib and
+Tau Ceti); the weighted incidence matrix, strong connectivity and the Perron root (Layer
 4); the graph-directed open set condition and the theorem of Mauldin and Williams for strongly
 connected graphs (Layer 5).
 
@@ -708,7 +709,7 @@ What the targets add. 1.2 holds for maps with Lipschitz bounds and needs no dime
 with Mathlib's `μH` and an open set condition that does not require a bounded set; the outside
 results cover inner product spaces (open to strong) and semimetric spaces with surjective maps
 (measure to open). 2.2 gives `closure (interior K) = K` in every finite dimension, where the outside
-results give a nonempty interior on the line. 3.2, not a target, is the formal-papers theorem in
+results give a nonempty interior on the line. 3.2 is the formal-papers theorem in
 our own shape, for the structure `GraphIFS` and its predicate `GraphIFS.IsAttractor`, without a
 finiteness hypothesis on the vertex type. 4.2 is stated for every multigraph in which each
 vertex is the source of an edge, with `1 ≤ Φ(0)`; 5.2 for strongly connected multigraphs, open sets
@@ -755,8 +756,9 @@ self-similar tilings.
   `AntilipschitzWith.le_hausdorffMeasure_image` (`μH[d] s ≤ K^d μH[d](f '' s)`, `d ≥ 0`);
   `MeasureTheory.isAddHaarMeasure_hausdorffMeasure` (`μH[finrank ℝ E]` is a Haar measure).
 - `Mathlib/MeasureTheory/Measure/Lebesgue/EqHaar.lean`: `MeasureTheory.Measure.addHaar_closedBall`.
-  `MeasureTheory.measure_union_add_inter`, `IsOpen.measure_pos`,
-  `Bornology.IsBounded.measure_lt_top`.
+  `Mathlib/MeasureTheory/Measure/Basic.lean`: `MeasureTheory.measure_union_add_inter`.
+  `Mathlib/MeasureTheory/Measure/OpenPos.lean`: `IsOpen.measure_pos`.
+  `Mathlib/MeasureTheory/Measure/Typeclasses/Finite.lean`: `Bornology.IsBounded.measure_lt_top`.
 - `Mathlib/Topology/MetricSpace/HausdorffDimension.lean`: `dimH_of_hausdorffMeasure_ne_zero_ne_top`,
   `dimH_iUnion` (countable index type).
 - `Mathlib/Topology/UniformSpace/Closeds.lean`:
@@ -776,7 +778,8 @@ self-similar tilings.
 - `Mathlib/Topology/MetricSpace/Antilipschitz.lean`: `AntilipschitzWith.isClosedEmbedding`.
   `Mathlib/Topology/Connected/Clopen.lean`: `IsClopen.eq_univ` (a nonempty clopen set of a
   preconnected space is everything).
-- `Real.rpow_add`, `Real.rpow_le_rpow`, `intermediate_value_Icc'`.
+- `Mathlib/Analysis/SpecialFunctions/Pow/Real.lean`: `Real.rpow_add`, `Real.rpow_le_rpow`.
+  `Mathlib/Topology/Order/IntermediateValue.lean`: `intermediate_value_Icc'`.
 
 ### From Tau Ceti
 

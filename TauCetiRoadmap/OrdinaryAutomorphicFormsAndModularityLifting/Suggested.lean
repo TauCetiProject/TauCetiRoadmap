@@ -15,7 +15,8 @@ They use Tau Ceti's Cohen–Macaulay rings and Mathlib's regular sequences, powe
 quotients and class groups.
 
 The Skinner–Wiles route itself (nearly ordinary Hecke algebras, pseudo-deformation rings,
-pro-modularity, Theorem A and the irreducible-residual theorem) is ClassicalSerreModularity
+pro-modularity, the residually reducible theorem over `ℚ` with the abelian-tower construction of
+the proof of Theorem A, and the irreducible-residual theorem) is ClassicalSerreModularity
 §I.1's and is not stated here. The roadmap's other headline theorems require objects absent
 from the pins: the quaternionic class sets and integral Hilbert Hecke realization of
 Layer 1; the nearly ordinary automorphic representations, Hilbert Eisenstein series and

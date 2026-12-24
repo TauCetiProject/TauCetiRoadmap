@@ -2086,12 +2086,12 @@ is the square root of the unnormalised cylinder version with r = 1, a = 0 and Π
 
 **Checks.**
 
-- In E let Π be a k-plane through 0, e a unit vector orthogonal to it, 0 < h < r and
-  V = v(Π + he, 1), a = 0. Then (Π + he) ∩ B_r(0) is a k-disc of radius `(r² − h²)^{1/2}` at distance
-  h from Π, so `ℰ_h = r^{−k−2} h² ω_k (r² − h²)^{k/2}`, while `ℰ_h^{cyl} = ω_k h²/r²`, the whole disc
-  of radius r lying in the cylinder; both are unchanged under (h, r) ↦ (h/λ, r/λ), as the dilation
+- In E let Π be a k-plane through 0, e a unit vector orthogonal to it, 0 < s < r and
+  V = v(Π + se, 1), a = 0, Π₀ = Π. Then (Π + se) ∩ B_r(0) is a k-disc of radius `(r² − s²)^{1/2}` at
+  distance s from Π, so `ℰ_h = r^{−k−2} s² ω_k (r² − s²)^{k/2}`, while `ℰ_h^{cyl} = ω_k s²/r²`, the whole
+  disc of radius r lying in the cylinder; both are unchanged under (s, r) ↦ (s/λ, r/λ), as the dilation
   law says.
-- In ℝ² (k = 1) let V = v(ℓ_α, 1) for the line ℓ_α of the Conventions, Π = ℓ_0 and a = 0. The point
+- In ℝ² (k = 1) let V = v(ℓ_α, 1) for the line ℓ_α of the Conventions, Π₀ = Π = ℓ_0 and a = 0. The point
   t(cos α, sin α) is at distance |t sin α| from ℓ_0, so
   `ℰ_h = r^{−3} ∫_{−r}^{r} t² sin²α dt = (2/3) sin²α` for every r, while
   `ℰ_h^{cyl} = (2/3) sin²α / |cos α|³` for cos α ≠ 0 and `ℰ_h^{cyl} = ∞` for α = π/2: the region of

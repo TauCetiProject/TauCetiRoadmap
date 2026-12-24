@@ -736,6 +736,8 @@ Left to other roadmaps:
   5-set with disjoint subsets adjacent, which is `kneserGraph (Fin 5) 2`; SpectralGraphBounds, 3.2,
   uses the graph on the 3-subsets of a 7-set as an example of Hoffman's ratio bound. Neither
   declares a Kneser graph, and nothing of theirs is restated here.
+- PolynomialPartitioningAndIncidences, Layer 1, owns the polynomial ham sandwich theorem of
+  Stone and Tukey, which it derives from 5.1 through the Veronese map; it is not stated here.
 
 Outside the scope: necklace splitting, whose discrete form needs a rounding argument from the
 continuous splitting that this roadmap does not specify; Schrijver's theorem and the

@@ -9,7 +9,8 @@ import TauCeti.GroupTheory.SpecificGroups.Braid.Basic
 # Suggested cubic braid-algebra and path-rigidity targets
 
 These signatures are suggested interface aids, not an exhaustive specification.
-The README is definitive. The rank targets are §1.1; matrix generation is §3.2.
+The README is definitive. The rank targets are §2.3, after spanning in §1.1 and generic modules in §§2.1–2.2;
+matrix generation is §3.2.
 All theorem proofs are explicitly admitted, and the final projector target is a sanity check.
 The B₄ classification of §§2.2 and 4.3 is not prototyped: it needs the regular-module
 families and prime-specialization data. The categorical targets of §§5.1–5.2 need the
@@ -73,7 +74,8 @@ def projectorZero {d : ℕ} (M : Matrix (Fin d) (Fin d) F)
 
 /-- The full-matrix generation headline of §3.2, on actual `AB2Data`.
 The two denominator families and simple T-spectrum are explicit; no irreducibility
-or generation conclusion is hidden in the input data. See [B4] Lemma 3.3 and Theorem 3.4. -/
+or generation conclusion is hidden in the input data. See [B4] Lemma 3.3 and Theorem 3.4.
+The dimension hypothesis is retained to match Lemma 3.3, rather than claimed necessary. -/
 theorem AB2Data.adjoin_eq_top {d : ℕ} (hd : 2 ≤ d) (D : AB2Data (F := F) d)
     (x : Fin d → Fˣ) (hx : Function.Injective x)
     (hT : (D.T : Matrix (Fin d) (Fin d) F) = Matrix.diagonal (fun r ↦ (x r : F)))

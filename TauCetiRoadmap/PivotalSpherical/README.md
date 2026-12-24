@@ -248,13 +248,12 @@ For braided factors, construct the braiding on every pair in `C ⊗ₖ D`
 from the tensor product of the factors' braiding morphisms. Prove naturality on pure tensors
 and extend it linearly and entrywise to the split semisimple model `Mat_ (C ⊗ₖ D)`;
 prove both hexagons there. Extend pivotal structures and twists componentwise;
-ribbon factors give a ribbon Deligne product. This section owns the braiding on this model;
-consumers construct their centralizing-image functors and transport this structure.
+ribbon factors give a ribbon Deligne product.
 Give identities computing the braiding, twist, evaluation and coevaluation on `X ⊠ Y`
 from those on `X` and `Y`, with the tensor and double-dual comparison isomorphisms explicit.
 These coherence identities follow by the componentwise formulas and their entrywise extension.
 *Needs:* Layer 3; Mathlib `Mat_`, `BraidedCategory`; Tau Ceti `TauCeti.PivotalCategory`,
-`TauCeti.BalancedCategory`, `TauCeti.RibbonCategory` (Layer 1 and Layer 10 contracts).
+`TauCeti.BalancedCategory`, `TauCeti.RibbonCategory`.
 
 For fusion `C`, `D`, simple `X`, `Y` and isomorphisms `a : X ≅ Xᘁᘁ`, `b : Y ≅ Yᘁᘁ`,
 prove that the squared norm of the induced `a ⊠ b` is the product of their squared norms,
@@ -805,6 +804,9 @@ contracts supply the character and global dimension used in 11.6.
 - [RepresentationTheory/CharacterTheory](../RepresentationTheory/CharacterTheory/README.md): Layer 7.
 
 ## Scope and ownership
+
+- Section 6.4 owns the braiding on the split semisimple model. Consumers
+  construct their centralizing-image functors and transport this structure.
 
 - **Generality.** The definitions (double dual, pivotal structure, traces, dimensions, spherical,
   balanced, ribbon) are for a general rigid monoidal category, with no finiteness or

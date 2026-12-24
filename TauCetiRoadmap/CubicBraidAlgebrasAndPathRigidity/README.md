@@ -2,9 +2,10 @@
 
 **Summary.** Build the native cubic quotients of braid-group algebras through four
 strands, their integral word bases and diagonalizable simple modules,
-and the two-step path matrix rigidity used in G₂ tensor-category
-reconstruction. Include exceptional parameters and a concrete failure
-of blanket braid surjectivity at the four-object G₂ level.
+and the two-step path matrix rigidity supplying the braid-algebra input
+to the classification of ribbon categories with G₂ fusion rules stated
+in `G2TensorCategoryReconstruction`. Include exceptional parameters and
+a concrete failure of blanket braid surjectivity at the four-object G₂ level.
 Over a nontrivial commutative ring with invertible cubic parameters,
 the three- and four-strand algebras are free of ranks 24 and 648.
 For invertible matrices A,T of dimension at least two, ATAT=δI,
@@ -15,7 +16,8 @@ Then A,T generate the full matrix algebra, and the matrix reconstruction
 is unique up to diagonal gauge under the stated hypotheses.
 
 The reusable suppliers are Mathlib's group algebras, two-sided ideals,
-matrices and modules; Tau Ceti's native braid groups; the rank-one
+matrices and modules; Tau Ceti's native braid groups; GeometricTopology's
+full twist and centrality theorem; the rank-one
 quantum categories of QuantumGroupsAtRootsOfUnity; and the squared norms
 and Deligne products of PivotalSpherical. The main results come from
 Marin [M] and Martirosyan–Wenzl [B4]. The G₂ consumer is a specification
@@ -65,7 +67,7 @@ factorization for algebra maps, and equivalence between Kₙ-module
 actions and braid representations satisfying the cubic relations.
 Build coefficient-change equivalences, strand-inclusion maps and the
 ordered-eigenvalue specialization of Marin's coefficient ring.
-Do not assert injectivity of the tower maps before §1.1.
+Do not assert injectivity of the tower maps before §2.3.
 
 Expose quotient maps, algebra maps, generator images and kernel
 identities, rather than an opaque predicate named “cubic representation”.
@@ -76,43 +78,51 @@ References: [M], §1 (the coefficient ring and cubic quotient); [B4], §1.1.
 
 ### 0.2 Full twists, reversal and two-step braid words
 
-*Needs:* §0.1.
+*Needs:* §0.1; GeometricTopology §4.12.
 
-Construct native full twists, their centrality, compatibility under
+Reuse the Garside element Δₙ and centrality of Δₙ² from GeometricTopology
+§4.12, and prove the comparison Δₙ²=(σ₁⋯σₙ₋₁)ⁿ in the native generator
+convention. Construct compatibility of the full twists under strand
 inclusions, and γₙ=Δₙ²Δₙ₋₁⁻²
 =σₙ₋₁⋯σ₂σ₁²σ₂⋯σₙ₋₁.
 Prove γₙγₙ₊₁=γₙ₊₁γₙ and
 σₙγₙσₙγₙ=γₙ₊₁γₙ.
 Transport these identities to the quotient algebra and every module.
 
-Construct reversal into the opposite group/algebra, generator
+Construct reversal into the opposite group/algebra, eigenvalue-parameter
 permutations with their coefficient maps, and the genuine transpose
 representation above. State composition laws and preserve the chosen
 orientation of submodule and quotient sequences.
 
 References: [B4], Lemma 3.1, Lemma 1.15.
 
-## Layer 1: Integral bases and spectral paths
+## Layer 1: Integral spanning words and spectral paths
 
-### 1.1 Word bases on two, three and four strands
+### 1.1 Word spanning families on two, three and four strands
 
 *Needs:* §0.1.
 
-Construct finite indexed braid words and Basis values over Marin's
+Construct finite indexed braid-word families over Marin's
 universal ring. On two strands use {1,σ₁,σ₁⁻¹}; on three use the
 disjoint indexed family S₂, S₂σ₂^±¹S₂,
 S₂σ₂⁻¹σ₁σ₂⁻¹, of size 24.
 On four strands construct the actual word representatives from [M]:
-a rank-27 basis over A₃, a rank-648 basis over the coefficient ring,
-and a rank-72 basis over the commuting A₂⊗A₂ subalgebra.
+27 generators over A₃, 648 generators over the coefficient ring,
+and 72 generators over the commuting A₂⊗A₂ subalgebra.
 
-Prove spanning by the published bimodule decompositions and independence
-by the finite reflection-group comparison and generic dimension.
+Prove spanning by the published bimodule decompositions.
 Provide multiplication and reduction maps with equality proofs.
-Prove tower injectivity from two to three and three to four strands,
-then base-change the bases to every coefficient specialization.
 The statement is about the constructed lifts, not arbitrary lifts of
 elements of G₂₅. Five-strand freeness is not required by this consumer.
+
+Do not infer independence from the finite reflection-group fibre. Marin
+uses the transcendental monodromy argument of BMR Theorem 4.24 for that
+step. This roadmap instead obtains the generic lower bound from the
+explicit modules of Layer 2 and constructs the bases in §2.3.
+
+**Check.** For R=k[q], the cyclic R-module R/(q) has a one-dimensional
+fibre at (q) but is not a free rank-one R-module. Thus the reflection-group
+fibre alone cannot certify independence of the spanning words.
 
 References: [M], Theorem 1.2 and Corollary 1.3; Theorem 3.2;
 Theorems 4.1 and 4.7, Proposition 4.8; Corollary 5.12.
@@ -139,18 +149,21 @@ References: [B4], §§1.5–1.6, Lemma 2.6.
 
 ### 2.1 The three-strand regular modules
 
-*Needs:* §§1.1, 1.2.
+*Needs:* §§0.1, 1.1–1.2.
 
 Construct the three one-dimensional, three two-dimensional and one
 three-dimensional regular module, including their generator matrices,
 cubic and braid equations, determinant labels, full-twist scalars
 and restriction maps. Prove the generic decomposition with squared
 dimensions 3+12+9=24.
+Construct these representations directly from the quotient presentation
+and the spanning reductions; their construction, simplicity and pairwise
+nonisomorphism must not assume the freeness conclusion of §2.3.
 
 Determine simple and nonsimple specializations with the actual
 coefficient conditions. In the three-eigenvalue block the exceptional
 polynomial is λᵢ²+λⱼλₖ, where {i,j,k}={1,2,3};
-do not copy the different cross-term printed in the G₂ paper.
+do not copy the different cross-term printed in [G2] v1, Theorem 2.2.
 Treat two-eigenvalue modules through their quadratic quotient and
 retain repeated-eigenvalue cases outside the diagonalizable theorem.
 
@@ -158,7 +171,7 @@ References: [B4], Theorem 1.4, Corollary 1.5, §1.7.
 
 ### 2.2 The four-strand generic table
 
-*Needs:* §§1.1, 1.2, 2.1.
+*Needs:* §§0.1, 1.1–1.2, 2.1.
 
 Construct all 24 regular modules and a typed version of [B4] Table 1:
 three of dimension 1, three of dimension 2, seven of dimension 3,
@@ -189,6 +202,35 @@ The section numbering here is that of the linked arXiv v1, not the
 publication locator quoted by [B4].
 
 References: [B4], §§1.4–1.7 and Table 1; [MW], §5.3, Tables 3–4.
+
+### 2.3 Freeness, word bases and tower injectivity
+
+The native quotient is `CubicQuot` of §0.1. The endpoints are
+`cubicQuot_three_free_finrank` and `cubicQuot_four_free_finrank` in
+`Suggested.lean`; they remain admitted interface targets.
+
+*Needs:* §§1.1, 2.1–2.2.
+
+Over a splitting field of the generic fraction field, use the absolutely
+simple, pairwise nonisomorphic modules of §§2.1–2.2 to obtain
+quotient dimensions at least
+3·1²+3·2²+1·3²=24 and
+3·1²+3·2²+7·3²+6·6²+3·8²+2·9²=648.
+Dimension is preserved under this field extension. Combine the lower
+bounds with the spanning surjections of §1.1. Since
+Marin's universal coefficient ring is a domain, deduce that the 24 and
+648 indexed word families are linearly independent over that ring and
+package them as `Basis` values. Using the three-strand and two-strand
+bases first, apply the same argument
+to the 27-element A₃-family and the 72-element A₂⊗A₂-family.
+
+Only after these basis theorems, prove tower injectivity from two to three
+and three to four strands. Then use the coefficient-change identification
+of §0.1 to base-change the bases along every coefficient specialization.
+
+References: [M], Theorem 1.2 and Corollary 1.3, together with the paragraph
+preceding Theorem 1.2 on the imported BMR lower-bound argument; [B4],
+§§1.4–1.7 and Table 1; [MW], §5.3, Tables 3–4.
 
 ## Layer 3: Two-step matrix reconstruction
 
@@ -242,11 +284,11 @@ and EᵣPEₛ gives a nonzero multiple of every matrix unit.
 Provide constructive gauge and module-isomorphism maps, not just an
 existence assertion based on the word “irreducible”.
 
-The rational Cauchy-system inputs are [W], §5.3, Lemmas 5.5–5.6,
-preprint pp. 29–31. Compare their normalized matrix
+The rational Cauchy-system inputs are [W], Lemmas 5.5–5.6 and
+Proposition 5.7. Compare their normalized matrix
 Cᵣₛ=1/(1−uᵣuₛ) and right-hand sides 1 and 1/(1−uᵣ²)
 with the system in the proof of [B4] Theorem 3.4 and the corresponding
-[G2] §5.1 path-matrix calculation. In [B4] the normalization is
+[G2] §5.3, Theorem 5.3 path-matrix calculation. In [B4] the normalization is
 uᵣ=αxᵣ with α²=−λ₁λ₂/δ. Specify the coefficient extension if α
 is not in the base field, and descend the resulting rational identities.
 At every specialization retain uᵣ−uₛ≠0 for r≠s and
@@ -257,7 +299,14 @@ these scalar rational identities alone prove neither braid relations
 nor existence or rigidity of an entire tensor-category tower.
 
 References: [B4], Lemma 3.3, Theorem 3.4, Corollary 3.5;
-[W], §5.3, Lemmas 5.5–5.6, preprint pp. 29–31; [G2], §5.1.
+[W], Lemmas 5.5–5.6, Proposition 5.7; [G2], §5.3, Theorem 5.3.
+
+Lean declarations: `AB2Data.adjoin_eq_top`, `projectorZero`, and
+`projectorZero_idempotent`. In these declarations `l0` denotes the README's
+λ₃, while `l1` and `l2` denote λ₁ and λ₂ respectively. The hypothesis
+`hd : 2 ≤ d` of `AB2Data.adjoin_eq_top` is retained only to match
+[B4] Lemma 3.3; it is not asserted to be necessary for matrix generation.
+The diagonal-gauge uniqueness target above uses the same `AB2Data`.
 
 ## Layer 4: Exceptional parameters
 
@@ -352,7 +401,7 @@ Lemma 3.3 and Theorem 3.4.
 ### 5.2 Four-object product and failure at two strands
 
 *Needs:* §§0.1, 0.2;
-QuantumGroupsAtRootsOfUnity §§2.2, 2.3, 9.2, 10.1, 10.2;
+QuantumGroupsAtRootsOfUnity §§2.2, 2.3, 9.2, 9.5, 10.1, 10.2;
 PivotalSpherical §§6.1, 6.2, 6.4.
 
 Construct the positive Fibonacci ribbon category Fib with
@@ -365,7 +414,15 @@ based ring:
 A²=1+A, B²=1+B, AB=V, VA=V+B, VB=V+A,
 V²=1+V+A+B. Define the k=−2 G₂ based ring by this full table,
 with unit 1 and all four basis elements self-dual, and give the based-ring
-isomorphism to the four-object ℓ=10 case in [G2] §1.5 and [R] §3.2.
+isomorphism to the four-object case in [G2] §1.5 and [R] §3.2 as follows.
+Work over an algebraically closed field of characteristic zero, under
+QuantumGroupsAtRootsOfUnity's alcove bound, and use its convention
+ℓ=ord(q²). For the native G₂
+root datum, specialize its Kac–Walton formula of §9.5 at ℓ=10; this is
+[G2]'s k=−2 convention because ord(q²)=k+12. Its alcove labels are
+0, Λ₁, 2Λ₁, Λ₂. Compute every product, send V to [Λ₁], and record which
+of A,B is sent to [2Λ₁] and which to [Λ₂]; the factor exchange is a
+based-ring automorphism, but it is not a substitute for this explicit map.
 This comparison concerns fusion rules, not a ribbon equivalence.
 
 If r₁,r_X are the two braiding scalars of X², the four scalars
@@ -392,6 +449,9 @@ References: [R], §3.2; [O], §2.5;
 
 ## Scope and ownership
 
+Section 1.1 owns the integral spanning families and reduction maps;
+§§2.1–2.2 own the generic modules supplying the lower bounds; §2.3 alone
+owns freeness, `Basis` values, tower injectivity and their base change.
 Sections 5.1–5.2 own the categorical braid action, two-step path spaces,
 the four-object product and its two-strand obstruction. The
 G2TensorCategoryReconstruction consumer uses these constructions for its
@@ -410,11 +470,21 @@ four-object ring or prove the full quantum-category equivalence.
 input to §5.1 has Mathlib `BraidedCategory` and Tau Ceti
 `BalancedCategory` and `RibbonCategory`; no private ribbon stand-in is built.
 
+### From GeometricTopology
+
+Section 4.12 supplies the Garside element Δₙ and proves that Δₙ² is central
+(and generates the centre for n≥3). Section 0.2 here proves the comparison
+with `(σ₁⋯σₙ₋₁)ⁿ`, its strand-inclusion compatibility, the γₙ identities
+and their transport to the cubic quotient; it does not rebuild centrality.
+
 ### From QuantumGroupsAtRootsOfUnity
 
 Sections 2.2–2.3 provide braiding and twist; §9.2 provides the
-semisimplified category; §§10.1–10.2 provide the rank-one simples,
-fusion rules and Temperley–Lieb comparison used to construct Fib.
+semisimplified category. Over an algebraically closed field of
+characteristic zero, §9.5 provides the Kac–Walton structure constants;
+its ℓ is ord(q²), so its G₂ specialization at ℓ=10 is the finite ring
+compared with the table in §5.2. Sections 10.1–10.2 provide the rank-one
+simples, fusion rules and Temperley–Lieb comparison used to construct Fib.
 
 ### From PivotalSpherical
 
@@ -440,12 +510,14 @@ product identities used in §5.2.
   The v1 all-level assertion is tested in §5.2;
   [v3](https://arxiv.org/html/2510.09922v3), Theorem 5.5, restricts it to k ≥ 1.
 - [W] H. Wenzl, [*On tensor categories of Lie type E_N, N ≠ 9*,
-  author preprint](https://mathweb.ucsd.edu/~hwenzl/exc.pdf), §5.3,
-  Lemmas 5.5–5.6, preprint pp. 29–31. Published in Adv. Math. 177 (2003),
-  66–104; page locators here refer to the author preprint.
+  Adv. Math. 177 (2003), 66–104][W-published],
+  Lemmas 5.5–5.6 and Proposition 5.7. These are published-version
+  locators cited by [B4]; the article text remains to be independently read.
 - [R] E. C. Rowell, [*Unitarizability of premodular categories*,
   arXiv:0710.1621v3](https://arxiv.org/abs/0710.1621v3).
 - [O] V. Ostrik, [*Fusion categories of rank 2*,
   arXiv:math/0203255](https://arxiv.org/abs/math/0203255).
+
+[W-published]: https://www.sciencedirect.com/science/article/pii/S0001870802000488
 
 Author: Jin-Cheng Guu, jcguu95@gmail.com; aided by Muse Spark and Codex.

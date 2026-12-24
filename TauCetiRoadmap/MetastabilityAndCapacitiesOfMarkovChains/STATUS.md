@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"MetastabilityAndCapacitiesOfMarkovChains","to_sha":"c30a3a6b07ddb65b179720eec14e38e17bef8f4a","ts":"2026-12-17T03:03:35Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"§2.3 Thomson's principle between sets: unit flows from A to B and 1/cap(A, B) as their least energy, with the unique minimizer","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"}],"readme_sha":"e7943a36f629f6acaf0873f5adf47362ccb0923a52e33cf6a79870af07a8c87a","roadmap":"MetastabilityAndCapacitiesOfMarkovChains","to_sha":"c30a3a6b07ddb65b179720eec14e38e17bef8f4a"}-->
+# Status: MetastabilityAndCapacitiesOfMarkovChains
+
+This file documents the status of the MetastabilityAndCapacitiesOfMarkovChains roadmap up until `c30a3a6` (2026-12-17T03:03:35Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 1 is done: the equilibrium potentials, escape probabilities, capacities and equilibrium measures between sets, with their first-step and flux identities. Layer 2 is done apart from Thomson's principle between sets. The Green function, the mean hitting time formula, the renewal bound and all of the metastability layer (Layers 3 and 4) have not begun.
+
+### Named results
+
+- **Dirichlet's principle for sets** — for disjoint `A` and `B`, the capacity `cap(A, B)` is the least Dirichlet energy of a potential equal to `1` on `A` and `0` on `B`, and the equilibrium potential `P_·(τ_A < τ_B)` attains it ([`isLeast_dirichletEnergy_capacity`](https://taucetiproject.org/docs/TauCeti/Combinatorics/ElectricalNetwork/Capacity.html#TauCeti.ElectricalNetwork.isLeast_dirichletEnergy_capacity)). On a connected network it is the only minimizer ([`dirichletEnergy_eq_capacity_iff`](https://taucetiproject.org/docs/TauCeti/Combinatorics/ElectricalNetwork/Capacity.html#TauCeti.ElectricalNetwork.dirichletEnergy_eq_capacity_iff)).
+- **Capacity as energy** — the capacity between disjoint sets equals the Dirichlet energy of the equilibrium potential ([`capacity_eq_dirichletEnergy`](https://taucetiproject.org/docs/TauCeti/Combinatorics/ElectricalNetwork/Capacity.html#TauCeti.ElectricalNetwork.capacity_eq_dirichletEnergy)). It is therefore symmetric in the two sets ([`capacity_comm`](https://taucetiproject.org/docs/TauCeti/Combinatorics/ElectricalNetwork/Capacity.html#TauCeti.ElectricalNetwork.capacity_comm)) and positive between disjoint nonempty sets of a connected network.
+- **The two-point capacity is the effective conductance** — on a connected network, `cap({a}, {z}) = 1/R(a ↔ z)` for `a ≠ z` ([`capacity_singleton`](https://taucetiproject.org/docs/TauCeti/Combinatorics/ElectricalNetwork/Capacity.html#TauCeti.ElectricalNetwork.capacity_singleton)). This ties the roadmap's capacities to the electrical-network effective resistance.
+- **Rayleigh's monotonicity law for capacities** — raising conductances does not lower the capacity between disjoint sets ([`capacity_le_of_cond_le`](https://taucetiproject.org/docs/TauCeti/Combinatorics/ElectricalNetwork/Capacity.html#TauCeti.ElectricalNetwork.capacity_le_of_cond_le)). The capacity is also monotone in each set.
+- **The flux of the equilibrium potential** — at a vertex `x ∈ A`, the current leaving `x` under `P_·(τ_A < τ_B)` is `c(x) · P_x(τ_B < τ_A⁺)` ([`sum_cond_mul_sub_hitBefore`](https://taucetiproject.org/docs/TauCeti/Combinatorics/ElectricalNetwork/EscapeProbability.html#TauCeti.ElectricalNetwork.sum_cond_mul_sub_hitBefore)). This identity links the probabilistic definition of capacity to the energy.
+
+### Notable definitions and infrastructure
+
+- **The escape probability** `P_x(τ_B < τ_A⁺)` ([`escapeProb`](https://taucetiproject.org/docs/TauCeti/Combinatorics/ElectricalNetwork/EscapeProbability.html#TauCeti.ElectricalNetwork.escapeProb)) has its first-step analysis in terms of the reversed equilibrium potential. That is the identity every later renewal argument will start from.
+- **The capacity** ([`capacity`](https://taucetiproject.org/docs/TauCeti/Combinatorics/ElectricalNetwork/Capacity.html#TauCeti.ElectricalNetwork.capacity)) is defined, as in the roadmap, as the weighted sum of escape probabilities, unnormalised by the total weight. Every bound of Layers 3 and 4 is phrased through it.
+- **The equilibrium measure** ([`equilibriumMeasure`](https://taucetiproject.org/docs/TauCeti/Combinatorics/ElectricalNetwork/Capacity.html#TauCeti.ElectricalNetwork.equilibriumMeasure)) is a probability measure when the capacity is positive. It is the starting law of the mean hitting time formula of 3.2.
+
+### Roadmap coverage
+
+Layer 1 (§§1.1–1.2) is done. The complementary-potential identity [`hitBefore_add_hitBefore`](https://taucetiproject.org/docs/TauCeti/Combinatorics/ElectricalNetwork/HitBefore.html#TauCeti.ElectricalNetwork.hitBefore_add_hitBefore) is proved under a reachability hypothesis rather than connectivity. Layer 2 is partial: §2.1 (capacity as energy, symmetry, positivity) and §2.2 (Dirichlet's principle with uniqueness, the two-point case, monotonicity, Rayleigh) are done. §2.3, Thomson's principle between sets, is missing: the tree index has no notion of a unit flow between sets and no flow-energy characterisation of `1/cap(A, B)`. Layers 3 and 4 are untouched. A search of the tree index finds no Dirichlet Green function, mean hitting time formula from the equilibrium measure, renewal bound, metastable set, principal Dirichlet eigenvalue of a network, or hitting-time Poincaré inequality.
+
+## The frontier
+
+- **Thomson's principle between sets (§2.3)** — define unit flows from `A` to `B` and show that `1/cap(A, B)` is their least energy, attained only by the normalised current of the equilibrium potential. The point-to-point principle [`isLeast_flowEnergy`](https://taucetiproject.org/docs/TauCeti/Combinatorics/ElectricalNetwork/Flow.html#TauCeti.ElectricalNetwork.isLeast_flowEnergy) and the flux identity are in place.
+- **The Green function through capacities (§3.1)** — define the inverse of the Laplacian restricted to the states outside `B` and prove `g_B(x, y) = h_{{x},B}(y)/cap({x}, B)`. The grounded Laplacian is available with its invertibility ([`isUnit_det_groundedLaplacian`](https://taucetiproject.org/docs/TauCeti/Combinatorics/ElectricalNetwork/EffectiveResistance.html#TauCeti.ElectricalNetwork.isUnit_det_groundedLaplacian)), but only for a single grounded vertex.
+- **The mean hitting time formula (§3.2)** — `E_{ν_{A,B}} τ_B = Σ_y c(y) h_{A,B}(y)/cap(A, B)`. It needs §3.1; the linear system for mean hitting times ([`meanHittingTime_ne_top_and_eq_iff`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/MeanHittingTime/LinearSystem.html#ProbabilityTheory.Kernel.meanHittingTime_ne_top_and_eq_iff)) is supplied.
+- **The renewal bound (§3.3)** — `h_{A,B}(y) ≤ cap({y}, A)/cap({y}, B)`. It needs only §§1.1 and 2.1, both done, and the strong Markov property ([`markovChainLaw_restrict_map_stoppedValue_shift_iterate`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/StrongMarkov/Basic.html#MeasureTheory.Measure.markovChainLaw_restrict_map_stoppedValue_shift_iterate)), which exists, so it can start now.
+- **The principal Dirichlet eigenvalue (§4.3)** — define `λ_B` as a constrained infimum of the Dirichlet energy and identify it as the least eigenvalue outside `B`. It depends only on the Dirichlet energy, so it can proceed in parallel with Layer 3. The bounds of §§4.4–4.5 then wait on §3.2.

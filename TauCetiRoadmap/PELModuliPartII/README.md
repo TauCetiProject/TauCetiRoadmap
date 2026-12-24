@@ -46,13 +46,21 @@ coset space by the rational points of an inner form of the group of the Shimura 
 closed part of the basic locus; reaching all of it needs a disjoint union over framing classes or a
 Hasse hypothesis.
 
+Over an imaginary quadratic field of odd discriminant, at the level of a self-dual lattice and at
+every prime of the field, the ramified ones included, the model defined by Pappas's wedge condition
+at the ramified primes and its Krämer enhancement have canonical toroidal compactifications, proper and flat over the ring of integers of the field,
+whose boundary is a divisor, smooth and proper over that ring. Each boundary chart is the total
+space of a line bundle over an abelian scheme, so no cone system is chosen.
+
 Besides the generic and CM moduli of PELModuli, the roadmap uses Grothendieck–Messing and Serre–Tate
 theory from AbelianSchemesAndArithmeticModuli, and the quasi-projectivity and properness of PEL
-moduli from ShimuraCompactifications. SelmerIwasawaCohomologyPartII studies the special fibres of
+moduli and the degeneration theory of abelian schemes from ShimuraCompactifications, whose gluing
+of boundary charts Layer 10 repeats at the ramified primes. SelmerIwasawaCohomologyPartII studies the special fibres of
 these models.
 
 The layers run from the local theory (Layers 0–5) through the global data (Layer 6) and the integral
-models (Layers 7–8) to the uniformization (Layer 9); the next section says what each layer uses.
+models (Layers 7–8) to the uniformization (Layer 9) and the compactifications over an imaginary
+quadratic field (Layer 10); the next section says what each layer uses.
 
 ## How to read the build
 
@@ -68,7 +76,10 @@ global data: the RSZ group, admissible CM types and their coefficient fields, th
 and sign conditions, the integral CM moduli at every prime and the lattice levels. Layer 7 builds the
 RSZ, exotic and Krämer integral models and transfers the local geometry of Layers 1–5 to them through
 the local-model diagram; Layer 8 builds the neat models of LTXZZ22 and the mixed isogeny model. Layer 9
-uniformizes the basic loci of the models of Layers 7–8 by the local spaces of Layers 1–5. Each target's
+uniformizes the basic loci of the models of Layers 7–8 by the local spaces of Layers 1–5. Layer 10
+compactifies the models of §§7.10–7.11 over an imaginary quadratic field, with the degeneration
+theory of ShimuraCompactifications, whose gluing of boundary charts it repeats at the ramified
+primes. Each target's
 *Needs:* line lists what its statement and its route use, item by item.
 
 ## Conventions
@@ -164,7 +175,7 @@ Strict formal O-modules, their O-displays and relative duality; a representabili
 
 ### 0.1 Strict formal modules, O-displays and relative duality
 
-Let K be a finite extension of ℚ_p with ring of integers O, uniformizer π and residue field 𝔽_q. Over an O-algebra R in which π is nilpotent, a strict O-module is a p-divisible group X with a strict O-action ι:O→End(X) in the sense of HilbertModularVarietiesAndShimuraCurves §R18.5.4, that is, O acts on Lie X by the structure map O→R; it is formal when X is a formal group. An O-frame (S,I,σ,σ̇) is an O-algebra S with an ideal I such that I+πS lies in the Jacobson radical of S, an O-algebra endomorphism σ of S lifting the q-power Frobenius of S/πS, and a σ-linear map σ̇:I→S whose image generates S; then σ(a)=θσ̇(a) for a∈I and a unique θ∈S, the frame constant. A window over it is (P,Q,F,Ḟ) with P a finitely generated projective S-module, Q⊆P a submodule with a normal decomposition, that is, P=L⊕T and Q=L⊕IT for submodules L and T, and σ-linear maps F:P→P and Ḟ:Q→P such that Ḟ(ax)=σ̇(a)F(x) for a∈I and x∈P and Ḟ(Q) generates P. A normal decomposition gives IP⊆Q⊆P with P/Q≅T/IT projective over S/I; conversely, these two conditions give a normal decomposition when finitely generated projective S/I-modules lift to S, as they do for the Witt O-frame and the frames `A_{O′/O}(R)` below, W_O(R) being I_O(R)-adically complete when π is nilpotent in R, and for the Lubin–Tate frames below, whose ring is finite free over W_O(R) and whose ideal J is nil modulo `O′⊗_O I_O(R)`. For a unit u of S′, a u-morphism to (S′,I′,σ′,σ̇′) is an O-algebra map α:S→S′ with α(I)⊆I′, ασ=σ′α and u·(α∘σ̇)=σ̇′∘α; it is strict when u=1, and windows base change along strict morphisms. The dual window has `P^∨=Hom_S(P,S)` and `Q^∨={φ∈P^∨ : φ(Q)⊆I}`, with the operators defined through a normal decomposition, so that `P^∨/Q^∨` has the rank of Q/IP and `Q^∨/IP^∨` that of P/Q. The Witt O-frame of an O-algebra R is (W_O(R),I_O(R),F,V): W_O(R) is the ring of relative O-Witt vectors of R with respect to π, with ghost components w_n; F is the ring endomorphism given by universal integral polynomials and characterized by `w_n(Fx)=w_{n+1}(x)` over π-torsion-free O-algebras; V is the additive map (x₀,x₁,…)↦(0,x₀,x₁,…), so that w_0(Vx)=0 and `w_n(Vx)=π·w_{n−1}(x)` for n≥1; and `I_O(R)=V W_O(R)` is the kernel of w_0:W_O(R)→R. Then FV=π, and V depends on π; when π is nilpotent in R this is an O-frame with σ=F, σ̇=V⁻¹ and frame constant π. An O-display over R is a window over this frame, and strict formal O-modules over R are equivalent to nilpotent O-displays, compatibly with base change; the relative height of X is the rank of its O-display P and its dimension is the rank of P/Q. These are not the polarized O-displays of PELModuli §M2.15, which are polarized displays over W(R) with an action of a ℤ_p-algebra O with involution. A strict formal O-module X of relative height h and dimension d has both: its display over W(R) with the strict O-action, of rank [K:ℚ_p]·h with P/Q of rank d, and its O-display, of rank h with P/Q of rank d; sending the first to the second is an equivalence from nilpotent displays over R with strict O-action to nilpotent O-displays over R, natural in R. Over k=𝔽̄_q, regarded as an O-algebra, `W_O(k)[1/π]` is K̆ and the rational O-display (P[1/π],F) of a strict formal O-module X over k is a K-isocrystal, the relative isocrystal of X; its K̆-dimension is the relative height of X. A strict formal O-module is biformal when its dual O-display is again nilpotent; its relative dual X^∨ is the strict O-module of that dual display, and it depends on π; over k=𝔽̄_q, X is biformal exactly when the slopes 0 and 1 do not occur in its relative isocrystal. A polarization (resp. principal polarization) is an isogeny (resp. isomorphism) λ:X→X^∨ with λ^∨=−λ. The relative crystal D_X on O-divided-power thickenings carries the Hodge filtration; deformations along such thickenings correspond to lifts of the filtration, and for principally polarized biformal X to Lagrangian lifts for the perfect alternating pairing on D_X. For a finite totally ramified extension O⊂O′ with uniformizer π′, an O′-algebra R in which π is nilpotent and a unit κ of `O′⊗_O W_O(R)`, the Lubin–Tate O′-frame `L_{O′/O,κ}(R)` has ring `O′⊗_O W_O(R)`, ideal J the kernel of its map to R, σ=id⊗F, and as σ̇ the unique σ-linear map J→`O′⊗_O W_O(R)` with image generating that agrees with ξ↦V⁻¹(ξ)σ̇(V(1)) on `O′⊗_O I_O(R)` and takes the value κ at `π′⊗1−1⊗[π′]`; strict formal O′-modules over R are equivalent to nilpotent windows over it. Let κ′ be the image of κ under the map `O′⊗_O W_O(R)→W_{O′}(R)`, a strict morphism of frames from `L_{O′/O,κ}(R)` to `L_{O′/O′,κ′}(R)`, and let η=V⁻¹(π′−[π′]) in `W_{O′}(R)`, V the π′-Verschiebung, so that the Witt O′-frame is `L_{O′/O′,η}(R)`. When `W_{O′}(R)` has a unit ε with σ(ε)ε⁻¹=κ′/η, the equivalence is compatible with duality, through multiplication by ε. Such an ε exists in `W_{O′}(O_{K̆′})`, for K′ the fraction field of O′ and the κ of Mih19 Example 12.9 (2), and hence over every `O_{K̆′}`-algebra R in which π is nilpotent; without it the clause fails (Checks). For a finite unramified extension O⊂O′ of degree f and an O′-algebra R in which π is nilpotent, `A_{O′/O}(R)=(W_O(R),I_O(R),F^f,F^{f−1}V⁻¹)` is an O′-frame, whose windows are the f-O-displays; the map `W_O(R)→W_{O′}(R)` is a strict morphism of O′-frames from it to the Witt O′-frame, so base change δ from f-O-displays to O′-displays is compatible with duality, and the Z/f-grading of the O-display of a strict formal O′-module gives a functor γ from strict formal O′-modules to nilpotent f-O-displays. For noetherian R, γ and δ are equivalences, δ on nilpotent windows. (O-frames and their windows: ACZ16 §3, to which Mih19 §11.1, p. 41, refers; Mih19, Part III: §10, (10.1)–(10.2), p. 40; §11.1, Definition 11.1, (11.2), Lemma 11.2 and Definition 11.6, pp. 41–42; Definitions 11.7–11.9, Remark 11.11, the crystal paragraph and footnote 8, p. 43; Proposition 12.3, the I_O(R)-adic completeness of W_O(R), Definition 12.7, Example 12.9 and Proposition 12.10, pp. 44–47; Proposition 12.11 and Corollary 12.12, pp. 47–48; §13, Definition 13.1 and Proposition 13.2 with its proof, pp. 48–50; the unit ε, Mih19 §3, p. 16.)
+Let K be a finite extension of ℚ_p with ring of integers O, uniformizer π and residue field 𝔽_q. Over an O-algebra R in which π is nilpotent, a strict O-module is a p-divisible group X with a strict O-action ι:O→End(X) in the sense of HilbertModularVarietiesAndShimuraCurves §R18.5.4, that is, O acts on Lie X by the structure map O→R; it is formal when X is a formal group. An O-frame (S,I,σ,σ̇) is an O-algebra S with an ideal I such that I+πS lies in the Jacobson radical of S, an O-algebra endomorphism σ of S lifting the q-power Frobenius of S/πS, and a σ-linear map σ̇:I→S whose image generates S; then σ(a)=θσ̇(a) for a∈I and a unique θ∈S, the frame constant. A window over it is (P,Q,F,Ḟ) with P a finitely generated projective S-module, Q⊆P a submodule with a normal decomposition, that is, P=L⊕T and Q=L⊕IT for submodules L and T, and σ-linear maps F:P→P and Ḟ:Q→P such that Ḟ(ax)=σ̇(a)F(x) for a∈I and x∈P and Ḟ(Q) generates P. A normal decomposition gives IP⊆Q⊆P with P/Q≅T/IT projective over S/I; conversely, these two conditions give a normal decomposition when finitely generated projective S/I-modules lift to S, as they do for the Witt O-frame and the frames `A_{O′/O}(R)` below, W_O(R) being I_O(R)-adically complete when π is nilpotent in R, and for the Lubin–Tate frames below, whose ring is finite free over W_O(R) and whose ideal J is nil modulo `O′⊗_O I_O(R)`. For a unit u of S′, a u-morphism to (S′,I′,σ′,σ̇′) is an O-algebra map α:S→S′ with α(I)⊆I′, ασ=σ′α and u·(α∘σ̇)=σ̇′∘α; it is strict when u=1, and windows base change along strict morphisms. The dual window has `P^∨=Hom_S(P,S)` and `Q^∨={φ∈P^∨ : φ(Q)⊆I}`, with the operators defined through a normal decomposition, so that `P^∨/Q^∨` has the rank of Q/IP and `Q^∨/IP^∨` that of P/Q. The Witt O-frame of an O-algebra R is (W_O(R),I_O(R),F,V): W_O(R) is the ring of relative O-Witt vectors of R with respect to π, with ghost components w_n; F is the ring endomorphism given by universal integral polynomials and characterized by `w_n(Fx)=w_{n+1}(x)` over π-torsion-free O-algebras; V is the additive map (x₀,x₁,…)↦(0,x₀,x₁,…), so that w_0(Vx)=0 and `w_n(Vx)=π·w_{n−1}(x)` for n≥1; and `I_O(R)=V W_O(R)` is the kernel of w_0:W_O(R)→R. Then FV=π, and V depends on π; when π is nilpotent in R this is an O-frame with σ=F, σ̇=V⁻¹ and frame constant π. An O-display over R is a window over this frame, and strict formal O-modules over R are equivalent to nilpotent O-displays, compatibly with base change; the relative height of X is the rank of its O-display P and its dimension is the rank of P/Q. These are not the polarized O-displays of PELModuli §M2.15, which are polarized displays over W(R) with an action of a ℤ_p-algebra O with involution. A strict formal O-module X of relative height h and dimension d has both: its display over W(R) with the strict O-action, of rank [K:ℚ_p]·h with P/Q of rank d, and its O-display, of rank h with P/Q of rank d; sending the first to the second is an equivalence from nilpotent displays over R with strict O-action to nilpotent O-displays over R, natural in R. Over k=𝔽̄_q, regarded as an O-algebra, `W_O(k)[1/π]` is K̆ and the rational O-display (P[1/π],F) of a strict formal O-module X over k is a K-isocrystal, the relative isocrystal of X; its K̆-dimension is the relative height of X. A strict formal O-module is biformal when its dual O-display is again nilpotent; its relative dual X^∨ is the strict O-module of that dual display, and it depends on π; over k=𝔽̄_q, X is biformal exactly when the slopes 0 and 1 do not occur in its relative isocrystal. A polarization (resp. principal polarization) is an isogeny (resp. isomorphism) λ:X→X^∨ with λ^∨=−λ. The relative dual X↦X^∨, glued over a scheme on which π is locally nilpotent, is a contravariant functor on biformal strict formal O-modules, O-linear on Hom groups and compatible with restriction to opens and with base change, and its biduality κ_X:X≅X^∨∨ (evaluation on the dual window) is natural and satisfies `(κ_X)^∨∘κ_{X^∨}=id`; so it is a duality in the sense of FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.43, whose relative quasi-polarizations, multipliers, Rosati involutions on O-linear quasi-endomorphisms and polarized adjoints are those used in §§0.2–0.4, the polarizations above being its relative quasi-polarizations that are isogenies. The relative crystal D_X on O-divided-power thickenings carries the Hodge filtration; deformations along such thickenings correspond to lifts of the filtration, and for principally polarized biformal X to Lagrangian lifts for the perfect alternating pairing on D_X. For a finite totally ramified extension O⊂O′ with uniformizer π′, an O′-algebra R in which π is nilpotent and a unit κ of `O′⊗_O W_O(R)`, the Lubin–Tate O′-frame `L_{O′/O,κ}(R)` has ring `O′⊗_O W_O(R)`, ideal J the kernel of its map to R, σ=id⊗F, and as σ̇ the unique σ-linear map J→`O′⊗_O W_O(R)` with image generating that agrees with ξ↦V⁻¹(ξ)σ̇(V(1)) on `O′⊗_O I_O(R)` and takes the value κ at `π′⊗1−1⊗[π′]`; strict formal O′-modules over R are equivalent to nilpotent windows over it. Let κ′ be the image of κ under the map `O′⊗_O W_O(R)→W_{O′}(R)`, a strict morphism of frames from `L_{O′/O,κ}(R)` to `L_{O′/O′,κ′}(R)`, and let η=V⁻¹(π′−[π′]) in `W_{O′}(R)`, V the π′-Verschiebung, so that the Witt O′-frame is `L_{O′/O′,η}(R)`. When `W_{O′}(R)` has a unit ε with σ(ε)ε⁻¹=κ′/η, the equivalence is compatible with duality, through multiplication by ε. Such an ε exists in `W_{O′}(O_{K̆′})`, for K′ the fraction field of O′ and the κ of Mih19 Example 12.9 (2), and hence over every `O_{K̆′}`-algebra R in which π is nilpotent; without it the clause fails (Checks). For a finite unramified extension O⊂O′ of degree f and an O′-algebra R in which π is nilpotent, `A_{O′/O}(R)=(W_O(R),I_O(R),F^f,F^{f−1}V⁻¹)` is an O′-frame, whose windows are the f-O-displays; the map `W_O(R)→W_{O′}(R)` is a strict morphism of O′-frames from it to the Witt O′-frame, so base change δ from f-O-displays to O′-displays is compatible with duality, and the Z/f-grading of the O-display of a strict formal O′-module gives a functor γ from strict formal O′-modules to nilpotent f-O-displays. For noetherian R, γ and δ are equivalences, δ on nilpotent windows. (O-frames and their windows: ACZ16 §3, to which Mih19 §11.1, p. 41, refers; Mih19, Part III: §10, (10.1)–(10.2), p. 40; §11.1, Definition 11.1, (11.2), Lemma 11.2 and Definition 11.6, pp. 41–42; Definitions 11.7–11.9, Remark 11.11, the crystal paragraph and footnote 8, p. 43; Proposition 12.3, the I_O(R)-adic completeness of W_O(R), Definition 12.7, Example 12.9 and Proposition 12.10, pp. 44–47; Proposition 12.11 and Corollary 12.12, pp. 47–48; §13, Definition 13.1 and Proposition 13.2 with its proof, pp. 48–50; the unit ε, Mih19 §3, p. 16.)
 
 Here K, O, π and q are as stated. W_O(R) with F, V and I_O(R) is defined over every O-algebra R; it is an O-frame, and displays and strict modules are defined, over O-algebras R in which π is nilpotent; duals and polarizations are defined for biformal objects only; the Lubin–Tate equivalence is asserted to be compatible with duality only where the unit ε exists; the equivalences γ and δ of the unramified case are asserted over noetherian O′-algebras R in which π is nilpotent.
 
@@ -1216,7 +1227,7 @@ Suppliers: PELModuli §M0.6, §M0.7, §M0.23, §M0.16, §M5.5, §M0.25, §M1.9, 
 
 ## Layer 7: RSZ integral models and local geometry
 
-Construct localized and semi-global CM-pair models, the polarized multichain local-model diagram and their self-dual, split and almost self-dual geometry with exact coefficient restrictions. Construct ramified wedge/Krämer and exotic even-rank models, their geometry and global level gluing, importing the split Drinfeld levels. In rank two the regular global Krämer model comes from the Krämer local charts, not from the blowup description of RSZ21 Theorem 6.7(ii); normalizations alone imply no regularity.
+Construct localized and semi-global CM-pair models, the polarized multichain local-model diagram and their self-dual, split and almost self-dual geometry with exact coefficient restrictions. Construct ramified wedge/Krämer and exotic even-rank models, their geometry and global level gluing, importing the split Drinfeld levels; over an imaginary quadratic field, compare the global wedge model with the moduli of pairs cut out by Tate lattices and describe its singular and exceptional loci. In rank two the regular global Krämer model comes from the Krämer local charts, not from the blowup description of RSZ21 Theorem 6.7(ii); normalizations alone imply no regularity.
 
 ### 7.1 Localized RSZ moduli
 
@@ -1310,9 +1321,9 @@ Assume p odd, `F_{v₀}/F⁺_{v₀}` ramified quadratic, `F⁺_{v₀}/ℚ_p` unr
 
 ### 7.5 Unitary local-model comparison
 
-For the semi-global functor, construct its torsor of trivializations of the polarized de Rham lattice multichain generated by Λ_p and its dual, and its Hodge-filtration map to the corresponding unitary Grassmannian local model times the CM base. The torsor group is the automorphism group scheme of the polarized multichain, smooth by gap:unitary-multichain-stabilizer. The torsor map and Hodge map are smooth of equal relative dimension, with the imposed Eisenstein, wedge/spin or Krämer equations on the local model. This is the particular unitary local-model diagram, built from Grothendieck–Messing and the Grassmannians of AlgebraicModuliForArithmeticGeometry §1.3. (RSZ21, §5.1, diagram (5.5) and decompositions (5.6)–(5.7), pp. 23–24; Theorem 5.4, pp. 26–27.)
+For the semi-global functor, construct its torsor of trivializations of the polarized de Rham lattice multichain generated by Λ_p and its dual, and its Hodge-filtration map to the corresponding unitary Grassmannian local model times the CM base. The torsor group is the base change of P, the automorphism group scheme over ℤ_p of the polarized lattice multichain generated by Λ_p and its dual, a smooth affine model of the unitary similitude group at p, including its factors at the places of F⁺ above p that are ramified over ℚ_p (RSZ21, §5.1, p. 23; RZ96, Theorem 3.16, pp. 76–77, smoothness over every base on which p is nilpotent, for p>2; RSZ21, Theorem A.1, p. 37, the same for p=2, every place above 2 being unramified in F by §7.2). The torsor map and Hodge map are smooth of equal relative dimension, with the imposed Eisenstein, wedge/spin or Krämer equations on the local model. This is the particular unitary local-model diagram, built from Grothendieck–Messing and the Grassmannians of AlgebraicModuliForArithmeticGeometry §1.3. (RSZ21, §5.1, diagram (5.5) and decompositions (5.6)–(5.7), pp. 23–24; Theorem 5.4, pp. 26–27.)
 
-*Route.* Associate to the polarization isogeny the self-dual periodic chain of de Rham modules and Hodge quotients. Represent its trivialization torsor under the automorphism group scheme of the polarized multichain (gap:unitary-multichain-stabilizer). Apply Grothendieck–Messing to lifting of a trivialization and Hodge filtration; compare their relative dimensions.
+*Route.* Associate to the polarization isogeny the self-dual periodic chain of de Rham modules and Hodge quotients. Represent its trivialization torsor under the base change of P. Apply Grothendieck–Messing to lifting of a trivialization and Hodge filtration; compare their relative dimensions.
 
 **API.**
 
@@ -1327,7 +1338,7 @@ For the semi-global functor, construct its torsor of trivializations of the pola
 - An almost self-dual polarization gives a lattice multichain, not the perfect-pairing single-lattice chart.
 - After ramified base change the diagram still exists, but a chart uv−ϖ becomes uv−t^e and cannot certify regularity.
 
-*Needs:* §7.2; AbelianSchemesAndArithmeticModuli §A4.7; AbelianSchemesAndArithmeticModuli §A4.3; SchemeAndStackFoundations Layer 4; §6.7; AlgebraicModuliForArithmeticGeometry §1.3; gap:unitary-multichain-stabilizer.
+*Needs:* §7.2; AbelianSchemesAndArithmeticModuli §A4.7; AbelianSchemesAndArithmeticModuli §A4.3; SchemeAndStackFoundations Layer 4; §6.7; AlgebraicModuliForArithmeticGeometry §1.3.
 
 ### 7.6 Localized smoothness and representability
 
@@ -1390,22 +1401,50 @@ If v₀ is split in F, with self-dual `Λ_{v₀}` and the Eisenstein condition o
 
 Under LZ22’s global lattice conditions: at 2 the CM extension is unramified; inert split V has self-dual lattice; inert nonsplit V is unramified over ℚ_p with almost self-dual lattice; split places have self-dual lattice; ramified quadratic places are unramified over ℚ_p with self-dual lattice, construct the O_E-model by integral CM pairs and all corresponding local clauses. At ramified quadratic places use the Krämer enhancement with its rank/base restrictions when a regular model is required. Introduce principal congruence levels only at split places satisfying CM matching and `E_ν/E_{r,v}` unramified, by normalization in the generic cover. Keep the ramified coefficient exceptions for both almost self-dual and Krämer regularity. (LZ22, §14.1–14.2, pp. 84–85; HLSY23 §10.2, pp. 77–79; RSZ21 Theorems 6.2 and 6.7, pp. 30, 32.)
 
-*Route.* Specify the global integral abelian-scheme groupoid with all local conditions and sign components. Identify each localization with its semi-global moduli via the canonical lattice-defined level orbit. Use finite normalization for the selected generic level covers and the Drinfeld-level models of IgusaVarietiesAndTorsionConcentration §0.31 to prove finite flatness and the stated regular loci.
+*Route.* Specify the global integral abelian-scheme groupoid with all local conditions and sign components. Identify each localization at a ν of residue characteristic prime to the polarization ideal a of the CM factor (§§6.6–6.7) with its semi-global moduli via the canonical lattice-defined level orbit. Use finite normalization for the selected generic level covers and the Drinfeld-level models of IgusaVarietiesAndTorsionConcentration §0.31 to prove finite flatness and the stated regular loci at those ν. The places above the primes dividing a, where §7.2 is not defined, are outside this comparison; given the finitely many residue characteristics at which a regular locus is to be asserted, a can be chosen prime to them with M₀^a nonempty (RSZ21, Remark 3.7(iii), p. 12).
 
 **API.**
 
 - A point is a global integral CM pair satisfying each local clause.
-- Localization at ν is the corresponding semi-global functor with its lattice-defined levels.
+- Localization at ν, for ν of residue characteristic prime to a, is the corresponding semi-global functor of §7.2 with its lattice-defined levels.
 - For permitted split congruence levels the model is the finite normalization in the generic cover.
 - Level restrictions compose and agree with both generic and semi-global forgetful maps.
 
 **Checks.**
 
-- At a self-dual unramified inert place localization is the smooth Layer 7 model.
+- At a self-dual unramified inert place of residue characteristic prime to a, localization is the smooth Layer 7 model.
 - At an almost self-dual place a ramified E_ν/ℚ_p is not certified regular by the semistable local theorem.
 - A split congruence level failing CM matching or the unramified reflex extension is not covered by the regular-level theorem.
 
-*Needs:* §7.4; §7.8; §7.9; PELModuli §§M4.5–M4.6; §6.6; SchemeAndStackFoundations Layer 1; IgusaVarietiesAndTorsionConcentration §0.31; EndoscopicTransferAndUnitaryTraceComparison §10.2.
+*Needs:* §7.2; §7.4; §7.8; §7.9; PELModuli §§M4.5–M4.6; §6.6; §6.7; SchemeAndStackFoundations Layer 1; IgusaVarietiesAndTorsionConcentration §0.31; EndoscopicTransferAndUnitaryTraceComparison §10.2.
+
+### 7.11 Wedge and Krämer models over an imaginary quadratic field
+
+Let F⁺=ℚ and F an imaginary quadratic field of odd discriminant −D, with δ=√−D and O_F=ℤ[π], so that the reflex field is F and the hypotheses of §§7.4 and 7.10 hold at every prime; let n≥2, let the CM factor be principally polarized (a=ℤ in §6.6, where M₀=M₀^ℤ has a single class ξ), let Λ_v be self-dual at every finite place v, and let the level be the stabilizer of Λ̂=∏_vΛ_v (§6.7), and Λ=V∩Λ̂. Let N_Pap be the stack over O_F of triples (A,i,λ) of an abelian scheme A of relative dimension n, an action i:O_F→End(A) under which i(x) has characteristic polynomial (T−x)^(n−1)(T−x̄) on Lie A for every x∈O_F and which satisfies the wedge equations of §7.4 at the primes dividing D, and a principal polarization λ whose Rosati involution induces conjugation on O_F; let N_Kra→N_Pap be the stack of the quadruples (A,i,λ,P) with P⊂Lie A as in §7.4. Let M_Pap be the global model of §7.10 over O_F for these data, with the wedge equations of §7.4 at the primes dividing D, let M_Kra→M_Pap be its Krämer enhancement (§7.4), and let Sing⊂M_Pap be the reduced closed substack of the points at which M_Pap→Spec O_F is not smooth. Prove:
+
+(a) M_Pap is the open and closed substack of `M₀×_{O_F}N_Pap` of the pairs (A₀,A) such that, at every geometric point and for every prime ℓ different from its characteristic, `Hom_{O_F}(T_ℓA₀,T_ℓA)` with the form h of §6.7 is isometric to Λ⊗ℤ_ℓ; it is the Zariski closure of its generic fibre in `M₀×_{O_F}N_Pap`, and M_Kra is its inverse image in `M₀×_{O_F}N_Kra`.
+
+(b) M_Pap is normal and Cohen–Macaulay, its fibres over the closed points of Spec O_F are Cohen–Macaulay, and for n≥3 its geometric fibres are normal.
+
+(c) Sing has dimension zero, is finite over O_F and lies above the primes dividing D; a geometric point (A₀,A) of M_Pap lies in Sing exactly when O_F acts on Lie A through the structure map, that is, when i(δ) is zero on Lie A.
+
+(d) M_Kra→M_Pap is proper and surjective and restricts to an isomorphism over M_Pap∖Sing, whose inverse gives A the filtration P=ker(i(π)−π) of Lie A, the largest subsheaf on which O_F acts through the structure map.
+
+(e) The inverse image Exc of Sing in M_Kra is a disjoint union of effective Cartier divisors, each smooth over the residue field O_F/𝔭 of the prime 𝔭 of O_F below it, and the fibre of M_Kra→M_Pap over a geometric point s of Sing is the projective space ℙ^(n−1) over the residue field of s.
+
+(f) Let 𝔭 be a prime of O_F dividing D; then δ is a uniformizer of `O_{F,𝔭}` and O_F/𝔭=𝔽_p with p odd. The wedge local model of signature (n−1,1) for a self-dual lattice over `O_{F,𝔭}`, to which §7.5 relates N_Pap above 𝔭 by two smooth morphisms of equal relative dimension, is flat, normal and Cohen–Macaulay, and smooth outside a single point y of its special fibre, the point at which δ kills the Lie quotient. The Krämer local model, related in the same way to N_Kra, is regular and flat, and its map to the wedge local model is proper and surjective and an isomorphism outside y, with fibre over y the projective space ℙ^(n−1) over 𝔽_p, an effective Cartier divisor. For n=2 the wedge local model is étale locally `O_{F,𝔭}[u,v]/(uv−p)` and the Krämer local model étale locally `O_{F,𝔭}[u,v]/(uv−δ)`.
+
+(BHKRY20, Proposition 2.2.1 and Lemma 2.2.2, pp. 17–18, and §2.3, pp. 19–22, with Theorems 2.3.2–2.3.4; How15, Theorem 2.1.4, p. 8. For (f): Kraemer03, Theorem 3.2 (Pappas), p. 6, the Theorem of §1, pp. 2–3, Proposition 4.3, p. 8, and Step 1 of the proof of Theorem 4.5, p. 9, for n≥3; RSZ21, proof of Theorem 6.7, p. 33, for the single singular point when n≥2; BHKRY20, proofs of Theorems 2.3.2 and 2.3.3, pp. 20–21, for n=2.)
+
+*Route.* (a): a point of M_Pap satisfies the condition on Tate modules, which the lattice-defined level orbit of §7.10 prescribes at every ℓ different from the residue characteristic. M_Pap and the substack of (a) are both open and closed in `M₀×_{O_F}N_Pap`: the sign of §6.8 is locally constant, and so is the isometry class of a Tate lattice where ℓ is invertible; at a point of characteristic zero the condition at one ℓ follows from those at the other primes, since Hom_F(V_ℓA₀,V_ℓA) and V⊗ℚ_ℓ are then localizations of two global hermitian spaces of the same signature with isometric localizations at every other place, hence isometric by the product formula (HermitianFormsAndLattices §3.2), and two self-dual lattices of one hermitian space over F⊗ℚ_ℓ are isometric, D being odd (HermitianFormsAndLattices §4.2). The two substacks have the same generic fibre; M₀ is finite étale over O_F (§6.6) and N_Pap is flat over O_F by its wedge local model (§§7.5 and 7.8), so every connected component of `M₀×_{O_F}N_Pap` meets the generic fibre, and the two substacks are equal, flat over O_F, hence the closure of their generic fibre. The Krämer enhancement of §7.4 adds P and imposes no condition on (A₀,A). (f): for n≥3 these are Pappas's theorem on the wedge local model and Krämer's on its resolution, with R₀=ℤ_p, π₀=−D and Π=i(δ); y is the point ΠΛ⊗𝔽_p, the only point of the special fibre at which Π kills the quotient of Λ⊗𝔽_p by the universal subspace, since that subspace and ΠΛ⊗𝔽_p both have dimension n; the fibre over y is the projective space of lines in ΠΛ⊗𝔽_p and one of the two smooth components of the reduced special fibre of the regular Krämer local model, cut out étale locally by one coordinate of the crossing chart of §5.6 where it meets the other component and by δ elsewhere, so an effective Cartier divisor. For n=2 the same arguments give the same conclusions with the two charts stated (BHKRY20, proofs of Theorems 2.3.2 and 2.3.3), y being the only singular point (RSZ21, proof of Theorem 6.7). (b)–(e): the two morphisms of §7.5 are smooth of equal relative dimension and the first is surjective, so normality, the Cohen–Macaulay property and smoothness over O_F pass from the wedge local model of (f) to N_Pap, whose non-smooth points are those over y, where δ kills Lie A; and N_Kra→N_Pap is, smooth locally on N_Pap, the base change of the map of (f), so it is proper and surjective and an isomorphism outside those points, with fibre ℙ^(n−1) over each geometric point among them, and their inverse image is a disjoint union of effective Cartier divisors smooth over O_F/𝔭. Above a prime 𝔭 dividing D the fibre of N_Pap is cut out by δ, a nonzerodivisor on the flat Cohen–Macaulay N_Pap, so it is Cohen–Macaulay; for n≥3 it has dimension n−1≥2 and is smooth outside a closed subset of dimension zero, so it satisfies R₁ and S₂ and is normal, also after extending the residue field; the other fibres are smooth. The locus where δ kills Lie A is finite over O_F (BHKRY20, Theorem 2.3.2(2)). M₀ being finite étale over O_F, these properties pass to `M₀×_{O_F}N_Pap` and `M₀×_{O_F}N_Kra` and to their open and closed substacks M_Pap and M_Kra.
+
+*Needs:* §5.6; §6.6; §6.7; §6.8; §7.4; §7.5; §7.8; §7.10; AbelianSchemesAndArithmeticModuli §A4.1; HermitianFormsAndLattices §§3.2, 4.2; SchemeAndStackFoundations §0.17; SchemeAndStackFoundations Layer 1.
+
+**Checks.**
+
+- Above a prime p not dividing D, p=2 included since D is odd, δ is a unit, so π≢π̄ in the residue field and the characteristic polynomial (T−π)^(n−1)(T−π̄) of i(π) on Lie A has the root π̄≠π: i(π) is not the scalar π, O_F does not act on Lie A through the structure map, and by (c) no point above p lies in Sing, in agreement with the smoothness of the global model away from the ramified places (§7.8).
+- The characteristic polynomial does not detect Sing. Above p dividing D the residue field identifies π with π̄, so i(π) has characteristic polynomial (T−π)^n at every point there, while i(δ) is nilpotent on Lie A, its characteristic polynomial being T^n; Sing, of dimension zero, is the locus where i(δ) vanishes. For n=2 the endomorphism of a plane with basis u,v sending u to 0 and v to u has the characteristic polynomial T² of the zero map without being zero.
+- Exc is vertical of the dimension of a divisor. M_Kra is flat of relative dimension n−1 over O_F, so it has dimension n and its fibre above a prime 𝔭 dividing D has dimension n−1; Exc lies above the primes dividing D, and its fibre over each point of the zero-dimensional Sing is ℙ^(n−1), of dimension n−1. So each connected component of Exc is a divisor of M_Kra and an irreducible component of the fibre above 𝔭: for n=2 a curve ℙ¹ in a surface.
 
 ### Examples
 
@@ -1417,9 +1456,9 @@ Under LZ22’s global lattice conditions: at 2 the CM extension is unramified; i
 
 Within this roadmap: Layer 1 (§1.2); Layer 2 (§2.2); Layer 3 (§3.4); Layer 4 (§4.1, §4.6); Layer 5 (§5.1, §5.6, §5.7); Layer 6 (§6.1, §6.3, §6.4, §6.5, §6.6, §6.7, §6.8).
 
-Suppliers: PELModuli §M0.10, §M1.7, §M1.1, §M2.8, §M1.6, §§M4.5–M4.6; SchemeAndStackFoundations Layer 1, Layer 4; AbelianSchemesAndArithmeticModuli §A4.7, §A4.3; ShimuraCompactifications §7.18, §7.5, §7.3; AlgebraicModuliForArithmeticGeometry §1.3; IgusaVarietiesAndTorsionConcentration §0.31; EndoscopicTransferAndUnitaryTraceComparison §10.2.
+Suppliers: PELModuli §M0.10, §M1.7, §M1.1, §M2.8, §M1.6, §§M4.5–M4.6; SchemeAndStackFoundations Layer 1, Layer 4, §0.17; AbelianSchemesAndArithmeticModuli §A4.7, §A4.3, §A4.1; ShimuraCompactifications §7.18, §7.5, §7.3; AlgebraicModuliForArithmeticGeometry §1.3; IgusaVarietiesAndTorsionConcentration §0.31; EndoscopicTransferAndUnitaryTraceComparison §10.2; HermitianFormsAndLattices §§3.2, 4.2.
 
-Supplier contracts: gap:bad-prime-projectivity, gap:unitary-multichain-stabilizer (see Exact supplier contracts).
+Supplier contracts: gap:bad-prime-projectivity (see Exact supplier contracts).
 
 ## Layer 8: Neat unitary models and integral isogeny moduli
 
@@ -1775,6 +1814,392 @@ Within this roadmap: Layer 0 (§0.1, §0.2, §0.5, §0.7); Layer 1 (§1.1, §1.5
 
 Suppliers: EndoscopicTransferAndUnitaryTraceComparison §§8.3, 8.10; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.2.17, §R07.2.10; AbelianSchemesAndArithmeticModuli §§A4.1, A6.10–A6.11, §A4.9, §A4.8; AdicSpacesPartIII Layer F0; SchemeAndStackFoundations Layer 1; GeometryOfNumbersAndQuadraticArithmetic §§2.7, 2.9; PELModuli §M3.8, §§M3.1–M3.2, §M3.2; HermitianFormsAndLattices §§3.1–3.2.
 
+## Layer 10: Toroidal compactifications over an imaginary quadratic field
+
+At the level of a self-dual lattice, the unitary Shimura varieties of signature `(n − 1, 1)` over an
+imaginary quadratic field `F` of odd discriminant have integral models over all of `O_F`
+(§§7.10 and 7.11): the wedge model, flat with isolated singularities above the primes ramified
+in `F`, and its Krämer enhancement, which is regular. These primes lie outside the good-prime
+hypothesis of ShimuraCompactifications Layer 7. This layer constructs the canonical toroidal
+compactifications of both models over `O_F`, after Howard and Bruinier–Howard–Kudla–Rapoport–Yang. The cusp lattice of a
+proper boundary component has rank one, so no cone system is chosen, and each boundary chart is the
+total space of a line bundle over an abelian scheme. The construction uses the degeneration theory
+of ShimuraCompactifications Layer 6 and the gluing method of its §§7.1–7.3, not its good-prime
+models.
+
+Standing hypotheses of the layer:
+
+- (10-a) `F ⊂ ℂ` is an imaginary quadratic field of odd discriminant `−D`, with `δ = √−D`,
+  `Im δ > 0`, different `𝔡 = δO_F`, class number `h_F` and Hilbert class field `H_F`; `n ≥ 2`.
+  Hermitian forms are linear in the first variable and conjugate-linear in the second; statements
+  of GeometryOfNumbersAndQuadraticArithmetic §2.7 are applied to the transposed form, as in the
+  Conventions. In this layer `Φ` denotes a cusp label representative, the CM type being the
+  embedding `F ⊂ ℂ`; `E` denotes the universal object of `M₀`, the reflex field being `F`; and the
+  parabolic subgroup of a cusp label is written `R`, `P` being the Krämer filtration. `(W₀, h₀)` and
+  `(W, h_W)` are hermitian `F`-spaces of signatures `(1, 0)` and `(n − 1, 1)` with self-dual
+  `O_F`-lattices `𝔞₀` and `𝔞`. The space `V = Hom_F(W₀, W)` carries the form
+  `h(x, y) = h_W(x(w₀), y(w₀))/h₀(w₀, w₀)`, for any `w₀ ≠ 0`, of signature `(n − 1, 1)`, and
+  `Λ = Hom_{O_F}(𝔞₀, 𝔞)` is self-dual for `h`; every self-dual lattice `Λ` of a hermitian space
+  `(V, h)` of signature `(n − 1, 1)` arises so, from `W₀ = F`, `h₀(a, b) = ab̄`, `𝔞₀ = O_F`,
+  `W = V` and `𝔞 = Λ`. `G ⊆ GU(W₀) × GU(W)` is the subgroup of pairs with equal similitude
+  factors, `𝒟` the domain of negative definite complex lines in `W ⊗_ℚ ℝ`, and `K ⊆ G(𝔸_f)` the
+  stabilizer of `𝔞̂₀` and `𝔞̂` (BHKRY20, §2.1, pp. 14–15). A point `y` of `𝒟` is taken with the
+  homomorphism `𝕊 → G_ℝ` under which `z` acts on `W₀ ⊗_ℚ ℝ` and on `y^⊥` as multiplication by `z`
+  and on `y` as multiplication by `z̄`, `F ⊗_ℚ ℝ` being `ℂ` through `F ⊂ ℂ`; this makes `(G, 𝒟)`
+  the Shimura datum of §6.1 for `F⁺ = ℚ` (BHKRY20, Remarks 2.1.3–2.1.4, p. 16).
+  `M₀` is the stack `M₀^a` of
+  §6.6 for `F` with `a = ℤ`: elliptic curves with an `O_F`-action through the
+  structure map on `Lie` and a principal polarization, finite étale over `O_F`.
+- (10-b) `M_Pap`, its Krämer enhancement `M_Kra → M_Pap`, the stacks `N_Pap` and `N_Kra`, and
+  `Sing ⊂ M_Pap` and `Exc = M_Kra ×_{M_Pap} Sing` are those of §7.11 for the data of (10-a), the
+  lattice `Λ` with its stabilizer as level (the global model of §7.10 with the wedge equations and
+  the Krämer enhancement of §7.4 at the primes dividing `D`). By §7.11, `M_Pap` and `M_Kra` are open
+  and closed in `M₀ ×_{O_F} N_Pap` and `M₀ ×_{O_F} N_Kra`, they are the models
+  `S_Pap ⊇ Sing` and `S_Kra ⊇ Exc` of BHKRY20 §2.3 (pp. 19–22), `Sing` is finite over `O_F` and
+  lies above the primes dividing `D`, and `Exc` is a disjoint union of effective Cartier divisors;
+  their generic fibre is the Shimura variety of `(G, 𝒟)` at level `K` (BHKRY20, Proposition 2.2.1,
+  p. 17). `A₀` and `A` are the universal CM factor and the
+  universal abelian scheme of signature `(n − 1, 1)`, and `P ⊂ Lie A` is the Krämer filtration on
+  `M_Kra`.
+
+### 10.1 Boundary data of unitary cusp labels
+
+Define, under (10-a), the boundary data of the cusp labels. A cusp label representative is a pair `Φ = (R, g)` of a parabolic subgroup `R ⊆ G`
+and `g ∈ G(𝔸_f)`; it is proper when `R` is the stabilizer of an isotropic `F`-line `J ⊂ W`, and
+improper when `R = G`. Put `Q_Φ = G` when `R = G`; for proper `Φ` let `Q_Φ ⊆ R` be the normal
+subgroup of the elements acting on `W₀`, `J`, `J^⊥/J` and `W/J^⊥` through `a`, `aā`, `a` and `1`
+for a point `a` of `Res_{F/ℚ} G_m` (BHKRY20, (3.1.1), p. 41). Two representatives are
+`K`-equivalent when `(R′, g′) = (βRβ⁻¹, βrgk)` with `β ∈ G(ℚ)`, `r ∈ Q_Φ(𝔸_f)` and `k ∈ K`; a
+cusp label is a `K`-equivalence class, and the improper representatives form one class. For a
+proper `Φ` put `g𝔞 = W ∩ g𝔞̂` and `g𝔞₀ = W₀ ∩ g𝔞̂₀`, self-dual once `h_W` and `h₀` are divided by
+the same positive rational number. The filtration `0 ⊂ J ⊂ J^⊥ ⊂ W` gives the rank-one projective
+`O_F`-modules `𝔪 = g𝔞 ∩ J` and `𝔫 = g𝔞/(g𝔞 ∩ J^⊥)` and the lattice
+`gr = (g𝔞 ∩ J^⊥)/(g𝔞 ∩ J)` of `J^⊥/J`. Put `L_0(Φ) = Hom_{O_F}(g𝔞₀, gr)` with the form induced
+by `h`; it is `(L_g ∩ I^⊥)/(L_g ∩ I)` for `L_g = Hom_{O_F}(g𝔞₀, g𝔞)` and the isotropic line
+`I = Hom_F(W₀, J)` of `V`. Put `Λ_0(Φ) = Hom_{O_F}(gr, g𝔞₀)`, with the form for which adjunction
+`x ↦ x^∨` is a conjugate-linear isometry from `L_0(Φ)`, and `Δ_Φ = U(Λ_0(Φ)) × Aut_{O_F}(𝔫)`.
+
+Let `A_Φ` be the stack over `O_F` of triples `(A₀, B, ϱ)`: `A₀` a point of `M₀`; `B` an abelian
+scheme of relative dimension `n − 2` with an `O_F`-action, through the structure map on `Lie B`,
+and a principal polarization whose Rosati involution induces conjugation on `O_F`; `ϱ` an
+isomorphism of étale sheaves of hermitian `O_F`-modules from `Λ_0(Φ)` to `Hom_{O_F}(B, A₀)` with
+the form `(f, f′) ↦ f∘λ_B⁻¹∘f′^∨∘λ₀ ∈ End_{O_F}(A₀) = O_F`, `λ₀` and `λ_B` being the principal
+polarizations. Let `B_Φ = Hom_{O_F}(𝔫, B)` over `A_Φ`, with
+universal `c : 𝔫 → B`. Let `Sym_Φ` be the quotient of `Sym²_ℤ(𝔫)` by the classes of
+`(xμ)⊗ν − μ⊗(x̄ν)`, `x ∈ O_F`, `μ, ν ∈ 𝔫`, ordered by `μ⊗μ ≥ 0`. The pullback `L(μ⊗ν)` of the
+Poincaré bundle along `(c(μ), c(ν)) : B_Φ → B × B ≅ B × B^∨` depends only on the class of `μ⊗ν`
+in `Sym_Φ`, with `L(χ + χ′) ≅ L(χ) ⊗ L(χ′)`. Put `L_Φ = L(χ₀)` for the positive generator `χ₀`,
+`C_Φ = Spec_{B_Φ} ⊕_{ℓ∈ℤ} L_Φ^{⊗ℓ}` and `C*_Φ = Spec_{B_Φ} ⊕_{ℓ≥0} L_Φ^{⊗ℓ}`, the total space of
+`L_Φ^{−1}`, whose zero section `B_Φ` is cut out by `⊕_{ℓ>0} L_Φ^{⊗ℓ}`: the `G_m`-torsor of ShimuraCompactifications §0.21
+with weight-one line `L_Φ`, and its embedding for the positive ray (ShimuraCompactifications §0.8). On `A_Φ` put
+`ω_Φ = (Lie A₀ ⊗ 𝔪_c)^∨`, where `𝔪_c` is the largest quotient of `𝔪 ⊗_ℤ O_{A_Φ}` on which `O_F`
+acts through the conjugate of the structure map. `Δ_Φ` acts by
+`(u, t)·(A₀, B, ϱ, c) = (A₀, B, ϱ∘u⁻¹, c∘t⁻¹)` and preserves `L_Φ`, so it acts on `C_Φ ⊂ C*_Φ`.
+
+A point of `C_Φ` over a point `(A₀, B, ϱ, c)` of `B_Φ` is an isomorphism `ξ : L_Φ → 𝒪`. For
+`μ, ν ∈ 𝔫` with `μ⊗ν = kχ₀` in `Sym_Φ`, let `τ(μ, ν)` be `ξ^{⊗k}` read through
+`L(μ⊗ν) ≅ L_Φ^{⊗k}`: an isomorphism `L(μ⊗ν) → 𝒪`, that is a point of the fibre of the inverse
+Poincaré bundle of `B` at `(c(μ), λ_B(c(ν)))`, defined on all of `C*_Φ` when `k ≥ 0`. The boundary
+data of the point are `B` with `λ_B`, the lattices `X = Y = 𝔫`, the maps `c : Y → B` and
+`λ_B ∘ c : X → B^∨`, which satisfy `λ_B ∘ c = (λ_B ∘ c) ∘ φ` for `φ = id : Y → X`, and the
+trivializations `τ` on `Y × X`; the route of §10.2 reads `B`, `X`, `Y`, `λ_B ∘ c`, `c`, `τ`, `λ_B`
+and `φ` as the data `A`, `X`, `Y`, `c`, `c^∨`, `τ`, `λ_A` and `φ` of ShimuraCompactifications
+§6.4 and AbelianSchemesAndArithmeticModuli §A7.8.
+
+For a point `E` of `M₀`, with principal polarization `λ_E`, write `P_E(a, b)` for the pullback of
+the Poincaré bundle of `E` along `(a, λ_E(b))`, so that `P_E(xa, b) ≅ P_E(a, x̄b)` for `x ∈ O_F`.
+For a positive definite self-dual hermitian `O_F`-lattice `L`, let `λ_{E⊗L}` be the homomorphism
+from the Serre tensor `E ⊗_{O_F} L` to its dual for which the pullback of the Poincaré bundle
+along `(c, λ_{E⊗L}(c′))`, at points `c = Σ sᵢ ⊗ xᵢ` and `c′ = Σ s′ⱼ ⊗ x′ⱼ`, is
+`⊗_{i,j} P_E(h(xᵢ, x′ⱼ)sᵢ, s′ⱼ)`, and let
+`Q_{E⊗L}` be the pullback of the Poincaré bundle along `a ↦ (γa, λ_{E⊗L}(a))`, `γ = (1 + δ)/2`,
+whose pullback along a point `Σ sᵢ ⊗ xᵢ` is
+`⊗_{i<j} P_E(h(xᵢ, xⱼ)sᵢ, sⱼ) ⊗ ⊗_i P_E(γ·h(xᵢ, xᵢ)sᵢ, sᵢ)`.
+
+Prove: (a) `Sym_Φ` is free of rank one over `ℤ`, because `D` is odd; (b) `L_0(Φ)` and `Λ_0(Φ)`
+are positive definite self-dual hermitian `O_F`-lattices of rank `n − 2`; (c) two proper
+representatives are `K`-equivalent exactly when their lattices `L_0` are isometric and their
+modules `𝔫` isomorphic, and `Δ_Φ` is isomorphic to the finite group
+`(R(ℚ) ∩ Q_Φ(𝔸_f)·(gKg⁻¹ ∩ R(𝔸_f)))/Q_Φ(ℚ)`; (d) `(A₀, B, ϱ) ↦ Hom_{O_F}(𝔫, A₀)`, polarized as `A₀ ⊗_{O_F} 𝔫^*` by `λ_{A₀⊗𝔫^*}` for
+`𝔫^* = Hom_{O_F}(𝔫, O_F)` with its positive definite self-dual form, is an
+isomorphism `A_Φ ≅ M₀`, which, `E` being the universal object of `M₀`, identifies `B_Φ` with the
+Serre tensor `E ⊗_{O_F} L_0(Φ)`, `L_Φ` with `Q_{E⊗L_0(Φ)}` and `ω_Φ` with
+`𝔡·(Lie E)^∨ ⊆ (Lie E)^∨`; hence `A_Φ` is finite étale over `O_F` and `B_Φ` is an abelian scheme
+of relative dimension `n − 2` over it; (e) `λ_{E⊗L}` is well defined, and it is a principal
+polarization whose Rosati involution induces conjugation on `O_F` (BHKRY20, Definitions
+3.1.1–3.1.2, (3.1.1)–(3.1.5), Remark 3.1.3 and Lemma 3.1.4, pp. 41–43; §3.3 and Remark 3.3.2,
+pp. 44–45; §3.4, (3.4.3) and Proposition 3.4.4, pp. 47–48; §3.5 and Proposition 3.5.1,
+pp. 51–52; How15, §2.4, pp. 13–14). Prove also: (f) `τ` is bimultiplicative,
+`τ(ν, μ) = τ(μ, ν)` through the symmetry of the pullback of the Poincaré bundle of `B` along
+`1 × λ_B`, `τ(xμ, ν) = τ(μ, x̄ν)` through `L(xμ⊗ν) ≅ L(μ⊗x̄ν)` for `x ∈ O_F`, and `μ⊗μ = kχ₀`
+with `k > 0` for `μ ≠ 0`, so that `τ(μ, μ)` vanishes to order `k` along the zero section `B_Φ` of
+`C*_Φ`.
+
+*Route.* The route splits `g𝔞 = 𝔪 ⊕ gr ⊕ 𝔫` with isotropic outer summands
+orthogonal to `gr`, which is possible because `D` is odd (How15, Proposition 2.6.3, pp. 17–18),
+and reads (b) and (c) off the splitting; it proves (a) by writing out the relations on a `ℤ`-basis
+of `𝔫`, and (d) by the inverse `E ↦ (A₀, Hom_{O_F}(Λ_0(Φ), A₀), ϱ)` with `A₀ = E ⊗_{O_F} 𝔫`
+polarized by `λ_{E⊗𝔫}`, `ϱ` tautological and `B` polarized by `λ_{A₀⊗L_0(Φ)}` through
+`A₀ ⊗_{O_F} L_0(Φ) ≅ Hom_{O_F}(Λ_0(Φ), A₀)`, `a ⊗ x ↦ h_Λ(·, x^∨)a`, `h_Λ` being the form of
+`Λ_0(Φ)`; following the Poincaré bundles of `B`, `A₀` and `E` through these isomorphisms carries
+`L_Φ` to `Q_{E⊗L_0(Φ)}`. For (e) the recipe is balanced, because `h` is linear in its first
+variable and `P_E(xa, b) ≅ P_E(a, x̄b)`, so it defines a biextension and a homomorphism to the dual;
+it is symmetric because `h` is hermitian, positive because `h` is positive definite, and an
+isomorphism because `L` is self-dual, as a splitting `L ⊕ L′ ≅ O_F^m` shows. For (f), the
+isomorphisms through which `L(μ⊗ν)` depends only on the class of `μ⊗ν` are those of the
+biextension, of the symmetry of `λ_B` and of its Rosati involution, and `ξ^{⊗k}` is multiplicative
+in `k`; these isomorphisms respect the rigidifications along the zero section of `B_Φ`, and two
+isomorphisms of line bundles on the abelian scheme `B_Φ` over `A_Φ` that agree along it are equal
+(AbelianSchemesAndArithmeticModuli §A1.3), so `L(μ⊗ν) ≅ L_Φ^{⊗k}` is the unique isomorphism
+compatible with the rigidifications and both sides of each identity of (f) are equal; conversely a
+bimultiplicative `τ` on `𝔫 × 𝔫` with these two symmetries is `ξ^{⊗k}` for the unique `ξ` it gives
+on `L(χ₀)`, `Sym_Φ` being generated by `χ₀`. For an `O_F`-linear embedding `𝔫 ⊂ F`,
+`μ⊗ν ↦ Tr_{F/ℚ}(μν̄)` is a nonzero homomorphism on `Sym_Φ ≅ ℤ` whose value `2μμ̄` at `μ⊗μ` is
+positive for `μ ≠ 0`.
+
+*Needs:* §§6.1 and 6.6; ShimuraCompactifications §§0.8 and 0.21; AbelianSchemesAndArithmeticModuli §§A1.3,
+A1.3a, A2.2, A2.3, A2.5, A3.9 and A4.7a; GeometryOfNumbersAndQuadraticArithmetic §2.7;
+SchemeAndStackFoundations §1.19.
+
+**Checks.**
+
+- Odd `D` is needed in (a). For `𝔫 = O_F = ℤ[π]` with `t = π + π̄`, the relations of `Sym_Φ` on
+  the basis `1⊗1, 1⊗π, π⊗π` of `Sym²_ℤ(O_F)` are generated by `2(1⊗π) − t(1⊗1)` and
+  `π⊗π − ππ̄(1⊗1)`. For odd `D`, `π = (1 + δ)/2` has `t = 1`, so `Sym_Φ ≅ ℤ` with positive
+  generator `χ₀` the class of `1⊗π` and `1⊗1 = 2χ₀`. For `F = ℚ(i)`, `D = 4`, `π = i` has `t = 0`,
+  and `Sym_Φ ≅ ℤ ⊕ ℤ/2`, the class of `1⊗i` being of order two: not free.
+- A positive definite self-dual hermitian `O_F`-lattice of rank one is a fractional ideal `𝔟` with
+  the form `bb̄′/N(𝔟)`, and multiplication by `c ∈ F^×` is an isometry from `𝔟` to `c𝔟`, so there is
+  one isometry class for each ideal class. Hence for `h_F = 1` and `n = 3` the lattices `L_0(Φ)` and
+  the modules `𝔫` have one class each, and by (c) all proper representatives are `K`-equivalent; for
+  `F = ℚ(√−3)`, `Δ_Φ = U(O_F) × O_F^× = μ₆ × μ₆` has order 36.
+- For `L = O_F` with `h(x, y) = xȳ` the identification `E ⊗_{O_F} O_F = E`, `s ⊗ x ↦ xs`, carries
+  `λ_{E⊗L}` to `λ_E`, since `P_E(xȳs, s′) ≅ P_E(xs, ys′)`, and `Q_{E⊗L}` is `P_E(γs, s)`, whose
+  square is `P_E(γs, s) ⊗ P_E(γ̄s, s) = P_E(s, s)` because `γ + γ̄ = 1` and
+  `P_E(γ̄s, s) ≅ P_E(s, γs) ≅ P_E(γs, s)`. For the form `2xȳ`, which is not self-dual, the same
+  recipe gives `2λ_E`, of degree 4: self-duality is what makes `λ_{E⊗L}` principal.
+- For `n = 2`, `B = 0` and `L_Φ = 𝒪`, so `C_Φ = G_m × A_Φ` and `ξ` is a unit `t`. For
+  `𝔫 = O_F = ℤ[π]` the first Check gives `τ(1, 1) = t²`, `τ(1, π) = τ(π, 1) = t` and
+  `τ(π, π) = t^{(1+D)/2}`, and in general `τ(μ, μ) = t^{2μμ̄}`, which vanishes along the zero
+  section `t = 0` of `C*_Φ = 𝔸¹ × A_Φ` for `μ ≠ 0`, as (f) says. With `ξ^{⊗−k}` in place of
+  `ξ^{⊗k}`, `τ(1, 1)` would be `t⁻²`, with a pole there, and the data with `φ = id` would fail the
+  positivity of ShimuraCompactifications §6.4.
+
+### 10.2 Canonical toroidal compactifications of the wedge and Krämer models
+
+Construct, under (10-a) and (10-b) and for `□ ∈ {Pap, Kra}`, the canonical toroidal compactification
+`M_□ ⊆ M_□*`, an open immersion into a separated Deligne–Mumford stack over `O_F`, with a
+stratification `M_□* = ⊔_Φ M_□*(Φ)` by locally closed substacks indexed by the cusp labels of §10.1,
+the open model being the stratum of the improper label. Prove:
+
+(a) `M_□*` is proper and flat over `O_F` of relative dimension `n − 1`, smooth over `O_F[1/D]`,
+and contains `M_□` as a dense open substack; (b) `M_Kra*` is regular, and `M_Pap*` is normal and
+Cohen–Macaulay with Cohen–Macaulay fibres, geometrically normal for `n ≥ 3`; (c) the boundary
+`∂M_□* = ⊔_{Φ proper} M_□*(Φ)` is a divisor, smooth and proper over `O_F`; each proper stratum is
+closed, and its components over `ℂ` are defined over `H_F` and permuted simply transitively by
+`Gal(H_F/F)`, so there are `h_F` of them; for `n ≥ 3` the boundary meets every connected component
+of `M_□*` over `ℂ` and every irreducible component of every fibre of `M_Pap*` over a closed point
+of `Spec O_F`; (d) for proper `Φ` there is a canonical identification `M_□*(Φ) = Δ_Φ∖B_Φ`, which
+extends to an isomorphism `Δ_Φ∖(C*_Φ)^∧ ≅ (M_□*)^∧` from the completion of `C*_Φ` along `B_Φ` to
+the completion of `M_□*` along `M_□*(Φ)`; (e) `M_Kra → M_Pap` extends uniquely to a
+stratum-preserving morphism `M_Kra* → M_Pap*`, compatible with (d), which restricts to an
+isomorphism `M_Kra* ∖ Exc ≅ M_Pap* ∖ Sing`; `Sing` and `Exc` are closed in the compactifications
+and do not meet the boundary; (f) `A` with its `O_F`-action extends to a semi-abelian scheme `𝒢`
+over `M_□*`, which at a geometric point of the boundary is an extension of a principally polarized
+abelian variety with `O_F`-action of signature `(n − 2, 0)` by a torus whose character group is a
+projective `O_F`-module of rank one, and `P` extends to a subsheaf `P ⊂ Lie 𝒢` on `M_Kra*`
+satisfying Krämer's conditions: a local direct summand of rank `n − 1` on which `O_F` acts through
+the structure map, acting on `Lie 𝒢/P` through its conjugate; (g) the line bundle
+`ω = (Lie A₀ ⊗ Lie A/P)^∨` of `M_Kra` extends uniquely to `M_Kra*` so that (d) identifies it with
+the pullback of `ω_Φ`; a line bundle `Ω` on `M_Pap` with an isomorphism `Ω ≅ ω^{⊗2}` over
+`M_Pap ∖ Sing = M_Kra ∖ Exc` extends uniquely to `M_Pap*` with the isomorphism extended over
+`M_Pap* ∖ Sing`, and (d) identifies the extension with `ω_Φ^{⊗2}`; (h) a rational section `ψ` of
+`ω^{⊗k}` on `M_Kra*`, regular on an open neighbourhood of a proper stratum `M_Kra*(Φ)`, has through
+(d) a Fourier–Jacobi expansion `ψ = Σ_{ℓ≥0} FJ_ℓ(ψ)·q^ℓ` with
+`FJ_ℓ(ψ) ∈ H⁰(B_Φ, ω_Φ^{⊗k} ⊗ L_Φ^{⊗ℓ})`, `q` the tautological section of the pullback of
+`L_Φ^{−1}` to `C*_Φ`, whose divisor is `B_Φ`; the same holds for rational functions, and for
+rational sections of `Ω^{⊗k}` on `M_Pap*` with coefficients in
+`H⁰(B_Φ, ω_Φ^{⊗2k} ⊗ L_Φ^{⊗ℓ})`; (i) over `ℂ`: for proper `Φ` let `𝒟_Φ ⊇ 𝒟` be the set of
+`F`-stable real planes `y ⊂ W ⊗_ℚ ℝ` with `W ⊗_ℚ ℝ = (J^⊥ ⊗_ℚ ℝ) ⊕ y`, a complex manifold
+through `y ↦ y_F`, the line of `y ⊗_ℝ ℂ` on which `F` acts through `F ⊂ ℂ`, and put
+`K_Φ = gKg⁻¹ ∩ Q_Φ(𝔸_f)` and `K̃_Φ = gKg⁻¹ ∩ R(𝔸_f)`; then `C_Φ(ℂ)` is isomorphic to
+`Q_Φ(ℚ)∖𝒟_Φ × Q_Φ(𝔸_f)/K_Φ ≅ Q_Φ(ℚ)∖𝒟_Φ × Q_Φ(𝔸_f)·K̃_Φ/K̃_Φ`, compatibly with `Δ_Φ`, which acts
+through the diagonal left action of `R(ℚ) ∩ Q_Φ(𝔸_f)·K̃_Φ` on `𝒟_Φ × Q_Φ(𝔸_f)·K̃_Φ`, and with
+`ω_Φ`, which becomes the line bundle with fibre `Hom_ℂ(W₀ ⊗_F ℂ, y_F)` at `y`; and, under this
+isomorphism, there is a `Δ_Φ`-stable open neighbourhood `U` of `B_Φ(ℂ)` in `C*_Φ(ℂ)`, meeting
+every fibre of `C*_Φ(ℂ) → B_Φ(ℂ)` in a disc about the zero section and with `U ∩ C_Φ(ℂ)` in the
+image of `𝒟 × Q_Φ(𝔸_f)`, such that the map `(y, r) ↦ (y, rg)` from `U ∩ C_Φ(ℂ)` to
+`M_□(ℂ) = G(ℚ)∖𝒟 × G(𝔸_f)/K` extends to an isomorphism of `Δ_Φ∖U` onto an open neighbourhood of
+`M_□*(Φ)(ℂ)` in `M_□*(ℂ)` whose completion along `B_Φ(ℂ)` is (d) over `ℂ`; so the coefficients
+`FJ_ℓ(ψ)` of (h) of a section `ψ` over `ℂ` are those of its expansion `ψ = Σ_{ℓ≥0} FJ_ℓ(ψ)·q^ℓ`,
+convergent on `U` (How15, Theorem 2.5.2, p. 16, Definition 2.6.1 and Propositions 2.6.2–2.6.3,
+pp. 16–18, and §3.3, pp. 26–28; BHKRY20, §1.1, p. 3; §3.2 and Proposition 3.3.3, pp. 43–46;
+Proposition 3.5.1, p. 52; Theorem 3.7.1 and Remark 3.7.2, pp. 55–57; §3.8 and Remark 3.8.1,
+pp. 57–58; §3.9, pp. 58–66; proofs of Proposition 6.4.1, Lemmas 6.4.2–6.4.3 and Proposition
+6.5.2, pp. 88–93). In (i) the complex points of `C_Φ`, `C*_Φ`, `M_□` and `M_□*` carry the analytic
+structure of an étale atlas modulo its étale relation (ComplexComparisonPartII §C0.7), a double
+quotient that of ShimuraVarieties §0.5; an isomorphism of such quotients is one that lifts to the
+atlases compatibly with the relations, and a section of `ω^{⊗k}` or of `ω_Φ^{⊗k} ⊗ L_Φ^{⊗ℓ}` over
+an open subset is an invariant section over its preimage in `𝒟`, in `𝒟_Φ` or in the atlas.
+
+*Route.* The route is Howard's. For each rank-one projective `O_F`-module `𝔫`, the line bundles `L(χ)` of
+§10.1 over `Hom_{O_F}(𝔫, B)`, `B` running over the moduli of principally polarized `O_F`-abelian
+schemes of signature `(n − 2, 0)` (finite étale over `O_F` by the deformation argument of How15
+Proposition 2.1.2, p. 7), give tautological degeneration data on the total space of `L_Φ^{−1}`,
+positive along the zero section. At each boundary point Mumford's construction and the
+equivalence of ShimuraCompactifications §§6.5–6.6 give a degenerating family whose generic fibre satisfies the wedge condition
+and carries the Krämer filtration `ker(π ⊗ 1 − 1 ⊗ π)` on `Lie`, `O_F = ℤ[π]` (How15, Lemmas
+2.3.5–2.3.6, pp. 11–12). It is approximated over an étale neighbourhood
+(AlgebraicModuliForArithmeticGeometry Layer 6), which maps étale to the complement of `Sing` by
+the Kodaira–Spencer criterion (How15, Propositions 2.2.1 and 2.5.1, pp. 9 and 14), and these
+charts are glued to `N_□` by the normalization of the étale relation, as ShimuraCompactifications §§7.1–7.3
+do at good primes; homomorphisms extend by ShimuraCompactifications §6.8. Properness is the
+valuative criterion, as in its §7.5:
+after semistable reduction (NeronModelsAndSemistableAbelianVarieties §3.10), the wedge condition
+makes the character group of the torus part a projective `O_F`-module of rank one (How15, Lemma
+2.3.5), so the degeneration lands in a chart and no cone system enters. This compactifies
+`N_Kra` (How15, Theorem 2.5.2) and, by the same gluing, the charts avoiding `Sing`, `N_Pap`;
+`M_□*` is the Zariski closure of `M_□` in the product of `M₀` with the compactification of `N_□`,
+whose strata are the quotients `Δ_Φ∖B_Φ` of §10.1 (BHKRY20, proof of Theorem 3.7.1, p. 56). The
+Galois action on boundary components is the reciprocity law of How15 Proposition 2.6.2; (b)
+holds because the charts are smooth over `O_F` and `M_Pap`, `M_Kra` have these properties
+(§§7.8 and 7.11); `Sing` is finite over `O_F` and `Exc` proper over `Sing`
+(§7.11), so both are closed in the compactifications, and the charts avoid them;
+for `n ≥ 3` each connected component of the complex fibre
+is a noncompact arithmetic quotient, `V` being isotropic, so its closure meets the boundary, and
+by (a), (b) and Zariski's connectedness theorem every irreducible component of a fibre of
+`M_Pap*` meets it. For (i), a point of `C_Φ(ℂ)` is, with `A₀` and `ϱ`, the principally polarized
+complex 1-motive `[u : 𝔫 → G]` of its boundary data (§10.1) read as symmetric data, with the
+polarization of AbelianSchemesAndArithmeticModuli §A7.8(b) for `λ_A = λ_B` and `φ = id`, whose
+hypotheses are `λ_B ∘ c = (λ_B ∘ c) ∘ φ` and the symmetry of `τ` (§10.1(f)), `φ` being an
+isomorphism and `λ_B` principal; `O_F` acts on it through `x` on `Y` and `x̄` on `X`, by
+`τ(xμ, ν) = τ(μ, x̄ν)` and the Rosati involution of `λ_B`. Its Hodge realization
+(AbelianSchemesAndArithmeticModuli §A7.4), with the form of that polarization
+(AbelianSchemesAndArithmeticModuli §§A7.6 and A7.8), recovers the polarized 1-motive by Deligne's
+equivalence (AbelianSchemesAndArithmeticModuli §§A7.5 and A7.6); an `O_F`-linear isomorphism of
+that realization with a lattice `W ∩ rg𝔞̂`, `r ∈ Q_Φ(𝔸_f)`, which carries its weight
+filtration to `0 ⊂ J ⊂ J^⊥ ⊂ W`, is the identity of `𝔫` on the quotients of weight `0`, carries
+`ϱ`, through an `O_F`-linear isometry of `H₁(A₀, ℤ)` with `W₀ ∩ rg𝔞̂₀`, to the identity of
+`Λ_0(Φ)` (`r` acts on `J^⊥/J` and on `W₀` through the same scalar), and carries the form of the
+polarization to `Ψ(s, s′) = −Tr_{F/ℚ}(δ⁻¹·h_W(s, s′))` divided by the positive rational number for
+which that lattice is self-dual, exists by the splitting of §10.1 and turns its Hodge filtration
+and that of `A₀` into a point `y` of `𝒟_Φ`, `y_F` being the part of the Hodge filtration on which
+`F` acts through `F ⊂ ℂ`. The form `Ψ` has `Ψ(s, Js) > 0` for `s ≠ 0`, `J` being the action of
+`√−1` at a point of `𝒟`, the convention of PELModuli; it is the negative of the form
+`Tr_{F/ℚ}(δ⁻¹·h_W(s, s′))` of BHKRY20, (2.1.1), p. 14. By the equivalences of categories of
+AbelianSchemesAndArithmeticModuli §§A7.5, A7.6 and A7.8 (Deligne's, with principal polarizations,
+and the symmetric description), with the converse in the route of §10.1(f), the resulting map from the
+points of `C_Φ(ℂ)` to `Q_Φ(ℚ)∖𝒟_Φ × Q_Φ(𝔸_f)/K_Φ` is a bijection on isomorphism classes under
+which the automorphisms of a point are the elements of `Q_Φ(ℚ)` fixing a representative `(y, r)`
+of its image modulo `K_Φ`. Let `C̃ → C_Φ` be an étale atlas, `C̃` smooth of dimension `n − 1` over
+`ℂ` by §10.1(d), and `V` a simply connected open subset of its analytification. Over `V` the local
+systems of AbelianSchemesAndArithmeticModuli §A7.7 of the universal 1-motive and of `A₀`, with the
+form, the `O_F`-action and `ϱ`, are constant, and a trivialization gives a lift `V → 𝒟_Φ × {r}` of the
+bijection, holomorphic because the Hodge filtration is holomorphic and the form locally constant
+(AbelianSchemesAndArithmeticModuli §§A7.7 and A7.8). For `V` small about a point `v₀` the lift is
+injective.
+Two points of `V` with the same image carry an isomorphism of their objects that is the identity
+on the trivialized lattices; such isomorphisms form an open and closed subset of the
+analytification of the étale relation `C̃ ×_{C_Φ} C̃` over `V × V`. The relation is a scheme, the
+isomorphisms between the objects at two points of `C̃` being cut out by closed conditions in the
+schemes of homomorphisms between their abelian schemes `A₀` and `B` in both directions, which
+exist as these are projective locally on the base by their polarizations
+(AbelianSchemesAndArithmeticModuli §A0.3), and it is proper over `C̃ × C̃`, `C_Φ` being separated
+(SchemeAndStackFoundations §1.20) as it is affine over the abelian scheme `B_Φ` over `A_Φ`, finite
+over `O_F` by §10.1(d); analytification keeps properness (ComplexComparisonPartII C-1.1), so that
+subset is proper over `V × V`. The part of that subset off the
+identity section is closed and, the realizations being faithful
+(AbelianSchemesAndArithmeticModuli §A7.5), misses the fibre over `(v₀, v₀)`; its image in `V × V`
+is closed, so it misses `V′ × V′` for a
+neighbourhood `V′` of `v₀`, on which the lift is injective. `V′` and `𝒟_Φ` being complex manifolds
+of dimension `n − 1`, the lift is a biholomorphism of `V′` onto an open subset (ComplexManifolds
+§1.6). These lifts cover `𝒟_Φ × Q_Φ(𝔸_f)/K_Φ` and carry the étale relation of the atlas onto
+that of the action of `Q_Φ(ℚ)`, which is the isomorphism; following `ω_Φ` through it gives its
+fibre (BHKRY20, proofs of Propositions 3.3.3 and 3.5.1);
+near the zero section, ShimuraCompactifications §9.2 applies on an étale atlas of `C*_Φ` over `ℂ`,
+with the preimage of the zero section as divisor and the tautological data of §10.1, positive along
+it by §10.1(f). By its (1) the 1-motive of a point near the zero section and off it is positive,
+so its point `y` of `𝒟_Φ` lies in `𝒟`, the form `h` of AbelianSchemesAndArithmeticModuli §A7.9
+being on `y_F`, through `y ≅ y_F`, a positive multiple of `−h_W`; by
+AbelianSchemesAndArithmeticModuli §A7.9, `G(ℂ)/u(𝔫)` with its polarization and `O_F`-action, and
+`A₀`, form the point `(y, rg)` of `M_□(ℂ)`. So near the zero section and off it
+`(y, r) ↦ (y, rg)` is the map defined by the family `𝒢^M` of ShimuraCompactifications §9.2(2),
+the analytic form of Mumford's construction of ShimuraCompactifications §6.5.
+ShimuraCompactifications §9.2(4) applies, at each point of the zero section and for every
+`N ≥ 1`, to the étale charts of `M_□*` of this route, smooth over `ℂ` with smooth boundary by (a)
+and (c), with `𝒢` of (f) and the isomorphisms of
+completed local rings of (d), which are the morphisms to the completion of `C*_Φ` along `B_Φ`
+classified by the polarized degeneration data of the families of these charts
+(ShimuraCompactifications §6.6), so that under (d) the polarized degeneration data of `𝒢` are the
+tautological ones: near that point, `𝒢^M` off the zero section is, as a
+polarized family with `O_F`-action, the pullback of `𝒢` along a biholomorphism onto an open subset
+of a chart that induces (d) modulo the `N`-th power of the maximal ideal. `A₀` being locally
+constant, `(y, r) ↦ (y, rg)` therefore extends across the zero section to a local biholomorphism,
+unique as the complement of the zero section is dense and `M_□*` is separated; so at each point of
+`B_Φ(ℂ)` its completion agrees with (d) to every order, up to the automorphisms of the point, and
+on `B_Φ(ℂ)` it is the identification of (d), which is injective modulo `Δ_Φ`. `B_Φ(ℂ)` being
+compact, the extension is injective modulo `Δ_Φ` on a neighbourhood `U`, and it is the isomorphism
+of (i). In Howard's coordinates `U ∩ C_Φ(ℂ)` is, for a small enough radius, a punctured disc bundle
+in `q` (How15, §3.3, p. 28).
+
+**API.**
+
+- The open immersion `M_□ ⊆ M_□*`, with properness and flatness (a).
+- The strata and their components over `ℂ` (c).
+- The isomorphism of formal completions (d).
+- The morphism `M_Kra* → M_Pap*` (e).
+- The semi-abelian scheme `𝒢` and the filtration `P` (f).
+- The extensions of `ω` and `Ω` (g).
+- The Fourier–Jacobi expansion of (h), linear in `ψ`.
+- The analytic boundary chart of (i).
+
+*Needs:* §§6.1, 6.6, 7.4, 7.8, 7.10, 7.11 and 10.1; ShimuraCompactifications §§6.1, 6.4, 6.5, 6.6,
+6.8 and 9.2; PELModuli §M2.10; ShimuraVarieties §§0.5 and 5.10; AdelicAlgebraicGroups §3.4;
+AbelianSchemesAndArithmeticModuli §§A0.3, A7.3, A7.4, A7.5, A7.6, A7.7, A7.8 and A7.9;
+AlgebraicModuliForArithmeticGeometry Layer 6;
+NeronModelsAndSemistableAbelianVarieties §3.10; ComplexComparisonPartII C-1.1, C0.3, C0.4 and
+C0.7; ComplexManifolds §1.6; SchemeAndStackFoundations §§1.14, 1.19, 1.20, 1.21, 4.8 and 4.9 (étale
+groupoids, Deligne–Mumford stacks, properties of morphisms of stacks, quotient stacks, formal
+completion and Stein factorisation); Tau Ceti `TauCeti.Hodge.MixedHodgeStructure`.
+
+**Checks.**
+
+- For `n ≥ 3` the boundary is not empty: the trace form `Tr_{F/ℚ} h` of `V` is a rational
+  quadratic form of signature `(2n − 2, 2)` in `2n ≥ 6` variables, isotropic by Meyer's theorem,
+  and since `Tr_{F/ℚ} h(x, x) = 2h(x, x)` an isotropic `x ≠ 0` gives the isotropic line `x(W₀)` of
+  `W`, hence a proper cusp label. With the second Check of §10.1, for `F = ℚ(√−3)` and `n = 3` the
+  boundary is one stratum, with `h_F = 1` component over `ℂ`.
+- For `n = 2` the boundary can be empty, and then (a) says that `M_Pap` and `M_Kra` are already
+  proper over `O_F`. Take `F = ℚ(√−15)`, `𝔟` a prime of `O_F` above `2`, which splits since
+  `−15 ≡ 1 mod 8`, and `Λ = O_F ⊕ 𝔟` with `h((a, b), (a′, b′)) = aā′ − bb̄′/2`: it is self-dual of
+  signature `(1, 1)`, `bb̄′/2` being the self-dual form of `𝔟`. An isotropic vector would make `2`
+  the norm `N(b/a)` of an element of `F`, but `2` is not a square modulo `3`, so it is not a norm
+  from `ℚ_3(√−15)`; hence `V` is anisotropic and there is no proper cusp label (BHKRY20, Remark
+  3.7.2, p. 57).
+
+### Examples
+
+- `n = 2`: `L_0(Φ) = 0`, `B_Φ = A_Φ ≅ M₀`, `L_Φ` is trivial and `C_Φ = G_m × A_Φ` (BHKRY20,
+  Remark 3.3.1, p. 45), so each proper stratum is étale and proper over `O_F`: the cusps of the
+  compactified curves. Above a prime `𝔭` dividing `D` the wedge model is étale locally
+  `O_{F,𝔭}[x, y]/(xy − p)`, whose special fibre `xy = 0` is not normal, and the Krämer model is
+  étale locally `O_{F,𝔭}[x, y]/(xy − ϖ)` for a uniformizer `ϖ`, which is regular; this is why (b)
+  of §10.2 asks for geometrically normal fibres only when `n ≥ 3` (BHKRY20, proofs of Theorems
+  2.3.2–2.3.3, pp. 20–21).
+
+### Dependencies
+
+Within this roadmap: Layer 6 (§6.1, §6.6); Layer 7 (§7.4, §7.8, §7.10, §7.11).
+
+Suppliers: ShimuraCompactifications §§0.8, 0.21, 6.1, 6.4, 6.5, 6.6, 6.8 and 9.2; PELModuli
+§M2.10;
+ShimuraVarieties §§0.5 and 5.10; AdelicAlgebraicGroups §3.4; AbelianSchemesAndArithmeticModuli
+§§A0.3, A1.3, A1.3a, A2.2, A2.3, A2.5, A3.9, A4.7a, A7.3, A7.4, A7.5, A7.6, A7.7, A7.8 and A7.9;
+GeometryOfNumbersAndQuadraticArithmetic §2.7;
+AlgebraicModuliForArithmeticGeometry Layer 6; NeronModelsAndSemistableAbelianVarieties §3.10;
+ComplexComparisonPartII C-1.1, C0.3, C0.4 and C0.7; ComplexManifolds §1.6;
+SchemeAndStackFoundations §§1.14, 1.19, 1.20, 1.21, 4.8 and 4.9.
+
 ## Downstream consumers
 
 SelmerIwasawaCohomologyPartII uses the models of Layers 7 and 8 in its Layers 2 and 5. The native
@@ -1800,6 +2225,11 @@ conjecture in the principal, almost self-dual and Krämer cases, and the arithme
 apart from the single divisor Z(x₀) of §2.4, through which π₂ factors, the special cycles and
 intersection numbers themselves are not constructed here.
 
+GrossZagierAndArithmeticHeightsPartII uses the compactifications of Layer 10 for the divisors of
+unitary Borcherds products above the primes ramified in F, for the special divisors at the
+boundary and for the comparison of `L_Φ` with the line bundles of Jacobi forms (its §§12.5, 12.14
+and 12.15).
+
 ## Scope and ownership
 
 This roadmap owns: O-frames and their windows, the Witt O-frame (F, V and `I_O(R)` over an arbitrary
@@ -1816,7 +2246,14 @@ absolute-to-relative exotic comparison (Layer 4); the global CM and lattice data
 Rapoport–Smithling–Zhang (RSZ) setting, including the integral CM moduli at every prime, which extends
 PELModuli §M4.7 beyond primes unramified in the CM field (Layer 6); the RSZ, Li–Liu, He–Li–Shi–Yang and
 Liu–Tian–Xiao–Zhang–Zhu integral models, in particular the models of LTXZZ22 §§4.2 and 5.2 (Layers 7
-and 8); and the Tate–Dieudonné comparison for basic CM pairs, quotients of formal schemes by discrete
+and 8); for F⁺=ℚ and F imaginary quadratic of odd discriminant, the comparison of the global wedge
+model with the moduli of pairs of Bruinier–Howard–Kudla–Rapoport–Yang and the singular and
+exceptional loci of the wedge and Krämer models (§7.11); the boundary data of the cusp labels of
+these models, with the principal polarization of the Serre tensor of a CM elliptic curve by a
+positive definite self-dual hermitian lattice, and their canonical toroidal compactifications over
+the ring of integers of the field, with their strata, formal boundary charts and their complex
+description, semi-abelian family, extended Hodge line and Fourier–Jacobi expansions (Layer 10); and
+the Tate–Dieudonné comparison for basic CM pairs, quotients of formal schemes by discrete
 groups and the basic-locus uniformizations (Layer 9).
 
 It leaves to other roadmaps, by section:
@@ -1870,12 +2307,32 @@ It leaves to other roadmaps, by section:
   2.9, the forms of a unitary datum and the Hasse principle are PELModuli §§M3.1–M3.2; Landherr's
   theorem for a CM extension F/F⁺, that a global hermitian space with prescribed determinant classes at
   the finite nonsplit places, almost all trivial, and signatures at the real places exists exactly when
-  the product formula holds and is then unique up to isometry, is HermitianFormsAndLattices §§3.1–3.2.
-- Smoothness of the automorphism group scheme of a polarized unitary lattice multichain is the
-  contract gap:unitary-multichain-stabilizer.
+  the product formula holds and is then unique up to isometry, is HermitianFormsAndLattices §§3.1–3.2,
+  and the conjugacy of the unimodular lattices of a local hermitian space at the split, unramified
+  and nondyadic ramified places is its §4.2.
 - Quasi-projectivity and properness of PEL moduli at good primes are ShimuraCompactifications §§7.3,
   7.5 and 7.18; at the remaining primes and parahoric levels they are the contract
-  gap:bad-prime-projectivity.
+  gap:bad-prime-projectivity. Relative torus embeddings and split-torus torsors, semi-abelian
+  schemes, polarized degeneration data, Mumford's construction, the degeneration equivalence and the
+  extension of homomorphisms are ShimuraCompactifications §§0.8, 0.21, 6.1, 6.4–6.6 and 6.8; Layer 10
+  applies them to the models of §7.11, whose cusp lattices have rank one.
+- Schemes of homomorphisms of abelian schemes, Serre tensors and their Lie algebras, Poincaré
+  bundles, polarizations and the Rosati involution are AbelianSchemesAndArithmeticModuli §§A0.3,
+  A1.3a, A4.7a, A2.2–A2.3, A2.5 and A3.9; Layer 10 adds the principal polarization of the Serre
+  tensor of a CM elliptic curve by a self-dual hermitian lattice.
+  Reduction theory of arithmetic quotients is AdelicAlgebraicGroups §3.4, semistable reduction
+  NeronModelsAndSemistableAbelianVarieties §3.10, Artin approximation
+  AlgebraicModuliForArithmeticGeometry Layer 6, and the analytification of schemes and of proper
+  morphisms, holomorphic vector bundles and coherent analytification, on schemes and on algebraic
+  spaces, ComplexComparisonPartII C-1.1, C0.3, C0.4 and C0.7.
+  1-motives, their symmetric description with its polarizations, the Hodge realization of a
+  complex 1-motive, Deligne's equivalence with mixed Hodge structures, Cartier duality, the
+  Hodge filtration of a 1-motive over a complex scheme and the abelian variety of a positive
+  polarized 1-motive are AbelianSchemesAndArithmeticModuli §§A7.3–A7.9; that near the boundary
+  this abelian variety is the fibre of Mumford's construction and, up to a biholomorphism of the
+  base, of any semi-abelian family with the same degeneration data is ShimuraCompactifications
+  §9.2; and that an injective holomorphic map between complex manifolds of the same
+  dimension is a biholomorphism onto an open subset is ComplexManifolds §1.6.
 
 The special-fibre geometry built on the models of Layers 7 and 8 — the basic isogeny correspondence
 of LTXZZ22 Theorem 4.3.5, the balloon, ground and link strata, link cohomology, the semistable
@@ -1951,15 +2408,22 @@ The declarations consumed, with what is assumed of them:
   no morphism of formal schemes and no formal smoothness, so the framed moduli of Layers 1–5 and
   the completions and quotients of Layer 9 are README targets whose carriers Tau Ceti does not yet
   have, and no target consumes these two declarations.
+- `TauCeti.Hodge.MixedHodgeStructure` (`TauCeti/Geometry/Hodge/Mixed/Basic.lean`): a mixed Hodge
+  structure on an integral module, an increasing rational weight filtration and a decreasing complex
+  Hodge filtration inducing a pure Hodge structure of weight k on the k-th graded piece. It is the
+  carrier of the Hodge realization in the route of §10.2(i), with weight filtration
+  `0 ⊂ J ⊂ J^⊥ ⊂ W`; the Hodge realization of a complex 1-motive on it is
+  AbelianSchemesAndArithmeticModuli §A7.4.
 
 ### From TauCetiRoadmap.PELModuli
 
 §§M0.4, M0.6, M0.7, M0.10, M0.16–M0.18, M0.22–M0.25 (symplectic lattices, PEL data, the similitude group, bad primes and the good-prime base,
 reflex fields, the Kottwitz determinant condition, hermitian and skew-hermitian spaces, generalized CM
 types); §§M1.1, M1.3, M1.6, M1.7, M1.9, M1.13 (quasi-isogenies, unitary O_F-abelian schemes and their signature type, level structures, the moduli problem M_H
-over a base of good primes, the adelic problem, level change and Hecke action); §§M2.8, M2.11, M2.12,
-M2.14, M2.15 (representability and smoothness at good primes, properness when End_B(V) is a division
-algebra, deformations of unitary abelian schemes, kernel ranks of isogenies, displays); §§M3.1–M3.2,
+over a base of good primes, the adelic problem, level change and Hecke action); §§M2.8, M2.10, M2.11, M2.12,
+M2.14, M2.15 (representability and smoothness at good primes, the Kodaira–Spencer map, used in
+§10.2, properness when End_B(V) is a division algebra, deformations of unitary abelian schemes,
+kernel ranks of isogenies, displays); §§M3.1–M3.2,
 M3.8 (forms of the skew-hermitian module, the Hasse principle, the hermitian space of homomorphisms
 from a CM object); §§M4.3, M4.5–M4.8 (canonical models, normalized models at higher p-level, CM moduli
 at primes unramified in F); §M5.5 (unitary PEL data with prescribed signatures). These are assumed
@@ -1980,11 +2444,21 @@ nilpotent.
 
 §§A4.1, A4.3, A4.7, A4.8, A4.9 (integral Tate modules, first de Rham cohomology, Grothendieck–Messing,
 effectivity of polarized formal lifts, Serre–Tate with structures); §§A6.10, A6.11, A6.13
-(characteristic polynomials, their Tate-module form, degrees of polarized isogenies).
+(characteristic polynomials, their Tate-module form, degrees of polarized isogenies); §§A1.3, A1.3a,
+A2.2, A2.3, A2.5, A3.9 and A4.7a (functions and invariant differentials on an abelian scheme, the
+Serre tensor, the dual abelian scheme, Poincaré bundle and biextensions, polarizations, the Rosati
+involution, the Lie algebra of a Serre tensor), used in §10.1; §A0.3 (the scheme of homomorphisms
+from a projective to a quasi-projective abelian scheme over a locally noetherian base), and
+§§A7.3–A7.9 (1-motives, the Hodge realization of a complex 1-motive, Deligne's equivalence,
+Cartier duality and polarizations, realizations over a complex base, symmetric data and the
+analytic quotient of a positive polarized complex 1-motive), used in the route of §10.2(i).
 
 ### From TauCetiRoadmap.FiniteFlatGroupsAndIntegralPadicHodgeTheory
 
-Layer R07.1 (finite flat group schemes and p-divisible groups); §§R07.2.10, R07.2.17, R07.2.20,
+Layer R07.1 (finite flat group schemes and p-divisible groups), with §R07.1.43 (quasi-polarizations,
+multipliers, Rosati involutions and polarized adjoints, made for every duality with the properties it
+lists; §0.1 applies it to the relative dual of biformal strict formal O-modules, and §§0.2–0.4 use
+what it gives there); §§R07.2.10, R07.2.17, R07.2.20,
 R07.2.26 (Dieudonné classification over perfect fields, isogeny classification, the covariant
 Dieudonné module and the comparison of conventions, rigidity along nilpotent thickenings).
 
@@ -2025,11 +2499,15 @@ Berthelot generic fibre on Conrad's category FS_C and étaleness of generic fibr
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
 Layer 1 (descent, algebraic spaces and stacks) for the algebraic integral models; Layer 4
-(deformations, formal schemes and models) for the local-model charts.
+(deformations, formal schemes and models) for the local-model charts; §0.17 (depth, Cohen–Macaulay
+modules and Serre's conditions) for the normality and Cohen–Macaulay property in §7.11; §§1.14,
+1.19–1.21, 4.8 and 4.9 (groupoids, algebraic and Deligne–Mumford stacks, quotient stacks, formal
+completion, formal functions and Stein factorisation) for Layer 10.
 
 ### From TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry
 
-§1.3 (coherent quotients, Plücker embeddings and the tangent Hom formula of Grassmannians).
+§1.3 (coherent quotients, Plücker embeddings and the tangent Hom formula of Grassmannians); Layer 6
+(Artin approximation), used in §10.2.
 
 ### From TauCetiRoadmap.GeometryOfNumbersAndQuadraticArithmetic
 
@@ -2046,8 +2524,9 @@ varieties and good reduction).
 ### From TauCetiRoadmap.ShimuraVarieties
 
 §1.7 (compact-open level category); §§2.5–2.7 (Baily–Borel quotients and their algebraization); §4.5
-(torus canonical models); §5.10 (main theorem of complex multiplication); §6.7 (canonical models of
-abelian type).
+(torus canonical models); §5.10 (main theorem of complex multiplication, also used in §10.2); §6.7
+(canonical models of abelian type); §0.5 (connected components of arithmetic quotients), used in
+§10.2.
 
 ### From TauCetiRoadmap.RiemannHypothesisForDirichletLFunctions.HermitianFormsAndLattices
 
@@ -2057,16 +2536,33 @@ determinant classes at the finite nonsplit places, almost all trivial, and signa
 inert in the extension, a hermitian space with these invariants exists exactly when the product formula
 holds; equivalently, a family of local hermitian spaces, almost all of trivial determinant class, is the
 family of localizations of a global space exactly when the product formula holds). They are applied to
-the CM extension F/F⁺, at whose real places F is inert, in §§8.3 and 9.3. Their forms are
+the CM extension F/F⁺, at whose real places F is inert, in §§8.3 and 9.3, and with §4.2 (two unimodular
+lattices of a local hermitian space are conjugate under its unitary group at a split, an unramified or a
+nondyadic ramified place) to an imaginary quadratic F of odd discriminant in §7.11. Their forms are
 conjugate-linear in the first argument; they are applied to the transposed form H of the Conventions,
 which has the same isometries, determinant classes and real signatures as h.
 
-### From TauCetiRoadmap.ReductiveGroupsPartII
+### From TauCetiRoadmap.AdelicAlgebraicGroups
 
-§RG2.3.5 (integral models of stabilizers for classical and Hodge-type groups), which treats lattice
-chains for GL and GSp.
+§3.4 (adelic reduction theory: the arithmetic quotient of a reductive group is compact exactly when its
+derived group is anisotropic), used in §10.2.
 
-What ReductiveGroupsPartII must provide (gap:unitary-multichain-stabilizer): For a quadratic extension of p-adic fields, with p>2 or the extension unramified (for p=2 this is RSZ21 Theorem A.1, p. 37), and a polarized periodic lattice multichain, prove its automorphism group scheme smooth, including the Weil-restricted factors when the ground field is ramified over ℚ_p, and identify it with the corresponding stabilizer group scheme.
+### From TauCetiRoadmap.NeronModelsAndSemistableAbelianVarieties
+
+§3.10 (semistable reduction after a finite separable extension), used in the valuative criterion of
+§10.2.
+
+### From TauCetiRoadmap.ComplexComparisonPartII
+
+C-1.1, C0.3, C0.4 and C0.7 (scheme analytification, which carries proper morphisms to proper
+analytic morphisms, holomorphic vector bundles, coherent analytification and the analytification of
+algebraic spaces), used in §10.2(i).
+
+### From TauCetiRoadmap.ComplexManifolds
+
+§1.6 (an injective holomorphic map between complex manifolds of the same dimension is a
+biholomorphism onto its open image, so a holomorphic bijection between them is a biholomorphism),
+used in the route of §10.2(i).
 
 ### From TauCetiRoadmap.ShimuraCompactifications
 
@@ -2076,8 +2572,14 @@ stratum is the only one, so the open immersion is surjective and hence an isomor
 (properness of the integral toroidal model for a complete cone system) and §7.18
 (quasi-projectivity of the neat PEL moduli of PELModuli §M2.8), all over a base of good primes in the
 sense of PELModuli §M0.10. Together, §§7.3 and 7.5 make the PEL moduli proper when its datum has no
-nonzero cusp label. §8.7, and §7.6 on a base all of whose
-primes are good for the product datum, consume them through finite comparison morphisms from CM-pair
+nonzero cusp label. §§0.8 and 0.21 (relative torus embeddings, the character decomposition of a
+split-torus torsor) and §§6.1, 6.4–6.6 and 6.8 (semi-abelian schemes, polarized degeneration data,
+Mumford's construction, the degeneration equivalence, the extension of homomorphisms) are used in
+Layer 10, at every prime of the base. §9.2 (the comparison near the boundary of the analytic
+quotient `G(ℂ)/u(Y)` of a positive polarized 1-motive with Mumford's construction and, through a
+biholomorphism of the base, with a semi-abelian family on another base that has the same
+degeneration data) is used in the route of §10.2(i). §8.7, and §7.6 on a base all of whose primes
+are good for the product datum, consume them through finite comparison morphisms from CM-pair
 moduli to the PEL moduli of the product A₀×A; §7.6 on a base with a bad prime, §7.7 and §8.4 consume
 gap:bad-prime-projectivity through the same kind of finite comparison morphism, into the multichain
 moduli that contract names.
@@ -2164,6 +2666,12 @@ unsupported as printed, the note says what is used instead; the targets use the 
   structure, and special cycles*, [arXiv:1807.09997](https://arxiv.org/pdf/1807.09997).
 - **Howard19.** Benjamin Howard, *Linear invariance of intersections on unitary Rapoport–Zink spaces*,
   Forum Mathematicum 31 (2019), 1265–1281; [arXiv:1811.01482](https://arxiv.org/pdf/1811.01482).
+- **How15.** Benjamin Howard, *Complex multiplication cycles and Kudla–Rapoport divisors II*, American
+  Journal of Mathematics 137 (2015), 639–698; read as
+  [arXiv:1303.0547v3](https://arxiv.org/abs/1303.0547v3), whose numbering and pagination are cited.
+- **BHKRY20.** Jan H. Bruinier, Benjamin Howard, Stephen S. Kudla, Michael Rapoport and Tonghai Yang,
+  *Modularity of generating series of divisors on unitary Shimura varieties*,
+  [arXiv:1702.07812v3](https://arxiv.org/abs/1702.07812v3), whose numbering and pagination are cited.
 - **RZ96.** Michael Rapoport and Thomas Zink, *Period Spaces for p-divisible Groups*, Annals of
   Mathematics Studies 141, Princeton University Press, 1996
   ([author-hosted scan](https://www.math.uni-bonn.de/people/rapoport/myalggeom/preprints/Rapoport_Period%20spaces.pdf)),

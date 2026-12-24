@@ -1,0 +1,12 @@
+# Progress log: KernelSupportVectorMachines
+
+An append-only record of what landed on the KernelSupportVectorMachines roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"feae458f71a5a43884f4b428bb6720d6efb83418","prs":[59796],"roadmap":"KernelSupportVectorMachines","to_sha":"b31dc62b2a489c8c1f7904e3002eea3556927c88"}-->
+## KernelSupportVectorMachines: 2026-12-17 to 2026-12-17 (`feae458` to `b31dc62`)
+
+The kernel support vector machine is now defined in Tau Ceti, and the roadmap's first theorem has landed with it: the box-constrained dual without offset, [`isMaxOn_kernelDual_iff`](https://taucetiproject.org/docs/TauCeti/Statistics/Learning/SupportVectorMachine/Basic.html#TauCeti.isMaxOn_kernelDual_iff) (TauCeti#59796). For `λ > 0` and `C = (2λn)⁻¹`, the dual objective `Σ αᵢ − ½ Σ αᵢαⱼyᵢyⱼK(xᵢ, xⱼ)` attains its maximum on the box `[0, C]ⁿ`. A box point is a maximizer exactly when the margins of its kernel expansion `h_α = Σ αⱼyⱼK(·, xⱼ)` satisfy the complementary-slackness conditions. For every maximizer, the machine is `h_α` and its objective value is `2λ` times the dual value.
+
+The supporting work follows the README's proof route. It defines the machine [`svm`](https://taucetiproject.org/docs/TauCeti/Statistics/Learning/SupportVectorMachine/Basic.html#TauCeti.svm) as a minimizer of the averaged hinge objective and proves it is the unique minimizer for `λ > 0` ([`isMinOn_svmObjective_iff`](https://taucetiproject.org/docs/TauCeti/Statistics/Learning/SupportVectorMachine/Basic.html#TauCeti.isMinOn_svmObjective_iff)). The duality identity ([`svmObjective_sub_two_mul_kernelDual`](https://taucetiproject.org/docs/TauCeti/Statistics/Learning/SupportVectorMachine/Basic.html#TauCeti.svmObjective_sub_two_mul_kernelDual)) writes the gap between the objective and `2λ` times the dual as a sum of terms that are nonnegative on the box, which gives [weak duality](https://taucetiproject.org/docs/TauCeti/Statistics/Learning/SupportVectorMachine/Basic.html#TauCeti.two_mul_kernelDual_le_svmObjective). An exact expansion shows the dual is a concave quadratic, and this gives the coordinatewise optimality conditions. The rest of Layer 1 is still to come: the dual with an offset, with its interval of optimal offsets, and the Jaakkola–Haussler leave-one-out inequality. Nothing from the statistical Layers 2–4 has landed yet.

@@ -68,7 +68,8 @@ FiniteTensorAndExactModuleCategories §0.4, and construct the induced
 braided functor from two centralizing braided images. These functors and
 transport comparisons are targets here.
 *Needs:* 0.1, FiniteTensorAndExactModuleCategories §0.4 for the
-finite Deligne product and PivotalSpherical §6.4 for its fusion comparison;
+finite Deligne product and PivotalSpherical §6.4 for its fusion comparison and the braiding on the
+split semisimple model;
 [EGNO] §§8.6 and 8.20. Construct centre dimension/finiteness inputs used
 in its equivalence proof through the cited PivotalSpherical contracts.
 

@@ -1,0 +1,12 @@
+# Progress log: SupportVectorMachines
+
+An append-only record of what landed on the SupportVectorMachines roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"e2dab78ff8ee23284bc0a27d4b0ad23506ca7d91","prs":[59807],"roadmap":"SupportVectorMachines","to_sha":"c30a3a6b07ddb65b179720eec14e38e17bef8f4a"}-->
+## SupportVectorMachines: 2026-12-17 to 2026-12-17 (`e2dab78` to `c30a3a6`)
+
+The roadmap opens with the support-vector theorem and its converse (TauCeti#59807). [`isHardMarginSolution_iff_exists_isMarginMultiplier`](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/HardMargin.html#TauCeti.isHardMarginSolution_iff_exists_isMarginMultiplier) says that a feasible pair `(w, b)` solves the hard-margin problem exactly when it has a [multiplier vector](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/HardMargin.html#TauCeti.IsMarginMultiplier): a nonnegative `α`, supported on the points of the margin, with `Σ αᵢ yᵢ = 0` and `w = Σ αᵢ yᵢ xᵢ`. Its two directions are also stated separately, as [the support-vector theorem](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/HardMargin.html#TauCeti.IsHardMarginSolution.exists_isMarginMultiplier) and [its converse](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/HardMargin.html#TauCeti.IsMarginMultiplier.isHardMarginSolution).
+
+The same work sets up the language of the hard margin: the [feasible set](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/HardMargin.html#TauCeti.hardFeasible), [hard-margin solutions](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/HardMargin.html#TauCeti.IsHardMarginSolution) as minimizers of `‖w‖`, the [margin set](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/HardMargin.html#TauCeti.marginSet) of support vectors, and the [distance between the class hulls](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/HardMargin.html#TauCeti.classDistance). It also adds a small identity for weighted sums of affine functions. The class distance has only its definition and nonnegativity so far. Its link to feasibility, and the uniqueness of the solution, belong to the equivalence with the maximum margin, which has not landed yet.
