@@ -244,6 +244,7 @@ two diagonals average to `E(a + b) + E(b − a)` and the four sides to `2 E(a) +
 
 Tau Ceti only. Later layers use Reshetnyak's inequality (3.3, 3.4, 5.1) and the quadrilateral
 inequality (5.2).
+1.4 needs 1.3 and Mathlib `Finset.expect`; 5.3 also uses the quadrilateral inequality.
 
 ## Layer 2: geodesics
 
@@ -687,6 +688,7 @@ Busemann convexity (2.1), (H2) is the CN inequality along a geodesic segment
 ### Dependencies
 
 5.1 needs 1.3. 5.2 needs 1.3, 2.1, 3.1 and 3.3.
+5.3 needs 1.3 and 2.1.
 
 ## Layer 6: examples
 
@@ -873,6 +875,8 @@ libraries.
   injective `mulVec`), `cfc_isStrictlyPositive_iff`, `Matrix.isStrictlyPositive_iff_posDef`;
   used in 6.3.
 - `Affine.Simplex.circumcenter`, compared in 4.1.
+- `Finset.expect`; used in 1.4.
+- `ProperSpace`, `IsCompact.exists_isMinOn`; used in 5.3.
 
 ### From Tau Ceti
 
