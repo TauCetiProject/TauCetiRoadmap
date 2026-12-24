@@ -11197,7 +11197,8 @@ The roadmap owns, layer by layer:
   as `AdicSpace.IsAnalytic` and consumed by AdicEtaleGeometry layer A0. Where a target specialises to Tate
   rings the library's theorem is cited in its text and the target is the non-Tate case; the
   algebraic noetherian completion statement is R0.1b's, which Tau Ceti's
-  `Ideal.isNoetherianRing_of_isAdicComplete` and `TauCeti.IsAdicRing.adicCompletion` prove; the Huber-ring
+  `Ideal.isNoetherianRing_of_isAdicComplete`, `TauCeti.IsAdicRing.adicCompletion` and
+  `Ideal.isNoetherianRing_adicCompletion` prove; the Huber-ring
   completion statement is R0's `Huber.IsNoetherianType.completion` and R0 applies it, and
   R0 uses Mathlib's spectral and constructible topologies for its pro-constructible statements.
 - R1: Huber's fibre product of a scheme with an adic space, the analytification functor over `K`

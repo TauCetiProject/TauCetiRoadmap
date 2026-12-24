@@ -360,7 +360,7 @@ end FiniteHom
 RigidAnalyticGeometry §1.1 supplies classical `K`-affinoid algebras through README R0.9’s
 carrier bridge. RestrictedPowerSeries §6.2 supplies the comparison for complete normed
 coefficients. The polynomial map below uses arbitrary nonarchimedean coefficient rings;
-the disc Checks of R0.16–R0.17 use this general inclusion. -/
+the README's disc Checks of R0.16–R0.17 use this general inclusion. -/
 
 /-- The canonical polynomial homomorphism into the separated completion of the restricted
 power-series ring; it is injective when `A` is Hausdorff. -/
@@ -970,7 +970,7 @@ theorem LocallyQuasiFinite.iff_finite_fibres {X Y : TauCeti.AdicSpace.{w}} (f : 
 /-! ### R0.16–R0.17 Flat, unramified, smooth and étale morphisms
 (*flat-morphism*, *open-embedding-etale*, *immersion-unramified*, *etale-smooth-composition*,
 *smooth-etale-base-change*, *etale-flat-unramified*, *smooth-morphism-open*,
-*etale-local-structure*, *finite-etale-algebra-comparison*, *etale-standing-class-control*) -/
+*etale-local-structure*, *finite-etale-algebra-comparison*) -/
 
 /-- `f` is *flat* if every stalk map is flat (Zavyalov-Q, Definition B.4.1). -/
 def Flat {X Y : TauCeti.AdicSpace.{w}} (f : X ⟶ Y) : Prop :=

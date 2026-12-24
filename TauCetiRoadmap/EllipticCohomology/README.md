@@ -495,7 +495,7 @@ construction targets precede the elliptic gluing.
 
 *Needs:* BordismFormalGroups Layer 5's Lubin–Tate deformation and
    BordismFormalGroups Layer 6's K(h)-localization; E1.5's perfect-field descent;
-   Layer 2 item 3's obstruction machinery for the realization proof (Goerss Theorem 3.6).
+   E2.3's obstruction machinery for the realization proof (Goerss Theorem 3.6).
 
    **Checks.**
    - At h=1, k=𝔽_p, π₀ is ℤ_p; at h=2 it is ℤ_p[[u₁]]. Giving both
@@ -525,7 +525,7 @@ construction targets precede the elliptic gluing.
 
 *Needs:* GeneralizedCohomology Layer 2's commutative spectra and cell models;
    BordismFormalGroups Layer 4's projective resolutions/cooperations and
-   BordismFormalGroups Layer 6's completed local categories; Layer 2 item 1's continuous
+   BordismFormalGroups Layer 6's completed local categories; E2.1's continuous
    modules (DFHH Chapters 7–8, especially the universal-deformation realization).
 
    **Checks.**
@@ -580,8 +580,8 @@ construction targets precede the elliptic gluing.
      is a scheme. For odd p inversion is already nontrivial on μ_p, which
      is why level 1 suffices there.
 
-*Needs:* E1.5's ordinary/Tate deformation charts; Layer 2 item 1's continuous
-   actions and Layer 2 item 3's cotangent resolutions; the canonical-subgroup
+*Needs:* E1.5's ordinary/Tate deformation charts; E2.1's continuous
+   actions and E2.3's cotangent resolutions; the canonical-subgroup
    construction in this Layer 2 item 4 (Goerss §4.5, Theorem 4.13).
 
    For odd p realize the finite p-level model and lift its (ℤ/p)×
@@ -677,7 +677,7 @@ construction targets precede the elliptic gluing.
    category before identifying this gluing with O^top.
 
 *Needs:* ModularCurves §5.2's ordered full-level cover; E1.5's
-   deformation/algebraization and Layer 2 items 1–4's local realizations;
+   deformation/algebraization and E2.1, E2.2, E2.3 and E2.4's local realizations;
    BordismFormalGroups Layer 6's fracture squares; GeneralizedCohomology
    G3.8's derived limits (DFHH Chapter 12 §8, Lemmas 8.3–8.6 and §9).
 
@@ -804,7 +804,7 @@ by E2.4's ordinary Tate/K-theory model. Landweber
 exactness supplies the represented theory comparison; these realization
 and gluing theorems supply its commutative spectral refinement.
 
-*Needs:* Layer 2 items 1–5's comparison diagrams, E2.7's represented theories
+*Needs:* E2.1, E2.2, E2.3, E2.4 and E2.5's comparison diagrams, E2.7's represented theories
 and E1.2's site/Hodge descent;
 the ordinary Tate model for the nodal chart (DFHH Chapter 12 §§8–9).
 
@@ -884,7 +884,7 @@ q-expansion to KO[[q]] and the periodic punctured-boundary map to
 KO((q)), together with their KU complexification maps. Prove restriction to
 the boundary and rational/algebraic modular-form comparisons.
 
-*Needs:* E1.5's formal Tate chart; Layer 2 item 4's Tate/K-theory realization;
+*Needs:* E1.5's formal Tate chart; E2.4's Tate/K-theory realization;
 Layer 3's restriction maps; GeneralizedCohomology G2.8's commutative-ring
 localization and G3.8's derived inverse limits (DFHH Chapter 12;
 Ando–Hopkins–Rezk Theorem 6.1 for the orientation comparison).
@@ -1847,7 +1847,7 @@ the constant-term map KO[[q]]→KO, q↦0 (Ando–Hopkins–Rezk Theorem 6.1).
   Atiyah–Bott–Shapiro sequence of Theorem 6.1 (Ando–Hopkins–Rezk
   Example 5.15).
 
-*Needs:* E5.4's MString and units; Layer 2 item 4's Igusa
+*Needs:* E5.4's MString and units; E2.4's Igusa
 realization and θ operations; Layer 3's KO[[q]] and constant-term map;
 Layer 4's coefficients and normalized q-expansions; GeneralizedCohomology
 G5.5-ABS; ModularForms Layer 2(b)'s Hecke action; Mathlib `AbstractMeasure`

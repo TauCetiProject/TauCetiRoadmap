@@ -969,14 +969,14 @@ Sources: [Carayol86](#references), Théorème (A), §§0.6–0.7, pp. 410–411,
 
 ### 4.5 Compatibility with the parent in dimension one
 
-Let E₀/ℚ be elliptic, with conductor `N_{E₀}`. The dimension-one specialization has endomorphism field ℚ, `ε = 1`, `K_f = ℚ`, and `f = F_{E₀}` at level `N_{E₀}`. Here `F_{E₀}` is the newform of the elliptic curve of EllipticCurveModularity §R29.3.5 (The newform of an elliptic curve), whose level is pinned by R29.4 (The level is the conductor). Compare the isogeny and the pointed `X₀(N_{E₀})` parametrisation with EllipticCurveModularity R29.5–R29.6 using the same quotient `q : J₀(N_{E₀}) → E₀` and the same `AJ_∞`. In both constructions the curve map is `q ∘ AJ_∞`. This is a compatibility of chosen data; arbitrary isogenies and parametrisations are not required to be unique.
+Let E₀/ℚ be elliptic, with conductor `N_{E₀}`. The dimension-one specialization has endomorphism field ℚ, `ε = 1`, `K_f = ℚ`, and `f = F_{E₀}` at level `N_{E₀}`. Here `F_{E₀}` is the newform of the elliptic curve of EllipticCurveModularity §R29.3.5 (The newform of an elliptic curve), whose level is pinned by §R29.4.3 (The level is the conductor). Compare the isogeny and the pointed `X₀(N_{E₀})` parametrisation with EllipticCurveModularity R29.5–R29.6 using the same quotient `q : J₀(N_{E₀}) → E₀` and the same `AJ_∞`. In both constructions the curve map is `q ∘ AJ_∞`. This is a compatibility of chosen data; arbitrary isogenies and parametrisations are not required to be unique.
 
 Use the elliptic model bridges of EllipticCurves Layers 3–4 and 4.5a for the good-prime comparison: on an integral model minimal at ℓ, `ℓ ∤ Δ` characterizes good reduction, and the full projective point count of its reduction gives `a_ℓ = ℓ + 1 − #Ẽ(𝔽_ℓ)`. EllipticCurveModularity R29.4 identifies the elliptic conductor with the Artin conductor used here. Its semistable comparison gives the squarefree product of bad primes only for a semistable curve; the dimension-one specialization itself allows arbitrary reduction.
 
 The proof uses the following steps.
 
 1. `E = End⁰_ℚ(E₀) = ℚ` (R29.1), so `ε = 1` (§2.3, E totally real) and the newform of §3.6 has trivial character and rational coefficients.
-2. Its trivial character and exact good coefficients satisfy the parent's `IsNewformOf` predicate. EllipticCurveModularity R29.4 (The level is the conductor) gives its level `cond(E₀) = N_{E₀}`, agreeing with §4.2; attachment uniqueness identifies it with the newform of `E₀` of §R29.3.5. §3.9 gives the quotient of `J₀(N_{E₀})`.
+2. Its trivial character and exact good coefficients satisfy the parent's `IsNewformOf` predicate. EllipticCurveModularity §R29.4.3 (The level is the conductor) gives its level `cond(E₀) = N_{E₀}`, agreeing with §4.2; attachment uniqueness identifies it with the newform of `E₀` of §R29.3.5. §3.9 gives the quotient of `J₀(N_{E₀})`.
 3. Choose the R29.5 isogeny and quotient q when specializing the Part II construction. Both curve maps are `q ∘ AJ_∞` on `X₀(N_{E₀})`, so their equality and value 0 at ∞ follow from this common construction. Precompose with `X₁(N_{E₀}) → X₀(N_{E₀})` for the Γ₁ comparison; this supplies the curve-morphism comparison, not merely equality of newforms.
 
 **Checks.**

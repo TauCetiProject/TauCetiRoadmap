@@ -17,7 +17,7 @@ note = "states and derives the B_dR case, requested from a supplier before"
 [[section]]
 key = "AdmissiblePairsAndPadicHodgeStructures.12.3"
 from_fp = "e2851b10c42a"
-to_fp = "4b995d3f940d"
+to_fp = "8b018e9c5358"
 fp_rule = 1
 kind = "strengthened"
 note = "proves the comparison with the ordinary Katz-Igusa tower, requested from a supplier before"
@@ -73,7 +73,7 @@ note = "the id named a list item or label and is now a section with that item's 
 [[section]]
 key = "EllipticCohomology.2.2"
 from_fp = "3b99c8626f6f"
-to_fp = "8eae2cd68862"
+to_fp = "690106faec8d"
 fp_rule = 1
 kind = "strengthened"
 note = "the id named a list item or label and is now a section with that item's Checks and API"
@@ -81,7 +81,7 @@ note = "the id named a list item or label and is now a section with that item's 
 [[section]]
 key = "EllipticCohomology.2.3"
 from_fp = "f623b3df00d3"
-to_fp = "283a7c0798fa"
+to_fp = "b33b1b2d76c4"
 fp_rule = 1
 kind = "strengthened"
 note = "the id named a list item or label and is now a section with that item's Checks and API"
@@ -89,7 +89,7 @@ note = "the id named a list item or label and is now a section with that item's 
 [[section]]
 key = "EllipticCohomology.2.4"
 from_fp = "0c9ddab625f3"
-to_fp = "6844328cd1ab"
+to_fp = "08a2d7242176"
 fp_rule = 1
 kind = "strengthened"
 note = "the id named a list item or label and is now a section with that item's Checks and API"
@@ -97,7 +97,7 @@ note = "the id named a list item or label and is now a section with that item's 
 [[section]]
 key = "EllipticCohomology.2.5"
 from_fp = "6bfdf35221fd"
-to_fp = "c185d6b0514e"
+to_fp = "39d436eb900a"
 fp_rule = 1
 kind = "strengthened"
 note = "the id named a list item or label and is now a section with that item's Checks and API"
@@ -464,7 +464,7 @@ roadmap = "AutomorphicFormsOnReductiveGroups"
 kind = "editorial"
 fp_rule = 1
 sections = 79
-digest = "0bc66e4debfd2c5c015ec3b01c115b750fd0aafbb1d86f9d5b9f87cb97f432e6"
+digest = "683e51e7c0bdf16eab7a231b324b520e887c1210004ed9e055b3f146853c1e67"
 
 [[roadmap]]
 roadmap = "AutomorphicGaloisRepresentations"
@@ -554,22 +554,22 @@ digest = "b42f649aba63efe910c466e9c5db938f8d145b1097078e99425e43b8d5a4d287"
 roadmap = "EffectiveClassNumbers"
 kind = "editorial"
 fp_rule = 1
-sections = 9
-digest = "7ef88bb4688cbc81ea915935e5a1e291f75b6a389f5369cfdf065c746d4c0153"
+sections = 10
+digest = "42650dad3464702033b02e7a05c7fc8384ee4149a722ab8063eb06e4eef0e54c"
 
 [[roadmap]]
 roadmap = "EllipticCohomology"
 kind = "editorial"
 fp_rule = 1
 sections = 7
-digest = "6ef53762e4e256062deb59e9b7d949664cae6b03931516588d70297275385d3c"
+digest = "41191ccbb3810e1548933604594f4bfff4ba2c9e2b899aa4393fcf3327ca2ca5"
 
 [[roadmap]]
 roadmap = "EllipticCurveModularity"
 kind = "editorial"
 fp_rule = 1
 sections = 25
-digest = "c1ecff81c111c67d820cd97f0af9f9d53aea04a436b68566082b2fdaed800b6d"
+digest = "ce258f0dc7dae9daa42c0d86dbbd2203b8b37464878da79a464e60d17027b520"
 
 [[roadmap]]
 roadmap = "EllipticCurveModularityImaginaryQuadratic"
@@ -583,7 +583,7 @@ roadmap = "EllipticCurveModularityPartIIGL2TypeAbelianVarieties"
 kind = "editorial"
 fp_rule = 1
 sections = 7
-digest = "c5f5654028c21bef43d2bb0d58731651b6552b2fc5125af2ffe1045b884a7164"
+digest = "21dc769602f6f1b7a2ad1a0b0f85db1d2d330c63c4a1a655e6427474c9a202db"
 
 [[roadmap]]
 roadmap = "EllipticCurveModularityTotallyReal"
@@ -891,7 +891,7 @@ roadmap = "RelativeFarguesFontaine"
 kind = "editorial"
 fp_rule = 1
 sections = 7
-digest = "dca7d3e3a9c9b6fee762a832dd7107fb7dc9f1d3ab1cc3541fa00d438907d91b"
+digest = "229063b1d328e12c2a5488727975093ae806d004e294d66afff6aed95353c616"
 
 [[roadmap]]
 roadmap = "RelativeFarguesFontainePartII"

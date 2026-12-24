@@ -1363,7 +1363,7 @@ Section 4.2 supplies Gabber's finiteness theorem: for a morphism of finite type 
 
 ## References
 
-All statements are expressed in the roadmap's own words. Line locators refer to the source-service extraction for the specified version; H uses the published PDF's text extraction and page numbering.
+All statements are expressed in the roadmap's own words. H is cited by the published page numbers.
 
 - **Z.** Bogdan Zavyalov, *Mod-p Poincaré Duality in p-adic analytic geometry*, [arXiv:2111.01830v3](https://arxiv.org/abs/2111.01830v3), 21 February 2024. Sections 2–5 and Appendices C–D, preprint pp.10–83,92–99. The normalization and shift conventions in §§2.3, 2.5, 3.3 and 5.6–5.9 determine the statements where displayed formulas in the source disagree.
 - **AC.** Bogdan Zavyalov, *Almost coherent modules and almost coherent sheaves*, [arXiv:2110.10773v3](https://arxiv.org/abs/2110.10773v3), 28 August 2022. Sections 4.5–4.9,5.1,5.5,6.13, pp.94–118,129–131,170–172. Internal Hom uses first argument bounded above and second bounded below; proper direct image goes to the target scheme.

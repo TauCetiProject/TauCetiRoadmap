@@ -209,7 +209,7 @@ III.5 and III.9, endomorphisms and invariant differentials).
 *Needs:* EllipticCurves Layer 1, isogeny degree, dual and invariant-differential API;
 Mathlib rational integrality. Faltings is not needed for this assertion. The headline on
 `AbelianVariety ℚ` also needs the carrier comparisons AbelianSchemesAndArithmeticModuli
-A0.2 and A1.6 (a one-dimensional abelian variety over ℚ is an elliptic curve with its
+§§A0.2 and A1.6 (a one-dimensional abelian variety over ℚ is an elliptic curve with its
 group law, which has a Weierstrass model by ModularCurves Layer 1.3) and
 FaltingsFinitenessAndIsogenyTheorems §R28.6.1(i) (`Hom_ℚ(E, E′)` and
 `Hom_ℚ(E_ab, E′_ab)` correspond compatibly with composition and degree); neither is a
@@ -341,7 +341,7 @@ the 162b1 subgroup separates a rational subgroup from a rational generator.
 ### Dependencies
 
 *Needs:* EllipticCurves Layers 1, 2, 4 and 6; FaltingsFinitenessAndIsogenyTheorems
-§R28.6.1; AbelianSchemesAndArithmeticModuli A0.2 and A1.6; ModularCurves Layer 1.3;
+§R28.6.1; AbelianSchemesAndArithmeticModuli §§A0.2 and A1.6; ModularCurves Layer 1.3;
 ModularCurvesPartII §§3.9 and 5.6; ArithmeticGaloisRepresentations §§6.1–6.3.
 
 ## Layer R29.2: Residual attachment
@@ -646,12 +646,13 @@ residual characteristics.
 
 ### Dependencies
 
-*Needs:* §R29.4.2 (which uses nothing of R29.3), EllipticCurveModularityTotallyReal §§4.2 and 4.4,
+*Needs:* §R29.4.2, EllipticCurveModularityTotallyReal §§4.2 and 4.4,
 GL2AutomorphicRepresentationsAndTransfer R16.6.1–R16.6.2,
 AutomorphicGaloisRepresentations §3.10, and
 NeronModelsAndSemistableAbelianVarieties §5.3a, for existence;
 ModularForms Layers 4, 5 and §8.2; Mathlib `Algebra.norm` and `Algebra.norm_eq_zero_iff`.
-Attachment uniqueness and rationality use only the attached-form hypothesis.
+
+§R29.4.2 uses nothing of this layer. Attachment uniqueness and rationality use only the attached-form hypothesis.
 
 ## Layer R29.4: Tate modules, exact conductor and every Euler factor
 
@@ -879,7 +880,7 @@ additive case, including small residue characteristics.
 
 ### Dependencies
 
-*Needs:* Layer R29.3 attachment and rationality; ArithmeticGaloisRepresentations
+*Needs:* §§R29.3.2 and R29.3.4 (attachment and rationality); ArithmeticGaloisRepresentations
 §§2.1, 3.1–3.6, 5.3 and 6.1–6.3; AutomorphicGaloisRepresentations §§1.5, 6.1 and 6.4;
 ModularCurvesPartII §§16.3–16.6; FaltingsFinitenessAndIsogenyTheorems
 §§R28.4.5–R28.4.7 and R28.6.2; NeronModelsAndSemistableAbelianVarieties §§5.3a, 5.3g
@@ -1477,7 +1478,7 @@ nonvanishing example tests the normalization of the completed L-function.
 *Needs:* Layers R29.1–R29.5 as specified for each implication, with the existence
 theorem of R29.3 for the unconditional statements; ModularCurvesPartII §§16.3–16.7 and §17.3;
 FaltingsFinitenessAndIsogenyTheorems §§R28.6.2–R28.6.3; ArithmeticGaloisRepresentations
-§6.1; AbelianSchemesAndArithmeticModuli A4.1 and A6.5; RepresentationTheory/SemisimpleAlgebras Layer 3;
+§6.1; AbelianSchemesAndArithmeticModuli §§A4.1 and A6.5; RepresentationTheory/SemisimpleAlgebras Layer 3;
 ModularForms Layers 4, 7 and §8.2; JacobianChallenge Layer F; EllipticCurves Layer 3
 for Hasse's bound; ArithmeticDirichletSeries Layers 1, 2 and 5 for ideal
 norm fibres, convolution and convergence; Mathlib `NumberTheory/LSeries/Convolution.lean` and
