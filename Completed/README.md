@@ -82,3 +82,5 @@ replay supplies the native evidence.
   (declared complete 2026-10-29)
 - [geodesics, the exponential map, and the Hopf–Rinow theorem](HopfRinow/README.md)
   (declared complete 2026-10-30)
+- [Combinatorics of words](CombinatoricsOfWords/README.md)
+  (declared complete 2026-12-23)

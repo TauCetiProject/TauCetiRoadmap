@@ -1476,7 +1476,7 @@ Nearby owners, not used by any route:
   permutation group and Pólya's enumeration theorem; the necklace count of 3.5 is proved directly
   by Burnside's lemma for the rotation group, with its closed form, and does not use the cycle
   index.
-- [CombinatoricsOfWords](../CombinatoricsOfWords/README.md) 4.1 owns
+- [CombinatoricsOfWords](../../Completed/CombinatoricsOfWords/README.md) 4.1 owns
   `∑_{d ∣ n} d · L_d(k) = kⁿ` for Lyndon words and leaves the count of all necklaces to others;
   [ArithmeticDynamics](../ArithmeticDynamics/README.md) 3.15 owns primitive binary necklaces up
   to complement. The necklace count of 3.5 counts all cycles over `Fin k`.
