@@ -749,9 +749,11 @@ same `ι`, the same unit index, the same multiplicities `N`, and normalized fusi
 Then all F- and R-symbols of `D` are the images under `σ` of those of `C`: this is 1.5 for the
 F-symbols and then 4.6 for the R-symbols. There is an `R'`-linear braided monoidal equivalence from
 the model of the base-changed data of `C` to `D` that sends `simple a` to `T_a`. For `R = R'` and
-`σ = id` this is an `R`-linear braided equivalence `C ≌ D` sending `S_a` to `T_a`. For a ring
-isomorphism `σ` there is an equivalence `C ≌ D` that is linear along `σ`: it is the composite of the
-reconstruction for `C`, the functor of 1.3 for `σ`, and the equivalence above. The functor of 1.3 is
+`σ = id` this is an `R`-linear braided equivalence `C ≌ D` sending `S_a` to `T_a`. Lean:
+`exists_braidedEquivalence_of_generators`, which takes the F- and R-symbols of `C` and `D` together
+with the equations of 2.2 and 4.2 that define them. For a ring isomorphism `σ` there is an
+equivalence `C ≌ D` that is linear along `σ`: it is the composite of the reconstruction for `C`,
+the functor of 1.3 for `σ`, and the equivalence above. The functor of 1.3 is
 braided because it applies `σ` to the entries of the braiding, and it is an equivalence with inverse
 the functor for `σ⁻¹`. Conversely, an `R`-linear braided equivalence sending each `S_a` to an object
 isomorphic to `T_a` carries a normalized fusion basis of `C` to one of `D` with the same F- and
@@ -892,7 +894,9 @@ a ring they are deductions from 4.5 and additivity of the traces.
 - **Reversal.** Replacing `X` by `X.reverse` replaces `θ_a` by `θ_a⁻¹`.
 
 *Needs:* §§4.1, 4.5, 6.2, 6.3; Tau Ceti `TauCeti.balancedOfBraidedPivotal`,
-`TauCeti.leftTrace_tensorObj`, `TauCeti.rightTrace_tensorObj`.
+`TauCeti.leftTrace_tensorObj`, `TauCeti.rightTrace_tensorObj`, `TauCeti.leftTrace_comm`,
+`TauCeti.rightTrace_comm`, `TauCeti.leftTrace_sum`, `TauCeti.rightTrace_sum`,
+`TauCeti.leftTrace_smul`, `TauCeti.rightTrace_smul`.
 
 **Checks.**
 
@@ -934,7 +938,9 @@ a ring they are deductions from 4.5 and additivity of the traces.
 ### Dependencies
 
 Layers 0 to 6; Tau Ceti `TauCeti.balancedOfBraidedPivotal`, `TauCeti.leftTrace`,
-`TauCeti.rightTrace`, `TauCeti.leftTrace_tensorObj`, `TauCeti.rightTrace_tensorObj`.
+`TauCeti.rightTrace`, `TauCeti.leftTrace_tensorObj`, `TauCeti.rightTrace_tensorObj`,
+`TauCeti.leftTrace_comm`, `TauCeti.rightTrace_comm`, `TauCeti.leftTrace_sum`,
+`TauCeti.rightTrace_sum`, `TauCeti.leftTrace_smul`, `TauCeti.rightTrace_smul`.
 
 ## Downstream consumers
 
@@ -996,7 +1002,10 @@ Layers 0 to 6; Tau Ceti `TauCeti.balancedOfBraidedPivotal`, `TauCeti.leftTrace`,
     `leftDim`, `rightDim`, `TauCeti.SphericalCategory`, `sphericalCategory_iff_leftDim_eq_rightDim`;
   - the torsor of pivotal structures over `Aut (LaxMonoidalFunctor.of (𝟭 C))`.
 - Twists and traces, for Layer 7: `TauCeti.balancedOfBraidedPivotal`, `TauCeti.leftTrace`,
-  `TauCeti.rightTrace`, `TauCeti.leftTrace_tensorObj`, `TauCeti.rightTrace_tensorObj`.
+  `TauCeti.rightTrace`, `TauCeti.leftTrace_tensorObj`, `TauCeti.rightTrace_tensorObj`; cyclicity
+  `TauCeti.leftTrace_comm`, `TauCeti.rightTrace_comm`, and additivity and linearity
+  `TauCeti.leftTrace_sum`, `TauCeti.rightTrace_sum`, `TauCeti.leftTrace_smul`,
+  `TauCeti.rightTrace_smul`.
 - `TauCeti.ExactPairing.biproduct` (`TauCeti/CategoryTheory/Monoidal/Rigid/Biproduct.lean`):
   exact pairings of finite biproducts, in a monoidal preadditive category.
 

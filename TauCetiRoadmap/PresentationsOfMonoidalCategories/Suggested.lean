@@ -20,8 +20,10 @@ Not stated here, because they are about the constructed category `FSymbols.Model
 monoidal structure, which is a construction rather than a signature: the Layer 1 main theorem
 (`MonoidalCategory (Model P)`), reconstruction and the round trip (Layer 2), the classification and
 autoequivalence theorems (Layer 3), the braiding, rigidity, pivotal and spherical statements on
-`Model P` and the formulas for its twist and S-matrix (Layers 4 to 7), and the comparison of
-braided categories on generators (4.8). Extraction of F- and R-symbols (2.2, 4.2) is stated.
+`Model P` and the formulas for its twist and S-matrix (Layers 4 to 7), and the comparison of 4.8
+along a ring homomorphism `σ : R →+* R'`, whose equivalence starts at the model of the
+base-changed data. Extraction of F- and R-symbols (2.2, 4.2) and the comparison of 4.8 for one
+base ring, which concerns the two given categories only, are stated.
 -/
 
 namespace TauCetiRoadmap.PresentationsOfMonoidalCategories
@@ -228,6 +230,50 @@ theorem existsUnique_rSymbols [BraidedCategory C]
           ((α_ (S a) (S b) (S c)).hom ≫ (S a ◁ φ b c y.1 y.2.1) ≫ φ a y.1 d y.2.2)) :
     ∃! Q : RSymbols P, ∀ (a b c : ι) (i : Fin (N.N a b c)),
       φ a b c i = ∑ j : Fin (N.N b a c), Q.R a b c i j • ((β_ (S a) (S b)).hom ≫ φ b a c j) :=
+  sorry
+
+universe u₂ w₂
+
+/-- **Comparison on generators** (README 4.8, one base ring). Let `C` and `D` be braided, with split
+simple families `S` and `T` on the same fusion rules `N` and fusion bases `φ` and `φ'` normalized
+through `e` and `e'`, and let `(P, X)` and `(Q, Y)` be the F- and R-symbols of these bases (2.2,
+4.2). Let `G : Set ι` with `S(G) ∪ {u} = ι`. If `P` and `Q` agree on every F-matrix whose third
+index lies in `G`, and `X` and `Y` on every R-matrix whose two indices lie in `G`, then there is an
+`R`-linear braided equivalence `C ≌ D` sending each `S a` to an object isomorphic to `T a`. -/
+theorem exists_braidedEquivalence_of_generators
+    {D : Type u₂} [Category.{w₂} D] [Preadditive D] [Linear R D] [HasFiniteBiproducts D]
+    [MonoidalCategory D] [MonoidalPreadditive D] [MonoidalLinear R D]
+    [BraidedCategory C] [BraidedCategory D] {T : ι → D}
+    (_hS : ∀ a, Function.Bijective (algebraMap R (End (S a)))) (_horth : HomOrthogonal S)
+    (_hdec : ∀ Z : C, ∃ (κ : Type) (_ : Fintype κ) (f : κ → ι), Nonempty (Z ≅ ⨁ (S ∘ f)))
+    (_hT : ∀ a, Function.Bijective (algebraMap R (End (T a)))) (_horthT : HomOrthogonal T)
+    (_hdecT : ∀ Z : D, ∃ (κ : Type) (_ : Fintype κ) (f : κ → ι), Nonempty (Z ≅ ⨁ (T ∘ f)))
+    (N : FusionRules ι) (e : 𝟙_ C ≅ S N.unit) (e' : 𝟙_ D ≅ T N.unit)
+    (φ : ∀ a b c, Module.Basis (Fin (N.N a b c)) R (S a ⊗ S b ⟶ S c))
+    (φ' : ∀ a b c, Module.Basis (Fin (N.N a b c)) R (T a ⊗ T b ⟶ T c))
+    (_hl : ∀ a, φ N.unit a a (N.unitLeft a) = (e.inv ▷ S a) ≫ (λ_ (S a)).hom)
+    (_hr : ∀ a, φ a N.unit a (N.unitRight a) = (S a ◁ e.inv) ≫ (ρ_ (S a)).hom)
+    (_hl' : ∀ a, φ' N.unit a a (N.unitLeft a) = (e'.inv ▷ T a) ≫ (λ_ (T a)).hom)
+    (_hr' : ∀ a, φ' a N.unit a (N.unitRight a) = (T a ◁ e'.inv) ≫ (ρ_ (T a)).hom)
+    (P Q : FSymbols R N)
+    (_hP : ∀ (a b c d : ι) (x : N.Left a b c d),
+      (φ a b x.1 x.2.1 ▷ S c) ≫ φ x.1 c d x.2.2 =
+        ∑ y : N.Right a b c d, P.F a b c d x y •
+          ((α_ (S a) (S b) (S c)).hom ≫ (S a ◁ φ b c y.1 y.2.1) ≫ φ a y.1 d y.2.2))
+    (_hQ : ∀ (a b c d : ι) (x : N.Left a b c d),
+      (φ' a b x.1 x.2.1 ▷ T c) ≫ φ' x.1 c d x.2.2 =
+        ∑ y : N.Right a b c d, Q.F a b c d x y •
+          ((α_ (T a) (T b) (T c)).hom ≫ (T a ◁ φ' b c y.1 y.2.1) ≫ φ' a y.1 d y.2.2))
+    (X : RSymbols P) (Y : RSymbols Q)
+    (_hX : ∀ (a b c : ι) (i : Fin (N.N a b c)),
+      φ a b c i = ∑ j : Fin (N.N b a c), X.R a b c i j • ((β_ (S a) (S b)).hom ≫ φ b a c j))
+    (_hY : ∀ (a b c : ι) (i : Fin (N.N a b c)),
+      φ' a b c i = ∑ j : Fin (N.N b a c), Y.R a b c i j • ((β_ (T a) (T b)).hom ≫ φ' b a c j))
+    (G : Set ι) (_hG : ∀ d, d = N.unit ∨ N.Reach G d)
+    (_hF : ∀ a b d, ∀ v ∈ G, P.F a b v d = Q.F a b v d)
+    (_hR : ∀ v ∈ G, ∀ w ∈ G, ∀ c, X.R v w c = Y.R v w c) :
+    ∃ (E : C ≌ D) (_ : E.functor.Braided) (_ : E.functor.Linear R),
+      ∀ a, Nonempty (E.functor.obj (S a) ≅ T a) :=
   sorry
 
 end Extraction
