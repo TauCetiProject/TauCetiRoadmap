@@ -87,24 +87,30 @@ def toffoliGates (W : Type*) [DecidableEq W] : Set (Perm (Bits W)) :=
 /-! ## Layer 3: toggles controlled by many bits, with borrowed bits -/
 
 /-- 3.2 The ladder. For `m ≥ 3`, on a set of at least `2m − 1` bits the `C^m`-NOT of a bit `u` is a
-word of `4(m − 2)` Toffoli gates on `u`, its `m` controls and `m − 2` further bits; these further
-bits are borrowed, as the word equals the `C^m`-NOT, which restores every bit other than `u`.
-(Barenco et al., Lemma 7.2, for `2m − 1 ≤ n` bits.) -/
+word of `4(m − 2)` Toffoli gates, each acting within the set of `u`, its `m` controls and a set `D`
+of `m − 2` further bits; these further bits are borrowed, as the word equals the `C^m`-NOT, which
+restores every bit other than `u`. (Barenco et al., Lemma 7.2, for `2m − 1 ≤ n` bits.) -/
 theorem exists_toffoli_word_controlledNot_of_two_mul_sub_one_le_card {W : Type*} [Fintype W]
     [DecidableEq W] {m : ℕ} (hm : 3 ≤ m) (hW : 2 * m - 1 ≤ Fintype.card W) (u : W)
     (C : Finset {v // v ≠ u}) (hC : C.card = m) :
-    ∃ l : List (Perm (Bits W)), l.length = 4 * (m - 2) ∧ (∀ g ∈ l, g ∈ toffoliGates W) ∧
+    ∃ (D : Finset W) (l : List (Perm (Bits W))), D.card = m - 2 ∧ u ∉ D ∧
+      (∀ v ∈ C, (v : W) ∉ D) ∧ l.length = 4 * (m - 2) ∧
+      (∀ g ∈ l, g ∈ toffoliGates W ∧
+        ActsWithin (insert u (Subtype.val '' (C : Set {v // v ≠ u}) ∪ (D : Set W))) g) ∧
       l.prod = controlledNot u C := by
   sorry
 
 /-- 3.3 One borrowed bit. For `k ≥ 5`, on a set of at least `k + 2` bits the `C^k`-NOT of a bit `u`
-is a word of `8(k − 3)` Toffoli gates on `u`, its `k` controls and one further bit, which is
-borrowed. (Barenco et al., Corollary 7.4, on `n = k + 2` bits; on a larger set the gates of the
-same word fix the other bits.) -/
+is a word of `8(k − 3)` Toffoli gates, each acting within the set of `u`, its `k` controls and one
+further bit `b`, which is borrowed. (Barenco et al., Corollary 7.4, on `n = k + 2` bits; on a
+larger set the gates of the same word fix the other bits.) -/
 theorem exists_toffoli_word_controlledNot_of_add_two_le_card {W : Type*} [Fintype W]
     [DecidableEq W] {k : ℕ} (hk : 5 ≤ k) (hW : k + 2 ≤ Fintype.card W) (u : W)
     (C : Finset {v // v ≠ u}) (hC : C.card = k) :
-    ∃ l : List (Perm (Bits W)), l.length = 8 * (k - 3) ∧ (∀ g ∈ l, g ∈ toffoliGates W) ∧
+    ∃ (b : W) (l : List (Perm (Bits W))), b ≠ u ∧ (∀ v ∈ C, (v : W) ≠ b) ∧
+      l.length = 8 * (k - 3) ∧
+      (∀ g ∈ l, g ∈ toffoliGates W ∧
+        ActsWithin (insert u (insert b (Subtype.val '' (C : Set {v // v ≠ u})))) g) ∧
       l.prod = controlledNot u C := by
   sorry
 

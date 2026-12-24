@@ -11,7 +11,7 @@ The headline theorems:
 - *Borrowed bits.* For m ≥ 3, on 2m − 1 bits the toggle of one bit controlled by the product of m others is a word of 4(m − 2) Toffoli gates in which the remaining m − 2 bits are borrowed; for k ≥ 5, on k + 2 bits the toggle controlled by the product of k bits is a word of 8(k − 3) Toffoli gates with one borrowed bit.
 - *Tables.* Let A be a set of at most 2^m addresses, S a finite scratch set whose size is divisible by 2^(m(m+1)), and X a set of at most 2^n points, n ≥ 1. For every family (π_a)_(a∈A) of permutations of X there is one sequence of (2n − 1)(m + 1)(2m + 1) permutations of S × X, each permuting the scratch alone or permuting X under the control of the scratch, such that every (s, x) ↦ (s, π_a(x)) is the ordered product of a subsequence that omits only permutations of the scratch alone.
 
-It builds on Mathlib's permutations and signs, Hall's theorem, Galois fields and Lagrange interpolation. FiniteTwoTransitiveGroups gives the 3-transitivity of the affine group of 𝔽₂^n, which turns one 3-cycle made of gates into all of them; the comparator networks of ComparisonSortingAndSelection, realised in Tau Ceti, are read here as rearrangeable networks; and BooleanCircuitsAndBitArithmetic receives words of gates as circuits.
+It builds on Mathlib's permutations and signs, Hall's theorem, Galois fields and Lagrange interpolation. FiniteTwoTransitiveGroups gives the 3-transitivity of the affine group of 𝔽₂^n, which turns one 3-cycle made of gates into all of them; the comparator networks of ComparisonSortingAndSelection, realised in Tau Ceti, are read here as rearrangeable networks; and the words of gates are read as circuits of BooleanCircuitsAndBitArithmetic.
 
 ## How to read the build
 
