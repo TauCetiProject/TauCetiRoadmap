@@ -85,6 +85,8 @@ Layer 8 computes the polynomial case from the Koszul resolution; it depends on L
 Layer 9 deduces the homological HKR theorem for every smooth algebra from Layer 8 by étale
 localisation, through the étale base change of RefinedTraceMethods §1.8, and from it the
 cohomological HKR theorem.
+Layer 10 applies the tensor universal coefficient sequence to finite augmented models
+and compares scalar second Hochschild cohomology with minimal relations.
 
 ## Conventions
 
@@ -1979,31 +1981,92 @@ bijectivity (§9.1); Tau Ceti's bijectivity of the Kronecker map and projectivit
 
 ### 10.1 Tensor universal coefficients over a discrete valuation ring
 
-For a cochain complex C of finite projective modules over a discrete valuation ring D and a field extension k of its residue field κ, construct the natural exact sequence
+For a complex C of projective modules over a principal ideal domain, take the natural
+tensor universal coefficient sequence from Tau Ceti’s cochain Künneth sequence, using
+a coefficient module concentrated in degree zero. The projectivity of the cycles
+and their termwise quotients comes from the principal ideal ring instances. For an
+ℕ-indexed C supply the reindexing and the comparison of cohomology at every n,
+including n=0. Specialise to a discrete valuation ring D with uniformizer ϖ,
+residue field κ and field extension k/κ. This gives the natural exact sequence
+
 `0 → Hⁿ(C) ⊗_D k → Hⁿ(C ⊗_D k) → Tor₁ᴰ(Hⁿ⁺¹(C),k) → 0`.
-Construct the first and connecting maps, prove exactness by the short exact sequence of complexes for a uniformizer followed by flat extension κ→k, and identify the final term with uniformizer torsion tensored from κ. Prove naturality in chain maps and compatibility with internal direct-sum gradings and commuting cochain projectors. Do not assume Hⁿ(C) is projective or that the sequence splits canonically. For a finite projective augmented D-algebra, apply this to the normalized scalar-coefficient cochains of §2.2, with their termwise base-change comparison.
 
-*Needs:* §§1.2, 2.2; Mathlib discrete valuation rings, projective modules, homological complexes, long exact cohomology sequences, tensor products and `CategoryTheory.Tor`.
+Prove k-linearity by naturality in the degree-zero coefficient module with respect
+to multiplication by elements of k. Identify `Tor₁ᴰ(H,k) ≅ H[ϖ] ⊗_κ k` using
+the length-one free resolution of κ followed by flat extension to k. Prove
+compatibility with internal direct-sum gradings and commuting cochain projectors.
+For a finite projective augmented D-algebra apply this to normalised cochains with
+coefficients in D through the augmentation, using the base-change isomorphism of
+their terms. Xiong, Proposition 3.3 and equation (3.5), gives the scalar
+Hochschild application.
 
-**Check.** For the free complex D→D with differential multiplication by a uniformizer in degrees n,n+1, Hⁿ=0 and Hⁿ⁺¹=κ, but the reduced differential is zero and Hⁿ(C⊗κ)=κ. This is the Tor₁ term, not a base-change isomorphism.
+*Needs:* §§1.2, 2.2; Mathlib discrete valuation rings, projective resolutions and
+`CategoryTheory.Tor`; Tau Ceti `CochainComplex.homologyKunnethShortComplex_shortExact`,
+`HomologicalComplex.free_cycles_of_isPrincipalIdealRing`,
+`HomologicalComplex.free_cokernel_iCycles_of_isPrincipalIdealRing` and
+`HomologicalComplex.homologyToTor_naturality`.
+
+**Check.** For the free complex D→D with differential multiplication by a
+uniformizer in degrees n,n+1, Hⁿ=0 and Hⁿ⁺¹=κ, but the reduced differential is
+zero and Hⁿ(C⊗κ)=κ. The entire reduced group is the Tor₁ term.
 
 ### 10.2 Finite graded augmented models and torsion support
 
-For a connected nonnegatively graded augmented algebra B over a Dedekind domain A, finite projective as an A-module and generated in degree one, construct its normalized scalar-coefficient cochains with internal degree equal to total input degree. Prove their terms in each cochain/internal degree are finite projective and their cohomology is finitely generated. At a nonzero prime localization D prove HH²_D(B_D,D) is torsion-free: multiplication onto each positive graded piece splits over D, so the image of d¹ is a direct summand of degree-two cochains. Carry §10.1 to these localizations, and prove the torsion of any finite sum of cohomology components has support at finitely many nonzero prime ideals. For A a localization of the ring of integers of a number field, prove the corresponding residue characteristics form a finite set. Preserve compatible internal gradings and finite-order cochain projectors; do not equate nonzero HH³ torsion with existence of a deformation.
+Let A be a connected nonnegatively graded augmented algebra over a Dedekind
+domain k, finite projective as a k-module and generated in degree one. Use
+normalised cochains with scalar coefficients via the augmentation and with
+internal degree equal to total input degree. Show that each term in each
+internal degree is finite projective and that its cohomology is finitely
+generated. At a nonzero prime localisation D of k, write A_D = A ⊗_k D.
+Multiplication onto each graded piece of degree at least two splits over D,
+so its dual identifies the image of the corresponding component of d¹ as a
+direct summand of the degree-two cochains. Deduce that `HH²_D(A_D,D)` is
+torsion-free (Xiong, Proposition 3.3). Carry §10.1 to these localisations
+with the compatible gradings and commuting cochain projectors. The torsion
+of a finite sum of these cohomology components has finite support at nonzero
+primes. For k a localisation of the ring of integers of a number field, the
+corresponding residue characteristics also form a finite set.
 
-*Needs:* §§1.2, 2.2, 10.1; Mathlib graded algebras, finite projective modules, Dedekind domains, localization, number-field integers and finitely generated torsion modules.
+*Needs:* §§1.2, 2.2, 10.1; Mathlib graded algebras, finite projective modules,
+Dedekind domains, localisation, number-field integers and finitely generated
+torsion modules.
+
+**Check.** Take A_D = D ⊕ Dx ⊕ Dy with x²=ϖy, all products of positive-degree
+elements containing y equal to zero, and degrees 1 and 2 for x and y.
+The degree-two part in cochain degree two is generated by the dual of x⊗x.
+Its coboundary vanishes and d¹(y*) is −ϖ times that generator. This gives
+a copy of D/ϖD in HH² when generation in degree one fails.
 
 ### 10.3 Minimal relations and scalar second cohomology
 
-For a connected graded algebra B=T(V)/J over a field k, with finite-dimensional V and J concentrated in tensor degrees at least two, construct the natural isomorphism
-`HH²(B,k)_n ≅ (J/(T₊J+JT₊))_n*`
-for every n≥2, using scalar coefficients via the augmentation. Construct the resolution segment `0 → Z → B⊗V → B₊ → 0`, identify `Z≅J/JT₊` by splitting tensor words at the last letter, and use dimension shifting and the normalized bar resolution. Prove compatibility with graded algebra maps induced by the presentation, linear group actions and any additional multiplicative group grading, with the contragredient grading and reversed tensor-factor convention on duals. For finite-dimensional B, assemble the internal components. This is cohomology with coefficients k, not HH²(B,B), and does not assert that all classes integrate to Hopf deformations.
+Let B=T(V)/J be a connected graded algebra over a field k with
+finite-dimensional V in degree one and J concentrated in degrees at least two.
+Construct the natural isomorphism
+`HH²(B,k)_n ≅ (J/(T₊J+JT₊))_n*` in each internal degree n≥2
+(Xiong, Proposition 3.2). The coefficients are k with its bimodule action
+through the augmentation. Use the normalised left bar resolution to identify
+scalar Hochschild cohomology with `Ext²_B(k,k)`. Use
+`0 → B₊ → B → k → 0` and `0 → Z → B⊗V → B₊ → 0` to shift twice.
+Splitting tensor words at the last letter identifies Z with J/JT₊.
+The restriction `Hom_B(B⊗V,k) → Hom_B(Z,k)` is zero, since
+J starts in degree two and Z is contained in B₊⊗V. Thus the result is
+`Hom_B(Z,k) ≅ (Z/B₊Z)*` in the specified internal degree.
+Check compatibility with maps induced by the graded presentation,
+linear group actions, and multiplicative group gradings, including the
+contragredient grading and reversal of tensor factors on duals.
+For finite-dimensional B, assemble the internal components.
 
-*Needs:* §§1.2, 2.2, 4.2–4.4; Mathlib tensor algebras, augmentation ideals, graded quotients, dual modules, projective resolutions and `CategoryTheory.Tor`.
+*Needs:* §§1.2, 2.2, 4.2–4.4; Mathlib tensor algebras, augmentation ideals,
+graded quotients, dual modules, projective resolutions and
+`CategoryTheory.Abelian.Ext` in `ModuleCat B`.
+
+**Check.** For V=k·x and J=(x), the degree-one relation class of x is
+nonzero while B=k has zero scalar Hochschild cohomology in degree two.
+This tests the lower bound on the degrees of J.
 
 ## Downstream consumers
 
-ArithmeticNicholsRigidity consumes §§1.2, 2.2, 4.4 and 10.1–10.3 for normalized scalar cochains,
+ArithmeticNicholsRigidity consumes §§1.2, 2.2 and 10.1–10.3 for normalised scalar cochains,
 minimal relations and arithmetic base change. Other roadmaps that use Hochschild theory import DGAInfinity
 Layer 8 directly: KTheoryFiniteLocalFields §4.0 and
 RefinedTraceMethods §§1.9–1.10 (homological HKR and cyclic theory), LanglandsParameterStacks
@@ -2060,7 +2123,9 @@ This roadmap owns:
 - the polynomial case through the Koszul bimodule resolution (Layer 8);
 - the homological HKR theorem for every smooth algebra over every commutative `k`, deduced from
   Layer 8 by étale localisation, and the cohomological HKR theorem with the canonical and the
-  normalised HKR maps (Layer 9).
+  normalised HKR maps (Layer 9);
+- arithmetic base change, torsion support and minimal-relation duality for scalar
+  Hochschild cochains of finite augmented models (Layer 10).
 
 It leaves to other roadmaps, by section:
 
@@ -2251,6 +2316,8 @@ canonical map, and the determinant map is identified as `n!` times it.
 
 ### From Mathlib
 
+- **Arithmetic and presentations.** Discrete valuation rings, Dedekind domains,
+  localisations, tensor algebras and projective resolutions for Layer 10.
 - **Complexes and homology.** `HomologicalComplex`, `ChainComplex`, `CochainComplex`,
   `HomologicalComplex.homology`, `HomologicalComplex.cycles`, `HomologicalComplex.iCycles` (the
   inclusion of the cycles into the term), `HomologicalComplex.homologyπ` (the class of a cycle), `HomologicalComplex.homologyMap`, `HomotopyEquiv`, `QuasiIso`;
@@ -2415,6 +2482,12 @@ canonical map, and the determinant map is identified as `n!` times it.
 
 ### From Tau Ceti
 
+- **Tensor universal coefficients.**
+  `CochainComplex.homologyKunnethShortComplex_shortExact` and
+  `HomologicalComplex.homologyToTor_naturality` give exactness and naturality.
+  Over a principal ideal domain the projectivity comes from
+  `HomologicalComplex.free_cycles_of_isPrincipalIdealRing` and
+  `HomologicalComplex.free_cokernel_iCycles_of_isPrincipalIdealRing` (§10.1).
 - `TauCeti.BalancedTensorProduct k A M N` (`TauCeti/LinearAlgebra/TensorProduct/Balanced/Basic.lean`):
   the tensor product of a right `A`-module and a left `A`-module over a noncommutative `A`, with
   `TauCeti.BalancedTensorProduct.tmul`, `TauCeti.BalancedTensorProduct.induction_on`,
@@ -2709,7 +2782,7 @@ canonical map, and the determinant map is identified as `n!` times it.
 
 ## References
 
-- Rongchuan Xiong, [Pre-Nichols algebras and generation of pointed Hopf algebras in positive characteristic](https://arxiv.org/abs/2610.25242v1), §3, original TeX `prop:relation-module`, `prop:base-change` and `eq:UCT`, for the arithmetic scalar-coefficient targets of Layer 10.
+- Rongchuan Xiong, [Pre-Nichols algebras and generation of pointed Hopf algebras in positive characteristic](https://arxiv.org/abs/2610.25242v1), §3, Propositions 3.2–3.3 and equation (3.5), for the arithmetic scalar-coefficient targets of Layer 10.
 
 A locator `line N` counts the lines of the plain-text layout (as produced by `pdftotext -layout`) of
 the PDF named in the entry: the American Mathematical Society's PDF of the article for HKR62, and
