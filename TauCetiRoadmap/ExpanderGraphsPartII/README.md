@@ -99,7 +99,7 @@ For S ⊆ [n], a right vertex is a *unique neighbour* of S if exactly one edge o
 
 Route. (1) Every right vertex of N(S) receives at least one edge of S × [r], and every right vertex of N(S′) at least two: one from S′, and it is not a unique neighbour of S. As N(S′) ⊆ N(S), the r·|S| edges of S × [r] number at least |N(S)| + |N(S′)|. Under expansion |N(S)| ≥ A·|S| and, as S′ ⊆ S, |N(S′)| ≥ A·|S′|; add the two. (2) For A > 0 and A ≥ 2r/3, (r − A)/A ≤ 1/2, and every S_j lies in S, so |S_j| ≤ 2^(−j)·|S| < 1 at j = ⌊log₂|S|⌋ + 1. The sets S_j decrease, so every vertex of S lies in exactly one difference S_j ∖ S_(j+1). A chosen edge of round j ends at a right vertex that receives exactly one edge of S_j × [r], namely itself; a chosen edge of a round j′ ≥ j starts in S_(j′) ⊆ S_j, so it ends elsewhere unless it is that edge.
 
-*Needs:* Layer 1 (multidigraphs and outgoing neighbourhoods) and the bipartite vertex expansion of this layer.
+*Needs:* §§1.1 and 1.2 (multidigraphs and outgoing neighbourhoods) and the bipartite vertex expansion of this layer.
 
 Checks.
 
@@ -216,7 +216,7 @@ Let n, m, K ≥ 1 and r ≥ 2 be integers with K ≤ n, and A a real number with
 
 Route. First AK < m, as (AK)^(r−A) ≤ A^(r−A)·n·K^(r−A−1) < m^(r−A). If some S with 1 ≤ |S| = s ≤ K has |N(S)| < A·s, then |N(S)| ≤ t = ⌈As⌉ − 1, so the r·s edges of S × [r] end inside some set T of t right vertices, and t < As ≤ AK < m. For fixed S and T this happens for a proportion (t/m)^(rs) ≤ (As/m)^(rs) of the tuples (none when t = 0), the r·s values M(ℓ)(i) being independent and uniform on [m]. With C(n, s) ≤ (en/s)^s and C(m, t) ≤ (em/t)^t ≤ (em/(As))^(As) (the function t ↦ (em/t)^t increases for 0 < t ≤ m), the union bound over s, S and T gives at most Σ_(1≤s≤K) [e^(1+A)·A^(r−A)·n·s^(r−A−1)/m^(r−A)]^s ≤ Σ_(s≥1) 3^(−s) = 1/2, using s ≤ K and r − A − 1 > 0.
 
-*Needs:* 2.1; 3.1; Mathlib `Nat.choose_le_pow_div`, `Real.exp`.
+*Needs:* 2.1; Mathlib `Nat.choose_le_pow_div`, `Real.exp`.
 
 Checks.
 
