@@ -120,7 +120,8 @@ theorem a_sq : a ^ 2 = 1 :=
 theorem closure_a_t : Subgroup.closure {a, t} = ⊤ := by
   sorry
 
-/-- The lamplighter group is the restricted wreath product of `ℤ/2` by `ℤ` (§2.1). -/
+/-- The lamplighter group is isomorphic to the restricted wreath product of `ℤ/2` by `ℤ` (§2.1).
+Only existence is stated; the coordinates in `README.md` are definitive. -/
 theorem nonempty_mulEquiv_restricted :
     Nonempty (Lamplighter ≃*
       RegularWreathProduct.restricted (Multiplicative (ZMod 2)) (Multiplicative ℤ)) := by
@@ -171,12 +172,12 @@ noncomputable def Group.Generators.deadEndDepth {G ι : Type*} [Group G]
 
 namespace Lamplighter
 
-/-- The word length of the dead end `d m` (§3.2). -/
+/-- The word length of `d m` (§3.2). -/
 theorem wordLength_deadEnd (P : Group.Generators Lamplighter (Fin 2)) (hP : P.val = ![a, t])
     (m : ℕ) : P.wordLength ⟨Finset.Icc (-(m : ℤ)) m, 0⟩ = 6 * m + 1 := by
   sorry
 
-/-- The lamplighter group has dead ends of every depth (§3.2). -/
+/-- The depth of `d m` is greater than `m`: there are dead ends of unbounded depth (§3.2). -/
 theorem lt_deadEndDepth (P : Group.Generators Lamplighter (Fin 2)) (hP : P.val = ![a, t])
     (m : ℕ) : (m : ℕ∞) < Group.Generators.deadEndDepth P ⟨Finset.Icc (-(m : ℤ)) m, 0⟩ := by
   sorry
