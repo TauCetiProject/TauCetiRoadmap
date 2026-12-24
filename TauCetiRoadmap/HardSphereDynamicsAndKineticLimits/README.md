@@ -1013,6 +1013,7 @@ Layers 1–2, 7 and 9; Mathlib (the sphere measure, Gaussian integrals, dominate
 - A roadmap on the Boltzmann equation (Cauchy problem, H theorem, characterisation of collision invariants; GST2013 §2.2–2.3) consumes §2.2, §9.1 and §10.2–10.3.
 - Roadmaps on infinite hard-sphere systems (Alexander1976), on short-range potentials (GST2013 Part III) and on uniform bounds for the number of collisions reuse the two-body problem (Layer 4) and Alexander's theorem (Layer 6).
 - A roadmap on dispersing billiards and the ergodicity of hard-sphere systems consumes the two-body problem as the billiard outside a ball (Layer 4) and the flat torus (§1.3).
+- FluidMechanicsAndKineticTheoryDictionary takes its Maxwellians of every mass from §9.7 (its Conventions and §§6.1, 6.2 and 6.8) and the collision increments and the hard-sphere collision measure from §10.6 (its §§6.1 and 6.5–6.7); it also uses §§1.1–1.3, 2.1, 2.2, 3.4, 8.1, 9.1, 10.2 and 10.3.
 
 ## Worked examples
 
