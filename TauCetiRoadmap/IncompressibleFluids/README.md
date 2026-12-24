@@ -506,8 +506,8 @@ passage to the limit are targets.
 - The regularized solutions are bounded in the energy class, and their time derivatives are
   bounded in `L^{4/d}(0,T'; H⁻¹(E; E))`, uniformly in `ε`.
 - Spatial tightness of the regularized solutions: for every finite `T' < T` and `δ > 0`,
-  there is `R > 0` such that `sup_{0 < ε ≤ 1} sup_{0 ≤ t ≤ T'}
-  ∫_{‖x‖ > R}‖u_ε(t)‖² < δ`. Prove this by localized energy estimates retaining both the
+  there is `R > 0` such that `sup_{0 < ε ≤ 1} sup_{0 ≤ t ≤ T'} ∫_{‖x‖ > R}‖u_ε(t)‖² < δ`.
+  Prove this by localized energy estimates retaining both the
   spatial tail of `u₀` and the spatial tail of `f` in `L²(0,T'; L²)`; a bound depending only
   on the total force norm cannot control its spatial tail. Combined with local compactness,
   this gives strong convergence in `L²(0,T'; L²(E))`, then in `L²(E)` at almost every time,
@@ -994,15 +994,13 @@ equations with every theorem about them in Layer 6.
   generation theorems; Tau Ceti implements it. Section 2.2 constructs the Stokes semigroup as
   the restriction of the vector heat semigroup to an invariant closed subspace and builds no
   generation engine.
-- **IncompressibleFlows** plans incompressible Euler and Navier–Stokes theory on the torus and
-  on Euclidean space together, and overlaps this roadmap on the whole space: both name the
-  solenoidal subspace and Leray projection, Leray–Hopf solutions, mild solutions in critical
-  spaces, local well-posedness of the Euler equations and the two-dimensional global theory.
-  This roadmap states those on `E` only, in the forms given above. It states nothing periodic,
-  and it does not cover transport by incompressible fields, renormalized solutions,
+- The solenoidal subspace and the Leray projection, Leray–Hopf solutions, mild solutions in
+  critical spaces, local well-posedness of the Euler equations and the two-dimensional global
+  theory are stated here on `E` only, in the forms given above. This roadmap states nothing
+  periodic, and it does not treat transport by incompressible fields, renormalized solutions,
   regularity criteria beyond §4.4, critical spaces beyond `H^{1/2}` and `L³`, suitable weak
-  solutions and partial regularity, or the Onsager theory, all of which IncompressibleFlows
-  plans. No periodic statement is a consequence of a whole-space statement here.
+  solutions and partial regularity, or the Onsager theory. No periodic statement is a
+  consequence of a whole-space statement here.
 - **CompressibleEulerEquations** owns the product and commutator estimates at integer order on
   its spaces `Hᵏ_Λ` (its §4.3). Section 3.3 here is the real-order statement on the Bessel
   scale `Hˢ(E)`, which at integer `s` and `Λ = 0` agrees with it.
