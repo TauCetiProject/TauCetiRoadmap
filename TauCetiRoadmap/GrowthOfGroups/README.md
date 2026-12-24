@@ -226,7 +226,7 @@ quasi-isometric; a Check of QuasiIsometries §5.4 points to it.
 **Checks.**
 
 - For `d = 2`: `sphereGrowth n = 4 n` for `n ≥ 1` and `growth n = 2 n² + 2 n + 1`.
-- For `k = 1` the free group is `ℤ`: `sphereGrowth n = 2` and `growthRate = 1`.
+- For `k = 1` the free group is `ℤ`: `sphereGrowth n = 2` for `n ≥ 1`, and `growthRate = 1`.
 
 ### Dependencies
 
@@ -393,15 +393,24 @@ hyperbolicity of the word metric of `P` (Conventions). Every finite generating f
 hyperbolic group satisfies it: the definition asks it of one family, and HyperbolicGroups §4.1
 proves that it does not depend on the family.
 
-*Proof sketch.* Fix `k` large in terms of the hyperbolicity constant. The cone of `g` is
-determined by the *`k`-tail* of `g`, the set of `h` with `P.wordLength h ≤ k` and
+*Proof sketch.* Let `k = δ + 1`, for `δ` the constant of the four-point inequality. The cone of
+`g` is determined by the *`k`-tail* of `g`, the set of `h` with `P.wordLength h ≤ k` and
 `P.wordLength (g * h) < P.wordLength g`, and there are finitely many `k`-tails (calegari13,
 Lemma 3.2.1, where the `k`-tail is called the `k`-level; cannon84, Lemma 7.1;
-bridsonHaefliger99, Chapter III.Γ, Theorem 2.18). Two geodesic words with the same product stay
-within `k` of each other, prefix by prefix. So whether a geodesic word is least is decided by
-an automaton whose state, after a prefix `l`, is the set of `h` with `P.wordLength h ≤ k` such
-that `P.wordProd l * h` is the product of a word of the length of `l`, less than `l`, that has
-stayed within `k` of `l` (epsteinEtAl92, Proposition 2.5.11 and Theorem 3.4.5).
+bridsonHaefliger99, Chapter III.Γ, Theorem 2.18). The constant enters as follows: for `g ≠ 1`, if
+a geodesic word read from `g` leaves the cone of `g` at its last letter, arriving at `y`, then the
+point at distance `P.wordLength g - 1` from `1` on a geodesic from `1` to `y` is within `k` of `g`,
+by the four-point inequality for these two points, `1` and `y`.
+
+Two geodesic words with the same product stay within `δ` of each other, prefix by prefix, by the
+same inequality. So whether a geodesic word is least is decided by an automaton whose state,
+after a prefix `l`, is the set `D l` of the `h` with `P.wordLength h ≤ k` such that
+`P.wordProd l * h` is the product of a word of the length of `l`, less than `l`, that has stayed
+within `k` of `l` (epsteinEtAl92, Proposition 2.5.11 and Theorem 3.4.5). The initial state is
+empty. A letter `s` with value `a` takes `D l` to the set of the elements of word length at most
+`k` of the form `a⁻¹ * h * b`, for `h ∈ D l` and `b` the value of any letter, or `a⁻¹ * b`, for
+`b` the value of a letter less than `s`. The words of the language are the geodesic words `l`,
+which a finite automaton recognizes by §3.1, with `1 ∉ D l`.
 
 *Needs:* §§3.1–3.3; CoarseGeometryOfGroupsDictionary §§3.1, 3.3, 4.1; HyperbolicGroups §4.1.
 
@@ -519,4 +528,7 @@ Layers 1–2; ClassicalArithmeticCompletion §2.26; CoarseGeometryOfGroupsDictio
   geometrically finite hyperbolic groups*, Invent. Math. 120 (1995), 259–287;
   arXiv:math/9401201v1, whose numbering is used: §4, Proposition 4.2.
 - **Existing formalization.** Mathlib's `Mathlib/Geometry/Group/Growth` (Y. Dillies, P. Luo and
-  E. Rodriguez): growth of powers of finite sets.
+  E. Rodriguez): growth of powers of finite sets. google-deepmind/formal-papers (commit
+  `6dd67a89b`), `PaperLib/GroupTheory/Growth/Basic.lean`: for finite subsets of a group, growth
+  functions and their comparison, growth types, and the criterion of §1.3 that the growth rate
+  exceeds `1` exactly for exponential growth.
