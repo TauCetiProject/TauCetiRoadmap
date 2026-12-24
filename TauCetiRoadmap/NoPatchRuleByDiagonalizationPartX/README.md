@@ -236,7 +236,7 @@ Prove:
 
 Locator: OAI26lib, D/PhaseBRows.lean, namespace Recut (first, Starter.Worker, Starter.worker, Starter.blank, Stage.Tile, Stage.Color, Stage.slot, Stage.position, Stage.Anchor, Stage.Row, Stage.decorate, Stage.emit, Stage.emit_ne, Stage.faithful, Stage.position_sum, Stage.anchor_sum, Stage.Token, Stage.address, Stage.token, Stage.TokensPass, Stage.tokens_iff, Stage.tint, Stage.socket, Stage.roots, Stage.Balanced, Stage.bal_iff, Stage.balanced_emit, Stage.roots_emit, Stage.Good, Stage.good_iff, Stage.good_emit, Stage.decode); the lemma on socket charges is D/SocketCharge.lean (socketCharge_le_iff), and a configuration at exactly one input D/GrammarKnit.lean (Knit.existsUnique_valid).
 
-*Needs:* 1.3, 2.1, 2.2; NoPatchRuleByDiagonalization §§2.1, 3.3 and 3.4; NoPatchRuleByDiagonalizationPartV §6.2; NoPatchRuleByDiagonalizationPartVII §§1.1 and 1.3; NoPatchRuleByDiagonalizationPartIX 4.1.
+*Needs:* 1.3, 2.1, 2.2; NoPatchRuleByDiagonalization §§2.1, 3.3 and 3.4; NoPatchRuleByDiagonalizationPartV §6.2; NoPatchRuleByDiagonalizationPartVII §§1.1 and 1.3; NoPatchRuleByDiagonalizationPartIX §4.1.
 
 Route:
 
@@ -301,7 +301,7 @@ Prove: O is fast with width B(30000) and cost B(10^600) (ArithmeticTensorPricesP
 
 Locator: OAI26lib, D/PhaseBOutput.lean, namespace Recut (Stage.w, Stage.budget, Stage.rawCodec, Stage.rowCodec, Stage.workerCodec, Stage.localCodec, Stage.coordCodec, Stage.tile_fast, Stage.coord_fast, Stage.threshold_easy, Stage.row_fast, Stage.key_easy, Stage.packet_easy, Stage.tile_easy, Stage.anchor_easy, Stage.post_emits, Stage.mix_fast, Stage.tax_emits, Stage.key_emits, Stage.ballot_emits, Stage.token_emits, Stage.check_emits, Stage.worker_emits, Stage.charge_emits, Stage.once_emits, Stage.ext_emits, Stage.fast) and D/SocketCharge.lean (emits_socketCharge).
 
-*Needs:* 1.2, 1.3, 2.1, 2.2, 3.1, 3.2; ArithmeticTensorPricesPartII §8.1; NoPatchRuleByDiagonalization §§1.4 and 3.4; NoPatchRuleByDiagonalizationPartIV §§1.8, 2.1, 2.2, 2.3, 3.3, 3.4, 4.1, 4.2, 4.3, 4.5, 4.6, 7.4 and 8.2; NoPatchRuleByDiagonalizationPartIX 4.2.
+*Needs:* 1.2, 1.3, 2.1, 2.2, 3.1, 3.2; ArithmeticTensorPricesPartII §8.1; NoPatchRuleByDiagonalization §§1.4 and 3.4; NoPatchRuleByDiagonalizationPartIV §§1.8, 2.1, 2.2, 2.3, 3.3, 3.4, 4.1, 4.2, 4.3, 4.5, 4.6, 7.4 and 8.2; NoPatchRuleByDiagonalizationPartIX §4.2.
 
 Route (an outline, in the order of the formal library, with w = B(30000)):
 
@@ -351,7 +351,7 @@ The worker with two slots and swapped bits; the empty multiset of the output sou
 
 ### Dependencies
 
-3.1 uses 1.3, 2.1, 2.2, NoPatchRuleByDiagonalization §§2.1, 3.3 and 3.4, NoPatchRuleByDiagonalizationPartV §6.2, NoPatchRuleByDiagonalizationPartVII §§1.1 and 1.3 and NoPatchRuleByDiagonalizationPartIX 4.1. 3.2 uses 1.2, 1.3, 2.2, 3.1, ArithmeticTensorPricesPartII §8.1, NoPatchRuleByDiagonalization §§3.1 and 3.4 and NoPatchRuleByDiagonalizationPartV §6.2. 3.3 uses 1.2, 1.3, 2.1, 2.2, 3.1, 3.2, ArithmeticTensorPricesPartII §8.1, NoPatchRuleByDiagonalization §§1.4 and 3.4, NoPatchRuleByDiagonalizationPartIV §§1.8, 2.1, 2.2, 2.3, 3.3, 3.4, 4.1, 4.2, 4.3, 4.5, 4.6, 7.4 and 8.2 and NoPatchRuleByDiagonalizationPartIX 4.2. 3.4 uses 1.2, 2.2, 3.2, 3.3 and NoPatchRuleByDiagonalization §§1.2, 3.1, 3.4, 4.2 and 4.3.
+3.1 uses 1.3, 2.1, 2.2, NoPatchRuleByDiagonalization §§2.1, 3.3 and 3.4, NoPatchRuleByDiagonalizationPartV §6.2, NoPatchRuleByDiagonalizationPartVII §§1.1 and 1.3 and NoPatchRuleByDiagonalizationPartIX §4.1. 3.2 uses 1.2, 1.3, 2.2, 3.1, ArithmeticTensorPricesPartII §8.1, NoPatchRuleByDiagonalization §§3.1 and 3.4 and NoPatchRuleByDiagonalizationPartV §6.2. 3.3 uses 1.2, 1.3, 2.1, 2.2, 3.1, 3.2, ArithmeticTensorPricesPartII §8.1, NoPatchRuleByDiagonalization §§1.4 and 3.4, NoPatchRuleByDiagonalizationPartIV §§1.8, 2.1, 2.2, 2.3, 3.3, 3.4, 4.1, 4.2, 4.3, 4.5, 4.6, 7.4 and 8.2 and NoPatchRuleByDiagonalizationPartIX §4.2. 3.4 uses 1.2, 2.2, 3.2, 3.3 and NoPatchRuleByDiagonalization §§1.2, 3.1, 3.4, 4.2 and 4.3.
 
 ## Layer 4: The final statements
 
@@ -381,7 +381,7 @@ Prove:
 
 Locator: OAI26lib, FF/NoPatch.lean (no_patch: the reading is a parameter, the seven class terms are supplied first and then the four inputs) with D/Final.lean (diagonal_impossible).
 
-*Needs:* 3.4; NoPatchRuleByDiagonalization §§1.1, 1.2, 1.3, 3.2, 4.1, 4.2, 4.3, 5.1 and 5.2; NoPatchRuleByDiagonalizationPartII §§3.2 and 4.3; NoPatchRuleByDiagonalizationPartIII §§2.4, 3.4 and 7.4; NoPatchRuleByDiagonalizationPartV §8.1; NoPatchRuleByDiagonalizationPartVIII §13.1; NoPatchRuleByDiagonalizationPartIX 1.3; NoPatchRuleByDiagonalizationPartIX 3.3; NoPatchRuleByDiagonalizationPartIX 11.1.
+*Needs:* 3.4; NoPatchRuleByDiagonalization §§1.1, 1.2, 1.3, 3.2, 4.1, 4.2, 4.3, 5.1 and 5.2; NoPatchRuleByDiagonalizationPartII §§3.2 and 4.3; NoPatchRuleByDiagonalizationPartIII §§2.4, 3.4 and 7.4; NoPatchRuleByDiagonalizationPartV §8.1; NoPatchRuleByDiagonalizationPartVIII §13.1; NoPatchRuleByDiagonalizationPartIX §§1.3, 3.3 and 11.1.
 
 Route: (a) The table: each input is one statement for both readings, and the seven class statements do not involve the reading; (NS) enters only through (PC), and (GA) only through (MS). (b) NoPatchRuleByDiagonalization §5.1(b), with its named statements supplied by (a). In words: suppose PR_φ. (I2_φ) gives CP_φ, and (I3_φ) and (I4_φ) give PA_φ and PB_φ, with thresholds T_A and T_B. At a scale with T ≥ max(T_A, T_B) (NoPatchRuleByDiagonalization §1.3), the host F of (I1_φ), fixed before any soup, is 1/4-near a soup A small and fast of type A, which is 1/4-near a soup B small and fast of type B, at every input, and some input x has F_φ(x) = 1 + B_φ(x). Then 1/2 ≥ 1 by NoPatchRuleByDiagonalization §1.2(b)(i) and (iv), a contradiction.
 
@@ -421,7 +421,7 @@ The table of the eleven named statements; the dyadic and the modulo 2 patch rule
 
 ### Dependencies
 
-4.1 uses 3.4, NoPatchRuleByDiagonalization §§1.1, 1.2, 1.3, 3.2, 4.1, 4.2, 4.3, 5.1 and 5.2, NoPatchRuleByDiagonalizationPartII §§3.2 and 4.3, NoPatchRuleByDiagonalizationPartIII §§2.4, 3.4 and 7.4, NoPatchRuleByDiagonalizationPartV §8.1, NoPatchRuleByDiagonalizationPartVIII §13.1, NoPatchRuleByDiagonalizationPartIX 1.3, NoPatchRuleByDiagonalizationPartIX 3.3 and NoPatchRuleByDiagonalizationPartIX 11.1. 4.2 uses 4.1, NoPatchRuleByDiagonalizationPartVI §§1.1 and 5.4, ArithmeticTensorPrices §5.1 and ArithmeticTensorPricesPartII §8.1.
+4.1 uses 3.4, NoPatchRuleByDiagonalization §§1.1, 1.2, 1.3, 3.2, 4.1, 4.2, 4.3, 5.1 and 5.2, NoPatchRuleByDiagonalizationPartII §§3.2 and 4.3, NoPatchRuleByDiagonalizationPartIII §§2.4, 3.4 and 7.4, NoPatchRuleByDiagonalizationPartV §8.1, NoPatchRuleByDiagonalizationPartVIII §13.1 and NoPatchRuleByDiagonalizationPartIX §§1.3, 3.3 and 11.1. 4.2 uses 4.1, NoPatchRuleByDiagonalizationPartVI §§1.1 and 5.4, ArithmeticTensorPrices §5.1 and ArithmeticTensorPricesPartII §8.1.
 
 ## Downstream consumers
 
