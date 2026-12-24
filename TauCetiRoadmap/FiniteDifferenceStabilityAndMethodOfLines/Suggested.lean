@@ -229,10 +229,13 @@ section Pseudospectra
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- 2.1 The open `ε`-pseudospectrum of `T`: the points `z` with a unit vector `v` whose residual
-`‖z v - T v‖` is less than `ε`. -/
+/-- 2.1 The open `ε`-pseudospectrum of `T`: for `ε > 0` the spectrum of `T`, together with the
+points `z` with a unit vector `v` whose residual `‖z v - T v‖` is less than `ε`. On a
+finite-dimensional space every spectral point is an eigenvalue, with residual `0` at a unit
+eigenvector, so there the set is the residual set `{z | ∃ v : E, ‖v‖ = 1 ∧ ‖z • v - T v‖ < ε}`
+alone, for every `ε`. -/
 def pseudospectrum (T : E →L[ℂ] E) (ε : ℝ) : Set ℂ :=
-  {z | ∃ v : E, ‖v‖ = 1 ∧ ‖z • v - T v‖ < ε}
+  {z | 0 < ε ∧ z ∈ spectrum ℂ T ∨ ∃ v : E, ‖v‖ = 1 ∧ ‖z • v - T v‖ < ε}
 
 variable [FiniteDimensional ℂ E]
 
@@ -728,7 +731,7 @@ end Viscosity
 #check @Matrix.PosDef
 #check @Matrix.IsHermitian.eigenvalues₀
 #check @Matrix.isHermitian_add_transpose_self
-#check @IsStarNormal.spectralRadius_eq_nnnorm
+#check @IsStarNormal.spectralRadius_eq_nnNorm
 #check @LinearMap.singularValues
 #check @LinearMap.singularValues_antitone
 #check @spectrum.isCompact
