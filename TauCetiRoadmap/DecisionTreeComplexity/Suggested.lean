@@ -8,6 +8,8 @@ headline theorems against the pinned Mathlib, each with `sorry`, together with t
 definitions they need; every definition has a real body. Every headline theorem of the README is
 statable at the pins and is stated here. The README's remaining targets, API lists and Checks are
 not restated.
+The declarations at the end of the file are the exception: they state the targets that §1.5
+names, interface statements for other roadmaps rather than headline theorems.
 
 A Boolean function on `n` variables is a map `f : (Fin n → Bool) → Bool`. Its complexity
 measures are natural numbers: the least depth `D(f)` of a decision tree computing it, the
