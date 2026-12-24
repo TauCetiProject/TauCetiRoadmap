@@ -79,7 +79,9 @@ the form used here, and has as its targets only what that roadmap does not state
   the type synonym `P.WithWordMetric` of §3.1, which carries that structure as an instance.
   `Suggested.lean` does not declare the synonym. Where §§3.3, 4.3, 4.4, 5.2 and 5.3 say that a map
   out of or into a word metric is Lipschitz or a quasi-isometry, it states the inequalities
-  between word lengths and distances that this unfolds to. The relation of §5.1, used in §5.4, is
+  between word lengths and distances that this unfolds to. For a quasi-isometry its lower bound has
+  a free additive constant in place of `c * b`; since the constants are existentially quantified,
+  this is the same condition, by the constants of §1.3. The relation of §5.1, used in §5.4, is
   stated there with the metric of `P.normedGroup` passed explicitly.
 - **Generating families.** The index type of a generating family is arbitrary. Finiteness of the
   index type is stated where it is used; a family may repeat elements and may contain `1`.
@@ -278,7 +280,9 @@ Define, for `r L C : ℝ≥0`:
 
 The property called coarsely geodesic here is the *large-scale geodesic* of cornulierHarpe16,
 Definition 3.B.1(c). That source's own *coarsely geodesic*, Definition 3.B.1(b), bounds the number
-of steps by an arbitrary nondecreasing function of `dist x x'`, and is weaker.
+of steps by an arbitrary nondecreasing function of `dist x x'`, and is weaker. The graph of its
+Definition 3.B.5 has the points of the largest Hausdorff quotient of `X` as vertices; the variant
+`ripsGraph X r` has the points of `X`, so that distinct points at distance `0` are adjacent.
 
 Prove monotonicity in each constant; that a nonempty coarsely geodesic space is coarsely
 connected; that a sequence `x₀, …, xₙ` with `dist xᵢ xᵢ₊₁ ≤ r` gives a walk of length at most `n`
@@ -319,7 +323,8 @@ so they are coarsely geodesic. For geodesic spaces compare cornulierHarpe16, Rem
 has the implication without constants; the case of length spaces is proved here without a source.
 
 *Proof sketch.* Along a geodesic segment from `x` to `x'` take the points at parameters `k / n`,
-`n = ⌈dist x x' / r⌉`. In a length space take a curve of length less than `dist x x' + r` and cut
+`n = max 1 ⌈dist x x' / r⌉ ≤ dist x x' / r + 1`; the maximum is needed for distinct points at
+distance `0`. In a length space take a curve of length less than `dist x x' + r` and cut
 it into `⌈(dist x x' + r) / r⌉` pieces of length at most `r`.
 
 *Needs:* §2.1; Tau Ceti `TauCeti.IsLengthSpace`, `TauCeti.IsGeodesicSpace`,
@@ -340,8 +345,9 @@ interval `[t, t']`, with the constants of §1.3. `Metric.IsQuasiGeodesicWith c b
 name) says that for all `s, s'` in `Set.Icc t t'`, `dist (γ s) (γ s') ≤ c * |s - s'| + b` and
 `|s - s'| ≤ c * dist (γ s) (γ s') + c * b`; that is, the restriction of `γ` to `Set.Icc t t'` is a
 `(c, b)`-quasi-isometric embedding. Restriction to a subinterval, composition with a
-quasi-isometric embedding, and the arc-length parametrization of a Tau Ceti geodesic segment as a
-`(1, 0)`-quasi-geodesic are in CoarseGeometryOfGroupsDictionary §1.3.
+quasi-isometric embedding, and the arc-length parametrization of a Tau Ceti geodesic segment
+between points at positive distance as a `(1, 0)`-quasi-geodesic are in
+CoarseGeometryOfGroupsDictionary §1.3.
 
 Prove:
 - invariance under a translation of the parameter in `ℝ`;
@@ -354,7 +360,7 @@ Prove:
 `|i − j| ≤ L * dist xᵢ xⱼ + C`, because each of its segments is a shortest walk, and
 `dist xᵢ xⱼ ≤ r * |i − j|`, so it is a discrete quasi-geodesic. Take its piecewise constant
 extension `γ s = x_⌊s⌋` on `[0, n]` (CoarseGeometryOfGroupsDictionary §1.3). Conversely sample `γ`
-at the points `t + k`.
+at the points `t + k < t'` and at `t'`.
 
 *Needs:* §§1.3, 2.1; CoarseGeometryOfGroupsDictionary §1.3.
 
@@ -549,6 +555,10 @@ be a bounded set with `⋃ g, g • s = Set.univ`. Put `B = Metric.cthickening r
 moreover the action is metrically proper, `G` is finitely generated (cornulierHarpe16, Theorem
 4.C.5(1), has this as compact generation, for locally compact groups).
 
+*Proof sketch of generation.* For `x ∈ s` take a walk `x = x₀, …, xₙ = g • x` in `ripsGraph X r`
+and elements `gᵢ` with `xᵢ ∈ gᵢ • s`, `g₀ = 1`, `gₙ = g`. Then `g` is the product of the
+`gᵢ⁻¹ * gᵢ₊₁ ∈ S`. If `n = 0`, then `g • x = x` and `g ∈ S`.
+
 The topological counterpart, for a connected space and an open set whose translates cover it, is
 Tau Ceti's `TauCeti.closure_macbeathGenerators_eq_top`; neither statement contains the other.
 
@@ -566,7 +576,7 @@ Let `G` act by isometries on a nonempty `(r, L, C)`-coarsely geodesic space `X`,
 bounded set with `⋃ g, g • s = Set.univ` and `x₀ ∈ s`, and let `B` and `S` be as in §4.2, with
 `P_S` the generating family `Group.Generators.ofSet` of `S`. Prove, for all `g, h`:
 - `dist (g • x₀) (h • x₀) ≤ 2 * Metric.diam B * P_S.wordLength (g⁻¹ * h)`;
-- `P_S.wordLength (g⁻¹ * h) ≤ L * dist (g • x₀) (h • x₀) + C`;
+- `P_S.wordLength (g⁻¹ * h) ≤ L * dist (g • x₀) (h • x₀) + max C 1`;
 - every point of `X` is within `Metric.diam s` of the orbit of `x₀`.
 
 Deduce the **Milnor–Schwarz lemma** (`Group.Generators.isQuasiIsometry_smul_const`): if the
@@ -577,12 +587,13 @@ quasi-isometry.
 *Proof sketch.* A generator `t ∈ S` moves `x₀` by at most `2 * diam B`, since `x₀ ∈ B` and
 `t • B` meets `B`; §3.4 gives the first bound. For the second take a chain `g • x₀ = x₀', …, xₙ' =
 h • x₀` with `n ≤ L * dist (g • x₀) (h • x₀) + C` and elements `gᵢ` with `xᵢ' ∈ gᵢ • s`, `g₀ = g`,
-`gₙ = h`; by §4.2 each `gᵢ⁻¹ * gᵢ₊₁` lies in `S`. With metric properness `S` is finite, and the
-change of finite generating families of CoarseGeometryOfGroupsDictionary §1.4 passes from `P_S` to
-`P`. (svarc55; milnor68; clayMargalit17, Theorem 7.5; bridsonHaefliger99,
-Proposition I.8.19; loeh17, Proposition 5.4.1; cornulierHarpe16, for locally compact groups:
-Theorem 4.C.5(1) is the lemma for the pseudometric pulled back from the orbit, and Proposition
-3.B.9(2) passes to the word metric.)
+`gₙ = h`; by §4.2 each `gᵢ⁻¹ * gᵢ₊₁` lies in `S`. If `n = 0`, then `g • x₀ = h • x₀`, so
+`g⁻¹ * h ∈ S` by §4.2 and its word length is at most `1`. For the lemma, an arbitrary `x₀` is
+added to `s`. With metric properness `S` is finite, and the change of finite generating families
+of CoarseGeometryOfGroupsDictionary §1.4 passes from `P_S` to `P`. (svarc55; milnor68;
+clayMargalit17, Theorem 7.5; bridsonHaefliger99, Proposition I.8.19; loeh17, Proposition 5.4.1;
+cornulierHarpe16, for locally compact groups: Theorem 4.C.5(1) is the lemma for the pseudometric
+pulled back from the orbit, and Proposition 3.B.9(2) passes to the word metric.)
 
 *Needs:* §§1.4, 2.1, 3.1, 3.4, 4.1, 4.2; CoarseGeometryOfGroupsDictionary §1.4; Mathlib
 `Group.Generators.ofSet`, `Metric.diam`.
@@ -590,6 +601,9 @@ Theorem 4.C.5(1) is the lemma for the pseudometric pulled back from the orbit, a
 **Checks.**
 
 - For `ℤ` acting on `ℝ` by translations and `x₀ = 0`, the orbit map is the inclusion `ℤ → ℝ`.
+- The second bound fails with `C` in place of `max C 1`: a group of order `2` acts on a point,
+  which is `(1, 1, 0)`-coarsely geodesic, `S` is the whole group, and the element `≠ 1` has word
+  length `1`.
 - The infinite dihedral group `DihedralGroup 0` acts on `ℝ` by `r n • x = x + n` and
   `sr n • x = -x - n` (this is an action for Mathlib's multiplication, `r i * sr j = sr (j - i)`).
   It is by isometries, metrically proper and cobounded, so every orbit map is a quasi-isometry.
@@ -674,7 +688,9 @@ Prove:
 *Proof sketch.* `H` acts on `P.WithWordMetric` by left multiplication; a set of representatives of
 the right cosets `H g` is finite and its translates cover. `G` acts on the word metric of `H`
 through `f`, transitively, and `{g | f g ∈ B * B⁻¹}` is finite for finite `B`. Apply §4.3 with
-`x₀ = 1`. (clayMargalit17, Office Hour 7, §7.4.)
+`x₀ = 1`. In the last item `G₂` is finitely generated: `H₂` is generated by `N₂` and lifts of
+generators of `H₂ ⧸ N₂`, and `G₂` by `H₂` and coset representatives. (clayMargalit17, Office Hour
+7, §7.4.)
 
 *Needs:* §§4.1, 4.3, 5.1; CoarseGeometryOfGroupsDictionary §§1.4, 2.2; Mathlib Schreier's lemma
 (`Mathlib/GroupTheory/Schreier.lean`), `Subgroup.FiniteIndex`, `QuotientGroup.mk'`.

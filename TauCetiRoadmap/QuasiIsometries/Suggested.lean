@@ -26,9 +26,10 @@ of groups (§5.1); finite-index subgroups and finite kernels (§5.2); `ℤⁿ` i
 The type synonym `Group.Generators.WithWordMetric` (§3.1) is not defined here, and neither Mathlib
 nor Tau Ceti has it at the pins. A statement that a given map out of or into a word metric is
 Lipschitz or a quasi-isometry is given as inequalities between word lengths and distances, which
-is what it unfolds to. The relation `Group.QuasiIsometric` (§5.1) is stated with the metric of
-Mathlib's definition `Group.Generators.normedGroup` passed explicitly; that metric is
-`dist g h = P.wordLength (g⁻¹ * h)`.
+is what it unfolds to; the additive constant of the lower bound is a free one in place of `c * b`,
+which is the same for existentially quantified constants. The relation `Group.QuasiIsometric`
+(§5.1) is stated with the metric of Mathlib's definition `Group.Generators.normedGroup` passed
+explicitly; that metric is `dist g h = P.wordLength (g⁻¹ * h)`.
 
 Not stated here: virtual isomorphism (§5.2), which combines the two statements of §5.2 through
 the relation of §5.1; the relation form of §5.3, which the map form stated here gives at once.
