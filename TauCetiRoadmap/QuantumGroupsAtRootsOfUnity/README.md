@@ -777,7 +777,7 @@ simply laced case.
 - This is a statement about the classical numbers `N_(λμ)^ν`. It is the companion of the minuscule
   rule `TauCeti.minuscule_pieri`, and it applies to every simple type, including `E₈`, `F₄` and
   `G₂`, which have no nonzero minuscule weight. It belongs beside that rule, with the tensor
-  multiplicities of LieHighestWeight §6.1, and is stated here because 4.2, 8.5 and 9.6 use it.
+  multiplicities of LieHighestWeight §6.1, and is stated here because 8.5 and 9.6 use it.
 - The hypothesis of the dimension-count lemma 4.2 for `λ` and this `V` is that every `λ + τ` is
   dominant or has `λ + τ + ρ` on a wall of `W`. By the route above it holds exactly when
   `⟨λ, hᵢ⟩ > 0` for every short simple root `αᵢ` of `I_c`.
