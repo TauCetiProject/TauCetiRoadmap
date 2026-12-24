@@ -462,7 +462,7 @@ Take `π₃S≅ℤ/24` and its generator ν from EllipticCohomology E4.S's indep
 sphere computation, with E5.6's stable-range identification `π₁₂(S⁹)≅π₃S`.
 Compare ν with the stable class of the Hopf construction on quaternionic
 multiplication `S⁷→S⁴`. Transport the supplied stem to the native stable-range
-form: Sⁿ is (n−1)-connected, so GeneralizedCohomology G2 item 5's Freudenthal
+form: Sⁿ is (n−1)-connected, so GeneralizedCohomology G2.5's Freudenthal
 theorem makes suspension `π_(n+3)(Sⁿ)→π_(n+4)(S^(n+1))` an isomorphism when
 `n+3≤2n−2`, that is for n≥5. Thus every such group is identified with the
 supplied `π₁₂(S⁹)≅ℤ/24`, including `π₈(S⁵)`.
@@ -508,7 +508,7 @@ and export the sign conversion.
   and `π₉(S⁶)` are both ℤ/24; stating the stem on `S⁴` would be false.
 
 *Needs:* S1.4, S2.1, S2.2; IndexTheory I7; SpinGeometry G4.1; GeneralizedCohomology
-G2 item 5, G5.0, G5.6; EllipticCohomology E4.S and E5.6 (third stable stem).
+G2.5, G5.0, G5.6; EllipticCohomology E4.S and E5.6 (third stable stem).
 
 ### Examples
 
@@ -1158,7 +1158,7 @@ Corollary 2, line 146).
   dimension 3), which the OP²-bundle ideal, concentrated in degrees ≥16, misses;
   so 6 must be inverted.
 
-*Needs:* S5.2–S5.4; S4.2; EllipticCohomology Layer 5.
+*Needs:* S5.2–S5.4; S4.2; EllipticCohomology E5.5.
 
 ### Examples
 

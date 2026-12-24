@@ -2379,7 +2379,7 @@ factor `1 − T` of §8.2 adds the slope `0`, and the polygon with slopes `0, 2,
 
 *Needs:* §§6.6, 8.2–8.4, 9.1, 10.3, 11.1; ArithmeticGaloisRepresentations §§2.5–2.6, 3.3, 5.3;
 ArtinRepresentations §2.4; ModularityAndLanglandsExtensions §§2.42–2.43, 2.49; AutomorphicGaloisRepresentationsPartII Layer
-AG2.5 and §AG2.6.27; PadicHodgeTheory §§3.2, 5.3; NoncommutativeAndEquivariantIwasawa §F.6.3;
+AG2.5; AutomorphicGaloisRepresentationsPartII §AG2.6.27; PadicHodgeTheory §§3.2, 5.3; NoncommutativeAndEquivariantIwasawa §F.6.3;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.2–R07.3.3.
 
 ### 11.3 The odd root number

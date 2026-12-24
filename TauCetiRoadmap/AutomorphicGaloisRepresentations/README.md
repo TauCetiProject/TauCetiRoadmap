@@ -1129,7 +1129,7 @@ Hecke action, smooth good models, universal family, canonical generic fibre and
 unitary data with prescribed signatures); EndoscopicTransferAndUnitaryTraceComparison
 §§13.1–13.4; EtaleCohomologyFoundations §§F.4.0–F.4.6, F.5, F.6, F.7;
 AutomorphicGaloisRepresentationsPartII §AG2.P.2, geometric period comparison,
-and §AG2.0.4, algebraic-character avatars;
+and AutomorphicGaloisRepresentationsPartII §AG2.0.4, algebraic-character avatars;
 GL2AutomorphicRepresentationsAndTransfer §R17.4.13.
 
 ### 0.7 Quaternionic surfaces and weight-monodromy
@@ -2078,7 +2078,7 @@ compare with AutomorphicGaloisRepresentationsPartII AG2.P's
 crystallinity and Iwahori semistability on an independently given member;
 the full WD identification asserted here is additional.
 
-*Needs:* §0.4; IntegralHeckeAndGaloisDeterminants Layer 1, characteristic-zero reconstruction; AutomorphicGaloisRepresentationsPartII §AG2.P.5, “Independent classical and Hilbert members”; [3.10 The unrestricted Hilbert constructor](#310-the-unrestricted-hilbert-constructor); [3.11 The representation dictionary as a theorem](#311-the-representation-dictionary-as-a-theorem); [3.12 Hilbert Hodge–Tate property](#312-hilbert-hodgetate-property); [3.14 Determinant, total oddness and absolute irreducibility](#314-determinant-total-oddness-and-absolute-irreducibility); [4.4 All-Hilbert compatibility away from `λ`](#44-all-hilbert-compatibility-away-from-λ); [4.5 Geometric coefficient-prime comparison](#45-geometric-coefficient-prime-comparison); `FiniteFlatGroupsAndIntegralPadicHodgeTheory:§§R07.P7.1–R07.P7.3, R07.3.0–R07.3.3, R07.4.13`; `AutomorphicGaloisRepresentationsPartII:§AG2.P.2, Finite-coefficient periods, descent and geometric comparison`; `GL2AutomorphicRepresentationsAndTransfer:R17.3`; `GL2AutomorphicRepresentationsAndTransfer:R17.4`; `GL2AutomorphicRepresentationsAndTransfer:§R17.4.13`, adjoint lift with the character conversion of §0.6; [0.6 The unitary and `GL₃` geometric realizations](#06-the-unitary-and-gl₃-geometric-realizations); [0.3 Quaternionic finite-slope families](#03-quaternionic-finite-slope-families).
+*Needs:* §§0.4 and 0.6; IntegralHeckeAndGaloisDeterminants Layer 1, characteristic-zero reconstruction; AutomorphicGaloisRepresentationsPartII §AG2.P.5, “Independent classical and Hilbert members”; [3.10 The unrestricted Hilbert constructor](#310-the-unrestricted-hilbert-constructor); [3.11 The representation dictionary as a theorem](#311-the-representation-dictionary-as-a-theorem); [3.12 Hilbert Hodge–Tate property](#312-hilbert-hodgetate-property); [3.14 Determinant, total oddness and absolute irreducibility](#314-determinant-total-oddness-and-absolute-irreducibility); [4.4 All-Hilbert compatibility away from `λ`](#44-all-hilbert-compatibility-away-from-λ); [4.5 Geometric coefficient-prime comparison](#45-geometric-coefficient-prime-comparison); FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P7.1–R07.P7.3, R07.3.0–R07.3.3 and R07.4.13; AutomorphicGaloisRepresentationsPartII §AG2.P.2 (*Finite-coefficient periods, descent and geometric comparison*); `GL2AutomorphicRepresentationsAndTransfer:R17.3`; `GL2AutomorphicRepresentationsAndTransfer:R17.4`; GL2AutomorphicRepresentationsAndTransfer §R17.4.13, adjoint lift with its character conversion; [0.6 The unitary and `GL₃` geometric realizations](#06-the-unitary-and-gl₃-geometric-realizations); [0.3 Quaternionic finite-slope families](#03-quaternionic-finite-slope-families).
 
 See [Christopher Skinner](https://content.ems.press/assets/public/full-texts/serials/dm/14/8965206/online/10.4171-dm-272.pdf) — Theorem 1 and Hodge–Tate definition, p. 242; proof strategy pp. 243–244; [Christopher Skinner](https://content.ems.press/assets/public/full-texts/serials/dm/14/8965206/online/10.4171-dm-272.pdf) — §2.4, p. 251; [Christopher Skinner](https://content.ems.press/assets/public/full-texts/serials/dm/14/8965206/online/10.4171-dm-272.pdf) — §2.4.2, p. 254.
 
@@ -3186,7 +3186,7 @@ transports of the chosen coefficient action before identifying `λ`-factors.
 *Needs:* SmallRamificationAndAbelianVarietyBaseCases §§5.0d–5.1, raw carrier, operations, convention adapters and marked transports; AutomorphicGaloisRepresentationsPartII §AG2.P.4, “Arbitrary-rank compatible data and operations”, compatibility predicates and preservation; ArithmeticGaloisRepresentations §§1.1, 1.2, 1.5, 1.7 and 1.12, continuous semisimple
 carriers, coefficient fields, operations and restriction; ArithmeticGaloisRepresentations Layer 2, local WD functors and their tensor/dual laws; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P7.1–R07.P7.3,
 labelled period functors; AutomorphicGaloisRepresentationsPartII §AG2.0.4,
-algebraic-character avatars, and §AG2.0.15, their tensor with compatible data; §3.13, the geometric-character theorem.
+algebraic-character avatars, and AutomorphicGaloisRepresentationsPartII §AG2.0.15, their tensor with compatible data; §3.13, the geometric-character theorem.
 
 - The raw compatible-system carrier supplied by SmallRamificationAndAbelianVarietyBaseCases §5.0d.
 - The weak and strict compatibility predicates supplied by AG2.P on that same carrier.

@@ -1140,7 +1140,7 @@ A, B integers (the minimal-pair condition is not needed; it pins the curve withi
 
 For the proof, Apply locally-soluble-quartics-and-the-two-selmer-group over Q to `I' = 2^4 I`, `J' = 2^6 J`: locally soluble orbits with these invariants correspond to `selmerGroup₂` of `E_{I',J'}`, the linear-factor orbit to 1. Each such orbit contains an integral form: integral-representatives-of-locally-soluble-quartics `(I' = -48A, J' = -1728B)`. Transport to `E_{A,B}`: `E_{I',J'}` is `E_{A,B}` rescaled by `u = 1/6`; the explicit Selmer group, `μ` and the local conditions are compatible with this variable change (variable-change naturality of the explicit two-descent, §1.6). Stabilizers: stabilizer-of-a-binary-quartic-is-two-torsion, and `E_{I',J'}(Q)[2] = E(Q)[2]`.
 
-*Needs:* locally soluble quartics and the two selmer group (§1.6), integral representatives of locally soluble quartics (§1.7), stabilizer of a binary quartic is two torsion (§1.6), linear factor forms (§1.5), variable-change naturality of the explicit two-descent (§1.6), ArithmeticStatisticsPartI, invariants height and eligible pairs (§0.4), `WeierstrassCurve.Affine.selmerGroup₂` (Tau Ceti).
+*Needs:* locally soluble quartics and the two selmer group (§1.6), integral representatives of locally soluble quartics (§1.7), stabilizer of a binary quartic is two torsion (§1.6), linear factor forms (§1.5), variable-change naturality of the explicit two-descent (§1.6), ArithmeticStatisticsPartI §0.4 (invariants height and eligible pairs), `WeierstrassCurve.Affine.selmerGroup₂` (Tau Ceti).
 
 ([1], Theorem 3.5, printed p. 23; [1], Theorem 3.5, second paragraph, printed p. 23.)
 

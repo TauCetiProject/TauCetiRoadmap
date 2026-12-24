@@ -2242,8 +2242,8 @@ IdelicReciprocityCountsAndCyclotomicClassGroups §§1.4, 2.1 (tame inertia; loca
 `EndoscopicTransferAndUnitaryTraceComparison §10.30` (Identification with the classical correspondence);
 `AutomorphicSpectralTheory §4.14a` (Number-field `GLₙ` residual blocks); `AutomorphicSpectralTheory §7.0b` (Local
 matching and twisted character transfer); `AutomorphicLFunctionsAndLocalFactors §AL.R.4` (`GLₙ` isobaric sums);
-`AutomorphicGaloisRepresentationsPartII` §AG2.2.3 (Twisting an essentially self-dual form into unitary type), §AG2.5.3
-(Caraiani’s full away-prime compatibility), §AG2.5.12 (Temperedness of regular unitary-type cuspidal forms);
+`AutomorphicGaloisRepresentationsPartII` §AG2.2.3 (Twisting an essentially self-dual form into unitary type); AutomorphicGaloisRepresentationsPartII §AG2.5.3
+(Caraiani’s full away-prime compatibility); AutomorphicGaloisRepresentationsPartII §AG2.5.12 (Temperedness of regular unitary-type cuspidal forms);
 `RiemannHypothesisForDirichletLFunctions/BaseChangeAndGaloisRepresentationsForUnitaryGroups §14.1` (Polarized
 away-prime comparison), BaseChangeAndGaloisRepresentationsForUnitaryGroups §15.1 (Trivial-monodromy comparison at the coefficient prime for parameters induced from
 unramified extensions), BaseChangeAndGaloisRepresentationsForUnitaryGroups §16.1 (Galois representations of definite unitary groups).

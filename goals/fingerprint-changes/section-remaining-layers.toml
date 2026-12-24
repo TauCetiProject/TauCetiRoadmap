@@ -436,7 +436,7 @@ roadmap = "ArithmeticStatisticsPartII"
 kind = "editorial"
 fp_rule = 1
 sections = 1
-digest = "48626d449c95df3ce09670f5895a14d35856777f88441efe1aaced23e3c3da6d"
+digest = "fb8034990714b4fe71e0ab84a1c3f3e234aef5d9e2e121aa3a4c9665dc0eef40"
 
 [[roadmap]]
 roadmap = "ArithmeticStatisticsPartVI"
@@ -471,7 +471,7 @@ roadmap = "AutomorphicGaloisRepresentations"
 kind = "editorial"
 fp_rule = 1
 sections = 12
-digest = "35c82c0212b99659288b15e2fc4edfa5ab72e79aa7368e19f0a65f8a28478c23"
+digest = "e410a5ce414a06fab1839467f28015bd991f121fd3f639d0ff1eb436091eebb7"
 
 [[roadmap]]
 roadmap = "AutomorphicPadicLFunctionsPartII"
@@ -520,14 +520,14 @@ roadmap = "ComplexMultiplicationAndExplicitReciprocity"
 kind = "editorial"
 fp_rule = 1
 sections = 7
-digest = "8ddf9da529379108c89fec967cd0f84e35ab8de7528aea1a4d09baebe1738af2"
+digest = "42bbbb5414cc5e3a6eef7f52a598a82ce4b64ca2d986d99250c6f457e3ecd7f3"
 
 [[roadmap]]
 roadmap = "CongruenceModulesOfThetaLifts"
 kind = "editorial"
 fp_rule = 1
 sections = 4
-digest = "774ca9ab3443f0ae1a887176bea76c6127c3842d847f952fdb45fb5ff8a91372"
+digest = "acb768823bce555134af3d8851ffff79451414389dd499cd6ec5f1564c752ed3"
 
 [[roadmap]]
 roadmap = "CrystallineLocalGlobalCompatibilityCM"
@@ -646,14 +646,14 @@ roadmap = "FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII"
 kind = "editorial"
 fp_rule = 1
 sections = 36
-digest = "69986022d185f4b8d1c2b7285d8937d49eac9bd246d49fd418266a8c25358add"
+digest = "6391436dd6a3c082c354a8f4b6d92bda942948c598bd11486a19416ba66a7993"
 
 [[roadmap]]
 roadmap = "GaloisRepresentationsOfUnitaryEigenforms"
 kind = "editorial"
 fp_rule = 1
 sections = 8
-digest = "e050c3f3cb8a0a79b7690f4be385d09b33afa329bef7402ad13e71dd673399d5"
+digest = "4a8c427e8030b8af7c788608718b8b0b6a9f78b2220f64c9c41c5cba6d492107"
 
 [[roadmap]]
 roadmap = "GeneralAlgebraicKTheoryPartII"
@@ -744,7 +744,7 @@ roadmap = "IgusaVarietiesAndTorsionConcentrationPartII"
 kind = "editorial"
 fp_rule = 1
 sections = 15
-digest = "7124ac1dc92cc4877a13bf0ad5f68bcbda1b9a587bcf2838c0b20a725fc63271"
+digest = "c2f408e163985ad5710308d8fcf7e46211fc41ef04eef38aaef66da32c13057d"
 
 [[roadmap]]
 roadmap = "IntegralLattices"
@@ -765,7 +765,7 @@ roadmap = "KloostermanMomentsAndPotentialAutomorphy"
 kind = "editorial"
 fp_rule = 1
 sections = 12
-digest = "3daa0b47d1c7a9d426392d783f093dfc57fc3dc31e72d8f5a384f026182f978e"
+digest = "ebd42f2e08aa502acd649bf7d53c7e64ef917f6c004195116c4f617d545b9a6c"
 
 [[roadmap]]
 roadmap = "LieHighestWeight"
@@ -786,7 +786,7 @@ roadmap = "ModularityAndLanglandsExtensionsPartII"
 kind = "editorial"
 fp_rule = 1
 sections = 13
-digest = "bb89afef39a52a902b4a97c9341adfe08d63193427b7c0d3e499520bea6578ee"
+digest = "7a7dfa206319bf2c16ee96c5dfc75b3ae5339cd704fe5efbf477b6a11ea150bf"
 
 [[roadmap]]
 roadmap = "MotivesAndAlgebraicCyclesPartII"
@@ -814,7 +814,7 @@ roadmap = "OrdinaryAutomorphicFormsAndModularityLiftingPartII"
 kind = "editorial"
 fp_rule = 1
 sections = 2
-digest = "9c25f0712b6381b593678ce256af8becf39023b4d43706c5891ba25779f7a0c6"
+digest = "c423c7df0a4af90006f7fdd6e2dd546ff487b0ee03afc2389b798599080502c2"
 
 [[roadmap]]
 roadmap = "PadicDifferentialEquationsAndRigidCohomology"
@@ -849,7 +849,7 @@ roadmap = "PotentialAutomorphyInfrastructurePartII"
 kind = "editorial"
 fp_rule = 1
 sections = 46
-digest = "354f8ceddcc32a51f7400b82ef568a4f0c84e93e2387e88c0945b69e805e921d"
+digest = "dd527f49e84a39e0492ba4d1d329669590e75654da4e412ea4e129abe328059d"
 
 [[roadmap]]
 roadmap = "PotentialModularityAndCompatibleSystems"
@@ -919,7 +919,7 @@ roadmap = "StringOrientation"
 kind = "editorial"
 fp_rule = 1
 sections = 3
-digest = "1307a07c8dd0c1ae6ec0a6de612c6e3f1e520edffc65ec9e12ea8bb58b8d509d"
+digest = "41b851492467c1cf1720b00d5ed3bfd8ec5ada2ea40fd18183d151e7dd41ab52"
 
 [[roadmap]]
 roadmap = "SuccessiveMinima"

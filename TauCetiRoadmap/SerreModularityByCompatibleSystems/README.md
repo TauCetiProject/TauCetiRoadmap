@@ -72,7 +72,7 @@ Source: [DP], Theorems 1.4–1.7, pp. 4–5, and the proof of Theorem 1.4, p. 4;
 - In Theorem 1.7, `χ̄₃|I₃ ≠ 1`, so the residual characters are distinguished; a scalar residual pair would fail this condition.
 - The split representation `χ₃ ⊕ 1` is odd, crystalline of weights `{0,1}`, unramified outside `3`, distinguished and has determinant `χ₃`. Its invariant coordinate lines exclude it from Theorem 1.7; these other conditions alone cannot give a cuspidal newform.
 
-*Needs:* GL2ModularityLifting §§12.1–12.3 and 12.5, with §§8.8, 9.3 and 10.15; CompletedCohomologyAndLocalGlobalCompatibility §§5.4, 5.6, 6.3, 6.5 and 6.6; PadicLocalLanglandsForGL2Qp §§4.5, 6.1–6.2 and 6.6; ClassicalSerreModularity §I.1 (`I.1/residually-reducible-ordinary-lifting`); ClassicalSerreModularity §R33.1.2 (`R33.1/global-arithmetic-action`); ClassicalSerreModularity §R33.1.3 (`R33.1/twist-two-vanishing`); ClassicalSerreModularity §I.3 (`I.3/residual-links-and-modularity-transfer`); `ArithmeticGaloisRepresentations Layer 4`.
+*Needs:* GL2ModularityLifting §§12.1–12.3 and 12.5, with GL2ModularityLifting §§8.8, 9.3 and 10.15; CompletedCohomologyAndLocalGlobalCompatibility §§5.4, 5.6, 6.3, 6.5 and 6.6; PadicLocalLanglandsForGL2Qp §§4.5, 6.1–6.2 and 6.6; ClassicalSerreModularity §I.1 (`I.1/residually-reducible-ordinary-lifting`); ClassicalSerreModularity §R33.1.2 (`R33.1/global-arithmetic-action`); ClassicalSerreModularity §R33.1.3 (`R33.1/twist-two-vanishing`); ClassicalSerreModularity §I.3 (`I.3/residual-links-and-modularity-transfer`); `ArithmeticGaloisRepresentations Layer 4`.
 
 ### S1.3 Residual-weight normalization transition
 

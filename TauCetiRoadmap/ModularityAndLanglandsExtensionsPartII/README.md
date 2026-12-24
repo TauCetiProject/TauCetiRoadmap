@@ -974,16 +974,8 @@ does not suffice: the automorphic input of §8.16 must be Steinberg at the Stein
 
 *Needs:* §§11.1–11.4; §6.9; ModularityAndLanglandsExtensions §§1.12, 1.15;
 PotentialModularityAndCompatibleSystems §9.2 (its Khare–Wintenberger route);
-OrdinaryAutomorphicFormsAndModularityLifting §2.11; PotentialAutomorphyInfrastructurePartII Layer 0
-("Soluble base change and descent of polarized automorphy"), Layer 1 ("Strong connection and
-component deformation problems"), Layer 5 ("Finiteness of ordinary polarized deformation rings with
-relaxed-adequate image"; "Characteristic-zero lifts from finiteness and the dimension bound";
-"Ordinary automorphy lifting with relaxed-adequate image"; "Adequacy relaxed to the vanishing of
-`H¹(H, ad)`"), Layer 7 ("Weak
-primitivity over a splitting coefficient field"), Layer 8 ("Finiteness of ordinary locally Steinberg
-deformation rings"; "Finiteness with an unobstructed auxiliary place"; "Global lifts with prescribed
-local components (Schur form)"; "Automorphy lifting with an unobstructed auxiliary place",
-§8.18); LocalGaloisDeformationRings
+OrdinaryAutomorphicFormsAndModularityLifting §2.11; PotentialAutomorphyInfrastructurePartII
+§§0.9, 1.1, 5.4, 5.5, 5.7, 5.8, 7.15, 8.7, 8.14, 8.16 and 8.18; LocalGaloisDeformationRings
 §2.26; ArithmeticGaloisRepresentations §§4.4, 7.9; AutomorphicGaloisRepresentationsPartII §AG2.5.3
 ("Caraiani’s full away-prime compatibility"); AutomorphicFormsOnReductiveGroups §4.3;
 SmoothRepresentationsOfLocalGroups SR.5.2 ("Modular generic segments"); Chebotarev Layer 10.
