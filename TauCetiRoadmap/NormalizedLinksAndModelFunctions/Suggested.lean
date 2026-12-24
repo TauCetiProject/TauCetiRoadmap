@@ -26,9 +26,10 @@ punctured tube (3.3), the density of the functions of ideals cosupported in the 
 Not statable at the pins:
 
 * the comparison of `X^ℶ` with the analytification over a trivially valued field (1.7), the link at
-  infinity (2.5) and the identification of the generic fibre of a proper model with `X^an` over the
-  fraction field of a complete discrete valuation ring (2.4): neither pinned library has the
-  Berkovich analytification of a scheme over a non-archimedean field;
+  infinity (2.5) and the comparison of the generic fibre of a model with `X^an` over the fraction
+  field of a complete discrete valuation ring (2.4: its image, a compact analytic domain, all of
+  `X^an` for a proper model): neither pinned library has the Berkovich analytification of a scheme
+  over a non-archimedean field;
 * the density of the model functions `φ_D` of vertical Cartier divisors in `C(X^an, ℝ)` (4.3): it
   needs `X^an`, and the function `φ_D` of a Cartier divisor on `X^ℶ`; Tau Ceti has `CartierDivisor`,
   but the value of a point of `X^ℶ` on it is read from local equations at the centre, and that it
@@ -54,8 +55,9 @@ Not statable at the pins:
   regular local ring (whose existence is itself a theorem of LocalUniformization §1.2).
 
 The definitions `IsIntegralOverIdeal` and `idealIntegralClosure` repeat, with the same bodies,
-those of IntegralClosureOfIdealsAndReductionsPartII, so that the integral-closure criterion can be
-stated without importing another roadmap.
+those of IntegralClosureOfIdealsAndReductions (its Conventions and §1.1), which
+IntegralClosureOfIdealsAndReductionsPartII also repeats, so that the integral-closure criterion can
+be stated without importing another roadmap.
 -/
 
 noncomputable section
@@ -233,12 +235,14 @@ variable {R : Type*} [CommRing R]
 
 /-- An element `x` is integral over the ideal `I` when it is a root of a monic polynomial whose
 coefficient of `X ^ i` lies in `I ^ (deg − i)` (Huneke–Swanson, Definition 1.1.1); the body repeats
-IntegralClosureOfIdealsAndReductionsPartII's. -/
+IntegralClosureOfIdealsAndReductions' (§1.1), as IntegralClosureOfIdealsAndReductionsPartII's
+does. -/
 def IsIntegralOverIdeal (I : Ideal R) (x : R) : Prop :=
   ∃ p : R[X], p.Monic ∧ (∀ i, p.coeff i ∈ I ^ (p.natDegree - i)) ∧ p.eval x = 0
 
 /-- The integral closure `Ī` of an ideal, spanned by the elements integral over it; the body
-repeats IntegralClosureOfIdealsAndReductionsPartII's. -/
+repeats IntegralClosureOfIdealsAndReductions' (§1.1), as
+IntegralClosureOfIdealsAndReductionsPartII's does. -/
 def idealIntegralClosure (I : Ideal R) : Ideal R :=
   Ideal.span {x | IsIntegralOverIdeal I x}
 
