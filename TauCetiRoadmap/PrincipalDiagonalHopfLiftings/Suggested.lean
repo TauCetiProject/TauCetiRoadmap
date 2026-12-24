@@ -1,7 +1,9 @@
-/-!
-# Principal diagonal Hopf liftings
+import Mathlib
 
-These are suggested forms, not an exhaustive checklist. README.md is definitive.
+/-!
+# Principal diagonal Hopf liftings: target signatures
+
+The roadmap is `README.md`; this file is not the roadmap.
 
 The headline signatures need carriers constructed by the README and its suppliers:
 
@@ -24,6 +26,14 @@ The headline signatures need carriers constructed by the README and its supplier
   This needs the actual two Hopf algebras, their bicleft object, cotensor functors,
   finite comodule categories and the braided Yetter–Drinfeld/center comparison.
   The signature is omitted until these interfaces can be used together.
+
+The distinguished pre-Nichols algebra U⁺ and its map to B(V) are upstream
+construction targets of DiagonalNicholsAlgebrasAndPointedGeneration §2.2.
+README §§1.1–1.3 here compare the augmented pre-power quotient Bₗ with that
+supplier target before using the Cartan-power subalgebra. The order-two A₂
+Check in §1.1 tests the distinction with the minimal pre-power quotient in
+the free algebra. The pinned libraries support this word calculation. The
+comparison of braided Hopf quotients still needs the supplier's carriers.
 
 The normalized-parameter sanity Check is stated in the README. Its three
 consequences by unfolding are not headline theorem targets. No substitute carrier
