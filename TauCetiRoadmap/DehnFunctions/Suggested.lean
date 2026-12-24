@@ -83,7 +83,7 @@ identity. Meaningful when `α` is finite (§1.2). -/
 noncomputable def dehn (P : Group.Presentation G α) (n : ℕ) : ℕ :=
   (sSup (area P '' kerBall P n)).toNat
 
-/-- The Dehn function is the least isoperimetric function (§1.2). -/
+/-- The Dehn function is the least monotone isoperimetric function (§1.2). -/
 theorem dehn_le_iff [Finite α] (P : Group.Presentation G α) {n m : ℕ} :
     dehn P n ≤ m ↔ ∀ w ∈ kerBall P n, area P w ≤ m := by
   sorry
