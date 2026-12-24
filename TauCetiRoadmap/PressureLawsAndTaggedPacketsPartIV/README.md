@@ -233,12 +233,12 @@ This layer proves the corollaries of the prime number theorem on windows of log 
 (b) For all real x, y, Σ_(t+x < log p ≤ t+y) (log p)/p → max(0, y − x) as t → ∞.
 
 Route (T1).
-- (a) The sum is W(t + y) − W(t + x), and W(t + z)/e^t → e^z. For the prime take x < z < y: the sum over (t + x, t + z] tends to e^z − e^x > 0, so it is positive for large t.
+- (a) The sum is W(t + y) − W(t + x), and W(t + z)/e^t → e^z. The prime is Mathlib `Nat.eventually_exists_prime_mem_Ioc` (for ε > 0, every large X has a prime in (X, (1 + ε)·X]) at X = e^(t+x) and 0 < ε < e^(y−x) − 1.
 - (b) For y ≤ x the window is empty. For x < y cut it into n windows of logarithmic length δ = (y − x)/n; on the k-th, starting at t + x_k, 1/p lies between e^(−(t+x_k+δ)) and e^(−(t+x_k)), and by (a) the sum of log p there is e^(t+x_k)·(e^δ − 1)·(1 + o(1)). So every limit point lies between n·(1 − e^(−δ)) and n·(e^δ − 1), and both tend to y − x as n → ∞.
 
 Compared, not used: AnalyticNumberTheoryPartI §0.8 gives |Σ_(p≤X) (log p)/p − log X − E| < 1/(2 log X) for X ≥ 319, from which the window sum of (b) is (y − x) + O(1/t) for x < y, an explicit form of (b).
 
-*Needs:* Mathlib `Chebyshev.theta`, `Chebyshev.tendsto_theta_div_atTop`.
+*Needs:* Mathlib `Chebyshev.theta`, `Chebyshev.tendsto_theta_div_atTop`, `Nat.eventually_exists_prime_mem_Ioc`.
 
 Locators: OAI26lib AN/PNT.lean (W, Basic, Basic.tendsto_add_sum, Basic.prime), DT/InverseSum.lean (window, tendsto_window); proved in the collection's Lean development under the hypothesis PNT.Basic, which Mathlib discharges. ExplicitPrimeCounting Layer 7 states explicit forms of the second clause of (a).
 
@@ -549,7 +549,7 @@ The empty slope space; the interval [−1, 1] of mass 1/√2; the constant c_1 =
 
 ### Dependencies
 
-5.10 needs PressureLawsAndTaggedPackets §§1.1, 1.2 and 2.4, ArithmeticTensorProductFormula §1.1, ArithmeticTensorProductFormulaPartII §1.4, StandardDistributions §§10.4 and 11.1, and LowRankRandomizedAndTensorApproximation §§3.1 and 3.6; its clause (e) is the one that needs those sections. 5.11 needs 2.2, 2.3, 5.10, PressureLawsAndTaggedPackets §§1.1, 1.5, 2.1 and 2.4 and PressureLawsAndTaggedPacketsPartIII §4.9.
+5.10 needs PressureLawsAndTaggedPackets §§1.1, 1.2 and 2.4, ArithmeticTensorProductFormula §1.1, ArithmeticTensorProductFormulaPartII §1.4, StandardDistributions §§10.4 and 11.1, and LowRankRandomizedAndTensorApproximation §§3.1 and 3.6; its clause (e) is the one that needs ArithmeticTensorProductFormula §1.1 and LowRankRandomizedAndTensorApproximation §§3.1 and 3.6. 5.11 needs 2.2, 2.3, 5.10, PressureLawsAndTaggedPackets §§1.1, 1.5, 2.1 and 2.4 and PressureLawsAndTaggedPacketsPartIII §4.9.
 
 ## Downstream consumers
 
@@ -586,12 +586,14 @@ Boundaries:
 - The library's sector-type calculus on a kit (lean/OAI/NumberTheory/EllipticRank/ANG: sector types, splits of a sector by a face, sector projections) is not restated here, and neither are the coherent-category objects called Packets and Sector in lean/OAI/NumberTheory/BSD/RADCOM/C14, which are of another kind.
 - Decks and their entropy calculus belong to PressureLawsAndTaggedPacketsPartV, and gates, engines and packets to the parts from PressureLawsAndTaggedPacketsPartV to PressureLawsAndTaggedPacketsPartXII; this roadmap does not treat them.
 - The harvest (3.6) keeps K Galois, as the library does: its route colours places by Frobenius elements in Gal(K/ℚ).
+- The Downstream consumers and the Scope and ownership of PressureLawsAndTaggedPackets group the parts of the family under other names: there a PressureLawsAndTaggedPacketsPartII would prove the instances of the pressure laws, harvest, rebates and Gaussian coupons. In the family's numbering in twelve parts, which this roadmap follows, they are 2.12, 3.6, 3.7 and 4.9 here.
 
 ## Exact supplier contracts
 
 ### From Mathlib
 
 - `Chebyshev.theta`, `Chebyshev.tendsto_theta_div_atTop` (θ(x)/x → 1) (3.4, 3.5, 3.6).
+- `Nat.eventually_exists_prime_mem_Ioc` (for ε > 0, every large X has a prime in (X, (1 + ε)·X]): the second clause of 3.4(a), which 3.5(b) uses.
 - `Ultrafilter.of` (an ultrafilter finer than a proper filter), `zorn_le_nonempty₀` (Zorn's lemma), `Filter.atTop`, `limUnder` (2.2).
 - `ConvexOn`, `Multiset` (1.1).
 - `orderOf_dvd_card` (Lagrange's theorem) and `lebesgue_number_lemma_of_metric` (3.6).
