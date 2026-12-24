@@ -145,7 +145,7 @@ Prove:
 
 **Checks.**
 
-- In the Euclidean plane with `w = 0`, `x = (t, 0)`, `y = (t, t)`, `z = (0, t)`:
+- In the Euclidean plane with `w = 0`, `x = (t, 0)`, `y = (t, t)`, `z = (0, t)` and `t ≥ 0`:
   `(x | y)_w = (y | z)_w = t / √2` and `(x | z)_w = (1 - 1/√2) t`, so no `δ` works for all `t`.
 - For the cycle graph on `4 n` vertices and four equally spaced vertices `w, x, y, z` in cyclic
   order, `dist x z + dist w y = 4 n` and the other two sums are `2 n`. The inequality for trees
@@ -171,8 +171,8 @@ For a connected simple graph `Γ` on `V` define the pseudometric space `SimpleGr
   from `u'`;
 - the distance between a point `p` on an edge with endpoints `u, u'` and a point `q` on an edge
   with endpoints `v, v'` is the least of the four numbers `d(p, a) + Γ.dist a b + d(b, q)`, for
-  `a ∈ {u, u'}` and `b ∈ {v, v'}`, and, when `p` and `q` are on the same edge, of the difference
-  of their parameters.
+  `a ∈ {u, u'}` and `b ∈ {v, v'}`, and, when `p` and `q` are on the same edge, of `|s - s'|`, with
+  `s` and `s'` their parameters for one common orientation of that edge.
 
 Define the vertex map `SimpleGraph.Realization.vertex : V → Γ.Realization`. Prove:
 - this is a metric space, and `dist (vertex u) (vertex v) = Γ.dist u v`;
@@ -250,11 +250,12 @@ sense (`isGeodesicSpace_upperHalfPlane`) and is hyperbolic (`isHyperbolicWith_up
 `cosh (dist p q) = (|p.re - q.re| ^ 2 + p.im ^ 2 + q.im ^ 2) / (2 * p.im * q.im)`, which lies
 between `M p q ^ 2 / (2 * p.im * q.im)` and `3 * M p q ^ 2 / (2 * p.im * q.im)`; with
 `exp d / 2 ≤ cosh d ≤ exp d` this gives `D p q - log 2 ≤ dist p q ≤ D p q + log 3`. The function
-`M` satisfies `M p r ≤ 2 * max (M p q) (M q r)`, and any such function satisfies
-`M x w * M y z ≤ 4 * max (M x y * M z w) (M x z * M y w)`. Taking logarithms, the terms
-`log p.im` cancel between the two sides, and the distance form of
-CoarseGeometryOfGroupsDictionary §3.1 holds with `2 * δ = 2 * log 4 + 2 * log 3 + 2 * log 2`. The
-constant is not optimal.
+`M` is symmetric and positive, and `M p r ≤ 2 * max (M p q) (M q r)`. Any such function satisfies
+`M x w * M y z ≤ 4 * max (M x y * M z w) (M x z * M y w)`: exchanging `x` with `w` and `y` with `z`
+where necessary, let `M x y` be the least of the four factors on the right; then
+`M x w ≤ 2 * M y w` and `M y z ≤ 2 * M x z`. Taking logarithms, the terms `log p.im` cancel between
+the two sides, and the distance form of CoarseGeometryOfGroupsDictionary §3.1 holds with
+`2 * δ = 2 * log 4 + 2 * log 3 + 2 * log 2`. The constant is not optimal.
 
 *Needs:* CoarseGeometryOfGroupsDictionary §3.1; Mathlib `UpperHalfPlane.cosh_dist`, the metric on
 `UpperHalfPlane`; Tau Ceti `TauCeti.IsGeodesicSpace`.
@@ -283,14 +284,19 @@ such that in every geodesic space `X` with `δ`-slim triangles, for every `(c, b
 `Suggested.lean` restates the quasi-geodesics of CoarseGeometryOfGroupsDictionary §1.3 as
 `IsQuasiGeodesicWith`, with the constants written as in Conventions.
 
-*Proof sketch.* Replace `γ` by the chain of its values at the points `t + k`, a chain of at most
-`c * dist (γ t) (γ t') + c * b + 1` steps of length at most `c + b`. A point of the geodesic at
-distance `D` from a chain of `n` steps: halving the chain at most `log₂ n + 1` times and using
-slimness each time gives `D ≤ δ * (log₂ n + 1) + (c + b)`. Applied to the part of the chain that
-stays outside the `D`-neighbourhood of the point, whose number of steps is bounded linearly in
-`D` by the lower quasi-geodesic bound, this bounds `D`. The reverse inclusion follows by a
-connectedness argument along the geodesic. (clayMargalit17, Office Hour 9, §9.4;
-bridsonHaefliger99, Theorem III.H.1.7.)
+*Proof sketch.* Replace `γ` by the chain of its values at the points `t + k` and at `t'`, with
+steps of length at most `c + b`. By the lower quasi-geodesic bound, two members of the chain at
+distance `d` are at most `c * d + c * b + 1` steps apart. If two members are at most `n` steps
+apart, `n ≥ 1`, then halving the chain between them at most `log₂ n + 1` times and using slimness
+each time puts every point of a geodesic between them within `δ * (log₂ n + 1) + (c + b)` of the
+chain. Let `D` be the greatest distance from a point of `σ` to the chain, attained at `p`, and
+suppose `D > 2 * δ`. On each side of `p` take the point of `σ` at distance `2 * D` from `p`, or the
+endpoint of `σ` if that is nearer, and join it by a geodesic to a nearest member of the chain. These
+two geodesics stay at distance at least `D` from `p`, and the two members are at distance at most
+`6 * D`, so at most `n = 6 * c * D + c * b + 1` steps apart. By §2.2 for quadrilaterals, `p` is
+within `2 * δ` of a geodesic between the two members. Hence `D ≤ δ * (log₂ n + 3) + (c + b)`, which
+bounds `D`. The reverse inclusion follows by a connectedness argument along the geodesic.
+(clayMargalit17, Office Hour 9, §9.4; bridsonHaefliger99, Theorem III.H.1.7.)
 
 *Needs:* §2.2; CoarseGeometryOfGroupsDictionary §1.3; Mathlib `Metric.hausdorffDist`.
 
@@ -451,7 +457,7 @@ For `k : ℝ` and `c : ℝ → X` define `Metric.IsLocalGeodesic k c a b`: for a
 `δ`-slim triangles and for `k > 8 * δ`:
 - the image of a `k`-local geodesic on `[a, b]` lies in the `2 * δ`-neighbourhood of the side of
   every geodesic segment from `c a` to `c b` (`IsLocalGeodesic.exists_dist_le`);
-- a `k`-local geodesic on `[a, b]` with `c a = c b` has `a = b`
+- a `k`-local geodesic on `[a, b]` with `a ≤ b` and `c a = c b` has `a = b`
   (`IsLocalGeodesic.eq_of_apply_eq`).
 
 (bridsonHaefliger99, Theorem III.H.1.13.)
@@ -488,8 +494,8 @@ realization is `(δ + 3)`-hyperbolic by §§1.1 and 3.2, so its triangles are `3
 
 - For a free group and its basis, `k = 2` works: the words all of whose subwords of length `2`
   are geodesic are the reduced words.
-- For `ℤ²` with its standard family no `k` works: the word `aᵏ bᵏ a⁻ᵏ b⁻ᵏ` has product `1` and all
-  its subwords of length at most `k` are geodesic.
+- For `ℤ²` with its standard family no `k` works: with `m = max 1 k`, the word `aᵐ bᵐ a⁻ᵐ b⁻ᵐ` is
+  nonempty, has product `1`, and all its subwords of length at most `k` are geodesic.
 
 ### 5.3 Dehn presentations
 
@@ -573,14 +579,19 @@ Let `G` be a hyperbolic group and `g : G` of infinite order. Prove:
 - an abelian subgroup of `G` containing an element of infinite order has an infinite cyclic
   subgroup of finite index (Mathlib `Group.IsVirtuallyCyclic`).
 
-*Proof sketch.* The powers of `g` form a quasi-geodesic `γ` by §6.1. If `h` commutes with `g`,
-then `h • γ` is a quasi-geodesic at bounded distance from `γ`, so by §3.1, applied in the
-realization of the Cayley graph (§2.1), which has slim triangles by §§1.1, 3.2 and 2.2, `h` is
-within a distance `R` of `⟨g⟩` that does not depend on `h`. The ball of radius `R` is finite, so
-`⟨g⟩` has finite index in the centralizer. A subgroup `ℤ²` would lie in the centralizer of each
-of its nontrivial elements.
+*Proof sketch.* Work in the realization of the Cayley graph (§2.1), which has `δ`-slim triangles
+for some `δ` by §§1.1, 3.2 and 2.2; let `|x|` be the word length of `x`. By §6.1 and
+CoarseGeometryOfGroupsDictionary §1.3, `γ s = g ^ ⌊s⌋` is a quasi-geodesic on every `[-N, N]`, with
+constants independent of `N`. By §3.1 there is `R`, independent of `N`, such that `γ` and a geodesic
+`σ` between its endpoints are each within `R` of the other. If `h` commutes with `g`, the same holds
+for `h • γ` and `h • σ`, and the endpoints of `h • γ` are at distance `|h|` from those of `γ`. By
+§6.1 choose `N : ℕ` with `|g ^ N| > |h| + R + 2 * δ`. A point `q` of `h • σ` within `R` of `h` is
+then farther than `2 * δ` from the geodesics joining corresponding endpoints. So `q` is within
+`2 * δ` of `σ`, by §2.2 for quadrilaterals, and `h` is within `2 * R + 2 * δ` of `⟨g⟩`. This bound
+does not depend on `h` and balls in `G` are finite, so `⟨g⟩` has finite index in the centralizer. A
+subgroup `ℤ²` would lie in the centralizer of each of its nontrivial elements.
 
-*Needs:* §§1.1, 2.1, 2.2, 3.1, 3.2, 6.1; CoarseGeometryOfGroupsDictionary §1.4; Mathlib
+*Needs:* §§1.1, 2.1, 2.2, 3.1, 3.2, 6.1; CoarseGeometryOfGroupsDictionary §§1.3, 1.4; Mathlib
 `Subgroup.centralizer`, `Subgroup.zpowers`, `Group.IsVirtuallyCyclic`.
 
 **Checks.**
@@ -592,7 +603,7 @@ of its nontrivial elements.
 
 ### Dependencies
 
-Layers 1–5; CoarseGeometryOfGroupsDictionary §§1.2, 1.4.
+Layers 1–5; CoarseGeometryOfGroupsDictionary §§1.2, 1.3, 1.4.
 
 ## Downstream consumers
 
@@ -692,7 +703,7 @@ Layers 1–5; CoarseGeometryOfGroupsDictionary §§1.2, 1.4.
 
 - §1.2: `(L, C)`-quasi-isometric embeddings and quasi-isometries, dense image, and the
   translation between the two forms of a quasi-isometry.
-- §1.3: quasi-geodesics.
+- §1.3: quasi-geodesics, and the piecewise constant extension of a discrete one.
 - §1.4: the word metric on a type synonym of the group; the Cayley-graph distance
   (`dist_cayleySimpleGraph` there); the change of generators; quasi-isometry of finitely
   generated groups, which does not depend on the finite families.
