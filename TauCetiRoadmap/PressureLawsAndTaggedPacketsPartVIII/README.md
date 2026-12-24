@@ -197,7 +197,7 @@ Route.
 
 *Needs:* 1.1, 1.2, 2.3; PressureLawsAndTaggedPacketsPartV §§2.3 and 2.4; PressureLawsAndTaggedPacketsPartVI §§1.4, 3.9 and 3.13; Mathlib `Fintype.sum_prod_type`.
 
-Locators: OAI26lib Gate/Separation.lean (FenceIndex, FineIndex, RowIndex, fence_size, row_size, Stencil, Row, Stencil.Near, Row.Spec, Row.Fence, Row.Sound, Total, Total.trans, shelf, shelf_bound, orient, above_shelf, fence, clip, clip_third, clip_separated, total_cube, refine_row, separate). The manuscript uses two axes for each slot: on the first it gives the other two slots slopes of strictly opposite signs, records their octaves and puts the slot itself in a unit bin, and on the second it gives the slot a strictly negative slope (OAI26RHE, the paragraph "Three slots", pp. 252–253); the library's rows work on one axis instead, Spec putting the label of the third slot at least γ below the mean of the labels of the other two weighted by (a, b) when a + b > 0.
+Locators: OAI26lib Gate/Separation.lean (FenceIndex, FineIndex, RowIndex, fence_size, row_size, Stencil, Row, Stencil.Near, Row.Spec, Row.Fence, Row.Sound, Total, Total.trans, shelf, shelf_bound, orient, above_shelf, fence, clip, clip_third, clip_separated, total_cube, refine_row, separate). In the manuscript each slot is isolated from the other two on a pair of axes reserved for it, by sorting slopes according to their sign and binning them by size (OAI26RHE, the paragraph "Three slots", pp. 252–253); the library's rows work on one axis instead, Spec putting the label of the third slot at least γ below the mean of the labels of the other two weighted by (a, b) when a + b > 0.
 
 *Status:* (a) definitions, and the composition of Total T1; (b) T1.
 
