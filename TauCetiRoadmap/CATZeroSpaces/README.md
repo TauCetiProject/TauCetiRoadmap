@@ -646,6 +646,8 @@ Route.
 
 5.1 needs 1.3. 5.2 needs 1.3, 2.1, 3.1 and 3.3.
 
+5.3 needs only Tau Ceti and Mathlib.
+
 ## Layer 6: examples
 
 ### 6.1 Products and convex subsets
@@ -801,8 +803,9 @@ every `X_i` is one, and CAT(0) when every `X_i` is. If in each `X_i` any two poi
 image of a distance-preserving map of a real inner product space sending `0` to `o_i`, the same
 holds in `X` with base point `(o_i)`. In Lean the base points are the zeros of `Zero` instances,
 `X` is `WithLp 2 (Π₀ i, X i)` (Mathlib `DFinsupp`) and its pseudometric structure is asserted to
-exist; for copies of one space `Y`, `X` is Mathlib's `ℓ²` space `WithLp 2 (I →₀ Y)`, with the
-distance of `Finsupp.dist_def`. (Proved here.)
+exist; for copies of one space `Y`, `X` is Mathlib's `ℓ²` space
+`WithLp ((2 : ℝ≥0) : ℝ≥0∞) (I →₀ Y)`, with the distance of `Finsupp.dist_def`, given an instance
+`Fact (1 ≤ (2 : ℝ≥0))`, which the pinned Mathlib does not declare. (Proved here.)
 
 Route.
 
@@ -840,6 +843,8 @@ Route.
 
 6.1 and 6.2 need only Tau Ceti and Mathlib; 6.3 needs OperatorMonotoneFunctionsAndMatrixMeans
 Layers 5 to 7.
+6.5 needs 6.1; 6.4 needs the remark on the four-point condition in the Examples of Layer 1 and
+ContinuumRandomTrees §§1.1 and 1.3.
 
 ## Scope and ownership
 
@@ -905,12 +910,18 @@ libraries.
 - `Real.iSup_of_isEmpty`, `Real.iSup_of_not_bddAbove`, `Bornology.IsBounded`; used in 4.1.
 - `IsIsometricSMul`, `isometry_smul`; used in 4.2.
 - `Continuous.exists_forall_le`; used in 5.2.
+- `Mathlib/Topology/Order/IntermediateValue.lean`: `intermediate_value_Icc`, along
+  `AffineMap.lineMap`; used in 5.3.
 - `Mathlib/Analysis/Normed/Lp/ProdLp.lean`: `WithLp`, `WithLp.prod_dist_eq_add`; used in 6.1.
 - `Mathlib/Analysis/InnerProductSpace/OfNorm.lean`: `InnerProductSpaceable`,
   `InnerProductSpace.ofNorm`; used in 6.2.
 - `Matrix.PosDef`, `Matrix.PosDef.conjTranspose_mul_mul_same` (congruence by a matrix with
   injective `mulVec`), `cfc_isStrictlyPositive_iff`, `Matrix.isStrictlyPositive_iff_posDef`;
   used in 6.3.
+- `lp` (`Mathlib/Analysis/Normed/Lp/lpSpace.lean`), `Metric.gromovProduct`
+  (`Mathlib/Topology/MetricSpace/GromovProduct.lean`) and `Isometry`; used in 6.4.
+- `DFinsupp`; `Mathlib/Analysis/Normed/Lp/PiLp.lean`: `PiLp`, `PiLp.dist_eq_sum`;
+  `Mathlib/Analysis/Normed/Lp/Finsupp.lean`: `Finsupp.dist_def`; used in 6.5.
 - `Affine.Simplex.circumcenter`, compared in 4.1.
 
 ### From Tau Ceti
@@ -961,6 +972,11 @@ libraries.
 - 7.4 `TauCetiRoadmap.OperatorMonotoneFunctionsAndMatrixMeans.exists_tendsto_riemDist_of_cauchy`
   (completeness).
 - All five are used in 6.3.
+
+### From TauCetiRoadmap.ContinuumRandomTrees
+
+- 1.1 (real trees) and 1.3 (a nonempty geodesic space is a real tree if and only if it satisfies
+  the four-point condition): 6.4 uses them to identify the wedge of rays as a complete real tree.
 
 ## References
 

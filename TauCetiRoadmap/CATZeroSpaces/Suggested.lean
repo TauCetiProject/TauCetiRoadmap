@@ -285,8 +285,9 @@ theorem TauCetiRoadmap.CATZeroSpaces.wedgeOfRays_properties {ρ : Type*} [Decida
 /-- 6.5 Finite-support `ℓ²` products: for pointed pseudometric spaces `(X i, 0)`, the finitely
 supported families `Π₀ i, X i` carry a pseudometric with `d(x, y)² = Σ_i d(x i, y i)²`; it is a
 metric when every `X i` is a metric space, CAT(0) when every `X i` is, and has Euclidean charts
-through `0` when every `X i` has them. For copies of one space it is Mathlib's `ℓ²` metric on
-`WithLp 2 (I →₀ Y)`. -/
+through `0` when every `X i` has them. For copies of one space `Y` it is Mathlib's `ℓ²` metric on
+`WithLp ((2 : ℝ≥0) : ℝ≥0∞) (I →₀ Y)`, given an instance `Fact (1 ≤ (2 : ℝ≥0))`, which the pinned
+Mathlib does not declare. -/
 theorem TauCetiRoadmap.CATZeroSpaces.exists_pseudoMetricSpace_withLp_dfinsupp {I : Type*}
     (X : I → Type*) [∀ i, PseudoMetricSpace (X i)] [∀ i, Zero (X i)] :
     ∃ m : PseudoMetricSpace (WithLp 2 (Π₀ i, X i)),
