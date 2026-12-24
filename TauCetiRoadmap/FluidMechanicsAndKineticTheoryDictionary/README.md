@@ -1238,8 +1238,8 @@ which for `φ ∈ W^(2,∞)` converges absolutely when `Λ(|v − v_*|) < ∞` a
   ω-representation, the σ-kernel is `B(r, cos θ) = r sin(θ/2)^(3−d)/2^(d−1)` (`r/4` in `d = 3`), by the change
   of variables `ω ↦ σ = k̂ − 2⟨k̂, ω⟩ω` on the hemisphere `⟨v − w, ω⟩ < 0`, whose Jacobian is
   `dσ = 2^(d−1) cos^(d−2)α dω` with `cos α = sin(θ/2)`; with it Q is HardSphereDynamicsAndKineticLimits §10.2's `Q(g, g)`. For
-  `v = (0.3, −0.2, 0.5)`, `v_* = (−0.4, 0.6, 0.1)` and `φ(v′) = e^(−|v′ − (0.2, 0.1, −0.3)|²)`, both integrals are
-  `≈ 1.83743`. ISV26's `α(r) = r`, `b = sin(θ/2)^(−(d−3))` is the constant multiple `2^(d−2)` of it.
+  `v = (0.3, −0.2, 0.5)`, `v_* = (−0.4, 0.6, 0.1)` and `φ(v′) = e^(−|v′ − (0.2, 0.1, −0.3)|²)`, the integrals of
+  the two kernels against `φ(v′)`, over σ and over ω, are both `≈ 1.83743`. ISV26's `α(r) = r`, `b = sin(θ/2)^(−(d−3))` is the constant multiple `2^(d−2)` of it.
 - `v = (1, 0)`, `v_* = (−1, 0)`, `σ = (cos θ, ±sin θ)` and `φ(v) = v₁v₂`: `v′ = σ` and
   `φ(v′) − φ(v) = ±cos θ sin θ`, of order θ, but the two values on the level set cancel. In the subtracted
   form the bracket is `±cos θ sin θ ∓ sin θ = ±sin θ (cos θ − 1)`, of order θ³, and with `|∇φ(v)| = 1`,
@@ -1386,7 +1386,7 @@ with no transport term in the space-homogeneous case. Its adjoint on test functi
     L_t^* ψ = v·∇_x ψ + ∫ f_t(x, v_*) Δψ dμ_v(v_*, σ),
 
 with Δψ the collision increment and `dμ_v` the collision measure (§6.1; for hard spheres
-HardSphereDynamicsAndKineticLimits §10.6) (BGSS23 (1.3.4), p. 6, and (6.1.3), p. 58).
+HardSphereDynamicsAndKineticLimits §10.6) (BGSS23 (1.2.2), p. 4, (1.3.4), p. 6, and (6.1.3), p. 58).
 
 **Checks.**
 
@@ -1781,35 +1781,35 @@ Locators, page numbers included, are to the arXiv versions named, except in Arno
 cited by the pages of the journals, and OttoSeis2011, which is cited by section and equation.
 
 - [GS24] T. Gallay, V. Šverák, *Vanishing viscosity limit for axisymmetric vortex rings*, Invent. Math. 237
-  (2024); arXiv:2301.01092. Locators to the arXiv version.
+  (2024); arXiv:2301.01092v3. Locators to the arXiv version.
 - [CCSV26] J. Chen, G. Cialdea, S. Shkoller, V. Vicol, *Vorticity blowup in 2D compressible Euler equations*,
-  Duke Math. J. 175 (2026); arXiv:2407.06455.
+  Duke Math. J. 175 (2026); arXiv:2407.06455v1.
 - [HHM25] Z. Hassainia, T. Hmidi, N. Masmoudi, *Rigorous derivation of the leapfrogging motion for planar Euler
-  equations*, Invent. Math. 242 (2025); arXiv:2311.15765.
+  equations*, Invent. Math. 242 (2025); arXiv:2311.15765v2.
 - [EHSX26] T. M. Elgindi, Y. Huang, A. R. Said, C. Xie, *A classification theorem for steady Euler flows*, Duke
-  Math. J. 175 (2026); arXiv:2408.14662.
+  Math. J. 175 (2026); arXiv:2408.14662v2.
 - [LLZ26] S. Liao, Z. Lin, H. Zhu, *On the stability and instability of Kelvin–Stuart cat's-eye flows*, Invent.
-  Math. 245 (2026); arXiv:2304.00264.
+  Math. 245 (2026); arXiv:2304.00264v4.
 - [EFRS25] A. Enciso, A. J. Fernández, D. Ruiz, P. Sicbaldi, *A Schiffer-type problem for annuli with
-  applications to stationary planar Euler flows*, Duke Math. J. 174 (2025); arXiv:2309.07977.
+  applications to stationary planar Euler flows*, Duke Math. J. 174 (2025); arXiv:2309.07977v2.
 - [MZ24] N. Masmoudi, W. Zhao, *Nonlinear inviscid damping for a class of monotone shear flows in a finite
-  channel*, Ann. of Math. 199 (2024); arXiv:2001.08564.
+  channel*, Ann. of Math. 199 (2024); arXiv:2001.08564v1.
 - [CR26] W. Cooperman, K. Rowan, *Exponential scalar mixing for the 2D Navier–Stokes equations with degenerate
-  stochastic forcing*, Invent. Math. 243 (2026); arXiv:2408.02459.
+  stochastic forcing*, Invent. Math. 243 (2026); arXiv:2408.02459v1.
 - [JS24] C. J. P. Johansson, M. Sorella, *Anomalous dissipation via spontaneous stochasticity with a
-  two-dimensional autonomous velocity field*; arXiv:2409.03599.
+  two-dimensional autonomous velocity field*; arXiv:2409.03599v2.
 - [OttoSeis2011] F. Otto, C. Seis, *Rayleigh–Bénard convection: improved bounds on the Nusselt number*, J. Math.
   Phys. 52 (2011).
 - [CM25] S. Chanillo, A. Malchiodi, *Sharp bounds on the Nusselt number in Rayleigh–Bénard convection and a
-  bilinear estimate by Coifman–Meyer*, Invent. Math. 240 (2025); arXiv:2001.01662.
+  bilinear estimate by Coifman–Meyer*, Invent. Math. 240 (2025); arXiv:2001.01662v4.
 - [Arnold1966] V. Arnold, *Sur la géométrie différentielle des groupes de Lie de dimension infinie et ses
   applications à l'hydrodynamique des fluides parfaits*, Ann. Inst. Fourier 16 (1966).
 - [ISV26] C. Imbert, L. Silvestre, C. Villani, *On the monotonicity of the Fisher information for the Boltzmann
-  equation*, Invent. Math. 243 (2026); arXiv:2409.01183.
-- [Villani25] C. Villani, *Fisher information in kinetic theory*, lecture notes (2025); arXiv:2501.00925.
+  equation*, Invent. Math. 243 (2026); arXiv:2409.01183v1.
+- [Villani25] C. Villani, *Fisher information in kinetic theory*, lecture notes (2025); arXiv:2501.00925v5.
 - [BGSS23] T. Bodineau, I. Gallagher, L. Saint-Raymond, S. Simonella, *Statistical dynamics of a hard sphere gas:
-  fluctuating Boltzmann equation and large deviations*, Ann. of Math. 198 (2023); arXiv:2008.10403.
+  fluctuating Boltzmann equation and large deviations*, Ann. of Math. 198 (2023); arXiv:2008.10403v2.
 - [GuillenSilvestre2025] N. Guillen, L. Silvestre, *The Landau equation does not blow up*, Acta Math. 234
-  (2025); arXiv:2311.09420.
+  (2025); arXiv:2311.09420v2.
 - [MW99] S. Mischler, B. Wennberg, *On the spatially homogeneous Boltzmann equation*, Ann. Inst. H. Poincaré
   Anal. Non Linéaire 16 (1999), 467–501.
