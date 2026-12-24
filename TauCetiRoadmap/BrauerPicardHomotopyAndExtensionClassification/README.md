@@ -8,10 +8,12 @@ Whitehead quadratic operation with central self-braiding. For a finite
 group, classify extensions with a chosen neutral-component equivalence
 by based homotopy classes of maps from its classifying space. Prove that
 the skeletal lifting obstructions are the existing algebraic O₃ and O₄
-classes; that, for a fixed homomorphism c, the skeletal product choices
-form the existing H²(G,Inv(Z(C))) torsor; and that, for fixed c, product
-system and lower lift, the skeletal associator choices form the existing
-H³(G,kˣ) torsor. Construct the parallel Picard classification of
+classes. For fixed c, admissible products modulo fixed-component gauge
+form an H²(G,Inv(Z(C))) torsor when O₃(c)=1 and are empty otherwise.
+For fixed c, admissible product system M and identified lower lift,
+coherent associators modulo fixed-product gauge form an H³(G,kˣ)
+torsor when O₄(c,M)=1 and are empty otherwise. Construct the parallel
+Picard classification of
 faithful braided crossed extensions and the two-type classification of
 tensor actions.
 
@@ -201,7 +203,7 @@ BOut₂(C) has π₁=Out(C), π₂=Inv(Z(C)), π₃=kˣ and no higher groups;
 BEq₁(C) has π₁=Eq(C), π₂=Aut⊗(Id_C) and no groups in degrees ≥3;
 BEqBr₁(B) has π₁=EqBr(B), π₂=Aut⊗(Id_B) and no groups in degrees ≥3.
 Record their coefficient actions and the actual maps between these
-spaces. Source: ENO Propositions 7.2–7.5 (p. 35); Proposition 7.2(iv)'s printed
+spaces. Source: ENO Propositions 7.2–7.5 (pp. 35–36); Proposition 7.2(iv)'s printed
 Pic label is interpreted as the Out space of its hypothesis, and
 Corollary 7.9(i)'s Eq(B) as Eq(C). These are explicit source typos, not
 new mathematical hypotheses.
@@ -252,12 +254,20 @@ For a fixed c compare the boundary class of each 3-simplex of BG with
 the central autoequivalence defect of the two product functors.
 Prove equality of the normalized cocycles, not just equivalence of their
 vanishing predicates. Modification by a 2-cochain χ changes the defect
-by +dχ under the additive local-system convention; prove that this
-matches the algebraic formula through the stated class/action adapter.
-Identify pullback c*κ₃ with O₃(c), and the permitted systems of products,
-modulo their specified equivalences, with the H²(G,π₂) torsor.
-A zero cohomology class allows modification of a 2-skeleton; it does
-not claim the originally fixed product system already admits α.
+by +dχ under the additive local-system convention. For the
+orientation of ENO §8.4, postcomposing the products by a central
+2-cochain L changes the algebraic defect by (dL)⁻¹. In the additive
+comparison use χ=−L for that change of products. Prove the comparison
+using the same boundary orientation and the action adapter of §1.2.
+Identify the pullback along Bc of κ₃ with O₃(c). With c and the
+components fixed, admissible product systems modulo fixed-component
+gauge form an H²(G,π₂) torsor when O₃(c)=1 and are empty otherwise.
+Here π₂=Inv(Z(C)) has the action pulled back along c from §1.2.
+Differences of admissible products are normalized 2-cocycles, and
+fixed-component gauge changes a difference by a 2-coboundary.
+Vanishing allows the 2-skeleton to be modified to admit associativity
+isomorphisms. A given 2-skeleton admits them when its obstruction
+cochain is already trivial.
 Source: ENO §7.5 (pp. 38–39) with Theorems 8.4 and 8.5 (pp. 45–46).
 
 *Needs:* §§1.2, 2.1–2.2;
@@ -272,16 +282,19 @@ For a chosen admissible product system M, compare the oriented boundary
 of each 4-simplex with the scalar pentagon defect. Identify pullback
 of κ₄ along the chosen lower lift with O₄(c,M). Modification of α by
 a normalized 3-cochain θ changes the multiplicative defect by dθ.
-Prove the H³(G,kˣ) torsor comparison with c, the product system M, the
-lower lift and its identifications fixed, matching the fixed-product
-gauge relation of FusionExtensionsAndBrauerPicard §3.2. No torsor
-statement is made for the fibre of §2.2's bijection over a fixed class
-of (c,M). Give explicit equivalence/change-of-data maps
-rather than choosing a distinguished point in a torsor. Compare the
+With c, M and the identified lower lift fixed, prove that coherent
+associators modulo the fixed-product gauge of
+FusionExtensionsAndBrauerPicard §3.2 form an H³(G,kˣ) torsor when
+O₄(c,M)=1 and are empty otherwise. The scalar action is trivial,
+and the torsor action is multiplication by a normalized 3-cocycle,
+with coboundaries giving gauge. The comparison fixes the lower data,
+including the choices of identification. Give explicit
+equivalence/change-of-data maps. Compare the
 quadratic change of O₄ under H²(G,π₂) with the Pontryagin–Whitehead
 operation and central braiding; its polarization is the Whitehead
-bracket paired with cup product. Source: ENO Sections 7.5, 8.5–8.7,
-Proposition 8.15. Prove the full commuting diagram with the algebraic
+bracket paired with cup product. Source: ENO §§7.5, 8.5–8.7,
+Theorem 8.9 (p. 48) and Proposition 8.15. Prove the full commuting
+diagram with the algebraic
 classification, including coefficients, sign conventions and twists.
 
 *Needs:* §§1.2–1.3, 2.3;
@@ -292,43 +305,84 @@ TauCetiRoadmap.CohomologyOfGroups §§4.1–4.4, 6.1.
 
 ### 2.5 Change of marking and free homotopy
 
-FusionExtensionsAndBrauerPicard §3.2 describes how neutral tensor
-autoequivalences of C act on marked extensions when the marking i is
-changed. Identify that action, under §2.2's bijection, with the action
-on based maps through the map Eq₁(C)→Out₂(C)⊂BrPic₂(C) of §0.3,
-including its higher coherence. Prove that forgetting the marking gives
-exactly its orbit set. Separately prove the general based-to-free
-homotopy orbit formula using the full π₁=BrPic(C) action. Describe this
-latter relation on extension data as Morita conjugation of components.
-Do not identify the two quotients unless their acting images and actions
-have been proved equal in the particular example. These statements are
-this roadmap's, derived from the cited sections; ENO §7.4 writes
-homotopy classes without distinguishing them.
+For a CW complex X with a distinguished 0-cell x₀ and path-connected
+Y with basepoint y, define the basepoint-track action of π₁(Y,y) on
+[X,Y]_* here. For a loop γ at y and a based map f, extend f on
+X×{0} and γ on {x₀}×I to a homotopy H:X×I→Y using the homotopy
+extension property. Set [γ]·[f]=[H(−,1)]. Use relative homotopy
+extension over the square of homotopy parameters to show that a
+based homotopy of starting maps or an endpoint-fixed homotopy of
+tracks induces a based homotopy of the endpoints. Prescribe the two
+chosen extensions on the side edges, the starting homotopy on the
+bottom edge and the family of tracks on {x₀}×I², then extend to
+X×I² by homotopy extension: a homeomorphism of the square takes
+its bottom edge onto the union of its bottom and side edges. This
+also proves independence of the chosen extension. Use the native multiplication convention p * q = q.trans p, so
+concatenating extensions gives a left action. When X is a based
+sphere, its definition agrees with `TauCeti.homotopyGroupMulAction`
+by the pinned sphere transport correspondence.
 
-*Needs:* §§0.3, 2.2; TauCetiRoadmap.FusionExtensionsAndBrauerPicard
-§3.2; TauCetiRoadmap.HigherGroupoidClassifyingSpaces §§1.4, 2.1; Tau
-Ceti basepoint transport and `TauCeti.homotopyGroupMulAction`.
+Prove that forgetting the basepoint induces a bijection from the
+orbit set to [X,Y]. Every map can be moved to a based map by extending
+a path from its value at x₀ to y. A free homotopy between based maps
+has a loop as its track at x₀, and conversely an extension of a loop
+gives such a homotopy. Apply this to X=BG and Y=BBrPic₂(C). For an
+invertible bimodule L representing a loop under the ordered-edge
+adapter of §1.1, the track square on each edge gives
+c′(g)=[L] c(g) [L]⁻¹ in the native group convention.
+On coherent data use M′_g=L⊠_C M_g⊠_C L⁻¹. Transport m_g,h using
+the contraction L⁻¹⊠_C L≃C between the two factors, and transport
+α by the same conjugation using the balanced associators and unitors.
+Compare this conjugated data with the endpoint of transport by using
+the coherent equivalences L⊠_C M_g≃M′_g⊠_C L on the edges of the
+homotopy. Verify their compatibility on products and associators.
+Show that the centre transport along L intertwines the two actions
+on Inv(Z(C)) pulled back along c and c′, and that scalar transport
+is the identity.
+
+Compare change of marking from FusionExtensionsAndBrauerPicard §3.2,
+with the labels of G fixed, with restriction of this action along
+Eq(C)→Out(C)⊂BrPic(C) from §0.3. Use i↦i∘F⁻¹ for the left action of
+a tensor autoequivalence F. For L the regular bimodule with right
+action twisted by F, L⊠_C M_g⊠_C L⁻¹ is M_g with both C-actions
+precomposed by F⁻¹, as prescribed by this change of marking.
+Verify compatibility on the full coherent data and identify
+extensions with the marking forgotten with the orbits of the image of
+Eq(C). The full BrPic(C) orbit set classifies the free homotopy
+classes and uses Morita conjugation. The two formulas are the
+roadmap's marked and free refinements of ENO §7.4 (Theorem 7.7, p. 37).
+The homotopy extension input is Hatcher, *Algebraic Topology*,
+Proposition 0.16 (p. 15).
+
+*Needs:* §§0.3, 1.1–1.2, 2.1–2.2; TauCetiRoadmap.AlgebraicTopology §4.5;
+TauCetiRoadmap.FusionExtensionsAndBrauerPicard §§1.1, 3.2;
+TauCetiRoadmap.HigherGroupoidClassifyingSpaces §2.1.
 
 **Checks.** For G=1 the marked-extension set is a singleton. Relabeling
-G is not an allowed equivalence. A family of conjugate c maps need
-not become equal in the marked classification; free homotopy forgets
-that distinction through a separately specified action.
+G is not an allowed equivalence. For X=Y=BS₃, the identity and its
+conjugate by a noncentral element induce different homomorphisms on
+π₁ and represent distinct based classes in the same orbit. The
+induced homomorphism checks the direction of transport by choosing
+a 3-cycle and a transposition it moves.
 
 ## Layer 3: actions, crossed extensions and concrete comparisons
 
 ### 3.1 Tensor and braided actions
 
 Construct the normalized correspondence of action functors F_g,
-η_g,h:F_gF_h≅F_gh and their unit/pentagon equations with based
+η_g,h:F_gF_h≅F_gh and their unit and associativity (2-cocycle) equations with based
 maps BG→BEq₁(C), or BG→BEqBr₁(B) in the braided case. Identify
 fixed-category action isomorphisms, preserving the identity underlying
-category functor, with based homotopies. Prove the obstruction in
-H³(G,Aut⊗(Id)) and its H² torsor for fixed homomorphism into Eq/EqBr.
+category functor, with based homotopies. For a fixed homomorphism
+c into Eq or EqBr, use the action on Aut⊗(Id) induced by c. Prove
+that the classes form an H²(G,Aut⊗(Id)) torsor when the obstruction
+O₃(c)∈H³(G,Aut⊗(Id)) vanishes and are empty otherwise. Apply the
+basepoint-track action of §2.5 to the corresponding action 2-type.
 Conjugating by an arbitrary tensor autoequivalence is a separate
 quotient, matching free homotopy. Source: ENO Proposition 7.8 and
 Corollary 7.9 (p. 39), with precisely these equivalence conventions.
 
-*Needs:* §§0.3, 1.4; TauCetiRoadmap.HigherGroupoidClassifyingSpaces
+*Needs:* §§0.3, 1.4, 2.5; TauCetiRoadmap.HigherGroupoidClassifyingSpaces
 §§2.1–2.2; TauCetiRoadmap.TensorGroupActionsAndEquivariantization
 §§0.1–0.2; TauCetiRoadmap.CohomologyOfGroups §6.1.
 
@@ -424,9 +478,10 @@ nonsemisimple tensor-category classification is included.
 Sections 0.1–0.3 provide invertibility, the Brauer–Picard and Picard
 categorical 2-groups, regular-bimodule endomorphisms and the Picard
 comparison; 1.1–1.2 provide centre transport and pointed metric
-coordinates; 2.1–2.2 and 3.1–3.3 provide the normalized O₃/O₄, H²/H³
-torsors, extension assembly and extraction, change of marking and
-quadratic change of O₄; 4.1–4.2 provide the braided G-crossed
+coordinates; 2.1–2.2 and 3.1–3.3 provide the normalized O₃/O₄, the
+fixed-component H² torsor when O₃(c)=1 and the fixed-product H³
+torsor when O₃(c)=O₄(c,M)=1, extension assembly and extraction,
+change of marking and quadratic change of O₄; 4.1–4.2 provide the braided G-crossed
 classification with its crossed braiding and quasi-trivial examples. Retain its conjugation and balanced-product
 conventions when proving literal cochain equality.
 
@@ -442,7 +497,8 @@ and the actual centre equivalence.
 Layer 0 supplies coherent monoidal bigroupoids and unitary representations;
 1.1–1.4 supply geometric nerves, Kan fillers, realized π₁–π₃, actions
 and truncations; 2.1–2.3 supply based mapping, finite Postnikov and
-Whitehead comparisons. None is assumed implemented by an ordinary
+Whitehead comparisons. Section 2.5 of this roadmap supplies the action
+on based map classes. None is assumed implemented by an ordinary
 classifying group or a cohomology-valued record.
 
 ### From the other native suppliers
@@ -455,7 +511,8 @@ and 2.1 the quadratic form q(a)=c(a,a) of a pointed braided category
 with q(−a)=q(a) and its polarization c(a,b)c(b,a).
 TensorGroupActionsAndEquivariantization 0.1–0.2 supplies actual tensor
 actions and 3.1 braided G-crossed categories with their crossed
-hexagons. AlgebraicTopology 8.9 supplies twisted
+hexagons. AlgebraicTopology 4.5 supplies homotopy extension for
+the basepoint pair in §2.5 and 8.9 supplies twisted
 obstruction/difference cochains with fixed-skeleton and modified-skeleton
 criteria distinguished; no duplicate untwisted substitute is introduced.
 
@@ -469,7 +526,8 @@ multiplicative 3-cocycles and the cocycle property of coboundaries;
 `TauCeti.GradedObject.TwistingCocycle.nonempty_gauge_iff_isMulCoboundary₃`
 supply the twisted associator of Vec_G^ω and its gauge criterion.
 `TauCeti.homotopyGroupMulAction` and basepoint transport supply the
-π₁-actions.
+actions on homotopy groups, including the sphere specialization of
+§2.5.
 
 ## References
 
@@ -478,7 +536,9 @@ supply the twisted associator of Vec_G^ω and its gauge criterion.
   arXiv:0909.3140v2, Sections 2.1–2.3, 4.1–4.6, 5.5, Theorem 6.1,
   Sections 7.1–7.8 and 8.3–8.7, Proposition 8.15 and Section 9.1.
 - A. M. Cegarra and B. A. Heredia, *Geometric Realizations of Tricategories*,
-  arXiv:1203.3664v2: the geometric nerve (§5.1, Definition 5.1.1), its
+  arXiv:1203.3664v2, published as *Comparing geometric realizations of
+  tricategories*, Algebr. Geom. Topol. 14 (2014), 1997–2064, numbered as
+  in arXiv v2: the geometric nerve (§5.1, Definition 5.1.1), its
   comparison with the classifying space (Theorems 5.3.1 and 5.6.1) and
   bicategorical groups with their π₁, π₂, π₃ and Postnikov data (§5.7).
 - EGNO, *Tensor Categories*, AMS 2015, Section 8.27.4: motivation for

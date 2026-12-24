@@ -1,8 +1,12 @@
 # Roadmap: higher-groupoid classifying spaces
 
-**Summary.** Construct the geometric nerve and classifying space of a
-bicategorical group, a monoidal bigroupoid in which every object is
-tensor-invertible. The headline theorems: the nerve is a 4-coskeletal
+**Summary.** This roadmap supplies
+BrauerPicardHomotopyAndExtensionClassification, which classifies
+extensions of a fusion category graded by a finite group G by based
+homotopy classes of maps from BG to the Brauer–Picard classifying
+3-type, with obstructions O₃ and O₄. Construct the geometric nerve and
+classifying space of a bicategorical group, a monoidal bigroupoid in
+which every object is tensor-invertible. The headline theorems: the nerve is a 4-coskeletal
 Kan complex with one vertex, and its realization BB is a connected
 homotopy 3-type with π₁BB the group of equivalence classes of objects,
 π₂BB the group of isomorphism classes of autoequivalences of the unit
@@ -32,9 +36,10 @@ structures assuming the desired homotopy groups as fields.
 
 ## Conventions
 
-A bicategorical group means a monoidal bigroupoid: its hom-categories are
-groupoids, every 1-cell is an equivalence, and every object has a left and
-right tensor quasi-inverse. In ENO terminology this is a categorical
+A monoidal bigroupoid is a monoidal bicategory whose hom-categories are
+groupoids and whose 1-cells are all equivalences; objects need not be
+tensor-invertible. A bicategorical group is a monoidal bigroupoid in
+which every object has a left and right tensor quasi-inverse. In ENO terminology this is a categorical
 2-group; its one-object suspension is a 3-groupoid. An ordinary
 categorical group only yields a 2-type. Do not identify either with a
 strict 3-group whose associativity/interchange would erase genuine data.
@@ -86,14 +91,19 @@ Ceti native bicategorical composition APIs.
 
 Define tensor quasi-inverses and adjoint equivalence data for 1-cells.
 Prove stability under tensor, composition and coherent conjugation;
-construct opposite equivalences and comparison maps. On a monoidal
-bigroupoid prove both tensor translations are biequivalences. Normalize
+construct opposite equivalences and comparison maps. On a bicategorical
+group prove both tensor translations are biequivalences. Normalize
 unit data by a monoidal biequivalence, retaining its tensor comparison,
 unit comparison and modifications, and prove independence of chosen
 quasi-inverses up to the specified invertible higher comparisons.
-Prove that every monoidal homomorphism between bicategorical groups is
-connected by a specified invertible monoidal transformation to a
-normalized one, whose unit comparison is an identity, and that this
+Call a monoidal homomorphism H=(H,χ,ι,…) between bicategorical groups
+normalized when H(I)=I′, ι is an identity, H(r•_x)∘χ_(x,I)=r′•_(Hx) and
+H(l_x)∘χ_(I,x)=l′_(Hx) for every object x, and its unit modifications
+are the canonical coherence cells. These are exactly the equations under
+which the push-forward of Cegarra–Heredia Lemma 2.6.1(i) sends unitary
+representations of §0.3 to unitary ones. Prove that every monoidal
+homomorphism between bicategorical groups is connected by a specified
+invertible monoidal transformation to a normalized one, and that this
 replacement is unique up to a specified invertible modification.
 
 Construct the specializations used as inputs elsewhere. A discrete group
@@ -116,7 +126,9 @@ in monoidal, respectively braided monoidal, functors.
 
 For each [n], define the unitary representations into the suspension,
 with vertices, edges, triangles and tetrahedra and the coherence
-conditions (CR1) and (CR2) of Cegarra–Heredia Definition 2.1.1 (§2.1);
+conditions (CR1) and (CR2) of Cegarra–Heredia Definition 2.1.1 (§2.1),
+unitary in the sense F_(a,1)=r• and F_(1,a)=l on identity arrows, with
+the convention r•_I=l_I of Cegarra–Heredia §1.2;
 their (CR3)–(CR5) for transformations are in §2.3. Normalization makes
 identity arrows go to identity cells and forces their comparison cells
 to be the stated unit comparisons; it does not make general associators
@@ -133,8 +145,14 @@ agree, with the input pentagonator; it is a constraint, not a free new
 ### 1.1 The actual geometric nerve
 
 Define N(B) as the native simplicial set of §0.3 representations.
-Prove all face/degeneracy identities and functoriality for normalized
-monoidal homomorphisms. Prove that an invertible monoidal transformation
+Prove all face/degeneracy identities. Prove that a normalized monoidal
+homomorphism induces a simplicial map by push-forward of unitary
+representations, that the identity induces the identity, and that for
+composable normalized H and H′ a specified simplicial homotopy relative
+to the vertex joins N(H′)∘N(H) and N(H′H), built from the composition
+constraint of H′ (Cegarra–Heredia Lemma 2.6.1(ii)). Strict
+functoriality is not claimed: the two composites differ by that
+constraint and an associator. Prove that an invertible monoidal transformation
 between normalized homomorphisms induces a simplicial homotopy between
 the induced maps of nerves, relative to the single vertex. Prove its
 reduced one-vertex property and 4-coskeletality: a compatible boundary
@@ -153,7 +171,9 @@ every cell level independently.
 For a bicategorical group construct all horns of N(B). Dimensions 1–3
 use tensor inverses, inverse 1-equivalences and inverse 2-cells, with
 the whiskering comparisons of §0.2; dimension 4 uses the missing
-coherence face; higher dimensions use §1.1. Prove the native Kan
+coherence face; dimension 5 uses that the five given coherence
+equations imply the sixth, the 2-cells being invertible; dimensions at
+least 6 use the unique fillers of §1.1. Prove the native Kan
 instance and πₙ(N(B),*)=0 for n≥4. Do not deduce this merely from the
 word 4-coskeletal: the low-dimensional uniqueness and coherence are
 part of the truncation proof. For the ordinary discrete group example,
@@ -230,8 +250,8 @@ simplicial map from exactly these coherent data. Build the corresponding
 comparison of transformations with simplicial homotopies relative to
 the single vertex, allowing finite concatenations of elementary
 simplicial homotopies; compare their quotient with based continuous
-homotopy classes |BG|→BB. Prove naturality in group homomorphisms and
-normalized monoidal homomorphisms. A continuous map is not literally a
+homotopy classes |BG|→BB. Prove naturality in group homomorphisms and,
+up to the based homotopies of §1.1, in normalized monoidal homomorphisms. A continuous map is not literally a
 simplicial map: use the Kan/realization comparison on mapping classes
 from the realized cofibrant simplicial source, and transport the bar
 source to the supplied native BG. Source: ENO Theorem 7.7 and Steps 1–5
@@ -394,7 +414,9 @@ relation [ι,ι]=2η.
 ## References
 
 - A. M. Cegarra and B. A. Heredia, *Geometric Realizations of Tricategories*,
-  arXiv:1203.3664v2, Sections 2, 4.6–4.7 and 5: unitary representations
+  arXiv:1203.3664v2, published as *Comparing geometric realizations of
+  tricategories*, Algebr. Geom. Topol. 14 (2014), 1997–2064, numbered as
+  in arXiv v2, Sections 2, 4.6–4.7 and 5: unitary representations
   with (CR1)–(CR5) (Definition 2.1.1, §2.3), functoriality and homotopy
   invariance of the classifying space (Theorems 4.2.2–4.2.4), monoidal
   and braided suspensions (§§4.6–4.7), the geometric nerve (Definition
