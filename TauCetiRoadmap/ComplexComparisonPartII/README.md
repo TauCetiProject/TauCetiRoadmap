@@ -459,6 +459,69 @@ Riemann's extension theorem); Mathlib path and homotopy lifting for covering map
   on `z₂ = az₁`, `a ≠ 0`, once `|z₁| ≤ |a|²/2`), but on `t ↦ (t², t³)` the function `g∘γ` vanishes while
   `f∘γ = t⁶`, so `|f| ≤ C|g|` fails: lines do not suffice in (a).
 
+### C-1.6 Holomorphic vector fields and holomorphic submersions of complex spaces
+
+On a finite-dimensional complex manifold `Y`, a Mathlib manifold modelled on `𝓘(ℂ, E)` with `E` a
+finite-dimensional complex normed space, define a *holomorphic vector field* as a section `V` of the
+tangent bundle (whose fibres `TangentSpace 𝓘(ℂ, E) y = E` are the holomorphic tangent spaces) that is
+holomorphic as a map from `Y` to the total space. With Mathlib's
+`VectorField.mlieBracket`, so that `[V, W] f = V(W f) − W(V f)`, they form a complex Lie algebra
+`𝔛_𝒪(Y)`; give it the compact-open topology of maps from `Y` to the tangent bundle, which in charts is
+locally uniform convergence of the components. On a reduced complex space `Y` of §C-1.1 (its stalks
+are reduced rings, so that its sections are continuous functions), define a holomorphic vector field
+as a `ℂ`-linear derivation `V : O_Y → O_Y` of the structure sheaf, `V(fg) = f V(g) + g V(f)` on local
+sections, with the bracket of derivations, and give the Lie algebra `𝔛_𝒪(Y)` of these the coarsest
+topology for which `V ↦ V(f)` is continuous into the sections over `U` with locally uniform
+convergence, for every open `U ⊆ Y` and every `f ∈ O_Y(U)`. (Kusakabe, *Oka properties of complements
+of holomorphically convex sets*, Ann. of Math. 199 (2024), arXiv:2005.08247v2, §1, the paragraph after
+Theorem 1.2, and Forstnerič–Kutzschebauch, *The first thirty years of Andersén–Lempert theory*, Anal.
+Math. 48 (2022), arXiv:2111.08802v2, §1, use these Lie algebras and this topology.)
+
+Define a holomorphic map `π : Y → B` of reduced complex spaces to be a *holomorphic submersion* when
+every point of `Y` has an open neighbourhood `U` such that `π(U)` is open in `B` and there is an
+isomorphism of complex spaces from `U` onto `π(U) × D` over `π(U)`, for some open `D ⊆ ℂᵏ`, the product
+being the fibre product of §C-1.1 over the point. A holomorphic vector field `V` on `Y` is *vertical*
+for `π` when it annihilates `π^*O_B`: `V(f ∘ π) = 0` for every local section `f` of `O_B`. (Kusakabe,
+Definition 2.1, the paragraph after Definition 2.2 and Definition 3.1, uses holomorphic submersions
+between complex spaces and states their Oka property and fibred density property.) Prove:
+
+- on a finite-dimensional complex manifold `Y`, sending a holomorphic section `V` of the tangent
+  bundle to the derivation `f ↦ df(V)` of Tau Ceti's `TauCeti.holomorphicStructureSheaf` is a
+  bijection onto the `ℂ`-linear derivations of `O_Y`, which carries `VectorField.mlieBracket` to the
+  bracket of derivations and is a homeomorphism for the two topologies above;
+- on a finite-dimensional complex manifold the bracket is jointly continuous for the compact-open
+  topology, by the Cauchy estimates in charts, so `𝔛_𝒪(Y)` is a topological Lie algebra; on a reduced
+  complex space the vertical fields of a holomorphic submersion form a Lie subalgebra of `𝔛_𝒪(Y)`
+  that is closed, as the intersection of the kernels of the continuous maps `V ↦ V(f ∘ π)`;
+- for finite-dimensional complex manifolds `Y` and `B`, `π` is a holomorphic submersion exactly when
+  it is a submersion in the sense of Mathlib's `Manifold.IsSubmersion` for the complex models, that
+  is, when its complex differential is surjective at every point: the forward direction
+  differentiates the local product, and the converse is the holomorphic implicit function theorem of
+  ComplexKahlerGeometry §1.2.
+
+*Needs:* §C-1.1 (`ComplexAnalyticSpace`, reduced spaces, open subspaces and fibre products);
+ComplexKahlerGeometry §1.2 (holomorphic implicit maps); Mathlib `VectorField.mlieBracket`,
+`ContinuousMap.compactOpen`, `Manifold.IsSubmersion`; Tau Ceti `TauCeti.holomorphicStructureSheaf`.
+
+**Checks.**
+
+- On `ℂ`, `[∂_z, z ∂_z] = ∂_z`, `[z ∂_z, z² ∂_z] = z² ∂_z` and `[∂_z, z² ∂_z] = 2z ∂_z`, so `∂_z`,
+  `z ∂_z` and `z² ∂_z` span a copy of `𝔰𝔩₂`; the opposite sign convention for the bracket would give
+  `[∂_z, z ∂_z] = −∂_z`.
+- The projection `(z₁, z₂) ↦ z₂` of `ℂ²` is a holomorphic submersion, with vertical fields the
+  `f(z₁, z₂) ∂_{z₁}`; the map `z ↦ z²` of `ℂ` is not a submersion at `0`, where its differential
+  vanishes, and no neighbourhood of `0` is a product over its image, the fibres near `0` having two
+  points and the fibre over `0` one.
+- On the reduced cusp `{y² = x³}` the field `2x ∂_x + 3y ∂_y` of `ℂ²` sends `y² − x³` to
+  `6(y² − x³)`, so it preserves the ideal and induces a derivation of the structure sheaf of the
+  cusp, vanishing at the singular point; the field `∂_x` sends `y² − x³` to `−3x²`, outside the ideal,
+  and induces no derivation.
+- Finite dimension cannot be dropped from the first bullet: on the Banach space `c₀` of null
+  sequences, whose dual is `ℓ¹`, the element `v = (1, 1, 1, …)` of `ℓ^∞ = (ℓ¹)*` gives the derivation
+  `f ↦ (x ↦ v(Df(x)))` of the holomorphic functions, which is `f ↦ df(V)` for no vector field `V`: on
+  a continuous linear `f = ℓ` it would give `v(ℓ) = ℓ(V(x))` for every `ℓ ∈ ℓ¹`, so `v` would be the
+  image in `ℓ^∞` of `V(x) ∈ c₀`, which `(1, 1, 1, …)` is not.
+
 ### Examples
 
 - The dual-number point `Spec ℂ[ε]/(ε²)` analytifies to one topological point whose ring sheaf
@@ -817,6 +880,64 @@ SchemeAndStackFoundations §§1.10–1.11 and §2.2.
 - On the affine line with doubled origin (a locally
   separated, non-separated algebraic space) the structure sheaf analytifies to the structure sheaf of
   the non-Hausdorff analytic space; the construction does not require separatedness.
+
+### C0.8 Resolution of complex analytic germs
+
+Let `V` be a reduced complex analytic space of §C-1.1 whose underlying space is Hausdorff and second
+countable, with the singular locus `Sing V`, the regular locus `V ∖ Sing V` and the global irreducible
+components of §C0.6. A *resolution* of `V` is a proper holomorphic map `π : Ṽ → V` from a complex
+manifold `Ṽ` that restricts to a biholomorphism from `Ṽ ∖ π⁻¹(Sing V)` onto `V ∖ Sing V` and induces a
+bijection from the irreducible components of `Ṽ`, which are its connected components, onto those of `V`
+(Popescu-Pampu, *Complex singularities and contact topology*, Winter Braids Lect. Notes 3 (2016),
+Exp. III, Definition 2.32). For a closed complex submanifold `C` of `V` that contains no irreducible
+component of `V`, the *blow-up* of `V` along `C` is, over an open set where `V` is a closed analytic
+subset of an open `Ω ⊆ ℂᴺ` in which `C` is a closed submanifold, the closure of the preimage of `V ∖ C`
+in the blow-up of `Ω` along `C`: the strict transform of `V` (Popescu-Pampu, Definitions 2.38 and
+2.41). Prove that these local models do not depend on the embedding and glue to a reduced complex space
+with a proper holomorphic map to `V`, biholomorphic over `V ∖ C`.
+
+Prove: every germ `(V, x)` of a reduced complex analytic space has a representative, an open
+neighbourhood `V` of `x`, with a resolution `π : Ṽ → V` that is the composite of finitely many blow-ups
+along closed complex submanifolds, each lying over the singular locus of `V` (Hironaka; Popescu-Pampu,
+Theorem 2.40, and the remark after Definition 2.41 that Hironaka's proof applies to complex analytic
+germs).
+
+*Route.* The analytic local ring `O_{V,x}` is a reduced Noetherian local `ℚ`-algebra, a quotient of a
+convergent power series ring, whose completion is the corresponding quotient of the formal power
+series ring (§C-1.2). Prove that it is quasi-excellent: its formal fibres are regular by the Jacobian
+criterion in characteristic zero, the derivations `∂/∂zᵢ` of the convergent power series ring
+extending to its completion. ResolutionOfSingularitiesCharacteristicZero §7.5 then resolves
+`Spec O_{V,x}` by a finite sequence of blow-ups in regular centres over the singular locus. Each
+scheme of the sequence is the projective spectrum over `O_{V,x}` of a finitely generated graded
+algebra, so each centre is cut out by finitely many homogeneous equations whose coefficients are
+germs at `x`; over a small representative these define a closed analytic subspace of the
+corresponding analytic blow-up, by a coherent ideal (§C0.2). At a point over `x` the analytic local
+ring of the analytic blow-up and the local ring of the scheme-theoretic blow-up at the corresponding
+closed point have the same completion, so regularity passes from the algebraic centres and the
+algebraic source to their analytic counterparts near the fibre over `x`. That fibre is compact, so
+after shrinking the representative every centre is a closed submanifold and the last space is a
+complex manifold. The composite is biholomorphic over the regular locus because every centre lies
+over the singular locus, and bijective on irreducible components because the regular locus is dense
+in each component (§C0.6).
+
+*Needs:* §C-1.1 (`ComplexAnalyticSpace`, reduced spaces and local models); §C-1.2 (completed stalks);
+§C0.2 (coherent analytic ideals and closed subspaces); §C0.6 (`analyticSetGeometry`: singular and
+regular loci, global irreducible components); ComplexKahlerGeometry §1.2 (holomorphic submanifolds);
+ResolutionOfSingularitiesCharacteristicZero §7.5 (strong resolution of quasi-excellent schemes).
+
+**Checks.**
+
+- A complex manifold is resolved by its identity map, with no blow-up.
+- The cusp `y² = x³` is resolved by one blow-up of the origin: in the chart `y = vx` of the blow-up of
+  `ℂ²` its strict transform is the smooth curve `v² = x`, and the composite with the blow-down is the
+  normalization `t ↦ (t², t³)`.
+- The node `xy = 0` is resolved by one blow-up of the origin, whose strict transform is two disjoint
+  lines: the resolution has two connected components, as the node has two irreducible components; the
+  normalization of one branch alone is proper and biholomorphic over the regular locus of that branch
+  but misses the other component.
+- The blow-up of a point of `ℂ²` is proper and an isomorphism off the point, but it is not a
+  resolution of `ℂ²`: a resolution is biholomorphic over the whole regular locus, so its centres lie
+  over the singular locus.
 
 ### Examples
 
@@ -1453,6 +1574,53 @@ and the closed points as the complex points, by Mathlib `AlgebraicGeometry.point
 - For the affine curve `E ∖ {∞}`, the algebraic Picard group is `Pic⁰(E) ≅ E(ℂ)`, while every
   holomorphic line bundle on the noncompact Riemann surface `T_E ∖ {∞}` is trivial; without
   properness picardAnalytification is not injective.
+
+### C1.10 Grauert's direct image theorem
+
+Let `f : X → Y` be a proper holomorphic map of complex analytic spaces of §C-1.1 whose underlying
+spaces are Hausdorff (nilpotents allowed), and let `F` be a coherent analytic module on `X` (§C0.1).
+Prove that for every `q ≥ 0` the higher direct image `R^q f_* F`, the sheaf associated with
+`W ↦ H^q(f⁻¹(W), F)` (SchemeAndStackFoundations §2.1 `Sheaf.higherDirectImage`, for the morphism of
+ringed spaces underlying `f`), is a coherent analytic module on `Y` (Grauert 1960; Shen–Yu, *Grauert's
+direct image theorem via superconnections and desingularizations*, arXiv:2511.12211v1, Theorem 0.1;
+Grauert–Remmert, *Coherent analytic sheaves*, Grundlehren 265, Springer (1984), Chapter 10). For `Y` a
+point, `R^q f_* F` is `H^q(X, F)` and the theorem is `cartanSerreFiniteness` of §C1.6.
+
+*Route.* Coherence is local on `Y`. For `Y` a point the theorem is `cartanSerreFiniteness`, whose
+proof runs: two finite covers `U'_α ⋐ U_α` of the compact space `X` by strongly 1-complete charts both
+compute `H^q(X, F)` (`cartanTheoremB`, §C1.5), the restriction between their Čech complexes of Fréchet
+spaces is compact (`montelTheorem`) and onto on cohomology, and `schwartzFiniteness` gives finite
+dimension. That argument does not pass to an open `W ⊆ Y` that is not a point: `f⁻¹(W)` need not
+be compact, a cover of `f⁻¹(W)` shrinks only to a cover of `f⁻¹(W')` for some `W' ⋐ W`, so the
+restriction of Čech complexes computes `H^q(f⁻¹(W), F) → H^q(f⁻¹(W'), F)`, which is in general not an
+isomorphism, and the finite codimension of a `ℂ`-linear image says nothing about finite generation
+over `O_Y`. The passage from a point to a base is a relative finiteness theorem for complexes of
+Fréchet modules over the algebra `O(W)` of a polydisc `W` in a local embedding of `Y` into some `ℂᴺ`,
+from which the finite generation, and then the coherence, of `R^q f_* F` over a smaller polydisc
+`W' ⋐ W` follow; it is part of this target and is not `schwartzFiniteness`. Most of the known proofs
+work in this functional-analytic setting, with nuclear spaces and the homological algebra of Fréchet
+complexes (Shen–Yu, the first paragraph after Theorem 0.1, which lists them; one is given in
+Grauert–Remmert, Chapter 10). Shen–Yu give a route that avoids it, by antiholomorphic superconnections in the smooth
+case and Hironaka's desingularization in general (Shen–Yu, the second paragraph after Theorem 0.1).
+
+*Needs:* §C-1.1 (`ComplexAnalyticSpace` and holomorphic maps); §C0.1 (`CoherentAnalyticModule`,
+`coherentOperations`); §C1.5 (`cartanTheoremA`, `cartanTheoremB`); §C1.6 (`montelTheorem`,
+`frechetOpenMapping`, `schwartzFiniteness`, `cartanSerreFiniteness`); SchemeAndStackFoundations §2.1
+`Sheaf.higherDirectImage`.
+
+**Checks.**
+
+- For the map from `P¹` to a point and `F = O(−2)`, `R¹f_*F = H¹(P¹, O(−2))` is one-dimensional, a
+  coherent module on the point, and `R⁰f_*F = 0`.
+- For `z ↦ w = z²` on `ℂ`, a finite map, `f_*O_ℂ` is free of rank two over `O_ℂ` with basis `1, z`, since
+  every convergent series in `z` splits as `g(z²) + z h(z²)`, and `R^q f_*O_ℂ = 0` for `q ≥ 1`.
+- Properness cannot be dropped: for the inclusion `j : ℂ^× → ℂ`, the stalk of `j_*O_{ℂ^×}` at `0` is
+  the module of germs of functions holomorphic on punctured discs about `0`. It is nonzero and `z` acts
+  on it invertibly, so by Nakayama's lemma it is not finitely generated over `ℂ{z}`, and `j_*O_{ℂ^×}`
+  is not coherent.
+- Hausdorffness cannot be dropped: the compact non-Hausdorff space obtained by gluing two copies of `P¹`
+  along `P¹ ∖ {0}`, mapped to a point, has `H¹(O) ≅ O(ℂ)/ℂ`, which is infinite-dimensional (the
+  Examples of Layer C1).
 
 ### Examples
 
