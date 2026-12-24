@@ -149,8 +149,9 @@ Mathlib `CategoryTheory.GrpObj`, `CategoryTheory.IsCommMonObj`,
 
 - For `X = Spec k`, `Pic X = 0` and `H¹(X, O_X) = 0`; `Lie(Spec k) = 0`.
 - `Lie(𝔾_m)` is `{1 + bε}` with `(1 + bε)(1 + b′ε) = 1 + (b + b′)ε` and `a` acting by
-  `1 + bε ↦ 1 + abε`, so `Lie(𝔾_m) ≅ k`; in characteristic different from `2`, `a = 2` multiplies `b` by
-  `2`, not by `1/2`, which pins the direction of the scalar action.
+  `1 + bε ↦ 1 + abε`, so `Lie(𝔾_m) ≅ k`; a scalar `a ≠ 0` with `a² ≠ 1`, such as `a = 2` in
+  characteristic different from `2` and `3`, multiplies `b` by `a`, not by `a⁻¹`, which pins the direction
+  of the scalar action.
 - `Lie(μ_p) = k` over a field of characteristic `p`, since `(1 + bε)^p = 1` for every `b`, although
   `μ_p(k̄) = 1`: a definition of `Lie` through points or through the reduced subgroup would give `0`.
 - *Direction of the action of `σ`.* For an elliptic curve `E` over `k` with origin `O`, a field `K`
@@ -172,7 +173,10 @@ one-step form of algebraic equivalence (KLE05, Definition 5.9, p. 41). A class `
 *neutral* (`IsNeutral`) if, for every algebraically closed field `K` and every morphism `t : Spec K → T`,
 with `i` the `K`-point `Spec K → T → Spec k`, the pullback of `L` to `X′` along `t` is algebraically
 trivial over `K`; it is *based* (`IsBased`) if its pullback along `T → X × T`, `τ ↦ (x, τ)`, is `0` in
-`Pic T`. Neutral based classes form a subgroup `Pic⁰_x(T)`, functorial in `T`. For a commutative group
+`Pic T`. Neutral based classes form a subgroup `Pic⁰_x(T)`, functorial in `T`. JacobianChallengePartII
+§4.1 defines, for a projective flat `Y → S`, the subgroup `Pic⁰(Y/S)` of `Pic(Y)` by chains of families on
+the geometric fibres; for `X` projective with `H⁰(X, O_X) = k`, the neutral classes on `X × T` are the
+elements of `Pic⁰(X × T/T)` (§2.3). For a commutative group
 scheme `B` over `k`, `Q ∈ Pic(X × B)` is *primitive* (`IsPrimitive`) if
 `(1 × m)^*Q = (1 × pr₁)^*Q + (1 × pr₂)^*Q` on `X × B × B`, `m` the group law.
 
@@ -285,6 +289,11 @@ The group is the identity component of the Picard scheme: `D = Pic⁰_(X/k)` ins
 `TauCeti.AlgebraicGeometry.picardScheme` of `X → Spec k`, with the restriction of the universal class
 (KLE05, Theorem 5.4, p. 37, for the projectivity).
 
+Prove also that, for every projective `X` over `k` with `H⁰(X, O_X) = k` and every `k`-scheme `T`, a
+class on `X × T` is neutral exactly when it lies in the subgroup `Pic⁰(X × T/T)` that
+JacobianChallengePartII §4.1 defines, by chains of families on the geometric fibres, for the projective
+flat `X × T → T`.
+
 Route. Let `G = Pic_(X/k)`, a separated commutative group scheme locally of finite type, compatible with
 field extension and a disjoint union of open quasi-projective subschemes
 (AlgebraicModuliForArithmeticGeometryPartII §2.1), and `G⁰` its identity component, open, closed,
@@ -303,11 +312,18 @@ tensor product of rigidified classes. `D` is proper (AlgebraicModuliForArithmeti
 (i)); being connected it lies in one open quasi-projective piece of `G`, in which it is closed; a proper
 quasi-projective `k`-scheme is projective, its immersion into projective space being closed. `D` is
 geometrically connected (GroupSchemesOverABase §4.6). No resolution statement, no Weil restriction and no
-fpqc descent outside the cited sections enters.
+fpqc descent outside the cited sections enters. For the comparison, let `X` be projective with
+`H⁰(X, O_X) = k` and `Spec Ω → T` a geometric point: `X_Ω` is proper with `H⁰(X_Ω, O) = Ω`
+(SchemeAndStackFoundations §2.6) and has a Picard scheme `G_Ω` (AlgebraicModuliForArithmeticGeometryPartII
+§2.1), and a class on `X_Ω` lies in `G⁰_Ω(Ω)` exactly when chains of families join it to `O`
+(JacobianChallengePartII §4.1) and exactly when one family does (AlgebraicModuliForArithmeticGeometryPartII
+§2.13 (ii)); that family can be taken over the connected variety `G⁰_Ω`, as the universal class rigidified
+at an `Ω`-point of `X_Ω`.
 
 *Needs:* §1.2; AlgebraicModuliForArithmeticGeometryPartII §§2.1, 2.2 and 2.13;
 AlgebraicModuliForArithmeticGeometry §7.6.1a; ComplexComparisonPartII §C3.2f.1; GroupSchemesOverABase
-§4.6; SchemeAndStackFoundations §§0.11 and 2.6; Tau Ceti `TauCeti.AlgebraicGeometry.picardScheme`.
+§4.6; SchemeAndStackFoundations §§0.11 and 2.6; JacobianChallengePartII §4.1; Tau Ceti
+`TauCeti.AlgebraicGeometry.picardScheme`.
 
 **Checks.**
 
@@ -423,7 +439,8 @@ elliptic curves; an Enriques surface in characteristic `2` with non-reduced `D =
 
 §2.3 uses §1.2, AlgebraicModuliForArithmeticGeometryPartII §§2.1, 2.2 and 2.13,
 AlgebraicModuliForArithmeticGeometry §7.6.1a, ComplexComparisonPartII §C3.2f.1, GroupSchemesOverABase §4.6
-and SchemeAndStackFoundations §§0.11 and 2.6.
+and SchemeAndStackFoundations §§0.11 and 2.6, and, for its comparison with chains of families,
+JacobianChallengePartII §4.1.
 §2.4 uses §§1.1 and 1.2, SchemeAndStackFoundations §§2.3 and 2.11, JacobianChallenge §A.1 and the Tau Ceti
 pullback on cohomology. §2.5 uses §§1.1 and 1.2, JacobianChallenge §§A.3, D.4–D.7 and E.7 and
 AlgebraicModuliForArithmeticGeometryPartII §2.13.
@@ -711,7 +728,9 @@ It leaves to named roadmaps:
   of its identity component for smooth `X` and algebraic triviality by one family:
   AlgebraicModuliForArithmeticGeometryPartII §§2.1, 2.2, 2.5 and 2.13; rigidification and infinitesimal
   lifting of line bundles: AlgebraicModuliForArithmeticGeometry §§7.3 and 7.6.1a; the identity-component
-  Picard sheaf: ComplexComparisonPartII §C3.2f.1;
+  Picard sheaf: ComplexComparisonPartII §C3.2f.1; the fibrewise Picard subgroup of a projective flat
+  family, defined by chains of families: JacobianChallengePartII §4.1, from which the neutral classes of
+  §1.2 differ in using one family with rational end points, on `X × T → T` for every variety `X`;
 - quotients, identity components, component groups, Cartier's theorem and the abelian quotient of a
   proper group scheme by a power of Frobenius: GroupSchemesOverABase §§4.1, 4.5, 4.6, 4.8, 4.9 and 4.10;
   the image of a high Frobenius over an algebraically closed field: GeometricSatakeAndFusion §4.9, whose
@@ -872,6 +891,12 @@ schemes themselves; §3.7 repeats their argument for an arbitrary representing p
 representability, the degree-zero piece, the neutral component of a curve, smooth, proper and projective),
 §E.2 (abelian varieties are projective), §§E.3–E.4 (the dual abelian variety, Poincaré bundle and
 biduality), §E.7 (multiplication by `n ≠ 0` is finite, flat and surjective).
+
+### From TauCetiRoadmap.JacobianChallengePartII
+
+§4.1 (the fibrewise Picard subgroup `Pic⁰(Y/S)` of a projective flat `Y → S`, by chains of families on
+the geometric fibres, and its agreement with the identity component on a geometric fibre whose Picard
+sheaf is represented), for the comparison of §2.3.
 
 ### From TauCetiRoadmap.AbelianSchemesAndArithmeticModuli
 
