@@ -1,0 +1,30 @@
+<!--tauceti-status:v1 {"roadmap":"ArithmeticTensorPrices","to_sha":"ab545a05a8f149e6a5c012f878b38163c490dc31","ts":"2026-12-23T15:06:22Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"closedness and primitive dual vectors (1.1); steps 2, 3, 5 and the transference theorem itself (1.2); the sup-norm, ellipsoid, Gaussian and mesh forms (1.3–1.5)","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","state":"untouched"},{"id":"Layer 10","state":"untouched"},{"id":"Layer 11","state":"untouched"},{"id":"Layer 12","state":"untouched"}],"readme_sha":"656436767b5d24f9598147df0b044901fe54496b7cfe27af6fc6e7f16173811d","roadmap":"ArithmeticTensorPrices","to_sha":"ab545a05a8f149e6a5c012f878b38163c490dc31"}-->
+# Status: ArithmeticTensorPrices
+
+This file documents the status of the ArithmeticTensorPrices roadmap up until `ab545a0` (2026-12-23T15:06:22Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Only Layer 1, transference for additive subgroups, has begun. Its supplier facts about dual groups are in place, and two steps of the induction behind the transference theorem are proved. The theorem itself is not proved. None of Layers 2–12 has started: places and heights, ranks under two errors, the comparison ⪯₂, prices over valued fields, forced values, the archimedean obstruction and the product-formula bounds.
+
+### Notable definitions and infrastructure
+
+- **Dual groups of arbitrary subgroups**: the dual [`ZLattice.dual`](https://taucetiproject.org/docs/TauCeti/Algebra/Module/ZLattice/Dual.html#ZLattice.dual) of a ℤ-submodule that is neither discrete nor spanning. It is used with its behaviour under orthogonal projection ([`ZLattice.dual_map_orthogonalProjectionOnto`](https://taucetiproject.org/docs/TauCeti/Algebra/Module/ZLattice/Dual.html#ZLattice.dual_map_orthogonalProjectionOnto)), the density criterion ([`AddSubgroup.dense_iff_forall_dual_eq_zero`](https://taucetiproject.org/docs/TauCeti/Algebra/Module/ZLattice/DenseSubgroup.html#AddSubgroup.dense_iff_forall_dual_eq_zero)) and the dual covolume ([`ZLattice.covolume_dual`](https://taucetiproject.org/docs/TauCeti/Algebra/Module/ZLattice/Covolume.html#ZLattice.covolume_dual)). Together these are the inputs that 1.1 and 1.2 list as needs.
+- **The non-spanning reduction**: dual tests of radius H and tolerance ε < 1/2 bound the component of x perpendicular to any subspace containing Γ by ε/H ([`norm_orthogonalProjectionOnto_orthogonal_le_of_forall_dual`](https://taucetiproject.org/docs/TauCeti/Algebra/Module/ZLattice/Transference/NonSpanning.html#ZLattice.norm_orthogonalProjectionOnto_orthogonal_le_of_forall_dual)). This reduces approximation by Γ to approximation inside that subspace, which is step 1 of the route in 1.2.
+- **The multiples step**: a small pairing with a dual vector stays small for every tested natural multiple ([`abs_inner_nsmul_le_of_forall_dual`](https://taucetiproject.org/docs/TauCeti/Algebra/Module/ZLattice/Transference/Multiples.html#ZLattice.abs_inner_nsmul_le_of_forall_dual)). When a short dual vector pairs to one with an element of Γ, a translate of x has a normal component of at most twice the tolerance over the radius ([`exists_mem_abs_inner_sub_le_of_forall_dual`](https://taucetiproject.org/docs/TauCeti/Algebra/Module/ZLattice/Transference/Multiples.html#ZLattice.exists_mem_abs_inner_sub_le_of_forall_dual)). These are step 4 of that route.
+
+### Roadmap coverage
+
+Layer 1 is partial. In 1.1, the orthogonal-line and projection facts are present. A search of the tree index found nothing proving that the dual is closed and equals the dual of the closure, or that a primitive dual vector of a lattice has a partner z₀ with ⟨w, z₀⟩ = 1 and splits Γ. In 1.2, steps 1 and 4 of the induction are proved. Steps 2, 3 and 5 and the theorem `exists_mem_norm_sub_le_of_forall_dual` are not in the index. Nothing in the index realises 1.3–1.5 (the sup-norm, ellipsoid and Gaussian forms and mesh separation). Layers 2–12 are untouched. The tree index has none of their formal statements: not `exists_mem_closedBalls`, `IsPClose`, `le_rank_of_add_add_eq_one`, `DyadicLE`, `IsFlexiblePrice`, `IsLocalPrice`, `cutPrice`, `HasArchObstruction`, `HeightInequality`, `IsSample` or `sum_div_add_arch_ge_of_isSample`. Searches for prices, two-error closeness, block discounts and adelic balls also came up empty.
+
+## The frontier
+
+- **The lattice case of transference (1.2, step 3)**: when Γ spans and has no short vector, Blichfeldt's lemma and `ZLattice.covolume_dual` bound the covolume of Γ*, and Minkowski's theorem gives a short dual vector. This also needs the primitive-dual-vector fact of 1.1, which is not yet in the index.
+- **Assembling the transference theorem (1.2)**: the induction on dimension still needs the projection step 2 and the passage to Γ ∩ w^⊥ in step 5. These combine with the landed steps 1 and 4 into `exists_mem_norm_sub_le_of_forall_dual`, with the n²/H bound and the 1/8 threshold.
+- **The corollaries of transference (1.3–1.5)**: the sup-norm, ellipsoid and Gaussian forms follow formally from 1.2. Mesh separation also needs Mathlib's integral bases and trace duals.
+- **Ranks under two errors (3.1–3.3)**: this layer does not depend on Layer 1. It needs only Gaussian integers, determinant expansion and the Tau Ceti Eckart–Young and Hadamard facts, so the rank bound `le_rank_of_add_add_eq_one` can be started in parallel.
+- **Soft maxima and flexible prices (8.1–8.3)**: these rest on the Tau Ceti soft maximum and valuation subrings, together with the placed tensors of SpectralPointsOfPlacedTensors. They open the price half of the roadmap independently of Layers 1–7.
