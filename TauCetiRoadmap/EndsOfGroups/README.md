@@ -1,7 +1,7 @@
 # Roadmap: ends of graphs and of groups
 
 **Summary.** Remove a finite set of vertices from an infinite graph and count the infinite pieces
-that remain. The largest such count, over all finite sets, is the number of ends of the graph:
+that remain. The supremum of these counts, over all finite sets, is the number of ends of the graph:
 the line has two, the planar grid has one, and the regular tree of degree three has infinitely
 many. For a finitely generated group the number of ends of a Cayley graph does not depend on the
 finite generating family, and it is one of the first invariants that tell groups apart up to
@@ -37,6 +37,8 @@ Neighbours:
   not quasi-isometric to a half-line and for groups quasi-isometric to `ℤ`.
 - **GraphSymmetryAndCayleyGraphs** supplies the automorphisms of a Cayley graph given by left
   multiplication, used to translate finite sets in the Freudenthal–Hopf argument.
+- **OperatorKTheory** has, in its §7.3, the Cayley graph of a free group of finite rank `n ≥ 1` as
+  a tree; §3.1 here is the statement for every alphabet, and does not use it.
 - **FreeGroupsAndLimitGroups** owns splittings of groups; Stallings' theorem on groups with more
   than one end would connect the two roadmaps and is not a target here.
 
@@ -238,13 +240,14 @@ proof is for groups in `Type`. By §2.1 it says that `Group.numEnds G = 0` iff `
 §1.1 gives this for a group in any universe. `numEnds_mulCayley_eq_zero_iff` states it for
 `numEnds`.
 
-*Proof sketch.* Suppose a finite set `K` of vertices of a Cayley graph has `m ≥ 3` infinite
-components in its complement; enlarging `K`, it is connected. The group is infinite and the graph
-locally finite, so some `g` has `g K` disjoint from `K` and contained in an infinite component
+*Proof sketch.* Suppose the number of ends is finite and equal to `m ≥ 3`. Some finite set `K` of
+vertices of a Cayley graph has `m` infinite components in its complement, and by the monotonicity of
+§1.1 so has every larger finite set; hence `K` may be taken connected. The group is infinite and the
+graph locally finite, so some `g` has `g K` disjoint from `K` and contained in an infinite component
 `C` of the complement of `K`. Left multiplication by `g` is an automorphism, so the complement of
 `g K` has `m` infinite components; the connected set `K` lies in one of them, and at least `m - 1`
 others lie inside `C` and are components of the complement of `K ∪ g K`. That complement has at
-least `(m - 1) + (m - 1) > m` infinite components.
+least `(m - 1) + (m - 1) > m` infinite components, a contradiction.
 
 *Needs:* §§1.1, 2.1; CoarseGeometryOfGroupsDictionary §§1.4, 1.5; GraphSymmetryAndCayleyGraphs
 §3.2.
@@ -266,17 +269,25 @@ GraphSymmetryAndCayleyGraphs §§3.1, 3.2; Tau Ceti `TauCeti.fintypeNeighborSetM
 Prove:
 - `Group.numEnds (Multiplicative ℤ) = 2` (`numEnds_mulCayley_int`);
 - `Group.numEnds (Multiplicative (Fin n → ℤ)) = 1` for `n ≥ 2` (`numEnds_mulCayley_freeAbelian`);
-- the Cayley graph of `FreeGroup α` for the family `FreeGroup.of` is a tree
+- the Cayley graph of `FreeGroup α` for the family `FreeGroup.of` is a tree, for every type `α`
   (`isTree_mulCayley_freeGroup`, with `SimpleGraph.IsTree`), in which every vertex has `2 |α|`
   neighbours when `α` is finite;
 - `Group.numEnds (FreeGroup (Fin n)) = ⊤` for `n ≥ 2` (`numEnds_mulCayley_freeGroup`).
 
 *Proof sketch.* The Cayley graph of `ℤⁿ` for the standard family is the `n`-fold box product of
-lines; the complement of a finite set in it has one infinite component for `n ≥ 2`, as in §1.2.
-For the free group, a closed walk without backtracking in the Cayley graph would give a nonempty
-reduced word with trivial product.
+lines; the complement of a finite set in it has one infinite component for `n ≥ 2`, as in §1.2. The
+Cayley graph of `FreeGroup α` as a Serre graph is a tree by Tau Ceti's
+`TauCeti.SerreGraph.cayley_isTree`. Its dart from `g` with signed letter `x` corresponds to the dart
+of the simple graph from `g` to `g * x`. This is a bijection, since distinct signed letters have
+distinct values, none of them `1`, and it preserves sources and reversal; so the simple graph is a
+tree by `SimpleGraph.isTree_toSerreGraph_iff`. For `n ≥ 2` the tree of `FreeGroup (Fin n)` has
+degree `2 n ≥ 4`, and §1.2 applies.
 
-*Needs:* §§1.2, 2.1; CoarseGeometryOfGroupsDictionary §1.4; Mathlib `FreeGroup.norm`.
+For `α = Fin n` with `n ≥ 1` the tree is also a statement of OperatorKTheory, §7.3
+(K7.FreeGroups).
+
+*Needs:* §§1.2, 2.1; CoarseGeometryOfGroupsDictionary §1.4; Tau Ceti
+`TauCeti.SerreGraph.cayley_isTree`, `SimpleGraph.isTree_toSerreGraph_iff`.
 
 **Checks.**
 
@@ -306,7 +317,8 @@ one of them. (clayMargalit17, Office Hour 10, Exercises 14–16.)
 
 ### Dependencies
 
-Layers 1–2; CoarseGeometryOfGroupsDictionary §1.4; Mathlib `SemidirectProduct`.
+Layers 1–2; CoarseGeometryOfGroupsDictionary §1.4; Mathlib `SemidirectProduct`; Tau Ceti
+`TauCeti.SerreGraph.cayley_isTree`, `SimpleGraph.isTree_toSerreGraph_iff`.
 
 ## Layer 4: groups with two ends
 
@@ -318,13 +330,16 @@ Prove, for a finitely generated group `G`:
 - hence `Group.IsVirtuallyCyclic G` iff `Group.numEnds G = 0` or `Group.numEnds G = 2`.
 
 *Proof sketch.* If `G` is infinite and virtually cyclic, it has a subgroup of finite index
-isomorphic to `ℤ`, and §§2.2, 3.1 apply. Conversely let `G` have two ends, let `K` be a finite
-connected set of vertices of a Cayley graph whose complement has two infinite components, and let
-`A` be one of them together with the finite components. For `g : G` the symmetric difference of
-`A` and `g A` is finite or cofinite; the elements for which it is finite form a subgroup `H` of
-index at most `2`. On `H` the function `g ↦ |g A \ A| - |A \ g A|` is a homomorphism to `ℤ`, with
-finite kernel and nonzero image. (clayMargalit17, Office Hour 7, §7.5; stallings71; scottWall79,
-Theorem 5.12.)
+isomorphic to `ℤ`, and §§2.2, 3.1 apply. Conversely let `G` have two ends, and let `K` be a finite
+connected set of vertices of a Cayley graph whose complement has two infinite components. Adding
+the finite components to `K`, the complement is the union of these two, `A` and `B`. For `g : G`
+the symmetric difference of `A` and `g A` is finite or cofinite; the elements for which it is
+finite form a subgroup `H` of index at most `2`. On `H` the function `g ↦ |g A \ A| - |A \ g A|` is
+a homomorphism to `ℤ`. Let `g ∈ H` with `g K` disjoint from `K`. If `g K ⊆ A`, the connected set
+`K ∪ B` avoids `g K`, so it lies in `g B`, which differs from `B` by a finite set, and `g A ⊊ A`;
+if `g K ⊆ B`, then likewise `K ∪ A ⊆ g A`, and `A ⊊ g A`. In both cases the value at `g` is not
+`0`, so the kernel lies in the finite set `K K⁻¹`; as `H` is infinite, the image is not `0`.
+(clayMargalit17, Office Hour 7, §7.5; stallings71; scottWall79, Theorem 5.12.)
 
 *Needs:* §§2.1–2.3, 3.1; CoarseGeometryOfGroupsDictionary §1.4;
 GraphSymmetryAndCayleyGraphs §3.2; Mathlib `Group.IsVirtuallyCyclic`.
@@ -368,9 +383,10 @@ QuasiIsometries §§1.4, 5.4 point to §1.3 and §3.1 here, and its scope statem
   Mathlib's ends to vertex types in any universe, and its invariance under quasi-isometry
   (Layer 1); for a finitely generated group, `Group.numEnds` as a number that does not depend on
   the generating family, its identification with `e_S(G)`, its invariance and the
-  Freudenthal–Hopf theorem (Layer 2); the ends of `ℤⁿ`, of free groups and of semidirect products
-  (Layer 3); the characterization of two-ended groups and of groups quasi-isometric to `ℤ`
-  (Layer 4).
+  Freudenthal–Hopf theorem (Layer 2); the Cayley graph of `FreeGroup α`, for every `α`,
+  as a tree in the sense of `SimpleGraph.IsTree`, and the ends of `ℤⁿ`, of free groups and of
+  semidirect products (Layer 3); the characterization of two-ended groups and of groups
+  quasi-isometric to `ℤ` (Layer 4).
 - **Supplied by Mathlib at the pin.** Components of complements, the type of ends of a graph and
   its nonemptiness for infinite locally finite connected graphs, Hasse diagrams and box products
   of graphs, Cayley graphs, semidirect products, virtually cyclic groups.
@@ -382,6 +398,8 @@ QuasiIsometries §§1.4, 5.4 point to §1.3 and §3.1 here, and its scope statem
 - **Left to QuasiIsometries.** The quasi-isometry of a group with a subgroup of finite index and
   with a quotient by a finite normal subgroup.
 - **Left to GraphSymmetryAndCayleyGraphs.** The action of a group on its Cayley graphs.
+- **Left to OperatorKTheory.** The interface of its section K7.FreeGroups for `FreeGroup (Fin n)`,
+  `n ≥ 1`: the tree of that rank with reduced words as its geodesics.
 - **Braid groups.** That the braid groups on at least three strands have one end
   (clayMargalit17, Theorem 10.7) is not treated here. It would need the pure braid group written
   as a semidirect product of a free group by a pure braid group on one strand less, and then
@@ -422,6 +440,10 @@ QuasiIsometries §§1.4, 5.4 point to §1.3 and §3.1 here, and its scope statem
   declarations of GraphSymmetryAndCayleyGraphs cited below.
 - `TauCeti.fintypeNeighborSetMulCayley` (`TauCeti/Combinatorics/SimpleGraph/Cayley/Basic.lean`):
   the Cayley graph of a `Finset` is locally finite.
+- `TauCeti.SerreGraph.cayley_isTree` (`TauCeti/Combinatorics/Graph/Serre/Cayley.lean`): the Cayley
+  graph of a free group for its basis, as a Serre graph, is a tree. By
+  `SimpleGraph.isTree_toSerreGraph_iff` (`TauCeti/Combinatorics/Graph/Serre/OfSimpleGraph.lean`) a
+  simple graph is a tree iff its Serre graph is.
 
 ### From other roadmaps
 
