@@ -90,7 +90,9 @@ def conjugateLimits (H : ClosedSubgroup G) : Set (ClosedSubgroup G) :=
     {L | ∃ g : G, (L : Set G) = (fun x => g * x * g⁻¹) '' (H : Set G)}
 
 /-- **README 4.5, confinement.** A closed subgroup `H` is *confined* if the trivial subgroup is
-not a conjugate limit of `H` (Fraczyk and Gelander, FG23, §1.2). -/
+not a conjugate limit of `H`; for discrete subgroups of Lie groups this is equivalent to the
+definition of Fraczyk and Gelander (FG23, §1.2), by
+`isConfined_iff_exists_isCompact_of_noSmallSubgroups`. -/
 def IsConfined (H : ClosedSubgroup G) : Prop :=
   ∀ L ∈ conjugateLimits H, L.toSubgroup ≠ ⊥
 
