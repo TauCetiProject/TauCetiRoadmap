@@ -1,8 +1,8 @@
 # Roadmap: graded centres and graph-HQFT comparison
 
-**Summary.** Construct the centre of a G-graded tensor category relative
-to its neutral component, its canonical pivotal crossing and crossed
-braiding, and its graded free objects. For a spherical G-fusion category
+**Summary.** Equip the native centre relative to the neutral inclusion
+of a G-graded tensor category with its grading, pivotal structure,
+crossing, crossed braiding and graded free objects. For a spherical G-fusion category
 over an algebraically closed field with nonzero neutral dimension, prove
 that this relative centre is G-modular. Construct the graded graph
 state-sum and surgery HQFTs and a natural monoidal isomorphism between
@@ -10,16 +10,18 @@ them, including surface spaces and graph cobordisms. G is an arbitrary
 discrete group: finiteness is per component, not global.
 
 TensorGroupActionsAndEquivariantization supplies the finite-group crossed
-convention; TensorMoritaAndCentres and PivotalSpherical supply ordinary
-centres, duality and trace interfaces. DiagrammaticCoherence supplies
+convention. OcneanuRigidity supplies the centre of a monoidal functor.
+TensorMoritaAndCentres and PivotalSpherical supply ordinary centres,
+duality and trace interfaces. The native universal construction supplies
+the filling-state functor used by the surgery graph HQFT. DiagrammaticCoherence supplies
 ordinary ribbon evaluation, GeometricTopology supplies collars, fillings
 and triangulations, and TuraevViroStateSum supplies the ungraded skeleton
 and cylinder constructions. CrossedModuleHomotopyStateSums supplies the
 χ-graded closed state sum and cylinder-image HQFT over a field; this
 roadmap owns their specialization and comparison with the pointed
 K(G,1) presentation, together with the arbitrary-G/ring and colored-graph
-extensions. The layers build the new relative and graded
-carriers, crossing and coends, modularity and examples, then graded graph
+extensions. The layers build the graded structures, crossing and coends,
+modularity and examples, then graded graph
 evaluation, HQFTs and the torus-vector comparison. Graded carriers and
 arbitrary-G extensions are targets here, not presumed supplier results.
 
@@ -32,7 +34,7 @@ associators, unitors and dual-tensor comparisons; construct their typed
 versions and prove coherence. No strictness assumption replaces those
 comparisons.
 
-For the relative-centre and nonsingular-crossing constructions work over
+For the relative-centre enhancements and nonsingular crossing work over
 a nonzero commutative ring k. A graded category has full homogeneous
 subcategories C_g, Hom(C_g,C_h)=0 for g≠h, C_g⊗C_h⊂C_gh, unit in C_e,
 and duality C_g→C_(g⁻¹). Objects of its additive completion have finite
@@ -95,29 +97,43 @@ to a category with infinitely many simple classes.
 
 ### 0.2 Relative half-braidings, morphisms and basic theory
 
-For a rigid monoidal inclusion D→C construct Z(C;D) on pairs (A,σ),
-where A∈C and σ_Y:A⊗Y≅Y⊗A is natural for all D-morphisms and obeys
-the tensor and unit half-braiding equations. A morphism f:(A,σ)→(B,ρ)
-is f:A→B satisfying (id_Y⊗f)σ_Y=ρ_Y(f⊗id_Y). Construct identities,
-composition, the extensionality lemma and the conservative monoidal
-forgetful functor. Construct the tensor half-braiding by moving B then A
-past Y, its unit, duals and pivotal comparisons; prove traces agree with
-C. Supply finite sums, idempotent splittings and abelian structure when
-C is abelian and tensoring with D is exact (in particular when D is rigid).
+For a monoidal inclusion F:D→C, use the native relative centre of F.
+Its objects (A,σ) carry σ_Y:A⊗F(Y)≅F(Y)⊗A, natural in Y∈D with the
+tensor and unit laws. Its morphism square is
+(id_(F(Y))⊗f)σ_Y=ρ_Y(f⊗id_(F(Y))). Use the native tensor, which moves
+the second factor and then the first past F(Y), the unit, the faithful
+monoidal forgetful functor reflecting isomorphisms, and the
+preadditive, linear and finite-biproduct instances under the ambient
+hypotheses. Use the native monoidal identity-functor comparison for
+D=C.
 
-Set Z_G(C)=Z(C;C_e) and Z_g(C) to be its homogeneous component with
-underlying object in C_g. Prove the neutral component is the ordinary
-native centre Z(C_e), with its actual braided/pivotal comparison, not the
-whole ordinary centre Z(C). Recover native `Center C` when D=C and
-recover C for the trivial rigid subcategory under purity. These are
-equivalences with object, morphism and tensor comparisons.
+Lift split idempotents from C to the relative centre. Construct duals
+when C is rigid and D is closed under both duals. For pivotal C and a
+pivotal subcategory D, lift the pivotal structure and identify the left
+and right traces with those in C via the forgetful map on unit
+endomorphisms. If C is pure, prove that map is an isomorphism and
+purity lifts. For abelian C, lift kernels and cokernels using exact
+tensoring on both sides by F(Y), available when F(Y) has left and
+right duals in C. For the full one-object subcategory on the unit,
+purity makes the canonical unit half-braiding natural for every unit
+endomorphism. Use it to construct the monoidal equivalence with C.
 
-*Needs:* §0.1; Mathlib native half-braidings, `Center`, functors,
-natural isomorphisms, `Karoubi` and finite biproducts;
-TensorMoritaAndCentres §3.1; PivotalSpherical §§2.1, 3.1–3.4.
+Set Z_G(C)=Z(C;C_e) using the neutral inclusion. Define Z_g(C) by
+underlying objects in C_g and prove the homogeneous decomposition and
+tensor-degree laws. Identify the neutral component with the ordinary
+centre of C_e using fullness of the neutral inclusion and the native
+identity-functor comparison on C_e. Verify the braided and pivotal
+structures in this identification.
 
-Sources: [GC] §§4.1–4.3. The relative construction and its graded carrier
-are targets here; ordinary-centre finiteness is not a relative-centre proof.
+*Needs:* §0.1; OcneanuRigidity §§1.1–1.2; Mathlib native
+`Center`, functors, natural isomorphisms, `Karoubi` and finite
+biproducts; TensorMoritaAndCentres §3.1; PivotalSpherical §§2.1, 3.1–3.4.
+
+Sources: [GC] §§4.1–4.3, equations (17)–(18) and Theorem 4.1.
+Use §4.2 for the half-braiding convention and inherited structures.
+Theorem 4.1 assumes nonsingular pivotal G-grading for the crossing of
+§1.1. The enhancements and graded structure here are built on the
+supplied carrier.
 
 ## Layer 1: crossing and graded free objects
 
@@ -334,6 +350,7 @@ carrier. The group-valued enhancements are constructed here.
 *Needs:* §§0.1–0.2 and 1.1;
 DiagrammaticCoherence §§1.1–1.4, 6.1, 7.1, 8.1–8.2;
 GeometricTopology §§1.1, 1.3, 1.5, 1.7, 5.1–5.2, 11.2–11.3;
+ClassifyingSpaces §§1.1–1.2;
 Mathlib fundamental groupoids, homotopy and native monoidal functors.
 
 Sources: [II] §§3–10; [III] §§3–8. Graphical moves have algebraic
@@ -355,39 +372,39 @@ choices and multiplicativity for disjoint unions. Construct its version
 with embedded colored G-graphs, all sums degree-matched.
 
 Under Δ₊=Δ₋=r, construct the graph HQFT on 3.1's cobordisms.
-Give its surface module and maps explicitly by the following decorated
-universal construction, rather than treating the surface Hom-space
-formula as a definition. For a B-colored G-surface Σ let F_Σ be the
-free k-module on boundary-parameterized colored graph G-cobordisms
-N:∅→Σ, and let F′_Σ be the free k-module on P:Σ→∅. Work in a fixed
-universe of geometric representatives and impose the already established
-boundary-preserving homeomorphism, G-homotopy and colored-graph relations.
-Extend the pairing ⟨P,N⟩=τ_B(P∘N) k-bilinearly, using this section's
-closed graph invariant. Set
+Form the k-linear envelope of that graph-cobordism category with its
+boundary-preserving homeomorphism, G-homotopy and colored-graph
+relations. Extend disjoint union bilinearly to make the envelope
+symmetric monoidal and k-linear. Put U=∅ and extend τ_B linearly to an
+evaluation ev:End(U)→k. Verify ev(id_U)=1 and
+ev(a ≫ b)=ev(a)ev(b) on endomorphisms of U, where composition
+corresponds to disjoint union. These are the hypotheses for the
+supplier's unit normalization and conditional strong monoidality.
 
-    R_Σ = {v∈F_Σ | ⟨w,v⟩=0 for every w∈F′_Σ},
-    τ_B(Σ) = F_Σ/R_Σ.
+Use the native universal construction on this envelope. For a colored
+surface Σ the filling module is Hom(U,Σ) and the cap module is
+Hom(Σ,U). The state module is the quotient of the filling module by
+the submodule invisible to every cap, using
+⟨P,N⟩=ev(N ≫ P). Its map for W:Σ→Σ′ sends [N] to [W∘N].
+The native construction provides descent, the identity and composition
+laws, cap separation on states, the identification of the state at U
+with k, and the coherent lax unit and disjoint-union maps
+[N]⊗[N′]↦[N⊔N′]. Identify these maps under the graph-cobordism
+presentation. The cap quotient and perfect pairing with the
+opposite-surface states are part of the geometric comparison below.
 
-For W:Σ→Σ′ define τ_B(W)[N]=[W∘N]. Prove descent by
-⟨P,W∘v⟩=⟨P∘W,v⟩ for every cap P:Σ′→∅; then prove the identity,
-composition and G-homeomorphism equations. The vector of a filling is
-its class [N]. Normalize the empty module by the closed evaluation
-F_∅→k, including τ_B(∅)=k and the value of the empty cobordism.
-The same quotient construction gives a cap module F′_Σ/R′_Σ and a
-nondegenerate bilinear pairing; it does not yet identify that module
-with the full linear dual or prove finite projectivity.
-
-Construct the disjoint-union map [N]⊗[N′]↦[N⊔N′] and prove that
-both radicals descend, including caps connecting boundary components.
-Prove its surjectivity and inverse, not merely its lax monoidal laws.
-Prove finite projectivity and an explicit comparison with [III] formula
-(8), with the specified generators, handle-loop G-holonomies, marked
-colors, right crossing and dual-tensor order. Reduce graph fillings to
-standard parameterized handlebodies by relative G-surgery and prove the
-coupon relations and inverse comparison. The ordinary relative-surgery
-and handlebody laws retain their geometric and modular-functor suppliers;
-this section owns their G-decorated extension and comparison. No general
-universal construction implies the finite handle-module formula.
+Prove finite projectivity, invertibility of the actual lax tensor maps
+and the comparison with [III] formula (8). The native strong-monoidality
+criterion applies if every object admits a finite identity resolution
+∑ᵢ (bᵢ ≫ aᵢ)=id_Σ in the category where it is invoked, for fillings
+aᵢ:U→Σ and caps bᵢ:Σ→U. Spanning of state vectors alone gives no such
+identity in the linear envelope. Establish the resolution in an
+appropriate quotient with compatible evaluation and states before
+using that criterion there, or prove invertibility of the tensor maps
+directly on states. Use relative G-surgery to reduce fillings to the
+standard parameterized handlebodies, with their marked colors,
+G-holonomies, right crossing and dual-tensor order. Prove the coupon
+relations and both directions of the comparison.
 
 More explicitly, fix the surface generators and signed marked-color word
 of [III] §8.2, and set
@@ -424,8 +441,8 @@ matrix in these bases is K_Σ′⁻¹B_W. Prove the cut-and-glue identity
 B_(V∘W)=B_V K_Σ′⁻¹ B_W and B_(id_Σ)=K_Σ; they give composition
 and identity. Prove basis changes conjugate these matrices, and the
 disjoint-union bases give K_(Σ⊔Σ′)=K_Σ⊗K_Σ′. This specifies the
-operator, its comparison with [W∘N], and its strong tensorator, rather
-than referring to unspecified gluing maps. Over a general coefficient
+operator, its comparison with the supplied postcomposition map,
+and the invertibility of the tensorator on these state modules. Over a general coefficient
 ring use the finite projective module and its dual pairing instead of
 assuming a global basis or a free module.
 
@@ -440,29 +457,27 @@ and that the operators are independent of parameterizations. Transport
 the strict-source construction to the native non-strict monoidal and
 crossing conventions with explicit associators, tensorators and duality
 comparisons; a surface-space isomorphism alone supplies none of these maps.
-Prove the functor and monoidal unit/disjoint-union equations. Its
-closed graph formula reduces to r^(−n−1)Σ_(J_i∈J_(g_i))
+Identify the contraction operators with the supplied state maps and
+the unit and tensor maps with their native counterparts. Its closed
+graph formula reduces to r^(−n−1)Σ_(J_i∈J_(g_i))
 (∏_i dim J_i)F_B(L∪Ω;J_i). For general B retain the projective
 gluing defect and its signature/cocycle calculation from the same
 normalization. Do not call that projective assignment an honest functor;
-the general Lagrangian/Maslov-enriched HQFT is outside this charter.
+the general Lagrangian/Maslov-enriched HQFT is outside this roadmap.
 The strict-source gluing multiplier is (r·Δ₋⁻¹)^μ, with μ the
 Maslov index of the three boundary Lagrangians. It is 1 in the
 anomaly-free case. Prove that the latter operators descend to 3.1's
 unenriched graph-cobordism category, rather than silently forgetting
 the extra data in the projective case.
 
-Prove nondegeneracy in the sense of [III] §8.1: for every colored
-G-surface Σ, the k-module τ_B(Σ) is spanned by the vectors
-τ_B(N,Ω)(1) for graph G-cobordisms (N,Ω):∅→Σ. Construct graph
-fillings realizing the surface Hom-space generators, and prove the
-spanning assertion with all marked-point colors and degree constraints.
-The quotient is generated by these filling classes even for disconnected
-surfaces; the handlebody comparison must preserve that generation.
-Use the separately proved strong monoidality for its tensor-product
-identification. Perfect cylinder pairings and finite projectivity
-are separate targets; they do not by themselves imply this spanning
-condition needed in §4.2.
+The state quotient is spanned by graph filling classes for every
+surface, including disconnected surfaces. To obtain nondegeneracy in
+the sense of [III] §8.1 for the handlebody model used in §4.2, identify
+these classes with the graph-cobordism vectors of that model. Construct
+the fillings realizing its prescribed Hom-space generators, including
+their marked-point colors and degree constraints. Use the proved
+invertibility of the tensorator for the tensor-product identification
+on disconnected surfaces.
 
 For Z_G(C) use 2.1's rank D and anomaly identities. This is the surgery
 graph HQFT compared in Layer 4. The ungraded supplier is consumed for
@@ -473,15 +488,20 @@ arbitrary-G surgery have already been constructed.
 ReshetikhinTuraevSurgeryInvariants §§0.1–0.2, 1.1–1.2, 2.1;
 ModularFunctorsAndAnomalyReconstruction §§2.3, 3.1–3.4 for ordinary
 relative surgery and handlebody maps;
-BraidedFusionAndModularData §3.1; Mathlib finite sums and linear maps.
+BraidedFusionAndModularData §3.1; Tau Ceti
+`CategoryTheory.Linear.UniversalConstruction`; Mathlib finite sums and
+linear maps.
 
-Sources: [UC] Proposition 3.5 and its complete proof, printed pp. I–5–I–6,
-for free filling modules, radicals, induced maps and lax monoidality;
-its statement is over ℂ on ordinary cobordisms. The k-linear and
-G-decorated descent identities are explicit targets above; its
-SU(2) Theorem 7.9 is not a general G-modular theorem. [UC] §7.1,
-Theorem 7.1 and §7.2, printed pp. I–33–I–35, explain why finiteness
-and anomaly correction cannot be inferred from the quotient alone.
+Sources: [UC] Proposition 3.5 and proof (printed I–5–I–6) start with a
+diffeomorphism-invariant, disjoint-union-multiplicative ℂ-valued
+function on closed ordinary cobordisms. They give the nondegenerate
+lax monoidal quantization by pairing fillings with caps, without
+a finite-dimensional or strong-monoidal conclusion. Theorem 7.1
+(printed I–33) gives an infinite-dimensional torus quotient for the
+ordinary RT invariant at r≥3. Section 7.2 (from printed I–34) changes
+the cobordism data, and Theorem 7.9 (printed I–35) gives the TQFT for
+the extended SU(2) invariant on that modified category. For the
+k-linear construction on graph cobordisms use the native API.
 [II] §§11–13, Theorem 13.1 and formula (63);
 [III] §§8.1–8.2 and formulas (8)–(9); [TU00] §§10.2–10.4 for boundary
 vectors, cylinder pairings, contraction operators and the Maslov multiplier.
@@ -524,8 +544,9 @@ Thus the χ-core HQFT pulled back along the bordism equivalence is
 symmetrically monoidally isomorphic to its K(G,1)-presentation theory,
 with equal closed scalars. Use this identification rather than building
 a second χ-core state sum. This comparison takes its inputs directly
-from §§1.2 and 2.2 of the χ-core; it does not use that roadmap's
-aspherical-comparison section.
+from §§1.2 and 2.2 of the χ-core. No section of that roadmap supplies or
+consumes this specialization: its §3.1 is limited to constant maps,
+push-forwards and phantom-map controls.
 For arbitrary discrete G over the stated coefficient ring, extend these
 interfaces using finite color sets in each fixed component. Construct G-skeletons,
 region labels, branch order/signs, finite colorings in each fixed C_g,
@@ -556,7 +577,6 @@ G-state-sum HQFT; G={e} recovers the supplier comparison.
 *Needs:* §§0.1–0.2, 1.1–1.2, 2.1 and 3.1;
 TuraevViroStateSum §§0.1–0.2, 1.1–1.2, 2.1–2.3;
 CrossedModuleHomotopyStateSums §§1.2, 2.2;
-ClassifyingSpaces §§1.1–1.3, 2.2;
 Mathlib finite biproducts, `ModuleCat`, linear maps and projective modules.
 
 Sources: [I] Theorems 7.1/8.4 and §§7–8;
@@ -662,7 +682,7 @@ the arbitrary-G algebraically closed-field theorem is proved here.
 
 ## Scope and ownership
 
-This charter owns relative/graded centres, the nonsingular pivotal
+This roadmap owns relative/graded centres, the nonsingular pivotal
 crossing construction, the arbitrary-G finite-component coends and
 modularity theorem, graded graph evaluation, anomaly-free surgery graph
 HQFT, arbitrary-G graph state sums and their full centre comparison.
@@ -676,19 +696,20 @@ arbitrary E and H over a field, with its lower algebraic layer over a
 ring. Section 3.3 here consumes only that core at χ=(1→G) and owns the
 full specialization/K(G,1)-presentation comparison, arbitrary-G/ring
 extension and relative-centre-colored graph enhancement. No second
-χ-core closed contraction or cylinder theory is built here.
+χ-core closed contraction or cylinder theory is built here, and no
+section of the χ-core roadmap depends on this roadmap.
 
 The existing finite-group equivariantization, ordinary centres, ungraded
 RT surgery and TV skeleton/cylinder theory retain their owners. No
 finite-group theorem is silently applied to arbitrary G and no
 char-zero-only supplier endpoint proves the D≠0 field statement.
 
-[Suggested.lean](Suggested.lean) gives `relativeCentreHom_comp`, a
-sanity check on the relative-morphism composition square using native
-tensor morphisms. It is an aid, not an exhaustive
-checklist: the README is definitive. Graded carriers, π/Γ/δ, coends,
-graph cobordisms and both HQFT comparisons are named construction
-targets, not bare Prop inputs. The admitted signature is not a proof.
+[Suggested.lean](Suggested.lean) retains `relativeCentreHom_comp`
+as an illustrative tensor-morphism square on bare component families.
+Its composition law is already supplied by the category instance on
+the native relative centre. The construction targets are this README's
+G-graded monoidal carrier with its crossing, π/Γ/δ and coends, and the
+G-surface and graph-cobordism category with both HQFT comparisons.
 
 ## Exact supplier contracts
 
@@ -698,12 +719,41 @@ TensorGroupActionsAndEquivariantization §§0.1/3.1 supplies the left
 crossing convention, action coherence and finite homogeneous extension;
 §1.1b supplies normal-extension section formulas. Sections 0.1 and 1.1
 here construct the arbitrary-G carrier and explicit right/left/reversal
-adapters. TensorMoritaAndCentres §3.1 supplies the ordinary native centre,
-not the graded relative centre. PivotalSpherical supplies native traces,
+adapters. TensorMoritaAndCentres §3.1 supplies the ordinary native centre.
+PivotalSpherical supplies native traces,
 partitions, ordinary induction and averaging. Its char-zero finite-centre
 theorems keep those hypotheses. BraidedFusionAndModularData supplies
 ordinary S/Gauss-sum interfaces; §2.1 here constructs their nonzero-D
 extension and identifies them only on the neutral centre.
+
+### From OcneanuRigidity and the native relative centre
+
+OcneanuRigidity §§1.1–1.2 supply the basic centre of a monoidal functor
+and the identity-functor comparison. At the Tau Ceti pin use
+`Functor.RelativeHalfBraiding`, `Functor.RelativeCenter`,
+`RelativeCenter.ext`, `RelativeCenter.forget`,
+`RelativeHalfBraiding.tensor`, `RelativeHalfBraiding.tensorUnit`, and
+`RelativeCenter.centerEquiv` (or its inverse for Z(id)→Center).
+The carrier accepts a lax monoidal functor. In §0.2 it is instantiated
+at the monoidal inclusion. The ambient category supplies
+monoidal preadditivity, linearity and finite biproducts for the
+corresponding centre instances.
+
+### From the native universal construction
+
+In Tau Ceti's `TauCeti.UniversalConstruction` namespace, `radical`,
+`State`, `stateMap_mk`, `stateMap_id`, `stateMap_comp`, `stateFunctor`
+and `statePairing_injective` take a k-linear category, an object U,
+and a linear evaluation of End(U). The last gives injectivity into
+the dual of the outgoing test module. With U the monoidal unit and
+monoidal linearity, `stateFunctorLaxMonoidal` and
+`stateFunctorLaxBraided` supply the coherent tensor and unit maps in
+the symmetric case. Multiplicativity under composition and unit
+normalization give `unitEquiv`. The conditional
+`stateFunctorMonoidalOfIdEqSum` additionally requires finite
+identity resolutions through U. Section 3.2 supplies the geometric
+envelope, the evaluation laws, and the finite, strongly monoidal
+handlebody comparison on the resulting states.
 
 ### From geometric and TQFT roadmaps
 
@@ -714,8 +764,8 @@ tracks, meridians and their colored coherence. ReshetikhinTuraevSurgeryInvariant
 supplies ordinary Kirby identities and normalizations;
 ModularFunctorsAndAnomalyReconstruction §§2.3, 3.1–3.4 supplies the
 ordinary surgery functor, handlebody maps and anomaly-free descent.
-Section 3.2 builds the G-enhancement and its decorated filling-quotient
-comparison, without a second ordinary surgery functor. TuraevViroStateSum supplies ordinary skeleton moves,
+Section 3.2 builds the G-enhancement and identifies its handlebody
+model with the native filling states. TuraevViroStateSum supplies ordinary skeleton moves,
 boundary normalization and cylinder images; section 3.3 builds the
 arbitrary-G and graph enhancement. TuraevViroCentreComparison supplies
 the characteristic-zero G={e} comparison for the explicit specialization
@@ -729,13 +779,19 @@ over a field, using finite simple sets per fixed H-component and
 invertible neutral dimension. Section 3.3 here specializes that core to
 χ=(1→G) and owns the complete comparison with spherical G-fusion input,
 pointed K(G,1) surfaces/bordisms, closed scalars and cylinder-image
-HQFTs. Only the core §§1.2, 2.2 is an input: its aspherical-comparison
-section consumes this result and is not a prerequisite. The core theory,
-shared surgery and classifying-space nerve retain their respective
-supplier owners; this roadmap adds the arbitrary-G/ring extension and
+HQFTs. Only the core §§1.2, 2.2 is an input. Its §3.1 is limited to
+constant maps, push-forwards and phantom-map controls and neither
+supplies nor consumes this specialization. The core theory, shared
+surgery and classifying-space nerve retain their respective supplier
+owners; this roadmap adds the arbitrary-G/ring extension and
 relative-centre-colored graph enhancement.
 
 ## References
+
+The book locators [HQFT] and [TV] below are indirect citations from
+[II] and [III]; the books have not been independently read. The stated
+construction targets do not claim that these locators verify the full
+arbitrary-G/ring or graph comparison.
 
 - [GC] V. Turaev and A. Virelizier, *On the graded center of graded
   categories*, [arXiv:1208.5696v1](https://arxiv.org/html/1208.5696v1),
@@ -762,16 +818,16 @@ relative-centre-colored graph enhancement.
 - [TV] V. Turaev and A. Virelizier, *Monoidal Categories and Topological
   Field Theory*, Progress in Mathematics 322, Birkhäuser, 2017.
   The locators used by [III] are Theorem 5.4 for the Gauss sums,
-  Theorems 15.7, 16.1–16.2 for state-sum/graph constructions,
+  §15.7 and Theorems 16.1–16.2 for state-sum/graph constructions,
   §17.4 for the surface comparison and Lemma 17.2 for the
   nondegenerate-functor comparison.
 - [UC] F. Costantino, *Notes on Topological Quantum Field Theories*,
   Winter Braids Lecture Notes 2 (2015), Course I, 1–45,
   [publisher PDF](https://proceedings.centre-mersenne.org/item/10.5802/wbln.7.pdf),
-  Proposition 3.5 and proof, printed I–5–I–6; §7.1, Theorem 7.1
-  and §7.2, printed I–33–I–35. These ordinary ℂ-linear results
-  support the specified algebraic method, not the G-decorated or
-  arbitrary-ring finiteness and strong-monoidality targets.
+  Proposition 3.5 and proof, printed I–5–I–6; §7.1, Theorem 7.1,
+  printed I–33; §7.2, printed I–34 onward; Theorem 7.9, printed I–35.
+  These sections concern ordinary ℂ-linear quantization and the
+  change of cobordism data for the extended SU(2) invariant.
 - [Mü] M. Müger, *From subfactors to categories and topology. II.
   The quantum double of tensor categories and subfactors*,
   Journal of Pure and Applied Algebra 180 (2003), 159–219,

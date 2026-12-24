@@ -1,0 +1,12 @@
+# Progress log: CircularDataInference
+
+An append-only record of what landed on the CircularDataInference roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"5978f98c2051086eae00fb466054322b314e10b6","prs":[60495],"roadmap":"CircularDataInference","to_sha":"5eceea9073037a033fd61c84f586d182422eb7f2"}-->
+## CircularDataInference: 2026-12-16 to 2026-12-16 (`5978f98` to `5eceea9`)
+
+The roadmap's first headline theorem has landed: the maximum-entropy property of the von Mises–Fisher law ([`klDiv_vonMisesFisherMeasure_le`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/VonMisesFisher/MaximumEntropy.html#TauCeti.Probability.klDiv_vonMisesFisherMeasure_le), TauCeti#60495). For `κ ≥ 0`, among the probability laws on the unit sphere whose mean vector is `A_d(κ) m`, the von Mises–Fisher law of direction `m` and concentration `κ` has the least relative entropy with respect to the uniform law, and it is the only law that attains it ([equality case](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/VonMisesFisher/MaximumEntropy.html#TauCeti.Probability.klDiv_eq_klDiv_vonMisesFisherMeasure_iff)). The proof follows the roadmap's route through a [Pythagorean identity](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/VonMisesFisher/MaximumEntropy.html#TauCeti.Probability.klDiv_uniformSphereMeasure_eq_klDiv_vonMisesFisherMeasure_add): the divergence of `P` from the uniform law is its divergence from the von Mises–Fisher law plus that of the von Mises–Fisher law from the uniform law. This uses the description of the law as a [tilt of the uniform law](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/VonMisesFisher/MaximumEntropy.html#TauCeti.Probability.vonMisesFisherMeasure_eq_tilted) and the finiteness of its relative entropy.
+
+The same work named the mean resultant length [`vmfMeanResultantLength`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/VonMisesFisher/Moments.html#TauCeti.Probability.vmfMeanResultantLength), `A_d = I_{d/2} / I_{d/2-1}`, and restated the mean formula in terms of it, so the mean of the law is `A_d(κ) m` in every dimension `d ≥ 2`. The fact that `A_d` is strictly increasing from `[0, ∞)` onto `[0, 1)` has not landed, and that is what the maximum-likelihood theorem is waiting for.

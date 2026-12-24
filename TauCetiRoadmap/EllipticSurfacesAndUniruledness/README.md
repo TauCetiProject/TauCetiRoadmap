@@ -265,10 +265,8 @@ K6.1, K6.0, K7.2.
 Prove the coherent Künneth formula for schemes over a field: for quasi-compact schemes X, Y over
 k with affine diagonal and quasi-coherent F on X, G on Y,
 H^n(X ×_k Y, pr₁*F ⊗ pr₂*G) ≅ ⊕_(p+q=n) H^p(X, F) ⊗_k H^q(Y, G), naturally in F and G (Stacks,
-Lemma 33.29.1, tag 0BED). SchemeAndStackFoundations does not state it, so it is built here. This is
-the statement that CrystallineCohomologyPartII (§6.8, and `gap:quasi-coherent-kunneth` in its
-supplier contract "From TauCetiRoadmap.SchemeAndStackFoundations") asks SchemeAndStackFoundations to
-provide; this section proves it.
+Lemma 33.29.1, tag 0BED). SchemeAndStackFoundations does not state it, so it is built here.
+CrystallineCohomologyPartII §6.8 consumes it, for A ×_k A with A an abelian variety.
 
 For schemes X, Y smooth over k prove Ω¹_(X×Y) ≅ pr₁*Ω¹_X ⊕ pr₂*Ω¹_Y, hence
 Ω^p_(X×Y) ≅ ⊕_(i+j=p) pr₁*Ω^i_X ⊗ pr₂*Ω^j_Y, ω_(X×Y) ≅ pr₁*ω_X ⊗ pr₂*ω_Y and
@@ -968,6 +966,10 @@ Layers 1–3; K3Surfaces §0.1; NeronModelsAndSemistableAbelianVarietiesPartII �
   minimality, `ratFuncMapDegree` and the functional j-invariant), §3.2 (`HasWeightAtMost`, reduction
   to short form), §3.3 (the Weierstrass model), §3.4 (χ(O_S) = d) and §3.7 (fibrations without a
   section). Applications of its quartic j-maps use §4.1 here to conclude non-uniruledness.
+- The HilbertModularSurfaces roadmap, §§5.1–5.2, consumes Convention 4 and §0.3 (the invariants
+  of a smooth projective surface, with h^(1,0) = q over ℂ), §§1.2 and 1.4 (birational invariance
+  of P_m, p_g, q and χ along its contractions to a minimal model) and §1.3 (P_m = 0 for m ≥ 1 on
+  rational surfaces), in the case n = 2, k = ℂ.
 
 ## Scope and ownership
 
@@ -1005,9 +1007,9 @@ symbols are EllipticCurves Layer 4. Bertini's irreducibility theorem is
 LefschetzPencilsAndVanishingCycles §5.1, and relative generic smoothness in characteristic zero is
 GenericDoublePointInterpolation §2.0.
 
-**Corollaries elsewhere.** HilbertModularSurfaces §5.1 states the complex surface case of the
-birational invariance of the plurigenera for its minimal-model API; it is the case n = 2,
-k = ℂ of §1.2.
+**Corollaries elsewhere.** HilbertModularSurfaces §5.1 cites the complex surface case of the
+birational invariance of P_m, p_g, q and χ for its minimal-model API: the case n = 2, k = ℂ of
+§§1.2 and 1.4.
 
 **Not owned here.** The Enriques–Kodaira classification, the Kodaira dimension, minimal models and
 Castelnuovo's contractibility criterion (over ℂ these are HilbertModularSurfaces §§5.1–5.2);

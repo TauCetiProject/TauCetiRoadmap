@@ -14,7 +14,7 @@ An explicit map embeds integral quartics into pairs of ternary quadratic forms. 
 
 Beyond genus one, let f be a binary form of even degree n ≥ 4 with nonzero leading coefficient and discriminant over a global field of characteristic not 2. The roadmap studies pencils of symmetric n × n matrices with invariant f. If the hyperelliptic curve of f has a divisor of degree one over every completion, the locally soluble SLₙ/μ₂-orbits correspond to the locally soluble two-covers of the degree-one torsor of its Jacobian.
 
-The roadmap builds on [ArithmeticStatisticsPartI](../ArithmeticStatisticsPartI/README.md), which provides the families of forms with their invariants and heights. Tau Ceti's explicit two-descent provides the 2-Selmer group compared with the quartic orbits, and EllipticCurves identifies it with the cohomological 2-Selmer group. The later arithmetic-statistics parts use these dictionaries.
+The roadmap builds on [ArithmeticStatisticsPartI](../ArithmeticStatisticsPartI/README.md), which provides the families of forms with their invariants and heights. [GenusOneCurvesAndJacobians](../GenusOneCurvesAndJacobians/README.md) supplies the genus-one models of degrees 2 to 5: binary quartic covariants, ternary cubic invariants and projections, covering maps, stabilizers, the soluble and Selmer classes of models and their minimisation; the binary-quartic, stabilizer and degree-three-to-five statements here are its corollaries in the normalizations of arithmetic statistics. Tau Ceti's explicit two-descent provides the 2-Selmer group compared with the quartic orbits, and EllipticCurves identifies it with the cohomological 2-Selmer group. The later arithmetic-statistics parts use these dictionaries.
 
 Everything sits in one layer. After orders in étale algebras over a Dedekind domain, it treats cubic, quartic and quintic rings, then binary quartics. Symmetric pencils, genus-one stabilizers and descent in degrees three to five close it.
 
@@ -672,27 +672,17 @@ For the proof, PGL2-invariance: if `f(x,y) = z²`, then its twisted transform ha
 
 - `(x²+y²)(x²+2y²) = x⁴+3x²y²+2y⁴` is reducible over Q but has no rational projective zero.
 
-**Covariants of a binary quartic.** For `g = (a, b, c, d, e)`, the quartic covariant is `g_4 = (3b^2 - 8ac) X^4 + 4(bc - 6ad) X^3 Y + 2(2c^2 - 24ae - 3bd) X^2 Y^2 + 4(cd - 6be) X Y^3 + (3d^2 - 8ce) Y^4` (`= -(1/3)` times the Hessian determinant of g where 3 is invertible), and the sextic covariant is `g_6 = (b^3 + 8a^2 d - 4abc) X^6 + 2(16a^2 e + 2abd - 4ac^2 + b^2 c) X^5 Y + 5(8abe + b^2 d - 4acd) X^4 Y^2 + 20(b^2 e - ad^2) X^3 Y^3 - 5(8ade + bd^2 - 4bce) X^2 Y^4 - 2(16ae^2 + 2bde - 4c^2 e + cd^2) X Y^5 - (d^3 + 8be^2 - 4cde) Y^6`. Under the twisted action they transform as `g_4(γ * g) = γ * g_4(g)` (weight -2 twist, like g) and `g_6(γ * g)(x,y) = (det γ)^{-3} g_6(g)((x,y) γ)`.
-
-Cremona-Fisher normalization; the seminvariants are `p = 3b^2 - 8ac = g_4(1,0)`, `r = b^3 + 8a^2 d - 4abc = g_6(1,0)`.
+**Covariants of a binary quartic.** For `g = (a, b, c, d, e)`, the quartic covariant `g_4` and the sextic covariant `g_6` are the Cremona–Fisher covariants of GenusOneCurvesAndJacobians §1.7, with `g_4 = (3b^2 - 8ac) X^4 + 4(bc - 6ad) X^3 Y + 2(2c^2 - 24ae - 3bd) X^2 Y^2 + 4(cd - 6be) X Y^3 + (3d^2 - 8ce) Y^4 = -(1/3)(F_xx F_yy - F_xy^2)` where 3 is invertible. Under the twisted action, `g_4(γ * g) = γ * g_4(g)` and `g_6(γ * g)(x,y) = (det γ)^{-3} g_6(g)((x,y) γ)`. The seminvariants are `p = g_4(1,0) = 3b^2 - 8ac` and `r = g_6(1,0) = b^3 + 8a^2 d - 4abc`.
 
 The required API is:
 
-- `BinaryQuartic.hessian`: The quartic covariant `g_4`.
+- `BinaryQuartic.hessian`: the quartic covariant `g_4` of GenusOneCurvesAndJacobians §1.7.
 
-- The seven coefficients of `g_6`.
+- `BinaryQuartic.sexticCovariant`: the sextic covariant `g_6` of GenusOneCurvesAndJacobians §1.7, evaluated at a point `(x, y)`.
 
-- Evaluation of `g_6`.
+For the proof, this is GenusOneCurvesAndJacobians §1.7 (covariance and the Hessian relation).
 
-- `g_4` is equivariant for the twisted action.
-
-- `g_6` transforms with the factor `(det γ)^{-3}`.
-
-- `g_4 = -(1/3)(F_xx F_yy - F_xy^2)`.
-
-For the proof, Define by the explicit coefficients. Equivariance: Cremona-Fisher Lemma 5 (a proper equivalence `(M, λ)` sends `g_4` to `λ^2 g_4^M` and `g_6` to `λ^3 μ^3 g_6^M`); a polynomial identity. The Hessian relation: expand `F_xx F_yy - F_xy^2`.
-
-*Needs:* ArithmeticStatisticsPartI, binary quartic form (§0.3), ArithmeticStatisticsPartI, binary quartic invariants (§0.3).
+*Needs:* GenusOneCurvesAndJacobians §1.7 (binary quartic covariants), ArithmeticStatisticsPartI, binary quartic form (§0.3).
 
 ([8], Section 1, printed p. 2.)
 
@@ -704,15 +694,13 @@ For the proof, Define by the explicit coefficients. Equivariance: Cremona-Fisher
 
 - At the root `(1, 1)` of `x^4 - y^4` the Hessian covariant is `48 ≠ 0`.
 
-**Syzygy of binary quartic covariants.** For every binary quartic g over a commutative ring, `27 g_6(x,y)^2 = g_4(x,y)^3 - 48 I(g) g(x,y)^2 g_4(x,y) - 64 J(g) g(x,y)^3`.
+**Syzygy of binary quartic covariants.** For every binary quartic g over a commutative ring, `27 g_6(x,y)^2 = g_4(x,y)^3 - 48 I(g) g(x,y)^2 g_4(x,y) - 64 J(g) g(x,y)^3`, and `Res(g, g_6) = Δ(g)^3`.
 
-Polynomial identity in `ℤ[a, b, c, d, e, x, y]`.
+For the proof, this is GenusOneCurvesAndJacobians §1.7.
 
-For the proof, Expand both sides as an integral polynomial identity (Cremona-Fisher Section 1).
+*Needs:* covariants of a binary quartic (§1.5), GenusOneCurvesAndJacobians §1.7 (binary quartic covariants).
 
-*Needs:* covariants of a binary quartic (§1.5), ArithmeticStatisticsPartI, binary quartic invariants (§0.3).
-
-([8], Section 1, printed p. 2.)
+([8], Section 1, printed p. 2; [8], proof of Lemma 3, printed p. 3, for the resultant.)
 
 **Checks.**
 
@@ -942,11 +930,11 @@ char K not 2, 3; the discriminant is nonzero.
 
 `BinaryQuartic.stabilizer_twoTorsion` in `Suggested.lean` states the group isomorphism as an injective homomorphism from native two-torsion into `PGL₂(K)` whose image is exactly the proper stabilizer.
 
-For the proof, Order: stabilizer elements are the proper self-equivalences; by bilinear-factor-criterion-for-proper-equivalence they correspond to the K-rational bilinear factors of `F_{f,f}`: the trivial one and one for each K-rational root of the resolvent. Exponent 2: each nonidentity self-equivalence is represented by `M = (-alpha_2 alpha_1; -alpha_3 alpha_2)` (Cremona–Fisher §5, Remark 1 and the factorization following Theorem 12, pp.9–10). Its trace is 0, so `M^2 = -det(M) I` is scalar. The identity class is handled separately. `E(K)[2]`: its order is `1 + #`{roots of `x^3 - 27Ix - 27J` in K} (Tau Ceti `card_ker_nsmul_two`), and the roots correspond to those of `X^3 - 3IX + J` under `T = -3 φ`. Elementary abelian 2-groups of equal order 1, 2 or 4 are isomorphic. Over R: the resolvent has three real roots iff its discriminant `729 Δ` is positive.
+For the proof, Order: stabilizer elements are the proper self-equivalences; by bilinear-factor-criterion-for-proper-equivalence they correspond to the K-rational bilinear factors of `F_{f,f}`: the trivial one and one for each K-rational root of the resolvent. Exponent 2: each nonidentity self-equivalence is represented by `M = (-alpha_2 alpha_1; -alpha_3 alpha_2)` (Cremona–Fisher §5, Remark 1 and the factorization following Theorem 12, pp.9–10). Its trace is 0, so `M^2 = -det(M) I` is scalar. The identity class is handled separately. `E(K)[2]`: its order is `1 + #`{roots of `x^3 - 27Ix - 27J` in K} (Tau Ceti `card_ker_nsmul_two`), and the roots correspond to those of `X^3 - 3IX + J` under `T = -3 φ`. Elementary abelian 2-groups of equal order 1, 2 or 4 are isomorphic. Over R: the resolvent has three real roots iff its discriminant `729 Δ` is positive. Away from characteristic 5 this is also the case n = 2, `Φ = (0, f)`, of GenusOneCurvesAndJacobians §3.6 on K-points: the determinant-one elements of `𝒢_2(K)` fixing `(0, f)` are the `[(det γ)⁻¹, 0, γ]` (GenusOneCurvesAndJacobians §1.1), which modulo `Z_2(K)` form `Stab_{PGL2(K)}(f)`; the argument above is the one used in characteristic 5.
 
 *Needs:* bilinear factor criterion for proper equivalence (§1.6), pgl2 orbits and stabilizers of binary quartic forms (§1.5), `WeierstrassCurve.Affine.card_ker_nsmul_two` (Tau Ceti).
 
-([1], Theorem 3.2, second paragraph, printed p. 23; [12], Remark 4.3, printed p. 26.)
+([1], Theorem 3.2, second paragraph, printed p. 23; [12], Theorem 4.1 and Remark 4.3, printed p. 26.)
 
 **Checks.**
 
@@ -1002,9 +990,9 @@ For the proof, Into the Selmer group: for locally soluble g, `z(g)` has square n
 
 O a PID `(ℤ, ℤ_p, ℤ_(p))`. Primitivity means `Ideal.span (Set.range v) = ⊤`; the column j remains prescribed.
 
-For the proof, `O^3/Ov` is finitely generated and torsion-free (v primitive), hence free of rank 2 over the PID (Mathlib `Module.free_of_finite_type_torsion_free'`); so v extends to a basis of `O^3`. First permute the extended basis so that v is its j-th column. Its determinant is a unit u; multiply a different column by `u^{-1}`. This preserves the chosen column and makes the determinant 1, including the sign of the permutation.
+For the proof, this is the case m = 3 of GenusOneCurvesAndJacobians §1.6 (special linear transitivity on primitive vectors with a prescribed column).
 
-*Needs:* `Module.free_of_finite_type_torsion_free'` (Mathlib), `IsCoprime.exists_SL2_col` (Mathlib), `Matrix.SpecialLinearGroup` (Mathlib).
+*Needs:* GenusOneCurvesAndJacobians §1.6 (comparisons of model invariants), `Matrix.SpecialLinearGroup` (Mathlib).
 
 ([9], Lemma 3.13, printed pp. 14-15.)
 
@@ -1018,33 +1006,11 @@ For the proof, `O^3/Ov` is finitely generated and torsion-free (v primitive), he
 
 **Ternary cubic forms and their invariants.** A ternary cubic over a commutative ring R is `U = a x^3 + b y^3 + c z^3 + a_2 x^2 y + a_3 x^2 z + b_1 x y^2 + b_3 y^2 z + c_1 x z^2 + c_2 y z^2 + m x y z`. Its invariants `c_4(U)` (25 terms, degree 4) and `c_6(U)` (103 terms, degree 6) are the integer polynomials in the coefficients determined by Fisher's normalization `H(λ U + μ H) = 3(c_4 λ^2 μ + 2 c_6 λ μ^2 + c_4^2 μ^3) U + (λ^3 - 3 c_4 λ μ^2 - 2 c_6 μ^3) H`, where `H(U) = -(1/2) det`(Hessian of U); `c_4 = -216 abcm + 144 abc_1c_2 + ... + m^4` and `c_6 = 5832 a^2b^2c^2 - 3888 a^2 b b_3 c c_2 + ... - m^6`. For the Weierstrass cubic `y^2 z - x^3 - A x z^2 - B z^3` they are `c_4 = -48A` and `c_6 = -864B`, the usual invariants of `y^2 = x^3 + Ax + B`; and `c_4^3 - c_6^2 = 1728 Δ`. Substitution: `(U o M)(x, y, z) = U(M^T (x, y, z))`.
 
-Construct these as universal polynomials over `ℤ`, then evaluate their coefficients in R. The Hessian identity determines them over characteristic zero; neither division by 2 or 1728 nor uniqueness from that identity is asserted after specialization to characteristic two or three. Their leading terms agree with Fisher's printed partial expansions.
+These are the model space `X_3` and the invariants of GenusOneCurvesAndJacobians §1.3 (Fisher's ten coordinates, its convention 2), constructed there as universal polynomials over `ℤ` and evaluated in R; neither division by 2 or 1728 nor uniqueness from the Hessian identity is asserted after specialization to characteristic two or three. The Weierstrass cubic is the model `π_3(0, 0, 0, A, B)` of GenusOneCurvesAndJacobians §1.4, on which `c_i ∘ π_3 = c_i` gives `c_4 = -48A`, `c_6 = -864B`.
 
-The required API is:
+For the proof, GenusOneCurvesAndJacobians §§1.3–1.4.
 
-- Ternary cubics by ten coefficients (Fisher's coordinates).
-
-- Evaluation.
-
-- The invariant `c_4`.
-
-- The invariant `c_6`.
-
-- The cubic `U(M^T (x,y,z))`.
-
-- Evaluation of the substituted cubic.
-
-- The Weierstrass cubic `y^2 z - x^3 - A x z^2 - B z^3`.
-
-- `c_4 = -48 A`.
-
-- `c_6 = -864 B`.
-
-- `c_4^3 - c_6^2` is divisible by 1728 (defines `Δ`).
-
-For the proof, Compute `H(U)`, the first and second directional derivatives of H at U in the direction `H(U)`, and read off `c_4`, `c_6` from the `λ^2 μ` and `λ μ^2` coefficients (exact polynomial division by the coefficient a). Evaluate on the Weierstrass cubic.
-
-*Needs:* `Matrix.det` (Mathlib).
+*Needs:* GenusOneCurvesAndJacobians §1.3 (the invariants), GenusOneCurvesAndJacobians §1.4 (Weierstrass models).
 
 ([10], Section 7.2, printed p. 27; [9], Lemma 3.11, printed pp. 13-14.)
 
@@ -1066,9 +1032,9 @@ For the proof, Compute `H(U)`, the first and second directional derivatives of H
 
 Polynomial identities in the coefficients of U and the entries of M.
 
-For the proof, Both sides are polynomials; the identities are multiplicative in M, so it suffices to check them for elementary transvections and diagonal matrices over Q (these generate `GL3(Q)`, which is Zariski dense), and they then hold over every commutative ring (Cremona-Fisher-Stoll Theorem `2.8(i)`; Fisher, Section 4).
+For the proof, this is the transformation law of GenusOneCurvesAndJacobians §1.3 for n = 3.
 
-*Needs:* ternary cubic forms and their invariants (§1.7).
+*Needs:* ternary cubic forms and their invariants (§1.7), GenusOneCurvesAndJacobians §1.3 (the invariants).
 
 ([9], Theorem 2.8(i), printed p. 6.)
 
@@ -1080,19 +1046,9 @@ For the proof, Both sides are polynomials; the identities are multiplicative in 
 
 `U(0,1,0) = b = 0`. The generalized quartic `y^2 + f_2 y = f_1 f_3` of Cremona-Fisher-Stoll `(3.4)` becomes `F_U` after completing the square (times 4), which is how integrality at 2 is kept.
 
-The required API is:
+For the proof, `F_U` and the identities `I(F_U) = c_4(U)`, `J(F_U) = 2 c_6(U)` are the projection statement of GenusOneCurvesAndJacobians §1.6. In characteristic different from 2, when `f_1(x,z) ≠ 0`, the two residual intersection points of the line with slope `(x : z)` are rational (with multiplicity) iff `F_U(x,z)` is a square; the direction `f_1(x,z)=0` requires the separate linear/tangent case.
 
-- `F_U = f_2^2 + 4 f_1 f_3` as a binary quartic.
-
-- `I(F_U) = c_4(U)` when `b = 0`.
-
-- `J(F_U) = 2 c_6(U)` when `b = 0`.
-
-- `F_U(x, z) = (a_2 x^2 + m x z + c_2 z^2)^2 - 4 (b_1 x + b_3 z)(a x^3 + a_3 x^2 z + c_1 x z^2 + c z^3)`.
-
-For the proof, Lines through `(0:1:0)` are parametrized by `(x:z)`. Their residual homogeneous quadratic has discriminant `F_U`. In characteristic different from 2, when `f_1(x,z) ≠ 0` its two residual intersection points are rational (with multiplicity) iff `F_U(x,z)` is a square. The direction `f_1(x,z)=0` requires the separate linear/tangent case; the polynomial construction and invariant identities impose neither restriction. For `b = 0`, both `I(F_U) = c_4(U)` and `J(F_U) = 2 c_6(U)` are identities between polynomials in the coefficients; Cremona-Fisher-Stoll check symbolically, with indeterminate coefficients, that the two genus one models `(3.4)` and `(3.5)` have equal discriminants, and the analogous check here concerns `c_4` and `c_6` themselves.
-
-*Needs:* ternary cubic forms and their invariants (§1.7), ArithmeticStatisticsPartI, binary quartic form (§0.3), ArithmeticStatisticsPartI, binary quartic invariants (§0.3).
+*Needs:* ternary cubic forms and their invariants (§1.7), GenusOneCurvesAndJacobians §1.6 (comparisons of model invariants), ArithmeticStatisticsPartI, binary quartic form (§0.3), ArithmeticStatisticsPartI, binary quartic invariants (§0.3).
 
 ([9], Lemma 3.14, printed p. 15; [9], Proof of Lemma 3.10(i), printed p. 16.)
 
@@ -1120,13 +1076,13 @@ For the proof, Invariants follow from `det(M)=1`, the ternary-cubic transformati
 
 **Local integral representatives of soluble quartics.** Let p be a prime, A, B in `ℤ_p` with `4A^3 + 27B^2 ≠ 0`, and f a `ℚ_p`-soluble binary quartic over `Q_p` with `I(f) = -48A` and `J(f) = -1728B`. Then f is `PGL2(Q_p)`-equivalent to a binary quartic with coefficients in `ℤ_p` (with the same invariants).
 
-p arbitrary (including 2 and 3): the factor 4 in `F = f_2^2 + 4 f_1 f_3` is what makes the argument uniform at 2. This is the `n = 2` case of the Cremona-Fisher-Stoll Minimisation Theorem (minimal level 0 for soluble models), in the normalization with invariants `(2^4 I, 2^6 J)`.
+p arbitrary (including 2 and 3): the factor 4 in `P^2 + 4Q`, produced by `[2, -P/2, I_2]`, is what makes the argument uniform at 2. This is the `n = 2` case of the Cremona-Fisher-Stoll Minimisation Theorem (minimal level 0 for soluble models), in the normalization with invariants `(2^4 I, 2^6 J)`.
 
 `Suggested.lean` states this local existence theorem as `BinaryQuartic.exists_integral_local`, including p=2 and p=3.
 
-For the proof, By binary-quartic-parametrization-of-e-mod-2e over `Q_p` (for `E_{-48A,-1728B}`), f ~ `q(P')` for some `P' = (36 ξ, 216 η)`, `P = (ξ, η)` in `E_{A,B}(Q_p)`, or f has a linear factor `(P = O)`. Write P projectively as a primitive vector `(X_0 : Y_0 : Z_0)` in `ℤ_p^3` and choose M in `SL3(ℤ_p)` with row 1 equal to it (primitive-vectors-extend-to-special-linear-matrices, applied to the transpose). The Weierstrass cubic o M is integral with `b = 0`; its projection quartic F is integral with invariants `(-48A, -1728B)` and cubic invariant `μ(P')` (cubic-invariant-of-the-projected-quartic). `z(F) = z(q(P')) = z(f)`, so F ~ f by cubic-invariant-determines-the-orbit (`Q_p` is infinite).
+For the proof, this is GenusOneCurvesAndJacobians §7.2 (minimisation, n = 2) followed by a rescaling. Let `E_0` be a minimal Weierstrass model over `ℤ_p` of `E_{A,B}`; since `E_{A,B}` is integral, `Δ(E_{A,B}) = u_0^12 Δ(E_0)` for some `u_0` in `ℤ_p` (EllipticCurves Layer 4). The model `Φ = (0, f)` has `Δ(Φ) = 2^4 Δ(f) = -2^16 (4A^3 + 27B^2) = (2 u_0)^12 Δ(E_0)`, so its level is `ℓ(Φ) = v_p(2 u_0)` (GenusOneCurvesAndJacobians §7.1). Since f is `Q_p`-soluble, minimisation gives `g` in `𝒢_2(Q_p)` with `gΦ = (P, Q)` integral of level 0, so `v_p(det g) = -v_p(2 u_0)`. Then `[2, -P/2, I_2]` (determinant 2; it substitutes `y ← y/2 - P/2`) carries `(P, Q)` to `(0, P^2 + 4Q)`, still integral, and `[1, 0, diag(δ, 1)]` with `δ = (2 det g)^{-1}`, which lies in `ℤ_p` because `v_p(δ) = v_p(u_0) ≥ 0`, keeps it integral. The composite h has determinant 1 and carries `(0, f)` to an integral `(0, F)`. A determinant-one element carrying a model with `P = 0` to another has `r = 0` (as `2 ≠ 0` in `Q_p`), so `h = [(det γ)⁻¹, 0, γ]` and `F = γ * f` (GenusOneCurvesAndJacobians §1.1). The invariants agree because `det h = 1`.
 
-*Needs:* binary quartic parametrization of e mod 2e (§1.6), primitive vectors extend to special linear matrices (§1.7), cubic invariant of the projected quartic (§1.7), cubic invariant determines the orbit (§1.5), soluble binary quartic forms (§1.5), `PadicInt` (Mathlib).
+*Needs:* GenusOneCurvesAndJacobians §1.1 (proper equivalence modulo `Z_n`), GenusOneCurvesAndJacobians §7.1 (integral models and their level), GenusOneCurvesAndJacobians §7.2 (the minimisation theorems), soluble binary quartic forms (§1.5), EllipticCurves Layer 4 (minimal models over a DVR), `PadicInt` (Mathlib).
 
 ([9], Theorem 3.4, printed p. 10; [9], Theorem 3.8, printed p. 12.)
 
@@ -2012,25 +1968,27 @@ For the proof, Use `Δ(xf)=Δ(f)f(0,1)²` to preserve weak divisibility. Define 
 
 ### 1.14 Genus-one stabilizer group schemes
 
-**Genus one stabilizer schemes.** Let K be a field of characteristic different from 2 and 3 for degrees `d=2,3,4`, and different from 2, 3 and 5 for degree `d=5`. The nondegenerate binary quartic, ternary cubic, pair of quaternary quadrics and quintuple of quinary alternating matrices give, respectively, the degree-d line-bundle presentations of smooth genus-one curves over K. Their full linear-group stabilizers are extensions of `Aut(Jac(C))` (automorphisms fixing its elliptic origin) by the `θ` group `Θ_{Jac(C),d}`, which extends `Jac(C)[d]` by `G_m`. For rational-divisor formulations quotient the central `G_m` of line-bundle scalings; the stabilizer becomes the corresponding extension by `Jac(C)[d]`. In degree two this means `PGL₂×2G_m`, retaining the `μ₂` kernel of the square-scaling action: dividing out every ineffective element would also lose the hyperelliptic involution. In degree three use `PGL₃×G_m`, and in degrees four and five use the displayed one-dimensional central quotient. For fixed invariants and the differential-preserving degree2 `PGL₂` action, recover the `E[2]` stabilizer with Galois action. These are different acting groups and must not be conflated. The acting groups are `GL₂` twisted by `det⁻²` times the weight-two scalar `G_m` for degree2; `GL₃` twisted by `det⁻¹` times `G_m` for degree3; `GL₂×GL₄` for degree4; and `GL₅×GL₅` for degree5. The last two act naturally on `2⊗Sym²(4)` and `5⊗∧²(5)`; their ineffective scalar kernel is `(a,b)` with `ab²=1`.
+**Genus one stabilizer schemes.** Let `d ∈ {2,3,4,5}` and K a field of characteristic different from 2, 3 and 5. The nondegenerate binary quartic, ternary cubic, pair of quaternary quadrics and quintuple of quinary alternating matrices are the non-singular genus-one models of degree d of GenusOneCurvesAndJacobians (its convention 2; in degree two the models `(0, g)` of its convention 3), and give the degree-d line-bundle presentations of smooth genus-one curves C over K. Their full linear-group stabilizers are extensions of `Aut(Jac(C))` (automorphisms fixing its elliptic origin) by a central extension of `Jac(C)[d]` by `G_m`: for d ≤ 4 the `θ` group `Θ_{Jac(C),d}`, and for d = 5 a double cover of it, whose kernel `μ₂` consists of the pairs `(I₅, ±I₅)` of the scalar kernel below, acting trivially on the five variables. For rational-divisor formulations quotient the central `G_m` of line-bundle scalings; the stabilizer becomes the corresponding extension by `Jac(C)[d]`. In degree two this means `PGL₂×2G_m`, retaining the `μ₂` kernel of the square-scaling action: dividing out every ineffective element would also lose the hyperelliptic involution. In degree three use `PGL₃×G_m`, and in degrees four and five use the displayed one-dimensional central quotient. For fixed invariants and the differential-preserving degree2 `PGL₂` action, recover the `E[2]` stabilizer with Galois action. These are different acting groups and must not be conflated. The acting groups are `GL₂` twisted by `det⁻²` times the weight-two scalar `G_m` for degree2; `GL₃` twisted by `det⁻¹` times `G_m` for degree3; `GL₂×GL₄` for degree4; and `GL₅×GL₅` for degree5. The last two act naturally on `2⊗Sym²(4)` and `5⊗∧²(5)`; their ineffective scalar kernel is `(a,b)` with `ab²=1`.
 
-The degree-two, three and four statements include characteristic five; the degree-five statement retains its separate characteristic restriction. Degree-d line bundles and rational divisor classes are distinguished where the Brauer obstruction matters.
+The acting groups are the groups `𝒢_d` of GenusOneCurvesAndJacobians §1.1 (in degree two the subgroup `r = 0` of `𝒢_2`, which contains the stabilizer of each model `(0, g)` because `2 ≠ 0`), the line-bundle scalings are its central torus `Z_d`, and the differential-preserving subgroup is its determinant-one part: in degree two `(γ, λ)` corresponds to `[λ(det γ)⁻¹, 0, γ]`, in degree three to `[λ(det γ)⁻¹, γ]`, and in degrees four and five the scalar kernel `ab²=1` is `Z_d` with the two factors in the order (mixing, congruence). Degree-d line bundles and rational divisor classes are distinguished where the Brauer obstruction matters.
 
-For the proof, Use the complete linear system of the degree-d line bundle for the geometric inverse. For `d=3` this is the plane cubic; for `d=4` the two-dimensional space of quadrics cuts out the curve; for `d=5` the alternating presentation comes from its codimension-three resolution. Identify the automorphism group of the framed geometric data and then remove frames. Track the scalar kernel and differential to compare to the stabilizer. Use the group-scheme and differential comparison stated in this layer.
+For the proof, this is GenusOneCurvesAndJacobians §3.6 (stabilizers of models): `Stab_Φ/Z_d ≅ Aut(C, H)`, an extension of `Aut(Jac(C), O)` by `Jac(C)[d]`; `S_Φ`, the determinant-one part, is a central extension of `Jac(C)[d]` by `Z_d ≅ G_m`, which its action on `H⁰(C, H)` maps onto the theta group, isomorphically for d ≤ 4, where `Z_d` acts on the variables by `t`, and with kernel `μ₂` for d = 5, where `Z_5` acts on them by `t⁻²`; and `S_Φ/Z_d ≅ Jac(C)[d]`, evaluated on K as `S_Φ(K)/Z_d(K)` by Hilbert 90. The degree-two element `[−1, 0, I₂]` (the pair `(1,−1)`) is the hyperelliptic involution.
 
-*Needs:* ArithmeticStatisticsPartI, symmetric pencil (§0.22), common isotropic (§1.12), ternary cubic forms and their invariants (§1.7), stabilizer of a binary quartic is two torsion (§1.6), SchemeAndStackFoundations §§3.6–3.7 (unpointed Picard degree torsors), TauCetiRoadmap.JacobianChallenge Layer D (pointed comparison), TauCetiRoadmap.JacobianChallenge Layer A, TauCetiRoadmap.EllipticCurves Layer 7.
+*Needs:* GenusOneCurvesAndJacobians §1.1 (spaces of models and their groups), GenusOneCurvesAndJacobians §3.6 (stabilizers of models), ArithmeticStatisticsPartI, symmetric pencil (§0.22), ternary cubic forms and their invariants (§1.7), stabilizer of a binary quartic is two torsion (§1.6).
 
-([12], Theorems4.1,4.5,4.11,4.14 and Remarks4.3,4.13,4.15, §§4.1–4.4, preprint pp.24–31.)
+([12], Theorems4.1,4.5,4.11,4.14 and Remarks4.3,4.13,4.15, §§4.1–4.4, preprint pp.24–31; for d = 5 its Theorem 4.14 names `Θ_{Jac(C),5}` itself, although `(I₅, −I₅)` lies in the kernel of the map to it.)
 
 **Checks.**
 
 - For degree5 there are five alternating matrices, while the quintic-ring representation has four.
 
-- Over an algebraic closure of F₅, take `E:y²=x³+x+1` with the divisor `dO`. Its discriminant is `−16(4+27)=4` and `j=1728·4/(4+27)=2`, distinct from 0 and `1728=3`. For `d=2,3,4`, the geometric groups E[d] have orders 4, 9 and 16, and the full rational-divisor stabilizers have orders 8, 18 and 32. All three presentations are included, while the degree-five statement does not apply in this characteristic.
+- Over an algebraic closure of F₇, take `E:y²=x³+x+1` with the divisor `dO`. Its discriminant is `−16(4+27)=1` and `j=1728·4/(4+27)=1`, distinct from 0 and `1728=6`. For `d=2,3,4,5`, the geometric groups E[d] have orders 4, 9, 16 and 25, and the full rational-divisor stabilizers have orders 8, 18, 32 and 50.
 
 - The extension need not split, particularly at special j-invariants.
 
 - In degrees four and five, the central pair `(t⁻²I,tI)` acts trivially: its scalar on each tensor is `t⁻²t²=1`. Counting this full stabilizer as a finite group would retain a spurious `G_m`.
+
+- In degree five the pair `(I₅, −I₅)`, the value t = −1 of `(t⁻²I,tI)`, has determinant `det(I₅)det(−I₅)²=1`, fixes every model and acts trivially on the five variables, so the map from the determinant-one stabilizer to the θ group, which acts faithfully on them, is not injective. In degrees two to four the only element of `Z_d` acting trivially on the variables is t = 1.
 
 - Over an algebraically closed characteristic-zero field at `j≠0`,1728, the rational-divisor groups just specified have stabilizer order `2d²`, whereas the differential-preserving subgroup has order `d²`. In degree two `PGL₂×2G_m` has stabilizer order 8 and fixed-invariant `PGL₂` has order 4. The element `(1,−1)` acts trivially on quartic coefficients but remains in the former stabilizer; quotienting this `μ₂` away would give a different group.
 
@@ -2072,13 +2030,47 @@ For the proof, The discriminant restriction makes `R_f` maximal and the projecti
 
 - At p=2 this target supplies no uniqueness assertion, even if the rational curve has a degree-one divisor.
 
+### 1.17 Two-coverings of binary quartics
+
+**Solubility is a rational point of the double cover.** Let K be a field of characteristic not 2 and g a binary quartic over K with `Δ(g) ≠ 0`. Then g is K-soluble (soluble binary quartic forms, §1.5) iff the model `(0, g)` is K-soluble in the sense of GenusOneCurvesAndJacobians convention 7, that is `C_g(K) ≠ ∅` for `C_g : z² = g(x, y)` in `ℙ(1, 1, 2)`; in that case, if also `char K ≠ 3`, `C_g` is K-isomorphic to `E_{I,J}`.
+
+For the proof, the K-points of `C_g` are the classes of solutions `(x, y, z)` with `(x, y, z) ≠ 0`, and `(x, y) = (0, 0)` forces `z² = 0`; the isomorphism is GenusOneCurvesAndJacobians §2.6.
+
+*Needs:* soluble binary quartic forms (§1.5), GenusOneCurvesAndJacobians §2.6 (degrees two, three and four).
+
+**Checks.**
+
+- Lind's quartic `2x⁴ − 34y⁴` is soluble over ℝ and every `ℚ_p`, so `C_g(ℚ_p) ≠ ∅` for all p, while `C_g(ℚ) = ∅`.
+
+- `x³y + y⁴` has the rational point `(1 : 0 : 0)` with `z = 0`.
+
+**Covering image and the cubic invariant.** Let K be a field of characteristic not 2 or 3 and g a K-soluble binary quartic with invariants I, J and `4I³ − J² ≠ 0`. Let `π_g : C_g → E_{I,J}`, `(x : y : z) ↦ (3g_4(x,y)/(4z²), 27g_6(x,y)/(8z³))`, be the 2-covering map of GenusOneCurvesAndJacobians (its convention 9 and §3.4). Then `π_g(C_g(K))` is a coset of `2E_{I,J}(K)` (GenusOneCurvesAndJacobians §3.5), and for every admissible point `(x₀, y₀)` of g it is the fibre of Tau Ceti's `μ` over the cubic invariant `z(g)`, the class of `G(x₀, y₀)`. In particular the soluble orbit attached to `P ∈ E(K)/2E(K)` by binary-quartic-parametrization-of-e-mod-2e is the orbit of the quartics g with `P ∈ π_g(C_g(K))`.
+
+`Suggested.lean` states this as `BinaryQuartic.covering_image_eq_μ_fibre`, with the coordinates of `π_g` written `BinaryQuartic.coveringX` and `BinaryQuartic.coveringY` and the points of `C_g` having `z = 0` sent to O.
+
+For the proof, a proper equivalence `γ` carries `π_g` to `π_{γ * g}` (GenusOneCurvesAndJacobians §3.1, equivariance, with `det = 1`), and z is an orbit invariant (cubic-invariant-is-an-orbit-invariant), so by binary-quartic-parametrization-of-e-mod-2e we may take `g = q(P)`. For affine P, `π_{q(P)}(1 : 0 : −1) = P` (GenusOneCurvesAndJacobians §3.4 Checks), and for `P = O`, `π_{q(O)}(1 : 0 : 0) = O`; so `π_{q(P)}(C(K)) = P + 2E(K)`. Since `z(q(P)) = μ(P)` (cubic-invariant-of-the-quartic-of-a-point) and `ker μ = 2E(K)` (Tau Ceti `WeierstrassCurve.Affine.ker_μ_eq`), this coset is `μ⁻¹(z(g))`.
+
+*Needs:* GenusOneCurvesAndJacobians §3.1 (the n-covering map of a model), GenusOneCurvesAndJacobians §3.4 (the 2-covering of a binary quartic), GenusOneCurvesAndJacobians §3.5 (rational points of a binary quartic), solubility is a rational point of the double cover (§1.17), quartic of a point (§1.6), cubic invariant of the quartic of a point (§1.6), binary quartic parametrization of e mod 2e (§1.6), cubic invariant is an orbit invariant (§1.5), `WeierstrassCurve.Affine.μ` (Tau Ceti), `WeierstrassCurve.Affine.ker_μ_eq` (Tau Ceti).
+
+([8], Theorem 13, printed p. 10, and the remarks after it, printed p. 11.)
+
+**Checks.**
+
+- The curve `y² = x³ − 43x + 42` is `E_{I,J}` with `(I, J) = (43/27, −42/27)`; for `P = (−3, 12)` the coset `P + 2E(ℚ)` is `π_g(C_g(ℚ))` for `g = q(P)`, with μ-class `(−1, −1, 1)`.
+
+- For a quartic with a rational linear factor, the image is `2E(K)` and `z(g) = 1`.
+
 ### Supporting descent and integral realization
 
-**Degree-three, four and five descent.** Let K have characteristic different from 2,3 for degree three or four, and from 2,3,5 for degree five. Fix nonsingular `E:y²=x³−(I/3)x−J/27`. Construct the K-soluble orbit bijection with `E(K)/nE(K)`, the stabilizer scheme `E[n]` for the differential-preserving effective group, and localization of the corresponding `E[n]`-coverings. Over Q, locally soluble rational orbits identify with `Sel_n(E)`; every such orbit at the invariants `I(E)=−3A`, `J(E)=−27B` of an integral short model has an integral representative. Integral representatives are still identified by the rational group, so this asserts neither one integral orbit per Selmer element nor equality of integral and rational stabilizers without further hypotheses.
+**Degree-three, four and five descent.** Let K have characteristic different from 2,3 for degree three or four, and from 2,3,5 for degree five; the stabilizer comparison assumes characteristic different from 5 in every degree. Fix nonsingular `E:y²=x³−(I/3)x−J/27`. Construct the K-soluble orbit bijection with `E(K)/nE(K)`, the stabilizer scheme `E[n]` for the differential-preserving effective group, and localization of the corresponding `E[n]`-coverings. Over Q, locally soluble rational orbits identify with `Sel_n(E)`; every such orbit at the invariants `I(E)=−3A`, `J(E)=−27B` of an integral short model has an integral representative. Integral representatives are still identified by the rational group, so this asserts neither one integral orbit per Selmer element nor equality of integral and rational stabilizers without further hypotheses.
 
 For every degree use the Fisher invariants `I=c₄/16`, `J=c₆/32`, so an integral short model has `(I,J)=(−3A,−27B)`. For `n=3` use determinant-twisted `PGL₃` on ternary cubics ([21], §1, p.2). For `n=4` use integer-valued quaternary quadrics, including their half-integral Gram matrices. The acting group scheme is `{(g₂,g₄):det(g₂)det(g₄)=1}/G_m`, with scalar embedding `t↦(t⁻²I₂,tI₄)`, and the binary resolvent is `F=16det(xA+yB)`. With the half-integral Gram matrices of the integer-valued quadrics, Fisher [10], §7.3, p.27 gives `c₄=I(F)`, `c₆=J(F)/2`; hence `(I(F),J(F))=(16I,64J)`. For `n=5` take the ordered group factors as `(h,g)`, with h mixing the five matrices and g acting by congruence. The group scheme is `{(h,g):det(h)det(g)²=1}/G_m`, with `t↦(t⁻²I₅,tI₅)`, on `5⊗Λ²5`. The polynomial invariants in [23], §2, (1)–(2) and the invariant normalization following (2), p.5 satisfy `(I_BS,J_BS)=(3⁴c₄,2·3⁶c₆)=(6⁴I,6⁶J)`. Transport its orbit and integral-model statements with these factors: the identification from the fixed E to the source curve at that fibre is `(x,y)↦(36x,216y)`. Retain the Fisher c₄,c₆ coefficient-lattice normalization of [10], Lemma4.15, p.13. The 40-dimensional quintic-ring representation has four matrices and is a different carrier. Evaluate quotient group schemes on K, rather than silently quotienting K-points.
 
-The required API is the soluble-orbit bijection, the stabilizer comparison, localization of coverings, the Selmer-orbit bijection, and integral representatives, together with the invariant comparison carrying the degree-four resolvent and degree-five source scale factors above. The identity corresponds to a rational flex for `n=3` and the identity Kummer covering in all degrees. For `n=4`, the quartic resolvent has a K-rational linear factor exactly when the induced two-cover is the identity. On soluble classes this is `2E(K)/4E(K)`, the kernel of `E(K)/4E(K)→E(K)/2E(K)`; for Selmer classes it is the kernel of `Sel₄(E)→Sel₂(E)`. This subgroup need not contain every class of order at most two. Use the induced-cover construction in the proof of [22], Proposition7; an order-based reformulation requires injectivity of the map from the two-Selmer group to the four-Selmer group. Keep all invariant, discriminant and coefficient-lattice scale factors in these maps ([21], Propositions28–30, §3.1, pp.15–16; [22], Propositions7–9, §2, pp.4–5; [23], Theorems7–10, §2, pp.5–6). *Needs:* the ternary invariants above; SchemeAndStackFoundations Layers 0–3, AbelianSchemesAndArithmeticModuli Layers A2–A3 and EllipticCurves Layers 1,7 for the covering and Selmer carriers.
+The required API is the soluble-orbit bijection, the stabilizer comparison, localization of coverings, the Selmer-orbit bijection, and integral representatives, together with the invariant comparison carrying the degree-four resolvent and degree-five source scale factors above. The identity corresponds to a rational flex for `n=3` and the identity Kummer covering in all degrees. For `n=4`, the quartic resolvent has a K-rational linear factor exactly when the induced two-cover is the identity. On soluble classes this is `2E(K)/4E(K)`, the kernel of `E(K)/4E(K)→E(K)/2E(K)`; for Selmer classes it is the kernel of `Sel₄(E)→Sel₂(E)`. This subgroup need not contain every class of order at most two. Use the induced-cover construction in the proof of [22], Proposition7; an order-based reformulation requires injectivity of the map from the two-Selmer group to the four-Selmer group. Keep all invariant, discriminant and coefficient-lattice scale factors in these maps ([21], Propositions28–30, §3.1, pp.15–16; [22], Propositions7–9, §2, pp.4–5; [23], Theorems7–10, §2, pp.5–6).
+
+For the proof, transport GenusOneCurvesAndJacobians through the normalization above. A model with Fisher invariants `(c₄,c₆)=(16I,32J)` has Jacobian `E⟨16I,32J⟩ : Y²=X³−432IX−1728J`, which is E scaled by `u=6`, that is `(x,y)↦(36x,216y)`. The soluble-orbit and Selmer-orbit bijections and the localization of coverings are GenusOneCurvesAndJacobians §4.5 (soluble and locally soluble models); the covering attached to an orbit is the n-covering of GenusOneCurvesAndJacobians §3.1, through §4.3; the stabilizer comparison is genus-one-stabilizer-schemes (§1.14). Integral representatives over Q come from GenusOneCurvesAndJacobians §7.3 (global minimisation): a locally soluble model is ℚ-equivalent to an integral model of discriminant `±Δ_min(E)`, so its invariants are `(c₄,c₆)` of a global minimal model `E_0`. The integral short model `E_{A,B}` has `(c₄,c₆)=(−48A,−864B)=(16I,32J)` equal to `(u_0⁴c₄(E_0),u_0⁶c₆(E_0))` for a positive integer `u_0`, and an integral element of determinant `u_0` (for instance `[1,diag(u_0,1,1)]` for n=3) carries the minimal model to an integral model with exactly these invariants. The composite equivalence then has determinant ±1; if it is −1, compose with the integral determinant −1 element of GenusOneCurvesAndJacobians §4.3 (`[−1,I₃]`, `[diag(−1,1),I₄]` or `[I₅,−I₅]`), which preserves the invariants and restores the class. The degree-four resolvent and degree-five source factors are the displayed invariant comparisons.
+
+*Needs:* ternary cubic forms and their invariants (§1.7), genus one stabilizer schemes (§1.14), GenusOneCurvesAndJacobians §3.1 (the n-covering map of a model), GenusOneCurvesAndJacobians §3.6 (stabilizers of models), GenusOneCurvesAndJacobians §4.3 (models with given invariants), GenusOneCurvesAndJacobians §4.5 (soluble and locally soluble models), GenusOneCurvesAndJacobians §7.3 (global minimisation), EllipticCurves Layer 4.5b (global minimal models), EllipticCurves Layer 7 for the Selmer carriers.
 
 **Checks.**
 
@@ -2127,11 +2119,11 @@ Proportional coefficient rows have zero quartic minors, and the characteristic-t
 
 ### Dependencies
 
-ArithmeticStatisticsPartI Layer 0 and its symmetric-pencil and binary-order targets; AnalyticNumberTheoryPartII §§5.4–5.5 (cubic action, normalization, equivalence and stabilizers); polynomial resultants and finite free algebras; Tau Ceti `MvPolynomial.linearSubst` for the integral substitutions of §1.8; the full-lattice order comparison and GlobalNumberFields Layer 11’s number-field specialization; EllipticCurves Layers 1, 6 and 7; GlobalQuadraticForms Layer 5; SchemeAndStackFoundations Layers 2–3, AbelianSchemesAndArithmeticModuli Layers A2–A3; GeometryOfNumbersAndQuadraticArithmetic §§0.2–0.3 and 4.1; and DiophantineApproximationAndTranscendence §4.3 (Thue finiteness), with the uniform bound N assumed in §1.8. Symmetric group closures, genus-one integral-model dictionaries and the specialized mirror-algebra adapter are supporting constructions of this layer.
+ArithmeticStatisticsPartI Layer 0 and its symmetric-pencil and binary-order targets; GenusOneCurvesAndJacobians §§1.1, 1.3–1.4, 1.6–1.7, 2.6, 3.1, 3.4–3.6, 4.3, 4.5 and 7.1–7.3; AnalyticNumberTheoryPartII §§5.4–5.5 (cubic action, normalization, equivalence and stabilizers); polynomial resultants and finite free algebras; Tau Ceti `MvPolynomial.linearSubst` for the integral substitutions of §1.8; the full-lattice order comparison and GlobalNumberFields Layer 11’s number-field specialization; EllipticCurves Layers 1, 4, 4.5b, 6 and 7; GlobalQuadraticForms Layer 5; SchemeAndStackFoundations Layers 2–3, AbelianSchemesAndArithmeticModuli Layers A2–A3; GeometryOfNumbersAndQuadraticArithmetic §§0.2–0.3 and 4.1; and DiophantineApproximationAndTranscendence §4.3 (Thue finiteness), with the uniform bound N assumed in §1.8. Symmetric group closures, genus-one integral-model dictionaries and the specialized mirror-algebra adapter are supporting constructions of this layer.
 
 ## Downstream consumers
 
-The later arithmetic-statistics parts use the exact targets supplied here. Field and Selmer comparisons identify their family, height, equivalence relation and local weights before applying an arithmetic average. Probability convergence alone supplies no unbounded moment identity. AnalyticNumberTheoryPartII §§5.4–5.5 supplies the cubic dictionaries and takes no input from the statistics parts. QuadraticFormsOverABase §§1.1–1.3 treats the half-discriminant of a quadratic form of every rank over an arbitrary base; at n = 3 it is §1.3's `4 Det`, and its odd-rank transformation rule specializes to §1.3's factor `(det M)^2`.
+The later arithmetic-statistics parts use the exact targets supplied here. Field and Selmer comparisons identify their family, height, equivalence relation and local weights before applying an arithmetic average. Probability convergence alone supplies no unbounded moment identity. AnalyticNumberTheoryPartII §§5.4–5.5 supplies the cubic dictionaries and takes no input from the statistics parts.
 
 ## Scope and ownership
 
@@ -2140,6 +2132,7 @@ This part owns integral orbit dictionaries. Its numbered subsections retain the 
 The following boundaries fix the carriers and prevent parallel versions of existing mathematics.
 
 - ArithmeticStatisticsPartI Layer 0 owns arithmetic families, coefficient lattices, binary cubic and quartic coefficients, invariant heights and local proportions. Its “Cubic supplier conventions”, §0.22 “Binary form order” and “Symmetric pencil”, and §0.12 “Strong weak discriminant” targets supply the exact carriers and normalizations used above. AnalyticNumberTheoryPartII §§5.4–5.5 owns the twisted cubic action, normal-basis normalization, the free/local and projective cubic-algebra equivalences, and their stabilizer identifications. The Delone–Faddeev parametrization of cubic rings is AnalyticNumberTheoryPartII §5.5's equivalence between projective binary cubic forms and locally free cubic algebras, specialized to free modules over a PID or a local ring. Section 1.1 retains the based index-form sign adapter and the inverse-transpose convention for the supplied stabilizer isomorphism.
+- GenusOneCurvesAndJacobians owns genus-one models of degrees 2 to 5 with their groups `𝒢_n` and central tori, the invariants `c₄`, `c₆` (ternary cubic invariants and the projection of a plane cubic among them), the binary quartic covariants `g₄`, `g₆` and their syzygy, special linear transitivity on primitive vectors, the n-covering maps and the 2-covering of a binary quartic, stabilizer group schemes, the bijection between models with fixed invariants and `ker Ob_n` with its soluble and Selmer restrictions, and the minimisation of genus-one models. This part consumes them and retains its own normalizations: the twisted `PGL₂` action, the cubic invariant and its Tau Ceti two-descent comparison, the integral-representative scaling `(2⁴I, 2⁶J)`, Fisher's `I = c₄/16`, `J = c₆/32` and the Bhargava–Shankar source factors (§§1.5–1.7, 1.14, 1.17 and “Supporting descent and integral realization”).
 - EllipticCurves Layers 1, 5–8 owns isogenies, quadratic twists, Mordell–Weil, finite Selmer groups, their exact sequence and integral minimal short models. This part constructs orbit dictionaries and their comparison with the native explicit two-descent interface; ArithmeticStatisticsPartI §0.4 owns the elliptic-family height adapter.
 - PolynomialGaloisGroups Layers 0, 2, 4 and 6 owns root permutation actions, generic orbit resolvents and transitive-group predicates. Tau Ceti's quartic three-element and quintic six-element resolvents below are reused. The integral resolvent-order comparisons retain their lattices, quadratic maps and orientations. A monic integral sextic resolvent polynomial alone does not specify the sextic lattice or its discriminant factor 16.
 - GlobalNumberFields Layer 11 owns the number-field-order specialization of orders, Picard groups, overorders, trace duals and ideal norms. The full-lattice order comparison above covers finite étale product algebras; degenerate rings use the localization predicates above over Z or a DVR. GlobalQuadraticForms Layer 5 owns the Hasse principle used in two-descent. OrthogonalSpinGroups Layer 0 owns the general orthogonal group; §1.13 here specializes it to a fixed arithmetic matrix and lattice. GeometryOfNumbersAndQuadraticArithmetic §0.2 owns adapted primitive lattice bases; the representation-specific minor fibres remain here.
@@ -2163,7 +2156,7 @@ From `TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.XSubT` use `Weierstras
 
 From `TauCeti.RingTheory.MvPolynomial.LinearSubst` use `MvPolynomial.linearSubst`, the substitution `Xᵢ ↦ Σⱼ Mᵢⱼ Xⱼ`, with `linearSubst_one` and `linearSubst_mul`. Evaluated at a column vector x it is evaluation at `M x`, and it is a right action of the matrix monoid. Section 1.8 writes integral changes of variables of binary quartics and ternary quadratic forms with it.
 
-From EllipticCurves Layers 1, 5–8 require isogenies, quadratic twists and their two-torsion identifications, the finite exact sequence `0→E(K)/nE(K)→Sel_n(E/K)→Sha(E/K)[n]→0`, localization, variable-change naturality and the explicit/cohomological two-descent comparison. Over `Q_p` its formal-group, component-group and reduction interfaces specify the local Kummer images. These are prerequisites to orbit comparisons; no statistical rank identity is inferred from them alone.
+From EllipticCurves Layers 1, 4, 4.5b and 5–8 require isogenies, quadratic twists and their two-torsion identifications, minimal Weierstrass equations over a DVR (Layer 4) and global minimal models over a number field (Layer 4.5b), the finite exact sequence `0→E(K)/nE(K)→Sel_n(E/K)→Sha(E/K)[n]→0`, localization, variable-change naturality and the explicit/cohomological two-descent comparison. Over `Q_p` its formal-group, component-group and reduction interfaces specify the local Kummer images. These are prerequisites to orbit comparisons; no statistical rank identity is inferred from them alone.
 
 From GlobalNumberFields Layer 11 require the number-field-order specialization only. For finite étale product algebras use the full-lattice order comparison above on native `Subalgebra` and `Submodule`, the localization predicates and determinant-lattice norm defined in that comparison, and Mathlib `Algebra.discr_of_matrix_mulVec`. Noninvertible ideals remain modules. Degenerate ring maximality uses the Z-finite predicate over Z and the D-finite uniformizer predicate over a DVR, without a `NumberFieldOrder` instance. From GlobalQuadraticForms Layer 5 require the Hasse principle for nonsingular conics over number fields. GeometryOfNumbersAndQuadraticArithmetic §§0.2–0.3 supplies adapted primitive bases, saturation and covolume comparisons. Its §4.1 supplies the bounded semialgebraic lattice estimate with translates, projections and multiplicities for downstream counting applications.
 
@@ -2172,6 +2165,10 @@ From SchemeAndStackFoundations Layers 0–3 and §§3.6–3.7 require finite ét
 SchemeAndStackFoundations Layer 2 supplies fppf cohomology and torsors. From SelmerIwasawaCohomology §2.12a require number-field abelian Kummer localization and finite Selmer groups, specifically its “Abelian Kummer, Selmer and Sha carriers” and “Finite Selmer and reduced primary groups” targets, including the local H¹ comparison and exact descent sequence. The global-function-field Jacobian adapter above constructs the prime-to-characteristic comparison using ArithmeticGaloisDuality §R02.4.5. ArithmeticGaloisDuality Layer R02.4 supplies the global-to-local Brauer injection used by the marked quartic embedding. The degree-one-divisor assertions retain SchemeAndStackFoundations §3.6's Brauer obstruction: a rational Picard point is not identified with a line bundle until it vanishes.
 
 From AnalyticNumberTheoryPartII require binary-cubic action and discriminant (AnalyticNumberTheoryPartII §5.4) and projective cubic-algebra equivalence (AnalyticNumberTheoryPartII §5.5), including the free/local multiplication tables in both simultaneous-sign conventions, unique normalizing scalar shifts, the inverse index form, nonprincipal rank-two modules, stabilizers, determinant-line discriminants and the local-field nonzero-discriminant étale comparison. Consume its free/local equivalence over a PID or local ring, including zero-discriminant forms, without constructing another inverse. ArithmeticStatisticsPartI's “Cubic supplier conventions” specializes this interface to free coefficient lattices. Section 1.1 compares the based determinant formula and inverse-transpose stabilizer coordinates with this interface; its étale criterion over arbitrary fields also includes positive characteristic. DiophantineApproximationAndTranscendence §4.3 supplies effective Thue finiteness; the uniform bound N in §1.8 is an explicit additional hypothesis, with its source constants retained there. Its §2.4 supplies finite-rank unit-equation bounds for the order/cross-ratio comparisons consumed by downstream statistical applications.
+
+### From GenusOneCurvesAndJacobians
+
+§1.1 (the groups `𝒢_n`, the central tori `Z_n` and proper equivalence modulo `Z_n`, with the twisted binary quartic action as `[(det γ)⁻¹, 0, γ]`); §1.3 (the invariants, in Fisher's ten coordinates for ternary cubics, and their transformation law); §1.4 (Weierstrass models); §1.6 (the projection quartic `F_U = f₂² + 4f₁f₃` with `I(F_U) = c₄(U)`, `J(F_U) = 2c₆(U)`, and special linear transitivity on primitive vectors with a prescribed column); §1.7 (binary quartic covariants, covariance, Hessian relation, syzygy and `Res(g, g₆) = Δ³`); §2.6 (degrees two, three and four of the Jacobian theorem); §§3.1, 3.4, 3.5 (the n-covering map, the 2-covering of a binary quartic and the coset of its rational points); §3.6 (stabilizers of models); §4.3 (models with given invariants and the determinant −1 sign rule); §4.5 (soluble and locally soluble models); §§7.1–7.3 (levels, minimisation and global minimisation).
 
 ### From earlier arithmetic-statistics parts
 

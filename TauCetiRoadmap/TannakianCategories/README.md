@@ -54,7 +54,9 @@ affine scheme and their representations, proves Deligne's reconstruction theorem
 fundamental group of a tensor category. Layer 3 defines Tannakian categories and proves that they
 are the representation categories of affine gerbes. Layer 4 treats scalar extension and descent, and
 the internal characterizations by super fiber functors in characteristic zero and by `Ver_p` in
-characteristic `p`. Layer 5 treats first-order deformations.
+characteristic `p`. Layer 5 treats first-order deformations. Layer 6 consumes the native
+point-representation and finite-stage dictionaries and treats their all-object monoidal extension,
+proalgebraic comparison categories and finite-dimensional local-system stalk functors.
 
 ## Conventions
 
@@ -755,6 +757,223 @@ roadmap's.)
 Layers 1–3; Mathlib (formal smoothness, dual numbers); SchemeAndStackFoundations §§1.15, 2.3;
 MotivesAndAlgebraicCycles §6.8.
 
+## Layer 6: elementary rational and proalgebraic representation comparisons
+
+### 6.1 Rational actions and native comodules, with both size conventions
+
+For a field `k` and a commutative coordinate Hopf algebra `H`, put
+`G_H(A) = Hom_k-alg(H,A)` with its convolution group. Consume the native
+`TauCeti.PointRepresentationCat k H`: its objects are natural actions of
+all algebra-valued points on scalar extensions and its morphisms
+intertwine every such action. The category and dictionary are supplied by
+`TauCeti.pointRepresentationCategoryEquivalence` in
+`TauCeti/Algebra/AlgebraicGroup/Representation/Comodule/Equivalence.lean`,
+over any commutative base ring, with no flatness or finiteness assumption.
+ReductiveGroups Layer 1 consumes this equivalence and owns its further
+known-group comparisons; no second point-action category is constructed here.
+In `Suggested.lean`, `RationalRep` and `FiniteRationalRep` name the native
+`TauCeti.PointRepresentationCat k H` and `TauCeti.FGPointRepresentationCat k H`,
+respectively.
+
+Use the native convention `A⊗_k V`, whose coaction formula is
+`ρ_A(g)(a⊗v)=Σa g(v₁)⊗v₀` for `δ(v)=Σv₀⊗v₁`.
+The formula in `V⊗_k A` is transported through the tensor-factor swap.
+The native universal-point construction supplies the counit,
+coassociativity, naturality, inverse action and Hom dictionary.
+Actions on `G_H(k)` alone are insufficient. The source for this dictionary
+is Milne, *Basic Theory of Affine Group Schemes*, Chapter VIII, §§2, 4, 6,
+and *Algebraic Groups* (2017), Chapter 4(a), Remark 4.1, as cited by the
+pinned files; EGNO Example 2.3.5 (p.27) names the example categories.
+
+Build the all-comodule monoidal category on the native carrier and its
+diagonal tensor: `δ(v⊗w)=Σ(v₀⊗w₀)⊗v₁w₁`. The unit is `k` with
+coaction `a↦a⊗1`. Reuse the existing tensor/coaction and finite-comodule
+coherence APIs, supplying the all-object bundled instances and forgetful
+comparisons when needed. Prove that the dictionary is strong symmetric
+monoidal, with its actual tensorator/unit and associator formulas. It is
+commutativity of the coordinate algebra, not cocommutativity of its
+coproduct or commutativity of the group, that makes the usual flip a
+comodule braiding. The all-object category is abelian with exact
+forgetful functor as in the native comodule library; it is not declared
+rigid or finite.
+
+Consume `TauCeti.fgPointRepresentationCategoryEquivalence` for the
+finite-dimensional restriction, between `TauCeti.FGPointRepresentationCat k H`
+and `TauCeti.FGComoduleCat k H`. The pinned neighbouring `Comodule/Monoidal.lean`
+supplies its symmetric monoidal equivalence and field rigidity;
+`Comodule/TensorProduct.lean` supplies
+`TauCeti.HopfAlgebra.PointRepresentation.ofComodule_tensor`, and `Comodule/Dual.lean`
+supplies the contragredient action, evaluation and coevaluation comparisons.
+The action on the dual is the transpose of `ρ(g⁻¹)`. These native formulas
+and the faithful exact forgetful functor fix the finite comparison conventions.
+The all/finite inclusion and filtered-union comparison use §1.1 and
+ReductiveGroups Layer 1. The all-object monoidal structure and monoidal
+equivalence require the separate construction described above; finite rigidity
+does not supply them.
+
+For `G_m`, compare with the integer-weight description in the Check of
+§1.1. For `G_a` in characteristic zero, prove that a finite-dimensional
+rational representation is `exp(tN)` for a nilpotent `N`; arbitrary
+endomorphisms give representations of its one-dimensional Lie algebra,
+but do not all integrate to rational `G_a` representations. Establish the
+tensor generator `N⊗id+id⊗N` and unit generator `0` in this comparison.
+(Milne, *Basic Theory of Affine Group Schemes*, VIII, Example 2.1, p.113.)
+
+*Needs:* §1.1; ReductiveGroups Layer 1; Tau Ceti `PointRepresentationCat`,
+`pointRepresentationCategoryEquivalence`, `FGPointRepresentationCat`,
+`fgPointRepresentationCategoryEquivalence`, the right-comodule
+tensor and finite monoidal APIs, scalar extension and
+`HopfAlgebra.pointsFunctor`; Mathlib `FGModuleCat`, module tensor,
+linear maps, polynomial identities and finite-dimensional duals.
+
+**Checks.**
+
+- For `N²=0`, `ρ(t)=id+tN` and
+  `ρ(s)ρ(t)=ρ(s+t)`. Over `ℚ(i)`, the abstract additive-group action
+  `ρ(z)=[[1,conj(z)],[0,1]]` is not rational over `ℚ(i)`: a regular
+  additive polynomial in characteristic zero is `ct`, whereas its values
+  at `1` and `i` would require both `c=1` and `ci=−i`. Prove the
+  additive-polynomial assertion used by this negative comparison. The
+  trivial coordinate Hopf algebra gives all vector spaces in the all-size
+  category and finite-dimensional vector spaces in the finite-size category.
+
+### 6.2 Inverse affine groups, finite-stage descent and jet groups
+
+For a small **nonempty directed preorder** and a compatible directed
+system of commutative coordinate Hopf algebras `H_i` with bialgebra maps
+`H_i→H_j`, consume `DirectLimit.instHopfAlgebra` from
+`TauCeti/Algebra/HopfAlgebra/DirectLimit.lean` for the Hopf colimit `H`.
+Prove the new group comparison `G_H(A)≅lim_i G_{H_i}(A)` naturally in `A`.
+Finite-type stages define the proalgebraic example; finite type of an
+algebra is not finite dimension as a vector space.
+
+Consume the native finite-stage descent in
+`TauCeti/Algebra/Coalgebra/Comodule/DirectLimit.lean`:
+`TauCeti.Comodule.exists_comoduleFactor_ofCoalgHom` requires a nonempty
+index and a finitely presented underlying module;
+`TauCeti.Comodule.exists_lTensor_comp_coact_eq_of_factor` identifies two
+choices at an eventual stage, using finite generation;
+`TauCeti.Comodule.Hom.exists_map_lTensor_comp_coact_eq` descends an
+intertwiner whose source is finitely generated, after both objects have
+been descended. Over a field finite dimension supplies these finiteness
+premises. Transition maps need not be injective. These native identities
+supply the finite-stage coaction and intertwiner comparisons.
+
+Build the comparison category with objects `(i,V_i)` and Hom represented at common upper
+stages modulo eventual equality; define identity, composition, tensor
+and unit and prove their independence/coherence. Its functor to finite
+`H`-comodules is a k-linear strong monoidal equivalence. Use native
+corestriction on comodules for the transition functors. Prove that
+injective coordinate transitions give fully faithful transition
+functors, retaining that hypothesis. General transitions are not
+assumed injective or fully faithful. Arbitrary-dimensional rational
+representations need not descend to one stage; compare them instead
+with the filtered union of their finite-dimensional subcomodules.
+
+For a finite-type affine group `G`, consume the jet group functor
+`J_nG(A)=G(A[t]/(t^(n+1)))` from JetSchemesAndArcSpaces:
+§1.1 supplies its coordinate algebra, presentation and universal property;
+§1.4 supplies truncations and constant jets; §1.5 supplies the arc algebra
+and power-series points; §3.2 supplies formally smooth truncations;
+§§5.1–5.2 supply represented jet groups and exactness of truncation on
+points for smooth groups. Apply the stage-wise representation comparison
+to `A↦G(A[[t]])`, with its actual action and pullback comparisons.
+Surjectivity of truncation on arbitrary `A`-points requires formal
+smoothness of the coordinate algebra; it is not claimed for arbitrary
+affine groups. Jet construction, presentation independence, constant jets
+and truncation lifting remain owned by that supplier.
+
+*Needs:* §6.1; §1.1; JetSchemesAndArcSpaces §§1.1, 1.4–1.5, 3.2, 5.1–5.2;
+Tau Ceti Hopf colimits, comodule finite-stage descent and finite-comodule corestriction;
+Mathlib commutative-algebra filtered colimits,
+tensor/colimit comparisons, multivariate polynomial quotients, finite
+presentation, power series and `Algebra.FormallySmooth`.
+
+**Checks.**
+
+- For `α₂` over `F₂`, `t∈α₂(F₂[t]/t²)` has no lift to
+  `α₂(F₂[t]/t³)`: every `t+a t²` squares to the nonzero `t²`.
+  In coefficient coordinates the transition from order 1 to order 2
+  kills the nonzero square of the degree-one coefficient, so it need not
+  be injective. In contrast, a finite-dimensional comodule over the
+  colimit uses finitely many coefficients and equations and therefore
+  descends after a sufficiently large stage. Eventual-stage descent
+  and surjectivity of group points at a fixed stage are distinct claims.
+
+### 6.3 Finite-dimensional local systems and the stalk tensor comparison
+
+For a topological space `X` and a field `k`, use sheaves of `k`-modules
+on the open-cover site of `X`. A finite-dimensional local system is
+locally isomorphic to the sheafification of a constant presheaf with
+value a finite-dimensional vector space. Use native
+`CategoryTheory.Sheaf.IsLocallyConstantIn` with the property `Module.Finite k` and
+its actual full subcategory, retaining all sheaf morphisms. Finiteness
+is local: ranks may vary on disconnected components, with no uniform
+rank bound over infinitely many components. Do not use a discrete
+category of stalks or replace the constant sheaf by the raw constant
+presheaf.
+In `Suggested.lean`, `finiteLocalSystemProperty` is this property on native
+sheaves, and `FiniteLocalSystems` is its full subcategory; here the site is
+`Opens X` with `Opens.grothendieckTopology X`.
+
+Construct the strong symmetric monoidal full-subcategory inclusion
+with tensor the sheafification of the pointwise tensor over `k` and
+unit the constant sheaf `k`. Reuse `constantSheafTensorIso` and
+`CategoryTheory.Sheaf.IsLocallyConstantIn.tensor` for closure. Supply the native
+sheafification and restriction-to-slices instances for this open-cover
+site: the sheafification class is monoidal, equals locally bijective
+maps on the site and its slices, and the needed sheafification and
+cokernel preservation on each slice hold. These are proof obligations,
+not unconditional claims about every Grothendieck site.
+
+Use the native finite-type kernel/cokernel closure to obtain the
+abelian, k-linear category and exact inclusion into sheaves. Give the
+local matrix description of sheaf morphisms, the simultaneous
+trivializations used for kernels/cokernels and the finite-dimensional
+stalk comparisons. Construct the dual by finite local duals, gluing
+with inverse-transpose transition matrices; give its actual sheaf,
+evaluation, coevaluation and bidual maps. Prove independence of local
+bases and charts. The category is rigid and tensoring is exact, by the
+stalk/local-vector-space comparisons. The sheaf dual here is not
+declared to be an arbitrary sectionwise Hom presheaf.
+
+For every `x∈X`, prove that taking the stalk is an exact k-linear
+strong symmetric monoidal functor to finite-dimensional vectors,
+with the tensor and unit maps induced by germ representatives. When
+`X` is connected and nonempty, prove that this one stalk is faithful
+(`stalk_faithful` in Suggested.lean; EGNO Example 5.1.4, p.91),
+identifies unit endomorphisms with `k`, detects subobjects and gives
+finite length and finite-dimensional Hom. This gives the neutral
+Tannakian example after comparison with the chosen Tannakian axioms,
+not a finite tensor category or a semisimplicity theorem. For arbitrary
+`X`, use the family of all stalks as jointly faithful; one chosen stalk
+need not be faithful, and the unit need not be simple. No local
+path-connectedness or semilocal simple-connectedness is assumed for
+the sheaf/tensor/stalk construction. A monodromy-classification
+equivalence requires its own topology hypotheses and is not supplied
+by this target.
+
+*Needs:* Tau Ceti `CategoryTheory/Sites/LocallyConstant/Basic`,
+`LocallyConstant/Tensor`, `LocallyConstant/Module` and their actual
+slice/sheafification comparisons; Mathlib sheaves, the topological
+open-cover site, constant sheaves, stalks, sheafification-compatible
+tensor, finite-dimensional duals and abelian full subcategories.
+
+**Checks.**
+
+- A discrete two-point space gives a pair of finite-dimensional
+  vector spaces with componentwise tensor. Evaluation at the first point
+  misses a nonzero map supported at the second; the unit has a proper
+  summand. On a connected contractible open interval, compare with
+  finite-dimensional vectors. On the circle over `ℚ`, construct the
+  rank-one local systems with scalar monodromy `λ∈ℚˣ` and the rank-two
+  unipotent example by explicit local gluing. The former give infinitely
+  many simples, the latter a nonsplit extension of the unit by itself.
+  These examples distinguish finite-dimensional local systems from
+  finite tensor categories and semisimple categories. The smooth flat-
+  bundle/monodromy dictionary and Kähler deformation remain separate
+  suppliers, not hypotheses used for general `X`.
+
 ## Scope and ownership
 
 This roadmap owns: fiber functors on tensor categories over commutative `k`-algebras and over
@@ -773,7 +992,13 @@ category, scalar extension, faithfully flat descent of representation categories
 theorem on tensor categories of moderate growth, Deligne's dimension criterion as its corollary, and
 the Coulembier–Etingof–Ostrik theorems in characteristic `p` (Layer 4); tensor derivations and Lie
 algebras of fundamental groups and groupoids, first-order lifts of fiber functors and first-order
-deformations of the group (Layer 5).
+deformations of the group (Layer 5); the elementary all/finite rational
+all-object monoidal extension of the native representation dictionary,
+inverse-coordinate-Hopf and stage-wise comparison categories, their
+formal-power-series application and the
+finite-dimensional local-system tensor/stalk comparison (Layer 6).
+Layer 6 consumes the known-group comodule floor, without making earlier
+reconstruction/descent/deformation targets wait for these examples.
 
 It does not own:
 
@@ -820,6 +1045,44 @@ It does not own:
 `DualNumber`, `TrivSqZeroExt.fstHom`, `Derivation`, `Algebra.FormallySmooth`, `Algebra.Smooth`.
 
 ### From Tau Ceti
+
+For §6.3, the actual local-constancy predicate and its slice
+trivializations are in
+`TauCeti/CategoryTheory/Sites/LocallyConstant/Basic.lean`.
+`constantSheafTensorIso`, `CategoryTheory.Sheaf.overTensorIsoOfIso` and
+`CategoryTheory.Sheaf.IsLocallyConstantIn.tensor` are in `LocallyConstant/Tensor.lean`;
+`CategoryTheory.Sheaf.locallyConstantMapSieve` and the finite-type
+`CategoryTheory.Sheaf.IsLocallyConstantIn.kernel`/
+`CategoryTheory.Sheaf.IsLocallyConstantIn.cokernel` results are in
+`LocallyConstant/Module.lean`. The kernel uses a Noetherian coefficient
+ring and sheafification; the cokernel uses slice preservation of
+parallel-pair colimits. §6.3 discharges these native hypotheses over
+the open-cover site with field coefficients before using them.
+
+For §6.1, consume `TauCeti.PointRepresentationCat`,
+`TauCeti.pointRepresentationCategoryEquivalence`, the finite restriction
+`TauCeti.fgPointRepresentationCategoryEquivalence` and its symmetric monoidal
+and rigid structures in `Algebra/AlgebraicGroup/Representation/Comodule/`.
+The tensor and dual files provide the diagonal and contragredient formulas.
+The native `TauCeti.ComoduleCat` abelian/exact-forgetful structure is in
+`Algebra/Coalgebra/Comodule/Abelian.lean`. Section §6.1 constructs the all-object
+bundled monoidal structure and monoidal form of the all-object equivalence;
+finite monoidal instances do not imply them. ReductiveGroups Layer 1 owns
+further known-group dictionary comparisons.
+
+For §6.2, consume `DirectLimit.instHopfAlgebra` in
+`Algebra/HopfAlgebra/DirectLimit.lean`, and
+`TauCeti.Comodule.exists_comoduleFactor_ofCoalgHom`,
+`TauCeti.Comodule.exists_lTensor_comp_coact_eq_of_factor`,
+`TauCeti.Comodule.Hom.exists_map_lTensor_comp_coact_eq` in
+`Algebra/Coalgebra/Comodule/DirectLimit.lean`, with their precise finiteness
+and nonempty-index premises. The transition functor is
+`TauCeti.FGComoduleCat.corestrict` in
+`Algebra/Coalgebra/Comodule/Finite/Corestrict/Basic.lean`.
+JetSchemesAndArcSpaces §§1.1, 1.4–1.5, 3.2 and 5.1–5.2 supplies jet/arc
+algebras, truncations, constant jets, formal smoothness and jet groups.
+The stage-wise category equivalence and its power-series application remain
+new targets here; the native descent theorems and jet objects do not.
 
 `CategoryTheory.Functor.mapExactPairing`, `CategoryTheory.Functor.mapExactPairing_evaluation`,
 `CategoryTheory.Functor.mapExactPairing_coevaluation` and `CategoryTheory.Functor.mapRightDualIso`
@@ -911,3 +1174,18 @@ is the Verlinde category `Ver_p`; used in §4.4.
 - A. Bruguières, *Théorie tannakienne non commutative*, Comm. Algebra 22 (1994), 5817–5860.
 - Phùng Hồ Hải, *Tannaka–Krein duality for Hopf algebroids*, Israel J. Math. 167 (2008), 193–225,
   arXiv:math/0206113. §§1.1–1.2, 1.6–1.8; Theorems 2.1.2, 2.2.4, 2.2.6 and Corollary 2.2.5.
+- J. S. Milne, [*Basic Theory of Affine Group Schemes*](https://www.jmilne.org/math/CourseNotes/AGS.pdf),
+  VIII, Proposition 6.1 (pp.118–120), for the universal-point representation/comodule
+  dictionary; VIII, Example 2.1 (p.113), for the characteristic-zero additive-group
+  nilpotent-generator comparison.
+- [EGNO] P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor Categories*,
+  AMS, 2015, Example 2.3.5 (p.27): the all/finite algebraic representation
+  categories and the proalgebraic formal-power-series example. This example
+  names the categories; the dictionary and descent statements are supplied
+  by the pinned files and the Milne references above, not by this locator.
+- [EGNO] Example 2.3.13 (p.29) names finite-dimensional local systems;
+  Example 5.1.4 (p.91) supplies the connected-space fiber functor statement.
+  The general monodromy equivalence requires local path-connectedness and
+  semilocal simple-connectedness; Hausdorffness alone is insufficient. See also
+  SGA 4, Exposé IX, §2 and the Stacks Project, Section 59.64, for the
+  site-level locally constant sheaf suppliers used in §6.3.

@@ -32,15 +32,15 @@ and `TauCeti/Dynamics/Flow/` rather than restating their content.
 
 | Layer | Content | Prerequisites |
 | --- | --- | --- |
-| 0 | Monoid factors, finite observations, Radon probabilities, Koopman, natural extensions, joinings, induced maps and towers | Mathlib; Tau Ceti; GeometryOfNumbersAndQuadraticArithmetic §4.2 (Koopman, return times); MarkovChainsAndRenewal Layer 0 |
+| 0 | Monoid factors, finite observations, Radon probabilities, Koopman, natural extensions, joinings, induced maps and towers; standard probability spaces; topological and smooth conjugacy and factors of actions | Mathlib; Tau Ceti; GeometryOfNumbersAndQuadraticArithmetic §4.2 (Koopman, return times); MarkovChainsAndRenewal Layer 0 |
 | 1 | Mixing for filtered monoid actions; natural extensions and relative weak mixing for groups | Layer 0; ProbabilisticAndMetricNumberTheory §4.6; MarkovChainsAndRenewal Layer 3 |
-| 2 | Group representations, abelian spectral measures and Følner mean ergodic theorem | Layers 0–1; Herglotz, Bochner; AmenableGroups; MathematicalBilliards §§12.4–12.5 |
-| 3 | Measurable and continuous flows: time-`t` maps, weak mixing, suspension flows, invariant measures, almost-everywhere flows, rates of mixing | Layers 0–2; MathematicalBilliards §§8.2–8.3, 12.1–12.5 |
+| 2 | Group representations, abelian spectral measures and Følner mean ergodic theorem; densities along Følner sequences of semigroups | Layers 0–1; Herglotz, Bochner; AmenableGroups; MathematicalBilliards §§12.4–12.5 |
+| 3 | Measurable and continuous flows: time-`t` maps, weak mixing, suspension flows, invariant measures, occupation and periodic measures, almost-everywhere flows, rates of mixing | Layers 0–2; MathematicalBilliards §§8.2–8.3, 12.1–12.5 |
 | 4 | Kolmogorov–Sinai entropy theory, amenable entropy, relative entropy and addition, generators and natural extensions; amenable Shannon–McMillan–Breiman theorem, ergodic decomposition of action entropy | Layers 0–1; §2.5 for §4.7; ProbabilisticAndMetricNumberTheory §§4.1–4.3, 5.1a; GeometryOfNumbersAndQuadraticArithmetic §4.2; ArithmeticDynamics §§2.6–2.7; AmenableGroups |
-| 5 | Topological entropy and pressure for maps, amenable actions and flows | Layer 0; §4.6 limit lemma for §5.6; Mathlib topological entropy |
+| 5 | Topological entropy and pressure for maps, amenable actions and flows; shift spaces | Layer 0; §4.6 limit lemma for §5.6; Mathlib topological entropy |
 | 6 | Measure entropy of continuous maps: small partitions, expansiveness, upper semicontinuity, Brin–Katok, Abramov's formula for flows | Layers 3–5; GeometryOfNumbersAndQuadraticArithmetic §4.2; ArithmeticDynamics §2.7 |
 | 7 | Variational principles for maps, amenable actions and flows | Layers 3–6; GeometryOfNumbersAndQuadraticArithmetic §4.2; ArithmeticDynamics §2.7 |
-| 8 | Equilibrium states and measures of maximal entropy; agreement with finite-entropy formulations; uniqueness under specification, subshifts of finite type, suspension flows and the Ruelle–Perron–Frobenius theorem | Layers 0, 3–7; ArithmeticDynamics §2.7; ProbabilisticAndMetricNumberTheoryPartII §3.3 |
+| 8 | Equilibrium states and measures of maximal entropy; agreement with finite-entropy formulations; uniqueness under specification, subshifts of finite type, suspension flows and the Ruelle–Perron–Frobenius theorem; variational pressure and equilibrium measures of measurable potentials bounded above | Layers 0, 3–7; GeometryOfNumbersAndQuadraticArithmetic §4.2; ArithmeticDynamics §2.7; ProbabilisticAndMetricNumberTheoryPartII §3.3 |
 
 Layer 0 builds the systems and their examples, Layer 1 the mixing hierarchy and Layer 2 its
 spectral form; Layer 3 transfers these to measurable and continuous flows. Layer 4 develops
@@ -150,7 +150,8 @@ so `B_n(x,ε) = {y | ∀ k < n, dist (T^[k] x) (T^[k] y) < ε}` (strict inequali
 orbit). An `(n,ε)`-separated set is Mathlib's `Dynamics.IsDynNetIn T Set.univ U n s`. For a flow
 and `t ≥ 0`, `B_t(x,ε) = {y | ∀ s ∈ Set.Icc 0 t, dist (ϕ s x) (ϕ s y) < ε}`.
 
-**Potentials.** A potential is a continuous `φ : X → ℝ` on a compact space (Mathlib's `C(X, ℝ)`).
+**Potentials.** A potential is a continuous `φ : X → ℝ` on a compact space (Mathlib's `C(X, ℝ)`),
+except in §§8.7–8.9, whose measurable potentials bounded above, valued in `[-∞, ∞)`, contain these.
 Hölder hypotheses are written with Mathlib's `HolderWith C r φ`, not a new predicate. A subshift
 carries the product uniformity and no metric instance, so there a `d_θ`-Lipschitz potential is
 written as the cylinder bound `|φ x - φ y| ≤ C θ ^ n` whenever `x` and `y` agree on the coordinates
@@ -182,7 +183,8 @@ For countable monoids give the common invariant conull realization of almost-eve
 intertwiners; for arbitrary monoids formulate isomorphism through mutually inverse measurable
 maps almost everywhere, intertwining each parameter almost everywhere. Prove the equivalence
 with the conull-set definition for a single map and for countable actions. Identify the map
-interfaces through `IterateMulAct`, and invertible maps through their ℤ-actions.
+interfaces through `IterateMulAct`, and invertible maps through their ℤ-actions. Factor maps along
+homomorphisms of the acting monoids, and in the topological and `C^s` categories, are §0.11's.
 
 **Checks.**
 
@@ -448,6 +450,212 @@ associativity of relative products. The relative self-product `relativeSelfJoini
 *Needs:* §§0.1, 0.6; Mathlib conditional kernels and their uniqueness, kernel products, measurable
 diagonals and integration; Tau Ceti disintegration API where it extends Mathlib.
 
+### 0.9 Standard probability spaces
+
+A probability `μ` on an arbitrary measurable space `X` is *standard*, or a *standard probability
+space*, when there are a standard Borel space `Y` (Mathlib `StandardBorelSpace`), a probability `ν`
+on `Y` and an isomorphism modulo null sets `TauCeti.Mod0MeasureIso` between the completions
+`μ.completion` and `ν.completion` (Mathlib's `Measure.completion`, on `NullMeasurableSpace X μ` and
+`NullMeasurableSpace Y ν`). These are the probability spaces whose completion is a Lebesgue
+(Lebesgue–Rokhlin) space (Sarig2023, Definition A.5, p. 139). The definition sees only the
+completed space, so a probability and its completion are standard together. `μ` is *standard
+nonatomic* when there is an isomorphism modulo null sets between `μ.completion` and the completion
+of `volume` on `unitInterval`. Prove:
+
+1. every probability on a standard Borel space is standard, through the identity; in particular
+   every Borel probability on a Polish or compact metrizable space is (the standard probability
+   spaces of Sarig2023, Definition A.2, p. 134);
+2. standardness is invariant under isomorphism modulo null sets of the completions, and `μ` is
+   standard iff its restriction to a measurable set of full measure, as a probability on the
+   subtype, is standard;
+3. `μ` is standard nonatomic iff it is standard and has no atoms (Mathlib `NoAtoms`): transport the
+   absence of atoms to the standard Borel model, where it makes every singleton null (Mathlib
+   `NullSingletonClass`), and apply Tau Ceti's
+   `MeasureTheory.Measure.exists_mpModNull_equiv_unitInterval` (Sarig2023, Theorem A.2, p. 136,
+   for a Borel probability on a Polish space);
+4. `μ` is standard iff its completion is isomorphic modulo null sets to that of
+   `volume.restrict (Set.Icc 0 c) + Measure.sum fun i => a i • Measure.dirac (-(i + 1 : ℝ))` on
+   `ℝ` for some real `c ∈ [0, 1]` and `a : ℕ → ℝ≥0∞` with `c + ∑' i, a i = 1`: an interval with
+   Lebesgue measure together with at most countably many atoms (Sarig2023, p. 139, for a Borel
+   probability on a Polish space). On the standard Borel model,
+   separate the countably many points of positive mass and apply item 3 to the normalized remainder
+   when `c > 0`;
+5. an isomorphism modulo null sets `TauCeti.Mod0MeasureIso` between `μ` and a probability `ν` on
+   the uncompleted spaces is, with the same maps, one between `μ.completion` and `ν.completion`: a
+   measurable measure-preserving map is measurable for the completed σ-algebras and carries the
+   completed measure to the completed measure. So `μ` is standard when `ν` lies on a standard Borel
+   space, and standard nonatomic when `ν` is `volume` on `unitInterval`.
+
+*Needs:* Mathlib `StandardBorelSpace`, `Measure.completion`, `NullMeasurableSpace`, `NoAtoms`,
+`NullSingletonClass`, `unitInterval`, `Measure.sum`, `Measure.dirac`; Tau Ceti
+`TauCeti.Mod0MeasureIso`, `MeasureTheory.Measure.exists_mpModNull_equiv_unitInterval`.
+
+**Checks.**
+
+- Lebesgue measure on `unitInterval` is standard nonatomic both with its Borel σ-algebra and in its
+  completed form, `volume.completion` on `NullMeasurableSpace unitInterval volume`, whose
+  completion is itself. The completed form is isomorphic modulo null sets to no probability on a
+  standard Borel space with that space's own σ-algebra: the backward map would pull the `2^𝔠`
+  subsets of a null Cantor set inside its conull range back to distinct members of a σ-algebra
+  with at most `𝔠` members. Without the completions the definition would exclude it.
+- Two points of mass `1/2` form a standard probability space that is not nonatomic: each point is
+  an atom, while Lebesgue measure has none.
+- `(1/2) • volume.restrict (Set.Icc 0 1) + (1/2) • dirac 2` on `ℝ` is standard and not nonatomic; in
+  item 4 it has `c = 1/2` and one atom of mass `1/2`, through `x ↦ x / 2` on `[0, 1]` and `2 ↦ -1`.
+
+### 0.10 Topological and smooth conjugacy of actions
+
+Let a monoid `A` act on topological spaces `X` and `Y` (additive versions by `to_additive`), and let
+`ψ : A ≃* A` be an automorphism, with `ψ` and `ψ⁻¹` continuous (Mathlib `ContinuousMulEquiv`,
+`ContinuousAddEquiv`) when `A` carries a topology. A *topological conjugacy along `ψ`* from the
+action on `X` to the action on `Y` is a homeomorphism `h : X ≃ₜ Y` with `h (a • x) = ψ a • h x` for
+all `a` and `x`, that is, an equivariant map along `ψ` in Mathlib's sense (`MulActionHom`). For
+manifolds `X` and `Y` with models `I` and `J` and `r : ℕ∞ω`, a *`C^r` conjugacy along `ψ`* is a
+`C^r` diffeomorphism `h` (Mathlib `Diffeomorph I J X Y r`, whose inverse is `C^r` as well) with the
+same equivariance; `C^0` conjugacy is topological conjugacy. For `0 < θ ≤ 1` and manifolds `X`
+and `Y` of class `C^2` (Mathlib `IsManifold I 2 X` and `IsManifold J 2 Y`), a map `f : X → Y` is
+*of class `C^(1,θ)`* when it is `C^1` (`ContMDiff I J 1 f`) and its derivative in charts is
+locally `θ`-Hölder: for every `x` there are a neighbourhood `V` of `extChartAt I x x` and a constant
+`C` such that the derivative `fderivWithin ℝ (writtenInExtChartAt I J x f) (Set.range I)` of its
+expression in the charts at `x` and `f x` is `θ`-Hölder with constant `C` on `V ∩ Set.range I`
+(Mathlib `HolderOnWith C θ`). `V` and `C` depend on `x`; no uniform bound is asked. A *`C^(1,θ)`
+conjugacy along `ψ`* is a `C^1` conjugacy `h` along `ψ` with `h` and `h⁻¹` of class `C^(1,θ)`.
+Two actions are *conjugate* in a class when a conjugacy along `ψ = id` exists, and *conjugate up
+to an automorphism* when one exists along some `ψ`; for `A = ℝ^k × ℤ^ℓ` the automorphisms are the
+linear time changes of item 4 below. A
+continuous map, a homeomorphism and a continuous flow act through Mathlib's `Flow.fromIter`,
+`Homeomorph.flow` and `Flow.toAddAction`, by `ℕ`, `ℤ` and `ℝ`. In the measurable category,
+isomorphism modulo null sets is §0.1's.
+
+*Pairs of partitions.* For partitions `𝓕⁺`, `𝓕⁻` of `X` and `𝓖⁺`, `𝓖⁻` of `Y` (Mathlib
+`Setoid.IsPartition`), a conjugacy `h` *carries the ordered pair* `(𝓕⁺, 𝓕⁻)` to `(𝓖⁺, 𝓖⁻)`
+when `{h '' L | L ∈ 𝓕⁺} = 𝓖⁺` and `{h '' L | L ∈ 𝓕⁻} = 𝓖⁻`, and *carries the unordered pair* when it
+carries `(𝓕⁺, 𝓕⁻)` to `(𝓖⁺, 𝓖⁻)` or to `(𝓖⁻, 𝓖⁺)`. Prove:
+
+1. conjugacy is an equivalence relation in each class, with or without a pair of partitions: the
+   identity is a conjugacy along `id`, `h⁻¹` is one along `ψ⁻¹`, and `h₂ ∘ h₁` is one along
+   `ψ₂ ∘ ψ₁`;
+2. `h` is a conjugacy along `ψ` iff it is a conjugacy along `id` to the action on `Y` restricted
+   along `ψ` (Mathlib `MulAction.compHom`);
+3. for `A = ℕ` and `A = ℤ`, equivariance for `1` implies equivariance for every element;
+4. the continuous automorphisms of `ℝ^k × ℤ^ℓ`, written `(Fin k → ℝ) × (Fin ℓ → ℤ)`, are the maps
+   `(v, n) ↦ (L v + B n, C n)` with `L` an invertible real `k × k` matrix, `C ∈ GL (Fin ℓ) ℤ` (an
+   integer matrix of determinant `±1`) and `B : ℤ^ℓ → ℝ^k` a homomorphism; for `A = ℝ` they are the
+   maps `t ↦ c t` with `c ≠ 0`;
+5. for continuous flows, a homeomorphism is a conjugacy along `id` iff it is a Mathlib
+   `Flow.IsSemiconjugacy`, iff the second flow is Tau Ceti's `Homeomorph.conjFlow` of the first;
+6. the class `C^(1,θ)` does not depend on the charts (the condition holds in all charts of the
+   maximal `C^2` atlases at `x` and `f x`), contains the `C^2` maps (`ContMDiff I J 2 f`) and is
+   closed under composition; the inverse of a `C^1` diffeomorphism of class `C^(1,θ)` is of class
+   `C^(1,θ)`; and for normed spaces `E` and `F` with the models `𝓘(ℝ, E)` and `𝓘(ℝ, F)` the maps
+   `E → F` of class `C^(1,θ)` are those underlying the elements of Tau Ceti's
+   `TauCeti.CkHolderLocSpace 1 θ ⊤ F`, whose derivative is `θ`-Hölder on every compact set.
+
+The invariance of expansiveness, entropy and pressure under conjugacy is proved where these are
+defined (§§5.3, 5.4, 5.6).
+
+*Needs:* Mathlib `MulActionHom`, `ContinuousMulEquiv`, `Homeomorph`, `Diffeomorph`,
+`IsManifold`, `ContMDiff`, `extChartAt`, `writtenInExtChartAt`, `fderivWithin`, `HolderOnWith`,
+`Setoid.IsPartition`, `MulAction.compHom`, `Matrix.GeneralLinearGroup`, `Flow.fromIter`,
+`Homeomorph.flow`, `Flow.IsSemiconjugacy`; Tau Ceti `Homeomorph.conjFlow`,
+`TauCeti.CkHolderLocSpace`.
+
+**Checks.**
+
+- The linear flows `t +ᵥ x = x + 2 t` and `t +ᵥ y = y + t` on `UnitAddCircle` are conjugate along
+  `t ↦ 2 t` by the identity, but not along `id`: `h (x + 2 t) = h x + t` at `t = 1/2` would give
+  `h x = h x + 1/2`.
+- On `ℝ`, `h x = x³` is a homeomorphism and a `C^∞` map with `h (2 x) = 8 h x`, a topological
+  conjugacy of the `ℤ`-actions generated by `x ↦ 2 x` and `y ↦ 8 y`. They are not `C^1` conjugate
+  along either automorphism of `ℤ`: a conjugacy fixes `0`, the only fixed point, and
+  differentiating `h (2 x) = 8 h x`, or `h (2 x) = h x / 8`, at `0` forces `h' 0 = 0`. A definition
+  asking only for a `C^r` map that is a homeomorphism would call them `C^∞` conjugate.
+- On `ℝ²` with `𝓕⁺` the horizontal and `𝓕⁻` the vertical lines, `(x, y) ↦ (y, x)` conjugates the
+  `ℤ`-action generated by `(x, y) ↦ (2 x, y / 2)` to the one generated by `(x, y) ↦ (x / 2, 2 y)`
+  and carries the unordered pair `(𝓕⁺, 𝓕⁻)` to itself, but not the ordered pair: it exchanges
+  horizontal and vertical lines.
+- On `ℝ`, `f x = x |x|^θ` is of class `C^(1,θ)` and not `C^2`: `f' x = (1 + θ) |x|^θ`, and
+  `||a|^θ - |b|^θ| ≤ |a - b|^θ`. For `θ < θ' ≤ 1` it is not of class `C^(1,θ')`, as
+  `(1 + θ) |h|^θ ≤ C |h|^θ'` fails for small `h`. The `C^2` map `x ↦ x³` is of class `C^(1,θ)`,
+  although `3 x²` is not `θ`-Hölder on `ℝ`: `3 (n + 1)² - 3 n² = 6 n + 3` at distance `1`. A
+  uniform Hölder bound in the definition would exclude it.
+
+### 0.11 Factor maps of actions along homomorphisms
+
+Let monoids `A` and `B` act on topological spaces `X` and `Y`, and let `ρ : A →* B` be a surjective
+homomorphism, continuous when `A` and `B` carry topologies. A *topological factor map along `ρ`* is
+a continuous surjection `π : X → Y` with `π (a • x) = ρ a • π x` for all `a` and `x` (Mathlib's
+`MulActionHom` along `ρ`); the action on `Y` is then a *topological factor*. For manifolds and
+`s ≥ 1`, a *`C^s` factor map* is a topological factor map that is `C^s` (`ContMDiff I J s π`) and a
+submersion: `mfderiv I J π x` is surjective at every `x`. For `0 < θ ≤ 1` a *`C^(1,θ)` factor
+map* is a `C^1` factor map `π` of class `C^(1,θ)` (§0.10). In the measurable category a factor map
+along `ρ` is §0.1's `IsFactorMapSMul A π μ ν` for the action of `A` on `Y` through `ρ` (Mathlib
+`MulAction.compHom`). Along `ρ = id` the topological factor maps of flows are Mathlib's
+`Flow.IsSemiconjugacy`, and a conjugacy along `ψ` (§0.10) is a factor map along `ψ`.
+
+*Rank-one and toral factors.* Let `A = ℝ^k × ℤ^ℓ` act on a manifold `X` with every `a +ᵥ ·` of
+class `C^s`, `s ≥ 1`. A Lie group `B` (Mathlib `LieGroup`) is a *compact extension of `ℝ` or of
+`ℤ`* when it has a compact normal subgroup `K` with `B ⧸ K` isomorphic as a topological group to
+`ℝ` or to `ℤ`. Consider a `C^s` factor map `π : X → Y` along a continuous surjective homomorphism
+`ρ : A → B` onto such a `B`, for an action of `B` on a manifold `Y` with every `b • ·` of class
+`C^s` that is *locally free*: every stabilizer `MulAction.stabilizer B y` is discrete. It is
+*faithful* when only the identity of `B` acts as the identity of `Y` (Mathlib `FaithfulSMul B Y`).
+It is a *toral factor* when `Y = UnitAddTorus (Fin d)`, `d ≥ 1`, and `B` acts by translations
+`y ↦ y + χ b` through a continuous homomorphism `χ : B → UnitAddTorus (Fin d)`. Local freeness says
+that `ker χ` is discrete, and faithfulness that `χ` is injective. A toral factor is *transitive*
+when `χ` is surjective, that is, when `Y` is a single orbit (Mathlib `MulAction.IsPretransitive B Y`),
+and a *Kronecker factor* is a transitive toral factor. A toral factor is *minimal* when `χ` has
+dense range (Mathlib `DenseRange χ`), that is, when every orbit `y + range χ` is dense (Mathlib
+`MulAction.IsMinimal B Y`); a Kronecker factor is minimal. A *rank-one factor* is such a `π` that is
+faithful or a Kronecker factor (SpatzierVinhage2019, Definition 1.3, p. 3 of arXiv version 5, which
+asks every rank-one factor to be faithful, Kronecker factors included; by item 2 below no Kronecker
+factor is faithful, so they are exempted here). For `0 < θ ≤ 1` the rank-one, toral and Kronecker
+factors *of class `C^(1,θ)`* are those with `s = 1` in which `π` is a `C^(1,θ)` factor map and
+every `a +ᵥ ·` and every `b • ·` is of class `C^(1,θ)` (§0.10). Prove:
+
+1. for translations of `Y` through a continuous homomorphism `χ`, the dense range of `χ`,
+   minimality, topological transitivity (Mathlib `MulAction.IsTopologicallyTransitive B Y`) and
+   unique ergodicity (`volume` is the only Borel probability on `Y` invariant under every
+   `y ↦ y + χ b`) are equivalent;
+2. no toral factor is both faithful and transitive: `χ` would be a continuous bijective
+   homomorphism of the σ-compact group `B = ρ A`, noncompact because `B ⧸ K` is, onto the compact
+   group `Y`, open by Mathlib's `MonoidHom.isOpenMap_of_sigmaCompact` and hence a homeomorphism.
+   So no Kronecker factor is faithful, and the rank-one factors that are not Kronecker factors are
+   the faithful ones: in each class, an action has no non-Kronecker rank-one factor, the condition
+   that SpatzierVinhage2019, Theorem 1.9, p. 5 of arXiv version 5, asks of the finite covers of an
+   action, iff it has no faithful one;
+3. factor maps compose along composed homomorphisms, with the identity along `id` as unit, in each
+   category (topological, `C^s`, `C^(1,θ)` and measurable), and `Flow.IsFactorOf` is the existence
+   of a topological factor map along `id`.
+
+*Needs:* §§0.1, 0.10; Mathlib `MulActionHom`, `MulAction.compHom`, `MulAction.stabilizer`,
+`FaithfulSMul`, `DenseRange`, `MulAction.IsMinimal`, `MulAction.IsPretransitive`,
+`MulAction.IsTopologicallyTransitive`, `MonoidHom.isOpenMap_of_sigmaCompact`, `ContMDiff`,
+`mfderiv`, `LieGroup`, `Flow.IsSemiconjugacy`, `Flow.IsFactorOf`, `UnitAddTorus`; Tau Ceti smooth
+structure on tori (`TauCeti.instIsManifoldPi`).
+
+**Checks.**
+
+- For irrational `α`, the projection `(x, y) ↦ x` from `UnitAddTorus (Fin 2)`, with the `ℤ²`-action
+  `(m, n) +ᵥ (x, y) = (x + m α, y + n β)`, to `UnitAddCircle`, with `m +ᵥ x = x + m α`, is a `C^∞`
+  factor map along `ρ (m, n) = m`, and along no surjective `ρ'` with `ρ' (0, 1) = c ≠ 0`, which
+  would need `c α ∈ ℤ`.
+- The linear flow `t +ᵥ (x, y) = (x + t, y + √2 t)` on `UnitAddTorus (Fin 2)` has the Kronecker
+  factor `(x, y) ↦ x` onto the translation flow `t +ᵥ y = y + t` on `UnitAddTorus (Fin 1)`, the
+  circle, along `ρ = id` with `B = ℝ`, `K` trivial and `χ t = t mod 1`: it is transitive, its
+  stabilizers are `ℤ`, discrete, and it is not faithful, the time `1` acting as the identity. The
+  identity of `UnitAddTorus (Fin 2)` is a toral factor of the same flow with
+  `χ t = (t, √2 t) mod 1`: faithful, as `t ∈ ℤ` and `√2 t ∈ ℤ` force `t = 0`; minimal, its values
+  `(0, √2 n)` at the integers `n` being dense in `{0} × UnitAddCircle`; and not transitive. It is
+  a rank-one factor, being faithful, but not a Kronecker factor. A definition taking dense orbits
+  for transitivity would call it one.
+- The map to a point is a `C^∞` factor map along every surjective `ρ : A → ℝ` onto the trivial
+  action of `ℝ`, whose stabilizer `ℝ` is not discrete, so it is not a rank-one factor. Along a
+  surjection onto `ℤ` the trivial action is locally free, `ℤ` being discrete, but it is not
+  faithful, and the point is not a torus `UnitAddTorus (Fin d)` with `d ≥ 1`, so the map is not a
+  rank-one factor either. A definition asking only for local freeness would give every action of
+  `ℝ^k × ℤ^ℓ` with `ℓ ≥ 1` on a nonempty `X` this non-Kronecker rank-one factor.
+
 ### Examples
 
 Rotations of compact abelian groups, one- and two-sided Bernoulli shifts and Bernoulli actions of
@@ -457,9 +665,13 @@ shifts.
 
 ### Dependencies
 
-Mathlib measure-preserving maps, conditional kernels and Riesz–Markov–Kakutani; Tau Ceti countable
-projective limits, shifts and Markov chain laws; GeometryOfNumbersAndQuadraticArithmetic §4.2
-(Koopman representation, return times); MarkovChainsAndRenewal Layer 0.
+Mathlib measure-preserving maps, conditional kernels, Riesz–Markov–Kakutani, completions of
+measures, standard Borel spaces, equivariant maps, diffeomorphisms, charts, Hölder maps and Lie
+groups; Tau Ceti countable projective limits, shifts, Markov chain laws, isomorphisms modulo null
+sets, the transport of atomless standard Borel probabilities to the unit interval and local Hölder
+spaces;
+GeometryOfNumbersAndQuadraticArithmetic §4.2 (Koopman representation, return times);
+MarkovChainsAndRenewal Layer 0.
 
 ## Layer 1: The mixing hierarchy
 
@@ -833,6 +1045,86 @@ whose transform `∫ exp (i t ξ) dσ(ξ)` is the transform here of the image of
 *Needs:* §§0.2, 2.4; AmenableGroups' Følner criterion; Mathlib `IsFoelner`, Hilbert projections;
 MathematicalBilliards §12.4 for the comparison on ℝ.
 
+### 2.5a Følner sequences and densities in semigroups
+
+For a semigroup `S` with left cancellation (`[Semigroup S] [IsLeftCancelMul S]`; additive versions by
+`to_additive`), a *left Følner sequence* is `F : ℕ → Finset S` with every `F n` nonempty and
+`#(s • F n ∆ F n) / #(F n) → 0` for every `s : S`, where `s • F n` is the image of `F n` under
+`(s * ·)`. For a countable discrete group these are the left Følner sequences of the Conventions,
+which exist exactly for amenable groups (Tau Ceti `amenable_iff_exists_seq`). For `A : Set S`,
+the *upper density along `F`* is `d̄_F(A) = limsup_{n → ∞} #(A ∩ F n) / #(F n) ∈ [0, 1]`, the
+lower density uses `liminf`, and the *density* `d_F(A)` is their common value when they agree.
+For countable groups these are the Følner sequences, upper densities and densities of
+BeiglbockBergelsonFish2010, equations (2) and (3), pp. 2–3 of arXiv version 1; the form for
+semigroups with left cancellation is this roadmap's own.
+§1.1's natural density and §2.5's density one relative to a Følner sequence are the densities along
+the initial segments of `(ℕ, +)` below and along the specified sequence.
+
+Prove monotonicity in `A`, `d̄_F(A ∪ A') ≤ d̄_F(A) + d̄_F(A')`, `d̄_F(S) = 1`, `d̄_F(A) = 0` for
+finite `A` when `#(F n) → ∞`, and `d̄_F(s • A) = d̄_F(A) = d̄_F((s * ·) ⁻¹' A)` for every `s`: the
+counts differ by at most `#(s • F n ∆ F n)`, `(s * ·)` being injective. Subsequences of left Følner
+sequences are left Følner sequences. Specialize to `(ℕ, +)` with the initial segments
+`F n = Finset.range (n + 1) = {0, …, n}` (the upper asymptotic density; a subset of `{1, 2, …}` is
+read in `ℕ`), to the additive group `Fin d → ℤ` with the centred boxes `B n = {v | ‖v‖ ≤ n}` for
+the sup norm, and to the multiplicative monoid `ℕ+` with the boxes
+`Φ_n = {∏_{i<n} p_i ^ e_i | e_i ≤ n}`, `p_i` the `i`-th prime (`Nat.nth Nat.Prime i`), and prove
+that all three are left Følner sequences: `#((s + F n) ∆ F n) = 2 min s (n + 1)` for the initial
+segments; `#((s + B n) ∆ B n) = 2 ((2 n + 1) ^ d - ∏ i, (2 n + 1 - |s i|))` for the boxes when
+`|s i| ≤ 2 n + 1` for every `i`; and for `s = ∏ p_i ^ a_i` and large `n` the set `s • Φ_n ∩ Φ_n`
+has `∏_{i<n} (n + 1 - a_i)` of the `(n + 1) ^ n` elements of `Φ_n`. Prove that the upper and lower
+densities and the densities along the initial segments and along the boxes are Tau Ceti's
+`ArithmeticFamily.upperDensity`, `ArithmeticFamily.lowerDensity` and `ArithmeticFamily.HasDensity`
+relative to the whole family (the relative densities of ArithmeticStatisticsPartI §0.1) for the
+heights `n ↦ n` on `ℕ` and `v ↦ ‖v‖` on `Fin d → ℤ`: for `X ≥ 0` the members of height at most `X`
+are `F ⌊X⌋₊` and `B ⌊X⌋₊`, so the proportion at the cutoff `X` is the one along the sequence at
+`⌊X⌋₊`.
+
+*Needs:* Mathlib pointwise `Finset` translates, `Filter.limsup`, `Nat.nth`, `PNat`; Tau Ceti
+`amenable_iff_exists_seq`, `ArithmeticFamily.ofNat`, `ArithmeticFamily.upperDensity`,
+`ArithmeticFamily.lowerDensity`, `ArithmeticFamily.HasDensity`.
+
+**Checks.**
+
+- In `(ℕ, +)` along the initial segments `F n` the even numbers have density `1/2`: `F n` contains
+  `⌊n / 2⌋ + 1` of them.
+- In `Fin 2 → ℤ` along the boxes `B n`, the set `{v | v 0 + v 1 even}` has `2 n² + 2 n + 1` of the
+  `(2 n + 1)²` points of `B n`, so density `1/2`, and the axis `{v | v 1 = 0}` has `2 n + 1` of
+  them, so density `0`. For `s = (1, 0)` the box formula gives `#((s + B n) ∆ B n) = 2 (2 n + 1)`:
+  the column `v 0 = -n` leaves the box and the column `v 0 = n + 1` enters.
+- In `ℕ+` along the boxes `Φ_n` the even numbers have density `1`, as `n` of the `n + 1` values of
+  the exponent of `2` are positive. Along every left Følner sequence `E` of `ℕ+` they have density
+  `1` and the odd numbers density `0`: `2 • E n` consists of even numbers, and
+  `#(E n \ 2 • E n) ≤ #(2 • E n ∆ E n)`. The density depends on the operation, not on the set alone.
+- The intervals `I n = {1, …, n + 1}` are not a Følner sequence of `ℕ+`: `2 • I n` meets `I n` in
+  `⌊(n + 1) / 2⌋` elements, so `#(2 • I n ∆ I n) / (n + 1) → 1`.
+
+### 2.5b Upper Banach density
+
+For `S` as in §2.5a and `A : Set S`, the *upper Banach density* `d*(A)` is the supremum of
+`d̄_F(A)` over all left Følner sequences `F`, in `[0, 1]`, and `0` when `S` has none
+(BeiglbockBergelsonFish2010, equation (4), p. 3 of arXiv version 1, for countable amenable groups).
+Prove that it is monotone, subadditive and invariant under `s • ·` and `(s * ·) ⁻¹'`, that
+`d̄_F(A) ≤ d*(A)` for every `F`, and that `d*(A) > 0` iff some left Følner sequence has a positive
+density `d_F(A)` (pass to a subsequence along which the limsup is a limit). For `(ℕ, +)` prove
+the interval form `d*(A) = lim_{N → ∞} max_m #(A ∩ {m + 1, …, m + N}) / N` (on `ℤ`, the definition
+of BeiglbockBergelsonFish2010, equation (1), p. 1, which their Remark 1.1, p. 3, identifies with
+equation (4)), the limit existing because
+`N ↦ max_m #(A ∩ {m + 1, …, m + N})` is subadditive (Mathlib `Subadditive.tendsto_lim`): windows
+of lengths `n + 1` attaining the maxima form a left Følner sequence, which gives `≥`, and averaging
+a Følner window `F` over its translates `F + j`, `j < N`, gives `≤`. In `ℕ+` the sets with
+`d*(A) > 0` are the multiplicatively large sets (Bergelson2006, Definition 5.4, p. 1675).
+
+*Needs:* §2.5a; Mathlib `Subadditive.tendsto_lim`.
+
+**Checks.**
+
+- `d*(∅) = 0`, and `d*(S) = 1` when `S` has a left Følner sequence.
+- In `(ℕ, +)` the even numbers have `d* = 1/2`. The set `A = ⋃_k {k³, …, k³ + k}` has `d*(A) = 1`,
+  its windows `{k³, …, k³ + k}` lying in `A`, but density `0` along the initial segments of §2.5a,
+  having at most `∑_{k ≤ n^(1/3)} (k + 1)` elements up to `n`: upper Banach density can exceed
+  upper density.
+- In `ℕ+` the odd numbers have `d* = 0` (§2.5a), while in `(ℕ, +)` they have `d* = 1/2`.
+
 ### Examples
 
 Rotations of compact abelian groups and their characters, Bernoulli shifts with Haar spectral
@@ -842,7 +1134,8 @@ averages.
 ### Dependencies
 
 Layers 0–1; Tau Ceti Herglotz and Bochner theorems, the cyclic spectral theorem and compact
-self-adjoint operators; Mathlib mean ergodic theorem, Fourier analysis and `IsFoelner`;
+self-adjoint operators; Mathlib mean ergodic theorem, Fourier analysis, `IsFoelner` and
+`Subadditive.tendsto_lim`;
 AmenableGroups Layer 5; MathematicalBilliards §§12.4–12.5 (the comparisons on `ℝ` in §§2.1 and
 2.5).
 
@@ -983,6 +1276,43 @@ averaging map `ν ↦ ∫_0^1 (ϕ s)_* ν ds` sends `invariantProbabilities (ϕ 
 
 *Needs:* §§0.6, 3.1; Mathlib `Flow`, Krylov–Bogolyubov, ergodic-action extreme-point API.
 
+### 3.4a Occupation measures and periodic measures
+
+For a measurable curve `c : ℝ → X` and `L > 0`, the *occupation measure* `m_(c,L)` of `c` over
+`[0, L]` is `(L⁻¹ : ℝ≥0∞) • (volume.restrict (Set.Icc 0 L)).map c`, the image of normalized Lebesgue
+measure on `[0, L]`; only the values of `c` on `[0, ∞)` enter. Prove that it is a probability and
+that `∫ f d m_(c,L) = L⁻¹ ∫_0^L f (c t) dt` for bounded measurable `f`. For a measurable flow it
+is taken along the orbit curve `t ↦ t +ᵥ x`, and for a continuous flow `ϕ` along `t ↦ ϕ t x`, where
+it is the time average of §3.4. For a measurable `T : X → X` and `N ≥ 1`, the occupation measure of
+the orbit of `x` is `N⁻¹ ∑_{n < N} δ_(T^[n] x)`, which is Mathlib's `empiricalMeasure T x (N - 1)`
+(Mathlib's index `n` counts `n + 1` points).
+
+*Periodic measures.* For a periodic point `x` of `T` with least period `n ≥ 1` (Mathlib
+`Function.minimalPeriod T x = n`), the *periodic measure* of its orbit is
+`empiricalMeasure T x (n - 1)`, the average over one period; these are the periodic measures of
+`T`. For a continuous flow `ϕ : Flow ℝ X` on a space with its Borel σ-algebra and a point `x` with
+Tau Ceti's `Flow.minimalPeriod ϕ x = p > 0`, it is the occupation measure `m_(c,p)` of the orbit
+curve `c t = ϕ t x`; these are the periodic measures of `ϕ`. Prove that periodic measures are
+invariant, under every time-`t` map for flows, and ergodic, that they depend only on the orbit and
+not on the point chosen on it, and that they equal the occupation measures over every positive whole
+number of periods. The weighted sums
+`(∑_{T^p x = x} exp (S_p φ x))⁻¹ ∑_{T^p x = x} exp (S_p φ x) δ_x` that §8.4 calls periodic-orbit
+measures are convex combinations of periodic measures, the orbit of a point `x` of least period
+`n ∣ p` having weight proportional to `n exp ((p / n) S_n φ x)`.
+
+*Needs:* Mathlib `empiricalMeasure`, `Function.minimalPeriod`, `Measure.map`, `Ergodic`,
+`ErgodicVAdd`; Tau Ceti `Flow.minimalPeriod`.
+
+**Checks.**
+
+- A constant curve `c t = x` has occupation measure `δ_x` for every `L`.
+- For the swap of two points `a` and `b`, the periodic measures of `a` and of `b` are both
+  `(δ_a + δ_b) / 2`, while the occupation measures `δ_a` and `(2 δ_a + δ_b) / 3` of the orbit of
+  `a` for `N = 1` and `N = 3` are not invariant.
+- For the unit-speed flow on `UnitAddCircle` every point has minimal period `1` and periodic measure
+  `volume`; the occupation measure of the orbit of `0` for `L = 1/2` is uniform on the arc
+  from `0` to `1/2` and is not invariant.
+
 ### 3.5 Flows defined almost everywhere
 
 Many measure-preserving flows (billiards, hard-sphere systems, flows with singularities) are
@@ -1079,7 +1409,8 @@ Bernoulli shift with its Hölder observables.
 ### Dependencies
 
 Layers 0–2; MathematicalBilliards §§8.2–8.3, 12.1–12.5; Mathlib `Flow`, Fourier series on `AddCircle`,
-`Measure.withDensity`, `MemHolder` and `nnHolderNorm`.
+`Measure.withDensity`, `MemHolder`, `nnHolderNorm`, `empiricalMeasure` and
+`Function.minimalPeriod`; Tau Ceti `Flow.minimalPeriod`.
 
 ## Layer 4: Kolmogorov–Sinai entropy
 
@@ -1656,6 +1987,39 @@ potential has pressure `log ∑ a, exp(φ a)` (Chung2013, Theorem 5.3, p. 21, wi
 
 *Needs:* §§0.5, 4.6, 5.2–5.4; Mathlib finite covers and compact uniformity.
 
+### 5.7 Shift spaces
+
+Let `α` be a finite nonempty alphabet with the discrete topology, and `σ = shift 1` Mathlib's left
+shift, `(σ x) n = x (n + 1)`, on `ℕ → α` and on `ℤ → α`. A *two-sided shift space* is the carrier
+of a Mathlib `Subshift α ℤ`; `σ` maps it onto itself and restricts to a homeomorphism with inverse
+`shift (-1)`. A *one-sided shift space* is a closed `X ⊆ ℕ → α` with `σ '' X = X`, that is, the
+carrier of a Mathlib `Subshift α ℕ` that `σ` maps onto itself; the empty set is one. Its system is
+the continuous surjection `σ` of the compact metrizable space `X`. Mathlib's `Subshift α ℕ` asks
+only `σ '' X ⊆ X`; prove that every closed `X` with `σ '' X ⊆ X` contains a largest one-sided shift
+space, `⋂ n, σ^[n] '' X`, using compactness of the fibres of `σ`.
+DimerModelsAndLozengeTilings §4.4's `Subshift Γ I S` with `Γ = I = ℤ` is the two-sided case.
+
+*Forbidden words.* For a set `𝓦` of finite words over `α`, `X_𝓦 ⊆ ℕ → α` is the set of sequences
+in which no word of `𝓦` occurs, Mathlib's `Subshift.ofForbidden` for the patterns of the words
+`w`, supported on `{0, …, |w| - 1}`. The words of length `n` read off `X` are Tau Ceti's
+`TauCeti.wordsOf X n`, the words `(x 0, …, x (n - 1))` of points `x ∈ X` (as patterns supported on
+`Finset.range n`, Mathlib's `LanguageOn X (Finset.range n)`); when `σ '' X ⊆ X` they are the words
+of length `n` occurring anywhere in points of `X`. Prove that every closed `X` with `σ '' X ⊆ X` is
+`X_𝓦` for `𝓦` the words that lie in no `wordsOf X n`, and that `X` is a one-sided shift space iff
+its language extends to the left: for every `w ∈ wordsOf X n` there is `a ∈ α` with
+`Fin.cons a w ∈ wordsOf X (n + 1)`.
+
+*Needs:* Mathlib `Subshift`, `shift`, `Subshift.ofForbidden`, `LanguageOn`, `Fin.cons`; Tau Ceti
+`TauCeti.wordsOf`.
+
+**Checks.**
+
+- The full shift `ℕ → α` and `∅` are one-sided shift spaces, and so is the golden-mean shift
+  `X_{11}` over `Fin 2`: prepending `0` to a sequence without `11` gives a preimage in it.
+- Forbidding `01` and `11` leaves `X = {0^∞, 10^∞}`, the one-step subshift of finite type with
+  transitions `0 → 0` and `1 → 0`, closed with `σ '' X ⊆ X`, but `σ '' X = {0^∞}`: the word `1`
+  has no left extension, and the largest one-sided shift space in `X` is `{0^∞}`.
+
 ### Examples
 
 The identity, isometries and rotations, the doubling map, full shifts and the golden-mean shift,
@@ -1664,7 +2028,8 @@ amenable groups.
 
 ### Dependencies
 
-Layer 0; §4.6's limit lemma for §5.6; Mathlib topological entropy, `spectralRadius` and `Flow`.
+Layer 0; §4.6's limit lemma for §5.6; Mathlib topological entropy, `spectralRadius`, `Flow` and
+`Subshift`.
 
 ## Layer 6: Measure entropy of continuous maps
 
@@ -1912,7 +2277,9 @@ These definitions use extended-valued equalities and impose no finite-entropy hy
 By Layer 7 these are the measures attaining the suprema; prove that equilibrium states are exactly
 the invariant probabilities attaining the supremum of §7.1, and the flow analogue for §7.3. Prove `IsMeasureOfMaximalEntropy T ν ↔
 IsEquilibriumState T 0 ν`, and that `IsFlowEquilibriumState ϕ F ν` iff `ν` is flow invariant and
-`IsEquilibriumState (ϕ 1) F₁ ν`.
+`IsEquilibriumState (ϕ 1) F₁ ν`. §8.9 extends equilibrium states to measurable potentials bounded
+above, with values in `[-∞, ∞)`, through the variational pressure of §8.8, and identifies its
+notions with these for continuous potentials.
 
 **Agreement with finite-entropy formulations.** Textbooks often assume `h_top(T) < ∞` (respectively
 `h_top(ϕ 1) < ∞`) and define pressure as the real number
@@ -2065,8 +2432,12 @@ two-sided SFT `sftTwoSided A ⊆ ℤ → ι` of sequences with `A (x n) (x (n + 
 shift `sftShiftTwoSided A`, and the one-sided `sftOneSided A ⊆ ℕ → ι` with its shift `sftShift A`,
 both `(σ x) n = x (n + 1)`; prove that `sftTwoSided A` is the carrier of a Mathlib `Subshift`, and
 give them the metrics `d_θ x y = θ ^ (min {|n| : x n ≠ y n})` for `θ ∈ (0, 1)`, compatible with the
-product topology. Call `A` *irreducible* if for all `i, j` some power of the `0`-`1` matrix of `A`
-has positive `(i, j)` entry, and *aperiodic* (primitive) if one power is entrywise positive. Prove:
+product topology. General one-sided and two-sided shift spaces are §5.7's: `sftTwoSided A` is a
+two-sided one, while `sftOneSided A`, closed with `σ '' sftOneSided A ⊆ sftOneSided A`, is a
+one-sided one exactly when for every `x ∈ sftOneSided A` some `i : ι` has `A i (x 0)` (prove this);
+for `ι = Fin 2`, `A 0 0 = A 1 0 = true` and `A 0 1 = A 1 1 = false` it is `{0^∞, 10^∞}`, which is
+not. Call `A` *irreducible* if for all `i, j` some power of the `0`-`1` matrix of `A` has positive
+`(i, j)` entry, and *aperiodic* (primitive) if one power is entrywise positive. Prove:
 
 1. the shift on `sftTwoSided A` is expansive. After deleting the symbols that occur in no
    bi-infinite sequence, it is topologically transitive iff `A` is irreducible, and topologically
@@ -2119,7 +2490,7 @@ the two sides, so by §7.1 the pressures and the equilibrium states correspond.
   has zero second row, so `A` is not aperiodic; deleting the symbol `1`, which occurs in no
   bi-infinite sequence, leaves the aperiodic matrix `(1)`.
 
-*Needs:* §§0.3, 0.7, 4.2, 5.2–5.4, 7.1, 8.1–8.2; Mathlib `Subshift`, `HolderWith`.
+*Needs:* §§0.3, 0.7, 4.2, 5.2–5.4, 5.7, 7.1, 8.1–8.2; Mathlib `Subshift`, `HolderWith`.
 
 ### 8.5 Uniqueness for flows
 
@@ -2247,6 +2618,117 @@ in `F_(θ')` for some `θ' ∈ (θ, 1)`.
 matrices (item 1); ProbabilisticAndMetricNumberTheoryPartII §3.3 (`birkhoff_contraction`, item 3);
 Mathlib `spectralRadius`, `Subshift`, Arzelà–Ascoli.
 
+### 8.7 Measurable potentials bounded above
+
+On a measurable space `X`, a *potential bounded above* is a measurable `φ : X → EReal` with
+`φ x ≤ M` for all `x` and some real `M`, so with values in `[-∞, M]`. The continuous and Hölder
+potentials of the Conventions belong to this class through `ℝ → EReal`, for the Borel σ-algebra, a
+continuous function on a compact space being bounded above; the class also contains discontinuous
+potentials and potentials taking the value `-∞`. For a probability `ν`, the integral is
+`∫ φ dν = (M : EReal) - ∫⁻ x, ((M : EReal) - φ x).toENNReal ∂ν ∈ [-∞, M]`; for an arbitrary
+measurable `φ : X → EReal` it is defined as the supremum over real `M` of the right side, which is
+`∫ min φ M dν`, and for `φ ≤ M` it is the displayed value, the extended Lebesgue integral
+`∫ φ⁺ dν - ∫ φ⁻ dν`, whose first term is finite; for an arbitrary `φ` the supremum reads that
+difference as `-∞` when both terms are infinite, a convention of this roadmap's own. The orbit sums
+of `φ` under a measurable
+`T` are `birkhoffSum T φ n` in `EReal`, and its time integral `∫_0^t φ (s +ᵥ x) ds` along a
+measurable flow, for `t ≥ 0`, is `M t` minus
+`∫⁻ s in Set.Icc 0 t, ((M : EReal) - φ (s +ᵥ x)).toENNReal`.
+
+Prove that these do not depend on `M`; that the integral agrees with the Bochner integral when `φ`
+is real-valued and integrable; that `∫ φ dν = -∞` iff `∫⁻ x, ((M : EReal) - φ x).toENNReal ∂ν = ∞`;
+monotonicity; `∫ (φ + g) dν = ∫ φ dν + ∫ g dν` for bounded measurable real `g`;
+`∫ φ ∘ T dν = ∫ φ dν` when `T` preserves `ν`; and the cocycle identities
+`S_(m + n) φ = S_m φ + S_n φ ∘ T^[m]` and their analogues for time integrals.
+
+*Needs:* Mathlib `EReal`, `EReal.toENNReal`, `lintegral`, `birkhoffSum`, Lebesgue measure on `ℝ`.
+
+**Checks.**
+
+- A constant `φ = c` has `S_n φ = n c`, time integrals `c t` and `∫ φ dν = c`.
+- For `φ = -∞` on a measurable `B` and `0` off it, `∫ φ dν = -∞` if `ν B > 0` and `0` if `ν B = 0`,
+  and `S_n φ x = -∞` iff one of `x, …, T^[n-1] x` lies in `B`.
+- `φ x = -1/x` on `(0, 1]` with Lebesgue measure is real-valued and bounded above by `0` but not
+  integrable, and `∫ φ dν = -∞`, whereas Mathlib's `∫ x, φ x ∂ν`, which is `0` for a function that
+  is not integrable, would give `0`.
+
+### 8.8 Variational pressure
+
+For a measurable `T : X → X` and a potential `φ` bounded above (§8.7), define the *variational
+pressure*
+
+```text
+P_T(φ) = ⨆ ν ∈ invariantProbabilities T, (h_ν(T) : EReal) + ∫ φ dν
+```
+
+with `h_ν(T)` GeometryOfNumbersAndQuadraticArithmetic §4.2's `measureEntropy` coerced through
+`ℝ≥0∞ → EReal` and the integral of §8.7. `EReal` addition has `⊤ + ⊥ = ⊥` (Mathlib `EReal.add_bot`),
+so an invariant probability of infinite entropy with `∫ φ dν = -∞`, whose sum is not defined in the
+extended reals, contributes nothing (a convention of this roadmap's own), and the supremum is `⊥`
+when there is no invariant probability.
+For a measurable flow, the variational pressure `P_flow(φ)` is the same supremum over the
+probabilities invariant under every time-`t` map, with `h_ν((1 : ℝ) +ᵥ ·)`. Prove:
+
+1. for continuous `T` on a nonempty compact metric space and `φ : C(X, ℝ)`,
+   `P_T(φ) = topologicalPressure T φ` (§7.1), and for a continuous flow `ϕ` and `F : C(X, ℝ)`,
+   `P_flow(F)` for the action `Flow.toAddAction ϕ` is `flowTopologicalPressure ϕ F` (§7.3); for a
+   compact invariant set of a continuous flow on a metric space this applies to the restricted
+   flow (Mathlib `Flow.restrict`), whose pressure is Bowen's separated-set growth rate (§5.5
+   item 1);
+2. on a nonempty standard Borel space the supremum may be taken over the ergodic `ν`, without any
+   finiteness of entropy: ArithmeticDynamics §2.7's ergodic decomposition `ν = ∫ ν_x dν(x)` with
+   `h_ν(T) = ∫⁻ h_(ν_x)(T) dν(x)` gives `∫ φ dν = ∫ (∫ φ dν_x) dν(x)`, and when `h_ν(T) = ⊤` and
+   `∫ φ dν > -∞` the free energies `h_(ν_x)(T) + ∫ φ dν_x` are not essentially bounded above;
+3. monotonicity in `φ`, `P_T(φ + c) = P_T(φ) + c` for real `c`, `P_T(φ + ψ ∘ T - ψ) = P_T(φ)` for
+   bounded measurable real `ψ`, and `P_T(φ) ≤ (⨆ ν, (h_ν(T) : EReal)) + ⨆ x, φ x`, the first
+   supremum over invariant probabilities; for flows, monotonicity and the constants.
+
+*Needs:* §§4.1, 4.3, 5.2, 5.4, 5.5, 7.1, 7.3, 8.7; GeometryOfNumbersAndQuadraticArithmetic §4.2;
+ArithmeticDynamics §2.7; Mathlib `EReal`, `Flow.restrict`, `Flow.toAddAction`.
+
+**Checks.**
+
+- For `φ = 0` the pressure is `⨆ ν, h_ν(T)`; for the shift on `ℕ → Fin 2` it is `log 2`, attained by
+  the `(1/2, 1/2)` Bernoulli measure (§4.3) and bounded by ArithmeticDynamics §2.7's
+  `h_ν(T) ≤ coverEntropy T univ` with §5.2 item 4.
+- For the identity of `X` every probability is invariant of entropy `0` (§4.1), so the pressure is
+  `⨆ x, φ x`, approached by Dirac masses; for `X = [0, 1]`, `φ x = x` for `x < 1` and `φ 1 = 0`, it
+  is `1`.
+- The translation `n ↦ n + 1` of `ℤ` has no invariant probability, which would give all points one
+  mass, so its pressure is `⊥` for every `φ`.
+
+### 8.9 Equilibrium measures of potentials bounded above
+
+For `T` and `φ` as in §8.8, an *equilibrium measure* of `φ` is a `ν ∈ invariantProbabilities T` for
+which the sum `h_ν(T) + ∫ φ dν` is defined (`h_ν(T) = ⊤` and `∫ φ dν = ⊥` do not both hold, a
+condition of this roadmap's own, matching the convention of §8.8) and
+`(h_ν(T) : EReal) + ∫ φ dν = P_T(φ)`. For a measurable flow, the equilibrium measures of `φ` are
+defined in the same way with the flow-invariant probabilities, `h_ν((1 : ℝ) +ᵥ ·)` and
+`P_flow(φ)`. The definedness condition holds whenever `⨆ ν, h_ν(T) < ⊤`, for instance for
+continuous maps of compact metric spaces of finite topological entropy (Goodwyn's inequality,
+ArithmeticDynamics §2.7). Prove:
+
+1. for continuous `T` on a nonempty compact metric space and `φ : C(X, ℝ)`, `ν` is an equilibrium
+   measure of `φ` iff `IsEquilibriumState T φ ν`, and for a continuous flow `ϕ`, with the action
+   `Flow.toAddAction ϕ`, `ν` is an equilibrium measure of `F` iff `IsFlowEquilibriumState ϕ F ν`
+   (§§8.1, 8.8);
+2. adding a real constant or `ψ ∘ T - ψ`, for bounded measurable real `ψ`, does not change the
+   equilibrium measures;
+3. on a nonempty standard Borel space with `⨆ ν, h_ν(T) < ⊤` and `P_T(φ) > ⊥`, almost every
+   ergodic component (ArithmeticDynamics §2.7) of an equilibrium measure is one.
+
+*Needs:* §§8.1, 8.7, 8.8; ArithmeticDynamics §2.7.
+
+**Checks.**
+
+- For the identity of `[0, 1]`, `φ x = x` for `x < 1` and `φ 1 = 0`, the pressure is `1` (§8.8),
+  while `∫ φ dν < 1` for every probability `ν` because `φ < 1` everywhere: `φ` has no equilibrium
+  measure. For the continuous `φ x = x` the only one is `δ_1`.
+- For the identity of `{a, b}` with `φ a = 0` and `φ b = -∞`, the pressure is `0` and `δ_a` is the
+  only equilibrium measure; every `ν` with `ν {b} > 0` has `∫ φ dν = -∞`.
+- For `φ = 0` on the shift on `ℕ → Fin 2`, the `(1/2, 1/2)` Bernoulli measure is an equilibrium
+  measure (§8.8).
+
 ### Examples
 
 The identity on finite sets, full shifts and the golden-mean shift with the Parry measure, the
@@ -2255,9 +2737,9 @@ entropy, suspensions of full shifts with constant and two-valued roofs, and rota
 
 ### Dependencies
 
-Layers 0, 3–7; ArithmeticDynamics §2.7; Tau Ceti Birkhoff contraction for positive matrices;
-ProbabilisticAndMetricNumberTheoryPartII §3.3; Mathlib `Subshift`, `HolderWith`, `spectralRadius`,
-`Flow`.
+Layers 0, 3–7; GeometryOfNumbersAndQuadraticArithmetic §4.2; ArithmeticDynamics §2.7; Tau Ceti
+Birkhoff contraction for positive matrices; ProbabilisticAndMetricNumberTheoryPartII §3.3; Mathlib
+`Subshift`, `HolderWith`, `spectralRadius`, `Flow`, `EReal`.
 
 ## Downstream consumers
 
@@ -2287,11 +2769,17 @@ specialization and compatibility lemmas for maps, invertible maps and real flows
 | Suspension and entropy scaling | Measurable real flows on standard Borel probability spaces; §§3.3, 6.4. |
 | Uniqueness of equilibrium states | Expansive homeomorphisms and continuous flows with specification on compact metric spaces, potentials with the Bowen property; subshifts of finite type, Hölder potentials, the Ruelle transfer operator and suspension flows over them; §§8.4–8.6. |
 | Almost-everywhere flows | Measure-preserving real flows defined on a conull invariant subset of a standard Borel space, with disjoint unions and transport of densities; §3.5. |
+| Standard probability spaces | Probabilities on arbitrary measurable spaces whose completion is isomorphic modulo null sets to that of a probability on a standard Borel space, with the nonatomic case and the presentation by an interval and countably many atoms; §0.9. |
+| Topological and smooth conjugacy and factors of actions | Monoid actions on topological spaces and manifolds, along automorphisms and surjective homomorphisms of the acting monoids, with pairs of partitions; the classes `C^r` and `C^(1,θ)`; rank-one, toral and Kronecker factors of `C^s` and `C^(1,θ)` actions of `ℝ^k × ℤ^ℓ`; §§0.10, 0.11. |
+| Følner sequences of semigroups and densities | Left-cancellative semigroups, with `(ℕ, +)`, `Fin d → ℤ` and the multiplicative `ℕ+`; densities along Følner sequences and upper Banach density; §§2.5a, 2.5b. |
+| Occupation and periodic measures | Measurable curves, measurable maps and continuous real flows; §3.4a. |
+| Shift spaces | Over finite alphabets: one-sided shift spaces mapped onto themselves, two-sided ones, forbidden words and left extension; §5.7. |
+| Variational pressure and equilibrium measures | Measurable potentials bounded above with values in `[-∞, ∞)`, for measurable maps and measurable real flows; §§8.7–8.9. |
 
 | Material | Owner |
 | --- | --- |
-| Measure-preserving maps, ergodicity, recurrence, ergodic actions, ergodic measures as extreme points, Birkhoff sums, empirical measures and Krylov–Bogolyubov, topological entropy by covers and nets, topological flows, subshifts, Følner filters | Mathlib |
-| Mean ergodic theorem in `L²`, fixed spaces, invariant σ-algebra, Koopman operator on `L⁰`, ergodicity of Bernoulli shifts, Herglotz and Bochner theorems, the cyclic spectral theorem for strongly continuous unitary representations, compact self-adjoint operators, Kullback–Leibler divergence, continuous flows, Markov chain laws, amenability and Følner sets, the cat map | Tau Ceti |
+| Measure-preserving maps, ergodicity, recurrence, ergodic actions, ergodic measures as extreme points, Birkhoff sums, empirical measures and Krylov–Bogolyubov, topological entropy by covers and nets, topological flows, subshifts, Følner filters, equivariant maps, faithful and pretransitive actions, semiconjugacies of flows, diffeomorphisms, completions of measures, standard Borel spaces | Mathlib |
+| Mean ergodic theorem in `L²`, fixed spaces, invariant σ-algebra, Koopman operator on `L⁰`, ergodicity of Bernoulli shifts, Herglotz and Bochner theorems, the cyclic spectral theorem for strongly continuous unitary representations, compact self-adjoint operators, Kullback–Leibler divergence, continuous flows, Markov chain laws, amenability and Følner sets, the cat map, isomorphisms of measure spaces modulo null sets and the transport of atomless standard Borel probabilities to the unit interval, minimal periods of real flows, relative densities of arithmetic families, words read off sets of one-sided sequences, local Hölder spaces | Tau Ceti |
 | Pointwise Birkhoff theorem with invariant conditional-expectation limit; strong mixing of a map; finite-label Shannon entropy | ProbabilisticAndMetricNumberTheory §§4.1–4.3, 4.6, 5.1a |
 | Birkhoff's contraction theorem for linear maps between convex cones in real vector spaces | ProbabilisticAndMetricNumberTheoryPartII §3.3 |
 | Koopman representation of a measure-preserving group action on `Lᵖ`; return times and Kac's lemma for ergodic measurable equivalences; ergodic decomposition of group actions; countable-label and conditional label entropy, itineraries, entropy rates and measure entropy; tempered Følner sequences, the tempered maximal inequality and the tempered pointwise ergodic theorem | GeometryOfNumbersAndQuadraticArithmetic §4.2 |
@@ -2332,11 +2820,14 @@ Consume these declarations and extend their API rather than restating them.
 | Radon probabilities | Riesz–Markov–Kakutani (`Mathlib/MeasureTheory/Integral/RieszMarkovKakutani/`), weak-* compactness and `ProbabilityMeasure`; §0.6 supplies the compact Hausdorff comparisons |
 | Følner families | `IsFoelner`, `IsAddFoelner`, `maxFoelner` (`Mathlib/MeasureTheory/Group/FoelnerFilter.lean`): windows that are eventually measurable of finite nonzero measure, whose left translates `g • F i` differ from `F i` by a proportion tending to zero |
 | Topological dynamics | `Flow`, `Flow.fromIter`, `Homeomorph.flow` (`Mathlib/Dynamics/Flow.lean`), `MulAction.IsMinimal`, `MulAction.IsTopologicallyTransitive` |
-| Shifts and product measures | `mulShift`, `Subshift`, `cylinder` (`Mathlib/Dynamics/SymbolicDynamics/Basic.lean`), `Measure.infinitePi` |
+| Shifts and product measures | `mulShift`, `shift`, `Subshift`, `Subshift.ofForbidden`, `LanguageOn`, `cylinder` (`Mathlib/Dynamics/SymbolicDynamics/Basic.lean`), `Measure.infinitePi` |
+| Equivariant maps, conjugacies and factors | `MulActionHom` (`Mathlib/GroupTheory/GroupAction/Hom.lean`), `MulAction.compHom`, `MulAction.stabilizer`, `FaithfulSMul`, `MulAction.IsPretransitive`, `ContinuousMulEquiv`, `Matrix.GeneralLinearGroup`, `MonoidHom.isOpenMap_of_sigmaCompact` (`Mathlib/Topology/Algebra/Group/OpenMapping.lean`), `Homeomorph`, `Setoid.IsPartition`, `Flow.IsSemiconjugacy`, `Flow.IsFactorOf`, `Flow.restrict` (`Mathlib/Dynamics/Flow.lean`); `Diffeomorph` (`Mathlib/Geometry/Manifold/Diffeomorph.lean`), `IsManifold`, `ContMDiff`, `mfderiv`, `extChartAt`, `writtenInExtChartAt` (`Mathlib/Geometry/Manifold/IsManifold/ExtChartAt.lean`), `fderivWithin`, `LieGroup` |
+| Completions, standard Borel spaces and atoms | `NullMeasurableSpace`, `Measure.completion` (`Mathlib/MeasureTheory/Measure/NullMeasurable.lean`), `StandardBorelSpace`, `NoAtoms`, `NullSingletonClass`, `Measure.sum`, `unitInterval` |
+| Extended reals and periodic points | `EReal`, `EReal.toENNReal`, `EReal.add_bot`, `Function.minimalPeriod` (`Mathlib/Dynamics/PeriodicPts/Defs.lean`) |
 | Projective limits and disintegration | `IsProjectiveLimit.unique`, `Measure.condKernel`, `Measure.disintegrate`, `eq_condKernel_of_measure_eq_compProd`, `ProbabilityTheory.condExpKernel`; these supply the conditional kernels of §§0.7–0.8 |
 | Operators and Fourier analysis | `IsCompactOperator`, `spectrum.gelfand_formula`, `fourier`, `span_fourier_closure_eq_top` (`Mathlib/Analysis/Fourier/AddCircle.lean`), `UnitAddTorus`, `mFourier` (`AddCircleMulti.lean`) |
 | Entropy inequalities | `Real.negMulLog`, `Real.concaveOn_negMulLog`, `Subadditive.tendsto_lim` |
-| Hölder functions and matrices | `HolderWith`, `MemHolder`, `nnHolderNorm`, `spectralRadius` |
+| Hölder functions and matrices | `HolderWith`, `HolderOnWith` (`Mathlib/Topology/MetricSpace/Holder.lean`), `MemHolder`, `nnHolderNorm`, `spectralRadius` |
 
 ### From Tau Ceti
 
@@ -2346,8 +2837,13 @@ Consume these declarations and extend their API rather than restating them.
 | Ergodic actions | `ErgodicSMul.map`, `ergodicSMul_map_iff` (`TauCeti/Dynamics/Ergodic/Action/Map.lean`) |
 | Birkhoff sums | `Function.IsPeriodicPt.birkhoffSum_apply_eq` (`TauCeti/Dynamics/BirkhoffSum/Cyclic.lean`) |
 | Mean ergodic theorem and Koopman operators | `fixedSpace`, `metProjection`, `birkhoffAverage_tendsto_metProjection`, `metProjection_eq_condExpL2`, `fixedSpace_eq_lpMeas_invariants`, `koopmanMarkov` (`TauCeti/Probability/Ergodic/`) |
-| Amenability | `Amenable`, `HasFoelnerSets`, `Amenable.hasFoelnerSets`, `amenable_iff_hasFoelnerSets`, `hasFoelnerSets_iff_exists_seq`, `IsFoelner.tendsto_card_smul_symmDiff_div_card` and `Mean.tendsto_average_ofIsFoelner` (`TauCeti/GroupTheory/Amenable/`); the last concerns scalar means, not the Hilbert or pointwise ergodic theorems |
-| Flows | `Flow` API (`TauCeti/Dynamics/Flow/`) |
+| Amenability | `Amenable`, `HasFoelnerSets`, `Amenable.hasFoelnerSets`, `amenable_iff_hasFoelnerSets`, `hasFoelnerSets_iff_exists_seq`, `amenable_iff_exists_seq`, `IsFoelner.tendsto_card_smul_symmDiff_div_card` and `Mean.tendsto_average_ofIsFoelner` (`TauCeti/GroupTheory/Amenable/`); the last concerns scalar means, not the Hilbert or pointwise ergodic theorems |
+| Flows | `Flow` API (`TauCeti/Dynamics/Flow/`), with `Flow.minimalPeriod` (`ClosedOrbit.lean`) and `Homeomorph.conjFlow` (`Conjugacy.lean`) |
+| Isomorphism modulo null sets | `TauCeti.Mod0MeasureIso` (`TauCeti/MeasureTheory/Measure/Mod0MeasureIso.lean`), `MeasureTheory.Measure.exists_mpModNull_equiv_unitInterval` (`TauCeti/MeasureTheory/Measure/AtomlessStandardBorel.lean`), for §0.9 |
+| Smooth tori | `TauCeti.instIsManifoldPi` (`TauCeti/Geometry/Manifold/IsManifold/Pi.lean`), for the Checks of §0.11 |
+| Local Hölder spaces | `TauCeti.CkHolderLocSpace` (`TauCeti/Analysis/Holder/Loc.lean`), for the class `C^(1,θ)` of §0.10 |
+| Relative densities | `ArithmeticFamily`, `ArithmeticFamily.ofNat`, `ArithmeticFamily.upperDensity`, `ArithmeticFamily.lowerDensity`, `ArithmeticFamily.HasDensity` (`TauCeti/NumberTheory/ArithmeticStatistics/ArithmeticFamily/`), for the comparisons of §2.5a |
+| Words of one-sided sequences | `TauCeti.wordsOf` (`TauCeti/Dynamics/SymbolicDynamics/Language.lean`), for §5.7 |
 | Shifts and Markov chains | `shift` (`TauCeti/Probability/Process/PathLaw/Basic.lean`), `ergodic_shift_infinitePi_const`, `ergodic_shift_of_iIndepFun` (`TauCeti/Probability/Ergodic/BernoulliShift.lean`), `markovChainLaw` (`TauCeti/Probability/Process/MarkovChain.lean`) |
 | Projective limits | `TauCeti.Measure.exists_isProjectiveLimit_of_countable` (`TauCeti/MeasureTheory/Measure/ProjectiveLimit/Countable.lean`), for the probability laws of §0.7 |
 | Positive-definite functions and spectral theorems | `exists_isFiniteMeasure_integral_zpow_eq` and `isPositiveDefiniteSub_iff_exists_isFiniteMeasure_integral_zpow_eq` (Herglotz, `TauCeti/Analysis/Bochner/Herglotz.lean`), `bochner` (`TauCeti/Analysis/Bochner/BochnerTheorem.lean`), `IsPositiveDefiniteSub.existsUnique_innerRegular_pontryaginMeasureTransform_eq_of_continuousAt` (`TauCeti/Analysis/Bochner/LocallyCompactGroup.lean`), `FiniteMeasure.pontryaginMeasureTransform_injOn_innerRegular` (`TauCeti/Analysis/Fourier/Pontryagin/Uniqueness.lean`), `ContRepresentation.exists_pontryaginMeasureTransform_eq_inner` (the cyclic spectral theorem, `TauCeti/Analysis/Fourier/Pontryagin/StronglyContinuous.lean`) |
@@ -2503,3 +2999,16 @@ above; §§2.5, 4.6 and 5.6 use it.
   (§7.1).
 - G. W. Mackey, *Point realizations of transformation groups*, Illinois J. Math. 6 (1962), 327–335
   (§3.5).
+- R. Spatzier and K. Vinhage, [*Cartan actions of higher rank abelian groups and their
+  classification*](https://arxiv.org/abs/1901.06559v5), arXiv:1901.06559v5 (2019, revised 2023),
+  Definition 1.3, p. 3 (rank-one and Kronecker factors, §0.11) and Theorem 1.9, p. 5, cited by the
+  numbering of that version.
+- M. Beiglböck, V. Bergelson and A. Fish, [*Sumset phenomenon in countable amenable
+  groups*](https://arxiv.org/abs/0905.2278v1), Adv. Math. 223 (2010), 416–432, cited by the
+  numbering of arXiv:0905.2278v1 (2009): equations (2)–(4), pp. 2–3 (Følner sequences, upper
+  density and upper Banach density, §§2.5a, 2.5b), equation (1), p. 1, and Remark 1.1, p. 3 (the
+  interval form on `ℤ`, §2.5b).
+- V. Bergelson, [*Ergodic Ramsey theory: a dynamical approach to static
+  theorems*](https://people.math.osu.edu/bergelson.1/Madrid.pdf), Proceedings of the International
+  Congress of Mathematicians, Madrid 2006, Vol. II, European Mathematical Society (2006),
+  1655–1678, Definition 5.4, p. 1675 (multiplicatively large sets, §2.5b).

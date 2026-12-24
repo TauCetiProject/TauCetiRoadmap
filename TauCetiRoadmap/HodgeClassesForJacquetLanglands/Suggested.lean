@@ -1,19 +1,21 @@
 module
 
 import Mathlib
+import TauCeti.LinearAlgebra.ExteriorPower.ExteriorStar
 
 /-!
 # Hodge classes for the Jacquet–Langlands correspondence: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
-theorems that are statable against the pinned Mathlib and Tau Ceti, each with `sorry`, and only
-the one predicate those statements need.
+theorems that are statable against the pinned Mathlib and Tau Ceti, each with `sorry`. It declares
+no definitions.
 
-Stated here (Layer 1 of the README, the Hermitian exterior construction):
+Stated here (Layer 1 of the README, the Hermitian exterior construction), on Tau Ceti's predicate
+`LinearMap.IsExteriorStar` in degrees `(2, 2)`: `L` is the exterior operator of a sesquilinear form
+on the second exterior power of a four-dimensional space with a trivialised top exterior power,
+its wedge pairing reproducing the induced determinant pairing. That exactly one such `L` exists
+(§1.3) is Tau Ceti's `LinearMap.existsUnique_isExteriorStar` and is not restated.
 
-* `existsUnique_isExteriorStar` (§1.3): on the second exterior power of a four-dimensional space
-  with a sesquilinear form and a trivialised top exterior power there is exactly one
-  conjugate-linear operator `L` whose wedge pairing reproduces the induced determinant pairing.
 * `IsExteriorStar.comp_self` (§1.4): for a Hermitian form, `L ∘ L` is multiplication by the volume
   of the form (Ichino–Prasanna, Proposition 5.3). This is what makes `⋀²U` a right module over the
   quaternion algebra `(E, vol)`.
@@ -57,28 +59,6 @@ namespace TauCetiRoadmap.HodgeClassesForJacquetLanglands
 
 /-! ## Layer 1: the Hermitian exterior construction -/
 
-/-- `L` is the exterior operator of the sesquilinear form `H` relative to the trivialisation `vol`
-of the top exterior power: for every pure wedge `u₁ ∧ u₂` and every `y ∈ ⋀²U`, the wedge pairing of
-`L (u₁ ∧ u₂)` with `y` equals the induced determinant pairing `det [H uᵢ (·)]` evaluated at `y`.
-The form `H` is conjugate-linear in its first argument (Ichino–Prasanna, §5.2, pp. 27–28). -/
-def IsExteriorStar {E U : Type*} [Field E] [AddCommGroup U] [Module E U] {σ : E →+* E}
-    (H : U →ₛₗ[σ] U →ₗ[E] E) (vol : ⋀[E]^(finrank E U) U ≃ₗ[E] E)
-    (hkl : 2 + 2 = finrank E U) (L : ⋀[E]^2 U →ₛₗ[σ] ⋀[E]^2 U) : Prop :=
-  ∀ (u : Fin 2 → U) (y : ⋀[E]^2 U),
-    wedgePairing vol hkl (L (ιMulti E 2 u)) y =
-      pairingDual E U 2 (ιMulti E 2 fun i => H (u i)) y
-
-/-- Existence and uniqueness of the exterior operator: on a four-dimensional space with a
-sesquilinear form `H` and a trivialisation `vol` of the top exterior power there is exactly one
-`σ`-semilinear `L : ⋀²U → ⋀²U` with the defining wedge-pairing identity. No Hermitian symmetry or
-nondegeneracy of `H` is needed (Ichino–Prasanna, §5.2, the composite `L = ψ⁻¹ ∘ ι ∘ ∧²φ` built
-from (5.1)–(5.4)). -/
-theorem existsUnique_isExteriorStar {E U : Type*} [Field E] [AddCommGroup U] [Module E U]
-    [FiniteDimensional E U] {σ : E →+* E} (H : U →ₛₗ[σ] U →ₗ[E] E)
-    (vol : ⋀[E]^(finrank E U) U ≃ₗ[E] E) (hkl : 2 + 2 = finrank E U) :
-    ∃! L : ⋀[E]^2 U →ₛₗ[σ] ⋀[E]^2 U, IsExteriorStar H vol hkl L := by
-  sorry
-
 /-- The square of the exterior operator is the volume (Ichino–Prasanna, Proposition 5.3): if `H`
 is Hermitian, `H y x = σ (H x y)`, then `L (L x) = vol(H, vol) • x`, where for any basis `b` of `U`
 the volume is `det [H (b i) (b j)] / (σ c * c)` with `c = vol (b₁ ∧ b₂ ∧ b₃ ∧ b₄)`. The identity
@@ -87,7 +67,7 @@ degenerate. -/
 theorem IsExteriorStar.comp_self {E U : Type*} [Field E] [AddCommGroup U] [Module E U]
     [FiniteDimensional E U] {σ : E →+* E} {H : U →ₛₗ[σ] U →ₗ[E] E}
     {vol : ⋀[E]^(finrank E U) U ≃ₗ[E] E} {hkl : 2 + 2 = finrank E U}
-    {L : ⋀[E]^2 U →ₛₗ[σ] ⋀[E]^2 U} (hL : IsExteriorStar H vol hkl L)
+    {L : ⋀[E]^2 U →ₛₗ[σ] ⋀[E]^2 U} (hL : LinearMap.IsExteriorStar H vol hkl L)
     (hH : ∀ x y, H y x = σ (H x y)) (b : Basis (Fin (finrank E U)) E U) (x : ⋀[E]^2 U) :
     L (L x) = ((Matrix.of fun i j => H (b i) (b j)).det /
       (σ (vol (ιMulti E (finrank E U) b)) * vol (ιMulti E (finrank E U) b))) • x := by
@@ -101,7 +81,7 @@ algebra `(E, vol)`. -/
 theorem IsExteriorStar.map_similitude {E U : Type*} [Field E] [AddCommGroup U] [Module E U]
     [FiniteDimensional E U] {σ : E →+* E} {H : U →ₛₗ[σ] U →ₗ[E] E}
     {vol : ⋀[E]^(finrank E U) U ≃ₗ[E] E} {hkl : 2 + 2 = finrank E U}
-    {L : ⋀[E]^2 U →ₛₗ[σ] ⋀[E]^2 U} (hL : IsExteriorStar H vol hkl L)
+    {L : ⋀[E]^2 U →ₛₗ[σ] ⋀[E]^2 U} (hL : LinearMap.IsExteriorStar H vol hkl L)
     (g : U ≃ₗ[E] U) (ν : E) (hg : ∀ x y, H (g x) (g y) = ν * H x y) (x : ⋀[E]^2 U) :
     L (map 2 (g : U →ₗ[E] U) x) =
       (ν ^ 2 / LinearMap.det (g : U →ₗ[E] U)) • map 2 (g : U →ₗ[E] U) (L x) := by

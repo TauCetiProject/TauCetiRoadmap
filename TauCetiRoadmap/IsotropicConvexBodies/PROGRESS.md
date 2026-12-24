@@ -1,0 +1,12 @@
+# Progress log: IsotropicConvexBodies
+
+An append-only record of what landed on the IsotropicConvexBodies roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"ceda7a7447f78ae189d36b5e775862728ef6176e","prs":[62199],"roadmap":"IsotropicConvexBodies","to_sha":"9c8134debbbd9deaa4c9e0b0bf056a122a438d8a"}-->
+## IsotropicConvexBodies: 2026-12-19 to 2026-12-19 (`ceda7a7` to `9c8134d`)
+
+The roadmap's first contribution is the stability half of §1.1 (TauCeti#62199). A new predicate, [`HasLogConcaveDensity`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/LogConcave.html#MeasureTheory.Measure.HasLogConcaveDensity), says that a measure has a measurable log-concave density relative to a reference measure. The section proves that this property survives the operations the roadmap asks for: [products](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/LogConcave.html#MeasureTheory.Measure.HasLogConcaveDensity.prod), [convolution](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/LogConcave.html#MeasureTheory.Measure.HasLogConcaveDensity.conv), [surjective affine images](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/LogConcave.html#MeasureTheory.Measure.HasLogConcaveDensity.map_affineMap) and [pushforward by surjective linear maps](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/LogConcave.html#MeasureTheory.Measure.HasLogConcaveDensity.map_linearMap), which covers marginals. Translation and scaling are handled as well. Convolution rests on a lemma that [convolving against a Prékopa–Leindler measure preserves log-concavity](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/LogConcave.html#TauCeti.LogConcave.lconvolution), even when the integral is infinite. The [first-marginal statement](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/LogConcave.html#MeasureTheory.Measure.HasLogConcaveDensity.fst) carries a hypothesis: the reference measure in the integrated-out factor must satisfy Prékopa–Leindler.
+
+The rest of §1.1 is not here yet: the exponential decay of a log-concave density and the existence of moments of every order. Nothing for Borell's characterization, isotropic position, the thin-shell quantities or moment measures has landed.

@@ -9,21 +9,22 @@ definitions they need; every definition has a real body. Every headline theorem 
 statable at the pins and is stated here. The README's remaining targets, API lists and Checks are
 not restated.
 
-Suppliers used below: `Std.Sat.Literal` and `Std.Sat.Literal.negate` (the literal type `V × Bool`
-and its negation), and, for the comparison of 6.4 only, `Std.Sat.CNF`, `Std.Sat.CNF.clauses`,
-`Std.Sat.CNF.Clause.literals` and `Std.Sat.CNF.Sat`. Suppliers used by the README and not
-restated here: Mathlib `CompactSpace.iInter_nonempty`, `Function.compactSpace`,
-`continuous_apply`, `isClosed_discrete`, `Fintype.exists_ne_map_eq_of_card_lt`; Lean core
-`Std.Sat.CNF.sat_iff_all_mem_sat` and `Std.Sat.CNF.Clause.sat_iff_exists_mem_eq`. The README
-also names, as boundaries, `Std.Sat.CNF.exists_sat_add_of_rat` and
-`Std.Tactic.BVDecide.LRAT.check_sound`.
+The literal type `V × Bool` and its negation are defined below, following the literal type of
+Lean core's SAT library, which is internal to Lean core and is not used. Suppliers used by the
+README and not restated here: Mathlib `CompactSpace.iInter_nonempty`, `Function.compactSpace`,
+`continuous_apply`, `isClosed_discrete`, `Fintype.exists_ne_map_eq_of_card_lt`.
 -/
-
-open Std.Sat (Literal)
 
 namespace TauCetiRoadmap.PropositionalSatisfiability
 
 /-! ## Layer 1: clauses, assignments and satisfiability -/
+
+/-- 1.1: a literal over the variables `V`: `(v, true)` is the positive and `(v, false)` the
+negative literal of `v`. -/
+abbrev Literal (V : Type*) := V × Bool
+
+/-- 1.1: the negation of a literal flips its polarity. -/
+def Literal.negate {V : Type*} (l : Literal V) : Literal V := (l.1, !l.2)
 
 /-- 1.1: a clause is a finite set of literals. -/
 abbrev Clause (V : Type*) := Finset (Literal V)
@@ -545,15 +546,6 @@ formula containing the empty clause refutes `F`. -/
 theorem satisfiable_applySteps {F : CNF V} {π : List (ProofStep V)} (h : IsDRATProof F π)
     (hF : Satisfiable (F : Set (Clause V))) :
     Satisfiable (applySteps F π : Set (Clause V)) :=
-  sorry
-
-/-- 6.4: the formula of this roadmap underlying a formula of Lean's `Std.Sat.CNF`. -/
-def ofStd (f : Std.Sat.CNF V) : CNF V :=
-  (f.clauses.toList.map fun c ↦ c.literals.toFinset).toFinset
-
-/-- 6.4: the two notions of satisfaction agree. -/
-theorem sat_iff_models_ofStd (τ : V → Bool) (f : Std.Sat.CNF V) :
-    Std.Sat.CNF.Sat τ f ↔ Models τ (ofStd f : Set (Clause V)) :=
   sorry
 
 end DPLL

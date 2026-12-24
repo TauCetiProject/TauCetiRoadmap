@@ -1550,7 +1550,8 @@ trivial and `a` is negative at an even number of places.
 A *splitting character* of `E` is as in WeilRepresentationsOnBanachSpacesOfData §3.1, for any CM field `E`: a unitary
 Hecke character `υ` with `υ(x̄) = υ(x)⁻¹` that equals `∏_w x_w/|x_w|` on the ideles whose finite part is a unit of `Ô_E`.
 The quadratic idele character `η` of `E/E⁺` is `1` on the ideles `a·z·z̄` (`a ∈ E^×` with `a = ā`, `z` an idele) and `−1`
-on the other ideles fixed by conjugation.
+on the other ideles fixed by conjugation. It is the quadratic character `η_{E/E⁺}` of ClassFieldTheory §11.3, whose
+kernel is item 2 there.
 
 (a) *Existence.* If `E` contains a primitive `5040`-th root of unity and every root of unity `y ∈ E` is `δ/δ̄` for a unit
 `δ` of `𝒪_E` with `∏_w Φ_w(δ) = 1`, then `E` has a splitting character.
@@ -1564,9 +1565,10 @@ hypothesis of (a) implies: every `x` with `(x) = 𝔞_x𝒪_E` is then a unit `�
 product formula. Its hypothesis that `E/E⁺` is unramified at every finite place holds here, since `E` contains a
 primitive `5040`-th root of unity.
 
-*Needs:* 1.5, 7.1; ClassFieldTheory §§6.1, 7.1, 10.1, 11.1, 12.1 (class field theory of `E/E⁺` on full ideles: local
-reciprocity, the absolute local Artin map in which §11.1 states the local components, archimedean symbols, global
-reciprocity with its local components, norm index `2`); AdelicUnitaryGroupsAndAlgebraicModularForms §3.4 (a) (under
+*Needs:* 1.5, 7.1; ClassFieldTheory §§6.1, 7.1, 10.1, 11.1, 11.3, 12.1 (class field theory of `E/E⁺` on full ideles:
+local reciprocity, the absolute local Artin map in which §11.1 states the local components, archimedean symbols,
+global reciprocity with its local components, the quadratic character of `E/E⁺`, norm index `2`);
+AdelicUnitaryGroupsAndAlgebraicModularForms §3.4 (a) (under
 the 5040 condition, a unit of `Ô_E` fixed by conjugation is `t̄t` for a unit `t`);
 WeilRepresentationsOnBanachSpacesOfData §3.1 (splitting characters).
 
