@@ -1,0 +1,7 @@
+[[section]]
+key = "IncompressibleFluids.4.2"
+from_fp = "30a6865a33fd"
+to_fp = "36cd12275050"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: the tightness formula in the third bullet is rejoined onto one line instead of breaking inside the code span; the bound, hypotheses and conclusion are word for word the same."
