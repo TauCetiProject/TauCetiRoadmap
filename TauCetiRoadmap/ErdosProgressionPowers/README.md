@@ -1811,7 +1811,7 @@ general additive comparison at ell=3 is assumed.
 
 ### From TauCetiRoadmap.EllipticCurveModularity
 
-Consume §R29.3.5's “The newform of an elliptic curve,” R29.4's “The level is
+Consume §R29.3.5's “The newform of an elliptic curve,” §R29.4.3's “The level is
 the conductor” and R29.6's modularity theorem. Every elliptic E/ℚ has an
 attached normalized weight-two trivial-character newform at its positive
 arithmetic conductor M, with integer coefficients and the same traces at

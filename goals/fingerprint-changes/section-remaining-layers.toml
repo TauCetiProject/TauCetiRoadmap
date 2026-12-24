@@ -660,7 +660,7 @@ roadmap = "GeneralAlgebraicKTheoryPartII"
 kind = "editorial"
 fp_rule = 1
 sections = 68
-digest = "fcff5eacda4e3ccc91658274babc30599b994c0cbef4afa7136c76604c5ab69c"
+digest = "673b0ac2d9027e21bf8a297ed5eb1d7e01d4baf7e2f5a8590109a73f40cddbef"
 
 [[roadmap]]
 roadmap = "GeometricSatakeAndFusion"
