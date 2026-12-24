@@ -1,0 +1,9 @@
+# Existing items gain section headings and state the prerequisites they
+# already used. The native lattice names in 0.3c and the simple and
+# contragredient VOA references in 10.4 describe existing requirements.
+[[roadmap]]
+roadmap = "VertexOperatorAlgebrasAndTensorCategories"
+kind = "editorial"
+fp_rule = 1
+sections = 14
+digest = "0267fedda40e28b9c7ea014629c4f94df2b983495d4162a7aea86580dc3e0393"

@@ -7,10 +7,9 @@ import Mathlib
 `exists_prime_signedRankSequence` is the arithmetic statement of §6.1. The two residue identities
 after it are sanity checks of the sign convention of §6.1, not acceptance tests.
 
-The realization theorem of §6.2 (an actual moderately rational VOA whose ordinary-module category
-is braided equivalent to `O_(u,v)(sl_N)`) is not statable at the pins: Tau Ceti has formal vertex
-algebras and weak modules, but no ordinary-module category with a braided tensor structure and no
-affine or lattice VOA carrier.
+The minimal-series, gluing, level-rank and realization targets (§§1.4, 3.1, 3.2, 6.2 and 6.3)
+need canonical principal W, affine and lattice VOA carriers and the braided tensor category of
+ordinary modules. The Tau Ceti pin supplies formal vertex algebras and weak modules.
 -/
 
 namespace TauCetiRoadmap.FiniteTypeAVOARealization
