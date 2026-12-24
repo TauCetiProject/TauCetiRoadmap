@@ -30,10 +30,10 @@ Headlines needing additional acceptance carriers:
 * 4.1–4.2: finite spherical tensor-category data, tensor-surjectivity,
   a chosen right adjunction and scalar dimension/trace comparison for both
   unit endomorphism rings; a nonzero numerical index alone is insufficient.
-* 4.3: the representation category of a finite-dimensional Hopf algebra and
-  coinduction with its dimension-scaling witness (4.4).
-* 4.4–4.5: finite tensor categories of Hopf modules with their pivotal
-  structure, and abelian rigid pivotal categories with exact tensor product.
+* 4.3: coinduction along a Hopf subalgebra with its dimension-scaling
+  witness (4.4).
+* 4.4: finiteness of `TauCeti.FiniteHopfModuleCat` and restriction to a Hopf
+  subalgebra with its right adjoint.
 These carriers remain explicit implementation targets, not arbitrary
 predicates standing for their conclusions.
 -/
