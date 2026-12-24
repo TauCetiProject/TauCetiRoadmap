@@ -869,6 +869,45 @@ For `N ≥ 1` on `L²(ℝ^N, volume)` prove that a continuous representative of 
 - A continuous compactly supported `f` with `f = 1` near `x₀`: normalized averages converge to `1`, so the unnormalized limit `0` cannot mean `f(x₀) = 0`.
 - Two representatives of the class of `1_([0,1])` continuous at `x₀ = 1/2` must both equal `1` there; at `x₀ = 1` no continuous representative exists, and no point value is assigned.
 
+### 8.5 Total momentum of a particle coupled to a bosonic field
+
+For `d ≥ 1` let `P = (P_1, …, P_d)` be the momentum of §8.1 on `L²(ℝ^d)` and `F = P₊F(L²(ℝ^d))` the symmetric Fock space of §6.3, with vacuum `Ω`. Define the *field momentum* `P_f = (dΓ(P_1), …, dΓ(P_d))`, `d` strongly commuting self-adjoint operators on `F` (UnboundedOperators §2.3), and on `L²(ℝ^d) ⊗ F ≅ L²(ℝ^d; F)` (§6.1) the *total momentum* `P_tot,j`, the closure of `P_j ⊗ 1 + 1 ⊗ dΓ(P_j)` on the algebraic tensor product of the Schwartz core `𝒮(ℝ^d)` of §8.1 and the projected finite core of `dΓ(P_j)` that §6.3 gives for the core `𝒮(ℝ^d)` of `P_j`, the finitely supported vectors whose `n`-particle component lies in `P₊K_n`, with `K_n` the span of the products `v₁ ⊗ ⋯ ⊗ v_n` of Schwartz functions; prove that `P_tot,1, …, P_tot,d` strongly commute and generate the *joint translations* `e^(ia·P_tot) = e^(ia·P) ⊗ Γ(e^(ia·P))`, `a ∈ ℝ^d`, using `Γ(exp(itA)) = exp(it dΓ(A))` of §6.3. Define the *Lee–Low–Pines unitary* `Π = (F_1 ⊗ 1)e^(ix·P_f)` on `L²(ℝ^d; F)`, where `e^(ix·P_f)` is the decomposable unitary `(e^(ix·P_f)Ψ)(x) = Γ(e^(ix·P))Ψ(x)` and `F_1` is the unitary Fourier transform of §8.1, and prove that `ΠP_tot,jΠ⁻¹` is multiplication by `p_j` on `L²(ℝ^d_p; F)`: on the core, conjugation by `e^(ix·P_f)` takes `−i∇_x` to `−i∇_x − P_f` and fixes `P_f`, so it takes `P_tot` to `−i∇_x`, which `F_1` takes to `p`. Prove that a bounded operator `B` on `L²(ℝ^d; F)` commuting with every joint translation is carried by `Π` into `L^∞(ℝ^d) ⊗̄ B(F)`, the decomposable operators `p ↦ B(p)`: `ΠBΠ⁻¹` commutes with the character multipliers `e^(ia·p) ⊗ 1`, hence, by the argument of §8.3 run with `F`-valued functions, with every `M_φ ⊗ 1`, `φ ∈ L^∞(ℝ^d)`, and the commutant of `L^∞(ℝ^d) ⊗ 1` is `L^∞(ℝ^d) ⊗̄ B(F)` by the commutation theorem, `L^∞(ℝ^d)` being maximal abelian.
+
+- The field momentum `P_f = dΓ(P)` and the total momentum `P_tot` as the generator of the joint translations.
+- The Lee–Low–Pines unitary, which takes the total momentum to multiplication by `p`.
+- Bounded operators commuting with the joint translations are decomposable over the total momentum.
+
+*Needs:* §§6.1, 6.3, 8.1 and 8.3; UnboundedOperators §§2.3 and 2.5; VonNeumannAlgebras Layer 2 and VonNeumannAlgebras §11.3.
+
+**Checks.**
+
+- On the `n`-particle sector `P_f` acts as `Σ_(k=1)^n P^(k)`, the momentum in the `k`-th variable; so `P_fΩ = 0`, `P_f` is `P` on the one-particle sector, and `P_f` commutes with `N`.
+- The domain of the total momentum is not all of `𝒮(ℝ^d) ⊗ D_fin`, with `D_fin` the finite-particle vectors of §6.4: for a nonzero `ψ ∈ 𝒮(ℝ^d)` and a one-particle vector `g ∈ L²(ℝ^d)` not in `H¹(ℝ^d)`, `ψ ⊗ g` lies there, but `g` is not in the domain of `dΓ(P_j)` for some `j`, where `dΓ(P_j)` acts as `P_j`, so `(P_j ⊗ 1 + 1 ⊗ dΓ(P_j))(ψ ⊗ g)` is not defined; on the core above every component is a finite sum of products of Schwartz functions.
+- With `e^(ia·P)ψ = ψ(· + a)`, the joint translation of a product `ψ ⊗ Ω` is `ψ(· + a) ⊗ Ω`, and that of `ψ ⊗ g`, `g` a one-particle vector, is `ψ(· + a) ⊗ g(· + a)`: particle and field move together, while `e^(ia·P) ⊗ 1` moves the particle alone.
+- The sign in `Π` matters: conjugation by `e^(−ix·P_f)` instead takes `−i∇_x` to `−i∇_x + P_f` and so `P_tot` to `−i∇_x + 2P_f`, which `F_1 ⊗ 1` takes to `p + 2P_f`, not to multiplication by `p`.
+
+### 8.6 The energy–momentum relation and the effective mass
+
+Let `P = (P_1, …, P_d)` be `d ≥ 1` strongly commuting self-adjoint operators and `H` a self-adjoint operator bounded below that commutes strongly with each `P_j`. Define the *joint spectrum* `σ(P, H) ⊆ ℝ^(d+1)` as the support of the joint projection-valued measure of `(P_1, …, P_d, H)` of UnboundedOperators §2.5, and the *energy–momentum relation* `E(p) = inf{E : (p, E) ∈ σ(P, H)} ∈ [inf σ(H), ∞]`, with `E(p) = ∞` when no point of `σ(P, H)` lies above `p`. For a real-valued function `E` on a neighbourhood of `0` in `ℝ^d`, such as the energy–momentum relation where it is finite, define the *effective mass*
+
+`M_eff = lim_(p→0) ‖p‖²/(2(E(p) − E(0))) ∈ [0, ∞]`,
+
+when `E(p) > E(0)` for small `p ≠ 0` and the limit exists. Prove the inverse-curvature formula: if `E` is radial, `E(p) = E_r(‖p‖)`, and twice differentiable at `0` as a function of `p ∈ ℝ^d`, and `E_r″(0)` is the second derivative at `0` of the even function `t ↦ E(te₁)`, then the gradient of `E` at `0` vanishes and its Hessian there is `E_r″(0)` times the identity; so if `E_r″(0) > 0`, then `E(p) > E(0)` for small `p ≠ 0` and `M_eff = 1/E_r″(0)`. Route: `E` is even, so `∇E(0) = 0`; `D²E(0)[u, u] = E_r″(0)` for every unit `u` because `E(tu) = E(te₁)`, and polarisation gives the Hessian; Taylor's formula at a point of twice differentiability gives `E(p) − E(0) = ½E_r″(0)‖p‖² + o(‖p‖²)`.
+
+- The joint spectrum of strongly commuting momenta and energy, and the energy–momentum relation `E(p)`.
+- The effective mass of a function on a neighbourhood of `0`, with values in `[0, ∞]`.
+- For radial `E` twice differentiable at `0`: `M_eff = 1/E_r″(0)` when `E_r″(0) > 0`.
+
+*Needs:* §8.2; UnboundedOperators §2.5.
+
+**Checks.**
+
+- `E(p) = c + ‖p‖²/(2m)` gives `M_eff = m`; the free particle `−Δ/(2m)` of §8.2 with `P = −i∇` has `σ(P, H) = {(p, ‖p‖²/(2m))}`, so `E(p) = ‖p‖²/(2m)` and `M_eff = m`.
+- `E(p) = ‖p‖` gives `M_eff = 0`, and `E(p) = ‖p‖⁴` gives `M_eff = ∞`.
+- `E(p) = ‖p‖ + ‖p‖²` has the radial profile `r ↦ r + r²`, smooth on `[0, ∞)` with second derivative `2` at `0`, but it is not differentiable at `0` as a function of `p` (the slopes of `t ↦ |t| + t²` at `0` are `±1`); its quotient `‖p‖/(2(1 + ‖p‖))` tends to `0`, so `M_eff = 0`, not `1/2`: the differentiability is a hypothesis on `E`, not on its profile.
+- `E(p) = ‖p‖²(2 + sin(1/‖p‖))` has quotient oscillating between `1/6` and `1/2`, so no effective mass is defined.
+- `P = 0` gives `σ(P, H) = {0} × σ(H)`, so `E(0) = inf σ(H)` and `E(p) = ∞` for `p ≠ 0`, where no effective mass is defined.
+
 ### Examples
 
 The free particle in dimension three with the rotation flow of §8.1: `A_X` is the angular momentum component, `H₀` commutes with it by §8.3 since `H₀ = g(−Δ)` with `g(λ) = λ/(2m)`, and the dilation group gives Teschl's virial identity (Theorem 10.3) used in §9.5.
