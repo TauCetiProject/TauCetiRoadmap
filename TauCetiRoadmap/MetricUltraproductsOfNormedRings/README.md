@@ -3,15 +3,15 @@
 **Summary.** The Tate conjecture for divisors on smooth projective schemes of dimension at most `2`
 over finite fields, with the finiteness of Ш and the rank and leading-coefficient formula for
 abelian varieties over global function fields, which DivisorClassesOnSurfacesOverFiniteFields states
-given the inputs it names, is reached through ResolutionInPositiveCharacteristic, which uses the
-metric ultrapowers built here. The statements on zeros of elliptic L-functions, on rank and order
-of vanishing and on Tate–Shafarevich groups that
-TentSumsOfFrobeniusTracesAndZerosOfEllipticLFunctions,
-RankAndOrderOfVanishingForRationalEllipticCurves and
-TorsorPointsAndPairingIncrementsForTateShafarevichClasses state, again given the inputs they name,
-are reached through PressureLawsAndTaggedPackets, which uses the compactness of norm profiles proved
-here. This roadmap is general mathematics in its own right: it builds the reduced products and
-metric ultraproducts of seminormed groups, rings and algebras that both routes use.
+given the inputs it names, is reached through planned parts of ResolutionInPositiveCharacteristic,
+which are to use the metric ultrapowers built here. The statements on zeros of elliptic
+L-functions, on rank and order of vanishing and on Tate–Shafarevich groups that
+ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness state, again given
+the inputs they name, are reached through PressureLawsAndTaggedPacketsPartIII, which uses the
+reduced products of normed algebras and the compactness of norm profiles proved here and proves
+interfaces of PressureLawsAndTaggedPackets. This roadmap is general mathematics in its own right:
+it builds the reduced products and metric ultraproducts of seminormed groups, rings and algebras
+that both routes use.
 
 Let `(E_i)_{i∈I}` be seminormed abelian groups indexed by an arbitrary set and `F` a
 proper filter on `I`. The bounded families `x = (x_i)`, taken modulo those with `‖x_i‖ → 0` along
@@ -230,11 +230,11 @@ The API:
 
 ### 1.3 Representatives and change of filter
 
-Prove (GLG22, §2.1, p. 2, for metric ultraproducts):
+Prove:
 
-- Two bounded families that agree for `F`-most `i` have the same class. More generally, if
-  `‖x_i − y_i‖ ≤ ε_i` for `F`-most `i`, then `‖[x] − [y]‖ ≤ limsup_F ε_i` for every real family
-  `ε` bounded for `F`-most `i`.
+- Two bounded families that agree for `F`-most `i` have the same class (for metric ultraproducts,
+  GLG22, §2.1, p. 2). More generally, if `‖x_i − y_i‖ ≤ ε_i` for `F`-most `i`, then
+  `‖[x] − [y]‖ ≤ limsup_F ε_i` for every real family `ε` bounded for `F`-most `i`.
 - *Families bounded on a member of `F`.* If `sup_{i∈S} ‖x_i‖ < ∞` for some `S ∈ F`, then every
   bounded family that agrees with `x` on a member of `F` has the same class; write `[x]` for it.
   This class does not depend on `S` nor on the values off `S`, and it is additive in `x`. So
@@ -1484,9 +1484,9 @@ PadicDifferentialEquationsAndRigidCohomology §RD.0.48.
 
 ## Downstream consumers
 
-The intended consumers are three planned parts of ResolutionInPositiveCharacteristic, named below
-as they are planned, and planned parts of PressureLawsAndTaggedPackets; the interfaces and sections
-each is to use are these.
+The consumers are three planned parts of ResolutionInPositiveCharacteristic, named below as they
+are planned, and PressureLawsAndTaggedPacketsPartIII; the interfaces and sections each uses or is to
+use are these.
 
 - ResolutionInPositiveCharacteristicPartIV works with metric ultrapowers of a field of
   characteristic `p`, diagonal data and an embedding into an ultrapower of an algebraic closure. It
@@ -1496,9 +1496,9 @@ each is to use are these.
   `Filter.hyperfilter ℕ` and uses Layer 3, §2.5 and §5.5.
 - ResolutionInPositiveCharacteristicPartVII works with completions inside metric ultrapowers and
   with specialisation, and uses Layer 3, §2.5, §5.5 and §§6.4–6.5.
-- Planned parts of PressureLawsAndTaggedPackets pass limit arguments over families of normed
-  algebras to a limit object through the compactness of sets of norm profiles, and are to use
-  Layer 4.
+- PressureLawsAndTaggedPacketsPartIII §1.1 proves that the norm profiles of its signal models are
+  closed under limsups along filters and form a compact set, through reduced products of normed
+  algebras, and uses §§1.2, 1.4, 1.5, 2.1–2.3 and 2.5 of Layers 1–2 and §§4.2–4.3 of Layer 4.
 
 ## Scope and ownership
 
@@ -1519,7 +1519,10 @@ It leaves to named roadmaps, by section:
   ultrafilters. §3.7 compares the metric ultraproduct with it, and its statements are used through
   that isometry, not restated. Its completeness along countably incomplete ultrafilters is, through
   §3.7, also the case of ultrafilters of §5.5(a), which is stated for filters and for the stronger
-  centre-nested property.
+  centre-nested property. In the same way, its near representatives and its completeness for
+  complete factors are, through §3.7 and for the pointed spaces `(E_i, 0)`, the cases of
+  ultrafilters of the near representatives of §1.3 and of §1.4, which are stated here along every
+  proper filter.
 - *First-order ultraproducts* with Łoś's theorem are Mathlib's
   (`FirstOrder.Language.Ultraproduct.sentence_realize`), and Keisler's `ℵ₁`-saturation is
   SaturationAndQuantifierElimination §0.4. Łoś's theorem and saturation for formulas of continuous

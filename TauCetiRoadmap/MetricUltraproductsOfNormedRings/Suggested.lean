@@ -157,7 +157,9 @@ example {B : ι → Type*} [∀ i, NormedRing (B i)] [∀ i, NormOneClass (B i)]
 bounded norm, and suppose that for `F`-most `i`, `B i` is complete with `‖1‖ ≤ 1`; zero rings are
 allowed among the factors. In the ring `lp B ∞ ⧸ nullIdeal B F`, whose identity is the class of
 the family of identities, the class of a bounded family `x` is a unit exactly when, for `F`-most
-`i`, `x i` is a unit whose inverse has norm at most one constant `C`. -/
+`i`, `x i` is a unit whose inverse has norm at most one constant `C`. The bound `‖1‖ ≤ 1` in `hB`
+is the hypothesis of README §2.6(b), where it gives the constant `2`; the equivalence holds without
+it, since `h1` bounds the norms of the identities. -/
 theorem isUnit_mk_nullIdeal_iff {B : ι → Type*} [∀ i, NormedRing (B i)]
     (h1 : Memℓp (1 : ∀ i, B i) ∞) {F : Filter ι}
     (hB : ∀ᶠ i in F, CompleteSpace (B i) ∧ ‖(1 : B i)‖ ≤ 1) (x : lp B ∞) :
@@ -210,7 +212,8 @@ def Word.eval {k S J : Type u} {A : Type*} [CommSemiring k] [Semiring A] [Algebr
 be a seminormed commutative ring with `‖1‖ ≤ 1`. A structure is a seminormed `k`-algebra `A` with
 `‖1‖ ≤ 1`, in the universe of `k`, `S` and `J`, with `k`-linear operators `φ s` satisfying
 `‖φ s x‖ ≤ ‖x‖` and elements `a j` of norm at most `1`. The profiles `w ↦ ‖w(a)‖` of all
-structures form a compact set of real functions on the words, in the product topology. -/
+structures form a compact set of real functions on the words, in the product topology. The
+hypothesis `hk` is the README's convention on the ring of scalars; the set is compact without it. -/
 theorem isCompact_setOf_profile (k S J : Type u) [SeminormedCommRing k] (hk : ‖(1 : k)‖ ≤ 1) :
     IsCompact {p : Word k S J → ℝ | ∃ (A : Type u) (_ : SeminormedRing A) (_ : Algebra k A)
       (_ : IsBoundedSMul k A) (φ : S → A →ₗ[k] A) (a : J → A), ‖(1 : A)‖ ≤ 1 ∧
