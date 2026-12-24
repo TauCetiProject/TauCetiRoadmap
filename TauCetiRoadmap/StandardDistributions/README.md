@@ -1546,9 +1546,11 @@ with variance `‖x‖²`, so `⟪x, b √(2V) G⟫` has the law of `(b ‖x‖)
 (a).
 
 *Needs:* Mathlib `MeasureTheory.Measure.ext_of_charFun`, `ProbabilityTheory.gaussianReal`,
-`ProbabilityTheory.stdGaussian`, `ProbabilityTheory.expMeasure`; Tau Ceti
+`ProbabilityTheory.charFun_gaussianReal`, `ProbabilityTheory.stdGaussian`,
+`ProbabilityTheory.charFun_stdGaussian`, `ProbabilityTheory.expMeasure`; Tau Ceti
 `TauCeti.Probability.laplaceMeasure`, `TauCeti.Probability.charFun_laplaceMeasure`,
-`TauCeti.Probability.laplaceMeasure_of_nonpos`; §3.1.
+`TauCeti.Probability.laplaceMeasure_of_nonpos`, `TauCeti.Probability.mgf_id_expMeasure`;
+§§1.5 and 3.1.
 
 **Checks.**
 
@@ -8134,8 +8136,8 @@ Let `E` be a finite-dimensional real inner product space with its Borel σ-algeb
 Gaussian measure `γ_E` (`ProbabilityTheory.stdGaussian`), and let `ρ` be an s-finite Borel measure
 on `ℝ` with `ρ((−∞, 0]) = 0`. The Gaussian scale mixture `M_E(ρ)` is the image of `γ_E ⊗ ρ` under
 `(g, r) ↦ r • g`, restricted to `E ∖ {0}`. The mixing measure may have infinite mass: the image of
-Lebesgue measure on `(0, ∞)` under `r ↦ √(2π)/r` has the tails `ρ((x, ∞)) = √(2π)/x`. The scale
-mixtures of §11.1 have a probability law as mixing law. Prove:
+Lebesgue measure on `(0, ∞)` under `r ↦ √(2π)/r` has the tails `ρ((x, ∞)) = √(2π)/x` for
+`x > 0`. The scale mixtures of §11.1 have a probability law as mixing law. Prove:
 
 - (a) **Additivity.** `M_E(ρ + ρ′) = M_E(ρ) + M_E(ρ′)`, `M_E(∑ₙ ρₙ) = ∑ₙ M_E(ρₙ)` for countable
   families of such measures, and `M_E(c • ρ) = c • M_E(ρ)` for real `c ≥ 0`.
@@ -8158,7 +8160,10 @@ gives the formula.
 
 *Needs:* Mathlib `ProbabilityTheory.stdGaussian`, `ProbabilityTheory.stdGaussian_map`,
 `MeasureTheory.Measure.prod`, `MeasureTheory.Measure.map`, `MeasureTheory.Measure.restrict`,
-`MeasureTheory.Measure.prod_sum_right`, `MeasureTheory.Measure.addHaar_smul`.
+`MeasureTheory.Measure.prod_sum_right`, `MeasureTheory.Measure.map_prod_map`,
+`MeasureTheory.Measure.prod_apply`, `MeasureTheory.Measure.prod_apply_symm`,
+`MeasureTheory.Measure.addHaar_smul`; Tau Ceti
+`TauCeti.Probability.stdGaussian_eq_withDensity_norm`.
 
 **Checks.**
 
