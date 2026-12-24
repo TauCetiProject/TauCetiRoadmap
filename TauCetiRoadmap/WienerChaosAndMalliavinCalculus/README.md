@@ -819,7 +819,10 @@ Completion means:
   - §1.3: the Wiener integral of deterministic L²([0, T]) integrands against a Brownian motion,
     an isonormal process; it is the isonormal process of Layer 7.
   - Layer 3: the Itô integral of square-integrable predictable integrands with the Itô isometry,
-    for §§7.1–7.2. StochasticCalculus §§3.2 and 3.3 give the coordinate Itô isometries of §7.4.
+    for §§7.1–7.2.
+  - §3.2: the Itô isometry on elementary integrands and its completion, for the coordinate
+    integrals of §7.4.
+  - §3.3: the integral process, for the coordinate integrals of §7.4.
   - §5.4: the integral equation of the continuous Doléans exponential, for the exponentials in
     the route of §7.4.
   - §6.1: the L² martingale representation theorem in the augmented Brownian filtration, with a
