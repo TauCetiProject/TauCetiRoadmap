@@ -1,22 +1,22 @@
 # Roadmap: topological quantum computation and braid universality
 
 **Summary.** Construct the mathematical CS5 anyon computer: finite fusion
-Hilbert spaces of the unitary SU(2) level-3 theory, their unitary braid
+Hilbert spaces of the positive level-3 Temperley–Lieb theory, their unitary braid
 actions, the three-puncture qubits and fusion environment, simultaneous
 six-strand gate compilation, charge measurement, leakage and fresh-ancilla
 operations. Headlines: the closure of the image of the six-strand braid
 group in its 5- and 8-dimensional sectors contains SU(5)×SU(8); every
 quantum circuit is simulated by braids, charge measurements and readout to
-any accuracy with polylogarithmic overhead; and under a stated local-noise
+any accuracy with overhead per gate polylogarithmic in the inverse accuracy
+and polynomial in total; and under a stated local-noise
 hypothesis on the compiled circuit the simulation is fault tolerant with a
 positive threshold.
 
-It builds on TemperleyLieb, TemperleyLiebOperatorAlgebras and
-QuantumGroupModularData (the level-3 quotient, its unitary structure,
-braiding and modular data), ModularFunctorsAndAnomalyReconstruction (the
-unitary modular functor of a modular category), RepresentationTheory.LieGroups
-(the compact two-eigenvalue theorem and closed subdirect products) and
-QuantumCircuitsAndFaultTolerance (channels, compilation and thresholds).
+It builds on TemperleyLieb and TemperleyLiebOperatorAlgebras (the level-3
+quotient, its positive Hom forms, ribbon structure and planar sewing),
+RepresentationTheory.LieGroups (the compact two-eigenvalue theorem and
+closed subdirect products) and QuantumCircuitsAndFaultTolerance (channels,
+compilation and thresholds).
 Layer 0 builds the level-3 category, the disk spaces and the braid
 action; Layer 1 proves density; Layer 2 builds the encoding and compiler;
 Layer 3 the instruments; Layer 4 the circuit model and its noise
@@ -24,7 +24,7 @@ hypothesis.
 
 ## Conventions
 
-CS5 is the SU(2) level-3 theory with labels 0, 1, 2, 3 and elementary
+CS5 uses the positive level-3 Temperley–Lieb quotient with labels 0, 1, 2, 3 and elementary
 punctures labelled 1; the 5 is the denominator of the root of unity, not
 the level. Fix A = i·e^(πi/10), so that A² = −e^(πi/5), q = A⁴ = e^(2πi/5)
 and δ = −A² − A⁻² = 2cos(π/5). The positive unitary theory is used, not a
@@ -49,30 +49,40 @@ set and the local dimensions, not on the number of encoded qubits.
 
 ## Layer 0: fusion Hilbert spaces and the Jones convention
 
-### 0.1 The unitary modular category at level 3 and its disk spaces
+### 0.1 The unitary ribbon fusion category and its planar disk spaces
 
 The quotient of TemperleyLieb §7.5 at δ = 2cos(π/5) (quantum order 5) has
 simple objects X₀, …, X₃ with the A₄ fusion rules, and
 TemperleyLiebOperatorAlgebras §§3.1–3.4 gives its dagger, positive Hom
 forms and unitary fusion rules. Prove that the Kauffman braiding and twist
 θ₁ = −A³ of TemperleyLieb §3.5 at the A of the Conventions descend to this
-quotient, that the braiding is unitary for the dagger, and that the
-quotient is a unitary modular category: its S matrix is invertible, by the
-comparison of QuantumGroupsAtRootsOfUnity §10.2 with the type-A1 formulas
-of QuantumGroupModularData §4.3 at k = 3, ℓ = 5, with TemperleyLieb's
-q = −A² = e^(πi/5) equal to that roadmap's q = exp(πi/ℓ).
+quotient and are unitary for the dagger. This is a unitary ribbon fusion
+category: X₃ is transparent and the S matrix is singular. It is not an
+input to a modular-category-to-modular-functor construction.
 
-For a disk with n label-1 punctures and outer label a, H_n^a is the Hom
-space from X_a to X₁^⊗n with its orthonormal path basis (§0.2). Relate it
-by natural isometries to the disk space of the unitary modular functor that
-ModularFunctorsAndAnomalyReconstruction constructs from this category, with
-the puncture, boundary and label adapters. Prove the zero- and unit-label
-formulas, the sewing decomposition V(X ∪_γ Y) = ⊕_l V(X,l) ⊗ V(Y,l) along a
-curve γ (FLW00, (2) and (12)), and compatibility with gluing and changes of
-basis. FLW00 §3 (printed pp. 14–15) describes the same unitary structure
-through positive Hermitian forms on the three-punctured spheres.
+For a disk with n label-1 punctures and outer label a, define H_n^a as the
+Hom space from X_a to X₁^⊗n with its positive Hermitian form and orthonormal
+path basis (§0.2). Construct the planar fusion spaces directly from these
+Hom spaces and semisimplicity. Prove the zero-puncture formula
+H₀^a ≅ ℂ when a = 0 and H₀^a = 0 otherwise, the analogous one-puncture
+formula with a = 1, and the planar sewing decomposition
+V(X ∪_γ Y) ≅ ⊕_l V(X,l) ⊗ V(Y,l), with orthogonal sums and natural
+isometries compatible with gluing and changes of fusion basis (FLW00,
+(2) and (12)). FLW00 §3 (printed pp. 14–15) describes the positive
+Hermitian forms on three-punctured spheres; its assertion of modularity
+at odd r does not apply to this ribbon category. These planar constructions
+supply Layers 1–4 without requiring a modular functor on arbitrary surfaces.
 
-*Needs:* TemperleyLieb §3.5, §7.5; TemperleyLiebOperatorAlgebras §1.4, §3.1–3.4; QuantumGroupsAtRootsOfUnity §10.2; QuantumGroupModularData §4.3; ModularFunctorsAndAnomalyReconstruction §0.1, §1.1, §2.1, §2.4–2.5, §4.3; Mathlib `InnerProductSpace` and `LinearIsometryEquiv`.
+The even fusion subcategory generated by X₂ is the modular categorical
+input at this same positive parameter: its simples are X₀ and X₂,
+X₂ ⊗ X₂ ≅ X₀ ⊕ X₂, and θ₂ = exp(4πi/5). Prove that its balancing matrix
+has rows (1, δ) and (δ, −1), so its determinant is −(1 + δ²) ≠ 0.
+BraidedFusionAndModularData §1.2 therefore applies to this Fibonacci
+subcategory (FLW02 §6, printed pp. 27–28). Its label-2 surface spaces are
+not identified with the label-1 spaces H_n^a; the latter use the direct
+planar construction above.
+
+*Needs:* TemperleyLieb §§3.5 and 7.5; TemperleyLiebOperatorAlgebras §§1.4 and 3.1–3.4; BraidedFusionAndModularData §1.2; Mathlib `InnerProductSpace` and `LinearIsometryEquiv`.
 
 **Checks.**
 
@@ -80,10 +90,13 @@ through positive Hermitian forms on the three-punctured spheres.
   modulus one, so it is unitary; their ratio −A⁻⁴ = −q⁻¹ has order 10. The
   same formula with E² = (A² + A⁻²)E would give the eigenvalue 2A + A⁻³, of
   modulus about 2.50.
-- The normalized S matrix sMat_ab = √(2/5)·sin((a+1)(b+1)π/5), a, b = 0, …, 3,
-  is symmetric with sMat² = I; its first row is approximately
-  (0.3717, 0.6015, 0.6015, 0.3717), proportional to the dimensions
-  1, δ, δ, 1.
+- A = exp(3πi/5) gives θ_a = (−1)^a A^(a(a+2)), hence
+  θ = (1, exp(4πi/5), exp(4πi/5), 1) and d = (1, δ, δ, 1).
+  The balancing formula S_ab = Σ_c N_ab^c θ_c d_c/(θ_a θ_b)
+  gives rows (1, δ, δ, 1), (δ, −1, −1, δ), (δ, −1, −1, δ),
+  (1, δ, δ, 1). Thus S has rank 2; X₃ ⊗ X_b ≅ X_(3−b)
+  has trivial double braiding. The sine matrix for the modular category
+  at A′ = exp(πi/10), δ′ = −2cos(π/5), is not the S matrix here.
 
 ### 0.2 Paths, dimensions and six-strand orthogonal summands
 
@@ -128,7 +141,7 @@ generator ρ(σ_i) = q − (1+q)e_i has the two eigenvalues −1 and q
 sectors H₆⁰ and H₆² are the Jones sectors [3,3] and [4,2] (Theorem 3.2(1));
 and det ρ⁰(σ_i) = q³, det ρ²(σ_i) = −q⁵ = −1.
 
-*Needs:* §0.1, §0.2; TypeAHeckeAlgebras §1.1, §1.4; Tau Ceti `TauCeti.TemperleyLieb.jones`, `TauCeti.TemperleyLieb.pathAlgebraRep`, `TauCeti.TemperleyLieb.pathAlgebraStarRep`, `TauCeti.TemperleyLieb.PathAlgebra.blockAt`, `TauCeti.TemperleyLieb.IsMarkovTrace.discreteQuotientEquiv`, `TauCeti.TypeAHeckeAlgebra.toTemperleyLieb_braidHom`.
+*Needs:* §§0.1–0.2; TypeAHeckeAlgebras §§1.1 and 1.4; Tau Ceti `TauCeti.TemperleyLieb.jones`, `TauCeti.TemperleyLieb.pathAlgebraRep`, `TauCeti.TemperleyLieb.pathAlgebraStarRep`, `TauCeti.TemperleyLieb.PathAlgebra.blockAt`, `TauCeti.TemperleyLieb.IsMarkovTrace.discreteQuotientEquiv`, `TauCeti.TypeAHeckeAlgebra.toTemperleyLieb_braidHom`.
 
 **Checks.**
 
@@ -178,7 +191,7 @@ Since H₆^a is faithful for G_a, the derived images are SU(5) and SU(8).
 FLW00 reaches the same conclusion (Theorem 4.1, Claims 1–5) through the
 list of all low-dimensional irreducible representations.
 
-*Needs:* §0.3, §1.1; RepresentationTheory.LieGroups §7.13.
+*Needs:* §§0.3 and 1.1; RepresentationTheory.LieGroups §7.13.
 
 ### 1.3 Joint density and a finite special-unitary instruction set
 
@@ -195,7 +208,7 @@ retaining the braid length of each generator.
 `jones_joint_density` states the density for the blocks `jonesBlock` of the
 library's Jones image, which differ from ρ by the scalar A^(−3e(b)).
 
-*Needs:* §0.3, §1.2; RepresentationTheory.LieGroups §7.14; Mathlib `Subgroup.closure_mul_image_eq_top'`, `Subgroup.exists_finset_card_le_mul` and `ArtinGroup.exponentSum`.
+*Needs:* §§0.3 and 1.2; RepresentationTheory.LieGroups §7.14; Mathlib `Subgroup.closure_mul_image_eq_top'` and `Subgroup.exists_finset_card_le_mul`; Tau Ceti `TauCeti.ArtinGroup.exponentSum`.
 
 **Checks.**
 
@@ -220,7 +233,7 @@ compatibility with operations supported in one or two disks. A_k is nonzero
 for even k. Keep the larger encoded sector E_k ⊗ A_k for mixed or entangled
 ancillas.
 
-*Needs:* §0.1, §0.2; QuantumFoundations §6.1; QuantumCircuitsAndFaultTolerance §0.1.
+*Needs:* §§0.1–0.2; QuantumFoundations §6.1; QuantumCircuitsAndFaultTolerance §0.1.
 
 ### 2.2 The two-sector target and ancilla phases
 
@@ -249,7 +262,7 @@ the existence of a braid of length at most this bound; FLW00, Theorem 2.1,
 (10)–(11), states the length condition as l ≤ C·ε⁻², which shorter braids
 also satisfy.
 
-*Needs:* §1.3, §2.2; QuantumCircuitsAndFaultTolerance §2.1–2.3.
+*Needs:* §1.3, §2.2; QuantumCircuitsAndFaultTolerance §§2.1–2.3.
 
 ### 2.4 One-qubit gates and global circuit compilation
 
@@ -261,7 +274,7 @@ Prove the accumulated operator/channel error and keep the ancilla phase
 updates of §2.2 at every stage. State size and depth bounds with the
 geometry and routing; no constant depth is claimed for nonlocal circuits.
 
-*Needs:* §2.1–2.3; QuantumCircuitsAndFaultTolerance §1.1, §1.2, §2.4.
+*Needs:* §§2.1–2.3; QuantumCircuitsAndFaultTolerance §1.1, §1.2, §2.4.
 
 ## Layer 3: measurement, leakage and reset
 
@@ -304,7 +317,7 @@ freshly prepared label-1 triple, and account for the resulting fusion
 environment. A maximally mixed replacement (FLW00, printed p. 7) is not a
 clean ancilla; the model of Layer 4 takes preparation of |0⟩ on a fresh
 label-1 triple as a primitive (the "fresh ancilli" hypothesis of FLW00,
-printed p. 8). Prove the reset and preparation channel laws and constant
+printed pp. 8–9). Prove the reset and preparation channel laws and constant
 local resource bounds. Unitaries and a supply of maximally mixed qubits
 alone produce no pure qubit.
 
@@ -325,7 +338,7 @@ Theorem 2.3, whose success probability "≥ 6" is a misprint for a constant
 below one). The cardinality of a fusion Hilbert space is not an
 input/output model.
 
-*Needs:* §2.4, §3.1–3.3; QuantumCircuitsAndFaultTolerance §1.1–1.3, §2.4.
+*Needs:* §2.4, §§3.1–3.3; QuantumCircuitsAndFaultTolerance §§1.1–1.3, §2.4.
 
 ### 4.2 Fault-tolerant simulation under a local-noise hypothesis
 
@@ -353,7 +366,7 @@ model of Aharonov–Ben-Or without treating the environment. No realization
 of the hypothesis by braiding, joint density or a spectral gap is part of
 this section.
 
-*Needs:* §3.2, §3.3, §4.1; QuantumCircuitsAndFaultTolerance §3.1–3.4.
+*Needs:* §§3.2–3.3 and 4.1; QuantumCircuitsAndFaultTolerance §§3.1–3.4.
 
 ## Scope and ownership
 
@@ -364,9 +377,8 @@ simultaneous braid compiler and the conditional fault-tolerance theorem.
 QuantumCircuitsAndFaultTolerance owns channels, circuit semantics, generic
 compilation and thresholds; QuantumErrorCorrection owns static codes;
 TemperleyLieb and TemperleyLiebOperatorAlgebras own the level-3 quotient,
-its braiding and unitary fusion structure; QuantumGroupModularData owns the
-type-A1 modular data; TypeAHeckeAlgebras owns the Hecke tower and its braid
-homomorphism; ModularFunctorsAndAnomalyReconstruction owns general sewing;
+its braiding, positive Hom forms and unitary fusion structure;
+TypeAHeckeAlgebras owns the Hecke tower and its braid homomorphism;
 RepresentationTheory.LieGroups owns the compact two-eigenvalue theorem and
 closed subdirect products; SatoTateGroups owns the finite subgroups of
 SO(3). Finite lattice realizations of the category and perturbative
@@ -383,7 +395,7 @@ premises of its theorems.
   representation and its sectors); Section 4, Theorem 4.1 with Claims 1–5
   (joint density).
 - M. Freedman, M. Larsen and Z. Wang, *The two-eigenvalue problem and
-  density of Jones representation of braid groups*, arXiv:math/0103200v1:
+  density of Jones representation of braid groups*, arXiv:math/0103200v1 (FLW02): §6 (the even-label Fibonacci theory);
   Theorems 1.1, 1.4–1.6 and Lemmas 1.2–1.3, through
   RepresentationTheory.LieGroups §7.13.
 - D. Aharonov and M. Ben-Or, *Fault-tolerant quantum computation with

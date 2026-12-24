@@ -1,0 +1,265 @@
+# PR 6810: exact rule-1 transitions; unchanged completion carries forward.
+
+[[section]]
+key = "LieGroups.6.1"
+from_fp = "d9600251acf9"
+to_fp = "40fd38a6fbe3"
+fp_rule = 1
+kind = "strengthened"
+note = "Supplier section signs restore explicit dependency edges previously omitted by the reader."
+
+[[section]]
+key = "LieGroups.6.10"
+from_fp = "3569a22f9c63"
+to_fp = "005f761278b5"
+fp_rule = 1
+kind = "strengthened"
+note = "Supplier section signs restore explicit dependency edges previously omitted by the reader."
+
+[[section]]
+key = "LieGroups.6.2"
+from_fp = "71f8b5cd71fe"
+to_fp = "45035852842e"
+fp_rule = 1
+kind = "strengthened"
+note = "Supplier section signs restore explicit dependency edges previously omitted by the reader."
+
+[[section]]
+key = "LieGroups.6.3"
+from_fp = "2c7c58fc71b4"
+to_fp = "50d07bece6e8"
+fp_rule = 1
+kind = "strengthened"
+note = "Supplier section signs restore explicit dependency edges previously omitted by the reader."
+
+[[section]]
+key = "LieGroups.6.4"
+from_fp = "103e94f9e64a"
+to_fp = "687d6ca8d997"
+fp_rule = 1
+kind = "strengthened"
+note = "Supplier section signs restore explicit dependency edges previously omitted by the reader."
+
+[[section]]
+key = "LieGroups.6.5"
+from_fp = "a0c3dc00f61a"
+to_fp = "07130f11ccb8"
+fp_rule = 1
+kind = "strengthened"
+note = "Supplier section signs restore explicit dependency edges previously omitted by the reader."
+
+[[section]]
+key = "LieGroups.6.6"
+from_fp = "3a58baa0806f"
+to_fp = "1aae515e587b"
+fp_rule = 1
+kind = "strengthened"
+note = "Supplier section signs restore explicit dependency edges previously omitted by the reader."
+
+[[section]]
+key = "LieGroups.6.7"
+from_fp = "1041de4011a4"
+to_fp = "7ec9a43aba60"
+fp_rule = 1
+kind = "strengthened"
+note = "Supplier section signs restore explicit dependency edges previously omitted by the reader."
+
+[[section]]
+key = "LieGroups.6.8"
+from_fp = "4fb265d5e49f"
+to_fp = "dc36888d2767"
+fp_rule = 1
+kind = "strengthened"
+note = "Supplier section signs restore explicit dependency edges previously omitted by the reader."
+
+[[section]]
+key = "LieGroups.6.9"
+from_fp = "3e1396922013"
+to_fp = "9b40b6ee5660"
+fp_rule = 1
+kind = "strengthened"
+note = "Supplier section signs restore explicit dependency edges previously omitted by the reader."
+
+[[section]]
+key = "LieGroups.7.1"
+from_fp = "295ad673e361"
+to_fp = "b04cfc325763"
+fp_rule = 1
+kind = "editorial"
+note = "Existing statement unchanged; supplier references and inherited dependencies corrected."
+
+[[section]]
+key = "LieGroups.7.10"
+from_fp = "7184bbd88583"
+to_fp = "8f6aaf63213f"
+fp_rule = 1
+kind = "editorial"
+note = "Existing statement unchanged; supplier references and inherited dependencies corrected."
+
+[[section]]
+key = "LieGroups.7.11"
+from_fp = "3f41e0b82265"
+to_fp = "2e34cdc4e406"
+fp_rule = 1
+kind = "editorial"
+note = "Existing statement unchanged; supplier references and inherited dependencies corrected."
+
+[[section]]
+key = "LieGroups.7.12"
+from_fp = "794fd381a2bd"
+to_fp = "829fb5434b45"
+fp_rule = 1
+kind = "editorial"
+note = "Existing statement unchanged; supplier references and inherited dependencies corrected."
+
+[[section]]
+key = "LieGroups.7.2"
+from_fp = "40612dad6a45"
+to_fp = "a3f235014be6"
+fp_rule = 1
+kind = "editorial"
+note = "Existing statement unchanged; supplier references and inherited dependencies corrected."
+
+[[section]]
+key = "LieGroups.7.3"
+from_fp = "d4ff62782eea"
+to_fp = "1ae7abd72d0a"
+fp_rule = 1
+kind = "editorial"
+note = "Existing statement unchanged; supplier references and inherited dependencies corrected."
+
+[[section]]
+key = "LieGroups.7.4"
+from_fp = "d03dcbb0e284"
+to_fp = "54a41345d547"
+fp_rule = 1
+kind = "editorial"
+note = "Existing statement unchanged; supplier references and inherited dependencies corrected."
+
+[[section]]
+key = "LieGroups.7.5"
+from_fp = "e1bae1295631"
+to_fp = "81b3b48a4d36"
+fp_rule = 1
+kind = "editorial"
+note = "Existing statement unchanged; supplier references and inherited dependencies corrected."
+
+[[section]]
+key = "LieGroups.7.6"
+from_fp = "c24f7bbc740a"
+to_fp = "fb6477a9d645"
+fp_rule = 1
+kind = "editorial"
+note = "Existing statement unchanged; supplier references and inherited dependencies corrected."
+
+[[section]]
+key = "LieGroups.7.7"
+from_fp = "ff4f03679456"
+to_fp = "4bb944dd426c"
+fp_rule = 1
+kind = "editorial"
+note = "Existing statement unchanged; supplier references and inherited dependencies corrected."
+
+[[section]]
+key = "LieGroups.7.8"
+from_fp = "7cd3256e3ba7"
+to_fp = "b12a3405e534"
+fp_rule = 1
+kind = "editorial"
+note = "Existing statement unchanged; supplier references and inherited dependencies corrected."
+
+[[section]]
+key = "LieGroups.7.9"
+from_fp = "0fbb98577b2a"
+to_fp = "157845b2f4ff"
+fp_rule = 1
+kind = "editorial"
+note = "Existing statement unchanged; supplier references and inherited dependencies corrected."
+
+[[section]]
+key = "LieGroups.8.1"
+from_fp = "7de3295f70c4"
+to_fp = "3d9617056837"
+fp_rule = 1
+kind = "strengthened"
+note = "Supplier section signs restore explicit dependency edges previously omitted by the reader."
+
+[[section]]
+key = "LieGroups.8.2"
+from_fp = "77ec7c72d3f2"
+to_fp = "91fb743a8fe4"
+fp_rule = 1
+kind = "strengthened"
+note = "Supplier section signs restore explicit dependency edges previously omitted by the reader."
+
+[[section]]
+key = "LieGroups.8.3"
+from_fp = "98c70ef21fea"
+to_fp = "04648222e9d4"
+fp_rule = 1
+kind = "strengthened"
+note = "Supplier section signs restore explicit dependency edges previously omitted by the reader."
+
+[[section]]
+key = "LieGroups.8.4"
+from_fp = "796a0c16c44a"
+to_fp = "ca406b83ce8e"
+fp_rule = 1
+kind = "strengthened"
+note = "Supplier section signs restore explicit dependency edges previously omitted by the reader."
+
+[[section]]
+key = "LieGroups.8.5"
+from_fp = "68ff76b1b522"
+to_fp = "8e3634eee24b"
+fp_rule = 1
+kind = "strengthened"
+note = "Supplier section signs restore explicit dependency edges previously omitted by the reader."
+
+[[section]]
+key = "LieGroups.8.6"
+from_fp = "c0a4975d0efe"
+to_fp = "20232ed57409"
+fp_rule = 1
+kind = "strengthened"
+note = "Supplier section signs restore explicit dependency edges previously omitted by the reader."
+
+[[section]]
+key = "LieGroups.8.7"
+from_fp = "4dcbae714041"
+to_fp = "6df80f7d6858"
+fp_rule = 1
+kind = "strengthened"
+note = "Supplier section signs restore explicit dependency edges previously omitted by the reader."
+
+[[section]]
+key = "LieGroups.C2.0"
+from_fp = "e4dae30069c7"
+to_fp = "f2d364c8daf4"
+fp_rule = 1
+kind = "editorial"
+note = "Existing statement unchanged; supplier references and inherited dependencies corrected."
+
+[[section]]
+key = "LieGroups.Layer6"
+from_fp = "7ea48201ed22"
+to_fp = "0c3d435049fe"
+fp_rule = 1
+kind = "strengthened"
+note = "Supplier section signs restore explicit dependency edges previously omitted by the reader."
+
+[[section]]
+key = "LieGroups.Layer7"
+from_fp = "81e1620a3a6e"
+to_fp = "10cda22f01eb"
+fp_rule = 1
+kind = "editorial"
+note = "Existing statement unchanged; supplier references and inherited dependencies corrected."
+
+[[section]]
+key = "LieGroups.Layer8"
+from_fp = "7a6da48f2b4e"
+to_fp = "4fc5d027b167"
+fp_rule = 1
+kind = "strengthened"
+note = "Supplier section signs restore explicit dependency edges previously omitted by the reader."

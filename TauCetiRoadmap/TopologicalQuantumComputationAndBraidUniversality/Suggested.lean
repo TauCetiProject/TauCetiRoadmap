@@ -22,8 +22,8 @@ README §1.3.
 Headlines of README.md that are not stated here, with the carrier each lacks
 in the pinned libraries:
 
-* the unitary modular category and the disk spaces of §0.1: no modular
-  category or modular-functor carrier;
+* the unitary ribbon fusion category and planar disk spaces of §0.1:
+  no ribbon-category or planar-sewing carrier;
 * noiseless universality of §4.1: no carrier for the encoded register,
   the charge and readout instruments or quantum circuit families;
 * the fault-tolerant simulation of §4.2: no circuit, location or noise-model

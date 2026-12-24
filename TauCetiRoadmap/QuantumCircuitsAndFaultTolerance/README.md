@@ -9,8 +9,10 @@ A correctable subspace is not itself an encoding circuit or threshold.
 Headlines: the Solovay–Kitaev bound, words of length
 O((1 + log(1/ε))^(log 5/log(3/2))) approximating every element of SU(d)
 from a finite inverse-closed dense instruction set; and the threshold
-theorem, a positive η′_c such that every circuit is simulated with
-polylogarithmic overhead under local noise of strength η < η′_c.
+theorem, a positive η₀ such that every circuit is simulated with
+polylogarithmic overhead under local noise of strength η ≤ η₀. In particular,
+it supplies the conditional fault-tolerant braid simulation of
+TopologicalQuantumComputationAndBraidUniversality under its local-noise hypothesis.
 
 It builds on QuantumFoundations and CStarAlgebras (states, instruments,
 CP maps), OperatorIdeals and TraceInequalitiesAndQuantumEntropy (the trace
@@ -98,7 +100,9 @@ Fourier transform |a⟩ ↦ p^(−1/2) Σ_b w^(ab)|b⟩. Prove (Aharonov–Ben-O
 §3.4, (3.19)–(3.21)):
 
 - the p² operators B^c P^(c′) form an orthonormal basis of the p×p
-  matrices for (U,V) = p⁻¹ tr(UV†), and W P^c W⁻¹ = B^c;
+  matrices for (U,V) = p⁻¹ tr(UV†), with W P^c W⁻¹ = B^(−c) and
+  W B^c W⁻¹ = P^c. The sign in the first identity corrects (3.21);
+  at p = 3 the shift is inverted, whereas at p = 2 the two shifts agree;
 - a recovery map that corrects and detects every tensor product of such
   operators supported on at most t of m positions corrects every error
   channel acting on at most t positions (their Theorem 1, generalized in
@@ -109,15 +113,17 @@ Fourier transform |a⟩ ↦ p^(−1/2) Σ_b w^(ab)|b⟩. Prove (Aharonov–Ben-O
   errors, with the recovery that corrects with respect to C₁, applies W
   in every position, corrects with respect to C₂^⊥ and applies W⁻¹
   (their Theorem 2 with (3.9), generalized in §3.4).
+Here C₂^⊥ is the orthogonal complement for the standard dot product on 𝔽_p^m.
 
-*Needs:* §0.2; QuantumErrorCorrection §2.1, §2.2; Mathlib `ZMod`, `Submodule` and `LinearMap.dualAnnihilator`.
+*Needs:* §0.2; QuantumErrorCorrection §2.1, §2.2; Mathlib `ZMod`, `Submodule` and `Submodule.dualAnnihilator`.
 
 ## Layer 1: circuits and compositional semantics
 
 ### 1.1 Finite adaptive circuits and location semantics
 
 Define a circuit as a finite list of layers of disjoint bounded
-locations on finite live registers, with signed unitary instructions,
+locations on finite live registers, with signed unitary instructions
+(letters in the instruction set and their inverses),
 preparations, measurements, classical controls and discard. Every qubit
 not acted on in a layer occupies an identity (idling) location, as in
 Aharonov–Ben-Or §2.7, Definition 6; the directed-acyclic-graph circuits of
@@ -222,16 +228,20 @@ product. Constants depend on (d₁,…,d_m) and the instruction set.
 
 ### 2.4 Gate-set transfer and global compilation
 
-Prove that every unitary on n qubits is a product of Θ(n³4ⁿ) two-qubit
-gates (Barenco et al. §8) and that a universal set of gates on k ≥ 2
-qudits generates a dense subgroup of U(p^m) on m > k qudits
-(Aharonov–Ben-Or §6.1, Theorem 7). Incorporate swaps and a specified
+A gate set G on k ≥ 2 qudits is universal in the phase-insensitive sense
+when G together with all scalar unitaries generates a dense subgroup of U(p^k)
+(Aharonov–Ben-Or §6.1, Definition 14). Prove that every unitary on n qubits
+is a product of O(n³4ⁿ) two-qubit gates (Barenco et al. §8), and that
+the gates of G, extended to m > k qudits, together with all scalar
+unitaries generate a dense subgroup of U(p^m) (their Theorem 7, with
+Definition 14’s phase convention). Without the scalars the conclusion is
+projective density, not density in the full unitary group. Incorporate swaps and a specified
 routing graph with proven resource overhead. Compile circuits with
 per-location error ε/max(1,v) and telescope with §1.2. For a constant
 target accuracy δ, the finite bound S(δ) on the block word length is the
 quantity used by the threshold transfer of §3.4.
 
-*Needs:* §1.1–1.3, §2.2, §2.3; Mathlib TensorProduct and `Matrix.unitaryGroup`.
+*Needs:* §§1.1–1.3, §2.2, §2.3; Mathlib TensorProduct and `Matrix.unitaryGroup`.
 
 ## Layer 3: concatenated-code fault tolerance
 
@@ -255,14 +265,11 @@ prove that one fault in a procedure affects at most one qudit of each block
 phase factors is dense in U(p³) for p > 3 (Theorem 9). Conclude that the
 code is a quantum computation code (Definition 15) correcting d_err = ⌊d/2⌋
 errors with l ≤ d_err ((7.1)), and set k = ⌊d_err/l⌋ = ⌊d/2⌋. Calculate a
-finite rectangle location bound A from those procedures. The CSS gadgets of
-§4 have spread at most four (Theorem 4), so a code correcting fewer than
-four errors does not satisfy (7.1) with them. For p ≤ 2⁵, embed ℂ^p in five
-qubits, extend each fixed gate unitarily on the orthogonal complement, and
-prove that the channel obtained by composing every location with the
-compression onto ℂ^p (the projection, with the complementary branch reset
-to |0⟩) satisfies the noise hypothesis of §3.3 with the same η; this
-connects the qudit code to qubit instruction sets.
+finite integer rectangle location bound A ≥ k+1 from those procedures,
+increasing the bound if necessary. The CSS gadgets of
+§4 have spread at most four (Theorem 4), so that theorem verifies (7.1)
+for those procedures only when the code corrects at least four errors.
+The qubit realization and its noise comparison are stated in §3.5.
 
 *Needs:* §0.4, §1.1, §2.4; QuantumErrorCorrection §2.1, §2.2.
 
@@ -286,11 +293,15 @@ with ‖E′‖♦ ≤ 2η ((8.2)–(8.3)); these terms are not channels. Under 
 condition e·binom(A,k+1)(2η)^(k+1) < 2η ((8.5)) together with 2ηA ≤ 1, and
 δ > 0 with e·binom(A,k+1)(2η)^(k+1) < (2η)^(1+δ) ((8.9)), prove the good
 and bad operator bounds (8.8) and the global v-rectangle bound (8.11)
-(Lemma 11). For B = binom(A,k+1) prove that
+(Lemma 11). With A ≥ k+1, B = binom(A,k+1) ≥ 1, prove that
 η₀ = (1/4)min(1/A, (eB)^(−1/k)) satisfies 2η₀A ≤ 1/2 and
 eB(2η₀)^k ≤ 2^(−k) < 1, hence (8.5). The source value
-η′_c = (1/2)e^(−k)B^(−k) of (8.6) also satisfies (8.5) when eB ≥ 1, since
-then (eB)^(−k) ≤ (eB)^(−1/k); it is a sufficient value, not the root of (8.5).
+η′_c = (1/2)e^(−k)B^(−k) of (8.6) has every η < η′_c satisfying
+(8.5) when eB ≥ 1. For k ≥ 2 it is strictly below the root
+(1/2)(eB)^(−1/k); for k = 1 it equals that root, and the endpoint
+does not satisfy the strict inequality. Sections 3.3–3.4 use η₀ instead,
+so their constants remain uniform for 0 < η ≤ η₀; η = 0 is the ideal
+simulation and needs no strict fault-path inequality.
 
 *Needs:* §0.3, §1.2, §3.1; Mathlib `Nat.choose`, `Real.exp` and `Finset.sum`.
 
@@ -306,26 +317,28 @@ layer, of channels each within η of the identity in diamond norm, with
 time dependence and arbitrary local faults allowed (Aharonov–Ben-Or §2.8,
 (2.3)–(2.4)). Locations include idling, preparation, measurement and
 discard. Prove the threshold theorem for general noise: for a computation
-code as in §3.1 there is η′_c > 0 and constants c₁, c₂, c₃ such that a
-circuit with n inputs, t time steps, s gates and v locations computing f
-with error ε′ is simulated, for η < η′_c, by a circuit on
-n·log^(c₁)(v/ε) qudits with t·log^(c₂)(v/ε) time steps and
-s·log^(c₃)(v/ε) gates whose output error is at most ε + ε′ (Lemma 12,
-Theorem 11 and its proof, (8.16)–(8.17)); replace v/ε by
-max(2, v/ε) in the logarithms. Prove the probabilistic version under its
+code as in §3.1, use η₀ > 0 from §3.2. Prove that there are
+constants c₀ ≥ 1 and c₁, c₂, c₃ > 0, independent of ε, such that for every
+ε > 0 a circuit with n inputs, t time steps, s gates and v locations
+computing f with error ε′ is simulated, for 0 ≤ η ≤ η₀, by a circuit on
+at most c₀n·log₂^(c₁)(max(2, v/ε)) qudits, with at most
+c₀t·log₂^(c₂)(max(2, v/ε)) time steps and
+c₀s·log₂^(c₃)(max(2, v/ε)) gates, whose output error is at most ε + ε′
+(Lemma 12, Theorem 11 and its proof, (8.16)–(8.17)). Prove the probabilistic version under its
 independent-fault hypothesis (Theorem 10). Threshold constants depend on
 the code, the spread and the procedures, not on the target circuit. Noise
 correlated across locations or carried by an environment between layers
 is not of the form (2.3).
 
-*Needs:* §0.3, §1.1–1.3, §3.2.
+*Needs:* §0.3, §§1.1–1.3, §3.2.
 
 ### 3.4 Universal gate-set transfer
 
-Let G′′ be a finite universal inverse-closed instruction set containing
+Let G′′ be a finite inverse-closed instruction set, universal in the
+phase-insensitive sense of §2.4, containing
 preparation of |0⟩ and discard (Aharonov–Ben-Or §9, opening). Compile each
 gate of the computation code to a block of S(δ) instructions of G′′ within
-δ (§2.4). For δ < η′_c and η with S(δ)η + δ < η′_c, the compiled circuit
+δ (§2.4). For δ < η₀ and η with S(δ)η + δ < η₀, the compiled circuit
 satisfies the hypothesis of §3.3 with error rate S(δ)η + δ (Definition 23,
 (9.1)); prove the transferred threshold theorem (Theorem 12) for one fixed
 δ₀, without using a maximum over δ. A gate model whose noisy primitives
@@ -337,9 +350,27 @@ does not by itself give that hypothesis.
 
 **Checks.**
 
-- For S = S(δ₀) > 0 and 0 ≤ δ₀ < η′_c, every η with 0 ≤ η < (η′_c − δ₀)/S
-  gives Sη + δ₀ < η′_c, so the transferred threshold is positive for this
+- For S = S(δ₀) > 0 and 0 ≤ δ₀ < η₀, every η with 0 ≤ η < (η₀ − δ₀)/S
+  gives Sη + δ₀ < η₀, so the transferred threshold is positive for this
   one δ₀.
+
+### 3.5 Qubit realization and local-noise comparison
+
+For a prime p choose b = ⌈log₂ p⌉, so p ≤ 2^b, and embed ℂ^p isometrically
+in b qubits. Extend each fixed qudit gate unitarily on the orthogonal
+complement. Define the compression channel by projection onto ℂ^p, with
+the complementary branch reset to |0⟩. Prove that compression composed
+with the embedding is the identity channel, and that for every local
+channel E with ‖E − id‖♦ ≤ η, its compressed channel has the same bound:
+‖C ∘ E ∘ ι − id‖♦ ≤ ‖C‖♦‖E − id‖♦‖ι‖♦ ≤ η. Apply this separately at each
+location to preserve the tensor-product local-noise hypothesis of §3.3.
+This realizes the code of §3.1 using qubit instructions without putting a
+noise-model dependency into the construction of that code.
+
+*Needs:* §0.3, §1.1, §3.1, §3.3.
+
+**Check.** For p = 17, b = 5, and 17 ≤ 2⁵; the same construction applies to
+all primes in the degree-d family, including p > 31.
 
 ## Scope and ownership
 
@@ -362,7 +393,7 @@ lifetimes are outside this roadmap.
 - D. Aharonov and M. Ben-Or, *Fault-tolerant quantum computation with
   constant error rate*, arXiv:quant-ph/9906129v1 (the only arXiv version),
   cited by the section, equation, definition and theorem numbers of the
-  arXiv PDF: §2.6–§2.8 (Definitions 3–6, (2.3)–(2.4)), §3.2–§3.5
+  arXiv PDF: §§2.6–§2.8 (Definitions 3–6, (2.3)–(2.4)), §§3.2–§3.5
   ((3.9), (3.19)–(3.23), Theorems 1–3), §4.4 (Theorem 4), §5 (Theorem 5, §5.3,
   §5.4), §6.1 (Theorem 7), §6.3 (Theorem 9), §7 (Definitions 15–19, (7.1),
   Lemmas 8 and 10, Theorem 10), §8 (Definition 21, (8.2)–(8.17), Lemmas 11–12,
@@ -373,7 +404,7 @@ lifetimes are outside this roadmap.
   [F,G] = iH, which with Lemma 3 approximates exp(−iH); §2.2 uses −H.
   The article ignores the precision of arithmetic (end of §3).
 - D. Aharonov, A. Kitaev and N. Nisan, *Quantum circuits with mixed
-  states*, arXiv:quant-ph/9806029v1: §5.1–§5.4, Definition 8, Lemmas 11–13,
+  states*, arXiv:quant-ph/9806029v1: §§5.1–§5.4, Definition 8, Lemmas 11–13,
   Theorem 4.
 - J. Watrous, *Quantum computational complexity*, arXiv:0804.3401v1:
   §IV.1 (Definition 2, BQP(a,b)) and §IV.2 (Proposition 3).
