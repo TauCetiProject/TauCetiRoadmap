@@ -374,7 +374,8 @@ for `|y| ≤ 1`. Applied at `y = η u t a`, it gives
 second, play Hedge on the columns against `u t = M (i t)`, choosing each row `i t` against
 `q t = p t`, which lies in `simplex κ`, with `M (i t) ⬝ᵥ q t ≤ v`. The first bound gives
 `Σ_t M (i t) j ≤ (1 + ε) v N + (R/ε) log |κ|`, and `(R/ε) log |κ| ≤ ε v N` by the choice of `N`.
-(Proved here.)
+(Freund and Schapire 1999, Sections 5 and 6.1, for play against best responses; the multiplicative
+bound in this form and its constants are proved here.)
 
 **Checks.**
 
@@ -747,6 +748,8 @@ theorem. Layer 4 uses Layers 1–2. The per-target *Needs:* lines are authoritat
 No roadmap on main consumes these targets.
 [MathematicalStatisticsFoundations](../MathematicalStatisticsFoundations/README.md) 7.2 proves
 its minimax theorem for finite statistical games from Sion's theorem and does not use 2.1.
+[ArithmeticTensorProductFormulaPartVI](../ArithmeticTensorProductFormulaPartVI/README.md) 2.5
+applies 2.3 at `ε = 1` for its deck of mixers and compares it with the additive bound of 1.2.
 
 ## Provenance
 
