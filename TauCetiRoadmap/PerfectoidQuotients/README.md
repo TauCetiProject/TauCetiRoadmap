@@ -795,23 +795,24 @@ not a unit of `R`. Let `R♭` be its tilt (Mathlib's `PreTilt`), `θ : W(R♭) �
 Mathlib's `WittVector.fontaineTheta`, `φ` the Witt Frobenius of `W(R♭)`, an
 automorphism since `R♭` is perfect, `δ` its `p`-derivation, so that
 `φ(x) = x^p + p·δ(x)`, and `θ_j = θ∘φ^j` for every `j ∈ ℤ`. Prove that the ghost
-map `x ↦ (θ_j(x))_(j∈ℤ)` is an injective ring map `W(R♭) → ∏_ℤ R`, that it
+map `x ↦ (θ_j(x))_(j∈ℤ)` is a ring map `W(R♭) → ∏_ℤ R`, that it
 carries `φ` to the shift `(y_j)_j ↦ (y_(j+1))_j`, and that
-`θ_j(x) − θ_(j−1)(x)^p = p·θ_(j−1)(δx)` for every `j`. Its image is the set of
+`θ_j(x) − θ_(j−1)(x)^p = p·θ_(j−1)(δx)` for every `j`. It is injective, already
+through the `θ_j` with `j ≤ 0`: this is the Tau Ceti theorem
+`TauCeti.WittVector.eq_zero_of_forall_fontaineThetaShifted_eq_zero`, in which
+`TauCeti.WittVector.fontaineThetaShifted n` is `θ_(−n)`. Its image is the set of
 the sequences `y` such that every iterate of the operator
 `(Δy)_j = (y_j − y_(j−1)^p)/p`, computed in `∏_ℤ R[1/p]`, has all its entries in
 `R`; on the image, `Δ` corresponds to `φ^(−1)∘δ`. The Teichmüller lift `[b]`
-goes to the sequence `((b^(p^j))♯)_j`.
+goes to the sequence `((b^(p^j))♯)_j`; for `j ≤ 0` this is
+`TauCeti.WittVector.fontaineThetaShifted_teichmuller`.
 
 The relation is `θ_(j−1)` applied to `φ(x) − x^p = p·δ(x)`; it shows that `Δ` of
 the image of `x` is the image of `φ^(−1)δ(x)`, so the image is stable under `Δ`.
-Injectivity: if every `θ_j` kills `x`, the `n`th component of the first Witt
-coordinate `x_0 ∈ R♭ = lim_(a↦a^p) R/p` is `θ_(−n)(x)` modulo `p`, hence zero, so
-`x = p·x′`; as `R` has no `p`-torsion every `θ_j` kills `x′`, and `x` lies in
-`⋂_n p^n·W(R♭) = 0`. Surjectivity: for `m ≥ 0` let `V_m` be the set of
-sequences in `R[1/p]` whose `Δ`-iterates of order `< m` have their entries in
-`R`. The formulas for `Δ` of a sum and of a product, as for `δ`, make each
-`V_m` a ring stable under the shift `s`, `(sy)_j = y_(j−1)`, and
+Injectivity is the Tau Ceti theorem above. Surjectivity: for `m ≥ 0` let `V_m`
+be the set of sequences in `R[1/p]` whose `Δ`-iterates of order `< m` have
+their entries in `R`. The formulas for `Δ` of a sum and of a product, as for
+`δ`, make each `V_m` a ring stable under the shift `s`, `(sy)_j = y_(j−1)`, and
 `Δ(pz) = z − p^(p−1)·s(z)^p` gives `p·V_m ⊆ V_(m+1)` for `m ≥ 1`. Let `y` lie in
 every `V_m`. Then `y_j ≡ y_(j−1)^p` modulo `p`, so `a = (y_(−n) mod p)_(n≥0)` lies
 in `R♭` and `θ_j([a]) ≡ y_j` modulo `p` for every `j`. Write
@@ -833,13 +834,25 @@ of `Σ_(n<N) p^n[a_n]` for every `N`, and `y` is the image of `Σ_n p^n[a_n]` by
 - The zero ring is excluded: there `p` is a unit and Mathlib's `θ` is not
   defined.
 
+Source: BMS1 Lemmas 3.2–3.4, pp.19–21, identify `W(R♭)` with `lim_F W_r(R)`,
+the restriction maps corresponding to `φ^(−1)`. Through it, the projection to
+`W_r(R)` sends `x` to the Witt vector with ghost components
+`θ_(−r)(x), …, θ_(−1)(x)`; as the ghost map of `W_r(R)` is injective when `R`
+has no `p`-torsion, the injectivity and the shift follow, and the description
+of the image by `Δ` is derived above.
 Prerequisites are the congruence of `θ(x)` modulo `p` with the first component of
-`x_0`, and the `p`-adic completeness of Witt vectors of a perfect ring.
+the first Witt coordinate `x_0` of `x`, the `δ`-structure of Witt vectors of a
+perfect ring, and their `p`-adic completeness.
 
 *Needs:* Mathlib `PreTilt`, `WittVector.frobeniusEquiv`,
 `WittVector.fontaineTheta`, `WittVector.fontaineTheta_teichmuller`,
 `WittVector.mk_fontaineTheta`,
-`WittVector.isAdicCompleteIdealSpanP`.
+`WittVector.isAdicCompleteIdealSpanP`; Tau Ceti
+`TauCeti.instDeltaRingWittVector`, `TauCeti.frobenius_wittVector`,
+`TauCeti.DeltaRing.frobenius_sub_pow`,
+`TauCeti.WittVector.eq_zero_of_forall_fontaineThetaShifted_eq_zero`,
+`TauCeti.WittVector.mk_fontaineThetaShifted_eq_coeff`,
+`TauCeti.WittVector.fontaineThetaShifted_teichmuller`.
 
 ### Examples
 
@@ -1188,6 +1201,10 @@ predicate and universal perfectoidization directly from PerfectoidSpaces;
 there is no reverse dependency from that lower-tier roadmap to this one.
 PerfectoidQuotientsPartII and PrismaticCohomology add the larger valuation
 and descent scopes specified in the ownership boundaries.
+
+PressureLawsAndTaggedPacketsPartIII §2.11 uses §0.8, for `R` the unit ball of a
+complete normed `ℂ_p`-algebra, to identify its ring of two-sided ghost
+sequences with `W(R♭)`.
 
 ## Scope and ownership
 
