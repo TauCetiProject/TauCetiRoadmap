@@ -803,8 +803,9 @@ the converse clause of the constancy theorem modulo p (GeometricCurrents §G4l).
 both spaces with the flat topology (GeometricCurrents §G4h), is a two-sheeted covering map
 (Mathlib `IsCoveringMap`) whose fibre over ∂U is {U, U + [[M]]} and whose deck transformation is
 U ↦ U + [[M]] (Zhou2020 Section 5, whose Introduction and Section 1 credit the double cover to
-Marques–Neves; MarquesNeves2018 Section 5, to which Zhou2020 refers for it; both write the base as
-Z_n(M; ℤ/2), which 3.4 compares with B_n(M; ℤ/2)). Route: ∂ is continuous and onto by GeometricCurrents §G4h; two fillings of one
+Marques–Neves; MarquesNeves2018 Section 5, to which Zhou2020 refers for it; Zhou2020 writes the base
+as the cycle space Z_n(M; ℤ/2), which 3.4 compares with B_n(M; ℤ/2), while MarquesNeves2018 Section 2
+defines its Z_n(M; ℤ/2) as the boundaries ∂U, that is B_n(M; ℤ/2) itself). Route: ∂ is continuous and onto by GeometricCurrents §G4h; two fillings of one
 boundary differ by a mod-two (n + 1)-cycle, which is 0 or [[M]] by the constancy theorem modulo 2
 (GeometricCurrents §G4l; for flat chains with coefficients DePauwHardt2014 Theorem 7.6, which
 DeLellisHirschMarcheseSpolaorStuvard2026 Section 12.4 applies modulo p, with its argument on
@@ -1215,7 +1216,8 @@ weak convergence in W^(1,p)(U) is convergence against every continuous linear fu
 ### 5.6 The Lavrentiev gap
 
 For ℱ and its relaxation ℱ̄ (5.5), the Lavrentiev gap functional at w ∈ W^(1,p)(B) on a ball B is
-ℒ(w, B) = ℱ̄(w, B) − ℱ(w, B) when ℱ(w, B) < ∞, and ℒ(w, B) = 0 by convention when ℱ(w, B) = ∞;
+ℒ(w, B) = ℱ̄(w, B) − ℱ(w, B) when ℱ(w, B) < ∞, the difference taken in the extended reals, so that ℒ
+takes values in (−∞, ∞] and is not truncated at 0, and ℒ(w, B) = 0 by convention when ℱ(w, B) = ∞;
 u has no Lavrentiev gap if ℒ(u, B) = 0 for every ball B ⋐ Ω (DeFilippisMingione2025, the display
 after Definition 3, and (1.15)). The classical Lavrentiev phenomenon is the strict inequality
 between the infima of ℱ over a larger and a smaller admissible class with the same boundary data,
