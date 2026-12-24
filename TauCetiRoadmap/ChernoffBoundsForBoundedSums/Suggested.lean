@@ -209,13 +209,13 @@ theorem TauCetiRoadmap.ChernoffBoundsForBoundedSums.mgf_sum_sub_le_sampleWithout
 /-- 5.3 (2) The permutation form, with a union bound. For finitely many populations
 `x_k : I → [a, b]` on a finite nonempty `I` and subsets `z_k ⊆ I`, and reals `t` and `v` with
 `|K| ≤ eᵛ`, some permutation `σ` of `I` has
-`t (∑_{i ∈ z_k} x_k (σ i) - |z_k| μ_k) ≤ v + t² |I| (b - a)² / 8` for every `k`, where `μ_k` is
-the mean of `x_k`. -/
+`t (∑_{i ∈ z_k} x_k (σ i) - |z_k| μ_k) ≤ v + t² |z_k| (b - a)² / 8` for every `k`, where `μ_k`
+is the mean of `x_k`; as `|z_k| ≤ |I|`, the bound with `|I|` in place of `|z_k|` follows. -/
 theorem TauCetiRoadmap.ChernoffBoundsForBoundedSums.exists_perm_forall_mul_sum_sub_le
     {I K : Type*} [Fintype I] [Nonempty I] [Fintype K] (x : K → I → ℝ) {a b : ℝ}
     (hx : ∀ k i, x k i ∈ Set.Icc a b) (z : K → Finset I) (t v : ℝ)
     (hv : (Fintype.card K : ℝ) ≤ Real.exp v) :
     ∃ σ : Equiv.Perm I, ∀ k,
       t * (∑ i ∈ z k, x k (σ i) - (z k).card * ((∑ i, x k i) / Fintype.card I)) ≤
-        v + t ^ 2 * Fintype.card I * (b - a) ^ 2 / 8 := by
+        v + t ^ 2 * (z k).card * (b - a) ^ 2 / 8 := by
   sorry
