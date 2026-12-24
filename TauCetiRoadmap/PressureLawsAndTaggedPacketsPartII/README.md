@@ -192,7 +192,7 @@ Route.
 
 The first route of (b) and (c) is the one that needs AmenableGroups §§9.2 and 9.7; (a), and (b) and (c) by the second route, need ArithmeticTensorPricesPartII §4.1 and `LinearMap.exists_extend` only.
 
-Locators: OAI26lib Mean.lean (Bounded, Mean, Mean.nonempty, Mean.map, exists_by_tests, invariant); proved in the collection's Lean development.
+Locators: OAI26lib Mean.lean (Bounded, Mean, Mean.nonempty, Mean.map, exists_by_tests, invariant); (a) and (b) are proved in the collection's Lean development; (c) is not in it and rests on its two routes above.
 
 *Status:* definitions; (a) T1; (b) and (c) T1 given AmenableGroups §9.7 by the first route, and T1 by the second; the API T1.
 
@@ -430,7 +430,7 @@ The form of this section (a budget at each embedding into ℂ and into ℂ_p, ch
 
 *Needs:* GeometryOfNumbersAndQuadraticArithmetic §4.4.12; ArithmeticTensorPrices §2.5; LocallyCompactAbelianGroups §§0.5 and 1.4; Mathlib `Algebra.norm_eq_prod_embeddings`, `NumberField.prod_abs_eq_one`, `Module.Baer.of_divisible`, `FractionalIdeal.dual`, `NumberField.FinitePlace.mk`, `IsDedekindDomain.exists_forall_sub_mem_ideal`, `Ideal.absNorm_span_singleton`, `Ideal.natAbs_pow_inertiaDeg`, `UnitAddCircle`; Tau Ceti `RingHom.padicPrime`, `RingHom.mem_padicPrime_iff`, `RingHom.norm_pow_localDegree`.
 
-Locators: OAI26lib PF/Characters.lean (extend_character, detect_one, extend_spaced, ball, localMap, local_admits, spots, spots_log_nonneg, gap, decompose), PF/Query.lean (Admits), Place/Product.lean (finsum_log, the product formula); proved in the collection's Lean development.
+Locators: OAI26lib PF/Characters.lean (extend_character, detect_one, extend_spaced, ball, localMap, local_admits, spots, spots_log_nonneg, gap, decompose), PF/Query.lean (Admits), Place/Product.lean (finsum_log, the product formula); (a) is proved in the collection's Lean development; (b) is not in it and rests on its route above.
 
 *Status:* (a) T1; (b) T1.
 
