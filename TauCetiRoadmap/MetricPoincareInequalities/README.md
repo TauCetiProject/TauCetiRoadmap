@@ -52,7 +52,8 @@ Cesàro averaging, edge completion and the zig-zag product.
 - **Numbering.** The sections are numbered continuously across the layers (1.1–1.3, 2.4–2.7,
   3.8–3.10, 4.11–4.12), and an item is cited by its section and its letter, as §2.6(b).
 - **Statuses.** Every section carries a status. *T1*: the route written in the section is
-  complete from Mathlib, Tau Ceti, the cited sections of other roadmaps and earlier sections.
+  complete from Mathlib, Tau Ceti, the cited sections of other roadmaps and the sections of this
+  roadmap that its *Needs:* line cites.
   *T2*: the statement is exact and the route is an outline naming its steps, the detailed proof
   being that of the source theorem named. Section 3.10 is T2; every other section is T1, and 4.12
   is T1 relative to 3.10.
@@ -381,7 +382,7 @@ a·E_K(Q, π; f, g) ≥ a·E_K(Q, π; f, g).
 - Edge completion: for the 4-cycle (d = 2) and D = 5, m = 2 and r = 1, the adjacency counts are
   2·adjCount + I with row sums 5, and A_(C_5)(x, x ± 1) = 2/5 ≥ 1/4 = A_G(x, x ± 1)/2.
 - For X = ℚ and its completion ℝ the constants agree, so, when V has at least two states,
-  γ_2(Q, π; ℚ) is the value that 1.2(a), a later section resting on this one, computes for ℝ (a
+  γ_2(Q, π; ℚ) is the value that 1.2(a), a section resting on this one, computes for ℝ (a
   remark: nothing here uses 1.2).
 
 *Needs:* §1.1; MarkovChainMixing §2.4; CATZeroSpaces §6.1; Mathlib `UniformSpace.Completion`,
@@ -403,7 +404,7 @@ symmetrisation; the two-state matrices separating γ_2 from γ⁺_2; K₅; the e
 gap in (c)(iv). 1.2 uses 1.1, 1.3 (the isometry of (a)), MarkovChainMixing §§2.1 and 2.4 and
 ExpanderConstructions §§1.1 and 1.2. 1.3 uses 1.1, CATZeroSpaces §6.1 and Mathlib's completions
 and ℓ^p products; it names MarkovChainMixing §2.4 for comparison. The last Check of 1.3 points
-forward to 1.2(a), which rests on 1.3, and uses nothing of it.
+to 1.2(a), which rests on 1.3, and uses nothing of it.
 
 ## Layer 2: targets with the CN inequality
 
@@ -1127,6 +1128,12 @@ Left to other roadmaps and to the libraries:
   minimisers of midpoint strongly convex functions with the variance inequality (CATZeroSpaces
   §3.2), barycentres (CATZeroSpaces §3.4) and L² products (CATZeroSpaces §6.1); Layer 2 and 3.10
   use them and restate none.
+- ContinuousRankLatticesAndFiltrationsPartII states a dense criterion for Hadamard spaces
+  (complete CAT(0) spaces) in ContinuousRankLatticesAndFiltrationsPartII §1.2: a complete metric
+  space is a Hadamard space if each pair of points of a dense subset has a point satisfying the CN
+  inequality for that pair at every point of the subset. The passage of 3.10 above from a CN space
+  X to its completion X̂ is the case in which the dense subset is the image of X, the midpoint map
+  of X giving the points; 3.10 writes out the argument for that case, and either proof serves it.
 - OptimalTransport owns couplings and Wasserstein distances of measures on measurable spaces
   (OptimalTransport §§0.1 and 3.1). 3.10 above uses only the finite form for finitely supported
   probabilities, which agrees with that distance when the points of the space are measurable.
