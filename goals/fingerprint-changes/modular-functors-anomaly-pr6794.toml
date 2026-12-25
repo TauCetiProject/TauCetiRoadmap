@@ -23,4 +23,3 @@ fp_rule = 1
 sections = 53
 digest = "c8edfc7caf4f2a61537460c2918298bdfacdf921b46c61d7fd4e195502043f93"
 note = "Existing units retain their hypotheses and proof obligations. Layer dependency prose describes only the two newly added sections; the reassigned 9.3.1 item is classified separately as strengthened."
-
