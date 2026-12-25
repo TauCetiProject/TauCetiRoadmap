@@ -5,11 +5,13 @@ Sellke's almost-quartic lower bound on that mass, the strong braiding of smeared
 operators of completely rational conformal nets, the cases of equality in the Lieb–Solovej
 inequality for Wehrl-type entropies of `SU(N)` coherent states, and the percolation transition of
 the arboreal gas in dimension at least three are stated in a vocabulary drawn from four parts of
-mathematical quantum theory. This roadmap is a dictionary of that vocabulary: it defines each notion
-at the generality those theorems use, with the elementary facts and examples that test the
-definition, and it proves none of those theorems. Beyond elementary facts it proves one analytic
-theorem, the finiteness of the polaron partition function, without which the polaron path measure is
-not defined.
+mathematical quantum theory. This roadmap is a dictionary of the core of that vocabulary, at the
+generality those theorems use: the polaron's functionals, operators and path measures; coherent
+states and Wehrl entropies; conformal nets and the nets of vertex operator algebras, the conformal-net
+side of the strong braiding; and the Grassmann calculus in which the arboreal gas is analysed. Each
+definition comes with the elementary facts and examples that test it, and the roadmap proves none of
+those theorems. Beyond elementary facts it proves one analytic theorem, the finiteness of the polaron
+partition function, without which the polaron path measure is not defined.
 
 The four strands share no hypotheses. The polaron strand works on `L²(ℝ³)` and on the bosonic Fock
 space over it, with the Coulomb coupling function `v(x) = π^(−3/2)|x|^(−2)`; the net strand works
@@ -89,7 +91,7 @@ Layers 1–3, 4–5, 6 and 7 are independent of each other.
 - **Brownian paths.** Brownian motion in `ℝ^d` is standard, `E|B_t − B_s|² = d|t − s|`, with
   generator `Δ/2`; Wiener measure on paths started at `0` is that of StochasticCalculus §1.2. The
   retarded Coulomb interaction integrates over both time orders: the integral over `s < t` alone is
-  half of it (3.1, Checks).
+  half of it (3.1).
 - **The circle.** `S¹ = {z ∈ ℂ : |z| = 1}`, the rotations are `r(t)z = e^(it)z`, and a
   positive-energy representation has `U(r(t)) = e^(itL₀)` with `L₀ ≥ 0`. Witness: on a unitary
   vertex operator algebra (5.1) `L₀` acts on the weight-`n` space by `n ≥ 0`, and the rotation acts
@@ -746,6 +748,10 @@ none (Kawahigashi, §2.4, for factors of type III; Subfactors §2.5 for II₁ fa
 also that of Kawahigashi–Longo–Müger, §2, who define the index of an expectation through the best
 Pimsner–Popa constant instead; on `ℂ ⊂ M_n(ℂ)` with the normalised trace that constant is `1/n`,
 tested on a rank-one projection, so their index is `n` where Kosaki's is `n²` (first Check below).
+The two indices agree when `N` is an infinite factor and `M` acts on a separable Hilbert space: then
+for every faithful normal `E` the best constant `λ` with `E(x) ≥ λx` on `M₊` is `Ind(E)⁻¹`, with
+`λ = 0` exactly when `Ind(E) = ∞`, so the two minimal indices agree as well (Baillet–Denizeau–Havet,
+Remarque 3.8 and Propositions 3.22 and 3.28; their index is Kosaki's on factors, by Remarque 3.8).
 This section states the minimal index for factors of every type because Subfactors §2.5 defines it
 for inclusions of II₁ factors, while the μ-index and the statistical dimension are minimal indices
 of inclusions of type III factors.
@@ -887,6 +893,12 @@ Carpi–Kawahigashi–Longo–Weiner, §3.3, (44)).
 Recorded, not assumed: for split, strongly additive nets the index does not depend on `E` and the
 inclusion `A(E) ⊆ A(E′)′` is irreducible (Kawahigashi–Longo–Müger, Proposition 5 (a) and (b)); for
 split conformal nets it does not depend on `E` (Carpi–Kawahigashi–Longo–Weiner, §3.3).
+
+By the dichotomy of 4.2 these inclusions are of the kind on which the two indices of 4.5 agree: for a
+net of type III factors, `A(E)` contains the type III factor `A(I₁)`, so wherever `μ_A(E)` is defined
+it is an infinite factor on the separable `H₀`, and for the trivial net both indices of `ℂ ⊆ ℂ` are
+`1`. So the μ-index here is that of Kawahigashi–Longo–Müger, and the results of that paper recorded
+here and in 4.10 apply to it.
 
 *Needs:* §§4.2 and 4.5.
 
@@ -1151,7 +1163,9 @@ For a density operator `ρ` with Husimi function `u_ρ` and a measurable `Φ : [
 `SU(N)` case is `S_Φ(ρ) = ∫_(SU(N)) Φ(u_ρ(R)) dR` for Haar probability, and in general
 `S_Φ(ρ) = ∫_Z Φ(u_ρ) dμ`. The *Wehrl entropy* is the case `Φ(t) = −t log t`, Mathlib's
 `Real.negMulLog`, with `μ` normalised so that `u_ρ dμ` is a probability measure; for `SU(N)` this is
-`dim H_M` times `S_Φ` (Lieb–Solovej, §1, (1) and Theorem 2.1; Nicola–Riccardi–Tilli, Theorem 1.1).
+`dim H_M` times `S_Φ`. Lieb–Solovej, §1, (1) and Theorem 2.1, and Nicola–Riccardi–Tilli, (1.1) and
+Theorem 1.1, state the entropy and the inequality for `S_Φ` itself, against Haar probability, so in
+their normalisation the qubit Check below has the value `∫₀¹(−t log t)dt = 1/4`.
 
 *Needs:* §§6.1 and 6.2; Mathlib `MeasureTheory.Measure.haar`, `Real.negMulLog`.
 
@@ -1187,9 +1201,9 @@ For `K = ℝ` or `ℂ` and a finite-dimensional `K`-vector space `V` with ordere
 `ξ₁, …, ξ_N`, the *Grassmann algebra* is `Λ = Λ_K(ξ₁, …, ξ_N)`, Mathlib's `ExteriorAlgebra K V`. Its
 `ℤ/2`-grading into even and odd parts is induced by `ExteriorAlgebra.gradedAlgebra`. The *body*
 `a₀ ∈ K` of `a ∈ Λ` is its degree-`0` component, and its *soul* is `n = a − a₀`, the sum of the
-components of positive degree. The decomposition is that of Bauerschmidt–Brydges–Slade, §11.3.2, and
-Bauerschmidt–Crawford–Helmuth–Swan, §2.1, which speak of the degree-zero part and do not use the
-words body and soul; the roadmap uses them as names for the two parts.
+components of positive degree. The decomposition is that of Bauerschmidt–Brydges–Slade, §11.3.2,
+which speaks of the degree-zero part and does not use the words body and soul; the roadmap uses them
+as names for the two parts.
 
 API, proved here:
 
@@ -1360,7 +1374,11 @@ It does not treat the theorems of the papers it serves: existence and uniqueness
 minimisers, ultraviolet stability of the Fröhlich Hamiltonian, the strong-coupling and
 effective-mass theorems and Spohn's equivalence, the Kawahigashi–Longo–Müger and
 Carpi–Kawahigashi–Longo–Weiner theorems, the Lieb–Solovej inequality and its cases of equality, and
-supersymmetric localisation. Each is recorded where a definition meets it.
+supersymmetric localisation. Each is recorded where a definition meets it. Nor does it define the
+rest of the vocabulary of two of them: the unitary modules of a vertex operator algebra with their
+smeared intertwining operators, the energy bounds, strong intertwining property and strong braiding
+of those operators (Gui, §1.2, Theorem II), and the arboreal gas on a weighted graph
+(Bauerschmidt–Crawford–Helmuth, §1.1, (1.1)); they belong to the roadmaps that state those theorems.
 
 ## Exact supplier contracts
 
@@ -1554,6 +1572,9 @@ Layer 1 (Pfaffians, with §1.1's value on `Fin 4`).
   representations in conformal field theory*, Comm. Math. Phys. 219 (2001); arXiv:math/9903104.
 - [Kawahigashi15] Y. Kawahigashi, *Conformal field theory, tensor categories and operator algebras*,
   J. Phys. A 48 (2015); arXiv:1503.05675.
+- [BDH88] M. Baillet, Y. Denizeau, J.-F. Havet, *Indice d'une espérance conditionnelle*, Compositio
+  Math. 66 (1988). Remarque 3.8 and Propositions 3.22 and 3.28, for the agreement of the two indices
+  in 4.5.
 - [LiebSolovej16] E. H. Lieb, J. P. Solovej, *Proof of the Wehrl-type entropy conjecture for
   symmetric SU(N) coherent states*; arXiv:1506.07633.
 - [NicolaRiccardiTilli26] F. Nicola, F. Riccardi, P. Tilli, *The Wehrl-type entropy conjecture for
