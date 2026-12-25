@@ -6721,9 +6721,16 @@ site, Tau Ceti `AlgebraicGeometry.Scheme.preservesSheafification_smallEtaleTopol
 and with constant sheaves; every covering is refined by one drawn from the dense subsite and indexed
 in universe `u` (the maps of a covering sieve with source in the subsite generate a covering sieve,
 and those with source in a `u`-small skeleton of the subsite already do and form a `u`-small set,
-because the morphism sets lie in `u`); the lift of an injective sheaf has
-vanishing higher Čech cohomology on those coverings, hence is acyclic by the Čech-to-cohomology
-spectral sequence of §2.2; so both sides are universal `δ`-functors of `G` that agree in degree
+because the morphism sets lie in `u`); the lift `I↑` of an injective sheaf `I` has
+vanishing higher Čech cohomology on those coverings, hence `Hⁱ(U, I↑) = Extⁱ(ℤ[U], I↑) = 0` for
+`i > 0` over every object `U`, `ℤ[U]` the free abelian sheaf on `U`, by the Čech-to-cohomology
+spectral sequence of §2.2; the constant sheaf `ℤ`, like every sheaf with values in `u`, has a left
+resolution `P_•` by `u`-small direct sums of the sheaves `ℤ[U]` with `U` in the dense subsite, whose
+lift is a resolution of the constant sheaf with values in `u + 1` by direct sums of the free sheaves
+there, on which `Extⁱ(−, I↑)` vanishes for `i > 0`, so `Hⁱ(C, I↑) = Extⁱ(ℤ, I↑)` is the cohomology
+of `Hom(P_•↑, I↑)`, the lift of `Hom(P_•, I)`, and vanishes for `i > 0` because `I` is injective (on
+a site without a terminal object the vanishing over objects alone does not give this); so both
+sides are universal `δ`-functors of `G` that agree in degree
 zero, and the isomorphism is the map that the lift induces on `Ext` groups. The lift commutes with
 inverse images because `f⁻¹` and the lift both preserve colimits of `u`-small diagrams and the
 comparison map is an isomorphism on the free abelian sheaves of the objects of the dense subsite of
