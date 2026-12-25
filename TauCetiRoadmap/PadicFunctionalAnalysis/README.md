@@ -1668,6 +1668,10 @@ and [LWX] §§2–3, Lemma 3.15.
   (`TauCeti.exists_continuousLinearEquiv_prod_of_countableType`) and its
   completed-extension corollary for its `countable-type-closed-subspace-section`
   interface; Part III keeps the geometric application.
+- ArithmeticTensorProductFormulaPartIII §10.1 consumes the descent of max-norm
+  distances of §1.5 at the finite places of a number field K, to bring the
+  coefficients of the cheap terms of a near-optimal decomposition from an
+  ultrametric coefficient field down to K.
 - CompactOperators consumes the matrix convention of §2.6
   (`ContinuousLinearMap.matrixCoeff`) and the Amice transition estimate of
   §4.4.
