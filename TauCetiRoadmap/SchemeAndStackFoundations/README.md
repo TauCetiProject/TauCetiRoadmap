@@ -6709,7 +6709,11 @@ direct images of the `M|_D ⊗ O(−jD)`, and conversely that these isomorphisms
 condition.
 
 Route: both statements are local. *Restriction* is the exactness of `0 → M → M → M/sM → 0` for an
-element acting regularly, `M/sM` being `i_*i^*M`. *Layers*: multiplication by `x^j` maps `M/xM` onto
+element acting regularly, `M/sM` being `i_*i^*M`; for `M` finite locally free and `s` a
+nonzerodivisor of `O_X` it is Tau Ceti's
+`AlgebraicGeometry.Scheme.IdealSheafData.shortExact_tensor_toPushforwardSubscheme` for the ideal
+of `Z`, which `s` identifies with `A⁻¹`; here `M` need only have `s` regular on its stalks.
+*Layers*: multiplication by `x^j` maps `M/xM` onto
 `x^jM/x^(j+1)M`; if `x^j·v ∈ x^(j+1)M`, say `x^j·v = x^(j+1)·w`, then `v − x·w` lies in the kernel of
 `x^j`, which is `x^(n−j)M ⊆ xM`, so the map is injective. Conversely, if `x^b·v = 0` and `v ∈ x^cM`
 with `c < n − b`, write `v = x^c·u`; injectivity of `x^(b+c)` on `M/xM` gives `u ∈ xM`, so `v ∈ x^(c+1)M`,
@@ -7269,17 +7273,22 @@ is of finite dimension over `k`, and with `h⁰(L) > Σ_i dim_k O_(X,x_i)/(u_i^(
 section of `L` has germ in `u_i^(l_i)·L_(x_i)` for every `i`. (3) If
 `H¹(X, M ⊗ A⁻¹) = 0`, restriction `Γ(X, M) → Γ(Z, M|_Z)` is onto; `M` need not be free along `Z`.
 Route: (1) multiplication by `s` maps `M ⊗ A^(j−1)` injectively into `M ⊗ A^j`, `s` being a unit off
-`Z` and a nonzerodivisor on the free stalks along `Z`, with cokernel `(M ⊗ A^j)|_Z`, a module of finite
-support whose sections have dimension `r·dim_k Γ(Z, O_Z)`, line bundles on the finite scheme `Z` being
-trivial; Euler characteristics are additive on short exact sequences and a module of finite support
-has no higher cohomology (§2.6); induct on `n` in both directions. For a vector bundle `M` the step is
-the difference formula of Tau Ceti's
+`Z` and a nonzerodivisor on the free stalks along `Z`, with cokernel `(M ⊗ A^j)|_Z` (§2.26), a module
+of finite support whose sections have dimension `r·dim_k Γ(Z, O_Z)`, line bundles on the finite scheme
+`Z` being trivial; Euler characteristics are additive on short exact sequences and a module of finite
+support has no higher cohomology (§2.6); induct on `n` in both directions. For a vector bundle `M` the
+step is the difference formula of Tau Ceti's
 `AlgebraicGeometry.Scheme.IdealSheafData.eulerCharBelow_sub_tensor_sheaf` with
 `AlgebraicGeometry.Scheme.Modules.eulerCharBelow_tensor_of_finite_support`; here `M` need only be
-free along `Z`. (2) is linear algebra: the map from `Γ(X, L)` to the finite-dimensional
+free along `Z`. For `M` locally free of constant rank `r`, the case `n = 1` is §3.3's twist formula
+`deg E(D) = deg E + r deg D` for `E = M` and the effective Cartier divisor `D = Z` (`A` is `O(Z)`),
+once the degree is unfolded. (2) is linear algebra: the map from `Γ(X, L)` to the finite-dimensional
 `⊕_i L_(x_i)/u_i^(l_i)L_(x_i)` has a nonzero kernel. (3) The image `I` of `M ⊗ A⁻¹` in `M` gives
 `0 → I → M → M|_Z → 0`, and `H¹(I)` is a quotient of `H¹(M ⊗ A⁻¹) = 0` because `H²` of the kernel
-vanishes on a noetherian space of dimension at most one (§2.6). *Needs:* §§2.6 and 3.3; Tau Ceti
+vanishes on a noetherian space of dimension at most one (§2.6). For `M` finite locally free, `I` is
+`M ⊗ A⁻¹` and (3) is Tau Ceti's
+`AlgebraicGeometry.Scheme.IdealSheafData.surjective_tensorRestriction_of_subsingleton_cohomology_one`
+for the ideal of `Z`. *Needs:* §§2.6, 2.26 and 3.3; Tau Ceti
 `AlgebraicGeometry.Scheme.IdealSheafData.eulerCharBelow_sub_tensor_sheaf`,
 `AlgebraicGeometry.Scheme.Modules.eulerCharBelow_tensor_of_finite_support`.
 
@@ -7292,9 +7301,9 @@ vanishes on a noetherian space of dimension at most one (§2.6). *Needs:* §§2.
 - In (2) the quotients must be finite-dimensional: on `ℙ¹` with `L = O(1)`, one point `x`, `u = 0` and
   `l = 1`, the quotient is the local ring `O_(ℙ¹,x)`, of infinite dimension over `k`, and no nonzero
   section of `L` has zero germ at `x`; read as `0`, that dimension would make (2) false.
-- In (2) the inequality is needed: on `ℙ¹` with `L = O(1)`, one point `x`, `u` a uniformiser there and
-  `l = 2`, `h⁰(L) = 2` is not more than `dim O_(ℙ¹,x)/(u²) = 2`, and no nonzero linear form vanishes to
-  order 2 at a point.
+- In (2) the inequality is needed: on `ℙ¹` with `L = O(1)`, one rational point `x`, `u` a uniformiser
+  there and `l = 2`, `h⁰(L) = 2` is not more than `dim O_(ℙ¹,x)/(u²) = 2`, and no nonzero linear form
+  vanishes to order 2 at a point.
 
 ### Examples
 
