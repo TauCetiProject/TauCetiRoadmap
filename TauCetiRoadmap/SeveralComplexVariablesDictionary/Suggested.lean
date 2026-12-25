@@ -73,7 +73,8 @@ Not statable at the pins:
   independence of the geometric genus (README §4.6): the pins have complex spaces
   (`TauCeti.ComplexAnalyticSpace`), sheaf cohomology and higher direct images of abelian sheaves,
   but no singular locus of a complex space, hence no resolution of one (a proper holomorphic map
-  from a complex manifold that is biholomorphic off the singular locus).
+  from a complex manifold with Hausdorff underlying space that is biholomorphic off the singular
+  locus).
 
 The other definitions of the roadmap (Layer 2 and the rest of Layer 3) are README targets: they
 are not needed to state a headline theorem. The tube form and the isolated case of Milnor's

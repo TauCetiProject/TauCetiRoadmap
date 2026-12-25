@@ -1354,16 +1354,21 @@ right-equivalence `f = g ∘ Φ` of defining functions, which maps `V(f)` onto `
 
 A **normal surface singularity** is a germ `(V, x)` of a normal complex space of dimension `2`: its
 local ring is an integrally closed domain (Mathlib `IsIntegrallyClosed` with `IsDomain`), and then its
-singular point is isolated (PP16 Definition 2.19 and Theorem 2.20). A **resolution** of a
-representative `V` is a proper holomorphic map `π : Ṽ → V` from a complex manifold, biholomorphic over
-`V ∖ Sing V` and bijective on irreducible components (PP16 Definition 2.32); the resolutions used below
-are composites of blow-ups along closed complex submanifolds over the singular locus, the blow-up of
-a submanifold of a manifold being PP16 Definition 2.41 and that of a singular space the strict
-transform of Definition 2.38 (ComplexComparisonPartII §C0.8). For a resolution of a
-sufficiently small representative (for instance `V ∩ B_ε` in a Milnor ball, a Stein space), the
-**geometric genus** is `p_g = dim_ℂ (R¹π_* 𝒪_Ṽ)_x = dim_ℂ H¹(Ṽ, 𝒪_Ṽ)`, and the singularity is
-**rational** when `p_g = 0` (PP16 Definitions 3.31–3.32; KLMM26 §2.2.1). The following theorems are
-targets:
+singular point is isolated (PP16 Definition 2.19 and Theorem 2.20). A holomorphic map is **proper**
+when inverse images of compact sets are compact. The representatives `V` of a germ used below, open
+neighbourhoods of `x`, have Hausdorff and second countable underlying spaces; every germ has such
+representatives, for instance a neighbourhood of `x` isomorphic to a local model of
+ComplexComparisonPartII §C-1.1, a closed analytic subset of an open subset of some `ℂᴺ`. A
+**resolution** of such a `V` is a proper holomorphic map `π : Ṽ → V` from a complex manifold `Ṽ` whose
+underlying space is Hausdorff, biholomorphic over `V ∖ Sing V` and bijective on irreducible components
+(PP16 Definition 2.32, whose complex analytic sets are Hausdorff by PP16 §2.1;
+ComplexComparisonPartII §C0.8); the resolutions used below are composites of blow-ups along closed
+complex submanifolds over the singular locus, the blow-up of a submanifold of a manifold being PP16
+Definition 2.41 and that of a singular space the strict transform of Definition 2.38
+(ComplexComparisonPartII §C0.8). For a resolution of a sufficiently small representative (for
+instance `V ∩ B_ε` in a Milnor ball, a Stein space), the **geometric genus** is
+`p_g = dim_ℂ (R¹π_* 𝒪_Ṽ)_x = dim_ℂ H¹(Ṽ, 𝒪_Ṽ)`, and the singularity is **rational** when `p_g = 0`
+(PP16 Definitions 3.31–3.32; KLMM26 §2.2.1). The following theorems are targets:
 - **Finiteness.** `(R¹π_*𝒪_Ṽ)_x` is finite-dimensional: `R¹π_*𝒪_Ṽ` is coherent, by Grauert's direct image
   theorem (ComplexComparisonPartII §C1.10; SY25 Theorem 0.1, with its earlier proofs and Shen–Yu's
   route in the two paragraphs after it; GR84 Chapter 10), and supported at `x`, since `π` is
@@ -1372,20 +1377,23 @@ targets:
   analytic germs (ComplexComparisonPartII §C0.8; Hironaka's theorem for germs, PP16 Theorem 2.40 and
   the remark after Definition 2.41 that Hironaka's proof extends to complex analytic germs), so `p_g`
   is defined for every normal surface singularity.
-- **Factorization of modifications of surfaces.** Let `u : S → T` be a proper holomorphic map of
-  two-dimensional complex manifolds that is biholomorphic from the complement of a nowhere dense
-  analytic subset of `S` onto the complement of a nowhere dense analytic subset of `T` (a proper
-  modification), and whose exceptional locus, the set of points of `S` at which `u` is not locally
-  biholomorphic, is compact. Then `u` is the composite of finitely many blow-ups of points of
-  two-dimensional complex manifolds, none when `u` is biholomorphic (PP16 Proposition 3.12). Route:
+- **Factorization of modifications of surfaces.** Let `S` and `T` be two-dimensional complex manifolds
+  whose underlying spaces are Hausdorff, and let `u : S → T` be a proper holomorphic map that is
+  biholomorphic from the complement of a nowhere dense analytic subset of `S` onto the complement of a
+  nowhere dense analytic subset of `T` (a proper modification), and whose exceptional locus, the set
+  of points of `S` at which `u` is not locally biholomorphic, is compact. Then `u` is the composite of
+  finitely many blow-ups of points of two-dimensional complex manifolds with Hausdorff underlying
+  spaces, none when `u` is biholomorphic (PP16 Proposition 3.12, for the Hausdorff complex analytic
+  sets of PP16 §2.1). Route:
   the exceptional locus is the compact analytic subset where the Jacobian determinant of `u` vanishes,
   of dimension at most one, with finitely many irreducible components; when it is not empty, it
   contains a smooth rational curve `D` of self-intersection `−1`, and `u = ψ ∘ h` with `h` the blow-up
   of a point whose exceptional curve is `D` and `ψ` a proper modification of two-dimensional complex
-  manifolds (PP16 Proposition 3.12 (1)–(2)), whose exceptional locus is compact with one irreducible
-  component fewer; when it is
-  empty, `u` is a proper local biholomorphism that is injective on a dense open set, hence a
-  biholomorphism.
+  manifolds with Hausdorff underlying spaces (PP16 Proposition 3.12 (1)–(2)), whose exceptional locus
+  is compact with one irreducible component fewer; when it is
+  empty, `u` is a proper local biholomorphism whose fibres have exactly one point over a dense open
+  subset of `T`; as `S` and `T` are Hausdorff, the number of points of a fibre is locally constant on
+  `T`, so it is one everywhere and `u` is a biholomorphism.
 - **Independence.** `p_g` does not depend on the representative nor on the resolution, and equals
   `dim H¹(Ṽ, 𝒪_Ṽ)` for a conic representative, one cut out by a squared distance function such as
   `V ∩ B_ε` in a Milnor ball above (PP16 §3.4, after Definition 3.31, citing Wagreich).
@@ -1396,9 +1404,12 @@ targets:
   (ComplexComparisonPartII §C0.6) is a normal surface, whose singular points are isolated (PP16
   Theorem 2.20) and lie in the compact fibre over `x`, hence are finitely many; resolving their germs
   (ComplexComparisonPartII §C0.8) gives a complex manifold `Ṽ₃` with proper maps to `Ṽ₁` and `Ṽ₂`
-  that are biholomorphic over `V ∖ {x}`. These two maps are proper modifications whose exceptional loci
-  lie in the compact fibre of `Ṽ₃` over `x`, so each is a composite of finitely many blow-ups of points
-  (the factorization above), and the blow-up `b` of a point of a two-dimensional complex manifold has
+  that are biholomorphic over `V ∖ {x}`. The underlying space of `Ṽ₃` is Hausdorff: the normalization
+  is (PP16 Definition 2.22, a normalization being a complex analytic set of PP16 §2.1), and so are the
+  sources of the resolutions that replace disjoint neighbourhoods of its finitely many singular points.
+  The maps `Ṽ₃ → Ṽ₁` and `Ṽ₃ → Ṽ₂` are proper modifications whose exceptional loci lie in the compact
+  fibre of `Ṽ₃` over `x`, so each is a composite of finitely many blow-ups of points (the
+  factorization above), and the blow-up `b` of a point of a two-dimensional complex manifold has
   `b_*𝒪 = 𝒪` and `R¹b_*𝒪 = 0`, so composing with it does not change `R¹π_*𝒪`.
 
 **Checks.**
@@ -1413,6 +1424,14 @@ targets:
   the strict transform of `E₁`, of self-intersection `−1 − 1 = −2`, and the second exceptional curve,
   of self-intersection `−1`. Only the second is the exceptional curve of a point blow-up (PP16
   Proposition 3.11 gives `−1` for it), so the route of the factorization contracts it first.
+- The Hausdorff hypothesis on `S` in the factorization cannot be dropped. Glue two copies of `ℂ²` along
+  `ℂ² ∖ {0}` to a two-dimensional complex manifold `S` whose two origins have no disjoint
+  neighbourhoods, and let `u : S → ℂ²` be the identity on each copy. The inverse image of a compact set
+  is the union of its two copies, hence compact; `u` is biholomorphic from the complement of the two
+  origins onto `ℂ² ∖ {0}`; and `u` is locally biholomorphic at every point, so its exceptional locus is
+  empty. But `u` is two-to-one over `0`, so it is not biholomorphic, and it is no composite of one or
+  more blow-ups of points either: such a composite maps the exceptional curve of the blow-up with
+  source `S` to a point, so it is not locally biholomorphic there.
 - For an algebraic normal surface singularity, rationality in the sense of JetSchemesAndArcSpaces §7.4
   (`R^i g_* 𝒪 = 0` for `i > 0`) is `p_g = 0`: the `R^i` vanish for `i ≥ 2` because the fibres have
   dimension at most one, and `R¹` analytifies to the sheaf above (the exchange map of
@@ -1479,7 +1498,7 @@ complex tangent space and Levi form of a real hypersurface in a complex manifold
 of local analytic geometry that the routes of Layer 4 rest on, in the form those routes use: Thom
 stratifications of a holomorphic germ and the real curve selection lemma for sets semianalytic at a
 point (§4.3), and the factorization of proper modifications of two-dimensional complex manifolds with
-compact exceptional locus into blow-ups of points (§4.6).
+Hausdorff underlying spaces and compact exceptional locus into blow-ups of points (§4.6).
 
 What it leaves to other roadmaps:
 - holomorphic vector fields on complex manifolds and reduced complex spaces, with their Lie algebra
@@ -1596,13 +1615,14 @@ local-product form and their vertical fields, which form a closed Lie subalgebra
 §C0.1 (coherent modules; §§1.7, 4.6), §C0.5 (the exchange map for higher direct images; a Check of
 §4.6), §C0.6 (global irreducible components and the finite analytic normalization of reduced complex
 spaces; the independence of the geometric genus in §4.6), §C0.8 (every germ of a reduced complex
-space has a representative with a resolution, a composite of finitely many blow-ups along closed
-complex submanifolds over the singular locus; the existence of resolutions in §4.6), §C1.9 (the
-invertibility of that exchange map for proper morphisms, `properSchemeGagaPushforward`; the Check of
-§4.6), §C1.10 (Grauert's direct image theorem: for a proper holomorphic map of complex spaces with
-Hausdorff underlying spaces and a coherent module `F`, every `R^q f_* F` is coherent; the finiteness
-of the geometric genus in §4.6) and §C5.1 (the order-filtered sheaf of algebraic differential
-operators and its analytic comparison; the comparison in §1.1).
+space has a representative with a resolution whose source has Hausdorff underlying space, a composite
+of finitely many blow-ups along closed complex submanifolds over the singular locus; the existence of
+resolutions in §4.6), §C1.9 (the invertibility of that exchange map for proper morphisms,
+`properSchemeGagaPushforward`; the Check of §4.6), §C1.10 (Grauert's direct image theorem: for a
+proper holomorphic map of complex spaces with Hausdorff underlying spaces and a coherent module `F`,
+every `R^q f_* F` is coherent; the finiteness of the geometric genus in §4.6) and §C5.1 (the
+order-filtered sheaf of algebraic differential operators and its analytic comparison; the comparison
+in §1.1).
 
 ### From TauCetiRoadmap.ResolutionOfSingularitiesCharacteristicZero
 
