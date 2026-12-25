@@ -1,15 +1,15 @@
-<!--tauceti-status:v1 {"roadmap":"MassFormula","to_sha":"51781f97055ac92adb859626970950eefba37125","ts":"2026-12-13T05:56:37Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","state":"done"},{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"}],"readme_sha":"a1e5cdb36e3a8bb58199e40bed88367b950dfbf028b8286deb0fc3694f0b4838","roadmap":"MassFormula","to_sha":"51781f97055ac92adb859626970950eefba37125"}-->
+<!--tauceti-status:v1 {"roadmap":"MassFormula","to_sha":"42c232351753f8efa24db70069ad189c0c6b22a0","ts":"2026-12-24T19:58:16Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","state":"done"},{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"}],"readme_sha":"a1e5cdb36e3a8bb58199e40bed88367b950dfbf028b8286deb0fc3694f0b4838","roadmap":"MassFormula","to_sha":"42c232351753f8efa24db70069ad189c0c6b22a0"}-->
 # Status: MassFormula
 
-This file documents the status of the MassFormula roadmap up until `51781f9` (2026-12-13T05:56:37Z). There may have been subsequent updates.
+This file documents the status of the MassFormula roadmap up until `42c2323` (2026-12-24T19:58:16Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** The roadmap is complete. Both of Serre's mass formulas are proved for every nonarchimedean local field, along with the finiteness dichotomy, convergence, the orbit and tame counts, and every worked example the README uses as an acceptance test. The README records this itself and hands the count on to two consumer roadmaps.
+**At a glance.** The roadmap is complete. Both of Serre's mass formulas are proved for every nonarchimedean local field, along with the finiteness dichotomy, convergence, the orbit and tame counts, and every worked example the README uses as an acceptance test. The README records this itself. Recent work only fills in infrastructure, most recently the Newton iteration itself in Layer 1.
 
 ### Named results
 
@@ -21,13 +21,13 @@ https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ### Notable definitions and infrastructure
 
-- **Hensel's lemma with an estimate** — over any Henselian discrete valuation ring, a root lies within a computable distance of an approximate root ([`exists_isRoot_addVal_eval_eq`](https://taucetiproject.org/docs/TauCeti/RingTheory/DiscreteValuationRing/Hensel.html#Polynomial.exists_isRoot_addVal_eval_eq)). This is what makes root counts locally constant and the fibre count exact.
-- **The Haar scaling law over a local field** — μ(A·S) = q^{−k} μ(S) when det A is associated to ϖ^k ([`addHaar_image_mulVec`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LocalField/Haar/Character.html#MeasureTheory.Measure.addHaar_image_mulVec)). This is the non-archimedean change of variables behind every volume in the proof. Around it sit the [integer box](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Group/LocalFieldScaling.html#TauCeti.integerBox), on which Haar measure is normalized, and the volume of a [box of ideal powers](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Group/LocalFieldScaling.html#MeasureTheory.Measure.measure_univ_pi_image_maximalIdeal_pow).
+- **Hensel's lemma with an estimate, and Newton's method** — over any Henselian discrete valuation ring, a root lies within a computable distance of an approximate root ([`exists_isRoot_addVal_eval_eq`](https://taucetiproject.org/docs/TauCeti/RingTheory/DiscreteValuationRing/Hensel.html#Polynomial.exists_isRoot_addVal_eval_eq)). This is what makes root counts locally constant and the fibre count exact. The iteration y ↦ y − F(y)/F′(y) now [converges to that root](https://taucetiproject.org/docs/TauCeti/RingTheory/DiscreteValuationRing/Hensel.html#Polynomial.exists_isRoot_tendsto_addVal_sub_iterate_newtonStep), and the error order doubles at each step.
+- **The Haar scaling law over a local field** — μ(A·S) = q^{−k} μ(S) when det A is associated to ϖ^k ([`addHaar_image_mulVec`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LocalField/Haar/Character.html#MeasureTheory.Measure.addHaar_image_mulVec)). This is the non-archimedean change of variables behind every volume in the proof. Haar measure is normalized on the [integer box](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Group/LocalFieldScaling.html#TauCeti.integerBox).
 - **The Eisenstein region and the root count** — [`eisensteinSet`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LocalField/MassFormula/Eisenstein/Region.html#TauCeti.eisensteinSet), of volume q^{−n}(1 − q^{−1}), parametrizes σ_K(n). Almost everywhere on it the root counts [sum to n](https://taucetiproject.org/docs/TauCeti/NumberTheory/LocalField/MassFormula/RootCount.html#TauCeti.ae_tsum_rootCount_eq), and integrating that identity proves Theorem 1.
 
 ### Roadmap coverage
 
-All five layers are done. Layer 0 covers σ_K(n), the wild exponent and its invariance, and the box corollaries. Layer 1 covers quantitative Newton lifting and the local constancy of root counts. Layer 2 covers the lattice index and the scaling law. Layer 3 covers the region, almost-everywhere separability and measurability, the root-count identity, countability, the fibre count and the integral. Layer 4 covers Theorems 1 and 2, the dichotomy, convergence, the orbit count and the tame count. Every worked example is discharged. That includes both halves of the Galois case: a Galois member of σ_K(n) is alone in its isomorphism class and has [exactly n automorphisms](https://taucetiproject.org/docs/TauCeti/NumberTheory/LocalField/MassFormula/Orbit.html#TauCeti.natCard_algEquiv_of_normal).
+All five layers are done. Layer 0 covers σ_K(n), the wild exponent and its invariance, and the box corollaries. Layer 1 covers quantitative Newton lifting, with uniqueness, the convergent iteration itself, and the local constancy of root counts. Layer 2 covers the lattice index and the scaling law. Layer 3 covers the region, almost-everywhere separability and measurability, the root-count identity, countability, the fibre count and the integral. Layer 4 covers Theorems 1 and 2, the dichotomy, convergence, the orbit count and the tame count. Every worked example is discharged. That includes both halves of the Galois case: a Galois member of σ_K(n) is alone in its isomorphism class and has [exactly n automorphisms](https://taucetiproject.org/docs/TauCeti/NumberTheory/LocalField/MassFormula/Orbit.html#TauCeti.natCard_algEquiv_of_normal).
 
 ## The frontier
 
