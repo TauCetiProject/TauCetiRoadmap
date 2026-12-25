@@ -259,7 +259,7 @@ its developing pair up to the `PSL(2, ℂ)`-action.
 - *Euclidean instance.* For `(G, X) = (ℝ², ℝ²)` acting by translations, the torus `ℝ²/Λ` has
   developing map the identity of `ℝ²` and holonomy the inclusion of the lattice `Λ`.
 
-*Needs:* KleinianGroups §§0.1–0.2; GeometricTopology 1.1, 7.1; RiemannianGeometry R4 (item 3,
+*Needs:* KleinianGroups §§0.1–0.2; GeometricTopology §§1.1, 7.1; RiemannianGeometry R4 (item 3,
 local isometries from complete manifolds are coverings); Mathlib
 `IsCoveringMap`, `IsLocalHomeomorph`, `SimplyConnectedSpace`, `FundamentalGroup`, `ChartedSpace`,
 `HasGroupoid`; Tau Ceti `TauCeti.smulGroupoid`, `TauCeti.hasGroupoid_smulGroupoid_iff`,
@@ -335,7 +335,7 @@ two such structures with the same holonomy are isotopic. This is the form Layers
 - *Volume varies continuously.* The volume of the structure on the core is a continuous function
   of `ρ` near `ρ₀`, by the `C^∞` closeness.
 
-*Needs:* §1.1; GeometricTopology 1.1 (collars) and 1.5 (tubular neighbourhoods);
+*Needs:* §1.1; GeometricTopology §§1.1 (collars) and 1.5 (tubular neighbourhoods);
 SmoothBundlesConnections B1.4 (free proper quotients) and B5.2 (flat bundles and holonomy); Mathlib
 `ContinuousLinearEquiv.isOpen`.
 
@@ -374,7 +374,7 @@ longitude is `−1` for every lift (Calegari, *Real places and torus bundles*, �
 - *Longitude sign.* For the figure-eight knot, `I_λ = −2` at the complete structure, the value
   that Layer 7.5's Check uses.
 
-*Needs:* §§1.1–1.2; GeometricTopology 7.3 and 7.3.1; Mathlib `UpperHalfPlane`.
+*Needs:* §§1.1–1.2; GeometricTopology §§7.3 and 7.3.1; Mathlib `UpperHalfPlane`.
 
 ### 1.5 Completeness and rigidity at parabolic boundary holonomy
 
@@ -398,7 +398,7 @@ subgroup is conjugate to `ρ₀`.
 **Examples.** Euclidean tori with holonomy their lattices; the figure-eight complement with its holonomy into `PSL(2, ℤ[ω])` and cusp shape `−2√−3` in the standard basis; the
 Whitehead link complement with two cusps; incomplete structures on `T² × (0, ∞)`.
 
-**Dependencies.** KleinianGroups Layer 0; GeometricTopology 1.1, 1.5, 7.1, 7.3, 7.3.1; SmoothBundlesConnections
+**Dependencies.** KleinianGroups Layer 0; GeometricTopology §§1.1, 1.5, 7.1, 7.3, 7.3.1; SmoothBundlesConnections
 B1.4, B5.2; RiemannianGeometry R4; CharacteristicClasses C3.2, C3.5; TangentialBordism §8.4; Tau Ceti
 `TauCeti.smulGroupoid`. Layer 1 supplies Layers 3 and 4.
 
@@ -589,7 +589,7 @@ of an `SL(2, ℂ)` one.
   fixes `I_{ab⁻¹}` (even) and negates `I_a` (odd), so on the curve of Layer 7.2 it is
   `(r, x) ↦ (r, −x)` with `x = I_a`, and `Y` has the coordinates `(r, y)`, `y = x² − 2 = I_{a²}`.
 
-*Needs:* §§2.1–2.2; GeometricTopology 4.4 (knot groups, `H₁ = ℤ`) and 5.1.
+*Needs:* §§2.1–2.2; GeometricTopology §§4.4 (knot groups, `H₁ = ℤ`) and 5.1.
 
 ### 2.4 Peripheral restriction and Dehn filling
 
@@ -612,7 +612,7 @@ kills `α`; in particular it lies in `{I_α = 2}`.
 
 **Dependencies.** SurfaceGroupCharacterVarieties §§4.1, 7.2, 7.3 and Layer 0;
 SchurWeyl Layer 10 (§§10.6–10.10); IntegralHeckeAndGaloisDeterminants Layers 0.2, 0.5 and 1.2;
-GeometricTopology 4.4, 5.1, 5.2; Tau Ceti's van Kampen theorem. Layer 2 supplies Layers 3, 5, 6 and 7.
+GeometricTopology §§4.4, 5.1, 5.2; Tau Ceti's van Kampen theorem. Layer 2 supplies Layers 3, 5, 6 and 7.
 
 ## Layer 3: the canonical component
 
@@ -639,7 +639,7 @@ scheme `R(π₁ M̄)` is cut out of `SL₂^m` by `3p + 2k` equations and has dim
 - *Knot exteriors.* For a hyperbolic knot exterior the bound is `1`, and Layer 7.2's curves for
   the figure-eight knot and `J(4, ±2)` are one-dimensional.
 
-*Needs:* Layer 2; GeometricTopology 1.3 (handle decompositions) and 8.2 (irreducibility).
+*Needs:* Layer 2; GeometricTopology §§1.3 (handle decompositions) and 8.2 (irreducibility).
 
 ### 3.2 Local rigidity and the dimension of the canonical component
 
@@ -711,7 +711,7 @@ irreducible component of dimension one containing the character of the holonomy 
 
 **Examples.** The figure-eight and `J(4, 2n)` canonical curves (Layer 7); the Whitehead link.
 
-**Dependencies.** Layers 1–2; GeometricTopology 1.3, 7.3, 8.2; AlgebraicTopology 6.4;
+**Dependencies.** Layers 1–2; GeometricTopology §§1.3, 7.3, 8.2; AlgebraicTopology 6.4;
 SchemeAndStackFoundations §0.7. Layer 3 supplies Layers 4–7.
 
 ## Layer 4: hyperbolic Dehn surgery
@@ -819,7 +819,7 @@ hyperbolic (Thurston, Theorem 5.8.2). Route: §4.3 gives a neighbourhood `W` of 
   only outside unspecified finite sets, so this filling's hyperbolicity is a separate computation
   (Weeks), not a corollary.
 
-*Needs:* §§4.2–4.3; GeometricTopology 5.2, 7.2, 7.3.
+*Needs:* §§4.2–4.3; GeometricTopology §§5.2, 7.2, 7.3.
 
 ### 4.5 Volumes of fillings
 
@@ -865,7 +865,7 @@ metric on a possibly noncompact manifold.
   "Fillings approach from below".
 - *The Weeks manifold.* `0.9427… < 3.6638…`, the volume of the Whitehead link complement.
 
-*Needs:* §§1.3, 4.2–4.4; GeometricTopology 7.2–7.3 (simplicial volume, measure homology,
+*Needs:* §§1.3, 4.2–4.4; GeometricTopology §§7.2–7.3 (simplicial volume, measure homology,
 proportionality).
 
 ### 4.6 Peripheral trace functions are nonconstant
@@ -891,7 +891,7 @@ exactly two in `u` and is not constant.
 Prove that the morphism `(I_{μ_1}, …, I_{μ_k}) : X₀ → 𝔸^k` of §3.2 is open at `χ₀` in the
 classical topology: the image of every neighbourhood of `χ₀` in `X₀(ℂ)` contains a neighbourhood
 of its value `(±2, …, ±2)` (Thurston, *The Geometry and Topology of Three-Manifolds*, proof of
-Theorem 5.8.2; Boileau–Porti, Chapter II, Theorem 1.1, in the arXiv version). Route: on the
+Theorem 5.8.2). Route: on the
 branched cover of §4.1 the `u_i` are coordinates near the point over `χ₀`, and
 `I_{μ_i} = ±2 cosh(u_i / 2)` is a nonconstant holomorphic function of `u_i` alone, hence open by
 the one-variable open mapping theorem; so the composite of `(I_{μ_1}, …, I_{μ_k})` with the
@@ -903,7 +903,7 @@ neighbourhood of `(±2, …, ±2)`.
 **Examples.** The figure-eight knot (exceptional slopes, cusp shape, `Q`), the Whitehead link and the Weeks
 manifold.
 
-**Dependencies.** Layers 1–3; GeometricTopology 5.2, 7.2–7.4. Layer 4 supplies GeometricTopology 7.3 (the proof of the
+**Dependencies.** Layers 1–3; GeometricTopology §§5.2, 7.2–7.4. Layer 4 supplies GeometricTopology 7.3 (the proof of the
 stated theorem) and Layer 7.5 here.
 
 ## Layer 5: Culler–Shalen theory
@@ -982,7 +982,7 @@ Boyer–Zhang, Proposition 4.7).
   essential surfaces (Hatcher, *Notes on Basic 3-Manifold Topology*, Lemma 1.10), are fibres of
   `S¹ × D² → S¹`: the detected slope is a boundary slope but not a strict one.
 
-*Needs:* §5.2; GeometricTopology 8.1 (loop theorem, Dehn's lemma) and 8.3 (incompressible surfaces,
+*Needs:* §5.2; GeometricTopology §§8.1 (loop theorem, Dehn's lemma) and 8.3 (incompressible surfaces,
 normal position).
 
 ### 5.4 The Culler–Shalen seminorm
@@ -1022,7 +1022,7 @@ which every `f_γ` shares; linearity of `γ ↦ Z_x(f_γ)` on the cone of slopes
 tree of `SL₂(ℂ((t)))`.
 
 **Dependencies.** Layers 2–4; AlgebraicCurves Layers 0–3, 6; FreeGroupsAndLimitGroups Layer 4; ReductiveGroupsPartII
-RG2.2.4; GeometricTopology 5.2, 5.4, 8.1–8.4. Layer 5 supplies Layers 6, 7 and 9.
+RG2.2.4; GeometricTopology §§5.2, 5.4, 8.1–8.4. Layer 5 supplies Layers 6, 7 and 9.
 
 ## Layer 6: the A-polynomial
 
@@ -1119,8 +1119,7 @@ as the hypothesis `TauCeti.IsFiniteVolumeHyperbolic` on the complement.
   exterior is Seifert fibred (GraphManifolds §3.3), so it carries no
   hyperbolic structure and §7.5 does not apply to it, although §7.2 describes its curve.
 
-*Needs:* TanglesLongKnotsAndSatellites §§6.1–6.3; GeometricTopology
-4.4.8, 4.10.
+*Needs:* TanglesLongKnotsAndSatellites §§6.1–6.3; GeometricTopology §§4.4.8, 4.10.
 
 ### 7.4 The theorems of Macasieb, Petersen and van Luijk
 
@@ -1172,7 +1171,7 @@ Hoste–Shanahan presentation is Hoste–Shanahan's). For `J(4, 2n)` with `n ≠
 **Examples.** The trefoil, the figure-eight knot, `J(4, ±2)`, `J(4, 4)`.
 
 **Dependencies.** Layers 2–5; TanglesLongKnotsAndSatellites §§6.1–6.4; SurfaceGroupCharacterVarieties
-§§0.4, 0.7; GeometricTopology 4.4.8, 4.10;
+§§0.4, 0.7; GeometricTopology §§4.4.8, 4.10;
 AlgebraicCurves.
 
 ## Layer 8: the JSJ theorem and isotopy of homeomorphisms
@@ -1198,7 +1197,7 @@ uniqueness of the minimal family.
 - *Atoroidal pieces need not be hyperbolic without geometrization.* The theorem says atoroidal, not
   hyperbolic: the identification uses geometrization (GeometricTopology 8.6) and is not part of it.
 
-*Needs:* GeometricTopology 8.1–8.4, 11.2; Tau Ceti `TauCeti.JSJTheorem`, `TauCeti.IsJSJDecomposition`,
+*Needs:* GeometricTopology §§8.1–8.4, 11.2; Tau Ceti `TauCeti.JSJTheorem`, `TauCeti.IsJSJDecomposition`,
 `TauCeti.IsTorusDecomposition`, `TauCeti.IsAtoroidal`, `TauCeti.IsSeifertFibered`.
 
 ### 8.2 The relative JSJ theorem
@@ -1253,7 +1252,7 @@ gluings of `D² × T²` by diffeomorphisms of `T³` that are not given in linear
 - *Orientation.* The linear map of `diag(−1, 1, 1)` reverses orientation, so
   `π₀ Diff⁺(T³) = SL₃(ℤ)` has index two.
 
-*Needs:* GeometricTopology 1.7.2, 8.1, 8.3, 11.2; the CerfTheory roadmap (Cerf's theorem); Tau Ceti
+*Needs:* GeometricTopology §§1.7.2, 8.1, 8.3, 11.2; CerfTheory §5.3 (Cerf's theorem); Tau Ceti
 `TauCeti.Diffeotopy`, `TauCeti.IsAspherical`, `Matrix.smulVecHom`; Mathlib
 `Matrix.GeneralLinearGroup`.
 
@@ -1281,8 +1280,8 @@ The remaining tori in each copy of `M̄` are incompressible there, hence paralle
 cut off product collars `T² × [0, 1]`; the piece they leave is homeomorphic to the interior of
 `M̄`, is not Seifert fibred, and is therefore finite-volume hyperbolic.
 
-*Needs:* §§8.1–8.2; GeometricTopology 7.3 (finite-volume hyperbolic manifolds are atoroidal), 8.4
-(Seifert fibred spaces) and 8.6 (geometrization); Tau Ceti `TauCeti.GeometrizationConjecture`,
+*Needs:* §§8.1–8.2; GeometricTopology §§7.3 (finite-volume hyperbolic manifolds are atoroidal),
+8.4 (Seifert fibred spaces) and 8.6 (geometrization); Tau Ceti `TauCeti.GeometrizationConjecture`,
 `TauCeti.IsGeometricTorusDecomposition`, `TauCeti.IsFiniteVolumeHyperbolic`.
 
 ## Layer 9: the cyclic surgery theorem
@@ -1313,7 +1312,7 @@ a knot exterior that is not Seifert fibred is along the meridian or an integral 
   distance `1` from the meridian.
 
 *Needs:* §§5.3–5.4, 8.1–8.2 (JSJ), 8.4 (hyperbolicity of atoroidal pieces); DehnSurgeryIntersectionGraphs
-§4.3 (CGLS Theorem 2.0.1); GeometricTopology 5.2, 5.4, 7.3 (finite-volume
+§4.3 (CGLS Theorem 2.0.1); GeometricTopology §§5.2, 5.4, 7.3 (finite-volume
 hyperbolic manifolds are atoroidal), 8.4 (Seifert fibred spaces, Moser's
 fillings of torus knots, GeometricTopology 8.4 and GraphManifolds §3.3) and 8.6
 (geometrization); Tau Ceti `TauCeti.GeometrizationConjecture`,
@@ -1389,7 +1388,7 @@ The route.
 - *Small orders.* For `m ∈ {1, 2, 3, 4, 6}` every unit is `±1`, so all lens spaces of a given
   dimension and order are diffeomorphic (Milnor, §12, the example after *Some diffeomorphisms*).
 
-*Needs:* GeometricTopology 5.4.2 (the case `n = 2` of the cell structure), 11.2; MorseNovikov §4.1;
+*Needs:* GeometricTopology §§5.4.2 (the case `n = 2` of the cell structure), 11.2; MorseNovikov §4.1;
 Tau Ceti `TauCeti.LensSpace`, `TauCeti.LensSpace.mk`, `TauCeti.lensRotation`; Mathlib
 `IsPrimitiveRoot`, `CyclotomicField`, `Equiv.Perm`, `ZMod`.
 
@@ -1432,7 +1431,7 @@ tangent plane field of a fibration (§11.2).
   `|b| ≤ 1/(2g − 2)`, and the open cones over its two faces are the classes with `b ≠ 0`, exactly
   the fibred ones.
 
-*Needs:* GeometricTopology 5.4.1 (integral surface minimum), 8.1; AlgebraicTopology 6.4
+*Needs:* GeometricTopology §§5.4.1 (integral surface minimum), 8.1; AlgebraicTopology 6.4
 (Poincaré–Lefschetz duality); Mathlib `Seminorm`, `Polyhedron`-style finite intersections of
 half-spaces (`Set.iInter` of `{x | f x ≤ c}`).
 
@@ -1480,7 +1479,7 @@ of their class (GeometricTopology 10.2's bullet on leaves).
   by spheres is taut with `⟨e, [S²]⟩ = χ(S²) = 2`, which is why the inequality is stated only for
   surfaces with `χ(S) ≤ 0` and only on irreducible manifolds.
 
-*Needs:* §§11.1–11.2; GeometricTopology 8.1, 10.1–10.3; Tau Ceti `TauCeti.EulerClassBounded`,
+*Needs:* §§11.1–11.2; GeometricTopology §§8.1, 10.1–10.3; Tau Ceti `TauCeti.EulerClassBounded`,
 `TauCeti.ThurstonEulerClassInequality`, `TauCeti.Foliation.Taut`.
 
 ## Layer 12: plumbing in dimension `2n` and knot traces
@@ -1552,7 +1551,7 @@ see Browder, *Surgery on Simply-Connected Manifolds*, Chapter V. Prove:
 - *`E₈` in dimension `8`.* The `E₈` tree of tangent disc bundles of `S⁴` (Euler number `2`, all
   signs `−1`, so that `A_𝒫` is the `E₈` Cartan matrix) has `det = 1` and `n = 4 ≥ 3`, so its boundary is a homotopy `7`-sphere.
 
-*Needs:* GeometricTopology 1.1, 1.3, 1.5 (collars, corners, tubular neighbourhoods); CharacteristicClasses
+*Needs:* GeometricTopology §§1.1, 1.3, 1.5 (collars, corners, tubular neighbourhoods); CharacteristicClasses
 C2; SmoothBundlesConnections B2.1, B2.2; AlgebraicTopology §6.4; Mathlib `Matrix.det`,
 `SimpleGraph`; Tau Ceti `TauCeti.SerreGraph`.
 
@@ -1599,7 +1598,7 @@ manifold `M(Γ)` of GraphManifolds §5.2. For a Tau Ceti plumbing graph `P` the 
   flipping one sign gives `−4` (GraphManifolds §5.3's Check), so the sign
   of the plumbing identification is part of the construction.
 
-*Needs:* §12.1; GeometricTopology 1.3, 1.7; GraphManifolds §§5.1–5.6; FourManifolds
+*Needs:* §12.1; GeometricTopology §§1.3, 1.7; GraphManifolds §§5.1–5.6; FourManifolds
 §§1.4, 1.6; Tau Ceti `TauCeti.PlumbingGraph`, `TauCeti.PlumbingGraph.intersectionForm`,
 `TauCeti.e8Plumbing`, `TauCeti.PlumbingGraph.blowUpVertex`.
 
@@ -1629,12 +1628,12 @@ invariant.
 - *Trefoil.* `X_0(trefoil)` does not embed in `S⁴`, consistent with `g₄ = 1` (`s = 2` by the
   EquivariantKhovanovHomology roadmap's positive-knot formula).
 
-*Needs:* §12.2; FourManifolds §1.4; the EquivariantKhovanovHomology roadmap, its §§7.4–7.5 (slice-genus bound, positive knots); GeometricTopology 6.1, 6.3.
+*Needs:* §12.2; FourManifolds §1.4; EquivariantKhovanovHomology §§7.4–7.5 (slice-genus bound, positive knots); GeometricTopology §§6.1, 6.3.
 
 **Examples.** `D(TS²)` with boundary `ℝP³`, the `E₈` plumbings in dimensions `4` and `8`, `D(S², ±1)`, the `A_n` plumbings, the traces of the unknot, the trefoil and the Conway
 knot.
 
-**Dependencies.** GeometricTopology 1.1, 1.3, 1.5, 1.7, 6.1, 6.3; CharacteristicClasses C2; SmoothBundlesConnections B2.1,
+**Dependencies.** GeometricTopology §§1.1, 1.3, 1.5, 1.7, 6.1, 6.3; CharacteristicClasses C2; SmoothBundlesConnections B2.1,
 B2.2; AlgebraicTopology §6.4; the GraphManifolds roadmap; FourManifolds §§1.4, 1.6; the EquivariantKhovanovHomology
 roadmap.
 
@@ -1881,17 +1880,23 @@ surjective covering), for the completeness criterion of Layer 1.1.
 
 §1.4 (framed-link handlebodies and Kirby moves); §1.6 (the `E₈` plumbing).
 
-### From GraphManifolds §5.1 (Neumann plumbing graphs and the embedding of `TauCeti.PlumbingGraph`); §5.2 (the plumbed
+### From TauCetiRoadmap.GraphManifolds
+
+§5.1 (Neumann plumbing graphs and the embedding of `TauCeti.PlumbingGraph`); §5.2 (the plumbed
 manifold `M(Γ)`, Convention 9); §5.3 (the intersection matrix); §5.4 (star-shaped plumbings and
 Seifert manifolds); §5.6 (the moves); §3.2 (cable spaces, for Layers 8.2 and 9.1).
 
-### From DehnSurgeryIntersectionGraphs §4.3 (Culler–Gordon–Luecke–Shalen, Theorem 2.0.1: an essential torus compressing in two fillings
+### From TauCetiRoadmap.DehnSurgeryIntersectionGraphs
+
+§4.3 (Culler–Gordon–Luecke–Shalen, Theorem 2.0.1: an essential torus compressing in two fillings
 at distance at least two cobounds a cable space with the boundary), for §9.1. §6.2
 (`isEmpty_homeomorph_sphere_of_dehnFilling`, the Gordon–Luecke filling theorem for every
 solid-torus neighbourhood) and §6.5 (`not_simplyConnectedSpace_of_dehnFilling`, Property P) are
 named in *Scope and ownership* and the disposition table and not consumed here.
 
-### From EquivariantKhovanovHomology §7.4 (Rasmussen's invariant and its slice-genus bound); §7.5 (positive knots).
+### From TauCetiRoadmap.EquivariantKhovanovHomology
+
+§7.4 (Rasmussen's invariant and its slice-genus bound); §7.5 (positive knots).
 
 ### From SchurWeyl, Layer 10
 
@@ -1909,7 +1914,9 @@ restriction to `SL_n^g` is surjective on invariants); §10.9, item 3 (trace poly
 Cerf's theorem `π₀ Diff⁺(S³) = 0` and `Γ₄ = 0` (Tau Ceti `TauCeti.CerfTheorem`), for the comparison of
 isotopy classes of homeomorphisms and diffeomorphisms in Layer 8.3.
 
-### From TanglesLongKnotsAndSatellites §6.1 (the double twist knots `J(k, l)` as knots in `S³`, their two-bridge form with `p = |kl − 1|`
+### From TauCetiRoadmap.TanglesLongKnotsAndSatellites
+
+§6.1 (the double twist knots `J(k, l)` as knots in `S³`, their two-bridge form with `p = |kl − 1|`
 and the torus knots `J(±1, l)`), §6.2 (the identification of their groups with the Hoste–Shanahan
 presentations), §6.3 (the Alexander polynomial of `J(2m, 2n)` and fibredness), for §7.3; §6.4
 (Riley's normal form, Riley's criterion, the integrality of the Riley polynomial and its Chebyshev
