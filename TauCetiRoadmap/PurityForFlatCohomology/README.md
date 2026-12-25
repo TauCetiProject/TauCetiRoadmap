@@ -686,6 +686,17 @@ gerbe by an abelian sheaf `A`; §4.3 `classifyingAbelianGerbe` (the neutral `A`-
 neutralizations and `h2Classification` (band-preserving equivalence classes of `A`-gerbes are in
 bijection with `H²(A)`, the neutral class being `0`). Used in §7.3 for gerbes under a finite locally
 free group and in §7.10 for the `𝔾_m`-gerbe of a torsion class of `H²(X, 𝔾_m)`. Assumed as stated there.
+§4.20, the class in `H²(A)` of an `A`-banded gerbe on an arbitrary site with the orientation fixed there,
+is used in §7.16 for the class of a gerbe of local splittings.
+
+### From TauCetiRoadmap.HeightsRationalPointsAndObstructions
+
+§2.30 twisted modules of weight `w` on `𝔾_m`-banded gerbes on the small étale site of an arbitrary
+scheme: pullback along maps of gerbes; the tautological module on the gerbe of local splittings of an
+Azumaya algebra, locally free of weight one and of rank its degree; and, for a finite locally free
+module `E` of weight one and constant positive rank `r`, the descent of `End(E)` to an Azumaya algebra of degree
+`r` with a band-preserving equivalence from the gerbe to the gerbe of local splittings of that algebra,
+so that the two have the same class. Used in §7.16. Assumed as stated there.
 
 ### From TauCetiRoadmap.EtaleCohomologyFoundations
 
@@ -3052,6 +3063,8 @@ Tau Ceti `TauCeti.AlgebraicGeometry.LineBundleClass`, `TauCeti.IsLocalRing.punct
 `TauCeti.IsRegularLocalRing.hasProjectiveDimensionLE`, `TauCeti.isRegularRing_of_isRegularLocalRing`,
 `TauCeti.AlgebraicGeometry.Spec.presheaf_map_leTop_bijective_of_flat`,
 `TauCeti.AlgebraicGeometry.tilde_toOpen_bijective_of_two_le_depth`, `TauCeti.IsRegularLocalRing.depth_eq_ringKrullDim`.
+
+§7.16 also uses HeightsRationalPointsAndObstructions §2.30 and AlgebraicModuliForArithmeticGeometry §4.20.
 
 ## Layer 8: Purity for the Brauer group and for tori on regular schemes
 
