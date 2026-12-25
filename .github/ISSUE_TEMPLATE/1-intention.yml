@@ -1183,6 +1183,7 @@ body:
         - StirlingLahAndBellNumbers
         - StochasticApproximationAveraging
         - StochasticCalculus
+        - StochasticDifferentialEquationsWithJumps
         - StochasticOrders
         - StokesReciprocity
         - StringOrientation
