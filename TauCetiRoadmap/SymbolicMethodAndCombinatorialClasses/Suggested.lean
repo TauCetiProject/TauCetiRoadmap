@@ -61,7 +61,7 @@ or proof routes:
 - the exact-degree criterion `deg f = d ↔ P(1) ≠ 0` (2.3), from
   `eval_one_eq_factorial_mul_leadingCoeff` and `P = (1 - x)^{d-e} P_e` when `deg f = e < d`;
 - the comparison of `invVars` in one variable with `invX`, and the additivity and
-  multiplicativity of the values `ratFunc` and `frac` (2.4);
+  multiplicativity of the values of rational series in one and several variables (2.4);
 - the recurrence of the coefficients, the position of the last exceptional index and the
   minimality criterion by degrees of the closed form (2.6); the first nonzero value at nonnegative
   arguments, the symmetry criterion and the improper case (2.7);
@@ -351,21 +351,18 @@ theorem intDegree_invX {P Q : K[X]} (hP : P.coeff 0 ≠ 0) (hQ : Q.coeff 0 ≠ 0
       ).intDegree = -k := by
   sorry
 
-/-- 2.4 The value of a rational series as a rational function, read off from a chosen
-presentation `f · Q = P`; `ratFunc_eq` says that it does not depend on the choice. -/
-def Sequences.IsRational.ratFunc {f : K⟦X⟧} (hf : Sequences.IsRational f) : RatFunc K :=
-  algebraMap K[X] (RatFunc K) hf.choose / algebraMap K[X] (RatFunc K) hf.choose_spec.choose
-
-/-- 2.4 The value is the unique rational function with the same Laurent expansion at `0` as `f`. -/
+/-- 2.4 The value of a rational series: exactly one rational function has the same Laurent
+expansion at `0` as `f`. The statements below take that rational function as an argument `r`,
+with the hypothesis that its expansion is `f`. -/
 theorem Sequences.IsRational.coe_ratFunc {f : K⟦X⟧} (hf : Sequences.IsRational f) :
-    (hf.ratFunc : LaurentSeries K) = (f : LaurentSeries K) ∧
-      ∀ r : RatFunc K, (r : LaurentSeries K) = (f : LaurentSeries K) → r = hf.ratFunc := by
+    ∃! r : RatFunc K, (r : LaurentSeries K) = (f : LaurentSeries K) := by
   sorry
 
 /-- 2.4 Whenever `f · Q = P` with `Q ≠ 0`, the value of `f` is `P / Q`. -/
-theorem Sequences.IsRational.ratFunc_eq {f : K⟦X⟧} (hf : Sequences.IsRational f) {P Q : K[X]}
+theorem Sequences.IsRational.ratFunc_eq {f : K⟦X⟧} {r : RatFunc K}
+    (hr : (r : LaurentSeries K) = (f : LaurentSeries K)) {P Q : K[X]}
     (hQ : Q ≠ 0) (h : f * (Q : K⟦X⟧) = (P : K⟦X⟧)) :
-    hf.ratFunc = algebraMap K[X] (RatFunc K) P / algebraMap K[X] (RatFunc K) Q := by
+    r = algebraMap K[X] (RatFunc K) P / algebraMap K[X] (RatFunc K) Q := by
   sorry
 
 /-- 2.4 Exact quotients of rational series are rational (Stanley EC1, 4.2, the remark before
@@ -484,18 +481,13 @@ theorem invVars_one_sub_monomial (β : σ →₀ ℕ) :
         (1 - algebraMap (MvPolynomial σ K) _ (MvPolynomial.monomial β 1)) := by
   sorry
 
-/-- 2.4 the value `P / Q` of a rational series in several variables, read off from a chosen
-presentation `Q · F = P`; `frac_eq` says that it does not depend on the choice. -/
-def MvPowerSeries.IsRational.frac {F : _root_.MvPowerSeries σ K}
-    (hF : MvPowerSeries.IsRational F) : FractionRing (MvPolynomial σ K) :=
-  algebraMap (MvPolynomial σ K) _ hF.choose /
-    algebraMap (MvPolynomial σ K) _ hF.choose_spec.choose
-
-/-- 2.4 the value does not depend on the presentation. -/
+/-- 2.4 the value of a rational series in several variables: the quotient `P / Q` is the same for
+every presentation `Q · F = P` with `Q ≠ 0`. -/
 theorem MvPowerSeries.IsRational.frac_eq {F : _root_.MvPowerSeries σ K}
-    (hF : MvPowerSeries.IsRational F) {P Q : MvPolynomial σ K} (hQ : Q ≠ 0)
-    (h : (Q : _root_.MvPowerSeries σ K) * F = P) :
-    hF.frac = algebraMap _ _ P / algebraMap _ _ Q := by
+    {P Q P' Q' : MvPolynomial σ K} (hQ : Q ≠ 0) (hQ' : Q' ≠ 0)
+    (h : (Q : _root_.MvPowerSeries σ K) * F = P) (h' : (Q' : _root_.MvPowerSeries σ K) * F = P') :
+    algebraMap (MvPolynomial σ K) (FractionRing (MvPolynomial σ K)) P / algebraMap _ _ Q =
+      algebraMap _ _ P' / algebraMap _ _ Q' := by
   sorry
 
 end Multivariate
@@ -531,6 +523,9 @@ theorem aeval_shiftInt_sum_eval_mul_zpow {p : R[X]} {s : Finset Rˣ} {P : Rˣ �
     Polynomial.aeval (shiftInt R) p
       (fun n : ℤ => ∑ θ ∈ s, (P θ).eval (n : R) * ((θ ^ n : Rˣ) : R)) = 0 := by
   sorry
+
+#check @LinearRecurrence.isSolution_iff_aeval_charPoly_apply
+#check @LinearRecurrence.isSolution_eval_mul_pow
 
 end Shift
 
@@ -578,11 +573,14 @@ theorem negSeries_mul_reflect {R : Type*} [CommRing R] {Q P : R[X]} {f : ℤ →
   sorry
 
 /-- 2.7 Popoviciu's reciprocity (Stanley EC1, Proposition 4.2.3; Beck–Sanyal, Theorem 4.1.6):
-both series are rational, and `F̄ = -F(1/x)` as rational functions. -/
+both series are rational, and `F̄ = -F(1/x)` as rational functions: if the rational function `r`
+expands as `F` at `0`, then `-invX r` expands as `F̄`. -/
 theorem ratFunc_negSeries {K : Type*} [Field K] {Q : K[X]} (hQ : Q.coeff 0 ≠ 0) {f : ℤ → K}
     (hf : Polynomial.aeval (shiftInt K) (Q.reflect Q.natDegree) f = 0) :
-    ∃ (hF : Sequences.IsRational (PowerSeries.mk fun n : ℕ => f n))
-      (hF' : Sequences.IsRational (negSeries f)), hF'.ratFunc = -invX hF.ratFunc := by
+    Sequences.IsRational (PowerSeries.mk fun n : ℕ => f n) ∧ Sequences.IsRational (negSeries f) ∧
+      ∀ r : RatFunc K,
+        (r : LaurentSeries K) = ((PowerSeries.mk fun n : ℕ => f n : K⟦X⟧) : LaurentSeries K) →
+          ((-invX r : RatFunc K) : LaurentSeries K) = (negSeries f : LaurentSeries K) := by
   sorry
 
 /-- 2.7 The first nonzero value at negative arguments (Stanley EC1, Corollary 4.2.4 (ii), where the

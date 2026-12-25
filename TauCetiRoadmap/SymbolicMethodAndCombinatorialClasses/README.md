@@ -408,7 +408,7 @@ sum of the coefficients of `P` up to `x^d`, which is the coefficient of `x^d` in
   `intDegree` equal to `−k` for every `k ∈ ℤ`: the degree of `r(1/x)` is minus the order of `r`
   at `0`, not minus the degree of `r`.
 
-**The value of a rational series** (`Sequences.IsRational.ratFunc`). For `f ∈ K⟦x⟧` with
+**The value of a rational series.** For `f ∈ K⟦x⟧` with
 `Sequences.IsRational f` there is exactly one `r ∈ K(x)` with the same image as `f` in
 `LaurentSeries K` (`coe_ratFunc`); it is the value of `f`. Prove that it is `P/Q` whenever
 `f · Q = P` with `Q ≠ 0` (`ratFunc_eq`); that it is additive, multiplicative and injective on rational
@@ -431,7 +431,7 @@ polynomials is injective (`injective_aeval_inv_X`) and extends to a `K`-algebra 
 - for `σ = Unit` it corresponds to `invX` under the isomorphism of `FractionRing (MvPolynomial Unit K)`
   with `RatFunc K` induced by `MvPolynomial.uniqueAlgEquiv`.
 
-**The value of a rational series in several variables** (`MvPowerSeries.IsRational.frac`). For
+**The value of a rational series in several variables.** For
 `F` with `MvPowerSeries.IsRational F`, the quotient `P/Q` is the same for every presentation
 `Q · F = P` with `Q ≠ 0` (`frac_eq`), since `MvPolynomial σ K → MvPowerSeries σ K` is injective; it
 is the value of `F`. Prove that the value is additive and multiplicative, and that the value of a
@@ -1024,7 +1024,7 @@ the hypothesis on `A₀`.
 ### 4.4 Labelled cycles
 
 *Needs:* ExponentialFormulaAndLabelledStructures 1.1 (the `k`-block form); Mathlib
-`PowerSeries.logOf_eq`, `PowerSeries.coeff_log`, `PowerSeries.coeff_subst'`,
+`PowerSeries.logOf_eq`, `PowerSeries.coeff_log`, `coeff_subst'` of `PowerSeries`,
 `Equiv.Perm.card_of_cycleType_singleton`, `Equiv.Perm.isCycle_iff_exists_isCycleOn`,
 `Equiv.Perm.IsCycle.cycleType`, `Equiv.Perm.card_cycleType_eq_one`,
 `Equiv.Perm.sum_cycleType`; 4.3.
@@ -1044,7 +1044,7 @@ the hypothesis on `A₀`.
 Route for `egf_cyc`: sum the series of cycles of `k` components over `k ≥ 1`; finiteness in each
 size holds since only `k ≤ n` contributes in size `n`. By Mathlib's `PowerSeries.logOf_eq`,
 `−logOf (1 − A) = −(log).subst (−A)`, and `PowerSeries.coeff_log` with
-`PowerSeries.coeff_subst'` expands it as `∑_{k ≥ 1} A(x)^k/k`, a finite sum in each coefficient
+`coeff_subst'` of `PowerSeries` expands it as `∑_{k ≥ 1} A(x)^k/k`, a finite sum in each coefficient
 since `A` has constant coefficient `0`.
 
 Route for the `(k − 1)!` cyclic orders on the `k` blocks of a partition: for `k = 1` the
@@ -1547,7 +1547,7 @@ Nearby owners, not used by any route:
   infinite products `Nat.Partition.hasProd_genFun` (over a commutative semiring with a Hausdorff
   topology, in `PowerSeries.WithPiTopology`); used in 2.1, 3.3, 3.5, 4.4.
 - Logarithm by substitution: `PowerSeries.logOf_eq` (`logOf f = (log).subst (f − 1)`),
-  `PowerSeries.coeff_log`, `PowerSeries.coeff_subst'` (the coefficients of a substitution as a
+  `PowerSeries.coeff_log`, `coeff_subst'` of `PowerSeries` (the coefficients of a substitution as a
   finite sum); used in 4.4.
 - Young diagrams: `YoungDiagram.ofRowLens`; used in the Checks of 6.3.
 - Inversion: `IncidenceAlgebra.moebius_inversion_bot` (the forward implication with a bottom
