@@ -9762,7 +9762,7 @@ and boundary order explicit. Include the symmetry of the F move under
 interchanging the two sides of its cut, with the induced boundary-order
 and distinguished-edge identifications. Build the path groupoid and the 2-complex
 whose cells are the complete source relations: rotation, commuting
-disjoint moves, cut associativity, cylinder, the two triangle/braid
+disjoint moves, symmetry of the F-move, cut associativity, cylinder, the two triangle/braid
 relations and the Dehn-twist relation of Bakalov–Kirillov §4.7, together
 with the positive-genus relations of §4.22, equations (4.14)–(4.16).
 Verify every proposed relation is a closed path in the
