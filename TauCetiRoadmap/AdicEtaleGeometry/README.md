@@ -6180,12 +6180,14 @@ base, by the same argument). As `A[1/p]` is smooth, `V(H + J) ⊆ V(p)`, so `p` 
 `a` gives `p^h ∈ H(a) + pⁿV`. As `pV` lies in the Jacobson radical of the henselian pair and
 `n > h`, `p^h = η + pⁿv` with `η ∈ H(a)` makes `η = p^h(1 − p^(n−h)v)` a unit multiple of `p^h`,
 so `p^h ∈ H(a)`. The Elkik ideal of the family `f_1, …, f_q` in `V[X_1, …, X_m]` contains the image
-of `H` (its colon ideals can only grow under base change), so in `V[X]` the element `p^h` lies in
+of `H` (its colon ideals can only grow under base change; Tau Ceti
+`MvPolynomial.map_elkikJacobianIdeal_le`), so in `V[X]` the element `p^h` lies in
 that ideal plus `(X_i − a_i)`, and every `f_j` lies in `(X_i − a_i) + pⁿV[X]`. The approximate
 solutions over henselian pairs of A1.0.4 (*henselian-approximate-solutions*, with `t = p` and
 `I = V`) give `b ∈ V^m` with `J(b) = 0` and `b − a ∈ p^(n−h)V^m`; `X_i ↦ b_i` is the map sought.
 *Needs:* A1.0.4 (*henselian-approximate-solutions*, the Elkik ideal); Mathlib `HenselianRing`,
-`Algebra.FormallySmooth.iff_split_injection`, `Algebra.smoothLocus`, `Algebra.Smooth`.
+`Algebra.FormallySmooth.iff_split_injection`, `Algebra.smoothLocus`, `Algebra.Smooth`; Tau Ceti
+`MvPolynomial.elkikJacobianIdeal`, `MvPolynomial.map_elkikJacobianIdeal_le`.
 
 **Checks.**
 
