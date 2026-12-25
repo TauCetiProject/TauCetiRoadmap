@@ -9134,9 +9134,12 @@ give an étale map to affine space, Tau Ceti `TauCeti.AlgebraicGeometry.etale_co
 and `E` is the fibre over the origin of that blow-up, `ℙ^{m−1}_k`. The charts of `b⁻¹(V)` are étale
 over affine `m`-space, not affine spaces over the charts of `X`. For `m ≥ 2` the morphism `b` itself
 is not smooth: its fibre dimension is `m − 1` along `E` and `0` off `E`; for `m = 1`, `I` is
-invertible and `b` is an isomorphism. For `m = 2` the second statement is Tau Ceti's
-`AlgebraicGeometry.Scheme.Hom.smoothOfRelativeDimension_blowupToBase_comp_of_closedPoint` with
-`AlgebraicGeometry.Scheme.IdealSheafData.exists_blowupExceptionalIsoProjectiveLine_of_closedPoint`.
+invertible and `b` is an isomorphism. For `m = 2` the second statement follows from Tau Ceti's
+`AlgebraicGeometry.Scheme.Hom.smoothOfRelativeDimension_blowupToBase_comp_of_closedPoint` (which
+asks for smoothness of relative dimension 2 on the whole scheme) and
+`AlgebraicGeometry.Scheme.IdealSheafData.exists_blowupExceptionalIsoProjectiveLine_of_closedPoint`,
+applied to an open neighbourhood of `x` on which `X` is smooth over `k` of relative dimension 2,
+whose blow-up at `x` is its preimage in `X′` by the flat base change above.
 
 *Needs:* §§0.3, 0.8 and 4.11; StableReduction §4.1; Tau Ceti
 `AlgebraicGeometry.Scheme.IdealSheafData.isProjective_blowupToBase`,
@@ -9165,17 +9168,21 @@ Let `k` be a field, `X` a connected proper `k`-scheme, `L` an ample invertible s
 `s ∈ Γ(X, L)` a section that is a nonzerodivisor in every local ring of `X`. Prove:
 
 - (a) if `depth 𝒪_{X,x} ≥ 2` at every closed point `x` of `X`, the zero scheme `Z(s)` of `s` is
-  connected (Stacks, Varieties, Lemma 33.48.3 (0FD9), resting on the Enriques–Severi–Zariski
-  vanishing of Lemma 33.48.2 (0FD8));
-- (b) if `X` is projective, geometrically normal and geometrically connected over `k`, of dimension
-  at least 2, then `Z(s)` is geometrically connected.
+  connected (Stacks, Varieties, Lemma 33.48.3 (0FD9), resting on the vanishing for `n ≫ 0` of
+  `Γ(X, L^{⊗−n})` in Lemma 33.48.1 (0FD7) and of `H¹(X, L^{⊗−n})` in the Enriques–Severi–Zariski
+  Lemma 33.48.2 (0FD8), both of which use the finiteness of coherent cohomology on a proper
+  `k`-scheme, §2.6);
+- (b) if `X` is geometrically normal and geometrically connected over `k`, of dimension at least 2,
+  then `Z(s)` is geometrically connected.
 
-For (b), apply (a) over an algebraic closure `k̄`: `X_k̄` is normal and connected, hence integral,
-of dimension at least 2, so its local rings at closed points have dimension at least 2 and, by
-Serre's condition `(S_2)` (§4.13), depth at least 2; `L` stays ample, and `s` stays a nonzerodivisor
-in every local ring after the flat base change.
+For (b), apply (a) over an algebraic closure `k̄`: `X_k̄` is normal and connected, hence integral
+(§0.8), of dimension at least 2, so its local rings at closed points have dimension at least 2 and,
+by Serre's condition `(S_2)` (§4.13), depth at least 2; `L` stays ample (Tau Ceti
+`TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.pullback`, `X_k̄ → X` being affine), and `s`
+stays a nonzerodivisor in every local ring after the flat base change.
 
-*Needs:* §4.13; Tau Ceti `TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple`.
+*Needs:* §§0.8, 2.6 and 4.13; Tau Ceti `TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple`,
+`TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.pullback`.
 
 **Checks.**
 - Connectedness of `X` is needed: for `X = ℙ²_k ⊔ ℙ²_k`, `L = 𝒪(1)` on both copies and `s` a
