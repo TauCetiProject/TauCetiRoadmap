@@ -4,13 +4,14 @@ import Mathlib
 # SU2ModuleCategoriesAndFullCentreRealization: target signatures
 
 These are suggested forms, never an exhaustive checklist; README.md is
-definitive. Native finite vector-space categories and actual integral matrices
-are used below. The graph classification of §0.2 is stated on native integer matrices.
+definitive. Integer matrices are used below. The graph classification of §0.2
+is stated on native integer matrices.
 The categorical classification of §2.1 lacks the assembled semisimplified
 SL₂ tilting category with its coherent module actions. The realization of
 §3.3 and bijection of §3.4 additionally lack the full-centre algebra functor
-and its coefficient/transport interfaces. These targets remain in README.md;
-the graph theorem does not implement them.
+and its coefficient/transport interfaces; the general targets of §§3.5–3.6
+lack those same algebra and coefficient interfaces. These targets remain in
+README.md; the graph theorem does not implement them.
 -/
 
 namespace TauCetiRoadmap.SU2ModuleCategoriesAndFullCentreRealization

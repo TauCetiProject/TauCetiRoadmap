@@ -72,7 +72,7 @@ graph isomorphism. Compute nonnegativity for 0 ≤ a ≤ h−2 and
 N_(h−1) = 0 on every family, with explicit chain formulas and
 branching recurrences.
 
-*Needs:* SU2ModularInvariantClassification §0.1 for the label and
+*Needs:* TauCetiRoadmap.SU2ModularInvariantClassification §0.1 for the label and
 height conventions; Mathlib `Fin`, `Fintype`, `Matrix`, polynomials,
 finite sums, finite undirected graph paths and natural-number
 arithmetic.
@@ -112,7 +112,7 @@ tadpole T_r with h = 2r+1. State it using `fused`, `chainAdjacency` and
 `tadpoleAdjacency` as `fusionGraph_classification` in Suggested.lean.
 
 *Needs:* §0.1; GraphSpectra §3.2; LineSystemsAndSwitching §§2.2, 2.4;
-SU2ModularInvariantClassification §3.4; Mathlib real symmetric matrices,
+TauCetiRoadmap.SU2ModularInvariantClassification §3.4; Mathlib real symmetric matrices,
 finite-dimensional spectral theory and elementary trigonometry.
 
 Source: [O] §6.2 records the A–D–E–T based-module list; [EO]
@@ -257,7 +257,7 @@ does not. Prove regular-bimodule simplicity and separability, giving
 a bimodule splitting of multiplication.
 
 *Needs:* §§0.1, 0.3, 2.1; FiniteTensorAndExactModuleCategories §§3.1–3.2;
-TensorMoritaAndCentres §§0.1–0.2, 2.2.
+TensorMoritaAndCentres §§0.1–0.2.
 
 Source: [O] Theorem 6 and the internal-End table in its proof.
 The general reconstruction is consumed; the displayed objects and
@@ -293,8 +293,9 @@ this to existence of V_0 ⊕ V_(h−2) as the D algebra. Prove the
 rank-one tadpole obstruction directly at level 1 and identify how
 twisting the associator changes it. Preserve the standard fixed model.
 Compute whether the D and E7 internal-End multiplications commute
-with the braiding; retain their noncommutative algebra structures,
-rather than replacing type-II examples by commutative extensions.
+with the braiding. For D_r with r odd and for E7, retain their
+noncommutative algebra structures rather than replacing these type-II
+examples by commutative extensions.
 
 *Needs:* §§1.4, 2.2; QuantumGroupsAtRootsOfUnity §§2.2–2.3;
 Mathlib group cohomology and braided algebra objects.
@@ -326,7 +327,7 @@ and inverse-twist convention to the numerical CIZ labels a+1.
 
 *Needs:* §§2.2–2.3, 3.5; TensorMoritaAndCentres §1.3;
 FullCentresAndModularInvariants §§2.1–2.2;
-SU2ModularInvariantClassification §4.1.
+TauCetiRoadmap.SU2ModularInvariantClassification §4.1.
 
 Source: the general theorem is stated in §3.5, from [FRS1] §5.4,
 Proposition 5.7 and (5.64)–(5.65), with Theorem 5.1; [FFRS]
@@ -354,7 +355,7 @@ A–D–E exponent multisets, including repeated D exponents, from
 SU2ModularInvariantClassification §3.4; the tadpole calculation is §0.2.
 
 *Needs:* §§0.2, 0.3, 2.1, 2.3, 3.1, 3.6;
-SU2ModularInvariantClassification §§0.1–0.2, 3.4;
+TauCetiRoadmap.SU2ModularInvariantClassification §§0.1–0.2, 3.4;
 QuantumGroupModularData §4.3 for normalized sine orthogonality.
 
 Source: [FRS1] §5.7, Theorem 5.18, and §5.8, Theorem 5.20(iv),
@@ -377,7 +378,7 @@ E7 compute its D10 type-I parent at height 18 via α⁺ and α⁻,
 with actual centre maps and algebra inclusions, not just a matrix.
 
 *Needs:* §§2.4, 3.1–3.2; FullCentresAndModularInvariants §§0.2, 1.1;
-SU2ModularInvariantClassification §§3.1–3.4.
+TauCetiRoadmap.SU2ModularInvariantClassification §§3.1–3.4.
 
 **Check.** E7's internal-End algebra at height 18 has support {0,8,16}.
 Its CIZ matrix has a negative quadratic value; a Gram-matrix-only
@@ -417,6 +418,13 @@ Use its normalized-special symmetric Frobenius structure and its finite
 semisimple right-module category C_A. These are general full-centre
 comparison targets belonging to Layer 2 of FullCentresAndModularInvariants;
 this section states the coefficient theorem consumed by §3.1.
+
+Let p_loc(U,V) be the projector of [FRS1] (5.34) on
+Hom(A ⊗ U,V), let Hom_loc(A ⊗ U,V) be its fixed-point subspace, and set
+Z_FRS(i,j) = dimℂ Hom_loc(A ⊗ U_j,U_i∨), as in [FRS1] Lemma 5.6 and
+(5.59). Thus Z_FRS and the local-coupling spaces below are defined by
+this algebraic projector; constructing the ribbon-graph invariant is
+not a prerequisite.
 
 Fix the doubled central equivalence E with positive first factor and
 inverse-braided second factor, and write
@@ -471,7 +479,8 @@ map through the full-centre algebra comparison, not just its dimensions.
 
 *Needs:* FullCentresAndModularInvariants §§0.2, 1.2, 2.1–2.2;
 TensorMoritaAndCentres §§0.1–0.3, 1.3;
-FiniteTensorAndExactModuleCategories §§1.1–1.2, 3.1–3.2.
+FiniteTensorAndExactModuleCategories §§1.1–1.2, 3.1–3.2;
+PivotalSpherical §§3.1, 3.4; BraidedFusionAndModularData §2.1.
 
 **Check.** For the unit algebra in the pointed modular category on ℤ/3,
 K_𝟙 is charge conjugation while M_𝟙 is the identity. This detects an
@@ -568,7 +577,7 @@ quantum pivotal/self-duality comparison.
 
 §§0.1–0.3 supply relative tensors, module/bimodule functors and
 source-composition Eilenberg–Watts; §1.3 supplies braided induction;
-§2.2 supplies Morita witnesses.
+§0.2 supplies the algebra Morita witnesses used in §2.2 here.
 
 ### From FullCentresAndModularInvariants
 
@@ -583,6 +592,18 @@ trace-nondegenerate algebra hypotheses for the SU(2) specialization.
 
 §4.3 supplies the normalized sine orthogonality used by the spectral
 multiplicity count of §3.2.
+
+### From PivotalSpherical
+
+§§3.1 and 3.4 supply dual bases and the nondegenerate composition
+pairings used in the coefficient comparison of §3.5. Sections 3.1–3.4
+supply the pivotal and trace interfaces used in §3.6.
+
+### From BraidedFusionAndModularData
+
+§1.1 supplies the fusion matrices and §2.1 supplies the normalized
+S-matrix identities used in §§3.5–3.6; §2.2 supplies their fusion
+diagonalization for §3.6.
 
 ### From SU2ModularInvariantClassification
 
@@ -599,9 +620,11 @@ reduces the integral matrix problem and treats loops and tadpoles.
 
 ### From FiniteTensorAndExactModuleCategories
 
-Sections 3.1–3.2 supply the internal-End algebra and reconstruction
-with their two hypotheses. Section 2.2 here verifies those hypotheses
-and computes the SU(2) internal-End support and algebra properties.
+Sections 1.1–1.2 supply module functors and right modules over an
+algebra object. Sections 3.1–3.2 supply the internal-End algebra and
+reconstruction with their two hypotheses. Section 2.2 here verifies
+those hypotheses and computes the SU(2) internal-End support and
+algebra properties.
 
 ## References
 
