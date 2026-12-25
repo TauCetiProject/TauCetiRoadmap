@@ -31,10 +31,11 @@ twisted-norm inequality is the `H¹` counterpart, proved in algebraic form.
 The roadmap builds on Tau Ceti's strongly continuous semigroups (generator, growth bounds,
 restriction to invariant subspaces) and Mathlib's unbounded operators, and on
 MarkovDiffusionOperators for the essential self-adjointness of the Gibbs generator. It continues
-MarkovProcesses, whose convergence theorems for kinetic processes are in total variation and
-Wasserstein distance. Layer 1 builds the auxiliary operator; Layer 2 proves the abstract decay
-theorem; Layer 3 proves Villani's twisted-norm inequality; Layer 4 verifies the hypotheses for the
-Langevin dynamics; Layer 5 shows that the rate must vanish as the friction tends to `0` or `∞`.
+MarkovProcesses, whose convergence theorems for switched flows and velocity-jump piecewise
+deterministic processes are in total variation and Wasserstein distance. Layer 1 builds the
+auxiliary operator; Layer 2 proves the abstract decay theorem; Layer 3 proves Villani's
+twisted-norm inequality; Layer 4 verifies the hypotheses for the Langevin dynamics; Layer 5
+shows that the rate must vanish as the friction tends to `0` or `∞`.
 
 ## Conventions
 
@@ -483,12 +484,14 @@ binder of §§4.4 and 5.1. Its proof (hypoelliptic estimates, or the perturbatio
 Conrad and Grothaus) could be a roadmap of its own. The semigroup on `H¹` needed for Villani's
 decay statement (§3.2) is likewise a hypothesis of that remark and is not verified.
 
-**Neighbours.** MarkovProcesses proves the long-time behaviour of kinetic processes and PDMPs by
-coupling and Harris-type arguments: its Layer 9 (stationary laws, §§9.1–9.2) and Layer 12
-(Doeblin's and Harris's theorems §12.1, exponential ergodicity of switched flows, Wasserstein
-contraction, the bouncy particle sampler and the zig-zag process, §§12.2–12.6). Those results give
-convergence in total variation and in Wasserstein distance; this roadmap gives convergence in `L²`
-and uses none of them. MarkovProcesses plans the present topic in its "Roadmap for a roadmap":
+**Neighbours.** MarkovProcesses treats the long-time behaviour of switched flows and of
+velocity-jump PDMPs: its Layer 9 (stationary laws of martingale problems, §§9.1–9.2) and, by
+coupling and Harris-type arguments, its Layer 12 (Doeblin's and Harris's theorems §12.1,
+exponential ergodicity of switched flows, Wasserstein contraction, the bouncy particle sampler and
+the zig-zag process, §§12.2–12.6). Those results give convergence in total variation and in
+Wasserstein distance, and none concerns the Langevin diffusion; this roadmap gives convergence in
+`L²` and uses none of them. MarkovProcesses plans the present topic in its "Roadmap for a
+roadmap", which now points to this roadmap for the `L²` part:
 
 > The functional-analytic study of kinetic processes and of samplers built on PDMPs (randomized
 > Hamiltonian Monte Carlo, the zig-zag process, the bouncy particle sampler) would be another
@@ -500,6 +503,10 @@ and uses none of them. MarkovProcesses plans the present topic in its "Roadmap f
 This roadmap is the `L²` part of that plan; it needs no section of MarkovProcesses. The Gibbs
 measure and the essential self-adjointness of `Δ − ∇Φ·∇` are owned by MarkovDiffusionOperators
 (§9.1); `gibbsMeasure` is copied from it verbatim.
+
+LangevinAndHamiltonianMonteCarlo builds the discrete-time kernels of Langevin and Hamiltonian
+samplers and lists underdamped (kinetic) Langevin dynamics as out of scope. This roadmap treats
+that dynamics in continuous time, in `L²` (Layers 4 and 5), and says nothing about samplers.
 
 **Not treated here.** Entropic hypocoercivity ([V, Theorem 28]), Villani's iterated-commutator
 theorem ([V, Theorem 24]), the regularization from `L²` into `H¹`, convergence in relative entropy
@@ -584,8 +591,9 @@ on Hilbert spaces; [DMS] and [V] are math.AP.
 ### From TauCetiRoadmap.MarkovDiffusionOperators
 
 - §9.1, Gibbs item: for `V` smooth with `e^{−V}` integrable, `Δ − ∇V·∇` on compactly supported
-  smooth functions is essentially self-adjoint in `L²(μ_V)` (§4.2). Its definition `gibbsMeasure`
-  is copied verbatim (Layer 4).
+  smooth functions is essentially self-adjoint in `L²(μ_V)` (§4.2). This is a statement of its
+  README; its `Suggested.lean` has no declaration for it. Its definition `gibbsMeasure` is copied
+  verbatim (Layer 4).
 
 ## References
 
