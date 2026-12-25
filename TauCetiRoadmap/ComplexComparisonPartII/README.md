@@ -885,16 +885,27 @@ SchemeAndStackFoundations §§1.10–1.11 and §2.2.
 
 Let `V` be a reduced complex analytic space of §C-1.1 whose underlying space is Hausdorff and second
 countable, with the singular locus `Sing V`, the regular locus `V ∖ Sing V` and the global irreducible
-components of §C0.6. A *resolution* of `V` is a proper holomorphic map `π : Ṽ → V` from a complex
-manifold `Ṽ` that restricts to a biholomorphism from `Ṽ ∖ π⁻¹(Sing V)` onto `V ∖ Sing V` and induces a
+components of §C0.6. A *resolution* of `V` is a holomorphic map `π : Ṽ → V` from a complex manifold
+`Ṽ` whose underlying space is Hausdorff, proper in that inverse images of compact sets are compact (for
+a Hausdorff source and target these are the proper analytic morphisms of §C-1.1), that restricts to a
+biholomorphism from `Ṽ ∖ π⁻¹(Sing V)` onto `V ∖ Sing V` and induces a
 bijection from the irreducible components of `Ṽ`, which are its connected components, onto those of `V`
 (Popescu-Pampu, *Complex singularities and contact topology*, Winter Braids Lect. Notes 3 (2016),
-Exp. III, Definition 2.32). For a closed complex submanifold `C` of `V` that contains no irreducible
-component of `V`, the *blow-up* of `V` along `C` is, over an open set where `V` is a closed analytic
-subset of an open `Ω ⊆ ℂᴺ` in which `C` is a closed submanifold, the closure of the preimage of `V ∖ C`
-in the blow-up of `Ω` along `C`: the strict transform of `V` (Popescu-Pampu, Definitions 2.38 and
-2.41). Prove that these local models do not depend on the embedding and glue to a reduced complex space
-with a proper holomorphic map to `V`, biholomorphic over `V ∖ C`.
+Exp. III, Definition 2.32). Construct the *blow-up* of a complex manifold `M` whose underlying space is
+Hausdorff along a closed complex submanifold `C` of positive codimension: near a point of `C`, in
+holomorphic coordinates on a neighbourhood `U′ × U″ ⊆ ℂˢ × ℂᵐ`, `s ≥ 1`, in which `C` is `{0} × U″`
+(ComplexKahlerGeometry §1.2), it is `b⁻¹(U′) × U″` with the map `b × id`, where `b : E → ℂˢ` is the
+incidence blowup of `0 ∈ ℂˢ` of ComplexKahlerGeometry §7.4. Prove that a holomorphic change of such
+coordinates lifts to a biholomorphism between these charts, so that they glue, with `M ∖ C`, to a
+complex manifold whose underlying space is Hausdorff, with a proper holomorphic map to `M` that is
+biholomorphic over `M ∖ C` and under which the preimage of `C` is a smooth hypersurface (Demailly,
+VII.12.1–12.3, pp. 354–356; Popescu-Pampu, Definition 2.41). For a closed complex submanifold `C` of
+`V` that contains no irreducible component of `V`, the *blow-up* of `V` along `C` is, over an open set
+where `V` is a closed analytic subset of an open `Ω ⊆ ℂᴺ` in which `C` is a closed submanifold, the
+closure of the preimage of `V ∖ C` in the blow-up of `Ω` along `C`: the strict transform of `V`
+(Popescu-Pampu, Definitions 2.38 and 2.41). Prove that these local models do not depend on the
+embedding and glue to a reduced complex space whose underlying space is Hausdorff, with a proper
+holomorphic map to `V`, biholomorphic over `V ∖ C`.
 
 Prove: every germ `(V, x)` of a reduced complex analytic space has a representative, an open
 neighbourhood `V` of `x`, with a resolution `π : Ṽ → V` that is the composite of finitely many blow-ups
@@ -923,6 +934,7 @@ in each component (§C0.6).
 *Needs:* §C-1.1 (`ComplexAnalyticSpace`, reduced spaces and local models); §C-1.2 (completed stalks);
 §C0.2 (coherent analytic ideals and closed subspaces); §C0.6 (`analyticSetGeometry`: singular and
 regular loci, global irreducible components); ComplexKahlerGeometry §1.2 (holomorphic submanifolds);
+ComplexKahlerGeometry §7.4 (the incidence blowup of `0 ∈ ℂˢ`);
 ResolutionOfSingularitiesCharacteristicZero §7.5 (strong resolution of quasi-excellent schemes).
 
 **Checks.**
@@ -938,6 +950,13 @@ ResolutionOfSingularitiesCharacteristicZero §7.5 (strong resolution of quasi-ex
 - The blow-up of a point of `ℂ²` is proper and an isomorphism off the point, but it is not a
   resolution of `ℂ²`: a resolution is biholomorphic over the whole regular locus, so its centres lie
   over the singular locus.
+- The source of a resolution must be Hausdorff: over the node `xy = 0`, map the line with doubled
+  origin onto the axis `y = 0` by `t ↦ (t, 0)` on each copy, and a further line onto the axis `x = 0` by
+  `t ↦ (0, t)`. This map `π` has compact inverse images of compact sets, is biholomorphic over the regular
+  locus and is bijective on irreducible components, but for every polydisc `B` about the origin,
+  Mayer–Vietoris over the two copies of the disc `D = B ∩ {y = 0}` gives `H¹(π⁻¹(B), O) ≅ O(D*)/O(D)`
+  for the punctured disc `D*`, in which the classes of `t⁻ⁿ`, `n ≥ 1`, are independent; for the
+  resolution of the node above this group is zero.
 
 ### Examples
 
@@ -1577,8 +1596,10 @@ and the closed points as the complex points, by Mathlib `AlgebraicGeometry.point
 
 ### C1.10 Grauert's direct image theorem
 
-Let `f : X → Y` be a proper holomorphic map of complex analytic spaces of §C-1.1 whose underlying
-spaces are Hausdorff (nilpotents allowed), and let `F` be a coherent analytic module on `X` (§C0.1).
+Let `f : X → Y` be a holomorphic map of complex analytic spaces of §C-1.1 whose underlying spaces are
+Hausdorff (nilpotents allowed), proper in that inverse images of compact sets are compact (for Hausdorff
+`X` and `Y` these are the proper analytic morphisms of §C-1.1), and let `F` be a coherent analytic
+module on `X` (§C0.1).
 Prove that for every `q ≥ 0` the higher direct image `R^q f_* F`, the sheaf associated with
 `W ↦ H^q(f⁻¹(W), F)` (SchemeAndStackFoundations §2.1 `Sheaf.higherDirectImage`, for the morphism of
 ringed spaces underlying `f`), is a coherent analytic module on `Y` (Grauert 1960; Shen–Yu, *Grauert's
@@ -6051,6 +6072,10 @@ an instance of the named targets, not a separate theorem.
 - **MappingClassGroupsAndCanonicalRepresentations §§4.5, 5.4, 5.6, 5.7, 5.9 and 6.3** use C6.7's
   direct images of local systems of `A`-modules along the punctured universal curve, their fibre
   and group-cohomology descriptions and the projection formula.
+- **SeveralComplexVariablesDictionary §§2.1, 2.2 and 2.6** use C-1.6's holomorphic vector fields and
+  holomorphic submersions of complex spaces, and its **§4.6** uses C0.8's resolution of complex
+  analytic germs and C1.10's direct image theorem for the geometric genus of a normal surface
+  singularity; it also uses §§C-1.1, C-1.3, C0.1, C0.5, C0.6, C1.9 and C5.1.
 
 ## Existing formalizations outside Tau Ceti
 
@@ -6557,6 +6582,9 @@ as explained in C5.1); the two names denote the same target.
   homogeneous element of positive degree as the spectrum of the degree-zero part of the localization.
 - Group cohomology (C6.7): `groupCohomologyIso`, the group cohomology of a representation as the
   cohomology of `Hom` from any projective resolution of the trivial representation into it.
+- Vector fields and submersions (C-1.6): `VectorField.mlieBracket` (the Lie bracket of vector fields
+  on a manifold), `Manifold.IsSubmersion` (a map that is the projection `(u, v) ↦ u` in charts about
+  every point) and `ContinuousMap.compactOpen` (the compact-open topology on continuous maps).
 
 ### From Tau Ceti (pinned)
 
@@ -6723,6 +6751,8 @@ as explained in C5.1); the two names denote the same target.
   boundaryless model on a finite-dimensional space and `IsManifold I 1 X`) and
   `TauCeti.RiemannSurface.divisorSheafZeroIso` (`𝒪_0` is `holomorphicStructureSheafModules`, for
   `X : Type`).
+  C-1.6 uses `TauCeti.holomorphicStructureSheaf` for the derivations of the structure sheaf of a
+  complex manifold.
 - The inverse function theorems used by C-1.1, C-1.4 and C1.9: `AnalyticAt.exists_openPartialHomeomorph`
   in `TauCeti.Analysis.Analytic.Inverse` (over a nontrivially normed field, with complete source
   space: a map analytic at `a` whose derivative at `a` is a continuous linear equivalence agrees
@@ -6806,6 +6836,10 @@ as explained in C5.1); the two names denote the same target.
   holds across it), consumed by C7.5; §7.2's Fubini–Study metrics, consumed by C5.4f (d). §3.5a's extension is also
   used in C7.6 and C7.8. §4.2a's curvature of holomorphic sub-bundles and quotient bundles (the second fundamental
   form and the curvature of a sub-bundle) is consumed by C7.6, and K2's fine resolutions by C7.17.
+- **ComplexKahlerGeometry §1.2 and §7.4.** §1.2's holomorphic implicit maps and holomorphic
+  submanifolds give C-1.6's comparison of holomorphic submersions and C0.8's coordinates along a
+  submanifold; §7.4's incidence blowup of the origin of a complex vector space is the local model of
+  C0.8's blow-up of a complex manifold along a closed submanifold.
 - **RealAnalyticGeometry R3.1–R3.2.** R3.1 supplies weighted existence on complete
   Kähler manifolds, graph-domain density and regularity, Stein criteria and approximation.
   R3.2 supplies native coherence and its finite-presentation identification, manifold
@@ -6944,6 +6978,8 @@ as explained in C5.1); the two names denote the same target.
   `bigLineBundle` are used in C5.4f (d), and §9.10's `algebraicMultiplierIdeal` in C5.4h.
 - **ResolutionOfSingularitiesCharacteristicZero.** Layers 1–6 supply algebraic resolution and
   SNC compactification.
+  §7.5 supplies the strong non-embedded resolution of quasi-excellent schemes, which the route of
+  C0.8 applies to the analytic local rings of a reduced complex space.
 - **DerivedModuleAlgebra §1.E.1 and EnhancedDerivedSheaves E1.9.**
   `perfectInverseSystemEffectivity` and `perfect_proper_pushforward`, respectively, supply
   the ring-complex effectivity and geometric perfect-test inputs of C3.2b. The latter also
