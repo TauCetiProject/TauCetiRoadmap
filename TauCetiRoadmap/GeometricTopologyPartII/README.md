@@ -288,7 +288,7 @@ because an oriented `3`-manifold is parallelizable (TangentialBordism §8.4).
 - *Torsor.* For the figure-eight complement `Hom(π₁, {±1}) = {±1}` (abelianization `ℤ`), so the
   holonomy has two lifts, differing by the sign of the meridian.
 
-*Needs:* §1.1; AlgebraicTopology's group cohomology; CharacteristicClasses C3.2 (Stiefel–Whitney
+*Needs:* §1.1; AlgebraicTopology's group cohomology; CharacteristicClasses §§C3.2 (Stiefel–Whitney
 classes) and C3.5 (`w₂` as the obstruction to a spin lift); TangentialBordism §8.4 (B3.1, the
 parallelization of oriented `3`-manifolds, with boundary allowed).
 
@@ -336,7 +336,7 @@ two such structures with the same holonomy are isotopic. This is the form Layers
   of `ρ` near `ρ₀`, by the `C^∞` closeness.
 
 *Needs:* §1.1; GeometricTopology §§1.1 (collars) and 1.5 (tubular neighbourhoods);
-SmoothBundlesConnections B1.4 (free proper quotients) and B5.2 (flat bundles and holonomy); Mathlib
+SmoothBundlesConnections §§B1.4 (free proper quotients) and B5.2 (flat bundles and holonomy); Mathlib
 `ContinuousLinearEquiv.isOpen`.
 
 ### 1.4 Cusps, peripheral holonomy and cusp shapes
@@ -399,7 +399,7 @@ subgroup is conjugate to `ρ₀`.
 Whitehead link complement with two cusps; incomplete structures on `T² × (0, ∞)`.
 
 **Dependencies.** KleinianGroups Layer 0; GeometricTopology §§1.1, 1.5, 7.1, 7.3, 7.3.1; SmoothBundlesConnections
-B1.4, B5.2; RiemannianGeometry R4; CharacteristicClasses C3.2, C3.5; TangentialBordism §8.4; Tau Ceti
+§§B1.4, B5.2; RiemannianGeometry R4; CharacteristicClasses §§C3.2, C3.5; TangentialBordism §8.4; Tau Ceti
 `TauCeti.smulGroupoid`. Layer 1 supplies Layers 3 and 4.
 
 ## Layer 2: character varieties of finitely generated groups
@@ -1449,7 +1449,7 @@ circle with fibre `S` the Euler class evaluates to `χ(S)` on `[S]`.
 - *Product foliation.* The foliation of `Σ_g × S¹` by the surfaces `Σ_g × {t}` has Euler class
   evaluating to `2 − 2g` on `[Σ_g]`, which realizes equality in §11.3's inequality.
 
-*Needs:* GeometricTopology 10.1; CharacteristicClasses C1–C2 and C3.2 (Stiefel–Whitney classes,
+*Needs:* GeometricTopology 10.1; CharacteristicClasses Layers C1–C2 and CharacteristicClasses §C3.2 (Stiefel–Whitney classes,
 the Whitney formula and `w₂ = e mod 2` for an oriented plane bundle); TangentialBordism §8.4
 (`w₂(M) = 0`, from the parallelization of oriented `3`-manifolds); Tau Ceti
 `TauCeti.Foliation.eulerClass`, `TauCeti.Foliation.IsEulerClass`.
@@ -1552,7 +1552,7 @@ see Browder, *Surgery on Simply-Connected Manifolds*, Chapter V. Prove:
   signs `−1`, so that `A_𝒫` is the `E₈` Cartan matrix) has `det = 1` and `n = 4 ≥ 3`, so its boundary is a homotopy `7`-sphere.
 
 *Needs:* GeometricTopology §§1.1, 1.3, 1.5 (collars, corners, tubular neighbourhoods); CharacteristicClasses
-C2; SmoothBundlesConnections B2.1, B2.2; AlgebraicTopology §6.4; Mathlib `Matrix.det`,
+C2; SmoothBundlesConnections §§B2.1, B2.2; AlgebraicTopology §6.4; Mathlib `Matrix.det`,
 `SimpleGraph`; Tau Ceti `TauCeti.SerreGraph`.
 
 ### 12.2 The four-dimensional instance: plumbing along Neumann graphs
@@ -1633,7 +1633,7 @@ invariant.
 **Examples.** `D(TS²)` with boundary `ℝP³`, the `E₈` plumbings in dimensions `4` and `8`, `D(S², ±1)`, the `A_n` plumbings, the traces of the unknot, the trefoil and the Conway
 knot.
 
-**Dependencies.** GeometricTopology §§1.1, 1.3, 1.5, 1.7, 6.1, 6.3; CharacteristicClasses C2; SmoothBundlesConnections B2.1,
+**Dependencies.** GeometricTopology §§1.1, 1.3, 1.5, 1.7, 6.1, 6.3; CharacteristicClasses C2; SmoothBundlesConnections §§B2.1,
 B2.2; AlgebraicTopology §6.4; the GraphManifolds roadmap; FourManifolds §§1.4, 1.6; the EquivariantKhovanovHomology
 roadmap.
 
