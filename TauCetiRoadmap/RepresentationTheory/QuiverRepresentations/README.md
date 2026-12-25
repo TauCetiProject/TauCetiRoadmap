@@ -747,6 +747,8 @@ This is a consumer comparison, not a dependency in the reverse direction. McKayS
 ArtinAlgebras, Scope and ownership, reads Layer 6 as the field case R = k of its Auslander–Reiten
 theory for Artin algebras, whose general constructions replace the field ones; it is a consumer
 and not a supplier here.
+RepresentationTheoryOfGroupsAndAlgebrasDictionary §§5.1, 5.3, 5.4, 5.6 and 5.7 use §0.2 for the
+completed path algebra on which its quivers with potential live.
 
 ## Scope and ownership
 
@@ -1112,3 +1114,7 @@ for basicness is assumed.
 - **Etingof v5:** P. Etingof et al., *Introduction to Representation Theory*,
   [arXiv:0901.0827v5](https://arxiv.org/abs/0901.0827v5), 2011, Example 1.19 and §§5.4–5.6.
   Numbers refer to this preprint version, not to a different published edition.
+- **Derksen–Weyman–Zelevinsky:** H. Derksen, J. Weyman, A. Zelevinsky, *Quivers with potentials
+  and their representations I: mutations*, Selecta Math. (N.S.) 14 (2008). Definition 2.2, (2.2),
+  (2.3), §2 and Proposition 2.4, for the completed path algebra of §0.2.
+  [arXiv:0704.0649](https://arxiv.org/abs/0704.0649).

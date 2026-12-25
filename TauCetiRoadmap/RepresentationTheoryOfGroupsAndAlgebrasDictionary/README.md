@@ -514,7 +514,7 @@ pairs `(s, φ)` with `s` semisimple and `φ ∈ Uch(C(s)^{F*})`, is equivariant 
 - For `G = SL₂`, `q` odd and `s ∈ PGL₂(q)` the image of `diag(1, −1)` in a split torus,
   `C(s) = N_{PGL₂}(T*)` is disconnected, `Uch(C(s)^{F*})` has two elements of degree `1`, and
   `E(SL₂(q), [s])` consists of the two characters of degree
-  `[G^F : C(s)^{F*}]_{p′} = (q² − 1)/(2(q − 1)) = (q + 1)/2` (Gec17, Example in §3.3).
+  `[G^F : C(s)^{F*}]_{p′} = (q² − 1)/(2(q − 1)) = (q + 1)/2` (Gec17, Example 2.11).
 
 *Needs:* §§2.1, 2.2; DeligneLusztigTheory §§1.2, 1.7 (degrees and signs of `R_T^G`).
 
@@ -1499,7 +1499,9 @@ EnhancedDerivedSheaves E5:presentability.1 (ind-completion); GlobalShtukasAndFun
 For a prestack `Y` over `k` (QuasicoherentSheavesOnPrestacks §2.1), define `Shv(Y)` as the limit of
 the `Shv(S)` over the affine schemes `S` of finite type mapping to `Y`, along `!`-pullbacks, and
 `Shv(Y)_constr` as the limit of the `Shv(S)_constr`; in the de Rham context `D(Y)` is the same limit
-of the `D(S)` (FR25, §§2.2.1 and 2.2.3). For a prestack `Y` locally almost of finite type, `D(Y)`
+of the `D(S)` (FR25, §2.2.1 for `D(Y)` with `Y` a prestack locally almost of finite type, and §2.2.3
+for `Shv(Y)` and `Shv(Y)_constr` with `Y` an algebraic stack; the same limit is taken here for every
+prestack). For a prestack `Y` locally almost of finite type, `D(Y)`
 depends only on the values of `Y` on reduced affine schemes of finite type: for an affine scheme
 `S` of finite type, `D(S)` is the category of D-modules on a smooth ambient variety supported on
 the underlying set of `S` (§6.1), which is that of `S_red`, so `!`-pullback along `S_red → S` is
