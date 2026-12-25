@@ -895,7 +895,8 @@ hyperfinite sums at a convex ring.
   `ArchimedeanClass.ofArchimedean_stdPart` and `ArchimedeanClass.mk_sub_stdPart_pos`
   (Algebra/Order/Ring/StandardPart.lean).
 - `ArchimedeanClass.closedBallAddSubgroup`, `ArchimedeanClass.ballAddSubgroup` (junk value ⊥ at ⊤)
-  with their membership lemmas, and `FiniteArchimedeanClass.closedBall`, `FiniteArchimedeanClass.ball`
+  with their membership lemmas (Algebra/Order/Archimedean/Class.lean), and
+  `FiniteArchimedeanClass.closedBall`, `FiniteArchimedeanClass.ball`
   (Algebra/Order/Module/Archimedean.lean), submodules over an archimedean ordered scalar ring.
 - `ValuationSubring`, `ValuationSubring.ValueGroup` (a linearly ordered commutative group with zero,
   whose group of units is the value group), `ValuationSubring.nonunits` (the maximal ideal as a
