@@ -3001,21 +3001,22 @@ kills their `n`-torsion for `i < d`.
 Prove: let `X` be a scheme with an ample invertible sheaf and `𝒢_1, …, 𝒢_m` be `𝔾_m`-gerbes on the small
 étale site of `X` with torsion classes `α_i` (AlgebraicModuliForArithmeticGeometry §4.3), and call a
 twisted sheaf on `𝒢_i` a locally free module of weight one in the sense of the twisted modules on
-`𝔾_m`-banded gerbes of HeightsRationalPointsAndObstructions Layer 2. (a) The `r ≥ 1` for which `𝒢_i`
+`𝔾_m`-banded gerbes of HeightsRationalPointsAndObstructions §2.30. (a) The `r ≥ 1` for which `𝒢_i`
 carries a twisted sheaf of constant rank `r` form a nonempty set `R_i` closed under positive multiples.
-(b) Some `r` lies in every `R_i`. (c) For such a twisted sheaf `E` of rank `r`, `End(E)` descends to an
-Azumaya algebra of degree `r` whose class under the map from the Brauer group of Azumaya algebras to
-`H²(X, 𝔾_m)` of SchemeAndStackFoundations §2.22 is `α_i` or `−α_i`, the sign being that of the convention
-of AlgebraicModuliForArithmeticGeometry §4.20 for the class of the gerbe of local splittings. Route: by
+(b) Some `r` lies in every `R_i`. (c) For such a twisted sheaf `E` of rank `r`, by
+HeightsRationalPointsAndObstructions §2.30, `End(E)` descends to an Azumaya algebra of degree `r` and
+`𝒢_i` is equivalent, by a band-preserving equivalence, to the gerbe of local splittings of that algebra
+with the convention of that section; so the class of the algebra under the map from the Brauer group of
+Azumaya algebras to `H²(X, 𝔾_m)` of SchemeAndStackFoundations §2.22, which is the class of that gerbe
+(AlgebraicModuliForArithmeticGeometry §4.20), is `α_i`. Route: by
 §7.10 an Azumaya algebra `B` or its opposite has a gerbe of local splittings of class `α_i`, which is
 equivalent to `𝒢_i` (AlgebraicModuliForArithmeticGeometry §4.3); its tautological module, locally free
 of weight one, pulls back to a twisted sheaf on `𝒢_i` of rank the degree of `B`, which is constant on
 finitely many open and closed pieces, `X` being quasi-compact; copies on the pieces give constant rank
 and (a), a product of ranks gives (b), and (c) is the endomorphism algebra of a locally free module of
 weight one and constant positive rank, which descends to an Azumaya algebra of that degree.
-*Needs:* §7.10; HeightsRationalPointsAndObstructions Layer 2 (its section on twisted modules on
-`𝔾_m`-banded gerbes); AlgebraicModuliForArithmeticGeometry §§4.3 and 4.20; SchemeAndStackFoundations
-§2.22.
+*Needs:* §7.10; HeightsRationalPointsAndObstructions §2.30; AlgebraicModuliForArithmeticGeometry §§4.3
+and 4.20; SchemeAndStackFoundations §2.22.
 
 **Checks.**
 - On `X = Spec ℝ` with the gerbe of the quaternions, `R = {2, 4, 6, …}`; on a neutral gerbe,
@@ -3465,6 +3466,8 @@ Mathlib `AlgebraicGeometry.QuasiCompact`, `Algebra.IsSeparable`.
 The roadmap below imports the sections named from here, which own them, instead of planning them
 (see Scope and ownership).
 
+- TwistedBundlesAndHermitianPencilsPartIV imports the Brauer comparison of §7.10 and the common rank
+  of twisted sheaves on finitely many gerbes with torsion classes of §7.16(b), used in its 7.5.
 - FlatCohomologyOfHenselianAndCompleteRings imports étale excision, the comparison with étale supports
   and continuity for fppf cohomology with supports (§§0.2–0.3), the vanishing in degrees `≥ 2` of
   flat cohomology of a perfect `𝔽_p`-algebra with coefficients of `p`-power order (§2.1), the
