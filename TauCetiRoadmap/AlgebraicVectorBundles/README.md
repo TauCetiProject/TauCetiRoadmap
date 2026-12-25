@@ -719,9 +719,9 @@ is an isomorphism exactly when `q` is affine (Stacks Project, Tag 01S8).
 ### 4.3 Spectral covers, characteristic polynomials and a local isomorphism criterion
 
 Let `S` be a scheme, `L` an invertible sheaf on `S` with total space `V(L) = Spec_S Sym(L^∨)`, the
-linear scheme of `L^∨` (§4.1), whose `T`-points over `S` are the sections of the pulled-back sheaf
-(Tau Ceti's `TauCeti.AlgebraicGeometry.totalSpaceHomIso`), `π : V(L) → S` its projection and
-`t ∈ Γ(V(L), π^*L)` the tautological section. Let `d ≥ 0` and
+linear scheme `linearSpec(L^∨)` of the Conventions, whose `T`-points over `S` are the sections of
+the pulled-back sheaf (Tau Ceti's `TauCeti.AlgebraicGeometry.totalSpaceHomIso`), `π : V(L) → S` its
+projection and `t ∈ Γ(V(L), π^*L)` the tautological section. Let `d ≥ 0` and
 `P = T^d + Σ_{i<d} a_i T^i` with `a_i ∈ Γ(S, L^{⊗(d−i)})`; for `q : T → S` and `v ∈ Γ(T, q^*L)` write
 `P(v) = v^d + Σ_{i<d} q^*a_i · v^i ∈ Γ(T, q^*L^{⊗d})`. Prove the following.
 
@@ -744,8 +744,9 @@ linear scheme of `L^∨` (§4.1), whose `T`-points over `S` are the sections of 
   applied to the section `1`). By (a) the pair `(p, u)` gives an `S`-morphism `X → X_{P_u}`
   pulling `t` back to `u`. Its formation commutes with base change.
 - (c) Let `q : Y → S` and `ν : X → Y` be morphisms with `q` and `q∘ν` finite locally free of the same
-  rank `d`, `u ∈ Γ(Y, q^*L)`, `s ∈ S`, `K ⊇ κ(s)` a field and `x_1, …, x_d : Spec K → X` points over
-  `s` at which the values of `ν^*u`, read after a generator of `L` at `s`, are pairwise distinct.
+  rank `d`, `u ∈ Γ(Y, q^*L)`, `s ∈ S`, `K ⊇ κ(s)` a field and `x_1, …, x_d : Spec K → X` morphisms
+  over `S`, for the point `Spec K → S` given by `κ(s) ⊆ K`, at which the values of `ν^*u`, read after
+  a generator of `L` at `s`, are pairwise distinct.
   Then there is an open `V ∋ s` such that `ν` is an isomorphism over `q⁻¹(V)`. The case `Y = X_{P_u}`
   with `ν` the morphism of (b) is included.
 
@@ -757,12 +758,14 @@ elements whose values at `x_1, …, x_d` form the Vandermonde matrix of the dist
 flatness of `K` over `κ(s)` and Nakayama's lemma `φ` is surjective over a neighbourhood of `s`, and a
 surjection of locally free modules of the same finite rank is an isomorphism. `X` and `Y` being
 affine over `S`, `ν` is an isomorphism over that neighbourhood.
-*Needs:* §§4.1 and 4.2; Tau Ceti `TauCeti.AlgebraicGeometry.totalSpace`,
+*Needs:* §4.2; Tau Ceti `TauCeti.AlgebraicGeometry.linearSpec`, `TauCeti.AlgebraicGeometry.totalSpace`,
 `TauCeti.AlgebraicGeometry.totalSpaceHomIso`, `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf`,
 `TauCeti.AlgebraicGeometry.InvertibleSheaf.zeroIdealSheaf` (the zero scheme of a section of an
-invertible sheaf), `Polynomial.zeroSchemeIsoAdjoinRoot`, `Polynomial.Monic.isFinite_zeroIdealSheaf`,
-`Polynomial.Monic.finrank_zeroIdealSheaf`; Mathlib `AdjoinRoot.powerBasis'`,
-`Matrix.aeval_self_charpoly`, `Matrix.det_vandermonde`.
+invertible sheaf), `TauCeti.AlgebraicGeometry.InvertibleSheaf.zeroIdealSheaf_pullbackSections`,
+`TauCeti.AlgebraicGeometry.relativeSpecEquiv`, `Polynomial.zeroSchemeIsoAdjoinRoot`,
+`Polynomial.Monic.isFinite_zeroIdealSheaf`, `Polynomial.Monic.finrank_zeroIdealSheaf`; Mathlib
+`AdjoinRoot.powerBasis'`, `Matrix.aeval_self_charpoly`, `Matrix.det_vandermonde`,
+`Submodule.eq_bot_of_le_smul_of_le_jacobson_bot`, `OrzechProperty.bijective_of_surjective_endomorphism`.
 
 **Checks.**
 - Over `Spec k` the polynomial `T²` gives `X_{T²} = Spec k[T]/(T²)`, finite of rank 2 with a single
