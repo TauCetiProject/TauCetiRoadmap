@@ -1314,7 +1314,7 @@ another route; against 2.1–4.3:
   and, through it, in 2.2(c)–(d). (a) On a connected proper k-scheme of
   depth at least 2 at every closed point, the zero scheme of a section of an ample invertible sheaf
   that is a nonzerodivisor in every local ring is connected (StacksVarieties Lemma 0FD9); (b) for X
-  projective, geometrically normal and geometrically connected over k of dimension at least 2, it
+  proper, geometrically normal and geometrically connected over k of dimension at least 2, it
   is geometrically connected.
 
 ### From TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry
