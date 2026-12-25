@@ -9171,7 +9171,17 @@ Let `k` be a field, `X` a connected proper `k`-scheme, `L` an ample invertible s
   connected (Stacks, Varieties, Lemma 33.48.3 (0FD9), resting on the vanishing for `n ≫ 0` of
   `Γ(X, L^{⊗−n})` in Lemma 33.48.1 (0FD7) and of `H¹(X, L^{⊗−n})` in the Enriques–Severi–Zariski
   Lemma 33.48.2 (0FD8), both of which use the finiteness of coherent cohomology on a proper
-  `k`-scheme, §2.6);
+  `k`-scheme, §2.6). Where their proofs call on asymptotic Riemann–Roch (Proposition 33.45.13
+  (0BJ8)) for an integral closed subscheme `Z` of positive dimension, ampleness suffices. In
+  Lemma 33.48.1, nonzero sections `σ` of `L^{⊗−n}|_Z` (`n > 0`) and `τ` of some `L^{⊗b}|_Z`
+  (`b > 0`; `L|_Z` is ample) would make `σ^{⊗b} ⊗ τ^{⊗n}` a unit of the field `Γ(Z, 𝒪_Z)`, so `τ`
+  would vanish nowhere and `Z` would be quasi-affine (Tau Ceti
+  `TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.isQuasiAffine_nonvanishingLocus`), hence
+  immersed in the one-point scheme `Spec Γ(Z, 𝒪_Z)`, against `dim Z > 0`. In Lemma 33.48.2, where
+  `Z ⊆ ℙ^N_k` and `L = 𝒪(1)`, multiplication by a linear form `x` not vanishing on `Z` embeds the
+  restrictions to `Z` of the forms of degree `d` in those of degree `d + 1`; were their dimensions
+  bounded, `Γ(Z_x, 𝒪_Z)` would be finite over `k` and the nonempty open `Z_x` of `Z` a point, so
+  these dimensions are unbounded, as the proof uses;
 - (b) if `X` is geometrically normal and geometrically connected over `k`, of dimension at least 2,
   then `Z(s)` is geometrically connected.
 
@@ -9182,7 +9192,8 @@ by Serre's condition `(S_2)` (§4.13), depth at least 2; `L` stays ample (Tau Ce
 stays a nonzerodivisor in every local ring after the flat base change.
 
 *Needs:* §§0.8, 2.6 and 4.13; Tau Ceti `TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple`,
-`TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.pullback`.
+`TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.pullback`,
+`TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.isQuasiAffine_nonvanishingLocus`.
 
 **Checks.**
 - Connectedness of `X` is needed: for `X = ℙ²_k ⊔ ℙ²_k`, `L = 𝒪(1)` on both copies and `s` a
