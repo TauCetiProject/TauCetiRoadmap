@@ -437,7 +437,9 @@ since `c_0(a) = a^(1/p)` there. (b) Derivations into the residue field may be pr
 p-basis, by the Leibniz rule on the p-monomials, and they kill `𝔪²`; the derivation dual to a member in
 `𝔪` separates its class. (c) The second fundamental sequence `0 → 𝔪/𝔪² → Ω_(R/k) ⊗ κ → Ω_(κ/k) → 0` is
 exact on the left because `κ` is formally smooth over the perfect `k`, and `dim_κ Ω_(κ/k) = trdeg_k κ`, a
-separating transcendence basis of `κ` over `k` being a p-basis (§0.23); and `trdeg_k R = dim R + trdeg_k κ`.
+separating transcendence basis of `κ` over `k` being a p-basis (§0.23; `k`, being perfect, lies in the
+`p`-th powers of every field containing it, so differentials over `k` and over `F_p` agree); and
+`trdeg_k R = dim R + trdeg_k κ`.
 For the last, `R` need not be a domain: if a nonzero polynomial vanished on an algebraically independent
 family modulo each of the finitely many minimal primes `𝔮` of `R`, their product would take a nilpotent
 value on it, and a power of the product would vanish on it. So `trdeg_k R` is the largest `trdeg_k(R/𝔮)`,
@@ -452,7 +454,8 @@ field `L`, so the family is a p-basis of `L` (§0.23) and is p-independent in `R
 *Needs:* §0.23; Mathlib `Algebra.FormallySmooth`, `IsRegularLocalRing`, `Ideal.toCotangent`,
 `Algebra.EssFiniteType`, `Derivation`, `KaehlerDifferential`, `Algebra.trdeg`,
 `Algebra.FormallySmooth.of_perfectField`, `exists_isTranscendenceBasis_and_isSeparable_of_perfectField`;
-Tau Ceti `TauCeti.IsPBasis`, `TauCeti.isPBasis_iff_fintype`,
+Tau Ceti `TauCeti.IsPBasis`, `TauCeti.isPBasis_iff_fintype`, `TauCeti.IsPBasis.kaehlerBasis`,
+`TauCeti.isPBasis_iff_linearIndependent_and_span_D`,
 `KaehlerDifferential.kerCotangentToTensor_injective_of_formallySmooth`,
 `Ideal.ringKrullDim_quotient_eq_toNat_trdeg_residueField`,
 `PrimeSpectrum.topologicalKrullDimAt_eq_ringKrullDim_localization_add_toNat_trdeg_residueField`,
