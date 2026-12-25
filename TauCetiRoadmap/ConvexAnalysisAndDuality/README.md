@@ -1155,6 +1155,8 @@ by the extreme points (6.1).
   domain); 4.3 owns the predicate and the equivalence of the two forms.
 - The convergence theory of proximal and splitting algorithms rests on 3.5, 3.8 (the cone case
   of Moreau's decomposition), 4.1, 4.2 and 4.4.
+- **SimultaneousFeasibilityOfPrices** uses the first headline of 1.5, separation from the open
+  negative orthant, in its 4.16 and in its threat of an unsolved book (4.17(d)(i)).
 
 ## Scope and ownership
 
