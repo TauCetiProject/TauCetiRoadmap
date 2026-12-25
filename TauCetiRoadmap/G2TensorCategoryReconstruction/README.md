@@ -121,7 +121,7 @@ full-twist scalar maps from the ribbon structure, with the native
 associators and unitors.
 Do not infer compatible path bases from character dimensions alone.
 
-References: [P], §§1.1–1.6; [G], Eqs. (1.9), (1.10), §2.1.
+References: [P], §§1.1–1.6; [G], Eq. (1.9), p. 5 and §1.8, p. 9.
 
 ### 0.3 Coherent power categories and envelopes
 
@@ -338,14 +338,6 @@ References: [G], Theorem 6.4(b), with the corrected small-level separation.
 
 ### 4.1 Rank-two models, braidings and ribbon structures
 
-*Needs:* §1.3;
-QuantumGroupsAtRootsOfUnity §§10.1, 10.2;
-PresentationsOfMonoidalCategories §§1.1, 1.2, 2.2, 2.3, 3.2, 4.1, 4.2,
-5.1, 5.2;
-PivotalSpherical §§6.1, 6.2;
-TensorMoritaAndCentres §§0.2, 1.1, 3.1;
-BraidedFusionAndModularData §§2.3, 3.1, 3.3.
-
 The model category of a system of F-symbols, with graded finite sets
 as objects and grade-wise matrices as morphisms, its monoidal
 structure, the extraction of F-symbols from a category with a split
@@ -358,23 +350,29 @@ and 5.1–5.2. At the pins the model and the extraction are
 They are consumed here and not constructed again; this section states
 what is special to rank two in that roadmap's conventions.
 
-For the fusion rules X²=1+X, prove that the F-symbols are, up to
-gauge, exactly those whose only nontrivial block `F^{XXX}_X` is
-[[a,1],[a,−a]] with a²+a=1, Ostrik's matrix
-(`exists_rankTwo_fSymbols` in Suggested.lean states existence). The
-Fibonacci entry of that roadmap's Conventions, [[a,a],[1,−a]] with
-a=φ⁻¹, is its transpose; both have diagonal a,−a and product a of the
-off-diagonal entries, the gauge invariant of this block, so they are
-gauge equivalent. The two roots of a²+a=1 are Galois conjugate and
-give two models that are not gauge equivalent, by §3.2 there.
+Over an algebraically closed field of characteristic zero, prove
+that for the fusion rules X²=1+X the F-symbols are, up to gauge,
+exactly those whose only nontrivial block, for three copies of X with
+output X, is Ostrik's matrix [[a,1],[a,−a]] with a²+a=1.
+`exists_rankTwo_fSymbols` states existence and
+`rankTwo_fSymbols_invariants` states the converse in terms of the
+diagonal entries a,−a and the off-diagonal product a. The Fibonacci
+entry of the supplier's Conventions is the transpose [[a,a],[1,−a]]
+with a=φ⁻¹. Its matching invariants give the same gauge class;
+the two Galois-conjugate roots give distinct gauge classes by §3.2
+of that roadmap.
 
 Construct Fibonacci and Yang–Lee, their allowed braidings, canonical
 ribbon structures and dimensions φ and 1−φ.
 In the chosen F basis, write the R-symbols of PresentationsOfMonoidalCategories
 §4.1 as r₁=λ² and r_X=λ, with
 λ²+aλ+1=0. Prove the hexagons and the converse, and derive
-λ⁴−λ³+λ²−λ+1=0: the four primitive tenth roots give the
-two braidings on each of the two associator models. The twist is λ⁻².
+λ⁴−λ³+λ²−λ+1=0. The four primitive tenth roots give the
+two braidings on each of the two associator models. In this convention
+the R-symbols give the inverse braiding, so the braiding eigenvalues
+are λ⁻² on the 1 channel and λ⁻¹ on the X channel. Balancing gives
+1=θ_X²λ⁻⁴ and θ_X=θ_X²λ⁻² on these respective channels, hence θ_X=λ².
+
 Prove rank-two nonpointed braided categories are nondegenerate,
 and prove completeness of these rank-two choices.
 The pointed rank-two case and nonexistence of X²=1+nX for n≥2
@@ -391,6 +389,17 @@ In the Gauss-sum calculation the correct relation is
 (1+θd²)(1+θ⁻¹d²)=1+d². The fetched [O] Theorem 2.1 proof
 prints the opposite sign; its absolute-value contradiction survives,
 but that sign must not be used in the ribbon models.
+
+*Needs:* §1.3;
+QuantumGroupsAtRootsOfUnity §§10.1, 10.2;
+PresentationsOfMonoidalCategories §§1.1, 1.2, 2.2, 2.3, 3.2, 4.1, 4.2,
+5.1, 5.2;
+PivotalSpherical §§6.1, 6.2;
+TensorMoritaAndCentres §§0.2, 1.1, 3.1;
+BraidedFusionAndModularData §§2.3, 3.1, 3.3.
+
+*Check:* For a=φ⁻¹ and λ=e^{3πi/5}, the twist of X is
+θ_X=e^{6πi/5}=e^{−4πi/5}. The inverse braiding gives the inverse twist.
 
 References: [O], §§2.1–2.5.
 
@@ -555,6 +564,13 @@ the marked generator to another simple object. Their source is
 [G3], Lemma 6.7, whose hypothesis is that the fusion ring admits no
 nontrivial automorphism.
 
+For the generic family, prove that its based representation ring has
+trivial automorphism group and deduce that its marked and unmarked
+classifications agree. Use the stable tensor multiplicities to recover
+the classical dimensions, then use the uniqueness of the simple objects
+of dimensions 7 and 14 to fix both fundamental generators
+([G3], proof of Theorem 6.9, p. 37).
+
 Determine the automorphism group of the finite marked fusion ring at
 each level, and settle the unmarked classification where it is not
 trivial. For 3|k the ring is the affine G₂ fusion ring at level k/3,
@@ -567,8 +583,8 @@ C(Q) ≃ C(Q⁻⁵) ≃ C(Q⁴), obtained by taking the simple object of
 weight Λ₂ as the generator and reading its braiding eigenvalue on the
 2Λ₁ channel, so that the twelve primitive 21st roots give two
 monoidal classes and not six ([G3], Lemma 6.8 and Theorem 6.9). At
-k=12 the corresponding order-two automorphism is realised by a
-braided autoequivalence and yields no new identification; prove that.
+k=12 prove that the order-two automorphism Λ₁↔2Λ₂, Λ₂↔4Λ₁ lifts to a
+braided autoequivalence and gives no new identification.
 
 For 3∤k no cited source determines the automorphism group: [Gn]
 covers only the affine rings, and the proof of [G3] Theorem 6.9,
@@ -592,8 +608,9 @@ the affine rings. The FP dimensions at 3∤k are in general not the
 quantum dimensions at Q=exp(2πi/(k+12)): at k=4 the simple object of
 weight 3Λ₂ has quantum dimension about −0.0824 there.
 
-At k=1, 2 and 4 the automorphism is realised, by the argument of
-[G3] Lemma 6.8. Let X be the image of V and ν the image of 2Λ₁, and
+At k=1, 2 and 4, use the argument of [G3] Lemma 6.8 to test whether
+the computed ring automorphism is realised by a braided equivalence.
+Let X be the image of V and ν the image of 2Λ₁, and
 write c_λ=(λ,λ+2ρ). By [G] Proposition 1.6 the braiding of X⊗X acts
 on ν by ±Q^((c_ν−2c_X)/4), which is ±Q at k=1 (ν=2Λ₁, c_X=64),
 ±Q⁻¹ at k=2 (ν=2Λ₁, c_X=72) and ±Q⁹=∓Q at k=4 (ν=2Λ₂, c_X=108).
@@ -743,8 +760,9 @@ automorphisms of the identity functor by characters of that group.
   [*The automorphisms of affine fusion rings*,
   arXiv:math/0002044v1](https://arxiv.org/abs/math/0002044v1),
   Adv. Math. 165 (2002), 165–193; Definition 2.1, §3.9 with
-  Theorem 3.G2, and Proposition 4.1(g2). Its level is k/3 in the
-  notation here.
+  Theorem 3.G2 (p. 15), and Proposition 4.1(g2). Its affine level is
+  k/3 in the notation here. Its Λ₂ is our short fundamental weight Λ₁,
+  and its Λ₁ is our long fundamental weight Λ₂.
 - [P] L. Martirosyan and H. Wenzl,
   [*Braid Rigidity for Path Algebras*,
   arXiv:2001.11440v1](https://arxiv.org/abs/2001.11440v1).

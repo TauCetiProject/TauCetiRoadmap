@@ -287,12 +287,12 @@ them. Construct the relative centre Z_D(C) of the inclusion D → C —
 objects of C with a half-braiding against D only, which is the
 relative centre of OcneanuRigidity §1.1 taken at that inclusion — and
 identify it with the dual of D ⊠ C^op acting on C, the dual tensor
-category of TensorMoritaAndCentres §1.1. Prove that Z_D(C) is a
-fusion category: TensorMoritaAndCentres §1.1 gives only a finite
-multitensor category, the module category C is semisimple, so the
-dual is multifusion in characteristic zero ([EGNO] Corollary 9.3.3),
-and C is already indecomposable over C^op, so the unit is simple
-([EGNO] Definition 7.12.2 and the sentence after it). Prove
+category of TensorMoritaAndCentres §1.1. Its simple-unit criterion
+applies because the module category C is indecomposable already
+under the right regular C^op action.
+For the remaining fusion condition, prove semisimplicity in
+characteristic zero using the semisimple module category C
+([EGNO] Corollary 9.3.3). Prove
 FPdim Z_D(C) = FPdim(D ⊠ C^op) = FPdim(D) FPdim(C) from Morita-dual
 FP invariance, TensorMoritaAndCentres §3.1, and the product formula
 of FiniteTensorAndExactModuleCategories §0.5. Prove that the
@@ -407,12 +407,13 @@ Deligne products and their FP-dimension formula. TensorMoritaAndCentres
 The braided Deligne refinement and the equal-FP-dimension fully faithful
 equivalence criterion are constructed in 0.2 and 1.2 here.
 For 3.4, TensorMoritaAndCentres §1.1 supplies the dual tensor category
-`Fun_C(M,M)` as a finite multitensor category and §3.1 supplies
+`Fun_C(M,M)` as a finite multitensor category, with simple unit
+when M is indecomposable. Section 3.1 supplies
 Morita-dual FP invariance and the subquotient sense of dominance;
 FiniteTensorAndExactModuleCategories §0.5 supplies the product formula
 for `FPdim(D ⊠ C^op)`. Section 3.1 there states dominance for the
 forgetful functor `Z(C) → C` only, so the dominance of `Z(C) → Z_D(C)`,
-and the fusion property of `Z_D(C)`, are targets of 3.4.
+and semisimplicity of `Z_D(C)`, are targets of 3.4.
 
 ### From Mathlib and Tau Ceti
 
