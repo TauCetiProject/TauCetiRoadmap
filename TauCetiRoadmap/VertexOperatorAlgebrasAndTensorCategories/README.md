@@ -2527,6 +2527,8 @@ module C₁/C₂-cofiniteness, finite cosets and uniform Jordan bounds. Prove
 contragredient/image/finite-sum closure; these are producers, not assumed fields
 in a tensor record.
 
+*Needs:* The prerequisites at the start of this layer suffice for this section.
+
 ### 7.3a
 
 Prove right exactness of the actual representing P(z)-tensor bifunctor.
