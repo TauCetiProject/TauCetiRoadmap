@@ -11,12 +11,12 @@ together with the few definitions they need. None of the five headline theorems 
 pins, so nothing is stated here; each remains a target of the README:
 
 * the wallet bank of a ready expedition (README 5.20): for every environment `E`, palette `P` and
-  expedition `D` of `E` over `P`, if `D` is ready there is a wallet bank for the extra laws of `D`,
-  whose good wallets are the wallets of states. It lacks environments, traces and their limiting
-  prices (ActivationOfProjectedProducts §§1.1 and 3.6–3.8), palettes, wallets, the twelve laws,
-  Production, Execution and the wallet bank as a structure (SimultaneousFeasibilityOfPrices §§1.6,
-  3.11 and 3.12), and expeditions, readiness, the extra, stages and their wallets
-  (SimultaneousFeasibilityOfPricesPartIII §§2.5–2.7, 3.8 and 4.12).
+  expedition `D` of `E` over `P`, if `D` is ready there is a wallet bank for the extra laws of `D`;
+  the README's route builds it with the wallets of states as its good wallets. It lacks
+  environments, traces and their limiting prices (ActivationOfProjectedProducts §§1.1 and 3.6–3.8),
+  palettes, wallets, the twelve laws, Production, Execution and the wallet bank as a structure
+  (SimultaneousFeasibilityOfPrices §§1.6, 3.11 and 3.12), and expeditions, readiness, the extra,
+  stages and their wallets (SimultaneousFeasibilityOfPricesPartIII §§2.5–2.7, 3.8 and 4.12).
 * peeling a state (README 1.2(a)): if `D` is ready, `S` is a state and `A`, `B` are cold blocks with
   `A ⊔ B` available in the wallet of `S`, some state `V` is reached from `S` by a receipt on the
   slots of `A` and `cold_S(A) + cold_V(B) ≤ cold_S(A ⊔ B)`. It lacks, besides the carriers of the
