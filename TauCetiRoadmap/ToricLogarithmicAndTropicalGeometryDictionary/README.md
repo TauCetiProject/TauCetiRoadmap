@@ -2,9 +2,13 @@
 
 **Summary.** Recent work on toric degenerations, logarithmic Gromov–Witten theory and
 non-archimedean geometry shares a vocabulary between toric, logarithmic and tropical geometry. This
-roadmap is a dictionary of it. It defines each object at the generality the papers that use it
-need, states with each definition the basic facts that make it usable, and pins it with computed
-Checks. It proves no theorem of those papers.
+roadmap is a dictionary of it, written for results stated in it: resolutions of toric subvarieties
+by line bundles and virtual resolutions, the KSBA moduli of stable log Calabi–Yau surfaces, the
+smoothing of maximally degenerate Calabi–Yau spaces, intrinsic mirror symmetry, Noether–Lefschetz
+cycles on moduli of abelian varieties, δ-forms on Lubin–Tate spaces and intermediate complex
+structure limits of Calabi–Yau metrics. It defines each object at the generality the papers that
+use it need, states with each definition the basic facts that make it usable, and pins it with
+computed Checks. It proves no theorem of those papers.
 
 The objects come in four groups: toric stacks `[X(Σ)/G_β]` of stacky fans `(Σ, β : L → N)` over
 any ring, with toric Frobenius morphisms, toric Deligne–Mumford stacks and virtual resolutions over
