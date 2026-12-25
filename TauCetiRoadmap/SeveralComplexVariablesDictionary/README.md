@@ -27,9 +27,10 @@ headline theorems are these.
 - **Milnor's theorems and the geometric genus.** In a small closed ball a complex analytic set germ is
   homeomorphic to the cone over its link. For a holomorphic germ `f` at a point of a complex manifold
   of dimension `n + 1`, the Milnor fibre has the homotopy type of a finite CW complex and a
-  diffeomorphism type independent of the choices, and when the critical point is isolated the Milnor
-  fibration exists. For a normal surface singularity, the geometric genus is finite and does not
-  depend on the resolution.
+  diffeomorphism type independent of the choices. For a holomorphic germ `f` at `0` of `ℂⁿ⁺¹` with
+  `f(0) = 0`, the map `f/|f|` from a small sphere about `0` minus the zero set of `f` to the circle is
+  a smooth locally trivial fibration, the Milnor fibration. For a normal surface singularity, the
+  geometric genus is finite and does not depend on the resolution.
 
 The roadmap builds on ComplexManifolds, whose holomorphic cotangent and canonical bundles carry the
 microlocal layer; on WrappedFukayaCategoriesDictionary, whose complex contact manifolds and complex
@@ -990,8 +991,14 @@ is the same algebra.
   `Z*Z = 1`, the Shilov boundary. Each such `Z` is a peak point of `(1 + tr(Z*W)/q)/2` on `D̄_{p,q}`:
   for `‖W‖ ≤ 1` the contraction `Z*W` has trace `q` only when `Z*W = 1`, and then
   `‖Wv‖² = ‖v‖² + ‖(1 − ZZ*)Wv‖²` forces `W = Z`. So `S_{p,q,0}` lies in the Shilov boundary of
-  `A(D_{p,q})` by the first bullet. For `q = 1`, `D_{p,1}` is the unit ball of `ℂᵖ`, `S_{p,1,0}` the unit
-  sphere and the peak functions those of the second Check.
+  `A(D_{p,q})` by the first bullet. Conversely `S_{p,q,0}`, which is closed, is a closed boundary: write
+  `W ∈ D̄_{p,q}` as `U diag(σ) V*` with `U*U = 1_q`, `V` unitary and `σ ∈ [0, 1]^q` (singular values);
+  the matrix `U diag(ζ) V*` has operator norm `max_j |ζ_j|`, so the linear map `ζ ↦ U diag(ζ) V*`
+  sends the closed polydisc `Δ̄^q` into `D̄_{p,q}`, the open one into `D_{p,q}` and the torus `T^q` into
+  `S_{p,q,0}`. For `g ∈ A(D_{p,q})` the composite lies in `A(Δ^q)`, so by the first Check
+  `|g(W)| ≤ max_{T^q} |g(U diag(ζ) V*)| ≤ max_{S_{p,q,0}} |g|`. Hence `∂A(D_{p,q}) = S_{p,q,0}`, and
+  Kim's name agrees with the definition above. For `q = 1`, `D_{p,1}` is the unit ball of `ℂᵖ`,
+  `S_{p,1,0}` the unit sphere and the peak functions those of the second Check.
 
 *Needs:* Mathlib `ContinuousMap`, `Subalgebra.SeparatesPoints`,
 `Complex.eqOn_of_isPreconnected_of_isMaxOn_norm`.
@@ -1292,7 +1299,10 @@ embedded form); ComplexKahlerGeometry §3.4 (complex analytic sets); RealAnalyti
 Let `f : (U, 0) → (ℂ, 0)` be holomorphic on an open `U ⊆ ℂ^{n+1}`, with `L_V = f⁻¹(0) ∩ S_ε`. The
 following are targets:
 - **Milnor's form** (any `f`). For small `ε`, `f/|f| : S_ε ∖ L_V → S¹` is a smooth locally trivial
-  fibration (Sea19 Theorem 4.1).
+  fibration (Sea19 Theorem 4.1). Its fibre is a smooth manifold of real dimension `2n`, since
+  `S_ε ∖ L_V` has dimension `2n + 1`. Read on the unit sphere through the scaling `z ↦ εz`, as the map
+  `z ↦ f(εz)/|f(εz)|` from the open set where `f(ε ·)` does not vanish to Mathlib's `Circle`, this is
+  `milnorFibration_sphere`.
 - **Tube form** (any `f`). For `0 < δ ≪ ε` small, `f` restricted to `B̄_ε ∩ f⁻¹(∂D_δ)` is a smooth
   locally trivial fibration over the circle `∂D_δ` with compact fibres, isomorphic to Milnor's form
   after restriction to the open ball (Sea19 Theorem 4.2 and the paragraph after it).
@@ -1304,7 +1314,9 @@ following are targets:
   isotopy rel boundary (KLMM26 §1.1, (1); PP16 §4.1). Its existence and its independence of `ε` and `δ`
   are targets.
 
-Local triviality is in the sense of Mathlib's `Bundle.Trivialization` with smooth trivializations.
+Local triviality is in the sense of Mathlib's `Bundle.Trivialization` with smooth trivializations:
+the map has an atlas of trivializations that are diffeomorphisms onto their images, Tau Ceti's
+`TauCeti.MapFiber.Atlas` with `TauCeti.MapFiber.Atlas.IsContMDiff`.
 
 **Checks.**
 - For `f(z) = zᵏ` on `ℂ` (`n = 0`) it is the `k`-fold covering of the punctured disc by the punctured
@@ -1314,7 +1326,9 @@ Local triviality is in the sense of Mathlib's `Bundle.Trivialization` with smoot
   `{uv = t} ∩ B̄_ε`, and `u` identifies it with a closed annulus in `ℂ^×`.
 - The interior of the closed Milnor fibre is the Milnor fibre `MF_0(f)` of §4.3.
 
-*Needs:* §§4.1–4.3; Mathlib `Bundle.Trivialization`.
+*Needs:* §§4.1–4.3; Mathlib `Bundle.Trivialization`, `Circle` and the smooth atlas of the unit sphere
+`EuclideanSpace.instChartedSpaceSphere`; Tau Ceti `TauCeti.MapFiber.Atlas`,
+`TauCeti.MapFiber.Atlas.IsContMDiff`.
 
 ### 4.5 Embedded topological type
 
@@ -1426,7 +1440,9 @@ uses DonaldsonThomasTheoryDictionary §0.3, AlgebraicTopology §7.1, AlgebraicTo
 and 16.1e (Whitney stratifications and Thom's first isotopy lemma, for the Thom stratifications and the
 route of the independence target), ComplexKahlerGeometry §3.4 and RealAnalyticGeometry §1.0 (for the
 Thom stratifications and curve selection), and Tau Ceti's atlases of regular levels and Mathlib's
-diffeomorphisms (for the independence target in a chart). §4.4 uses §§4.1–4.3. §4.5 uses
+diffeomorphisms (for the independence target in a chart). §4.4 uses §§4.1–4.3, Mathlib's
+trivializations, circle and atlas of the unit sphere, and Tau Ceti's smooth atlases of
+trivializations of a map. §4.5 uses
 §4.2. §4.6 uses ComplexKahlerGeometry §3.4, Mathlib's integrally closed domains,
 ComplexComparisonPartII §§C-1.1, C0.1, C0.5, C0.6, C0.8, C1.9 and C1.10 (§§C0.5 and C1.9 for a
 Check; §C0.8 for the resolution of complex analytic germs and §C1.10 for Grauert's direct image
@@ -1527,6 +1543,8 @@ numbers; and the geometric genus of singularities of dimension greater than two.
 - `Differentiable.apply_eq_apply_of_bounded` (Liouville's theorem; Checks of §§2.2, 2.4, 2.5).
 - `Filter.Tendsto` (§2.7).
 - `Bundle.Trivialization` (local triviality in §4.4).
+- `Circle` and `EuclideanSpace.instChartedSpaceSphere` (the unit circle and the smooth atlas of the
+  unit sphere, the base and the total space of Milnor's form in §4.4).
 - `Diffeomorph` (diffeomorphisms of manifolds, for the independence of the Milnor fibre in §4.3).
 - `CategoryTheory.Pseudofunctor.IsStack` (the stack condition in §1.5).
 - `IsIntegrallyClosed` and `IsDomain` (normal local rings in §4.6).
@@ -1551,6 +1569,9 @@ numbers; and the geometric genus of singularities of dimension greater than two.
 - `TauCeti.IsRegularValue` and `TauCeti.regularLevelChartedSpace` (regular values, and the smooth
   atlas of a regular level `f⁻¹(c)` of a map `f` that is `C¹` along it, modelled on `Fin m → ℝ` for
   `m` the difference of the dimensions; the smooth structure of the Milnor fibre in §4.3).
+- `TauCeti.MapFiber.Atlas` and `TauCeti.MapFiber.Atlas.IsContMDiff` (an atlas of trivializations of a
+  map `P → B` with fibre `F`, and the condition that each of them is a `C^k` diffeomorphism from an
+  open set of `P` onto an open set of `B × F`; smooth local triviality in §4.4).
 - `Module.IsCoherent` and `TauCeti.IsCoherentRing` (coherent modules and coherent rings, the
   ring-level form of Conventions 11).
 

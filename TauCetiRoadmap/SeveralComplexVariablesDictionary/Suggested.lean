@@ -5,12 +5,14 @@ public import Mathlib.Analysis.Calculus.FDeriv.Add
 public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.Geometry.Manifold.MFDeriv.Defs
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 public import Mathlib.Topology.ContinuousMap.Algebra
 public import Mathlib.Topology.Homeomorph.Defs
 public import TauCeti.Analysis.Complex.Conformal.Hyperbolic.Distance
+public import TauCeti.Geometry.Manifold.FiberBundle.MapFiber
 public import TauCeti.Geometry.Manifold.RegularValue.Level.Basic
 public import TauCeti.Topology.CWComplex.Classical.FiniteCWType
 
@@ -30,17 +32,23 @@ Stated here:
   it (`kobayashiPseudodist_map_le`), and on the polydisc it is the largest of the Poincaré
   distances of the coordinates (`kobayashiPseudodist_polydisc`).
 * Layer 3, the Shilov boundary (README §3.5): closed boundaries and the Shilov boundary of a set
-  of continuous functions on a compact space (`IsClosedBoundary`, `shilovBoundary`); Shilov's
-  theorem that for a subalgebra of `C(K, ℂ)` separating points the Shilov boundary is itself a
-  closed boundary (`isClosedBoundary_shilovBoundary`); and, for a bounded domain `D` of `ℂⁿ` with
-  `n ≥ 1`, the inclusion of the Shilov boundary of the algebra `A(D)` (`boundedDomainAlgebra`) in
-  the topological boundary of `D` (`shilovBoundary_boundedDomainAlgebra_subset_frontier`).
+  of continuous functions on a compact space (`IsClosedBoundary`, `shilovBoundary`);
+  Shilov's theorem that for a subalgebra of `C(K, ℂ)` separating points the Shilov boundary is
+  itself a closed boundary (`isClosedBoundary_shilovBoundary`); and, for a bounded domain `D` of
+  `ℂⁿ` with `n ≥ 1`, the inclusion of the Shilov boundary of the algebra `A(D)`
+  (`boundedDomainAlgebra`) in the topological boundary of `D`
+  (`shilovBoundary_boundedDomainAlgebra_subset_frontier`).
 * Layer 4: the conic structure of a complex analytic set germ (README §4.2, `conicStructure`),
   and two of Milnor's theorems on the Milnor fibre of a holomorphic germ, read in a chart
   (README §4.3): its diffeomorphism type does not depend on the radii nor on the chart, for the
   smooth structure of a regular level (`milnorFibre_diffeomorph`), and it has the homotopy type
   of a finite CW complex (`milnorFibre_finiteCWType`), so that its Euler characteristic
   `TauCeti.eulerChar` is defined.
+* Layer 4, Milnor's fibration theorem in Milnor's form (README §4.4,
+  `milnorFibration_sphere`): for a germ `f` vanishing at `0`, the map `f/|f|` on a small sphere
+  off the zero set of `f` is a smooth locally trivial fibration over the circle, read on the unit
+  sphere, in the sense of Tau Ceti's smooth atlases of trivializations of a map
+  (`TauCeti.MapFiber.Atlas.IsContMDiff`).
 
 Not statable at the pins:
 
@@ -55,12 +63,6 @@ Not statable at the pins:
   contact structure (Tau Ceti's contact distributions are real), no sheaf of microdifferential
   operators and no stack of `ℂ`-linear categories (algebroid); Mathlib's
   `CategoryTheory.Pseudofunctor.IsStack` carries no linear structure.
-* Layer 4, Milnor's fibration theorem in its three forms (README §4.4): it asserts that a map
-  between manifolds is a smooth locally trivial fibration with a manifold fibre. The pins have
-  smooth atlases on regular levels (`TauCeti.regularLevelChartedSpace`) and smooth fibre bundles
-  built on the total space of a fibre bundle (`TauCeti.ContMDiffFiberBundle`), but no notion of a
-  smooth locally trivial fibration for a given map between manifolds: Mathlib's
-  `Bundle.Trivialization` is topological.
 * Layer 4, the transversality of small spheres and the independence of the diffeomorphism type of
   the link and of its contact structure (README §4.2), stated for every germ of pure dimension
   with at most an isolated singular point: they need the smooth structure of the regular locus of
@@ -74,7 +76,9 @@ Not statable at the pins:
   from a complex manifold that is biholomorphic off the singular locus).
 
 The other definitions of the roadmap (Layer 2 and the rest of Layer 3) are README targets: they
-are not needed to state a headline theorem.
+are not needed to state a headline theorem. The tube form and the isolated case of Milnor's
+fibration theorem (README §4.4), which refine Milnor's form on the closed tube, are README targets
+as well.
 -/
 
 @[expose] public section
@@ -272,6 +276,33 @@ theorem milnorFibre_finiteCWType {n : ℕ} (f : EuclideanSpace ℂ (Fin (n + 1))
     (x : EuclideanSpace ℂ (Fin (n + 1))) (hf : AnalyticAt ℂ f x) :
     ∃ ε₀ > 0, ∀ ε, 0 < ε → ε < ε₀ → ∃ δ₀ > 0, ∀ δ : ℂ, δ ≠ 0 → ‖δ‖ < δ₀ →
       TauCeti.FiniteCWType ↥(ball x ε ∩ f ⁻¹' {f x + δ}) := by
+  sorry
+
+/-- README §4.4, Milnor's fibration theorem in Milnor's form, read on the unit sphere: let `f` be
+holomorphic near `0` in `ℂⁿ⁺¹` with `f 0 = 0`. For every small `ε > 0`, the map
+`φ(z) = f(εz)/|f(εz)|` from the open subset of the unit sphere where `f(ε ·)` does not vanish to
+the unit circle is a smooth locally trivial fibration whose fibre `F` is a smooth manifold of real
+dimension `2n`: it has an atlas of trivializations (Tau Ceti's `TauCeti.MapFiber.Atlas`) that are
+diffeomorphisms onto their images (`TauCeti.MapFiber.Atlas.IsContMDiff`). The scaling `z ↦ εz`
+carries the unit sphere onto `S_ε` and `φ` onto `f/|f| : S_ε ∖ L_V → S¹`. The instance argument is
+the real dimension `2n + 2` of `ℂⁿ⁺¹`, which Mathlib's atlas of the sphere asks for (Seade, *On
+Milnor's fibration theorem and its offspring after 50 years*, Theorem 4.1). -/
+theorem milnorFibration_sphere {n : ℕ} (f : EuclideanSpace ℂ (Fin (n + 1)) → ℂ)
+    (hf : AnalyticAt ℂ f 0) (hf0 : f 0 = 0)
+    [Fact (Module.finrank ℝ (EuclideanSpace ℂ (Fin (n + 1))) = 2 * n + 1 + 1)] :
+    ∃ ε₀ > 0, ∀ ε : ℝ, 0 < ε → ε < ε₀ →
+      ∃ (hW : IsOpen {z : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1 |
+          f ((ε : ℂ) • (z : EuclideanSpace ℂ (Fin (n + 1)))) ≠ 0})
+        (φ : (⟨_, hW⟩ : Opens (sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1)) → Circle),
+        (∀ z, (φ z : ℂ) =
+          f ((ε : ℂ) • ((z : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) :
+            EuclideanSpace ℂ (Fin (n + 1)))) /
+          ‖f ((ε : ℂ) • ((z : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) :
+            EuclideanSpace ℂ (Fin (n + 1))))‖) ∧
+        ∃ (F : Type) (_ : TopologicalSpace F)
+          (_ : ChartedSpace (EuclideanSpace ℝ (Fin (2 * n))) F)
+          (_ : IsManifold (𝓡 (2 * n)) ∞ F) (A : TauCeti.MapFiber.Atlas F φ),
+          A.IsContMDiff ∞ (𝓡 1) (𝓡 (2 * n)) (𝓡 (2 * n + 1)) := by
   sorry
 
 end TauCetiRoadmap.SeveralComplexVariablesDictionary
