@@ -1,0 +1,87 @@
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometry.1.1"
+from_fp = "62ff507dc425"
+to_fp = "bb6b67218bf6"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: Layer 1 Dependencies gains a sentence that the new 1.8-1.10 use SchemeAndStackFoundations 0.32, 2.20, 2.28; this unit's text and Lean statements are unchanged."
+
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometry.1.1a"
+from_fp = "d6144fff78ff"
+to_fp = "4358a7e17992"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: Layer 1 Dependencies gains a sentence that the new 1.8-1.10 use SchemeAndStackFoundations 0.32, 2.20, 2.28; this unit's text and Lean statements are unchanged."
+
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometry.1.2"
+from_fp = "5fa6ba5e9480"
+to_fp = "157b0bcdfcf7"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: Layer 1 Dependencies gains a sentence that the new 1.8-1.10 use SchemeAndStackFoundations 0.32, 2.20, 2.28; this unit's text and Lean statements are unchanged."
+
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometry.1.3"
+from_fp = "a0791bbe2400"
+to_fp = "51246712bd58"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: Layer 1 Dependencies gains a sentence that the new 1.8-1.10 use SchemeAndStackFoundations 0.32, 2.20, 2.28; this unit's text and Lean statements are unchanged."
+
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometry.1.4"
+from_fp = "ef30b1fb61cf"
+to_fp = "148add5e681b"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: Layer 1 Dependencies gains a sentence that the new 1.8-1.10 use SchemeAndStackFoundations 0.32, 2.20, 2.28; this unit's text and Lean statements are unchanged."
+
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometry.1.5"
+from_fp = "efa03e92fa3d"
+to_fp = "12a24323ac50"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: Layer 1 Dependencies gains a sentence that the new 1.8-1.10 use SchemeAndStackFoundations 0.32, 2.20, 2.28; this unit's text and Lean statements are unchanged."
+
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometry.1.5a"
+from_fp = "e70c125790c5"
+to_fp = "a7a891810838"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: Layer 1 Dependencies gains a sentence that the new 1.8-1.10 use SchemeAndStackFoundations 0.32, 2.20, 2.28; this unit's text and Lean statements are unchanged."
+
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometry.1.6"
+from_fp = "5a37f4f1f086"
+to_fp = "52c48faf5608"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: Layer 1 Dependencies gains a sentence that the new 1.8-1.10 use SchemeAndStackFoundations 0.32, 2.20, 2.28; this unit's text and Lean statements are unchanged."
+
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometry.1.7"
+from_fp = "161d80944ec9"
+to_fp = "bf4550f559cc"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: Layer 1 Dependencies gains a sentence that the new 1.8-1.10 use SchemeAndStackFoundations 0.32, 2.20, 2.28; this unit's text and Lean statements are unchanged."
+
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometry.1.7a"
+from_fp = "82f9cfb09d65"
+to_fp = "4d16272f9a27"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: Layer 1 Dependencies gains a sentence that the new 1.8-1.10 use SchemeAndStackFoundations 0.32, 2.20, 2.28; this unit's text and Lean statements are unchanged."
+
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometry.Layer1"
+from_fp = "4fdd7e6ffe66"
+to_fp = "8d5f3bc5e89c"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: Layer 1 Dependencies gains a sentence that the new 1.8-1.10 use SchemeAndStackFoundations 0.32, 2.20, 2.28; this unit's text and Lean statements are unchanged."
