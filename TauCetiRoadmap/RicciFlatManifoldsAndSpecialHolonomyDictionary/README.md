@@ -4,7 +4,14 @@
 special holonomy states its theorems: Calabi–Yau manifolds with conical and cylindrical ends,
 G₂-structures and metrics with holonomy G₂, hypersymplectic four-manifolds, Kovalev's twisted
 connected sums with their polarising lattices, and compact irreducible holomorphic symplectic
-manifolds with their Beauville–Bogomolov–Fujiki form. Each object is defined in the generality those
+manifolds with their Beauville–Bogomolov–Fujiki form. That work includes Crowley, Goette and
+Nordström's analytic ν̄-invariant, which shows that moduli spaces of G₂-metrics can be disconnected,
+Conlon and Hein's classification of asymptotically conical Calabi–Yau manifolds, Li and Zhou's
+theorem on Kähler compactifications of ℂⁿ, Liu's compactness theorem for hyperkähler and torsion-free
+hypersymplectic four-manifolds with boundary, Debarre, Huybrechts, Macrì and Voisin's Riemann–Roch
+polynomials and classification of hyper-Kähler fourfolds, Maulik, Shen, Yin and Zhang's proof of the
+D-equivalence conjecture for K3^[n]-type, and Charles's birational boundedness theorem with its
+application to the Tate conjecture for K3 surfaces. Each object is defined in the generality those
 theorems use, with the short facts that make it meaningful and computed Checks that fix every
 convention. The existence, gluing, deformation and classification theorems of the subject are cited
 and are not targets. Manifolds are smooth, Hausdorff and second countable, and every complex
@@ -757,8 +764,8 @@ topology on smooth 3-forms of ComplexKahlerGeometry §5.3, with no torsion condi
 they are *homotopic up to diffeomorphism* when φ′ is homotopic to `f*φ` for a diffeomorphism f of M
 (Tau Ceti `TauCeti.Diff`; GeometricTopology §3.1) (CGN25, Introduction, the paragraph after
 questions (i)–(iii)). For a spin structure P of M, replacing diffeomorphisms by the diffeomorphisms
-preserving P, the spin diffeomorphisms of SpinGeometry §4.5, gives homotopy up to spin
-diffeomorphism, the relation of CGN25, Section 1.1. Prove:
+preserving P (the underlying maps of the spin diffeomorphisms of SpinGeometry §4.5) gives homotopy
+up to spin diffeomorphism, the relation of CGN25, Section 1.1. Prove:
 
 - The three relations are equivalence relations; Diff(M) acts on homotopy classes by pullback, and
   the diffeomorphisms preserving P act on them as a subgroup.
@@ -848,8 +855,8 @@ specified, contained in G₂), with this topology, modulo pullback by Diff(M), w
 
 - for a homotopy class 𝔥 of G₂-structures (§5.3), the metrics `g_φ` with φ torsion-free in 𝔥 and
   holonomy G₂, modulo the diffeomorphisms f with `f* 𝔥 = 𝔥`;
-- for a spin structure P of M, the quotient by the diffeomorphisms preserving P, the spin
-  diffeomorphisms of SpinGeometry §4.5, instead of Diff(M);
+- for a spin structure P of M, the quotient by the diffeomorphisms preserving P (the underlying maps
+  of the spin diffeomorphisms of SpinGeometry §4.5) instead of Diff(M);
 - the quotient by the subgroup Diff₀(M) of diffeomorphisms isotopic to the identity, the final maps
   of smooth diffeotopies (Tau Ceti `TauCeti.Diffeotopy`; a subgroup since diffeotopies compose and
   invert, `TauCeti.Diffeotopy.trans` and `TauCeti.Diffeotopy.symm`), which lies in the identity
@@ -857,8 +864,8 @@ specified, contained in G₂), with this topology, modulo pullback by Diff(M), w
 
 Prove: the actions are well defined and continuous; `f* g_φ = g_(f*φ)`, so the first variant is well
 defined; Diff₀(M) is contained in the group of diffeomorphisms preserving P (SpinGeometry §4.5), so
-the quotients by Diff₀(M), by spin diffeomorphisms and by Diff(M) map onto one another in that
-order. Joyce's theorem that torsion-free G₂-structures modulo diffeomorphisms isotopic to the
+the quotients by Diff₀(M), by the diffeomorphisms preserving P and by Diff(M) map onto one another
+in that order. Joyce's theorem that torsion-free G₂-structures modulo diffeomorphisms isotopic to the
 identity form a smooth manifold of dimension b³(M), locally modelled on H³(M; ℝ) through `φ ↦ [φ]`,
 is not part of the definition.
 
@@ -870,8 +877,9 @@ diffeomorphisms); RiemannianGeometry §1.4 (the Riemannian holonomy group); Tau 
 
 - Pullback by a diffeomorphism conjugates holonomy, so Diff(M) acts on G₂-metrics; `g ↦ c² g`
   preserves holonomy, so ℝ_(>0) acts on the moduli space.
-- Diffeomorphisms isotopic to the identity preserve every spin structure, so they are spin
-  diffeomorphisms, and the three quotients map onto one another in the stated order.
+- Diffeomorphisms isotopic to the identity preserve every spin structure, so Diff₀(M) lies in the
+  group of diffeomorphisms preserving P, and the three quotients map onto one another in the
+  stated order.
 - The flat torus T⁷ has holonomy {1}: it lies in the variant "contained in G₂" and not in the moduli
   space of G₂-metrics.
 
