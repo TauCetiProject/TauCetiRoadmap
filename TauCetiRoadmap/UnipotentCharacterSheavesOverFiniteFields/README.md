@@ -548,8 +548,11 @@ EtaleDualityAndPerverseSheaves §5.1 supplies arithmetic/geometric derived-Hom
 and perverse full faithfulness. Section 5.11 supplies scheme Weil pairs and Frobenius-aware geometric Hom;
 §0.1 adapts them to arithmetic equivariance using the supplied stack category.
 Section 5.12 supplies the
-pure-perverse dual/conjugate trace comparison, including the compatible
-intermediate-extension theorem used in its proof.
+pure-perverse dual/conjugate trace comparison over every finite extension.
+Its intermediate-extension input is (E,I)-compatibility of alternating local
+L-functions for pure perverse sheaves, applied to the two algebraic coefficient
+embeddings related by conjugation. It factors a locally closed stratum through
+its closure; it does not compare stalk cohomology degree by degree.
 DeligneWeightsAndPurity §§0.15, 5.2, 5.5, 8.1–8.2, 8.5, 8.8, 8.11 supply
 twists, Weil descent distinctions, weight normalization and six-operation
 bounds. EtaleCohomologyFoundations §§F.10.1–F.10.3 supply finite-field

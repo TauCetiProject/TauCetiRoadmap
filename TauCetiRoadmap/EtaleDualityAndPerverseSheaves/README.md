@@ -6148,40 +6148,122 @@ Extend this statement to perfect varieties through étale invariance and
 to equivariant sheaves through their underlying complexes. It is not
 asserted for arbitrary weight-zero complexes without the perverse condition.
 
-Build the compatibility theorem needed in the proof: for compatible pure
-lisse coefficient systems on a smooth locally closed stratum, their shifted,
-weight-normalized intermediate extensions are compatible. Compatibility means
-equality, under the specified coefficient embeddings, of alternating
-Frobenius traces at every closed point over every finite extension;
-equivalently, equality of the alternating products of stalk-cohomology
-characteristic polynomials. This makes no degree-by-degree assertion.
-Use a common algebraic coefficient field, a finite family of embeddings
-into the algebraic closures of the coefficient fields, ℓ≠p, and pure
-perverse systems on the stratum. Construct preservation of compatibility
-under intermediate extension by Gabber's theorem in Fujiwara §1.2 and
-Theorem 3, with those coefficient data retained. Apply it to
-the two embeddings related by complex conjugation and to a weight-zero
-lisse local system and its dual, and use the simple intermediate-extension
-description of pure perverse sheaves. Retain the chosen rank-one line for
-half Tate normalization, and pass through finite perverse composition series
+**Compatible systems and intermediate extension.** Let E be a field of
+characteristic zero and I a set of pairs α=(ℓ,ι_α), where ℓ≠p and
+ι_α:E↪ℚ̄_ℓ. For K_α in the bounded constructible category, use its
+Grothendieck class Σ_i (−1)ⁱ[ℋⁱK_α]. At a closed point x of degree d_x,
+with geometric Frobenius Fr_x on the geometric stalk, put
+`L_x(K_α,t)=∏_i det(1−t^(d_x)Fr_x | ℋⁱ(K_α)_x)^((−1)^(i+1))`.
+A system is (E,I)-compatible when each local L-function is the image of
+a rational function in E(t), and these E(t)-functions agree for every α.
+Equivalently, for every n≥1 and x∈X₀(𝔽_(qⁿ)), the alternating stalk traces
+are ι_α(a_x) for a common a_x∈E. The alternating characteristic product
+with exponent (−1)ⁱ is the reciprocal of L_x; it gives the same compatibility
+condition. This makes no degree-by-degree assertion. E need not be algebraic
+over ℚ, and I need not be finite.
+
+Prove that for an open immersion j:U₀↪X₀ and an (E,I)-compatible family
+of **pure perverse** sheaves K_α on U₀, the family j_!*K_α is
+(E,I)-compatible. Purity is an additional hypothesis, not a consequence of
+compatibility. For a smooth locally closed stratum, factor its inclusion
+as the open immersion into its closure followed by a closed immersion;
+apply this theorem to the open part and compatibility of closed direct
+image to the second part. Shift and Tate normalization are carried on the
+inputs before taking intermediate extension.
+
+Build the following proof interfaces in this order, using the coefficient
+categories and six operations of §§3.1–3.3 and the supplied duality.
+
+- On Grothendieck classes, prove preservation of (E,I)-compatibility under
+  the six operations and Verdier duality for separated finite-type morphisms.
+  This statement does not require purity. Pullback and tensor follow on stalks;
+  proper-support direct image uses the ordinary constructible
+  Grothendieck–Lefschetz formula for every positive power of Frobenius.
+  Deduce the remaining operations from the duality identities after the
+  duality step below.
+- Construct the abelian-variety Lang torsor used in that step: for an abelian
+  variety A₀/𝔽_q, with Fr_A its q-power Frobenius endomorphism,
+  `id−Fr_A` is finite étale and surjective, with kernel the
+  constant group A₀(𝔽_q). Use the smooth connected-group point-level Lang statement of
+  ReductiveGroupsPartII §RG2.3.7. Construct its torsor adapter on the native
+  `AbelianVariety` carrier: the differential of id−Fr_A is the identity,
+  properness and its zero-dimensional kernel give finiteness, and translations
+  identify every fibre with the kernel. This adds the finite-étale scheme
+  and local-system interface, rather than another point-level Lang theorem.
+  Give the character local systems of this finite torsor and Fourier
+  inversion on the finite abelian group A₀(𝔽_q), including the inverse
+  factor 1/|A₀(𝔽_q)|.
+- Prove the linear-recurrence lemma on finite-dimensional spaces of shifts:
+  an invertible recurrence sequence on a half-line has a unique two-sided
+  extension; over an algebraic closure its terms are sums of nⁱaⁿ with
+  a≠0. A recurrence sequence over an extension E′/E whose half-line
+  values lie in E descends to E, together with its two-sided extension. This is coefficient descent, including
+  nonsemisimple shift operators. Reduce duality compatibility Zariski
+  locally through closed embeddings of affine schemes and étale charts
+  to an abelian variety. Finite-field extension and the localization
+  identities for the supplied duality retain the stalk to be compared.
+  On the abelian variety put `T_n(b)=Σ_(r=0)^(n−1) Fr_Aʳ(b)`.
+  Define f_α,n(a) by summing t_(K_α)(b) over T_n(b)=a and g_α,n(a) by
+  summing t_(D K_α)(b) over T_n(b)=−a, for b∈A₀(𝔽_(qⁿ)).
+  Fourier transform uses the character χ(a); duality pairs the local
+  systems for χ and χ⁻¹. Global duality on proper A relates the resulting
+  positive and negative powers of the nonzero cohomological Frobenius eigenvalues.
+  Fourier inversion and the unique recurrence extension recover the common
+  E-valued traces of the dual family.
+- For intermediate extension, use purity of j_!*K_α and induction on the
+  dimension of X₀∖U₀. Reduce to one or two indices and a common input
+  weight w as in Fujiwara §3. Shrink a boundary stratum to be smooth of dimension d
+  with lisse cohomology. On it, j_!*K_α is the truncation
+  `τ_(≤−d−1) Rj_*K_α`. The retained stalk
+  cohomology has weights ≤w−d−1; duality, purity and the open–closed triangle
+  place the omitted cohomology strictly above that cutoff. Extract this
+  low-weight part from the common local L-functions of the compatible
+  Rj_* family. Keep this extraction on alternating L-functions, without
+  comparing individual cohomology degrees across coefficient fields.
+
+These are Fujiwara's Theorem 2 and Theorem 3 proof routes. They use the
+ordinary scheme trace formula, not the cohomological-correspondence formulas
+of Layer 6. The alteration/decomposition argument in his proof of Theorem 1
+establishes integrality of intersection-cohomology eigenvalues; it is not
+an input to this middle-extension argument.
+
+For the dual/conjugate trace application take E=ℚ̄, identified with the
+algebraic numbers in ℚ̄_ℓ, and the two embeddings given by inclusion and
+composition with complex conjugation. On a smooth stratum of dimension d,
+use L[d](d/2) and L∨[d](d/2) for L pure of weight zero; purity makes their
+local traces conjugate over every finite extension. Retain the chosen
+rank-one half-Tate line and its common algebraic Frobenius scalar: its
+positive square-root normalization is fixed by conjugation. Apply compatible
+intermediate extension, and pass through finite perverse composition series
 by trace additivity. Arithmetic pure objects can retain Frobenius Jordan
 blocks; no arithmetic semisimplicity is assumed.
 
-*Needs:* §§2.10, 3.1–3.3, 5.3;
+*Needs:* §§2.8, 2.10, 3.1–3.3, 5.3;
 EtaleCohomologyFoundations §§F.5–F.6, F.10.1–F.10.3;
+InverseGaloisAndArithmeticFundamentalGroups §IG.0.T3;
 SchemeAndStackFoundations §0.24;
-DeligneWeightsAndPurity §§0.15, 8.1–8.2, 8.19.
+JacobianChallenge §E.2;
+ReductiveGroupsPartII §RG2.3.7;
+DeligneWeightsAndPurity §§0.15, 8.1–8.2, 8.11, 8.19;
+Mathlib finite-dimensional linear algebra and finite-group character orthogonality.
 
 **Checks.** On a point, a pure weight-zero line with scalar a has
 dual scalar a⁻¹=conj(a). On a smooth curve, P=L[1](1/2) retains the
 minus sign in its trace on both sides. A sheaf of another weight requires
 a Tate factor; it must not be substituted into the stated weight-zero formula.
+A Frobenius line in each of degrees zero and one has local L-function 1,
+just as the zero complex does, although its degree-zero characteristic
+polynomial is nontrivial. For a unipotent two-by-two Jordan shift, the off-diagonal coefficient of
+its n-th power is n whereas its trace is 2; the recurrence lemma retains
+polynomial coefficients and does not require a semisimple shift operator.
 
 Source: Boyarchenko, arXiv:1006.2476v3, §6.3, Lemma 6.5 and Remark 6.6,
 pp. 29–30; Fujiwara, Independence of ℓ for intersection cohomology (after
-Gabber), §1.2 and Theorem 3, Adv. Stud. Pure Math. 36 (2002), pp. 145–151.
-The precise hypotheses and proof prerequisites of Fujiwara’s original text
-remain unverified; this formulation records Boyarchenko’s application only.
+Gabber), Adv. Stud. Pure Math. 36 (2002): §1.1, pp. 145–146 (classes and
+geometric Frobenius); §1.2, p. 146 (compatibility); Theorems 2–3,
+pp. 146–147; §2, pp. 147–148 (recurrences); §3, pp. 148–150 (six operations)
+and p. 150 (middle extension). The printed pages are the same pages in the
+[MSJ-linked ASPM archive scan](http://www.mathbooks.org/aspm/aspm36/aspm36.pdf#page=145).
 
 ### Examples
 
@@ -6191,7 +6273,7 @@ A nontrivial arithmetic unipotent Jordan extension of the unit object is pure bu
 
 Layers 0–4; DeligneWeightsAndPurity §§0, 5–8 and 9.6–9.12; AutomorphicLFunctionsAndLocalFactors AL.3.10.10 (Normalized scheme intersection-complex purity: IC⁰ purity, affine weight criterion, subquotient weight bounds); FourierDeligneTransform §2.7; InverseGaloisAndArithmeticFundamentalGroups §§IG.0.T1, IG.5.8; SchemeAndStackFoundations §§0.7, 0.9, 3.2, 4.11 and EtaleCohomologyFoundations §§F.0–F.6, F.10.4–F.10.5 for spreading out to arithmetic models, generic base change and torsor descent; Mathlib finite-length abelian-category and kernel/biproduct APIs.
 
-Sections 5.11–5.12 additionally use SchemeAndStackFoundations §§0.24, 0.29 and DeligneWeightsAndPurity §§0.15, 8.19 for scheme perfection/Frobenius and normalized pure perverse traces.
+Sections 5.11–5.12 additionally use SchemeAndStackFoundations §§0.24, 0.29 and DeligneWeightsAndPurity §§0.15, 8.11, 8.19 for scheme perfection/Frobenius, weight bounds and normalized pure perverse traces. Section 5.12 uses InverseGaloisAndArithmeticFundamentalGroups §IG.0.T3 for ordinary constructible traces and JacobianChallenge §E.2 for the native abelian-variety carrier in the Lang-torsor argument, with ReductiveGroupsPartII §RG2.3.7 for point-level Lang surjectivity.
 
 ## Layer 6: cohomological correspondences and contracting trace formulas
 
@@ -8026,11 +8108,11 @@ equivariant roadmap, outside this scheme-only comparison.
 
 ### From geometric roadmaps
 
-SchemeAndStackFoundations §0.7 supplies the dimension function and its specialization properties; §0.9 supplies approximation of finite geometric diagrams. EtaleCohomologyFoundations §§G.1–G.3 supply Nagata compactifications and common refinements. Mathlib `exists_finite_inj_algHom_of_fg` (RingTheory/NoetherNormalization.lean) supplies affine Noether normalization, with SchemeAndStackFoundations §0.7 for dimension bounds; §0.20 of that roadmap supplies finiteness of normalization; its §§2.1–2.17 supply the étale site, Kummer and sheaf/Galois cohomology, topological invariance and pro-étale foundations; §§4.11, 5.4–5.6 supply blow-ups, projective and flag geometry, normal bundles, normal cones, deformation and Chow intersection operations (`Chow.gysin` in §5.5; `Chow.intersect`, `proper_intersection` and `Chow.graphPullback` in §5.6). Section 1.3 constructs the Euler–Tor comparison with this intersection product. AlgebraicVectorBundles L0A–L0C supplies finite locally free sheaves, rank, tensor, sums, duals and determinants. JacobianChallenge Layers A, D and F supply divisor degree, the Jacobian with principal polarization and Abel–Jacobi. AbelianSchemesAndArithmeticModuli §A3 supplies the perfect alternating Weil pairing on torsion of a principally polarized abelian variety. The curve cup/Weil-pairing identification is the curve input of EtaleCohomologyFoundations §0.11, not an application of the higher-dimensional duality proved from it.
+SchemeAndStackFoundations §0.7 supplies the dimension function and its specialization properties; §0.9 supplies approximation of finite geometric diagrams. EtaleCohomologyFoundations §§G.1–G.3 supply Nagata compactifications and common refinements. Mathlib `exists_finite_inj_algHom_of_fg` (RingTheory/NoetherNormalization.lean) supplies affine Noether normalization, with SchemeAndStackFoundations §0.7 for dimension bounds; §0.20 of that roadmap supplies finiteness of normalization; its §§2.1–2.17 supply the étale site, Kummer and sheaf/Galois cohomology, topological invariance and pro-étale foundations; §§4.11, 5.4–5.6 supply blow-ups, projective and flag geometry, normal bundles, normal cones, deformation and Chow intersection operations (`Chow.gysin` in §5.5; `Chow.intersect`, `proper_intersection` and `Chow.graphPullback` in §5.6). Section 1.3 constructs the Euler–Tor comparison with this intersection product. AlgebraicVectorBundles L0A–L0C supplies finite locally free sheaves, rank, tensor, sums, duals and determinants. JacobianChallenge Layers A, D and F supply divisor degree, the Jacobian with principal polarization and Abel–Jacobi. Its §E.2 supplies the native abelian-variety carrier and projectivity for the Lang-torsor adapter of §5.12, which uses the point-level Lang statement of ReductiveGroupsPartII §RG2.3.7. AbelianSchemesAndArithmeticModuli §A3 supplies the perfect alternating Weil pairing on torsion of a principally polarized abelian variety. The curve cup/Weil-pairing identification is the curve input of EtaleCohomologyFoundations §0.11, not an application of the higher-dimensional duality proved from it.
 
 LefschetzPencilsAndVanishingCycles §§0.5–0.8 supply nearby cycles with a chosen geometric generic point, the vanishing triangle and their stated quasi-finite exchange maps; the all-finite-type and normalized-adic specialization extension is constructed in §6.4; §§3.3–3.5 supply pencil-axis geometry, Veronese re-embedding and smooth pencils; §7b.7 supplies generic restriction in its stated range. ReductiveGroups Layer 4 supplies diagonalizable groups, characters and semisimple elements. Section 7.4 constructs the diagonalizable reduced cyclic closure in semisimpleCyclicClosure_diagonalizable. Exact projection to character spaces is used only on finite-dimensional rational representations in the finite-jet argument of §7.4.
 
-FourierDeligneTransform §2.7 supplies the Euler–Poincaré formula with Swan conductors for lisse sheaves on smooth affine curves over an algebraically closed field of characteristic `p`, with free coefficients over finite local rings, finite fields, finite `E/ℚ_ℓ` and `ℚ̄_ℓ`, and with compact supports; §5.2 imports it. InverseGaloisAndArithmeticFundamentalGroups §IG.0.T1 supplies the graph–diagonal formula for endomorphisms of smooth proper curves, and §IG.5.8 (*Euler characteristic of `ℓ`-torsion local systems on affine curves*) the Brauer-character form of Raynaud's argument in characteristic `p`; §5.2 uses both in characteristic zero. InverseGaloisAndArithmeticFundamentalGroups §IG.0.T3 supplies the rational trace formula for all powers of Frobenius, which §7.6 applies to twisted Frobenius endomorphisms; SchemeAndStackFoundations §1.24 supplies the Galois descent that produces the twisted forms.
+FourierDeligneTransform §2.7 supplies the Euler–Poincaré formula with Swan conductors for lisse sheaves on smooth affine curves over an algebraically closed field of characteristic `p`, with free coefficients over finite local rings, finite fields, finite `E/ℚ_ℓ` and `ℚ̄_ℓ`, and with compact supports; §5.2 imports it. InverseGaloisAndArithmeticFundamentalGroups §IG.0.T1 supplies the graph–diagonal formula for endomorphisms of smooth proper curves, and §IG.5.8 (*Euler characteristic of `ℓ`-torsion local systems on affine curves*) the Brauer-character form of Raynaud's argument in characteristic `p`; §5.2 uses both in characteristic zero. InverseGaloisAndArithmeticFundamentalGroups §IG.0.T3 supplies the rational trace formula for all powers of Frobenius, used by §5.12 for compatibility of proper-support direct image and by §7.6 for twisted Frobenius endomorphisms; SchemeAndStackFoundations §1.24 supplies the Galois descent that produces the twisted forms.
 
 The following small geometric interfaces are required in addition to those headings. For a smooth centre, identify the exceptional divisor and its normal line with the conventions above. For a relatively ample line on a universally closed scheme, the complement of a section divisor is affine (Stacks Lemma 29.44.18, Tag 0EKE). Generic affine hyperplanes are smooth for a smooth source with unramified map, as in Katz, *Affine cohomological transforms*, Lemma 3.5, p.182. For fixed multidegree, the open locus of smooth complete intersections in the product of defining-form projective spaces has geometrically irreducible nonempty characteristic fibres and contains a member with a smooth ample chain. Section 4.3 proves the cohomology calculation first for that member and transports it to every smooth complete intersection by proper smooth base change; it does not require a smooth chain for each prescribed presentation. Their tangent–normal exact sequence gives `c(T_X)=(1+h)^{N+1}∏(1+d_i h)⁻¹` and `deg h^m=∏d_i`. The elementary geometric identifications and the two incidence/affineness lemmas are proved in the relevant Layer 4 subsections from the cited scheme geometry; their conclusions are not inferred from weak Lefschetz.
 
