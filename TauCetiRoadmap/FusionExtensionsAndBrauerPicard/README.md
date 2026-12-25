@@ -11,13 +11,6 @@ admits a pentagon-coherent associator precisely when its O₄ class vanishes.
 The choices are H² and H³ torsors, respectively, rather than canonically
 chosen cohomology classes.
 
-It also computes the Picard crossed module of every braided pointed
-fusion category, including degenerate quadratic forms, by finite
-character-dual homomorphisms with an explicit nonadditive group law,
-boundary and action. The computation retains the actual quadratic form,
-not just its polar bicharacter, and supplies explicit kernel and cokernel
-quotients.
-
 TensorMoritaAndCentres supplies exact bimodule categories, balanced
 products and centre transport. CohomologyOfGroups supplies cochains,
 cohomology with nontrivial coefficient actions. This roadmap constructs
@@ -164,8 +157,7 @@ equivalences and the centre comparison, including its tensor and unit
 maps. Construct the action h(B,β)=(hB,hβ), with
 (hβ)(x,y)=β(h⁻¹x,h⁻¹y), and prove boundary equivariance.
 
-Source: [DN] §5.1, Proposition `B,beta`, Corollary `Alexei's list`
-and its following alternative boundary formula.
+Source: [DN] §5.1, Proposition 5.5, Corollary 5.6 and Remark 5.7.
 *Needs:* §§0.4, 1.5; ConcreteFusionCategories §§2.3–2.4;
 Mathlib finite groups and quotient groups.
 
@@ -188,9 +180,8 @@ biduality. Establish α_(f⋄g)=α_f∘α_g, then the group isomorphism
 P(A,q)≃Pic(C(A,q)) through §1.4's prescribed centre transport.
 Construct the inverse maps with the balanced product comparison.
 
-Source: [DN] §5.3, Proposition `alpha from f`, equations `our alpha`,
-`introducing P(a,q)`, `diamond`, `f inverse`, Proposition
-`P(A,q) is a group`, Corollary `P iso P`.
+Source: [DN] §5.3, Proposition 5.11 and equations (72), (76)–(79),
+Proposition 5.12, Remark 5.13 and Corollary 5.14.
 *Needs:* §1.4; ConcreteFusionCategories §§2.1, 2.4;
 Mathlib homomorphisms, additive endomorphisms and finite group isometries.
 
@@ -207,8 +198,9 @@ Compute ∂f=id_A−fσ̃ and the action of h∈O(A,q):
 {}^h f=h∘f∘h*, where h*:Â→Â is φ↦φ∘h. This is a well-typed
 contravariant character map, not the inverse of h on A. Prove the
 boundary and Peiffer laws and package the crossed-module isomorphism
-with the categorical Picard construction. For nondegenerate q recover
-P(A,q)≃O(A,q) with its explicit inverse.
+with the categorical Picard construction using [`TauCeti.CrossedModule`][crossed-module].
+For nondegenerate q recover
+P(A,q)≃O(A,q) with inverse h↦(id_A−h)∘σ̃⁻¹.
 
 For σ̃=0 express P by skew bicharacters
 b(φ,ψ)=ψ(fφ) on Â with characteristic element q∈Â:
@@ -222,16 +214,18 @@ alternating bicharacters and H²(Â,k×). Retain the diagonal condition
 for symmetric non-Tannakian categories, rather than replacing it by
 alternation.
 
-Source: [DN] §§5.3–5.4, Remark `comparing 2 parameterizations`, equation
-` f from B, beta`, equations `partial`, `action`, and the symmetric
-examples following `P iso P`.
+Source: [DN] §§5.3–5.4, Remark 5.15 and equation (84), Example 5.16(i)–(ii)
+and equations (85)–(87). In (87) the input on the character group is
+precomposition by h, as follows by conjugating with the displayed lift
+(a,φ)↦(h(a),φ∘h⁻¹). The symmetric presentation uses (76) and biduality.
 *Needs:* §§0.5, 1.5, 1.7–1.8; ConcreteFusionCategories §2.4;
-CohomologyOfGroups §6.1; Tau Ceti crossed-module API.
+CohomologyOfGroups §6.1; Tau Ceti `TauCeti.CrossedModule`.
 
 **Checks.** For sVec, A=C₂ and q(1)=−1, P=C₂ and ∂ is trivial.
-For A=C₄ and q(a)=(−1)^a, P=1. Their order-two q characters are,
-respectively, a direct summand and not a direct summand in Â; the
-diagonal relation must distinguish these cases. For an odd cyclic
+For A=C₄ and q(a)=(−1)^a, P=1. In both cases the condition on
+f(φ)=pφ in cyclic coordinates is p(p−1)=0 mod 2 for sVec and
+p(p−2)=0 mod 4 for C₄. These values contradict the two branches of
+[DN] Example 5.16(iii) (v1 p. 29 and journal p. 1399). For an odd cyclic
 Tannakian example P=1.
 
 ### 1.10 Pointed transparent induction and exact cokernel quotients
@@ -240,22 +234,35 @@ Let R=rad(b_q). Prove the induction
 j:Pic(C(R,q|_R))→ker ∂ is an isomorphism in these pointed categories.
 In P coordinates, j is restriction Â→R̂ followed by f_R:R̂→R
 and inclusion in A. Construct its inverse from fσ̃=0: using the
-transpose/inverse identity also prove σ̃f=0, then descend f through
+transpose/inverse identity also prove σ̃f=0. Identify im σ̃=Ann(R)
+by the dual exact sequence and cardinalities, then descend f through
 Â/Ann(R)≃R̂. Prove both comparisons and naturality. This is a pointed
 strengthening of §1.6, not a claim for arbitrary braided categories.
 
 Construct G=O(A,q), I=im(∂:P→G), and the restriction homomorphism
 ρ:G→O(R,q|_R). Prove I normal and I≤ker ρ. Compute coker ∂=G/I
 and ker(G/I→O(R,q|_R))≃ker ρ/I, obtaining the exact sequence
-1→ker ρ/I→G/I→im ρ→1. No surjectivity onto O(R,q|_R) is assumed.
-Provide a terminating finite-coordinate construction of P, I, G, the
-restriction map, equivalence classes and quotient multiplication for any
-finite A, using the complete conditions of §§1.8–1.9. It must output
-the actual image and kernel, not replace ker ρ/I by a guessed Hom group.
-Choose a primitive 2N-th root for N the exponent of A, prove q's values
-are 2N-th roots and all character values are N-th roots, and code the
-finite scalar equations in ZMod(2N). Give the root-choice and
-elementary-divisor transport comparisons; no enumeration of k× is used.
+1→ker ρ/I→G/I→im ρ→1.
+
+Prove the following congruence presentation of this sequence. Let N be
+the exponent of A and ζ a primitive 2N-th root in k. Since
+q(a)²=b_q(a,a), the values of q lie in μ_(2N) and those of b_q and of
+all characters in μ_N. Write q(a)=ζ^(q̄(a)), where q̄ takes values in
+ZMod(2N), and identify Â with D=Hom(A,ZMod(N)) using ζ². Write
+E:ZMod(N)→ZMod(2N) for the injective additive map t↦2t, and
+S:A→D for the map with
+E(S(a)(x))=q̄(a+x)−q̄(a)−q̄(x). Thus R=ker S.
+
+In these coordinates P consists of the additive maps f:D→A for which
+id_D−Sf is bijective and E(t(f(t)))=q̄(f(t)) for every t∈D. Its product
+is f+g−fSg. The group G consists of h∈Aut(A) satisfying q̄∘h=q̄.
+Here I is exactly {id_A−fS : f∈P}; ρ sends h to h|_R, and ker ρ
+consists of h fixing every r∈R. The two quotients use the relation
+h⁻¹h′∈I and the product [h][h′]=[h∘h′], and the last term consists
+of the restrictions h|_R with h∈G. Prove that changing ζ by a
+unit power or transporting along a different elementary-divisor
+presentation carries these solution groups, quotients and maps
+isomorphically to the new coordinates.
 
 For A=C₄, q(a)=i^(a²), compute R={0,2}, q|_R=1,
 P={0,1} in cyclic character coordinates, ∂P={1,3}=O(A,q), and
@@ -264,10 +271,10 @@ calculation even with a Tannakian transparent centre. Derive all these
 values from the character/α_f formulas and compare with the categorical
 centre and induction maps.
 
-Source: [DN] §5.5, Proposition `Ker partial`, the formula for j, and
-the canonical cokernel restriction from §4.3. The exact quotient here
-follows the actual boundary image; `ext`'s stronger Hom-group
-identification is not a target.
+Source: [DN] §5.5, Proposition 5.17 and its formula for j, and §4.4,
+equations (61)–(62). The congruence presentation uses Example 2.2 and
+§§1.8–1.9. The C₄ check also contradicts the kernel identification in
+[DN] Proposition 5.18 (v1 pp. 30–31 and journal pp. 1401–1402).
 *Needs:* §§1.6, 1.8–1.9; ConcreteFusionCategories §§2.2, 2.4;
 Mathlib finite groups, homomorphism kernels/images and quotient groups.
 
@@ -472,15 +479,11 @@ balanced universal properties, quotient groups, group actions and scalar
 cohomology carriers. New categorical 2-group structures extend this data;
 no placeholder Prop field replaces their pentagon laws.
 
-### Finite and pointed Picard suppliers
+### From ConcreteFusionCategories
 
-The finite sections §§0.4–0.5 and 1.3–1.6 are specified in PR #6860
-at `b6fbffa8ed79179560134604073677cac54460f4`. The pointed consumer
-sections here reuse those constructions and prove their explicit coordinate
-comparisons. ConcreteFusionCategories §§2.3–2.4 are added in this same
-change and supply the module parameters, character duality, centre Q,
-transpose and canonical embeddings. Its scalar convention is explicitly
-converted before computing β or α-induction.
+Use §§2.3–2.4 for the module parameters, dual exact sequence, centre
+form Q, transpose and canonical embeddings. Convert the scalar
+convention before computing β or the α-induction constraints.
 
 ## References
 
@@ -491,9 +494,9 @@ converted before computing β or α-induction.
   proof), §§9.2/10 (TY and Lagrangian calculations).
 
 - [DN] A. Davydov, D. Nikshych, *The Picard crossed module of a braided
-  tensor category*, arXiv:1202.0061, §2.9, Theorem 4.3, Lemma 4.4,
-  Remark 4.5 and Corollary 4.6.
-  For the pointed computation use
-  [arXiv:1202.0061v1](https://arxiv.org/abs/1202.0061v1), §§5.1–5.5
-  and the specific source labels in §§1.7–1.10. The quadratic and
-  boundary conditions are retained in every finite quotient computation.
+  tensor category*, Algebra & Number Theory 7 (2013), no. 6, 1365–1403,
+  [doi:10.2140/ant.2013.7.1365](https://doi.org/10.2140/ant.2013.7.1365).
+  Section and result numbers here follow
+  [arXiv:1202.0061v1](https://arxiv.org/abs/1202.0061v1).
+
+[crossed-module]: https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Algebra/Group/CrossedModule/Basic.lean

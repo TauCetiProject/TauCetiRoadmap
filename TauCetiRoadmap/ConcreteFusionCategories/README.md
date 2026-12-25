@@ -11,12 +11,6 @@ and a scalar τ with τ²=|A|⁻¹. Group-theoretical categories are realized
 as bimodules over the subgroup algebras in pointed categories, with their
 Morita witnesses retained.
 
-For braided pointed categories, it also constructs the subgroup/bilinear-form
-coordinates of all indecomposable modules and the quadratic coordinates of
-their Drinfeld centres, including degenerate pre-metric groups. These
-constructions supply the explicit pointed Picard crossed-module computation
-in FusionExtensionsAndBrauerPicard.
-
 PivotalSpherical supplies Vec_G^ω and Frobenius–Perron dimensions.
 InductionRestriction supplies projective representations and twisted group
 algebras. FiniteTensorAndExactModuleCategories and TensorMoritaAndCentres
@@ -208,24 +202,30 @@ action on simple objects, and the two α-induction maps on B. Prove their
 character formulas b↦β(b,−) and b↦β(−,b)⁻¹ with the induced
 module-functor constraints and tensor comparisons.
 
-Source: [DN] §5.1, equations `ac`, `def beta`, `rep`, `H3ab diagram`,
-`symb`, Proposition `betax`, Corollary `beta bijection`, Lemma `am`.
+Source: [DN] §5.1, equations (63)–(68), Proposition 5.1, Corollary 5.2,
+Remark 5.3, Lemma 5.4 and the α-induction diagrams in the proof of
+Proposition 5.5.
 *Needs:* §§1.1–1.3, 2.1; CohomologyOfGroups §6.1;
 TensorMoritaAndCentres §§0.2, 1.3; Mathlib finite groups and scalar characters.
 
 **Checks.** For the trivial module stabilizer B=0 the module rank is
 |A|. B=A gives rank one only when the required cochain exists. For
 semion C(C₂,q), q(1)=i cannot be the diagonal of a bicharacter on C₂;
-there is no such full-stabilizer module. A nonsymmetric β and its
-inverse transpose give different α-induction constraints.
+there is no such full-stabilizer module. On B×B, the α⁺ and α⁻
+constraints agree exactly when b_q restricts to 1 on B×B, since their
+ratio is β(a,b)β(b,a)=b_q(a,b). With ζ a primitive cube root, the
+alternating β((a,b),(c,d))=ζ^(ad−bc) on B=A=C₃×C₃ has q=1 and gives
+agreement. The symmetric β(x,y)=ζ^(xy) on B=A=C₃ has q(x)=ζ^(x²) and
+gives distinct constraints ζ and ζ⁻¹ at (1,1).
 
 ### 2.4 Quadratic coordinates of a braided pointed centre
 
-Construct finite character duality Â=Hom(A,k×), the perfect evaluation
-pairing, canonical biduality, extension of a subgroup character, the dual
-exact sequence of B≤A, and transpose maps with their composition order.
-Use algebraic closedness and characteristic zero to obtain all required
-roots and characters, rather than assuming a self-duality of A.
+Use Mathlib's finite character duality Â=Hom(A,k×), perfect evaluation,
+canonical biduality and extension of subgroup characters. Package
+1→(A/B)̂→Â→B̂→1 with pullback along the quotient and restriction to B,
+and construct transpose maps with reversed composition order. Use the
+roots-of-unity instance over the algebraically closed characteristic-zero
+field k for this duality.
 
 Construct the braided equivalence Z(C(A,q))≃C(A⊕Â,Q), where
 Q(a,φ)=φ(a)q(a), with central object (a,φ) having source half-braiding
@@ -236,11 +236,12 @@ The polar pairing is
 B_Q((a,φ),(a',φ'))=φ'(a)φ(a')b_q(a,a').
 Define σ̃:A→Â by σ̃(a)(x)=b_q(a,x). Identify the two canonical
 central images with a↦(a,1) and a↦(a,σ̃(a)⁻¹), preserving q and q⁻¹.
-Prove their centralizer and intersection formulas and compare them with
-the categorical canonical embeddings.
+Prove the two images are each other's full centralizer for B_Q and have
+intersection {(a,1) : a∈rad(b_q)}. Identify these with the corresponding
+categorical centralizers and their common symmetric centre.
 
-Source: [DN] §5.2, equations `Q`, `half br`, `sigma from q` and
-the two displayed embeddings.
+Source: [DN] §5.2, Proposition 5.8 and equations (69)–(70), Remark 5.9
+and equation (71), and the two displayed embeddings after Remark 5.10.
 *Needs:* §§2.1–2.2; TensorMoritaAndCentres §3.1;
 Mathlib finite characters, monoidal centres and braided equivalences.
 
@@ -435,11 +436,19 @@ Reuse Finite, Fintype, Finset, Finsupp, group/subgroup/quotient carriers,
 Representation, group algebra, finite module, tensor and graded-category
 interfaces. Scalar associators and algebra objects extend those carriers.
 
-TensorMoritaAndCentres §1.3's general α-induction supplier is specified
-in PR #6631 at `2727390f38b643a25edf4e0fc4d0bff9c7a2aa13`.
-Its functors and natural transformations are used in §2.3, not rebuilt
-behind a private model. Finite character-duality and extension arguments
-needed for the pointed centre are constructed in §2.4.
+TensorMoritaAndCentres §1.3 supplies the two α-induction functors and their
+natural transformations for a braided category acting on a finite exact
+module. Section 2.3 computes their character constraints.
+
+For §2.4 use Mathlib's [finite character duality][finite-duality], including
+`CommGroup.forall_apply_eq_apply_iff` for separation,
+`CommGroup.monoidHomMonoidHomEquiv` with
+`CommGroup.apply_monoidHomMonoidHomEquiv` for biduality by evaluation,
+`MonoidHom.domRestrict_surjective` for extension, and
+`CommGroup.subgroupOrderIsoSubgroupMonoidHom` with
+`CommGroup.card_domRestrictHom_ker` for annihilators. The [separably
+closed field instance][closed-roots] supplies `HasEnoughRootsOfUnity` in characteristic
+zero. Section 2.4 assembles the dual exact sequence and transpose API.
 
 ## References
 
@@ -463,8 +472,13 @@ needed for the pointed centre are constructed in §2.4.
   theory*, Quantum Topol. 1 (2010), 209–273, arXiv:0909.3140, §9.2.
 
 - [DN] A. Davydov, D. Nikshych, *The Picard crossed module of a braided
-  tensor category*, [arXiv:1202.0061v1](https://arxiv.org/abs/1202.0061v1),
-  §§5.1–5.2, with the original TeX equation/result labels cited above.
+  tensor category*, Algebra & Number Theory 7 (2013), no. 6, 1365–1403,
+  [doi:10.2140/ant.2013.7.1365](https://doi.org/10.2140/ant.2013.7.1365).
+  Section and result numbers here follow
+  [arXiv:1202.0061v1](https://arxiv.org/abs/1202.0061v1).
 
 - [Siehler] J. Siehler, *Braided near-group categories*, arXiv:math/0011037,
   §2.2 for the TY associator table (braiding classification is not a target here).
+
+[finite-duality]: https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/GroupTheory/FiniteAbelian/Duality.lean
+[closed-roots]: https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/RingTheory/RootsOfUnity/AlgebraicallyClosed.lean
