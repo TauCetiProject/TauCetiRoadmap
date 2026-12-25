@@ -761,13 +761,13 @@ theorem _root_.TauCetiRoadmap.SieveMethodsAndPrimePatterns.SieveLattice.card_mul
     (s.card : ENNReal) * vol T ≤ vol B := by
   sorry
 
-/-- 0.12 Covering by a tile: with the tiling of `card_mul_measure_le_of_tiling`, if every `g`
-such that `x g` lies within distance `ρ` of some point of `B` belongs to `s`, then
-`vol(B) ≤ #s · vol(T)`; here `vol(B)` is the outer measure of an arbitrary set `B`. -/
+/-- 0.12 Covering by a tile: let `T` be a tile as in `card_mul_measure_le_of_tiling`, measurable
+or not. If every `g` such that `x g` lies within distance `ρ` of some point of `B` belongs to `s`,
+then `vol(B) ≤ #s · vol(T)`; here `vol` of an arbitrary set is its outer measure. -/
 theorem _root_.TauCetiRoadmap.SieveMethodsAndPrimePatterns.SieveLattice.measure_le_card_mul_of_tiling
     {E G : Type*} [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
     (vol : MeasureTheory.Measure E) [vol.IsAddLeftInvariant] (x : G → E) {T : Set E} {ρ : ℝ}
-    (hT : MeasurableSet T) (hTρ : T ⊆ Metric.closedBall 0 ρ)
+    (hTρ : T ⊆ Metric.closedBall 0 ρ)
     (htile : ∀ y : E, ∃! g, y - x g ∈ T) (s : Finset G) {B : Set E}
     (hB : ∀ g, (∃ y ∈ B, dist y (x g) ≤ ρ) → g ∈ s) :
     vol B ≤ (s.card : ENNReal) * vol T := by
