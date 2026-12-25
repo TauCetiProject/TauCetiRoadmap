@@ -405,14 +405,24 @@ Mathlib integer powers of units and symmetric monoidal functors.
 Source: Andersen–Petersen §§7.2–7.3; Gilmer–Masbaum §2 equation (1),
 §3 equation (2) and §8 equation (15).
 
-### 3.4 Choices, anomaly-free descent and comparison interfaces
+### 3.4 Choices and anomaly-free descent
 
 Prove natural transport of the weighted TQFT under compatible ribbon
 category equivalences, simple-representative changes and rank choices,
 recording the induced change of κ and all maps. When κ=1, prove descent to
-the ordinary oriented ribbon-graph bordism category. Give the comparison
-interface for an anomaly-free categorical centre. For a modular centre with
-κ=1, construct a monoidal natural isomorphism between the descended functor
+the ordinary oriented ribbon-graph bordism category. The comparison with
+an independently supplied centre functor is the downstream target of §3.5.
+
+*Needs:* §§1.2, 2.5, 3.3;
+Mathlib natural isomorphisms and quotient categories.
+
+**Check.** A semion category has D=√2 and κ=(1+i)/√2, so forgetting the
+integer extension is not justified by categorical modularity alone.
+
+### 3.5 Comparison with the anomaly-free centre functor
+
+For a modular centre with κ=1, construct a monoidal natural isomorphism
+between the descended functor
 of §3.3 and the anomaly-free centre surgery functor of
 TuraevViroCentreComparison §0.2, compatible with every labeled surface,
 sewing map and coupon-decorated graph-bordism map. Equality of closed
@@ -421,11 +431,11 @@ the special centre functor and its TV comparison; this roadmap owns only
 the displayed comparison from its general construction. The graded HQFT
 equivalence retains its existing owner.
 
-*Needs:* §§1.2, 2.5, 3.3; TauCetiRoadmap.TuraevViroCentreComparison §0.2;
-Mathlib natural isomorphisms and quotient categories.
+The centre supplier specializes §§3.1–3.4. This comparison follows that
+specialization and adds no reverse dependency to those sections.
 
-**Check.** A semion category has D=√2 and κ=(1+i)/√2, so forgetting the
-integer extension is not justified by categorical modularity alone.
+*Needs:* §3.4; TauCetiRoadmap.TuraevViroCentreComparison §0.2;
+Mathlib natural isomorphisms.
 
 ## Layer 4: duality, unitary structures and normalization
 
@@ -732,6 +742,12 @@ evaluation, closure and mirror/dual comparisons. Use the RT surgery
 roadmap §§0.1–0.2, 1.1, 2.1 for finite Kirby colors, sliding, the geometric
 surgery bridge and the relative weight-zero link invariant. Coupon graphs
 and boundary-handlebody relative surgery are constructed here.
+
+### From TuraevViroCentreComparison
+
+Section 3.5 compares §3.4's general descended functor with the supplied
+anomaly-free centre functor of §0.2. The supplier consumes §§3.1–3.4;
+none of those sections depends on this comparison or on the centre supplier.
 
 ### From Mathlib and Tau Ceti
 
