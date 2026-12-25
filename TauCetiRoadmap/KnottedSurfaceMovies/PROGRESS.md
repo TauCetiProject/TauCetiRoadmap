@@ -1,0 +1,12 @@
+# Progress log: KnottedSurfaceMovies
+
+An append-only record of what landed on the KnottedSurfaceMovies roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"3bf869a9e03cf1fa61ae1eb34db8d3c748e3fd5d","prs":["forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#19829"],"roadmap":"KnottedSurfaceMovies","to_sha":"f55e3bd6b47cc7c07822fbe7aeca57efcf54ec92"}-->
+## KnottedSurfaceMovies: 2026-12-24 to 2026-12-24 (`3bf869a` to `f55e3bd`)
+
+This roadmap's first work is the combinatorial bookkeeping for Morse movies. The three elementary events, [births, saddles and deaths](https://taucetiproject.org/docs/TauCeti/KnotTheory/Movie/MorseEvent.html#TauCeti.MorseEvent), are recorded together with [their Morse indices](https://taucetiproject.org/docs/TauCeti/KnotTheory/Movie/MorseEvent.html#TauCeti.MorseEvent.index) 0, 1 and 2, and the [Morse Euler count](https://taucetiproject.org/docs/TauCeti/KnotTheory/Movie/MorseEvent.html#TauCeti.KnotTheory.morseEulerCount) of a word of events is defined as the sum of (−1)^index, which is [#births − #saddles + #deaths](https://taucetiproject.org/docs/TauCeti/KnotTheory/Movie/MorseEvent.html#TauCeti.KnotTheory.morseEulerCount_eq_count) (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/19829). The count behaves as each of the Morse movie relations of §2.4 needs it to: it is [additive under concatenation](https://taucetiproject.org/docs/TauCeti/KnotTheory/Movie/MorseEvent.html#TauCeti.KnotTheory.morseEulerCount_append), [unchanged by reordering](https://taucetiproject.org/docs/TauCeti/KnotTheory/Movie/MorseEvent.html#List.Perm.morseEulerCount_eq) (so distant interchange preserves it), and [unchanged by deleting a cancelling pair](https://taucetiproject.org/docs/TauCeti/KnotTheory/Movie/MorseEvent.html#TauCeti.KnotTheory.morseEulerCount_append_cons_cons) of adjacent indices. It also has the parity of the number of events.
+
+All of this concerns events as abstract letters. Nothing geometric has landed yet: there are no tangles in 3-manifolds rel boundary, no event cobordisms, no realization of a movie as a surface, and no identification of the count with χ(Σ) − |E|/2. The presentation and completeness theorems, diagrams on surfaces and the relative movie theorem have not been started.
