@@ -1367,9 +1367,9 @@ tableaux of any shape as ballot sequences).
   cross, and `a + 2 ≤ b` integers such that `(a, b)` crosses no member of `D`. Then some `m` with
   `a < m < b` has neither `(a, m)` nor `(m, b)` crossing a member of `D`.
 - **Triangles of a triangulation.** In a triangulation of the convex `N`-gon, `N ≥ 3`, every
-  diagonal `(a, b)`, and the side `(0, N − 1)`, is a side of a triangle with vertices `a < m < b`
-  whose two other sides are sides of the polygon or diagonals of the triangulation. A prose
-  corollary.
+  diagonal `(a, b)` of the triangulation, and the side `(0, N − 1)`, is a side of a triangle with
+  vertices `a < m < b` whose two other sides are sides of the polygon or diagonals of the
+  triangulation. A prose corollary.
 
 Route: let `m` be the largest integer with `a < m < b` such that `m = a + 1` or `(a, m) ∈ D`. Then
 `(a, m)` crosses no member of `D`: for `m = a + 1` no integer lies strictly between `a` and `m`, and
@@ -1407,6 +1407,9 @@ hook-length formula.
   order polynomials.
 - [TableauEnumeration](../TableauEnumeration/README.md): the bijection of 6.5 and the Narayana count
   by peaks (6.4), from which it deduces the count of the tableaux of shape `(n, n)` by descents.
+- [NoPatchRuleByDiagonalizationPartVI](../NoPatchRuleByDiagonalizationPartVI/README.md): the
+  splitting of 6.6, for the compatible pairs of its non-crossing relations and their interval trees
+  (3.2).
 
 ## Scope and ownership
 
