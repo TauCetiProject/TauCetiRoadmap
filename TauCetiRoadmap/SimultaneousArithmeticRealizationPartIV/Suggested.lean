@@ -35,9 +35,9 @@ Not statable at the pins:
   environment `lab r` of a shard (ActivationOfProjectedProducts §§5.12 and 5.13) and the frames and
   tracks of SimultaneousArithmeticRealizationPartII §6.18.
 
-The dyadic splitting of README 3.8(f), the combinatorial lemma behind the tensorization, could be
-stated from Mathlib alone, but it is a statement about an arbitrary real function on the finite
-subsets of a type and names no object of the roadmap: it is not a headline and is a target of the
+The dyadic splitting of README 3.8(f) states, for an arbitrary real function on the finite subsets
+of a type, the induction that README 3.8(d) runs on families of receipts. It could be stated from
+Mathlib alone, but it names no object of the roadmap: it is not a headline and is a target of the
 README only.
 -/
 
