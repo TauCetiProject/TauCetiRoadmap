@@ -490,11 +490,28 @@ ConcreteFusionCategories §§2.1, 2.2; TensorGroupActionsAndEquivariantization
 
 For a finite nondegenerate metric abelian group (G,q), construct a
 positive-definite even lattice L and an isometry of its discriminant
-quadratic form with (G,q), allowing rank enlargement in the prescribed
-signature class. Derive existence from the strict-rank form of
-Nikulin's lattice theorem; match its ℚ/ℤ half-norm convention with
-the exponential quadratic form. Use the actual lattice VOA V_L and
-modules V_(L+λ), their fields, ordinary weights, fusion, braiding
+quadratic form with (G,q). Here q:G→ℚ/ℤ satisfies q(nx)=n²q(x) for n∈ℤ, with
+nondegenerate polarization b(x,y)=q(x+y)−q(x)−q(y); the metric
+quadratic form is exp(2πiq(x)). Nikulin uses the full-norm form
+q_N:G→ℚ/2ℤ, obtained by the isomorphism a+ℤ↦2a+2ℤ, so
+q_N=2q and exp(πiq_N(x))=exp(2πiq(x)). His lattice form is
+q_L(λ+L)=⟨λ,λ⟩ modulo 2ℤ; the native half-norm discriminant
+form is q_L/2 modulo ℤ (Nikulin §1, 2°–3°, pp. 108–109).
+
+Let l(G) be the minimal number of generators and σ=sign(q_N)∈ℤ/8ℤ
+be Nikulin's signature invariant (§1, Theorem 1.3.3, p. 110).
+Choose a positive integer r>l(G) with r≡σ (mod 8). Apply
+Corollary 1.10.2 (p. 117) to (t₊,t₋)=(r,0): both indices are
+nonnegative, their difference has the prescribed signature class,
+and their sum strictly exceeds l(G). The resulting even lattice is
+positive definite and has discriminant form q_N, hence native form q.
+Theorem 1.10.1 on the same page has extra local determinant conditions
+at equality of rank and primary generator length; strict rank avoids
+those cases. Increasing r by 8 preserves the hypotheses; no fixed-rank
+existence is asserted. Apply the same construction to −q, with
+signature class −σ, for the reversed metric form.
+
+Use the actual lattice VOA V_L and modules V_(L+λ), their fields, ordinary weights, fusion, braiding
 and twists to construct the ribbon equivalence with the pointed
 category. Prove regularity, self-contragredience and C₂ cofiniteness
 of the same V_L. Include the trivial group/rank-zero unit model and
@@ -716,9 +733,13 @@ category with the same Grothendieck ring follows without them.
 - McRae, *On rationality for C₂-cofinite vertex operator algebras*,
   arXiv:2108.01898v3, Lemma 2.8 and Proposition 2.11.
 - Ostrik–Sun, *Level-rank duality via tensor categories*, Communications
-  in Mathematical Physics 326 (2014), 49–61, arXiv:1208.5131, Remark 5.3;
-  Nikulin, *Integral symmetric bilinear forms and some of their
-  applications*, Theorem 1.10.1 and Corollary 1.10.2.
+  in Mathematical Physics 326 (2014), 49–61, arXiv:1208.5131, Remark 5.3.
+- Nikulin, *Integral symmetric bilinear forms and some of their
+  applications*, Mathematics of the USSR-Izvestiya 14(1) (1980),
+  103–167, DOI 10.1070/IM1980v014n01ABEH001060: §1, 2°–3°,
+  pp. 108–109 (full-norm convention), Theorem 1.3.3, p. 110
+  (signature modulo 8), Theorem 1.10.1 and Corollary 1.10.2,
+  p. 117 (existence and its strict-rank sufficient conditions).
 - Laber–Mason, *ℂ-graded vertex algebras and conformal flow*,
   Journal of Mathematical Physics 55 (2014), 011705, arXiv:1308.0557v1:
   Proposition 4.1 and Theorems 4.10 and 4.12.
