@@ -79,7 +79,7 @@ words decodes the blossoming tree of a simple triangulation. The topological sid
 combinatorial map on a surface, the Heffter–Edmonds–Ringel correspondence between cellular
 drawings and rotation systems, Euler's formula for graphs embedded in surfaces, planarity of
 graphs) is outside this roadmap. The relations with
-PlanarTopology and SurfaceTopology, with GeometricTopology and with Foams and KhovanovHomology
+the topology of surfaces, with GeometricTopology and with Foams and KhovanovHomology
 are each stated once, in Scope and ownership.
 
 Layer 1 defines combinatorial maps and their invariants. Layer 2 builds labelled trees, the
@@ -161,8 +161,9 @@ header lists which targets are stated there and which only here.
   `eulerChar = V − E + F` (1.2). `IsPlanar` means connected with `V − E + F = 2`. Plane trees are
   planar maps with one face (`IsTree`). Bipartite means a two-colouring of vertices that every edge
   changes.
-- **Trees.** Finite plane trees are BienaymeGaltonWatsonTrees' `PlaneTree` (rose trees with Ulam–Harris
-  addresses, children numbered from `1`); `size` counts vertices, so a tree with `n` edges has
+- **Trees.** Finite plane trees are BienaymeGaltonWatsonTrees' plane trees, written `PlaneTree`:
+  Tau Ceti's `TauCeti.PlaneTree` with unit labels (rose trees with Ulam–Harris addresses, children
+  numbered from `1`); `size` counts vertices, so a tree with `n` edges has
   `size = n + 1`. Labels are integers. A mobile is a plane tree whose even-depth vertices are white
   (the root among them) and odd-depth vertices black.
 - **Two label rules.** A *labelling* (2.1, the Cori–Vauquelin–Schaeffer tree) changes by at most
@@ -267,14 +268,16 @@ the numbering `Fintype.equivFin D`, and `IsPlanar` (connected with `eulerChar = 
 - **invariants of the triple** (the invariant clauses of `toPermutationTriple_spec`), for every
   numbering `e`: the Euler characteristic of the triple does not depend on `e` and equals
   `V − E + F`, and the triple is connected iff `M` is. Route: two numberings differ by a
-  permutation of `Fin n`, whose action preserves the Euler characteristic (`eulerChar_smul`) and
-  connectedness (`isConnected_smul_iff`); the cell counts of 1.1. (Proved here.)
+  permutation of `Fin n`, whose action preserves the Euler characteristic
+  (`TauCeti.PermutationTriple.eulerChar_smul`) and connectedness
+  (`TauCeti.PermutationTriple.isConnected_smul_iff`); the cell counts of 1.1. (Proved here.)
 - **Euler's inequality** (`IsConnected.eulerChar_le_two`): a connected map has `χ ≤ 2`, `χ` is
   even, and `χ = 2 − 2 · genus`. These are Tau Ceti's `IsConnected.eulerChar_le_two`,
   `even_eulerChar` and `IsConnected.two_sub_two_mul_genus` for the triple of the map (BelyiMaps),
   and are not proved again.
 - For a map with `c` connected components, `χ ≤ 2c`: Tau Ceti's
-  `eulerChar_le_two_mul_card_monodromyOrbits`, the components being the monodromy orbits.
+  `TauCeti.PermutationTriple.eulerChar_le_two_mul_card_monodromyOrbits`, the components being the
+  monodromy orbits.
 
 **Checks.**
 
@@ -290,7 +293,7 @@ the numbering `Fintype.equivFin D`, and `IsPlanar` (connected with `eulerChar = 
   definition of planarity by `χ = 2` alone would call it planar; `IsPlanar` requires
   connectedness, and `genus` is again the junk value `0`.
 - The single edge and the loop have genus `0`; their triples have Euler characteristic `2`, while
-  the trivial triple of degree `2` has `4` (Tau Ceti's `eulerChar_one`).
+  the trivial triple of degree `2` has `4` (Tau Ceti's `TauCeti.PermutationTriple.eulerChar_one`).
 
 *Needs:* 1.1; Tau Ceti `TauCeti.PermutationTriple.isConnected_smul_iff` (BelyiMaps 0.2),
 `TauCeti.PermutationTriple.IsConnected` (BelyiMaps 0.4), `TauCeti.PermutationTriple.eulerChar`, `TauCeti.PermutationTriple.eulerChar_smul`,
@@ -1953,15 +1956,15 @@ Stated elsewhere and used here:
 
 Related roadmaps, compared here and not used:
 
-- **PlanarTopology and SurfaceTopology.** The topological side of maps is outside this roadmap:
+- **The topology of maps.** The topological side of maps is outside this roadmap:
   drawing a combinatorial map on a surface and identifying its cells, the Heffter–Edmonds–Ringel
   correspondence between cellular drawings and rotation systems, Euler's formula for graphs
   embedded in a surface, generalized maps and non-orientable surfaces, the classification of
   surfaces, and the planarity of graphs (Kuratowski, Wagner, the five-colour theorem). Here planar
   means connected with `V − E + F = 2`, and no statement refers to a surface. The oriented dart
   carrier `CombinatorialMap` and its map `toPermutationTriple` to permutation triples are this
-  roadmap's (1.1). SurfaceTopology Layer 2 can cite PlanarMaps 1.1 for the carrier and the map to
-  permutation triples, and keep its conversions to and from generalized maps. The conversion from
+  roadmap's (1.1). A presentation of surfaces by generalized maps converts to and from this
+  carrier and cites 1.1 for it. The conversion from
   a generalized map to `CombinatorialMap` needs a closed surface with a chosen orientation. Here
   `equivMapTriple` identifies oriented dart maps with triples whose second permutation is a
   fixed-point-free involution.
@@ -2030,10 +2033,20 @@ Eulerian maps; the quadratic method and matrix integrals; non-separable maps and
   (`orbitCount σ0 + orbitCount σ1 + orbitCount σinf − n`), `TauCeti.PermutationTriple.eulerChar_smul`, `TauCeti.PermutationTriple.even_eulerChar`,
   `TauCeti.PermutationTriple.IsConnected.eulerChar_le_two`, `TauCeti.PermutationTriple.eulerChar_le_two_mul_card_monodromyOrbits`, `genus`,
   `TauCeti.PermutationTriple.IsConnected.two_sub_two_mul_genus`, `TauCeti.PermutationTriple.eulerChar_one`.
+- `TauCeti.PlaneTree` with `leaf`, `size`, `vertices` and `degreeAt`
+  (`TauCeti/Combinatorics/Tree/Plane/Address.lean` and its imports): with unit labels, the plane
+  trees of BienaymeGaltonWatsonTrees 1.1. `TauCeti.LocallyFiniteTree` and `TauCeti.prune`
+  (`TauCeti/Combinatorics/Tree/LocallyFinite.lean`), and `MeasureTheory.Measure.offspringMean`
+  (`TauCeti/Probability/GaltonWatson/Kernel.lean`): the locally finite trees and the pruning of
+  BienaymeGaltonWatsonTrees 1.3, and the mean of PopulationDynamics 1.1.
 
 ### From TauCetiRoadmap.BienaymeGaltonWatsonTrees
 
-Imported from its `Suggested.lean` (namespace `TauCetiRoadmap.BienaymeGaltonWatsonTrees`).
+Its `Suggested.lean` is not imported. `Suggested.lean` writes the plane trees of 1.1 as Tau Ceti's
+(above) and restates, with the same meaning, the definitions its statements use:
+`PlaneTree.contourAddresses` (with `PlaneForest.childContourAddresses`), `PlaneTree.degrees`,
+`PlaneTree.heights`, `PlaneTree.weight`, `PlaneTree.toLocallyFinite`, `partitionFunction`,
+`simplyGeneratedLaw`, `sizeConditionedLaw` and `bgwLaw`. Nothing else listed below is restated.
 
 - 1.1: `PlaneTree` (`node : List PlaneTree → PlaneTree`), `PlaneTree.leaf`, `PlaneTree.vertices`
   (Ulam–Harris addresses in depth-first order, children from `1`), `PlaneTree.size` (vertices),
@@ -2054,7 +2067,8 @@ Imported from its `Suggested.lean` (namespace `TauCetiRoadmap.BienaymeGaltonWats
 
 ### From TauCetiRoadmap.PopulationDynamics
 
-Namespace `TauCetiRoadmap.PopulationDynamics`, through the import of BienaymeGaltonWatsonTrees.
+Not imported: `Suggested.lean` uses Tau Ceti's `MeasureTheory.Measure.offspringMean`, defined as
+1.1 defines `offspringMean`.
 
 - 1.1: `offspringMean ν = ∫⁻ k, k ∂ν`.
 - 1.4: `extinctionProb_eq_one_iff` (extinction is almost sure iff the mean is at most `1` and
