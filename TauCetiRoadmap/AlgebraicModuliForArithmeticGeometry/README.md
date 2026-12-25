@@ -1117,7 +1117,7 @@ The rank-zero bundle has empty projectivization. An invertible bundle has `P(L)=
 
 ### Dependencies
 
-Mathlib graded rings, projective spectra and the module Grassmannian; AlgebraicVectorBundles L0C (symmetric and exterior powers, determinants); SchemeAndStackFoundations §0.3 (relative Proj), §2.6 (projective-space cohomology and Serre vanishing), §4.12 (generic flatness) and §§5.3–5.4 (Chern classes, projective bundles of locally free sheaves); StableReduction Layer 2; ModularCurves §0.7.
+Mathlib graded rings, projective spectra and the module Grassmannian; AlgebraicVectorBundles L0C (symmetric and exterior powers, determinants); SchemeAndStackFoundations §0.3 (relative Proj), §2.6 (projective-space cohomology and Serre vanishing), §4.12 (generic flatness) and §§5.3–5.4 (Chern classes, projective bundles of locally free sheaves); StableReduction Layer 2; ModularCurves §0.7. §§1.8–1.10 also use SchemeAndStackFoundations §§0.32 (direct images along affine and finite locally free morphisms), 2.20 (Serre duality) and 2.28 (divisor sequences along nilpotent ideals).
 
 ## Layer 2: Hom, Isom and coherent dévissage
 
