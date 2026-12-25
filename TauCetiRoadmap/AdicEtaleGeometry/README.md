@@ -89,8 +89,12 @@ target ends with the note "README only (no Lean declaration)".
 The geometric declarations, those of `Suggested.lean` and those proposed below, use
 `TauCeti.AdicSpace`, its actual presheaf of complete topological rings, stalk valuations, and open
 immersions. Names below are relative to `TauCetiRoadmap.AdicEtaleGeometry`; geometric names
-without another prefix are in `AdicSpace`, except `Chart`, `Affinoid`, `HomChart`, `IsAdic`,
-`IsFinite`, `LocallyOfFiniteType`, `Etale` and `Smooth`, which name the Part II declarations.
+without another prefix are in `AdicSpace`, except `Chart`, `Affinoid`, `HomChart`, `HuberEtale`
+and `HuberSmooth`, which `Suggested.lean` declares directly in `TauCetiRoadmap.AdicEtaleGeometry`
+(AdicSpacesPartII's charts and its `Etale` and `Smooth`, restated with Part II's bodies), and
+`LocallyOfFiniteType`, `Etale` and `Smooth`, which name the Part II declarations. In
+`Suggested.lean`, `IsAdic`, `IsAnalytic`, `IsFinite`, `IsLocallyNoetherian`,
+`LocallyOfWeaklyFiniteType` and `QuasiCompact` are Tau Ceti's `TauCeti.AdicSpace` declarations.
 The proposed site names `smallEtale`, `smallFiniteEtale`, `huberSmallEtale`, `ProEtaleSite`
 and their topology and comparison interfaces use those carriers. For an object `R` of the
 proposed site `CAff` of complete Huber pairs, `R.Sheafy` means
@@ -98,13 +102,14 @@ proposed site `CAff` of complete Huber pairs, `R.Sheafy` means
 `CAff.adicSpa R hR`, whose underlying pre-adic space is
 `ValuationSpectrum.presentationLimitPreAdicSpace`; the choice of presentation is compared
 with every compatible presentation by `CAff.preSpa_presentation`. In `Suggested.lean` an
-affinoid is AdicSpacesPartII's `AdicSpace.Affinoid`, a complete sheafy pair with its spectrum
-`Affinoid.spa`.
+affinoid is `Affinoid`, AdicSpacesPartII's `AdicSpace.Affinoid` restated with its body: a complete
+sheafy pair with its spectrum `Affinoid.spa`.
 
 The three geometric interfaces used throughout are the contravariant map `CAff.spaHom`,
 the subring and sheaf `AdicSpace.Oplus`/`OplusSheaf`, and `AdicSpace.FibreProduct` (the last is
 in `Suggested.lean`; the first two are README only, and there a map of affinoids induced by a
-morphism of pairs is recorded by AdicSpacesPartII's `AdicSpace.Affinoid.IsInducedBy`).
+morphism of pairs is recorded by `Affinoid.IsInducedBy`, AdicSpacesPartII's predicate restated
+in `Suggested.lean`).
 The first is characterised on valuations and global sections; the second consists of
 sections bounded by one at every stalk valuation; the third contains an actual limiting
 pullback cone. Fibre-product existence is a separate theorem with hypotheses. These are
@@ -133,7 +138,7 @@ forms as well.
 | finite-etale-morphism | `Huber.Pair.Hom.IsFiniteEtale`, `IsFiniteEtale`, `IsFiniteEtale.spa` | Analytic spaces; the full inverse image of each base chart is a sheafy finite étale spectrum. The plus ring is exactly the integral closure. Both sheafiness hypotheses appear in the proposed `IsFiniteEtale.spa`; in `IsFiniteEtale` they are part of Part II's affinoid charts. | Finite |
 | finite-etale-local-to-global | `IsFiniteEtale.affinoid`, `smallFiniteEtale.affinoidEquiv`, `smallFiniteEtale.affinoidEquiv_inverse` | Strongly sheafy complete Tate base; inverse equivalence is the spectrum of `Pair.finiteEtale`, with its specified structure morphism and one natural family of comparisons on algebra homomorphisms. | Finite |
 | etale-morphism | `IsEtaleLocalDescription` | Analytic source and target; `u ≫ f = j ≫ g ≫ i`, with three open immersions and finite étale `g`. | Finite |
-| etale-morphisms-local-description-and-comparison | `Etale`, `IsFinite`, `IsEtaleLocalDescription.iff_etale`, `IsFiniteEtale.iff_isFinite_and_etale` | Noetherian analytic base, analytic source. Huber finite-type plus-ring condition and square-zero lifting property on charts; [H96] Definitions 1.2.1(v), 1.6.5, pp. 46, 78. | Huber |
+| etale-morphisms-local-description-and-comparison | `HuberEtale`, Tau Ceti's `IsFinite`, `IsEtaleLocalDescription.iff_etale`, `IsFiniteEtale.iff_isFinite_and_etale` | Noetherian analytic base, analytic source. Huber finite-type plus-ring condition and square-zero lifting property on charts; [H96] Definitions 1.2.1(v), 1.6.5, pp. 46, 78. | Huber |
 | etale-local-open-finite-etale-factorisation | `IsEtaleLocalDescription.iff_etale` | Same hypotheses; the local factorisation is the defining equation of `IsEtaleLocalDescription`. | Huber |
 | etale-composition | `IsEtaleLocalDescription.comp`, `IsFiniteEtale.comp`, `IsEtaleLocalDescription.isLocallyStronglySheafy` | Strong base; both constituent morphisms have the stated property. | Finite |
 | etale-diagonal | the diagonal of an étale map is an open immersion and that of a finite étale map is closed (README only) | Strong base and a limiting self-pullback; diagonal is `P.lift (𝟙 _) (𝟙 _)`. | Pullback |
@@ -7673,15 +7678,15 @@ Tate algebras need not be. Every fpd module is pseudocoherent, and `M` is m-fpd 
 pseudocoherent of projective dimension at most `m`. SchemeAndStackFoundations §0.5 owns the
 infinite case, `PseudoCoherence.IsPseudoCoherentModule R (ModuleCat.of R M)`, the Lean form of its
 `Module.IsPseudoCoherent`. Extend that API by the coordinate-resolution presentation
-`Huber.IsPseudoCoherentOver R M m` at finite degrees, and characterize its infinite case by
-`Huber.IsPseudoCoherentOver.top_iff_isPseudoCoherentModule`: choosing finite bases in the supplied complex
-gives the augmented coordinate resolution, using the isomorphism `H₀ ≅ M` for the augmentation;
-conversely, the exact augmented coordinate sequence gives that complex and its homology
-isomorphism. The comparison also transports along `ModuleCat` isomorphisms and linear
+`Huber.IsPseudoCoherentOver R M m` at finite degrees. Its body is that of Tau Ceti's
+`TauCeti.Huber.IsPseudoCoherentOver`, of which the supplied predicate is by definition the infinite
+case on the bundled module, so `Huber.IsPseudoCoherentOver.top_iff_isPseudoCoherentModule`, which
+identifies the two at `m = ∞`, holds by unfolding. The comparison also transports along
+`ModuleCat` isomorphisms and linear
 equivalences. Define `Module.IsFPD R M m`; prove `zero_iff` and `one_iff` (the identifications with `Module.Finite` and
 `Module.FinitePresentation`), `of_projective` (a finitely generated projective module is
 pseudocoherent and 0-fpd), `Module.IsFPD.isPseudoCoherent` (with conclusion in the supplied
-bundled predicate), `mono` (m-pseudocoherent implies
+predicate, on `M` itself), `mono` (m-pseudocoherent implies
 m'-pseudocoherent for `m' ≤ m`), `top_iff` (pseudocoherent iff m-pseudocoherent for every finite
 `m`; [Stacks] Lemma 15.66.5, Tag 064U), `tensorProduct` (if `M` is flat and `M`, `N` are
 m-pseudocoherent then `M ⊗_R N` is m-pseudocoherent, and with `M` flat an m-fpd `M` and an n-fpd `N`

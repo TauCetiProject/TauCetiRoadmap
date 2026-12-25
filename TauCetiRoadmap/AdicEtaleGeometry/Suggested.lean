@@ -24,10 +24,12 @@ import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.GlobalSections
 /-!
 # Analytic adic geometry for diamonds: representative target signatures
 
-Huber rings and pairs, adic spectra, rational localisations and the category `TauCeti.AdicSpace`
-are Tau Ceti's; AdicSpacesPartII supplies affinoid charts (`AdicSpace.Affinoid`, `Chart`,
-`HomChart`), adic and analytic spaces and Huber's morphism classes. Completeness includes the
-Hausdorff property. This file states the parts of the roadmap that are a few lines over these
+Huber rings and pairs, adic spectra, rational localisations, the category `TauCeti.AdicSpace`,
+analytic and locally noetherian adic spaces and the adic, finite, quasi-compact and
+weakly-finite-type morphisms are Tau Ceti's. AdicSpacesPartII's affinoid charts (`Affinoid`,
+`Chart`, `HomChart`) and Huber's étale and smooth morphisms (`HuberEtale`, `HuberSmooth`) are
+restated here with Part II's bodies, finite presentation in Tau Ceti's form. Completeness
+includes the Hausdorff property. This file states the parts of the roadmap that are a few lines over these
 carriers. The README is the definitive specification; these representative signatures are
 suggested forms, not an exhaustive checklist. Classical approximation, completion,
 stable-basis vector bundles and the formal and analytification site functors are specified in the
@@ -952,16 +954,17 @@ theorem IsPseudoCoherentOver.top_iff :
 
 end PseudoCoherent
 
-/-- Choosing finite bases and the zeroth homology isomorphism identifies the shared bundled
-predicate with the infinite augmented coordinate resolution (Stacks, Tag 064T). -/
+/-- At `m = ∞` this predicate is the shared algebraic one, Tau Ceti's
+`TauCeti.Huber.IsPseudoCoherentOver R M ⊤` (SchemeAndStackFoundations' `IsPseudoCoherentModule`
+by definition): the two definitions have the same body, so the comparison holds by unfolding. -/
 theorem IsPseudoCoherentOver.top_iff_isPseudoCoherentModule
     {R M : Type u} [CommRing R] [AddCommGroup M] [Module R M] :
-    IsPseudoCoherentOver R M ⊤ ↔ TauCeti.Huber.IsPseudoCoherentOver R M ⊤ := sorry
+    IsPseudoCoherentOver R M ⊤ ↔ TauCeti.Huber.IsPseudoCoherentOver R M ⊤ := Iff.rfl
 
 end Huber
 
-/-- An fpd module satisfies the shared algebraic pseudocoherence predicate on its bundled
-module (Kedlaya–Liu II, §1.1; Stacks, Tag 064T). -/
+/-- An fpd module satisfies the shared algebraic pseudocoherence predicate
+(Kedlaya–Liu II, §1.1; Stacks, Tag 064T). -/
 theorem Module.IsFPD.isPseudoCoherent {R M : Type u} [CommRing R] [AddCommGroup M] [Module R M]
     {m : ℕ} (h : Module.IsFPD R M m) : TauCeti.Huber.IsPseudoCoherentOver R M ⊤ := sorry
 
