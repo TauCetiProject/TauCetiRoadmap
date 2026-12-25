@@ -1,15 +1,15 @@
-<!--tauceti-status:v1 {"roadmap":"AdicSpaces","to_sha":"12b68760e4bb6a1b77c50bfda4370eb41e9e4dc6","ts":"2026-12-14T14:53:56Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","state":"done"},{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","state":"done"},{"id":"Layer 6","state":"done"}],"readme_sha":"421a1540a785dd06a75fbd7c683993d6f096a9876aca846046cd66ac944b3eab","roadmap":"AdicSpaces","to_sha":"12b68760e4bb6a1b77c50bfda4370eb41e9e4dc6"}-->
+<!--tauceti-status:v1 {"roadmap":"AdicSpaces","to_sha":"4cab27443e99d25fbc06aed4485251807c6ffd71","ts":"2026-12-24T13:59:13Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","state":"done"},{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","state":"done"},{"id":"Layer 6","state":"done"}],"readme_sha":"421a1540a785dd06a75fbd7c683993d6f096a9876aca846046cd66ac944b3eab","roadmap":"AdicSpaces","to_sha":"4cab27443e99d25fbc06aed4485251807c6ffd71"}-->
 # Status: AdicSpaces
 
-This file documents the status of the AdicSpaces roadmap up until `12b6876` (2026-12-14T14:53:56Z). There may have been subsequent updates.
+This file documents the status of the AdicSpaces roadmap up until `4cab274` (2026-12-24T13:59:13Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Every layer of the roadmap is done. The general theory runs from Huber rings through Tate acyclicity, sheafiness and gluing. The final application, the adic Fargues–Fontaine curve `𝒳 = 𝒴 / φ^ℤ`, is an adic space, and it is the quotient of `𝒴` by Frobenius in the category of adic spaces. The latest work, recorded late, fills in milestones rather than opening new ones.
+**At a glance.** Every layer of the roadmap is done. The general theory runs from Huber rings through Tate acyclicity, sheafiness and gluing. The final application, the adic Fargues–Fontaine curve `𝒳 = 𝒴 / φ^ℤ`, is an adic space, and it is the quotient of `𝒴` by Frobenius in the category of adic spaces. The latest work reworks two Layer 0 lemmas, on the `(p)`-adic topology of `ℤ_[p]` and on the completeness of rings of definition, and opens nothing new.
 
 ### Named results
 
@@ -33,7 +33,7 @@ https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ### Roadmap coverage
 
-All seven layers are done. Layers 0 through 3 give boundedness, Tate algebras, valuation spectra, rational subsets and the structure presheaf, including Wedhorn's Proposition 7.48 that [`Spa` does not change under completion](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/AdicSpace/Spa/Completion/Homeomorph.html#TauCeti.ValuationSpectrum.spaCompletionHomeomorph). Layer 4 has both sheafiness theorems and, with the latest late-recorded work, the README's non-uniform sheafy example. Layer 5 has adic spaces, gluing and the elementary examples: `Spa(K, K°)`, closed polydiscs as affinoid adic spaces, and [the open unit disc, which is not affinoid](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/AdicSpace/Spa/Polydisc/OpenUnitDisc/Adic.html#TauCeti.ValuationSpectrum.not_isAffinoid_openUnitDiscPreAdicSpace). Layer 6 builds the adic Fargues–Fontaine curve with no remaining hypotheses. No layer's state changes.
+All seven layers are done. Layers 0 through 3 give boundedness, Tate algebras, valuation spectra, rational subsets and the structure presheaf, including Wedhorn's Proposition 7.48 that [`Spa` does not change under completion](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/AdicSpace/Spa/Completion/Homeomorph.html#TauCeti.ValuationSpectrum.spaCompletionHomeomorph). Layer 4 has both sheafiness theorems and the README's non-uniform sheafy example. Layer 5 has adic spaces, gluing and the elementary examples: `Spa(K, K°)`, closed polydiscs as affinoid adic spaces, and [the open unit disc, which is not affinoid](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/AdicSpace/Spa/Polydisc/OpenUnitDisc/Adic.html#TauCeti.ValuationSpectrum.not_isAffinoid_openUnitDiscPreAdicSpace). Layer 6 builds the adic Fargues–Fontaine curve with no remaining hypotheses. No layer's state changes.
 
 ## The frontier
 
