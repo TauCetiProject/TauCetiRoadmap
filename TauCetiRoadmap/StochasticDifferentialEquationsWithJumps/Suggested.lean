@@ -21,9 +21,11 @@ manner of `IsItoIntegral`. States live in `EuclideanSpace ℝ (Fin d)`.
 
 Not statable at the pins, so not stated: §1.5 (the compensated integral as a purely discontinuous
 martingale and the associativity of the semimartingale integral), whose objects are those of
-SemimartingaleIntegration, absent from Mathlib and Tau Ceti; the law-level form of §3.3 (the law
-on path space solves the martingale problem of MarkovProcesses §6.1), whose path space and
-martingale problem are that roadmap's definitions. §3.3 is stated for the process itself.
+SemimartingaleIntegration, absent from Mathlib and Tau Ceti; and both parts of §4.1, the
+identification of `jumpGenerator` with the Lévy-type operator `levyTypeOperator` of
+MarkovProcesses §7.1 and the law-level form of §3.3 (the law on path space solves the martingale
+problem of MarkovProcesses §6.1), whose operator, path space and martingale problem are that
+roadmap's definitions. §3.3 is stated for the process itself.
 
 No definition is copied from another roadmap.
 -/
@@ -314,7 +316,7 @@ theorem existsUnique_isJumpSDESolution [SigmaFinite ν]
       ∀ᵐ ω ∂P, ∀ t, X t ω = Y t ω := by
   sorry
 
-/-! ## Layer 3: Markov theory and the bridge to MarkovProcesses -/
+/-! ## Layer 3: Markov theory -/
 
 /-- §3.3. The generator of the equation without uncompensated jumps, applied to `f` at `x`:
 `Df(x) b(x) + ½ tr(D²f(x) σσᵀ(x)) + ∫ (f(x + F(x, z)) − f(x) − Df(x) F(x, z)) ν(dz)`. -/
@@ -383,6 +385,18 @@ theorem martingale_sub_integral_jumpGenerator [SigmaFinite ν]
     (hfc : HasCompactSupport f) :
     Martingale (fun t ω ↦ f (X t ω) - f (X 0 ω) -
       ∫ s in Ioc 0 t, jumpGenerator ν b σ F f (X s ω) ∂nnvolume) ℱ P := by
+  sorry
+
+/-- §3.3: under the Lipschitz condition, with `F` jointly measurable and
+`∫ |F(0, z)|² ν(dz) < ∞`, the image `Lf` of `f` of class `C²` with compact support is Borel and
+bounded. -/
+theorem measurable_and_isBounded_jumpGenerator [SigmaFinite ν] {b : V → V}
+    {σ : V → Matrix (Fin d) (Fin m) ℝ} {F : V → E → V} {K : ℝ}
+    (hLip : IsJumpLipschitz ν univ b σ F K) (hF : Measurable (Function.uncurry F))
+    (hF0 : ∫⁻ z, ‖F 0 z‖ₑ ^ 2 ∂ν < ∞) {f : V → ℝ} (hf : ContDiff ℝ 2 f)
+    (hfc : HasCompactSupport f) :
+    Measurable (jumpGenerator ν b σ F f) ∧
+      Bornology.IsBounded (range (jumpGenerator ν b σ F f)) := by
   sorry
 
 /-- §3.4, the symbol of a Lévy-driven equation (Schilling–Schnurr, Theorem 3.1): let the noise be

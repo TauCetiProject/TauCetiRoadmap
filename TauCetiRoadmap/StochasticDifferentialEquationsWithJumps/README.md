@@ -21,19 +21,21 @@ continuous functions; for `f` of class `C²` with compact support, `f(X_t) − �
 martingale for the Lévy-type operator `L` of the equation; and for `dX = Φ(X_−) dZ` with `Z` a real
 Lévy process of exponent `ψ` and `Φ` continuous, the symbol of `X` is `ψ(⟨Φ(x), ξ⟩)`.
 
-It answers the roadmap for a roadmap of MarkovProcesses. It builds on SemimartingaleIntegration
-(Itô's formula with jumps, purely discontinuous martingales), GeneralTheoryOfProcesses (optional
-sampling, Doob's inequality), StochasticCalculus, LevyItoDecomposition and the library's Poisson
-random measures and Itô integral. Upstreamed from outside Lean libraries: the
-compensation formula for finite `ν`, the square-integrable integral, and existence for
-square-integrable initial values; the rest is new.
+It treats the equations driven by Poisson random measures that MarkovProcesses leaves aside. It
+builds on SemimartingaleIntegration (Itô's formula with jumps, purely discontinuous martingales),
+GeneralTheoryOfProcesses (optional sampling, Doob's inequality), StochasticCalculus,
+LevyItoDecomposition and the library's Poisson random measures and Itô integral; a last short
+layer, alone in using MarkovProcesses, identifies the generator with its Lévy-type operators and
+the law of a solution with a solution of its martingale problem. Upstreamed from outside Lean
+libraries: the compensation formula for finite `ν`, the square-integrable integral, and existence
+for square-integrable initial values; the rest is new.
 
 ## Conventions
 
 - Time is `ℝ≥0` with Lebesgue measure (the library's `TauCeti.nnvolume`). `(Ω, ℱ, P)` is a
   filtered probability space; existence theorems assume `ℱ` complete (every `P`-null set lies in
-  `ℱ_0`), and the theorems that use SemimartingaleIntegration (§§1.5, 1.6, 3.3, 3.4) assume also
-  that `ℱ` is right-continuous.
+  `ℱ_0`), and the theorems that use SemimartingaleIntegration (§§1.5, 1.6, 3.3, 3.4, 4.1) assume
+  also that `ℱ` is right-continuous.
 - `E` is a measurable space, `ν` a σ-finite measure on it, `Λ = ds ⊗ ν` on `ℝ≥0 × E`. A *filtered
   Poisson random measure* (`IsFilteredPoissonRandomMeasure`) is a Poisson random measure `N` of
   intensity `Λ` in the library's sense whose counts of measurable subsets of `[0, t] × E` are
@@ -65,7 +67,7 @@ square-integrable initial values; the rest is new.
   `X_t = X_0 + ∫_{(0,t]} β ds + ∑_j ∫ σ_{·j} dW^j + ∫_{(0,t] × U} φ dÑ + ∫_{(0,t] × Uᶜ} γ dN`.
   A *solution* of the equation (`IsJumpSDESolution`) is a jump Itô process with
   `β_s = b(X_{s−})`, `σ_s = σ(X_{s−})`, `φ(s, z) = F(X_{s−}, z)`, `γ(s, z) = G(X_{s−}, z)`. Layers
-  2 and 3 (except §3.4) take `U = E`: there is no `G` term.
+  2–4 (except §3.4) take `U = E`: there is no `G` term.
 - `(L_K)`, the Lipschitz condition with constant `K` (`IsJumpLipschitz`):
   `|b(x) − b(y)|² + ‖σ(x) − σ(y)‖² + ∫_U |F(x, z) − F(y, z)|² ν(dz) ≤ K|x − y|²` for all `x, y`,
   both sides read in `[0, ∞]`; so a negative `K` acts as `K = 0` and forces constant coefficients.
@@ -317,10 +319,13 @@ Route. Growth (replacing `K` by `max(K, 0)`):
 adapted, with finite mean energy by growth; §1.2 and the library's integral). With
 `y_n(t) = E sup_{s ≤ t} |Y^n_s − Y^{n−1}_s|²`, Cauchy–Schwarz for the drift, Doob's inequality
 (GeneralTheoryOfProcesses §2.1) and the isometries give
-`y_{n+1}(t) ≤ 3m(t + 8)K ∫_0^t y_n(s) ds` (the factor `m` bounds the square of a sum of `m`
-Brownian integrals), so `y_n(T) ≤ C (c T)^{n−1}/(n − 1)!`. Chebyshev and Borel–Cantelli give
-almost sure uniform convergence on `[0, T]` to a càdlàg limit, adapted since `ℱ` is complete; the
-same estimates pass the equation to the limit (Poisat, (A.53)–(A.65)).
+`y_{n+1}(t) ≤ 3(t + 4m + 4)K ∫_0^t y_n(s) ds` (with `K ≥ 0`, as above):
+`t` from the drift, `4m` from the Brownian
+integrals (the square of a sum of `m` of them is at most `m` times the sum of their squares, and
+Doob's inequality contributes `4`), `4` from the jumps. So, with `c = 3(T + 4m + 4)K`,
+`y_n(T) ≤ C (c T)^{n−1}/(n − 1)!`. Chebyshev and Borel–Cantelli give almost sure uniform
+convergence on `[0, T]` to a càdlàg limit, adapted since `ℱ` is complete; the same
+estimates pass the equation to the limit (Poisat, (A.53)–(A.65)).
 
 ### 2.2 Stability and pathwise uniqueness
 
@@ -389,7 +394,7 @@ out; the exceptional sets form a countable union.
 §2.1 uses §§1.2–1.3 and GeneralTheoryOfProcesses §2.1; §2.2 uses §§1.2–1.3 and
 GeneralTheoryOfProcesses §2.1; §2.3 uses §1.3 and §§2.1–2.2.
 
-## Layer 3: Markov theory and the bridge to MarkovProcesses
+## Layer 3: Markov theory
 
 In §§3.1–3.3, `U = E` and there is no `G` term.
 
@@ -424,11 +429,11 @@ future noise, so independent of `ℱ_s`. *Substitution.* For `ℱ_s`-measurable 
 values `x_k`, `∑_k 1_{η = x_k} Y^{s,x_k}` solves from time `s` with value `η` (factors `1_{η = x_k}`
 come out of integrals after `s`), so `E[f(Y^{s,η}_u) | ℱ_s] = g(η)` with `g(x) = E f(Y^{s,x}_u)`.
 By §2.2 for the shifted noise and `𝒢`, `Y^{s,y}_u → Y^{s,x}_u` in `L²` as `y → x`, so `g` is
-continuous for bounded
-continuous `f`; approximating an arbitrary `ℱ_s`-measurable `η` uniformly by countably-valued ones
-and using §2.2 again gives `E[f(Y^{s,η}_u) | ℱ_s] = g(η)`. *Conclusion.* The shifted noise is also a noise
-for the complete filtration `ℱ'_t = ℱ_{s+t}`, for which `X_{s+·}` and the shift of `Y^{s,X_s}`
-are solutions from the same initial value; by §2.3 for `ℱ'`, `X` equals `Y^{s,X_s}` on `[s, ∞)`. Let `κ_{s,u}(x, ·)` be the law of `Y^{s,x}_u`,
+continuous for bounded continuous `f`; approximating an arbitrary `ℱ_s`-measurable `η` uniformly
+by countably-valued ones and using §2.2 again gives `E[f(Y^{s,η}_u) | ℱ_s] = g(η)`. *Conclusion.*
+The shifted noise is also a noise for the complete filtration `ℱ'_t = ℱ_{s+t}`, for which
+`X_{s+·}` and the shift of `Y^{s,X_s}` are solutions from the same initial value; by §2.3 for
+`ℱ'`, `X` equals `Y^{s,X_s}` on `[s, ∞)`. Let `κ_{s,u}(x, ·)` be the law of `Y^{s,x}_u`,
 weakly continuous in `x`, hence a Markov kernel; a monotone class argument passes from bounded
 continuous to bounded Borel `f`. Chapman–Kolmogorov follows from the Markov property of
 `Y^{s,x}` at time `r`.
@@ -456,7 +461,7 @@ and a compensated integral (§§1.2–1.3) of energies at most `u sup ‖σ‖²
 `E|X^x_u − x|² ≤ c` with `c` independent of `x`. Hence
 `|E f(X^x_u)| ≤ sup_{|y| ≥ |x|/2} |f(y)| + sup |f| · 4c/|x|²`.
 
-### 3.3 The generator and the martingale problem
+### 3.3 The generator
 
 **Theorem** (`martingale_sub_integral_jumpGenerator`). Let `ℱ` satisfy the usual conditions, `W`
 be independent Brownian motions with almost surely continuous paths, `(L_K)` hold, `F` be jointly
@@ -465,22 +470,16 @@ support, `f(X_t) − f(X_0) − ∫_{(0,t]} Lf(X_s) ds` is a martingale, where (
 `Lf(x) = Df(x) b(x) + ½ ∑_{i,k} (σσᵀ)_{ik}(x) ∂_{ik} f(x)`
 `+ ∫ (f(x + F(x, z)) − f(x) − Df(x) F(x, z)) ν(dz)`. (Proved here.)
 
-- `Lf` is bounded and Borel.
-- `L` is the Lévy-type operator of MarkovProcesses §7.1 with diffusion matrix `σσᵀ`, drift
-  `b(x) − ∫ F(x, z) 1_{|F(x, z)| > 1} ν(dz)` and Lévy kernel the image of `ν` restricted to
-  `{F(x, ·) ≠ 0}` under `F(x, ·)`.
-- Consequently the law of `X` on càdlàg paths solves the martingale problem of MarkovProcesses
-  §6.1 for the pairs `(f, Lf)`, `f` of class `C²` with compact support, with initial law that of
-  `X_0`.
+- (`measurable_and_isBounded_jumpGenerator`) Under `(L_K)`, with `F` jointly measurable and
+  `∫ |F(0, z)|² ν(dz) < ∞`, `Lf` is bounded and Borel for every `f` of class `C²` with compact
+  support. No hypothesis on `ℱ`, `W`, `N` or a solution is needed.
 
-*Needs:* §§1.2–1.4, §1.6; MarkovProcesses §6.1, §7.1; Tau Ceti
-`TauCeti.Probability.IsItoIntegral.martingale`.
+*Needs:* §§1.2–1.4, §1.6; Tau Ceti `TauCeti.Probability.IsItoIntegral.martingale`.
 
 **Checks.**
 
 - `d = 1`, `σ = 0`, `b = 0`, `E = {1}`, `ν = δ_1`, `F = 1`: `X_t = X_0 + N_t − t` and
-  `Lf(x) = f(x + 1) − f(x) − f'(x)`. In the form of MarkovProcesses §7.1 the drift is
-  `0 − ∫ 1_{|1| > 1} dν = 0`, and that roadmap's operator with `b = 0` is the same expression.
+  `Lf(x) = f(x + 1) − f(x) − f'(x)`.
 
 Route. Let `supp f` lie in the ball of radius `R ≥ 1`. *Bounds.* For `|x| ≤ 2R` the integrand of the
 jump term is at most `½ sup ‖D²f‖ |F(x, z)|²`, of integral at most
@@ -492,10 +491,7 @@ the compensated sum of `r(s, z) = f(X_{s−} + F) − f(X_{s−}) − Df(X_{s−
 are bounded (`Df = 0` off the ball, `σ` continuous), so `M^j` are martingales (the library's
 `IsItoIntegral.martingale`); `K` has energy at most `t sup |Df|² (2KR² + 2c_0)`, so it is a
 martingale (§§1.2–1.3); `E ∫_{(0,t] × E} |r| dΛ` is finite by the bounds, so `Z` is a martingale
-(§1.4). *Operator of MarkovProcesses §7.1:* the two truncations differ by
-`Df(x) ∫ F 1_{|F| > 1} dν`, absolutely convergent since `|F| 1_{|F| > 1} ≤ |F|²`; the integrand
-vanishes where `F(x, z) = 0`. *Martingale problem:* `X` is adapted, so the martingale property
-holds for the natural filtration of `X`, and `f`, `Lf` are bounded Borel.
+(§1.4).
 
 ### 3.4 The symbol of an equation driven by a Lévy process
 
@@ -504,11 +500,12 @@ holds for the natural filtration of `X`, and `f`, `Lf` are bounded Borel.
 paths, and `N` a filtered Poisson random measure on `ℝ≥0 × ℝ` of intensity `ds ⊗ ν_0`, so that
 `Z_t = b_0 t + s W_t + ∫_{(0,t] × [−1,1]} r Ñ(ds, dr) + ∫_{(0,t] × [−1,1]ᶜ} r N(ds, dr)` is a
 Lévy process of triplet `T` when `W` is independent of `N` (LevyItoDecomposition §4.2), and every
-Lévy process has this form for its jump measure and Gaussian part (LevyItoDecomposition §4.1). Let `Φ : ℝ^d → ℝ^d` be continuous
-and `X` a solution of `dX = Φ(X_−) dZ` with `X_0 = x`, that is, of the equation with
-`U = [−1, 1]`, `b = b_0 Φ`, `σ = sΦ`, `F(y, r) = G(y, r) = rΦ(y)`. For `R > 0` let `σ_R` be the
-exit time `inf {t : |X_t − x| > R}` of `X` from the closed ball of radius `R` about `x` (Mathlib's
-`MeasureTheory.hittingAfter` from time `0`, `∞` if `X` never leaves it). Then for every `ξ`,
+Lévy process has this form for its jump measure and Gaussian part (LevyItoDecomposition §4.1).
+Let `Φ : ℝ^d → ℝ^d` be continuous and `X` a solution of `dX = Φ(X_−) dZ` with `X_0 = x`, that
+is, of the equation with `U = [−1, 1]`, `b = b_0 Φ`, `σ = sΦ`, `F(y, r) = G(y, r) = rΦ(y)`. For
+`R > 0` let `σ_R` be the exit time `inf {t : |X_t − x| > R}` of `X` from the closed ball of
+radius `R` about `x` (Mathlib's `MeasureTheory.hittingAfter` from time `0`, `∞` if `X` never
+leaves it). Then for every `ξ`,
 `(E exp(i⟨X_{t ∧ σ_R} − x, ξ⟩) − 1)/t → ψ(⟨Φ(x), ξ⟩)` as `t ↓ 0`, where `ψ` is the exponent of
 `T` (`E e^{iuZ_1} = e^{ψ(u)}`). (Proved here, following Schilling–Schnurr, Theorem 3.1, stated
 there for locally Lipschitz `Φ` of linear growth and proved for `d = 1`, with the sign convention
@@ -540,8 +537,52 @@ integrand is at most `½ |ξ|² sup |Φ|² r²`, the second at most `2` and `ν_
 
 ### Dependencies
 
-§3.1 uses §1.3 and §§2.1–2.3. §3.2 uses §§1.2–1.3. §3.3 uses §§1.2–1.4, §1.6 and MarkovProcesses
-§6.1, §7.1. §3.4 uses §1.1, §1.3, §1.6 and LevyItoDecomposition §4.1, §4.2.
+§3.1 uses §1.3 and §§2.1–2.3. §3.2 uses §§1.2–1.3. §3.3 uses §§1.2–1.4 and §1.6. §3.4 uses §1.1,
+§1.3, §1.6 and LevyItoDecomposition §4.1, §4.2.
+
+## Layer 4: bridge to MarkovProcesses
+
+### 4.1 Bridge to MarkovProcesses
+
+Under the hypotheses of §3.3, with `L` the operator `jumpGenerator` of §3.3:
+
+- `L` is the Lévy-type operator of MarkovProcesses §7.1 with diffusion matrix `σσᵀ`, drift
+  `b(x) − ∫ F(x, z) 1_{|F(x, z)| > 1} ν(dz)` and Lévy kernel the image of `ν` restricted to
+  `{F(x, ·) ≠ 0}` under `F(x, ·)`;
+- consequently the law of `X` on càdlàg paths solves the martingale problem of MarkovProcesses
+  §6.1 for the pairs `(f, Lf)`, `f` of class `C²` with compact support, with initial law that of
+  `X_0`.
+
+(Proved here.) Not stated in `Suggested.lean`: the operator, the path space and the martingale
+problem are definitions of MarkovProcesses.
+
+*Needs:* §3.3; MarkovProcesses §6.1, §7.1.
+
+**Checks.**
+
+- The data of the Check of §3.3 (`d = 1`, `σ = 0`, `b = 0`, `E = {1}`, `ν = δ_1`, `F = 1`): the
+  kernel is `δ_1`, the drift in the form of MarkovProcesses §7.1 is `0 − ∫ 1_{|1| > 1} dν = 0`, and
+  that roadmap's operator with `a = 0`, drift `0` and kernel `δ_1` is
+  `f(x + 1) − f(x) − f'(x)`, the operator of §3.3.
+- The mass function of the kernel can be unbounded: `d = 1`, `b = σ = 0`, `E = (0, 1]`,
+  `ν(dz) = z^{−2} dz`, `F(x, z) = xz`. Then `(L_K)` holds with `K = 1`, `F(0, ·) = 0`, and
+  `n(x) = ∫ min(1, x²z²) z^{−2} dz = x + (x − 1) = 2x − 1` for `x > 1`.
+
+Route. *Operator.* The two truncations differ by `Df(x) ∫ F 1_{|F| > 1} dν`, absolutely
+convergent since `|F| 1_{|F| > 1} ≤ |F|²`; the integrand of the jump term vanishes where
+`F(x, z) = 0`. The kernel is admissible: it does not charge `0`, its mass function
+`n(x) = ∫ min(1, |F(x, ·)|²) dν` is at most `2K|x|² + 2c_0` (the growth bound of the route of
+§2.1, with `K` replaced by `max(K, 0)`), and it is measurable in `x` because `F` is jointly
+measurable and `ν` σ-finite; `σσᵀ` is continuous, symmetric and nonnegative, and the drift is Borel
+by Fubini's theorem. Since `n` is only locally bounded (second Check), the statements of
+MarkovProcesses §7.1 that assume `n` bounded do not apply; the boundedness of `Lf` is that of §3.3.
+*Martingale problem.* `X` is adapted, so the martingale of §3.3 is one for the natural filtration
+of `X`; adding `f(X_0)`, bounded and measurable at time `0` for that filtration, gives the Dynkin
+process `f(X_t) − ∫_0^t Lf(X_s) ds`, and `f`, `Lf` are bounded Borel (§3.3).
+
+### Dependencies
+
+§4.1 uses §3.3 and MarkovProcesses §6.1, §7.1.
 
 ## Scope and ownership
 
@@ -549,7 +590,8 @@ Owned here: filtered Poisson random measures, the compensation formula for predi
 integrands, the compensated integral and its localization, compensated sums, Itô's formula for jump
 Itô processes, strong solutions of Lipschitz jump equations without large jumps (existence,
 stability, uniqueness, arbitrary initial values), their Markov property, the vanishing-at-infinity
-property for bounded coefficients, the martingale form of their generator, and the symbol of
+property for bounded coefficients, the martingale form of their generator and its identification
+with the Lévy-type operators and martingale problems of MarkovProcesses, and the symbol of
 Lévy-driven equations.
 
 Upstreamed and new. §1.1 (the compensation formula, outside for finite `ν`), §1.2 (the integral
@@ -571,13 +613,11 @@ general random measures, semimartingale characteristics and Girsanov's theorem f
 belong to a general theory of random measures that no roadmap on main states (PointProcessLikelihood
 treats point processes on a time-simple history only).
 
-Consumers. MarkovProcesses, in its roadmap for a roadmap: "Stochastic differential equations
-with jumps driven by Poisson random measures (Ikeda–Watanabe, Applebaum) need stochastic integrals
-of predictable integrands against compensated Poisson random measures; they would form a roadmap
-of their own, downstream of StochasticCalculus and of LevyItoDecomposition"; its Scope lists
-"stochastic differential equations driven by Poisson random measures" under "Not treated here".
-Layer 1 supplies the integrals, Layer 2 the equations, and §3.3 identifies their generators with
-the Lévy-type operators of its §7.1.
+Relation to MarkovProcesses. Its Scope leaves "stochastic differential equations driven by Poisson
+random measures" to this roadmap. Layer 1 supplies the stochastic integrals against compensated
+Poisson random measures, Layer 2 the equations, and §4.1 identifies their generators with the
+Lévy-type operators of MarkovProcesses §7.1 and their laws with solutions of the martingale problem
+of MarkovProcesses §6.1; only §4.1 depends on MarkovProcesses.
 
 Prior formalization (outside Lean libraries; none is a dependency of Tau Ceti, so the statements
 are made here).
