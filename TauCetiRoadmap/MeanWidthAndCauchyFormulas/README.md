@@ -319,12 +319,20 @@ on `E` that is invariant under every linear isometry of `E` (`μ.map f = μ` for
 `f : E ≃ₗᵢ[ℝ] E`) and has `∫ ‖x‖ dμ < ∞`, and let `f : E → ℝ` be measurable, positively
 homogeneous of degree one (`f (t • x) = t f x` for `t > 0`) and bounded on the unit sphere. Then
 `∫ f dμ = (∫ ‖x‖ dμ) ∫ f dσ`. For `d = 0` both sides are `0`, since `f 0 = 0` and `σ = 0`; for
-`d = 1` the linear isometries are `x ↦ ±x`.
+`d = 1` the linear isometries are `x ↦ ±x`. The case where `μ` is the standard Gaussian measure
+`ProbabilityTheory.stdGaussian E` follows from Tau Ceti's
+`TauCeti.Probability.integral_stdGaussian_of_posHomog`, stated there with no bound on the sphere
+and for values in any real normed space: its constant, the first moment of
+`TauCeti.Probability.chiMeasure d 1`, is `∫ ‖x‖ dμ` by `TauCeti.Probability.stdGaussian_map_norm`.
 
 (Proved here.) *Route.* Let `ν` be the image under `x ↦ x / ‖x‖` of the measure `‖x‖ μ`
-restricted to `x ≠ 0`: a finite measure on the unit sphere, of total mass `∫ ‖x‖ dμ`. It is
-invariant under the linear isometries of `E`, since `μ` and `‖·‖` are and the normalisation
-commutes with them, so Tau Ceti's `TauCeti.Probability.eq_measure_univ_smul_uniformSphereMeasure`
+restricted to `x ≠ 0`: a finite, hence s-finite, measure on the unit sphere, of total mass
+`∫ ‖x‖ dμ`. It is invariant under the linear isometries of `E`, since `μ` and `‖·‖` are and the
+normalisation commutes with them. On the sphere a unitary `U` of `unitary (E →L[ℝ] E)` acts as
+the linear isometry `Unitary.linearIsometryEquiv U` (Mathlib's equivalence, with Tau Ceti's
+`Unitary.linearIsometryEquiv_smul_unitSphere`, as in the proof of Tau Ceti's
+`TauCeti.Probability.smulInvariantMeasure_uniformSphereMeasure`), so `ν` is invariant under that
+action too, and Tau Ceti's `TauCeti.Probability.eq_measure_univ_smul_uniformSphereMeasure`
 gives `ν = (∫ ‖x‖ dμ) σ`. Homogeneity gives `f 0 = 0` and `f x = ‖x‖ f (x / ‖x‖)` for `x ≠ 0`,
 so `|f x| ≤ M ‖x‖` with `M` the bound on the sphere, `f` is `μ`-integrable, and
 `∫ f dμ = ∫ f dν = (∫ ‖x‖ dμ) ∫ f dσ`. The route builds no Haar measure on the orthogonal group.
@@ -343,8 +351,9 @@ so `|f x| ≤ M ‖x‖` with `M` the bound on the sphere, `f` is `μ`-integrabl
   `∫ f dμ = 2 = 4 · 1/2`, against `2 · 1/2 = 1`.
 
 *Needs:* Tau Ceti `TauCeti.Probability.uniformSphereMeasure`,
-`TauCeti.Probability.eq_measure_univ_smul_uniformSphereMeasure`; Mathlib
-`MeasureTheory.Measure.map`, `MeasureTheory.Measure.withDensity`.
+`TauCeti.Probability.eq_measure_univ_smul_uniformSphereMeasure`,
+`Unitary.linearIsometryEquiv_smul_unitSphere`; Mathlib `MeasureTheory.Measure.map`,
+`MeasureTheory.Measure.withDensity`, `Unitary.linearIsometryEquiv`.
 
 ### Examples
 
