@@ -3488,6 +3488,8 @@ The roadmap below imports the sections named from here, which own them, instead 
   descent modulo `p` of flat cohomology of animated rings (Layer 3) and the Brauer comparison of
   §7.10. It also imports the animated henselization of §3.8, used in its §1.4, and the
   convergence along towers of §3.9, used in its §§1.3 and 3.2.
+- ResolutionInPositiveCharacteristicPartV imports the semilinear systems over a field with finite fixed
+  field of §5.11, through the chain clause (c), in its §3.2.
 
 ## Worked examples
 
