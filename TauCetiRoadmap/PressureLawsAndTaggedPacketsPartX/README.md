@@ -336,7 +336,7 @@ The trivial hue and the home station, and the split bound at g = 1 (2.7); the se
 
 ## Layer 3: the digit supply and the layout supply
 
-The two arithmetic premises of the gate step, DigitSupply and Layouts of PressureLawsAndTaggedPacketsPartV §4.8, proved for every number field: digits by successive approximation through a finite net of chips, layouts from units, dyadic mixing weights, signed binary cells, residues modulo powers of 2 and approximation in Hartley coordinates. This layer uses no radio.
+The two arithmetic premises of the gate step, DigitSupply and Layouts of PressureLawsAndTaggedPacketsPartV §4.8, DigitSupply proved for every number field and Layouts for every totally complex number field: digits by successive approximation through a finite net of chips, layouts from units, dyadic mixing weights, signed binary cells, residues modulo powers of 2 and approximation in Hartley coordinates. This layer uses no radio.
 
 ### 3.9 The digit supply
 
@@ -367,7 +367,7 @@ Let K be a number field. Modes (wide and focus(σ)), admissible elements and act
 Route (T1).
 - (a) Two points with one bucket have rescalings within e^(−1)/2 of one centre.
 - (a′) For |z| ≤ 1 the reals 4·Re z and 4·Im z lie in [−4, 4], so their nearest integers lie in {−4, …, 4}. Two points of one bucket have real parts, and imaginary parts, within 1/4 of each other, so they are within √2/4 ≈ 0.353553 < e^(−1) ≈ 0.367879 (as e < 2√2); scaling by e^w gives |x − y| ≤ e^(w−1).
-- (a″) At w = 0 the sets {x : |x| ≤ 1, bucket(0, x) = c}, c ∈ 𝒞, cover the closed unit disc and have diameter at most e^(−1). By the isodiametric inequality (Isoperimetry Layer 2; Tau Ceti `MeasureTheory.Measure.addHaar_le_addHaar_closedBall_diam_div_two`, which bounds the outer measure of any bounded set) each has outer area at most π(e^(−1)/2)² = πe^(−2)/4. So #𝒞·πe^(−2)/4 ≥ π, #𝒞 ≥ 4e² ≈ 29.556, and #𝒞 ≥ 30.
+- (a″) At w = 0 the sets {x : |x| ≤ 1, bucket(0, x) = c}, c ∈ 𝒞, cover the closed unit disc and have diameter at most e^(−1). By the isodiametric inequality (Isoperimetry Layer 2; Tau Ceti `MeasureTheory.Measure.addHaar_le_addHaar_closedBall_diam_div_two`, which bounds the outer measure of any bounded set) each has outer area at most that of a disc of radius e^(−1)/2, which is e^(−2)/4 times the area of the closed unit disc. Comparing areas, #𝒞·e^(−2)/4 ≥ 1, #𝒞 ≥ 4e² ≈ 29.556, and #𝒞 ≥ 30.
 - (b) tag(x) records whether x = 0, whether x = q, and the buckets of σ′(x) at the active σ′. coef(j) is an element with Bound_w and tag j if one exists, and 0 otherwise. Equal tags and (a) give the bound, the difference of admissible elements being admissible; the two flags force coef(tag 0) = 0 and, when Bound_w(q), coef(tag q) = q.
 - (c) Induction on n: given the layers for q_1, …, q_n, with error e, add the layer of (b) at width w − n with q = e(q_(n+1)), applied to e(x), which has Bound_(w−n); the zero flag keeps the earlier errors 0.
 - (d) Induction on n, with 1 + 1/h ≤ e^(1/h) (Mathlib `Real.add_one_le_exp`).
@@ -410,7 +410,7 @@ Let K be a number field; for an embedding σ, v_σ is the infinite place below �
 
 (e′) For every tiling of x ↦ (har_σ(x))_σ on O_K in ℝ^(Arch K) with the sup norm (PressureLawsAndTaggedPacketsPartIV §4.8) lying in the sup-ball of radius r, every c has some x ∈ O_K with |har_σ(x) − c_σ| ≤ r for every σ; (e) is the case of the tiling of radius r_K.
 
-(f) **Theorem.** Layouts holds (PressureLawsAndTaggedPacketsPartV §4.8(c)): for each A ≥ 1 with C = 10⁶A², and, for (K, π, B), with D = 1 + 3·10⁶A²H³ + H for every real H with H ≥ max(1000, A, B, n_K, r_K, #Chip(wide)) and H ≥ |σπ| for every σ, for a chip system 𝒞 (3.9(a)), with Chip(wide) formed from 𝒞 (3.9(b)).
+(f) **Theorem.** Layouts holds (PressureLawsAndTaggedPacketsPartV §4.8(c)): for each A ≥ 1 with C = 10⁶A², and, for (K, π, B) with K totally complex, with D = 1 + 3·10⁶A²H³ + H for every real H with H ≥ max(1000, A, B, n_K, r_K, #Chip(wide)) and H ≥ |σπ| for every σ, for a chip system 𝒞 (3.9(a)), with Chip(wide) formed from 𝒞 (3.9(b)).
 
 Route.
 - (e), (e′) (T1) The tiling puts c − har(x) in its tile for one x, inside the sup-ball of radius r. Also |σz| ≤ max(|har_σ z|, |har_σ̄ z|) for z ∈ K, since max(|Re + Im|, |Re − Im|) = |Re| + |Im|; this is used in (b) and (d).
@@ -444,6 +444,7 @@ Locators: OAI26lib PL/Places.lean (row, dim, tiny_zero), PL/Beacon.lean (beacon)
 - *One signed step.* For n = 1 and W = 0, x is inside (0, (+)) exactly when |x − 1/4| < 1/4, that is 0 < x < 1/2: then |x| < 1/2 and the sign is +, as (c) says.
 - *Parcels of ℚ.* For K = ℚ and k = 1 there are 2 = 2^(1·1) classes, with representatives 0 and ±1, bounded by 2·r_ℚ since r_ℚ ≥ 1; for k = 0 there is one class, as 2^0 = 1.
 - *A thin call.* At A = 1 and g = 1: 14400 + 960 = 15360 ≤ 250000, and (C·g²/a)·a/(4A) = 10⁶/4 = 250000 at C = 10⁶.
+- *Layouts needs K totally complex.* A design has an owner map Arch K → J whose fibres have two elements (PressureLawsAndTaggedPackets §2.10), so n_K = 2·#J is even, and ℚ, with one embedding, has no design. Scale(1, 2, 1) holds and the band b = (1, 1.5) has Fit(1, b) (1/2 ≤ 1, 1.5 ≤ 2 and 1.5 ≤ 1.7), so what (f) gives for (K, π, B), a design for every such band at all large v, fails at K = ℚ, as at every number field of odd degree.
 
 ### Examples
 
