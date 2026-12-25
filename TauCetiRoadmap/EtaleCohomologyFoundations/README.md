@@ -940,8 +940,9 @@ zero stalks, and `K_x̄ → (Rg_* g^*K)_x̄` is a quasi-isomorphism: proper base
 target with `RΓ(g⁻¹(x̄), g^*K)`, and `g⁻¹(x̄)` is universally homeomorphic to the spectrum of the
 separably closed field of `x̄`, so topological invariance (§F.0.4) identifies `RΓ(g⁻¹(x̄), g^*K)`
 with the complex `K_x̄`, in its own degrees: the fibre adds no higher direct images. In both cases
-the square of stalks is homotopy cartesian. The case of a blow-up along a closed subscheme of
-finite type is Stacks, Étale Cohomology, Lemmas 0EW5 and 0EW3. *Needs:* §§0.7, F.0.4 and F.2.1.
+the square of stalks is homotopy cartesian. The case of a blow-up along a closed subscheme cut out
+by a quasi-coherent ideal of finite type is Stacks, Étale Cohomology, Lemmas 0EW5 and 0EW3.
+*Needs:* §§0.7, F.0.4 and F.2.1.
 
 **Checks.**
 
