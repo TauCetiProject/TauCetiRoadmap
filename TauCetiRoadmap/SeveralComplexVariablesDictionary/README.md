@@ -1404,9 +1404,18 @@ instance `V ∩ B_ε` in a Milnor ball, a Stein space), the **geometric genus** 
   (ComplexComparisonPartII §C0.6) is a normal surface, whose singular points are isolated (PP16
   Theorem 2.20) and lie in the compact fibre over `x`, hence are finitely many; resolving their germs
   (ComplexComparisonPartII §C0.8) gives a complex manifold `Ṽ₃` with proper maps to `Ṽ₁` and `Ṽ₂`
-  that are biholomorphic over `V ∖ {x}`. The underlying space of `Ṽ₃` is Hausdorff: the normalization
-  is (PP16 Definition 2.22, a normalization being a complex analytic set of PP16 §2.1), and so are the
-  sources of the resolutions that replace disjoint neighbourhoods of its finitely many singular points.
+  that are biholomorphic over `V ∖ {x}`. The fibre product is Hausdorff and second countable, as
+  ComplexComparisonPartII §C0.6 asks of a space whose global irreducible components it constructs: it
+  is closed in `Ṽ₁ × Ṽ₂`, and each `Ṽᵢ` is a manifold with Hausdorff underlying space covered by the
+  compact preimages of countably many compact sets covering `V`, hence second countable. The underlying
+  space of `Ṽ₃` is Hausdorff, because the normalization and the sources of the resolutions that replace
+  disjoint neighbourhoods of its finitely many singular points are. The normalization is finite over a
+  Hausdorff space, so points over distinct points are separated by the inverse images of disjoint open
+  sets; and over a small neighbourhood of a point `y` it is the disjoint union of the normalizations of
+  representatives of the branches at `y`, each with one point over `y`: by the stalk description of
+  ComplexComparisonPartII §C0.6, the integral closure of the local ring at `y` in its total ring of
+  fractions is the product of the integral closures of the local rings of the branches (PP16
+  Proposition 2.23 for the count).
   The maps `Ṽ₃ → Ṽ₁` and `Ṽ₃ → Ṽ₂` are proper modifications whose exceptional loci lie in the compact
   fibre of `Ṽ₃` over `x`, so each is a composite of finitely many blow-ups of points (the
   factorization above), and the blow-up `b` of a point of a two-dimensional complex manifold has
