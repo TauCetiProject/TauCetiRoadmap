@@ -10081,6 +10081,9 @@ is trivial. Then `I^n/I^(n+1)` is a direct sum of
 induction through `0 → I^(n+1) → I^n → I^n/I^(n+1) → 0`, starting from the flat `I⁰ = O`, every
 `I^n` is flat over `A`, and so is their filtered colimit `B`. The finiteness properties pass from
 `s` to `P → T`, to the line bundle `V(N) → P` and to its closed subscheme cut out by one equation.
+Where the hypothesis of (d) holds on each of its affine opens (`δ, x` a regular pair), (d) identifies
+`Y` with the dilatation of `P` in `D ×_S T₀` along `P ×_T T₀` of Mayeux–Richarz–Romagny 2023,
+Definition 2.1; without it the two can differ, as in the second Check, where theirs is `X`.
 Compare the Néron blowups of Mayeux–Richarz–Romagny: Definition 2.1 (p. 3), Lemma 2.5 (p. 4),
 Proposition 2.6 (p. 5; the universal property on test schemes on which `δ` is regular, where `u` is
 determined by `a` and `c`), Proposition 2.9 (p. 6; the exceptional divisor) and Proposition 2.16
@@ -10928,6 +10931,9 @@ for §1.1a.
   https://arxiv.org/abs/1504.06467v3.
 - Rydh 2015: D. Rydh, *Noetherian approximation of algebraic spaces and stacks*, J. Algebra 422
   (2015); Theorem (8.7) is on p. 29 of https://arxiv.org/abs/0904.0227v4.
+- Mayeux–Richarz–Romagny 2023: A. Mayeux, T. Richarz and M. Romagny, *Néron blowups and
+  low-degree cohomological applications*, Algebr. Geom. 10 (2023), 729–753; locators are to
+  https://arxiv.org/abs/2001.03597v4.
 - Nitsure 2005: *Construction of Hilbert and Quot schemes*, https://arxiv.org/abs/math/0504590v1.
 - Harpaz–Wittenberg 2023: *The Massey vanishing conjecture for number fields*,
   https://arxiv.org/abs/1904.06512v2.
