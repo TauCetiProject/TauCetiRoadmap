@@ -444,7 +444,7 @@ Locators: OAI26lib PL/Places.lean (row, dim, tiny_zero), PL/Beacon.lean (beacon)
 - *One signed step.* For n = 1 and W = 0, x is inside (0, (+)) exactly when |x − 1/4| < 1/4, that is 0 < x < 1/2: then |x| < 1/2 and the sign is +, as (c) says.
 - *Parcels of ℚ.* For K = ℚ and k = 1 there are 2 = 2^(1·1) classes, with representatives 0 and ±1, bounded by 2·r_ℚ since r_ℚ ≥ 1; for k = 0 there is one class, as 2^0 = 1.
 - *A thin call.* At A = 1 and g = 1: 14400 + 960 = 15360 ≤ 250000, and (C·g²/a)·a/(4A) = 10⁶/4 = 250000 at C = 10⁶.
-- *Layouts needs K totally complex.* A design has an owner map Arch K → J whose fibres have two elements (PressureLawsAndTaggedPackets §2.10), so n_K = 2·#J is even, and ℚ, with one embedding, has no design. Scale(1, 2, 1) holds and the band b = (1, 1.5) has Fit(1, b) (1/2 ≤ 1, 1.5 ≤ 2 and 1.5 ≤ 1.7), so what (f) gives for (K, π, B), a design for every such band at all large v, fails at K = ℚ, as at every number field of odd degree.
+- *The restriction of (f) to totally complex K cannot be dropped.* A design has an owner map Arch K → J whose fibres have two elements (PressureLawsAndTaggedPackets §2.10), so n_K = 2·#J is even, and ℚ, with one embedding, has no design. Scale(1, 2, 1) holds and the band b = (1, 1.5) has Fit(1, b) (1/2 ≤ 1, 1.5 ≤ 2 and 1.5 ≤ 1.7), so what (f) gives for (K, π, B), a design for every such band at all large v, fails at K = ℚ, as at every number field of odd degree.
 
 ### Examples
 
