@@ -367,6 +367,7 @@ The proof: `Φ 0 = 2 |𝒮|`, and the two choices of `c j` give values of `Φ j`
 `w log (1 + ε) + (|S| − w) log (1 − ε) ≤ log (2 |𝒮|)` for `w = #{i ∈ S : c i = b}`; divide by
 `log ((1 + ε)/(1 − ε)) ≥ 2ε` and use `(1/2 + ε) log (1 + ε) + (1/2 − ε) log (1 − ε) ≥ 0`, a function
 of `ε` that vanishes at `0` and has the derivative `log ((1 + ε)/(1 − ε)) + ε/(1 − ε²) ≥ 0`.
+(Proved here.)
 
 **Checks.**
 
