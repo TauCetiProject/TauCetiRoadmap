@@ -853,6 +853,9 @@ randomized least squares consume Layer 3 (Gaussian concentration above the mean,
 and Gaussian subspace embeddings).
 Roadmaps on hierarchical matrices and fast integral-equation solvers consume Layer 7.
 
+PressureLawsAndTaggedPacketsPartIV uses 3.1 and 3.6 for the limit of the width increments along
+the normals of a slope sector (its §5.10, clause (e)).
+
 ## Scope and ownership
 
 The roadmap is complete when Tau Ceti proves all of the following.
