@@ -1,87 +1,279 @@
 [[section]]
-key = "AdicEtaleGeometry.A0.1"
-from_fp = "244887e634ba"
-to_fp = "e66e8216c1c1"
+key = "AdicEtaleGeometry.1"
+from_fp = "f3445c98e9a5"
+to_fp = "b53e61136c29"
 fp_rule = 1
 kind = "editorial"
-note = "exists_isCompletedPushout now uses Tau Ceti's IsAdicHom, whose body is AdicSpacesPartII's with the ideal equation written the other way round; the other named declarations changed only by imports and open lines."
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.162"
+from_fp = "43132ee93038"
+to_fp = "27c9b5df5d15"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.2"
+from_fp = "94c7edff9300"
+to_fp = "3eeb6430b4ac"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.3"
+from_fp = "8448f51f23bf"
+to_fp = "e7c9dad7ae86"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.4"
+from_fp = "0f3f68cd9036"
+to_fp = "d8c6372bcb06"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.5"
+from_fp = "170025600f08"
+to_fp = "8d54a94f4e51"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.6"
+from_fp = "7b899277e23f"
+to_fp = "8bee02ef6e49"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.7"
+from_fp = "1c47e7b71c70"
+to_fp = "b2f9c37b600c"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.8"
+from_fp = "a451bd6aba0b"
+to_fp = "7c2188b7a1e7"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.9"
+from_fp = "6ced04d258f6"
+to_fp = "612cf8a3a229"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.A0"
+from_fp = "bb66faad800c"
+to_fp = "e9e4cfecd0fa"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.A0.1"
+from_fp = "244887e634ba"
+to_fp = "966d1f35b71b"
+fp_rule = 1
+kind = "editorial"
+note = "exists_isCompletedPushout uses Tau Ceti's IsAdicHom, Part II's body with the ideal equation written the other way round; the rest changed only by imports and opens; the opening guide's corrected account of which names Suggested.lean restates and which are Tau Ceti's changes no requirement."
+
+[[section]]
+key = "AdicEtaleGeometry.A0.2"
+from_fp = "a1d45fd53e2e"
+to_fp = "cee340b0b958"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
 
 [[section]]
 key = "AdicEtaleGeometry.A0.3"
 from_fp = "b7d113dbf767"
-to_fp = "ee5dc60b5c78"
+to_fp = "5e323bd97cab"
 fp_rule = 1
 kind = "editorial"
-note = "Only the imports and open lines around the named declarations changed; none used an AdicSpacesPartII or SchemeAndStackFoundations declaration, and each elaborates to the same constants as on main."
+note = "Lean statements changed only by imports and open lines and elaborate to the same constants as on main; the opening guide's corrected account of which names Suggested.lean restates and which are Tau Ceti's changes no requirement."
+
+[[section]]
+key = "AdicEtaleGeometry.A0.4"
+from_fp = "30e37bf1a83b"
+to_fp = "18c7d86a7d29"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.A0.5"
+from_fp = "3a5b7a1b4f86"
+to_fp = "df1bedbb3fbc"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.A0.6"
+from_fp = "4d208ca82785"
+to_fp = "126ce660828a"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
 
 [[section]]
 key = "AdicEtaleGeometry.A0.7"
 from_fp = "ae9451cb9ab7"
-to_fp = "c0bed0b07142"
+to_fp = "3b5f68c204f3"
 fp_rule = 1
 kind = "editorial"
-note = "Only the imports and open lines around the named declarations changed; none used an AdicSpacesPartII or SchemeAndStackFoundations declaration, and each elaborates to the same constants as on main."
+note = "Lean statements changed only by imports and open lines and elaborate to the same constants as on main; the opening guide's corrected account of which names Suggested.lean restates and which are Tau Ceti's changes no requirement."
 
 [[section]]
 key = "AdicEtaleGeometry.A0.8"
 from_fp = "cef17d835504"
-to_fp = "7e91edc35b36"
+to_fp = "e9d45cb79aaa"
 fp_rule = 1
 kind = "editorial"
-note = "IsAnalytic and IsAdic are now Tau Ceti's (open Tate affinoid neighbourhoods; chart-locally adic homomorphisms), the definitions AdicSpacesPartII stated through its charts; Affinoid is restated with Part II's body. Same assertions."
+note = "IsAnalytic and IsAdic are Tau Ceti's, the definitions Part II stated through charts, and Affinoid is restated with Part II's body; the opening guide now describes these names as the file has them. Same assertions."
 
 [[section]]
 key = "AdicEtaleGeometry.A1.0.0"
 from_fp = "b6c121eff817"
-to_fp = "b76d4bd37c99"
+to_fp = "48f05c464a79"
 fp_rule = 1
 kind = "editorial"
-note = "Only the imports and open lines around the named declarations changed; none used an AdicSpacesPartII or SchemeAndStackFoundations declaration, and each elaborates to the same constants as on main."
+note = "Lean statements changed only by imports and open lines and elaborate to the same constants as on main; the opening guide's corrected account of which names Suggested.lean restates and which are Tau Ceti's changes no requirement."
+
+[[section]]
+key = "AdicEtaleGeometry.A1.0.1"
+from_fp = "aa5c325e2c73"
+to_fp = "4cb8edf4a250"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
 
 [[section]]
 key = "AdicEtaleGeometry.A1.0.2"
 from_fp = "c19a99919924"
-to_fp = "247fa5988708"
+to_fp = "7c2c9b34c03c"
 fp_rule = 1
 kind = "editorial"
-note = "Only the imports and open lines around the named declarations changed; none used an AdicSpacesPartII or SchemeAndStackFoundations declaration, and each elaborates to the same constants as on main."
+note = "Lean statements changed only by imports and open lines and elaborate to the same constants as on main; the opening guide's corrected account of which names Suggested.lean restates and which are Tau Ceti's changes no requirement."
+
+[[section]]
+key = "AdicEtaleGeometry.A1.0.3"
+from_fp = "2e1492e0ed79"
+to_fp = "0947be7a2932"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
 
 [[section]]
 key = "AdicEtaleGeometry.A1.0.3a"
 from_fp = "a07cbfced162"
-to_fp = "090bda71a5c4"
+to_fp = "f4c6b6b5a454"
 fp_rule = 1
 kind = "editorial"
-note = "Only the imports and open lines around the named declarations changed; none used an AdicSpacesPartII or SchemeAndStackFoundations declaration, and each elaborates to the same constants as on main."
+note = "Lean statements changed only by imports and open lines and elaborate to the same constants as on main; the opening guide's corrected account of which names Suggested.lean restates and which are Tau Ceti's changes no requirement."
+
+[[section]]
+key = "AdicEtaleGeometry.A1.0.4"
+from_fp = "1db4b75e2f48"
+to_fp = "4b230e6c2c86"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
 
 [[section]]
 key = "AdicEtaleGeometry.A1.0.5"
 from_fp = "86b1a72b0653"
-to_fp = "d506407c3756"
+to_fp = "626da35c8b0a"
 fp_rule = 1
 kind = "editorial"
-note = "Only the imports and open lines around the named declarations changed; none used an AdicSpacesPartII or SchemeAndStackFoundations declaration, and each elaborates to the same constants as on main."
+note = "Lean statements changed only by imports and open lines and elaborate to the same constants as on main; the opening guide's corrected account of which names Suggested.lean restates and which are Tau Ceti's changes no requirement."
 
 [[section]]
 key = "AdicEtaleGeometry.A1.1"
 from_fp = "7785f3b2ef27"
-to_fp = "4d020064c00a"
+to_fp = "881e3185e490"
 fp_rule = 1
 kind = "editorial"
-note = "IsLocallyNoetherian and IsAnalytic are Tau Ceti's (open affinoid neighbourhoods of noetherian type, resp. Tate), Part II's chart definitions in another form; Chart is restated verbatim; the rest is imports and instance paths of Prop classes."
+note = "IsLocallyNoetherian and IsAnalytic are Tau Ceti's, Part II's chart definitions in another form; Chart is restated verbatim; the rest is imports and instance paths; the opening guide now names these sources correctly. Same assertions."
 
 [[section]]
 key = "AdicEtaleGeometry.A1.10"
 from_fp = "b59d8a2eafeb"
-to_fp = "761fe7a7723b"
+to_fp = "a9cababe6993"
 fp_rule = 1
 kind = "editorial"
-note = "IsEtaleLocalDescription and IsFiniteEtale read IsAnalytic as Tau Ceti's (every point has an open Tate affinoid neighbourhood), the definition AdicSpacesPartII stated through charts; HomChart is restated with Part II's body. Same assertions."
+note = "IsEtaleLocalDescription and IsFiniteEtale read IsAnalytic as Tau Ceti's (open Tate affinoid neighbourhoods), Part II's chart definition; HomChart is restated with Part II's body; the opening guide now says so. Same assertions."
+
+[[section]]
+key = "AdicEtaleGeometry.A1.11"
+from_fp = "9d3137a98789"
+to_fp = "736f88af1fee"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.A1.12"
+from_fp = "ffa3a6a5bf94"
+to_fp = "df2ce1ab5885"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.A1.13"
+from_fp = "07b1993c2935"
+to_fp = "6cfe1ded375d"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.A1.14"
+from_fp = "41e04c71bd32"
+to_fp = "85d10302f98a"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.A1.15"
+from_fp = "4ebaf2404bed"
+to_fp = "02abbfb957fa"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.A1.16"
+from_fp = "3a4e2d2df72a"
+to_fp = "541d76b1ba78"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
 
 [[section]]
 key = "AdicEtaleGeometry.A1.2"
 from_fp = "e5cc1183dbc1"
-to_fp = "e358f34c3e65"
+to_fp = "13588ff691dc"
 fp_rule = 1
 kind = "strengthened"
 note = "Pair.Hom.IsFiniteEtale.isFinite now concludes Tau Ceti's Pair.Hom.IsFinite, which asks topological finite type of the pair map (plus rings included) where AdicSpacesPartII's asked it of the ring map: a stronger conclusion. The letI edits are equivalent."
@@ -89,15 +281,15 @@ note = "Pair.Hom.IsFiniteEtale.isFinite now concludes Tau Ceti's Pair.Hom.IsFini
 [[section]]
 key = "AdicEtaleGeometry.A1.2a"
 from_fp = "7859b6f0bb7e"
-to_fp = "54ce9ca1e629"
+to_fp = "80540f36dfb5"
 fp_rule = 1
 kind = "editorial"
-note = "Only the imports and open lines around the named declarations changed; none used an AdicSpacesPartII or SchemeAndStackFoundations declaration, and each elaborates to the same constants as on main."
+note = "Lean statements changed only by imports and open lines and elaborate to the same constants as on main; the opening guide's corrected account of which names Suggested.lean restates and which are Tau Ceti's changes no requirement."
 
 [[section]]
 key = "AdicEtaleGeometry.A1.3"
 from_fp = "11a4419cf31e"
-to_fp = "0ed3d2b6e345"
+to_fp = "973d31ff0050"
 fp_rule = 1
 kind = "strengthened"
 note = "IsFiniteEtale.iff_isFinite_and_etale now uses Tau Ceti's AdicSpace.IsFinite, built on Pair.Hom.IsFinite with topological finite type of the pair map (plus rings included), not AdicSpacesPartII's ring-map clause, so the asserted equivalence changed."
@@ -105,7 +297,7 @@ note = "IsFiniteEtale.iff_isFinite_and_etale now uses Tau Ceti's AdicSpace.IsFin
 [[section]]
 key = "AdicEtaleGeometry.A1.4"
 from_fp = "e2b6d2cf4cb4"
-to_fp = "7a3a66246a38"
+to_fp = "970f432824eb"
 fp_rule = 1
 kind = "strengthened"
 note = "IsFiniteEtale.iff_isFinite_and_etale now uses Tau Ceti's AdicSpace.IsFinite, built on Pair.Hom.IsFinite with topological finite type of the pair map (plus rings included), not AdicSpacesPartII's ring-map clause, so the asserted equivalence changed."
@@ -113,103 +305,383 @@ note = "IsFiniteEtale.iff_isFinite_and_etale now uses Tau Ceti's AdicSpace.IsFin
 [[section]]
 key = "AdicEtaleGeometry.A1.5"
 from_fp = "65c00133e6d1"
-to_fp = "65ab51442ba3"
+to_fp = "7fc48d0426d3"
 fp_rule = 1
 kind = "editorial"
-note = "IsEtaleLocalDescription and IsFiniteEtale read IsAnalytic as Tau Ceti's (every point has an open Tate affinoid neighbourhood), the definition AdicSpacesPartII stated through charts; HomChart is restated with Part II's body. Same assertions."
+note = "IsEtaleLocalDescription and IsFiniteEtale read IsAnalytic as Tau Ceti's (open Tate affinoid neighbourhoods), Part II's chart definition; HomChart is restated with Part II's body; the opening guide now says so. Same assertions."
 
 [[section]]
 key = "AdicEtaleGeometry.A1.6"
 from_fp = "fa699179905c"
-to_fp = "f92c2bd75b54"
+to_fp = "9bd334bd9729"
 fp_rule = 1
 kind = "editorial"
-note = "IsEtaleLocalDescription and IsFiniteEtale read IsAnalytic as Tau Ceti's (every point has an open Tate affinoid neighbourhood), the definition AdicSpacesPartII stated through charts; HomChart is restated with Part II's body. Same assertions."
+note = "IsEtaleLocalDescription and IsFiniteEtale read IsAnalytic as Tau Ceti's (open Tate affinoid neighbourhoods), Part II's chart definition; HomChart is restated with Part II's body; the opening guide now says so. Same assertions."
+
+[[section]]
+key = "AdicEtaleGeometry.A1.6a"
+from_fp = "94f2c36928c0"
+to_fp = "c9cf2061c4c6"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
 
 [[section]]
 key = "AdicEtaleGeometry.A1.7"
 from_fp = "4da81f93e09e"
-to_fp = "efabf74b25c3"
+to_fp = "61d0f887f01f"
 fp_rule = 1
 kind = "editorial"
-note = "GeometricPoint and exists_geometricPoint use the restated Affinoid (Part II's body) and Tau Ceti's IsAnalytic, the definition Part II stated through charts. Same assertions."
+note = "GeometricPoint and exists_geometricPoint use the restated Affinoid (Part II's body) and Tau Ceti's IsAnalytic, Part II's chart definition in another form; the opening guide now says so. Same assertions."
+
+[[section]]
+key = "AdicEtaleGeometry.A1.8"
+from_fp = "7cd34159d3ca"
+to_fp = "deb628c8f48a"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.A1.9"
+from_fp = "b0411a08b293"
+to_fp = "d5a0b6ec9e8b"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.A2.1"
+from_fp = "1376190a16e2"
+to_fp = "ed63176f6761"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.A2.1.1"
+from_fp = "3807b76a7824"
+to_fp = "6b7df473b6e8"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.A2.1.2"
+from_fp = "8a4f78e82580"
+to_fp = "537fb0e94ae6"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.A2.1.3"
+from_fp = "b2425ea46428"
+to_fp = "f6da4b585d1f"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.A2.1.4"
+from_fp = "797bef53de5f"
+to_fp = "3357e18ff1dc"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
 
 [[section]]
 key = "AdicEtaleGeometry.A2.2"
 from_fp = "77a484b0ac81"
-to_fp = "69ea6d63b207"
+to_fp = "b0665fd755b7"
 fp_rule = 1
 kind = "editorial"
-note = "Only the imports and open lines around the named declarations changed; none used an AdicSpacesPartII or SchemeAndStackFoundations declaration, and each elaborates to the same constants as on main."
+note = "Lean statements changed only by imports and open lines and elaborate to the same constants as on main; the opening guide's corrected account of which names Suggested.lean restates and which are Tau Ceti's changes no requirement."
 
 [[section]]
 key = "AdicEtaleGeometry.A2.3"
 from_fp = "977611369f59"
-to_fp = "ced32c51c4dc"
+to_fp = "bc544f9dd848"
 fp_rule = 1
 kind = "editorial"
-note = "Only the imports and open lines around the named declarations changed; none used an AdicSpacesPartII or SchemeAndStackFoundations declaration, and each elaborates to the same constants as on main."
+note = "Lean statements changed only by imports and open lines and elaborate to the same constants as on main; the opening guide's corrected account of which names Suggested.lean restates and which are Tau Ceti's changes no requirement."
 
 [[section]]
 key = "AdicEtaleGeometry.A2.4"
 from_fp = "0fbf4a283521"
-to_fp = "0cb483c3a0a6"
+to_fp = "f3252421cf00"
 fp_rule = 1
 kind = "editorial"
-note = "iff_smooth uses HuberSmooth, Part II's Smooth restated with Tau Ceti's LocallyOfFinitePresentation, whose clauses (pair finite type, Huber's standing class, finite presentation over discrete charts) are Part II's; Affinoid, IsInducedBy, Chart are verbatim."
+note = "iff_smooth uses HuberSmooth, Part II's Smooth restated with Tau Ceti's LocallyOfFinitePresentation, whose clauses are Part II's; Affinoid, IsInducedBy and Chart are verbatim; the opening guide now names HuberSmooth. Same assertions."
+
+[[section]]
+key = "AdicEtaleGeometry.A2.5"
+from_fp = "6301ad37e2b5"
+to_fp = "0c031d2a050a"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
 
 [[section]]
 key = "AdicEtaleGeometry.A2.6"
 from_fp = "07a68229bd95"
-to_fp = "1760c890cbb4"
+to_fp = "16100e329ecd"
 fp_rule = 1
 kind = "editorial"
-note = "relDim_lt_top_of_locallyOfWeaklyFiniteType uses Tau Ceti's LocallyOfWeaklyFiniteType (chart-locally topologically of finite type, as Part II) and QuasiCompact (Part II's body); the rest is instance paths of Prop classes."
+note = "relDim_lt_top_of_locallyOfWeaklyFiniteType uses Tau Ceti's LocallyOfWeaklyFiniteType and QuasiCompact, Part II's definitions in Tau Ceti's form; the opening guide now says so. Same assertion."
+
+[[section]]
+key = "AdicEtaleGeometry.A2.6a"
+from_fp = "dc24584f00f9"
+to_fp = "22d9972f022e"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.A2.7"
+from_fp = "50c5ef50dc10"
+to_fp = "58241dc4410a"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.A2.8"
+from_fp = "a61bdcd2bd24"
+to_fp = "6459b35bd182"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.A2.9"
+from_fp = "286dc794ee60"
+to_fp = "d159f4d7581c"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.A2.9a"
+from_fp = "301b80e9a3cc"
+to_fp = "ee27fbdd7d37"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
 
 [[section]]
 key = "AdicEtaleGeometry.A3.1"
 from_fp = "5fef1acd3788"
-to_fp = "74fec76b7f1f"
+to_fp = "14d8cb91c862"
 fp_rule = 1
 kind = "editorial"
-note = "IsPseudoCoherentModule R (ModuleCat.of R M), SchemeAndStackFoundations' abbreviation, is replaced by its body, Tau Ceti's IsPseudoCoherentOver R M top; the other named declarations changed only by imports and open lines."
+note = "The comparison's right side is SchemeAndStackFoundations' abbreviation unfolded (Tau Ceti's IsPseudoCoherentOver R M top); the text now says it holds by unfolding and puts IsFPD's conclusion on M itself. Same propositions; the opening guide's name account changes nothing."
 
 [[section]]
 key = "AdicEtaleGeometry.A3.2"
 from_fp = "a7d851043709"
-to_fp = "d51619123088"
+to_fp = "4a7234695b78"
 fp_rule = 1
 kind = "editorial"
-note = "Only the imports and open lines around the named declarations changed; none used an AdicSpacesPartII or SchemeAndStackFoundations declaration, and each elaborates to the same constants as on main."
+note = "Lean statements changed only by imports and open lines and elaborate to the same constants as on main; the opening guide's corrected account of which names Suggested.lean restates and which are Tau Ceti's changes no requirement."
+
+[[section]]
+key = "AdicEtaleGeometry.A4.1"
+from_fp = "34dbb74339e6"
+to_fp = "5a98582b8a5f"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.A4.2"
+from_fp = "fc9d9abbeec9"
+to_fp = "1f4b6728df22"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.A4.2a"
+from_fp = "9bfc8d80e3b6"
+to_fp = "1bb549391aa9"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
 
 [[section]]
 key = "AdicEtaleGeometry.A4.3"
 from_fp = "6948df357408"
-to_fp = "6c6b4d20bdb3"
+to_fp = "608a2bca7e47"
 fp_rule = 1
 kind = "editorial"
-note = "Only the imports and open lines around the named declarations changed; none used an AdicSpacesPartII or SchemeAndStackFoundations declaration, and each elaborates to the same constants as on main."
+note = "Lean statements changed only by imports and open lines and elaborate to the same constants as on main; the opening guide's corrected account of which names Suggested.lean restates and which are Tau Ceti's changes no requirement."
+
+[[section]]
+key = "AdicEtaleGeometry.A4.4"
+from_fp = "6f086f9ad942"
+to_fp = "05c16588a1e7"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
 
 [[section]]
 key = "AdicEtaleGeometry.A4.5"
 from_fp = "a3f479ab9777"
-to_fp = "74f854eb83bd"
+to_fp = "6392e250a619"
 fp_rule = 1
 kind = "editorial"
-note = "isTateRing_moduleTopology takes the topology as instance arguments with IsModuleTopology A B in place of letI moduleTopology; any such topology is the module topology, so the statement is equivalent."
+note = "isTateRing_moduleTopology takes the topology as instance arguments with IsModuleTopology A B in place of letI moduleTopology, an equivalent statement; the opening guide's corrected account of which names Suggested.lean restates and which are Tau Ceti's changes no requirement."
+
+[[section]]
+key = "AdicEtaleGeometry.A4.7"
+from_fp = "1151ee171ff5"
+to_fp = "7f9f06024490"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.C"
+from_fp = "5552166d3b88"
+to_fp = "4fc8d143d8db"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.Conventions.1"
+from_fp = "f3445c98e9a5"
+to_fp = "b53e61136c29"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.Conventions.2"
+from_fp = "94c7edff9300"
+to_fp = "3eeb6430b4ac"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.Conventions.3"
+from_fp = "8448f51f23bf"
+to_fp = "e7c9dad7ae86"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.Conventions.4"
+from_fp = "0f3f68cd9036"
+to_fp = "d8c6372bcb06"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.Conventions.5"
+from_fp = "170025600f08"
+to_fp = "8d54a94f4e51"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.Conventions.6"
+from_fp = "7b899277e23f"
+to_fp = "8bee02ef6e49"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.Conventions.7"
+from_fp = "1c47e7b71c70"
+to_fp = "b2f9c37b600c"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.Conventions.8"
+from_fp = "a451bd6aba0b"
+to_fp = "7c2188b7a1e7"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.Conventions.9"
+from_fp = "6ced04d258f6"
+to_fp = "612cf8a3a229"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.LayerA0"
+from_fp = "bcea70abd87e"
+to_fp = "f2b6306e1df8"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.LayerA1"
+from_fp = "b1742af47f4d"
+to_fp = "3b05cfd40de5"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.LayerA2"
+from_fp = "5803b44f0aaa"
+to_fp = "46f1d2aaefff"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
 
 [[section]]
 key = "AdicEtaleGeometry.LayerA3"
 from_fp = "f5694b5387e3"
-to_fp = "7e969ccc9f68"
+to_fp = "e72e2dd0bdfa"
 fp_rule = 1
 kind = "editorial"
-note = "Only the imports and open lines around the named declarations changed; none used an AdicSpacesPartII or SchemeAndStackFoundations declaration, and each elaborates to the same constants as on main."
+note = "Lean statements changed only by imports and open lines and elaborate to the same constants as on main; the opening guide's corrected account of which names Suggested.lean restates and which are Tau Ceti's changes no requirement."
 
 [[section]]
 key = "AdicEtaleGeometry.LayerA4"
 from_fp = "24c2fabe837a"
-to_fp = "928ebb3c6d9c"
+to_fp = "3c5bd16a0347"
 fp_rule = 1
 kind = "editorial"
-note = "Only the imports and open lines around the named declarations changed; none used an AdicSpacesPartII or SchemeAndStackFoundations declaration, and each elaborates to the same constants as on main."
+note = "Lean statements changed only by imports and open lines and elaborate to the same constants as on main; the opening guide's corrected account of which names Suggested.lean restates and which are Tau Ceti's changes no requirement."
+
+[[section]]
+key = "AdicEtaleGeometry.QC"
+from_fp = "0a5b9ef0755e"
+to_fp = "b9641f3cedcc"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.Thorme2"
+from_fp = "12e5b2249b27"
+to_fp = "87331082fb63"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
+
+[[section]]
+key = "AdicEtaleGeometry.Thorme2bis"
+from_fp = "c5aa03bdc964"
+to_fp = "9371f465c79f"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening guide changed for this unit: it now says which names Suggested.lean restates with Part II's bodies and which are Tau Ceti's, as the file has them; the unit's own text and Lean statements are as on main."
