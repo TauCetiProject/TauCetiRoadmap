@@ -13,8 +13,13 @@ import TauCeti.RingTheory.Huber.PowerBounded
 import TauCeti.RingTheory.Huber.StronglyNoetherian
 import TauCeti.RingTheory.Huber.WeightedEval.Map
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Completion
-import TauCetiRoadmap.AdicSpacesPartII.Suggested
-import TauCetiRoadmap.SchemeAndStackFoundations.Suggested
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.MvPowerSeries.Derivative
+import TauCeti.Algebra.Module.PseudoCoherent.Basic
+import TauCeti.AlgebraicGeometry.AdicSpace.Morphisms.Finite.Basic
+import TauCeti.AlgebraicGeometry.AdicSpace.Morphisms.FinitePresentation.Basic
+import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.LocallyNoetherian
+import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.GlobalSections
 
 /-!
 # Analytic adic geometry for diamonds: representative target signatures
@@ -61,15 +66,11 @@ Generic henselian-pair permanence and smooth lifting are supplied by
 SchemeAndStackFoundations §0.14; the Tate-ring applications and Elkik approximation belong here.
 -/
 
-open TauCetiRoadmap.AdicSpacesPartII.AdicSpace
-  (Chart HomChart Affinoid IsAdic IsAnalytic IsFinite Etale Smooth IsLocallyNoetherian
-    LocallyOfWeaklyFiniteType)
+open TauCeti.AdicSpace (IsAdic IsAnalytic IsFinite IsLocallyNoetherian LocallyOfWeaklyFiniteType)
 
 namespace TauCetiRoadmap.AdicEtaleGeometry
 
 open TauCeti TauCeti.Huber
-open TauCetiRoadmap.AdicSpacesPartII TauCetiRoadmap.AdicSpacesPartII.Huber
-open TauCetiRoadmap.SchemeAndStackFoundations.PseudoCoherence (IsPseudoCoherentModule)
 
 /-! ## Finite étale completion (*henselian-finite-etale-approximation*, A1.0.5) -/
 
@@ -89,6 +90,90 @@ theorem Huber.finiteEtale_completion_tate {A : Type u} [CommRing A] [UniformSpac
     (CommAlgCat.FiniteEtale.baseChange.{u} A (UniformSpace.Completion A)).IsEquivalence := sorry
 
 end Completion
+
+/-! ## AdicSpacesPartII's affinoid charts (R0.6) and `Etale` and `Smooth` (R0.16, here `HuberEtale`
+and `HuberSmooth`), restated with Part II's bodies (finite presentation in Tau Ceti's form) -/
+
+noncomputable section
+
+universe w
+
+open CategoryTheory Opposite ValuationSpectrum
+
+/-- A complete sheafy affinoid presentation `(A, A⁺)` with a pair of definition inside `A⁺`. -/
+structure Affinoid where
+  ring : Type w
+  [commRing : CommRing ring]
+  [uniformSpace : UniformSpace ring]
+  [uniformAdd : IsUniformAddGroup ring]
+  [topologicalRing : IsTopologicalRing ring]
+  [huberRing : IsHuberRing ring]
+  [complete : CompleteSpace ring]
+  [hausdorff : T2Space ring]
+  pair : Pair ring
+  basis : PairOfDefinition ring
+  basis_le : basis.ringOfDefinition ≤ pair.plus
+  sheafy : PreAdicSpace.isSheafy (presentationLimitPreAdicSpace basis pair.plus
+    pair.isRingOfIntegralElements.isPowerBounded_of_mem basis_le)
+
+attribute [instance] Affinoid.commRing Affinoid.uniformSpace Affinoid.uniformAdd
+  Affinoid.topologicalRing Affinoid.huberRing Affinoid.complete Affinoid.hausdorff
+
+/-- The affinoid adic space `Spa(A, A⁺)`, whose points are Tau Ceti's `spa A⁺` (antitone in `A⁺`
+and unchanged by integral closure: `spa_antitone`, `spa_integralClosure`). -/
+def Affinoid.spa (A : Affinoid.{w}) : TauCeti.AdicSpace.{w} :=
+  ⟨presentationLimitPreAdicSpace A.basis A.pair.plus
+      A.pair.isRingOfIntegralElements.isPowerBounded_of_mem A.basis_le,
+    A.sheafy, (isPreAdic_presentationLimitPreAdicSpace _ _ _ _).isLocallyAffinoid⟩
+
+/-- `g : Spa(B, B⁺) → Spa(A, A⁺)` induces `φ : (A, A⁺) → (B, B⁺)` on global sections. -/
+def Affinoid.IsInducedBy {A B : Affinoid.{w}} (g : B.spa ⟶ A.spa)
+    (φ : Pair.Hom A.pair B.pair) : Prop :=
+  ∀ a : A.ring, (PreAdicSpace.toRingPresheafedSpaceHom g.hom.toHom).c.app (op ⊤)
+    ((toPresentationLimit (P := A.basis) A.pair.plus ⊤).hom.val a) =
+      (toPresentationLimit (P := B.basis) B.pair.plus ⊤).hom.val (φ.toRingHom a)
+
+/-- An affinoid chart: an open immersion of an affinoid adic space. -/
+structure Chart (X : TauCeti.AdicSpace.{w}) where
+  affinoid : Affinoid.{w}
+  ι : affinoid.spa ⟶ X
+  isOpenImmersion : PreAdicSpace.IsOpenImmersion ι.hom
+
+/-- A chart of a morphism: charts of source and target, a morphism between them inducing a
+morphism of Huber pairs on global sections, and the commuting square. -/
+structure HomChart {X Y : TauCeti.AdicSpace.{w}} (f : X ⟶ Y) where
+  source : Chart X
+  target : Chart Y
+  map : source.affinoid.spa ⟶ target.affinoid.spa
+  ringHom : Pair.Hom target.affinoid.pair source.affinoid.pair
+  isInducedBy : Affinoid.IsInducedBy map ringHom
+  commutes : source.ι ≫ f = map ≫ target.ι
+
+/-- `f` is *smooth*: locally of finite presentation, and chart-locally every square from the
+coordinate map to `(C, C⁺) → (C/I, (C/I)⁺)`, for a closed square-zero ideal `I` of a complete
+Hausdorff Huber pair, has a diagonal (Huber 1996, Definition 1.6.5). -/
+def HuberSmooth {X Y : TauCeti.AdicSpace.{w}} (f : X ⟶ Y) : Prop :=
+  TauCeti.AdicSpace.LocallyOfFinitePresentation f ∧ ∀ x : X.obj, ∃ c : HomChart f,
+    x ∈ Set.range c.source.ι.hom.base ∧ ∀ (C : Type w) [CommRing C] [UniformSpace C]
+      [IsUniformAddGroup C] [IsTopologicalRing C] [IsHuberRing C] [CompleteSpace C] [T2Space C]
+      (U : Pair C) (I : Ideal C), IsClosed (I : Set C) → I ^ 2 = ⊥ →
+      ∀ (a : Pair.Hom c.target.affinoid.pair U) (b : Pair.Hom c.source.affinoid.pair
+        (U.quotient I)), (Pair.quotientHom U I).comp a = b.comp c.ringHom →
+        ∃ g : Pair.Hom c.source.affinoid.pair U, g.comp c.ringHom = a ∧
+          (Pair.quotientHom U I).comp g = b
+
+/-- `f` is *étale*: as `HuberSmooth`, with a unique diagonal (Huber 1996, Definition 1.6.5). -/
+def HuberEtale {X Y : TauCeti.AdicSpace.{w}} (f : X ⟶ Y) : Prop :=
+  TauCeti.AdicSpace.LocallyOfFinitePresentation f ∧ ∀ x : X.obj, ∃ c : HomChart f,
+    x ∈ Set.range c.source.ι.hom.base ∧ ∀ (C : Type w) [CommRing C] [UniformSpace C]
+      [IsUniformAddGroup C] [IsTopologicalRing C] [IsHuberRing C] [CompleteSpace C] [T2Space C]
+      (U : Pair C) (I : Ideal C), IsClosed (I : Set C) → I ^ 2 = ⊥ →
+      ∀ (a : Pair.Hom c.target.affinoid.pair U) (b : Pair.Hom c.source.affinoid.pair
+        (U.quotient I)), (Pair.quotientHom U I).comp a = b.comp c.ringHom →
+        ∃! g : Pair.Hom c.source.affinoid.pair U, g.comp c.ringHom = a ∧
+          (Pair.quotientHom U I).comp g = b
+
+end
 
 /-! ## Layer A0: completed tensor products and the fibre products actually used -/
 
@@ -143,13 +228,11 @@ theorem exists_isCompletedPushout {A B C : Type u} [CommRing A] [TopologicalSpac
     [IsTopologicalRing A] [IsHuberRing A] [CommRing B] [TopologicalSpace B] [IsTopologicalRing B]
     [IsHuberRing B] [CommRing C] [TopologicalSpace C] [IsTopologicalRing C] [IsHuberRing C]
     {S : Pair A} {T : Pair B} {U : Pair C} (f : Pair.Hom S T) (g : Pair.Hom S U)
-    [TauCetiRoadmap.AdicSpacesPartII.Huber.IsAdicHom f.toRingHom]
-    [TauCetiRoadmap.AdicSpacesPartII.Huber.IsAdicHom g.toRingHom] :
+    [IsAdicHom f.toRingHom] [IsAdicHom g.toRingHom] :
     ∃ (E : Type u) (_ : CommRing E) (_ : UniformSpace E) (_ : IsUniformAddGroup E)
       (_ : IsTopologicalRing E) (_ : IsHuberRing E) (_ : CompleteSpace E) (_ : T2Space E)
       (W : Pair E) (i : Pair.Hom T W) (j : Pair.Hom U W),
-      IsCompletedPushout f g i j ∧ TauCetiRoadmap.AdicSpacesPartII.Huber.IsAdicHom i.toRingHom ∧
-        TauCetiRoadmap.AdicSpacesPartII.Huber.IsAdicHom j.toRingHom ∧
+      IsCompletedPushout f g i j ∧ IsAdicHom i.toRingHom ∧ IsAdicHom j.toRingHom ∧
         Dense (Subring.closure (Set.range i.toRingHom ∪ Set.range j.toRingHom) : Set E) := sorry
 
 /-- Compatible points of complete Huber pairs over a complete Tate pair lift to any completed
@@ -358,9 +441,7 @@ is Hausdorff when it is projective over a Hausdorff base (Kedlaya–Liu I, Lemma
 completeness over a complete base is Tau Ceti's `completeSpace_moduleTopology`. -/
 theorem isTateRing_moduleTopology {A : Type*} [CommRing A] [TopologicalSpace A]
     [IsTopologicalRing A] [IsTateRing A] (B : Type*) [CommRing B] [Algebra A B]
-    [Module.Finite A B] :
-    letI : TopologicalSpace B := moduleTopology A B
-    haveI : IsTopologicalRing B := IsModuleTopology.isTopologicalRing A B
+    [Module.Finite A B] [TopologicalSpace B] [IsModuleTopology A B] [IsTopologicalRing B] :
     IsTateRing B ∧ (T2Space A → Module.Projective A B → T2Space B) := sorry
 
 section FiniteEtalePair
@@ -418,8 +499,7 @@ theorem Pair.Hom.IsFiniteEtale.isFinite {φ : Pair.Hom S T} (hφ : Pair.Hom.IsFi
 morphism are finite, of cardinality at most the rank of `B` at the support of the point: a
 point over `x` extends `x` to the finite étale algebra `B ⊗ k(supp x)`. -/
 theorem Pair.Hom.IsFiniteEtale.finite_fibre {φ : Pair.Hom S T} (hφ : Pair.Hom.IsFiniteEtale φ)
-    (x : spa S.plus) :
-    letI := φ.toRingHom.toAlgebra
+    (x : spa S.plus) [Algebra A B] (hA : algebraMap A B = φ.toRingHom) :
     Finite {y : spa T.plus // φ.spaComap y = x} ∧
       Nat.card {y : spa T.plus // φ.spaComap y = x} ≤ Module.rankAtStalk B (suppFun x.1) := sorry
 
@@ -427,8 +507,7 @@ theorem Pair.Hom.IsFiniteEtale.finite_fibre {φ : Pair.Hom S T} (hφ : Pair.Hom.
 spectra exactly when `B` is faithfully flat over `A` (completeness excludes Tate rings with empty
 spectrum, over which the zero algebra would be a counterexample). -/
 theorem Pair.Hom.IsFiniteEtale.surjective_spaComap_iff {φ : Pair.Hom S T}
-    (hφ : Pair.Hom.IsFiniteEtale φ) :
-    letI := φ.toRingHom.toAlgebra
+    (hφ : Pair.Hom.IsFiniteEtale φ) [Algebra A B] (hA : algebraMap A B = φ.toRingHom) :
     Function.Surjective φ.spaComap ↔ Module.FaithfullyFlat A B := sorry
 
 /-- Finite étale algebras over complete uniform Tate rings have bounded power-bounded subrings
@@ -591,13 +670,13 @@ morphisms (Huber 1996, Def. 1.6.5 and §2.1, p. 109; de Jong–van der Put, Prop
 AdicSpacesPartII R0, *etale-local-structure*). -/
 theorem IsEtaleLocalDescription.iff_etale {Y X : TauCeti.AdicSpace} (f : Y ⟶ X)
     (hX : IsLocallyNoetherianAnalytic X) (hY : IsAnalytic Y) :
-    IsEtaleLocalDescription f ↔ Etale f := sorry
+    IsEtaleLocalDescription f ↔ HuberEtale f := sorry
 
 /-- Over a locally noetherian analytic base, finite étale means finite and étale in Huber's sense
 (Huber 1996, Example 1.6.6(ii)). -/
 theorem IsFiniteEtale.iff_isFinite_and_etale {Y X : TauCeti.AdicSpace} (f : Y ⟶ X)
     (hX : IsLocallyNoetherianAnalytic X) (hY : IsAnalytic Y) :
-    IsFiniteEtale f ↔ IsFinite f ∧ Etale f := sorry
+    IsFiniteEtale f ↔ IsFinite f ∧ HuberEtale f := sorry
 
 /-! ### A1.7 Geometric points (*etale-site-and-geometric-points*) -/
 
@@ -747,7 +826,7 @@ spaces with quasi-compact target has finite relative dimension (Zavyalov, §3, L
 theorem relDim_lt_top_of_locallyOfWeaklyFiniteType {X Y : TauCeti.AdicSpace} (f : X ⟶ Y)
     (hX : IsLocallyNoetherianAnalytic X) (hY : IsLocallyNoetherianAnalytic Y)
     [CompactSpace Y.obj] (hf : LocallyOfWeaklyFiniteType f)
-    (hqc : AdicSpacesPartII.AdicSpace.QuasiCompact f) : relDim f.hom.base < ⊤ := sorry
+    (hqc : TauCeti.AdicSpace.QuasiCompact f) : relDim f.hom.base < ⊤ := sorry
 
 /-! ### A2.4 Smooth morphisms by ball charts (*smooth-morphism-ball-charts*) -/
 
@@ -756,7 +835,7 @@ morphism `q`: `D ≅ (A⟨T₁, …, Tₙ⟩, A⁺⟨T⟩)` compatibly with `q`.
 def IsPolydiscOver (A D : Affinoid) (n : ℕ) (q : D.spa ⟶ A.spa) : Prop :=
   ∃ e : D.ring ≃+* restrictedMvPowerSeriesCompletion n A.ring, IsHomeomorph e ∧
     D.pair.plus.map e.toRingHom = Huber.Pair.polydiscPlus A.pair n ∧
-    ∃ φ : Pair.Hom A.pair D.pair, AdicSpacesPartII.AdicSpace.Affinoid.IsInducedBy q φ ∧
+    ∃ φ : Pair.Hom A.pair D.pair, Affinoid.IsInducedBy q φ ∧
       ∀ a, e (φ.toRingHom a) = algebraMap A.ring _ a
 
 /-- `f : Y → X` is *smooth by ball charts*: both spaces are analytic and locally on `Y`, `f` is an
@@ -793,7 +872,7 @@ example {Y X : TauCeti.AdicSpace} (f : Y ⟶ X)
 (AdicSpacesPartII R0, *smooth-morphism*; Huber 1996, Cor. 1.6.10, p. 80). -/
 theorem IsLocallyEtaleOverPolydisc.iff_smooth {Y X : TauCeti.AdicSpace} (f : Y ⟶ X)
     (hX : IsLocallyNoetherianAnalytic X) (hY : IsLocallyNoetherianAnalytic Y) :
-    IsLocallyEtaleOverPolydisc f ↔ Smooth f := sorry
+    IsLocallyEtaleOverPolydisc f ↔ HuberSmooth f := sorry
 
 /-! A2.5 (*relative-toric-charts*) is specified in the README. Its conditional
 `Smooth.exists_relativeToricChart` takes an affinoid source `X` and supplied toric target
@@ -877,14 +956,14 @@ end PseudoCoherent
 predicate with the infinite augmented coordinate resolution (Stacks, Tag 064T). -/
 theorem IsPseudoCoherentOver.top_iff_isPseudoCoherentModule
     {R M : Type u} [CommRing R] [AddCommGroup M] [Module R M] :
-    IsPseudoCoherentOver R M ⊤ ↔ IsPseudoCoherentModule R (ModuleCat.of R M) := sorry
+    IsPseudoCoherentOver R M ⊤ ↔ TauCeti.Huber.IsPseudoCoherentOver R M ⊤ := sorry
 
 end Huber
 
 /-- An fpd module satisfies the shared algebraic pseudocoherence predicate on its bundled
 module (Kedlaya–Liu II, §1.1; Stacks, Tag 064T). -/
 theorem Module.IsFPD.isPseudoCoherent {R M : Type u} [CommRing R] [AddCommGroup M] [Module R M]
-    {m : ℕ} (h : Module.IsFPD R M m) : IsPseudoCoherentModule R (ModuleCat.of R M) := sorry
+    {m : ℕ} (h : Module.IsFPD R M m) : TauCeti.Huber.IsPseudoCoherentOver R M ⊤ := sorry
 
 namespace Huber
 
@@ -1048,7 +1127,7 @@ end StablyPseudoCoherent
 /-- A stably pseudocoherent module satisfies the shared algebraic pseudocoherence predicate. -/
 theorem IsStablyPseudoCoherent.isPseudoCoherent {A M : Type u} [CommRing A]
     [TopologicalSpace A] [IsTopologicalRing A] [AddCommGroup M] [Module A M]
-    (h : IsStablyPseudoCoherent A M ⊤) : IsPseudoCoherentModule A (ModuleCat.of A M) :=
+    (h : IsStablyPseudoCoherent A M ⊤) : TauCeti.Huber.IsPseudoCoherentOver A M ⊤ :=
   IsPseudoCoherentOver.top_iff_isPseudoCoherentModule.mp h.1
 
 /-- Finite projective modules remain naturally complete after every rational localisation

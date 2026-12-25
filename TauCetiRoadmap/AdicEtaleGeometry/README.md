@@ -9806,10 +9806,11 @@ so by label and states in one clause what remains its own.
 
 ## Exact supplier contracts
 
-`Suggested.lean` imports Mathlib, the Tau Ceti modules whose declarations it uses,
-`TauCetiRoadmap.AdicSpacesPartII.Suggested` for the R0 chart and morphism
-interfaces, and `TauCetiRoadmap.SchemeAndStackFoundations.Suggested`
-for the shared algebraic pseudocoherence predicate. All statements here use generic Huber-pair,
+`Suggested.lean` imports only Mathlib and Tau Ceti modules. It restates AdicSpacesPartII R0's
+`AdicSpace.Affinoid`, `Chart`, `HomChart`, `Etale` and `Smooth` with Part II's bodies (the last two
+as `HuberEtale` and `HuberSmooth`, with Tau Ceti's `AdicSpace.LocallyOfFinitePresentation`), and
+uses Tau Ceti's forms of the other R0 predicates it needs and of SchemeAndStackFoundations §0.5's
+pseudocoherence predicate. All statements here use generic Huber-pair,
 sheafy or strongly sheafy Tate-ring hypotheses. Perfectoid and sousperfectoid specializations
 are owned by PerfectoidSpaces P3.17a–P3.17b and P5.13.1.
 
