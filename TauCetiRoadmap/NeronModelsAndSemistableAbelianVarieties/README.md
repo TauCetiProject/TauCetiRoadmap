@@ -4158,7 +4158,8 @@ is regular (SchemeAndStackFoundations §0.31, with §0.13), so `Ô_v` is a filte
 Leray edge vanishes and `x` comes from `B`; and `y` is then trivial on every `Spec O^h_v`, because `η_*`
 commutes with the base change to the limit `Spec O^h_v` of étale neighbourhoods and
 `H¹(O^h_v, j_*A) → H¹(K^h_v, A)` is injective (SchemeAndStackFoundations §2.2) for
-`j : Spec K^h_v → Spec O^h_v`. Sources: Milne, *Arithmetic Duality Theorems*, II, Lemma 5.5 and
+`j : Spec K^h_v → Spec O^h_v`. Sources, for abelian varieties and abelian schemes: Milne,
+*Arithmetic Duality Theorems*, II, Lemma 5.5 and
 (5.5.1), pp. 201–202; I, Remark 3.10, p. 47; III, Proposition 9.2, pp. 295–296. *Needs:* 6.4b;
 SchemeAndStackFoundations §§0.13–0.15, 0.31, 2.2, 2.15 and 2.27.
 
