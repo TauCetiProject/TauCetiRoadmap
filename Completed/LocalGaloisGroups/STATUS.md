@@ -1,15 +1,15 @@
-<!--tauceti-status:v1 {"roadmap":"LocalGaloisGroups","to_sha":"4cd3b42a25e85719b5cd4cc31e3d3e82a40dfc91","ts":"2026-12-23T19:49:16Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","state":"done"},{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","state":"done"},{"id":"Layer 6","state":"done"},{"id":"Layer 7","state":"done"},{"id":"Layer 8","state":"done"}],"readme_sha":"159e442498f58687e4492036b5f2b03825eed2f2986d13db9fbc08c3695af511","roadmap":"LocalGaloisGroups","to_sha":"4cd3b42a25e85719b5cd4cc31e3d3e82a40dfc91"}-->
+<!--tauceti-status:v1 {"roadmap":"LocalGaloisGroups","to_sha":"5d07c806703200990c3b7c9d464524d2cb4528f6","ts":"2026-12-25T02:19:43Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","state":"done"},{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","state":"done"},{"id":"Layer 6","state":"done"},{"id":"Layer 7","state":"done"},{"id":"Layer 8","state":"done"}],"readme_sha":"159e442498f58687e4492036b5f2b03825eed2f2986d13db9fbc08c3695af511","roadmap":"LocalGaloisGroups","to_sha":"5d07c806703200990c3b7c9d464524d2cb4528f6"}-->
 # Status: LocalGaloisGroups
 
-This file documents the status of the LocalGaloisGroups roadmap up until `4cd3b42` (2026-12-23T19:49:16Z). There may have been subsequent updates.
+This file documents the status of the LocalGaloisGroups roadmap up until `5d07c80` (2026-12-25T02:19:43Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Every layer is done. The Shafarevich–Demushkin dichotomy for `G_K(p)` is proved, together with every marked branch, all three acceptance instances, and functoriality under isomorphisms and arbitrary finite extensions. The full `G_K` has exactly `[K:ℚ_p] + 2` topological generators. Since the last report only maintenance has landed, on roots of unity and on `A(L)`.
+**At a glance.** Every layer is done. The Shafarevich–Demushkin dichotomy for `G_K(p)` is proved, together with every marked branch, all three acceptance instances, and functoriality under isomorphisms and arbitrary finite extensions. The full `G_K` has exactly `[K:ℚ_p] + 2` topological generators. Recent work has only revised existing results, among them the `ℚ₂(ζ₃)` rejection test for tame-frame exponents and the Maschke-type splitting over `R[G]`.
 
 ### Named results
 
