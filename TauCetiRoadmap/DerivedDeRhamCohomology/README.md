@@ -406,6 +406,32 @@ along flat local homomorphisms as theorems about it.
 - `test_cid_not_flat`: the surjection `k[[x,y]] → k[[x,y]]/(x,y)²` is local but not flat; its closed
   fibre is `k`, so the right side of the additivity is `0 + 0`, while the target has defect `1`.
 
+### 0.27 The p-rank in finite and algebraic extensions
+
+Let `K` be a field of characteristic `p`. Prove:
+
+- (a) *Finite extensions.* For a finite extension `L/K`, `[L : L^p] = [K : K^p]`, the two being finite
+  or infinite together.
+- (b) *Algebraic extensions.* Let `L/K` be algebraic and `[K : K^p] = p^r` finite. Every p-independent
+  family of `L` has at most `r` members, and a p-basis `x` of `K` (§0.23), which has `r` members, that
+  is p-independent in `L` is a p-basis of `L`.
+
+Route: (a) Frobenius is an isomorphism `L → L^p` carrying `K` onto `K^p`, so `[L^p : K^p] = [L : K]`,
+and the tower law for `K^p ⊆ L^p ⊆ L` and `K^p ⊆ K ⊆ L` gives `[L : L^p]·[L : K] = [L : K]·[K : K^p]`.
+(b) A p-independent `y_1, …, y_m` of `L` stays p-independent in `L′ = K(y)`, as `L′^p ⊆ L^p`; its `p^m`
+p-monomials are independent over `L′^p`, and `m ≤ r` by (a). For `u ∈ L` and `L′ = K(u)`, the `p^r`
+p-monomials of the p-basis are independent over `L′^p` and `[L′ : L′^p] = p^r` by (a), so they span
+`L′`, and `u ∈ L^p(x)`.
+
+*Needs:* §0.23; Tau Ceti `TauCeti.IsPBasis`, `TauCeti.IsPBasis.finrank_fieldRange_frobenius`;
+Mathlib `frobenius`, `Module.finrank_mul_finrank`, `rank_mul_rank`.
+
+**Checks.**
+
+- p-independence in `L` is needed in (b). For `K = F_p(t)` and `L = K(t^(1/p))`,
+  `[L : L^p] = p = [K : K^p]`, as (a) says, but `t = (t^(1/p))^p` lies in `L^p`, so `(t)` is not
+  p-independent in `L` and not a p-basis of `L`; `(t^(1/p))` is one.
+
 ### Examples
 
 The identity map has zero cotangent complex. A polynomial line has one degree-zero generator. The
