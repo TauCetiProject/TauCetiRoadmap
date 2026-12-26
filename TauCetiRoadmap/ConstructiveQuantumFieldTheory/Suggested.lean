@@ -7,6 +7,7 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.MeasureTheory.Measure.OpenPos
 public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
 public import Mathlib.Analysis.Normed.Operator.Extend
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
@@ -21,113 +22,37 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import TauCeti.Combinatorics.Enumerative.PerfectMatching
 
 /-!
-# Constructive quantum field theory and continuum limits — target signatures
+# Constructive quantum field theory and continuum limits: target signatures
 
-The roadmap is `README.md`. These are suggested forms for selected interfaces,
-never an exhaustive checklist. A definition ending in `Target` spells out a
-proposition to be proved. No assertion of that proposition is used as an axiom.
+The roadmap is `README.md`. These are suggested forms of the headline theorems
+against the pinned libraries, never an exhaustive checklist. The extraction, realization
+and clustering theorems marked `sorry` are goals. The proofs in this file use none
+of those goals.
 
-* Layers 0–3. Bare trajectories, calibration, transport of reflected forms and
-  positivity in the limit. For associated fields the four monotonicity inequalities
-  give a covariance bound by bilinearity. The cylinder majorants still require
-  the monotonicity argument of §3.3 for the chosen lattice law.
-* Layer 4. `CubeExtractionTarget` starts from finite rows and quantifies a single
-  extraction for weak laws, moments, tempered realization and joint distributions.
-  `ScalarRealizationTarget` isolates the process step after seminorm estimates.
-  The characteristic-function extraction, periodic cube estimate and uniqueness
-  on the evaluation sigma algebra are proved here.
-* Layers 5–6. The invariant-event localization, full-support extension and cyclic
-  comparison are theorems. Existence of a phase disintegration is a model input.
-* Layers 7–8. Ward and remainder limits and the conditional numerical transfer
-  of a finite-graph bound are proved. The Gibbs kernel and graph estimate are
-  distinct from this last transfer.
-
-The locally finite version of §4.4 still needs the infinite-row smearing map.
-In §5.2 extension from smooth cylinders to the local sigma algebra requires
-a density argument. Section 6.2 compares existing systems with supplied
-continuation maps. The Gaussian target in §8.1 ends with equality on joint
-Euclidean tests. It takes the scalar roadmap's finite-dimensional limit as
-input and requires no vacuum reconstruction.
+The finite and locally finite statements use real Schwartz tests. Section 4.4
+also identifies the compact continuous marginals in the scalar supplier's
+test-indexed random field. The ordered Ising limit in §4.5 and the Gaussian
+identification in §8.1 require its infinite-volume state, rescaled field,
+reachability scheme and Green covariance. Those carriers are roadmap targets.
+The Gibbs limit in §8.3 needs the general-spin supplier's specification
+for bounded potentials and the induced free-box laws. The decay transfer
+is stated for the actual spin pair on weakly convergent extensions.
+The continuation comparison in §6.2 uses the relativistic supplier's
+vacuum systems, common polynomial domains and continuation maps.
 -/
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
-open Filter Topology
+open Filter Topology MeasureTheory
 open scoped ComplexOrder
 
 namespace TauCetiRoadmap.ConstructiveQuantumFieldTheory
 
 universe u v w x y z
 
-/-- One stage of measurement, before choosing the bare parameters. -/
-structure Regulator (ι : Type u) (B : ι → Type v) (A : ι → Type w)
-    [∀ i, AddCommGroup (A i)] [∀ i, Module ℂ (A i)] where
-  unit : ∀ i, A i
-  raw : ∀ i, B i → A i →ₗ[ℂ] ℂ
+/-! ## Layer 1: Fields, tests and admissible transports -/
 
-variable {ι : Type u} {B : ι → Type v} {A : ι → Type w}
-  [∀ i, AddCommGroup (A i)] [∀ i, Module ℂ (A i)]
-
-def Regulator.partition (R : Regulator ι B A) (i : ι) (b : B i) : ℂ :=
-  R.raw i b (R.unit i)
-
-/-- One bare trajectory for the whole observable family. -/
-structure Run (R : Regulator ι B A) where
-  bare : ∀ i, B i
-  nonzero : ∀ i, R.partition i (bare i) ≠ 0
-
-variable {R : Regulator ι B A}
-
-def Run.expect (r : Run R) (i : ι) : A i →ₗ[ℂ] ℂ :=
-  (R.partition i (r.bare i))⁻¹ • R.raw i (r.bare i)
-
-theorem Run.expect_unit (r : Run R) (i : ι) : r.expect i (R.unit i) = 1 := by
-  change (R.partition i (r.bare i))⁻¹ * R.partition i (r.bare i) = 1
-  exact inv_mul_cancel₀ (r.nonzero i)
-
-/-- X includes the word, the joint test and admissibility evidence.
-P labels physical parameters. Probes use the same insertion map as the limit. -/
-structure Prescription (R : Regulator ι B A) (P : Type x) (X : Type y) (J : Type z) where
-  insert : ∀ i, B i → P → X → A i
-  probe : J → X
-  target : P → J → ℂ
-
-variable {P : Type x} {X : Type y} {J : Type z}
-
-def Prescription.value (D : Prescription R P X J) (r : Run R) (p : P) (i : ι) (f : X) : ℂ :=
-  r.expect i (D.insert i (r.bare i) p f)
-
-/-- Calibration in the limit, distinct from exact finite-cutoff calibration. -/
-structure TestedLimit (D : Prescription R P X J) (r : Run R) (p : P)
-    (l : Filter ι) (S : X → ℂ) : Prop where
-  proper : l.NeBot
-  measured : ∀ f, Tendsto (fun i => D.value r p i f) l (𝓝 (S f))
-  calibrated : ∀ j, Tendsto (fun i => D.value r p i (D.probe j)) l (𝓝 (D.target p j))
-
-theorem TestedLimit.probe_eq {D : Prescription R P X J} {r : Run R} {p : P}
-    {l : Filter ι} {S : X → ℂ} (h : TestedLimit D r p l S) (j : J) :
-    S (D.probe j) = D.target p j := by
-  let _ := h.proper
-  exact tendsto_nhds_unique (h.measured (D.probe j)) (h.calibrated j)
-
-/-- The row limit belongs to the data. Every observable uses the same row filters. -/
-structure IteratedLimit {κ : ι → Type v} (inner : ∀ i, Filter (κ i))
-    (outer : Filter ι) (values : ∀ i, κ i → X → ℂ) (row : ι → X → ℂ)
-    (S : X → ℂ) : Prop where
-  properInner : ∀ i, (inner i).NeBot
-  properOuter : outer.NeBot
-  first : ∀ i f, Tendsto (fun k => values i k f) (inner i) (𝓝 (row i f))
-  second : ∀ f, Tendsto (fun i => row i f) outer (𝓝 (S f))
-
-/-- A homogeneous label map with the two structure operations used by reflection.
-Continuity on tests is part of the arity-indexed domain map below. -/
-structure FieldMap {F : Type u} {G : Type v}
-    [AddCommGroup F] [Module ℂ F] [AddCommGroup G] [Module ℂ G]
-    (parityF adjF : F → F) (parityG adjG : G → G) where
-  labels : F →ₗ[ℂ] G
-  parity : ∀ f, labels (parityF f) = parityG (labels f)
-  adjoint : ∀ f, labels (adjF f) = adjG (labels f)
+variable {X : Type*}
 
 /-- The equality applies on the declared source tests, with no surjectivity claim. -/
 structure TestTransport {F : Type u} {G : Type v}
@@ -144,17 +69,50 @@ structure PairingMap {Y : Type x} (K : X → X → ℂ) (L : Y → Y → ℂ) wh
   onWords : X → Y
   agrees : ∀ a b, K a b = L (onWords a) (onWords b)
 
-variable {Y : Type x} {Z : Type z} {K : X → X → ℂ} {L : Y → Y → ℂ} {M : Z → Z → ℂ}
+/-- A positive-time word retains both the length and the test at that length. -/
+abbrev PositiveWord (F : Type*) (P : ℕ → Type*) := Σ n, (Fin n → F) × P n
 
-def PairingMap.comp (g : PairingMap L M) (f : PairingMap K L) : PairingMap K M where
-  onWords := g.onWords ∘ f.onWords
-  agrees a b := (f.agrees a b).trans (g.agrees _ _)
+/-- The adjoint reverses the first word. The two words can have different lengths. -/
+def reflectedKernel {F : Type*} {P T : ℕ → Type*} (J : F → F)
+    (B : ∀ n m, P n → P m → T (n + m))
+    (S : ∀ n, (Fin n → F) → T n → ℂ) (a b : PositiveWord F P) : ℂ :=
+  S (a.1 + b.1) (Fin.append (fun i => J (a.2.1 (Fin.rev i))) b.2.1)
+    (B a.1 b.1 a.2.2 b.2.2)
+
+/-- On the positive-time domains, intertwining the label adjoints and the
+reflected products makes an arity-wise transport preserve every Gram entry. -/
+def TestTransport.reflected {F G : Type*} {T U P Q : ℕ → Type*}
+    [∀ n, AddCommGroup (T n)] [∀ n, Module ℂ (T n)] [∀ n, TopologicalSpace (T n)]
+    [∀ n, AddCommGroup (U n)] [∀ n, Module ℂ (U n)] [∀ n, TopologicalSpace (U n)]
+    {φ : F → G} {S : ∀ n, (Fin n → F) → T n → ℂ}
+    {S' : ∀ n, (Fin n → G) → U n → ℂ} (t : TestTransport φ S S')
+    {J : F → F} {J' : G → G} (adj : ∀ v, φ (J v) = J' (φ v))
+    {B : ∀ n m, P n → P m → T (n + m)} {B' : ∀ n m, Q n → Q m → U (n + m)}
+    (u : ∀ n, P n → Q n)
+    (product : ∀ n m f g, t.tests (n + m) (B n m f g) = B' n m (u n f) (u m g)) :
+    PairingMap (reflectedKernel J B S) (reflectedKernel J' B' S') where
+  onWords a := ⟨a.1, φ ∘ a.2.1, u a.1 a.2.2⟩
+  agrees := by
+    rintro ⟨n, v, f⟩ ⟨m, w, g⟩
+    change S (n + m) (Fin.append (fun i => J (v (Fin.rev i))) w) (B n m f g) =
+      S' (n + m) (Fin.append (fun i => J' (φ (v (Fin.rev i)))) (φ ∘ w)) (B' n m (u n f) (u m g))
+    rw [t.pairing, product]
+    congr 1
+    funext i
+    refine Fin.addCases (fun j => ?_) (fun j => ?_) i
+    · simp only [Function.comp_apply, Fin.append_left, adj]
+    · simp only [Function.comp_apply, Fin.append_right]
+
+/-! ## Layer 3: Estimates used by the transfer theorems -/
+
+variable {ι : Type*} {Y : Type*} {K : X → X → ℂ} {L : Y → Y → ℂ}
 
 /-- The complex order enforces zero imaginary part as well as the real inequality. -/
 def GramPositive (K : X → X → ℂ) : Prop :=
   ∀ (n : ℕ) (a : Fin n → X) (c : Fin n → ℂ),
     0 ≤ ∑ i, ∑ j, star (c i) * K (a i) (a j) * c j
 
+/-- Pull back positivity along a map preserving all mixed Gram entries. -/
 theorem PairingMap.pullback (f : PairingMap K L) (h : GramPositive L) : GramPositive K := by
   intro n a c
   simp only [f.agrees]
@@ -175,6 +133,7 @@ theorem gramPositive_limit {l : Filter ι} [l.NeBot] {F : ι → X → X → ℂ
     exact (tendsto_const_nhds.mul (conv _ _)).mul tendsto_const_nhds
   exact ge_of_tendsto h (pos.mono fun _ hp => hp n a c)
 
+/-- Entrywise errors tending to zero preserve the full limiting Gram inequality. -/
 theorem gramPositive_of_comparison {l : Filter ι} [l.NeBot] {F G : ι → X → X → ℂ}
     (pos : ∀ᶠ r in l, GramPositive (G r))
     (conv : ∀ a b, Tendsto (fun r => F r a b) l (𝓝 (K a b)))
@@ -184,68 +143,7 @@ theorem gramPositive_of_comparison {l : Filter ι} [l.NeBot] {F G : ι → X →
   intro a b
   simpa only [sub_add_cancel, zero_add] using (err a b).add (conv a b)
 
-/-- §3.3. Take C to be covariance and inc to mean coordinatewise increasing.
-The conclusion needs only bilinearity and association on the four pairs. -/
-theorem associated_covariance_bound {V : Type*} [AddCommGroup V] [Module ℝ V]
-    (C : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (inc : V → Prop)
-    (assoc : ∀ f g, inc f → inc g → 0 ≤ C f g)
-    {a b f g : V} (ap : inc (a + f)) (am : inc (a - f))
-    (bp : inc (b + g)) (bm : inc (b - g)) : |C f g| ≤ C a b := by
-  have pp := assoc _ _ ap bp
-  have mm := assoc _ _ am bm
-  have pm := assoc _ _ ap bm
-  have mp := assoc _ _ am bp
-  simp only [map_add, map_sub, LinearMap.add_apply, LinearMap.sub_apply] at pp mm pm mp
-  exact abs_le.mpr ⟨by linarith only [pp, mm], by linarith only [pm, mp]⟩
-
-/-- At a fixed coupling and test, a bound uniform on the regulator tail
-survives passage to the limit, with the very same numerical constant. -/
-theorem remainder_limit {l : Filter ι} [l.NeBot] {N : ℕ}
-    (g : ℂ) (bound : ℝ) {S : ι → ℂ} {s : ℂ} {c : ι → Fin (N + 1) → ℂ}
-    {b : Fin (N + 1) → ℂ} (hs : Tendsto S l (𝓝 s))
-    (hc : ∀ k, Tendsto (fun i => c i k) l (𝓝 (b k)))
-    (h : ∀ᶠ i in l, ‖S i - ∑ k, c i k * g ^ k.val‖ ≤ bound) :
-    ‖s - ∑ k, b k * g ^ k.val‖ ≤ bound := by
-  have hp : Tendsto (fun i => ∑ k, c i k * g ^ k.val) l
-      (𝓝 (∑ k, b k * g ^ k.val)) := by
-    apply tendsto_finsetSum
-    exact fun k _ => (hc k).mul tendsto_const_nhds
-  exact le_of_tendsto (hs.sub hp).norm h
-
-/-- A Ward identity at one fixed spectator and contact-sensitive test.
-The separate inputs permit an anomaly that survives the limit. -/
-theorem ward_limit {l : Filter ι} [l.NeBot] {D C A E : ι → ℂ} {d c a : ℂ}
-    (identity : ∀ᶠ i in l, D i = C i + A i + E i)
-    (hd : Tendsto D l (𝓝 d)) (hc : Tendsto C l (𝓝 c))
-    (ha : Tendsto A l (𝓝 a)) (he : Tendsto E l (𝓝 0)) : d = c + a := by
-  have h : Tendsto D l (𝓝 (c + a + 0)) :=
-    ((hc.add ha).add he).congr' (identity.mono fun _ h => h.symm)
-  simpa only [add_zero] using tendsto_nhds_unique hd h
-
-/-! ## Scalar subsequences and restoration of translations (§§4.4–4.5) -/
-
-/-- Each pair of translated blocks is controlled by the reference block.
-The quadratic inequality is Cauchy–Schwarz for the two block sums. -/
-theorem pair_bound {a b ab s : ℝ} (hs : 0 < s) (ha : 0 ≤ a) (ha' : a ≤ s)
-    (hb : b ≤ s) (hcs : ab ^ 2 ≤ a * b) : |ab| ≤ s := by
-  have h : ab ^ 2 ≤ s ^ 2 := by
-    rw [sq s]
-    exact hcs.trans ((mul_le_mul_of_nonneg_left hb ha).trans
-      (mul_le_mul_of_nonneg_right ha' hs.le))
-  exact abs_le.mpr ⟨by nlinarith, by nlinarith⟩
-
-/-- A uniform seminorm bound for an arbitrary finite set of blocks.
-Here m i bounds |f| in block i, K i j is its normalized contribution
-with test weights inserted, and s bounds the unweighted pair mass. -/
-theorem block_sum_bound {ι : Type*} (B : Finset ι) (m : ι → ℝ) (K : ι → ι → ℝ)
-    (s : ℝ) (hK : ∀ i ∈ B, ∀ j ∈ B, |K i j| ≤ s * m i * m j) :
-    |∑ i ∈ B, ∑ j ∈ B, K i j| ≤ s * (∑ i ∈ B, m i) ^ 2 := by
-  calc
-    _ ≤ ∑ i ∈ B, |∑ j ∈ B, K i j| := Finset.abs_sum_le_sum_abs ..
-    _ ≤ ∑ i ∈ B, ∑ j ∈ B, s * m i * m j := by
-      refine Finset.sum_le_sum fun i hi => ?_
-      exact (Finset.abs_sum_le_sum_abs ..).trans (Finset.sum_le_sum (hK i hi))
-    _ = _ := by simp_rw [← Finset.mul_sum, ← Finset.sum_mul, ← Finset.mul_sum, sq, mul_assoc]
+/-! ## Layer 4: Existence and identification of limits -/
 
 /-- Every subsequence of cutoff laws admits one common extraction on the countable
 family of characteristic function tests. Compactness uses their unit disk bound. -/
@@ -259,29 +157,6 @@ theorem extract_characteristics {A : Type*} [Countable A] (Z : ℕ → A → ℂ
     intro n i
     simpa only [Metric.mem_closedBall, dist_zero_right, Function.comp_apply] using hZ (σ n) i)
   exact ⟨τ, z, ht, hσ.comp ht, tendsto_pi_nhds.mp hlim⟩
-
-/-- This is the precise limit step that works with an asymptotic symmetry. -/
-theorem equality_of_vanishing_defect {F G : ℕ → ℂ} {f g : ℂ}
-    (hF : Tendsto F atTop (𝓝 f)) (hG : Tendsto G atTop (𝓝 g))
-    (h : Tendsto (fun k => G k - F k) atTop (𝓝 0)) : g = f :=
-  sub_eq_zero.mp (tendsto_nhds_unique (hG.sub hF) h)
-
-/-- A cutoff symmetry on moving tests suffices when the discrepancy from
-the requested translated test vanishes. -/
-theorem symmetry_of_moving_tests {X : Type*} (Z : ℕ → X → ℂ) (z : X → ℂ)
-    (hz : ∀ x, Tendsto (fun k => Z k x) atTop (𝓝 (z x)))
-    (x y : X) (y' : ℕ → X) (hexact : ∀ᶠ k in atTop, Z k (y' k) = Z k x)
-    (hmove : Tendsto (fun k => Z k y - Z k (y' k)) atTop (𝓝 0)) :
-    z y = z x := by
-  apply equality_of_vanishing_defect (hz x) (hz y)
-  apply hmove.congr'
-  filter_upwards [hexact] with k hk
-  rw [hk]
-
-
-/-! ## One extraction and its distribution-valued realization (§§4.4–4.6) -/
-
-open MeasureTheory
 
 /-- In §4.4 take A to index the union of the countable approximating families
 on compact boxes. The estimate is uniform in the row, for each fixed test. -/
@@ -333,43 +208,32 @@ def HasScalarExtraction {T : Type*} [AddCommGroup T] [Module ℝ T]
   ∀ σ : ℕ → ℕ, StrictMono σ → ∃ (τ : ℕ → ℕ) (law : ProbabilityMeasure (T → ℝ)),
     StrictMono τ ∧ ScalarLimit rows (σ ∘ τ) law
 
-/-- In §4.6 use the sigma algebra generated by evaluations, even if the
-ambient weak dual has no convenient metric. -/
-@[instance_reducible] def evaluationSpace (T : Type*) [AddCommGroup T] [Module ℝ T] [TopologicalSpace T] :
-    MeasurableSpace (T →L[ℝ] ℝ) :=
-  MeasurableSpace.comap (fun u : T →L[ℝ] ℝ => fun f => u f)
-    (inferInstance : MeasurableSpace (T → ℝ))
+/-- The cylinder σ-algebra on the weak dual, local to this roadmap.
+Use it explicitly, leaving the choice of a global Borel structure open. -/
+@[instance_reducible] def WeakDual.cylinderMeasurableSpace (𝕜 E : Type*) [CommSemiring 𝕜]
+    [TopologicalSpace 𝕜] [ContinuousAdd 𝕜] [ContinuousConstSMul 𝕜 𝕜]
+    [AddCommMonoid E] [Module 𝕜 E] [TopologicalSpace E] [MeasurableSpace 𝕜] :
+    MeasurableSpace (WeakDual 𝕜 E) :=
+  MeasurableSpace.comap (fun u : WeakDual 𝕜 E => fun f => u f)
+    (inferInstance : MeasurableSpace (E → 𝕜))
 
 /-- A requested realization of the very same process on real Schwartz tests.
 The pushforward fixes all evaluations jointly. No new extraction is allowed. -/
 def HasTemperedRealization {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (law : ProbabilityMeasure (SchwartzMap E ℝ → ℝ)) : Prop :=
   let T := SchwartzMap E ℝ
-  letI := evaluationSpace T
-  ∃ μ : ProbabilityMeasure (T →L[ℝ] ℝ),
-    Measure.map (fun u : T →L[ℝ] ℝ => fun f => u f) (μ : Measure (T →L[ℝ] ℝ)) =
+  letI := WeakDual.cylinderMeasurableSpace ℝ T
+  ∃ μ : ProbabilityMeasure (WeakDual ℝ T),
+    Measure.map (fun u : WeakDual ℝ T => fun f => u f) (μ : Measure (WeakDual ℝ T)) =
       (law : Measure (T → ℝ))
-
-/-- Joint target for the Schwartz version of §§4.4 and 4.6 after the cube
-estimate. This proposition states the remaining theorem, without assuming it.
-The row moments have a common continuous seminorm bound at each degree. -/
-def ScalarRealizationTarget (d : ℕ) : Prop :=
-  let T := SchwartzMap (EuclideanSpace ℝ (Fin d)) ℝ
-  ∀ (rows : ℕ → ProbabilityMeasure (T → ℝ)),
-    (∀ i (f g : T) (a : ℝ), ∀ᵐ X ∂(rows i : Measure (T → ℝ)), X (a • f + g) = a * X f + X g) →
-    (∀ i n (f : Fin n → T), Integrable (fun X => ∏ j, X (f j)) (rows i : Measure (T → ℝ))) →
-    (∀ k : ℕ, 0 < k → ∃ p : Seminorm ℝ T, Continuous p ∧ ∀ i (f : T),
-      (∫ X, X f ^ (2 * k) ∂(rows i : Measure (T → ℝ))) ≤ p f ^ (2 * k)) →
-    ∀ σ : ℕ → ℕ, StrictMono σ → ∃ (τ : ℕ → ℕ) (law : ProbabilityMeasure (T → ℝ)),
-      StrictMono τ ∧ ScalarLimit rows (σ ∘ τ) law ∧ HasTemperedRealization law
 
 /-- Uniqueness on the evaluation sigma algebra, with no Borel assumption
 about the topology of the entire weak dual. -/
 theorem evaluation_law_unique (T : Type*) [AddCommGroup T] [Module ℝ T] [TopologicalSpace T] :
-    letI := evaluationSpace T
-    Function.Injective (Measure.map (fun u : T →L[ℝ] ℝ => fun f => u f)) := by
-  let _ := evaluationSpace T
-  let e := fun u : T →L[ℝ] ℝ => fun f => u f
+    letI := WeakDual.cylinderMeasurableSpace ℝ T
+    Function.Injective (Measure.map (fun u : WeakDual ℝ T => fun f => u f)) := by
+  let _ := WeakDual.cylinderMeasurableSpace ℝ T
+  let e := fun u : WeakDual ℝ T => fun f => u f
   have he : Measurable e := Measurable.of_comap_le le_rfl
   intro μ ν heq
   apply Measure.ext
@@ -379,7 +243,144 @@ theorem evaluation_law_unique (T : Type*) [AddCommGroup T] [Module ℝ T] [Topol
   rw [← Measure.map_apply he hs, ← Measure.map_apply he hs]
   exact congrArg (fun ρ : Measure (T → ℝ) => ρ s) heq
 
-/-! ## Localizing reflection positivity (§5.1) -/
+/-- Physical Euclidean space with its Hilbert norm. -/
+abbrev Point (d : ℕ) := EuclideanSpace ℝ (Fin d)
+
+/-- Real one-point Schwartz tests. -/
+abbrev Test (d : ℕ) := SchwartzMap (Point d) ℝ
+
+/-- Joint Schwartz tests in flattened coordinates. -/
+abbrev Joint (d n : ℕ) := SchwartzMap (EuclideanSpace ℝ (Fin n × Fin d)) ℝ
+
+/-- The simultaneous law of all real Schwartz evaluations. -/
+abbrev FieldLaw (d : ℕ) := ProbabilityMeasure (Test d → ℝ)
+
+/-- An atomic row. Sites with zero weight are allowed. -/
+structure Row (d : ℕ) (I : Type) where
+  site : I → Point d
+  weight : I → ℝ
+  nonneg : ∀ i, 0 ≤ weight i
+  spins : ProbabilityMeasure (I → ℝ)
+
+namespace Row
+variable {d : ℕ} {I : Type}
+
+/-- The measured variable for a finite row. -/
+def smear [Fintype I] (r : Row d I) (φ : I → ℝ) (f : Test d) : ℝ :=
+  ∑ i, r.weight i * f (r.site i) * φ i
+
+/-- Mixed moments of spin coordinates, allowing repetitions. -/
+def moment (r : Row d I) {n : ℕ} (x : Fin n → I) : ℝ :=
+  ∫ φ, ∏ i, φ (x i) ∂(r.spins : Measure (I → ℝ))
+
+/-- The raw two-point function before multiplication by site weights. -/
+def two (r : Row d I) (i j : I) : ℝ :=
+  ∫ φ, φ i * φ j ∂(r.spins : Measure (I → ℝ))
+
+open scoped Classical in
+/-- Weighted second moment in the half-open cube based at b. -/
+def cubeMass [Fintype I] (r : Row d I) (b : Fin d → ℤ) : ℝ :=
+  let Q := Finset.univ.filter fun i => ∀ a, (b a : ℝ) ≤ r.site i a ∧ r.site i a < b a + 1
+  ∑ i ∈ Q, ∑ j ∈ Q, r.weight i * r.weight j * r.two i j
+
+/-- Pair positions as in ConstructiveFieldTheoryPhi4 §3.5. Even when sites repeat,
+each pair of positions contributes once, at its smaller end. -/
+def wickSum (r : Row d I) {n : ℕ} (x : Fin n → I) : ℝ :=
+  ∑ π : TauCeti.PerfectMatching (Fin n),
+    ∏ i ∈ Finset.univ.filter (fun i ↦ i < π.1 i), r.two (x i) (x (π.1 i))
+
+/-- Pairing domination and a common bound on the second moment of each cube. -/
+structure Estimates [Fintype I] (r : Row d I) (D : ℝ) : Prop where
+  even : Measure.map (fun φ : I → ℝ => -φ) (r.spins : Measure (I → ℝ)) = r.spins
+  finite : ∀ n (x : Fin n → I), Integrable (fun φ => ∏ i, φ (x i)) (r.spins : Measure (I → ℝ))
+  bounds : ∀ n (x : Fin (2 * n) → I), 0 ≤ r.moment x ∧ r.moment x ≤ r.wickSum x
+  cubes : ∀ b, r.cubeMass b ≤ D
+
+/-- The ordered sum over all tuples, including coincidences. -/
+def joint [Fintype I] (r : Row d I) (n : ℕ) (h : Joint d n) : ℝ :=
+  ∑ x : Fin n → I, (∏ i, r.weight (x i)) * r.moment x *
+    h (WithLp.toLp 2 fun p => r.site (x p.1) p.2)
+
+end Row
+
+/-- The same extraction serves all joint tests and all product identities.
+The joint maps are real here. Complexification is by linear extension. -/
+structure JointLimit {d : ℕ} {I : ℕ → Type} [∀ k, Fintype (I k)]
+    (r : ∀ k, Row d (I k)) (cut : ℕ → ℕ) (law : FieldLaw d)
+    (S : ∀ n, Joint d n →L[ℝ] ℝ) : Prop where
+  converge : ∀ n h, Tendsto (fun k => (r (cut k)).joint n h) atTop (𝓝 (S n h))
+  product : ∀ n (f : Fin n → Test d) (h : Joint d n),
+    (∀ x, h x = ∏ i, f i (WithLp.toLp 2 fun a => x (i, a))) →
+    S n h = ∫ X, ∏ i, X (f i) ∂(law : Measure (Test d → ℝ))
+
+/-- The finite-row extraction and realization use the same cut and the
+same law in the weak, moment and joint-test conclusions. -/
+theorem cube_extraction (d : ℕ) :
+  0 < d → ∀ (I : ℕ → Type) [∀ k, Fintype (I k)] (r : ∀ k, Row d (I k))
+    (rows : ℕ → FieldLaw d) (D : ℝ), 0 ≤ D →
+    (∀ k, (r k).Estimates D) →
+    (∀ k, Measure.map (r k).smear ((r k).spins : Measure (I k → ℝ)) = rows k) →
+    ∀ σ : ℕ → ℕ, StrictMono σ →
+      ∃ (τ : ℕ → ℕ) (law : FieldLaw d) (S : ∀ n, Joint d n →L[ℝ] ℝ),
+        StrictMono τ ∧ ScalarLimit rows (σ ∘ τ) law ∧
+        HasTemperedRealization law ∧ JointLimit r (σ ∘ τ) law S := by
+  sorry
+
+namespace Row
+variable {d : ℕ} {I : Type}
+
+/-- The marginal on a finite set of sites, with the original physical weights. -/
+def restrict (r : Row d I) (s : Finset I) : Row d s where
+  site i := r.site i
+  weight i := r.weight i
+  nonneg i := r.nonneg i
+  spins := r.spins.map fun φ i => φ i
+
+/-- The infinite-row observable is an actual limit in every positive integral
+moment norm. Integrability is explicit because the Bochner integral is total. -/
+def HasSmearing (r : Row d I) (X : (I → ℝ) → Test d → ℝ) : Prop :=
+  Measurable X ∧ ∀ (f : Test d) (q : ℕ), 0 < q →
+    Integrable (fun φ => |X φ f| ^ q) (r.spins : Measure (I → ℝ)) ∧
+    Tendsto (fun s : Finset I => ∫ φ,
+      |X φ f - (r.restrict s).smear (fun i => φ i) f| ^ q ∂(r.spins : Measure (I → ℝ)))
+      atTop (𝓝 0)
+
+end Row
+
+/-- With locally finite sites, construct the smearings and the joint sums.
+The truncation limit is taken at each row before the common extraction. -/
+theorem locally_finite_extraction (d : ℕ) (hd : 0 < d) (I : ℕ → Type)
+    (r : ∀ k, Row d (I k)) (D : ℝ) (hD : 0 ≤ D)
+    (loc : ∀ k (K : Set (Point d)), IsCompact K → ((r k).site ⁻¹' K).Finite)
+    (est : ∀ k (s : Finset (I k)), ((r k).restrict s).Estimates D)
+    (σ : ℕ → ℕ) (hσ : StrictMono σ) :
+    ∃ (X : ∀ k, (I k → ℝ) → Test d → ℝ) (τ : ℕ → ℕ) (law : FieldLaw d)
+      (S : ∀ n, Joint d n →L[ℝ] ℝ) (J : ℕ → ∀ n, Joint d n → ℝ),
+      (∀ k, (r k).HasSmearing (X k)) ∧
+      (∀ k n h, Tendsto (fun s : Finset (I k) => ((r k).restrict s).joint n h)
+        atTop (𝓝 (J k n h))) ∧
+      StrictMono τ ∧ ScalarLimit (fun k => (r k).spins.map (X k)) (σ ∘ τ) law ∧
+      HasTemperedRealization law ∧
+      (∀ n h, Tendsto (fun j => J (σ (τ j)) n h) atTop (𝓝 (S n h))) ∧
+      ∀ n (f : Fin n → Test d) (h : Joint d n),
+        (∀ x, h x = ∏ i, f i (WithLp.toLp 2 fun a => x (i, a))) →
+        S n h = ∫ X, ∏ i, X (f i) ∂(law : Measure (Test d → ℝ)) := by
+  sorry
+
+/-- Extraction and realization from continuous seminorm bounds alone.
+The second-moment seminorm may involve derivatives of the test. -/
+theorem scalar_realization (d : ℕ) (hd : 0 < d) :
+  let T := SchwartzMap (EuclideanSpace ℝ (Fin d)) ℝ
+  ∀ (rows : ℕ → ProbabilityMeasure (T → ℝ)),
+    (∀ i (f g : T) (a : ℝ), ∀ᵐ X ∂(rows i : Measure (T → ℝ)), X (a • f + g) = a * X f + X g) →
+    (∀ i n (f : Fin n → T), Integrable (fun X => ∏ j, X (f j)) (rows i : Measure (T → ℝ))) →
+    (∀ k : ℕ, 0 < k → ∃ p : Seminorm ℝ T, Continuous p ∧ ∀ i (f : T),
+      (∫ X, X f ^ (2 * k) ∂(rows i : Measure (T → ℝ))) ≤ p f ^ (2 * k)) →
+    ∀ σ : ℕ → ℕ, StrictMono σ → ∃ (τ : ℕ → ℕ) (law : ProbabilityMeasure (T → ℝ)),
+      StrictMono τ ∧ ScalarLimit rows (σ ∘ τ) law ∧ HasTemperedRealization law := by
+  sorry
+
+/-! ## Layer 5: States and infrared properties -/
 
 /-- For fixed F take q = conjugate(F ∘ θ) * F. The positive-time events
 B n eventually agree pointwise a.e. with the reflection-invariant phase event S.
@@ -523,7 +524,48 @@ theorem invariant_phase_positivity {Ω V Y A : Type*} [m : MeasurableSpace Ω]
     filter_upwards [fixed k] with x hx
     simp only [Set.mem_preimage, hx]
 
-/-! ## Cyclic comparison (§6.1) -/
+/-- Full support belongs to the phase measure, continuity to each tested form. -/
+theorem all_phases {V Y : Type*} [TopologicalSpace V] [MeasurableSpace V]
+    {ν : Measure V} [ν.IsOpenPosMeasure] (Q : V → Y → ℂ)
+    (ct : ∀ y, Continuous (fun v => Q v y)) (pos : ∀ᵐ v ∂ν, ∀ y, 0 ≤ Q v y) :
+    ∀ v y, 0 ≤ Q v y := by
+  intro v y
+  have hd := Measure.dense_of_ae pos
+  exact closure_minimal (s := {w | ∀ t, 0 ≤ Q w t}) (fun w hw => hw y)
+    (isClosed_le continuous_const (ct y)) (hd v)
+
+/-- Smooth compact tests are exactly the compactly supported Schwartz functions. -/
+abbrev LocalTest (d : ℕ) := {f : Test d // HasCompactSupport (fun x => f x)}
+
+/-- Association on the actual finite spin laws, followed by convergence of
+finite-dimensional laws and second moments, upgrades two-point decay to
+mixing on the σ-algebra generated by the compact test measurements. -/
+theorem clustering_of_two_point_decay {d : ℕ} (hd : 0 < d)
+    {I : ℕ → Type} [∀ k, Fintype (I k)] (r : ∀ k, Row d (I k))
+    (μ : Measure (LocalTest d → ℝ)) [IsProbabilityMeasure μ]
+    (τ : Point d → LocalTest d → LocalTest d)
+    (shift : ∀ v f x, (τ v f).1 x = f.1 (x - v))
+    (stat : ∀ v, MeasurePreserving (fun X => X ∘ τ v) μ μ)
+    (assoc : ∀ k (F G : (I k → ℝ) → ℝ), Monotone F → Monotone G →
+      MemLp F 2 (r k).spins → MemLp G 2 (r k).spins →
+      (∫ φ, F φ ∂(r k).spins) * (∫ φ, G φ ∂(r k).spins) ≤ ∫ φ, F φ * G φ ∂(r k).spins)
+    (sq : ∀ k i, MemLp (fun φ : I k → ℝ => φ i) 2 (r k).spins)
+    (sqLim : ∀ f, MemLp (fun X => X f) 2 μ)
+    (weak : ∀ n (f : Fin n → LocalTest d) (g : BoundedContinuousFunction (Fin n → ℝ) ℝ),
+      Tendsto (fun k => ∫ φ, g (fun j => (r k).smear φ (f j).1) ∂(r k).spins) atTop
+        (𝓝 (∫ X, g (X ∘ f) ∂μ)))
+    (second : ∀ f g : LocalTest d,
+      Tendsto (fun k => ∫ φ, (r k).smear φ f.1 * (r k).smear φ g.1 ∂(r k).spins)
+        atTop (𝓝 (∫ X, X f * X g ∂μ)))
+    (decay : ∀ f g : LocalTest d, (∀ x, 0 ≤ f.1 x) → (∀ x, 0 ≤ g.1 x) →
+      Tendsto (fun v => ∫ X, X f * X (τ v g) ∂μ) (cocompact (Point d))
+        (𝓝 ((∫ X, X f ∂μ) * ∫ X, X g ∂μ))) :
+    ∀ F G : (LocalTest d → ℝ) → ℝ, MemLp F 2 μ → MemLp G 2 μ →
+      Tendsto (fun v => ∫ X, F X * G (X ∘ τ v) ∂μ) (cocompact (Point d))
+        (𝓝 ((∫ X, F X ∂μ) * ∫ X, G X ∂μ)) := by
+  sorry
+
+/-! ## Layer 6: Identification of realized fields -/
 
 /-- P is the common space of formal word sums. Null vectors are allowed on
 both sides. The image is exactly the closed cyclic subspace of the tested words. -/
@@ -552,126 +594,106 @@ theorem cyclic_comparison {P H G : Type*} [AddCommGroup P] [Module ℂ P]
     exact DFunLike.ext' (dense.equalizer V.continuous U.continuous
       (funext fun p => (hv.1 p).trans (hu p).symm))
 
-/-! ## Conditional decay transfer (§8.3) -/
+/-! ## Layer 7: Identities and comparisons of measured limits -/
 
-/-- G n β packages a finite lattice graph and its admissible edge weights.
-The estimate is an explicit premise. This lemma only passes it through an
-exhaustion on which a given pair of sites eventually lies in the boxes. -/
-theorem spin_bound_of_finite_graph_estimate
-    {G : ℕ → ℝ → Type*} {V : ∀ n β, G n β → Type*}
-    (C d : ∀ n β (g : G n β), V n β g → V n β g → ℝ)
-    (finiteBound : ∀ n, 3 ≤ n → ∀ β, 0 < β → ∃ A m : ℝ, 0 < m ∧
-      ∀ g x y, 0 ≤ C n β g x y ∧ C n β g x y ≤ A * Real.exp (-m * d n β g x y))
-    (n : ℕ) (hn : 3 ≤ n) (β : ℝ) (hβ : 0 < β) :
-    ∃ A m : ℝ, 0 < m ∧ ∀ (r c : ℝ) (u : ℕ → ℝ),
-      (∀ᶠ k in atTop, ∃ g x y, u k = C n β g x y ∧ d n β g x y = r) →
-      Tendsto u atTop (𝓝 c) → 0 ≤ c ∧ c ≤ A * Real.exp (-m * r) := by
-  obtain ⟨A, m, hm, h⟩ := finiteBound n hn β hβ
-  refine ⟨A, m, hm, ?_⟩
-  intro r c u hu hc
-  have hb : ∀ᶠ k in atTop, 0 ≤ u k ∧ u k ≤ A * Real.exp (-m * r) := by
-    filter_upwards [hu] with k hk
-    obtain ⟨g, x, y, heq, hd⟩ := hk
-    rw [heq, ← hd]
-    exact h g x y
-  exact ⟨ge_of_tendsto hc (hb.mono fun _ b => b.1), le_of_tendsto hc (hb.mono fun _ b => b.2)⟩
+/-- A uniform inverse estimate on finitely many probes controls the coefficients
+of the anomaly-subtracted Ward defect, hence the defect on every spectator. -/
+theorem ward_limit {l : Filter ι} [l.NeBot] {k : ℕ} (probe : Fin k → X)
+    (R e : ι → X → ℂ) (b : ι → Fin k → ℂ) (B : ι → Fin k → X → ℂ)
+    (split : ∀ i f, R i f = (∑ a, b i a * B i a f) + e i f)
+    (err : ∀ f, Tendsto (fun i => e i f) l (𝓝 0))
+    (bounded : ∀ f, ∃ M : ℝ, ∀ᶠ i in l, ∀ a, ‖B i a f‖ ≤ M)
+    (K : ℝ) (inv : ∀ᶠ i in l, ∀ c : Fin k → ℂ,
+      ‖c‖ ≤ K * ‖fun j => ∑ a, c a * B i a (probe j)‖)
+    (probed : ∀ j, Tendsto (fun i => R i (probe j)) l (𝓝 0)) :
+    Tendsto b l (𝓝 0) ∧ ∀ f, Tendsto (fun i => R i f) l (𝓝 0) := by
+  have hp : Tendsto (fun i j => ∑ a, b i a * B i a (probe j)) l (𝓝 0) := by
+    apply tendsto_pi_nhds.mpr
+    intro j
+    simpa only [split, add_sub_cancel_right, sub_zero, Pi.zero_apply] using
+      (probed j).sub (err (probe j))
+  have hb : Tendsto b l (𝓝 0) := by
+    apply tendsto_zero_iff_norm_tendsto_zero.mpr
+    apply squeeze_zero' (Eventually.of_forall fun i => norm_nonneg (b i)) (inv.mono fun i h => h (b i))
+    simpa only [norm_zero, mul_zero] using hp.norm.const_mul K
+  refine ⟨hb, fun f => ?_⟩
+  obtain ⟨M, hM⟩ := bounded f
+  have hsum : Tendsto (fun i => ∑ a, b i a * B i a f) l (𝓝 0) := by
+    suffices Tendsto (fun i => ∑ a, b i a * B i a f) l (𝓝 (∑ _ : Fin k, (0 : ℂ))) by
+      simpa only [Finset.sum_const_zero] using this
+    apply tendsto_finsetSum
+    intro a _
+    apply tendsto_zero_iff_norm_tendsto_zero.mpr
+    refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_ ?_
+      (g := fun i => ‖b i a‖ * M)
+    · filter_upwards [hM] with i hi
+      rw [norm_mul]
+      exact mul_le_mul_of_nonneg_left (hi a) (norm_nonneg _)
+    · simpa only [Pi.zero_apply, norm_zero, zero_mul] using (tendsto_pi_nhds.mp hb a).norm.mul_const M
+  simpa only [split, add_zero] using hsum.add (err f)
 
-/-! ## Layer 4. The finite-row extraction problem (§§4.4–4.6) -/
+/-- A single cutoff estimate yields the same remainder at every tested
+limit. The extraction depends on the coupling, and is shared across tests. -/
+theorem remainder_limit {l : Filter ι} [l.NeBot] {N : ℕ}
+    {T : Type*} [AddCommGroup T] [Module ℝ T] [TopologicalSpace T]
+    (S : ι → ℝ → T → ℂ) (c : ι → Fin (N + 1) → T → ℂ)
+    (b : Fin (N + 1) → T → ℂ) (q : Seminorm ℝ T) (_hq : Continuous q)
+    (C g₀ : ℝ) (_hC : 0 ≤ C) (_hg₀ : 0 < g₀)
+    (hc : ∀ k f, Tendsto (fun i => c i k f) l (𝓝 (b k f)))
+    (h : ∀ᶠ i in l, ∀ g ∈ Set.Icc 0 g₀, ∀ f,
+      ‖S i g f - ∑ k, c i k f * (g : ℂ) ^ k.val‖ ≤ C * q f * g ^ (N + 1))
+    {κ : Type*} {L : Filter κ} [L.NeBot] (g : ℝ) (hg : g ∈ Set.Icc 0 g₀)
+    (cut : κ → ι) (hcut : Tendsto cut L l) (s : T → ℂ)
+    (hs : ∀ f, Tendsto (fun j => S (cut j) g f) L (𝓝 (s f))) :
+    ∀ f, ‖s f - ∑ k, b k f * (g : ℂ) ^ k.val‖ ≤ C * q f * g ^ (N + 1) := by
+  intro f
+  have hp : Tendsto (fun j => ∑ k, c (cut j) k f * (g : ℂ) ^ k.val) L
+      (𝓝 (∑ k, b k f * (g : ℂ) ^ k.val)) := by
+    apply tendsto_finsetSum
+    intro k _
+    exact ((hc k f).comp hcut).mul tendsto_const_nhds
+  exact le_of_tendsto ((hs f).sub hp).norm ((hcut.eventually h).mono fun _ hi => hi g hg f)
 
-abbrev Point (d : ℕ) := EuclideanSpace ℝ (Fin d)
-abbrev Test (d : ℕ) := SchwartzMap (Point d) ℝ
-abbrev Joint (d n : ℕ) := SchwartzMap (EuclideanSpace ℝ (Fin n × Fin d)) ℝ
-abbrev FieldLaw (d : ℕ) := ProbabilityMeasure (Test d → ℝ)
 
-/-- A finite atomic row. Sites with zero weight are allowed. -/
-structure Row (d : ℕ) (I : Type) [Fintype I] where
-  site : I → Point d
-  weight : I → ℝ
-  nonneg : ∀ i, 0 ≤ weight i
-  spins : ProbabilityMeasure (I → ℝ)
+/-! ## Layer 8: Concrete applications -/
 
-namespace Row
-variable {d : ℕ} {I : Type} [Fintype I]
+/-- A configuration on the square lattice with spins of Euclidean norm one. -/
+abbrev SpinConfig (n : ℕ) := (Fin 2 → ℤ) → ↥(Metric.sphere (0 : Point n) 1)
 
-def smear (r : Row d I) (φ : I → ℝ) (f : Test d) : ℝ :=
-  ∑ i, r.weight i * f (r.site i) * φ i
+/-- The local observable in the finite-graph estimate, on the full product
+after extending each finite configuration by its prescribed exterior spin. -/
+def spinPair {n : ℕ} (x y : Fin 2 → ℤ) : BoundedContinuousFunction (SpinConfig n) ℝ where
+  toFun σ := inner ℝ (σ x).val (σ y).val
+  continuous_toFun := by
+    have ev (a : Fin 2 → ℤ) : Continuous (fun σ : SpinConfig n => (σ a).val) :=
+      continuous_subtypeVal.comp (continuous_apply a)
+    exact (ev x).inner (ev y)
+  map_bounded' := by
+    have aux (σ : SpinConfig n) : ‖inner ℝ (σ x).val (σ y).val‖ ≤ 1 := by
+      have unit (i) : ‖(σ i).val‖ = 1 := by
+        simpa only [Metric.mem_sphere, dist_zero_right] using (σ i).property
+      simpa only [unit, mul_one] using norm_inner_le_norm (𝕜 := ℝ) (σ x).val (σ y).val
+    refine ⟨2, fun σ τ => ?_⟩
+    rw [dist_eq_norm]
+    exact (norm_sub_le ..).trans (by linarith only [aux σ, aux τ])
 
-def moment (r : Row d I) {n : ℕ} (x : Fin n → I) : ℝ :=
-  ∫ φ, ∏ i, φ (x i) ∂(r.spins : Measure (I → ℝ))
-
-def two (r : Row d I) (i j : I) : ℝ :=
-  ∫ φ, φ i * φ j ∂(r.spins : Measure (I → ℝ))
-
-open scoped Classical in
-def cubeMass (r : Row d I) (b : Fin d → ℤ) : ℝ :=
-  let Q := Finset.univ.filter fun i => ∀ a, (b a : ℝ) ≤ r.site i a ∧ r.site i a < b a + 1
-  ∑ i ∈ Q, ∑ j ∈ Q, r.weight i * r.weight j * r.two i j
-
-/-- Pair positions as in ConstructiveFieldTheoryPhi4 §3.5. Even when sites repeat,
-each pair of positions contributes once, at its smaller end. -/
-def wickSum (r : Row d I) {n : ℕ} (x : Fin n → I) : ℝ :=
-  ∑ π : TauCeti.PerfectMatching (Fin n),
-    ∏ i ∈ Finset.univ.filter (fun i ↦ i < π.1 i), r.two (x i) (x (π.1 i))
-
-structure Estimates (r : Row d I) (D : ℝ) : Prop where
-  even : Measure.map (fun φ : I → ℝ => -φ) (r.spins : Measure (I → ℝ)) = r.spins
-  finite : ∀ n (x : Fin n → I), Integrable (fun φ => ∏ i, φ (x i)) (r.spins : Measure (I → ℝ))
-  bounds : ∀ n (x : Fin (2 * n) → I), 0 ≤ r.moment x ∧ r.moment x ≤ r.wickSum x
-  cubes : ∀ b, r.cubeMass b ≤ D
-
-def joint (r : Row d I) (n : ℕ) (h : Joint d n) : ℝ :=
-  ∑ x : Fin n → I, (∏ i, r.weight (x i)) * r.moment x *
-    h (WithLp.toLp 2 fun p => r.site (x p.1) p.2)
-
-end Row
-
-/-- The same extraction serves all joint tests and all product identities.
-The joint maps are real here. Complexification is by linear extension. -/
-structure JointLimit {d : ℕ} {I : ℕ → Type} [∀ k, Fintype (I k)]
-    (r : ∀ k, Row d (I k)) (cut : ℕ → ℕ) (law : FieldLaw d)
-    (S : ∀ n, Joint d n →L[ℝ] ℝ) : Prop where
-  converge : ∀ n h, Tendsto (fun k => (r (cut k)).joint n h) atTop (𝓝 (S n h))
-  product : ∀ n (f : Fin n → Test d) (h : Joint d n),
-    (∀ x, h x = ∏ i, f i (WithLp.toLp 2 fun a => x (i, a))) →
-    S n h = ∫ X, ∏ i, X (f i) ∂(law : Measure (Test d → ℝ))
-
-/-- Target, not an axiom. The empirical laws have to be exactly the pushforwards
-of the spin measures. The infinite-row extension uses the tail estimates in §4.4. -/
-def CubeExtractionTarget (d : ℕ) : Prop :=
-  0 < d → ∀ (I : ℕ → Type) [∀ k, Fintype (I k)] (r : ∀ k, Row d (I k))
-    (rows : ℕ → FieldLaw d) (D : ℝ), 0 ≤ D →
-    (∀ k, (r k).Estimates D) →
-    (∀ k, Measure.map (r k).smear ((r k).spins : Measure (I k → ℝ)) = rows k) →
-    ∀ σ : ℕ → ℕ, StrictMono σ →
-      ∃ (τ : ℕ → ℕ) (law : FieldLaw d) (S : ∀ n, Joint d n →L[ℝ] ℝ),
-        StrictMono τ ∧ ScalarLimit rows (σ ∘ τ) law ∧
-        HasTemperedRealization law ∧ JointLimit r (σ ∘ τ) law S
-
-/-- The last finite-sum step of the periodic estimate. Here w is the cell volume
-and the row bound follows by discarding nonnegative terms outside the cube. -/
-theorem periodic_cube_bound {I : Type*} (Q : Finset I) (K : I → I → ℝ)
-    {w M B : ℝ} (hw : 0 ≤ w) (hM : 0 ≤ M) (size : Q.card * w ≤ B)
-    (row : ∀ i ∈ Q, w * (∑ j ∈ Q, K i j) ≤ M) :
-    (∑ i ∈ Q, ∑ j ∈ Q, w * w * K i j) ≤ B * M := by
-  calc
-    _ ≤ ∑ _i ∈ Q, w * M := by
-      apply Finset.sum_le_sum
-      intro i hi
-      rw [← Finset.mul_sum, mul_assoc]
-      exact mul_le_mul_of_nonneg_left (row i hi) hw
-    _ = (Q.card : ℝ) * w * M := by rw [Finset.sum_const, nsmul_eq_mul, mul_assoc]
-    _ ≤ _ := mul_le_mul_of_nonneg_right size hM
-
-/-! ## Layer 5. From almost every phase to every phase (§5.1) -/
-
-/-- Full support belongs to the phase measure, continuity to each tested form. -/
-theorem all_phases {V Y : Type*} [TopologicalSpace V] [MeasurableSpace V]
-    {ν : Measure V} [ν.IsOpenPosMeasure] (Q : V → Y → ℂ)
-    (ct : ∀ y, Continuous (fun v => Q v y)) (pos : ∀ᵐ v ∂ν, ∀ y, 0 ≤ Q v y) :
-    ∀ v y, 0 ≤ Q v y := by
-  intro v y
-  have hd := Measure.dense_of_ae pos
-  exact closure_minimal (s := {w | ∀ t, 0 ≤ Q w t}) (fun w hw => hw y)
-    (isClosed_le continuous_const (ct y)) (hd v)
+/-- If the same exponential estimate holds in each finite box containing
+the pair, it survives weak convergence of the extended spin laws. -/
+theorem spin_bound_of_finite_graph_estimate {n : ℕ}
+    [MeasurableSpace (SpinConfig n)] [BorelSpace (SpinConfig n)]
+    (A m : ℝ) (_hm : 0 < m) (box : ℕ → Finset (Fin 2 → ℤ))
+    (exhaust : ∀ x, ∀ᶠ k in atTop, x ∈ box k)
+    (ν : ℕ → ProbabilityMeasure (SpinConfig n)) (μ : ProbabilityMeasure (SpinConfig n))
+    (weak : Tendsto ν atTop (𝓝 μ))
+    (bound : ∀ k, ∀ x ∈ box k, ∀ y ∈ box k,
+      (∫ σ, spinPair (n := n) x y σ ∂(ν k : Measure (SpinConfig n))) ∈ Set.Icc (0 : ℝ)
+        (A * Real.exp (-m * ‖(WithLp.toLp 2 fun j => (x j : ℝ) - (y j : ℝ) : Point 2)‖))) :
+    ∀ x y, (∫ σ, spinPair (n := n) x y σ ∂(μ : Measure (SpinConfig n))) ∈ Set.Icc (0 : ℝ)
+      (A * Real.exp (-m * ‖(WithLp.toLp 2 fun j => (x j : ℝ) - (y j : ℝ) : Point 2)‖)) := by
+  intro x y
+  apply isClosed_Icc.mem_of_tendsto
+    (ProbabilityMeasure.tendsto_iff_forall_integral_tendsto.mp weak (spinPair (n := n) x y))
+  filter_upwards [exhaust x, exhaust y] with k hx hy
+  exact bound k x hx y hy
 
 end TauCetiRoadmap.ConstructiveQuantumFieldTheory
