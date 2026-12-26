@@ -396,9 +396,10 @@ finite-dimensional module on which every `K_y` acts diagonalizably with eigenval
 the direct sum of its sign components, each signed, and is semisimple, its simple summands being the
 `k_σ ⊗ V(λ)`, `λ ∈ X⁺`, pairwise non-isomorphic (Banff Theorem 1.1 and Remark 2.2 in the rank-one
 and root-lattice cases), where in characteristic two, since `−1 = 1` in `k`, only `σ = 1` is taken;
-for `y` in the span of the `dᵢhᵢ` the condition on `K_y` is automatic in characteristic different
-from two. In characteristic two `K_y` can fail to be diagonalizable: for simply connected `A₁`, take
-`k²` with `E, F` acting by `0` and `K_h` by a unipotent matrix `u ≠ 1`, for which `u = u⁻¹`.
+for `y` in the `ℤ`-span of the `dᵢhᵢ` the condition on `K_y` is automatic in characteristic
+different from two. In characteristic two `K_y` can fail to be diagonalizable: for simply connected
+`A₁`, take `k²` with `E, F` acting by `0` and `K_h` by a unipotent matrix `u ≠ 1`, for which
+`u = u⁻¹`.
 Transport the quantum Casimir: `Ω^σ = Ω ∘ τ_σ` acts on `k_σ ⊗ V(λ)` by `q^(f_C(λ))`. *Needs:* 1.3;
 QuantumEnvelopingAlgebras 2.3; finite type for the classification.
 
