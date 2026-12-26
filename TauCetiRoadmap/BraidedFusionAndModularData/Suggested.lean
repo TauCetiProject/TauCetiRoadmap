@@ -25,7 +25,8 @@ provide these. The projective SL₂(ℤ) action uses the pinned
 TauCeti.ModularGroup.slPresentation and slLift. Its categorical generator
 relations and scalar-to-projective comparisons remain roadmap targets.
 The README defines the mathematical targets; this Suggested file is
-an illustrative, non-exhaustive set of their interfaces.
+an illustrative, non-exhaustive set of their interfaces. The Layer 5 block at the end states the
+double-centralizer theorem of README §5.5 and names the Layer 5 targets that are not statable.
 -/
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory TauCeti
@@ -244,3 +245,68 @@ theorem projective_action [DecidableEq (SimpleClasses C)]
   sorry
 
 end TauCetiRoadmap.BraidedFusionAndModularData.GeneralField
+
+/-! ## Layer 5: finite nonsemisimple centralizers
+
+README §5.5 states the double-centralizer theorem over an algebraically closed field of arbitrary
+characteristic, without semisimplicity or a pivotal structure. It is stated below on Mathlib's
+abelian, linear, rigid and braided carriers, with the finiteness conditions spelled as in
+FiniteTensorAndExactModuleCategories (whose Lean file cannot be imported, so they are restated).
+
+Not statable at the pins: the Frobenius–Perron dimension formulas of §§5.2, 5.3 and 5.5 (the
+pinned `TauCeti.frobeniusPerronDim` is the split fusion dimension, and there is no nonsemisimple
+FP dimension), and the factorizations of §§5.4, 5.6 and 5.7 (the pinned `TauCeti.DeligneProduct`
+is the Deligne product only of finite semisimple categories and carries no braiding).
+-/
+
+namespace TauCetiRoadmap.BraidedFusionAndModularData.Layer5
+
+open CategoryTheory CategoryTheory.Limits MonoidalCategory
+
+universe v' u'
+
+variable (k : Type*) [Field k] (C : Type u') [Category.{v'} C] [Abelian C] [Linear k C]
+  [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C] [RigidCategory C]
+  [BraidedCategory C]
+
+/-- Finite linear abelian categories, with an explicit finite simple family (as in
+FiniteTensorAndExactModuleCategories). -/
+structure IsFiniteLinear : Prop where
+  finite_hom : ∀ X Y : C, FiniteDimensional k (X ⟶ Y)
+  artinian : ∀ X : C, IsArtinianObject X
+  noetherian : ∀ X : C, IsNoetherianObject X
+  enough_projectives : EnoughProjectives C
+  finite_simples : ∃ (ι : Type u') (_ : Fintype ι) (S : ι → C),
+    (∀ i, Simple (S i)) ∧ ∀ X : C, Simple X → ∃ i, Nonempty (X ≅ S i)
+
+variable {C} in
+/-- The Müger centralizer of `E` (README §5.1): the objects whose double braiding with every
+object of `E` is the identity. -/
+def centralizer (E : ObjectProperty C) : ObjectProperty C :=
+  fun X ↦ ∀ Y, E Y → (β_ X Y).hom ≫ (β_ Y X).hom = 𝟙 (X ⊗ Y)
+
+variable {C} in
+/-- A tensor full subcategory (README §5.1, Shimizu Definition 4.3): closed under isomorphisms,
+subobjects, quotients, finite direct sums, tensor products and both duals, and containing the
+unit. -/
+structure IsTensorFull (E : ObjectProperty C) : Prop where
+  isClosedUnderIsomorphisms : E.IsClosedUnderIsomorphisms
+  isClosedUnderSubobjects : E.IsClosedUnderSubobjects
+  isClosedUnderQuotients : E.IsClosedUnderQuotients
+  biprod_mem : ∀ X Y, E X → E Y → E (X ⊞ Y)
+  tensor_mem : ∀ X Y, E X → E Y → E (X ⊗ Y)
+  unit_mem : E (𝟙_ C)
+  rightDual_mem : ∀ X, E X → E Xᘁ
+  leftDual_mem : ∀ X, E X → E (ᘁX)
+
+/-- README §5.5 (Shimizu, Theorem 4.9): in a nondegenerate braided finite tensor category every
+tensor full subcategory is its own double centralizer. Nondegeneracy says that every object
+centralizing the whole category is a finite direct sum of copies of the unit. -/
+theorem centralizer_centralizer [IsAlgClosed k] (hC : IsFiniteLinear k C) [Simple (𝟙_ C)]
+    (hnd : ∀ X : C, centralizer (⊤ : ObjectProperty C) X →
+      ∃ n : ℕ, Nonempty (X ≅ ∐ fun _ : Fin n => 𝟙_ C))
+    (E : ObjectProperty C) (hE : IsTensorFull E) :
+    centralizer (centralizer E) = E := by
+  sorry
+
+end TauCetiRoadmap.BraidedFusionAndModularData.Layer5
