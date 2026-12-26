@@ -571,6 +571,7 @@ body:
         - HodgeTateAndCanonicalSubgroups
         - HoffsteinLockhart
         - HolderMapsBetweenManifolds
+        - HomogeneousBorelWeilBott
         - HomologicalStabilityOfGeneralLinearGroups
         - HomotopySpheres
         - HopfBraidingAndDoubles
