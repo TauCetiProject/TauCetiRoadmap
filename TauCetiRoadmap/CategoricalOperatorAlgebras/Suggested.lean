@@ -2,26 +2,27 @@
 Copyright (c) 2026 Kim Morrison. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
+import TauCeti.Analysis.CStarAlgebra.Category.Basic
+import TauCeti.CategoryTheory.Dagger.Monoidal
+import TauCeti.CategoryTheory.Monoidal.Pivotal.PseudoUnitary.Basic
 
 /-!
 # Categorical operator algebras: target signatures
 
-The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
-theorems against the pinned Mathlib and Tau Ceti. None of them is statable at the pins, so the
-file declares nothing. Mathlib has native categories, monoidal categories, `MonObj`,
+The roadmap is `README.md`. This file states the braiding-unitarity target against the pinned
+Mathlib and Tau Ceti. Mathlib has native categories, monoidal categories, `MonObj`,
 `EndMonoidal`, `HalfBraiding`, `Center`, rigid categories, monoidal actions with their linear
 functors, module and bimodule objects with the bicategory `Bimod.monBicategory`, `CStarModule`,
 `VonNeumannAlgebra` and completely positive maps, and Tau Ceti has pivotal structures with their
 traces, the universal grading group, the twist of a braided pivotal category, free modules and the
-rigid, pivotal and abelian structures of the Drinfeld centre, but neither has a dagger category,
-C*-category or W*-category, and the headline theorems are statements about those. Each headline
-and the carrier it lacks:
+rigid, pivotal and abelian structures of the Drinfeld centre. Tau Ceti also has
+`DaggerCategory`, `DaggerMonoidalCategory`, `CStarCategory` and `IsUnitary`. The pins still lack
+W*-categories and the following carriers for the other targets.
 
 * CA2a, the canonical bijections between pseudounitary pivotal structures, unitary dual functors
   and positive characters of the universal grading groupoid (Penneys, Theorem A): no
-  C*-category, so no unitary multitensor category and no unitary dual functor, and no grading
-  groupoid for a nonsimple unit (Tau Ceti's universal grading group is its one-object case).
+  bundled unitary multitensor category, unitary dual functor or grading groupoid for a nonsimple
+  unit (Tau Ceti's universal grading group is its one-object case).
 * CA2b, the equivalence between shaded planar C*-algebras with finite-dimensional boxes and
   triples `(C, ∨, X)` (Penneys, Theorem C): no planar operad or planar algebra, and no unitary
   multitensor category.
@@ -56,5 +57,21 @@ and the carrier it lacks:
 -/
 
 namespace TauCetiRoadmap.CategoricalOperatorAlgebras
+
+open CategoryTheory CategoryTheory.Limits MonoidalCategory TauCeti
+
+universe u v
+
+/-- Every component of a given braiding on a unitary fusion category is unitary
+(Galindo, Theorem 3.2). -/
+theorem braiding_unitary (C : Type u) [Category.{v} C] [Abelian C]
+    [MonoidalCategory C] [MonoidalPreadditive C] [RigidCategory C]
+    [Linear ℂ C] [MonoidalLinear ℂ C] [IsFiniteSemisimpleCategory C]
+    [∀ X Y : C, FiniteDimensional ℂ (X ⟶ Y)] [Simple (𝟙_ C)]
+    [Finite (SimpleClasses C)] [DaggerCategory C] [DaggerPreadditive C]
+    [DaggerLinear ℂ C] [∀ X Y : C, Norm (X ⟶ Y)] [CStarCategory C]
+    [DaggerMonoidalCategory C] [BraidedCategory C] (X Y : C) :
+    TauCeti.IsUnitary (β_ X Y).hom := by
+  sorry
 
 end TauCetiRoadmap.CategoricalOperatorAlgebras

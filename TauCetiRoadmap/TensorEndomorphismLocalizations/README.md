@@ -304,7 +304,7 @@ Mathlib finite-dimensional inner-product spaces and polar decomposition.
 
 This roadmap owns the constructive sufficient localization theorem,
 its full endomorphism-tower realization, kernel/image APIs, normalized
-traces and the regular-method dimension controls. CategoricalOperatorAlgebras,
+traces and the regular-method dimension controls. CategoricalOperatorAlgebras
 §CA2d owns the braiding-unitarity theorem consumed by §4.1. PivotalSpherical
 §6.5 owns finite copowers and their basis-independent comparison; this roadmap
 owns the additional tensor, endomorphism and Hilbert comparisons needed by
