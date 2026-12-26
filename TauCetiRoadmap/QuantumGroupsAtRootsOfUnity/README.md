@@ -113,8 +113,8 @@ The work is sequenced in three milestones.
   (7.1).
 
 Layers 5–6 depend only on Layers 1–3 here, QuantumEnvelopingAlgebras Layers 1–4 and 5.3, and
-KacMoodyPartII §§0.1, 1.3, 5.2, 5.4, 6.3–6.4, 7.1–7.5 and 7.8, so they can proceed in parallel with
-Layers 7–9. Layer 7 depends on Layers 0–3 and KacMoodyPartII §§2.2, 3.2, 5.5 and 6.3–6.4, not on
+KacMoodyPartII §§0.1, 1.3, 5.2, 5.4–5.6, 6.3–6.4, 7.1–7.5 and 7.8, so they can proceed in parallel
+with Layers 7–9. Layer 7 depends on Layers 0–3 and KacMoodyPartII §§2.2, 3.2, 5.5 and 6.4, not on
 Layers 4–6. The general theorem 9.1 depends only on PivotalSpherical and
 TemperleyLieb Layer 7.
 
@@ -338,7 +338,7 @@ Chapter 3, and 31.1.3 for the presentation of `U̇` over a ring, as restated in 
   of the data: for `G` not simply connected semisimple, a `Dist(G)`-module need not carry one
   (ReductiveGroups §10A.2, Checks, for `PGL₂`).
 
-*Needs:* QuantumEnvelopingAlgebras 0.1, 3.1–3.3, 5.3, 7.1; QuantumGroups 8.5; ReductiveGroups
+*Needs:* QuantumEnvelopingAlgebras §§0.1, 3.1–3.3, 5.3, 7.1; QuantumGroups 8.5; ReductiveGroups
 §§9B, 9C; Tau Ceti `TauCeti.FiniteHopfModuleCat`.
 
 ### 1.2 Characters
@@ -512,7 +512,7 @@ category of finite-dimensional `Dist(G)`-modules. At `q = −1`, 1.6 composed wi
 equivalence identifies `Rep_(−1)(G)` with `TauCeti.FGComoduleCat k O(G)` as a `k`-linear category,
 preserving characters, `Δ(λ)`, `∇(λ)` and `L(λ)`, though not monoidally.
 
-*Needs:* 1.1, 1.3, 1.4, 1.6; QuantumEnvelopingAlgebras 3.2, 3.3, 4.2, 7.1; ReductiveGroups §§9B,
+*Needs:* 1.1, 1.3, 1.4, 1.6; QuantumEnvelopingAlgebras §§3.2, 3.3, 4.2, 7.1; ReductiveGroups §§9B,
 9C, 10A.2 (items 1–3) and 10B; Tau Ceti `TauCeti.FGComoduleCat` with its monoidal, rigid and
 symmetric structure.
 
@@ -750,8 +750,8 @@ lattice `L(∞)`, and Lusztig 1993 proves the compatibility of the canonical bas
 lattices (5.5) geometrically (Chapter 14, the signed basis of `f`, through the geometric
 realization of `f`; see also Lusztig 1991). KacMoody, Part II supplies both in finite type,
 through Kashiwara's global bases together with the unitriangularity of the bar involution on PBW
-bases (its 6.3): this layer consumes its contracts (P), (G1), (G2) and (W), listed under Exact
-supplier contracts.
+bases (its 5.5–5.6 and 6.3): this layer consumes its contracts (P), (G1), (G2) and (W), listed under
+Exact supplier contracts.
 
 ### 5.1 The bar involution and `Θ`
 
@@ -829,7 +829,7 @@ QuantumEnvelopingAlgebras §§2.2, 3.2.
 - Characterization: `𝐁 ∪ −𝐁 = {x ∈ U_A^- : ψ x = x, (x, x) ∈ 1 + v⁻¹ℤ[[v⁻¹]]}` (contract (G1)).
 - The same holds for `U^+` through the Chevalley involution.
 
-*Needs:* 5.3; KacMoodyPartII §6.3.
+*Needs:* 5.3; KacMoodyPartII §§5.6, 6.3.
 
 ### 5.5 Compatibility with Weyl lattices
 
@@ -839,13 +839,13 @@ For `λ ∈ X⁺` put `𝐁(λ) := {b ∈ 𝐁 : b v_λ ≠ 0}`. Then:
 - the kernel of `U_A^- → V_A(λ)`, `x ↦ x v_λ`, is spanned by `𝐁 ∖ 𝐁(λ)`;
 - each `b v_λ` is `ψ_λ`-invariant.
 
-This is KacMoody, Part II's contract (W) (its 6.3 and 6.4), through the global basis. The
+This is KacMoody, Part II's contract (W) (its 5.6 and 6.4), through the global basis. The
 geometric proof is Lusztig 1993, Chapter 14 (the signed basis of `f`), with Chapters 16–19.
-*Needs:* 5.4; KacMoodyPartII §§6.3, 6.4; QuantumEnvelopingAlgebras 4.1.
+*Needs:* 5.4; KacMoodyPartII §§5.6, 6.4; QuantumEnvelopingAlgebras 4.1.
 
 ### Dependencies
 
-Layer 2; KacMoodyPartII §§0.1, 5.2, 5.4, 6.3, 6.4, 7.3–7.5, 7.8;
+Layer 2; KacMoodyPartII §§0.1, 5.2, 5.4–5.6, 6.3, 6.4, 7.3–7.5, 7.8;
 QuantumEnvelopingAlgebras §§1.0, 1.3, 1.4, 2.1–2.2, 3.1–3.2, 4.1, 5.3.
 
 ## Layer 6: based modules and Weyl filtrations, integrally (all types)
@@ -990,12 +990,12 @@ Hodge–Karuppuchamy–Scott, §2.5, arXiv numbering). Write `H^i_q(λ)` for
   by modules `E ⊗ k_ν` with `E` in `Rep_q(G)` (his Lemmas 4.4–4.5), which exist by the ampleness
   item below.
 - Demazure modules (Kashiwara 1993, as restated over `A` by Ryom-Hansen, §§3.2–3.6; part of this
-  target). Let `λ ∈ X⁺`, let
-  `{G_λ(b) : b ∈ B(λ)}` be the global basis of `V_A(λ)` (KacMoody, Part II 5.5 and 6.3–6.4), with
-  the crystal `B(λ)`, its operators `ẽᵢ`, `f̃ᵢ` and its functions `εᵢ`, `φᵢ` (KacMoody, Part II 2.2
-  and 3.2), and for `w ∈ W` let `v_(wλ)` be the extremal vector of weight `wλ` (KacMoody, Part II
-  5.5) and `V_(A,w)(λ) := U⁺_A v_(wλ)` the Demazure module. Then there is `B_w(λ) ⊆ B(λ)` such
-  that `{G_λ(b) : b ∈ B_w(λ)}` is an `A`-basis of `V_(A,w)(λ)`; `ẽᵢ B_w(λ) ⊆ B_w(λ) ⊔ {0}` for
+  target). Let `λ ∈ X⁺`, let `{G_λ(b) : b ∈ B(λ)}` be the global basis of `V_A(λ)` (KacMoody,
+  Part II 5.5, with 6.4 identifying `V_A(λ)`), with the crystal `B(λ)`, its operators `ẽᵢ`,
+  `f̃ᵢ` and its functions `εᵢ`, `φᵢ` (KacMoody, Part II 2.2 and 3.2), and for `w ∈ W` let `v_(wλ)`
+  be the extremal vector of weight `wλ` (KacMoody, Part II 5.5) and `V_(A,w)(λ) := U⁺_A v_(wλ)` the
+  Demazure module. Then there is `B_w(λ) ⊆ B(λ)` such that `{G_λ(b) : b ∈ B_w(λ)}` is an
+  `A`-basis of `V_(A,w)(λ)`; `ẽᵢ B_w(λ) ⊆ B_w(λ) ⊔ {0}` for
   every `i`; `B_w(λ) = ⋃_(k ≥ 0) f̃ᵢ^k B_(sᵢw)(λ) ∖ {0}` when `ℓ(sᵢw) < ℓ(w)`; and every `i`-string of
   `B(λ)` meets `B_w(λ)` in the whole string, in its highest element alone, or not at all
   (Ryom-Hansen, (3.5.1)–(3.5.4), the last citing Kashiwara 1993, Theorem 3.3.3). Consequently, for
@@ -1034,8 +1034,8 @@ Hodge–Karuppuchamy–Scott, §2.5, arXiv numbering). Write `H^i_q(λ)` for
   flag variety of `G`, and Kempf vanishing is SchubertGeometry S5.5–S5.6, with S3.2 identifying the sections with the `∇(λ)` of ReductiveGroups §10B. At
   `q = −1` the sign comparison of 1.6 extends to `B_k` (`Ψ` fixes every `1_λ`).
 
-*Needs:* 1.1, 1.3, 1.4, 1.6, 1.7, 1.8; KacMoodyPartII §§2.2, 3.2, 5.5, 6.3, 6.4;
-QuantumEnvelopingAlgebras 3.2, 5.3; ReductiveGroups §10B; SchubertGeometry S3.2, S5.5–S5.6;
+*Needs:* 1.1, 1.3, 1.4, 1.6, 1.7, 1.8; KacMoodyPartII §§2.2, 3.2, 5.5, 6.4;
+QuantumEnvelopingAlgebras §§3.2, 5.3; ReductiveGroups §10B; SchubertGeometry S3.2, S5.5–S5.6;
 Mathlib `CategoryTheory.Abelian.Ext`.
 
 **Checks.**
@@ -1107,7 +1107,7 @@ the dominant `λ` with `⟨λ+ρ, β^∨⟩ ≤ ℓ_β` for every positive root 
 
 ### Dependencies
 
-Layers 0–3; KacMoodyPartII §§2.2, 3.2, 5.5, 6.3–6.4; ReductiveGroups §10B and SchubertGeometry
+Layers 0–3; KacMoodyPartII §§2.2, 3.2, 5.5, 6.4; ReductiveGroups §10B and SchubertGeometry
 S3.2, S5.5–S5.6 for 7.1 at `q = 1`.
 
 ## Layer 8: tilting modules (any field)
@@ -1730,7 +1730,7 @@ SchurWeyl roadmap's §9.3 for a comparison Check.
     finite-dimensional modules in finite type and the signed modules, Kashiwara operators, crystal
     and global bases, and Saito's PBW theorem: KacMoody, Part II, whose contracts (C) and (S)
     Layer 3 consumes, (P), (G1), (G2) and (W) Layer 5 consumes, and whose crystals `B(λ)`, global
-    bases of `V(λ)` and extremal vectors (its 2.2, 3.2, 5.5, 6.3–6.4) 7.1 consumes;
+    bases of `V(λ)` and extremal vectors (its 2.2, 3.2, 5.5, 6.4) 7.1 consumes;
   - Lusztig's quasi-R-matrix over `ℚ(v)` with `ΘΘ̄ = 1` and its intertwining identity, the
     involution `Ψ` of a tensor product, `ψ` on `U̇_A` and on `V_A(λ)`, based modules and their
     morphisms, `V(λ)` as a based module, and the canonical bases of `V(λ₁) ⊗ ⋯ ⊗ V(λ_r)` with
@@ -1872,20 +1872,20 @@ SchurWeyl roadmap's §9.3 for a comparison Check.
   `V(λ)`; Conventions and 5.4: the notation `(·,·)_L` for Lusztig's form of
   QuantumEnvelopingAlgebras 1.0, and its relation to Kashiwara's form.
 - 2.2 and 3.2: the crystal `B(λ)` of `V(λ)`, with `ẽᵢ`, `f̃ᵢ`, `εᵢ` and `φᵢ`; 5.5: the global basis
-  `G_λ(b)` of `V(λ)`, an `A`-basis of `V_A(λ)` by 6.3–6.4, its string property (`fᵢ^m V(λ)` is
-  spanned by the `G_λ(b)` with `εᵢ(b) ≥ m`), and the extremal vectors `u_(wλ)`, which are global
-  basis vectors. Used in 7.1, which proves from them the Demazure-module theorem behind Kempf
-  vanishing.
+  `G_λ(b)` of `V(λ)`, an `A`-basis of `V_A(λ)` by 5.5 (with 6.4 identifying `V_A(λ)`), its string
+  property (`fᵢ^m V(λ)` is spanned by the `G_λ(b)` with `εᵢ(b) ≥ m`), and the extremal vectors
+  `u_(wλ)`, which are global basis vectors. Used in 7.1, which proves from them the Demazure-module
+  theorem behind Kempf vanishing.
 
 In Lusztig's normalization, with Part II's `ψ`, `U⁻_A` and `v_λ`:
 
 - (P), 6.3: for every reduced expression `𝐢` of `w₀`, the `ℤ[v⁻¹]`-span `𝓛⁻` of the barred PBW
   monomials `F̄_𝐢^(c)` is independent of `𝐢` and equals `U⁻_A ∩ ψ(L(∞))⁻`; their classes in
   `𝓛⁻/v⁻¹𝓛⁻` form a `ℤ`-basis independent of `𝐢` as a set.
-- (G1), 6.3: `𝐁 = {G(b)⁻ : b ∈ B(∞)}` is `ψ`-invariant, an `A`-basis of `U⁻_A`, weight-homogeneous,
+- (G1), 5.6: `𝐁 = {G(b)⁻ : b ∈ B(∞)}` is `ψ`-invariant, an `A`-basis of `U⁻_A`, weight-homogeneous,
   contains every `Fᵢ^(n)`, and `𝐁 ∪ −𝐁 = {x ∈ U⁻_A : ψx = x, (x, x) ∈ 1 + v⁻¹ℤ[[v⁻¹]]}`.
 - (G2), 6.3: `G(b_𝐢(c))⁻` is the unique `ψ`-invariant element of `F̄_𝐢^(c) + v⁻¹𝓛⁻`.
-- (W), 6.3 and 6.4: `{bv_λ : b ∈ 𝐁, bv_λ ≠ 0}` is an `A`-basis of `V_A(λ)`, the kernel of
+- (W), 5.6 and 6.4: `{bv_λ : b ∈ 𝐁, bv_λ ≠ 0}` is an `A`-basis of `V_A(λ)`, the kernel of
   `U⁻_A → V_A(λ)` is spanned by the other elements of `𝐁`, and each `bv_λ` is `ψ_λ`-invariant.
 
 From its Layer 7, in finite type, with `𝕜 = ℤ` and with `Θ^L` for its `Θ`:
