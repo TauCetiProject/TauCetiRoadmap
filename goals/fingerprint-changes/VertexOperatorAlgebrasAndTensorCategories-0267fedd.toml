@@ -20,15 +20,15 @@ note = "The id now names the analytic-modularity section rather than an unrelate
 [[section]]
 key = "VertexOperatorAlgebrasAndTensorCategories.7.3"
 from_fp = "2e3d60de947d"
-to_fp = "a0c0f564dc5b"
+to_fp = "deee7fbdef6e"
 fp_rule = 1
 kind = "strengthened"
-note = "The id now names the finite-generation and tensor-closure section rather than an unrelated wrapped cross-reference in Layer 5."
+note = "The id now names the finite-generation and tensor-closure section rather than an unrelated wrapped cross-reference in Layer 5, and states its existing local supplier."
 
 [[roadmap]]
 roadmap = "VertexOperatorAlgebrasAndTensorCategories"
 kind = "editorial"
 fp_rule = 1
-sections = 11
-digest = "3cb1eb8ff6b25dc333c864c7b9ca4fe12380c09adedf7e6645f54ea395f7baad"
-note = "The remaining layer fingerprints change only because existing items gain headings and state their existing prerequisites; their proof obligations are unchanged."
+sections = 7
+digest = "999984073e6979f8ce4b36257009df51167cb8274ef43f1c8ae1ac08e63d6a38"
+note = "The remaining Layer4–Layer10 fingerprints change only because existing items gain headings and state their existing prerequisites; their proof obligations are unchanged."

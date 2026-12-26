@@ -1,29 +1,28 @@
-# Repair scheduling only: construct the operators and transformations before
-# comparing presentations, and name two already-used local suppliers.
+# Cumulative editorial changes against the pull request's main-line base.
 [[section]]
-key = "VertexOperatorAlgebrasAndTensorCategories.1.6"
-from_fp = "2aed251a4a93"
-to_fp = "456e131885e8"
+key = "VertexOperatorAlgebrasAndTensorCategories.Layer0"
+from_fp = "9ff89349877f"
+to_fp = "f0d156f5bc54"
 fp_rule = 1
 kind = "editorial"
 
 [[section]]
-key = "VertexOperatorAlgebrasAndTensorCategories.1.6b"
-from_fp = "f129efd151bb"
-to_fp = "6ef9ed3289e2"
+key = "VertexOperatorAlgebrasAndTensorCategories.Layer1"
+from_fp = "cbb238ac119a"
+to_fp = "28f534367ad5"
 fp_rule = 1
 kind = "editorial"
 
 [[section]]
-key = "VertexOperatorAlgebrasAndTensorCategories.4.0d"
-from_fp = "857e93f4e998"
-to_fp = "4ef0a9f2eb20"
+key = "VertexOperatorAlgebrasAndTensorCategories.Layer2"
+from_fp = "f1eba4b71960"
+to_fp = "e622fe96c0b6"
 fp_rule = 1
 kind = "editorial"
 
 [[section]]
-key = "VertexOperatorAlgebrasAndTensorCategories.7.3"
-from_fp = "a0c0f564dc5b"
-to_fp = "deee7fbdef6e"
+key = "VertexOperatorAlgebrasAndTensorCategories.Layer3"
+from_fp = "cb90c94c32ad"
+to_fp = "653ea29500c7"
 fp_rule = 1
 kind = "editorial"

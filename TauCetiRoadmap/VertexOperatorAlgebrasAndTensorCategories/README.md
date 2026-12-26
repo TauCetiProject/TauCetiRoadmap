@@ -788,7 +788,7 @@ formal exponential,
 branch and finite-support dictionaries; 0.3e owns its actual A/B
 normalization consumer. These connecting/native proofs remain targets.
 
-*Needs:* The prerequisites at the start of this layer suffice for this section.
+*Needs:* §§1.3, 1.3a, 1.3b, 1.6a; the prerequisites at the start of this layer.
 
 ### 1.6a
 
@@ -832,7 +832,7 @@ the general Möbius variant retains them as separate defining conditions.
 Source: HLZ II Definition 3.10 and Remarks 3.11–3.13 and Definition 3.14, with trivial auxiliary
 grading here. General strong-grading compatibility remains part of 9.1.
 
-*Needs:* §1.6; the prerequisites at the start of this layer.
+*Needs:* §§1.6, 1.6a; the prerequisites at the start of this layer.
 
 ### 1.7
 
