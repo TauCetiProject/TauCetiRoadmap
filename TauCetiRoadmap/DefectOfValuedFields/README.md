@@ -1553,14 +1553,15 @@ unramified (LocalFieldsRamificationPartII §2.3).
 ### 8.5 Valuation p-bases of function fields over a perfect field
 
 Let `(K, V)` be a valued field of characteristic `p > 0`. A finite family `x` of `K` is a *valuation
-p-basis* for `V` (`IsValuationPBasis`) when it is a p-basis of `K` (DerivedDeRhamCohomology §0.23)
-whose p-monomials `x^e`, `0 ≤ e_i < p`, form a valuation basis of `K` over `K^p` (§0.3):
-`v(Σ_e c_e^p·x^e) = min_e v(c_e^p·x^e)` for all `c_e ∈ K`. For a valuation of height one this is the
-valuation p-basis of PadicDifferentialEquationsAndRigidCohomology §RD.0.48. When `[K : K^p]` is finite,
-`K` has a valuation p-basis exactly when `[K : K^p] = (Γ_K : pΓ_K)·[κ_K : κ_K^p]`: one way by §0.3; for
-the other, elements whose values give a basis of `Γ_K/pΓ_K` over `𝔽_p`, with units of `V` whose residues
-form a p-basis of `κ_K`, form a valuation p-basis, as in the route of (b) below. By §2.5 that equality
-says that `K` is inseparably defectless.
+p-basis* for `V` (`IsValuationPBasis`) when it is a p-basis of `K` (DerivedDeRhamCohomology §0.23;
+Tau Ceti `TauCeti.IsPBasis`) whose p-monomials `x^e`, `0 ≤ e_i < p`, form a valuation basis of `K`
+over `K^p` (§0.3): `v(Σ_e c_e^p·x^e) = min_e v(c_e^p·x^e)` for all `c_e ∈ K`. For a valuation of
+height one this is the valuation p-basis of PadicDifferentialEquationsAndRigidCohomology §RD.0.48.
+When `[K : K^p]` is finite, `K` has a valuation p-basis exactly when
+`[K : K^p] = (Γ_K : pΓ_K)·[κ_K : κ_K^p]`: one way by §0.3; for the other, elements whose values give a
+basis of `Γ_K/pΓ_K` over `𝔽_p`, with units of `V` whose residues form a p-basis of `κ_K`, form a
+valuation p-basis, as in the route of (b) below. By §2.5 that equality says that `K` is inseparably
+defectless.
 
 Now let `k` be a perfect field of characteristic `p`, `K/k` finitely generated with `n = trdeg(K/k)`,
 and `V ⊇ k` a valuation subring of `K`, so that `(K, V)/(k, trivial)` is a valued function field.
@@ -1579,25 +1580,29 @@ defectless exactly when it is without transcendence defect; its "if" is also the
 
 Route: (a) a p-basis has `n` elements (DerivedDeRhamCohomology Layer 0, its section on p-bases of
 fields: Jacobians, Hasse–Schmidt lifts and transcendence bases, clause (c)); the inequality is the
-fundamental inequality §1.1 for the purely inseparable `K/K^p`, with the unique prolongation of `V`,
-whose value group is `pΓ_K` and whose residue field is `κ_K^p`. (b), ⇐: by §8.1, `Γ_K ≅ ℤ^ρ` and `κ_K`
-is finitely generated over `k` of transcendence degree `τ`, with `ρ + τ = n`; take `x_1, …, x_ρ` with
-values a `ℤ`-basis of `Γ_K`, and units `y_1, …, y_τ` of `V` whose residues form a p-basis of `κ_K`,
-which has `τ` members by the same clause (c) for `κ_K/k`. The p-monomials in `(x, y)` have values
-distinct modulo `pΓ_K`, and for equal values residues linearly independent over `κ_K^p`, so they are
-valuation independent over `K^p` (§0.3); there are `p^n = [K : K^p]` of them, so they are a valuation
-basis and `(x, y)` is a valuation p-basis. (b), ⇒: a valuation basis of `K/K^p` gives
-`[K : K^p] = e·f` (§0.3), with `e = (Γ_K : pΓ_K)` and `f = [κ_K : κ_K^p]`; `e ≤ p^{rr Γ_K}`, because
-`Γ_K/pΓ_K` has `𝔽_p`-dimension at most the rational rank of the torsion-free `Γ_K`; and
-`f ≤ p^{trdeg(κ_K/k)}`, because the degree over the `p`-th powers does not grow along algebraic
-extensions and `k` is perfect. So `p^n ≤ p^{rr + trdeg} ≤ p^n` by the Abhyankar inequality
-(LocalFieldsRamificationPartII §5.3), and equality holds; the count is that of (a). (c) The
-p-monomials change by factors in `K^p`, which preserves both conditions; write `x_i = r_i/s_i` with
-`r_i`, `s_i` in the subring and take `a_i = s_i`.
+fundamental inequality §1.1 for the purely inseparable `K/K^p`, where `K^p` carries the restriction
+of `V`, with value group `pΓ_K` and residue field `κ_K^p`, and `V` is its unique prolongation to `K`.
+(b), ⇐: by §8.1, `Γ_K ≅ ℤ^ρ` and `κ_K` is finitely generated over `k` of transcendence degree `τ`,
+with `ρ + τ = n`; take `x_1, …, x_ρ` with values a `ℤ`-basis of `Γ_K`, and units `y_1, …, y_τ` of `V`
+whose residues form a p-basis of `κ_K`, which has `τ` members by the same clause (c) for `κ_K/k`. The
+p-monomials in `(x, y)` have values distinct modulo `pΓ_K`, and for equal values residues linearly
+independent over `κ_K^p`, so they are valuation independent over `K^p` (§0.3); there are
+`p^n = [K : K^p]` of them, so they are a valuation basis and `(x, y)` is a valuation p-basis. (b), ⇒:
+a valuation basis of `K/K^p` gives `[K : K^p] = e·f` (§0.3), with `e = (Γ_K : pΓ_K)` and
+`f = [κ_K : κ_K^p]`; `e ≤ p^{rr Γ_K}`, because `Γ_K/pΓ_K` has `𝔽_p`-dimension at most the rational
+rank of the torsion-free `Γ_K`; and `f ≤ p^{trdeg(κ_K/k)}`: as `f ≤ [K : K^p]` is finite, `κ_K` has
+a finite p-basis `ȳ_1, …, ȳ_s`, with `f = p^s` (DerivedDeRhamCohomology §0.23); its p-monomials stay
+linearly independent over the `p`-th powers of the subfield `L = k(ȳ)`, which lie in `κ_K^p`, and span
+`L` over `L^p ⊇ k`, so `ȳ` is a p-basis of `L`, which is finitely generated over the perfect `k`, and
+the same clause (c) gives `s = trdeg(L/k) ≤ trdeg(κ_K/k)`. So `p^n ≤ p^{rr + trdeg} ≤ p^n` by the
+Abhyankar inequality (LocalFieldsRamificationPartII §5.3), and equality holds; the count is that of
+(a). (c) The p-monomials change by factors in `K^p`, which preserves both conditions; write
+`x_i = r_i/s_i` with `r_i`, `s_i` in the subring and take `a_i = s_i`.
 
 *Needs:* §§0.3, 1.1, 2.5, 8.1; LocalFieldsRamificationPartII §5.3; DerivedDeRhamCohomology §0.23 and
 DerivedDeRhamCohomology Layer 0 (its section on p-bases of fields: Jacobians, Hasse–Schmidt lifts and
-transcendence bases); Mathlib `Algebra.trdeg`, `Algebra.EssFiniteType`.
+transcendence bases); Mathlib `Algebra.trdeg`, `Algebra.EssFiniteType`; Tau Ceti `TauCeti.IsPBasis`;
+§8.2 and PadicDifferentialEquationsAndRigidCohomology §RD.0.48 (the comparisons only).
 
 **Checks.**
 - `k(t)` with the `t`-adic valuation: `(t)` is a valuation p-basis. With the trivial valuation, `(t)`
@@ -1979,6 +1984,8 @@ form in its own direction, and every user of the general forms is this roadmap o
   closed in `F` (`IsIntegrallyClosedIn`), adjoining an algebraic element to `F` has the same degree as
   adjoining it to the field, and separable algebraic extensions are linearly disjoint from `F`; used
   in §6.4.
+- `TauCeti.IsPBasis` (`TauCeti/FieldTheory/Frobenius/PBasis.lean`): p-bases of a field of
+  characteristic `p`, the first condition of a valuation p-basis in §8.5 (`IsValuationPBasis`).
 
 ### From TauCetiRoadmap.LocalFieldsRamificationPartII
 

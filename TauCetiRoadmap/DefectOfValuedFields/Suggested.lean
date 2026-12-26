@@ -2,6 +2,7 @@ module
 
 import Mathlib
 import TauCeti.Algebra.Order.Group.ConvexSubgroup
+import TauCeti.FieldTheory.Frobenius.PBasis
 
 /-!
 # The defect of valued fields: target signatures
@@ -465,14 +466,13 @@ theorem essFiniteType_iff {K : Type*} [Field K] (U : ValuationSubring (Algebraic
 end TauCetiRoadmap.DefectOfValuedFields
 
 /-- A finite family `x` of a field `K` of characteristic `p` is a *valuation p-basis* for a valuation
-subring `V` (README 8.5): its p-monomials `∏ i, x i ^ e i`, `0 ≤ e i < p`, form a basis of `K` over the
-subfield `K^p` of `p`-th powers, and a valuation basis: the valuation of every term `c_e^p · x^e` is at
-most that of the sum `Σ_e c_e^p · x^e`. -/
+subring `V` (README 8.5): it is a p-basis of `K` (Tau Ceti `TauCeti.IsPBasis`: its p-monomials
+`∏ i, x i ^ e i`, `0 ≤ e i < p`, form a basis of `K` over the subfield `K^p` of `p`-th powers), and
+these p-monomials form a valuation basis: the valuation of every term `c_e^p · x^e` is at most that of
+the sum `Σ_e c_e^p · x^e`. -/
 def TauCetiRoadmap.DefectOfValuedFields.IsValuationPBasis (p : ℕ) [Fact p.Prime] {K : Type*}
     [Field K] [CharP K p] (V : ValuationSubring K) {N : ℕ} (x : Fin N → K) : Prop :=
-  LinearIndependent (frobenius K p).fieldRange (fun e : Fin N → Fin p ↦ ∏ i, x i ^ (e i : ℕ)) ∧
-    Submodule.span (frobenius K p).fieldRange
-        (Set.range fun e : Fin N → Fin p ↦ ∏ i, x i ^ (e i : ℕ)) = ⊤ ∧
+  TauCeti.IsPBasis p x ∧
     ∀ (c : (Fin N → Fin p) → K) (e : Fin N → Fin p),
       V.valuation (c e ^ p * ∏ i, x i ^ (e i : ℕ)) ≤
         V.valuation (∑ e', c e' ^ p * ∏ i, x i ^ (e' i : ℕ))
