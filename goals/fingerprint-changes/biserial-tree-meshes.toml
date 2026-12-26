@@ -21,3 +21,19 @@ to_fp = "eaae6c09ed3a"
 fp_rule = 1
 kind = "editorial"
 note = "Only the inherited layer heading and overview changed. The section targets are unchanged."
+
+[[section]]
+key = "BiserialAlgebras.BR87"
+from_fp = "194f11a3e162"
+to_fp = "0071f2d2a1bd"
+fp_rule = 1
+kind = "editorial"
+note = "Extend the page locator for the canonical sequences."
+
+[[section]]
+key = "BiserialAlgebras.Kr91"
+from_fp = "4755bd5391cc"
+to_fp = "389a1276f4a0"
+fp_rule = 1
+kind = "editorial"
+note = "Add the page locator for windings."
