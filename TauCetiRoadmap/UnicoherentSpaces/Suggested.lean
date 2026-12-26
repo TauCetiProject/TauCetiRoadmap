@@ -251,16 +251,51 @@ theorem UnicoherentSpace.of_forall_mem_connectedComponentIn_compl_union_of_local
 /-- A closed set separating two points contains a closed preconnected set separating them
 (§3.6). -/
 theorem exists_isPreconnected_notMem_connectedComponentIn_compl [UnicoherentSpace X]
-    [LocallyPathConnectedSpace X] (hs : IsClosed s) {x y : X}
+    [LocallyConnectedSpace X] (hs : IsClosed s) {x y : X}
     (hxy : y ∉ connectedComponentIn sᶜ x) :
     ∃ k ⊆ s, IsClosed k ∧ IsPreconnected k ∧ y ∉ connectedComponentIn kᶜ x := by
   sorry
 
 /-- A closed set separating two points has a connected component separating them (§3.6). -/
 theorem exists_notMem_connectedComponentIn_compl_connectedComponentIn [UnicoherentSpace X]
-    [LocallyPathConnectedSpace X] (hs : IsClosed s) {x y : X}
+    [LocallyConnectedSpace X] (hs : IsClosed s) {x y : X}
     (hxy : y ∉ connectedComponentIn sᶜ x) :
     ∃ z ∈ s, y ∉ connectedComponentIn (connectedComponentIn s z)ᶜ x := by
+  sorry
+
+/-- A closed set which is minimal among the closed sets separating two points is preconnected
+(§3.7). -/
+theorem isPreconnected_of_minimal_notMem_connectedComponentIn_compl [UnicoherentSpace X]
+    [LocallyConnectedSpace X] {x y : X}
+    (hs : Minimal (fun k : Set X ↦ IsClosed k ∧ y ∉ connectedComponentIn kᶜ x) s) :
+    IsPreconnected s := by
+  sorry
+
+/-- Two open preconnected sets with disjoint frontiers have a preconnected intersection (§3.8). -/
+theorem _root_.IsPreconnected.inter_of_isOpen_of_disjoint_frontier [UnicoherentSpace X]
+    [LocallyConnectedSpace X] (hs : IsPreconnected s) (ht : IsPreconnected t) (hso : IsOpen s)
+    (hto : IsOpen t) (hd : Disjoint (frontier s) (frontier t)) : IsPreconnected (s ∩ t) := by
+  sorry
+
+/-- The union of a preconnected set and a component of its complement is preconnected (§3.9). -/
+theorem _root_.IsPreconnected.union_connectedComponentIn_compl [PreconnectedSpace X]
+    [LocallyConnectedSpace X] (hs : IsPreconnected s) (x : X) :
+    IsPreconnected (s ∪ connectedComponentIn sᶜ x) := by
+  sorry
+
+/-- A connected, locally connected space in which two open preconnected sets covering the space
+have a preconnected intersection is unicoherent (§3.9). -/
+theorem UnicoherentSpace.of_forall_isPreconnected_inter_of_isOpen [ConnectedSpace X]
+    [LocallyConnectedSpace X]
+    (H : ∀ U V : Set X, IsOpen U → IsOpen V → IsPreconnected U → IsPreconnected V →
+      U ∪ V = univ → IsPreconnected (U ∩ V)) : UnicoherentSpace X := by
+  sorry
+
+/-- Unicoherence in terms of open sets (§3.9). -/
+theorem unicoherentSpace_iff_forall_isPreconnected_inter_of_isOpen [ConnectedSpace X]
+    [LocallyConnectedSpace X] :
+    UnicoherentSpace X ↔ ∀ U V : Set X, IsOpen U → IsOpen V → IsPreconnected U →
+      IsPreconnected V → U ∪ V = univ → IsPreconnected (U ∩ V) := by
   sorry
 
 /-! ## Layer 4: maps -/
@@ -352,6 +387,38 @@ instance UnicoherentSpace.prod [UnicoherentSpace X] [UnicoherentSpace Y]
 /-- Spheres of dimension at least two (§5.6). -/
 theorem unicoherentSpace_sphere_euclideanSpace {n : ℕ} (hn : 2 ≤ n) :
     UnicoherentSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) := by
+  sorry
+
+/-- Two solutions of the same cocycle problem on a preconnected set differ by a constant
+(§5.7). -/
+theorem _root_.IsPreconnected.exists_eq_add_of_eq_add {G : Type*} [AddCommGroup G]
+    [TopologicalSpace G] [DiscreteTopology G] {C U V : Set X} (hC : IsPreconnected C)
+    (hU : IsOpen U) (hV : IsOpen V) (hUV : U ∪ V = univ) {g a b a' b' : X → G}
+    (ha : ContinuousOn a (C ∩ U)) (hb : ContinuousOn b (C ∩ V)) (ha' : ContinuousOn a' (C ∩ U))
+    (hb' : ContinuousOn b' (C ∩ V)) (hab : ∀ x ∈ C, x ∈ U → x ∈ V → b x = a x + g x)
+    (hab' : ∀ x ∈ C, x ∈ U → x ∈ V → b' x = a' x + g x) :
+    ∃ κ : G, (∀ x ∈ C, x ∈ U → a x = a' x + κ) ∧ ∀ x ∈ C, x ∈ V → b x = b' x + κ := by
+  sorry
+
+/-- The union of two closed, unicoherent, locally connected subspaces with a connected
+intersection is unicoherent (§5.7). -/
+theorem UnicoherentSpace.of_isClosed_union {A B : Set X} (hA : IsClosed A) (hB : IsClosed B)
+    [UnicoherentSpace A] [UnicoherentSpace B] [LocallyConnectedSpace A] [LocallyConnectedSpace B]
+    (hAB : A ∪ B = univ) (hC : IsConnected (A ∩ B)) : UnicoherentSpace X := by
+  sorry
+
+/-- A locally connected space which is the union of two open unicoherent subspaces with a
+connected intersection is unicoherent (§5.7). -/
+theorem UnicoherentSpace.of_isOpen_union [LocallyConnectedSpace X] {A B : Set X} (hA : IsOpen A)
+    (hB : IsOpen B) [UnicoherentSpace A] [UnicoherentSpace B] (hAB : A ∪ B = univ)
+    (hC : IsConnected (A ∩ B)) : UnicoherentSpace X := by
+  sorry
+
+/-- A locally connected space which is the union of a directed family of open unicoherent
+subspaces is unicoherent (§5.8). -/
+theorem UnicoherentSpace.of_directed_iUnion [LocallyConnectedSpace X] {ι : Sort*} [Nonempty ι]
+    {u : ι → Set X} (hu : ∀ i, IsOpen (u i)) (hdir : Directed (· ⊆ ·) u)
+    (hcover : ⋃ i, u i = univ) [∀ i, UnicoherentSpace (u i)] : UnicoherentSpace X := by
   sorry
 
 end TauCetiRoadmap.UnicoherentSpaces
