@@ -10769,11 +10769,13 @@ Part II, and is no input of this layer.
 - **MordellLawrenceVenkatesh** consumes Layer 1's collars and gluing along boundary pieces,
   and Layer 1.7.2's mapping class groups, Dehn twists and their action on homology for the
   compact surfaces of its LV.5, §§5.9–5.12.
-- **KhovanovHomology** and **CombinatorialHeegaardFloer** consume Layer 4's geometric and
-  combinatorial presentations and the comparison theorems between them.
-  KhovanovHomology also consumes Layer 1's collars, gluing along the boundary and tubular
+- **LinkDiagrams**, **KhovanovHomology** and **CombinatorialHeegaardFloer** consume Layer 4's
+  geometric and combinatorial presentations and the comparison theorems between them.
+  LinkDiagrams also consumes Layer 1's collars, gluing along the boundary and tubular
   neighbourhoods; it builds its own collared, component-labelled link cobordisms, with boundary
   `∂Σ = −L₀ ⊔ L₁` (6.5 relates this convention to its own).
+  KhovanovHomology also consumes Layer 1.3's gluing along the boundary, for the movie-handle cell
+  model of its §7.6.
   CombinatorialHeegaardFloer's Lane K also consumes Layer 4's polynomials; nothing of
   CombinatorialHeegaardFloer is consumed here as a supplier. Its §3.10 verifies for `2τ` the
   hypotheses of 6.6's Milnor theorem, giving the Milnor conjecture that 4.8.3 consumes as stated,

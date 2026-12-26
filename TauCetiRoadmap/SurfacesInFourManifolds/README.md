@@ -52,20 +52,19 @@ isotopies relative to the boundary, and pairs (four-manifold, surface) glued alo
   link cobordism.
 
 Within Tau Ceti this roadmap sits between the general manifold theory and the four-dimensional
-theories built on surfaces. GeometricTopology supplies collars, gluing along the boundary,
-tubular neighbourhoods of boundaryless submanifolds, isotopy extension, framings of knots and
-linking numbers, and the link cobordisms and slice genus of its knot-concordance layer.
-KhovanovHomology owns the collared link cobordisms of `S³ × [0, 1]` with their composition and
-the movie presentation theorem; this roadmap identifies KhovanovHomology's carrier with the neat
-surfaces of `S³ × [0, 1]` and does not rebuild movies. The KnottedSurfaceMovies roadmap is a
-consumer: its Morse movie theorem in `M × [0, 1]` is built on the neat embeddings, isotopy
-extension and dimension-free Morse position of this roadmap. CharacteristicClasses supplies Euler
-classes, the embedding Gysin map, the self-intersection formula and the embedded representatives
-of classes in codimension two. FourManifolds owns immersed surfaces,
-their intersection invariants and the intersection form of closed four-manifolds; this roadmap
-owns the embedded case. The SkeinLasagnaModules roadmap and the
-FourDimensionalTorusSurgery roadmap consume the surfaces with link boundary, the
-isotopy relation and the product framings of tori built here.
+theories built on surfaces. GeometricTopology supplies collars, gluing along the boundary, tubular
+neighbourhoods of boundaryless submanifolds, isotopy extension, framings of knots and linking
+numbers, and the link cobordisms and slice genus of its knot-concordance layer. LinkDiagrams owns
+the collared link cobordisms of `S³ × [0, 1]` with their composition, and KhovanovHomology the movie
+presentation theorem; this roadmap identifies LinkDiagrams' carrier with the neat surfaces of `S³ ×
+[0, 1]` and does not rebuild movies. The KnottedSurfaceMovies roadmap is a consumer: its Morse movie
+theorem in `M × [0, 1]` is built on the neat embeddings, isotopy extension and dimension-free Morse
+position of this roadmap. CharacteristicClasses supplies Euler classes, the embedding Gysin map, the
+self-intersection formula and the embedded representatives of classes in codimension two.
+FourManifolds owns immersed surfaces, their intersection invariants and the intersection form of
+closed four-manifolds; this roadmap owns the embedded case. The SkeinLasagnaModules roadmap and the
+FourDimensionalTorusSurgery roadmap consume the surfaces with link boundary, the isotopy relation
+and the product framings of tori built here.
 
 Layer 1 sets up neat embeddings and their collars, including the smooth structures on
 `Y × [0, 1]` used as ambient manifolds. Layer 2 builds normal bundles and neat tubes in all
@@ -76,7 +75,7 @@ framings. Layer 5 treats isotopy relative to the boundary and isotopy extension 
 dimensions. Layer 6 treats surfaces bounded by links, link cobordisms and surfaces in the
 four-ball, and gluing and cutting of pairs in all dimensions. Layer 7 puts neat submanifolds of
 products in Morse position for the height, in all dimensions, and connects surfaces to the
-movies of KhovanovHomology.
+movies of LinkDiagrams and KhovanovHomology.
 
 ## How to read the build
 
@@ -126,7 +125,7 @@ with its examples and dependencies.
    which is `(−1)ⁿ` times the product orientation with `Y` first. With this convention
    `∂(Y × [a, b]) = −(Y × {a}) ⊔ (Y × {b})` in every dimension, the shell `{r ≤ ‖x‖ ≤ 1}` of
    `D⁴` with `t = ‖x‖` carries the orientation of `D⁴`, and a product cylinder `L × [0, 1]` of an
-   oriented link is bounded by `−L ⊔ L`. This agrees with KhovanovHomology's slice convention
+   oriented link is bounded by `−L ⊔ L`. This agrees with LinkDiagrams' slice convention
    (`dt` first).
 6. **Normal orientations.** For an oriented surface `Σ` in an oriented four-manifold `W` the
    normal plane `N_x` at `f(x)` is oriented so that an oriented basis of `T_xΣ` followed by a
@@ -149,7 +148,7 @@ with its examples and dependencies.
 10. **Boundary of a surface bounded by a link.** A neat oriented surface `Σ` in oriented `W` is
     *bounded by* the oriented link `L ⊂ ∂W` when its boundary, oriented outward normal first,
     is `L`. For `W = Y × [0, 1]` and `Σ` a link cobordism from `L₀` to `L₁` this reads
-    `∂Σ = −L₀ ⊔ L₁`, KhovanovHomology's convention. GeometricTopology 6.5 uses
+    `∂Σ = −L₀ ⊔ L₁`, LinkDiagrams' convention. GeometricTopology 6.5 uses
     `∂Σ = L₀ ⊔ −L₁`, which is the same surface with its orientation reversed; Layer 6.2
     states the comparison.
 11. **Euler characteristic.** The Euler characteristic of a compact manifold is
@@ -349,9 +348,9 @@ and `c_S` of `S` (GeometricTopology 1.1) and `0 < ε ≤ 1` with
   isotopies of collared neat embeddings that are constant on the collars extend to isotopies of
   the `f̂` constant on the ends. Layer 2 builds tubes through this construction.
 
-KhovanovHomology 7.2 owns collar straightening and cylindrical ends for product-collared
+LinkDiagrams §3.2 owns collar straightening and cylindrical ends for product-collared
 surfaces in `ℝ³ × [0, 1]`; the statements here are their generalization to an arbitrary ambient
-`W` and arbitrary collars, and in that slab they are applied through KhovanovHomology 7.2 rather
+`W` and arbitrary collars, and in that slab they are applied through LinkDiagrams §3.2 rather
 than proved again.
 
 **Checks.**
@@ -1008,20 +1007,20 @@ CharacteristicClasses C2.4a (the closed case); TangentialBordism 2.1.
 ### 6.2 Link cobordisms and surfaces in the four-ball
 
 No new carrier is introduced for link cobordisms: they are surfaces bounded by links in
-`W = S³ × [0, 1]` (Layer 1.1), and their category structure is KhovanovHomology 7.1's. Prove
+`W = S³ × [0, 1]` (Layer 1.1), and their category structure is LinkDiagrams §3.1's. Prove
 the comparisons:
 
-- **KhovanovHomology.** A surface in `S³ × [0, 1]` bounded by `−L₀ ⊔ L₁`, collared for the
-  product collar, is a link cobordism from `L₀` to `L₁` in the sense of KhovanovHomology 7.1,
-  and conversely; equivalence rel boundary (5.1) with collars fixed is KhovanovHomology 7.1's
-  boundary-fixed equivalence; KhovanovHomology's composition is the gluing of 6.3 followed by
+- **LinkDiagrams.** A surface in `S³ × [0, 1]` bounded by `−L₀ ⊔ L₁`, collared for the
+  product collar, is a link cobordism from `L₀` to `L₁` in the sense of LinkDiagrams §3.1,
+  and conversely; equivalence rel boundary (5.1) with collars fixed is LinkDiagrams §3.1's
+  boundary-fixed equivalence; LinkDiagrams' composition is the gluing of 6.3 followed by
   Layer 1.1's stacking diffeomorphism `S³ × [0, 2] ≅ S³ × [0, 1]`.
 - **GeometricTopology.** The same surfaces with orientation reversed are GeometricTopology
   6.5's link cobordisms (`∂Σ = L₀ ⊔ −L₁`), and GeometricTopology 6.5's concordances of links
   are those whose components are annuli each meeting both ends.
 - **Tau Ceti knot cobordisms.** For knots, a connected surface bounded by `−K₀ ⊔ K₁` extends
   along its product collars to a `TauCeti.KnotCobordism K₀ K₁` with the same genus
-  (`TauCeti.KnotCobordism.genus`), the comparison KhovanovHomology 7.1 states for its carrier.
+  (`TauCeti.KnotCobordism.genus`), the comparison LinkDiagrams §3.1 states for its carrier.
 - **Slice surfaces.** A compact connected orientable surface in `D⁴` bounded by a knot `K` is a
   `TauCeti.SmoothSliceSurface K` of the same genus (its fields are the two conditions of 1.2), and a disc bounded
   by `K` gives `TauCeti.IsSmoothlySlice K`. Conversely, every `TauCeti.SmoothSliceSurface K` is
@@ -1031,19 +1030,19 @@ the comparisons:
 - **Capping.** Gluing `D⁴` and `S³ × [0, 1]` along `S³ = S³ × {0}` (with orientations matched)
   is `D⁴` again (Layer 1.1, shell), so a surface in `D⁴` bounded by `L₀` and a link cobordism
   from `L₀` to `L₁` compose to a surface in `D⁴` bounded by `L₁`, compatibly with equivalence
-  rel boundary; this is an action of KhovanovHomology's cobordism category on
+  rel boundary; this is an action of LinkDiagrams' cobordism category on
   `L ↦ Surf(D⁴; L)`. Gluing two copies of `D⁴` along `S³` by the identity, one reversed, gives
   `S⁴` with a closed surface.
 
 **Checks.**
-- *Identity.* The product cylinder `L × [0, 1]` is bounded by `−L ⊔ L` and is KhovanovHomology's
+- *Identity.* The product cylinder `L × [0, 1]` is bounded by `−L ⊔ L` and is LinkDiagrams'
   identity; in GeometricTopology's convention it is `−(L × [0, 1])` that is a cobordism from
   `L` to itself, by the statement that the conventions differ by reversal.
 - *Slice genus.* The pushed-in Seifert surface of the trefoil is a connected genus-one surface
   in `D⁴` bounded by it, and there is no disc (GeometricTopology 6.1), so
   `TauCeti.sliceGenus` of the trefoil is `1`.
 
-*Needs:* §6.1, Layers 1–5; KhovanovHomology 7.1; GeometricTopology 6.1, 6.5; Tau Ceti
+*Needs:* §6.1, Layers 1–5; LinkDiagrams §3.1; GeometricTopology 6.1, 6.5; Tau Ceti
 `TauCeti.KnotCobordism`, `TauCeti.KnotCobordism.genus`, `TauCeti.SmoothSliceSurface`,
 `TauCeti.IsSmoothlySlice`, `TauCeti.sliceGenus`.
 
@@ -1147,7 +1146,7 @@ sphere in `S⁴` as the double of the flat disc; the shell decomposition of `D�
 
 ### Dependencies
 
-Layers 1–5; KhovanovHomology 7.1; GeometricTopology 1.2, 1.3, 6.1, 6.5; TangentialBordism 2.1;
+Layers 1–5; LinkDiagrams §3.1; GeometricTopology 1.2, 1.3, 6.1, 6.5; TangentialBordism 2.1;
 AlgebraicTopology 6.3; DifferentialGeometry 5.1, 5.5b; Tau Ceti's link, knot cobordism and slice carriers.
 
 ## Layer 7: height functions and movies
@@ -1218,19 +1217,19 @@ regular bands, elementary handle step).
 
 ### 7.3 Movies
 
-Movie presentations of link cobordisms are KhovanovHomology's: the movies of plane diagrams and
-local events (KhovanovHomology 7.4), the movie presentation theorem with the Carter–Saito
-movie moves (7.5), and the movie Euler count (7.6), all in `ℝ³ × [0, 1]` through the affine
-chart of KhovanovHomology 7.3. This roadmap does not rebuild them and adds only the
-identification. For links `L₀`, `L₁` avoiding the point at infinity, every surface in
-`S³ × [0, 1]` bounded by `−L₀ ⊔ L₁` is isotopic rel boundary to one avoiding the infinity
-cylinder (an arc meets a generic surface in no point, `1 + 2 < 4`; TangentialBordism 2.1),
-hence through 6.2 is a link cobordism of KhovanovHomology 7.3's affine chart, which
-KhovanovHomology 7.5 presents by a movie; the movie Euler count of KhovanovHomology 7.6 is
-then the Morse count of 7.1, both being `χ(Σ)`. Link cobordisms between knots, their genus and
-the signature bounds are GeometricTopology 6.5's.
+Movie presentations of link cobordisms are built elsewhere: the movies of plane diagrams and local
+events (LinkDiagrams §3.4), the movie presentation theorem with the Carter–Saito movie moves
+(KhovanovHomology 7.5), and the movie Euler count (KhovanovHomology 7.6), all in `ℝ³ × [0, 1]`
+through the affine chart of LinkDiagrams §3.3. This roadmap does not rebuild them and adds only the
+identification. For links `L₀`, `L₁` avoiding the point at infinity, every surface in `S³ × [0, 1]`
+bounded by `−L₀ ⊔ L₁` is isotopic rel boundary to one avoiding the infinity cylinder (an arc meets a
+generic surface in no point, `1 + 2 < 4`; TangentialBordism 2.1), hence through 6.2 is a link
+cobordism of LinkDiagrams §3.3's affine chart, which KhovanovHomology 7.5 presents by a movie; the
+movie Euler count of KhovanovHomology 7.6 is then the Morse count of 7.1, both being `χ(Σ)`. Link
+cobordisms between knots, their genus and the signature bounds are GeometricTopology 6.5's.
 
-*Needs:* §§6.2, 7.1; KhovanovHomology 7.3–7.6; GeometricTopology 6.5; TangentialBordism 2.1.
+*Needs:* §§6.2, 7.1; LinkDiagrams §§3.3–3.4; KhovanovHomology 7.5–7.6; GeometricTopology 6.5;
+TangentialBordism 2.1.
 
 ### Examples
 
@@ -1239,7 +1238,8 @@ trefoil as a birth, two saddles and the trefoil levels.
 
 ### Dependencies
 
-Layers 1, 5–6; GeometricTopology 1.3.1 and 6.5; KhovanovHomology 7.3–7.6; TangentialBordism 2.1.
+Layers 1, 5–6; GeometricTopology 1.3.1 and 6.5; LinkDiagrams §§3.3–3.4; KhovanovHomology 7.5–7.6;
+TangentialBordism 2.1.
 
 ## Downstream consumers
 
@@ -1259,8 +1259,9 @@ Layers 1, 5–6; GeometricTopology 1.3.1 and 6.5; KhovanovHomology 7.3–7.6; Ta
   dimension-free Morse position of 7.1, for its Morse movie theorem in `M × [0, 1]`, whose case
   `M = S³` describes the surfaces of 7.1's corollary event by event.
 
-KhovanovHomology Layer 7 and GeometricTopology 6.1 and 6.5 are suppliers, not consumers: 6.2
-proves the comparisons of their link cobordisms and slice surfaces with the neat surfaces here.
+LinkDiagrams Layer 3, KhovanovHomology Layer 7 and GeometricTopology 6.1 and 6.5 are suppliers, not
+consumers: 6.2 proves the comparisons of their link cobordisms and slice surfaces with the neat
+surfaces here.
 
 ## Scope and ownership
 
@@ -1288,8 +1289,9 @@ Not owned here, with owners:
   surfaces, link cobordisms between knots, concordance, the slice genus and the signature
   bounds, neat local flatness: GeometricTopology (Layers 1, 2.1, 3.3, 4.1, 4.3, 6.1, 6.5).
 - The collared link-cobordism category of `S³ × [0, 1]` and `ℝ³ × [0, 1]`, its composition and
-  boundary-fixed equivalence, collar straightening and cylindrical ends in `ℝ³ × [0, 1]`, movies of diagrams, the movie presentation theorem and movie
-  moves, the movie Euler count and the Khovanov maps of cobordisms: KhovanovHomology (Layer 7).
+  boundary-fixed equivalence, collar straightening and cylindrical ends in `ℝ³ × [0, 1]`, and
+  movies of diagrams: LinkDiagrams (Layer 3). The movie presentation theorem and movie moves, the
+  movie Euler count and the Khovanov maps of cobordisms: KhovanovHomology (Layer 7).
 - Immersed discs and spheres, their double points, the invariants `λ` and `μ`, Whitney moves,
   gropes and Casson handles, locally flat surfaces and the intersection form of closed
   topological four-manifolds: FourManifolds (Conventions, Layer 3).
@@ -1374,12 +1376,16 @@ elementary handle step), 1.5 (uniqueness of tubes by a diffeotopy, sphere and di
 (framings of knots in `S³`, Seifert framing, linking numbers), 4.3 (Seifert surfaces), 6.1
 (slice genus), 6.5 (link cobordisms and the slice genus inequalities).
 
+### From TauCetiRoadmap.LinkDiagrams
+
+Layer 3: the collared link-cobordism carrier with its boundary-fixed equivalence, composition
+and comparison with `TauCeti.KnotCobordism` (§3.1), collar straightening and the cylindrical-end
+and ambient-extension constructions in `ℝ³ × ℝ` (§3.2), the affine chart and infinity cylinder
+(§3.3) and movies (§3.4).
+
 ### From TauCetiRoadmap.KhovanovHomology
 
-Layer 7: the collared link-cobordism carrier with its boundary-fixed equivalence, composition
-and comparison with `TauCeti.KnotCobordism` (7.1), collar straightening and the cylindrical-end
-and ambient-extension constructions in `ℝ³ × ℝ` (7.2), the affine chart and infinity cylinder (7.3), movies (7.4),
-the movie presentation theorem (7.5) and the movie Euler count (7.6).
+Layer 7: the movie presentation theorem (7.5) and the movie Euler count (7.6).
 
 ### From TauCetiRoadmap.FourManifolds
 
