@@ -9128,6 +9128,8 @@ quasi-projective, `Z ⊂ P^N` is a finite subscheme with `U = Y − (Z ∩ Y)` s
 `T ⊆ H⁰(Z, O_Z)`, then the set of forms `f` with `H_f ∩ U` smooth of dimension `m − 1` and `f|_Z ∈ T` has
 `μ = (#T/#H⁰(Z, O_Z))·ζ_U(m + 1)⁻¹`, where `H_f` is the hypersurface `f = 0` and `f|_Z` restricts to each
 component of `Z` the quotient of `f` by the `d`-th power of the first coordinate not vanishing there.
+The empty scheme counts as smooth of every dimension, `−1` included, so for `m = 0` the condition is
+`H_f ∩ U = ∅`.
 Prove *pointed_bertini_finite* (p′): if `k` is finite, then for every sufficiently large `n` some section
 of `L^n` vanishing at `x` has zero scheme smooth over `k` of pure dimension `dim X − 1`.
 
@@ -9144,13 +9146,22 @@ at `x` times a section of `L^(n−1)` not vanishing at `x`); `k` being infinite,
 rational point, and its zero scheme, a Cartier divisor on the integral `X`, has pure dimension
 `dim X − 1`. Route of (q): Poonen's closed-point sieve: the conditions at the points of degree below `r` are finitely many Taylor conditions,
 of density the product of the local densities (Poonen 2004, Lemma 2.2, p. 4), and the points of medium and of
-high degree contribute densities tending to `0` (Poonen 2004, Lemmas 2.4 and 2.6, pp. 5–6). Route of (p′): embed
+high degree contribute densities tending to `0` (Poonen 2004, Lemmas 2.4 and 2.6, pp. 5–6). The low-degree
+step uses that `S_d → H⁰(Y′, O_(Y′)(d))` is onto for a finite subscheme `Y′ ⊂ P^N` and `d ≫ 0`: its cokernel
+lies in `H¹(P^N, I_(Y′)(d))`, which vanishes for `d ≫ 0` (`ample_serre_vanishing` of §2.6 for the coherent
+ideal sheaf `I_(Y′)` and `O(1)`). The medium-degree step, and the convergence of the product `ζ_U(m + 1)⁻¹`
+that the statement needs, use a bound `#U(𝔽_(q^e)) ≤ c·q^(e·m)` for some constant `c` and every `e ≥ 1`,
+which bounds the number of closed points of degree `e` as well: cover `U` by finitely many nonempty affine
+opens `Spec A`; Noether normalization gives an injective finite `𝔽_q[T₁, …, T_s] → A` with
+`s = dim A ≤ m`, and if `r` elements generate `A` as a module, at most `r` of its `𝔽_(q^e)`-points lie over
+each of the `q^(e·s)` such points of `𝔸^s`. Route of (p′): embed
 `X` in `P^N` by `L` and apply (q) with `Y = X`, `Z` the first-order neighbourhood of `x` in `P^N` and `T`
 the jets that vanish at `x` with differential nonzero on the tangent space of `X` at `x`, a nonempty set
 as `dim X ≥ 1`; the density is positive, so such forms exist in every sufficiently large degree, and their
 zero schemes on `X` are smooth off `x` and smooth of dimension `dim X − 1` at `x`.
 
-*Needs:* §4.13.
+*Needs:* §2.6, §4.13; Mathlib `exists_finite_inj_algHom_of_fg`; Tau Ceti
+`TauCeti.ringKrullDim_eq_of_injective_of_isIntegral_mvPolynomial`.
 
 **Checks.**
 - For `X = P¹` and `n = 2`, `V` is the space of forms of degree `2` vanishing at `x`, of dimension `2`,
