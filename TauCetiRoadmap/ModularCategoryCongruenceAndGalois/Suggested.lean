@@ -34,6 +34,12 @@ of the representative b and the comparison in the finite quotient.
 The generic normal-congruence level comparison is supplied by the pinned
 Wohlfahrt and StrictLevel theorems; it is not a new target here.
 
+The README's Layer 6 (conjugate modular data, the dimension signature and
+the central charge of a Galois conjugate) is not stated here: its statements
+are about the conjugate category of PivotalSpherical §12.1, which neither the
+pinned Mathlib nor the pinned Tau Ceti provides, and this file does not import
+another roadmap's module.
+
 -/
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory TauCeti
