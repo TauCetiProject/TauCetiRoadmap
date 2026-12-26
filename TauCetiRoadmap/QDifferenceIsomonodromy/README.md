@@ -1,46 +1,50 @@
 # Roadmap: q-difference equations and isomonodromic deformations
 
-**Summary.** For a fixed complex `q` with `0 < |q| < 1`, this roadmap develops rational
-`q`-connections of arbitrary finite rank, their local analytic classification, and deformations
-that preserve their connection data. The algebra uses the
-shared category of linearized modules and compares it with invertible semilinear operators for an
-automorphic shift. On the projective line a
-rational `q`-connection is a vector bundle `E` with a rational isomorphism
-`A: E ⇢ σ_q^*E`, where `σ_q(z) = qz`. Choosing a rational frame gives the system
-`Y(qz) = A(z)Y(z)`.
+**Summary.** Fix `q ∈ ℂ` with `0 < |q| < 1`. What data determine a system
+`Y(qz) = A(z)Y(z)` up to rational gauge, and how do we transport the system when those data
+are preserved? A rational `q`-connection on the projective line is a vector bundle `E` with a
+rational isomorphism `E ⇢ σ_q^*E`, where `σ_q(z) = qz`. A rational frame gives the matrix `A`.
+The classification concerns the generic fibre and all horizontal maps, in arbitrary finite rank.
 
-The local classification includes resonance, nonsemisimple regular singular factors, and arbitrary
-rational slopes. It constructs the slope filtration and formal decomposition, then classifies
-analytic modules with a marked formal type by torsors for the `q`-Stokes sheaf on the elliptic curve
-`E_q = ℂˣ/q^ℤ`. The marked coefficient functor is represented by an affine
-space, and a quotient stack describes the same coefficient families with locally specified graded
-type. A second description of local analytic modules uses holomorphic bundles on `E_q` with a
-specified rational anti-Harder–Narasimhan filtration.
+The Riemann–Hilbert correspondence has two forms. In both, an ascending filtration on a
+holomorphic bundle on `E_q = ℂˣ/q^ℤ` is a finite flag of subbundles with semistable nonzero
+quotients of strictly increasing slope. Each endpoint contributes one such flag.
 
-The global comparison is an equivalence of categories over `ℂ`. Its data are the local
-analytic modules at `0` and `∞` and a meromorphic isomorphism between their associated elliptic
-bundles. It is constructed by extending local maps, factoring a meromorphic transition matrix, and
-gluing objects and morphisms. In the regular singular case it gives the classification by local
-constant systems and the Birkhoff connection matrix. Relative connections on schemes and complex
-analytic spaces with an automorphism use finite locally free sheaves and divisors that control the
-support of poles. The relative
-targets include endpoint localization and completed base change, as well as specific analytic family
-theorems under stated bounds.
+- When both `A` and `A⁻¹` have Laurent polynomial entries, the category of Laurent difference
+  modules is equivalent to that of **one bundle with two ascending filtrations**.
+- Over `ℂ(z)` the category is equivalent to that of **two filtered bundles with a meromorphic
+  identification** of their underlying bundles. Extension of scalars from Laurent polynomials
+  is fully faithful. Its image up to isomorphism consists exactly of the identifications that
+  extend to holomorphic bundle isomorphisms.
 
-The global equivalence lifts coherent isomorphisms of connection data along a time groupoid to
-rational horizontal gauges. For several time directions, these gauges satisfy both the `q`-Lax
-equations and the square identities. For polynomial systems with separated spectral groups, factor
-reordering gives commuting discrete Schlesinger transformations in every rank and degree, on a
-nonempty Zariski-open set for each prescribed finite range of times.
+At either endpoint the filtered bundle determines the local analytic module. This includes
+rational slopes, resonance and nonsemisimple regular singular factors. Fixing a graded
+identification gives a classification by torsors for the `q`-Stokes sheaf. The marked coefficient
+functor is represented by affine space and the quotient stack describes families with locally
+specified graded type. In the regular singular case the global data have a presentation by
+constant systems and a Birkhoff connection matrix.
+
+Coherent isomorphisms of connection data along a time groupoid lift uniquely to horizontal
+gauges. For several time directions these satisfy the `q`-Lax equations and the square identities.
+For polynomial systems with separated spectral groups, reordering factors gives commuting
+discrete Schlesinger transformations on a nonempty Zariski-open set for each finite time range.
+Relative connections on schemes and complex analytic spaces use divisors to control poles.
+The family results specify the hypotheses for endpoint localization, completion and analytic
+dependence.
+
+PhiGammaModulesAndIwasawaCohomology supplies linearized modules and their two-term complex.
+HabiroCohomologyFoundations supplies Laurent modules on the one-dimensional torus.
+ComplexKahlerGeometry gives the bundle cohomology used to compare extensions, and
+ComplexComparisonPartII gives the algebraization used to glue the endpoint systems.
 
 ## How to read the build
 
-Layers 0 and 1 build the algebra and the geometry of bundle models, relative objects, and local
-lattices. Layer 2 constructs the elliptic curve and regular singular solutions. Layers 3 and 4 give
-the formal and analytic local classifications. Layer 5 reconstructs rational systems and all their
-horizontal maps from connection data. Layer 6 treats time transport and analytic families. Layer 7
-starts with algebraic matrix refactorization and uses Layers 5 and 6 to interpret its gauges as
-connection-preserving transport. Each *Needs* line gives the suppliers for the corresponding target.
+Layers 0 and 1 construct difference modules, bundle models and modifications. Layer 2 builds the
+elliptic quotient and regular singular solutions. Layer 3 develops slopes, pure objects and the
+extension criterion for filtered categories. From these inputs Layer 4 constructs Stokes data and
+Layer 5 proves the local and global correspondences and compares the two local descriptions.
+Layer 6 lifts time transport and treats analytic families. Layer 7 constructs polynomial
+transformations and identifies their connection data.
 
 ## Conventions
 
@@ -101,6 +105,8 @@ Tau Ceti's `EquivariantModuleCat` for this action. The action on M is `j ↦ Φ_
 and the inverse uses the positive generator in the formula for L. Both functors
 preserve the underlying modules and maps, with identity comparisons there.
 Restrict the equivalence to finite projectives.
+
+*In Tau Ceti:* `TauCeti.FrobeniusModuleCat.frobeniusEquiv`.
 
 *Needs:* [PhiGammaModulesAndIwasawaCohomology §0.1][pg-linear], Tau Ceti `FrobeniusModuleCat` and
 `EquivariantModuleCat`; Mathlib's semilinear
@@ -197,6 +203,9 @@ involutive exact symmetric monoidal equivalence and its compatibility with scala
 `r`-shift, reversal sends `cz^m` to `c⁻¹r^mz^(−m)` and transports the singular support by
 multiplication by `r`.
 
+*In Tau Ceti:* `TauCeti.MatrixDifferenceSystem.finiteDimensionalEquivalence`,
+`TauCeti.FrobeniusModuleCat.systemMatrix_reverse`, `TauCeti.FrobeniusModuleCat.extendScalarsCompReverseIso`.
+
 *Needs:* §§0.1–0.2, bases, matrices, and determinants.
 
 ### 0.4 Rational, analytic, and formal coefficient fields
@@ -235,8 +244,35 @@ for infinite-order `q` and rank `n > 0`. The vectors `e,Φ e,…,Φ^(n − 1)e` 
 presentation `D/DP`, with `P` monic of degree `n` and with nonzero constant coefficient. Give the
 companion matrix construction and its inverse on cyclic presentations. [RSZ13, Lemma 2.1.1][RSZ13].
 
+*In Tau Ceti:* `TauCeti.FrobeniusModuleCat.skewLaurentEquivalence`, `TauCeti.FrobeniusModuleCat.exists_cyclicVector`.
+
 *Needs:* §§0.1–0.4; Tau Ceti `EquivariantModuleCat.equivalenceModuleSkewMonoidAlgebra`;
 Mathlib's skew monoid algebra product, coefficient inclusion and lifting API.
+
+### 0.6 Holomorphic and meromorphic coefficient rings
+
+Set `R = ℂ[z,z⁻¹]`, `O = 𝒪(ℂˣ)`, `M = ℳ(ℂˣ)`. For `e = 0,∞`, let `M_e` be the
+meromorphic functions on `ℂˣ ∪ {e}`, viewed in `M`, and put `O_e = O ∩ M_e`. Write
+`K_e` for the field of meromorphic germs at `e`. Thus `O_e` allows a pole at `e`.
+Construct the inclusions, the germ embeddings `O_e → M_e → K_e` and their commuting squares for
+the original shift. Inversion exchanges the endpoints and conjugates the shift to its inverse.
+Prove `M₀ ∩ M_∞ = ℂ(z)` by subtracting all principal parts, including the
+polynomial part at infinity, and applying Liouville to the remainder. Deduce `O₀ ∩ O_∞ = R`
+by excluding poles on `ℂˣ`. Give the entrywise versions for rectangular matrices and the versions
+for units by applying them also to inverses. Use equality of meromorphic germs at every
+point, independent of the value assigned to a representative at a pole.
+[BvP, §§2.1 and 5.1][BvP]
+
+Over `R`, prove the finite projective category of §0.2a is abelian. The torsion in a
+cokernel has finite shift-invariant support in `ℂˣ`, hence vanishes. Use the Laurent PID
+property to obtain finite free kernels and cokernels. The functor to `ℂ(z)` preserves
+exact sequences and detects zero objects. [BvP, Lemma 2.3 and Remark 2.4][BvP]
+
+*Needs:* §§0.1, 0.2a and 0.3–0.4; ComplexKahlerGeometry §§3.1–3.3;
+Mathlib meromorphic functions, Liouville's theorem and finite modules over a PID.
+
+**Check.** `z⁻¹` is a unit of `O₀`. For `a ∈ ℂˣ`, `z − a` belongs to both endpoint rings
+but is a unit of neither.
 
 ### Examples
 
@@ -262,7 +298,7 @@ category to difference modules over `k(X)`, via `Φ = A⁻¹σ_X`. Construct the
 from rational bases and trivial bundles, and give the comparisons for tensor, dual, determinant, and
 pullback. Specialize to `(ℙ¹_ℂ,z ↦ qz)`. [K16, Definition 1.5][K16].
 
-*Needs:* Layer 0, AlgebraicVectorBundles §§1.1–1.2 and 3.1–3.2, and AlgebraicCurves §§1.1–1.2 and
+*Needs:* §§0.1–0.5; AlgebraicVectorBundles §§1.1–1.2 and 3.1–3.2, and AlgebraicCurves §§1.1–1.2 and
 Layer 12.
 
 ### 1.2 Bundle models and local lattices
@@ -521,7 +557,7 @@ Use the finitely many remaining inverses and a convergent majorant to prove conv
 invertibility. Give uniqueness with that normalization, and the regular singular subcategory's closure under direct sums, tensor, dual,
 subobjects, and quotients. [S00, §§1.1.1, 1.1.3–1.1.4, 1.3][S00], [S03, §§1.2 and 2.1][S03].
 
-*Needs:* Layer 0, §2.3, and convergent Laurent expansions and finite-dimensional estimates.
+*Needs:* §§0.1–0.5 and 2.3, and convergent Laurent expansions and finite-dimensional estimates.
 
 ### 2.5 The regular singular category and resonant morphisms
 
@@ -585,8 +621,7 @@ scalar extension is fully faithful and every pure formal module has an analytic 
 singularity exactly in the all-zero slope case. [RSZ13, §§2.2.2–2.3, Theorem 2.2.4][RSZ13],
 [VPR07, §§1.3–1.4, Proposition 1.3 and Corollaries 1.5–1.6][VPR07].
 
-*Needs:* §3.1, Layer 0's subobjects and scalar changes, and Layer 2's regular singular
-classification.
+*Needs:* §§0.1–0.2 and 3.1; Layer 2.
 
 ### 3.3 Pure normal forms
 
@@ -600,7 +635,7 @@ classification, its uniqueness up to permutation and isomorphism, the Hom calcul
 tensor and dual comparisons. The rank and degree of the indecomposable are `rm` and `am`.
 [RSZ13, §2.2.2][RSZ13], [VPR07, Proposition 1.3 and Corollaries 1.5–1.7][VPR07].
 
-*Needs:* §§3.1–3.2, Layer 2's constant classification and Layer 0's restriction of scalars.
+*Needs:* §§0.2, 2.3–2.5 and 3.1–3.2.
 
 ### 3.4 Ramification and finite descent
 
@@ -655,6 +690,15 @@ dim_ℂ Ext¹(Pⱼ,Pᵢ) = rᵢ rⱼ(μⱼ − μᵢ).
 ```
 
 The reverse extensions split by the slope filtration.
+
+Prove that the abelian category of finite-dimensional local modules has global dimension at
+most one. For a two-extension write its class as the splice of an extension of `U` by `M`
+and `0 → U → V → N → 0`. Lift the first class to an extension of `V` by `M` in all
+`D`-modules by the resolution above. Its middle term is finite-dimensional, so the lift and
+the splitting of the Yoneda product work in the finite-dimensional category. Deduce higher
+vanishing by splicing. Compare Yoneda products with composition in derived Ext by factoring higher
+classes into short exact sequence classes. Include pullback and pushout.
+[BvP, Lemma 2.6 and proof of Theorem 4.9][BvP],
 [RSZ13, Proposition 2.1.3, Theorem 3.1.1, §§3.1–3.2 and Appendix A.7][RSZ13].
 
 *Needs:* [PhiGammaModulesAndIwasawaCohomology §0.2][pg-complex] for the complex over fixed
@@ -726,6 +770,56 @@ rational slopes by equivariant descent. [VPR07, Theorems 2.3 and 2.5][VPR07], [M
 
 *Needs:* §§2.1–2.5 and 3.1–3.7, ArtinAlgebras §§0.1–0.4 and 0.6, SemisimpleAlgebras Layers 0–2,
 ComplexKahlerGeometry §§2.3, 2.5, 4.1, 5.10 and 7.8, and finite descent along the isogeny.
+
+### 3.9 Pure subcategories and ascending filtrations
+
+In an abelian category `A` take full replete subcategories `A_μ` indexed by `μ ∈ ℚ`.
+Each contains zero and is closed under kernels and cokernels of maps between its objects and
+under extensions. Require `Hom(A_ν,A_μ) = 0` for `ν > μ`. Call this a purity structure.
+Use subobjects to define `A⁺`. An object is an increasing family `F_(≤ μ) X` with finitely
+many jumps, zero below the first and equal to `X` from the last onward, constant from each
+jump up to but excluding the next. The empty flag is on zero. At each jump the quotient
+by the preceding step belongs to `A_μ`. Maps preserve every step.
+
+Prove strictness, `f(F_(≤ μ) X) = im(f) ∩ F_(≤ μ) Y`, by induction on the joint list
+of jumps, using vanishing of maps from higher to lower factors. Construct kernels and
+cokernels stepwise and prove that `A⁺` is abelian. The forgetful, step and graded functors
+to `A` are exact, and forgetting is faithful. Give the induced exact functor for an exact
+functor carrying each pure subcategory into its namesake.
+[BvP, Definition 3.1, Lemmas 3.2–3.3][BvP]
+
+*Needs:* Mathlib subobjects, abelian categories, short exact sequences and exact functors.
+
+### 3.10 Extensions of objects with one jump
+
+Write `S⁺` for `S ∈ A_μ` placed at slope `μ`, with the empty flag for zero. Identify the simple objects of `A⁺` with
+the one-jump objects simple in their pure subcategory. For `S ∈ A_μ`, `T ∈ A_ν` and
+`p = 0,1`, prove that forgetting identifies `Ext^p(S⁺,T⁺)` with `Ext^p_A(S,T)` if
+`μ ≥ ν`. For `μ < ν` the filtered group vanishes. In this last case taking the step at
+`μ` provides a section of any extension of `S⁺` by `T⁺`. Check naturality under the exact
+functors of §3.9 and compatibility with Baer sum. [BvP, §3.2, Lemma 3.4][BvP]
+
+*Needs:* §3.9; Mathlib derived Ext, its long exact sequences and short exact sequence classes.
+
+### 3.11 An equivalence criterion for ascending filtrations
+
+Let `G : C → D` be an exact functor between abelian categories in which every object
+has finite length, equivalently is both Artinian and Noetherian. Assume that `C` has
+global dimension at most one, every simple of `D` is in the essential image, and `G`
+induces bijections on Hom and first Ext between all pairs of simples of `C`. Prove that `G`
+is an equivalence. Extend the bijections by induction on lengths in both arguments and lift
+successive extensions in `D`. Use the vanishing of second Ext in the source to obtain
+surjectivity on first Ext at the induction step. [BvP, Lemma 3.6][BvP]
+
+Apply this to an exact `F : A → B` respecting purity structures. Suppose both filtered
+categories have finite length and `A⁺` has global dimension at most one. Require equivalences
+`A_μ ≃ B_μ` induced by `F` for every slope, and require the map induced by `F` on
+`Ext¹_A(S,T) → Ext¹_B(FS,FT)` to be bijective whenever `S,T` are pure with the slope of
+`S` strictly greater than that of `T`. Prove `F⁺ : A⁺ ≌ B⁺`. For equal slopes compute
+extensions inside the extension-closed pure categories. [BvP, Theorem 3.5][BvP]
+
+*Needs:* §§3.9–3.10; Mathlib simple objects, Artinian and Noetherian objects, exact functors,
+derived Ext and its long exact sequences.
 
 ### Examples
 
@@ -878,9 +972,9 @@ using the finite central filtration and its additive quotients.
 Prove naturality of the classification under graded isomorphisms `h: M₀ → N₀`, using `g ↦ hg`
 and conjugation of the Stokes sheaf. Over `ℂ`, forgetting the marking gives the action
 groupoid of `Aut(M₀)` on `F(M₀)(ℂ)`, with automorphism groups given by the
-stabilizers. For integral-slope modules, descend their Laurent normal forms with the increasing
-slope filtration. Prove the exact, fully faithful tensor comparison with filtered holomorphic
-bundles using all filtration-preserving maps. [S09, §2.3.2, Theorem 2.4 and Lemma 2.5][S09].
+stabilizers. Describe how this action changes the
+graded trivializations of the torsor. Section 5.8 compares the resulting groupoid with filtered
+bundles and identifies the integral-slope functor on Laurent normal forms.
 
 For coefficient families, put `B = End_diff(M₀)` and
 `G(R) = (R ⊗ _ℂ B)^×`. Prove that this is the automorphism functor of the
@@ -917,111 +1011,197 @@ Layer 3 supplies the local extension calculation and pure Laurent models. The an
 comparison is over `ℂ`. The quotient stack uses the coefficient functor over
 `R ⊗ _ℂ K` and algebraic descent.
 
-## Layer 5: Global connection data and reconstruction
+## Layer 5: Riemann–Hilbert correspondences and global reconstruction
+
+Write `D(S)` for the finite projective difference modules of Layer 0 over a coefficient ring
+`S` of §0.6. Use §0.2a for `D(R)`. The flag in `D(R)⁺` is a flag of Laurent submodules.
+The two flags in the Laurent correspondence live on the descended holomorphic bundle.
+Use `D(O)` only as a category of comparison on the overlap. In particular the abelian
+argument in §0.6 uses finite support, which fails for theta divisors on `ℂˣ`.
+[BvP, Remark 2.5][BvP]
+
+### 5.0 Extension from a punctured disc
+
+For each endpoint `e` prove that taking germs `D(O_e) → D(K_e)` is an exact tensor
+equivalence. Use §2.1 to descend the restriction to `ℂˣ` to a bundle on `E_q`.
+Construct the resulting exact functor `V_e : D(K_e) → Coh(E_q)` and compare it with
+§3.7 on pure objects. At infinity use `w = 1/z` and the reversed shift for the slope
+calculation, then express the descent in the original coordinate.
+
+Here are the frame and exactness arguments required for these assertions.
+
+- For objects presented by invertible matrices over `O₀`, extend a germ of a horizontal map
+  by `H(z) = B(z)⁻¹ H(qz) A(z)` from a punctured disc. Include rectangular maps and
+  uniqueness by continuation. Use `H(qz) = B(z) H(z) A(z)⁻¹` at infinity.
+- To extend an arbitrary germ, choose a frame adapted to its slope filtration, using §3.6
+  on the diagonal. Glue the translates of a small punctured disc by the iterated shift
+  matrices and retain the original frame near zero. Prove the cocycle law and obtain a
+  filtered bundle on `ℂ` with shift isomorphism off zero, meromorphic with meromorphic
+  inverse at zero. Each graded bundle has a global frame from its Laurent model. Lift these
+  frames successively using `H¹(ℂ,𝒪) = 0`. The resulting frame puts the system over `O₀`.
+- A finite projective module is the image of an idempotent on a finite free module.
+  For the frame argument at the endpoint, trivialize its image on `ℂˣ` with meromorphic
+  frame and inverse at the endpoint as follows. Choose a germ basis, shrink the disc, and
+  attach its trivial bundle there. Use the same slope-adapted construction on this germ.
+  The identity on the germ extends equivariantly to identify the two bundles off the
+  endpoint. Its matrices into and out of the ambient free module belong to `O_e` by
+  their germ descriptions. This proves freeness here. A short exact sequence over the
+  germ field has a splitting of underlying spaces on a small punctured disc. Choose slope-adapted
+  frames for the subobject and quotient and lift the latter in this splitting. Propagate the
+  sequence by the shift. Over `ℂ` its outside terms are trivial by the graded frame argument,
+  so it splits as a sequence of bundles. This gives exactness over `O_e`. Compare the unit,
+  counit, tensors and duals independently of all frame choices.
+
+[BvP, Lemma 2.7][BvP], [VPR07, §2][VPR07].
+
+*Needs:* §§0.1–0.4, 0.6, 2.1, 3.2, 3.6–3.7; ComplexManifolds §§4.3 and 7.2;
+ComplexKahlerGeometry §§2.3, 2.5 and 4.1; ComplexComparisonPartII §§C0.1 and C0.3.
 
 ### 5.1 Laurent models for mixed local modules and extension of maps
 
-Use the Laurent models of §0.2a for `R = ℂ[z,z⁻¹]` and `K = ℂ({z})`. Over the PID `R`
-a finite projective module is free. Call such a difference module globally pure of slope
-`μ` if its localizations are pure of slope `μ` at zero and raw slope `−μ` at infinity.
-At infinity, the same subobjects indexed by decreasing raw slopes are indexed by increasing slopes
-after reversal. Form
-the category of Laurent modules with a specified finite filtration by globally pure quotients in
-increasing slope order at zero. Prove that localization at zero is an equivalence with the local
-analytic category for all rational slopes, with all horizontal maps preserving the specified
-filtration. Give the comparison of models and their morphisms, the quasi-inverse and the tensor
-and exact comparisons. For each fixed local analytic module the groupoid of models with their
-comparison isomorphisms, restricted to this filtered subcategory, is equivalent to the terminal
-groupoid. Use full faithfulness to compare all choices and give the cocycle law.
-At infinity use the reversed shift: a normalized Laurent matrix `D(w)` gives the
-original-shift model `B_∞(z) = D(1/(qz))⁻¹`.
-[VPR07, §4, Lemma 4.2, Theorem 4.3 and Observations 4.5][VPR07].
+A nonzero Laurent module is globally pure of slope `μ` when it is pure of slope `μ` at
+zero and of raw slope `−μ` at infinity. Include zero in each pure subcategory.
+Use §§3.2 and 3.9 to verify the purity axioms and prove that every horizontal map between
+ascending Laurent objects preserves their flags.
 
-For rational `A` and Laurent model `B`, extend a local horizontal meromorphic map `H` from zero
-using `H(z) = B(z)⁻¹H(qz)A(z)`. Iterate from a sufficiently small `q^k z` to obtain a unique
-meromorphic map on `ℂ`. From infinity use `H(qz) = B(z)H(z)A(z)⁻¹` to extend to `ℙ¹ ∖ {0}`. Include maps of arbitrary ranks
-and compare their compositions and inverses where defined.
+Prove the equivalence `D(R)⁺ ≌ D(K₀)` by localization. For pure objects show that the
+intrinsic model of §3.6 recovers every globally pure Laurent module. Bound both ends of the
+Laurent support of iterates of `z^(−a) Φ^r` using the two local pure normal forms for
+`μ = a/r`. Conversely compute the two slopes of the model from those normal forms.
+For `ν > μ` identify the map on first Ext from pure slope `ν` to pure slope `μ` with the
+map on difference cokernels under `R → K₀`. Use the split underlying Laurent sequence and
+the cocycle of §3.5. In integral slope coordinates reduce finite support to the same band by
+the recurrence of §3.5, eliminating lowest and highest terms. For rational slopes descend
+this comparison through the finite ramified extension.
 
-*Needs:* §§0.2a, 0.3–0.4, 3.2–3.6 and 4.1–4.2, and meromorphic continuation by the identity principle.
+For a pure quotient and a subobject with strictly smaller slopes, every underlying
+extension carries the concatenated flag. Prove the Hom and Ext comparison for this
+pair by induction on the lower flag. Use the two-term resolution of §3.5 over `R` for
+Laurent-free modules to prove that second Ext vanishes in the ambient module category.
+Hence first Ext from the fixed quotient takes epimorphisms to surjections. The middle terms of the lifted extensions
+remain Laurent-free since the quotient is free. Lift successive extensions
+and prove full faithfulness by comparing the restrictions to the lower flag and top quotient,
+their extension classes and the Hom ambiguity. Deduce the filtered global dimension bound
+from the equivalence.
 
-### 5.2 Meromorphic Birkhoff factorization
+Construct the quasi-inverse, exact and tensor comparisons, and the terminal-groupoid
+equivalence for models of a fixed local module with their comparison isomorphisms. Give
+the identity and cocycle laws for changes of model. At infinity a normalized model `D(w)`
+gives `B_∞(z) = D(1/(qz))⁻¹`. For rational `A` and Laurent `B` the recurrences of §5.0
+extend local maps meromorphically to `ℂˣ ∪ {e}`, preserving composition and inverses when
+defined. [VPR07, §4, Lemma 4.2, Theorem 4.3 and Observations 4.5][VPR07],
+[BvP, Propositions 4.2 and 4.6 and Theorem 4.7][BvP].
 
-For `R ∈ GLₙ(ℳ(ℂˣ))` construct
+*Needs:* §§0.2a, 0.6, 3.2–3.6, 3.9–3.10 and 5.0.
 
-```
-R = F_∞⁻¹F₀,
-F₀ ∈ GLₙ(ℳ(ℂ)),
-F_∞ ∈ GLₙ(ℳ(ℙ¹ ∖ {0})).
-```
+**Check.** Put `Φ(e) = z^k e` on `L_k`. For `k > 0` compute `Ext¹(L₀,L_k)` in
+`D(R)` by the cokernel of `z^n ↦ q^n z^(n+k) − z^n`. It has dimension `k`, one class per
+residue. A nonsplit extension has no ascending Laurent flag. Its first step would map
+isomorphically to `L₀`, splitting it. [BvP, Example 4.8][BvP]
 
-Glue a holomorphic bundle on `ℙ¹` across a small annulus on which `R` and `R⁻¹` are
-holomorphic. Apply projective GAGA and choose a rational frame of its generic fibre. Extend the two
-frame matrices across `ℂˣ` using `R`. Show that two factorizations differ by the same
-rational gauge on the left, since meromorphic functions extending over both endpoints are rational.
-Include the rank-zero, scalar, and direct-sum cases. [S00, §§2.2–2.3][S00],
-[S03, proof of Proposition 3.1.1.3][S03].
+### 5.2 Holomorphic and meromorphic Birkhoff factorization
 
-*Needs:* ComplexManifolds Milestones 5 and 7, ComplexComparisonPartII §§C1.9 and C2.2, and the
-function field of `ℙ¹`.
+For `P ∈ GLₙ(M)` construct `P = F_∞⁻¹ F₀` with `F_e ∈ GLₙ(M_e)`.
+Glue a holomorphic bundle on `ℙ¹` across a small annulus on which `P` and `P⁻¹` are
+holomorphic. Apply projective GAGA and choose a rational frame of its generic fibre. Extend
+the two frame matrices across `ℂˣ` using `P`. Two factorizations differ by the same
+rational gauge on the left. Include rank zero, scalars and direct sums.
+[S00, §§2.2–2.3][S00], [S03, proof of Proposition 3.1.1.3][S03], [BvP, Lemma 5.3][BvP].
+
+For `P ∈ GLₙ(O)` produce `F_e ∈ GLₙ(O_e)`. Glue on the whole overlap and choose an
+algebraic frame of the algebraized bundle on `𝔾_m`, using freeness over the Laurent PID.
+Its matrices and inverses are holomorphic off the endpoints and meromorphic at their
+respective endpoints. Identify the ambiguity with common left multiplication by `GLₙ(R)`.
+Compare the two factorizations by extending scalars. [BvP, proof of Theorem 4.10][BvP]
+
+In the coordinate `w = 1/z` write `G(w) = F_∞(1/w)`. Then `G(1/z) P(z) = F₀(z)`
+holds as an equality of meromorphic germs at every point of the overlap, including
+poles. In the holomorphic case it holds pointwise on `ℂˣ`.
+
+*Needs:* §§0.2a and 0.6; ComplexManifolds Milestones 5 and 7;
+ComplexComparisonPartII §§C1.9 and C2.2; AlgebraicVectorBundles §§1.1–1.2;
+Mathlib finite projectives over a PID.
+
+**Check.** The factor `P = z^k` admits `F₀ = z^k`, `F_∞ = 1` for every integer `k`.
+Requiring both frames to be holomorphically invertible at their endpoints would exclude
+every `k ≠ 0` by the degree of the glued line.
 
 ### 5.3 Local analytic modules and filtered elliptic bundles
 
-On `E_q` use holomorphic bundles with a finite subbundle flag whose nonzero graded quotients are
-semistable of strictly increasing rational slopes. For any rational `μ`, take the filtration step
-of largest slope `≤ μ`, or zero if there is none. The zero bundle has the empty flag. Use all
-filtration-preserving holomorphic maps. This specified filtration is the rational
-anti-Harder–Narasimhan filtration in [M19, §§1.5.1 and 10.1.3][M19].
+Inside `Coh(E_q)` take the pure subcategories of semistable bundles of slope `μ` together
+with zero. Prove the purity axioms using degrees of images and their saturations. In particular
+the image of a map between semistable bundles of equal slope is saturated. Identify
+`Coh(E_q)⁺` with `Vect(E_q)⁺`, the bundles with one ascending subbundle flag and all
+flag-preserving maps. Compare with the rational anti-Harder–Narasimhan filtration of
+[M19, §§1.5.1 and 10.1.3][M19]. Use the largest step with slope at most `μ` at any
+rational index `μ`, and zero before the first step.
 
-Prove the exact symmetric monoidal equivalence with local analytic difference modules. Realize the
-Laurent model of §5.1 as a shift-equivariant bundle on `𝔾_m` by §1.6, analytify, and use §2.1 to
-descend it with its slope filtration. Use §0.2 to retain the model and its local comparison.
-Full faithfulness in §5.1 gives the comparison under changes of model, basis and local comparison,
-including the identity and cocycle laws. For full faithfulness, apply §4.7 after ramifying to
-integral slopes, then descend the maps. For essential surjectivity, realize the semistable graded
-quotients by §3.8. Local filtered splittings compatible with the graded identifications form a
-torsor under the sheaf in §4.4. Compare the cocycle of the Laurent model with this torsor using
-summation and descent in §§4.3–4.6, and reconstruct the filtered bundle from the resulting local
-module. Give unit, counit and their triangular identities. [S09, Theorem 2.4 and Lemma 2.5][S09],
-[VPR07, Theorems 2.3 and 2.5][VPR07], [RSZ13, Theorem 4.4.1][RSZ13].
+Prove the exact symmetric monoidal equivalence `D(K_e) ≌ Vect(E_q)⁺`. Apply §3.11 to
+`V_e` of §5.0. The source with its ascending filtration is equivalent to the unfiltered
+local category by §3.2 and has global dimension at most one by §3.5. On each filtered
+side a proper subobject has smaller rank, so both have finite length. Section 3.8 gives
+the pure equivalences. For pure `P,Q` of slopes `ν > μ` prove that the composite
 
-Compare strictness, kernel, image and cokernel with the local category. On Laurent models, the
-torsion support of the cokernel of a horizontal map is finite and `q`-invariant in
-`ℂˣ`, hence empty. This yields exactness after passage to bundles for the local short
-exact sequences. Give tensor filtration by adding slopes and dual filtration by negating slopes.
-Denote the endpoint functors by `V₀,V_∞`, using the same `z`-coordinate on `ℂˣ`
-for the descended bundles. In Laurent frames, a meromorphic map from `V₀(L₀)` to
-`V_∞(L_∞)` corresponds to a matrix `R` satisfying `(σ_q R)B₀ = B_∞ R`.
+```
+Ext¹(P,Q) → Ext¹_Coh(V_e P,V_e Q) ≃ H¹(E_q, Hom(V_e P,V_e Q))
+```
 
-*Needs:* §§0.2, 1.6, 2.1, 3.2–3.8, 4.1–4.7 and 5.1, and finite analytic descent. Use the
-local splitting of filtered locally free sheaves and the torsor comparison.
+is the comparison of §§3.7–3.8. For integral slopes use a band representative from §3.5,
+extend its triangular system and take the differences of local splittings on the quotient.
+Match their Čech class with the difference cocycle, tracking the change of splitting.
+For rational slopes prove equivariance and descend the identity. This identifies the map
+induced by the functor on extensions. [BvP, Proposition 4.6 and Theorem 4.9][BvP],
+[VPR07, Theorems 2.3 and 2.5][VPR07].
+
+Construct unit and counit with triangular identities. Compare kernels, images, cokernels,
+strictness and tensor and dual filtrations (add slopes for tensors and negate for duals).
+In original-shift frames a meromorphic map of underlying endpoint bundles is a matrix
+`P` with `(σ_q P) B₀ = B_∞ P`. Identify these maps with maps of generic fibres over
+`ℳ(E_q)`. To obtain meromorphic frames, twist by a sufficiently large multiple of a point:
+use the flag, duality and negative-slope vanishing to kill first cohomology after subtracting
+a second point. Lift a basis at that point and untwist. Include rank zero.
+[BvP, Lemma 5.2][BvP]
+
+*Needs:* §§2.1, 3.2, 3.5–3.11 and 5.0; ComplexComparisonPartII §§C0.1 and C0.3;
+ComplexKahlerGeometry §§4.1, 5.10 and 7.6–7.8; TopologicalSheafCohomology §§1.1–1.3.
 
 ### 5.4 Rational modules and their connection data
 
-Define the category of triples `(L₀,φ,L_∞)` with endpoint local analytic modules and a
-meromorphic isomorphism `φ:V₀(L₀) ⇢ V_∞(L_∞)` of the underlying
-bundles. A map to `(L′₀,φ′,L′_∞)` is a pair of local horizontal maps with
-`φ′ V₀(f₀) = V_∞(f_∞)φ`. The corresponding description by §5.3 keeps the
-filtrations on the endpoint bundles. The endpoint maps preserve their respective filtrations, while
-the gluing isomorphism is meromorphic between the underlying bundles.
+Define `Vect(E_q)^(+|+)` as the categorical pullback of two copies of the functor taking
+a filtered bundle to its generic fibre. An object consists of two bundles with one ascending
+filtration each and an isomorphism `φ : (E₀)_η → (E_∞)_η`. A map is a pair of filtered
+bundle maps satisfying `φ′ (f₀)_η = (f_∞)_η φ`. There is no flag condition on `φ`.
+Here `η` denotes passage to meromorphic sections over `ℳ(E_q)`. By §5.3 identify this category with triples `(L₀,φ,L_∞)` of local analytic modules and a
+meromorphic isomorphism of the underlying endpoint bundles.
 
-Construct the `ℂ`-linear exact tensor equivalence with all finite-dimensional rational
-`q`-difference modules. From a rational system extend the local gauges to Laurent models by §5.1 and
-form the connection isomorphism on the overlap. In the other direction, choose Laurent models
-`B₀,B_∞` and a lift `R` of `φ`. With `R = F_∞⁻¹F₀` from §5.2, reconstruct
+Prove the following two equivalences with all horizontal maps, using §0.2 for categorical
+pullbacks. The projections are localization at the indicated endpoints.
 
 ```
-A = (σ_q F₀)B₀ F₀⁻¹
-= (σ_q F_∞)B_∞ F_∞⁻¹.
+D(ℂ(z)) ≌ D(M₀) ×_{D(M)} D(M_∞) ≌ Vect(E_q)^(+|+).
 ```
 
-The two expressions extend meromorphically over the endpoints and agree on the overlap. For a map of
-triples, use the factorizations `Fⱼ,Nⱼ` of source and target to glue
-`H = N₀ f₀ F₀⁻¹ = N_∞ f_∞ F_∞⁻¹` to a rational horizontal map. This comparison
-includes rectangular maps. Prove its inverse by localization, then compare choices, tensors and
-exact sequences, and identify the endpoint functors of the equivalence with localization.
-[VPR07, Theorem 4.3][VPR07], [S03, the Birkhoff factorization used in Proposition 3.1.1.3][S03].
+For the second comparison prove that taking germs `D(M_e) → D(K_e)` is an equivalence.
+Extend local maps by the recurrences of §5.0, allowing poles on the overlap. For
+essential surjectivity extend scalars from `O_e` to `M_e`. Identify every comparison
+matrix on the overlap with its generic-fibre map by §5.3.
+[BvP, Lemmas 5.1–5.2][BvP]
 
-*Needs:* §§5.1–5.3 and Layer 0.
+For the first comparison take endpoint matrices `B₀,B_∞` and the lift `P` of the
+identification. With `P = F_∞⁻¹ F₀` from §5.2, reconstruct
+
+```
+A = (σ_q F₀) B₀ F₀⁻¹ = (σ_q F_∞) B_∞ F_∞⁻¹.
+```
+
+The two descriptions place `A` and its inverse in the intersection of §0.6. For target
+frames `N_e`, glue rectangular maps by `H = N₀ f₀ F₀⁻¹ = N_∞ f_∞ F_∞⁻¹`. Prove
+the inverse laws, independence of choices with the cocycle law, and the `ℂ`-linear exact
+tensor comparisons. In particular a rational system gives its connection map by comparing
+the two extended endpoint gauges on `ℂˣ`. [VPR07, Theorem 4.3][VPR07],
+[S03, proof of Proposition 3.1.1.3][S03], [BvP, Theorems 5.4–5.5][BvP].
+
+*Needs:* §§0.2–0.4, 0.6, 5.0 and 5.2–5.3.
 
 ### 5.5 Birkhoff connection matrices in the regular singular case
 
@@ -1047,8 +1227,8 @@ constant systems and the allowed endpoint maps. [S03, Proposition 3.1.1.3 and §
 Compare bundle models, lattice families, rational modules, connection data, the endpoint filtered
 bundles, and the regular singular presentation by fundamental solutions. Identify the morphisms
 carried by the functors. Use the theta section from §3.7 to show that passing from the local module
-to its underlying elliptic bundle is in general non-full. Compare the change-of-marking groupoid of
-§4.7 with forgetting a formal marking.
+to its underlying elliptic bundle is in general non-full. Describe how this forgetful functor
+acts on each of the two flags when the underlying bundles are identified.
 
 For decorated groupoids `Q_α,Q_β` over the complex point, use the equivalence `D` of §5.4
 to compare `Q_α×^h_G Q_β` with `Q_α×^h_C Q_β`, where `G` and `C` are the
@@ -1057,7 +1237,78 @@ cores of rational modules and of connection data. The functor sends a horizontal
 preserve unit, composition and inverse. Restrict the global equivalence to marked endpoint
 conditions using the natural comparisons of endpoint localization and formal type.
 
-*Needs:* §§1.1–1.2, 1.7–1.8, 3.7, 4.7 and 5.3–5.5.
+*Needs:* §§1.1–1.2, 1.7–1.8, 3.7 and 5.3–5.5.
+
+### 5.7 Laurent modules and two ascending filtrations
+
+Write `Vect(E_q)^(++)` for triples `(E,F₀,F_∞)` with two ascending filtrations of the
+same bundle. A morphism is one holomorphic bundle map preserving both flags. Impose no compatibility between the two flags.
+On both sides use the underlying short exact sequences, checking exactness on each flag by
+strictness. Prove the `ℂ`-linear exact tensor equivalences
+
+```
+D(R) ≌ D(O₀) ×_{D(O)} D(O_∞) ≌ Vect(E_q)^(++).
+```
+
+For the first, use §5.2 in its holomorphic form. Repeat the gluing identities of §5.4
+over the rings of §0.6, checking invertibility as well as entrywise membership. Prove
+full faithfulness by intersecting the two rings of matrix entries. For the second,
+descend the endpoint frames. A horizontal isomorphism over `O` is exactly a holomorphic
+isomorphism of the descended bundles by §2.1. Transport the second flag along this
+isomorphism. Conversely lift each filtered bundle by §5.3 and use the identity of the
+common bundle to identify the two lifts over `O`. Compare the unit, counit, all maps
+and changes of frame. Identify the resulting underlying bundle with analytic descent
+of the Laurent module itself. [BvP, Theorems 4.10–4.11][BvP]
+
+Write `RH_R` and `RH_rat` for the two classification functors. For scalar extension `B`
+and the functor `Δ` sending the two flags to separate copies of the bundle with the identity
+generic identification, construct a natural isomorphism
+
+```
+RH_rat ∘ B ≅ Δ ∘ RH_R.
+```
+
+Prove `B` and `Δ` fully faithful. Their essential images correspond exactly to generic
+identifications extending to holomorphic isomorphisms, with holomorphic inverse. Compare
+this condition with the existence of a rational frame in which `A,A⁻¹` are Laurent.
+[BvP, (33)–(34) and Theorem 5.5][BvP]
+
+*Needs:* §§0.2, 0.2a, 0.6, 2.1–2.2, 3.7, 5.0 and 5.2–5.4.
+
+**Check.** For the zero module both flags are empty. On the trivial line with one step
+at slope zero use the theta ratio of §2.2 at `q = 1/2` from the Layer 2 examples as a
+generic identification. Its poles exclude it from the Laurent image. For a check on
+invertibility, the theta section of §3.7 identifies the generic fibres of `𝒪` and a
+degree-one line. The map is holomorphic everywhere but its inverse has a pole.
+
+### 5.8 Stokes torsors and the endpoint flags
+
+Identify the functor of §5.3 on filtered Laurent models with analytification and descent of
+their flags, naturally in all horizontal maps. For integral slopes obtain the exact fully
+faithful tensor comparison on Laurent normal forms. For a fixed graded identification,
+prove that the torsor of local splittings inducing that identification has transition maps
+`F_c⁻¹ F_d` for the summation frames of §4.4. Use descent for rational slopes. Reconstruct
+the filtered bundle by twisting the split one by this torsor, compatibly with changes of
+marking and the quotient groupoid of §4.7 over `ℂ`. Compare the resulting forgetful
+functor with forgetting the formal marking.
+[S09, §2.3.2, Theorem 2.4 and Lemma 2.5][S09], [RSZ13, Theorem 4.4.1][RSZ13].
+
+*Needs:* §§1.6, 3.4, 4.1–4.7, 5.1, 5.3 and 5.6.
+
+### 5.9 A rank-two system with distinct endpoint flags
+
+For `a ∈ ℂˣ` take a Laurent basis `e,Φe` with `(Φ² + aΦ + z)e = 0`. Compute the two
+flags of §5.7. At zero solve `(a − B(qz)) B(z) = z` with `B(0) = 0`. Bound the
+coefficient of `z^n` for `n ≥ 1` by `4^(n−1) |a|^(1−2n)` by the Catalan recurrence.
+The invariant line generated by `(Φ + B)e` has slope zero with constant factor `−a`
+for `Φ` after normalization, and the quotient has slope one. In `w = 1/z` verify
+`(Φ⁻² + aq²w Φ⁻¹ + q²w)e = 0`, giving one slope `1/2`.
+Deduce that the common bundle is stable of rank two and degree one. Its flag at infinity
+has one step, while its flag at zero has a degree-zero line and degree-one quotient.
+Conclude that the local extension at zero cannot split, since a degree-one summand would
+contradict stability. [BvP, §6.2][BvP]
+
+*Needs:* §§0.5, 2.4, 3.1–3.3, 3.8 and 5.7; Mathlib Catalan numbers and power series estimates.
 
 ### Examples
 
@@ -1071,9 +1322,9 @@ conditions using the natural comparisons of endpoint localization and formal typ
 
 ### Dependencies
 
-The Laurent models and Stokes realization supply the endpoint functors. Meromorphic factorization
-and gluing prove the global equivalence on objects and every horizontal map. This layer's
-classifications are over `ℂ`.
+The local equivalence uses pure objects and extensions. The global equivalences use
+factorization and descent over `ℂ`. The marked comparison in §5.8 also uses Stokes
+realization.
 
 ## Layer 6: Connection-preserving deformation and time transport
 
@@ -1090,9 +1341,10 @@ functors and keep the actions of time stabilizers by automorphisms.
 For relative connections use the meromorphic isomorphisms of §1.7 and their base-change laws. State
 the lift for a relative comparison functor wherever it is fully faithful and has coherent
 base-change comparisons. Lifting the objects themselves uses a relative equivalence on the chosen
-domain. Decorated transports use the modification comparison in §5.6 over the complex point.
+domain. Express `b_g` also as a pair of filtered isomorphisms whose generic fibres
+intertwine the connection maps. Show that both descriptions yield the same lifted gauges.
 
-*Needs:* §§0.1–0.3, 1.6–1.7 and 5.4–5.6, and functor categories.
+*Needs:* §§0.1–0.3, 1.6–1.7 and 5.4; Mathlib functor categories.
 
 ### 6.2 Commuting time directions and q-zero curvature
 
@@ -1205,6 +1457,17 @@ This proves the horizontal transport statement on a connected neighborhood.
 *Needs:* §§6.1–6.2 and 6.5–6.6, holomorphic differentiation, and uniqueness of the normalized
 fundamental matrix.
 
+### 6.8 Laurent and decorated time transport
+
+For systems over `R` identify coherent transports with holomorphic isomorphisms preserving
+both flags and the time composition laws. Show that the rational lifts of §6.1 between
+these systems are Laurent isomorphisms, including their inverses. For decorated rational
+objects over the complex point lift transports in the modification groupoid of §5.6,
+retaining the source and target decorations and testing preservation of specified lattices
+separately.
+
+*Needs:* §§1.7, 5.6–5.7 and 6.1.
+
 ### Examples
 
 - For `A = I₂` and two identity time shifts, the constant gauges `I + E₁₂,I + E₂₁` satisfy the
@@ -1255,7 +1518,9 @@ factor is `zI − Bᵢ` with `Bᵢ = V diag(a_(i,α))V⁻¹`. Prove independence
 generator scaling and uniqueness and rationality of the factor and monic quotient by matrix
 polynomial division. [B04, Lemmas 3.2–3.4, 3.11, 4.2–4.3 and Proposition 4.8][B04].
 
-*Needs:* §0.3, matrix polynomials, and Mathlib's generalized eigenspaces, determinant and adjugate,
+*In Tau Ceti:* `Matrix.bijective_sylvesterMap_iff`.
+
+*Needs:* §0.3, matrix polynomials, Tau Ceti's Sylvester operator and Mathlib's generalized eigenspaces, determinant and adjugate,
 and finite-dimensional linear algebra.
 
 ### 7.2 Gauge shifting one spectral group
@@ -1368,8 +1633,9 @@ constructed for each finite range of times.
 
 ## Downstream consumers
 
-Specific `q`-isomonodromic systems can use Layer 1 for singularity types and modifications, Layers
-3–4 for endpoint data, and §§5.4 and 6.1–6.2 for connection-preserving transport. Polynomial systems
+Specific `q`-isomonodromic systems can use Layer 1 for singularity types and modifications,
+§§5.3–5.4 and 6.1 for rational transport, and §§5.7 and 6.8 for Laurent transport.
+Section 5.8 compares marked endpoint data with Stokes torsors. Polynomial systems
 in the domain of Layer 7 can use its transformations and finite-time existence theorem. A relative
 problem uses §§1.6–1.8 for its underlying groupoids and endpoint data, §4.7 for fixed graded-type
 coefficient families, and §§6.5–6.7 when the stated analytic family hypotheses hold. A comparison
@@ -1381,7 +1647,8 @@ This roadmap owns the automorphism comparison with invertible semilinear operato
 model construction along difference scalar extension, and the relative difference connections of
 §1.6. It uses the torus action and modified q-connections of
 [HabiroCohomologyFoundations §§1.23–1.24](../HabiroCohomologyFoundations/README.md#124-modified-q-connections-on-a-habiro-torus). It supplies the shifts on
-rational, analytic and formal coefficient fields, local slope and Stokes theory, the global comparison, coherent
+rational, analytic and formal coefficient fields, local slope and Stokes theory, the ascending
+filtration criterion and the two Riemann–Hilbert equivalences. It supplies coherent
 transport and polynomial transformations. Its analytic classification and global comparison allow resonance,
 nonsemisimple factors, and arbitrary rational slopes. The separated spectral type is the domain of
 the polynomial transformation theorem. Individual `q`-Painlevé equations, stability conditions and
@@ -1404,7 +1671,9 @@ described by the following inputs and hypotheses.
 | Mahler systems `z ↦ z^ℓ` with `ℓ ≥ 2` | Linearized modules for a unital endomorphism over the rational coefficient ring. The germ at `z = 1` uses `z = exp(u)`; the inverse local action has shift `u ↦ u/ℓ` at zero. [R16, §1, p. 2][R16] | At zero and infinity the local classification and the Puiseux and Hahn extensions are Mahler-specific. |
 | Frobenius modules, isocrystals and (φ,Γ)-modules | Finite projective linearized modules, their tensor, dual and scalar extension, and the two-term complex over fixed scalars | Coefficient topologies, étaleness, Frobenius slopes and the Γ-action with its cohomology come from the respective theories. |
 
-The Laurent models of §§3.6 and 5.1 globalize local analytic modules. To retain finite singularities
+Sections 3.6 and 5.1 globalize local analytic modules by constructing Laurent models
+with an ascending Laurent flag. Section 5.7 classifies all Laurent modules, including those
+with no such flag. To retain finite singularities
 of the original rational system, use the lattices and modifications of §§1.2–1.7 together
 with the global connection data of §5.4. In the general model groupoid, a model is specified by
 its comparison isomorphism after scalar extension. Freeness and realization as a submodule are
@@ -1434,13 +1703,14 @@ time directions in Layer 6 act on a system with a single spatial shift.
 | [Tau Ceti dualizability][tc-fpd] and [dual tensor and internal Hom][tc-dual-ihom] | `ModuleCat.hasLeftDualOfFiniteProjective` and `ModuleCat.hasRightDualOfFiniteProjective` give categorical duals. `ModuleCat.dualTensorIhom_app_eq` identifies the comparison with contraction on modules. Section 0.2 uses these comparisons for the horizontal structures. |
 | [Mathlib rational functions][ml-rat] and [Laurent series][ml-laurent] | Use `RatFunc` and `LaurentSeries`, the fraction-field, coefficient and valuation structures, and the rational-to-formal embedding. §0.4 supplies the analytic intermediate field comparison and equivariance. |
 | [Tau Ceti meromorphic germs][tc-germ], [pullback][tc-pullback] and [stalk comparison][tc-stalk] | `TauCeti.meromorphicGerms ℂ 0` carries the field of one-variable germs. Pullback along the local biholomorphism `z ↦ qz` gives the shift. The holomorphic stalk and its fraction field give the valuation and regularity comparisons. |
+| [Mathlib maps on Ext][ml-extmap] and [dimension][ml-dim] | Sections 3.5 and 3.9–3.11 use subobjects, short exact sequence classes, `Functor.mapExtAddHom` for exact functors and `HasProjectiveDimensionLE` for the source bound. Use `IsArtinianObject` and `IsNoetherianObject` on both sides. |
 | [Mathlib derived Ext][ml-ext], [Tau Ceti projective presentations][tc-ext] and [Baer sum][tc-baer] | Use `CategoryTheory.Abelian.Ext` and the short exact sequence class. `TauCeti.homCokernelEquivExt` consumes the explicit left-`D` presentation of §3.5 and identifies the cokernel with Ext compatibly with pushout. |
 | [Tau Ceti finite Galois descent][tc-galois] | Invariants span after scalar extension and the canonical comparison is injective. §§0.4 and 3.4 identify the field action and prove horizontality and the corresponding functorial comparisons. |
 | [Tau Ceti Jordan decomposition][tc-jordan] | `LinearMap.GeneralLinearGroup.jordanDecomposition` and its specification give commuting semisimple and unipotent factors, applied to the constant model in §2.3. |
 | [Tau Ceti finite locally free sheaves][tc-bundle], [pullback][tc-bundle-pull] and [determinant][tc-det] | Use `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf`, with fixed rank when specified, the canonical pullback, and the rankwise determinant. [Monoidal pullback][tc-monoidal] gives the unit, tensor and composition comparisons for relative connections. |
 | [Tau Ceti Krull–Schmidt input][tc-ks] and [local endomorphism rings][tc-localend] | Use the finite Artinian-linear decomposition and local endomorphism inputs after verifying Hom finiteness and idempotent splitting for holomorphic bundles. |
 | [Mathlib affine space][ml-affine] and [action groupoids][ml-action] | `AffineSpace.homOverEquiv` supplies the functor of points. `ActionCategory` supplies the action groupoid and stabilizers. Layers 3–4 supply the comparison with difference modules. |
-| [Mathlib generalized eigenspaces][ml-eigenspace] and [triangularization inputs][ml-triangular] | Use the spanning result and the behavior under intertwiners for the Sylvester map. §7.1 adds the factorization, and §7.3 applies triangularization to `L`. |
+| [Mathlib generalized eigenspaces][ml-eigenspace] and [triangularization inputs][ml-triangular] | Use the spanning result and the behavior under intertwiners. Tau Ceti's [Sylvester map][tc-syl] gives invertibility for disjoint spectra. §7.1 adds the factorization, and §7.3 applies triangularization to `L`. |
 
 ### From other roadmaps
 
@@ -1476,10 +1746,15 @@ These inputs are the general algebra of the cited sections.
 | [SpecialFunctionsTheta](../SpecialFunctionsTheta/README.md) | §§1.1–1.3, 4.1–4.2 and 5.1 give theta convergence, quasi-periodicity, zeros and the logarithmic derivative. §2.2 converts them to the multiplicative convention. |
 | [SchemeAndStackFoundations](../SchemeAndStackFoundations/README.md) | §§1.1, 1.14–1.16, 1.18, 1.21 and 2.3 give sheaf descent, groupoid objects, torsors, stacks, 2-fibre products, quotient stacks and nonabelian `H¹`. §§4.7–4.8 give jets and completion. §1.8 uses finite locally free frames for the relative completion comparison, with the supplier's Noetherian hypotheses retained for general coherent completion. |
 | [TopologicalSheafCohomology](../TopologicalSheafCohomology/README.md) | §§1.1–1.3 give Čech refinement and its comparison with derived cohomology on a compact Hausdorff base for the additive Stokes quotients. |
-| [ComplexComparisonPartII](../ComplexComparisonPartII/README.md) | §§C-1.1 and C0.1–C0.4 give possibly nonreduced complex analytic spaces, fibre products, analytic module sheaves and coherent analytification. §§C1.9 and C2.2 give projective GAGA for the bundle gluing and rational frame in §5.2. |
+| [ComplexComparisonPartII](../ComplexComparisonPartII/README.md) | §§C-1.1 and C0.1–C0.4 give possibly nonreduced complex analytic spaces, fibre products, analytic module sheaves and coherent analytification. §§C0.1 and C0.3 identify the abelian category of coherent analytic modules and its locally free objects for §§5.0 and 5.3. §§C1.9 and C2.2 give projective GAGA for the bundle gluing and algebraic frames in §5.2. |
 
 ## References
 
+- **BvP.** T. Bridgeland and M. van der Put, *Riemann–Hilbert for linear q-difference
+  equations*, arXiv:2612.33045v1 (2026). Theorems 4.11 and 5.5 give the Laurent and
+  rational correspondences. The authors attribute the two-filtration statement to
+  Kontsevich and Soibelman. Their system matrix `Λ` is our `A` and their matrix of
+  `Φ` is our `A⁻¹`. [Preprint][BvP]
 - **KL15.** K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: Foundations*,
   arXiv:1301.0792v5 (2015), Convention 1.5.1, Definition 1.5.4 and Remark 1.5.6.
   [Preprint][KL15]
@@ -1512,6 +1787,10 @@ These inputs are the general algebra of the cited sections.
 - **SPF, SPQ, SPD.** The Stacks Project, [Stacks in groupoids][SPF],
   [Quotients by group actions][SPQ], and [Relative effective Cartier divisors][SPD].
 
+[ml-extmap]: https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/Algebra/Homology/DerivedCategory/Ext/Map.lean
+[ml-dim]: https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/CategoryTheory/Abelian/Projective/Dimension.lean
+[tc-syl]: https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/LinearAlgebra/Matrix/SylvesterMap.lean
+[BvP]: https://arxiv.org/html/2612.33045v1
 [KL15]: https://arxiv.org/pdf/1301.0792v5
 [R16]: https://math.univ-lyon1.fr/~roques/OTLSOMM.pdf
 [pg-linear]: ../PhiGammaModulesAndIwasawaCohomology/README.md#01-linearized-frobenius-modules
@@ -1531,34 +1810,34 @@ These inputs are the general algebra of the cited sections.
 [SPQ]: https://stacks.math.columbia.edu/tag/04UV
 [SPD]: https://stacks.math.columbia.edu/tag/056P
 
-[ml-semilinear-map]: https://github.com/leanprover-community/mathlib4/blob/1b1ccf4b088b32fa3f23f2de1127433254a81e1e/Mathlib/Algebra/Module/LinearMap/Defs.lean
-[ml-linear]: https://github.com/leanprover-community/mathlib4/blob/1b1ccf4b088b32fa3f23f2de1127433254a81e1e/Mathlib/Algebra/Module/Equiv/Defs.lean
-[ml-scalars]: https://github.com/leanprover-community/mathlib4/blob/1b1ccf4b088b32fa3f23f2de1127433254a81e1e/Mathlib/Algebra/Category/ModuleCat/Pseudofunctor.lean
-[ml-skew]: https://github.com/leanprover-community/mathlib4/blob/1b1ccf4b088b32fa3f23f2de1127433254a81e1e/Mathlib/Algebra/SkewMonoidAlgebra/Basic.lean
-[ml-lift]: https://github.com/leanprover-community/mathlib4/blob/1b1ccf4b088b32fa3f23f2de1127433254a81e1e/Mathlib/Algebra/SkewMonoidAlgebra/Lift.lean
-[ml-skewpoly]: https://github.com/leanprover-community/mathlib4/blob/1b1ccf4b088b32fa3f23f2de1127433254a81e1e/Mathlib/Algebra/SkewPolynomial/Basic.lean
-[ml-rat]: https://github.com/leanprover-community/mathlib4/blob/1b1ccf4b088b32fa3f23f2de1127433254a81e1e/Mathlib/FieldTheory/RatFunc/Basic.lean
-[ml-laurent]: https://github.com/leanprover-community/mathlib4/blob/1b1ccf4b088b32fa3f23f2de1127433254a81e1e/Mathlib/RingTheory/LaurentSeries.lean
-[ml-ext]: https://github.com/leanprover-community/mathlib4/blob/1b1ccf4b088b32fa3f23f2de1127433254a81e1e/Mathlib/Algebra/Homology/DerivedCategory/Ext/Basic.lean
-[ml-affine]: https://github.com/leanprover-community/mathlib4/blob/1b1ccf4b088b32fa3f23f2de1127433254a81e1e/Mathlib/AlgebraicGeometry/AffineSpace.lean
-[ml-action]: https://github.com/leanprover-community/mathlib4/blob/1b1ccf4b088b32fa3f23f2de1127433254a81e1e/Mathlib/CategoryTheory/Action.lean
-[ml-eigenspace]: https://github.com/leanprover-community/mathlib4/blob/1b1ccf4b088b32fa3f23f2de1127433254a81e1e/Mathlib/LinearAlgebra/Eigenspace/Basic.lean
-[ml-triangular]: https://github.com/leanprover-community/mathlib4/blob/1b1ccf4b088b32fa3f23f2de1127433254a81e1e/Mathlib/LinearAlgebra/Eigenspace/Triangularizable.lean
-[tc-germ]: https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/Analysis/Meromorphic/Germ.lean
-[tc-pullback]: https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/Analysis/Meromorphic/Pullback.lean
-[tc-stalk]: https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/Geometry/Manifold/Complex/StructureSheaf/MeromorphicGerm.lean
-[tc-ext]: https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/Algebra/Homology/Ext/Presentation.lean
-[tc-baer]: https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/Algebra/Homology/Ext/BaerSum.lean
-[tc-galois]: https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/RepresentationTheory/GaloisDescent/Span.lean
-[tc-jordan]: https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/LinearAlgebra/JordanChevalley/Multiplicative.lean
-[tc-bundle]: https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/AlgebraicGeometry/VectorBundle/FiniteLocallyFree.lean
-[tc-bundle-pull]: https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/AlgebraicGeometry/VectorBundle/Functoriality.lean
-[tc-det]: https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/AlgebraicGeometry/VectorBundle/Determinant/LocallyConstantRank.lean
-[tc-monoidal]: https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/AlgebraicGeometry/Modules/Pullback/Monoidal/Basic.lean
-[tc-ks]: https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/CategoryTheory/Preadditive/KrullSchmidt.lean
-[tc-localend]: https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/CategoryTheory/Preadditive/Indecomposable.lean
-[ml-cat-pullback]: https://github.com/leanprover-community/mathlib4/blob/1b1ccf4b088b32fa3f23f2de1127433254a81e1e/Mathlib/CategoryTheory/Limits/Shapes/Pullback/Categorical/Basic.lean
-[ml-core]: https://github.com/leanprover-community/mathlib4/blob/1b1ccf4b088b32fa3f23f2de1127433254a81e1e/Mathlib/CategoryTheory/Core.lean
-[tc-bundle-affine]: https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/AlgebraicGeometry/VectorBundle/Affine/Basic.lean
-[tc-fpd]: https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/Algebra/Category/ModuleCat/FiniteProjective/Dualizable.lean
-[tc-dual-ihom]: https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/Algebra/Category/ModuleCat/DualTensorIhom.lean
+[ml-semilinear-map]: https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/Algebra/Module/LinearMap/Defs.lean
+[ml-linear]: https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/Algebra/Module/Equiv/Defs.lean
+[ml-scalars]: https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/Algebra/Category/ModuleCat/Pseudofunctor.lean
+[ml-skew]: https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/Algebra/SkewMonoidAlgebra/Basic.lean
+[ml-lift]: https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/Algebra/SkewMonoidAlgebra/Lift.lean
+[ml-skewpoly]: https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/Algebra/SkewPolynomial/Basic.lean
+[ml-rat]: https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/FieldTheory/RatFunc/Basic.lean
+[ml-laurent]: https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/RingTheory/LaurentSeries.lean
+[ml-ext]: https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/Algebra/Homology/DerivedCategory/Ext/Basic.lean
+[ml-affine]: https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/AlgebraicGeometry/AffineSpace.lean
+[ml-action]: https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/CategoryTheory/Action.lean
+[ml-eigenspace]: https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/LinearAlgebra/Eigenspace/Basic.lean
+[ml-triangular]: https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/LinearAlgebra/Eigenspace/Triangularizable.lean
+[tc-germ]: https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Analysis/Meromorphic/Germ.lean
+[tc-pullback]: https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Analysis/Meromorphic/Pullback.lean
+[tc-stalk]: https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Geometry/Manifold/Complex/StructureSheaf/MeromorphicGerm.lean
+[tc-ext]: https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Algebra/Homology/Ext/Presentation.lean
+[tc-baer]: https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Algebra/Homology/Ext/BaerSum.lean
+[tc-galois]: https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/RepresentationTheory/GaloisDescent/Span.lean
+[tc-jordan]: https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/LinearAlgebra/JordanChevalley/Multiplicative.lean
+[tc-bundle]: https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/AlgebraicGeometry/VectorBundle/FiniteLocallyFree.lean
+[tc-bundle-pull]: https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/AlgebraicGeometry/VectorBundle/Functoriality.lean
+[tc-det]: https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/AlgebraicGeometry/VectorBundle/Determinant/LocallyConstantRank.lean
+[tc-monoidal]: https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/AlgebraicGeometry/Modules/Pullback/Monoidal/Basic.lean
+[tc-ks]: https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/CategoryTheory/Preadditive/KrullSchmidt/Decomposition.lean
+[tc-localend]: https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/CategoryTheory/Preadditive/Indecomposable.lean
+[ml-cat-pullback]: https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/CategoryTheory/Limits/Shapes/Pullback/Categorical/Basic.lean
+[ml-core]: https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/CategoryTheory/Core.lean
+[tc-bundle-affine]: https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/AlgebraicGeometry/VectorBundle/Affine/Basic.lean
+[tc-fpd]: https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Algebra/Category/ModuleCat/FiniteProjective/Dualizable.lean
+[tc-dual-ihom]: https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Algebra/Category/ModuleCat/DualTensorIhom.lean
