@@ -1,0 +1,12 @@
+# Progress log: PartitionProductsAndShapes
+
+An append-only record of what landed on the PartitionProductsAndShapes roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"506c5a2cd57aa2f171184c13eaa4beb55e962a9d","prs":[69675],"roadmap":"PartitionProductsAndShapes","to_sha":"f5dcd9f0769ee52f239c814bed2c5e5ada20dfb5"}-->
+## PartitionProductsAndShapes: 2026-12-25 to 2026-12-26 (`506c5a2` to `f5dcd9f`)
+
+The Durfee square section of the roadmap is now complete. The two-variable Durfee identity, Stanley's Proposition 1.8.6(b), holds over every commutative ring as [`partCountGenFun_eq_durfee`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/Partition/DurfeeGenFun.html#Nat.Partition.partCountGenFun_eq_durfee). It says that if each partition is weighted by `a` raised to its number of parts, the series of all partitions is `Σ_s a^s q^{s²}/((q; q)_s (aq; q)_s)` (TauCeti#69675). The identity is the sum over `s` of the fixed-side formula [`durfeeGenFun_eq`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/Partition/DurfeeGenFun.html#Nat.Partition.durfeeGenFun_eq). That formula writes the series of partitions whose Durfee square has side `s` as `a^s q^{s²}` times two series of partitions with parts at most `s`: one for the piece to the right of the square, weighted by 1, and one for the piece below it, weighted by `a`. At `a = 1` this gives [`q^{s²}/(q; q)_s²`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/Partition/DurfeeGenFun.html#Nat.Partition.durfeeGenFun_one_mul_qPochhammer_sq), stated with the denominators cleared.
+
+The combinatorial core is [`sum_filter_durfeeSize_eq`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/Partition/DurfeeGenFun.html#Nat.Partition.sum_filter_durfeeSize_eq), which cuts off the square: the partitions of `n` with side `s` correspond to pairs of partitions of total size `n − s²` with parts at most `s`. [`hasSum_durfeeGenFun`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/Partition/DurfeeGenFun.html#Nat.Partition.hasSum_durfeeGenFun) sums the fixed-side series in any topology on the coefficients. Beyond that, the work added small supporting facts: the side-zero cases, coefficient formulas, and the bound of the Durfee side by the number of cells.
