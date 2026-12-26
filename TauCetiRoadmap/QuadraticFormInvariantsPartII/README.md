@@ -1769,6 +1769,9 @@ Layer 0 for scalar extension; Tau Ceti's valuation spectrum and patch topology; 
 - `QuadraticFormsOverABase` identifies its base change by coefficients along `algebraMap K L`, for a
   field `K` and a commutative `K`-algebra `L`, with `extendScalars` (0.2) on `Fin n → K`, in its
   §0.2.
+- `ValuationsOfOrderedFields` uses coefficient fields and their algebraic closedness in `K` (6.1),
+  and their characterisation as the maximal subfields of the valuation ring (6.6), for the fields of
+  representatives of convex valuation rings in its §3.3.
 
 ## Worked examples
 
@@ -2188,3 +2191,7 @@ degree prime to `ℓ`, and `π⁻¹(Y)_red` a strict normal crossings divisor.
 - **milnor70** — John Milnor, *Algebraic K-theory and quadratic forms*, Inventiones Mathematicae 9 (1970),
   318–344, DOI 10.1007/BF01425486; §4, Question 4.3, p. 332, and the prime-field computations, as quoted by
   Morel, pp. 64–66.
+- **adh** — Matthias Aschenbrenner, Lou van den Dries and Joris van der Hoeven, *Asymptotic Differential
+  Algebra and Model Theory of Transseries*, Annals of Mathematics Studies 195, Princeton University Press
+  (2017); read as [arXiv:1509.02588v7](https://arxiv.org/abs/1509.02588v7), whose page numbers are cited.
+  Proposition 3.3.8 and Lemma 3.3.9, p. 117, with the proof of the proposition on p. 118 (6.6).
