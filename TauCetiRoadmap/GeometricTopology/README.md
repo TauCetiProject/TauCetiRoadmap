@@ -876,6 +876,24 @@ for item 3; native projectivization, Euclidean spaces, matrices and stereographi
 The model and separation results serve later knot and JSJ applications without consuming their
 classifications.
 
+### 1.7.1a The surface disc test
+
+Prove that a finite simplicial complex whose realization is a connected compact PL `2`-manifold
+with nonempty boundary and Euler characteristic `1` is PL homeomorphic to the `2`-simplex, so
+that its boundary is one circle: by the classification of compact surfaces of §1.7, through the
+smoothing and the Hauptvermutung of §11.2.1, the surface is presented with `p` handles, `q`
+crosscaps and `r ≥ 1` boundary circles, and `χ = 2 − 2p − q − r = 1` (§1.7.1, item 2) forces
+`p = q = 0` and `r = 1`: it is the disc. Contractibility of the realization is not used, and for
+triangulated `2`-complexes that are not manifolds it does not suffice (the dunce hat of §11.5).
+
+*Needs:* §§1.7, 1.7.1, 11.2.1, 11.3.
+
+**Checks.**
+
+- The Möbius band has connected boundary and Euler characteristic `0`, and the annulus has
+  Euler characteristic `0` and two boundary circles; neither satisfies the hypotheses.
+- The cone on a triangulated circle is a disc with Euler characteristic `1`.
+
 ### 1.7.2 Mapping class groups of compact surfaces and Dehn twists
 
 Let `F` be a compact connected smooth surface, with or without boundary. The mapping class
@@ -6335,7 +6353,7 @@ every convention of this layer.
 
 Layer 1 (surfaces, tubes, connected sums), Layer 2.2 (Schoenflies), Layer 3.3 (isotopy
 extension), Layer 5.1 (the exterior); Tau Ceti's knot-theory carriers; Mathlib's quandles and
-braid words; TypeAHeckeAlgebras H1, H2; TemperleyLieb Layers 2–6 (Layers 4–5 for 4.5.1, 4.5.3
+braid words; TypeAHeckeAlgebras Layers 1 and 2; TemperleyLieb Layers 2–6 (Layers 4–5 for 4.5.1, 4.5.3
 and 4.5.6, Layers 2–4 and 6 for 4.8.1); Subfactors §§3.1–3.3 (for 4.5.6); ReductiveGroups §11A
 (strand systems and the native braid group, for Layer 4.2.8). The signature statements about torus
 knots and unknotting numbers are Layer 6.2's and the surgery-theoretic unknotting-number theorems
