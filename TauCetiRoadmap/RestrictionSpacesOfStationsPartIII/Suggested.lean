@@ -12,7 +12,7 @@ The roadmap is `README.md`; this file is not the roadmap. It states the roadmap'
 theorems that are statable against the pinned Mathlib and Tau Ceti, each with `sorry`, together
 with the one definition they need.
 
-Stated here (README Layer 0, section 0.14, for every number field):
+Stated here (README Layer 0, section 0.14, for number fields, with the Galois hypothesis for the inertia criterion):
 
 * inertia read at an embedding into `ℂ_p`: for a Galois number field `K`, a prime `p` and a ring
   map `v : K → ℂ_p`, the automorphisms of `K` *inertial at* `v` (`IsInertialAt`) are as many as

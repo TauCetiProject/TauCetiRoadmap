@@ -16,7 +16,7 @@ HyperfiniteLengthCategories and its Parts II and III supply internal types, tran
 
 ## How to read the build
 
-Layer 0 is classical algebraic number theory, stated for every number field: inertia at an embedding into ℂ_p and the local differents. Layer 1 derives, section by section, what the pages give for arbitrary plates: scalars and clearing denominators (1.1), integrality at a prime and coherence (1.2), section maps under the section page (1.3), branch actions under the cold page (1.4), evaluation below and above the critical width (1.5), and flights, tolls and gap bills under the flight page (1.6). Layer 2 states the contracts of rebasing: grids (2.7), column masks and bills (2.8), quotes and carts (2.9), synchronised cuts (2.10), good cuts, totality, boundedness and mesh sales (2.11), rooted and watered plates with spans and their rebased sheets (2.12), and rolling families with the three laws (2.13). Inside the roadmap, 1.2 uses 0.14 and 1.1, 1.4 uses 1.1, 1.5 uses 1.3 and 1.4, and 1.6 uses 1.2; no statement of Layer 2 uses a section of Layers 0 and 1, the operations Layer 2 names being those of a printing, and inside Layer 2, 2.9 uses 2.8, 2.10 uses 2.7, 2.11 and 2.12 use 2.7, 2.9 and 2.10, and 2.13 uses 2.7 and 2.9–2.12; 0.14, 1.1, 1.3, 2.7 and 2.8 use no other section of this roadmap.
+Layer 0 is classical algebraic number theory for number fields, with the Galois hypothesis for the inertia criterion: inertia at an embedding into ℂ_p and the local differents. Layer 1 derives, section by section, what the pages give for arbitrary plates: scalars and clearing denominators (1.1), integrality at a prime and coherence (1.2), section maps under the section page (1.3), branch actions under the cold page (1.4), evaluation below and above the critical width (1.5), and flights, tolls and gap bills under the flight page (1.6). Layer 2 states the contracts of rebasing: grids (2.7), column masks and bills (2.8), quotes and carts (2.9), synchronised cuts (2.10), good cuts, totality, boundedness and mesh sales (2.11), rooted and watered plates with spans and their rebased sheets (2.12), and rolling families with the three laws (2.13). Inside the roadmap, 1.2 uses 0.14 and 1.1, 1.4 uses 1.1, 1.5 uses 1.3 and 1.4, and 1.6 uses 1.2; no statement of Layer 2 uses a section of Layers 0 and 1, the operations Layer 2 names being those of a printing, and inside Layer 2, 2.9 uses 2.8, 2.10 uses 2.7, 2.11 and 2.12 use 2.7, 2.9 and 2.10, and 2.13 uses 2.7 and 2.9–2.12; 0.14, 1.1, 1.3, 2.7 and 2.8 use no other section of this roadmap.
 
 ## Conventions
 
@@ -65,13 +65,13 @@ Layer 0 is classical algebraic number theory, stated for every number field: ine
 
 ## Layer 0: Ramification at an embedding into ℂ_p
 
-This layer states, for every number field, the two classical facts that the coherence of local families and the local differents of a station field rest on: inertia read at an embedding into ℂ_p, and the factorisation of the discriminant into local differents.
+This layer states, for number fields, with the Galois hypothesis for the inertia criterion, the two classical facts that the coherence of local families and the local differents of a station field rest on: inertia read at an embedding into ℂ_p, and the factorisation of the discriminant into local differents.
 
 ### 0.14 Inertia at an embedding and the local differents of a number field
 
 Let K be a number field, n_K = [K : ℚ], p a prime and v : K → ℂ_p a ring map, ℂ_p being Mathlib's `PadicComplex` with |p| = 1/p. An automorphism σ of K is *inertial at v* if |v(σx) − v(x)| < 1 for every x ∈ K with |v(x)| ≤ 1. The set 𝔭_v = {x ∈ O_K : |v(x)| < 1} is a prime of O_K above p, and |v(·)| induces the 𝔭_v-adic valuation, so that {x ∈ K : |v(x)| ≤ 1} is the localisation of O_K at 𝔭_v (IdelicReciprocityCountsAndCyclotomicClassGroups §1.2(e)). Unram(K, p) means that p does not divide disc K, diffLog(K, p) = v_p(disc K)·log p/n_K, and R_K = log|disc K|/n_K (PressureLawsAndTaggedPacketsPartIII, Conventions; PressureLawsAndTaggedPackets, Conventions).
 
-These classical facts belong with the places of number fields, at the end of PressureLawsAndTaggedPacketsPartIII Layer 3 (places and Witt prisms); they are stated here, for every number field, in a section of their own.
+These classical facts belong with the places of number fields, at the end of PressureLawsAndTaggedPacketsPartIII Layer 3 (places and Witt prisms); they are stated here for number fields, with the Galois hypothesis for the inertia criterion, in a section of their own.
 
 **Statement.**
 
@@ -393,7 +393,7 @@ Locator: OAI26lib Rebase/Offer.lean (Quota, quoteMesh, QuoteData, Quote, Quote.f
 **Checks.**
 
 - *Clients exist.* The slot with band (1, 2) and thickness 1 is live (its b, 1/a and t are at most slotCap) and has μ = log 2 ≥ 1/quoteMesh; with c.x = c.y = floorWide < ledge (RestrictionSpacesOfStationsPartII §1.1(b)) it gives a client.
-- *The empty purchase.* A = 0 is bought at every quote, with OkB(0) and htB(0) = 0 ≤ c.y, the degenerate case of (e).
+- *The empty purchase.* A = 0 is bought at every quote and satisfies OkB(0). At a client c, htB(0) = 0 ≤ c.y, as required by (e). For the quote with slot band (1, 2), thickness 1, c.x = 0 and c.y = −1, zero is still bought but htB(0) = 0 > −1 = c.y; the height bound requires the client hypothesis.
 
 ### 2.10 Synchronised cuts
 
@@ -558,7 +558,7 @@ A citation §n(x) of this roadmap in the family means section k.n(x) here (Conve
 ## Scope and ownership
 
 This roadmap owns:
-- the inertia criterion at an embedding into ℂ_p of a Galois number field and the factorisation of the root discriminant logarithm into local differents (0.14); these classical facts belong with the places of number fields of PressureLawsAndTaggedPacketsPartIII, at the end of its Layer 3, and are stated here at the generality of every number field;
+- the inertia criterion at an embedding into ℂ_p of a Galois number field and the factorisation of the root discriminant logarithm into local differents (0.14); these classical facts belong with the places of number fields of PressureLawsAndTaggedPacketsPartIII, at the end of its Layer 3, and are stated here for number fields, with the Galois hypothesis for the inertia criterion;
 - the consequences of the pages for arbitrary plates of Layer 1: scalars and clearing at every bound above the price, integrality at a prime, coherence of local families with and without the inertia hypothesis, the local differents of a station field, the section maps, branch actions, evaluation below and above the critical width, flights, tolls and gap bills;
 - the contracts of rebasing of Layer 2 as definitions: grids and grid actions, column masks and bills, quotes, clients, carts, the raw sale and quote sheets with the client facts, synchronised cuts, good cuts, totality, boundedness and mesh sales, mesh parameters, rooted and watered plates, spans with their gains, payment and minting, rebased sheets, rolling families with soundness, the gain law, the mesh law and the upgrade, with the two derived facts 2.12(f) and 2.13(f).
 
