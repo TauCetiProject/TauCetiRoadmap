@@ -101,3 +101,131 @@ to_fp = "5dadf87d7619"
 fp_rule = 1
 kind = "editorial"
 note = "Only the Layer 2 Dependencies paragraph changed: one sentence listing the inputs of the new §2.13; no statement of the layer's own text is added or altered."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.3.1"
+from_fp = "dfd0a064a8f3"
+to_fp = "da10d4860ee5"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is a sentence appended to Layer 3's Dependencies naming the suppliers of the new §3.15; this unit's own text and Lean statements are unchanged, so it requires nothing more and loses nothing."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.3.10"
+from_fp = "06c62575519e"
+to_fp = "ee762a97e9ab"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is a sentence appended to Layer 3's Dependencies naming the suppliers of the new §3.15; this unit's own text and Lean statements are unchanged, so it requires nothing more and loses nothing."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.3.11"
+from_fp = "ed2a8d21f873"
+to_fp = "3c47bc3b4434"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is a sentence appended to Layer 3's Dependencies naming the suppliers of the new §3.15; this unit's own text and Lean statements are unchanged, so it requires nothing more and loses nothing."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.3.12"
+from_fp = "8c00e4496e60"
+to_fp = "2599d8820ff6"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is a sentence appended to Layer 3's Dependencies naming the suppliers of the new §3.15; this unit's own text and Lean statements are unchanged, so it requires nothing more and loses nothing."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.3.13"
+from_fp = "4429a62ac103"
+to_fp = "3d219764250b"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is a sentence appended to Layer 3's Dependencies naming the suppliers of the new §3.15; this unit's own text and Lean statements are unchanged, so it requires nothing more and loses nothing."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.3.14"
+from_fp = "3769643716ae"
+to_fp = "fc62f5548843"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is a sentence appended to Layer 3's Dependencies naming the suppliers of the new §3.15; this unit's own text and Lean statements are unchanged, so it requires nothing more and loses nothing."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.3.2"
+from_fp = "79332e870ad1"
+to_fp = "04bb72029e33"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is a sentence appended to Layer 3's Dependencies naming the suppliers of the new §3.15; this unit's own text and Lean statements are unchanged, so it requires nothing more and loses nothing."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.3.3"
+from_fp = "60819ae1f4a8"
+to_fp = "7e7a3560025d"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is a sentence appended to Layer 3's Dependencies naming the suppliers of the new §3.15; this unit's own text and Lean statements are unchanged, so it requires nothing more and loses nothing."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.3.4"
+from_fp = "0c5edd874802"
+to_fp = "1fc717608f87"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is a sentence appended to Layer 3's Dependencies naming the suppliers of the new §3.15; this unit's own text and Lean statements are unchanged, so it requires nothing more and loses nothing."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.3.5"
+from_fp = "eb6be0090339"
+to_fp = "46923b9cd2a0"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is a sentence appended to Layer 3's Dependencies naming the suppliers of the new §3.15; this unit's own text and Lean statements are unchanged, so it requires nothing more and loses nothing."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.3.6"
+from_fp = "ca61e34f02df"
+to_fp = "95e2eb8cb13f"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is a sentence appended to Layer 3's Dependencies naming the suppliers of the new §3.15; this unit's own text and Lean statements are unchanged, so it requires nothing more and loses nothing."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.3.7"
+from_fp = "1bd4fb5f6bd1"
+to_fp = "487843bd8da1"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is a sentence appended to Layer 3's Dependencies naming the suppliers of the new §3.15; this unit's own text and Lean statements are unchanged, so it requires nothing more and loses nothing."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.3.8"
+from_fp = "2d8086461d40"
+to_fp = "b5659bdf454c"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is a sentence appended to Layer 3's Dependencies naming the suppliers of the new §3.15; this unit's own text and Lean statements are unchanged, so it requires nothing more and loses nothing."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.3.9"
+from_fp = "24b7835e5c96"
+to_fp = "05dc699aa25c"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is a sentence appended to Layer 3's Dependencies naming the suppliers of the new §3.15; this unit's own text and Lean statements are unchanged, so it requires nothing more and loses nothing."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.3.9a"
+from_fp = "0b92deb0ff73"
+to_fp = "c60a81f965b3"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is a sentence appended to Layer 3's Dependencies naming the suppliers of the new §3.15; this unit's own text and Lean statements are unchanged, so it requires nothing more and loses nothing."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.Layer3"
+from_fp = "d7229ea58cf6"
+to_fp = "5d20ed8ea4d6"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is a sentence appended to Layer 3's Dependencies naming the suppliers of the new §3.15; this unit's own text and Lean statements are unchanged, so it requires nothing more and loses nothing."
