@@ -2316,8 +2316,8 @@ It leaves to other roadmaps, by section:
   fields: **GlobalShtukasAndFunctionFieldLanglands** Layers 0–1; the relative geometry over a
   mixed-characteristic base is a supplier gap there, and V. Lafforgue's `p`-adic estimate is its §1.22;
 - Gaitsgory's central sheaves over a curve, their unipotent monodromy, and nearby cycles of Hecke operators:
-  **NearbyCyclesAndCentralSheaves** §§9.4, 12.2; the weights and the constituents of these sheaves are a
-  supplier gap without an owner;
+  **NearbyCyclesAndCentralSheaves** §§9.4, 12.2. The weights and constituents remain a gap
+  for **GlobalShtukasAndFunctionFieldLanglands** over a finite field;
 - Bruhat–Tits and parahoric group schemes, Moy–Prasad filtrations and the Iwahori–Weyl group:
   **ReductiveGroupsPartII** RG2.3.3, RG2.3.6, RG2.4.1;
 - pinned Chevalley–Demazure groups, representations, structure theory and highest weights:
@@ -2459,7 +2459,7 @@ Frobenius classes at closed points.
   the spectrum of a complete mixed-characteristic discrete valuation ring and its fraction field),
   compatibly with base change to every fibre and to finite residue-field extensions.
 - §1.22: V. Lafforgue's estimate that for a split reductive group over a global function field and a
-  nonzero cuspidal Hecke eigenform of level `N` modulo a central lattice `Ξ`, with coefficients in `ℚ̄_p`
+  nonzero cuspidal Hecke eigenform of some level modulo a central lattice `Ξ`, with coefficients in `ℚ̄_p`
   and finite-order central character, the Newton point of the Satake parameter at
   every unramified place `v`, normalized by `v(q_v) = 1`, is dominated by half the sum of the
   positive coroots of the dual group (V. Lafforgue 2011, Proposition 2.1).
@@ -2474,18 +2474,22 @@ Frobenius classes at closed points.
   bundles with Iwahori level at `0` and further level at a finite set of points away from `0`, here `I(2)` at `∞`.
   If `M` is defined over the finite field `k`, this isomorphism is equivariant for the decomposition group at `0`,
   which acts on `Ψ(IC_W)` and on `M` (§12.2(7)).
-- Orientation: `Hk_W` of §1.5 pulls back along `pr_1` and pushes forward along `pr_2`. The Hecke operator of that
-  section pulls back along `P_1` and pushes forward along `P_0`. So take the first bundle here as `P_1` and the second
-  one as `P_0`. The kernel there is attached to the modification from `P_0` to `P_1`. If `IC_W` is attached to the
-  modification from the first bundle to the second one, apply the inversion of modifications to the kernel. It is an
-  isomorphism of the family over the curve, so it commutes with `Ψ`, and it keeps the actions of inertia and Frobenius.
-  It replaces `IC_μ` by `IC_(−w₀μ)`.
-- What no roadmap supplies (gap:equal-characteristic-central-sheaves): over the finite field `k`, the
-  monodromy filtration of `Ψ(IC_μ)` is its weight filtration, and its semisimplification is a sum of
+- Orientation: `Hk_W` of §1.5 pulls back along `pr_1` and pushes forward along `pr_2`.
+  NearbyCyclesAndCentralSheaves §12.2 pulls back along `P_1` and pushes forward along `P_0`.
+  Identify the first bundle with `P_1` and the second with `P_0`. Reversing the modification
+  sends `IC_μ` to `IC_(−w₀μ)`. This inversion over the curve commutes with `Ψ`, inertia and
+  Frobenius. Either orientation gives the same multiplicities in §1.9(ii), since inversion
+  identifies the two Schubert varieties and preserves their intersection Betti numbers.
+
+### Outstanding input for GlobalShtukasAndFunctionFieldLanglands
+
+- Over the finite field `k` (gap:equal-characteristic-central-sheaves), the monodromy filtration
+  of `Ψ(IC_μ)` is its weight filtration (Gabber's theorem, as used in HNY §4.3, p. 270).
+  Gaitsgory, Theorem 2, p. 5, supplies the monodromy operator. The semisimplification is a sum of
   Tate twists `IC_w(−i)` of intersection complexes of Iwahori orbit closures, `w` in the Iwahori–Weyl group,
   in which `IC_τ(−i)`, for `τ` the length-zero element indexing the zero-dimensional orbit of the support,
-  occurs as many times as the `2i`-th intersection Betti number of `Gr_{≤μ}` (Gaitsgory, Theorem 2, p. 5;
-  Görtz–Haines, Corollary 1.2, p. 3; HNY §4.3, pp. 270–271).
+  occurs as many times as the `2i`-th intersection Betti number of `Gr_{≤μ}`
+  (Görtz–Haines, Corollary 1.2, p. 3; HNY §4.3, pp. 270–271).
 
 ### From TauCetiRoadmap.ReductiveGroupsPartII
 
@@ -2524,6 +2528,11 @@ Frobenius classes at closed points.
   semicontinuity (§RD.3.43), common Newton vertices and the dense-open slope filtration
   (§§RD.3.44–RD.3.45), unit-root F-isocrystals, all of whose pointwise Frobenius slopes are zero
   (§RD.3.47), Kummer isocrystals (§RD.3.51).
+- RD.3, detection of convergence on a dense open (§RD.3.54): for a smooth curve with smooth formal
+  lift, a finite locally free module with integrable connection on its tube is convergent if its
+  restriction over a Zariski dense open of the special fibre is convergent; this criterion does not
+  assume Frobenius (the precise input used in Xu–Zhu §4.2.7, p. 45, and Miyatani proof of
+  Theorem 4.1.3, p. 30).
 - RD.4: specialization and cospecialization of de Rham cohomology (§RD.4.58) and the specialization
   and forget-supports square (§RD.4.59); these are maps under their smooth proper compactification
   hypotheses, not comparison isomorphisms.
@@ -2557,11 +2566,6 @@ Frobenius classes at closed points.
   (Crew's theorem, proved by Crew on curves; D'Addezio Theorem 3.4.4, p. 17); and, for an overconvergent F-isocrystal on `𝔾_m` that is
   unipotent at `0`, its logarithmic fibre at `0` (§RD.5.103) is isomorphic, compatibly with Frobenius, to its
   nearby cycles at `0` along the coordinate (Xu–Zhu Proposition 2.9.4, p. 24).
-- RD.3, detection of convergence on a dense open (§RD.3.54): for a smooth curve with smooth formal
-  lift, a finite locally free module with integrable connection on its tube is convergent if its
-  restriction over a Zariski dense open of the special fibre is convergent; this criterion does not
-  assume Frobenius (the precise input used in Xu–Zhu §4.2.7, p. 45, and Miyatani proof of
-  Theorem 4.1.3, p. 30).
 - What PadicDifferentialEquationsAndRigidCohomology must provide (gap:log-newton-semicontinuity):
   for a finite locally free convergent log-F-isocrystal with nilpotent residues on a smooth pair `(X, D)`
   over a finite field (§RD.5.101), with coefficients in a finite extension of `ℚ_p`, the conclusions of

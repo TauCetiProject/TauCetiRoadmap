@@ -423,7 +423,7 @@ For `G=GL₂` and `μ=(1,0)`, the stabilizer reduces to the opposite parabolic a
 
 ### Dependencies
 
-RelativeFarguesFontaine §§3.1–3.9, 4.7–4.13, 6.5–6.10, 7.0–7.6; ReductiveGroupsPartII §§RG2.1, RG2.3–RG2.4; DiamondsAndVStacks D3–D6; DiamondSixOperations §§S2, S4–S5; the Witt flag targets in GS0.
+RelativeFarguesFontaine §§3.1–3.9, 4.7–4.13, 6.5–6.10, 7.0–7.6; ReductiveGroupsPartII §§RG2.1, RG2.3–RG2.4; DiamondsAndVStacks D3–D6; DiamondSixOperations §§S2, S4–S5; the Witt flag targets in GS0. AdicCoefficientsAndComparisons L1 supplies `char-p-scheme-diamond-and-comparison-functor`.
 
 ## Layer GS0: Witt bounds, determinant lines and projective models
 
@@ -957,7 +957,7 @@ For type `λ=(2,1,0)` the Demazure tower chooses a rank-two quotient of `Q/pQ` a
 
 ### Dependencies
 
-The loop and divisor constructions of GS0; SchemeAndStackFoundations §§0.24–0.26 and Layers 1, 4; AlgebraicVectorBundles §§L0A–L0C; EnhancedDerivedSheaves §E2.8; ReductiveGroupsPartII §§RG2.3–RG2.4; CrystallineCohomology §§CR.1, CR.7; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.2, R07.6. SchubertGeometry §5.2 supplies the compatible-ideal calculus of Frobenius splittings.
+The loop and divisor constructions of GS0; SchemeAndStackFoundations §§0.24–0.26 and Layers 1, 4; AlgebraicVectorBundles §§L0A–L0C; EnhancedDerivedSheaves §E2.8; ReductiveGroupsPartII §§RG2.3–RG2.4; CrystallineCohomology §§CR.1, CR.7; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.2, R07.6. SchubertGeometry §5.2 supplies the compatible-ideal calculus of Frobenius splittings. AdicCoefficientsAndComparisons L1 supplies `char-p-scheme-diamond-and-comparison-functor`.
 
 ## Layer GS1: Semi-infinite geometry, ULA and relative perversity
 
@@ -1004,7 +1004,7 @@ Multiply `L` by a power of `ξ` to reduce to `L⊂B⁺`. This changes every rela
 
 ### 1.3 Semi-infinite strata and constant terms
 
-For a parabolic `P⁺⊂G` with Levi `M` and opposite `P⁻`, `Hck_{P±}→Hck_G` and `Hck_{P±}→Hck_M` give `CT_P=R(p⁺)_!(q⁺)*`. On bounded monodromic objects it identifies with `R(p⁻)_*R(q⁻)`!. For a Borel, on a one-leg geometric fibre with primitive equation `t`, the local strata are `S_λ=L U·λ(t)`. On a general geometric fibre the stratum of total cocenter weight `ν` is the union of products of these local strata over the distinct supports, with local labels summing to `ν`. The union of total-weight strata with `ν′≤ν` is closed as in VI.3.1; for a Borel this is the coroot order on all coweights, without requiring dominance; the attracting and repelling decompositions come from a regular central cocharacter of `M`.
+For a parabolic `P⁺⊂G` with Levi `M` and opposite `P⁻`, `Hck_{P±}→Hck_G` and `Hck_{P±}→Hck_M` give `CT_P=R(p⁺)_!(q⁺)*`. On bounded monodromic objects it identifies with `R(p⁻)_*R(q⁻)^!`. For a Borel, on a one-leg geometric fibre with primitive equation `t`, the local strata are `S_λ=L U·λ(t)`. On a general geometric fibre the stratum of total cocenter weight `ν` is the union of products of these local strata over the distinct supports, with local labels summing to `ν`. The union of total-weight strata with `ν′≤ν` is closed as in VI.3.1; for a Borel this is the coroot order on all coweights, without requiring dominance; the attracting and repelling decompositions come from a regular central cocharacter of `M`.
 
 `G` split for labels; bounded quasicompact Schubert support; coefficients killed by an integer prime to `p` initially, with derived adic passage supplied by L0. The cocenter degree is the sum of the combined local cocharacters over distinct geometric supports, counted once each. At collisions the ordered-leg labels add first; the support multiplicity is not an additional weight.
 
@@ -1135,7 +1135,7 @@ For a split integral model and one leg, restriction induces equivalences `D^ULA(
 
 Algebraically closed complete untilt `C`; split integral model; bounded quasicompact support; prime-to-p/derived adic coefficients.
 
-Use the cellwise locally constant perfect criterion, whose restriction over the strictly local trait is an equivalence (NearbyCyclesAndCentralSheaves §1.2 for the restriction to `Spd C`).
+Use the cellwise locally constant perfect criterion, whose restriction over the strictly local trait is an equivalence. For the related extension of the constant sheaf from `Spd C` to `Spd O_C`, see NearbyCyclesAndCentralSheaves §1.2.
 
 **Checks.**
 
@@ -1145,7 +1145,7 @@ Use the cellwise locally constant perfect criterion, whose restriction over the 
 
 ([FS](#source-fs), VI.6.7, p. 214; VI.7.4, pp. 217–219.)
 
-*Needs:* NearbyCyclesAndCentralSheaves §1.2; [ULA recognition by constant terms](#19-ula-recognition-by-constant-terms); [Integral bounded Grassmannian families](#030-integral-bounded-grassmannian-families); [Equal-characteristic Schubert models and coefficient comparison](#029-equal-characteristic-schubert-models-and-coefficient-comparison); AdicCoefficientsAndComparisons L1, `char-p-scheme-diamond-and-comparison-functor`; AdicCoefficientsAndComparisons L3, `rf-shriek-comparison-27-4`; EtaleDualityAndPerverseSheaves §2.2; AdicCoefficientsAndComparisons L3, `full-faithfulness-27-2`; AdicCoefficientsAndComparisons L3, `commutation-and-adjoints-27-1-27-3`.
+*Needs:* [ULA recognition by constant terms](#19-ula-recognition-by-constant-terms); [Integral bounded Grassmannian families](#030-integral-bounded-grassmannian-families); [Equal-characteristic Schubert models and coefficient comparison](#029-equal-characteristic-schubert-models-and-coefficient-comparison); AdicCoefficientsAndComparisons L1, `char-p-scheme-diamond-and-comparison-functor`; AdicCoefficientsAndComparisons L3, `rf-shriek-comparison-27-4`; EtaleDualityAndPerverseSheaves §2.2; AdicCoefficientsAndComparisons L3, `full-faithfulness-27-2`; AdicCoefficientsAndComparisons L3, `commutation-and-adjoints-27-1-27-3`.
 
 ### Perverse descent and flatness
 
@@ -2047,7 +2047,7 @@ Provide the following API.
 
 Assume `E/ℚ_p` finite, 𝓚 a connected parahoric `O_E`-model of a connected reductive group, and μ a geometric cocharacter conjugacy class. Over its reflex-field base, construct `𝓜_{𝓚,μ}` as the v-closure of the generic Schubert bound in the integral Grassmannian. Identify its reduced special fibre with `A_{𝓚,μ}`. No minuscule or tame-ramification hypothesis is imposed.
 
-Construct the bounded nearby-cycle comparison on these models, its constant-term compatibility and its support calculation from generic Satake. These supply the special-fibre identification, as in AGLR §§6.1–6.5. The general properties of the nearby-cycle functor on bounded ULA objects of the integral Hecke stack, that is the extension over `Spd O_C`, the compatibility with convolution and the formula for constant terms, are in NearbyCyclesAndCentralSheaves §2.5. This section owns the integral local models, their special fibres and the supports.
+Construct the bounded nearby-cycle comparison on these models, its constant-term compatibility and its support calculation from generic Satake. These supply the special-fibre identification, as in AGLR §§6.1–6.5. For the general parahoric statement on bounded ULA sheaves and the compatibility of nearby cycles with convolution and constant terms, see NearbyCyclesAndCentralSheaves §2.5.
 
 Provide the following API.
 
@@ -2063,7 +2063,7 @@ Provide the following API.
 
 ([AGLR](#source-aglr), Definition 4.11 and Example 4.12, p. 26, Propositions 6.7 and 6.13, pp. 33, 35, and Theorem 6.16, p. 36.)
 
-*Needs:* [Bounded admissible affine flag loci](#037-bounded-admissible-affine-flag-loci); [Integral parahoric ind-properness](#032-integral-parahoric-ind-properness); [Normalized equivalence](#416-normalized-integral-satake-equivalence); VStackSheavesAndLisseCategories VS1; DiamondSixOperations §§S2–S5; ReductiveGroupsPartII RG2.4; SchemeAndStackFoundations §§4.7–4.8, 4.14; NearbyCyclesAndCentralSheaves §2.5.
+*Needs:* [Bounded admissible affine flag loci](#037-bounded-admissible-affine-flag-loci); [Integral parahoric ind-properness](#032-integral-parahoric-ind-properness); [Normalized equivalence](#416-normalized-integral-satake-equivalence); VStackSheavesAndLisseCategories VS1; DiamondSixOperations §§S2–S5; ReductiveGroupsPartII RG2.4; SchemeAndStackFoundations §§4.7–4.8, 4.14.
 
 ### 4.18 Functoriality of integral local models
 
