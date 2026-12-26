@@ -343,6 +343,55 @@ scaled by `normGlobalDim C`⁻¹.
 - For `C = Vec` over ℂ, the section and counit at the unit have scalar `1`;
   using twice the section would give counit composite `2 ≠ 1`.
 
+### 1.9 Duals in the relative centre of a rigid inclusion
+
+Let A be a rigid monoidal category and B a monoidal subcategory stable
+under both left and right dualities, with its evaluation and coevaluation
+maps inherited from A. Specialize the native relative-centre carrier
+underlying §1.1 to the strong monoidal inclusion B → A. For (X, σ) and Y ∈ B,
+write R = Xᘁ for its right dual, with evaluation R ⊗ X → 1, and
+L = ᘁX for its left dual, with evaluation X ⊗ L → 1. Suppressing
+associators and unitors, the right half-braiding component is the mate
+
+R ⊗ Y → R ⊗ Y ⊗ X ⊗ R → R ⊗ X ⊗ Y ⊗ R → Y ⊗ R,
+
+using right coevaluation of X, σ_Y⁻¹ and right evaluation of X.
+The inverse component for the left half-braiding is the mate
+
+Y ⊗ L → L ⊗ X ⊗ Y ⊗ L → L ⊗ Y ⊗ X ⊗ L → L ⊗ Y,
+
+using left coevaluation of X, σ_Y and left evaluation of X.
+Prove that these mates are invertible using the dual pairings in B and
+the tensor and unit laws for σ. Prove naturality and the tensor and
+unit laws for the lifted half-braidings with the native coherences.
+
+Prove that the ambient evaluation and coevaluation maps are morphisms
+of the relative centre and that they satisfy the triangle identities
+there by faithfulness of the forgetful functor. Consequently the relative
+centre is rigid and forgetting identifies both lifted pairings with the
+chosen ambient pairings. This section uses the rigid monoidal hypotheses
+above, independently of the fusion, linearity and finiteness assumptions
+in the other sections of Layer 1.
+
+*Needs:* Tau Ceti's native relative centre, its tensor and faithful
+forgetful functor; Mathlib left and right exact pairings and monoidal
+coherence.
+
+V. Turaev and A. Virelizier state the rigid case in [On the graded
+center of graded categories](https://arxiv.org/abs/1208.5696v1), §4.2,
+printed p. 12, before the pivotal formula (18).
+
+**Checks.**
+
+- For the identity inclusion, compare both lifted pairings with the
+  ordinary centre through the native identity-inclusion equivalence,
+  using the pairing-preserving isomorphisms of duals.
+- For the full subcategory of trivial representations inside
+  finite-dimensional complex representations of C₂, the ambient sign
+  character lifts with the canonical interchange against trivial
+  representations. The lifted evaluation and coevaluation are the
+  ordinary pairings of the sign character with its dual.
+
 ### Examples
 
 The pointed and representation-category checks in 1.1 and 1.4–1.8 distinguish character products, dual mates and the averaging normalization.

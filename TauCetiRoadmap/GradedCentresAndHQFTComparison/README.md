@@ -107,16 +107,17 @@ preadditive, linear and finite-biproduct instances under the ambient
 hypotheses. Use the native monoidal identity-functor comparison for
 D=C.
 
-Lift split idempotents from C to the relative centre. Construct duals
-when C is rigid and D is closed under both duals. For pivotal C and a
-pivotal subcategory D, lift the pivotal structure and identify the left
-and right traces with those in C via the forgetful map on unit
-endomorphisms. If C is pure, prove that map is an isomorphism and
-purity lifts. For abelian C, lift kernels and cokernels using exact
-tensoring on both sides by F(Y), available when F(Y) has left and
-right duals in C. For the full one-object subcategory on the unit,
-purity makes the canonical unit half-braiding natural for every unit
-endomorphism. Use it to construct the monoidal equivalence with C.
+Lift split idempotents from C to the relative centre. Use the inherited
+left and right duals from OcneanuRigidity §1.9 when C is rigid and D is
+stable under both dualities. For pivotal C and a pivotal subcategory D,
+lift the pivotal structure and identify both traces with those in C
+via the forgetful map on unit endomorphisms. If C is pure, prove that
+map is an isomorphism and purity lifts. For abelian C, lift kernels and
+cokernels using exact tensoring on both sides by F(Y), available when
+F(Y) has left and right duals in C. For the full one-object subcategory
+on the unit, purity makes the canonical unit half-braiding natural for
+every unit endomorphism. Use it to construct the monoidal equivalence
+with C.
 
 Set Z_G(C)=Z(C;C_e) using the neutral inclusion. Define Z_g(C) by
 underlying objects in C_g and prove the homogeneous decomposition and
@@ -125,7 +126,7 @@ centre of C_e using fullness of the neutral inclusion and the native
 identity-functor comparison on C_e. Verify the braided and pivotal
 structures in this identification.
 
-*Needs:* §0.1; OcneanuRigidity §§1.1–1.2; Mathlib native
+*Needs:* §0.1; OcneanuRigidity §§1.1–1.2, 1.9; Mathlib native
 `Center`, functors, natural isomorphisms, `Karoubi` and finite
 biproducts; TensorMoritaAndCentres §3.1; PivotalSpherical §§2.1, 3.1–3.4.
 
@@ -729,7 +730,11 @@ extension and identifies them only on the neutral centre.
 ### From OcneanuRigidity and the native relative centre
 
 OcneanuRigidity §§1.1–1.2 supply the basic centre of a monoidal functor
-and the identity-functor comparison. At the Tau Ceti pin use
+and the identity-functor comparison. Its §1.9 supplies the left and
+right duals, with the evaluation and coevaluation maps preserved by
+forgetting. Section 0.2 uses these pairings for the pivotal and trace
+comparison and for the neutral-component identification. At the
+Tau Ceti pin use
 `Functor.RelativeHalfBraiding`, `Functor.RelativeCenter`,
 `RelativeCenter.ext`, `RelativeCenter.forget`,
 `RelativeHalfBraiding.tensor`, `RelativeHalfBraiding.tensorUnit`, and
