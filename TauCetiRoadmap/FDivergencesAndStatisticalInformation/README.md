@@ -620,6 +620,10 @@ measure `γ_f`.
 A Bayes estimator need not exist: use estimators whose risk tends to the Bayes risk, and the
 continuity of `p ↦ d_f(p, q)` away from `q`.
 
+*Sources.* Gerchinovitz–Ménard–Stoltz, Corollary 2, for the reduction of a function with values in
+`[0, 1]` to Bernoulli laws. Chen–Guntuboyina–Zhang, Lemma 3.3, for target 1 when the loss has values
+in `{0, 1}`, the priors are equal and `P` is constant.
+
 *Needs:* §2.3, §2.4, §2.7, §3.1, §3.2; Tau Ceti `klBin`, `klDiv_bernoulliMeasure`; Mathlib
 `InformationTheory.klDiv_compProd_eq_add`.
 
@@ -761,7 +765,9 @@ inequality for `f` along the two events.
    (`jensenShannon_eq_fDiv`), whose second derivative is `α (1 − α) / (x (α x + 1 − α))`.
 2. *First properties.* `JS_α(μ, ν) = JS_{1−α}(ν, μ)`; it is `0` for `α ∈ {0, 1}`; for `0 < α < 1` it
    is finite, and is `0` if and only if `μ = ν`; data processing.
-3. *Against Hellinger divergences* (Degenne). For `0 < α < 1` and `0 < β < 1`,
+3. *Against Hellinger divergences* (Cheng–Hirche–Rouzé, Lemma 3.7 and Corollary 3.8, with
+   `λ = 1 − β`, for probability measures and more generally for quantum states). For `0 < α < 1` and
+   `0 < β < 1`,
    `JS_α(μ, ν) ≤ ((1 − α)^(1−β) α^β / (β^(1−β) (1 − β)^β)) · (1 − β) · hellingerDiv β μ ν`
    (`jensenShannon_le_hellingerDiv`). In particular `JS_α ≤ α hellingerDiv (1 − α)`,
    `JS_α ≤ α klDiv`, and `JS_α ≤ α^(1−β) hellingerDiv (1 − β)` for `0 ≤ β ≤ 1/2`.
@@ -919,6 +925,10 @@ holds `ξ`-almost everywhere; integrate it with §5.1, which allows infinite val
    side is also `renyiDiv a (κ ∘ₘ μ) (η ∘ₘ ν) + condRenyiDiv a (κ†μ) (η†ν) (renyiMeasure a (κ ∘ₘ μ)
    (η ∘ₘ ν))`.
 
+*Sources.* Polyanskiy–Wu, §7.12: the conditional divergence is in Definition 7.24, and the chain rule
+is (7.77), where the Rényi measure (7.78) is called the tilting of `μ` towards `ν`. Target 3 is the
+same rule with the other variable first.
+
 *Route.* With `ρ` the Rényi measure, whose density with respect to `ν` is `(dμ/dν)^a` up to a
 constant, `d(μ ⊗ₘ κ)/d(ν ⊗ₘ η) = (dμ/dν) · d(μ ⊗ₘ κ)/d(μ ⊗ₘ η)` and
 `d(ρ ⊗ₘ κ)/d(ρ ⊗ₘ η) = d(μ ⊗ₘ κ)/d(μ ⊗ₘ η)`. So the Hellinger integrals are proportional. At `a = 1`
@@ -1041,7 +1051,9 @@ Let `π_α = boolMeasure α (1 − α)` and `ξ` range over probability measures
 
 For a divergence function `f`, a measure `μ` and a kernel `κ`:
 `mutualInfoLeft f μ κ = inf_ξ fDiv f (μ × ξ) (μ ⊗ₘ κ)` and
-`mutualInfoRight f μ κ = inf_ξ fDiv f (μ ⊗ₘ κ) (μ × ξ)`, over probability measures `ξ`.
+`mutualInfoRight f μ κ = inf_ξ fDiv f (μ ⊗ₘ κ) (μ × ξ)`, over probability measures `ξ`. The right
+information is the `f`-informativity of Csiszár (1972); the left one is the right one for the
+conjugate function (§1.3).
 
 **Targets.**
 
@@ -1070,6 +1082,10 @@ Mathlib's `Kernel.discard Θ`, and `R` for the Bayes risk of `P`.
 2. *Fano.* `ENNReal.ofReal (klBin R R₀) ≤ mutualInfo (π ⊗ₘ P)`
    (`ofReal_klBin_bayesRisk_le_mutualInfo`).
 
+*Sources.* Chen–Guntuboyina–Zhang, Theorem 3.2, is the second inequality of target 1 for a loss with
+values in `{0, 1}`; Gerchinovitz–Ménard–Stoltz extend Fano's inequality to random variables with
+values in `[0, 1]`.
+
 *Route.* §3.6 for the experiment `P` and the constant experiment `ξ`; the Bayes risk of a constant
 experiment is `R₀`, for every `ξ`.
 
@@ -1092,9 +1108,7 @@ the midpoint `N(1/2, 1)`) and countable products (§5.6) explicit.
 
 ## Downstream consumers
 
-- The theory of e-variables: the growth rates of e-variables between two hypotheses are
-  Kullback–Leibler, Rényi and Chernoff divergences (§§5.2–5.4, §5.7), and the expected logarithm of
-  an e-variable is an extended integral (§5.1).
+- The theory of e-variables: the expected logarithm of an e-variable is an extended integral (§5.1).
 - Lower bounds on the sample complexity of testing, in the fixed-sample and sequential settings,
   start from §3.6, §5.2 and §6.4.
 
@@ -1348,15 +1362,24 @@ RenyiDivergenceAndPrivacy, whose workers may copy it under the same conditions.
 
 - J. Bretagnolle, C. Huber, *Estimation des densités : risque minimax*, Z.
   Wahrscheinlichkeitstheorie verw. Gebiete 47 (1979), 119–137.
-- R. Degenne, *An inequality between Jensen–Shannon and Hellinger divergences*, note. Theorem 3 and
-  Corollary 4 are §4.5 target 3.
+- X. Chen, A. Guntuboyina, Y. Zhang, *On Bayes risk lower bounds*, J. Mach. Learn. Res. 17 (2016),
+  no. 218, 1–58; arXiv:1410.0503. Lower bounds on Bayes risks by `f`-informativities (§3.6, §6.4).
+- H.-C. Cheng, C. Hirche, C. Rouzé, *Sample complexity of locally differentially private quantum
+  hypothesis testing*, IEEE International Symposium on Information Theory (2024), 2921–2926; full
+  version arXiv:2406.18658. Lemma 3.7 and Corollary 3.8 of the full version are §4.5 target 3.
+- I. Csiszár, *A class of measures of informativity of observation channels*, Period. Math. Hungar.
+  2 (1972), 191–213: the right `f`-mutual information (§6.3).
 - M. H. DeGroot, *Uncertainty, information, and sequential experiments*, Ann. Math. Statist. 33
   (1962), 404–419.
 - T. van Erven, P. Harremoës, *Rényi divergence and Kullback–Leibler divergence*, IEEE Trans.
   Inform. Theory 60 (2014), 3797–3820; arXiv:1206.2459.
+- S. Gerchinovitz, P. Ménard, G. Stoltz, *Fano's inequality for random variables*, Statist. Sci. 35
+  (2020), 178–201; arXiv:1702.05985 (§3.6, §6.4).
 - F. Liese, I. Vajda, *On divergences and informations in statistics and information theory*, IEEE
   Trans. Inform. Theory 52 (2006), 4394–4412.
 - J. Lin, *Divergence measures based on the Shannon entropy*, IEEE Trans. Inform. Theory 37 (1991),
   145–151.
+- Y. Polyanskiy, Y. Wu, *Information Theory: From Coding to Learning*, Cambridge University Press,
+  2024, §7.12: the chain rule for Rényi divergences (§5.5).
 - I. Sason, S. Verdú, *f-divergence inequalities*, IEEE Trans. Inform. Theory 62 (2016), 5973–6006.
 - A. B. Tsybakov, *Introduction to Nonparametric Estimation*, Springer, 2009, §2.4.
