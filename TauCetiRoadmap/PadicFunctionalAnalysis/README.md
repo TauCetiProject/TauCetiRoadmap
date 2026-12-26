@@ -456,9 +456,10 @@ the weighted max-norm `‖x‖_c = max_i c_i |x_i|` attains its infimum on every
 subspace of `K^ι`. More generally, let `F ⊇ K` be a field with a nonarchimedean absolute value
 extending that of `K`: the infimum of `‖·‖_c` over the `F`-points of a nonempty affine subspace
 defined over `K` is attained at a point of `K^ι`. Only the finiteness of `ι` and the form of the
-norm, for which the standard basis is orthogonal, are used. For `c ≡ 1` and a linear subspace, the
-statement over `F` says that the max-norm distance from a `K`-rational vector to the span of
-`K`-rational vectors does not drop when the coefficients range over `F`. Route: elimination along
+norm, for which the standard basis is orthogonal, are used. For `c ≡ 1` and the affine subspace
+`T + W`, with `T` a `K`-rational vector and `W` the span of `K`-rational vectors, the statement
+over `F` says that the max-norm distance from `T` to `W` does not drop when the coefficients of
+the spanning vectors range over `F`. Route: elimination along
 a direction of the subspace. If the subspace has two `K`-points `y ≠ z`, choose `k` with
 `c_k |y_k − z_k| = ‖y − z‖_c`; the map `x ↦ x − λ(x)(y − z)` with `λ(x) = x_k/(y_k − z_k)` sends
 the subspace, and its `F`-points, into the part where `x_k = 0`, and it does not raise `‖·‖_c`,
@@ -1665,6 +1666,9 @@ and [LWX] §§2–3, Lemma 3.15.
 
 ## Downstream consumers
 
+- ActivationOfProjectedProductsPartIII §1.3 consumes the distance attainment of
+  §1.5 over `K` in its pivot steps, for a vector of greatest depth among those
+  leading at a given index.
 - AdicSpacesPartII §R0.4 consumes the gauge contract of §0.4, under the names
   `tateGauge`, `exists_tateSeminorm`, `tateGauge_eq_zero_iff`,
   `tateGauge_equiv` and `tateGauge_rpow`, which are the pinned
