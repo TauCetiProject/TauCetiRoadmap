@@ -255,6 +255,8 @@ for the least index `i` with `X_i^{d i} ∣ X^s`, and `X^s` itself when there is
 
 *Proof route.* Jouanolou's elementary proof as restated by Busé (proof of Theorem 3.8), with the
 nonvanishing of the ideal from a Macaulay determinant. Write `𝔄 = resultantIdeal (genericForm ℤ d)`.
+For `n = 0` there is no coefficient, `ℤ[U] = ℤ`, every ideal in question is the unit ideal and
+`r = 1` (§1.2, *Checks*), so let `n ≥ 1`.
 
 1. *`𝔄` contains an element with value `1` at `(X_i^{d i})`.* Fix a linear order on `σ` and let
    `t = ∑ (d i − 1) + 1`. Every monomial of degree `t` is divisible by some `X_i^{d i}`, so each
@@ -430,7 +432,7 @@ degree-zero inertia ideal (§2.1, flat coefficient rings) and sends `Res` to a u
 - **Divisibility** (`resultant_dvd_of_le`): if `(G) ⊆ (F)` for forms `F`, `G` of positive degrees
   `d`, `e`, then `Res(F) ∣ Res(G)` (Jouanolou, §5.6, as stated in Busé–Dedieu, (1.8)).
 - **Generalized divisibility** (`resultant_pow_dvd`): if `G i ∈ (F)^{μ i}` for every `i`, then
-  `Res(F)^{∏ μ} ∣ Res(G)` (Busé–Mourrain, §2.1.2; Jouanolou, §6.2).
+  `Res(F)^{∏ μ} ∣ Res(G)` (Busé–Mourrain, §2.1.2; Jouanolou, Proposition 6.2.1).
 - **Linear change of coordinates** (`resultant_linearSubst`):
   `Res(F ∘ M) = det(M)^{∏ d} Res(F)` for every square matrix `M` (Jouanolou, §5.13.1, as used in
   Busé–Jouanolou, proof of Proposition 4.13).
@@ -442,7 +444,7 @@ degree-zero inertia ideal (§2.1, flat coefficient rings) and sends `Res` to a u
 forms, both sides lie in the degree-zero inertia ideal after inverting `det M` (the two families
 generate the same ideal there; §2.1, flat coefficient rings), `det M` is prime and does not divide
 `Res`, and the degrees of §§3.1–3.2 and the identity matrix fix the factor. Divisibility is
-Jouanolou's §5.6 and generalized divisibility his §6.2.
+Jouanolou's §5.6 and generalized divisibility his Proposition 6.2.1.
 
 *Needs:* §§2.1–2.2, 3.1–3.2; Tau Ceti `MvPolynomial.linearSubst`, `MvPolynomial.linearSubst_X`,
 `MvPolynomial.IsHomogeneous.linearSubst`; Mathlib `Matrix.det`.
@@ -464,7 +466,7 @@ Jouanolou's §5.6 and generalized divisibility his §6.2.
   bijection `e : σ ≃ τ` does not change the resultant.
 
 *Proof route.* Renaming transports the generic forms, the inertia ideal and the normalization.
-For the permutation, `F ∘ e` is the renaming along `e` of the forms `rename e⁻¹ ∘ F`, which are
+For the permutation, `F ∘ e` is the renaming along `e⁻¹` of the forms `rename e ∘ F`, which are
 the linear substitution of `F` by a permutation matrix `P`, so §3.3 gives the factor
 `det(P)^{∏ d} = sign(e)^{∏ d}`.
 
@@ -538,7 +540,7 @@ element `a` of `resultantIdeal F` has `x_i^N a = 0` for a nonzero coordinate `x_
   the image of `universalResultant d` in `k[U]` is prime (Busé–Dedieu, Theorem (1.7);
   Busé–Jouanolou, §2.1 and Proposition 2.3).
 
-*Proof route.* Jouanolou's passage from the prime fields to every ring (his (3.3.7)–(3.3.9)).
+*Proof route.* From the prime fields to every ring, through the flatness of a cokernel over `ℤ`.
 Write `Res = universalResultant d`, `B = ℤ[U][X] ⧸ (genericForm ℤ d)` and `B_j` for its
 localization at `X j`. For `n = 0` every ideal in question is the unit ideal and `Res = 1`
 (§1.2, *Checks*), so let `n ≥ 1`. By §1.2 and §2.1 the kernel of `ℤ[U] → B_j` is `(Res)`, so
@@ -783,8 +785,8 @@ uses §§2.1–2.2.
 
 - (`resultant_fin_two`): for `F`, `G` homogeneous of degrees `m, n ≥ 1` in `X 0, X 1`,
   `resultant ![m, n] ![F, G] = F.binaryResultant G m n`, Tau Ceti's Sylvester resultant of the
-  dehomogenizations at the formal degrees `m, n` (Jouanolou, §5.2; Demazure, no. 4, Example 3,
-  for Bourbaki's resultant of the dehomogenizations at `X 1 = 1`).
+  dehomogenizations at the formal degrees `m, n` (Demazure, no. 4, Example 3, for Bourbaki's
+  resultant of the dehomogenizations at `X 1 = 1`).
 
 Target in prose: for polynomials `p, q` with `deg p ≤ m`, `deg q ≤ n`, the resultant of
 `Polynomial.homogenize p m` and `Polynomial.homogenize q n` is Mathlib's
@@ -1104,8 +1106,11 @@ and Zariski's formula among them (Layer 6).
   formalism of this roadmap; a roadmap for them would consume the mixed volumes of
   [BernsteinKushnirenkoRootCounts] Layer 1.
 - The resultant of a vector bundle as a relative divisor, and the complexes whose determinants
-  compute it, are [Resultants] Layer 4; its §4.7 compares the divisor of `⊕ᵢ 𝒪(dᵢ)` on `ℙⁿ⁻¹`
-  with the resultant of forms. No section here uses that roadmap.
+  compute it, are Resultants Layer 4; its §4.7 compares the divisor of `⊕ᵢ 𝒪(dᵢ)` on `ℙⁿ⁻¹`
+  with the resultant of forms, and restates for the equation of that divisor the statements of
+  §3.7 (over every ring `k` its image generates the degree-zero inertia ideal of the generic
+  forms and is a nonzerodivisor, and that ideal is prime when `k` is a domain); §3.7 here owns
+  those statements. No section here uses that roadmap.
 - Chow forms of cycles in `ℙⁿ` are [AlgebraicModuliForArithmeticGeometry] §1.6, and the heights
   of subvarieties defined through them are [ChowFormsAndHeightsOfSubvarieties], in the family
   RiemannHypothesisForDirichletLFunctions. Resultants of `n + 1` forms on a projective variety
@@ -1200,8 +1205,8 @@ and Zariski's formula among them (Layer 6).
 
 Jouanolou's memoir, Gelfand–Kapranov–Zelevinsky and Demazure's notes are the classical sources
 of the theory. The statements of this roadmap were checked against the sources marked *read*;
-the locators given for Jouanolou were not checked in the memoir itself, and most are those under
-which Busé, Busé–Jouanolou, Busé–Mourrain and Busé–Dedieu state the results.
+the locators given for Jouanolou were not checked in the memoir itself, and each is one under
+which Busé–Jouanolou, Busé–Mourrain or Busé–Dedieu cite the memoir.
 
 - L. Busé, *Elimination theory in codimension one and applications*, INRIA Research Report
   RR-5918 (2006, last updated March 2013), HAL inria-00077120v3. *Read.* Used: Proposition 3.1
@@ -1238,8 +1243,8 @@ which Busé, Busé–Jouanolou, Busé–Mourrain and Busé–Dedieu state the re
   degree in the coefficients of the last form), Proposition 5 and its proof (scaling and
   multiplicativity), Example 3 (two variables).
 - J.-P. Jouanolou, *Le formalisme du résultant*, Adv. Math. 90 (1991), 117–263. Not read; the
-  locators used are Proposition 2.3, Proposition 2.7, (3.3.7)–(3.3.9), Lemma 4.8.9, §§5.2,
-  5.6–5.9, 5.11.2, 5.12, 5.13.1, 5.13.2, 6.2.
+  locators used are Propositions 2.3, 2.7 and 6.2.1, Lemma 4.8.9, and §§5, 5.3, 5.6–5.9, 5.11.2,
+  5.12, 5.13.1, 5.13.2.
 - F. S. Macaulay, *Some formulae in elimination*, Proc. London Math. Soc. 35 (1902), 3–27. Used
   through D'Andrea, §3.4.
 - O. Zariski, *Generalized weight properties of the resultant of `n + 1` polynomials in `n`
@@ -1260,4 +1265,3 @@ which Busé, Busé–Jouanolou, Busé–Mourrain and Busé–Dedieu state the re
 [AlgebraicModuliForArithmeticGeometry]: ../AlgebraicModuliForArithmeticGeometry/README.md
 [BernsteinKushnirenkoRootCounts]: ../BernsteinKushnirenkoRootCounts/README.md
 [ChowFormsAndHeightsOfSubvarieties]: ../RiemannHypothesisForDirichletLFunctions/ChowFormsAndHeightsOfSubvarieties/README.md
-[Resultants]: ../Resultants/README.md

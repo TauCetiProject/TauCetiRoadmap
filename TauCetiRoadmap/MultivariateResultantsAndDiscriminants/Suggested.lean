@@ -129,6 +129,17 @@ theorem universalResultant_spec {d : σ → ℕ} (hd : ∀ i, 0 < d i) :
 def resultant (d : σ → ℕ) (F : σ → MvPolynomial σ R) : R :=
   coeffEval d F (universalResultant d)
 
+/-- The normalization `Res(X_i ^ d_i) = 1`. -/
+theorem resultant_X_pow {d : σ → ℕ} (hd : ∀ i, 0 < d i) :
+    resultant d (fun i ↦ (X i ^ d i : MvPolynomial σ R)) = 1 := by
+  sorry
+
+/-- The resultant of forms of degrees `d` is an inertia form of these forms. -/
+theorem C_resultant_mem_inertiaIdeal {d : σ → ℕ} (hd : ∀ i, 0 < d i)
+    (F : σ → MvPolynomial σ R) (hF : ∀ i, (F i).IsHomogeneous (d i)) :
+    C (resultant d F) ∈ inertiaIdeal F := by
+  sorry
+
 section MacaulayMatrix
 
 variable [LinearOrder σ]
@@ -150,90 +161,17 @@ def macaulayMatrix (d : σ → ℕ) (F : σ → MvPolynomial σ R) (t : ℕ) :
 
 end MacaulayMatrix
 
-/-- Over every coefficient ring the image of the universal resultant generates the degree-zero
-inertia ideal of the generic forms. -/
-theorem resultantIdeal_genericForm (k : Type*) [CommRing k] {d : σ → ℕ} (hd : ∀ i, 0 < d i) :
-    resultantIdeal (genericForm k d) =
-      Ideal.span {(universalResultant d).map (Int.castRingHom k)} := by
-  sorry
-
-/-- The image of the universal resultant in the coefficient ring over any nontrivial `k` is a
-nonzerodivisor. -/
-theorem map_universalResultant_mem_nonZeroDivisors (k : Type*) [CommRing k] [Nontrivial k]
-    {d : σ → ℕ} (hd : ∀ i, 0 < d i) :
-    (universalResultant d).map (Int.castRingHom k) ∈ nonZeroDivisors (CoeffRing k σ d) := by
-  sorry
-
-/-- For at least one variable, the universal resultant stays prime over every domain. -/
-theorem prime_map_universalResultant (k : Type*) [CommRing k] [IsDomain k] [Nonempty σ]
-    {d : σ → ℕ} (hd : ∀ i, 0 < d i) :
-    Prime ((universalResultant d).map (Int.castRingHom k)) := by
-  sorry
-
 /-- For at least one variable, the universal resultant is a prime element of `ℤ[U]`. -/
 theorem prime_universalResultant [Nonempty σ] {d : σ → ℕ} (hd : ∀ i, 0 < d i) :
     Prime (universalResultant d) := by
   sorry
 
+/-! ## Layer 3: formal properties -/
+
 /-- Homogeneity of degree `∏_{j ≠ i} d j` in the coefficients of the form of index `i`. -/
 theorem isWeightedHomogeneous_universalResultant {d : σ → ℕ} (hd : ∀ i, 0 < d i) (i : σ) :
     (universalResultant d).IsWeightedHomogeneous
       (fun c : CoeffIndex σ d ↦ if c.1 = i then 1 else 0) (∏ j ∈ Finset.univ.erase i, d j) := by
-  sorry
-
-/-- Isobarity: weighting `U_{i,s}` by the exponent of the variable `X_k` in `s`, the universal
-resultant is homogeneous of degree `∏ j, d j`. -/
-theorem isWeightedHomogeneous_universalResultant_exponent {d : σ → ℕ} (hd : ∀ i, 0 < d i)
-    (k : σ) :
-    (universalResultant d).IsWeightedHomogeneous
-      (fun c : CoeffIndex σ d ↦ (c.2.1 : σ →₀ ℕ) k) (∏ j, d j) := by
-  sorry
-
-/-- The normalization `Res(X_i ^ d_i) = 1`. -/
-theorem resultant_X_pow {d : σ → ℕ} (hd : ∀ i, 0 < d i) :
-    resultant d (fun i ↦ (X i ^ d i : MvPolynomial σ R)) = 1 := by
-  sorry
-
-/-- The resultant of forms of degrees `d` is an inertia form of these forms. -/
-theorem C_resultant_mem_inertiaIdeal {d : σ → ℕ} (hd : ∀ i, 0 < d i)
-    (F : σ → MvPolynomial σ R) (hF : ∀ i, (F i).IsHomogeneous (d i)) :
-    C (resultant d F) ∈ inertiaIdeal F := by
-  sorry
-
-/-- Specialization of the degree-zero inertia ideal, up to radical. -/
-theorem resultantIdeal_le_radical {d : σ → ℕ} (hd : ∀ i, 0 < d i)
-    (F : σ → MvPolynomial σ R) (hF : ∀ i, (F i).IsHomogeneous (d i)) :
-    resultantIdeal F ≤ (Ideal.span {resultant d F}).radical := by
-  sorry
-
-/-- The resultant vanishes exactly when the forms have a common zero other than `0` over an
-algebraic closure. -/
-theorem resultant_eq_zero_iff {K : Type*} [Field K] {d : σ → ℕ} (hd : ∀ i, 0 < d i)
-    (F : σ → MvPolynomial σ K) (hF : ∀ i, (F i).IsHomogeneous (d i)) :
-    resultant d F = 0 ↔
-      ∃ x : σ → AlgebraicClosure K, x ≠ 0 ∧ ∀ i, aeval x (F i) = 0 := by
-  sorry
-
-/-! ## Layer 3: formal properties -/
-
-/-- Multiplying the form of index `i` by `t` multiplies the resultant by `t ^ ∏_{j ≠ i} d j`. -/
-theorem resultant_update_smul {d : σ → ℕ} (hd : ∀ i, 0 < d i) (F : σ → MvPolynomial σ R)
-    (i : σ) (t : R) :
-    resultant d (Function.update F i (t • F i)) =
-      t ^ (∏ j ∈ Finset.univ.erase i, d j) * resultant d F := by
-  sorry
-
-/-- Permuting the forms and the variables together multiplies the resultant by the sign of the
-permutation to the power `∏ d i`. -/
-theorem resultant_perm {d : σ → ℕ} (hd : ∀ i, 0 < d i) (F : σ → MvPolynomial σ R)
-    (e : Equiv.Perm σ) :
-    resultant (d ∘ e) (F ∘ e) = ((Equiv.Perm.sign e : ℤ) : R) ^ (∏ i, d i) * resultant d F := by
-  sorry
-
-/-- Renaming the variables and the forms along the same bijection. -/
-theorem resultant_equiv {τ : Type*} [Fintype τ] [DecidableEq τ] {d : σ → ℕ}
-    (hd : ∀ i, 0 < d i) (F : σ → MvPolynomial σ R) (e : σ ≃ τ) :
-    resultant (d ∘ e.symm) (fun j ↦ rename e (F (e.symm j))) = resultant d F := by
   sorry
 
 /-- Elementary transformations: adding to one form a combination of the others. -/
@@ -252,6 +190,21 @@ theorem resultant_update_mul {d : σ → ℕ} (hd : ∀ i, 0 < d i) (F : σ → 
     resultant d (Function.update F i (G * H)) =
       resultant (Function.update d i a) (Function.update F i G) *
         resultant (Function.update d i b) (Function.update F i H) := by
+  sorry
+
+/-- Multiplying the form of index `i` by `t` multiplies the resultant by `t ^ ∏_{j ≠ i} d j`. -/
+theorem resultant_update_smul {d : σ → ℕ} (hd : ∀ i, 0 < d i) (F : σ → MvPolynomial σ R)
+    (i : σ) (t : R) :
+    resultant d (Function.update F i (t • F i)) =
+      t ^ (∏ j ∈ Finset.univ.erase i, d j) * resultant d F := by
+  sorry
+
+/-- Isobarity: weighting `U_{i,s}` by the exponent of the variable `X_k` in `s`, the universal
+resultant is homogeneous of degree `∏ j, d j`. -/
+theorem isWeightedHomogeneous_universalResultant_exponent {d : σ → ℕ} (hd : ∀ i, 0 < d i)
+    (k : σ) :
+    (universalResultant d).IsWeightedHomogeneous
+      (fun c : CoeffIndex σ d ↦ (c.2.1 : σ →₀ ℕ) k) (∏ j, d j) := by
   sorry
 
 /-- Divisibility: if the forms `G` lie in the ideal of the forms `F`, then `Res(F) ∣ Res(G)`. -/
@@ -283,6 +236,19 @@ theorem resultant_sum_mul {e : ℕ} (he : 0 < e) (F : σ → MvPolynomial σ R)
       M.det ^ (e ^ (Fintype.card σ - 1)) * resultant (fun _ ↦ e) F := by
   sorry
 
+/-- Permuting the forms, with their degrees, while the variables stay in place multiplies the
+resultant by the sign of the permutation to the power `∏ d i`. -/
+theorem resultant_perm {d : σ → ℕ} (hd : ∀ i, 0 < d i) (F : σ → MvPolynomial σ R)
+    (e : Equiv.Perm σ) :
+    resultant (d ∘ e) (F ∘ e) = ((Equiv.Perm.sign e : ℤ) : R) ^ (∏ i, d i) * resultant d F := by
+  sorry
+
+/-- Renaming the variables and the forms along the same bijection. -/
+theorem resultant_equiv {τ : Type*} [Fintype τ] [DecidableEq τ] {d : σ → ℕ}
+    (hd : ∀ i, 0 < d i) (F : σ → MvPolynomial σ R) (e : σ ≃ τ) :
+    resultant (d ∘ e.symm) (fun j ↦ rename e (F (e.symm j))) = resultant d F := by
+  sorry
+
 /-- The base change formula: substituting forms `g` of one common degree `e` into the forms `F`. -/
 theorem resultant_aeval {d : σ → ℕ} (hd : ∀ i, 0 < d i) {e : ℕ} (he : 0 < e)
     (F : σ → MvPolynomial σ R) (hF : ∀ i, (F i).IsHomogeneous (d i))
@@ -298,6 +264,40 @@ theorem resultant_update_last_X {n : ℕ} {d : Fin (n + 1) → ℕ} (hd : ∀ i,
     resultant (Function.update d (Fin.last n) 1) (Function.update F (Fin.last n) (X (Fin.last n))) =
       resultant (fun i : Fin n ↦ d i.castSucc)
         (fun i ↦ aeval (Fin.snoc (X : Fin n → MvPolynomial (Fin n) R) 0) (F i.castSucc)) := by
+  sorry
+
+/-- The resultant vanishes exactly when the forms have a common zero other than `0` over an
+algebraic closure. -/
+theorem resultant_eq_zero_iff {K : Type*} [Field K] {d : σ → ℕ} (hd : ∀ i, 0 < d i)
+    (F : σ → MvPolynomial σ K) (hF : ∀ i, (F i).IsHomogeneous (d i)) :
+    resultant d F = 0 ↔
+      ∃ x : σ → AlgebraicClosure K, x ≠ 0 ∧ ∀ i, aeval x (F i) = 0 := by
+  sorry
+
+/-- Specialization of the degree-zero inertia ideal, up to radical. -/
+theorem resultantIdeal_le_radical {d : σ → ℕ} (hd : ∀ i, 0 < d i)
+    (F : σ → MvPolynomial σ R) (hF : ∀ i, (F i).IsHomogeneous (d i)) :
+    resultantIdeal F ≤ (Ideal.span {resultant d F}).radical := by
+  sorry
+
+/-- Over every coefficient ring the image of the universal resultant generates the degree-zero
+inertia ideal of the generic forms. -/
+theorem resultantIdeal_genericForm (k : Type*) [CommRing k] {d : σ → ℕ} (hd : ∀ i, 0 < d i) :
+    resultantIdeal (genericForm k d) =
+      Ideal.span {(universalResultant d).map (Int.castRingHom k)} := by
+  sorry
+
+/-- The image of the universal resultant in the coefficient ring over any nontrivial `k` is a
+nonzerodivisor. -/
+theorem map_universalResultant_mem_nonZeroDivisors (k : Type*) [CommRing k] [Nontrivial k]
+    {d : σ → ℕ} (hd : ∀ i, 0 < d i) :
+    (universalResultant d).map (Int.castRingHom k) ∈ nonZeroDivisors (CoeffRing k σ d) := by
+  sorry
+
+/-- For at least one variable, the universal resultant stays prime over every domain. -/
+theorem prime_map_universalResultant (k : Type*) [CommRing k] [IsDomain k] [Nonempty σ]
+    {d : σ → ℕ} (hd : ∀ i, 0 < d i) :
+    Prime ((universalResultant d).map (Int.castRingHom k)) := by
   sorry
 
 /-! ## Layer 4: the Poisson formula and the Macaulay formula -/
