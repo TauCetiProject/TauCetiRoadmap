@@ -620,9 +620,9 @@ Subfactors 5.1, 6.1–6.4, 7.1–7.2.
 For a unitary fusion category C equipped with any braiding c, prove that
 every component `c_(X,Y)` is unitary, equivalently
 `c_(X,Y)† = c_(X,Y)⁻¹`. Preserve the actual given braiding rather than
-choose a different unitarily equivalent braiding. This is Galindo,
-Theorem 3.2 (preprint p. 4), with the corrected proof in
-arXiv:1209.2022v3.
+choose a different unitarily equivalent braiding. Galindo's article appeared
+in *Canadian Mathematical Bulletin* 57 (2014), 506–510. Theorem 3.2 and its
+corrected proof are on p. 4 of arXiv:1209.2022v3.
 
 Make the corrected centre argument explicit. Regard `(X,c_(−,X))` as an
 object of the ordinary centre, use the equivalence from the unitary centre
@@ -2722,10 +2722,11 @@ structure to the actions, modules and bimodules, and CA6 uses that twist.
 
 ## References
 
-- Galindo, [*On braided and ribbon unitary fusion categories*](https://arxiv.org/abs/1209.2022v3),
-  Theorem 3.2 (preprint p. 4), for automatic unitarity of every given
-  braiding on a unitary fusion category. Use v3's corrected centre proof,
-  not the original proof through Proposition 3.1.
+- Galindo, *On braided and ribbon unitary fusion categories*, Canadian
+  Mathematical Bulletin 57 (2014), 506–510. Theorem 3.2 gives automatic
+  unitarity of every given braiding on a unitary fusion category. Use the
+  corrected centre proof on p. 4 of [arXiv:1209.2022v3](https://arxiv.org/abs/1209.2022v3)
+  (6 December 2024).
 - Jones–Penneys, [*Operator algebras in rigid C*-tensor categories*](https://arxiv.org/abs/1611.04620),
   §§2–5, Theorems 3.8 (p. 22), 3.20 (p. 27), 3.24 (p. 29), 4.18 (p. 35),
   4.28 (p. 39) and 5.15 (p. 51), for internal algebra/module comparisons,
