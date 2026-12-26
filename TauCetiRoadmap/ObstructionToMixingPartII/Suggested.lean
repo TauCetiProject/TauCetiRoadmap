@@ -14,17 +14,15 @@ The headline theorems are these:
 
 * *Panel activation* (README 1.7(c)): in a valid environment, for a stock that fits it, a packed
   piece whose input slots carry all but a factor `e^(tol/2)` of the total payload has, whenever
-  `s ≤ tol`, a table that is ready at tolerance `tol`. It lacks readiness itself: `Ready` is a
-  statement about activation problems and their matrix certificates
-  (ActivationOfProjectedProductsPartII), whose sectors of slopes carry the angular measure of
-  PressureLawsAndTaggedPacketsPartIV, and about the cells, bricks, stocks and signed cell tables
-  of SimultaneousArithmeticRealization. Mathlib has Lebesgue measure on Euclidean space but no
-  angular measure, sector of slopes, activation problem or certificate; Tau Ceti has none of
-  these either.
+  `s ≤ tol`, a table that is ready at tolerance `tol`. It lacks readiness itself: `Ready`
+  (README 0.24(e)) is a statement about the activation problems that the sectors of the cells and
+  bricks of a stock form and about their matrix certificates (ActivationOfProjectedProductsPartII),
+  whose sectors of slopes carry the angular measure of PressureLawsAndTaggedPacketsPartIV. Mathlib
+  has Lebesgue measure on Euclidean space but no angular measure, sector of slopes, activation
+  problem or certificate; Tau Ceti has none of these either.
 * *The fit* (README 2.10(c)): for every stage `p` of ObstructionToMixing and every medium of `p`,
-  the stock of `p` fits the environment `e(p)`. It lacks the environments, cells, bricks, stocks
-  and the predicate `Fits` (SimultaneousArithmeticRealization), and the stages, rises, y-tiles,
-  tiles and media from which the stock of a stage is built (ObstructionToMixing).
+  the stock of `p` fits the environment `e(p)`. It lacks the stages, rises, y-tiles, tiles and
+  media from which the stock of a stage is built (ObstructionToMixing).
 * *Ready gates* (README 3.12, 3.14 and 3.15): a packed piece of the stock of `p` whose inputs
   contain every slot of every open layer has a table ready at tolerance `1/L`; the padded piece of
   every parade is packed, ready at `1/L` and agrees with its star on the seats; and the walk is
@@ -41,7 +39,10 @@ The headline theorems are these:
 
 The actions of a stock (README 1.1), on which ObstructionToMixingPartIII runs its veto, take values
 in length categories at a scale (HyperfiniteLengthCategories and its Parts II and III), which
-neither library has. The closure laws of scalars and signed cell tables (README 1.2), the laws of
+neither library has. The cells, bricks and stocks with the predicate `Fits`, the signed cell
+tables, scalars and readiness of README Layer 0 are carriers of these headlines, and the facts of
+that layer are lemmas; since declaring them makes no headline statable, they stay in the README.
+The closure laws of scalars and signed cell tables (README 1.2), the laws of
 packs (README 1.3(d)) and the switch calculus (README 4.17) are lemmas of the calculus, not
 headlines, and stay in the README; the matrix identities of the switch calculus are Mathlib's laws
 of `PEquiv.toMatrix`, from the module imported here.
