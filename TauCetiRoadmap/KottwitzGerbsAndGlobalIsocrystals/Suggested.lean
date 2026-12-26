@@ -10,10 +10,21 @@ It states, on Mathlib and Tau Ceti carriers, the gerb of a factor set and the au
 gerb (§§1.2–1.3), the gerb condition and the representations of a gerb with a commutative band
 (§§1.2, 2.1), the even rank of a representation of odd weight of the real gerb with two Checks
 (§4.2) and the global weights with the product formula (§5.2). The classification of gerbs by
-factor sets is already in Tau Ceti and is not restated. The other headlines (localization, the
-canonical classes of Tate and the endomorphism algebras of simple objects) are stated in the README
-only: each needs the canonical gerb `E(K/F)`, whose class `α₃(K/F)` is constructed in §3.1 and has
-no carrier in Mathlib or Tau Ceti at the pins.
+factor sets is already in Tau Ceti and is not restated.
+
+The other headlines are stated in the README only, since their carriers do not exist in Mathlib or
+Tau Ceti at the pins:
+
+* the canonical classes of Tate, localization and the endomorphism algebras of simple objects
+  (§§3.1, 5.1, 5.4) need the canonical gerb `E(K/F)`, whose class `α₃(K/F)` is constructed in §3.1,
+  and the category `Isoc_F` of §3.3;
+* the limit gerb with its canonical class, the comparison of `B(F,G)` with tensor functors
+  `Rep(G) → Isoc_F`, the determination of the class by its localizations, the fibre functors and
+  the gerb of Weil numbers (§§6.1–6.6) need the limit gerb `E_F` and `Isoc_F`;
+* the localization, the duality and the comparison of the global rigid gerb with `E_F` (Layer 7)
+  need the global rigid gerb of §7.3;
+* the comparison of `Isoc_F` with isoshtukas over a global function field (§§8.2–8.3) needs
+  `Isoc_F` and the category of isoshtukas.
 
 Every declaration carries its own hypotheses. No definition here rests on an admitted proof.
 -/
@@ -125,16 +136,18 @@ section Layer4
 
 open Quaternion
 
-set_option linter.concreteInstances false in
 /-- A representation of odd weight of the real gerb has even rank (README §4.2): a lift `e` of
 complex conjugation acts semilinearly, and `e²` acts by a negative real number. The real gerb is a
-non-split Galois gerb for `ℂ/ℝ` with character group `ℤ`. The action of `Gal(ℂ/ℝ)` on `ℤ` is a
-hypothesis, since no global instance exists. -/
-theorem even_finrank_of_odd_weight [DistribMulAction (ℂ ≃ₐ[ℝ] ℂ) ℤ] {E : Type*} [Group E]
-    (S : GroupExtension (BandPoints ℤ ℂ) E (ℂ ≃ₐ[ℝ] ℂ)) (hS : IsGaloisGerb S)
-    (hns : IsEmpty S.Splitting) {V : Type*} [AddCommGroup V] [Module ℂ V]
-    [FiniteDimensional ℂ V] (ρ : GerbRep ℝ ℂ ℤ S V) (n : ℤ) (hn : Odd n)
-    (hV : ρ.weightSpace n = ⊤) : Even (Module.finrank ℂ V) := by
+non-split Galois gerb for `ℂ/ℝ` with character group `ℤ`. The action of `Gal(ℂ/ℝ)` on `ℤ` is an
+explicit argument, since no global instance exists. -/
+theorem even_finrank_of_odd_weight
+    (action : DistribMulAction (ℂ ≃ₐ[ℝ] ℂ) ℤ) {E : Type*} [Group E]
+    (S : GroupExtension (BandPoints ℤ ℂ) E (ℂ ≃ₐ[ℝ] ℂ)) :
+    letI := action
+    ∀ (hS : IsGaloisGerb S) (hns : IsEmpty S.Splitting)
+      {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+      (ρ : GerbRep ℝ ℂ ℤ S V) (n : ℤ) (hn : Odd n)
+      (hV : ρ.weightSpace n = ⊤), Even (Module.finrank ℂ V) := by
   sorry
 
 /-- Check of README §4.2: no object of odd weight of the real gerb has rank one, since a vector

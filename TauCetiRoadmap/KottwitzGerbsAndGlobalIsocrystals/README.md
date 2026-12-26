@@ -588,8 +588,15 @@ CM field `K`, Galois over `ℚ`, let `W^K` be the group of the elements of `W` w
   division algebra over `ℚ(π)` with invariant `−s_w(π)[ℚ(π)_w:ℚ_p]` at `w | p`, `m/2` at a real
   place, and `0` at the other places (from §5.4).
 
-*Needs:* §5.4; §6.1; §6.2; ClassFieldTheory §10.1 (Brauer sequence); CurvesOverFiniteFields §1.1
-(Weil numbers of weight one).
+Route for the restrictions of `ξ_W`: by §6.4 the restriction of `ξ_ℚ` to `ℚ_u` is the image of
+`ξ_{ℚ_u}` under `D_{ℚ_u} → D_ℚ`. So the restriction of `ξ_W` is the image of `ξ_{ℚ_u}` under the map
+that is dual to the composite of `ω` with `X*(D_ℚ) → X*(D_{ℚ_u})`. This composite sends `π` to the
+slope of `ω(π)` at the chosen place, relative to `ℚ_u` (§§5.1–5.2): `s_v(π)` for `u = p`, `−m/2` for
+`u = ∞`, and `0` for the other `u`. If complex conjugation fixes `v`, then `s_v(π) = m/2`. In
+general the weight `m` does not determine `s_v(π)`: for `π = 2 + i` in the second Check, the slopes
+at the two places over `5` are `1` and `0`.
+*Needs:* §§5.1–5.2; §5.4; §6.1; §6.2; §6.4; ClassFieldTheory §10.1 (Brauer sequence);
+CurvesOverFiniteFields §1.1 (Weil numbers of weight one).
 
 **Checks.**
 - (inert prime) `K = ℚ(i)`, `p = 3`: one place `v` of `K` over `3`, `K_v = ℚ_9`, `K⁺_w = ℚ_3`. The
@@ -898,9 +905,10 @@ admissible for `K` if it contains the places that ramify in `K`, the places in `
 divisor class group of `K`, and the condition of the Conventions on stabilizers holds. Prove the
 statements of Layers 1–6 with the following suppliers and changes:
 
-- Layers 1 and 2 hold for every finite Galois extension of infinite fields. The comparison with
-  `GaloisGerb` in §1.2 is for `X` without `p`-torsion, `p` the characteristic, since `D_X` must be
-  smooth;
+- Layers 1 and 2 hold for every finite Galois extension of infinite fields. For the comparison with
+  `GaloisGerb` in §1.2 let `X` be finitely generated without `p`-torsion, `p` the characteristic.
+  Then `D_X` is smooth (GroupSchemesOverABase §2.1), and `GaloisGerb` is the notion of
+  SchemeAndStackFoundations §1.34 for smooth kernels in characteristic `p`;
 - §§3.1–3.3 hold; Kottwitz 2014 treats all local and global fields. The local class formation is in
   ClassFieldTheory Layer 6. The global class formation and the Brauer sequence are in
   ArithmeticGaloisDuality §R02.3.2, in place of ClassFieldTheory Layers 10 and 11. The isomorphisms
@@ -915,24 +923,29 @@ statements of Layers 1–6 with the following suppliers and changes:
 - the group extension `E_F` of §6.1 does not exist here. A point of `D_F(F̄)` has compatible
   `p^n`-th roots, so its image in `D_{K,S}(F̄)` consists of homomorphisms into `𝔽̄_q^×`, and the
   `p`-part of `ξ_{K,S}` does not lift. Define `E_F` as the affine fpqc gerbe over `F` with band
-  `D_F` and class `ξ_F ∈ H²_fpqc(F, D_F)`. In §§6.1, 6.4, 6.5 and 8.3 the cohomology of `D_F` over
-  `F`, over `F_u` and over an algebraic extension of `F` is fpqc cohomology; read `H^i_fpqc(F, D_F)`
-  for `H^i(Γ, D_F(F̄))`; the transition maps are surjective as maps of fpqc sheaves, and for a torus
-  the fpqc cohomology is Galois cohomology (Iakovenko 2022, Theorem 9.2, p. 26). In §6.2 replace
-  `Rep(E_F)` by the representations of this gerbe (TannakianCategories §3.3) and `H¹_alg(E_F, G)` by
-  the isomorphism classes of morphisms of gerbes `E_F → TORS(G)`, where `TORS(G)` is the gerbe of
-  fpqc `G`-torsors. In §6.3 take `b` in `Z¹_alg(E(K/F), G(K))` for some `K`, and `K ⊗_F V` for
-  `N_b(V)`;
+  `D_F` and class `ξ_F ∈ H²_fpqc(F, D_F)`, the unique class with the images `ξ_{K,S}` (§6.1). In
+  §§6.1, 6.4, 6.5 and 8.3 the cohomology of `D_F` over `F`, over `F_u` and over an algebraic
+  extension of `F` is fpqc cohomology; read `H^i_fpqc(F, D_F)` for `H^i(Γ, D_F(F̄))`. The transition
+  maps are surjective as maps of fpqc sheaves. For a torus the fpqc cohomology is Galois cohomology
+  (Iakovenko 2022, Theorem 9.2, p. 26). In §6.2 replace `Rep(E_F)` by the representations of this
+  gerbe (TannakianCategories §3.3) and `H¹_alg(E_F, G)` by the isomorphism classes of morphisms of
+  gerbes `E_F → TORS(G)`, where `TORS(G)` is the gerbe of fpqc `G`-torsors. In §6.3 take `b` in
+  `Z¹_alg(E(K/F), G(K))` for some `K`, and `K ⊗_F V` for `N_b(V)`;
 - in the limit statement of §6.4 let `C` be the constant field extension of degree `N`. Its local
-  degree at `v` is `N/gcd(N, deg v)`. Let `S'` contain places whose degrees have greatest common
-  divisor one; then the least common multiple of the local degrees is `N`;
+  degree at `v` is `N/gcd(N, deg v)`, with `deg v = [κ(v):𝔽_q]`. Let `S'` contain places whose
+  degrees have greatest common divisor one; then the least common multiple of the local degrees is
+  `N`;
 - the first target of §6.5 holds with `L = F ⊗_{𝔽_q} 𝔽̄_q`, whose finite extensions have trivial
-  Brauer group by Tsen's theorem. So `Isoc_F` has a fibre functor over `F ⊗ 𝔽̄_q` (Iakovenko 2022,
-  Theorem 9.1, p. 25). The splitting criterion holds with the pairs `(E,S')` of the changed limit
-  statement. The other targets of §6.5 are for number fields.
+  Brauer group by Tsen's theorem (SchemeAndStackFoundations §2.16). So `Isoc_F` has a fibre functor
+  over `F ⊗ 𝔽̄_q` (Iakovenko 2022, Theorem 9.1, p. 25). For a general `L/F` the hypothesis of §6.5 is
+  `Br(L') = 0` for every finite `L'/L`. Cohomological dimension at most one is not sufficient in
+  characteristic `p`, since it gives no condition on the `p`-part of `Br(L')`. The splitting
+  criterion holds with the pairs `(E,S')` of the changed limit statement. The other targets of §6.5
+  are for number fields.
 
 Section 6.6 and Layer 7 are for characteristic zero only.
-*Needs:* Layers 1–6; ArithmeticGaloisDuality §R02.3.2; ClassFieldTheory §§C.3–C.4 and Layer 6;
+*Needs:* Layers 1–6; SchemeAndStackFoundations §§1.34, 2.11 and 2.16; GroupSchemesOverABase §2.1;
+ArithmeticGaloisDuality §R02.3.2; ClassFieldTheory §§C.3–C.4 and Layer 6;
 VectorBundlesAndIsocrystals Layer 1; BunGAndNewtonStrata §0.6; TannakianCategories §§3.2–3.3.
 
 **Checks.**
@@ -943,32 +956,63 @@ VectorBundlesAndIsocrystals Layer 1; BunGAndNewtonStrata §0.6; TannakianCategor
   `[0] − [1]` has slope `1` at `t = 0`, slope `−1` at `t = 1` and slope `0` at all other places.
 - The map `x ↦ x^p` on `𝔾_m` is surjective for the fpqc topology, but `t` is not a `p`-th power in
   the separable closure of `𝔽_p(t)`.
+- For `X = ℤ/p` the group `D_X = μ_p` is not smooth. The group `D_X(F̄)` is trivial, so `Γ` is the
+  only extension of `Γ` by `D_X(F̄)`. But `H²_fppf(Spec F, μ_p)` is the `p`-torsion of `Br(F)`
+  (SchemeAndStackFoundations §2.11), and it is not zero for `F = 𝔽_p((t))`. So the extensions do not
+  give these classes.
+- Let `F = 𝔽_q(t)`, and let `L` be the union of the fields `F ⊗ 𝔽_{q^m}` with `p ∤ m`. Then `L` has
+  cohomological dimension one. The class in `Br(F)` with the invariants `1/p` at `t = 0` and `−1/p`
+  at `t = 1` is not zero in `Br(L)`, since the local degrees of the fields `F ⊗ 𝔽_{q^m}` are prime
+  to `p`. So `Isoc_F` has no fibre functor over `L`, by the first Check of §6.5.
 
 ### 8.2 Drinfeld's `φ`-spaces
 
 Let `F` be a global function field with field of constants `𝔽_q`. A `φ`-space over `F` is a
 finite-dimensional vector space `V` over `F ⊗ 𝔽̄_q` with a bijective map `φ : V → V` that is linear
 for `id ⊗ Frob_q` (Iakovenko 2022, Definition 6, p. 31, after Drinfeld 1988). These objects are also
-called isoshtukas. For a finite separable extension `L/F`, `a ∈ L^× ⊗ ℚ` and a place `w` of `L`, let
-`deg_w(a) = [κ(w):𝔽_q]·ord_w(a)`. Prove:
+called isoshtukas. The rank of `V` is its dimension over the field `F ⊗ 𝔽̄_q`. For a finite separable
+extension `L/F`, `a ∈ L^× ⊗ ℚ` and a place `w` of `L`, let `deg_w(a) = [κ(w):𝔽_q]·ord_w(a)`. Prove:
 
-- `φ`-spaces form an `F`-linear semisimple Tannakian category (Iakovenko 2022, Theorem 11.1(1), p.
-  32);
+- `φ`-spaces form an `F`-linear semisimple Tannakian category (Iakovenko 2022, §11.1, p. 31, and
+  Theorem 11.1(1), p. 32);
 - (Drinfeld) the simple `φ`-spaces are classified by the `Γ`-orbits in `F̄^× ⊗ ℚ`: to an element `a`
   belongs the smallest field `L ⊇ F` with `a ∈ L^× ⊗ ℚ`. The simple object has rank `[L:F]·d(a)`,
   where `d(a)` is the common denominator of the numbers `deg_w(a)`, and its endomorphism algebra is
   a central division algebra over `L` of degree `d(a)` with invariants `−deg_w(a) mod ℤ` (Theorem
   11.1, p. 32);
-- (band) tensor products of objects of types `a₁` and `a₂` have type `a₁a₂`, and the band of the
-  category is the pro-torus with character group `F̄^× ⊗ ℚ` (Proposition 11.1, p. 32; §11.2, p. 33).
+- (weights) for some `n` the space `V` has a model over `F ⊗ 𝔽_{q^n}` that `φ` preserves. On the
+  model `φ^n` is linear and commutes with `φ`, so its characteristic polynomial has coefficients in
+  `F`, and a power of each of its eigenvalues lies in `F̄^×`. The weights of `V` are the `n`-th roots
+  in `F̄^× ⊗ ℚ` of these eigenvalues, with multiplicity. They do not depend on `n` and the model. The
+  weights of the simple object of type `a` are the conjugates of `a` over `F`, each with
+  multiplicity `d(a)`;
+- (tensor products) the weights of `V₁ ⊗ V₂` are the products of a weight of `V₁` and a weight of
+  `V₂`, with multiplicity. Over `F` they are grouped into `Γ`-orbits, so the tensor product of
+  simple objects of types `a₁` and `a₂` can have several types. It is isotypic exactly when all
+  products of a conjugate of `a₁` and a conjugate of `a₂` are conjugate, and then its type is `a₁a₂`
+  (Proposition 11.1, p. 32; the printed statement omits this condition);
+- (band) after scalar extension along a sufficiently large finite extension of `F` in `F̄`
+  (TannakianCategories §4.1), a given `φ`-space is a direct sum of objects of rank one. Over `F̄`
+  the objects of rank one are classified by their weight, and every element of `F̄^× ⊗ ℚ` occurs. So
+  the band of the category is the pro-torus with character group `F̄^× ⊗ ℚ` (after §11.2, p. 33).
   The map `a ↦ (deg_w(a))_w` is an isomorphism of `Γ`-modules `F̄^× ⊗ ℚ ≅ X*(D_F)`, because the
-  class groups of degree zero and the groups of constants are finite (§12.4, p. 35);
-- (localization) for a place `u` of `F`, the completion of the simple object of type `a` at `u` is a
-  sum over the places `w | u` of `L` of isocrystals over `F_u` that are isotypic of slope
-  `deg_w(a)/[L_w:F_u]` and of rank `d(a)[L_w:F_u]` (Theorem 11.2, p. 33).
+  class groups of degree zero and the groups of constants are finite ((11.1), p. 31, and §12.4,
+  p. 35);
+- (localization) for a place `u` of `F`, the completion `V ⊗̂_F F_u` ((11.9), p. 33) of the simple
+  object `V` of type `a` is a sum over the places `w | u` of `L` of isocrystals over `F_u` that are
+  isotypic of slope `deg_w(a)/[L_w:F_u]` and of rank `d(a)[L_w:F_u]` (Theorem 11.2, p. 33).
 
+Route for the band: let `V` be simple of type `a`. The algebra `End(V) ⊗_F F̄` is the product, over
+the `F`-embeddings `L → F̄`, of matrix algebras of degree `d(a)`. It has `[L:F]·d(a)` orthogonal
+primitive idempotents. This number is the rank of `V`, so each idempotent cuts out an object of rank
+one. On a model of an object of rank one over a finite extension `F'` of `F`, `φ^n` is the
+multiplication by an element of `F'^×`; its `n`-th root is the weight. If two objects of rank one
+have the same weight, then the tensor product of the first with the dual of the second has the
+weight `1`. By the classification of the simple objects, the `φ`-space over `F` that underlies it is
+a sum of unit objects, so the two objects are isomorphic. The weights multiply under the tensor
+product, because `φ₁^n ⊗ φ₂^n = (φ₁ ⊗ φ₂)^n` on models over the same `F ⊗ 𝔽_{q^n}`.
 *Needs:* §3.3; VectorBundlesAndIsocrystals Layer 1; ArithmeticGaloisDuality §R02.3.2;
-TannakianCategories §3.1.
+TannakianCategories §§3.1–3.2 and 4.1.
 
 **Checks.**
 - `F = 𝔽_q(t)`, `a = (t/(t − 1))^{1/2}`: `deg_0(a) = ½`, `deg_1(a) = −½`, all others `0`. The simple
@@ -977,6 +1021,11 @@ TannakianCategories §3.1.
 - (residue degree) Let `P ∈ 𝔽_q[t]` be monic irreducible of degree two, and `a = (P/t²)^{1/2}`. Then
   `deg_P(a) = 2·½ = 1` and `deg_0(a) = −1`, so the simple object has rank one, although
   `ord_P(a) = ½`. Over `𝔽_{q²}`, `P = ℓℓ'`, and the object is `φ(e) = (ℓ/t)·e`.
+- (several types) Let `q` be odd, `F = 𝔽_q(t)`, `L = 𝔽_q(s)` with `s² = t`, and
+  `a = (s − 1)/(s + 1)`. The conjugate of `a` is `a⁻¹`, and `deg_w(a)` is `1` at `s = 1`, `−1` at
+  `s = −1` and `0` at all other places. So `d(a) = 1`, and the simple object `S_a` has rank two and
+  the weights `a`, `a⁻¹`. The weights of `S_a ⊗ S_a` are `a²`, `1`, `1`, `a⁻²`, so
+  `S_a ⊗ S_a ≅ S_{a²} ⊕ 𝟙 ⊕ 𝟙`.
 
 ### 8.3 Isoshtukas and `Isoc_F`
 
@@ -993,7 +1042,8 @@ defines (Proposition 12.1, p. 36, and (12.17), p. 36). For both categories the s
 weight `λ` has the slope of `λ` at `u` (§5.1 and §8.2), so the restrictions agree. Use one sign
 convention for both categories, as in §6.2: `End(S_λ)` has the class `−λ`, and the local class of
 the gerbe has the invariant `+λ`.
-*Needs:* §§6.2–6.4; §§8.1–8.2; TannakianCategories §§3.2–3.3; ClassFieldTheory §C.4.
+*Needs:* §5.1; §§6.2–6.4; §§8.1–8.2; TannakianCategories §§3.2–3.3; ClassFieldTheory §C.4 and
+Layer 6.
 
 **Checks.**
 - The unit object is `(F ⊗ 𝔽̄_q, id ⊗ Frob_q)`, of type `a = 1` and weight `0`, with `End = F`.
@@ -1019,10 +1069,11 @@ comparison of rigid gerbs with Kottwitz's gerbs at the local and global level, a
 cocycles; and, over a global function field, the analogues of Layers 1–6 and the comparison of
 `Isoc_F` with Drinfeld's `φ`-spaces.
 
-It does not own Galois gerbs with nonabelian linear algebraic kernel and the general theory of
-pro-gerbs (SchemeAndStackFoundations §1.25); the classification of group extensions by factor sets
-(Tau Ceti); the fundamental classes of class formations and the Tate–Nakayama isomorphisms for `K^×`
-and the idele classes (ClassFieldTheory, EndoscopicTransferAndUnitaryTraceComparison §1.2, and
+It does not own Galois gerbs with nonabelian linear algebraic kernel (SchemeAndStackFoundations
+§1.25, and §1.34 for smooth kernels in positive characteristic) and the general theory of pro-gerbs
+(SchemeAndStackFoundations §1.25); the classification of group extensions by factor sets (Tau Ceti);
+the fundamental classes of class formations and the Tate–Nakayama isomorphisms for `K^×` and the
+idele classes (ClassFieldTheory, EndoscopicTransferAndUnitaryTraceComparison §1.2, and
 ArithmeticGaloisDuality §R02.3.2 for function fields); isocrystals and `B(G)` at a nonarchimedean
 place (VectorBundlesAndIsocrystals, BunGAndNewtonStrata); the set `B(F,G)` for `F = ℝ, ℂ`
 (LanglandsParametersAndPacketsDictionary §1.4) and the Weil group of `ℝ` (Tau Ceti); Kaletha's local
@@ -1041,7 +1092,12 @@ a target.
 ### From SchemeAndStackFoundations
 
 §1.24 `galois_descent_affine`, semilinear actions and linear algebraic groups; §1.25 `GaloisGerb`,
-its morphisms and conjugacy.
+its morphisms and conjugacy, in characteristic zero; §1.34 `GaloisGerb`, its morphisms and conjugacy
+for smooth kernels in positive characteristic; §2.11 `fppf_kummer_sequence`; §2.16 Tsen's theorem.
+
+### From GroupSchemesOverABase
+
+§2.1 groups of multiplicative type over a base and the criterion for their smoothness.
 
 ### From ClassFieldTheory
 
@@ -1065,7 +1121,7 @@ their duality and the quotient `H¹_sc`.
 
 §1.3 torsors as exact tensor functors; §3.1 Tannakian categories; §§3.2–3.3 the gerbe of fibre
 functors, representations of gerbes, and the classification by `H²_fpqc(k, A)` for a commutative
-band `A`.
+band `A`; §4.1 scalar extension of a tensor category along a finite separable extension.
 
 ### From VectorBundlesAndIsocrystals
 
