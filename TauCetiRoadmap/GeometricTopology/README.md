@@ -1138,6 +1138,167 @@ composition with open embeddings and products, prove:
   (`TauCeti.brownBicollaring 0`, through `LocallyFlat/Finite.lean`), so the sphere case has no
   connectedness hypothesis on the sphere.
 
+### 2.1a PL link pairs and PL local flatness
+
+For a finite triangulated pair `(K, L)`, `L` a subcomplex of `K`, and a point `x ∈ |L|`, the *link
+pair* at `x` is `(Lk_K′ v, Lk_L′ v)` for a subdivision `(K′, L′)` of the pair that has `x` as a
+vertex `v`. Prove its invariance: two triangulations of the same polyhedral pair give PL
+homeomorphic link pairs at `x`, and a PL homeomorphism of pairs defined near `x` carries the link
+pair at `x` to the link pair at its image (Rourke–Sanderson, Chapter 2, Lemma 2.19 and Corollary
+2.21, by common subdivision and comparison of small simplicial neighbourhoods). The pin has the
+step for one complex and one stellar move: the link of a vertex is stellar equivalent, hence PL
+homeomorphic, to the link of the corresponding vertex of the stellar subdivision (the vertex
+itself, or the new vertex when the starred face is that vertex); the pair form and arbitrary
+subdivisions are proved here.
+
+For `0 ≤ n ≤ m`, call `|L| ⊆ |K|` *PL locally flat* at `x` if some neighbourhood `U` of `x` in
+`|K|` has a PL homeomorphism onto a neighbourhood of `0` in `ℝ^m` that takes `x` to `0` and
+`U ∩ |L|` onto the part of the image in `ℝ^n × {0}`. For `1 ≤ n ≤ m`, call it *neatly PL locally
+flat* at `x` if the same holds with the half-space pair
+`(ℝ^(m−1) × [0, ∞), ℝ^(n−1) × {0} × [0, ∞))` in place of `(ℝ^m, ℝ^n × {0})`; near `x`, `|K|` is
+then a PL manifold with boundary and `|L|` meets that boundary exactly in its own boundary.
+Prove: `|L|` is PL locally flat at `x` iff the link pair at `x` is PL homeomorphic to the standard
+sphere pair `(∂Δ^m, ∂τ)` for an `n`-face `τ` of `Δ^m`; and `|L|` is neatly PL locally flat at `x`
+iff the link pair at `x` is PL homeomorphic to the standard ball pair `(c ∗ ∂Δ^(m−1), c ∗ ∂τ)`,
+the cone from a new vertex `c` on the standard sphere pair for an `(n−1)`-face `τ` of `Δ^(m−1)`,
+which is the link pair of `0` in the half-space pair. Its small ball meets the boundary of the
+large one only in its own boundary; for `n = 1`, `∂τ` is empty and the small ball is the cone
+point `c`, an interior point. Both directions pass through the closed star pair at `x`, the cone
+on the link pair, and the invariance above. PL local flatness or neat PL local flatness at every
+point of `|L|` implies that the inclusion `|L| → |K|` is topologically locally flat (§2.1), with
+the half-space tangential model of the neat variant of §2.1 when some point is neat. PL local
+flatness at every point is the local unknottedness of the PL bullets of §2.1, whose criterion by
+codimension is the "if" direction of the first equivalence followed by this implication. The
+topological converse is not a target.
+
+*Needs:* §§1.6, 2.1, 11.1, 11.1a; Tau Ceti `PreAbstractSimplicialComplex.link`,
+`PreAbstractSimplicialComplex.PLHomeomorphic`,
+`PreAbstractSimplicialComplex.exists_singleton_mem_stellarSubdivision_stellarEquivalent_link`,
+`PreAbstractSimplicialComplex.StellarEquivalent.plHomeomorphic`, `TauCeti.IsLocallyFlat`.
+
+**Checks.**
+
+- A straight edge through the interior of a triangulated `2`-disc: the link pair at an interior
+  point of the edge is a circle with two points, the standard pair.
+- The cone on a polygonal trefoil in `∂Δ⁴`: the link pair at the cone point is the trefoil pair
+  `(S³, K)`, which is not standard, its complement having non-abelian fundamental group.
+- *A neat edge and an edge in the boundary.* Subdivide the triangle `p q r`, with `p = (−1, 0)`,
+  `q = (0, 1)` and `r = (1, 0)`, at the midpoint `x = (0, 0)` of `p r` into the triangles `x p q`
+  and `x q r`, and take `L` the edge `x q`. The link pair at `x` is the arc `p q r` with its
+  interior point `q`, the standard ball pair for `m = 2`, `n = 1`, and `L` is neatly PL locally
+  flat at `x`. For the triangle `abc` and its edge `L = ab`, the link pair at `a` is
+  `([b, c], {b})`, an arc with an endpoint, which is not standard: removing the point disconnects
+  the arc only in the first case.
+  Neither form of local flatness holds at `a`, since every point of `ab` is a boundary point of
+  the triangle while the image of `ab` in either model contains interior points.
+
+### 2.1b Links at PL locally flat points of order complexes
+
+This section proves the vertex form of §2.1a in the realizations `|Δ P|` of order complexes of
+finite posets (§11.1b), without the invariance of links under subdivision. Charts are read in the
+ambient barycentric coordinates `(P → ℝ)`, as `PLHomeomorphic` reads them, and the models live in
+`Fin r → ℝ` with the sup norm, so the discs are cubes. A *PL chart* of `S ⊆ |Δ P|` onto
+`Z ⊆ ℝ^r` is a homeomorphism `S ≃ₜ Z` both of whose directions agree with ambient maps that are
+`TauCeti.IsPLOn` on the coordinate images. A pair `(X, A)` of subsets of `|Δ P|` is *PL locally
+flat in dimensions `(r, s)`* at `p`, `s ≤ r`, when for some open `U ∋ p` a PL chart of `X ∩ U`
+onto the open cube `(−1, 1)^r` sends `p` to `0` and `A ∩ U` exactly onto `ℝ^s × {0}`; it is a
+*standard `(r, s)` sphere pair* when a PL chart of `X` onto `∂[−1, 1]^r` carries `A` onto
+`∂[−1, 1]^r ∩ (ℝ^s × {0})`; a *PL `(r − 1)`-sphere* is a set with a PL chart onto `∂[−1, 1]^r`,
+the case `s = r` of a standard pair marked by all of itself. For `z ∈ P`, the *open star* of the
+vertex `z` is the set of points with positive weight at `z`; it is the open cone on the join of
+the *lower link* `|Δ (Iio z)|` and the *upper link* `|Δ (Ioi z)|`, and it contains the dual cell
+of `z`. Prove:
+
+- *Locality and invariance.* A flat chart shrinks into every open neighbourhood of `p`, by
+  restricting to a small cube and rescaling, so PL local flatness is a local property; and every
+  notion above is invariant under a homeomorphism `|Δ P| ≃ₜ |Δ Q|`, PL in both directions on the
+  sets involved, that carries the marked sets (§11.1b).
+- *Charts from cones.* If `Λ` is PL on `|Δ S|` for a set `S` of vertices and `(y, t) ↦ t • Λ y` is
+  a bijection of `|Δ S| × (0, ∞)` onto `ℝ^r ∖ {0}`, then `|Δ S|` is a PL `(r − 1)`-sphere, and a
+  marked set that is the preimage of `ℝ^s × {0}` under `Λ` makes it a standard `(r, s)` sphere
+  pair, by a pseudo-radial projection: subdivide so that `Λ`, its norm and its distance from
+  `ℝ^s × {0}` are affine on each simplex, and extend `u ↦ Λ u / ‖Λ u‖` linearly from the
+  vertices. In particular, if a continuous linear map `a : (P → ℝ) → ℝ^d` is injective on the
+  closed dual cell of `z` and sends the vertex `z` into the interior of its image, the upper link
+  of `z` is a PL `(d − 1)`-sphere.
+- *Standard links give flat charts.* If the upper link of `z` is a PL `(d − 1)`-sphere, the lower
+  link with the cells of a set `K ∋ z` is a standard `(r, s)` sphere pair, `K` is upward closed
+  below `z`, and on the open star `X` agrees with `|Δ P|` and `A` with the cells of `K`, then
+  coning the two link charts gives a PL chart of the open star onto the open set
+  `{(v, u) | ‖v‖ + ‖u‖ < 1}` of `ℝ^d × ℝ^r`, and `(X, A)` is PL locally flat in dimensions
+  `(d + r, d + s)` at every point of the dual cell of `z`.
+- *Links at flat vertices are standard.* If `(X, A)` is PL locally flat in dimensions `(r, s)` at
+  the vertex `z` and `X` agrees on the open star with the realization of the full subcomplex on a
+  set `M ∋ z`, then the link of `z` in `M`, marked by its points `y` with `(1 − t) z + t y ∈ A`
+  for all sufficiently small `t > 0`, is a standard `(r, s)` sphere pair. A PL map is affine on
+  the segments from a point near that point (the conical germ: Rourke–Sanderson, *Introduction to
+  Piecewise-Linear Topology*, Chapter 1, *Polyhedra and P.L. Maps*, where a PL map is defined by
+  this property on a star), so near `z` the chart is the cone on a map of the link that meets
+  every ray once and takes exactly the marked points into `ℝ^s × {0}`, and the charts from cones
+  apply. So a point with a PL chart onto the standard model has the link of the model: the PL
+  invariance of links, at vertices, needs no common subdivision.
+- *Links in standard sphere pairs.* A standard `(r, s)` sphere pair is PL locally flat in
+  dimensions `(r − 1, s − 1)` at every point of its marked set, and then `s ≥ 1`: near a point `q`
+  of the cube boundary, the boundary is `q` plus the cone `max_{i ∈ I} qᵢ wᵢ = 0` over the
+  coordinates `I` where `|qᵢ| = 1`. With `e_I = Σ_{i ∈ I} qᵢ eᵢ`, `m(w) = max_{i ∈ I} qᵢ wᵢ` and
+  `ℓ(w)` the mean of the `qᵢ wᵢ` over `I`, the piecewise linear shear `w ↦ w + (m(w) − ℓ(w)) e_I`
+  along `e_I`, with PL inverse `w ↦ w − (m(w) − ℓ(w)) e_I`, carries this cone onto the hyperplane
+  `ℓ = 0`, and a linear isomorphism carries that onto a coordinate hyperplane; both keep
+  `ℝ^s × {0}`, since `I ⊆ {1, …, s}` when `q` is marked. So the link of a marked vertex of a
+  standard `(r, s)` sphere pair is a standard `(r − 1, s − 1)` sphere pair.
+- *Desuspension.* Let every element of `Lo` lie below every element of `Up`, so that
+  `|Δ (Lo ∪ Up)|` is the join of `|Δ Lo|` and `|Δ Up|`. If `|Δ Up|` is a PL `(d − 1)`-sphere and
+  the join, marked by the join of `|Δ (K ∩ Lo)|` with `|Δ Up|`, is a standard `(r, s)` sphere pair,
+  then `d ≤ s` and `(|Δ Lo|, |Δ (K ∩ Lo)|)` is a standard `(r − d, s − d)` sphere pair, by
+  induction on `d` through the links of a maximal element of `Up`. With the links at flat
+  vertices: under the hypotheses of the flat charts on `X`, `K` and `A`, if the upper link of `z`
+  is a PL `(d − 1)`-sphere and `(X, A)` is PL locally flat in dimensions `(r, s)` at `z`, then
+  `d ≤ s` and the lower link pair of `z`, the lower link with the cells of `K`, is a standard
+  `(r − d, s − d)` sphere pair, the converse of the flat charts above.
+- *Flatness along the dual cell.* Under the hypotheses of the flat charts, without the lower link,
+  PL local flatness at one point of the dual cell of `z` is PL local flatness at the vertex `z`:
+  read the open star as the pairs `(v, u)` with `‖v‖ + Σ u < 1`, the dual cell being `u = 0`, and
+  move a point `(v₀, 0)` to `(0, 0)` by a PL push map of each fibre, the open ball of radius
+  `1 − Σ u`, onto itself, keeping `u` and so the marks.
+- *Star transport.* Two open stars whose lower links are the same poset and whose upper links are
+  PL spheres of one dimension are PL homeomorphic, carrying dual cell to dual cell and the cells
+  of sets upward closed below the vertices that agree on the lower link; so PL local flatness
+  along one dual cell is PL local flatness along the other. Likewise the realizations of two order
+  embeddings of one poset are linearly homeomorphic, so being a standard sphere pair depends only
+  on the poset.
+
+For a finite simplicial complex `K` with a subcomplex `L`, order the faces of `K` by reverse
+inclusion: then `|Δ P|` is the barycentric subdivision of `K`, the dual cell of a face `σ` is its
+open simplex (§11.1b), the upper link of `σ` is the barycentric subdivision of `∂σ`, a PL
+`(dim σ − 1)`-sphere, and the lower link pair of `σ` is the derived link pair `(Lk_K σ, Lk_L σ)`.
+So `|L|` is PL locally flat in `|K|` in dimensions `(m, n)` at a point of the open simplex of
+`σ ∈ L` iff `dim σ ≤ n` and `(Lk_K σ, Lk_L σ)` is a standard `(m − dim σ, n − dim σ)` sphere
+pair, and then at every point of that open simplex: the first equivalence of §2.1a at the points
+of `σ`, with the link pair of the simplex in place of that of a vertex of a subdivision
+(Rourke–Sanderson, Chapter 2, *Complexes*, for simplicial links and stars, and Chapter 4, *Pairs
+of Polyhedra and Isotopies*, for ball and sphere pairs; J. Hudson, *Piecewise Linear Topology*,
+W. A. Benjamin (1969)).
+
+*Needs:* §§1.6 and 11.1b; Tau Ceti `TauCeti.IsPLOn`, `TauCeti.IsPLWithinAt`,
+`TauCeti.IsPLOn.coneMap`, `TauCeti.isPiecewiseAffineOn_inverse_of_finite_simplex_cover`,
+`AbstractSimplicialComplex.orderComplex`, `PreAbstractSimplicialComplex.PLHomeomorphic`.
+
+**Checks.**
+- *The barycentre of an edge.* For the faces of an edge `e = ab` ordered by reverse inclusion,
+  `|Δ P|` is `e` subdivided at its barycentre, the vertex `e`. Its upper link is the two points
+  `a` and `b`, a PL `0`-sphere (`d = 1`), and its lower link is empty, the empty standard `(0, 0)`
+  sphere pair `∂[−1, 1]⁰ = ∅`; so `e` is PL locally flat in itself in dimensions `(1, 1)` along
+  its open simplex, and desuspension returns `d = 1 ≤ s = 1` (by evaluation).
+- *An edge through a disc.* In the barycentric subdivision of the cone from `0` on the square
+  `1 2 3 4`, the edge `1 0 3` at the centre `0`: the link pair is a circle with two antipodal
+  points, the standard `(2, 1)` sphere pair, and the edge is PL locally flat in dimensions
+  `(2, 1)` at `0`, as in §2.1's PL criterion.
+- *A boundary vertex.* For the triangle `abc` and its edge `ab`, the link pair of the vertex `a`
+  is `([b, c], {b})`, an arc, which is no sphere pair, so `ab` is PL locally flat at `a` in no
+  dimensions (§2.1a).
+- *A trefoil cone.* The cone on a polygonal trefoil `K ⊂ ∂Δ⁴` has the trefoil pair `(S³, K)` as
+  link pair at the cone point, which is not standard, so the cone is not PL locally flat there.
+
 ### 2.2 The generalized Schoenflies theorem
 
 Prove Brown's theorem: for `n ≥ 1` and a bicollared embedding of `Sⁿ⁻¹` in `Sⁿ`, each of the
@@ -1236,7 +1397,8 @@ trefoil as the PL negative control and the cone on the unknot as its positive co
 Tau Ceti's locally flat embeddings, bicollars, Brown bicollaring and annulus statement;
 Layer 11.2 for the three-dimensional case of the annulus theorem; Tau Ceti's Schoenflies
 theorem on `S²` for comparison in dimension two.
-Also Layer 1.1 for the boundary manifold and Layer 1.6 for PL maps; Tau Ceti's smooth, neat and
+Also Layer 1.1 for the boundary manifold, Layer 1.6 for PL maps, Layers 11.1 and 11.1a for the
+link pairs of §2.1a and Layer 11.1b for the order complexes of §2.1b; Tau Ceti's smooth, neat and
 polygonal local flatness, two-sided bicollaring, collar theorem and `TauCeti.filledHull`;
 Mathlib's `Topology.IsEmbedding` API; Tau Ceti's van Kampen theorem for the trefoil group. The
 high-dimensional route of the annulus theorem, Kirby's stable homeomorphism theorem and
@@ -11977,6 +12139,9 @@ unit disc, where the gauge is the norm.
   809–824. E. Moise, *Geometric Topology in Dimensions 2 and 3*, Springer GTM 47 (1977),
   Theorems 35.3 and 36.2. R. H. Bing, *An alternative proof that 3-manifolds can be
   triangulated*, Ann. of Math. 69 (1959), 37–65.
+  J. Hudson, *Piecewise Linear Topology*, University of Chicago lecture notes, W. A. Benjamin,
+  New York–Amsterdam (1969), and Rourke–Sanderson, Chapter 4 (pairs of polyhedra and isotopies),
+  for the ball and sphere pairs of Layer 2.1b.
   Rourke–Sanderson also: Chapters 1–2 (polyhedra, PL maps, products) and Chapter 3 (links,
   combinatorial manifolds, collapse). Hatcher, *Algebraic Topology*, also: Section 2.2 and Theorem
   2.35 (cellular chains), Corollary 3.45 (Alexander duality, from the relative form Theorem 3.44),
