@@ -1,0 +1,31 @@
+[[section]]
+key = "ArithmeticTensorPrices.9.1"
+from_fp = "c786f2fa3f2f"
+to_fp = "fa62fcaf7cc6"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 9 gains the section 9.4 (price systems as local prices); 9.1, 9.2 and 9.3 change only through the layer's Dependencies paragraph, which gains the sentence for 9.4."
+
+[[section]]
+key = "ArithmeticTensorPrices.9.2"
+from_fp = "2a03dd5c5a45"
+to_fp = "695dfc0ec330"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 9 gains the section 9.4 (price systems as local prices); 9.1, 9.2 and 9.3 change only through the layer's Dependencies paragraph, which gains the sentence for 9.4."
+
+[[section]]
+key = "ArithmeticTensorPrices.9.3"
+from_fp = "72f72353b723"
+to_fp = "4e4049e00d46"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 9 gains the section 9.4 (price systems as local prices); 9.1, 9.2 and 9.3 change only through the layer's Dependencies paragraph, which gains the sentence for 9.4."
+
+[[section]]
+key = "ArithmeticTensorPrices.Layer9"
+from_fp = "e25bded0bcbc"
+to_fp = "9448a67f9a03"
+fp_rule = 1
+kind = "strengthened"
+note = "Layer 9 gains the section 9.4 (price systems as local prices); 9.1, 9.2 and 9.3 change only through the layer's Dependencies paragraph, which gains the sentence for 9.4."
