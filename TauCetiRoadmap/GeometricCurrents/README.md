@@ -1469,6 +1469,27 @@ of layers whose sum agrees with the current on all
 test forms in a smaller ball. Prove the same chart comparisons for the smooth
 metric and its rescaled metrics, with their actual pointwise comasses.
 
+Prove the Euclidean form of this comparison for sets. Let U be an open subset of a
+finite-dimensional oriented real inner product space of dimension n, let E be a Lebesgue
+measurable set with locally finite perimeter in U, and let ⟦E⟧ be the restriction to E of the
+n-dimensional integration current of U. Then ∂⟦E⟧ is a locally integral (n−1)-current in U
+with zero boundary, carried by the reduced boundary of E with multiplicity one and oriented
+by the outer normal, and its mass on every open subset of U is the perimeter of E there
+(Simon, *Lectures on Geometric Measure Theory*, Theorem 14.3, p. 72, and Remark 27.7,
+pp. 151–152; Tau Ceti's `Orientation.localMass_massRestrict_integrationCurrent_comp_extDerivCLM_eq_perimeter`).
+Moreover ∂⟦E⟧ is locally mass minimizing in U in G5's sense if and only if
+`P(E; V) ≤ P(F; V)` for every open V ⊆ U, every compact K ⊆ V and every Lebesgue measurable F
+with `F ∆ E ⊆ K`. For the forward implication compare with `∂⟦F⟧ = ∂⟦E⟧ + ∂(⟦F⟧ − ⟦E⟧)`. For
+the converse, a competitor is `∂(⟦E⟧ + Q)` with Q given by an integer-valued BV function q
+with compact support; by the decomposition into the superlevel sets of `χ_E + q`, valid for
+every integer-valued function of locally bounded variation (Simon, Theorem 27.6, p. 151; Tau
+Ceti's `TauCeti.totalVariationOn_intCast_eq_tsum_perimeter`), its mass on V is at least the
+perimeter in V of `F = {χ_E + q ≥ 1}`, and `F ∆ E` lies in the support of q. The theory of such sets in
+the language of perimeter (density estimates, tangent and blow-down cones of sets, the
+singular set and its dimension, entire minimizers, and the Bernstein problem for graphs) is
+owned by MinimalConesAndBernsteinProblem, which applies G6.1 and G6.3–G6.6 through this
+equivalence.
+
 **Check.** For a sequence with varying metrics as above, identify the limit as
 a locally integral minimizer and prove local weak convergence of its mass
 measures. Apply this to rescalings at an interior support point to construct a
@@ -1928,8 +1949,8 @@ maps and carriers, not just abstract isomorphic groups.
 - L. Simon, *Lectures on Geometric Measure Theory*, and *Introduction to Geometric
   Measure Theory*: first variation, monotonicity, tangent cones and minimizing
   codimension-one regularity; the *Lectures* (Proc. Centre Math. Anal. Austral. Nat. Univ. 3,
-  1983) are cited at Theorem 27.3 (G4b), Theorem 23.1 with 22.4, Lemma 35.5 and Theorem A.4
-  (G6.3, G6.5).
+  1983) are cited at Theorem 27.3 (G4b), Theorems 14.3 and 27.6 and Remark 27.7 (G6.2),
+  Theorem 23.1 with 22.4, Lemma 35.5 and Theorem A.4 (G6.3, G6.5).
 - L. Ambrosio and B. Kirchheim, [*Currents in metric spaces*](https://www.mis.mpg.de/publications/preprint-repository/article/2000/issue-21):
   metric-functional/Euclidean comparison and closure/boundary rectifiability;
   Definitions 2.2–2.6, 3.1, 3.4 and 4.2, Example 3.2, Lemma 2.9 with the remark after it,
