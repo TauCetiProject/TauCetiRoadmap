@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "BraidedFusionAndModularData"
+kind = "editorial"
+fp_rule = 1
+sections = 14
+digest = "f19e62539c2d9e874106128863e2d6c655cafe154ee96415bbe5334f6a808400"
+note = "opening material, scope, supplier contracts and references now describe the new Layer 5 and assign the native relative-centre rigid structure to OcneanuRigidity 1.9; what the existing sections require is unchanged"

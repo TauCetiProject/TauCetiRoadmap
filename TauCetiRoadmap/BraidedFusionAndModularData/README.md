@@ -19,7 +19,7 @@ is not needed to derive Verlinde from a modular category. Layers 0–1 build
 centralizers and S-data; Layers 2–3 prove modular identities and the centre
 example, followed by Gauss sums and the projective modular-group action.
 
-The final layer extends the finite categorical centralizer and tensor-decomposition theorems to nonsemisimple braided tensor categories. It constructs topologizing subcategories, relative centres, the required FP-dimension formulas and double centralizers, then proves nondegenerate ribbon factorization and finite prime decomposition. It uses finite-category and Morita suppliers without assuming an S-matrix criterion remains valid outside fusion categories.
+The final layer extends the finite categorical centralizer and tensor-decomposition theorems to nonsemisimple braided tensor categories. It uses native relative centres and constructs topologizing subcategories, the required finite comparisons and FP-dimension formulas, and double centralizers, then proves nondegenerate ribbon factorization and finite prime decomposition. It uses finite-category and Morita suppliers without assuming an S-matrix criterion remains valid outside fusion categories.
 
 **Authorship and sources.** **Jin-Cheng Guu (@jcguu95)** selected the scope
 and authorized publication. The original roadmap draft was developed with
@@ -272,9 +272,9 @@ Source: S Definition 4.3, Lemma 4.4; LW (4.1), Lemma 4.2.
 
 ### 5.2 Relative centres, adjoints and their finite dimensions
 
-For a tensor full S⊆C construct Z(S;C) with half-braidings only against S, its category, rigid tensor structure and the restriction Z(C)→Z(S;C). Compare it with the dual of S⊠C^rev acting on C by (X,Y)⋅m=X⊗m⊗Y. Prove that action is exact because projective Y makes X⊗m⊗Y projective, even though projective X in S need not remain projective in C. Deduce finiteness, FPdim Z(S;C)=FPdim(S)FPdim(C) and dominance of restriction by the fully faithful inclusion and its dual. Construct the finite relative central coends Z_S(V)=∫^X∈S X*⊗V⊗X through finite Deligne/Eilenberg–Watts and the largest-subobject adjoint, their universal maps and central Hopf-monad/free-module comparison. Prove FPdim Z_S(1)=FPdim(S), also for ∫^X∈S X⊠X in C^op⊠C, using the actual adjoint dimension formula. These coends supply the dimension proof below; no arbitrary coends in a finite category are assumed to exist.
+For a tensor full S⊆C use the native relative centre of the inclusion S→C with half-braidings against S. Apply OcneanuRigidity §1.9 for the rigid structure and construct the restriction Z(C)→Z(S;C). Compare it with the dual of S⊠C^rev acting on C by (X,Y)⋅m=X⊗m⊗Y. Prove that action is exact because projective Y makes X⊗m⊗Y projective, even though projective X in S need not remain projective in C. Deduce finiteness, FPdim Z(S;C)=FPdim(S)FPdim(C) and dominance of restriction by the fully faithful inclusion and its dual. Construct the finite relative central coends Z_S(V)=∫^X∈S X*⊗V⊗X through finite Deligne/Eilenberg–Watts and the largest-subobject adjoint, their universal maps and central Hopf-monad/free-module comparison. Prove FPdim Z_S(1)=FPdim(S), also for ∫^X∈S X⊠X in C^op⊠C, using the actual adjoint dimension formula. These coends supply the dimension proof below; no arbitrary coends in a finite category are assumed to exist.
 Source: S Lemmas 2.2, 2.3, 4.5, 4.6, 4.7; the dominance of restriction is the dual of the fully faithful inclusion, [EGNO] Theorem 7.17.4 (dualization exchanges injective and surjective exact pairs).
-*Needs:* §5.1; FiniteTensorAndExactModuleCategories §§0.3–0.5, 2.1–2.2; TensorMoritaAndCentres §§1.1–1.2, 2.2, 3.1; Mathlib ends, coends and monoidal natural transformations.
+*Needs:* §5.1; OcneanuRigidity §1.9; FiniteTensorAndExactModuleCategories §§0.3–0.5, 2.1–2.2; TensorMoritaAndCentres §§1.1–1.2, 2.2, 3.1; Mathlib ends, coends and monoidal natural transformations.
 
 ### 5.3 Intersections, generated images and FP dimension
 
@@ -356,9 +356,17 @@ uses FiniteTensorAndExactModuleCategories §§0.3–0.5 for finite abelian
 models, adjoints, projective-weighted FP dimension and Deligne products,
 and TensorMoritaAndCentres §§1.1–1.2, 2.2, 3.1–3.2 for exact
 module categories, their duals and the regular bimodule centre. The
-relative-centre/coend constructions, topologizing subcategories and
-centralizer dimension and decomposition theorems are constructed in
-5.1–5.7 here; they are not assumed from the fusion S-matrix results.
+finite relative-centre restrictions, comparisons and coends, topologizing
+subcategories, and centralizer dimension and decomposition theorems are
+constructed in 5.1–5.7 here; they are not assumed from the fusion S-matrix
+results.
+
+### From OcneanuRigidity
+
+Section 1.9 supplies the inherited left and right duals, evaluations and
+coevaluations on the native relative centre of a rigid inclusion. Section
+5.2 here retains the finite comparison, restriction, coends and
+FP-dimension results.
 
 ### From Mathlib and Tau Ceti
 
