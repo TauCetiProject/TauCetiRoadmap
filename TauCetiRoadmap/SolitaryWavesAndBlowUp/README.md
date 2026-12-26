@@ -1483,6 +1483,70 @@ In these Checks `X₀ = X` unless stated otherwise, and `dist₀ = dist` is the 
 `Metric.mem_closure_iff_infDist_zero`; Tau Ceti's `TauCeti.forwardSolutions` and
 `TauCeti.IsLyapunovStable` (for the Check on the library's notion).
 
+### 6.5 Stability via uniform mass-energy estimates and strict splitting
+
+This section isolates sufficient conditions used by constrained-minimizer arguments, including
+the route in §6.1. The stability predicate of §6.4 includes existence of solutions. The reduction
+here works with an already supplied evolution and does not construct one.
+
+**Uniform estimates** (`stable_of_uniform_estimates`). Let `X` be a metric space, `S ⊆ X` a
+set of minimizing states, and `mass, energy : X → ℝ`. Define `Near(S,x,r)` to mean there is
+`y ∈ S` with `dist(x,y) < r`. Fix real target values `m,e` and an arbitrary time type `T`.
+Assume for every `d > 0` some `r > 0` makes `Near(S,x,r)` imply both
+`|mass(x)−m| < d` and `energy(x) < e+d`. Conversely, for every `r > 0` assume some `d > 0`
+makes these two estimates imply `Near(S,x,r)`. Given maps `F : T → X → X` that conserve
+mass and energy, show that for every `r > 0` there exists `s > 0` such that
+`Near(S,x,s)` implies `Near(S,F(t,x),r)` for every `t ∈ T`.
+For nonempty `S`, compare this existence-of-a-nearby-point condition with the metric
+infimum in §6.4. To deduce its evolution-specific stability predicate, also establish
+the existence and conservation hypotheses for the relevant solutions.
+
+**Strict splitting** (`strict_split_of_specific_energy`). For a real constrained infimum
+function `I`, suppose `0 < u < m` and both `I(m)/m < I(u)/u` and
+`I(m)/m < I(m−u)/(m−u)`. Prove `I(m) < I(u) + I(m−u)`. Obtain the two specific-energy
+comparisons independently in any application. The algebraic implication does not supply
+existence of minimizers or compactness.
+
+*Needs:* Mathlib's metric distance, real arithmetic, monotonicity of division by positive
+numbers. The interpretation for §6.1 additionally needs its compactness and conservation
+results and the convention on distance to sets in §6.4.
+
+**Check.** The conclusion is proximity to the set of minimizers, allowing the representative
+to vary with time. For an empty set the proximity implication is vacuous. The strict splitting
+hypotheses exclude the zero-mass and full-mass split.
+
+Suggested verified prototypes: [VariationalReductions.lean](VariationalReductions.lean).
+
+Source and attribution: Richard J. Reyes, Independent Researcher, Wave Confinement Theory
+(WCT), [ORCID 0009-0005-5975-8718](https://orcid.org/0009-0005-5975-8718). The general
+reductions are based on his existing mathematical development, particularly
+[OrbitalStabilityCriterion.lean](https://github.com/rickyjreyes/math/blob/b59519cbaa8936bee3f3184973503e2cf151aff9/lean/MathProofs/OrbitalStabilityCriterion.lean)
+(2026-10-27, orbital_stability_of_near_minimizers) and
+[VariationalBinding.lean](https://github.com/rickyjreyes/math/blob/b59519cbaa8936bee3f3184973503e2cf151aff9/lean/MathProofs/VariationalBinding.lean)
+(2026-10-26, strict_binding_of_specific_energy).
+Fresh AI-assisted proofs are supplied here. The original Cazenave–Lions attribution and
+all the mathematical requirements of §§6.1–6.4 remain unchanged.
+
+### 6.6 Cubic–quintic energy density lower bound
+
+Let q be a real density, β real and γ > 0. Complete the square in the density:
+γq³/3 − βq²/2 + (3β²/(16γ))q = γq(q−3β/(4γ))²/3. At q ≥ 0 this yields the bound
+γq³/3 − βq²/2 ≥ −(3β²/(16γ))q. For β ≥ 0 the coefficient is attained at
+q = 3β/(4γ), including q=0 when β=0; for negative β no claim of sharpness is made.
+
+For an arbitrary measure space and nonnegative almost-everywhere density q, with q, q²,
+and q³ integrable, integrate the inequality to obtain the corresponding lower bound by
+−(3β²/(16γ))∫q. This is the mass-density lower bound used for focusing-cubic,
+defocusing-quintic energy functionals; it does not itself prove the compactness,
+strict binding or existence of a minimizer.
+
+*Needs:* Mathlib ordered-field arithmetic, Bochner integral monotonicity and linearity.
+
+Source: Richard J. Reyes, WCT, [VariationalBinding.lean](https://github.com/rickyjreyes/math/blob/b59519cbaa8936bee3f3184973503e2cf151aff9/lean/MathProofs/VariationalBinding.lean),
+2026-10-26, source theorems cubic_quintic_potential_square and cubic_quintic_potential_lower.
+The suggested forms use freshly written algebra and add the measure-space integral transport.
+The original research author and source code rights are preserved.
+
 ### Examples
 
 The acceptance examples of this layer are the two solutions of §6.1, which show that the phase and
