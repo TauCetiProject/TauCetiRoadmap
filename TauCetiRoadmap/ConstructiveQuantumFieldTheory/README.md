@@ -73,6 +73,12 @@ one law for both the joint distributions and the measured moments.
 
 ### 0.1 Regulator and model data
 
+In the finite scalar and Ising models of [Aizenman–Duminil-Copin][ADC],
+(1.8)–(1.12) and (1.16)–(1.17), the box and spacing determine the sites,
+the couplings determine the weight, and a function of the spins is the
+insertion. The following definitions separate the data that vary with
+the cutoff from the linear dependence on that insertion.
+
 Define an index type `I`, a family of geometries `G_i`, bare parameter types `B_i`,
 complex insertion spaces `A_i` with unit `1_i`, and maps
 `I_(i,b):A_i → ℂ` linear in the insertion. A geometry records its
@@ -98,6 +104,14 @@ Specify the boundary by the actual pairs included in this sum.
 - Three sites in a path have two nearest-neighbor edges. With periodic closure they have three. When all spins equal `1`, the sums at coupling `J` are `2J` and `3J`.
 
 ### 0.2 Calibration and limits
+
+For a concrete run see [Sokal][Sok], §2.3, p. 336, (2.79)–(2.81).
+For each spacing `a`, after choosing the bare coupling, adjust the
+second-moment correlation length `ξ₂` and the susceptibility `χ` so that
+`a ξ₂ = 1/m̃` and `a^d χ = z̃/m̃²`. These are two calibration conditions.
+Definition 1.1 of [Aizenman–Duminil-Copin][ADC] specifies convergence
+of joint laws with the volume limit taken first. The filter formulation
+below separates fitting the probes from proving convergence on every test.
 
 Define `Z_(i,b) = I_(i,b)(1_i)`. A run is a choice `b_i ∈ B_i` with `Z_(i,b_i) ≠ 0`.
 Use a physical parameter `p ∈ P`, an admissible input type `X`, insertion maps
@@ -143,6 +157,13 @@ procedure is required at this layer.
 
 ### 1.1 Graded fields and coverage
 
+[Brydges–Slade][BS], §§1.1–1.2, (1.7)–(1.10), order bosonic and fermionic
+field factors, assign dimensions to derivatives and select local monomials
+below a dimension cutoff. Their field dimensions are positive or infinite.
+Allowing dimension zero here motivates a separate finite-dimensional
+filtration. The parity splitting is the two-grade case of
+[Jaffe–Janssens][JJ], §II.1, (II.1).
+
 Use a complex vector space `F` with a linear parity involution and a commuting antilinear
 involution. Define its two eigenspaces, prove the direct-sum decomposition via
 `(1± P)/2`, and define homogeneous words. A filtration is an increasing sequence
@@ -166,8 +187,10 @@ Prove that restricting to the image preserves all identities tested only there.
 ### 1.2 Joint tests in varying dimension
 
 Use the scalar test spaces, actions, reflected tensor product and restrictions
-of RelativisticQuantumFieldTheory §7.1 in dimension four. Extend this
-construction to `E_d` for arbitrary `d ≥ 1`. Write `𝓢_n = 𝓢(E_d^n;ℂ)`
+of RelativisticQuantumFieldTheory §7.1 in dimension four. The test spaces
+and ordered positivity condition come from [Osterwalder–Schrader I][OSI],
+§§2–3, pp. 86–88. Extend this construction to `E_d` for arbitrary `d ≥ 1`.
+Write `𝓢_n = 𝓢(E_d^n;ℂ)`
 and let `T_n` consist of tests whose derivatives of every order, including
 zero, vanish wherever two arguments coincide. Take `T₀ = ℂ`. Within `T_n`
 use `T_n^+` and `T_n^ord` for the subspaces where all jets vanish outside
@@ -197,6 +220,14 @@ that the actions, restrictions and reflected pairings commute with them.
 - In dimension one the only unit directions are `1` and `−1`. Their reflections coincide, but the test domains are opposite half-lines. The map `x ↦ −x` interchanges them.
 
 ### 1.3 Correlations and their domains
+
+For the spinor case see [Osterwalder–Schrader I][OSI], §6, pp. 102–105.
+The convention for comparing graded words matters. In
+[Jaffe–Janssens][JJ], Definitions II.1, II.7 and II.10, reflection is
+an antilinear homomorphism and the form includes a degree-dependent
+factor. Here reflected adjunction reverses the word. A comparison between
+the two conventions requires equality of the actual forms on the chosen
+words. Parity preservation alone does not imply it.
 
 For each `n` define `S_n(v₁,…,v_n)` multilinear in labels and continuous linear
 on the chosen test space. Specify normalization, conjugation, Euclidean covariance,
@@ -240,6 +271,12 @@ the four-dimensional test conventions of RelativisticQuantumFieldTheory.
 
 ### 2.1 Normalized functionals
 
+For the finite Gibbs integral and conditioning on the exterior of a
+subregion see [Biskup][Bisk], §1.3, (1.18)–(1.19), Lemma 1.1.
+In that setting the partition function normalizes a positive measure.
+The algebraic identities below also apply to complex weights when the
+denominator is nonzero.
+
 On each insertion space with `Z ≠ 0` prove linearity of `I/Z`, its value one at
 the unit and invariance under a common nonzero factor in `I`. For a positive measure
 `μ` and complex density `w`, use the subspace of measurable insertions with
@@ -262,6 +299,15 @@ of the expectation of products of integrable insertions on disjoint sets.
 - A complex weight equal to the sign on one fair spin has integral zero. Integrability of every insertion on this space does not suffice to normalize it.
 
 ### 2.2 Exact observable transport
+
+[Bauerschmidt–Brydges–Slade][BBS], (2.16)–(2.19) and §3.1,
+(3.3)–(3.5), extract the two-point function from the mixed source
+coefficient after successive Gaussian integrations. This gives a concrete
+reason to retain the inserted product through every step. Here we isolate
+the identity for normalized measurements. The polynomial calculation
+uses one source of arbitrary finite order. The separate argument by
+conditioning applies to ordinary integrals. It does not represent a
+Gaussian super-expectation as a probability law.
 
 A blocking step from `i` to `j` gives a nonzero scalar `c` and a unit-preserving
 linear map `B:A_i → A_j` satisfying `I_i(O) = cI_j(BO)` on the declared insertion space.
@@ -286,6 +332,8 @@ on the source. Prove that matching the full inserted polynomial is sufficient ev
 
 ### 2.3 Scalar lattice measurements
 
+Use the block normalization and iterated limit of
+[Aizenman–Duminil-Copin][ADC], (1.14)–(1.15) and Definition 1.1.
 Take the free-box law, `blockSecondMoment` and `rescaledField` of
 ConstructiveFieldTheoryPhi4 §§1.1–1.2 and 7.1. Use the supplier's
 unordered-pair convention, real scale `L ≥ 1`, integer radius `R ≥ L`
@@ -394,6 +442,12 @@ weights or vanishing entrywise errors on each fixed test family as in
 - For two identical unit-variance spins and coefficients `(1,−1)` the sum vanishes while the absolute-coefficient majorant is four. The majorant can be strict.
 
 ### 3.3 Connected correlations in associated fields
+
+Compare [Bulinski–Spodarev–Timmermann][BST], §2, Definitions 1–2,
+(1)–(2). Their quasi-association estimate uses disjoint coordinate sets
+and one Lipschitz constant per function. For overlapping supports we
+assume association also on overlapping sets and keep a constant for each
+argument of the two functions.
 
 Let `φ` be a finite vector of real random variables with second moments.
 Assume association, meaning that any two coordinatewise increasing
@@ -585,6 +639,13 @@ convergence from reachability and this two-point bound alone within that class.
 - A sum of product tests with coefficients `1,−1` and identical factors represents zero. A joint seminorm estimate gives zero independently of the chosen decomposition. Separate upper bounds on the two summands lose that conclusion.
 
 ### 4.4 Subsequence extraction from a scalar two-point bound
+
+[Sokal][Sok], §2.3, (2.82)–(2.87) and Lemma 2.2, pp. 337–338,
+starts from lattice `φ⁴` measures and a uniform Schwartz seminorm
+estimate on the two-point function. Here the cube estimate and the
+pairing bound supply the necessary moment control for a larger class of
+rows. Sections 4.3 and 4.6 handle joint tests and the realization of the
+same law. Neither rotation invariance nor clustering follows from this step.
 
 Fix `d ≥ 1`. At stage `n` take a locally finite set of physical sites in `E_d`,
 a jointly distributed real spin `φ_x` at each site and nonnegative weights `w_x`.
@@ -812,12 +873,22 @@ For fixed physical parameters let `V` index a family of states on identified
 observables. Define tested continuity on `V` and the pullback along a continuous
 map of parameter spaces. A decomposition of a state additionally gives a probability
 measure `ν` and measurable integrable component pairings with
-`S(f) = ∫ S_v(f) dν(v)`. Prove the identity after field transport. For an extremal
-Gibbs decomposition in the setting of GibbsMeasuresAndTheIsingModel §1.3
-one may start from its conditional kernel. The invariance hypotheses below
-must still be verified for the chosen phase label. A separate
-selection certificate identifies a specified boundary or source-removal limit with
-a given component by equality on a determining family and §4.1.
+`S(f) = ∫ S_v(f) dν(v)`. Prove the identity after field transport.
+For a boundary or source-removal limit, prove identification with
+a specified component by equality on a determining family and §4.1.
+
+**Decomposition and selection.** Theorem 6.72 of [Friedli–Velenik][FV],
+p. 318, (6.84), represents a Gibbs measure as an integral over extremal
+Gibbs measures. See also GibbsMeasuresAndTheIsingModel §1.3 for the
+lattice case. In [Biskup][Bisk], Theorem 1.5(3), (1.28), ergodic
+states realize the one-sided derivatives of the pressure. Matching one
+such derivative need not identify an entire state.
+
+For the reflection inequality see [Biskup][Bisk], Definition 4.1,
+(4.1)–(4.2). The additional step here is to localize that inequality
+to phase events. We assume a disintegration and verify the implication
+below only for labels fixed by the shifts and by reflection. An extremal
+decomposition by itself supplies no such invariance.
 
 **Producing localized inequalities from ordinary positivity.** First
 work on a probability space of configurations with law `μ`, generated
@@ -902,6 +973,12 @@ not be fixed by all the symmetries.
 
 ### 5.2 Clustering and physical rates
 
+For a smeared two-point decay bound and the definition of the physical
+mass in the near-critical planar Ising field see [Camia–Jiang–Newman][CJN],
+Theorem 2 and (6). The first assertion below transfers
+an input decay estimate. The second combines the covariance comparison
+of §3.3 with approximation in `L²` to reach local observables.
+
 For two translated groups of fields define the connected pairing by subtracting
 the product of their one-group values whenever all three tests are admissible.
 Distinguish a fixed spatial ray, the supremum over translations outside a ball,
@@ -946,6 +1023,13 @@ measurements in a bounded region.
 
 ### 5.3 A gap on the observed Hilbert space
 
+[Keller–Lenz–Vogt–Wojciechowski][KLVW], Theorem 1.1(a)–(b), identify
+the ground projection and the exponential rate of a diagonal semigroup
+matrix element from its spectral measure. Apply the spectral estimate
+in their proof to vectors orthogonal to the entire zero-energy space.
+Here density specifies exactly which part of the spectrum the word
+bounds control.
+
 Let `H ≥ 0` be self-adjoint with spectral measure `P` and `P₀ = P({0})`.
 For a dense linear subspace of `(ker H)^⊥`, suppose
 `⟨u,e^(−tH)u⟩ ≤ C_u e^(−mt)` for `t ≥ 0` with common `m > 0`.
@@ -981,6 +1065,13 @@ Layer 4. Only the spectral conclusion needs the Hamiltonian calculus of Operator
 
 ### 6.1 Cyclic comparison
 
+Start from the GNS uniqueness argument for a unital `∗`-algebra in
+[Khavkine–Moretti][KM], §1.3, Theorem 1(b). Proposition 3(a) treats
+invariant states and symmetries. For a map between word algebras, apply
+uniqueness on the closed span of the image words. The distinction between
+this span and the ambient Hilbert space matters when comparing a subfamily
+of observables.
+
 Take two realized systems with normalized vectors and word evaluation on
 invariant polynomial domains. Use the cyclic span of the source words as
 the source Hilbert space, taking its closure. The target word map can cover
@@ -1005,6 +1096,12 @@ for its own word space and time translations.
 - Send the two formal generators to the same unit vector on both sides. The difference is a null vector, so the isometry has a one-dimensional domain after quotienting even though the word list has length two.
 
 ### 6.2 Comparing supplied continuations
+
+The proof of Theorem E′→R′ in [Osterwalder–Schrader II][OSII], §IV.2,
+constructs the continuation under the Euclidean axioms and the specified
+growth condition. Here both continuations and their boundary values are
+inputs. Prove uniqueness after identifying the tests and the common
+domain of analyticity.
 
 Suppose two realized field systems supply tested Lorentzian moments,
 ordered Euclidean restrictions and analytic continuations for every
@@ -1039,6 +1136,11 @@ a translation-invariant vector requires separate hypotheses.
 
 ### 6.3 Mixed states before selection
 
+[Khavkine–Moretti][KM], §1.3, Remark 5(3) and Theorem 1, give convexity
+of states and their cyclic representations. The construction below
+identifies the cyclic representation of a finite mixture inside the direct
+sum and tracks its invariant vectors and continuation functions.
+
 For a finite convex combination of supplied realized systems on a common word
 algebra, form the direct sum with vacuum `(√(p_j) Ω_j)_j` and restrict
 to the closed cyclic subspace. Prove its moments are the convex combination and
@@ -1070,6 +1172,19 @@ maps from RelativisticQuantumFieldTheory.
 ## Layer 7: Identities and comparisons of measured limits
 
 ### 7.1 Ward identities with contact terms
+
+**Contact terms and tuning probes.** In the supercurrent example of
+[Ali et al.][Ali], §2, (5), varying the inserted operator gives a term
+supported at coincidence. Their lattice relation (8) treats separated
+insertions and includes current mixing and a subtracted mass. The
+difference in test domains is essential to the statement below.
+
+[Lüscher–Sint–Sommer–Weisz][LSSW], §§6.1, 6.3 and 6.5, (6.13)–(6.15),
+propose fixing two improvement coefficients by comparing three estimates
+of the quark mass obtained from the axial Ward identity at different
+kinematics. The implication here requires an expansion of the defect
+valid on **all** insertions and a uniformly invertible probe matrix.
+These hypotheses require separate proofs for each model.
 
 A response on full joint tests specifies the divergence `D` of the renormalized
 current, the sum `C` of contact variations of the insertions, and an anomaly `A`.
@@ -1105,6 +1220,15 @@ hypothesis of the continuum conclusion.
 
 ### 7.2 Changes of prescription and comparison of regulators
 
+**Example of a comparison with restricted coverage.**
+[Giuliani–Greenblatt–Mastropietro][GGM], Theorem 1.1, (1.12)–(1.13),
+identify the scaling limit of truncated energy correlations in a weakly
+perturbed two-dimensional Ising model at pairwise distinct points.
+After matching the mass, the cycle of `n` propagators contributes `n`
+factors of the field normalization. This illustrates the power `z^n`
+below. An estimate at distinct points leaves open the comparison on
+joint tests meeting a diagonal.
+
 Define a comparison on a parameter domain by a parameter map, field and full-test
 transports, probe identities and a common comparison filter mapping to the two
 cutoff filters. Assume both measured families converge and their transported
@@ -1130,6 +1254,13 @@ comparison along a common refinement or a uniform estimate in volume.
 - The parameter map `g ↦ g²` on `[−1,1]` identifies opposite couplings. Agreement after this map supplies no inverse on that interval.
 
 ### 7.3 Passing a finite-order remainder to the limit
+
+For a finite-order expansion with a remainder for `φ⁴₂` correlations,
+see [Shen–Zhu–Zhu][SZZ], Theorem 1.1, (1.5), Theorem 3.9, (3.22), and
+Proposition 3.10. Their coefficients are independent of the choice
+of accumulation point. Here the model must provide the uniform cutoff
+estimate and coefficient limits. The transfer argument also handles
+normalized quotients and allows the extraction to depend on the coupling.
 
 Fix an order `N`, a real coupling interval `0 ≤ g ≤ g₀` with `g₀ > 0`,
 a test `f` and a common normalization. Suppose the measured correlations
@@ -1385,12 +1516,10 @@ function. Sections 3.3 and 5.2 reduce the clustering problem to two-point
 decay. The Wick identities in §8.2 fix the subtraction conventions.
 
 **Four-dimensional gauge theories.** The [constructive QFT program](https://github.com/math-commons/constructive-qft/blob/main/GOALS.md)
-includes applications to Yang–Mills, massive QCD and chiral theories. A separate
-project can apply §3.1 to reflected pairings on each model's own observables,
-§5.1 when it has a suitable phase decomposition and §7.2 to matched
-measurements. That project must supply the constructions, calibration and
-observable maps. None of these applications is a prerequisite or a milestone
-of this roadmap.
+lists prospective applications to Yang–Mills, massive QCD and chiral
+theories. Each application would supply its own construction, calibration
+and observable maps before using §§3.1, 5.1 or 7.2. The program link
+describes those applications only.
 
 ## Provenance: existing formalizations outside Tau Ceti
 
@@ -1402,13 +1531,29 @@ imports no external model formalization.
 
 ## Scope and ownership
 
+**What is being generalized.** The finite-volume integrals of
+[Aizenman–Duminil-Copin][ADC], the normalization conditions of
+[Sokal][Sok] and the source calculation of [Bauerschmidt–Brydges–Slade][BBS]
+use different cutoffs and different observables. Layers 0–2 express
+the common operations on these data. The dependent types for regulators
+and runs, the filtration of labels and the maps between prescriptions are
+choices of formalization. Prove their laws by reindexing, linearity,
+integration and continuity.
+
+Layers 5–7 isolate implications of hypotheses that each application
+must establish. For example, §6.1 takes moment equality as input and
+identifies the closed span of the observed words. Section 7.2 transfers
+a supplied comparison estimate to the limit. Establishing that estimate
+for an interacting model is a separate problem.
+
 The construction targets are the scalar extraction and realization of
 §§4.4–4.6, the specified Gaussian and finite polynomial examples, and the
 spin Gibbs limit. The periodic cube estimate takes a susceptibility bound.
 The general comparison results preserve the supplied tests, field
-normalization and choice of state. The phase theorem assumes a disintegration
-and proves the localized inequality under its stated invariance hypotheses.
-The spectral theorem of §5.3 concerns the specified Hilbert subspace.
+normalization and choice of state. The phase theorem in §5.1 assumes
+a disintegration and proves the localized inequality under its stated
+invariance hypotheses. The gap criterion in §5.3 concerns the specified
+Hilbert subspace.
 
 **ConstructiveFieldTheoryPhi4** provides finite scalar inequalities,
 free-boundary limits and Gaussian reachability. Its §7.3 starts with a
@@ -1532,23 +1677,77 @@ self-adjoint Hamiltonian and its spectral measure.
 
 ## References
 
-- K. Osterwalder and R. Schrader, [Axioms for Euclidean Green's functions](https://doi.org/10.1007/BF01645738),
-  *Communications in Mathematical Physics* **31** (1973), 83–112, §§2–3, pp. 86–88,
-  for the ordered reflection convention. For the hypotheses of downstream
-  reconstruction see
-  [Axioms for Euclidean Green's functions II](https://doi.org/10.1007/BF01608978),
-  **42** (1975), 281–305, §II (2.1), §IV.1 (4.1), (4.3) and §V (5.1).
-- M. Aizenman and H. Duminil-Copin, [Marginal triviality of the scaling limits of
-  critical 4D Ising and `φ⁴` models](https://arxiv.org/abs/1912.07973),
-  Definition 1.1 and equations (1.14)–(1.15), for the scaling convention.
-- A. D. Sokal, [An alternate constructive approach to the φ⁴₃ quantum field
-  theory, and a possible destructive approach to φ⁴₄](https://www.numdam.org/article/AIHPA_1982__37_4_317_0.pdf#page=22),
-  *Annales de l'IHP, Physique théorique* **37** (1982), 317–398, Lemma 2.2,
-  pp. 337–338, for subsequences and translations. Sections 4.4–4.6 here use a
-  cube bound with an explicit construction of the limiting law.
+Section and equation numbers in the text refer to the linked versions.
+The publication details below identify the corresponding journal articles
+and book chapters.
+
+- M. Aizenman and H. Duminil-Copin, [Marginal triviality of the scaling limits of critical 4D Ising and `λφ⁴₄` models][pubADC],
+  *Annals of Mathematics* **194** (2021), 163–235.
+- A. D. Sokal, [An alternate constructive approach to the `φ⁴₃` quantum field theory, and a possible destructive approach to `φ⁴₄`][Sok],
+  *Annales de l'IHP, Physique théorique* **37** (1982), 317–398.
+- M. Biskup, [Reflection positivity and phase transitions in lattice spin models][pubBisk],
+  in *Methods of Contemporary Mathematical Statistical Physics*, Lecture Notes in Mathematics **1970** (2009), 1–86.
+- D. C. Brydges and G. Slade, [A renormalisation group method. II. Approximation by local polynomials][pubBS],
+  *Journal of Statistical Physics* **159** (2015), 461–491.
+- A. Jaffe and B. Janssens, [Reflection positive doubles][pubJJ],
+  *Journal of Functional Analysis* **272** (2017), 3506–3557.
+- K. Osterwalder and R. Schrader, [Axioms for Euclidean Green's functions][OSI],
+  *Communications in Mathematical Physics* **31** (1973), 83–112, §§2–3 and 6.
+  For the corrected reconstruction hypotheses see [Axioms for Euclidean Green's functions II][OSII],
+  **42** (1975), 281–305, §II (2.1), §IV.1 (4.1), (4.3), §IV.2 and §V (5.1).
+- R. Bauerschmidt, D. C. Brydges and G. Slade, [Critical two-point function of the 4-dimensional weakly self-avoiding walk][pubBBS],
+  *Communications in Mathematical Physics* **338** (2015), 169–193.
+- A. Bulinski, E. Spodarev and F. Timmermann, [Central limit theorems for the excursion set volumes of weakly dependent random fields][pubBST],
+  *Bernoulli* **18** (2012), 100–118.
+- S. Friedli and Y. Velenik, [Infinite-volume Gibbs measures][pubFV],
+  chapter 6 of *Statistical Mechanics of Lattice Systems*, Cambridge University Press (2017), 262–345.
+- F. Camia, J. Jiang and C. M. Newman, [Exponential decay for the near-critical scaling limit of the planar Ising model][pubCJN],
+  *Communications on Pure and Applied Mathematics* **73** (2020), 1371–1405.
+- M. Keller, D. Lenz, H. Vogt and R. K. Wojciechowski, [Note on basic features of large time behaviour of heat kernels][pubKLVW],
+  *Journal für die reine und angewandte Mathematik* **708** (2015), 73–95.
+- I. Khavkine and V. Moretti, [Algebraic QFT in curved spacetime and quasifree Hadamard states. An introduction][pubKM],
+  in *Advances in Algebraic Quantum Field Theory*, Springer (2015), 191–251.
+- S. Ali et al., [Continuum extrapolation of Ward identities in `𝒩 = 1` supersymmetric SU(3) Yang–Mills theory][Ali],
+  *European Physical Journal C* **80** (2020), article 548.
+- M. Lüscher, S. Sint, R. Sommer and P. Weisz, [Chiral symmetry and O(a) improvement in lattice QCD][pubLSSW],
+  *Nuclear Physics B* **478** (1996), 365–397.
+- A. Giuliani, R. L. Greenblatt and V. Mastropietro, [The scaling limit of the energy correlations in non-integrable Ising models][pubGGM],
+  *Journal of Mathematical Physics* **53** (2012), article 095214.
+- H. Shen, R. Zhu and X. Zhu, [An SPDE approach to perturbation theory of `φ⁴₂`. Asymptoticity and short distance behavior][pubSZZ],
+  *Annals of Applied Probability* **33** (2023), 2600–2642.
 - [ON] OpenAI, two-dimensional classical O(n) model. See the
   [statement and normalization][ON-statement], [proof entry point][ON-proof]
   and [scope](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/215.md).
 
+[Sok]: https://www.numdam.org/article/AIHPA_1982__37_4_317_0.pdf#page=21
+[Bisk]: https://www.math.ucla.edu/~biskup/PDFs/papers/Prague-School.pdf
+[FV]: https://www.cambridge.org/core/books/abs/statistical-mechanics-of-lattice-systems/infinitevolume-gibbs-measures/D2B426EE4F12606005A2AB81ED492285
+[ADC]: https://arxiv.org/pdf/1912.07973v4
+[BS]: https://arxiv.org/pdf/1403.7253v2
+[JJ]: https://arxiv.org/pdf/1607.07126v1
+[BBS]: https://arxiv.org/pdf/1403.7268v2
+[BST]: https://arxiv.org/pdf/1005.0483v2
+[CJN]: https://arxiv.org/pdf/1707.02668v4
+[KLVW]: https://arxiv.org/pdf/1101.0373v2
+[KM]: https://arxiv.org/pdf/1412.5945v3
+[LSSW]: https://arxiv.org/pdf/hep-lat/9605038v1
+[GGM]: https://arxiv.org/pdf/1204.4040v1
+[SZZ]: https://arxiv.org/pdf/2108.11312v2
+[pubADC]: https://doi.org/10.4007/annals.2021.194.1.3
+[pubBisk]: https://doi.org/10.1007/978-3-540-92796-9_1
+[pubBS]: https://doi.org/10.1007/s10955-014-1164-y
+[pubJJ]: https://doi.org/10.1016/j.jfa.2016.11.014
+[OSI]: https://doi.org/10.1007/BF01645738
+[OSII]: https://doi.org/10.1007/BF01608978
+[pubBBS]: https://doi.org/10.1007/s00220-015-2353-5
+[pubFV]: https://doi.org/10.1017/9781316882603.007
+[pubBST]: https://doi.org/10.3150/10-BEJ339
+[pubCJN]: https://doi.org/10.1002/cpa.21884
+[pubKLVW]: https://doi.org/10.1515/crelle-2013-0070
+[pubKM]: https://doi.org/10.1007/978-3-319-21353-8_5
+[pubLSSW]: https://doi.org/10.1016/0550-3213(96)00378-1
+[Ali]: https://doi.org/10.1140/epjc/s10052-020-8113-5
+[pubGGM]: https://doi.org/10.1063/1.4745910
+[pubSZZ]: https://doi.org/10.1214/22-AAP1873
 [ON-statement]: https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/ClassicalON.lean
 [ON-proof]: https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Probability/ClassicalON/Main.lean
