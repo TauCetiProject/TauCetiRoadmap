@@ -1,0 +1,7 @@
+[[section]]
+key = "ShimuraCompactifications.0.22"
+from_fp = "cbb4cead4f26"
+to_fp = "4b28eb17cfff"
+fp_rule = 1
+kind = "strengthened"
+note = "The series ring is built on Mathlib's TotalAddMonoidAlgebra instead of a new carrier; the statement that Mathlib has no ring structure on these functions was false and is removed."
