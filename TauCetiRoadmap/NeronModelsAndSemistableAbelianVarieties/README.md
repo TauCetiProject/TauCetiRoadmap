@@ -1721,6 +1721,13 @@ after a finite separable extension, and stabilization with uniqueness of stable 
 JacobianChallenge Layers D–F for Jacobians;
 AlgebraicModuliForArithmeticGeometry §§7.6.1 and 7.9 for the Picard sheaf and group-space components;
 ComplexComparisonPartII §C3.2d.2 and §§C3.2f.1–C3.2f.2 for Picard representability and identity components.
+Section 3.15 uses SchemeAndStackFoundations §§0.11, 2.3, 2.6, 2.11, 2.20, 4.6 and 4.26 for unramified
+morphisms, cohomology and Serre duality, deformations of invertible sheaves and Bertini sections through
+a rational point; AlgebraicModuliForArithmeticGeometry §§7.3 and 7.6.1a,
+AlgebraicModuliForArithmeticGeometryPartII §§2.1 and 2.13 and GroupSchemesOverABase §4.6 for the Picard
+scheme over a field, its identity component, its tangent space and the properness of that component;
+Mathlib's `AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite` and Tau Ceti's
+`AlgebraicGeometry.IsFinite.descendsAlong_surjective_inf_flat_inf_quasiCompact` for finiteness.
 
 ## Layer 4: Picard schemes of semistable curves and the monodromy pairing
 
@@ -4258,6 +4265,8 @@ Mathlib's Weierstrass reduction predicates and `IsPGroup` fixed-point theorems. 
   §2.10): isogeny functoriality 2.5, the component pairing 4.6 and its perfectness over a finite
   residue field 4.15.
 - **AbelianSurfacesModularity** (local points at 2 and 3): the local constancy of 6.15.
+- **DivisorClassesOnSurfacesOverFiniteFieldsPartII** (curve sections and Jacobian retracts): the
+  pointed curve sections of 3.15 (a) for its §3.7 and of 3.15 (a′), over every field, for its §3.9.
 
 ## Provenance
 
@@ -4642,6 +4651,8 @@ and `ConnectedComponents`: the fibres and the connected components of 2.1–2.2.
 `Mathlib/AlgebraicGeometry/ZariskisMainTheorem.lean`: for a separated finite-type morphism,
 the quasi-finite locus is the inverse image of an open subset of its relative normalisation
 on which the canonical morphism is an isomorphism; this is the input for 3.3.
+`AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite`, in the same file: a proper, locally
+quasi-finite morphism is finite; 3.15 (b′) applies it after extension to an algebraic closure.
 
 ### From Tau Ceti
 
@@ -4713,6 +4724,10 @@ for a finite group representation over a commutative ring of characteristic `p`,
 image element has `p`-power order. Section 6.13 uses `p = 2`, `k = ZMod 2`; no finite-generation
 hypothesis is needed. Mathlib's `IsPGroup.exists_pow_pow_eq_one` and `IsPGroup.of_card`
 supply the power identities from the `2`-group hypothesis.
+`AlgebraicGeometry.IsFinite.descendsAlong_surjective_inf_flat_inf_quasiCompact`, in
+`TauCeti/AlgebraicGeometry/Descent/MorphismProperty.lean`: a morphism whose base change along a
+surjective, flat and quasi-compact morphism is finite is finite; 3.15 (b′) applies it along the
+projection to `Pic⁰_{C/F}` of its base change to an algebraic closure.
 
 ### From `TauCetiRoadmap.EllipticCurves`
 
@@ -4778,6 +4793,27 @@ one-dimensional resolution; and §4.15 for the moduli of stable curves. The §4.
 concerns coherent modules and compatible morphisms on given proper schemes. The
 polarised algebraisation of the formal abelian quotient uses
 AbelianSchemesAndArithmeticModuli A4.8, whose polarised input is established in 3.13.
+Section 3.15 uses §0.11 (`unramified_criteria`) for unramified and locally quasi-finite morphisms;
+§§2.3 and 2.11 for the exact sequence of first cohomology and `hilbert90`, which identify the tangent
+space of the Picard scheme with `H¹(X, O_X)`; §2.6 for `ample_serre_vanishing` and the flat base
+change of cohomology; §2.20 for `cm_serre_duality` on a proper Cohen–Macaulay scheme of pure dimension
+`d`; §4.6 for the deformations of an invertible sheaf; and §4.26, Bertini theorems through a rational
+point and over finite fields, for its clauses (p), over an infinite field, and (p′), over a finite one.
+
+### From `AlgebraicModuliForArithmeticGeometryPartII`
+
+Section 2.1 gives the Picard scheme `Pic_{X/k}` of a proper scheme over a field, a separated
+commutative group scheme locally of finite type whose formation commutes with extension of the field,
+and §2.13 (i) the properness of its identity component when `X` is geometrically normal, for instance
+smooth, with `H⁰(X, O_X) = k`. Section 3.15 (b′) uses §2.1 for `Pic_{X/F}` and `Pic_{C/F}`, and
+§2.13 (i) for the properness of `Pic⁰_{X/F}`.
+
+### From `GroupSchemesOverABase`
+
+Section 4.6 gives the identity component of a group scheme locally of finite type over a field: an
+open, hence closed, normal subgroup scheme, quasi-compact and geometrically irreducible, whose formation
+commutes with extension of the field. Section 3.15 (b′) uses it for the identity components of the Picard
+schemes.
 
 ### From `PadicMeasuresIwasawaAlgebras`
 
@@ -4828,6 +4864,9 @@ henselisations of finite-type algebras over excellent DVRs; §7.6.1 gives the re
 Picard fppf sheaf and base change; §7.3 supplies Picard-stack and representability inputs;
 §7.9 gives `spaceSectionComponentCriterion` for general
 group-space identity components, including the field-level neutral-component construction.
+Section 3.15 uses §7.6.1a (`sectionPicardSplit`) to read the tangent space at `0` of the Picard scheme
+of `X` as the kernel of `Pic X[ε] → Pic X`, and §7.3 (`picard_infinitesimal_lifting`) for the torsor
+form of that tangent space when `X` is proper.
 ComplexComparisonPartII §C3.2d.2 gives `relative_picard_algebraicSpace` under proper, flat,
 finitely presented and universal-global-functions hypotheses; §§C3.2f.1–C3.2f.2 give
 `picardZeroSheaf` and `picardZeroCriterion` for fibrewise Picard identity components. Sections 3.8–3.9 here
