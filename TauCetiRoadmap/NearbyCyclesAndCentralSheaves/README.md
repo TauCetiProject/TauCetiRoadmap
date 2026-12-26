@@ -130,7 +130,7 @@ After tilting, the bases for the two characteristics of E are the same kind of o
 
 *Needs:* R3; GeometricSatakeAndFusion §§0.8, 0.31; SheafTheoreticSmithTheory §3.0; ReductiveGroupsPartII §§RG2.4.1–RG2.4.2.
 
-**R5. Lengths.** For λ ∈ X⁺ one has ℓ(t_λ) = ⟨2ρ,λ⟩ (ReductiveGroupsPartII §RG2.4.3, *translation-length-absolute-roots*), and ℓ(t_(uλ)) = ℓ(t_λ) for u ∈ W (§RG2.4.3, *translation-length-formula*).
+**R5. Lengths.** For λ ∈ X⁺ one has ℓ(t_λ) = ⟨2ρ,λ⟩, and ℓ(t_(uλ)) = ℓ(t_λ) for u ∈ W. For the local family over the completed maximal unramified extension use ReductiveGroupsPartII §RG2.4.3, *translation-length-absolute-roots* and *translation-length-formula*. In the curve family G is split over k. The affine walls for a positive root α are at integer levels. A translation by λ crosses |⟨α,λ⟩| such walls, so the length is the sum of these absolute values over the positive roots. This sum is W-invariant and equals ⟨2ρ,λ⟩ for dominant λ. This argument uses no finiteness hypothesis on k.
 
 *Needs:* ReductiveGroupsPartII §§RG2.4.1, RG2.4.3.
 

@@ -1254,26 +1254,32 @@ change of the ring A. The same holds for the second embedding
 `θ'_λ = q^{ℓ(λ)/2} (T_{λ(ϖ)⁻¹})⁻¹` for λ dominant, `θ'_{λ−μ} = θ'_λ θ'_μ⁻¹`, which is the image of θ
 under the ring involution `q^{−ℓ(w)/2} T_w ↦ q^{ℓ(w)/2} (T_{w⁻¹})⁻¹`, `v ↦ v⁻¹` of the generic algebra,
 followed by specialization. So the two images of A[X_*(T)]^W are equal.
+For Bernstein's theorem see [HKP], Lemma 2.3.1 over ℂ and §§3.2 and 7.5 for the generic algebra.
+Lemma 3.2.1 there gives invariance of the orbit sums under the involution.
 
 *Proof.* Write X = X_*(T) and identify A[X] with its image under θ. The proof uses two facts from
 *bernstein-presentation*: the elements T_w with w ∈ W are a basis of H = H(G, I; A) as a left
 A[X]-module, and `T_s a = s(a) T_s + b` with b ∈ A[X], for a ∈ A[X] and a simple reflection s ∈ W,
-where b = 0 if s(a) = a. For θ' both facts follow from those for θ by the involution; in the
-relation the denominator becomes `1 − θ'_{α^∨}`.
+where b = 0 if s(a) = a. For θ' first apply the involution in the generic algebra.
+It gives the basis `(T_{w⁻¹})⁻¹`. Expanding along a reduced word with
+`T_s⁻¹ = q⁻¹(T_s − (q − 1))` gives `q^{−ℓ(w)} T_w` plus terms of strictly smaller length.
+The diagonal coefficients are units, so the elements `T_w` are also a basis.
+The same quadratic relation gives the Bernstein relation with denominator `1 − θ'_{α^∨}`.
+Specialize both identities to A. This requires no involution of A.
 
-By induction on the length, `T_w θ_ν = θ_{w(ν)} T_w + Σ a_{w'} T_{w'}` with a_{w'} ∈ A[X] and the sum
+By induction on the length, `T_w θ_ν = θ_{w(ν)} T_w + Σ a_{w'} T_{w'}` with `a_{w'} ∈ A[X]` and the sum
 over w' ∈ W with ℓ(w') < ℓ(w). Let `z = Σ a_w T_w` be central, and let w have maximal length among the
 elements with a_w ≠ 0. In `z θ_ν = θ_ν z` compare the coefficients of T_w: `a_w (θ_{w(ν)} − θ_ν) = 0`
 for all ν ∈ X. If w ≠ 1, choose ν with μ = w(ν) − ν ≠ 0, which is possible because W acts faithfully
 on X. Then `a_w (θ_μ − 1) = 0`. The group X is torsion-free, so it has a total order that is
 compatible with addition and for which μ > 0. If c·θ_κ is the term of a_w with the largest κ, then
-c·θ_{κ+μ} is a nonzero term of `a_w (θ_μ − 1)`. This is a contradiction. So w = 1 and z ∈ A[X]. For a
+`c·θ_{κ+μ}` is a nonzero term of `a_w (θ_μ − 1)`. This is a contradiction. So w = 1 and z ∈ A[X]. For a
 simple reflection s, `z T_s = T_s z = s(z) T_s + b`, so s(z) = z. Hence z ∈ A[X]^W. Conversely, let
 z ∈ A[X]^W. Then z commutes with A[X] and with all T_s, by the second fact, and these elements
 generate H. ∎ *Needs:* *bernstein-presentation*.
 
-Checks: for G = T the centre is A[X_*(T)], and W is trivial. For GL₂ the element θ_{(1,0)} + θ_{(0,1)}
-is central and θ_{(1,0)} is not: `T_s θ_{(1,0)} − θ_{(0,1)} T_s = (q − 1) θ_{(1,0)}`. The proof uses that X_*(T)
+Checks: for G = T the centre is A[X_*(T)], and W is trivial. For GL₂ the element `θ_{(1,0)} + θ_{(0,1)}`
+is central and `θ_{(1,0)}` is not: `T_s θ_{(1,0)} − θ_{(0,1)} T_s = (q − 1) θ_{(1,0)}`. The proof uses that X_*(T)
 is torsion-free: in A[ℤ/2] with 2 = 0 in A the element θ_1 − 1 has square zero.
 
 ### Examples

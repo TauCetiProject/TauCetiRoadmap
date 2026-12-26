@@ -35,7 +35,7 @@ roadmap = "ReductiveGroupsPartII"
 kind = "strengthened"
 fp_rule = 1
 sections = 3
-digest = "f77bca978e547d4a709a6637c4e3c2fe418e074f5f9d31fcf6b4d9eed3c0519e"
+digest = "cf9479b1a87aa5e4e754a064119bfd47f0c812e6bef658b000433a9d56f7c2b5"
 note = "Three new targets: cell-product-support in RG2.4.2, translation-length-absolute-roots in RG2.4.3 and iwasawa-iwahori in RG2.4.4."
 
 [[roadmap]]
@@ -43,5 +43,13 @@ roadmap = "SmoothRepresentationsOfLocalGroups"
 kind = "strengthened"
 fp_rule = 1
 sections = 1
-digest = "a292edf63045ba84d1ea50b0a1d393af775b79dab98dd5c8a684e600cc7c8647"
+digest = "e2f80e6c0f58db172edf97e2356ab7e3bbdd6c6c368b6475f0982076b080e4d3"
 note = "SR.1.5 has a new target, iwahori-hecke-centre-coefficients, in place of a gap label for the centre of the Iwahori–Hecke algebra over a coefficient field."
+
+[[section]]
+key = "ReductiveGroupsPartII.RG2.5.3"
+from_fp = "424debc97d37"
+to_fp = "d2b3635e04c5"
+fp_rule = 1
+kind = "editorial"
+note = "Check labels are in italics to distinguish them from Lean declarations."
