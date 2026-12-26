@@ -1,0 +1,25 @@
+# Classification for PR #6794 against its current-main merge base.
+
+[[section]]
+key = "GeometricTopology.9.3.1"
+from_fp = "cfd7bfc14a31"
+to_fp = "a8480a2b02d0"
+fp_rule = 1
+kind = "strengthened"
+note = "This id now names the marked Lego-Teichmuller complex rather than the former Counting item of the pants-decomposition section; existing completion cannot carry to the new statement."
+
+[[roadmap]]
+roadmap = "CotangentLagrangian"
+kind = "editorial"
+fp_rule = 1
+sections = 10
+digest = "df69bd47323c6e3acedd80147279d5f546a526c6867959b9fd395f8358f6c12e"
+note = "Only an unused anchor, correction of the already-stated relative differential, and deprecated Lean spellings change; all hypotheses, conclusions and obligations remain unchanged."
+
+[[roadmap]]
+roadmap = "GeometricTopology"
+kind = "editorial"
+fp_rule = 1
+sections = 53
+digest = "c8edfc7caf4f2a61537460c2918298bdfacdf921b46c61d7fd4e195502043f93"
+note = "Existing units retain their hypotheses and proof obligations. Layer dependency prose describes only the two newly added sections; the reassigned 9.3.1 item is classified separately as strengthened."

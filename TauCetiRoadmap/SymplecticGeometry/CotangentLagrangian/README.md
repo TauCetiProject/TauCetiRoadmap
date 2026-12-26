@@ -952,8 +952,6 @@ implicit function theorem, `AddCircle` with its measure and compactness, and fin
 recurrence. Within the layer, §3.1 needs §3.0a; §3.0 is independent of both. Nothing here depends on
 the other roadmaps of the family.
 
-<a id="c4-relative-symplectic-germs"></a>
-
 ## Layer 4: relative symplectic germs
 
 Neighbourhood theorems identify precisely which data determine a symplectic germ along a
@@ -980,7 +978,7 @@ of η is a stronger hypothesis that also gives the primitive with zero first jet
 coordinate-box case is Tau Ceti's, on an open convex subset of a product E × N of normed spaces
 that is stable under scaling the normal coordinate by t ∈ [0, 1]: the fibre-scaling operator
 `TauCeti.fiberwisePoincareHomotopy` vanishes as a full ambient tensor at every point (q, 0)
-(`TauCeti.fiberwisePoincareHomotopy_zeroSection`), its differential is η − r*η for a closed C¹
+(`TauCeti.fiberwisePoincareHomotopy_zeroSection`), its differential is η − r*(i*η) for a closed C¹
 form η (`Convex.extDeriv_fiberwisePoincareHomotopy`), and it gives a C^r primitive of a closed C^r
 form η, 1 ≤ r ≤ ∞, with i*η = 0 (`Convex.exists_contDiffOn_relative_primitive`); the target is
 their transport to a tube on a manifold. Build the relative, parameter-preserving version for
