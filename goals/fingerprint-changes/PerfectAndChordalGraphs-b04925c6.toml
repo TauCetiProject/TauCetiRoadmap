@@ -1,0 +1,151 @@
+[[section]]
+key = "PerfectAndChordalGraphs.Layer1"
+from_fp = "b05b85f58b66"
+to_fp = "d549ef35a674"
+fp_rule = 1
+kind = "editorial"
+note = "the overview now says GraphColouring is on main and lists perfect graphs outside its scope; nothing else in the unit changes"
+
+[[section]]
+key = "PerfectAndChordalGraphs.1.1"
+from_fp = "2cb8b3cb62cd"
+to_fp = "2725a2665d8e"
+fp_rule = 1
+kind = "editorial"
+note = "the overview now says GraphColouring is on main and lists perfect graphs outside its scope; the section gains an *In Tau Ceti:* line naming the declarations that realise it"
+
+[[section]]
+key = "PerfectAndChordalGraphs.1.2"
+from_fp = "c0887ceb18ce"
+to_fp = "69fa0821d911"
+fp_rule = 1
+kind = "editorial"
+note = "the overview now says GraphColouring is on main and lists perfect graphs outside its scope; the section gains an *In Tau Ceti:* line naming the declarations that realise it"
+
+[[section]]
+key = "PerfectAndChordalGraphs.1.3"
+from_fp = "5090e9d7253e"
+to_fp = "ee057710caed"
+fp_rule = 1
+kind = "editorial"
+note = "the overview now says GraphColouring is on main and lists perfect graphs outside its scope; the section gains an *In Tau Ceti:* line naming the declarations that realise it"
+
+[[section]]
+key = "PerfectAndChordalGraphs.1.4"
+from_fp = "5f9208849341"
+to_fp = "4cb93ca56cf5"
+fp_rule = 1
+kind = "editorial"
+note = "the overview now says GraphColouring is on main and lists perfect graphs outside its scope; the section gains an *In Tau Ceti:* line naming the declarations that realise it"
+
+[[section]]
+key = "PerfectAndChordalGraphs.Layer2"
+from_fp = "734891edc898"
+to_fp = "7b657cef1b2c"
+fp_rule = 1
+kind = "editorial"
+note = "the overview now says GraphColouring is on main and lists perfect graphs outside its scope; nothing else in the unit changes"
+
+[[section]]
+key = "PerfectAndChordalGraphs.2.1"
+from_fp = "3a24c47129c6"
+to_fp = "a9f72624b4d3"
+fp_rule = 1
+kind = "editorial"
+note = "the overview now says GraphColouring is on main and lists perfect graphs outside its scope; the section gains an *In Tau Ceti:* line naming the declarations that realise it"
+
+[[section]]
+key = "PerfectAndChordalGraphs.2.2"
+from_fp = "1bbb6db7b276"
+to_fp = "7258ccc0767c"
+fp_rule = 1
+kind = "editorial"
+note = "the overview now says GraphColouring is on main and lists perfect graphs outside its scope; nothing else in the unit changes"
+
+[[section]]
+key = "PerfectAndChordalGraphs.Layer3"
+from_fp = "3a53ead50d1f"
+to_fp = "6a91605fb1a1"
+fp_rule = 1
+kind = "editorial"
+note = "the overview now says GraphColouring is on main and lists perfect graphs outside its scope; nothing else in the unit changes"
+
+[[section]]
+key = "PerfectAndChordalGraphs.3.1"
+from_fp = "9bc8883c80bb"
+to_fp = "80e4beeaf305"
+fp_rule = 1
+kind = "editorial"
+note = "the overview now says GraphColouring is on main and lists perfect graphs outside its scope; the section gains an *In Tau Ceti:* line naming the declarations that realise it"
+
+[[section]]
+key = "PerfectAndChordalGraphs.3.2"
+from_fp = "0f67db163935"
+to_fp = "9ce490c79052"
+fp_rule = 1
+kind = "editorial"
+note = "the overview now says GraphColouring is on main and lists perfect graphs outside its scope; the section gains an *In Tau Ceti:* line naming the declarations that realise it"
+
+[[section]]
+key = "PerfectAndChordalGraphs.3.3"
+from_fp = "400e943d6a49"
+to_fp = "a449f34f0755"
+fp_rule = 1
+kind = "editorial"
+note = "the overview now says GraphColouring is on main and lists perfect graphs outside its scope; nothing else in the unit changes"
+
+[[section]]
+key = "PerfectAndChordalGraphs.Layer4"
+from_fp = "241968c35d96"
+to_fp = "013dd970b81d"
+fp_rule = 1
+kind = "editorial"
+note = "the overview now says GraphColouring is on main and lists perfect graphs outside its scope; the layer's Examples line rewords the covering by cliques as a colouring of the complement"
+
+[[section]]
+key = "PerfectAndChordalGraphs.4.1"
+from_fp = "80d5e2fb0974"
+to_fp = "86e271435d9f"
+fp_rule = 1
+kind = "editorial"
+note = "the overview now says GraphColouring is on main and lists perfect graphs outside its scope; the section gains an *In Tau Ceti:* line naming the declarations that realise it"
+
+[[section]]
+key = "PerfectAndChordalGraphs.4.2"
+from_fp = "1bd1f44ec773"
+to_fp = "04431d9e13b1"
+fp_rule = 1
+kind = "editorial"
+note = "the overview now says GraphColouring is on main and lists perfect graphs outside its scope; its route now says the perfect graph it treats is nonempty (needed for a maximum clique to exist), and the statement to prove, isPerfect_compl_iff, is unchanged"
+
+[[section]]
+key = "PerfectAndChordalGraphs.4.3"
+from_fp = "ed2c45068db3"
+to_fp = "0807fb2fd75a"
+fp_rule = 1
+kind = "editorial"
+note = "the overview now says GraphColouring is on main and lists perfect graphs outside its scope; nothing else in the unit changes"
+
+[[section]]
+key = "PerfectAndChordalGraphs.VandenbergheAndersenproofofTheorem3.3pp.264265"
+from_fp = "ed482984c984"
+to_fp = "8ae660965ca5"
+fp_rule = 1
+kind = "editorial"
+note = "the overview now says GraphColouring is on main and lists perfect graphs outside its scope; nothing else in the unit changes"
+
+[[section]]
+key = "PerfectAndChordalGraphs.DiestelproofofLemma5.5.5pp.142143"
+from_fp = "18ec0fe2aa8f"
+to_fp = "6575e8ba129d"
+fp_rule = 1
+kind = "editorial"
+note = "the overview now says GraphColouring is on main and lists perfect graphs outside its scope; nothing else in the unit changes"
+
+[[section]]
+key = "PerfectAndChordalGraphs.DiestelproofofTheorem5.5.4p.143discussedonp.144"
+from_fp = "1abd13a93059"
+to_fp = "496b42a76ea0"
+fp_rule = 1
+kind = "editorial"
+note = "the overview now says GraphColouring is on main and lists perfect graphs outside its scope; its route now says the perfect graph it treats is nonempty (needed for a maximum clique to exist), and the statement to prove, isPerfect_compl_iff, is unchanged"
