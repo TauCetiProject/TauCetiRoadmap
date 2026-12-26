@@ -354,7 +354,8 @@ whenever `x^(e − 1 − b) ∈ 𝔞`. A basis of `F` identifies `𝔞F` with `�
   `0`.
 - The opposite monomial, not the monomial: for `e = (2, 2)` and `𝔞 = (x)`, the element `y` is killed
   by the monomial `y` of the exponent `(0, 1) ∈ N(𝔞)` but lies outside `𝔞`; the opposite monomial
-  `x` of `(0, 1)` does not kill it.
+  `x` of `(0, 1)` does not kill it. And `x ∈ (x)` fails the test with the monomials, since `1·x ≠ 0`
+  for the exponent `(0, 0) ∈ N(𝔞)`, while the opposite monomials `xy` and `x` both kill it.
 - Generation by monomials is needed: for `e = (2, 2)` the ideal `(x − y)` is spanned by `x − y` and
   `xy`, and its annihilator, spanned by `x + y` and `xy`, contains the monomial `xy` only, so no set
   of monomials spans it.
