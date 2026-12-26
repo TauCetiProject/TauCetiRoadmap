@@ -1683,7 +1683,7 @@ with a nonempty finite polar set, `u_j>0`. Supply uniform bounds
 `|K_j(c,n)|≤C_j c^(1−ε_j)` for every admitted n and `c≥2`, where
 `C_j≥0`, `ε_j>0`, and `|K_j(1,n)|≤D_j`, `D_j≥0`.
 These are independent hypotheses. Manschot–Moore, *A Modern Fareytail*,
-arXiv:0712.0573v2, Appendix (A.3)–(A.5), printed pp. 41–42, uses this
+arXiv:0712.0573v2, Appendix A.1, equations (A.1)–(A.5), printed pp. 41–42, uses this
 coefficient normalization and explicitly does not establish the required
 nontrivial-multiplier Kloosterman bound at weight zero. Neither a formal
 regularized series nor fixed-n convergence proves the displayed identity
@@ -1808,11 +1808,12 @@ each matrix-entry norm at most one. Other groups require their own exact
 count and constants.
 
 Whalen, *Vector-Valued Rademacher Sums and Automorphic Integrals*,
-arXiv:1406.0571v2, Definition 1 and Appendix A Corollary 2, states
+arXiv:1406.0571v2, Definition 1 (p. 3) and Appendix A Corollary 2 (p. 13), states
 weight-zero convergence and `Kl(1)=O(n)` for fixed polar frequency under
 normal finite-image unitary multipliers with diagonal translations.
 That source statement supplies no explicit certified `Z₀,j` here.
-Appendix B's local-uniform construction is not a proof that an arbitrary
+Appendix B Theorem 8 (p. 13) gives locally uniform convergence for
+Re(w)≤0 and strict polar frequency 0>nh∈ℤ+μ_i. This construction is not a proof that an arbitrary
 selected function equals the resulting automorphic integral: shadow,
 strict physical polar data, other cusps and invariant constants must be
 matched through the independently owned actual-function interfaces.
@@ -2001,12 +2002,12 @@ shifted coefficient map; no substitute carrier is defined here.
 ## Sources and provenance
 
 - J. Manschot and G. W. Moore, *A Modern Fareytail*,
-  [arXiv:0712.0573v2](https://arxiv.org/abs/0712.0573v2), Appendix
-  (A.3)–(A.5), pp. 41–42; coefficient normalization and its stated
+  [arXiv:0712.0573v2](https://arxiv.org/abs/0712.0573v2), Appendix A.1,
+  equations (A.1)–(A.5), printed pp. 41–42; coefficient normalization and its stated
   weight-zero/nontrivial-multiplier Kloosterman limitations.
 - D. Whalen, *Vector-Valued Rademacher Sums and Automorphic Integrals*,
-  [arXiv:1406.0571v2](https://arxiv.org/abs/1406.0571v2), Definition 1,
-  Appendix A Corollary 2 and Appendix B; normal finite-image unitary
+  [arXiv:1406.0571v2](https://arxiv.org/abs/1406.0571v2), Definition 1 (p. 3),
+  Appendix A Corollary 2 and Appendix B Theorem 8 (p. 13); normal finite-image unitary
   multiplier hypotheses, without effective all-index constants or an
   identification of an arbitrary selected function.
 

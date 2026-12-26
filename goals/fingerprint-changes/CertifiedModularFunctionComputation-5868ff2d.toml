@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "CertifiedModularFunctionComputation"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "5868ff2d682648a180e37edcc47c65cbd9bf822aea0441067812bb37a659dd36"
+note = "Exact original-source locators restored; proof targets and Lean statements unchanged."
