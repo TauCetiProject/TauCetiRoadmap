@@ -276,10 +276,12 @@ Otherwise let `J = ⌊n log₂ (D / (2n²))⌋`. Then `2 n² 2^(J/n) ≤ D` and
 
 ### 2.4 Lines and circles against a zero set
 
-For a line of `ℝⁿ` write `{a + t v | t ∈ ℝ}` with `v ≠ 0`. Prove:
+For a line of `ℝⁿ` write `{a + t v | t ∈ ℝ}` with `v ≠ 0`. For `f ∈ ℝ[x₁, …, xₙ]`, a line either
+lies in `zeroSet f` or meets it in at most `deg f` points (Kaplan–Matoušek–Sharir, Lemma 2.1, in
+the plane): a polynomial that vanishes at more than `deg f` points of a line vanishes on all of
+it, by Tau Ceti's `MvPolynomial.eval_eq_zero_of_eval_eq_zero_on_line`. This is not a target.
+Prove:
 
-- For `f ∈ ℝ[x₁, …, xₙ]`, a line either lies in `zeroSet f` or meets it in at most `deg f`
-  points (Kaplan–Matoušek–Sharir, Lemma 2.1, in the plane).
 - For a family `f₁, …, f_J`, a line not contained in `zeroSet (∏ⱼ f_j)` meets at most
   `1 + ∑ⱼ deg f_j` sign classes.
 
@@ -495,7 +497,8 @@ them, within `C (t^(4/3) (2t)^(2/3) + t² + 2t)`.
 This roadmap owns: the sign sets of a real polynomial; bisection of measures and finite sets
 by polynomials and the polynomial ham sandwich theorem in both forms; sign classes of a family
 of polynomials and the partitioning theorem in `ℝⁿ` for finite measures and finite sets, in the
-forms of §2.2 and §2.3; the counts of §2.4 for lines and circles against a zero set; incidences
+forms of §2.2 and §2.3; the counts of §2.4 for circles against a zero set and for the sign
+classes that a line or a circle meets; incidences
 of points with families of sets, degrees of freedom, the two elementary bounds; the incidence
 theorem for families of lines and circles with `k` degrees of freedom, the bound for rich
 points, the bound `C m^(4/3)` for unit distances and the bound for points and circles.
@@ -522,7 +525,9 @@ Left to other roadmaps:
 - LinesOnSurfacesInThreeSpace owns lines contained in zero sets of polynomials in three
   variables over an infinite field. The two statements of §2.4 about a line are stated in `ℝⁿ`;
   in `ℝ³` the first agrees, over `ℝ`, with the bound of its 1.1 on the points of a line not
-  contained in a zero set. The other statements of §2.4 are about the plane.
+  contained in a zero set. The other statements of §2.4 are about the plane; the count of the
+  lines of the plane in a zero set is the case of its 1.2 over `ℝ` for a polynomial not involving
+  `x₃` and the plane `x₃ = 0`, and §2.4 proves that case in the plane.
 - IncidenceGeometryAndTheCrossingLemma owns the crossing lemma and proves through it, with
   explicit constants, the Szemerédi–Trotter theorem for points and lines of `ℝ × ℝ` (its 2.1).
   That theorem is the case of §3.2 in which every member is a line, `k = 2` and `s = 1`; §3.2

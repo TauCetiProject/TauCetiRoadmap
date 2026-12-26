@@ -135,8 +135,11 @@ Prove the dictionary.
   `g : OnePoint ℂ → OnePoint ℂ` with `g z = P(z)/Q(z)` whenever `Q(z) ≠ 0`.
 - For a rational map `f` of positive degree, the local degree of `f` at `z` is the number `e_f(z)`
   of ArithmeticDynamics §2.23a, and `z` occurs in the multiset `criticalPoints` of
-  ArithmeticDynamics §0.31 with multiplicity `e_f(z) − 1`. The multiplier of ArithmeticDynamics
-  §0.33 at a fixed point is the chart derivative of the Conventions.
+  ArithmeticDynamics §0.31 with multiplicity `e_f(z) − 1`. A rational map of degree `d ≥ 1` has
+  `2d − 2` critical points counted with multiplicity, `∑_z (e_f(z) − 1) = 2d − 2`: this is Tau
+  Ceti's `TauCeti.RiemannSurface.FiniteHolomorphicMap.ramificationDegree_eq_two_mul_degree_sub_two`
+  applied to `TauCeti.RiemannSurface.FiniteHolomorphicMap.ofMDifferentiable`. The multiplier of
+  ArithmeticDynamics §0.33 at a fixed point is the chart derivative of the Conventions.
 - The Fatou set of `F` on `ℙ ℂ (Fin 2 → ℂ)` in the sense of ArithmeticDynamics §2.18 is the image
   under `e` of the Fatou set of its sphere map, and the Fatou components and the predicates of
   ArithmeticDynamics §2.28a correspond: `e` is a homeomorphism of compact Hausdorff spaces, hence a
@@ -147,6 +150,8 @@ Prove the dictionary.
 `TauCeti.RiemannSurface.degree`, `TauCeti.RiemannSurface.localMultiplicity`,
 `TauCeti.RiemannSurface.MeromorphicFunction.ratFuncEquiv`,
 `TauCeti.RiemannSurface.FiniteHolomorphicMap.sphereRatFunc`,
+`TauCeti.RiemannSurface.FiniteHolomorphicMap.ramificationDegree_eq_two_mul_degree_sub_two`,
+`TauCeti.RiemannSurface.FiniteHolomorphicMap.ofMDifferentiable`,
 `Matrix.GeneralLinearGroup.contMDiff_smul_coe`.
 
 **Checks.**
@@ -876,8 +881,10 @@ Prove the basic API.
   `0` of multiplier `−1/2`: `(𝔻, 1)` is attracting with `0 < |λ| < 1`.
 - For a Siegel disc `(U, p)` with rotation number `t`, the pair `(U, 2p)` is a Siegel disc with
   rotation number `2t`, again irrational. For a Siegel disc the rotation number is determined
-  modulo integers: two choices of `h` differ by an automorphism of `𝔻` that commutes with an
-  irrational rotation, hence fixes `0` and is itself a rotation. For a Herman ring it is
+  modulo integers: two choices of `h` differ by an automorphism `A` of `𝔻` with
+  `A(exp(2πi t) w) = exp(2πi t′) A(w)` for their rotation numbers `t`, `t′`; so `A(0)` is fixed
+  by the rotation by `t′`, hence `A(0) = 0`, `A` is a rotation and `t′ − t` is an integer. For a
+  Herman ring it is
   determined only up to sign and integers: `h` and `r/h` both map `U` onto `{1 < |w| < r}` and
   conjugate `g` to the rotations by `t` and `−t`.
 
