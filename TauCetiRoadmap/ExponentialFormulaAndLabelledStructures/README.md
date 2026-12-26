@@ -38,8 +38,11 @@ Stirling and Bell numbers. Cayley's count of labelled trees belongs to
 SpanningTreesAndShortestPaths, and the asymptotics of the coefficients of these series are not
 treated here; AnalyticCombinatoricsSingularityAnalysis is about them.
 
-Layer 1 proves the exponential formula for block weights, with its derivative form. Layer 2
-treats set partitions and permutations, and Layer 3 labelled graphs.
+Layer 1 proves the exponential formula for block weights, with its derivative form, the
+operations on exponential generating functions and the recurrences that follow from
+`egf h = exp (egf f)`. Layer 2 treats set partitions and permutations, including permutations
+weighted by their cycle lengths and number of cycles with the cycle indicator of `S_n`, and
+Layer 3 labelled graphs.
 
 ## Conventions
 
@@ -129,6 +132,11 @@ Wilf derives it from the exponential formula by logarithmic differentiation (his
 holds for all weights and needs no hypothesis on `c(0)`, because the term `k = 0` carries the
 factor `k`. At `n = 0` both sides are `0`.
 
+Prove also `sum_finpartition_eq_blockProductSum`, the relabelling of step 1 below: for every
+finset `s` with `#s = n` and every `g : ℕ → R`,
+`∑_{P : Finpartition s} g(#P.parts) ∏_{B ∈ P} c(#B)` depends only on `n`, and for `g ≡ 1` it is
+`blockProductSum c n`. Sections 2.3, 2.4 and 3.1 use it.
+
 *Route* (proved here, combinatorially).
 1. Relabelling. For a finite set `s` with `#s = m`, the sum over the partitions of `s` of
    `∏_{B} c(#B)` equals `h(m)`. Take a bijection `e : s ≃ Fin m` (Mathlib `Fintype.equivFin`
@@ -152,6 +160,68 @@ factor `k`. At `n = 0` both sides are `0`.
   `h(n) = 2^(n choose 2)` (graphs counted by their components, Layer 3), and `n = 3`. The left
   side is `3 · 8 = 24`. The right side is `3·1·1·2 + 3·2·1·1 + 1·3·4·1 = 6 + 6 + 12 = 24`.
 
+### 1.3 Operations on exponential generating functions
+
+Prove, for `a, b : ℕ → R`:
+- `egf_add`: `egf (a + b) = egf a + egf b`;
+- `X_mul_egf`: `X · egf a = egf a'` with `a'(0) = 0` and `a'(n) = n · a(n − 1)` for `n ≥ 1`;
+- `derivative_egf`: `d⁄dX (egf a) = egf (n ↦ a(n + 1))`, with Mathlib's `PowerSeries.derivative`;
+- `X_mul_derivative_egf`: `X · d⁄dX (egf a) = egf (n ↦ n · a(n))`;
+- `prod_egf`: for `k ∈ ℕ` and `f : Fin k → ℕ → R`, `∏_i egf (f i) = egf Ω` with
+  `Ω(n) = ∑_{c : Fin n → Fin k} ∏_i f i (#c⁻¹(i))`, the sum over the weak ordered partitions of
+  `Fin n` into `k` blocks, empty blocks allowed.
+
+These are Stanley EC2, Proposition 5.1.15, (5.14)–(5.21), and Proposition 5.1.3. For sequences
+counting labelled objects, the product is Flajolet–Sedgewick §II.2, (2)–(3), and
+`X_mul_derivative_egf` is their pointing operation, Theorem II.3 (§II.6.1).
+
+*Route* (proved here). The first four compare coefficients (Mathlib `PowerSeries.coeff_succ_X_mul`,
+`PowerSeries.coeff_derivative`). The product is by induction on `k`.
+1. Two factors. By `PowerSeries.coeff_mul`,
+   `[Xⁿ](egf a · egf b) = ∑_{j ≤ n} a(j) b(n − j)/(j! (n − j)!)`, and
+   `n!/(j! (n − j)!) = (n choose j)` by `Nat.add_choose_mul_factorial_mul_factorial`. So
+   `egf a · egf b` is the `egf` of `n ↦ ∑_{j ≤ n} (n choose j) a(j) b(n − j)`.
+2. A map `Fin n → Fin (k + 1)` is a subset `S = c⁻¹(k)` together with a map from the complement of
+   `S` to `Fin k`. Composition with a bijection `Sᶜ ≃ Fin (n − #S)` is a bijection from the maps
+   `Sᶜ → Fin k` to the maps `Fin (n − #S) → Fin k` that preserves the sizes of the fibres, so the
+   sum over the maps with `c⁻¹(k) = S` is `f_k(#S)` times the sum `Ω` of the first `k` sequences at
+   `n − #S`. There are `(n choose j)` subsets `S` with `j` elements, and step 1 is the induction
+   step. For `k = 0` there is one map if `n = 0` and none otherwise.
+
+*Needs:* 1.1; Mathlib `PowerSeries.coeff_mul`, `PowerSeries.derivative`,
+`PowerSeries.coeff_derivative`, `PowerSeries.coeff_succ_X_mul`,
+`Nat.add_choose_mul_factorial_mul_factorial`, `Finset.card_powersetCard`, `Fintype.equivFin`.
+
+**Checks.**
+- `f i ≡ 1`: `Ω(n) = kⁿ`, and `egf` of it is `(eˣ)^k = e^(kX)`; `k = 0`: `Ω(n) = [n = 0]` and the
+  empty product is `1`.
+- Requiring nonempty blocks (surjections `c`) instead gives `(eˣ − 1)^k`, a different series: at
+  `n = 1`, `k = 2` there are `2` maps but no surjection.
+- `a ≡ 1`: `d⁄dX eˣ = eˣ` and `X · d⁄dX eˣ = egf (n ↦ n) = X eˣ`.
+
+### 1.4 Recurrences from `egf h = exp (egf f)`
+
+Prove `succ_eq_sum_of_egf_eq_exp`: if `f(0) = 0` and `egf h = exp (egf f)`, then for every `n`,
+- `h(n + 1) = ∑_{k=0}^{n} (n choose k) h(k) f(n + 1 − k)`, and
+- `f(n + 1) = h(n + 1) − ∑_{k=1}^{n} (n choose k) h(k) f(n + 1 − k)`.
+
+This is Stanley EC2, Proposition 5.1.7, (5.7) and (5.8); Wilf's Theorem 3.10.1 (p. 87) is the first
+identity multiplied by `n + 1`, for numbers of objects. For `h = blockProductSum c` the first is
+1.2 at `n + 1` divided by `n + 1`; here `h` is any sequence with this series, over a `ℚ`-algebra.
+
+*Route* (proved here). By `PowerSeries.derivative_subst` and `PowerSeries.derivative_exp`,
+`d⁄dX (egf h) = d⁄dX (egf f) · egf h`; read coefficients with `derivative_egf` and the product of
+two factors in step 1 of the route of 1.3. The second identity isolates the term `k = 0`, where
+`h(0) = 1` (`PowerSeries.constantCoeff_exp`).
+
+*Needs:* 1.1, 1.3; Mathlib `PowerSeries.derivative_subst`,
+`PowerSeries.derivative_exp`, `PowerSeries.constantCoeff_exp`.
+
+**Checks.**
+- `f = (0, 1, 1, …)`: `h` is the Bell numbers and the first identity is `Nat.bell_succ`; the
+  second at `n = 2` reads `1 = 5 − (2 · 1 · 1 + 1 · 2 · 1)`.
+- `f(n) = (n − 1)!` for `n ≥ 1`: `h(n) = n!`, and `∑_k (n choose k) k! (n − k)! = (n + 1)!`.
+
 ### Examples
 
 - `c = (0, 1, 1, …)` gives the set partitions (Layer 2). `c(0) = 0` and `c(m) = (m − 1)!` for
@@ -160,8 +230,9 @@ factor `k`. At `n = 0` both sides are `0`.
 ### Dependencies
 
 Mathlib: `Finpartition`, `PowerSeries` with `coeff_mul`, `exp`, `coeff_exp`, `subst`,
-`HasSubst.of_constantCoeff_zero'`, `coeff_subst'`; `Finset.card_powersetCard`,
-`Fintype.equivFin`.
+`HasSubst.of_constantCoeff_zero'`, `coeff_subst'`, `derivative`, `derivative_subst`,
+`derivative_exp`, `coeff_derivative`, `coeff_succ_X_mul`, `constantCoeff_exp`;
+`Nat.add_choose_mul_factorial_mul_factorial`, `Finset.card_powersetCard`, `Fintype.equivFin`.
 
 ## Layer 2: set partitions and permutations
 
@@ -272,8 +343,8 @@ its cycles together with Theorem II.1; the route below writes that out.
 **Checks.**
 - `p` always true: `exp(log(1/(1 − X))) = 1/(1 − X)`, and all `n!` permutations are counted.
 - Involutions, `p(m) ⇔ m ≤ 2` (Flajolet–Sedgewick, Example II.13, p. 122). By
-  `Function.isPeriodicPt_iff_minimalPeriod_dvd` these are the `σ` with `σ² = 1`. Counts for `n = 0, …, 6`: `1, 1, 2, 4, 10, 26, 76`, the coefficients of
-  `exp(X + X²/2)` times `n!`.
+  `Function.isPeriodicPt_iff_minimalPeriod_dvd` these are the `σ` with `σ² = 1`. Counts for
+  `n = 0, …, 6`: `1, 1, 2, 4, 10, 26, 76`, the coefficients of `exp(X + X²/2)` times `n!`.
 - Derangements, `p(m) ⇔ m ≥ 2`: `1, 0, 1, 2, 9, 44, 265`, Mathlib's `numDerangements`, from
   `exp(−X)/(1 − X)`.
 - Wilf's Theorem 3.8.1 with `M = 3`, `p(m) ⇔ m ∣ 3`: `1, 1, 1, 3, 9, 21, 81`.
@@ -282,6 +353,62 @@ its cycles together with Theorem II.1; the route below writes that out.
   of length at least two. For `p(m) ⇔ m ≥ 2` that reading would count all `6` permutations of
   `Fin 3` instead of the `2` derangements.
 
+### 2.4 Permutations weighted by their cycles
+
+For a finite type `α` and `f, g : ℕ → R`, let
+`P_{f,g}(α) = ∑_{σ : Equiv.Perm α} g(ℓ(σ)) ∏_{m ∈ σ.partition} f(m)`, where Mathlib's
+`Equiv.Perm.partition σ` is the partition of `card α` into the cycle lengths of `σ`, fixed points
+included, and `ℓ(σ)` is its number of parts, the number of cycles of `σ`. This is Tau Ceti's
+`TauCeti.orbitCount σ`, by `Equiv.Perm.orbitCount_eq_card_parts_partition`. Let
+`L_f = ∑_{m ≥ 1} f(m) Xᵐ/m` (`cycleSeries f`), which is `egf c` for `c(0) = 0` and
+`c(m) = (m − 1)! f(m)`.
+
+- **Orbit decomposition** (`card_perm_orbit_eq`). For a partition `P` of `univ : Finset α`, the
+  permutations whose cycles, fixed points included, are the blocks of `P` number
+  `∏_{B ∈ P} (#B − 1)!`. This is steps 2–4 of 2.3 as a lemma.
+- **The compositional form** (`permSum_congr`, `egf_permSum`). `P_{f,g}(α)` depends only on
+  `card α`, and `egf (n ↦ P_{f,g}(Fin n)) = (egf g).subst L_f`. No condition on `g(0)` is needed:
+  the coefficient at `n = 0` is `g(0)`.
+- **The exponential form and the cycle indicator** (`egf_sum_prod_cycleWeight`). For
+  `t : ℕ → R`, `egf (n ↦ ∑_{σ : Equiv.Perm (Fin n)} ∏_{m ∈ σ.partition} t(m)) = exp L_t`. In
+  particular, in `MvPolynomial ℕ ℚ` with `t(m)` the variable `t_m`, the cycle indicator
+  `Z_n = (1/n!) ∑_σ ∏_i t_i^(c_i(σ))`, with `c_i(σ)` the number of cycles of length `i`,
+  satisfies `∑_n Z_n Xⁿ = exp(∑_{i ≥ 1} t_i Xⁱ/i)` in `(MvPolynomial ℕ ℚ)⟦X⟧`.
+
+These are Stanley EC2, Corollaries 5.1.8 and 5.1.9, and Stanley EC1, Theorem 1.3.3 (2nd ed.,
+§1.3), which states the universal case of the exponential form; 2.3 is the case `g ≡ 1`,
+`t = [p]`. Flajolet–Sedgewick, Proposition II.4 (p. 120), is the compositional form for `f` and `g`
+with values in `{0, 1}`. The weights lie in any commutative `ℚ`-algebra, as Stanley EC2, Proposition
+7.7.4 needs (it takes them in a ring of symmetric functions).
+
+*Route* (proved here). The orbit decomposition is steps 2–4 of 2.3. Grouping permutations by
+their orbit partition, `P_{f,g}(α) = ∑_P g(#P) ∏_{B ∈ P} c(#B)`, which depends only on `card α` by
+the relabelling lemma of 1.2. For the compositional form take `α = Fin n` and split the sum by
+`k = #P ≤ n`. Since `c(0) = 0`, the first statement of 1.1 gives `n! [Xⁿ] L_f^k / k!` for the
+partitions with `k` blocks, so
+`P_{f,g}(Fin n) = n! ∑_{k ≤ n} (g(k)/k!) [Xⁿ] L_f^k`. This is `n!` times the coefficient of `Xⁿ` in
+`(egf g).subst L_f` by `PowerSeries.coeff_subst'`, the terms with `k > n` vanishing because `L_f^k`
+has order at least `k`. The exponential form is `g ≡ 1`.
+
+*Needs:* 1.1, 1.2, 2.3; Tau Ceti `TauCeti.orbitCount`,
+`Equiv.Perm.orbitCount_eq_card_parts_partition`; Mathlib `Equiv.Perm.partition`,
+`Equiv.Perm.card_of_cycleType_singleton`, `PowerSeries.HasSubst.of_constantCoeff_zero'`,
+`PowerSeries.coeff_subst'`, `MvPolynomial`.
+
+**Checks.**
+- `f ≡ 1`, `g(k) = sᵏ` over `ℚ[s]`: `∑_σ s^(ℓ(σ)) = s(s + 1)⋯(s + n − 1)`; for `n = 3`,
+  `s³ + 3s² + 2s`, from `(1 − X)^(−s)`.
+- `t ≡ 1`: `exp(log(1/(1 − X))) = 1/(1 − X)`, and `∑_σ 1 = n!`. `t(1) = 1`, `t(m) = 0` for
+  `m ≥ 2`: only the identity has nonzero weight, and the series is `exp X`.
+- `t(m) = [m ≤ 2]`: the involutions `1, 1, 2, 4, 10, 26`, as in 2.3.
+- `Z_2 = (t_1² + t_2)/2` and `Z_3 = (t_1³ + 3 t_1 t_2 + 2 t_3)/6`, the coefficients of `X²` and
+  `X³` of `exp(t_1 X + t_2 X²/2 + t_3 X³/3)`.
+- On `Fin 3`, the partition `01|2` is the orbit partition of one permutation, `1! · 0!`, and `⊤`
+  of the two `3`-cycles, `2!`.
+- Using `Equiv.Perm.cycleType`, which omits fixed points, in place of `Equiv.Perm.partition`
+  would weight the identity of `Fin 3` by `s⁰` instead of `s³` in the first Check, and `t(1) = 0`
+  would not cut out the derangements.
+
 ### Examples
 
 - Set partitions with all blocks of size at most two are counted by `exp(X + X²/2)`, by 1.1 with
@@ -289,7 +416,8 @@ its cycles together with Theorem II.1; the route below writes that out.
 
 ### Dependencies
 
-Layer 1; Mathlib `Nat.stirlingSecond` and its recursion lemmas, `Nat.bell`, `Nat.bell_succ`,
+Layer 1; Tau Ceti `TauCeti.orbitCount`, `Equiv.Perm.orbitCount_eq_card_parts_partition`; Mathlib
+`Nat.stirlingSecond` and its recursion lemmas, `Nat.bell`, `Nat.bell_succ`, `Equiv.Perm.partition`,
 `PowerSeries.derivative_subst`, `PowerSeries.derivative_exp`,
 `PowerSeries.constantCoeff_subst_of_constantCoeff_zero`, `PowerSeries.constantCoeff_exp`,
 `Equiv.Perm.cycleType`, `Equiv.Perm.IsCycle.cycleType`, `Equiv.Perm.card_of_cycleType_singleton`,
@@ -304,7 +432,9 @@ every `n`, satisfying two conditions:
 - it is invariant under isomorphism between graphs on `Fin m` and `Fin n`;
 - `Mem G` holds exactly when every connected component `C` of `G` is isomorphic, as the induced
   graph `G.induce C.supp`, to a member on some `Fin m`.
-The second condition forces the graph on `Fin 0`, which has no components, to be a member.
+The second condition forces the graph on `Fin 0`, which has no components, to be a member. It also
+implies the first, since an isomorphism carries the components of one graph to isomorphic components
+of the other; the first is kept as a field because the routes below use it directly.
 
 Prove `ComponentClosedGraphClass.exponential_formula`. Let `𝒢` be such a class and `D` the
 exponential generating function of the numbers of connected members on `Fin m`. Then:
@@ -514,11 +644,13 @@ Layers 1 and 2; Mathlib `SimpleGraph` (`Connected`, `ConnectedComponent`, `induc
 ## Scope and ownership
 
 Owned here:
-- the exponential generating function `egf`, the block-product sum, the exponential formula with
-  `k` blocks and in full, and its derivative form (Layer 1);
+- the exponential generating function `egf`, the block-product sum with its relabelling, the
+  exponential formula with `k` blocks and in full, its derivative form, the operations on
+  exponential generating functions and the recurrences from `egf h = exp (egf f)` (Layer 1);
 - the count of set partitions by number of blocks, the generating functions of the Stirling
-  numbers of the second kind and of the Bell numbers, and permutations with restricted cycle
-  lengths (Layer 2);
+  numbers of the second kind and of the Bell numbers, permutations with restricted cycle
+  lengths, and permutations weighted by their cycle lengths and number of cycles, with Stanley's
+  cycle indicator of `S_n` (Layer 2);
 - classes of graphs closed under components with their exponential formula, connected graphs,
   2-regular graphs and two-colourable graphs (Layer 3).
 
@@ -537,14 +669,23 @@ Not owned here:
 - Mathlib owns the number of permutations of each cycle type (`Equiv.Perm.card_of_cycleType`) and
   the derangement numbers (`numDerangements`), used above or in Checks. It defines the Bell
   numbers by their recursion (`Nat.bell`), with their multiset refinement `Multiset.bell`.
+- SymbolicMethodAndCombinatorialClasses states, on the `egf` of 1.1, the product of two exponential
+  generating functions (its §1.2) and the compositional formula for set partitions (its §4.5). The
+  routes of 1.3, 1.4 and 2.4 need only the coefficient comparisons written there.
+- The count of permutations of an `n`-element type by their number of cycles alone is
+  StirlingLahAndBellNumbers §3.1. The cycle index of a general permutation group and Pólya's theorem
+  are SymmetricFunctions §4.7; 2.4 owns the generating function of the polynomials `Z_n` of the full
+  symmetric groups.
+- Multiplicative functions on the partition lattices (Stanley EC2, Theorem 5.1.11) and the
+  exponential formula for exponential structures belong to ExponentialStructuresAndPartitionLattice.
 - EquivariantLayersAndConvolutionalNetworks shows, inside the route of its 1.2, that the
   partitions of `Fin m` with `j` blocks number `S(m, j)`. 2.1 states this count as a theorem, for
   every finite set.
 - Mathlib defines `Nat.stirlingSecond` and `Nat.bell` by their recursions and does not prove that
   they count set partitions.
-- Not treated: unlabelled enumeration and Pólya's cycle index (Wilf §3.14–3.17;
-  Flajolet–Sedgewick Chapter I); the theory of species; polynomials of binomial type
-  (Wilf §3.13); multivariate exponential formulas beyond the number of components.
+- Not treated: unlabelled enumeration (Wilf §3.14–3.17; Flajolet–Sedgewick Chapter I); the theory of
+  species; polynomials of binomial type (Wilf §3.13); multivariate exponential formulas beyond the
+  number of components.
 
 Related formal work:
 - facebookresearch/atlas-lean (commit `f99a5a5dc`),
@@ -577,7 +718,9 @@ Related formal work:
   (`Mathlib/RingTheory/PowerSeries/Substitution.lean`); `PowerSeries.derivative_subst`
   (`Mathlib/RingTheory/PowerSeries/Derivative.lean`), each for substitution of a series with
   constant coefficient `0`.
-- `PowerSeries.coeff_mul`, `PowerSeries.coeff_rescale`.
+- `PowerSeries.coeff_mul`, `PowerSeries.coeff_rescale`, `PowerSeries.coeff_succ_X_mul`,
+  `PowerSeries.coeff_derivative`; `Nat.add_choose_mul_factorial_mul_factorial`
+  (`(i + j choose i) i! j! = (i + j)!`).
 - `Nat.stirlingSecond` with `Nat.stirlingSecond_zero`, `Nat.stirlingSecond_zero_succ`,
   `Nat.stirlingSecond_succ_zero`, `Nat.stirlingSecond_succ_succ`
   (`Mathlib/Combinatorics/Enumerative/Stirling.lean`); `Nat.bell`, `Nat.bell_succ`
@@ -595,7 +738,11 @@ Related formal work:
 
 ### From Tau Ceti
 
-Nothing is used. The pinned Tau Ceti has free cumulants over non-crossing partitions and
+- `TauCeti/GroupTheory/Perm/OrbitCount/Basic.lean`: `TauCeti.orbitCount σ`, the number of orbits of
+  a permutation, and `Equiv.Perm.orbitCount_eq_card_parts_partition`, which identifies it on a
+  finite type with the number of parts of `Equiv.Perm.partition σ`; 2.4.
+
+The pinned Tau Ceti has free cumulants over non-crossing partitions and
 graph-homomorphism counts, which are different objects; it has no exponential generating
 functions of labelled structures.
 
@@ -607,10 +754,15 @@ functions of labelled structures.
 ## References
 
 - Philippe Flajolet and Robert Sedgewick, *Analytic Combinatorics*, Cambridge University Press,
-  2009; the authors' edition at https://ac.cs.princeton.edu/home/AC.pdf. Chapter II: Theorem II.1
-  and the labelled constructions, pp. 100–104; §II.3.1, Figure II.3 and (13), pp. 107–109;
-  Proposition II.4, p. 120; Example II.13, p. 122; Note II.22, p. 133; Example II.15, (57), and
-  Note II.27, p. 138; Chapter III, p. 204.
+  2009; the authors' edition at https://ac.cs.princeton.edu/home/AC.pdf. Chapter II: §II.2,
+  (2)–(3), and Theorem II.1 with the labelled constructions, pp. 100–104; §II.3.1, Figure II.3 and
+  (13), pp. 107–109; Proposition II.4, p. 120; Example II.13, p. 122; Note II.22, p. 133; Example
+  II.15, (57), and Note II.27, p. 138; §II.6.1, Theorem II.3.
+- Richard P. Stanley, *Enumerative Combinatorics, Volume 1*, second edition, Cambridge University
+  Press, 2012 (cited as EC1): Theorem 1.3.3.
+- Richard P. Stanley, *Enumerative Combinatorics, Volume 2*, Cambridge University Press, 1999 (cited
+  as EC2; locators are those of this first edition): Propositions 5.1.3, 5.1.7 and 5.1.15,
+  Corollaries 5.1.8 and 5.1.9, Theorem 5.1.11, Proposition 7.7.4.
 - Herbert S. Wilf, *generatingfunctionology*, second edition, Academic Press, 1994; the author's
   internet edition, https://www2.math.upenn.edu/~wilf/gfologyLinked2.pdf. Chapter 3: the
   Fundamental Lemma, p. 79; Theorem 3.4.1, p. 81; §3.5–§3.6, pp. 81–83; Theorem 3.8.1,

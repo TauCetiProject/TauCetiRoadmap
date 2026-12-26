@@ -468,7 +468,8 @@ Part WeakFactorizationSystems uses §3.2.2, §5.1.2, §5.1.3, §6.1.1, §7.1.1, 
 ModelCategories uses §3.2.1, §5.2.1, §5.2.2, §6.2.1, §6.2.2, §7.1.1, §7.1.3 and §7.1.4. Part
 CylinderModelStructures uses §7.1.2; Part MonoidalModelCategories uses §5.2.2; Part
 EnrichedHomotopyTheory uses §5.2.2 and §6.2.1; Part BousfieldLocalization uses §6.2.1. The roadmap
-EnrichedCategories uses §5.2.2.
+EnrichedCategories uses §5.2.2. The roadmap AlgebraicWeakFactorizationSystems uses §3.2.2, §5.1.2, §5.1.3,
+§6.1.1 and §7.1.2–§7.1.4.
 
 ## Scope and ownership
 

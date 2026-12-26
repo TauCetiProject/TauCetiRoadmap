@@ -53,6 +53,10 @@ residue-class Cuntz family on a separable Hilbert space (D6); the characterisati
 the von Neumann entropy of finite matrices, on Tau Ceti's `Matrix.vonNeumannEntropy` and partial
 traces (D9).
 
+D9.SecondOrder's localized conjugation remainder uses D9.LiebRobinson's
+labelled periodic decomposition and supported restrictions. The README specifies
+the collar error, exact shell sum and discarded-tail bound for that construction.
+
 Not statable at the pins, with the carrier each lacks:
 - the reduced crossed product `A ⋊_{α,r} G` as an algebra, its exactness theory, and the
   universal property of `A ⋊_α G` for nondegenerate covariant homomorphisms into multiplier

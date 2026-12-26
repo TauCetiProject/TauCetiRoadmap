@@ -1,0 +1,12 @@
+# Progress log: AbelianAndTauberianTheoremsForLaplaceIntegrals
+
+An append-only record of what landed on the AbelianAndTauberianTheoremsForLaplaceIntegrals roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"d486c2ad6052763d8b1485114b626b056ee4cc81","prs":["forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#20455"],"roadmap":"AbelianAndTauberianTheoremsForLaplaceIntegrals","to_sha":"f4d86a5ada6bf2f8ccef9ea25041e6aafa12a58b"}-->
+## AbelianAndTauberianTheoremsForLaplaceIntegrals: 2026-12-25 to 2026-12-25 (`d486c2a` to `f4d86a5`)
+
+The Abelian theorem at the origin landed ([tendsto_cpow_smul_setIntegral_cexp_neg_mul_smul_nhdsZero](https://taucetiproject.org/docs/TauCeti/Analysis/LaplaceTransform/Abelian.html#TauCeti.tendsto_cpow_smul_setIntegral_cexp_neg_mul_smul_nhdsZero), Doetsch's Theorem 34.1; https://git.taucetiproject.org/taucetiproject/tauceti/pulls/20455). Take `f` locally integrable on `[0, ∞)` with values in a complex Banach space, `Re ν > −1`, and `t^{−ν} f(t) → A` as `t → ∞`. Then `s^{ν+1} F(s) → Γ(ν + 1) A` as `s → 0` in every sector `δ|s| ≤ Re s`. The theorem is stated for the Lebesgue integral, not the roadmap's improper transform. Nothing is lost by this, because the hypothesis already makes the Laplace integrand integrable on the open right half-plane ([integrableOn_cexp_neg_mul_smul_of_tendsto_cpow_neg_smul](https://taucetiproject.org/docs/TauCeti/Analysis/LaplaceTransform/Abelian.html#TauCeti.integrableOn_cexp_neg_mul_smul_of_tendsto_cpow_neg_smul)). Two small tools came with it. One is the [integrability of the Laplace integrand of an exponentially bounded function](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Integral/Exp/Complex.html#TauCeti.integrableOn_cexp_neg_mul_smul_of_isBigO_exp) on a half-line. The other is a [norm identity](https://taucetiproject.org/docs/TauCeti/Analysis/LaplaceTransform/Abelian.html#Complex.norm_eq_rpow_mul_norm_ofReal_cpow_neg_smul) that turns a bound `C t^{Re ν}` on `f` into a bound `C` on `t^{−ν} f(t)`.
+
+The corollaries the roadmap draws from this theorem are not yet stated: the final value theorem and the Cesàro form in sectors, and the shifted form at a vertex `s₀`. The first two are phrased for the improper transform, and that transform is not yet in the tree.
