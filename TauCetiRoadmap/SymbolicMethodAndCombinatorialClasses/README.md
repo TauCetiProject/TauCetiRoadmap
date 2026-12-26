@@ -408,7 +408,7 @@ sum of the coefficients of `P` up to `x^d`, which is the coefficient of `x^d` in
   `intDegree` equal to `−k` for every `k ∈ ℤ`: the degree of `r(1/x)` is minus the order of `r`
   at `0`, not minus the degree of `r`.
 
-**The value of a rational series** (`Sequences.IsRational.ratFunc`). For `f ∈ K⟦x⟧` with
+**The value of a rational series.** For `f ∈ K⟦x⟧` with
 `Sequences.IsRational f` there is exactly one `r ∈ K(x)` with the same image as `f` in
 `LaurentSeries K` (`coe_ratFunc`); it is the value of `f`. Prove that it is `P/Q` whenever
 `f · Q = P` with `Q ≠ 0` (`ratFunc_eq`); that it is additive, multiplicative and injective on rational
@@ -431,7 +431,7 @@ polynomials is injective (`injective_aeval_inv_X`) and extends to a `K`-algebra 
 - for `σ = Unit` it corresponds to `invX` under the isomorphism of `FractionRing (MvPolynomial Unit K)`
   with `RatFunc K` induced by `MvPolynomial.uniqueAlgEquiv`.
 
-**The value of a rational series in several variables** (`MvPowerSeries.IsRational.frac`). For
+**The value of a rational series in several variables.** For
 `F` with `MvPowerSeries.IsRational F`, the quotient `P/Q` is the same for every presentation
 `Q · F = P` with `Q ≠ 0` (`frac_eq`), since `MvPolynomial σ K → MvPowerSeries σ K` is injective; it
 is the value of `F`. Prove that the value is additive and multiplicative, and that the value of a
@@ -1024,7 +1024,7 @@ the hypothesis on `A₀`.
 ### 4.4 Labelled cycles
 
 *Needs:* ExponentialFormulaAndLabelledStructures 1.1 (the `k`-block form); Mathlib
-`PowerSeries.logOf_eq`, `PowerSeries.coeff_log`, `PowerSeries.coeff_subst'`,
+`PowerSeries.logOf_eq`, `PowerSeries.coeff_log`, `coeff_subst'` of `PowerSeries`,
 `Equiv.Perm.card_of_cycleType_singleton`, `Equiv.Perm.isCycle_iff_exists_isCycleOn`,
 `Equiv.Perm.IsCycle.cycleType`, `Equiv.Perm.card_cycleType_eq_one`,
 `Equiv.Perm.sum_cycleType`; 4.3.
@@ -1044,7 +1044,7 @@ the hypothesis on `A₀`.
 Route for `egf_cyc`: sum the series of cycles of `k` components over `k ≥ 1`; finiteness in each
 size holds since only `k ≤ n` contributes in size `n`. By Mathlib's `PowerSeries.logOf_eq`,
 `−logOf (1 − A) = −(log).subst (−A)`, and `PowerSeries.coeff_log` with
-`PowerSeries.coeff_subst'` expands it as `∑_{k ≥ 1} A(x)^k/k`, a finite sum in each coefficient
+`coeff_subst'` of `PowerSeries` expands it as `∑_{k ≥ 1} A(x)^k/k`, a finite sum in each coefficient
 since `A` has constant coefficient `0`.
 
 Route for the `(k − 1)!` cyclic orders on the `k` blocks of a partition: for `k = 1` the
@@ -1357,6 +1357,40 @@ tableaux of any shape as ballot sequences).
 - Negative control: the shape `(2, 1)` has a tableau with word `U D U`, which is not a Dyck word; the two
   rows must have equal length.
 
+### 6.6 A triangle on every pair that crosses no member of a non-crossing set
+
+*Needs:* §6.1.
+
+- **Crossing pairs.** Pairs `(a, b)` and `(i, j)` of integers with `a < b` and `i < j` cross when
+  `a < i < b < j` or `i < a < j < b`; for vertices of the convex `N`-gon this is `Polygon.Crosses`.
+- **Splitting** (`exists_split_of_not_crosses`). Let `D` be a set of such pairs no two of which
+  cross, and `a + 2 ≤ b` integers such that `(a, b)` crosses no member of `D`. Then some `m` with
+  `a < m < b` has neither `(a, m)` nor `(m, b)` crossing a member of `D`.
+- **Triangles of a triangulation.** In a triangulation of the convex `N`-gon, `N ≥ 3`, every
+  diagonal `(a, b)` of the triangulation, and the side `(0, N − 1)`, is a side of a triangle with
+  vertices `a < m < b` whose two other sides are sides of the polygon or diagonals of the
+  triangulation. A prose corollary.
+
+Route: let `m` be the largest integer with `a < m < b` such that `m = a + 1` or `(a, m) ∈ D`. Then
+`(a, m)` crosses no member of `D`: for `m = a + 1` no integer lies strictly between `a` and `m`, and
+otherwise `(a, m) ∈ D`. Let `(i, j) ∈ D` cross `(m, b)`. If `m < i < b < j`, then `(i, j)` crosses
+`(a, b)`. If `i < m < j < b`, then `a < i` makes `(i, j)` cross `(a, m)`, `i < a` makes it cross
+`(a, b)`, as `a < m < j < b`, and `i = a` gives `(a, j) ∈ D` with `m < j < b`, against the choice
+of `m`. For a triangulation take for `D` its diagonals: `(a, b)` crosses none of them (for the side
+`(0, N − 1)`, because no vertex lies outside `0, …, N − 1`), and each of `(a, m)` and `(m, b)` that
+is not a side of the polygon is a diagonal, not being `(0, N − 1)` as `a < m < b`, that crosses no
+diagonal of the triangulation, so it belongs to it by maximality.
+
+**Checks.**
+- For `D = {(0, 3)}` and `(a, b) = (0, 5)` the route takes `m = 3`, and `(0, 3)` and `(3, 5)` cross
+  no member of `D`; `m = 1` would leave `(1, 5)`, which crosses `(0, 3)`.
+- For every set `D` of pairwise non-crossing pairs `(i, j)` with `0 ≤ i < j ≤ 6` (25,216 sets) and
+  every `(a, b)` with `0 ≤ a` and `a + 2 ≤ b ≤ 6` that crosses no member of `D` (164,992 cases), the
+  route's `m` splits `(a, b)`.
+- In the pentagon triangulated by `(0, 2)` and `(0, 3)`, the side `(0, 4)` lies in the triangle
+  `0 < 3 < 4`.
+- Negative control: `a + 2 ≤ b` is needed, as `(a, a + 1)` has no integer strictly inside.
+
 ### Dependencies
 
 Layer 6 needs Mathlib's Catalan numbers and Dyck words and Tau Ceti's standard Young tableaux and
@@ -1373,6 +1407,9 @@ hook-length formula.
   order polynomials.
 - [TableauEnumeration](../TableauEnumeration/README.md): the bijection of 6.5 and the Narayana count
   by peaks (6.4), from which it deduces the count of the tableaux of shape `(n, n)` by descents.
+- [NoPatchRuleByDiagonalizationPartVI](../NoPatchRuleByDiagonalizationPartVI/README.md): the
+  splitting of 6.6, for the compatible pairs of its non-crossing relations and their interval trees
+  (its §3.2).
 
 ## Scope and ownership
 
@@ -1510,7 +1547,7 @@ Nearby owners, not used by any route:
   infinite products `Nat.Partition.hasProd_genFun` (over a commutative semiring with a Hausdorff
   topology, in `PowerSeries.WithPiTopology`); used in 2.1, 3.3, 3.5, 4.4.
 - Logarithm by substitution: `PowerSeries.logOf_eq` (`logOf f = (log).subst (f − 1)`),
-  `PowerSeries.coeff_log`, `PowerSeries.coeff_subst'` (the coefficients of a substitution as a
+  `PowerSeries.coeff_log`, `coeff_subst'` of `PowerSeries` (the coefficients of a substitution as a
   finite sum); used in 4.4.
 - Young diagrams: `YoungDiagram.ofRowLens`; used in the Checks of 6.3.
 - Inversion: `IncidenceAlgebra.moebius_inversion_bot` (the forward implication with a bottom
