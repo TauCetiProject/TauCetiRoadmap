@@ -926,6 +926,29 @@ for every such μ and every triangular unipotent A; for n=1 the inner maximum is
 
 *Needs:* RealAlgebraicGeometry Layers 5–6 cylindrical decomposition and projection; Tau Ceti `TauCeti.IsSemialgebraic`; Mathlib `MeasureTheory.integral_prod`, `MvPolynomial.totalDegree`, `Matrix.IsUpperTriangular`.
 
+### 0.12 counting by a tiling
+
+Throughout this subsection E is a normed additive commutative group with its Borel σ-algebra and a translation-invariant measure vol, G an index set, x:G→E a family of points, and T⊆E a set, contained in the closed ball of radius ρ about 0, such that every y∈E lies in x_g+T for exactly one g∈G. Counts are natural cardinals, and vol(A) is the outer measure of an arbitrary A⊆E.
+
+**Packing and covering by a tile.** Prove `SieveLattice.card_mul_measure_le_of_tiling` and `SieveLattice.measure_le_card_mul_of_tiling`: for every finite s⊆G and every B⊆E,
+
+- #s·vol(T)≤vol(B) when T is measurable and the closed ball of radius ρ about x_g lies in B for every g∈s;
+- vol(B)≤#s·vol(T) when every g∈G with x_g within distance ρ of some point of B lies in s, T measurable or not.
+
+*Proof sketch.* The translates x_g+T have outer measure vol(T), and are measurable when T is. Those over s are pairwise disjoint, since a common point y would give two indices g with y−x_g∈T, and x_g+T lies in the closed ball of radius ρ about x_g, hence in B; additivity gives the first bound. A point y∈B lies in x_g+T for some g, so ‖y−x_g‖≤ρ and g∈s; hence B lies in the union of the x_g+T over s, and subadditivity gives the second.
+
+**Lattice tiles.** Let E be a real normed space of finite dimension with an additive Haar measure vol, and L⊆E a discrete full ℤ-lattice. If T is a measurable set, contained in the closed ball of radius ρ about 0, whose translates γ+T, γ∈L, partition E, then vol(T) is the covolume of L, and the packing and covering bounds hold with x_γ=γ. For a ℤ-basis (b_j) of L the half-open parallelepiped T=Σ_j[0,1)·b_j qualifies, with ρ=Σ_j‖b_j‖.
+
+*Proof sketch.* T is a fundamental domain of L, so its measure is the covolume (Mathlib `ZLattice.covolume_eq_measure_fundamentalDomain`). The parallelepiped is Mathlib's `ZSpan.fundamentalDomain`, a fundamental domain by `ZSpan.isAddFundamentalDomain`, and its points have norm at most Σ_j‖b_j‖ (Mathlib `ZSpan.norm_fract_le`, carried to the parallelepiped by `ZSpan.fract_eq_self`).
+
+**Checks.**
+
+- L=ℤ in ℝ, T=[0,1), ρ=1 and B=[0,N] for an integer N≥2. The integers whose closed ball of radius 1 lies in B are 1,…,N−1, and N−1≤N; the integers within 1 of B are −1,…,N+1, and N≤N+3. Counting all N+1 integers of B in the first bound would give N+1≤N: the ball condition is needed, because the tile N+[0,1) leaves B.
+- The basis (1,0),(1,1) of ℤ² gives a parallelepiped of area |det|=1, the covolume, as the unit square does; the bound ρ=Σ_j‖b_j‖ is 1+√2 for the Euclidean norm, above √5, the supremum of the norms of its points.
+- T=[0,2) along ℤ is no tiling, every point lying in two translates. With ρ=2 and B=[0,7], the integers whose closed ball of radius 2 lies in B are 2,…,5, and the first bound would read 4·2≤7: the uniqueness of g is needed.
+
+*Needs:* Mathlib `MeasureTheory.Measure.IsAddLeftInvariant`, `MeasureTheory.measure_biUnion_finset`, `MeasureTheory.measure_biUnion_finset_le`, `ZLattice.covolume_eq_measure_fundamentalDomain`, `ZSpan.fundamentalDomain`, `ZSpan.isAddFundamentalDomain`, `ZSpan.norm_fract_le` and `ZSpan.fract_eq_self`.
+
 ### Construction requirements
 
 Each Eratosthenes application proves 0≤X≤Mx and A_d=0 for d>x; neither an approximate mass nor a residue label supplies them.
