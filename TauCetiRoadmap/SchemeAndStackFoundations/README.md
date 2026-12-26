@@ -6744,7 +6744,7 @@ ample line bundle `A` (Tau Ceti `TauCeti.AlgebraicGeometry.LineBundleClass.IsAmp
 `M_1, …, M_ν` line bundles on `Z`. There are `n ≥ 1` and sections `s_0, …, s_δ` of `A^n` whose
 non-vanishing loci `Z_(s_i)` are affine, cover `Z` and trivialise every `M_j`. Every nonempty finite
 intersection of these loci is affine, so the Čech complex of this cover computes the cohomology of
-every quasi-coherent module, with no separatedness hypothesis.
+every quasi-coherent module.
 
 Route.
 
@@ -6778,8 +6778,8 @@ Route.
   `dim W_m ≤ δ − m` and `W_(δ+1)` is empty. Replacing each `s_m` by a power gives one exponent `n`.
   On the affine `Z_(s_i)` the section `s_i` trivialises `A^n`, so `Z_(s_i) ∩ Z_(s_j)` is the basic
   open of the function `s_j/s_i` there, and likewise every finite intersection
-  `Z_(s_(i_0) ⋯ s_(i_m))` is a basic open of the affine `Z_(s_(i_0))`, hence affine; no separatedness
-  is used. The Čech comparison is then Leray's acyclicity theorem for this cover (§2.2, Tau Ceti
+  `Z_(s_(i_0) ⋯ s_(i_m))` is a basic open of the affine `Z_(s_(i_0))`, hence affine. The Čech
+  comparison is then Leray's acyclicity theorem for this cover (§2.2, Tau Ceti
   `AlgebraicGeometry.Scheme.Modules.homologyCechComplexIsoCohomology`, which asks only that the
   nonempty finite intersections be affine).
 
@@ -7421,18 +7421,22 @@ Route.
 ### 3.10 Simultaneously nonspecial twists
 
 Prove *exists_nonspecial_twist*: let `Z` be a smooth proper geometrically connected curve of genus `g`
-over an algebraically closed field `k`, `L_1, …, L_ν` line bundles on `Z` and `δ ∈ ℤ` with
+over a separably closed field `k`, `L_1, …, L_ν` line bundles on `Z` and `δ ∈ ℤ` with
 `deg L_i + δ ≥ g − 1` for every `i`. Then some line bundle `A` of degree `δ` has
 `H¹(Z, L_i ⊗ A) = 0` for every `i`.
 
-Route. Start from a line bundle `A` of degree `e ≥ δ` with `deg L_i + e > 2g − 2` for every `i`, so
-that every `H¹(L_i ⊗ A)` vanishes (§3.2, `lineBundle_degree_bounds`). While `e > δ`, every
-`L_i ⊗ A` has degree `≥ g` and `H¹ = 0`, so `h⁰(L_i ⊗ A) = deg(L_i ⊗ A) + 1 − g ≥ 1` (Riemann–Roch,
-§3.3) and its base locus is finite. `Z` has infinitely many closed points, so some closed point `P`
-lies in none of these base loci. In the long exact sequence of
-`0 → L_i ⊗ A(−P) → L_i ⊗ A → κ(P) → 0` the map `H⁰(L_i ⊗ A) → κ(P)` is onto, so
+Route. The `k`-rational points of `Z` are dense (Tau Ceti
+`AlgebraicGeometry.Scheme.Hom.denseRange_rationalSections`), hence infinite. Start from a line bundle
+`A` of degree `e ≥ δ` with `deg L_i + e > 2g − 2` for every `i`, such as `O(eP₀)` for a `k`-rational
+point `P₀`, so that every `H¹(L_i ⊗ A)` vanishes (§3.2, Tau Ceti
+`TauCeti.AlgebraicGeometry.InvertibleSheaf.subsingleton_cohomology_one_of_smooth_of_two_mul_genus_sub_two_lt_eulerDegree`).
+While `e > δ`, every `L_i ⊗ A` has degree `≥ g` and `H¹ = 0`, so
+`h⁰(L_i ⊗ A) = deg(L_i ⊗ A) + 1 − g ≥ 1` (Riemann–Roch, §3.3) and its base locus is finite; as the
+`k`-rational points are infinite, some `k`-rational point `P` lies in none of these base loci. In the
+long exact sequence of
+`0 → L_i ⊗ A(−P) → L_i ⊗ A → κ(P) → 0` the map `H⁰(L_i ⊗ A) → κ(P) = k` is onto, so
 `H¹(L_i ⊗ A(−P)) = 0` for every `i`. Replace `A` by `A(−P)`, of degree `e − 1`, and repeat down to
-degree `δ`. For one line bundle (`ν = 1`) and a separably closed `k`, this step is Tau Ceti
+degree `δ`. For one line bundle (`ν = 1`), this step is Tau Ceti
 `TauCeti.AlgebraicGeometry.InvertibleSheaf.exists_groundField_twist_step` (a twist with `h⁰ > 0` and
 `H¹ = 0` is replaced by one with `h⁰` one less and `H¹ = 0`), and its iteration
 `TauCeti.AlgebraicGeometry.InvertibleSheaf.exists_groundField_nonspecial_twist` reaches `h⁰ = 1` and
@@ -7440,12 +7444,13 @@ degree `δ`. For one line bundle (`ν = 1`) and a separably closed `k`, this ste
 `P` outside the base loci of all the `L_i ⊗ A` at once, and the stop at the prescribed degree `δ`.
 
 *Needs:* §3.2, §3.3; Tau Ceti `TauCeti.AlgebraicGeometry.InvertibleSheaf.eulerDegree`,
-`TauCeti.AlgebraicGeometry.InvertibleSheaf.subsingleton_cohomology_one_of_smooth_of_two_mul_genus_sub_two_lt_eulerDegree`.
+`TauCeti.AlgebraicGeometry.InvertibleSheaf.subsingleton_cohomology_one_of_smooth_of_two_mul_genus_sub_two_lt_eulerDegree`,
+`AlgebraicGeometry.Scheme.Hom.denseRange_rationalSections`.
 
 **Checks.**
-- On an elliptic curve (`g = 1`) with `L_1 = O` and `δ = 0`, `A = O(P − Q)` with `P ≠ Q` has
-  `H¹(A) = 0`, as `A` is a nontrivial line bundle of degree `0`, while `A = O` has `H¹(O) ≅ k`; so
-  `A` must be chosen.
+- On an elliptic curve (`g = 1`) with `L_1 = O` and `δ = 0`, `A = O(P − Q)` for rational points
+  `P ≠ Q` has `H¹(A) = 0`, as `A` is a nontrivial line bundle of degree `0`, while `A = O` has
+  `H¹(O) ≅ k`; so `A` must be chosen.
 - *The bound is sharp.* If `deg L_i + δ = g − 2`, then `χ(L_i ⊗ A) = −1` for every `A` of degree `δ`,
   so `H¹(L_i ⊗ A) ≠ 0`.
 
@@ -9356,7 +9361,8 @@ to the identifications with `Λ′`. On a triple intersection the composite of t
 gluings `g·(1 − e)`, of the same determinants, satisfy the cocycle condition and define `E′`; the
 local identifications of determinants glue to `det E′ ≅ Λ′`.
 
-*Needs:* §2.2, §4.1; Mathlib `Matrix.det`, `Matrix.trace`.
+*Needs:* §2.2, §4.1; Tau Ceti `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.det`; Mathlib
+`Matrix.det`, `Matrix.trace`.
 
 **Checks.**
 - Over `k[τ]/(τ²)`, for `a = (3 5; 7 −3)`, of trace `0`, `det(1 + τa) = (1 + 3τ)(1 − 3τ) − 35τ² = 1`;
