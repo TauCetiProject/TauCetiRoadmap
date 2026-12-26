@@ -1,19 +1,20 @@
 # Roadmap: transience of infinite networks and random walks on trees
 
 **Summary.** This roadmap carries the electrical theory of random walks from finite networks to
-infinite ones and applies it to trees. A network is a symmetric conductance function on a
-countable vertex set, locally finite (each vertex has finitely many neighbours) and, for most
-statements, connected with infinitely many vertices. The effective resistance `R(a ↔ ∞)` from a
-vertex to infinity is the supremum of the resistances of the finite wired networks, in which all
-vertices outside a finite set are merged into one. The headline theorems:
+infinite ones and applies it to trees. A network is a symmetric conductance function on a countable
+vertex set such that every vertex has finite weight, the sum of the conductances at it (it may have
+infinitely many neighbours), and, for most statements, connected with infinitely many vertices. The
+effective resistance `R(a ↔ ∞)` from a vertex to infinity is the supremum of the resistances of the
+finite wired networks, in which all vertices outside a finite set are merged into one. The headline
+theorems:
 
 - **Exhaustions and Dirichlet's principle.** Along every increasing sequence of finite sets
   covering the vertices, the wired resistances increase to `R(a ↔ ∞)`, and `1/R(a ↔ ∞)` is the
   infimum of the energies of the finitely supported potentials equal to `1` at `a`.
-- **The Nash-Williams criterion and the current.** Pairwise disjoint finite cutsets `Π_k`
-  separating `a` from infinity give `R(a ↔ ∞) ≥ ∑_k (∑_{e ∈ Π_k} c(e))⁻¹`. When `R(a ↔ ∞) < ∞`
-  the wired currents converge to the unique unit flow from `a` to infinity of least energy, and
-  that energy is `R(a ↔ ∞)`.
+- **The Nash-Williams criterion and the current.** Pairwise disjoint cutsets `Π_k` separating `a`
+  from infinity give `R(a ↔ ∞) ≥ ∑_k (∑_{e ∈ Π_k} c(e))⁻¹`. When `R(a ↔ ∞) < ∞` the wired currents
+  converge to the unique unit flow from `a` to infinity of least energy, and that energy is
+  `R(a ↔ ∞)`.
 - **The Green function and T. Lyons's criterion.** The expected number of visits to `x` of the
   walk started at `a` is `c(x) R(a ↔ ∞) P_x(τ_a < ∞)`; so the walk is transient exactly when
   `R(a ↔ ∞) < ∞`, and a transient walk admits a unit flow to infinity of finite energy.
@@ -33,21 +34,23 @@ about it. Layer 2 links the two. Layer 3 applies both to trees.
 ## How to read the build
 
 Layer 1 defines the networks, the wired networks, the resistance to infinity, potentials and unit
-flows, and states five theorems on them. Layer 2 defines nothing new and states two theorems on
-the walk; it uses Layer 1. Layer 3 copies the tree notions of its supplier, defines the vertex type
-and the biased network of a tree, and states three theorems; it uses Layers 1 and 2. One result,
-§3.1, is proved in `Suggested.lean`.
-The targets are the nine `sorry` theorems of §§1.2, 1.3, 1.4, 1.5 (Thomson's bound at infinity
-and the current), 2.1, 2.2, 3.2 and 3.3.
+flows, and states five theorems on them. Layer 2 defines nothing new and states two theorems on the
+walk; it uses Layer 1. Layer 3 copies the tree notions of its supplier, defines the vertex type and
+the biased network of a tree, and states three theorems; it uses Layers 1 and 2. §3.1 is proved in
+`Suggested.lean`, and so is the lemma of §1.1 that a locally finite network has finite weights. The
+targets are the nine `sorry` theorems of §§1.2, 1.3, 1.4, 1.5 (Thomson's bound at infinity and the
+current), 2.1, 2.2, 3.2 and 3.3.
 
 ## Conventions
 
-- **Networks.** `N` is a pinned network `TauCeti.ElectricalNetwork V`: `c(x, y) = c(y, x) ≥ 0` on
-  a vertex type `V`, which may be infinite; loops `c(x, x)` are allowed. Two vertices are adjacent
-  when they are distinct and `c(x, y) > 0` (the pinned graph of `N`). `N` is locally finite when
-  every `c(x, ·)` has finite support; then the weight `c(x) = ∑_y c(x, y)` is a finite sum. On a
-  vertex where the support is infinite the weight takes the junk value `0`; locally finite is
-  assumed wherever the weight is read.
+- **Networks.** `N` is a pinned network `TauCeti.ElectricalNetwork V`: `c(x, y) = c(y, x) ≥ 0` on a
+  vertex type `V`, which may be infinite; loops `c(x, x)` are allowed. Two vertices are adjacent
+  when they are distinct and `c(x, y) > 0` (the pinned graph of `N`). The weight of a vertex is
+  `c(x) = ∑_y c(x, y)`, and `N` has finite weights when this series converges for every `x`
+  (Lyons–Peres (2.6), p. 26); a vertex may then have infinitely many neighbours. Where the series
+  diverges the weight takes the junk value `0`; finite weights are assumed wherever the weight is
+  read. `N` is locally finite when every `c(x, ·)` has finite support; a locally finite network has
+  finite weights.
 - **The walk.** For countable `V` with singletons measurable, the walk steps from `x` to `y` with
   probability `c(x, y)/c(x)` when `0 < c(x) < ∞` (computed in `[0, ∞]`), and stays at `x`
   otherwise. It is recurrent or transient at `a` in the pinned sense, `τ_a` is the first time
@@ -61,18 +64,21 @@ and the current), 2.1, 2.2, 3.2 and 3.3.
   `a ∉ S` both are `0`; when `G_S^W` is disconnected the pinned resistance is the junk value `0`.
 - **Resistance to infinity.** `R(a ↔ ∞) = sup_S R_S ∈ [0, ∞]` over all finite `S`. On a finite or
   disconnected network this is a junk value (two vertices `a — b` with `c = 1` give `1`), so the
-  theorems of Layer 1 other than Thomson's bound of §1.5 assume `V` infinite and `N` connected;
-  Thomson's bound assumes only that `N` is locally finite and `θ` is a unit flow from `a` to
-  infinity. On a connected locally finite network on an infinite type, every `G_S^W` with
+  targets of Layer 1 other than Thomson's bound of §1.5 assume `V` infinite and `N` connected;
+  Thomson's bound assumes only that `N` has finite weights and `θ` is a unit flow from `a` to
+  infinity. On a connected network with finite weights on an infinite type, every `G_S^W` with
   `a ∈ S` is connected and `R(a ↔ ∞) ≥ 1/c(a) > 0`.
 - **Energies.** The energy of a potential `f` is `E(f) = ½ ∑_x ∑_y c(x, y)(f(x) − f(y))²` and the
   energy of `θ` is `E(θ) = ½ ∑_x ∑_y θ(x, y)²/c(x, y)`, both in `[0, ∞]`, with terms of zero
   conductance counted `0`. A unit flow from `a` to infinity is `θ(x, y) = −θ(y, x)`, zero where
-  `c(x, y) = 0`, with `∑_y θ(x, y)` equal to `1` at `x = a` and `0` at every other `x` (finite sums
-  on a locally finite network).
-- **Cutsets of a network.** A set of unordered pairs separates `a` from infinity when every
-  infinite path `a = p₀, p₁, …` of distinct vertices with `p_n` adjacent to `p_{n+1}` uses one of
-  its pairs. A pair `{x, y}` has conductance `c(x, y)`.
+  `c(x, y) = 0`, with `∑_y |θ(x, y)| < ∞` for every `x` and `∑_y θ(x, y)` equal to `1` at `x = a`
+  and `0` at every other `x` (Lyons–Peres p. 38). When `N` has finite weights, `θ` is zero where
+  `c(x, y) = 0` and `E(θ) < ∞`, the sums `∑_y |θ(x, y)|` are finite, since
+  `(∑_y |θ(x, y)|)² ≤ c(x) ∑_y θ(x, y)²/c(x, y)` (Lyons–Peres (2.15), p. 38).
+- **Cutsets of a network.** A set of unordered pairs separates `a` from infinity when every infinite
+  path `a = p₀, p₁, …` of distinct vertices with `p_n` adjacent to `p_{n+1}` uses one of its pairs.
+  A pair `{x, y}` has conductance `c(x, y)`, and a set `Π` of pairs, finite or infinite, has
+  conductance `c(Π) = ∑_{e ∈ Π} c(e) ∈ [0, ∞]`.
 - **Trees.** `T` is a pinned locally finite plane tree: vertices are words, the root `[]`, the
   children of `x` are `x ++ [j]` for `1 ≤ j ≤ d(x)`, `|x|` is the length. A non-root vertex `x`
   stands for the edge from its parent. Rays, cutsets, flows, strength and `br T ∈ [0, ∞]` are
@@ -88,12 +94,18 @@ and the current), 2.1, 2.2, 3.2 and 3.3.
 ### 1.1 Networks, wired networks and the resistance to infinity
 
 Define `IsLocallyFiniteNetwork`, `vertexWeight`, `walkPMF`, `walk`, `wired`, `wiredVoltage`,
-`wiredResistance` and `resistanceToInfty` as in the Conventions. This section has no theorem.
+`wiredResistance` and `resistanceToInfty` as in the Conventions. This section has no target.
 
 - The walk is a Markov kernel.
+- A locally finite network has finite weights, as the targets of Layers 1 and 2 assume (proved in
+  `Suggested.lean`).
+- The sums in `vertexWeight` and `wired`, and in the unit flows of §1.5, are sums of series
+  (Mathlib's `tsum`), not `finsum`, which is `0` when infinitely many terms are nonzero. On a
+  locally finite network the two agree.
 
-*Needs:* Mathlib `PMF.normalize`; Tau Ceti `TauCeti.ElectricalNetwork`,
-`ProbabilityTheory.Kernel.ofPMF`, `TauCeti.ElectricalNetwork.effResistance`.
+*Needs:* Mathlib `PMF.normalize`, `summable_of_hasFiniteSupport`; Tau Ceti
+`TauCeti.ElectricalNetwork`, `ProbabilityTheory.Kernel.ofPMF`,
+`TauCeti.ElectricalNetwork.effResistance`.
 
 **Checks.**
 
@@ -101,13 +113,19 @@ Define `IsLocallyFiniteNetwork`, `vertexWeight`, `walkPMF`, `walk`, `wired`, `wi
   resistance is `∑_{k < n} 2^(−k) = 2 − 2^(1−n)`, and `R(0 ↔ ∞) = 2`.
 - Two vertices `a — b`, `c = 1`: `S = {a}` gives `1`, and `S = {a, b}` gives the junk `0` (the
   merged vertex is isolated), so `R(a ↔ ∞) = 1`, a junk value with no meaning.
+- The star of rays, where `a` has infinitely many neighbours: disjoint rays `x_{k,0}, x_{k,1}, …`
+  for `k ≥ 1`, with `c(a, x_{k,0}) = 2^(−k)` and `c(x_{k,j}, x_{k,j+1}) = 2^(j+1−k)`. Here
+  `c(a) = 1`, and `S = {a}` gives `R_S = 1`; with `finsum` the edge from `a` to `z` would have
+  conductance `0`. The `k`-th ray has resistance `2^k + ∑_{j ≥ 0} 2^(k−j−1) = 2^(k+1)` from `a`, so
+  `1/R(a ↔ ∞) = ∑_{k ≥ 1} 2^(−k−1) = 1/2`. For `S = {a} ∪ {x_{k,j} : k ≤ n, j < n}`,
+  `1/R_S = (1 − 2^(−n))/(2 − 2^(−n)) + 2^(−n)`, which decreases to `1/2`.
 
 ### 1.2 Exhaustions
 
-On a locally finite connected network on an infinite type, for every vertex `a` and every
-increasing sequence `S_n` of finite sets whose union is `V`, the resistances `R_{S_n}` increase
-in `n` and tend to `R(a ↔ ∞)` (Lyons–Peres §2.2, p. 26, and Exercise 2.4, p. 27; the exercise is
-proved in the route).
+On a connected network with finite weights on an infinite type, for every vertex `a` and every
+increasing sequence `S_n` of finite sets whose union is `V`, the resistances `R_{S_n}` increase in
+`n` and tend to `R(a ↔ ∞)` (Lyons–Peres §2.2, p. 26, and Exercise 2.4, p. 27; the exercise is proved
+in the route).
 
 - In particular the limit does not depend on the exhaustion, and `R(a ↔ ∞)` is the effective
   resistance to infinity of Lyons–Peres §2.2.
@@ -135,10 +153,9 @@ supremum.
 
 ### 1.3 Dirichlet's principle at infinity
 
-On a locally finite connected network on an infinite type, `1/R(a ↔ ∞)` is the infimum of
-`E(f)` over the finitely supported `f` with `f(a) = 1`, in `[0, ∞]` (Lyons–Peres Exercise 2.93,
-p. 68; proved in the route). Define `potentialEnergy` and prove
-`inv_resistanceToInfty`.
+On a connected network with finite weights on an infinite type, `1/R(a ↔ ∞)` is the infimum of
+`E(f)` over the finitely supported `f` with `f(a) = 1`, in `[0, ∞]` (Lyons–Peres Exercise 2.93, p.
+68; proved in the route). Define `potentialEnergy` and prove `inv_resistanceToInfty`.
 
 - The walk is recurrent exactly when this infimum is `0` (by §2.1).
 
@@ -158,18 +175,15 @@ finitely supported `f`.
 
 ### 1.4 The Nash-Williams criterion
 
-On a locally finite connected network on an infinite type, let `Π_k`, indexed by any type, be
-pairwise disjoint finite sets of pairs, each separating `a` from infinity. Then
-`∑_k (∑_{e ∈ Π_k} c(e))⁻¹ ≤ R(a ↔ ∞)` in `[0, ∞]` (Lyons–Peres (2.14), p. 37, from (2.13); the
-reduction from infinity to a wired network is written out in the route). Prove
-`tsum_inv_le_resistanceToInfty`.
+On a connected network with finite weights on an infinite type, let `Π_k`, indexed by any type, be
+pairwise disjoint sets of pairs, finite or infinite, each separating `a` from infinity. Then
+`∑_k c(Π_k)⁻¹ ≤ R(a ↔ ∞)` in `[0, ∞]`, with `0⁻¹ = ∞` and `∞⁻¹ = 0` (Lyons–Peres (2.14), p. 37, for
+finite cutsets of a locally finite network, and Exercise 2.82, p. 67, in this generality; proved in
+the route). Prove `tsum_inv_le_resistanceToInfty`.
 
 - If the left side is infinite, the walk is recurrent (by §2.1).
 
-*Needs:* §§1.1–1.2; Mathlib `nonempty_sections_of_finite_inverse_system`,
-`tsum_eq_iSup_sum`, `SimpleGraph.Walk.takeUntil`, `SimpleGraph.Walk.edges_takeUntil_subset_edges`,
-`SimpleGraph.Walk.count_support_takeUntil_eq_one`; Tau Ceti
-`TauCeti.ElectricalNetwork.sum_inv_le_effResistance`.
+*Needs:* §§1.1, 1.3; Mathlib `nonempty_sections_of_finite_inverse_system`, `tsum_eq_iSup_sum`.
 
 **Checks.**
 
@@ -179,50 +193,66 @@ reduction from infinity to a wired network is written out in the route). Prove
   `2`, the sum is `∞`, and the walk is recurrent.
 - Negative control for disjointness: the half-line with `Π_1 = Π_2 = Π_3 = {{0, 1}}` gives
   `3 > 2 = R(0 ↔ ∞)`.
+- Infinite cutsets: on the star of rays of §1.1, let `Π_0` be the set of the edges at `a`, and
+  `Π_j`, for `j ≥ 1`, the set of the edges `{x_{k,j−1}, x_{k,j}}`, `k ≥ 1`. Then
+  `c(Π_j) = ∑_{k ≥ 1} 2^(j−k) = 2^j`, and the sum is `∑_{j ≥ 0} 2^(−j) = 2 = R(a ↔ ∞)`, with
+  equality.
+- An empty cutset: a star with centre `a`, leaves `k ≥ 1` and `c(a, k) = 2^(−k)` has no infinite
+  path of distinct vertices, so `Π = ∅` separates `a` from infinity and the left side is `0⁻¹ = ∞`.
+  The set `S = {a, 1, …, n}` gives `R_S = 2^n`, so `R(a ↔ ∞) = ∞`.
 
-Route. Let `K_k` be the set of vertices joined to `a` by a path avoiding the pairs of `Π_k`. It
-is finite: otherwise the connected, locally finite graph on `K_k` without the pairs of `Π_k`
-contains an infinite path of distinct vertices from `a` (König's lemma), avoiding `Π_k`. For a
-finite set `F` of indices choose a finite `S` containing `a`, every `K_k` and both endpoints of
-every pair of `Π_k`, for `k ∈ F`; so each `Π_k` is a set of pairs of vertices of `G_S^W`, with the
-same conductances. Let `p` be a walk from `a` to `z` in `G_S^W`, and `q` its part up to its first
-visit to `z` (`SimpleGraph.Walk.takeUntil`): every edge of `q` is an edge of `p`, and every vertex
-of `q` other than its last lies in `S`. Suppose `p` avoids `Π_k`. Each step of `q` between two
-vertices of `S` is then an edge of `N` outside `Π_k`, so, by induction along `q`, its vertices
-before `z` lie in `K_k`. The last of them, `x`, has `c(x, z) > 0`, which gives `y ∉ S` with
-`c(x, y) > 0`. By the choice of `S` both endpoints of every pair of `Π_k` lie in `S`, so
-`{x, y} ∉ Π_k`, and `y ∈ K_k ⊆ S`, a contradiction. The pinned inequality on `G_S^W`, connected
-by the route of §1.2, gives `∑_{k ∈ F} (∑_{e ∈ Π_k} c(e))⁻¹ ≤ R_S ≤ R(a ↔ ∞)`. Each inner sum is
-positive, since an infinite path of distinct vertices from `a` exists (König) and crosses `Π_k`,
-so the real and extended inverses agree. Take the supremum over `F`.
+Route. First, let `Π` separate `a` from infinity and let `ε > 0`. There is a finite set `A ∋ a` such
+that the pairs outside `Π` with exactly one vertex in `A` have total conductance at most `ε`. Start
+from `L_0 = {a}`. Given a finite set `L_n`, choose for each `x ∈ L_n` a finite set `F(x)` of
+vertices `y` adjacent to `x` with `{x, y} ∉ Π`, such that the other `y` of this kind have total
+conductance `∑ c(x, y) ≤ 2^(−n−1) ε/|L_n|`; this is possible since `c(x) < ∞`. Let `L_{n+1}` be the
+union of the `F(x)`, `x ∈ L_n`, without `L_0 ∪ … ∪ L_n`. If every `L_n` were nonempty, König's
+lemma, applied to the finite sets of sequences `x_0 = a, x_1, …, x_n` with
+`x_{m+1} ∈ F(x_m) ∩ L_{m+1}`, would give an infinite path of distinct vertices from `a` with no pair
+in `Π`, a contradiction. So `L_n = ∅` for some `n`, and `A = L_0 ∪ … ∪ L_{n−1}` is finite and
+contains `F(x)` for every `x ∈ A`; the bounds add up to at most `ε`.
+
+Now let `F` be a finite nonempty set of indices with `c(Π_k) < ∞` for `k ∈ F`, let `ε > 0`, and let
+`A_k` be the set `A` for `Π_k`. If `c(Π_k) = 0` for some `k`, the indicator function of `A_k` has
+energy at most `ε`, for every `ε`, so `R(a ↔ ∞) = ∞` by §1.3. Otherwise let
+`r = ∑_{k ∈ F} c(Π_k)⁻¹`, `w_k = c(Π_k)⁻¹/r` and `f = ∑_{k ∈ F} w_k 1_{A_k}`. This function has
+finite support and `f(a) = 1`. For a pair `e = {x, y}` let `b_k(e)` be `1` if exactly one of `x, y`
+is in `A_k`, and `0` otherwise. Since `e` is in at most one `Π_k` and `∑ w_k = 1`, for every `t > 0`
+
+`(f(x) − f(y))² ≤ (1 + t) ∑_{k : e ∈ Π_k} w_k² + (1 + 1/t) ∑_{k : e ∉ Π_k} w_k b_k(e)`.
+
+Multiply by `c(e)` and sum over the pairs:
+`E(f) ≤ (1 + t) ∑_k w_k² c(Π_k) + (1 + 1/t) ε = (1 + t)/r + (1 + 1/t) ε`. By §1.3,
+`1/R(a ↔ ∞) ≤ E(f)`. Let `ε → 0` and then `t → 0`: `r ≤ R(a ↔ ∞)`. An index with `c(Π_k) = ∞`
+contributes `0`, and so does an empty `F`, so the supremum over `F` gives the theorem.
 
 ### 1.5 The current to infinity
 
 Define `IsUnitFlowToInfty` and `flowEnergyToInfty` as in the Conventions.
 
-Thomson's bound at infinity: on a locally finite network, every unit flow `θ` from `a` to
-infinity has `R(a ↔ ∞) ≤ E(θ)` in `[0, ∞]` (Lyons–Peres, proof of Theorem 2.11, p. 39, for
-connected networks and flows of finite energy; the restriction to a wired network is written out
-in the route). Neither connectivity, nor an infinite type, nor `R(a ↔ ∞) < ∞` is assumed: when
-`R(a ↔ ∞) = ∞` the bound says that every unit flow from `a` to infinity has infinite energy, and
-on a finite type no unit flow from `a` to infinity exists, since the net outflows of an
-antisymmetric function sum to `0`. Prove `resistanceToInfty_le_flowEnergyToInfty`. This section
-owns the bound on the pinned networks; the current below, §3.2 and the worked example use it. It
-was first formalized, on its own networks, in PaperLib (Prior formalization, §1.5).
+Thomson's bound at infinity: on a network with finite weights, every unit flow `θ` from `a` to
+infinity has `R(a ↔ ∞) ≤ E(θ)` in `[0, ∞]` (Lyons–Peres, proof of Theorem 2.11, p. 39, for connected
+networks and flows of finite energy; the restriction to a wired network is written out in the
+route). Neither connectivity, nor an infinite type, nor `R(a ↔ ∞) < ∞` is assumed: when
+`R(a ↔ ∞) = ∞` the bound says that every unit flow from `a` to infinity has infinite energy, and on
+a finite type no unit flow from `a` to infinity exists, since the net outflows of an antisymmetric
+function sum to `0`. Prove `resistanceToInfty_le_flowEnergyToInfty`. This section owns the bound on
+the pinned networks; the current below, §3.2 and the worked example use it. It was first formalized,
+on its own networks, in PaperLib (Prior formalization, §1.5).
 
-On a locally finite connected network on an infinite type with `R(a ↔ ∞) < ∞`, there is a unit
-flow `i` from `a` to infinity with `E(i) = R(a ↔ ∞)`; every unit flow `θ` with
-`E(θ) ≤ R(a ↔ ∞)` equals `i`; and along every exhaustion `S_n` as in §1.2,
+On a connected network with finite weights on an infinite type with `R(a ↔ ∞) < ∞`, there is a unit
+flow `i` from `a` to infinity with `E(i) = R(a ↔ ∞)`; every unit flow `θ` with `E(θ) ≤ R(a ↔ ∞)`
+equals `i`; and along every exhaustion `S_n` as in §1.2,
 `c(x, y)(v_{S_n}(x) − v_{S_n}(y)) → i(x, y)` for all `x, y` (Lyons–Peres Proposition 2.12, p. 39,
 for the electrical part). Prove `exists_currentToInfty`.
 
 - The voltages `v_{S_n}` increase to a limit `v` with `v(a) = R(a ↔ ∞)`, and `i = c · dv`.
 
 *Needs:* §§1.1–1.2; Mathlib `Finset.sq_sum_div_le_sum_sq_div`, `tsum_eq_iSup_sum`, `tsum_prod`,
-`tendsto_finsetSum`, `ENNReal.continuous_ofReal`, `le_of_tendsto'`; Tau Ceti
+`tendsto_finsetSum`, `ENNReal.continuous_ofReal`, `le_of_tendsto'`,
+`tendsto_tsum_of_dominated_convergence`; Tau Ceti
 `TauCeti.ElectricalNetwork.effResistance_le_flowEnergy`,
-`TauCeti.ElectricalNetwork.harmonicAt_voltage`,
-`TauCeti.ElectricalNetwork.voltage_nonneg`,
+`TauCeti.ElectricalNetwork.harmonicAt_voltage`, `TauCeti.ElectricalNetwork.voltage_nonneg`,
 `TauCeti.ElectricalNetwork.voltage_le_effResistance`,
 `TauCeti.ElectricalNetwork.sum_cond_mul_voltage_sub_eq_one`,
 `TauCeti.ElectricalNetwork.exists_mem_le_of_harmonicAt`.
@@ -236,52 +266,56 @@ for the electrical part). Prove `exists_currentToInfty`.
   the root and halving below has energy `5/4 > 1`.
 - Thomson's bound with `R(a ↔ ∞) = ∞`: on ℤ with unit conductances, the unit flow sending `1/2`
   along each edge away from `0` has energy `∑_{k ≥ 0} 2 · (1/2)² = ∞`.
+- Star of rays of §1.1: `i` sends `2^(−k)` along the `k`-th ray, and
+  `E(i) = ∑_{k ≥ 1} 4^(−k) 2^(k+1) = 2 = R(a ↔ ∞)`.
 
-Route of Thomson's bound (own wiring argument for Lyons–Peres's restriction step in the proof
-of Theorem 2.11): for `S ∌ a`, `R_S = 0`. For a unit flow `θ` and finite `S ∋ a`, put
-`θ_S(x, y) = θ(x, y)` on `S` and `θ_S(x, z) = ∑_{y ∉ S} θ(x, y)`, a finite sum by local
-finiteness; the node sum of `θ_S` at `x ∈ S` is `∑_y θ(x, y)`, so it is a unit flow from `a` to
-`z` in `G_S^W`, and it vanishes where `c(x, z) = 0`, since then `c(x, y) = 0` for all `y ∉ S`. By
-Cauchy–Schwarz, `θ_S(x, z)²/c(x, z) ≤ ∑_{y ∉ S} θ(x, y)²/c(x, y)`, so its energy is at most
-`E(θ)`, and the pinned Thomson bound (no connectivity needed) gives `R_S ≤ E(θ)`; take the
-supremum over `S`.
+Route of Thomson's bound (own wiring argument for Lyons–Peres's restriction step in the proof of
+Theorem 2.11): for `S ∌ a`, `R_S = 0`. For a unit flow `θ` and finite `S ∋ a`, put
+`θ_S(x, y) = θ(x, y)` on `S` and `θ_S(x, z) = ∑_{y ∉ S} θ(x, y)`, a series that converges
+absolutely; the node sum of `θ_S` at `x ∈ S` is `∑_y θ(x, y)`, so it is a unit flow from `a` to `z`
+in `G_S^W`, and it vanishes where `c(x, z) = 0`, since then `c(x, y) = 0` for all `y ∉ S`. By
+Cauchy–Schwarz on finite sets of `y ∉ S` with `c(x, y) > 0`, and in the limit,
+`θ_S(x, z)²/c(x, z) ≤ ∑_{y ∉ S} θ(x, y)²/c(x, y)`, so its energy is at most `E(θ)`, and the pinned
+Thomson bound (no connectivity needed) gives `R_S ≤ E(θ)`; take the supremum over `S`.
 
 Route of the current. Monotone voltages (own argument): for every finite `S ∋ a`, the pinned bounds
-on voltages give `0 ≤ v_S ≤ v_S(a) = R_S`. For `S ⊆ S'` containing `a`, `u = v_{S'} − v_S` is
-harmonic in `N` at every vertex of `S \ {a}` (both voltages are harmonic there in `N`, the outside
-values of `v_S` being `0`), also at `a` (both send a unit current out of `a`, the wired networks
-being connected by the route of §1.2), and `u = v_{S'} ≥ 0` outside `S`. Let `W` be `S` together
-with the vertices outside `S` adjacent to a vertex of `S`, a finite set by local finiteness, and let
-`B = W \ S`. On the finite network induced on `W`, `u` is harmonic at every vertex of `S`, since
-every neighbour of a vertex of `S` lies in `W`; and each `x ∈ S` reaches `B`: a path of `N` from `x`
-to a vertex outside `S` exists (`V` is infinite and `N` connected), its vertices up to its first
-vertex outside `S` lie in `W`, and that vertex lies in `B`. The pinned maximum principle applied to
-`−u` gives `b ∈ B` with `u(x) ≥ u(b) ≥ 0`, so `u ≥ 0`. So `v_{S_n}` increases to `v` with
-`v(a) = R(a ↔ ∞) < ∞`, and `i = c · dv` is the pointwise limit of the wired currents. The node
-conditions are finite sums and pass to the limit. The wired energy of the current equals its energy
-in `N`, since `∑_{y ∉ S} (c(x, y) v_S(x))²/c(x, y)` is `(c(x, z) v_S(x))²/c(x, z)`; it is
-`R_S ≤ R(a ↔ ∞)`. For a finite set `F` of ordered pairs, the half-sum of `i(x, y)²/c(x, y)` over `F`
-is the limit of the same half-sums of the wired currents of `S_n` (`tendsto_finsetSum`,
-`ENNReal.continuous_ofReal`), each at most `R_{S_n} ≤ R(a ↔ ∞)`; so it is at most `R(a ↔ ∞)`
-(`le_of_tendsto'`); writing the double sum as one sum over ordered pairs (`tsum_prod`),
-`tsum_eq_iSup_sum` gives `E(i) ≤ R(a ↔ ∞)`. Thomson's bound gives equality. Uniqueness: by the
-parallelogram identity (Lyons–Peres (2.16)),
-`E((θ + i)/2) + E((θ − i)/2) = (E(θ) + E(i))/2 ≤ R(a ↔ ∞)`, and `(θ + i)/2` is a unit flow, so
-`E((θ − i)/2) = 0`. For a second exhaustion the voltages interleave by the monotonicity in `S`, so
-the limit is the same.
+on voltages give `0 ≤ v_S ≤ v_S(a) = R_S`. For `S ⊆ S'` containing `a`, let `u = v_{S'} − v_S` on
+`S'` and `u(z) = 0`, a function on the vertices of the finite network `G_{S'}^W`. A vertex `x ∈ S`
+has the weight `c(x)` in `G_S^W` and in `G_{S'}^W`, and `v_S` is `0` on `S' \ S` and at `z`; so in
+`G_{S'}^W` both `v_S` and `v_{S'}` are harmonic at every vertex of `S \ {a}` and send a unit current
+out of `a`, the wired networks being connected by the route of §1.2. Hence `u` is harmonic at every
+vertex of `S`, and `u ≥ 0` on `B = (S' \ S) ∪ {z}`, where `v_S = 0`. Every `x ∈ S` reaches `z` in
+`G_{S'}^W`, so the pinned maximum principle applied to `−u` gives `b ∈ B` with `u(x) ≥ u(b) ≥ 0`,
+and `u ≥ 0`. An exhaustion `S_n` exists, since a vertex of finite weight has countably many
+neighbours, so that the connected network `N` has countably many vertices. Along it, `v_{S_n}`
+increases to `v` with `v(a) = R(a ↔ ∞) < ∞`, and `i = c · dv` is the pointwise limit of the wired
+currents. The node conditions, `∑_y c(x, y)(v_S(x) − v_S(y))` equal to `1` at `x = a` and to `0` at
+the other `x ∈ S`, pass to the limit by dominated convergence, since `|v_S(x) − v_S(y)| ≤ R(a ↔ ∞)`
+and `∑_y c(x, y) < ∞`; the same bound gives `∑_y |i(x, y)| < ∞`. The wired energy of the current
+equals its energy in `N`, since `∑_{y ∉ S} (c(x, y) v_S(x))²/c(x, y)` is
+`(c(x, z) v_S(x))²/c(x, z)`; it is `R_S ≤ R(a ↔ ∞)`. For a finite set `F` of ordered pairs, the
+half-sum of `i(x, y)²/c(x, y)` over `F` is the limit of the same half-sums of the wired currents of
+`S_n` (`tendsto_finsetSum`, `ENNReal.continuous_ofReal`), each at most `R_{S_n} ≤ R(a ↔ ∞)`; so it
+is at most `R(a ↔ ∞)` (`le_of_tendsto'`); writing the double sum as one sum over ordered pairs
+(`tsum_prod`), `tsum_eq_iSup_sum` gives `E(i) ≤ R(a ↔ ∞)`. Thomson's bound gives equality.
+Uniqueness: by the parallelogram identity (Lyons–Peres (2.16)),
+`E((θ + i)/2) + E((θ − i)/2) = (E(θ) + E(i))/2 ≤ R(a ↔ ∞)`, and `(θ + i)/2` is a unit flow, since
+absolutely convergent series can be added; so `E((θ − i)/2) = 0`. For a second exhaustion the
+voltages interleave by the monotonicity in `S`, so the limit is the same.
 
 ### Dependencies
 
-§1.1 uses the pinned networks and kernels; §1.2 uses §1.1; §§1.3–1.5 use §§1.1–1.2.
+§1.1 uses the pinned networks and kernels; §1.2 uses §1.1; §§1.3 and 1.5 use §§1.1–1.2; §1.4 uses
+§§1.1 and 1.3.
 
 ## Layer 2: the random walk
 
 ### 2.1 The Green function
 
-On a locally finite connected network on an infinite type with countable `V`, for all vertices
-`a` and `x`, `G(a, x) = c(x) R(a ↔ ∞) P_x(τ_a < ∞)` in `[0, ∞]` (Lyons–Peres Proposition 2.12,
-p. 39, for transient networks, through Theorem 2.3, p. 27; here also for recurrent ones, where
-both sides are `∞`). Prove `tsum_pow_walk_apply_singleton`.
+On a connected network with finite weights on an infinite type with countable `V`, for all vertices
+`a` and `x`, `G(a, x) = c(x) R(a ↔ ∞) P_x(τ_a < ∞)` in `[0, ∞]` (Lyons–Peres Proposition 2.12, p.
+39, for transient networks, through Theorem 2.3, p. 27; here also for recurrent ones, where both
+sides are `∞`). Prove `tsum_pow_walk_apply_singleton`.
 
 - At `x = a`: `G(a, a) = c(a) R(a ↔ ∞)`, and the probability of never returning to `a` is
   `1/(c(a) R(a ↔ ∞))`, with `1/∞ = 0`.
@@ -298,6 +332,10 @@ both sides are `∞`). Prove `tsum_pow_walk_apply_singleton`.
   return probability is `1/2`. For a child `x`, `c(x) = 3` and `P_x(τ_a < ∞) = 1/2`, so
   `G(a, x) = 3/2`; the two children together receive `3` visits, which a direct count on levels
   confirms (from level `1` the walk returns to level `1` with probability `2/3`).
+- Star of rays of §1.1: `c(a) = 1` and `R = 2`, so `G(a, a) = 2` and the return probability is
+  `1/2`. Directly: the walk steps from `a` to some `x_{k,0}`, from which the edge to `a` has
+  conductance `2^(−k)` and the rest of the ray has resistance `∑_{j ≥ 0} 2^(k−j−1) = 2^k`, so it
+  escapes with probability `1/2`.
 - Escape before leaving `S`: on the binary tree with `S` the vertices of depth `< n`, `n ≥ 1`,
   `R_S = ∑_{k = 1}^n 2^(−k) = 1 − 2^(−n)`, so the wired value `1/(c(a) R_S)` is
   `(1/2)/(1 − 2^(−n))` for every `n`; this is the gambler's-ruin probability
@@ -309,18 +347,18 @@ Route.
 
 1. Coupling (stated without proof in Lyons–Peres, pp. 26–27; this is the longest step of Layer 2).
    Fix a finite `S ∋ a`. For `x ∈ S` the weight of `x` in `N` equals its weight in `G_S^W`, since
-   `c(x, z) = ∑_{y ∉ S} c(x, y)`, a finite sum by local finiteness; so the two walks have the same
-   transition probability from `x` to each `y ∈ S`, and the probability of stepping from `x` to the
-   outside of `S` in `N` is that of stepping from `x` to `z` in `G_S^W`. Map each path of the walk
-   on `N` to `S ∪ {z}` by sending its vertices outside `S` to `z` and freezing it after its first
-   visit to the outside of `S`; stop the walk on `G_S^W` at its first visit to `z`. By induction on
-   `n`, for every word `a = x₀, x₁, …, x_n` in `S ∪ {z}` the mapped path and the stopped path start
-   with that word with the same probability: both are the product of the same transition
-   probabilities up to the first `z`, and `1` after it, while a word with a vertex of `S` after a
-   `z` has probability `0` for both (the Markov property of the pinned path law at each step). The
-   event of reaching the outside of `S` before returning to `a` is a countable disjoint union of
-   such cylinder events, and so is the event of reaching `z` before returning to `a`, word for word;
-   so the two events have the same probability.
+   `c(x, z) = ∑_{y ∉ S} c(x, y)`; so the two walks have the same transition probability from `x` to
+   each `y ∈ S`, and the probability of stepping from `x` to the outside of `S` in `N` is that of
+   stepping from `x` to `z` in `G_S^W`. Map each path of the walk on `N` to `S ∪ {z}` by sending its
+   vertices outside `S` to `z` and freezing it after its first visit to the outside of `S`; stop the
+   walk on `G_S^W` at its first visit to `z`. By induction on `n`, for every word
+   `a = x₀, x₁, …, x_n` in `S ∪ {z}` the mapped path and the stopped path start with that word with
+   the same probability: both are the product of the same transition probabilities up to the first
+   `z`, and `1` after it, while a word with a vertex of `S` after a `z` has probability `0` for both
+   (the Markov property of the pinned path law at each step). The event of reaching the outside of
+   `S` before returning to `a` is a countable disjoint union of such cylinder events, and so is the
+   event of reaching `z` before returning to `a`, word for word; so the two events have the same
+   probability.
 2. ElectricalNetworksAndRandomWalks §3.1 on `G_S^W` (connected, by the route of §1.2) gives the
    probability `1/(c(a) R_S)` of reaching `z` before returning to `a`, hence, by step 1, of
    reaching the outside of `S` before returning to `a`.
@@ -337,17 +375,17 @@ Route.
 
 ### 2.2 T. Lyons's criterion: transience gives a flow
 
-On a locally finite network with countable `V` (neither connected nor infinite is assumed), if
+On a network with finite weights and countable `V` (neither connected nor infinite is assumed), if
 the walk is transient at `a`, there is a unit flow from `a` to infinity of finite energy
 (Lyons–Peres Theorem 2.11, p. 39, the direction from transience). Prove
 `exists_flowEnergyToInfty_lt_top`.
 
-- The converse, transience when such a flow exists, follows from Thomson's bound of §1.5 and
-  §2.1 applied to the network restricted to the component `K` of `a`, as in the route below. The
+- The converse, transience when such a flow exists, follows from Thomson's bound of §1.5 and §2.1
+  applied to the network restricted to the component `K` of `a`, as in the route below. The
   restriction of the flow to `K` is a unit flow of no larger energy: a pair with one vertex in `K`
   and the other outside has zero conductance and carries no flow. And `K` is infinite: on a finite
   `K` the net outflows of the restricted flow sum to `0` by antisymmetry, not to `1`. On connected
-  networks the converse is proved in PaperLib (Scope).
+  locally finite networks the converse is proved in PaperLib (Scope).
 
 *Needs:* §§1.5, 2.1; Tau Ceti `ProbabilityTheory.Kernel.isRecurrent_iff_tsum_eq_top`,
 `ProbabilityTheory.Kernel.isRecurrent_of_finite`.
@@ -408,7 +446,7 @@ Lyons 1990). Define `Vertex`, `root` and `biasedNetwork` and prove
 - The hypothesis `0 < λ` is needed: for `λ = 0` every conductance is `0` and the walk stays at
   the root.
 - `br T > 0` forces `T` infinite, so the vertex type is infinite and the network connected and
-  locally finite.
+  locally finite, hence with finite weights.
 
 *Needs:* §§1.1, 1.5, 2.1, 3.1; BranchingNumberAndTreePercolation §2.3; Tau Ceti
 `ProbabilityTheory.Kernel.isRecurrent_iff_tsum_eq_top`.
@@ -479,20 +517,19 @@ BranchingNumberAndTreePercolation §§1.2, 2.1.
 
 ## Scope and ownership
 
-Owned here: locally finite networks on infinite vertex types with their walk, wired networks and
-the resistance to infinity (§1.1), the exhaustion theorem (§1.2), Dirichlet's principle at
-infinity (§1.3), the Nash-Williams criterion for arbitrary disjoint finite cutsets (§1.4),
-Thomson's bound at infinity and the current to infinity (§1.5), the Green function formula
-(§2.1), the direction of T. Lyons's criterion from transience (§2.2), the energy bound for
-dominated flows on trees (§3.1, proved), the biased networks of trees and Lyons's theorem on
-transience and recurrence (§§3.2–3.3).
+Owned here: networks with finite weights on infinite vertex types with their walk, wired networks
+and the resistance to infinity (§1.1), the exhaustion theorem (§1.2), Dirichlet's principle at
+infinity (§1.3), the Nash-Williams criterion for arbitrary disjoint cutsets (§1.4), Thomson's bound
+at infinity and the current to infinity (§1.5), the Green function formula (§2.1), the direction of
+T. Lyons's criterion from transience (§2.2), the energy bound for dominated flows on trees (§3.1,
+proved), the biased networks of trees and Lyons's theorem on transience and recurrence (§§3.2–3.3).
 The definitions `IsLocallyFiniteNetwork`, `vertexWeight`, `walkPMF`, `walk`, `wired`,
 `wiredVoltage`, `wiredResistance`, `resistanceToInfty`, `potentialEnergy`, `IsUnitFlowToInfty`,
-`flowEnergyToInfty`, `Vertex`, `root` and `biasedNetwork` are this roadmap's; `IsRay`,
-`IsCutset`, `IsFlow`, `strength` and `branchingNumber` are verbatim copies of
-BranchingNumberAndTreePercolation (§§1.1–1.3, 2.1), to be replaced by its declarations.
-Thomson's bound at infinity (§1.5, `resistanceToInfty_le_flowEnergyToInfty`) is owned here on
-the pinned networks; it was first formalized, on its own networks, in PaperLib (below).
+`flowEnergyToInfty`, `Vertex`, `root` and `biasedNetwork` are this roadmap's; `IsRay`, `IsCutset`,
+`IsFlow`, `strength` and `branchingNumber` are verbatim copies of BranchingNumberAndTreePercolation
+(§§1.1–1.3, 2.1), to be replaced by its declarations. Thomson's bound at infinity (§1.5,
+`resistanceToInfty_le_flowEnergyToInfty`) is owned here on the pinned networks; it was first
+formalized, on its own networks, in PaperLib (below).
 
 Already in the library: finite networks with their walk, voltages, effective resistance,
 Dirichlet and Thomson principles, the Nash-Williams inequality between two vertices and the
@@ -510,12 +547,12 @@ trees and percolation on trees") and BranchingNumberAndTreePercolation ("the ran
 conductances t^(−|x|) and its transience below br T (Lyons–Peres Theorem 3.5), which needs
 infinite electrical networks"). None of these is a consumer: they exclude the topic.
 
-Not treated here: networks that are not locally finite (Lyons–Peres Exercise 2.82); the converse
-of §2.2 and the recurrence criterion `C = 0`, proved on connected networks in PaperLib (below);
-Pólya's theorem (RandomWalkFluctuationTheory); Rayleigh monotonicity at infinity and rough
-isometries (Lyons–Peres §§2.4, 2.6); random paths and the flows they induce (Lyons–Peres (2.17));
-the critical case `λ = br T` in general; biased walks on Galton–Watson trees (Lyons–Peres
-Chapter 17); uniform spanning forests.
+Not treated here: networks with a vertex of infinite weight; the converse of §2.2 and the recurrence
+criterion `C = 0`, proved on connected locally finite networks in PaperLib (below); Pólya's theorem
+(RandomWalkFluctuationTheory); Rayleigh monotonicity at infinity and rough isometries (Lyons–Peres
+§§2.4, 2.6); random paths and the flows they induce (Lyons–Peres (2.17)); the critical case
+`λ = br T` in general; biased walks on Galton–Watson trees (Lyons–Peres Chapter 17); uniform
+spanning forests.
 
 Prior formalization. Target by target, what the Lean developments read for this roadmap prove
 (google-deepmind/formal-papers, PaperLib, commit `6fbdced1`, directory
@@ -530,16 +567,16 @@ commit `704d409a`):
   resistances or exhaustions; §§1.2–1.3 are new, and §1.3 states, on the pinned networks, the
   infimum that PaperLib takes as its definition.
 - §1.4. formal-papers-2026, `arxiv/2609.30648/.../RootedTreeWalk.lean`,
-  `effectiveConductanceInf_le_inv_sum_levelCutConductance`: for a simple graph `G` with
-  `G.IsTree` and `[G.LocallyFinite]`, a root `o`, conductances `c` with
-  `IsLocallyFiniteConductance c` that are positive only on edges of `G`, and `N ≥ 1` with
-  positive level conductances `C_k` (the total conductance from level `k` to level `k + 1`) for
-  `k < N`, the conductance to infinity at `o` is at most `(∑_{k < N} C_k⁻¹)⁻¹`; the tree is not
-  assumed infinite. `isRecurrent_of_not_summable_inv_levelCutConductance` adds `[Infinite V]`,
-  `[Countable V]`, a measurable space with measurable singletons and a connected support graph of
-  `c`, and gives recurrence at `o` of its walk when `k ↦ C_k⁻¹` is not summable in `ℝ`. New here:
-  arbitrary networks and arbitrary disjoint finite cutsets. atlas-lean (commit `59666f06`)
-  has the inequality for finite multigraphs only.
+  `effectiveConductanceInf_le_inv_sum_levelCutConductance`: for a simple graph `G` with `G.IsTree`
+  and `[G.LocallyFinite]`, a root `o`, conductances `c` with `IsLocallyFiniteConductance c` that are
+  positive only on edges of `G`, and `N ≥ 1` with positive level conductances `C_k` (the total
+  conductance from level `k` to level `k + 1`) for `k < N`, the conductance to infinity at `o` is at
+  most `(∑_{k < N} C_k⁻¹)⁻¹`; the tree is not assumed infinite.
+  `isRecurrent_of_not_summable_inv_levelCutConductance` adds `[Infinite V]`, `[Countable V]`, a
+  measurable space with measurable singletons and a connected support graph of `c`, and gives
+  recurrence at `o` of its walk when `k ↦ C_k⁻¹` is not summable in `ℝ`. New here: all connected
+  infinite networks with finite weights, and arbitrary disjoint cutsets. atlas-lean (commit
+  `59666f06`) has the inequality for finite multigraphs only.
 - §1.5. PaperLib `Infinite.lean`, `inv_le_effectiveConductanceInf_of_isUnitFlowToInf`: for
   `c : V → V → ℝ≥0` with `IsLocallyFiniteConductance c` (symmetric, every `c x` of finite
   support), `flow` with `IsUnitFlowToInf c a flow`, and a real `E` with `0 < E` and
@@ -552,19 +589,20 @@ commit `704d409a`):
   `isRecurrent_infConductanceKernel_iff_effectiveConductanceInf_eq_zero` (and the transient form
   with `> 0`): for a countable type with singletons measurable and at least two points, locally
   finite conductances and a connected support graph, its walk is recurrent at `a` exactly when the
-  conductance to infinity is `0`. With §1.3 this is the qualitative content of §2.1 at `x = a`.
-  leobon12/lean-formalizations, `MatedCRTHarmonic/GMS3/Recurrence.lean` (copied into
-  nitromannitol/Lattice-Probability), works on connected locally finite multigraphs with unit
-  conductances (simple random walk). For a vertex `a` and a finite `U ∋ a`, `effCond` is the
-  conductance from `a` to the complement of `U`, defined as `deg(a)` times the probability of
+  conductance to infinity is `0`. With §1.3 this is the qualitative content of §2.1 at `x = a` on
+  locally finite networks. leobon12/lean-formalizations, `MatedCRTHarmonic/GMS3/Recurrence.lean`
+  (copied into nitromannitol/Lattice-Probability), works on connected locally finite multigraphs
+  with unit conductances (simple random walk). For a vertex `a` and a finite `U ∋ a`, `effCond` is
+  the conductance from `a` to the complement of `U`, defined as `deg(a)` times the probability of
   reaching the complement before returning to `a`; `effCond_eq_energy` proves that it equals the
   energy of the voltage on `U` and its neighbours (the identity of steps 1–2 of the route below for
   unit conductances); and `recurrent_of_tendsto_effRes` proves one direction only: if the
-  resistances `effCond⁻¹` from `a` to the complements of finite sets `U_k ∋ a` tend to `∞`, the
-  walk is recurrent in that file's own sense (from every vertex it visits every vertex almost
-  surely). New here: the formula for `G(a, x)` at every `x`, with value `∞` in the recurrent case.
+  resistances `effCond⁻¹` from `a` to the complements of finite sets `U_k ∋ a` tend to `∞`, the walk
+  is recurrent in that file's own sense (from every vertex it visits every vertex almost surely).
+  New here: the formula for `G(a, x)` at every `x`, with value `∞` in the recurrent case.
 - §2.2. No outside library proves that transience gives a flow of finite energy. On connected
-  networks the converse is PaperLib's Thomson bound above together with its recurrence criterion.
+  locally finite networks the converse is PaperLib's Thomson bound above together with its
+  recurrence criterion.
 - §3.1. Not found outside.
 - §§3.2–3.3. formal-papers-2022, `arxiv/2207.06685/.../MainTheorems.lean`,
   `isTransient_biasedWalkKernel_of_lt_sub_one` and `isRecurrent_biasedWalkKernel_of_sub_one_le`:
@@ -615,10 +653,10 @@ differ from PaperLib's.
 - `nonempty_sections_of_finite_inverse_system` (`Mathlib/CategoryTheory/CofilteredSystem.lean`):
   König's lemma, an inverse system of nonempty finite sets over a directed order has a section;
   §1.4.
-- `SimpleGraph.Walk.takeUntil`, `SimpleGraph.Walk.edges_takeUntil_subset_edges`,
-  `SimpleGraph.Walk.count_support_takeUntil_eq_one`
-  (`Mathlib/Combinatorics/SimpleGraph/Walk/Decomp.lean`): the part of a walk up to a vertex of its
-  support, whose edges are edges of the walk and in which that vertex occurs once; §1.4.
+- `summable_of_hasFiniteSupport` (`Mathlib/Topology/Algebra/InfiniteSum/Basic.lean`): a function of
+  finite support is summable; §1.1.
+- `tendsto_tsum_of_dominated_convergence` (`Mathlib/Analysis/Normed/Group/Tannery.lean`): the sum of
+  a series passes to the limit under a summable bound; §1.5.
 - `Finset.sq_sum_div_le_sum_sq_div` (`Mathlib/Algebra/Order/BigOperators/Ring/Finset.lean`):
   `(∑ f)²/∑ g ≤ ∑ f²/g` for `g > 0` on the finite set; §1.5.
 - `MeasureTheory.tendsto_measure_iInter_atTop` (`Mathlib/MeasureTheory/Measure/Continuity.lean`):
@@ -651,10 +689,6 @@ differ from PaperLib's.
 - `TauCeti.ElectricalNetwork.effResistance_le_flowEnergy`
   (`TauCeti/Combinatorics/ElectricalNetwork/Flow.lean`): every unit flow from `a` to `z` has energy
   at least `R(a ↔ z)`, with no connectivity hypothesis.
-- `TauCeti.ElectricalNetwork.sum_inv_le_effResistance`
-  (`TauCeti/Combinatorics/ElectricalNetwork/NashWilliams.lean`): on a preconnected finite network,
-  pairwise disjoint sets of pairs, finitely many, each containing an edge of every walk from `a`
-  to `z`, give `∑_k (∑_{e ∈ Π_k} c(e))⁻¹ ≤ R(a ↔ z)`.
 - `ProbabilityTheory.Kernel.ofPMF` (`TauCeti/Probability/Kernel/PMF.lean`): the kernel of a family
   of mass functions on a countable type with measurable singletons.
 - `ProbabilityTheory.Kernel.IsRecurrent`, `ProbabilityTheory.Kernel.IsTransient`,
@@ -696,9 +730,9 @@ differ from PaperLib's.
 ## References
 
 - R. Lyons and Y. Peres, *Probability on Trees and Networks*, Cambridge University Press, 2016;
-  authors' corrected version at `https://rdlyons.pages.iu.edu/prbtree/book.pdf`. §2.2 (Theorem 2.3
-  and Exercise 2.4, pp. 26–27), §2.5 ((2.13), (2.14), Theorem 2.11, Proposition 2.12, (2.16),
-  pp. 36–40), Exercises 2.82 (p. 67) and 2.93 (p. 68), §3.2 (Proposition 3.4, Theorem 3.5,
+  authors' corrected version at `https://rdlyons.pages.iu.edu/prbtree/book.pdf`. §2.2 ((2.6),
+  Theorem 2.3 and Exercise 2.4, pp. 26–27), §2.5 ((2.14), (2.15), Theorem 2.11, Proposition 2.12,
+  (2.16), pp. 36–40), Exercises 2.82 (p. 67) and 2.93 (p. 68), §3.2 (Proposition 3.4, Theorem 3.5,
   Exercise 3.5, pp. 81–82), Chapter 17 (from p. 559).
 - R. Lyons, *Random walks and percolation on trees*, Ann. Probab. 18 (1990), 931–958; cited
   through Lyons–Peres as the origin of Theorem 3.5.

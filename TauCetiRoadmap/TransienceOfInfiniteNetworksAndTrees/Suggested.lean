@@ -42,10 +42,14 @@ conductance. -/
 def IsLocallyFiniteNetwork : Prop :=
   ∀ x, (Function.support (N.cond x)).Finite
 
-/-- 1.1: the weight `c(x) = ∑ᶠ y, c(x, y)` of a vertex (a finite sum on a locally finite
-network; `0` when the support is infinite). -/
+/-- 1.1: a locally finite network has finite weights. -/
+theorem IsLocallyFiniteNetwork.summable {N : ElectricalNetwork V} (hlf : IsLocallyFiniteNetwork N)
+    (x : V) : Summable (N.cond x) :=
+  summable_of_hasFiniteSupport (hlf x)
+
+/-- 1.1: the weight `c(x) = ∑' y, c(x, y)` of a vertex (`0` when the series diverges). -/
 noncomputable def vertexWeight (x : V) : ℝ :=
-  ∑ᶠ y, N.cond x y
+  ∑' y, N.cond x y
 
 /-- 1.1: the transition law of the walk from `x`: the conductances `c(x, ·)` normalized, when
 their sum is positive and finite, and the point mass at `x` otherwise. -/
@@ -67,12 +71,12 @@ instance [MeasurableSpace V] [Countable V] [MeasurableSingletonClass V] :
 
 /-- 1.1: the wired network of a finite set `S`: the vertices of `S` keep their conductances, and
 the vertices outside `S` are merged into one vertex `none`, joined to `x ∈ S` with conductance
-`∑ᶠ y ∉ S, c(x, y)`. -/
+`∑' y ∉ S, c(x, y)`. -/
 noncomputable def wired (S : Finset V) : ElectricalNetwork (Option S) where
   cond
     | some x, some y => N.cond x y
-    | some x, none => ∑ᶠ y ∈ (↑S : Set V)ᶜ, N.cond x y
-    | none, some y => ∑ᶠ x ∈ (↑S : Set V)ᶜ, N.cond y x
+    | some x, none => ∑' y : ↥((↑S : Set V)ᶜ), N.cond x y
+    | none, some y => ∑' x : ↥((↑S : Set V)ᶜ), N.cond y x
     | none, none => 0
   symm := by
     rintro (_ | x) (_ | y)
@@ -83,8 +87,8 @@ noncomputable def wired (S : Finset V) : ElectricalNetwork (Option S) where
   nonneg := by
     rintro (_ | x) (_ | y)
     · exact le_rfl
-    · exact finsum_nonneg fun z => finsum_nonneg fun _ => N.nonneg y z
-    · exact finsum_nonneg fun z => finsum_nonneg fun _ => N.nonneg x z
+    · exact tsum_nonneg fun z => N.nonneg y z
+    · exact tsum_nonneg fun z => N.nonneg x z
     · exact N.nonneg x y
 
 /-- 1.1: the voltage at `x` of the unit current from `a` to the merged vertex in the wired network
@@ -108,10 +112,10 @@ noncomputable def resistanceToInfty (a : V) : ℝ≥0∞ :=
 
 variable {N}
 
-/-- 1.2 (exhaustions; Lyons–Peres §2.2 and Exercise 2.4): on a locally finite connected network on
-an infinite type, along every increasing sequence of finite sets covering the vertices, the wired
+/-- 1.2 (exhaustions; Lyons–Peres §2.2 and Exercise 2.4): on a connected network with finite weights
+on an infinite type, along every increasing sequence of finite sets covering the vertices, the wired
 resistances increase and tend to `R(a ↔ ∞)`. -/
-theorem tendsto_wiredResistance [Infinite V] (hlf : IsLocallyFiniteNetwork N)
+theorem tendsto_wiredResistance [Infinite V] (hN : ∀ x, Summable (N.cond x))
     (hconn : N.graph.Connected) (a : V) {S : ℕ → Finset V} (hmono : Monotone S)
     (hcover : ∀ x, ∃ n, x ∈ S n) :
     Monotone (fun n => wiredResistance N (S n) a) ∧
@@ -124,38 +128,43 @@ variable (N) in
 noncomputable def potentialEnergy (f : V → ℝ) : ℝ≥0∞ :=
   (∑' x, ∑' y, ENNReal.ofReal (N.cond x y * (f x - f y) ^ 2)) / 2
 
-/-- 1.3 (Dirichlet's principle at infinity): on a locally finite connected network on an infinite
-type, `1 / R(a ↔ ∞)` is the infimum of the energies of the finitely supported potentials equal to
-`1` at `a`. -/
-theorem inv_resistanceToInfty [Infinite V] (hlf : IsLocallyFiniteNetwork N)
+/-- 1.3 (Dirichlet's principle at infinity): on a connected network with finite weights on an
+infinite type, `1 / R(a ↔ ∞)` is the infimum of the energies of the finitely supported potentials
+equal to `1` at `a`. -/
+theorem inv_resistanceToInfty [Infinite V] (hN : ∀ x, Summable (N.cond x))
     (hconn : N.graph.Connected) (a : V) :
     (resistanceToInfty N a)⁻¹ =
       ⨅ (f : V → ℝ) (_ : f a = 1) (_ : (Function.support f).Finite), potentialEnergy N f :=
   sorry
 
-/-- 1.4 (the Nash-Williams criterion; Lyons–Peres (2.14)): on a locally finite connected network
-on an infinite type, pairwise disjoint finite sets of pairs, each meeting every infinite simple
-path from `a`, bound `R(a ↔ ∞)` below by the sum of the inverses of their conductances. -/
-theorem tsum_inv_le_resistanceToInfty [Infinite V] (hlf : IsLocallyFiniteNetwork N)
-    (hconn : N.graph.Connected) {a : V} {ι : Type*} (cuts : ι → Finset (Sym2 V))
+/-- 1.4 (the Nash-Williams criterion; Lyons–Peres (2.14) and Exercise 2.82): on a connected
+network with finite weights on an infinite type, pairwise disjoint sets of pairs, finite or
+infinite, each meeting every infinite simple path from `a`, bound `R(a ↔ ∞)` below by the sum of
+the inverses of their conductances. -/
+theorem tsum_inv_le_resistanceToInfty [Infinite V] (hN : ∀ x, Summable (N.cond x))
+    (hconn : N.graph.Connected) {a : V} {ι : Type*} (cuts : ι → Set (Sym2 V))
     (hdisj : Pairwise fun i j => Disjoint (cuts i) (cuts j))
     (hcut : ∀ k (p : ℕ → V), p 0 = a → Function.Injective p →
       (∀ n, N.graph.Adj (p n) (p (n + 1))) → ∃ n, s(p n, p (n + 1)) ∈ cuts k) :
-    ∑' k, (∑ e ∈ cuts k, ENNReal.ofReal (N.edgeCond e))⁻¹ ≤ resistanceToInfty N a :=
+    ∑' k, (∑' e : cuts k, ENNReal.ofReal (N.edgeCond e))⁻¹ ≤ resistanceToInfty N a :=
   sorry
 
 variable (N) in
 /-- 1.5: a unit flow from `a` to infinity: an antisymmetric function on pairs, vanishing where the
-conductance vanishes, with net outflow `1` at `a` and `0` at every other vertex. -/
+conductance vanishes, with net outflow `1` at `a` and `0` at every other vertex. The sums
+`∑' y, θ x y` converge absolutely; this holds automatically when the weights and the energy of `θ`
+are finite. -/
 structure IsUnitFlowToInfty (a : V) (θ : V → V → ℝ) : Prop where
   /-- Reversing a pair reverses the flow. -/
   antisymm : ∀ x y, θ x y = -θ y x
   /-- No flow across a pair of zero conductance. -/
   support : ∀ x y, N.cond x y = 0 → θ x y = 0
+  /-- The flow out of each vertex converges absolutely. -/
+  summable : ∀ x, Summable (θ x)
   /-- No net outflow away from `a`. -/
-  node : ∀ x, x ≠ a → ∑ᶠ y, θ x y = 0
+  node : ∀ x, x ≠ a → ∑' y, θ x y = 0
   /-- Unit net outflow at `a`. -/
-  strength : ∑ᶠ y, θ a y = 1
+  strength : ∑' y, θ a y = 1
 
 variable (N) in
 /-- 1.5: the energy `(∑' x, ∑' y, θ(x, y)² / c(x, y)) / 2 ∈ [0, ∞]` of a flow (terms with zero
@@ -163,19 +172,19 @@ conductance count `0`). -/
 noncomputable def flowEnergyToInfty (θ : V → V → ℝ) : ℝ≥0∞ :=
   (∑' x, ∑' y, ENNReal.ofReal (θ x y ^ 2 / N.cond x y)) / 2
 
-/-- 1.5 (Thomson's bound at infinity; Lyons–Peres, proof of Theorem 2.11): on a locally finite
-network, every unit flow from `a` to infinity has energy at least `R(a ↔ ∞)`, in `[0, ∞]`;
+/-- 1.5 (Thomson's bound at infinity; Lyons–Peres, proof of Theorem 2.11): on a network with
+finite weights, every unit flow from `a` to infinity has energy at least `R(a ↔ ∞)`, in `[0, ∞]`;
 neither connectivity, nor an infinite type, nor `R(a ↔ ∞) < ∞` is assumed. -/
-theorem resistanceToInfty_le_flowEnergyToInfty (hlf : IsLocallyFiniteNetwork N) {a : V}
+theorem resistanceToInfty_le_flowEnergyToInfty (hN : ∀ x, Summable (N.cond x)) {a : V}
     {θ : V → V → ℝ} (hθ : IsUnitFlowToInfty N a θ) :
     resistanceToInfty N a ≤ flowEnergyToInfty N θ :=
   sorry
 
-/-- 1.5 (the current to infinity; Lyons–Peres Proposition 2.12): on a locally finite connected
-network on an infinite type with `R(a ↔ ∞) < ∞`, there is a unit flow `i` from `a` to infinity of
-energy `R(a ↔ ∞)`; it is the only unit flow of energy at most `R(a ↔ ∞)`, and along every
-exhaustion the wired currents converge to it pairwise. -/
-theorem exists_currentToInfty [Infinite V] (hlf : IsLocallyFiniteNetwork N)
+/-- 1.5 (the current to infinity; Lyons–Peres Proposition 2.12): on a connected network with finite
+weights on an infinite type with `R(a ↔ ∞) < ∞`, there is a unit flow `i` from `a` to infinity of
+energy `R(a ↔ ∞)`; it is the only unit flow of energy at most `R(a ↔ ∞)`, and along every exhaustion
+the wired currents converge to it pairwise. -/
+theorem exists_currentToInfty [Infinite V] (hN : ∀ x, Summable (N.cond x))
     (hconn : N.graph.Connected) {a : V} (hR : resistanceToInfty N a ≠ ∞) :
     ∃ i : V → V → ℝ, IsUnitFlowToInfty N a i ∧ flowEnergyToInfty N i = resistanceToInfty N a ∧
       (∀ θ, IsUnitFlowToInfty N a θ → flowEnergyToInfty N θ ≤ resistanceToInfty N a → θ = i) ∧
@@ -188,10 +197,10 @@ theorem exists_currentToInfty [Infinite V] (hlf : IsLocallyFiniteNetwork N)
 
 variable [MeasurableSpace V] [Countable V] [MeasurableSingletonClass V]
 
-/-- 2.1 (the Green function; Lyons–Peres §2.2 and Proposition 2.12): on a locally finite connected
-network on an infinite type, the expected number of visits to `x` of the walk started at `a` is
-`c(x) R(a ↔ ∞) P_x(τ_a < ∞)`, in `[0, ∞]`. -/
-theorem tsum_pow_walk_apply_singleton [Infinite V] (hlf : IsLocallyFiniteNetwork N)
+/-- 2.1 (the Green function; Lyons–Peres §2.2 and Proposition 2.12): on a connected network with
+finite weights on an infinite type, the expected number of visits to `x` of the walk started at `a`
+is `c(x) R(a ↔ ∞) P_x(τ_a < ∞)`, in `[0, ∞]`. -/
+theorem tsum_pow_walk_apply_singleton [Infinite V] (hN : ∀ x, Summable (N.cond x))
     (hconn : N.graph.Connected) (a x : V) :
     ∑' n, (walk N ^ n) a {x} =
       ENNReal.ofReal (vertexWeight N x) * resistanceToInfty N a *
@@ -200,9 +209,9 @@ theorem tsum_pow_walk_apply_singleton [Infinite V] (hlf : IsLocallyFiniteNetwork
   sorry
 
 /-- 2.2 (T. Lyons's criterion, the direction from transience; Lyons–Peres Theorem 2.11): on a
-locally finite network, if the walk is transient at `a`, there is a unit flow from `a` to infinity
-of finite energy. -/
-theorem exists_flowEnergyToInfty_lt_top (hlf : IsLocallyFiniteNetwork N) {a : V}
+network with finite weights, if the walk is transient at `a`, there is a unit flow from `a` to
+infinity of finite energy. -/
+theorem exists_flowEnergyToInfty_lt_top (hN : ∀ x, Summable (N.cond x)) {a : V}
     (ha : (walk N).IsTransient a) :
     ∃ θ, IsUnitFlowToInfty N a θ ∧ flowEnergyToInfty N θ < ∞ :=
   sorry
