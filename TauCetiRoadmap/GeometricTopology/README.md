@@ -713,6 +713,85 @@ along a PL homeomorphism of boundaries with PL collars produces a PL manifold, p
 `TauCeti.isPiecewiseAffineOn_inverse_of_finite_simplex_cover`; Mathlib `HasGroupoid`,
 `ContinuousLinearEquiv`, finite-dimensional compactness.
 
+### 1.6a PL collars and marked control
+
+Let `K` be a finite combinatorial `n`-manifold on a vertex type `ι`, `n ≥ 1`, and give `|K|` the
+PL structure of §11.3 on `𝓡∂ n`: the chart at a vertex has the open star of that vertex as its
+source and is given, with its inverse, by maps that are PL in the coordinates of `ι → ℝ`; any two
+atlases of such charts are PL compatible, so this names one structure. Its boundary `∂|K|` is the
+realization of the boundary subcomplex (§11.3), a PL `(n − 1)`-manifold
+(`TauCeti.hasGroupoid_PLGroupoid_boundary`). Give `[0, 1]` Mathlib's charts
+(`instIccChartedSpace`) and prove that they form a PL atlas on `𝓡∂ 1`, their transition
+`t ↦ 1 − t` being affine, so that `∂|K| × [0, 1]` is a PL manifold
+(`TauCeti.hasGroupoid_PLGroupoid_prod`). Prove that the boundary has a PL collar: a PL embedding
+`c : ∂|K| × [0, 1] → |K|` with `c (x, 0) = x` whose image is a neighbourhood of `∂|K|`,
+constructed in the second derived subdivision as the simplicial neighbourhood of the boundary
+(Rourke–Sanderson, Chapter 2, Corollary 2.26, and Chapter 3, Corollary 3.17). The section
+constructs collars only for these realizations, as simplicial neighbourhoods; it states no collar
+theorem for other PL manifolds and none for smooth manifolds.
+
+For a subcomplex `L` that is a combinatorial `k`-manifold, `k ≤ n`, whose realization is a neat PL
+submanifold, meaning `|L| ∩ ∂|K| = ∂|L|` and the link pair in `(|K|, |L|)` of every point of
+`∂|L|` is the standard half pair, prove that there is such a collar with
+`c⁻¹ (|L|) = ∂|L| × [0, 1]`. For `1 ≤ k ≤ n` the standard half pair is, up to PL homeomorphism,
+the pair of links of `0` in `(Hⁿ, Hᵏ)`, where `Hⁿ = {x ∈ ℝⁿ : xₙ ≥ 0}` and `Hᵏ` is its
+intersection with the span of the last `k` coordinate vectors: a PL `(n − 1)`-ball `D` and a PL
+`(k − 1)`-ball `E ⊆ D` with `E ∩ ∂D = ∂E`. Route: at a point of `∂|L|` the cone on the link pair
+is a neighbourhood of the point in `(|K|, |L|)`, PL homeomorphic to a neighbourhood of `0` in
+`(Hⁿ, Hᵏ)`, where the vertical collar `h (x, t) = x + t eₙ` of `∂Hⁿ` has
+`h⁻¹ (Hᵏ) = ∂Hᵏ × [0, ∞)`; a point of `∂|K|` off the closed set `|L|` has a local collar missing
+`|L|`; and finitely many such local collars are assembled into one by the scheme of the proof of
+the pinned `TauCeti.IsLocallyCollared.isCollared`: attach the external collar `∂|K| × (−∞, 0]`,
+choose a PL partition of unity `φᵢ` subordinate to the domains of the local collars, and push
+along the lines of the `i`-th local collar by `aᵢ = φᵢ/4`. The pinned theorem supplies the scheme
+and not the maps: its push by a depth function `a` is `s ↦ a(x) + (1 − 2a(x)) s` at depths
+`0 ≤ s ≤ 1/2`, which is not PL when `a` is not constant (for `a(x) = x/4` on `[0, 1]` it is
+`x/4 + s − xs/2`, affine on no open set). Here the push translates by `aᵢ(x)` at depths `s ≤ 0`
+and is the identity at depths `s ≥ 1/2`. In between, take a triangulation of a compact
+neighbourhood of the support of `φᵢ` in the domain of the `i`-th local collar on whose simplices
+`φᵢ` is affine, and one order of all its vertices; on each prism `σ × [0, 1/2]`, subdivided into
+simplices in that order as in Hatcher, *Algebraic Topology*, proof of Theorem 2.10, p. 112, the
+push is the simplicial map with `(v, 0) ↦ (v, aᵢ(v))` and `(v, 1/2) ↦ (v, 1/2)`. Since
+`aᵢ < 1/2`, the images of the simplices subdivide `{(x, s) : x ∈ σ, aᵢ(x) ≤ s ≤ 1/2}`, and the
+maps of two prisms agree on their common faces. Every push is then a PL homeomorphism that
+commutes with the projection of its chart to `∂|K|`, so it keeps `|L|` together with its external
+collar `∂|L| × (−∞, 0]` invariant.
+
+*Seam data for the gluing of §1.6.* The gluing target of §1.6 takes the PL collars as data and is
+not restated here. For it, with compact PL manifolds `M₁`, `M₂` of the same dimension, a PL
+homeomorphism `φ : B₁ → B₂` between unions of boundary components and supplied PL collars of `B₁`
+and `B₂`, also prove that the atlas of `M₁ ∪_φ M₂` restricts on the open subsets `M₁ ∖ B₁` and
+`M₂ ∖ B₂` to the given atlases and that the two inclusions are PL embeddings meeting in the image
+of `B₁`, the seam being read through the signed cylinder `B₁ × (−1, 1)` of the two collars
+(`TauCeti.IsCollar.glueHomeomorph`).
+
+*Needs:* §§1.6, 11.1, 11.1a and 11.3; Tau Ceti `TauCeti.hasGroupoid_PLGroupoid_boundary`,
+`TauCeti.isPLMap_subtypeVal_boundary`, `TauCeti.hasGroupoid_PLGroupoid_prod`,
+`TauCeti.IsLocallyCollared.isCollared`, `TauCeti.IsCollar.glueHomeomorph`; Mathlib
+`instIccChartedSpace`.
+
+**Checks.**
+
+- *Second, not first, derived.* Triangulate `[0, 1]²` by the two triangles on either side of the
+  diagonal from `(0, 0)` to `(1, 1)`. In the first derived subdivision every triangle has a vertex
+  of `K`, and all four lie on the boundary, so the simplicial neighbourhood of the boundary is the
+  whole square, a disc and not a collar. Take the barycentric first derived subdivision; in the
+  second, with the derived points of the simplices that meet the boundary without lying in it
+  placed on `∂[ε, 1 − ε]²` for small `ε > 0`, the collar is the closed annulus between the two
+  squares. With barycentres in the second as well, its inner frontier passes through
+  `(1/4, 1/4)` and `(7/12, 1/6)`, at distances `1/4` and `1/6` from the boundary, so it is no
+  square `∂[a, 1 − a]²`.
+- *Neatness is needed.* In `[−1, 1]²`, triangulated with the polygonal arc `L` from `(−1/2, 0)`
+  through `(0, −1)` to `(1/2, 0)` as a subcomplex, `|L|` meets the boundary at `(0, −1)`, which is
+  not an endpoint of the arc. No collar has `c⁻¹ (|L|) = ∂|L| × [0, 1]`, since
+  `c ((0, −1), 0) = (0, −1)` lies in `|L|`.
+- *The half pair is not a face pair.* For `n = 2` and `k = 1` the standard half pair is an arc
+  `D` with an interior point `E`, so `E ∩ ∂D = ∅ = ∂E`; an edge with one of its vertices, the
+  link pair at the end of an arc running along the boundary, has `E ∩ ∂D = E ≠ ∂E`.
+- *Seam data.* Gluing two copies of `[0, 1]` along `{1}` with the identity, with the collar
+  `t ↦ 1 − t` of `{1}` in each copy, gives `[0, 2]` with its standard PL structure, each inclusion
+  a PL embedding onto `[0, 1]` or `[1, 2]`, the two meeting in `{1}`.
+
 ### 1.7 Compact smooth surfaces
 
 Consume Layer 11.2.1 for the uniqueness up to isotopy of smooth structures on surfaces, the
@@ -10808,6 +10887,9 @@ Part II, and is no input of this layer.
 - **DehnSurgeryIntersectionGraphs** consumes Layers 1.5, 1.7.2, 2.1, 3.3, 4.11, 5.1–5.4, 8.1–8.4,
   11.2 and 11.2.1, and proves the Gordon–Luecke filling theorem that 5.3 and 8.1 state and
   Property P (5.3), as *Scope and ownership* records.
+- **SurgeryTheory** consumes Layers 1.3, 1.5, 1.6, 2.1, 3.3, 3.4 and 11.3. Its §1.2 states the
+  existence of PL collars on the boundary of a PL manifold, of which Layer 1.6a is the case of
+  the realization of a finite combinatorial manifold.
 - **GeometricTopology, Part II** consumes the foundational layers needed by each of its
   developments and owns the developments listed under *Scope and ownership*.
 - **InverseGaloisAndArithmeticFundamentalGroupsPartII** consumes Layer 3.12's weak
@@ -10833,6 +10915,12 @@ This roadmap owns the following, by layer.
   pinned forgetful map from PL to topological manifolds with the smooth-to-PL passage of Layer
   11.3, and, with Layer 11.3, the comparison of the pinned PL groupoid with the PL structures of
   combinatorial manifolds.
+- **Layer 1.6a.** PL collars of the boundary of a finite combinatorial manifold, as simplicial
+  neighbourhoods, their marked form for a neat PL submanifold, and the restriction and inclusion
+  statements for the gluing of Layer 1.6 with supplied PL collars. Regular neighbourhoods, the
+  uniqueness of PL collars and their existence on PL manifolds other than these realizations are
+  stated by SurgeryTheory §1.2; SurgeryTheory consumes this roadmap, which cites none of its
+  sections.
 - **Layer 2.** The structural theory of locally flat embeddings beyond what Tau Ceti has at
   the pins (composition and codimension-one collaring), Brown's generalized Schoenflies
   theorem, and the statement of the annulus theorem in every dimension.
@@ -11192,7 +11280,8 @@ This roadmap leaves the following to other roadmaps.
   Also `Pregroupoid.groupoid`, `ModelWithCorners.IsBoundaryPoint`, the quadrant model
   `modelWithCornersEuclideanQuadrant`, `Manifold.IsSmoothEmbedding I J n f` with
   `Manifold.IsImmersion` in its chart normal form, `Matrix.orthogonalGroup (Fin n) ℝ` and
-  `LieGroup`; Mathlib's `analyticGroupoid` is not at the pin and is not used.
+  `LieGroup`; Mathlib's `analyticGroupoid` is not at the pin and is not used. For Layer 1.6a,
+  the two charts `instIccChartedSpace` of an interval `[a, b]` over `𝓡∂ 1`.
 - Riemannian geometry: `RiemannianBundle`, `IsRiemannianManifold`, `riemannianEDist`,
   `EMetricSpace.ofRiemannianMetric`, `MetricSpace.ofRiemannianMetric`, path length
   (`Mathlib/Geometry/Manifold/Riemannian/`).
@@ -11249,7 +11338,9 @@ Layer 5.1 adds the smooth structure of the pinned link exterior.
   `TauCeti.IsProductCollarChart.diffeomorphProd` (`Boundary/Collar/Local.lean`,
   `Boundary/Collar/Diffeomorph.lean`); the collar predicates are in `Boundary/Collar/Global.lean`,
   and Brown's collaring theorem `TauCeti.IsLocallyCollared.isCollared` for a compact domain is in
-  `Boundary/Collar/Brown.lean`.
+  `Boundary/Collar/Brown.lean`. The signed cylinder of a seam, `TauCeti.IsCollar.glueHomeomorph`,
+  a homeomorphism from `S × (−1, 1)` onto an open neighbourhood of the seam in the pushout of two
+  collared attaching maps of `S`, is in `Boundary/Collar/Pushout.lean`.
 - **Gluing of atlases** (`Geometry/Manifold/Gluing.lean`): `TauCeti.chartedSpaceOfIsOpenEmbedding`
   builds a charted space and `IsManifold` instance from an open cover by manifolds with smooth
   transition maps.
@@ -11363,7 +11454,9 @@ Layer 5.1 adds the smooth structure of the pinned link exterior.
   comparison `TauCeti.IsPLOn.isPiecewiseAffineOn_of_isCompact` on `ι → ℝ`
   (`Topology/PL/Compact.lean`)
   and the inverse criterion `TauCeti.isPiecewiseAffineOn_inverse_of_finite_simplex_cover`
-  (`Topology/PL/Inverse.lean`).
+  (`Topology/PL/Inverse.lean`); the PL structure on the boundary of a PL manifold over
+  `𝓡∂ (n + 1)`, `TauCeti.hasGroupoid_PLGroupoid_boundary`, and the PL inclusion of the boundary,
+  `TauCeti.isPLMap_subtypeVal_boundary` (`PLGroupoid/Boundary.lean`).
 - **Locally flat embeddings** (`Geometry/Manifold/LocallyFlat/`): `TauCeti.IsSliceChart`,
   `TauCeti.IsSliceEmbedding`, `TauCeti.IsLocallyFlat F F' f` (slice charts with model `F × F'`)
   with restriction, composition with open embeddings and homeomorphisms on either side, and
@@ -11980,7 +12073,9 @@ unit disc, where the gauge is the norm.
   Rourke–Sanderson also: Chapters 1–2 (polyhedra, PL maps, products) and Chapter 3 (links,
   combinatorial manifolds, collapse). Hatcher, *Algebraic Topology*, also: Section 2.2 and Theorem
   2.35 (cellular chains), Corollary 3.45 (Alexander duality, from the relative form Theorem 3.44),
-  Proposition 3.29 (a connected noncompact `n`-manifold has `Hᵢ = 0` for `i ≥ n`, for Layer 8.6).
+  Proposition 3.29 (a connected noncompact `n`-manifold has `Hᵢ = 0` for `i ≥ n`, for Layer 8.6),
+  and the proof of Theorem 2.10, p. 112 (the subdivision of a prism `Δⁿ × [0, 1]` into `n + 1`
+  simplices, for Layer 1.6a).
 - J. Matoušek, *Using the Borsuk–Ulam Theorem*, Universitext, Springer (2003; corrected printing
   2008), Section 1.6 (geometric realization of a `d`-dimensional complex in `ℝ^(2d+1)` by the
   moment curve, for Layer 11.1a).
