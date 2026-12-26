@@ -17,7 +17,7 @@ with constants `c₁, c₂` hold, then for every admissible weight `ε` the semi
 argument for the modified quadratic form `½‖x‖² + ε⟨Bx, x⟩`, where `B` is an auxiliary operator
 built from `A` and `P`.
 
-For the Langevin dynamics with a smooth potential bounded below, a Poincaré inequality for
+For the Langevin dynamics with a potential of class `C²` bounded below, a Poincaré inequality for
 `e^{−Φ}`, and a Hessian bound `‖∇²Φ‖ ≤ c(1 + ‖∇Φ‖)`, the theorem gives: there are `n₁, n₂, n₃ > 0`
 such that for every friction `α > 0` and every `ν₁ > 1`, the semigroup on the mean-zero subspace
 of `L²(μ)` satisfies `‖T_t‖ ≤ ν₁ e^{−ν₂ t}` with `ν₂ = ((ν₁ − 1)/ν₁)·α/(n₁ + n₂α + n₃α²)`. The
@@ -30,7 +30,7 @@ twisted-norm inequality is the `H¹` counterpart, proved in algebraic form.
 
 The roadmap builds on Tau Ceti's strongly continuous semigroups (generator, growth bounds,
 restriction to invariant subspaces) and Mathlib's unbounded operators, and on
-MarkovDiffusionOperators for the essential self-adjointness of the Gibbs generator. It continues
+MarkovDiffusionOperators for the Gibbs measure. It continues
 MarkovProcesses, whose convergence theorems for switched flows and velocity-jump piecewise
 deterministic processes are in total variation and Wasserstein distance. Layer 1 builds the
 auxiliary operator; Layer 2 proves the abstract decay theorem; Layer 3 proves Villani's
@@ -56,7 +56,8 @@ shows that the rate must vanish as the friction tends to `0` or `∞`.
 - `f_S(x) = ∫ f(x, v) dN(0, β⁻¹I)(v)` is the velocity average; the projection `f ↦ f_S` is the
   orthogonal projection of `L²(μ_{Φ,β})` onto functions of the position.
 - All norms of functions in Layers 4 and 5 are in `L²` of the measure named; `∇²` is the Fréchet
-  second derivative with its operator norm.
+  second derivative with its operator norm. `‖H‖_HS = (Σᵢⱼ Hᵢⱼ²)^{1/2}` is the Hilbert–Schmidt
+  norm of a symmetric `d × d` matrix `H`; `‖H‖ ≤ ‖H‖_HS ≤ √d ‖H‖`.
 
 ## Layer 1: the auxiliary operator
 
@@ -339,19 +340,52 @@ Route. For fixed `x`, integration by parts in `ω` against `N(0, β⁻¹I)` give
 standard Gaussian by `v ↦ β^{−1/2}v`, gives `∫ (f − f_S)² dN ≤ β⁻¹ ∫ ‖∇_ω f‖² dN`. Integrate in
 `x` against `μ_Φ` (Fubini; `f` is bounded with compact support).
 
-### 4.2 Essential self-adjointness of the macroscopic operator
+### 4.2 Essential self-adjointness of the Gibbs and macroscopic operators
 
-For `Φ` smooth with `e^{−Φ}` integrable and `β > 0`, the functions
+For `Φ` of class `C¹` and every `t ≥ 0`, the functions `v − t(Δv − ∇Φ·∇v)`, over compactly
+supported smooth `v` on `E`, are dense in `L²(μ_Φ)` (`gibbsGenerator_range_dense`). For `t > 0`
+this says that `Δ − ∇Φ·∇`, which is symmetric and non-positive on compactly supported smooth
+functions in `L²(μ_Φ)`, is essentially self-adjoint there. ([BKR, Theorem 7] for `d ≥ 2`, and
+Remark 2 for `d = 1`, for densities more general than `e^{−Φ}`; the case `t = 0` is immediate and
+`d ≤ 1` is also proved here.) When `e^{−Φ}` is not integrable, `μ_Φ` is the zero measure and the
+statement holds trivially.
+
+For `Φ` of class `C¹` with `e^{−Φ}` integrable and `β > 0`, the functions
 `f − β⁻¹(Δ f_S − ∇Φ·∇f_S)` (of the position, `gibbsGenerator`), over compactly supported smooth
 `f`, are dense in `L²(μ_{Φ,β})` (`langevin_macroscopic_dense`). On this class `PA²P` acts as
 `β⁻¹(Δ − ∇Φ·∇)` on `f_S`, so this is the density hypothesis of §§1.3–1.4. ([GS16, Proposition
-3.9].)
+3.9], there for `Φ` of class `C²`; the route below uses only the first statement of this
+section.)
 
-*Needs:* MarkovDiffusionOperators §9.1;
+*Needs:* Mathlib `ae_eq_zero_of_integral_contDiff_smul_eq_zero`, `MeasureTheory.Measure.tilted`,
+`gradient`.
 
-Route. By the Gibbs item of MarkovDiffusionOperators §9.1, `Δ − ∇Φ·∇` is essentially
-self-adjoint on compactly supported smooth functions in `L²(μ_Φ)`, so
-`{v − β⁻¹(Δv − ∇Φ·∇v)}` over such `v` is dense in `L²(μ_Φ)`. Given `g ∈ L²(μ_{Φ,β})`, split
+**Checks.**
+- The hypothesis `t ≥ 0` cannot be dropped: for `d = 1`, `Φ(x) = x²/2` and `t = −1` the functions
+  are `v + (v″ − xv′)`, and each is orthogonal in `L²(μ_Φ)` to the coordinate function `x`
+  (integrate by parts twice against the Gaussian density, using `x″ − x·x′ = −x`), so they are
+  not dense.
+- `d = 0`: `E` is a point, `μ_Φ` is the unit mass there, `Δ − ∇Φ·∇` is `0`, and the functions are
+  all of `L²(μ_Φ) = ℝ`.
+
+Route. Write `T = Δ − ∇Φ·∇` and assume `e^{−Φ}` integrable. For `v, w` compactly supported
+smooth, `∫ (Tv) w dμ_Φ = −∫ ∇v·∇w dμ_Φ`, since `div(e^{−Φ}∇v) = (Tv)e^{−Φ}`; so `T` is symmetric
+and non-positive. If `g ∈ L²(μ_Φ)` is orthogonal to all compactly supported smooth `v`, then
+`g` is integrable for the finite measure `μ_Φ` and the Mathlib lemma above gives `g = 0`
+`μ_Φ`-almost everywhere: this is the case `t = 0`. For `d ≥ 2` and `t > 0`, apply [BKR, Theorem
+7] to the density `ρ = e^{−Φ}/Z`: `√ρ` is of class `C¹`, hence locally in `H¹`, and is bounded
+below by a positive constant on each ball, and `∇ρ/ρ = −∇Φ` is continuous, hence locally in
+`L^γ(μ_Φ)` for every `γ > d`; the operator of that theorem is `Δ + (∇ρ/ρ)·∇ = T`. Essential
+self-adjointness of the non-positive symmetric operator `T` makes the range of `I − tT` dense
+for every `t > 0`. For `d = 0` see the Check. For `d = 1`, let `Φ̃(x, y) = Φ(x) + y²/2` on `ℝ²`,
+so that `μ_Φ̃ = μ_Φ ⊗ N(0, 1)`, and let `g ∈ L²(μ_Φ)` be orthogonal to every `v − tTv`. Put
+`G(x, y) = g(x)`. For `w` compactly supported smooth on `ℝ²`, `W(x) = ∫ w(x, y) dN(0, 1)(y)` is
+compactly supported and smooth, `∫ (∂²_y w − y ∂_y w) dN(0, 1) = 0` by integration by parts, and
+the `x`-part of `T̃ = Δ − ∇Φ̃·∇` commutes with the integral in `y`; so
+`⟨w − tT̃w, G⟩ = ⟨W − tTW, g⟩ = 0`. The case `d = 2` gives `G = 0`, hence `g = 0`.
+
+For the second statement: by the first with `t = β⁻¹`, `{v − β⁻¹(Δv − ∇Φ·∇v)}` over compactly
+supported smooth `v` is dense in `L²(μ_Φ)`. Given `g ∈ L²(μ_{Φ,β})`, split
 `g = g_S + (g − g_S)`. Approximate `g_S` by `v − β⁻¹(Δv − ∇Φ·∇v)` and take `f₁(x, ω) = v(x)φ_n(ω)`
 with `φ_n` smooth cutoffs equal to `1` on the ball of radius `n`: `(f₁)_S → v` in `C²` on the
 support of `v`. Approximate `g − g_S` by compactly supported smooth `f₂` with `(f₂)_S` small, by
@@ -359,27 +393,30 @@ subtracting `(f₂)_S(x)φ_n(ω)` corrections. The sum `f₁ + f₂` gives the a
 
 ### 4.3 The weighted elliptic estimate
 
-Let `Φ` be smooth with `e^{−Φ}` integrable and `‖∇²Φ(x)‖ ≤ c(1 + ‖∇Φ(x)‖)` for all `x`; let
-`β > 0`. Then there is `C` such that for every compactly supported smooth `v` on `E`,
+Let `Φ` be of class `C²` with `e^{−Φ}` integrable and `‖∇²Φ(x)‖ ≤ c(1 + ‖∇Φ(x)‖)` for all `x`;
+let `β > 0`. Then there is `C` such that for every compactly supported smooth `v` on `E`,
 `‖∇²v‖ + ‖ ‖∇Φ‖ ‖∇v‖ ‖ ≤ C ‖v − ∫ v dμ_Φ − β⁻¹(Δv − ∇Φ·∇v)‖`, norms in `L²(μ_Φ)`
-(`gibbs_elliptic_estimate`). ([DMS, Proposition 5 and Lemmas 6–8]; [GS14, Lemmas 5.3–5.7]. The
-sources also assume a Poincaré inequality and a lower bound on `Φ`; the identity term on the right
-makes both unnecessary here.)
+(`gibbs_elliptic_estimate`). ([DMS, Proposition 5 and Lemmas 6–8]; [GS14, Lemmas 5.3–5.5,
+Proposition 5.6 and Lemma 5.7]. The sources also assume a Poincaré inequality and a lower bound
+on `Φ`; the identity term on the right makes both unnecessary here.)
 
 *Needs:* Mathlib `MeasureTheory.Measure.tilted`, `gradient`;
 
 Route. Put `u = v − ∫ v dμ_Φ` and `g = u − β⁻¹(Δu − ∇Φ·∇u)`. Testing the equation against `u`
 gives `‖u‖² + β⁻¹‖∇u‖² = ⟨g, u⟩`, so `‖u‖, ‖∇u‖ ≤ C₀‖g‖`. Testing against `Δu − ∇Φ·∇u` and
-using the Bochner identity `∫ (Δu − ∇Φ·∇u)² dμ_Φ = ∫ (‖∇²u‖² + ⟨∇²Φ ∇u, ∇u⟩) dμ_Φ` bounds
-`‖∇²u‖` by `‖g‖` and `∫ ‖∇²Φ‖ ‖∇u‖²`. The weighted bound `∫ ‖∇Φ‖² w² dμ_Φ ≤ C₁(‖w‖² + ‖∇w‖²)`
-([V, Lemma A.18(i)]; proof: write `‖∇Φ‖²e^{−Φ} = −∇Φ·∇e^{−Φ}`, integrate by parts and use
-`ΔΦ ≤ c₂ + ¼‖∇Φ‖²`, which follows from the Hessian bound and Young's inequality, together with
-`2w∇Φ·∇w ≤ ¼‖∇Φ‖²w² + 4‖∇w‖²`) applied to `w = ∂ᵢu` gives
-`∫ ‖∇Φ‖² ‖∇u‖² ≤ C₁(‖∇u‖² + ‖∇²u‖²)`. By the Hessian bound,
-`∫ ‖∇²Φ‖ ‖∇u‖² ≤ c(1 + 1/(2δ))‖∇u‖² + (cδ/2) ∫ ‖∇Φ‖² ‖∇u‖²`; for `δ` small the
-`‖∇²u‖²`-term is absorbed into the left side of the Bochner bound, so `‖∇²u‖ ≤ C₂‖g‖`, and then
-`‖ ‖∇Φ‖ ‖∇u‖ ‖ ≤ C₃‖g‖`. Each integration by parts is legitimate because `∇u = ∇v` has compact
-support.
+using the Bochner identity `∫ (Δu − ∇Φ·∇u)² dμ_Φ = ∫ (‖∇²u‖_HS² + ⟨∇²Φ ∇u, ∇u⟩) dμ_Φ`, with the
+Hilbert–Schmidt norm (it needs `Φ` of class `C²`), bounds `∫ ‖∇²u‖_HS²` by `‖g‖²` and
+`∫ ‖∇²Φ‖ ‖∇u‖²`, since `⟨∇²Φ ∇u, ∇u⟩ ≥ −‖∇²Φ‖ ‖∇u‖²`. The weighted bound
+`∫ ‖∇Φ‖² w² dμ_Φ ≤ C₁(‖w‖² + ‖∇w‖²)` for `w` of class `C¹` with compact support ([V, Lemma
+A.18(i)]; proof: write `‖∇Φ‖²e^{−Φ} = −∇Φ·∇e^{−Φ}` and integrate by parts, which gives
+`∫ ‖∇Φ‖² w² dμ_Φ = ∫ (w² ΔΦ + 2w∇Φ·∇w) dμ_Φ`, with the sign `+` where the proof in [V] prints
+`−`; then use `ΔΦ ≤ d‖∇²Φ‖ ≤ dc(1 + ‖∇Φ‖) ≤ k₀ + ¼‖∇Φ‖²`, by Young's inequality, together with
+`2w∇Φ·∇w ≤ ¼‖∇Φ‖²w² + 4‖∇w‖²`) applied to `w = ∂ᵢu` and summed over `i` gives
+`∫ ‖∇Φ‖² ‖∇u‖² ≤ C₁(‖∇u‖² + ∫ ‖∇²u‖_HS²)`, because `Σᵢ ‖∇∂ᵢu‖² = ‖∇²u‖_HS²`. By the Hessian
+bound, `∫ ‖∇²Φ‖ ‖∇u‖² ≤ c(1 + 1/(2δ))‖∇u‖² + (cδ/2) ∫ ‖∇Φ‖² ‖∇u‖²`; for `δ` small the
+`‖∇²u‖_HS²`-term is absorbed into the left side of the Bochner bound, so
+`‖∇²u‖ ≤ ‖ ‖∇²u‖_HS ‖ ≤ C₂‖g‖`, and then `‖ ‖∇Φ‖ ‖∇u‖ ‖ ≤ C₃‖g‖`. The constants depend on `d`, `c`
+and `β` only. Each integration by parts is legitimate because `∇u = ∇v` has compact support.
 
 ### 4.4 Exponential convergence for the Langevin dynamics
 
@@ -392,7 +429,7 @@ Conrad and Grothaus [CG, Corollary 2.3] for locally Lipschitz potentials bounded
 holds for every potential allowed below; it is kept here as a hypothesis. `meanZero` is the
 orthogonal complement of the constants in `L²(μ)`.
 
-Let `Φ` be smooth and bounded below with `e^{−Φ}` integrable, `μ_Φ` satisfy the Poincaré
+Let `Φ` be of class `C²` and bounded below with `e^{−Φ}` integrable, `μ_Φ` satisfy the Poincaré
 inequality with constant `1/Λ` (`Λ > 0`), `‖∇²Φ‖ ≤ c(1 + ‖∇Φ‖)`, and `β > 0`. Then there are
 `n₁, n₂, n₃ > 0` such that for every `α > 0`, every semigroup `T` satisfying the generation
 hypothesis, every proof that `T` keeps the mean-zero subspace, and every `ν₁ > 1`, the restriction
@@ -423,9 +460,12 @@ image `0` (approximate it by cutoffs), and `∫ Lf dμ_{Φ,β} = 0` for compactl
 (`mem_graph_generator_restrict_iff`), so `D₀ = {f − ∫ f}` over compactly supported smooth `f` is a
 core of it. Take `K` the functions of the position in `H₀`, `P f = f_S − ∫ f`. Verify §2.2 on `D₀`:
 `PAP = 0` since `A` maps functions of `x` to functions linear in `ω`; `Λm = α` by §4.1;
-`ΛM = Λ/β` from the Poincaré inequality (on compactly supported smooth functions), since `‖APf‖² = β⁻¹‖∇_x f_S‖²`; density by §4.2; `c₁ = α/2`
-by §1.3 with `PAS = −α PA` on the core; `c₂ = c_{Φ,β}` independent of `α` by §1.3 with §4.3, since
-`A²Pf` involves `∇²f_S` and `∇Φ ⊗ ∇f_S` only. Now `μ = Λ/(β + Λ) < 1`; put `u = 1 + c₂` and
+`ΛM = Λ/β` from the Poincaré inequality (on compactly supported smooth functions), since
+`‖APf‖² = β⁻¹‖∇_x f_S‖²`; density by §4.2; `c₁ = α/2` by §1.3 with `PAS = −α PA` on the core
+(the velocity part of `S` sends `ω·∇_x f_S` to `−α ω·∇_x f_S`; [GS16, Proposition 3.11] prints
+`+α` in this identity); `c₂ = c_{Φ,β}` independent of `α` by §1.3 with §4.3, since
+`A²Pf = ⟨∇²f_S ω, ω⟩ − β⁻¹∇Φ·∇f_S` and `|⟨∇²f_S ω, ω⟩| ≤ ‖∇²f_S‖ ‖ω‖²`. Now
+`μ = Λ/(β + Λ) < 1`; put `u = 1 + c₂` and
 `q(α) = (u + α/2)(1 + (u + α/2)/(2μ)) = a₁ + a₂α + a₃α²` with `a₁ = u + u²/(2μ)`,
 `a₂ = ½ + u/(2μ)`, `a₃ = 1/(8μ)`. Then `ε₀ = α/(2q(α)) < 1/2` because `q(α) > α`. Given `ν₁ > 1`
 take `ε = min(ε₀, (ν₁² − 1)/(ν₁² + 1))`: §2.3 gives the constant `√((1 + ε)/(1 − ε)) ≤ ν₁` and the
@@ -435,8 +475,7 @@ rate; finish by monotonicity of growth bounds in the rate.
 
 ### Dependencies
 
-§4.1 uses Tau Ceti only. §4.2 uses MarkovDiffusionOperators §9.1. §4.3 uses Mathlib only. §4.4
-uses §§1.1–1.4, 2.3 and 4.1–4.3.
+§4.1 uses Tau Ceti only. §§4.2 and 4.3 use Mathlib only. §4.4 uses §§1.1–1.4, 2.3 and 4.1–4.3.
 
 ## Layer 5: the quadratic potential
 
@@ -475,8 +514,8 @@ bound: if `α ≤ 2`, `α/2 ≤ (5/2)α/(1 + α²)` is `1 + α² ≤ 5`; if `α 
 **Owned here.** The variational auxiliary operator and its bounds (Layer 1), the Lyapunov lemma and
 the abstract `L²` hypocoercivity theorem with explicit constants (Layer 2), Villani's twisted-norm
 inequality with explicit weights (Layer 3), the verification for the Langevin dynamics with the
-rate's dependence on the friction (Layer 4), and the obstruction for the quadratic potential
-(Layer 5).
+rate's dependence on the friction and the essential self-adjointness of the Gibbs generator for
+potentials of class `C¹` (Layer 4), and the obstruction for the quadratic potential (Layer 5).
 
 **Hypotheses, not targets.** The essential m-dissipativity of the Langevin operator on compactly
 supported smooth functions (the generation hypothesis of §4.4; Helffer–Nier, Conrad–Grothaus) is a
@@ -501,8 +540,12 @@ roadmap", which now points to this roadmap for the `L²` part:
 > discretize these processes, with their bias.
 
 This roadmap is the `L²` part of that plan; it needs no section of MarkovProcesses. The Gibbs
-measure and the essential self-adjointness of `Δ − ∇Φ·∇` are owned by MarkovDiffusionOperators
-(§9.1); `gibbsMeasure` is copied from it verbatim.
+measure is owned by MarkovDiffusionOperators (§9.1); `gibbsMeasure` is copied from it verbatim.
+The Gibbs item of that section also states the essential self-adjointness of `Δ − ∇V·∇` for
+smooth `V`, within its framework of an algebra of smooth functions that the operator preserves.
+§4.2 states it for `Φ` of class `C¹`, which the Langevin theorem for potentials of class `C²`
+needs; that framework does not reach this case, since `Δ − ∇Φ·∇` then does not map smooth
+functions to smooth functions.
 
 LangevinAndHamiltonianMonteCarlo builds the discrete-time kernels of Langevin and Hamiltonian
 samplers and lists underdamped (kinetic) Langevin dynamics as out of scope. This roadmap treats
@@ -522,8 +565,8 @@ states them.
 libraries) is identified with `meanZero`: PaperLib's `zeroMeanL2_eq_orthogonal_span_one` gives the
 equality of the two subspaces, and the semigroup is then transported along it.
 
-**Prior formalization.** The following are credited and are not dependencies; none treats the
-auxiliary operator for unbounded operators or the Langevin dynamics.
+**Prior formalization.** The following are credited and are not dependencies; none proves the
+unbounded auxiliary-operator theorem or `L²` hypocoercivity for the Langevin dynamics.
 - google-deepmind/formal-papers (PaperLib, Apache-2.0, commit
   6fbdced1be1cb1154052f19f5ca64052e32dc819): `Analysis/Semigroups/Hypocoercivity.lean` and
   `Analysis/Semigroups/HypocoercivityShortTime.lean`, hypocoercivity for bounded operators on a
@@ -563,6 +606,10 @@ on Hilbert spaces; [DMS] and [V] are math.AP.
 - `MeasureTheory.Measure.tilted` (Mathlib/MeasureTheory/Measure/Tilted.lean): `μ.tilted f` has
   density `e^{f}/∫e^{f}` and is zero or a probability measure (§4.4, through `gibbsMeasure`).
 - `MeasureTheory.Lp`, `MeasureTheory.Lp.const`, `gradient`, `EuclideanSpace.single` (§§4.1–4.4).
+- `ae_eq_zero_of_integral_contDiff_smul_eq_zero`
+  (Mathlib/Analysis/Distribution/AEEqOfIntegralContDiff.lean): a locally integrable function on a
+  finite-dimensional space whose products with all compactly supported smooth functions have
+  integral `0` vanishes almost everywhere, for any measure (§4.2).
 
 ### From Tau Ceti
 
@@ -590,13 +637,14 @@ on Hilbert spaces; [DMS] and [V] are math.AP.
 
 ### From TauCetiRoadmap.MarkovDiffusionOperators
 
-- §9.1, Gibbs item: for `V` smooth with `e^{−V}` integrable, `Δ − ∇V·∇` on compactly supported
-  smooth functions is essentially self-adjoint in `L²(μ_V)` (§4.2). This is a statement of its
-  README; its `Suggested.lean` has no declaration for it. Its definition `gibbsMeasure` is copied
-  verbatim (Layer 4).
+- §9.1, Gibbs item: the Gibbs measure `μ_V = e^{−V} dx / Z`. Its definition `gibbsMeasure` is
+  copied verbatim (Layer 4).
 
 ## References
 
+- [BKR] V. I. Bogachev, N. V. Krylov and M. Röckner, *Elliptic regularity and essential
+  self-adjointness of Dirichlet operators on ℝⁿ*, Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) 24
+  (1997), 451–461; [Numdam](http://www.numdam.org/item/ASNSP_1997_4_24_3_451_0/).
 - [CG] F. Conrad and M. Grothaus, *Construction, ergodicity and rate of convergence of N-particle
   Langevin dynamics with singular potentials*, J. Evol. Equ. 10 (2010), 623–662. Cited through
   [GS16, Theorem 3.5], which quotes its Corollary 2.3.
