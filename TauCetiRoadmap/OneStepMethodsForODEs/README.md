@@ -16,8 +16,10 @@ develops linear stability: the stability function, stability regions, A-stabilit
 L-stability, with the regions of the Euler and midpoint methods, and the boundedness of the
 stability region of every explicit method whose weights sum to `1`.
 It ends with contractivity of the implicit Euler and implicit midpoint methods for one-sided
-Lipschitz fields, Cooper's theorem on quadratic invariants, and the symplecticity of the
-Runge–Kutta methods that satisfy Cooper's condition.
+Lipschitz fields, Cooper's theorem on quadratic invariants, the symplecticity of the
+Runge–Kutta methods that satisfy Cooper's condition, and, for linear fields that do not increase
+an energy, the solvability of the implicit midpoint equation for every step size with a bound
+uniform in the number of steps.
 
 ## How to read the build
 
@@ -41,9 +43,10 @@ the headline theorems of each layer against the pinned APIs.
 ## Conventions
 
 - `E` is a real normed space (`[NormedAddCommGroup E] [NormedSpace ℝ E]`), of any dimension.
-  Completeness (`[CompleteSpace E]`) is assumed exactly in 2.3 and 3.3, where an implicit
-  equation is solved; an inner product is assumed exactly in 6.1; finite dimension, which
-  implies completeness, exactly in 6.3, where Tau Ceti's Hamiltonian vector field requires it.
+  Completeness (`[CompleteSpace E]`) is assumed exactly in 2.3, 3.3 and 6.4, where an implicit
+  equation is solved; an inner product is assumed exactly in 6.1 and 6.4; finite dimension, which
+  implies completeness, exactly in 6.3, where Tau Ceti's Hamiltonian vector field requires it, and
+  in the last item of 6.4.
 - A vector field is `f : ℝ → E → E`, time first, as in Mathlib's `IsIntegralCurveOn`. "`y` is a
   solution on `[a, b]`" means `IsIntegralCurveOn y f (Set.Icc a b)`, that is
   `HasDerivWithinAt y (f t (y t)) (Set.Icc a b) t` for every `t ∈ [a, b]`; the derivatives at
@@ -969,6 +972,76 @@ and to Suris; proved here.)
 `TauCeti.SymplecticForm.contDiff_hamiltonianVectorField`,
 `TauCeti.SymplecticForm.apply_fderiv_hamiltonianVectorField_add`.
 
+### 6.4 The implicit midpoint method for linear fields
+
+Let `F` be a real inner product space. Define, for `K : F →L[ℝ] F` and `h : ℝ`,
+`cayleyStep K h = (1 + (h / 2) • K) * Ring.inverse (1 - (h / 2) • K)`, which is `0` where
+`1 − (h/2) K` is not invertible. For `K` with `1 − (h/2) K` invertible, prove:
+
+- `cayleyStep K h (u − (h/2) • K u) = u + (h/2) • K u` for all `u`, and `z = cayleyStep K h y` is
+  the only solution of `z = y + h • K ((1/2) • (y + z))` (`eq_cayleyStep_iff`);
+- `implicitMidpoint` has exactly one stage vector for the field `fun _ ↦ K`, and its step from `y`
+  is `cayleyStep K h y` (`add_smul_increment_implicitMidpoint`).
+
+An energy is a symmetric `G : F →L[ℝ] F` (`LinearMap.IsSymmetric`) with
+`m ‖u‖² ≤ ⟪G u, u⟫` for all `u` and some `m > 0`. Suppose `h ⟪G (K u), u⟫ ≤ 0` for all `u`: for
+`h ≥ 0` this says that `⟪G u, u⟫` does not increase along solutions of `u' = K u`. No bound on `h`
+or on `‖K‖` is assumed. Prove:
+
+- **the energy identity**, for linear maps `G`, `K` on any real inner product space, `G`
+  symmetric, and real `s`:
+  `⟪G (u + s • K u), u + s • K u⟫ − ⟪G (u − s • K u), u − s • K u⟫ = 4 s ⟪G (K u), u⟫`
+  (`inner_add_smul_sub_inner_sub_smul`);
+- without completeness, `u ↦ u − (h/2) • K u` is injective, and if also `⟪G u, u⟫ ≤ M ‖u‖²` for
+  all `u`, then `‖u + (h/2) • K u‖ ≤ √(M/m) ‖u − (h/2) • K u‖` (`norm_add_smul_le`);
+- **solvability for every step size:** if `F` is complete, `1 − (h/2) K` is invertible
+  (`isUnit_one_sub_half_smul`);
+- **the energy does not increase:** if `F` is complete,
+  `⟪G z, z⟫ ≤ ⟪G y, y⟫` for `z = cayleyStep K h y` (`inner_cayleyStep_le`);
+- **the bound uniform in the number of steps:** if `F` is complete and `⟪G u, u⟫ ≤ M ‖u‖²` for all
+  `u`, then `‖(cayleyStep K h ^ n) y‖ ≤ √(M/m) ‖y‖` for all `n` and `y`
+  (`norm_cayleyStep_pow_apply_le`).
+
+For skew fields, prove:
+
+- if `K` is linear with `⟪K u, u⟫ = 0` for all `u`, then
+  `‖u ± s • K u‖² = ‖u‖² + s² ‖K u‖²` for all `u` and real `s`, so the two norms are equal
+  (`norm_add_smul_eq_norm_sub_smul`);
+- if `F` is complete and `K ∈ skewAdjoint (F →L[ℝ] F)`, then
+  `cayleyStep K h ∈ unitary (F →L[ℝ] F)` for every `h` (`cayleyStep_mem_unitary`);
+- if `F` is finite-dimensional and `K : F →ₗ[ℝ] F` satisfies `⟪K u, u⟫ = 0` for all `u`, then for
+  every `s` there is `R : F ≃ₗᵢ[ℝ] F` with `R (u − s • K u) = u + s • K u` for all `u`
+  (`exists_linearIsometryEquiv_of_skew`).
+
+Route: `⟪G (u − (h/2) • K u), u⟫ ≥ ⟪G u, u⟫ ≥ m ‖u‖²`, so `G` and `G (1 − (h/2) K)` are coercive,
+hence invertible by the Lax–Milgram theorem, and so is `1 − (h/2) K`. With
+`y = u − (h/2) • K u` the step is `u + (h/2) • K u`, and the energy identity with `s = h/2`
+compares the two energies. The bound for `n` steps compares the norm with the energy once at each
+end. (Classical; proved here.) 6.1 bounds the distance of two given steps in the norm of the space,
+and 6.2 gives the conservation of the energy when `⟪G (K u), u⟫ = 0`, both for a given stage
+vector; 2.3 gives a stage vector for `|h| ‖K‖ < 2`.
+
+**Checks.**
+
+- `F = ℝ²`, `K (q, p) = (p, −q)`: `cayleyStep K h` has the matrix
+  `(1 − h²/4, h; −h, 1 − h²/4)/(1 + h²/4)` of 6.3 for every real `h`. For `h = 2` it is
+  `(0, 1; −1, 0)`, orthogonal, while 2.3 gives a stage vector only for `|h| < 2`.
+- The constant `√(M/m)` is attained: `K (q, p) = (p, −9q)`, `G = diag (9, 1)`, `m = 1`, `M = 9`,
+  `h = 2/3`: the step maps `(1, 0)` to `(0, −3)`. The step is not an isometry of the norm, and the
+  bound for `n` steps is `3 ‖y‖`, not `3^n ‖y‖`.
+- `G` must be symmetric: `J (q, p) = (p, −q)`, `G = 1 + J`, `K = (1 + J)/2` satisfy
+  `⟪G u, u⟫ = ‖u‖²` and `⟪G (K u), u⟫ = ⟪J u, u⟫ = 0`, but for `h = 2` the step multiplies every
+  norm by `√5`.
+- The sign of `h` matters: `F = ℝ`, `G = 1`, `K = −1`: for `h = 1` the step is `y/3`, and for
+  `h = −1` it is `3y`.
+- `F = ℝ`, `K = 1`, `h = 2`: `1 − (h/2) K = 0`, `cayleyStep K h = 0`, and
+  `z = y + h • K ((1/2) • (y + z))` has no solution for `y ≠ 0`.
+- `K = 0` or `h = 0`: `cayleyStep K h = 1`.
+
+*Needs:* 2.1; the tableau `implicitMidpoint` of 3.3; 2.3 and 6.3 in the Checks; Mathlib
+`Ring.inverse`, `LinearMap.IsSymmetric`, `IsCoercive.continuousLinearEquivOfBilin`, `skewAdjoint`,
+`unitary`, `ContinuousLinearMap.norm_map_iff_adjoint_comp_self`, `LinearEquiv.ofInjectiveEndo`.
+
 ### Examples
 
 The harmonic oscillator and the free rigid body with the implicit midpoint method and the
@@ -978,7 +1051,8 @@ two-stage Gauss method.
 
 Layer 6 uses 2.1, 2.3, the tableaux of 3.1, 3.2, 3.3 and 4.4, the stability functions of 5.1,
 Mathlib's `real_inner_le_norm` and
-`HasStrictFDerivAt.to_localInverse`, and the Tau Ceti declarations on symplectic forms and
+`HasStrictFDerivAt.to_localInverse`, the Mathlib declarations on coercive, skew-adjoint and
+unitary operators named in 6.4, and the Tau Ceti declarations on symplectic forms and
 Hamiltonian vector fields named in 6.3.
 
 ## Downstream consumers
@@ -996,6 +1070,17 @@ J. Hölzl (BSD licence) contains theories on one-step methods, the Euler method 
 methods, used there for rigorous numerical enclosures. It is reference material, not the
 specification.
 
+Target 6.4 originates in work of Richard J. Reyes, Independent Researcher, Wave Confinement Theory
+(WCT) ([ORCID 0009-0005-5975-8718](https://orcid.org/0009-0005-5975-8718),
+[GitHub](https://github.com/rickyjreyes), [website](https://rickyjreyes.github.io)): the file
+[`formal/D4Certificates/Propagators.lean`](https://github.com/rickyjreyes/wct-pde/blob/36b03a753811f1cc080b6e8c59c523438e2ac5cf/formal/D4Certificates/Propagators.lean)
+of the access-restricted repository `wct-pde`, revision
+`36b03a753811f1cc080b6e8c59c523438e2ac5cf` (2026, MIT licence), which proves the finite-dimensional
+skew case and the one-step bound `√(M/m)`. `CayleyStepStability.lean` contains suggested forms of
+the targets of 6.4 with AI-assisted proofs that adapt and extend that file, and
+`CayleyStepStability.MIT.txt` is its licence notice. The Cayley transform and the mathematics of
+6.4 are classical.
+
 ## Scope and ownership
 
 This roadmap owns:
@@ -1011,7 +1096,9 @@ This roadmap owns:
 - the stability function, stability regions, A-stability and L-stability of Runge–Kutta methods;
 - contractivity of the implicit Euler and implicit midpoint methods for one-sided Lipschitz
   fields, preservation of linear and quadratic invariants, and symplecticity of Runge–Kutta
-  methods.
+  methods;
+- for bounded linear fields that do not increase an energy, solvability of the implicit midpoint
+  equation for every step size and the bound uniform in the number of steps.
 
 Already in the libraries, and not targets here. Every theorem of this roadmap takes a solution
 of the differential equation as a hypothesis; none constructs one. Existence of solutions is
@@ -1105,7 +1192,20 @@ Out of scope:
   - `Polynomial.tendsto_abv_atTop` (`Mathlib/Topology/Algebra/Polynomial.lean`): a polynomial of
     positive degree tends to infinity in absolute value along every filter along which its
     argument does;
-  - `real_inner_le_norm`: `⟪x, y⟫ ≤ ‖x‖ ‖y‖`.
+  - `real_inner_le_norm`: `⟪x, y⟫ ≤ ‖x‖ ‖y‖`;
+  - `Ring.inverse` (`Mathlib/Algebra/GroupWithZero/Units/Basic.lean`): the inverse of a unit, and
+    `0` at a non-unit;
+  - `LinearMap.IsSymmetric` (`Mathlib/Analysis/InnerProductSpace/Symmetric.lean`):
+    `⟪T x, y⟫ = ⟪x, T y⟫` for all `x`, `y`;
+  - `IsCoercive.continuousLinearEquivOfBilin`
+    (`Mathlib/Analysis/InnerProductSpace/LaxMilgram.lean`): the Lax–Milgram theorem, on a complete
+    real inner product space;
+  - `skewAdjoint` and `unitary` for the star ring `F →L[ℝ] F` of a complete `F`, and
+    `ContinuousLinearMap.norm_map_iff_adjoint_comp_self`
+    (`Mathlib/Analysis/InnerProductSpace/Adjoint.lean`): `u` preserves norms if and only if
+    `adjoint u ∘L u = 1`;
+  - `LinearEquiv.ofInjectiveEndo`: an injective linear endomorphism of a finite-dimensional space
+    is an equivalence.
 - Tau Ceti:
   - `TauCeti.SymplecticForm V` (`TauCeti/Geometry/Symplectic/AlmostComplex.lean`): an
     alternating nondegenerate bilinear form on a real vector space;
