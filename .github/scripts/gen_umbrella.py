@@ -167,6 +167,10 @@ ticks items passes. A slug that is no longer an item loses its state, and `--fix
                                                       # all the same, in the last case
     python3 .github/scripts/gen_umbrella.py --stats   # counts and problems; writes nothing
 
+A README may carry section tags, which `section_tags.py` assigns and checks (`strip_tags`): the
+generator reads every README as it would be written without them, and reports the line numbers
+of the file.
+
 It reads only this checkout and needs Python 3.11 or later, for `tomllib`.
 """
 
@@ -194,6 +198,36 @@ DESC_MAX = 110     # characters of an item's description
 SERVES_MAX = 3     # roadmaps named in an item's `serves:` clause
 WRAP = 100         # width of the generated prose
 UNRESOLVED_SHOWN = 20
+
+
+# --- section tags --------------------------------------------------------------------------------
+#
+# A structural unit may carry a permanent tag, which `section_tags.py` assigns and checks: six
+# characters, a digit from 2 to 9, then five of `23456789bcdfghjkmnpqrstvwxz`, at least one of them a
+# letter, so that no number is a tag (no vowel, no `0`, `1` or `l`, lower case, since GitHub lowercases
+# anchor ids). The tag is an anchor `<a id="TAG"></a>` on the line that defines the unit, glued to the
+# last character of a heading's text or right after the closing `**` of a bold label. `strip_tags`
+# removes these anchors and nothing else, so it changes no line break: what is left is the README as
+# it would be written without tags, line for line. The generator reads that text (`read_tree`).
+SECTION_TAG_PATTERN = r"[2-9](?=[2-9]{0,4}[bcdfghjkmnpqrstvwxz])[2-9bcdfghjkmnpqrstvwxz]{5}"
+SECTION_TAG = re.compile(SECTION_TAG_PATTERN)           # a bare tag, for `fullmatch`
+TAG_ANCHOR = re.compile(r'<a id="(' + SECTION_TAG_PATTERN + r')"></a>')
+
+
+def strip_tags(text: str) -> str:
+    """The README `text` without the anchors of its section tags (`TAG_ANCHOR`); every other character,
+    every other anchor included, is kept."""
+    return TAG_ANCHOR.sub("", text)
+
+
+def readme_text(data: bytes) -> str:
+    """A roadmap's README as the scripts read it, from the bytes of the file: decoded as UTF-8 (a byte
+    that is not, as a replacement character) and without the anchors of its section tags
+    (`strip_tags`), so that a tagged README reads as it would untagged, line for line. Every script
+    that reads a README's text reads it here (`read_tree`, `check_sections.py`,
+    `check_roadmap_areas.py`); `section_tags.py`, which reads and writes the anchors, keeps the text
+    as the file holds it as well, and reads the units of `strip_tags` of it."""
+    return strip_tags(data.decode("utf-8", "replace"))
 
 
 # --- the citation reader -----------------------------------------------------------------------
@@ -718,8 +752,11 @@ def drop_ambiguous(cites: list[Cite], own_ids: set[str]) -> list[Cite]:
 # --- where a README defines an id --------------------------------------------------------------
 
 # an ATX heading; as in CommonMark, a closing run of `#` is one preceded by a space or a tab, or the
-# whole text: `## Layer 1: C#` is titled `Layer 1: C#`, `## Layer 1: C ##` is titled `Layer 1: C`
-HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*(?:(?<=[ \t])#+)?\s*$")
+# whole text: `## Layer 1: C#` is titled `Layer 1: C#`, `## Layer 1: C ##` is titled `Layer 1: C`. The
+# white space after the text is taken whole (an atomic group, which matches as the plain `\s*` would,
+# a closing run of `#` coming only after all of it), so a long run of spaces inside the text costs time
+# quadratic in its length, not cubic
+HEADING = re.compile(r"^(#{1,6})\s+(.*?)(?>\s*)(?:(?<=[ \t])#+)?\s*$")
 BOLD = re.compile(r"^\s*(?:[-*+]\s+|\d+\.\s+)?\*\*(.+?)\*\*(.*)$")
 KEYWORD = r"(?:(?:Layer|Section|Part|Step|Stage|Target|Theorem|Appendix)\s+)"
 # where an id ends: a colon ends it unless a lower-case word follows (`AI.0:integral.1`)
@@ -1556,7 +1593,8 @@ def read_tree(root: pathlib.Path) -> tuple[dict[str, Roadmap], dict[str, Roadmap
     roadmaps, or two completed ones, of one name stop the generator: a citation could not tell
     them apart. A completed roadmap that shares its name with an active one is kept apart: the
     name means the active roadmap, and the completed one is consulted only for ids the active
-    one does not define."""
+    one does not define. Each README is read through `readme_text`: a tagged README is read exactly
+    as it would be untagged, with the line numbers of the file."""
     roadmaps: dict[str, Roadmap] = {}
     shadowed: dict[str, Roadmap] = {}
     problems: list[str] = []
@@ -1572,11 +1610,10 @@ def read_tree(root: pathlib.Path) -> tuple[dict[str, Roadmap], dict[str, Roadmap
             name = folder.name
             data = path.read_bytes()
             try:
-                text = data.decode("utf-8")
+                data.decode("utf-8")
             except UnicodeDecodeError as e:
                 problems.append(f"{rel}/README.md is not valid UTF-8 ({e}); read with replacement characters")
-                text = data.decode("utf-8", "replace")
-            rm = Roadmap(name, folder.relative_to(base).parts[0], rel, text, completed)
+            rm = Roadmap(name, folder.relative_to(base).parts[0], rel, readme_text(data), completed)
             other = roadmaps.get(name) or shadowed.get(name)
             if other is not None and other.completed == completed:
                 raise SystemExit(f"two roadmaps are named {name}: {other.rel} and {rel}; "

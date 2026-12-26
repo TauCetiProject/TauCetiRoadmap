@@ -21,6 +21,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import tomllib
 import types
 import unittest
@@ -836,6 +837,32 @@ def load_generator(script: pathlib.Path = SCRIPT) -> types.ModuleType:
     module.__file__ = str(script)
     exec(compile(script.read_text(encoding="utf-8"), str(script), "exec"), module.__dict__)
     return module
+
+
+TWIN_DIGITS = "23456789bcdfghjkmnpqrstvwxz"
+
+
+def twin_tag(n: int) -> str:
+    """The n-th of a run of distinct section tags: six characters, a letter last."""
+    out = "9"
+    for _ in range(4):
+        n, r = divmod(n, len(TWIN_DIGITS))
+        out += TWIN_DIGITS[r]
+    return out + "b"
+
+
+def tagged_twin(text: str, generator: types.ModuleType) -> str:
+    """The README `text` with the anchors of section tags, which `strip_tags` takes out again: one glued
+    to the text of every heading and after the closing `**` of every bold label, inside a code fence too."""
+    count = itertools.count()
+    lines = []
+    for line in text.split("\n"):
+        heading, bold = generator.HEADING.match(line), generator.BOLD.match(line)
+        at = heading.end(2) if heading else bold.end(1) + 2 if bold else None
+        if at is not None:
+            line = line[:at] + f'<a id="{twin_tag(next(count))}"></a>' + line[at:]
+        lines.append(line)
+    return "\n".join(lines)
 
 
 FP_CLAUSE = re.compile(rb"fp: [0-9a-f]{12}; ")
@@ -4009,6 +4036,20 @@ Gamma §2.1.
             if title == "C#":                  # an item's title keeps its final `#` as well
                 assert items["FamRoute.2.2"]["desc"] == "§2.2 Over F#", items["FamRoute.2.2"]
 
+    def test_the_heading_pattern_reads_a_long_run_of_spaces_in_time(self) -> None:
+        # the text of a heading without the white space after it and a closing run of `#` after a space or a
+        # tab; a run of 5,000 spaces inside the text takes milliseconds (a minute, when the white space after
+        # the text could be taken in part, the closing run of `#` tried after each part)
+        generator = load_generator()
+        for line, text in (("## Layer 1: C#", "Layer 1: C#"), ("## Layer 1: C ##  ", "Layer 1: C"),
+                           ("### 1.1 A\t#", "1.1 A"), ("### 1.1 A\xa0#", "1.1 A\xa0#"), ("### 1.1 A \t \r", "1.1 A"),
+                           ("### 1.1 A  #  B", "1.1 A  #  B"), ("# #", ""), ("#  x", "x")):
+            assert generator.HEADING.match(line).group(2) == text, (line, generator.HEADING.match(line).groups())
+        line = "### 1.1 a" + " " * 5000 + "b"
+        start = time.monotonic()
+        assert generator.HEADING.match(line).group(2) == line[4:]
+        assert time.monotonic() - start < 2, time.monotonic() - start
+
     def test_the_sync_checks_what_it_wrote_before_it_stages_it(self) -> None:
         # the check runs on the files `--fix` wrote, outside any condition and before they are
         # staged: the commit is made from what is staged, so a run whose check fails stops
@@ -4028,6 +4069,30 @@ Gamma §2.1.
         stage = first(lambda line: line == "git add umbrellas")
         unchanged = first(lambda line: "git diff --cached --quiet" in line)
         assert fix < check < stage < unchanged, (fix, check, stage, unchanged)
+
+    def test_a_tagged_tree_generates_what_its_untagged_twin_does(self) -> None:
+        # the generator reads each README through `strip_tags`: a tree whose READMEs carry the anchors of
+        # section tags (`tagged_twin`) gives the umbrella files, the output of `--fix` and of `--stats`, its line
+        # numbers included, of the same tree without them
+        generator = load_generator()
+        trees = {"plain": ({**FAMILY, **SUPPLIERS}, UMBRELLA),
+                 "excluding": (adversarial_family("B.1, Layer 8 and Alpha §1.2; no Layer 10 input."), EXCLUDING)}
+        for name, (family, umbrella) in trees.items():
+            runs = []
+            for twin in (False, True):
+                root = self.root / f"{name}-{'tagged' if twin else 'untagged'}"
+                readmes = {rel: tagged_twin(text, generator) if twin else text for rel, text in family.items()}
+                if twin:
+                    assert all(generator.strip_tags(readmes[rel]) == text for rel, text in family.items())
+                    assert all(readmes[rel] != text for rel, text in family.items())
+                self.tree(root, readmes, umbrella)
+                runs.append((self.run_script("--fix", root=root), self.run_script("--stats", root=root),
+                             self.run_script(root=root), self.files_of(root)))
+            assert runs[0] == runs[1], (name, runs)
+            if name == "excluding":     # `--stats` names lines: a need followed, a reference set aside
+                for line in ("followed: TauCetiRoadmap/Fam/FamRoute/README.md:17: FamRoute.B.2 needs FamRoute Layer 8",
+                             "negation: TauCetiRoadmap/Fam/FamRoute/README.md:17: FamRoute Layer 10"):
+                    assert line in runs[1][1][1], (line, runs[1][1][1])
 
 
 if __name__ == "__main__":

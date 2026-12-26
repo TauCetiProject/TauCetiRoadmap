@@ -301,6 +301,54 @@ class CheckSectionsTest(unittest.TestCase):
                          {"Beta §B1.1", "Beta §2.4", "Beta §2.4.1", "Beta §2.4.2", "Beta §1", "Beta §2", "Beta §Joined",
                           "Beta §Roadmap", "Beta Layer B1.1", "Beta Layer 2.4", "Beta Layer 2.4.1", "Beta Layer 2.4.2"})
 
+    def test_lost_id_of_a_tagged_unit(self) -> None:
+        # a README read for its ids is read without the anchors of its section tags, so an anchor glued to an
+        # untitled heading (`### 1.1<a id="…"></a>`) hides no id: the tagged section renumbered, or removed and its
+        # tag retired, Alpha alone changed, the unchanged Beta's reference to the id is new, as untagged
+        tag = '<a id="8435qj"></a>'
+        forms = {"### 1.1": ("### 1.3", "Alpha §1.1"), "### Section 1.1": ("### Section 1.3", "Alpha §1.1"),
+                 "#### P0": ("#### P2", "Alpha §P0"), "## Layer 1": ("## Layer 3", "Alpha Layer 1")}
+        for k, (head, (renumbered, cited)) in enumerate(forms.items()):
+            kept = "## Layer 2: Kept" if head.startswith("## ") else "### 1.2 Kept"
+            alpha = f"# Roadmap: alpha\n\n{head}{tag}\n\n*Needs:* none.\n\n{kept}\n\n*Needs:* none.\n"
+            beta = f"# Roadmap: beta\n\n### 1.1 Uses alpha\n\n*Needs:* {cited}.\n"
+            ids = cs.unit_ids("TauCetiRoadmap/Alpha", alpha.encode())
+            self.assertIn(cited, ids, head)
+            self.assertEqual(ids, cs.unit_ids("TauCetiRoadmap/Alpha", alpha.replace(tag, "").encode()), head)
+            for change in ("renumbered", "removed"):
+                root = self.tree(f"tagged-{k}-{change}", {"Alpha": alpha, "Beta": beta})
+                run, env = self.command(root)
+                self.commit(root, env)
+                if change == "renumbered":
+                    self.write(root, "Alpha", alpha.replace(head, renumbered, 1))
+                else:
+                    self.write(root, "Alpha", alpha.replace(f"{head}{tag}\n\n*Needs:* none.\n\n", ""))
+                    (root / ".github" / "scripts" / "retired_section_tags.txt").write_text("8435qj\n", encoding="utf-8")
+                code, output = run("--base", "HEAD")
+                self.assertEqual(code, 1, (head, change, output))
+                self.assertIn(f"UNRESOLVED: TauCetiRoadmap/Beta/README.md:5: {cited}: not in the README (the id was "
+                              "removed by TauCetiRoadmap/Alpha/README.md)\n", output)
+                self.assertIn("in 1 changed README: 0 CYCLE, 1 UNRESOLVED", output)
+
+    def test_the_other_readers_of_a_readme_read_it_untagged(self) -> None:
+        # the search for the READMEs that may cite a changed roadmap (`citing`), and the title that the root
+        # README's list takes from a roadmap's `# ` heading (`check_roadmap_areas.title_from_h1`), read a README
+        # without the anchors of its section tags, wherever an anchor is
+        tag = '<a id="8435qj"></a>'
+        text = f"# Roadmap: beta\n\n### 1.1 Uses\n\n*Needs:* Al{tag}pha §1.1.\n"
+        beta = {"TauCetiRoadmap/Beta/README.md": text.encode("utf-8")}
+        self.assertEqual(cs.citing(beta, {"Alpha"}), set(beta))
+        self.assertEqual(cs.citing(beta, {"Gamma"}), set())
+        import check_roadmap_areas as areas
+        with tempfile.TemporaryDirectory() as tmp:
+            (pathlib.Path(tmp) / "Alpha").mkdir()
+            (pathlib.Path(tmp) / "Alpha" / "README.md").write_text(f"# Roadmap: alpha{tag} roadmap\n", encoding="utf-8")
+            saved, areas.ROADMAP_DIR = areas.ROADMAP_DIR, pathlib.Path(tmp)
+            try:
+                self.assertEqual(areas.title_from_h1("Alpha"), "Alpha roadmap")
+            finally:
+                areas.ROADMAP_DIR = saved
+
     def test_deleted_supplier(self) -> None:
         # Beta's README is deleted, its citers untouched: their references to it are new, as for a lost id
         delta = "# Roadmap: delta\n\n### 1.1 Uses beta\n\n*Needs:* Beta §1.1.\n"

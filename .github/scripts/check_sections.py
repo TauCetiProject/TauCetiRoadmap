@@ -206,10 +206,11 @@ def summary(found: list[Finding], errors: int, what: str) -> str:
 
 
 def unit_ids(rel: str, data: bytes) -> set[str]:
-    """Each id a citation from another roadmap resolves to a unit of the README (`Name §1.2`, `Name Layer 3`),
-    as `Roadmap.cited_ids` lists them."""
+    """Each id a citation from another roadmap resolves to a unit of the README whose file holds `data`
+    (`Name §1.2`, `Name Layer 3`), as `Roadmap.cited_ids` lists them; the README is read as the generator
+    reads it, without the anchors of its section tags (`gen_umbrella.readme_text`)."""
     name = rel.rsplit("/", 1)[-1]
-    rm = gu.Roadmap(name, "", rel, data.decode("utf-8", "replace"), False)
+    rm = gu.Roadmap(name, "", rel, gu.readme_text(data), False)
     return {f"{name} {gu.label_of(kind, ident)}" for kind, ident in rm.cited_ids()}
 
 
@@ -218,7 +219,7 @@ def citing(now: dict[str, bytes], names: set[str]) -> set[str]:
     squeezed = {n.lower() for n in names}
     out = set()
     for rel, data in now.items():
-        text = re.sub(r"[\s-]", "", data.decode("utf-8", "replace").lower())
+        text = re.sub(r"[\s-]", "", gu.readme_text(data).lower())
         if any(n in text for n in squeezed):
             out.add(rel)
     return out
