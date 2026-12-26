@@ -9,9 +9,10 @@ and this file is not an exhaustive checklist of its targets.
 Section 0.2 uses `CategoryTheory.Functor.RelativeCenter` for the neutral
 monoidal inclusion. The native `RelativeHalfBraiding` supplies naturality
 and the unit and tensor laws. OcneanuRigidity §§1.1–1.2 supply the monoidal
-relative centre and the comparison for the identity functor. The graded
-components, pivotal and neutral-component comparisons, crossing and
-graded coend comparisons are targets on this native carrier.
+relative centre and the comparison for the identity functor. Its §1.9
+supplies the inherited left and right dual pairings for a rigid inclusion.
+The graded components, pivotal and neutral-component comparisons, crossing
+and graded coend comparisons are targets on this native carrier.
 
 Section 2.1 targets G-modularity of the relative centre of a spherical
 G-fusion category over an algebraically closed field with nonzero neutral

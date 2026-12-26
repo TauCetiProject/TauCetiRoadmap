@@ -10,7 +10,8 @@ them, including surface spaces and graph cobordisms. G is an arbitrary
 discrete group: finiteness is per component, not global.
 
 TensorGroupActionsAndEquivariantization supplies the finite-group crossed
-convention. OcneanuRigidity supplies the centre of a monoidal functor.
+convention. OcneanuRigidity supplies the centre of a monoidal functor
+and its inherited rigid structure for rigid inclusions.
 TensorMoritaAndCentres and PivotalSpherical supply ordinary centres,
 duality and trace interfaces. The native universal construction supplies
 the filling-state functor used by the surgery graph HQFT. DiagrammaticCoherence supplies
@@ -131,7 +132,7 @@ structures in this identification.
 biproducts; TensorMoritaAndCentres §3.1; PivotalSpherical §§2.1, 3.1–3.4.
 
 Sources: [GC] §§4.1–4.3, equations (17)–(18) and Theorem 4.1.
-Use §4.2 for the half-braiding convention and inherited structures.
+Use [GC] §4.2 for the half-braiding convention and inherited structures.
 Theorem 4.1 assumes nonsingular pivotal G-grading for the crossing of
 §1.1. The enhancements and graded structure here are built on the
 supplied carrier.

@@ -345,25 +345,28 @@ scaled by `normGlobalDim C`⁻¹.
 
 ### 1.9 Duals in the relative centre of a rigid inclusion
 
-Let A be a rigid monoidal category and B a monoidal subcategory stable
-under both left and right dualities, with its evaluation and coevaluation
-maps inherited from A. Specialize the native relative-centre carrier
-underlying §1.1 to the strong monoidal inclusion B → A. For (X, σ) and Y ∈ B,
-write R = Xᘁ for its right dual, with evaluation R ⊗ X → 1, and
-L = ᘁX for its left dual, with evaluation X ⊗ L → 1. Suppressing
-associators and unitors, the right half-braiding component is the mate
+Work under the following rigid monoidal hypotheses. Let A be rigid
+and B a monoidal subcategory stable under both dualities, with the
+evaluation and coevaluation maps inherited from A. Use the native
+relative centre of the strong monoidal inclusion B → A. For (X, σ)
+and Y ∈ B, use Mathlib's convention R = Xᘁ with evaluation R ⊗ X → 1
+and L = ᘁX with evaluation X ⊗ L → 1. Turaev–Virelizier §2.3 uses
+the opposite left/right names for these same pairings. Suppressing
+associators and unitors, the half-braiding component for R is the mate
 
 R ⊗ Y → R ⊗ Y ⊗ X ⊗ R → R ⊗ X ⊗ Y ⊗ R → Y ⊗ R,
 
 using right coevaluation of X, σ_Y⁻¹ and right evaluation of X.
-The inverse component for the left half-braiding is the mate
+The inverse half-braiding component for L is the mate
 
 Y ⊗ L → L ⊗ X ⊗ Y ⊗ L → L ⊗ Y ⊗ X ⊗ L → L ⊗ Y,
 
 using left coevaluation of X, σ_Y and left evaluation of X.
-Prove that these mates are invertible using the dual pairings in B and
-the tensor and unit laws for σ. Prove naturality and the tensor and
-unit laws for the lifted half-braidings with the native coherences.
+Construct the inverse of each mate by moving Y across the pairing
+using its dual in B. In the two inverse identities use naturality of σ
+on Y's evaluation and coevaluation, the tensor and unit laws for σ,
+and the triangle identities. Prove naturality and the tensor and unit
+laws for the lifted half-braidings with the native coherences.
 
 Prove that the ambient evaluation and coevaluation maps are morphisms
 of the relative centre and that they satisfy the triangle identities
