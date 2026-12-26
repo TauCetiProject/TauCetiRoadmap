@@ -869,6 +869,45 @@ For `N ≥ 1` on `L²(ℝ^N, volume)` prove that a continuous representative of 
 - A continuous compactly supported `f` with `f = 1` near `x₀`: normalized averages converge to `1`, so the unnormalized limit `0` cannot mean `f(x₀) = 0`.
 - Two representatives of the class of `1_([0,1])` continuous at `x₀ = 1/2` must both equal `1` there; at `x₀ = 1` no continuous representative exists, and no point value is assigned.
 
+### 8.5 Total momentum of a particle coupled to a bosonic field
+
+For `d ≥ 1` let `P = (P_1, …, P_d)` be the momentum of §8.1 on `L²(ℝ^d)` and `F = P₊F(L²(ℝ^d))` the symmetric Fock space of §6.3, with vacuum `Ω`. Define the *field momentum* `P_f = (dΓ(P_1), …, dΓ(P_d))`, `d` strongly commuting self-adjoint operators on `F` (UnboundedOperators §2.3), and on `L²(ℝ^d) ⊗ F ≅ L²(ℝ^d; F)` (VonNeumannAlgebras Layer 2) the *total momentum* `P_tot,j`, the closure of `P_j ⊗ 1 + 1 ⊗ dΓ(P_j)` on the algebraic tensor product of the Schwartz core `𝒮(ℝ^d)` of §8.1 and the projected finite core of `dΓ(P_j)` that §6.3 gives for the core `𝒮(ℝ^d)` of `P_j`, the finitely supported vectors whose `n`-particle component lies in `P₊K_n`, with `K_n` the span of the products `v₁ ⊗ ⋯ ⊗ v_n` of Schwartz functions; prove that `P_tot,1, …, P_tot,d` strongly commute and generate the *joint translations* `e^(ia·P_tot) = e^(ia·P) ⊗ Γ(e^(ia·P))`, `a ∈ ℝ^d`, the tensor product (§6.1) of the representations `a ↦ e^(ia·P)` and `a ↦ Γ(e^(ia·P))` of `ℝ^d`: by UnboundedOperators §§6.2 and 6.3 the closure of `A₁ ⊗ 1 + 1 ⊗ A₂` on the algebraic tensor product of graph cores of self-adjoint `A₁` and `A₂` is their self-adjoint closed tensor sum `S`, with `exp(itS) = exp(itA₁) ⊗ exp(itA₂)`, and `Γ(exp(itA)) = exp(it dΓ(A))` of §6.3 gives `exp(it dΓ(P_j)) = Γ(e^(itP_j))`. Define the *Lee–Low–Pines unitary* `Π = (F_1 ⊗ 1)e^(ix·P_f)` on `L²(ℝ^d; F)` (Dybalski–Spohn, §1), where `e^(ix·P_f)` is the decomposable unitary `(e^(ix·P_f)Ψ)(x) = Γ(e^(ix·P))Ψ(x)` and `F_1` is the unitary Fourier transform of §8.1, and prove that `ΠP_tot,jΠ⁻¹` is multiplication by `p_j` on `L²(ℝ^d_p; F)`: on the core, conjugation by `e^(ix·P_f)` takes `−i∇_x` to `−i∇_x − P_f` and fixes `P_f`, so it takes `P_tot` to `−i∇_x`, which `F_1` takes to `p`. Prove that a bounded operator `B` on `L²(ℝ^d; F)` commuting with every joint translation is carried by `Π` into `L^∞(ℝ^d) ⊗̄ B(F)`, the decomposable operators `p ↦ B(p)`: `ΠBΠ⁻¹` commutes with the character multipliers `e^(ia·p) ⊗ 1`, hence, by the argument of §8.3 run with `F`-valued functions, with every `M_φ ⊗ 1`, `φ ∈ L^∞(ℝ^d)`, and the commutant of `L^∞(ℝ^d) ⊗ 1` is `L^∞(ℝ^d) ⊗̄ B(F)` by the commutation theorem for `B(K)` tensor factors of VonNeumannAlgebras Layer 2 and the bicommutant theorem of VonNeumannAlgebras Layer 1, `L^∞(ℝ^d)` being maximal abelian; the decomposable-operator criterion of VonNeumannAlgebras V4.0.Fields, for the constant field `F` (separable) over `ℝ^d` with Lebesgue measure, identifies it with the essentially bounded measurable fields `p ↦ B(p)`.
+
+- The field momentum `P_f = dΓ(P)` and the total momentum `P_tot` as the generator of the joint translations.
+- The Lee–Low–Pines unitary, which takes the total momentum to multiplication by `p`.
+- Bounded operators commuting with the joint translations are decomposable over the total momentum.
+
+*Needs:* §§6.1, 6.3, 8.1 and 8.3; UnboundedOperators §§2.3, 2.5, 6.2 and 6.3; VonNeumannAlgebras Layers 1 and 2 and VonNeumannAlgebras V4.0.Fields.
+
+**Checks.**
+
+- On the `n`-particle sector `P_f` acts as `Σ_(k=1)^n P^(k)`, the momentum in the `k`-th variable; so `P_fΩ = 0`, `P_f` is `P` on the one-particle sector, and `P_f` commutes with `N`.
+- The domain of `P_tot,j` does not contain `𝒮(ℝ^d) ⊗ D_fin`, with `D_fin` the finite-particle vectors of §6.4, so that space cannot serve as the core: for a nonzero `ψ ∈ 𝒮(ℝ^d)` and a one-particle vector `g ∈ L²(ℝ^d)` not in `H¹(ℝ^d)`, `ψ ⊗ g` lies in it, and with `ψ̂ = F_1ψ`, `ĝ = F_1g` there is a `j` with `∫k_j²|ĝ(k)|²dk = ∞`; on the one-particle sector `L²(ℝ^d) ⊗ L²(ℝ^d)`, after `F_1 ⊗ F_1`, `P_tot,j` is multiplication by `p_j + k_j`, and `(p_j + k_j)² ≥ k_j²/2 − p_j²` gives `∫∫(p_j + k_j)²|ψ̂(p)|²|ĝ(k)|²dp dk ≥ ½‖ψ‖²∫k_j²|ĝ(k)|²dk − ‖g‖²∫p_j²|ψ̂(p)|²dp = ∞`, so `ψ ⊗ g` is not in the domain of `P_tot,j`; on the core above every component is a finite sum of products of Schwartz functions.
+- With `e^(ia·P)ψ = ψ(· + a)`, the joint translation of a product `ψ ⊗ Ω` is `ψ(· + a) ⊗ Ω`, and that of `ψ ⊗ g`, `g` a one-particle vector, is `ψ(· + a) ⊗ g(· + a)`: particle and field move together, while `e^(ia·P) ⊗ 1` moves the particle alone.
+- The sign in `Π` matters: conjugation by `e^(−ix·P_f)` instead takes `−i∇_x` to `−i∇_x + P_f` and so `P_tot` to `−i∇_x + 2P_f`, which `F_1 ⊗ 1` takes to `p + 2P_f`, not to multiplication by `p`.
+
+### 8.6 The energy–momentum relation and the effective mass
+
+Let `P = (P_1, …, P_d)` be `d ≥ 1` strongly commuting self-adjoint operators and `H` a self-adjoint operator bounded below that commutes strongly with each `P_j`. Define the *joint spectrum* `σ(P, H) ⊆ ℝ^(d+1)` as the support of the joint projection-valued measure of `(P_1, …, P_d, H)` of UnboundedOperators §2.5, and the *energy–momentum relation* `E(p) = inf{E : (p, E) ∈ σ(P, H)} ∈ [inf σ(H), ∞]` (Brooks–Seiringer Part II, §1), with `E(p) = ∞` when no point of `σ(P, H)` lies above `p`. For a real-valued function `E` on a neighbourhood of `0` in `ℝ^d`, such as the energy–momentum relation where it is finite, define the *effective mass*
+
+`M_eff = lim_(p→0) ‖p‖²/(2(E(p) − E(0))) ∈ [0, ∞]`,
+
+when `E(p) > E(0)` for small `p ≠ 0` and the limit exists (Brooks–Seiringer Part II, §1, the definition before Corollary 1.2). Prove the inverse-curvature formula, which Dybalski–Spohn, §1, take as the definition of the effective mass: if `E` is radial, `E(p) = E_r(‖p‖)`, and twice differentiable at `0` as a function of `p ∈ ℝ^d`, and `E_r″(0)` is the second derivative at `0` of the even function `t ↦ E(te₁)`, then the gradient of `E` at `0` vanishes and its Hessian there is `E_r″(0)` times the identity; so if `E_r″(0) > 0`, then `E(p) > E(0)` for small `p ≠ 0` and `M_eff = 1/E_r″(0)`. Route: `E` is even, so `∇E(0) = 0`; `D²E(0)[u, u] = E_r″(0)` for every unit `u` because `E(tu) = E(te₁)`, and polarisation gives the Hessian; Taylor's formula at a point of twice differentiability gives `E(p) − E(0) = ½E_r″(0)‖p‖² + o(‖p‖²)`.
+
+- The joint spectrum of strongly commuting momenta and energy, and the energy–momentum relation `E(p)`.
+- The effective mass of a function on a neighbourhood of `0`, with values in `[0, ∞]`.
+- For radial `E` twice differentiable at `0`: `M_eff = 1/E_r″(0)` when `E_r″(0) > 0`.
+
+*Needs:* §8.2; UnboundedOperators §2.5.
+
+**Checks.**
+
+- `E(p) = c + ‖p‖²/(2m)` gives `M_eff = m`; the free particle `−Δ/(2m)` of §8.2 with `P = −i∇` has `σ(P, H) = {(p, ‖p‖²/(2m))}`, so `E(p) = ‖p‖²/(2m)` and `M_eff = m`.
+- `E(p) = ‖p‖` gives `M_eff = 0`, and `E(p) = ‖p‖⁴` gives `M_eff = ∞`.
+- `E(p) = ‖p‖ + ‖p‖²` has the radial profile `r ↦ r + r²`, smooth on `[0, ∞)` with second derivative `2` at `0`, but it is not differentiable at `0` as a function of `p` (the slopes of `t ↦ |t| + t²` at `0` are `±1`); its quotient `‖p‖/(2(1 + ‖p‖))` tends to `0`, so `M_eff = 0`, not `1/2`: the differentiability is a hypothesis on `E`, not on its profile.
+- `E(p) = ‖p‖²(2 + sin(1/‖p‖))` has quotient oscillating between `1/6` and `1/2`, so no effective mass is defined.
+- `P = 0` gives `σ(P, H) = {0} × σ(H)`, so `E(0) = inf σ(H)` and `E(p) = ∞` for `p ≠ 0`, where no effective mass is defined.
+
 ### Examples
 
 The free particle in dimension three with the rotation flow of §8.1: `A_X` is the angular momentum component, `H₀` commutes with it by §8.3 since `H₀ = g(−Δ)` with `g(λ) = λ/(2m)`, and the dilation group gives Teschl's virial identity (Theorem 10.3) used in §9.5.
@@ -1075,7 +1114,7 @@ The integer spectrum of an `sl₂`-triple and the finite-dimensional irreducible
 
 ### From TauCetiRoadmap.VonNeumannAlgebras
 
-V0 supplies the normalized positive-functional state carrier, its convex structure and GNS; V1 the bicommutant theorem; V2 the projection lattice with meets, joins, complements, orthogonality, `V2.NonmodularProjectionLattice`, `V2.BorelCalculus`, the completed Hilbert tensor product with its elementary-tensor and dense-span API, and the incomplete tensor product with its raw-prefix Cauchy criterion and reference-equivalence theorem; V3 type I and finite-dimensional algebras; V4.Core the trace pairing and duality, V4.PositivePredual the positive spanning and self-adjoint base norm, V4.Normality the normal-state and vector-functional decomposition, V4.0.Decomposition the separable central decomposition; V5.LatticeFinite finiteness and modularity; V6.LatticeTypes the lattice type criteria and central parts; V8 group factors; V10.ClosedOperators the multiplier form of a self-adjoint operator, V10.Affiliation the affiliated PVM comparison, V10.ModularTheory the natural cone and its complex self-duality; V11 standard forms, their implementers and Kadison–Sakai innerness; V12.J.Maps, V12.J.Frame, V12.J.Bloch, V12.J.Scalar, V12.J.Dye, V12.J.Enriched and V12.J.CentralSplitting as named in Layers 3 and 5; V13 injective classification. These sections are consumed with their own hypotheses; no separability is added where V imposes none.
+V0 supplies the normalized positive-functional state carrier, its convex structure and GNS; V1 the bicommutant theorem; V2 the projection lattice with meets, joins, complements, orthogonality, `V2.NonmodularProjectionLattice`, `V2.BorelCalculus`, the completed Hilbert tensor product with its elementary-tensor and dense-span API, and the incomplete tensor product with its raw-prefix Cauchy criterion and reference-equivalence theorem; V3 type I and finite-dimensional algebras; V4.Core the trace pairing and duality, V4.PositivePredual the positive spanning and self-adjoint base norm, V4.Normality the normal-state and vector-functional decomposition, V4.0.Decomposition the separable central decomposition; V5.LatticeFinite finiteness and modularity; V6.LatticeTypes the lattice type criteria and central parts; V8 group factors; V10.ClosedOperators the multiplier form of a self-adjoint operator, V10.Affiliation the affiliated PVM comparison, V10.ModularTheory the natural cone and its complex self-duality; V11 standard forms, their implementers and Kadison–Sakai innerness; V12.J.Maps, V12.J.Frame, V12.J.Bloch, V12.J.Scalar, V12.J.Dye, V12.J.Enriched and V12.J.CentralSplitting as named in Layers 3 and 5; V13 injective classification. These sections are consumed with their own hypotheses; no separability is added where V imposes none. §8.5 also consumes V2's commutation theorem for `B(K)` tensor factors and its identification of `L²(X) ⊗̂ K` with `L²(X; K)`, and V4.0.Fields' decomposable-operator criterion for the constant separable field `F` over `ℝ^d`.
 
 ### From TauCetiRoadmap.CStarAlgebras, HilbertModules and OperatorAlgebraDynamics
 
@@ -1108,8 +1147,10 @@ SelfAdjointSpectralTheory supplies `LinearPMap` domains and closures, Stone's th
 - E. M. Alfsen and F. W. Shultz, "State spaces of Jordan algebras", *Acta Mathematica* 140 (1978), 155–190, §2, pp. 158–159.
 - E. M. Alfsen, F. W. Shultz and E. Størmer, "A Gelfand–Neumark theorem for Jordan algebras", *Advances in Mathematics* 28 (1978), 11–56, Propositions 2.1–2.7 and Corollary 2.10.
 - E. Artin, *Geometric Algebra*, Interscience (1957), Chapter II, Theorem 2.26.
+- M. Brooks and R. Seiringer, "The Fröhlich polaron at strong coupling, Part II: energy–momentum relation and effective mass", *Publications Mathématiques de l'IHÉS* 140 (2024), 271–309, arXiv:2211.03353, §1.
 - A. Connes, "Caractérisation des espaces vectoriels ordonnés sous-jacents aux algèbres de von Neumann", *Annales de l'Institut Fourier* 24 (1974), 121–155, Théorèmes 1.3, 5.2, 5.8.
 - E. B. Davies and J. T. Lewis, "An operational approach to quantum probability", *Communications in Mathematical Physics* 17 (1970), 239–260; E. B. Davies, *Quantum Theory of Open Systems*, Academic Press (1976), Chapter 4.
+- W. Dybalski and H. Spohn, "Effective mass of the polaron, revisited", *Annales Henri Poincaré* 21 (2020), 1573–1594, arXiv:1908.03432, §1.
 - NIST Digital Library of Mathematical Functions, Chapter 13 (§§13.2, 13.3, 13.6, 13.7) and Chapter 33 (§§33.2, 33.10, 33.11), cited by equation number.
 - G. P. Gehér, "Symmetries of projective spaces and spheres", *International Mathematics Research Notices* (2020), arXiv:1606.03584, §1 and Theorem 3.
 - S. P. Gudder and S. Boyce, "A comparison of the Mackey and Segal models for quantum mechanics", *International Journal of Theoretical Physics* 3 (1970), 7–21, §2, §6, Theorems 6.1, 6.4, Corollaries 6.2–6.3.
