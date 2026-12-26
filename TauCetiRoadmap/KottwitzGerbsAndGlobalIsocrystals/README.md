@@ -559,13 +559,14 @@ TannakianCategories §3.3.
 
 ### 6.6 The torus of Weil numbers and its gerb
 
-Fix a prime `p`. For `q = p^n`, `W(q)` is the group of algebraic numbers `π` such that, for some
-integer `m` (the weight), `|ρ(π)|² = q^m` for every embedding `ρ : ℚ(π) → ℂ`, and such that `p^l π`
-is an algebraic integer for some `l`. Let `W = colim W(p^n)` along `π ↦ π^{n'/n}` for `n | n'`, and
-let `D_W` be the pro-torus over `ℚ` with character group `W` (Iakovenko 2022, §14.1, p. 41). For a
-CM field `K`, Galois over `ℚ`, let `W^K` be the group of the elements of `W` with a representative
-`π ∈ K ∩ W(p^n)` for which `s_v(π)·[K_v:ℚ_p]` is an integer for all `v | p`, with
-`s_v(π) = ord_v(π)/ord_v(p^n)`. Prove:
+Fix a prime `p`. For `q = p^n`, `W(q)` is the group of algebraic numbers `π` such that
+`TauCeti.IsWeilNumber q m π` for some integer `m` (the weight), that is, `|ρ(π)|² = q^m` for every
+embedding `ρ : ℚ(π) → ℂ`, and such that `p^l π` is an algebraic integer for some `l`. Let
+`W = colim W(p^n)` along `π ↦ π^{n'/n}` for `n | n'`; this map keeps the weight, by
+`TauCeti.isWeilNumber_pow_iff`. Let `D_W` be the pro-torus over `ℚ` with character group `W`
+(Iakovenko 2022, §14.1, p. 41). For a CM field `K`, Galois over `ℚ`, let `W^K` be the group of the
+elements of `W` with a representative `π ∈ K ∩ W(p^n)` for which `s_v(π)·[K_v:ℚ_p]` is an integer
+for all `v | p`, with `s_v(π) = ord_v(π)/ord_v(p^n)`. Prove:
 
 - `W = colim W^K`, and with `K⁺` the maximal totally real subfield the sequence
   `0 → W^K → (⊕_{v|p} ℤ·v) ⊕ ℤ → ⊕_{w|p in K⁺} ℤ·w → 0` is exact. The first map sends `π` to
@@ -596,7 +597,8 @@ slope of `ω(π)` at the chosen place, relative to `ℚ_u` (§§5.1–5.2): `s_v
 general the weight `m` does not determine `s_v(π)`: for `π = 2 + i` in the second Check, the slopes
 at the two places over `5` are `1` and `0`.
 *Needs:* §§5.1–5.2; §5.4; §6.1; §6.2; §6.4; ClassFieldTheory §10.1 (Brauer sequence);
-CurvesOverFiniteFields §1.1 (Weil numbers of weight one).
+DeligneWeightsAndPurity §0.1 (Weil numbers of integer weight); CurvesOverFiniteFields §1.1 (Weil
+numbers of weight one).
 
 **Checks.**
 - (inert prime) `K = ℚ(i)`, `p = 3`: one place `v` of `K` over `3`, `K_v = ℚ_9`, `K⁺_w = ℚ_3`. The
@@ -1148,10 +1150,12 @@ constant field extensions; §R02.3.3 `S`-ideles and the `S`-class formation; §R
 §R02.4.3 Poitou–Tate duality for finite modules; §R02.4.7 cyclic extensions with prescribed local
 degrees, for number fields.
 
-### From ArithmeticGaloisRepresentations, ProfiniteCohomology and CurvesOverFiniteFields
+### From ArithmeticGaloisRepresentations, ProfiniteCohomology and the roadmaps on Weil numbers
 
 ArithmeticGaloisRepresentations §5.9 Chebotarev's theorem for a finite quotient. ProfiniteCohomology
-Layer 7 Shapiro's lemma. CurvesOverFiniteFields §1.1 Weil numbers of weight one.
+Layer 7 Shapiro's lemma. DeligneWeightsAndPurity §0.1 Weil `q`-numbers of integer weight, their
+products and inverses, and the change from `q` to `q^r`. CurvesOverFiniteFields §1.1 Weil numbers of
+weight one.
 
 ### From Tau Ceti
 
@@ -1161,7 +1165,9 @@ Layer 7 Shapiro's lemma. CurvesOverFiniteFields §1.1 Weil numbers of weight one
 `TauCeti.GroupExtension.nonempty_equiv_iff_cohomologyClass_factorSet_eq`,
 `TauCeti.ClassFieldTheory.WeilGroupReal` with the lemmas named in §4.2, `TauCeti.CrossedProduct`,
 `TauCeti.BrauerGroup.crossedProductClass`, `TauCeti.ModuleTower.lim`, `TauCeti.ModuleTower.limOne`,
-`TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`.
+`TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`, `TauCeti.IsWeilNumber`,
+`TauCeti.IsWeilNumber.mul`, `TauCeti.IsWeilNumber.inv`, `TauCeti.IsWeilNumber.zpow`,
+`TauCeti.isWeilNumber_pow_iff`.
 
 ### From Mathlib
 
@@ -1186,8 +1192,9 @@ Each source is cited by section or number and page of the version named here.
   [arXiv:1501.01667v4](https://arxiv.org/abs/1501.01667v4). Pages of the arXiv version.
 - (Kaletha 2018b) T. Kaletha, *Rigid inner forms vs isocrystals*, J. Eur. Math. Soc. 20 (2018),
   61–101, [arXiv:1502.00650v2](https://arxiv.org/abs/1502.00650v2). Pages of the arXiv version.
-- T. Kaletha and O. Taïbi, *Global rigid inner forms vs isocrystals*, arXiv:1812.11373v1 (2018),
-  [arXiv:1812.11373](https://arxiv.org/abs/1812.11373).
+- (Kaletha–Taïbi 2018) T. Kaletha and O. Taïbi, *Global rigid inner forms vs isocrystals*, Doc.
+  Math. 28 (2023), no. 4, 765–826, [arXiv:1812.11373v1](https://arxiv.org/abs/1812.11373v1).
+  Sections and pages of the arXiv version.
 - R. E. Kottwitz, *B(G) for all local and global fields*, arXiv:1401.5728v1 (2014),
   [arXiv:1401.5728](https://arxiv.org/abs/1401.5728).
 - R. E. Kottwitz and D. Shelstad, *Foundations of twisted endoscopy*, Astérisque 255 (1999). Cited
