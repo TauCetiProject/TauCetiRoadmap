@@ -89,8 +89,12 @@ target ends with the note "README only (no Lean declaration)".
 The geometric declarations, those of `Suggested.lean` and those proposed below, use
 `TauCeti.AdicSpace`, its actual presheaf of complete topological rings, stalk valuations, and open
 immersions. Names below are relative to `TauCetiRoadmap.AdicEtaleGeometry`; geometric names
-without another prefix are in `AdicSpace`, except `Chart`, `Affinoid`, `HomChart`, `IsAdic`,
-`IsFinite`, `LocallyOfFiniteType`, `Etale` and `Smooth`, which name the Part II declarations.
+without another prefix are in `AdicSpace`, except `Chart`, `Affinoid`, `HomChart`, `HuberEtale`
+and `HuberSmooth`, which `Suggested.lean` declares directly in `TauCetiRoadmap.AdicEtaleGeometry`
+(AdicSpacesPartII's charts and its `Etale` and `Smooth`, restated with Part II's bodies), and
+`LocallyOfFiniteType`, `Etale` and `Smooth`, which name the Part II declarations. In
+`Suggested.lean`, `IsAdic`, `IsAnalytic`, `IsFinite`, `IsLocallyNoetherian`,
+`LocallyOfWeaklyFiniteType` and `QuasiCompact` are Tau Ceti's `TauCeti.AdicSpace` declarations.
 The proposed site names `smallEtale`, `smallFiniteEtale`, `huberSmallEtale`, `ProEtaleSite`
 and their topology and comparison interfaces use those carriers. For an object `R` of the
 proposed site `CAff` of complete Huber pairs, `R.Sheafy` means
@@ -98,13 +102,14 @@ proposed site `CAff` of complete Huber pairs, `R.Sheafy` means
 `CAff.adicSpa R hR`, whose underlying pre-adic space is
 `ValuationSpectrum.presentationLimitPreAdicSpace`; the choice of presentation is compared
 with every compatible presentation by `CAff.preSpa_presentation`. In `Suggested.lean` an
-affinoid is AdicSpacesPartII's `AdicSpace.Affinoid`, a complete sheafy pair with its spectrum
-`Affinoid.spa`.
+affinoid is `Affinoid`, AdicSpacesPartII's `AdicSpace.Affinoid` restated with its body: a complete
+sheafy pair with its spectrum `Affinoid.spa`.
 
 The three geometric interfaces used throughout are the contravariant map `CAff.spaHom`,
 the subring and sheaf `AdicSpace.Oplus`/`OplusSheaf`, and `AdicSpace.FibreProduct` (the last is
 in `Suggested.lean`; the first two are README only, and there a map of affinoids induced by a
-morphism of pairs is recorded by AdicSpacesPartII's `AdicSpace.Affinoid.IsInducedBy`).
+morphism of pairs is recorded by `Affinoid.IsInducedBy`, AdicSpacesPartII's predicate restated
+in `Suggested.lean`).
 The first is characterised on valuations and global sections; the second consists of
 sections bounded by one at every stalk valuation; the third contains an actual limiting
 pullback cone. Fibre-product existence is a separate theorem with hypotheses. These are
@@ -133,7 +138,7 @@ forms as well.
 | finite-etale-morphism | `Huber.Pair.Hom.IsFiniteEtale`, `IsFiniteEtale`, `IsFiniteEtale.spa` | Analytic spaces; the full inverse image of each base chart is a sheafy finite étale spectrum. The plus ring is exactly the integral closure. Both sheafiness hypotheses appear in the proposed `IsFiniteEtale.spa`; in `IsFiniteEtale` they are part of Part II's affinoid charts. | Finite |
 | finite-etale-local-to-global | `IsFiniteEtale.affinoid`, `smallFiniteEtale.affinoidEquiv`, `smallFiniteEtale.affinoidEquiv_inverse` | Strongly sheafy complete Tate base; inverse equivalence is the spectrum of `Pair.finiteEtale`, with its specified structure morphism and one natural family of comparisons on algebra homomorphisms. | Finite |
 | etale-morphism | `IsEtaleLocalDescription` | Analytic source and target; `u ≫ f = j ≫ g ≫ i`, with three open immersions and finite étale `g`. | Finite |
-| etale-morphisms-local-description-and-comparison | `Etale`, `IsFinite`, `IsEtaleLocalDescription.iff_etale`, `IsFiniteEtale.iff_isFinite_and_etale` | Noetherian analytic base, analytic source. Huber finite-type plus-ring condition and square-zero lifting property on charts; [H96] Definitions 1.2.1(v), 1.6.5, pp. 46, 78. | Huber |
+| etale-morphisms-local-description-and-comparison | `HuberEtale`, Tau Ceti's `IsFinite`, `IsEtaleLocalDescription.iff_etale`, `IsFiniteEtale.iff_isFinite_and_etale` | Noetherian analytic base, analytic source. Huber finite-type plus-ring condition and square-zero lifting property on charts; [H96] Definitions 1.2.1(v), 1.6.5, pp. 46, 78. | Huber |
 | etale-local-open-finite-etale-factorisation | `IsEtaleLocalDescription.iff_etale` | Same hypotheses; the local factorisation is the defining equation of `IsEtaleLocalDescription`. | Huber |
 | etale-composition | `IsEtaleLocalDescription.comp`, `IsFiniteEtale.comp`, `IsEtaleLocalDescription.isLocallyStronglySheafy` | Strong base; both constituent morphisms have the stated property. | Finite |
 | etale-diagonal | the diagonal of an étale map is an open immersion and that of a finite étale map is closed (README only) | Strong base and a limiting self-pullback; diagonal is `P.lift (𝟙 _) (𝟙 _)`. | Pullback |
@@ -6157,6 +6162,49 @@ of composition.
 - *YonedaAdicSpace_finiteEtaleEquiv_zero_algebra* (degenerate) — The zero algebra gives the empty Yoneda space.
 - *YonedaAdicSpace_finiteEtaleEquiv_cycle_not_square* (non-example) — The three-cycle and its square induce distinct arrows.
 
+### A1.17 uniform approximation over a base
+
+**Uniform approximation over a base.** (*uniform-henselian-approximation-over-a-base*) Let `R` be a
+commutative ring, `p ∈ R`, and `A = R[X_1, …, X_m]/J` a finitely presented `R`-algebra, presented by
+a finite generating family `f_1, …, f_q` of `J`, with the Elkik ideal `H ⊆ R[X_1, …, X_m]` of that
+family (A1.0.4). Suppose that `A[1/p]` is smooth over `R[1/p]`. Prove:
+
+- (a) some power `p^h` lies in `H + J`;
+- (b) for every `R`-algebra `V` on which `p` is a nonzerodivisor and such that `(V, pV)` is henselian
+  (Mathlib `HenselianRing`), every integer `n > 2h` and every `R`-algebra map `ψ : A → V/pⁿV`, there
+  is an `R`-algebra map `A → V` whose reduction modulo `p^(n−h)` is the reduction of `ψ`.
+
+The integer `h` depends only on the presentation, not on `V`, `n` or `ψ`. Route: (a) a prime of
+`R[X_1, …, X_m]` containing `J` corresponds to a point of `Spec A`, at which `A` is smooth over `R`
+exactly when the prime does not contain `H`: smoothness at the point is the split injectivity there
+of the conormal map `J/J² → Ω_(R[X]/R) ⊗ A` (Mathlib `Algebra.FormallySmooth.iff_split_injection`
+and `Algebra.smoothLocus`), which holds exactly when `J` is generated near the point by some `f_α`
+whose Jacobian matrix has an invertible maximal minor ([Elkik] §0.2, printed p. 555, for a noetherian
+base, by the same argument). As `A[1/p]` is smooth, `V(H + J) ⊆ V(p)`, so `p` lies in the radical of
+`H + J`. (b) Lift the images of the `X_i` to `a ∈ V^m`. Then `J(a) ⊆ pⁿV`, and evaluating (a) at
+`a` gives `p^h ∈ H(a) + pⁿV`. As `pV` lies in the Jacobson radical of the henselian pair and
+`n > h`, `p^h = η + pⁿv` with `η ∈ H(a)` makes `η = p^h(1 − p^(n−h)v)` a unit multiple of `p^h`,
+so `p^h ∈ H(a)`. The Elkik ideal of the family `f_1, …, f_q` in `V[X_1, …, X_m]` contains the image
+of `H` (its colon ideals can only grow under base change; Tau Ceti
+`MvPolynomial.map_elkikJacobianIdeal_le`), so in `V[X]` the element `p^h` lies in
+that ideal plus `(X_i − a_i)`, and every `f_j` lies in `(X_i − a_i) + pⁿV[X]`. The approximate
+solutions over henselian pairs of A1.0.4 (*henselian-approximate-solutions*, with `t = p` and
+`I = V`) give `b ∈ V^m` with `J(b) = 0` and `b − a ∈ p^(n−h)V^m`; `X_i ↦ b_i` is the map sought.
+*Needs:* A1.0.4 (*henselian-approximate-solutions*, the Elkik ideal); Mathlib `HenselianRing`,
+`Algebra.FormallySmooth.iff_split_injection`, `Algebra.smoothLocus`, `Algebra.Smooth`; Tau Ceti
+`MvPolynomial.elkikJacobianIdeal`, `MvPolynomial.map_elkikJacobianIdeal_le`.
+
+**Checks.**
+
+- `R = ℤ`, `A = ℤ[X]/(X² − 7)`, `J = (X² − 7)`: the Elkik ideal is `H = (2X)` (the term of the empty
+  subfamily is `Ann(J) = 0`). For `p = 14`, `A[1/14]` is étale over `ℤ[1/14]` and
+  `14 = X · 2X − 2(X² − 7)` lies in `H + J`, so `h = 1`. For `p = 2` the hypothesis fails at the
+  prime `7`, where `X² − 7 ≡ X²`, and no power of `2` lies in `H + J`, whose reduction modulo `7` is
+  `(X)`, a proper ideal of `𝔽_7[X]` not containing the unit `2`.
+- For `p = 1` the hypothesis is that `A` is smooth over `R`; then `H + J` is the unit ideal and
+  `h = 0`. A henselian pair `(V, V)` has `V = 0`, since `V` lies in its own Jacobson radical, so (b)
+  is empty there: its content lies in the case of a nonunit `p`.
+
 ### Examples
 
 The worked examples of the layer are its checks, read in order along the build. For the morphisms
@@ -7630,15 +7678,15 @@ Tate algebras need not be. Every fpd module is pseudocoherent, and `M` is m-fpd 
 pseudocoherent of projective dimension at most `m`. SchemeAndStackFoundations §0.5 owns the
 infinite case, `PseudoCoherence.IsPseudoCoherentModule R (ModuleCat.of R M)`, the Lean form of its
 `Module.IsPseudoCoherent`. Extend that API by the coordinate-resolution presentation
-`Huber.IsPseudoCoherentOver R M m` at finite degrees, and characterize its infinite case by
-`Huber.IsPseudoCoherentOver.top_iff_isPseudoCoherentModule`: choosing finite bases in the supplied complex
-gives the augmented coordinate resolution, using the isomorphism `H₀ ≅ M` for the augmentation;
-conversely, the exact augmented coordinate sequence gives that complex and its homology
-isomorphism. The comparison also transports along `ModuleCat` isomorphisms and linear
+`Huber.IsPseudoCoherentOver R M m` at finite degrees. Its body is that of Tau Ceti's
+`TauCeti.Huber.IsPseudoCoherentOver`, of which the supplied predicate is by definition the infinite
+case on the bundled module, so `Huber.IsPseudoCoherentOver.top_iff_isPseudoCoherentModule`, which
+identifies the two at `m = ∞`, holds by unfolding. The comparison also transports along
+`ModuleCat` isomorphisms and linear
 equivalences. Define `Module.IsFPD R M m`; prove `zero_iff` and `one_iff` (the identifications with `Module.Finite` and
 `Module.FinitePresentation`), `of_projective` (a finitely generated projective module is
 pseudocoherent and 0-fpd), `Module.IsFPD.isPseudoCoherent` (with conclusion in the supplied
-bundled predicate), `mono` (m-pseudocoherent implies
+predicate, on `M` itself), `mono` (m-pseudocoherent implies
 m'-pseudocoherent for `m' ≤ m`), `top_iff` (pseudocoherent iff m-pseudocoherent for every finite
 `m`; [Stacks] Lemma 15.66.5, Tag 064U), `tensorProduct` (if `M` is flat and `M`, `N` are
 m-pseudocoherent then `M ⊗_R N` is m-pseudocoherent, and with `M` flat an m-fpd `M` and an n-fpd `N`
@@ -9763,10 +9811,11 @@ so by label and states in one clause what remains its own.
 
 ## Exact supplier contracts
 
-`Suggested.lean` imports Mathlib, the Tau Ceti modules whose declarations it uses,
-`TauCetiRoadmap.AdicSpacesPartII.Suggested` for the R0 chart and morphism
-interfaces, and `TauCetiRoadmap.SchemeAndStackFoundations.Suggested`
-for the shared algebraic pseudocoherence predicate. All statements here use generic Huber-pair,
+`Suggested.lean` imports only Mathlib and Tau Ceti modules. It restates AdicSpacesPartII R0's
+`AdicSpace.Affinoid`, `Chart`, `HomChart`, `Etale` and `Smooth` with Part II's bodies (the last two
+as `HuberEtale` and `HuberSmooth`, with Tau Ceti's `AdicSpace.LocallyOfFinitePresentation`), and
+uses Tau Ceti's forms of the other R0 predicates it needs and of SchemeAndStackFoundations §0.5's
+pseudocoherence predicate. All statements here use generic Huber-pair,
 sheafy or strongly sheafy Tate-ring hypotheses. Perfectoid and sousperfectoid specializations
 are owned by PerfectoidSpaces P3.17a–P3.17b and P5.13.1.
 
