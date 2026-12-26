@@ -366,9 +366,9 @@ Composition composes the maps of the augmented simplex category and the slices
   Lemma 4 and Definition 5, pp. 10–11). Under the equivalence it is the labelled bordism whose
   underlying relation is the bordism with that singular map and whose cross labels are
   identities;
-- **normality at one level.** A labelled open 1-truss admits a nontrivial labelled coarsening
-  (§3.1) iff some singular height has both legs identities. The condition that both legs be
-  isomorphisms gives a different class: in the walking isomorphism, the cospan `0 → 1 ← 0` with
+- **normality at one level.** A labelled open 1-truss admits a labelled coarsening
+  that is not an isomorphism (§3.1) iff some singular height has both legs identities. The
+  condition that both legs be isomorphisms gives a different class: in the walking isomorphism, the cospan `0 → 1 ← 0` with
   the isomorphism on both legs has no identity leg, so it is normal for strict labels, although
   removing its singular height is possible up to isomorphism.
 
@@ -410,8 +410,9 @@ Prove:
   closed is the retained set of no coarsening, since the quotient would relate a singular
   element to a regular one;
 - coarsenings form a preorder under factorization, `q ≤ q'` iff `q'` factors through `q`, the
-  factorization being unique and a coarsening; this preorder is anti-isomorphic to inclusion of
-  retained sets, and the identity is the coarsening retaining everything;
+  factorization being unique and a coarsening; the induced partial order on isomorphism classes
+  is anti-isomorphic to inclusion of retained sets, and the identity is the coarsening retaining
+  everything;
 - **labelled coarsenings.** A coarsening `q_S` admits a labelling `L'` with `L = q_S ⋙ L'` iff
   every singular element `a ∉ S` has identity labels `L(r ⟶ a) = 𝟙` on the face arrows from its
   fibre neighbours `r`; then `L'` is unique;
@@ -419,8 +420,9 @@ Prove:
   fibre leg, and `N` its closure. Then `q_N` is a labelled coarsening, terminal among labelled
   coarsenings: for every labelled coarsening `r : T → D` there is a unique labelled coarsening
   `h : D → N_T` with `r ≫ h = q_N` (`exists_terminal_labelledCoarsening`). The bundle `N_T` is
-  *normal*: its only labelled coarsening is the identity; normalizing it again gives it back up to
-  the unique isomorphism. For stratified trusses compare Dorn–Douglas, Definition 5.3, p. 192, and
+  *normal*: every labelled coarsening of it is an isomorphism, so its only coarsening up to
+  the unique isomorphism under its source is the identity; normalizing it again gives it back up
+  to the unique isomorphism. For stratified trusses compare Dorn–Douglas, Definition 5.3, p. 192, and
   Proposition 5.69, p. 213; for zigzags up to isomorphism, Heidemann–Reutter–Vicary,
   Proposition 15, p. 15;
 - **base change.** For a monotone `G : B' → B`, the pullback of a coarsening is a coarsening with
@@ -434,6 +436,9 @@ Prove:
 
 **Checks.**
 
+- *Renaming.* Over a point, the regular singleton labelled `c` is normal: the map from carrier
+  `{0}` to carrier `{1}`, sending `0` to `1` with the same label, is a labelled coarsening and an
+  isomorphism, although it is not the identity. Its retained set and that of the identity are empty.
 - *Forced level.* Over the chain `0 < 1`, take fibre `𝕋(3, 1)` labelled `c → d ← c` by a
   non-identity `u` on both legs over `0`, and `𝕋(3, 1)` labelled `d = d = d` by identities over `1`,
   with the singular transition. The point over `1` has identity legs but is retained in the normal
@@ -457,7 +462,8 @@ map. A labelled coarsening of a `C`-labelled `n`-truss satisfies `L = q_n ⋙ L'
 
 Prove that every `C`-labelled `n`-truss `T` has a labelled coarsening `q : T ⟶ N` such that for
 every labelled coarsening `r : T ⟶ D` there is a unique labelled coarsening `h : D ⟶ N` with
-`r ≫ h = q`; `N` is normal and unique up to unique isomorphism under `T` (compare Dorn,
+`r ≫ h = q`; `N` is normal, meaning every labelled coarsening of it is an isomorphism of
+labelled towers, and is unique up to unique isomorphism under `T` (compare Dorn,
 Theorem S.3.4.1, p. 62, for labelled singular cubes; Dorn–Douglas, Proposition 5.69, p. 213, for
 stratified trusses; Heidemann–Reutter–Vicary, Proposition 15, p. 15, up to isomorphism). Route:
 normalize the top bundle over the fixed base `T_(n−1)` by §3.1; by §2.2 the result is the
