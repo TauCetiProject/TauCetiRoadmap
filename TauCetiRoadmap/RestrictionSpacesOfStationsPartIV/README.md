@@ -333,7 +333,7 @@ Locators: OAI26lib RL/CRT.lean (Fork, Fork.clean, Fork.mul, Fork.powers, Fork.co
 
 **Checks.**
 
-- *No element forks itself.* β(i) is clean and not a unit of F (by 1.5(c), ι(1) ≡ 0 mod β(i) would give β(i) | 1), so ι(β(i)) is not coprime to itself: β(i), β(i) do not fork, while β(i), 1 do, with f(β(i), 1) = 1 as a valid focus.
+- *No branch element forks itself.* β(i) is clean and not a unit of F (by 1.5(c), ι(1) ≡ 0 mod β(i) would give β(i) | 1), so ι(β(i)) is not coprime to itself: β(i), β(i) do not fork, while β(i), 1 do, with f(β(i), 1) = 1 as a valid focus.
 
 ### 2.8 Relaxed lattices
 
