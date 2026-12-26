@@ -1,0 +1,87 @@
+[[section]]
+key = "KTheoryFiniteLocalFields.3.0a"
+from_fp = "a899f1552f82"
+to_fp = "212993f2273b"
+fp_rule = 1
+kind = "strengthened"
+note = "the norm-residue comparison moves to the new §3.0b (proved in NormResidueIsomorphism), but §3.0a now also requires the coniveau spectral sequence and Gersten resolution of the cycle complexes, the étale cycle class map with its compatibilities, and homotopy invariance of étale cohomology"
+
+[[section]]
+key = "SchemeKTheoryOperations.6.9"
+from_fp = "f6e9da322ac1"
+to_fp = "837b5cd42bda"
+fp_rule = 1
+kind = "strengthened"
+note = "the product must now also be identified with Waldhausen's tensor pairing of vector bundles (Riou Proposition 3.2.1) on the way to Soulé's; the base is restricted to finite Krull dimension"
+
+[[roadmap]]
+roadmap = "ArithmeticKTheory"
+kind = "editorial"
+fp_rule = 1
+sections = 63
+digest = "9fa665d2705de6bc475114a9bb91aa6a14e129622002479f7400fe5aed4078d8"
+note = "the norm-residue theorem is cited from NormResidueIsomorphism §§7.3–7.4 and KTheoryFiniteLocalFields §3.0b instead of KTheoryFiniteLocalFields §3.0a"
+
+[[roadmap]]
+roadmap = "EllipticKTheory"
+kind = "editorial"
+fp_rule = 1
+sections = 21
+digest = "b3cd16994e8a5cba12873256d60cf6a415bb8d600252b07788c1cb016bf5f022"
+note = "citations of KTheoryFiniteLocalFields §3.0a's norm-residue comparison also name §3.0b, where it now lives; the weight-one and field-limit comparisons requested as gap:field-motivic-comparisons are cited from KTheoryFiniteLocalFields §§3.0, 3.0a, 5.17 and 6.10"
+
+[[roadmap]]
+roadmap = "K2SymbolsBrauerPartII"
+kind = "editorial"
+fp_rule = 1
+sections = 33
+digest = "59c5cac25f1dd4075de2bb85efcbbaeb02c07d0866187afbe903e3802dfd466e"
+note = "the Merkurjev–Suslin theorem is cited from SeveriBrauerVarietiesAndMerkurjevSuslin; §2.4 keeps its statement and transports Tau Ceti's brauerGroupEquivBr_brauerClass instead of a hand cocycle computation; §§2.1–2.3 and 3.1–3.4 name the pinned Tau Ceti declarations realizing them, so Suggested.lean no longer restates them"
+
+[[roadmap]]
+roadmap = "K3BlochGroups"
+kind = "editorial"
+fp_rule = 1
+sections = 8
+digest = "2345e51c74084027706fe2c3d3b970275048680733bf2cf1c203fd48500c7847"
+note = "the norm-residue comparison is cited from KTheoryFiniteLocalFields §3.0b and NormResidueIsomorphism; GeneralAlgebraicKTheory §13.8c added to Needs where already used"
+
+[[roadmap]]
+roadmap = "KTheoryFiniteLocalFields"
+kind = "editorial"
+fp_rule = 1
+sections = 102
+digest = "a7700d777365bd9a18fd6266851a1d0abfc73ba35dc46c949a5cfca7b436b6ee"
+note = "consumers of the norm-residue comparison cite the new §3.0b, NormResidueIsomorphism and SeveriBrauerVarietiesAndMerkurjevSuslin instead of §3.0a; the opening names the new suppliers; §3.2's Needs line lists §3.0 as a separate item"
+
+[[roadmap]]
+roadmap = "LogicAndDefinabilityInNumberTheoryPartII"
+kind = "editorial"
+fp_rule = 1
+sections = 19
+digest = "e2e709869d8913e29c6ebb59973c6891da187292dc815e4a0b53229b158ac43d"
+note = "the norm-residue theorem and the reduced norm criterion are cited from NormResidueIsomorphism §7.3 and SeveriBrauerVarietiesAndMerkurjevSuslin §§1.5, 3.4; the inputs requested as gap:snc-bertini-over-base, gap:finite-field-divisor-adapted-fibration and gap:embedded-resolution-dimension-two are cited from LefschetzPencilsAndVanishingCycles §§3.10–3.11 and AdicCoefficientsAndComparisonsPartII §0.13, whose nowhere-dense hypothesis holds for the proper closed subschemes 1.4 applies it to"
+
+[[roadmap]]
+roadmap = "QuadraticFormInvariantsPartII"
+kind = "editorial"
+fp_rule = 1
+sections = 65
+digest = "571c550e9a3da2ee0cda3cf6afe004c52abadb3e994b73bab02ed84d0ef35b0a"
+note = "the norm-residue theorem is cited from NormResidueIsomorphism §§0.5, 7.3–7.5; §3.4's route spells out the sheaf form of the field isomorphisms (Morel, Appendix A); §3.5 names exists_milnorK_addEquiv_quotient_fundamentalIdeal_pow, the Lean form on Tau Ceti's Milnor K-theory of the isomorphism sₙ it already required"
+
+[[roadmap]]
+roadmap = "LefschetzPencilsAndVanishingCycles"
+kind = "editorial"
+fp_rule = 1
+sections = 8
+digest = "a3c47473af502ca09699d451dde7404008800f9b72299122869448824c5cbe76"
+note = "the new §3.11 (Kerz–Saito's Bertini theorem over the base) joins Layer LPV.3, whose dependency paragraph names its suppliers; the existing sections of the layer are unchanged"
+
+[[roadmap]]
+roadmap = "MotivicEtaleKTheory"
+kind = "editorial"
+fp_rule = 1
+sections = 5
+digest = "6a8f1cb0dd76f77747bd13392d64243c37b6850835600a9f75b4df3505e0bdd7"
+note = "the Whitney extension and flat-ideal sum that §3.2 requested from DifferentialGeometry as gap:smooth-whitney-extension and gap:flat-ideal-regular-situation are stated as the new §§3.5–3.6; §3.2 requires the same, and Layer 3's dependencies name them"

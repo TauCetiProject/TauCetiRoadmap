@@ -62,8 +62,9 @@ two real Hilbert symbols.
 Within Tau Ceti, GeneralAlgebraicKTheory provides K-theory of exact
 categories with localization and transfer, and KTheoryLowDegrees and
 K2SymbolsBrauer provide the classical descriptions of K₀, K₁ and K₂.
-KTheoryFiniteLocalFields provides the norm-residue theorem and motivic
-complexes over fields; CyclotomicClassGroupsAndStickelberger provides
+NormResidueIsomorphism provides the norm-residue theorem, and
+KTheoryFiniteLocalFields the motivic complexes over fields with the
+theorem in their terms; CyclotomicClassGroupsAndStickelberger provides
 Kummer's congruences and regularity criterion. Downstream, K3BlochGroups
 uses the results on K₃, and EllipticKTheory the finiteness criterion for
 curves. The next section describes the nine layers.
@@ -1445,10 +1446,11 @@ finite-field Bott operations and compatible modulus reduction.
 
 ### 5.2 The e-invariant and the first descent edge
 
-Consume KTheoryFiniteLocalFields §3.0a, `motivicCycles` and `motivicToK`:
-the field Milnor diagonal, norm-residue comparison for invertible coefficients,
-and convergent motivic-to-K tower use the shared cycle complexes and
-transfer, coefficient and Bott conventions. Translate the supplier's
+Consume KTheoryFiniteLocalFields §3.0a, `motivicCycles` and `motivicToK`,
+and its §3.0b: the field Milnor diagonal, the norm-residue comparison for
+invertible coefficients, which NormResidueIsomorphism §§7.3–7.4 proves and
+§3.0b states on the shared complexes, and the convergent motivic-to-K
+tower use the shared cycle complexes and transfer, coefficient and Bott conventions. Translate the supplier's
 uniformizer-last Milnor residue ∂_n to our right-linear boundary by
 β_n=(−1)^(n−1)∂_n; at degree two these are inverses. In particular for every field k,
 prime ℓ invertible in k, r≥1 and a≥0, its cup-product symbol identifies
@@ -1546,7 +1548,8 @@ Proposition 2.9 and proof, pp. 12–13.)
 
 *Needs:* §4.1’s twists, the generic coefficient/localization and homotopy
 suppliers, ArithmeticGaloisDuality’s finite and continuous cohomology,
-KTheoryFiniteLocalFields §3.0a's norm-residue and motivic-to-K interfaces,
+KTheoryFiniteLocalFields §§3.0a, 3.0b's motivic-to-K and norm-residue
+interfaces, NormResidueIsomorphism §§7.3–7.4,
 and the Suslin and arithmetic-base descent comparisons specified here.
 
 For i≥1 and a field of characteristic zero, define eInvariant on
@@ -4626,7 +4629,9 @@ general smooth triangulation comparison belongs to GeometricTopology,
 This roadmap consumes EtaleCohomologyFoundations §§F.0.3/F.4 for twists and owns
 the Suslin and arithmetic-base motivic/étale descent comparisons in §5.2, and the algebraic-to-real
 comparison in §5.4. KTheoryFiniteLocalFields §3.0a owns the shared motivic
-complexes, norm-residue theorem and motivic-to-K tower;
+complexes and motivic-to-K tower, NormResidueIsomorphism §§7.3–7.4 the
+norm-residue theorem, and KTheoryFiniteLocalFields §3.0b its form on those
+complexes;
 GeneralizedCohomology G5.4 owns ko, ku, KO, KU and their Bott classes.
 ArithmeticGaloisDuality owns Kummer, Brauer and Poitou–Tate calculations;
 KTheoryFiniteLocalFields owns local K-groups and completion. The full
@@ -4694,8 +4699,9 @@ The low-degree computations K₀(ℤ), K₁(ℤ), K₂(ℤ) and K₂(ℚ) are
 supplied by KTheoryLowDegrees §§5.1/11.1 and K2SymbolsBrauer §§12.10–12.11;
 §8.2 uses them as examples of the higher localization statements. The
 Steinitz formula is KTheoryLowDegrees §5.5; §1.3 adds its arithmetic
-S-enlargement compatibility. General motivic cycles and norm residue are
-KTheoryFiniteLocalFields §3.0a; §5.2 extends descent to mixed-characteristic
+S-enlargement compatibility. General motivic cycles are
+KTheoryFiniteLocalFields §3.0a, and the norm-residue theorem is
+NormResidueIsomorphism §§7.3–7.4 in the form of KTheoryFiniteLocalFields §3.0b; §5.2 extends descent to mixed-characteristic
 S-integer bases. The real Bott spectra are GeneralizedCohomology G5.4;
 §5.4 owns the comparison from algebraic K-theory.
 
@@ -5020,7 +5026,8 @@ GeneralAlgebraicKTheory §13.8c and supply the Bott classes and finite-field tra
 §§3.1–3.5 supply Moore's K₂ theorem; §§6.2–6.9 and 7.3 supply higher local
 groups, cohomological quotients and completion compatibilities. Section 3.0a
 supplies `motivicCycles` and `motivicToK` on their shared cycle and Milnor
-carriers with coefficient, residue, transfer and Bott normalizations. Section 0.5
+carriers with coefficient, residue, transfer and Bott normalizations, and
+§3.0b the norm-residue comparison on those carriers. Section 0.5
 supplies stable finite-cover transfers, including identity, composition and
 pullback laws. Section 6.5a supplies `periodicEtaleK`, `etaleKComparison`,
 `etaleDescentFiltration` and `quillenLichtenbaumField`, with coefficient,
@@ -5030,6 +5037,15 @@ The supplier's determinant, semilocal K₁, Matsumoto and finite-field K₂
 inputs come from AlgebraicKTheory A2/A4/A5; these are inherited prerequisites
 of its local comparisons. Its §2.2 uses the uniformizer-last boundary
 ∂_n=(−1)^(n−1)B_n, whereas §2.1 above retains the raw right-linear B_n.
+
+### From TauCetiRoadmap.NormResidueIsomorphism
+
+Section 7.3 supplies the norm-residue isomorphism `Kₙᴹ(F)/m ≃ Hⁿ(F,μ_m^⊗n)` for
+every field F, every m invertible in F and every n, and §7.4 the comparison
+`ℤ/m(i) ≃ τ≤i Rε_*μ_m^⊗i` on smooth schemes over a perfect field containing 1/m,
+with the isomorphism on cohomology in degrees p ≤ i over every field containing 1/m.
+Section 5.2 uses them in the form of KTheoryFiniteLocalFields §3.0b; they are
+not planned again here.
 
 ### From TauCetiRoadmap.ClassFieldTheory
 

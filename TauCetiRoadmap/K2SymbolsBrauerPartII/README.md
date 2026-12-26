@@ -12,13 +12,13 @@ Over a number field F containing the m-th roots of unity, these local symbols gi
 
 Following Tate, for every field F and prime ℓ≠char F the roadmap constructs an ℓ-adic symbol from K₂(F) to continuous H²(F,Z_ℓ(2)). For a global field it proves that K₂(F) is torsion with no nonzero divisible subgroup, so that this symbol identifies the ℓ-primary part of K₂(F) with the ℓ-primary torsion of H²(F,Z_ℓ(2)). When also μ_ℓ⊂F, Tate's exact sequence for a ring O of S-integers, under stated conditions on S, embeds μ_ℓ⊗Pic(O) into K₂(O)/ℓ as the kernel of restriction to F. Finally, over any field, the finite étale Chern class `c_{2,2}` of x, sent to Quillen K₂ by {a,b}↦[a]·[b] and reduced modulo m, is `−h(x mod m)`.
 
-The roadmap follows [K2SymbolsBrauer](../K2SymbolsBrauer/README.md), which supplies the presentation of K₂ of a field by symbols, tame symbols and the comparison of classical with Quillen K₂. Its prime-degree symbol algebras over local function fields are extended here to every field and invertible degree. [KTheoryFiniteLocalFields](../KTheoryFiniteLocalFields/README.md) supplies h with its norm-residue comparison on every field, the local norm-residue map and finite-coefficient K-theory. [ClassicalArithmeticCompletion](../ClassicalArithmeticCompletion/README.md) supplies the scalar symbol H_m, its reciprocity law and its invariant comparison, all transported here to K₂. RefinedTraceMethods and EllipticKTheory can build on these results.
+The roadmap follows [K2SymbolsBrauer](../K2SymbolsBrauer/README.md), which supplies the presentation of K₂ of a field by symbols, tame symbols and the comparison of classical with Quillen K₂. Its prime-degree symbol algebras over local function fields are extended here to every field and invertible degree. [KTheoryFiniteLocalFields](../KTheoryFiniteLocalFields/README.md) supplies h on every field, the local norm-residue map and finite-coefficient K-theory, and SeveriBrauerVarietiesAndMerkurjevSuslin proves that h is an isomorphism, the Merkurjev–Suslin theorem. [ClassicalArithmeticCompletion](../ClassicalArithmeticCompletion/README.md) supplies the scalar symbol H_m, its reciprocity law and its invariant comparison, all transported here to K₂. RefinedTraceMethods and EllipticKTheory can build on these results.
 
 Layer 1 sets up β_ζ and residues at discrete valuations; Layers 2 to 5 follow the order above.
 
 ## How to read the build
 
-Layer 1 compares coefficient models and fixes every root and residue transport. Layer 2 realizes the resulting Brauer symbol by a finite free algebra, retaining its degree when the radical polynomial factors. Layer 3 transports the supplied local K₂ maps and scalar invariant comparison to the Brauer and conic dictionaries. Layer 4 assembles those maps at every place and proves the K₂ form of reciprocity. Layer 5 first constructs the adic Tate symbol, its torsion and Picard theorems, and number-field coefficient reduction; it then identifies the same maps in the local, global and S-integer comparisons and in finite étale Chern theory. The README is the specification of all five layers. `Suggested.lean` states the presented symbol algebra with its central-simplicity, splitting and matrix-corner headlines of Layer 2, and the conic definition with the field-generic conic/Hilbert equality and total real criterion of Layer 3; its module docstring identifies the unavailable carriers for the other headlines.
+Layer 1 compares coefficient models and fixes every root and residue transport. Layer 2 realizes the resulting Brauer symbol by a finite free algebra, retaining its degree when the radical polynomial factors. Layer 3 transports the supplied local K₂ maps and scalar invariant comparison to the Brauer and conic dictionaries. Layer 4 assembles those maps at every place and proves the K₂ form of reciprocity. Layer 5 first constructs the adic Tate symbol, its torsion and Picard theorems, and number-field coefficient reduction; it then identifies the same maps in the local, global and S-integer comparisons and in finite étale Chern theory. The README is the specification of all five layers. The pinned Tau Ceti proves the central-simplicity, splitting and matrix-corner headlines of Layer 2 and the conic definition with the field-generic conic/Hilbert equality and total real criterion of Layer 3, whose declarations §§2.1–2.3 and 3.3–3.4 name, so `Suggested.lean` restates none of them and declares nothing; its module docstring says what the other headlines lack at the pins.
 
 ## Conventions
 
@@ -135,6 +135,8 @@ Uniqueness uses symbol generation, not a general-field norm residue isomorphism.
 
 *Needs:* §§1.1–1.3; SchemeAndStackFoundations §2.11; QuadraticFormInvariants §7B; K2SymbolsBrauer §§5.1–5.2, 7.1–7.3 for uniqueness.
 
+*In Tau Ceti:* `TauCeti.ClassFieldTheory.brauerSymbol`, `TauCeti.ClassFieldTheory.brauerSymbol_symbol`, `TauCeti.ClassFieldTheory.brauerSymbolMod`, `TauCeti.ClassFieldTheory.nsmul_brauerSymbolMod_eq_zero`, `TauCeti.ClassFieldTheory.eq_brauerSymbolMod`, `TauCeti.ClassFieldTheory.brauerSymbolClass`, `TauCeti.ClassFieldTheory.brauerGroupEquivBr_brauerSymbolClass`, on the symbol group `TauCeti.SymbolGroup` (the Matsumoto presentation of K₂ of a field).
+
 **Checks.**
 
 - β_ζ{a,1-a}=0 whenever a,1-a∈Fˣ, and β_ζ{a,c^m}=0. Both follow through the actual Kummer map; they are not additional relations imposed on Br(F).
@@ -232,7 +234,7 @@ Its API includes:
 - Every pair satisfying these relations in a unital F-algebra induces a unique F-algebra homomorphism from A with the specified generator images.
 - Scalar extension along every field embedding carries the named basis to the corresponding basis and satisfies the identity and composition laws below.
 
-The acceptance file states this algebra as `SymbolAlgebra`, the quotient of the free F-algebra on X and Y by the ring congruence generated by the three relations `SymbolRel` (X^m=a, Y^m=b, YX=ζXY). The universal mapping property below identifies that presented algebra with the finite free model, and the m² monomial basis is the first API item; the theorems of §§2.2–2.3 are stated on the presented algebra.
+The pinned Tau Ceti realizes this algebra as `TauCeti.SymbolAlgebra`, the quotient of the free F-algebra on X and Y by the ring congruence generated by the three relations X^m=a, Y^m=b and YX=ζXY. The universal mapping property below identifies that presented algebra with the finite free model, and the m² monomial basis is the first API item; the pinned theorems realizing §§2.2–2.3 are stated on the presented algebra.
 
 Prove the universal mapping property: for any unital F-algebra B and x,y∈B with x^m=a·1, y^m=b·1 and yx=ζxy, there is a unique F-algebra homomorphism A_ζ(a,b)→B carrying X to x and Y to y. Normal ordering defines it on `e_{i,j}` by x^iy^j; the relation and carries verify multiplicativity. Conversely, the basis proves uniqueness. Since a,b are units, X and Y are units as consequences of their power relations; they need not be supplied as unrelated invertibility witnesses.
 
@@ -241,6 +243,8 @@ Construct the scalar-extension equivalence for every field embedding f:F→E: sc
 The presentation with m=1 is used only through its evident convention A₁(a,b)=F when a degree-one corner occurs. The finite free construction above starts at m=2, so it never uses an index 1 in `Fin 1`. The zero coefficient m=0 is outside every assertion.
 
 *Needs:* Mathlib free modules, bases, tensor-product algebras and finite-dimensional linear algebra; the primitive-root power and order identities; K2SymbolsBrauer §10.32a for agreement on its common domain.
+
+*In Tau Ceti:* `TauCeti.SymbolAlgebra`, `TauCeti.SymbolAlgebra.x_pow`, `TauCeti.SymbolAlgebra.y_pow`, `TauCeti.SymbolAlgebra.y_mul_x`, `TauCeti.SymbolAlgebra.isUnit_x`, `TauCeti.SymbolAlgebra.isUnit_y`, `TauCeti.SymbolAlgebra.lift`, `TauCeti.SymbolAlgebra.algHom_ext`, `TauCeti.SymbolAlgebra.basis`, `TauCeti.SymbolAlgebra.finrank_eq`, `TauCeti.SymbolAlgebra.baseChangeAlgEquiv`, `TauCeti.SymbolAlgebra.baseChangeAlgEquiv_one_tmul_basis`, `TauCeti.SymbolAlgebra.baseChangeAlgEquiv_refl`, `TauCeti.SymbolAlgebra.baseChangeAlgEquiv_trans`.
 
 **Checks.**
 
@@ -268,11 +272,13 @@ The splitting equivalence has the following API:
 - It sends the named generators to the displayed diagonal and shift operators.
 - It sends the monomial basis to the corresponding products of these operators, so its inverse is determined on matrix units.
 - It is compatible with further scalar extension carrying α to its specified image; the identity extension gives the same representation.
-- The central simplicity and degree statement on the presented algebra is `symbolAlgebra_isCentralSimple`; the splitting equivalence for every field extension L of F containing a root α of a is `symbolAlgebra_split`. Both carry the hypotheses m≥2 invertible in F, ζ primitive of order m and a,b units.
+- The central simplicity and degree statement on the presented algebra, and the splitting equivalence for every field extension L of F containing a root α of a, carry the hypotheses m≥2 invertible in F, ζ primitive of order m and a,b units.
 
 The full-degree eigenvalue condition matters. In Mat₂(D), with D a nonsplit quaternion algebra over a field containing μ₄, diag(1,-1) is noncentral and has fourth power 1, but the ambient degree-four algebra is still nonsplit. Its minimal polynomial has degree 2. In the actual splitting representation above the m distinct eigenvalues are proved, so the analogous interpolation step is justified.
 
 *Needs:* §2.1; Mathlib finite separable extensions, matrix units, center and ideal descent; QuadraticFormInvariants §7B for the Brauer export.
+
+*In Tau Ceti:* `TauCeti.SymbolAlgebra.isCentral`, `TauCeti.SymbolAlgebra.isSimpleRing`, `TauCeti.SymbolAlgebra.brauerClass`, `TauCeti.SymbolAlgebra.baseChangeAlgEquivMatrix`, `TauCeti.SymbolAlgebra.baseChangeAlgEquivMatrix_one_tmul_x`, `TauCeti.SymbolAlgebra.baseChangeAlgEquivMatrix_one_tmul_y`, `TauCeti.SymbolAlgebra.baseChangeAlgEquivMatrix_one_tmul_basis`, `TauCeti.SymbolAlgebra.baseChangeAlgEquivMatrix_symm_single`, `TauCeti.SymbolAlgebra.baseChangeAlgEquivMatrix_one_tmul_map`, `TauCeti.SymbolAlgebra.baseChangeAlgEquivMatrix_one_tmul_eq_algEquivMatrixOfPowEq`.
 
 **Checks.**
 
@@ -305,11 +311,13 @@ Give eAe its unital F-algebra structure with unit e and scalar map t↦te. Speci
 - The s conjugate idempotents are orthogonal and sum to 1; the specified powers of Y give the corresponding matrix units.
 - The matrix equivalence takes the matrix unit `Y^j e Y^(-k)` of A, for 0≤j,k<s, to the (j,k) matrix unit and identifies the selected diagonal corner with the degree-d symbol algebra. Writing X', Y' for the generators of `A_{ζ^s}(c,b)`, it sends X to the diagonal matrix with entries `ζ^(-j)X'` for 0≤j<s, and Y to the size-s forward shift with wrap factor Y', the s×s analogue of §2.2's representation.
 - The Brauer-class equality agrees with the generic Morita comparison.
-- The corner statement, with d the degree of the minimal polynomial of α over F, asserting d∣m, c=α^d∈F, c^s=a and the matrix equivalence with these generator images on the presented algebras, is `symbolAlgebra_matrix_corner`.
+- The corner statement takes d to be the degree of the minimal polynomial of α over F and asserts d∣m, c=α^d∈F, c^s=a and the matrix equivalence with these generator images on the presented algebras.
 
 No claim that a crossed product of a degree-d field has dimension m² is used. Changing α changes c and the chosen corner; the theorem asserts an equivalence with the corner associated to that specified α, while the original algebra and its Brauer class remain independent of this auxiliary choice.
 
 *Needs:* §§2.1–2.2; Mathlib Galois theory, separable polynomial factorization and the Chinese remainder theorem; QuadraticFormInvariants §7B for Morita comparison.
+
+*In Tau Ceti:* `TauCeti.symbolAlgebra_matrix_corner`, `TauCeti.SymbolAlgebra.algEquivMatrixOfPow`, `TauCeti.SymbolAlgebra.algEquivMatrixOfPow_x`, `TauCeti.SymbolAlgebra.algEquivMatrixOfPow_y`, `TauCeti.SymbolAlgebra.brauerClass_eq_of_pow`.
 
 **Checks.**
 
@@ -322,17 +330,9 @@ No claim that a crossed product of a degree-d field has dimension m² is used. C
 
 Prove the algebra/cup comparison: for every a,b∈Fˣ under §2.1's hypotheses, the supplied algebraic/cohomological Brauer comparison identifies [A_ζ(a,b)] with β_ζ{a,b}. The equality is under the fixed comparison map and in the fixed order; it is stronger than having the same order or the same splitting fields. At m=2, the quaternion comparison is the specialization through the existing quaternion theorem. (Weibel, III.6.9.2, p.241, and Remark 6.10.4, p.243; Milne, III.4, Steps 1–2, pp.111–112; QuadraticFormInvariants §7B.)
 
-In the full-degree case L=F(α), take σ(α)=ζα. If i(g)∈{0,…,m-1} records the action on α, the crossed-product cocycle is `d(g,h)=b^{floor((i(g)+i(h))/m)}`. Its algebra has generator Y implementing σ with Y^m=b, hence YX=ζXY. To compare this with the ordered cup, choose γ with γ^m=b and write `κ(b)(g)=ζ^{j(g)}`. For the 1-cochain `f(g)=γ^{i(g)}`, direct computation gives
+The pinned Tau Ceti proves this equality on symbols. For ζ primitive of order m and a,b∈Fˣ, `TauCeti.ClassFieldTheory.brauerGroupEquivBr_brauerClass` states that `TauCeti.ClassFieldTheory.brauerGroupEquivBr` sends the class of the cyclic algebra with x^m=a, y^m=b and yx=ζxy to `TauCeti.ClassFieldTheory.kummerBrauerClass`, the image under `TauCeti.ClassFieldTheory.h2MuToBr` of the cup of the Kummer classes of a and b, in this order, along `TauCeti.ClassFieldTheory.kummerCupPairing`. Its proof computes the crossed-product cocycle by an explicit coboundary and passes through the matrix corner of §2.3 over the radical extension F(α) of degree d, so reducible radical polynomials are included. Transport it to this roadmap's carriers. The universal properties of the two presentations identify A_ζ(a,b) with that algebra, X with x and Y with y. Section 1.3 identifies c_ζ with the pairing, and the symbol value of §1.4, which rests on §1.1's dictionary, identifies β_ζ{a,b} with that Kummer-cup class. Applied over a field extension, with §2.1's scalar extension and §1.5's field naturality, the equality compares local restrictions.
 
-```text
-δf(g,h) = d(g,h) ζ^(j(g)i(h)).
-```
-
-Thus [d]=-[c_ζ(κ(b)∪κ(a))]=[c_ζ(κ(a)∪κ(b))], using the pinned negative-flip cup theorem. This calculation fixes both the crossed-product cocycle and the direction of the Brauer equivalence. Merely observing that both constructions are bilinear symbols would leave a scalar ambiguity.
-
-For d<m, the action exponents have the form i(g)=s i_d(g), where σ_d(α)=ζ^sα generates the degree-d radical extension. Their carry cocycle is still b raised to the degree-d carry. The corner in §2.3 has this cocycle, and the same cochain calculation identifies its inflated class with c_ζ(κ(a)∪κ(b)). The matrix factor does not alter the Brauer class. Use `brauerCohomologyEquiv_crossedProductClass` to conclude in the existing algebraic Brauer group and its naturality to compare local restrictions. This covers reducible radical polynomials without inventing a degree-m field extension.
-
-*Needs:* §§1.1–1.4, 2.1–2.3; native crossed-product cocycles, `TauCeti.brauerCohomologyEquiv_crossedProductClass` and `TauCeti.ContCohomology.explicitCup11_eq_neg_flip`; QuadraticFormInvariants §7B.
+*Needs:* §§1.1–1.5, 2.1–2.3; Tau Ceti `TauCeti.ClassFieldTheory.brauerGroupEquivBr_brauerClass`; QuadraticFormInvariants §7B.
 
 **Checks.**
 
@@ -350,7 +350,7 @@ For a=1 the diagonal-and-shift construction gives an F-splitting even when b has
 
 ### Dependencies
 
-Layer 1 for root coordinates and β; Mathlib's finite free algebra, matrix and tensor-product tools; QuadraticFormInvariants §7B for existing central-simple/Brauer and crossed-product comparisons. The proof of the comparison uses the explicit negative-flip cup theorem. The cubic check also uses ClassFieldTheory's normalized unramified cyclic invariant. Neither a local reciprocity theorem nor the general-field norm residue isomorphism is a prerequisite of the algebra construction or the field-generic comparison.
+Layer 1 for root coordinates and β; Mathlib's finite free algebra, matrix and tensor-product tools; QuadraticFormInvariants §7B for existing central-simple/Brauer and crossed-product comparisons. The comparison of §2.4 transports Tau Ceti's `TauCeti.ClassFieldTheory.brauerGroupEquivBr_brauerClass`. The cubic check also uses ClassFieldTheory's normalized unramified cyclic invariant. Neither a local reciprocity theorem nor the general-field norm residue isomorphism is a prerequisite of the algebra construction or the field-generic comparison.
 
 ## Layer 3: local norm-residue and Hilbert symbols
 
@@ -370,6 +370,8 @@ Complete discrete valuation and finite residue field are the local hypotheses. M
 The tame symbol is not the definition. When m is prime to the residue characteristic, the supplier's tame formula computes H_m from the residue of the two units and valuations. At m=2 its inversion under a change of tame convention is invisible. At odd coefficients, the inverse tame convention and the Artin order must both be retained. The dyadic example below shows why a construction that only factors through the base tame symbol is too weak.
 
 *Needs:* KTheoryFiniteLocalFields §§3.1–3.2; K2SymbolsBrauer §§5.1–5.2, 7.1–7.3; ClassicalArithmeticCompletion §§1.14, 1.25.
+
+*In Tau Ceti:* `TauCeti.SymbolGroup.normResidueHom`, `TauCeti.SymbolGroup.normResidueHom_symbol`, `TauCeti.SymbolGroup.rootsOfUnityPowOfDvd_normResidueHom`, `TauCeti.SymbolGroup.normResidueHom_surjective`, on the symbol group `TauCeti.SymbolGroup`, the first argument entering the arithmetic Artin map.
 
 **Checks.**
 
@@ -392,6 +394,8 @@ This supplies a cyclic summand of order m. The Moore kernel and its divisibility
 
 *Needs:* §3.1; KTheoryFiniteLocalFields §3.3; K2SymbolsBrauer §§7.1–7.3. No divisibility theorem about the kernel enters the section.
 
+*In Tau Ceti:* `TauCeti.SymbolGroup.exists_normResidueHom_comp_eq_id`, on the symbol group `TauCeti.SymbolGroup`.
+
 **Checks.**
 
 - For Q₂ the full root group is μ₂ and H₂(-1,-1)=-1. Thus -1↦{-1,-1} gives the displayed section.
@@ -401,7 +405,7 @@ This supplies a cyclic summand of order m. The Moore kernel and its divisibility
 
 ### 3.3 A total conic-solvability sign
 
-For every field F, in every characteristic, and r,s∈F, define `conicSymbol F r s`∈Zˣ to be 1 when there exist x,y∈F with rx²+sy²=1, and -1 otherwise. This is a total sign of solvability, with zero inputs permitted. The definition uses classical decidability of this proposition; it is not a decision algorithm for rational points. (Weibel, III.Example 6.2.2 and Example 6.2.5, pp.233–234, for the local conic criterion; zero inputs and the field-generic API are specified here.)
+For every field F, in every characteristic, and r,s∈F, define `TauCeti.conicSymbol F r s`∈Zˣ to be 1 when there exist x,y∈F with rx²+sy²=1, and -1 otherwise. This is a total sign of solvability, with zero inputs permitted. The definition uses classical decidability of this proposition; it is not a decision algorithm for rational points. (Weibel, III.Example 6.2.2 and Example 6.2.5, pp.233–234, for the local conic criterion; zero inputs and the field-generic API are specified here.)
 
 Its API includes:
 
@@ -410,7 +414,7 @@ Its API includes:
 - At (1,s) the sign is 1, with witness (1,0), for every s∈F.
 - At (r,1-r) the sign is 1, with witness (1,1), including zero coefficients.
 - Under (2:F)≠0 and r,s∈Fˣ, the norm criterion below identifies the value with the norm-equation sign.
-- Over R, `conicSymbol_real_eq_neg_one_iff` gives the total real criterion below.
+- Over R, `TauCeti.conicSymbol_real_eq_neg_one_iff` gives the total real criterion below.
 
 Prove the norm criterion: if (2:F)≠0 and r,s∈Fˣ, then
 
@@ -420,7 +424,7 @@ conicSymbol F r s = 1  ↔  ∃ x,y∈F, s=x²-r y².
 
 For the forward direction, a conic solution (u,v) with v≠0 gives x=1/v and y=u/v. If v=0, then ru²=1, so r is a square and the split norm form represents every s by difference of squares; 2 and a square root of r are nonzero, so all required denominators are invertible. Conversely, a norm solution (x,y) with x≠0 gives the conic solution (y/x,1/x). If x=0, then s=-ry² and y≠0; the resulting split binary form again represents 1. Stating both exceptional-coordinate cases avoids dividing by zero in either implication.
 
-Over R prove `conicSymbol_real_eq_neg_one_iff` for all r,s∈R:
+Over R prove `TauCeti.conicSymbol_real_eq_neg_one_iff` for all r,s∈R:
 
 ```text
 conicSymbol R r s = -1  ↔  r≤0 and s≤0.
@@ -429,6 +433,8 @@ conicSymbol R r s = -1  ↔  r≤0 and s≤0.
 If both coefficients are nonpositive, every left-hand side rx²+sy² is nonpositive. If one coefficient is positive, set the other variable to zero and use its inverse square root. On nonzero real inputs this is exactly the familiar strict-negative criterion. The total definition does not inherit bilinearity over an arbitrary field. The exact rational counterexample below tests why the local bilinearity hypothesis is necessary. The acceptance headlines of this layer are the field-generic conic/Hilbert equality and the total real criterion.
 
 *Needs:* Mathlib fields, units, classical existence and real square roots. The norm bridge uses only (2:F)≠0 and the two nonzero coefficients.
+
+*In Tau Ceti:* `TauCeti.conicSymbol`, `TauCeti.conicSymbol_eq_one_iff`, `TauCeti.conicSymbol_eq_neg_one_iff`, `TauCeti.conicSymbol_comm`, `TauCeti.conicSymbol_one_left`, `TauCeti.conicSymbol_one_sub`, `TauCeti.conicSymbol_eq_one_iff_exists_eq_sq_sub_mul_sq`, `TauCeti.conicSymbol_real_eq_neg_one_iff`, `TauCeti.conicSymbol_rat_neg_one_eq_neg_one`, `TauCeti.conicSymbol_rat_mul_ne_mul`.
 
 **Checks.**
 
@@ -442,7 +448,7 @@ If both coefficients are nonpositive, every left-hand side rx²+sy² is nonposit
 
 ### 3.4 Quadratic Hilbert homomorphisms on K₂
 
-Let F be a nonarchimedean local field with (2:F)≠0. Use N at m=2, transported by μ₂(F)≃Zˣ, as the Hilbert homomorphism on K₂ᶜˡ(F). KTheoryFiniteLocalFields §3.1 supplies its equality with the unit-input Hilbert pairing. First prove `conicSymbol_eq_hilbertSymbol` for every field F with (2:F)≠0 and all r,s∈Fˣ, using §3.3's norm criterion and `TauCeti.hilbertSymbol_eq_one_iff`. Its local specialization gives the conic formula here. Then prove the Hilbert symbol formula:
+Let F be a nonarchimedean local field with (2:F)≠0. Use N at m=2, transported by μ₂(F)≃Zˣ, as the Hilbert homomorphism on K₂ᶜˡ(F). KTheoryFiniteLocalFields §3.1 supplies its equality with the unit-input Hilbert pairing. First prove `TauCeti.conicSymbol_eq_hilbertSymbol` for every field F with (2:F)≠0 and all r,s∈Fˣ, using §3.3's norm criterion and `TauCeti.hilbertSymbol_eq_one_iff`. Its local specialization gives the conic formula here. Then prove the Hilbert symbol formula:
 
 ```text
 hilbertK2{r,s} = hilbertSymbol r s = conicSymbol F r s.
@@ -450,7 +456,7 @@ hilbertK2{r,s} = hilbertSymbol r s = conicSymbol F r s.
 
 The supplied map already has the symbol property; the conic witness (1,1) verifies its Steinberg value whenever r and 1-r are units. This step does not assert bilinearity for a generic field. (Weibel, III.Examples 6.2.1–6.2.2, pp.232–233, and 6.2.5, p.234; QuadraticFormInvariants §6C.)
 
-Use the supplied real sign homomorphism of K2SymbolsBrauer §12.5 over R, writing the real Hilbert homomorphism for that same map in this dictionary. The new comparison identifies its unit-symbol values with `conicSymbol`: the value is -1 exactly when both inputs are negative, and otherwise 1. This follows from §3.3's weak real criterion after restricting to units; it does not reconstruct the sign homomorphism of K2SymbolsBrauer §12.5. Complex symbol values are all 1. The real comparison is separate from the nonarchimedean instances. (Weibel, III.Example 6.2.1, p.232; K2SymbolsBrauer §12.5.)
+Use the supplied real sign homomorphism of K2SymbolsBrauer §12.5 over R, writing the real Hilbert homomorphism for that same map in this dictionary. The new comparison identifies its unit-symbol values with `TauCeti.conicSymbol`: the value is -1 exactly when both inputs are negative, and otherwise 1. This follows from §3.3's weak real criterion after restricting to units; it does not reconstruct the sign homomorphism of K2SymbolsBrauer §12.5. Complex symbol values are all 1. The real comparison is separate from the nonarchimedean instances. (Weibel, III.Example 6.2.1, p.232; K2SymbolsBrauer §12.5.)
 
 The Hilbert homomorphism API includes:
 
@@ -461,6 +467,8 @@ The Hilbert homomorphism API includes:
 Prove the quadratic norm-residue equality for the nonarchimedean map at m=2 under the canonical group equivalence μ₂(F)≃Zˣ sending -1 to -1. Use the existing arithmetic norm criterion or QFI §6E's cohomological theorem, together with the symbol formula. Prove uniqueness on local and real symbols for the local and real maps from their prescribed values on symbols. Since both groups have two sign values, agreement on the solvable norm cases and their complements fixes the value; at higher m, a norm-kernel argument alone would not determine a scalar.
 
 *Needs:* §§3.1, 3.3; native `TauCeti.hilbertSymbol_eq_one_iff`; QuadraticFormInvariants §§6C, 6E; K2SymbolsBrauer §12.5 for the real map and §§5.1–5.2 for uniqueness.
+
+*In Tau Ceti:* `TauCeti.conicSymbol_eq_hilbertSymbol` (the field-generic conic/Hilbert equality).
 
 **Checks.**
 
@@ -612,7 +620,7 @@ For all exponents the reduction square follows from the actual coefficient trian
 
 For every field F and prime ℓ≠char F, assuming injectivity of h_(F,ℓ), prove that the map of §5.0a induces K₂ᶜˡ(F){ℓ}/D≃H²_cont(F,Z_ℓ(2)){ℓ}, where D is the maximal divisible subgroup of K₂ᶜˡ(F){ℓ}. Prove also Tate's kernel and cokernel statements: the kernel on integral K₂ is its maximal ℓ-divisible subgroup and the cokernel has no ℓ-torsion. Chase the coefficient diagram of §5.0a using the compact-coefficient no-divisibility theorem; split divisible abelian groups to obtain the primary-torsion quotient. The quotient is canonical through h_F, while a complementary subgroup need not be. The all-field finite theorem supplies the injectivity hypothesis when this target is applied. (Tate, Theorem 3.5(a)–(b) and corollary, p.265.)
 
-*Needs:* §5.0a's entire coefficient diagram, including its left square; KTheoryFiniteLocalFields §3.0a for the applications; divisible abelian-group and primary-torsion theory.
+*Needs:* §5.0a's entire coefficient diagram, including its left square; KTheoryFiniteLocalFields §3.0a and SeveriBrauerVarietiesAndMerkurjevSuslin §3.2 for the applications; divisible abelian-group and primary-torsion theory.
 
 **Checks.**
 
@@ -626,7 +634,7 @@ For every global field F and prime ℓ≠char F, prove that K₂ᶜˡ(F) is tors
 
 Prove the completion, finite-extension norm and residue compatibilities on this same h_F using §5.0a; no identification of global K₂ with a tensor-product completion is asserted. The function-field statement excludes only ℓ=char F and retains every place.
 
-*Needs:* §§5.0a–5.0b; K2SymbolsBrauer §§10.32c, 11.2, 12.2–12.3; ArithmeticKTheory §§6.1, 6.3; KTheoryFiniteLocalFields §3.0a.
+*Needs:* §§5.0a–5.0b; K2SymbolsBrauer §§10.32c, 11.2, 12.2–12.3; ArithmeticKTheory §§6.1, 6.3; KTheoryFiniteLocalFields §3.0a; SeveriBrauerVarietiesAndMerkurjevSuslin §3.2.
 
 **Checks.**
 
@@ -708,7 +716,7 @@ The isomorphism is the supplier's h, not a choice of an abstract equivalence bet
 
 The prime-power passage uses the actual coefficient diagram, not an unjustified injection between successive K₂ quotients. The archimedean cases follow by applying the finite symbol isomorphism to the real decomposition and complex divisibility in K2SymbolsBrauer §§5.13–5.15. At R, the nonzero quadratic symbol remains in every even prime-power quotient in its appropriate coefficient realization; at odd ℓ the degree-two target is zero. At C all the finite degree-two targets vanish. This is compatible with treating these as local fields while keeping their topology and residue behavior distinct from a DVR.
 
-*Needs:* §§1.1, 1.6; KTheoryFiniteLocalFields §3.0a; §5.0a’s adic Tate symbol and coefficient diagram; K2SymbolsBrauer §§5.13–5.15 for the archimedean computations. Sections 1.4 and 3.5 enter only its root-dependent realizations.
+*Needs:* §§1.1, 1.6; KTheoryFiniteLocalFields §3.0a; SeveriBrauerVarietiesAndMerkurjevSuslin §3.2; §5.0a’s adic Tate symbol and coefficient diagram; K2SymbolsBrauer §§5.13–5.15 for the archimedean computations. Sections 1.4 and 3.5 enter only its root-dependent realizations.
 
 **Checks.**
 
@@ -719,13 +727,13 @@ The prime-power passage uses the actual coefficient diagram, not an unjustified 
 
 ### 5.2 Global Tate maps, completion and adic torsion
 
-For every global field F, prime ℓ≠char F and r≥1, prove the global Tate dictionary: the imported isomorphism `h_{F,ℓ^r}` agrees with §1.1 and its actual field restriction maps. In particular the square with K₂(F)→K₂(F_v) above and cohomological restriction below commutes for each completion. At every DVR place where ℓ is invertible in the residue field, its residue square is §1.6. The number-field statement includes ℓ=2 and real places. The finite isomorphism is KTheoryFiniteLocalFields §3.0a's all-field theorem; its arithmetic adic extension uses the constructions and theorems of §§5.0a–5.0c. (Tate, Theorem 5.1, pp.268–269; Theorem 5.4, p.270; Diagram 3.3, pp.263–264.)
+For every global field F, prime ℓ≠char F and r≥1, prove the global Tate dictionary: the imported isomorphism `h_{F,ℓ^r}` agrees with §1.1 and its actual field restriction maps. In particular the square with K₂(F)→K₂(F_v) above and cohomological restriction below commutes for each completion. At every DVR place where ℓ is invertible in the residue field, its residue square is §1.6. The number-field statement includes ℓ=2 and real places. The finite isomorphism is the Merkurjev–Suslin theorem of SeveriBrauerVarietiesAndMerkurjevSuslin §3.2, for the map of KTheoryFiniteLocalFields §3.0a; its arithmetic adic extension uses the constructions and theorems of §§5.0a–5.0c. (Tate, Theorem 5.1, pp.268–269; Theorem 5.4, p.270; Diagram 3.3, pp.263–264.)
 
-Prove the global adic dictionary for the map induced by the same adic symbol h_F:K₂ᶜˡ(F)→H²(F,Z_ℓ(2)). In the general coefficient-diagram formulation, assume the mod-ℓ map h_ℓ of §1.1 is injective; then its restriction to ℓ-primary torsion identifies the quotient by the maximal divisible subgroup with the torsion of H²(F,Z_ℓ(2)). Tate's Theorem 3.5(b) and its corollary, p.265, require that injectivity; for a global field it is Theorem 5.1, p.268 (also a consequence of the supplied all-field finite comparison). Section 5.0c proves more: K₂(F) is torsion with no nonzero divisible subgroup. Thus in this case the actual ℓ-primary part itself is identified with that cohomological torsion group. Both formulations use Tate's map and Diagram 3.3; the divisible quotient is not a new completion of K₂. (Tate, Theorem 3.5 and its corollary, p.265, and Theorem 5.4, p.270; KTheoryFiniteLocalFields §3.0a and §§5.0a–5.0c.)
+Prove the global adic dictionary for the map induced by the same adic symbol h_F:K₂ᶜˡ(F)→H²(F,Z_ℓ(2)). In the general coefficient-diagram formulation, assume the mod-ℓ map h_ℓ of §1.1 is injective; then its restriction to ℓ-primary torsion identifies the quotient by the maximal divisible subgroup with the torsion of H²(F,Z_ℓ(2)). Tate's Theorem 3.5(b) and its corollary, p.265, require that injectivity; for a number field it is SeveriBrauerVarietiesAndMerkurjevSuslin §1.6 (Tate, Theorem 5.1, p.268), and for every global field it is a consequence of SeveriBrauerVarietiesAndMerkurjevSuslin §3.2. Section 5.0c proves more: K₂(F) is torsion with no nonzero divisible subgroup. Thus in this case the actual ℓ-primary part itself is identified with that cohomological torsion group. Both formulations use Tate's map and Diagram 3.3; the divisible quotient is not a new completion of K₂. (Tate, Theorem 3.5 and its corollary, p.265, and Theorem 5.4, p.270; KTheoryFiniteLocalFields §3.0a and §§5.0a–5.0c.)
 
 Keep the coefficient triangles, restriction and finite-extension transfer maps in the transported statements. The cup dictionary and the supplier's projection formula identify them, so an arbitrary isomorphism with the same finite-coefficient source and target groups, which can be infinite for global fields, would not meet the target. The global construction has two arithmetic cases: in characteristic p only ℓ≠p occurs here, with no inference about characteristic-p differential or logarithmic symbols. Those belong to the characteristic-p symbol owners.
 
-*Needs:* §§1.1, 1.6; KTheoryFiniteLocalFields §3.0a; §§5.0a–5.0c; field completion restriction maps.
+*Needs:* §§1.1, 1.6; KTheoryFiniteLocalFields §3.0a; SeveriBrauerVarietiesAndMerkurjevSuslin §§1.6, 3.2; §§5.0a–5.0c; field completion restriction maps.
 
 **Checks.**
 
@@ -865,7 +873,7 @@ K2SymbolsBrauer, KTheoryFiniteLocalFields and ArithmeticKTheory are suppliers. T
 
 This roadmap follows K2SymbolsBrauer, Layers 0–13. The base roadmap builds symbols, residues, norms and the classical-to-Quillen comparison on AlgebraicKTheory §§5.1–5.2’s classical field presentation; §§10.32a–10.32b also construct prime-degree local and global function-field cyclic comparisons. Layer 2 extends §10.32a’s symbol presentation from prime-degree local function fields to every field and every invertible degree, including reducible radical polynomials, on the same generators wherever the domains overlap. The base global function-field pairing and reciprocity of §10.32b retain their owner. Part II owns the native field-cohomology bridge, the arbitrary-DVR Galois/localization residue comparison, the adic Tate symbol and its coefficient diagram, the conditional and global adic torsion theorems, and the global-field Picard sequence. It also owns primitive-root bases in finite twists, the tensor factorization of the root pairing, the Brauer-valued K₂ dictionary, the specified degree-m symbol algebra and its matrix corner, a total conic presentation, and comparisons with the supplied local, Tate and Chern maps.
 
-K2SymbolsBrauer supplies the presentation and normalization adapters on AlgebraicKTheory §§1.1–1.4, 2.1–2.3, 3.1 and 5.1–5.2’s shared classical carriers, together with transfers, tame symbols, localization and the classical-to-Quillen comparison. The transitive classical-carrier prerequisite keeps AlgebraicKTheory’s ownership. K2SymbolsBrauer §12.5 owns the real K₂ sign homomorphism, and §§8.1–8.3 fix the product sign used here. KTheoryFiniteLocalFields §3.0a owns the all-field norm-residue comparison, §§3.1–3.3 the local K₂ norm-residue map and full-root splitting, §7.3 the finite-place completion transports, §1.1 finite K-theory coefficients and exactness, and §1.8 the early finite étale Chern operations. This roadmap identifies these specified maps after the classical/Milnor transports; it does not construct a second local factorization, section or finite-coefficient theory.
+K2SymbolsBrauer supplies the presentation and normalization adapters on AlgebraicKTheory §§1.1–1.4, 2.1–2.3, 3.1 and 5.1–5.2’s shared classical carriers, together with transfers, tame symbols, localization and the classical-to-Quillen comparison. The transitive classical-carrier prerequisite keeps AlgebraicKTheory’s ownership. K2SymbolsBrauer §12.5 owns the real K₂ sign homomorphism, and §§8.1–8.3 fix the product sign used here. KTheoryFiniteLocalFields §3.0a owns the all-field norm-residue map on its Milnor carrier, §§3.1–3.3 the local K₂ norm-residue map and full-root splitting, §7.3 the finite-place completion transports, §1.1 finite K-theory coefficients and exactness, and §1.8 the early finite étale Chern operations. SeveriBrauerVarietiesAndMerkurjevSuslin §3.2 owns the bijectivity of that map in degree two, the Merkurjev–Suslin theorem; SeveriBrauerVarietiesAndMerkurjevSuslin §1.6 owns the injectivity of the degree-two map modulo a prime over a number field. This roadmap identifies these specified maps after the classical/Milnor transports; it does not construct a second local factorization, section or finite-coefficient theory.
 
 EtaleCohomologyFoundations §F.0.3 owns finite twists and §§F.4.1–F.4.2 their adic realization. SchemeAndStackFoundations §§2.11, 2.15 owns Kummer and the field étale/Galois comparison. ArithmeticKTheory §§5.2, 6.1 and 6.3 owns the number-field S-integer comparisons, their coefficient limits and localization maps, including the real dyadic degree-two row. Part II compares those specified maps with Tate's field symbol and finite reduction. Part II constructs the all-exponent coefficient reduction from these adic comparisons in §5.0e; §§5.0a–5.0d construct the field and global Tate results used by the dictionaries. ArithmeticKTheory §6.13 owns the number-field twisted Picard injection for odd primes; §5.0d constructs Tate's Picard injection for every global field, every ℓ and every admissible S, and §5.3 compares the two on their common domain.
 
@@ -889,7 +897,7 @@ The same Tau Ceti pin supplies the following arithmetic objects. In `NumberTheor
 
 The algebraic Brauer group of a field K is Mathlib's `BrauerGroup` (`Mathlib/Algebra/BrauerGroup/Defs.lean`), the finite-dimensional central simple K-algebras up to Brauer equivalence, with the commutative group law `TauCeti.BrauerGroup.instCommGroup` of `Algebra/BrauerGroup/Group.lean` (tensor product, identity the class of K, inverse the opposite algebra) on algebras in the universe of K; the classes of the symbol algebras and crossed products above live there. `TauCeti.brauerCohomologyEquiv` in `Algebra/CrossedProduct/Comparison.lean` sends an algebraic Brauer class to continuous H² with units coefficients; `brauerCohomologyEquiv_crossedProductClass` characterizes it by inflation of the actual crossed-product cocycle. `brauerCohomologyEquiv_quaternionClass` in `Algebra/CrossedProduct/CupProduct.lean` identifies the quaternion class with the ordered mod-two Kummer cup. `TauCeti.hilbertSymbol` is the generic unit-input norm-equation sign. Its symmetry, square rescaling and norm criterion, the local bimultiplicativity theorems, dyadic formulas, real formula, and `TauCeti.hilbertSymbol_eq_cohomological` are consumed through QuadraticFormInvariants. The only new conic object has arbitrary field elements as inputs, including zero.
 
-The acceptance file imports `TauCeti.NumberTheory.HilbertSymbol.Basic` for the field-generic conic/Hilbert comparison. The Kummer coefficient map `TauCeti.ClassFieldTheory.h2MuToBr` in `NumberTheory/ClassFieldTheory/Brauer/Torsion.lean` sends H²(F,μ_m) to Br(F), the cohomological Brauer group `TauCeti.ClassFieldTheory.Br F`, which is H²(G_F,(Fˢ)ˣ); its injectivity and m-torsion image hold when m is invertible in F. `TauCeti.ClassFieldTheory.brauerGroupEquivBr` in `NumberTheory/ClassFieldTheory/Brauer/CentralSimple/Basic.lean` identifies the algebraic Brauer group with this Br(F): it is the crossed-product comparison `TauCeti.brauerExplicitH2Equiv` followed by the change of Galois and coefficient model, so it agrees with `brauerCohomologyEquiv` after that change.
+The Kummer coefficient map `TauCeti.ClassFieldTheory.h2MuToBr` in `NumberTheory/ClassFieldTheory/Brauer/Torsion.lean` sends H²(F,μ_m) to Br(F), the cohomological Brauer group `TauCeti.ClassFieldTheory.Br F`, which is H²(G_F,(Fˢ)ˣ); its injectivity and m-torsion image hold when m is invertible in F. `TauCeti.ClassFieldTheory.brauerGroupEquivBr` in `NumberTheory/ClassFieldTheory/Brauer/CentralSimple/Basic.lean` identifies the algebraic Brauer group with this Br(F): it is the crossed-product comparison `TauCeti.brauerExplicitH2Equiv` followed by the change of Galois and coefficient model, so it agrees with `brauerCohomologyEquiv` after that change. `TauCeti.ClassFieldTheory.brauerGroupEquivBr_brauerClass` in `NumberTheory/ClassFieldTheory/Brauer/Kummer/SymbolAlgebra.lean` states that, for ζ∈F primitive of order n>0 and a,b∈Fˣ, `brauerGroupEquivBr` sends the class of the cyclic algebra with x^n=a, y^n=b and yx=ζxy to `TauCeti.ClassFieldTheory.kummerBrauerClass`, the image under `h2MuToBr` of the ordered cup of the Kummer classes of a and b along `kummerCupPairing`; §2.4 transports it.
 
 ### From AlgebraicKTheory and KTheoryLowDegrees
 
@@ -911,9 +919,13 @@ Consume §0.10's absolute purity for regular closed immersions between regular n
 
 ### From KTheoryFiniteLocalFields
 
-Consume §3.0a's `merkurjevSuslin` on its common Milnor carrier for every field F and m≥1 invertible in F, preserving the ordered Kummer cup, field restriction, coefficient changes, finite-extension norms and localization. Transport its degree-two carrier through K2SymbolsBrauer §§7.1–7.3. Consume §§3.1–3.3's `normResidueMap`, exponent projections and full-root section, and §7.3's finite-place completion transports. For w=#μ(F), the m-symbol is the full map raised to w/m, not the primary-component projection.
+Consume §3.0a's degree-two norm-residue map on its common Milnor carrier for every field F and m≥1 invertible in F; it is the Galois symbol of SeveriBrauerVarietiesAndMerkurjevSuslin §1.2, which SeveriBrauerVarietiesAndMerkurjevSuslin §3.2 proves bijective. The map preserves the ordered Kummer cup, field restriction, coefficient changes, finite-extension norms and localization. Transport its degree-two carrier through K2SymbolsBrauer §§7.1–7.3. Consume §§3.1–3.3's `normResidueMap`, exponent projections and full-root section, and §7.3's finite-place completion transports. For w=#μ(F), the m-symbol is the full map raised to w/m, not the primary-component projection.
 
 Consume §1.1's `coeff`, `coeffGroup`, `reduce`, `bockstein` and `coeff_exact`, including all-degree short exactness, ring/coefficient naturality and CRT. In degree two its actual maps give the sequence and image in §5.4. Consume §1.8's `earlyChern`, Kummer normalization, comparison with integral operations and mixed integral/coefficient product formulas. At even coefficients in degree two, retain its Bockstein correction on arbitrary finite classes; only the integral-reduction image is used in §5.5. Composite coefficients use the supplied CRT maps, without extending the allowed finite-by-finite product range. Consume §1.2's `bott` with its Bockstein value [ω], and §2.2's `localizationBockstein`: the adapted boundary ∂ₙ=(−1)^(n−1)Bₙ of the raw spectrum boundary, with ∂₂{u,π}=ū, and its commutation with the Bockstein. The sign ε_B of §5.3 is computed under this convention; no cone or Bockstein sign is chosen here.
+
+### From SeveriBrauerVarietiesAndMerkurjevSuslin
+
+Consume §1.2's Galois symbol in degree two, defined for every field F and every m≥1 invertible in F, with no root of unity required in F, and sending {a,b} to the ordered cup of the Kummer classes of a and b; KTheoryFiniteLocalFields §3.0a identifies the field diagonal of its cycle class map with it. Consume §3.2's Merkurjev–Suslin theorem, that this symbol K₂ᴹ(F)/m→H²(F,μ_m^⊗2) is bijective for every such F and m, in §§5.0b, 5.0c, 5.1 and 5.2. Consume §1.6's injectivity of the symbol modulo a prime over a number field in §5.2.
 
 ### From ArithmeticKTheory
 
