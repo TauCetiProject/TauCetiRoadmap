@@ -1,0 +1,15 @@
+[[roadmap]]
+roadmap = "LocalFieldsRamificationPartII"
+kind = "editorial"
+fp_rule = 1
+sections = 61
+digest = "df2d0a0fa4800195cd9d29d3f24a7faf59cddc178f4e8c61b43fe218e616115a"
+note = "the Serre citation narrowed to II §2.2 Proposition 3 in the supplier contract and References"
+
+[[roadmap]]
+roadmap = "ProfiniteCohomology"
+kind = "editorial"
+fp_rule = 1
+sections = 156
+digest = "7ef200dcbe4b663db972d5e3f3d01023205994a9e45bd98da3d26312f4fbc85f"
+note = "overview counts the new §11.9 among the open families; Serre entry reworded and its §11.9 locator narrowed to Proposition 3"
