@@ -39,7 +39,7 @@ Inflated to the Galois group, that class is ramified there, so the local conditi
 
 The third main theorem is this lifting theorem, for any continuous two-dimensional five-adic Galois
 representation `ρ` of a CM field. It keeps the hypotheses of Caraiani–Newton's Theorem 5.2 except
-their condition on the projective image; among them, `ρ` is potentially semistable above five with
+their condition at five on the projective image; among them, `ρ` is potentially semistable above five with
 Hodge–Tate weights `0` and `1`, and its reduction comes from a cuspidal automorphic representation
 with matching types above five. The new case is a field containing `ζ₅` with a nonempty finite set
 of protected places. At each of them, every inertia element has characteristic polynomial `(X − 1)²`
@@ -247,7 +247,7 @@ generic; (b) if `r̄|G_{F(ζ_ℓ)}` is absolutely irreducible then so is `r̄|G_
 completely split in `F`, hence in `K`; for `v | q` in `K` and `w | v` in `F` one has `F_w = K_v = ℚ_q`,
 so the decomposition groups coincide, `r̄|G_{K_v} = (r̄|G_F)|G_{F_w}` is unramified with the same
 Frobenius eigenvalues and `q_v = q_w = q`. Part (b) holds because `G_{F(ζ_ℓ)} ⊆ G_{K(ζ_ℓ)}`.
-(LeHung26, §4.4, last sentences of "All conjugates", lines 318–321.)
+(LeHung26, §4.4, last sentences of "All conjugates", p. 8.)
 
 *Needs:* AutomorphicGaloisRepresentationsPartII AG2.7 (`IsDecomposedGenericPrime`,
 `decomposedGenericPrime_local`); ArithmeticGaloisRepresentations §2.1 (decomposition groups).
@@ -267,7 +267,7 @@ Let `K₆₀ ⊂ ℚ(ζ₆₀)` be the fixed field of `{1, 29} ⊂ (ℤ/60)ˣ`, 
 and `a ≡ 1 mod 4` force `a ∈ {1, 29}`. It has degree eight and is CM, being abelian over `ℚ` and
 containing `i`. It does not contain `ζ₅`, since `29 ≢ 1 mod 5`. Since also `29 ≢ 1 mod 3`, the fixed
 group of `K₆₀(ζ₃)` is trivial, so `K₆₀(ζ₃) = ℚ(ζ₆₀) ∋ ζ₅`, and `ζ₅ ∈ K₆₀(μ₃ₚ)` for every `p`
-(LeHung26, Remark 4.2, line 352). Over `K₆₀` the parent's order (seed over `F`) is unavailable, while
+(LeHung26, Remark 4.2, p. 9). Over `K₆₀` the parent's order (seed over `F`) is unavailable, while
 Theorem 2.1 applies.
 
 ### Dependencies
@@ -295,8 +295,8 @@ by §4.2 and descend to `K` by Theorem 1.2. For (b), apply the parent's §5.3 `c
 `L = K` with `ℓ = 5`, then §0.3 `modular_elliptic_all_coefficients`. For (c), `F` is CM by
 Theorem 1.1, `H¹(A_t)|G_F` is absolutely irreducible because `A_t` is non-CM, and
 PotentialAutomorphyInfrastructure §2.3(1) gives the cuspidal base change with
-`r_ι(π_{A,F}) ≅ H¹(A_t)|G_F`. (LeHung26, §4.5(1), line 336, and §4.6, lines 342–355; CN23,
-Theorem 6.1, line 4513.)
+`r_ι(π_{A,F}) ≅ H¹(A_t)|G_F`. (LeHung26, §4.5(1), p. 8, and §4.6, p. 9; CN23,
+Theorem 6.1, pp. 89–90.)
 
 *Needs:* Theorems 1.1, 1.2; EllipticCurveModularityImaginaryQuadratic §§4.2, 5.3, 7.4, 0.3
 (`modular_elliptic_all_coefficients`); PotentialAutomorphyInfrastructure §2.3;
@@ -328,13 +328,14 @@ the ramification set; §4.4 the residual isomorphism; (S2) of the switch paramet
 §7.4(1)–(2)) decomposed genericity over `F` and absolute irreducibility on `G_{F(ζ_ℓ)}`; (S1) with the
 parent's §6.6 and §8.1 `character_automorphic_local_type` the local alternatives above `ℓ`. The
 lifting primes are `3` and `p > 100`, so the five-adic projective-field
-clause of §5.2 never applies.
+clause of §5.2 never applies, and its tetrahedral clause holds because `F` contains `μ_ℓ`, so the
+residual determinant is trivial on `G_F`.
 This gives a cuspidal weight-zero realization of `V₁ = H¹(B_t)|G_F`. Since `B_t` is a quadratic twist
 of the non-CM `E`, `H¹(B_t)|G_F` is absolutely irreducible, and PotentialAutomorphyInfrastructure
 §2.3(2) descends it along the soluble CM extension `F/K` to `π_B` realizing `H¹(B_t)`. Finally
 `H¹(E) ≅ H¹(B_t) ⊗ χ_(h(t))` (the parent's §8.4), and `π_E = π_B ⊗ (χ_(h(t)) ∘ Art_K⁻¹)` has trivial
-central character since `χ_(h(t))² = 1`. (LeHung26, §4.3, line 292, the table of §4.6, lines 344–351,
-and Lemma 5.1, line 357; CaptainSude26, Proposition 6.2, line 634; OpenAI26, Proposition 9.3 and
+central character since `χ_(h(t))² = 1`. (LeHung26, §4.3, p. 7, the table of §4.6, p. 9,
+and Lemma 5.1, p. 9; CaptainSude26, Proposition 6.2, p. 13; OpenAI26, Proposition 9.3 and
 Lemma 9.4, pp. 26–27.)
 
 *Needs:* Theorem 1.1; EllipticCurveModularityImaginaryQuadratic §§4.1, 4.4, 5.2, 6.6, 7.4, 8.1, 8.3,
@@ -364,7 +365,7 @@ places the archimedean parameter of `π_E` is the parent's `complexInfinityParam
 parent's §0.3 `modular_elliptic_all_coefficients` over the CM field `K`; the factors at `v | ℓ`, the
 complex parameter and the `L`-function identity follow by the arguments of the parent's §8.5, which
 use only the realization and the local reduction type. (OpenAI26, §9.4, pp. 27–28; CN23, Lemma 6.1.3,
-line 4545.)
+p. 90.)
 
 *Needs:* EllipticCurveModularityImaginaryQuadratic §0.3 (`modular_elliptic_all_coefficients`), §8.5
 (`complexInfinityParameter` and the local-factor arguments); GL2AutomorphicRepresentationsAndTransfer
@@ -398,8 +399,8 @@ induction `AI_{KM/K}(θ)`, which is cuspidal because `θ` and its conjugate have
 types. In both cases the central character is trivial in the unitary normalization, the
 representation has weight zero, its local parameters agree with those of `E` at every finite place,
 and `L(E/K, s) = L(π_E, s − 1/2)`. The argument after the splitting is the parent's §8.6 over the CM
-base `K`. (OpenAI26, §9.4, pp. 27–28; LeHung26, §5, lines 364–366; CaptainSude26, proof of Theorem
-1.1, lines 676–683.)
+base `K`. (OpenAI26, §9.4, pp. 27–28; LeHung26, §5, the paragraph on curves with complex multiplication, p. 9; CaptainSude26, proof of Theorem
+1.1, p. 14.)
 
 *Needs:* EllipticCurveModularityImaginaryQuadratic §8.6; ComplexMultiplicationAndExplicitReciprocity
 §4.1; AutomorphicGaloisRepresentationsPartII AG2.0; GL2AutomorphicRepresentationsAndTransfer
@@ -419,8 +420,8 @@ Prove: let `K` be a CM field with `ζ₅ ∉ K`. Then every elliptic curve `E/K`
 conclusions of Theorem 2.3 if `E` is geometrically non-CM and of Theorem 2.4 if it is geometrically CM.
 For non-CM `E`, choose a switch parameter `t`; Theorem 2.1(c) supplies `π_η = π_{A,F}`, Theorem 2.2
 gives modularity and Theorem 2.3 the remaining assertions. Its lifting inputs are the parent's §§5.2
-and 5.3, that is CN23 Theorems 5.2 and 6.1. (LeHung26, Theorem 1.1, line 86, with the proof of §4.6,
-line 342, and Lemma 5.1, line 357.)
+and 5.3, that is CN23 Theorems 5.2 and 6.1. (LeHung26, Theorem 1.1, p. 2, with the proof of §4.6
+and Lemma 5.1, p. 9.)
 
 *Needs:* Theorems 2.1, 2.2, 2.3, 2.4; EllipticCurveModularityImaginaryQuadratic §7.4.
 
@@ -785,8 +786,8 @@ lies below a place of `S` has two places in some imaginary quadratic subfield of
 `π_v` is unramified for `v ∉ R ∪ P ∪ S₅^st` and `π_v^(Iw_v) ≠ 0` for `v ∈ R ∪ P ∪ S₅^st`; (iv) for
 `v ∈ S₅^st`, `π` is `ι`-ordinary of weight zero at `v` and `r_ι(π)|G_{F_v}` is non-crystalline ordinary;
 (v) `ρ̄ = r̄_ι(π)` has image conjugate to `SL₂(𝔽₅)` and is decomposed generic; (vi) `ρ̄|G_{F_v}` is
-trivial for `v ∈ S₅ ∪ R`; (vii) `ρ̄|G_{F_v}` is protected for `v ∈ P`. (CaptainSude26, §4, lines
-264–289; CN23, §5.6, lines 4226–4260.)
+trivial for `v ∈ S₅ ∪ R`; (vii) `ρ̄|G_{F_v}` is protected for `v ∈ P`. (CaptainSude26, §4, the prepared
+setting, p. 6; CN23, §5.6, data (1)–(15), p. 84.)
 
 - The level `K^P = ∏ K_v ⊂ PGL₂(Ô_F)` is `PGL₂(O_{F_v})` outside `R ∪ P ∪ S₅^st` and `Iw_v` on
   `R ∪ P ∪ S₅^st`; it has no pro-`v` Iwahori auxiliary places.
@@ -830,7 +831,7 @@ CrystallineLocalGlobalCompatibilityCM §9.5 on `S₅ ∪ R` (fixed-determinant B
 `S₅^cr`, the ordinary rings `R^△_v` at `S₅^st`, the character-type rings `R^{ε₅⁻¹, χ_v}_v` at `R`) together
 with the unipotent-inertia condition of §3.4 at every `v ∈ P`, framed at `T = S₅ ⊔ R`; and `𝒮^P_{χ,Q}`
 by adding the unrestricted fixed-determinant rings at `Q` with the `O[Δ_Q]`-structure of
-GlobalGaloisDeformations §5.5. (CaptainSude26, §4, lines 285–289; CN23, §5.6, line 4361.)
+GlobalGaloisDeformations §5.5. (CaptainSude26, §4, the global deformation problem, p. 6; CN23, §5.6, the problems `𝒮_{χ,Q}`, p. 86.)
 
 - `𝒮^P_χ` and `𝒮^P_1` have the same reduction modulo `ϖ`, because each `χ_v ≡ 1 mod ϖ` and the protected
   condition does not depend on `χ`.
@@ -845,7 +846,7 @@ GlobalGaloisDeformations §5.5. (CaptainSude26, §4, lines 285–289; CN23, §5.
   `Δ_w` is the largest quotient of `k_w×` of five-power order; `a/d` is unchanged by scalars, so the map
   is defined on `PGL₂`. Hence `K^P_0(Q)/K^P_1(Q) ≅ Δ_Q = ∏_{w∈Q} Δ_w`. These are the groups
   `K₀(Q) ⊇ K₁(Q)` of CrystallineLocalGlobalCompatibilityCM §§9.6 and 9.9 for the level `K^P` (ACC23,
-  §6.5, p. 169, lines 6819–6824, taken in `PGL₂` as in CN23, line 4367), and an object at the level
+  §6.5, p. 169, taken in `PGL₂` as in CN23, §5.6, p. 86), and an object at the level
   `K^P(Q)` is the one that section builds from `C•(K^P_0(Q)/K^P_1(Q), O(χ⁻¹))`.
 
 *Needs:* §§3.4, 4.2, 4.3, 5.1; CrystallineLocalGlobalCompatibilityCM §§9.5, 9.6, 9.8, 9.9;
@@ -890,8 +891,8 @@ comparison (`gap:acc-torsion-inertial-comparison`) is applied with the conjugati
 `(S ∪ Q) ∪ (S ∪ Q)^c` and the Iwahori-type set `R ∪ P ∪ Q`; every conjugate of a place of `R ∪ P ∪ Q`
 that is not itself in `R ∪ P ∪ Q` lies outside `S ∪ Q` and has hyperspecial level, so the representation
 is unramified outside `S ∪ Q`, in particular at `P^c` (CaptainSude26, lines 299–314). (CaptainSude26,
-Lemma 4.1, lines 291–408; CN23, Propositions 5.6.2–5.6.3, lines 4334–4390; ACC23, Theorem 3.1.1, line
-2346.)
+Lemma 4.1 and its proof, pp. 6–9; CN23, Propositions 5.6.2–5.6.3, pp. 86–87; ACC23, Theorem 3.1.1,
+p. 58.)
 
 *Needs:* §§3.4, 5.1, 5.2; CrystallineLocalGlobalCompatibilityCM §§8.6, 9.4, 9.6, 9.7, 9.9;
 `gap:acc-torsion-inertial-comparison` (AutomorphicGaloisRepresentationsPartII AG2.5).
@@ -931,7 +932,7 @@ CrystallineLocalGlobalCompatibilityCM §9.6 at `K^P`. The dimensions `dim R_∞ 
 component is chosen there. Propagation of
 automorphic support is CrystallineLocalGlobalCompatibilityCM §§8.2–8.5, and the weight-zero rational
 comparison of §9.10 turns the support point into `Π`. (CaptainSude26, Theorem 4.2 and proof,
-lines 410–498; CN23, Proposition 5.6.1, line 4261.)
+pp. 9–10; CN23, Proposition 5.6.1, pp. 84–85.)
 
 *Needs:* §§4.2, 4.3, 5.1, 5.2, 5.3; CrystallineLocalGlobalCompatibilityCM §§7.5, 8.2–8.5, 9.6, 9.10;
 DeformationAndDerivedPatchingAlgebra §§8.1–8.5; LocalGaloisDeformationRings §§2.15, 3.14, 4.14–4.15,
@@ -966,7 +967,7 @@ AG2.5 through `gap:acc-torsion-inertial-comparison`, and AG2.7.
 
 ### 6.1 Solvable preparation keeping the protected places
 
-Let `F` be a CM field with `ζ₅ ∈ F`, `ρ : G_F → GL₂(Q̄₅)` and `π` satisfying conditions (1)–(3) and (5) of
+Let `F` be a CM field with `ζ₅ ∈ F`, `ρ : G_F → GL₂(Q̄₅)` and `π` satisfying conditions (1)–(3) and (6) of
 CN23 Theorem 5.2 at `p = 5` with `ρ̄(G_F)` conjugate to `SL₂(𝔽₅)`, and `P` a nonempty finite set of places
 `v ∤ 5` such that, for every `v ∈ P`: `ρ̄|G_{F_v}` is protected; every element of `ρ(I_v)` has
 characteristic polynomial `(X − 1)²`; `π_v^(Iw_v) ≠ 0`; and `ρ`, `π` are unramified at `v^c`. Prove: there
@@ -979,7 +980,7 @@ set `V` of auxiliary places of `F`: places prime to `10` at which `ρ` and `π` 
 every place above one rational prime witnessing the decomposed genericity of `ρ̄` and, for each
 extension `L' ≠ F` of `F` inside the field cut out by `ρ̄` (here `F(ζ₅) = F`), a place that does not
 split completely in `L'`, so that a finite Galois `F'/F` in which `V` splits completely keeps
-`ρ̄(G_{F'}) = ρ̄(G_F)` and that witness (CN23, lines 4455–4463); prescribed completions over `F⁺`
+`ρ̄(G_{F'}) = ρ̄(G_F)` and that witness (CN23, end of the proof of Theorem 5.2, the choice of `V`, p. 88); prescribed completions over `F⁺`
 through GL2ModularityLifting §1.7 and PotentialAutomorphyInfrastructure §2.5; the five-adic degree
 condition; then the three imaginary quadratic composita), whose construction does not use clause (15).
 Write `F₁` for the CM field reached before the degree condition and `F₁⁺` for its maximal totally real
@@ -1007,8 +1008,8 @@ PotentialAutomorphyInfrastructure §2.1 or a split witness. At a place of `P'` t
 `P` or, above two, an extension of ramification index dividing four, which is prime to five: protection
 persists (§3.3), unipotent inertia persists on the smaller inertia group, Iwahori vectors persist
 because the parameter of `π_v` is trivial on inertia, and `P'^c` lies outside `S'`. (CN23, end of the
-proof of Theorem 5.2, lines 4433–4509; CaptainSude26, proof of Proposition 5.2, lines 543–603; ACC23,
-§6.5.12, p. 178, lines 7163–7187, for the three imaginary quadratic fields.)
+proof of Theorem 5.2, pp. 88–89; CaptainSude26, proof of Proposition 5.2, pp. 11–12; ACC23,
+§6.5.12, p. 178, for the three imaginary quadratic fields.)
 
 *Needs:* §§3.3, 5.1; CrystallineLocalGlobalCompatibilityCM §9.11; GL2ModularityLifting §1.7;
 PotentialAutomorphyInfrastructure §§2.1, 2.3, 2.5; PotentialModularityAndCompatibleSystems §§2.12–2.16;
@@ -1063,7 +1064,8 @@ AutomorphicGaloisRepresentationsPartII AG2.7.
 ### 6.2 Potentially Barsotti–Tate lifting at five with a protected place
 
 Let `F` be a CM field, `ι : Q̄₅ ≅ ℂ` and `ρ : G_F → GL₂(Q̄₅)` continuous, satisfying conditions (1), (2), (3)
-and (5) of CN23 Theorem 5.2 at `p = 5`: `ρ` unramified almost everywhere with `det ρ = ε₅⁻¹`;
+and (6) of CN23 Theorem 5.2 at `p = 5` (its condition (5), on projective image `A₄` when `det ρ̄` has order
+three, holds at `p = 5`, where `det ρ̄` has order dividing four): `ρ` unramified almost everywhere with `det ρ = ε₅⁻¹`;
 potentially semistable at every `v | 5` with all labelled weights `{0, 1}`; `ρ̄` decomposed generic and
 `ρ̄|G_{F(ζ₅)}` absolutely irreducible; and a cuspidal regular algebraic weight-zero `π` of `PGL₂(𝔸_F)`
 with `r̄_ι(π) ≅ ρ̄`, matching potential ordinarity and `N(rec(π_v)) = 0` at the potentially crystalline
@@ -1082,7 +1084,7 @@ projective image of `ρ̄(G_F)` is conjugate to `PSL₂(𝔽₅)`. The preimage 
 PotentialAutomorphyInfrastructure §2.3(2) to descend, `ρ|G_{F'}` being absolutely irreducible. The
 hypothesis `ζ₅ ∈ F` of the protected alternative is the standing assumption `μ₅ ⊂ F` of the protected
 route and does not follow from the failure of (4) (first Check). (CaptainSude26, §4 and Theorem 4.2,
-lines 264–498, with `μ₅ ⊂ F` at line 267; CN23, Theorem 5.2, lines 3849–3872.)
+pp. 6–10, with `μ₅ ⊂ F` in the setting of §4, p. 6; CN23, Theorem 5.2, p. 76.)
 
 *Needs:* §§5.4, 6.1; EllipticCurveModularityImaginaryQuadratic §5.2; PotentialAutomorphyInfrastructure
 §2.3; AutomorphicGaloisRepresentationsPartII AG2.7.
@@ -1094,7 +1096,7 @@ lines 264–498, with `μ₅ ⊂ F` at line 267; CN23, Theorem 5.2, lines 3849�
   `SL₂(𝔽₅)`. If `ρ̄` is valued in `GL₂(𝔽₅)`, as the mod-five representation of an elliptic curve is, an
   element `g` of determinant `−1` gives `det(2g) = 4·(−1) = 1`, so the projective image of `G_F` is
   `PSL₂(𝔽₅)`, the projective kernels of `G_F` and `G_{F(ζ₅)}` have indices `60` and `2·60 = 120` in
-  `G_F`, and (4) holds (CN23, Lemma 6.1.4, line 4562). Over `k = 𝔽₂₅` take `μ` with `μ² = 2` and
+  `G_F`, and (4) holds (CN23, Lemma 6.1.4, p. 91). Over `k = 𝔽₂₅` take `μ` with `μ² = 2` and
   `γ = diag(1, 2)`: then `det(μγ) = 2·2 = 4 = −1`, `tr(μγ) = 3μ ∉ 𝔽₅`, `(μγ)² = diag(2, 3) ∈ SL₂(𝔽₅)`, and
   `⟨SL₂(𝔽₅), μγ⟩` has order `240`, determinants `{±1}` and projective image `PGL₂(𝔽₅)` of order `120`
   (`det γ = 2` is not a square modulo five); both projective kernels have index `120`, so they are
@@ -1291,8 +1293,8 @@ fixed finite extension serves, so `l` is chosen after the other prescribed place
 them, in particular to the residue characteristics of `Σ` (AKT23, Lemma 9.7 and its proof, p. 75,
 lines 3488–3510). The selected `A'` is modular by the parent's §0.3 `seed_modular`, and is non-CM because it
 is a Tate curve above two while a CM elliptic curve has potentially good reduction everywhere
-(ShimuraVarieties §5.6). (CaptainSude26, Proposition 5.2 and proof, lines 538–603, for the prescriptions
-over `F⁺` at lines 549–563; CN23, Proposition 6.1.5 and proof, lines 4574–4611; CHT08, Lemma 4.1.2, p.
+(ShimuraVarieties §5.6). (CaptainSude26, Proposition 5.2 and proof, pp. 11–12, including the prescriptions
+over `F⁺`; CN23, Proposition 6.1.5 and proof, pp. 91–92; CHT08, Lemma 4.1.2, p.
 116.)
 
 *Needs:* EllipticCurveModularityImaginaryQuadratic §0.2 (`fixed_pairing_twist`,
@@ -1405,8 +1407,8 @@ being a switch parameter (the parent's §7.4(3)), so `H¹(A_t)|G_F` is absolutel
 irreducible (FaltingsFinitenessAndIsogenyTheorems R28.6.2–R28.6.3); PotentialAutomorphyInfrastructure
 §2.3(1) gives the cuspidal weight-zero base change of `π_{A_t}` to `PGL₂(𝔸_F)`, which realizes `V_η`
 under the identification `V_η ≅ H¹(A_t)|G_F` of the parent's §4.2 `cubic_character_elliptic`. Then
-apply Theorem 2.2 and Theorem 2.3. (CaptainSude26, Theorem 1.1, line 26, with its proof, line 671; LeHung26,
-Remark 1.3.1, line 125.)
+apply Theorem 2.2 and Theorem 2.3. (CaptainSude26, Theorem 1.1, p. 1, with its proof, p. 14; LeHung26,
+Remark 1.3, item 1, p. 3.)
 
 *Needs:* Theorems 1.1, 2.1–2.5 and 7.5; EllipticCurveModularityImaginaryQuadratic §4.2
 (`cubic_character_elliptic`) and §7.4; PotentialAutomorphyInfrastructure §2.3;
@@ -1538,13 +1540,21 @@ an object over `ℚ`), or potentially semistable representations with Hodge–Ta
 field-theoretic, finite-group and local statements of Layers 1 and 3 are ingredients of the proofs,
 not headlines, and are specified here as mathematics with their Checks.
 
-**Sources.** CaptainSude26, an unrefereed pseudonymous manuscript, is cited for the
-protected local condition, the detection of the exceptional class, the protected patching and the
-degeneration of type `I₃`; LeHung26, a discussion draft, is cited for making the auxiliary curve
-modular before the cyclotomic base change; the parent cites OpenAI26. Theorem 2.5 uses as
-lifting inputs only Caraiani–Newton's Theorems 5.2 and 6.1, through the parent's §§5.2–5.3.
-Theorem 8.1 uses Layers 3–7 only for fields containing `ζ₅`. The local and finite-group statements
-of Layer 3 are proved by explicit computations recorded in their Checks.
+**Sources.** The headline theorems rest on unrefereed preprints as follows. Theorem 2.5 rests on
+two: OpenAI26, the source of the parent's route, which Layer 2 imports (the covers, congruences,
+local prescription, specialization, lifts and descent), and LeHung26, a discussion draft whose
+Theorem 1.1 states this case assuming OpenAI26's geometric inputs and whose §4 is the source for
+making the auxiliary curve modular over `K` before the cyclotomic base change. Theorem 8.1 rests on
+the same two for every CM field and, for fields containing `ζ₅`, also on CaptainSude26, an
+unrefereed pseudonymous manuscript, the source of the protected local condition, the detection of
+the exceptional class, the protected patching and the degeneration of type `I₃` (Layers 3–7).
+Theorem 6.2 rests on CaptainSude26 and on neither of the other two. Their lifting inputs are
+Caraiani–Newton's Theorems 5.2 and 6.1, in the version accepted after refereeing, through the
+parent's §§5.2–5.3, and for Theorem 6.2 the patching of CrystallineLocalGlobalCompatibilityCM,
+after CN23, ACC23 and AKT23, which are published or accepted. Curves with complex multiplication
+(Theorem 2.4) need only classical complex multiplication and automorphic induction. Theorem 8.1
+uses Layers 3–7 only for fields containing `ζ₅`. The local and finite-group statements of Layer 3
+are proved by explicit computations recorded in their Checks.
 
 ## Exact supplier contracts
 
@@ -1615,7 +1625,8 @@ Pin `2fd255d997f47c0b5d834ee416c7015d55444ce5`.
 - §4.1 `characterSystem`, `character_system_properties`; §4.2 `cubic_character_elliptic`,
   `auxiliaryEllipticCurve`, `trivial_character_twist`; §4.4 `prime_switch_congruences`.
 - §5.1 `nonCM_elliptic_large_residual_primes`; §5.2 `potentiallySemistableCM` (over any CM field, with
-  its `p = 5` projective-field clause); §5.3 `cm_modularity` (over any CM field not containing `ζ₅`).
+  its `p = 5` projective-field clause and its tetrahedral clause, which holds at `p = 3, 5` and over
+  fields containing `ζ_p`); §5.3 `cm_modularity` (over any CM field not containing `ζ₅`).
 - §6.1 `finite_torsion_locally_constant`, §6.3 `local_reduction_constancy`, §6.5 `local_type_opens`,
   §6.6 `character_local_types`.
 - §7.1 `switchCoefficient` and `character_regular_word`; §7.2 the general number-field prime
@@ -1637,7 +1648,7 @@ CN23, Lemma 5.6.4);
 §9.7 and §9.9 (Hecke-valued representations satisfy `𝒮_χ` and `𝒮_{χ,Q}`); §9.8 (Taylor–Wiles
 problems); §9.10 (prepared lifting and the weight-zero rational comparison `q₀ = l₀ = [F⁺:ℚ]`);
 §9.11 (solvable preparation). Clause (15) of §9.1 enters the prepared lifting proof of CN only
-through Taylor–Wiles selection (CN23 line 4404); Layer 4 replaces that step.
+through Taylor–Wiles selection (CN23, §5.6, after Lemma 5.6.4, p. 87); Layer 4 replaces that step.
 
 ### From TauCetiRoadmap.AutomorphicGaloisRepresentationsPartII
 
@@ -1798,13 +1809,14 @@ Layer 10 (Dirichlet-density Chebotarev), through GlobalGaloisDeformations §5.6.
 
 ## References
 
-All statements are in our own words; locators are lines of the line-numbered texts of the fixed
-versions below, with printed pages where given.
+All statements are in our own words. LeHung26 and CN23 are located by section, statement and
+printed page in the fixed versions below.
 
-- **LeHung26.** Bao V. Le Hung, *A geometric prime switch for elliptic curves over totally real and CM
-  fields* (discussion draft), Hexagon preprint 2610.00156v1, 7 October 2026, CC BY 4.0. Theorem 1.1,
-  p. 2 (line 86); Remark 1.3.1, p. 3 (line 125); §4.1–§4.6, pp. 7–9 (lines 272–355); Remark 4.2, p. 9
-  (line 352); §5, p. 9: Lemma 5.1 (line 357) and the CM case (lines 364–366). Unrefereed.
+- **LeHung26.** Bao V. Le Hung, [*A geometric prime switch for elliptic curves over totally real and
+  CM fields*](https://hexagonmath.org/pdf/2610.00156v1) (discussion draft), Hexagon preprint
+  2610.00156v1, 7 October 2026, CC BY 4.0. Theorem 1.1, p. 2; Remark 1.3, item 1, p. 3; §§4.1–4.6,
+  pp. 7–9, with §4.4 "All conjugates" on p. 8 and Remark 4.2 on p. 9; §5, p. 9: Lemma 5.1 and the
+  paragraph on curves with complex multiplication. Unrefereed.
 - **CaptainSude26.** CaptainSude (pseudonymous), *Every elliptic curve over a CM number field is
   modular*, GitHub release v1.0.0, 7 October 2026, 15 pages. Theorem 1.1, p. 1 (line 26);
   Proposition 2.3, p. 3 (line 120); Lemmas 3.1–3.4, pp. 4–6 (lines 177–263); §4 setting, p. 6
@@ -1815,14 +1827,15 @@ versions below, with printed pages where given.
 - **OpenAI26.** OpenAI, *Modularity of elliptic curves over imaginary quadratic fields*, 4 October 2026,
   revision `adc7f1241b42e322a6451854ab7e4b4c146bf78a`. Proposition 9.3 and Lemma 9.4, pp. 26–27; §9.4,
   pp. 27–28. The parent's source.
-- **CN23.** Ana Caraiani and James Newton, *On the modularity of elliptic curves over imaginary quadratic
-  fields*, arXiv:2301.10509v3. Theorem 4.2.15, p. 71 (line 3749); Theorem 5.2, pp. 73–74 (line 3849);
-  §5.6 data (lines 4226–4260); the Taylor–Wiles levels in `PGL₂` (lines 4362–4368); Lemma 5.6.4,
-  p. 85 (line 4397);
-  Proposition 5.6.1 (line 4261); Propositions 5.6.2–5.6.3 (lines 4334–4390); the use of
-  Taylor–Wiles primes (line 4404); end of the proof of Theorem 5.2 (lines 4433–4509); Theorem 6.1, p. 87
-  (line 4513); Lemma 6.1.3, p. 88 (line 4545); Lemma 6.1.4, p. 88 (line 4562); Proposition 6.1.5,
-  pp. 88–89 (line 4574).
+- **CN23.** Ana Caraiani and James Newton, [*On the modularity of elliptic curves over imaginary
+  quadratic fields*](https://arxiv.org/pdf/2301.10509v4), arXiv:2301.10509v4, 20 October 2026, the
+  version accepted after refereeing, to appear in Cambridge Journal of Mathematics. Theorem 4.2.15,
+  p. 73; Theorem 5.2, p. 76, whose condition (5), excluding projective image `A₄` when the residual
+  determinant has order three, is absent from arXiv v3; §5.6: the data (1)–(15), p. 84,
+  Proposition 5.6.1, pp. 84–85, Propositions 5.6.2–5.6.3 and the Taylor–Wiles levels and problems
+  `𝒮_{χ,Q}` in `PGL₂`, pp. 86–87, Lemma 5.6.4 and the use of Taylor–Wiles primes after it, p. 87;
+  end of the proof of Theorem 5.2, pp. 88–89; Theorem 6.1, pp. 89–90; Lemma 6.1.3, p. 90;
+  Lemma 6.1.4, p. 91; Proposition 6.1.5 and its proof, pp. 91–92.
 - **AKT23.** Patrick B. Allen, Chandrashekhar Khare and Jack A. Thorne, *Modularity of `GL₂(𝔽_p)`-representations
   over CM fields*, arXiv:1910.12986v2. Lemma A.5, p. 86 (line 3979), replaced in this case by §4.2;
   Lemma 9.7 and its proof, p. 75 (lines 3470–3510), and Proposition 9.13 and its proof, pp. 79–80
