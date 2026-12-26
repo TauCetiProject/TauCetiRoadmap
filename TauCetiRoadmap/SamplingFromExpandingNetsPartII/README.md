@@ -438,18 +438,18 @@ A decrement chain on the stops 0, …, k models how many columns a random interv
 
 The *stops* are 0, …, k, the internal type [k + 1]. For p ∈ ℝˢ and n ∈ ℕˢ, cool(p, n, i) is the internal law (an internal probability on the stops, HyperfiniteLengthCategoriesPartII §4.10(b)) after n steps from the stop i of the chain that moves from j to max(j − 1, 0) with probability p and stays at j with probability 1 − p, p being clipped to [0, 1]: the transfer of the finite chain.
 
-(a) cool(p, 0, i) is the point mass at i; E_(cool(p, m+n, i)) f = E_(cool(p, m, i))[j ↦ E_(cool(p, n, j)) f] for legal f; and for 0 ≤ p ≤ 1, E_(cool(p, 1, i)) f = (1 − res p)·f(i) + res(p)·f(max(i − 1, 0)), and cool(p, n, i) lives on {j ≤ i}.
+(a) cool(p, 0, i) is the point mass at i, and for 0 ≤ p ≤ 1, cool(p, n, i) lives on {j ≤ i}. If the type of stops [k + 1] is testable, as it is when [k] is G-small, then for every legal f : [k + 1] → R_G: E_(cool(p, m+n, i)) f = E_(cool(p, m, i))[j ↦ E_(cool(p, n, j)) f], and, for 0 ≤ p ≤ 1, E_(cool(p, 1, i)) f = (1 − res p)·f(i) + res(p)·f(max(i − 1, 0)).
 
 (b) For real 0 ≤ p ≤ 1 and the finite chain: E j² ≤ max(i − pn, 0)² + n after n steps from i.
 
 (c) If [k] is G-small, 0 ≤ p ≤ 1, m is G-moderate, k ≤ p·m, b ≥ 0 in R_G and res(m) ≤ b², then E_(cool(p, m, k))[res j] ≤ b.
 
 Route (T1).
-- (a) Transfer of the finite chain (HyperfiniteLengthCategories §2.5); residue expectations of Dirac and bind laws (HyperfiniteLengthCategoriesPartII §4.11(e)).
+- (a) Transfer of the finite chain (HyperfiniteLengthCategories §2.5); residue expectations of Dirac and bind laws on the testable type of stops (HyperfiniteLengthCategoriesPartII §4.11(e)). When [k] is G-small, k + 1 is G-moderate with k (HyperfiniteLengthCategoriesPartII §1.2(d)), so [k + 1] is G-small and hence testable (HyperfiniteLengthCategoriesPartII §2.7(d)).
 - (b) Induction on n by the first step, with (1 − p)·max(x, 0)² + p·max(x − 1, 0)² ≤ max(x − p, 0)² + 1: for y = max(x − p, 0), max(x − p + a, 0)² ≤ (y + a)² for a = p and for a = p − 1, and (1 − p)(y + p)² + p(y + p − 1)² = y² + p(1 − p).
 - (c) (E res j)² ≤ E res(j)² = res(E j²) ≤ res(m) ≤ b² (the Cauchy–Schwarz inequality of HyperfiniteLengthCategoriesPartII §4.11(e)), by (b) with i = k ≤ pm.
 
-*Needs:* HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategoriesPartII 2.6; HyperfiniteLengthCategoriesPartII 4.10; HyperfiniteLengthCategoriesPartII 4.11.
+*Needs:* HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategoriesPartII 1.2; HyperfiniteLengthCategoriesPartII 2.6; HyperfiniteLengthCategoriesPartII 2.7; HyperfiniteLengthCategoriesPartII 4.10; HyperfiniteLengthCategoriesPartII 4.11.
 
 Locators: OAI26lib SAM/Cool.lean (Cool.Std.mix, Cool.Std.prev, Cool.Std.flow, Cool.Std.semigroup, Cool.Std.step, Cool.Std.no_weight, Cool.Std.tail, Stop, finalStop, prev, cool, cool_support, cool_zero, cool_add, cool_one, index, cool_end).
 
@@ -573,7 +573,7 @@ The decrement chain without clipping (a binomial count of decrements) and at the
 
 ### Dependencies
 
-3.13 uses HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategoriesPartII 2.6; HyperfiniteLengthCategoriesPartII 4.10; HyperfiniteLengthCategoriesPartII 4.11. 3.14 uses 1.1–1.3 and 1.5 with SamplingFromExpandingNets 1.1; SamplingFromExpandingNets 1.3; SamplingFromExpandingNets 1.4; SamplingFromExpandingNets 1.5; SamplingFromExpandingNets 4.19; SamplingFromExpandingNets 4.20; HyperfiniteLengthCategoriesPartIII 4.15; HyperfiniteLengthCategoriesPartIII 4.16; HyperfiniteLengthCategoriesPartIII 4.17; HyperfiniteLengthCategoriesPartIV 3.10. 3.15 uses 1.3, 1.5, 2.9, 3.13 and 3.14 with SamplingFromExpandingNets 1.2; SamplingFromExpandingNets 1.4; SamplingFromExpandingNets 1.5; SamplingFromExpandingNets 2.11; HyperfiniteLengthCategoriesPartII 3.8; HyperfiniteLengthCategoriesPartII 4.11; HyperfiniteLengthCategoriesPartIV 2.5. 3.16 uses 3.13–3.15 with HyperfiniteLengthCategoriesPartII 3.8; HyperfiniteLengthCategoriesPartII 4.11; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartII 4.13; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 4.15; HyperfiniteLengthCategoriesPartIII 4.16; and Mathlib `finProdFinEquiv`. 3.17 uses 1.5 and 3.14–3.16 with SamplingFromExpandingNets 1.2; SamplingFromExpandingNets 2.9; SamplingFromExpandingNets 2.11; SamplingFromExpandingNets 2.14; SamplingFromExpandingNets 2.15; SamplingFromExpandingNets 3.18.
+3.13 uses HyperfiniteLengthCategories 2.5; HyperfiniteLengthCategoriesPartII 1.2; HyperfiniteLengthCategoriesPartII 2.6; HyperfiniteLengthCategoriesPartII 2.7; HyperfiniteLengthCategoriesPartII 4.10; HyperfiniteLengthCategoriesPartII 4.11. 3.14 uses 1.1–1.3 and 1.5 with SamplingFromExpandingNets 1.1; SamplingFromExpandingNets 1.3; SamplingFromExpandingNets 1.4; SamplingFromExpandingNets 1.5; SamplingFromExpandingNets 4.19; SamplingFromExpandingNets 4.20; HyperfiniteLengthCategoriesPartIII 4.15; HyperfiniteLengthCategoriesPartIII 4.16; HyperfiniteLengthCategoriesPartIII 4.17; HyperfiniteLengthCategoriesPartIV 3.10. 3.15 uses 1.3, 1.5, 2.9, 3.13 and 3.14 with SamplingFromExpandingNets 1.2; SamplingFromExpandingNets 1.4; SamplingFromExpandingNets 1.5; SamplingFromExpandingNets 2.11; HyperfiniteLengthCategoriesPartII 3.8; HyperfiniteLengthCategoriesPartII 4.11; HyperfiniteLengthCategoriesPartIV 2.5. 3.16 uses 3.13–3.15 with HyperfiniteLengthCategoriesPartII 3.8; HyperfiniteLengthCategoriesPartII 4.11; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartII 4.13; HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 4.15; HyperfiniteLengthCategoriesPartIII 4.16; and Mathlib `finProdFinEquiv`. 3.17 uses 1.5 and 3.14–3.16 with SamplingFromExpandingNets 1.2; SamplingFromExpandingNets 2.9; SamplingFromExpandingNets 2.11; SamplingFromExpandingNets 2.14; SamplingFromExpandingNets 2.15; SamplingFromExpandingNets 3.18.
 
 ## Layer 4: The sampling theorem
 
