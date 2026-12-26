@@ -1,0 +1,7 @@
+[[section]]
+key = "VectorBundlesAndIsocrystals.Layer0"
+from_fp = "1fefca0f0c6c"
+to_fp = "7be390d711ac"
+fp_rule = 1
+kind = "strengthened"
+note = "Main completed the expansions with finite endpoint Gauss norms, a strictly larger ring for which the rational-chart identifications fail. Now W(R⁺)[1/π,1/[ϖ]] is completed, and a new Check (for ϖ multiplicative in the norm on R) exhibits an expansion of finite endpoint norms outside its closure."
