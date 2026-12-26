@@ -1237,15 +1237,44 @@ Checks: the quotient imposes T₁ = 1; it gives both coefficients in the quadrat
 A = ℂ[v,v⁻¹] for the generic affine Hecke algebra, prove that the centre of
 H(G, I; A) is θ(A[X_*(T)])^W = θ(A[X_*(T)]^W), free over A on the orbit sums `z_λ = Σ_{μ ∈ Wλ} θ_μ`
 for λ dominant. Prove that H(G, I; A) is free of rank |W| over θ(A[X_*(T)]), which is finite over
-the centre, so H(G, I; A) is a finitely generated module over its centre. The extension to
-arbitrary rings with `q^{±1/2}` is a stated gap: formation of the center does not formally
-commute with base change, so an integral basis argument is needed. For q = 1 the
+the centre, so H(G, I; A) is a finitely generated module over its centre. For other coefficient
+rings formation of the centre does not formally commute with base change; the next target gives
+a direct argument for every commutative ring that contains `q^{±1/2}`. For q = 1 the
 centre of A[X_*(T) ⋊ W] is again A[X_*(T)]^W, W acting faithfully on X_*(T). This group-algebra case is a separate direct calculation, not a formal consequence of
 specializing a center. The comparison of this centre with the spherical Hecke algebra (z ↦ e_K z, the Satake isomorphism) is an SR.4
 target, not part of this target ([Lus89] §3, Proposition 3.11 and §3.12, p. 610). *Needs:*
 *bernstein-presentation*.
 
 The central basis is characterized by the coefficient-one orbit sums, and the finite-Weyl basis over the translation algebra is stated; the invariant centre and finiteness over it are stated for the generic algebra and in specialized form. These statements include the separate integral proof obligation, without assuming that centre formation commutes with base change. The parameter-one calculation is stated directly, with faithful Weyl action on a torsion-free lattice.
+
+**The centre over a general coefficient ring** (*iwahori-hecke-centre-coefficients*). Let G be split
+and let A be a commutative ring that contains `q^{±1/2}`. Prove that the centre of H(G, I; A) is
+θ(A[X_*(T)]^W). So it is free over A on the orbit sums `z_λ`, and its formation commutes with every
+change of the ring A. The same holds for the second embedding
+`θ'_λ = q^{ℓ(λ)/2} (T_{λ(ϖ)⁻¹})⁻¹` for λ dominant, `θ'_{λ−μ} = θ'_λ θ'_μ⁻¹`, which is the image of θ
+under the ring involution `q^{−ℓ(w)/2} T_w ↦ q^{ℓ(w)/2} (T_{w⁻¹})⁻¹`, `v ↦ v⁻¹` of the generic algebra,
+followed by specialization. So the two images of A[X_*(T)]^W are equal.
+
+*Proof.* Write X = X_*(T) and identify A[X] with its image under θ. The proof uses two facts from
+*bernstein-presentation*: the elements T_w with w ∈ W are a basis of H = H(G, I; A) as a left
+A[X]-module, and `T_s a = s(a) T_s + b` with b ∈ A[X], for a ∈ A[X] and a simple reflection s ∈ W,
+where b = 0 if s(a) = a. For θ' both facts follow from those for θ by the involution; in the
+relation the denominator becomes `1 − θ'_{α^∨}`.
+
+By induction on the length, `T_w θ_ν = θ_{w(ν)} T_w + Σ a_{w'} T_{w'}` with a_{w'} ∈ A[X] and the sum
+over w' ∈ W with ℓ(w') < ℓ(w). Let `z = Σ a_w T_w` be central, and let w have maximal length among the
+elements with a_w ≠ 0. In `z θ_ν = θ_ν z` compare the coefficients of T_w: `a_w (θ_{w(ν)} − θ_ν) = 0`
+for all ν ∈ X. If w ≠ 1, choose ν with μ = w(ν) − ν ≠ 0, which is possible because W acts faithfully
+on X. Then `a_w (θ_μ − 1) = 0`. The group X is torsion-free, so it has a total order that is
+compatible with addition and for which μ > 0. If c·θ_κ is the term of a_w with the largest κ, then
+c·θ_{κ+μ} is a nonzero term of `a_w (θ_μ − 1)`. This is a contradiction. So w = 1 and z ∈ A[X]. For a
+simple reflection s, `z T_s = T_s z = s(z) T_s + b`, so s(z) = z. Hence z ∈ A[X]^W. Conversely, let
+z ∈ A[X]^W. Then z commutes with A[X] and with all T_s, by the second fact, and these elements
+generate H. ∎ *Needs:* *bernstein-presentation*.
+
+Checks: for G = T the centre is A[X_*(T)], and W is trivial. For GL₂ the element θ_{(1,0)} + θ_{(0,1)}
+is central and θ_{(1,0)} is not: `T_s θ_{(1,0)} − θ_{(0,1)} T_s = (q − 1) θ_{(1,0)}`. The proof uses that X_*(T)
+is torsion-free: in A[ℤ/2] with 2 = 0 in A the element θ_1 − 1 has square zero.
 
 ### Examples
 

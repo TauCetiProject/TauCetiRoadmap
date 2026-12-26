@@ -1,0 +1,39 @@
+[[roadmap]]
+roadmap = "GeometricSatakeAndFusion"
+kind = "editorial"
+fp_rule = 1
+sections = 2
+digest = "18e5e6cbf2146fb28df2edb478985d23cdebe755160b641aa6d5b7a9fe236010"
+note = "Suppliers only. §1.10 cites NearbyCyclesAndCentralSheaves §1.2 for the restriction to Spd C, and §4.17 cites its §2.5 for nearby cycles on Hecke stacks. The statements to prove are unchanged."
+
+[[roadmap]]
+roadmap = "GeometricSatakeAndFusionPartII"
+kind = "editorial"
+fp_rule = 1
+sections = 96
+digest = "84fcc7ea2168a399e40a1dbdec775451c57c6ceeb65bbfe8c49cd4e5076f921c"
+note = "Suppliers and a moved proof. The overview, the Needs of §§7.1, 7.4 and 7.5 and the Layer 7 Dependencies name sections of NearbyCyclesAndCentralSheaves in place of four gap labels. The statement of §8.6 is unchanged, and its proof is now cited from NearbyCyclesAndCentralSheaves §5.2. §8.1 cites the same roadmap for unipotent inertia. The Layer 8 Dependencies name its §§2.5, 5.1, 5.2 and 5.5 in place of two sections of GeometricSatakeAndFusion that Layer 8 does not use."
+
+[[roadmap]]
+roadmap = "KloostermanSheavesAndBesselIsocrystals"
+kind = "editorial"
+fp_rule = 1
+sections = 12
+digest = "d1a8d051afc8a7830e4c8e15b359577d96420cbd4b1bc551696db9a7aa87e3ce"
+note = "Suppliers only. Part of gap:equal-characteristic-central-sheaves is now cited from NearbyCyclesAndCentralSheaves §§9.4, 12.1–12.2, with its equivariance for Frobenius and the orientation of the Hecke operators. The gap keeps the monodromy filtration and the constituents. The statements to prove are unchanged."
+
+[[roadmap]]
+roadmap = "ReductiveGroupsPartII"
+kind = "strengthened"
+fp_rule = 1
+sections = 3
+digest = "f77bca978e547d4a709a6637c4e3c2fe418e074f5f9d31fcf6b4d9eed3c0519e"
+note = "Three new targets: cell-product-support in RG2.4.2, translation-length-absolute-roots in RG2.4.3 and iwasawa-iwahori in RG2.4.4."
+
+[[roadmap]]
+roadmap = "SmoothRepresentationsOfLocalGroups"
+kind = "strengthened"
+fp_rule = 1
+sections = 1
+digest = "a292edf63045ba84d1ea50b0a1d393af775b79dab98dd5c8a684e600cc7c8647"
+note = "SR.1.5 has a new target, iwahori-hecke-centre-coefficients, in place of a gap label for the centre of the Iwahori–Hecke algebra over a coefficient field."

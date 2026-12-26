@@ -5564,6 +5564,16 @@ Lem. 4.7, p. 14; [Richarz], (1.14) in the proof of Prop. 1.11, p. 123 (arXiv p. 
 *positive-depth-filtration-basis*; *affine-tits-system*.
 *Lean:* none (README-only).
 
+**Supports of products of cells.** (*cell-product-support*) For `w, w' ∈ W̃` the set `IẇI·Iẇ'I`
+lies in `⋃_{x ≤ w'} Iẇẋ I`, and also in `⋃_{y ≤ w} Iẏẇ'I`. *Proof.* Write `w' = s_1⋯s_kτ`
+reduced, so that `Iẇ'I = Iṡ_1I⋯Iṡ_kI·Iτ̇I`. By *simple-cell-multiplication* on the right,
+`Iv̇I·IṡI ⊆ Iv̇ṡI ∪ Iv̇I`. By induction on `k` the product lies in the union of the `Iẇẋ_0τ̇I`, where
+`x_0` is the product of a subword of `s_1, …, s_k`. By the subword property `x_0 ≤ s_1⋯s_k`, so
+`x_0τ ≤ w'`. The second inclusion follows by inversion, which preserves the length and the Bruhat
+order. ∎ For `w = w' = s` both bounds are `{1, s}`, and they are attained. *Needs:*
+*simple-cell-multiplication*; *length-and-bruhat-order*.
+*Lean:* none (README-only).
+
 **The Iwahori factorization.** (*iwahori-factorization*) Let `P = MN` be a `K`-parabolic with Levi
 `M ⊇ Z`, `N = ⟨U_a : a ∈ Φ_N⟩` and `N^-` the opposite unipotent group, and let `H` be attached to
 the apartment `A = A(S)` of `S ⊆ Z ⊆ M`: the Iwahori subgroup `P°_C` of an alcove `C ⊂ A`, a
@@ -5848,6 +5858,25 @@ from `Σ_E`. In *BruhatTits.Coinvariants*, prove `length_translation_eq_dominant
 *echelonnage-root-system*.
 *Lean:* none (README-only).
 
+**Lengths of translations and absolute roots.** (*translation-length-absolute-roots*) Let `L` be the
+completed maximal unramified extension of `E`. Then `G_L` is quasi-split. Let `T = Z` be the
+centralizer of a maximal `L`-split torus, `B ⊇ T` a Borel subgroup over `L`, and `2ρ ∈ X^*(T)` the sum
+of the absolute roots of `T` in `B`. The character `2ρ` is defined over `L`, so it pairs with
+`X_*(T)_I`. For `λ ∈ X_*(T)_I` dominant for `B` one has `ℓ(t^λ) = ⟨λ, 2ρ⟩`, and hence
+`⟨λ, 2ρ_Σ⟩ = ⟨λ, 2ρ⟩`. *Proof.* Replace `E` by a finite unramified extension, which does not change
+`L`. So assume that `S`, `B` and the alcove are defined over `E`, that `G` is residually split and
+that `σ` acts trivially on `X_*(T)_I`. The Kottwitz map `T(E) → X_*(T)_I` is then surjective, by its
+surjectivity over `L` and Lang's theorem for the parahoric subgroup `T(L)_0`. Choose `z ∈ T(E)` over `λ`
+or over `−λ`, such that `⟨a, v(z)⟩ ≤ 0` for all `B`-positive roots `a`. Since `ℓ(t^λ) = ℓ(t^{−λ})`,
+*double-coset-cardinalities* gives `#(IzI/I) = q^{ℓ(t^λ)}`. The number is also `[I : I ∩ zIz^{-1}]`,
+which is `δ_B(z)^{-1} = |det(Ad z | Lie U)|^{-1} = q^{ω(2ρ(z))}` by the third part of
+*iwahori-factorization*. By *kottwitz-homomorphism-torus* `ω(2ρ(z)) = ±⟨λ, 2ρ⟩`. Both `ℓ(t^λ)` and
+`⟨λ, 2ρ⟩` are nonnegative, so they are equal. The last formula follows from
+*translation-length-formula*. ∎ For the ramified `SU_3` attached to `L'/L`, with `λ` the generator
+of `X_*(T)_I = ℤ`, `⟨λ, 2ρ⟩ = 2`. *Needs:* *translation-length-formula*;
+*double-coset-cardinalities*; *iwahori-factorization*; RG2.1 *kottwitz-homomorphism-torus*.
+*Lean:* none (README-only).
+
 **Dominant double-coset normal form.** (*dominant-normal-form*) Write `W̃ = Λ ⋊ W_0` via a
 special vertex, with `Λ = X_*(T)_I` over `L` and `Λ = Λ_Z` over `E`, let `S` be its simple reflections and `^S W̃` the set of minimal elements of the left
 `W_0`-cosets. Every `w ∈ W̃` is uniquely `w = xt^λy` with `λ` dominant, `x, y ∈ W_0` and
@@ -6023,6 +6052,22 @@ Cor. (7.3.2) (ii), p. 165 (the cells); [Bruhat–Tits I], Prop. (4.4.3), p. 80; 
 statement is derived here from (7.3.1), (4.4.3) and Prop. (6.4.9), p. 136; no source states it in
 this form. *Needs:* *parahoric-double-cosets*; RG2.3 *parahoric-subgroup*;
 *iwahori-weyl-exact-sequences*; RG2.2 *stabilizers-and-fixers*.
+*Lean:* none (README-only).
+
+**The Iwasawa decomposition at Iwahori level.** (*iwasawa-iwahori*) Let `I` be the Iwahori subgroup of
+an alcove whose closure contains the special vertex `x`, and `P = ZU` as in *iwasawa-decomposition*.
+Then `G(K) = ⊔_{w ∈ W̃} U(K)ẇI`. *Proof.* Let `K_x = 𝒢°_x(O)`. By
+*reductive-quotient-of-special-fibre* the group `K_x/P_x^+` is the group of points of a reductive
+group over `κ`. In it `I` is the preimage of a minimal parabolic subgroup, `Z(K)_0` maps onto the points
+of the centralizer of the maximal split torus, and `U(K) ∩ K_x` maps onto the points of the unipotent
+radical of a second minimal parabolic subgroup with the same split torus. The Bruhat decomposition of
+this group gives `K_x = ⋃_{u ∈ W_0} (U(K) ∩ K_x) u̇ I`, because `P_x^+` is normal in `K_x` and
+contained in `I`, and `u̇` normalizes `Z(K)_0 ⊂ I`. By *iwasawa-decomposition* `G(K) = U(K)Z(K)K_x`, and
+`Z(K)` normalizes `U(K)`. So `G(K)` is the union of the `U(K)żu̇I`, and the elements `zu` exhaust
+`W̃`. For disjointness let `ẇ = uẇ'i` with `u ∈ U(K)` and `i ∈ I`. Choose `z ∈ Z(K)` with
+`zuz^{-1} ∈ I`. Then `Iżẇ I = Iżẇ'I`, so `zw = zw'` by *iwahori-bruhat-decomposition*, and
+`w = w'`. ∎ *Needs:* *iwasawa-decomposition*; *iwahori-bruhat-decomposition*; RG2.3
+*reductive-quotient-of-special-fibre*; ReductiveGroups layer 7.
 *Lean:* none (README-only).
 
 **Iwasawa decomposition for an arbitrary parabolic and its integral form.** (*iwasawa-parabolic-integral*)

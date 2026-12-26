@@ -1135,7 +1135,7 @@ For a split integral model and one leg, restriction induces equivalences `D^ULA(
 
 Algebraically closed complete untilt `C`; split integral model; bounded quasicompact support; prime-to-p/derived adic coefficients.
 
-Use the cellwise locally constant perfect criterion, whose restriction over the strictly local trait is an equivalence.
+Use the cellwise locally constant perfect criterion, whose restriction over the strictly local trait is an equivalence (NearbyCyclesAndCentralSheaves §1.2 for the restriction to `Spd C`).
 
 **Checks.**
 
@@ -1145,7 +1145,7 @@ Use the cellwise locally constant perfect criterion, whose restriction over the 
 
 ([FS](#source-fs), VI.6.7, p. 214; VI.7.4, pp. 217–219.)
 
-*Needs:* [ULA recognition by constant terms](#19-ula-recognition-by-constant-terms); [Integral bounded Grassmannian families](#030-integral-bounded-grassmannian-families); [Equal-characteristic Schubert models and coefficient comparison](#029-equal-characteristic-schubert-models-and-coefficient-comparison); AdicCoefficientsAndComparisons L1, `char-p-scheme-diamond-and-comparison-functor`; AdicCoefficientsAndComparisons L3, `rf-shriek-comparison-27-4`; EtaleDualityAndPerverseSheaves §2.2; AdicCoefficientsAndComparisons L3, `full-faithfulness-27-2`; AdicCoefficientsAndComparisons L3, `commutation-and-adjoints-27-1-27-3`.
+*Needs:* NearbyCyclesAndCentralSheaves §1.2; [ULA recognition by constant terms](#19-ula-recognition-by-constant-terms); [Integral bounded Grassmannian families](#030-integral-bounded-grassmannian-families); [Equal-characteristic Schubert models and coefficient comparison](#029-equal-characteristic-schubert-models-and-coefficient-comparison); AdicCoefficientsAndComparisons L1, `char-p-scheme-diamond-and-comparison-functor`; AdicCoefficientsAndComparisons L3, `rf-shriek-comparison-27-4`; EtaleDualityAndPerverseSheaves §2.2; AdicCoefficientsAndComparisons L3, `full-faithfulness-27-2`; AdicCoefficientsAndComparisons L3, `commutation-and-adjoints-27-1-27-3`.
 
 ### Perverse descent and flatness
 
@@ -2047,7 +2047,7 @@ Provide the following API.
 
 Assume `E/ℚ_p` finite, 𝓚 a connected parahoric `O_E`-model of a connected reductive group, and μ a geometric cocharacter conjugacy class. Over its reflex-field base, construct `𝓜_{𝓚,μ}` as the v-closure of the generic Schubert bound in the integral Grassmannian. Identify its reduced special fibre with `A_{𝓚,μ}`. No minuscule or tame-ramification hypothesis is imposed.
 
-Construct the bounded nearby-cycle comparison on these models, its constant-term compatibility and its support calculation from generic Satake. These supply the special-fibre identification, as in AGLR §§6.1–6.5.
+Construct the bounded nearby-cycle comparison on these models, its constant-term compatibility and its support calculation from generic Satake. These supply the special-fibre identification, as in AGLR §§6.1–6.5. The general properties of the nearby-cycle functor on bounded ULA objects of the integral Hecke stack, that is the extension over `Spd O_C`, the compatibility with convolution and the formula for constant terms, are in NearbyCyclesAndCentralSheaves §2.5. This section owns the integral local models, their special fibres and the supports.
 
 Provide the following API.
 
@@ -2063,7 +2063,7 @@ Provide the following API.
 
 ([AGLR](#source-aglr), Definition 4.11 and Example 4.12, p. 26, Propositions 6.7 and 6.13, pp. 33, 35, and Theorem 6.16, p. 36.)
 
-*Needs:* [Bounded admissible affine flag loci](#037-bounded-admissible-affine-flag-loci); [Integral parahoric ind-properness](#032-integral-parahoric-ind-properness); [Normalized equivalence](#416-normalized-integral-satake-equivalence); VStackSheavesAndLisseCategories VS1; DiamondSixOperations §§S2–S5; ReductiveGroupsPartII RG2.4; SchemeAndStackFoundations §§4.7–4.8, 4.14.
+*Needs:* [Bounded admissible affine flag loci](#037-bounded-admissible-affine-flag-loci); [Integral parahoric ind-properness](#032-integral-parahoric-ind-properness); [Normalized equivalence](#416-normalized-integral-satake-equivalence); VStackSheavesAndLisseCategories VS1; DiamondSixOperations §§S2–S5; ReductiveGroupsPartII RG2.4; SchemeAndStackFoundations §§4.7–4.8, 4.14; NearbyCyclesAndCentralSheaves §2.5.
 
 ### 4.18 Functoriality of integral local models
 

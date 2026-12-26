@@ -516,13 +516,15 @@ Frobenius has on it the eigenvalues `c_q^{k}`, each with multiplicity `dim H^{k}
 pp. 270–271; Xu–Zhu proof of Proposition 4.4.5, p. 50); (iii) the nearby-cycle fibre at `0` of `Kl_W^rig(ψφ)`
 has the same Frobenius characteristic polynomial. Route: nearby cycles commute with the proper pushforward of
 the base-point formula of §1.5, so `Ψ_0(Kl_W)` is the compactly supported cohomology of the clean datum
-against `Ψ(IC_W)` over the trivial bundle; by gap:equal-characteristic-central-sheaves, `Ψ(IC_W)` has unipotent
-monodromy and the stated Jordan–Hölder constituents; a constituent `IC_w` with `w` of positive length is pulled
+against `Ψ(IC_W)` over the trivial bundle (NearbyCyclesAndCentralSheaves §12.2, with the level at `∞` as further
+level, over an algebraic closure of `k`; by its statement (7) this is equivariant for the decomposition group
+at `0`, so for geometric Frobenius); by its §9.4 `Ψ(IC_W)` is an Iwahori-equivariant perverse sheaf with unipotent
+monodromy, and by gap:equal-characteristic-central-sheaves it has the stated Jordan–Hölder constituents; a constituent `IC_w` with `w` of positive length is pulled
 back from a partial flag variety of a larger parahoric, so its Hecke operator kills the `(V, ψφ)`-equivariant
 clean datum, and only the length-zero constituents contribute; the agreement of the monodromy and weight
 filtrations then makes the monodromy principal. For (iii) apply the nearby cycles and the independence of
 trace functions of gap:arithmetic-d-module-operations to the same construction (Xu–Zhu, proof of
-Proposition 4.4.5, p. 50). *Needs:* §§1.3–1.6; gap:equal-characteristic-central-sheaves;
+Proposition 4.4.5, p. 50). *Needs:* §§1.3–1.6; NearbyCyclesAndCentralSheaves §§9.4, 12.1–12.2; gap:equal-characteristic-central-sheaves;
 gap:arithmetic-d-module-operations; GlobalShtukasAndFunctionFieldLanglands §§1.4, 1.9.
 
 **Checks.**
@@ -548,8 +550,8 @@ gap:arithmetic-d-module-operations; GlobalShtukasAndFunctionFieldLanglands §§1
 
 ### Dependencies
 
-Layer 0; GlobalShtukasAndFunctionFieldLanglands §§0.1, 1.1–1.9, gap:relative-level-geometry and
-gap:equal-characteristic-central-sheaves; gap:arithmetic-d-module-operations; SpringerResolutionAndCharacteristicCycles Layer 9;
+Layer 0; GlobalShtukasAndFunctionFieldLanglands §§0.1, 1.1–1.9, gap:relative-level-geometry;
+NearbyCyclesAndCentralSheaves §§9.4, 12.1–12.2; gap:equal-characteristic-central-sheaves; gap:arithmetic-d-module-operations; SpringerResolutionAndCharacteristicCycles Layer 9;
 PadicDifferentialEquationsAndRigidCohomology §§RD.6.42, RD.6.47; DeligneWeightsAndPurity DWP.8;
 EtaleCohomologyFoundations §§F.2.1–F.2.7, F.4.1–F.4.6; ReductiveGroups Layers 1, 10.
 
@@ -2312,8 +2314,10 @@ It leaves to other roadmaps, by section:
   sheaves on the stacks involved with their Grothendieck–Lefschetz trace formula over `𝔽_q`, fusion
   and the `ℓ`-adic geometric Satake equivalence over finite
   fields: **GlobalShtukasAndFunctionFieldLanglands** Layers 0–1; the relative geometry over a
-  mixed-characteristic base and Gaitsgory's equal-characteristic central sheaves are supplier gaps
-  there, and V. Lafforgue's `p`-adic estimate is its §1.22;
+  mixed-characteristic base is a supplier gap there, and V. Lafforgue's `p`-adic estimate is its §1.22;
+- Gaitsgory's central sheaves over a curve, their unipotent monodromy, and nearby cycles of Hecke operators:
+  **NearbyCyclesAndCentralSheaves** §§9.4, 12.2; the weights and the constituents of these sheaves are a
+  supplier gap without an owner;
 - Bruhat–Tits and parahoric group schemes, Moy–Prasad filtrations and the Iwahori–Weyl group:
   **ReductiveGroupsPartII** RG2.3.3, RG2.3.6, RG2.4.1;
 - pinned Chevalley–Demazure groups, representations, structure theory and highest weights:
@@ -2459,13 +2463,25 @@ Frobenius classes at closed points.
   and finite-order central character, the Newton point of the Satake parameter at
   every unramified place `v`, normalized by `v(q_v) = 1`, is dominated by half the sum of the
   positive coroots of the dual group (V. Lafforgue 2011, Proposition 2.1).
-- What GlobalShtukasAndFunctionFieldLanglands must provide (gap:equal-characteristic-central-sheaves):
-  for a split connected reductive group `G` over a finite field `k`, `ℓ` invertible in `k`, and the
-  Beilinson–Drinfeld degeneration over `𝔸¹_k` of the affine Grassmannian on `𝔸¹ − {0}` to the affine flag
-  variety of the Iwahori subgroup at `0`, Gaitsgory's nearby cycles `Ψ(IC_μ)` of the intersection
-  complexes of the Schubert varieties `Gr_{≤μ}`: they are Iwahori-equivariant perverse sheaves on which
-  inertia acts unipotently, their formation commutes with proper pushforward along the Hecke stacks of
-  §§1.1–1.3, their monodromy filtration is their weight filtration, and their semisimplification is a sum of
+
+### From TauCetiRoadmap.NearbyCyclesAndCentralSheaves
+
+- §9.4: for a split connected reductive group `G` over an algebraic closure of `k`, the Beilinson–Drinfeld
+  degeneration of the affine Grassmannian on `𝔸¹ − {0}` to the affine flag variety of the Iwahori subgroup at
+  `0`, and the nearby cycles `Ψ(IC_W)` of the Satake sheaves with coefficients algebraic over `ℚ_ℓ`: they are
+  Iwahori-equivariant perverse sheaves on which inertia acts unipotently, through its quotient `ℤ_ℓ(1)`.
+- §§12.1–12.2: the nearby cycles at `0` of `Hk_W(M)` are the convolution of `Ψ(IC_W)` with `M`, for sheaves on
+  bundles with Iwahori level at `0` and further level at a finite set of points away from `0`, here `I(2)` at `∞`.
+  If `M` is defined over the finite field `k`, this isomorphism is equivariant for the decomposition group at `0`,
+  which acts on `Ψ(IC_W)` and on `M` (§12.2(7)).
+- Orientation: `Hk_W` of §1.5 pulls back along `pr_1` and pushes forward along `pr_2`. The Hecke operator of that
+  section pulls back along `P_1` and pushes forward along `P_0`. So take the first bundle here as `P_1` and the second
+  one as `P_0`. The kernel there is attached to the modification from `P_0` to `P_1`. If `IC_W` is attached to the
+  modification from the first bundle to the second one, apply the inversion of modifications to the kernel. It is an
+  isomorphism of the family over the curve, so it commutes with `Ψ`, and it keeps the actions of inertia and Frobenius.
+  It replaces `IC_μ` by `IC_(−w₀μ)`.
+- What no roadmap supplies (gap:equal-characteristic-central-sheaves): over the finite field `k`, the
+  monodromy filtration of `Ψ(IC_μ)` is its weight filtration, and its semisimplification is a sum of
   Tate twists `IC_w(−i)` of intersection complexes of Iwahori orbit closures, `w` in the Iwahori–Weyl group,
   in which `IC_τ(−i)`, for `τ` the length-zero element indexing the zero-dimensional orbit of the support,
   occurs as many times as the `2i`-th intersection Betti number of `Gr_{≤μ}` (Gaitsgory, Theorem 2, p. 5;
