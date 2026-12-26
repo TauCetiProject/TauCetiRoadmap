@@ -75,9 +75,9 @@ field of p is defined by ω(H_p, ·) = dp, Tau Ceti's `TauCeti.SymplecticForm.ha
 so H_p = ⟨∂_ξ p, ∂_x⟩ − ⟨∂_x p, ∂_ξ⟩, Zworski's H_p (Zworski, §2.2, p. 20). The Poisson bracket is
 {p, q} = H_p q = ⟨∂_ξ p, ∂_x q⟩ − ⟨∂_x p, ∂_ξ q⟩, Zworski's. Tau Ceti's
 `TauCeti.SymplecticForm.poissonBracket ω F G` is dF(X_G), so {p, q} is
-`ω.poissonBracket q p`; SymplecticGeometry's bracket df(X_g) is likewise {g, f} here. κ_t = exp(tH_p)
-is the flow. Hamilton's equations read ẋ = ∂_ξ p, ξ̇ = −∂_x p; for p = x² + ξ² on ℝ² the flow turns
-clockwise in the (x, ξ)-plane.
+`ω.poissonBracket q p` (`poissonBracket_eq_stdSymplecticForm`); SymplecticGeometry's bracket
+df(X_g) is likewise {g, f} here. κ_t = exp(tH_p) is the flow. Hamilton's equations read
+ẋ = ∂_ξ p, ξ̇ = −∂_x p; for p = x² + ξ² on ℝ² the flow turns clockwise in the (x, ξ)-plane.
 
 **Fourier transform and quantization.** D = −i∂. The semiclassical Fourier transform is
 F_h u(ξ) = ∫ e^{−i⟨x, ξ⟩/h} u(x) dx; in terms of Mathlib's `𝓕` (with e^{−2πi⟨x, ζ⟩}) it is
@@ -136,8 +136,8 @@ pp. 72–73).
   m₁ ≤ C m₂; S_{δ}(m) ⊆ S_{δ′}(m) for δ ≤ δ′.
 - If a ∈ S(m) is real with a ≥ γ m for some γ > 0, then 1/a ∈ S(1/m), and f ∘ a ∈ S(1) for every
   f ∈ C^∞(ℝ) with bounded derivatives when a ∈ S(1).
-- **Comparison with Tau Ceti's global symbols.** If a family satisfies Tau Ceti's
-  `TauCeti.IsSemiclassicalSymbol I δ s a` on E = ℝ^{2n} (the seminorms
+- **Comparison with Tau Ceti's global symbols** (`mem_symbolClass_of_isSemiclassicalSymbol`). If a
+  family satisfies Tau Ceti's `TauCeti.IsSemiclassicalSymbol I δ s a` on E = ℝ^{2n} (the seminorms
   `TauCeti.semiclassicalSymbolSeminorm`, which gain one power of ⟨z⟩ per derivative), then a lies in
   S_δ(⟨z⟩^s) on I. The converse fails: S_δ(m) asks for no gain.
 
@@ -175,14 +175,15 @@ the h-parameter analogue of PseudodifferentialOperators §2.2, which sums in the
 
 ### 1.3 Quantization on Schwartz space and tempered distributions
 
-Define `semiclassicalQuantization t h a` = Op_t(a) for 0 ≤ t ≤ 1 and `weylQuantization h a` = a^w on
+Define the quantization Op_t(a) for 0 ≤ t ≤ 1 and `weylQuantization h a` = a^w on
 Schwartz space, as the iterated oscillatory integral of the conventions (the y-integral first,
 which decays rapidly in ξ), and prove its basic theory (Zworski, §§4.1–4.2 and Theorems 4.1, 4.16,
 pp. 56–75).
 
-- For a ∈ S_δ(m), Op_t(a) is a continuous linear map 𝓢(ℝⁿ) → 𝓢(ℝⁿ), with seminorm bounds
-  uniform in h ∈ (0, h₀] up to a factor h^{−M} for some M depending on the seminorm, and extends by
-  duality to a continuous linear map 𝓢′(ℝⁿ) → 𝓢′(ℝⁿ) (Zworski, Theorem 4.16, p. 75).
+- For a ∈ S_δ(m), Op_t(a) (`exists_schwartz_weylQuantization` for t = 1/2 and δ = 0) is a continuous
+  linear map 𝓢(ℝⁿ) → 𝓢(ℝⁿ), with seminorm bounds uniform in h ∈ (0, h₀] up to a factor h^{−M} for
+  some M depending on the seminorm, and extends by duality to a continuous linear map
+  𝓢′(ℝⁿ) → 𝓢′(ℝⁿ) (Zworski, Theorem 4.16, p. 75).
 - Its Schwartz kernel is (2πh)^{−n} ∫ e^{i⟨x − y, ξ⟩/h} a(tx + (1 − t)y, ξ) dξ, a partial inverse
   Fourier transform in ξ, for a ∈ 𝓢(ℝ^{2n}); Op_t is injective on symbols.
 - Adjoints: ⟨Op_t(a) u, v⟩ = ⟨u, Op_{1−t}(ā) v⟩ for u, v ∈ 𝓢; in particular a^w is symmetric on
@@ -206,9 +207,9 @@ pp. 56–75).
 
 **Checks.**
 
-- n = 1, a = xξ: Op_1(a) = x hD, Op_0(a) = hD x = x hD − ih, and a^w = ½(x hD + hD x) =
-  x hD − ih/2 (Zworski, (4.1.8), p. 57). A quantization without the factor 1/h in the phase gives
-  [x, Op(ξ)] = i instead of ih.
+- n = 1, a = xξ: Op_1(a) = x hD, Op_0(a) = hD x = x hD − ih, and a^w = ½(x hD + hD x) = x hD − ih/2
+  (Zworski, (4.1.8), p. 57; the last is `weylQuantization_mul_fst_snd`). A quantization without the
+  factor 1/h in the phase gives [x, Op(ξ)] = i instead of ih.
 - [x^w, ξ^w] = [x, hD] = ih = (h/i){x, ξ}, since {x, ξ} = −1 in the bracket convention.
 - (x² + ξ²)^w = −h²∂² + x², whose eigenfunctions are the scaled Hermite functions
   h^{−1/4} ψ_k(h^{−1/2}x) with eigenvalues (2k + 1)h, by Tau Ceti `TauCeti.hermiteFunction_oscillator`
@@ -254,8 +255,9 @@ partial Fourier transforms and Hermite functions.
 
 ### 2.1 Composition and the Moyal product
 
-**Composition** (`weylQuantization_comp`). For a ∈ S_δ(m₁), b ∈ S_δ(m₂), 0 ≤ δ ≤ 1/2, there is
-a # b ∈ S_δ(m₁m₂) with a^w ∘ b^w = (a # b)^w on 𝓢, given by
+**Composition** (`weylQuantization_comp` states δ = 0 and the expansion to second order). For
+a ∈ S_δ(m₁), b ∈ S_δ(m₂), 0 ≤ δ ≤ 1/2, there is a # b ∈ S_δ(m₁m₂) with a^w ∘ b^w = (a # b)^w on 𝓢,
+given by
 
     a # b (x, ξ) = e^{ihA(D)} (a(x, ξ) b(y, η)) |_{y = x, η = ξ},
     A(D) = ½ (⟨D_ξ, D_y⟩ − ⟨D_x, D_η⟩),
@@ -447,8 +449,8 @@ identity against the spectral measure.
   which is Cauchy–Pompeiu at λ = 0.
 - For a scalar A the formula holds for every compactly supported C¹ extension, almost analytic or
   not, for example f̃(x + iy) = f(x)χ(y). What almost analyticity buys is convergence for operators:
-  the integral is bounded by (1/π) ∫ |∂_z̄ f̃| |Im z|⁻¹ dm, which diverges for f(x)χ(y), whose
-  ∂_z̄ f̃ = f′(x)χ(y)/2 does not vanish on ℝ.
+  the integral is bounded by (1/π) ∫ |∂_z̄ f̃| |Im z|⁻¹ dm, which diverges for f(x)χ(y): near ℝ,
+  where χ = 1, its ∂_z̄ f̃ is f′(x)/2, which does not vanish identically.
 
 ### 3.3 The functional calculus in the symbol class
 
@@ -553,12 +555,21 @@ remainder after N terms being O_{S(⟨z⟩^{−K})}(h^N) for every K. The same h
 q = q⁰ + h q¹ with q¹ a family in C_c^∞ supported in a fixed compact set and bounded in S, κ_t
 being the flow of q⁰.
 
-*Proof route.* Zworski's: B(t) = F(t)⁻¹ A F(t) and B₀(t) = (a ∘ κ_t)^w satisfy
-∂_t B₀ = (i/h)[Q, B₀] + O_{L²→L²}(h) by §2.1, so B − B₀ = O(h) by Duhamel; the same argument for
-ad_{l^w}-commutators gives the Beals bounds of §2.3, so B(t) = b_t^w with b_t ∈ S(m). For the full
-expansion, solve ∂_t b_{t,j} = {q_t, b_{t,j}} + c_{t,j} with c_{t,j} a finite sum of derivatives of
-q_t times derivatives of b_{t,i}, i < j, so that by the transport along κ_t the supports stay in
-κ_t⁻¹(supp a).
+*Proof route.* For q independent of t, Zworski's: B(t) = F(t)⁻¹ A F(t) and B₀(t) = (a ∘ κ_t)^w
+satisfy ∂_t B₀ = (i/h)[Q, B₀] + O_{L²→L²}(h) by §2.1, so B − B₀ = O(h) by Duhamel. For q_t
+depending on t that equation fails, since ∂_t B = (i/h) F⁻¹[Q(t), A] F is then not (i/h)[Q(t), B];
+argue in the initial time instead. Fix t, let κ_{t,s} = κ_t ∘ κ_s⁻¹ be the flow from time s to
+time t and c_s = a ∘ κ_{t,s}, so that ∂_s c_s = −{q_s, c_s}. Then
+
+    ∂_s (F(s)⁻¹ c_s^w F(s)) = F(s)⁻¹ ((i/h)[Q(s), c_s^w] + (∂_s c_s)^w) F(s) = O_{L²→L²}(h)
+
+by §2.1, and integrating over 0 ≤ s ≤ t gives F(t)⁻¹ a^w F(t) − (a ∘ κ_t)^w = O(h). The same
+argument for ad_{l^w}-commutators gives the Beals bounds of §2.3, so F(t)⁻¹ a^w F(t) = b_t^w with
+b_t ∈ S(m). For the full expansion, take c_s ∼ Σ h^j c_{s,j} with c_{t,0} = a and c_{t,j} = 0 for
+j ≥ 1, solving ∂_s c_{s,j} = −{q_s, c_{s,j}} − r_{s,j} with r_{s,j} a finite sum of derivatives of
+q_s times derivatives of c_{s,i}, i < j, taken from the higher terms of §2.1, so that the
+derivative above is O(h^N); by transport along κ_{t,s}, supp c_{s,j} ⊆ κ_{t,s}⁻¹(supp a), and
+b_{t,j} = c_{0,j}.
 
 *Needs:* §§2.1–2.3, 4.1; Mathlib `ContinuousLinearMap` and `HasDerivAt`.
 
@@ -567,6 +578,9 @@ q_t times derivatives of b_{t,i}, i < j, so that by the transport along κ_t the
 - For quadratic q, which is not compactly supported and is treated in §9.1, the conclusion holds
   with b_t = a ∘ κ_t exactly: F(t)⁻¹ x F(t) = x cos 2t + hD sin 2t for q = x² + ξ².
 - For q = 0, F(t) = I, κ_t = id and b_t = a.
+- The equation ∂_t (a ∘ κ_t)^w = (i/h)[Q(t), (a ∘ κ_t)^w] + O(h) fails for q_t depending on t: on
+  ℝ, for q_t = (1 − t)x²/2 + tξ²/2 and a = x, ∂_t(a ∘ κ_t) = tξ − t²x + O(t³) while
+  {q_t, a ∘ κ_t} = tξ − t²x/2 + O(t³), and both sides are exact for quadratic symbols.
 
 ### 4.3 Egorov's theorem for Schrödinger propagators
 
@@ -662,12 +676,14 @@ p. 104), P = p^w, and μ a defect measure of a bounded family u_j as in §5.2.
 
 - **Support**. If ‖P u_j‖ = o(1), then
   supp μ ⊆ p⁻¹(0) (Zworski, Theorem 5.3, p. 104).
-- **Invariance** (`semiclassicalMeasure_invariant`). If ‖P u_j‖ = o(h_j), then ∫ {p, a} dμ = 0 for
-  every a ∈ C_c^∞ (Zworski, Theorem 5.4, p. 105). If moreover the Hamiltonian flow κ_t of p is
-  complete, as it is for the confining symbols of §4.1 and when ∂^α p = O(⟨ξ⟩^k) for |α| = 1, then
-  μ is invariant under κ_t for every t: (κ_t)_* μ = μ. Without completeness the flow need not
-  exist: p = ξ(1 + x²) on ℝ, |p| ≥ |ξ|, has the trajectories x = tan(t + c) on p⁻¹(0), and
-  u = π^{−1/2}(1 + x²)^{−1/2} has p^w u = 0 and defect measure dx/(π(1 + x²)) ⊗ δ_{ξ=0}.
+- **Invariance** (`semiclassicalMeasure_invariant` states its first sentence, with the support and
+  total-mass bullets, for P = −h²Δ + V − E with V confining). If ‖P u_j‖ = o(h_j), then
+  ∫ {p, a} dμ = 0 for every a ∈ C_c^∞ (Zworski, Theorem 5.4, p. 105). If moreover the
+  Hamiltonian flow κ_t of p is complete, as it is for the confining symbols of §4.1 and when
+  ∂^α p = O(⟨ξ⟩^k) for |α| = 1, then μ is invariant under κ_t for every t: (κ_t)_* μ = μ. Without
+  completeness the flow need not exist: p = ξ(1 + x²) on ℝ, |p| ≥ |ξ|, has the trajectories
+  x = tan(t + c) on p⁻¹(0), and u = π^{−1/2}(1 + x²)^{−1/2} has p^w u = 0 and defect measure
+  dx/(π(1 + x²)) ⊗ δ_{ξ=0}.
 - **Total mass for confining Schrödinger operators.** If V is confining, ‖u_j‖ = 1 and
   ‖(P − E)u_j‖ = o(1) for P = −h²Δ + V, then μ is a probability measure carried by the compact set
   p⁻¹(E).
@@ -709,7 +725,8 @@ a(x₀, ξ₀) ≠ 0 and ‖a^w u‖_{L²} = O(h^∞) (Zworski, §8.4.2, pp. 188
 - WF_h of a coherent state at (x₀, ξ₀) is {(x₀, ξ₀)}; WF_h of e^{iφ/h}b is the graph of ∇φ over
   supp b.
 - WF_h(u) = ∅ for u = e^{−1/h}f; WF_h(u) does not see the frequency of an h-independent
-  oscillation: for u = e^{ix}f, WF_h(u) ⊆ {ξ = 0}.
+  oscillation: for u = e^{ix}f with f ∈ 𝓢 independent of h, WF_h(u) ⊆ {ξ = 0}. For f merely
+  in L² this fails: f = 1_{[0,1]} gives WF_h(u) ⊇ {0, 1} × (ℝ ∖ 0).
 
 ### Examples
 
@@ -761,7 +778,8 @@ on C, the Hessian of φ is nondegenerate on the normal bundle N C (φ is *Morse�
 dφ ≠ 0 on K ∖ C for a compact K ⊆ U. Then φ is constant, = φ_r, on each component C_r of C, and the
 signature σ_r of the normal Hessian is constant on C_r.
 
-**Clean stationary phase** (`stationaryPhase_morseBott`). For every k there are differential
+**Clean stationary phase** (`stationaryPhase_morseBott` states the leading term in adapted
+coordinates). For every k there are differential
 operators L_{r,j} of order 2j on C_r, with L_{r,0} a = a |det Hess_N φ|^{−1/2}, such that for every
 amplitude a ∈ C_c^∞(K) and h small
 
@@ -870,7 +888,8 @@ transport term.
 **Checks.**
 
 - p = |ξ|², P = −h²Δ: P(e^{iφ/h}a) = e^{iφ/h}(|∇φ|²a − ih(2∇φ · ∇a + (Δφ)a) − h²Δa), with
-  v = 2∇φ, div v = 2Δφ, and r_h = −Δa exactly.
+  v = 2∇φ, div v = 2Δφ, and r_h = −Δa exactly; `schrodinger_wkb` adds V, which enters only the
+  eikonal term.
 - p = xξ on ℝ: p^w = x hD − ih/2 and p^w(e^{iφ/h}a) = e^{iφ/h}(xφ′a + (h/i)(x a′ + ½ a)), with
   v = x and div v = 1; the ½ comes from the Weyl quantization, and the standard quantization x hD
   would give (h/i) x a′ instead.

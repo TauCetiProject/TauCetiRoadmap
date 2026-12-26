@@ -211,8 +211,9 @@ theorem stationaryPhase_morseBott {d k : ℕ} {φ : E d × E k → ℝ} (hφ : C
 
 /-! ## Layer 7: WKB states and Bohr–Sommerfeld quasimodes -/
 
-/-- **7.1** The WKB identity for `−h²Δ + V`, for `h ≠ 0` (Guillemin–Sternberg, §1.3; README §7.1, first
-check): exact, with the eikonal term, the transport term and the remainder `−h²Δa`. -/
+/-- **7.1** Check: the WKB identity for `−h²Δ + V`, for `h ≠ 0` (Guillemin–Sternberg, §1.3;
+README §7.1, first check): exact, with the eikonal term, the transport term and the remainder
+`−h²Δa`. -/
 theorem schrodinger_wkb {h : ℝ} (hh : h ≠ 0) (V : E n → ℝ) {φ : E n → ℝ} {a : E n → ℂ}
     (hφ : ContDiff ℝ 2 φ) (ha : ContDiff ℝ 2 a) (x : E n) :
     schrodinger h V (fun y => exp (I * φ y / h) * a y) x =
