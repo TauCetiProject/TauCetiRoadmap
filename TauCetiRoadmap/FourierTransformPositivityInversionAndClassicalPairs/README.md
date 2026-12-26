@@ -561,8 +561,6 @@ here; they are not targets of this roadmap.
 - The radial Fourier transform is Tau Ceti's
   (`TauCeti/Analysis/SpecialFunctions/Bessel/Zonal/Fourier.lean`), whose statement on `ℝⁿ` is
   [SpecialFunctionsMotionGroupsBessel](../SpecialFunctionsMotionGroupsBessel/README.md) §5.3.
-  ScalarDiffractionAndFourierOptics §4.3 computes the transform of the indicator of a disc in `ℝ²`
-  through it, the ball of 2.1 at `n = 2`.
 - Sonine's integral, Basset's integral, DLMF 10.32.10 and the discontinuous integrals are
   [SpecialFunctionsBessel](../SpecialFunctionsBessel/README.md) §§5.1, 11.1, 11.2; the `J₀` and
   Basset pairs and subordination are their Fourier forms.

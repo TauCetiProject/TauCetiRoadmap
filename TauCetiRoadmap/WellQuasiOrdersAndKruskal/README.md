@@ -546,10 +546,8 @@ a well-quasi-order whose infinite subsets are not well-quasi-ordered by dominati
 of Kruskal's theorem in proof theory, the ordinal `Γ₀` and Friedman's finite forms; the graph
 minor theorem; transitivity of the path orders; path orders with quasi-precedences; the
 Knuth–Bendix order and polynomial interpretations as targets; confluence and completion; the
-strong normalisation of the simply typed lambda calculus (SimplyTypedLambdaCalculus, an open
-roadmap, not on main, proves it by Tait's reducibility method; this roadmap does not depend on that
-one); every procedure that decides an order or completes
-a rewrite system.
+strong normalisation of the simply typed lambda calculus; every procedure that decides an order or
+completes a rewrite system.
 
 ## Exact supplier contracts
 

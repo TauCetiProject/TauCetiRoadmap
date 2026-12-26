@@ -248,9 +248,7 @@ Route.
   slit plane and `|x − y|` is analytic off the diagonal. It extends holomorphically in `x` to a
   complex neighbourhood of `closure (ball x₀ ρ)`, uniformly in `y ∈ ∂B`, so the integral does too.
 
-For `d = 3` and `u` of class `C²` near `closure D`, the interior representation coincides with
-the Helmholtz–Kirchhoff formula of ScalarDiffractionAndFourierOptics, which assumes a divergence
-theorem on the domain instead of a `C²` boundary.
+For `d = 3` the interior representation is the Helmholtz–Kirchhoff integral formula.
 
 *Needs:* 1.1; BoundaryIntegralEquationsAndBoundaryElements §§1.4, 2.1; GeometricMeasureTheory §6.2.
 
@@ -1833,22 +1831,6 @@ Other roadmaps:
   kernels on subsets of Euclidean space and the Fredholm alternative in dual systems. The Fredholm
   alternative for a single compact operator is Mathlib's
   `IsCompactOperator.hasEigenvalue_or_mem_resolventSet`.
-- **ScalarDiffractionAndFourierOptics** states, in its §1.1, the outgoing
-  kernel `e^(ik|x|)/(4π|x|)` on `EuclideanSpace ℝ (Fin 3)` for complex `k`. In its §1.2 it states
-  the Helmholtz–Kirchhoff formula on bounded domains in `ℝ³` that satisfy a divergence theorem.
-  - For `d = 3` and real `k > 0`, the kernel of 1.1 and its equation off the origin are its §1.1
-    on another carrier, after a linear isometry. The comparison, the behaviour at the origin and
-    the distributional equation of 1.1 are not there.
-  - For `d = 3`, twice continuously differentiable domains and `u` of class `C²` near
-    `closure D`, the interior representation of 1.2 is its §1.2.
-  - Each roadmap proves its own form and consumes nothing from the other. The link between the
-    two kernels is `helmholtzKernel_eq_of_finrank_two`: through it and a linear isometry onto
-    `EuclideanSpace ℝ (Fin 3)`, the kernel of 1.1 for `d = 3` is that roadmap's kernel at real
-    `k > 0`.
-  - Its half-space radiation, Rayleigh–Sommerfeld diffraction, angular spectrum and Fresnel and
-    Fraunhofer approximations are not here. Its list of what it does not treat names exterior
-    uniqueness and Rellich's lemma, two-dimensional problems with Hankel functions and vector
-    diffraction, which Layers 2–3 and 9–11 own.
 
 Out of scope:
 

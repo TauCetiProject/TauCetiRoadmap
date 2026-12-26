@@ -575,13 +575,12 @@ single-channel and unstrided.
 - NewtonTypeMethodsAndAlgorithmicDifferentiation, Layers 7–8, treats reverse-mode differentiation of
   programs and its cost. The gradients of 1.2 and the derivatives of 4.1–4.2 are closed-form
   statements about one layer, not instances of it; nothing of it is used.
-- The open roadmap EquivariantLayersAndConvolutionalNetworks composes the valid one-dimensional
+- EquivariantLayersAndConvolutionalNetworks composes the valid one-dimensional
   convolutions of Neuromanifolds (the special case of `conv2d` above) without padding or biases, and
   its remark on group convolutions over finite groups, which states no target, includes after
   reversing the kernel the circular cross-correlation of Layer 2 (the group `ℤ/n × ℤ/n'`). It has no
-  adjoint, spectrum, operator norm or pooling statement. The open roadmaps
-  NormalizationLayersAndScaleInvariance and SoftmaxCrossEntropyAndAttention treat normalization,
-  softmax and attention layers and share no object with this roadmap.
+  adjoint, spectrum, operator norm or pooling statement. SoftmaxCrossEntropyAndAttention treats
+  softmax and attention layers and shares no object with this roadmap.
 - Not treated: dilated, grouped and depthwise-separable convolutions as separate objects (a
   depthwise layer is a kernel vanishing off `o = c`); average pooling; the projection of a layer
   onto an operator-norm ball (Sedghi–Gupta–Long, §3); the Clarke Jacobian of max pooling;

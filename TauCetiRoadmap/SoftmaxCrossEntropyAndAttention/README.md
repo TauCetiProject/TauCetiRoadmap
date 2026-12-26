@@ -500,8 +500,7 @@ item:
 - FirstOrderOptimization owns gradient methods and their rates for functions with Lipschitz
   gradient; none of them is restated.
 - HopfieldNetworks treats the modern Hopfield energy, whose update is a softmax-weighted mean of
-  patterns, and puts attention layers out of its scope; ReinforcementLearningConvergence uses
-  bounds on the first two derivatives of softmax policy rows along a line;
+  patterns, and puts attention layers out of its scope;
   EquivariantLayersAndConvolutionalNetworks treats permutation-equivariant linear layers and
   functions of sets, not attention. Attention commutes with permuting the
   queries, and self-attention with permuting the tokens; these are short calculations and are
