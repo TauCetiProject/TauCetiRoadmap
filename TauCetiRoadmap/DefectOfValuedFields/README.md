@@ -629,9 +629,11 @@ all terms of degree `δ`; lifting each `C_e` to `c_e ∈ K` with `sym(c_e) = C_e
 line times a relation in `κ`. (b) The terms `c^p·tᵃ·uᵇ` with distinct `a` have values in distinct
 cosets of `pΓ`, and for fixed `a` the residues of the `uᵇ` are linearly independent over `κᵖ`; there are
 `p^(ρ+τ) = (Γ : pΓ)·[κ : κᵖ]` monomials. Conversely, among `pᵐ` valuation-independent p-monomials, those
-whose values lie in one coset of `pΓ` become, after division by a `p`-th power of that value, units with
-residues linearly independent over `κᵖ`. (c) A valuation p-basis gives `pⁿ ≤ (Γ : pΓ)·[κ : κᵖ] ≤ pⁿ` by
-(b), and conversely a family as in (b) has `n` members when equality holds, so it is a p-basis.
+whose values lie in one coset of `pΓ` become, after division by one of them and by suitable `p`-th powers,
+units with residues linearly independent over `κᵖ`; so each of the `(Γ : pΓ)` cosets holds at most
+`[κ : κᵖ]` of them, and `pᵐ ≤ (Γ : pΓ)·[κ : κᵖ]`.
+(c) A valuation p-basis gives `pⁿ ≤ (Γ : pΓ)·[κ : κᵖ] ≤ pⁿ` by (b), and conversely a family as in (b)
+has `n` members when equality holds, so it is a p-basis.
 Multiplying an entry by a nonzero `p`-th power preserves valuation independence of the p-monomials,
 the factor passing into the coefficients, so an entry `a/b` with `a, b ∈ A` may be replaced by
 `a·b^(p−1)`. (d) Terms with distinct `t`-exponents have `W`-values in distinct cosets of `pΓ_W`, and a
@@ -640,8 +642,9 @@ term of larger `W`-value has larger `V`-value, `Γ_V̄` being convex in `Γ_V`. 
 coefficients; the remaining combination of the `uᵇ` has `W`-unit coefficients, and its `V`-value is the
 `V̄`-value of its residue, which is the least `V̄`-value of the residues of its terms.
 
-*Needs:* §§0.3 and 2.5; LocalFieldsRamificationPartII §5.7; DerivedDeRhamCohomology §0.23; Tau Ceti
-`TauCeti.IsPBasis`.
+*Needs:* §§0.3 and 2.5; LocalFieldsRamificationPartII §§5.1 and 5.7; DerivedDeRhamCohomology §0.23;
+Tau Ceti `TauCeti.IsPBasis`; PadicDifferentialEquationsAndRigidCohomology §RD.0.48 (the comparison
+only).
 
 **Checks.**
 - `𝔽_p(t)` with the `t`-adic valuation: `[K : Kᵖ] = p = [ℤ : pℤ]·1`, and `t` is a valuation p-basis
@@ -1889,6 +1892,9 @@ Bézout rings, `Algebra.IsIntegral.finite`; Tau Ceti `TauCeti.Ring.IsJapanese`,
 - Other roadmaps that use defectless hypotheses (AdicCoefficientsAndComparisonsPartII §5.2a,
   EtaleCohomologyFoundations §F.0.A1, K2SymbolsBrauer §10.27) precede this one and do not import it;
   §§2.6 and 10.3 compare their hypotheses with the notions here.
+- ResolutionInPositiveCharacteristicPartII consumes §0.3 and §2.7: ResolutionInPositiveCharacteristicPartII
+  §3.2 uses valuation bases and the definition of valuation p-bases, and
+  ResolutionInPositiveCharacteristicPartII §3.3 uses §2.7(a).
 
 ## Scope and ownership
 
@@ -2022,6 +2028,9 @@ form in its own direction, and every user of the general forms is this roadmap o
   closed in `F` (`IsIntegrallyClosedIn`), adjoining an algebraic element to `F` has the same degree as
   adjoining it to the field, and separable algebraic extensions are linearly disjoint from `F`; used
   in §6.4.
+- `TauCeti.IsPBasis` (`TauCeti/FieldTheory/Frobenius/PBasis.lean`: a family in a field of prime
+  characteristic `p` whose p-monomials form a basis over the subfield of `p`-th powers): the p-bases of
+  §2.7 and of the Lean statement of §2.7(c).
 
 ### From TauCetiRoadmap.LocalFieldsRamificationPartII
 
@@ -2033,6 +2042,9 @@ classes, the degree formula for finite tame extensions of henselian fields); §2
 and the splitting `Kᵃ = P·Kᵗ`); §4.1 (density in height one, Krasner's lemma in height one, continuity
 of roots over any valued field); §§5.1–5.3 (composite valuations, coarsening chains, the Abhyankar
 inequality and `algebraicIndependent_of_valuation_independent`, finite height).
+§5.7 (graded rings of valuations: principal symbols, the nonzero homogeneous pieces of `gr_v K` as lines
+over the residue field, and `trdeg_k gr_v K = rr(Γ_v) + trdeg_k κ_v` over a trivially valued `k`) is used
+in §§2.7 and 8.5.
 
 ### From TauCetiRoadmap.AxKochenErshov
 
@@ -2068,11 +2080,19 @@ complex and its almost version), used in §7.2.
 
 §0.4: the cotangent complex of a ring map, through PerfectoidSpaces §P0.19, used in §7.2.
 
+### From TauCetiRoadmap.DerivedDeRhamCohomology
+
+§0.23 (p-bases of a field of characteristic `p`: families whose p-monomials form a basis over the
+`p`-th powers), used in §2.7; §0.27(f) (p-degrees of fields: `p-rank(K) ≤ p-rank(k) + trdeg(K/k)`, with
+equality when `K/k` is finitely generated, and over a perfect `k` the finite p-bases of a finitely
+generated `K` are its separating transcendence bases), used in §8.5.
+
 ### Comparisons only
 
 PadicDifferentialEquationsAndRigidCohomology §RD.0.47 (§0.3); AdicCoefficientsAndComparisonsPartII
 §5.2a (§§2.1, 2.6, 7.3); EtaleCohomologyFoundations §F.0.A1 and K2SymbolsBrauer §10.27 (§§2.6, 10.3);
 AbhyankarLemma §0.1 (§2.3). These roadmaps supply nothing a target here needs.
+PadicDifferentialEquationsAndRigidCohomology §RD.0.48 is compared in §2.7 in the same way.
 
 ## References
 
