@@ -1,0 +1,95 @@
+[[section]]
+key = "DefectOfValuedFields.2.1"
+from_fp = "1994848fe96b"
+to_fp = "67058dcfc541"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 2 Dependencies gain one sentence naming the suppliers of the new 2.7 (LocalFieldsRamificationPartII 5.7, DerivedDeRhamCohomology 0.23, TauCeti.IsPBasis, a comparison); nothing removed; own text and signatures unchanged."
+
+[[section]]
+key = "DefectOfValuedFields.2.2"
+from_fp = "69a64ba4ce31"
+to_fp = "69a734027da7"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 2 Dependencies gain one sentence naming the suppliers of the new 2.7 (LocalFieldsRamificationPartII 5.7, DerivedDeRhamCohomology 0.23, TauCeti.IsPBasis, a comparison); nothing removed; own text and signatures unchanged."
+
+[[section]]
+key = "DefectOfValuedFields.2.3"
+from_fp = "81139c19891f"
+to_fp = "3d5fc711dabf"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 2 Dependencies gain one sentence naming the suppliers of the new 2.7 (LocalFieldsRamificationPartII 5.7, DerivedDeRhamCohomology 0.23, TauCeti.IsPBasis, a comparison); nothing removed; own text and signatures unchanged."
+
+[[section]]
+key = "DefectOfValuedFields.2.4"
+from_fp = "2923ccf983b2"
+to_fp = "77fe7eb91be7"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 2 Dependencies gain one sentence naming the suppliers of the new 2.7 (LocalFieldsRamificationPartII 5.7, DerivedDeRhamCohomology 0.23, TauCeti.IsPBasis, a comparison); nothing removed; own text and signatures unchanged."
+
+[[section]]
+key = "DefectOfValuedFields.2.5"
+from_fp = "240992b05fe4"
+to_fp = "d42e8c4cb86f"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 2 Dependencies gain one sentence naming the suppliers of the new 2.7 (LocalFieldsRamificationPartII 5.7, DerivedDeRhamCohomology 0.23, TauCeti.IsPBasis, a comparison); nothing removed; own text and signatures unchanged."
+
+[[section]]
+key = "DefectOfValuedFields.2.6"
+from_fp = "43350a3e9c3d"
+to_fp = "d672bad85036"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 2 Dependencies gain one sentence naming the suppliers of the new 2.7 (LocalFieldsRamificationPartII 5.7, DerivedDeRhamCohomology 0.23, TauCeti.IsPBasis, a comparison); nothing removed; own text and signatures unchanged."
+
+[[section]]
+key = "DefectOfValuedFields.8.1"
+from_fp = "312252ec7f72"
+to_fp = "d4ce9d41a9c4"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 8 Dependencies gain one sentence naming the suppliers of the new 8.5 (LocalFieldsRamificationPartII 5.7, DerivedDeRhamCohomology 0.27); nothing removed; own text and signatures unchanged."
+
+[[section]]
+key = "DefectOfValuedFields.8.2"
+from_fp = "fc08baa47f7a"
+to_fp = "19c5d101e05a"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 8 Dependencies gain one sentence naming the suppliers of the new 8.5 (LocalFieldsRamificationPartII 5.7, DerivedDeRhamCohomology 0.27); nothing removed; own text and signatures unchanged."
+
+[[section]]
+key = "DefectOfValuedFields.8.3"
+from_fp = "7e788f06cd30"
+to_fp = "c4a4cf64404d"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 8 Dependencies gain one sentence naming the suppliers of the new 8.5 (LocalFieldsRamificationPartII 5.7, DerivedDeRhamCohomology 0.27); nothing removed; own text and signatures unchanged."
+
+[[section]]
+key = "DefectOfValuedFields.8.4"
+from_fp = "4a5ef507005a"
+to_fp = "700f2a79e162"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 8 Dependencies gain one sentence naming the suppliers of the new 8.5 (LocalFieldsRamificationPartII 5.7, DerivedDeRhamCohomology 0.27); nothing removed; own text and signatures unchanged."
+
+[[section]]
+key = "DefectOfValuedFields.Layer2"
+from_fp = "b861c26a6795"
+to_fp = "f831331907be"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 2 Dependencies paragraph changed: it gains a sentence naming the suppliers of the new 2.7; nothing removed. 2.7 is a new unit of its own."
+
+[[section]]
+key = "DefectOfValuedFields.Layer8"
+from_fp = "4bab7e237e39"
+to_fp = "e11d88c64c96"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 8 Dependencies paragraph changed: it gains a sentence naming the suppliers of the new 8.5; nothing removed. 8.5 is a new unit of its own."
