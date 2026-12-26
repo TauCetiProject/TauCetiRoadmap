@@ -27,7 +27,9 @@ and inverts de-equivariantization; Layer 3 gives the braided G-crossed
 comparison and its centralizer consequences. Sections 0.3–0.4 add local
 modules and their equivariant compatibility; Layer 4 compares vertex operator
 algebra extensions with local modules, conditional on the vertex-tensor
-suppliers. The canonical VOA/module specification is
+suppliers. Layer 5 treats semilinear actions of a finite Galois group and descent of linear and tensor categories: an
+idempotent complete K-linear additive category D is recovered from its extension D_L as (D_L)^Γ, and every semilinear
+action on an idempotent complete L-linear additive category arises in this way (5.3). The canonical VOA/module specification is
 VertexOperatorAlgebrasAndTensorCategories. The generic tensor constructions
 are independent of this conditional VOA application.
 
@@ -51,6 +53,7 @@ are over an algebraically closed field of arbitrary characteristic. Their
 finite-category and FP-dimension conclusions retain the algebraically
 closed field hypotheses of the named finite-tensor suppliers.
 Full faithfulness of the Rep_k(G) embedding requires End_C(1)=k explicitly;
+Layer 5 is over an arbitrary field K with a finite Galois extension L;
 fusion and inverse-construction results in Layers 2–3 use an algebraically
 closed field of characteristic zero. General finite tensor categories are
 not assumed semisimple. A coherent action consists of exact k-linear strong
@@ -869,6 +872,284 @@ discharges that premise. Exact actual category, algebra, module and action
 transports are mathematical targets on the canonical VOA specification;
 source comparisons are listed in References.
 
+## Layer 5: semilinear actions and descent along a Galois extension
+
+Let L/K be a finite Galois extension of fields, of any characteristic, with
+group Γ. A semilinear action of Γ on an L-linear category C is a coherent
+action of §0.1 of the group Γ on the underlying K-linear category of C, in
+which T_σ(a f)=σ(a) T_σ(f) for a ∈ L and every morphism f. The coherence data
+η, the unit comparison and, for monoidal C, the tensorators are those of §0.1.
+For an additive category without tensor product, the T_σ are additive equivalences
+and only the associativity and unit diagrams of η are required; exactness and tensorators
+are present only where C has the corresponding structure.
+The category C^Γ is the category of §1.1 for this action. This layer adds the
+condition on scalars and its consequences; it does not define a second notion of
+action or of equivariant object. An action by L-linear functors is not
+semilinear when Γ is nontrivial and C is nonzero.
+
+Simple objects need not be split: End_C(S) may be a division algebra larger
+than L. No result of this layer assumes that |Γ| is invertible in K.
+
+### 5.1 Semilinear functors and extension of scalars
+
+For σ ∈ Γ, a σ-semilinear functor between L-linear categories is an additive
+functor T with T(a f)=σ(a) T(f). Equivalently, it is an L-linear functor to the
+category with the same objects and morphisms and scalars acting through σ.
+Prove that composites of σ- and τ-semilinear functors are στ-semilinear and that
+a quasi-inverse of a σ-semilinear equivalence is σ⁻¹-semilinear, with the
+monoidal and braided versions.
+
+For a K-linear additive category D, let D_L be the idempotent completion of the category
+with the objects of D and morphisms Hom_D(X,Y) ⊗_K L. Prove its universal
+property: for every idempotent complete L-linear additive category E, restriction along D → D_L is an
+equivalence from the category of L-linear functors D_L → E to the category of K-linear functors D → E, with natural
+transformations as morphisms. The extension of F sends f ⊗ a to aF(f). A monoidal, braided or
+rigid structure on D with K-bilinear tensor product induces one on D_L.
+Letting Γ act on the second factor gives a semilinear action on D_L, with
+identity comparisons η before idempotent completion. If D is semisimple with finite-dimensional Hom spaces,
+so is D_L, because L/K is separable; if D has finitely many simple classes, so has D_L.
+
+*Proof sketch.* The universal property follows from that of the idempotent completion and from the extension of a K-linear functor F to Hom_D ⊗_K L.
+The linear, monoidal and rigid structures of the idempotent completion are in Tau Ceti; the extension of scalars on morphisms and its action of Γ are constructed here.
+
+Comparison with modules. For abelian D let D_(L) be the category of L-modules in D, that is, of pairs (X,α) with α:L → End_D(X) a K-algebra
+homomorphism, as in TannakianCategories §4.1. The functor X ↦ L ⊗_K X extends to an equivalence D_L ≃ D_(L) of L-linear categories, under which T_σ sends (X,α)
+to (X,ασ⁻¹). For D abelian and monoidal with K-bilinear tensor product it is monoidal for the tensor product of L-modules, and braided or symmetric when D is. It is
+fully faithful because Hom_(D_(L))(L ⊗_K X,L ⊗_K Y) ≅ Hom_D(X,Y) ⊗_K L. It is essentially surjective because L/K is
+separable: the separability idempotent splits the action map L ⊗_K X → X by a morphism of L-modules. No condition on End(1) or on lengths is needed. So D_L
+is the scalar extension of TannakianCategories §4.1 when D is a tensor category in the sense of that roadmap.
+
+**Checks.**
+
+- Rep_ℝ(C₃) has two simple objects, and its extension to ℂ has three: the
+  object with endomorphism algebra ℂ becomes a sum of two simples, which exist only
+  after idempotent completion.
+- For a purely inseparable extension L/K, with L ≠ K, the category of finite-dimensional
+  L-vector spaces is semisimple over K and its extension to L is not: L ⊗_K L
+  has nilpotent elements.
+
+([EGa], §3.1 and Remark 3.2, pp. 4–5, for semisimple categories.)
+
+*Needs:* 0.1; TannakianCategories §4.1; Mathlib `CategoryTheory.Idempotents.Karoubi`,
+`CategoryTheory.Idempotents.karoubiUniversal`, `CategoryTheory.Functor.Linear`; Mathlib `Algebra.IsSeparable`;
+Tau Ceti `CategoryTheory.Idempotents.instLinearKaroubi`, `CategoryTheory.Idempotents.instLinearToKaroubi`,
+`CategoryTheory.Idempotents.Karoubi.instMonoidalCategory`, `CategoryTheory.Idempotents.toKaroubiMonoidal`,
+`CategoryTheory.Idempotents.Karoubi.instRigidCategory`.
+
+### 5.2 Descent of morphisms
+
+Let C have a semilinear action of Γ and let (X,u), (Y,v) be objects of C^Γ.
+Then σ·f=v_σ T_σ(f) u_σ⁻¹ is a semilinear action of Γ on the L-vector space
+Hom_C(X,Y), compatible with composition. When the action is monoidal it is compatible with the tensor product, where
+T_σ(X) ⊗ T_σ(Y) is identified with T_σ(X ⊗ Y) by the tensorator, as in §1.1. Its invariants are
+Hom in C^Γ, and Hom_(C^Γ)((X,u),(Y,v)) ⊗_K L → Hom_C(X,Y) is an isomorphism.
+Thus C^Γ is K-linear, and the forgetful functor extends to a fully faithful L-linear functor
+(C^Γ)_L → C for idempotent complete additive C.
+The Hom spaces may have infinite dimension.
+
+*Proof.* For a vector space V over L with a semilinear action of Γ, of any dimension, the map V^Γ ⊗_K L → V is an isomorphism. It is injective by
+`TauCeti.GaloisDescent.liftBaseChange_injective_of_invariant`, applied to the inclusion of V^Γ, and surjective by
+`TauCeti.GaloisDescent.span_invariants_eq_top`. Neither assumes that |Γ| is invertible. Apply this to V=Hom_C(X,Y). Full faithfulness extends to the idempotent completion by 5.1.
+
+**Checks.**
+
+- For the category of finite-dimensional complex vector spaces with complex conjugation, C^Γ is equivalent to the category of finite-dimensional
+  real vector spaces, and Hom(ℂ,ℂ)^Γ=ℝ when both copies of ℂ have the standard conjugation as equivariant structure.
+- For the trivial L-linear action on the same category, C^Γ is Rep_ℂ(C₂), and the map
+  Hom_(C^Γ) ⊗_ℝ ℂ → Hom_C is not injective: semilinearity is needed.
+
+*Needs:* 5.1, 1.1; Tau Ceti `TauCeti.GaloisDescent.liftBaseChange_injective_of_invariant`,
+`TauCeti.GaloisDescent.span_invariants_eq_top`.
+
+### 5.3 Effective descent
+
+(a) For an idempotent complete K-linear additive category D, the functor
+D → (D_L)^Γ, sending X to X with its canonical equivariant structure, is an
+equivalence. For an idempotent complete L-linear additive category C with a semilinear action,
+(C^Γ)_L → C is an equivalence, compatible with the actions of Γ.
+(b) These constructions are inverse biequivalences between two 2-categories. The first has idempotent complete
+K-linear additive categories, K-linear functors and natural transformations. The second has idempotent complete L-linear additive categories with a
+semilinear action, L-linear functors with the intertwining isomorphisms of §0.1, and the natural transformations compatible with these isomorphisms.
+(c) The same holds for monoidal and braided categories with bilinear tensor product, with monoidal or braided functors and monoidal
+transformations. Rigidity holds on one side exactly when it holds on the other, and End(1)=K for D exactly when End(1)=L for D_L.
+The property of being semisimple with finite-dimensional Hom spaces holds on one side exactly when it holds on the other. For such categories, the set of simple classes is finite
+on one side exactly when it is finite on the other, and the condition that every simple object is split passes from D to D_L but not from C to C^Γ.
+
+Being abelian, being symmetric, exactness of a functor, and the existence of a fiber functor over some nonzero commutative algebra also hold on one side exactly when they hold on the other.
+So for Tannakian categories and exact functors the braided form of (c) restricts, through the comparison of 5.1, to the Galois form of descent of
+TannakianCategories §4.3, which is cited for this case.
+
+*Proof sketch.* Full faithfulness is 5.2. The category C^Γ is idempotent complete: let e=ip be an equivariant idempotent on (X,u), with pi=1 a splitting in C
+through an object Y. Then p u_σ T_σ(i):T_σ(Y) → Y, with inverse T_σ(p)u_σ⁻¹i, is an equivariant structure on Y for which i and p are equivariant; its coherence
+follows from the equivariance of e. Put I(X)=⊕_σ T_σ(X), as in §1.1. Then X is a
+summand of the underlying object of I(X), so every object of C is a summand
+of an object from C^Γ. Let a ∈ L have trace 1 over K. For (X,u) in C^Γ the counit
+I(X) → X has the equivariant section with components T_σ(a) u_σ⁻¹, where a denotes multiplication by a on X; the composite is
+multiplication by Σ_σ σ(a)=1. If C=D_L and X is a summand of the image of X₀ in D, then (X,u)
+is a summand of I(X₀). Let b_i be a K-basis of L. The vectors (σ(b_i))_σ are invariant in the semilinear permutation module ⊕_σ L, and
+they are an L-basis because the matrix (σ(b_i)) is invertible by linear independence of the elements of Γ. The same matrix gives an equivariant isomorphism of I(X₀) with
+the image of a sum of |Γ| copies of X₀. The idempotent of this sum with image (X,u) descends by 5.2 and splits in D. For (c), duals are unique up to
+unique isomorphism, and a finite-dimensional K-algebra A is semisimple exactly when A ⊗_K L is. An idempotent complete additive category with finite-dimensional Hom spaces
+is semisimple exactly when all its endomorphism algebras are. Each simple object of D has finite length in D_L, and each simple object S of C is a summand of the image of the object I(S) of C^Γ, which has finite length. So if D has finitely many simple classes, so has D_L.
+Conversely, let S_i be the finitely many simple objects of C up to isomorphism. The underlying object of (X,u) in C^Γ is a finite sum of the S_i, so I(X) is a finite sum of the I(S_i), and the section above makes
+(X,u) a retract of it. All simple objects of C^Γ therefore occur among the finitely many simple constituents of the I(S_i).
+If D is abelian, so is D_L by 5.1; if C is abelian, so is C^Γ, because the equivalences T_σ are exact. The functor D → D_L is faithful and exact and reflects exactness, and every object of D_L
+is a summand of an object from D, which gives the statement on exact functors. A fiber functor on D over R extends to D_L over R ⊗_K L, and a fiber functor on D_L over R restricts to D.
+
+**Checks.**
+
+- If the characteristic p divides |Γ|, the section defined with trace 1 still
+  exists, while the average over Γ does not.
+- For C=0 both sides are 0. For Γ=1 both functors are the identity up to equivalence.
+- The real category of finite-dimensional ℍ-modules becomes, over ℂ, equivalent to complex vector spaces,
+  with its simple object sent to a sum of two simples. The split condition does not descend.
+
+([EGa], Proposition 3.5 and its proof, pp. 7–8, for semisimple categories.)
+
+*Needs:* 0.1, 1.1, 5.1, 5.2; TannakianCategories §4.3; Mathlib `Algebra.trace_surjective`, `linearIndependent_monoidHom`.
+
+### 5.4 Lifting an action from isomorphism classes
+
+Let C be an L-linear monoidal category, idempotent complete and additive, with bilinear tensor
+product. Let E be the group of pairs (σ,[T]) with σ ∈ Γ and [T] the
+isomorphism class of a σ-semilinear monoidal autoequivalence T, let A be the subgroup of
+L-linear classes, and let M=Aut_⊗(Id_C), an abelian group. There is an exact
+sequence 1 → A → E → Γ. The group E acts on M by transport along T. For a section s:Γ → E, M is a
+Γ-module through s, and H^i(Γ,M) below is formed with this module.
+
+(a) A semilinear monoidal action determines a homomorphism s:Γ → E that is a section of
+E → Γ. The existence of such a section is a first condition; it can fail when E → Γ is not surjective or does not split.
+(b) Fix s and choose T_σ in s(σ) with T_1=Id, and monoidal isomorphisms η_(σ,τ):T_σ T_τ → T_(στ) that are identities when σ or τ is 1.
+The failure of associativity is a 3-cocycle, whose class in H³(Γ,M) is
+independent of the choices. It vanishes if and only if s comes from a semilinear action.
+(c) If the class in (b) vanishes, the actions with section s, up to equivalences whose
+underlying monoidal functor is the identity of C, form a torsor under H²(Γ,M).
+The set of actions is empty for a section with nonzero class.
+In particular, for M=1 every section comes from exactly one action up to
+unique such equivalence. This does not say that the section is unique.
+(d) K-forms of C are pairs of an idempotent complete K-linear monoidal category D and an L-linear monoidal equivalence D_L ≃ C. The
+categories D that occur, up to K-linear monoidal equivalence, correspond to semilinear
+actions up to action-intertwining equivalence. Such an equivalence transports s by
+conjugation with an element α of A, and transports the class in the torsor of (c) from s to αsα⁻¹. So the classification
+is the set of pairs of a section whose class in (b) vanishes and an element of its torsor, modulo A; for M=1 it is
+the set of sections modulo conjugation by A.
+
+The braided version replaces monoidal autoequivalences by braided ones.
+
+*Proof sketch.* Both composites of three comparisons T_ρ T_σ T_τ → T_(ρστ) differ by an element
+of M, and changing η changes it by a coboundary. Two associative choices differ by a 2-cocycle, and changes of the
+identifications T_σ → T'_σ give the coboundaries. (d) follows from 5.3.
+
+**Checks.**
+
+- For Vec_(C₂) over ℂ and complex conjugation, A=1 and M={±1}, with H²(Γ,M) of order 2.
+  There are two forms over ℝ: Vec_(C₂) over ℝ, and a category with simple objects 1 and X,
+  End(X)=ℍ and X ⊗ X=4·1.
+- For Rep(A₅ × A₅) over ℂ and complex conjugation, M is the centre of the group, which is trivial.
+  The section given by entrywise conjugation of matrices and its product with the exchange of
+  the two factors give different real forms: all 25 simples are fixed in the first case, and the simples form 15 orbits in the second.
+- For the category of finite-dimensional complex vector spaces, M=1 as a monoidal category, and
+  ℝ-vector spaces are the only form. The category of ℍ-modules is a form of the linear category
+  only.
+
+([EGa], for semisimple categories: (a)–(c) §§3.2–3.4, pp. 5–7, and Proposition 3.8(i)–(ii), pp. 9–10; (d) Proposition 3.8(iii), p. 10; the braided version §3.9, p. 13;
+the first Check is Example 3.11, p. 11, and the third is a case of Example 3.9, p. 10.)
+
+*Needs:* 0.1, 5.3; Mathlib `groupCohomology` of `Rep.ofMulDistribMulAction Γ M`, in degrees 2 and 3.
+
+### 5.5 Simple objects of the descended category
+
+Let C be semisimple with finite-dimensional Hom spaces over L, with a semilinear action of Γ.
+For a simple object S let H={h ∈ Γ : T_h(S) ≅ S}, D=End_C(S), and let F be
+the centre of D, a finite extension of L. Choose isomorphisms v_h:T_h(S) → S with v_1 given by the unit comparison,
+and put σ_h(d)=v_h T_h(d) v_h⁻¹ for d ∈ D and v_g T_g(v_h)=c_(g,h) v_(gh) η_(g,h)
+with c_(g,h) ∈ D^×. Let B=⊕_(h ∈ H) D u_h with u_h d=σ_h(d) u_h and u_g u_h=c_(g,h) u_(gh).
+
+(a) The σ_h and c_(g,h) form a crossed system on the K-algebra D, and B is its algebra `TauCeti.CrossedSystem.Algebra`. So B is associative, and
+`TauCeti.CrossedSystem.Algebra.gaugeEquiv` shows that it is independent of the choice of the v_h up to isomorphism. The target here is the rest of (a): the group H acts faithfully on F, since it does on L,
+and B is a central simple algebra over F^H with B ⊗_(F^H) F ≅ M_(|H|)(D).
+(b) The simple objects of C^Γ correspond to the Γ-orbits of simple classes
+of C. Say that an object of C^Γ lies over the orbit of S if all simple summands of its underlying object, a finite direct sum of simples, are in this orbit. These objects form a category equivalent to finitely generated right
+B-modules, by X ↦ Hom_C(S,X); D acts by composition and f·u_h is the f′ with
+w_h T_h(f′) v_h⁻¹=f, where w is the equivariant structure of X.
+(c) The simple object Ŝ over the orbit of S has End(Ŝ) ≅ Δ, the division algebra with
+centre F^H in the Brauer class of B. The underlying object of Ŝ is m·⊕_(g ∈ Γ/H) T_g(S)
+with m=ind(Δ)/ind(D), an integer.
+(d) If S is split, then D=F=L and B is the crossed product of L/L^H by the 2-cocycle c. Then End(Ŝ) has centre L^H and
+m is the index of the class of c in Br(L/L^H).
+
+For linear actions §1.2 uses representations of a central extension of the
+stabilizer with scalars acting linearly; here scalars do not commute with u_h, and
+the crossed product replaces the twisted group algebra.
+
+*Proof sketch.* First reduce to H=Γ by a relative induction; §1.1 induces only from the trivial subgroup. For (X,u) over the orbit of S, the
+S-isotypic summand X_S has the restricted action of H, and X=⊕ u_g(T_g(X_S)) over representatives g of the left cosets gH. Conversely, for an
+H-equivariant S-isotypic object Y, the sum ⊕ T_g(Y) over these representatives has a Γ-equivariant structure: for γg=g′h, the component
+T_γ T_g(Y) → T_(g′)(Y) is composed of η and T_(g′) applied to the H-structure of Y. These constructions are inverse equivalences. Now let H=Γ. An
+equivariant structure on an S-isotypic object is the same as an extension of the D-module Hom_C(S,X) to a
+B-module. An ideal of B is generated by its intersection with D, by the argument on a shortest element, as H acts
+faithfully on F. The dimension of B over F^H is |H|² dim_F D. If B ≅ M_r(Δ), the simple right module has endomorphism algebra Δ, and
+r ind(Δ)=|H| ind(D). Comparing dimensions gives m.
+
+**Checks.**
+
+- For Rep(C₃) over ℚ(√2) with its canonical descent to ℚ, the nontrivial simple S has
+  D=F=ℚ(√2,ζ₃) and H=Γ, so F^H=ℚ(ζ₃), B ≅ M₂(ℚ(ζ₃)) and End(Ŝ)=ℚ(ζ₃). The centre
+  is F^H and not L^H=ℚ.
+- For ℂ/ℝ, S split with H=Γ and c=1, B is the crossed product ℂ ⋊ C₂ ≅ M₂(ℝ), End(Ŝ)=ℝ and m=1. With
+  c_(σ,σ)=−1, B=ℍ, End(Ŝ)=ℍ and m=2. The second case occurs for X in the second real form of Vec_(C₂) in 5.4, and not
+  for the unit object of a monoidal action.
+- For the canonical descent of Rep(C₃) from ℂ to ℝ, the two nontrivial characters form one orbit with H=1. So B=ℂ, End(Ŝ)=ℂ and m=1.
+
+([EGa], Example 3.10, pp. 10–11, for the split case (d).)
+
+*Needs:* 1.1, 5.2, 5.3; Tau Ceti `TauCeti.CrossedSystem`, `TauCeti.CrossedSystem.Algebra`, `TauCeti.CrossedSystem.Algebra.gaugeEquiv`,
+`TauCeti.CrossedSystem.opInv` (for right modules), all in `TauCeti/Algebra/CrossedProduct/Noncommutative/`; Tau Ceti `TauCeti.Algebra.index`.
+
+### 5.6 Fields of moduli and fields of definition
+
+Let C be an L-linear monoidal category as in 5.4. For σ ∈ Γ let ^σC be C with scalars
+acting through σ⁻¹, so that L-linear monoidal equivalences ^σC ≃ C are σ-semilinear monoidal
+autoequivalences of C.
+
+(a) Γ_C={σ ∈ Γ : ^σC ≃ C} is a subgroup, the image of E → Γ in 5.4. Its fixed field is the field of moduli of C relative to
+L/K. If C is semisimple, let Γ_C^lab be the subgroup of those σ for which the equivalence can be chosen to
+fix every isomorphism class of simple objects. Its fixed field is the field of moduli of C with
+labelled simple objects, and contains the field of moduli.
+(b) For an intermediate field K ⊆ K′ ⊆ L, C has a form over K′ if and only if Gal(L/K′) ⊆ Γ_C and there is a section over
+Gal(L/K′) whose class in H³(Gal(L/K′),M) vanishes. Hence every intermediate field of L/K over which C has a form contains the field of moduli.
+Let C be semisimple. A form is labelled if Gal(L/K′) fixes every simple class of C for the induced action. Let E^lab be the subgroup of E of classes that
+fix every simple class. There is a labelled form over K′ if and only if there is a section Gal(L/K′) → E^lab over Gal(L/K′) whose class in H³(Gal(L/K′),M) vanishes, with M
+a module through this section. Hence every intermediate field with a labelled form over it contains the field of moduli with labels.
+(c) Let x be a function of L-linear monoidal categories with values in L, invariant under equivalence, with
+x(^σC)=σ(x(C)) for σ ∈ Γ. Then x(C) lies in the field of moduli. A function of categories with labelled simples with the same properties takes values in the field of moduli with labels.
+(d) A field of moduli need not be a field of definition: the remaining conditions are those of (b). They are
+satisfied if M=1 and the extension of Γ_C by A has a section.
+
+The braided version uses braided equivalences.
+
+*Proof sketch.* A form over K′ gives a semilinear action of Gal(L/K′) by 5.3, hence classes in E over
+every σ. Conversely apply 5.4 (b) and 5.3. For (c), apply the invariance to ^σC ≃ C for σ ∈ Γ_C.
+
+**Checks.**
+
+- The Fibonacci category over ℚ(√5) and its conjugate, the Yang–Lee category, are not equivalent. For K=ℚ the group Γ_C is trivial, and the
+  field of moduli is ℚ(√5).
+- Rep(C₃) over ℚ(ζ₃) is the extension of Rep_ℚ(C₃), for which Γ exchanges the two nontrivial
+  characters. It is also the extension of the category of C₃-graded rational vector spaces, for which Γ
+  fixes them. Its field of moduli with labels is ℚ, and one form over ℚ is labelled and the other is not.
+- Let ω generate H³(ℤ/5,ℚ(ζ₅)^×) ≅ ℤ/5 and C=Vec^ω over ℚ(ζ₅). The automorphism ζ₅ ↦ ζ₅^a sends [ω] to a[ω], and the
+  automorphism b of ℤ/5 sends it to b²[ω]. So Γ_C consists of the squares {1,4}, and the field of moduli is ℚ(√5); with labels it is ℚ(ζ₅).
+  There is no form over ℚ(√5). An element of E over the automorphism with a=4 permutes the simple classes by b with b²=4, so b=2 or b=3, of order 4 in (ℤ/5)^×. A section over the group
+  {1,4} of order 2 would give b of order at most 2. So the field of moduli is not a field of definition, and the condition that fails is the existence of a section.
+
+([EGa], Examples 3.3, 3.4 and 3.6, pp. 6–8, for the third Check.)
+
+*Needs:* 5.3, 5.4.
+
+[EGa] treats semisimple categories over a perfect field K. The statements for idempotent complete additive categories and the
+crossed-product description with nonsplit simple objects are formulated here.
+
 ## Worked examples
 
 - For A=1 with its canonical equivariant algebra structure, every module is
@@ -920,7 +1201,9 @@ classification of graded extensions by O₃/O₄ belongs to
 FusionExtensionsAndBrauerPicard. Full Tannakian recognition, super
 fibre-functor interfaces and Deligne's theorem belong to TannakianCategories.
 Layer 4 owns the superalgebra, module-supercategory and crossed-supercategory
-constructions specified above. No theorem here identifies an arbitrary
+constructions specified above. Layer 5 owns semilinear actions of finite Galois groups and descent of linear, monoidal and braided categories,
+without assuming them abelian, rigid or symmetric; TannakianCategories Layer 4 owns modules in a tensor category, scalar extension of tensor categories in its sense, and descent of
+Tannakian categories, and §§5.1 and 5.3 compare the two. No theorem here identifies an arbitrary
 symmetric subcategory with Rep(G).
 
 ## Exact supplier contracts
@@ -966,6 +1249,11 @@ Use scalar group cochains, coboundaries, extension equivalence and
 projective/twisted-group-algebra representations for 1.2. Translate the
 multiplicative coefficient k× to the existing additive cohomology API.
 
+### From TannakianCategories
+
+Section 4.1 supplies the category of L-modules in a tensor category and its tensor product, compared with D_L in 5.1.
+Section 4.3 supplies the Galois descent of Tannakian categories, the case of 5.3 (c) cited there.
+
 ### From BraidedFusionAndModularData and PivotalSpherical
 
 Use Müger centralizers and nondegeneracy in Layer 3, the transparency
@@ -994,6 +1282,17 @@ biproducts and existing centre carriers. Action coherence
 is an extension of those structures, not a new dialect of tensor functors.
 Use existing Representation and group algebra APIs for Rep_k(G).
 
+For Layer 5 use from Mathlib `CategoryTheory.Idempotents.Karoubi` with
+`CategoryTheory.Idempotents.karoubiUniversal`, `CategoryTheory.Functor.Linear`,
+`Algebra.IsSeparable`, `linearIndependent_monoidHom`, `Algebra.trace_surjective`,
+`groupCohomology` and `Rep.ofMulDistribMulAction`. From Tau Ceti use the
+linear, monoidal and rigid structures of the idempotent completion
+(`TauCeti/CategoryTheory/Linear/Karoubi.lean`,
+`TauCeti/CategoryTheory/Monoidal/Envelope/Karoubi/`), Galois descent of
+vector spaces (`TauCeti/RepresentationTheory/GaloisDescent/`), crossed
+systems and their algebras (`TauCeti/Algebra/CrossedProduct/Noncommutative/`)
+and the index `TauCeti.Algebra.index`.
+
 ## References
 
 - [EGNO] P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor Categories*,
@@ -1003,6 +1302,10 @@ Use existing Representation and group algebra APIs for Rep_k(G).
 - [DGNO] V. Drinfeld, S. Gelaki, D. Nikshych, V. Ostrik, *On braided fusion
   categories I*, Selecta Math. 16 (2010), 1–119, arXiv:0906.0620,
   §§4.2–4.4 (equivariantization, de-equivariantization and crossed structures).
+
+- [EGa] P. Etingof and S. Gelaki, *Descent and forms of tensor categories*,
+  Int. Math. Res. Not. IMRN 2012, no. 13, 3040–3063, doi:10.1093/imrn/rnr119;
+  arXiv:1102.0657. Page numbers refer to arXiv v2.
 
 - [KO] A. Kirillov Jr. and V. Ostrik, *On a q-analog of the McKay
   correspondence and the ADE classification of sl2 conformal field theories*,
