@@ -1,0 +1,13 @@
+[[section]]
+key = "TensorProductCombinatorics.1.5"
+from_fp = "979d95abd29e"
+to_fp = "83ae11f8426e"
+fp_rule = 1
+kind = "strengthened"
+
+[[section]]
+key = "TensorProductCombinatorics.2.6"
+from_fp = "414ce041d7ca"
+to_fp = "4f11c53813f1"
+fp_rule = 1
+kind = "strengthened"

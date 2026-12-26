@@ -151,20 +151,22 @@ def basisCoordinates (A : Matrix (Fin r) ι ℤ) (B : ColumnBasis A)
     (x : Fin r → ℝ) : Fin r → ℝ :=
   Matrix.mulVec ((A.submatrix id B.1).map (Int.castRingHom ℝ))⁻¹ x
 
-abbrev WallIndex (A : Matrix (Fin r) ι ℤ) := ColumnBasis A × Fin r
+/-- The closed cone of the column basis `B`: the points with nonnegative `B`-coordinates. -/
+def basisCone (A : Matrix (Fin r) ι ℤ) (B : ColumnBasis A) : Set (Fin r → ℝ) :=
+  {x | ∀ i, 0 ≤ basisCoordinates A B x i}
 
-/-- The closed cell of the basis-coordinate arrangement with sign pattern `s`, inside
-the column cone. -/
-def chamberCell (A : Matrix (Fin r) ι ℤ) (s : WallIndex A → Bool) :
-    Set (Fin r → ℝ) :=
-  {x | x ∈ supportCone A ∧ ∀ B : ColumnBasis A, ∀ i,
-    if s (B, i) then 0 ≤ basisCoordinates A B x i
-    else basisCoordinates A B x i ≤ 0}
+/-- The closed cell of the chamber complex through `x`: the intersection of the basis
+cones that contain `x`. -/
+def chamberCell (A : Matrix (Fin r) ι ℤ) (x : Fin r → ℝ) : Set (Fin r → ℝ) :=
+  {y | ∀ B : ColumnBasis A, x ∈ basisCone A B → y ∈ basisCone A B}
 
-/-- The full-dimensional closed chambers inside the support; the exterior is not a
-chamber. -/
+/-- The closed chambers of the chamber complex (De Loera–Sturmfels, §2): the cells through
+the generic points of the column cone, those none of whose basis coordinates vanishes. Two
+generic points lying in the same basis cones give the same chamber; the cells of the
+arrangement of all basis-coordinate hyperplanes can be strictly finer. -/
 abbrev Chamber (A : Matrix (Fin r) ι ℤ) :=
-  {s : WallIndex A → Bool // (interior (chamberCell A s)).Nonempty}
+  {D : Set (Fin r → ℝ) // ∃ x ∈ supportCone A,
+    (∀ (B : ColumnBasis A) (i : Fin r), basisCoordinates A B x i ≠ 0) ∧ D = chamberCell A x}
 
 /-- Chamberwise polynomiality of unimodular vector partition functions
 (De Loera–Sturmfels, Theorem 1.1): on each closed chamber the count is a rational
@@ -178,7 +180,7 @@ theorem exists_chamberPolynomial (A : Matrix (Fin r) ι ℤ)
         (A.submatrix id e).det = -1)
     (D : Chamber A) :
     ∃ P : MvPolynomial (Fin r) ℚ, P.totalDegree ≤ Fintype.card ι - r ∧
-      ∀ b : Fin r → ℤ, (fun i => (b i : ℝ)) ∈ chamberCell A D.1 →
+      ∀ b : Fin r → ℤ, (fun i => (b i : ℝ)) ∈ D.1 →
         MvPolynomial.eval (fun i => (b i : ℚ)) P = (count A b : ℚ) := by sorry
 
 /-- Wall agreement (De Loera–Sturmfels, end of §3): polynomials representing the
@@ -191,11 +193,11 @@ theorem chamberPolynomial_wall (A : Matrix (Fin r) ι ℤ)
       (A.submatrix id e).det = 0 ∨ (A.submatrix id e).det = 1 ∨
         (A.submatrix id e).det = -1)
     (D E : Chamber A) (P Q : MvPolynomial (Fin r) ℚ)
-    (hP : ∀ b : Fin r → ℤ, (fun i => (b i : ℝ)) ∈ chamberCell A D.1 →
+    (hP : ∀ b : Fin r → ℤ, (fun i => (b i : ℝ)) ∈ D.1 →
       MvPolynomial.eval (fun i => (b i : ℚ)) P = (count A b : ℚ))
-    (hQ : ∀ b : Fin r → ℤ, (fun i => (b i : ℝ)) ∈ chamberCell A E.1 →
+    (hQ : ∀ b : Fin r → ℤ, (fun i => (b i : ℝ)) ∈ E.1 →
       MvPolynomial.eval (fun i => (b i : ℚ)) Q = (count A b : ℚ))
-    (x : Fin r → ℝ) (hD : x ∈ chamberCell A D.1) (hE : x ∈ chamberCell A E.1) :
+    (x : Fin r → ℝ) (hD : x ∈ D.1) (hE : x ∈ E.1) :
     MvPolynomial.eval₂ (algebraMap ℚ ℝ) x P = MvPolynomial.eval₂ (algebraMap ℚ ℝ) x Q := by
   sorry
 
@@ -383,7 +385,7 @@ coordinates of total degree at most `(N-1)(N-2)/2`. -/
 theorem typeA_exists_chamberPolynomial (N : ℕ) (hN : 2 ≤ N)
     (D : Chamber (intervalMatrix N)) :
     ∃ P : MvPolynomial (Fin (N-1)) ℚ, P.totalDegree ≤ (N-1)*(N-2)/2 ∧
-      ∀ b : Fin (N-1) → ℤ, (fun i => (b i : ℝ)) ∈ chamberCell (intervalMatrix N) D.1 →
+      ∀ b : Fin (N-1) → ℤ, (fun i => (b i : ℝ)) ∈ D.1 →
         MvPolynomial.eval (fun i => (b i : ℚ)) P = (typeACount N b : ℚ) := by sorry
 
 section NativeComparison
