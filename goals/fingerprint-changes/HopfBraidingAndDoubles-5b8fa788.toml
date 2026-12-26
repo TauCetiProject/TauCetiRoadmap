@@ -1,0 +1,9 @@
+# Compared with upstream main 436aff4d66a6cd00568f5cd83a80baa5d8910fe0.
+# Reopen every changed section: the revised finite-model targets and conditional
+# source boundaries do not inherit completion at the previous fingerprint.
+[[roadmap]]
+roadmap = "HopfBraidingAndDoubles"
+kind = "strengthened"
+fp_rule = 1
+sections = 13
+digest = "5b8fa788f65f293defa6571c4c083cb2dcaa4570be8f36082c20a479d206745b"
