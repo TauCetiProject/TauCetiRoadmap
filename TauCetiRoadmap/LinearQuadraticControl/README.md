@@ -96,7 +96,7 @@ Define:
   `ltvState A B x₀ u (k + 1) = A k *ᵥ ltvState A B x₀ u k + B k *ᵥ u k`. For constant
   coefficients it is LinearSystemsAndControl's `discreteState` over `ℝ` (1.3 there); the
   time-varying form is needed here.
-- `lqCost`, with `lqCost A B Q R S N x₀ u : ℝ`, the sum over `k < N` of
+- `lqrCost`, with `lqrCost A B Q R S N x₀ u : ℝ`, the sum over `k < N` of
   `x(k) ⬝ᵥ Q k *ᵥ x(k) + u k ⬝ᵥ R k *ᵥ u k` plus the terminal cost `x(N) ⬝ᵥ S *ᵥ x(N)`, where
   `x = ltvState A B x₀ u`.
 - `valueMatrix`, with `valueMatrix A B Q R S N k : Matrix n n ℝ`, the cost-to-go matrices: equal
@@ -138,9 +138,9 @@ Let `S` and every `Q k` with `k < N` be symmetric, and let every
 `M(k) = R k + (B k)ᵀ P(k+1) (B k)` with `k < N` be positive definite. No sign condition on `Q`,
 `R` or `S` is needed beyond these hypotheses. Prove:
 
-- `isLeast_lqCost`: `x₀ᵀ P(0) x₀` is the least value of `lqCost A B Q R S N x₀ u` over all input
+- `isLeast_lqrCost`: `x₀ᵀ P(0) x₀` is the least value of `lqrCost A B Q R S N x₀ u` over all input
   sequences `u`;
-- `lqCost_eq_iff`: an input sequence attains it exactly when `u k = K(k) x(k)` for every `k < N`,
+- `lqrCost_eq_iff`: an input sequence attains it exactly when `u k = K(k) x(k)` for every `k < N`,
   where `x = ltvState A B x₀ u` and `K(k) = lqrGain (A k) (B k) (R k) P(k+1)`.
 
 (Anderson–Moore, *Optimal Control*, §2.4, the finite-time regulator summarized on p. 32 with
@@ -160,7 +160,7 @@ holds for all `x` and `v`, by expanding and using `M K = −Bᵀ P A` and the sy
 `M`; it is the completion of the square of KalmanFiltering 1.2, written in the input instead of
 the gain. Summing over `k < N` telescopes to
 
-    lqCost A B Q R S N x₀ u = x₀ᵀ P(0) x₀ + ∑_{k<N} (u k − K(k) x(k))ᵀ M(k) (u k − K(k) x(k)).
+    lqrCost A B Q R S N x₀ u = x₀ᵀ P(0) x₀ + ∑_{k<N} (u k − K(k) x(k))ᵀ M(k) (u k − K(k) x(k)).
 
 Since each `M(k)` is positive definite, every term of the sum is nonnegative and vanishes exactly
 when `u k = K(k) x(k)`. The feedback input, defined by recursion on `k`, makes every term vanish.
@@ -367,13 +367,13 @@ all `j` by KalmanFiltering 1.4.
 
 ### 3.2 The infinite-horizon regulator
 
-Define `lqCostInf`, with `lqCostInf A B Q R x₀ u : ℝ≥0∞`, the sum over all `k` of
+Define `lqrCostInf`, with `lqrCostInf A B Q R x₀ u : ℝ≥0∞`, the sum over all `k` of
 `ENNReal.ofReal (x(k) ⬝ᵥ Q *ᵥ x(k) + u k ⬝ᵥ R *ᵥ u k)` along
 `x = ltvState (fun _ => A) (fun _ => B) x₀ u`. Prove, when the iterates of 3.1 converge to `P`:
 
-- `isLeast_lqCostInf`: `ENNReal.ofReal (x₀ᵀ P x₀)` is the least value of `lqCostInf A B Q R x₀ u`
+- `isLeast_lqrCostInf`: `ENNReal.ofReal (x₀ᵀ P x₀)` is the least value of `lqrCostInf A B Q R x₀ u`
   over all input sequences;
-- `lqCostInf_eq_iff`: an input sequence attains it exactly when `u k = K x(k)` for every `k`,
+- `lqrCostInf_eq_iff`: an input sequence attains it exactly when `u k = K x(k)` for every `k`,
   with `K = lqrGain A B R P`.
 
 (Sontag, Lemma/Exercise 8.4.4, p. 385, for controllable pairs, stated there without proof, and
@@ -594,9 +594,10 @@ Stated by other roadmaps and not restated here:
 Already in the libraries and therefore not targets: the continuity of the matrix inverse at an
 invertible matrix (`continuousAt_matrix_inv`), the closedness of the positive semidefinite cone
 (`isClosed_setOfPred_posSemidef`), and the invariance of the spectrum and of the rank under
-transposition (`Matrix.spectrum_transpose`, `Matrix.rank_transpose`), in Mathlib. Neither Mathlib
-nor Tau Ceti has a Riccati equation of control or filtering, stabilizability or detectability at
-the pins.
+transposition (`Matrix.spectrum_transpose`, `Matrix.rank_transpose`), in Mathlib. Tau Ceti has
+the Riccati map of KalmanFiltering 1.1 with its positivity and monotonicity (listed below), but
+neither Mathlib nor Tau Ceti has the algebraic Riccati equation of control or filtering,
+stabilizability or detectability at the pins.
 
 Not treated here: continuous-time linear-quadratic control, the Riccati differential equation and
 the continuous-time algebraic Riccati equation; the Hamiltonian matrix and its invariant subspaces;
@@ -640,7 +641,14 @@ equations.
 
 ### From Tau Ceti
 
-Nothing from Tau Ceti is used.
+- `TauCeti/LinearAlgebra/Matrix/Control/Riccati.lean`: `Matrix.innovationCov`,
+  `Matrix.kalmanGain`, `Matrix.measurementUpdate`, `Matrix.timeUpdate` and `Matrix.riccatiMap`,
+  the maps of KalmanFiltering 1.1 with the same bodies, which `Suggested.lean` copies;
+  `Matrix.PosSemidef.riccatiMap` (if `P`, `Q` and `R` are positive semidefinite, so is
+  `riccatiMap A C Q R P`, for every `A` and `C`) and `Matrix.riccatiMap_sub_posSemidef` (if `R` is
+  positive definite and `P` and `P' − P` are positive semidefinite, so is
+  `riccatiMap A C Q R P' − riccatiMap A C Q R P`). These are KalmanFiltering 1.1, 1.3 and 1.4 as
+  the library states them, used where those are.
 
 ### From TauCetiRoadmap.KalmanFiltering
 
