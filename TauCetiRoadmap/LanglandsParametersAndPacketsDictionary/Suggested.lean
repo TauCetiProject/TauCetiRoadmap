@@ -22,6 +22,10 @@ The headline theorems, for a connected reductive group G over a local field F, a
 * essential temperedness (README §4.2): a continuous homomorphism of `W_F` into `ᴸG` over `W_F`
   has relatively compact image in `Ĝ_ad(ℂ)` exactly when its twist by some continuous 1-cocycle of
   `W_F` in `Z(Ĝ)(ℂ)` has relatively compact `Ĝ(ℂ)`-coordinate.
+* for tame regular semisimple elliptic parameters (README §§8.5–8.6), uniqueness from inertia
+  and the connected central character, and the bijection of enhancements with DeBacker–Reeder
+  packet members on each pure inner form. Both statements require the dual group with its pinned
+  Frobenius action. The predicate in README §8.1 only expresses the Frobenius relation.
 
 The pins provide the Weil groups of local fields with the degree map and the arithmetic Artin map
 (`TauCeti.ClassFieldTheory.WeilGroup`, `TauCeti.ClassFieldTheory.weilDegree`,

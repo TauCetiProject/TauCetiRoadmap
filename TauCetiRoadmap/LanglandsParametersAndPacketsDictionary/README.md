@@ -48,8 +48,9 @@ Layers are in build order; each section ends with a *Needs:* line naming exactly
 and its proof route use. Layers 0, 2, 3 and 4 hold over every local field. In Layer 1 the pure and
 extended pure inner twists hold over every local field and the rigid ones over local fields of
 characteristic zero, which is Kaletha's setting. Layer 5 inherits the hypotheses of the
-rigidification it uses. Layer 7 is global, over number fields. Layer 8 returns to finite extensions of ℚ_p. The proposed names of definitions
-are written in prose. The headline theorems are not statable against the pinned libraries, which
+rigidification it uses. Layer 7 is global, over number fields. Layer 8 returns to finite extensions of ℚ_p. Section 8.1
+includes an illustrative Lean predicate for the Frobenius relation. Other proposed names
+are given in prose. The headline theorems are not statable against the pinned libraries, which
 have neither the L-group nor Kaletha's group u, so `Suggested.lean` declares nothing and says in
 its docstring what each headline lacks.
 
@@ -1376,7 +1377,17 @@ Write W_E, I_E and P_E for the Weil group, inertia and wild inertia. Choose a ge
 
 ### 8.1 Geometric labels and the Frobenius convention
 
-For each coefficient field let S be the set of W-orbits of finite-order points s of T̂, of order prime to p, such that σ(s) is W-conjugate to s^q. In characteristic ℓ these points also have order prime to ℓ. Prove finiteness by taking the union over W of the kernels of the isogenies q − wσ on T̂. Show that S parametrizes the conjugacy classes of tame inertia maps that extend to Weil cocycles. Indeed an extension needs an element n of Ĝ satisfying
+For each coefficient field let S consist of the W-orbits of points s of T̂ of finite order
+prime to p for which σ(s) is W-conjugate to s^q. Prove finiteness by taking the union over W
+of the kernels of the isogenies q − wσ on T̂.
+
+Prove that S parametrizes the Ĝ-conjugacy classes of tame inertia maps with **semisimple**
+value at τ that extend to Weil cocycles. In characteristic zero finite image suffices.
+Over 𝔽̄_ℓ, semisimplicity of this value is equivalent to the cyclic image having order prime
+to ℓ. Indeed, diagonalize the value in a faithful representation and use that roots of unity
+in 𝔽̄_ℓ have order prime to ℓ. Conversely, if the order m is prime to ℓ, the polynomial
+X^m − 1 has distinct roots. Prove that the resulting semisimple class meets T̂ in one
+W-orbit. For a representative s in that orbit, an extension needs an element n of Ĝ satisfying
 
     n σ(s) n⁻¹ = s^q .
 
@@ -1393,6 +1404,12 @@ end DepthZero
 ```
 
 Conversely choose a normalizer lift of a suitable Weyl element and check the relations of W_E/P_E. This gives existence, without choosing a canonical extension.
+
+**Check.** For split GL₂ over 𝔽̄_ℓ with ℓ ≠ p take u = [[1,1],[0,1]]. Sending τ to u
+through the cyclic quotient of order ℓ gives an inertia map with open kernel.
+For n = diag(q,1), compute n u n⁻¹ = [[1,q],[0,1]] = u^q. This map extends, but u is
+nontrivial unipotent and cannot be conjugated into T̂. Its semisimple part is 1.
+The label of that part cannot distinguish this map from the trivial inertia map.
 
 *Needs:* §§0.1–0.4, 3.1, 3.3; ReductiveGroups §§4.2–4.3, 7.5; ReductiveGroupsPartII §§RG2.5.1–RG2.5.2.
 
@@ -1426,6 +1443,11 @@ Lift the image of the geometric Frobenius component in the right quotient to a r
 
 ### 8.4 Detecting inertia by specialization
 
+The proof of Fu, Lemma 5.1.1 (pp. 55–56, equations (5.3)–(5.11)), compares points of the
+finite Frobenius-fixed locus in T̂/W by reduction at infinitely many primes. Fu invokes
+[DL25] there for triviality on wild inertia. The criterion below instead compares character
+values and derives the wild-inertia step from the trace identities on all powers.
+
 Prove the following characteristic-zero criterion. Fix φ as in §8.2 and a second Weil cocycle ψ with finite inertia image. Write s for the inertial point of φ. Assume that values on inertia of the characters used below lie in a common number field. Use prime ideals of that field outside the denominators of these values. Assume that at infinitely many such primes the specialized characters of ψ agree on inertia with the tame map sending τ to the reduced point s. Use a faithful representation of Ĝ and a finite family of characters separating semisimple conjugacy classes. Require the agreement on all powers of representatives of the finite joint inertia image.
 
 Show that the two inertia maps are conjugate. For wild inertia apply the trace identities to all powers of each element. A nonzero algebraic number has only finitely many prime divisors. Lift the identities and use Newton identities and finite order in characteristic zero to conclude triviality. Then compare the values of both maps at τ by separation of semisimple classes. Check independence of a simultaneous change of tame generator and roots of unity.
@@ -1447,7 +1469,7 @@ Align the two restrictions to inertia. Use surjectivity of h on T̂ to lift an a
 ### 8.6 DeBacker–Reeder L-packets on pure inner forms
 
 Fix a tame regular semisimple elliptic parameter φ as in §8.2. Use the torus character of §8.3.
-SmoothRepresentationsOfLocalGroups §§SR.7.5–SR.7.6 construct the descended cocycle u_λ and
+SmoothRepresentationsOfLocalGroups §§SR.6a.5–SR.6a.6 construct the descended cocycle u_λ and
 the compactly induced representation π_λ for each λ ∈ X_w. Use their equivalence criterion
 to index the representations on each pure inner form.
 
@@ -1463,7 +1485,7 @@ exhaustion. The bijection here concerns the constructed family.
 Prove the following comparison for a member π. Let ψ be a Weil cocycle with finite inertia image
 satisfying the specialization hypotheses of §8.4 and the connected-central-character
 condition of §8.5. Use §8.4 to align inertia and §8.5 to identify ψ with φ up to conjugacy.
-SmoothRepresentationsOfLocalGroups §SR.7.7 supplies the reduction of the finite type for
+SmoothRepresentationsOfLocalGroups §SR.6a.7 supplies the reduction of the finite type for
 applications of this criterion.
 
 For Fu Theorems 1.0.6 and 1.0.7, the comparison across coefficient fields, compatibility with
@@ -1473,11 +1495,16 @@ primes dividing p times the order of the component group of Z(G). Both theorems 
 Assumptions 2.4.1 and 4.3.1. Neither the nearby-cycles comparison for shtukas nor twisted
 hyperbolic localization follows from these parameter calculations.
 
-*Needs:* §§5.2, 8.1–8.5; SmoothRepresentationsOfLocalGroups §§SR.7.5–SR.7.7.
+*Needs:* §§5.2, 8.1–8.5; SmoothRepresentationsOfLocalGroups §§SR.6a.5–SR.6a.7.
 
 **Checks.** For split GL₁ recover the single character prescribed by reciprocity. For split GL₂ with d interchanging the two basis vectors, X/(1−d)X is infinite cyclic. Its torsion subgroup is zero, so the construction gives one member. Varying the unramified central data can still change the packet with inertia fixed.
 
 ## Downstream consumers
+
+SmoothRepresentationsOfLocalGroups §SR.6a.2 uses the semisimple labels of §8.1.
+Its §§SR.6a.5–SR.6a.6 use the lattice and the character of §§8.2–8.3 to construct the inducing
+pairs. Only then does §8.6 use §§SR.6a.5–SR.6a.7 to index the packet and compare parameters.
+The construction of the representations requires no packet bijection.
 
 The roadmaps that state narrower forms of these objects are compared with in Checks; they do not
 consume this one. Roadmaps stating the Kottwitz conjecture for local shtuka spaces
@@ -1500,6 +1527,8 @@ representations and localizations, and the sign of a conjugate self-dual cuspida
 (Layer 7). Layer 8 owns the tame inertia labels, the pure-inner-form enhancement fibres,
 the character of the unramified torus, and the parameter comparison for the explicitly
 constructed DeBacker–Reeder family. It makes no claim of stability or a general correspondence.
+SmoothRepresentationsOfLocalGroups §§SR.6a.5–SR.6a.6 own the compact induction and the
+equivalence of inducing data used in §8.6.
 
 It leaves to named roadmaps:
 
@@ -1520,8 +1549,6 @@ It leaves to named roadmaps:
 - generic characters, Whittaker data and Whittaker functionals over nonarchimedean fields, and
   the invariance of genericity under the Whittaker datum there: SmoothRepresentationsOfLocalGroups
   SR.2.3; §5.1 uses them and extends the notion of Whittaker datum to archimedean fields;
-- the construction by compact induction used in §8.6, including the equivalence of inducing
-  data, to SmoothRepresentationsOfLocalGroups §§SR.7.5–SR.7.6,
 - the existence of packets, character identities and endoscopic transfer:
   EndoscopicTransferAndUnitaryTraceComparison §§11.0d–11.4, ModularityAndLanglandsExtensions §§3.13,
   3.17, 5.3, LocalLanglandsCorrespondenceForG2;
@@ -1628,6 +1655,9 @@ fields of characteristic 0), §1.9 (abelianization, and surjectivity from a fund
 §10.30 (its identification with the classical correspondence), in §7.3, §§11.0d–11.0e and
 §§11.0g–11.0h (classifications used in §7.3), and §11.0e (agreement Check of §7.2).
 
+Layer 8 uses §§1.1–1.2 and 1.11 for nonabelian cohomology and Kottwitz duality in §8.2,
+and §1.2 for Tate–Nakayama duality in the torus character calculation of §8.3.
+
 ### From TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors
 
 §AL.R.4 (isobaric sums of cuspidal representations with norm twists, as Langlands quotients, and
@@ -1668,6 +1698,8 @@ and 1.8.
 Layers 5, 8 and 9 (local duality and the Brauer invariant, local existence, the Weil group), in
 §§0.1 and 1.6.
 
+Layer 8 uses §7.1 for local reciprocity on units and the uniformizer convention in §8.3.
+
 ### From TauCetiRoadmap.ProfiniteCohomology
 
 Layer 7 (Shapiro's lemma), in §1.6.
@@ -1678,7 +1710,7 @@ SR.0.4 (admissible representations), SR.2.3 (*whittaker-functionals*: generic ch
 Whittaker data and Whittaker functionals over nonarchimedean fields), SR.5.2 (*wd-raw-parameters*,
 *classical-llc-normalization*: `rec`).
 
-Layer 8 uses §§SR.7.5–SR.7.7 for the inducing pairs, their equivalence criterion and the reduction of the finite type.
+Layer 8 uses §§SR.6a.5–SR.6a.7 for the inducing pairs, their equivalence criterion and the reduction of the finite type.
 
 ### From TauCetiRoadmap.AutomorphicFormsOnReductiveGroups
 
