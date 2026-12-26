@@ -217,12 +217,14 @@ Use it explicitly, leaving the choice of a global Borel structure open. -/
   MeasurableSpace.comap (fun u : WeakDual 𝕜 E => fun f => u f)
     (inferInstance : MeasurableSpace (E → 𝕜))
 
+section CylinderLaws
+attribute [local instance] WeakDual.cylinderMeasurableSpace
+
 /-- A requested realization of the very same process on real Schwartz tests.
 The pushforward fixes all evaluations jointly. No new extraction is allowed. -/
 def HasTemperedRealization {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (law : ProbabilityMeasure (SchwartzMap E ℝ → ℝ)) : Prop :=
   let T := SchwartzMap E ℝ
-  letI := WeakDual.cylinderMeasurableSpace ℝ T
   ∃ μ : ProbabilityMeasure (WeakDual ℝ T),
     Measure.map (fun u : WeakDual ℝ T => fun f => u f) (μ : Measure (WeakDual ℝ T)) =
       (law : Measure (T → ℝ))
@@ -230,9 +232,7 @@ def HasTemperedRealization {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E
 /-- Uniqueness on the evaluation sigma algebra, with no Borel assumption
 about the topology of the entire weak dual. -/
 theorem evaluation_law_unique (T : Type*) [AddCommGroup T] [Module ℝ T] [TopologicalSpace T] :
-    letI := WeakDual.cylinderMeasurableSpace ℝ T
     Function.Injective (Measure.map (fun u : WeakDual ℝ T => fun f => u f)) := by
-  let _ := WeakDual.cylinderMeasurableSpace ℝ T
   let e := fun u : WeakDual ℝ T => fun f => u f
   have he : Measurable e := Measurable.of_comap_le le_rfl
   intro μ ν heq
@@ -242,6 +242,8 @@ theorem evaluation_law_unique (T : Type*) [AddCommGroup T] [Module ℝ T] [Topol
   change μ (e ⁻¹' s) = ν (e ⁻¹' s)
   rw [← Measure.map_apply he hs, ← Measure.map_apply he hs]
   exact congrArg (fun ρ : Measure (T → ℝ) => ρ s) heq
+
+end CylinderLaws
 
 /-- Physical Euclidean space with its Hilbert norm. -/
 abbrev Point (d : ℕ) := EuclideanSpace ℝ (Fin d)

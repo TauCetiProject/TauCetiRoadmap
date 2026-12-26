@@ -1634,7 +1634,7 @@ weak compactness. Only its second assertion needs a finite-graph decay bound.
 
 ## Downstream consumers
 
-**ConstructiveFieldTheoryPhi4PartII.** The [scalar roadmap's division of work](https://github.com/TauCetiProject/TauCetiRoadmap/blob/66e1f2072b0b43fcfa9528b3a446d327f95db2f0/TauCetiRoadmap/ConstructiveFieldTheoryPhi4/README.md#downstream-consumers)
+**ConstructiveFieldTheoryPhi4PartII.** The [scalar roadmap's division of work](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ConstructiveFieldTheoryPhi4/README.md#downstream-consumers)
 assigns application of Osterwalder–Schrader reconstruction to reachable
 fields to Part II. Section 8.1 supplies the Gaussian comparison on joint
 tests. A reconstruction application must separately meet the full
@@ -1752,7 +1752,7 @@ and [embedding test functions](https://github.com/leanprover-community/mathlib4/
 
 ### From ConstructiveFieldTheoryPhi4
 
-Use [the scalar lattice roadmap](https://github.com/TauCetiProject/TauCetiRoadmap/blob/66e1f2072b0b43fcfa9528b3a446d327f95db2f0/TauCetiRoadmap/ConstructiveFieldTheoryPhi4/README.md)
+Use [the scalar lattice roadmap](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ConstructiveFieldTheoryPhi4/README.md)
 §§0.1–0.2 and §§1.1–1.2 for admissibility, stable Gibbs integrals and moments.
 Use §1.5 for Gaussian precision and monotone convergence of the Dirichlet box
 covariance. Use §§2.2–2.3, 3.1–3.2 and 3.5–3.7 for the Griffiths–Simon class,
@@ -1769,26 +1769,26 @@ example only. Its finite-dimensional limit contains the normalization
 
 ### From OrthogonalL2Bases
 
-Use [A1](https://github.com/TauCetiProject/TauCetiRoadmap/blob/66e1f2072b0b43fcfa9528b3a446d327f95db2f0/Completed/OrthogonalL2Bases/README.md?plain=1#L159) for the probabilists' Hermite polynomials, derivative
+Use [A1](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/Completed/OrthogonalL2Bases/README.md#a1--hermite-polynomial-api) for the probabilists' Hermite polynomials, derivative
 formula and generating function at unit variance. Section 8.2 uses the
 variance parameter to compare subtraction prescriptions.
 
 ### From WienerChaosAndMalliavinCalculus
 
-Use [§1.2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/66e1f2072b0b43fcfa9528b3a446d327f95db2f0/TauCetiRoadmap/WienerChaosAndMalliavinCalculus/README.md) for the homogeneous Wick power of one isonormal coordinate.
+Use [§1.2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/WienerChaosAndMalliavinCalculus/README.md) for the homogeneous Wick power of one isonormal coordinate.
 Represent the finite Gaussian vector by a linear image of independent
 standard Gaussians so that the squared norm of the vector for site `x`
 is `C_(xx)`. Use the same polynomial when tilting the reference law.
 
 ### From StandardDistributions
 
-Use [§5.3](https://github.com/TauCetiProject/TauCetiRoadmap/blob/66e1f2072b0b43fcfa9528b3a446d327f95db2f0/TauCetiRoadmap/StandardDistributions/README.md) for the finite-dimensional centered
+Use [§5.3](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/StandardDistributions/README.md) for the finite-dimensional centered
 Gaussian Wick–Isserlis formula, including singular covariance and repeated coordinates,
 in the passage from two-point measures to arbitrary moments.
 
 ### From GibbsSpecificationsGeneralSpinAndPseudolikelihood
 
-Use [§§1.1–1.3 and §§2.1–2.2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/66e1f2072b0b43fcfa9528b3a446d327f95db2f0/TauCetiRoadmap/GibbsSpecificationsGeneralSpinAndPseudolikelihood/README.md)
+Use [§§1.1–1.3 and §§2.1–2.2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/GibbsSpecificationsGeneralSpinAndPseudolikelihood/README.md)
 for the kernels of a bounded nearest-neighbor interaction, the Gibbs
 set and existence in the topology of local convergence. In §8.3 each
 inner kernel sees all edges meeting the inner region. The finite free law
@@ -1798,7 +1798,7 @@ lie inside the outer box.
 
 ### From RelativisticQuantumFieldTheory
 
-Use [§§4.1 and 4.3](https://github.com/TauCetiProject/TauCetiRoadmap/blob/66e1f2072b0b43fcfa9528b3a446d327f95db2f0/TauCetiRoadmap/RelativisticQuantumFieldTheory/README.md)
+Use [§§4.1 and 4.3](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/RelativisticQuantumFieldTheory/README.md)
 for vacuum systems and polynomial domains, and §7.5 for the maps of an
 already realized continuation in §6.2. Use §7.1 for restriction of full
 scalar distributions, reflected products on the two positive-time domains
@@ -1807,7 +1807,7 @@ covariance in `d ≥ 3`. Section 8.1 uses only the Euclidean inputs.
 
 ### From OperatorTheory/SelfAdjointSpectralTheory
 
-Use [§§B.4 and E.1–E.3](https://github.com/TauCetiProject/TauCetiRoadmap/blob/66e1f2072b0b43fcfa9528b3a446d327f95db2f0/TauCetiRoadmap/OperatorTheory/SelfAdjointSpectralTheory/README.md)
+Use [§§B.4 and E.1–E.3](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/OperatorTheory/SelfAdjointSpectralTheory/README.md)
 for spectral integration, spectral support and
 semiboundedness. The observed-subspace gap criterion in §5.3 starts with a given
 self-adjoint Hamiltonian and its spectral measure.
