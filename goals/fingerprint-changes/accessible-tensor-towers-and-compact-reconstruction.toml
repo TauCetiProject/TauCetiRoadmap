@@ -1,0 +1,25 @@
+# PR #6785: scope, supplier contracts, references, layer dependencies and target repairs.
+
+[[roadmap]]
+roadmap = "CategoricalOperatorAlgebras"
+kind = "editorial"
+fp_rule = 1
+sections = 14
+digest = "3d0d9f6c63350e0ae148902a1b275caf4cfe1741181e6c8c650d77d817881321"
+note = "Guide, scope, contracts, references and explicit existing suppliers; target unchanged."
+
+[[section]]
+key = "CategoricalOperatorAlgebras.CA10"
+from_fp = "4e196a2f3109"
+to_fp = "6b5d73670f0a"
+fp_rule = 1
+kind = "strengthened"
+note = "Corrected inputs and construction obligations; completion must be rechecked."
+
+[[roadmap]]
+roadmap = "OcneanuRigidity"
+kind = "editorial"
+fp_rule = 1
+sections = 3
+digest = "c61889ca4c085fca7e79fd30cb6ec60a8794fbb1319c71888af7c31981d4fde4"
+note = "Guide, scope, contracts, references and explicit existing suppliers; target unchanged."
