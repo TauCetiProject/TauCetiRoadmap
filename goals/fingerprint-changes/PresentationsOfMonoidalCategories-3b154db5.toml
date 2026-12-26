@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "PresentationsOfMonoidalCategories"
+kind = "editorial"
+fp_rule = 1
+sections = 34
+digest = "3b154db556afc57d7c8f74549691dc848603ec11a445217f568b25b6aefdf954"
+note = "The overview names the new sections of Layer 3, and the dependencies of Layer 4 name single sections of Layer 3; what the existing sections require is unchanged."
