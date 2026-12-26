@@ -1154,7 +1154,8 @@ supplier; no full norm/indicator/Galois carrier is needed for that signature.
 
 The S-unit route consumes SubspaceTheorem §8.2 for nondegenerate affine
 unit-equation finiteness. This roadmap still owns fixed-field/whole-class
-adapters, formal-codegree integrality, ideal-support transport and the exact
+adapters, the comparison of its numerical eigencharacters with based-ring
+formal codegrees, ideal-support transport and the exact
 normalized finite-image construction. These statements do not make
 H a computed cutoff. To obtain an effective specified enumeration, supply a
 complete exact positive tuple list or a proved height/coordinate bound,
@@ -1164,8 +1165,10 @@ exhaustive stopping rule. Full member soundness, raw-orbit representatives and
 comparison with the specified published lists remain separate targets.
 
 *Needs:* §§1.1–1.2,2.1,3.3.1 and the Verlinde contraction of §3.3.3,
-not its H-hypothesis total-count conclusion; integer fusion-matrix eigenvalues and
-formal codegrees; existing number-field/ring-of-integers/prime-ideal arithmetic;
+not its H-hypothesis total-count conclusion; BasedRingsAndFusionGradings §4.2
+for algebraic integrality of abstract based-ring formal codegrees (this section
+constructs the numerical eigencharacter/codegree comparison); integer fusion-matrix
+eigenvalues; existing number-field/ring-of-integers/prime-ideal arithmetic;
 `Set.unit` and `Set.unitEquivUnitsInteger` in
 Mathlib/RingTheory/DedekindDomain/SInteger.lean and the multiplicative
 HeightOneSpectrum valuations in DedekindDomain/AdicValuation/Valuation.lean;
@@ -1208,6 +1211,9 @@ numerical admissibility, raw equivalence, linear lifts and numerical
 classification reductions under their stated hypotheses. BraidedFusionAndModularData
 supplies the specific trace/Verlinde/Gauss/projective interfaces in one direction;
 generic categorical theorems retain their existing owners.
+BasedRingsAndFusionGradings §4.2 supplies algebraic integrality of abstract
+based-ring formal codegrees for the numerical eigencharacter/codegree
+comparison retained in §3.3.5.
 
 - A. Nobs, *Die irreduziblen Darstellungen der Gruppen
   SL₂(ℤₚ), insbesondere SL₂(ℤ₂). I*, Comment. Math. Helv. 51
