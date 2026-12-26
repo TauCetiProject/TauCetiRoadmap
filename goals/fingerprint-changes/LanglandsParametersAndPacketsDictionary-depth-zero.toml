@@ -3,7 +3,7 @@ roadmap = "LanglandsParametersAndPacketsDictionary"
 kind = "editorial"
 fp_rule = 1
 sections = 41
-digest = "b4d503aadaa58bf16907c5a069e55061b15f022368c70afc98cf8484c82af534"
+digest = "495a707ba24ed3eaed5cfa094294092d10c6040b3873ef923af04112bea69e9c"
 note = "The overview now describes the tame regular application in Layer 8. The general assignment remains input data. The definitions and proof obligations in Layers 0 through 7 are unchanged."
 
 [[roadmap]]

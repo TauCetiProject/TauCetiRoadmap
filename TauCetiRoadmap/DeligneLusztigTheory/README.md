@@ -1113,6 +1113,12 @@ Write q for a power of p, F for the q-Frobenius of M over an algebraic closure o
 
 In this layer a simple constituent means a simple subquotient. A perfect complex means a complex quasi-isomorphic to a bounded complex of finitely generated projectives. Generation of perfect complexes means closure under shifts, cones and direct summands. Cohomological shifts use Hⁱ(C[d]) = Hⁱ⁺ᵈ(C).
 
+The first application is Arnaud Eteve’s equal-characteristic calculation for shtukas.
+Use his §4.2 to fix the conventions for the cover and the adjunction. His Theorems 4.2.1
+and 4.2.4 recall results of Deligne–Lusztig and Bonnafé–Rouquier. Sections 3.6 and 3.7 prove
+the modular statements needed there. Section 3.10 explains how they detect support.
+Fu §2.1 uses the same finite-group results in mixed characteristic.
+
 ### 3.1 Characters, scheme structure and semisimple labels
 
 For w ∈ W put F_w = wF on T, H_w = T^{F_w} and X = X_*(T). Construct the isomorphism X/(F_w−1)X ≅ H_w using the chosen roots. Send λ to the class of (F_w−1)⁻¹λ modulo X and then to T using the roots. Prove that the denominator is prime to p and that changing the lift gives the same element. Use the dual torus with character lattice X. The pullback of its dual isogeny on X is the map induced by F_w. Identify the coordinate algebra of the fixed subgroup scheme with k[H_w]. Prove functoriality under conjugation of the rational torus.
@@ -1181,7 +1187,7 @@ Deduce joint conservativity on the bounded derived category, and on the unbounde
 
 Construct the orthogonal decomposition of Perf(A) by rational series, using the summands in §§3.5–3.6. Apply its projections to the regular module A. Naturality for all right multiplications gives central idempotents of A. Prove they sum to one. Sum those with the same geometric label s to obtain e_s. Identify the image of each grouped projection with Perf(Ae_s). Show that e_s projects on all modules, commutes with arbitrary scalar extension between algebraically closed coefficient fields of characteristic ℓ and acts on cohomology of every complex.
 
-Prove that every simple module L is a subquotient of Hⁱ(R_w(θ)) for some w, θ and i. Test with its projective cover, using perfect generation and the exactness of Hom from that cover. Pass from C_we_θ to R_w(θ) by a composition series of the local factor of k[H_w]. Prove that all such pairs give the same s, characterized by e_sL = L. This defines the modular Lusztig label LS(L) used in Fu, Section 2.1.
+Prove that every simple module L is a subquotient of Hⁱ(R_w(θ)) for some w, θ and i. Test with its projective cover, using perfect generation and the exactness of Hom from that cover. Pass from C_we_θ to R_w(θ) by a composition series of the local factor of k[H_w]. Prove that all such pairs give the same s, characterized by e_sL = L. This gives the modular label LS(L) of Eteve (4.12) and Fu (2.5).
 
 *Needs:* §§3.1–3.3, 3.5–3.6.
 
@@ -1213,6 +1219,46 @@ Use a finite splitting extension in characteristic zero and a prime of residual 
 
 *Needs:* §§3.2–3.3, 3.7; §1.8; EtaleCohomologyFoundations §§F.4.0, F.4.4–F.4.5.
 
+### 3.10 Restriction and support on one geometric series
+
+Let A = k[H] and B_w = k[H_w] as in §3.3. Let R be a commutative k-algebra acting on a
+complex N of A-modules. Work in the derived category of modules over R ⊗_k A. Write
+D_w(N) = RHom_A(C_w,N), with its R-action and its left B_w-action. Use the symmetrizing
+form on A given by the coefficient of the identity to prove
+
+    D_w(N) ≅ RHom_k(C_w,k) ⊗ᴸ_A N .
+
+First identify Hom_A(P,A) with Hom_k(P,k) as right A-modules for a finite projective left
+A-module P. Check the evaluation map on finite free modules and pass to summands.
+Extend to perfect complexes by naturality, keeping the commuting B_w-action. For the smooth
+cover Y(n) of dimension d = length(w), identify the dual with RΓ(Y(n),k)[2d](d) by smooth
+duality, retaining the Tate twist for Frobenius. This is the finite-group calculation for the
+restriction in Eteve, Lemma 4.5.12. The comparison with a pushforward on the shtuka stack
+requires further geometric arguments.
+
+For a complex K let Supp_R(K) be the union of the supports of its cohomology modules.
+For a geometric label s, prove
+
+    Supp_R(e_s N) = ⋃_{(w,θ) with label s} Supp_R(e_θ D_w(N)) .
+
+Here e_θ projects to the whole local factor of B_w. Prove that e_θ D_w(e_s N) agrees with
+e_θ D_w(N) when the label is s and vanishes otherwise. Use the action of e_s on C_w e_θ
+from §3.7. For each prime of R, commute restriction with localization by perfectness over A.
+Apply joint conservativity after forgetting the localized coefficient action. This gives
+both inclusions without assuming that R is noetherian or B_w is semisimple.
+
+In particular, to prove containment in a prescribed closed fibre for the s-summand,
+it suffices to prove it for these projected restrictions. This is the support test motivated
+by Eteve, Theorem 4.8.2(ii), and subsequently by Fu, Theorem 4.7.6(2). The computation of
+the supports on the right remains a separate input in those applications.
+
+*Needs:* §§3.2–3.3, 3.6–3.7; EtaleCohomologyFoundations §F.5; Mathlib localization of modules and group algebras.
+
+**Check.** For a split torus the only cover gives the regular bimodule. Take R = k[t] and
+N = k[t]/(t) with action by one torus character. Both sides for its label are the closed
+point (t). For a different label both sides are empty. Omitting the label constraint from
+the union would give a false equality in the second case.
+
 ## Worked examples
 
 - **`GL_n(𝔽_q)` (Layer 2).** `GL₂(𝔽_q)` against RepresentationTheory/CharacterTheory Layer 9
@@ -1239,7 +1285,7 @@ This roadmap owns:
   characters, and Shintani descent (Layer 2).
 - For the q-Frobenius, the modular induction complexes, their adjoints, perfect generation,
   the projectors onto Lusztig series and their compatibility with parabolic restriction and
-  reduction at good primes (Layer 3).
+  reduction at good primes, and the detection of support by projected restrictions (Layer 3).
 
 SmoothRepresentationsOfLocalGroupsPartII §§4.1 and 4.9 (*finite-steinberg*,
 *coxeter-contraction-inputs*) state the split case of §1.6 (a) and of `St_G(1) = |G^F|_p`, and own
@@ -1415,6 +1461,7 @@ Layer 3 uses §RG2.5.1 for the dual root datum and its Galois action.
 
 - C. Bonnafé and R. Rouquier, [Catégories dérivées et variétés de Deligne–Lusztig](https://arxiv.org/abs/math/0201146), §§3–9 and 12, especially Theorem A.
 - T. Lanard, [Sur les ℓ-blocs de niveau zéro des groupes p-adiques](https://arxiv.org/abs/1703.08689), §2.1.
+- Arnaud Eteve, [Faisceaux monodromiques, théorie de Deligne-Lusztig, et cohomologie des champs de chtoucas en profondeur 0](https://webusers.imj-prg.fr/~jean-francois.dat/enseignement/memoires/theseArnaud.pdf), doctoral thesis, Sorbonne Université (2023), §4.2, Theorems 4.2.1 and 4.2.4, Lemma 4.5.12 and Theorem 4.8.2.
 - C. Fu, [Depth-zero local Langlands via shtukas in mixed characteristic](https://arxiv.org/abs/2610.16445v1), §2.1, pp. 11–12, for the downstream formulation and notation.
 
 - P. Deligne and G. Lusztig, “Representations of reductive groups over finite fields,” *Ann.

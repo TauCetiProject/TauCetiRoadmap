@@ -5172,14 +5172,16 @@ presentation. The layer is used by nothing earlier.
 
 ## Layer SR.6a: depth-zero projectors and tame regular supercuspidal representations
 
-Let E be a finite extension of ℚ_p with residue field 𝔽_q. Use G for a connected reductive
-group over E split over an unramified extension, and the reduced building of G(E).
+In §§SR.6a.1–SR.6a.4 take first E = 𝔽_q((t)) and G the generic fibre of a reductive
+group over 𝔽_q[[t]], as in Eteve §4.3. Also prove these statements for finite extensions
+E of ℚ_p with residue field 𝔽_q and G connected reductive over E split over an unramified
+extension. Use the reduced building of G(E) in both cases.
 Write F for arithmetic Frobenius. Use k = 𝔽̄_ℓ for ℓ ≠ p or ordinary coefficients in ℂ.
 Write S for the set of geometric inertia labels of LanglandsParametersAndPacketsDictionary
 §8.1 for the chosen coefficient field. In characteristic ℓ these label extendable tame
 inertia maps whose image has order prime to ℓ. Use the conventions of §8.1 for the dual torus, Weyl group,
-tame generator and roots of unity. In §§SR.6a.5–SR.6a.7 take G quasi-split and work with
-its pure inner forms as well.
+tame generator and roots of unity. In §§SR.6a.5–SR.6a.7 restrict E to finite extensions of ℚ_p.
+Take G quasi-split and work with its pure inner forms as well.
 
 ### SR.6a.1 Parahoric restriction and faces
 
@@ -5213,7 +5215,14 @@ Prove the equivalence of the depth-zero category with the product over S of the 
 
     LS_G(π) = ξ_a(LS(ρ)) .
 
-For the existence of a detecting cuspidal constituent choose a facet of maximal dimension with nonzero invariants. Take a simple submodule, apply §SR.6a.1 to test vanishing of every proper finite Jacquet module, and use compact Frobenius reciprocity. Keep this vanishing criterion separate from absence as a subquotient of proper parabolic induction in characteristic ℓ. For types satisfying the stronger supercuspidality condition in Fu Definition 2.2.4, deduce the independence assertion of Theorem 2.2.7(1).
+For the existence of a detecting cuspidal constituent choose a facet of maximal dimension with nonzero invariants. Take a simple submodule, apply §SR.6a.1 to test vanishing of every proper finite Jacquet module, and use compact Frobenius reciprocity. Keep this vanishing criterion separate from absence as a subquotient of proper parabolic induction in characteristic ℓ.
+
+For the types of Eteve’s Definition 4.3.4, use the transfer of (4.14) to recover the
+type-independent label (4.17). Identify the natural projections with the orthogonal
+idempotents in the depth-zero Bernstein centre of Eteve, Theorem 4.3.7, attributed there
+to Lanard. Check on each irreducible that the projector for s acts as the identity
+exactly when LS_G(π) = s. In mixed characteristic apply the same argument to the types
+of Fu, Definition 2.2.4, to obtain Theorem 2.2.7(1).
 
 *Needs:* §§SR.0.2–SR.0.4, SR.2.1–SR.2.2, SR.6.4, SR.6a.1–SR.6a.3; ReductiveGroupsPartII §RG2.2.4.
 
@@ -5744,6 +5753,7 @@ SR.6a uses §§8.1–8.3 for tame inertia, the enhancement lattice, pure inner c
 - T. Lanard, [Sur les ℓ-blocs de niveau zéro des groupes p-adiques](https://arxiv.org/abs/1703.08689), §§1–3, especially Propositions 2.1.2, 2.2.1, 2.3.5 and 3.4.4 and Theorem 3.4.5. The modular argument here requires the finite projectors over k.
 - R. Meyer and M. Solleveld, [Resolutions for representations of reductive p-adic groups via their buildings](https://arxiv.org/abs/0902.4856), Theorems 2.12 and 3.1.
 - S. DeBacker and M. Reeder, [Depth-zero supercuspidal L-packets and their stability](https://annals.math.princeton.edu/wp-content/uploads/annals-v169-n3-p03.pdf), Annals of Mathematics 169 (2009), §§2.7–2.8 and 4.1–4.5, especially Theorem 4.5.3, pp. 832–833.
+- Arnaud Eteve, [Faisceaux monodromiques, théorie de Deligne-Lusztig, et cohomologie des champs de chtoucas en profondeur 0](https://webusers.imj-prg.fr/~jean-francois.dat/enseignement/memoires/theseArnaud.pdf), doctoral thesis, Sorbonne Université (2023), §4.3, equations (4.14) and (4.17), Theorem 4.3.7 and the application in §4.8.
 - C. Fu, [Depth-zero local Langlands via shtukas in mixed characteristic](https://arxiv.org/abs/2610.16445v1), Theorem 1.0.7, §§2.1–2.2, 5.1–5.2 and Lemma 5.2.1, pp. 57–58.
 
 - [Conrad] B. Conrad, *Reductive Group Schemes*, [Proposition 2.1.2, printed p. 56](https://math.stanford.edu/~conrad/papers/luminysga3.pdf#page=56).

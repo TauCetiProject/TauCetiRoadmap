@@ -48,7 +48,7 @@ Layers are in build order; each section ends with a *Needs:* line naming exactly
 and its proof route use. Layers 0, 2, 3 and 4 hold over every local field. In Layer 1 the pure and
 extended pure inner twists hold over every local field and the rigid ones over local fields of
 characteristic zero, which is Kaletha's setting. Layer 5 inherits the hypotheses of the
-rigidification it uses. Layer 7 is global, over number fields. Layer 8 returns to finite extensions of ℚ_p. Section 8.1
+rigidification it uses. Layer 7 is global, over number fields. Section 8.1 works in both characteristics. Sections 8.2–8.6 take finite extensions of ℚ_p. Section 8.1
 includes an illustrative Lean predicate for the Frobenius relation. Other proposed names
 are given in prose. The headline theorems are not statable against the pinned libraries, which
 have neither the L-group nor Kaletha's group u, so `Suggested.lean` declares nothing and says in
@@ -1371,11 +1371,18 @@ SmoothRepresentationsOfLocalGroups SR.5.2.
 
 ## Layer 8: tame inertia and the DeBacker–Reeder L-packet labels
 
-Let E be a finite extension of ℚ_p with residue field 𝔽_q. Let G be a connected reductive group over E which splits over an unramified extension. Fix its quasi-split inner form, a pinned dual group Ĝ, a dual maximal torus T̂ and its absolute Weyl group W. In §§8.2–8.6 take G quasi-split and use its pure inner forms. In this layer E denotes the local field and F denotes arithmetic Frobenius.
+In §8.1 let E be a nonarchimedean local field with residue field 𝔽_q. Start with
+E = 𝔽_q((t)), then consider finite extensions of ℚ_p. In §§8.2–8.6 use only the latter.
+Let G be a connected reductive group over E which splits over an unramified extension. Fix its quasi-split inner form, a pinned dual group Ĝ, a dual maximal torus T̂ and its absolute Weyl group W. In §§8.2–8.6 take G quasi-split and use its pure inner forms. In this layer E denotes the local field and F denotes arithmetic Frobenius.
 
 Write W_E, I_E and P_E for the Weil group, inertia and wild inertia. Choose a generator τ of tame inertia and an arithmetic Frobenius lift F, so FτF⁻¹ = τ^q modulo P_E. Write σ for the pinned action of F on Ĝ. Fix compatible roots of unity for the finite-torus duality and the identification of tame inertia. Use k = 𝔽̄_ℓ with ℓ ≠ p in the modular case. Use ℂ in the ordinary case and specify a field isomorphism when transporting the construction to ℚ̄_ℓ. Continuity conditions on inertia refer to finite image with open kernel.
 
 ### 8.1 Geometric labels and the Frobenius convention
+
+**Evaluation on tame inertia.** In equal characteristic, Eteve compares the Genestier–Lafforgue
+parameter of a depth-zero representation with its Lusztig label (Definition 4.1.5 and
+Theorem 4.1.6). Evaluation at τ takes values in the conjugacy quotient T̂/W.
+Separate this operation from classifying the inertia maps themselves.
 
 For each coefficient field let S consist of the W-orbits of points s of T̂ of finite order
 prime to p for which σ(s) is W-conjugate to s^q. Prove finiteness by taking the union over W
@@ -1405,13 +1412,23 @@ end DepthZero
 
 Conversely choose a normalizer lift of a suitable Weyl element and check the relations of W_E/P_E. This gives existence, without choosing a canonical extension.
 
+For any tame Weil cocycle with finite inertia image, prove that evaluation in the
+conjugacy quotient gives the W-orbit of the semisimple part of its value at τ.
+Indeed Jordan decomposition commutes with the pinned action and conjugation.
+Taking semisimple parts in the Frobenius relation puts this orbit in S. Show that
+in every algebraic representation the trace is unchanged on passing to the semisimple
+part, by restricting to each eigenspace and using unipotence. Conclude by Chevalley
+restriction and separation of semisimple classes. This defines the evaluation used
+in Eteve’s equal-characteristic diagram and in Fu’s mixed-characteristic comparison.
+It does not prove that a given parameter is tame.
+
 **Check.** For split GL₂ over 𝔽̄_ℓ with ℓ ≠ p take u = [[1,1],[0,1]]. Sending τ to u
 through the cyclic quotient of order ℓ gives an inertia map with open kernel.
 For n = diag(q,1), compute n u n⁻¹ = [[1,q],[0,1]] = u^q. This map extends, but u is
 nontrivial unipotent and cannot be conjugated into T̂. Its semisimple part is 1.
 The label of that part cannot distinguish this map from the trivial inertia map.
 
-*Needs:* §§0.1–0.4, 3.1, 3.3; ReductiveGroups §§4.2–4.3, 7.5; ReductiveGroupsPartII §§RG2.5.1–RG2.5.2.
+*Needs:* §§0.1–0.4, 3.1, 3.3; ReductiveGroups §§4.1–4.3, 7.1–7.2, 7.5; ReductiveGroupsPartII §§RG2.5.1–RG2.5.2; ReductiveGroupsPartIII §§0.3, 0.5.
 
 ### 8.2 Enhancements and pure inner forms
 
@@ -1632,7 +1649,7 @@ arbitrary field*): inner twists of a connected reductive group over any field vi
 equivalence, the bijection with `H¹(F, G_ad)`, the existence and uniqueness of the quasi-split
 inner form, and composition of inner twists.
 
-Layer 8 uses §§4.2–4.3 and 7.5 for the structure of tori and semisimple centralizers.
+Layer 8 uses §§4.1–4.3, 7.1–7.2 and 7.5 for Jordan decomposition, tori, Weyl groups and semisimple centralizers.
 
 ### From TauCetiRoadmap.FlagVarieties
 
@@ -1754,6 +1771,7 @@ Layer 8 uses §§0.3 and 0.5 for Chevalley restriction and separation of semisim
 ## References
 
 - S. DeBacker and M. Reeder, [Depth-zero supercuspidal L-packets and their stability](https://annals.math.princeton.edu/wp-content/uploads/annals-v169-n3-p03.pdf), Annals of Mathematics 169 (2009), §§2.7–2.8 and 4.1–4.5, especially Theorem 4.5.3, pp. 832–833.
+- Arnaud Eteve, [Faisceaux monodromiques, théorie de Deligne-Lusztig, et cohomologie des champs de chtoucas en profondeur 0](https://webusers.imj-prg.fr/~jean-francois.dat/enseignement/memoires/theseArnaud.pdf), doctoral thesis, Sorbonne Université (2023), Definition 4.1.5, Theorem 4.1.6 and Corollary 4.8.4.
 - C. Fu, [Depth-zero local Langlands via shtukas in mixed characteristic](https://arxiv.org/abs/2610.16445v1), Theorem 1.0.7, §§2.1–2.2, 5.1–5.2 and Lemma 5.2.1, pp. 57–58.
 
 - K. Buzzard and T. Gee, [The conjectural connections between automorphic representations and
