@@ -11,7 +11,7 @@ discrete group: finiteness is per component, not global.
 
 TensorGroupActionsAndEquivariantization supplies the finite-group crossed
 convention. OcneanuRigidity supplies the centre of a monoidal functor
-and its inherited rigid structure for rigid inclusions.
+and its inherited duals for monoidal functors.
 TensorMoritaAndCentres and PivotalSpherical supply ordinary centres,
 duality and trace interfaces. The native universal construction supplies
 the filling-state functor used by the surgery graph HQFT. DiagrammaticCoherence supplies
@@ -109,8 +109,11 @@ hypotheses. Use the native monoidal identity-functor comparison for
 D=C.
 
 Lift split idempotents from C to the relative centre. Use the inherited
-left and right duals from OcneanuRigidity §1.9 when C is rigid and D is
-stable under both dualities. For pivotal C and a pivotal subcategory D,
+left and right duals from the objectwise monoidal-functor construction
+of OcneanuRigidity §1.9, specialized to this inclusion: D is rigid,
+and the underlying object has the dual being lifted in C. When C is
+rigid and D is stable under both dualities this gives rigidity of the
+relative centre. For pivotal C and a pivotal subcategory D,
 lift the pivotal structure and identify both traces with those in C
 via the forgetful map on unit endomorphisms. If C is pure, prove that
 map is an isomorphism and purity lifts. For abelian C, lift kernels and
@@ -732,8 +735,12 @@ extension and identifies them only on the neutral centre.
 
 OcneanuRigidity §§1.1–1.2 supply the basic centre of a monoidal functor
 and the identity-functor comparison. Its §1.9 supplies the left and
-right duals, with the evaluation and coevaluation maps preserved by
-forgetting. Section 0.2 uses these pairings for the pivotal and trace
+right duals objectwise for a monoidal functor with rigid source,
+with evaluation and coevaluation preserved by forgetting. For the neutral
+inclusion C_e → C, §0.1 supplies the rigid source, and the rigid ambient
+category supplies both underlying duals. This is the rigid-inclusion
+specialization; no full-subcategory condition is added to the general
+supplier statement. Section 0.2 uses these pairings for the pivotal and trace
 comparison and for the neutral-component identification. At the
 Tau Ceti pin use
 `Functor.RelativeHalfBraiding`, `Functor.RelativeCenter`,

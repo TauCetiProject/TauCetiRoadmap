@@ -345,55 +345,86 @@ scaled by `normGlobalDim C`⁻¹.
 
 ### 1.9 Duals in the relative centre of a rigid inclusion
 
-Work under the following rigid monoidal hypotheses. Let A be rigid
-and B a monoidal subcategory stable under both dualities, with the
-evaluation and coevaluation maps inherited from A. Use the native
-relative centre of the strong monoidal inclusion B → A. For (X, σ)
-and Y ∈ B, use Mathlib's convention R = Xᘁ with evaluation R ⊗ X → 1
-and L = ᘁX with evaluation X ⊗ L → 1. Turaev–Virelizier §2.3 uses
-the opposite left/right names for these same pairings. Suppressing
-associators and unitors, the half-braiding component for R is the mate
+Let `F : C ⥤ D` be a monoidal functor, with C rigid and D monoidal.
+Use `CategoryTheory.Functor.RelativeCenter F` from §§1.1–1.2. For
+(X, σ) in Z(F), assume only that its underlying object X has the dual
+being lifted in D. In Mathlib's convention a right dual R = Xᘁ has
+coevaluation 1 → X ⊗ R and evaluation R ⊗ X → 1; a left dual L = ᘁX
+has coevaluation 1 → L ⊗ X and evaluation X ⊗ L → 1.
+[TVGC] §2.3 uses the opposite left/right names for these pairings.
+For Y in C, suppressing native associators and unitors, define the
+half-braiding component for R by the mate of σ_Y⁻¹:
 
-R ⊗ Y → R ⊗ Y ⊗ X ⊗ R → R ⊗ X ⊗ Y ⊗ R → Y ⊗ R,
+    R ⊗ F(Y) → R ⊗ F(Y) ⊗ X ⊗ R
+      → R ⊗ X ⊗ F(Y) ⊗ R → F(Y) ⊗ R.
 
-using right coevaluation of X, σ_Y⁻¹ and right evaluation of X.
-The inverse half-braiding component for L is the mate
+The three steps insert the right coevaluation of X on the right,
+apply σ_Y⁻¹ to the middle two factors, and contract R ⊗ X with the
+right evaluation. Define the inverse half-braiding component for L
+by the mate of σ_Y:
 
-Y ⊗ L → L ⊗ X ⊗ Y ⊗ L → L ⊗ Y ⊗ X ⊗ L → L ⊗ Y,
+    F(Y) ⊗ L → L ⊗ X ⊗ F(Y) ⊗ L
+      → L ⊗ F(Y) ⊗ X ⊗ L → L ⊗ F(Y).
 
-using left coevaluation of X, σ_Y and left evaluation of X.
-Construct the inverse of each mate by moving Y across the pairing
-using its dual in B. In the two inverse identities use naturality of σ
-on Y's evaluation and coevaluation, the tensor and unit laws for σ,
-and the triangle identities. Prove naturality and the tensor and unit
-laws for the lifted half-braidings with the native coherences.
+These steps insert the left coevaluation of X on the left, apply σ_Y,
+and contract X ⊗ L with the left evaluation. Construct the inverse of
+each mate using the duals of F(Y) transported from the chosen duals of
+Y by `CategoryTheory.Functor.mapExactPairing`. In the inverse identities
+apply naturality of σ to F of Y's evaluation and coevaluation, with
+F's tensor and unit comparisons, the half-braiding tensor and unit
+laws, and the triangle identities. This step needs F to be monoidal,
+not merely lax monoidal. Prove naturality and the tensor and unit laws
+of both lifted half-braidings using native coherences.
 
-Prove that the ambient evaluation and coevaluation maps are morphisms
-of the relative centre and that they satisfy the triangle identities
-there by faithfulness of the forgetful functor. Consequently the relative
-centre is rigid and forgetting identifies both lifted pairings with the
-chosen ambient pairings. This section uses the rigid monoidal hypotheses
-above, independently of the fusion, linearity and finiteness assumptions
-in the other sections of Layer 1.
+Prove that these ambient evaluation and coevaluation maps lift to
+morphisms in Z(F), and prove the triangle identities there using the
+faithful monoidal forgetful functor and its tensor and unit comparisons.
+Thus an underlying right dual gives a right dual in Z(F), and an
+underlying left dual gives a left dual there, with the pairings
+identified by forgetting. No rigidity of all of D is needed for either
+objectwise statement. If D is rigid, deduce that Z(F) is rigid.
+These targets use the stated monoidal hypotheses independently of the
+fusion, linearity and finiteness assumptions elsewhere in Layer 1.
 
-*Needs:* Tau Ceti's native relative centre, its tensor and faithful
-forgetful functor; Mathlib left and right exact pairings and monoidal
-coherence.
+For the inclusion B → A of a monoidal subcategory stable under both
+dualities in a rigid A, specialize these constructions to the inherited
+pairings. B need not be full. This is the rigidity statement of [TVGC]
+§4.2, printed p. 12, before the separate pivotal formula (18). The
+arbitrary-functor and objectwise-target formulation above is an
+extension of that statement; it is not stated in that source. A pivotal
+conclusion additionally requires compatible pivotal structures on the
+ambient category and its subcategory.
 
-V. Turaev and A. Virelizier state the rigid case in [On the graded
-center of graded categories](https://arxiv.org/abs/1208.5696v1), §4.2,
-printed p. 12, before the pivotal formula (18).
+*Needs:* §§1.1–1.2; Tau Ceti
+`CategoryTheory.Functor.RelativeCenter`,
+`CategoryTheory.Functor.RelativeCenter.forget` with its `Faithful` and
+`Monoidal` instances, and `CategoryTheory.Functor.RelativeCenter.centerEquiv`;
+Mathlib left and right exact pairings,
+`CategoryTheory.Functor.mapExactPairing` and monoidal coherence.
 
 **Checks.**
 
-- For the identity inclusion, compare both lifted pairings with the
-  ordinary centre through the native identity-inclusion equivalence,
-  using the pairing-preserving isomorphisms of duals.
+- For F the identity functor on rigid C, compare both lifted pairings
+  through `CategoryTheory.Functor.RelativeCenter.centerEquiv` with the
+  ordinary centre's `CategoryTheory.Center.hasRightDual` and
+  `CategoryTheory.Center.rigidCategory`. Identify the duals by the
+  pairing-preserving isomorphisms. The ordinary left dual supplied by
+  the centre's braiding must also agree with the L-mate construction.
+- In the centre of finite-support C₃-graded complex vector spaces,
+  choose a generator g and a character χ with χ(g)=ω, where ω is a
+  primitive cube root of unity. For X=(δ_g,χ), both duals have label
+  (δ_(g⁻¹),χ⁻¹). The R half-braiding at δ_g has scalar ω⁻¹, so that
+  R ⊗ X has scalar ω⁻¹·ω=1 and evaluation is a central morphism.
+  Replacing the R-mate's σ⁻¹ by σ gives ω²≠1 and fails that morphism
+  square. For L, the inverse half-braiding has scalar ω and the
+  half-braiding has scalar ω⁻¹; X ⊗ L again has scalar 1. Replacing
+  its inverse mate's σ by σ⁻¹ gives half-braiding scalar ω and again
+  fails by ω²≠1. Check coevaluation in the same tensor orders.
 - For the full subcategory of trivial representations inside
-  finite-dimensional complex representations of C₂, the ambient sign
-  character lifts with the canonical interchange against trivial
-  representations. The lifted evaluation and coevaluation are the
-  ordinary pairings of the sign character with its dual.
+  finite-dimensional complex representations of C₂, the sign character
+  has its ordinary pairings and canonical interchange against trivial
+  representations. This symmetric specialization checks inheritance;
+  its involutive phases do not distinguish the two mate directions.
 
 ### Examples
 
@@ -1216,6 +1247,12 @@ Each item is implemented at the pin.
 
 ## References
 
+- [TVGC] V. Turaev and A. Virelizier, *On the graded center of graded
+  categories*, [arXiv:1208.5696v1](https://arxiv.org/abs/1208.5696v1),
+  §2.3 (printed pp. 4–5) and §4.2 (printed p. 12), rigidity paragraph
+  and pivotal formula (18). Published in J. Pure Appl. Algebra 217
+  (2013), 1895–1941. The locators and pairings were read in the arXiv
+  version; the published edition has not been independently read.
 - [ENO] P. Etingof, D. Nikshych, V. Ostrik, *On fusion categories*, Ann. of Math. 162 (2005),
   arXiv:math/0203060v11: Proposition 2.1 (p. 4), Theorems 2.27, 2.28, 2.31 (p. 9), Remark 2.33,
   Corollary 2.35 (p. 10), §7.3 (pp. 28–29), §9.1 (p. 43).

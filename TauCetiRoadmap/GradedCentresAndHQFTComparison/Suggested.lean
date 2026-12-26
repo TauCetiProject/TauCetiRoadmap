@@ -10,7 +10,9 @@ Section 0.2 uses `CategoryTheory.Functor.RelativeCenter` for the neutral
 monoidal inclusion. The native `RelativeHalfBraiding` supplies naturality
 and the unit and tensor laws. OcneanuRigidity §§1.1–1.2 supply the monoidal
 relative centre and the comparison for the identity functor. Its §1.9
-supplies the inherited left and right dual pairings for a rigid inclusion.
+supplies objectwise left and right dual pairings for a monoidal functor
+with rigid source. The neutral inclusion uses the rigid-inclusion
+specialization, with underlying duals supplied by the ambient category.
 The graded components, pivotal and neutral-component comparisons, crossing
 and graded coend comparisons are targets on this native carrier.
 
