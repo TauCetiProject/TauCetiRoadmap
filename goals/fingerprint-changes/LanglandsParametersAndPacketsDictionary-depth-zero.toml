@@ -1,0 +1,15 @@
+[[roadmap]]
+roadmap = "LanglandsParametersAndPacketsDictionary"
+kind = "editorial"
+fp_rule = 1
+sections = 41
+digest = "76de6a27db93f0a66deca8357839f7068e143ad8e5d4b1dda767e90cbca6618c"
+note = "The overview now describes the tame regular application in Layer 8. The general assignment remains input data. The definitions and proof obligations in Layers 0 through 7 are unchanged."
+
+[[roadmap]]
+roadmap = "SmoothRepresentationsOfLocalGroups"
+kind = "editorial"
+fp_rule = 1
+sections = 59
+digest = "404cd34118752977dd9ac004a4f6ec3c5c4dd7b1fb53fb282f491932b94679e6"
+note = "The overview and order of work add SR.7 after SR.6. Existing sections keep their original hypotheses and dependencies, including the depth generators in SR.6.4."
