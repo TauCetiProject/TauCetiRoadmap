@@ -22,7 +22,7 @@ The headline theorems are:
 Squared Bessel laws are stated through their Laplace transitions, so no stochastic differential
 equation enters these statements. One target links the law to the equation
 `dZ = 2√Z dβ + δ dt`: it restates, in this law-level shape, results proved in a public Lean
-library (see Scope), and is marked as upstreamed. All other targets are new; the uniqueness
+library (see Scope). All other targets are new; the uniqueness
 statement of Layer 1 extends one proved in the same library from start `0` to every start.
 
 The roadmap builds on StochasticCalculus, which supplies Brownian local time with its occupation
@@ -60,8 +60,10 @@ Layer 2 and the martingale problem.
 - **Squared Bessel law.** `IsBESQLaw P δ x T Z` (§1.1) for a horizon `T ∈ [0, ∞]`. The factor
   `(1 + 2λk)^{−δ/2}` is a real power of a number `≥ 1`. Its conditioning is on the process's own
   past `(Z_c)_{c ≤ h}`, through measurable functionals `G ≥ 0` of the restricted path and lower
-  integrals, so the predicate holds or fails for all versions of `Z` together (a measurable
-  functional of a path depends on countably many coordinates).
+  integrals, so the Laplace identity holds or fails for all modifications of `Z` together (a
+  measurable functional of a path depends on countably many coordinates); the predicate as a
+  whole, which also asks for almost surely continuous paths, is shared by indistinguishable
+  processes.
 - **Independence** of two path-valued random variables is stated as the factorization
   `∫⁻ G(X)G′(Y) dP = ∫⁻ G(X) dP · ∫⁻ G′(Y) dP` for measurable `G, G′ ≥ 0`, which does not depend
   on versions.
@@ -85,7 +87,7 @@ Prove `IsBESQLaw.map_eq`: if `Z` on `(Ω, P)` and `Z′` on `(Ω′, P′)`, bot
 satisfy `IsBESQLaw` with the same `δ, x, T`, then for every finite family of levels
 `t_1, …, t_n ≤ T` the vectors `(Z_{t_i})_i` and `(Z′_{t_i})_i` have the same law. (Proved here.)
 
-*Needs:* Tau Ceti `TauCeti.Probability.identDistrib_iff_forall_lintegral_exp_sum_eq`;
+*Needs:* Tau Ceti `TauCeti.Probability.identDistrib_iff_forall_lintegral_exp_sum_eq`.
 
 **Checks.**
 
@@ -133,11 +135,11 @@ Then `IsBESQLaw P δ x T Z` (`isBESQLaw_of_martingaleProblem`; Proved here). No 
   `−4(xb + δb²/2) ≠ 0`), and it is not a squared Bessel law: its Laplace value at `b` is
   `e^{−λ(x+δb)}`, while §1.1's moments give variance `2b(δb + 2x) > 0`.
 
-Route. First replace `Z` by a modification that is continuous on `[0, T]` for every `ω` and
-measurable at each level (possible since each `Z_h` is a.e. measurable and almost every path is
-continuous); `IsBESQLaw` and the hypotheses are unchanged. Let `𝒢` be the null augmentation of the
-natural filtration of `Z` (StochasticCalculus §0.3). The hypotheses, with `G` ranging over
-indicators of past events, say that `N_h = Z_h − x − δh` and `N_h² − 4∫_0^h Z_s ds` are
+Route. First replace `Z` by a process indistinguishable from it that is continuous on `[0, T]`
+for every `ω` and measurable at each level (possible since each `Z_h` is a.e. measurable and almost
+every path is continuous); `IsBESQLaw` and the hypotheses are unchanged. Let `𝒢` be the null
+augmentation of the natural filtration of `Z` (StochasticCalculus §0.3). The hypotheses, with `G`
+ranging over indicators of past events, say that `N_h = Z_h − x − δh` and `N_h² − 4∫_0^h Z_s ds` are
 `𝒢`-martingales on `[0, T]` (`∫_0^h Z ds` is integrable since `E Z_s = x + δs`, the first identity
 with `G = 1`). So `N` is a continuous martingale with bracket `4∫_0^h Z_s ds` (StochasticCalculus
 §4.1, uniqueness of the bracket; §2.4 for the continuous version). Fix `a < b ≤ T` and `λ > 0`, and
@@ -189,7 +191,7 @@ For `d ∈ ℕ`, a `d`-dimensional Brownian motion `W = (W_1, …, W_d)` (Tau Ce
 `IsBESQLaw P d |x|² ∞ Z` (`isBESQLaw_sum_sq`; Mörters–Peres, Lemma 12.16 and the transition used
 in Lemma 6.35, for `d = 2`; Proved here for every `d`).
 
-*Needs:* Mathlib `ProbabilityTheory.gaussianReal`;
+*Needs:* Mathlib `ProbabilityTheory.gaussianReal`; Tau Ceti `TauCeti.Probability.IsBrownianVector`.
 
 **Checks.**
 
@@ -237,7 +239,7 @@ monotone convergence passes to every measurable `G ≥ 0`.
 
 §1.1 uses Tau Ceti's finite-dimensional Laplace determinacy; §1.2 uses StochasticCalculus §§0.3,
 2.2, 2.4, 4.1, 5.1; §1.3 uses §1.2 and StochasticCalculus §§2.2, 3.2, 3.4, 4.1, 5.1; §1.4 uses
-Mathlib's Gaussian laws; §1.5 uses §1.1.
+Mathlib's Gaussian laws and Tau Ceti's Brownian vectors; §1.5 uses §1.1.
 
 ## Layer 2: Brownian motion above and below a level
 
@@ -246,8 +248,9 @@ Mathlib's Gaussian laws; §1.5 uses §1.1.
 For a Brownian motion `B` from `0` and a level `x ∈ ℝ`, the glued paths `X^{+,x}` and `X^{−,x}`
 (Conventions; `gluedAbove`, `gluedBelow`, built on the clocks `clockAbove`, `clockBelow`) are
 independent (`lintegral_gluedAbove_mul_gluedBelow`; Aïdékon–Hu–Shi, Proposition 2.3 and
-Corollary 2.4 at `μ = 1`, where their process `|B| − L` is a Brownian motion; the measurability
-step and the independence computation are written out here).
+Corollary 2.4 at `μ = 1`, for `x ≤ 0`, where their process `|B| − L` is a Brownian motion; the
+route below covers every level, and the measurability step and the independence computation are
+written out here).
 
 API, each fact almost surely and for every `u ≥ 0`, with `M^{+}_t = ∫_0^t 1{B > x} dB` and
 `M^{−}_t = ∫_0^t 1{B ≤ x} dB`:
@@ -545,8 +548,8 @@ dependency of Tau Ceti. Public Lean libraries also contain discrete Ray–Knight
 isomorphism theorem for random walks on finite graphs (nitromannitol/Lattice-Probability,
 leobon12/lean-formalizations, `P2RayKnight.lean`) and a two-state chain statement
 (google-deepmind/formal-papers-2022, `identDistrib_twoState_rayKnight`). They are different
-statements and nothing here uses them. The survey found no public Lean library with Brownian local
-time or a Brownian Ray–Knight theorem.
+statements and nothing here uses them. No public Lean library known to us has Brownian local time
+or a Brownian Ray–Knight theorem.
 
 ## Exact supplier contracts
 
@@ -613,7 +616,8 @@ time or a Brownian Ray–Knight theorem.
 - Elie Aïdékon, Yueyun Hu and Zhan Shi, *An infinite-dimensional representation of the
   Ray–Knight theorems*, arXiv:2012.01761v1 — Theorem 1.1, Proposition 2.3, Corollary 2.4, §4.
 - Ofer Zeitouni, *Lecture 2: Brownian local time and Ray–Knight theorems*, lecture notes,
-  https://cims.nyu.edu/~zeitouni/lecture2.pdf — §4, Lemmas 4.1 and 4.2 (additivity).
+  https://cims.nyu.edu/~zeitouni/lecture2.pdf — §4, Lemmas 4.1 and 4.2 (additivity; Lemma 4.2
+  as printed gives the sum the dimension `δ′`, which should read `δ + δ′`).
 - Tokuzo Shiga and Shinzo Watanabe, *Bessel diffusions as a one-parameter family of diffusion
   processes*, Z. Wahrscheinlichkeitstheorie verw. Gebiete 27 (1973), 37–46 (additivity; cited
   through Zeitouni).
