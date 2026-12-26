@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "AnalysisOnTheSierpinskiGasket"
+kind = "editorial"
+fp_rule = 1
+sections = 29
+digest = "5d0011773580aed97868449ac930c3ced8bf65b6339bb53c136d5f134b110a7b"
+note = "the opening adds an overview bullet, an introduction paragraph and conventions for the new Layer 6 (random walks on the level graphs); Layers 1 to 5 keep their statements, routes and Lean signatures"
