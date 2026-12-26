@@ -662,7 +662,7 @@ This is the elementary fact that averaging a function with bounded increments ov
 
 Status: definitions; (a)–(c) T1. Locator: OAI26lib, Quote/Smooth.lean (Window, Window.back, Window.shift, Window.marg, Window.step, Window.linearize, Window.additive, Window.lip_many, Window.telescope, Window.batch), which proves (a) and (b) by the route of (c) with the constants of the instance.
 
-*Needs:* Mathlib `Finset.expect`, `Finset.expect_product`, `Finset.abs_expect_le`, `Finset.expect_sub_distrib`, `Finset.sum_range_sub`, `Multiset.induction`, `Multiset.card_nsmul`.
+*Needs:* §0.5 (for the window and (a), (b)); Mathlib `Finset.expect`, `Finset.expect_product`, `Finset.abs_expect_le`, `Finset.expect_sub_distrib`, `Finset.sum_range_sub`, `Multiset.induction`, `Multiset.card_nsmul`.
 
 **Checks.**
 
@@ -700,7 +700,7 @@ The empty and the additive window; the concave increment K·min(#s, 1), where sm
 
 ### Dependencies
 
-3.8 uses §§0.4, 0.7, 0.9, 0.11, 0.12, 0.14, 0.15, 0.17, 0.18, 2.5 and 2.7. 3.9 uses Mathlib alone. 3.10 uses §§0.9, 0.11, 0.14, 0.15, 0.18, 2.5, 2.7, 3.8 and 3.9.
+3.8 uses §§0.4, 0.7, 0.9, 0.11, 0.12, 0.14, 0.15, 0.17, 0.18, 2.5 and 2.7. 3.9(c) uses Mathlib alone; the window and (a), (b) use §0.5. 3.10 uses §§0.9, 0.11, 0.14, 0.15, 0.18, 2.5, 2.7, 3.8 and 3.9.
 
 ## Layer 4: Cargo routes and doubling schedules
 
