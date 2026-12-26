@@ -303,11 +303,11 @@ TauCetiRoadmap.HigherGroupoidClassifyingSpaces §2.2;
 TauCetiRoadmap.AlgebraicTopology §8.9;
 TauCetiRoadmap.CohomologyOfGroups §§4.1–4.4, 6.1.
 
-### 2.5 Change of marking and free homotopy
+### 2.4a The basepoint-track action on based homotopy classes
 
 For a CW complex X with a distinguished 0-cell x₀ and path-connected
 Y with basepoint y, define the basepoint-track action of π₁(Y,y) on
-[X,Y]_* here. For a loop γ at y and a based map f, extend f on
+[X,Y]_*. For a loop γ at y and a based map f, extend f on
 X×{0} and γ on {x₀}×I to a homotopy H:X×I→Y using the homotopy
 extension property. Set [γ]·[f]=[H(−,1)]. Use relative homotopy
 extension over the square of homotopy parameters to show that a
@@ -317,8 +317,9 @@ chosen extensions on the side edges, the starting homotopy on the
 bottom edge and the family of tracks on {x₀}×I², then extend to
 X×I² by homotopy extension: a homeomorphism of the square takes
 its bottom edge onto the union of its bottom and side edges. This
-also proves independence of the chosen extension. Use the native multiplication convention p * q = q.trans p, so
-concatenating extensions gives a left action. When X is a based
+also proves independence of the chosen extension. With the native multiplication
+convention p * q = q.trans p, concatenating extensions gives a left
+action. When X is a based
 sphere, its definition agrees with `TauCeti.homotopyGroupMulAction`
 by the pinned sphere transport correspondence.
 
@@ -326,9 +327,22 @@ Prove that forgetting the basepoint induces a bijection from the
 orbit set to [X,Y]. Every map can be moved to a based map by extending
 a path from its value at x₀ to y. A free homotopy between based maps
 has a loop as its track at x₀, and conversely an extension of a loop
-gives such a homotopy. Apply this to X=BG and Y=BBrPic₂(C). For an
-invertible bimodule L representing a loop under the ordered-edge
-adapter of §1.1, the track square on each edge gives
+gives such a homotopy.
+
+Hatcher, *Algebraic Topology*, Proposition 0.16 (p. 15) supplies
+homotopy extension; Propositions 4A.1–4A.2 (p. 422) give the action
+and orbit bijection. Hatcher uses a right action with paths multiplied
+in traversal order. Here the native reversed path product gives the
+left action with the same forward track. This general topology target
+uses the CW cofibration theory of AlgebraicTopology §4.5.
+
+*Needs:* TauCetiRoadmap.AlgebraicTopology §4.5.
+
+### 2.5 Change of marking and free homotopy
+
+Use §2.4a for X=BG and Y=BBrPic₂(C). For an invertible bimodule L representing a loop under the ordered-edge
+adapter of HigherGroupoidClassifyingSpaces §1.3, through the
+isomorphism of §1.1, the track square on each edge gives
 c′(g)=[L] c(g) [L]⁻¹ in the native group convention.
 On coherent data use M′_g=L⊠_C M_g⊠_C L⁻¹. Transport m_g,h using
 the contraction L⁻¹⊠_C L≃C between the two factors, and transport
@@ -351,12 +365,10 @@ extensions with the marking forgotten with the orbits of the image of
 Eq(C). The full BrPic(C) orbit set classifies the free homotopy
 classes and uses Morita conjugation. The two formulas are the
 roadmap's marked and free refinements of ENO §7.4 (Theorem 7.7, p. 37).
-The homotopy extension input is Hatcher, *Algebraic Topology*,
-Proposition 0.16 (p. 15).
 
-*Needs:* §§0.3, 1.1–1.2, 2.1–2.2; TauCetiRoadmap.AlgebraicTopology §4.5;
+*Needs:* §§0.3, 1.1–1.2, 2.1–2.2, 2.4a;
 TauCetiRoadmap.FusionExtensionsAndBrauerPicard §§1.1, 3.2;
-TauCetiRoadmap.HigherGroupoidClassifyingSpaces §2.1.
+TauCetiRoadmap.HigherGroupoidClassifyingSpaces §§1.3, 2.1.
 
 **Checks.** For G=1 the marked-extension set is a singleton. Relabeling
 G is not an allowed equivalence. For X=Y=BS₃, the identity and its
@@ -377,12 +389,12 @@ category functor, with based homotopies. For a fixed homomorphism
 c into Eq or EqBr, use the action on Aut⊗(Id) induced by c. Prove
 that the classes form an H²(G,Aut⊗(Id)) torsor when the obstruction
 O₃(c)∈H³(G,Aut⊗(Id)) vanishes and are empty otherwise. Apply the
-basepoint-track action of §2.5 to the corresponding action 2-type.
+basepoint-track action of §2.4a to the corresponding action 2-type.
 Conjugating by an arbitrary tensor autoequivalence is a separate
 quotient, matching free homotopy. Source: ENO Proposition 7.8 and
 Corollary 7.9 (p. 39), with precisely these equivalence conventions.
 
-*Needs:* §§0.3, 1.4, 2.5; TauCetiRoadmap.HigherGroupoidClassifyingSpaces
+*Needs:* §§0.3, 1.4, 2.4a; TauCetiRoadmap.HigherGroupoidClassifyingSpaces
 §§2.1–2.2; TauCetiRoadmap.TensorGroupActionsAndEquivariantization
 §§0.1–0.2; TauCetiRoadmap.CohomologyOfGroups §6.1.
 
@@ -497,7 +509,7 @@ and the actual centre equivalence.
 Layer 0 supplies coherent monoidal bigroupoids and unitary representations;
 1.1–1.4 supply geometric nerves, Kan fillers, realized π₁–π₃, actions
 and truncations; 2.1–2.3 supply based mapping, finite Postnikov and
-Whitehead comparisons. Section 2.5 of this roadmap supplies the action
+Whitehead comparisons. Section 2.4a of this roadmap supplies the action
 on based map classes. None is assumed implemented by an ordinary
 classifying group or a cohomology-valued record.
 
@@ -512,7 +524,7 @@ with q(−a)=q(a) and its polarization c(a,b)c(b,a).
 TensorGroupActionsAndEquivariantization 0.1–0.2 supplies actual tensor
 actions and 3.1 braided G-crossed categories with their crossed
 hexagons. AlgebraicTopology 4.5 supplies homotopy extension for
-the basepoint pair in §2.5 and 8.9 supplies twisted
+the basepoint pair in §2.4a and 8.9 supplies twisted
 obstruction/difference cochains with fixed-skeleton and modified-skeleton
 criteria distinguished; no duplicate untwisted substitute is introduced.
 
@@ -527,7 +539,7 @@ multiplicative 3-cocycles and the cocycle property of coboundaries;
 supply the twisted associator of Vec_G^ω and its gauge criterion.
 `TauCeti.homotopyGroupMulAction` and basepoint transport supply the
 actions on homotopy groups, including the sphere specialization of
-§2.5.
+§2.4a.
 
 ## References
 
@@ -541,6 +553,8 @@ actions on homotopy groups, including the sphere specialization of
   in arXiv v2: the geometric nerve (§5.1, Definition 5.1.1), its
   comparison with the classifying space (Theorems 5.3.1 and 5.6.1) and
   bicategorical groups with their π₁, π₂, π₃ and Postnikov data (§5.7).
+- A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002,
+  Proposition 0.16 (p. 15) and Propositions 4A.1–4A.2 (p. 422).
 - EGNO, *Tensor Categories*, AMS 2015, Section 8.27.4: motivation for
   homotopy-theoretic applications. The theorem-level sources above,
   not the topical subsection heading, specify the targets.

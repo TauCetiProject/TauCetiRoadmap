@@ -72,7 +72,10 @@ equivalences, invertible pentagonator and unit modifications. State and
 prove the pseudofunctor, pseudonaturality, modification and monoidal
 bicategory axioms with all whiskerings, including coherence on five
 objects and the unit coherence. Define monoidal homomorphisms,
-transformations and modifications and their identities/composition.
+transformations and modifications and their identities and composition.
+Construct the suspension of a monoidal transformation with the tensor
+unit as its vertex component, using the unitors and the transformation's
+unit comparison. This is the class used for based homotopies in §1.3.
 Use the one-object suspension tricategory to pin this complete data:
 its hom-bicategory is the input, horizontal composition is tensor and
 its associativity/unit coherence is exactly the stated modifications.
@@ -87,24 +90,31 @@ behind an empty Prop field.
 `CategoryTheory.Pseudofunctor`, groupoids and natural isomorphisms; Tau
 Ceti native bicategorical composition APIs.
 
-### 0.2 Invertibility, transport and normalization
+### 0.2 Invertibility and transport
 
 Define tensor quasi-inverses and adjoint equivalence data for 1-cells.
 Prove stability under tensor, composition and coherent conjugation;
 construct opposite equivalences and comparison maps. On a bicategorical
-group prove both tensor translations are biequivalences. Normalize
-unit data by a monoidal biequivalence, retaining its tensor comparison,
-unit comparison and modifications, and prove independence of chosen
-quasi-inverses up to the specified invertible higher comparisons.
-Call a monoidal homomorphism H=(H,χ,ι,…) between bicategorical groups
-normalized when H(I)=I′, ι is an identity, H(r•_x)∘χ_(x,I)=r′•_(Hx) and
-H(l_x)∘χ_(I,x)=l′_(Hx) for every object x, and its unit modifications
-are the canonical coherence cells. These are exactly the equations under
-which the push-forward of Cegarra–Heredia Lemma 2.6.1(i) sends unitary
-representations of §0.3 to unitary ones. Prove that every monoidal
-homomorphism between bicategorical groups is connected by a specified
-invertible monoidal transformation to a normalized one, and that this
-replacement is unique up to a specified invertible modification.
+group prove both tensor translations are biequivalences. For transport
+along a monoidal homomorphism retain its tensor and unit comparisons
+and their modifications. Prove independence of chosen quasi-inverses
+up to the specified invertible higher comparisons. On homomorphic
+representations use the push-forward and its identity and composition
+comparisons in Cegarra–Heredia Lemma 2.6.1. In §1.3 these comparisons
+enter the classifying-space construction.
+
+**Check.** Take the one-object bicategory whose hom-category is
+indiscrete on ℕ, with identity 1-cell 0 and composition
+a ∘ b = a + b + 1. Tensor is constant at 0 on 1-cells and the monoidal
+unitors and associator have components 0. Unique parallel 2-cells
+supply all comparisons, and each 1-cell is an equivalence. Verify
+that this is a bicategorical group. The raw identity push-forward
+of its unit triangle has 1-cell 0 ∘ 0 = 1. The two triangles are
+related by a 2-isomorphism. The right-unit composite H(0) ∘ χ has
+label at least 1 for every choice of H and χ. The target right
+unitor has label 0. This example tests the distinction
+between comparisons in the classifying-space construction and
+equalities in the degeneracy formula of §0.3.
 
 Construct the specializations used as inputs elsewhere. A discrete group
 gives the bicategorical group with discrete hom-categories. An abelian
@@ -128,12 +138,11 @@ For each [n], define the unitary representations into the suspension,
 with vertices, edges, triangles and tetrahedra and the coherence
 conditions (CR1) and (CR2) of Cegarra–Heredia Definition 2.1.1 (§2.1),
 unitary in the sense F_(a,1)=r• and F_(1,a)=l on identity arrows, with
-the convention r•_I=l_I of Cegarra–Heredia §1.2;
-their (CR3)–(CR5) for transformations are in §2.3. Normalization makes
-identity arrows go to identity cells and forces their comparison cells
-to be the stated unit comparisons; it does not make general associators
-identities. Define restriction along every monotone map, including
-repeated indices, and prove functoriality. Export complete degree 0–4
+the convention r•_I=l_I of Cegarra–Heredia §1.2. Their §2.3 gives
+(CR3)–(CR5) for transformations. For these representations, identity
+arrows go to identity cells and their comparison cells are the stated
+unit comparisons. Define restriction along every monotone map,
+including repeated indices, and prove functoriality. Export complete degree 0–4
 descriptions. In degree 4 two pastings of the five tetrahedral 2-cells
 agree, with the input pentagonator; it is a constraint, not a free new
 3-cell.
@@ -145,16 +154,8 @@ agree, with the input pentagonator; it is a constraint, not a free new
 ### 1.1 The actual geometric nerve
 
 Define N(B) as the native simplicial set of §0.3 representations.
-Prove all face/degeneracy identities. Prove that a normalized monoidal
-homomorphism induces a simplicial map by push-forward of unitary
-representations, that the identity induces the identity, and that for
-composable normalized H and H′ a specified simplicial homotopy relative
-to the vertex joins N(H′)∘N(H) and N(H′H), built from the composition
-constraint of H′ (Cegarra–Heredia Lemma 2.6.1(ii)). Strict
-functoriality is not claimed: the two composites differ by that
-constraint and an associator. Prove that an invertible monoidal transformation
-between normalized homomorphisms induces a simplicial homotopy between
-the induced maps of nerves, relative to the single vertex. Prove its
+Prove all face and degeneracy identities by restriction along maps of
+ordinals and the unitary equations of §0.3. Prove its
 reduced one-vertex property and 4-coskeletality: a compatible boundary
 in degree 4 has at most one filler, and every compatible full boundary
 in degree at least 5 has a unique filler. Degree-4 existence is the
@@ -185,7 +186,7 @@ bicategorical groups; ENO §7.1.
 *Needs:* §§0.2, 1.1; Tau Ceti `SSet.KanComplex.π` and horn APIs;
 TauCetiRoadmap.StableHomotopyKTheory §§1.32–1.33.
 
-### 1.3 Geometric realization and normalized π₁–π₃
+### 1.3 Pointed classifying-space maps and π₁–π₃
 
 Define BB=|N(B)| with its distinguished vertex and supplied CW structure.
 Compare Kan and realized homotopy groups through the native realization
@@ -195,24 +196,96 @@ unit. Construct group isomorphisms π₁BB≅π₀(B),
 composition, and the third is vertical composition. Prove the last two
 groups abelian by coherent Eckmann–Hilton. Prove connectedness and
 vanishing of realized πₙ for n≥4. Record the ordered-edge/opposite-group
-adapter on π₁. Transport all maps and comparisons along monoidal
-biequivalences: a monoidal homomorphism induces a based map of
-realizations through its normalized replacement of §0.2, independent
-of the replacement up to based homotopy by §1.1, and a monoidal
-biequivalence induces a based homotopy equivalence. Source:
-Cegarra–Heredia §5.7 for the three groups and their operations, and
-Theorems 4.2.2–4.2.4 with Theorems 5.3.1 and 5.6.1 for the functoriality
-and homotopy invariance of the classifying space; ENO §7.1 for the
-general pattern of the homotopy groups.
+adapter on π₁.
 
-*Needs:* §§0.2, 1.1–1.2; TauCetiRoadmap.AlgebraicTopology §§4.7, 8.2, 8.5;
-TauCetiRoadmap.AlgebraicTopology §8.8c;
-Mathlib `FundamentalGroup` and `HomotopyGroup`.
+Construct the maps for general monoidal homomorphisms through the
+classifying space of the suspension T = ΣB. Form the pseudo-simplicial
+Grothendieck nerve of T with degree p the bicategory of strings of p
+composable 1-cells. Degree zero is the discrete bicategory of objects
+of T. A monotone map acts by composing the indicated strings or
+inserting units, with the comparisons of Cegarra–Heredia Theorems
+3.1.1–3.1.2. For the suspension H:T→T′ of a monoidal homomorphism,
+apply H to each entry of the string. Use its composition and unit
+comparisons for changes of ordinal. In the bicategory of simplices,
+write `a^*` for restriction along a:[q]→[p]. An arrow over a with
+target x has fibre component `y → a^*x`. Apply H in degree q and
+then compose with the comparison `H(a^*x) → a^*H(x)`. Realize the induced bicategory homomorphism to obtain
+C(H):C(B)→C(B′), where C(B) is the classifying space of this bicategory
+of simplices (Cegarra–Heredia Definition 4.2.1 and Theorem 4.2.2;
+Carrasco–Cegarra–Garzón (16) and Proposition 5.5).
+
+Point C(B) at the vertex ([0],*) of its bicategory of simplices.
+C(H) sends this vertex to ([0],*′). Construct the identity and
+composition homotopies using the degreewise comparisons of
+Cegarra–Heredia Theorem 3.1.2(ii)–(iii) and the Grothendieck comparison
+cells of Carrasco–Cegarra–Garzón (17), (20) and (21). At the distinguished
+vertex, the comparisons are the identity in the discrete degree-zero
+fibre, over the identity of [0]. Their realized tracks are constant,
+so the homotopies are based. Prove this on the comparisons themselves.
+
+For the tritransformation homotopy of Cegarra–Heredia Theorem 4.2.3,
+keep its track at the vertex. In the bicategory of simplices the two
+endpoint maps [0]→[1] give the two edges from the zero-simplex vertices
+to the degree-one object of a 1-cell u of T′. The resulting path is the
+edge u under the geometric comparison below. In the cylinder T×[1],
+use this path for the edge (1_*,1→0). Under the two projections it
+represents the constant path at the selected point and the interval
+edge, with their indicated endpoints. The first path contracts using
+the index degeneracy [1]→[0]. The product comparison in the proof of Theorem 4.2.3 is a homotopy
+equivalence. It induces a bijection on path classes between the two
+endpoint vertices and path classes between their images. Use this
+bijection to identify the track of the cylinder homotopy, with
+endpoint corrections given by the identity and composition
+comparisons. Its image under the
+cylinder trihomomorphism is the edge G(1_*)⊗θ_* for a transformation
+θ:F⇒G. The unit comparison of G and the left unitor identify this
+edge with θ_* by a 2-cell. Specify the direction of the track using
+the ordered endpoints. For a monoidal transformation, θ_* is the
+tensor unit of the target suspension or is equipped with its unit
+equivalence. Its track is then null relative to the endpoints.
+Use homotopy extension on the CW pair
+(X×I, X×{0,1} ∪ {x₀}×I) to replace the null track by the constant one
+while fixing the two maps. For a general tritransformation keep the
+track and its basepoint transport. Apply the based version to the
+unit and counit of a monoidal biequivalence to obtain a based
+homotopy equivalence.
+
+Use the comparison zigzag of Cegarra–Heredia Theorems 5.3.1 and
+5.6.1 to transport from C(B) to BB = |N(B)|. In the bisimplicial
+unitary-representation construction choose the (0,0)-simplex of
+the sole object; in Grothendieck intermediate spaces choose the
+corresponding degree-zero vertex. Check on the string extension of
+Theorem 5.3.1 in degrees zero and one and on the diagonal and
+subdivision comparisons that the chosen points and the two endpoint
+edges correspond. This identifies the path for u with its oriented
+geometric edge. The insertion of the unit is the degenerate edge.
+Use CW maps of pairs and the relative inverse construction of
+AlgebraicTopology §4.5 on the singleton subcomplexes to take inverse
+comparisons with based homotopies. For a based comparison
+e_B:C(B)→BB, compose e_B′ C(H) with a based homotopy inverse of e_B.
+Composition, identity and independence of the inverse are equalities
+of based homotopy classes, using the based inverse homotopies.
+On π₁ the resulting map sends [x] to [Hx] via the ordered-edge
+adapter. On π₂ it sends a unit autoequivalence u to H(u) conjugated
+along the unit equivalence I′→H(I). On π₃ transport H of a 2-automorphism
+by the same unit equivalence and the pseudofunctor's identity
+comparison. Verify these formulas on the degree 1–3 representatives.
+
+The source gives the unbased classifying-space comparisons and the
+cylinder. The track calculation, relative homotopy extension and
+use of based inverse comparisons specify the pointed refinement.
+
+*Needs:* §§0.2, 1.1–1.2; TauCetiRoadmap.AlgebraicTopology
+§§4.5, 4.7, 4.9, 8.2, 8.5, 8.8c; Mathlib `FundamentalGroup` and
+`HomotopyGroup`.
 
 **Checks.** A discrete group has π₁=G and π₂=π₃=0. For one object,
 only its identity 1-cell and abelian 2-automorphisms A, the realization
-has π₃=A and π₁=π₂=0, and compares to K(A,3). A 2-type model cannot
-pass this second test when A≠0.
+has π₃=A and π₁=π₂=0, and compares to K(A,3). A discrete group
+homomorphism induces the usual based bar map. In the one-object case of a discrete group with a
+noncentral element, a tritransformation with that vertex component
+has the conjugating loop as its track. This checks why a general
+transformation need not yield based homotopy.
 
 ### 1.4 Fundamental-group actions and lower truncations
 
@@ -232,7 +305,8 @@ prove that π₃ of its realization vanishes, so that it is a 2-type with
 π₁ the group of isomorphism classes of objects of C, π₂ the group of
 automorphisms of the unit object and π₁ acting on π₂ by conjugation,
 and that its categorical-group truncation is equivalent to C by a
-specified monoidal equivalence. Prove naturality in monoidal functors.
+specified monoidal equivalence. Prove naturality for the classifying-space
+maps of §1.3.
 Source: ENO §2.2 and §7.1.
 
 *Needs:* §§0.2, 1.3; TauCetiRoadmap.ClassifyingSpaces §§1.1–1.3, 2.3;
@@ -250,11 +324,20 @@ simplicial map from exactly these coherent data. Build the corresponding
 comparison of transformations with simplicial homotopies relative to
 the single vertex, allowing finite concatenations of elementary
 simplicial homotopies; compare their quotient with based continuous
-homotopy classes |BG|→BB. Prove naturality in group homomorphisms and,
-up to the based homotopies of §1.1, in normalized monoidal homomorphisms. A continuous map is not literally a
-simplicial map: use the Kan/realization comparison on mapping classes
-from the realized cofibrant simplicial source, and transport the bar
-source to the supplied native BG. Source: ENO Theorem 7.7 and Steps 1–5
+homotopy classes |BG|→BB by the pointed Kan/realization comparison
+on mapping classes from the cofibrant simplicial bar; transport the
+bar source to the supplied native BG. Prove naturality in group
+homomorphisms by restriction. For a monoidal homomorphism H use
+postcomposition with the based classifying-space map of §1.3. To check
+the comparison on coherent data, regard the group-labelled data as
+a homomorphic representation in ΣB of the one-object category of G,
+viewed as a tricategory with only identity higher cells.
+Compare its classifying-space map with the realized simplicial map
+by restricting the representation to each ordinal of the bar and
+using the comparison zigzag of §1.3. For the composite with H, use
+its coherent push-forward (Lemma 2.6.1) and the based composition
+homotopy of §1.3. Its class is represented by unitary data through the
+pointed Kan/realization bijection. Source: ENO Theorem 7.7 and Steps 1–5
 of its proof in §7.4, where simplicial maps from BG into the Kan model of
 §7.1 are read off skeleton by skeleton.
 
@@ -381,8 +464,9 @@ coherence is constructed in Layer 0, not assumed.
 
 ### From TauCetiRoadmap.AlgebraicTopology
 
-Sections 4.7 and 4.9 provide realization CW structure and compactly
-generated products; 5.5 provides relative-CW Serre homotopy lifting;
+Section 4.5 supplies homotopy extension for the pointed cylinder and
+relative homotopy inverses. Sections 4.7 and 4.9 provide realization
+CW structure and compactly generated products; 5.5 provides relative-CW Serre homotopy lifting;
 8.1–8.2, 8.5–8.6 supply homotopy and orientation comparisons;
 8.8c supplies functorial abelian K(A,n), 8.9 twisted obstruction,
 difference and realization cochains, 8.10 representability, and 8.16
@@ -416,11 +500,17 @@ relation [ι,ι]=2η.
 - A. M. Cegarra and B. A. Heredia, *Geometric Realizations of Tricategories*,
   arXiv:1203.3664v2, published as *Comparing geometric realizations of
   tricategories*, Algebr. Geom. Topol. 14 (2014), 1997–2064, numbered as
-  in arXiv v2, Sections 2, 4.6–4.7 and 5: unitary representations
-  with (CR1)–(CR5) (Definition 2.1.1, §2.3), functoriality and homotopy
+  in arXiv v2: unitary representations with (CR1)–(CR5)
+  (Definition 2.1.1 and §2.3), push-forward of representations
+  (Lemma 2.6.1), pseudo-simplicial Grothendieck nerves (Theorems
+  3.1.1–3.1.2), functoriality and homotopy
   invariance of the classifying space (Theorems 4.2.2–4.2.4), monoidal
   and braided suspensions (§§4.6–4.7), the geometric nerve (Definition
   5.1.1, Theorems 5.3.1 and 5.6.1) and bicategorical groups (§5.7).
+- P. Carrasco, A. M. Cegarra and A. R. Garzón, *Classifying spaces
+  for braided monoidal categories and lax diagrams of bicategories*,
+  Adv. Math. 226 (2011), 419–483; arXiv:0907.0930v3, §3.2 (16),
+  (17), (20), (21), and §5, Proposition 5.5 and Theorem 5.7.
 - P. Etingof, D. Nikshych and V. Ostrik, *Fusion categories and homotopy
   theory*, Quantum Topol. 1 (2010), 209–273; numbered as in
   arXiv:0909.3140v2, Sections 2.2 and 7.1–7.4 (Theorem 7.7 and
