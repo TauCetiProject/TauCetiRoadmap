@@ -98,8 +98,8 @@ P∩∂M=∂P=G. Each boundary edge a has valence one and a unique adjacent
 closed disk region D_a, with D_a∩∂M=a and orientation compatible with a.
 Each boundary vertex v is the endpoint of exactly one interior edge d_v;
 d_v is not a loop and d_v∩∂M={v}. The complementary boundary part is
-identified with (∂M∖G)×[0,1), extending the identity on ∂M∖G. Keep these
-identifications and collars, not just the number of complementary components.
+identified with (∂M∖G)×[0,1), extending the identity on ∂M∖G. Retain
+this identification for each skeleton.
 
 Define four primary moves and their inverses on these actual models:
 insertion of a phantom edge in a region between distinct vertices,
@@ -110,14 +110,15 @@ another branch, with D∩P⁽¹⁾=∂D∩P⁽¹⁾={x} and both branches border
 the same complementary ball; and insertion of a bubble disk whose
 boundary lies in a region and bounds a disk D₋ there, with the union
 sphere bounding a ball meeting P precisely in D₋. Mark a vertex on the
-new bubble circle. Define each inverse by an admissible forward move,
-retaining the same boundary collar in the relative case.
-Specify the attaching maps, induced region orientations and admissibility
-conditions before claiming invariance. Include ambient isotopies.
+new bubble circle. Define each inverse by an admissible forward move.
+In the relative case, require the local moves to be supported in Int(M)
+and to leave the skeleton unchanged near G. Include ambient PL isotopies
+of M fixing ∂M pointwise. Specify the attaching maps, induced region
+orientations and admissibility conditions before claiming invariance.
 
-Prove existence and connectivity by these moves, both closed and
-relative to a fixed boundary collar. Construct the reduction to special
-skeletons and the expansion of their local moves into primary moves.
+Prove existence and connectivity by these moves and isotopies, both
+closed and for a fixed boundary graph G. Construct the reduction to
+special skeletons and the expansion of their local moves into primary moves.
 For special skeletons, all regions are disks, all edges are trivalent,
 and all interior vertices have the standard four-half-edge local model.
 First prove the closed Matveev–Piergallini special-skeleton target as
@@ -136,8 +137,7 @@ same page defines these moves on abstract simple polyhedra and only says
 that each individual move on an embedded special subpolyhedron can be
 realized inside the manifold. Neither statement supplies the ambient,
 orientation-preserving endpoint above. Prove that stronger embedded
-target here rather than attributing it to Matveev. Printed p.16 was not
-obtained; no later item of Theorem 1.2.5 is used. The reduction uses
+target here. Only item 1 of Theorem 1.2.5 is used. The reduction uses
 bubble moves to equalize complementary-ball counts and ensure two
 vertices before applying this theorem. For disconnected manifolds,
 apply this target separately in each component, equalizing the number
@@ -148,20 +148,22 @@ Turaev–Viro’s collar 2-skeletons of (M,G). These are simple spines of
 strata whose closures meet ∂M leaves a simple spine of the punctured
 manifold. Retain the collapse and boundary-cylinder identifications,
 using the frame construction to relate them to the relative skeletons
-above. Prove the imported collar-connectivity target: any two collar
-2-skeletons are related by Matveev, lune and bubble moves, and their
-inverses, through collar 2-skeletons embedded in M, with the final model
-ambient isotopic to the second relative to the boundary and with the
-chosen collar fixed pointwise (Turaev–Viro 1992, Corollary 6.4.C,
-p.887; collar definitions and Theorem 6.4.B on p.886). Their simple
-graphs have trivalent singular vertices and may have vertexless circle
-components (§4.1, p.877); general valence-at-least-two boundary graphs
-are handled by the frame route.
+above. Turaev–Viro's Corollary 6.4.C (printed p.887) gives connectivity
+of collar 2-skeletons of (M,G) through collar 2-skeletons by Matveev,
+lune and bubble moves and their inverses. The proof of Theorem 6.4.B
+(p.886) describes isotopies between move times for a family constructed
+in M, using a small isotopy of G in ∂M to reach general position. For
+the roadmap, prove the additional endpoint condition: realize the moves
+in M through collar 2-skeletons, with the final model carried onto the
+second by an ambient PL isotopy of M fixing ∂M pointwise.
+The source's simple graphs have trivalent singular vertices and may
+have vertexless circle components (§4.1, p.877). Use frames for general
+boundary graphs of valence at least two.
 
-Then prove the relative special-skeleton target of Turaev–Virelizier
-§8.1: connectivity by MP and lune moves performed in M away from the
-boundary, ending at a skeleton ambient isotopic to the second relative
-to the boundary with the chosen collar fixed pointwise.
+Then prove the relative special-skeleton target using Turaev–Virelizier
+§8.1: connectivity by MP and lune moves in the interior of M, ending at
+a skeleton carried onto the second by an ambient PL isotopy of M fixing
+∂M pointwise.
 Their MP family includes the bubble variant T₄″ of §7.4; it must not
 be replaced by the 2↔3 moves alone. Account for the original bubble
 moves and nonspecial intermediate collar 2-skeletons before reducing
@@ -190,9 +192,8 @@ Lemmas 7.1–7.2 and 8.1–8.2; Matveev, second edition,
 Definition 1.2.3, Remark 1.2.4 and Theorem 1.2.5 item 1 on printed p.15;
 and Turaev–Viro 1992, Corollary 6.4.C, invoked in §8.1 with the
 orientation correction described there. Matveev p.15 supplies abstract
-T±¹ connectivity, not the stronger ambient endpoint. Relative move
-completeness is a theorem target, not part of the definition of a formal
-skeleton quotient.
+T±¹ connectivity. The embedded endpoint comparisons for both the closed
+and the relative cases are theorem targets.
 
 *Needs:* AlgebraicTopology §6.3; DifferentialGeometry Layer 2 and
 DifferentialGeometry §5.1;
@@ -307,7 +308,10 @@ skeleton by contracting only internal edges and fixing the boundary
 colors. Construct the boundary value in H(Gᵒᵖ;−∂M)*. Prove the boundary
 factor identification using the unique interior edge at each boundary
 vertex and its compatible boundary disk orientations, and independence
-under relative primary moves. Keep d_v∩∂M={v} and the nonloop condition
+under relative primary moves and ambient isotopies fixing ∂M pointwise
+as in §0.2. The endpoint map preserves the orientation of M and acts as
+the identity on the colored boundary graph, so the two tensors have the
+same boundary factors. Keep d_v∩∂M={v} and the nonloop condition
 when identifying its cyclic branches with those of Gᵒᵖ on −∂M.
 
 Use the same region weights but normalize by D_C^(−c(P)), where
@@ -485,10 +489,11 @@ assembly. Use §1.4 for connected sums in §2.3.
 
 Use AlgebraicTopology §6.3 for integral homological orientations and their
 comparison with tangent orientations, including boundary restrictions.
-Use DifferentialGeometry Layer 2 and §5.1 for tangent orientations and
-outward-normal-first boundary orientations on the smooth models. The
-PL/smooth comparisons of GeometricTopology §§11.2–11.3 transport these
-data to the actual PL manifolds. Section 0.2 constructs the particular
+Use DifferentialGeometry Layer 2 and DifferentialGeometry §5.1 for
+tangent orientations and outward-normal-first boundary orientations on
+the smooth models. The PL/smooth comparisons of GeometricTopology
+§§11.2–11.3 transport these data to the actual PL manifolds. Section 0.2
+constructs the particular
 boundary and link-sphere realization comparisons used by §§1.1 and 2.1;
 it does not redevelop the general orientation or fundamental-class APIs.
 
@@ -510,9 +515,8 @@ one ingredient.
   Second edition, Algorithms and Computation in Mathematics 9,
   Springer, 2007, Definition 1.2.3, Remark 1.2.4 and Theorem 1.2.5
   item 1, printed p.15. Item 1 supplies abstract T±¹ connectivity for
-  special spines of the same 3-manifold; it does not supply the ambient
-  endpoint required in §0.2. Printed p.16 was not obtained and is not
-  used here.
+  special spines of the same 3-manifold. The ambient endpoint in §0.2
+  is a separate theorem target.
 - Turaev and Viro, *State sum invariants of 3-manifolds and quantum
   6j-symbols*, Topology 31 (1992), 865–902, §6.4, pp.886–887, Corollary 6.4.C
   (collar 2-skeleton moves M, L, B and inverses); §4.1, p.877,
