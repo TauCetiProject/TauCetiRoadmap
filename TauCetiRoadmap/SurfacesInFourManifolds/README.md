@@ -55,8 +55,9 @@ Within Tau Ceti this roadmap sits between the general manifold theory and the fo
 theories built on surfaces. GeometricTopology supplies collars, gluing along the boundary,
 tubular neighbourhoods of boundaryless submanifolds, isotopy extension, framings of knots and
 linking numbers, and the link cobordisms and slice genus of its knot-concordance layer.
-KhovanovHomology owns the collared link cobordisms of `S³ × [0, 1]` with their composition and
-the movie presentation theorem; this roadmap identifies KhovanovHomology's carrier with the neat
+KhovanovHomology owns the collared link cobordisms of `S³ × [0, 1]` with their composition, and
+states the movie presentation theorem, the case of a disc of KnottedSurfaceMovies' relative movie
+theorem in thickened surfaces; this roadmap identifies KhovanovHomology's carrier with the neat
 surfaces of `S³ × [0, 1]` and does not rebuild movies. The KnottedSurfaceMovies roadmap is a
 consumer: its Morse movie theorem in `M × [0, 1]` is built on the neat embeddings, isotopy
 extension and dimension-free Morse position of this roadmap. CharacteristicClasses supplies Euler
@@ -86,7 +87,7 @@ theorem. Layer 3 needs Layer 2 and the characteristic-class and duality supplier
 Layers 2 and 3. Layer 5 needs Layers 1 and 2 and GeometricTopology 3.3; Layers 3 and 4 use
 Layer 5 only for their isotopy-invariance statements, which are proved after Layer 5.2. The
 order is target by target: the relative existence criterion of 2.4 uses 3.2, which uses the
-push-offs of 4.1, which use only the definitions of 2.2 and 2.4; the gluing formulas for Euler
+push-offs of 4.1, which use only the definitions of 2.1–2.3 and 3.1; the gluing formulas for Euler
 characteristics, normal Euler numbers and relative classes of pairs are stated in 6.3. Layer 6
 needs Layers 1 to 5. Layer 7 needs Layers 1, 5 and 6 and GeometricTopology 1.3.1. Each layer ends
 with its examples and dependencies.
@@ -530,9 +531,9 @@ orientation.
   the generator of `H²(ℂP^{m−1}; ℤ)`, so it has no framing; `S^{k+1} × {0} ⊂ S^{k+1} × ℝ²` has
   positive framings forming a single class for `k ≥ 1`.
 
-*Needs:* §§2.1–2.3; Tau Ceti `TauCeti.SmoothEmbedding`; GeometricTopology 11.3 (smooth
-triangulations); AlgebraicTopology 8.9 (relative obstruction theory) and 8.10 (representability);
-CharacteristicClasses 2.2 (Euler class as the primary obstruction) and 2.3 (transverse sections);
+*Needs:* §§2.1–2.3; Tau Ceti `TauCeti.SmoothEmbedding`; GeometricTopology §11.3 (smooth
+triangulations); AlgebraicTopology §§8.9 (relative obstruction theory) and 8.10 (representability);
+CharacteristicClasses §§2.2 (Euler class as the primary obstruction) and 2.3 (transverse sections);
 Layers 3.1–3.2 for the surface case; Layer 5.2 for transport along isotopies.
 
 ### Examples
@@ -710,12 +711,12 @@ mod-`2` fundamental class.
 - *`ℂP²`.* The line generates `H₂(ℂP²) = ℤ` with `Q = [1]`, so a surface of degree `d` has
   `e = d²`; the null-homologous surfaces of `ℂP²` are those of degree `0`.
 
-*Needs:* §§3.1–3.2; Tau Ceti `TauCeti.HomologicalOrientation.mapFundamentalClass`,
+*Needs:* §3.1; Tau Ceti `TauCeti.HomologicalOrientation.mapFundamentalClass`,
 `TopPair.singularHomology`, `TopPair.singularHomologyFunctor`, `TopPair.singularHomologyδ`;
-AlgebraicTopology 2.1, 2.4 (relative singular homology), 6.3 (relative fundamental classes), 6.4 (Poincaré–Lefschetz duality);
-CharacteristicClasses 2.4 (embedding Gysin maps, self-intersection formula); FourManifolds
-(Conventions: the intersection form of closed four-manifolds); GeometricTopology 4.1, 4.3
-(linking numbers, Seifert surfaces); TangentialBordism 2.1 (compact neighbourhoods); Layer 4.1.
+AlgebraicTopology §§2.1, 2.4 (relative singular homology), 6.3 (relative fundamental classes), 6.4 (Poincaré–Lefschetz duality);
+CharacteristicClasses §2.4 (embedding Gysin maps, self-intersection formula); FourManifolds
+(Conventions: the intersection form of closed four-manifolds); GeometricTopology §§4.1, 4.3
+(linking numbers, Seifert surfaces); TangentialBordism §2.1 (compact neighbourhoods); Layer 4.1.
 
 ### 3.4 Euler characteristic bookkeeping
 
@@ -777,7 +778,7 @@ smooth section `s` of `ν_f` with `|s| < 1`, the **push-off** is `f_s = τ ∘ s
   link `∂f` along `s|∂Σ`, so for `∂W = S³` the boundary of a push-off along a section
   extending a framing `φ` is `L^φ` (GeometricTopology 4.1).
 
-*Needs:* §§2.2, 2.4; GeometricTopology 4.1.
+*Needs:* §§2.1–2.3, 3.1; GeometricTopology §4.1.
 
 ### 4.2 Parallel copies and oppositely oriented pairs
 
@@ -1288,8 +1289,10 @@ Not owned here, with owners:
   surfaces, link cobordisms between knots, concordance, the slice genus and the signature
   bounds, neat local flatness: GeometricTopology (Layers 1, 2.1, 3.3, 4.1, 4.3, 6.1, 6.5).
 - The collared link-cobordism category of `S³ × [0, 1]` and `ℝ³ × [0, 1]`, its composition and
-  boundary-fixed equivalence, collar straightening and cylindrical ends in `ℝ³ × [0, 1]`, movies of diagrams, the movie presentation theorem and movie
-  moves, the movie Euler count and the Khovanov maps of cobordisms: KhovanovHomology (Layer 7).
+  boundary-fixed equivalence, collar straightening and cylindrical ends in `ℝ³ × [0, 1]`, movies of diagrams, the statement of the movie presentation
+  theorem there, the movie Euler count and the Khovanov maps of cobordisms: KhovanovHomology
+  (Layer 7). The movie theorem itself, with the movie moves, relative to the boundary in thickened
+  surfaces: KnottedSurfaceMovies (Layer 4).
 - Immersed discs and spheres, their double points, the invariants `λ` and `μ`, Whitney moves,
   gropes and Casson handles, locally flat surfaces and the intersection form of closed
   topological four-manifolds: FourManifolds (Conventions, Layer 3).
@@ -1305,9 +1308,9 @@ Not owned here, with owners:
 
 Not treated in any form here: surfaces meeting the corner of a cut (surfaces with tangle
 boundary in pieces with corners), surface diagrams and Roseman moves for knotted surfaces in
-`S⁴` beyond KhovanovHomology's movie moves, Morse movies of tangle cobordisms in `M × [0, 1]`
-(births, saddles and deaths as events, built downstream on 7.1), the classification of knotted
-surfaces, the
+`S⁴` beyond the movie moves of KnottedSurfaceMovies §4.1, Morse movies of tangle cobordisms in
+`M × [0, 1]` (births, saddles and deaths as events, built downstream on 7.1), the classification
+of knotted surfaces, the
 Whitney–Massey theorem on normal Euler numbers of non-orientable surfaces (used only as a cited
 value in a Check), and the adjunction and Thom-conjecture genus bounds.
 

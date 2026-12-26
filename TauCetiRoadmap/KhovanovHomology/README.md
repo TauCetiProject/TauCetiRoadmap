@@ -39,7 +39,9 @@ links, diagrams and Reidemeister's theorem (its Layer 4) and collars and tubes (
 roadmap proves their labelled, relative extension. DifferentialGeometry and ConformalMapping
 supply orientations, flows and Jordan separation for the plane geometry. DGAInfinity supplies the
 DG modules against which the connected-sum tensor product is compared, and AlgebraicTopology
-supplies the cellular Euler characteristic of a cobordism. Foams and DiagrammaticCoherence build on
+supplies the cellular Euler characteristic of a cobordism. KnottedSurfaceMovies supplies the movie
+presentation of link cobordisms, as the case of a disc of its relative movie theorem in thickened
+surfaces. Foams and DiagrammaticCoherence build on
 the formal surface category and the plane geometry constructed here.
 
 ## How to read the build
@@ -56,9 +58,9 @@ Reidemeister theorem. Layer 4 proves Reidemeister invariance, first for diagrams
 smooth links. Layer 5 proves the coefficient, duality and symmetry theorems, the parity and Euler
 value, and the reduced and connected-sum theory. Layer 6 computes: the homology of finite free
 integral complexes through the Smith normal form, the small links, the torus links `T(2, m)` and
-the crossing-number application. Layer 7 proves the movie
-presentation of link cobordisms and the functoriality theorem. The Jones polynomial enters Layer 3
-through Tau Ceti's state-sum definition, independently of its geometric invariance. Each
+the crossing-number application. Layer 7 builds link cobordisms and their movies, takes the movie
+presentation from KnottedSurfaceMovies, and proves the functoriality theorem. The Jones polynomial
+enters Layer 3 through Tau Ceti's state-sum definition, independently of its geometric invariance. Each
 subsection's *Needs:* line lists its inputs, so that a target proved by another route is not
 blocked behind an unrelated section.
 
@@ -946,10 +948,10 @@ constructors.
 ### 8.4 Relative general position
 
 Construct a common finite-dimensional relative general-position floor for the one-parameter link
-comparison of §8.6 and the two-parameter movie comparison of §7.5. For each fixed finite jet
-order and sheet bound, construct the finite-jet and multijet evaluation maps for compact smooth
-families of the given link or surface embeddings; the collision strata and normal forms specific to
-each theorem are constructed in its own section. Build finite polynomial and bump perturbations in
+comparison of §8.6 and the two-parameter movie comparison of KnottedSurfaceMovies §4.2. For each
+fixed finite jet order and sheet bound, construct the finite-jet and multijet evaluation maps for
+compact smooth families of the given link or surface embeddings; the collision strata and normal
+forms specific to each theorem are constructed in its own section. Build finite polynomial and bump perturbations in
 one common finite-dimensional parameter space for those bounds, and prove that evaluation is a
 submersion at every distinct-point configuration, deriving the polynomial degree bound by finite
 jet interpolation at those points (Golubitsky–Guillemin, *Stable Mappings and Their
@@ -1062,8 +1064,8 @@ chosen lifts and paths as comparison data, with component permutations recorded 
 
 ### Dependencies
 
-Layer 1 (§§1.3, 1.6). GeometricTopology Layers 1 and 4; DifferentialGeometry Layer 2 and §§3.2,
-3.3, 3.5; ConformalMapping Layer 5. Tau Ceti: smooth links and their ambient isotopy,
+Layer 1 (§§1.3, 1.6). GeometricTopology Layers 1 and 4; DifferentialGeometry Layer 2 and
+DifferentialGeometry §§3.2, 3.3 and 3.5; ConformalMapping Layer 5. Tau Ceti: smooth links and their ambient isotopy,
 diffeotopies, smooth embeddings and their reparametrization, the Morse–Sard theorem, filled hulls,
 braid closures. Mathlib: Baire category, bump functions, the implicit- and inverse-function
 theorems, and affine geometry of `ℝ²` and `ℝ³`.
@@ -1345,7 +1347,7 @@ splits when the cycles of the first factor split off
 
 Prove the disjoint-union cochain tensor equivalence: when the crossing block of `D₁` precedes that
 of `D₂`, its enhanced-state sign is `(-1)^(n₋(D₁)·|S₂|)`. Prove the crossing-reordering comparison
-and bind the symmetry of factors to Tau Ceti's `TauCeti.koszulBraiding` and
+and bind the symmetry of factors to Tau Ceti's `HomologicalComplex.tensorBraiding` and
 `TauCeti.koszulSymmetricCategory`, with unsigned quantum symmetry. Precisely, let `σ₁₂ : C(D₁ ⊔ D₂)
 → C(D₁) ⊗ C(D₂)` have the displayed state sign, `ρ` reorder the two
 crossing blocks with subset sign `(-1)^(|S₁||S₂|)`, and `β` be the native cochain braiding; prove
@@ -1354,7 +1356,7 @@ Apply the integral Künneth sequence to `Kh(D₁ ⊔ D₂)` (Khovanov, *A catego
 polynomial*, §7.4, Proposition 33 and Corollary 12).
 
 *Needs:* §§3.2–3.3, 3.6, 5.2; Tau Ceti `TauCeti.OrientedPDCode.disjointUnion`,
-`TauCeti.koszulBraiding`, `TauCeti.koszulSymmetricCategory`,
+`HomologicalComplex.tensorBraiding`, `TauCeti.koszulSymmetricCategory`,
 `HomologicalComplex.homologyKunneth`, `HomologicalComplex.homologyKunnethShortComplex_shortExact`,
 `HomologicalComplex.homologyKunnethShortComplexMap`,
 `HomologicalComplex.homologyKunnethShortComplexSplitting`; Mathlib `CategoryTheory.Tor`.
@@ -1938,46 +1940,26 @@ realization of movies as link cobordisms (§7.1).
 
 ### 7.5 The movie presentation theorem
 
-Prove presentation and completeness for the decorated category of §7.1: boundary-fixed ambient
-isotopic cobordisms are represented by movies related by sequences of the fifteen Carter–Saito
-movie moves, interchanges of distant local events, and the following planar-isotopy relations:
-identity and concatenation, stationary reparametrization, and homotopy relative to the endpoints of
-planar-isotopy paths through generic diagrams, every path and homotopy stationary on the specified
-endpoint collar neighbourhoods; conjugation of a local event by a planar isotopy that transports
-its changing disc; and shrinking or enlarging that disc through an annulus carrying only the
-unchanged identity strands and no new components, with the same supported event and boundary
-identification (Carter–Saito, *Reidemeister moves for surface isotopies and their interpretation as
-moves to movies*; Jacobsson, *An invariant of link cobordisms from Khovanov homology*, §4.2, the
-theorem of Carter–Saito as reformulated there). Construct the boundary-relative isotopies of traces
-witnessing these relations and prove their compatibility with collars, markings and composition.
-A general loop of planar isotopies is not identified with the constant path without the stated
-homotopy or another proved trace relation.
+State presentation and completeness for the decorated category of §7.1, through the affine chart
+of §7.3: every link cobordism between realized plane diagrams is equivalent to the realization of a
+movie of §7.4, and two movies have equivalent realizations, by boundary-fixed ambient isotopies
+preserving the collar germs, if and only if they are related by a finite sequence of the movie
+relations: the fifteen Carter–Saito movie moves in Jacobsson's numbering with all their oriented,
+mirrored, crossing, time-reversed and strand-position variants, each a local schema in a changing disc over
+every admissible exterior with that disc empty of further components; interchanges of distant
+local events; and the planar-isotopy relations (Jacobsson, *An invariant of link cobordisms from
+Khovanov homology*, §4.2, the theorem of Carter–Saito as reformulated there). The theorem, the
+schemata, their dictionary with Bar-Natan's numbering MM1–MM15 and the relations are those of
+KnottedSurfaceMovies §§4.1–4.2 for a closed disc in `ℝ²` containing the diagrams, with `E = ∅`, in
+the oriented setting, transported to the movies of §7.4 by KnottedSurfaceMovies §4.5 (links in
+`ℝ³`). On a disc the planar-isotopy relations reduce to identity and concatenation, stationary
+reparametrization, equality of the endpoint diffeomorphisms of the inducing paths, conjugation of
+a local event by a planar isotopy that transports its changing disc, and shrinking or enlarging
+that disc through an annulus carrying only unchanged identity strands (KnottedSurfaceMovies §4.5,
+Check); they alone do not identify a loop of planar isotopies of a fixed diagram with the constant
+path (the same Check).
 
-Use Jacobsson's numbering (*loc. cit.*, §3.2), with the time reversals, the mirror and crossing
-variants, the additional strand-position variants of moves 6 and 15, the reductions for move 7 and
-compatible orientations. Define each relation as a local schema in a specified changing disc, over
-every admissible exterior with that disc empty of further components, given by a pair of explicit
-finite words in the elementary movie generators with matching source and target plane diagrams,
-collars and boundary identifications. Export the numbered classification into fifteen types and all
-variant transports. Construct the dictionary between Jacobsson's and Bar-Natan's numbering and
-variants, including Jacobsson's move 7 against Bar-Natan's MM10 for the quadruple-point move
-(Bar-Natan, *Khovanov's homology for tangles and cobordisms*, §8.3), and the separate dictionary
-with the word presentation of Carter–Rieger–Saito, with its precise generator and relation
-correspondences. The surface-projection moves are Roseman's, with their height-sensitive movie
-refinements here.
-
-Build this relative movie theorem from local generic projection and transversality and
-compactness with fixed collars. Apply the common relative finite-jet, incidence, interpolation,
-Sard and Baire floor of §8.4 to the surface and isotopy families here; construct all movie-specific
-bad strata and verify the distinct-point, coincident-point and fixed-collar hypotheses. Prove
-compact-set openness of the embedding and collar conditions, and use the relative extension of
-§8.5 for the small perturbations, avoiding the fixed infinity cylinder. Prove the codimension
-estimates, the finite determinacy and the coordinate reductions for every movie normal form, and
-derive a finite event subdivision from those forms and compactness; list every oriented and
-time-reversed movie relation with its boundary identification. The two-parameter completeness
-proof uses the one-parameter comparison of §8.6.
-
-*Needs:* §§7.1–7.4, 8.4–8.6.
+*Needs:* §§7.1, 7.3–7.4; KnottedSurfaceMovies §4.5.
 
 ### 7.6 The movie Euler count
 
@@ -1987,7 +1969,8 @@ concatenation and disjoint union. Using the presentation and completeness of §7
 `χ(Σ)` on the marked surface category, independently of the Khovanov maps. Construct the finite
 relative cell model given by the 0-, 1- and 2-handles of a movie, starting from one 0-cell and one
 1-cell for each incoming circle, and prove that each local movie handle attaches the cell of its
-index with the actual attaching map, using the movie normal forms and GeometricTopology's Layer 1
+index with the actual attaching map, using the movie normal forms of KnottedSurfaceMovies §4.2 and
+GeometricTopology's Layer 1
 gluing. Prove its comparison with the surface and the incoming boundary, and identify the count
 with the alternating sum of the rational singular homology ranks of the compact surface; each
 boundary link has Euler characteristic `0`. Use Tau Ceti's cellular comparison
@@ -1996,8 +1979,8 @@ boundary link has Euler characteristic `0`. Use Tau Ceti's cellular comparison
 and 7.1, constructing the movie-handle comparison here and obtaining `χ(Σ)` and its handle-count
 formula.
 
-*Needs:* §§7.4–7.5; AlgebraicTopology §§4.3, 7.1; GeometricTopology Layer 1; Tau Ceti
-`TauCeti.cellularSingularHomologyIso`, `TauCeti.eulerChar_eq_finsum_finrank_singularHomology`.
+*Needs:* §§7.4–7.5; KnottedSurfaceMovies §4.2; AlgebraicTopology §§4.3, 7.1; GeometricTopology Layer 1;
+Tau Ceti `TauCeti.cellularSingularHomologyIso`, `TauCeti.eulerChar_eq_finsum_finrank_singularHomology`.
 
 **Checks.**
 - Birth then death: `1 − 0 + 1 = 2`, the sphere. One saddle from an unknot to a two-component
@@ -2024,12 +2007,12 @@ normalized cochain braiding; a change of slot order keeps the normalization cons
 of §§3.6 and 5.3. Transport this interchange law and naturality through totalization, arbitrary
 exteriors and closed evaluation. All local event maps have cochain degree zero, so their disjoint
 interchange in the fixed order has no further Koszul sign. Prove that the maps descend through
-every planar-isotopy relation of §7.5, by path homotopy, composition, disc transport and support
+every planar-isotopy relation of §7.5, by endpoint equality, composition, disc transport and support
 restriction, keeping the stronger independence for a fixed correspondence as its own theorem. For a
 cobordism `Σ` the induced map has bidegree `(0, χ(Σ))`.
 
 For each of the fifteen movie-relation schemata and every required oriented, mirrored,
-time-reversed and strand-placement variant, construct its two finite local formal chain maps
+crossing, time-reversed and strand-placement variant, construct its two finite local formal chain maps
 `F_L`, `F_R`, an integral finite formal-matrix homotopy `H` and one sign `ε ∈ {−1, 1}` with
 `F_L − εF_R = dH + Hd`. Both maps have the same quantum degree `δ`, and `H` has cochain degree `−1`
 and quantum degree `δ`; equivalently these are quantum-degree-zero maps and homotopies into the
@@ -2093,10 +2076,12 @@ deformation.
 
 ### Dependencies
 
-Layers 2–5 and 8. GeometricTopology Layer 1; DifferentialGeometry Layer 2, §§3.2, 3.3, 3.5 and
-Layer 5; AlgebraicTopology §§4.3 and 7.1. Tau Ceti: smooth embeddings and links, diffeotopies,
-knot cobordisms, the cellular comparison and the Euler characteristic of finite CW complexes.
-Mathlib: the stereographic projection, homotopy categories, induced and quotient categories.
+Layers 2–5 and 8. KnottedSurfaceMovies §§4.2 and 4.5; GeometricTopology Layer 1;
+DifferentialGeometry Layers 2 and 5, DifferentialGeometry §§3.2, 3.3 and 3.5;
+AlgebraicTopology §§4.3 and 7.1. Tau Ceti: smooth embeddings and
+links, diffeotopies, knot cobordisms, the cellular comparison and the Euler characteristic of finite
+CW complexes. Mathlib: the stereographic projection, homotopy categories, induced and quotient
+categories.
 
 ## Downstream consumers
 
@@ -2131,8 +2116,8 @@ complex and its invariance, based connected sum and the connected-sum isomorphis
 tensor comparison (Layer 5); the Smith-normal-form description of the homology of bounded finite
 free integral complexes, the computations of small links and of `T(2, m)`, and the crossing-number
 application (Layer 6); and the carrier of collared link cobordisms in `S³ × [0, 1]`
-and `ℝ³ × [0, 1]`, the movie presentation, the movie Euler count and the projective cobordism
-functor (Layer 7).
+and `ℝ³ × [0, 1]`, movies of plane diagrams and their realization, the movie Euler count and the
+projective cobordism functor (Layer 7).
 
 **Already in the library and used by name.** Tau Ceti has, and this roadmap consumes without
 planning again: oriented PD-codes, planarity through the Euler characteristic and its chord-diagram
@@ -2192,6 +2177,13 @@ supplier contracts.
   characteristic of finite CW complexes (§§4.3, 7.1); the movie-handle cell model is §7.6's.
 - [ZigzagPreprojective](../ZigzagPreprojective/README.md) owns the Khovanov–Seidel braid actions
   (its Layer 8).
+- [KnottedSurfaceMovies](../KnottedSurfaceMovies/README.md) owns the movie theorem: the fifteen
+  Carter–Saito schemata in Jacobsson's numbering with their dictionaries, the two-parameter
+  codimension analysis and normal forms of movies, and presentation and completeness relative to
+  the boundary in thickened surfaces (§§4.1–4.2), with the case of link cobordisms in
+  `ℝ³ × [0, 1]` (§4.5), which §7.5 states for the movies of §7.4. It consumes from this roadmap the
+  open tangle models, the link-cobordism carrier, the affine chart, the movies of plane diagrams
+  and the plane geometry (§§1.5–1.6, 7.1, 7.3–7.4, 8.1–8.2, 8.4–8.6), none of which needs §7.5.
 
 ## Exact supplier contracts
 
@@ -2305,7 +2297,7 @@ supplier contracts.
   `TauCeti.OrientedPDCode.khovanovEulerChar_eq_mul_eval₂_jonesPolynomial` (for a nonempty planar
   code, over a Noetherian ring with the rank-nullity property),
   `TauCeti.OrientedPDCode.khovanovEulerChar_empty`.
-- *Homological algebra.* `TauCeti.koszulBraiding`, `TauCeti.koszulBraidedCategory`,
+- *Homological algebra.* `HomologicalComplex.tensorBraiding`, `TauCeti.koszulBraidedCategory`,
   `TauCeti.koszulSymmetricCategory`, `TauCeti.linearHomComplexPostcomp`,
   `TauCeti.ChainComplex.extToHomology`, `TauCeti.ChainComplex.extToHomology_injective`,
   `TauCeti.ChainComplex.exact_extToHomology_kronecker` (the Hom/Ext sequence for a chain complex with
@@ -2365,6 +2357,16 @@ variable and symmetric monoidal with unit the ring in degree zero, computed for 
 complex `P` of flat modules by the ordinary tensor product with `P`), consumed in §5.11 over
 `W = DualNumber R`.
 
+### From TauCetiRoadmap.KnottedSurfaceMovies
+
+§4.1 (diagram movies and the movie relations, with the fifteen Carter–Saito schemata in
+Jacobsson's numbering and the dictionary with Bar-Natan's MM1–MM15), §4.2 (presentation and
+completeness of diagram movies in `(F × I) × [0, 1]` rel boundary) and §4.5 (links in `ℝ³`: the
+identification of its oriented cobordisms over a disc with the link cobordisms of §7.3, the
+comparison of its diagram movies with the movies of §7.4, and the reduction of the planar-isotopy
+relations on a disc, its Check). Consumed in §7.5, and through it in §§7.6–7.8; §7.6 also takes
+the movie normal forms from §4.2.
+
 ### From TauCetiRoadmap.AlgebraicTopology
 
 §4.3 (the cellular comparison) and §7.1 (the Euler characteristic of finite CW complexes and its
@@ -2395,20 +2397,14 @@ Euler–Poincaré theorem), consumed in §7.6 through the Tau Ceti declarations 
 - M. Golubitsky and V. Guillemin,
   [Stable Mappings and Their Singularities](https://doi.org/10.1007/978-1-4615-7904-5),
   §II.4, Theorem 4.13, for multijet transversality; the relative finite-parameter, fixed-collar and
-  collision-stratum adapters are §§7.5 and 8.4.
+  collision-stratum adapters are §8.4's.
 - M. W. Hirsch, [Differential Topology](https://doi.org/10.1007/978-1-4684-9449-5),
   Ch. 8 §1, Theorems 1.3–1.4, for compact-submanifold isotopy extension; the finite-family support
   and the collar and slab adapters are §§7.2 and 8.5.
 - W. B. R. Lickorish, *An Introduction to Knot Theory*, Ch. 1, for the PL Reidemeister theorem; its
   smooth, labelled, relative comparison is §8.6.
-- D. Roseman,
-  [Reidemeister-type moves for surfaces in four-dimensional space](https://doi.org/10.4064/-42-1-347-380),
-  for the surface-projection moves; their height-sensitive movie refinements are §7.5's.
 - J. S. Carter and M. Saito,
   [Reidemeister Moves for Surface Isotopies and Their Interpretation as Moves to Movies](https://doi.org/10.1142/S0218216593000167),
-  J. Knot Theory Ramifications 2 (1993), 251–284, for the fifteen geometric movie schemata in
-  Jacobsson's numbering; and *Knotted Surfaces and Their Diagrams* for the geometric presentation.
-- J. S. Carter, J. H. Rieger and M. Saito,
-  [A combinatorial description of knotted surfaces and their isotopies](https://doi.org/10.1006/aima.1997.1618),
-  for the word presentation; its dictionary with the chosen movie schemata, with the precise
-  generator and relation correspondence, is §7.5's.
+  J. Knot Theory Ramifications 2 (1993), 251–284, for the fifteen movie moves in Jacobsson's
+  numbering; the presentation theorem, its relative form and its dictionaries are
+  KnottedSurfaceMovies §§4.1–4.2 and 4.5.
