@@ -249,6 +249,52 @@ Mathlib `HopfAlgebra`, `ModuleCat`, `ModuleCat.restrictScalars`, `ObjectProperty
 - For `R = ℤ`, `H = ℤ[ℤ/2]`, the sign module `ℤ` with the generator acting by `−1` is an object;
   the module `ℤ/2` with trivial action is not, being torsion.
 
+### 0.5 Presentation base change and integral basis descent
+
+The base-change isomorphism itself is §0.3 (**Base change**), which already identifies each hom
+module of `Pres_R(Σ, ρ)` with the extension of scalars of that of `Pres_A(Σ, ρ)` for every
+`A`-algebra `R`; this section adds only the descent criterion that turns a generic independence
+statement into an integral basis, and the structural compatibilities of that identification.
+
+Let `(Σ, ρ)` be a signature over a commutative ring `A`, let `K` be a field with `A → K`
+injective, and let `F : Pres_A(Σ, ρ) ⥤ D` be an `A`-linear pivotal functor into a `K`-linear
+pivotal category. Prove: if a family `(dᵢ)` of morphisms of a hom module `H` of
+`Pres_A(Σ, ρ)` spans `H` over `A` and `(F dᵢ)` is `K`-linearly independent in the corresponding
+hom space of `D`, then `(dᵢ)` is an `A`-basis of `H`, and its image under the §0.3 base-change
+isomorphism is an `R`-basis of the corresponding hom module of `Pres_R(Σ, ρ)` for every
+`A`-algebra `R`. Do not assume `H` torsion-free or flat, and do not assume `R` flat over `A`;
+finite freeness is the extra hypothesis that the index family is finite.
+
+In the pinned Mathlib the linear algebra is a composite of four declarations, and the section's
+own content is the reduction to them: `LinearIndependent.restrict_scalars` and
+`LinearIndependent.of_comp` (`Mathlib/LinearAlgebra/LinearIndependent/Defs.lean`,
+`Mathlib/LinearAlgebra/LinearIndependent/Basic.lean`) give the `A`-independence of `(dᵢ)` from
+the `K`-independence of `(F dᵢ)`, with the injectivity of `algebraMap A K` as the side goal;
+`Module.Basis.mk` (`Mathlib/LinearAlgebra/Basis/Basic.lean`) assembles the basis from
+independence and spanning; and `Module.Basis.baseChange`
+(`Mathlib/LinearAlgebra/TensorProduct/Basis.lean`) transports it along
+`R ⊗[A] H`. State the result as a lemma about the hom modules of `Pres`, so that §7.4 and its
+analogues can apply it without restating the carrier.
+
+As an addition to §0.3, also prove that the base-change identification of that bullet is
+compatible with composition, tensor product and the pivotal duality of `Pres`: the comparison
+morphisms commute with `≫`, with `⊗`, and with the bending maps `Hom(X ⊗ Y, Z) ≅ Hom(X, Z ⊗ Y^*)`
+of the pivotal structure, so that a basis transported to `Pres_R(Σ, ρ)` is a basis for the same
+diagram operations.
+
+*Needs:* §§0.1–0.3; Mathlib `Module.Basis.mk`, `Module.Basis.baseChange`,
+`LinearIndependent.of_comp`, `LinearIndependent.restrict_scalars`, free modules, `Finsupp`,
+module quotients and tensor products.
+
+**Checks.**
+
+- Generic dimension alone does not suffice: for `A = ℤ[x]` and `H = A·f ⊕ (A/(x))·g`, the rank
+  over the fraction field is `1` and the rank at `x = 0` is `2`; `f` alone is `K`-independent in
+  the generic fibre and is not an `A`-basis, because it does not span. The spanning hypothesis is
+  indispensable.
+- This section is a reusable linear-algebra criterion, not an assumption that graph quotients are
+  flat.
+
 ### Dependencies
 
 Mathlib `CategoryTheory.Free`, monoidal and linear categories, Hopf algebras; Tau Ceti
@@ -882,6 +928,70 @@ of `A`, which this target determines.
   changes the bigon's sign, while circles and squares (an even number of sinks) are unchanged.
 - `G₂`: the circle is `q⁵ + q⁴ + q + 1 + q⁻¹ + q⁻⁴ + q⁻⁵`, which at `q = 1` is `7`.
 
+### 7.4 The polynomial one-colour G₂ basis over arbitrary rings
+
+For every commutative ring `R` and `x ∈ R`, construct the one-colour pivotal presentation
+`G₂(R, x)` on a symmetric self-dual object `X` of sign `1` and a rotationally invariant trivalent
+vertex `X ⊗ X ⟶ X`, following Snyder–Spencer, Definition 3.1. It is a `Pres_R(Σ, ρ)` of §0.3 for
+that signature, and its *box space* at `n` points is `Hom(X^⊗n, 𝟙)` in it, which the bending
+isomorphisms of §0.3 identify with the general hom spaces of the rest of this README (Snyder–
+Spencer call these the `n`-box spaces, §2.1). A *boundary flag* is one of the `n` boundary points
+of a diagram, numbered counterclockwise; a *cherry* is a trivalent vertex two of whose legs are
+boundary flags; a *relative-boundary graph class* is an isotopy class of planar diagrams rel the
+boundary, that is a morphism of the free pivotal category of §0.3; and *bending* is the rotation
+of §0.3. The local relations are:
+
+    circle    x⁵ + x⁴ − 5x³ − 4x² + 6x + 3
+    lollipop  0
+    bigon     −(x + 1)(x² − 2)
+    triangle  x² − 1
+    square    −x(I + H) + (x + 1)(A + B)
+    pentagon  Σᵢ Tᵢ − Σᵢ Fᵢ
+
+with the four-flag diagrams `A = {0,3}|{1,2}`, `B = {0,1}|{2,3}`, `I` the two-cherry tree with
+cherries `{0,1}` and `{2,3}`, and `H` its quarter-turn; and, at five flags indexed by `ℤ/5`, the
+tree `Tᵢ` whose central vertex carries leaf `i` and whose cherries are `{i+1,i+2}` and
+`{i+3,i+4}`, and the forest `Fᵢ` consisting of the arc `{i,i+1}` and a trivalent tree on the
+remaining three flags. Include these relations in all planar diagram contexts.
+
+Prove that the non-elliptic one-colour webs are a finite `R`-basis of every box space, for
+arbitrary `R` and `x`, without inverting any `x`-dependent coefficient. Construct the proof
+universally over `A = ℤ[x]`. Monic local reductions decrease graph complexity and give spanning;
+prove termination, handle closed components and bridges, and identify the irreducibles as the
+relative-boundary graph classes with no applicable circle, lollipop or internal face of fewer than
+six sides. Use cyclic face walks with multiplicity where an edge occurs twice, not an informal
+polygon test.
+
+For independence construct the graph functor to the localized two-colour `G₂` spider over
+`K = ℚ(Q)`, with `x ↦ Q + Q⁻¹` and all edges of the first colour. Verify the actual generating
+relations, corrected pentagon signs and boundary/vertex conventions. Prove that each one-colour
+irreducible maps to a distinct supplied basis web: there are no internal double edges and each
+trivalent angle is `120°`, so Kuperberg's non-elliptic condition is the six-sided-face condition.
+Check the extra two-colour and annular rules cannot identify these disk basis webs; do not presume
+a subbasis from a colour label alone.
+
+The map `ℤ[x] → ℚ(Q)` is injective by the highest Laurent coefficient of a nonzero polynomial.
+Both localized coefficients of §7.1 are nonzero in `K`, so §7.2 supplies independence; §0.5 then
+turns that generic independence into the `A`-basis, and §0.3 (**Base change**) transports it to
+every `R` and `x`. Finiteness follows by extending the generic comparison to `ℂ(t)` with `Q = t⁶`,
+and embedding the independent graph family into the finite-dimensional fundamental hom space of
+§7.3; construct this finite index family rather than assuming it from spanning.
+
+Expose bases, coefficient maps, scalar extension, composition, tensor and bending. The box bases
+at `0` through `5` points are the empty diagram, the empty family, the bent identity, the bent
+vertex, `{H, I, A, B}` and `{Tᵢ, Fᵢ}`, of sizes `1, 0, 1, 1, 4, 10`.
+
+*Needs:* §§0.3, 0.5, 7.1–7.3; Mathlib polynomial rings, rational-function fields, finite bases and
+scalar extension.
+
+Source: Snyder–Spencer, Definition 3.1 (the polynomial `G₂` presentation) and Proposition 3.2 with
+Corollary 3.3 (the non-elliptic basis and its finite freeness); Kuperberg §4 (elimination of
+internal double edges and formal face angles) and Theorem 6.10; Sikora–Westbury, Definition 7.1
+and Theorem 7.2. Snyder–Spencer state Proposition 3.2 without proof, by appeal to Sikora–Westbury,
+whose Theorem 7.2 is for the two-colour rules with `q²−1+q⁻²` and `q+1+q⁻¹` invertible; the
+universal-coefficient argument above is this roadmap's own route to the arbitrary-ring statement,
+rather than an application of the localized theorem to `R`.
+
 ### Dependencies
 
 Layers 0 and 2–3; QuantumGroupsAtRootsOfUnity 1.1, 3.2.
@@ -1179,3 +1289,9 @@ Paths are under `TauCeti/`.
 - L.-H. Robert and E. Wagner, [*A closed formula for the evaluation of foams*
   (arXiv:1702.04140)](https://arxiv.org/abs/1702.04140), Quantum Topol. 11 (2020), 411–487:
   Theorem 3.30, for the exclusion in the Scope.
+
+- N. Snyder and B. Spencer, [*Skein theory and deformations*,
+  arXiv:2609.19329v1](https://arxiv.org/abs/2609.19329v1): Definition 3.1, the one-colour
+  polynomial `G₂` presentation; Proposition 3.2 and Corollary 3.3, the non-elliptic basis and its
+  finite freeness; §2.1 for the `n`-box spaces. There is no journal version; v1 is what was read,
+  and Proposition 3.2 is stated there without proof.
