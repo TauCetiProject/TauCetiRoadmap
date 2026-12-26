@@ -12,7 +12,7 @@ from the distinguished pre-Nichols presentation in README §1.1.
 
 public section
 
-namespace TauCetiRoadmap.PrincipalDiagonalHopfLiftings.A2R01
+namespace TauCetiRoadmap.PrincipalDiagonalHopfLiftings.A2OrderTwo
 
 variable {K : Type*} [CommRing K]
 
@@ -48,4 +48,4 @@ theorem squareCommute_ne_zero [Nontrivial K] (c : K) :
       List.nil_append, List.cons.injEq, Bool.false_eq_true, false_and] at hl
   simp [toWords, MonoidAlgebra.of, hw] at hc
 
-end TauCetiRoadmap.PrincipalDiagonalHopfLiftings.A2R01
+end TauCetiRoadmap.PrincipalDiagonalHopfLiftings.A2OrderTwo
