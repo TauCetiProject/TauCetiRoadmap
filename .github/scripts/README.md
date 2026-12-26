@@ -191,6 +191,9 @@ kind:
   edge (the edges `goals/cycle-exceptions.toml` sets aside are not followed);
 - `UNRESOLVED: path:line: <reference>: <why>`: a reference on a `*Needs:*` or
   `*Prerequisites:*` line, or in Dependencies text, that names no unit;
+- `PENDING: path:line: <reference>: resolves to <unit> in <Roadmap> at <rev>`:
+  with `--pending`, an unresolved reference that a roadmap an open pull
+  request adds resolves;
 - `HELD: path:line: <unit>: <reason>`: a route choice (`A or B` on a `*Needs:*`
   line), or Dependencies text that names the layer's sections in more than one
   place;
@@ -207,8 +210,8 @@ kind:
   is UNRESOLVED.
 
 CYCLE, UNRESOLVED and HELD are errors and exit 1; NO-NEEDS and UNSECTIONED are
-warnings unless `--strict`, and SLUG is never an error. A last line counts the
-findings by kind.
+warnings unless `--strict`, and SLUG and PENDING are never errors. A last line
+counts the findings by kind.
 
 Before opening a pull request, check the roadmaps it changes, each named by an
 id, a directory name or a path:
@@ -235,6 +238,28 @@ nothing new, and no other README is read for a lost id. The `sections` job of
 each pull request that touches a roadmap, fails on a new error, and writes the
 findings to the job summary; it reads only the changed roadmaps and what they
 need, usually a few seconds.
+
+`--pending REV` (repeatable, with `--roadmap`, `--all` or `--base`) names a
+commit of the local repository, the head of an open pull request the change
+depends on, fetched by the caller. The roadmaps REV adds, directories under
+`TauCetiRoadmap/` whose name no roadmap of the working tree has, active or
+archived, are read beside the working tree: their `README.md` and
+`metadata.toml` only, from REV's objects, with nothing of REV checked out or
+run. A revision of a roadmap the working tree already has is not read, nor a
+roadmap two REVs add differently. An UNRESOLVED reference that then resolves,
+at the same line and as cited, to a unit of such a roadmap is printed as
+PENDING instead, and a cycle that runs through one, with a member in a roadmap
+checked, is a CYCLE error ending ` (through pending <Roadmap> at <rev>)`.
+Every other finding comes from the working tree alone, and without `--pending`
+the output is as it was. The `sections` job reads the pull request's
+description for a block
+
+    <!-- depends-on -->
+    - [ ] #7170 BGGCategoryO
+    <!-- /depends-on -->
+
+and passes the fetched head of each pull request it names (at most twenty) as
+`--pending`, so that a citation of a supplier that merges first is no error.
 
 ## `check_fingerprint_changes.py`
 
