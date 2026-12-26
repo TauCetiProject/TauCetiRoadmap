@@ -1999,7 +1999,10 @@ ThetaChainsAndFrobeniusPrimeSums use these targets (Downstream consumers above).
 
 ### From TauCetiRoadmap.MetaplecticAutomorphicForms
 
-- §3.14 (unramified unitary theta correspondence). Used in 7.5.
+- §3.14 (type-II theta input): for the oriented split pair `GL_m × GL_n`, the small theta lift of an irreducible smooth
+  representation is zero or irreducible, and is injective on its nonzero domain; the section names the unequal-rank
+  parameter formula of Mínguez as a further input. Used in 7.5 (1) at the split places, where the relation of the
+  parameters is ThetaKernelsForUnitaryDualPairs §3.21a (iii).
 - §6.2 (the Siegel–Weil section), §6.3 (the Ikeda map), §6.6 (the regularised second-term identity), §§6.10–6.11 (doubling),
   §6.10a (the standard doubling factors and the unramified denominators), §6.12 (the factorization of theta pairings), §6.15
   (the global see-saw). Used in 7.5a.

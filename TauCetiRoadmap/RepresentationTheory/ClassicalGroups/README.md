@@ -27,6 +27,15 @@ i < j of (λᵢ−λⱼ+j−i)/(j−i). A Schur module occurs in the tensor prod
 often as its Schur polynomial occurs in the product of theirs, expanded over shapes with
 at most n rows.
 
+Composing representations substitutes characters. If W is a rational representation of
+GLₙ(ℂ) with weights a¹, …, a^N and ψ is a rational representation of GL_N(ℂ), then ψ applied
+to the matrices of the action on W in a basis of weight vectors is a rational representation
+of GLₙ(ℂ) whose character at diag(x₁, …, xₙ) is the character of ψ at the N monomials x^(aʲ);
+for polynomial representations this is the plethysm of the two characters. Every polynomial
+irreducible occurs exactly once in the symmetric algebra of V ⊕ Λ²V, V = ℂⁿ: the Schur module
+of shape μ occurs in Sym^d(V ⊕ Λ²V) exactly when 2d is |μ| plus the number of columns of μ of
+odd length.
+
 Restricting V_λ from GLₙ₊₁(ℂ) to GLₙ(ℂ), embedded as the upper-left block, gives the
 direct sum of the V_μ over all μ interlacing λ (λᵢ ≥ μᵢ ≥ λᵢ₊₁), each once. Iterating
 splits V_λ into lines indexed by Gelfand–Tsetlin patterns, triangular integer arrays
@@ -54,7 +63,9 @@ zero gives complete reducibility. SchurWeyl supplies Young symmetrizers and the
 double-centralizer theorem, and uses the Schur modules built here. The orthogonal and
 symplectic results use the library's highest-weight theory for semisimple Lie algebras,
 through a group–Lie comparison proved here. SpinRepresentations supplies the spin
-modules whose branching is compared here.
+modules whose branching is compared here. SymmetricFunctions supplies plethysm and
+Littlewood's identities, through which the characters of composites and of the model
+S(V ⊕ Λ²V) are computed.
 
 Layers 0 to 2 construct the concrete rational modules and their functorial powers.
 Layers 3 and 3A classify the irreducibles, and Layers 4 and 5 compute characters and
@@ -172,12 +183,14 @@ constructions to the polynomial entries of the standard action.
 ### 0.4 Complete reducibility over `ℂ`
 
 Every finite-dimensional rational representation is a direct sum of
-irreducibles; `rationalRep_isSemisimple` states its native matrix-action comparison
+irreducibles: every subrepresentation of the native matrix action has an invariant complement
 (Milne, Theorem 22.42, printed pp. 478–479). Its comodule input is ReductiveGroups Layer 6:
 [`../ReductiveGroups`](../../ReductiveGroups/README.md) proves the linear reductivity of `GLₙ` in
-characteristic `0` at the comodule level, and this roadmap cites it. (An in-house proof via the compact form
-`U(n)` and Weyl's unitarian trick is possible but pulls in compact-group topology, Haar/unitary averaging,
-and analytic facts that are out of scope here, so it is not the chosen route.)
+characteristic `0` at the comodule level, and this roadmap cites it. (Tau Ceti proves it instead by Weyl's
+unitarian trick: a rational representation has the same subrepresentations as its restriction to the compact
+unitary group `U(n)`, and that restriction is completely reducible by Haar averaging.)
+
+*In Tau Ceti:* `TauCeti.IsRationalRep.isSemisimpleRepresentation`.
 
 *Needs:* ReductiveGroups Layer 6 linear reductivity; the coordinate/comodule comparison above; finite-dimensionality.
 
@@ -407,6 +420,33 @@ an unqualified Lie highest weight are automatically SO/O representations.
 
 *Needs:* Layer 3A group/Lie comparison and rational models; the component action for the O extension.
 
+### 3.6 Homogeneous components and complete reducibility for `SLₙ`
+
+For a representation ρ of `GL n ℂ` on W and an integer k, the **homogeneous component** of degree
+k is the sum of the weight spaces `TauCeti.weightSpace ρ λ` over the weights with
+`λ₁ + ⋯ + λₙ = k`. Prove that a rational representation is the internal direct sum of its
+homogeneous components, that each is a subrepresentation, and that the scalar matrix z·1 acts on
+the component of degree k by zᵏ. Prove that every rational representation of `SL(n, ℂ)`
+(`TauCeti.IsRationalSLRep`) is semisimple (`isInternal_homogeneousComponent`,
+`apply_scalar_of_mem_homogeneousComponent`, `IsRationalSLRep.isSemisimpleRepresentation`).
+(Stanley, Theorem A2.4(III) and Theorem A2.5(d).)
+
+*Source:* EC2 Appendix 2, pp. 441–445; Axiom
+`EnumerativeCombinatorics/GLRepresentation/Character/HomogeneousComponent.lean`,
+`GLRepresentation/SpecialLinear/CompleteReducibilitySL.lean`.
+
+*Needs:* §§0.4, 3.1, 3.4; `TauCeti.IsRationalRep.isInternal_weightSpace`,
+`TauCeti.IsRationalSLRep`, `Representation.extendToGL`, `TauCeti.IsRationalRep.isSemisimpleRepresentation`.
+
+**Checks.**
+
+- The standard representation of GL₂ plus the determinant inverse has homogeneous components of
+  degrees 1 and −2, on which 2·1 acts by 2 and by 1/4.
+- The tensor square of the standard module of GLₙ is homogeneous of degree 2; the weights (2,0)
+  and (1,1) of GL₂ lie in the same component.
+- For SL₂ the standard representation is irreducible and Sym²V ⊗ V ≅ Sym³V ⊕ V is semisimple, as
+  the statement requires; for SL₁ every rational representation is trivial.
+
 ### Examples
 
 **Checks.**
@@ -425,7 +465,8 @@ The GL classification uses native torus/weight/transvection theory and
 Layer 0 complete reducibility. The Schur comparison uses Layer 2's actual
 image. The SL comparison uses scalar generation; SO/Sp use Layer 3A and the
 native semisimple highest-weight, complete-reducibility and Weyl character/dimension
-theorems, not LieHighestWeight's GL-specific Layer 9.
+theorems, not LieHighestWeight's GL-specific Layer 9. §3.6 uses the weight decomposition, Layer 0
+complete reducibility and the extension of rational representations from `SLₙ` to `GLₙ`.
 
 ## Layer 3A: the rational SO/Sp carriers and their exact highest weights
 
@@ -815,7 +856,7 @@ orthogonality. The factor 1/d! is legitimate over ℂ, including d=0 with
 This route does not assume a representation/tableau dimension comparison.
 
 *Needs:* Layer 2's native Schur image;
-`TauCeti.char_weylFDRepOfShape_diagramOf_diagonal_eq_sum_spechtChar`;
+`TauCeti.char_weylFDRepOfShape_ofPartition_diagonal_eq_sum_spechtChar`;
 SchurWeyl Layer 7 Frobenius characteristic and its finite-alphabet specialization;
 the native shape-partition dictionary. The rational Weyl reading additionally
 uses Layer 3's Schur/highest-weight isomorphism.
@@ -834,6 +875,152 @@ and Weyl group `RootPairing.weylGroup` of the Lie root system.
 
 *Needs:* `TauCeti.char_rationalWeylFDRep` and §4.2; Layer 3A and `TauCeti.formalCharacter_mul_weylDenominator_eq_weylNumerator` for SO/Sp.
 
+### 4.4 Composites of representations and their characters
+
+For a representation ρ of `GL n ℂ` on W and a basis b of W indexed by `Fin N`, the **matrix
+form** `ρ_b : GL n ℂ →* GL N ℂ` is `Representation.asGroupHom ρ` transported along `b.equivFun`
+(`LinearMap.GeneralLinearGroup.congrLinearEquiv`) and `Matrix.GeneralLinearGroup.toLin`. For a
+representation ψ of `GL N ℂ`, the composite is `ψ ∘ ρ_b`. Prove: if ρ and ψ are rational, so is
+`ψ ∘ ρ_b`, and likewise for polynomial; changing b changes the composite by an equivalence; and
+`ρ.symmetricPower d`, `ρ.exteriorPower d` and `ρ.tensorPower d` are equivalent to the composites
+with `TauCeti.symPowerRep ℂ N d`, `TauCeti.extPowerRep ℂ N d` and `TauCeti.tensorPowerRep ℂ N d`.
+
+Prove the character formula `character_comp_matrixHom_diagGL` (Stanley (A2.159)): if ρ is rational
+and each `b j` lies in the weight space of weight `aʲ`, which a suitable basis achieves by §3.1,
+then for every `t : Fin n → ℂˣ` the character of `ψ ∘ ρ_b` at `TauCeti.diagGL t` is the character of
+ψ at `TauCeti.diagGL (j ↦ ∏_i t_i^(aʲ_i))`. Deduce that the character of
+`(TauCeti.schurFunctor N μ).ρ ∘ ρ_b`, the Schur module of shape μ of the representation W, is `s_μ` evaluated at the N
+monomials `t^(aʲ)`; and the plethystic form: if ρ and ψ are polynomial, `N = dim W`, and the torus
+characters of ρ and ψ are the specializations to n and to N variables of F and G in the symmetric
+functions over ℤ of SymmetricFunctions, then the torus character of `ψ ∘ ρ_b` is the specialization
+to n variables of the plethysm `G[F]`. (Stanley, (A2.159) and the proof of Theorem A2.7.)
+
+*Source:* EC2 Appendix 2, pp. 446–448; Axiom
+`EnumerativeCombinatorics/GLRepresentation/{Composition,CompositionPlethysm}.lean`.
+
+*Needs:* §§1.1–1.2, 3.1, 4.2; SymmetricFunctions §4.4 for plethysm by an alphabet of monomials;
+`TauCeti.IsRationalRep`, `TauCeti.IsPolynomialRep`, `TauCeti.weightSpace`,
+`TauCeti.IsRationalRep.isInternal_weightSpace`, `Representation.symmetricPower`,
+`Representation.exteriorPower`, `Representation.tensorPower`, `TauCeti.symPowerRep`,
+`TauCeti.extPowerRep`, `TauCeti.tensorPowerRep`; Mathlib `Representation.asGroupHom`,
+`LinearMap.GeneralLinearGroup.congrLinearEquiv`, `Matrix.GeneralLinearGroup.toLin`.
+
+**Checks.**
+
+- ψ the standard representation of GL_N: the composite is equivalent to ρ, with character
+  `Σ_j t^(aʲ)`. ψ the determinant of GL_N: the character is `∏_j t^(aʲ)`, that of `⋀^N W`.
+- ρ the standard representation of GL₂ and ψ the symmetric square of the standard representation
+  of GL₂: the character is `h₂(t₁, t₂) = h₂[x₁ + x₂]`, 19 at diag(2,3).
+- Weights count with multiplicity: for ρ the trivial representation on ℂ² and ψ the symmetric
+  square, the character is `h₂(1, 1) = 3`, not `h₂(1) = 1`.
+
+### 4.5 Multiplicities are Schur coordinates
+
+Prove `finrank_hom_schurFunctor`: for a finite-dimensional polynomial representation V whose torus
+character is `Σ_ν c_ν s_ν(x₁, …, xₙ)`, with natural coefficients supported on shapes of height at
+most n, the multiplicity of the Schur module of shape μ, the dimension of the space of `FDRep`
+morphisms from `TauCeti.schurFunctor n μ` to V, is `c_μ` for every μ of height at most n; such an
+expansion exists and is unique. Prove the rational form: for a finite-dimensional rational V, the
+torus character is uniquely a finite natural combination of the torus characters of the
+`TauCeti.rationalWeylFDRep ℂ n λ`, and the coefficient of λ is the multiplicity of that module.
+(Stanley, Appendix 2, p. 443.)
+
+*Source:* EC2 Appendix 2, p. 443; Axiom `EnumerativeCombinatorics/GLRepresentation/Multiplicity.lean`.
+
+*Needs:* §§0.4, 3.3, 4.2–4.3; `TauCeti.schurPolyBasis`.
+
+**Checks.**
+
+- n = 1, V the character t² taken twice: the shape (2) has multiplicity 2. In one variable
+  `s_(1,1) = 0`, so `2x² = 2 s_(2) + 5 s_(1,1)` as well; the bound on heights makes the
+  coefficients unique.
+- The tensor square of the standard module of GL₂ has character `s_(2) + s_(1,1)`, recovering
+  §4.1.
+
+### 4.6 Eigenvalues and characters at every element
+
+Prove `charpoly_eq_finprod` and its trace form `character_eq_finsum`: for a finite-dimensional
+rational ρ, an element g of `GL n ℂ` and a list
+`θ₁, …, θₙ` of the eigenvalues of g with multiplicity, the characteristic polynomial of `ρ g` is
+the product over the weights λ of `(X − θ₁^(λ₁) ⋯ θₙ^(λₙ))` raised to `dim TauCeti.weightSpace ρ λ`,
+and hence the character of ρ at g is `Σ_λ dim(W_λ) θ^λ`. This holds for g not
+diagonalizable. (Stanley, Proposition A2.3 and (A2.153).)
+
+*Source:* EC2 Appendix 2, pp. 441–442; Axiom
+`EnumerativeCombinatorics/GLRepresentation/Character/WeightMultiset.lean`.
+
+*Needs:* §§0.4, 3.1; Mathlib `LinearMap.charpoly`, `Matrix.charpoly`.
+
+**Checks.**
+
+- g = [[1,1],[0,1]] on the symmetric square of ℂ²: θ = (1,1), characteristic polynomial (X−1)³
+  and trace 3 = h₂(1,1), although g is not diagonalizable.
+- g = [[0,1],[1,0]] on V ⊗ V for GL₂: θ = (1, −1) and the weights (2,0), (1,1) twice and (0,2)
+  give the trace 1 − 2 + 1 = 0 = (trace g)²; on ⋀²V the weight (1,1) gives −1 = det g.
+
+### 4.7 `SLₙ`-characters
+
+For n ≥ 1 let `Ξₙ` be the quotient of `MvPolynomial.symmetricSubalgebra (Fin n) ℂ` by the ideal
+generated by `eₙ − 1`. Prove `eₙ · s_μ = s_(μ + (1ⁿ))` in n variables for every shape μ of height
+at most n, μ + (1ⁿ) adding a column of length n; that the classes of the `s_μ` with fewer than n
+rows form a ℂ-basis of `Ξₙ` (`exists_basis_xi`); and that a symmetric polynomial vanishing at every
+t with `t₁ ⋯ tₙ = 1` lies in the ideal. For a rational representation ρ of `SL(n, ℂ)` prove that
+there is exactly one class `[f]` in `Ξₙ` with `ρ.character (diag t) = f(t)` for all t with
+`t₁ ⋯ tₙ = 1`, that it is the class of the torus character of any polynomial representation of `GL n ℂ`
+restricting to ρ (one exists, a direct sum of Schur modules), and that two rational representations
+of `SL(n, ℂ)` with the same class are equivalent
+(`IsRationalSLRep.nonempty_equiv_of_character_diagSL_eq`). (Stanley, Appendix 2, p. 445.)
+
+*Source:* EC2 Appendix 2, p. 445; Axiom
+`EnumerativeCombinatorics/GLRepresentation/SpecialLinear/{XiSchurBasis,CharacterSL,CharacterEquivalenceSL}.lean`.
+
+*Needs:* §§3.4, 3.6, 4.2; `TauCeti.diagramSchurPoly`, `TauCeti.isSymmetric_diagramSchurPoly`,
+`TauCeti.schurPolyBasis`, `TauCeti.IsRationalSLRep`,
+`TauCeti.IsRationalRep.nonempty_equiv_of_forall_character_diagGL_eq`; Mathlib
+`MvPolynomial.symmetricSubalgebra`, `Ideal.Quotient`.
+
+**Checks.**
+
+- n = 1: `Ξ₁ = ℂ`, with basis the class of `s_∅`.
+- n = 2: `[s_(1,1)] = [1]` and `[s_(2,1)] = [s_(1)]`; the classes of the `s_μ` of height at most 2
+  are not independent, since `[e₂] = [1]`.
+- `SL₂`: `Sym^m V` has class `[h_m]`, whose value at diag(t, t⁻¹) is `t^m + t^(m−2) + ⋯ + t^(−m)`.
+
+### 4.8 The model `S(V ⊕ Λ²V)`
+
+Let U be the representation `V ⊕ Λ²V` of `GL n ℂ`, the product (`Representation.prod`) of the
+standard representation and `TauCeti.extPowerRep ℂ n 2`. Prove
+`finrank_hom_schurFunctor_symmetricPower_modelRep`: for every shape μ of height
+at most n and every d, the multiplicity of `TauCeti.schurFunctor n μ` in `Sym^d U`
+(`Representation.symmetricPower`) is 1 when `2d = |μ| + c(μ)`, with `c(μ)` the number of columns
+of μ of odd length, and 0 otherwise; and no rational irreducible with a negative coordinate
+in its highest weight occurs in any `Sym^d U`. Hence every polynomial irreducible occurs exactly
+once in `⊕_d Sym^d U`. (Stanley, Appendix 2, p. 448, where it is stated without proof.)
+
+One route: by §4.4 the character of `Sym^d U` is `h_d` at the monomials `x_i` and `x_i x_j`,
+`i < j`, so `Σ_(i+j=d) h_i(x) h_j(x_k x_l : k < l)`; the degree-2j part of
+`∏_(k<l) (1 − x_k x_l)⁻¹` is `Σ s_ν(x)` over the ν of size 2j whose columns all have even length
+(Littlewood's identity, SymmetricFunctions §4.5), and the Pieri rule adds a horizontal strip of i
+cells. Every μ contains exactly one ν with columns of even length and μ/ν a horizontal strip,
+obtained by removing the last cell of each column of odd length, so `i = c(μ)` and `2j = |μ| − c(μ)`.
+§4.5 converts characters to multiplicities.
+
+*Source:* EC2 Appendix 2, p. 448 (no proof in the book; no Lean in the Axiom formalization).
+
+*Needs:* §§0.4, 1.2, 4.4–4.5; SymmetricFunctions §4.5 for Littlewood's identity in finitely many
+variables; `TauCeti.hsymm_mul_diagramSchurPoly`, `TauCeti.char_symPowerRep_diagonal`,
+`TauCeti.char_extPowerRep_diagonal`; Mathlib `Representation.prod`.
+
+**Checks.**
+
+- d = 1, n ≥ 2: U is the sum of the Schur modules of shapes (1) and (1,1); both have
+  `|μ| + c(μ) = 2`.
+- d = 2, n ≥ 4: `Sym²U = Sym²V ⊕ (V ⊗ Λ²V) ⊕ Sym²(Λ²V)` is the sum of the Schur modules of shapes
+  (2), (2,1), (1,1,1), (2,2) and (1,1,1,1), each once, and of no other shape: for n = 4 the
+  dimensions are 55 = 10 + 20 + 4 + 20 + 1. The shape (3) needs d = 3 and (1,1) needs d = 1.
+- n = 1: Λ²V = 0 and `Sym^d U` is the character t^d, the shape (d), with `2d = d + d`; the
+  character t⁻¹ never occurs.
+
 ### Examples
 
 **Checks.**
@@ -850,7 +1037,8 @@ Schur characters use Layer 2's native image, SchurWeyl Layer 7's Frobenius
 characteristic and column orthogonality. Rational characters use Layer 3 and
 the native determinant twist. Tensor multiplicities use the character identity
 and the native Schur basis `TauCeti.schurPolyBasis`; horizontal
-strips use the pinned Pieri theorem directly.
+strips use the pinned Pieri theorem directly. §4.4 uses SymmetricFunctions §4.4 for plethysm and
+§4.8 uses SymmetricFunctions §4.5 for Littlewood's identity; §4.7 uses §§3.4 and 3.6.
 
 ## Layer 5: the Weyl dimension formula
 
@@ -1083,6 +1271,8 @@ The level is the actual matrix size k and the degree satisfies 1≤r≤k
 central coefficients and scalar action; block restriction and the GT basis
 of Theorem 2.3, p. 9, give its action at every row).
 
+*In Tau Ceti:* (the centrality: on the generators of `U(gl_k)`, `A_k(u)` commutes with every `E_ab` at each `u∈ℂ`, hence so does each coefficient) `Matrix.commute_quantumMinor_self`; (the determinant shift: adding `m` to every `E_aa` turns `A_k(u)` into `A_k(u+m)`) `Matrix.quantumMinor_add_diagonal_algebraMap`.
+
 **Checks.**
 
 - At k=1 and weight −1, the eigenvalue polynomial is A₁(u)=u−1,
@@ -1098,6 +1288,91 @@ of Theorem 2.3, p. 9, give its action at every row).
   is 1, with no coefficient indexed by 1≤r≤0; it introduces no generator.
 
 *Needs:* the differentiated action on the rational Weyl module; block Lie/enveloping maps; Molev v2 (2.21)–(2.22), printed p. 16.
+
+### 6.6a The Capelli identity
+
+Let `R` be a commutative ring, `k ≥ 1`, `g=(g_ab)_(1≤a,b≤k)` a `k × k` matrix of variables, `∂_ab=∂/∂g_ab` on
+`R[g]`, and `E_ab=Σ_(s=1)^k g_as ∂_bs` the polarisation operators, which satisfy
+`[E_ab,E_cd]=δ_bc E_ad−δ_da E_cb`. Put `det(∂)=Σ_(σ∈S_k) sign(σ) ∏_(c=1)^k ∂_(σ(c),c)`. The Capelli
+identity states that on `R[g]`, multiplication by `det(g)` composed with `det(∂)` is the column-ordered determinant
+
+`det(g)·det(∂)=Σ_(σ∈S_k) sign(σ) ∏_(c=1)^k (E_(σ(c),c)+δ_(σ(c),c)(k−c))`,
+
+multiplying columns from left to right; that is, the determinant `A_k(u)` of §6.6 at `u=k−1`, with each `E_ab`
+read as the polarisation operator (for `R=ℂ`, the image of `A_k(k−1)` under the algebra map
+`U(gl_k) → End_ℂ(ℂ[g])` extending `E_ab ↦ E_ab`).
+
+Tau Ceti proves the identity, so it is not a target here. Its proof uses only that the `g_as` commute with one
+another, the `∂_bt` commute with one another, and `∂_bt∘g_as=g_as∘∂_bt+δ_ab δ_st`, and Tau Ceti states it in that
+generality, for two `k × k` matrices of elements of an algebra over a commutative ring that satisfy these relations
+(Capelli 1887; Howe–Umeda 1991, formula (1.12), p. 568, for the polarisation `Σ_s g_sa ∂_sb`, from which the form
+above follows by transposing `g`; in every ring with these commutation relations, Caracciolo–Sokal–Sportiello 2009,
+Corollary 1.3, formulas (1.19c) and (1.20a) with `m=n=r`, `h=1`).
+
+*In Tau Ceti:* `Matrix.quantumMinor_mulLeft_X_mul_transpose_pderiv_eq_mulLeft_det_comp_columnDet`,
+`Matrix.quantumMinor_mul_transpose_eq_columnDet_mul_columnDet`.
+
+**Checks.**
+
+- `k=1`: `det(g)·det(∂)=g_11∂_11=E_11`, and `A_1(0)=E_11`.
+- `k=2`, `f=det(g)=g_11g_22−g_12g_21`: `det(∂)f=2`, so `det(g)·det(∂)f=2f`; the column-ordered determinant
+  `(E_11+1)E_22−E_21E_12` gives `2f−0` (`E_22f=f`, `E_12f=0`), while the unshifted `E_11E_22−E_21E_12` gives `f`.
+
+*Needs:* §6.6 (the column-ordered determinant `A_k(u)`); Mathlib `MvPolynomial`, `MvPolynomial.pderiv`,
+`Matrix.det`.
+
+### 6.6b Quantum minors of `u + E`
+
+Let `𝒜` be an associative unital `ℂ`-algebra and `E_ab∈𝒜` (`1≤a,b≤n`) elements with
+`[E_ab,E_cd]=δ_bc E_ad−δ_da E_cb`. `𝒜=U(gl_n)` with the matrix units is the universal case; the differentiated
+action on a rational Weyl module (§6.6) and the polarisation operators of §6.6a are others. Write
+`(u+E)_ab=δ_ab u+E_ab` for `u∈ℂ`. For sequences `a=(a_1,…,a_t)` and `b=(b_1,…,b_t)` of indices in `{1,…,n}`,
+repetitions allowed, the *quantum minor* is
+
+`M^a_b(u)=Σ_(σ∈S_t) sign(σ) (u+E)_(a_σ(1),b_1) (u−1+E)_(a_σ(2),b_2) ⋯ (u−t+1+E)_(a_σ(t),b_t)`,
+
+equal to `1` for `t=0`, and `qdet(u)=M^(1,…,n)_(1,…,n)(u)`. The relations make `E_ab ↦ E_ab` an algebra map
+`U(gl_n)[u] → 𝒜[u]`, which carries the column-ordered determinant `A_n(u)` of §6.6 to `qdet(u)`. For a sequence `a`
+and `τ∈S_t` put `a∘τ=(a_τ(1),…,a_τ(t))`; write `M_(î,ĵ)(u)` for the minor on the rows other than `i` and the
+columns other than `j`, both in increasing order. For all `u∈ℂ`:
+
+- (a) *Antisymmetry and the row form.* `M^(a∘τ)_b(u)=sign(τ)·M^a_b(u)=M^a_(b∘τ)(u)` for `τ∈S_t`, and
+  `M^a_b(u)=Σ_(σ∈S_t) sign(σ) (u−t+1+E)_(a_1,b_σ(1)) (u−t+2+E)_(a_2,b_σ(2)) ⋯ (u+E)_(a_t,b_σ(t))`.
+- (b) *The centre and highest-weight vectors.* `qdet(u)` commutes with every `E_cd`; on a vector `v` of an `𝒜`-module
+  with `E_aa v=θ_a v` and `E_ab v=0` for `a<b`, `qdet(u)v=∏_(c=1)^n (u−c+1+θ_c)·v`.
+- (c) *The quantum comatrix.* For all `i,l`, `Σ_(j=1)^n (−1)^(i+j) M_(ĵ,î)(u) (u−n+1+E)_(j,l)=δ_il·qdet(u)`.
+
+(a), (c) and the first clause of (b) are the images of statements for the Yangian of `gl_n` under the evaluation
+homomorphism `t_ij(u) ↦ δ_ij+E_ij u⁻¹` to `U(gl_n)` (Molev, *Yangians and their applications*, Proposition 2.2; MNO
+Proposition 1.16), a minor of size `t` being multiplied by `u(u−1)⋯(u−t+1)`: §2.6 of the survey for the quantum
+minors in their two forms and their skew-symmetry, its Definition 2.26 and Proposition 2.27 for the quantum comatrix,
+and MNO Theorem 2.10 and Remark 2.11 for the centrality of the quantum determinant and its image in `U(gl_n)`, the
+Capelli determinant. The second clause of (b) is the Harish-Chandra image of the Capelli determinant (the same
+survey, §4.1, formula (4.1): `(u+l_1)⋯(u+l_n)` with `l_i=θ_i−i+1`).
+
+Tau Ceti proves (a)–(c), so they are not targets here. It proves them for elements `E_ab` of any algebra over a
+commutative ring with these relations and `u` in that ring, the row form of (a) when the algebra is additively
+torsion-free, as every `ℂ`-algebra is. It also extends `E_ab ↦ E_ab` to a Lie algebra map out of `gl_n` and shows
+that algebra maps carry quantum minors to quantum minors.
+
+*In Tau Ceti:* `Matrix.quantumMinor`, `Matrix.HasMatrixUnitLieRelations.toLieHom`, `AlgHom.map_quantumMinor`,
+`Matrix.quantumMinor_comp_perm_left`, `Matrix.quantumMinor_comp_perm_right`, `Matrix.quantumMinor_eq_columnDet_row`,
+`Matrix.commute_quantumMinor_self`, `Matrix.quantumMinor_smul_of_highestWeight`, `Matrix.quantumMinor_comatrix`.
+
+**Checks.**
+
+- `n=2`: `qdet(u)=(u+E_11)(u−1+E_22)−E_21E_12`. Against `E_12`, both `[(u+E_11)(u−1+E_22),E_12]` and
+  `[E_21E_12,E_12]` equal `E_12E_22−E_12E_11−2E_12`, so they cancel. On a highest-weight vector
+  `qdet(u)v=(u+θ_1)(u−1+θ_2)v`.
+- `n=2`, the row form of (a): `(u−1+E_11)(u+E_22)−E_12E_21=qdet(u)`, the difference from the column form being
+  `(E_11−E_22)−[E_12,E_21]=0`.
+- §6.6's eigenvalue on `V_λ` is the case `θ=λ` of (b): `A_n(u)` acts on the highest vector by
+  `∏_c(u+λ_c−c+1)`; for `λ=(2,1)`, `u(u+2)`, as in the Checks of §6.6.
+- `n=2`, (c) with `i=l=1`: `(u+E_22)(u−1+E_11)−E_12E_21=qdet(u)`, the difference being
+  `(E_11−E_22)−[E_12,E_21]=0`; with `i=1`, `l=2`: `(u+E_22)E_12−E_12(u−1+E_22)=[E_22,E_12]+E_12=0`.
+
+*Needs:* §6.6 (the column-ordered determinant `A_n(u)`); Mathlib `UniversalEnvelopingAlgebra`
+(`UniversalEnvelopingAlgebra.lift`).
 
 ### 6.7 `SOₙ ↓ SOₙ₋₁`, the symplectic series, and `Spin(n) ↓ Spin(n-1)`
 
@@ -1190,7 +1465,8 @@ and Molev v2 Theorems 2.3/2.7, not the dimension formula as a premise.
 The orthogonal bases use §3A and §6.7 with Molev Theorems 4.1–4.4;
 their consecutive embeddings and lattice conditions are those of §6.2.
 The GT dimension theorem follows from branching, then compares with Layer 5.
-Capelli operators need the enveloping action and ordered determinant.
+Capelli operators need the enveloping action and ordered determinant. §§6.6a–6.6b state Tau Ceti's Capelli identity
+and quantum-minor identities and use §6.6 only for the ordered determinant.
 
 ## Layer 6B: symplectic multiplicity vectors and iterated bases
 
@@ -1709,7 +1985,13 @@ coefficients in every characteristic-zero field); the Sp statements are §3A.3's
 ClassicalGroups owns the comparison of the native rational Weyl and Schur models with
 all rational irreducible GL modules (Layers 3–5), the concrete SO/Sp group–Lie comparisons
 and rational models (Layer 3A), the normalized branching constructions (Layers 6/6B), and
-the diagonal-overgroup classification and restriction comparison (Layer 6A). Five
+the diagonal-overgroup classification and restriction comparison (Layer 6A). It also
+owns the homogeneous decomposition and `SLₙ` complete reducibility (§3.6), composites of
+rational GL representations with their characters, multiplicities as Schur coordinates,
+characters at every element, `SLₙ`-characters in `Ξₙ` and the model `S(V ⊕ Λ²V)`
+(§§4.4–4.8); plethysm itself is SymmetricFunctions Layer 4. The Capelli identity and the
+identities of the quantum minors of `u + E` are native in Tau Ceti and are consumed: §§6.6a–6.6b state them in
+the notation of §6.6 and name the declarations (Exact supplier contracts below), and are not targets here. Five
 programmes in this roadmap's direction are not planned here: the comparison of the native
 polynomiality predicate with ReductiveGroups §10D's matrix-monoid action, the Schur
 functor on all linear maps with its column injection into a tensor of symmetric powers
@@ -1772,7 +2054,9 @@ similitude roadmap.
   `MonoidalCategory` instance and rigid duals (`RepresentationTheory/FDRep.lean`); `Rep k G`,
   `Rep.ofMulAction`, `Rep.leftRegular` (`RepresentationTheory/Rep/Basic.lean`); and the character
   `FDRep.character` with `char_tensor`, `char_dual`, `char_linHom`, `char_iso`
-  (`RepresentationTheory/Character.lean`).
+  (`RepresentationTheory/Character.lean`); `Representation.prod`,
+  `LinearMap.GeneralLinearGroup.congrLinearEquiv`, `LinearMap.charpoly`, `Matrix.charpoly`,
+  `Ideal.Quotient`.
 - **Tensor, exterior, symmetric powers.** `TensorPower R d M = ⨂[R]^d M` (`LinearAlgebra/TensorPower/Basic.lean`);
   `exteriorPower R k M = ⋀[R]^k M` as a `Submodule (ExteriorAlgebra R M)` with `exteriorPower.ιMulti`,
   `exteriorPower.map`, and the basis `Module.Basis.exteriorPower` indexed by the `k`-element subsets
@@ -1813,7 +2097,8 @@ similitude roadmap.
 - **Linear-algebra glue.** `Matrix.diagonal`, `Matrix.mulVec`, `Module.Dual`, `Matrix.toLin`,
   `Module.finrank`, and the product basis of a tensor product of finitely many free modules
   `Basis.piTensorProduct` (`LinearAlgebra/PiTensorProduct/Basis.lean:33`), which applied to `d`
-  copies of a basis of `V` indexed by `Fin n` is a basis of `⨂[ℂ]^d V` indexed by `Fin d → Fin n`.
+  copies of a basis of `V` indexed by `Fin n` is a basis of `⨂[ℂ]^d V` indexed by `Fin d → Fin n`. For
+  §§6.6a–6.6b: `Matrix.det`, `MvPolynomial.pderiv` and `UniversalEnvelopingAlgebra.lift`.
 
 ### From Tau Ceti
 
@@ -1825,7 +2110,7 @@ the tableau equivalence and pattern-count dimension identity. The symmetric-grou
 and double-centralizer suppliers are owned by SchurWeyl; the invariant Schur-functor
 image is owned here in Layer 2 and consumed by SchurWeyl Layer 8. §2.1 consumes directly the
 commutation `TauCeti.commute_permTensorAction_tensorPowerRep`
-(`TauCeti/RepresentationTheory/ClassicalGroups/TensorPower.lean`) and the centralizer equalities
+(`TauCeti/RepresentationTheory/ClassicalGroups/TensorPower/Basic.lean`) and the centralizer equalities
 `TauCeti.centralizer_range_tensorPowerRep_eq_range_permTensorActionAlgHom` and
 `TauCeti.centralizer_range_permTensorAction_eq_range_tensorPowerRep_asAlgebraHom`
 (`TauCeti/RepresentationTheory/Symmetric/TensorAction/GeneralLinear.lean`).
@@ -1842,7 +2127,7 @@ The acceptance theorems use these carriers directly. In particular,
 `TauCeti/RepresentationTheory/ClassicalGroups/Weight/Decomposition.lean:233`
 supplies the internal weight decomposition, and
 `TauCeti.char_tensorPowerRep` in
-`TauCeti/RepresentationTheory/ClassicalGroups/TensorPower.lean:198`
+`TauCeti/RepresentationTheory/ClassicalGroups/TensorPower/Basic.lean`
 supplies the tensor character identity. Also consume `TauCeti.char_extPowerRep_diagonal` from
 `TauCeti/RepresentationTheory/ClassicalGroups/ExteriorPower.lean:138`,
 `TauCeti.GTPattern.card_topRow_eq_weylDimension` from
@@ -1851,13 +2136,9 @@ and `TauCeti.weylModuleOfShape_eq_bot_iff` from
 `TauCeti/RepresentationTheory/ClassicalGroups/WeylModule/Basic.lean:472`.
 The structural tensor-square splitting is `TauCeti.tensorSquareRepEquiv`
 (`TauCeti/RepresentationTheory/ClassicalGroups/Decomposition.lean:49`).
-For characters consume the one-row and one-column identities
-`TauCeti.char_weylFDRepOfShape_diagonal_of_colLen_le_one` and
-`TauCeti.char_weylFDRepOfShape_diagonal_of_rowLen_le_one`
-(`TauCeti/RepresentationTheory/ClassicalGroups/WeylModule/Character.lean:93,132`).
-The general input is the unevaluated Frobenius sum
-`TauCeti.char_weylFDRepOfShape_diagramOf_diagonal_eq_sum_spechtChar`
-(`TauCeti/RepresentationTheory/ClassicalGroups/WeylModule/SchurWeyl.lean:162`).
+For characters the input is the unevaluated Frobenius sum
+`TauCeti.char_weylFDRepOfShape_ofPartition_diagonal_eq_sum_spechtChar`
+(`TauCeti/RepresentationTheory/ClassicalGroups/WeylModule/SchurWeyl.lean`).
 Combine it with SchurWeyl Layer 7's Frobenius characteristic to prove the full
 Schur-character comparison in §4.2. The determinant-twist identity
 `TauCeti.char_rationalWeylFDRep`
@@ -1871,6 +2152,20 @@ For §5.1 consume `TauCeti.eval_one_diagramSchurPoly_eq_card_boundedSSYT`
 `TauCeti.weylDimension_shift`
 (`TauCeti/RepresentationTheory/ClassicalGroups/WeylDimension/Basic.lean:256`). These count tableaux and patterns and compare
 products; the identification with module dimension is owned here.
+Sections 3.6 and 4.4–4.8 consume `TauCeti.IsRationalSLRep` and
+`TauCeti.IsRationalRep.isSemisimpleRepresentation`
+(`TauCeti/RepresentationTheory/ClassicalGroups/Rational/SpecialLinear.lean`,
+`TauCeti/RepresentationTheory/ClassicalGroups/Unitary/Trick.lean`),
+`TauCeti.IsRationalRep.nonempty_equiv_of_forall_character_diagGL_eq` (`Unitary/Trick.lean`),
+`Representation.extendToGL` (`TauCeti/RepresentationTheory/ClassicalGroups/SpecialLinear.lean`),
+`TauCeti.weightSpace` (`TauCeti/RepresentationTheory/ClassicalGroups/Weight/Basic.lean`),
+`Representation.symmetricPower` and `Representation.exteriorPower`
+(`TauCeti/RepresentationTheory/SymmetricPower.lean`, `TauCeti/RepresentationTheory/ExteriorPower.lean`),
+`TauCeti.char_symPowerRep_diagonal`
+(`TauCeti/RepresentationTheory/ClassicalGroups/SymmetricPower/Basic.lean`),
+`TauCeti.isSymmetric_diagramSchurPoly`
+(`TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Symmetric.lean`) and
+`TauCeti.hsymm_mul_diagramSchurPoly`.
 For the uniqueness of Schur coefficients in §4.1 consume the Schur basis
 `TauCeti.schurPolyBasis` (`TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Basis.lean:301`)
 of the homogeneous symmetric polynomials of each degree d, indexed by the
@@ -1921,6 +2216,24 @@ field of characteristic zero, a subspace is a subcomodule exactly when it is sta
 under the differentiated action of every derivation at the counit. It is stated for
 comodules, not for a `Representation` of a matrix group; §3A.2 supplies that transport.
 
+§§6.6a–6.6b consume the quantum minor `Matrix.quantumMinor`
+(`TauCeti/Algebra/Lie/GeneralLinear/QuantumMinor/Basic.lean`): for a matrix `E` over an algebra over a
+commutative ring, a scalar `u` and row and column tuples `a`, `b` of length `t`, the column determinant
+`Matrix.columnDet` (`TauCeti/LinearAlgebra/Matrix/Determinant/Column.lean`, columns multiplied from left to
+right) of the entries `E_(a_i,b_j)+δ_(a_i,b_j)(u−j)`, with `j` counted from `0`. On the matrix of generators of
+`U(gl_k)`, all rows and all columns, it is `A_k(u)` of §6.6 at each `u∈ℂ`. In the same folder they consume the
+Capelli identity `Matrix.quantumMinor_mulLeft_X_mul_transpose_pderiv_eq_mulLeft_det_comp_columnDet` and its form
+for two matrices with the commutation relations,
+`Matrix.quantumMinor_mul_transpose_eq_columnDet_mul_columnDet` (`Capelli.lean`); the image under an algebra map
+`AlgHom.map_quantumMinor` and the row antisymmetry `Matrix.quantumMinor_comp_perm_left` (`Basic.lean`); the
+matrix-unit relations `Matrix.HasMatrixUnitLieRelations` and the column antisymmetry
+`Matrix.quantumMinor_comp_perm_right` (`Alternating.lean`); the row form `Matrix.quantumMinor_eq_columnDet_row`
+(`Row.lean`, for an additively torsion-free algebra); the centrality `Matrix.commute_quantumMinor_self`
+(`Centrality.lean`); the highest-weight eigenvalue `Matrix.quantumMinor_smul_of_highestWeight`
+(`HighestWeight.lean`); the quantum comatrix identity `Matrix.quantumMinor_comatrix` (`Comatrix.lean`); and the
+Lie algebra map out of `gl_n` determined by a family with the matrix-unit relations,
+`Matrix.HasMatrixUnitLieRelations.toLieHom` (`MatrixUnitLieHom.lean`).
+
 ### From TauCetiRoadmap.ReductiveGroups
 
 Use Layers 0–1 for coordinate Hopf algebras, finite comodules and their point
@@ -1938,6 +2251,13 @@ requires no return dependency on the classification here. For
 horizontal strips use `TauCeti.hsymm_mul_diagramSchurPoly` directly
 (`TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Pieri.lean:231`).
 
+### From TauCetiRoadmap.SymmetricFunctions
+
+Use §4.4 for plethysm by an alphabet of monomials with integer multiplicities, which gives the
+plethystic form of the character of a composite in §4.4 here, and §4.5 for Littlewood's identity
+`Σ_ν s_ν = Ω[e₂]`, over the partitions ν whose columns all have even length, read in finitely
+many variables as `∏_(k<l) (1 − x_k x_l)⁻¹`, in §4.8.
+
 ### From TauCetiRoadmap.RootSystems
 
 Use §3.2, for n≥2, for the Weyl group of a root pairing of Cartan type Aₙ₋₁ as the
@@ -1953,7 +2273,29 @@ models and is not an SO/Sp supplier.
 ## References
 
 - A. I. Molev, [*Gelfand–Tsetlin bases for classical Lie algebras*, arXiv:math/0211289v2](https://arxiv.org/abs/math/0211289v2), §§2.1–2.4, 3.1–3.4 and 4.1–4.3: Theorems 2.3/2.7, printed pp. 9/11, Proposition 2.4, p. 10, Capelli (2.21)–(2.22), p. 16, type-C (3.10), p. 31, (3.13), Lemma 3.4 and Theorem 3.5, pp. 33–34. Consecutive orthogonal branching is (4.4)/(4.7), printed pp. 48/50, and its vectors are Theorems 4.1–4.4, pp. 49–52. The source signed-coordinate and type-C shifts are fixed explicitly in Layers 6/6B.
+- A. Capelli, *Ueber die Zurückführung der Cayley'schen Operation Ω auf gewöhnliche Polar-Operationen*, Math. Ann.
+  29 (1887), 331–338 - the Capelli identity (§6.6a).
+- R. Howe, T. Umeda, *The Capelli identity, the double commutant theorem, and multiplicity-free actions*, Math. Ann.
+  290 (1991), 565–619 - formula (1.12), p. 568: the Capelli identity (§6.6a).
+- S. Caracciolo, A. D. Sokal, A. Sportiello, *Noncommutative determinants, Cauchy–Binet formulae, and Capelli-type
+  identities I. Generalizations of the Capelli and Turnbull identities*, Electron. J. Combin. 16(1) (2009), #R103,
+  [arXiv:0809.3516](https://arxiv.org/abs/0809.3516) - Corollary 1.3: the Capelli identity in every ring with the
+  commutation relations (§6.6a).
+- A. Molev, M. Nazarov, G. Olshanski, *Yangians and classical Lie algebras*, Russian Math. Surveys 51:2 (1996),
+  205–282, [arXiv:hep-th/9409025](https://arxiv.org/abs/hep-th/9409025) (numbering of v2), cited as MNO -
+  Proposition 1.16 (the evaluation homomorphism), Theorem 2.10 and Remark 2.11: the quantum determinant of the
+  Yangian, its centrality and its image in `U(gl_n)` (§6.6b).
+- A. I. Molev, *Yangians and their applications*, Handbook of Algebra, vol. 3 (M. Hazewinkel, ed.), Elsevier (2003),
+  907–959, [arXiv:math/0211288](https://arxiv.org/abs/math/0211288) (numbering of the arXiv version) -
+  Proposition 2.2 (the evaluation homomorphism), §2.6 (quantum minors, their two forms and skew-symmetry),
+  Definition 2.26 and Proposition 2.27 (the quantum comatrix), §4.1, formula (4.1) (the value on a highest-weight
+  vector) (§6.6b).
 
+- R. P. Stanley, *Enumerative Combinatorics*, vol. 2, Cambridge University Press (1999), Chapter 7,
+  Appendix 2 (pp. 440–449): Proposition A2.3, Theorems A2.4–A2.5, (A2.153), (A2.159) and the model
+  S(V ⊕ Λ²V) used in §§3.6 and 4.4–4.8. Its Lean formalization by Axiom Math,
+  https://github.com/AxiomMath/EnumerativeCombinatorics, commit 21382f1 (Apache-2.0), is where the
+  *Source:* lines of those sections point; its definitions are not prescriptive.
 - W. Fulton, J. Harris, *Representation Theory: A First Course*, Springer GTM 129 (1991) - the primary
   reference for tensor operations (§1.1, pp. 4–5), Young images and the
   symmetric/exterior decomposition ((6.1)–(6.2) and Theorem 6.3, pp. 77–78),

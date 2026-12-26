@@ -130,7 +130,7 @@ For any nonarchimedean local field `K` with finite residue field of characterist
 - At `p=2, ω₁` is trivial but `ω₂` has order 3. Thus the niveau-two test remains discriminating in residue characteristic two.
 - For `K=𝔽_q((t))`, tame roots of `t` give the same surjective characters and Frobenius acts by the `q`-power map. The mixed-characteristic cyclotomic formula is not asserted on this domain.
 
-*Needs:* Mathlib continuous linear maps and finite-module lengths; Tau Ceti completed-group-algebra modules; ClassFieldTheory Layers 5 and 7; LocalFieldsRamification Layers 0–3; LocalGaloisGroups Layers 0–3 and 5–7.
+*Needs:* Mathlib continuous linear maps and finite-module lengths; Tau Ceti completed-group-algebra modules; ClassFieldTheory Layers 5 and 7; Tau Ceti `TauCeti.differentExponent`, `TauCeti.unitFiltration`, `TauCeti.normalizedValuation`, `TauCeti.inertiaTameCharacter` and `TauCeti.wildInertiaSubgroup`; LocalGaloisGroups Layers 0–3 and 5–7.
 
 ### 0.4 Local lifting functors and bounded Hodge-type quotients
 

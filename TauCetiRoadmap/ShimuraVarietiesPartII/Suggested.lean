@@ -23,10 +23,11 @@ headline, with the carrier its statement lacks:
   the class functions are the equalizer of that coaction with the inclusion of the second factor.
   It has Hilbert–Nagata finite generation for comodule algebras over linearly reductive Hopf
   algebras (`TauCeti.ComoduleAlgebra.finiteType_coinvariants`) and linear reductivity of reductive
-  groups in characteristic zero (`TauCeti.reductiveCommHopfAlgProperty.linearlyReductive`), but it
-  does not register conjugation as a comodule algebra, so it lacks the conjugacy quotient itself,
-  and it lacks the classification of the quotient's geometric points by semisimple classes, which
-  the comparison of Frobenius classes uses.
+  groups in characteristic zero (`TauCeti.reductiveCommHopfAlgProperty.linearlyReductive`). It has
+  the conjugation comodule algebra (`TauCeti.HopfAlgebra.conjugationComoduleAlgebra`) and the affine
+  conjugation quotient (`TauCeti.HopfAlgebra.conjugationQuotient`), but it lacks the classification
+  of the quotient's geometric points by semisimple classes, which the comparison of Frobenius
+  classes uses.
 * Integral models of abelian type (Kisin–Pappas–Zhou, Theorem 7.2.21; README §3.8): lacks
   Shimura data of abelian type, Bruhat–Tits parahoric group schemes, integral Shimura models and
   local models.

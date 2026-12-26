@@ -10386,7 +10386,14 @@ potential theory and Galois theory are consumed through the contracts in the ind
   and wandering domains, with the escaping, bounded-orbit and bungee sets of an
   entire function (§2.28a); quadratic-like maps with their β-fixed points, their
   renormalizations, primitive, satellite or crossed, and infinitely renormalizable
-  maps (§2.28b). Bisets of arbitrary groups (§5.36a), their tensor products
+  maps (§2.28b). The theory of the Fatou components of a rational map of degree at
+  least 2 over ℂ that is built on these definitions belongs elsewhere: images of
+  components, the local normal forms at periodic points, the classification of
+  periodic components and Baker's lemma on wandering components to
+  FatouComponentsOfRationalMaps, and the absence of wandering components of a
+  rational map, with polynomial-like maps of every degree and their straightening,
+  to QuasiconformalDeformationsOfRationalMaps.
+  Bisets of arbitrary groups (§5.36a), their tensor products
   (§5.36b, Tau Ceti's balanced products with their biset structure) and
   self-similar groups acting on the word tree T(X), with their
   sections, wreath recursions and faithful quotients (§5.36c), belong here too.

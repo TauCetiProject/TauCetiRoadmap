@@ -1,0 +1,37 @@
+<!--tauceti-status:v1 {"roadmap":"KernelSupportVectorMachines","to_sha":"42c232351753f8efa24db70069ad189c0c6b22a0","ts":"2026-12-24T19:58:16Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"the oracle inequality in expectation (2.2, lintegral_surrogateRisk_svm_le)","state":"partial"},{"id":"Layer 3","remaining":"3.2: the hinge-risk infimum over H for a universal kernel, and universal consistency of the machine","state":"partial"},{"id":"Layer 4","state":"untouched"}],"readme_sha":"3f96353bd47c02641209b294a1a1bca095b7bed2acabcd4697ad51da9509bca1","roadmap":"KernelSupportVectorMachines","to_sha":"42c232351753f8efa24db70069ad189c0c6b22a0"}-->
+# Status: KernelSupportVectorMachines
+
+This file documents the status of the KernelSupportVectorMachines roadmap up until `42c2323` (2026-12-24T19:58:16Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 1 is done: the machine, its dual with and without offset, and the Jaakkola–Haussler inequality. Layers 2 and 3 are partial. Continuity and measurability, hinge calibration and Gaussian universality are proved, but the oracle inequality, the approximation theorem and universal consistency are not. Layer 4, the uniform margin bound, has not begun.
+
+### Named results
+
+- **The box-constrained dual** — for `λ > 0` and `C = (2λn)⁻¹` the dual attains its maximum on `[0, C]ⁿ`, maximizers are characterized by complementary slackness, and for each one the machine is its kernel expansion and the least objective value is `2λ` times the dual value ([`isMaxOn_kernelDual_iff`](https://taucetiproject.org/docs/TauCeti/Statistics/Learning/SupportVectorMachine/Basic.html#TauCeti.isMaxOn_kernelDual_iff)). The version with offset, on the box cut by `Σ αᵢyᵢ = 0`, characterizes the optimal pairs `(h, b)` ([`isMinOn_softObjective_iff`](https://taucetiproject.org/docs/TauCeti/Statistics/Learning/SupportVectorMachine/Offset.html#TauCeti.isMinOn_softObjective_iff)), and the optimal offsets form [an intersection of closed half-lines](https://taucetiproject.org/docs/TauCeti/Statistics/Learning/SupportVectorMachine/Offset.html#TauCeti.setOf_isMinOn_softObjective_eq).
+- **The Jaakkola–Haussler inequality** — for any dual maximizer `α` and any fixed weight `C`, the margin at `x_t` of the machine retrained without `t` is at least `y_t Σ_{i≠t} αᵢyᵢK(x_t, xᵢ)` ([`labelSign_mul_sum_le_loo`](https://taucetiproject.org/docs/TauCeti/Statistics/Learning/SupportVectorMachine/LeaveOneOut.html#TauCeti.labelSign_mul_sum_le_loo)). Its corollary bounds the leave-one-out error count by a count read off one dual solution ([`card_filter_loo_nonpos_le`](https://taucetiproject.org/docs/TauCeti/Statistics/Learning/SupportVectorMachine/LeaveOneOut.html#TauCeti.card_filter_loo_nonpos_le)).
+- **Measurability of the machine** — for a continuous kernel on a second-countable space and `λ > 0`, the map `(S, x) ↦ svm H λ S x` is measurable ([`measurable_svm_apply`](https://taucetiproject.org/docs/TauCeti/Statistics/Learning/SupportVectorMachine/Continuity.html#TauCeti.measurable_svm_apply)). The proof goes through [Hölder continuity in the sample points](https://taucetiproject.org/docs/TauCeti/Statistics/Learning/SupportVectorMachine/Continuity.html#TauCeti.mul_sqrt_mul_norm_svm_sub_sq_le).
+- **Hinge calibration** — over measurable scores, the least hinge risk is twice the Bayes risk ([`iInf_surrogateRisk_hingeLoss`](https://taucetiproject.org/docs/TauCeti/Statistics/Learning/Risk/Hinge.html#TauCeti.iInf_surrogateRisk_hingeLoss)). For every measurable score, the excess misclassification risk of its sign is at most its excess hinge risk, with no hypothesis on ties ([`ofReal_classificationError_signClassifier_sub_le`](https://taucetiproject.org/docs/TauCeti/Statistics/Learning/Risk/Hinge.html#TauCeti.ofReal_classificationError_signClassifier_sub_le)). Both hold for any finite law with a regression function.
+- **Gaussian universality** — for every `σ ≠ 0`, the Gaussian kernel is universal on every compact subset of `ℝᵈ` ([`isUniversalKernel_gaussianKernel`](https://taucetiproject.org/docs/TauCeti/Analysis/PositiveDefinite/Kernel/Gaussian.html#TauCeti.isUniversalKernel_gaussianKernel)).
+
+### Notable definitions and infrastructure
+
+- **The machine, its objective and its dual**: [`svm`](https://taucetiproject.org/docs/TauCeti/Statistics/Learning/SupportVectorMachine/Basic.html#TauCeti.svm) minimizes [`svmObjective`](https://taucetiproject.org/docs/TauCeti/Statistics/Learning/SupportVectorMachine/Basic.html#TauCeti.svmObjective), and [`kernelDual`](https://taucetiproject.org/docs/TauCeti/Statistics/Learning/SupportVectorMachine/Basic.html#TauCeti.kernelDual) is its dual. Every later layer is stated for this machine.
+- **The hinge risk and the sign classifier**: [`hingeLoss`](https://taucetiproject.org/docs/TauCeti/Statistics/Learning/Risk/Hinge.html#TauCeti.hingeLoss), [`surrogateRisk`](https://taucetiproject.org/docs/TauCeti/Statistics/Learning/Risk/Surrogate.html#TauCeti.surrogateRisk) and [`signClassifier`](https://taucetiproject.org/docs/TauCeti/Statistics/Learning/Risk/Surrogate.html#TauCeti.signClassifier), in the README's conventions. The oracle inequality and the consistency theorem are stated in these terms.
+- **Approximation by a universal kernel's Hilbert space**: functions in `H` approximate integrable functions in `L¹` ([`IsUniversalKernel.exists_rkhs_integral_norm_sub_le`](https://taucetiproject.org/docs/TauCeti/Analysis/PositiveDefinite/Kernel/Approximation.html#TauCeti.IsUniversalKernel.exists_rkhs_integral_norm_sub_le)), as well as in `Lᵖ` and uniformly on compact sets. This is the analytic input to the 3.2 approximation theorem.
+
+### Roadmap coverage
+
+Layer 1 (1.1–1.3) is done. Layer 2 is partial: 2.1 is done, and the oracle inequality of 2.2 (`lintegral_surrogateRisk_svm_le`) is not in the index. Layer 3 is partial: 3.1 and 3.3 are done, but neither 3.2 theorem is in the index, the hinge-risk infimum over `H` (`iInf_surrogateRisk_eq_of_isUniversalKernel`) nor universal consistency (`tendsto_lintegral_classificationError_svm`). Layer 4 is untouched, and the index has no `marginError_le_uniform`.
+
+## The frontier
+
+- **The oracle inequality** (2.2): the expected hinge risk of the machine is at most `R(h) + λ‖h‖² + r²/(λn)`, and the same bound holds for its misclassification risk. Measurability (2.1) is in place, and so is a uniform stability theorem for regularized kernel methods, [`uniformStability_rkhs_regularized`](https://taucetiproject.org/docs/TauCeti/Statistics/Learning/Stability/Regularized.html#TauCeti.uniformStability_rkhs_regularized). What remains is to apply them to the hinge loss.
+- **Approximation by a universal kernel** (3.2): the infimum of the hinge risk over `H` equals `2R*` on a compact metric space. The `L¹` approximation and hinge calibration are both available.
+- **Universal consistency** (3.2): the expected misclassification risk of the machine tends to the Bayes risk when `λₙ → 0` and `nλₙ → ∞`. It depends on the oracle inequality and on the approximation theorem.
+- **The uniform margin bound** (4.1): a margin bound holding with probability `1 − δ` simultaneously for every margin `ρ ∈ (0, r]`, so that it applies to the empirical margin. Nothing for it has landed.

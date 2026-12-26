@@ -3,6 +3,7 @@ Copyright (c) 2026 Kim Morrison. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib
+import TauCeti.Probability.Finance.SimpleStrategy.Basic
 
 /-!
 # Stochastic calculus: target signatures
@@ -19,8 +20,10 @@ DDS; Novikov and Girsanov; Cameron–Martin equivalence and singularity; strong 
 pathwise uniqueness, and weak existence and uniqueness in law for a bounded drift with unit
 diffusion; and the scalar Feynman–Kac representation.
 
-Not statable at the pins: the general semimartingale Itô and Stratonovich formulas (no
-constructed semimartingale integral or covariation operator); Hilbert–Schmidt vector
+Not statable at the pins: the semimartingale Itô formula on open domains and the
+Stratonovich formulas of §§5.1 and 5.3, and the identification of the Brownian Itô integral with
+the semimartingale integral of §3.4 (the semimartingale integral and covariations are built by the
+roadmap SemimartingaleIntegration and are not at the pins); Hilbert–Schmidt vector
 integration and the finite-dimensional vector SDE, weak-solution, maximal-solution and flow
 statements (no vector integral, maximal-solution or flow carrier); harmonic Hardy boundary representation
 (no Hardy-space or boundary-trace carrier); the general diffusion generator, martingale
@@ -44,10 +47,6 @@ section Headlines
 variable {Ω : Type*} [mΩ : MeasurableSpace Ω]
 
 /-! ## Layer 0: Process spaces, usual filtrations and stopping -/
-
-/-- Equality on one common full-measure set, stronger than equality of versions. -/
-def Indistinguishable (P : Measure Ω) (X Y : ℝ≥0 → Ω → ℝ) : Prop :=
-  ∀ᵐ ω ∂P, ∀ t, X t ω = Y t ω
 
 /-- Brownian relative to a specified filtration, not merely Brownian marginal laws. -/
 def IsFilteredBrownian (F : Filtration ℝ≥0 mΩ)
@@ -75,11 +74,6 @@ theorem exists_wienerMeasure :
 
 /-! ## Layer 3: Stochastic integration and finite variation -/
 
-/-- Native localization convention includes the indicator at initial time. -/
-abbrev IsLocalMartingale (F : Filtration ℝ≥0 mΩ)
-    (P : Measure Ω) (M : ℝ≥0 → Ω → ℝ) : Prop :=
-  Locally (fun Y => Martingale Y F P) F M P
-
 /-- Lebesgue measure on nonnegative time, using the comap normalization. -/
 def nnvolume : Measure ℝ≥0 := Measure.comap ((↑) : ℝ≥0 → ℝ) volume
 
@@ -100,47 +94,28 @@ theorem exists_stronglyPredictable_ae_of_progressive
       ∀ T, Function.uncurry K =ᵐ[(timeMeasure T).prod P] Function.uncurry H := by
   sorry
 
-/-- An elementary predictable integrand: on each interval `(s i, s (i+1)]`, `i < n`, it is
-a bounded `F (s i)`-measurable random height `ξ i`. -/
-structure ElementaryIntegrand (F : Filtration ℝ≥0 mΩ) where
-  /-- The number of steps. -/
-  n : ℕ
-  /-- The nondecreasing grid of step times. -/
-  s : ℕ → ℝ≥0
-  mono : Monotone s
-  /-- The random height on `(s i, s (i+1)]`. -/
-  ξ : ℕ → Ω → ℝ
-  measurable : ∀ i, StronglyMeasurable[F (s i)] (ξ i)
-  bounded : ∀ i, ∃ C : ℝ, ∀ ω, |ξ i ω| ≤ C
-
-namespace ElementaryIntegrand
-
-variable {F : Filtration ℝ≥0 mΩ}
-
-/-- The process `t ↦ Σ_{i<n} ξ i · 1_(s i, s (i+1)](t)`. -/
-def toProcess (K : ElementaryIntegrand F) : ℝ≥0 → Ω → ℝ :=
-  fun t ω => ∑ i ∈ Finset.range K.n, (Set.Ioc (K.s i) (K.s (i + 1))).indicator (fun _ => K.ξ i ω) t
-
-/-- The elementary stochastic integral `t ↦ Σ_{i<n} ξ i (B (t ∧ s (i+1)) − B (t ∧ s i))`. -/
-def integral (K : ElementaryIntegrand F) (B : ℝ≥0 → Ω → ℝ) : ℝ≥0 → Ω → ℝ :=
-  fun t ω => ∑ i ∈ Finset.range K.n, K.ξ i ω * (B (min t (K.s (i + 1))) ω - B (min t (K.s i)) ω)
-
-end ElementaryIntegrand
-
 /-- `I` is an Itô integral of `H` against `B`: its paths are almost surely continuous and, for
-every time `t`, some elementary integrands approximate `H` on `(0, t]` in the sense that
-`∫_(0,t] |Kₙ − H|² ds → 0` in probability, while their elementary integrals at `t` converge
-in probability to `I t`. The integrand is strongly predictable, so its time sections
-and the square errors are measurable. A non-integrable square error has infinite
-lower Lebesgue integral rather than the Bochner junk value zero. -/
+every time `t`, some grid processes approximate `H` on `(0, t]` in the sense that
+`∫_(0,t] |Kₖ − H|² ds → 0` in probability, while their elementary integrals at `t` converge
+in probability to `I t`. A grid process holds the bounded `F (s k i)`-measurable height `ξ k i`
+on `(s k i, s k (i+1)]`, `i < n k`: it is the simple process `SimpleProcess.ofGridSeq` of
+GeneralTheoryOfProcesses §1.12, whose process and elementary integral are Tau Ceti's
+`Finance.simpleHolding` and `Finance.simpleGains`. The integrand is strongly predictable, so
+its time sections and the square errors are measurable. A non-integrable square error has
+infinite lower Lebesgue integral rather than the Bochner junk value zero. -/
 def IsItoIntegral (F : Filtration ℝ≥0 mΩ) (P : Measure Ω)
     (B H I : ℝ≥0 → Ω → ℝ) : Prop :=
   IsStronglyPredictable F H ∧
   (∀ᵐ ω ∂P, Continuous fun t => I t ω) ∧
-    ∀ t, ∃ K : ℕ → ElementaryIntegrand F,
-      (∀ ε : ℝ≥0∞, 0 < ε → Filter.Tendsto (fun n => P {ω | ε ≤
-        ∫⁻ s, ‖(K n).toProcess s ω - H s ω‖ₑ ^ 2 ∂timeMeasure t}) Filter.atTop (nhds 0)) ∧
-      TendstoInMeasure P (fun n => (K n).integral B t) Filter.atTop (I t)
+    ∀ t, ∃ (n : ℕ → ℕ) (s : ℕ → ℕ → ℝ≥0) (ξ : ℕ → ℕ → Ω → ℝ),
+      (∀ k, Monotone (s k)) ∧
+      (∀ k i, StronglyMeasurable[F (s k i)] (ξ k i)) ∧
+      (∀ k i, ∃ C : ℝ, ∀ ω, |ξ k i ω| ≤ C) ∧
+      (∀ ε : ℝ≥0∞, 0 < ε → Filter.Tendsto (fun k => P {ω | ε ≤
+        ∫⁻ u, ‖TauCeti.Finance.simpleHolding (s k) (n k) (ξ k) u ω - H u ω‖ₑ ^ 2
+          ∂timeMeasure t}) Filter.atTop (nhds 0)) ∧
+      TendstoInMeasure P (fun k => TauCeti.Finance.simpleGains (s k) (n k) (ξ k) B t)
+        Filter.atTop (I t)
 
 /-- Predictable processes with finite expected square energy on every finite horizon. -/
 def BrownianIntegrable (F : Filtration ℝ≥0 mΩ)
@@ -168,7 +143,8 @@ strongly progressive Itô integral which is a continuous local martingale. -/
 theorem exists_isItoIntegral (F : Filtration ℝ≥0 mΩ)
     (P : Measure Ω) [IsProbabilityMeasure P] (B H : ℝ≥0 → Ω → ℝ)
     (hB : IsFilteredBrownian F P B) (hH : LocallyBrownianIntegrable F P H) :
-    ∃ I, IsItoIntegral F P B H I ∧ IsStronglyProgressive F I ∧ IsLocalMartingale F P I := by
+    ∃ I, IsItoIntegral F P B H I ∧ IsStronglyProgressive F I ∧
+      Locally (fun Y => Martingale Y F P) F I P := by
   sorry
 
 /-- Uniqueness: against a filtered Brownian motion, two Itô integrals of the same integrand
@@ -186,7 +162,7 @@ theorem itoIntegral_localMartingale (F : Filtration ℝ≥0 mΩ)
     (P : Measure Ω) [IsProbabilityMeasure P] (B H I : ℝ≥0 → Ω → ℝ)
     (hB : IsFilteredBrownian F P B) (hH : LocallyBrownianIntegrable F P H)
     (hI : IsItoIntegral F P B H I) (hProg : IsStronglyProgressive F I) :
-    IsLocalMartingale F P I := by
+    Locally (fun Y => Martingale Y F P) F I P := by
   sorry
 
 /-- Local Itô integral independence of the product-a.e. representative: Itô integrals of
@@ -211,13 +187,14 @@ def IsQuadraticVariation (F : Filtration ℝ≥0 mΩ) (P : Measure Ω)
     (M A : ℝ≥0 → Ω → ℝ) : Prop :=
   IsStronglyProgressive F A ∧
     (∀ᵐ ω ∂P, Continuous (fun t => A t ω) ∧ Monotone (fun t => A t ω) ∧ A 0 ω = 0) ∧
-    IsLocalMartingale F P (fun t ω => (M t ω) ^ 2 - (M 0 ω) ^ 2 - A t ω)
+    Locally (fun Y => Martingale Y F P) F (fun t ω => (M t ω) ^ 2 - (M 0 ω) ^ 2 - A t ω) P
 
 /-- Every almost surely continuous local martingale on a raw filtration has a quadratic
 variation. -/
 theorem exists_isQuadraticVariation (F : Filtration ℝ≥0 mΩ)
     (P : Measure Ω) [IsProbabilityMeasure P] (M : ℝ≥0 → Ω → ℝ)
-    (hM : IsLocalMartingale F P M) (hCont : ∀ᵐ ω ∂P, Continuous (fun t => M t ω)) :
+    (hM : Locally (fun Y => Martingale Y F P) F M P)
+    (hCont : ∀ᵐ ω ∂P, Continuous (fun t => M t ω)) :
     ∃ A, IsQuadraticVariation F P M A := by
   sorry
 
@@ -227,7 +204,8 @@ continuous local martingale of finite variation starting at zero (Revuz–Yor, C
 Theorem 1.8). -/
 theorem isQuadraticVariation_unique (F : Filtration ℝ≥0 mΩ)
     (P : Measure Ω) [IsProbabilityMeasure P] (M A A' : ℝ≥0 → Ω → ℝ)
-    (hM : IsLocalMartingale F P M) (hCont : ∀ᵐ ω ∂P, Continuous (fun t => M t ω))
+    (hM : Locally (fun Y => Martingale Y F P) F M P)
+    (hCont : ∀ᵐ ω ∂P, Continuous (fun t => M t ω))
     (hA : IsQuadraticVariation F P M A) (hA' : IsQuadraticVariation F P M A') :
     Indistinguishable P A A' := by
   sorry
@@ -246,7 +224,7 @@ theorem continuous_bdg (p : ℝ) (hp : 0 < p) :
     ∃ c C : ℝ≥0, 0 < c ∧ c ≤ C ∧
       ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (F : Filtration ℝ≥0 mΩ)
         (P : Measure Ω) [IsProbabilityMeasure P] (M A : ℝ≥0 → Ω → ℝ),
-        IsLocalMartingale F P M →
+        Locally (fun Y => Martingale Y F P) F M P →
         (∀ᵐ ω ∂P, Continuous (fun t => M t ω)) →
         (∀ᵐ ω ∂P, M 0 ω = 0) → IsQuadraticVariation F P M A →
         ∀ (τ : Ω → WithTop ℝ≥0), IsStoppingTime F τ →
@@ -265,7 +243,7 @@ locality does not supply the literal strong-adaptation hypothesis. All time iden
 and path continuity are on common full-measure events. -/
 theorem levy_characterization_adapted (F : Filtration ℝ≥0 mΩ)
     (P : Measure Ω) [IsProbabilityMeasure P] (M : ℝ≥0 → Ω → ℝ)
-    (hAdapt : StronglyAdapted F M) (hLocal : IsLocalMartingale F P M)
+    (hAdapt : StronglyAdapted F M) (hLocal : Locally (fun Y => Martingale Y F P) F M P)
     (hCont : ∀ᵐ ω ∂P, Continuous (fun t => M t ω))
     (hZero : ∀ᵐ ω ∂P, M 0 ω = 0)
     (hQV : IsQuadraticVariation F P M (fun t _ => (t : ℝ))) :
@@ -277,7 +255,7 @@ version via the adapted surrogate and lagged predictable approximation. This con
 does not assert adaptation of the arbitrary original representative. -/
 theorem exists_predictable_brownian_of_localMartingale (F : Filtration ℝ≥0 mΩ)
     (P : Measure Ω) [IsProbabilityMeasure P] (M : ℝ≥0 → Ω → ℝ)
-    (hLocal : IsLocalMartingale F P M)
+    (hLocal : Locally (fun Y => Martingale Y F P) F M P)
     (hCont : ∀ᵐ ω ∂P, Continuous (fun t => M t ω))
     (hZero : ∀ᵐ ω ∂P, M 0 ω = 0)
     (hQV : IsQuadraticVariation F P M (fun t _ => (t : ℝ))) :
@@ -289,7 +267,7 @@ theorem exists_predictable_brownian_of_localMartingale (F : Filtration ℝ≥0 m
 implies the filtration-relative Brownian conclusion. Future independence is proved. -/
 theorem filteredBrownian_of_brownianLaw_localMartingale (F : Filtration ℝ≥0 mΩ)
     (P : Measure Ω) [IsProbabilityMeasure P] (M : ℝ≥0 → Ω → ℝ)
-    (hLaw : IsBrownianReal M P) (hLocal : IsLocalMartingale F P M)
+    (hLaw : IsBrownianReal M P) (hLocal : Locally (fun Y => Martingale Y F P) F M P)
     (hAdapt : StronglyAdapted F M) : IsFilteredBrownian F P M := by
   sorry
 
@@ -500,7 +478,7 @@ theorem exists_brownian_localTime (F : Filtration ℝ≥0 mΩ)
 continuous local martingale is Brownian motion evaluated at its quadratic variation. -/
 theorem dambisDubinsSchwarz (F : Filtration ℝ≥0 mΩ)
     (P : Measure Ω) [IsProbabilityMeasure P] (M A : ℝ≥0 → Ω → ℝ)
-    (hM : IsLocalMartingale F P M)
+    (hM : Locally (fun Y => Martingale Y F P) F M P)
     (hCont : ∀ᵐ ω ∂P, Continuous (fun t => M t ω))
     (hZero : ∀ᵐ ω ∂P, M 0 ω = 0) (hA : IsQuadraticVariation F P M A)
     (hInfinity : ∀ᵐ ω ∂P, Filter.Tendsto (fun t => A t ω) Filter.atTop Filter.atTop) :

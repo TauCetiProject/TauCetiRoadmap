@@ -16,11 +16,17 @@ interval when the barrier rises once. For example, from zero, staying nonnegativ
 `⌊n/2⌋`, then at least `y`, and finishing in `[y,y+1]` has probability of order `n^(−3/2)`
 uniformly for `0 ≤ y ≤ √n` for a nonlattice walk.
 
+For the resulting Markov chain `Y` under either convention and any nonnegative,
+nonincreasing real function `f` on `[0,∞)`, the sum of `f(Yₙ)` over all times is finite
+almost surely exactly when `∫₀^∞ y f(y) dy` is finite. In that case the expected sum
+tends to zero as the start tends to infinity.
+
 This builds on MarkovChainsAndRenewal and the free local limits of LocalLimitTheorems and
 StableLocalLimitTheorems. Applications include the centered ancestral walk in a branching
 random walk. Layer 1 fixes the record measures. Layer 2 builds the conditioned chain
 and proves a convolution identity. Layer 3 derives survival and endpoint limits.
-Layer 4 gives bounds at one barrier and at two successive levels.
+Layer 4 gives bounds at one barrier and at two successive levels, then studies
+occupation sums and escape of the conditioned chain.
 
 ## Conventions
 
@@ -430,6 +436,90 @@ the change of scale.
 
 *Needs:* §1.3, §3.1, §4.1; Mathlib integration.
 
+### 4.5 An integral test for occupation sums
+
+Use the Doob chain of §2.2 under either convention. For any `x ≥ 0` write
+`Gₓ(A) = ∑ₙ Pₓ↑(Yₙ ∈ A)`, including time zero. Prove the bounds
+
+    Gₓ([0,r]) ≤ C(1+r)² (1+min(x,r))/(1+x)     for all r ≥ 0,
+    Gₓ([0,r]) ≥ c r²                            for r sufficiently large given x.
+
+The constants are independent of the start. For the upper bound apply §2.2, bound the
+endpoint weight by `C(1+r)/(1+x)` using §1.3 and use §4.2. The strict killed measures
+are dominated by the closed ones before the change of measure.
+
+For the lower bound, fix `x`. By §3.1 the killed mass is at least `c₁(1+x)/√n` for
+all sufficiently large `n`. The bound on `Kₙ(x,[0,r])` in §4.1 at `r = δ√n` removes
+at most a quarter of this lower bound for small fixed `δ > 0` and large `n`. Above
+`A√n`, use the absolute moment bound of §4.1 divided by `A√n−x` to remove at most
+another quarter for large fixed `A`. These upper bounds again cover strict killing.
+On the remaining interval the Doob weight is at least `c₂ δ√n/(1+x)`. Thus
+`Pₓ↑(Yₙ ≤ A√n)` is bounded below by a common positive constant for all sufficiently
+large `n`. Sum up to `⌊(r/A)²⌋`.
+
+Let `f : ℝ → ℝ` be Borel, nonnegative and nonincreasing on `[0,∞)`. Put
+`I = ∫₀^∞ y f(y) dy` and `S = ∑ₙ f(Yₙ)`, allowing infinity. Prove the following.
+
+1. If `I < ∞`, then `Eₓ↑ S < ∞` for every `x ≥ 0` and `Eₓ↑ S → 0` as `x → ∞`.
+2. For every `x ≥ 0`, almost surely `S = ∞` if and only if `I = ∞`.
+
+See [BM] Lemma 5.2 for the first result with closed survival, and [Ch] Proposition 2.6
+for the second with strict survival from zero. The following argument gives both
+conventions and all starts.
+
+Integrate the visit bounds over the superlevel sets `{y ≥ 0 | f(y) > t}`, for
+`0 < t < f(0)`. These are initial intervals. The integral of their squared lengths is
+`2I` by Tonelli. The upper bound tends to zero for each finite length and is dominated
+by a constant times one plus the squared length. This proves the first assertion by
+dominated convergence.
+
+For `I = ∞`, truncate `f` to `[0,b]` and write `S_b, I_b` for the resulting sum
+and integral. The same argument gives `sup_z E_z↑ S_b ≤ C(f(0)+I_b)` over `z ≥ 0`,
+and `Eₓ↑ S_b ≥ c' I_b − Cₓ f(0)` with `c' > 0` independent of `x`. Indeed, each
+superlevel interval of sufficiently large length `r` contains `[0,r/2]`, and the
+remaining squared lengths are bounded in terms of `x`. Order pairs of times and apply
+the Markov property at the earlier time to obtain
+
+    Eₓ↑[S_b²] ≤ 2 (Eₓ↑ S_b) sup_{z≥0} E_z↑ S_b.
+
+For `Eₓ↑ S_b > 0`, Cauchy–Schwarz gives
+
+    Pₓ↑(S_b ≥ Eₓ↑ S_b / 2) ≥ (Eₓ↑ S_b)² / (4 Eₓ↑[S_b²]).
+
+Since `I_b → ∞`, this is bounded below by a common `p > 0` for all sufficiently
+large `b` given `x`. Thus `Pₓ↑(S ≥ M) ≥ p` at every finite threshold `M`, and
+`Pₓ↑(S = ∞) ≥ p` for every start. Removing a finite prefix preserves divergence,
+so for every prefix event `E`, the Markov property gives
+`Pₓ↑(E ∩ {S = ∞}) ≥ p Pₓ↑(E)`. For the Markov property on the whole future, iterate
+the prefix recursion of §2.2 on cylinders and extend by uniqueness of measures.
+For each positive integer `M`, take `E` to be the event that the sum up to time
+`k` is at most `M`. As `k` increases these events decrease to `{S ≤ M}`, so
+continuity from above gives `0 ≥ p Pₓ↑(S ≤ M)`. Take the union over `M`.
+
+*Needs:* §1.3, §2.2, §3.1, §§4.1–4.2; Tau Ceti Markov path kernel and prefix recursion;
+Mathlib Tonelli, dominated convergence, Cauchy–Schwarz and continuity of measures.
+
+**Checks.** With fair signs from zero, the indicator of zero gives expected sum two for
+closed survival by §4.2 and the weak ascending renewal mass at zero. Strict survival
+gives one, from time zero alone. For either chain, `f(y) = (1+y)⁻²` on the half-line
+gives almost sure divergence. Changing the exponent to `−3` gives `I = 1/2`.
+
+### 4.6 Escape above logarithmic curves
+
+For either Doob chain and any start `x ≥ 0`, prove that almost surely, for every
+`a > 0`, eventually `Yₙ > a log n`. By §§1.3, 2.2 and the cumulative estimate of
+§4.1, for `r ≥ 0` and `n ≥ 1`,
+
+    Pₓ↑(Yₙ ≤ r) ≤ C (1+r)³ / n^(3/2).
+
+Use the closed killed measure for the upper bound under both conventions. Take
+`r = a log n` for positive integer `a`. The bound is eventually at most `n^(−5/4)`.
+Apply Borel–Cantelli and intersect these probability-one events. Taking `a > 2`
+makes `√n exp(−Yₖ/4)` tend to zero uniformly over `n/2 < k ≤ n`, as needed
+for [BM], p. 17, claim b.
+
+*Needs:* §1.3, §2.2, §4.1; Mathlib logarithm growth, summability and Borel–Cantelli.
+
 ## Scope and ownership
 
 This roadmap treats killing, ladder renewal and conditioning for real walks under (F).
@@ -451,14 +541,17 @@ and dominated convergence. Use
 σ-fields, `tendstoInDistribution_inv_sqrt_mul_sum_sub` for i.i.d. square-integrable
 variables, and `iteratedDeriv_charFun_zero` for the characteristic-function expansions
 with finite first or second moment. Real integration includes changes of variables and
-Riemann sums.
+Riemann sums. For §§4.5–4.6 use the integral Cauchy–Schwarz inequality, continuity
+from above of finite measures, logarithms dominated by positive powers, summable
+inverse powers of exponent greater than one and the first Borel–Cantelli lemma.
 
 ### From Tau Ceti
 
 - `TauCeti.Probability.partialSum`, `iIndepFun_eval_infinitePi` and
   `hasLaw_markovChainLaw_partialSums` for independent measurable steps. `markovChainLaw`,
   `markovChainLaw_map_prefix_succ_eq_compProd` and `Measure.eq_markovChainLaw` for the law
-  of the transformed process. At almost surely finite epochs use
+  of the transformed process. In §4.5 use `Kernel.markovChainKernel_apply` for the
+  measurable dependence of the chain law on its start. At almost surely finite epochs use
   `IsStoppingTime.hasLaw_stoppedValue_of_countable_range` and
   `IsStoppingTime.indep_stoppedValue_of_countable_range` on tails independent of the past.
 - The ordinary renewal API of MarkovChainsAndRenewal for a probability law on `ℝ≥0` with
@@ -494,7 +587,9 @@ Use §3.1 for existence of a maximal span for a nondegenerate real lattice law.
   v6, pp. 6–7, (2.7)–(2.15).
 - [AS] Élie Aïdékon and Zhan Shi, [The Seneta–Heyde scaling for the branching random walk](https://arxiv.org/abs/1102.0217v4), v4, §2.2, pp. 7–8.
 - [BM] Pierre Boutaud and Pascal Maillard, [A revisited proof of the Seneta-Heyde norming for branching random walks under optimal assumptions](https://arxiv.org/abs/1902.05330v3),
-  v3, Proposition 2.2, Lemma 2.3 and Appendix A.
+  v3, Proposition 2.2, Lemmas 2.3 and 5.2, pp. 13–17 and Appendix A.
+- [Ch] Xinxin Chen, [A necessary and sufficient condition for the non-trivial limit of the derivative martingale in a branching random walk](https://arxiv.org/abs/1402.5864v1),
+  v1, §2.3, Proposition 2.6, p. 7.
 - [C] Francesco Caravenna, [A local limit theorem for random walks conditioned to stay positive](https://arxiv.org/abs/math/0406182v2),
   v2, Theorems 1 and 2, §§3.1, 4 and Appendix B.
 - [CC] Francesco Caravenna and Loïc Chaumont, [An invariance principle for random walk bridges conditioned to stay positive](https://arxiv.org/abs/1204.6148v2),

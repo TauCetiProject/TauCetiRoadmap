@@ -1,0 +1,12 @@
+# Progress log: ArcwiseConnectedness
+
+An append-only record of what landed on the ArcwiseConnectedness roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"a24b435a033023a401d3348f9feb85e08011e592","prs":["forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#16896"],"roadmap":"ArcwiseConnectedness","to_sha":"9c8134debbbd9deaa4c9e0b0bf056a122a438d8a"}-->
+## ArcwiseConnectedness: 2026-12-18 to 2026-12-19 (`a24b435` to `9c8134d`)
+
+The first piece of the roadmap's ordered foundation has landed: completion by cuts. A complete linear order is now shown to be [the Dedekind completion of each of its order-dense subsets](https://taucetiproject.org/docs/TauCeti/Order/Completion.html#DedekindCut.surjective_factorEmbedding_of_forall_lt). As a consequence, [an order isomorphism between order-dense subsets of two complete linear orders extends uniquely](https://taucetiproject.org/docs/TauCeti/Order/Completion.html#TauCeti.existsUnique_orderIso_extending) to an order isomorphism of the orders themselves (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/16896). Both are proved more generally than the roadmap asks. The completion statement holds for any join-dense and meet-dense part of a complete lattice, where it is packaged as [an order isomorphism from the cuts](https://taucetiproject.org/docs/TauCeti/Order/Completion.html#DedekindCut.factorIso). The extension statement likewise has [a lattice form](https://taucetiproject.org/docs/TauCeti/Order/Completion.html#TauCeti.existsUnique_orderIso_comp_eq_comp).
+
+The same work adds the rest of what this step needs. [A linear order in which every set has a least upper bound is a complete linear order](https://taucetiproject.org/docs/TauCeti/Order/CompleteLattice/OfIsLUB.html#TauCeti.completeLinearOrderOfIsLUB) with the same order. Dedekind completion is now [functorial for order isomorphisms](https://taucetiproject.org/docs/TauCeti/Order/Completion.html#DedekindCut.map), carrying principal cuts to principal cuts. There are also lemmas recovering each element as the supremum and infimum of the dense values below and above it. Cantor's characterisation of the interval, which these results were built to feed, has not landed yet, and nothing yet touches collapsing maps or cutting loops out of paths.

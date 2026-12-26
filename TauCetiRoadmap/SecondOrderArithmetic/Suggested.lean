@@ -1812,9 +1812,9 @@ theorem low_basis_theorem (X : Set ℕ) (T : Set (List Bool)) (hT : IsInfiniteBi
       TuringReducible ((pathSet f).join X).jump.oracle X.jump.oracle := by
   sorry
 
-/-- **Relativized Simultaneous Cone Avoidance Basis Theorem** [DM, Thm. 2.8.23, Cor. 2.8.24]:
-if `∀ n, C n ≰_T X`, every infinite `X`-computable binary tree has a path `f` such that
-`∀ n, C n ≰_T pathSet f ⊕ X`. -/
+/-- **Relativized Simultaneous Cone Avoidance Basis Theorem**
+[S, Thm. VIII.2.24; cf. DM, Thm. 2.8.23]: if `∀ n, C n ≰_T X`, every infinite `X`-computable
+binary tree has a path `f` such that `∀ n, C n ≰_T pathSet f ⊕ X`. -/
 theorem cone_avoidance_basis_theorem (X : Set ℕ) (C : ℕ → Set ℕ)
     (hCX : ∀ n : ℕ, ¬ TuringReducible (C n).oracle X.oracle) (T : Set (List Bool))
     (hT : IsInfiniteBinaryTree T) (hTc : TuringReducible (encodeTree T).oracle X.oracle) :

@@ -1,0 +1,12 @@
+# Progress log: NormalAndPoissonApproximationForDependentSums
+
+An append-only record of what landed on the NormalAndPoissonApproximationForDependentSums roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"2ee45a3dbd52c073d1b5dbe541f5080545de9672","prs":["forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#17500"],"roadmap":"NormalAndPoissonApproximationForDependentSums","to_sha":"08f33bc6416fc0dd0d21d5d737bf199d45341239"}-->
+## NormalAndPoissonApproximationForDependentSums: 2026-12-19 to 2026-12-21 (`2ee45a3` to `08f33bc`)
+
+The first headline theorem of the roadmap is in: [normal approximation with a dependency graph](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/Stein/DependencyGraph.html#TauCeti.Probability.wassersteinEDist_le_of_isDependencyGraph) (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/17500). For centred summands with finite fourth moments, a dependency graph whose neighbourhoods have at most `D` elements, and `Var(∑ Xᵢ) = s² > 0`, it bounds the Wasserstein distance from the normalised sum to the standard normal law in terms of `D`, `s`, the third absolute moments and the fourth moments. This is Ross's Theorem 3.5 with the constant `4` in place of `√26`. The proof feeds the existing dependency-neighbourhood bound with the two counting estimates of the route. [One](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/Stein/DependencyGraph.html#TauCeti.Probability.sum_integral_abs_mul_sum_sq_le) bounds `∑ᵢ E[|Xᵢ| (∑_{j ∈ Nᵢ} Xⱼ)²]` by `D² ∑ E|Xᵢ|³`. [The other](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/Stein/DependencyGraph.html#TauCeti.Probability.IsDependencyGraph.variance_sum_mul_sum_le) bounds the variance of `T = ∑ᵢ Xᵢ ∑_{j ∈ Nᵢ} Xⱼ` by `4 D³ ∑ E Xᵢ⁴`.
+
+The supporting work is elementary. It includes double-counting identities over symmetric neighbourhoods, a Cauchy–Schwarz bound by third powers, and a variance bound for sums [with few correlated pairs](https://taucetiproject.org/docs/TauCeti/Probability/Moments/Covariance/Sum.html#TauCeti.variance_sum_le_sum_card_mul_variance). With the definition of a dependency graph and the variable model already in the tree, Layer 1 is complete. Nothing has yet landed for the coupling bounds, the `G(n, p)` applications or the Poisson side.

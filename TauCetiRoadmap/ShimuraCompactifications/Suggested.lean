@@ -31,6 +31,10 @@ absent at the pins:
   comparison and ordinary boundary need Hilbert moduli, cusp charts and weight sheaves. Its formal
   gluing theorem needs formal algebraic spaces. The general scheme theorem below does not construct
   the boundary morphism.
+* Layer 9's generic 1-motive of degeneration data (9.1) and analytic form of Mumford's construction
+  (9.2) need polarized degeneration data, Mumford's construction and the 1-motives of
+  AbelianSchemesAndArithmeticModuli Layer A7. The supplied mixed Hodge structures do not provide
+  them.
 -/
 
 namespace TauCetiRoadmap.ShimuraCompactifications

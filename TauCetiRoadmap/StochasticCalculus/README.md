@@ -8,8 +8,11 @@ motion and the stochastic integral, proves Itô's formula and the change-of-meas
 ends with stochastic differential equations (SDEs) and their link with parabolic equations.
 
 Time is [0,∞), and every statement names its probability measure and filtration; the usual
-conditions are assumed only where a statement says so. The scalar integral is developed for real
-càdlàg locally square-integrable martingales, the main Itô and SDE theory for continuous ones.
+conditions are assumed only where a statement says so. The general theory of processes and the
+stochastic integral against semimartingales, on a general time set and with Hilbert-space
+values, are the roadmaps GeneralTheoryOfProcesses and SemimartingaleIntegration. This roadmap
+uses their case of time [0,∞), and builds what is specific to Brownian motion, to continuous local
+martingales and to diffusions. Its main Itô and SDE theory is for continuous local martingales.
 Vector martingales, Brownian noise and SDE states take values in finite-dimensional real
 inner-product spaces. A Brownian motion relative to a filtration is adapted, with increments
 independent of the past. Mathlib's Brownian predicate records only the laws and path continuity.
@@ -20,7 +23,8 @@ against a Brownian motion B relative to a filtration is a limit in probability o
 integrals. If H is predictable and `∫_0^T H²ds` is finite almost surely for every T, the Itô
 integral `∫H dB` exists, has almost surely continuous paths and is a local martingale. It is
 unique up to indistinguishability: equality at all times outside one null set. If `E∫_0^T H²ds`
-is finite for every T, it is a martingale and `E[(∫_0^t H dB)²]=E∫_0^t H²ds`.
+is finite for every T, it is a martingale and `E[(∫_0^t H dB)²]=E∫_0^t H²ds`. Brownian motion is
+a semimartingale, and this integral is its semimartingale integral.
 
 For C² functions f, Itô's formula `f(B_t)=f(0)+∫_0^t f′(B)dB+½∫_0^t f″(B)ds` holds almost surely
 for all t at once; for f(x)=x² it gives `B_t²=2∫_0^t B dB+t`. Its general form treats functions,
@@ -48,6 +52,12 @@ and unit diffusion, weak solutions exist and are unique in law. The Feynman–Ka
 bounded C² u with bounded ∂ₓu solving `∂_t u+b∂_x u+½σ²∂_xx u+qu=0` on [0,T]×ℝ.
 
 Mathlib supplies the language of filtrations, localization and Brownian laws.
+[GeneralTheoryOfProcesses](../GeneralTheoryOfProcesses/README.md) supplies predictable times,
+the section theorems, local martingales, the Doob–Meyer decomposition, processes of finite
+variation and compensators, and
+[SemimartingaleIntegration](../SemimartingaleIntegration/README.md) the integral against
+semimartingales, the brackets and Itô's formula with jumps; their case of time [0,∞) is the
+general part of Layers 0 and 2–5.
 [StandardDistributions](../StandardDistributions/README.md) supplies Poisson moments for the
 Poisson counting process, the roadmap's example with jumps, and the normalizers of its
 Bessel-process examples. The [PDE](../PDE/README.md) roadmap supplies the deterministic
@@ -58,8 +68,8 @@ SDE with progressive coefficients and Gaussian exponential expectations.
 The eleven layers, described in the guide that follows, take these topics in order. Layer 6 also
 studies Brownian paths, including the strong Markov property, the law of the iterated logarithm
 and local time. Suggested.lean states the headline theorems in Lean, with proofs left open; the
-general semimartingale Itô formula and vector SDEs cannot be stated there and are specified in
-the layers.
+semimartingale Itô formula on open domains, the identification of §3.4 and vector SDEs cannot be
+stated there and are specified in the layers.
 
 ## How to read the build
 
@@ -69,34 +79,57 @@ Layer 4 its brackets and maximal estimates, and Layer 5 the change-of-variables 
 Layer 6 develops Brownian path and potential theory; Layers 7 and 8 develop clocks and
 changes of law. Layers 9 and 10 build SDEs and identify their diffusion generators and
 PDE representations. The direct Brownian integral uses Layers 0–1 and elementary conditional
-orthogonality, independently of Layer 2.5's Doob–Meyer theorem. Labels S0–S10 in internal
-references denote these same layers.
+orthogonality, independently of the Doob–Meyer theorem.
+
+The general theory in Layers 0 and 2–5 is the case of time `ℝ≥0` of two roadmaps that work on a
+general time set. GeneralTheoryOfProcesses owns predictable times and announcing sequences, the
+section theorems, simple processes and their elementary integral, martingales and local
+martingales, classes D and DL, the Doob–Meyer decomposition, processes of finite variation with
+their Stieltjes integrals, and compensators. SemimartingaleIntegration owns martingale transforms,
+square-integrable martingales and `⟨M⟩`, semimartingales, the integral on `L(X)`, the brackets
+`[X]` and Itô's formula with jumps. A
+section of this roadmap whose subject they cover names the section that states the general
+theorem, states the case `ℝ≥0` where this roadmap needs a specific form (with the Lebesgue time
+measure, the Brownian filtration or continuous paths), and keeps the targets about Brownian
+motion, the Poisson process and continuous local martingales. Labels S0–S10 in internal
+references denote the layers of this roadmap.
 
 ## Conventions
 
 - Define the progressive σ-algebra on `[0,T]×Ω` as the restriction of the σ-algebra of sets `A` such that for every `t≤T`, `A∩([0,t]×Ω)` belongs to `B([0,t])⊗F_t`; use the analogous half-line definition. Prove the equivalence between measurability of the evaluation map for this σ-algebra and native `IsProgressive`, whose definition tests every `Set.Iic t × Ω` with the product sigma algebra. S0.2 owns this conversion for `ℝ≥0` time.
-- Time is `ℝ≥0`, with Lebesgue time measure `nnvolume = Measure.comap ((↑) : ℝ≥0 → ℝ) volume`, defined here. Define `timeMeasure T := nnvolume.restrict (Set.Ioc 0 T)` locally; SC owns its finite-horizon restriction and trim lemmas, and claims no provider restriction API. Stopping times take values in `WithTop ℝ≥0`. Finite horizons are closed intervals and infinite time is a distinct value. Every stopped-value theorem at infinity either restricts to `{τ<∞}`, supplies a terminal limit, or uses an explicitly declared cemetery state. Mathlib's `stoppedValue` uses `untopA`, whose fallback is not a terminal martingale limit.
+- Time is `ℝ≥0`, with Lebesgue time measure `nnvolume = Measure.comap ((↑) : ℝ≥0 → ℝ) volume`, defined here. Define `timeMeasure T := nnvolume.restrict (Set.Ioc 0 T)` locally; SC owns its finite-horizon restriction and trim lemmas, and claims no provider restriction API. Stopping times take values in `WithTop ℝ≥0`. Finite horizons are closed intervals and infinite time is a distinct value. Every stopped-value theorem at infinity either restricts to `{τ<∞}`, supplies a terminal limit, or uses an explicitly declared cemetery state. Mathlib's `stoppedValue` uses `untopA`, whose fallback is not a terminal martingale limit. `ℝ≥0` is an index of the conventions of GeneralTheoryOfProcesses, and the statements of GeneralTheoryOfProcesses and SemimartingaleIntegration are used here at this index.
 - In S9.1, `IsStrongSolution` means a strongly adapted continuous real process with the initial condition, pathwise time-integrability of the drift, square-integrability of the diffusion on each finite horizon, and the stated integral equation outside one null set simultaneously for all times. The representative and indistinguishability conventions below apply.
 - A stochastic basis uses a measure `P` with `[IsProbabilityMeasure P]` and a Mathlib
   `Filtration ℝ≥0 mΩ`. Adaptation, strong progressive measurability and predictability are
   `StronglyAdapted`, `IsStronglyProgressive` and `IsStronglyPredictable`. Usual conditions
   mean right continuity and inclusion at time 0 of every ambient P-null set, after completing
-  the ambient probability space where necessary. State the measure and augmentation explicitly.
+  the ambient probability space where necessary; in Lean they are Mathlib's
+  `[F.IsRightContinuous] [F.IsComplete P]`, as in GeneralTheoryOfProcesses and
+  SemimartingaleIntegration. State the measure and augmentation explicitly.
   A raw natural filtration is not complete merely because the process has continuous paths.
   The native measurable predicates `MeasureTheory.Adapted` and `IsProgressive` are also
   used for Polish-valued modification statements. Consume `stronglyAdapted_iff_adapted`,
   `IsProgressive.isStronglyProgressive` and `IsStronglyProgressive.isProgressive` under their
   Borel, metrizability and countability hypotheses; these are vocabulary adapters, not new notions.
-- Scalar martingale integration is developed for real càdlàg locally square-integrable
-  martingales. Its continuous subclass supplies the principal Itô/SDE theory. Finite-dimensional
-  real inner-product spaces are the generality of vector martingales, Brownian noise and SDE
-  state spaces; transport coordinate formulas along linear isometries. Do not silently
-  substitute operator norm for Hilbert–Schmidt norm in the diffusion isometry.
+- The stochastic integral against a semimartingale is `semimartIntegral` of
+  SemimartingaleIntegration §5.3, and a semimartingale is `IsSemimartingale` of
+  SemimartingaleIntegration §3.1; here they are used at time `ℝ≥0`, with real or
+  finite-dimensional integrators. Continuous local martingales supply the principal Itô/SDE
+  theory. Finite-dimensional real inner-product spaces are the generality of vector
+  martingales, Brownian noise and SDE state spaces; transport coordinate formulas along linear
+  isometries. Do not silently substitute operator norm for Hilbert–Schmidt norm in the
+  diffusion isometry.
 - Use Mathlib's `ProbabilityTheory.IsLocalizingSequence`, `Locally` and `IsStable`.
   `Locally p ℱ X P` stops `1_{0<τ_n}X`; expose this convention and its equivalence with
   the centered convention for `X−X₀`. Initial F₀-measurable values need not be integrable
   for the centered/local theory. Actual martingale conclusions carry the needed initial
   integrability. Do not replace the existing localization framework with a private sequence.
+  A local martingale is GeneralTheoryOfProcesses §2.6's `IsLocalMartingale X F P`: locally a
+  martingale with càdlàg paths. Statements on a raw filtration about processes whose paths are
+  only almost surely continuous use the native `Locally (fun Y => Martingale Y F P) F X P`, as
+  GeneralTheoryOfProcesses §2.6 does in its targets on raw filtrations; for processes with
+  càdlàg paths the two agree. Class D and class DL are Tau Ceti's `TauCeti.IsClassD` and
+  `TauCeti.IsClassDL`.
 - Versions agree a.s. at each fixed time; indistinguishable processes agree at every time
   outside one null set. Integrals, maximal solutions and stochastic identities are unique up
   to indistinguishability. Quotients and representative selection must preserve this distinction.
@@ -108,13 +141,17 @@ references denote these same layers.
   predictable indistinguishable version for stopped evaluations and other literal progressive
   measurability assertions. Transfer identities to the original version a.s.; do not infer
   literal raw-filtration measurability of its stopped values from a.s. path continuity.
-- Quadratic variation `[M]` is optional pathwise variation; predictable bracket `⟨M⟩`
-  is the compensator of the square. They agree for continuous local martingales, and differ
+- Quadratic variation `[M]` is optional pathwise variation, SemimartingaleIntegration §8.2's
+  `semimartQuadVariation`; predictable bracket `⟨M⟩` is the compensator of the square,
+  SemimartingaleIntegration §2.2's `predQuadVariation`. They agree for continuous local
+  martingales, and differ
   for jump martingales. Brownian `[B]_t=t`; independent vector components have
   `[Bᵢ,Bⱼ]_t=δᵢⱼt`. Stochastic exponentials start at 1 and use centered integrators.
-- Deterministic and finite-variation integrals use ordinary measure/Bochner/Stieltjes APIs.
-  Brownian/Itô integrals are constructed separately and then identified with valid pathwise
-  integrals when the hypotheses allow it. C² noise regularity and C¹ finite-variation/time
+- Deterministic and finite-variation integrals use ordinary measure/Bochner/Stieltjes APIs and
+  the pathwise Stieltjes integral of GeneralTheoryOfProcesses §4.1. Elementary integrands are
+  the simple processes of GeneralTheoryOfProcesses §1.12. Brownian/Itô integrals are
+  constructed separately and then identified with valid pathwise integrals when the hypotheses
+  allow it, and with the semimartingale integral (§3.4). C² noise regularity and C¹ finite-variation/time
   regularity are the final Itô target; a C³ bounded-derivative proof is a lemma on its route.
 - Where a target cites "the source" with a page, lemma or theorem number and no other name,
   the source is the MATH5695 outline notes listed in References.
@@ -210,15 +247,22 @@ representation independent: on the finite/cofinite algebra of ℕ, assign mass 0
 sets and mass 1 to cofinite sets. The constant 1 has representations `1_Ω` and `Σ_n 1_{n}`,
 whose coefficient-mass sums are 1 and 0. This pins the limit of the source's extension claim.
 
-For each T≥0 and right-continuous real BV g on [0,T], extend g constantly outside
-that interval and use native `BoundedVariationOn.vectorMeasure` from
-`Mathlib.MeasureTheory.VectorMeasure.BoundedVariation`. Prove the extension has globally
-bounded variation and give the finite-horizon restriction/subtype transport, independently of
-extension choices. This supplies the finite signed Stieltjes measure ν_g with
-ν_g((a,b])=g(b)−g(a) and ν_g({0})=0. Consume native `vectorMeasure_Ioc`,
-`vectorMeasure_singleton` and `variation_vectorMeasure_Ioc` with their right-/left-limit
-formulas, proving the right-continuity and endpoint dictionary. Prove uniqueness,
-restriction compatibility and |ν_g|((a,b])=V_g(b)−V_g(a), where V_g(t)=`Var_[0,t](g)`.
+The Stieltjes measure and integral of a path of locally bounded variation are the case
+`ι = ℝ≥0` of GeneralTheoryOfProcesses §0.3 and §4.1. For a right-continuous real g of locally
+bounded variation on `ℝ≥0` and T≥0, the Stieltjes measure ν_g of g stopped at T
+(`stieltjesMeasureIic g T`) gives ν_g((a,b])=g(b∧T)−g(a∧T), gives no mass to {0}, and has
+|ν_g|((a,b])=V_g(b∧T)−V_g(a∧T), where V_g(t)=`Var_[0,t](g)` (GeneralTheoryOfProcesses §4.1,
+targets 2–3). For f∈L¹(|ν_g|), ∫_(0,t] f dg is its vector-measure integral, linear, unchanged
+by |ν_g|-a.e. modification, with |∫f dg|≤∫|f|d|ν_g| (GeneralTheoryOfProcesses §4.1, targets 6
+and 8). For continuous g, |ν_g| has no atoms and t↦∫_(0,t] f dg is continuous on the full
+horizon, by the jump formula of target 2 and the paths of the integral (target 10). A real BV
+g on [0,T] enters through the path equal to g on [0,T] and to g(T) afterwards. On [0,T] its
+measure is Tau Ceti's finite-horizon `BoundedVariationOn.vectorMeasureIcc`, restated without
+`DenselyOrdered` by GeneralTheoryOfProcesses §0.3 (target 7); on the densely ordered `ℝ≥0` it
+is also native `BoundedVariationOn.vectorMeasure` of the constant extension, and native
+`vectorMeasure_Ioc`, `vectorMeasure_singleton` and `variation_vectorMeasure_Ioc` with their
+right-/left-limit formulas give the right-continuity and endpoint dictionary. Prove uniqueness
+of ν_g from its interval masses and compatibility with restriction to smaller horizons.
 For every real f on a compact interval, construct nested finite partitions π_n
 with mesh at most 1/n whose variation sums tend to the full extended variation.
 If the variation V is finite, choose a partition with sum at least V−1/n;
@@ -235,20 +279,20 @@ interval; prove the continuous local-BV iff difference-of-two-continuous-increas
 theorem with this two-sided convention. A measurable atom has positive measure and every
 measurable subset has zero or full measure; set-theoretic properness alone does not define an atom.
 
-Use native `VectorMeasure.integral` and its set-integral API with scalar multiplication
-to interpret ∫_(0,t] f dg for f∈L¹(|ν_g|); identify it with the difference of the two
-Jordan-part Bochner integrals. Consume native linearity, restriction, AE congruence and
-norm bounds, specializing to |∫f dg|≤∫|f|d|ν_g|. For continuous g prove
-atomlessness of |ν_g| and continuity of t↦∫_(0,t] f dg for f∈L¹(|ν_g|) on the full
-horizon. For continuous f, prove convergence for every sequence of tagged finite partitions
+Identify ∫_(0,t] f dg with the difference of the two Jordan-part Bochner integrals. For
+continuous f, prove convergence for every sequence of tagged finite partitions
 of [0,t] with mesh→0, using the modulus of continuity times `Var_[0,t](g)`. Obtain the
 continuous-BV integration-by-parts identity with both endpoint terms from native
 `BoundedVariationOn.setIntegral_Ioc_leftLim_vectorMeasure_eq_sub` in
-`Mathlib.MeasureTheory.VectorMeasure.IntegrationByParts`, after the constant-extension
-and continuous-limit identifications. Give a valid
+`Mathlib.MeasureTheory.VectorMeasure.IntegrationByParts`, after the stopped-path and
+continuous-limit identifications. Give a valid
 expanding-value truncation approximation for all L¹ integrands; fixed value windows
 [−R,R] do not suffice; on the horizon [0,1], the window R=1 misses g(s)=s, f≡2. S3 consumes these deterministic
 constructions pathwise.
+
+*Needs:* GeneralTheoryOfProcesses §0.3, §4.1; Mathlib set algebras, `Measure`, `SimpleFunc`,
+`lintegral`, Bochner integration, `Lp`, `BoundedVariationOn.vectorMeasure`,
+`VectorMeasure.integral`; Tau Ceti `TauCeti.MeasureTheory.VectorMeasure.FiniteHorizon`.
 
 ### 0.1 path laws and random-variable spaces
 
@@ -312,25 +356,15 @@ Continuous paths on finite horizons use `ContinuousMap` and the uniform
 
 Construct the progressive sigma algebra and its
    evaluation-map equivalence with native `IsProgressive` under the conventions above.
-   Define `Indistinguishable P X Y` by equality for every time on one common P-full
-   event. Prove its equivalence-relation and process-map laws.
-
-**Checks.**
-
-- With U uniform on [0,1], `X_t=0` and `Y_t=1_{t=U}`: at each fixed t, `P(X_t≠Y_t)=P(U=t)=0`,
-  so Y is a version of X, but `{ω : ∀t, X_t(ω)=Y_t(ω)}` is empty; the quantifier order
-  "for every t, almost surely" would wrongly accept this pair.
-- Two processes with almost surely continuous paths that agree almost surely at every
-  rational time are indistinguishable: on the common full event where both paths are
-  continuous and agree on ℚ≥0 they agree everywhere.
-- Changing `X` on one null set of ω gives an indistinguishable process that is not
-  pointwise equal, so the definition is strictly weaker than equality of functions; and
-  `X=B`, `Y=−B` fail already as versions since `P(B_1=0)=0`.
+   Indistinguishability is Mathlib's `ProbabilityTheory.Indistinguishable P X Y`, equality for
+   every time on one common P-full event, the notion of GeneralTheoryOfProcesses. Prove its
+   equivalence-relation and process-map laws.
    `exists_stronglyPredictable_ae_of_progressive` is the predictable-representative
    theorem below for real progressive inputs. Versions/indistinguishability, equivalence relations,
    representative replacement and maps of processes; continuous/right-continuous versions
    agreeing at a countable dense set are indistinguishable. Everywhere-continuous adapted and
-   adapted left-continuous processes are predictable. Give a corrected explicit approximation for the source's measurability argument:
+   adapted left-continuous processes are predictable: the case `ι = ℝ≥0` of
+   GeneralTheoryOfProcesses §1.2, which restates Tau Ceti's left-continuous predictability. Give a corrected explicit approximation for the source's measurability argument:
    for integer n≥1 use grid endpoints `j/n²`, `0≤j≤n³`, on [0,n], set
    `Y_n(0)=X_0`, and for `0≤j<n³` use coefficient `X_(j/n²)` on `(j/n²,(j+1)/n²]`,
    with zero after n. Prove each random coefficient gives a predictable
@@ -372,153 +406,50 @@ Construct the progressive sigma algebra and its
    zero where it fails. Prove representative independence and consistency of the resulting
    product-a.e. class. Preserve the distinction from fixed-time modifications and
    indistinguishability; this is the Brownian dt×P adapter, not a claim for arbitrary µ_M.
-   Prove joint and stopped measurability using existing predicates. Define the
-   optional sigma algebra from adapted càdlàg processes. On arbitrary filtrations prove
-   predictable ⊆ optional ⊆ progressive. Before any section argument, define an optional
-   stopping time by its sublevel events and define a pointwise predictable/announceable time
-   to be an F-stopping time τ with everywhere-finite F-stopping times τ_n increasing
-   pointwise to τ and τ_n<τ on {τ>0}; the sequence also tends to ∞ on {τ=∞}.
-   Handle τ=0 by its F₀ event. Prove elementary announceability operations directly from
-   this definition: positive deterministic delays; restriction of a pointwise predictable time
-   to an F₀ event; finite minima and maxima, including minima with deterministic times,
-   with strict announcing approximants; and countable suprema. For the latter take the
-   maximum of the first n times’ nth finite announcing approximants and prove that this
-   diagonal sequence announces their supremum, including zero and infinity. Also prove
-   restriction of predictable σ to `{σ≤τ}` for optional τ (the restricted time equals σ on
-   that event and ∞ otherwise). Show from the announcing sequence that [τ,∞) is predictable.
-   Prove the predictable sigma algebra is generated by rays of these pointwise announceable times,
-   using the elementary predictable-rectangle generators. On an arbitrary basis, prove directly
-   that the optional sigma algebra generated by adapted càdlàg processes equals the sigma algebra
-   generated by stopping-time rays `[τ,∞)`. One inclusion is immediate because each ray
-   indicator is adapted and càdlàg. For the reverse inclusion, first prove the stopped-evaluation
-   lemma that `X_τ` restricted to `{τ<∞}` is `F_τ`-measurable for adapted càdlàg real `X`;
-   define any totalized value at infinity using the convention above. For each deterministic t,
-   approximate `τ∧t` from above by finite-valued stopping times bounded by t, use adaptedness
-   to show each sampled value is `F_t`-measurable, and pass to the limit by right continuity;
-   then apply the defining criterion for `F_τ`. Given ε>0, let τ₀=0 and recursively define τₙ₊₁ as the first time t>τₙ at
-   which `|X_t−X_{τₙ}|≥ε` or `|X_{t−}−X_{τₙ}|≥ε`, with infimum ∞ if there is no such time.
-   This is equivalently the first time the adapted càdlàg process `Dⁿ_t=X_t−X_{t∧τₙ}`
-   reaches ε in value or left limit; both Dⁿ_(τₙ) and Dⁿ_(τₙ−) are zero. Right continuity
-   at τₙ gives τₙ₊₁>τₙ on `{τₙ<∞}`. To prove this is a stopping time without a debut
-   theorem, apply the countable-dense test to Dⁿ: its first time with `|Dⁿ_t|≥ε` or
-   `|Dⁿ_{t−}|≥ε` is the infimum of a pathwise set with an attained infimum. For a càdlàg
-   path, as r↓s the values and left limits at r tend to the value at s, so threshold attainment
-   follows at the infimum. Its sublevel event is the threshold condition for the supremum of
-   the values and left limits on a fixed countable dense subset of `[0,t]` together with
-   endpoint t; right continuity and existence of left limits identify this countable supremum
-   with the full path supremum. These evaluations are `F_t`-measurable. Càdlàg paths have only finitely many ε-exits on compact intervals: otherwise strict increase gives
-   τₙ↑s<∞, and both the exit values and their left limits converge to X_(s−), as do the
-   preceding sampled values. The threshold difference then tends to zero, contradicting ε>0.
-   Hence τₙ→∞. If τₙ≤τₙ₊₁, then `F_{τₙ}⊆F_{τₙ₊₁}`: for A∈F_(τₙ),
-   `A∩{τₙ₊₁≤t}=(A∩{τₙ≤t})∩{τₙ₊₁≤t}` belongs to F_t. Thus the step process `Y^ε=Σₙ X_{τₙ}1_{[τₙ,τₙ₊₁)}` is measurable for the ray sigma
-   algebra: for `A∈F_τ`, the time equal to τ on A and ∞ off A is a stopping time, so
-   `1_A1_{[τ,∞)}` is ray-measurable; use this for Borel level sets of `X_τ`. The exit definition
-   gives `|X_t−Y^ε_t|<ε` on every half-open interval, including the right-hand value at each
-   exit by starting the next interval there. Taking ε↓0 proves X is ray-measurable. Apply this
-   to real coordinates for finite-dimensional processes. This equivalence is proved before any
-   capacity, section or debut argument and assumes neither completeness nor right-continuity;
-   it does not import a theorem whose statement assumes the usual conditions. On any filtered probability space,
-   construct the section engine used by S0.5 and the later optional-section
-   result; these are actual
-   constructions, not a citation to S0.4's debut result. These two section results need no
-   completeness or right-continuity assumption; reserve those conditions for the a.s.-announcing
-   converse and the completed-space projection debut. First define the Souslin operation on schemes with values
-   in a class E of subsets of an arbitrary carrier. Prove closure of S(E) under countable
-   unions and intersections, flattening S(S(E))=S(E), and σ(E)⊆S(E) when E-complements and
-   the empty/full sets lie in S(E). For the product measurable space `[0,∞)×Ω`, take E₀ to be
-   finite unions of measurable rectangles `[a,b]×C` with bounded closed time intervals. Prove
-   E₀ is closed under finite unions/intersections and its complements lie in S(E₀), so every
-   product-measurable set is Souslin over E₀. For a filtration, separately take E* on the same time-first carrier to be finite
-   unions of stochastic intervals `[[σ,τ]]={(t,ω):σ(ω)≤t≤τ(ω)}` with pointwise
-   announceable σ and finite optional τ.
-   Prove the same finite-lattice and complement properties, compactness of every time fiber,
-   and σ(E*) equal to the predictable sigma algebra generated by the rays established above.
-   In particular, prove restriction/debut operations for these intervals from the basic
-   announcer sequence, before applying the capacity argument. Do not identify E₀ with E*:
-   the first produces measurable, not adapted, selections; the second is the
-   filtration-aware paving needed for predictable sections.
+   Prove joint and stopped measurability using existing predicates.
 
-   Prove the capacity approximation used by both pavings rather than relying on a private
-   native lemma. For a probability P on Ω, define its outer extension
-   P*(A)=inf{P(E): A⊆E, E measurable}; prove monotonicity and countable subadditivity.
-   For A_n↑, choose measurable envelopes H_n⊇A_n with P(H_n)=P*(A_n) and set
-   B_n=⋂_(m≥n)H_m. Prove B_n↑, A_n⊆B_n and P(B_n)=P*(A_n); continuity of P on
-   B_n then proves P*(⋃A_n)=lim P*(A_n). For A⊆[0,∞)×Ω, let `πΩ=Prod.snd` and put I(A)=P*(πΩ A); projection
-   commutes with increasing unions, so I has the continuity required by the Souslin
-   approximation theorem. Also prove the measurable-envelope subtraction lemma: for measurable
-   A⊆E, `P*(E\A)≤P*(E)−P(A)`. Choose a measurable envelope H⊇E with
-   P(H)=P*(E); then `P*(E\A)≤P(H\A)=P*(E)−P(A)`. Prove that for a finite-union/intersection paving E and any
-   monotone increasing-continuous I, I(A)>λ for A∈S(E) yields decreasing E_k∈E with
-   I(E_k)>λ and ⋂E_k⊆A. The proof prunes a Souslin scheme by finite initial-segment bounds;
-   retain the strict >λ bound at every stage, and do not infer I(⋂E_k)≥λ from this abstract
-   theorem alone. For E₀ and E*, prove each paving member has measurable projection.
-   Compact time fibers give the additional identity πΩ(⋂E_k)=⋂πΩ(E_k). This makes the
-   projected intersection measurable and gives its P-mass
-   as the decreasing limit, which is the extra step needed to extract a section with probability
-   arbitrarily close to P*(πΩ A).
+The optional and predictable σ-algebras, predictable times and the section theorems are the
+case `ι = ℝ≥0` of GeneralTheoryOfProcesses Layer 1. The optional σ-algebra is Tau Ceti's
+`Filtration.optional`, generated by the adapted càdlàg processes; on an arbitrary filtration it
+is generated by the intervals `[τ,∞)` of stopping times, it lies between the predictable and the
+progressive σ-algebras, and the values of optional processes at stopping times are
+`F_τ`-measurable on `{τ<∞}` (GeneralTheoryOfProcesses §1.4). A predictable time is a random time
+τ whose interval `[τ,∞)` is predictable (`IsPredictableTime`, GeneralTheoryOfProcesses §1.3).
+Announcing sequences are those of GeneralTheoryOfProcesses §1.5 (`IsAnnouncingSequence`,
+`HasAnnouncingSequence`): on `ℝ≥0`, τ has an announcing sequence iff some stopping times τ_n
+increase to τ pointwise with τ_n<τ on {τ>0}. A stopping time with an announcing sequence is
+predictable (GeneralTheoryOfProcesses §1.5), and under the usual conditions every predictable
+time has one (GeneralTheoryOfProcesses §1.9). Minima,
+maxima and countable suprema of predictable times, their restrictions to events of `F_(τ−)`, in
+particular the restriction of a predictable σ to `{σ≤τ}` for a stopping time τ (the event
+`{τ<σ}` lies in `F_(σ−)`), and the predictable stochastic intervals are GeneralTheoryOfProcesses
+§1.3. The measurable, optional and predictable section theorems hold on an arbitrary filtration,
+with no completeness or right-continuity assumption (GeneralTheoryOfProcesses §§1.6–1.8). The
+decomposition of a stopping time into accessible and totally inaccessible parts, without
+Doob–Meyer, is GeneralTheoryOfProcesses §1.10.
 
-   For E₀, prove the measurable-section theorem directly from that capacity result: each
-   intersection of the finite rectangle approximants has compact fibers, so its debut is
-   measurable, its finite graph lies in the intersection, and its finite-domain probability
-   approaches the outer measure of the projection. This selection is only F-measurable and
-   is not used as an adapted stopping time. For E*, first give the predictable debut explicitly. For a finite union of intervals
-   `[[σᵢ,τᵢ]]`, its debut is the minimum of the σᵢ over indices with `σᵢ≤τᵢ`, and is ∞
-   if there is no such index; prove the restricted times and finite minimum are announceable.
-   If E_k is a decreasing sequence of E*-sets with compact time fibers, their debuts increase
-   and `D_{⋂ₖEₖ}=supₖD_{Eₖ}`, including empty fibers and ∞, by compactness of nested closed
-   fibers. The already-proved countable-supremum operation makes this a predictable debut; prove
-   `{D_{⋂Eₖ}≤t}=⋂ₖπΩ(E_k∩([0,t]×Ω))∈F_t`. Then prove the analogous predictable-section
-   theorem with this debut and the same outer-projection estimate. Prove the optional
-   section theorem in a separate step. First prove progressive evaluation and thin-set
-   downward closure. For a stopping-time graph [[T]] and progressive set A, put
-   `A_T={ω:(T(ω),ω)∈A, T(ω)<∞}`. Its intersection with `{T≤t}` is F_t-measurable:
-   restrict A to `[0,t]×Ω`, compose with `ω↦(T(ω)∧t,ω)`, and use the defining criterion
-   for F_T. Therefore A_T∈F_T and `[[T]]∩A=[[T_{A_T}]]`, where T_(A_T)=T on A_T and
-   ∞ otherwise. Optional sets are progressive; extend the restriction to thin sets by
-   countable unions. A thin set is a countable union of optional stopping-time graphs.
-   For any stopping time T, `(T,∞)` is predictable by its left-continuous adapted
-   indicator, while the optional ray `[T,∞)` differs from it by [[T]]. Using the
-   downward-closure lemma, prove that the class of optional sets differing from some
-   predictable set by a thin set is a sigma algebra. The optional-ray generation above
-   then puts every optional set in that class.
+For time `ℝ≥0` prove in addition two facts. For a stopping time τ and c>0, τ+c is predictable,
+announced by the stopping times `min(τ+c(1−1/n), n)`. Every optional set differs from a predictable set
+by a subset of a countable union of graphs of stopping times: the optional sets with this
+property form a σ-algebra, since such subsets are stable under countable unions, and it contains
+every interval `[τ,∞)`, which differs from the predictable `(τ,∞)` by the graph of τ.
 
-   Supply the optional-time accessible/totally-inaccessible decomposition without
-   Doob–Meyer. For a given optional time T, maximize over countable families of
-   predictable times agreeing with T the probability of the union of their finite
-   agreement events. Take a countable union of maximizing families to attain the
-   supremum. Maximality forces every further predictable-time agreement outside this
-   union to be null. Prove `{T=S≤t}∈F_t`; restricting T to the union and its complement
-   therefore gives stopping times. The first restricted graph is covered by the chosen
-   predictable graphs; the second has zero finite-time agreement with every predictable
-   time. These are the accessible and totally inaccessible parts.
+*Needs:* GeneralTheoryOfProcesses §§1.2–1.10; Mathlib `IsProgressive`,
+`ProbabilityTheory.Indistinguishable`, `Filtration.predictable`; Tau Ceti
+`TauCeti.Probability.Process.Filtration.Optional`,
+`TauCeti.Probability.Process.Filtration.Progressive`.
 
-   Let P denote the probability measure. For optional O choose a predictable approximation
-   Q₀ with thin symmetric difference. Decompose the graphs in that difference into their
-   accessible and totally inaccessible parts. Cover all accessible parts by a countable union
-   G of predictable graphs, and put Q=Q₀\G. This Q is predictable. Its excess Q\O is
-   contained in the totally inaccessible thin remainder, and is itself thin by the optional
-   downward-closure lemma. Also `O\Q⊆(O\Q₀)∪G`, so O\Q remains thin. Remove the whole
-   predictable cover G: an arbitrary optional subset of a predictable graph need not itself
-   be predictable.
-   Choose an announceable section R of Q with error ε/2. Restrict R to membership in O
-   and call the resulting stopping time σ. Its finite graph lies in O∩Q. Since every
-   predictable graph meets Q\O on a null finite-time event, clipping loses no mass;
-   hence `P(σ<∞)≥P*(πΩ Q)−ε/2`.
+**Checks.**
 
-   Cover O\Q by optional graphs [[T_j]] and restrict each time using progressive
-   evaluation: set T'_j=T_j on
-   `A_j={ω:T_j(ω)<∞,(T_j(ω),ω)∈O\Q}` and ∞ otherwise. The restricted graphs still
-   cover O\Q and are contained in it. Thus `C=πΩ(O\Q)=⋃_j{T'_j<∞}` is measurable.
-   Choose a finite initial union whose probability misses C by at most ε/2, and let τ
-   be the minimum of those finitely many T'_j (∞ for an empty union). Write
-   `A={σ<∞}`, `B={τ<∞}` and `E=πΩ Q`. Then A⊆E and both A,B are measurable.
-   The envelope subtraction lemma gives `P*(E\A)≤P*(E)−P(A)≤ε/2`, while
-   `P(C\B)≤ε/2`. Since `πΩ O=πΩ(O∩Q)∪πΩ(O\Q)`, its part outside A∪B is contained
-   in `(E\A)∪(C\B)`. Outer subadditivity gives
-   `P*(πΩ O)≤P(A∪B)+ε`. The minimum of σ and τ has finite graph in O and domain A∪B,
-   so this is the required optional-section estimate. Prove all restriction, graph,
-   predictable-cover, projection and countable-union steps; neither an optional section
-   theorem nor Doob–Meyer is a premise of this engine.
+- With U uniform on [0,1], `X_t=0` and `Y_t=1_{t=U}`: at each fixed t, `P(X_t≠Y_t)=P(U=t)=0`,
+  so Y is a version of X, but `{ω : ∀t, X_t(ω)=Y_t(ω)}` is empty; the quantifier order
+  "for every t, almost surely" would wrongly accept this pair.
+- Two processes with almost surely continuous paths that agree almost surely at every
+  rational time are indistinguishable: on the common full event where both paths are
+  continuous and agree on ℚ≥0 they agree everywhere.
+- Changing `X` on one null set of ω gives an indistinguishable process that is not
+  pointwise equal, so the definition is strictly weaker than equality of functions; and
+  `X=B`, `Y=−B` fail already as versions since `P(B_1=0)=0`.
 
 ### 0.3 augmentation
 
@@ -559,36 +490,25 @@ Extend native hitting times to continuous-time entry/exit from open,
    closed-complement hitting and needs no right continuity when all paths are continuous.
    With only almost-sure path continuity, use a complete usual basis and a continuous
    indistinguishable representative for these literal stopping and evaluation statements.
-   Prove boundary hitting on finite exits, monotonicity,
-   stopping sigma-algebra ordering, stochastic intervals `(σ,τ]` and `[0,τ]` predictable,
-   optional graphs, and evaluation measurability on `{τ<∞}`. Consume native
+   Prove boundary hitting on finite exits and monotonicity of hitting times. The ordering of
+   stopping σ-algebras, the predictable intervals `(σ,τ]` and `[0,τ]`, the optional graphs and
+   the measurability of evaluations on `{τ<∞}` are the case `ι = ℝ≥0` of Mathlib's stopping-time
+   API and of GeneralTheoryOfProcesses §§1.1–1.4 (values of progressive and optional processes
+   at stopping times). Consume native
    `stronglyMeasurable_stoppedValue_of_le`,
    `measurableSet_preimage_stoppedValue_inter` and `measurable_stoppedValue`
    through their progressive/path, Borel-space and stopping-time hypotheses.
-   Consume S0.2's progressive-evaluation/stopping-sigma-field lemma for this dictionary:
-   on `{τ≤s}`, use the jointly measurable restriction
-   to `[0,s]×Ω` and `ω↦(τ(ω),ω)`, then the stopping-σ-field criterion.
    Decomposition over countably many values proves only the countably-valued case;
    retain the native totalization at infinity separately from finite-time evaluation.
-   For a general progressive set, prove debut measurability using measurable projection only; this selects no graph point and does not depend on the S0.2 section/capacity engine.
-   Reuse Mathlib's descriptive-set API in
-   `Mathlib/MeasureTheory/Constructions/Polish/Basic.lean`: `MeasureTheory.AnalyticSet`,
-   `MeasurableSet.analyticSet_image`, `AnalyticSet.image_of_continuous`,
-   `AnalyticSet.measurablySeparable`, and `AnalyticSet.measurableSet_of_compl`. In particular,
-   the image of a Borel subset of a Polish product under its continuous coordinate projection is
-   analytic. These declarations do not by themselves make every analytic projection measurable
-   in a completed probability space: `measurableSet_of_compl` assumes the complement is analytic.
-   Consume `TauCeti.MeasureTheory.AnalyticSet.nullMeasurableSet` from
-   `TauCeti/MeasureTheory/MeasurableSpace/Analytic.lean`: on a metrizable space with
-   `OpensMeasurableSpace`, every analytic set is null-measurable for every s-finite measure.
-   Use it directly on Polish coding spaces. For a general complete usual probability basis,
-   construct the fixed-horizon countable-coordinate coding of a product-measurable progressive
-   set, identify its projection as the pullback of an analytic projection in that coding space,
-   and transport the null-measurable representative through the pushforward probability and
-   the original filtration's completeness. Preserve the distinction between an arbitrary
-   sample space and its metrizable code. Prove this debut by measurable projection alone; it
-   selects no graph point and does not depend on the section/capacity engine in S0.2. Then apply
-   it to every progressive set on that basis.
+   The début of a progressive set is a stopping time on a complete right-continuous
+   filtration: Tau Ceti's `MeasurableSet.isStoppingTime_debut`, the début theorem used by
+   GeneralTheoryOfProcesses §1.7, proved by measurable projection alone through Mathlib's
+   `MeasureTheory.AnalyticSet` API (`MeasurableSet.analyticSet_image`,
+   `AnalyticSet.image_of_continuous`, `AnalyticSet.measurablySeparable`,
+   `AnalyticSet.measurableSet_of_compl`) and `TauCeti.MeasureTheory.AnalyticSet.nullMeasurableSet`.
+   It selects no graph point and does not use the section theorems. The hitting time of a
+   measurable set by a strongly progressive process is a stopping time under the usual
+   conditions (GeneralTheoryOfProcesses §1.7, target 3).
    For right-continuous adapted paths route open-domain exit through
    progressive measurability and this debut theorem on a complete usual
    basis. Preserve the source pp186–187 proof correction: separate hits of
@@ -598,59 +518,45 @@ Extend native hitting times to continuous-time entry/exit from open,
    property of that path's infinite exit time. The continuous-path direct
    theorem above remains valid on arbitrary filtrations.
 
+*Needs:* GeneralTheoryOfProcesses §§1.1–1.4, §1.7; Mathlib `hittingAfter`, `hittingBtwn`,
+`IsStoppingTime.measurableSpace`, `stoppedValue`, `MeasureTheory.AnalyticSet`; Tau Ceti
+`TauCeti.Probability.Process.Debut`, `TauCeti.MeasureTheory.AnalyticSet.nullMeasurableSet`.
+
 ### 0.5 predictable times
 
-Use S0.2's pointwise announceable-time definition,
-   elementary operations and predictable-ray generation. First prove the predictable section
-   theorem from S0.2's filtration-aware E* paving, outer-projection capacity and compact-fiber
-   section construction: for a predictable set E and ε>0,
-   find a predictable time T whose finite graph lies in E and whose finite
-   probability is at least P*(projection E)−ε (Theodorakopoulos, Lemma 4.2 and
-   Theorem 4.4, the predictable section theorem). Prove that the section's projected
-   intersection is F-measurable by compact time fibers, without completing the probability
-   space. Then prove on a complete
-   right-continuous probability basis that a stopping time with predictable graph (equivalently
-   its predictable ray [τ,∞)) admits an a.s. announcing sequence, including zero and infinity.
-   Apply the predictable-section theorem to its graph [[τ]] with errors 2⁻ᵏ, obtaining
-   announceable D_k whose finite graphs lie in [[τ]] and
-   `P(τ<∞,D_k=∞)≤2⁻ᵏ`; thus D_k=τ whenever D_k<∞. Put ρ_k=min_(j≤k)D_j.
-   Then ρ_k is announceable, ρ_k≥τ, and ρ_k=τ eventually a.s. For each k choose an
-   announcing sequence ρ_(k,m) and an index m_k such that
-   `P(ρ_k<∞,ρ_{k,m_k}<ρ_k−2⁻ᵏ)≤2⁻ᵏ` and
-   `P(ρ_k=∞,ρ_{k,m_k}<k)≤2⁻ᵏ`; these choices follow by pointwise convergence of each
-   announcing sequence and continuity of probability. Define `S_n=inf_{k≥n}ρ_{k,m_k}`.
-   Right-continuity makes this countable infimum a stopping time. The S_n increase.
-   On one measurable probability-one event where ρ_k=τ eventually and the two
-   Borel–Cantelli conclusions hold, S_n<τ on `{τ>0}` and S_n↑τ,
-   including τ=0 and τ=∞. Keep the a.s. qualification before the pointwise upgrade. On the
-   complete basis, modify on the single exceptional null set by
-   `τ_n=(τ−1/n)^+∧n` to obtain everywhere stopping times with τ_n↑τ and τ_n<τ on
-   `{τ>0}`; because the exceptional set N lies in F₀, every subset of N is in F₀, so the
-   event `{τ_n≤t}` for the modified time is a union of an F₀ subset of N and an F_t subset
-   of Nᶜ. This graph-to-announcement direction follows the section theorem and is not used by
-   the S0.2 paving.
-   An announcing sequence consists of F-stopping times τ_n,
-   pointwise nondecreasing with `τ_n↑τ` and `τ_n<τ` on `{τ>0}`. These are pointwise
-   requirements; an a.s. announcing sequence is named separately, with conversion to
-   a pointwise version only after proving the needed completeness/null-set modification.
-   Prove the remaining ray/graph criteria and closure consequences using the base sequence
-   operations already constructed in S0.2. For a
-   predictable real process H and predictable T, prove H_T is F_(T−)-measurable
-   on {T<∞}, using the predictable-rectangle generators and monotone-class
-   closure, with F_(T−) generated by F_0 and A∩{t<T}, A∈F_t. S0.2's section engine
-   already consumes its earlier ray-generation and positive-delay operations. The present
-   predictable-rectangle and F_(T−) consequences consume those same earlier operations
-   after the section theorem; these F_(T−) consequences are not premises of the engine.
-   Formalize the two-outcome
+Predictable times, announcing sequences and the predictable section theorem are the case `ι = ℝ≥0`
+of GeneralTheoryOfProcesses §1.3, §1.5, §1.8 and §1.9. A predictable time is a random time τ whose
+interval `[τ,∞)` is predictable (`IsPredictableTime`). An announcing sequence of τ consists of
+F-stopping times τ_n, nondecreasing at every ω, with τ_n≤τ, τ_n<τ on `{τ>0}` and τ_n→τ
+(`IsAnnouncingSequence`; on `ℝ≥0` this is the pointwise definition, by the Check of
+GeneralTheoryOfProcesses §1.5). These are pointwise requirements. An almost surely announcing
+sequence makes a stopping time τ foretellable (`IsForetellable`, GeneralTheoryOfProcesses §1.9), and
+is converted to a pointwise one only through the completeness of the filtration. The following
+statements are used at time `ℝ≥0`.
+
+- *Predictable section theorem* (GeneralTheoryOfProcesses §1.8, target 6): for a predictable set
+  E and ε>0 there is a predictable time T whose finite graph lies in E and with
+  `P(T<∞)≥P*(projection E)−ε`, on an arbitrary filtration and without completing the
+  probability space.
+- *Graph to announcement* (GeneralTheoryOfProcesses §1.9, target 5): on a complete
+  right-continuous basis, a stopping time with predictable graph, equivalently with predictable
+  `[τ,∞)`, has an announcing sequence, including where τ is zero or infinite.
+- *Values at predictable times* (GeneralTheoryOfProcesses §1.3, target 2): for a predictable real
+  process H and a predictable time T, H_T is `F_(T−)`-measurable on `{T<∞}`, where `F_(T−)` is
+  generated by F₀ and the events A∩{t<T}, A∈F_t.
+- *Predictable intervals* (GeneralTheoryOfProcesses §1.2 and §1.3, targets 5–6): `(η,τ]` for
+  stopping η,τ; `[η,τ]` for predictable η and stopping τ; `(η,τ)` for stopping η and predictable τ;
+  `[η,τ)` for predictable η,τ. For `A∈F₀`, the time equal to 0 on A and ∞ off A is predictable. For
+  an announcing sequence, `[τ,∞)` is the intersection of the `(τ_n,∞)` together with `{0}×{τ=0}`
+  (GeneralTheoryOfProcesses §1.5, target 3).
+
+Formalize the two-outcome
    stopping time τ=1 on A and τ=2 on Aᶜ on a probability space with 0<P(A)<1,
    F_t trivial completed by null sets for t<1 and F_t the completed σ(A) for t≥1.
    Prove its nonpredictability from the F_(1−)-measurability of the time-1 section of
-   every predictable set and A∉F_(1−) modulo null sets. For `A∈F₀`, include the event-valued time which is
-   0 on A and ∞ off A, announced by its minimum with n. Prove the precise
-   predictable intervals: `(η,τ]` for stopping η,τ; `[η,τ]` for predictable η
-   and stopping τ; `(η,τ)` for stopping η and predictable τ; and `[η,τ)`
-   for predictable η,τ. For an announcing sequence, use the intersection
-   `⋂_n(τ_n,∞)` together with `{0}×{τ=0}` to obtain `[τ,∞)`.
+   every predictable set and A∉F_(1−) modulo null sets.
+
+*Needs:* GeneralTheoryOfProcesses §1.2, §1.3, §1.5, §§1.8–1.9.
 
 ### 0.6 homogeneous Poisson counting process
 
@@ -734,6 +640,9 @@ ambient space is a separate construction (S0.3).
 S2.1 proves the compensated martingales, S2.3 the nonpredictability of τ₀, S2.5 the
 compensator `αt`, S3.5 the pathwise integral and S4.4 the brackets of this process.
 
+*Needs:* §0.3; StandardDistributions Layers 1–2; Mathlib `poissonMeasure` and
+`poissonMeasure_conv_poissonMeasure`; Tau Ceti `TauCeti.Measure.exists_isProjectiveLimit_of_countable`.
+
 ### Examples
 
 The counting path with jumps at 1 and 3 has values 0, 1, 2 at times 0, 1, 3, jump times
@@ -742,7 +651,7 @@ at 0 is 0.
 
 ### Dependencies
 
-*Needs:* Native measure, process, stopping and predictable APIs; Tau Ceti analytic-set null measurability. §0.6 needs Mathlib's `poissonMeasure` and its convolution, StandardDistributions Layers 1–2 for the Poisson moments and the Poisson-tail identity, Tau Ceti's countable projective-limit theorem for existence, and §0.3 for augmentation. The section engine precedes debut and uses its own compact-fiber capacity construction, not Doob–Meyer.
+*Needs:* Mathlib measure, process, stopping and predictable APIs; Tau Ceti analytic-set null measurability.
 
 ## Layer 1: Gaussian processes and constructed Brownian motion
 
@@ -954,67 +863,77 @@ Consume native martingale definitions and conditional expectation.
    and the conditional expectation/tower API. These are source examples, not
    separate conditional-expectation suppliers.
 
-   Construct the signed sigma-integrable extension needed by S6.1. For an ambient
-   measurable real X, a sub-sigma-algebra G and increasing G-measurable sets A_n
-   covering Ω up to a null set with `1_{A_n}X∈L¹(P)`, construct a G-measurable
-   finite real Y satisfying
-   `1_{A_n}Y = E[1_{A_n}X|G]` a.s. for every n. Prove compatibility on overlaps
-   by ordinary L¹ indicator pull-out, select representatives outside the countable
-   union of exceptional sets, and glue on the disjoint differences of A_n. Prove
-   uniqueness up to a.e. equality, independence of the cover, localization to
-   G-events and agreement with ordinary conditional expectation for X∈L¹. Supply
-   linearity on common exhausting covers, the tower law when X is sigma-integrable
-   relative to the smaller sigma-algebra, and G-measurable multiplication on the
-   domain where the products are sigma-integrable (use common localizing sets
-   controlling both the original cover and the multiplier). This is a signed
-   extension on its explicit domain, not an ordinary Bochner integral of a
-   nonintegrable X. Also export the equivalent integral identity on every
-   G-measurable subset of each A_n.
-   Prove limits under L¹/Lp convergence, martingale transforms for bounded predictable step
-   processes, convex/Jensen submartingales, Brownian `B`, `B²−t`, exponential martingales
-   and the compensated Poisson square examples. State explicitly that for a rate-α F-Poisson
-   process N (S0.6), both `N_t−αt` and `(N_t−αt)²−αt` are Lᵖ martingales for every finite
-   p≥1 on finite horizons, relative to F and to its ambient-null and right-continuous
-   augmentations. Prove them at s<t from independence of `N_t−N_s` and `F_s` and the Poisson
-   mean and variance: `E[N_t−N_s|F_s]=α(t−s)` and, for `M_t=N_t−αt`,
-   `E[M_t²−M_s²|F_s]=E[(M_t−M_s)²]=α(t−s)`; in particular `E[(N_T−αT)²]=αT`. S0.6's
-   regularized version has càdlàg paths for every ω and gives the right-continuous versions;
-   the martingale identities are a.s. statements. For standard Brownian motion with `B₀∈Lᵖ`, `B` is a
-   continuous Lᵖ martingale, and `B²−t` is continuous L^(p/2) when p≥2. An arbitrary
-   finite-moment Brownian initial value is treated separately from its centered increments. For a process with its natural
-   filtration, also prove the source's finite-history martingale criterion: the martingale
-   conditional-expectation identity is equivalent to
-   `E[X_{t_{n+1}} | σ(X_{t₁},…,X_{t_n})]=X_{t_n}` for every finite strictly increasing history
-   `t₁<⋯<t_n<t_{n+1}`. Prove the extension from finite-coordinate events to the generated natural
-   σ-algebra by a monotone-class argument; retain integrability and the all-times quantifiers.
+   Construct the signed sigma-integrable extension needed by S6.1. For an ambient measurable real X,
+   a sub-sigma-algebra G and increasing G-measurable sets A_n covering Ω up to a null set with
+   `1_{A_n}X∈L¹(P)`, construct a G-measurable finite real Y satisfying `1_{A_n}Y = E[1_{A_n}X|G]`
+   a.s. for every n. Prove compatibility on overlaps by ordinary L¹ indicator pull-out, select
+   representatives outside the countable union of exceptional sets, and glue on the disjoint
+   differences of A_n. Prove uniqueness up to a.e. equality, independence of the cover, localization
+   to G-events and agreement with ordinary conditional expectation for X∈L¹. Supply linearity on
+   common exhausting covers, the tower law when X is sigma-integrable relative to the smaller
+   sigma-algebra, and G-measurable multiplication on the domain where the products are
+   sigma-integrable (use common localizing sets controlling both the original cover and the
+   multiplier). This is a signed extension on its explicit domain, not an ordinary Bochner integral
+   of a nonintegrable X. Also export the equivalent integral identity on every G-measurable subset
+   of each A_n. Prove limits under L¹/Lp convergence, Brownian `B`, `B²−t`, exponential martingales
+   and the compensated Poisson square examples. Martingale transforms of simple processes belong to
+   SemimartingaleIntegration §1.1 and convex functions of martingales to GeneralTheoryOfProcesses
+   §2.1; this section does not use the former. State explicitly that for a rate-α F-Poisson process
+   N (S0.6), both `N_t−αt` and `(N_t−αt)²−αt` are Lᵖ martingales for every finite p≥1 on finite
+   horizons, relative to F and to its ambient-null and right-continuous augmentations. Prove them at
+   s<t from independence of `N_t−N_s` and `F_s` and the Poisson mean and variance:
+   `E[N_t−N_s|F_s]=α(t−s)` and, for `M_t=N_t−αt`, `E[M_t²−M_s²|F_s]=E[(M_t−M_s)²]=α(t−s)`; in
+   particular `E[(N_T−αT)²]=αT`. S0.6's regularized version has càdlàg paths for every ω and gives
+   the right-continuous versions; the martingale identities are a.s. statements. For standard
+   Brownian motion with `B₀∈Lᵖ`, `B` is a continuous Lᵖ martingale, and `B²−t` is continuous L^(p/2)
+   when p≥2. An arbitrary finite-moment Brownian initial value is treated separately from its
+   centered increments. For a process with its natural filtration, also prove the source's
+   finite-history martingale criterion: the martingale conditional-expectation identity is
+   equivalent to `E[X_{t_{n+1}} | σ(X_{t₁},…,X_{t_n})]=X_{t_n}` for every finite strictly increasing
+   history `t₁<⋯<t_n<t_{n+1}`. Prove the extension from finite-coordinate events to the generated
+   natural σ-algebra by a monotone-class argument; retain integrability and the all-times
+   quantifiers.
 
 ### 2.2 Doob theory
 
-For an integrable nonnegative discrete submartingale X and λ>0,
-   prove the source p.218 event refinement
-   `λP(max_(k≤n)X_k≥λ)≤E[X_n 1_{ {max_(k≤n)X_k≥λ} }]`.
-   Use bounded first-crossing sampling on the finite grid, then prove its real-time
-   càdlàg version by dense-grid and level approximation. The terminal event indicator
-   remains in this nonnegative-submartingale theorem, not only in the martingale case.
-   For a real càdlàg submartingale X prove
-   `λP(sup_(s≤t)X_s≥λ)≤E[X_t⁺]` for λ>0. For every right-continuous Lᵖ martingale M,
-   1≤p<∞, also prove the event form on each finite horizon:
-   `λ^p P(sup_(0≤s≤t)|M_s|≥λ) ≤ E[|M_t|^p 1_{ {sup_(0≤s≤t)|M_s|≥λ} }]` for λ≥0.
-   This is stronger than dropping the indicator to obtain the weak bound; prove it by first-threshold
-   discrete-grid optional sampling from the native discrete martingale theory, followed by a dense-time/level approximation under the stated right-continuity
-   hypotheses. For nonnegative càdlàg
-   submartingales and p>1 prove `‖sup_(s≤t)X_s‖_p≤p/(p−1)‖X_t‖_p`.
-   Apply this to |M| for martingales and X⁺ for general submartingales;
-   it is not an absolute-value maximal bound for arbitrary signed submartingales.
-   Use dense-time reduction and approximation and build measurable running suprema. Upcrossings, a.s. convergence with uniform L¹ bounds,
-   UI⇔terminal conditional representation for martingales, Lp convergence p>1 and regularization
-   on usual bases. Prove the Scheffé converse for real variables: if every ξ_n and ξ is integrable, `ξ_n→ξ` almost surely and `E|ξ_n|→E|ξ|`, then `ξ_n→ξ` in L¹ and the family is uniformly integrable. The integrability of every term includes the finitely many initial terms, not only the eventual tail. For submartingale càdlàg regularization require a usual basis and
-   right continuity of t↦E[X_t]; state the corresponding integrability conditions
-   on each finite horizon and the UI conditions used for terminal-limit assertions.
-   Define class D (UI of values at all bounded stopping times in the declared time domain)
-   and class DL (UI for times bounded by each fixed finite horizon), and prove the
-   corresponding stopped-family uniform-integrability statements. A submartingale is not generally
-   a terminal conditional martingale; use its proper inequality/decomposition statement.
+Doob's inequalities, upcrossings, convergence, regularization, and classes D and DL are the
+case `ι = ℝ≥0` of Tau Ceti's general-index martingale theory and of GeneralTheoryOfProcesses
+§§2.1–2.4 and §2.7. At time `ℝ≥0` they give the following statements.
+
+- *Maximal inequalities* (Tau Ceti's `TauCeti.Probability.Martingale.MaximalInequality.Basic`
+  and `TauCeti.Probability.Martingale.MaximalInequality.Lp`, with GeneralTheoryOfProcesses §2.1,
+  target 8, for suprema over all times). For an integrable nonnegative discrete submartingale X
+  and λ>0, the source p.218 event refinement
+  `λP(max_(k≤n)X_k≥λ)≤E[X_n 1_{ {max_(k≤n)X_k≥λ} }]`, with the terminal event indicator, and its
+  real-time càdlàg version. For a real càdlàg submartingale X, `λP(sup_(s≤t)X_s≥λ)≤E[X_t⁺]` for
+  λ>0. For every right-continuous Lᵖ martingale M, 1≤p<∞, the event form
+  `λ^p P(sup_(0≤s≤t)|M_s|≥λ) ≤ E[|M_t|^p 1_{ {sup_(0≤s≤t)|M_s|≥λ} }]` for λ≥0, which is stronger
+  than the weak bound. For nonnegative càdlàg submartingales and p>1,
+  `‖sup_(s≤t)X_s‖_p≤p/(p−1)‖X_t‖_p`, applied to |M| for martingales and to X⁺ for general
+  submartingales; it is not an absolute-value maximal bound for arbitrary signed
+  submartingales. Running suprema of right-continuous processes are measurable.
+- *Upcrossings and closed martingales.* The upcrossing inequalities are GeneralTheoryOfProcesses
+  §2.1 (target 9) and §2.4 (target 2). A right-continuous martingale is uniformly integrable iff
+  it is the conditional expectation of an integrable terminal value, to which it then converges
+  almost surely and in L¹ (GeneralTheoryOfProcesses §2.3, targets 7–9, and §2.7, target 2).
+- *Regularization* on usual bases: a martingale, and a submartingale whose expectation t↦E[X_t]
+  is right-continuous, has a càdlàg modification (GeneralTheoryOfProcesses §2.4, targets 7–8).
+  State the corresponding integrability conditions on each finite horizon and the UI conditions
+  used for terminal-limit assertions.
+- *Classes D and DL* are Tau Ceti's `TauCeti.IsClassD` (uniform integrability of the values at
+  bounded stopping times) and `TauCeti.IsClassDL` (at the stopping times bounded by each fixed
+  horizon). The stopped-family uniform-integrability statements, and the criteria for
+  martingales and nonnegative submartingales, are GeneralTheoryOfProcesses §2.7 (targets 1–2).
+
+For time `ℝ≥0` prove in addition the following. A real right-continuous submartingale with
+`sup_t E[X_t⁺]<∞` converges almost surely, and a right-continuous martingale bounded in Lᵖ, p>1,
+converges almost surely and in Lᵖ; apply the upcrossing inequality along countable dense sets.
+A strongly adapted local martingale (GeneralTheoryOfProcesses §2.6) of class DL is a martingale: along a
+localizing sequence τ_n, the stages `1_{τ_n>0}M_(t∧τ_n)` converge to M_t almost surely and are
+uniformly integrable, so the martingale identities pass to the limit.
+Prove the Scheffé converse for real variables: if every ξ_n and ξ is integrable, `ξ_n→ξ` almost surely and `E|ξ_n|→E|ξ|`, then `ξ_n→ξ` in L¹ and the family is uniformly integrable. The integrability of every term includes the finitely many initial terms, not only the eventual tail.
+A submartingale is not generally a terminal conditional martingale; use its proper
+inequality/decomposition statement.
    On `[0,1]` with completed Lebesgue measure, let F_n be generated by the dyadic partition into
    intervals of length `2⁻ⁿ`. Prove `σ(⋃ₙF_n)` is the Borel σ-algebra modulo null sets and, for
    every ξ∈L¹, `E[ξ|F_n]→ξ` almost surely and in L¹. Also prove the source's non-UI example
@@ -1040,6 +959,11 @@ For an integrable nonnegative discrete submartingale X and λ>0,
    and the generated-field limit identify this constant with `1_A`, yielding
    `P(A)∈{0,1}`. This is an adapter and proof dictionary, not another zero–one API.
 
+*Needs:* GeneralTheoryOfProcesses §§2.1–2.4, §§2.6–2.7; Mathlib discrete martingales,
+upcrossings and `UniformIntegrable`; Tau Ceti
+`TauCeti.Probability.Martingale.MaximalInequality.Basic`,
+`TauCeti.Probability.Martingale.MaximalInequality.Lp`, `TauCeti.Probability.Martingale.ClassD`.
+
 **Checks.**
 
 - Brownian motion on `[0,∞)` is of class DL but not of class D: on `[0,T]`,
@@ -1051,14 +975,22 @@ For an integrable nonnegative discrete submartingale X and λ>0,
   are uniformly integrable.
 - The inverse radial process `1/‖x+W_t‖` of three-dimensional Brownian motion W, x≠0, is a
   local martingale bounded in L² that is not a martingale (S9.4a), so it is not of class DL,
-  since a local martingale of class DL is a martingale; L² boundedness of the fixed-time values
+  since a strongly adapted local martingale of class DL is a martingale; L² boundedness of the fixed-time values
   does not give class DL.
 
 ### 2.3 optional sampling
 
-Dyadic ceiling of real stopping times, convergence of stopped
-   values, bounded-time sampling, UI terminal sampling including infinity with explicit limit,
-   stopped martingales in original/time-changed stopping filtrations, and Lp estimates.
+Optional sampling at time `ℝ≥0` is the case `ι = ℝ≥0` of GeneralTheoryOfProcesses §2.1 and
+§2.3. Stopping times are approximated from above by stopping times with finitely many values
+(GeneralTheoryOfProcesses §0.1, in place of dyadic ceilings), and the stopped values converge in
+Lᵖ (GeneralTheoryOfProcesses §2.1, target 1). Bounded-time sampling: for a right-continuous
+martingale M with values in a Banach space and stopping times σ≤τ≤T, `M_σ=E[M_τ|F_σ]`, and the
+stopped process `M^τ` is an F-martingale (GeneralTheoryOfProcesses §2.1, target 2); real
+right-continuous submartingales satisfy the corresponding inequality (GeneralTheoryOfProcesses
+§2.1, targets 3–5). For a uniformly integrable right-continuous martingale and every stopping
+time τ, possibly infinite, `M_τ=E[M_∞|F_τ]`, where M_∞ is the almost sure limit
+(GeneralTheoryOfProcesses §2.3, targets 8–9). Prove in addition that a stopped martingale `M^τ` is a martingale for the
+time-changed filtration `(F_(τ∧t))_t`, with the Lᵖ estimates of its values.
    Formalize the doubling strategy counterexample and this discrete alternative to UI:
    for a martingale ξ_n indexed from 1 and a stopping index τ, assume τ<∞ a.s.,
    ξ_τ∈L¹ and `E[ξ_n1_{τ>n}]→0`. Prove `E[ξ_τ]=E[ξ_1]` from bounded stopping
@@ -1076,50 +1008,55 @@ Dyadic ceiling of real stopping times, convergence of stopped
    probability `P(ξ_τ=r)=((q/p)^s−1)/((q/p)^(r+s)−1)`; for p=q=1/2
    prove `s/(r+s)` directly by sampling the bounded position martingale. The p=1,q=0
    endpoint is recorded separately as the p.1 source exception.
-   Apply bounded sampling to predictable times. For α>0 and every filtration F for which S0.6's
+   For α>0 and every filtration F for which S0.6's
    regularized process Ñ is a rate-α Poisson process, prove that its first jump τ₀ admits no
-   announcing sequence (S0.5), not even an almost-sure one. If F-stopping times ρ_n increase to
+   announcing sequence (GeneralTheoryOfProcesses §1.5), not even an almost-sure one. If F-stopping times ρ_n increase to
    τ₀ with ρ_n<τ₀ (recall τ₀>0 everywhere), bounded sampling of the right-continuous martingale
    `Ñ_t−αt` (S2.1) at `τ₀∧k` and `ρ_n∧k` gives `E[Ñ_{τ₀∧k}−Ñ_{ρ_n∧k}]=αE[τ₀∧k−ρ_n∧k]`, which
    tends to 0 by dominated convergence. But `Ñ_{τ₀∧k}−Ñ_{ρ_n∧k}=1_{τ₀≤k}`, whose mean is
-   `1−e^{−αk}>0` for k>0. On a usual basis S0.5's graph-to-announcement theorem then shows that
-   the graph of τ₀ is not predictable. The exponential law of τ₀ alone does not give this; the
-   argument uses the martingale property relative to F.
+   `1−e^{−αk}>0` for k>0. On a usual basis the graph-to-announcement theorem of §0.5
+   (GeneralTheoryOfProcesses §1.9) then shows that the graph of τ₀ is not predictable, so τ₀ is
+   not a predictable time. The exponential law of τ₀ alone does not give this; the
+   argument uses the martingale property relative to F. Martingales at predictable times are
+   GeneralTheoryOfProcesses §4.5.
+
+*Needs:* §0.5, §0.6, §2.1; GeneralTheoryOfProcesses §0.1, §1.5, §1.9, §2.1, §2.3; Mathlib discrete
+optional sampling.
 
 ### 2.4 local theory
 
-Use `IsLocalMartingale F P M` as the scalar specialization of native
-`Locally (fun Y => Martingale Y F P) F M P`, including its initial-time indicator
-(Revuz–Yor, Chapter IV, §1; Karatzas–Shreve, §1.5).
+Local martingales are GeneralTheoryOfProcesses §2.6's `IsLocalMartingale M F P`: M has locally,
+through Mathlib's `Locally` with its initial-time indicator, the property "martingale with càdlàg
+paths" (Revuz–Yor, Chapter IV, §1; Karatzas–Shreve, §1.5). Locally square-integrable martingales
+are GeneralTheoryOfProcesses §2.6's `IsLocallySquareIntegrable`. On a raw filtration, for processes whose paths are only
+almost surely continuous, this roadmap uses the native `Locally (fun Y => Martingale Y F P) F M P`,
+as GeneralTheoryOfProcesses §2.6 does in its targets 6–10; for processes with càdlàg paths the
+two notions agree (GeneralTheoryOfProcesses §2.6, target 1).
 
-**Checks.**
+The following are the case `ι = ℝ≥0` of GeneralTheoryOfProcesses §§2.5–2.6 and of Tau Ceti's
+local-martingale modules, which GeneralTheoryOfProcesses §2.6 uses as they are.
 
-- A martingale is a local martingale through the constant localizing sequence `τ_n=∞`
-  (native `isLocalizingSequence_const_top`); the indicator `1_{0<∞}` is 1, so every stopped
-  stage is the process itself.
-- A constant process `X_t=ξ` with ξ `F_0`-measurable and not integrable (a Cauchy
-  variable) is a local martingale: `τ_n=0` on `{|ξ|>n}` and `∞` otherwise is a stopping
-  time because `{|ξ|>n}∈F_0`, the stages `1_{0<τ_n}ξ=ξ1_{|ξ|≤n}` are bounded constant
-  martingales, and `τ_n→∞` since ξ is finite. Without the indicator the stopped process
-  is ξ itself, not integrable, so a convention without the time-zero indicator rejects this
-  example; this is the convention the dictionary with the centered form `X−X₀` records.
-- `B²−t` is a local martingale (a martingale) while `B²` is not: a nonnegative local
-  martingale is a supermartingale, and `E[B_t²]=t` increases. A sign error in the bracket
-  compensation would accept `B²+t` instead.
+- Adaptation after usual completion (GeneralTheoryOfProcesses §2.5) and the centered
+  initial-value dictionaries (GeneralTheoryOfProcesses §2.5, target 6; Tau Ceti `TauCeti.Probability.Martingale.Local.Centering`). Native `Locally`
+  alone does not assert literal adaptation of the original process: its indicator can hide
+  arbitrary values on null sets.
+- Minima, diagonal and flattening of localizing sequences, and stability under stopping
+  (GeneralTheoryOfProcesses §2.5, targets 1–3, and §2.6, target 2): martingales with càdlàg paths form a stable class, while
+  bare `Martingale` is not stable under arbitrary stopping (Checks).
+- On raw filtrations (GeneralTheoryOfProcesses §2.6, targets 6–10): stability for strongly progressive martingales with
+  almost surely right-continuous paths; bounded localization of a local martingale with almost
+  surely continuous paths, whose stages Zⁿ satisfy `|Zⁿ_t−Zⁿ_0|≤n+1` and `|Zⁿ_t|≤2n+1` for all
+  n, t outside one null set, with no adaptation of M and no integrability of M₀ (target 7);
+  descent from a larger filtration, or from the completed space, of a strongly adapted process
+  with almost surely continuous paths, with actual native F-localizing sequences (target 8);
+  predictable versions (target 9); and the passage to the right-continuous hull (target 10).
+- A strongly adapted bounded local martingale is a martingale; a strongly adapted nonnegative
+  local martingale is a supermartingale when its initial value is integrable (Tau Ceti
+  `TauCeti.Probability.Martingale.Local.Dominated` and `TauCeti.Probability.Martingale.Local.Nonnegative`).
 
-Define local/local-L² martingales through native `Locally`.
-   Prove adaptation after usual completion and the centered initial-value dictionaries.
-   Native `Locally` alone does not assert literal adaptation of the original process:
-   its indicator can hide arbitrary values on null sets. On usual bases prove
-   minima/diagonal/flattening and stopping stability for the property combining the
-   martingale identities with continuous or càdlàg path regularity. Apply native `IsStable`
-   to that regular property; bare `Martingale` is not stable under arbitrary stopping.
-   For example, if U is uniform on [0,1] and F_t=σ(U), then X_t=1_(t=U) is a martingale,
-   while stopping at U gives 1_(U≤t), which is not a martingale.
-
-   Own the following raw-filtration bounded-localization and descent targets separately.
-   Throughout, path continuity means continuity outside one common null set, and not
-   existence of a continuous modification at each fixed time.
+Own the following raw-filtration targets at time `ℝ≥0`. Throughout, path continuity means
+continuity outside one common null set, and not existence of a continuous modification at each
+fixed time.
 
    - **Countable-range optional sampling.** For a raw filtration and a real martingale Y,
      every countable-range stopping time ρ gives a literally adapted martingale
@@ -1138,21 +1075,8 @@ Define local/local-L² martingales through native `Locally`.
      time. Require `S_((n+1)/2)≤η_n≤S_(n+1)` a.s. and
      `∀ᵐω, ∀n t, |X_(t∧η_n)(ω)−X₀(ω)|≤n+1`.
      This construction uses adaptation and continuity, independently of any local-martingale
-     hypothesis. Build the dyadic hits and attained minimum described below, and use finite
-     maxima to make the sequence monotone. Export it for all three following adapters.
-   - **Progressive stopped-stage descent.** For strongly progressive X, a native localizing
-     sequence τ, martingales Y_n, and simultaneous-time a.e. equality of Y_n with the native
-     stopped stages `1_{0<τ_n}X`, prove `Locally (fun Z => Martingale Z F P) F X P`.
-     Retain the probability, filtration, localizing-sequence and strong-progressive
-     hypotheses. It is separate from the weaker continuous-surrogate lemma.
-   - **Raw bounded localizers.** If M is already a native raw-F local martingale with
-     almost-sure continuous paths, construct raw-F localizers ρ_n for which
-     `∀ᵐω, ∀t, |Zⁿ_t(ω)−Zⁿ_0(ω)|≤n+1`, where
-     `Zⁿ=stoppedProcess (1_{0<ρ_n}M) ρ_n`. Add F₀ cutoffs to obtain bounded full
-     stopped processes, hence every finite Lp moment, without assuming integrability
-     of M₀. To handle literal adaptation, first form an adapted surrogate as the
-     pointwise limit, or zero when the limit fails to exist, of the original native
-     stopped martingales. It agrees with M at all times outside one common null set.
+     hypothesis. Build the dyadic hits and attained minimum as follows, and use finite
+     maxima to make the sequence monotone. Export it for the following adapters.
      For each C>0 choose thresholds θ_j=C(1−2^(−j−1)) and first hits on dyadic grids.
      Fix a measurable full-measure set G₀ contained in the common continuity event.
      On G₀ identify S_C with the supremum, over lower levels θ↑C, of the
@@ -1172,10 +1096,19 @@ Define local/local-L² martingales through native `Locally`.
      h_j=S_C. Treat S_C=∞ separately. Thus the fallback ∞ does not spoil the
      a.s. bound. Almost surely the attained minimum lies before the C-level
      hit and after the C/2-level hit. Finite maxima over levels C=k+1, k≤n, make these
-     times monotone, keep the bound n+1, and tend to ∞. Take their minima with the
-     original localizers and apply countable-range optional sampling to the original
-     stopped martingales. The final minima need not have countable range; the
-     auxiliary stopping applied to each already-stopped martingale does. The F₀ cutoff
+     times monotone, keep the bound n+1, and tend to ∞.
+   - **Progressive stopped-stage descent.** For strongly progressive X, a native localizing
+     sequence τ, martingales Y_n, and simultaneous-time a.e. equality of Y_n with the native
+     stopped stages `1_{0<τ_n}X`, prove `Locally (fun Z => Martingale Z F P) F X P`.
+     Retain the probability, filtration, localizing-sequence and strong-progressive
+     hypotheses. It is separate from the weaker continuous-surrogate lemma.
+   - **Raw bounded localizers.** For a native raw-F local martingale M with almost-sure
+     continuous paths, GeneralTheoryOfProcesses §2.6 (target 7) gives raw-F localizers ρ_n with
+     `∀ᵐω, ∀t, |Zⁿ_t(ω)−Zⁿ_0(ω)|≤n+1`, where `Zⁿ=stoppedProcess (1_{0<ρ_n}M) ρ_n`, and bounded
+     full stopped processes, hence every finite Lp moment, without assuming integrability
+     of M₀. Also form the adapted surrogate of M: the pointwise limit, or zero when the limit
+     fails to exist, of the original native stopped martingales. Prove that it is strongly
+     adapted and agrees with M at all times outside one common null set. The F₀ cutoff
      uses the surrogate's value `M̃₀=lim_k 1_{σ_k>0}M₀` (zero if the limit fails),
      rather than assuming the literal M₀ is F₀-measurable.
    - **Stopped-version adapter.** If X is F-strongly-adapted and a.s. continuous,
@@ -1185,26 +1118,18 @@ Define local/local-L² martingales through native `Locally`.
      countable-range level localizers, F₀ cutoffs and bounded conditional convergence.
      An equality at each fixed time alone does not provide the common path event.
    - **Raw descent.** If M is raw-F strongly adapted, has almost-sure continuous
-     paths, and is a local martingale for a larger filtration G, use the same
-     countable-range bounded localizers constructed directly from M. Stop the
-     G-localized martingales at these times, pass by bounded conditional convergence,
-     and use the tower property to recover the F-martingale identities. If G uses
-     the completed ambient measure, first regard F as a filtration on the completed
-     measurable space, apply same-space descent under the completed measure, and then
-     transport the resulting native `Locally` statement back. Prove that the raw stopping
-     predicates are unchanged, a.e. statements and integrals transfer, and conditional
-     expectations onto each raw F_t agree a.e. across completion for integrable variables.
-     Export actual native F-localizing sequences, not merely equivalent stopped versions.
+     paths, and is a local martingale for a larger filtration G, or for a filtration on the
+     completed space under the completed measure, it is a native F-local martingale, with
+     actual native F-localizing sequences (GeneralTheoryOfProcesses §2.6, target 8). Prove
+     that the raw stopping predicates are unchanged, a.e. statements and integrals transfer,
+     and conditional expectations onto each raw F_t agree a.e. across completion for
+     integrable variables.
    - **Usual-augmentation lift.** An a.s.-continuous raw-F native local martingale is
-     local for the completed right-continuous augmentation under the completed measure.
-     Prove the stopped martingale lift using path right continuity and reverse conditional
-     expectation limits, then transport the raw localizers; add the càdlàg version.
+     local for the completed right-continuous augmentation under the completed measure:
+     GeneralTheoryOfProcesses §2.6 (target 10) for the right-continuous hull, with the null
+     augmentation of §0.3; transport the raw localizers, and add the càdlàg version.
      This precedes use of S2.5 and S3–S4 usual-basis constructions on raw inputs.
 
-
-
-   A strongly adapted bounded local martingale is a martingale; a strongly adapted
-   nonnegative local martingale is a supermartingale when its initial value is integrable.
    For 1≤p<∞ and every fixed finite t, uniform integrability of the family
    {|M_(t∧σ_n)|^p:n∈ℕ} upgrades a strongly adapted local martingale to an Lp
    martingale. Conversely, on a usual basis a right-continuous Lp martingale has
@@ -1212,62 +1137,107 @@ Define local/local-L² martingales through native `Locally`.
    and conditional Jensen against |M_t|^p at σ_n∧t. This is a fixed-horizon claim.
    On a usual basis also prove that the strict-level times
    τ_k=inf{t>0:|M_t−M₀|>k}, k≥1, are stopping and increase to infinity for
-   continuous adapted M. When M is also a local martingale, their centered
+   continuous adapted M (GeneralTheoryOfProcesses §2.5, target 8, for càdlàg paths). When M is also a local martingale, their centered
    stopped increments are bounded by k
    and are martingales, hence have every finite Lp moment. Add F₀ cutoffs for
    full native stopped-process bounds when M₀ is not integrable. On a usual basis use the adaptation result above; on a
    raw basis retain adaptation as a hypothesis rather than inferring it from `Locally`.
 
+*Needs:* §0.3; GeneralTheoryOfProcesses §2.5, §2.6; Mathlib `ProbabilityTheory.Locally`,
+`ProbabilityTheory.IsLocalizingSequence`, `ProbabilityTheory.IsStable`,
+`Martingale.stoppedValue_ae_eq_condExp_of_le_of_countable_range`; Tau Ceti
+`TauCeti.Probability.Martingale.Local.Centering`, `TauCeti.Probability.Martingale.Local.Dominated`,
+`TauCeti.Probability.Martingale.Local.Nonnegative`,
+`TauCeti.Probability.Martingale.Local.UniformIntegrable`.
+
+**Checks.**
+
+- A martingale with càdlàg paths is a local martingale through the constant localizing sequence `τ_n=∞`
+  (native `isLocalizingSequence_const_top`); the indicator `1_{0<∞}` is 1, so every stopped
+  stage is the process itself.
+- A constant process `X_t=ξ` with ξ `F_0`-measurable and not integrable (a Cauchy
+  variable) is a local martingale: `τ_n=0` on `{|ξ|>n}` and `∞` otherwise is a stopping
+  time because `{|ξ|>n}∈F_0`, the stages `1_{0<τ_n}ξ=ξ1_{|ξ|≤n}` are bounded constant
+  martingales, and `τ_n→∞` since ξ is finite. Without the indicator the stopped process
+  is ξ itself, not integrable, so a convention without the time-zero indicator rejects this
+  example; this is the convention the dictionary with the centered form `X−X₀` records.
+- `B²−t` is a local martingale (a martingale) while `B²` is not: a nonnegative local
+  martingale is a supermartingale, and `E[B_t²]=t` increases. A sign error in the bracket
+  compensation would accept `B²+t` instead.
+- If U is uniform on [0,1] and F_t=σ(U), then X_t=1_(t=U) is a martingale,
+  while stopping at U gives 1_(U≤t), which is not a martingale: bare `Martingale` is not stable
+  under arbitrary stopping. The paths of X are not right-continuous at U, so the stability of
+  martingales with càdlàg paths does not apply to X.
+
 ### 2.5 Doob–Meyer
 
-On a usual basis, stated in the native typeclass form
-   `[P.IsComplete] [Filtration.IsRightContinuous 𝓕]` together with
-   `hcomplete : ∀ A, MeasurableSet A → P A = 0 → MeasurableSet[𝓕 0] A`, construct the
-   unique predictable càdlàg integrable increasing compensator starting at 0 for a càdlàg
-   class-D submartingale. Build discrete compensators,
-   approximation/compactness/uniform-integrability and predictable-limit machinery; localization
-   gives the class-DL form. A statement carrying the compensator as a hypothesis does not
-   construct it. Expose predictable brackets for locally square-integrable martingales and
-   the continuous square decomposition used by S4.
+The Doob–Meyer decomposition is the case `ι = ℝ≥0` of GeneralTheoryOfProcesses Layer 3. Under
+the usual conditions `[F.IsRightContinuous] [F.IsComplete P]`, a càdlàg submartingale of class D
+is the sum of a martingale and of a unique predictable càdlàg integrable increasing process
+starting at 0, its compensator (GeneralTheoryOfProcesses §3.2, with the uniqueness of
+GeneralTheoryOfProcesses §3.3). A càdlàg submartingale of class DL, and a càdlàg local
+submartingale, have the same decomposition, with a martingale, respectively a local martingale
+(GeneralTheoryOfProcesses §3.4). The discrete compensators along finite
+meshes, their uniform integrability and the Komlós limit are GeneralTheoryOfProcesses §§3.1–3.2.
+A statement carrying the compensator as a hypothesis does not construct it. The compensator of a
+process of locally integrable variation is GeneralTheoryOfProcesses §4.6 (`IsPredictableCompensator`,
+`compensator`).
 
-   The exact usual-basis interface for this dictionary is `[P.IsComplete]`
-   `[Filtration.IsRightContinuous 𝓕]` and
-   `hcomplete : ∀ A : Set Ω, MeasurableSet A → P A = 0 → MeasurableSet[𝓕 0] A`.
-   This last premise says ambient-measurable null sets are already visible at time zero; it is
-   not inferred merely from right continuity or from completion of a different measure space.
-   In particular, if a proof uses a usual-augmentation predicate on
-   `NullMeasurableSpace Ω P` with `P.completion`, it must separately construct the same-space
-   transfer to these typeclasses and this `hcomplete` premise; S2.5's statement uses the
-   displayed interface directly.
-   Own the counting-process/Stieltjes dictionary on the same usual basis. Let N be an adapted
-   process whose paths are ℕ-valued, nondecreasing and right-continuous with `N₀=0` and jumps
-   of size one, with `E[N_t]<∞` for every t. It is a class-DL submartingale, since `0≤N_τ≤N_T`
-   for stopping times τ≤T. Construct its predictable increasing càdlàg Doob–Meyer compensator
-   A, `A₀=0`, so that N−A is a martingale (Protter, Chapter III). Turn each path of N and of A
-   into its locally finite Stieltjes measure `ν_N(ω)`, `ν_A(ω)` on `ℝ≥0`, with
-   `ν_A((s,t])=A_t−A_s` and zero mass at 0, using S0.0's restriction/endpoint API. Prove that
-   `ω↦ν_A(ω)` is measurable for the evaluation σ-algebra on measures, and prove the dual
-   predictable projection identity `E∫H dν_N=E∫H dν_A` for every nonnegative predictable H,
-   first on the generators `(s,t]×F` with F∈F_s and `{0}×F` with F∈F₀, then by monotone class
-   on each finite horizon and monotone convergence in the horizon. Conversely, a predictable
-   increasing càdlàg A' with `A'₀=0` satisfying this identity for every nonnegative predictable
-   H makes N−A' a martingale and is indistinguishable from A by Doob–Meyer uniqueness. For
-   S0.6's regularized rate-α Poisson process A_t=αt: the deterministic process is predictable
-   and S2.1 makes `N_t−αt` a martingale.
-   On a usual basis prove the continuous-filtration characterization: every stopping
-   time is predictable up to the stated a.s. qualification iff every real càdlàg
-   local martingale has a continuous indistinguishable version. Build the needed
-   jump API here: enumerate the jumps of a càdlàg adapted process by stopping times,
-   construct the accessible/totally-inaccessible splitting and their predictable
-   compensators after bounded localization, and relate predictable jumps to the
-   conditional jump mean at F_(τ−). Prove the two implications with these interfaces;
-   S0.5 supplies the predictable section/announcement theorem, predictable-time
-   evaluation at F_(τ−), and the basic predictable-ray generation. In the
-   all-stopping-times-predictable direction use optional-ray generation to
-   get optional⊆predictable, then evaluate martingale jumps at predictable
-   times. In the converse use the predictable compensator of the stopped
-   counting process of a single jump and the predictable graph criterion,
-   then apply S0.5's proved graph-to-announcement result.
+Prove the dictionary between these hypotheses and the form `[P.IsComplete]`
+`[F.IsRightContinuous]` together with
+`hcomplete : ∀ A : Set Ω, MeasurableSet A → P A = 0 → MeasurableSet[F 0] A`: each implies the
+other, since under either every P-null set is measurable and lies in `F 0`. The premise
+`hcomplete` says that ambient-measurable null sets are already visible at time zero; it is not
+inferred merely from right continuity or from completion of a different measure space. A proof
+that uses a usual-augmentation predicate on `NullMeasurableSpace Ω P` with `P.completion`
+constructs the same-space transfer to these hypotheses.
+
+The predictable bracket ⟨M⟩ of a locally square-integrable martingale is SemimartingaleIntegration
+§2.2 (`predQuadVariation`): the predictable increasing process starting at 0 with `M²−⟨M⟩` a
+local martingale. For a continuous local martingale M, ⟨M⟩ has continuous paths: its jump at a
+predictable time T is `E[(ΔM_T)²|F_(T−)]=0` (SemimartingaleIntegration §2.5, target 4), and a
+predictable càdlàg process does not jump at totally inaccessible times (GeneralTheoryOfProcesses
+§4.8, target 6). This is the continuous square decomposition `M²−M₀²−⟨M⟩` used by S4.
+
+Own the counting-process/Stieltjes dictionary at time `ℝ≥0`, the case of
+GeneralTheoryOfProcesses §3.3 and §4.6, on a usual basis. Let N be an adapted
+process whose paths are ℕ-valued, nondecreasing and right-continuous with `N₀=0` and jumps
+of size one, with `E[N_t]<∞` for every t. It is a class-DL submartingale, since `0≤N_τ≤N_T`
+for stopping times τ≤T. Its compensator A is predictable, increasing and càdlàg with `A₀=0`,
+and N−A is a martingale (Protter, Chapter III). Turn each path of N and of A
+into its locally finite Stieltjes measure `ν_N(ω)`, `ν_A(ω)` on `ℝ≥0`, with
+`ν_A((s,t])=A_t−A_s` and zero mass at 0 (§0.0). The map `ω↦ν_A(ω)` is measurable for the
+evaluation σ-algebra on measures (GeneralTheoryOfProcesses §3.3, target 1, and §4.3, target 4),
+and the dual predictable projection identity `E∫H dν_N=E∫H dν_A` holds for every nonnegative
+predictable H (GeneralTheoryOfProcesses §4.6, target 8). Conversely, a predictable
+increasing càdlàg A' with `A'₀=0` satisfying this identity for every nonnegative predictable
+H makes N−A' a martingale and is indistinguishable from A: two predictable increasing processes
+with the same Doléans measure are indistinguishable (GeneralTheoryOfProcesses §4.6, target 8). For
+S0.6's regularized rate-α Poisson process A_t=αt: the deterministic process is predictable
+and S2.1 makes `N_t−αt` a martingale.
+
+On a usual basis prove the continuous-filtration characterization: every stopping
+time is predictable up to the stated a.s. qualification iff every real càdlàg
+local martingale has a continuous indistinguishable version. The jump interfaces are those of
+GeneralTheoryOfProcesses at time `ℝ≥0`: the jump set of a càdlàg adapted process is the disjoint
+union of the graphs of countably many stopping times, each accessible or totally inaccessible, and
+is covered by the graphs of countably many predictable times and totally inaccessible times
+(GeneralTheoryOfProcesses §§1.10–1.11); compensators exist for processes of locally integrable
+variation (GeneralTheoryOfProcesses §4.6) and have the jumps of GeneralTheoryOfProcesses §4.8; and
+the jump of a local martingale at a predictable time τ, when it is integrable, has conditional
+mean 0 given `F_(τ−)`, and a predictable càdlàg martingale has no jumps
+(GeneralTheoryOfProcesses §4.5). In the
+all-stopping-times-predictable direction, the optional σ-algebra, generated by the intervals
+`[τ,∞)` of stopping times (GeneralTheoryOfProcesses §1.4), is contained in the predictable one, so after localization an
+adapted càdlàg local martingale is predictable and has no jumps. In the converse direction, for
+a stopping time T the compensator A of the single jump `1_[T,∞)` exists and `1_[T,∞)−A` is a
+local martingale, hence without jumps; the graph of T then agrees, up to an evanescent set, with
+the predictable set `{ΔA=1} ∪ ({0}×{T=0})` (the jump at time 0 is 0 by convention, so the part
+of the graph at 0 is added separately), and T is predictable by the graph criterion of
+GeneralTheoryOfProcesses §1.3, with an announcing sequence by §0.5.
+
+*Needs:* §0.0, §0.5, §0.6, §2.1, §2.2; GeneralTheoryOfProcesses §§1.3–1.4, §§1.10–1.11,
+§§3.1–3.4, §4.3, §4.5, §4.6, §4.8; SemimartingaleIntegration §2.2, §2.5.
 
 ### Examples
 
@@ -1275,7 +1245,7 @@ For B, the martingale B²−t starts at 0 and has expectation 0; B² alone has e
 
 ### Dependencies
 
-*Needs:* Layer 0 augmentation and stopping; Mathlib discrete martingales and sampling; Layer 1 Brownian laws for Brownian examples. Poisson examples and the first-jump result in §2.3 use Layer 0.6 and the announcing-sequence definitions of §0.5. Doob–Meyer uses the complete right-continuous basis specified in §2.5.
+*Needs:* §0.3, §0.6, Layer 1; Mathlib discrete martingales, conditional expectations and sampling.
 
 ## Layer 3: Stochastic integration and finite variation
 
@@ -1296,32 +1266,34 @@ is Lebesgue measure times `P`).
 - The time-zero slice has mass zero; restricting to a smaller horizon agrees with its trim.
 - Predictable L² classes are unchanged by equality almost everywhere for this measure.
 
+The predictable measures of increasing processes and of square-integrable martingales are the
+case `ι = ℝ≥0` of GeneralTheoryOfProcesses §3.3 and SemimartingaleIntegration §2.2. On a usual
+basis, the nonnegative predictable measure λ_Z of a càdlàg class-DL submartingale Z is the
+Doléans measure `doleansMeasureOfMono P A_Z` (GeneralTheoryOfProcesses §3.3) of its compensator
+A_Z (§2.5). It gives zero mass to time 0, has rectangle values
+`λ_Z((s,t]×A)=E[1_A(Z_t−Z_s)]=E∫1_A dA_Z` for A∈F_s (GeneralTheoryOfProcesses §3.3, target 3), is
+finite on finite horizons, and is determined by these values. For a right-continuous
+nonnegative submartingale, the finite-horizon class-D bound is GeneralTheoryOfProcesses §2.7
+(target 2). For a càdlàg L² martingale M, the Doléans measure μ_M is
+`predQuadVariationMeasure M` (SemimartingaleIntegration §2.2), so that `μ_M(A)=E∫1_A d⟨M⟩`
+(Karatzas–Shreve, §3.2, where this identity is the definition of `μ_M`; Protter, Chapter III,
+for the Doob–Meyer decomposition and the compensator that `λ_Z` and `⟨M⟩` encode). Prove its
+rectangle value `μ_M((s,t]×A)=E[1_A(M_t−M_s)²]`, A∈ℱ_s, its finiteness on finite horizons and
+its uniqueness from these values. Its Brownian specialization on [0,T] is the trim of
+`(timeMeasure T).prod P` to `F.predictable`: there ⟨B⟩_t=t, and Tau Ceti's
+`Filtration.predictableMeasure` is the trim of the Doléans measure of t↦min t T
+(GeneralTheoryOfProcesses §4.6, target 11). The compensated rate-α Poisson specialization is α
+times that trim, since `(N_t−αt)²−αt` is a martingale (S2.1).
+
+*Needs:* §2.1, §2.5; GeneralTheoryOfProcesses §2.7, §3.3, §4.6; SemimartingaleIntegration §2.2;
+Mathlib `Measure.trim`, `Measure.prod`, `MeasureTheory.Lp`.
+
 **Checks.**
 
 - At T=0 the measure is zero and every L² class is the zero class.
 - For P(Ω)=1 and T=2, the constant-one squared norm is 2, not 1.
 - For A∈F₁ of probability 1/2, the rectangle (1,3]×A has mass 1 at horizon 3;
   using its right endpoint in place of its length would give 3/2.
-
-On a usual basis construct the nonnegative
-   predictable measure of a càdlàg class-DL submartingale Z, with rectangle
-   value `λ_Z((s,t]×A)=E[1_A(Z_t−Z_s)]` for A∈F_s and zero mass at time 0. Consume
-   S2.5's compensator on each finite horizon, identify the measure with
-   `E∫1_A dA_Z`, and prove consistency, local finiteness and uniqueness by
-   rectangles. For a right-continuous nonnegative submartingale, prove the
-   finite-horizon class-D bound by domination by conditional expectations of
-   its terminal value; apply S2.2's càdlàg regularization and identify the
-   right-continuous version. This supplies the source's positive-submartingale
-   construction with its filtration and version hypotheses explicit.
-   For a càdlàg L² martingale M specialize the same construction to Z=M² on
-   predictable sets, zero mass at time 0 and rectangle value
-   `μ_M((s,t]×A)=E[1_A(M_t−M_s)²]`, A∈ℱ_s. Prove countable additivity, finiteness on
-   finite horizons for L² martingales, uniqueness and the predictable-bracket representation
-   `μ_M(A)=E∫1_A d⟨M⟩` (Karatzas–Shreve, §3.2, where this identity is the definition of
-   `μ_M`; Protter, Chapter III, for the Doob–Meyer decomposition and the compensator that
-   `λ_Z` and `⟨M⟩` encode); its Brownian
-   specialization on [0,T] is the trim of `(timeMeasure T).prod P` to
-   `F.predictable`; the compensated rate-α Poisson specialization is α times that trim.
 
 ### 3.2 simple-process completion
 
@@ -1330,30 +1302,27 @@ Construct the Brownian integral directly on an arbitrary
    dt×P restricted to the predictable sigma algebra, elementary predictable integrands and
    `E[(ξ(B_t−B_s))²]=E[ξ²](t−s)` for ξ∈L²(F_s) to prove orthogonality and the isometry.
    Complete and localize this construction with the stated representative and measurability
-   adapters. Define `ElementaryIntegrand F` as a finite grid `s₀≤s₁≤…≤sₙ` with bounded
-   `F_(sᵢ)`-measurable heights `ξᵢ`, its process `Σᵢ ξᵢ1_(sᵢ,sᵢ₊₁]` and its elementary
-   integral `Σᵢ ξᵢ(B_(t∧sᵢ₊₁)−B_(t∧sᵢ))`, named `ElementaryIntegrand.toProcess`
-   and `ElementaryIntegrand.integral`.
-
-**Checks.**
-
-- The empty grid (`n=0`) has process 0 and integral 0; repeated grid times `s_i=s_{i+1}`
-  contribute the empty interval `(s_i,s_i]` and the increment `B_{t∧s_i}−B_{t∧s_i}=0`.
-- The one-step grid 1,3 with height 2 has process `2·1_{(1,3]}` and integral
-  `2(B_{t∧3}−B_{t∧1})`: at `t=1` the process is 0 and the integral is 0, which a
-  closed-interval convention `[1,3]` gets wrong (process 2 at `t=1`), and at `t=5` the
-  integral is `2(B_3−B_1)`.
-- A right-endpoint convention `ξ_i` measurable at `s_{i+1}` would admit `ξ=B_3−B_1` on the
-  grid 1,3, whose "integral" `(B_3−B_1)²` has mean 2, not 0; the `F_{s_i}`-measurability
-  of the height is what makes every elementary integral centered.
+   adapters. The elementary predictable integrands are the simple processes of
+   GeneralTheoryOfProcesses §1.12 with real heights (`SimpleProcess ℝ F`), in particular the
+   grid processes `SimpleProcess.ofGridSeq s n ξ` of a finite nondecreasing grid `s₀≤s₁≤…≤sₙ` with
+   bounded `F_(sᵢ)`-measurable heights `ξᵢ`: the process `Σᵢ ξᵢ1_(sᵢ,sᵢ₊₁]`, with elementary
+   integral `(V ● B)_t=Σᵢ ξᵢ(B_(t∧sᵢ₊₁)−B_(t∧sᵢ))`. SemimartingaleIntegration §1.1 (target 8)
+   replaces Tau Ceti's `ElementaryIntegrand`, the real grid case, by simple processes and
+   restates its Brownian users.
 
    Define `IsItoIntegral F P B H I` to require `IsStronglyPredictable F H`, that I has
-   almost surely continuous paths and that for every t some elementary integrands Kₙ satisfy
+   almost surely continuous paths and that for every t some grid processes
+   `Kₙ = SimpleProcess.ofGridSeq sₙ mₙ ξₙ` (GeneralTheoryOfProcesses §1.12) satisfy
    `∫_(0,t] |Kₙ−H|² ds → 0` in probability, the energy being a lower Lebesgue integral, while
-   their elementary integrals at t converge in probability to `I_t`.
+   their elementary integrals `(Kₙ ● B)_t` converge in probability to `I_t`. Approximation by
+   arbitrary real simple processes gives the same predicate (SemimartingaleIntegration §1.1,
+   target 8, restates Tau Ceti's
+   `TauCeti.Probability.isItoIntegral_iff_exists_elementaryIntegrand_approx` for simple
+   processes).
    - For a filtered Brownian B and H locally Brownian-integrable, prove
      `exists_isItoIntegral`: some strongly progressive I with `IsItoIntegral F P B H I` is a
-     local martingale (Karatzas–Shreve, Brownian Motion and Stochastic Calculus, §3.2.D).
+     native local martingale, `Locally (fun Y => Martingale Y F P) F I P` (§2.4)
+     (Karatzas–Shreve, Brownian Motion and Stochastic Calculus, §3.2.D).
    - For a filtered Brownian B, prove `isItoIntegral_unique`: two Itô integrals of the same H
      are indistinguishable. Route: for elementary L, `P(|∫L dB|_t ≥ ε) ≤ δ/ε² + P(∫₀ᵗL² ≥ δ)`,
      applied to the difference of two approximating sequences, then a.s. continuity on a
@@ -1365,34 +1334,10 @@ Construct the Brownian integral directly on an arbitrary
      Strong progressivity is a hypothesis because the predicate fixes I only up to
      indistinguishability, and an arbitrary version need not be adapted to a raw filtration.
 
-   **Checks.**
-
-   - A deterministic nonmeasurable indicator H=1_A, where A and its complement have
-     inner measure zero in every bounded positive-time interval, is excluded by
-     predictability. Without that requirement the lower square errors for both K=0
-     and K=1 would be zero, admitting the incompatible integrals 0 and B.
-   - For measurable H=0 the unit approximant has square error t; for H=1 the zero
-     approximant has square error t. At t=1 both errors equal 1, so neither wrong
-     constant sequence converges in energy to its proposed integrand.
-   - At t=0 the horizon measure `timeMeasure 0` is zero and every elementary integral
-     vanishes, so `IsItoIntegral` forces `I₀=0` a.s.
-   - For H=1 the one-step integrand with grid `0≤t` and height 1 has zero energy and
-     elementary integral `B_t−B_0=B_t`; with uniqueness this forces `I_t=B_t` a.s., which
-     excludes the zero process and every rescaling `cI`, c≠1.
-   - Isometry at H=1: `E[B_t²]=t` and `((timeMeasure t).prod P)`-integral of 1 is t.
-   - Non-example: if `∫₀ᵗH²ds=∞` on an event of positive probability, every bounded
-     elementary K has infinite energy `∫|K−H|²` there, so no Itô integral exists; a Bochner
-     energy would return the junk value 0 and accept K=0.
-
-   On a usual basis, after S3.1 is available, prove its Doléans measure for B equals
-   the trim of `(timeMeasure T).prod P` to `F.predictable` on every finite horizon,
-   and identify the two integral constructions by their elementary values and completion.
-   For the general S3.1 measure, predictable rectangles generate dense simple/step
-   processes in L²(μ_M). Construct representation-independent elementary integrals,
-   increment orthogonality and the isometry; extend to a genuine real linear isometry
-   `L²(μ_M|[0,T])→L²(P)` and CLM. For vector integrands/noise build the Hilbert–Schmidt
-   isometry/cross-isometry and coordinate/isometry transport. State the trimmed predictable
-   measure and ambient product-measure dictionary; measurability is not an informal extra
+   For vector integrands/noise build the Hilbert–Schmidt
+   isometry/cross-isometry and coordinate/isometry transport. The trimmed predictable
+   measure and ambient product-measure dictionary is SemimartingaleIntegration §1.2 (target 1)
+   for the measure `(timeMeasure T).prod P`; measurability is not an informal extra
    assumption on an L² representative.
    For Brownian integration, S0.2's predictable-representative adapter extends the integral
    to progressively measurable inputs through their dt×P-a.e. classes; prove all finite-
@@ -1407,24 +1352,78 @@ Construct the Brownian integral directly on an arbitrary
    indistinguishable raw version. For S9 equations, use the predictable representative of
    σ(t,X_t), retaining the declared Borel coefficient hypotheses and original initial data.
 
+*Needs:* §0.2, §2.4, Layer 1; GeneralTheoryOfProcesses §1.12; SemimartingaleIntegration §1.1,
+§1.2;
+Mathlib `MeasureTheory.Lp`, `MeasureTheory.condExp`; Tau Ceti
+`TauCeti.Probability.Finance.SimpleStrategy.Basic`.
+
+**Checks.**
+
+- The grid process `SimpleProcess.ofGridSeq` of the empty grid (`n=0`) has process 0 and integral
+  0; repeated grid times `s_i=s_{i+1}` contribute the empty interval `(s_i,s_i]` and the
+  increment `B_{t∧s_i}−B_{t∧s_i}=0`.
+- The one-step grid 1,3 with height 2 has process `2·1_{(1,3]}` and integral
+  `2(B_{t∧3}−B_{t∧1})`: at `t=1` the process is 0 and the integral is 0, which a
+  closed-interval convention `[1,3]` gets wrong (process 2 at `t=1`), and at `t=5` the
+  integral is `2(B_3−B_1)`.
+- A right-endpoint convention `ξ_i` measurable at `s_{i+1}` would admit the bounded height
+  `ξ=sign(B_3−B_1)` on the grid 1,3, whose "integral" `|B_3−B_1|` has mean `2/√π`, not 0; the
+  `F_{s_i}`-measurability of the height is what makes every elementary integral centered.
+- A deterministic nonmeasurable indicator H=1_A, where A and its complement have
+  inner measure zero in every bounded positive-time interval, is excluded by
+  predictability. Without that requirement the lower square errors for both K=0
+  and K=1 would be zero, admitting the incompatible integrals 0 and B.
+- For measurable H=0 the unit approximant has square error t; for H=1 the zero
+  approximant has square error t. At t=1 both errors equal 1, so neither wrong
+  constant sequence converges in energy to its proposed integrand.
+- At t=0 the horizon measure `timeMeasure 0` is zero and every elementary integral
+  vanishes, so `IsItoIntegral` forces `I₀=0` a.s.
+- For H=1 the one-step integrand with grid `0≤t` and height 1 has zero energy and
+  elementary integral `B_t−B_0=B_t`; with uniqueness this forces `I_t=B_t` a.s., which
+  excludes the zero process and every rescaling `cI`, c≠1.
+- Isometry at H=1: `E[B_t²]=t` and `((timeMeasure t).prod P)`-integral of 1 is t.
+- Non-example: if `∫₀ᵗH²ds=∞` on an event of positive probability, every bounded
+  elementary K has infinite energy `∫|K−H|²` there, so no Itô integral exists; a Bochner
+  energy would return the junk value 0 and accept K=0.
+
 ### 3.3 integral process
 
-Truncation at t, mean-zero martingale, strongly progressive
-   selected continuous/càdlàg process,
-   L² continuity in the continuous case, Doob uniform approximation, linearity, AE integrand
-   congruence, indistinguishability, multiplier rule for bounded ℱ_s-measurable variables,
-   deterministic/optional stopping and restriction/concatenation (Karatzas–Shreve, §3.2.B,
-   Proposition 3.2.10, for the martingale, continuity, linearity and bracket properties;
-   Revuz–Yor, Chapter IV, §2, for the stopping and associativity identities). Prove continuity of the
-   integrator implies continuity of the integral, not merely separate-time L² limits.
+On a usual basis, the Doléans measure of B on every finite horizon T is the trim of
+`(timeMeasure T).prod P` to `F.predictable` (§3.1). Identify the two integral constructions
+by their elementary values and completion: the L² Brownian integral of §3.2 on [0,T] is the
+isometric integral `stochasticIntegralL2` of SemimartingaleIntegration §2.3 against the stopped
+process `B^T`, since both are continuous linear maps into L² that agree with the elementary
+integral on simple processes, which are dense (SemimartingaleIntegration §1.2, target 4). For a
+square-integrable martingale M, the density of simple processes in L²(μ_M), the independence of
+elementary integrals from their presentation, increment orthogonality, the isometry and its
+extension to a continuous linear map are the case `ι = ℝ≥0` of GeneralTheoryOfProcesses §1.12
+(target 9) and SemimartingaleIntegration §1.2 and §2.3; for real M and real integrands it is a
+real linear isometry `L²(μ_M|[0,T])→L²(P)`.
+
+The integral process against a square-integrable martingale is the case `ι = ℝ≥0` of
+SemimartingaleIntegration §2.3 and §5.4. For M∈ℳ² and V∈L²(⟨M⟩), `V·M` is a mean-zero
+square-integrable martingale with càdlàg paths, null at 0, linear in V, unchanged when V changes on
+a μ_M-null set, unique up to indistinguishability, and it commutes with stopping at
+deterministic and optional times (SemimartingaleIntegration §2.3, targets 4–5). The multiplier
+rule for bounded `ℱ_s`-measurable variables on `(s,∞)` and the restriction/concatenation of
+time intervals are the associativity and locality of SemimartingaleIntegration §5.4 (targets 4
+and 7), and the jump of the integral is `VΔM` (SemimartingaleIntegration §5.4, target 2), so continuity of the integrator
+implies continuity of the integral, not merely separate-time L² limits (Karatzas–Shreve, §3.2.B,
+Proposition 3.2.10, for the martingale, continuity, linearity and bracket properties;
+Revuz–Yor, Chapter IV, §2, for the stopping and associativity identities). Truncation at t, L²
+continuity in t in the continuous case and Doob's uniform approximation follow with Doob's L²
+inequality (SemimartingaleIntegration §2.1, target 3). At time `ℝ≥0`, select the strongly
+progressive continuous or càdlàg version of the integral.
    Identify the deterministic-integrand Gaussian map of S1.3 with this integral by the
    common elementary-integrand formula and L² continuity.
-   For `Y=∫X dM` prove the measure identity `μ_Y(A)=∫_A X²dμ_M` on every
-   predictable set, first on rectangles by conditional isometry, then by
-   measure uniqueness; it is the measure form of the bracket identity
-   `⟨∫X dM⟩=∫X² d⟨M⟩` (Karatzas–Shreve, Proposition 3.2.10). State the finite-horizon
-   L² hypotheses and identify
-   the actual with-density measure. This proof precedes S4's bracket formula.
+   For `Y=∫X dM` the measure identity `μ_Y(A)=∫_A X²dμ_M` on every
+   predictable set is the measure form of the bracket identity
+   `⟨∫X dM⟩=∫X² d⟨M⟩` (Karatzas–Shreve, Proposition 3.2.10): SemimartingaleIntegration §5.2
+   (target 3) for bounded X and §8.5 (target 9) for X with `∫X² d⟨M⟩` finite. State the
+   finite-horizon L² hypotheses and identify the actual with-density measure.
+
+*Needs:* §1.3, §3.1, §3.2; GeneralTheoryOfProcesses §1.12; SemimartingaleIntegration §1.2,
+§2.1, §2.3, §5.2, §5.4, §8.5.
 
 ### 3.4 localization
 
@@ -1439,19 +1438,18 @@ pathwise square energy on every finite horizon outside one common null set.
 - Both domains are stable under addition, scalar multiplication and predictable stopping.
 - Product-a.e. equal predictable representatives yield the same integral up to indistinguishability.
 
-**Checks.**
-
-- H=2 has expected and pathwise energy 4T, hence belongs to both domains.
-- H(t)=1/sqrt(t) for t>0 has infinite energy on (0,1]; it belongs to neither domain.
-- For an independent F₀ Cauchy variable Z, H(t)=Z has finite pathwise energy TZ²,
-  but infinite expected energy at T=1; locality does not mean global L².
-
-First work on a usual basis. Predictable integrands locally square integrable against the bracket;
-   construct integrals by compatible stopped integrals and prove independence of localizers,
-   locality on stochastic intervals and substitution `∫Z d(∫X dM)=∫ZX dM` with its domain
-   equivalence. Continuous adapted integrands are locally integrable against continuous local
-   martingales. Finite-horizon Brownian progressive integrands with ∫‖H‖²dt<∞ a.s. receive a
-   predictable equivalence class; state rather than erase that projection step.
+Integrands locally square integrable against the bracket, and the integral against local
+martingales, are the case `ι = ℝ≥0` of SemimartingaleIntegration Layer 5. On a usual basis, for
+an adapted locally square-integrable martingale N with càdlàg paths and a predictable X with
+`∫₀ᵗX² d⟨N⟩<∞` almost surely for every t, X∈L(N) and `∫X dN` is a locally square-integrable
+martingale (SemimartingaleIntegration §8.5, target 9). The integral is determined by compatible
+stopped integrals, independently of the localizers, is local on stochastic intervals, and
+satisfies the substitution `∫Z d(∫X dM)=∫ZX dM` with its domain equivalence
+(SemimartingaleIntegration §5.4, targets 3, 4 and 7, and §5.5, target 2). Locally bounded
+predictable integrands, in particular continuous adapted ones, belong to L(X) for every
+semimartingale X (SemimartingaleIntegration §5.3, target 3). Finite-horizon Brownian progressive
+integrands with ∫‖H‖²dt<∞ a.s. receive a predictable equivalence class; state rather than erase
+that projection step.
    Make the continuous-integrand localizer explicit. Work with the centered
    integrator `M−M₀`, whose integral equals that against M, and stop at n
    and at the first time `|M−M₀|∨|X|≥n`, using everywhere-continuous adapted versions.
@@ -1483,11 +1481,50 @@ First work on a usual basis. Predictable integrands locally square integrable ag
    must likewise export raw adaptation and native localizing sequences; a construction on
    the completed space alone is insufficient.
 
+   **Identification with the semimartingale integral.** On a usual basis, let B be a filtered
+   Brownian motion with continuous paths. It is a continuous martingale, hence a semimartingale
+   (SemimartingaleIntegration §3.1), and ⟨B⟩_t=t (§3.1). Prove that for every predictable H
+   with `∫₀ᵗH_s²ds<∞` almost surely for every t (`LocallyBrownianIntegrable F P H`), H belongs to
+   L(B) for the scalar multiplication and every Itô integral I with `IsItoIntegral F P B H I` is
+   indistinguishable from `H ●[F, P] B` (`semimartIntegral`, SemimartingaleIntegration §5.3).
+   Route: both integrals are continuous extensions of the elementary integral. For bounded
+   predictable H, the Itô integral agrees with `H ● B` on simple processes, is linear, and
+   satisfies dominated convergence uniformly on compacts in probability, by the Itô isometry
+   and Doob's L² inequality, as the integral of SemimartingaleIntegration §4.3 does
+   (SemimartingaleIntegration §4.5, target 3); so the property "the Itô integral of H is indistinguishable from
+   `H ●[F, P] B`" holds for simple processes and passes to sums and to dominated limits, and the
+   monotone class principle of SemimartingaleIntegration §4.3 (target 10), as in the uniqueness
+   theorem of SemimartingaleIntegration §4.6, gives it for every bounded predictable H (that
+   integral is `semimartIntegral` on locally bounded integrands, SemimartingaleIntegration §5.3,
+   target 3). For general H, the energy
+   localizer τ_n above gives `∫₀^(τ_n)H²ds≤n`, so H is in the decomposition class of B and
+   belongs to L(B) by Mémin's theorem (SemimartingaleIntegration §5.5, target 1). The integrals
+   of the truncations `H1_{|H|≤k}` converge to `H ●[F, P] B` in the Émery topology
+   (SemimartingaleIntegration §5.3, target 2), hence uniformly on compacts in probability
+   (SemimartingaleIntegration §5.1, target 2), and they converge in the same sense to the Itô integral of H, by the Itô
+   isometry on each stopped stage `[0,τ_n]` and Doob's L² inequality; limits uniformly on
+   compacts in probability are unique up to indistinguishability (SemimartingaleIntegration
+   §4.5, target 1). With §3.3,
+   which identifies the L² Brownian integral with the isometric integral of
+   SemimartingaleIntegration §2.3, the Brownian Itô calculus of this roadmap is the
+   semimartingale calculus of SemimartingaleIntegration for the integrator B.
+
+*Needs:* §2.4, §3.1, §3.2, §3.3; GeneralTheoryOfProcesses §2.5, §2.6; SemimartingaleIntegration
+§2.1, §3.1, §§4.3–4.6, §§5.1–5.5, §8.5.
+
+**Checks.**
+
+- H=2 has expected and pathwise energy 4T, hence belongs to both domains.
+- H(t)=1/sqrt(t) for t>0 has infinite energy on (0,1]; it belongs to neither domain.
+- For an independent F₀ Cauchy variable Z, H(t)=Z has finite pathwise energy TZ²,
+  but infinite expected energy at T=1; locality does not mean global L².
+
 ### 3.5 finite variation and Fubini
 
-Apply S0.0's native BV measure/integral adapters to
-   adapted càdlàg finite-variation paths; prove the resulting random-measure and integral
-   measurability. Include the source's explicit Poisson finite-variation calculation: for S0.6's
+The pathwise Stieltjes integral against adapted càdlàg processes of finite variation, with
+the measurability of their random Stieltjes measures and of the integral process, is the case
+`ι = ℝ≥0` of GeneralTheoryOfProcesses §4.2 and §4.3 (targets 3–4), on the path measures of
+§0.0. Include the source's explicit Poisson finite-variation calculation: for S0.6's
    regularized rate-α Poisson process N with jump times τ_k, `M_t=N_t−αt` and continuous
    adapted X, prove for every ω and every finite horizon that
    `∫_(0,t]X_s dM_s = Σ_{k≥0: 0<τ_k≤t}X_{τ_k} − α∫₀ᵗX_sds`,
@@ -1518,12 +1555,20 @@ Apply S0.0's native BV measure/integral adapters to
    treating this identity as a consequence of the generic stochastic-integral API alone. For càdlàg BV paths F,G, specialize the native
    left-/right-limit product rule
    and obtain `F_tG_t−F₀G₀=∫F₋dG+∫G₋dF+Σ_(0<s≤t)ΔF_sΔG_s` when using
-   left-limit integrands in both integrals. Prove equality with stochastic integrals when both
-   are defined. Continuous finite-variation
-   local martingales are constant. Prove stochastic Fubini on finite parameter/time spaces
+   left-limit integrands in both integrals. Equality with stochastic integrals when both
+   are defined is SemimartingaleIntegration §5.4 (target 1): for an adapted process of
+   finite variation and a predictable integrand integrable for its Stieltjes measures, the
+   integral on L(X) is the pathwise Stieltjes integral (SemimartingaleIntegration §1.1, target 7,
+   for simple processes).
+   Continuous finite-variation local martingales are constant (GeneralTheoryOfProcesses §4.2,
+   target 14, and §4.6, target 10). Prove stochastic Fubini on finite parameter/time spaces
    under explicit square-integrability (and its localized form) (Protter, Chapter IV, §6,
-   Theorems 64–65), including matrix deterministic
+   Theorems 64–65), for the integral `semimartIntegral` of SemimartingaleIntegration §5.3
+   against real semimartingales, including matrix deterministic
    kernels used by linear SDEs. This is a connecting theorem beyond ordinary Bochner Fubini.
+
+*Needs:* §0.0, §0.6, §2.1, §3.3, §3.4; GeneralTheoryOfProcesses §§4.1–4.3, §4.6;
+SemimartingaleIntegration §1.1, §5.3, §5.4.
 
 ### Examples
 
@@ -1531,7 +1576,9 @@ H=2 gives integral 2B and energy 4T. For T=3 the isometry gives 12 on both sides
 
 ### Dependencies
 
-*Needs:* §3.1: Layer 0.0's `timeMeasure` for the Brownian finite-horizon measure, Layer 2.5 for the general predictable measure. §3.2: Layers 0–1, elementary conditional orthogonality and native Lp completion for the direct Brownian integral. §3.3: §3.2 and Layer 2.5. §3.4: §3.3 and Layer 2.4 localization. §3.5: Layer 0.0's finite-variation adapters and §3.3.
+Each section of this layer states its needs. The direct Brownian integral of §3.2 uses
+Layers 0–1, simple processes, elementary conditional orthogonality and native Lp completion,
+and not the Doob–Meyer decomposition.
 
 ## Layer 4: Quadratic variation, covariation and semimartingales
 
@@ -1548,32 +1595,21 @@ Define `IsQuadraticVariation F P M A` to mean that A is
    - For a filtered Brownian B, prove `brownian_quadraticVariation`:
      `IsQuadraticVariation F P B (fun t _ => t)`, since `B_t²−t` is a martingale.
 
-   **Checks.**
-
-   - For M=B the choice `A_t=2t` fails: `B_t²−2t` has drift −t, so it is a strict
-     supermartingale and not a local martingale; `A=0` fails because `E[B_t²]=t≠0`.
-   - For a process constant in time, `M_t=M₀`, the predicate holds with A=0.
-   - Scope: for the compensated Poisson process `N_t−t` the choice `A_t=t` satisfies the
-     predicate (`(N_t−t)²−t` is a martingale since `Var N_t=t`), yet the optional bracket is
-     `[N−t]=N`; the predicate identifies `[M]` only for continuous M, and S4.4 keeps the
-     jump brackets separate.
-
-   Begin with bounded continuous adapted martingales.
-   On the usual augmentation use S3's integral process to form
-   A=M²−M₀²−2∫M dM. Prove the bounded-martingale partition precursor here:
-   S3's isometry and Doob inequality give uniform-in-probability convergence of
-   the left-step stochastic integrals; the telescoping square identity then gives
-   squared-increment sums converging uniformly in probability to A. Use positivity
-   of sums on subintervals and continuous paths to prove A increasing and A₀=0.
-   Prove finite-horizon integrability and the actual square-martingale identity.
-   Select the strongly progressive raw representative from the raw adapted partition
-   approximants and transport conditional identities back across completion.
-   This bounded precursor precedes the general-local partition theorem of S4.2.
-   Then patch S2.4's native bounded stages using QV stopping/uniqueness compatibility.
-   Construct `[M]`, prove continuity/increase/initial0, finite
-   stopped expectation `E[M]_t=E[(M_t−M₀)²]` when applicable, stopping and version invariance,
-   `M²−M₀²−[M]` local martingale and uniqueness. A continuous L² martingale's square
-   decomposition has an integrable increasing term and a genuine martingale term.
+   The quadratic variation of a continuous local martingale is the case `ι = ℝ≥0` of
+   SemimartingaleIntegration Layer 8. On the usual augmentation, a continuous local martingale
+   M is a semimartingale (SemimartingaleIntegration §3.1), and `[M]=M²−M₀²−2∫M dM` is its
+   quadratic variation `semimartQuadVariation` (SemimartingaleIntegration §8.2): adapted,
+   nondecreasing, null at 0, the limit in probability of squared-increment sums along refining
+   partitions, and continuous because `Δ[M]=(ΔM)²=0` (SemimartingaleIntegration §8.2, targets
+   1–3). The process `M²−M₀²−[M]=2∫M dM` is a local martingale (SemimartingaleIntegration §5.6,
+   target 3), `[M]=⟨M⟩` (SemimartingaleIntegration §8.3, target 9, with continuous martingale
+   part M−M₀), `E[M]_t=E[(M_t−M₀)²]` when M is square integrable (SemimartingaleIntegration §8.3,
+   target 5), and stopping and version invariance are SemimartingaleIntegration §8.2 (target 9). Uniqueness: two continuous increasing A with `M²−M₀²−A` a local martingale
+   differ by a continuous local martingale of finite variation null at 0, which vanishes
+   (GeneralTheoryOfProcesses §4.2, target 14). A continuous L² martingale's square
+   decomposition has an integrable increasing term and a genuine martingale term. Select the
+   strongly progressive raw representative from the raw adapted partition approximants and
+   transport conditional identities back across completion.
 
    For QV and integrals choose F-strongly-progressive, a.s.-continuous representatives,
    using S0.2's lagged predictable version after the adapted representative is constructed.
@@ -1583,8 +1619,9 @@ Define `IsQuadraticVariation F P M A` to mean that A is
    stopped M and the progressive QV. Apply descent or the stopped-version adapter to these
    adapted stages through a direct bounded-localizer route. Apply the raw bounded-localizer
    theorem to M first, producing actual raw stops ρ_n whose native stages Zⁿ are
-   bounded martingales. Construct their square identities using the bounded-martingale
-   QV theorem, and prove the localization identity [Zⁿ]=1_(ρ_n>0)[M]^(ρ_n).
+   bounded martingales. Construct their square identities using the usual-basis theorem
+   above for bounded martingales, and prove the localization identity
+   [Zⁿ]=1_(ρ_n>0)[M]^(ρ_n).
    Thus the native ρ_n-stage of M²−M₀²−[M] is literally
    (Zⁿ)²−(Zⁿ₀)²−[Zⁿ], an actual martingale. This one sequence proves the raw
    native Locally conclusion directly. The QV localization and restriction identities
@@ -1594,10 +1631,25 @@ Define `IsQuadraticVariation F P M A` to mean that A is
    stopped-version adapter to its energy-stopped martingale versions. These steps supply
    the raw-F conclusions in S3–S4 without changing the ambient raw sigma-algebra.
 
+*Needs:* Layer 1, Layer 2, Layer 3; GeneralTheoryOfProcesses §2.6, §4.2;
+SemimartingaleIntegration §3.1, §5.6, §8.2, §8.3.
+
+**Checks.**
+
+- For M=B the choice `A_t=2t` fails: `B_t²−2t` has drift −t, so it is a strict
+  supermartingale and not a local martingale; `A=0` fails because `E[B_t²]=t≠0`.
+- For a process constant in time, `M_t=M₀`, the predicate holds with A=0.
+- Scope: for the compensated Poisson process `N_t−t` the choice `A_t=t` satisfies the
+  predicate (`(N_t−t)²−t` is a martingale since `Var N_t=t`), yet the optional bracket is
+  `[N−t]=N`; the predicate identifies `[M]` only for continuous M, and S4.4 keeps the
+  jump brackets separate.
+
 ### 4.2 partition limits
 
 Deterministic vanishing-mesh sums of squared increments converge
-   in probability to `[M]`; bounded continuous M gives L², L² martingales L¹. Prove uniform
+   in probability to `[M]`; bounded continuous M gives L², L² martingales L¹. Along the
+   refining partitions of SemimartingaleIntegration §8.2 (targets 2 and 6) this holds for every
+   semimartingale; for continuous M prove it along every deterministic vanishing-mesh sequence. Prove uniform
    on compact time convergence in probability and weighted sums for bounded continuous adapted
    integrands, with localized extension. For standard Brownian motion on [0,T],
    prove `E[(Q_π−T)²]=2Σ_i(Δt_i)²≤2T·mesh(π)` for every deterministic
@@ -1643,11 +1695,23 @@ Deterministic vanishing-mesh sums of squared increments converge
 
 ### 4.3 mutual variation
 
-Polarization, symmetry/bilinearity, partitions, Stieltjes finite
-   variation, Kunita–Watanabe variation bound, stochastic product decomposition,
-   `[∫H dM,∫K dN]=∫HK d[M,N]` and vector/matrix versions. Adding continuous finite variation
-   preserves QV; build semimartingale decomposition/congruence/localization rather than
-   use local-martingale QV notation on an undefined larger class.
+The mutual variation `[M,N]` is SemimartingaleIntegration §8.2's covariation
+`semimartCovariation`. For continuous local martingales and continuous semimartingales at time
+`ℝ≥0`, its polarization, symmetry and bilinearity, partition sums, finite variation, the
+Kunita–Watanabe inequality and the stochastic product decomposition
+`MN=M₀N₀+∫M dN+∫N dM+[M,N]` are SemimartingaleIntegration §8.2 (targets 1 and 4–7), and
+`[∫H dM,∫K dN]=∫HK d[M,N]` with its vector and matrix versions is SemimartingaleIntegration §8.5
+(targets 4–5 and 7–8). Adding a continuous process of finite variation does not change the
+bracket (SemimartingaleIntegration §8.3, target 1).
+Semimartingales, their decompositions, congruence and localization are SemimartingaleIntegration
+§3.1, rather than local-martingale QV notation on an undefined larger class. A continuous
+semimartingale X has a unique decomposition `X=X₀+M+A` with M a continuous local martingale and
+A a continuous adapted process of finite variation, `M₀=A₀=0`: uniqueness because a continuous
+local martingale of finite variation null at 0 vanishes (GeneralTheoryOfProcesses §4.2, target
+14); existence from the canonical decomposition of X, which is special
+(SemimartingaleIntegration §3.2, targets 3 and 5), whose predictable part has no jumps where X
+has none (GeneralTheoryOfProcesses §4.8).
+   
    Prove `continuous_bdg`, the Burkholder–Davis–Gundy inequalities stated below
    (Baudoin, Lecture 24, the unnumbered theorem headed Burkholder–Davis–Gundy
    inequalities; Revuz–Yor, Chapter IV, §4). For each p>0 choose constants
@@ -1679,17 +1743,26 @@ Polarization, symmetry/bilinearity, partitions, Stieltjes finite
    Export the conjugate-martingale and stochastic-integral maximal bounds used by
    S6 local time/Hardy theory and S9–S10 moment, flow and generator estimates.
 
+*Needs:* §4.1, Layer 2, Layer 3; GeneralTheoryOfProcesses §4.2, §4.8; SemimartingaleIntegration
+§3.1, §3.2, §8.2, §8.3, §8.5.
+
 ### 4.4 jump compatibility
 
-For càdlàg locally L² martingales construct optional QV with
-   `Δ[M]=(ΔM)²`, predictable compensator ⟨M⟩ and mutual brackets (Protter, Chapter II,
-   §6, and Chapter III for the compensator); integral isometry uses
-   the predictable bracket, while semimartingale product/jump Itô uses optional QV. Give
-   `[N−αt]=N` and `⟨N−αt⟩=αt` for S0.6's regularized rate-α Poisson process, whose paths have
-   jumps of size one, up to indistinguishability: `[N−αt]_t=Σ_{s≤t}(ΔN_s)²=N_t`, and its
-   compensator is S2.5's `αt`. Scalar
-   semimartingale integration and jump correction are explicit targets, not an assumption
-   that continuous formulas transfer unchanged.
+For càdlàg locally L² martingales at time `ℝ≥0`, the optional quadratic variation `[M]` with
+`Δ[M]=(ΔM)²` is SemimartingaleIntegration §8.2 (target 3), the predictable compensator ⟨M⟩ is
+SemimartingaleIntegration §2.2, and the mutual brackets are SemimartingaleIntegration §8.2
+(target 4) and §2.2 (target 7) (Protter, Chapter II, §6, and Chapter III for the compensator);
+`[M]=⟨Mᶜ⟩+Σ(ΔM)²` (SemimartingaleIntegration §8.3, target 9). The integral isometry uses the
+predictable bracket (SemimartingaleIntegration §2.3), while the semimartingale product and jump
+Itô formulas use the optional quadratic variation (SemimartingaleIntegration §8.2, target 1, and
+Layer 9). Give
+`[N−αt]=N` and `⟨N−αt⟩=αt` for S0.6's regularized rate-α Poisson process, whose paths have
+jumps of size one, up to indistinguishability: `[N−αt]_t=Σ_{s≤t}(ΔN_s)²=N_t`, since N−αt has
+finite variation (SemimartingaleIntegration §8.3, target 1), and its compensator is S2.5's
+`αt`. Scalar semimartingale integration and the jump corrections of Itô's formula are
+SemimartingaleIntegration §5.3 and Layer 9; continuous formulas do not transfer unchanged.
+
+*Needs:* §0.6, §2.5; SemimartingaleIntegration §2.2, §8.2, §8.3.
 
 ### Examples
 
@@ -1697,7 +1770,10 @@ For M=2B, the bracket at t=3 is 12. For compensated rate-2 Poisson counts at t=3
 
 ### Dependencies
 
-*Needs:* Layer 3 integration and Layer 2 stopping/localization. The BDG route uses stopped L² estimates and the square decomposition; the general Itô formula in Layer 5 is not an input.
+*Needs:* Layer 1, Layer 2, Layer 3; SemimartingaleIntegration §3.1, §8.2.
+
+The BDG route uses stopped L² estimates and the square decomposition; the general Itô formula
+of Layer 5 is not an input.
 
 ## Layer 5: Itô, Stratonovich and exponential calculus
 
@@ -1706,7 +1782,18 @@ For M=2B, the bracket at t=3 is 12. For compensated rate-2 Poisson counts at t=3
 Prove `brownian_ito_C2` for scalar Brownian B and C² f, with a predictable
 representative of f′(B) as in Layer 3: `f(B_t)=f(0)+∫f′(B)dB+½∫f″(B)dt`
 (Karatzas–Shreve, §3.3). Its representative-level Lean statement assumes f′(B)
-is predictable; the general statement uses the adapter and indistinguishable transfer.
+is predictable; the general statement uses the adapter and indistinguishable transfer. It is
+the case X=B of SemimartingaleIntegration §9.1 at time `ℝ≥0`, through `[B]_t=t` (§4.1) and the
+identification of the Itô integral with `semimartIntegral` (§3.4).
+
+Itô's formula for semimartingales is SemimartingaleIntegration Layer 9: for real
+semimartingales (SemimartingaleIntegration §9.1), in finite dimension (SemimartingaleIntegration §9.2) and in
+Hilbert spaces (SemimartingaleIntegration §9.3), with the jump sum and the tensor quadratic variation. For f of class
+C² on all of `ℝ^(m+n)` and the continuous semimartingale `X=(M¹,…,Mᵐ,A¹,…,Aⁿ)`, the case
+`ι = ℝ≥0` of SemimartingaleIntegration §9.2 is
+`f(X_t)=f(X_0)+Σ_i∫∂_if(X)dX^i+½Σ_{i,j≤m}∫∂_{ij}f(X)d[M^i,M^j]`: the jump sum vanishes, and so
+do the brackets with a continuous coordinate of finite variation (SemimartingaleIntegration
+§8.3, target 1). The targets below refine it.
 
 For continuous local martingales `M¹,…,Mᵐ` and continuous adapted
    finite-variation processes `A¹,…,Aⁿ`, prove the C²/C¹ change-of-variables formula on an open
@@ -1716,19 +1803,32 @@ For continuous local martingales `M¹,…,Mᵐ` and continuous adapted
    Pass to simultaneous-time equality using continuous versions. Give Fréchet-derivative,
    coordinate and complex real/imaginary formulations and smooth-map naturality.
 
+*Needs:* §0.0, Layer 3, Layer 4; DifferentialGeometry §0.3; SemimartingaleIntegration §8.2,
+§8.3, §9.1, §9.2.
+
 ### 5.2 semimartingale rules
 
-Product, chain and integration-by-parts identities (Protter, Chapter II, §6, for
-   integration by parts and §7 for Itô's formula with jumps);
-   vector stochastic integrals and transformed SDEs; càdlàg scalar jump Itô formula includes
-   `Σ_{s≤t}(f(X_s)−f(X_{s−})−f'(X_{s−})ΔX_s)` with the correct continuous bracket term.
-   Prove convergence of this sum under localization, not assume it is finite for infinitely
-   many small jumps.
+The product, chain and integration-by-parts identities for semimartingales, and Itô's formula
+with jumps, are the case `ι = ℝ≥0` of SemimartingaleIntegration §8.2 (target 1, integration by
+parts `XY=X₀Y₀+∫X₋dY+∫Y₋dX+[X,Y]`) and Layer 9 (Protter, Chapter II, §6, for
+integration by parts and §7 for Itô's formula with jumps); vector stochastic integrals are the
+integral on L(X) of SemimartingaleIntegration §5.3 for a bilinear pairing. Apply them to
+transformed SDEs. For a real càdlàg semimartingale X and f of class C², state the formula at
+time `ℝ≥0` with the continuous part of the bracket:
+`f(X_t)=f(X_0)+∫_(0,t]f′(X_{s−})dX_s+½∫_(0,t]f″(X_{s−})d[X]ᶜ_s+Σ_{0<s≤t}(f(X_s)−f(X_{s−})−f′(X_{s−})ΔX_s)`,
+where `[X]ᶜ=[X]−Σ(ΔX)²=⟨Xᶜ⟩` (SemimartingaleIntegration §8.3, targets 2 and 9). Derive it from
+SemimartingaleIntegration §9.1, whose jump sum carries the second-order term, and prove that this jump series
+converges absolutely almost surely on each finite horizon, from `Σ_{s≤t}(ΔX_s)²≤[X]_t` and the
+Taylor bound on the compact range of the path after localization, rather than assume it is
+finite for infinitely many small jumps.
+
+*Needs:* Layer 4; SemimartingaleIntegration §5.3, §8.2, §8.3, §9.1.
 
 ### 5.3 Stratonovich
 
-For continuous semimartingales define
-   `∫H∘dX=∫H dX+½[H,X]`, with H itself a continuous semimartingale (Protter, Chapter V,
+For continuous semimartingales (SemimartingaleIntegration §3.1) define
+   `∫H∘dX=∫H dX+½[H,X]`, with `[H,X]` the covariation of SemimartingaleIntegration §8.2 and
+   H itself a continuous semimartingale (Protter, Chapter V,
    §5; Karatzas–Shreve, §3.3). Prove chain/product
    rules, covariance under smooth changes of state and the coefficient drift correction.
    For all continuous semimartingales H,X, prove symmetric-endpoint sums converge in
@@ -1845,7 +1945,10 @@ For f(x)=x², Itô gives B_t²=2∫₀ᵗB_s dB_s+t. At T=1, ∫₀¹B_s dB_s ha
 
 ### Dependencies
 
-*Needs:* Layer 4 brackets, Layer 3 integration and Layer 0.0 finite-variation integration; DifferentialGeometry §0.3 for differential/pullback notation in coordinate changes. Taylor localization and C² approximation are supplied in §5.1.
+*Needs:* §0.0, Layer 3, Layer 4; DifferentialGeometry §0.3; SemimartingaleIntegration §3.1, §8.2.
+
+DifferentialGeometry §0.3 supplies the differential and pullback notation of coordinate changes,
+and §5.1 supplies Taylor localization and C² approximation.
 
 ## Layer 6: Brownian paths, Markov and potential theory
 
@@ -3204,7 +3307,16 @@ Construct SDE solution-law kernels measurable in
 Following Karatzas–Shreve, §5.4, and Revuz–Yor, Chapter VII, §1, define
    `Lf=⟨b,Df⟩+½trace(σσ*D²f)` on its declared smooth test domain and prove
    `f(X_t)−f(X₀)−∫Lf(X_s)ds` local martingale, integrable Dynkin identities and stopped
-   occupation formulas. Equivalence of weak SDE laws with the specified martingale problem. For the reverse
+   occupation formulas. A solution of the martingale problem for `L` is a law on
+   `C([0,∞);ℝ^d)` under which `f(X_t)−f(X₀)−∫_0^t Lf(X_s)ds` is a martingale of the natural
+   filtration for every `f ∈ C_c^∞`; the problem is well posed when there is exactly one solution
+   from every initial law. This form is for coefficients that are deterministic Borel functions of
+   `(t, x)`, locally bounded in time and space; when they depend on `t`, the test functions are
+   `f ∈ C_c^∞` of `(t, x)`, `Lf` includes `∂_t f`, and solutions start at every time `s`. For these
+   coefficients prove the equivalence of weak SDE laws with this
+   martingale problem, for existence and for uniqueness in law (Ethier–Kurtz, Corollary 5.3.4,
+   p. 295). For S9's progressive coefficients, only the local-martingale property of
+   `f(X_t)−f(X₀)−∫Lf(X_s)ds` is claimed: the state alone need not be Markov. For the reverse
    direction consume the unique finite-dimensional Moore–Penrose inverse σ⁺ from
    OperatorTheory/PolarDecomposition PD-C19–PD-C27. Prove Borel measurability of
    A↦A⁺, including rank changes, by identifying that existing inverse with the
@@ -3225,7 +3337,13 @@ Following Karatzas–Shreve, §5.4, and Revuz–Yor, Chapter VII, §1, define
    characterization. A bare-locality input first uses S5.5's predictable-version interface;
    do not claim the arbitrary raw representative is adapted. Rank-changing/degenerate σ must
    not be treated as invertible. Prove conditional-law measurability and strong-Markov
-   well-posedness. For autonomous bounded spatial C_b^4 coefficients prove that C_c^∞ is a
+   well-posedness: in the deterministic coefficient regimes where S9 gives, from every starting
+   time and initial law, a global weak solution (S9.1, S9.3, or S9.2 with its nonexplosion
+   criteria) and uniqueness in law, prove through the equivalence with weak SDE laws that this
+   problem is well posed, that `x ↦ P_x` is measurable and that the solutions are strong Markov.
+   Local Lipschitz continuity alone does not suffice:
+   for `b(x)=x²`, `σ=0` and `X₀=1` the solution `1/(1−t)` explodes at time `1`.
+   For autonomous bounded spatial C_b^4 coefficients prove that C_c^∞ is a
    core for the C₀ Feller generator. Use OneParameterSemigroups Part A's single
    StronglyContinuousSemigroup/LinearPMap generator and resolvent API, including
    the native resolvent API. State and prove here the exact equivalence for this generator: for λ in the resolvent set and linear D≤A.domain, density of (λI−A)(D) is equivalent to graph-norm density of D, expressed by density inside native A.graph.
@@ -3243,6 +3361,10 @@ Following Karatzas–Shreve, §5.4, and Revuz–Yor, Chapter VII, §1, define
    coefficients continuous in time, S9.5 flow derivatives and dominated differentiation
    construct the backward C^(1,2) solution for C_b^4 terminal data; prove the time
    derivative using the Markov/difference-quotient argument, not a missing PDE theorem.
+
+*Needs:* §3.3 for the selected progressive integrals; Layer 5 for Itô's formula, with §5.5
+for the vector Lévy characterization and the predictable-version interface; Layers 4.3, 6 and 9;
+10.1; OneParameterSemigroups Part A; OperatorTheory/PolarDecomposition PD-C19–PD-C27.
 
 **Checks.**
 
@@ -3687,6 +3809,10 @@ corresponding API.
 
 ## Downstream consumers
 
+MarkovProcesses uses §§1.2 and 2.2–2.4 (Wiener measure, regularization,
+optional sampling and local martingales); its §6.9 identifies §10.2's martingale problem with
+its general martingale problem on `D([0,∞);E)`, and its §§7.5 and 10.1 take well-posed diffusion
+problems as hypotheses.
 FinancialMathematics M0.1 uses the progressive-coefficient linear SDE in §9.4;
 M0.4 uses §6.2's full and truncated Gaussian exponential expectations. Its call/put
 results retain positive volatility, spot, strike and remaining maturity, while the
@@ -3695,12 +3821,39 @@ uses these financial contracts. OptimalTransport §13C item 12 constructs its ow
 Brownian reference `R^ε_r` and consumes nothing here; §1.2's comparison of the half-line
 Wiener laws with that reference is this roadmap's, not a dependency of OptimalTransport.
 
+Several roadmaps consume the time-`ℝ≥0` statements of the general sections, which therefore
+keep them as specializations of GeneralTheoryOfProcesses and SemimartingaleIntegration.
+PointProcessLikelihood §3.1 uses the stopping times of §0.4, and PointProcessLikelihood §3.2
+the counting-process dictionary, the dual predictable projections and the Doléans-measure
+uniqueness of §2.5, whose general form is GeneralTheoryOfProcesses §4.6.
+PositiveSelfSimilarMarkovProcesses uses the open-set hitting times and stopping σ-algebras of
+§0.4 and the bounded-time sampling of §2.3, and SpectrallyPositiveLevyProcesses the same
+sampling. FinancialMathematics uses versions and progressive measurability (§0.2), Doob's
+inequality and the martingale property of local martingales of class DL (§2.2), the integrals
+of §§3.2–3.4, the decomposition of continuous semimartingales (§§4.1, 4.3) and Itô's formula
+with the product rule (§5.1); DysonBrownianMotion and MarketImpact use §§3.2–3.4, the brackets
+of §§4.1–4.3 and §5.1.
+
 ## Scope and ownership
 
-This roadmap owns continuous-time stochastic calculus and its finite-dimensional diffusion
-applications, from regularization and Wiener construction to stochastic integration, Brownian
-path theory, changes of measure and SDEs. Its jump example is the homogeneous Poisson
-counting process, owned here in Layer 0.6: the filtration-relative definition, existence,
+This roadmap owns stochastic calculus on time `[0,∞)` for Brownian motion, continuous local
+martingales and finite-dimensional diffusions: Wiener construction, the Brownian Itô integral,
+continuous brackets and the Burkholder–Davis–Gundy inequalities, Itô's formula for continuous
+semimartingales on open domains, Stratonovich integrals, stochastic exponentials, Lévy's
+characterization, Brownian path theory, changes of measure and SDEs.
+[GeneralTheoryOfProcesses](../GeneralTheoryOfProcesses/README.md) owns the general theory of
+processes on a general time set: predictable times, section theorems, simple processes and
+their elementary integral, martingales, localization, local martingales, classes D and DL,
+Doob–Meyer, finite variation, Stieltjes integrals, projections and compensators.
+[SemimartingaleIntegration](../SemimartingaleIntegration/README.md) owns the integral against
+semimartingales, square-integrable martingales and ⟨M⟩, the brackets [X] and Itô's formula
+with jumps. The general sections of Layers 0 and 2–5 state the case `ℝ≥0` of these two
+roadmaps where this roadmap needs it, and the general targets that they do not contain: the
+progressive modification and the optional-predictable comparison of §0.2, the continuous-time
+convergence theorems and the class-DL criterion for local martingales of §2.2, the
+continuous-filtration characterization (§2.5), stochastic Fubini and the pathwise product rule
+(§3.5), and the raw-filtration adapters of §§2.4 and 4.1. Its jump example is the homogeneous Poisson
+counting process, owned here in §0.6: the filtration-relative definition, existence,
 path regularization, jump times and waiting times, and (in Layers 2–4) its compensated
 martingales, counting-process compensator and brackets. MarkovChainsAndRenewal Layers 4 and 7
 own exponential renewal processes and the natural-history connections with Poisson processes,
@@ -3756,8 +3909,11 @@ work to build; only the entries explicitly identified as native assert an implem
   singleton and variation formulas. Native [`VectorMeasure.integral`](https://github.com/leanprover-community/mathlib4/blob/6b7abb3c7686292736be2955bd3eb9ebf63b456a/Mathlib/MeasureTheory/VectorMeasure/Integral.lean)
   integrates against vector measures through a continuous bilinear pairing; its domain is L¹
   of the variation measure. The native [BV integration-by-parts API](https://github.com/leanprover-community/mathlib4/blob/6b7abb3c7686292736be2955bd3eb9ebf63b456a/Mathlib/MeasureTheory/VectorMeasure/IntegrationByParts.lean)
-  supplies the left-/right-limit formulas. S0.0 builds the finite-horizon and endpoint adapters;
-  S3.5 proves random-measure measurability and agreement with stochastic integration.
+  supplies the left-/right-limit formulas. GeneralTheoryOfProcesses §0.3 and §4.1 build the
+  Stieltjes measures without `DenselyOrdered` and the pathwise integral, and S0.0 the
+  finite-horizon and endpoint adapters. GeneralTheoryOfProcesses §4.3 gives the measurability of
+  random Stieltjes measures and SemimartingaleIntegration §5.4 the agreement with stochastic
+  integration, which S3.5 uses.
 - `Probability/BrownianMotion/{GaussianProjectiveFamily,Basic}.lean` supplies
   `BrownianReal.projectiveFamily`, its projectivity, `IsPreBrownianReal`, `IsBrownianReal`,
   Gaussian laws/covariances, independent increments, signs/scaling/shifts and deterministic
@@ -3813,6 +3969,41 @@ work to build; only the entries explicitly identified as native assert an implem
   General SPDEs and infinite-dimensional noise are outside this finite-dimensional
   roadmap.
 
+### From GeneralTheoryOfProcesses and SemimartingaleIntegration
+
+[GeneralTheoryOfProcesses](../GeneralTheoryOfProcesses/README.md) and
+[SemimartingaleIntegration](../SemimartingaleIntegration/README.md) work on a time set of the
+conventions of GeneralTheoryOfProcesses, of which `ℝ≥0` is one. Their statements are used here at
+that index, with Mathlib's usual conditions `[F.IsRightContinuous] [F.IsComplete P]`. Neither of
+them needs a section of this roadmap.
+
+- GeneralTheoryOfProcesses §0.3 and §4.1 (Stieltjes measures without density, the pathwise
+  Stieltjes integral) for §0.0. GeneralTheoryOfProcesses §§1.1–1.10 (the predictable and
+  optional σ-algebras, predictable times `IsPredictableTime`, announcing sequences
+  `IsAnnouncingSequence` and `HasAnnouncingSequence`, the début and section theorems,
+  foretellability, accessible and totally inaccessible times) for §§0.2, 0.4 and 0.5.
+  GeneralTheoryOfProcesses §1.12 (simple processes `SimpleProcess` and the elementary integral
+  `V ●[B] X`, which replace Tau Ceti's `ElementaryIntegrand`) for §3.2.
+  GeneralTheoryOfProcesses §§2.1–2.7 (optional sampling, maximal inequalities, uniform
+  integrability, càdlàg modifications, localization, local martingales `IsLocalMartingale`,
+  classes D and DL) for §§2.2–2.4. GeneralTheoryOfProcesses §§3.1–3.4 (the Doob–Meyer
+  decomposition, Doléans measures of increasing processes) for §§2.5 and 3.1.
+  GeneralTheoryOfProcesses §§4.2–4.8 (processes of finite variation, the Stieltjes integral
+  process, martingales at predictable times, compensators `IsPredictableCompensator` and their jumps) for
+  §§2.5, 3.5, 4.1 and 4.3.
+- SemimartingaleIntegration §§1.1–1.2 (martingale transforms, density of simple processes) for
+  §§3.2–3.3. SemimartingaleIntegration §§2.1–2.5 (square-integrable martingales, the predictable
+  quadratic variation `predQuadVariation`, the isometric integral `stochasticIntegralL2`) for
+  §§2.5, 3.1, 3.3 and 4.4. SemimartingaleIntegration §§3.1–3.2 (semimartingales
+  `IsSemimartingale`, special semimartingales) for §§3.4, 4.1, 4.3 and 5.3.
+  SemimartingaleIntegration Layers 4–5 (the control-process integral and its uniqueness among
+  extensions of the elementary integral, the Émery topology, the class `L(X)` and
+  `semimartIntegral`, Mémin's theorem) for §§3.3–3.5. SemimartingaleIntegration Layer 8 (the
+  brackets `semimartQuadVariation` and `semimartCovariation`, the continuous martingale part,
+  the brackets of integrals) for §§3.3, 4.1–4.4 and 5.3. SemimartingaleIntegration Layer 9
+  (Itô's formula) for §§5.1–5.2. SemimartingaleIntegration §1.1 (target 8) restates on simple
+  processes the Tau Ceti Brownian-integral declarations that use `TauCeti.ElementaryIntegrand`.
+
 ### From Tau Ceti: submean inequality
 
 `TauCeti.le_setAverage_ball_of_laplacian_nonneg` in
@@ -3836,14 +4027,13 @@ policy. These sources determine shape,
 not timing: build the required proofs here and replace compatible portions with imports when
 Mathlib supplies them.
 
-- [BrownianMotion](https://github.com/RemyDegenne/brownian-motion), commit
-  `a7ad7af662044313bc80a7c0756360fb3745f931`, supplies Kolmogorov–Chentsov, continuous
-  modifications, Brownian/Wiener construction, filtered Brownian adapters and useful
-  martingale infrastructure. Its LIL reflection/tail lemmas and some Doob–Meyer/local
-  branches contain holes; discharge those dependencies. Its `IsStochasticIntegral`
-  characterization is not a constructed integral. Adopt its genuine constructions and
-  localization vocabulary, not a blanket completion claim. Source headers credit
-  Rémy Degenne/Joris van Winden and specify Apache 2.0; retain file-level credits.
+- [BrownianMotion](https://github.com/RemyDegenne/brownian-motion) (Apache 2.0) contains
+  Kolmogorov–Chentsov, continuous modifications, the Brownian and Wiener construction,
+  filtered Brownian adapters, and the general theory of processes and the semimartingale
+  integral that GeneralTheoryOfProcesses and SemimartingaleIntegration specify. The provenance
+  sections of those two roadmaps list its files at commit
+  `3d15729500be9c7306cd6afa050b24e05d0d98f5` and the rules for copying and crediting them;
+  retain the file-level credits of its source headers.
 - [MathFin](https://github.com/formal-applied-math/formal-mathfin), commit
   `c0180c8d354e479fd9b59c5eb0126c95c2750b42`, has Brownian predictable L² completion,
   genuine Itô CLMs/process constructors, finite-horizon bounded predictable Girsanov and a scalar
@@ -3870,6 +4060,9 @@ Mathlib supplies them.
   discussion, consult the [Brownian project channel](https://leanprover.zulipchat.com/#narrow/channel/509433-Brownian-motion).
 
 ## References
+
+- S. N. Ethier and T. G. Kurtz, *Markov Processes: Characterization and Convergence*, Wiley, 1986:
+  Corollary 5.3.4, p. 295 (weak SDE laws and the martingale problem), for §10.2.
 
 - Steven P. Lalley, [*Introduction to Brownian Motion*](https://galton.uchicago.edu/~lalley/Courses/383/BrownianMotion.pdf),
   Theorem 1 (existence), Theorem 5, p.13 (strong Markov), equation (32), p.16
@@ -3918,7 +4111,7 @@ Mathlib supplies them.
   Hardy norm equivalence and Brownian/nontangential maximal distribution comparison.
 - Daniel Revuz and Marc Yor, *Continuous Martingales and Brownian Motion*, third edition:
   continuous/local martingale calculus, stochastic exponentials, local time and Bessel examples.
-- Stefanos Theodorakopoulos, [*New proofs to measurable, predictable and optional section theorems*](https://arxiv.org/html/2310.13086v2), arXiv:2310.13086v2 (2024), §§2–4: Souslin closure/strict-capacity approximation (Theorems 2.3–2.5), compact-fiber measurable sections (Lemma 3.5/Theorem 3.7), predictable paving and sections (Lemma 4.2/Theorem 4.4), and optional approximation/sections (Lemma 4.8/Theorem 4.9). Use this as a proof-route reference, not as a substitute for the explicitly stated Lean obligations; in particular prove the stopping-time decomposition and omitted closure steps rather than importing unstated claims.
+- Stefanos Theodorakopoulos, [*New proofs to measurable, predictable and optional section theorems*](https://arxiv.org/html/2310.13086v2), arXiv:2310.13086v2 (2024), §§2–4: Souslin closure/strict-capacity approximation (Theorems 2.3–2.5), compact-fiber measurable sections (Lemma 3.5/Theorem 3.7), predictable paving and sections (Lemma 4.2/Theorem 4.4), and optional approximation/sections (Lemma 4.8/Theorem 4.9), for the section theorems used in §§0.2 and 0.5, which GeneralTheoryOfProcesses §§1.6–1.8 state.
 - Philip Protter, *Stochastic Integration and Differential Equations*, second edition:
   Chapter I, §3 (the Poisson process) and §4 (Lévy processes), Chapter II, §§6–7 (quadratic
   variation, integration by parts and Itô's formula with jumps), Chapter III (compensators and
@@ -3959,3 +4152,9 @@ The native PDE interfaces are pinned to Tau Ceti commit
 
 The half-line time normalization is the explicit comap formula in Conventions; S3.1 proves
 its finite-horizon restriction and predictable-trim identities.
+
+The general sections of Layers 0 and 2–5 are implemented through GeneralTheoryOfProcesses and
+SemimartingaleIntegration. Their sections *Implementation provenance: brownian-motion* list,
+for each of their sections, the files of brownian-motion at commit
+`3d15729500be9c7306cd6afa050b24e05d0d98f5`, which of them may be copied, and the attribution to
+use.

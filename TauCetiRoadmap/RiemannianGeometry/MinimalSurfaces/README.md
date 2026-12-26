@@ -1423,7 +1423,7 @@ counts all of them.
   constant, so Σ has nullity 0. The immersion `{t = 0} → N`, a double cover of Σ, has `J = Δ`
   and nullity 1.
 
-*Needs:* 6.1, 6.3.
+*Needs:* 6.1, 6.3; 6.5 (Checks only).
 
 ### 6.3b Branched minimal immersions of Riemann surfaces
 
@@ -1504,7 +1504,8 @@ surfaces), PseudoholomorphicCurveAnalysis §3.2 (regularity for `∂̄`) and
 PseudoholomorphicCurveAnalysis §3.5 (the similarity principle); Tau Ceti's
 `TauCeti.UniversalCover`, `TauCeti.UniversalCover.instChartedSpace`,
 `TauCeti.UniversalCover.instIsManifold`, `TauCeti.UniversalCover.isLocalDiffeomorph_proj` and
-`TauCeti.UniversalCover.deckFundamentalGroupEquiv`.
+`TauCeti.UniversalCover.deckFundamentalGroupEquiv`; 2.1 and the Examples of MS8 (Checks
+only).
 
 ### 6.3c Second variation of branched and equivariant minimal surfaces
 
@@ -1570,7 +1571,8 @@ with `q̄(V,W)` the density on `Σ ∖ B` that `q(V,W)` descends to. Prove:
   `2 cosh⁻² v dv dθ = |A|² dμ`, as it must be.
 
 *Needs:* 6.3b; RiemannianGeometry §R5b (the polarized second variation of volume); Tau Ceti's
-`TauCeti.Manifold.integral_divergence_eq_zero` (the divergence theorem).
+`TauCeti.Manifold.integral_divergence_eq_zero` (the divergence theorem); 6.4 and the opening of MS7
+(Checks only).
 
 ### 6.3d Index and stability of branched and equivariant minimal surfaces
 
@@ -1616,7 +1618,8 @@ sections supported away from the branch points.
   negative definite, so the index of ũ as a minimal immersion of ℂ (6.2) is infinite.
 
 *Needs:* 6.3c; 6.1, 6.2; Surfaces §5.1 (conformal invariance of the Dirichlet energy) and
-Surfaces §6.2 (the cutoffs at finitely many points).
+Surfaces §6.2 (the cutoffs at finitely many points); 6.5 (Checks only); the opening of MS7 and
+7.8 (for the comparison only).
 
 ### 6.4 Nonexistence of closed stable minimal hypersurfaces under `Ric > 0`
 
@@ -1708,7 +1711,10 @@ basis on the two-torus, from Mathlib's Fourier series on the circle, is part of 
 R5b's second variation, normal Jacobi operator, Dirichlet realization, scalar form and
 double-cover description; R5c's index on smooth sections, simplicity of the lowest eigenvalue,
 strict domain monotonicity and Rayleigh characterization of `λ₁`; R7.0, R7.6, R7.9 and R8.2; S5
-and S6 for the catenoid and for 6.3d; Mathlib's Fourier series. Independent of Layers 2–5.
+and S6 for the catenoid and for 6.3d; Mathlib's Fourier series. Independent of Layers 2–5,
+except that a Check of 6.3b uses 2.1. Another Check of 6.3b uses the Examples of MS8, a Check
+of 6.3c the opening of MS7, and the comparison in 6.3d the opening of MS7 and 7.8; none of the
+three uses 6.3a–6.3d.
 §6.3b also uses HopfRinow Layer 1, RiemannianGeometry §R4.3 and PseudoholomorphicCurveAnalysis
 §1.2, §2.4, §3.2 and §3.5.
 
