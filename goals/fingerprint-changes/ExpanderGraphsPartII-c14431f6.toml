@@ -1,0 +1,15 @@
+[[section]]
+key = "ExpanderGraphsPartII.3.2"
+from_fp = "b5e2555d3287"
+to_fp = "2b68932f7f44"
+fp_rule = 1
+kind = "editorial"
+note = "The TeX formulas of the route (Steps 0-5, source note, setting) are rewritten in Unicode, symbol for symbol; no constant, bound or hypothesis changes, and the target and random_regular_graphs_expand are unchanged."
+
+[[section]]
+key = "ExpanderGraphsPartII.M1"
+from_fp = "31f914989e59"
+to_fp = "a69eb8c8c146"
+fp_rule = 1
+kind = "editorial"
+note = "Only $\\sigma$ becomes the Unicode letter σ; the milestone, the deficiency identity of Step 1 for a fixed σ and S, is unchanged."
