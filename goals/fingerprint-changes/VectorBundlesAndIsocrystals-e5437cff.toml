@@ -1,7 +1,7 @@
 [[section]]
 key = "VectorBundlesAndIsocrystals.Layer0"
 from_fp = "1fefca0f0c6c"
-to_fp = "57ce4c289b18"
+to_fp = "7be390d711ac"
 fp_rule = 1
 kind = "strengthened"
-note = "The target on relative annuli defined the section ring of a compact annulus as the completion of the expansions whose two endpoint Gauss norms are finite. That ring is strictly larger than the ring of the rational chart, so the identifications the target asks for fail for it. The section now completes the ramified Witt vectors with bounded Teichmüller coefficients, with the uniformizer inverted (equivalently, the expansions whose terms tend to zero at the larger endpoint), and adds a check with an expansion of finite endpoint norms outside the closure of the bounded ring."
+note = "Main completed the expansions with finite endpoint Gauss norms, a strictly larger ring for which the rational-chart identifications fail. Now W(R⁺)[1/π,1/[ϖ]] is completed, and a new Check (for ϖ multiplicative in the norm on R) exhibits an expansion of finite endpoint norms outside its closure."
