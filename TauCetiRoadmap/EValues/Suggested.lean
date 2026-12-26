@@ -14,16 +14,14 @@ inside a definition is in a proof field. The section numbers are those of the RE
 *copy* in the README, section "Implementation provenance: Statlib", may be copied and adapted with
 the attribution given there. Komlós' lemma (1.4) must be proved from the mathematics.
 
-The extended integral `erealIntegral` and Chernoff's divergence are those of the roadmap
-FDivergencesAndStatisticalInformation, and the Rényi divergence is that of
-RenyiDivergenceAndPrivacy.
+The extended integral `erealIntegral` is that of the roadmap FDivergencesAndStatisticalInformation.
 -/
 
 noncomputable section
 
 open MeasureTheory ProbabilityTheory InformationTheory Filter Topology Set unitInterval
 open scoped ENNReal NNReal
-open TauCetiRoadmap.RenyiDivergenceAndPrivacy TauCetiRoadmap.FDivergencesAndStatisticalInformation
+open TauCetiRoadmap.FDivergencesAndStatisticalInformation
 
 namespace TauCetiRoadmap.EValues
 
@@ -253,7 +251,7 @@ theorem maxEVarUtility_singleton_eq_klDiv (P Q : Measure 𝓧) [IsProbabilityMea
     maxEVarUtility P {Q} EVarUtility.log = klDiv P Q := by
   sorry
 
-/-! ## Layer 5: products and divergences between hypotheses -/
+/-! ## Layer 5: products and Bernoulli laws -/
 
 /-- 5.1 The numeraire of a product is the product of the numeraires. -/
 theorem isNumeraire_prod_numeraire (P : Measure 𝓧) [IsFiniteMeasure P] (Q : Measure 𝓨)
@@ -271,46 +269,12 @@ theorem maxEVarUtility_prod_eq_add (P : Measure 𝓧) [IsProbabilityMeasure P] (
       = maxEVarUtility P S EVarUtility.log + maxEVarUtility Q T EVarUtility.log := by
   sorry
 
-/-- 5.2 The e-Rényi divergence of order `α` between two sets of measures. -/
-def erenyiDiv (α : ℝ≥0∞) (S T : Set (Measure 𝓧)) : ℝ≥0∞ :=
-  (1 - α)⁻¹ * ⨅ (R : Measure 𝓧) (_ : IsProbabilityMeasure R),
-    α * (maxEVarUtility R S EVarUtility.log).toENNReal
-      + (1 - α) * (maxEVarUtility R T EVarUtility.log).toENNReal
-
-/-- 5.2 The e-Chernoff divergence between two sets of measures. -/
-def echernoffDiv (S T : Set (Measure 𝓧)) : ℝ≥0∞ :=
-  ⨅ (R : Measure 𝓧) (_ : IsProbabilityMeasure R),
-    max (maxEVarUtility R S EVarUtility.log).toENNReal
-      (maxEVarUtility R T EVarUtility.log).toENNReal
-
-/-- 5.2 Between two laws, the e-Rényi divergence is the Rényi divergence. -/
-theorem erenyiDiv_singleton (P Q : Measure 𝓧) [IsProbabilityMeasure P] [IsProbabilityMeasure Q]
-    {α : ℝ≥0∞} (hα0 : 0 < α) (hα1 : α < 1) :
-    erenyiDiv α {P} {Q} = renyiDiv α.toReal P Q := by
-  sorry
-
-/-- 5.2 Between two laws, the e-Chernoff divergence is Chernoff's divergence. -/
-theorem echernoffDiv_singleton (P Q : Measure 𝓧) [IsProbabilityMeasure P]
-    [IsProbabilityMeasure Q] :
-    echernoffDiv {P} {Q} = chernoffDiv 1 P Q := by
-  sorry
-
-/-- 5.3 The maximal expected logarithm for the null of the Bernoulli laws with parameter at most
+/-- 5.2 The maximal expected logarithm for the null of the Bernoulli laws with parameter at most
 `δ`. -/
 theorem maxEVarUtility_bernoulli {δ p : I} (hδ_pos : 0 < δ) (hδ_lt : δ < 1) (hδp : δ ≤ p) :
     maxEVarUtility (bernoulliMeasure true false p)
         {μ | ∃ q : I, q ≤ δ ∧ μ = bernoulliMeasure true false q} EVarUtility.log
       = ((TauCeti.klBin p δ : ℝ) : EReal) := by
-  sorry
-
-/-- 5.4 Two sets of laws which are separated by the mean of a statistic with values in `[0, 1]` are
-at least as far apart as two Bernoulli laws. -/
-theorem le_echernoffDiv_of_separated {S T : Set (Measure 𝓧)} {f : 𝓧 → I} (hf : Measurable f)
-    (hS : ∀ μ ∈ S, IsProbabilityMeasure μ) (hT : ∀ μ ∈ T, IsProbabilityMeasure μ) {δ η : I}
-    (hδ_pos : 0 < δ) (hδη : δ < η) (hη : η < 1) (hSf : ∀ μ ∈ S, ∫ ω, (f ω : ℝ) ∂μ ≤ δ)
-    (hTf : ∀ ν ∈ T, (η : ℝ) ≤ ∫ ω, (f ω : ℝ) ∂ν) :
-    chernoffDiv 1 (bernoulliMeasure true false δ) (bernoulliMeasure true false η)
-      ≤ echernoffDiv S T := by
   sorry
 
 end TauCetiRoadmap.EValues

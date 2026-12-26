@@ -24,10 +24,6 @@ Headline theorems, for a set `S` of measures of mass at most `1`:
   greatest expected utility. For the logarithm the greatest expected utility for a product of nulls
   and a product alternative is the sum of the two, and the numeraire is the product of the
   numeraires.
-- *Divergences between hypotheses.* Balancing the growth rates against two nulls `S` and `T` defines
-  a Rényi and a Chernoff divergence between `S` and `T`. On singletons they are the classical ones,
-  and for `δ < η` in `(0, 1)` their values for the hypotheses "the mean is at most `δ`" and "the
-  mean is at least `η`" on `[0, 1]` are those of the Bernoulli laws `Ber δ` and `Ber η`.
 
 **Existing Lean code.** Almost all of this roadmap is already formalized in the Lean library
 [Statlib](https://github.com/stat-lib/statlib) (Apache 2.0), with the definitions specified here.
@@ -38,8 +34,7 @@ section, with their authors, and gives the attribution to use. One file must be 
 mathematics: it is marked there.
 
 [FDivergencesAndStatisticalInformation](../FDivergencesAndStatisticalInformation/README.md) supplies
-the extended integral of functions with values in `[−∞, ∞]`, the variational formulas of the Rényi
-and Chernoff divergences, and Bernoulli laws.
+the extended integral of functions with values in `[−∞, ∞]`.
 [MathematicalStatisticsFoundations](../MathematicalStatisticsFoundations/README.md) owns tests and
 p-values for parametric experiments; §1.2 connects e-variables to both.
 [GeneralTheoryOfProcesses](../GeneralTheoryOfProcesses/README.md) proves Komlós lemmas for bounded
@@ -48,8 +43,8 @@ integrability.
 
 Layer 1 defines e-variables, relates them to tests, and proves the compactness lemma. Layer 2
 defines utilities of an e-value and the maximal expected utility. Layer 3 constructs numeraires.
-Layer 4 proves the duality with the reverse information projection. Layer 5 treats products,
-divergences between hypotheses, and Bernoulli and bounded models.
+Layer 4 proves the duality with the reverse information projection. Layer 5 treats products
+and the hypotheses on the parameter of a Bernoulli law.
 
 ## Conventions
 
@@ -412,7 +407,7 @@ mass, but not in general: `klDiv` adds `ν(𝓧) − μ(𝓧)`.
 - `S = {Ber (1/4), Ber (3/4)}`, `P = Ber (1/2)`: the value is `0`, while
   `min {klDiv P Q : Q ∈ S} = 0.14384`. Over `S` alone there is a duality gap.
 
-## Layer 5: products and divergences between hypotheses
+## Layer 5: products and Bernoulli laws
 
 ### 5.1 Products
 
@@ -441,104 +436,30 @@ for `S`: exchange the integrals and use that `y ↦ ∫⁻ Z(x, y) dμ(x)` is an
   `S = T = {Ber (1/2)}`, the marginal values are `0` and the joint value is the mutual information
   `log 2`.
 
-### 5.2 Rényi and Chernoff divergences between hypotheses
-
-For sets `S`, `T` of measures and an order `α : ℝ≥0∞`, `α < 1`, with `g_S(R)` the positive part of
-`maxEVarUtility R S EVarUtility.log`, and `R` ranging over probability measures:
-
-- `erenyiDiv α S T = (1 − α)⁻¹ inf_R (α g_S(R) + (1 − α) g_T(R))`;
-- `echernoffDiv S T = inf_R max(g_S(R), g_T(R))`.
-
-They measure how fast evidence can grow against at least one of the two hypotheses, under the most
-difficult law.
-
-**Targets.**
-
-1. *Singletons.* For probability measures and `0 < α < 1`, `erenyiDiv α {P} {Q} = renyiDiv α P Q`;
-   and `echernoffDiv {P} {Q} = chernoffDiv 1 P Q`.
-2. *Order.* Both are antitone in `S` and in `T`; `(1 − α) erenyiDiv α S T ≤ echernoffDiv S T`;
-   `echernoffDiv` is symmetric.
-3. *Data processing* for Markov kernels.
-4. *Products.* For sub-probability nulls,
-   `erenyiDiv α (S₁ × T₁) (S₂ × T₂) = erenyiDiv α S₁ S₂ + erenyiDiv α T₁ T₂`, and `echernoffDiv` is
-   subadditive.
-5. *Symmetric pairs.* If a measurable involution maps `S` to `T`, then
-   `erenyiDiv (1/2) S T = 2 · echernoffDiv S T = 2 inf_R g_S(R)`, where the infimum is over the
-   invariant probability measures `R`.
-
-*Route.* Target 1 is the variational formula of the Rényi divergence, with §4.2 target 4. Target 4:
-§5.1 targets 3 and 4. Target 5: convexity of `g_S` (§2.3).
-
-*Needs:* §2.3, §4.2, §5.1; FDivergencesAndStatisticalInformation §5.4, §5.7;
-RenyiDivergenceAndPrivacy §1.2.
-
-**Checks.**
-
-- If a probability measure is in `S ∩ T`, all these divergences are `0`.
-- `S = {Ber (1/2)}`, `T = {Ber (1/4)}`: `erenyiDiv (1/2) S T = 0.06934` and
-  `echernoffDiv S T = 0.034688`, a little more than `½ · 0.069336 = 0.034668`.
-
-### 5.3 Bernoulli laws
+### 5.2 Bernoulli laws
 
 **Targets.** Let `0 < δ < 1`, and let `S` be the set of the laws `Ber q` with `q ≤ δ`.
 
 1. *E-variables.* `X : Bool → ℝ≥0∞` is an e-variable for `S` if and only if `X false ≤ 1` and
    `δ X true + (1 − δ) X false ≤ 1`.
 2. *Numeraire.* For `p ≥ δ` it is the likelihood ratio, `p/δ` at `true` and `(1 − p)/(1 − δ)` at
-   `false`; the maximal expected logarithm is `klBin p δ`, as for the null `{Ber δ}`. For `p ≤ δ` it
-   is `0`. The symmetric statements for `{Ber q : q ≥ η}`.
-3. *Divergences.* For `0 < δ < η < 1`, `T = {Ber q : q ≥ η}` and `α < 1`,
-   `erenyiDiv α S T = renyiDiv α (Ber δ) (Ber η)` and
-   `echernoffDiv S T = chernoffDiv 1 (Ber δ) (Ber η)`. The first one holds also for `δ = η`.
-4. *A symmetric pair.* For `η = 1 − δ`, `δ ≤ 1/2`, `erenyiDiv (1/2) S T = log(1/(4δ(1 − δ)))`, twice
-   `echernoffDiv S T`.
+   `false`; the maximal expected logarithm is `klBin p δ`, as for the null `{Ber δ}`
+   (`maxEVarUtility_bernoulli`). For `p ≤ δ` it is `0`. The symmetric statements for
+   `{Ber q : q ≥ η}`, `0 < η < 1`.
 
-*Route.* Target 3: at the optimal `R = Ber r`, `δ ≤ r ≤ η`, so the values for the composite nulls
-are the ones for the end points.
-
-*Needs:* §§3.1–3.2, §5.2; FDivergencesAndStatisticalInformation §5.2, §5.4, §5.7; Tau Ceti `klBin`.
+*Needs:* §1.1, §2.3, §§3.1–3.2; Tau Ceti `klBin`.
 
 **Checks.**
 
-- `δ = 0.1`, `η = 0.9`: `erenyiDiv (1/2) = log(1/0.36) = 1.02165` and
-  `echernoffDiv = 0.51083 = klBin (1/2) (1/10)`.
-- `δ = 1/4`, `η = 3/4`: `0.28768` and `0.14384`.
+- `δ = 1/4`, `p = 1/2`: the numeraire is `(2, 2/3)` and the value is
+  `klBin (1/2) (1/4) = 0.14384`.
 - Target 1: the function `(4, 0)` is an e-variable for `δ = 1/4`; `(0, 4/3)` is one for
   `{Ber (1/4)}` and not for `S`, which contains `Ber 0`.
-
-### 5.4 Bounded observations with separated means
-
-**Targets.** Let `δ`, `η ∈ (0, 1)`.
-
-1. *Bounded laws.* For sets `C₁`, `C₂` of real numbers, the divergences of §5.2 between the
-   probability measures on `[0, 1]` with mean in `C₁` and those with mean in `C₂` are the
-   divergences between the Bernoulli laws with parameter in `C₁` and those with parameter in `C₂`.
-   In particular for `δ < η` and `α < 1`, for the means at most `δ` and at least `η`, they are
-   `renyiDiv α (Ber δ) (Ber η)` and `chernoffDiv 1 (Ber δ) (Ber η)`.
-2. *Separation by a statistic.* Let `S`, `T` be sets of probability measures on `𝓧` and
-   `f : 𝓧 → [0, 1]` measurable, with mean at most `δ` under the laws of `S` and at least `η` under
-   those of `T`, `δ < η`. Then `renyiDiv α (Ber δ) (Ber η) ≤ erenyiDiv α S T` and
-   `chernoffDiv 1 (Ber δ) (Ber η) ≤ echernoffDiv S T`.
-
-*Route.* Target 1: data processing in both directions, for the kernel `x ↦ Ber x` from `[0, 1]` to
-`Bool`, which preserves means, and for the inclusion of `{0, 1}` in `[0, 1]`. Target 2: data
-processing for `f`.
-
-*Needs:* §§5.2–5.3.
-
-**Checks.**
-
-- A test of `S` against `T` with both error probabilities at most `1/10`, as the statistic `f`,
-  gives `echernoffDiv S T ≥ 0.51083`.
-- The bound is attained for the Bernoulli laws themselves, with `f` the identity of `{0, 1}`.
-- The reduction to Bernoulli laws uses that `f` is bounded: for real random variables with mean
-  `≤ 0` and `≥ 1`, all the divergences are `0`: a mean can be changed by moving a small mass far
-  away.
 
 ## Worked examples
 
 The null `{Ber q : q ≤ 1/4}` against `Ber (1/2)` has the numeraire `(2, 2/3)`, the projection
-`Ber (1/4)` and the growth rate `0.14384` (§§2.3–5.3). The null `{Ber (1/4), Ber (3/4)}` against
+`Ber (1/4)` and the growth rate `0.14384` (§§2.3–5.2). The null `{Ber (1/4), Ber (3/4)}` against
 `Ber (1/2)` has a projection outside the null (§4.1) and a duality gap if the effective null is
 replaced with the null (§4.2). The null `{δ_0}` against `Ber (1/2)` has an infinite numeraire
 (§3.2).
@@ -548,13 +469,12 @@ replaced with the null (§4.2). The null `{δ_0}` against `Ber (1/2)` has an inf
 This roadmap owns e-variables for a set of measures and their relation to tests and p-variables;
 classes of functions closed under convex combinations and lower limits; the almost everywhere Komlós
 lemma for `[0, ∞]`-valued functions; utilities of an e-value; numeraires, their existence and
-uniqueness; the reverse information projection, the effective null and the duality; and the Rényi
-and Chernoff divergences between sets of measures.
+uniqueness; and the reverse information projection, the effective null and the duality.
 
 Left to other roadmaps:
 
-- FDivergencesAndStatisticalInformation owns the extended integral, the variational formula of the
-  Rényi divergence, and the divergences between two measures.
+- FDivergencesAndStatisticalInformation owns the extended integral and the divergences between two
+  measures.
 - MathematicalStatisticsFoundations owns statistical models, most powerful tests and p-values of
   families of tests.
 - GeneralTheoryOfProcesses §3.1 owns the Komlós lemmas in `L²` and `L¹`.
@@ -562,7 +482,7 @@ Left to other roadmaps:
   market. No statement here is about a market.
 
 Outside the scope: e-processes, test martingales, sequential tests and confidence sequences;
-multiple testing with e-values; and the choice of a prior on a composite alternative.
+multiple testing with e-values; divergences between two sets of measures; and the choice of a prior on a composite alternative.
 
 ## Exact supplier contracts
 
@@ -582,14 +502,6 @@ multiple testing with e-values; and the choice of a prior on a composite alterna
 - §5.1: the action of `ℝ≥0` and `ℝ≥0∞` on `EReal`; the algebra of the extended integral
   `erealIntegral`: sums, strict monotonicity, the upper-limit form of Fatou's lemma, `EIntegrable`,
   and the integral against `κ ∘ₘ μ`.
-- §5.2: the Rényi divergence of Bernoulli laws. §5.4:
-  `(1 − a) renyiDiv a P Q = inf_R (a klDiv R P + (1 − a) klDiv R Q)` over probability measures `R`,
-  for probability measures `P`, `Q` and `0 < a < 1`.
-- §5.7: `chernoffDiv 1 P Q = inf_R max(klDiv R P, klDiv R Q)`, and its value for Bernoulli laws.
-
-### From RenyiDivergenceAndPrivacy
-
-- §1.2: `renyiDiv`, for all orders `a ≥ 0`.
 
 ### From Tau Ceti
 
@@ -639,9 +551,7 @@ lemma), follow the roadmap.
 | §3.2 | `Statlib/EValues/NumeraireExistence.lean` | copy (© 2025 Rémy Degenne) | Rémy Degenne, Gaëtan Serré |
 | §4.1 | `Statlib/EValues/RIPr.lean` | copy (© 2026 Rémy Degenne) | Rémy Degenne |
 | §5.1 | `Statlib/EValues/Product.lean` | copy (© 2025 Rémy Degenne) | Rémy Degenne |
-| §5.2 | `Statlib/EValues/Divergence.lean` | copy (© 2025 Rémy Degenne) | Rémy Degenne, Gaëtan Serré |
-| §5.3 | `Statlib/EValues/Bernoulli.lean` | copy (© 2025 Rémy Degenne) | Rémy Degenne, Gaëtan Serré |
-| §5.4 | `Statlib/EValues/LowerBound.lean` | copy (© 2025 Rémy Degenne) | Rémy Degenne, Gaëtan Serré |
+| §5.2 | `Statlib/EValues/Bernoulli.lean` | copy (© 2025 Rémy Degenne) | Rémy Degenne, Gaëtan Serré |
 
 The files behind the extended integral (`Statlib/ForMathlib/MeasureTheory/Integral/EReal/` and
 `Statlib/ForMathlib/EReal.lean`) and the general lemmas about Bernoulli laws are in the table of
