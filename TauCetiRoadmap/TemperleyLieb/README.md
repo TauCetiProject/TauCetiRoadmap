@@ -1493,10 +1493,12 @@ categories with `F(z_X) = z_(F X)` (through its structure maps) is a monoidal fu
 `C` with braiding `β`, construct the **super braiding** `β^s_(X,Y) = β_(X,Y) ∘ (1 − 2 • (p_X ⊗ p_Y))`, again symmetric
 (the Koszul sign rule); and, given `i ∈ R` with `i² = −1`, the braiding
 `β^i_(X,Y) = β_(X,Y) ∘ (1 + (i − 1) • (p_X ⊗ p_Y))` on `C^z`, which is a braiding (the pair of the
-sign 3-cocycle and `(a, b) ↦ i^(ab)` is an abelian 3-cocycle of `ℤ/2`) and is not symmetric. These
-are the graded forms of EGNO's `Vec_G^ω` (Example 2.3.8, p. 28) and of its abelian 3-cocycles
-`(ω, c)` (Exercise 8.4.3, equations (8.11), p. 204); twisting `Rep(G)` by a 3-cocycle of the
-character group of the centre is EGNO §8.27.5, p. 266.
+sign 3-cocycle and `(a, b) ↦ i^(ab)` is an abelian 3-cocycle of `ℤ/2`). Its double braiding
+`β^i_(Y,X) ∘ β^i_(X,Y)` is `1 − 2 • (p_X ⊗ p_Y)`, so it is symmetric exactly when every `p_X ⊗ p_Y`
+is `0`, for example when `z = 1`. These constructions are the graded forms of EGNO's `Vec_G^ω`
+(Example 2.3.8, p. 28) and of its abelian 3-cocycles `(ω, c)` (Exercise 8.4.3, equations (8.11),
+p. 204); twisting `Rep(G)` by a 3-cocycle of the character group of the centre is EGNO §8.27.5,
+p. 266.
 
 On `TL(R, δ)` the parity `z_n = (−1)ⁿ • 𝟙` is such an involution (natural since a diagram `n → m`
 has `n ≡ m (mod 2)`, §3.2's Check). Prove: there is an `R`-linear monoidal equivalence
@@ -1510,13 +1512,13 @@ Mathlib `MonoidalCategory`, `BraidedCategory`, `SymmetricCategory`, `Invertible`
 
 **Checks.**
 
-- In `TL(R, δ)^z` the original pair `(cup, cap)` satisfies the snakes only up to the sign `−1`; the
-  pair `(cup, −cap)` satisfies them, with circle `−δ`. Without the twist, `(cup, −cap)` has circle
-  `−δ` but fails both snakes.
+- For `R` nontrivial, in `TL(R, δ)^z` the original pair `(cup, cap)` satisfies the snakes only up to
+  the sign `−1`; the pair `(cup, −cap)` satisfies them, with circle `−δ`. Without the twist,
+  `(cup, −cap)` has circle `−δ` but fails both snakes.
 - `e_i ↦ −e_i` respects `e_i² = δ e_i` at `δ` and `−δ` (`(−e)² = e² = δ e = (−δ)(−e)`) and
   `e_i e_(i±1) e_i = e_i` (three signs), so the restriction to `End(of n)` is an algebra map.
 - `β^s` on `V ⊗ V` with `V` odd is `−β`, and `(β^s)² = 1`; `β^i` on `V ⊗ V` is `i β`, with square
-  `−1 ≠ 1`.
+  `−1`, which is not `1` unless `V ⊗ V` is a zero object (`2` is invertible).
 
 ### 8.4 The `SL₂` evaluation functor
 
@@ -1537,7 +1539,7 @@ sent to the super braiding `β^s` of §8.3. *Needs:* §§3.1a, 3.5, 3.6, 8.2, 8.
 
 - `ω(η) = ω(e₁, e₀) − ω(e₀, e₁) = −1 − 1 = −2`, and the snake
   `(𝟙 ⊗ ω)(η ⊗ 𝟙)(e₀) = ω(e₀, e₀) e₁ − ω(e₁, e₀) e₀ = e₀`. With `η' = e₀ ⊗ e₁ − e₁ ⊗ e₀` the circle
-  would be `+2`, but the snake gives `−1`: no rescaling of an `SL₂`-invariant self-duality of `V`
+  would be `+2`, but the snake gives `−1`, which is not `1` when `2 ≠ 0` in `R`: no rescaling of an `SL₂`-invariant self-duality of `V`
   changes the circle `−2`.
 - `1 + η ∘ ω` sends `e₀ ⊗ e₁` to `e₀ ⊗ e₁ + (e₁ ⊗ e₀ − e₀ ⊗ e₁) = e₁ ⊗ e₀` and fixes `e₀ ⊗ e₀`: it
   is the flip.
@@ -1550,7 +1552,8 @@ Let `R` be a commutative ring in which `2` is invertible. Compose the isomorphis
 generator to `V` with cap `−ω` and cup `η`, and each planar matching to `±` its image under `Γ`
 (the hom-modules of `Rep(SL₂)^z` are those of `Rep(SL₂)`). If `R` contains `i` with `i² = −1`,
 prove that `Γ⁺` sends the Kauffman braiding (§3.5) of `TL(R, 2)` at `A = i` to the braiding `β^i`
-of §8.3, so `Γ⁺` is braided; neither braiding is symmetric. The even parts are untwisted: on the
+of §8.3, so `Γ⁺` is braided; when `R` is nontrivial, neither braiding is symmetric (each squares
+to `−1` on `of 1 ⊗ of 1`, respectively on `V ⊗ V`). The even parts are untwisted: on the
 even parts of §8.6 the twisted associator is `1`, so §8.3's isomorphism restricts to an
 isomorphism of monoidal categories `TL(R, 2)_even ≅ TL(R, −2)_even`, under which `Γ⁺` and `Γ`
 agree.
@@ -1614,14 +1617,14 @@ on it, and `Γ` sends it into the full subcategory of `Rep(SL₂)` on which the 
 
 - `Hom((2, 0), (0, 0)) = 0` in TLDetCat R δ, matching `Hom_GL₂(V ⊗ V, 𝟙) = 0` (`ω` is
   `det`-equivariant, not invariant), while `Hom((2, 0), (0, 1))` is spanned by the cap.
-- `Sym^k V ⊗ D_a` and `Sym^k V ⊗ D_b` restrict to the same `SL₂`-module: restriction is not
-  injective on objects, which is why the grading by `a` is kept in the objects.
+- For `R` nontrivial and `a ≠ b`, `Sym^k V ⊗ D_a` and `Sym^k V ⊗ D_b` are not isomorphic but
+  restrict to the same `SL₂`-module: restriction is not injective on objects, which is why the grading by `a` is kept in the objects.
 - The even part of `TL(R, δ)` contains no diagram with an odd number of boundary points, and its
-  envelope contains no summand of `of 1`.
+  envelope contains no nonzero summand of `of 1`.
 
 ### Examples
 
-- `Γ(e₁) = η ∘ ω` on `V ⊗ V` has rank one and trace `−2`; `1 + Γ(e₁)` is the flip (§8.4), and
+- For `R` nontrivial, `Γ(e₁) = η ∘ ω` on `V ⊗ V` has rank one and trace `−2`; `1 + Γ(e₁)` is the flip (§8.4), and
   `−1 − Γ(e₁)`, the image of the Kauffman braiding at `A = −1`, is minus the flip, the super
   braiding of `V ⊗ V` with `V` odd.
 - `Ψ` sends the cap `(2, 0) → (0, 1)` to `ω : V ⊗ V → D_1`, and the circle on `(0, 0)`, the cup
