@@ -1851,6 +1851,9 @@ Bézout rings, `Algebra.IsIntegral.finite`; Tau Ceti `TauCeti.Ring.IsJapanese`,
 - Other roadmaps that use defectless hypotheses (AdicCoefficientsAndComparisonsPartII §5.2a,
   EtaleCohomologyFoundations §F.0.A1, K2SymbolsBrauer §10.27) precede this one and do not import it;
   §§2.6 and 10.3 compare their hypotheses with the notions here.
+- ResolutionInPositiveCharacteristicPartIII consumes §8.1 in its §§1.2 and 2.3, and §8.5 (clauses
+  (b) and (c)) in its §2.3, which characterises Abhyankar valuations of function fields over a
+  perfect field by orthogonal p-bases.
 
 ## Scope and ownership
 

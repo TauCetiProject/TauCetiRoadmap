@@ -5401,6 +5401,10 @@ quasisyntomic descent, period identifications and the differential-symbol API.
 PurityForFlatCohomology §1.2 uses the complete-intersection defect of §0.26 and its additivity
 along flat local homomorphisms for the additivity of its virtual dimension.
 
+ResolutionInPositiveCharacteristicPartIII uses the p-bases of fields of §0.23 in its §2.1, and §0.27
+in its §§2.4, 3.2 and 4.1: the Jacobian criterion (clause (a)), the lift along a p-basis (clause (b))
+and p-bases as separating transcendence bases (clause (c)).
+
 ## Provenance: existing formalizations outside Tau Ceti
 
 This section is secondary: it maps existing Lean code to targets and prescribes nothing. The

@@ -1604,6 +1604,9 @@ Layer 0, Layer 2, Layer 4 (§4.5) and Layer 5 (§§5.1–5.3, 5.6); Layers 1 and
 - QuadraticFormInvariantsPartII consumes the valued henselization (§§1.2–1.3), Krasner's lemma
   over a henselian base and decompletion (§§4.1–4.2), and the composed valuations and height bound
   of Layer 5.
+- ResolutionInPositiveCharacteristicPartIII consumes §5.7: the graded ring of a valuation, its
+  symbols and its transcendence degree (clauses (a)–(d)) in its §§1.2, 3.5 and 3.6, and the Gauss
+  valuations with a weight (clause (e)) in its §4.1.
 
 ## Worked examples
 
