@@ -3,6 +3,7 @@ module
 public import Mathlib
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Scheme.Basic
 public import TauCeti.AlgebraicGeometry.AbelianVariety.Basic
+public import TauCeti.CategoryTheory.Monoidal.Cartesian.CommGrp
 
 /-!
 # Group schemes over a base: target signatures
@@ -386,3 +387,39 @@ end Layer4
 end
 
 end TauCetiRoadmap.GroupSchemesOverABase
+
+/-- **4.10.** Multiplication by an integer `n` invertible in `k` on a connected commutative group
+scheme `G` locally of finite type over a field `k` is surjective. Multiplication by `n` is the
+integer `n` of the endomorphism ring of `G` in the preadditive category of commutative group
+objects of `Over (Spec k)`. -/
+theorem TauCetiRoadmap.GroupSchemesOverABase.surjective_zsmul_id (k : Type u) [Field k]
+    (G : CategoryTheory.CommGrp
+      (CategoryTheory.Over (AlgebraicGeometry.Spec (CommRingCat.of k))))
+    [AlgebraicGeometry.LocallyOfFiniteType G.X.hom] [ConnectedSpace G.X.left]
+    (n : ℤ) (hn : (n : k) ≠ 0) :
+    AlgebraicGeometry.Surjective (n • CategoryTheory.CategoryStruct.id G).hom.hom.hom.left := by
+  sorry
+
+/-- **4.10.** Multiplication by an integer `n` invertible in `k` on a smooth commutative group
+scheme over a field `k`, connected or not, is étale. -/
+theorem TauCetiRoadmap.GroupSchemesOverABase.etale_zsmul_id (k : Type u) [Field k]
+    (G : CategoryTheory.CommGrp
+      (CategoryTheory.Over (AlgebraicGeometry.Spec (CommRingCat.of k))))
+    [AlgebraicGeometry.Smooth G.X.hom] (n : ℤ) (hn : (n : k) ≠ 0) :
+    AlgebraicGeometry.Etale (n • CategoryTheory.CategoryStruct.id G).hom.hom.hom.left := by
+  sorry
+
+/-- **4.10.** On a connected commutative group scheme `G` locally of finite type over an
+algebraically closed field `k`, every `k`-point is the image under multiplication by an integer `n`
+invertible in `k` of a `k`-point: the group `G(k)` is `n`-divisible. A `k`-point of `G` is a
+morphism to `G` from the tensor unit of `Over (Spec k)`, its terminal object. -/
+theorem TauCetiRoadmap.GroupSchemesOverABase.exists_comp_zsmul_id_eq (k : Type u) [Field k]
+    [IsAlgClosed k] (G : CategoryTheory.CommGrp
+      (CategoryTheory.Over (AlgebraicGeometry.Spec (CommRingCat.of k))))
+    [AlgebraicGeometry.LocallyOfFiniteType G.X.hom] [ConnectedSpace G.X.left]
+    (n : ℤ) (hn : (n : k) ≠ 0)
+    (x : CategoryTheory.MonoidalCategoryStruct.tensorUnit
+      (CategoryTheory.Over (AlgebraicGeometry.Spec (CommRingCat.of k))) ⟶ G.X) :
+    ∃ y, CategoryTheory.CategoryStruct.comp y
+      (n • CategoryTheory.CategoryStruct.id G).hom.hom.hom = x := by
+  sorry
