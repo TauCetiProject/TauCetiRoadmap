@@ -8,7 +8,7 @@ For minuscule μ, connected tubes give normality, and with it the scheme. For ev
 
 The last theorem is arithmetic. Let E_r/E be finite unramified with residue field of order q, F_r the maximal unramified subextension of E_r/F, and P_r = 𝒢(O_(F_r)). The test function τ_q on G(F_r)/P_r is the alternating semisimple trace of Frobenius on the stalks of the nearby cycles of IC_μ, extended by zero off the admissible locus. For every G, parahoric level, dominant μ and residue characteristic, τ_q lies in the centre of the Hecke algebra H(G(F_r),P_r). Moreover τ_q = (−1)^d z, where d = 〈2ρ,μ〉 and z is the average over lifts Φ of Frobenius of central functions z_Φ. Each z_Φ acts on every smooth irreducible representation π with nonzero P_r-fixed vectors by the trace of its Satake parameter s_Φ(π) on V_μ, the highest-weight-μ representation of the reflex-field L-group. Non-quasi-split inner forms are included. For hyperspecial GL₂, μ = (1,0) and q = 9, τ_q is −1/3 on its support, and the spherical image of z is 1/3 there.
 
-The roadmap builds on GeometricSatakeAndFusion for Mᵛ, the admissible locus and central nearby cycles, and on DiamondsAndVStacksPartII for tubes and for the uniqueness of a proper flat normal scheme with prescribed diamond. ReductiveGroupsPartII provides buildings and parahoric group schemes, and SmoothRepresentationsOfLocalGroups the Hecke algebras and the Satake isomorphism. A later part of ShimuraVarieties uses the Hodge embeddings and curve-spanning theorems for integral Shimura models.
+The roadmap builds on GeometricSatakeAndFusion for Mᵛ and the admissible locus, on NearbyCyclesAndCentralSheaves for central nearby cycles and their Wakimoto filtration, and on DiamondsAndVStacksPartII for tubes and for the uniqueness of a proper flat normal scheme with prescribed diamond. ReductiveGroupsPartII provides buildings and parahoric group schemes, and SmoothRepresentationsOfLocalGroups the Hecke algebras and the Satake isomorphism. A later part of ShimuraVarieties uses the Hodge embeddings and curve-spanning theorems for integral Shimura models.
 
 Layer 0 fixes the data and specifies a scheme representative. For G a product of restrictions of scalars of tamely split groups, Layers 1 and 2 build the local model as a closure in a polynomial Beilinson–Drinfeld Grassmannian and, under further hypotheses, embed it in ordinary Grassmannians. Layer 3 obtains the canonical model in the essentially tame, classical abelian-type range without triality and with p > 2, and for every G with minuscule μ a weakly normal representative. Layer 4 shows, under explicit conditions, that the tangent spaces of affine Schubert varieties are spanned by derivatives of formal curves. Layer 5 joins an F_q-rational point of a stratum to a strictly higher stratum by a curve over F_q, in that range at very special level. Layer 6 treats EL and PEL models and identifies the two Drinfeld cases. Layers 7 and 8 prove the theorems above.
 
@@ -914,7 +914,7 @@ One proof proceeds as follows. Use the unibranch generic Schubert comparison to 
 
 A minuscule generic flag has IC=F_ℓ[d], so the formula reduces directly to H⁰ of the tube.
 
-*Needs:* §3.5; GeometricSatakeAndFusion GS4, §4.17 “Integral local models and admissible special fibres”; DiamondsAndVStacksPartII §D11.5; DiamondsAndVStacksPartII Layers D11a–D11c; gap:general-tube-cohomology; gap:schubert-geometric-unibranchness; gap:central-nearby-cycles-algebraicity.
+*Needs:* §3.5; GeometricSatakeAndFusion GS4, §4.17 “Integral local models and admissible special fibres”; DiamondsAndVStacksPartII §D11.5; DiamondsAndVStacksPartII Layers D11a–D11c; gap:general-tube-cohomology; gap:schubert-geometric-unibranchness; NearbyCyclesAndCentralSheaves §2.6.
 
 ### 7.2 Two maximal translations above a divisor
 
@@ -946,7 +946,7 @@ The coefficient field is F_ℓ; do not use a rational decomposition theorem in t
 
 The lowest costandard stalk needs only geometric unibranchness of the Schubert variety, not normality: for PU₃(F′/F) with F′/F totally ramified quadratic over a 3-adic field and μ=(1,0,0), the quasi-minuscule Schubert variety is not normal because 3 divides #π₁(G^der)=3 (HLR Example 9.4, p. 38; HLR line 1860), yet it is geometrically unibranch and its perfection is normal, so H^(−2)(∇)=F_ℓ at its singular point and the bound 1 holds there. Here ∇ is the costandard sheaf of the quasi-minuscule orbit at that absolutely special level, of dimension 〈2ρ,μ〉=〈(2,0,−2),(1,0,0)〉=2; the example tests the step that geometric unibranchness suffices for the lowest costandard stalk, which GL Lemma 5.4 applies at Iwahori level to the Schubert variety of t^ν, of the same dimension ℓ(t^ν)=2.
 
-*Needs:* §7.1; §7.2; gap:schubert-geometric-unibranchness; gap:central-nearby-cycles-perversity; gap:extremal-wakimoto-filtration; gap:wakimoto-constant-term-multiplicities; gap:algebraic-loop-representability; EtaleDualityAndPerverseSheaves §§2.1–2.3, 2.6–2.10.
+*Needs:* §7.1; §7.2; gap:schubert-geometric-unibranchness; NearbyCyclesAndCentralSheaves §§5.3–5.4; gap:algebraic-loop-representability; EtaleDualityAndPerverseSheaves §§2.1–2.3, 2.6–2.10.
 
 ### 7.5 Connected tubes for every local-model bound
 
@@ -956,7 +956,7 @@ One proof proceeds as follows. Reduce to Iwahori level: the bounded map is prope
 
 The use of algebraicity concerns extending a tube splitting to an étale neighbourhood; the individual tube-stalk formula alone does not suffice.
 
-*Needs:* §7.1; §7.3; §7.4; §3.5; GeometricSatakeAndFusion GS4, §4.17 “Integral local models and admissible special fibres”; DiamondsAndVStacksPartII Layers D11a–D11c; gap:general-tube-cohomology; DiamondsAndVStacksPartII §D11.21; gap:central-nearby-cycles-algebraicity; gap:central-nearby-cycles-perversity; GeometricSatakeAndFusion GS0, §0.40 “Connected fibres of the Iwahori-to-parahoric admissible projection”.
+*Needs:* §7.1; §7.3; §7.4; §3.5; GeometricSatakeAndFusion GS4, §4.17 “Integral local models and admissible special fibres”; DiamondsAndVStacksPartII Layers D11a–D11c; gap:general-tube-cohomology; DiamondsAndVStacksPartII §D11.21; NearbyCyclesAndCentralSheaves §2.6; NearbyCyclesAndCentralSheaves §5.4; GeometricSatakeAndFusion GS0, §0.40 “Connected fibres of the Iwahori-to-parahoric admissible projection”.
 
 ### 7.6 General normal minuscule local models
 
@@ -1013,7 +1013,7 @@ For the zero bound, the model is Spd O_E and the geometric tube is a point: both
 
 ### Dependencies
 
-GeometricSatakeAndFusion GS4, §4.17 “Integral local models and admissible special fibres”; GeometricSatakeAndFusion GS4, §4.18 “Functoriality of integral local models”; DiamondsAndVStacksPartII §D11.4; DiamondsAndVStacksPartII §D11.5; DiamondsAndVStacksPartII Layers D11a–D11c; gap:general-tube-cohomology; gap:schubert-geometric-unibranchness; gap:central-nearby-cycles-algebraicity; GeometricSatakeAndFusion GS0, §0.37 “Bounded admissible affine flag loci”; ReductiveGroupsPartII RG2.1; ReductiveGroupsPartII RG2.4; SchemeAndStackFoundations §§0.17–0.18; gap:s2ification-connectedness; gap:algebraic-admissible-cohen-macaulay; gap:central-nearby-cycles-perversity; gap:extremal-wakimoto-filtration; gap:wakimoto-constant-term-multiplicities; gap:algebraic-loop-representability; EtaleDualityAndPerverseSheaves §§2.1–2.3, 2.6–2.10; DiamondsAndVStacksPartII §D11.21; GeometricSatakeAndFusion GS0, §0.40 “Connected fibres of the Iwahori-to-parahoric admissible projection”; DiamondsAndVStacksPartII §D11.20; DiamondsAndVStacksPartII §D10.12; SchemeAndStackFoundations §§0.8, 0.30 and 4.13; SchemeAndStackFoundations §1.1; `AlgebraicGeometry.Flat.stalkMap`; `AlgebraicGeometry.Scheme.Hom.faithfullyFlat_stalkMap`; `RingHom.FaithfullyFlat.injective`; `TauCeti.IsIntegrallyClosed.of_faithfullyFlat`; `TauCeti.AlgebraicGeometry.isNormalScheme_iff_forall_stalk`; ReductiveGroupsPartII RG2.3; DiamondsAndVStacksPartII §D10.15; gap:r-smooth-full-fixer-embeddings; gap:wild-admissible-closedness. The internal section references above give the additional ordering within this layer. §7.9 also uses ReductiveGroupsPartII RG2.3.4 (very special parahorics) and RG2.4.3 (admissible sets).
+GeometricSatakeAndFusion GS4, §4.17 “Integral local models and admissible special fibres”; GeometricSatakeAndFusion GS4, §4.18 “Functoriality of integral local models”; DiamondsAndVStacksPartII §D11.4; DiamondsAndVStacksPartII §D11.5; DiamondsAndVStacksPartII Layers D11a–D11c; gap:general-tube-cohomology; gap:schubert-geometric-unibranchness; NearbyCyclesAndCentralSheaves §2.6; GeometricSatakeAndFusion GS0, §0.37 “Bounded admissible affine flag loci”; ReductiveGroupsPartII RG2.1; ReductiveGroupsPartII RG2.4; SchemeAndStackFoundations §§0.17–0.18; gap:s2ification-connectedness; gap:algebraic-admissible-cohen-macaulay; NearbyCyclesAndCentralSheaves §§5.3–5.4; gap:algebraic-loop-representability; EtaleDualityAndPerverseSheaves §§2.1–2.3, 2.6–2.10; DiamondsAndVStacksPartII §D11.21; GeometricSatakeAndFusion GS0, §0.40 “Connected fibres of the Iwahori-to-parahoric admissible projection”; DiamondsAndVStacksPartII §D11.20; DiamondsAndVStacksPartII §D10.12; SchemeAndStackFoundations §§0.8, 0.30 and 4.13; SchemeAndStackFoundations §1.1; `AlgebraicGeometry.Flat.stalkMap`; `AlgebraicGeometry.Scheme.Hom.faithfullyFlat_stalkMap`; `RingHom.FaithfullyFlat.injective`; `TauCeti.IsIntegrallyClosed.of_faithfullyFlat`; `TauCeti.AlgebraicGeometry.isNormalScheme_iff_forall_stalk`; ReductiveGroupsPartII RG2.3; DiamondsAndVStacksPartII §D10.15; gap:r-smooth-full-fixer-embeddings; gap:wild-admissible-closedness. The internal section references above give the additional ordering within this layer. §7.9 also uses ReductiveGroupsPartII RG2.3.4 (very special parahorics) and RG2.4.3 (admissible sets).
 
 ## Layer 8: nearby cycles and central test functions
 
@@ -1231,19 +1231,15 @@ What GeometricSatakeAndFusion must provide (gap:generic-algebraic-schubert-norma
 
 What GeometricSatakeAndFusion must provide (gap:polynomial-closed-immersion-criterion): Give the polynomial BD closed-immersion criterion from closed generic group maps and the specified neutral schematic-closure condition on the companion fibre.
 
-What GeometricSatakeAndFusion must provide (gap:central-nearby-cycles-algebraicity): Give algebraicity and bounded constructibility of local-model central nearby cycles over F_ℓ for every ℓ≠p before local-model tube connectedness.
-
-What GeometricSatakeAndFusion must provide (gap:central-nearby-cycles-perversity): Give perverse t-exactness of local-model central nearby cycles over F_ℓ for every ℓ≠p independently of local-model tube connectedness.
-
-What GeometricSatakeAndFusion must provide (gap:extremal-wakimoto-filtration): Give the central nearby-cycle Wakimoto filtration with its extremal weights over F_ℓ for every ℓ≠p used in §7.4.
-
-What GeometricSatakeAndFusion must provide (gap:wakimoto-constant-term-multiplicities): Give constant-term multiplicities of the extremal Wakimoto factors over F_ℓ for every ℓ≠p used in §7.4.
-
 What GeometricSatakeAndFusion must provide (gap:very-special-faithful-cohomology): Give faithfulness of cohomology at very special level for the rational central sheaves used to control splitting-field inertia in §8.1.
 
 What GeometricSatakeAndFusion must provide (gap:wild-admissible-closedness): In GS0’s canonical deperfection extension, for the acceptable Hodge datum of §7.7 with p>2, p∤|π₁(G^der)| and R-smooth centralizer, prove that the special-fibre map between canonical deperfected admissible loci induced by 𝒢→Res_(O_K/O_F)𝒢₀ for the specified finite splitting extension K/F is a closed immersion.
 
 The Hodge witness has GL₂ bound (1,0), Schubert dimension 1, generic flag P¹, and normalized IC trace −q^(−1/2); the Tate normalization is identical in Layer 8.
+
+### From TauCetiRoadmap.NearbyCyclesAndCentralSheaves
+
+With F_ℓ coefficients, for every ℓ≠p, every connected reductive group and every parahoric level, and without use of connectedness of tubes: §2.6 supplies algebraicity and bounded constructibility of central nearby cycles; §5.4 supplies the perversity of RΨIC_μ; §5.3 supplies, at Iwahori level, the Wakimoto filtration for every Borel subgroup containing the fixed torus, and multiplicity one of its extremal pieces.
 
 ### From TauCetiRoadmap.DiamondsAndVStacksPartII
 
