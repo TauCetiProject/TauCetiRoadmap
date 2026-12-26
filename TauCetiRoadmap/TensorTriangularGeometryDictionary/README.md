@@ -545,7 +545,8 @@ Prove:
 - Let k be a field and q ∈ k^×. Let φ be the ℤ × ℤ-family in D(k) with every value k, whose
   structure map φ(a, b) ⊗ φ(c, d) ≅ φ(a + c, b + d) is the multiplication by q^(bc). For x = 1 in
   degree (1, 0) and y = 1 in degree (0, 1), x·y = 1 and y·x = q. So ε_φ((1, 0), (0, 1)) = q⁻¹,
-  while the symmetry φ(1, 0) ⊗ φ(0, 1) → φ(0, 1) ⊗ φ(1, 0) acts by q.
+  while the symmetry φ(1, 0) ⊗ φ(0, 1) → φ(0, 1) ⊗ φ(1, 0), read through the structure maps as in
+  (i), acts by q.
 - Let k have characteristic 2. In the stable module category of k[ℤ/2] with its tensor product
   (HopfologicalAlgebra §2.2), End*(1) is Tate cohomology k[t, t⁻¹] with |t| = 1. This is
   ε-commutative because −1 = 1.
