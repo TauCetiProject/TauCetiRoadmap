@@ -1213,7 +1213,7 @@ interface, with the closed-subgroup structure of §2.2). Before applying it to `
 and projection identifications are explicit applications here. Neither SmoothBundlesConnections
 section depends on this layer.
 (Bröcker–tom Dieck, Chs. IV–VI.)
-*Needs:* §2.2; SmoothBundlesConnections B1.1 and B1.4.
+*Needs:* §2.2; SmoothBundlesConnections §§B1.1 and B1.4.
 
 ### 6.3 Conjugacy and exhaustion
 
@@ -1493,7 +1493,7 @@ Lower bound and attainment: for a root `α`, `H = α♯/‖α‖` and a unit `Z 
 ### Dependencies
 
 Layers 0–5A; §4.3 for §6.1's lattice equivalence; §2.4 and §4.3 for §6.6. CompactGroups §§0.1, 6.2 and E.1–E.4.
-SmoothBundlesConnections B1.1 and B1.4. DifferentialGeometry 10.2–10.5. RootSystems through Tau
+SmoothBundlesConnections §§B1.1 and B1.4. DifferentialGeometry 10.2–10.5. RootSystems through Tau
 Ceti's chamber theorems. Mathlib root pairings, Killing Lie algebras and Haar measure.
 
 ## Layer 7: complexification and real forms
@@ -1872,6 +1872,78 @@ restriction equivalence of finite-dimensional representations in §7.11 is a sep
 - `G = 𝔾_m`, `K = U(1)`: the morphisms `(𝔾_m, U(1)) → (𝔾_m, U(1))` are the characters `z ↦ zⁿ`, `n ∈ ℤ`,
   matching the continuous endomorphisms of `U(1)`.
 
+### 7.13 The compact two-eigenvalue theorem
+
+Let `G` be a compact Lie group and `V` a faithful irreducible finite-dimensional unitary
+representation. `(G, V)` has the *two-eigenvalue property* when some conjugacy class of `G`
+topologically generates `G` and each of its elements acts on `V` with exactly two distinct
+eigenvalues whose ratio is neither `1` nor `−1`. On the universal cover `G₁` and in
+the simply connected classification below, retain these two conditions
+without requiring faithfulness: the pulled-back kernel is finite and
+central. Prove:
+
+- *cyclic blocks:* if `V = W₁ ⊕ ⋯ ⊕ W_n` and an operator `U` maps `W_i` to `W_(i+1)` cyclically, then
+  every eigenvalue of `U` times every `n`-th root of unity is an eigenvalue of `U`;
+- *stable-torus reduction:* if `g ∈ G` acts on a faithful irreducible representation with two eigenvalues
+  whose ratio is not `±1`, then `g = g₀z` with `g₀ ∈ G⁰` and `z` in the centralizer of `G⁰`;
+- if `(G, V)` has the two-eigenvalue property and `G/Z(G)` has positive dimension, then the derived
+  group `[G⁰, G⁰]` is simple, `G = G⁰Z(G)`, and `V` is irreducible for the universal cover `G₁` of
+  `[G⁰, G⁰]`, with the two-eigenvalue property there;
+- for `G` connected, simply connected, compact and simple and `V` irreducible with the two-eigenvalue
+  property, the complexified Lie algebra of `G` is simple of type `A_l`, `B_l`, `C_l` or `D_l` and the
+  highest weight of `V` is a fundamental weight `ϖ_i`, in the Bourbaki numbering of RootSystems: all
+  `1 ≤ i ≤ l` for `A_l`, `l ≥ 1`; `i = l` for `B_l`, `l ≥ 2`; `i = 1` for `C_l`, `l ≥ 3`;
+  `i ∈ {1, l − 1, l}` for `D_l`, `l ≥ 4`.
+
+Together, for `G/Z(G)` of positive dimension, `V` is an irreducible `G₁`-module of one of these highest
+weights (Freedman–Larsen–Wang, Lemma 1.2, Lemma 1.3, Theorem 1.4, Theorem 1.5 and Theorem 1.1). The route
+for the last item puts a generating element in a maximal torus, shows that the values of the weights of `V` at a lift
+of that element lie in two cosets of `ℤ` not differing by a half-integer, deduces that the highest short root string through the highest
+weight has length one, and excludes `(E₆, ϖ₁)`, `(E₆, ϖ₆)` and `(E₇, ϖ₇)` by restriction to
+`SU(3)³` and `SU(2) × SU(4) × SU(4)`. In the classical groups these modules are the exterior powers of
+the standard module of `SU(l+1)`, the spin module of `Spin(2l+1)`, the standard module of `Sp(2l)`, and
+the vector and half-spin modules of `Spin(2l)`; that identification is ClassicalGroups' and
+SpinRepresentations' and is not used here.
+
+*Needs:* §2.2, §5.1, §5A.1, §6.1, §6.3, §6.5, §7.4, §7.11; RepresentationTheory.CompactGroups §§2.1–2.3; RepresentationTheory.LieHighestWeight §6.2; RepresentationTheory.RootSystems §4.3; Tau Ceti `TauCeti.IsHighestWeightVector`, `TauCeti.IsDominantIntegral` and `TauCeti.existsUnique_isDominantIntegral_highestWeight_of_finiteDimensional_irreducible`.
+
+**Checks.**
+- The binary icosahedral group times the scalar circle in `U(2)`: a generating class with two eigenvalues
+  exists, `G` has positive dimension, but `G/Z(G) ≅ A₅` is finite and `[G⁰, G⁰]` is trivial; the
+  positive-dimension hypothesis is on `G/Z(G)`, not on `G`.
+- `SU(2)` on `Sym⁴(ℂ²)`, highest weight `4ϖ₁`: an element with eigenvalues `α, α⁻¹` acts by `α⁴, α², 1,
+  α⁻², α⁻⁴`, never with exactly two eigenvalues of ratio `≠ ±1`, matching its absence from the list.
+
+- `O(2) × SU(2)` acting on the second factor's `ℂ²` is irreducible but not faithful.
+  A reflection in the first factor and a diagonal element of `SU(2)` give two
+  eigenvalues of ratio `≠ ±1`; the element is outside `G⁰`, while
+  `Z_G(G⁰) = SO(2) × {±1}` lies in `G⁰`. Thus faithfulness in stable-torus
+  reduction cannot be dropped (the omission in FLW Lemma 1.3 is corrected here).
+- `SO(6)` on `ℂ⁶` pulls back to `Spin(6) ≅ SU(4)` on `Λ²ℂ⁴`, highest
+  weight `ϖ₂` of `A₃`, with kernel `{±1}`. Three equal non-special rotations
+  give two eigenvalues, so the cover statement retains the two-eigenvalue
+  conditions but cannot assert faithfulness.
+
+### 7.14 Closed subdirect products of compact groups
+
+Let `G₁, G₂` be compact Hausdorff groups and `K ≤ G₁ × G₂` a closed subgroup whose two projections
+are surjective. Mathlib's `Subgroup.goursat_surjective` gives the normal subgroups
+`Subgroup.goursatFst`, `Subgroup.goursatSnd` and the isomorphism of quotients whose graph is the image
+of `K`. Prove that these two kernels are closed and that the isomorphism is a homeomorphism. Prove:
+
+- *finite products:* a closed subgroup of `G₁ × ⋯ × G_k` with each `G_i` a connected compact Lie group
+  whose Lie algebra is simple, the Lie algebras pairwise non-isomorphic, and every projection
+  surjective, is the whole product;
+- *finite index:* if `Γ ≤ H` has finite index in a subgroup `H` of a compact Lie group, then the
+  closure of `Γ` has finite index in the closure of `H` and contains its identity component.
+
+*Needs:* §2.2, §5.2; Mathlib `Subgroup.goursat_surjective`, `Subgroup.goursatFst`, `Subgroup.goursatSnd`, `QuotientGroup`, `IsTopologicalGroup` and `CompactSpace`.
+
+**Checks.**
+- The diagonal in `G × G` is a closed subgroup with both projections surjective and is not the product;
+  so is the graph of `z ↦ z²` in `U(1) × U(1)`, where the Lie algebras are isomorphic and not simple.
+- `SU(5) × SU(8)`: `su(5) ≇ su(8)`, so a closed subgroup projecting onto both factors is the product.
+
 ### Examples
 
 - `(U(n))_ℂ = GL_n(ℂ)`, `(SU(n))_ℂ = SL_n(ℂ)`, `(SO(n))_ℂ = SO_n(ℂ)`; finite-dimensional representations of
@@ -1886,7 +1958,10 @@ HopfRinow Layer 3. RiemannianGeometry R4.5. CompactGroups §§1.2, 5.2 and E.2. 
 C2.0. ReductiveGroups §3A.5e and Layers 0–4, 6 and 7C. Tau Ceti: the derivation–tangent and
 unit-exponential comparisons, the universal cover, the complexified Lie algebras of the classical
 groups, the matrix polar decomposition and maximal compact subgroups, completeness of left-invariant
-metrics, the Chevalley involution of a Serre presentation.
+metrics, the Chevalley involution of a Serre presentation. CompactGroups §§2.1–2.3, LieHighestWeight
+§6.2, RootSystems §4.3, the native highest-weight classification listed
+under Tau Ceti below, and Mathlib's Goursat lemma for the compact two-eigenvalue theorem and closed
+subdirect products.
 
 ## Layer 8: Borel–Weil, flag manifolds, and Bruhat
 
@@ -2008,7 +2083,7 @@ relative proper exchange map. A dimension equality or unrelated isomorphisms deg
 supply this comparison. SchubertGeometry uses the compact flags of this layer and their homogeneous
 complex comparisons afterwards and supplies nothing here.
 (Bump, Parts I–III.)
-*Needs:* §8.3; ComplexComparisonPartII C-1.1, C0.1, C0.3–C0.5, C1.9; SchemeAndStackFoundations
+*Needs:* §8.3; ComplexComparisonPartII §§C-1.1, C0.1, C0.3–C0.5 and C1.9; SchemeAndStackFoundations
 (scheme cohomology); Tau Ceti as named.
 
 **Checks.**
@@ -2052,11 +2127,11 @@ character and the determinant factor to obtain a `G`-equivariant isomorphism
 `p_{α*} L_μ ≃ R¹p_{α*} L_{s_α·μ}` for `m ≥ 0`, with the other direct images zero, where
 `s_α·μ = μ − (m + 1)α`. Use the Leray spectral sequence with its edge maps and naturality of
 SchemeAndStackFoundations §2.2, through the same sheaf carriers and the composition comparison of
-ComplexComparisonPartII C0.5; prove its collapse on these two rows and
+ComplexComparisonPartII §C0.5; prove its collapse on these two rows and
 `H^q(X, L_μ) ≃ H^{q+1}(X, L_{s_α·μ})` for every `q ≥ 0`. For `m = −1` all relative images and all `H^q`
 vanish. These are maps of representations, not only identities of Euler characteristics.
 (Bump, Parts I–III.)
-*Needs:* §§8.3–8.4; SchemeAndStackFoundations §§2.2 and 2.6; ComplexComparisonPartII C0.5.
+*Needs:* §§8.3–8.4; SchemeAndStackFoundations §§2.2 and 2.6; ComplexComparisonPartII §C0.5.
 
 **Checks.**
 - `SL₂(ℂ)`, `μ = m = 0`: `s_α·0 = −α = −2` in `X = ℤ`, and `H⁰(ℙ¹, O) = ℂ ≅ H¹(ℙ¹, O(−2))`, both trivial
@@ -2106,7 +2181,7 @@ component data.
 ### Dependencies
 
 Layers 6 and 7. ReductiveGroups §3A.5e and Layers 6 and 7. SchemeAndStackFoundations §§1.15–1.16,
-2.2 and 2.6. ComplexComparisonPartII C-1.1, C0.1, C0.3–C0.5 and C1.9. ComplexKahlerGeometry §§5.10
+2.2 and 2.6. ComplexComparisonPartII §§C-1.1, C0.1, C0.3–C0.5 and C1.9. ComplexKahlerGeometry §§5.10
 and 6.1. LieHighestWeight (the modules `L(λ)`). Tau Ceti: Tits systems and the Bruhat uniqueness
 theorems, scheme-module cohomology, `TauCeti.irreducibleQuotient`.
 
@@ -2361,7 +2436,9 @@ continues Layer 9 with minimal parabolic subgroups and the Bruhat decomposition 
 groups. RealSemisimpleLieGroups (Layers 0–5, 5A, 7 and 9), ArithmeticLocallySymmetricSpaces (Layers 2
 and 9), YangMillsConnectionsAndCaloricGauge (Layers 1, 5A and 6), CharacteristicClasses (Layers 2, 5A
 and 7), GeometricQuantization (Layers 6, 7 and 8), GeneralizedCohomology (Layer 2), CompactGroups
-(Layer 6) and ReductiveGroups (§§7.9, 7.11 and 7.12) cite it as well.
+(Layer 6) and ReductiveGroups (§§7.9, 7.11 and 7.12) cite it as well, and
+TopologicalQuantumComputationAndBraidUniversality applies §§7.13–7.14 to the closed images of the Jones
+representations.
 
 SymplecticReidemeisterTorsionModSquares §8.1 uses the symplectic covering kernel and double cover of
 §5.6, and YangMillsConnectionsAndCaloricGauge §7.7 the bracket constant of the longest roots of
@@ -2420,7 +2497,7 @@ exact declarations are in the supplier contracts below):
 **Left to other roadmaps.** The flow theory (DifferentialGeometry Layer 3), the Frobenius theorem and
 leaves (DifferentialGeometry 4.3–4.4), the smooth structure on covering spaces (DifferentialGeometry
 2.3), Sard's theorem (DifferentialGeometry 10.2) and the mapping degree (DifferentialGeometry
-10.3–10.5); homogeneous spaces as principal bundles (SmoothBundlesConnections B1.1 and B1.4); Haar
+10.3–10.5); homogeneous spaces as principal bundles (SmoothBundlesConnections §§B1.1 and B1.4); Haar
 measure, unitarization, Peter–Weyl and characters (CompactGroups); the split Serre presentation, the
 modules `L(λ)` and central characters of highest-weight modules (LieHighestWeight); abstract root
 systems and their Weyl groups (RootSystems); Ado's theorem (AdoIwasawa); algebraic groups over `ℂ`,
@@ -2433,7 +2510,7 @@ inverse function theorem and the compact Hodge and curvature estimates (ComplexK
 matrix polar maps and the direct matrix maximal-compact arguments (CotangentLagrangian C2.0–C2.1);
 torsors, contracted products, the Leray spectral sequence and the cohomology of projective space
 (SchemeAndStackFoundations §§1.15–1.16, 2.2, 2.6); analytification and GAGA (ComplexComparisonPartII
-C-1.1, C0.1, C0.3–C0.5, C1.9). The compact coadjoint chamber and centralizer application is
+§§C-1.1, C0.1, C0.3–C0.5 and C1.9). The compact coadjoint chamber and centralizer application is
 HamiltonianReduction R2's, and character periods and integral-lattice refinements are ConvexityToric
 T1's. Banach–Lie groups, and spherical and Harish-Chandra harmonic analysis on real reductive groups,
 are outside this roadmap.
@@ -2621,6 +2698,11 @@ recorded with them; "standing" means a finite-dimensional real model and `LieGro
   `TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology`,
   `TauCeti.AlgebraicGeometry.Scheme.Modules.cohomologyZeroEquiv`.
 
+The native highest-weight inputs to §7.13 are `TauCeti.IsHighestWeightVector` and
+`TauCeti.IsDominantIntegral` (`Algebra/Lie/HighestWeight/Basic.lean`), and
+`TauCeti.existsUnique_isDominantIntegral_highestWeight_of_finiteDimensional_irreducible`
+(`Algebra/Lie/HighestWeight/Existence.lean`).
+
 ### From TauCetiRoadmap.DifferentialGeometry
 
 Layer 3 (3.2–3.3): maximal flows of vector fields and their reconciliation with the invariant integral
@@ -2637,7 +2719,8 @@ closed Lie subgroup `H`, with the tangent quotient description).
 ### From TauCetiRoadmap.RepresentationTheory.CompactGroups
 
 §0.1 (the normalized Haar probability measure and its bi-invariance), §0.2 (invariance of Bochner
-integrals), §1.2 (unitarizability), §5.2 (representative functions separate points), §6.2
+integrals), §1.2 (unitarizability), §§2.1–2.3 (invariant complements, complete reducibility and Schur's
+lemma for continuous intertwiners, used in §7.13), §5.2 (representative functions separate points), §6.2
 (orthonormality of characters), §§E.1–E.4 (the torus of `SU(2)`, its irreducibles and Weyl integration
 formula).
 
@@ -2645,11 +2728,14 @@ formula).
 
 §7.1: the split Serre presentation of a Killing Lie algebra and the central character of
 highest-weight modules through the highest-weight line, with the Casimir comparison; the modules
-`L(λ)`.
+`L(λ)`. Section 6.2 supplies finite torus characters for §7.13; the
+highest-weight modules and classification used there are the native Tau Ceti declarations
+listed above.
 
 ### From TauCetiRoadmap.RepresentationTheory.RootSystems
 
-The abstract root systems, their Weyl groups and chambers, through the declarations listed above.
+The abstract root systems, their Weyl groups and chambers, through the declarations listed above;
+§4.3 supplies the numbered-family comparisons and Bourbaki numbering used in §7.13.
 
 ### From TauCetiRoadmap.RepresentationTheory.AdoIwasawa
 
@@ -2704,6 +2790,12 @@ composition law) and C1.9 (projective GAGA).
 
 ## References
 
+- M. Freedman, M. Larsen and Z. Wang, *The two-eigenvalue problem and density of Jones representation
+  of braid groups*, Communications in Mathematical Physics 228 (2002), 177–199;
+  arXiv:math/0103200v1, cited by the numbering of that arXiv version: Lemma 1.2 (cyclic
+  blocks), Lemma 1.3 (stable-torus reduction), Theorem 1.4 (simplicity of `[G⁰, G⁰]` and
+  `G = G⁰Z(G)`), Theorem 1.5 (the simply connected case) and Theorem 1.1 (the classification), used in
+  §7.13.
 - A. Kirillov Jr., *An Introduction to Lie Groups and Lie Algebras*, Cambridge Studies in Advanced
   Mathematics 113 (2008): the exponential map, one-parameter subgroups, `Ad` and `ad`, the
   closed-subgroup theorem, the Lie functor and BCH, and the correspondence with Lie algebras
