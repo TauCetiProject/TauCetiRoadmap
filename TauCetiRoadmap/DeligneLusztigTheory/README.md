@@ -25,6 +25,11 @@ symmetric functions from RepresentationTheory/SchurWeyl, Iwahori–Hecke algebra
 TypeAHeckeAlgebras, and the classification of matrices up to similarity from
 ClassicalArithmeticCompletion.
 
+For the q-Frobenius, Layer 3 constructs induction over an algebraic closure of 𝔽_ℓ for ℓ ≠ p.
+It proves that derived restrictions to rational maximal tori jointly detect isomorphisms.
+It decomposes the finite group algebra by geometric semisimple labels of order prime to ℓ.
+The resulting central idempotents commute with parabolic restriction in the sense of §3.8.
+
 Layer 1 constructs Deligne–Lusztig induction. Layer 2 extends the `GL₂(𝔽_q)` theory of
 RepresentationTheory/CharacterTheory to `GL_n(𝔽_q)`: Green's classification of its irreducible
 characters, with the derivatives, Hecke algebras, Gauss sums and Shintani descent around it.
@@ -34,15 +39,17 @@ characters, with the derivatives, Hecke algebras, Gauss sums and Shintani descen
 Layer 1, after ReductiveGroups Layers 7a–7e, 7h, 7i and 9E, constructs Deligne–Lusztig induction
 for the `q`-Frobenius and for every Steinberg endomorphism. Layer 2 builds on Layer 1, on
 RepresentationTheory/CharacterTheory Layers 0–3 and 9 and on the finite reductive groups of
-ReductiveGroups, applied to `GL_n` with the standard Frobenius. Each layer ends with its Examples
-and Dependencies. `Suggested.lean` states the headline theorems of Layer 2 that can be stated
+ReductiveGroups, applied to `GL_n` with the standard Frobenius. Layers 1 and 2 end with their Examples
+and Dependencies. Layer 3 uses Layer 1 independently of Layer 2. It gives the dependencies
+in each section and an inline Lean prototype in §3.8. `Suggested.lean` states the headline theorems of Layer 2 that can be stated
 with the pinned Mathlib and Tau Ceti and that Tau Ceti does not prove, and says, section by
-section, which headline theorems of either layer cannot be stated at the pins and why.
+section, which headline theorems of the first two layers cannot be stated at the pins and why.
 
 ## Conventions
 
-- Representations of finite groups are finite-dimensional and complex, and characters of finite
-  groups are complex. Class functions, the pairing `⟨f₁, f₂⟩ = |G^F|⁻¹ Σ_g f₁(g) f₂(g⁻¹)` and
+- In Layers 1 and 2 representations of finite groups are finite-dimensional and complex,
+  and characters of finite groups are complex. Layer 3 specifies its coefficient rings separately.
+  In the first two layers, class functions, the pairing `⟨f₁, f₂⟩ = |G^F|⁻¹ Σ_g f₁(g) f₂(g⁻¹)` and
   virtual characters are those of RepresentationTheory/CharacterTheory Layers 0 and 3, Tau Ceti's
   `TauCeti.ClassFunction`, `TauCeti.ClassFunction.characterPairing` and `TauCeti.virtualCharacters`
   (supplier contracts); a *constituent* is an irreducible character with nonzero pairing.
@@ -1100,6 +1107,112 @@ RepresentationTheory/CharacterTheory Layers 0–3 and 9, §3.6; RepresentationTh
 ClassicalArithmeticCompletion §§3.56, 3.59; Mathlib `GaloisField`, `Matrix.charpoly`, `Polynomial.Monic`, `Irreducible`,
 `Nat.Partition`, `PowerSeries`, `gaussSum`, `AddChar`, `MulChar`.
 
+## Layer 3: modular Deligne–Lusztig induction and Lusztig series
+
+Write q for a power of p, F for the q-Frobenius of M over an algebraic closure of 𝔽_q, H for M^F, and k for an algebraic closure of 𝔽_ℓ with ℓ ≠ p. Fix an F-stable Borel pair (B,T), its unipotent radical U and the Weyl group W. Use left modules. A commuting right action of a group gives the right module structure on the induction complex. Fix compatible roots of unity of order prime to p in the algebraic closure of 𝔽_q. Use their prime-to-ℓ part for the matching roots in k.
+
+In this layer a simple constituent means a simple subquotient. A perfect complex means a complex quasi-isomorphic to a bounded complex of finitely generated projectives. Generation of perfect complexes means closure under shifts, cones and direct summands. Cohomological shifts use Hⁱ(C[d]) = Hⁱ⁺ᵈ(C).
+
+### 3.1 Characters, scheme structure and semisimple labels
+
+For w ∈ W put F_w = wF on T, H_w = T^{F_w} and X = X_*(T). Construct the isomorphism X/(F_w−1)X ≅ H_w using the chosen roots. Send λ to the class of (F_w−1)⁻¹λ modulo X and then to T using the roots. Prove that the denominator is prime to p and that changing the lift gives the same element. Use the dual torus with character lattice X. The pullback of its dual isogeny on X is the map induced by F_w. Identify the coordinate algebra of the fixed subgroup scheme with k[H_w]. Prove functoriality under conjugation of the rational torus.
+
+For θ : H_w → k^× take the W-orbit of the corresponding point of the dual torus. Prove that the possible labels form the set S of dual-Frobenius-fixed W-orbits. For surjectivity choose a Weyl element carrying a Frobenius translate of a representative back to that representative. Keep the order of composition in the dual map explicit. Identify S with geometric semisimple classes fixed by Frobenius in the dual group over k. Rational conjugacy in a disconnected centralizer can distinguish several rational classes over one geometric class.
+
+*Needs:* ReductiveGroups §§4.2–4.3, 7.1–7.2, 7.5, 7a.1–7a.5; ReductiveGroupsPartII §RG2.5.1; Mathlib finite abelian groups and Smith normal form.
+
+**Check.** For T = G_m, q = 7 and ℓ = 3 the algebra is k[z]/((z²−1)³). There are two geometric characters, each with a local algebra of dimension three. Passing straight to the algebra of functions on the two points loses the nilpotent radical.
+
+### 3.2 The induction complex
+
+Choose a lift n of w to the normalizer of T. Construct Y(n) by the condition g⁻¹F(g) ∈ UnU on gU. Transport the rational-torus construction along a Lang solution. Verify independence of the lift up to the resulting equivariant isomorphisms. Use the commuting actions of H and H_w. On cohomology use inversion of pullback for the left action and the corresponding right module convention for the torus. Normalize the resulting bimodule C_w = RΓ_c(Y(n),k) so the split torus case gives its regular bimodule.
+
+Construct C_w in the derived category of bimodules with a coherent finite group action. Prove it perfect on each side. The right action is free. Stabilizers on the left lie in conjugates of U and are p-groups. A Sylow ℓ-subgroup therefore acts freely. Apply equivariant perfectness over 𝔽_ℓ and extend scalars. Induce back from the Sylow subgroup and split the counit by the coset sum divided by the index. Prove boundedness and finite generation before using this retract. Carry out the same construction for the complexes of ordinary cohomology by smooth duality, including the dimension shift and twist.
+
+*Needs:* §3.1; §1.1; ReductiveGroups §§7a.2, 7a.6; EtaleCohomologyFoundations §§F.1, F.3, F.5–F.6, F.10.4a, F.10.5.
+
+### 3.3 Derived adjunction and detection tests
+
+For A = k[H] and B_w = k[H_w] construct the adjoint pair
+R_w(D) = C_w ⊗ᴸ_{B_w} D and R_w^*(N) = RHom_A(C_w,N).
+Give the torus action on Hom by precomposition with the right action on C_w. Prove the unit and counit identities, boundedness on bounded finite-dimensional complexes and commutation of restriction with arbitrary direct sums. Prove compatibility with extension of coefficient fields. Identify induction of a character with compact supports of the associated local system using derived descent. State the convention for the associated local system by the same tensor product.
+
+*Needs:* §3.2; EtaleCohomologyFoundations §F.10.5; Mathlib derived categories of modules and tensor-Hom adjunction.
+
+**Checks.** At w = 1 the cover is H/U^F. Restriction in degree zero gives U^F-invariants with their T^F-action. For any nonzero module V, the complex V ⊕ V[1] has Euler class zero and nonzero cohomology. Equality of virtual characters cannot establish detection on complexes.
+
+### 3.4 Words, lifts and rational series
+
+For a sequence of simple reflections use successive relative positions, including nonreduced sequences. With lifts n₁,…,nᵣ use tuples gᵢU with gᵢ⁻¹gᵢ₊₁ ∈ UnᵢU and gᵣ₊₁ = F(g₁). Include the empty word by the w = 1 construction. Define the right torus action by transporting tᵢ to tᵢ₊₁ = nᵢ⁻¹tᵢnᵢ, starting at t₁ ∈ H_w for the product w. Prove smoothness, quasi-affineness, dimension r and comparison with Y(n₁⋯nᵣ) for a reduced word. Derive the stabilizer and perfectness assertions of §3.2 for these covers.
+
+Decompose k[H_w] using the characters of the prime-to-ℓ factor. For θ write e_θ for its local factor idempotent and prove that the factor has only the simple module θ. Construct the rational series of torus pairs by duality with conjugacy classes of rational semisimple elements of order prime to ℓ in the dual finite reductive group. Prove the criterion for equality of rational series using the Frobenius action on the centralizer of the dual element. Show that forgetting the rational class gives the label of §3.1. In particular distinct geometric labels force distinct rational series.
+
+Use Bonnafé–Rouquier §§3–5, in particular Proposition 5.7. Make the choices of roots and transport of rational forms compatible with §3.1.
+
+*Needs:* §§3.1–3.3; ReductiveGroups §§7.4–7.5, 7a.2–7a.6; §§1.1, 1.8.
+
+### 3.5 The boundary and the two cohomology complexes
+
+For a word v write C(v) for compact supports and D(v) for ordinary cohomology. Prove the following results with the commuting torus action retained until projection to e_θ.
+
+1. Construct the flag compactification by allowing each simple relative position to be the identity. Identify the strata by the retained subword. Describe the torus torsors on each stratum by the norm maps on cocharacters. Prove that a surviving character on a boundary stratum belongs to the same rational series.
+2. Prove that the cone of C(v)e_θ → D(v)e_θ lies in the triangulated subcategory generated by compact-support summands of proper subwords in that series. Use the filtration by closed unions of strata and the localization triangles. Track the cohomology of the transverse punctured lines, including twists.
+3. Prove derived orthogonality between different rational series. Compute the derived tensor product over k[H] of an opposite cover complex and a cover complex by stratifying pairs of flags by relative position. On each stratum prove that the two torus character conditions are incompatible unless the series coincide. Use duality and the cone calculation to pass between the two supports. In particular RHom_A(C(v)e_θ,C(v′)e_θ′) vanishes in every degree for distinct labels.
+
+These are the word and summand versions of Bonnafé–Rouquier §§6–8, Theorems 8.1 and 8.3 and Corollaries 8.4–8.5. Prove orthogonality of complexes before taking Euler classes.
+
+*Needs:* §3.4; §§1.4, 1.8; EtaleCohomologyFoundations §§F.3, F.5–F.6, F.10.5.
+
+**Check.** For GL₂ the ordinary virtual characters 1 + St and 1 − St have inner product zero and share both irreducibles. Orthogonality of virtual characters alone would give a false disjointness criterion.
+
+### 3.6 Generation of perfect complexes
+
+Prove that the C_w for w ∈ W generate Perf(A), with the corresponding generation by projected complexes in each rational series. Use Bonnafé–Rouquier Proposition 8.10, Remark 8.13, Lemma 9.1, Proposition 9.2, Theorem A and Lemma 12.6. Give the following intermediate results.
+
+1. For each simple A-module L there is a word v detecting L by RHom_A(D(v),L). Lift the complexes to a splitting modular system. Use the regular-character identity, the ordinary and compact-support Euler comparison and injectivity of the projective character map. Prove the latter by the pairing of projective covers with simple modules and the independence of the irreducible Brauer characters. In particular justify when a characteristic-zero Euler identity descends to K₀ of projectives.
+2. At minimal word length r for such detection, use §3.5 to compare the two supports. Induction on word length shows that all shorter compact-support complexes also have zero derived Hom to L. Hence the map from C(v) to D(v) induces an isomorphism on derived Hom to L. Prove the quasi-affine concentration lemma of Bonnafé–Rouquier §12 for the map between the two supports. Deduce concentration in degree −r. Show that a minimal detecting word is reduced using invariance of the Euler class under replacing a word by a reduced expression of its product. Prove this invariance by the trace formula for the word varieties, including the comparison of the induced torus actions.
+3. Construct bounded minimal projective representatives by splitting contractible summands over A. For a minimal representative of C(v), the multiplicity of the projective cover of L in degree j equals the dimension of H^{−j} RHom_A(C(v),L). Induct on the first detecting length r. Choose a reduced detecting word v of length r. All terms outside degree r consist of covers of simples detected earlier, by step 2. Remove these terms by successive truncation triangles. The degree r term belongs to the thick subcategory and contains the desired cover as a direct summand. Apply this argument to each simple. Use orthogonality to identify the summand generated in each rational series.
+
+Deduce joint conservativity on the bounded derived category, and on the unbounded derived category of arbitrary modules. For a cone N killed by all restrictions, the perfect objects P with RHom_A(P,N) = 0 form a thick subcategory containing A. Thus N has zero cohomology.
+
+*Needs:* §§3.3, 3.4–3.5; §§1.3, 1.6, 1.8; EtaleCohomologyFoundations §§F.3, F.4.4, F.5, F.10.3.
+
+### 3.7 Series of simple modules
+
+Construct the orthogonal decomposition of Perf(A) by rational series, using the summands in §§3.5–3.6. Apply its projections to the regular module A. Naturality for all right multiplications gives central idempotents of A. Prove they sum to one. Sum those with the same geometric label s to obtain e_s. Identify the image of each grouped projection with Perf(Ae_s). Show that e_s projects on all modules, commutes with arbitrary scalar extension between algebraically closed coefficient fields of characteristic ℓ and acts on cohomology of every complex.
+
+Prove that every simple module L is a subquotient of Hⁱ(R_w(θ)) for some w, θ and i. Test with its projective cover, using perfect generation and the exactness of Hom from that cover. Pass from C_we_θ to R_w(θ) by a composition series of the local factor of k[H_w]. Prove that all such pairs give the same s, characterized by e_sL = L. This defines the modular Lusztig label LS(L) used in Fu, Section 2.1.
+
+*Needs:* §§3.1–3.3, 3.5–3.6.
+
+### 3.8 Parabolic restriction and transport
+
+Let P = LV be an F-stable parabolic with F-stable Levi L. Map a geometric label for L to its image for M by choosing a common rational maximal torus and enlarging the Weyl orbit. Prove independence of the torus and compatibility with chains of Levi subgroups. With a_V the normalized sum over V^F, prove in k[P^F] the projector identity
+
+    e_s^M a_V = a_V ∑_{t ↦ s} e_t^L .
+
+A Lean prototype records the identity on one Levi summand. Take A to be the ambient group algebra, S and T the group and Levi labels, and avg the unipotent average. Map each Levi idempotent into A by the inclusion of L^F. Prove equivalence with the displayed identity by orthogonality and completeness of the two systems.
+
+```lean
+namespace ModularDeligneLusztig
+
+def PreservesSeries {A S T : Type _} [Mul A]
+    (mapLabel : T → S) (eG : S → A) (eL : T → A) (avg : A) : Prop :=
+  ∀ t, eG (mapLabel t) * (avg * eL t) = avg * eL t
+
+end ModularDeligneLusztig
+```
+
+Here the left product is initially in k[H]. Prove that it belongs to k[P^F] and equals the indicated element there. Use transitivity of induction from rational tori through P, proved at the level of bimodule complexes by the parabolic correspondence. Test the identity on the induced regular module k[H]a_V. Apply perfect generation on the Levi side. Deduce the corresponding statement for V^F-invariants, and prove equivariance for isomorphisms of groups with Frobenius. See Lanard I, Propositions 2.1.1–2.1.2 and Lemma 2.1.3.
+
+*Needs:* §§3.6, 3.7; ReductiveGroups §§7.3, 7a.4–7a.5; §1.5.
+
+### 3.9 Reduction at good primes
+
+Use a finite splitting extension in characteristic zero and a prime of residual characteristic ℓ ∤ p|H|. Construct the orbit projectors over the local ring by the primitive character formula. Prove their reductions agree with §3.7 via perfect base change for the inducing complexes. Show that a stable lattice in an ordinary irreducible representation with a given geometric label has all its residual simple constituents in the reduced label. Prove independence of the lattice for this assertion. Show that finite-order labels with different Weyl orbits stay different away from finitely many primes, by separating the finitely many pairs of points in the split torus.
+
+*Needs:* §§3.2–3.3, 3.7; §1.8; EtaleCohomologyFoundations §§F.4.0, F.4.4–F.4.5.
+
 ## Worked examples
 
 - **`GL_n(𝔽_q)` (Layer 2).** `GL₂(𝔽_q)` against RepresentationTheory/CharacterTheory Layer 9
@@ -1124,6 +1237,9 @@ This roadmap owns:
   Green functions and the identification of Green's virtual characters with Deligne–Lusztig
   characters, generic and semisimple characters, the counts, the Gauss sums of cuspidal
   characters, and Shintani descent (Layer 2).
+- For the q-Frobenius, the modular induction complexes, their adjoints, perfect generation,
+  the projectors onto Lusztig series and their compatibility with parabolic restriction and
+  reduction at good primes (Layer 3).
 
 SmoothRepresentationsOfLocalGroupsPartII §§4.1 and 4.9 (*finite-steinberg*,
 *coxeter-contraction-inputs*) state the split case of §1.6 (a) and of `St_G(1) = |G^F|_p`, and own
@@ -1212,6 +1328,9 @@ It does not own, and consumes by name:
 | Gelfand–Graev representations, the simple-root quotient and rational regular unipotent elements, multiplicity one, generic representations, degenerate Gelfand–Graev representations and their Harish-Chandra restriction | Layer 7i (§§7i.1–7i.3) |
 | Steinberg endomorphisms and the extension of Layers 7a–7f, 7h and 7i to them | Layer 9E |
 
+Layer 3 uses §§4.2–4.3, 7.1–7.5 and 7a.1–7a.6 for diagonalizable groups, Bruhat cells,
+rational tori, Lang maps, semisimple centralizers and Levi subgroups.
+
 ### From `TauCetiRoadmap.SchemeAndStackFoundations`
 
 | Use here | Section |
@@ -1225,6 +1344,9 @@ compactly supported cohomology of a quotient by a finite group, compatibly with 
 automorphisms), F.2.7 (Künneth with compact supports), F.3 (finiteness and cohomological
 dimension) and F.4.5 (rational realization and `ℚ̄_ℓ` coefficients) supply the ℓ-adic
 cohomology of Layer 1.
+
+Layer 3 uses §§F.1, F.3, F.4.0, F.4.4–F.4.5, F.5–F.6 and F.10.3–F.10.5 for finiteness,
+change of coefficients, duality, traces, perfectness for free actions and descent along a finite torsor.
 
 ### From `TauCetiRoadmap.EtaleDualityAndPerverseSheaves`
 
@@ -1285,7 +1407,15 @@ F.2.5a and F.2.7 or are cited with the published proofs.
 | similarity of matrices is classified by invariant factors | §3.59 |
 | the rational canonical form (§2.12) | §3.56 |
 
+### From `TauCetiRoadmap.ReductiveGroupsPartII`
+
+Layer 3 uses §RG2.5.1 for the dual root datum and its Galois action.
+
 ## References
+
+- C. Bonnafé and R. Rouquier, [Catégories dérivées et variétés de Deligne–Lusztig](https://arxiv.org/abs/math/0201146), §§3–9 and 12, especially Theorem A.
+- T. Lanard, [Sur les ℓ-blocs de niveau zéro des groupes p-adiques](https://arxiv.org/abs/1703.08689), §2.1.
+- C. Fu, [Depth-zero local Langlands via shtukas in mixed characteristic](https://arxiv.org/abs/2610.16445v1), §2.1, pp. 11–12, for the downstream formulation and notation.
 
 - P. Deligne and G. Lusztig, “Representations of reductive groups over finite fields,” *Ann.
   of Math.* 103 (1976), 103–161: §1† (rational maximal tori; Deligne–Lusztig varieties),
