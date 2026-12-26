@@ -43,7 +43,7 @@ irreducible, crystallographic and a root system, together with a weight lattice 
   short roots, the lacing number `m = d_θ`, the Coxeter number `h` and (from Tau Ceti) the dual
   Coxeter number `h^∨`;
 * `ℓ = ord(q²)`, the root levels `ℓ_β = ℓ / gcd(ℓ, d_β)`, Sawin's bound, the level-`ℓ` alcove
-  `C_ℓ` in its explicit form (the first bullet of README 0.3), its walls, and the translation
+  `C_ℓ` in its explicit form (the explicit description in README 0.3), its walls, and the translation
   lattice `M_ℓ` of `W_ℓ = W ⋉ M_ℓ` (README 0.2);
 * the quantum Weyl dimension `d_λ(v) ∈ ℤ[v, v⁻¹]` (README 0.4) and its value `d_λ(q)`, by
   evaluation at `v = q`;
@@ -162,9 +162,8 @@ def IsDominantIntegral (x : M) : Prop := ∀ i ∈ b.support, ∃ n : ℕ, P.cor
 
 /-- **The level-`ℓ` alcove** `C_ℓ` (README 0.3), in its explicit form:
 `{λ ∈ X⁺ : (λ+ρ, θ) < ℓ}` if `m ∣ ℓ`, and `{λ ∈ X⁺ : ⟨λ+ρ, θ_s^∨⟩ < ℓ}` if `m ∤ ℓ`. Here
-`(λ+ρ, θ) = m ⟨λ+ρ, θ^∨⟩` because `θ` is long. README 0.3 defines `C_ℓ` through the fundamental
-alcove of the level-`ℓ` pairing `P_ℓ` of 0.1 and proves this description; `P_ℓ` is not built
-here. -/
+`(λ+ρ, θ) = m ⟨λ+ρ, θ^∨⟩` because `θ` is long. README 0.3 defines `C_ℓ` by the bounds
+`⟨λ+ρ, β^∨⟩ < ℓ_β` for all positive roots `β` and proves this description. -/
 def alcove (ℓ : ℕ) : Set M :=
   {x | IsDominantIntegral b x ∧
     ((lacingNumber b ∣ (ℓ : ℤ) ∧
