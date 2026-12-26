@@ -30,9 +30,8 @@ SaturationAndQuantifierElimination, which supplies saturated extensions, model c
 quantifier elimination tests, the theory of `ℤ`-groups and decidability; and on
 LocalFieldsRamificationPartII, which supplies henselization, coarsening and Krasner's lemma. It
 feeds GaloisCharacterizationOfPadicallyClosedFields, which proves the converse of Layer 7 for
-`ℚ_p` (`G_K ≅ G_{ℚ_p}` implies `K ≡ ℚ_p`), and the planned roadmap CiFieldsAndArtinsConjecture of
-the same series. It is the general form of
-the Macintyre elimination that LogicAndDefinabilityInNumberTheory states over a fixed finite
+`ℚ_p` (`G_K ≅ G_{ℚ_p}` implies `K ≡ ℚ_p`), and CiFieldsAndArtinsConjecture. It is the general form
+of the Macintyre elimination that LogicAndDefinabilityInNumberTheory states over a fixed finite
 extension of `ℚ_p`.
 
 Layer 0 sets up p-valuations and their behaviour in finite extensions. Layer 1 is the algebra of
@@ -184,7 +183,7 @@ p-adically closed; one exists by Zorn's lemma (p.33).
 - The three steps of the proof are targets (Lem. 3.5, pp.39–44): for `L` henselian p-valued with
   residue field of order `q`, the roots of `X^q − X` are a set of representatives of the residue
   field, algebraic over every subfield; if `k_K = k_L`, some prime element of `L` is a root of an
-  Eisenstein polynomial for `L` with coefficients in `K`, so that `K` contains a prime element of
+  Eisenstein polynomial over `K`, for the valuation of `K`, so that `K` contains a prime element of
   `L` when `K` is algebraically closed in `L`; and if `K` and `L` have the same p-rank, every
   `α ∈ Γ_L` with `αⁿ ∈ Γ_K` is the value of some `t ∈ L` with `tⁿ ∈ K`.
 - For `L` henselian of the same p-rank as `K ⊆ L` and `|b| ∈ Γ_K`, `b = c·uⁿ` with `c ∈ K` and
@@ -220,8 +219,13 @@ with `c_i ∈ K` and `∏ n_i = [L : K]` (Cor. 3.9, p.53).
   non-square modulo `p`, `L = K(√t)` and `L' = K(√(ut))` are henselian quadratic extensions of
   p-rank `1`. `t` is a square in `L` only, since `√t, √(ut) ∈ L'` would give `√u ∈ L'` and residue
   degree `2`, so by Cor. 3.11 they are not `K`-isomorphic.
-- The hypothesis on the p-rank is needed: `ℚ_p(√p)` and `ℚ_p(√(up))` have p-rank `2`, not that of
-  `ℚ_p`, and Cor. 3.11 says nothing about them.
+- The hypothesis on the p-rank is needed. Take `K = L = ℚ_3` and `L' = ℚ_27`, the unramified cubic
+  extension, of p-rank `3` since `ℤ_27/3ℤ_27 = 𝔽_27`. Write `a ∈ ℚ_3ˣ` as `3^k·ζ·w` with `ζ = ±1`
+  and `w ∈ 1 + 3ℤ_3`. If `a = bⁿ` with `b ∈ ℚ_27`, then by `ℚ_27ˣ = 3^ℤ × μ_26 × (1 + 3ℤ_27)`:
+  `n ∣ k`; `ζ` is an `n`-th power in `μ_26 = μ_2 × μ_13`, hence in `μ_2`; and `w` is an `n`-th
+  power in `1 + 3ℤ_27`, hence in `1 + 3ℤ_3`, since the logarithm maps `1 + 3ℤ_27` isomorphically
+  onto the `ℤ_3`-module `3ℤ_27` and `1 + 3ℤ_3` onto its direct summand `3ℤ_3`. So `a` is an `n`-th
+  power in `ℚ_3`, and `K ∩ Lⁿ = K ∩ L'ⁿ` for all `n ≥ 1`, while `L ≇ L'`.
 - For `K = ℚ_p`, `(ℚ/ℤ) ⊗ Γ̇_K = 0`, so `ℚ_p` is its own unique p-adic closure, as 1.1 says.
 
 ### Dependencies
@@ -248,8 +252,8 @@ Saturation is SaturationAndQuantifierElimination's `IsSaturated` (its Layer 0) i
 
 The proof reduces Thm. 4.3 to transcendence degree `1` (Rems. 4.4–4.6), using that an extension
 embeds once each finitely generated subextension does, by saturation, and treats the rational
-case through Props. 4.10A–B. The proof uses the p-adic closure of `L'` only through its value
-group, so in Thm. 4.3 any sufficiently saturated henselian extension `L'` of `K` with
+case through Props. 4.10A–B. The proof uses that `L'` is p-adically closed only through its
+value group, so in Thm. 4.3 any sufficiently saturated henselian extension `L'` of `K` with
 `ℚ ⊗ Γ_{L'} = ℚ + Γ_{L'}`, `ℚ` embedded by `|p| ↦ 1`, also serves, with no condition on its
 residue field; so `L'` need not be p-valued of p-rank `d`. It suffices that some intermediate field
 of `L'/K` satisfies the condition, for instance `K` itself when `K` is p-adically closed
@@ -499,14 +503,13 @@ Layer 3.
 
 ## Downstream consumers
 
-CiFieldsAndArtinsConjecture is a planned roadmap of the same series.
-
 - **GaloisCharacterizationOfPadicallyClosedFields.** Layer 7 for the easy direction of its Main
   Theorem, `K ≡ ℚ_p ⇒ G_K ≅ G_{ℚ_p}`, and §§1.1, 3.3 for the fields elementarily equivalent to
   `ℚ_p`: the p-adically closed fields of p-rank `1`; for each, the relative algebraic closure of
   `ℚ` is the henselization of `ℚ` at `p`. It proves the converse, `G_K ≅ G_{ℚ_p} ⇒ K ≡ ℚ_p`.
-- **CiFieldsAndArtinsConjecture.** Layer 3 for the models of `Th(ℚ_p)` and their fixed-prime
-  theory.
+- **CiFieldsAndArtinsConjecture.** 3.3: a p-adically closed field of p-rank `1` is elementarily
+  equivalent to `ℚ_p`, so for each degree vector `d` and each `p` outside the finite exceptional
+  set `A(d)` it is `C_2` for systems of degrees `d` (CiFieldsAndArtinsConjecture §2.4).
 - **LogicAndDefinabilityInNumberTheory.** Its §2.2 states Macintyre's elimination over a fixed
   finite extension `F` of `ℚ_p` in the ring language with coefficients from `F` and the power
   predicates. Thm. 5.6 here is the uniform statement for all p-adically closed fields of p-rank
