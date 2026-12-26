@@ -26,14 +26,19 @@ The headline theorems of the roadmap are:
 
 The potent-arc theorem is stated below as `exists_isPotentArc_of_residue_rank_lt`, with the
 predicate `IsPotentArc` of potent arcs, whose definition is that of
-ResolutionInPositiveCharacteristicPartIV §6.1. The other three are not statable at the pins:
+ResolutionInPositiveCharacteristicPartIV §6.1. The other three are not stated here, and the last
+two of them are not statable at the pins:
 
 * *Defect fields are empty* needs defect fields (ResolutionInPositiveCharacteristicPartIV §7.1),
   which bundle a metric ultrapower `F ⊆ Ω` along a nonprincipal ultrafilter on `ℕ` (the quotient of
   the bounded sequences by the null sequences, normed by the limit along the ultrafilter:
   MetricUltraproductsOfNormedRings Layer 3) and a diagonal datum on the ambient field
   (ResolutionInPositiveCharacteristicPartIV §6.3). Neither is in Mathlib or Tau Ceti at the pins,
-  and the ultrapower is a construction whose normed-field structure is itself a theorem.
+  but the theorem is statable there: the companion Lean file of
+  ResolutionInPositiveCharacteristicPartIV defines metric ultrapowers, diagonal data and defect
+  fields with real bodies against the same pins, and states this theorem as its proposition for
+  §9.1. They are not restated here: this file cannot import that roadmap's module, and restating
+  them would copy about seventy-five lines of that roadmap's definitions.
 * *Potent extensions of function fields* needs the graded ring `⊕_γ {v ≤ γ}/{v < γ}` of the log
   valuation `v = log ‖·‖` of a normed field and its transcendence degree over `k`
   (ResolutionInPositiveCharacteristicPartIII §1.2); the pins have no graded ring of a valuation.

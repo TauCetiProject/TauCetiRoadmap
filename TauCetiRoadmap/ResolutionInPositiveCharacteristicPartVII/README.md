@@ -135,10 +135,14 @@ proofs close in the family.
   LV = `RingTheory/LogValuation`.
 - **Formal statements.** The companion Lean file states the potent-arc theorem 6.1, with the
   predicate `IsPotentArc` of ResolutionInPositiveCharacteristicPartIV §6.1 that its statement
-  needs. The other headline theorems, 5.4, 6.4 and 7.3, are not statable at the pins: defect
-  fields need metric ultrapowers and diagonal data, potent extensions of function fields the graded
-  ring of a valuation, and Abhyankar equality the log valuations, scales and capped motions of
-  ResolutionInPositiveCharacteristicPartIII; the file's docstring says which carrier each lacks.
+  needs. The headline theorems 6.4 and 7.3 are not statable at the pins: potent extensions of
+  function fields need the graded ring of a valuation, and Abhyankar equality the log valuations,
+  scales and capped motions of ResolutionInPositiveCharacteristicPartIII; the file's docstring says
+  which carrier each lacks. The headline theorem 5.4 is statable at the pins but not stated in the
+  file: its carriers, metric ultrapowers, diagonal data and defect fields, are definitions of
+  ResolutionInPositiveCharacteristicPartIV (its §§6.2, 6.3 and 7.1), which that roadmap's companion
+  Lean file declares with real bodies; the file cannot import another roadmap's module, and
+  restating them would copy about seventy-five lines of that roadmap's definitions.
 - **Two names changed.** OAI26lib's "Frobenius tower" is the *Frobenius chain* here, and its "Gauss
   cylinder" is a *Gauss monomial family* (6.2): both names already denote other objects in the
   tree.
