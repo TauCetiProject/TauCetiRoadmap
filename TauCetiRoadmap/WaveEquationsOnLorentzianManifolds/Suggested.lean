@@ -258,7 +258,7 @@ theorem bijOn_penrose : Set.BijOn penrose Set.univ {x : ℝ × ℝ | |x.1| + |x.
 
 end Layer11
 
-/-! ## Contracts consumed from Tau Ceti and Mathlib -/
+/-! Contracts consumed from Tau Ceti and Mathlib -/
 
 #check @TauCeti.minkowskiForm
 #check @LinearMap.BilinForm.dualForm
