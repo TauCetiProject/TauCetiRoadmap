@@ -1,0 +1,13 @@
+[[section]]
+key = "PadicPeriodRings.3.3"
+from_fp = "76520dfde9a1"
+to_fp = "cf4fc4647386"
+fp_rule = 1
+kind = "strengthened"
+
+[[section]]
+key = "PadicPeriodRings.5.1"
+from_fp = "36b3a31f9913"
+to_fp = "edba86c98ebf"
+fp_rule = 1
+kind = "editorial"
