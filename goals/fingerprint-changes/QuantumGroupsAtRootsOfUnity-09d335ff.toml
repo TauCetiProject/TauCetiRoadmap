@@ -1,10 +1,10 @@
 [[section]]
 key = "QuantumGroupsAtRootsOfUnity.0.3"
 from_fp = "7049db33373d"
-to_fp = "38ef6a015010"
+to_fp = "9200660e1a2c"
 fp_rule = 1
 kind = "strengthened"
-note = "the alcove is defined by all positive roots; for several simple factors the former definition bounded only one of them"
+note = "C_l is now defined by <l+rho, beta^v> < l_beta for all positive roots, through the projection to each simple factor; the main definition via fundamentalAlcove P_l bounded only one root for several simple factors"
 
 [[section]]
 key = "QuantumGroupsAtRootsOfUnity.7.3"
