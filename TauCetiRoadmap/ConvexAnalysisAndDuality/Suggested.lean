@@ -749,3 +749,34 @@ end TauCetiRoadmap.ConvexAnalysisAndDuality
 #check @RealRMK.rieszMeasure
 #check @RealRMK.integral_rieszMeasure
 #check @TauCeti.exists_cost_eq_finiteDualValue
+
+/-- 1.5, Fourier–Motzkin elimination along a finite-dimensional factor: for a real vector space
+`A`, a finite-dimensional real vector space `B` and linear forms `F i` on `A × B`, the projection
+to `A` of the cone `{z | ∀ i, F i z ≤ 0}` is cut out by finitely many forms `G j (·, 0)`, where
+each `G j` is a combination of the `F i` with nonnegative coefficients that vanishes on
+`{0} × B`. -/
+theorem TauCetiRoadmap.ConvexAnalysisAndDuality.exists_nonneg_combination_projection_eq
+    {A B : Type*} [AddCommGroup A] [Module ℝ A] [AddCommGroup B] [Module ℝ B]
+    [FiniteDimensional ℝ B] {n : ℕ} (F : Fin n → Module.Dual ℝ (A × B)) :
+    ∃ (r : ℕ) (G : Fin r → Module.Dual ℝ (A × B)),
+      (∀ j, ∃ μ : Fin n → ℝ, 0 ≤ μ ∧ G j = ∑ i, μ i • F i) ∧
+      (∀ j, ∀ y : B, G j (0, y) = 0) ∧
+      {x : A | ∃ y : B, ∀ i, F i (x, y) ≤ 0} = {x : A | ∀ j, G j (x, 0) ≤ 0} := by
+  sorry
+
+/-- 1.6, cuts of a convex body by finitely many hyperplanes: let `P` be a closed convex set with
+nonempty interior in a finite-dimensional real normed space and `g i` nonconstant affine
+functions. For a set `S` of indices, the piece `P_S` of the points of `P` where `g i ≥ 0` for
+`i ∈ S` and `g i ≤ 0` for `i ∉ S` has as interior the points of the interior of `P` where these
+inequalities are strict; and the pieces with nonempty interior cover `P`. -/
+theorem TauCetiRoadmap.ConvexAnalysisAndDuality.interior_cut_eq_and_iUnion_cut_eq
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    {P : Set V} (hPc : IsClosed P) (hP : Convex ℝ P) (hPi : (interior P).Nonempty)
+    {m : ℕ} (g : Fin m → V →ᵃ[ℝ] ℝ) (hg : ∀ i, (g i).linear ≠ 0) :
+    (∀ S : Finset (Fin m),
+      interior {x | x ∈ P ∧ ∀ i, (i ∈ S → 0 ≤ g i x) ∧ (i ∉ S → g i x ≤ 0)} =
+        {x | x ∈ interior P ∧ ∀ i, (i ∈ S → 0 < g i x) ∧ (i ∉ S → g i x < 0)}) ∧
+      ⋃ (S : Finset (Fin m))
+        (_ : (interior {x | x ∈ P ∧ ∀ i, (i ∈ S → 0 ≤ g i x) ∧ (i ∉ S → g i x ≤ 0)}).Nonempty),
+        {x | x ∈ P ∧ ∀ i, (i ∈ S → 0 ≤ g i x) ∧ (i ∉ S → g i x ≤ 0)} = P := by
+  sorry
