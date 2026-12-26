@@ -3229,7 +3229,7 @@ the reader could not settle.
 - [ ] `SchemeAndStackFoundations.1.5` — §1.5 Étale equivalence relations and the quotient sheaf (fp: 34abf53d7be4; needs: SchemeAndStackFoundations.1.3)
 - [ ] `SchemeAndStackFoundations.1.6` — §1.6 Quotients by étale equivalence relations and presentations (fp: ccbd2e1f31e4; needs: SchemeAndStackFoundations.1.3, SchemeAndStackFoundations.1.5)
 - [ ] `SchemeAndStackFoundations.1.7` — §1.7 Points of an algebraic space (fp: cc88f822f195; needs: SchemeAndStackFoundations.1.3, SchemeAndStackFoundations.1.6)
-- [ ] `SchemeAndStackFoundations.1.8` — §1.8 Fibre products and étale-local properties of morphisms (fp: 2c33fa80674d; needs: SchemeAndStackFoundations.1.3, SchemeAndStackFoundations.1.6)
+- [ ] `SchemeAndStackFoundations.1.8` — §1.8 Fibre products and étale-local properties of morphisms (fp: e56f8785691b; needs: SchemeAndStackFoundations.1.3, SchemeAndStackFoundations.1.6)
 - [ ] `SchemeAndStackFoundations.1.9` — §1.9 Separation and properness (fp: a3073b2fc447; needs: SchemeAndStackFoundations.1.3, SchemeAndStackFoundations.1.7, SchemeAndStackFoundations.1.8)
 - [ ] `SchemeAndStackFoundations.1.9a` — §1.9a Separated locally quasi-finite algebraic spaces over a scheme (fp: 9345698429a9; needs: SchemeAndStackFoundations.0.2a, SchemeAndStackFoundations.1.1a, SchemeAndStackFoundations.1.3, SchemeAndStackFoundations.1.5, SchemeAndStackFoundations.1.6, SchemeAndStackFoundations.1.7, SchemeAndStackFoundations.1.8, SchemeAndStackFoundations.1.9)
 - [ ] `SchemeAndStackFoundations.1.10` — §1.10 The small étale site of an algebraic space (fp: b7dc04ea9f79; needs: SchemeAndStackFoundations.1.4, SchemeAndStackFoundations.1.8, SchemeAndStackFoundations.1.9)
