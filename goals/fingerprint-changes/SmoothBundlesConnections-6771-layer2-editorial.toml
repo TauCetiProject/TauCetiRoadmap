@@ -1,0 +1,6 @@
+[[section]]
+key = "SmoothBundlesConnections.Layer2"
+from_fp = "e381b953abe5"
+to_fp = "86bb0894eba7"
+fp_rule = 1
+kind = "editorial"
