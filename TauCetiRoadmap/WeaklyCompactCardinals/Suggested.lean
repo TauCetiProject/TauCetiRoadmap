@@ -15,8 +15,8 @@ with the simple definitions they need; every definition has a real body.
 Weak compactness is `ℵ₀ < κ` together with Tau Ceti's partition relation
 `Cardinal.PartitionRel κ κ 2 2`. Clubs, stationary sets and the levels `V_α` are Mathlib's.
 
-`IsMahlo` is copied verbatim from MeasurableCardinalsAndUltrapowers §1.3, whose declaration is to
-replace it.
+`IsMahlo` is the definition of MeasurableCardinalsAndUltrapowers §1.3, restated verbatim here so
+that §2.3 can be stated.
 
 Every headline of the README is stated here.
 -/
@@ -111,9 +111,9 @@ theorem IsWeaklyCompact.exists_isStationary_inter {κ : Cardinal.{u}} (h : IsWea
       (Ordinal.ToType.toOrd a).1 = c.ord) ∧
       IsStationary {x : Set.Iio a | (x : κ.ord.ToType) ∈ S} := sorry
 
-/-- 2.3: a Mahlo cardinal (MeasurableCardinalsAndUltrapowers §1.3; copied verbatim, to be
-replaced by that declaration): an inaccessible cardinal below which the regular cardinals form a
-stationary set. -/
+/-- 2.3: a Mahlo cardinal, the definition of MeasurableCardinalsAndUltrapowers §1.3 restated
+verbatim so that §2.3 can be stated: an inaccessible cardinal below which the regular cardinals
+form a stationary set. -/
 def IsMahlo (κ : Cardinal.{u}) : Prop :=
   κ.IsInaccessible ∧ IsStationary {a : κ.ord.ToType | ∃ c : Cardinal.{u}, c.IsRegular ∧
     (Ordinal.ToType.toOrd a).1 = c.ord}

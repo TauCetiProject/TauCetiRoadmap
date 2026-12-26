@@ -63,13 +63,14 @@ sets and the Mahlo consequences. Layer 3 treats describability and `Π¹₁`-ind
   subset of `κ` is a `Set κ.ord.ToType`; an element `a` is read as the ordinal
   `(Ordinal.ToType.toOrd a : Ordinal)`. For `S ⊆ κ.ord.ToType` and `a` in it, "`S ∩ a` is
   stationary in `a`" means `IsStationary` of `{x : Set.Iio a | x ∈ S}` in the order `Set.Iio a`.
-  When `κ` is regular, `κ.ord.ToType` is a regular cardinal order, so Fodor's lemma
-  (`exists_isStationary_preimage_singleton`) applies to it: its order type is `κ.ord` and its
-  cofinality is `κ.ord.cof = κ`.
+  When `κ` is regular, `κ.ord.ToType` is a regular cardinal order: its order type is `κ.ord` and
+  its cofinality is `κ.ord.cof = κ`. When `κ` is regular and uncountable, Fodor's lemma
+  (`exists_isStationary_preimage_singleton`) applies to it. At `κ = ℵ₀` it fails: the stationary
+  subsets of `ω` are the cofinite ones, and `n ↦ n − 1` (with `0 ↦ 0`) is regressive on the
+  stationary set of `n ≥ 1` with every fibre of at most two points.
 - **Mahlo.** `IsMahlo κ` is the definition of MeasurableCardinalsAndUltrapowers §1.3: `κ` is
   inaccessible and the set of `a : κ.ord.ToType` whose ordinal is `c.ord` for a regular cardinal
-  `c` is stationary. The definition is copied into `Suggested.lean`, to be replaced by that
-  roadmap's declaration.
+  `c` is stationary. `Suggested.lean` restates that definition so that §2.3 can be stated.
 - **Levels of the universe.** `V_α` is Mathlib's `ZFSet.vonNeumann α`. An expansion `(V_α, ∈, A, X)`
   with `A X : Set ZFSet.{u}` is a structure for the language `levelLang` with the binary relation
   symbol `∈` and two unary symbols, read as membership in `A` and in `X`; only `A ∩ V_α` and
@@ -371,9 +372,12 @@ under extension, of the injective sequences `s` on an ordinal `ξ < κ` with `s(
 is nonempty: §2.1 applies to `{λ_η : η < ξ}` (for regular `μ < κ` by assumption, for regular
 `μ ≥ κ` because the set is bounded in `μ`), and it has at most `(sup_{η<ξ} λ_η)^{|ξ|} < κ`
 elements by §1.2. So `T` is a `κ`-tree; by §1.6 it has a branch of length `κ`, and the union of
-its terms is an injective function on `κ`, regressive on `S`. By Fodor's lemma on
-`κ.ord.ToType`, a regular cardinal order of uncountable cofinality, it is constant on a stationary,
-hence unbounded, subset of `S`: a contradiction.
+its terms is an injective function `F` on `κ` with `F(η) < λ_η`. Reindex it along the
+enumeration: put `g(λ_η) = F(η)` and `g(x) = 0` for `x ∉ S`. Then `g` is injective on `S`, since
+`η ↦ λ_η` is a bijection onto `S` and `F` is injective, and regressive on `S`, since
+`g(λ_η) = F(η) < λ_η`. By Fodor's lemma on `κ.ord.ToType`, a regular cardinal order of
+uncountable cofinality, `g` is constant on a stationary, hence unbounded, subset of `S`, which has
+two distinct points: a contradiction with injectivity.
 
 ### 2.3 Mahlo cardinals below a weakly compact cardinal
 
@@ -424,7 +428,14 @@ expansions `(V_α, ∈, A, X)` as `LevelExpansion.Carrier`, and:
 
 For sentences not mentioning the symbol for `X`, describability is the usual notion (Monk,
 before Theorem 26.14), and in general it reduces to it by replacing that symbol by falsity and
-taking `X = ∅`. A describable cardinal is not `Π¹₁`-indescribable. Prove: every cardinal that is
+taking `X = ∅`. One second-order variable and one parameter give the usual notion with finitely
+many of each, for infinite `κ`: code `X₀, …, X_{n−1}` as one `X` of Kuratowski pairs `⟨i, x⟩` with
+`x ∈ Xᵢ` and the finite ordinal `i < n` (likewise the parameters into `A`), rewrite `x ∈ Xᵢ` as
+"`⟨i, x⟩ ∈ X`" with the pair formula, and add the conjunct "something exists, and every set is a
+member of some set". That conjunct holds in `V_α` exactly when `α` is a nonzero limit, and there
+`⟨i, x⟩ ∈ V_α` exactly when `x ∈ V_α`, so the coded `X` ranges over all `n`-tuples of subsets of
+`V_α` and the rewritten sentence says what the original says. A describable cardinal is not
+`Π¹₁`-indescribable. Prove: every cardinal that is
 not inaccessible is first-order describable
 (`isFirstOrderDescribable_of_not_isInaccessible`; Monk, Theorem 26.14, for infinite `κ`).
 
