@@ -181,7 +181,7 @@ Route:
    `p·1 = f(p·1) = 0`. For `z` with `z^(p^m) = y`, `g(y) − f(y) = (g(z) − f(z))^(p^m)`, so
    `|g(y) − f(y)| ≤ (d·|z|)^(p^m) = d^(p^m)·|y|`, which tends to `0` as `m` grows.
 
-*Needs:* ResolutionInPositiveCharacteristicPartIV 3.1; ResolutionInPositiveCharacteristicPartIV 3.5;
+*Needs:* ResolutionInPositiveCharacteristicPartIV §3.1; ResolutionInPositiveCharacteristicPartIV §3.5;
 Mathlib `ContractingWith`, `ContractingWith.fixedPoint`.
 
 **Checks.**
@@ -254,7 +254,7 @@ Route (outline):
 *Needs:* LocalFieldsRamificationPartII §2.2; LocalFieldsRamificationPartII §2.3;
 DerivedDeRhamCohomology Layer 0 (p-bases of rings, the section
 ResolutionInPositiveCharacteristicPartII adds at the end of that layer);
-ResolutionInPositiveCharacteristicPartIV 3.1; Mathlib `IsGalois`, `spectralNorm_unique`,
+ResolutionInPositiveCharacteristicPartIV §3.1; Mathlib `IsGalois`, `spectralNorm_unique`,
 `Algebra.trace`.
 
 **Checks.**
@@ -314,8 +314,8 @@ Route:
    the inclusion, `σ ∈ Gal(M/D)`; were `σ ≠ 1`, some integral `x` would have `|σ(x) − x| = 1`,
    against `|σ(x) − x| ≤ c·|x| < 1`.
 
-*Needs:* 1.1, 1.2; ResolutionInPositiveCharacteristicPartIV 3.1;
-ResolutionInPositiveCharacteristicPartIV 3.5.
+*Needs:* 1.1, 1.2; ResolutionInPositiveCharacteristicPartIV §3.1;
+ResolutionInPositiveCharacteristicPartIV §3.5.
 
 **Checks.**
 
@@ -355,8 +355,8 @@ Route (outline, along OAI26lib):
    The p-basis has finite distortion as `M` is complete (ResolutionInPositiveCharacteristicPartIV
    §3.1(c)), and (iv) makes `H` finite.
 
-*Needs:* 1.3; ResolutionInPositiveCharacteristicPartIV 1.2;
-ResolutionInPositiveCharacteristicPartIV 3.1; ResolutionInPositiveCharacteristicPartIV 3.5.
+*Needs:* 1.3; ResolutionInPositiveCharacteristicPartIV §1.2;
+ResolutionInPositiveCharacteristicPartIV §3.1; ResolutionInPositiveCharacteristicPartIV §3.5.
 
 **Checks.**
 
@@ -377,14 +377,14 @@ automorphisms of `𝔽_p(s)((t))` fixing `t` (1.4).
 
 ### Dependencies
 
-1.1 uses ResolutionInPositiveCharacteristicPartIV 3.1 and
-ResolutionInPositiveCharacteristicPartIV 3.5. 1.2 uses LocalFieldsRamificationPartII §§2.2 and 2.3,
+1.1 uses ResolutionInPositiveCharacteristicPartIV §3.1 and
+ResolutionInPositiveCharacteristicPartIV §3.5. 1.2 uses LocalFieldsRamificationPartII §§2.2 and 2.3,
 DerivedDeRhamCohomology Layer 0 (p-bases of rings, the section
 ResolutionInPositiveCharacteristicPartII adds at the end of that layer) and
-ResolutionInPositiveCharacteristicPartIV 3.1. 1.3 uses 1.1, 1.2,
-ResolutionInPositiveCharacteristicPartIV 3.1 and ResolutionInPositiveCharacteristicPartIV 3.5. 1.4
-uses 1.3, ResolutionInPositiveCharacteristicPartIV 1.2, ResolutionInPositiveCharacteristicPartIV 3.1
-and ResolutionInPositiveCharacteristicPartIV 3.5.
+ResolutionInPositiveCharacteristicPartIV §3.1. 1.3 uses 1.1, 1.2,
+ResolutionInPositiveCharacteristicPartIV §3.1 and ResolutionInPositiveCharacteristicPartIV §3.5. 1.4
+uses 1.3, ResolutionInPositiveCharacteristicPartIV §1.2, ResolutionInPositiveCharacteristicPartIV §3.1
+and ResolutionInPositiveCharacteristicPartIV §3.5.
 
 ## Layer 2: Fixed fields and descending chains
 
@@ -424,8 +424,8 @@ Route:
 *Needs:* DerivedDeRhamCohomology §0.27; DerivedDeRhamCohomology Layer 0 (p-bases of rings, the
 section ResolutionInPositiveCharacteristicPartII adds at the end of that layer); DefectOfValuedFields
 §1.1;
-DefectOfValuedFields §4.1; ResolutionInPositiveCharacteristicPartIV 6.3;
-ResolutionInPositiveCharacteristicPartIV 7.1.
+DefectOfValuedFields §4.1; ResolutionInPositiveCharacteristicPartIV §6.3;
+ResolutionInPositiveCharacteristicPartIV §7.1.
 
 **Checks.**
 
@@ -526,8 +526,8 @@ and a diagonal of a sequence of fixed elements is fixed for `Φ`-most indices. C
 conditions hold together because `Φ` is closed under countable intersections
 (ResolutionInPositiveCharacteristicPartIV §6.3(a)).
 
-*Needs:* 1.3; ResolutionInPositiveCharacteristicPartIV 3.1;
-ResolutionInPositiveCharacteristicPartIV 6.3.
+*Needs:* 1.3; ResolutionInPositiveCharacteristicPartIV §3.1;
+ResolutionInPositiveCharacteristicPartIV §6.3.
 
 **Checks.**
 
@@ -564,8 +564,8 @@ Route:
    map `D → Z` isometric on the complete `C` is isometric, the norm of `D` being the unique extension
    of that of `C` (Mathlib `spectralNorm_unique`); so 2.3 applies.
 
-*Needs:* 1.2, 1.3, 1.4, 2.1, 2.2, 2.3, 2.4; ResolutionInPositiveCharacteristicPartIV 1.2;
-ResolutionInPositiveCharacteristicPartIV 7.1; Mathlib `spectralNorm_unique`.
+*Needs:* 1.2, 1.3, 1.4, 2.1, 2.2, 2.3, 2.4; ResolutionInPositiveCharacteristicPartIV §1.2;
+ResolutionInPositiveCharacteristicPartIV §7.1; Mathlib `spectralNorm_unique`.
 
 **Checks.**
 
@@ -593,7 +593,7 @@ Route:
    and, by hypothesis, not rigid. Finite separability and reflection of closeness are transitive in
    towers.
 
-*Needs:* 1.3, 2.5; ResolutionInPositiveCharacteristicPartIV 7.1.
+*Needs:* 1.3, 2.5; ResolutionInPositiveCharacteristicPartIV §7.1.
 
 **Checks.**
 
@@ -639,7 +639,7 @@ Route (outline, along OAI26lib):
 This section belongs with Layer 6 of ResolutionInPositiveCharacteristicPartIV, which owns diagonal
 data and diagonal-stable subfields; it is stated here at that generality.
 
-*Needs:* ResolutionInPositiveCharacteristicPartIV 6.3; Tau Ceti
+*Needs:* ResolutionInPositiveCharacteristicPartIV §6.3; Tau Ceti
 `TauCeti.exists_basis_isTOrthogonalFamily_one_of_sphericallyComplete`.
 
 **Checks.**
@@ -662,13 +662,13 @@ which is not close, so that the extension does not reflect closeness (2.3).
 2.1 uses DerivedDeRhamCohomology §0.27, DerivedDeRhamCohomology Layer 0 (p-bases of rings, the
 section ResolutionInPositiveCharacteristicPartII adds at the end of that layer),
 DefectOfValuedFields §§1.1 and 4.1,
-ResolutionInPositiveCharacteristicPartIV 6.3 and ResolutionInPositiveCharacteristicPartIV 7.1. 2.2
+ResolutionInPositiveCharacteristicPartIV §6.3 and ResolutionInPositiveCharacteristicPartIV §7.1. 2.2
 uses 1.3 and Mathlib's Galois theory. 2.3 uses 1.3 and Mathlib's traces. 2.4 uses 1.3,
-ResolutionInPositiveCharacteristicPartIV 3.1 and ResolutionInPositiveCharacteristicPartIV 6.3. 2.5
-uses 1.2–1.4, 2.1–2.4, ResolutionInPositiveCharacteristicPartIV 1.2 and
-ResolutionInPositiveCharacteristicPartIV 7.1. 2.6 uses 1.3, 2.5 and
-ResolutionInPositiveCharacteristicPartIV 7.1. 2.7 uses
-ResolutionInPositiveCharacteristicPartIV 6.3 and Tau Ceti's orthogonal bases over spherically
+ResolutionInPositiveCharacteristicPartIV §3.1 and ResolutionInPositiveCharacteristicPartIV §6.3. 2.5
+uses 1.2–1.4, 2.1–2.4, ResolutionInPositiveCharacteristicPartIV §1.2 and
+ResolutionInPositiveCharacteristicPartIV §7.1. 2.6 uses 1.3, 2.5 and
+ResolutionInPositiveCharacteristicPartIV §7.1. 2.7 uses
+ResolutionInPositiveCharacteristicPartIV §6.3 and Tau Ceti's orthogonal bases over spherically
 complete fields.
 
 ## Layer 3: Unit balls, averaging and the order bound
@@ -723,7 +723,7 @@ Route:
    recovered from these sums by Lagrange interpolation at the nodes, whose Vandermonde determinant
    is a unit (Mathlib `Lagrange.interpolate`, `Matrix.det_vandermonde`).
 
-*Needs:* ResolutionInPositiveCharacteristicPartIV 1.2; Mathlib `trace_eq_sum_embeddings`,
+*Needs:* ResolutionInPositiveCharacteristicPartIV §1.2; Mathlib `trace_eq_sum_embeddings`,
 `Lagrange.interpolate`, `Matrix.det_vandermonde`.
 
 **Checks.**
@@ -771,8 +771,8 @@ Route (outline, along OAI26lib):
 4. Descent along `T ↦ P(T)` gives the shift and the mean on `D`, and interpolation is Lagrange's
    formula after reduction.
 
-*Needs:* 1.2, 1.3; ResolutionInPositiveCharacteristicPartIV 2.1;
-ResolutionInPositiveCharacteristicPartIV 2.2; ResolutionInPositiveCharacteristicPartIV 7.1;
+*Needs:* 1.2, 1.3; ResolutionInPositiveCharacteristicPartIV §2.1;
+ResolutionInPositiveCharacteristicPartIV §2.2; ResolutionInPositiveCharacteristicPartIV §7.1;
 AdditivePolynomialsAndWoundUnipotentGroups §2.3; Tau Ceti `AddSubgroup.additivePolynomial`; Mathlib
 `Lagrange.interpolate`, `ContractingWith`.
 
@@ -813,9 +813,9 @@ Route (outline, along OAI26lib):
 4. The scalar `A(a) − S(a)` reduces, after `T ↦ P(T)`, to `T`, which forces the cover's degree to be
    at least `|H|`.
 
-*Needs:* 1.2, 1.3, 3.2; ResolutionInPositiveCharacteristicPartIV 5.1;
-ResolutionInPositiveCharacteristicPartIV 7.1; ResolutionInPositiveCharacteristicPartIV 8.3;
-ResolutionInPositiveCharacteristicPartVI 7.1; ResolutionInPositiveCharacteristicPartVI 10.4.
+*Needs:* 1.2, 1.3, 3.2; ResolutionInPositiveCharacteristicPartIV §5.1;
+ResolutionInPositiveCharacteristicPartIV §7.1; ResolutionInPositiveCharacteristicPartIV §8.3;
+ResolutionInPositiveCharacteristicPartVI §7.1; ResolutionInPositiveCharacteristicPartVI §10.4.
 
 **Checks.**
 
@@ -831,13 +831,13 @@ the averaging of the trivial group (3.2).
 
 ### Dependencies
 
-3.1 uses ResolutionInPositiveCharacteristicPartIV 1.2 and Mathlib's traces, Lagrange interpolation
-and Vandermonde determinants. 3.2 uses 1.2, 1.3, ResolutionInPositiveCharacteristicPartIV 2.1,
-ResolutionInPositiveCharacteristicPartIV 2.2 and ResolutionInPositiveCharacteristicPartIV 7.1,
+3.1 uses ResolutionInPositiveCharacteristicPartIV §1.2 and Mathlib's traces, Lagrange interpolation
+and Vandermonde determinants. 3.2 uses 1.2, 1.3, ResolutionInPositiveCharacteristicPartIV §2.1,
+ResolutionInPositiveCharacteristicPartIV §2.2 and ResolutionInPositiveCharacteristicPartIV §7.1,
 AdditivePolynomialsAndWoundUnipotentGroups §2.3 and Tau Ceti's additive polynomials of subgroups.
-3.3 uses 1.2, 1.3, 3.2, ResolutionInPositiveCharacteristicPartIV 5.1,
-ResolutionInPositiveCharacteristicPartIV 7.1 and ResolutionInPositiveCharacteristicPartIV 8.3,
-ResolutionInPositiveCharacteristicPartVI 7.1 and ResolutionInPositiveCharacteristicPartVI 10.4.
+3.3 uses 1.2, 1.3, 3.2, ResolutionInPositiveCharacteristicPartIV §5.1,
+ResolutionInPositiveCharacteristicPartIV §7.1 and ResolutionInPositiveCharacteristicPartIV §8.3,
+ResolutionInPositiveCharacteristicPartVI §7.1 and ResolutionInPositiveCharacteristicPartVI §10.4.
 
 ## Layer 4: Frobenius chains, oscillation and full residue rank
 
@@ -903,7 +903,7 @@ Route (outline, along OAI26lib):
    `u = w^p` and the bound over `A_(j+1)` give the bound over `A_j`.
 3. At stage `m` adjoin `z` in the same way, and let `r` tend to `1`.
 
-*Needs:* 4.1; ResolutionInPositiveCharacteristicPartIV 3.1.
+*Needs:* 4.1; ResolutionInPositiveCharacteristicPartIV §3.1.
 
 **Checks.**
 
@@ -949,8 +949,8 @@ Route:
    radii, and `a = a″/c`. An element of `A_(m+1)` within distance less than `1` of the witness would
    put `c·u + a″` in `A_(m+1)`, where `F_(m+1)` vanishes, against `F_(m+1)(x^(p^m)) = r^(p^m)`.
 
-*Needs:* 4.1, 4.2; ResolutionInPositiveCharacteristicPartIV 2.1;
-ResolutionInPositiveCharacteristicPartIV 3.1; ResolutionInPositiveCharacteristicPartIV 6.3.
+*Needs:* 4.1, 4.2; ResolutionInPositiveCharacteristicPartIV §2.1;
+ResolutionInPositiveCharacteristicPartIV §3.1; ResolutionInPositiveCharacteristicPartIV §6.3.
 
 **Checks.**
 
@@ -1005,10 +1005,10 @@ Route:
 
 *Needs:* DefectOfValuedFields §1.1; DerivedDeRhamCohomology Layer 0 (p-bases of rings, the section
 ResolutionInPositiveCharacteristicPartII adds at the end of that layer); Tau Ceti
-`TauCeti.exists_isPIndependent_subset_adjoin_eq`; ResolutionInPositiveCharacteristicPartIV 3.2;
-ResolutionInPositiveCharacteristicPartIV 5.4; ResolutionInPositiveCharacteristicPartIV 7.1;
-ResolutionInPositiveCharacteristicPartIV 8.3; ResolutionInPositiveCharacteristicPartVI 5.4;
-ResolutionInPositiveCharacteristicPartVI 10.3.
+`TauCeti.exists_isPIndependent_subset_adjoin_eq`; ResolutionInPositiveCharacteristicPartIV §3.2;
+ResolutionInPositiveCharacteristicPartIV §5.4; ResolutionInPositiveCharacteristicPartIV §7.1;
+ResolutionInPositiveCharacteristicPartIV §8.3; ResolutionInPositiveCharacteristicPartVI §5.4;
+ResolutionInPositiveCharacteristicPartVI §10.3.
 
 **Checks.**
 
@@ -1027,14 +1027,14 @@ shift on `𝔽_p(s)` (4.3); the witnesses `s^(p^j)` in the Hahn field `𝔽_p(s)
 ### Dependencies
 
 4.1 uses DerivedDeRhamCohomology §0.27. 4.2 uses 4.1 and
-ResolutionInPositiveCharacteristicPartIV 3.1. 4.3 uses 4.1, 4.2,
-ResolutionInPositiveCharacteristicPartIV 2.1, ResolutionInPositiveCharacteristicPartIV 3.1 and
-ResolutionInPositiveCharacteristicPartIV 6.3. 4.4 uses DefectOfValuedFields §1.1,
+ResolutionInPositiveCharacteristicPartIV §3.1. 4.3 uses 4.1, 4.2,
+ResolutionInPositiveCharacteristicPartIV §2.1, ResolutionInPositiveCharacteristicPartIV §3.1 and
+ResolutionInPositiveCharacteristicPartIV §6.3. 4.4 uses DefectOfValuedFields §1.1,
 DerivedDeRhamCohomology Layer 0 (p-bases of rings, the section
 ResolutionInPositiveCharacteristicPartII adds at the end of that layer), Tau Ceti's p-independent
-subsets, ResolutionInPositiveCharacteristicPartIV 3.2, ResolutionInPositiveCharacteristicPartIV 5.4,
-ResolutionInPositiveCharacteristicPartIV 7.1 and ResolutionInPositiveCharacteristicPartIV 8.3,
-ResolutionInPositiveCharacteristicPartVI 5.4 and ResolutionInPositiveCharacteristicPartVI 10.3.
+subsets, ResolutionInPositiveCharacteristicPartIV §3.2, ResolutionInPositiveCharacteristicPartIV §5.4,
+ResolutionInPositiveCharacteristicPartIV §7.1 and ResolutionInPositiveCharacteristicPartIV §8.3,
+ResolutionInPositiveCharacteristicPartVI §5.4 and ResolutionInPositiveCharacteristicPartVI §10.3.
 
 ## Layer 5: Rigid bases and the emptiness of defect fields
 
@@ -1086,10 +1086,10 @@ Route:
 
 *Needs:* 1.2, 1.3; DerivedDeRhamCohomology Layer 0 (p-bases of rings, the section
 ResolutionInPositiveCharacteristicPartII adds at the end of that layer);
-ResolutionInPositiveCharacteristicPartIV 2.2; ResolutionInPositiveCharacteristicPartIV 3.6;
-ResolutionInPositiveCharacteristicPartIV 7.1; ResolutionInPositiveCharacteristicPartIV 8.3;
-ResolutionInPositiveCharacteristicPartVI 8.4; ResolutionInPositiveCharacteristicPartVI 10.3;
-ResolutionInPositiveCharacteristicPartVI 10.4.
+ResolutionInPositiveCharacteristicPartIV §2.2; ResolutionInPositiveCharacteristicPartIV §3.6;
+ResolutionInPositiveCharacteristicPartIV §7.1; ResolutionInPositiveCharacteristicPartIV §8.3;
+ResolutionInPositiveCharacteristicPartVI §8.4; ResolutionInPositiveCharacteristicPartVI §10.3;
+ResolutionInPositiveCharacteristicPartVI §10.4.
 
 **Checks.**
 
@@ -1144,11 +1144,11 @@ Route (outline, along OAI26lib):
    (ResolutionInPositiveCharacteristicPartIV §3.1(b)), and the original data of `Q`, in `k[X]`, as
    its `y`.
 
-*Needs:* 1.2, 1.3, 2.1, 2.5, 2.6, 2.7, 3.1, 3.3; ResolutionInPositiveCharacteristicPartIV 3.1;
-ResolutionInPositiveCharacteristicPartIV 3.2; ResolutionInPositiveCharacteristicPartIV 5.5;
-ResolutionInPositiveCharacteristicPartIV 6.3; ResolutionInPositiveCharacteristicPartIV 7.1;
-ResolutionInPositiveCharacteristicPartIV 8.3;
-ResolutionInPositiveCharacteristicPartVI 4.3; ResolutionInPositiveCharacteristicPartVI 10.3.
+*Needs:* 1.2, 1.3, 2.1, 2.5, 2.6, 2.7, 3.1, 3.3; ResolutionInPositiveCharacteristicPartIV §3.1;
+ResolutionInPositiveCharacteristicPartIV §3.2; ResolutionInPositiveCharacteristicPartIV §5.5;
+ResolutionInPositiveCharacteristicPartIV §6.3; ResolutionInPositiveCharacteristicPartIV §7.1;
+ResolutionInPositiveCharacteristicPartIV §8.3;
+ResolutionInPositiveCharacteristicPartVI §4.3; ResolutionInPositiveCharacteristicPartVI §10.3.
 
 **Checks.**
 
@@ -1191,8 +1191,8 @@ Route (along OAI26lib, by steps):
    field of the statement, which need not be this `B`.
 
 *Needs:* 1.2, 1.3, 2.1, 2.7, 4.1, 4.2, 4.3, 4.4, 5.1, 5.2;
-ResolutionInPositiveCharacteristicPartIV 3.2; ResolutionInPositiveCharacteristicPartIV 3.5;
-ResolutionInPositiveCharacteristicPartIV 6.3; ResolutionInPositiveCharacteristicPartIV 7.1.
+ResolutionInPositiveCharacteristicPartIV §3.2; ResolutionInPositiveCharacteristicPartIV §3.5;
+ResolutionInPositiveCharacteristicPartIV §6.3; ResolutionInPositiveCharacteristicPartIV §7.1.
 
 **Checks.**
 
@@ -1224,10 +1224,10 @@ Route (along OAI26lib, written out):
    rigid for `k[X]`: for `m = 0` by 4.4(iii), and for `m + 1` because 5.3 would turn such a basis with
    `m + 1` coordinates into one with `m`. For `m = n`, `(t; Ω)` is a contradiction.
 
-*Needs:* 1.3, 4.4, 5.3; ResolutionInPositiveCharacteristicPartIV 3.2;
-ResolutionInPositiveCharacteristicPartIV 3.3; ResolutionInPositiveCharacteristicPartIV 3.5;
-ResolutionInPositiveCharacteristicPartIV 6.2; ResolutionInPositiveCharacteristicPartIV 7.1;
-ResolutionInPositiveCharacteristicPartIV 9.1.
+*Needs:* 1.3, 4.4, 5.3; ResolutionInPositiveCharacteristicPartIV §3.2;
+ResolutionInPositiveCharacteristicPartIV §3.3; ResolutionInPositiveCharacteristicPartIV §3.5;
+ResolutionInPositiveCharacteristicPartIV §6.2; ResolutionInPositiveCharacteristicPartIV §7.1;
+ResolutionInPositiveCharacteristicPartIV §9.1.
 
 **Checks.**
 
@@ -1252,21 +1252,21 @@ coordinate basis `(t; Ω)` of a defect field, admissible and rigid (5.4).
 
 5.1 uses 1.2, 1.3, DerivedDeRhamCohomology Layer 0 (p-bases of rings, the section
 ResolutionInPositiveCharacteristicPartII adds at the end of that layer),
-ResolutionInPositiveCharacteristicPartIV 2.2, ResolutionInPositiveCharacteristicPartIV 3.6,
-ResolutionInPositiveCharacteristicPartIV 7.1 and ResolutionInPositiveCharacteristicPartIV 8.3, and
-ResolutionInPositiveCharacteristicPartVI 8.4,
-ResolutionInPositiveCharacteristicPartVI 10.3 and ResolutionInPositiveCharacteristicPartVI 10.4. 5.2
-uses 1.2, 1.3, 2.1, 2.5, 2.6, 2.7, 3.1, 3.3, ResolutionInPositiveCharacteristicPartIV 3.1,
-ResolutionInPositiveCharacteristicPartIV 3.2, ResolutionInPositiveCharacteristicPartIV 5.5,
-ResolutionInPositiveCharacteristicPartIV 6.3, ResolutionInPositiveCharacteristicPartIV 7.1 and
-ResolutionInPositiveCharacteristicPartIV 8.3, ResolutionInPositiveCharacteristicPartVI 4.3 and
-ResolutionInPositiveCharacteristicPartVI 10.3. 5.3
-uses 1.2, 1.3, 2.1, 2.7, 4.1–4.4, 5.1, 5.2, ResolutionInPositiveCharacteristicPartIV 3.2,
-ResolutionInPositiveCharacteristicPartIV 3.5, ResolutionInPositiveCharacteristicPartIV 6.3 and
-ResolutionInPositiveCharacteristicPartIV 7.1. 5.4 uses 1.3, 4.4, 5.3,
-ResolutionInPositiveCharacteristicPartIV 3.2, ResolutionInPositiveCharacteristicPartIV 3.3,
-ResolutionInPositiveCharacteristicPartIV 3.5, ResolutionInPositiveCharacteristicPartIV 6.2,
-ResolutionInPositiveCharacteristicPartIV 7.1 and ResolutionInPositiveCharacteristicPartIV 9.1.
+ResolutionInPositiveCharacteristicPartIV §2.2, ResolutionInPositiveCharacteristicPartIV §3.6,
+ResolutionInPositiveCharacteristicPartIV §7.1 and ResolutionInPositiveCharacteristicPartIV §8.3, and
+ResolutionInPositiveCharacteristicPartVI §8.4,
+ResolutionInPositiveCharacteristicPartVI §10.3 and ResolutionInPositiveCharacteristicPartVI §10.4. 5.2
+uses 1.2, 1.3, 2.1, 2.5, 2.6, 2.7, 3.1, 3.3, ResolutionInPositiveCharacteristicPartIV §3.1,
+ResolutionInPositiveCharacteristicPartIV §3.2, ResolutionInPositiveCharacteristicPartIV §5.5,
+ResolutionInPositiveCharacteristicPartIV §6.3, ResolutionInPositiveCharacteristicPartIV §7.1 and
+ResolutionInPositiveCharacteristicPartIV §8.3, ResolutionInPositiveCharacteristicPartVI §4.3 and
+ResolutionInPositiveCharacteristicPartVI §10.3. 5.3
+uses 1.2, 1.3, 2.1, 2.7, 4.1–4.4, 5.1, 5.2, ResolutionInPositiveCharacteristicPartIV §3.2,
+ResolutionInPositiveCharacteristicPartIV §3.5, ResolutionInPositiveCharacteristicPartIV §6.3 and
+ResolutionInPositiveCharacteristicPartIV §7.1. 5.4 uses 1.3, 4.4, 5.3,
+ResolutionInPositiveCharacteristicPartIV §3.2, ResolutionInPositiveCharacteristicPartIV §3.3,
+ResolutionInPositiveCharacteristicPartIV §3.5, ResolutionInPositiveCharacteristicPartIV §6.2,
+ResolutionInPositiveCharacteristicPartIV §7.1 and ResolutionInPositiveCharacteristicPartIV §9.1.
 
 ## Layer 6: Potent arcs and potent extensions
 
@@ -1308,9 +1308,9 @@ The hypothesis on `κ_F` says that `F`, valued by `−log|·|`, is not inseparab
 (ResolutionInPositiveCharacteristicPartIV §7.2, with DefectOfValuedFields §2.5), with which it is
 compared.
 
-*Needs:* 5.4; ResolutionInPositiveCharacteristicPartIV 3.4;
-ResolutionInPositiveCharacteristicPartIV 6.1; ResolutionInPositiveCharacteristicPartIV 6.4;
-ResolutionInPositiveCharacteristicPartIV 7.1; ResolutionInPositiveCharacteristicPartIV 9.2.
+*Needs:* 5.4; ResolutionInPositiveCharacteristicPartIV §3.4;
+ResolutionInPositiveCharacteristicPartIV §6.1; ResolutionInPositiveCharacteristicPartIV §6.4;
+ResolutionInPositiveCharacteristicPartIV §7.1; ResolutionInPositiveCharacteristicPartIV §9.2.
 
 **Checks.**
 
@@ -1434,8 +1434,8 @@ Route (outline, along OAI26lib):
    equal on the scales and at distance at most `d` on `K` and on `z` are at distance at most `d` on
    `F`, against the potency of the arc.
 
-*Needs:* 6.2; ResolutionInPositiveCharacteristicPartIII 1.2;
-ResolutionInPositiveCharacteristicPartIV 3.1; ResolutionInPositiveCharacteristicPartIV 6.1;
+*Needs:* 6.2; ResolutionInPositiveCharacteristicPartIII §1.2;
+ResolutionInPositiveCharacteristicPartIV §3.1; ResolutionInPositiveCharacteristicPartIV §6.1;
 MetricUltraproductsOfNormedRings §6.4; LocalFieldsRamificationPartII Layer 5 (graded rings of
 valuations, the section ResolutionInPositiveCharacteristicPartII adds at the end of that layer);
 DerivedDeRhamCohomology Layer 0 (p-bases of rings, the
@@ -1482,8 +1482,8 @@ Route (along OAI26lib, written out):
 4. 6.3(v) restricts it to `K`. `F`, in the universe of `K` (6.2(i)), specialises the polynomial norms
    of `K`, so it is a potent extension.
 
-*Needs:* 6.1, 6.2, 6.3; ResolutionInPositiveCharacteristicPartIII 1.2;
-ResolutionInPositiveCharacteristicPartIV 3.3; ResolutionInPositiveCharacteristicPartIV 6.1;
+*Needs:* 6.1, 6.2, 6.3; ResolutionInPositiveCharacteristicPartIII §1.2;
+ResolutionInPositiveCharacteristicPartIV §3.3; ResolutionInPositiveCharacteristicPartIV §6.1;
 DefectOfValuedFields Layer 2 (valuation p-bases, the section
 ResolutionInPositiveCharacteristicPartII adds at the end of that layer); DerivedDeRhamCohomology
 Layer 0 (p-bases of rings, the section ResolutionInPositiveCharacteristicPartII adds at the end of
@@ -1510,20 +1510,20 @@ norm, which has no p-basis of finite distortion (6.4).
 
 ### Dependencies
 
-6.1 uses 5.4, ResolutionInPositiveCharacteristicPartIV 3.4,
-ResolutionInPositiveCharacteristicPartIV 6.1, ResolutionInPositiveCharacteristicPartIV 6.4,
-ResolutionInPositiveCharacteristicPartIV 7.1 and ResolutionInPositiveCharacteristicPartIV 9.2. 6.2
+6.1 uses 5.4, ResolutionInPositiveCharacteristicPartIV §3.4,
+ResolutionInPositiveCharacteristicPartIV §6.1, ResolutionInPositiveCharacteristicPartIV §6.4,
+ResolutionInPositiveCharacteristicPartIV §7.1 and ResolutionInPositiveCharacteristicPartIV §9.2. 6.2
 uses MetricUltraproductsOfNormedRings §§2.4, 2.5, 3.1, 3.4, 5.5 and 6.4,
 LocalFieldsRamificationPartII Layer 5 (graded rings of valuations, the section
 ResolutionInPositiveCharacteristicPartII adds at the end of that layer) and Mathlib's recurrence in
-compact groups. 6.3 uses 6.2, ResolutionInPositiveCharacteristicPartIII 1.2,
-ResolutionInPositiveCharacteristicPartIV 3.1 and ResolutionInPositiveCharacteristicPartIV 6.1,
+compact groups. 6.3 uses 6.2, ResolutionInPositiveCharacteristicPartIII §1.2,
+ResolutionInPositiveCharacteristicPartIV §3.1 and ResolutionInPositiveCharacteristicPartIV §6.1,
 MetricUltraproductsOfNormedRings §6.4, LocalFieldsRamificationPartII Layer 5 (graded rings of
 valuations, the section ResolutionInPositiveCharacteristicPartII adds at the end of that layer),
 DerivedDeRhamCohomology Layer 0 (p-bases of rings, the
 section ResolutionInPositiveCharacteristicPartII adds at the end of that layer) and
-DefectOfValuedFields §4.3. 6.4 uses 6.1–6.3, ResolutionInPositiveCharacteristicPartIII 1.2,
-ResolutionInPositiveCharacteristicPartIV 3.3 and ResolutionInPositiveCharacteristicPartIV 6.1,
+DefectOfValuedFields §4.3. 6.4 uses 6.1–6.3, ResolutionInPositiveCharacteristicPartIII §1.2,
+ResolutionInPositiveCharacteristicPartIV §3.3 and ResolutionInPositiveCharacteristicPartIV §6.1,
 DefectOfValuedFields Layer 2 (valuation p-bases, the section
 ResolutionInPositiveCharacteristicPartII adds at the end of that layer) and DerivedDeRhamCohomology
 Layer 0 (p-bases of rings, the section ResolutionInPositiveCharacteristicPartII adds at the end of
@@ -1569,9 +1569,9 @@ Route (outline, along OAI26lib):
    polynomial norms of its coefficients, so by specialisation (MetricUltraproductsOfNormedRings
    §6.4) they hold at a point of `K^(n×d)`; `c = log s`.
 
-*Needs:* ResolutionInPositiveCharacteristicPartIII 1.1;
-ResolutionInPositiveCharacteristicPartIV 3.1; ResolutionInPositiveCharacteristicPartIV 3.5;
-ResolutionInPositiveCharacteristicPartIV 6.1; MetricUltraproductsOfNormedRings §6.4;
+*Needs:* ResolutionInPositiveCharacteristicPartIII §1.1;
+ResolutionInPositiveCharacteristicPartIV §3.1; ResolutionInPositiveCharacteristicPartIV §3.5;
+ResolutionInPositiveCharacteristicPartIV §6.1; MetricUltraproductsOfNormedRings §6.4;
 DerivedDeRhamCohomology Layer 0 (p-bases of rings, the section
 ResolutionInPositiveCharacteristicPartII adds at the end of that layer).
 
@@ -1630,10 +1630,10 @@ Route (outline, along OAI26lib):
    elements divided by toric monomials in `t` become units, where the estimates and the violation
    transfer.
 
-*Needs:* 6.4, 7.1; ResolutionInPositiveCharacteristicPartIII 1.1;
-ResolutionInPositiveCharacteristicPartIII 1.2; ResolutionInPositiveCharacteristicPartIII 1.4;
-ResolutionInPositiveCharacteristicPartIII 2.1; ResolutionInPositiveCharacteristicPartIII 2.3;
-ResolutionInPositiveCharacteristicPartIII 3.1; ResolutionInPositiveCharacteristicPartIII 3.3;
+*Needs:* 6.4, 7.1; ResolutionInPositiveCharacteristicPartIII §1.1;
+ResolutionInPositiveCharacteristicPartIII §1.2; ResolutionInPositiveCharacteristicPartIII §1.4;
+ResolutionInPositiveCharacteristicPartIII §2.1; ResolutionInPositiveCharacteristicPartIII §2.3;
+ResolutionInPositiveCharacteristicPartIII §3.1; ResolutionInPositiveCharacteristicPartIII §3.3;
 DefectOfValuedFields §8.1; LocalFieldsRamificationPartII §5.1; DefectOfValuedFields Layer 2
 (valuation p-bases, the section ResolutionInPositiveCharacteristicPartII adds at the end of that
 layer); DerivedDeRhamCohomology Layer 0 (p-bases of rings, the section
@@ -1661,8 +1661,12 @@ isAbhyankar_of_coarsening). That is: let `K` be a field over `k`, in the univers
 a log valuation trivial on `k` that every capped motion for `M`
 (ResolutionInPositiveCharacteristicPartIII §4.1) contracts at its cost; let `R ∈ 𝕍`, `R > 0`, with
 `β_R(value_v(f)) = value_v(f)` for every `f ∈ K`, so that no value of `v` has a part in `o(R)`; and
-suppose that `α_R ∘ v` is Abhyankar. Then `v` is Abhyankar. `K` has characteristic `p`, and these are
-exactly the hypotheses of the formal statement.
+suppose that `α_R ∘ v` is Abhyankar. Then `v` is Abhyankar. `K` has characteristic `p`. The scales
+`α_R` and `β_R` depend on a complement of `O(R)` (ResolutionInPositiveCharacteristicPartIII §1.4),
+and the statement is made for every complement. For the one complement of `O(R)` that the library
+fixes for each `R` (OAI26lib, RingTheory/ValueField/Scale.lean: aboveScale, atScale), these are
+exactly the hypotheses of the formal statement; ResolutionInPositiveCharacteristicPartIII §4.2(a)
+carries the statement from one complement to every complement.
 
 Route (along OAI26lib, written out). Suppose `v` is not Abhyankar. `K` is essentially of finite type
 over `k`, a localisation of `A`.
@@ -1688,10 +1692,10 @@ over `k`, a localisation of `A`.
    with cost at `v` at least `a`. It contracts `v` at its cost, hence at `a`
    (ResolutionInPositiveCharacteristicPartIII §3.1(b)); so `σ` contracts `v` at `c`, against 7.2.
 
-*Needs:* 7.2, 7.4; ResolutionInPositiveCharacteristicPartIII 1.4;
-ResolutionInPositiveCharacteristicPartIII 2.4; ResolutionInPositiveCharacteristicPartIII 3.1;
-ResolutionInPositiveCharacteristicPartIII 3.3; ResolutionInPositiveCharacteristicPartIII 4.1;
-ResolutionInPositiveCharacteristicPartIII 4.2.
+*Needs:* 7.2, 7.4; ResolutionInPositiveCharacteristicPartIII §1.4;
+ResolutionInPositiveCharacteristicPartIII §2.4; ResolutionInPositiveCharacteristicPartIII §3.1;
+ResolutionInPositiveCharacteristicPartIII §3.3; ResolutionInPositiveCharacteristicPartIII §4.1;
+ResolutionInPositiveCharacteristicPartIII §4.2.
 
 **Checks.**
 
@@ -1705,8 +1709,9 @@ ResolutionInPositiveCharacteristicPartIII 4.2.
 
 *Status:* T1 given 7.2 (T2), ResolutionInPositiveCharacteristicPartIII §4.1(i) (T2 there),
 ResolutionInPositiveCharacteristicPartIII §§1.4, 2.4(ii), 3.3(iii), 4.1(o), 4.1(ii) and the rescaling
-7.4 (taken by statement from OAI26lib). It is proved in the collection's Lean development (the closed
-term at the declaration above).
+7.4 (taken by statement from OAI26lib). It is proved in the collection's Lean development for the
+complement of `O(R)` that the library fixes (the closed term at the declaration above);
+ResolutionInPositiveCharacteristicPartIII §4.2(a) gives it for every complement.
 
 ### 7.4 Rescaling a formal motion into a finitely generated algebra
 
@@ -1740,8 +1745,8 @@ Route (outline, along OAI26lib):
    induction hypothesis applies to `C_e(f)` at the order `r/p < j`. For `f ∈ A` this gives
    `τ_j(f) ∈ b·A ⊆ A`.
 
-*Needs:* ResolutionInPositiveCharacteristicPartIII 2.1; ResolutionInPositiveCharacteristicPartIII 2.2;
-ResolutionInPositiveCharacteristicPartIII 3.1; Mathlib `PowerSeries.rescale`, `PerfectField`,
+*Needs:* ResolutionInPositiveCharacteristicPartIII §2.1; ResolutionInPositiveCharacteristicPartIII §2.2;
+ResolutionInPositiveCharacteristicPartIII §3.1; Mathlib `PowerSeries.rescale`, `PerfectField`,
 `Algebra.FiniteType`, `IsFractionRing`.
 
 **Checks.**
@@ -1768,23 +1773,23 @@ formal motion `t ↦ t + Σ_j t^(−j²)·T^j` of `k(t)`, which no rescaling bri
 
 ### Dependencies
 
-7.1 uses ResolutionInPositiveCharacteristicPartIII 1.1,
-ResolutionInPositiveCharacteristicPartIV 3.1, ResolutionInPositiveCharacteristicPartIV 3.5 and
-ResolutionInPositiveCharacteristicPartIV 6.1, MetricUltraproductsOfNormedRings §6.4 and
+7.1 uses ResolutionInPositiveCharacteristicPartIII §1.1,
+ResolutionInPositiveCharacteristicPartIV §3.1, ResolutionInPositiveCharacteristicPartIV §3.5 and
+ResolutionInPositiveCharacteristicPartIV §6.1, MetricUltraproductsOfNormedRings §6.4 and
 DerivedDeRhamCohomology Layer 0 (p-bases of rings, the section
 ResolutionInPositiveCharacteristicPartII adds at the end of that layer). 7.2 uses 6.4, 7.1,
-ResolutionInPositiveCharacteristicPartIII 1.1, ResolutionInPositiveCharacteristicPartIII 1.2,
-ResolutionInPositiveCharacteristicPartIII 1.4, ResolutionInPositiveCharacteristicPartIII 2.1,
-ResolutionInPositiveCharacteristicPartIII 2.3, ResolutionInPositiveCharacteristicPartIII 3.1 and
-ResolutionInPositiveCharacteristicPartIII 3.3, DefectOfValuedFields §8.1,
+ResolutionInPositiveCharacteristicPartIII §1.1, ResolutionInPositiveCharacteristicPartIII §1.2,
+ResolutionInPositiveCharacteristicPartIII §1.4, ResolutionInPositiveCharacteristicPartIII §2.1,
+ResolutionInPositiveCharacteristicPartIII §2.3, ResolutionInPositiveCharacteristicPartIII §3.1 and
+ResolutionInPositiveCharacteristicPartIII §3.3, DefectOfValuedFields §8.1,
 LocalFieldsRamificationPartII §5.1, DefectOfValuedFields Layer 2 (valuation p-bases, the section
 ResolutionInPositiveCharacteristicPartII adds at the end of that layer) and DerivedDeRhamCohomology
 Layer 0 (p-bases of rings, the section ResolutionInPositiveCharacteristicPartII adds at the end of
-that layer). 7.3 uses 7.2, 7.4, ResolutionInPositiveCharacteristicPartIII 1.4,
-ResolutionInPositiveCharacteristicPartIII 2.4, ResolutionInPositiveCharacteristicPartIII 3.1,
-ResolutionInPositiveCharacteristicPartIII 3.3, ResolutionInPositiveCharacteristicPartIII 4.1 and
-ResolutionInPositiveCharacteristicPartIII 4.2. 7.4 uses ResolutionInPositiveCharacteristicPartIII 2.1,
-ResolutionInPositiveCharacteristicPartIII 2.2 and ResolutionInPositiveCharacteristicPartIII 3.1, and
+that layer). 7.3 uses 7.2, 7.4, ResolutionInPositiveCharacteristicPartIII §1.4,
+ResolutionInPositiveCharacteristicPartIII §2.4, ResolutionInPositiveCharacteristicPartIII §3.1,
+ResolutionInPositiveCharacteristicPartIII §3.3, ResolutionInPositiveCharacteristicPartIII §4.1 and
+ResolutionInPositiveCharacteristicPartIII §4.2. 7.4 uses ResolutionInPositiveCharacteristicPartIII §2.1,
+ResolutionInPositiveCharacteristicPartIII §2.2 and ResolutionInPositiveCharacteristicPartIII §3.1, and
 Mathlib's rescaling of power series.
 
 ## Layer 8: What the three proofs close
@@ -1811,9 +1816,11 @@ ResolutionInPositiveCharacteristicPartVI.
 - (a) DE_p is 5.4 (AR/BasisDescent.lean: DefectField.isEmpty).
 - (b) PA_p is 6.1 (AR/RationalPotency.lean: exists_potent_arc_of_residue_rank_lt); its proof applies
   (a).
-- (c) `(AC)_k` is 7.3 (S/CappedMotion/Abhyankar.lean: isAbhyankar_of_coarsening); its proof applies
-  7.2 (AP/FiniteMotion.lean: exists_motion_of_not_isAbhyankar), whose proof applies 6.4
-  (AP/RankOne.lean: hasPotentExtension_of_graded_trdeg_lt), whose proof applies (b).
+- (c) `(AC)_k` is 7.3 (S/CappedMotion/Abhyankar.lean: isAbhyankar_of_coarsening, for the complement
+  of `O(R)` that the library fixes; ResolutionInPositiveCharacteristicPartIII §4.2(a) gives every
+  complement); its proof applies 7.2 (AP/FiniteMotion.lean: exists_motion_of_not_isAbhyankar),
+  whose proof applies 6.4 (AP/RankOne.lean: hasPotentExtension_of_graded_trdeg_lt), whose proof
+  applies (b).
 - (d) Upward, through the other parts. `(AC)_k` is applied in "contracted by every capped motion
   implies Abhyankar" of ResolutionInPositiveCharacteristicPartIII §4.3(iii)
   (S/CappedMotion/Orthogonality.lean), on which the finite orthogonality test of
@@ -1831,8 +1838,8 @@ ResolutionInPositiveCharacteristicPartVI.
   in the import closure of RES/Graded/AffineResolution.lean, and that file in the import closure of
   RES/Supported.lean.
 
-*Needs:* 5.4, 6.1, 7.3; ResolutionInPositiveCharacteristicPartIII 4.2;
-ResolutionInPositiveCharacteristicPartIV 9.1; ResolutionInPositiveCharacteristicPartIV 9.2.
+*Needs:* 5.4, 6.1, 7.3; ResolutionInPositiveCharacteristicPartIII §4.2;
+ResolutionInPositiveCharacteristicPartIV §9.1; ResolutionInPositiveCharacteristicPartIV §9.2.
 
 **Checks.**
 
@@ -1848,8 +1855,8 @@ The chain from DE_p through PA_p and 6.4 to `(AC)_k` (8.1).
 
 ### Dependencies
 
-8.1 uses 5.4, 6.1, 7.3, ResolutionInPositiveCharacteristicPartIII 4.2,
-ResolutionInPositiveCharacteristicPartIV 9.1 and ResolutionInPositiveCharacteristicPartIV 9.2.
+8.1 uses 5.4, 6.1, 7.3, ResolutionInPositiveCharacteristicPartIII §4.2,
+ResolutionInPositiveCharacteristicPartIV §9.1 and ResolutionInPositiveCharacteristicPartIV §9.2.
 
 ## Downstream consumers
 
@@ -2128,4 +2135,5 @@ beyond 5.4, 6.1 and 7.3.
   FiniteMotion}`; `AlgebraicGeometry/Resolution/Simultaneous/{CappedMotion/Abhyankar,
   FormalMotion/Rescaling, CappedMotion/Orthogonality, Extension}`;
   `AlgebraicGeometry/Resolution/Graded/{MarkedAlgebra/Orbit, AffineResolution}`;
-  `AlgebraicGeometry/Resolution/Supported`; `RingTheory/LogValuation/Refinement`.
+  `AlgebraicGeometry/Resolution/Supported`; `RingTheory/LogValuation/Refinement`;
+  `RingTheory/ValueField/Scale`.
