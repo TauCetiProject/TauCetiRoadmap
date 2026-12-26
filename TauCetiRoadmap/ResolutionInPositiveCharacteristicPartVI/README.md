@@ -816,8 +816,9 @@ Route (along OAI26lib).
    `[H′^p : H^p] = [H′ : H]`, and the tower law (Mathlib `Module.finrank_mul_finrank`) gives
    `[H′ : H′^p] = [H : H^p] = p^|x|` (Tau Ceti `TauCeti.IsPBasis.finrank_fieldRange_frobenius`);
    `x` is p-independent in `H′`, so its `p^|x|` p-monomials span `H′` over `H′^p`, and
-   `u ∈ L^p(x)`. This is the case of DerivedDeRhamCohomology §0.27(b) for the algebraic extension
-   `L/H`.
+   `u ∈ L^p(x)`. This is the case of clause (f) of *p-bases of rings*, the section
+   ResolutionInPositiveCharacteristicPartII adds at the end of DerivedDeRhamCohomology Layer 0, for
+   the algebraic extension `L/H`.
 2. *`K` and its closure.* `K` has all radii and infinite residue field through `f`, which is
    isometric, `D` being a field. `M`, complete of height one, is henselian, and `K` is separably
    closed in `M`; by DefectOfValuedFields §4.2, the closure `K̄` of `K` contains every element of
@@ -837,7 +838,8 @@ Route (along OAI26lib).
    with all radii from `H` and an algebraically closed, hence infinite, residue field.
 
 *Needs:* 4.2, 5.1, 5.2, 5.3; ResolutionInPositiveCharacteristicPartIV §§1.2, 3.1, 5.1, 5.2 and 5.6;
-DefectOfValuedFields §§4.1 and 4.2; DerivedDeRhamCohomology §0.27;
+DefectOfValuedFields §§4.1 and 4.2; DerivedDeRhamCohomology Layer 0 (*p-bases of rings*, the section
+ResolutionInPositiveCharacteristicPartII adds at the end of that layer);
 PadicDifferentialEquationsAndRigidCohomology §RD.0.33; Tau Ceti `TauCeti.IsPBasis`,
 `TauCeti.IsPBasis.finrank_fieldRange_frobenius`; Mathlib `algebraicClosure`,
 `Module.finrank_mul_finrank`, `frobenius`.
@@ -866,8 +868,9 @@ best approximations over spherically complete fields. 5.2 uses 5.1 and
 ResolutionInPositiveCharacteristicPartIV §§3.1, 3.2 and 5.6. 5.3 uses 2.1, 5.1, AdicSpacesPartII
 §§R0.5 and R0.23 and ResolutionInPositiveCharacteristicPartIV §§1.2 and 3.1. 5.4 uses 4.2, 5.1–5.3,
 ResolutionInPositiveCharacteristicPartIV §§1.2, 3.1, 5.1, 5.2 and 5.6, DefectOfValuedFields §§4.1
-and 4.2, DerivedDeRhamCohomology §0.27 and PadicDifferentialEquationsAndRigidCohomology
-§RD.0.33.
+and 4.2, DerivedDeRhamCohomology Layer 0 (*p-bases of rings*, the section
+ResolutionInPositiveCharacteristicPartII adds at the end of that layer) and
+PadicDifferentialEquationsAndRigidCohomology §RD.0.33.
 
 ## Layer 6: Additive substitutions
 
@@ -1866,16 +1869,16 @@ It leaves to named owners:
   several variables* are RestrictedPowerSeries §§0.1, 0.2 and 1.1; *orthogonal bases and best
   approximation over spherically complete fields* are PadicFunctionalAnalysis §§1.3, 2.2 and 2.4 and
   the Tau Ceti declarations named there.
-- *p-bases of fields* are DerivedDeRhamCohomology §0.23, and the p-rank in finite and algebraic
-  extensions is DerivedDeRhamCohomology §0.27. Their lifting property is clause (d) of *p-bases of
-  rings*, the section ResolutionInPositiveCharacteristicPartII adds at the end of
-  DerivedDeRhamCohomology Layer 0, cited by its title; this roadmap uses it for fields only. p-bases
-  of rings, with the formal smoothness over a perfect ring of a ring with a p-basis, are the section
-  *p-bases of local rings and regularity over a perfect field* that
+- *p-bases of fields* are DerivedDeRhamCohomology §0.23. Their lifting property (clause (d)) and
+  the p-rank in finite and algebraic extensions (clause (f)) are stated for rings and fields in
+  *p-bases of rings*, the section ResolutionInPositiveCharacteristicPartII adds at the end of
+  DerivedDeRhamCohomology Layer 0, cited by its title; this roadmap uses them for fields only.
+  p-bases of rings, with the formal smoothness over a perfect ring of a ring with a p-basis, are the
+  section *p-bases of local rings and regularity over a perfect field* that
   ResolutionInPositiveCharacteristicPartV places at the end of the same layer. The normed lifts
   along a p-basis of small distortion are ResolutionInPositiveCharacteristicPartIV §3.5, used beside
-  clause (d) in 4.2, 4.3 and 9.2; step 1 of the route of 5.4 writes out the case of
-  DerivedDeRhamCohomology §0.27 that 5.4 needs.
+  clause (d) in 4.2, 4.3 and 9.2; step 1 of the route of 5.4 writes out the case of clause (f) that
+  5.4 needs.
 - *Formal motions* of an algebra (infinite-order Hasse–Schmidt derivations preserving it) are not
   treated here; they are ResolutionInPositiveCharacteristicPartII's. *The Cartier frames of an
   algebra* are ResolutionInPositiveCharacteristicPartV §2.1. The motions and Cartier data here are
@@ -1891,16 +1894,15 @@ It leaves to named owners:
   `UniformSpace.Completion`, `Filter.hyperfilter`, `IsComplete`.
 - *Fields.* `IsAlgClosed`, `AlgebraicClosure`, `algebraicClosure` (the relative algebraic closure of
   a subfield), `Algebra.IsSeparable`, `IsSeparable`, `IsAlgebraic`, `IntermediateField.fixedField`,
-  `Subfield.closure`, `CharP`, `frobenius`, `iterateFrobenius`, `Module.finrank_mul_finrank` and
-  `rank_mul_rank` (the tower law), `Module.Projective.exists_dual_eq_one` (a linear form with value
+  `Subfield.closure`, `CharP`, `frobenius`, `iterateFrobenius`, `Module.finrank_mul_finrank` (the
+  tower law), `Module.Projective.exists_dual_eq_one` (a linear form with value
   `1` at a given nonzero vector of a vector space, used for the scalar retraction of 6.1(d)).
 - *Tensor products and spectra.* `TensorProduct`, `IsIdempotentElem`,
   `PrimeSpectrum.isOpenMap_comap_algebraMap_tensorProduct_of_field` (openness of
   `Spec(S ⊗_K R) → Spec R` over a field), `IsJacobsonRing`, `AlgebraicGeometry.GeometricallyConnected`
   (geometrically connected morphisms of schemes, in
   `Mathlib/AlgebraicGeometry/Geometrically/Connected.lean`).
-- *Completions.* `IsAdicComplete`, `MvPowerSeries`.
-- *Series and polynomials.* `PowerSeries`, `PowerSeries.trunc`, `PowerSeries.expand`,
+- *Series and polynomials.* `PowerSeries`, `MvPowerSeries`, `PowerSeries.trunc`, `PowerSeries.expand`,
   `PowerSeries.IsRestricted`, `MvPowerSeries.IsRestricted`, `Polynomial`, `Polynomial.evalRingHom`,
   `Choose.choose_modEq_prod_range_choose` (Lucas' theorem), `Ideal.exists_pow_inf_eq_pow_smul`
   (Artin–Rees), `IsNoetherianRing`, `Matrix.cramer`.
@@ -2056,17 +2058,15 @@ It leaves to named owners:
 ### From TauCetiRoadmap.DerivedDeRhamCohomology
 
 - §0.23: p-bases of fields and their finiteness when `[K : K^p]` is finite.
-- §0.27, *the p-rank in finite and algebraic extensions*: for a field `K` of characteristic `p`,
-  (a) `[L : L^p] = [K : K^p]` for a finite extension `L/K`; (b) when `[K : K^p] = p^r` is finite and
-  `L/K` is algebraic, a p-independent family of `L` has at most `r` members, and a p-basis of `K`
-  that is p-independent in `L` is a p-basis of `L`. Used in 5.4.
 - *p-bases of rings*, the section ResolutionInPositiveCharacteristicPartII adds at the end of
   Layer 0, used for fields only. Its clause (d): for a ring `R` with `p = 0` and a p-basis `x`, a
   ring map `R → T` lifts uniquely along a surjection `S → T`, with `p = 0` in `S`, whose kernel is
   killed by Frobenius, nilpotent or complete, with prescribed lifts of the values on `x`; in
   particular a ring map into power series in finitely many variables is fixed by its constant term
-  and its values on `x`, which may be any series with the right constant terms. Used in 4.2, 4.3
-  and 9.2.
+  and its values on `x`, which may be any series with the right constant terms. Its clause (f): for
+  a field `K` of characteristic `p`, `[L : L^p] = [K : K^p]` for every finite extension `L/K`, and
+  an algebraic extension `L/K` in which a p-basis of `K` stays p-independent is separable, so that
+  the p-basis is one of `L`. Used in 4.2, 4.3 and 9.2 (clause (d)) and in 5.4 (clause (f)).
 
 ## References
 
