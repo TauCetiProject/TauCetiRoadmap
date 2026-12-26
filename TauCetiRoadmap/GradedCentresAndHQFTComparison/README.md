@@ -63,6 +63,10 @@ silently replaced by its inverse.
 
 Use v_V:V*⊗V→1 for left evaluation, b_V:1→V⊗V* for left coevaluation,
 and b̃_V:1→V*⊗V, ṽ_V:V⊗V*→1 for right coevaluation/evaluation.
+Under the pivotal identification, (b_V,v_V) is Mathlib's right exact
+pairing and (b̃_V,ṽ_V) its left exact pairing; these labels are opposite
+to the source's. Transport to the chosen native duals using the
+pairing comparisons of OcneanuRigidity §1.9.
 Write d_V=v_V b̃_V. In a pure pivotal category End(1) acts centrally on
 every tensor word through unitors. Scalar inverse factors below use this
 action; in the split-simple-unit case End(1)=k. No dagger is assumed.
