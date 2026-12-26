@@ -1,0 +1,55 @@
+[[section]]
+key = "CATZeroSpaces.1.1"
+from_fp = "f0c56307ad76"
+to_fp = "7f492ea67a74"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: the Layer 1 Dependencies paragraph gains a line naming what the new 1.4 and 5.3 use; no statement or Lean target of this unit changed."
+
+[[section]]
+key = "CATZeroSpaces.1.2"
+from_fp = "2a2238d8d7cd"
+to_fp = "2209e7f66ae2"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: the Layer 1 Dependencies paragraph gains a line naming what the new 1.4 and 5.3 use; no statement or Lean target of this unit changed."
+
+[[section]]
+key = "CATZeroSpaces.1.3"
+from_fp = "2e1a439cd3e9"
+to_fp = "38c8219ebad1"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: the Layer 1 Dependencies paragraph gains a line naming what the new 1.4 and 5.3 use; no statement or Lean target of this unit changed."
+
+[[section]]
+key = "CATZeroSpaces.5.1"
+from_fp = "f8aab9dedab5"
+to_fp = "54f909dc5f9a"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: the Layer 5 Dependencies paragraph gains the line 5.3 needs 1.3 and 2.1, for the new section 5.3; no statement or Lean target of this unit changed."
+
+[[section]]
+key = "CATZeroSpaces.5.2"
+from_fp = "844f5ee17f2f"
+to_fp = "3d5f8a4bb1e4"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: the Layer 5 Dependencies paragraph gains the line 5.3 needs 1.3 and 2.1, for the new section 5.3; no statement or Lean target of this unit changed."
+
+[[section]]
+key = "CATZeroSpaces.Layer1"
+from_fp = "2bb96405b2cf"
+to_fp = "653fe2d572f7"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: the Layer 1 Dependencies paragraph gains a line naming what the new 1.4 and 5.3 use; no statement or Lean target of this unit changed."
+
+[[section]]
+key = "CATZeroSpaces.Layer5"
+from_fp = "f5ea4a95aa09"
+to_fp = "9c689abfc6c7"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: the Layer 5 Dependencies paragraph gains the line 5.3 needs 1.3 and 2.1, for the new section 5.3; no statement or Lean target of this unit changed."
