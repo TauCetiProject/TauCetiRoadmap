@@ -35,16 +35,18 @@ by exponents `e : κ → Fin p`, the form of Tau Ceti's `TauCeti.pMonomial` over
 Three headline theorems of the README are not statable at the pins, and nothing is stated in
 their place:
 
-* the factorisation of a transported frame (README 8.4) needs the motions of a normed field into
-  its bounded series with their trivial reduction and the coefficientwise reduction of bounded
-  series (ResolutionInPositiveCharacteristicPartIV §§2.1 and 2.2), and the twisted maps of
-  additive substitutions on bounded series with their polynomial rings (README 6.1 and 6.2): none
-  of these carriers is at the pins, and the twisted map on bounded series is a construction whose
-  boundedness is itself a statement of the README;
+* the factorisation of a transported frame (README 8.4). Bounded series are at the pins (Tau
+  Ceti's `PowerSeries.HasGaussNorm.subring D 1`, a normed commutative ring), and a motion with
+  trivial reduction (ResolutionInPositiveCharacteristicPartIV §2.2) is a condition on a ring map
+  into them. But the statement is made through integral additive substitutions with their twisted
+  maps, coordinates and polynomial rings (README 6.1 and 6.2), the coefficientwise reduction of
+  frames over bounded series (ResolutionInPositiveCharacteristicPartIV §2.1), and the polynomial
+  translation ratio (README 7.1). None of these is at the pins, and stating 8.4 would encode
+  Layer 6 and 7.1 of the README here rather than add a few simple definitions;
 * the wound reduction of the data of Cartier data (README 10.3) and the frame ratio criterion
   (README 10.4) need defect fields, complete coordinate bases and their Cartier data with the
   Plücker frame action (ResolutionInPositiveCharacteristicPartIV §§7.1, 8.1 and 8.3), which are not
-  at the pins, besides the carriers of 8.4.
+  at the pins, besides the notions through which 8.4 is stated.
 -/
 
 @[expose] public section

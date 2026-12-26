@@ -133,11 +133,6 @@ data and the frame ratio criterion.
   `RingTheory`; AS = `RingTheory/AdditiveSubstitution`; AR = `AlgebraicGeometry/Resolution/Arcs`.
   The library is machine-written and unrefereed, and it is cited as a text. Locators name the file
   and its declarations.
-- **Needs lines and Dependencies.** ResolutionInPositiveCharacteristicPartIV, the supplier of the
-  frames, bounded series, motions, p-bases, frame actions, defect fields and Cartier data of every
-  layer, is cited section by section in the Dependencies paragraph of each layer, which names for
-  each section the sections of that roadmap it uses; the *Needs:* lines name the other
-  prerequisites.
 - **Formal statements.** The companion Lean file states the headline theorems 4.3
   (`not_strictAnti_of_frame_gap`) and 5.4 (`exists_algebraic_frame`,
   `exists_algebraic_frame_of_isAlgClosed`), and the deep statement 4.2 (`norm_frame_ratio_le_one`)
@@ -150,9 +145,14 @@ data and the frame ratio criterion.
   (ResolutionInPositiveCharacteristicPartIV §5.1); wound stabilisers `FrameAction.WoundStabilizer`
   and wound reduction `FrameAction.WoundReduction` (ResolutionInPositiveCharacteristicPartIV §5.2).
   Separated branches are `HasSeparatedBranches` (3.1). The
-  factorisation 8.4 and the statements 10.3 and 10.4 are not stated there: their carriers (motions,
-  coefficientwise reduction of bounded series, twisted maps of additive substitutions on bounded
-  series, defect fields and Cartier data) are not in the pinned libraries.
+  factorisation 8.4 and the statements 10.3 and 10.4 are not stated there. Bounded series are in
+  the pinned Tau Ceti (`PowerSeries.HasGaussNorm.subring` at radius `1`), and a motion with trivial
+  reduction is a condition on a ring map into them; but 8.4 is stated through integral additive
+  substitutions with their twisted maps, coordinates and polynomial rings (6.1, 6.2), the
+  coefficientwise reduction of frames over bounded series, and the polynomial translation ratio
+  (7.1). The pinned libraries have none of these, and stating 8.4 would mean encoding Layer 6 and
+  7.1 there, not adding a few simple definitions. 10.3 and 10.4 need, besides these, defect fields,
+  coordinate bases and their Cartier data, which have no carrier in the pinned libraries.
 
 ## Layer 1: Superdiagonal approximation of frames
 
@@ -177,7 +177,7 @@ Route: for `i < j`, `(gh)_ij = g_ij + h_ij + Σ_(i<k<j) g_ik·h_kj`, and in each
 `k − i < j − i ≤ d` and `j − k < d`. Inverses by induction on `d`, applying the first clause to
 `g·g⁻¹ = 1`.
 
-*Needs:* ProfiniteCohomologyPartII §1.7.
+*Needs:* ResolutionInPositiveCharacteristicPartIV §1.1; ProfiniteCohomologyPartII §1.7.
 
 **Checks.**
 
@@ -207,7 +207,7 @@ the last subring. By 1.1 for the unit ball (a subring, the ring being ultrametri
 integral through distance `d + 1`. At `d = n` every entry of `g/h` is integral, and `‖g/h‖ ≤ 1` by
 ResolutionInPositiveCharacteristicPartIV §1.2(c).
 
-*Needs:* 1.1.
+*Needs:* 1.1; ResolutionInPositiveCharacteristicPartIV §1.2.
 
 **Checks.**
 
@@ -411,8 +411,8 @@ exactly the `C`-algebra maps `D → M`, `C` acting through `β`: finitely many, 
 so `σ∘l = l` by separation. The values of `l`, separable over `M` and fixed by every such `σ`, lie
 in `M`.
 
-*Needs:* Mathlib `spectralNorm_unique`, `IsAlgClosed`, `Algebra.IsSeparable`,
-`IntermediateField.fixedField`.
+*Needs:* ResolutionInPositiveCharacteristicPartIV §1.2; Mathlib `spectralNorm_unique`,
+`IsAlgClosed`, `Algebra.IsSeparable`, `IntermediateField.fixedField`.
 
 **Checks.**
 
@@ -461,9 +461,9 @@ The map `γ` is continuous: for a series `Σ_ν a_ν X^ν` and `ε > 0`, the fin
 `d = d₁∘γ`: for `f` as in the statement, `γ(x_f)` is the point of `i∘f_*`, as the Gauss norm of
 `f_*(Σ_ν a_ν X^ν)` in `M{X_σ}` is `max_ν ‖f(a_ν)‖`.
 
-*Needs:* 2.1, 3.1; TropicalAndBerkovichArithmetic §§0.7, 0.8, 0.9, 0.11, 0.15, 0.15a, 0.16 and
-0.33; PadicDifferentialEquationsAndRigidCohomology §RD.0.33; RestrictedPowerSeries
-§§0.1, 0.2 and 1.1.
+*Needs:* 2.1, 3.1; ResolutionInPositiveCharacteristicPartIV §1.2; TropicalAndBerkovichArithmetic
+§§0.7, 0.8, 0.9, 0.11, 0.15, 0.15a, 0.16 and 0.33; PadicDifferentialEquationsAndRigidCohomology
+§RD.0.33; RestrictedPowerSeries §§0.1, 0.2 and 1.1.
 
 **Checks.**
 
@@ -560,8 +560,9 @@ Route (outline, along OAI26lib).
    `α(z_j) = a_j^p + f(s)^p·X_j`, the variables `X_j` have norm `1` and distortion `1`, and since
    `r` is not obstructed no frame of norm `δ` carries `α(w)` to an integral tuple.
 
-*Needs:* MetricUltraproductsOfNormedRings §§1.5, 2.4, 2.5, 3.1, 3.4 and 5.5; RestrictedPowerSeries
-§§0.1 and 1.1; Mathlib `Filter.hyperfilter`.
+*Needs:* ResolutionInPositiveCharacteristicPartIV §§1.2, 3.1, 3.2, 5.1, 5.2 and 5.5;
+MetricUltraproductsOfNormedRings §§1.5, 2.4, 2.5, 3.1, 3.4 and 5.5; RestrictedPowerSeries §§0.1 and
+1.1; Mathlib `Filter.hyperfilter`.
 
 **Checks.**
 
@@ -588,14 +589,18 @@ of the two coprojections into `R{X_σ}`, with the coprojections as constant term
 `1 ≤ a`, with `a²‖t‖ < 1` (ResolutionInPositiveCharacteristicPartIV §3.5(c), the constant term
 being the map `e` there). They agree on `H`: there `x` is a p-basis and the coprojections agree,
 and a ring map out of `H` into power series is fixed by its constant term and its values on a
-p-basis (lifting along a p-basis, DerivedDeRhamCohomology §0.27(a)). 3.2 gives a continuous branch
+p-basis (lifting along a p-basis, clause (d) of *p-bases of rings*, the section
+ResolutionInPositiveCharacteristicPartII adds at the end of DerivedDeRhamCohomology Layer 0). 3.2
+gives a continuous branch
 distance `d` on `M(R)` (with `C = D = M`, where branches are unique and separation is automatic).
 `d` never takes the value `δ`: at `δ` a branch would descend to `M` (3.1(b)) and contradict the
 perturbation bound. `d < δ` on the diagonal, where the ratio is `1`. 3.3 gives test elements
 separable over `H`, which lie in `H` by hypothesis; so `d < δ` at every pair `f, f′` agreeing on
 `H`, and then `‖f(g)/f′(g)‖ < Δ`. As `Δ > 1` is arbitrary, the ratio has norm at most `1`.
 
-*Needs:* 3.1, 3.2, 3.3, 4.1; TropicalAndBerkovichArithmetic §0.33; DerivedDeRhamCohomology §0.27.
+*Needs:* 3.1, 3.2, 3.3, 4.1; ResolutionInPositiveCharacteristicPartIV §§1.2, 3.1, 3.5, 5.1 and 5.2;
+TropicalAndBerkovichArithmetic §0.33; DerivedDeRhamCohomology Layer 0 (*p-bases of rings*,
+the section ResolutionInPositiveCharacteristicPartII adds at the end of that layer).
 
 **Checks.**
 
@@ -624,7 +629,9 @@ Route (along OAI26lib).
    p-basis of distortion at most `a` of `C_j` for every `j ≥ k`.
 2. As in 4.2, with the pushout of `C_k` and `D` over `H`, the perturbation of
    ResolutionInPositiveCharacteristicPartIV §3.5(c) along `z` and along `b`, the two perturbations
-   agreeing on `H` by lifting along the p-basis `b` of `H` (DerivedDeRhamCohomology §0.27(a)), and
+   agreeing on `H` by lifting along the p-basis `b` of `H` (clause (d) of *p-bases of rings*, the
+   section ResolutionInPositiveCharacteristicPartII adds at the end of DerivedDeRhamCohomology
+   Layer 0), and
    the gap over `C_k`, 3.3 gives
    `s_1, …, s_m ∈ C_k` separable over `H` such that any contractive `f : D → M` and `q : C_k → M`,
    `M` complete, algebraically closed and ultrametric, that agree on `H` and on the `s_l` are *close
@@ -640,7 +647,9 @@ Route (along OAI26lib).
    `f_i = f_j` on `C_k`. An `x ∈ C_j` with `f_j(x) ≠ x` is fixed by `f_i`, since `C_j ⊆ C_(i+1)`: a
    contradiction.
 
-*Needs:* 3.1, 3.2, 3.3, 4.1; TropicalAndBerkovichArithmetic §0.33; DerivedDeRhamCohomology §0.27.
+*Needs:* 3.1, 3.2, 3.3, 4.1; ResolutionInPositiveCharacteristicPartIV §§3.1, 3.5, 5.1 and 5.2;
+TropicalAndBerkovichArithmetic §0.33; DerivedDeRhamCohomology Layer 0 (*p-bases of rings*,
+the section ResolutionInPositiveCharacteristicPartII adds at the end of that layer).
 
 **Checks.**
 
@@ -664,9 +673,11 @@ perturbation bounds of 4.1.
 4.1 uses ResolutionInPositiveCharacteristicPartIV §§1.2, 3.1, 3.2, 5.1, 5.2 and 5.5,
 MetricUltraproductsOfNormedRings §§1.5, 2.4, 2.5, 3.1, 3.4 and 5.5 and RestrictedPowerSeries §§0.1
 and 1.1. 4.2 uses 3.1–3.3, 4.1, ResolutionInPositiveCharacteristicPartIV §§1.2, 3.1, 3.5, 5.1 and
-5.2, TropicalAndBerkovichArithmetic §0.33 and DerivedDeRhamCohomology §0.27. 4.3 uses 3.1–3.3, 4.1,
-ResolutionInPositiveCharacteristicPartIV §§3.1, 3.5, 5.1 and 5.2, TropicalAndBerkovichArithmetic
-§0.33 and DerivedDeRhamCohomology §0.27.
+5.2, TropicalAndBerkovichArithmetic §0.33 and DerivedDeRhamCohomology Layer 0 (*p-bases of rings*,
+the section ResolutionInPositiveCharacteristicPartII adds at the end of that layer). 4.3 uses
+3.1–3.3, 4.1, ResolutionInPositiveCharacteristicPartIV §§3.1, 3.5, 5.1 and 5.2,
+TropicalAndBerkovichArithmetic §0.33 and DerivedDeRhamCohomology Layer 0 (*p-bases of rings*, the
+section ResolutionInPositiveCharacteristicPartII adds at the end of that layer).
 
 ## Layer 5: Confinement and algebraic frames
 
@@ -702,7 +713,7 @@ is stable under `u ↦ c − Σ_i G_i(u)` (the exponents `r_i < p^n` lower degre
 complete, so `y` has a best approximation `u ∈ W`, and the hypothesis would improve it unless
 `‖y − u‖ ≤ 1`.
 
-*Needs:* PadicFunctionalAnalysis §1.3; Tau Ceti
+*Needs:* ResolutionInPositiveCharacteristicPartIV §3.1; PadicFunctionalAnalysis §1.3; Tau Ceti
 `TauCeti.sphericallyCompleteSpace_of_finiteDimensional`,
 `Submodule.exists_infDist_eq_dist_of_sphericallyComplete`; Mathlib `IsAlgClosed`.
 
@@ -734,7 +745,7 @@ additive maps `E_i : M → M`, Frobenius-semilinear, mapping `K` into `K`, with
 of 5.1 for `y = Σ_i a_(i,d_i)·z_i^(p^(d_i))`, so `y` is within `1` of some `v ∈ K`, and `E_i(v) ∈ K`
 is within `1` of `z_i`.
 
-*Needs:* 5.1.
+*Needs:* 5.1; ResolutionInPositiveCharacteristicPartIV §§3.1, 3.2 and 5.6.
 
 **Checks.**
 
@@ -768,8 +779,8 @@ Route (along OAI26lib).
    `p^m`-monomials of the common p-basis, which lies in `K`, give the frame `a = P(g)` over `K`.
    Orthonormality of the common p-basis in `M` gives `‖(a·g⁻¹)_ik‖^(p^m) < ε^(p^m)`.
 
-*Needs:* 2.1, 5.1; AdicSpacesPartII §§R0.5 and R0.23; Tau Ceti
-`TauCeti.Huber.BanachModule.productSeminorm`; Mathlib `smoothingSeminorm`.
+*Needs:* 2.1, 5.1; ResolutionInPositiveCharacteristicPartIV §§1.2 and 3.1; AdicSpacesPartII §§R0.5
+and R0.23; Tau Ceti `TauCeti.Huber.BanachModule.productSeminorm`; Mathlib `smoothingSeminorm`.
 
 **Checks.**
 
@@ -805,8 +816,9 @@ Route (along OAI26lib).
    `[H′^p : H^p] = [H′ : H]`, and the tower law (Mathlib `Module.finrank_mul_finrank`) gives
    `[H′ : H′^p] = [H : H^p] = p^|x|` (Tau Ceti `TauCeti.IsPBasis.finrank_fieldRange_frobenius`);
    `x` is p-independent in `H′`, so its `p^|x|` p-monomials span `H′` over `H′^p`, and
-   `u ∈ L^p(x)`. This is the case of DerivedDeRhamCohomology §0.27(c) for the algebraic extension
-   `L/H`.
+   `u ∈ L^p(x)`. This is the case of clause (f) of *p-bases of rings*, the section
+   ResolutionInPositiveCharacteristicPartII adds at the end of DerivedDeRhamCohomology Layer 0, for
+   the algebraic extension `L/H`.
 2. *`K` and its closure.* `K` has all radii and infinite residue field through `f`, which is
    isometric, `D` being a field. `M`, complete of height one, is henselian, and `K` is separably
    closed in `M`; by DefectOfValuedFields §4.2, the closure `K̄` of `K` contains every element of
@@ -825,10 +837,12 @@ Route (along OAI26lib).
    `M` is algebraically closed, confined by 5.1(a), perfect (so the empty family is a common p-basis),
    with all radii from `H` and an algebraically closed, hence infinite, residue field.
 
-*Needs:* 4.2, 5.1, 5.2, 5.3; DefectOfValuedFields §§4.1 and 4.2; DerivedDeRhamCohomology §0.27;
-PadicDifferentialEquationsAndRigidCohomology §RD.0.33; Tau
-Ceti `TauCeti.IsPBasis`, `TauCeti.IsPBasis.finrank_fieldRange_frobenius`; Mathlib
-`algebraicClosure`, `Module.finrank_mul_finrank`, `frobenius`.
+*Needs:* 4.2, 5.1, 5.2, 5.3; ResolutionInPositiveCharacteristicPartIV §§1.2, 3.1, 5.1, 5.2 and 5.6;
+DefectOfValuedFields §§4.1 and 4.2; DerivedDeRhamCohomology Layer 0 (*p-bases of rings*, the section
+ResolutionInPositiveCharacteristicPartII adds at the end of that layer);
+PadicDifferentialEquationsAndRigidCohomology §RD.0.33; Tau Ceti `TauCeti.IsPBasis`,
+`TauCeti.IsPBasis.finrank_fieldRange_frobenius`; Mathlib `algebraicClosure`,
+`Module.finrank_mul_finrank`, `frobenius`.
 
 **Checks.**
 
@@ -854,7 +868,9 @@ best approximations over spherically complete fields. 5.2 uses 5.1 and
 ResolutionInPositiveCharacteristicPartIV §§3.1, 3.2 and 5.6. 5.3 uses 2.1, 5.1, AdicSpacesPartII
 §§R0.5 and R0.23 and ResolutionInPositiveCharacteristicPartIV §§1.2 and 3.1. 5.4 uses 4.2, 5.1–5.3,
 ResolutionInPositiveCharacteristicPartIV §§1.2, 3.1, 5.1, 5.2 and 5.6, DefectOfValuedFields §§4.1
-and 4.2, DerivedDeRhamCohomology §0.27 and PadicDifferentialEquationsAndRigidCohomology §RD.0.33.
+and 4.2, DerivedDeRhamCohomology Layer 0 (*p-bases of rings*, the section
+ResolutionInPositiveCharacteristicPartII adds at the end of that layer) and
+PadicDifferentialEquationsAndRigidCohomology §RD.0.33.
 
 ## Layer 6: Additive substitutions
 
@@ -953,7 +969,7 @@ exists_reduceCoeff):
   `red f = red g` exactly when `‖f − g‖ < 1`.
 - (c) Every additive substitution over `κ_K` is the reduction of an integral one, and every element
   of `P_Ā` is `red F` for an integral `F ∈ P_A`.
-- (d) *The bounded projection.* If `K` has an orthonormal p-basis
+- (d) *The bounded projection.* If `K` has a finite p-basis of distortion `1`
   (ResolutionInPositiveCharacteristicPartIV §3.1) and `A` is integral, there is an additive
   `π : B(K) → B(K)` with `π(1) = 1`, `π(α_A(f)·h) = f·π(h)` for all `f, h ∈ B(K)`, `π(C(a))`
   constant for every `a ∈ K` and `‖π(f)‖^q ≤ ‖f‖`, which carries the polynomials of `B(K)` into
@@ -971,7 +987,7 @@ reduces to a polynomial (ResolutionInPositiveCharacteristicPartIV §2.1(b)); an 
 `α_Ā` is injective: apply this to `h = f − g`. (c) (outline) lift the coefficients of the residue
 cover by units where they are nonzero and by `0` elsewhere, which keeps additivity and the units at
 the linear and leading coefficients; `P_Ā` is generated by constants, `T` and `y_Ā` (6.1(b)), each
-of which lifts into `P_A`, `y_A` lifting `y_Ā` by (b). (d) Let `x` be the orthonormal p-basis and
+of which lifts into `P_A`, `y_A` lifting `y_Ā` by (b). (d) Let `x` be that p-basis and
 `C_0(a)` the Cartier coefficient of `a` at the exponent `0` (Conventions). It is additive,
 `C_0(1) = 1`,
 `C_0(b^p·a) = b·C_0(a)`, and distortion `1` at the exponent `0` gives `‖C_0(a)‖^p ≤ ‖a‖`; its
@@ -984,7 +1000,8 @@ induction gives `O_K[T] = O_K[c(T), T^q]`, and an integral polynomial is
 `Σ a_jk·α_A(T^j·y_A^k)` with integral `a_jk`, sent to `Σ P(a_jk)·T^j·y_A^k` with
 `‖P(a_jk)‖ ≤ 1`; for any polynomial the same with `a_jk ∈ K` lands in `P_A` (6.1(b)).
 
-*Needs:* 6.1; Tau Ceti `PowerSeries.HasGaussNorm.subring`; Mathlib `PowerSeries.IsRestricted`.
+*Needs:* 6.1; ResolutionInPositiveCharacteristicPartIV §§2.1 and 3.1; Tau Ceti
+`PowerSeries.HasGaussNorm.subring`; Mathlib `PowerSeries.IsRestricted`.
 
 **Checks.**
 
@@ -1042,7 +1059,8 @@ that is when `u = Σ_i a_i T^(p^i)` over a ring of characteristic `p` (Tau Ceti
 `PowerSeries.subst_add_eq_iff_coeff_eq_zero`, over every commutative ring killed by `p`): an element
 of Russell's ring `R[[F]]` (AdditivePolynomialsAndWoundUnipotentGroups §1.6).
 
-*Needs:* DerivedDeRhamCohomology §0.23; Mathlib `PowerSeries`.
+*Needs:* ResolutionInPositiveCharacteristicPartIV §5.1; DerivedDeRhamCohomology §0.23; Mathlib
+`PowerSeries`.
 
 **Checks.**
 
@@ -1164,7 +1182,7 @@ Route (along OAI26lib).
 4. Take `B` with `deg c_B` least. When `A` is the identity, the construction applied to `v` itself
    gives the bound.
 
-*Needs:* 6.1, 7.1, 7.2, 7.3.
+*Needs:* 6.1, 7.1, 7.2, 7.3; ResolutionInPositiveCharacteristicPartIV §5.1.
 
 **Checks.**
 
@@ -1290,7 +1308,7 @@ dependent over `H`; clearing denominators and normalising by a scalar (all radii
 `P_j` with `‖P_j‖ ≤ 1`, one of norm `1`, and `Σ_j j(P_j)·w^(p^j) = 0`. Then
 `j(Σ_j P_j·z^(p^j)) = Σ_j j(P_j)·(j(z) − w)^(p^j)`, of norm at most `1`, and `j` is isometric.
 
-*Needs:* 6.2.
+*Needs:* 6.2; ResolutionInPositiveCharacteristicPartIV §§2.1, 2.2 and 3.1.
 
 **Checks.**
 
@@ -1330,7 +1348,7 @@ Route (outline, along OAI26lib).
    Frobenius power, carries the approximant to a `d′` with `‖z − d′‖ ≤ r`, and `< r` when `r > 1`:
    a contradiction.
 
-*Needs:* 6.1, 6.2, 7.5, 8.2.
+*Needs:* 6.1, 6.2, 7.5, 8.2; ResolutionInPositiveCharacteristicPartIV §§2.1 and 3.1.
 
 **Checks.**
 
@@ -1375,7 +1393,8 @@ Route (along OAI26lib). Write `G = τ(g)`.
 3. *Translation ratio.* The same two maps, on the integral ratio `G/f`, give the polynomial
    translation ratio of `α_Ā(red(G/f))`.
 
-*Needs:* 1.1, 1.2, 5.4, 6.1, 6.2, 7.1, 8.1, 8.2, 8.3.
+*Needs:* 1.1, 1.2, 5.4, 6.1, 6.2, 7.1, 8.1, 8.2, 8.3; ResolutionInPositiveCharacteristicPartIV
+§§1.2, 2.1, 2.2, 3.1, 5.1, 5.2 and 5.4.
 
 **Checks.**
 
@@ -1483,7 +1502,7 @@ non-integral `x ∈ Q` the norm of `L` is nontrivial, some `d ∈ L` has `‖d�
 `f(x) = f(C(d))·f(C(d⁻¹)·x) ∈ Q`; so no scale hypothesis is needed here, unlike in (a), where `β`
 need not map constants into `Q`.
 
-*Needs:* 6.2.
+*Needs:* 6.2; ResolutionInPositiveCharacteristicPartIV §§2.1, 2.2 and 3.1.
 
 **Checks.**
 
@@ -1526,7 +1545,9 @@ automorphism (9.1(c)), push coefficients
 to `L`, rotate the constant vectors by `β(v)⁻¹`, and straighten the lifted p-basis to constants
 by perturbation along the orthonormal p-basis `a` of `L`: a ring map out of `L` into power series is
 fixed by its constant term and its values on `a`, and exists for any values with the right constant
-terms (lifting along a p-basis, DerivedDeRhamCohomology §0.27(a)), and it is bounded and
+terms (lifting along a p-basis, clause (d) of *p-bases of rings*, the section
+ResolutionInPositiveCharacteristicPartII adds at the end of DerivedDeRhamCohomology Layer 0), and it
+is bounded and
 contractive for values of norm at most `‖a_i‖`
 (ResolutionInPositiveCharacteristicPartIV §3.5(d)). (b) Integral elements of the span of `Y` lift
 to integral forms in `Y′` (ResolutionInPositiveCharacteristicPartIV §8.3(ii)); a Cartier
@@ -1534,7 +1555,9 @@ presentation `j^p·x = Σ_e a^e·l_e^p` moves a form one step, since every relat
 vectors, evaluated at `Y′`, is by Cramer's rule on the spanning Plücker data a combination of the
 errors of the data (Mathlib `Matrix.cramer`).
 
-*Needs:* 9.1; DerivedDeRhamCohomology §0.27; Mathlib `Matrix.cramer`.
+*Needs:* 9.1; ResolutionInPositiveCharacteristicPartIV §§1.2, 2.1, 2.2, 3.5, 7.1, 8.1 and 8.3;
+DerivedDeRhamCohomology Layer 0 (*p-bases of rings*, the section
+ResolutionInPositiveCharacteristicPartII adds at the end of that layer); Mathlib `Matrix.cramer`.
 
 **Checks.**
 
@@ -1576,7 +1599,7 @@ The hypothesis that the extension of `χ` to `B(L)` preserves scales is that of 
 (AR/Newton.lean: dist_lt_one_and_mem). The route above does not use it, since 9.1(d) needs no scale
 hypothesis, so the statement holds without it as well.
 
-*Needs:* 9.1, 9.2.
+*Needs:* 9.1, 9.2; ResolutionInPositiveCharacteristicPartIV §§2.1 and 2.2.
 
 **Checks.**
 
@@ -1596,8 +1619,9 @@ The jet rings and tubes of the Tate series; the formal square of the constant mo
 
 9.1 uses 6.2 and ResolutionInPositiveCharacteristicPartIV §§2.1, 2.2 and 3.1. 9.2 uses 9.1,
 ResolutionInPositiveCharacteristicPartIV §§1.2, 2.1, 2.2, 3.5, 7.1, 8.1 and 8.3 and
-DerivedDeRhamCohomology §0.27. 9.3 uses 9.1, 9.2 and ResolutionInPositiveCharacteristicPartIV
-§§2.1 and 2.2.
+DerivedDeRhamCohomology Layer 0 (*p-bases of rings*, the section
+ResolutionInPositiveCharacteristicPartII adds at the end of that layer). 9.3 uses 9.1, 9.2 and
+ResolutionInPositiveCharacteristicPartIV §§2.1 and 2.2.
 
 ## Layer 10: Moving ratios and the frame ratio criterion
 
@@ -1643,7 +1667,8 @@ Route (along OAI26lib).
 4. 9.3 returns to `τ`. Its hypothesis on scales holds as in step 2: the extension `χ^` of `χ` has
    `χ^(C(d)) = χ(d)`, constant for every `d` in the perfect `k`, which has all radii.
 
-*Needs:* 6.2, 9.1, 9.2, 9.3.
+*Needs:* 6.2, 9.1, 9.2, 9.3; ResolutionInPositiveCharacteristicPartIV §§1.2, 2.1, 2.2, 5.1, 7.1,
+7.3, 8.1 and 8.3.
 
 **Checks.**
 
@@ -1667,7 +1692,7 @@ ResolutionInPositiveCharacteristicPartIV §1.3). Then `(A′, τ, vh)` is a movi
 `red(vh) = e(y_Ā′)`, which fixes the reduction and is reparametrised. 10.1 gives the two clauses on
 `τ` and `e(y_Ā′) = 1`, so `red(v)⁻¹` has entries in `P_Ā′`, and so has `red(v)`.
 
-*Needs:* 6.2, 10.1.
+*Needs:* 6.2, 10.1; ResolutionInPositiveCharacteristicPartIV §§1.3 and 2.1.
 
 **Checks.**
 
@@ -1690,7 +1715,7 @@ coefficientwise). `(identity, C, h)` is a moving ratio: the constant motion has 
 Tate values, and `h⁻¹·C(g)` is polynomial. It fixes the reduction, as `red(h) = v`, and is
 reparametrised, as `y = T` for the identity substitution. 10.1 gives `v = red(h) = 1`.
 
-*Needs:* 10.1.
+*Needs:* 10.1; ResolutionInPositiveCharacteristicPartIV §§2.1, 5.2, 8.1 and 8.3.
 
 **Checks.**
 
@@ -1732,7 +1757,8 @@ Route.
    `P_(Ā·B̄₀)`; take `B = A·b`.
 4. If `A` is the identity, `B = b` and `deg c_b = deg c_(B₀)`, bounded by 7.4.
 
-*Needs:* 6.1, 6.2, 7.1, 7.4, 10.1, 10.2.
+*Needs:* 6.1, 6.2, 7.1, 7.4, 10.1, 10.2; ResolutionInPositiveCharacteristicPartIV §§1.2, 2.1, 2.2,
+3.2, 3.4, 7.1, 8.1 and 8.3.
 
 **Checks.**
 
@@ -1843,14 +1869,16 @@ It leaves to named owners:
   several variables* are RestrictedPowerSeries §§0.1, 0.2 and 1.1; *orthogonal bases and best
   approximation over spherically complete fields* are PadicFunctionalAnalysis §§1.3, 2.2 and 2.4 and
   the Tau Ceti declarations named there.
-- *p-bases of fields* are DerivedDeRhamCohomology §0.23, and their lifting property and the p-rank
-  in finite and algebraic extensions are DerivedDeRhamCohomology §0.27, stated for fields, which is
-  all this roadmap uses. p-bases of rings, with the formal smoothness over a perfect ring of a ring
-  with a p-basis, are the section *p-bases of local rings and regularity over a perfect field* that
-  ResolutionInPositiveCharacteristicPartV places at the end of DerivedDeRhamCohomology Layer 0. The
-  normed lifts along a p-basis of small distortion are
-  ResolutionInPositiveCharacteristicPartIV §3.5, used beside DerivedDeRhamCohomology §0.27 in 4.2,
-  4.3 and 9.2; step 1 of the route of 5.4 writes out the case of the p-rank that 5.4 needs.
+- *p-bases of fields* are DerivedDeRhamCohomology §0.23. Their lifting property (clause (d)) and
+  the p-rank in finite and algebraic extensions (clause (f)) are stated for rings and fields in
+  *p-bases of rings*, the section ResolutionInPositiveCharacteristicPartII adds at the end of
+  DerivedDeRhamCohomology Layer 0, cited by its title; this roadmap uses them for fields only.
+  p-bases of rings themselves, with the formal smoothness over a perfect ring of a ring with a
+  p-basis, are the section *p-bases of local rings and regularity over a perfect field* that
+  ResolutionInPositiveCharacteristicPartV places at the end of the same layer. The normed lifts
+  along a p-basis of small distortion are ResolutionInPositiveCharacteristicPartIV §3.5, used beside
+  clause (d) in 4.2, 4.3 and 9.2; step 1 of the route of 5.4 writes out the case of clause (f) that
+  5.4 needs.
 - *Formal motions* of an algebra (infinite-order Hasse–Schmidt derivations preserving it) are not
   treated here; they are ResolutionInPositiveCharacteristicPartII's. *The Cartier frames of an
   algebra* are ResolutionInPositiveCharacteristicPartV §2.1. The motions and Cartier data here are
@@ -2031,14 +2059,15 @@ It leaves to named owners:
 ### From TauCetiRoadmap.DerivedDeRhamCohomology
 
 - §0.23: p-bases of fields and their finiteness when `[K : K^p]` is finite.
-- §0.27, *lifting along a p-basis and the p-rank in algebraic extensions*: for a field `K` of
-  characteristic `p` with a p-basis `x`, (a) a ring map `K → T` lifts uniquely along a surjection
-  `S → T` whose kernel is killed by Frobenius, nilpotent or complete, with prescribed lifts of the
-  values on `x` (in particular into power series over a ring of characteristic `p`, with prescribed
-  values and constant term); (b) `[L : L^p] = [K : K^p]` for a finite extension `L/K`; (c) when
-  `[K : K^p] = p^r` is finite and `L/K` is algebraic, a p-independent family of `L` has at most `r`
-  members, and a finite p-basis of `K` that is p-independent in `L` is a p-basis of `L`. Used in
-  4.2, 4.3, 5.4 and 9.2.
+- *p-bases of rings*, the section ResolutionInPositiveCharacteristicPartII adds at the end of
+  Layer 0, used for fields only. Its clause (d): for a ring `R` with `p = 0` and a p-basis `x`, a
+  ring map `R → T` lifts uniquely along a surjection `S → T`, with `p = 0` in `S`, whose kernel is
+  killed by Frobenius, nilpotent or complete, with prescribed lifts of the values on `x`; in
+  particular a ring map into power series in finitely many variables is fixed by its constant term
+  and its values on `x`, which may be any series with the right constant terms. Its clause (f): for
+  a field `K` of characteristic `p`, `[L : L^p] = [K : K^p]` for every finite extension `L/K`, and
+  an algebraic extension `L/K` in which a p-basis of `K` stays p-independent is separable, so that
+  the p-basis is one of `L`. Used in 4.2, 4.3 and 9.2 (clause (d)) and in 5.4 (clause (f)).
 
 ## References
 
