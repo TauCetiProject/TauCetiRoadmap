@@ -420,7 +420,7 @@ Prove:
   fibre leg, and `N` its closure. Then `q_N` is a labelled coarsening, terminal among labelled
   coarsenings: for every labelled coarsening `r : T → D` there is a unique labelled coarsening
   `h : D → N_T` with `r ≫ h = q_N` (`exists_terminal_labelledCoarsening`). The bundle `N_T` is
-  *normal*: every labelled coarsening of it is an isomorphism, so its only coarsening up to
+  *normal*: every labelled coarsening of it is an isomorphism, so its only labelled coarsening up to
   the unique isomorphism under its source is the identity; normalizing it again gives it back up
   to the unique isomorphism. For stratified trusses compare Dorn–Douglas, Definition 5.3, p. 192, and
   Proposition 5.69, p. 213; for zigzags up to isomorphism, Heidemann–Reutter–Vicary,
