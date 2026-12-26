@@ -1,0 +1,29 @@
+# Repair scheduling only: construct the operators and transformations before
+# comparing presentations, and name two already-used local suppliers.
+[[section]]
+key = "VertexOperatorAlgebrasAndTensorCategories.1.6"
+from_fp = "2aed251a4a93"
+to_fp = "456e131885e8"
+fp_rule = 1
+kind = "editorial"
+
+[[section]]
+key = "VertexOperatorAlgebrasAndTensorCategories.1.6b"
+from_fp = "f129efd151bb"
+to_fp = "6ef9ed3289e2"
+fp_rule = 1
+kind = "editorial"
+
+[[section]]
+key = "VertexOperatorAlgebrasAndTensorCategories.4.0d"
+from_fp = "857e93f4e998"
+to_fp = "4ef0a9f2eb20"
+fp_rule = 1
+kind = "editorial"
+
+[[section]]
+key = "VertexOperatorAlgebrasAndTensorCategories.7.3"
+from_fp = "a0c0f564dc5b"
+to_fp = "deee7fbdef6e"
+fp_rule = 1
+kind = "editorial"

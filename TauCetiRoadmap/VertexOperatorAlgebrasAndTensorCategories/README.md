@@ -704,18 +704,21 @@ Li separately distinguishes modules carrying an additional translation d.
 
 *Needs:* The prerequisites at the start of this layer suffice for this section.
 
-### 1.6 Ordinary intertwining operators
+### 1.6 Intertwining operators and transformations
 
-Build full FHL ordinary intertwiners, their linear spaces, pre/postcomposition,
-skew and contragredient transformations, weight shifts, truncation and derivative
-laws. Define complete logarithmic operators: coefficients indexed by complex
+First build full FHL ordinary intertwiners and complete logarithmic operators
+directly on their actual module carriers, before comparing their field and
+coefficient presentations in 1.6b. Construct their linear spaces,
+pre/postcomposition, skew and contragredient transformations, weight shifts,
+truncation and derivative laws. Their logarithmic coefficients are indexed by complex
 mode exponent and natural log degree, finite log polynomials for each
 input pair/exponent, integer-translate truncation uniform in log degree,
 L(−1) derivative and full Jacobi. Prove their linear space, finite-support
 identities, weight/log-degree laws, pre/postcomposition, and the linear
 vacuum-coefficient equivalence with actual all-mode Hom. Local log-degree
 bounds use finite generalized pieces, not a uniform exponent on the whole module.
-Ordinary intertwiners embed as log-degree-zero operators; prove this comparison.
+The ordinary/logarithmic presentation comparison is a later target of 1.6b,
+not an input to these operator and transformation constructions.
 
 
 **Exact branch and restricted-dual transformations.** Refine 1.6 on its
@@ -779,7 +782,9 @@ four-block locality/Jacobi, simplicity or an analytic trace identity.
 (3.76)–(3.88), Propositions 3.44 and 3.46 and Remarks 3.45/3.47,
 pp. 27–37. The source supplies the logarithmic extensions
 of the FHL ordinary transformations. Reuse 1.3/1.3a–b restricted
-duals, 1.6a–b full fields/coefficients, and the formal exponential,
+duals, the full logarithmic fields/coefficients constructed directly in
+this section, 1.6a for the ordinary coefficient specialization, and the
+formal exponential,
 branch and finite-support dictionaries; 0.3e owns its actual A/B
 normalization consumer. These connecting/native proofs remain targets.
 
@@ -819,6 +824,9 @@ module dimension nor a single global Jordan exponent is assumed here.
 Compare the ordinary log-zero inclusion and prove its image characterization
 under the matched ordinary hypotheses; log-zero injectivity alone is not
 an existence theorem for an arbitrary proposed zeroth-mode family.
+In particular, prove here that the ordinary intertwiners of 1.6a embed as
+log-degree-zero operators; this comparison is not used to construct the
+operators or transformations in 1.6.
 The conformal specialization derives the sl(2) brackets from full Jacobi;
 the general Möbius variant retains them as separate defining conditions.
 Source: HLZ II Definition 3.10 and Remarks 3.11–3.13 and Definition 3.14, with trivial auxiliary
@@ -1266,7 +1274,7 @@ finite pieces, matching bidegrees and equality of dimensions. Source
 ClassicalFreeness.lean constructs the presentation map; inspect the separate
 generation and no-extra-relations providers before specializing it.
 
-*Needs:* JetSchemesAndArcSpaces §§0.2, 1.1–1.5, 2.4;
+*Needs:* §4.0c; JetSchemesAndArcSpaces §§0.2, 1.1–1.5, 2.4;
 the prerequisites at the start of this layer.
 
 ### 4.0e
@@ -2528,7 +2536,7 @@ module C₁/C₂-cofiniteness, finite cosets and uniform Jordan bounds. Prove
 contragredient/image/finite-sum closure; these are producers, not assumed fields
 in a tensor record.
 
-*Needs:* The prerequisites at the start of this layer suffice for this section.
+*Needs:* §7.2; the prerequisites at the start of this layer.
 
 ### 7.3a
 
