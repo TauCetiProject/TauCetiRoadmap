@@ -242,6 +242,29 @@ For a nondegenerate alternating form ω on k^(2m), the bound dim U≤m for isotr
 
 *Needs:* S1.1–1.2; ReductiveGroups parabolic stabilizers; Mathlib `Matrix.J`, `SymplecticGroup.mem_iff'`, `LinearMap.BilinForm.finrank_add_finrank_orthogonal` and `LinearMap.BilinForm.IsAlt.isRefl`; the native `Module.Grassmannian.scheme`, `Module.Grassmannian.isotropicLocus`, `Module.Grassmannian.isotropicLocus_map`, `Module.Grassmannian.isotropicLocus_le_ker_iff` and `LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J_inl_eq`. The displayed block identities are deductions by matrix multiplication and the alternating-form rank bound; no coordinate formula uses division by 2.
 
+### 1.6 Isotropic flags of a symplectic or odd orthogonal bundle (S1.6)
+
+Let E/S be finite locally free with one of the following structures: a nondegenerate alternating form ω on E of rank 2m, or an ordinary quadratic form q on E of rank 2m+1 with polar form b (LefschetzPencilsAndVanishingCycles §2.1). No invertibility of 2 is assumed. A subbundle F⊂E with locally free quotient is isotropic when ω|_F=0, respectively q|_F=0. Construct the scheme of isotropic flags F_1⊂…⊂F_s of ranks 0<r_1<…<r_s≤m as a closed subscheme of the relative flag scheme of S1.1. It is cut out by the vanishing of ω, respectively q, on the universal F_s, and it represents isotropic flags over every S′→S. For one step, an alternating form and an affine base this is Tau Ceti's `Module.Grassmannian.schemeIsotropicLocus`. Prove it over a general base, for flags of several steps and for quadratic forms, with smoothness. S1.5 is the symplectic Grassmannian over a field, with its group coordinates.
+
+- For isotropic F of rank r, the orthogonal F^⊥ for ω, respectively b, is a subbundle of corank r that contains F, and F^⊥/F carries a form of the same kind of rank 2(m−r), respectively 2(m−r)+1. In particular r≤m.
+- Zariski-locally on S, E is the orthogonal sum of a hyperbolic bundle F⊕F′, with F and F′ isotropic and dual to each other under the form, and a complement isomorphic to F^⊥/F.
+- The scheme of isotropic flags is smooth and projective over S with geometrically connected fibres. The Grassmannian of isotropic subbundles of rank r has relative dimension r(2m−r)−r(r−1)/2 in both cases, and the scheme of complete isotropic flags has relative dimension m².
+- Forgetting the last step of a flag is the bundle of isotropic subbundles of F_(s−1)^⊥/F_(s−1).
+- Over ℤ let G be Sp_(2m) or SO_(2m+1) for the split form. The stabilizer of a standard isotropic flag is the parabolic P_G(λ)=G∩P_GL(λ) of a cocharacter λ of G, and G/P_G(λ) is the scheme of isotropic flags of the same ranks. In odd rank the full isometry group is μ₂×SO_(2m+1), and μ₂ acts trivially on flags.
+
+*Route.* For the splitting choose a local basis f_i of F and sections f′_j with b(f_i,f′_j)=δ_ij, which exist because E→F* is surjective. In the orthogonal case this uses that q is ordinary: on a fibre of residue characteristic 2, q is nonzero on the nonzero vectors of the kernel of b and zero on F, so the two meet in 0. For q, replace f′_j by f′_j−Σ_(i≤j)c_ij f_i with c_jj=q(f′_j) and c_ij=b(f′_i,f′_j) for i<j. Then the f′_j span an isotropic subbundle. For ω use the same formula with c_jj=0 and c_ij determined by ω(f′_i,f′_j) for i<j. With the splitting, the isometry group acts transitively on isotropic flags of given ranks, étale-locally on S. In odd rank this needs two complements F^⊥/F to be isometric. They are so étale-locally, because both have the half-discriminant of E up to the same hyperbolic factor. The bundle of isotropic lines is the bundle of all lines in E, or the smooth quadric q=0 in it, so induction on F^⊥/F gives smoothness and the dimension for complete flags. The other flag schemes are images of these under smooth surjective maps. The stabilizers are Conrad, *Reductive group schemes*, Theorem 4.1.7 and Proposition 4.1.10. The relative setting in characteristic zero is Weyman, *Cohomology of Vector Bundles and Syzygies*, §4.3.
+
+**Checks.**
+
+- For m=1 the isotropic lines are all lines of E in the symplectic case, and the conic q=0 in the orthogonal case; the dimension is 1 in both.
+- Over 𝔽₂ with q=x₀²+x₁x₂ there are three isotropic lines, while all seven lines are isotropic for the alternating form b. The condition must use q and not b.
+- For m=2 the maximal isotropic subbundles have relative dimension 3 and the complete isotropic flags 4, in both cases.
+- An isotropic subbundle of rank m+1 exists only over the empty scheme.
+
+Even orthogonal rank is not treated here. There the maximal isotropic subbundles form two families, and étale-locally an isotropic subbundle of rank m−1 lies in exactly one member of each.
+
+*Needs:* S1.0–S1.1 and S1.5; Tau Ceti `Module.Grassmannian.schemeIsotropicLocus`, `Module.Grassmannian.schemeIsotropicLocusHomEquiv` and `Module.Grassmannian.lagrangianChartIso`, for one alternating step over an affine base; ReductiveGroups Layer 9; LefschetzPencilsAndVanishingCycles §2.1; SchemeAndStackFoundations Layer 1 descent and closed subschemes.
+
 ### Examples
 
 For Gr(2,4), pivots (1,2), (1,3) and (3,4) have dimensions 0, 1 and 4. The empty and full subspaces each give one point. For a symplectic four-space the Lagrangian rank is 2 and its isotropic Grassmannian has dimension 2(4−2)−2(2−1)/2=3.
@@ -1696,7 +1719,10 @@ by the values of the base change of ω on a point N of the Grassmannian over A;
 change and `Module.Grassmannian.isotropicLocus_le_ker_iff` that the base change
 of N along A→B is isotropic exactly when B kills that ideal. No hypothesis on
 ω or on 2 is made there; the file does not glue these ideals into a closed
-subscheme. Over a field,
+subscheme. `TauCeti/AlgebraicGeometry/Grassmannian/Isotropic/Basic.lean` does:
+`Module.Grassmannian.schemeIsotropicLocus` is the closed subscheme of the
+Grassmannian scheme over Spec R, and
+`Module.Grassmannian.schemeIsotropicLocusHomEquiv` describes its points. Over a field,
 `LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J_inl_eq`
 (`TauCeti/LinearAlgebra/BilinearForm/LagrangianBasis.lean`) extends any basis
 e of a Lagrangian U=U^⊥ of a nondegenerate alternating form on a
@@ -2035,6 +2061,12 @@ classes K₀, G₀ and the K-theoretic pushforward) supply generic coherent
 cohomology, ample Serre vanishing, relative derived pushforward and base change
 and coherent/perfect K-theory at their stated scope. These generic
 constructions are not redefined here.
+
+### From TauCetiRoadmap.LefschetzPencilsAndVanishingCycles
+
+[LefschetzPencilsAndVanishingCycles §2.1](../LefschetzPencilsAndVanishingCycles/README.md) owns ordinary
+quadratic forms on a finite locally free module over any base, their stability under base change and the
+fibrewise criterion, including odd rank in characteristic 2. S1.6 uses them for odd orthogonal bundles.
 
 ### From TauCetiRoadmap.StableReduction
 
