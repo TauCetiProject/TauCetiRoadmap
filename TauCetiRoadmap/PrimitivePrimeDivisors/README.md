@@ -554,6 +554,33 @@ even, `p ∣ q^k + 1 ↔ n/2 ∣ k ∧ ¬ n ∣ k`. Consume `orderOf_dvd_iff_pow
 - `p = 3`, `q = 3`: `orderOf (0 : ZMod 3) = 0`, `3 ∣ 3^k − 1` only for `k = 0`, and `0 ∣ k` only
   for `k = 0`.
 
+### 3.5 Prime divisors of geometric sums
+
+For natural `q ≥ 2` and `a ≥ 1`, exclude `a = 1` with `q + 1` a power of two and the pair
+`(q, a) = (2, 5)`. Prove that there is a prime `r` such that `q` has order `a + 1` in `ZMod r`
+and `r` divides the geometric sum `1 + q + ⋯ + q^a`. The order gives `a + 1 ∣ r − 1` and
+in particular `r ≥ a + 2`. We propose the name `exists_prime_orderOf_eq_and_dvd_geom_sum`.
+
+Apply the base-one order statement of §3.2 at exponent `a + 1` (Roitman 1997, Theorem 3, p. 1914). Since this order is at least two,
+`q − 1` is nonzero in `ZMod r`. The identity `(1 + q + ⋯ + q^a) * (q − 1) = q^(a + 1) − 1`
+then gives divisibility by reducing modulo `r`. The order divides the size `r − 1` of the
+multiplicative group of the field.
+
+For prime `q` and `a ≥ 2`, deduce that `σ(q^a)` has an odd prime divisor `r ≥ a + 2`.
+Mathlib's prime-power formula identifies the divisor sum with the geometric sum. In the exceptional
+case `(q, a) = (2, 5)`, use `r = 7` directly. The proposed name for this corollary is
+`exists_odd_prime_dvd_sigma_prime_pow_ge`.
+
+**Checks.**
+- For `(q, a) = (4, 2)`, the sum is `21` and `4` has order `3` modulo `7`, so the base need not be prime.
+- For `(q, a) = (2, 1)`, the sum is `3` and `2` has order `2` modulo `3`.
+- For `(q, a) = (3, 1)`, the sum is `4`, and its only prime divisor `2` gives order `1`.
+- For `(q, a) = (2, 5)`, the sum is `63`. The divisor `7` meets `a + 2 = 7`, although `2` has
+  order `3` modulo `7`.
+
+*Needs:* §3.2 and Mathlib `pow_orderOf_eq_one`, `geom_sum_mul`, `ZMod.natCast_eq_zero_iff`,
+`ZMod.orderOf_dvd_card_sub_one`, and `ArithmeticFunction.sigma_one_apply_prime_pow`.
+
 ### Examples
 
 The primes `3, 7, 5, 31, 127` are primes of order `2, 3, 4, 5, 7` for `2`; `13` has `3` of order
@@ -647,6 +674,9 @@ a proof-specific interface for one base.
   `ZMod.natCast_eq_zero_iff` (`(a : ZMod b) = 0 ↔ b ∣ a`), `ZMod.intCast_zmod_eq_zero_iff_dvd`,
   `ZMod.natCast_eq_natCast_iff`, `ZMod.unitOfCoprime`, `ZMod.inv`, `ZMod.mul_inv_of_unit`,
   `ZMod.inv_coe_unit`, and the field instance on `ZMod p` for `[Fact p.Prime]`.
+- *Geometric sums and divisor sums* (`Algebra/Ring/GeomSum.lean`,
+  `NumberTheory/ArithmeticFunction/Misc.lean`): `geom_sum_mul` and
+  `ArithmeticFunction.sigma_one_apply_prime_pow`.
 - *Arithmetic* : `Nat.Coprime`, `Nat.divisors`, `Nat.totient`, `Nat.primeFactors`, `padicValNat`,
   `padicValInt`, `Int.natAbs`, `Nat.cast_sub`, `Int.ModEq`, `Nat.ModEq`.
 
