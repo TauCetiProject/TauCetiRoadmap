@@ -246,3 +246,58 @@ theorem exists_metricSpace_posDef (n : ℕ) :
           IsCATZeroSpace {A : Mat n // A.PosDef} := sorry
 
 end TauCetiRoadmap.CATZeroSpaces
+
+/-- 5.3 Rigidity across two half-spaces: let `X` be a pseudometric space with the CN inequality at
+every fraction, `E` a real inner product space, `k : E → ℝ` continuous and `f : E → X` preserving
+distances on `{k ≥ 0}`, on `{k ≤ 0}` and at one pair `a, b` with `k a > 0 > k b`. Then `f`
+preserves the distance of every pair `x, y` with `k x ≥ 0 ≥ k y`. -/
+theorem TauCetiRoadmap.CATZeroSpaces.dist_eq_norm_of_halfSpaces {X E : Type*}
+    [PseudoMetricSpace X] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (hX : ∀ a b m z : X, ∀ t ∈ Icc (0 : ℝ) 1, dist a m = t * dist a b →
+      dist m b = (1 - t) * dist a b →
+        dist m z ^ 2 ≤ (1 - t) * dist a z ^ 2 + t * dist b z ^ 2 - t * (1 - t) * dist a b ^ 2)
+    {k : E → ℝ} (hk : Continuous k) {f : E → X}
+    (hpos : ∀ ⦃x y : E⦄, 0 ≤ k x → 0 ≤ k y → dist (f x) (f y) = ‖x - y‖)
+    (hneg : ∀ ⦃x y : E⦄, k x ≤ 0 → k y ≤ 0 → dist (f x) (f y) = ‖x - y‖)
+    {a b : E} (ha : 0 < k a) (hb : k b < 0) (hab : dist (f a) (f b) = ‖a - b‖)
+    {x y : E} (hx : 0 ≤ k x) (hy : k y ≤ 0) : dist (f x) (f y) = ‖x - y‖ := sorry
+
+/-- 6.4 The wedge of copies of `[0, ∞)` indexed by `ρ`, glued at `0`, realised as the union of
+the coordinate half-axes `{r · e_δ : r ≥ 0}` of `ℓ¹(ρ)`: the distance of `r · e_δ` and
+`r′ · e_δ′` is `|r − r′|` for `δ = δ′` and `r + r′` otherwise. -/
+def TauCetiRoadmap.CATZeroSpaces.wedgeOfRays (ρ : Type*) [DecidableEq ρ] :
+    Set (lp (fun _ : ρ => ℝ) 1) :=
+  {v | ∃ (δ : ρ) (r : ℝ), 0 ≤ r ∧ ⇑v = Pi.single δ r}
+
+/-- 6.4 Wedges of rays: for a nonempty `ρ`, the wedge is complete, geodesic and satisfies the
+four-point condition, so it is a complete real tree, and it is CAT(0); if `ρ` has at least two
+elements, any two points lie on a geodesic line through the vertex. -/
+theorem TauCetiRoadmap.CATZeroSpaces.wedgeOfRays_properties {ρ : Type*} [DecidableEq ρ]
+    [Nonempty ρ] :
+    CompleteSpace (wedgeOfRays ρ) ∧ IsGeodesicSpace (wedgeOfRays ρ) ∧
+      (∀ x y z w : wedgeOfRays ρ,
+        dist x y + dist z w ≤ max (dist x z + dist y w) (dist x w + dist y z)) ∧
+      IsCATZeroSpace (wedgeOfRays ρ) ∧
+      (Nontrivial ρ → ∀ x y : wedgeOfRays ρ, ∃ c : ℝ → wedgeOfRays ρ, Isometry c ∧
+        ((c 0 : wedgeOfRays ρ) : lp (fun _ : ρ => ℝ) 1) = 0 ∧ x ∈ range c ∧ y ∈ range c) :=
+  sorry
+
+/-- 6.5 Finite-support `ℓ²` products: for pointed pseudometric spaces `(X i, 0)`, the finitely
+supported families `Π₀ i, X i` carry a pseudometric with `d(x, y)² = Σ_i d(x i, y i)²`; it is a
+metric when every `X i` is a metric space, CAT(0) when every `X i` is, and has Euclidean charts
+through `0` when every `X i` has them. For copies of one space `Y` it is Mathlib's `ℓ²` metric on
+`WithLp ((2 : ℝ≥0) : ℝ≥0∞) (I →₀ Y)`, given an instance `Fact (1 ≤ (2 : ℝ≥0))`, which the pinned
+Mathlib does not declare. -/
+theorem TauCetiRoadmap.CATZeroSpaces.exists_pseudoMetricSpace_withLp_dfinsupp {I : Type*}
+    (X : I → Type*) [∀ i, PseudoMetricSpace (X i)] [∀ i, Zero (X i)] :
+    ∃ m : PseudoMetricSpace (WithLp 2 (Π₀ i, X i)),
+      (∀ x y : WithLp 2 (Π₀ i, X i), dist x y = √(∑ᶠ i, dist (x.ofLp i) (y.ofLp i) ^ 2)) ∧
+      ((∀ i, ∀ p q : X i, dist p q = 0 → p = q) →
+        ∀ x y : WithLp 2 (Π₀ i, X i), dist x y = 0 → x = y) ∧
+      ((∀ i, IsCATZeroSpace (X i)) → IsCATZeroSpace (WithLp 2 (Π₀ i, X i))) ∧
+      ((∀ i, ∀ p q : X i, ∃ (F : Type) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℝ F)
+          (g : F → X i), Isometry g ∧ g 0 = 0 ∧ p ∈ range g ∧ q ∈ range g) →
+        ∀ x y : WithLp 2 (Π₀ i, X i), ∃ (F : Type) (_ : NormedAddCommGroup F)
+          (_ : InnerProductSpace ℝ F) (g : F → WithLp 2 (Π₀ i, X i)),
+            Isometry g ∧ g 0 = WithLp.toLp 2 0 ∧ x ∈ range g ∧ y ∈ range g) :=
+  sorry
