@@ -243,8 +243,29 @@ objects and `Hom((X, Y), (X', Y')) = (X ⟶ X') ⊗[k] (Y ⟶ Y')`. It is abelia
 with `SimpleClasses (C ⊠ D) ≃ SimpleClasses C × SimpleClasses D`. Universal property: `k`-linear
 functors out of `C ⊠ D` correspond to functors out of `C × D` that are `k`-linear in each variable,
 into additive `k`-linear idempotent-complete categories. For monoidal `k`-linear `C` and `D`,
-`(X ⊠ Y) ⊗ (X' ⊠ Y') = (X ⊗ X') ⊠ (Y ⊗ Y')`; for fusion `C` and `D`, `C ⊠ D` is fusion. *Needs:*
-Layer 3; Mathlib `Mat_`.
+`(X ⊠ Y) ⊗ (X' ⊠ Y') = (X ⊗ X') ⊠ (Y ⊗ Y')`; for fusion `C` and `D`, `C ⊠ D` is fusion.
+For braided factors, construct the braiding on every pair in `C ⊗ₖ D`
+from the tensor product of the factors' braiding morphisms. Prove naturality on pure tensors
+and extend it linearly and entrywise to the split semisimple model `Mat_ (C ⊗ₖ D)`;
+prove both hexagons there. Extend pivotal structures and twists componentwise;
+ribbon factors give a ribbon Deligne product.
+Give identities computing the braiding, twist, evaluation and coevaluation on `X ⊠ Y`
+from those on `X` and `Y`, with the tensor and double-dual comparison isomorphisms explicit.
+These coherence identities follow by the componentwise formulas and their entrywise extension.
+*Needs:* Layer 3; Mathlib `Mat_`, `BraidedCategory`; Tau Ceti `TauCeti.PivotalCategory`,
+`TauCeti.BalancedCategory`, `TauCeti.RibbonCategory`.
+
+For fusion `C`, `D`, simple `X`, `Y` and isomorphisms `a : X ≅ Xᘁᘁ`, `b : Y ≅ Yᘁᘁ`,
+prove that the squared norm of the induced `a ⊠ b` is the product of their squared norms,
+under `End(𝟙 ⊠ 𝟙) ≅ End(𝟙) ⊗[k] End(𝟙) ≅ k`. In particular,
+`normGlobalDim (C ⊠ D) = normGlobalDim C · normGlobalDim D`.
+Derive these identities by factoring both double-dual trace composites of 6.1
+([ENO] §2, the squared-norm definition) and summing over the simple pairs; they are
+componentwise computations, not a separately cited product theorem.
+*Needs:* Layer 3; 6.1, 6.2; Mathlib `Mat_`.
+
+**Check.** Fibonacci ⊠ Yang–Lee has squared norms `1, φ², φ⁻², 1` and global
+dimension `5 = (1 + φ²)(1 + φ⁻²)`, where `φ² = φ + 1`, `φ > 0`.
 
 ### 6.5 The canonical algebra and Hopf bimodules
 
@@ -774,12 +795,18 @@ contracts supply the character and global dimension used in 11.6.
 
 ## Downstream consumers
 
+- [CubicBraidAlgebrasAndPathRigidity](../CubicBraidAlgebrasAndPathRigidity/README.md) §5.2:
+  6.1, 6.2 and 6.4 provide squared norms and the componentwise ribbon product.
+
 - Presentations of monoidal categories by F- and R-matrices: Layers 2, 3 (`IsSplitSimpleFamily`)
   and 8.
 - Ocneanu rigidity: 6.1, 6.2, 6.9, 11.1, 11.2.
 - [RepresentationTheory/CharacterTheory](../RepresentationTheory/CharacterTheory/README.md): Layer 7.
 
 ## Scope and ownership
+
+- Section 6.4 owns the braiding on the split semisimple model. Consumers
+  construct their centralizing-image functors and transport this structure.
 
 - **Generality.** The definitions (double dual, pivotal structure, traces, dimensions, spherical,
   balanced, ribbon) are for a general rigid monoidal category, with no finiteness or
