@@ -318,13 +318,18 @@ PREIMAGES of the exponent map here, not distinct semigroup elements: G2's
 graded semigroup Hilbert/Ehrhart count does not replace this fibre count.
 
 Construct all invertible column bases B (`ColumnBasis`) and their cones
-cone(A_B). Use §1.3 to build their common polyhedral refinement on C_A. An
-explicit finite model is the arrangement of all coordinates of A_B⁻¹b
-(`basisCoordinates`): intersect C_A with all closed sign halfspaces
-(`chamberCell`), retain the full-dimensional cells (`Chamber`) and their faces,
-and prove this refines every basis cone and, for full row rank, covers C_A,
-each chamber a native convex polyhedron. Empty cells are discarded; duplicate presentations are
-compared extensionally. For each closed full-dimensional chamber D construct
+cone(A_B) (`basisCone`). Use §1.3 to build their common polyhedral refinement on
+C_A, the chamber complex of De Loera–Sturmfels §2. A point of C_A is generic when
+none of its coordinates A_B⁻¹b (`basisCoordinates`) vanishes; the chamber through
+a generic point is the intersection of the basis cones containing it
+(`chamberCell`), and the chambers (`Chamber`) are these cells, two generic points
+in the same basis cones giving the same chamber. Prove that each chamber is a
+native convex polyhedron with nonempty interior, that it is contained in or has
+interior disjoint from every basis cone and, for full row rank, that the chambers
+cover C_A. The arrangement of all the hyperplanes (A_B⁻¹b)ᵢ = 0 supplies the generic
+points and refines this complex, but can be strictly finer: for the columns e₁,
+e₂, e₃, (1,1,1) it has six full-dimensional cells in C_A and the chamber complex
+three, so its cells are not the chambers. For each closed full-dimensional chamber D construct
 an actual p_D ∈ ℚ[b₁,…,b_r] of total degree at most m−r, and prove
 |F_A(b)| = p_D(b) for EVERY b ∈ D ∩ ℤ^r, including support faces and internal
 walls (`exists_chamberPolynomial`; De Loera–Sturmfels, Theorem 1.1;
