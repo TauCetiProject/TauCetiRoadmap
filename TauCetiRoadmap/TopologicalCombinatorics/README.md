@@ -5,7 +5,8 @@ spheres and simplices: a labelling of a subdivided object that respects its boun
 a cell whose labels are all different, or two neighbouring vertices whose labels cancel. This
 roadmap builds the combinatorial lemmas of this kind, Sperner's lemma and Tucker's lemma, and
 derives from them, without homology, Kneser's conjecture on the chromatic number of Kneser graphs,
-the Borsuk–Ulam theorem and the ham sandwich theorem. All statements are about finite sets of
+the Borsuk–Ulam theorem and the ham sandwich theorem. A last layer proves the Hex theorem in
+every dimension from Brouwer's fixed-point theorem. All statements are about finite sets of
 integer points, finite set systems, finite-dimensional real normed spaces and finite measures.
 
 The headline theorems are these.
@@ -32,19 +33,26 @@ The headline theorems are these.
   finite-dimensional real normed space of smaller dimension takes equal values at two antipodal
   points. Consequently `d` finite measures on a `d`-dimensional real inner product space (`d ≥ 1`),
   each giving measure zero to every hyperplane, are bisected by a single hyperplane.
+- *The Hex theorem.* Colour with `d` colours the integer points `x` of a box in `ℤᵈ`,
+  `0 ≤ x j ≤ n j` for every `j`, two points being adjacent when their difference, in one order
+  or the other, has all coordinates `0` or `1`. Then for some `i` a chain of adjacent points of
+  colour `i` joins the two faces `x i = 0` and `x i = n i`. For `d = 2` this says that a filled
+  Hex board, with sides of any lengths, has a winner.
 
 The roadmap builds on Mathlib's simple graphs and their colourings, on its finite-dimensional
 normed spaces with spheres and their antipodal map, and on its measures. Tau Ceti's Brouwer
 fixed-point theorem, which the roadmap KakutaniFixedPointAndContinuousGames consumes, is not
-restated and not rederived. The Petersen graph of HamiltonianCycles and the Kneser graph used as
-an example in SpectralGraphBounds are Kneser graphs in the sense defined here.
+restated and not rederived; Layer 6 derives the Hex theorem from it. The Petersen graph of
+HamiltonianCycles and the Kneser graph used as an example in SpectralGraphBounds are Kneser
+graphs in the sense defined here.
 
 Layer 1 below proves Sperner's lemma on the staircase subdivision and its form with owners.
 Layer 2 proves Tucker's lemma for a flag of hemispheres and derives from it the two forms above.
 Layer 3 defines Kneser graphs and proves Dol'nikov's theorem and Kneser's conjecture from the
 octahedral form of Tucker's lemma. Layer 4 proves the Borsuk–Ulam theorem from the lattice form
-of Tucker's lemma by compactness, and Layer 5 proves the ham sandwich theorem from it. Layers 1
-and 2 depend on no other layer.
+of Tucker's lemma by compactness, and Layer 5 proves the ham sandwich theorem from it. Layer 6
+proves the Hex theorem from Tau Ceti's Brouwer fixed-point theorem. Layers 1, 2 and 6 depend on
+no other layer.
 
 ## Conventions
 
@@ -98,6 +106,10 @@ and 2 depend on no other layer.
   When the hyperplane has measure zero this is the same as equality for the closed half-spaces,
   and each side then has half the total mass. Measures are Mathlib's `Measure E` on a measurable
   space in which open sets are measurable (`OpensMeasurableSpace E`).
+- **The Hex board.** For `d : ℕ` and `n : Fin d → ℕ`, `hexBoard n` is the set of integer points
+  `x : Fin d → ℤ` with `0 ≤ x j ≤ n j` for every `j`, a box with `n j + 1` points along the
+  `j`-th axis; for `d = 0` it is one point. Its colours are the elements of `Fin d`, and its
+  adjacency `HexAdj` is defined in 6.1.
 
 ## Layer 1: Sperner's lemma on the staircase subdivision
 
@@ -695,6 +707,117 @@ the centres; three point clouds smoothed into small balls in space are bisected 
 4.1; Mathlib `Measure`, `IsFiniteMeasure`, `OpensMeasurableSpace`, `inner`,
 `MeasureTheory.tendsto_lintegral_filter_of_dominated_convergence`. No other layer.
 
+## Layer 6: the Hex theorem
+
+### 6.1 The Hex board
+
+Define `hexBoard n` as in the Conventions and `HexAdj u w`, which holds when `w − u` or
+`u − w` has all its coordinates in `{0, 1}`. A colouring of the board is any function
+`c : (Fin d → ℤ) → Fin d`; only its values on the board matter. A chain of colour `i` is a
+finite sequence of points of the board, all of colour `i`, in which consecutive points are
+adjacent. Basic facts, proved here:
+
+- `HexAdj` is reflexive and symmetric, and adjacent points differ by at most one in every
+  coordinate.
+- Two distinct points are adjacent exactly when they are two vertices of one simplex
+  `z, z + e_(σ 0), z + e_(σ 0) + e_(σ 1), …` of the Freudenthal triangulation of `ℝᵈ`, the
+  triangulation that carries the staircase cells of 1.1 in the coordinates `z`; here it is
+  restricted to a box instead of the order simplex. The route of 6.2 does not use this.
+- A point `x` of the board with `0 < x j < n j` for every `j` has `2 (2ᵈ − 1)` neighbours other
+  than itself. For `d = 2` they are the six points at `(±1, 0)`, `(0, ±1)`, `±(1, 1)` from it,
+  the neighbours of a cell of a hexagonal Hex board.
+
+**Checks.**
+- For `d = 2` and sides `(2, 2)`, the point `(1, 1)` is adjacent to `(0, 1)`, `(2, 1)`,
+  `(1, 0)`, `(1, 2)`, `(0, 0)` and `(2, 2)`, and not to `(0, 2)` or `(2, 0)`. For `d = 3` and
+  sides `(2, 2, 2)`, the point `(1, 1, 1)` has `14` neighbours other than itself.
+
+*Needs:* Mathlib `Fintype.piFinset`, `Finset.Icc`. (Proved here.)
+
+### 6.2 The Hex theorem
+
+Prove `hex_theorem`: for every `d : ℕ`, every `n : Fin d → ℕ` and every colouring `c`, there
+are a colour `i` and a chain of colour `i` from a point `x` of `hexBoard n` with `x i = 0` to a
+point `y` with `y i = n i`. (Björner–Matoušek–Ziegler, Theorem 1.3, p. 6, for the cube
+surrounded by an extra layer of points with prescribed colours, Definition 1.2, p. 5, and
+Theorem 1.1, p. 4, for `d = 2` on boards with sides of any lengths; they name Gale's paper as
+the source of their treatment. The statement here, on boxes with sides of any lengths, is
+proved here from Brouwer's theorem.) For `d = 0` the board is one point and there is no
+colour, so no colouring exists and the statement holds vacuously. If `n i = 0` for some `i`,
+every point of the board has `i`-th coordinate `0`, and a point of colour `i`, if there is
+one, is a chain by itself. A colour that is not used has no chain, so the colour found is one
+that is used.
+
+Björner–Matoušek–Ziegler derive the theorem on the cube `{0, …, n}ᵈ` from Brouwer's theorem
+(p. 9), with the signs of step 1 and the one-sign observation of step 5, extending `g` linearly
+over the triangulation of the cube by the cliques of the board. The route below replaces that
+extension by an average along the diagonal direction, which needs no facts about
+triangulations.
+
+Route (proved here). Let `d ≥ 1` and suppose that no colour has such a chain. Write `K` for the
+real box of the `x : Fin d → ℝ` with `0 ≤ x j ≤ n j` for every `j`, and `eᵢ` for the unit
+vectors.
+
+1. *Signs.* For a point `v` of the board of colour `i`, let `s v = 1` if some chain of colour
+   `i` runs from a point with `i`-th coordinate `0` to `v`, and `s v = −1` otherwise. Adjacent
+   points of one colour have the same sign, since a chain to one of them extends to the other.
+   If `s v = 1` then `v i < n i`, or that chain would join the two faces; if `s v = −1` then
+   `v i > 0`, or the chain of the one point `v` would give `s v = 1`. So the point
+   `g v = v + s v · e_(c v)` lies in `K`.
+2. *The diagonal average.* For `x` in `K` and `0 ≤ t < 1` let `u x t` be the integer point
+   with coordinates `⌈x j − t⌉`. As `−1 < x j − t ≤ n j`, it lies on the board. For
+   `0 ≤ t ≤ t' < 1` and real `a`, `⌈a − t'⌉ ≤ ⌈a − t⌉ ≤ ⌈a − t'⌉ + 1`, so every coordinate of
+   `u x t − u x t'` is `0` or `1`: any two of the points `u x t` are adjacent. With
+   `r = a − ⌊a⌋`, `⌈a − t⌉` equals `⌊a⌋ + 1` for `t < r` and `⌊a⌋` for `r ≤ t < 1`, so its
+   integral over `[0, 1)` is `a`; hence the integral of `u x t` over `t` in `[0, 1)` is `x`.
+3. *The map.* Let `F x` be the integral of `g (u x t)` over `t` in `[0, 1)`, coordinatewise.
+   The integrand is measurable, each coordinate of `u x t` being antitone in `t`, and takes
+   finitely many values, all in `K`, so `F` maps `K` into `K`. For reals `a ≤ a'`, the `t` in
+   `[0, 1)` with `⌈a − t⌉ ≠ ⌈a' − t⌉` are those for which `[a − t, a' − t)` contains an integer;
+   they form a set of measure at most `a' − a`. As the `i`-th coordinates of points of `K`
+   differ by at most `n i`, the `i`-th coordinate of `F x − F x'` is at most
+   `n i · ∑ j, |x j − x' j|` in absolute value for `x`, `x'` in `K`. So `F` is Lipschitz on
+   `K`, hence continuous on `K`.
+4. *A fixed point.* `K` is compact, convex and nonempty in a finite-dimensional space. Extend
+   `F` to all of `Fin d → ℝ` by the same formula, with `g v = v` off the board; Tau Ceti's
+   Brouwer theorem gives `x` in `K` with `F x = x`.
+5. *No fixed point.* By step 2, `F x − x` is the integral of `s (u x t) · e_(c (u x t))` over
+   `t` in `[0, 1)`. Any two of the points `u x t` are adjacent, so by step 1 those of colour
+   `i` all carry one sign `σᵢ`, and the `i`-th coordinate of the integral is `σᵢ` times the
+   measure of the set of `t` in `[0, 1)` with `c (u x t) = i`. These `d` sets cover `[0, 1)`, so
+   one of them has positive measure and `F x ≠ x`, a contradiction.
+
+For `x` in a unit cube with integer vertices, the points `u x t` run through the vertices of the
+Freudenthal simplex containing `x`, with weights its barycentric coordinates, so `F` is the
+piecewise-linear interpolation of `g` (a remark; the route does not use it).
+
+**Checks.**
+- For `d = 1` there is one colour and the chain is `0, 1, …, n 0`.
+- For `d = 2` call colour `0` white and colour `1` black: in every colouring of the board, a
+  white chain joins the sides `x 0 = 0` and `x 0 = n 0`, or a black chain joins the sides
+  `x 1 = 0` and `x 1 = n 1`. Exhaustively, every colouring has such a chain for `d = 2` and all
+  sides `n 0, n 1 ≤ 3` (65536 colourings for sides `(3, 3)`), for sides `(2, 4)` (32768
+  colourings), and for `d = 3` with sides `(1, 1, 1)` (6561 colourings) and `(1, 1, 2)` (531441
+  colourings).
+- The diagonal steps are needed. For `d = 2` and sides `(1, 1)`, colour `(0, 0)` and `(1, 1)`
+  white and `(0, 1)`, `(1, 0)` black: the white chain `(0, 0), (1, 1)` joins the sides
+  `x 0 = 0` and `x 0 = 1`. If only points differing by one in a single coordinate were
+  adjacent, the two white points would not be adjacent, nor would the two black points
+  `(1, 0)` and `(0, 1)`, and neither colour would have a chain; with that adjacency `2` of the
+  `16` colourings for sides `(1, 1)` and `118` of the `512` for sides `(2, 2)` have none.
+
+*Needs:* 6.1; Tau Ceti `TauCeti.brouwerFixedPoint_compactConvex_continuousOn`; Mathlib
+`Int.ceil`, `Int.measurable_ceil`, `intervalIntegral`, `LipschitzOnWith.continuousOn`,
+`isCompact_univ_pi`, `isCompact_Icc`, `convex_pi`, `convex_Icc`, `Convex.set_average_mem`.
+(Proved here.)
+
+### Dependencies
+
+6.1 uses Mathlib `Fintype.piFinset`, `Finset.Icc`. 6.2 uses 6.1 and Tau Ceti's
+`TauCeti.brouwerFixedPoint_compactConvex_continuousOn`; Mathlib `Int.ceil`,
+`Int.measurable_ceil`, `intervalIntegral`, `LipschitzOnWith.continuousOn`, `isCompact_univ_pi`,
+`isCompact_Icc`, `convex_pi`, `convex_Icc`, `Convex.set_average_mem`. No other layer.
+
 ## Downstream consumers
 
 - Fair division: existence of envy-free divisions of a cake among hungry agents with closed
@@ -710,7 +833,8 @@ the centres; three point clouds smoothed into small balls in space are bisected 
 This roadmap owns: the staircase subdivision of the simplex, Sperner labellings and Sperner's
 lemma in the forms of 1.2 and 1.3; Tucker's lemma for a flag of hemispheres and its octahedral
 and lattice forms; Kneser graphs of set families and of `k`-subsets, Dol'nikov's theorem and
-Kneser's conjecture; the Borsuk–Ulam theorem; the ham sandwich theorem.
+Kneser's conjecture; the Borsuk–Ulam theorem; the ham sandwich theorem; the `d`-dimensional Hex
+board and the Hex theorem.
 
 Already in the libraries and therefore not targets:
 
@@ -718,7 +842,7 @@ Already in the libraries and therefore not targets:
 - Mathlib's `IsAntichain.sperner`, Sperner's theorem on antichains of subsets, is a different
   result with the same name; nothing here concerns antichains.
 - Tau Ceti's Brouwer fixed-point theorem (`TauCeti.brouwerFixedPoint_compactConvex_continuousOn`).
-  It is not restated, and Sperner's lemma is not used here to rederive it.
+  It is not restated, and Sperner's lemma is not used here to rederive it. Layer 6 consumes it.
 - Tau Ceti's Tucker theorem of the alternative for linear inequalities
   (`TauCeti.exists_nonneg_sum_smul_eq_zero_and_forall_coeff_add_dual_pos`) is a theorem of linear
   algebra by a different Tucker statement, unrelated to the combinatorial lemma of Layer 2.
@@ -744,9 +868,34 @@ continuous splitting that this roadmap does not specify; Schrijver's theorem and
 `Zₚ`-Tucker lemma; Fan's combinatorial lemma as a statement (its parity argument, for labels
 `±1, …, ±n` on a flag, is part of the route of 2.1); Kneser hypergraphs; the
 Lusternik–Schnirelmann–Borsuk covering theorem; the equivalence of Borsuk–Ulam with its other
-classical forms; Sperner's lemma for arbitrary triangulations and polytopal subdivisions; every
-algorithm or path-following
+classical forms; that two-dimensional Hex has only one winner, and winning strategies for Hex
+(Björner–Matoušek–Ziegler, §1.3, and Exercise 13, p. 12); the derivation of Brouwer's theorem
+from the Hex theorem, which would reprove a theorem Tau Ceti has; Sperner's lemma for
+arbitrary triangulations and polytopal subdivisions; every algorithm or path-following
 procedure as a target.
+
+Prior formalization. The two-dimensional Hex theorem, on the board `{0, …, a} × {0, …, b}` with
+the same six neighbours and two colours, is proved without `sorry` as
+`AhlbergHoffman.Strict.Improvement.hexBoard` in the repository nitromannitol/FPP-Geodesics
+(file `AhlbergHoffman/Strict/Improvement/Obligations/HexBoard.lean`, Apache-2.0 licence), by
+following the interface between the two colours. It is not a dependency of Tau Ceti, and the
+theorem of 6.2, in every dimension, is stated here. PaperLib (google-deepmind/formal-papers,
+Apache-2.0 licence), in `PaperLib/Combinatorics/PositionalGame/Achievement.lean`, proves
+strategy stealing for positional games on a finite board in which both players have one and
+the same winning family, closed under taking supersets
+(`Combinatorics.MoverWins.of_opponentWins_empty`, `Combinatorics.not_opponentWins_empty`). The
+two players of Hex have different winning families, and nothing about strategies is stated
+here. Two results near 6.2 are also proved outside Tau Ceti, and neither gives it directly:
+PaperLib's `exists_zero_poincare_miranda_unitCube` (in
+`PaperLib/Topology/FixedPoint/AcuteAngleZero.lean`) gives a zero in `[−1, 1]ᵈ` of a map
+continuous on that cube whose `i`-th coordinate is at most `0` on the face `y i = −1` and at
+least `0` on the face `y i = 1`, so it still needs a continuous map built from the colouring as
+in steps 2–3; and the cubical Sperner lemma `weaker_cubical_sperner` of the repository
+harfe/fixed-point-theorems-lean4 (file `FixedPointTheorems/cubical_sperner.lean`, copied into
+several other repositories) gives a simplex with all labels `0, …, n` for a labelling of the
+grid `{0, …, p}ⁿ` that avoids label `k` where the `k`-th coordinate is `0` and has label at
+most `k` where it is `p`, which needs equal sides and a labelling with these face conditions
+that a Hex colouring does not supply.
 
 ## Exact supplier contracts
 
@@ -786,14 +935,28 @@ procedure as a target.
   filter, measurable functions bounded almost everywhere by a function of finite lower integral
   and converging almost everywhere have converging lower integrals). `Measure`,
   `IsFiniteMeasure`, `OpensMeasurableSpace`, and `inner ℝ` on a real inner product space.
+- `Int.ceil` (the least integer at or above a real number).
+  `Mathlib/MeasureTheory/Function/Floor.lean`: `Int.measurable_ceil` (the ceiling is
+  measurable). `intervalIntegral` (the integral over an interval).
+  `Mathlib/Topology/EMetricSpace/Lipschitz.lean`: `LipschitzOnWith.continuousOn` (a map
+  Lipschitz on a set is continuous on it). `Mathlib/Topology/Compactness/Compact.lean`:
+  `isCompact_univ_pi` (a product of compact sets is compact).
+  `Mathlib/Topology/Order/Compact.lean`: `isCompact_Icc` (closed intervals of `ℝ` are compact).
+  `Mathlib/Analysis/Convex/Basic.lean`: `convex_pi`, `convex_Icc` (products of convex sets, and
+  closed intervals, are convex). `Mathlib/Analysis/Convex/Integral.lean`:
+  `Convex.set_average_mem` (the average, over a set of positive finite measure, of an integrable
+  function with values almost everywhere in a closed convex set lies in that set).
 
 ### From Tau Ceti
 
-Nothing is consumed. The two Tau Ceti declarations named in the scope section above,
-`TauCeti.brouwerFixedPoint_compactConvex_continuousOn` in
-`TauCeti/AlgebraicTopology/Singular/BrouwerFixedPoint.lean` and
-`TauCeti.exists_nonneg_sum_smul_eq_zero_and_forall_coeff_add_dual_pos` in
-`TauCeti/Geometry/Convex/Cone/Alternative.lean`, mark boundaries only.
+- `TauCeti/AlgebraicTopology/Singular/BrouwerFixedPoint.lean`:
+  `TauCeti.brouwerFixedPoint_compactConvex_continuousOn` (a map `f : E → E` of a real normed
+  space, continuous on a compact convex nonempty set `C` whose span is finite-dimensional and
+  mapping `C` into `C`, has a fixed point in `C`), used in 6.2 with `C` a box in
+  `Fin d → ℝ`.
+- `TauCeti.exists_nonneg_sum_smul_eq_zero_and_forall_coeff_add_dual_pos` in
+  `TauCeti/Geometry/Convex/Cone/Alternative.lean`, named in the scope section above, marks a
+  boundary only.
 
 ## References
 
@@ -815,6 +978,14 @@ Nothing is consumed. The two Tau Ceti declarations named in the scope section ab
 - Edgardo Roldán-Pensado and Pablo Soberón, *A survey of mass partitions*, arXiv:2010.00478v3:
   Theorem 1.2.2 and the remark before it (p. 4), Theorem 1.3.1 and the proof of Theorem 1.2.2
   (p. 5).
+- Anders Björner, Jiří Matoušek and Günter M. Ziegler, *Using Brouwer's fixed point theorem*,
+  arXiv:1409.7890v2, published in *A Journey Through Discrete Mathematics* (Springer, 2017);
+  page numbers are those of the arXiv version: Theorem 1.1 (p. 4), Definition 1.2 (p. 5),
+  Theorem 1.3 (p. 6) and its proof (pp. 6–7), the derivation of the Hex theorem from Brouwer's
+  theorem (p. 9), §1.3 on winning strategies (pp. 10–11), and the notes naming Gale's paper
+  (p. 11).
+- David Gale, *The game of Hex and the Brouwer fixed-point theorem*, Amer. Math. Monthly 86
+  (1979), 818–827, named as Björner, Matoušek and Ziegler name it; no locator into it is given.
 - L. Lovász (1978) is named for Kneser's conjecture as Matoušek and Ziegler attribute it, and
   V. L. Dol'nikov for 3.2 as Ziegler does; no locator into their papers is given. The name of the
   staircase subdivision after H. W. Kuhn is customary; its properties are proved in 1.1.
