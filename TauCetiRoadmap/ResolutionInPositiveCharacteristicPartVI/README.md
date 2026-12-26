@@ -1894,8 +1894,8 @@ It leaves to named owners:
   `UniformSpace.Completion`, `Filter.hyperfilter`, `IsComplete`.
 - *Fields.* `IsAlgClosed`, `AlgebraicClosure`, `algebraicClosure` (the relative algebraic closure of
   a subfield), `Algebra.IsSeparable`, `IsSeparable`, `IsAlgebraic`, `IntermediateField.fixedField`,
-  `Subfield.closure`, `CharP`, `frobenius`, `iterateFrobenius`, `Module.finrank_mul_finrank` (the
-  tower law), `Module.Projective.exists_dual_eq_one` (a linear form with value
+  `Subfield.closure`, `CharP`, `frobenius`, `iterateFrobenius`, `Module.finrank_mul_finrank` and
+  `rank_mul_rank` (the tower law), `Module.Projective.exists_dual_eq_one` (a linear form with value
   `1` at a given nonzero vector of a vector space, used for the scalar retraction of 6.1(d)).
 - *Tensor products and spectra.* `TensorProduct`, `IsIdempotentElem`,
   `PrimeSpectrum.isOpenMap_comap_algebraMap_tensorProduct_of_field` (openness of
