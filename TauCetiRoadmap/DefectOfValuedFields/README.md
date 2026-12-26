@@ -615,10 +615,10 @@ LocalFieldsRamificationPartII §5.7, in which the symbols of `x_1, …, x_m` are
   `[K : Kᵖ] = (Γ : pΓ)·[κ : κᵖ]`, that is, by §2.5, exactly when `K` is inseparably defectless. Then
   every family as in (b) is a valuation p-basis, and a valuation p-basis can be chosen with all
   entries in any subring `A` with fraction field `K`.
-- (d) Let `V = W ∘ V̄` be a composite, with `W` a coarsening whose value group `Γ_W` is free of finite
-  rank on the values of `t_1, …, t_ρ`. If `u_1, …, u_τ` are units of `W` whose residues have
-  valuation-independent p-monomials for `V̄` on `κ_W`, then `(t, u)` has valuation-independent
-  p-monomials for `V`.
+- (d) Let `V = W ∘ V̄` be a composite, with `W` a coarsening for which the `W`-values of
+  `t_1, …, t_ρ` are linearly independent over `𝔽_p` in `Γ_W/pΓ_W`. If `u_1, …, u_τ` are units of
+  `W` whose residues have valuation-independent p-monomials for `V̄` on `κ_W`, then `(t, u)` has
+  valuation-independent p-monomials for `V`.
 
 Route: (a) Split each `C_e` into homogeneous components; `C ↦ Cᵖ` is additive in characteristic `p`,
 and for fixed `e` the components of `C_eᵖ·sym(x)ᵉ` lie in distinct degrees, `Γ` being torsion-free. So a
@@ -669,6 +669,8 @@ Layers 0–1; AxKochenErshov Conventions and §2.3; LocalFieldsRamificationPartI
 `PerfectClosure`, `Algebra.IsTranscendentalSeparable`, `IsIntegrallyClosedIn`;
 AdicCoefficientsAndComparisonsPartII §5.2a, EtaleCohomologyFoundations §F.0.A1,
 K2SymbolsBrauer §10.27 and PadicallyClosedFields §0.3 for comparisons only.
+§2.7 also uses LocalFieldsRamificationPartII §5.7, DerivedDeRhamCohomology §0.23 and Tau Ceti
+`TauCeti.IsPBasis`, with PadicDifferentialEquationsAndRigidCohomology §RD.0.48 for a comparison only.
 
 ## Layer 3: distances and immediate extensions
 
@@ -1664,6 +1666,7 @@ function field with transcendence defect that is not defectless (§8.2).
 Layers 1–3 and 5; LocalFieldsRamificationPartII §§1.3, 2.1, 2.3, 2.5, 5.1, 5.3;
 ClassicalAdicEtaleCohomology §5.3; Mathlib `Algebra.IsTranscendentalSeparable`,
 `Algebra.IsSeparablyGenerated`; Tau Ceti `TauCeti.Henselization.directLimitEquiv`.
+§8.5 also uses LocalFieldsRamificationPartII §5.7 and DerivedDeRhamCohomology §0.27.
 
 ## Layer 9: henselian rationality of immediate function fields
 
