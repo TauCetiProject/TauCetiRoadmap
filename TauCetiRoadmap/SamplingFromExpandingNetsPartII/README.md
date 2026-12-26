@@ -105,7 +105,7 @@ Route (T1).
 
 *Needs:* §1.1; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIV 1.4; HyperfiniteLengthCategoriesPartIV 3.9; HyperfiniteLengthCategoriesPartIV 3.10; HyperfiniteLengthCategoriesPartIV 3.11; HyperfiniteLengthCategoriesPartVI 2.5; HyperfiniteLengthCategoriesPartVI 2.6; HyperfiniteLengthCategoriesPartVI 3.10; HyperfiniteLengthCategoriesPartVI 4.13.
 
-Locators: OAI26lib SAM/Return.lean (Flag.norm_triangle, Flag.d_plus, Flag.absorb_norm, Flag.pair_lip, Flag.pair_add, Flag.norm_box, Flag.norm_unit, ringBack, energy, width, Axis, Axis.symm, Axis.return_zero, Axis.return_const, Axis.within, Axis.tr, Axis.contraction, Axis.norm, Axis.norm_eq, Axis.rebate, Axis.energy_le, Axis.width_nonneg, Axis.width_le, Axis.improves, Axis.weak); SAM/Bend.lean (slope_bound, bend, width_scale).
+Locators: OAI26lib SAM/Return.lean (norm_triangle, d_plus, absorb_norm, pair_lip, pair_add, norm_box, norm_unit, ringBack, energy, width, Axis, Axis.symm, Axis.return_zero, Axis.return_const, Axis.within, Axis.tr, Axis.contraction, Axis.norm, Axis.norm_eq, Axis.rebate, Axis.energy_le, Axis.width_nonneg, Axis.width_le, Axis.improves, Axis.weak); SAM/Bend.lean (slope_bound, bend, width_scale).
 
 *Status:* T1.
 
@@ -272,7 +272,7 @@ Route (T1).
 
 *Needs:* §§1.2–1.4 and 2.6; SamplingFromExpandingNets 1.1; SamplingFromExpandingNets 1.3; SamplingFromExpandingNets 1.4; HyperfiniteLengthCategoriesPartII 1.1; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartIV 3.10.
 
-Locators: OAI26lib SAM/Dawn.lean (Rig.laser_fee, headFactor, headFactor_props, Rig.dawn).
+Locators: OAI26lib SAM/Dawn.lean (laser_fee, headFactor, headFactor_props, dawn).
 
 *Status:* T1.
 
@@ -298,7 +298,7 @@ Route (T1).
 
 *Needs:* §§1.2 and 2.6; SamplingFromExpandingNets 1.1; SamplingFromExpandingNets 1.2; SamplingFromExpandingNets 1.4; HyperfiniteLengthCategoriesPartII 1.1; HyperfiniteLengthCategoriesPartII 4.12; HyperfiniteLengthCategoriesPartVI 2.6.
 
-Locators: OAI26lib SAM/Merge.lean (Rays, Coeff, overlay, bigger, Room.bigger, charge, merge, testRay, merge_pose, test_pose, merge_write, test_succ); SAM/Temper.lean (Enough, Room.enough, Enough.small, Enough.slim, Rig.fee_cap, Rig.temper).
+Locators: OAI26lib SAM/Merge.lean (Rays, Coeff, overlay, bigger, Room.bigger, charge, merge, testRay, merge_pose, test_pose, merge_write, test_succ); SAM/Temper.lean (Enough, Room.enough, Enough.small, Enough.slim, fee_cap, temper).
 
 *Status:* T1.
 
