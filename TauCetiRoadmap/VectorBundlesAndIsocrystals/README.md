@@ -70,7 +70,7 @@ The relative annuli API consists of complete Hausdorff Huber pairs, the restrict
 
 - For `E = ℚ_p` and a perfectoid field base, the annuli and their topology agree with AdicSpaces §6.3, including its reciprocal-radius dictionary.
 - Restriction from `I` to `I` is the identity; restriction through two nested subintervals is their composite. Endpoints `0` and `∞` are not compact intervals inside `(0,∞)`.
-- When `|ϖ|^s = |π|` for the larger endpoint `s` of `I`, the expansion `Σ_{n≥0} π^n[ϖ^(−n)]` has both endpoint norms equal to `1`, while each of its terms at `s` equals `1`. It lies at distance at least `1` from every expansion with bounded coefficients, so it has finite endpoint norms and is not in the closure of the ring that is completed.
+- When `|ϖy| = |ϖ||y|` for every `y ∈ R` and `|ϖ|^s = |π|` for the larger endpoint `s` of `I`, the expansion `Σ_{n≥0} π^n[ϖ^(−n)]` has both endpoint norms equal to `1`, while each of its terms at `s` equals `1`. It lies at distance at least `1` from every expansion with bounded coefficients, so it has finite endpoint norms and is not in the closure of the ring that is completed.
 - Applying Frobenius to a Teichmüller element multiplies its radius exponent by `q`, while the norm of `π` remains fixed. This distinguishes coefficient Frobenius from a map raising `π` to `π^q`.
 
 *Needs:* PadicHodgeTheory §7.5 for the p-typical relative carriers and comparison maps; the preceding coefficient target; AdicSpacesPartIII §§R3.1–R3.5; AdicSpacesPartII §§R0.3–R0.5; PerfectoidSpaces Layers P1–P3; SchemeAndStackFoundations §§2.2 and 2.5.
