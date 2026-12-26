@@ -813,8 +813,8 @@ Killing-semisimple. Use the category of finite-dimensional native Lie modules
 with Lie-module homomorphisms. Prove it essentially small in u by transporting
 each module to Kⁿ; changes of basis give isomorphic objects, not additional
 classes. Apply native `TauCeti.SplitK0` and its monoidal ring structure to this
-category, with the tensor product over K, additive in each variable, and the
-one-dimensional trivial module as unit. The carrier is the group completion of isomorphism classes under direct
+category, with the symmetric monoidal structure of §6.3: the tensor product over K,
+additive in each variable, and the one-dimensional trivial module as unit. The carrier is the group completion of isomorphism classes under direct
 sum: [M⊕N]=[M]+[N] and [0]=0. Complete reducibility makes every short exact
 sequence split, so native `TauCeti.ExactK0.fromSplitEquiv` identifies this group with exact K₀
 for the usual short-exact-sequence structure.
@@ -847,7 +847,8 @@ complete reducibility, with triangularity as in the proof of Etingof, Propositio
   thus [K]−2[K]=−1 is retained even when the root system is empty.
 
 *Needs:* native `TauCeti.SplitK0`, its monoidal ring and universal character-map
-contracts and native split-to-exact comparison; Mathlib Lie-module tensor products; native complete reducibility and
+contracts and native split-to-exact comparison; §6.3 for the symmetric monoidal structure;
+Mathlib Lie-module tensor products; native complete reducibility and
 formal characters; the finite-dimensional category's small-model comparison above.
 
 The Layer 6 comparisons form the decomposition toolkit: complete reducibility makes
@@ -970,6 +971,54 @@ coefficient sign is the negative-frequency sign in `mFourierCoeff`.
 *Needs:* native characters, Weyl and Kostant formulas; RootSystems Layers
 1–6; ClassicalGroups Layers 3–4; Mathlib's unit torus, normalized Haar
 measure and finite Fourier orthogonality.
+
+### 6.3 The symmetric monoidal structure on native Lie-module categories
+
+This unit is the one owner of the tensor structure on the native Lie-module
+categories; the representation ring of §6.1 and HopfBraidingAndDoubles §4.1
+consume it and do not build another. Fix a field `k` and a Lie algebra `L`
+over `k` in one universe, with no finite-dimensionality, characteristic,
+algebraic-closure or semisimplicity hypothesis. On native
+`TauCeti.LieModuleCat k L`, which at the pin is preadditive with binary
+biproducts but carries no `k`-linear structure, construct the `k`-linear
+structure by scalar multiplication of Lie-module maps, and a monoidal, braided
+and symmetric category structure, monoidal-preadditive and monoidal-`k`-linear, whose
+tensor object is Mathlib's Lie tensor product `M ⊗[k] N` with the diagonal
+action `x·(m⊗n)=(x·m)⊗n+m⊗(x·n)` and whose unit is `k` with the zero action.
+The associator, unitors and braiding are the linear `TensorProduct.assoc`,
+`TensorProduct.lid`, `TensorProduct.rid` and `TensorProduct.comm`, each shown
+to be a Lie-module equivalence; coherence is transported along the faithful
+forgetful functor to `ModuleCat k`, which is then strict symmetric monoidal.
+The braiding is the plain flip and is its own inverse. The full subcategory
+`TauCeti.FGLieModuleCat k L` is closed under tensor products and contains the
+unit; give it the restricted structure, with the inclusion and its forgetful
+functor to `FGModuleCat k` strict symmetric monoidal.
+
+On `TauCeti.FGLieModuleCat k L` construct left and right duals on
+`Module.Dual k M` with Mathlib's dual action `(x·φ)(m)=−φ(x·m)`, evaluation
+`φ⊗m ↦ φ(m)` and coevaluation the dual-basis element. Prove both are
+Lie-module maps and the zigzag identities, so the finite category is rigid
+and its forgetful functor preserves duals. The all-object category is not
+declared rigid. This is the structure §6.1 applies `TauCeti.SplitK0` to,
+specialized there to its algebraically closed characteristic-zero,
+Killing-semisimple hypotheses; its tensor gives `[M][N]=[M⊗N]` and its unit
+gives `[k]=1`.
+
+**Checks.**
+
+- For one-dimensional abelian `L=kx`, an object is a vector space with an
+  endomorphism `N`. The tensor generator is `N⊗id+id⊗N`, the unit generator
+  is `0` and the dual generator is `−Nᵀ`; for the scalars 1 and 2 on `k` the
+  tensor is `k` with `x` acting by 3, not the zero module.
+- For `L=0` the structure is that of `ModuleCat k` and `FGModuleCat k`,
+  with the same braiding.
+- The braiding squares to the identity on `M⊗N`; on `k²⊗k²` with the zero
+  action it is the flip, which is not the identity, so the symmetry is not
+  trivial.
+
+*Needs:* native `TauCeti.LieModuleCat` and `TauCeti.FGLieModuleCat`;
+Mathlib's Lie tensor product, dual Lie module, `ModuleCat`, `FGModuleCat`
+and monoidal, braided, symmetric and rigid categories.
 
 ### Examples
 
@@ -2601,6 +2650,10 @@ Layer 10 consumes the native affine and extended affine Weyl groups, the fundame
 
 AutomorphicFormsOnReductiveGroups §2.2 consumes the reductive centre and Harish-Chandra
 isomorphisms of §9.2 and the central characters and ordinary orbit theorem of §9.4.
+
+HopfBraidingAndDoubles §4.1 consumes the symmetric monoidal and rigid structure of §6.3 on
+the native Lie-module categories and compares it with the coproduct tensor of enveloping
+modules; it adds no second tensor structure on these categories.
 
 ## Scope and ownership
 
