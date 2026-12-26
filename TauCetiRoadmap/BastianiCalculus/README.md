@@ -1,6 +1,8 @@
 # Roadmap: the Michal–Bastiani calculus on locally convex spaces
 
-**Summary.** Mathlib's differential calculus lives on normed spaces. Infinite-dimensional Lie
+**Summary.** Mathlib defines first derivatives (`HasFDerivAt`) on topological vector spaces, but
+its calculus of `C^n` maps (`ContDiff`, Taylor series, iterated derivatives) lives on normed
+spaces. Infinite-dimensional Lie
 theory and global analysis need it on spaces that are not normable: the Fréchet space
 `C^∞(K, ℝⁿ)`, spaces of test functions, the product `ℝ^ℕ`, locally convex direct limits. The
 standard calculus there is that of Michal and Bastiani, in the form of Glöckner and Neeb,
@@ -27,7 +29,8 @@ The headline theorems, for Hausdorff locally convex spaces over `ℝ` or `ℂ`:
 - **Mathlib is the normed special case.** On normed spaces a Fréchet `C^k` map is Bastiani `C^k`
   with the same Taylor series, on every set; a Bastiani `C^(k+1)` map on a locally convex set is
   Fréchet `C^k`; the two notions agree at order `∞` and, on finite-dimensional spaces, at every
-  order. On `ℓ²` the map `x ↦ (n⁻ᵏ sin(n xₙ))ₙ` is Bastiani `C^k` and not Fréchet `C^k`.
+  order. On `ℓ²`, for every finite `k ≥ 1`, the map `x ↦ ((n + 1)⁻ᵏ sin((n + 1) xₙ))ₙ` is
+  Bastiani `C^k` and not Fréchet `C^k`.
 - **Inverse functions with Banach fibres.** For a Bastiani `C^k` map, `k ≥ 2`, between open
   subsets of Banach spaces, with parameters in a locally convex set, the inverse and implicit
   function theorems hold with `C^k` conclusions. Beyond Banach spaces they fail, and so do
@@ -37,9 +40,10 @@ The headline theorems, for Hausdorff locally convex spaces over `ℝ` or `ℂ`:
   in Mathlib's sense. For a Mathlib model with corners on a normed space, the groupoid at order `∞`
   is Mathlib's `contDiffGroupoid ∞`.
 
-The roadmap is the analytic foundation of LocallyConvexManifolds, which builds manifolds, tangent
-bundles, vector bundles, vector fields, forms and Lie groups on this roadmap's last layer and agrees
-with Mathlib's manifolds through this roadmap's comparison theorems. It builds on Mathlib's calculus
+The roadmap is meant as the analytic foundation of a planned roadmap on manifolds modelled on
+locally convex spaces (manifolds, tangent and vector bundles, vector fields, forms, Lie groups),
+which is not part of this repository yet; Layer 7 is the interface such a roadmap would build on.
+This roadmap builds on Mathlib's calculus
 for topological vector spaces (`HasDerivWithinAt`, `HasFDerivAt` by `IsLittleOTVS`), on Mathlib's
 charted spaces, structure groupoids and local invariant properties, which it uses as they are, and
 on Tau Ceti's comparison of the two notions of local convexity over `RCLike` fields. It takes from
@@ -122,7 +126,9 @@ exponential law) and §6.1.
   order: `LC.HasLineDerivWithinAt`, `LC.HasFTaylorSeriesUpToOn`, `LC.ContDiffWithinAt`,
   `LC.ContDiffOn`, `LC.fderivWithin`, `LC.iteratedFDerivWithin`, `LC.ModelWithCorners`,
   `LC.contDiffGroupoid`, `LC.ContDiffWithinAtProp`, and their lemmas
-  (`LC.ContDiffWithinAt.comp`, `LC.contDiffOn_zero`, …). Code writes the qualified `LC.X` and does
+  (`LC.ContDiffWithinAt.comp`, `LC.contDiffOn_zero`, …). The README names more counterparts than
+  `Suggested.lean` declares: such a name is the proposed name, by this rule, of a target stated in
+  the prose around it, not a declaration to look up. Code writes the qualified `LC.X` and does
   not `open TauCeti.LC`: the counterparts do not take Mathlib's names inside `TauCeti`, where they
   would change the meaning of existing code. A theorem that passes from Mathlib's notion to this
   roadmap's is named in Mathlib's namespace with the suffix `lc` (`ContDiffWithinAt.lc`), one in
@@ -134,9 +140,9 @@ exponential law) and §6.1.
   `TauCeti/Geometry/Manifold/LocallyConvex/`.
 - **When Mathlib generalizes.** Mathlib's `HasLineDerivWithinAt` and `lineDerivWithin` ask for a
   normed codomain; Mathlib's derivatives of curves (`HasDerivWithinAt`, `derivWithin`) and the
-  basic files of `HasFDerivAt` already allow a topological vector space, and its open pull requests
-  generalize more files the same way (mathlib4 #34867 for composition, #34941 and #47117 for
-  products, #35666 for pi types, #34472 and #44850 for asymptotics in locally convex spaces). §2.1
+  basic files of `HasFDerivAt` already allow a topological vector space, and work in progress in
+  Mathlib generalizes more files the same way (composition, products, pi types, and asymptotics in
+  locally convex spaces). §2.1
   gives `LC.HasLineDerivWithinAt` Mathlib's body, so that once Mathlib's line derivative allows a
   topological vector space codomain the counterpart is deleted and the name changes.
 - **Citations.** `[GN26, 1.4.4]` is Definition, Lemma, Proposition or Theorem 1.4.4 of
@@ -146,11 +152,11 @@ exponential law) and §6.1.
 
 ### 0.1 Convexity over `ℝ` and `ℂ`, and separation
 
-For `E` with a compatible real structure `[Module ℝ E] [IsScalarTower ℝ 𝕜 E]`, prove
-`convex_iff_convex_real : Convex 𝕜 s ↔ Convex ℝ s` under `ComplexOrder`, the equalities
-`segment 𝕜 x y = segment ℝ x y` and `openSegment 𝕜 x y = openSegment ℝ x y`, and the same for
-`StarConvex`. The proof is that the nonnegative elements of `𝕜` for this order are the images of
-the nonnegative reals.
+For `E` with a compatible real structure `[Module ℝ E] [IsScalarTower ℝ 𝕜 E]`, Mathlib's
+`convex_RCLike_iff_convex_real` gives `Convex 𝕜 s ↔ Convex ℝ s` under `ComplexOrder`. Prove the
+equalities `segment 𝕜 x y = segment ℝ x y` and `openSegment 𝕜 x y = openSegment ℝ x y`, and the
+same comparison for `StarConvex`, by the argument of that lemma: the nonnegative elements of `𝕜`
+for this order are the images of the nonnegative reals.
 
 Prove the instance `SeparatingDual 𝕜 E` for a locally convex space `E`, from
 `[PolynormableSpace 𝕜 E] [T2Space E]` and the topological vector space hypotheses alone. Tau Ceti's
@@ -168,7 +174,8 @@ and applies that instance.
   zero seminorm) that is not Hausdorff; its only continuous linear functional is `0`, so
   `[T2Space E]` cannot be dropped.
 
-*Needs:* Mathlib `Convex`, `segment`, `openSegment`, `StarConvex`, `SeparatingDual`,
+*Needs:* Mathlib `Convex`, `convex_RCLike_iff_convex_real`, `segment`, `openSegment`, `StarConvex`,
+`SeparatingDual`,
 `Module.restrictScalars`, `PolynormableSpace`; Tau Ceti
 `TauCeti.instSeparatingDualOfLocallyConvexSpace`,
 `TauCeti.polynormableSpace_iff_locallyConvexSpace`, `TauCeti.locallyConvexSpace_RCLike_iff`.
@@ -235,18 +242,19 @@ continuous on `[[a, b]]`. Prove:
 - uniqueness [GN26, 1.1.7], by §0.1;
 - linearity in `γ`, additivity `∫_a^b + ∫_b^c = ∫_a^c`, reversal, and `∫_a^b v = (b − a) • v` for
   constant curves [GN26, 1.1.8];
-- for continuous linear `T : E →L[𝕜] F`, `T z` is the weak integral of `T ∘ γ` [GN26, 1.1.4];
+- for continuous linear `T : E →L[𝕜] F`, `T z` is the weak integral of `T ∘ γ`
+  [GN26, Exercise 1.1.3(a)];
 - for `a ≤ b` the weak integral lies in `(b − a) • closedConvexHull 𝕜 (γ '' [a, b])`
-  [GN26, 1.1.9]; hence `p z ≤ (b − a) * C` for every continuous seminorm `p` with `p ∘ γ ≤ C` on
-  `[a, b]`;
+  [GN26, Exercise 1.1.3(d)]; and `p z ≤ (b − a) * C` for every continuous seminorm `p` with
+  `p ∘ γ ≤ C` on `[a, b]` [GN26, 1.1.9];
 - existence when `E` is sequentially complete [GN26, 1.1.15], and, for every `E`, in Mathlib's
   completion `UniformSpace.Completion E`;
 - continuity in parameters [GN26, 1.1.11]: for a topological space `P` and `f : P × ℝ → E`
   continuous on `P ×ˢ [[a, b]]` such that every `f (p, ·)` has a weak integral,
   `p ↦ weakIntervalIntegral 𝕜 (f (p, ·)) a b` is continuous;
-- uniform limits [GN26, 1.1.14]: if `γₙ → γ` uniformly on `[a, b]` and every `γₙ` has a weak
-  integral, the weak integrals converge in the completion, and to the weak integral of `γ` when it
-  exists.
+- uniform limits [GN26, 1.1.14]: if `a ≤ b`, `γₙ → γ` uniformly on `[a, b]` and every `γₙ` has a
+  weak integral, the weak integrals converge in the completion, and to the weak integral of `γ` when
+  it exists.
 
 **Checks.**
 
@@ -266,10 +274,10 @@ continuous on `[[a, b]]`. Prove:
 
 With the real structure on `E`, prove:
 
-- [GN26, 1.1.12] if `HasDerivWithinAt γ (γ' t) (Icc a b) t` for every `t ∈ [a, b]` and `γ'` is
-  continuous on `[a, b]`, then `HasWeakIntervalIntegral 𝕜 γ' a b (γ b − γ a)`. No completeness and
-  no local convexity is needed: apply the scalar theorem to each `φ ∘ γ`;
-- [GN26, 1.1.5] if `E` is a locally convex space, `γ` is continuous on an interval `J`, `a ∈ J`,
+- [GN26, 1.1.5] if `a ≤ b`, `HasDerivWithinAt γ (γ' t) (Icc a b) t` for every `t ∈ [a, b]` and `γ'`
+  is continuous on `[a, b]`, then `HasWeakIntervalIntegral 𝕜 γ' a b (γ b − γ a)`. No completeness
+  and no local convexity is needed: apply the scalar theorem to each `φ ∘ γ`;
+- [GN26, 1.1.12] if `E` is a locally convex space, `γ` is continuous on an interval `J`, `a ∈ J`,
   and the weak integral of `γ` from `a` to `t` exists for every `t ∈ J`, then
   `t ↦ weakIntervalIntegral 𝕜 γ a t` has derivative `γ t` within `J` at every `t ∈ J`.
 
@@ -512,12 +520,17 @@ For `s ⊆ E` let `s^[1] = {(x, v, t) ∈ E × E × 𝕜 | x ∈ s ∧ x + t •
 1.4.9]: for `s` open, or locally convex with dense interior, `f` is `LC.ContDiffOn 𝕜 1 f s` if and
 only if there is `g : E × E × 𝕜 → F` continuous on `s^[1]` with
 `g (x, v, t) = t⁻¹ • (f (x + t • v) − f x)` for `t ≠ 0` (`LC.contDiffOn_one_iff_slope`), and then
-`g (x, v, 0) = LC.fderivWithin 𝕜 f s x v`. Prove the higher-order form [BGN04]: `f` is `C^(k+1)`
-if and only if it is `C¹` and such a `g` is `C^k` on `s^[1]`, the set `s^[1]` being locally convex
-with dense interior when `s` is. Together these say that over `ℝ` and `ℂ`, for locally convex
-spaces, the calculus of [BGN04] is the one of this roadmap.
+`g (x, v, 0) = LC.fderivWithin 𝕜 f s x v`. Prove the higher-order form [BGN04] for `s` open, where
+`s^[1]` is open: `f` is `C^(k+1)` if and only if it is `C¹` and such a `g` is `C^k` on `s^[1]`.
+Together these say that over `ℝ` and `ℂ`, for locally convex spaces and open domains, the calculus
+of [BGN04] is the one of this roadmap.
 
-**Check.** For `f(x) = x²` on `ℝ`, `g(x, v, t) = 2 x v + t v²`.
+**Checks.**
+
+- For `f(x) = x²` on `ℝ`, `g(x, v, t) = 2 x v + t v²`.
+- For `s = [0, ∞)` in `ℝ`, `s^[1]` is not locally convex at `(0, 0, 0)`: it contains `(0, ε, 0)`
+  and `(0, 0, −ε)`, and not their midpoint, where `x + t v = −ε²/4`. This is why the higher-order
+  form is stated on open sets.
 
 *Needs:* §§0.2, 1.1, 3.1.
 
@@ -562,8 +575,11 @@ Prove, on arbitrary sets unless a hypothesis is named:
 
 - **products** [GN26, 1.3.3, 1.4.6]: `LC.ContDiffWithinAt.prodMk`, `LC.contDiffWithinAt_prod_iff`,
   `LC.contDiff_fst`, `LC.contDiff_snd`, `LC.ContDiffWithinAt.prodMap` and `LC.ContDiffOn.prodMap`
-  on `s ×ˢ t`, and for an arbitrary index type `LC.contDiffWithinAt_pi`: a map into `∀ i, F i` is
-  `C^n` if and only if every component is;
+  on `s ×ˢ t`; for maps into `∀ i, F i`: on a common domain and for an arbitrary index type,
+  `LC.HasFTaylorSeriesUpToOn.pi` (a series on `s` is a family of series of the components on `s`,
+  on any set), `LC.contDiff_pi`, and `LC.contDiffOn_pi` on locally convex sets with dense
+  interior, where the components have series on all of `s` (§2.3); at a point,
+  `LC.contDiffWithinAt_pi` for a finite index type;
 - sums, negation, differences, scalar multiples by constants, and finite sums of `C^n` maps;
   products `c • f` with `c` scalar-valued and `C^n`;
 - **multilinear maps** [GN26, 1.3.5]: continuous multilinear maps
@@ -572,16 +588,25 @@ Prove, on arbitrary sets unless a hypothesis is named:
   `IsBoundedBilinearMap` uses a norm), are `LC.ContDiff`, with the expected differentials, so that
   `(x ↦ β (f x) (g x))` is `C^n` for `C^n` maps `f`, `g`;
 - **partial differentials** [GN26, 1.2.8, 1.4.11]: on `s ×ˢ t` with `s` and `t` locally convex
-  with dense interior, `f` is `C¹` if and only if its partial differentials exist on the interior
-  and extend continuously, and then
+  with dense interior, a map `f` continuous on `s ×ˢ t` is `C¹` if and only if its partial
+  differentials exist on the interior and extend continuously, and then
   `LC.fderivWithin 𝕜 f (s ×ˢ t) (x, y) (v, w) = d₁f(x, y)(v) + d₂f(x, y)(w)`.
 
 The lemmas of these items are the ones Mathlib's proofs about `contDiffGroupoid` use (§7.2):
 `ContDiffOn.prodMap`, with `comp`, `mono`, `congr`, `contDiff_id`, `of_le`, `contDiffOn_zero`,
 `contDiffOn_empty` and `contDiffOn_of_locally_contDiffOn` of §§2.2 and 3.3.
 
-**Check.** The inner product of the real Hilbert space `ℓ²` is `LC.ContDiff ℝ ⊤` on `ℓ² × ℓ²`, with
-differential `(v, w) ↦ ⟪v, y⟫ + ⟪x, w⟫` at `(x, y)`.
+**Checks.**
+
+- The inner product of the real Hilbert space `ℓ²` is `LC.ContDiff ℝ ⊤` on `ℓ² × ℓ²`, with
+  differential `(v, w) ↦ ⟪v, y⟫ + ⟪x, w⟫` at `(x, y)`.
+- The pointwise criterion fails for infinite products. With `aⱼ = 1/(j + 1)`, the map
+  `f : ℝ → ℝ^ℕ`, `f(x)ⱼ = |x − aⱼ|`, has every component `C^∞` on a neighbourhood of `0`, but `f`
+  is not `LC.ContDiffAt ℝ 1` at `0`: every neighbourhood of `0` contains some `aⱼ`, where the
+  `j`-th component has no derivative.
+- Continuity of `f` cannot be dropped from the partial-differential criterion: on `[0, ∞)²`, the
+  map with `f(0, 0) = 1` and `f = 0` elsewhere has zero partial differentials on the interior,
+  which extend continuously, and is not continuous.
 
 *Needs:* Mathlib `ContinuousMultilinearMap`, `Pi`, `Prod.map`; §§2.2, 2.3, 3.1, 3.3.
 
@@ -593,9 +618,10 @@ Prove:
   interior with values in a sequentially closed subspace `F₀ ≤ F` is `C^n` as a map into `F₀`;
   in particular into a closed subspace;
 - **complex and real** [GN26, 1.4.17]: for complex locally convex spaces `E` and `F` and `s`
-  locally convex with dense interior, `LC.ContDiffOn ℂ n f s` holds if and only if
-  `LC.ContDiffOn ℝ n f s` holds and every `LC.fderivWithin ℝ f s x` is complex linear, the real
-  structure being Mathlib's `Module.complexToReal`.
+  locally convex with dense interior and `1 ≤ n`, `LC.ContDiffOn ℂ n f s` holds if and only if
+  `LC.ContDiffOn ℝ n f s` holds and `LC.fderivWithin ℝ f s x` is complex linear for every
+  `x ∈ s`, the real structure being Mathlib's `Module.complexToReal`. At `n = 0` both sides mean
+  continuity, and the differential condition is not part of the statement.
 
 **Check.** Complex conjugation on `ℂ` is `LC.ContDiff ℝ ⊤` and not `LC.ContDiffAt ℂ 1` at any point.
 
@@ -624,9 +650,10 @@ For normed spaces `E`, `F` over `𝕜`, prove [GN26, 2.3.17]:
 
 **Checks.**
 
-- On `ℓ² = lp (fun _ : ℕ ↦ ℝ) 2`, for `k ≥ 1`, `f_k(x) = (n⁻ᵏ sin(n xₙ))ₙ` is `LC.ContDiff ℝ k`:
-  its `j`-th differential for `j ≤ k` is `(n^(j−k) sin^(j)(n xₙ) v¹ₙ ⋯ vʲₙ)ₙ`, jointly continuous by
-  dominated convergence. It is not `ContDiff ℝ k`: at `x_N = (π/(2N)) e_N`,
+- On `ℓ² = lp (fun _ : ℕ ↦ ℝ) 2`, for `k ≥ 1`, `f_k(x) = ((n + 1)⁻ᵏ sin((n + 1) xₙ))ₙ` is
+  `LC.ContDiff ℝ k`: its `j`-th differential for `j ≤ k` is
+  `((n + 1)^(j−k) sin^(j)((n + 1) xₙ) v¹ₙ ⋯ vʲₙ)ₙ`, jointly continuous by dominated convergence.
+  It is not `ContDiff ℝ k`: at `x_N = (π/(2(N + 1))) e_N`,
   `d^k f(x_N)(e_N, …, e_N) − d^k f(0)(e_N, …, e_N) = (sin^(k)(π/2) − sin^(k)(0)) e_N` has norm `1`,
   while `x_N → 0` (`exists_lcContDiff_not_contDiff`). The shift from `k + 1` to `k` cannot be
   removed.
@@ -751,7 +778,7 @@ compact-open, for `j ≤ ℓ` [GN26, 1.7.10]. Do the same for `C^{k,ℓ}` maps o
 - **exponential law** [GN26, 1.7.30(a), 1.7.35]: for `f` `C^{k,ℓ}` on `s ×ˢ t`,
   `f^∨ : x ↦ f (x, ·)` is a `C^k` map `s → LC.ContDiffMapOn 𝕜 ℓ t F`, and `f ↦ f^∨` is linear and
   a topological embedding `C^{k,ℓ}(s × t, F) → C^k(s, C^ℓ(t, F))`; it is an isomorphism of
-  topological vector spaces when `t` is locally compact, and for `k = ℓ = ∞` always;
+  topological vector spaces when `t` is locally compact, at every order including `k = ℓ = ∞`;
 - evaluation `C^ℓ(s, F) × s → F` is `C^{∞,ℓ}` when `E` is finite-dimensional and `s` locally
   compact [GN26, 1.7.25].
 
@@ -767,16 +794,21 @@ topology is homeomorphic, by the identity on functions, to Tau Ceti's
 
 ### 6.1 Inverse and implicit functions with Banach fibres
 
-Prove, for `E` a locally convex space, `F` a Banach space, `k ∈ {2, 3, …} ∪ {∞}`:
+Prove, for `E` a locally convex space and `F` a Banach space:
 
-- **fixed points with parameters** [GN26, 2.3.26–2.3.28]: for `P ⊆ E` locally convex with dense
-  interior, `U ⊆ F` closed, convex, with dense interior, and `f : E × F → F` mapping `P × U` into
-  `U` with `f (p, ·)` a contraction on `U` with a constant independent of `p`, the fixed point
-  `φ(p)` depends continuously on `p`; it is `C^k` when `f` is `C^k`, and `C^{0,k}` in the
-  parameters of a topological space `X` when `f : X × (P × U) → U` is `C^{0,k}`. The fixed points
-  are Mathlib's `ContractingWith.fixedPoint`, and continuity comes from
+- **fixed points with parameters** [GN26, 2.3.26–2.3.28] (`LC.contDiffOn_fixedPoint`): for
+  `P ⊆ E` locally convex with dense interior, `U ⊆ F` nonempty, closed, convex, with dense
+  interior, and `f : E × F → F` mapping `P × U` into `U` with `f (p, ·)` a contraction on `U` with
+  a constant independent of `p`, the fixed point `φ(p)` depends continuously on `p` when `f` is
+  continuous on `P ×ˢ U`; it is `C^k` on `P` when `f` is `C^k` on `P ×ˢ U`, for every `k : ℕ∞`, and
+  `C^{0,k}` in the parameters of a topological space `X` when `f : X × (P × U) → U` is `C^{0,k}`.
+  The fixed points are Mathlib's `ContractingWith.fixedPoint`, and continuity comes from
   `ContractingWith.dist_fixedPoint_fixedPoint_of_dist_le'`;
-- **inverse function theorem with parameters** [GN26, 2.3.34]: for `U ⊆ E` locally convex with
+
+and, for `k ∈ {2, 3, …} ∪ {∞}`:
+
+- **inverse function theorem with parameters** [GN26, 2.3.34]
+  (`LC.exists_contDiffOn_localInverse_param`): for `U ⊆ E` locally convex with
   dense interior, `V ⊆ F` open, `f : U × V → F` `C^k`, and `(x₀, y₀)` with
   `LC.fderivWithin 𝕜 (f (x₀, ·)) V y₀` invertible, there are neighbourhoods `U₀` of `x₀` in `U` and
   `V₀` of `y₀` such that each `f (x, ·)` restricts to a `C^k` diffeomorphism of `V₀` onto an open
@@ -785,9 +817,9 @@ Prove, for `E` a locally convex space, `F` a Banach space, `k ∈ {2, 3, …} �
 - **inverse function theorem** [GN26, 2.3.38] (`LC.exists_contDiffOn_localInverse`): the case
   without parameters, stated for `f : E' → F` with `E'` a Banach space and
   `LC.fderivWithin 𝕜 f U x₀` a continuous linear equivalence `E' ≃L[𝕜] F`;
-- **implicit function theorem** [GN26, 2.3.40]: for `f : U × V → F` `C^k` with `f (x₀, y₀) = 0`
-  and invertible partial differential in `y`, the zero set of `f` near `(x₀, y₀)` is the graph of
-  a `C^k` map `U₀ → V₀`.
+- **implicit function theorem** [GN26, 2.3.40] (`LC.exists_implicitFunction`): for `f : U × V → F`
+  `C^k` with `f (x₀, y₀) = 0` and invertible partial differential in `y`, the zero set of `f` near
+  `(x₀, y₀)` is the graph of a `C^k` map `U₀ → V₀`.
 
 The proofs follow [GN26, §2.3], with the differential of the inverse given by inverting the
 partial differential pointwise and §5.4 for the regularity in the parameters. For `k = ∞` and `E`
@@ -825,8 +857,8 @@ Prove these counterexamples, which bound what the downstream roadmaps can use.
   LocallyConvexDuality §3.2, which is complete, is one such topology; the statement is made for
   all of them.
 
-These justify the scope of LocallyConvexManifolds: no inverse function theorem, no flows of vector
-fields and no existence of integral curves beyond Banach models.
+These bound what a theory of manifolds on this calculus can offer: no inverse function theorem,
+no flows of vector fields and no existence of integral curves beyond Banach models.
 
 *Needs:* Mathlib `expNegInvGlue`, `iteratedDeriv`, `ContinuousLinearMap.pi`,
 `ContinuousLinearMap.proj`, `Finsupp.lmapDomain`, `Finsupp.lapply`; §§2.2, 2.4, 3.4.
@@ -839,8 +871,8 @@ and are used as they are. Mathlib's `ModelWithCorners` requires a normed space, 
 field: its type is `ModelWithCorners 𝕜 E H` with `[NormedAddCommGroup E] [NormedSpace 𝕜 E]`, and
 only its field `convex_range'` refers to the norm, through `NormedSpace.restrictScalars`. So this
 layer defines its own model with corners, with Mathlib's fields, and proves that on a normed space
-the two are the same. This layer ends where manifolds begin: `LC.IsManifold`, `LC.ContMDiff`,
-charts and tangent bundles are LocallyConvexManifolds'.
+the two are the same. This layer ends where manifolds begin: manifolds, `C^n` maps between them
+and tangent bundles are not in this roadmap.
 
 ### 7.1 Models with corners
 
@@ -865,16 +897,17 @@ products. In place of Mathlib's `I.uniqueDiffOn`, prove for `E` a locally convex
 `range I ∩ u` is locally convex with dense interior for every open `u`
 (`LC.ModelWithCorners.isLocallyConvexSet_range_inter`), by §0.2.
 
-For `E` a normed space, define `LC.ModelWithCorners.ofNormed : ModelWithCorners 𝕜 E H →
-LC.ModelWithCorners 𝕜 E H`, with the same partial equivalence (its convexity field by
+For `E` a normed space, define
+`LC.ModelWithCorners.ofNormed : ModelWithCorners 𝕜 E H → LC.ModelWithCorners 𝕜 E H`, with the same
+partial equivalence (its convexity field is `LC.convex_range_ofNormed`, by
 `ModelWithCorners.convex_range` and §0.1), registered as a coercion `↑I`, and
 `LC.ModelWithCorners.equivNormed : ModelWithCorners 𝕜 E H ≃ LC.ModelWithCorners 𝕜 E H` with
-`ofNormed` as its forward map. The inverse turns `Convex 𝕜` into the field `convex_range'` of
-Mathlib through `Convex.convex_isRCLikeNormedField`; the two compositions are the identity by
-`ModelWithCorners.ext`. So on a normed space every model of this roadmap is a Mathlib model and
-every Mathlib theorem about models applies. Prove `↑(modelWithCornersSelf 𝕜 E) =
-LC.modelWithCornersSelf 𝕜 E` and `↑(I.prod J) = (↑I).prod ↑J`, both by `rfl` on the partial
-equivalences, and the instance `[I.Boundaryless] → (↑I).Boundaryless`.
+`ofNormed` as its forward map (`LC.ModelWithCorners.ofNormed_bijective`). The inverse turns
+`Convex 𝕜` into the field `convex_range'` of Mathlib through `Convex.convex_isRCLikeNormedField`;
+the two compositions are the identity by `ModelWithCorners.ext`. So on a normed space every model of
+this roadmap is a Mathlib model and every Mathlib theorem about models applies. Prove
+`↑(modelWithCornersSelf 𝕜 E) = LC.modelWithCornersSelf 𝕜 E` and `↑(I.prod J) = (↑I).prod ↑J`, both
+by `rfl` on the partial equivalences, and the instance `[I.Boundaryless] → (↑I).Boundaryless`.
 
 **Checks.**
 
@@ -897,7 +930,9 @@ LC.contDiffPregroupoid n I : Pregroupoid H
 LC.contDiffGroupoid n I := Pregroupoid.groupoid (LC.contDiffPregroupoid n I)
 ```
 
-and prove its fields as Mathlib does: `comp` by `LC.ContDiffOn.comp` with `mono` (the target
+and prove its fields as Mathlib does, as the theorems `LC.contDiffPregroupoid_comp`,
+`LC.contDiffPregroupoid_id`, `LC.contDiffPregroupoid_locality` and `LC.contDiffPregroupoid_congr`
+that the definition uses: `comp` by `LC.ContDiffOn.comp` with `mono` (the target
 `I.symm ⁻¹' v ∩ range I` is locally convex by §7.1), `id_mem` by `LC.contDiff_id` and `congr`,
 `locality` by `LC.contDiffOn_of_locally_contDiffOn`, `congr` by `LC.ContDiffOn.congr`. Port the
 rest of the `contDiffGroupoid` part of `IsManifold/Basic.lean`: `LC.contDiffGroupoid_le` (the
@@ -973,11 +1008,13 @@ an open subset of `range I'`, with `g`, which is where the values of `g` must li
 
 ## Downstream consumers
 
-- LocallyConvexManifolds defines `LC.IsManifold I n M` as `HasGroupoid M (LC.contDiffGroupoid n I)`
-  and `LC.ContMDiffWithinAt` as Mathlib's `LiftPropWithinAt (LC.ContDiffWithinAtProp I I' n)`, and
-  builds tangent bundles, vector bundles, vector fields, forms, Lie groups and manifolds of mappings
-  on them, with the calculus of Layers 2–5 in the charts. Its agreement with Mathlib's manifolds on
-  normed models rests on §§4.1 and 7.1–7.3.
+- A planned roadmap on manifolds modelled on locally convex spaces, not yet in this repository,
+  would define `LC.IsManifold I n M` as `HasGroupoid M (LC.contDiffGroupoid n I)` and
+  `LC.ContMDiffWithinAt` as Mathlib's `LiftPropWithinAt (LC.ContDiffWithinAtProp I I' n)`, and use
+  the calculus of Layers 2–5 in the charts. It would consume §7.1 (`LC.ModelWithCorners`,
+  `LC.ModelWithCorners.ofNormed`), §7.2 (`LC.contDiffGroupoid` and its comparison with
+  `contDiffGroupoid`) and §7.3 (`LC.ContDiffWithinAtProp` as a `LocalInvariantProp`), and its
+  agreement with Mathlib's manifolds on normed models would rest on §§4.1 and 7.1–7.3.
 
 ## Scope and ownership
 
@@ -997,7 +1034,8 @@ being `C^n` in charts (Layer 7).
 **Owned elsewhere.** The comparison of `PolynormableSpace` and `LocallyConvexSpace` over `RCLike`
 fields is Tau Ceti's; Banach disks are LocallyConvexDuality §1.4's, and locally convex direct sums
 its §3.2. Manifolds, `C^n` maps between them, tangent and vector bundles, vector fields, forms, Lie
-groups, spaces of `C^ℓ` maps on manifolds and manifolds of mappings are LocallyConvexManifolds'. The
+groups, spaces of `C^ℓ` maps on manifolds and manifolds of mappings are not in this roadmap; they
+are the subject of the planned roadmap of Downstream consumers. The
 weak Whitney topology on maps between normed spaces is Tau Ceti's. Everything that needs a normed,
 Banach or finite-dimensional space is Mathlib's, and applies here through Layer 4.
 
@@ -1025,7 +1063,7 @@ calculus, and counterexamples (inverse functions, existence and uniqueness of so
 differential equations). Its predicates (`ContDiffMBOn` by recursion on the order, the
 interior-and-extension form `ContDiffLC`) are shaped differently from Mathlib's `ContDiffOn`, and
 its scalars are real. Nine of its calculus modules, from an earlier revision, were imported into
-Lean Pool as `LeanPool.LCAnalysis` (LeanPool/lean-pool pull request #745, merged). Both are places
+Lean Pool as `LeanPool.LCAnalysis`. Both are places
 to look when stuck. Integrating their code into Tau Ceti needs the agreement of the author, which
 this roadmap does not presuppose: it specifies the mathematics, and nothing in it is defined by
 reference to that code.
@@ -1048,6 +1086,7 @@ reference to that code.
 - Integration: `intervalIntegral`, `intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le`,
   `MeasureTheory.integral`.
 - Topological vector spaces: `PolynormableSpace`, `LocallyConvexSpace`, `WithSeminorms`, `Seminorm`,
+  `convex_RCLike_iff_convex_real`,
   `SeparatingDual`, `StrongDual`, `Module.restrictScalars`, `Module.complexToReal`,
   `IsScalarTower.continuousSMul`, `Convex`, `segment`, `openSegment`, `StarConvex`,
   `closedConvexHull`, `Convex.closure_interior_eq_closure_of_nonempty_interior`,

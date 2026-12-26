@@ -20,13 +20,18 @@ differentiability are `n : ℕ∞`.
 
 The file imports only Mathlib. The Tau Ceti declarations the README builds on
 (`TauCeti.polynormableSpace_iff_locallyConvexSpace`,
-`TauCeti.instSeparatingDualOfLocallyConvexSpace`) are not restated.
+`TauCeti.instSeparatingDualOfLocallyConvexSpace`) are not restated, nor is Mathlib's
+`convex_RCLike_iff_convex_real`, which is README §0.1's comparison of convexity over `𝕜` and
+over `ℝ`. Where the README registers a class-valued statement as an instance, it is a theorem
+here.
 
-Not stated here: README §1.3's equivalence with Banach disks (LocallyConvexDuality §1.4 is not
-available at the pin), §2.4's statement on curves, §§3.4–3.5 beyond products and multilinear
-maps, §§5.3 and 5.5 (differentiation under the integral sign, and the spaces of `C^ℓ` maps with
-their exponential law), §6.1's theorems with parameters, and the Checks of the README other than
-those of §§4.1 and 6.2.
+Not stated here, each for a missing carrier: README §1.3's equivalence with Banach disks
+(`IsBanachDisk`, LocallyConvexDuality §1.4, is not in the pinned libraries); §5.5's spaces of `C^ℓ`
+maps and their exponential law (the compact-open `C^ℓ` topology on `LC.ContDiffMapOn` is a
+construction of the README, not a declaration of the pinned libraries). Not stated here although
+statable: §2.4's statement on curves, §3.2's higher-order form, §§3.4–3.5 beyond products and
+multilinear maps, §5.4 beyond the two comparisons with `C^n` maps, and the Checks of the README
+other than those of §§4.1 and 6.2.
 -/
 
 noncomputable section
@@ -43,11 +48,6 @@ variable {𝕜 : Type*} [RCLike 𝕜]
 section Preliminaries
 
 variable {E : Type*} [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E]
-
-/-- Convexity over `𝕜` (for the order of `ComplexOrder`) is convexity over `ℝ` (README §0.1). -/
-theorem convex_iff_convex_real [Module ℝ E] [IsScalarTower ℝ 𝕜 E] {s : Set E} :
-    Convex 𝕜 s ↔ Convex ℝ s := by
-  sorry
 
 /-- A Hausdorff locally convex space over `ℝ` or `ℂ` has a separating dual, without a real
 structure in the hypotheses (README §0.1). -/
@@ -90,9 +90,11 @@ instance (priority := 100) CompleteSpace.sequentiallyCompleteSpace {X : Type*} [
     [CompleteSpace X] : SequentiallyCompleteSpace X :=
   ⟨fun _ hu => cauchySeq_tendsto_of_complete hu⟩
 
+/-- A sanity check of the definition: with a countably generated uniformity, sequential
+completeness is completeness (README §0.3). -/
 theorem SequentiallyCompleteSpace.completeSpace {X : Type*} [UniformSpace X]
-    [(𝓤 X).IsCountablyGenerated] [SequentiallyCompleteSpace X] : CompleteSpace X := by
-  sorry
+    [(𝓤 X).IsCountablyGenerated] [SequentiallyCompleteSpace X] : CompleteSpace X :=
+  UniformSpace.complete_of_cauchySeq_tendsto SequentiallyCompleteSpace.cauchySeq_tendsto
 
 end Preliminaries
 
@@ -134,8 +136,8 @@ theorem exists_hasWeakIntervalIntegral {X : Type*} [AddCommGroup X] [Module 𝕜
     ∃ z, HasWeakIntervalIntegral 𝕜 γ a b z := by
   sorry
 
-/-- The fundamental theorem of calculus, second part [GN26, 1.1.12] (README §1.2). No
-completeness is needed. -/
+/-- The fundamental theorem of calculus, first part [GN26, 1.1.5] (README §1.2). No completeness
+is needed. -/
 theorem hasWeakIntervalIntegral_of_hasDerivWithinAt [Module ℝ E] [IsScalarTower ℝ 𝕜 E]
     [ContinuousSMul ℝ E] {γ γ' : ℝ → E} {a b : ℝ} (hab : a ≤ b)
     (hγ : ∀ t ∈ Icc a b, HasDerivWithinAt γ (γ' t) (Icc a b) t)
@@ -143,7 +145,7 @@ theorem hasWeakIntervalIntegral_of_hasDerivWithinAt [Module ℝ E] [IsScalarTowe
     HasWeakIntervalIntegral 𝕜 γ' a b (γ b - γ a) := by
   sorry
 
-/-- The fundamental theorem of calculus, first part [GN26, 1.1.5] (README §1.2). -/
+/-- The fundamental theorem of calculus, second part [GN26, 1.1.12] (README §1.2). -/
 theorem hasDerivWithinAt_weakIntervalIntegral [Module ℝ E] [IsScalarTower ℝ 𝕜 E]
     [ContinuousSMul ℝ E] [PolynormableSpace 𝕜 E] [T2Space E] {γ : ℝ → E} {J : Set ℝ}
     (hJ : J.OrdConnected) {a : ℝ} (ha : a ∈ J) (hγ : ContinuousOn γ J)
@@ -160,8 +162,8 @@ class MackeyCompleteSpace : Prop where
       {z | ∃ s ∈ Icc a b, ∃ t ∈ Icc a b, s ≠ t ∧ z = ((t - s : ℝ) : 𝕜)⁻¹ • (γ t - γ s)} →
     ∃ z, HasWeakIntervalIntegral 𝕜 γ a b z
 
-/-- [GN26, 1.1.18(a)] (README §1.3). -/
-instance SequentiallyCompleteSpace.mackeyCompleteSpace {X : Type*} [AddCommGroup X] [Module 𝕜 X]
+/-- [GN26, 1.1.18(a)] (README §1.3). The README registers it as an instance. -/
+theorem SequentiallyCompleteSpace.mackeyCompleteSpace {X : Type*} [AddCommGroup X] [Module 𝕜 X]
     [UniformSpace X] [IsUniformAddGroup X] [ContinuousSMul 𝕜 X] [PolynormableSpace 𝕜 X]
     [T2Space X] [SequentiallyCompleteSpace X] : MackeyCompleteSpace 𝕜 X := by
   sorry
@@ -465,10 +467,22 @@ theorem ContDiffWithinAt.prodMk {n : ℕ∞} {f : E → F} {g : E → G} {s : Se
     LC.ContDiffWithinAt 𝕜 n (fun y ↦ (f y, g y)) s x := by
   sorry
 
-theorem contDiffWithinAt_pi {ι : Type*} {F' : ι → Type*} [∀ i, AddCommGroup (F' i)]
+/-- Componentwise at a point, for a finite index type (README §3.4). For an infinite index type
+the neighbourhoods of the components may shrink to the point, and the statement fails. -/
+theorem contDiffWithinAt_pi {ι : Type*} [Fintype ι] {F' : ι → Type*} [∀ i, AddCommGroup (F' i)]
     [∀ i, Module 𝕜 (F' i)] [∀ i, TopologicalSpace (F' i)] [∀ i, IsTopologicalAddGroup (F' i)]
     [∀ i, ContinuousSMul 𝕜 (F' i)] {n : ℕ∞} {f : E → ∀ i, F' i} {s : Set E} {x : E} :
     LC.ContDiffWithinAt 𝕜 n f s x ↔ ∀ i, LC.ContDiffWithinAt 𝕜 n (fun y ↦ f y i) s x := by
+  sorry
+
+/-- Componentwise on a common domain, for an arbitrary index type [GN26, 1.3.3, 1.4.6]
+(README §3.4). -/
+theorem contDiffOn_pi {ι : Type*} {F' : ι → Type*} [∀ i, AddCommGroup (F' i)]
+    [∀ i, Module 𝕜 (F' i)] [∀ i, TopologicalSpace (F' i)] [∀ i, IsTopologicalAddGroup (F' i)]
+    [∀ i, ContinuousSMul 𝕜 (F' i)] [∀ i, PolynormableSpace 𝕜 (F' i)] [∀ i, T2Space (F' i)]
+    {n : ℕ∞} {f : E → ∀ i, F' i} {s : Set E} (hs : IsLocallyConvexSet 𝕜 s)
+    (hd : s ⊆ closure (interior s)) :
+    LC.ContDiffOn 𝕜 n f s ↔ ∀ i, LC.ContDiffOn 𝕜 n (fun y ↦ f y i) s := by
   sorry
 
 theorem ContDiffOn.prodMap {E₂ F₂ : Type*} [AddCommGroup E₂] [Module 𝕜 E₂] [TopologicalSpace E₂]
@@ -522,8 +536,9 @@ theorem LC.contDiffOn_iff_of_finiteDimensional [FiniteDimensional 𝕜 E] {k : �
     LC.ContDiffOn 𝕜 k f s ↔ _root_.ContDiffOn 𝕜 (k : WithTop ℕ∞) f s := by
   sorry
 
-/-- The order shift of §5.1 cannot be removed: on `ℓ²`, `x ↦ (n⁻ᵏ sin (n xₙ))ₙ` is Bastiani `C^k`
-and not Fréchet `C^k` (README §4.1, Checks). -/
+/-- The order shift of §4.1 cannot be removed: for `k ≥ 1`, on `ℓ²`,
+`x ↦ ((n + 1)⁻ᵏ sin ((n + 1) xₙ))ₙ` is Bastiani `C^k` and not Fréchet `C^k`
+(README §4.1, Checks). -/
 theorem exists_lcContDiff_not_contDiff (k : ℕ) (hk : 1 ≤ k) :
     ∃ f : lp (fun _ : ℕ ↦ ℝ) 2 → lp (fun _ : ℕ ↦ ℝ) 2,
       LC.ContDiff ℝ k f ∧ ¬ _root_.ContDiff ℝ (k : WithTop ℕ∞) f := by
@@ -563,6 +578,26 @@ theorem taylor_hasWeakIntervalIntegral [PolynormableSpace 𝕜 F] [T2Space F] {k
 
 variable {E₂ : Type*} [AddCommGroup E₂] [Module 𝕜 E₂] [TopologicalSpace E₂]
   [IsTopologicalAddGroup E₂] [ContinuousSMul 𝕜 E₂]
+
+/-- **Differentiation under the integral sign** [GN26, 1.3.23, 1.4.15] (README §5.3): if the
+differentials of the `f (·, t)` are jointly continuous in `(x, t, v)` and the weak integrals of
+`f (x, ·)` and of these differentials exist, then `x ↦ ∫_a^b f (x, t) dt` is `C^k`, and its
+differentials are the weak integrals of the differentials of the `f (·, t)`. -/
+theorem contDiffOn_weakIntervalIntegral [PolynormableSpace 𝕜 F] [T2Space F] {k : ℕ∞}
+    {f : E × ℝ → F} {s : Set E} (hs : IsLocallyConvexSet 𝕜 s) (hd : s ⊆ closure (interior s))
+    {a b : ℝ} (hf : ∀ t ∈ uIcc a b, LC.ContDiffOn 𝕜 k (fun x ↦ f (x, t)) s)
+    (hcont : ∀ j : ℕ, (j : ℕ∞) ≤ k → ContinuousOn
+      (fun q : (E × ℝ) × (Fin j → E) ↦
+        LC.iteratedFDerivWithin 𝕜 j (fun x ↦ f (x, q.1.2)) s q.1.1 q.2)
+      ((s ×ˢ uIcc a b) ×ˢ univ))
+    (hex : ∀ j : ℕ, (j : ℕ∞) ≤ k → ∀ x ∈ s, ∀ v : Fin j → E, ∃ z, HasWeakIntervalIntegral 𝕜
+      (fun t ↦ LC.iteratedFDerivWithin 𝕜 j (fun y ↦ f (y, t)) s x v) a b z) :
+    LC.ContDiffOn 𝕜 k (fun x ↦ weakIntervalIntegral 𝕜 (fun t ↦ f (x, t)) a b) s ∧
+      ∀ j : ℕ, (j : ℕ∞) ≤ k → ∀ x ∈ s, ∀ v : Fin j → E,
+        HasWeakIntervalIntegral 𝕜 (fun t ↦ LC.iteratedFDerivWithin 𝕜 j (fun y ↦ f (y, t)) s x v) a b
+          (LC.iteratedFDerivWithin 𝕜 j (fun y ↦ weakIntervalIntegral 𝕜 (fun t ↦ f (y, t)) a b) s x
+            v) := by
+  sorry
 
 variable (𝕜) in
 /-- `C^{k,ℓ}` maps on `s ×ˢ t` [GN26, 1.7.17] (README §5.4): continuous mixed directional
@@ -616,6 +651,54 @@ theorem LC.exists_contDiffOn_localInverse [CompleteSpace E] [CompleteSpace F] {k
 
 end InverseFunction
 
+section Parameters
+
+variable {E : Type*} [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] [IsTopologicalAddGroup E]
+  [ContinuousSMul 𝕜 E] [PolynormableSpace 𝕜 E] [T2Space E]
+variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
+
+/-- **Fixed points with parameters** [GN26, 2.3.26(a), 2.3.27(a)] (README §6.1): the fixed points
+of a uniform family of contractions of a nonempty closed convex set depend `C^k` on the parameter
+when the family is `C^k`; at `k = 0`, continuously when it is continuous. -/
+theorem LC.contDiffOn_fixedPoint {k : ℕ∞} {P : Set E} (hP : IsLocallyConvexSet 𝕜 P)
+    (hdP : P ⊆ closure (interior P)) {U : Set F} (hUc : IsClosed U) (hUcv : Convex 𝕜 U)
+    (hdU : U ⊆ closure (interior U)) (hUne : U.Nonempty) {f : E × F → F}
+    (hmaps : ∀ p ∈ P, MapsTo (fun y ↦ f (p, y)) U U) {θ : NNReal} (hθ : θ < 1)
+    (hlip : ∀ p ∈ P, LipschitzOnWith θ (fun y ↦ f (p, y)) U)
+    (hf : LC.ContDiffOn 𝕜 k f (P ×ˢ U)) :
+    ∃ φ : E → F, (∀ p ∈ P, φ p ∈ U ∧ f (p, φ p) = φ p) ∧ LC.ContDiffOn 𝕜 k φ P := by
+  sorry
+
+/-- **Inverse function theorem with parameters** [GN26, 2.3.34] (README §6.1): near `(x₀, y₀)`,
+`ψ (x, y) = (x, f (x, y))` is injective on `(U ∩ u) ×ˢ V₀`, its image is open in
+`(U ∩ u) ×ˢ univ`, and the second component of its inverse is `C^k` there. -/
+theorem LC.exists_contDiffOn_localInverse_param {k : ℕ∞} (hk : 2 ≤ k) {U : Set E} {V : Set F}
+    (hU : IsLocallyConvexSet 𝕜 U) (hd : U ⊆ closure (interior U)) (hV : IsOpen V)
+    {f : E × F → F} (hf : LC.ContDiffOn 𝕜 k f (U ×ˢ V)) {x₀ : E} {y₀ : F} (hx : x₀ ∈ U)
+    (hy : y₀ ∈ V) (e : F ≃L[𝕜] F)
+    (he : LC.fderivWithin 𝕜 (fun y ↦ f (x₀, y)) V y₀ = (e : F →L[𝕜] F)) :
+    ∃ u : Set E, IsOpen u ∧ x₀ ∈ u ∧ ∃ V₀ ⊆ V, IsOpen V₀ ∧ y₀ ∈ V₀ ∧
+      InjOn (fun q : E × F ↦ (q.1, f q)) ((U ∩ u) ×ˢ V₀) ∧
+      (∃ w : Set (E × F), IsOpen w ∧
+        (fun q : E × F ↦ (q.1, f q)) '' ((U ∩ u) ×ˢ V₀) = ((U ∩ u) ×ˢ univ) ∩ w) ∧
+      ∃ χ : E × F → F, LC.ContDiffOn 𝕜 k χ ((fun q : E × F ↦ (q.1, f q)) '' ((U ∩ u) ×ˢ V₀)) ∧
+        ∀ q ∈ (U ∩ u) ×ˢ V₀, χ (q.1, f q) = q.2 := by
+  sorry
+
+/-- **Implicit function theorem** [GN26, 2.3.40] (README §6.1): near `(x₀, y₀)` the zero set of
+`f` is the graph of a `C^k` map on `U ∩ u`. -/
+theorem LC.exists_implicitFunction {k : ℕ∞} (hk : 2 ≤ k) {U : Set E} {V : Set F}
+    (hU : IsLocallyConvexSet 𝕜 U) (hd : U ⊆ closure (interior U)) (hV : IsOpen V)
+    {f : E × F → F} (hf : LC.ContDiffOn 𝕜 k f (U ×ˢ V)) {x₀ : E} {y₀ : F} (hx : x₀ ∈ U)
+    (hy : y₀ ∈ V) (hz : f (x₀, y₀) = 0) (e : F ≃L[𝕜] F)
+    (he : LC.fderivWithin 𝕜 (fun y ↦ f (x₀, y)) V y₀ = (e : F →L[𝕜] F)) :
+    ∃ u : Set E, IsOpen u ∧ x₀ ∈ u ∧ ∃ V₀ ⊆ V, IsOpen V₀ ∧ y₀ ∈ V₀ ∧
+      ∃ g : E → F, LC.ContDiffOn 𝕜 k g (U ∩ u) ∧ MapsTo g (U ∩ u) V₀ ∧
+        ∀ x ∈ U ∩ u, ∀ y ∈ V₀, f (x, y) = 0 ↔ y = g x := by
+  sorry
+
+end Parameters
+
 /-- Beyond Banach spaces an invertible differential does not make a smooth map locally
 injective: on `ℝ^ℕ`, `x ↦ (xₙ - xₙ₊₁²)ₙ` (README §6.2). -/
 theorem not_injOn_of_fderiv_eq_id :
@@ -634,15 +717,18 @@ theorem leftShift_ode_not_unique :
       ∀ ε > 0, ∃ t ∈ Ioo (-ε) ε, η t ≠ 0 := by
   sorry
 
-set_option linter.concreteInstances false in
 /-- Non-existence for a linear differential equation on the finitely supported sequences, for
 every vector topology in which the right shift and the coordinates are continuous
-[GN26, Example 2.4.2] (README §6.2). -/
-theorem rightShift_ode_no_solution [TopologicalSpace (ℕ →₀ ℝ)] [IsTopologicalAddGroup (ℕ →₀ ℝ)]
-    [ContinuousSMul ℝ (ℕ →₀ ℝ)] (hA : Continuous (Finsupp.lmapDomain ℝ ℝ Nat.succ))
-    (heval : ∀ n : ℕ, Continuous (Finsupp.lapply (R := ℝ) (M := ℝ) n)) {ε : ℝ} (hε : 0 < ε) :
-    ¬ ∃ γ : ℝ → ℕ →₀ ℝ, γ 0 = Finsupp.single 0 1 ∧
-      ∀ t ∈ Ioo (-ε) ε, HasDerivAt γ (Finsupp.lmapDomain ℝ ℝ Nat.succ (γ t)) t := by
+[GN26, Example 2.4.2] (README §6.2). The space carries the topology as a type `V` identified
+with `ℕ →₀ ℝ` by a linear equivalence `e`. -/
+theorem rightShift_ode_no_solution {V : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
+    [IsTopologicalAddGroup V] [ContinuousSMul ℝ V] (e : V ≃ₗ[ℝ] (ℕ →₀ ℝ))
+    (hA : Continuous (e.symm.toLinearMap ∘ₗ Finsupp.lmapDomain ℝ ℝ Nat.succ ∘ₗ e.toLinearMap))
+    (heval : ∀ n : ℕ, Continuous (Finsupp.lapply (R := ℝ) (M := ℝ) n ∘ₗ e.toLinearMap))
+    {ε : ℝ} (hε : 0 < ε) :
+    ¬ ∃ γ : ℝ → V, γ 0 = e.symm (Finsupp.single 0 1) ∧ ∀ t ∈ Ioo (-ε) ε,
+      HasDerivAt γ ((e.symm.toLinearMap ∘ₗ Finsupp.lmapDomain ℝ ℝ Nat.succ ∘ₗ e.toLinearMap)
+        (γ t)) t := by
   sorry
 
 /-! ## Layer 7: the interface for manifolds -/
@@ -701,15 +787,33 @@ def LC.ModelWithCorners.prod {E' H' : Type*} [AddCommGroup E'] [Module 𝕜 E'] 
     (I : LC.ModelWithCorners 𝕜 E H) (I' : LC.ModelWithCorners 𝕜 E' H') :
     LC.ModelWithCorners 𝕜 (E × E') (ModelProd H H') where
   toPartialEquiv := I.toPartialEquiv.prod I'.toPartialEquiv
-  source_eq := by sorry
-  convex_range' := by sorry
-  nonempty_interior' := by sorry
-  continuous_toFun := by sorry
-  continuous_invFun := by sorry
+  source_eq := by simp [I.source_eq, I'.source_eq]
+  convex_range' := by
+    have : range (I.toPartialEquiv.prod I'.toPartialEquiv) =
+        range I.toPartialEquiv ×ˢ range I'.toPartialEquiv := by
+      ext ⟨a, b⟩
+      simp [Prod.ext_iff]
+    rw [this]
+    exact I.convex_range'.prod I'.convex_range'
+  nonempty_interior' := by
+    have : range (I.toPartialEquiv.prod I'.toPartialEquiv) =
+        range I.toPartialEquiv ×ˢ range I'.toPartialEquiv := by
+      ext ⟨a, b⟩
+      simp [Prod.ext_iff]
+    rw [this, interior_prod_eq]
+    exact I.nonempty_interior'.prod I'.nonempty_interior'
+  continuous_toFun := I.continuous_toFun.prodMap I'.continuous_toFun
+  continuous_invFun := I.continuous_invFun.prodMap I'.continuous_invFun
 
 section Normed
 
 variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
+
+/-- The range of a Mathlib model is convex over `𝕜` (README §7.1), from Mathlib's
+`ModelWithCorners.convex_range` and `convex_RCLike_iff_convex_real`. -/
+theorem LC.convex_range_ofNormed (I : _root_.ModelWithCorners 𝕜 E' H) :
+    Convex 𝕜 (range I.toPartialEquiv) := by
+  sorry
 
 /-- A Mathlib model with corners on a normed space is a model in the sense of this roadmap
 (README §7.1). -/
@@ -717,7 +821,7 @@ def LC.ModelWithCorners.ofNormed (I : _root_.ModelWithCorners 𝕜 E' H) :
     LC.ModelWithCorners 𝕜 E' H where
   toPartialEquiv := I.toPartialEquiv
   source_eq := I.source_eq
-  convex_range' := by sorry
+  convex_range' := LC.convex_range_ofNormed I
   nonempty_interior' := I.nonempty_interior'
   continuous_toFun := I.continuous_toFun
   continuous_invFun := I.continuous_invFun
@@ -725,37 +829,64 @@ def LC.ModelWithCorners.ofNormed (I : _root_.ModelWithCorners 𝕜 E' H) :
 instance : Coe (_root_.ModelWithCorners 𝕜 E' H) (LC.ModelWithCorners 𝕜 E' H) :=
   ⟨LC.ModelWithCorners.ofNormed⟩
 
+/-- On a normed space every model of this roadmap comes from exactly one Mathlib model
+(README §7.1): the inverse keeps the partial equivalence and turns `Convex 𝕜` into Mathlib's
+field `convex_range'` through `Convex.convex_isRCLikeNormedField`. -/
+theorem LC.ModelWithCorners.ofNormed_bijective :
+    Bijective (LC.ModelWithCorners.ofNormed : _root_.ModelWithCorners 𝕜 E' H → _) := by
+  sorry
+
 /-- On a normed space the two notions of model with corners are the same (README §7.1). -/
 def LC.ModelWithCorners.equivNormed :
-    _root_.ModelWithCorners 𝕜 E' H ≃ LC.ModelWithCorners 𝕜 E' H where
-  toFun := LC.ModelWithCorners.ofNormed
-  invFun I :=
-    { toPartialEquiv := I.toPartialEquiv
-      source_eq := I.source_eq
-      convex_range' := by sorry
-      nonempty_interior' := I.nonempty_interior'
-      continuous_toFun := I.continuous_toFun
-      continuous_invFun := I.continuous_invFun }
-  left_inv _ := by sorry
-  right_inv _ := by sorry
+    _root_.ModelWithCorners 𝕜 E' H ≃ LC.ModelWithCorners 𝕜 E' H :=
+  Equiv.ofBijective _ LC.ModelWithCorners.ofNormed_bijective
 
 end Normed
 
 variable (n : ℕ∞) (I : LC.ModelWithCorners 𝕜 E H)
 
+/-- The law `comp` of `LC.contDiffPregroupoid` (README §7.2), by `LC.ContDiffOn.comp`: the target
+set `I.symm ⁻¹' v ∩ range I` is locally convex. -/
+theorem LC.contDiffPregroupoid_comp [PolynormableSpace 𝕜 E] [T2Space E] {f g : H → H}
+    {u v : Set H} (hf : LC.ContDiffOn 𝕜 n (I ∘ f ∘ I.symm) (I.symm ⁻¹' u ∩ range I))
+    (hg : LC.ContDiffOn 𝕜 n (I ∘ g ∘ I.symm) (I.symm ⁻¹' v ∩ range I)) (hu : IsOpen u)
+    (hv : IsOpen v) (huv : IsOpen (u ∩ f ⁻¹' v)) :
+    LC.ContDiffOn 𝕜 n (I ∘ (g ∘ f) ∘ I.symm) (I.symm ⁻¹' (u ∩ f ⁻¹' v) ∩ range I) := by
+  sorry
+
+/-- The law `id_mem` of `LC.contDiffPregroupoid` (README §7.2). -/
+theorem LC.contDiffPregroupoid_id :
+    LC.ContDiffOn 𝕜 n (I ∘ id ∘ I.symm) (I.symm ⁻¹' univ ∩ range I) := by
+  sorry
+
+/-- The law `locality` of `LC.contDiffPregroupoid` (README §7.2). -/
+theorem LC.contDiffPregroupoid_locality {f : H → H} {u : Set H} (hu : IsOpen u)
+    (h : ∀ x ∈ u, ∃ v, IsOpen v ∧ x ∈ v ∧
+      LC.ContDiffOn 𝕜 n (I ∘ f ∘ I.symm) (I.symm ⁻¹' (u ∩ v) ∩ range I)) :
+    LC.ContDiffOn 𝕜 n (I ∘ f ∘ I.symm) (I.symm ⁻¹' u ∩ range I) := by
+  sorry
+
+/-- The law `congr` of `LC.contDiffPregroupoid` (README §7.2). -/
+theorem LC.contDiffPregroupoid_congr {f g : H → H} {u : Set H} (hu : IsOpen u)
+    (hfg : ∀ x ∈ u, g x = f x) (hf : LC.ContDiffOn 𝕜 n (I ∘ f ∘ I.symm) (I.symm ⁻¹' u ∩ range I)) :
+    LC.ContDiffOn 𝕜 n (I ∘ g ∘ I.symm) (I.symm ⁻¹' u ∩ range I) := by
+  sorry
+
 /-- Mathlib's `contDiffPregroupoid`, with the Bastiani calculus (README §7.2). -/
 def LC.contDiffPregroupoid [PolynormableSpace 𝕜 E] [T2Space E] : Pregroupoid H where
   property f s := LC.ContDiffOn 𝕜 n (I ∘ f ∘ I.symm) (I.symm ⁻¹' s ∩ range I)
-  comp := by sorry
-  id_mem := by sorry
-  locality := by sorry
-  congr := by sorry
+  comp hf hg hu hv huv := LC.contDiffPregroupoid_comp n I hf hg hu hv huv
+  id_mem := LC.contDiffPregroupoid_id n I
+  locality hu h := LC.contDiffPregroupoid_locality n I hu h
+  congr hu hfg hf := LC.contDiffPregroupoid_congr n I hu hfg hf
 
 /-- Mathlib's `contDiffGroupoid`, with the Bastiani calculus (README §7.2). -/
 def LC.contDiffGroupoid [PolynormableSpace 𝕜 E] [T2Space E] : StructureGroupoid H :=
   Pregroupoid.groupoid (LC.contDiffPregroupoid n I)
 
-instance [PolynormableSpace 𝕜 E] [T2Space E] :
+/-- The groupoid is closed under restriction (README §7.2); the README registers this as an
+instance. -/
+theorem LC.closedUnderRestriction_contDiffGroupoid [PolynormableSpace 𝕜 E] [T2Space E] :
     ClosedUnderRestriction (LC.contDiffGroupoid n I) := by
   sorry
 
