@@ -42,11 +42,9 @@ functional, or characters of `U(1)` with weight and tame part.
 * Singular forms (5.3): it needs the Fourier coefficients `f_{D,T}` of 5.1 (a) of a function on an
   adelic unitary group, which average the function against an additive character over the central
   unipotent elements `z_D(M)` attached to an isotropic frame.
-* The constant term along a line (6.8) and the continuation and functional equation in absolute
-  values (6.9): they need split tame characters of `U(1)` with their partial L-functions
-  `L^S(x, ν)`, and 6.8 theta integrals of unitary pairs; 6.9 is about these partial L-functions
-  on a real half-line, which neither library defines, and is derived from Hecke's continuation
-  and functional equation for the base change (`AnalyticNumberTheoryPartI §2.3a`).
+* The constant term along a line (6.8), with the cone integrals of determinant vectors (6.7): it
+  needs split tame characters of `U(1)` with their partial L-functions `L^S(x, ν)`, and theta
+  integrals of unitary pairs.
 -/
 
 namespace TauCetiRoadmap.ShortGRH.SiegelWeilAndRallisFormulasOnUnitaryGroups

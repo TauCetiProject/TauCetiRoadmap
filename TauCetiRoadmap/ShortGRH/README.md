@@ -22,6 +22,11 @@ five theorems: Mathlib's `RiemannHypothesis`; the same statement written out, ev
 `ζ` other than `−2, −4, …` has real part `1/2`; `L(s, χ) ≠ 0` for every Dirichlet character `χ` and
 every `s` with `Re s > 1/2`, except at `s = 1` for a principal character; every zero of `L(s, χ)`
 with `0 < Re s < 1` has real part `1/2`; and the case of primitive `χ` of the last.
+In SiegelWeilAndRallisFormulasOnUnitaryGroups §6.7 and DeterminantsOfThetaLiftChains §§3.6–3.8 the route is instead that
+of the community continuation of this proof, cited there as `[CommunityProof]`: the repository
+<https://github.com/leanprover-community/riemann-hypothesis> at commit
+`bc0e48a9c669ade0e5ddea93cbacb03a83c353d5`. In those sections, what this page says of `[ShortProof]` holds of
+`[CommunityProof]` wherever a section cites it.
 
 The family shares with RiemannHypothesisForDirichletLFunctions its end theorems and its general
 method, an upper bound for a sum over primes obtained by comparing the sizes and the divisibility of
@@ -423,7 +428,7 @@ library and from other roadmaps.
   Siegel–Weil and Rallis formulas on unitary groups as used: neighbours and genera of hermitian
   lattices, Siegel sets and reduction for unitary groups, local densities and the mass formula,
   Siegel's formula, the Siegel–Weil formula in Weil's range, Rallis inner product statements, the
-  functional equation of Hecke L-functions in the form used.
+  constant terms of theta integrals along an isotropic line.
 - [**Weil representations on Banach spaces of data**](WeilRepresentationsOnBanachSpacesOfData/README.md):
   the Weil representation and theta lifts as the route builds them: finite and adelic Heisenberg
   and Weil representations with Gauss sums and the Galois law, the Banach space of data with
