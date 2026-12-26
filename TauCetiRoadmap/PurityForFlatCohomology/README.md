@@ -686,6 +686,17 @@ gerbe by an abelian sheaf `A`; §4.3 `classifyingAbelianGerbe` (the neutral `A`-
 neutralizations and `h2Classification` (band-preserving equivalence classes of `A`-gerbes are in
 bijection with `H²(A)`, the neutral class being `0`). Used in §7.3 for gerbes under a finite locally
 free group and in §7.10 for the `𝔾_m`-gerbe of a torsion class of `H²(X, 𝔾_m)`. Assumed as stated there.
+§4.20, the class in `H²(A)` of an `A`-banded gerbe on an arbitrary site with the orientation fixed there,
+is used in §7.16 for the class of a gerbe of local splittings.
+
+### From TauCetiRoadmap.HeightsRationalPointsAndObstructions
+
+§2.30 twisted modules of weight `w` on `𝔾_m`-banded gerbes on the small étale site of an arbitrary
+scheme: pullback along maps of gerbes; the tautological module on the gerbe of local splittings of an
+Azumaya algebra, locally free of weight one and of rank its degree; and, for a finite locally free
+module `E` of weight one and constant positive rank `r`, the descent of `End(E)` to an Azumaya algebra of degree
+`r` with a band-preserving equivalence from the gerbe to the gerbe of local splittings of that algebra,
+so that the two have the same class. Used in §7.16. Assumed as stated there.
 
 ### From TauCetiRoadmap.EtaleCohomologyFoundations
 
@@ -2996,6 +3007,36 @@ kills their `n`-torsion for `i < d`.
   (a complete intersection that is not factorial), `T = 𝔾_m` and `d = 3`, `H^1(R, 𝔾_m) = 0` while
   `H^1(U_R, 𝔾_m) = Pic(U_R) ≅ ℤ`, so bijectivity in degree `1` fails.
 
+### 7.16 Twisted sheaves of a common rank on gerbes with torsion classes
+
+Prove: let `X` be a scheme with an ample invertible sheaf and `𝒢_1, …, 𝒢_m` be `𝔾_m`-gerbes on the small
+étale site of `X` with torsion classes `α_i` (AlgebraicModuliForArithmeticGeometry §4.3), and call a
+twisted sheaf on `𝒢_i` a locally free module of weight one in the sense of the twisted modules on
+`𝔾_m`-banded gerbes of HeightsRationalPointsAndObstructions §2.30. (a) The `r ≥ 1` for which `𝒢_i`
+carries a twisted sheaf of constant rank `r` form a nonempty set `R_i` closed under positive multiples.
+(b) Some `r` lies in every `R_i`. (c) For such a twisted sheaf `E` of rank `r`, by
+HeightsRationalPointsAndObstructions §2.30, `End(E)` descends to an Azumaya algebra of degree `r` and
+`𝒢_i` is equivalent, by a band-preserving equivalence, to the gerbe of local splittings of that algebra
+with the convention of that section; so the class of the algebra under the map from the Brauer group of
+Azumaya algebras to `H²(X, 𝔾_m)` of SchemeAndStackFoundations §2.22, which is the class of that gerbe
+(AlgebraicModuliForArithmeticGeometry §4.20), is `α_i`. Route: by
+§7.10 an Azumaya algebra `B` or its opposite has a gerbe of local splittings of class `α_i`, which is
+equivalent to `𝒢_i` (AlgebraicModuliForArithmeticGeometry §4.3); its tautological module, locally free
+of weight one, pulls back to a twisted sheaf on `𝒢_i` of rank the degree of `B`, which is constant on
+finitely many open and closed pieces, `X` being quasi-compact; copies on the pieces give constant rank
+and (a), a product of ranks gives (b), and (c) is the endomorphism algebra of a locally free module of
+weight one and constant positive rank, which descends to an Azumaya algebra of that degree.
+*Needs:* §7.10; HeightsRationalPointsAndObstructions §2.30; AlgebraicModuliForArithmeticGeometry §§4.3
+and 4.20; SchemeAndStackFoundations §2.22.
+
+**Checks.**
+- On `X = Spec ℝ` with the gerbe of the quaternions, `R = {2, 4, 6, …}`; on a neutral gerbe,
+  `R = {1, 2, …}`.
+- For `m = 0`, (b) holds with `r = 1`.
+- Torsion is needed: on a scheme with an ample invertible sheaf, a `𝔾_m`-gerbe whose class is not torsion
+  carries no twisted sheaf of positive constant rank `r`, since the class of the Azumaya algebra `End(E)`
+  would be killed by `r`.
+
 ### Examples
 
 For `R = k⟦x_1, …, x_5⟧/(x_1x_2 − x_3x_4 + x_5²)` (a four-dimensional hypersurface): §7.5 (from
@@ -3022,6 +3063,8 @@ Tau Ceti `TauCeti.AlgebraicGeometry.LineBundleClass`, `TauCeti.IsLocalRing.punct
 `TauCeti.IsRegularLocalRing.hasProjectiveDimensionLE`, `TauCeti.isRegularRing_of_isRegularLocalRing`,
 `TauCeti.AlgebraicGeometry.Spec.presheaf_map_leTop_bijective_of_flat`,
 `TauCeti.AlgebraicGeometry.tilde_toOpen_bijective_of_two_le_depth`, `TauCeti.IsRegularLocalRing.depth_eq_ringKrullDim`.
+
+§7.16 also uses HeightsRationalPointsAndObstructions §2.30 and AlgebraicModuliForArithmeticGeometry §4.20.
 
 ## Layer 8: Purity for the Brauer group and for tori on regular schemes
 
@@ -3436,6 +3479,8 @@ Mathlib `AlgebraicGeometry.QuasiCompact`, `Algebra.IsSeparable`.
 The roadmap below imports the sections named from here, which own them, instead of planning them
 (see Scope and ownership).
 
+- TwistedBundlesAndHermitianPencilsPartIV imports the Brauer comparison of §7.10 and the common rank
+  of twisted sheaves on finitely many gerbes with torsion classes of §7.16(b), used in its 7.5.
 - FlatCohomologyOfHenselianAndCompleteRings imports étale excision, the comparison with étale supports
   and continuity for fppf cohomology with supports (§§0.2–0.3), the vanishing in degrees `≥ 2` of
   flat cohomology of a perfect `𝔽_p`-algebra with coefficients of `p`-power order (§2.1), the
