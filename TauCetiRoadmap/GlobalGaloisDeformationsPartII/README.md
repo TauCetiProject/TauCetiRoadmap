@@ -1253,7 +1253,7 @@ The API has the following mathematical properties.
 - The determinant of a witness has finite order, including on constant-field Frobenius. A Teichmüller value in 𝔽₉× has order dividing 8, while 1+3 has infinite order in ℤ₃×.
 - Homothetic lattices give the same witness, while nonhomothetic lattices may give different actual reductions of one π. For an apartment interval of length 1 there are 2 nonsplit endpoint classes; after ramification index 2 there are 3 vertices with the new split interior class.
 
-*Needs:* AutomorphicLFunctionsAndLocalFactors §AL.3 and the function-field Langlands lattice witness contract; ArithmeticGaloisRepresentations §§1.1–1.2, 1.6–1.11.
+*Needs:* AutomorphicLFunctionsAndLocalFactors §AL.3.10.13 and the function-field Langlands lattice witness contract; ArithmeticGaloisRepresentations §§1.1–1.2, 1.6–1.11.
 
 **9.2 Automorphy from the lifting hypotheses.**
 Assume the arithmetic selection hypothesis of §3.2 for the lifting datum used below. For F a global function field of characteristic ℓ≠p, p≫n and `ρ̄:Γ_{F,S}→GL_n(k)` satisfying C1–C4, the actual residual representation is automorphic. Choose the fixed determinant to be the Teichmüller lift of detρ̄, hence finite order. Equal-characteristic local lifts exist, and since p∤n their determinants can be corrected by an n-th root in 1+ϖO. (FKP22, Theorem 8.1 and proof, p.38.)
@@ -1265,7 +1265,7 @@ One proof route proceeds as follows. Import the equal-characteristic local lifti
 - The Teichmüller determinant has finite order even on constant-field Frobenius. An arbitrary p-adic determinant would not meet the stated Lafforgue contract.
 - For p=3 and n=2, the power map on 1+3ℤ₃ has derivative 2, a unit, so a determinant correction has a unique square root. For n=3 that derivative is 0 modulo 3 and the argument is unavailable; the large-prime hypothesis includes p∤n. A finite Teichmüller determinant has order dividing |k×|.
 
-*Needs:* §9.1; §6.3; LocalGaloisDeformationRings §2.30; AutomorphicLFunctionsAndLocalFactors §AL.3 and the function-field Langlands lattice witness contract; ArithmeticGaloisDuality §R02.4.3 and the function-field Selmer numerics contract; FunctionFieldArithmetic §5.8.
+*Needs:* §9.1; §6.3; LocalGaloisDeformationRings §2.30; AutomorphicLFunctionsAndLocalFactors §AL.3.10.13 and the function-field Langlands lattice witness contract; ArithmeticGaloisDuality §R02.4.3 and the function-field Selmer numerics contract; FunctionFieldArithmetic §5.8.
 
 ### 9.3 Automorphy of irreducible, two-block and separated direct-sum residual representations
 
@@ -1294,7 +1294,7 @@ One proof route proceeds as follows. Apply maximal separation to the primitive d
 - For unequal block dimensions the two Hom invariant tests vanish automatically. The primitive determinant character still has to pass its cyclotomic-degree test.
 - For n₁=1,n₂=3, the two invariant Hom tests have dimensions 0 and 0 solely from unequal dimensions. The primitive determinant exponents are 3,−1, whose common-scalar value is c³c⁻³=1. If both orientations were inverse-cyclotomic coincidences, κ̄² would fix a block; the large cyclotomic degree rules out that bounded-order coincidence.
 
-*Needs:* §1.10; §1.8; §7.3; §7.1; §9.2; ArithmeticGaloisRepresentations §§7.2–7.7 and the small-dimensional extension splitting contract; AutomorphicLFunctionsAndLocalFactors §AL.3 and the function-field Langlands lattice witness contract.
+*Needs:* §1.10; §1.8; §7.3; §7.1; §9.2; ArithmeticGaloisRepresentations §§7.2–7.7 and the small-dimensional extension splitting contract; AutomorphicLFunctionsAndLocalFactors §AL.3.10.13 and the function-field Langlands lattice witness contract.
 
 **9.5 Automorphy of separated direct sums.**
 Assume the arithmetic selection hypothesis of §3.2 for the residual parabolic extension to which the global lifting theorem is applied. Let `ρ̄=⊕_{i=1}^r r_i` with r>1, each r_i absolutely irreducible of dimension n_i, p≫Σn_i, and r_i≄r_jψ for all i≠j and ψ∈{1,κ̄,κ̄⁻¹}. For `χ_ij=(det r_i)^{n_j}(det r_j)^{−n_i}`, require the joint condition [F(ζ_p):F(ζ_p)∩F(χ_ij:i≠j)]>b(n). Then ρ̄ is automorphic. Separate lower bounds for the pairwise fields do not replace the joint condition. (FKP22, Corollary 8.4 and Lemma A.9, pp.39–40,46–47.)
@@ -1306,7 +1306,7 @@ One proof route proceeds as follows. Apply the GL_n block criterion of §1.7 to 
 - For three blocks the character fields must be combined before taking their intersection with F(ζ_p); pairwise degrees alone do not prove the hypothesis.
 - For the three characters κ̄ψ²,κ̄ψ,1 with κ̄,ψ independent of order 10, the ψ and κ̄ψ intersections have degrees 1,1 and the κ̄ψ² intersection has degree 2, leaving cyclotomic degrees 10,10,5, while the compositum contains κ̄. The remaining joint cyclotomic degree is 1, so the joint bound fails even when each separate bound appears large.
 
-*Needs:* §1.7; §7.5; §7.1; §9.2; AutomorphicLFunctionsAndLocalFactors §AL.3 and the function-field Langlands lattice witness contract.
+*Needs:* §1.7; §7.5; §7.1; §9.2; AutomorphicLFunctionsAndLocalFactors §AL.3.10.13 and the function-field Langlands lattice witness contract.
 
 ### Examples
 
@@ -1314,7 +1314,7 @@ The Checks in §§9.2–9.5 give the worked examples for this layer.
 
 ### Dependencies
 
-AutomorphicLFunctionsAndLocalFactors §AL.3 and the function-field Langlands lattice witness contract; ArithmeticGaloisRepresentations §§1.1–1.2, 1.6–1.11; §9.1; §6.3; LocalGaloisDeformationRings §2.30; ArithmeticGaloisDuality §R02.4.3 and the function-field Selmer numerics contract; FunctionFieldArithmetic §5.8; §1.1; §1.2; §1.5; §9.2; §0.3; §1.10; §1.8; §7.3; §7.1; ArithmeticGaloisRepresentations §§7.2–7.7 and the small-dimensional extension splitting contract; §1.7; §7.5.
+AutomorphicLFunctionsAndLocalFactors §AL.3.10.13 and the function-field Langlands lattice witness contract; ArithmeticGaloisRepresentations §§1.1–1.2, 1.6–1.11; §9.1; §6.3; LocalGaloisDeformationRings §2.30; ArithmeticGaloisDuality §R02.4.3 and the function-field Selmer numerics contract; FunctionFieldArithmetic §5.8; §1.1; §1.2; §1.5; §9.2; §0.3; §1.10; §1.8; §7.3; §7.1; ArithmeticGaloisRepresentations §§7.2–7.7 and the small-dimensional extension splitting contract; §1.7; §7.5.
 
 ## Layer 10: Symplectic compatible systems and conditional scope
 
@@ -1400,7 +1400,7 @@ The following are supplied rather than constructed a second time here.
 - ArithmeticGaloisRepresentations §§1.6–1.11 and 7.7 own integral models, semisimplification, coefficient descent, uniqueness of absolutely irreducible lattices and finite-image representation theory; its §1.11 owns G-complete reducibility over an algebraically closed field and the Levi projection from a minimal parabolic as the G-semisimplification there, unique up to conjugacy, and the rational form of that projection over the finite field k itself is the narrowed finite-image semisimplification contract below. Its §7.4 and GlobalGaloisDeformations G7 own polarized representations and their tangent convention. The polarized criterion is an export, not an additional construction in this roadmap.
 - Chebotarev Layer 10 owns number-field density. FunctionFieldArithmetic §5.8 owns the degree-sensitive function-field theorem. Section 3.2 states the additional arithmetic selection hypothesis for an arbitrary positive-upper-density family and proves the elementary estimate assuming its conditional proportions.
 - AlgebraicModularFormsAndSerreWeights Layers 4–7 own Serre weights, Deligne–Serre lifting and classical Galois attachments. AutomorphicGaloisRepresentations owns the Hilbert attachments and local–global comparisons. SerreModularityByCompatibleSystems Layer S6 owns Serre modularity; ClassicalSerreModularity §I.1 owns the Skinner–Wiles ordinary lifting theorems, its target `I.1/residually-reducible-ordinary-lifting` being the theorem over ℚ of the introduction of Skinner–Wiles (1999), and OrdinaryAutomorphicFormsAndModularityLifting §5.3 owns the conditional Theorem B over totally real fields; GL2ModularityLifting §10.15 owns Pan's theorem, with the unconditional export specified below. The applications here retain the full lattice reduction.
-- AutomorphicLFunctionsAndLocalFactors §AL.3, “Leveled shtukas and ramified rank induction”, owns both directions of the global GLₙ Langlands correspondence. ModularityAndLanglandsExtensions §§2.28 and 2.48 own residual potential automorphy and compatible-system construction; AutomorphicSpectralTheory §7.1 owns solvable GLₙ base change and descent. ModularityAndLanglandsExtensions §4.2 owns ANT automorphy lifting in its source-primitivity form, and PotentialAutomorphyInfrastructurePartII §§7.3, 7.4 and 7.14 own the primitivity comparisons. Section 10.3 is their application to the lift of §10.1, not a second proof of compatible-system construction or monodromy independence.
+- AutomorphicLFunctionsAndLocalFactors §AL.3.10.13, “Leveled shtukas and ramified rank induction”, owns both directions of the global GLₙ Langlands correspondence. ModularityAndLanglandsExtensions §§2.28 and 2.48 own residual potential automorphy and compatible-system construction; AutomorphicSpectralTheory §7.1 owns solvable GLₙ base change and descent. ModularityAndLanglandsExtensions §4.2 owns ANT automorphy lifting in its source-primitivity form, and PotentialAutomorphyInfrastructurePartII §§7.3, 7.4 and 7.14 own the primitivity comparisons. Section 10.3 is their application to the lift of §10.1, not a second proof of compatible-system construction or monodromy independence.
 
 The unconditional independence assertion of FKP22 Lemma 3.7 is not a target. Section 2.9 states the valid joint-inertia criterion and its negative controls. The general reducible lifting results are conditional on the quantitative arithmetic selection hypothesis of §3.2, including repeated simple constituents; proving that hypothesis from C1–C4 is not asserted here. Pairwise field disjointness, individual cyclic images and Chebotarev alone do not provide this replacement. The intended lifting endpoints keep their full generality.
 
@@ -1602,9 +1602,9 @@ What GL2ModularityLifting must provide (the unconditional Pan–Fontaine–Mazur
 
 ### From TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors
 
-Consume §AL.3, “Leveled shtukas and ramified rank induction”, for both directions between cuspidal GLₙ automorphic representations with finite-order central character and irreducible finitely ramified p-adic Galois representations with finite-order determinant.
+Consume §AL.3.10.13, “Leveled shtukas and ramified rank induction”, for both directions between cuspidal GLₙ automorphic representations with finite-order central character and irreducible finitely ramified p-adic Galois representations with finite-order determinant.
 
-What AutomorphicLFunctionsAndLocalFactors must provide (the function-field Langlands lattice witness contract): At §AL.3 retain a finite coefficient field and a chosen stable integral lattice, with its full residual representation and residual coefficient embedding, in each direction of that correspondence.
+What AutomorphicLFunctionsAndLocalFactors must provide (the function-field Langlands lattice witness contract): At §AL.3.10.13 retain a finite coefficient field and a chosen stable integral lattice, with its full residual representation and residual coefficient embedding, in each direction of that correspondence.
 
 This is the exact arithmetic interface used in FKP22 §8, pp.37–38. It does not include the reducible lifting theorem, which is §9.2 here.
 
