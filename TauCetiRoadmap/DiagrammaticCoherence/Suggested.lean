@@ -15,6 +15,12 @@ using those APIs and a few simple definitions.
 
 The following headline theorems are not statable at the pins:
 
+* Layer 9's unframed unoriented geometric category and tensor, and the
+  forgetful comparison from the ribbon model, also need the independently
+  constructed collared interval/circle realization and isotopy carriers.
+  Their precise targets are in README 9.1–9.3. An endpoint matching or a
+  list of strands is not the geometric Hom type. No dummy carrier is used.
+
 * Layer 2 (C1), monoidal coherence: the free monoidal category on an arbitrary
   tensor signature with coupon generators and the independently defined category
   of progressive planar diagrams modulo relative isotopy are missing.
@@ -42,6 +48,11 @@ The following headline theorems are not statable at the pins:
   the ribbon target structure are missing. The closure, mirror and normalized
   ordinary-knot endpoints additionally need these evaluation and framing
   comparisons; bare scalar identities would not state those endpoints.
+
+Section 0.4 is a supporting strictification result kept in the README,
+including its comparison with the existing symmetric word model. Its
+signature is statable against the pinned monoidal APIs; it is not among
+the geometric headline theorems listed above.
 
 Layer 0's functor-level twist/pivotal comparison also needs the supplier's
 pivotal, twist and double-dual structures. The generic monoidal presentation
