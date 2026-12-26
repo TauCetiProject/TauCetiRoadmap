@@ -109,6 +109,68 @@ sum `∑_a Φ(a) Ψ(x − a)`; substitute and use `e(−(a + b)k/N) = e(−ak/N)
 *Needs:* Mathlib `ZMod.dft_apply`, `DiscreteConvolution.addRingConvolution_apply`,
 `tsum_fintype`. (Proved here.)
 
+### 1.3 The transform with values in an abelian group
+
+Let `N ≥ 1`, `Φ_N` the `N`-th cyclotomic polynomial, `A` an abelian group and `ζ` an endomorphism
+of `A` with `Φ_N(ζ) = 0`. Then `ζ^N = 1`, so `ζ` is an automorphism, `ζ^m` depends only on `m`
+modulo `N`, and `z ↦ ζ^z` is an action of `ℤ/N`; for `N = 2^b` with `b ≥ 1` the condition reads
+`ζ^(N/2) = −1`. Define `dftEnd ζ`, the transform of functions `x : ℤ/N → A`, by
+`dftEnd ζ x (z) = ∑_t ζ^(z t)(x(t))`, the exponent `z t` computed in `ℤ/N`. Prove `dftEnd_dftEnd`:
+
+- (i) `∑_(z ∈ ℤ/N) ζ^(z a) = 0` for every integer `a` not divisible by `N`. For `N > 1`, `A` an
+  integral domain and `ζ` the multiplication by a primitive `N`-th root of unity of `A` (a root of
+  `Φ_N`, Mathlib `IsPrimitiveRoot.isRoot_cyclotomic`), the case `a = 1` is Mathlib's
+  `IsPrimitiveRoot.geom_sum_eq_zero`.
+- (ii) With `ζ⁻¹ = ζ^(N − 1)`, `dftEnd ζ⁻¹ ∘ dftEnd ζ` and `dftEnd ζ ∘ dftEnd ζ⁻¹` are both
+  multiplication by `N`. The transform `dftEnd ζ` is injective if and only if `N x = 0` implies
+  `x = 0` in `A`, and bijective if and only if multiplication by `N` is bijective on `A`.
+
+Moreover:
+
+- (iii) For a finite abelian group `Γ` of exponent dividing `N` and `Γ* = Hom(Γ, ℤ/N)`:
+  `∑_(g ∈ Γ) ζ^(χ(g)) = 0` for `χ ≠ 0`, `∑_(χ ∈ Γ*) ζ^(χ(g)) = 0` for `g ≠ 0`, and the map
+  `x ↦ (χ ↦ ∑_g ζ^(χ(g))(x(g)))` followed by `y ↦ (g ↦ ∑_χ ζ^(−χ(g))(y(χ)))` is multiplication by
+  `|Γ*| = |Γ|`. For `N = p` prime, `Γ = W` a finite-dimensional vector space over the field of `p`
+  elements (so that `Γ*` is its dual) and `ζ` the multiplication by `ψ(1)` on a commutative ring
+  `Λ`, where `ψ` is a nondegenerate additive character of FourierDeligneTransform §0.1 (which gives
+  `Φ_p(ψ(1)) = 0`), `ζ^(χ(g))` is the multiplication by `ψ(χ(g))`: the first map is the finite
+  Fourier transform `𝔉_ψ` of FourierDeligneTransform §0.2, the second is `𝔉_(ψ⁻¹)`, and the
+  composite is the inversion stated there, read through `𝔉_(ψ⁻¹) t = (𝔉_ψ t) ∘ [−1]`. The
+  hypothesis here is weaker: on `Λ = ℤ/p`, `ζ = 1` has `Φ_p(1) = p = 0`, while `ψ(1) − 1 = 0` is not
+  a unit.
+- (iv) For an `R`-module `A` and an `R`-linear `ζ` the transforms are `R`-linear. For a complex
+  vector space `A` and `ζ` the multiplication by `exp(−2πi/N)`, `dftEnd ζ` is Mathlib's `ZMod.dft`,
+  and (ii) is equivalent to its inversion `ZMod.dft_dft`, `𝓕(𝓕f)(j) = N f(−j)`, since `dftEnd ζ⁻¹`
+  is `dftEnd ζ` followed by `z ↦ −z`.
+
+Route: `ζ^N = 1` because `Φ_N` divides `X^N − 1` (`Polynomial.cyclotomic.dvd_X_pow_sub_one`),
+evaluated at `ζ` in the commutative subring of `End(A)` that `ζ` generates. (i) Put
+`k = gcd(a, N)`, `d = N/k > 1`, `o = a/k`, prime to `d`, and `τ = ζ^k`, so that `τ^d = 1` and
+`ζ^(z a) = τ^(z o)`: the sum is `(N/d) ∑_(j<d) τ^(o j) = (N/d) ∑_(j<d) τ^j = (N/d) Ψ(ζ)` with
+`Ψ = ∑_(j<d) X^(k j)`. By `Polynomial.X_pow_sub_one_mul_prod_cyclotomic_eq_X_pow_sub_one_of_dvd`,
+`(X^k − 1) Ψ = X^N − 1` and `Ψ` is the product of the `Φ_m` over the divisors `m` of `N` that do
+not divide `k`; `N` is one of them, so `Φ_N` divides `Ψ` in `ℤ[X]` and `Ψ(ζ) = 0`. (ii) The
+coefficient of `x(v)` in `dftEnd ζ⁻¹ (dftEnd ζ x)(t)` is `∑_z ζ^(z (v − t))`: `N` for `v = t`, and
+`0` otherwise by (i); likewise for the other composite. If `N x₀ = 0` with `x₀ ≠ 0`, the constant
+function `x₀` has transform `0` (`N x₀` at `z = 0`, and `0` elsewhere by (i)); since `dftEnd ζ⁻¹`
+is `dftEnd ζ` followed by `z ↦ −z`, both are bijective exactly when multiplication by `N` is. (iii)
+A nonzero homomorphism to `ℤ/N` from `Γ`, or from `Γ*` (evaluation at `g ≠ 0`, as `Γ*` separates
+the points of `Γ`), has an image of some order `d > 1` and fibres of one size, so its sum is a
+multiple of `Ψ(ζ)` with `k = N/d`, which is `0` as in (i); the composite is computed as in (ii).
+
+**Checks.**
+- `N = 2`: `ζ = −1` on `ℤ` has `Φ_2(ζ) = ζ + 1 = 0`; `dftEnd ζ x = (x₀ + x₁, x₀ − x₁)` and its
+  square is multiplication by `2`. It is injective on `ℤ^2` but not onto, its image being
+  `{(m, n) : m ≡ n mod 2}`, as (ii) says since `2` is not bijective on `ℤ`. On `A = ℤ/2`,
+  `ζ = 1 = −1` has `Φ_2(ζ) = 2 = 0`, and the constant function `1` has transform `0`.
+- *`ζ^(N/2) = −1` does not suffice for `N = 6`.* `ζ = −1` on `ℤ` has `ζ³ = −1` but
+  `Φ_6(ζ) = ζ² − ζ + 1 = 3`, and `∑_(z<6) ζ^(2z) = 6 ≠ 0` with `a = 2` not divisible by `6`.
+- `N = 1`: `Φ_1 = X − 1` forces `ζ = 1`, the transform is the identity of `A`, and (i) is empty.
+
+*Needs:* Mathlib `Polynomial.cyclotomic`, `Polynomial.aeval`, `Polynomial.cyclotomic.dvd_X_pow_sub_one`,
+`Polynomial.X_pow_sub_one_mul_prod_cyclotomic_eq_X_pow_sub_one_of_dvd`, `ZMod.dft`, `ZMod.dft_dft`,
+`ZMod.stdAddChar`.
+
 ### Examples
 
 `N = 4` and `Φ = (1, 2, 0, 0)`: `Φ̂ = (3, 1 − 2i, −1, 1 + 2i)`,
@@ -213,6 +275,78 @@ the matrices under multiplication by `Matrix.circulant_mul`.
 *Needs:* Mathlib `AddMonoidAlgebra`, `AddMonoidAlgebra.lift`, `Matrix.circulant_mul`,
 `Matrix.circulant_single`, `Matrix.circulant_injective`, `Matrix.circulant_mul_comm`. (Proved
 here.)
+
+### 2.5 Rank bounds for convolutions with linear-map coefficients
+
+Let `K` be a field, `X` and `Z` finite-dimensional `K`-vector spaces, `f_i : X → Z` linear maps
+indexed by a finite set, with delays `δ_i ∈ ℕ`, and `T ≥ 1`, `N ≥ T + max_i δ_i` (`max ∅ = 0`).
+Define `opConv f δ T N`, the linear map `C : X^T → Z^N` sending `(x_r)_(r<T)` to the vector whose
+coordinate `n` is the sum of the `f_i(x_r)` over the pairs `(r, i)` with `r + δ_i = n`: the
+multiplication by `A = ∑_i f_i s^(δ_i)` on the polynomials `∑_r x_r s^r` of degree `< T` with
+coefficients in `X`. For `λ ∈ K` put `A(λ) = ∑_i λ^(δ_i) f_i`, with `0⁰ = 1`.
+
+- (i) *The bound at a point.* Prove `mul_finrank_map_le_finrank_map_opConv`: for every subspace
+  `U ⊆ X` and every `λ ∈ K`, `T · dim A(λ)(U) ≤ dim C(U^T)`. So `T · dim (∑_i f_i)(U) ≤ dim C(U^T)`
+  (`λ = 1`, the bound for consecutive times), and `T · dim f_j(U) ≤ dim C(U^T)` if `δ_j = 0` and
+  `δ_i ≠ 0` for `i ≠ j` (`λ = 0`, the triangular bound). Moreover `T · ρ ≤ dim C(U^T)`, where `ρ` is
+  the rank over the field `K(s)` of the family of the `A · u`, `u ∈ U` (polynomials in `s` with
+  coefficients in `Z`); `ρ ≥ dim A(λ)(U)` for every `λ ∈ K`, with equality for some `λ` if `K` is
+  infinite.
+- (ii) *The bound by the transform.* Prove `finrank_map_opConv_le_sum`: let `N` be invertible in
+  `K`, `v` an endomorphism of `Z` with `Φ_N(v) = 0` (`v^(N/2) = −1` if `N = 2^b`, `b ≥ 1`), `u` an
+  endomorphism of `X` with `f_i ∘ u = v ∘ f_i` for every `i`, and `R(z) = ∑_i v^(z δ_i) ∘ f_i` for
+  `0 ≤ z < N`. Then `dim C(U^T) ≤ ∑_z dim R(z)(U)` for every subspace `U` with `u(U) ⊆ U`. This
+  holds also for cyclic times (coordinates `r + δ_i` read modulo `N`, `T ≤ N`, any delays), for
+  which (i) can fail.
+- (iii) *Modules of finite length.* The bound at `λ` in (i) and the bound (ii) hold for modules of
+  finite length over a commutative ring, with length in place of `dim`, `λ` in the ring and, in
+  (ii), `N x = 0` only for `x = 0` in `Z` in place of the invertibility of `N`.
+- (iv) *The bound by values.* For `N` distinct points `λ_0, …, λ_(N−1)` of `K` (`N` invertible or
+  not) and every subspace `U`, `dim C(U^T) ≤ ∑_(k<N) dim A(λ_k)(U)`. For `v = ζ · id` with `ζ ∈ K` a
+  primitive `N`-th root of unity, `R(z) = A(ζ^z)` is the frequency response, and (ii) without
+  cyclic times is a case of this bound.
+- (v) *Comparisons.* For real `f_i`, `K = ℂ`, `v = exp(−2πi/N) · id`, `U = X`, `T = N` and cyclic
+  times, ConvolutionLayersAdjointsAndSpectra §2.1 (its case `n′ = 1`, the kernel at `p` being the sum
+  of the `f_i` with `δ_i ≡ −p`) block-diagonalises `C` with the blocks `R(z)`, so that (ii) is an
+  equality there; for `X = Z = ℂ` this is the diagonalisation of 2.1.
+
+Route: (i) Write `x = ∑_r y_r (s − λ)^r` and `A = ∑_e B_e (s − λ)^e`, `B_0 = A(λ)`: passing from the
+coefficients in powers of `s` to those in powers of `s − λ` is an automorphism of `X^T`, and of
+`Z^N`, with scalar entries, which preserves `U^T`. If `y_r = 0` for `r < m`, the coefficient of
+`(s − λ)^m` in `A · x` is `A(λ)(y_m)`. Let `W_m` be the image under `C` of the `x` with all
+`y_r ∈ U` and `y_r = 0` for `r < m`: that coefficient maps `W_m` onto `A(λ)(U)` and vanishes on
+`W_(m+1)`, so `dim W_m ≥ dim W_(m+1) + dim A(λ)(U)` (`LinearMap.finrank_range_add_finrank_ker`), with
+`W_0 = C(U^T)` and `W_T = 0`. For `ρ`: if `A · u_1, …, A · u_ρ` (`u_k ∈ U`) are independent over
+`K(s)`, the `T ρ` elements `s^r (A · u_k)`, `r < T`, of `C(U^T)` are independent over `K`; and the
+minors of the matrix of the `A · u_b` (bases `(u_b)` of `U` and of `Z`) are polynomials whose values
+at `λ` are the minors of the matrix of the `A(λ)(u_b)`, a nonzero polynomial having finitely many
+roots (`Polynomial.card_roots'`). (ii) With `dftEnd v` of 1.3 on `Z^(ℤ/N)`:
+`dftEnd v (C x)(z) = ∑_r ∑_i v^(z (r + δ_i))(f_i(x_r)) = R(z)(∑_r u^(z r)(x_r))`, which lies in
+`R(z)(U)`, and `dftEnd v` is injective by 1.3(ii), `N` being invertible; for cyclic times the same
+computation holds as `v^N = 1`. (iii) The routes of the bound at `λ` and of (ii) use only the
+additivity of `dim` on short exact sequences, which length has (`Module.length_eq_add_of_exact`),
+and 1.3(ii). (iv) A polynomial of degree `< N` with coefficients in `Z` that vanishes at `N`
+distinct points is `0` (`Polynomial.eq_zero_of_degree_lt_of_eval_finset_eq_zero`, coordinatewise),
+and the value of `A · x` at `λ_k` is `A(λ_k)(x(λ_k))`, which lies in `A(λ_k)(U)`.
+
+**Checks.**
+- *`λ = 1`, computed.* `X = Z = K` of characteristic `≠ 2`, `f_0 = f_1 = 1` with delays `0` and `1`,
+  `T = 2`, `N = 3`: `C(x_0, x_1) = (x_0, x_0 + x_1, x_1)` has rank `2`, and `A(1) = 2` gives
+  `T · dim A(1)(K) = 2`.
+- *`ρ` can exceed every value.* Over the field of `p` elements, `A = s^p − s` (`X = Z = K`) has
+  `A(λ) = 0` for every `λ` in the field, while `ρ = 1` and `dim C(K^T) = T`.
+- *Cyclic times break (i).* `X = Z = K`, `f = 1` and `−1` at delays `0` and `1`, `N = T = 2`,
+  `λ = 0`: the cyclic map is `(x_0, x_1) ↦ (x_0 − x_1, x_1 − x_0)`, of rank `1 < T · dim A(0)(K) = 2`.
+- *`v^(N/2) = −1` alone breaks (ii).* `N = 6` in a field of characteristic not `2` or `3`,
+  `v = −1`, `u = −1`, `f = 1` and `−1` at delays `0` and `2`, `T = 4`: `C` is multiplication by
+  `1 − s²`, injective, so `dim C(K^4) = 4`, while every `R(z) = 1 − (−1)^(2z) = 0`; here `v³ = −1`
+  but `Φ_6(v) = 3`.
+- *The bound by values.* For `A = 1 + s`, `T = 2` and `N = 3` distinct points, at most one of them
+  is `−1`, so `∑_k dim A(λ_k)(K) ≥ 2 = dim C(K^2)`.
+
+*Needs:* 1.3; Mathlib `LinearMap.pi`, `Submodule.pi`, `LinearMap.finrank_range_add_finrank_ker`,
+`Module.length`, `Module.length_eq_add_of_exact`, `Polynomial.card_roots'`,
+`Polynomial.eq_zero_of_degree_lt_of_eval_finset_eq_zero`.
 
 ### Examples
 

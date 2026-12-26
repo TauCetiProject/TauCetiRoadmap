@@ -182,3 +182,70 @@ theorem hasSum_oversampling {B T : ℝ} (hT : 0 < T) (φ : 𝓢(ℝ, ℂ))
   sorry
 
 end TauCetiRoadmap.SamplingAndDiscreteFourierAnalysis
+
+/-- 1.3 The discrete Fourier transform of functions `ZMod N → A` attached to an additive
+endomorphism `ζ` of an abelian group `A`: `dftEnd ζ x z = ∑_t ζ ^ (z t) (x t)`, the exponent `z t`
+computed in `ZMod N` and read as a natural number below `N`. -/
+def TauCetiRoadmap.SamplingAndDiscreteFourierAnalysis.dftEnd {N : ℕ} [NeZero N] {A : Type*}
+    [AddCommGroup A] (ζ : AddMonoid.End A) (x : ZMod N → A) (z : ZMod N) : A :=
+  ∑ t : ZMod N, (ζ ^ (z * t).val) (x t)
+
+/-- 1.3 Orthogonality and inversion for the transform with values in an abelian group: if `ζ` is an
+additive endomorphism of `A` with `Φ_N(ζ) = 0`, then `ζ ^ N = 1`; `∑_z ζ ^ (z a) = 0` for every
+nonzero `a` in `ZMod N`; the transforms of `ζ` and of `ζ⁻¹ = ζ ^ (N - 1)` compose, in either order,
+to multiplication by `N`; the transform of `ζ` is injective exactly when `N • a = 0` forces `a = 0`
+in `A`, and bijective exactly when multiplication by `N` is bijective on `A`. -/
+theorem TauCetiRoadmap.SamplingAndDiscreteFourierAnalysis.dftEnd_dftEnd {N : ℕ} [NeZero N]
+    {A : Type*} [AddCommGroup A] (ζ : AddMonoid.End A)
+    (hζ : Polynomial.aeval ζ (Polynomial.cyclotomic N ℤ) = 0) :
+    ζ ^ N = 1 ∧
+      (∀ a : ZMod N, a ≠ 0 → ∑ z : ZMod N, ζ ^ (z * a).val = 0) ∧
+      (∀ x : ZMod N → A,
+        TauCetiRoadmap.SamplingAndDiscreteFourierAnalysis.dftEnd (ζ ^ (N - 1))
+            (TauCetiRoadmap.SamplingAndDiscreteFourierAnalysis.dftEnd ζ x) = N • x ∧
+          TauCetiRoadmap.SamplingAndDiscreteFourierAnalysis.dftEnd ζ
+            (TauCetiRoadmap.SamplingAndDiscreteFourierAnalysis.dftEnd (ζ ^ (N - 1)) x) = N • x) ∧
+      (Function.Injective (TauCetiRoadmap.SamplingAndDiscreteFourierAnalysis.dftEnd (N := N) ζ) ↔
+        ∀ a : A, N • a = 0 → a = 0) ∧
+      (Function.Bijective (TauCetiRoadmap.SamplingAndDiscreteFourierAnalysis.dftEnd (N := N) ζ) ↔
+        Function.Bijective fun a : A => N • a) := by
+  sorry
+
+/-- 2.5 The convolution with linear-map coefficients: for linear maps `f i : X → Z` with delays
+`δ i`, the linear map `(Fin T → X) → (Fin N → Z)` whose coordinate `n` is the sum of the
+`f i (x r)` over the pairs `(r, i)` with `r + δ i = n`; it is the multiplication by
+`A = ∑_i f i s ^ (δ i)` on the polynomials `∑_r x r s ^ r` of degree below `T`. -/
+def TauCetiRoadmap.SamplingAndDiscreteFourierAnalysis.opConv {K X Z ι : Type*} [Field K]
+    [AddCommGroup X] [Module K X] [AddCommGroup Z] [Module K Z] [Fintype ι]
+    (f : ι → X →ₗ[K] Z) (δ : ι → ℕ) (T N : ℕ) : (Fin T → X) →ₗ[K] (Fin N → Z) :=
+  LinearMap.pi fun n : Fin N =>
+    ∑ r : Fin T, ∑ i : ι, if (r : ℕ) + δ i = n then (f i).comp (LinearMap.proj r) else 0
+
+/-- 2.5(i) The bound at a point: if `T ≥ 1` and `N ≥ T + δ i` for every `i`, then for every
+subspace `U` of `X` and every `λ ∈ K`, `T · dim A(λ)(U) ≤ dim C(U^T)`, where
+`A(λ) = ∑_i λ ^ (δ i) f i` and `C` is the convolution `opConv f δ T N`. -/
+theorem TauCetiRoadmap.SamplingAndDiscreteFourierAnalysis.mul_finrank_map_le_finrank_map_opConv
+    {K X Z ι : Type*} [Field K] [AddCommGroup X] [Module K X] [FiniteDimensional K X]
+    [AddCommGroup Z] [Module K Z] [FiniteDimensional K Z] [Fintype ι]
+    (f : ι → X →ₗ[K] Z) (δ : ι → ℕ) {T N : ℕ} (hT : 1 ≤ T) (hTN : T ≤ N)
+    (hδ : ∀ i, T + δ i ≤ N) (U : Submodule K X) (c : K) :
+    T * Module.finrank K (U.map (∑ i, c ^ δ i • f i)) ≤
+      Module.finrank K ((Submodule.pi Set.univ fun _ : Fin T => U).map
+        (TauCetiRoadmap.SamplingAndDiscreteFourierAnalysis.opConv f δ T N)) := by
+  sorry
+
+/-- 2.5(ii) The bound by the transform: if `N` is invertible in `K`, `v` is an endomorphism of `Z`
+with `Φ_N(v) = 0`, `u` an endomorphism of `X` with `f i ∘ u = v ∘ f i` for every `i`, and `U` a
+`u`-stable subspace, then `dim C(U^T) ≤ ∑_{z < N} dim R(z)(U)` with
+`R(z) = ∑_i v ^ (z δ i) ∘ f i`. -/
+theorem TauCetiRoadmap.SamplingAndDiscreteFourierAnalysis.finrank_map_opConv_le_sum
+    {K X Z ι : Type*} [Field K] [AddCommGroup X] [Module K X] [FiniteDimensional K X]
+    [AddCommGroup Z] [Module K Z] [FiniteDimensional K Z] [Fintype ι]
+    (f : ι → X →ₗ[K] Z) (δ : ι → ℕ) {T N : ℕ} (hT : 1 ≤ T) (hTN : T ≤ N)
+    (hδ : ∀ i, T + δ i ≤ N) (hN : (N : K) ≠ 0) (v : Module.End K Z)
+    (hv : Polynomial.aeval v (Polynomial.cyclotomic N K) = 0) (u : Module.End K X)
+    (hfu : ∀ i, (f i).comp u = v.comp (f i)) (U : Submodule K X) (hU : U.map u ≤ U) :
+    Module.finrank K ((Submodule.pi Set.univ fun _ : Fin T => U).map
+        (TauCetiRoadmap.SamplingAndDiscreteFourierAnalysis.opConv f δ T N)) ≤
+      ∑ z : Fin N, Module.finrank K (U.map (∑ i, (v ^ ((z : ℕ) * δ i)).comp (f i))) := by
+  sorry
