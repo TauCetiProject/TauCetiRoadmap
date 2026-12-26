@@ -746,9 +746,9 @@ API:
   `FDRep.cliffordSum`;
 - `e` is the number of copies of `V` in `Res_N W`; when `V` has scalar endomorphisms it is
   `finrank k (V ⟶ Res_N W)`, and in general that dimension is `e · finrank k (V ⟶ V)`.
-- the action behind the orbit statement: package `TauCeti.Representation.conjSubrep` as an action
+- the action behind the orbit statement: use `Representation.conjSubrepHom` for the action
   of `G` on the `N`-subrepresentations of `Res_N W` by order automorphisms, with value
-  `TauCeti.Representation.conjSubrepOrderIso g` at `g` (laws `conjSubrep_one` and
+  `Representation.conjSubrepOrderIso g` at `g` (laws `conjSubrep_one` and
   `conjSubrep_conjSubrep`), and the induced action `g · c = ρ(g)(c)` on the isotypic components of
   `Res_N W`. Prove first that `ρ(g)` carries the isotypic component of a simple
   `N`-subrepresentation `τ` onto that of `conjSubrep ρ g τ`, so that `ρ(g)(c)` is again a
@@ -756,8 +756,8 @@ API:
   component of a simple constituent `σ` is `TauCeti.inertia` of `σ`, and that
   `Representation.isotypicComponentsEquivQuotientInertia` is `G`-equivariant for left
   multiplication on `G ⧸ T`, hence is the orbit–stabilizer bijection
-  `MulAction.orbitEquivQuotientStabilizer`. *Needs:* `TauCeti.Representation.isAtom_conjSubrep_iff`,
-  `TauCeti.Representation.isotypicComponents_eq_range` (transitivity),
+  `MulAction.orbitEquivQuotientStabilizer`. *Needs:* `Representation.isAtom_conjSubrep_iff`,
+  `Representation.isotypicComponents_eq_range` (transitivity),
   `Representation.conjSubrepIsotypicComponent_eq_iff` or
   `Representation.mem_inertia_fdRepOf_toRepresentation_iff` (stabilizer),
   `Representation.isotypicComponentsEquivQuotientInertia_conjSubrepIsotypicComponent`
@@ -767,10 +767,10 @@ API:
   *In Tau Ceti:* `Representation.conjSubrepHom`, `Representation.isotypicComponentsMulAction`, `Representation.conjSubmoduleHom_isotypicComponent`, `Representation.isPretransitive_isotypicComponents`, `Representation.stabilizer_conjSubrepIsotypicComponent_one`, `Representation.isotypicComponentsEquivQuotientInertia_smul`.
 
 *Route.* Tau Ceti proves over every field that the isotypic components of `Res_N W` form one orbit
-under `G` (`TauCeti.Representation.exists_isAtom_forall_nonempty_linearEquiv_conjSubrep`), that
+under `G` (`Representation.exists_isAtom_forall_nonempty_linearEquiv_conjSubrep`), that
 they are indexed by `G ⧸ T` (`Representation.isotypicComponentsEquivQuotientInertia`), and that
 the Hom dimension into each is the same (`Representation.exists_forall_finrank_linearMap_eq`);
-semisimplicity of `Res_N W` is `TauCeti.Representation.isSemisimpleRepresentation_comp_subtype`.
+semisimplicity of `Res_N W` is `Representation.isSemisimpleRepresentation_comp_subtype`.
 Dividing the Hom dimension by `finrank k (V ⟶ V)`
 (`LinearEquiv.finrank_linearMap_eq_natCard_mul_finrank_end`) gives the number of copies, and
 assembling the components gives the isomorphism with `V.cliffordSum e`. Over an algebraically
@@ -826,7 +826,7 @@ scalar endomorphisms (§7.5); for a division algebra of endomorphisms it is the 
 theory of §7.6–§7.7. Neither enters the proof of the correspondence.
 *Needs:* Tau Ceti `TauCeti.inertia`, `TauCeti.le_inertia`, `TauCeti.indFDRep`,
 `TauCeti.finrank_indFDRep`, `FDRep.LiesOver`, `FDRep.indResFDRepHomEquiv`,
-`TauCeti.Representation.isSemisimpleRepresentation_comp_subtype`,
+`Representation.isSemisimpleRepresentation_comp_subtype`,
 `FDRep.liesOver_indFDRep_of_inertia`,
 `FDRep.nonempty_iso_of_liesOver_inertia_of_nonempty_iso_indFDRep`; Mathlib `isotypicComponent`;
 §5.2.
@@ -842,6 +842,88 @@ theory of §7.6–§7.7. Neither enters the proof of the correspondence.
   conjugation, so its inertia group is `S₃`, and `Irr(S₃ | U)` is the standard representation
   alone; over `ℂ` each constituent `λ`, `λ²` of `U` has inertia group `A₃`.
 
+### 5.4 Semisimplicity through finite-index subgroups
+
+Let k be a field, G an arbitrary group, H a subgroup of finite index, and V a k-linear
+representation of G. The index hypotheses below are the semisimplicity assumptions for this
+section. Use Mathlib's `Representation k G V`, `ρ.comp H.subtype`,
+`Representation.IsSemisimpleRepresentation`, `Subgroup.FiniteIndex`, `H.index` and
+`H.normalCore`. Semisimplicity means every invariant subspace has an invariant complement;
+it does not require finitely many simple summands or finite dimension.
+
+**Supplied semisimplicity theorems.** Tau Ceti's
+[`Representation.isSemisimpleRepresentation_of_comp_subtype`](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/RepresentationTheory/Subrepresentation/RelativeMaschke.lean#L50)
+is the relative Maschke theorem: with `[NeZero (H.index : k)]`, semisimplicity of
+`ρ.comp H.subtype` implies semisimplicity of ρ, without normality of H or finite dimension of V.
+The explicit assumption `IsUnit (H.index : k)` supplies that instance by `⟨hindex.ne_zero⟩`.
+
+For a normal subgroup N ≤ H, Tau Ceti's
+[`Representation.isSemisimpleRepresentation_comp_subtype_of_normal_le`](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/RepresentationTheory/Semisimple/Restriction.lean#L73)
+supplies restriction to H when V is finite-dimensional and semisimple over G and
+`[NeZero ((N.subgroupOf H).index : k)]`. Take N = `H.normalCore`, with inclusion
+`H.normalCore_le`; the required index is `H.normalCore.relIndex H`. This theorem already
+combines normal restriction with relative Maschke ascent inside H. Normal restriction itself is
+`Representation.isSemisimpleRepresentation_comp_subtype`, with no index-invertibility assumption.
+
+**Characteristic-zero consequence.** For `[CharZero k]` and finite-dimensional V,
+ρ is semisimple if and only if `ρ.comp H.subtype` is semisimple. The two directions are direct
+applications of the supplied theorems above: Mathlib's `Subgroup.finiteIndex_normalCore` and
+finite relative index give positive indices for H in G and `H.normalCore.subgroupOf H` in H;
+`Nat.cast_ne_zero` makes their casts nonzero in k. This detects objects of the full subcategory
+of semisimple finite-dimensional representations. It does not assert that restriction is an
+equivalence of representation categories.
+
+**Normalized averaging on intertwining maps.** The construction to add is a native k-linear map
+from `Representation.IntertwiningMap (ρ.comp H.subtype) (σ.comp H.subtype)` to
+`Representation.IntertwiningMap ρ σ`, for G-representations ρ and σ and
+`hindex : IsUnit (H.index : k)`. With d = [G:H], its underlying linear map is
+
+`Av_H^G(p) = d⁻¹ • Representation.relNorm (Representation.linHom ρ σ) H p`.
+
+The native relative norm is the sum over left cosets rH of
+`σ(r) ∘ p ∘ ρ(r⁻¹)`. Its G-equivariance is supplied by
+[`Representation.relNorm_linHom_apply_comm`](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/RepresentationTheory/RelativeNorm.lean#L268);
+`Representation.relNormInvariants` supplies the linear map on invariant spaces. Package the
+normalized map on native intertwining maps, with underlying-map and evaluation formulas,
+zero, addition and scalar-multiplication laws, and its value on an already G-equivariant map.
+For G-equivariant maps a : V′ → V and b : W → W′, prove
+`Av(b ∘ p ∘ a) = b ∘ Av(p) ∘ a`. In particular, for a G-equivariant inclusion i : U → V and
+an H-equivariant retraction p with p ∘ i = id, prove Av(p) ∘ i = id.
+The projection statement is supplied at the linear-map level by
+`Representation.isProj_inv_index_smul_relNorm_linHom`. These constructions use the native
+representation and intertwining-map types; G itself and the carriers can be infinite.
+
+The characteristic-zero consequence applies to monodromy representations and, given the
+normal inclusion Pₙ ◁ Bₙ with quotient Sₙ, to pure/full braid semisimplicity comparisons.
+Those are consumers of the criterion; constructing the groups and any geometric descent
+belong to their respective roadmaps.
+
+*Needs:* Tau Ceti `Representation.isSemisimpleRepresentation_of_comp_subtype`,
+`Representation.isSemisimpleRepresentation_comp_subtype`,
+`Representation.isSemisimpleRepresentation_comp_subtype_of_normal_le`, `Representation.relNorm`,
+`Representation.relNormInvariants`, `Representation.relNorm_linHom_apply_comm`,
+`Representation.relNorm_apply_of_forall_apply_eq`,
+`Representation.isProj_inv_index_smul_relNorm_linHom`; Mathlib `Representation`,
+`Representation.IntertwiningMap`, `Representation.IsSemisimpleRepresentation`,
+`Subgroup.FiniteIndex`, `Subgroup.index`, `Subgroup.relIndex`, `Subgroup.normalCore`,
+`Subgroup.finiteIndex_normalCore` and finite sums on the coset quotient.
+
+**Checks.**
+
+- H = G has index 1 and averaging returns p. H = 1 with G finite and |G| invertible recovers
+  Maschke's theorem, including arbitrary-dimensional representations.
+- For k of characteristic p and G = C_p, the nonidentity two-dimensional unipotent action is
+  not semisimple, while its restriction to H = 1 is semisimple. The ascent hypothesis fails
+  because [G:H] = p is zero in k.
+- For G = GL₂(𝔽₂) and its natural V = 𝔽₂², G permutes the three nonzero vectors transitively,
+  so V is simple. An order-two subgroup H acts by a nonidentity unipotent matrix, so Res_H V
+  is not semisimple. Here [G:H] = 3 is a unit in 𝔽₂, but core(H) = 1 and [H:core(H)] = 2
+  is not a unit. Thus invertibility of [G:H] alone does not justify nonnormal restriction.
+- For Pₙ ◁ Bₙ with quotient Sₙ, the index is n!. Over characteristic zero, any
+  finite-dimensional braid-group representation is semisimple exactly when its pure-braid
+  restriction is semisimple. The braid groups need not be finite. This statement assumes the
+  group/quotient identification as input; constructing braid groups belongs to their roadmap.
+
 ### Examples
 
 - For `A₄ ◁ S₄` over `ℂ`, the two nontrivial linear characters of `A₄` (through `A₄ / V₄ ≅ C₃`) form
@@ -854,7 +936,8 @@ theory of §7.6–§7.7. Neither enters the proof of the correspondence.
 
 Layer 1's conjugation action for the inertia group; §5.2 for §5.3; Tau Ceti's orbit, inertia and
 multiplicity results, and its finite-dimensional induction and reciprocity for §5.3. Layer 4's
-criterion does not enter the proofs of §§5.2–5.3.
+criterion does not enter the proofs of §§5.2–5.3. Section §5.4 uses only Tau Ceti's relative
+Maschke theorem, normal restriction and relative norm, with their Mathlib inputs listed there.
 
 ## Layer 6: the virtual-character ring, Artin and Brauer induction
 
@@ -1581,9 +1664,9 @@ consume the following.
   `TauCeti.finrank_hom_res_mackeyToH_mul_left_mul_right`.
 - *Layer 5* (`RepresentationTheory/Induction/Clifford/`, `RepresentationTheory/Induction/LiesOver.lean`):
   `FDRep.cliffordSum` and `FDRep.finrank_cliffordSum`; `FDRep.LiesOver`;
-  `TauCeti.Representation.exists_isAtom_forall_nonempty_linearEquiv_conjSubrep`,
+  `Representation.exists_isAtom_forall_nonempty_linearEquiv_conjSubrep`,
   `Representation.isotypicComponentsEquivQuotientInertia`,
-  `TauCeti.Representation.conjSubrepOrderIso`, `conjSubrep_one`, `conjSubrep_conjSubrep`,
+  `Representation.conjSubrepOrderIso`, `conjSubrep_one`, `conjSubrep_conjSubrep`,
   `isAtom_conjSubrep_iff`, `isotypicComponents_eq_range`,
   `Representation.mem_inertia_fdRepOf_toRepresentation_iff`,
   `Representation.conjSubrepIsotypicComponent_eq_iff`,
@@ -1594,7 +1677,7 @@ consume the following.
   `Representation.stabilizer_conjSubrepIsotypicComponent_one`,
   `Representation.isotypicComponentsEquivQuotientInertia_smul`,
   `Representation.exists_forall_finrank_linearMap_eq` and
-  `TauCeti.Representation.isSemisimpleRepresentation_comp_subtype` (every field);
+  `Representation.isSemisimpleRepresentation_comp_subtype` (every field);
   `Subgroup.resFDRep`; `FDRep.clifford_restrict_iso` (algebraically closed),
   `TauCeti.clifford_restrict_character` (finite `G`, algebraically closed, `hG`) and
   `FDRep.cliffordCorrespondence` (finite `G`, algebraically closed, characteristic zero);
@@ -1605,6 +1688,18 @@ consume the following.
   `LinearEquiv.finrank_linearMap_eq_natCard_mul_finrank_end` and
   `TauCeti.finrank_linearMap_pos_iff_exists_nonempty_linearEquiv` (every field)
   (`RingTheory/SimpleModule/Isotypic.lean`, `RingTheory/Semisimple/Multiplicity.lean`).
+- *Layer 5, finite-index transfer* (`RepresentationTheory/Subrepresentation/RelativeMaschke.lean`,
+  `RepresentationTheory/Semisimple/Restriction.lean`, `RepresentationTheory/RelativeNorm.lean`):
+  `Representation.isSemisimpleRepresentation_of_comp_subtype` (every field, invertible subgroup
+  index, no dimension hypothesis); `Representation.isSemisimpleRepresentation_comp_subtype` and
+  `Representation.isSemisimpleRepresentation_comp_subtype_iff` (normal subgroup, finite-dimensional,
+  with invertible index for the equivalence);
+  `Representation.isSemisimpleRepresentation_comp_subtype_of_normal_le` (normal N ≤ H,
+  finite-dimensional, invertible index of N in H); `Representation.relNorm`,
+  `Representation.relNormInvariants`, `Representation.relNorm_linHom_apply_comm`,
+  `Representation.relNorm_apply_of_forall_apply_eq` and
+  `Representation.isProj_inv_index_smul_relNorm_linHom` (the relative norm, equivariance,
+  scalar-on-invariants formula and normalized projection).
 - *Layer 6* (`RepresentationTheory/CharacterTable/`, `RepresentationTheory/RepresentationRing/`):
   `TauCeti.irreducibleCharacters`, `TauCeti.irreducibleCharacters_subset_range` and
   `TauCeti.ClassFunction.linearIndependent_ofFDRep` (algebraically closed, invertible

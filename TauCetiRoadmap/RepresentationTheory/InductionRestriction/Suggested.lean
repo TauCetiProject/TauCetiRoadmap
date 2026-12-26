@@ -1,6 +1,9 @@
 import Mathlib
 import TauCeti.RepresentationTheory.Invariants
+import TauCeti.RepresentationTheory.Semisimple.Restriction
+import TauCeti.RepresentationTheory.RelativeNorm
 import TauCeti.RepresentationTheory.Induction.Mackey.Decomposition
+import TauCeti.RepresentationTheory.Induction.Clifford.Basic
 import TauCeti.RepresentationTheory.Induction.Clifford.Equivalence
 import TauCeti.RepresentationTheory.Induction.Clifford.Correspondence
 import TauCeti.RepresentationTheory.Induction.Clifford.Obstruction.Basic
@@ -13,7 +16,7 @@ The roadmap is `README.md`; this file is not the roadmap. It states the roadmap'
 theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the few
 definitions those statements need.
 
-The headline theorems are the four of the README's overview:
+The four headline theorems are those of the README's overview:
 * Clifford's theorem over every field, in structural and in character form (README §5.2,
   `exists_resFDRep_iso_cliffordSum`, `clifford_restrict_character`);
 * the Clifford correspondence over every field (README §5.3, `clifford_correspondence`);
@@ -26,6 +29,10 @@ The headline theorems are the four of the README's overview:
   (`FDRep.cliffordMultiplicityFunctor_map_bijective`); the statement here,
   `exists_cliffordMultiplicityFunctor_obj_iso`, is that every finite-dimensional module is in its
   essential image.
+
+The library inputs of README §5.4 (relative Maschke, normal-core restriction and relative norm)
+are pinned by `#check` references. Its one target, normalized averaging on intertwining maps,
+is stated in the README only.
 
 The compatibility of that description with restriction and induction between intermediate
 subgroups `N ≤ T' ≤ T` (README §7.8) is not stated: the pins define the multiplicity functor only
@@ -145,6 +152,18 @@ theorem clifford_correspondence {k : Type u} {G : Type u} [Field k] [Group G]
         U'.LiesOver (Subgroup.inclusion (TauCeti.le_inertia V)) V →
         Nonempty (TauCeti.indFDRep U ≅ TauCeti.indFDRep U') → Nonempty (U ≅ U')) := by
   sorry
+
+-- Library inputs of README §5.4: finite-index semisimplicity and relative norm.
+
+#check Subgroup.finiteIndex_normalCore
+#check Representation.isSemisimpleRepresentation_of_comp_subtype
+#check Representation.isSemisimpleRepresentation_comp_subtype
+#check Representation.isSemisimpleRepresentation_comp_subtype_of_normal_le
+#check Representation.relNorm
+#check Representation.relNormInvariants
+#check Representation.relNorm_linHom_apply_comm
+#check Representation.relNorm_apply_of_forall_apply_eq
+#check Representation.isProj_inv_index_smul_relNorm_linHom
 
 end TauCetiRoadmap.RepresentationTheory.InductionRestriction
 
@@ -315,7 +334,7 @@ theorem cliffordObstruction_eq_native [IsAlgClosed k] {N : Subgroup G} [N.Normal
       TauCeti.cliffordObstruction V (fun f => (hScalar f).imp fun _ hc => hc.symm) := by
   unfold cliffordObstruction
   exact TauCeti.IsProjectiveInertiaExtension.cohomologyClass_factorSet_eq_cliffordObstruction
-    (fun f => (hScalar f).imp fun c hc => hc.symm)
+    (fun f => (hScalar f).imp fun _ hc => hc.symm)
     (exists_scalarProjectiveInertiaExtension V hScalar).choose_spec.choose_spec
 
 end Projective
