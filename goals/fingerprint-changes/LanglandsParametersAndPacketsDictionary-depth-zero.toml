@@ -11,5 +11,5 @@ roadmap = "SmoothRepresentationsOfLocalGroups"
 kind = "editorial"
 fp_rule = 1
 sections = 59
-digest = "dcf2ec7b6a6e599cd47047e7980756e9c5881e2c0b5022a08871e91f9e306aa1"
+digest = "c6d13d7f336c49e5a50d051041ee60de1548facd57418f27378d97b532324975"
 note = "The overview and order of work add SR.6a after SR.6. Existing sections keep their original hypotheses and dependencies, including the depth generators in SR.6.4."

@@ -68,6 +68,11 @@ matrices by Tau Ceti's `TauCeti.glMapMulAut`, and the norm `δ·Fr(δ)⋯Fr^{d�
 
 ## Not statable at the pins
 
+Layer 3 needs equivariant compactly supported étale cohomology of Deligne–Lusztig varieties
+(§3.2), perfect complexes and derived tensor products (§3.3). The pinned libraries lack these
+inputs. Thus we cannot state perfect generation and joint conservativity (§3.6), the resulting
+series idempotents (§3.7) or their compatibility with parabolic restriction (§3.8) here.
+
 * Layer 1, all of it. Every section is about the Deligne–Lusztig varieties `Y_U` of a connected
   reductive group with a Frobenius or Steinberg endomorphism, their compactly supported `ℓ`-adic
   cohomology and the virtual characters `R_T^G(θ)` and Green functions defined from it by Lefschetz

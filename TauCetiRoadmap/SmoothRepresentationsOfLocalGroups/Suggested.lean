@@ -42,6 +42,10 @@ correspondence. The finite-wild quotient and excursion theorems (SR.6) require t
 discretisation, cocycle coordinate algebra and excursion colimit. These are roadmap targets;
 their signatures are deferred rather than replaced by predicates for missing objects.
 
+The depth-zero decomposition (§SR.6a.4) and the irreducibility and equivalence criteria for
+compact inductions (§SR.6a.6) also lack signatures. The pins lack general parahoric group
+schemes and their reductive quotients, finite Lusztig series and the dual torus construction.
+
 The rational-point carrier below is Tau Ceti's convolution group, with its evaluation topology.
 The raw Weil–Deligne fields use Mathlib representations and endomorphisms; their specified
 arithmetic degree permits the Frobenius-semisimplification statement without a new Weil-group
