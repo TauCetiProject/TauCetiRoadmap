@@ -1,7 +1,18 @@
-import Mathlib.Algebra.FreeAlgebra
+module
+
+public import Mathlib.Algebra.FreeAlgebra
 import Mathlib.Tactic.Abel
 
-namespace A2R01
+/-!
+# A2 at order two
+
+The free-algebra word witness distinguishes the minimal power-deleted quotient
+from the distinguished pre-Nichols presentation in README §1.1.
+-/
+
+public section
+
+namespace TauCetiRoadmap.PrincipalDiagonalHopfLiftings.A2R01
 
 variable {K : Type*} [CommRing K]
 
@@ -14,6 +25,7 @@ theorem secondAdjoint_eq (x₁ x₂ : FreeAlgebra K Bool) (q : K) :
     pow_two, mul_assoc]
   abel
 
+/-- The canonical map to the word-basis monoid algebra. -/
 private noncomputable def toWords :
     FreeAlgebra K Bool →ₐ[K] MonoidAlgebra K (FreeMonoid Bool) :=
   FreeAlgebra.lift K fun b => MonoidAlgebra.of K (FreeMonoid Bool) (FreeMonoid.of b)
@@ -36,4 +48,4 @@ theorem squareCommute_ne_zero [Nontrivial K] (c : K) :
       List.nil_append, List.cons.injEq, Bool.false_eq_true, false_and] at hl
   simp [toWords, MonoidAlgebra.of, hw] at hc
 
-end A2R01
+end TauCetiRoadmap.PrincipalDiagonalHopfLiftings.A2R01

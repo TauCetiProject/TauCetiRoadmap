@@ -1,14 +1,21 @@
-import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Basic
+module
+
+public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
+public import Mathlib.LinearAlgebra.TensorProduct.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
-/-! A native exterior-algebra counterexample to fixed-component preservation
+/-!
+# Equal-weight exterior mixing
+
+A native exterior-algebra counterexample to fixed-component preservation
 in arXiv:1605.03113v4, Lemma 5.5. AI assistance: aided by Muse Spark and Codex. -/
 
 open scoped TensorProduct
 
-namespace EqualWeightMixing
+public section
+
+namespace TauCetiRoadmap.PrincipalDiagonalHopfLiftings.EqualWeightMixing
 
 variable (K : Type*) [Field K] [CharZero K]
 
@@ -17,6 +24,7 @@ abbrev V := K × K
 
 /-- The two original isolated generators. -/
 def e₀ : V K := (1, 0)
+/-- The second original isolated generator. -/
 def e₁ : V K := (0, 1)
 
 /-- The mixing matrix has columns `(1,1)` and `(1,-1)`. -/
@@ -52,7 +60,8 @@ noncomputable def exteriorEquiv : ExteriorAlgebra K (V K) ≃ₐ[K] ExteriorAlge
 
 /-- The induced quotient map is the native exterior-algebra map. -/
 theorem exteriorEquiv_apply (v : ExteriorAlgebra K (V K)) :
-    exteriorEquiv K v = ExteriorAlgebra.map (mix K) v := rfl
+    exteriorEquiv K v = ExteriorAlgebra.map (mix K) v := by
+  simp only [exteriorEquiv, AlgEquiv.coe_mk]
 
 /-- Images of the original generators under the quotient automorphism. -/
 theorem exteriorEquiv_e₀ :
@@ -119,4 +128,4 @@ theorem preserves_braiding :
   intro v w
   simp [braiding]
 
-end EqualWeightMixing
+end TauCetiRoadmap.PrincipalDiagonalHopfLiftings.EqualWeightMixing
