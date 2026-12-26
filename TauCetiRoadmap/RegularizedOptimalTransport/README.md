@@ -2430,7 +2430,7 @@ González-Sanz–Nutz–Stromme, Theorems 1.2, 1.3, 3.4, 4.5 and 4.8; Yang–Zha
 sample-complexity bounds that use a Lipschitz cost or an intrinsic dimension
 (González-Sanz–Nutz–Stromme, §§3.2–3.4, beyond §§12.4 and 12.6); the geometry and regularity of optimal supports and
 potentials beyond §§11.2–11.3, including sparsity for general `h` (González-Sanz–Nutz's geometry
-papers and scalar case; Wiesel–Xu's Theorems 5.1–5.3 and support monotonicity; Gvalani–Koch;
+papers and scalar case; Wiesel–Xu's Theorems 5.1–5.3 and support monotonicity paper; Gvalani–Koch;
 Cheng–Koch–Xiao; González-Sanz–Gvalani–Koch; Garriz-Molina–González-Sanz–Mordant); graph
 Laplacians built from regularized couplings (Mordant–Zhang); multi-marginal and barycentric
 problems; measures and references that are not probability measures; unbalanced transport with
@@ -2625,8 +2625,8 @@ Blondel–Seguy–Rolet) and the spectral analysis of gradient descent
   general `f`-divergence, and no roadmap of this repository owns one. For a nonnegative `h`,
   `densityPenalty` has the shape of `klDiv_eq_lintegral_klFun`, so that its bridge to `klDiv` is
   that lemma.
-* **Statlib** (`https://github.com/stat-lib/statlib`, Apache 2.0), which continues the
-  TestingLowerBounds project, formalizes general `f`-divergences: `ProbabilityTheory.fDiv f μ ν`
+* **Statlib** (`https://github.com/stat-lib/statlib`, Apache 2.0), into which the
+  TestingLowerBounds project was migrated, formalizes general `f`-divergences: `ProbabilityTheory.fDiv f μ ν`
   for a bundled `f : DivFunction` with values in `ℝ≥0∞`, equal to
   `∫⁻ x, f ((∂μ/∂ν) x) ∂ν + f.derivAtTop * μ.singularPart ν univ`, including divergences of
   linear growth, with convexity and data processing. For a nonnegative superlinear penalty function
@@ -2636,42 +2636,89 @@ Blondel–Seguy–Rolet) and the spectral analysis of gradient descent
 
 ## References
 
+Theorem, equation and page numbers of a source refer to the arXiv version listed here.
+
 * Erhan Bayraktar, Stephan Eckstein and Xin Zhang, *Stability and sample complexity of divergence
-  regularized optimal transport*, Bernoulli 31 (2025); arXiv:2212.00367.
+  regularized optimal transport*, Bernoulli 31(1) (2025), 213–239; arXiv:2212.00367v2.
 * Mathieu Blondel, Vivien Seguy and Antoine Rolet, *Smooth and sparse optimal transport*,
-  AISTATS 2018, PMLR 84; arXiv:1710.06276.
+  AISTATS 2018, PMLR 84, 880–889; arXiv:1710.06276v2.
+* Carlos Cardoso-Perelló, Alberto González-Sanz and Marcel Nutz, *Sharp asymptotics for
+  regularized optimal transport*, arXiv:2607.18191v1 (2026).
 * Guillaume Carlier, Vincent Duval, Gabriel Peyré and Bernhard Schmitzer, *Convergence of entropic
-  schemes for optimal transport and gradient flows*, SIAM J. Math. Anal. 49 (2017); arXiv:1512.02783.
+  schemes for optimal transport and gradient flows*, SIAM J. Math. Anal. 49(2) (2017), 1385–1418;
+  arXiv:1512.02783.
+* Xiaopeng Cheng, Lukas Koch and Haotian Xiao, *Global regularity and sparsity for regularised
+  optimal transport*, arXiv:2610.01928v2 (2026).
 * Simone Di Marino and Augusto Gerolin, *Optimal transport losses and Sinkhorn algorithm with
   general convex regularization*, arXiv:2007.00976v1 (2020).
+* John Duchi, Shai Shalev-Shwartz, Yoram Singer and Tushar Chandra, *Efficient projections onto
+  the ℓ₁-ball for learning in high dimensions*, ICML 2008, 272–279.
 * Stephan Eckstein and Marcel Nutz, *Convergence rates for regularized optimal transport via
-  quantization*, Math. Oper. Res. (2024); arXiv:2208.14391.
+  quantization*, Math. Oper. Res. 49(2) (2024), 1223–1240; arXiv:2208.14391v3.
+* Montacer Essid and Justin Solomon, *Quadratically regularized optimal transport on graphs*,
+  SIAM J. Sci. Comput. 40(4) (2018), A1961–A1986; arXiv:1704.08200.
+* Jean Feydy, Thibault Séjourné, François-Xavier Vialard, Shun-ichi Amari, Alain Trouvé and
+  Gabriel Peyré, *Interpolating between optimal transport and MMD using Sinkhorn divergences*,
+  AISTATS 2019, PMLR 89, 2681–2690; arXiv:1810.08278.
+* Alejandro Garriz-Molina, Alberto González-Sanz and Gilles Mordant, *Infinitesimal behavior of
+  quadratically regularized optimal transport and its relation with the porous medium equation*,
+  SIAM J. Math. Anal., to appear; arXiv:2407.21528v1 (2024).
+* Alberto González-Sanz, Eustasio del Barrio and Marcel Nutz, *Sample complexity of quadratically
+  regularized optimal transport*, arXiv:2511.09807v1 (2025).
 * Alberto González-Sanz, Stephan Eckstein and Marcel Nutz, *Sparse regularized optimal transport
-  without curse of dimensionality*, arXiv:2505.04721 (2025).
+  without curse of dimensionality*, arXiv:2505.04721v1 (2025).
+* Alberto González-Sanz, Rishabh S. Gvalani and Lukas Koch, *Sharp local sparsity of regularized
+  optimal transport*, arXiv:2604.00843v2 (2026).
+* Alberto González-Sanz and Marcel Nutz, *Geometry and convergence of quadratically regularized
+  optimal transport I*, arXiv:2609.20400v2 (2026), and *II*, arXiv:2610.02077v1 (2026);
+  "geometry papers".
 * Alberto González-Sanz and Marcel Nutz, *Quantitative convergence of quadratically regularized
-  linear programs*, arXiv:2408.04088 (2025); "linear programs paper".
+  linear programs*, Appl. Math. Optim. 91(3) (2025), article 68; arXiv:2408.04088v2;
+  "linear programs paper".
+* Alberto González-Sanz and Marcel Nutz, *Sparsity of quadratically regularized optimal
+  transport: scalar case*, SIAM J. Math. Anal. 58(4) (2026), 4162–4183; arXiv:2410.03353v2;
+  "scalar case".
 * Alberto González-Sanz and Marcel Nutz, *Stability of quadratically regularized optimal
-  transport*, arXiv:2605.27883 (2026); "stability paper".
+  transport*, arXiv:2605.27883v1 (2026); "stability paper".
+* Alberto González-Sanz, Marcel Nutz and Andrés Riveros Valdevenito, *Linear convergence of
+  gradient descent for quadratically regularized optimal transport*, arXiv:2509.08547v3 (2026);
+  "linear convergence paper".
 * Alberto González-Sanz, Marcel Nutz and Andrés Riveros Valdevenito, *Polyak–Łojasiewicz
-  inequality for quadratically regularized optimal transport*, arXiv:2605.27175 (2026); "PL paper".
+  inequality for quadratically regularized optimal transport*, SIAM J. Optim. 36(4) (2026),
+  2587–2616; arXiv:2605.27175v1; "PL paper".
 * Alberto González-Sanz, Marcel Nutz and Austin J. Stromme, *Finite-sample bounds for regularized
-  optimal transport*, arXiv:2606.25947 (2026).
+  optimal transport*, arXiv:2606.25947v1 (2026).
+* Rishabh S. Gvalani and Lukas Koch, *Sparsity and uniform regularity for regularised optimal
+  transport*, arXiv:2601.05130v2 (2026).
 * Camilo Hernández and Ludovic Tangpi, *Marginal flows of non-entropic weak Schrödinger bridges*,
-  arXiv:2512.21261.
+  arXiv:2512.21261v2 (2026).
+* Marcel Klatt, Carla Tameling and Axel Munk, *Empirical regularized optimal transport:
+  statistical theory and applications*, SIAM J. Math. Data Sci. 2(2) (2020), 419–443;
+  arXiv:1810.09880.
 * Matthias Liero, Alexander Mielke and Giuseppe Savaré, *Optimal entropy-transport problems and a
-  new Hellinger–Kantorovich distance between positive measures*, Invent. Math. 211 (2018);
-  arXiv:1508.07941.
+  new Hellinger–Kantorovich distance between positive measures*, Invent. Math. 211(3) (2018),
+  969–1117; arXiv:1508.07941v2.
 * Dirk Lorenz and Hinrich Mahler, *Orlicz space regularization of continuous optimal transport
-  problems*, Appl. Math. Optim. 85 (2022); arXiv:2004.11574.
+  problems*, Appl. Math. Optim. 85(2) (2022), article 14; arXiv:2004.11574v5.
+* Dirk A. Lorenz, Paul Manns and Christian Meyer, *Quadratically regularized optimal transport*,
+  Appl. Math. Optim. 83(3) (2021), 1919–1949; arXiv:1903.01112.
+* Tudor Manole and Jonathan Niles-Weed, *Sharp convergence rates for empirical optimal transport
+  with smooth costs*, Ann. Appl. Probab. 34(1B) (2024), 1108–1135; arXiv:2106.13181.
+* C. Michelot, *A finite algorithm for finding the projection of a point onto the canonical
+  simplex of ℝⁿ*, J. Optim. Theory Appl. 50(1) (1986), 195–200.
+* Gilles Mordant and Stephen Zhang, *Quadratically regularized optimal transport: nearly optimal
+  potentials and convergence of discrete Laplace operators*, arXiv:2212.00103v1 (2022).
 * Marcel Nutz, *Quadratically regularized optimal transport: existence and multiplicity of
-  potentials*, SIAM J. Math. Anal. (2025); arXiv:2404.06847v3.
-* R. Tyrrell Rockafellar, *Convex Analysis*, Princeton University Press (1970).
+  potentials*, SIAM J. Math. Anal. 57(3) (2025), 2622–2649; arXiv:2404.06847v3.
+* R. Tyrrell Rockafellar, *Convex Analysis*, Princeton Mathematical Series 28, Princeton
+  University Press (1970).
 * Dávid Terjék and Diego González-Sánchez, *Optimal transport with f-divergence regularization and
-  generalized Sinkhorn algorithm*, AISTATS 2022, PMLR 151; arXiv:2105.14337v2.
+  generalized Sinkhorn algorithm*, AISTATS 2022, PMLR 151, 5135–5165; arXiv:2105.14337v2.
 * Cédric Villani, *Topics in Optimal Transportation*, Graduate Studies in Mathematics 58, American
   Mathematical Society (2003).
 * Johannes Wiesel and Xingyu Xu, *Sparsity of quadratically regularized optimal transport: bounds
-  on concentration and bias*, SIAM J. Math. Anal. 57 (2025); arXiv:2410.03425.
+  on concentration and bias*, SIAM J. Math. Anal. 57(6) (2025), 6498–6521; arXiv:2410.03425v1.
+* Johannes Wiesel and Xingyu Xu, *Support monotonicity for quadratically regularized optimal
+  transport*, arXiv:2611.30214v1 (2026); "support monotonicity paper".
 * Jiaping Yang and Yunxin Zhang, *General divergence regularized optimal transport: sample
-  complexity and central limit theorems*, arXiv:2510.02489.
-* Page numbers refer to the arXiv versions in the project's `literature/` folder.
+  complexity and central limit theorems*, arXiv:2510.02489v2 (2026).
