@@ -1,44 +1,52 @@
-<!--tauceti-status:v1 {"roadmap":"WordAndPermutationStatistics","to_sha":"f55e3bd6b47cc7c07822fbe7aeca57efcf54ec92","ts":"2026-12-24T05:43:48Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"code and inversion table, q-multinomial coefficients, Rothe diagram; weak excedances of the fundamental word and Stirling counts of records","state":"partial"},{"id":"Layer 2","remaining":"descent classes α_n(S), β_n(S), excedances and the Eulerian EGF, Foata's bijection, periodic descent classes; §2.4 exists only as chain P-partition counts","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"}],"readme_sha":"0140529c8ecf6af5895f23f82396e3e6fe566c9a7ac41afbec27bfbf34a3331a","roadmap":"WordAndPermutationStatistics","to_sha":"f55e3bd6b47cc7c07822fbe7aeca57efcf54ec92"}-->
+<!--tauceti-status:v1 {"roadmap":"WordAndPermutationStatistics","to_sha":"f4d86a5ada6bf2f8ccef9ea25041e6aafa12a58b","ts":"2026-12-25T16:43:08Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"Rothe diagram; MacMahon's identity as a qMultinomial and the B_M standardization bijection; c(n,k) counts of inversion tables by zeros and of records","state":"partial"},{"id":"Layer 2","remaining":"multiset classes α_M, β_M and Eulerian polynomial; Σ q^maj over words of given content; compatible functions beyond chain P-partitions; periodic descent classes","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","remaining":"peak/valley children and complete trees by E_(2n+1) in §4.1; recursive trees, (1,2)-trees and flips, min-max trees and the cd-index of S_n","state":"partial"}],"readme_sha":"0140529c8ecf6af5895f23f82396e3e6fe566c9a7ac41afbec27bfbf34a3331a","roadmap":"WordAndPermutationStatistics","to_sha":"f4d86a5ada6bf2f8ccef9ea25041e6aafa12a58b"}-->
 # Status: WordAndPermutationStatistics
 
-This file documents the status of the WordAndPermutationStatistics roadmap up until `f55e3bd` (2026-12-24T05:43:48Z). There may have been subsequent updates.
+This file documents the status of the WordAndPermutationStatistics roadmap up until `f4d86a5` (2026-12-25T16:43:08Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Layer 1 is partly built. The descent statistics of words (§1.1) are complete, and the fundamental bijection with its records-to-cycles correspondence (§1.5) is in, but the code and inversion table, the q-multinomial coefficient and the Rothe diagram are not. Layers 2–4 have barely begun: the only thing present is a count of P-partitions of a labelled chain, from neighbouring work, which covers the counting part of §2.4.
+**At a glance.** The core statistics of `S_n` are in place: descents, inversions, the code, excedances, the major index, Foata's bijection and the descent classes `α_n(S)`, `β_n(S)`. Layers 1 and 2 still lack their multiset versions, the Rothe diagram and several smaller counts. Layer 4 has its first section only in part, and Layer 3 has not begun.
 
 ### Named results
 
-- **The fundamental bijection** — writing each cycle from its largest element, ordering the cycles by those elements and erasing parentheses is a bijection of `S_n`, whose inverse cuts a word before each record ([`Equiv.Perm.fundamentalBijection`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/FundamentalBijection.html#Equiv.Perm.fundamentalBijection)).
-- **Cycles are records of the fundamental word** — the number of left-to-right maxima of `σ̂` is the number of cycles of `σ`, fixed points included ([`Equiv.Perm.card_ltrMaxima_fundamentalWord`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/FundamentalBijection.html#Equiv.Perm.card_ltrMaxima_fundamentalWord)).
-- **Standardization preserves descents** — a word and its standardization have the same descent set, so descent statistics of words with repeated letters reduce to permutations ([`TauCeti.descentSet_standardize`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/Descent.html#TauCeti.descentSet_standardize)).
-- **Complement and reversal of descents** — reading an injective word backwards sends its non-descents `j` to the descents `n − 2 − j`, and complementing the letters replaces the major index `m` by `C(n, 2) − m` ([`TauCeti.descentSet_comp_rev`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/Descent.html#TauCeti.descentSet_comp_rev), [`TauCeti.maj_descentSet_toDual_comp`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/Descent.html#TauCeti.maj_descentSet_toDual_comp)).
-- **MacMahon's theorem on inversions of rearrangements** — already in Tau Ceti, outside this roadmap's files: it computes `Σ q^inv` over the rearrangements of a word, in a q-factorial form, but not as the roadmap's `qMultinomial` ([`TauCeti.sum_pow_card_inversions_comp`](https://taucetiproject.org/docs/TauCeti/GroupTheory/Perm/Rearrangement.html#TauCeti.sum_pow_card_inversions_comp)).
+- **Foata's theorem** — Foata's bijection of `S_n` sends the major index of a permutation to the number of inversions of its image. It preserves inverse descent sets, so inv, maj and imaj are pairwise symmetrically distributed ([`Equiv.Perm.card_univ_inversions_foataBijection`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/Foata/Perm.html#Equiv.Perm.card_univ_inversions_foataBijection), [`TauCeti.card_filter_inversions_maj_comm`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/Foata/Perm.html#TauCeti.card_filter_inversions_maj_comm)).
+- **MacMahon's theorem on the major index** — summed over `S_n`, `q^maj` gives the q-factorial `[n]_q!` ([`TauCeti.sum_pow_maj_descentSet`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/Foata/Perm.html#TauCeti.sum_pow_maj_descentSet)).
+- **The multinomial formula for descent classes** — the permutations with descents among the interior boundaries of a composition of `n` are counted by its multinomial coefficient ([`Composition.alphaDescent_eq_multinomial`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/Descent/Class.html#Composition.alphaDescent_eq_multinomial)).
+- **Excedances are Eulerian** — the permutations of `Fin n` with `k` excedances number `A(n, k)`. The proof reads weak excedances off the descents of the word produced by the [fundamental bijection](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/FundamentalBijection.html#Equiv.Perm.fundamentalBijection) ([`TauCeti.card_excedanceCount_eq_eulerianNumber`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/Excedance.html#TauCeti.card_excedanceCount_eq_eulerianNumber)).
+- **Permutations are increasing binary trees** — `σ ↦ T(σ)` is a bijection from `S_n` onto the increasing binary trees on `Fin n`, and the vertices with a left child count descents, so Eulerian numbers count these trees by left children ([`TauCeti.permEquivIncreasingBinaryTrees`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/IncreasingTree/Binary.html#TauCeti.permEquivIncreasingBinaryTrees)).
 
 ### Notable definitions and infrastructure
 
-- **The descent subset** — Stanley's one-indexed descent set `D(w) ⊆ {1, …, n − 1}`. All of Layer 2's descent classes `α_n(S)`, `β_n(S)` and the cd-index monomials `u_S` are to be stated in terms of it ([`TauCeti.descentSubset`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/Descent.html#TauCeti.descentSubset)).
-- **Records of words** — left-to-right maxima and minima, invariant under strictly monotone relabelling. The minima are what §4.2 needs to read the children of the root of an increasing tree ([`TauCeti.ltrMaxima`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/Records.html#TauCeti.ltrMaxima)).
-- **Standardization** — the permutation ranking `(w j, j)` lexicographically, together with its invariance under strictly monotone relabelling ([`Tuple.standardize`](https://taucetiproject.org/docs/TauCeti/Data/Fin/Tuple/Standardize.html#Tuple.standardize)).
+- **The Lehmer code and the inversion table as equivalences** — each identifies `S_n` with the sequences `a_i ≤ n − 1 − i`, and the inversion number is their sum. The Rothe diagram and Layer 3's `0 2 1` bijection build on this ([`Equiv.Perm.lehmerCodeEquiv`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/LehmerCode.html#Equiv.Perm.lehmerCodeEquiv)).
+- **The Gaussian multinomial coefficient** — defined on lists, multisets and finsupps, invariant under reordering, with the factorial form and the specialisation at `q = 1`. Every multiset q-count still to come lands here ([`List.qMultinomial`](https://taucetiproject.org/docs/TauCeti/RingTheory/Polynomial/GaussianBinomial/Multinomial.html#List.qMultinomial)).
+- **The Foata map on words** — defined on arbitrary lists. It already permutes the rearrangements of a word and turns maj into inv, so §2.3's multiset forms need no new bijection ([`List.foata`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/Foata/Basic.html#List.foata)).
 
 ### Roadmap coverage
 
 - **Layer 1** is partial.
-  - §1.1 is done.
-  - §1.5 is done except for the weak-excedance identity `n − des(σ̂) = wexc(σ)`, the count of inversion tables by zero entries, and the count of permutations by records. That count is one step away by way of [`Nat.card_orbitCount_eq_stirlingFirst`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/Stirling/Cycles.html#Nat.card_orbitCount_eq_stirlingFirst).
-  - §§1.2–1.4 have not begun: the index shows no Lehmer code, no inversion table, no `qMultinomial` and no Rothe diagram.
-- **Layer 2** is partial only in a weak sense. The number of P-partitions of a labelled chain with `d` descents ([`TauCeti.natCard_isPPartition_eq_choose`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/PPartition/Chain.html#TauCeti.natCard_isPPartition_eq_choose)) is the compatible-function count of §2.4 in P-partition language. Nothing else is there: no `α_n(S)` or `β_n(S)`, no excedances, no Foata map, no periodic descent classes.
-- **Layer 3** is untouched. The supplier's count of the `132`-avoiders by Catalan numbers ([`TauCeti.card_avoids_132`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/Catalan/PatternAvoidance.html#TauCeti.card_avoids_132)) exists, but neither the Dyck-path bijection for `2 1 0` nor the code bijection for `0 2 1` does.
-- **Layer 4** is untouched: there are no increasing trees, min-max trees or cd-index of `S_n`.
+  - §§1.1–1.2 are done.
+  - §1.3 has the full qMultinomial API. Two things are missing: the standardization bijection onto permutations with inverse descents in `B_M`, and MacMahon's identity stated as a qMultinomial. Both ingredients for the latter exist: [`TauCeti.sum_pow_card_inversions_comp`](https://taucetiproject.org/docs/TauCeti/GroupTheory/Perm/Rearrangement.html#TauCeti.sum_pow_card_inversions_comp) and [`TauCeti.prod_gaussianBinomial_eq_qMultinomial`](https://taucetiproject.org/docs/TauCeti/RingTheory/Polynomial/GaussianBinomial/Multinomial.html#TauCeti.prod_gaussianBinomial_eq_qMultinomial).
+  - §1.4, the Rothe diagram, has not begun.
+  - §1.5 is done except for the two counts by `c(n, k)`: inversion tables by zero entries, and permutations by records.
+- **Layer 2** is partial.
+  - §2.1 is done for `S_n`. The multiset classes `α_M`, `β_M` and the multiset Eulerian polynomial are absent.
+  - §2.2 is done, including the Eulerian exponential generating function with the denominator cleared.
+  - §2.3 is done except for `Σ q^maj` over the words of a given content.
+  - §2.4 exists only as the count of P-partitions of a labelled chain ([`TauCeti.natCard_isPPartition_eq_choose`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/PPartition/Chain.html#TauCeti.natCard_isPPartition_eq_choose)), with no compatible-function statements.
+  - §2.5, periodic descent classes, has not begun.
+- **Layer 3** is untouched. The Catalan count of `132`-avoiders ([`TauCeti.card_avoids_132`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/Catalan/PatternAvoidance.html#TauCeti.card_avoids_132)) exists, but neither the Dyck-path bijection nor the code bijection does.
+- **Layer 4** is partial.
+  - §4.1 has the bijection, `#I_n = n!` and the Eulerian count by left children. It lacks the peak/valley description of children and the count of complete trees by `E_(2n+1)`.
+  - §§4.2–4.4 have not begun: recursive trees, (1,2)-trees and flips, min-max trees and the cd-index of `S_n`.
 
 ## The frontier
 
-- **Excedances via the fundamental word** — prove `n − des(σ̂) = wexc(σ)`. Together with the existing Eulerian numbers this gives §2.2's excedance counts directly.
-- **Records counted by Stirling numbers** — transport [`Nat.card_orbitCount_eq_stirlingFirst`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/Stirling/Cycles.html#Nat.card_orbitCount_eq_stirlingFirst) along the fundamental bijection to count permutations with `k` records as `c(n, k)`.
-- **Code and inversion table (§1.2)** — define `lehmerCode` and `inversionTable`, and prove the equivalence `S_n ≃ Π i, Fin (n − i)` with `inv` as the sum of the table. The Rothe diagram (§1.4) and Layer 3's `0 2 1` bijection both wait on this.
-- **The q-multinomial coefficient (§1.3)** — define `qMultinomial` on lists, multisets and finsupps, and derive MacMahon's identity in that form. The rearrangement theorem already in Tau Ceti should give most of the content.
-- **Descent classes (§2.1)** — define `α_n(S)` and `β_n(S)` on the descent subset and prove the multinomial formula for `α_n(S)`. Periodic descent classes (§2.5) and the cd-index (§4.4) both start here.
+- **Records counted by Stirling numbers (§1.5)** — combine the vanishing criterion for inversion-table entries with [`Nat.card_orbitCount_eq_stirlingFirst`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/Stirling/Cycles.html#Nat.card_orbitCount_eq_stirlingFirst) and the records-to-cycles correspondence. This counts tables by zeros and permutations by records as `c(n, k)`.
+- **MacMahon's identity in qMultinomial form (§§1.3, 2.3)** — state `Σ q^inv = Finsupp.qMultinomial q M.toFinsupp` over the words of content `M` from the two existing ingredients. Transport it along the Foata map to get the same sum for maj.
+- **The Rothe diagram (§1.4)** — define it from the inversions and prove that its row and column counts are the code and the inversion table. Layer 3's `0 2 1` bijection waits on this.
+- **Periodic descent classes (§2.5)** — the multinomial formula and subset inversion for `β_n` are both in, so only the power-series bookkeeping remains.
+- **The rest of §4.1** — classify the children of each vertex of `T(σ)` by double rises, double falls, peaks and valleys, then count complete trees by `E_(2n+1)`. Recursive trees (§4.2) can start in parallel.
