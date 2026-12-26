@@ -136,9 +136,12 @@ choice of κ is [J] Notation 5.3, printed p. 16, and the action is
 C*-specialization is separate from the algebraic action constructed here.
 
 [PR] §8's first paragraph, printed p. 20, writes `qa−(I−a)`,
-at its parameter `q=κ`. Its negative `(I−a)−κa` satisfies [PR] §3's
-`h²=(1−κ)h+κ`. Translate the idempotent, inverse generator and
-parameter explicitly rather than copying that misprint as the native T.
+at its parameter `q=κ`, with `a` projecting to the exterior channel;
+[J] Notation 5.1 and Lemma 5.2, printed p. 16, use `a` for that same
+exterior projection. Rename it p here. The negative
+`(I−p)−κp` satisfies [PR] §3's `h²=(1−κ)h+κ`. Translate the
+idempotent, inverse generator and parameter explicitly rather than
+copying that misprint as the native T.
 
 *Needs:* §§0.2, 1.1; TypeAHeckeAlgebras §1.1;
 Mathlib complex algebraic closure and algebra homomorphisms.
@@ -204,9 +207,9 @@ including the algebraic nondegeneracy needed for the kernel comparison.
 For the concrete model at general complex infinite-order q, consume
 GenericQuantumGroupTensorCategories §0.3's full tensor commutant,
 excluded Young-block kernel and both mixed-Hom presentations, and
-use its separate classical q=1 comparison. This
-section compares those with the abstract category; it does not supply
-a missing concrete commutant. Identify the actual generator/module
+use its separate classical q=1 comparison. This section compares the
+supplied concrete commutant with the abstract category. Identify the
+actual generator/module
 maps and compare all simple blocks in the same tensor degree.
 
 *Needs:* §§0.1, 1.2–1.3; TypeAHeckeAlgebras §§1.2–1.4, 2.2;
@@ -376,7 +379,7 @@ Mathlib braided monoidal coherence and group cochains.
 ### 4.1 Native and source determinant adapters
 
 Give an explicit table and proven maps for native T, g=qT,
-exterior p, complementary a, preferred statistics, δ and the
+exterior p, complementary `1−p`, preferred statistics, δ and the
 Jordans scalar τ_J. Include the opposite quadratic convention h,
 its inverse braid words and the associated determinant contractions.
 Transport coproduct/flip and generator-word

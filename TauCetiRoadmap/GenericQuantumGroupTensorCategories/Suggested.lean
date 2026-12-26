@@ -17,10 +17,12 @@ The additional 0.3 consumer contract uses the existing type-A Hecke algebra
 and its native split Specht modules, not a second Hecke or type-1 carrier.
 It requires the fundamental module V on the supplied carrier over every field k
 with q of infinite order, and eta_n from H_n(q) to End_U(V tensorPower n).
-Its intermediate contracts are the explicit content-weight-space/coset-basis
-isomorphism with an induced trivial module, Mathas's r=1 Specht filtration at
-Q=q^2 (converted from right modules by the generator-fixing anti-involution),
-and the native Kostka/Schur polynomial identity with integer weight dimensions.
+It consumes QuantumTypeAWebs §3.4's content-weight-space/coset-basis
+isomorphism with a right induced trivial module. Its intermediate contracts are
+the actual generator and type-1 carrier transport of that supplied map, its
+conversion to left modules by the generator-fixing anti-involution, Mathas's
+r=1 Specht filtration at Q=q^2, and the native Kostka/Schur polynomial identity
+with integer weight dimensions.
 The resulting targets identify the full commutant and every excluded Young block,
 including the N=2, n=3 tests at q=-2, q=2i and over F_p(t).
 

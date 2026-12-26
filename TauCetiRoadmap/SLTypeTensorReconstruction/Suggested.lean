@@ -7,7 +7,7 @@ import Mathlib.Algebra.Algebra.Basic
 These are suggested forms, not an exhaustive checklist. `README.md` is the specification.
 These admitted signatures are scalar convention sanity checks, not the headline theorems.
 The native Hecke carrier and algebra maps into End(X^n) already exist. To state
-§§1.2–1.3's surjection and kernel and §1.4's root exclusion, §0.1 must first supply
+§1.2's action and §1.4's root exclusion, kernel and surjection, §0.1 must first supply
 the SL_N marking of actual simples and tensor multiplicities against dominant weights;
 `TauCeti.tensorMultiplicity` alone does not supply this category marking and its comparisons.
 Its exact pinned definition takes `Module.Dual K H` weights of highest-weight Lie modules;

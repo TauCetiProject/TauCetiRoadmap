@@ -19,7 +19,7 @@ note = "Clarifies notation and separates source commentary from the intended sup
 [[section]]
 key = "GenericQuantumGroupTensorCategories.0.2"
 from_fp = "47e7d182bd64"
-to_fp = "9e561a5fd833"
+to_fp = "cddf55c5ec27"
 fp_rule = 1
 kind = "strengthened"
 note = "Adds explicit finite-support integrability and source-model transport; retains arbitrary-field scope."

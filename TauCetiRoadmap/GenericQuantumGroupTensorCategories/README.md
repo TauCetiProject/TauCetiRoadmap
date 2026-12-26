@@ -154,7 +154,7 @@ whereas its root-space and weight-space conventions use q.
 With t_i=d_i h_i these readings give q^(2d_i²) and q^(2d_i) on e_i.
 The extraction is not sufficient to declare a typeset erratum: check
 the original page before using either reading for a scaled datum.
-For this section's standard type-A datum, d_i=1 and the readings agree.
+For the standard type-A datum of §0.3, d_i=1 and the readings agree.
 For other data retain 0.1's independent §1.3a presentation/localization
 route and the explicit algebra/weight-action comparison as a target;
 a source discrepancy cannot be silently used as that comparison.
@@ -190,13 +190,19 @@ flip and letter reversal. Prove, for every n≥0 and every such k and q,
     ker η_n=⊕_(μ⊢n, length(μ)>N) Mat_(f^μ)(k).
 
 Here the split blocks and Specht modules S^μ are those of
-TypeAHeckeAlgebras §1.2, and `f^μ=dim S^μ`. The required concrete
-tensor-character comparison has the following precise intermediate
-targets. For each content α=(α_1,…,α_N), `Σα_i=n`, identify the
-tensor-word weight space `(V^n)_α` as the Hecke permutation module
-induced from the trivial module of `H_α`; write its coset-basis map
-using the finite-colour operator. The original source for the parabolic
-Young rule is Mathas [Mat], §4.1, Definition 4.1, Theorem 4.5 and
+TypeAHeckeAlgebras §1.2, and `f^μ=dim S^μ`. For each content
+α=(α_1,…,α_N), `Σα_i=n`, consume QuantumTypeAWebs §3.4's
+right-module isomorphism from the parabolic permutation module
+`M(α)=X_α⊗_(H_α)H_n` to the tensor-word weight space `(V^n)_α`,
+including its coset-basis map and arbitrary-coefficient base change.
+Transport that supplied map to the present field, native finite-colour
+generator and supplied type-1 carrier by proving the actual generator,
+tensor-basis and carrier comparisons. Then convert the resulting right
+module to the left-module convention through the generator-fixing
+anti-involution and word reversal below. The required concrete
+tensor-character comparison retains the following additional target.
+The original source for the parabolic Young rule is Mathas [Mat], §4.1,
+Definition 4.1, Theorem 4.5 and
 Corollary 4.6, printed pp. 28–30. At r=1 his right ideal `M^α=m_α H_n`
 is the induced trivial right module; its filtration has one Specht
 factor of shape μ for each semistandard tableau of shape μ and content α.
@@ -318,6 +324,7 @@ Compare the resulting multiplication pairings with the native Hecke
 trace on all blocks, without using positivity to prove the commutant.
 
 *Needs:* §§0.1–0.2; QuantumGroupsAtRootsOfUnity §§1.8, 3.3;
+QuantumTypeAWebs §3.4;
 SchurWeyl §§7.3, 8.1; TypeAHeckeAlgebras §§1.1–1.3, 2.1–2.2, 2.4;
 Tau Ceti `TauCeti.TypeAHeckeAlgebra.parabolicEigenSum`;
 Mathlib finite tensor products, dual bases and matrix algebras.
@@ -554,7 +561,10 @@ comparisons, their R/pivotal transport, and the coefficient Hopf algebra
 and finite-comodule equivalence. Section 0.3 owns normalized exterior
 and determinant arrows, the arbitrary-field type-A tensor commutant
 and its concrete Hecke Young-rule adapter, and both mixed-degree Hom
-presentations. SLTypeTensorReconstruction §§1.3–1.4 own the comparison
+presentations. It consumes QuantumTypeAWebs §3.4's permutation-module
+maps to tensor space and owns their transport to its native generator,
+left-module convention and type-1 carrier. SLTypeTensorReconstruction
+§§1.3–1.4 own the comparison
 with its abstract category's trace, kernels and multiplicity blocks.
 QuantumGroupsAtRootsOfUnity owns the
 type-1 category, R construction, ribbon/quantum dimension and generic
@@ -614,15 +624,25 @@ interfaces. Section 2.1 owns the coefficient Hopf algebra inside the full
 convolution dual. The finite-projective dual Hopf API is not applicable
 to infinite-dimensional `U_q`; no restricted-dual supplier is presumed.
 
+### From QuantumTypeAWebs
+
+Use §3.4's right permutation modules `M(α)` and maps to the content
+summands of tensor space, including their coset bases and extension to
+every commutative coefficient algebra. Section 0.3 proves the actual
+base-changed carrier and generator comparison, converts the supplied
+right action to its native left-module convention, and supplies the
+separate Mathas filtration adapter and arbitrary-field commutant.
+
 ### From SchurWeyl and TypeAHeckeAlgebras
 
 Use SchurWeyl §7.3's native Kostka/Schur-polynomial identity over ℤ,
 and §8.1 for classical characteristic-zero Schur–Weyl duality.
 Use TypeAHeckeAlgebras §§1.1–1.3 for the native algebra and its split
 blocks, §§2.1–2.2 for trace uniqueness and radicals, §2.4 for the
-finite-colour operator. Section 0.3 supplies the concrete parabolic
-weight-space identification and Hecke Young-rule lemma, then combines
-them with §0.2's U-module characters and complete reducibility to
+finite-colour operator. After transporting QuantumTypeAWebs §3.4's
+parabolic weight-space identification, Section 0.3 supplies the Hecke
+Young-rule lemma and combines it with §0.2's U-module characters and
+complete reducibility to
 prove the arbitrary-field tensor commutant, excluded Young-block
 kernel and both determinant mixed-Hom presentations. Single-box
 branching in §1.3 is not a supplied parabolic Young rule. The
