@@ -126,8 +126,8 @@ targets are §0.7, §1.4, §2.2, §2.3 and §4.1.
   Poisson formula therefore has `conj(χ(x))` on the dual side.
 - **Lie groups.** The class of groups `ℝ^m × 𝕋^n × D` is characterized by the absence of small
   subgroups, and §2.5 shows that these are the locally compact abelian groups that carry a Lie
-  group structure. The statement that a locally Euclidean group has no small subgroups is not
-  proved here.
+  group structure. The statement that a locally Euclidean group has no small subgroups is proved
+  in LocallyCompactGroupsAndGleasonYamabe §4.1.
 
 ### Notation
 
@@ -350,6 +350,12 @@ trivial one. Prove, for topological groups not necessarily commutative:
 
 (Tao, *Hilbert's fifth problem and related topics*, author's draft, Definition 1.5.6 and
 Exercises 1.5.6 and 1.5.8.)
+
+*In Tau Ceti:* `TauCeti.HasNoSmallSubgroups` (the predicate); `TauCeti.HasNoSmallSubgroups.subgroup`,
+`TauCeti.hasNoSmallSubgroups_prod_iff`, `TauCeti.hasNoSmallSubgroups_of_discreteTopology`,
+`TauCeti.hasNoSmallAddSubgroups_of_normedAddCommGroup` (the first bullet, the normed case in
+additive form, for a normed additive group with `‖n • x‖ = |n| ‖x‖` for `n : ℤ`);
+`TauCeti.Lie.hasNoSmallSubgroups_of_lieGroup` (the last bullet).
 
 **Checks.**
 
@@ -1541,8 +1547,10 @@ the closedness of the quotient map by a compact subgroup are Mathlib's (§0.1).
 compactification, almost periodic functions and the duality between the discrete and the Bohr
 topologies, beyond the example `ℝ_d` used in Checks. The converse of §2.3, that `ℝ^n × 𝕋^I` and
 `ℝ^n` times a free discrete group are the only injective and projective LCA groups. The theorem
-that a locally Euclidean topological group has no small subgroups, and the structure theory of
-locally compact groups that are not commutative. Cardinal invariants (weight, density,
+that a locally Euclidean topological group has no small subgroups, the theorem that a locally
+compact group with no small subgroups is a Lie group beyond the commutative case of §2.5, and the
+Gleason–Yamabe structure theory of locally compact groups that are not commutative, which belong
+to LocallyCompactGroupsAndGleasonYamabe. Cardinal invariants (weight, density,
 dimension) and their behaviour under duality. Locally connected and arcwise connected groups.
 Self-dual groups and their classification. Mackey's theory of induced representations and of
 group extensions. Spectral synthesis. Bochner's theorem and positive definite functions, which

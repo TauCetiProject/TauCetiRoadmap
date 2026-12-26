@@ -2798,7 +2798,14 @@ diffeomorphisms and flows, stable manifolds, Markov partitions and their symboli
 measures), smooth ergodic theory (Pesin theory, Ruelle's inequality, Yomdin and Newhouse upper
 semicontinuity, Misiurewicz's smooth examples without measures of maximal entropy), and billiards
 with curved or spherical scatterers and the `N`-particle hard-sphere flow are not part of this
-roadmap; [Downstream consumers](#downstream-consumers) says what they use from it.
+roadmap; [Downstream consumers](#downstream-consumers) says what they use from it. Factor
+σ-algebras of actions of countable groups and inverse limits of sequences of such actions,
+measurable cocycles of such actions and skew products, the measure-theoretic Kronecker factor
+with its realization as a rotation and the classification of ergodic systems with discrete
+spectrum up to isomorphism, compact extensions, the Mackey group and the Furstenberg–Zimmer
+structure theorem belong to ExtensionsAndCocyclesOfMeasurePreservingSystems, which is built on
+§§0.1, 0.2, 0.8, 1.5, 2.3 and 2.4 here; the Kronecker factors of §0.11 are a different notion.
+The Host–Kra cube measures, seminorms and factors belong to HostKraSeminormsAndCubeMeasures.
 
 ## Exact supplier contracts
 
