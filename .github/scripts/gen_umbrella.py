@@ -3459,6 +3459,10 @@ class Goal:
                 return label.lstrip()[m.end():].strip(" :.—–-")
         return ""
 
+    def saved(self, u: Unit) -> tuple[str, list[str]]:
+        """The mark and the clauses recorded for the unit that its item shows."""
+        return self.state.get(self.slug[u], (" ", []))
+
     def item(self, u: Unit) -> str:
         kind, ident = self.name[u]
         label = label_of(kind, ident)
@@ -3471,7 +3475,7 @@ class Goal:
             shown = ", ".join(citers[:SERVES_MAX])
             more = len(citers) - SERVES_MAX
             clauses.append(f"serves: {shown}" + (f" and {more} more" if more > 0 else ""))
-        mark, kept = self.state.get(self.slug[u], (" ", []))
+        mark, kept = self.saved(u)
         clauses += kept                       # recorded in the file, kept by slug, before `needs:`
         if self.holds.get(u) and mark not in "xX~":
             mark = "~"

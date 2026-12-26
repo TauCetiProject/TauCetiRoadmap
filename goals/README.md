@@ -109,7 +109,8 @@ take work from it. An item's mark and any clause the generator does not write (`
 file is regenerated, and are one state per section: what any list records for a section, a goal's
 items file or an umbrella's target list, is carried into every list that contains it. Two lists
 that record different state for one section fail the check; change such a record in every list
-that has it. A worker key, an item's area heading and slug, names one section across the lists, and
+that has it. This is so in list format 1, which every list has; "List format 2" below is without
+saved marks. A worker key, an item's area heading and slug, names one section across the lists, and
 a section has one key in all of them: the check fails on a slug that names two different sections
 under one area heading in two lists, and on a section that two lists name differently. Every list,
 an umbrella's included, starts a slug with the roadmap's id, which archival keeps.
@@ -130,6 +131,34 @@ an umbrella's included, starts a slug with the roadmap's id, which archival keep
   items they need. It is not assignable: its list publishes what the goal contains and in what
   order, and no worker takes items from it. Much of what its sections ask is already in the
   library, and nothing yet records that per section.
+
+## List format 2
+
+`LIST_FORMAT` in `.github/scripts/gen_goals.py` is the format of every items file, and is 1. Set to 2, the
+generator writes the same lists with no completion saved in them:
+
+- a work list's marker line is `<!-- tauceti-targets:v2 -->` in place of the `v1` line, so a worker that
+  reads only format 1 refuses the file instead of missing what an assessment has reopened;
+- an item is `[ ]`; it is `[~]` only with a `held:` clause and `[x]` only with an `archived:` clause;
+- there is no `partial:` clause. Any other clause the generator does not write is still kept by slug.
+
+The `fingerprint-rule` line and each item's `fp:` are there as in format 1, and are what a section's state
+is computed from: the evidence recorded for that fingerprint, by the one calculation every reader shares
+(`tauceti_tools/section_state.py`). An `[x]`, `[~]` or `partial:` that a file of format 1 had saved is
+dropped, and the check and `--fix` name each one. The umbrellas' target lists, which `gen_umbrella.py`
+writes, keep format 1 and what is saved in them.
+
+`LIST_FORMAT` becomes 2, in a pull request of its own that regenerates the files, only when all of these
+hold:
+
+1. every worker that takes items from a published list reads format 2 and computes state from evidence,
+   and every fleet that names a goal runs such workers: an older one stops at the marker;
+2. no list saves an `[x]` without `archived:`, or a `partial:` clause, whose section is not covered by
+   evidence of its own, and every section done only by a marker without a fingerprint has an assessment,
+   or is accepted as open until it has one: format 2 does not count a marker of unknown basis;
+3. what else reads the items files, the website's goal pages among it, accepts the `v2` marker;
+4. it is settled what becomes of an umbrella's list that has the same items (`umbrellas/GRH`), since a
+   worker pointed at it still reads format 1.
 
 ## What a section asks for
 

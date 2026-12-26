@@ -34,14 +34,14 @@ citation).
 
 The file carries no target-list marker, so the worker refuses it as a target list: it is published
 to be read and checked, not to be worked from. A goal file that sets `assignable = true` makes it a
-work list: the file then carries the `<!-- tauceti-targets:v1 -->` marker, and `tauceti work --goal
-NAME` takes items from it. The check refuses that, and writes the file without the marker, while the
-goal has a cycle nothing sets aside, an edge of `cycle-exceptions.toml` it does not state, a worker
-key that names two sections across the lists or a section the lists key differently, conflicting
-recorded state, or an exclusion the reader does not read; a goal that no longer resolves, or whose items
-file cannot be written (an item whose clauses would not read back), loses the marker its items file had. An item's mark
-and the clauses the generator does not write are kept by slug when the file is regenerated, as for
-an umbrella's target list.
+work list: the file then carries the `<!-- tauceti-targets:v1 -->` marker (that of `LIST_FORMAT`), and
+`tauceti work --goal NAME` takes items from it. The check refuses that, and writes the file without
+the marker, while the goal has a cycle nothing sets aside, an edge of `cycle-exceptions.toml` it
+does not state, a worker key that names two sections across the lists or a section the lists key
+differently, conflicting recorded state, or an exclusion the reader does not read; a goal that no
+longer resolves, or whose items file cannot be written (an item whose clauses would not read back),
+loses the marker its items file had. An item's mark and the clauses the generator does not write are
+kept by slug when the file is regenerated, as for an umbrella's target list.
 
 Each item carries `fp:`, the first 12 hex digits of its fingerprint under the rule a file-level
 `<!-- fingerprint-rule: 1 -->` line names (`Fingerprints`): a hash of the section's own text, its
@@ -110,6 +110,11 @@ ITEMS_SUFFIX = "-items.md"
 GOAL_KEYS = {"description", "exclude", "root", "assignable"}
 ROOT_KEYS = {"roadmap", "sections"}
 EXCLUDE_KEYS = {"roadmap", "layer"}
+# The format of every items file this generator writes; `goals/README.md` ("List format 2") says what must
+# hold before it becomes 2.
+LIST_FORMAT = 1
+LIST_MARKERS = {1: gu.MARKER, 2: "<!-- tauceti-targets:v2 -->"}
+SAVED_CLAUSES = ("partial",)        # the clauses that save completion, which format 2 does not have
 OWN_CLAUSES = ("archived", "fp")    # written by this generator besides `serves`, `held` and `needs`
 EXCEPTIONS = "cycle-exceptions.toml"
 FINGERPRINT_CHANGES = "fingerprint-changes"    # a directory, read by check_fingerprint_changes.py
@@ -318,13 +323,18 @@ class Closure(gu.Goal):
         rm = u.roadmap
         return f"{gu.COMPLETED_DIR}/{rm.area}" if rm.completed else rm.area
 
+    def saved(self, u: Unit) -> tuple[str, list[str]]:
+        """As `gen_umbrella.Goal.saved`, less what `LIST_FORMAT` does not show: an umbrella's list, which has
+        format 1, projects what it saves into `state` (`shared_state`)."""
+        return shown_state(super().saved(u))
+
     def item(self, u: Unit) -> str:
         """The item line of `gen_umbrella.Goal.item`, which writes the unit's fingerprint (`Fingerprints`)
         as an `fp:` clause just before `needs:`, always the last clause; an archived unit's is written here.
         A worker reads the line's last parenthesis as its clauses, split at `;`, so no clause may hold a
         parenthesis or a `;`."""
         fp = f"fp: {self.tree.fingerprint(u)[:FP_SHOWN]}; "
-        kept = self.state.get(self.slug[u], (" ", []))[1]
+        kept = self.saved(u)[1]
         values = list(self.holds.get(u, ())) + kept
         if u.roadmap.completed:
             values.append(u.roadmap.rel)
@@ -806,6 +816,11 @@ def read_state(path: pathlib.Path) -> dict[str, tuple[str, list[str]]]:
             for slug, (mark, kept) in state.items()}
 
 
+def shown_state(saved: tuple[str, list[str]]) -> tuple[str, list[str]]:
+    """(mark, clauses) recorded for an item, less in format 2 its mark and the clauses that save completion."""
+    return saved if LIST_FORMAT == 1 else (" ", [c for c in saved[1] if clause_key(c) not in SAVED_CLAUSES])
+
+
 def load_goal(path: pathlib.Path) -> dict:
     """The goal file's settings, checked for shape (not for whether they resolve)."""
     where = f"{GOAL_DIR}/{path.name}"
@@ -856,7 +871,9 @@ class GoalFile:
                     raise GoalError(f"exclude: {rm.rel} is archived; its units are done and nothing is excluded")
                 exclude.append((rm, e["layer"]))
             self.items_path = path.with_name(self.stem + ITEMS_SUFFIX)
-            self.closure = Closure(tree, roots, exclude, path, read_state(self.items_path), exceptions)
+            self.recorded = read_state(self.items_path)
+            state = {slug: shown_state(saved) for slug, saved in self.recorded.items()}
+            self.closure = Closure(tree, roots, exclude, path, state, exceptions)
         except GoalError as e:
             raise GoalError(f"{where}: {e}") from None
         self.refused: list[str] = []      # what keeps the goal from being a work list (`main`)
@@ -868,6 +885,22 @@ class GoalFile:
 
     def text(self) -> str:
         return items_text(self.closure, self.stem, self.config, self.assignable)
+
+
+def unsaved(g: GoalFile) -> list[str]:
+    """What the goal's items file records of an item that `LIST_FORMAT` does not show, one line per item: an
+    archived item's `[x]` is the generator's own."""
+    out = []
+    for u in g.closure.units:
+        slug = g.closure.slug[u]
+        mark, kept = saved = g.recorded.get(slug, (" ", []))
+        shown_mark, shown = shown_state(saved)
+        clauses = [c for c in kept if c not in shown]
+        if mark != shown_mark and not u.roadmap.completed or clauses:
+            out.append(f"{GOAL_DIR}/{g.items_path.name}: {slug} [{mark}]"
+                       + (f" ({'; '.join(clauses)})" if clauses else "")
+                       + f" is saved state, which list format {LIST_FORMAT} does not have; it is dropped")
+    return out
 
 
 def items_text(closure: Closure, name: str, config: dict, assignable: bool = False) -> str:
@@ -904,19 +937,24 @@ def items_text(closure: Closure, name: str, config: dict, assignable: bool = Fal
         "An item marked `[~]` with a `held:` clause waits until its README says what it needs: its *Needs:* "
         "line offers a choice of route (`A or B`, none of which is a need until the README chooses), a "
         "sentence of its layer's Dependencies subsection names the layer's sections in more than one place, or "
-        "a reference read as one of its needs resolves to nothing. A recorded `[x]` outranks a hold.",
+        "a reference read as one of its needs resolves to nothing."
+        + (" A recorded `[x]` outranks a hold." if LIST_FORMAT == 1 else ""),
         "`fp:` is the start of the item's fingerprint under the rule the `fingerprint-rule` line names: a "
         "SHA-256 of the item's own text, its roadmap's opening material, its layer's introduction and "
         "Dependencies subsection, and the signatures of the `Suggested.lean` declarations its text names. It "
         "changes when what the item asks for may have changed, and not when another section is edited.",
         f"This file is generated by `{SCRIPT}` from `{GOAL_DIR}/{name}.toml` and the roadmaps' READMEs. "
-        "Everything is regenerated except an item's mark and the clauses the generator does not write, which "
-        "are kept by slug and shared with every other list that has the item, umbrellas' target lists "
-        f"included. A line starting with `>` records a dependency that `{GOAL_DIR}/{EXCEPTIONS}` sets "
+        + ("Everything is regenerated except an item's mark and the clauses the generator does not write, which "
+           "are kept by slug and shared with every other list that has the item, umbrellas' target lists "
+           "included." if LIST_FORMAT == 1 else
+           "No completion is saved in it: an `[x]` is an item of a roadmap under Completed/, a `[~]` a held one, "
+           "and whether any other item is done is computed from the evidence recorded for its fingerprint. The "
+           "clauses the generator does not write are kept by slug.")
+        + f" A line starting with `>` records a dependency that `{GOAL_DIR}/{EXCEPTIONS}` sets "
         f"aside to order the work; the item it names stays in the goal. `{GOAL_DIR}/{DIAGNOSTICS}` lists "
         "what the reader could not settle.",
     ]
-    out = [f"# {name}: items"] + ([gu.MARKER] if assignable else []) + [FP_RULE_LINE]
+    out = [f"# {name}: items"] + ([LIST_MARKERS[LIST_FORMAT]] if assignable else []) + [FP_RULE_LINE]
     for p in paragraphs:
         out += [""] + textwrap.wrap(p, gu.WRAP, break_long_words=False, break_on_hyphens=False)
     by_area: dict[str, list[Unit]] = collections.defaultdict(list)
@@ -1298,11 +1336,12 @@ def withdraw_marker(path: pathlib.Path, why: str, problems: list[str],
     `withdrawn`, and the refusal, `why` the goal is refused, in `problems`."""
     items = path.with_name(path.stem + ITEMS_SUFFIX)
     old = items.read_text(encoding="utf-8") if items.is_file() else ""
-    if gu.MARKER in old.splitlines():
+    markers = set(LIST_MARKERS.values())
+    if markers & set(old.splitlines()):
         problems.append(f"{GOAL_DIR}/{path.name}: `assignable = true` is refused while {why}; "
                         f"{GOAL_DIR}/{items.name} loses its target-list marker")
         withdrawn.append((items, "".join(line for line in old.splitlines(keepends=True)
-                                         if line.rstrip("\n") != gu.MARKER)))
+                                         if line.rstrip("\n") not in markers)))
 
 
 def assess(root: pathlib.Path, tree: GoalTree, exceptions: frozenset, extra: pathlib.Path | None = None):
@@ -1501,6 +1540,7 @@ def main(argv: list[str]) -> int:
     gone = [f"{GOAL_DIR}/{g.items_path.name}: {slug} [{mark}]" + (f" ({'; '.join(kept)})" if kept else "")
             + " is no longer an item; what the file recorded for it is dropped"
             for g in goals for slug, mark, kept in g.closure.vanished]
+    gone += [line for g in goals for line in unsaved(g)]
     outputs = withdrawn
     for g in goals:
         try:
