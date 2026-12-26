@@ -1409,7 +1409,7 @@ hook-length formula.
   by peaks (6.4), from which it deduces the count of the tableaux of shape `(n, n)` by descents.
 - [NoPatchRuleByDiagonalizationPartVI](../NoPatchRuleByDiagonalizationPartVI/README.md): the
   splitting of 6.6, for the compatible pairs of its non-crossing relations and their interval trees
-  (3.2).
+  (its §3.2).
 
 ## Scope and ownership
 
