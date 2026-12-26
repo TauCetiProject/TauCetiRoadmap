@@ -1,7 +1,7 @@
 [[section]]
 key = "AlgebraicModuliForArithmeticGeometryPartII.2.1"
 from_fp = "92cf7f9b3250"
-to_fp = "146375060134"
+to_fp = "7397bd04a1b8"
 fp_rule = 1
 kind = "editorial"
 note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing the inputs of the new §2.13; this section's text and Lean statements are unchanged."
@@ -9,7 +9,7 @@ note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing t
 [[section]]
 key = "AlgebraicModuliForArithmeticGeometryPartII.2.10"
 from_fp = "960889018a74"
-to_fp = "284a90a6d549"
+to_fp = "75d95db0fdb3"
 fp_rule = 1
 kind = "editorial"
 note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing the inputs of the new §2.13; this section's text and Lean statements are unchanged."
@@ -17,7 +17,7 @@ note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing t
 [[section]]
 key = "AlgebraicModuliForArithmeticGeometryPartII.2.11"
 from_fp = "2dd75cf38b75"
-to_fp = "e2b342465113"
+to_fp = "f66237f6fc71"
 fp_rule = 1
 kind = "editorial"
 note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing the inputs of the new §2.13; this section's text and Lean statements are unchanged."
@@ -25,7 +25,7 @@ note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing t
 [[section]]
 key = "AlgebraicModuliForArithmeticGeometryPartII.2.12"
 from_fp = "2f6456052ec1"
-to_fp = "9f985e36bee5"
+to_fp = "3ac9d7e0c4be"
 fp_rule = 1
 kind = "editorial"
 note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing the inputs of the new §2.13; this section's text and Lean statements are unchanged."
@@ -33,7 +33,7 @@ note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing t
 [[section]]
 key = "AlgebraicModuliForArithmeticGeometryPartII.2.2"
 from_fp = "09c39e481dcc"
-to_fp = "83d04e7a4b02"
+to_fp = "8a8e66d946fb"
 fp_rule = 1
 kind = "editorial"
 note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing the inputs of the new §2.13; this section's text and Lean statements are unchanged."
@@ -41,7 +41,7 @@ note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing t
 [[section]]
 key = "AlgebraicModuliForArithmeticGeometryPartII.2.3"
 from_fp = "fad731486017"
-to_fp = "16fdc3a00571"
+to_fp = "0cdb3c3fdaab"
 fp_rule = 1
 kind = "editorial"
 note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing the inputs of the new §2.13; this section's text and Lean statements are unchanged."
@@ -49,7 +49,7 @@ note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing t
 [[section]]
 key = "AlgebraicModuliForArithmeticGeometryPartII.2.4"
 from_fp = "4ca3efd57a62"
-to_fp = "d10479ba9bee"
+to_fp = "2daced9e298e"
 fp_rule = 1
 kind = "editorial"
 note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing the inputs of the new §2.13; this section's text and Lean statements are unchanged."
@@ -57,7 +57,7 @@ note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing t
 [[section]]
 key = "AlgebraicModuliForArithmeticGeometryPartII.2.5"
 from_fp = "8f0ecea69a95"
-to_fp = "b44714bdd1f1"
+to_fp = "7b6fc5def1cc"
 fp_rule = 1
 kind = "editorial"
 note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing the inputs of the new §2.13; this section's text and Lean statements are unchanged."
@@ -65,7 +65,7 @@ note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing t
 [[section]]
 key = "AlgebraicModuliForArithmeticGeometryPartII.2.6"
 from_fp = "25af6dec2fc6"
-to_fp = "fc131ad22859"
+to_fp = "8f226f6dde43"
 fp_rule = 1
 kind = "editorial"
 note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing the inputs of the new §2.13; this section's text and Lean statements are unchanged."
@@ -73,7 +73,7 @@ note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing t
 [[section]]
 key = "AlgebraicModuliForArithmeticGeometryPartII.2.7"
 from_fp = "d3c319985043"
-to_fp = "8b95031247ba"
+to_fp = "ce7020ba2575"
 fp_rule = 1
 kind = "editorial"
 note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing the inputs of the new §2.13; this section's text and Lean statements are unchanged."
@@ -81,7 +81,7 @@ note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing t
 [[section]]
 key = "AlgebraicModuliForArithmeticGeometryPartII.2.8"
 from_fp = "49c2be8f6ccf"
-to_fp = "5b965c9c56f8"
+to_fp = "dd8abe61cfcf"
 fp_rule = 1
 kind = "editorial"
 note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing the inputs of the new §2.13; this section's text and Lean statements are unchanged."
@@ -89,7 +89,7 @@ note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing t
 [[section]]
 key = "AlgebraicModuliForArithmeticGeometryPartII.2.9"
 from_fp = "0b7e747fe404"
-to_fp = "0d0f8d7b6e50"
+to_fp = "7697d6436f5c"
 fp_rule = 1
 kind = "editorial"
 note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing the inputs of the new §2.13; this section's text and Lean statements are unchanged."
@@ -97,7 +97,7 @@ note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing t
 [[section]]
 key = "AlgebraicModuliForArithmeticGeometryPartII.Layer2"
 from_fp = "0d9c9744f1aa"
-to_fp = "7ff1f9d3e4ce"
+to_fp = "5dadf87d7619"
 fp_rule = 1
 kind = "editorial"
 note = "Only the Layer 2 Dependencies paragraph changed: one sentence listing the inputs of the new §2.13; no statement of the layer's own text is added or altered."
