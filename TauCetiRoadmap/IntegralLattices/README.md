@@ -280,7 +280,7 @@ cancellation failure, of parity.
 
 ### Dependencies
 
-Layer 0 has no milestones; every row of §*From Tau Ceti* labelled 0A–0G is consumed
+None: Layer 0 has no milestones. Every row of §*From Tau Ceti* with a Layer 0 label is consumed
 as stated there.
 
 ## Layer 1: finite quadratic forms, the Gauss-sum invariant, and signature mod 8
