@@ -278,8 +278,9 @@ On `X_ℚ`, `P_ℓ` has roots `x ↦ ⟨x, β^∨⟩/ℓ_β` and coroots `ℓ_β
 
 *Needs:* 0.2; Tau Ceti `RootPairing.componentPairing`,
 `RootPairing.isIrreducible_componentPairing`, `RootPairing.componentCoweight` and
-`RootPairing.root'_componentCoweight` (the projection, for the flipped datum),
-`RootPairing.fundamentalAlcove`, `RootPairing.mem_fundamentalAlcove_iff_forall_isPos`,
+`RootPairing.root'_componentCoweight` (the projection, for the flipped datum, defined on `X` and
+extended ℚ-linearly to `X_ℚ`), `RootPairing.fundamentalAlcove`,
+`RootPairing.mem_fundamentalAlcove_iff_forall_isPos`,
 `RootPairing.existsUnique_mem_affineWeylGroup_preimage_fundamentalAlcove_eq`.
 
 **Checks.**
