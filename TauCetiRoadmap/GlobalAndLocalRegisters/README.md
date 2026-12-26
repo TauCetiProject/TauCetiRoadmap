@@ -163,7 +163,7 @@ Locators: OAI26lib FQ/Countable.lean (the countability of tokens and menus), FQ/
 **Checks.**
 
 - *The levels, computed.* Codes have level 7, digests level 8 and sets of digests level 9 ≤ 32. With auxiliaries of level n ≥ 6 the same count gives n + 3, so the route works whenever n ≤ 29; the constant 6 is the family's.
-- *The contract at the empty set.* For a world of more than M tickets the reader uses the contract at ∅, which asks only for a blanket table and capped heights; no ticket is honoured there, and (a) of 1.3 asks nothing at such a world.
+- *The contract at the empty set.* For a world of more than M tickets the reader uses the contract at ∅, which asks only for a blanket table and capped heights, and 1.3(a) asks no ticket to hold at such a world. Some tickets hold there all the same: for a joint j with no blocks, the product block has empty context, no starts and test 0, so Blanket with d = 0 makes its cost 0, and Adds(p, j) reads |0 − 0| = 0 ≤ 1/M at every blanket table p.
 - *pre is not a section.* If two tickets t ≠ t′ have the same screen, then post(t) = post(t′) and pre(post(t)) is one of them; the route uses only post(pre(post(t))) = post(t), not pre(post(t)) = t, and does not need pre(post(t)) to be requested.
 
 ### Examples
