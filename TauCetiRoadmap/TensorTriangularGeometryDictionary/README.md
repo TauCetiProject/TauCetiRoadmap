@@ -504,8 +504,9 @@ Let K be a tt-category.
   Hom*(x, y) = ⊕ₙ Hom(x, Σⁿy) through ⊗.
 - **Twisted graded rings.** Let M be a commutative monoid. An *M-family of invertible objects* is a
   monoidal functor φ from the discrete monoidal category of M to K with invertible values. Its
-  graded ring is R•_φ = ⊕_m Hom(1, φ(m)), multiplied through the structure maps
-  φ(m) ⊗ φ(n) ≅ φ(m + n). It acts on Hom•_φ(x, y) = ⊕_m Hom(x, φ(m) ⊗ y). The cases used are:
+  graded ring is R•_φ = ⊕_m Hom(1, φ(m)). For f of degree m and g of degree n, the product f·g is
+  1 ≅ 1 ⊗ 1, then f ⊗ g, then the structure map φ(m) ⊗ φ(n) ≅ φ(m + n). It acts on
+  Hom•_φ(x, y) = ⊕_m Hom(x, φ(m) ⊗ y). The cases used are:
   - the powers of one invertible u, with M = ℤ (Balmer2010 Notation 3.1, Def 3.2);
   - n ↦ Σⁿ1, which gives End*(1);
   - the shifts with nonnegative twists by several invertible objects, with M = ℤ × ℕ^N
@@ -517,10 +518,12 @@ Let K be a tt-category.
 
 Prove:
 
-- (i) R•_φ is ε_φ-commutative (0.1). Here ε_φ(m, n) ∈ R_K^× is the scalar by which the symmetry
-  of φ(m) ⊗ φ(n), read through φ(m + n) = φ(n + m), acts. For the powers of u, ε_φ(m, n) = ε_u^(mn)
-  (Prop 3.3). Hom•_φ(x, y) is a graded R•_φ-bimodule whose left and right actions agree up to ε_φ
-  (Prop 3.3(a)–(d)).
+- (i) R•_φ is ε_φ-commutative (0.1): f·g = ε_φ(m, n)·(g·f) for f of degree m and g of degree n.
+  Here ε_φ(m, n) ∈ R_K^× is the scalar by which the symmetry φ(n) ⊗ φ(m) → φ(m) ⊗ φ(n), read as an
+  automorphism of φ(m + n) through the two structure maps, acts. It is the inverse of the scalar
+  of the symmetry φ(m) ⊗ φ(n) → φ(n) ⊗ φ(m), and the two agree when that scalar has square 1. For
+  the powers of u, ε_φ(m, n) = ε_u^(mn) (Prop 3.3). Hom•_φ(x, y) is a graded R•_φ-bimodule whose
+  left and right actions agree up to ε_φ (Prop 3.3(a)–(d)).
 - (ii) For f: x → y between invertible objects, (f ⊗ f) ⊗ id_(cone f) = 0 (Balmer2010 Prop 2.13).
   ⟨cone f⟩ is the class of a with f^(⊗n) ⊗ id_a = 0 for some n (Thm 2.15), and
   ⟨cone(f)^(⊗n)⟩ = ⟨cone f⟩ (Prop 2.16). Hence f is invertible when cone(f) is ⊗-nilpotent.
@@ -539,6 +542,10 @@ Prove:
 - In the zero category every graded central ring is 0.
 - For K₁ × K₂, R_K = R_(K₁) × R_(K₂) and End*(1) is the product of the two graded rings.
 - In D(R) for a commutative ring R, End*(1) is R in degree 0.
+- Let k be a field and q ∈ k^×. Let φ be the ℤ × ℤ-family in D(k) with every value k, whose
+  structure map φ(a, b) ⊗ φ(c, d) ≅ φ(a + c, b + d) is the multiplication by q^(bc). For x = 1 in
+  degree (1, 0) and y = 1 in degree (0, 1), x·y = 1 and y·x = q. So ε_φ((1, 0), (0, 1)) = q⁻¹,
+  while the symmetry φ(1, 0) ⊗ φ(0, 1) → φ(0, 1) ⊗ φ(1, 0) acts by q.
 - Let k have characteristic 2. In the stable module category of k[ℤ/2] with its tensor product
   (HopfologicalAlgebra §2.2), End*(1) is Tate cohomology k[t, t⁻¹] with |t| = 1. This is
   ε-commutative because −1 = 1.
