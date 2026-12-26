@@ -236,14 +236,14 @@ the cone form of Minkowski–Weyl (ScatteringDiagrams §1.1) and closed; separat
 
 ### 1.5 Alternatives for convex sets
 
-- A convex set that avoids the open negative orthant is separated from it by a probability vector.
+- **Separation from the open negative orthant** (`exists_simplex_dotProduct_nonneg`).
   Let `ι` be a finite nonempty type and `s ⊆ ι → ℝ` a convex set containing no `x` with `x i < 0`
   for every `i`. Then some `p : ι → ℝ` with `0 ≤ p i` for every `i` and `∑ i, p i = 1` has
   `0 ≤ ∑ i, p i * x i` for every `x ∈ s`. For `s` the range of a linear map `A`, it gives a
   probability vector `p` with `Aᵀ p = 0` whenever no `A x` has every coordinate negative (apply it
   to `x` and `-x`), one direction of Gordan's alternative of 1.4.
-- A compact convex set that avoids the closed negative orthant is strictly separated from it by a
-  probability vector. Let `ι` be a finite nonempty type and `K ⊆ ι → ℝ` a compact convex set
+- **Strict separation from the closed negative orthant** (`exists_simplex_dotProduct_pos`).
+  Let `ι` be a finite nonempty type and `K ⊆ ι → ℝ` a compact convex set
   containing no `x` with `x i ≤ 0` for every `i`. Then some `p : ι → ℝ` with `0 ≤ p i` for every
   `i` and `∑ i, p i = 1` has `0 < ∑ i, p i * x i` for every `x ∈ K`.
 
