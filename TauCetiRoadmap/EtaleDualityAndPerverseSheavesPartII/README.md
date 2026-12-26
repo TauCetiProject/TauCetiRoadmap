@@ -44,7 +44,7 @@ Construct the alteration sites, the h-topology on schemes used by oriented desce
 
 Let S be a noetherian scheme and ℓ a prime, the integer 1 or the symbol ∞ (with ℓ′ the set of positive integers prime to ℓ, and ∞′ = {1}). A morphism f : X → Y is maximally dominant if it sends every maximal point (generic point of an irreducible component) of X to a maximal point of Y; it is maximally ℓ′-finite if for every maximal point η of X the extension κ(η)/κ(f(η)) is finite and every maximal point μ of Y in the image of f has a maximal point η above it with [κ(η) : κ(μ)] ∈ ℓ′ (maximally finite when ℓ = 1, where the second condition is empty). alt/S is the category whose objects are reduced S-schemes of finite type whose structure map is maximally finite and maximally dominant, with S-morphisms as morphisms. For X of finite type over S, X^md is the closure of the image of the generic fibre X ×_S η_S with its reduced structure (the union of the irreducible components of X dominating a component of S). Fibre products in alt/S are X ×^alt_S Y := (X ×_S Y)^md. (ILO14, Exposé II, §1, Definitions 1.1.2, 1.1.8 and 1.2.2, 1.2.5, Proposition 1.2.6, pp. 23–26 (printed); ILO14 line 1221).
 
-S noetherian; objects reduced and of finite type over S. Maximal dominance is the notion of AdicCoefficientsAndComparisonsPartII §§PA.0.2–PA.0.8, PA.0.11; ℓ′-finiteness at maximal points refines its ℓ′-alterations to non-proper morphisms.
+S noetherian; objects reduced and of finite type over S. Maximal dominance is the notion of AdicCoefficientsAndComparisonsPartII §§PA.0.2–PA.0.8, PA.0.11; ℓ′-finiteness at maximal points is weaker than the ℓ′-alterations of AdicCoefficientsAndComparisonsPartII §0.4 (ℓ a prime) in more than properness: its degree condition is existential, one maximal point of degree in ℓ′ above each maximal point of the image, where an ℓ′-alteration asks that every generic degree be prime to ℓ, so the alteration Spec ℚ ⊔ Spec ℚ(i) → Spec ℚ, with generic degrees 1 and 2, is maximally 2′-finite and no 2′-alteration.
 
 Its interface consists of the following facts.
 
@@ -58,13 +58,13 @@ Its interface consists of the following facts.
 
 - For a flat S′ → S with S′ locally noetherian, X ↦ (X ×_S S′)_red defines a functor alt/S → alt/S′ (ILO II 1.2.3).
 
-- The predicate of maximal ℓ′-finiteness of a morphism, stable under base change in alt (ILO II 1.2.7) and composition.
+- The predicate of maximal ℓ′-finiteness of a morphism. It is stable under base change in alt (ILO II 1.2.7). The composite g ∘ f of maximally ℓ′-finite morphisms f : X → Y and g : Y → Z is maximally ℓ′-finite when f is maximally dominant and every maximal point of Y lies in the image of f; for morphisms of alt/S, which are maximally dominant (ILO II 1.1.10), this covers every surjective f. For ℓ ≠ 1 neither hypothesis can be dropped (last two checks: the first for ℓ = 2 and ℓ = ∞, and for an odd prime ℓ with ℚ(i) replaced by a field of degree ℓ over ℚ; the second for every ℓ, its two factors having residue degree 1 at every maximal point). For ℓ = 1, where the second condition is empty, maximal dominance of f suffices.
 
 - For reduced maximally dominant U of finite type over S, every S-map U → T factors uniquely through T^md → T. This gives the fibre-product universal property after applying md to an ordinary product of objects of alt/S.
 
-A proof route is as follows. Define the subcategory and the functor T ↦ T^md on finite-type S-schemes; T^md is right adjoint to the inclusion of reduced maximally dominant finite-type S-schemes (ILO II 1.2.5). Existence of fibre products in alt/S: apply (−)^md to the ordinary fibre product and use the adjunction (ILO II 1.2.6). Every morphism of alt/S is maximally finite dominant (ILO II 1.1.10), and S_red is final (ILO II 1.2.3).
+A proof route is as follows. Define the subcategory and the functor T ↦ T^md on finite-type S-schemes; T^md is right adjoint to the inclusion of reduced maximally dominant finite-type S-schemes (ILO II 1.2.5). Existence of fibre products in alt/S: apply (−)^md to the ordinary fibre product and use the adjunction (ILO II 1.2.6). Every morphism of alt/S is maximally finite dominant (ILO II 1.1.10), and S_red is final (ILO II 1.2.3). For the composite g ∘ f, maximal dominance of f sends each maximal point η of X to a maximal point of Y, so κ(η) is finite over κ(f(η)) (by f) and κ(f(η)) over κ(g(f(η))) (by g); over a maximal point μ of Z in the image of g ∘ f, g gives a maximal point ν of Y above μ with [κ(ν) : κ(μ)] ∈ ℓ′, ν lies in the image of f, f gives a maximal point x of X above ν with [κ(x) : κ(ν)] ∈ ℓ′, and [κ(x) : κ(μ)] = [κ(x) : κ(ν)]·[κ(ν) : κ(μ)] ∈ ℓ′ (Tau Ceti `AlgebraicGeometry.Scheme.Hom.residueDegree_comp`).
 
-*Needs:* AdicCoefficientsAndComparisonsPartII §§0.2–0.8, §0.11; Mathlib `AlgebraicGeometry.LocallyOfFiniteType`; Mathlib `AlgebraicGeometry.IsReduced`.
+*Needs:* AdicCoefficientsAndComparisonsPartII §§0.2–0.8, §0.11; Mathlib `AlgebraicGeometry.LocallyOfFiniteType`; Mathlib `AlgebraicGeometry.IsReduced`; Tau Ceti `AlgebraicGeometry.Scheme.Hom.residueDegree_comp`.
 
 **Checks.**
 
@@ -77,6 +77,10 @@ A proof route is as follows. Define the subcategory and the functor T ↦ T^md o
 - For integral schemes X and S and a proper surjective morphism X → S, X is an object of alt/S exactly when X → S is an alteration (AdicCoefficientsAndComparisonsPartII §PA.0.3).
 
 - For S = Spec k, T = 𝔸¹_k has T^md = T but is not in alt/S: its generic field k(t) is not finite over k. Taking the md part does not impose generic finiteness.
+
+- For ℓ = 2, the inclusion Spec ℚ(i) → Spec ℚ ⊔ Spec ℚ(i) and the structure map Spec ℚ ⊔ Spec ℚ(i) → Spec ℚ are maximally 2′-finite morphisms of alt/Spec ℚ, and their composite Spec ℚ(i) → Spec ℚ is not: the only point above the maximal point of Spec ℚ has degree 2. The inclusion misses the maximal point Spec ℚ of its target.
+
+- For Z = 𝔸²_k, Y = Bl_0 𝔸² with ξ the generic point of the exceptional divisor, and X = Spec κ(ξ) ⊔ Y, the evident map X → Y and the blow-up Y → Z are maximally finite, and their composite is not: the maximal point Spec κ(ξ) of X maps to the origin, with residue extension κ(ξ)/k, which is not finite. The map X → Y is not maximally dominant.
 
 ### 0.2 The topology of ℓ′-alterations
 
@@ -1590,6 +1594,8 @@ The tilting signature of §8.5 uses `Perfection` and `Perfection.coeff` in `Math
 The headline signatures in `Suggested.lean` import exactly three Tau Ceti modules, `TauCeti.RingTheory.RegularLocalRing.GRing`, `TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.Basic` and `TauCeti.RingTheory.Perfectoid.Integral.Basic`.
 
 `TauCeti.RingTheory.AdicCompletion.LocalRing`, `TauCeti.AdicCompletion.ringKrullDim_eq`: for a noetherian local ring A, the completion Â along the maximal ideal has the same Krull dimension as A. The route of §5.7 uses it to apply the excellent case to Â.
+
+`TauCeti.AlgebraicGeometry.ResidueDegree`, `AlgebraicGeometry.Scheme.Hom.residueDegree_comp`: for scheme morphisms f : X → Y and g : Y → Z and a point x of X, the residue degree of g ∘ f at x is the product of that of g at f(x) and that of f at x, where Mathlib's `AlgebraicGeometry.Scheme.Hom.residueDegree` is [κ(x) : κ(f(x))] when this is finite and 0 otherwise. The route of §0.1 uses it to compose maximally ℓ′-finite morphisms.
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
