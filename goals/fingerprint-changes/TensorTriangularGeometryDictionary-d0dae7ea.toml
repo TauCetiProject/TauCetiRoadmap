@@ -1,7 +1,7 @@
 [[section]]
 key = "TensorTriangularGeometryDictionary.3.1"
 from_fp = "fc3261720cd7"
-to_fp = "8c4f13a902fc"
+to_fp = "015926471b99"
 fp_rule = 1
 kind = "strengthened"
 note = "Item (i) took the sign function of the graded ring of a family of invertible objects to be the scalar of the symmetry of φ(m) ⊗ φ(n). With the product formed through the structure maps, the rule rs = ε(|r|, |s|)·sr of 0.1 holds for the inverse scalar, and the two differ unless the scalar has square 1, so the item was false for a general family. The section now states the product, defines the sign function by the symmetry of φ(n) ⊗ φ(m), and adds a check on a ℤ × ℤ-family in D(k) whose sign is q⁻¹."
