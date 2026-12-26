@@ -18,6 +18,13 @@ special-biserial and gentle conditions (Layer 2), the bisected-presentation char
 tameness in Layer 0 is an explicit carrier for the usual bimodule-family definition; its
 comparison with the module-category formulation is part of that layer.
 
+In Layer 4.4, `TreeOverlap.componentCoordinates` isolates propagation along matched arrows.
+The full Hom comparison requires the tree push-down, component projections and the comparison
+of the arrow equations with the submodule below. Layers 4.5–4.12 also require the word-indexed
+cover matrices, kernel words, parameter functors, exceptional branch maps, and the extension
+and overlap bases. Use `CategoryTheory.ShortComplex.IsAlmostSplit` for the resulting sequences
+and `TauCeti.irreducibleMorphismSpace` for the mesh calculation.
+
 The following headline constructions are targets of the README and are not present at the pins:
 signed words with their reversal/rotation equivalences and string/band bimodules (Layers 3–4),
 admissible overlap triples and the linear equivalence describing string/band Hom spaces
@@ -281,5 +288,34 @@ theorem isTame_of_special [IsAlgClosed k] (Q : Type u) [Quiver Q] [Fintype Q]
     IsTame k (TauCeti.pathAlgebra k Q ⧸ I) := sorry
 
 end Tameness
+
+namespace TreeOverlap
+
+variable {ι : Type u} (s : Setoid ι) (bad : Set ι)
+
+/-- Matched vertex pairs modulo propagation, excluding forced zeros. -/
+abbrev Allowed := {c : Quotient s // ∀ i ∈ bad, Quotient.mk s i ≠ c}
+
+/-- Matrices indexed by equal-label pairs, with the arrow equations imposed. -/
+noncomputable def compatible (R : Type u) [CommRing R] : Submodule R (ι → R) where
+  carrier := {x | (∀ i j, Quotient.mk s i = Quotient.mk s j → x i = x j) ∧ ∀ i ∈ bad, x i = 0}
+  zero_mem' := by simp
+  add_mem' := by
+    intro x y hx hy
+    exact ⟨fun i j h => congrArg₂ (fun a b : R => a + b) (hx.1 i j h) (hy.1 i j h),
+      fun i hi => by simp [hx.2 i hi, hy.2 i hi]⟩
+  smul_mem' := by
+    intro a x hx
+    exact ⟨fun i j h => congrArg (fun b : R => a • b) (hx.1 i j h),
+      fun i hi => by simp [hx.2 i hi]⟩
+
+/-- Component coordinates read off the entries of any representative. -/
+theorem componentCoordinates (R : Type u) [CommRing R] :
+    ∃ e : compatible s bad R ≃ₗ[R] (Allowed s bad → R),
+      ∀ (x : compatible s bad R) (c : Allowed s bad) (i : ι),
+        Quotient.mk s i = c.val → e x c = x.val i := by
+  sorry
+
+end TreeOverlap
 
 end TauCetiRoadmap.RepresentationTheory.BiserialAlgebras

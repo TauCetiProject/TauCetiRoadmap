@@ -1,0 +1,23 @@
+[[section]]
+key = "BiserialAlgebras.Layer4"
+from_fp = "dd219237abf0"
+to_fp = "9eda76dcd39a"
+fp_rule = 1
+kind = "strengthened"
+note = "Add tree modules, almost-split sequences and their applications in sections 4.3 through 4.12."
+
+[[section]]
+key = "BiserialAlgebras.4.1"
+from_fp = "5640127e4cf5"
+to_fp = "10cc8ee00b7e"
+fp_rule = 1
+kind = "editorial"
+note = "Only the inherited layer heading and overview changed. The section targets are unchanged."
+
+[[section]]
+key = "BiserialAlgebras.4.2"
+from_fp = "1ade6b700933"
+to_fp = "eaae6c09ed3a"
+fp_rule = 1
+kind = "editorial"
+note = "Only the inherited layer heading and overview changed. The section targets are unchanged."
