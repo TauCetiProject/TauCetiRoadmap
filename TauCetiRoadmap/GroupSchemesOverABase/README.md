@@ -872,7 +872,8 @@ its elements; scheme-theoretic images commute with flat base change, and for a p
 that subalgebra of `A_K` is the image of the ring endomorphism `a ↦ a^(pⁿ)`, isomorphic to
 `A_K/{a : a^(pⁿ) = 0}`. Choose `n` with `pⁿ` at least the nilpotency index of the nilradical of
 `A ⊗_k k^perf` on each of finitely many affine opens covering `G`. Over the perfect field `k^perf` a
-reduced algebra is geometrically reduced (Milne, Proposition 1.26 (a)), so for every perfect `K ⊇ k` the
+reduced algebra is geometrically reduced (Milne, Proposition 1.26 (a), whose proof covers every
+algebraic scheme), so for every perfect `K ⊇ k` the
 nilradical of `A_K` is that of `A ⊗_k k^perf` extended to `K`, of the same index, and the image ring is
 reduced; hence `Q` is geometrically reduced. `G × G → Q × Q` is schematically dominant, so the group
 law and the inverse of `G^(pⁿ)` preserve `Q`, a closed subgroup scheme, smooth by Mathlib's
