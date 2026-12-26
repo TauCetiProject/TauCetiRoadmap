@@ -28,19 +28,19 @@ def e₀ : V K := (1, 0)
 def e₁ : V K := (0, 1)
 
 /-- The mixing matrix has columns `(1,1)` and `(1,-1)`. -/
-def mix : V K →ₗ[K] V K where
+@[expose] def mix : V K →ₗ[K] V K where
   toFun v := (v.1 + v.2, v.1 - v.2)
   map_add' u v := by ext <;> simp <;> ring
   map_smul' r v := by ext <;> simp <;> ring
 
 /-- Its inverse is half the same matrix. -/
-def unmix : V K →ₗ[K] V K where
+@[expose] def unmix : V K →ₗ[K] V K where
   toFun v := ((v.1 + v.2) / 2, (v.1 - v.2) / 2)
   map_add' u v := by ext <;> simp <;> ring
   map_smul' r v := by ext <;> simp <;> ring
 
 /-- Characteristic zero makes the basis change invertible. -/
-def mixingEquiv : V K ≃ₗ[K] V K where
+@[expose] def mixingEquiv : V K ≃ₗ[K] V K where
   toLinearMap := mix K
   invFun := unmix K
   left_inv v := by
@@ -49,7 +49,7 @@ def mixingEquiv : V K ≃ₗ[K] V K where
     ext <;> simp [mix, unmix] <;> ring
 
 /-- The induced automorphism of the native quotient by all vector squares. -/
-noncomputable def exteriorEquiv : ExteriorAlgebra K (V K) ≃ₐ[K] ExteriorAlgebra K (V K) where
+@[expose] noncomputable def exteriorEquiv : ExteriorAlgebra K (V K) ≃ₐ[K] ExteriorAlgebra K (V K) where
   toFun := ExteriorAlgebra.map (mix K)
   invFun := ExteriorAlgebra.map (unmix K)
   left_inv := ExteriorAlgebra.leftInverse_map_iff.mpr (mixingEquiv K).left_inv
@@ -60,8 +60,7 @@ noncomputable def exteriorEquiv : ExteriorAlgebra K (V K) ≃ₐ[K] ExteriorAlge
 
 /-- The induced quotient map is the native exterior-algebra map. -/
 theorem exteriorEquiv_apply (v : ExteriorAlgebra K (V K)) :
-    exteriorEquiv K v = ExteriorAlgebra.map (mix K) v := by
-  simp only [exteriorEquiv, AlgEquiv.coe_mk]
+    exteriorEquiv K v = ExteriorAlgebra.map (mix K) v := rfl
 
 /-- Images of the original generators under the quotient automorphism. -/
 theorem exteriorEquiv_e₀ :
