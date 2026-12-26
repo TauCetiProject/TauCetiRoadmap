@@ -26,10 +26,10 @@ The headline theorems:
 - *Small distortion.* In a complete normed field of characteristic `p` and finite p-rank, a
   p-independent family of distortion at most `b` extends, for every `a > b`, to a p-basis of
   distortion at most `a` whose new members lie in any prescribed dense subset.
-- *Unipotent descent.* Over an infinite field of characteristic `p`, characters of retract subgroups
-  of the unitriangular group split through additive polynomials with anisotropic leading terms;
-  hence a frame carrying a point with wound stabiliser into a subalgebra passing the additive test
-  descends to it modulo constant frames.
+- *Unipotent descent.* Over an infinite field `k` of characteristic `p`, characters of retract
+  subgroups of the unitriangular group split through additive polynomials with anisotropic leading
+  terms; hence a frame over a `k`-algebra that carries a point with coordinates in `k` and wound
+  stabiliser into a subalgebra passing the additive test is a frame over that subalgebra.
 - *The norm gap.* If `x` has wound reduction over an ultrametric field `K` of characteristic `p`
   with infinite residue field and a finite residue p-basis `z`, some `Δ > 1` works for every
   contractive `f : K → L` keeping the residues of `f(z)` p-independent: a frame `g` over `L` with
@@ -1701,10 +1701,10 @@ ResolutionInPositiveCharacteristicPartV §2.1.
 The two statements of this layer are named statements: this roadmap states them and never asserts
 them, and every later use of one is an implication from it. ResolutionInPositiveCharacteristicPartVII
 proves them, with statements of ResolutionInPositiveCharacteristicPartVI, and derives from 9.2 the
-named input of ResolutionInPositiveCharacteristicPartIII, its statement that a log valuation trivial
-on a perfect field and contracted by every capped motion is Abhyankar under the scale hypotheses
-stated there. That statement is ResolutionInPositiveCharacteristicPartIII's and is not stated again
-here.
+named input of ResolutionInPositiveCharacteristicPartIII, the statement (AC)_k of
+ResolutionInPositiveCharacteristicPartIII §4.2 that a log valuation trivial on a perfect field `k`
+and contracted by every capped motion is Abhyankar under the scale hypotheses stated there. That
+statement is ResolutionInPositiveCharacteristicPartIII's and is not stated again here.
 
 ### 9.1 The emptiness of defect fields
 
@@ -1776,9 +1776,9 @@ them.
   frame actions, the norm gap and integral ratios (Layer 5), Plücker data and Cartier data
   (Layer 8); its frame ratio criterion uses the strict bound 7.3.
 - **ResolutionInPositiveCharacteristicPartVII** proves 9.1, then 9.2, and derives from 9.2 the named
-  input of ResolutionInPositiveCharacteristicPartIII. It uses the perturbation of 3.5, the metric
-  ultrapowers and the ambient field of 6.2 and 6.4, the residue lift of 3.4(b), defect fields and
-  coordinate bases (7.1), and the statements of ResolutionInPositiveCharacteristicPartVI.
+  input (AC)_k of ResolutionInPositiveCharacteristicPartIII §4.2. It uses the perturbation of 3.5,
+  the metric ultrapowers and the ambient field of 6.2 and 6.4, the residue lift of 3.4(b), defect
+  fields and coordinate bases (7.1), and the statements of ResolutionInPositiveCharacteristicPartVI.
 
 ## Scope and ownership
 
@@ -1839,9 +1839,9 @@ It leaves to named owners:
 - *Formal motions* are ResolutionInPositiveCharacteristicPartII's and *the Cartier frames of an
   algebra* are ResolutionInPositiveCharacteristicPartV §2.1; the motions of 2.2 and the Cartier data
   of 8.3 are other objects.
-- *The named input of ResolutionInPositiveCharacteristicPartIII*, the Abhyankar statement for log
-  valuations contracted by capped motions, is that roadmap's; ResolutionInPositiveCharacteristicPartVII
-  derives it from 9.2.
+- *The named input of ResolutionInPositiveCharacteristicPartIII*, the Abhyankar statement (AC)_k for
+  log valuations contracted by capped motions, is ResolutionInPositiveCharacteristicPartIII §4.2;
+  ResolutionInPositiveCharacteristicPartVII derives it from 9.2.
 - *The routes of 9.1 and 9.2* are ResolutionInPositiveCharacteristicPartVII's, with the frame
   statements of ResolutionInPositiveCharacteristicPartVI: frame ratios under pairs of embeddings,
   branch distances, algebraic frames, additive substitution and decimation, marked embeddings, fixed
