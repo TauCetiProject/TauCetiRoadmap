@@ -1618,7 +1618,7 @@ Paths are under `TauCeti/`. All the declarations below are proved.
   measurable `s`, the graph `y ↦ (φ y, y)` in `WithLp 2 (ℝ × E)` of `s` has `μHE[dim E]` measure
   `∫_s √(1 + ‖∇φ‖²)`), with the linear algebra `ContinuousLinearMap.normDet_normalGraphL`,
   `DifferentiableAt.normDet_fderiv_normalGraphEmbedding`, `LinearMap.normDet_coprod_of_orthogonal` and
-  `LinearMap.det_one_add_comp_comm` (`Analysis/InnerProductSpace/NormDet.lean`,
+  `LinearMap.det_one_add_comp_comm` (`Analysis/InnerProductSpace/NormDet/Basic.lean`,
   `Analysis/Calculus/FDeriv/WithLp.lean`, `LinearAlgebra/Determinant/Basic.lean`); `TauCeti.euclideanHausdorffMeasure_sphere`
   (`r > 0`: `μHE[n − 1] (sphere c r) = n · volume (ball 0 1) · r^{n−1}`),
   `TauCeti.toSphere_volume_eq_comap_euclideanHausdorffMeasure` (Mathlib's angular measure),

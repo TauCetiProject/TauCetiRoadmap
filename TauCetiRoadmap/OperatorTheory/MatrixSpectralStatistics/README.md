@@ -824,7 +824,7 @@ not part of this roadmap: the dimension factors of Conventions 5 are the specifi
 The declarations realising this roadmap's own items are named in the Parts above, on the
 *In Tau Ceti* line of each item. Beyond them the roadmap consumes:
 
-- `TauCeti/Analysis/InnerProductSpace/CourantFischer.lean`:
+- `TauCeti/Analysis/InnerProductSpace/CourantFischer/Basic.lean`:
   `LinearMap.IsSymmetric.abs_eigenvalue_sub_eigenvalue_le_norm` (Weyl's bound for symmetric
   continuous linear maps on a finite-dimensional inner product space, the declaration of
   PolarDecomposition, Part A, PD-A53), of which MSS-B20 is the matrix form.

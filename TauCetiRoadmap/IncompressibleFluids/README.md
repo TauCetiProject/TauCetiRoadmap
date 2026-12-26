@@ -1041,7 +1041,7 @@ repository's `lake-manifest.json` (`2fd255d`).
   `exists_contDiff_ae_eq_heatSemigroup` (`Analysis/PDE/HeatKernel/Smoothing.lean:52,83,97`):
   the `Lᵖ`–`L^∞` bound and smoothness of the heat flow, the `q = ∞` case of §2.1.
 - `TauCeti.convolutionLp` and `norm_convolutionLp_le`
-  (`MeasureTheory/Function/Lp/Convolution.lean:87,117`): convolution with an integrable kernel
+  (`MeasureTheory/Function/Lp/Convolution/Basic.lean`): convolution with an integrable kernel
   as a bounded operator on `Lᵖ`.
 - `TauCeti.Semigroups.StronglyContinuousSemigroup` and `ContractionSemigroup`
   (`Analysis/Semigroups/Basic.lean:43,211`) with `StronglyContinuousSemigroup.generator`

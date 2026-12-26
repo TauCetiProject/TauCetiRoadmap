@@ -26,7 +26,8 @@ The other headline results require objects absent from the pinned libraries:
   ShimuraVarieties' homogeneous variations.
 * Layers 1 and 2's canonical principal-bundle existence, embedding independence and normalized
   conjugation need Shimura data, canonical models and their Hodge-tensor realizations, with the
-  deligne-torus convention of ReductiveGroupsPartII.
+  deligne-torus convention of ReductiveGroupsPartII; of these, pure Shimura data are at the pin
+  (`TauCeti.Shimura.PureDatum`, in `TauCeti/Geometry/Shimura/ShimuraData/Pure.lean`).
 * Layers 3 and 4's automorphic bundle and realization comparisons need those principal bundles,
   arithmetic coefficient local systems and filtered de Rham realizations.
 * Layers 5 and 6's canonical extensions, fan independence and logarithmic comparisons need

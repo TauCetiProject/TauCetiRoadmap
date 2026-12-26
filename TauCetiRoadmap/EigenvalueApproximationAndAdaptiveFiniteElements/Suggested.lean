@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import TauCeti.Analysis.InnerProductSpace.Projection.Gap
+public import TauCeti.Analysis.InnerProductSpace.Projection.Gap.Basic
 public import TauCeti.Analysis.InnerProductSpace.Variational.Spectrum
 public import TauCeti.Analysis.PDE.DirichletProblem
 public import TauCeti.Analysis.PDE.Ellipticity.Basic

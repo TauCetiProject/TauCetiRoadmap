@@ -35,9 +35,10 @@ and `B⁺_dR` without topology or Galois action. The pinned Tau Ceti has the Bre
 (`TauCeti.Prism.breuilKisin`), the embedding `W(k)⟦u⟧ → A_inf`, `u ↦ [π♭]`
 (`TauCeti.WittVector.kisinMap`), and `A_cris`, `B⁺_cris` of `ℂ_p` with the action of `Gal(ℚ̄_p/K)`
 for `K` inside `ℚ̄_p` (`TauCeti.Perfectoid.ACris.galoisAction`,
-`TauCeti.Perfectoid.BCrisPlus.galoisAction`), but no semistable period ring and no Breuil–Kisin
-module. No weakened, effective-weight-only or Galois-free statement is substituted for a headline
-theorem.
+`TauCeti.Perfectoid.BCrisPlus.galoisAction`), but no semistable period ring, and of the
+Breuil–Kisin modules only the effective ones, the Kisin modules of finite `E`-height
+(`TauCeti.KisinModule`, in `TauCeti/Algebra/Category/KisinModule/Basic.lean`). No weakened,
+effective-weight-only or Galois-free statement is substituted for a headline theorem.
 -/
 
 namespace TauCetiRoadmap.BreuilKisinModules

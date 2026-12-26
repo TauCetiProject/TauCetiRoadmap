@@ -568,7 +568,7 @@ weak nullity of the coordinate functionals to weak compactness of the operator i
 Use `MeasureTheory.Measure.IsAtom` from `TauCeti.MeasureTheory.Measure.Atom`.
 The standard Borel special cases are `MeasureTheory.Measure.exists_mpModNull_equiv_unitInterval`
 from `TauCeti.MeasureTheory.Measure.AtomlessStandardBorel` and
-`MeasureTheory.Measure.exists_subset_measure_eq_of_nullSingleton` from its `Transport` module.
+`MeasureTheory.Measure.exists_subset_measure_eq_of_nullSingleton` from `TauCeti.MeasureTheory.Measure.Typeclasses.NoAtoms`.
 The point-map classification gives the isomorphisms of the finite-measure Borel bands in §4.1.
 
 ## References

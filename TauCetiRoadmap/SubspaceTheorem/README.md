@@ -194,7 +194,7 @@ extension `F'/F` (`NumberField.FinitePlace.exists_liesOver_of_liesOver`), and th
 finite places of `K`). The absolute-value infrastructure is Tau Ceti's too: an absolute value
 bounded by `1` on `ℕ` is nonarchimedean (`AbsoluteValue.isNonarchimedean_of_forall_natCast_le_one`),
 a nonarchimedean absolute value is at most `1` on integral elements
-(`IsNonarchimedean.apply_le_one_of_isIntegral`), and `AbsoluteValue.nonarchRpow` is the `t`-th power
+(`AbsoluteValue.apply_le_one_of_isIntegral`), and `AbsoluteValue.nonarchRpow` is the `t`-th power
 of a nonarchimedean absolute value for every `t > 0`, which makes the fibre over a finite place
 nonempty (the exponent `(e f)⁻¹` is known only after the prime is produced).
 
@@ -2467,7 +2467,7 @@ Ceti at the pins; they are consumed above by the names below and are not planned
 | § | Content | Tau Ceti at the pin |
 | --- | --- | --- |
 | 0.1 | classification over a finite place, the prime of `w`, finiteness and nonemptiness of the fibre, extension to further fields, the size bound | `NumberField.existsUnique_finitePlace_rpow_inv_eq_of_liesOver`, `NumberField.liesOver_finitePlace_mk_iff`, `NumberField.exists_finitePlace_rpow_inv_eq_of_liesOver`, `NumberField.exists_liesOver_forall_mem_iff_apply_lt_one`, `NumberField.finite_setOf_liesOver_finitePlace_mk`, `NumberField.nonempty_setOf_liesOver_finitePlace_mk`, `NumberField.FinitePlace.exists_liesOver_of_liesOver`, `NumberField.FinitePlace.max_apply_one_le_mulHeight₁_of_liesOver` |
-| 0.1 | nonarchimedean infrastructure | `AbsoluteValue.isNonarchimedean_of_forall_natCast_le_one`, `IsNonarchimedean.apply_le_one_of_isIntegral`, `AbsoluteValue.nonarchRpow` |
+| 0.1 | nonarchimedean infrastructure | `AbsoluteValue.isNonarchimedean_of_forall_natCast_le_one`, `AbsoluteValue.apply_le_one_of_isIntegral`, `AbsoluteValue.nonarchRpow` |
 | 0.2 | the action, transitivity and the local extension formula at finite places, the vocabulary of finite places over finite places | `AbsoluteValue.instMulActionAlgEquiv`, `NumberField.exists_smul_eq_of_liesOver_finitePlace`, `NumberField.setOf_liesOver_finitePlace_eq_orbit`, `NumberField.FinitePlace.prod_algebraMap_pow_localDegree`, `NumberField.FinitePlace.LiesOver`, `NumberField.FinitePlace.localDegree`, `NumberField.FinitePlace.placesOver`, `NumberField.FinitePlace.sum_localDegree`, `NumberField.FinitePlace.liesOver_val_iff_localDegree_eq_one` |
 | 0.3 | the whole `S`-adic dictionary | `NumberField.prod_abs_eq_one_of_mem_unit`, `NumberField.mulHeight_le_prod`, `NumberField.mulHeight_eq_prod_of_forall_iSup_eq_one`, `Set.isPrimitive_iff_finitePlace`, `IsDedekindDomain.exists_finset_superset_isPrincipalIdealRing_integer`, `Set.exists_isPrimitive_smul`, `NumberField.exists_finset_superset_forall_exists_mulHeight_eq`, `NumberField.FinitePlace.hasFiniteMulSupport_iSup` |
 | 0.4 | the fundamental inequality | `NumberField.prod_min_one_apply_eq_inv_mulHeight₁`, `NumberField.inv_mulHeight₁_le_prod_apply`, `NumberField.prod_apply_le_mulHeight₁` and the one-place forms |

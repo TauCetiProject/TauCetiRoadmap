@@ -1488,7 +1488,7 @@ Owned elsewhere and consumed here:
   and `Matrix.eigenvalueMeasure A`, the probability measure `n⁻¹ ∑ δ_z` over the roots of the
   characteristic polynomial with algebraic multiplicity, with `eigenvalueMeasure_apply` and
   `integral_eigenvalueMeasure`. Both require a nonempty index type.
-- Courant–Fischer (`TauCeti/Analysis/InnerProductSpace/CourantFischer.lean`), the completed
+- Courant–Fischer (`TauCeti/Analysis/InnerProductSpace/CourantFischer/Basic.lean`), the completed
   PolarDecomposition PD-A51–PD-A52: the max–min formula
   `LinearMap.IsSymmetric.eigenvalues_eq_iSup_iInf_re_inner` and Loewner monotonicity
   `LinearMap.IsSymmetric.eigenvalue_mono`.

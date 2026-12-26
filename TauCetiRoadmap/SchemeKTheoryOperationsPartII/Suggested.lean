@@ -16,8 +16,10 @@ None of the following headline theorems is statable at the pins on its actual ca
   (the stalk, the localisation and the completed localisation at an open prime have the same
   dimension and regularity) can be written at the pins; it is an input of the codimension
   comparison, not a headline, and the README states it as a target.
-* Formal coherent supported devissage and affine transport (Layer 1) lack coherent modules on
-  formal schemes, the power-supported subcategory and the strict supported complex category.
+* Formal coherent supported devissage and affine transport (Layer 1) lack the power-supported
+  subcategory and the strict supported complex category; coherent modules on formal schemes are
+  at the pin (`TauCeti.FormalScheme.Coh`, in
+  `TauCeti/AlgebraicGeometry/FormalScheme/Modules.lean`).
 * Regular supported comparison (Layer 2) lacks formal supported K-zero and its homology map.
 * Comparison of the dimension and codimension filtrations (Layer 2) lacks those formal groups
   and their support filtrations.

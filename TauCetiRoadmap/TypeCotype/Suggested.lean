@@ -11,7 +11,7 @@ public import Mathlib.Probability.IdentDistribIndep
 public import Mathlib.Probability.Process.Filtration
 public import TauCeti.Analysis.Fourier.FourierType.Torus
 public import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Basic
-public import TauCeti.Analysis.Normed.Interpolation.RealMethod.SecondMean
+public import TauCeti.Analysis.Normed.Interpolation.RealMethod.SecondMean.Basic
 public import TauCeti.Analysis.Normed.Module.Complexification
 public import TauCeti.Analysis.Normed.Module.FinitelyRepresentable
 public import TauCeti.Analysis.Normed.Module.GaussianSum.Rademacher

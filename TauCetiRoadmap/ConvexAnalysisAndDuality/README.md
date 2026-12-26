@@ -443,7 +443,7 @@ limit of a monotone function at `0⁺` in `EReal` is its infimum.
   finite-dimensional inner product space, a convex `f` that is never `⊥` has a nonempty
   subdifferential at every point of `intrinsicInterior ℝ {x | f x ≠ ⊤}`
   (Hiriart-Urruty–Lemaréchal II, Ch. X, Thm 1.4.2, p. 47; Borwein–Vanderwerff, Thm 2.4.8,
-  p. 67). Tau Ceti's `nonempty_subdifferential_of_mem_interior` is the interior case.
+  p. 67). Tau Ceti's `TauCeti.nonempty_subdifferential_of_mem_intrinsicInterior` proves it.
 - In finite dimension, at an interior point of the domain, `dirDeriv f x d` is the maximum of
   `⟪d, u⟫` over `subdifferential (innerₗ E) f x`; this follows from the first headline and
   `ConvexOn.continuousOn_tfae`, and is a target in prose.
@@ -453,9 +453,10 @@ For each `d`, Hahn–Banach extends `t • d ↦ t * dirDeriv f x d` to a linear
 by `dirDeriv f x`; it is continuous because `dirDeriv f x` is bounded on a ball, and it is a
 subgradient by `mem_subdifferential_iff_forall_le_dirDeriv`. For the relative interior,
 restrict to the affine span of the domain, where the point is interior, apply Tau Ceti's
-`nonempty_subdifferential_of_mem_interior`, and extend by zero on the orthogonal complement.
+`TauCeti.nonempty_subdifferential_of_mem_intrinsicInterior`, and extend by zero on the orthogonal
+complement.
 
-*Needs:* 3.1; Tau Ceti `nonempty_subdifferential_of_mem_interior`; Mathlib
+*Needs:* 3.1; Tau Ceti `TauCeti.nonempty_subdifferential_of_mem_intrinsicInterior`; Mathlib
 `ConvexOn.locallyLipschitzOn_intrinsicInterior`.
 
 ### 3.3 Differentiability
@@ -1221,8 +1222,10 @@ Every result that is not listed in a layer belongs to the
   `fenchelConjugate_flip_fenchelConjugate_eq`, `fenchelConjugate_flip_fenchelConjugate_eq_iff`,
   `fenchelConjugate_innerₗ_fenchelConjugate_innerₗ`, and subgradient reciprocity
   `mem_subdifferential_fenchelConjugate_iff`.
-- **Interior subgradients and differentiability:** `nonempty_subdifferential_of_mem_interior`
-  (`TauCeti/Analysis/Convex/Subgradient/Image.lean`); `hasFDerivAt_apply_eq_of_mem_subdifferential`,
+- **Interior subgradients and differentiability:**
+  `TauCeti.nonempty_subdifferential_of_mem_intrinsicInterior`
+  (`TauCeti/Analysis/Convex/Subdifferential/Intrinsic.lean`);
+  `hasFDerivAt_apply_eq_of_mem_subdifferential`,
   `mem_subdifferential_of_hasFDerivAt` and `hasGradientAt_toReal_of_continuousAt_subgradient`
   (`TauCeti/Analysis/Convex/Differentiability.lean`); `convexOn_toReal`
   (`TauCeti/Analysis/Convex/EffectiveDomain.lean`).

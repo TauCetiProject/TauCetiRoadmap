@@ -1,6 +1,6 @@
 import Mathlib
 import TauCeti.Analysis.BoundedVariation.Perimeter
-import TauCeti.Analysis.Distribution.Rectifiable.Integral
+import TauCeti.Analysis.Distribution.Rectifiable.Integral.Basic
 import TauCeti.Analysis.Distribution.Rectifiable.Perimeter
 
 /-!

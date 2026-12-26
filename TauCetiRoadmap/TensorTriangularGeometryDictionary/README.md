@@ -1521,7 +1521,7 @@ These are cited where the text uses them.
   `CategoryTheory.ObjectProperty.TrWLocalization.isZero_obj_iff` (same file): the
   universal property and kernel of Verdier quotients (4.1, 5.3).
 - `CategoryTheory.Idempotents.Karoubi.instPretriangulated`
-  (`TauCeti/CategoryTheory/Triangulated/Karoubi.lean`): the pretriangulated idempotent
+  (`TauCeti/CategoryTheory/Triangulated/Karoubi/Basic.lean`): the pretriangulated idempotent
   completion (4.1).
 - `CategoryTheory.Idempotents.Karoubi.instMonoidalCategory`
   (`TauCeti/CategoryTheory/Monoidal/Envelope/Karoubi/Basic.lean`) and

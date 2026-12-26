@@ -455,7 +455,7 @@ state spaces.
 - `ProbabilityTheory.Kernel.toMatrix` (`TauCeti/Probability/Kernel/Matrix/Basic.lean`), used by the
   copied `transitionMatrix`.
 - `LinearMap.IsSymmetric.eigenvalues_eq_iSup_iInf_re_inner`
-  (`TauCeti/Analysis/InnerProductSpace/CourantFischer.lean`): on a finite-dimensional inner
+  (`TauCeti/Analysis/InnerProductSpace/CourantFischer/Basic.lean`): on a finite-dimensional inner
   product space the `k`-th largest eigenvalue of a symmetric map is the supremum over subspaces
   of dimension `k + 1` of the infimum of the Rayleigh quotient over their unit vectors.
 

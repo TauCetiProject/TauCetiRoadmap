@@ -1006,7 +1006,7 @@ following, with paths under `TauCeti/`; each is assumed to state what its use ab
   `LinearMap.exists_orthonormalBasis_apply_eq_leftSingularVector`.
 - `Analysis/InnerProductSpace/Positive/SquareRoot.lean`: `LinearMap.operatorAbs`, the positive
   square root of `A†A` for `A : E →ₗ[𝕜] F`.
-- `Analysis/InnerProductSpace/CourantFischer.lean`:
+- `Analysis/InnerProductSpace/CourantFischer/Basic.lean`:
   `LinearMap.IsSymmetric.re_inner_apply_self_eq_sum_eigenvalues_mul_sq` (PolarDecomposition
   `PD-A50`): for symmetric `T` with eigenvalues `λᵢ` and eigenbasis `(vᵢ)`,
   `Re⟪T x, x⟫ = ∑ᵢ λᵢ ‖⟪vᵢ, x⟫‖²`.

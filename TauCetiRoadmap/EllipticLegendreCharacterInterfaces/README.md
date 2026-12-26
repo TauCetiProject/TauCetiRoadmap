@@ -202,7 +202,7 @@ The supporting API states:
 - The Fin 3 tuple is injective and all its entries are nonzero points.
 - A native point P satisfies 2•P=O iff P=O or P is one of the three labelled points; the doubling kernel therefore has cardinality 4.
 
-Use §0.5 for ellipticity and the factored equation to prove each displayed point nonsingular. Use native negation and addition to show doubling is zero; distinct roots distinguish the three points. Their sum is O by the horizontal line y=0. Conversely native y_eq_zero_of_order_two forces an affine point killed by 2 to have y=0, and the factored equation then forces x to be one of the three roots.
+Use §0.5 for ellipticity and the factored equation to prove each displayed point nonsingular. Use native negation and addition to show doubling is zero; distinct roots distinguish the three points. Their sum is O by the horizontal line y=0. Conversely native WeierstrassCurve.Affine.Point.two_nsmul_some_eq_zero_iff forces an affine point killed by 2 to have y=0, and the factored equation then forces x to be one of the three roots.
 
 **Checks.**
 
@@ -211,7 +211,7 @@ Use §0.5 for ellipticity and the factored equation to prove each displayed poin
 - For d=1,λ=3 over ℚ the sum of the three labelled native points is O, and each is killed by doubling. This tests the horizontal-line relation T₀+T_d+T_dλ=O; a tuple with O in place of one root point would sum to the omitted root point instead.
 - For L(−1)/𝔽₃ the four points are O,(0,0),(1,0),(2,0); all are killed by 2. This tests both inclusions and the count even at j=0.
 
-*Needs:* §0.2; §0.5; Mathlib `WeierstrassCurve.Affine.Point`; Tau Ceti `WeierstrassCurve.y_eq_zero_of_order_two`; Tau Ceti `WeierstrassCurve.Affine.card_ker_nsmul_two`.
+*Needs:* §0.2; §0.5; Mathlib `WeierstrassCurve.Affine.Point`; Tau Ceti `WeierstrassCurve.Affine.Point.two_nsmul_some_eq_zero_iff`; Tau Ceti `WeierstrassCurve.Affine.card_ker_nsmul_two`.
 
 ### Examples
 
@@ -633,7 +633,7 @@ For the split algebra use `Ideal.quotientMulEquivQuotientProd` in Mathlib/RingTh
 
 TauCeti/AlgebraicGeometry/EllipticCurve/MordellWeil/XSubT.lean supplies the monic coefficient cubic `WeierstrassCurve.Affine.f`, `WeierstrassCurve.Affine.A` as the AdjoinRoot cubic algebra, `WeierstrassCurve.Affine.M` as its unit group modulo squares, `WeierstrassCurve.Affine.equivProdA'` and `WeierstrassCurve.Affine.equivProdA'_apply`. Under the normal-form and ellipticity hypotheses use `WeierstrassCurve.Affine.separable_f`, `WeierstrassCurve.Affine.μ`, `WeierstrassCurve.Affine.μ_apply`, `WeierstrassCurve.Affine.μ₀_some`, `WeierstrassCurve.Affine.μ₀_zero`, `WeierstrassCurve.Affine.μX_of_eval_f_ne_zero`, `WeierstrassCurve.Affine.μX_of_eval_f_eq_zero`, `WeierstrassCurve.Affine.ker_μ_eq` and `WeierstrassCurve.Affine.normM_μ₀_eq_one`. The homomorphism's source is the multiplicative copy of the native additive point group. Its root representative is x−θ plus the cubic cofactor, rather than the nonunit x−θ.
 
-TauCeti/AlgebraicGeometry/EllipticCurve/MordellWeil/TwoTorsion.lean supplies `WeierstrassCurve.Affine.card_ker_nsmul_two`; it counts roots, and does not export the labelled set equality. Affine/Point/VariableChange.lean supplies `WeierstrassCurve.Affine.Point.addEquivVariableChange` from points on C•W to points on W. `WeierstrassCurve.Affine.Point.equivVariableChange` is its underlying bijection, not itself the additive equivalence. NormalForms.lean supplies the root-point test `WeierstrassCurve.y_eq_zero_of_order_two`.
+TauCeti/AlgebraicGeometry/EllipticCurve/MordellWeil/TwoTorsion.lean supplies `WeierstrassCurve.Affine.card_ker_nsmul_two`; it counts roots, and does not export the labelled set equality. Affine/Point/VariableChange.lean supplies `WeierstrassCurve.Affine.Point.addEquivVariableChange` from points on C•W to points on W. `WeierstrassCurve.Affine.Point.equivVariableChange` is its underlying bijection, not itself the additive equivalence. NormalForms.lean supplies the root-point test `WeierstrassCurve.Affine.Point.two_nsmul_some_eq_zero_iff`.
 
 TauCeti/AlgebraicGeometry/EllipticCurve/PointCount.lean supplies `WeierstrassCurve.pointCount`, `WeierstrassCurve.pointCount_eq_card_point`, `WeierstrassCurve.frobeniusTrace` and `WeierstrassCurve.frobeniusTrace_def`. The count is the cardinality of all affine solutions plus one, so the comparison with nonsingular points requires ellipticity and finite affine solution set. SingularPointCount.lean supplies `WeierstrassCurve.frobeniusTrace_eq_zero_of_c₄_eq_zero`: over a finite field, a model with Δ=0 and c₄=0 has trace 0. Affine/FinitePoint.lean supplies `WeierstrassCurve.Affine.finite_point` over finite coefficients. QuadraticTwist/Basic.lean supplies `WeierstrassCurve.quadraticTwistOf`, `WeierstrassCurve.Δ_quadraticTwistOf`, `WeierstrassCurve.c₄_quadraticTwistOf`, `WeierstrassCurve.j_quadraticTwistOf` and `WeierstrassCurve.isElliptic_quadraticTwistOf_iff`, including the unit twisting-discriminant condition over rings.
 

@@ -24,7 +24,7 @@ Conventions (README, Conventions).
   `extendBoundary` is BIE's definition with any codomain in place of `ℝ`. `IsKernelOperator` is a
   copy of SecondKindIntegralEquations §1.2.
 - `besselY` and `hankelH1` are copies of SpecialFunctionsBessel's definitions (§1.1); `besselY`
-  is the pinned Tau Ceti's `Complex.besselY`, and `H⁽¹⁾_ν` is not at the pinned revision.
+  is the pinned Tau Ceti's `Complex.besselY`, and `hankelH1` is its `Complex.hankelH1`.
   Mathlib's `Complex.besselJ` is `J_ν`.
 - A Helmholtz solution on an open set `U` is a `C²` function `u : Ambient E → ℂ` with
   `Δu + k²u = 0` on `U` (`IsHelmholtzOn`). Test functions are real and smooth with compact

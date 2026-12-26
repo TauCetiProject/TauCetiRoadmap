@@ -38,7 +38,8 @@ Not statable at the pins, for the reason given:
   compactification (§§10.4–10.5): no complex analytic spaces and no analytification functor from
   varieties over `ℂ`;
 * the Shimura datum of an arithmetic lattice and the comparison of `S*_Γ` with the Baily–Borel
-  compactification (§§11.3–11.4): no pure Shimura data and no Baily–Borel compactification;
+  compactification (§§11.3–11.4): no Baily–Borel compactification (pure Shimura data are at the
+  pin: `TauCeti.Shimura.PureDatum`, in `TauCeti/Geometry/Shimura/ShimuraData/Pure.lean`);
 * Γ-special subvarieties are exactly the totally geodesic ones (§§12.2–12.3), and the intersection
   inequality for algebraic subvarieties of `B × S_Γ` (§12.4): no analytification and no analytic
   subsets.

@@ -2,7 +2,7 @@ import Mathlib
 import TauCeti.InformationTheory.DifferentialEntropy.Basic
 import TauCeti.InformationTheory.FisherInformation.Basic
 import TauCeti.Probability.DenoisingDiffusion.SmoothedDensity
-import TauCeti.Probability.Moments.Covariance
+import TauCeti.Probability.Moments.Covariance.Basic
 
 /-!
 # Differential entropy and the entropy power inequality: target signatures

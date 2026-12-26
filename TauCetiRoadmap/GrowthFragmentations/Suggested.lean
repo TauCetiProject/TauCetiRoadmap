@@ -1,5 +1,5 @@
 import Mathlib
-import TauCeti.Probability.Moments.Tilted
+import TauCeti.Probability.Moments.Tilted.Basic
 import TauCeti.Probability.RandomMeasure.Intensity
 import TauCeti.MeasureTheory.Measure.IntegerValued.Enumeration.LocallyFinite
 import TauCeti.Probability.Process.Filtration.Measurable

@@ -2515,7 +2515,7 @@ At the revision `9a422c5` pinned by the content repository's `lake-manifest.json
 
 ### From Tau Ceti
 
-At the revision `f98bd9c` pinned by the content repository's `lake-manifest.json` (file paths under
+At the revision `9843f4f` pinned by the content repository's `lake-manifest.json` (file paths under
 `TauCeti/`). `Suggested.lean` imports no Tau Ceti module. The Sobolev spaces `TauCeti.W1p` consist
 of real functions. The results on them are applied to real and imaginary parts.
 
@@ -2523,7 +2523,7 @@ of real functions. The results on them are applied to real and imaginary parts.
   (`Analysis/Sobolev/WeakDeriv/TemperedDistribution.lean:140`): weak directional derivatives are the
   derivatives of tempered distributions. With Plancherel's theorem, this identifies `kineticEnergy`
   with `‖∇f‖₂²`. `TauCeti.W1p.norm_sq_eq_norm_value_sq_add_norm_gradient_sq`
-  (`Analysis/Sobolev/W1p/Basic.lean:678`): for `p = 2` the norm of `TauCeti.W1p` is the `H¹` norm of
+  (`Analysis/Sobolev/W1p/Basic.lean:692`): for `p = 2` the norm of `TauCeti.W1p` is the `H¹` norm of
   the Conventions. Used in the Conventions and Layer 1.
 - `TauCeti.W1p.isCompactOperator_value_restrictL`
   (`Analysis/Sobolev/W1p/LocalCompactness.lean:181`): for `p < ∞`, the restriction from `W^{1,p}(Ω)`
@@ -2535,7 +2535,7 @@ of real functions. The results on them are applied to real and imaginary parts.
   sequence has a weakly convergent subsequence. VariationalMethods §1.1 gives the reflexivity of
   Hilbert spaces. Used in §1.1, §1.3, §1.4, §2.4, §5.5, §6.2, §7.4, §9.2 and §10.2.
 - `TauCeti.W1p.hasWeakFDerivOn_comp` (`Analysis/Sobolev/W1p/ChainRule.lean:277`): the chain rule for
-  `C¹` functions `ℝ → ℝ` with bounded derivative. `TauCeti.W1p.posPartAbove` (`:804`): for `k ≥ 0`,
+  `C¹` functions `ℝ → ℝ` with bounded derivative. `TauCeti.W1p.posPartAbove` (`:796`): for `k ≥ 0`,
   `(u − k)⁺` is in `W^{1,p}` with gradient `1_{u>k}∇u`. Used in §2.4.
 - `TauCeti.integral_eq_integral_toSphere_integral_Ioi`
   (`MeasureTheory/Constructions/HaarToSphere.lean:271`): integration in polar coordinates. Used in
@@ -2554,13 +2554,13 @@ of real functions. The results on them are applied to real and imaginary parts.
   (`Analysis/InnerProductSpace/Laplacian/ExponentialDecay.lean:215`): a function that satisfies
   `c²u ≤ Δu` outside a ball and tends to `0` at infinity is at most a multiple of `e^{−c|x|}`. Used
   in §2.1, §2.4 and §4.5.
-- `ContDiffAt.laplacian_comp_norm` (`Analysis/InnerProductSpace/NormPow.lean:1059`): the Laplacian
+- `ContDiffAt.laplacian_comp_norm` (`Analysis/InnerProductSpace/NormPow.lean:1105`): the Laplacian
   of a radial function away from `0`. Used in §4.5 and §5.4.
 - `TauCeti.schwarzRearrangement` (`MeasureTheory/Function/SchwarzRearrangement.lean:163`), with
   equimeasurability `TauCeti.addHaar_setOf_lt_schwarzRearrangement` (`:373`), its `Lᵖ` norms
   `TauCeti.lintegral_rpow_schwarzRearrangement` (`:441`) and its contraction property
   `TauCeti.eLpNorm_edist_schwarzRearrangement_le` (`:787`). Used in §2.4.
-- `TauCeti.integral_one_add_sq_rpow` (`Analysis/SpecialFunctions/Beta/Basic.lean:691`): for
+- `TauCeti.integral_one_add_sq_rpow` (`Analysis/SpecialFunctions/Beta/Basic.lean:693`): for
   `s > 1/2`, `∫(1 + x²)^{−s} dx = Β(1/2, s − 1/2)`. Used in §2.3.
 - `ODE.exists_contDiffOn_localFlow` (`Analysis/ODE/LocalFlow.lean:42`): the local flow of a
   `C^{n+1}` vector field is a `C^{n+1}` function of the initial value and the time. Used in §4.3

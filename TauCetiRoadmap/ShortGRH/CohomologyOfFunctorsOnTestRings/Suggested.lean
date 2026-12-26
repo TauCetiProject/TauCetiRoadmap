@@ -28,8 +28,11 @@ definitions with bodies, which this file does not contain.
   the classes of points `cl(w)` of 6.3, defined through Grothendieck's symbol and the existence of
   local classes, and the scaled graph and Jacobian ratios of 6.6.
 * The Woods Hole formula, vanishing half, 7.5: it needs Hodge cohomology and the Hodge–Tate maps
-  `λ_h` of PadicComparisonForFunctorCohomology §6.3, built on `p`-adic tests, which neither library
-  has.
+  `λ_h` of PadicComparisonForFunctorCohomology §6.3, built on `p`-adic tests, which the pinned
+  Tau Ceti has (`CategoryTheory.Functor.HodgeCohomology` in
+  `TauCeti/CategoryTheory/Abelian/FunctorCohomology/Hodge.lean` and
+  `TauCeti.PadicTest.HodgeTatePair.hodgeTateMap` in
+  `TauCeti/RingTheory/Perfectoid/PadicTest/HodgeTatePair/HodgeTateMap.lean`).
 -/
 
 namespace TauCetiRoadmap.ShortGRH.CohomologyOfFunctorsOnTestRings

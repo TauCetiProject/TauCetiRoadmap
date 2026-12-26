@@ -192,9 +192,9 @@ interval sum `S_χ(M, N) = Σ_{M < n ≤ M+N} χ(n)` for `M ∈ ℤ`, `N ∈ ℕ
 `M_χ = max_{0 ≤ M < q, 0 ≤ N ≤ q} |S_χ(M, N)|`.
 
 - `S_χ(M + q, N) = S_χ(M, N)` and `S_χ(M, N + N′) = S_χ(M, N) + S_χ(M + N, N′)`.
-- For `χ ≠ 1`, `S_χ(M, q) = 0` for every `M` (Tau Ceti `DirichletCharacter.sum_range_level_eq_zero`
-  and periodicity), hence `S_χ(M, N)` depends only on `M` and `N` modulo `q`, and
-  `|S_χ(M, N)| ≤ M_χ` for all `M ∈ ℤ`, `N ∈ ℕ`.
+- For `χ ≠ 1`, `S_χ(M, q) = 0` for every `M` (Tau Ceti
+  `DirichletCharacter.sum_range_eq_zero_of_ne_one` and periodicity), hence `S_χ(M, N)` depends
+  only on `M` and `N` modulo `q`, and `|S_χ(M, N)| ≤ M_χ` for all `M ∈ ℤ`, `N ∈ ℕ`.
 - `|S_χ(M, N)| ≤ min(N, q)` for `χ ≠ 1`; `M_χ = M_{χ⁻¹}`, since `χ⁻¹(n)` is the complex conjugate
   of `χ(n)`.
 - For `χ ≠ 1`, `M_χ = max_{M ∈ ℤ, N ∈ ℕ} |Σ_{M ≤ n ≤ M+N} χ(n)|`, the maximum of Pomerance and
@@ -208,7 +208,7 @@ interval sum `S_χ(M, N) = Σ_{M < n ≤ M+N} χ(n)` for `M ∈ ℤ`, `N ∈ ℕ
 - The principal character modulo `3`: `M_χ = 2` (attained at `N = 3`), but `S(0, 6) = 4 > M_χ`;
   the bound `|S_χ(M, N)| ≤ M_χ` needs `χ ≠ 1`.
 
-*Needs:* Tau Ceti `DirichletCharacter.sum_range_level_eq_zero`,
+*Needs:* Tau Ceti `DirichletCharacter.sum_range_eq_zero_of_ne_one`,
 `DirichletCharacter.sum_range_eq_sum_range_mod`, `DirichletCharacter.norm_sum_Icc_le_level`;
 Mathlib `DirichletCharacter.norm_le_one`.
 
@@ -785,9 +785,9 @@ positive when `h ≤ 12√p − 9`; and when `h > 12√p − 9`, the bound
   `W₂(1) = Σ_x |χ(x)|⁴ = p − 1`; the strict inequality holds with margin `1`, and a version with
   `p − 1` in place of `p` in the leading term would read `p − 1 < p − 1`, which is false.
 
-*Needs:* CharacterSumsOverFiniteFields §4.7; Tau Ceti `DirichletCharacter.sum_range_level_eq_zero`;
-Mathlib `Polynomial`, `ZMod`, `MulChar`, `quadraticChar`, `Nat.doubleFactorial`,
-`ConvexOn.map_integral_le` (Jensen's inequality).
+*Needs:* CharacterSumsOverFiniteFields §4.7; Tau Ceti
+`DirichletCharacter.sum_range_eq_zero_of_ne_one`; Mathlib `Polynomial`, `ZMod`, `MulChar`,
+`quadraticChar`, `Nat.doubleFactorial`, `ConvexOn.map_integral_le` (Jensen's inequality).
 
 ### 4.2 the multiplicative energy count
 
@@ -982,10 +982,10 @@ McGown's constant at `r = 2` is `C₀(2) = 252^{1/4}/(1 − 2/√11) = 10.036550
 ### Dependencies
 
 Layer 0 (§0.4), Layer 3 (§3.2). CharacterSumsOverFiniteFields §4.7;
-AnalyticNumberTheoryPartI §0.5 (for §4.4). Tau Ceti: `DirichletCharacter.sum_range_level_eq_zero`.
-Mathlib: Jensen's inequality, `Nat.primeCounting`. §§6.5–6.8: `mcgownConstant`,
-`McGownTableCertificate`, `trevinoTable1`, `TrevinoTable1Certificate`, `trevinoTable3`,
-`TrevinoTable3Certificate`, `McGownSmallRange`.
+AnalyticNumberTheoryPartI §0.5 (for §4.4). Tau Ceti:
+`DirichletCharacter.sum_range_eq_zero_of_ne_one`. Mathlib: Jensen's inequality,
+`Nat.primeCounting`. §§6.5–6.8: `mcgownConstant`, `McGownTableCertificate`, `trevinoTable1`,
+`TrevinoTable1Certificate`, `trevinoTable3`, `TrevinoTable3Certificate`, `McGownSmallRange`.
 
 ## Layer 5: explicit sieve upper bounds
 
@@ -1794,9 +1794,10 @@ At the pinned commit `2fd255d997f47c0b5d834ee416c7015d55444ce5`:
   principal exactly when its level is `1`; and `DirichletCharacter.even_of_le_two`
   (`TauCeti/NumberTheory/DirichletCharacter/Even.lean`, line 77): at levels `1` and `2` every
   character is even, because `−1 = 1` there.
-- `DirichletCharacter.sum_range_level_eq_zero`, `DirichletCharacter.sum_range_eq_sum_range_mod`
-  and `DirichletCharacter.norm_sum_Icc_le_level`
-  (`TauCeti/NumberTheory/DirichletCharacter/PartialSum.lean`, lines 30, 37 and 49): a
+- `DirichletCharacter.sum_range_eq_zero_of_ne_one`
+  (`TauCeti/NumberTheory/DirichletCharacter/Basic.lean`),
+  `DirichletCharacter.sum_range_eq_sum_range_mod` and `DirichletCharacter.norm_sum_Icc_le_level`
+  (`TauCeti/NumberTheory/DirichletCharacter/PartialSum.lean`, lines 37 and 49): a
   nonprincipal character sums to zero over a full period, its initial sums depend on the endpoint
   modulo the level, and they are bounded by the level.
 

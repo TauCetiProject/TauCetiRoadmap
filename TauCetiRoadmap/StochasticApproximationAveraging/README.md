@@ -435,7 +435,7 @@ chains; non-asymptotic bounds; projected and constrained iterations; and all pro
 
 ### From Tau Ceti
 
-- `TauCeti/Probability/Moments/Covariance.lean`: `TauCeti.covMatrix μ` (the matrix of coordinate
+- `TauCeti/Probability/Moments/Covariance/Basic.lean`: `TauCeti.covMatrix μ` (the matrix of coordinate
   covariances of a measure on `EuclideanSpace ℝ ι`); `TauCeti.posSemidef_covMatrix` (for a finite
   measure with `MemLp id 2 μ`, the covariance matrix is positive semidefinite).
 
