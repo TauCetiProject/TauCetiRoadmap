@@ -1,0 +1,231 @@
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometryPartII.2.1"
+from_fp = "92cf7f9b3250"
+to_fp = "7397bd04a1b8"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing the inputs of the new §2.13; this section's text and Lean statements are unchanged."
+
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometryPartII.2.10"
+from_fp = "960889018a74"
+to_fp = "75d95db0fdb3"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing the inputs of the new §2.13; this section's text and Lean statements are unchanged."
+
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometryPartII.2.11"
+from_fp = "2dd75cf38b75"
+to_fp = "f66237f6fc71"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing the inputs of the new §2.13; this section's text and Lean statements are unchanged."
+
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometryPartII.2.12"
+from_fp = "2f6456052ec1"
+to_fp = "3ac9d7e0c4be"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing the inputs of the new §2.13; this section's text and Lean statements are unchanged."
+
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometryPartII.2.2"
+from_fp = "09c39e481dcc"
+to_fp = "8a8e66d946fb"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing the inputs of the new §2.13; this section's text and Lean statements are unchanged."
+
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometryPartII.2.3"
+from_fp = "fad731486017"
+to_fp = "0cdb3c3fdaab"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing the inputs of the new §2.13; this section's text and Lean statements are unchanged."
+
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometryPartII.2.4"
+from_fp = "4ca3efd57a62"
+to_fp = "2daced9e298e"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing the inputs of the new §2.13; this section's text and Lean statements are unchanged."
+
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometryPartII.2.5"
+from_fp = "8f0ecea69a95"
+to_fp = "7b6fc5def1cc"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing the inputs of the new §2.13; this section's text and Lean statements are unchanged."
+
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometryPartII.2.6"
+from_fp = "25af6dec2fc6"
+to_fp = "8f226f6dde43"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing the inputs of the new §2.13; this section's text and Lean statements are unchanged."
+
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometryPartII.2.7"
+from_fp = "d3c319985043"
+to_fp = "ce7020ba2575"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing the inputs of the new §2.13; this section's text and Lean statements are unchanged."
+
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometryPartII.2.8"
+from_fp = "49c2be8f6ccf"
+to_fp = "dd8abe61cfcf"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing the inputs of the new §2.13; this section's text and Lean statements are unchanged."
+
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometryPartII.2.9"
+from_fp = "0b7e747fe404"
+to_fp = "7697d6436f5c"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 2 Dependencies paragraph changed, by a sentence listing the inputs of the new §2.13; this section's text and Lean statements are unchanged."
+
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometryPartII.Layer2"
+from_fp = "0d9c9744f1aa"
+to_fp = "5dadf87d7619"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 2 Dependencies paragraph changed: one sentence listing the inputs of the new §2.13; no statement of the layer's own text is added or altered."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.3.1"
+from_fp = "dfd0a064a8f3"
+to_fp = "da10d4860ee5"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is a sentence appended to Layer 3's Dependencies naming the suppliers of the new §3.15; this unit's own text and Lean statements are unchanged, so it requires nothing more and loses nothing."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.3.10"
+from_fp = "06c62575519e"
+to_fp = "ee762a97e9ab"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is a sentence appended to Layer 3's Dependencies naming the suppliers of the new §3.15; this unit's own text and Lean statements are unchanged, so it requires nothing more and loses nothing."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.3.11"
+from_fp = "ed2a8d21f873"
+to_fp = "3c47bc3b4434"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is a sentence appended to Layer 3's Dependencies naming the suppliers of the new §3.15; this unit's own text and Lean statements are unchanged, so it requires nothing more and loses nothing."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.3.12"
+from_fp = "8c00e4496e60"
+to_fp = "2599d8820ff6"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is a sentence appended to Layer 3's Dependencies naming the suppliers of the new §3.15; this unit's own text and Lean statements are unchanged, so it requires nothing more and loses nothing."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.3.13"
+from_fp = "4429a62ac103"
+to_fp = "3d219764250b"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is a sentence appended to Layer 3's Dependencies naming the suppliers of the new §3.15; this unit's own text and Lean statements are unchanged, so it requires nothing more and loses nothing."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.3.14"
+from_fp = "3769643716ae"
+to_fp = "fc62f5548843"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is a sentence appended to Layer 3's Dependencies naming the suppliers of the new §3.15; this unit's own text and Lean statements are unchanged, so it requires nothing more and loses nothing."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.3.2"
+from_fp = "79332e870ad1"
+to_fp = "04bb72029e33"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is a sentence appended to Layer 3's Dependencies naming the suppliers of the new §3.15; this unit's own text and Lean statements are unchanged, so it requires nothing more and loses nothing."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.3.3"
+from_fp = "60819ae1f4a8"
+to_fp = "7e7a3560025d"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is a sentence appended to Layer 3's Dependencies naming the suppliers of the new §3.15; this unit's own text and Lean statements are unchanged, so it requires nothing more and loses nothing."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.3.4"
+from_fp = "0c5edd874802"
+to_fp = "1fc717608f87"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is a sentence appended to Layer 3's Dependencies naming the suppliers of the new §3.15; this unit's own text and Lean statements are unchanged, so it requires nothing more and loses nothing."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.3.5"
+from_fp = "eb6be0090339"
+to_fp = "46923b9cd2a0"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is a sentence appended to Layer 3's Dependencies naming the suppliers of the new §3.15; this unit's own text and Lean statements are unchanged, so it requires nothing more and loses nothing."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.3.6"
+from_fp = "ca61e34f02df"
+to_fp = "95e2eb8cb13f"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is a sentence appended to Layer 3's Dependencies naming the suppliers of the new §3.15; this unit's own text and Lean statements are unchanged, so it requires nothing more and loses nothing."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.3.7"
+from_fp = "1bd4fb5f6bd1"
+to_fp = "487843bd8da1"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is a sentence appended to Layer 3's Dependencies naming the suppliers of the new §3.15; this unit's own text and Lean statements are unchanged, so it requires nothing more and loses nothing."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.3.8"
+from_fp = "2d8086461d40"
+to_fp = "b5659bdf454c"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is a sentence appended to Layer 3's Dependencies naming the suppliers of the new §3.15; this unit's own text and Lean statements are unchanged, so it requires nothing more and loses nothing."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.3.9"
+from_fp = "24b7835e5c96"
+to_fp = "05dc699aa25c"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is a sentence appended to Layer 3's Dependencies naming the suppliers of the new §3.15; this unit's own text and Lean statements are unchanged, so it requires nothing more and loses nothing."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.3.9a"
+from_fp = "0b92deb0ff73"
+to_fp = "c60a81f965b3"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is a sentence appended to Layer 3's Dependencies naming the suppliers of the new §3.15; this unit's own text and Lean statements are unchanged, so it requires nothing more and loses nothing."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.Layer3"
+from_fp = "d7229ea58cf6"
+to_fp = "5d20ed8ea4d6"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is a sentence appended to Layer 3's Dependencies naming the suppliers of the new §3.15; this unit's own text and Lean statements are unchanged, so it requires nothing more and loses nothing."

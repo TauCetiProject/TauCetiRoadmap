@@ -1634,6 +1634,60 @@ finite flat torsion and Weil pairings).
 - For a nonsplit torus the lattice `Y` is not constant: its Galois action is nontrivial, and a
   construction with a constant lattice would give the wrong abelian variety.
 
+### 3.15 Pointed curve sections and finite restriction of Picard varieties
+
+In this section `F` is an arbitrary field, not tied to the discrete valuation ring of this layer, and `X`
+is a smooth, projective, geometrically connected variety over `F` of dimension `d` with a rational point
+`x`. (a) If `F` is infinite, there are a smooth, projective, geometrically connected curve `C` over `F`,
+`y ∈ C(F)` and `u : C → X` with `u(y) = x` and `u^* : H¹(X, O_X) → H¹(C, O_C)` injective; for `d ≥ 2` and
+`L` very ample on `X` there is `n₀` such that, for every `n ≥ n₀`, `C` can be cut out of `X` by `d − 1`
+successive hypersurface sections through `x`, each the zero scheme of a section of `L^n` on the previous
+one. (a′) The first clause of (a) holds over every field `F`. (b) If `F` is infinite, for every
+`(C, y, u)` as in the first clause of (a) the homomorphism `Pic⁰_{X/F} → Pic⁰_{C/F}` induced by `u` is
+finite. (b′) The conclusion of (b) holds over every field `F`; (b) is its case of infinite `F`. This is
+the pointed counterpart of the Bertini quotient `JacobianIsogenyFactor` of 3.10.
+
+Route of (a), by induction on `d`: for `d = 0`, `X = Spec F`, `C = P¹_F` and `u` constant; for `d = 1`,
+`C = X`. For `d ≥ 2`, `X` is Cohen–Macaulay of pure dimension `d`, so `Hⁱ(X, L^(−a))` is dual to
+`H^(d−i)(X, ω_X ⊗ L^a)` (SchemeAndStackFoundations §2.20), and there is `m₀` with `Hⁱ(X, L^(−a)) = 0` for
+all `i < d` and `a ≥ m₀` (SchemeAndStackFoundations §2.6, `ample_serre_vanishing`); call this `N(m₀)` for
+`(X, L)`. For `n ≥ max(2, m₀)` the pointed Bertini theorem (SchemeAndStackFoundations §4.26 (p)) gives
+`Y ∋ x`, the zero scheme of a section of `L^n`, smooth and projective of pure dimension `d − 1`. The
+sequence `0 → L^(−n) → O_X → O_Y → 0` with `H¹(X, L^(−n)) = 0` makes `H⁰(X, O_X) → H⁰(Y, O_Y)` onto, so
+`H⁰(Y, O_Y) = F`, also after extension to an algebraic closure (SchemeAndStackFoundations §2.6), and `Y`
+is geometrically connected; it makes `H¹(X, O_X) → H¹(Y, O_Y)` injective. The sequences
+`0 → L^(−a−n) → L^(−a) → L^(−a)|_Y → 0` give `N(m₀)` for `(Y, L|_Y)`, since `Hⁱ(Y, L^(−a))` lies between
+`Hⁱ(X, L^(−a))` and `H^(i+1)(X, L^(−a−n))`, both zero for `i + 1 < d` and `a ≥ m₀`; induct with the same
+`L`, `n` and `m₀`, so `n₀ = max(2, m₀)`. Route of (a′): over a finite field the same induction, each step
+using SchemeAndStackFoundations §4.26 (p′) with a degree `n_j ≥ max(2, m₀)` large enough for the previous
+section; `N(m₀)` passes down as before. Route of (b′): `Pic_{X/F}` and `Pic_{C/F}` exist with their
+identity components (AlgebraicModuliForArithmeticGeometryPartII §2.1, GroupSchemesOverABase §4.6), and
+`u` induces a homomorphism `g` between the identity components; `Pic⁰_{X/F}` is proper
+(AlgebraicModuliForArithmeticGeometryPartII §2.13 (i)). The tangent space of `Pic_{X/F}` at `0` is the
+kernel of `Pic X[ε] → Pic X` (AlgebraicModuliForArithmeticGeometry §7.6.1a), identified with
+`H¹(X, O_X)` `F`-linearly and naturally in `u` by the units sequence (SchemeAndStackFoundations §§2.3 and
+2.11; the torsor form is SchemeAndStackFoundations §4.6, and AlgebraicModuliForArithmeticGeometry §7.3
+for proper `X`), so the tangent map of `g` at `0` is `u^*` on `H¹`, injective. Hence `g` is unramified at
+`0` (SchemeAndStackFoundations §0.11); its base change `g_F̄` to an algebraic closure `F̄` of `F` is
+unramified at every point by translations, so locally quasi-finite (SchemeAndStackFoundations §0.11), and
+proper, hence finite (Mathlib `AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite`); and `g` is
+finite, its base change along the surjective, flat and quasi-compact morphism from the base change of
+`Pic⁰_{C/F}` to `F̄` onto `Pic⁰_{C/F}` being `g_F̄` (Tau Ceti
+`AlgebraicGeometry.IsFinite.descendsAlong_surjective_inf_flat_inf_quasiCompact`). *Needs:*
+SchemeAndStackFoundations §§0.11, 2.3, 2.6, 2.11, 2.20, 4.6 and 4.26; AlgebraicModuliForArithmeticGeometry
+§§7.3 and 7.6.1a; AlgebraicModuliForArithmeticGeometryPartII §§2.1 and 2.13; GroupSchemesOverABase §4.6;
+Mathlib `AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite`; Tau Ceti
+`AlgebraicGeometry.IsFinite.descendsAlong_surjective_inf_flat_inf_quasiCompact`.
+
+**Checks.**
+
+- `d = 1` gives `C = X` and `u = id`; for `X = P²` every line through `x` works, `H¹(X, O_X) = 0`.
+- For `X = E₁ × E₂`, a product of elliptic curves, and the curve `E₁ × {0}` through `0`, `u^*` on `H¹`
+  goes from dimension `2` to dimension `1`, and `Pic⁰_{X/F} → Pic⁰_{C/F}` is the projection
+  `E₁^∨ × E₂^∨ → E₁^∨`, not finite: (b) needs the injectivity of (a).
+- The sections must be taken through `x`: containing `x` is one linear condition on the sections of
+  `L^n`, so a general hypersurface section misses `x` and gives no `y` with `u(y) = x`.
+
 ### Examples
 
 - An elliptic curve with multiplicative reduction becomes split after an unramified extension
@@ -1667,6 +1721,13 @@ after a finite separable extension, and stabilization with uniqueness of stable 
 JacobianChallenge Layers D–F for Jacobians;
 AlgebraicModuliForArithmeticGeometry §§7.6.1 and 7.9 for the Picard sheaf and group-space components;
 ComplexComparisonPartII §C3.2d.2 and §§C3.2f.1–C3.2f.2 for Picard representability and identity components.
+Section 3.15 uses SchemeAndStackFoundations §§0.11, 2.3, 2.6, 2.11, 2.20, 4.6 and 4.26 for unramified
+morphisms, cohomology and Serre duality, deformations of invertible sheaves and Bertini sections through
+a rational point; AlgebraicModuliForArithmeticGeometry §§7.3 and 7.6.1a,
+AlgebraicModuliForArithmeticGeometryPartII §§2.1 and 2.13 and GroupSchemesOverABase §4.6 for the Picard
+scheme over a field, its identity component, its tangent space and the properness of that component;
+Mathlib's `AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite` and Tau Ceti's
+`AlgebraicGeometry.IsFinite.descendsAlong_surjective_inf_flat_inf_quasiCompact` for finiteness.
 
 ## Layer 4: Picard schemes of semistable curves and the monodromy pairing
 
@@ -4204,6 +4265,8 @@ Mathlib's Weierstrass reduction predicates and `IsPGroup` fixed-point theorems. 
   §2.10): isogeny functoriality 2.5, the component pairing 4.6 and its perfectness over a finite
   residue field 4.15.
 - **AbelianSurfacesModularity** (local points at 2 and 3): the local constancy of 6.15.
+- **DivisorClassesOnSurfacesOverFiniteFieldsPartII** (curve sections and Jacobian retracts): the
+  pointed curve sections of 3.15 (a) for its §3.7 and of 3.15 (a′), over every field, for its §3.9.
 
 ## Provenance
 
@@ -4588,6 +4651,8 @@ and `ConnectedComponents`: the fibres and the connected components of 2.1–2.2.
 `Mathlib/AlgebraicGeometry/ZariskisMainTheorem.lean`: for a separated finite-type morphism,
 the quasi-finite locus is the inverse image of an open subset of its relative normalisation
 on which the canonical morphism is an isomorphism; this is the input for 3.3.
+`AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite`, in the same file: a proper, locally
+quasi-finite morphism is finite; 3.15 (b′) applies it after extension to an algebraic closure.
 
 ### From Tau Ceti
 
@@ -4659,6 +4724,10 @@ for a finite group representation over a commutative ring of characteristic `p`,
 image element has `p`-power order. Section 6.13 uses `p = 2`, `k = ZMod 2`; no finite-generation
 hypothesis is needed. Mathlib's `IsPGroup.exists_pow_pow_eq_one` and `IsPGroup.of_card`
 supply the power identities from the `2`-group hypothesis.
+`AlgebraicGeometry.IsFinite.descendsAlong_surjective_inf_flat_inf_quasiCompact`, in
+`TauCeti/AlgebraicGeometry/Descent/MorphismProperty.lean`: a morphism whose base change along a
+surjective, flat and quasi-compact morphism is finite is finite; 3.15 (b′) applies it along the
+projection to `Pic⁰_{C/F}` of its base change to an algebraic closure.
 
 ### From `TauCetiRoadmap.EllipticCurves`
 
@@ -4724,6 +4793,27 @@ one-dimensional resolution; and §4.15 for the moduli of stable curves. The §4.
 concerns coherent modules and compatible morphisms on given proper schemes. The
 polarised algebraisation of the formal abelian quotient uses
 AbelianSchemesAndArithmeticModuli A4.8, whose polarised input is established in 3.13.
+Section 3.15 uses §0.11 (`unramified_criteria`) for unramified and locally quasi-finite morphisms;
+§§2.3 and 2.11 for the exact sequence of first cohomology and `hilbert90`, which identify the tangent
+space of the Picard scheme with `H¹(X, O_X)`; §2.6 for `ample_serre_vanishing` and the flat base
+change of cohomology; §2.20 for `cm_serre_duality` on a proper Cohen–Macaulay scheme of pure dimension
+`d`; §4.6 for the deformations of an invertible sheaf; and §4.26, Bertini theorems through a rational
+point and over finite fields, for its clauses (p), over an infinite field, and (p′), over a finite one.
+
+### From `AlgebraicModuliForArithmeticGeometryPartII`
+
+Section 2.1 gives the Picard scheme `Pic_{X/k}` of a proper scheme over a field, a separated
+commutative group scheme locally of finite type whose formation commutes with extension of the field,
+and §2.13 (i) the properness of its identity component when `X` is geometrically normal, for instance
+smooth, with `H⁰(X, O_X) = k`. Section 3.15 (b′) uses §2.1 for `Pic_{X/F}` and `Pic_{C/F}`, and
+§2.13 (i) for the properness of `Pic⁰_{X/F}`.
+
+### From `GroupSchemesOverABase`
+
+Section 4.6 gives the identity component of a group scheme locally of finite type over a field: an
+open, hence closed, normal subgroup scheme, quasi-compact and geometrically irreducible, whose formation
+commutes with extension of the field. Section 3.15 (b′) uses it for the identity components of the Picard
+schemes.
 
 ### From `PadicMeasuresIwasawaAlgebras`
 
@@ -4774,6 +4864,9 @@ henselisations of finite-type algebras over excellent DVRs; §7.6.1 gives the re
 Picard fppf sheaf and base change; §7.3 supplies Picard-stack and representability inputs;
 §7.9 gives `spaceSectionComponentCriterion` for general
 group-space identity components, including the field-level neutral-component construction.
+Section 3.15 uses §7.6.1a (`sectionPicardSplit`) to read the tangent space at `0` of the Picard scheme
+of `X` as the kernel of `Pic X[ε] → Pic X`, and §7.3 (`picard_infinitesimal_lifting`) for the torsor
+form of that tangent space when `X` is proper.
 ComplexComparisonPartII §C3.2d.2 gives `relative_picard_algebraicSpace` under proper, flat,
 finitely presented and universal-global-functions hypotheses; §§C3.2f.1–C3.2f.2 give
 `picardZeroSheaf` and `picardZeroCriterion` for fibrewise Picard identity components. Sections 3.8–3.9 here
