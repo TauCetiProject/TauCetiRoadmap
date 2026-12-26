@@ -1822,10 +1822,10 @@ closed. If `Z⁰` is reductive then `Z` is linearly reductive (ReductiveGroups L
 for groups that need not be connected: in characteristic zero an affine group is linearly reductive
 exactly when its identity component is reductive), so `𝔤` is semisimple. Conversely if
 `𝔤` is a semisimple `Z`-module, the unipotent radical `R_u(Z⁰)`, normal in `Z`, has nonzero fixed
-vectors on each simple summand (ReductiveGroups Layer 5), which form a `Z`-submodule, so it acts
-trivially; so `R_u(Z⁰) ⊆ ker(Ad) = Z(G)` (gap:adjoint-kernel, `G` being connected and `k` of
+vectors on each simple summand (ReductiveGroups §5.1), which form a `Z`-submodule, so it acts
+trivially; so `R_u(Z⁰) ⊆ ker(Ad) = Z(G)` (ReductiveGroups §3.6, `G` being connected and `k` of
 characteristic zero), which is of multiplicative type (ReductiveGroups Layer 6) and contains no
-nontrivial unipotent subgroup (ReductiveGroups Layer 5).
+nontrivial unipotent subgroup (ReductiveGroups §5.1).
 
 **Checks.**
 
@@ -1841,7 +1841,7 @@ nontrivial unipotent subgroup (ReductiveGroups Layer 5).
   `{±1}`, which is why `G` is connected.
 
 *Needs:* ReductiveGroups Layer 2; ReductiveGroups Layer 5; ReductiveGroups Layer 6;
-gap:adjoint-kernel.
+ReductiveGroups §3.6.
 
 ### 6.4 Complete reducibility
 
@@ -1866,7 +1866,7 @@ unipotent part `y_u ≠ 1` (ReductiveGroups Layer 4) gives `y_u^n = exp(n log y_
 `k` having characteristic zero (ReductiveGroups Layer 5P); if every point is semisimple, a Borel
 subgroup `B` of `Z⁰/C` is nontrivial, since otherwise `Z⁰/C = (Z⁰/C)/B` would be complete
 (ReductiveGroups Layer 7) as well as affine and connected, hence a point, and `B = B_u ⋊ T` with
-`B_u = 1` (ReductiveGroups Layer 5) is a nontrivial torus, which has the point `(2, 1, …, 1)`. A lift
+`B_u = 1` (ReductiveGroups §5.3) is a nontrivial torus, which has the point `(2, 1, …, 1)`. A lift
 `z ∈ Z⁰(k)` of that point, which exists over the algebraically closed `k`, makes the closure of
 `⟨F, z⟩` contain `C` and infinitely many cosets `zⁿC`, so its identity component is strictly larger
 than `C`, a contradiction. Hence `C = Z⁰`, and adding to the generators of `F` one point of each of
@@ -1884,7 +1884,7 @@ limit `z' = (z'₁, …, z'_m)` in the closed orbit of its orbit closure (Arithm
 the `GL(𝔤)`-orbit of `(Ad z₁, …, Ad z_m)`, which is closed by the `GL(𝔤)` case of the same criterion,
 `𝔤` being a semisimple `Z`-module; so the two adjoint tuples are `GL(𝔤)`-conjugate and their fixed
 spaces have the same dimension, a contradiction. Conversely a `G`-completely reducible `Z` has reductive
-identity component by ArithmeticGaloisRepresentations §1.17; a route to it uses gap:borel-tits.
+identity component by ArithmeticGaloisRepresentations §1.17.
 
 **Checks.**
 
@@ -2016,7 +2016,7 @@ of `ρ`.
 ### Examples
 
 - `Γ = ℤ`: `ρ(1) = g` is reductive exactly when `g` is semisimple (`Ad(g)` semisimple forces the
-  unipotent part of `g` into `ker(Ad)`, which is the centre by gap:adjoint-kernel and has no
+  unipotent part of `g` into `ker(Ad)`, which is the centre by ReductiveGroups §3.6 and has no
   unipotent elements).
 - `Γ = π₁(Σ_g)`, `g ≥ 2`, `G^ℝ = PSL₂(ℝ)`: the uniformizing holonomy (TeichmullerGeometry §4.5) has
   Zariski-dense image and is reductive.
@@ -2024,7 +2024,7 @@ of `ρ`.
 ### Dependencies
 
 Layers 4 and 5; ReductiveGroups Layers 2, 3, 3A, 4, 5, 5P, 6, 7; ArithmeticGaloisRepresentations
-§§1.7, 1.11, 1.17; ReductiveGroups §3A.5c; the supplier gap gap:adjoint-kernel. Layer 6 supplies
+§§1.7, 1.11, 1.17; ReductiveGroups §§3A.5c and 3.6. Layer 6 supplies
 Layer 7.
 
 ## Layer 7: Character varieties
@@ -2886,16 +2886,10 @@ algebras with their groups of points, the adjoint action of the points on the Li
 reductivity and its characteristic-zero equivalence with linear reductivity are consumed from the
 pinned Tau Ceti declarations of the previous subsection.
 
-What ReductiveGroups must provide (gap:borel-tits): the Borel–Tits theorem, that for a closed
-unipotent subgroup `U` of a connected reductive group `G` over an algebraically closed field there is
-a parabolic subgroup `P` of `G` with `U ⊆ R_u(P)` and `N_G(U) ⊆ P`. Supplier section: Layer 7.
-Used only in the route to ArithmeticGaloisRepresentations §1.17 given below; §6.4 cites §1.17 and
-does not depend on it.
-
-What ReductiveGroups must provide (gap:adjoint-kernel): for a connected affine group `G` of finite
+§3.6, **The kernel of the adjoint representation** (for a connected affine group `G` of finite
 type over a field of characteristic zero, the kernel of the adjoint representation
-`Ad : G → GL(Lie G)` is the centre `Z(G)`. Supplier section: Layer 2. Used in §6.3 and in Layer 6's
-Examples; the connectedness is needed (`O₂`, §6.3's Check).
+`Ad : G → GL(Lie G)` is the centre `Z(G)`). Used in §6.3 and in Layer 6's Examples; the
+connectedness is needed (`O₂`, §6.3's Check).
 
 ### From TauCetiRoadmap.ReductiveGroupsPartII
 
@@ -2924,9 +2918,9 @@ the unique closed orbit of the orbit closure).
 
 §1.17, **Reductive identity components** (a `G`-completely reducible closed subgroup `H` of a
 connected reductive group `G` over an algebraically closed field has reductive identity component
-`H⁰`; BateMartinRohrle2005, §2.4, p. 6, attributed there to Serre). A route: gap:borel-tits places
-`H ⊆ N_G(R_u(H⁰))` in a parabolic `P` with `R_u(H⁰) ⊆ R_u(P)`; complete reducibility puts `H` in a
-Levi subgroup `L` of `P`, and `L ∩ R_u(P) = 1` forces `R_u(H⁰) = 1`.
+`H⁰`; BateMartinRohrle2005, §2.4, p. 6, attributed there to Serre). A route: the Borel–Tits
+theorem places `H ⊆ N_G(R_u(H⁰))` in a parabolic `P` with `R_u(H⁰) ⊆ R_u(P)`; complete
+reducibility puts `H` in a Levi subgroup `L` of `P`, and `L ∩ R_u(P) = 1` forces `R_u(H⁰) = 1`.
 
 ### From TauCetiRoadmap.IntegralHeckeAndGaloisDeterminants
 

@@ -251,8 +251,9 @@ theorem exists_peirceConstant (hs : IsSimpleJordan J) (hr : 2 ≤ rank J) :
       2 * Module.finrank ℝ J = 2 * rank J + d * (rank J * (rank J - 1)) := by
   sorry
 
-/-- A simple algebra of rank one is `ℝ` (§6.3). -/
-theorem simple_rank_one (hs : IsSimpleJordan J) (hr : rank J = 1) :
+/-- A Euclidean Jordan algebra of rank one is `ℝ`, so it is simple; simplicity is not assumed
+(§6.3). -/
+theorem simple_rank_one (hr : rank J = 1) :
     ∃ f : J ≃ₗ[ℝ] ℝ, ∀ x y : J, f (x * y) = f x * f y := by
   sorry
 

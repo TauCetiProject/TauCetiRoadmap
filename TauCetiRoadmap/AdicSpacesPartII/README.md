@@ -75,23 +75,22 @@ targets, specified in the text below. The Lean section headers name the labels e
 
 | Subsection | Lean section | Declarations and Checks |
 |---|---|---|
-| R0.0 | locally spectral spaces and maps | `IsLocallySpectralSpace`, `IsLocallySpectralMap`, their spectral comparisons and generic Checks. |
-| R0.1a–R0.1b | adic rings and noetherian completions | `IsAdicRing`, its chosen ideal, Huber instance and completion; `isNoetherianRing_of_isAdicComplete`; p-adic, discrete, field and nonnoetherian Checks. |
-| R0.19 | constructible topology and spectral closure | `WithConstructibleTopology.t2Space_totallyDisconnectedSpace`, closure and generalizing-subset formulas, `isQuotientMap_of_generalizingMap`; the Sierpiński and finite-residue Checks. Generic spectral-limit, Pro and topos interfaces are README targets. |
-| R0.20 | adic tilde-limits | `AdicSpace.IsTildeLimit`, `.affinoid`, `.baseChange`; constant and noninjective-cone Checks. |
-| R0.1–R0.2 | rings of noetherian type and sheafiness | `Huber.IsNoetherianType` with its constructors, its completion, ascent along topological finite type, closedness of ideals and stable sheafiness; `PairOfDefinition.isSheafyRing`; the discrete-polynomial, `ℂ_p` and indiscrete-topology Checks. |
-| R0.1 | Huber's standing class | `Huber.IsHuberStandard`, `IsHuberStandard.isNoetherianType`; the discrete-ring and `ℚ_p` Checks. |
-| R0.1 | adic homomorphisms | `Huber.IsAdicHom` and its basic API, `IsTopologicallyFiniteType.isAdicHom`, the analytic-point characterisation; the Checks `ℤ_p → ℚ_p` (adic) and `ℤ → ℤ_p` (continuous, not adic). |
-| R0.13 | finite morphisms of Huber pairs | `Huber.Pair.Hom.IsFinite` and the enlarged-plus-ring Check. |
+| R0.0 | locally spectral spaces and maps | `IsLocallySpectralSpace`, `IsLocallySpectralMap`, and their spectral comparisons. |
+| R0.19 | constructible topology and spectral closure | `WithConstructibleTopology.t2Space_totallyDisconnectedSpace`, closure and generalizing-subset formulas, `isQuotientMap_of_generalizingMap`. Generic spectral-limit, Pro and topos interfaces are README targets. |
+| R0.20 | adic tilde-limits | `AdicSpace.IsTildeLimit`, `.affinoid`, `.baseChange`. |
+| R0.1–R0.2 | rings of noetherian type and sheafiness | `Huber.IsNoetherianType` with its constructors, its completion, ascent along topological finite type, closedness of ideals and stable sheafiness; `PairOfDefinition.isSheafyRing`; the indiscrete-topology Check. |
+| R0.1 | Huber's standing class | `Huber.IsHuberStandard`, `IsHuberStandard.isNoetherianType`; the discrete-ring Check. |
+| R0.1 | adic homomorphisms | `Huber.IsAdicHom` and its basic API, `IsTopologicallyFiniteType.isAdicHom`, the analytic-point characterisation. |
+| R0.13 | finite morphisms of Huber pairs | `Huber.Pair.Hom.IsFinite`. |
 | R0.9 | the polynomial inclusion into Tate algebras | `TateAlgebra.ofMvPolynomial`. |
 | R0.7 | valuations on tensor products | `ValuationSpectrum.exists_amalgamation`. |
-| R0.6, R0.16 | affinoid-level cores | `LocallyOfPlusWeaklyFiniteType_affinoid`; the lifting tests `Unramified_affinoid`, `Smooth_affinoid`, `Etale_affinoid` with the identity, square-zero quotient and disc Checks. |
+| R0.6, R0.16 | affinoid-level cores | `LocallyOfPlusWeaklyFiniteType_affinoid`; the lifting tests `Unramified_affinoid`, `Smooth_affinoid`, `Etale_affinoid`. |
 | R0.6 | charts and finiteness classes | `AdicSpace.Affinoid`, `Affinoid.ofSheafyCompletion` (the completion adapter used in R1.2), `Chart`, `HomChart`, the space predicates (locally noetherian, locally Huber-standard, analytic, stably sheafy charts) and morphism predicates (adic, weak, plus weak and topological finite type, finite presentation), and their comparison theorems. |
 | R0.7–R0.8 | fibre products, closed immersions and the diagonal | `hasPullback_of_finiteType`, `exists_pullback_point`, the base-change theorems, `IsClosedImmersion`, `IsLocallyClosedImmersion`, `diagonal_locallyClosed`. |
 | R0.10, R0.12 | separated, universally closed, partially proper and proper morphisms | the four predicates, the properness comparison, the diagonal criterion, composition and base change of proper maps, properness of closed immersions. |
 | R0.11 | valuation rings and the valuative criteria | `AdicSpace.ValuationRing` with its topology and centres, spectrality, and the three valuative criteria. |
 | R0.13–R0.14 | finite and quasi-finite morphisms | `IsFinite`, `LocallyQuasiFinite` and their criteria. |
-| R0.16–R0.17 | flat, unramified, smooth and étale morphisms | `Flat`, `Unramified`, `Smooth`, `Etale` and the theorems of the package, the ring-level part of *etale-standing-class-control*, and the disc Checks (`T ↦ T²`, `T ↦ ϖT`, `T ↦ T^p`, the closed and the open disc). |
+| R0.16–R0.17 | flat, unramified, smooth and étale morphisms | `Flat`, `Unramified`, `Smooth`, `Etale` and the theorems of the package. |
 | R1.1 | plus rings of affinoid algebras | `Pair.eq_powerBounded_iff_of_isTopologicallyFiniteType`. |
 
 In the text, R0's field and affinoid carriers, differential stalks and cotangent fibres precede
@@ -319,12 +318,7 @@ the relative condition). *Needs:* Mathlib `SpectralSpace`, `IsSpectralMap`, `Top
   spectral, since it is discontinuous.
 
 Lean: `IsLocallySpectralSpace`, `spectralSpace_iff_isLocallySpectralSpace`, `IsLocallySpectralMap`
-and `isLocallySpectralMap_iff_isSpectralMap`, with the Checks `definition_IsLocallySpectralSpace_1`,
-`definition_IsLocallySpectralSpace_2`, `definition_IsLocallySpectralSpace_3`,
-`definition_IsLocallySpectralMap_1`, `definition_IsLocallySpectralMap_2`,
-`definition_IsLocallySpectralMap_3`, `s0_1_locally_spectral_noncompact_projection`,
-`s0_1_one_point_compactification_inclusion`, `s0_1_composite_needs_locally_spectral_middle` and
-`s0_1_locally_spectral_empty_map` as examples. The rest of this subsection is specified in the
+and `isLocallySpectralMap_iff_isSpectralMap`. The rest of this subsection is specified in the
 README only (no Lean declaration).
 
 ### R0.1a adic rings of finite ideal type
@@ -373,7 +367,7 @@ ideal of definition `I·(A ⧸ 𝔞)`, and every ideal of `A` is closed
 at the ring of definition `A₀ = A`) (EGA I Ch. 0,
 7.3.5); a complete noetherian local ring with the `maximalIdeal`-adic topology,
 `IsAdic (maximalIdeal A)` and `IsAdicComplete (maximalIdeal A) A`, is an adic noetherian ring;
-R0.1b supplies the completion consequence `IsAdicRing.adicCompletion`: for a noetherian
+R0.1b supplies the completion consequence: for a noetherian
 ring `R` and an ideal `I`, `AdicCompletion I R` with the adic topology of its ideal `I·R̂`
 is an adic noetherian ring (*adic-completion-noetherian*). `ℤ_p` with
 the `p`-adic topology, `k⟦t₁,…,t_n⟧` with the `(t₁,…,t_n)`-adic topology and every complete
@@ -390,10 +384,10 @@ AdicSpacesPartIII R2.2.
 `TauCeti.Huber.IsHuberRing`, `TauCeti.Huber.PairOfDefinition`,
 `TauCeti.Huber.PairOfDefinition.adic`, `TauCeti.Huber.isHuberRing_of_isAdic`,
 `TauCeti.IsAdic.isTopologicallyNilpotent_iff_mem_radical`,
-`TauCeti.IsAdic.continuous_of_map_le_radical`. Lean: `IsAdicRing` (with its field
-`exists_isAdic`), `IsAdicRing.ideal`, `IsAdicRing.ideal_spec`, the instance
-`IsAdicRing.isHuberRing` (the completion theorem is in R0.1b), with the first, second, third and sixth
-Checks below as examples; the other clauses are specified in this README only.
+`TauCeti.IsAdic.continuous_of_map_le_radical`. Lean: not restated in `Suggested.lean`; the
+clauses the declarations below do not cover are specified in this README only.
+
+*In Tau Ceti:* `TauCeti.IsAdicRing`, `TauCeti.IsAdicRing.ideal`, `TauCeti.IsAdicRing.ideal_spec`, `TauCeti.IsAdicRing.isHuberRing`, `IsAdic.isAdic_iff_isOpen_and_exists_pow_le`, `IsAdic.isAdicComplete`, `IsAdic.radical`, `IsAdic.le_radical`, `IsAdic.continuous_iff_map_le_radical`, `IsAdic.continuous_iff_forall_isTopologicallyNilpotent`, `TauCeti.IsAdicRing.of_isAdicComplete_maximalIdeal`, `TauCeti.IsAdicRing.padicInt`, `TauCeti.IsAdicRing.of_discreteTopology`, `TauCeti.isAdicRing_iff_discreteTopology`.
 
 **Checks.**
 
@@ -451,9 +445,10 @@ hypothesis cannot be dropped; more simply, `k[X₀, X₁, …]` is complete for 
 noetherian (here `R ⧸ I = R`).
 *Needs:* R0.1a *adic-ring*; Mathlib `AdicCompletion`, `AdicCompletion.isAdicComplete`,
 `AdicCompletion.pow_smul_top_eq_ker_eval`, `AdicCompletion.surjective_evalₐ`, `IsAdicComplete`,
-`MvPolynomial.isNoetherianRing`, `IsNoetherianRing`, `Ideal.FG`. Lean: (i) is
-`isNoetherianRing_of_isAdicComplete` and (ii) is `IsAdicRing.adicCompletion`, with the
-`k[X₀, X₁, …]` Check as an example.
+`MvPolynomial.isNoetherianRing`, `IsNoetherianRing`, `Ideal.FG`. Lean: not restated in
+`Suggested.lean`.
+
+*In Tau Ceti:* `Ideal.isNoetherianRing_of_isAdicComplete`, `Ideal.isNoetherianRing_adicCompletion`, `TauCeti.IsAdicRing.adicCompletion`.
 
 **Checks.**
 
@@ -462,7 +457,7 @@ noetherian (here `R ⧸ I = R`).
 - For a field `k`, `AdicCompletion (t) k[t] = k⟦t⟧` is noetherian, with quotient
   `k[t]/(t^n)` at each precision.
 - The ring `k[X₀, X₁, …]` is complete for the finitely generated ideal `0` but is not
-  noetherian; the noetherian quotient hypothesis in (i) is necessary (Lean `example`).
+  noetherian; the noetherian quotient hypothesis in (i) is necessary.
 
 ### R0.1 ring-level inputs
 
@@ -522,8 +517,7 @@ sheafy in AdicSpaces' sense) and invariance under a ring isomorphism that is a h
 `TauCeti.Huber.IsPseudoUniformizer.eventually_pow_mem_ringOfDefinition`; Mathlib
 `MvPolynomial.isNoetherianRing`, `IsLocalization.isNoetherianRing`.
 Lean: `Huber.IsNoetherianType`, `IsNoetherianType.of_pairOfDefinition`,
-`IsNoetherianType.of_isStronglyNoetherian`, `IsNoetherianType.isStronglyNoetherian`; the
-discrete-polynomial and `ℂ_p` Checks are `example`s.
+`IsNoetherianType.of_isStronglyNoetherian`, `IsNoetherianType.isStronglyNoetherian`.
 
 **Checks.**
 
@@ -613,15 +607,15 @@ noetherian, so no other ring of definition serves), and it is neither Tate nor d
 same reason the square-zero extension `TrivSqZeroExt ℤ_p (⊕_ℕ 𝔽_p)` of the last Check above is of
 noetherian type and outside the class (its ideal `⊕_ℕ 𝔽_p` is not finitely generated, the embedded
 `ℤ_p` excludes discreteness, and the projection to `ℤ_p` excludes a topologically nilpotent
-unit). Lean: `Huber.IsHuberStandard`, `IsHuberStandard.isNoetherianType`; the discrete and `ℚ_p`
-Checks are `example`s.
+unit). Lean: `Huber.IsHuberStandard`, `IsHuberStandard.isNoetherianType`; the discrete Check is an
+`example`.
 
 **A noetherian ring of definition stays noetherian under completion.** (*noetherian-adic-completion*)
 Let `A` be a Huber ring with a pair of definition `(A₀, I)` (Tau Ceti `PairOfDefinition`, `I`
 finitely generated), and let `(Â₀, Î)` be the pair of definition of the completion `Â` given by Tau
 Ceti `PairOfDefinition.completion` (`Â₀` the closure of the image of `A₀`, `Î` the ideal of `Â₀`
 generated by the image of `I`). Apply R0.1b *adic-completion-noetherian*
-to the `I`-adic ring `A₀`. Its algebraic noetherian criterion and `IsAdicRing.adicCompletion`
+to the `I`-adic ring `A₀`. Its algebraic noetherian criterion and its completion statement
 depend only on Mathlib's adic-completion API. When `A₀` is noetherian, its `I`-adic completion
 `Â₀` is noetherian, `Î`-adically complete and separated with `A₀/Iⁿ ≅ Â₀/Îⁿ` for every `n`
 (EGA I Ch. 0, §7.3, (7.3.1), p. 66). Since `Î` is finitely generated, `Â₀` is noetherian as
@@ -658,8 +652,8 @@ Finite generation cannot be omitted, even for a separated adic topology.
   ([Stacks, §110.7, Tag 05JA](https://stacks.math.columbia.edu/tag/05JA)).
 
 *Needs:* R0.1b *adic-completion-noetherian*,
-`TauCetiRoadmap.AdicSpacesPartII.isNoetherianRing_of_isAdicComplete` and
-`TauCetiRoadmap.AdicSpacesPartII.IsAdicRing.adicCompletion`; Mathlib `AdicCompletion.isAdicComplete`,
+Tau Ceti `Ideal.isNoetherianRing_of_isAdicComplete` and
+`TauCeti.IsAdicRing.adicCompletion`; Mathlib `AdicCompletion.isAdicComplete`,
 `AdicCompletion.eval_surjective`, `AdicCompletion.pow_smul_top_eq_ker_eval`; Tau Ceti
 `TauCeti.Huber.PairOfDefinition.completion`,
 `TauCeti.Huber.PairOfDefinition.isOpen_completionRingOfDefinition`,
@@ -720,8 +714,7 @@ off. *Needs:* Tau Ceti
 Huber ring to a Huber ring is adic exactly when the target is discrete; no continuity
 hypothesis is needed in this discrete-source statement (Wedhorn, Definition 6.23).
 
-Lean: `Huber.IsAdicHom`, `IsAdicHom.continuous`, `IsAdicHom.id`, `IsAdicHom.of_isTateRing`; the
-Checks `ℤ_p → ℚ_p` and `ℤ → ℤ_p` are `example`s.
+Lean: `Huber.IsAdicHom`, `IsAdicHom.continuous`, `IsAdicHom.id`, `IsAdicHom.of_isTateRing`.
 
 **Checks.**
 
@@ -3484,7 +3477,7 @@ morphisms needs a separate argument (for instance that residue value groups of �
 torsion over the base). *Needs:* *fibre-products-existence*; *affinoid-fibre-product*;
 *fibre-product-along-finite-type*; *valuation-amalgamation*; Tau Ceti `ValuationSpectrum.spa`,
 `ValuationSpectrum.comap`.
-Lean: `exists_pullback_point`; the identity base-change Check is an `example`.
+Lean: `exists_pullback_point`.
 
 **Checks for geometric point lifting.**
 
@@ -3569,7 +3562,7 @@ and smooth morphisms are stated with those notions (*proper-base-change*,
 *adic-morphism*; Mathlib `Algebra.FinitePresentation.baseChange`,
 `Algebra.FinitePresentation.quotient`, `Algebra.FinitePresentation.ker_fG_of_surjective`.
 Lean: `IsAdic.baseChange` (v, under the hypotheses of *fibre-products-existence*),
-`LocallyOfWeaklyFiniteType.baseChange` (ii); the identity base-change Check is an `example`.
+`LocallyOfWeaklyFiniteType.baseChange` (ii).
 
 **The fibre of a morphism over a point (Huber (1.2.4)).** (*fibre-over-point*) Let `f : X → Y` be a
 morphism of adic spaces locally of weakly finite type and `y ∈ Y` arbitrary (analytic or not), with
@@ -3687,9 +3680,8 @@ the rigid-analytic bijection between closed immersions and ideal sheaves). *Need
 `Huber.Pair.Hom.isClosedEmbedding_spaComap_quotientHom`,
 `Huber.Pair.Hom.range_spaComap_quotientHom`; *noetherian-type-ideals-closed*;
 *noetherian-type-stably-sheafy*; *completed-tensor-restricted-power-series*.
-Lean: `IsClosedImmersion` (the AdicSpaces §5.1 contract), `IsLocallyClosedImmersion`; the Check that
-a map identifying two points is not locally closed and the ring-level part of the square-zero
-Check are `example`s; the ideal-sheaf construction is a README target.
+Lean: `IsClosedImmersion` (the AdicSpaces §5.1 contract), `IsLocallyClosedImmersion`; the
+ideal-sheaf construction is a README target.
 
 The theorem `closedSubspace.kernel_ι` identifies the kernel on every open with `𝓘`;
 `closedSubspace.stalk_quotient` identifies the stalk of `V(𝓘)` with `O_{X,x}/𝓘_x`, with the
@@ -4001,8 +3993,8 @@ Zavyalov-Q B.7.5) and `IsSeparated.iff_valuativeCriterion` (the statement of
 *valuative-criterion-separated*). *Needs:* *finite-type-morphism-classes*; *adic-morphism*;
 *fibre-products-existence*; *fibre-product-points*; *diagonal-locally-closed*;
 *closed-adic-subspaces-and-embeddings*; Mathlib `AlgebraicGeometry.IsSeparated`.
-Lean: `AdicSpace.IsSeparated`; the Check that separatedness includes local weak finite type and
-the closed-disc Check are `example`s.
+Lean: `AdicSpace.IsSeparated`; the Check that separatedness includes local weak finite type is
+an `example`.
 
 **Checks.**
 
@@ -4083,7 +4075,7 @@ analytic adic space is universally
 closed (*finite-morphisms*); the closed unit disc `D → Spa(K, K°)` is not. *Needs:*
 *finite-type-morphism-classes*; *adic-morphism*; *fibre-products-existence*; Mathlib
 `AlgebraicGeometry.UniversallyClosed`, `SpecializingMap`, `IsClosedMap.specializingMap`.
-Lean: `AdicSpace.UniversallyClosed`; the closed-disc Check is an `example`.
+Lean: `AdicSpace.UniversallyClosed`.
 
 **Checks.**
 
@@ -4143,8 +4135,7 @@ proper equals partially proper and quasi-compact (*proper-iff-partially-proper-q
 projective line over `K` is proper over `Spa(K, K°)` and the closed unit disc is not. *Needs:*
 *finite-type-morphism-classes*; *separated-morphism*; *universally-closed-morphism*; Mathlib
 `AlgebraicGeometry.IsProper`.
-Lean: `AdicSpace.IsProper`, `IsProper.comp`, `IsProper.baseChange`; the closed- and open-disc Checks
-are `example`s.
+Lean: `AdicSpace.IsProper`, `IsProper.comp`, `IsProper.baseChange`.
 
 **Checks.**
 
@@ -4165,8 +4156,7 @@ are `example`s.
   `D` is quasi-compact, not partially proper and not proper; `B` is partially proper,
   not quasi-compact and not proper. Thus neither conjunct in Huber96 §1.3,
   Lem. 1.3.4, p. 51 suffices by itself. The carriers are `Affinoid.spa` and a morphism induced by
-  the pair homomorphism (`Affinoid.IsInducedBy`) in the supplied `TauCeti.AdicSpace` category; the
-  closed- and open-disc cases are `example`s.
+  the pair homomorphism (`Affinoid.IsInducedBy`) in the supplied `TauCeti.AdicSpace` category.
 
 **Universally specializing morphism of adic spaces.** (*universally-specializing-morphism*) Let
 `f : X → Y` be a morphism of adic spaces. For `x ∈ X`, `f` is *specializing at `x`* if for every
@@ -5783,8 +5773,7 @@ flatness of `O_{Y,f(x)} → O_{X,x}`.
 Tate affinoids `A`, `B`, a pair map `φ : A → B`, its induced morphism `f : Spa B → Spa A`
 and `Flat f`, and concludes `φ.toRingHom.Flat` (Zavyalov-Q, Lemma B.4.3).
 
-Lean: `AdicSpace.Flat`; the identity, open-embedding, origin and squaring Checks are
-`example`s.
+Lean: `AdicSpace.Flat`.
 
 **Checks.**
 
@@ -5848,8 +5837,7 @@ Monomorphisms locally of finite type (in particular
 locally closed embeddings) are unramified (*immersion-unramified*); unramified iff `Ω_{X/Y} = 0` iff
 `Δ_f` open embedding (*infinitesimal-criteria*). *Needs:* *finite-type-morphism-classes*; Tau Ceti
 `TauCeti.Huber.Pair.quotient`; Mathlib `Algebra.FormallyUnramified.iff_comp_injective`.
-Lean: `AdicSpace.Unramified_affinoid` (complete-pair, closed-ideal test), `AdicSpace.Unramified`;
-the identity, square-zero-quotient and disc Checks of the lifting tests are `example`s.
+Lean: `AdicSpace.Unramified_affinoid` (complete-pair, closed-ideal test), `AdicSpace.Unramified`.
 
 The uniqueness statement takes a continuous open quotient of complete sheafy
 pairs with square-zero kernel and the quotient plus ring. Two maps from the
@@ -5910,8 +5898,7 @@ Zavyalov-Q Remark B.4.7, p. 51). BHW §3,
 proof of Cor. 3.4, uses the smooth local structure for products of perfectoid and smooth rigid
 spaces. *Needs:* *locally-finite-presentation*; *finite-type-morphism-classes*; Tau Ceti
 `TauCeti.Huber.Pair.quotient`; Mathlib `Algebra.FormallySmooth.iff_comp_surjective`.
-Lean: `AdicSpace.Smooth_affinoid`, `AdicSpace.Smooth`; the disc Check of the lifting test is an
-`example`.
+Lean: `AdicSpace.Smooth_affinoid`, `AdicSpace.Smooth`.
 
 **Checks.**
 
@@ -5937,9 +5924,6 @@ Lean: `AdicSpace.Smooth_affinoid`, `AdicSpace.Smooth`; the disc Check of the lif
   The coarsened valuation retaining coordinates of index at most `j` has a proper valuation
   ring containing `V` and those elements, but excluding `tⱼ⁻¹`. This integrally closed ring
   contains the integral closure of the generated `V`-subalgebra, so that closure cannot be `F`.
-
-The discrete comparison and failure of smoothness when no finite plus-ring generating set
-exists are `example`s in [Suggested.lean](Suggested.lean).
 
 For locally Huber-standard source and target, `Smooth.relativeDimension` is the
 locally constant natural-number-valued function obtained by taking the dimension
@@ -6000,8 +5984,7 @@ finite étale spaces is AdicEtaleGeometry layer A1
 analytic spaces (*etale-flat-unramified*). *Needs:* *locally-finite-presentation*;
 *finite-type-morphism-classes*; *smooth-morphism*; *unramified-morphism*; Tau Ceti
 `TauCeti.Huber.Pair.quotient`; Mathlib `Algebra.FormallyEtale.iff_comp_bijective`, `Algebra.Etale`.
-Lean: `AdicSpace.Etale_affinoid`, `AdicSpace.Etale`; the Checks `T ↦ ϖT` (étale, not finite) and
-`T ↦ T^p` (not étale) are `example`s.
+Lean: `AdicSpace.Etale_affinoid`, `AdicSpace.Etale`.
 
 **Checks.**
 
@@ -6082,7 +6065,7 @@ this is the model in *smooth-local-structure*; the scheme analogue is Mathlib
 *continuous-differentials*; Tau Ceti `TauCeti.Huber.restrictedMvPowerSeriesCompletion`,
 `TauCeti.Huber.Pair.quotient`, `TauCeti.Huber.weightedRestrictedSubring`; Mathlib
 `Algebra.FormallySmooth.polynomial`.
-Lean: README target; the closed `ℚ_p`-disc Check of the lifting tests is an `example`.
+Lean: README target.
 
 **Checks.**
 
@@ -6319,8 +6302,7 @@ reduced modulo `p`, would finitely present `E → 𝔽_p`. These four failures r
 The Lean statements exclude the example twice: their hypotheses fail, since `Spa(A, A)` is not
 locally Huber-standard and `A` is neither noetherian nor in the standing class; and `Spa(π)` is not
 `LocallyOfFinitePresentation`, hence not `Etale`, since no chart of `Spa(A, A)` around `∞` is in the
-standing class. Lean: the ring-level part, that `ker ε` is not finitely generated, is an `example`;
-the adic part is this README Check.
+standing class. Lean: README target.
 
 **The standing class is needed on the witness charts.** (*etale-standing-class-product-control*)
 Keep `p`, `E`, `ε` and `J` as in *etale-standing-class-control*. Let `P = ℤ_p × E` with the product
@@ -6348,8 +6330,7 @@ would refute `Etale.baseChange` and `Smooth.isOpenMap` even under their standing
 The requirement of *locally-finite-presentation* that the witness chart lie in Huber's standing
 class excludes it: the standard charts around `∞` are the discrete charts inside `Spa(E, E)`, where
 finite presentation is demanded and fails, so `Spa(σ)` is not `LocallyOfFinitePresentation` and
-neither smooth nor étale. Lean: the ring-level part is the `example` of
-*etale-standing-class-control*; the adic part is this README Check.
+neither smooth nor étale. Lean: README target.
 
 ### R0.17 local structure of étale and smooth morphisms; étale affinoid morphisms over a field
 
@@ -7230,9 +7211,8 @@ conversely, so the compactness argument does not depend on that equivalence. *Ne
 - `constructibleTopologyProfinite_empty` — The constructible topology on the empty space is compact, Hausdorff and totally disconnected.
 - `constructibleTopologyProfinite_point` — The constructible topology on a one-point space is compact, Hausdorff and totally disconnected.
 
-Lean: `WithConstructibleTopology.t2Space_totallyDisconnectedSpace`, with the Check `s0_2_spec_dvr`
-as an example on the Sierpiński space `Prop` and `s0_2_empty_and_point` as an example on `Empty` and
-`PUnit`. The rest of this subsection is specified in the README only (no Lean declaration).
+Lean: `WithConstructibleTopology.t2Space_totallyDisconnectedSpace`. The rest of this subsection is
+specified in the README only (no Lean declaration).
 
 ### R0.19.2 Pro-constructible subsets
 
@@ -7286,8 +7266,8 @@ pro-constructible, which is why ECD never asserts it. *Needs:* R0.19.1; R0.18's
 
 - `generalizing_subset_of_a_chain` — In the Sierpiński space, the open singleton is pro-constructible and generalizing; the closed singleton is pro-constructible but not generalizing.
 
-Lean: this subsection uses R0.18's `isProConstructible_image`; the two Sierpiński
-generalization Checks are anonymous examples. Its other clauses are README targets.
+Lean: this subsection uses R0.18's `isProConstructible_image`; its other clauses are README
+targets.
 
 ### R0.19.3 Closure of a pro-constructible subset
 
@@ -7327,8 +7307,8 @@ closure of a point in a sober space. *Needs:* R0.19.2; Mathlib `StableUnderSpeci
   fixes the specialization direction in both two-point cases.
 
 Lean: `closure_eq_setOf_specializes_of_isProConstructible` and
-`eq_sInter_of_isProConstructible_of_stableUnderGeneralization`, with the Check `s0_4_single_point`
-as an example. The rest of this subsection is specified in the README only (no Lean declaration).
+`eq_sInter_of_isProConstructible_of_stableUnderGeneralization`. The rest of this subsection is
+specified in the README only (no Lean declaration).
 
 ### R0.19.4 Generalizing surjections are quotient maps
 
@@ -7364,8 +7344,8 @@ specialization and closed by R0.19.3. *Needs:* R0.19.3 and R0.19.2; Mathlib `Gen
 - The identity of a spectral space is surjective, generalizing and spectral, hence a
   quotient map; the empty spectral space satisfies the same assertion.
 
-Lean: `isQuotientMap_of_generalizingMap`, with the Check `s0_7_patch_identity_not_quotient` as an
-example. The rest of this subsection is specified in the README only (no Lean declaration).
+Lean: `isQuotientMap_of_generalizingMap`. The rest of this subsection is specified in the README
+only (no Lean declaration).
 
 ### R0.19.5 the spectral-limit lemma
 
@@ -7647,8 +7627,6 @@ function between equally sized carriers.
 - `residueSystem_collision` — Reduction sends the nonzero element `2` modulo `4` to `0` modulo `2`.
 - `residueSystem_prime_three` — For `p = 3`, precision two has nine elements and reduction from
   `ℤ/9ℤ` to `ℤ/3ℤ` sends `3` to `0`; both computations differ from the `p = 2` Checks.
-
-The Check `residueSystem_prime_three` is an anonymous Lean example using `ZMod.castHom`.
 
 **`Pro.homStage`.** The source variable is contravariant; its transition acts by precomposition.
 
@@ -8154,8 +8132,8 @@ the maximal ideal of `k(x)⁺^∧`. Then `𝔫` is a maximal ideal of `B` and `k
 `k(y)⁺^∧` has exactly one prolongation to `k(x)^∧`, equivalently `B` is local, then
 `k(x)⁺^∧ = B`; if `ι` is bijective, then `ι(k(y)⁺^∧) = k(x)⁺^∧`.
 
-Lean: README target; suggested names `AdicSpace.IsFinite.finite_residueFieldCompletion`,
-`AdicSpace.IsFinite.residuePlus_eq_localization`.
+Lean: README target; (i) and (iii) are lemmas about `AdicSpace.IsFinite`: the finiteness of
+`k(x)^∧` over `k(y)^∧` and the description of `k(x)⁺^∧` as the localisation `B_𝔫`.
 
 *Proof sketch.* (i) `f` is quasi-compact (`IsFinite.quasiCompact`) and locally of finite type,
 its affinoid charts being finite morphisms of Huber pairs, which are of topologically finite type
@@ -8197,6 +8175,45 @@ Tau Ceti `TauCeti.PreAdicSpace.Hom.residueFieldMap`,
   maximal ideals, corresponding to the two places `T = 0` and `T = 1` of `K̃(T)` over the place
   `S = 0` of `K̃(S)`, and `k(x₀)⁺^∧`, `k(x₁)⁺^∧` are the two localizations: a single point need
   not determine `k(x)⁺^∧` as the whole integral closure.
+
+### R0.23 pseudoaffinoid algebras over a complete discrete valuation ring
+
+**Pseudoaffinoid algebras are Jacobson–Tate.** (*pseudoaffinoid-jacobson*)
+Let `O` be a complete discrete valuation ring with uniformizer `π` and residue field `k`. A
+pseudoaffinoid `O`-algebra is a complete Tate `O`-algebra `A` with a noetherian ring of definition
+`A₀` formally of finite type over `O`, that is, a quotient of some `O⟦T₁, …, T_m⟧⟨X₁, …, X_n⟩`;
+its morphisms are the continuous `O`-algebra maps. Prove:
+
+(i) every topologically finite type `A`-algebra `B` is pseudoaffinoid, and the corresponding
+topologically finite type morphism `(A, A°) → (B, B⁺)` has `B⁺ = B°`; so every rational subset of
+`Spa(A, A°)` is `Spa(B, B°)` with `B` pseudoaffinoid; and every morphism of pseudoaffinoid
+`O`-algebras is topologically of finite type;
+(ii) `A` is Jacobson–Tate: it is strongly noetherian (*noetherian-type-huber-ring*), `A/𝔪` is a
+complete nonarchimedean field for every maximal ideal `𝔪`, and for every topologically finite type
+`A`-algebra `B` the map `Spec B → Spec A` sends maximal ideals to maximal ideals;
+(iii) `A` is a Jacobson ring, and for every ring of integral elements `A⁺` the rank-one points of
+`Spa(A, A⁺)` whose support is a maximal ideal are dense in `Spa(A, A⁺)` and are carried by the
+support map bijectively onto `Max A`;
+(iv) `A` has an excellent noetherian ring of definition.
+
+([LOU17] Definition 4.1, Lemma 4.2 and Propositions 3.3, 4.6.) The statement is taken from that
+source and is not derived in this section. Suggested names: *Pseudoaffinoid*,
+*Pseudoaffinoid.isJacobsonRing*, *Pseudoaffinoid.dense_maximalSupportPoints*,
+*Pseudoaffinoid.exists_excellent_ringOfDefinition*.
+
+*Needs:* R0.1 *noetherian-type-huber-ring*, *huber-standing-class*; R0.9 *affinoid-jacobson*;
+Tau Ceti `TauCeti.Excellence.IsExcellentRing`.
+
+**Checks.**
+
+- For `A = ℚ_p⟨T⟩`, with `A₀ = ℤ_p⟨T⟩`, `A` is a `ℚ_p`-affinoid algebra and (ii)–(iii) recover
+  *affinoid-jacobson*; the rational subset `{|T| ≤ |p|}` is `Spa(ℚ_p⟨T/p⟩, ℤ_p⟨T/p⟩)`, as (i) says.
+- For `A = O⟦t⟧⟨u⟩/(tu − π)` with `t` inverted, written `O⟦t⟧⟨π/t⟩[1/t]`, `A/πA = k((t))`, since
+  `tu = 0` and `t` is a unit modulo `π`. So `πA` is a maximal ideal with residue field the complete
+  field `k((t))`, and its rank-one point lies on the special fibre `|π| = 0`. When `O` has mixed
+  characteristic, `A` contains no field: `t ↦ π`, `u ↦ 1` maps `A` to `Frac O`, of characteristic
+  zero, while `A/πA` has the positive characteristic of `k`. For `O = k⟦π⟧`, `A` contains `k`.
+- The zero algebra is pseudoaffinoid, with `Max A` and `Spa(A, A°)` both empty.
 
 
 ### Examples
@@ -8296,9 +8313,9 @@ generates the unit ideal, including the singleton unit cover. Each item is one C
 - The closed unit disc over K is topologically of finite type with the required plus ring, locally of finite presentation and smooth, but its structure map is neither étale nor unramified.
 - In characteristic 2, at a maximal point the disc map T ↦ T² has a bijective Kähler comparison and a free continuous differential stalk of rank one, so vanishing would incorrectly identify a purely inseparable map as unramified.
 
-The chart, centre, empty-section, disjoint-open section, finite-pair, open-quotient and
-disc structure-map Checks are `example`s on the declared carriers in
-[Suggested.lean](Suggested.lean).
+The Checks that a chart map is injective on points, that the chart square commutes, that the image
+of the point specializes to each centre and that the zero section cuts out the inverse image of `U`
+are `example`s on the declared carriers in [Suggested.lean](Suggested.lean).
 
 The worked examples of this layer are the checks above. On the ring level: the discrete ring
 `ℤ[T₁, T₂, …]`, `ℤ_p⟦T⟧` and `ℂ_p` against the two clauses of noetherian type and the three clauses
@@ -11154,6 +11171,7 @@ DiamondsAndVStacksPartII D7.1 uses R0.22 (*finite-morphism-completed-residue-fie
 uses R0.21 (*integral-stalk-mod-pseudouniformizer*). EtaleHomotopyTypes §1.2 uses R0.19.11
 (*pro-group-monomorphism-level-injective*), and its §§0.1, 3.0a, 3.1 and 6.2 use R0.19.12
 (*pro-universe-enlargement*).
+DiamondsAndVStacksPartII D10.7 uses R0.23 (*pseudoaffinoid-jacobson*).
 
 ## Scope and ownership
 
@@ -11178,8 +11196,9 @@ The roadmap owns, layer by layer:
   étale affinoid morphisms over a field; Huber's predicate "analytic adic space", stated in R0
   as `AdicSpace.IsAnalytic` and consumed by AdicEtaleGeometry layer A0. Where a target specialises to Tate
   rings the library's theorem is cited in its text and the target is the non-Tate case; the
-  algebraic noetherian completion statement is R0.1b's
-  `isNoetherianRing_of_isAdicComplete` and `IsAdicRing.adicCompletion`; the Huber-ring
+  algebraic noetherian completion statement is R0.1b's, which Tau Ceti's
+  `Ideal.isNoetherianRing_of_isAdicComplete`, `TauCeti.IsAdicRing.adicCompletion` and
+  `Ideal.isNoetherianRing_adicCompletion` prove; the Huber-ring
   completion statement is R0's `Huber.IsNoetherianType.completion` and R0 applies it, and
   R0 uses Mathlib's spectral and constructible topologies for its pro-constructible statements.
 - R1: Huber's fibre product of a scheme with an adic space, the analytification functor over `K`
@@ -11411,9 +11430,9 @@ Layer 2B supplies quotients of elliptic curves by finite subgroup schemes, used 
 
 ### From the analytic suppliers
 
-[RigidAnalyticGeometry](https://github.com/TauCetiProject/TauCetiRoadmap/blob/88df2d0b5104d7c8a159cf0def4677a8c97c8a70/TauCetiRoadmap/RigidAnalyticGeometry/README.md),
-[PadicFunctionalAnalysis](https://github.com/TauCetiProject/TauCetiRoadmap/blob/f255de3d9ad6c27bc603f65e604108ee024c4400/TauCetiRoadmap/PadicFunctionalAnalysis/README.md) and
-[RestrictedPowerSeries](https://github.com/TauCetiProject/TauCetiRoadmap/blob/fae4b92f3233ec656fb01ae590c2bac0abd5eb42/TauCetiRoadmap/RestrictedPowerSeries/README.md)
+[RigidAnalyticGeometry](../RigidAnalyticGeometry/README.md),
+[PadicFunctionalAnalysis](../PadicFunctionalAnalysis/README.md) and
+[RestrictedPowerSeries](../RestrictedPowerSeries/README.md)
 are external supplier specifications for the section-level contracts below.
 RigidAnalyticGeometry Convention 3 uses the proposition `IsAffinoidAlgebra K A` on a bare
 `K`-algebra; §1.1 constructs its presentation-independent topology. R0.9 transports this
@@ -11522,3 +11541,4 @@ targets using them keep their notation; these are carrier bridges to the named s
 - [L1] Werner Lütkebohmert, *Formal-algebraic and rigid-analytic geometry*, Math. Ann. 286 (1990) 341–371 (cited through Conrad-MR and Huber96 as [L1]).
 - [Kedlaya-CM] Kiran S. Kedlaya, *Notes on condensed mathematics*, online notes, §11 *Huber rings and solid rings*. https://kskedlaya.org/condensed/sec_huber_rings.html
 - [Jantzen] J. C. Jantzen, *Representations of Algebraic Groups*, 2nd edition, Mathematical Surveys and Monographs 107, American Mathematical Society, 2003; Part I, Chapter 7.
+- [LOU17] João N. P. Lourenço, *The Riemannian Hebbarkeitssätze for pseudorigid spaces*, arXiv:1711.06903v1 (18 November 2017). https://arxiv.org/abs/1711.06903v1

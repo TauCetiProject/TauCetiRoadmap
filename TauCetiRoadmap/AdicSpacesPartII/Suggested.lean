@@ -31,8 +31,11 @@ seminorm and the analytification functor are README targets. R1.4 specifies gene
 module pullback and its stalk, tensor and ideal comparisons; the affinoid section comparison
 for analytified associated modules and its associated-sheaf Checks belong to
 AdicSpacesPartIII R3.1a. The generic spectral-limit,
-Pro-category and qcqs-topos APIs are also README targets; adic-ring completions, locally spectral
-spaces and maps, constructible separation and tilde-limits have prototypes below.
+Pro-category and qcqs-topos APIs are also README targets; locally spectral spaces and maps,
+constructible separation and tilde-limits have prototypes below. Adic rings of finite ideal type
+and the noetherianity of adic completions (R0.1a–R0.1b) are Tau Ceti's `TauCeti.IsAdicRing`,
+`TauCeti.IsAdicRing.adicCompletion`, `Ideal.isNoetherianRing_of_isAdicComplete` and
+`Ideal.isNoetherianRing_adicCompletion`, and are not restated here.
 -/
 
 /-!
@@ -108,15 +111,6 @@ open TensorProduct UniformSpace Topology Filter
 def IsLocallySpectralSpace (X : Type u) [TopologicalSpace X] : Prop :=
   ∀ x : X, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ SpectralSpace U
 
--- Check: discrete `ℕ` is locally spectral and not quasicompact, so not spectral.
-example : IsLocallySpectralSpace ℕ ∧ ¬ CompactSpace ℕ := sorry
-
--- Negative control: `ℝ` is not locally spectral (no nonempty open is quasicompact).
-example : ¬ IsLocallySpectralSpace ℝ := sorry
-
--- Check `definition_IsLocallySpectralSpace_2`: the empty cover witnesses local spectrality.
-example : IsLocallySpectralSpace Empty := sorry
-
 /-- A space is spectral iff it is locally spectral, quasicompact and quasiseparated (KL15
 §8.1, text after Definition 8.1.1, p. 157). -/
 theorem spectralSpace_iff_isLocallySpectralSpace (X : Type u) [TopologicalSpace X] :
@@ -132,103 +126,11 @@ def IsLocallySpectralMap {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y
   Continuous f ∧ ∀ (U : Set X) (V : Set Y) (hUV : Set.MapsTo f U V), IsOpen U → IsOpen V →
     SpectralSpace U → SpectralSpace V → IsSpectralMap (Set.MapsTo.restrict f U V hUV)
 
--- Check `definition_IsLocallySpectralMap_1`: finite spectral opens of discrete ℕ map spectrally.
-example : IsLocallySpectralMap (fun _ : ℕ ↦ (PUnit.unit : PUnit)) ∧
-    ¬ IsSpectralMap (fun _ : ℕ ↦ (PUnit.unit : PUnit)) := sorry
-
--- Check `definition_IsLocallySpectralMap_2`: the point identity is locally spectral.
-example : IsLocallySpectralMap (id : PUnit → PUnit) := sorry
-
--- Negative Check `definition_IsLocallySpectralMap_3`: the true fibre {0} is not open in ℝ.
-example : ¬ IsLocallySpectralMap (fun x : ℝ ↦ x = 0) := sorry
-
--- Check `s0_1_locally_spectral_empty_map`: empty inverse images are compact open.
-example (Y : Type) [TopologicalSpace Y] (f : Empty → Y) :
-    IsLocallySpectralMap f ∧ IsSpectralMap f := sorry
-
 /-- Between spectral spaces the local condition is Mathlib's global `IsSpectralMap` (ECD
 Definition 2.1, p. 10). -/
 theorem isLocallySpectralMap_iff_isSpectralMap {X Y : Type u} [TopologicalSpace X]
     [TopologicalSpace Y] [SpectralSpace X] [SpectralSpace Y] {f : X → Y} :
     IsLocallySpectralMap f ↔ IsSpectralMap f := sorry
-
--- Negative control: the agreement needs a spectral source. The inclusion of discrete `ℕ` into its
--- one-point compactification is locally spectral (the spectral opens of `ℕ` are finite) but not
--- `IsSpectralMap`, since the preimage of the whole space is `ℕ`.
-example : IsLocallySpectralMap ((↑) : ℕ → OnePoint ℕ) ∧ ¬ IsSpectralMap ((↑) : ℕ → OnePoint ℕ) :=
-  sorry
-
--- Check: the projection `ℕ × ℕ → ℕ` of discrete spaces is locally spectral and not
--- `IsSpectralMap`, since the preimage of `{0}` is infinite.
-example : IsLocallySpectralMap (Prod.fst : ℕ × ℕ → ℕ) ∧ ¬ IsSpectralMap (Prod.fst : ℕ × ℕ → ℕ) :=
-  sorry
-
--- Negative control: `x ↦ (x ≠ ∞)` from the one-point compactification of `ℕ` to the Sierpiński
--- space is continuous between spectral spaces but not locally spectral, as the preimage of the
--- quasicompact open `{True}` is `ℕ`. It is the composite of `n ↦ 1/(n+1)`, `∞ ↦ 0` with positivity
--- `ℝ → Prop`, both locally spectral because `ℝ` has no nonempty spectral open.
-example : Continuous (fun x : OnePoint ℕ ↦ x ≠ OnePoint.infty) ∧
-    ¬ IsLocallySpectralMap (fun x : OnePoint ℕ ↦ x ≠ OnePoint.infty) := sorry
-
-/-! ### R0.1a–R0.1b Adic rings and noetherian completions
-(*adic-ring*, *adic-completion-noetherian*) -/
-
-/-- A topological ring `A` is an *adic ring of finite ideal type* if its topology is the
-`I`-adic topology of a finitely generated ideal `I` and `A` is `I`-adically complete and
-separated (EGA I, Ch. 0, 7.1.9, p. 62). The topology is part of the data. -/
-class IsAdicRing (A : Type*) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] : Prop where
-  /-- A finitely generated ideal of definition for which `A` is complete. -/
-  exists_isAdic : ∃ I : Ideal A, I.FG ∧ IsAdic I ∧ IsAdicComplete I A
-
-namespace IsAdicRing
-
-variable (A : Type*) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
-
-/-- A chosen finitely generated ideal of definition. -/
-def ideal [IsAdicRing A] : Ideal A :=
-  Classical.choose (IsAdicRing.exists_isAdic (A := A))
-
-theorem ideal_spec [IsAdicRing A] :
-    (ideal A).FG ∧ IsAdic (ideal A) ∧ IsAdicComplete (ideal A) A :=
-  Classical.choose_spec (IsAdicRing.exists_isAdic (A := A))
-
-/-- An adic ring is a Huber ring, with pair of definition `(A, I)`. -/
-instance (priority := 100) isHuberRing [IsAdicRing A] : Huber.IsHuberRing A :=
-  Huber.isHuberRing_of_isAdic (ideal A) (ideal_spec A).2.1 (ideal_spec A).1
-
-/-- The adic completion of a noetherian ring along any ideal `I`, with its `I·R̂`-adic topology,
-is an adic noetherian ring (EGA I, Ch. 0, 7.3.1, p. 66). -/
-theorem adicCompletion {R : Type*} [CommRing R] [IsNoetherianRing R] (I : Ideal R) :
-    letI : WithIdeal (AdicCompletion I R) := ⟨I.map (algebraMap R (AdicCompletion I R))⟩
-    IsAdicRing (AdicCompletion I R) ∧ IsNoetherianRing (AdicCompletion I R) := sorry
-
-end IsAdicRing
-
-/-- A ring complete for a finitely generated ideal `I` with `R ⧸ I` noetherian is noetherian
-(EGA I, Ch. 0, 7.2.6, p. 64; Stacks, Tag 05GH). -/
-theorem isNoetherianRing_of_isAdicComplete {R : Type*} [CommRing R] (I : Ideal R) (hI : I.FG)
-    [IsAdicComplete I R] [IsNoetherianRing (R ⧸ I)] : IsNoetherianRing R := sorry
-
-/-- `ℤ_p` is an adic noetherian ring with ideal of definition `(p)`. -/
-example (p : ℕ) [Fact p.Prime] :
-    IsAdicRing ℤ_[p] ∧ IsNoetherianRing ℤ_[p] ∧ IsAdic (Ideal.span {(p : ℤ_[p])}) := sorry
-
-/-- Every discrete ring is adic, with ideal of definition `0`. -/
-example (R : Type*) [CommRing R] [TopologicalSpace R] [IsTopologicalRing R]
-    [DiscreteTopology R] : IsAdicRing R := sorry
-
-/-- `ℚ_p` is not adic: its only open ideal is `ℚ_p`, whose powers do not shrink. -/
-example (p : ℕ) [Fact p.Prime] : ¬ IsAdicRing ℚ_[p] := sorry
-
-/-- A field is adic exactly for the discrete topology. -/
-example (k : Type*) [Field k] [TopologicalSpace k] [IsTopologicalRing k] :
-    IsAdicRing k ↔ DiscreteTopology k := sorry
-
-/-- Completeness alone gives nothing: `k[X₀, X₁, …]` is complete for `I = 0` and is not
-noetherian (here `R ⧸ I = R`). -/
-example (k : Type*) [Field k] :
-    IsAdicComplete (⊥ : Ideal (MvPolynomial ℕ k)) (MvPolynomial ℕ k) ∧
-      ¬ IsNoetherianRing (MvPolynomial ℕ k) := sorry
 
 namespace Huber
 
@@ -304,25 +206,6 @@ theorem IsHuberStandard.isNoetherianType [IsHuberStandard A] : IsNoetherianType 
 example [DiscreteTopology A] : IsHuberStandard A := ⟨Or.inr (Or.inr inferInstance)⟩
 
 end HuberStandard
-
-/-- `ℚ_p` is in Huber's standing class: it is a strongly noetherian Tate ring (BGR 5.2.6). -/
-example (p : ℕ) [Fact p.Prime] : IsHuberStandard ℚ_[p] := sorry
-
-/-- The discrete ring `ℤ[X₀, X₁, …]` is of noetherian type (its prime subring is an open
-noetherian ring of definition) but is neither a noetherian ring nor strongly noetherian. -/
-example :
-    letI : TopologicalSpace (MvPolynomial ℕ ℤ) := ⊥
-    haveI : DiscreteTopology (MvPolynomial ℕ ℤ) := ⟨rfl⟩
-    ∃ _ : IsHuberRing (MvPolynomial ℕ ℤ),
-      IsNoetherianType (MvPolynomial ℕ ℤ) ∧ ¬ IsNoetherianRing (MvPolynomial ℕ ℤ) ∧
-        ¬ IsStronglyNoetherian (MvPolynomial ℕ ℤ) := sorry
-
-/-- `ℂ_p` is of noetherian type (strongly noetherian, BGR 5.2.6) although no ring of definition
-of `ℂ_p` is noetherian. -/
-example (p : ℕ) [Fact p.Prime] :
-    haveI : IsHuberRing ℂ_[p] := sorry
-    IsNoetherianType ℂ_[p] ∧ ¬ ∃ P : PairOfDefinition ℂ_[p],
-      IsNoetherianRing P.ringOfDefinition := sorry
 
 section NoetherianTypeComplete
 
@@ -424,13 +307,6 @@ theorem IsTopologicallyFiniteType.isAdicHom {A B : Type*} [CommRing A] [Topologi
     [IsTopologicalRing B] [IsHuberRing B] [CompleteSpace B] [T2Space B] {φ : A →+* B}
     (h : IsTopologicallyFiniteType φ) : IsAdicHom φ := sorry
 
-/-- `ℤ_p → ℚ_p` is adic. -/
-example (p : ℕ) [Fact p.Prime] : IsAdicHom (algebraMap ℤ_[p] ℚ_[p]) := sorry
-
-/-- `ℤ` is discrete and `ℤ_p` is not, so `ℤ → ℤ_p` is continuous and not adic. -/
-example (p : ℕ) [Fact p.Prime] :
-    Continuous (algebraMap ℤ ℤ_[p]) ∧ ¬ IsAdicHom (algebraMap ℤ ℤ_[p]) := sorry
-
 section AnalyticPoints
 
 open TauCeti.ValuationSpectrum
@@ -477,35 +353,6 @@ structure Pair.Hom.IsFinite {S : Pair A} {T : Pair B} (φ : Pair.Hom S T) : Prop
   /-- The ring map `A⁺ → B⁺` is integral. -/
   isIntegral_plus : (φ.toRingHom.restrict S.plus T.plus φ.map_mem_plus).IsIntegral
 
-/-- `(A, A⁺) → (A, A'⁺)` with the identity ring map and `A⁺ ⊊ A'⁺` is not finite: `A'⁺` is not
-integral over the integrally closed `A⁺`. -/
-example {S S' : Pair A} (hSS' : S.plus < S'.plus) (φ : Pair.Hom S S')
-    (hφ : φ.toRingHom = RingHom.id A) : ¬ Pair.Hom.IsFinite φ := sorry
-
-/-- The identity of a complete Hausdorff Huber pair is finite. -/
-example {R : Type*} [CommRing R] [UniformSpace R] [IsUniformAddGroup R]
-    [IsTopologicalRing R] [IsHuberRing R] [CompleteSpace R] [T2Space R] (S : Pair R) :
-    Pair.Hom.IsFinite (Pair.Hom.id S) := sorry
-
-/-- A morphism from a complete Hausdorff Huber pair to the zero pair is finite. -/
-example {R : Type*} [CommRing R] [UniformSpace R] [IsUniformAddGroup R]
-    [IsTopologicalRing R] [IsHuberRing R] [CompleteSpace R] [T2Space R]
-    [Subsingleton B] (S : Pair R) (Z : Pair B) (φ : Pair.Hom S Z) : Pair.Hom.IsFinite φ := sorry
-
-/-- The finite map to a zero pair has full kernel and loses injectivity on a nonzero source. -/
-example {R : Type*} [CommRing R] [UniformSpace R] [IsUniformAddGroup R]
-    [IsTopologicalRing R] [IsHuberRing R] [CompleteSpace R] [T2Space R] [Nontrivial R]
-    [Subsingleton B] (S : Pair R) (Z : Pair B) (φ : Pair.Hom S Z) :
-    Pair.Hom.IsFinite φ ∧ RingHom.ker φ.toRingHom = ⊤ ∧
-      ¬ Function.Injective φ.toRingHom := sorry
-
-/-- The diagonal of the complete p-adic field pair is finite and omits `(1,0)`. -/
-example (p : ℕ) [Fact p.Prime] [IsHuberRing (ℚ_[p] × ℚ_[p])]
-    (φ : Pair.Hom (Pair.powerBounded ℚ_[p]) (Pair.powerBounded (ℚ_[p] × ℚ_[p])))
-    (hφ : ∀ a, φ.toRingHom a = (a,a)) :
-    Pair.Hom.IsFinite φ ∧ φ.toRingHom.Finite ∧
-      (1,0) ∉ Set.range φ.toRingHom := sorry
-
 end FiniteHom
 
 /-! ### R0.9 The polynomial inclusion into Tate algebras
@@ -513,7 +360,7 @@ end FiniteHom
 RigidAnalyticGeometry §1.1 supplies classical `K`-affinoid algebras through README R0.9’s
 carrier bridge. RestrictedPowerSeries §6.2 supplies the comparison for complete normed
 coefficients. The polynomial map below uses arbitrary nonarchimedean coefficient rings;
-the disc Checks of R0.16–R0.17 use this general inclusion. -/
+the README's disc Checks of R0.16–R0.17 use this general inclusion. -/
 
 /-- The canonical polynomial homomorphism into the separated completion of the restricted
 power-series ring; it is injective when `A` is Hausdorff. -/
@@ -527,33 +374,6 @@ def TateAlgebra.ofMvPolynomial (A : Type*) [CommRing A] [TopologicalSpace A]
 theorem TateAlgebra.ofMvPolynomial_injective (A : Type*) [CommRing A] [TopologicalSpace A]
     [NonarchimedeanRing A] [T2Space A] (n : ℕ) :
     Function.Injective (TateAlgebra.ofMvPolynomial A n) := sorry
-
-/-- With no variables, the polynomial map is the completion image of its constant coefficient. -/
-example (K : Type*) [CommRing K] [TopologicalSpace K] [NonarchimedeanRing K]
-    (q : MvPolynomial (Fin 0) K) :
-    letI := IsTopologicalAddGroup.rightUniformSpace K
-    letI : IsUniformAddGroup K := isUniformAddGroup_of_addCommGroup
-    restrictedMvPowerSeriesCompletionFinZeroEquiv (TateAlgebra.ofMvPolynomial K 0 q) =
-      UniformSpace.Completion.coeRingHom (MvPolynomial.constantCoeff q) := sorry
-
-/-- Distinct polynomial coordinates stay distinct in the completed bidisc. -/
-example (K : Type*) [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
-    [NonarchimedeanRing K] :
-    TateAlgebra.ofMvPolynomial K 2 (MvPolynomial.X 0) ≠
-      TateAlgebra.ofMvPolynomial K 2 (MvPolynomial.X 1) := sorry
-
-/-- The completed polynomial map preserves the nonzero difference of the two coordinate powers. -/
-example (p : ℕ) [Fact p.Prime] :
-    TateAlgebra.ofMvPolynomial ℚ_[p] 2 (MvPolynomial.X 0 ^ 2 - MvPolynomial.X 1 ^ 3) ≠ 0 ∧
-    TateAlgebra.ofMvPolynomial ℚ_[p] 2 (MvPolynomial.X 0 ^ 2 - MvPolynomial.X 1 ^ 3) =
-      TateAlgebra.ofMvPolynomial ℚ_[p] 2 (MvPolynomial.X 0) ^ 2 -
-        TateAlgebra.ofMvPolynomial ℚ_[p] 2 (MvPolynomial.X 1) ^ 3 := sorry
-
-/-- Indiscrete coefficients can collapse under the separated polynomial completion. -/
-example :
-    letI : TopologicalSpace ℤ := ⊤
-    haveI : NonarchimedeanRing ℤ := sorry
-    TateAlgebra.ofMvPolynomial ℤ 0 0 = TateAlgebra.ofMvPolynomial ℤ 0 1 := sorry
 
 end Huber
 
@@ -632,28 +452,6 @@ def Etale_affinoid (φ : Pair.Hom S T) : Prop :=
     IsClosed (I : Set C) → I ^ 2 = ⊥ → ∀ (a : Pair.Hom S U) (b : Pair.Hom T (U.quotient I)),
       (Pair.quotientHom U I).comp a = b.comp φ →
         ∃! g : Pair.Hom T U, g.comp φ = a ∧ (Pair.quotientHom U I).comp g = b
-
-/-- The identity has all three lifting properties. -/
-example : Unramified_affinoid (Pair.Hom.id S) ∧ Smooth_affinoid (Pair.Hom.id S) ∧
-    Etale_affinoid (Pair.Hom.id S) := sorry
-
-/-- The quotient by a nonzero closed square-zero ideal is unramified but neither smooth nor
-étale: the identity of `A` does not factor through `A ⧸ I`. -/
-example (I : Ideal A) (hI : IsClosed (I : Set A)) (hI2 : I ^ 2 = ⊥) (hne : I ≠ ⊥) :
-    letI : UniformSpace (A ⧸ I) := IsTopologicalAddGroup.rightUniformSpace (A ⧸ I)
-    haveI : IsUniformAddGroup (A ⧸ I) := isUniformAddGroup_of_addCommGroup
-    haveI : CompleteSpace (A ⧸ I) := sorry
-    haveI : T2Space (A ⧸ I) := sorry
-    Unramified_affinoid.{u₁, u₁, u₁} (A := A) (B := A ⧸ I) (Pair.quotientHom S I) ∧
-      ¬ Smooth_affinoid.{u₁, u₁, u₁} (A := A) (B := A ⧸ I) (Pair.quotientHom S I) ∧
-      ¬ Etale_affinoid.{u₁, u₁, u₁} (A := A) (B := A ⧸ I) (Pair.quotientHom S I) := sorry
-
-/-- The closed unit disc over `ℚ_p` is smooth and not unramified over the point. -/
-example (p : ℕ) [Fact p.Prime]
-    (f : Pair.Hom (Pair.powerBounded ℚ_[p])
-      (Pair.powerBounded (restrictedMvPowerSeriesCompletion 1 ℚ_[p])))
-    (hf : f.toRingHom = algebraMap ℚ_[p] (restrictedMvPowerSeriesCompletion 1 ℚ_[p])) :
-    Smooth_affinoid f ∧ ¬ Unramified_affinoid f ∧ ¬ Etale_affinoid f := sorry
 
 end InfinitesimalLifting
 
@@ -734,37 +532,6 @@ def Affinoid.IsInducedBy {A B : Affinoid.{w}} (g : B.spa ⟶ A.spa)
   ∀ a : A.ring, (TauCeti.PreAdicSpace.toRingPresheafedSpaceHom g.hom.toHom).c.app (op ⊤)
     (A.coeff a) = B.coeff (φ.toRingHom a)
 
-/-- A complete sheafy affinoid has precisely its coefficient ring as global sections. -/
-example (A : Affinoid.{w}) : Function.Bijective A.coeff := sorry
-
-/-- The zero coefficient ring gives an empty spectrum and singleton global sections. -/
-example (A : Affinoid.{w}) [Subsingleton A.ring] :
-    IsEmpty A.spa.obj ∧ Subsingleton (A.spa.obj.toRingPresheafedSpace.presheaf.obj (op ⊤)) := sorry
-
-/-- The identity pair map induces the identity morphism of the affinoid. -/
-example (A : Affinoid.{w}) : Affinoid.IsInducedBy (𝟙 A.spa) (Pair.Hom.id A.pair) := sorry
-
-/-- Composition of affinoid morphisms composes their coefficient homomorphisms. -/
-example (A B C : Affinoid.{w}) (φ : Pair.Hom A.pair B.pair) (ψ : Pair.Hom B.pair C.pair)
-    (f : B.spa ⟶ A.spa) (g : C.spa ⟶ B.spa)
-    (hf : Affinoid.IsInducedBy f φ) (hg : Affinoid.IsInducedBy g ψ) :
-    Affinoid.IsInducedBy (g ≫ f) (ψ.comp φ) := sorry
-
-/-- Equal affinoid morphisms have equal induced coefficient homomorphisms. -/
-example (A B : Affinoid.{w}) (φ ψ : Pair.Hom A.pair B.pair) (f : B.spa ⟶ A.spa)
-    (hφ : Affinoid.IsInducedBy f φ) (hψ : Affinoid.IsInducedBy f ψ) :
-    φ.toRingHom = ψ.toRingHom := sorry
-
-/-- Sections over the empty open form the zero ring. -/
-example (X : TauCeti.AdicSpace.{w}) :
-    Subsingleton (X.obj.toRingPresheafedSpace.presheaf.obj (op ⊥)) := sorry
-
-/-- Restriction identifies sections on two disjoint opens with the product of their sections. -/
-example (X : TauCeti.AdicSpace.{w}) (U V : Opens X.obj) (hUV : Disjoint U V) :
-    Function.Bijective (fun s : X.obj.toRingPresheafedSpace.presheaf.obj (op (U ⊔ V)) ↦
-      (X.obj.toRingPresheafedSpace.presheaf.map (homOfLE le_sup_left).op s,
-        X.obj.toRingPresheafedSpace.presheaf.map (homOfLE le_sup_right).op s)) := sorry
-
 /-- An affinoid chart: an open immersion of an affinoid adic space. -/
 structure Chart (X : TauCeti.AdicSpace.{w}) where
   /-- The affinoid presentation. -/
@@ -787,28 +554,10 @@ structure HomChart {X Y : TauCeti.AdicSpace.{w}} (f : X ⟶ Y) where
   isInducedBy : Affinoid.IsInducedBy map ringHom
   commutes : source.ι ≫ f = map ≫ target.ι
 
-/-- An affinoid has an identity chart with its original presentation. -/
-example (A : Affinoid.{w}) :
-    ∃ c : Chart A.spa, c.affinoid = A ∧ HEq c.ι (𝟙 A.spa) := sorry
-
-/-- Every adic space has an empty affinoid chart. -/
-example (X : TauCeti.AdicSpace.{w}) :
-    ∃ c : Chart X, IsEmpty c.affinoid.spa.obj := sorry
-
 /-- A chart inclusion is injective on valuation points. -/
 example (X : TauCeti.AdicSpace.{w}) (c : Chart X) : Function.Injective c.ι.hom.base := by
   let := c.isOpenImmersion
   exact c.ι.hom.isOpenEmbedding.injective
-
-/-- The identity of an affinoid has a morphism chart with equal embeddings and full image. -/
-example (A : Affinoid.{w}) : ∃ c : HomChart (𝟙 A.spa),
-    HEq c.source.ι c.target.ι ∧ Set.range c.source.ι.hom.base = Set.univ := sorry
-
-/-- An induced affinoid map has a morphism chart whose two charts cover the whole spectra. -/
-example (A B : Affinoid.{w}) (φ : Pair.Hom A.pair B.pair) (f : B.spa ⟶ A.spa)
-    (hf : Affinoid.IsInducedBy f φ) : ∃ c : HomChart f,
-      Set.range c.source.ι.hom.base = Set.univ ∧
-      Set.range c.target.ι.hom.base = Set.univ := sorry
 
 /-- A morphism chart commutes on every valuation point. -/
 example {X Y : TauCeti.AdicSpace.{w}} (f : X ⟶ Y) (c : HomChart f)
@@ -877,13 +626,6 @@ def IsTopologicallyFiniteTypePair {A B : Affinoid.{w}} (φ : Pair.Hom A.pair B.p
               θ (UniformSpace.Completion.coeRingHom
                 (weightedPolynomialHom M hM (MvPolynomial.C m * MvPolynomial.X i)))})))
         B.ring).toSubring
-
-/-- The identity pair map has a zero-variable finite-type presentation, including its plus ring. -/
-example (A : Affinoid.{w}) : IsTopologicallyFiniteTypePair (Pair.Hom.id A.pair) := sorry
-
-/-- Finiteness of a pair map supplies its topological finite-type presentation. -/
-example (A B : Affinoid.{w}) (φ : Pair.Hom A.pair B.pair)
-    (hφ : Huber.Pair.Hom.IsFinite φ) : IsTopologicallyFiniteTypePair φ := sorry
 
 /-- `f` is *locally of finite type* (Huber 1994, §3, p. 535). -/
 def LocallyOfFiniteType {X Y : TauCeti.AdicSpace.{w}} (f : X ⟶ Y) : Prop :=
@@ -1014,11 +756,6 @@ theorem LocallyOfWeaklyFiniteType.baseChange {X Y Z W : TauCeti.AdicSpace.{w}} (
     (hf : LocallyOfWeaklyFiniteType f) (hg : IsAdic g) (hZ : HasStablySheafyCharts Z) :
     LocallyOfWeaklyFiniteType q := sorry
 
-/-- Base change along the identity: the fibre product over the identity is the source. -/
-example {X S Z : TauCeti.AdicSpace.{w}} (f : X ⟶ S)
-    (p : Z ⟶ X) (q : Z ⟶ S) (hs : IsPullback p q f (𝟙 S)) (x : X.obj) :
-    ∃! z : Z.obj, p.hom.base z = x ∧ q.hom.base z = f.hom.base x := sorry
-
 /-! ### R0.8 Closed immersions and the diagonal
 (*closed-adic-subspaces-and-embeddings*, *diagonal-locally-closed*) -/
 
@@ -1035,21 +772,6 @@ def IsClosedImmersion {X Y : TauCeti.AdicSpace.{w}} (f : X ⟶ Y) : Prop :=
 def IsLocallyClosedImmersion {T X : TauCeti.AdicSpace.{w}} (f : T ⟶ X) : Prop :=
   ∃ (U : TauCeti.AdicSpace.{w}) (i : T ⟶ U) (j : U ⟶ X),
     IsClosedImmersion i ∧ TauCeti.PreAdicSpace.IsOpenImmersion j.hom ∧ i ≫ j = f
-
-/-- A locally closed immersion is injective on points. -/
-example {T X : TauCeti.AdicSpace.{w}} (f : T ⟶ X) (a b : T.obj)
-    (hne : a ≠ b) (heq : f.hom.base a = f.hom.base b) : ¬ IsLocallyClosedImmersion f := sorry
-
-/-- The discrete square-zero extension `A = 𝔽_p ⊕ ⊕_ℕ 𝔽_p` is in Huber's standing class, but the
-kernel of its projection to `𝔽_p` is not a finitely generated ideal. On the one-point space
-`Spa(A, A)` this kernel is the only stalk of the admissible kernel sheaf of the closed immersion of
-`Spa(𝔽_p, 𝔽_p)`, which is therefore not coherent. -/
-example (p : ℕ) [Fact p.Prime] :
-    letI : TopologicalSpace (TrivSqZeroExt (ZMod p) (ℕ →₀ ZMod p)) := ⊥
-    haveI : DiscreteTopology (TrivSqZeroExt (ZMod p) (ℕ →₀ ZMod p)) := ⟨rfl⟩
-    ∃ _ : IsHuberRing (TrivSqZeroExt (ZMod p) (ℕ →₀ ZMod p)),
-      Huber.IsHuberStandard (TrivSqZeroExt (ZMod p) (ℕ →₀ ZMod p)) ∧
-        ¬ (RingHom.ker (TrivSqZeroExt.fstHom (ZMod p) (ZMod p) (ℕ →₀ ZMod p))).FG := sorry
 
 /-- The diagonal of a morphism locally of weakly finite type is a locally closed immersion
 (Zavyalov-Q, Lemma B.7.3). -/
@@ -1125,14 +847,6 @@ theorem IsProper.baseChange {X Y Z W : TauCeti.AdicSpace.{w}} (f : X ⟶ Y) (g :
 theorem IsClosedImmersion.isProper {X Y : TauCeti.AdicSpace.{w}} (f : X ⟶ Y)
     (hf : IsClosedImmersion f) (hY : HasStablySheafyCharts Y) : IsProper f := sorry
 
-/-- An open quotient with its integral quotient plus ring gives a closed and proper affinoid map. -/
-example (A B : Affinoid.{w}) (hA : IsStablySheafyRing.{w, w} A.ring)
-    (φ : Pair.Hom A.pair B.pair) (hφ : IsOpenQuotientMap φ.toRingHom)
-    (hplus : B.pair.plus = (integralClosure (A.pair.plus.map φ.toRingHom) B.ring).toSubring)
-    (g : B.spa ⟶ A.spa) (hg : Affinoid.IsInducedBy g φ) :
-    IsClosedImmersion g ∧ IsProper g ∧ QuasiCompact g ∧ UniversallyClosed g ∧
-      UniversallySpecializing g := sorry
-
 /-! ### R0.11 Valuation rings and the valuative criteria
 (*adic-valuation-rings-and-centres*, *valuation-ring-space-spectral*,
 *valuative-criterion-separated*, *valuative-criterion-specializing*,
@@ -1166,19 +880,6 @@ example (X : TauCeti.AdicSpace.{w}) (U : Opens X.obj) :
   simp only [ValuationRing.basicOpen, Set.mem_ofPred_eq, Set.mem_preimage, map_zero,
     zero_mem, exists_prop, and_true, SetLike.mem_coe]
 
-/-- A section over the empty open defines the empty subbasic set. -/
-example (X : TauCeti.AdicSpace.{w})
-    (h : X.obj.toRingPresheafedSpace.presheaf.obj (op ⊥)) :
-    ValuationRing.basicOpen X ⊥ h = ∅ := sorry
-
-/-- A section valued greater than one everywhere belongs to no refining valuation ring. -/
-example (X : TauCeti.AdicSpace.{w}) (U : Opens X.obj)
-    (h : X.obj.toRingPresheafedSpace.presheaf.obj (op U))
-    (hh : ∀ (x : X.obj) (hx : x ∈ U),
-      1 < (X.obj.valuation x).valuation (IsLocalRing.residue _
-        (X.obj.toRingPresheafedSpace.presheaf.germ U x hx h))) :
-    ValuationRing.basicOpen X U h = ∅ := sorry
-
 /-- `(x, V)` has *centre* `y ∈ Y` under `f` if `f(x)` specialises to `y` and `V` dominates the
 valuation ring of `v_y` (Huber 1996, Definition 1.3.5). -/
 def ValuationRing.IsCentre {X Y : TauCeti.AdicSpace.{w}} (r : ValuationRing X)
@@ -1190,16 +891,6 @@ def ValuationRing.IsCentre {X Y : TauCeti.AdicSpace.{w}} (r : ValuationRing X)
         (IsLocalRing.residue _).comp ((f.hom.stalkMap r.pt).hom.comp
           (Y.obj.toRingPresheafedSpace.presheaf.stalkSpecializes h).hom) ∧
       r.ring.comap i = (Y.obj.valuation y).valuation.valuationSubring
-
-/-- The support is its own identity centre precisely for the original residue valuation ring. -/
-example (X : TauCeti.AdicSpace.{w}) (r : ValuationRing X) :
-    r.IsCentre (𝟙 X) r.pt ↔
-      r.ring = (X.obj.valuation r.pt).valuation.valuationSubring := sorry
-
-/-- A strict refinement has no identity centre at its original support. -/
-example (X : TauCeti.AdicSpace.{w}) (r : ValuationRing X)
-    (hr : r.ring < (X.obj.valuation r.pt).valuation.valuationSubring) :
-    ¬ r.IsCentre (𝟙 X) r.pt := sorry
 
 /-- A centre is a specialization of the image of the support. -/
 example {X Y : TauCeti.AdicSpace.{w}} (f : X ⟶ Y) (r : ValuationRing X)
@@ -1279,7 +970,7 @@ theorem LocallyQuasiFinite.iff_finite_fibres {X Y : TauCeti.AdicSpace.{w}} (f : 
 /-! ### R0.16–R0.17 Flat, unramified, smooth and étale morphisms
 (*flat-morphism*, *open-embedding-etale*, *immersion-unramified*, *etale-smooth-composition*,
 *smooth-etale-base-change*, *etale-flat-unramified*, *smooth-morphism-open*,
-*etale-local-structure*, *finite-etale-algebra-comparison*, *etale-standing-class-control*) -/
+*etale-local-structure*, *finite-etale-algebra-comparison*) -/
 
 /-- `f` is *flat* if every stalk map is flat (Zavyalov-Q, Definition B.4.1). -/
 def Flat {X Y : TauCeti.AdicSpace.{w}} (f : X ⟶ Y) : Prop :=
@@ -1405,203 +1096,6 @@ theorem Etale.iff_ringHom_etale_of_finite (A B : Affinoid.{w}) [IsNoetherianRing
     (hφ : Huber.Pair.Hom.IsFinite φ) (g : B.spa ⟶ A.spa) (hg : Affinoid.IsInducedBy g φ) :
     Etale g ↔ φ.toRingHom.Etale := sorry
 
-/-- For discrete noetherian affinoids, finite presentation and finite plus-ring generation
-identify adic smoothness with algebraic smoothness (Huber 1996, Example 1.6.6(i)). -/
-example (A B : Affinoid.{w}) [DiscreteTopology A.ring] [DiscreteTopology B.ring]
-    [IsNoetherianRing A.ring] [IsNoetherianRing B.ring] [Algebra A.ring B.ring]
-    [Algebra.FinitePresentation A.ring B.ring]
-    (φ : Pair.Hom A.pair B.pair) (hφ : φ.toRingHom = algebraMap A.ring B.ring)
-    (hplus : ∃ s : Finset B.ring, B.pair.plus = (integralClosure
-      (Subring.closure (φ.toRingHom '' (A.pair.plus : Set A.ring) ∪ (s : Set B.ring)))
-      B.ring).toSubring)
-    (g : B.spa ⟶ A.spa) (hg : Affinoid.IsInducedBy g φ) :
-    Smooth g ↔ Algebra.Smooth A.ring B.ring := sorry
-
-/-- Algebraic smoothness over discrete noetherian rings cannot supply adic smoothness when
-the target plus ring has no finite generating set up to integral closure (Huber 1.6.6(i)). -/
-example (A B : Affinoid.{w}) [DiscreteTopology A.ring] [DiscreteTopology B.ring]
-    [IsNoetherianRing A.ring] [IsNoetherianRing B.ring] [Algebra A.ring B.ring]
-    [Algebra.Smooth A.ring B.ring]
-    (φ : Pair.Hom A.pair B.pair) (hφ : φ.toRingHom = algebraMap A.ring B.ring)
-    (hplus : ∀ s : Finset B.ring, B.pair.plus ≠ (integralClosure
-      (Subring.closure (φ.toRingHom '' (A.pair.plus : Set A.ring) ∪ (s : Set B.ring)))
-      B.ring).toSubring)
-    (g : B.spa ⟶ A.spa) (hg : Affinoid.IsInducedBy g φ) : ¬ Smooth g := sorry
-
-/-- The ring-level part of the control showing that the étale package needs Huber's standing
-class: on the ring `E` of eventually constant sequences `ℕ → ℤ/p`, the eventual-value map
-`ε : E → ℤ/p` has kernel the finitely supported sequences, which is not a finitely generated
-ideal. Hence `ℤ_p ×_{𝔽_p} E` is not of finite type over its noetherian ring of definition
-`ℤ_p`. -/
-example (p : ℕ) [Fact p.Prime] :
-    ∃ (E : Subring (ℕ → ZMod p)) (ε : E →+* ZMod p),
-      (E : Set (ℕ → ZMod p)) = {a | ∃ N, ∀ n ≥ N, a n = a N} ∧
-        (∀ a : E, ∃ N, ∀ n ≥ N, (a : ℕ → ZMod p) n = ε a) ∧ ¬ (RingHom.ker ε).FG := sorry
-/-! The identity, open-immersion and empty-space Checks use the geometric carriers above. -/
-
-/-- The identity on a space with stable charts has the stated finiteness and closure properties. -/
-example (X : TauCeti.AdicSpace.{w}) (hX : HasStablySheafyCharts X) :
-    IsAdic (𝟙 X) ∧ LocallyOfWeaklyFiniteType (𝟙 X) ∧
-      LocallyOfPlusWeaklyFiniteType (𝟙 X) ∧ LocallyOfFiniteType (𝟙 X) ∧
-      Unramified (𝟙 X) ∧ LocallyQuasiFinite (𝟙 X) ∧ QuasiCompact (𝟙 X) ∧
-      IsClosedImmersion (𝟙 X) ∧ IsSeparated (𝟙 X) ∧ UniversallyClosed (𝟙 X) ∧
-      UniversallySpecializing (𝟙 X) ∧ IsProper (𝟙 X) := sorry
-
-/-- Local Huber-standardness supplies finite presentation, smoothness and étaleness of identities. -/
-example (X : TauCeti.AdicSpace.{w}) (hX : IsLocallyHuberStandard X) :
-    LocallyOfFinitePresentation (𝟙 X) ∧ Smooth (𝟙 X) ∧ Etale (𝟙 X) := sorry
-
-/-- Without local Huber-standardness the identity fails both smoothness and étaleness. -/
-example (X : TauCeti.AdicSpace.{w}) (hX : ¬ IsLocallyHuberStandard X) :
-    ¬ Smooth (𝟙 X) ∧ ¬ Etale (𝟙 X) := sorry
-
-/-- An open immersion on a space with stable charts has the stated local finiteness properties. -/
-example {X Y : TauCeti.AdicSpace.{w}} (f : X ⟶ Y)
-    [TauCeti.PreAdicSpace.IsOpenImmersion f.hom] (hX : HasStablySheafyCharts X) :
-    IsAdic f ∧ LocallyOfWeaklyFiniteType f ∧ LocallyOfPlusWeaklyFiniteType f ∧
-      LocallyOfFiniteType f ∧ Unramified f ∧ LocallyQuasiFinite f ∧ IsSeparated f := sorry
-
-/-- An open immersion into a locally Huber-standard space is finitely presented, smooth and étale. -/
-example {X Y : TauCeti.AdicSpace.{w}} (f : X ⟶ Y)
-    [TauCeti.PreAdicSpace.IsOpenImmersion f.hom] (hY : IsLocallyHuberStandard Y) :
-    LocallyOfFinitePresentation f ∧ Smooth f ∧ Etale f := sorry
-
-/-- An empty space satisfies all three chart conditions. -/
-example (X : TauCeti.AdicSpace.{w}) [IsEmpty X.obj] :
-    IsLocallyNoetherian X ∧ IsAnalytic X ∧ HasStablySheafyCharts X := sorry
-
-/-- A complete strongly noetherian Tate affinoid satisfies the three chart conditions. -/
-example (A : Affinoid.{w}) [IsTateRing A.ring] [IsStronglyNoetherian A.ring] :
-    IsLocallyNoetherian A.spa ∧ IsAnalytic A.spa ∧ HasStablySheafyCharts A.spa := sorry
-
-/-- A nonzero discrete noetherian affinoid is locally noetherian and stable, and is not analytic. -/
-example (A : Affinoid.{w}) [DiscreteTopology A.ring] [IsNoetherianRing A.ring]
-    [Nontrivial A.ring] :
-    IsLocallyNoetherian A.spa ∧ HasStablySheafyCharts A.spa ∧ ¬ IsAnalytic A.spa := sorry
-
-/-- A map from a nonzero Tate spectrum into a discrete spectrum is not adic. -/
-example (A B : Affinoid.{w}) [DiscreteTopology A.ring] [IsTateRing B.ring]
-    [Nontrivial B.ring] (φ : Pair.Hom A.pair B.pair) (f : B.spa ⟶ A.spa)
-    (hf : Affinoid.IsInducedBy f φ) : ¬ IsAdic f := sorry
-
-/-- Empty-source maps have the stated closure properties over a target with stable charts. -/
-example {X Y : TauCeti.AdicSpace.{w}} (f : X ⟶ Y) [IsEmpty X.obj]
-    (hY : HasStablySheafyCharts Y) :
-    IsClosedImmersion f ∧ IsProper f ∧ QuasiCompact f ∧ UniversallyClosed f ∧
-      UniversallySpecializing f ∧ IsSeparated f ∧ LocallyQuasiFinite f ∧
-      LocallyOfFinitePresentation f := sorry
-
-/-- Flat identities have flat maps at every stalk. -/
-example (X : TauCeti.AdicSpace.{w}) : Flat (𝟙 X) := sorry
-
-/-- An open immersion is flat because it identifies the stalks. -/
-example {X Y : TauCeti.AdicSpace.{w}} (f : X ⟶ Y)
-    [TauCeti.PreAdicSpace.IsOpenImmersion f.hom] : Flat f := sorry
-
-/-- Evaluation at zero gives a nonflat origin inclusion into the closed unit disc. -/
-example (K : Type w) [NontriviallyNormedField K] [IsUltrametricDist K]
-    [CompleteSpace K] [NonarchimedeanRing K] [IsHuberRing K]
-    (D P : Affinoid.{w})
-    (eD : D.ring ≃+* restrictedMvPowerSeriesCompletion 1 K)
-    (eP : P.ring ≃+* K)
-    (hcD : Continuous eD) (hiD : Continuous eD.symm)
-    (hcP : Continuous eP) (hiP : Continuous eP.symm)
-    (hpD : D.pair.plus.map eD.toRingHom = powerBoundedSubring _)
-    (hpP : P.pair.plus.map eP.toRingHom = powerBoundedSubring K)
-    (φ : Pair.Hom D.pair P.pair) (g : P.spa ⟶ D.spa)
-    (hφ : ∀ q : MvPolynomial (Fin 1) K,
-      eP (φ.toRingHom (eD.symm (Huber.TateAlgebra.ofMvPolynomial K 1 q))) =
-        MvPolynomial.eval (fun _ : Fin 1 ↦ (0 : K)) q)
-    (hg : Affinoid.IsInducedBy g φ) : ¬ Flat g := sorry
-
-/-- Finite-presentation cancellation through an identity fixes its original morphism. -/
-example {X Y : TauCeti.AdicSpace.{w}} (f : X ⟶ Y) (hX : IsLocallyHuberStandard X)
-    (hY : IsLocallyHuberStandard Y) (hf : LocallyOfFinitePresentation (f ≫ 𝟙 Y)) :
-    LocallyOfFinitePresentation f := sorry
-
-section DiscMorphisms
-
-/-! Morphisms of the closed unit disc `D = Spa(K⟨T⟩, K°⟨T⟩)` given by `T ↦ q(T)`. -/
-
-variable (K : Type w) [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
-  [NonarchimedeanRing K] [IsHuberRing K]
-  (A B : Affinoid.{w})
-  (eA : A.ring ≃+* restrictedMvPowerSeriesCompletion 1 K)
-  (eB : B.ring ≃+* restrictedMvPowerSeriesCompletion 1 K)
-  (hcA : Continuous eA) (hiA : Continuous eA.symm)
-  (hcB : Continuous eB) (hiB : Continuous eB.symm)
-  (hpA : A.pair.plus.map eA.toRingHom = powerBoundedSubring _)
-  (hpB : B.pair.plus.map eB.toRingHom = powerBoundedSubring _)
-  (φ : Pair.Hom A.pair B.pair) (g : B.spa ⟶ A.spa) (hg : Affinoid.IsInducedBy g φ)
-
-include hcA hiA hcB hiB hpA hpB hg
-
-/-- `T ↦ T²` is finite, flat and locally quasi-finite. -/
-example (hφ : ∀ p : MvPolynomial (Fin 1) K,
-    eB (φ.toRingHom (eA.symm (Huber.TateAlgebra.ofMvPolynomial K 1 p))) =
-      Huber.TateAlgebra.ofMvPolynomial K 1
-        (MvPolynomial.aeval (fun _ : Fin 1 ↦ (MvPolynomial.X 0 : MvPolynomial (Fin 1) K) ^ 2) p)) :
-    IsFinite g ∧ Flat g ∧ LocallyQuasiFinite g := sorry
-
-/-- The inclusion of the smaller disc `|T| ≤ |ϖ|` (`T ↦ ϖT`) is étale but not finite, and the
-ring map is not of finite type. -/
-example (ϖ : K) (hϖ : 0 < ‖ϖ‖ ∧ ‖ϖ‖ < 1)
-    (hφ : ∀ p : MvPolynomial (Fin 1) K,
-      eB (φ.toRingHom (eA.symm (Huber.TateAlgebra.ofMvPolynomial K 1 p))) =
-        Huber.TateAlgebra.ofMvPolynomial K 1
-          (MvPolynomial.aeval (fun _ : Fin 1 ↦ MvPolynomial.C ϖ * MvPolynomial.X 0) p)) :
-    Etale g ∧ ¬ IsFinite g ∧ ¬ φ.toRingHom.FiniteType := sorry
-
-/-- In characteristic `p` the map `T ↦ T^p` is finite, flat and bijective on points, but neither
-unramified nor étale. -/
-example (p : ℕ) [Fact p.Prime] [CharP K p]
-    (hφ : ∀ q : MvPolynomial (Fin 1) K,
-      eB (φ.toRingHom (eA.symm (Huber.TateAlgebra.ofMvPolynomial K 1 q))) =
-        Huber.TateAlgebra.ofMvPolynomial K 1
-          (MvPolynomial.aeval (fun _ : Fin 1 ↦ (MvPolynomial.X 0 : MvPolynomial (Fin 1) K) ^ p)
-            q)) :
-    IsFinite g ∧ Flat g ∧ Function.Bijective g.hom.base ∧ ¬ Unramified g ∧ ¬ Etale g := sorry
-
-end DiscMorphisms
-
-section DiscProperness
-
-variable (K : Type w) [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
-  [NonarchimedeanRing K] [IsHuberRing K] (A D : Affinoid.{w})
-  (eA : A.ring ≃+* K) (eD : D.ring ≃+* restrictedMvPowerSeriesCompletion 1 K)
-  (hcA : Continuous eA) (hiA : Continuous eA.symm)
-  (hcD : Continuous eD) (hiD : Continuous eD.symm)
-  (hpA : A.pair.plus.map eA.toRingHom = powerBoundedSubring K)
-  (hpD : D.pair.plus.map eD.toRingHom = powerBoundedSubring _)
-  (φ : Pair.Hom A.pair D.pair)
-  (hφ : ∀ a, eD (φ.toRingHom a) = algebraMap K _ (eA a))
-  (g : D.spa ⟶ A.spa) (hg : Affinoid.IsInducedBy g φ)
-
-include hcA hiA hcD hiD hpA hpD hφ hg
-
-/-- The disc structure map is smooth and finitely presented, with the full plus ring,
-but is neither unramified nor étale, and its coefficient map is not algebraically smooth. -/
-example : IsTopologicallyFiniteTypePair φ ∧ LocallyOfFinitePresentation g ∧ Smooth g ∧
-    ¬ Unramified g ∧ ¬ Etale g ∧ ¬ φ.toRingHom.Smooth := sorry
-
-/-- The closed unit disc with plus ring `K°⟨T⟩` is quasi-compact and separated over `Spa K` but
-neither partially proper nor universally closed. -/
-example : QuasiCompact g ∧ IsSeparated g ∧ ¬ IsPartiallyProper g ∧ ¬ UniversallyClosed g :=
-  sorry
-
-/-- The open unit disc `{|T| < 1}` is partially proper over `Spa K` but not quasi-compact, hence
-not proper. -/
-example (ϖ : K) (hϖ : 0 < ‖ϖ‖ ∧ ‖ϖ‖ < 1)
-    (U : TauCeti.AdicSpace.{w}) (j : U ⟶ D.spa)
-    [TauCeti.PreAdicSpace.IsOpenImmersion j.hom]
-    (hU : Set.range j.hom.base = {x : D.spa.obj |
-      ∃ n : ℕ, 0 < n ∧
-        x.val.valuation (eD.symm (Huber.TateAlgebra.ofMvPolynomial K 1 (MvPolynomial.X 0))) ^ n ≤
-          x.val.valuation (eD.symm (algebraMap K _ ϖ))}) :
-    IsPartiallyProper (j ≫ g) ∧ ¬ QuasiCompact (j ≫ g) ∧ ¬ IsProper (j ≫ g) := sorry
-
-end DiscProperness
-
 end AdicSpace
 
 /-! ### R0.18 Spectral images (*spectral-map-image-proconstructible*) -/
@@ -1615,15 +1109,6 @@ theorem isProConstructible_image {X Y : Type*} [TopologicalSpace X] [Topological
     [SpectralSpace X] [SpectralSpace Y] {f : X → Y} {T : Set X}
     (hf : IsSpectralMap f) (hT : IsProConstructible T) :
     IsProConstructible (f '' T) := sorry
-
-/-- The identity preserves every pro-constructible subset of a spectral space. -/
-example {X : Type*} [TopologicalSpace X] [SpectralSpace X] (T : Set X)
-    (hT : IsProConstructible T) : IsProConstructible (id '' T) := sorry
-
-/-- A spectral map has empty pro-constructible image on the empty subset. -/
-example {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    [SpectralSpace X] [SpectralSpace Y] (f : X → Y) (hf : IsSpectralMap f) :
-    f '' (∅ : Set X) = ∅ ∧ IsProConstructible (f '' (∅ : Set X)) := sorry
 
 /-! ### R0.19 Spectral, categorical and topos foundations
 (*constructible-topology-profinite*, *pro-constructible-subsets*,
@@ -1640,30 +1125,11 @@ theorem WithConstructibleTopology.t2Space_totallyDisconnectedSpace (X : Type u)
     T2Space (WithConstructibleTopology X) ∧
       TotallyDisconnectedSpace (WithConstructibleTopology X) := sorry
 
--- Check: on the Sierpiński space `Prop` (open point `True`) the constructible topology is
--- discrete.
-example : constructibleTopology Prop = ⊥ := sorry
-
--- Check `s0_2_empty_and_point`: the constructible topologies are discrete in both cases.
-example : constructibleTopology Empty = ⊥ ∧ constructibleTopology PUnit = ⊥ ∧
-    CompactSpace (WithConstructibleTopology PUnit) := sorry
-
--- Check `closed_point_not_generalizing_topology`: the generic point generalizes the closed point.
-example : IsProConstructible ({False} : Set Prop) ∧
-    ¬ StableUnderGeneralization ({False} : Set Prop) := sorry
-
--- Check `generic_point_generalizing_topology`: the open singleton is stable under generalization.
-example : IsOpen ({True} : Set Prop) ∧ IsProConstructible ({True} : Set Prop) ∧
-    StableUnderGeneralization ({True} : Set Prop) := sorry
-
 /-- The closure of a pro-constructible subset of a spectral space is its set of specializations
 (ECD Lemma 2.4, pp. 10–11). -/
 theorem closure_eq_setOf_specializes_of_isProConstructible {X : Type u} [TopologicalSpace X]
     [SpectralSpace X] {S : Set X} (hS : IsProConstructible S) :
     closure S = {y | ∃ x ∈ S, x ⤳ y} := sorry
-
--- Check: in the Sierpiński space `True` specializes to `False` and not conversely.
-example : (True ⤳ False) ∧ ¬ (False ⤳ True) := sorry
 
 /-- Dually, a pro-constructible subset of a spectral space that is stable under generalization is
 the intersection of the quasicompact opens containing it (ECD proof of Lemma 2.7, p. 12). -/
@@ -1677,20 +1143,12 @@ theorem isQuotientMap_of_generalizingMap {X Y : Type u} [TopologicalSpace X] [To
     [SpectralSpace X] [SpectralSpace Y] {f : X → Y} (hf : IsSpectralMap f)
     (hg : GeneralizingMap f) (hs : Function.Surjective f) : IsQuotientMap f := sorry
 
--- Negative control: the identity from the constructible topology of the Sierpiński space is a
--- continuous bijection that is not a quotient map; it is not generalizing.
-example : ¬ IsQuotientMap (WithTopology.equiv Prop (constructibleTopology Prop)) := sorry
-
 /-! R0.19's spectral-limit and generic Pro/topos constructions are README targets.
 `SpectralSpace.FiniteTZeroPresentation.constructible_isLimit` compares the constructible
 cone with the discrete finite-stage cone. The Pro API specifies the double-limit Hom
 formula, its stage representatives and naturality, and the finite-T₀ spectral equivalence.
 The topos API keeps object quasicompactness separate from relative quasicompactness.
 -/
-
--- Check `residueSystem_prime_three`: the precision-two carrier and reduction depend on the prime.
-example : Nat.card (ZMod 9) = 9 ∧
-    ZMod.castHom (show 3 ∣ 9 by decide) (ZMod 3) (3 : ZMod 9) = 0 := sorry
 
 /-! ### R0.20 Adic tilde-limits
 (*tilde-limits-affinoid-criterion*, *tilde-limit-base-change*) -/
@@ -1740,16 +1198,6 @@ theorem IsTildeLimit.baseChange {I : Type} [SmallCategory I] [IsCofiltered I]
     (hs : ∀ i, IsPullback (p.app i) (q.app i) (F.map (hj.from i)) f)
     (ht : IsPullback a b (c.π.app j) f) (ha : ∀ i, d.π.app i ≫ p.app i = a ≫ c.π.app i)
     (hb : ∀ i, d.π.app i ≫ q.app i = b) : IsTildeLimit D d := sorry
-
-/-- The constant diagram is the tilde-limit of itself. -/
-example (I : Type) [SmallCategory I] [IsCofiltered I] (X : TauCeti.AdicSpace) :
-    IsTildeLimit ((Functor.const I).obj X) { pt := X, π := 𝟙 _ } := sorry
-
-/-- A cone whose projection identifies distinct points is not a tilde-limit of the constant
-diagram. -/
-example (I : Type) [SmallCategory I] [IsCofiltered I] (X : TauCeti.AdicSpace)
-    (c : Cone ((Functor.const I).obj X)) (i : I) (hi : ¬ Function.Injective (c.π.app i).hom.base) :
-    ¬ IsTildeLimit ((Functor.const I).obj X) c := sorry
 
 end AdicSpace
 

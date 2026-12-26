@@ -181,7 +181,7 @@ This layer proves that every endomorphism of an elliptic curve over ℚ that is 
 is multiplication by an integer, defines Galois-stable cyclic subgroups, and records the
 j-invariant relations of rational cyclic 3-, 5- and 15-isogenies.
 
-### Rational endomorphisms, including geometric complex multiplication
+### R29.1.1 Rational endomorphisms, including geometric complex multiplication
 
 Prove that for every elliptic curve E over ℚ, every ℚ-defined endomorphism is
 multiplication by a unique integer, so the canonical ring map `ℤ → End_ℚ(E)`,
@@ -209,13 +209,13 @@ III.5 and III.9, endomorphisms and invariant differentials).
 *Needs:* EllipticCurves Layer 1, isogeny degree, dual and invariant-differential API;
 Mathlib rational integrality. Faltings is not needed for this assertion. The headline on
 `AbelianVariety ℚ` also needs the carrier comparisons AbelianSchemesAndArithmeticModuli
-A0.2 and A1.6 (a one-dimensional abelian variety over ℚ is an elliptic curve with its
+§§A0.2 and A1.6 (a one-dimensional abelian variety over ℚ is an elliptic curve with its
 group law, which has a Weierstrass model by ModularCurves Layer 1.3) and
 FaltingsFinitenessAndIsogenyTheorems §R28.6.1(i) (`Hom_ℚ(E, E′)` and
 `Hom_ℚ(E_ab, E′_ab)` correspond compatibly with composition and degree); neither is a
 Faltings theorem.
 
-### Cyclic subgroups and their Galois stability
+### R29.1.2 Cyclic subgroups and their Galois stability
 
 The intended predicate `HasRationalCyclicSubgroup E p` uses the native point action
 listed in the supplier contracts. Its API identifies stability under each Galois
@@ -241,7 +241,9 @@ but rationality of a chosen generator does not.
   This Check asserts the stable order-7 subgroup and the absence of rational
   seven-torsion together.
 
-### Rational 3-, 5- and 15-isogenies
+*Needs:* ArithmeticGaloisRepresentations §6.1; EllipticCurves Layer 1.
+
+### R29.1.3 Rational 3-, 5- and 15-isogenies
 
 **Hauptmodul relations** (`three_isogeny_j` and `five_isogeny_j` in `Suggested.lean`). For every elliptic
 curve E over ℚ with a rational cyclic 3-isogeny, there is `u∈ℚ`, `u≠0`, such that
@@ -298,7 +300,9 @@ Layers 2 and 6. EllipticCurves Layer 4 supplies the valuation criteria.
 - The remaining three j-values have 5-adic valuations `2,1,1`, so the same local
   obstruction excludes each; the four-value theorem itself retains all four.
 
-### Concrete models used in the Checks
+*Needs:* §R29.1.2; ModularCurvesPartII §§3.9, 5.6; EllipticCurves Layers 2, 4 and 6.
+
+### R29.1.4 Concrete models used in the Checks
 
 The worked Checks use the following coefficient tuples, in the order
 `a₁,a₂,a₃,a₄,a₆`. They use Mathlib's `WeierstrassCurve` coefficient
@@ -327,6 +331,8 @@ lookup or classification is a target. The formulas are those of Silverman, AEC I
   `j = c₄³/Δ`. This distinguishes isogenous models at level 11 and checks that the
   twist has the same j-invariant as 11a1 despite a different discriminant.
 
+*Needs:* Mathlib `WeierstrassCurve`, `WeierstrassCurve.Δ`, `WeierstrassCurve.c₄`.
+
 ### Examples
 
 The CM curve `y² = x³ − x` fixes the ground-field scope of the endomorphism theorem, and
@@ -334,9 +340,9 @@ the 162b1 subgroup separates a rational subgroup from a rational generator.
 
 ### Dependencies
 
-*Needs:* EllipticCurves Layers 1, 2 and 4; FaltingsFinitenessAndIsogenyTheorems
-§R28.6.1; AbelianSchemesAndArithmeticModuli A0.2 and A1.6; ModularCurves Layer 1.3;
-ArithmeticGaloisRepresentations §§6.1–6.3.
+*Needs:* EllipticCurves Layers 1, 2, 4 and 6; FaltingsFinitenessAndIsogenyTheorems
+§R28.6.1; AbelianSchemesAndArithmeticModuli §§A0.2 and A1.6; ModularCurves Layer 1.3;
+ModularCurvesPartII §§3.9 and 5.6; ArithmeticGaloisRepresentations §§6.1–6.3.
 
 ## Layer R29.2: Residual attachment
 
@@ -414,7 +420,7 @@ uniqueness, and determines the coefficient field. It then obtains an attached ne
 every elliptic curve over ℚ, as the case `K=ℚ` of the modularity theorem over totally real
 fields, and selects the newform of the curve.
 
-### Vanishing of an algebraic integer
+### R29.3.1 Vanishing of an algebraic integer
 
 Let `K` be a number field and `α∈𝓞_K`. Suppose `P` is an infinite set of
 distinct rational primes and, for each `p∈ P`, there is a prime ideal `𝔭_p⊂𝓞_K` above `p` containing `α`. Then `α=0`.
@@ -450,7 +456,10 @@ classes; and `3∤2`. The two-class example asserts that one fibre is infinite, 
 that the pigeonhole theorem identifies which fibre, or proves infinitude of each class
 separately.
 
-### Attachment and uniqueness across levels
+*Needs:* Mathlib `NumberField.RingOfIntegers`, `Algebra.norm`, `Algebra.norm_eq_zero_iff`,
+`Int.eq_zero_of_abs_lt_dvd`.
+
+### R29.3.2 Attachment and uniqueness across levels
 
 For `E/ℚ`, a positive integer `M`, and a normalized newform `F` of weight two
 and level `M`, define `IsNewformOf E F` by
@@ -485,24 +494,24 @@ whose cross-level theorem (Miyake, Theorem 4.6.19) is the pinned
 `Newform.level_eq_and_coe_eq_of_forall_notMem_prime_eigenvalue_eq` of the supplier
 contracts, applied with both characters trivial.
 
-The defining predicate has three Checks:
+The defining predicate has two Checks:
 
 * The form `f_(11)` is attached both to 11a1
   and to 11a3, `y²+y=x³-x²`, which is ℚ-isogenous to it.
-* No newform of level 11 is
-  attached to `37a1:y²+y=x³-x`. At 3 its trace is `-3`, while
-  `f_(11)` has coefficient `-1`. That single discrepancy alone
-  does not disprove an almost-all-primes condition. The theorem in
-  R29.4 giving the exact conductor, or the Tate comparison and
-  isogeny criterion, supplies the decisive obstruction: the
-  conductors 37 and 11 differ. In particular, the two good-prime
-  sequences cannot agree outside a finite set.
 * A weight-two newform
   with nontrivial character is attached to no `E/ℚ`.
   This test follows from the explicit character clause, regardless
   of any sample coefficient agreement.
 
-### Existence of an attached newform
+That no newform of level 11 is attached to 37a1 rests on the exact conductor and is a Check
+of §R29.4.3.
+
+*Needs:* ModularForms Layer 5; Tau Ceti `HeckeRing.GL2.Newform`; Mathlib
+`WeierstrassCurve.LFunction`.
+
+*In Tau Ceti:* `WeierstrassCurve.IsNewformOf`, `WeierstrassCurve.IsNewformOf.level_eq_and_coe_eq`, `WeierstrassCurve.IsNewformOf.qExpansion_coeff_eq`, `WeierstrassCurve.IsNewformOf.eq`, `WeierstrassCurve.isNewformOf_congr`.
+
+### R29.3.3 Existence of an attached newform
 
 For every elliptic curve E over ℚ, prove that there is a normalized newform `F` of weight
 two, level `N_E` and trivial character with
@@ -539,7 +548,12 @@ for newforms and cuspidal representations of `GL₂(𝔸_ℚ)`; AutomorphicGaloi
 - A weight-two newform with nontrivial character cannot arise: the central character of
   `π_E` is trivial.
 
-### Rationality of the whole coefficient field
+*Needs:* §R29.3.2; EllipticCurveModularityTotallyReal §§4.2, 4.4;
+GL2AutomorphicRepresentationsAndTransfer R16.6.1–R16.6.2; AutomorphicGaloisRepresentations
+§3.10; §R29.4.2 for `N_E`;
+NeronModelsAndSemistableAbelianVarieties §5.3a.
+
+### R29.3.4 Rationality of the whole coefficient field
 
 For any attached newform `F` of any level, the headline statement
 `IsNewformOf.coeff_int` in `Suggested.lean` asserts that each
@@ -570,7 +584,11 @@ and rationality**
 Algebraic integrality of normalized newform coefficients is part of the modular-form
 input, as in Cremona §2.6, pp. 24–25.
 
-### The newform of an elliptic curve
+*Needs:* §R29.3.2; ModularForms Layer 5; ModularForms §8.2; Tau Ceti
+`HeckeRing.GL2.Newform.exists_χ_eq_and_qExpansion_eq_map` (the conjugate newform) and
+`HeckeRing.GL2.Newform.isIntegral_qExpansion_coeff` (integrality of every coefficient).
+
+### R29.3.5 The newform of an elliptic curve
 
 For every elliptic E over ℚ, define F_E to be an attached normalized newform of
 weight two and level N_E, with positivity supplied by the conductor contract.
@@ -618,6 +636,8 @@ level and of the bundled newform condition used in attachment uniqueness. The di
 multiplicity behind the example is Cremona, §2.7, p. 26, and is used again in the
 geometric converse.
 
+*Needs:* §§R29.3.2, R29.3.3, R29.3.4; ModularForms Layer 4; Tau Ceti `HeckeRing.GL2.Newform`.
+
 ### Examples
 
 The level-11 isogeny and quadratic-twist Checks above test uniqueness, rationality and
@@ -626,11 +646,13 @@ residual characteristics.
 
 ### Dependencies
 
-*Needs:* EllipticCurveModularityTotallyReal §§4.2 and 4.4,
-GL2AutomorphicRepresentationsAndTransfer R16.6.1–R16.6.2 and
-AutomorphicGaloisRepresentations §3.10, for existence; ModularForms Layers 4, 5 and §8.2;
-Mathlib `Algebra.norm` and `Algebra.norm_eq_zero_iff`.
-Attachment uniqueness and rationality use only the attached-form hypothesis.
+*Needs:* §R29.4.2, EllipticCurveModularityTotallyReal §§4.2 and 4.4,
+GL2AutomorphicRepresentationsAndTransfer R16.6.1–R16.6.2,
+AutomorphicGaloisRepresentations §3.10, and
+NeronModelsAndSemistableAbelianVarieties §5.3a, for existence;
+ModularForms Layers 4, 5 and §8.2; Mathlib `Algebra.norm` and `Algebra.norm_eq_zero_iff`.
+
+§R29.4.2 uses nothing of this layer. Attachment uniqueness and rationality use only the attached-form hypothesis.
 
 ## Layer R29.4: Tate modules, exact conductor and every Euler factor
 
@@ -640,7 +662,7 @@ are integers by R29.3, so its Galois representations can be compared with `V_r(E
 `ℚ_r`. The comparison is global first, then local, with the bad-place monodromy
 retained.
 
-### The rational Tate-module comparison
+### R29.4.1 The rational Tate-module comparison
 
 For every prime `r`, prove an isomorphism of
 `ℚ_r[G_(ℚ)]`-modules
@@ -670,20 +692,20 @@ those structures from scratch.
 *Sources and prerequisites.* Serre, §4.6, p. 208, uses the comparison after (4.6.4).
 Faltings, §5, Satz 3, p. 360, and Korollar 2, p. 361, give the semisimplicity and
 recognition framework. The direct inputs are attachment and rational coefficients in
-R29.3; ArithmeticGaloisRepresentations **§5.3** for Chebotarev/Brauer–Nesbitt and
-**§§6.1–6.3** for `E`; FaltingsFinitenessAndIsogenyTheorems
-**§R28.6.2** and
-**§§R28.4.5–R28.4.6**;
-AutomorphicGaloisRepresentations **§1.5** and
-**§6.1**; and ModularCurvesPartII
-**§16.3**.
+R29.3; ArithmeticGaloisRepresentations **§5.3** for Chebotarev/Brauer–Nesbitt and **§§6.1–6.3**
+for `E`; FaltingsFinitenessAndIsogenyTheorems **§R28.6.2** and **§§R28.4.5–R28.4.6**;
+AutomorphicGaloisRepresentations **§1.5** and **§6.1**; and ModularCurvesPartII **§16.3**.
 
 As an acceptance condition, the comparison must be available for each auxiliary prime
 `r`, not just for one chosen prime. Its proof may choose its finite exceptional
 Frobenius set separately for each `r`. The next assertions require an auxiliary prime
 different from each local place, which this quantification supplies.
 
-### The conductor and its semistable comparison
+*Needs:* §§R29.3.2 and R29.3.4; ArithmeticGaloisRepresentations §§5.3 and 6.1–6.3;
+FaltingsFinitenessAndIsogenyTheorems §§R28.4.5–R28.4.6 and R28.6.2;
+AutomorphicGaloisRepresentations §§1.5 and 6.1; ModularCurvesPartII §16.3.
+
+### R29.4.2 The conductor and its semistable comparison
 
 **Conductor specialization.** For every elliptic E over ℚ, define N_E to be the
 positive generator of the conductor ideal of NeronModelsAndSemistableAbelianVarieties
@@ -715,7 +737,11 @@ Darmon–Diamond–Taylor, §2.2, Proposition 2.12, p. 57.
 - For `y²=x³−x`, the Artin conductor is 32. The bad-prime product is 2 and cannot
   replace it: this curve is additive at 2 and fails the semistability hypothesis.
 
-### The level is the conductor
+*Needs:* NeronModelsAndSemistableAbelianVarieties §§5.3a and 5.3g;
+ArithmeticGaloisRepresentations §§2.1 and 3.3; EllipticCurves Layers 4 and 4.5a and
+EllipticCurves §8.4 for the semistable comparison.
+
+### R29.4.3 The level is the conductor
 
 Prove that every attached newform has
 
@@ -737,17 +763,25 @@ integers `M` and `N_E`.
 *Source and prerequisites.* Carayol, §0.8, Corollaire, p. 411, asserts the conductor
 identity for the curve attached to a rational newform; its proof invokes Theorem `A`,
 §0.7, pp. 410–411, and the elliptic conductor comparison. Here the direct inputs are the
-Tate isomorphism just obtained, AutomorphicGaloisRepresentations
-**§6.4**, and ArithmeticGaloisRepresentations
-**§§6.1–6.3**. The local representation must be transported between Carayol's cohomological
+Tate isomorphism just obtained, AutomorphicGaloisRepresentations **§6.4**, and
+ArithmeticGaloisRepresentations **§§6.1–6.3**. The local representation must be transported between Carayol's cohomological
 normalization and the homological arithmetic-Frobenius convention fixed above.
 
 The level-11/level-22 oldform example tests the primitive-form hypothesis: an old
 eigenform at 22 with good traces of 11a1 would not satisfy the conclusion if it were
-admitted as a newform. The 37a1 non-example tests the almost-all-primes input in the
-other direction: its conductor forces an attached form's level to be 37.
+admitted as a newform.
 
-### The bad factors and all Dirichlet coefficients
+**Check.** No newform of level 11 is attached to `37a1:y²+y=x³-x`. At 3 its trace is `-3`,
+while `f_(11)` has coefficient `-1`. That single discrepancy alone does not disprove an
+almost-all-primes condition. The theorem of this section, or the Tate comparison and isogeny
+criterion, supplies the decisive obstruction: the conductors 37 and 11 differ, so an attached
+form has level 37. In particular, the two good-prime sequences cannot agree outside a finite
+set.
+
+*Needs:* §§R29.4.1–R29.4.2; AutomorphicGaloisRepresentations §6.4;
+ArithmeticGaloisRepresentations §§6.1–6.3.
+
+### R29.4.4 The bad factors and all Dirichlet coefficients
 
 The headline statement `IsNewformOf.localPolynomial_eq` in `Suggested.lean`
 identifies, for every rational prime ℓ, Mathlib's local
@@ -822,8 +856,7 @@ does not simply rename equality of good traces.
 *Sources and prerequisites.* Carayol, §0.8, Corollaire, p. 411, gives the
 all-local-factor identity. The coefficient recurrences are Cremona, §2.6,
 (2.6.1)–(2.6.2), p. 25. Direct inputs are the Tate comparison and exact conductor in
-this layer, AutomorphicGaloisRepresentations
-**§6.4**, Mathlib
+this layer, AutomorphicGaloisRepresentations **§6.4**, Mathlib
 `WeierstrassCurve.localPolynomial`, EllipticCurves Layer 4 for local reduction, and
 ModularForms Layer 4 for the bad-prime eigenvalues and newform coefficient recurrences.
 
@@ -835,6 +868,11 @@ the removal of the quadratic term and the split sign. They also show why droppin
 bad places from the Euler product would lose information needed for equality of L-series
 and conductors.
 
+*Needs:* §§R29.3.4, R29.4.1 and R29.4.3; AutomorphicGaloisRepresentations §6.4;
+NeronModelsAndSemistableAbelianVarieties §5.3i; EllipticCurves Layer 4; ModularForms Layer 4;
+Mathlib `WeierstrassCurve.localPolynomial`, `Rat.HeightOneSpectrum.adicCompletion.padicEquiv`
+and `Rat.HeightOneSpectrum.adicCompletionIntegers.padicIntEquiv`.
+
 ### Examples
 
 The three bad-reduction polynomials above test the multiplicative split sign and the
@@ -842,7 +880,7 @@ additive case, including small residue characteristics.
 
 ### Dependencies
 
-*Needs:* Layer R29.3 attachment and rationality; ArithmeticGaloisRepresentations
+*Needs:* §§R29.3.2 and R29.3.4 (attachment and rationality); ArithmeticGaloisRepresentations
 §§2.1, 3.1–3.6, 5.3 and 6.1–6.3; AutomorphicGaloisRepresentations §§1.5, 6.1 and 6.4;
 ModularCurvesPartII §§16.3–16.6; FaltingsFinitenessAndIsogenyTheorems
 §§R28.4.5–R28.4.7 and R28.6.2; NeronModelsAndSemistableAbelianVarieties §§5.3a, 5.3g
@@ -894,7 +932,7 @@ the Abel–Jacobi and nonzero composite interfaces specified next.
 
 ### The morphism from X₀ at the conductor
 
-Let F_E be the selected attached newform of R29.3.
+Let F_E be the selected attached newform of §R29.3.5.
 For a chosen quotient isogeny λ:A_(F_E)⁰→E, define the modular parametrisation
 φ_E:X₀(N_E)→E in schemes over ℚ by the composite
 
@@ -1027,7 +1065,7 @@ conjugation. This is the CM acceptance test for `r=5`.
 p. 361, supply semisimplicity and the commutant comparison. The direct inputs are
 FaltingsFinitenessAndIsogenyTheorems **§R28.6.3**,
 **§R28.6.2**, and the
-**R29.1** assertion `End_ℚ(E)=ℤ`, together with
+**§R29.1.1** assertion `End_ℚ(E)=ℤ`, together with
 ArithmeticGaloisRepresentations **§§6.1–6.3** for the representation. The matrix-algebra
 step uses RepresentationTheory/SemisimpleAlgebras Layer 3, finite-dimensional density and the double-centralizer
 theorem for semisimple modules, in the faithful simple-module/scalar-commutant case.
@@ -1273,7 +1311,7 @@ For K=ℚ, the unique ideal of norm n gives the rational coefficient-bound miles
 Dirichlet convolution of n↦√n with itself, with value zero at n=0.
 Mathlib's `LSeriesSummable.convolution` gives this specialization directly.
 
-*Sources and prerequisites.* Silverman, AEC V.1.1, via EllipticCurves Layer 3's
+*Sources and prerequisites.* Silverman, AEC V.1.1, via EllipticCurves §3.4's
 Hasse bound, supplied as `WeierstrassCurve.hasse_bound` in
 `TauCeti.AlgebraicGeometry.EllipticCurve.HasseBound`; the native local polynomials
 in Mathlib `AlgebraicGeometry/EllipticCurve/LFunction.lean`; EllipticCurves Layer 4
@@ -1304,7 +1342,7 @@ summability deduction are the targets of this subsection.
 
 ### Continuation and the functional equation
 
-Let F_E be the selected attached newform of R29.3.
+Let F_E be the selected attached newform of §R29.3.5.
 The all-coefficient comparison gives equality of the formal Dirichlet coefficients of `E` and `F_E`.
 The headline statement `exists_entire_completed_LSeries E` in `Suggested.lean`
 is unconditional; its pinned signature exhibits a positive level N together with an
@@ -1410,7 +1448,7 @@ of the dual Tate module over any number field) and EllipticCurves Layer 5 (the q
 and its point isomorphism). The analytic statements use «Elliptic coefficient summability» and
 «Continuation and the functional equation» of this layer, Mathlib
 `NumberTheory/LSeries/Convolution.lean`, Tau Ceti
-`TauCeti/AlgebraicGeometry/EllipticCurve/LFunction.lean` and the analytic identity theorem.
+`TauCeti/AlgebraicGeometry/EllipticCurve/LFunction/Basic.lean` and the analytic identity theorem.
 
 **Checks.**
 
@@ -1440,7 +1478,7 @@ nonvanishing example tests the normalization of the completed L-function.
 *Needs:* Layers R29.1–R29.5 as specified for each implication, with the existence
 theorem of R29.3 for the unconditional statements; ModularCurvesPartII §§16.3–16.7 and §17.3;
 FaltingsFinitenessAndIsogenyTheorems §§R28.6.2–R28.6.3; ArithmeticGaloisRepresentations
-§6.1; AbelianSchemesAndArithmeticModuli A4.1 and A6.5; RepresentationTheory/SemisimpleAlgebras Layer 3;
+§6.1; AbelianSchemesAndArithmeticModuli §§A4.1 and A6.5; RepresentationTheory/SemisimpleAlgebras Layer 3;
 ModularForms Layers 4, 7 and §8.2; JacobianChallenge Layer F; EllipticCurves Layer 3
 for Hasse's bound; ArithmeticDirichletSeries Layers 1, 2 and 5 for ideal
 norm fibres, convolution and convergence; Mathlib `NumberTheory/LSeries/Convolution.lean` and
@@ -1487,7 +1525,7 @@ over ℚ (subfields of Laurent series generated by the `j(q^d)` with `d ∣ N`),
 has no modular curve as a scheme over ℚ and no modular Jacobian or quotient as an abelian
 variety over ℚ, so the overlap is small.
 
-- **Cyclic subgroups and their Galois stability (R29.1), geometric half only.** Over an
+- **Cyclic subgroups and their Galois stability (§R29.1.2), geometric half only.** Over an
   algebraically closed field of characteristic zero, a point of odd order `2n+1` is the
   kernel of a degree-`2n+1` map onto the Vélu quotient, given on function fields
   (`WeierstrassCurve.exists_veluFunctionFieldHom_pointMapOfPushforward_ker_eq_zmultiples`;
@@ -1499,7 +1537,7 @@ variety over ℚ, so the overlap is small.
   The Vélu coefficient formulas are stated over any commutative ring. Nothing there
   descends a Galois-stable subgroup to an isogeny over ℚ, which is the relation the API of
   `HasRationalCyclicSubgroup` needs.
-- **Rational 3-, 5- and 15-isogenies (R29.1), nearest material only.**
+- **Rational 3-, 5- and 15-isogenies (§R29.1.3), nearest material only.**
   `ModularCurve.x0_modularPolynomialPresentation` presents the q-expansion function field of
   `X₀(N)` as `ℚ(X)[Y]/(Φ_N(X,Y))`. There is no genus-zero parameter on `X₀(3)` or `X₀(5)`
   and no rational point of `X₀(15)`, so `three_isogeny_j`, `five_isogeny_j` and
@@ -1588,7 +1626,7 @@ of GL₂-type over ℚ belongs to EllipticCurveModularityPartIIGL2TypeAbelianVar
 
 ## Exact supplier contracts
 
-The library reference points are Mathlib `1b1ccf4` and Tau Ceti `2fd255d`. The following existing declarations
+The library reference points are the pinned Mathlib and Tau Ceti. The following existing declarations
 are used with their stated generality.
 
 | Declaration | Input supplied here |
@@ -1602,13 +1640,13 @@ are used with their stated generality.
 | `Int.eq_zero_of_abs_lt_dvd` | `m∣ x` and `abs(x) < m` force `x=0` |
 | `HeckeRing.GL2.Newform` | normalized newforms at a fixed positive level and weight |
 | `Newform.eq_of_forall_notMem_eigenvalue_eq` | equality at a fixed level and character from agreement at all good indices outside a finite set |
-| `Newform.level_eq_and_coe_eq_of_forall_notMem_prime_eigenvalue_eq` | Tau Ceti `Newforms/StrongMultiplicityOne.lean`: newforms of levels N, M and equal weight whose characters induce the same character modulo `lcm N M`, with equal eigenvalues at every prime `p ∤ NM` outside a finite set, have N = M and are the same function |
+| `Newform.level_eq_and_coe_eq_of_forall_notMem_prime_eigenvalue_eq` | Tau Ceti `Newforms/StrongMultiplicityOne/Basic.lean`: newforms of levels N, M and equal weight whose characters induce the same character modulo `lcm N M`, with equal eigenvalues at every prime `p ∤ NM` outside a finite set, have N = M and are the same function |
 | `WeierstrassCurve.localPolynomial` | the integer polynomial in the four reduction cases above |
 | `WeierstrassCurve.IsSemistable` | Tau Ceti `MinimalModel/Semistable.lean`: good or multiplicative reduction at every prime of the base ring `O` |
 | `WeierstrassCurve.LFunction`, `WeierstrassCurve.LSeries` | the formal coefficients and their complex Dirichlet series |
 
 For the number-field convergence target, Tau Ceti supplies
-`TauCeti.normCoeff_eq_sum_normFiber` in
+`TauCeti.normCoeff_eq_sum_absNormFiber` in
 `TauCeti/NumberTheory/ArithmeticDirichletSeries/NormCoeff.lean`,
 `TauCeti.normCoeff_convolution` in the corresponding `Convolution/Basic.lean`, and
 `TauCeti.summable_absNorm_rpow_ideal_iff` in the corresponding `Convergence.lean`.
@@ -1678,7 +1716,7 @@ intertwines the Galois actions up to the quadratic character: Tau Ceti
 `WeierstrassCurve.quadraticTwistPointEquiv` and
 `WeierstrassCurve.quadraticTwistPointEquiv_map_eq_quadraticCharacter_smul_map` in
 `TauCeti/AlgebraicGeometry/EllipticCurve/QuadraticTwist/Basic.lean`. For a curve over any number
-field, `TauCeti/AlgebraicGeometry/EllipticCurve/LFunction.lean` supplies multiplicativity of
+field, `TauCeti/AlgebraicGeometry/EllipticCurve/LFunction/Basic.lean` supplies multiplicativity of
 the coefficients (`WeierstrassCurve.isMultiplicative_LFunction`), first coefficient 1
 (`WeierstrassCurve.LFunction_apply_one`), and finite order at each point for every continuation
 of the series to a connected open set
@@ -1740,8 +1778,9 @@ the automorphic representation of a newform with that of the newform.
 
 Names below are in the namespace `TauCetiRoadmap.EllipticCurveModularity`. The accompanying
 `Suggested.lean` states headline theorems on the pinned native carriers; it is not an
-exhaustive checklist. It defines `GQ`, `lCoeff`, `coeff`, `HasRationalCyclicSubgroup` and
-`IsNewformOf` to state those theorems. The remaining APIs are specified in mathematical prose.
+exhaustive checklist. It defines `GQ`, `lCoeff`, `coeff` and `HasRationalCyclicSubgroup` to
+state those theorems, and states attachment with Tau Ceti's `WeierstrassCurve.IsNewformOf`.
+The remaining APIs are specified in mathematical prose.
 
 The Artin conductor of a two-dimensional ℓ-adic or residual Galois representation and
 the shared residual attachment API are absent at the pins, as are

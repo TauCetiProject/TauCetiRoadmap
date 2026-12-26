@@ -1381,6 +1381,8 @@ Citations of this roadmap in its earlier layer numbering map as follows (old →
 - Layer 7g, *Steinberg endomorphisms and extension of Layers 7a–7f* → Layer 9E.
 - Layer 9B's bullets *Split reductive group schemes over a base* and *Pinnings* → §§8.1–8.2,
   the present Layer 8, *split groups and pinnings*.
+- Layer 5's bullets *Unipotent groups*, *Solvable groups* and *Radical descent and quotient
+  comparison* → §§5.1, 5.3 and 5.2.
 - The bullets of Layers 3, 4 and 6 are now §§3.1–3.5, 4.1–4.3 and 6.1–6.3, in order; Layer 3's
   first bullet is §§3.1–3.2 and Layer 6's second is §§6.2–6.3.
 - Layer 6A's items 1–4 → §§6A.1–6A.4; the statement of the Levi decomposition and its exports,
@@ -1871,6 +1873,45 @@ component `TauCeti.FiniteTypeCommHopfAlgCat.identityComponent` over an algebraic
 field (supplier contracts, *Native reductive structure*); ModularCurves §0.5 for descent
 along the field extension; Mathlib's connected components and idempotents.
 
+### 3.6 The kernel of the adjoint representation
+
+Prove that for a connected affine group `G` of finite type over a field `k` of characteristic zero,
+the kernel of Layer 2's adjoint representation `Ad : G → GL(Lie G)`, a closed subgroup by §3.1, is
+the centre `Z(G)` cut out by `TauCeti.CommHopfAlgCat.centerDefiningIdeal`. Route: `Z(G) ⊆ ker(Ad)`
+in every characteristic, since conjugation by a universally central point is the identity of `G`
+and `Ad` is its differential (Layer 2). Conversely `G` and `ker(Ad)` are smooth by Cartier's
+theorem, and the kernel and the centre commute with extension of `k`
+(`TauCeti.CommHopfAlgCat.baseChangeHopfIdeal_centerDefiningIdeal`), so it suffices, over `k̄`, that
+every point `n ∈ ker(Ad)(k̄)` commutes with `G(k̄)`: the commutator morphism `ker(Ad) × G → G` then
+has reduced source and is trivial, and the centre contains every central closed subgroup
+(`TauCeti.CommHopfAlgCat.centerDefiningIdeal_le_iff`). The centralizer `C_G(n)`, the fibre over `n`
+of the morphism `g ↦ gng⁻¹`, is a closed subgroup, and a dual-number point `1 + εX` lies in it
+exactly when `Ad(n)X = X`; so `Lie C_G(n) = Lie G`. Being smooth by Cartier's theorem, `C_G(n)` has
+dimension `dim Lie G = dim G` (Layer 2), so it is all of `G`, which is smooth and connected, hence
+geometrically connected (§3.5) and irreducible
+(`TauCeti.geometricallyConnectedCommHopfAlgProperty.irreducibleSpace`), and `n` is central.
+
+*Needs:* Layer 2's `Ad`, acting on points as the differential of conjugation, and the equality of
+tangent and group dimension for smooth groups; §3.1's scheme kernels and closed subgroups; §3.5 for
+geometric connectedness; the pinned irreducibility of a geometrically connected group
+`TauCeti.geometricallyConnectedCommHopfAlgProperty.irreducibleSpace`; Cartier's theorem
+`TauCeti.smoothCommHopfAlgProperty_of_charZero` and the pinned centre (supplier contracts,
+*Native tangent and smoothness interfaces* and *Native group-scheme
+dictionaries, Jordan decomposition and tori*), with
+`TauCeti.CommHopfAlgCat.baseChangeHopfIdeal_centerDefiningIdeal` and
+`TauCeti.CommHopfAlgCat.centerDefiningIdeal_le_iff`.
+
+**Checks.**
+- For `GLₙ`, `Ad(g)` is conjugation of matrices, trivial exactly when `g` is scalar: the kernel is
+  the centre `𝔾_m`.
+- For the disconnected `O₂` over `ℂ`, `Lie(O₂) = 𝔰𝔬₂` is one-dimensional; the commutative `SO₂`
+  acts on it trivially and a reflection by `−1`, since conjugation by a reflection inverts `SO₂`.
+  So `ker(Ad) = SO₂`, while the centre is `{±1}`: connectedness is needed.
+- In characteristic `p`, let `G = 𝔾_a ⋊ 𝔾_m` with `(a, t)(b, s) = (a + tᵖb, ts)`, smooth and
+  connected. Conjugation by `(a, 1)` sends `(b, s)` to `(b + a(1 − sᵖ), s)`, the identity on
+  dual-number points `s = 1 + εσ`, where `sᵖ = 1`; so every `(a, 1)` lies in `ker(Ad)`, while the
+  only central `k̄`-point is `(0, 1)`: characteristic zero is needed.
+
 ### Examples
 
 **Checks.**
@@ -2321,6 +2362,43 @@ geometry, and LieGroups finite-dimensional analytic quotient/manifold theory. Ni
 adjoint orbit and SchubertGeometry's highest-line/flag comparison consume or compare with this
 earlier phase without becoming its prerequisites.
 
+**3A.8 Vector stabilizers and quasi-affine homogeneous spaces.** Let `G` be a smooth affine
+group of finite type over a field `k` (in characteristic zero every affine group of finite type,
+by Cartier's theorem), `ρ : G → GL(V)` a finite-dimensional representation, `v ∈ V(k)` and
+`H ⊂ G` the scheme-theoretic stabilizer of `v`, cut out by `TauCeti.Comodule.stabilizerHopfIdeal`.
+Prove that the orbit map `μ_v : G → V`, `g ↦ ρ(g)v`, identifies §3.3's fppf homogeneous quotient
+`G/H` with the schematic image `O_v` of `μ_v` in an open subscheme of `V` in which the orbit is
+closed (3A.2). Hence `G/H` is represented by a quasi-affine scheme of finite type over `k`,
+immersed in the affine space `V`. A closed subgroup whose homogeneous quotient is quasi-affine is
+called observable, so every vector stabilizer is observable. Affineness of `G/H` is a strictly
+stronger condition and is not asserted. Over an algebraically closed field and for reduced `G`
+this is the pinned `TauCeti.Comodule.fppfHomogeneousQuotientIsoVectorOrbitPoints`, whose orbit
+scheme lies in the affine chart `V` of `ℙ(V × k)` by
+`TauCeti.Comodule.range_projectiveOrbitMap_subset_basicOpen_snd`. Route over `k`: `G_k̄` is
+reduced because `G` is smooth, and schematic images commute with the flat extension to `k̄`, so
+the pinned case makes `μ_v : G_k̄ → (O_v)_k̄` a torsor under `H_k̄`, hence faithfully flat; flatness
+descends to `k`. Since `O_v → V` is a monomorphism and `H` is the scheme-theoretic stabilizer,
+`(g, h) ↦ (g, gh)` identifies `G × H` with `G ×_(O_v) G`, so `μ_v` is an fppf `H`-torsor and
+`O_v` represents `G/H`.
+
+**Checks.**
+- For `SL₂` acting on `k²`, the stabilizer of `e₁` is the unipotent group of matrices
+  `[[1,b],[0,1]]` and the orbit is `k² ∖ {0}`, which is quasi-affine but not affine: its ring of
+  functions is `k[x,y]`. The conclusion is quasi-affineness, not affineness.
+- The upper triangular Borel `B ⊂ SL₂` stabilizes a line, and `SL₂/B = ℙ¹` is proper of
+  dimension 1, so not quasi-affine: `B` is the stabilizer of no vector in any representation.
+- In characteristic `p`, `𝔾_m` acting on `𝔸¹` by `t·x = tᵖx` has scheme-theoretic stabilizer `μ_p`
+  at `1` and orbit `𝔾_m`; the orbit map `t ↦ tᵖ` identifies `𝔾_m/μ_p` with `𝔾_m`. With the
+  trivial set-theoretic stabilizer in place of `μ_p`, the orbit map would have to be an
+  isomorphism `𝔾_m → 𝔾_m`, which `t ↦ tᵖ` is not.
+- `𝔾_m` acting on `𝔸¹` by scaling has trivial stabilizer at `1` and the affine orbit `𝔾_m`.
+
+*Needs:* 3A.1's orbit map and scheme stabilizer; 3A.2's local closedness over every field; §3.3's
+fppf homogeneous quotient; the pinned `TauCeti.Comodule.fppfHomogeneousQuotientIsoVectorOrbitPoints`
+and `TauCeti.Comodule.range_projectiveOrbitMap_subset_basicOpen_snd`; Cartier's theorem
+`TauCeti.smoothCommHopfAlgProperty_of_charZero`; SchemeAndStackFoundations §§1.13–1.15 for fppf
+torsors and their quotients.
+
 ### Examples
 
 **Checks.**
@@ -2347,6 +2425,7 @@ contracts; SchemeAndStackFoundations §§0.3, 0.7, 0.8, 2.6, 4.12 and AlgebraicV
 SmoothBundlesConnections §§B1.0, B1.1 and B1.4; LieGroups Layer 2; Mathlib's affine scheme charts,
 topological gluing, submersion normal form, base change of schemes along field extensions and
 universal openness of schemes over a field, and the native analytic inverse function theorem.
+3A.8 uses §3.3's fppf homogeneous quotient and SchemeAndStackFoundations §§1.13–1.15 for fppf torsors.
 
 
 ## Layer 4: Jordan decomposition, diagonalizable groups, tori
@@ -2523,6 +2602,9 @@ decomposition, group algebras and group-like elements; Mathlib's `RootPairing` v
 the pairing.
 
 ## Layer 5: solvable and unipotent groups; the unipotent radical
+
+### 5.1 Unipotent groups
+
 - **Unipotent groups** (correct, comodule definition): `G` is unipotent iff every nonzero
   representation has a nonzero fixed vector, equivalently every finite-dimensional
   representation is unipotent (Milne, 6.45, p. 135, and Proposition 14.3, p. 280). Prove the
@@ -2536,8 +2618,7 @@ the pairing.
   finite-dimensional representation, the native
   `TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty` (Corollary 14.12, p. 283). Prove that
   every homomorphism from a unipotent group to a group of multiplicative type is trivial
-  (Corollary 14.18, p. 284). *Needs:* Layer 1's comodules and the embedding theorem; Layer 3's
-  quotients; Layer 0's base change; Layer 4's groups of multiplicative type.
+  (Corollary 14.18, p. 284).
   - ⚠ "No nontrivial characters" is **not** equivalent to unipotent (e.g. `SLₙ` has no
     nontrivial characters but is semisimple). The implication is one-way: a *connected
     unipotent* group has no nontrivial characters; the converse needs solvability. Prove the
@@ -2547,38 +2628,13 @@ the pairing.
   - ⚠ A naïve `IsUnipotent` that tests nilpotence of `ρ(g) − id` only on geometric points
     is wrong for nonsmooth groups: `μ_p(k̄) = {1}`, so every such test passes for `μ_p`,
     which is not unipotent. The correct definition uses comodules (Layer 1).
-- **Solvable groups.** The Lie–Kolchin theorem (Milne, Theorem 16.30, p. 334) is consumed from
-  Tau Ceti and not restated: over an algebraically closed field a smooth connected group with
-  solvable points stabilizes a line in every nonzero representation and puts every
-  finite-dimensional representation in upper-triangular form
-  (`TauCeti.Comodule.hasNonzeroWeightVector_of_isSolvable` and
-  `TauCeti.Comodule.exists_basis_coefficientMatrix_isUpperTriangular_of_isSolvable`, supplier
-  contracts); applied to the faithful representation of the embedding theorem it embeds the group
-  in the upper-triangular `Bₙ`. For smooth `G`, prove that termination of the scheme-theoretic
-  derived series, iterating the pinned derived subgroup
-  `TauCeti.CommHopfAlgCat.derivedDefiningIdeal`, is equivalent to solvability of the group of
-  geometric points, so that the pinned theorem applies to solvable groups in the scheme sense.
-  Over `k̄` the quotient `G/G_u` by the native unipotent radical is a torus
-  (`TauCeti.FiniteTypeCommHopfAlgCat.torus_coinvariants_unipotentRadical`). Prove,
-  over `k̄`, the decomposition `G = G_u ⋊ T` for a maximal torus `T`, with every subgroup of
-  multiplicative type conjugate into `T` by a point of `G_u(k̄)` (Milne, Theorem 16.33(d),
-  p. 336). For a smooth connected solvable `G` over a perfect field `k`, prove that `G/G_u` is a
-  torus and that `G_u` commutes with extension of `k` (Milne, Theorem 16.33(a)–(c),
-  pp. 335–336), by the base-change comparison of the next item, since a torus over `k` is a
-  group that becomes a split torus over `k̄`.
-  *In Tau Ceti:*
-  `TauCeti.geometricallySolvablePointsCommHopfAlgProperty.iff_exists_derivedSeriesDefiningIdeal_eq_augmentation`
-  (the derived-series criterion, for reduced `G` of finite type over an algebraically closed
-  field), `TauCeti.FiniteTypeCommHopfAlgCat.isIso_productMapOfNormal_unipotentRadical_of_torus`
-  (`G = G_u ⋊ T` over `k̄` for reduced connected `G` and a torus `T` whose Lie algebra is at least
-  as large as that of `G/G_u`; not the conjugacy of subgroups of multiplicative type),
-  `TauCeti.FiniteTypeCommHopfAlgCat.torus_coinvariants_unipotentRadical_of_perfectField` and
-  `TauCeti.FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_unipotentRadicalDefiningIdeal_of_perfectField`
-  (the perfect-field case, `G_u` commuting with every extension of `k`), the latter through
-  `TauCeti.FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_unipotentRadicalDefiningIdeal_of_torus`
-  (over any field, `G_u` of a smooth `G` commutes with every extension once `G/G_u` is a torus).
-  *Needs:* the unipotent theory above; the pinned Lie–Kolchin theorem and torus quotient;
-  Layer 4's tori; Layer 3's quotients; for the perfect-field case, the next item.
+
+*Needs:* Layer 1's comodules and the embedding theorem; Layer 3's
+quotients; Layer 0's base change; Layer 4's groups of multiplicative type; the pinned
+Lie–Kolchin theorem (supplier contracts) for the converse of the character criterion.
+
+### 5.2 Radical descent and quotient comparison
+
 - **Radical descent and quotient comparison.** For a smooth connected G over any field k,
   identify the subgroup scheme cut out by the native k-radical ideal with the greatest smooth
   connected normal unipotent k-subgroup of G, as subgroup schemes and not only on k-points:
@@ -2598,16 +2654,55 @@ the pairing.
   with arbitrary extension of k (Milne, Remark 17.94(a), p. 382, and
   Propositions 19.9 and 19.11, pp. 399–400). Over an imperfect field the radical of G over k̄ need not descend;
   Layer 9D treats the native k-radical and the pseudo-reductive distinction.
-  *In Tau Ceti:* `TauCeti.FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_unipotentRadicalDefiningIdeal`
-  and, for the closed subgroup schemes,
-  `TauCeti.FiniteTypeCommHopfAlgCat.mapIso_baseChange_quotientClosedSubgroup_unipotentRadicalDefiningIdeal`
-  (the radical commutes with separable algebraic extensions, so with `k̄/k` when `k` is perfect),
-  `TauCeti.FiniteTypeCommHopfAlgCat.reductive_coinvariants_unipotentRadical` (over a perfect field
-  `G/R_u(G)` is reductive) and
-  `TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalCoinvariantsBaseChangeIso` (the quotient
-  identification, along separable algebraic extensions only).
-  *Needs:* the native radical and its maximality; the pinned quotient theorems; the unipotent
-  theory above; Layer 3's normal quotients; Layer 0's base-change comparisons.
+
+*In Tau Ceti:* `TauCeti.FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_unipotentRadicalDefiningIdeal`
+and, for the closed subgroup schemes,
+`TauCeti.FiniteTypeCommHopfAlgCat.mapIso_baseChange_quotientClosedSubgroup_unipotentRadicalDefiningIdeal`
+(the radical commutes with separable algebraic extensions, so with `k̄/k` when `k` is perfect),
+`TauCeti.FiniteTypeCommHopfAlgCat.reductive_coinvariants_unipotentRadical` (over a perfect field
+`G/R_u(G)` is reductive) and
+`TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalCoinvariantsBaseChangeIso` (the quotient
+identification, along separable algebraic extensions only).
+
+*Needs:* the native radical and its maximality; the pinned quotient theorems; §5.1;
+Layer 3's normal quotients; Layer 0's base-change comparisons.
+
+### 5.3 Solvable groups
+
+- **Solvable groups.** The Lie–Kolchin theorem (Milne, Theorem 16.30, p. 334) is consumed from
+  Tau Ceti and not restated: over an algebraically closed field a smooth connected group with
+  solvable points stabilizes a line in every nonzero representation and puts every
+  finite-dimensional representation in upper-triangular form
+  (`TauCeti.Comodule.hasNonzeroWeightVector_of_isSolvable` and
+  `TauCeti.Comodule.exists_basis_coefficientMatrix_isUpperTriangular_of_isSolvable`, supplier
+  contracts); applied to the faithful representation of the embedding theorem it embeds the group
+  in the upper-triangular `Bₙ`. For smooth `G`, prove that termination of the scheme-theoretic
+  derived series, iterating the pinned derived subgroup
+  `TauCeti.CommHopfAlgCat.derivedDefiningIdeal`, is equivalent to solvability of the group of
+  geometric points, so that the pinned theorem applies to solvable groups in the scheme sense.
+  Over `k̄` the quotient `G/G_u` by the native unipotent radical is a torus
+  (`TauCeti.FiniteTypeCommHopfAlgCat.torus_coinvariants_unipotentRadical`). Prove,
+  over `k̄`, the decomposition `G = G_u ⋊ T` for a maximal torus `T`, with every subgroup of
+  multiplicative type conjugate into `T` by a point of `G_u(k̄)` (Milne, Theorem 16.33(d),
+  p. 336). For a smooth connected solvable `G` over a perfect field `k`, prove that `G/G_u` is a
+  torus and that `G_u` commutes with extension of `k` (Milne, Theorem 16.33(a)–(c),
+  pp. 335–336), by the base-change comparison of §5.2, since a torus over `k` is a
+  group that becomes a split torus over `k̄`.
+
+*In Tau Ceti:*
+`TauCeti.geometricallySolvablePointsCommHopfAlgProperty.iff_exists_derivedSeriesDefiningIdeal_eq_augmentation`
+(the derived-series criterion, for reduced `G` of finite type over an algebraically closed
+field), `TauCeti.FiniteTypeCommHopfAlgCat.isIso_productMapOfNormal_unipotentRadical_of_torus`
+(`G = G_u ⋊ T` over `k̄` for reduced connected `G` and a torus `T` whose Lie algebra is at least
+as large as that of `G/G_u`; not the conjugacy of subgroups of multiplicative type),
+`TauCeti.FiniteTypeCommHopfAlgCat.torus_coinvariants_unipotentRadical_of_perfectField` and
+`TauCeti.FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_unipotentRadicalDefiningIdeal_of_perfectField`
+(the perfect-field case, `G_u` commuting with every extension of `k`), the latter through
+`TauCeti.FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_unipotentRadicalDefiningIdeal_of_torus`
+(over any field, `G_u` of a smooth `G` commutes with every extension once `G/G_u` is a torus).
+
+*Needs:* §5.1; the pinned Lie–Kolchin theorem and torus quotient; Layer 1's embedding
+theorem; Layer 4's tori; Layer 3's quotients; for the perfect-field case, §5.2.
 
 ### Examples
 
@@ -2743,7 +2838,7 @@ under isomorphism and under every field extension (Milne, Propositions 19.5 and 
 pp. 398–400). For a smooth connected `G` over a perfect field, prove `R(G)_k̄ = R(G_k̄)` and
 that `G/R(G)`, with its represented quotient map, is semisimple (Milne, Propositions
 19.1–19.2, pp. 397–398), by base change to `k̄` and the pinned
-`TauCeti.FiniteTypeCommHopfAlgCat.semisimple_coinvariants_solvableRadical`, as Layer 5 does for
+`TauCeti.FiniteTypeCommHopfAlgCat.semisimple_coinvariants_solvableRadical`, as §5.2 does for
 `R_u`. Prove that for a reductive `G` over a perfect field the radical is `(Z(G)_red)°`, and
 over an arbitrary field the descent of the geometric central torus. Prove that descent, rather than assuming
 reduction over an imperfect field commutes with base change (Milne, §19.b, p. 400, and
@@ -2752,7 +2847,7 @@ Corollary 17.62(b)–(c), pp. 372–373). Prove that `G = R(G)·G_der`, the mult
 type (Conrad, Reductive Group Schemes, Theorem 3.3.4, p. 98, over a field).
 
 *Needs:*
-Layer 5's radicals; Layer 4's tori and multiplicative type; Layer 3's quotients; the pinned
+§5.2's radicals; Layer 4's tori and multiplicative type; Layer 3's quotients; the pinned
 reductive-structure theorems.
 
 ### 6.2 Linear reductivity and the characteristic-zero criterion
@@ -2785,7 +2880,7 @@ completely reducible, and averaging over the finite group `G/G°` lifts complete
 from `G°` to `G` in characteristic 0.
 
 *Needs:* Layer 1's comodules; Layer 3's identity component and quotients; Layer 4's tori;
-Layer 5's unipotent groups; the pinned implications above.
+§5.1's unipotent groups; the pinned implications above.
 
 ### 6.3 Nagata's theorem
 
@@ -2808,7 +2903,7 @@ connected group with solvable rational points over an algebraically closed field
 `TauCeti.linearlyReductiveCommHopfAlgProperty_iff_torus_of_isSolvable`, both pinned; the target
 is the general smooth connected case.
 
-*Needs:* Layer 1's comodules; Layer 4's tori; Layer 5's unipotent groups; the pinned
+*Needs:* Layer 1's comodules; Layer 4's tori; §5.1's unipotent groups; the pinned
 linear reductivity of tori and solvable case above.
 
 ### Examples
@@ -2960,7 +3055,7 @@ action, and prove that the kernel coordinate action term cannot be omitted.
 
 ### 6A.4 The Levi decomposition: induction and all complements
 
-Consume Layer 5's geometric unipotent radical U=R_u(G),
+Consume §5.2's geometric unipotent radical U=R_u(G),
 its k-descent and smooth connectedness, and Layer 3's represented quotient
 q:G→Q=G/U; prove Q reductive with this actual quotient map. A Levi complement
 is a closed k-subgroup L⊂G for which q|L:L→Q is a group-scheme isomorphism.
@@ -3167,7 +3262,7 @@ into one fixed maximal torus, which its `GLₙ`, `SLₙ` and symplectic instance
 those groups; the target removes these hypotheses. A route: every maximal torus
 lies in a Borel subgroup (`TauCeti.HopfIdeal.IsMaximalTorus.exists_isBorelOverAlgClosed_le`,
 `Borel/Torus.lean`), any two Borel subgroups are conjugate (the pinned theorem above), and two
-maximal tori of one Borel subgroup are conjugate by a rational point of it (Layer 5's
+maximal tori of one Borel subgroup are conjugate by a rational point of it (§5.3's
 solvable decomposition, Milne, Theorem 16.33(d), pp. 335–336). Equivalently, the pinned
 `TauCeti.HopfIdeal.IsBorelOverAlgClosed.exists_le_conjugate_of_isBorelCandidate`
 (`Borel/Conjugacy/Containment.lean`) conjugates every smooth geometrically connected solvable
@@ -3177,7 +3272,7 @@ The Bruhat decomposition is
 Layer 7b. The route to completeness of `G/B` and to the
 conjugacy of maximal tori is the Borel fixed-point theorem for a Borel subgroup acting on a
 complete homogeneous space, built on the pinned closed orbits of Layer 3A and the pinned
-Lie–Kolchin theorem. *Needs:* Layer 5's solvable decomposition and the pinned Lie–Kolchin theorem
+Lie–Kolchin theorem. *Needs:* §5.3's solvable decomposition and the pinned Lie–Kolchin theorem
 (`TauCeti.Comodule.exists_basis_coefficientMatrix_isUpperTriangular_of_isSolvable`); the pinned
 orbit theorems of §§3A.1–3A.4 and the proper orbits of §3A.5a; Borel conjugacy; Layer 3's quotients; Layer 4's tori; the native Borel and
 maximal-torus predicates, the pinned containment of maximal tori in Borel subgroups, and
@@ -3262,7 +3357,7 @@ Layer 7b owns the additional finite-field intersection, transporter, and rationa
 comparisons; its common-Levi statements take the specified `F`-stable complement as input.
 
 *Needs:* §7.1's Borel theory; the pinned parabolic predicate; Layer 3's quotient sheaves;
-Layer 5's unipotent radicals; Layer 4's cocharacters and tori; Tau Ceti's dynamic point
+§5.2's unipotent radicals; Layer 4's cocharacters and tori; Tau Ceti's dynamic point
 subgroups.
 
 ### 7.4 Bruhat decomposition
@@ -6359,7 +6454,7 @@ geometrically connected, trivial k-unipotent radical), reductive implies pseudo-
 represented quotient `G/R_(u,k)(G)` of a smooth geometrically connected `G`
 (`TauCeti.FiniteTypeCommHopfAlgCat.pseudoReductive_coinvariants_unipotentRadical`), and the
 failure for `𝔾_a`. Prove equality of the two notions over perfect fields, by Galois descent of
-the geometric unipotent radical (Layer 5's radical comparison). For a finite separable
+the geometric unipotent radical (§5.2's radical comparison). For a finite separable
 extension K/k, prove that the k-unipotent radical commutes with extension to K, hence
 pseudo-reductivity is preserved and reflected by that extension; extend both statements, with
 the radical base-change isomorphism, to every separable algebraic extension. Do not claim
@@ -6409,7 +6504,7 @@ defined over `k`.)
 not reductive for K/k finite and purely inseparable with `[K:k] > 1`).
 
 *Needs:* the pinned pseudo-reductive theory
-and Weil restriction of `𝔾_m`; Layer 5's radical comparison; Layer 0's Hopf dictionary.
+and Weil restriction of `𝔾_m`; §5.2's radical comparison; Layer 0's Hopf dictionary.
 
 ### 9D.10 Inner twists over an arbitrary field
 
@@ -7705,6 +7800,11 @@ characteristic zero) plan objects of §§9B.5–9B.7 or special cases of them an
 sections. OrthogonalTamagawaAndLatticeMass §0.1 sets `Spin` of rank zero to be trivial, whereas
 §9B.7's `Spin(q₀)` is `μ₂`.
 
+SurfaceGroupCharacterVarieties consumes Layers 1, 2, 3, 3A, 4, 5, 5P, 6 and 7; its §6.3 and its
+Layer 6 Examples use §3.6, the kernel of the adjoint representation.
+
+AdmissiblePairsAndPadicHodgeStructures uses §3.6, the kernel of the adjoint representation,
+in its §1.1, and 3A.8, the quasi-affine quotient by a vector stabilizer, in its §5.2.
 
 ## References
 

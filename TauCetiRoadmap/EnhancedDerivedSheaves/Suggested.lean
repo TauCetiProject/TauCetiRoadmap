@@ -49,9 +49,11 @@ instance of that class for module categories. The README cites each by name.
 The following headline families are not statable at the pins:
 * Layers E0, 0 and E1: the homotopy-coherent comparison of the dg nerve with the coherent nerve
   of `TauCeti.DGSimplicialCategory`, its stable sign comparison, presentability and the enhanced
-  sheaf comparisons lack the supplied coherent mapping-space framework (the Kan property of
-  right mapping spaces, categorical equivalences, the stability predicate) and the enhanced
-  ringed-site category D∞(O). The functorial K-flat
+  sheaf comparisons lack the map from that coherent nerve to the dg nerve (Higher Algebra,
+  Construction 1.3.1.16), cofibre and shift functors on a stable quasicategory with the
+  triangulated structure on its homotopy category (Higher Algebra, Theorem 1.1.2.14), a
+  presentability predicate for quasicategories and the enhanced ringed-site category D∞(O).
+  The functorial K-flat
   replacement of étale module sheaves and the derived tensor product on their derived category
   lack `MonoidalPreadditive` and the Koszul braiding for the étale tensor product on complexes of
   `ModuleCat`-valued étale sheaves and a monoidal structure on Mathlib's `DerivedCategory`; the
@@ -72,9 +74,13 @@ The following headline families are not statable at the pins:
 * Layers E5:abstract, E5:presentability and E5:descent: Barr–Beck–Lurie, Ind comparisons,
   dualizability and descendable module descent lack the supplied operadic/module categories,
   higher Ind and presentable-category tensor products. The bar and cobar resolutions of an
-  adjunction and their stable layers lack colimits and limits inside a quasicategory (geometric
-  realizations and totalizations) and the stability predicate, which E0.4 takes from
-  BordismFormalGroups F6.5.
+  adjunction and their stable layers lack the bar construction, the simplicial object
+  `(FG)^{•+1} D` of a quasicategory, and cofibre and shift functors on a stable quasicategory, in
+  which the layers `F dⁿ G(D)[n]` are written: the pins have adjunctions of quasicategories only
+  in Mathlib's homotopy 2-category `SSet.QCat.bicategory`, where `FG` is a comonad only up to
+  homotopy. Colimits and limits inside a quasicategory, which give geometric realizations and
+  totalizations, and the stability predicate are Tau Ceti's (`SSet.coslice.IsColimit`,
+  `SSet.slice.IsLimit`, `SSet.IsStable`).
 * Layers E5:animation and E5:cotangent-export: animation, Frobenius, Witt vectors and cotangent
   comparisons lack animated rings, their modules and their coherent cotangent and power functors.
 * Layer E5:spectra-comparison: Eilenberg–Mac Lane module and concrete-spectrum comparisons

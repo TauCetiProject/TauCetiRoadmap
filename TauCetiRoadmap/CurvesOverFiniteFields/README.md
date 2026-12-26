@@ -149,7 +149,7 @@ lists its inputs, so independent results have independent proof routes.
     `L_F = 1 − a T + q T²` with `a := q + 1 − N_1(F)`; this `a` is
     `WeierstrassCurve.frobeniusTrace` of any Weierstrass model, and `N_1(F)` is its `pointCount`
     (4.1). Supersingularity of an elliptic curve is **not** `a = 0` (the two agree only for prime
-    `q ≥ 5`); it is `p ∣ a` ([EllipticCurves](../EllipticCurves/README.md) Layer 3). The `g = 1`
+    `q ≥ 5`); it is `p ∣ a` ([EllipticCurves](../EllipticCurves/README.md) §3.3). The `g = 1`
     case of item 9 is `a = 0 ∨ 2 v_p(a) ≥ r` for `q = p^r`, which is `p ∣ a` when `r ≤ 2` but not
     at the polynomial level in general: `T² − 2T + 8` has `2 ∣ 2` and slopes `1/3, 2/3`. The two
     agree on the trace of every elliptic curve (no elliptic curve over `𝔽_8` has trace `±2`), which
@@ -807,7 +807,7 @@ FunctionFieldArithmetic §5.3 at `g = 1` gives `L_F = 1 − a T + q T²` with `a
 is also `Place.degreeOneEquivDegreeZeroClassGroup` (the degree-one places are in bijection with
 `Cl⁰(F)`), and that bijection is the honest reason, independent of `L_F(1) = h_F`.
 
-*Needs:* §§2.1–2.2; FunctionFieldArithmetic §5.3; Tau Ceti `Place.degreeOneEquivDegreeZeroClassGroup`; EllipticCurves Layer 3.
+*Needs:* §§2.1–2.2; FunctionFieldArithmetic §5.3; Tau Ceti `Place.degreeOneEquivDegreeZeroClassGroup`; EllipticCurves §3.5.
 
 ### Examples
 
@@ -955,7 +955,7 @@ elliptic function field over `k` with exact constants whose places of degree one
 (AlgebraicCurves Layer 10(i)–(iii)), so FunctionFieldArithmetic Layer 5 and every
 statement of Layers 2–3 apply to `W`;
 in particular the ordinary/supersingular dichotomy of [EllipticCurves](../EllipticCurves/README.md)
-Layer 3 (`IsSupersingular E ↔ ringChar F ∣ frobeniusTrace E`, on Tau Ceti's
+§3.3 (`IsSupersingular E ↔ ringChar F ∣ frobeniusTrace E`, on Tau Ceti's
 `WeierstrassCurve.IsSupersingular p W`: no nonzero `p`-torsion over the algebraic closure) agrees
 with 1.6's `IsSupersingular q P_E` for `P_E = T² − aT + q` whenever `q = p` or `q = p²`
 (`isSupersingular_iff_isSupersingular_weilPolynomial`): both predicates are `p ∣ a`, the second
@@ -980,7 +980,7 @@ that is a statement about which traces occur, Waterhouse's list, which the sibli
 ### 4.2 Elliptic curves: the zeta function
 
 With Tau Ceti's `WeierstrassCurve.zetaFunction : ℚ⟦X⟧` (the exponential of
-`∑_{n ≥ 1} deg(1 − π^n) T^n / n`, EllipticCurves Layer 3's zeta function; the supplier contracts
+`∑_{n ≥ 1} deg(1 − π^n) T^n / n`, EllipticCurves §3.5's zeta function; the supplier contracts
 give its point-count form), and `F`, `P`, `W`, `x`, `y` as in 4.1, whose `W.IsElliptic` supplies
 the instance: **`(zeta k F).map (Int.castRingHom ℚ) = W.zetaFunction`** for FunctionFieldArithmetic's
 `zeta k F`. A proof route: both series have constant coefficient `1`, so it suffices to compare
@@ -1230,7 +1230,7 @@ Newton polygon and function-field zeta theory belong to the named suppliers belo
 | `has_jacobian`, `has_principal_polarization`, `size`, `is_cyclic`, `noncyclic_primes`, `curves`, `jacobian_count`, `hyp_count` | `AbelianVarietiesOverFiniteFields` (the counts as definitions: its 10.6); the stored `curves` list is not a target | — |
 | `av.fq.class_number_1` (the eight curves of class number one) | not owned here; the polynomial-level necessary conditions are 3.4 and 1.11 | — |
 | `g2c` good Euler factors (`g2c.good_lfactors`) | `HyperellipticCurves` (the reduction), reading the `L`-polynomial FunctionFieldArithmetic §5.3 attaches to the reduced curve's function field through 2.1 and 3.1 | *Downstream consumers* |
-| `ec` `a_p` | [EllipticCurves](../EllipticCurves/README.md) Layer 3 (Tau Ceti `frobeniusTrace`), identified with `q + 1 − N_1` here | 4.1 |
+| `ec` `a_p` | [EllipticCurves](../EllipticCurves/README.md) §3.2 (Tau Ceti `frobeniusTrace`), identified with `q + 1 − N_1` here | 4.1 |
 
 ### Library boundary
 

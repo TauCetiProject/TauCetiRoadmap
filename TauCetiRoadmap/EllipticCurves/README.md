@@ -44,7 +44,7 @@ over ℚ, have the same quotient. On the isogenous curves 11.a2 and 11.a3 the fa
 ∏ c_p / #E(ℚ)_tors² is 1/5 and 1/25, but times Ω it is 0.25384 on both. The conjecture itself is
 only stated, assuming a suitable analytic continuation of L(E, s).
 
-Tau Ceti already proves the first two theorems; a companion Lean file states the last two.
+Tau Ceti already proves the first three theorems; a companion Lean file states the last.
 
 Besides Mathlib, the roadmap builds on [AlgebraicCurves](../AlgebraicCurves/README.md). That
 roadmap supplies the places of a function field, the local rings of a Weierstrass curve, and the
@@ -609,7 +609,7 @@ Layers 1, 2, 4 and 5.
   criterion to deduce m_v·O_w=m_w and κ(w)/κ(v) finite separable, hence e_w=1.
   Above a rational target place over separably closed K this also gives f_w=1;
   therefore `#fibre = deg`. `E[N]` (Layer 2) and the Hasse kernel count
-  (Layer 3) consume exactly these two conclusions. ⚠ API design: the differential API is pinned to these consumers and
+  (§3.4) consume exactly these two conclusions. ⚠ API design: the differential API is pinned to these consumers and
   nothing more — the separability criterion, `[n]^* ω = n • ω`, the unramified local-ring/residue milestone, and
   Layer 4's formal-group uses — and its design model is the HasseWeil provenance, whose
   capstone genuinely consumes it: `HasseBound/Separability.lean` imports
@@ -680,7 +680,7 @@ Layers 1, 2, 4 and 5.
   for *any* definition of isogeny — is the **quadraticity of the degree**: `deg` extends to a
   positive-definite quadratic form on `Hom(W₁, W₂)` (`deg [n] = n²`, the parallelogram law,
   bilinearity of `(φ, ψ) ↦ deg (φ ∔ ψ) − deg φ − deg ψ`) — the Abel-grade content behind Hasse.
-  Over `𝔽_q`, `deg (1 − π_q) = #E(𝔽_q)` is the identity Layer 3 turns into the Hasse bound.
+  Over `𝔽_q`, `deg (1 − π_q) = #E(𝔽_q)` is the identity §3.4 turns into the Hasse bound.
 
   **Checks.**
 
@@ -833,10 +833,17 @@ representation.
 
 ### Layer 3: elliptic curves over finite fields — the Hasse bound (AEC V.1)
 
+#### 3.1 Finiteness
+
 - **Finiteness.** `E(𝔽_q)` is finite (Tau Ceti's instance `WeierstrassCurve.Affine.finite_point`) —
   a prerequisite Mathlib lacks, and the Hasse bound's **required companion**: the bound
   counts with `Nat.card`, which reads `0` on an infinite type, so finiteness is what makes the
   count the honest one (any proof of the bound necessarily establishes it).
+
+*Needs:* Mathlib `WeierstrassCurve.Affine.Point`, `Finite`.
+
+#### 3.2 The Frobenius trace
+
 - **The Frobenius trace.** `frobeniusTrace E = #F + 1 − #E(F)` for elliptic `E` over a finite
   field `F`, named (Tau Ceti's `WeierstrassCurve.frobeniusTrace`) rather than left inline, because three separate strands quantify
   over it: the Hasse bound below, the trace sequence of the zeta strand, and Layer 1's theorem
@@ -875,6 +882,11 @@ representation.
     nonsingular points only would give `2`, `0`, `1`.
   - Over `𝔽₂`, `y² + y = x³ + x + 1` has `1` point and trace `2`, and `y² + y = x³ + x` has `5`
     points and trace `−2`, both at the edge `⌊2√2⌋ = 2` of the Hasse interval.
+
+*Needs:* §3.1; Mathlib `WeierstrassCurve.Affine.Point`, `WeierstrassCurve.Projective`,
+`WeierstrassCurve.Δ`, `Nat.card`.
+
+#### 3.3 The ordinary/supersingular dichotomy
 
 - **The ordinary/supersingular dichotomy, defined geometrically.** For elliptic `E` over **any**
   field `K` of characteristic `p > 0`, `E` is **supersingular** when `E[p](K̄) = O` for an
@@ -932,6 +944,10 @@ representation.
     `E[2](ℚ̄) ≅ (ℤ/2)²`; a statement reading the predicate as supersingularity without
     `[CharP K p]` or `[ExpChar K p]` is vacuous there.
 
+*Needs:* §§1.1, 1.3, 1.4, 1.7, 1.11, 3.1, 3.2; Layers 0.5 and 2; Mathlib `Field.finSepDegree`.
+
+#### 3.4 The Hasse bound
+
 - **The Hasse bound.** `#E(𝔽_q)` is within `2√q` of `q + 1` (AEC V.1.1). With
   `a_q := q + 1 − #E(𝔽_q)` the trace of Frobenius, the natural formalisation goal is the **integer
   inequality** `a_q² ≤ 4q` (Tau Ceti's `WeierstrassCurve.frobeniusTrace_sq_le_four_mul_card`; the real `|a_q| ≤ 2√q` follows), from
@@ -952,6 +968,11 @@ representation.
   its degree `q` enters through the Galois `q`-power pairing scaling). Tau Ceti proves the bound
   against the degree form directly (`HasseBound.lean`), so the two lemmas are comparison theorems
   that certify the bespoke notions as computations of the real ones, not inputs to the bound.
+
+*Needs:* §§1.3, 1.8, 1.12, 3.1, 3.2; Layers 0 and 0.5.
+
+#### 3.5 The zeta function of `E/𝔽_q`
+
 - **The zeta function of `E/𝔽_q`** — defined the standard way, rational by *theorem*:
   `Z(E/𝔽_q, T) = exp(Σ_{n ≥ 1} #E(𝔽_{qⁿ})·Tⁿ/n) ∈ ℚ⟦T⟧`. Three milestones (AEC V.2 —
   elementary given the layers above; nothing Weil-conjectures-flavoured is needed at genus
@@ -986,6 +1007,10 @@ representation.
     `(1 − aT + qT²)/((1 − T)(1 − qT))` by the same factor `1/(qT²)`, so the rational function is
     unchanged, while the power series has no such substitution.
 
+*Needs:* §§1.3, 1.7, 1.12, 3.1, 3.2, 3.4; Layer 0.5; Mathlib `PowerSeries.exp`, `FiniteField.Extension`.
+
+#### 3.6 Supersingular invariants and the Frobenius over `𝔽_(p²)`
+
 - **Supersingular invariants and the Frobenius over `𝔽_(p²)`.** Let `p` be a prime. (i) If `W` is
   elliptic and supersingular over a field `K` of characteristic `p`, then `(j W)^(p²) = j W`: the
   `j`-invariant lies in the subfield of `K̄` with `p²` elements. The Verschiebung is purely
@@ -1010,8 +1035,8 @@ representation.
   their number).
 
   *Needs:* Layer 1 (the factorisation theorem, relative Frobenius and Verschiebung, automorphisms,
-  the dual and the degree form); the dichotomy, the trace criterion and the Frobenius identities
-  above; Mathlib `legendreSym`.
+  the dual and the degree form); §§3.3 and 3.5 (the dichotomy, the trace criterion and the Frobenius
+  identities); Mathlib `legendreSym`.
 
   **Checks.**
 
@@ -1092,7 +1117,7 @@ number.
     `v(Δ)` Tate's algorithm reads and the local input to the global minimal discriminant ideal.
   - **Good ordinary and good supersingular reduction.** For `R` with **finite** residue field,
     `HasGoodOrdinaryReduction` and `HasGoodSupersingularReduction`: good reduction whose
-    reduction is ordinary, respectively supersingular, in the sense of §Layer 3. Thin over their
+    reduction is ordinary, respectively supersingular, in the sense of §3.3. Thin over their
     parts, and named because they are the hypothesis the `p`-adic and Iwasawa-theoretic
     literature states its results under. API: the dichotomy (good reduction is exactly one of
     the two), compatibility with `frobeniusTrace` of the reduction, and behaviour under
@@ -1200,8 +1225,8 @@ number.
   a group isomorphism `L^× / q^ℤ ≅ E_q(L)`, compatible in `L` and Galois-equivariant, with
   the subgroup `q^ℤ`, the uniformisation map, its kernel and surjectivity all named
   milestones. Tau Ceti has the map `TauCeti.tateUniformization`, its injectivity and its Galois
-  equivariance; that it is a bijective homomorphism over every such `K` (each finite extension
-  `L` is again one) is `tateUniformization_bijective_and_map_mul` in `Suggested.lean`. The
+  equivariance, and proves it a bijective homomorphism over every such `K` (each finite extension
+  `L` is again one): *In Tau Ceti:* `TauCeti.tateUniformization_bijective`, `TauCeti.tateUniformization_mul`. The
   coefficients are explicit `q`-series **defined over `ℤ⟦q⟧` first**:
   `a₄ = −5s₃(q)` and, for `a₆`, the series `−(5s₃ + 7s₅)/12` — where the divisibility of the
   numerator's coefficients by `12` is a **theorem** (so the division happens in `ℤ⟦q⟧`, and
@@ -1326,12 +1351,19 @@ does not claim over an arbitrary Dedekind domain that a trivial obstruction clas
 minimal equation. That direction requires the global coefficient patching of §Layer 4.5b over the
 ring of integers of a number field. The `ℚ`-specific predicate `IsReducedMinimal` is defined here
 because it packages global minimality together with an integral normal form; existence and
-uniqueness of a reduced equation are §Layer 4.5b theorems, after the global construction.
+uniqueness of a reduced equation are §4.5b.4 theorems, after the global construction.
 
 ⚠ **A field is a Dedekind domain, and its height-one spectrum is empty.** Every `∀ v` in this
 layer is then vacuous and every `∃ v` is false, so a definition written with a bare existential
 is wrong at the degenerate base rather than merely uninteresting there. The predicates below are
 written to survive it, and `¬ IsField O` is *not* used to paper over it.
+
+⚠ **Everything in this layer carries `[W.IsElliptic]`.** The generality is not free: for a
+singular cubic `Δ = 0`, so the product below has infinite support, the obstruction exponents are
+not the stated nonnegative integers, and semistability is not a notion the singular curve has.
+The layer is about elliptic curves and says so in its hypotheses.
+
+#### 4.5a.1 The localisation instances
 
 ⚠ **The localisation instances are this layer's first obligation, not bookkeeping.** Every
 definition below says "minimal at `v`" by applying Layer 4's DVR theory to
@@ -1342,10 +1374,10 @@ fraction field only for `K = FractionRing O`. Supplying them for arbitrary `K` �
 `v.asIdeal.primeCompl_le_nonZeroDivisors` — is a milestone in its own right, discharged once here
 rather than repeated at each use site.
 
-⚠ **Everything in this layer carries `[W.IsElliptic]`.** The generality is not free: for a
-singular cubic `Δ = 0`, so the product below has infinite support, the obstruction exponents are
-not the stated nonnegative integers, and semistability is not a notion the singular curve has.
-The layer is about elliptic curves and says so in its hypotheses.
+*Needs:* Mathlib `Localization.AtPrime`, `IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain`,
+`Ideal.primeCompl_le_nonZeroDivisors`, `IsDedekindDomain.HeightOneSpectrum`.
+
+#### 4.5a.2 Global and semi-global minimal models
 
 - **Global and semi-global minimal models.** `IsGlobalMinimal O W`: minimal at every height-one
   prime of `O`. Integrality over `O` is **not** an added hypothesis but a theorem of this layer,
@@ -1370,21 +1402,10 @@ The layer is about elliptic curves and says so in its hypotheses.
     the translate is minimal at every `v ≠ 2` and not integral at `2`; without the clause it would
     pass as semi-global at `v₀ = 2`.
 
-- **The sharp predicate is a different one.** `IsSemiGlobalMinimal` deliberately permits any
-  defect at `v₀`, so the exact-defect notion gets its own name:
-  **`IsSharpSemiGlobalMinimalAt O v₀ W`**, meaning **integral at `v₀`**, minimal at every
-  `v ≠ v₀`, and with `v₀(Δ W) − v₀(Δ_min,v₀) = 12` exactly, equivalently
-  `obstructionExponentAt O v₀ W = 1`. Integrality is independent data: a nonintegral translation
-  can preserve the discriminant. The weak predicate is what consumers test; the sharp one is what
-  §Layer 4.5b's construction produces; both are Tau Ceti declarations
-  (`WeierstrassCurve.IsSemiGlobalMinimal`, `WeierstrassCurve.IsSharpSemiGlobalMinimalAt`).
+*Needs:* §§4.1, 4.5a.1; Mathlib `WeierstrassCurve.IsMinimal`, `WeierstrassCurve.IsIntegral`,
+`IsDedekindDomain.HeightOneSpectrum.mem_integers_of_valuation_le_one`.
 
-  **Checks.**
-
-  - `[0, 0, 8, −16, 0]` has `v₂(Δ) − v₂(Δ_min) = 12`: sharp at `2`, `obstructionExponentAt = 1`.
-  - Scaling 37.a1 by `aᵢ ↦ 4ⁱaᵢ` gives `24` and exponent `2`: semi-global, not sharp.
-  - Translating `[0, 0, 8, −16, 0]` by `r = 1/2` keeps the discriminant and loses integrality at `2`:
-    not sharp, though the exponent computed from `Δ` alone would be `1`.
+#### 4.5a.3 The minimal discriminant ideal
 
 - **The minimal discriminant ideal.** `minimalDiscriminantIdeal O W = ∏ᵥ 𝔭ᵥ ^ v(Δ_min,ᵥ)`, the
   finite product over the height-one primes of the local minimal discriminants of §Layer 4. It
@@ -1402,11 +1423,15 @@ The layer is about elliptic curves and says so in its hypotheses.
   - The translate of 37.a1 by `r = 1/2` has `(Δ) = 𝔇` without being integral, the counterexample to
     the comparison without integrality.
 
+*Needs:* §§4.1, 4.5a.1, 4.5a.2; Mathlib `Ideal`, `WeierstrassCurve.VariableChange`.
+
+#### 4.5a.4 The Weierstrass class
+
 - **The Weierstrass class.** The obstruction exponents
   `fᵥ = (v(Δ W) − v(Δ_min,ᵥ))/12` of an integral model — nonnegative integers, the
   divisibility by `12` being a theorem about admissible changes of variable rather than a
   convention, so that `v(Δ W) = v(Δ_min,ᵥ) + 12·fᵥ` compares the local minimal discriminant of
-  §Layer 4 with any integral model — the integral defect ideal `𝔍_W = ∏ᵥ 𝔭ᵥ ^ fᵥ`, and its class
+  §4.1 with any integral model — the integral defect ideal `𝔍_W = ∏ᵥ 𝔭ᵥ ^ fᵥ`, and its class
   `[𝔍_W] ∈ ClassGroup O`, which is Tau Ceti's `WeierstrassCurve.weierstrassDefectClass O W`.
   ⚠ Three different objects share the word *defect* and are not
   interchangeable: the exponents `fᵥ` are natural numbers, `𝔍_W` is an ideal, and the invariant
@@ -1420,10 +1445,10 @@ The layer is about elliptic curves and says so in its hypotheses.
   `weierstrassDefectClass O W` for
   every integral model `W` of `E` and invariance under admissible change of variables. Consumers
   do not choose an equation merely to state the invariant. The converse and the class-number-one
-  corollary are §Layer 4.5b number-field theorems, not assertions at this generality.
+  corollary are §4.5b.3 number-field theorems, not assertions at this generality.
   ⚠ **Principality of `𝔇_{E/K}` is not the obstruction**: there are number-field curves whose
   minimal discriminant ideal is principal while `globalMinimalityClass O E ≠ 1`, so no global
-  minimal model exists by §Layer 4.5b. The two conditions must not be conflated, and a worked
+  minimal model exists by §4.5b.3. The two conditions must not be conflated, and a worked
   instance of the gap is an acceptance criterion. ⚠ **Orientation, and the standard name.** The
   class of `𝔞_Δ = 𝔍_W⁻¹` is what AEC VIII.8 calls **the Weierstrass class** of `E/K`, printed
   there so that `𝔇_{E/K} = (Δ W) · 𝔞_Δ^{12}`; `weierstrassClass O W` is that class, in
@@ -1443,10 +1468,34 @@ The layer is about elliptic curves and says so in its hypotheses.
   - Principality of `𝔇` is not triviality of the class: the `ℚ(√65)` curve of the Examples below
     has `𝔇 = (1)` and a nontrivial class.
 
+*Needs:* §§4.1, 4.5a.2, 4.5a.3; Mathlib `ClassGroup`, `WeierstrassCurve.VariableChange`.
+
+#### 4.5a.5 The sharp semi-global predicate
+
+- **The sharp predicate is a different one.** `IsSemiGlobalMinimal` deliberately permits any
+  defect at `v₀`, so the exact-defect notion gets its own name:
+  **`IsSharpSemiGlobalMinimalAt O v₀ W`**, meaning **integral at `v₀`**, minimal at every
+  `v ≠ v₀`, and with `v₀(Δ W) − v₀(Δ_min,v₀) = 12` exactly, equivalently
+  `obstructionExponentAt O v₀ W = 1`. Integrality is independent data: a nonintegral translation
+  can preserve the discriminant. The weak predicate is what consumers test; the sharp one is what
+  §4.5b.6's construction produces; both are Tau Ceti declarations
+  (`WeierstrassCurve.IsSemiGlobalMinimal`, `WeierstrassCurve.IsSharpSemiGlobalMinimalAt`).
+
+  **Checks.**
+
+  - `[0, 0, 8, −16, 0]` has `v₂(Δ) − v₂(Δ_min) = 12`: sharp at `2`, `obstructionExponentAt = 1`.
+  - Scaling 37.a1 by `aᵢ ↦ 4ⁱaᵢ` gives `24` and exponent `2`: semi-global, not sharp.
+  - Translating `[0, 0, 8, −16, 0]` by `r = 1/2` keeps the discriminant and loses integrality at `2`:
+    not sharp, though the exponent computed from `Δ` alone would be `1`.
+
+*Needs:* §§4.1, 4.5a.2, 4.5a.4.
+
+#### 4.5a.6 The reduced-minimal predicate over `ℚ`
+
 - **The reduced-minimal predicate over `ℚ`.** `IsReducedMinimal W` packages global minimality
   over `ℤ` together with the coefficient ranges `a₁, a₃ ∈ {0, 1}` and
   `a₂ ∈ {−1, 0, 1}`. This layer defines that normal-form predicate but does not construct a
-  representative. Existence and uniqueness are the §Layer 4.5b theorem, after global minimality
+  representative. Existence and uniqueness are the §4.5b.4 theorem, after global minimality
   has supplied an integral equation.
 
   **Checks.**
@@ -1457,6 +1506,10 @@ The layer is about elliptic curves and says so in its hypotheses.
     minimal, but `a₃ = 3`: not reduced.
   - `y² = x³ − 16x`, the scaling `aᵢ ↦ 2ⁱaᵢ` of `y² = x³ − x`, meets the coefficient ranges but has
     `v₂(Δ) = 18` and is not minimal at `2`: not reduced, so the predicate needs both clauses.
+
+*Needs:* §4.5a.2.
+
+#### 4.5a.7 Semistability
 
 - **Semistability.** `IsSemistable O W`: no height-one prime carries additive reduction, the
   reduction at `v` being that of a local minimal model at `v`. Milestones: invariance under
@@ -1476,6 +1529,8 @@ The layer is about elliptic curves and says so in its hypotheses.
   - `y² = x³ − x` is not: at `2`, `v₂(Δ) = 6` and `v₂(c₄) = 4`, additive.
   - `y² = x³ + p` over `ℚ`, `p ≥ 5`, has potential good reduction at `p` and is not semistable there,
     while 11.a2 is semistable at `11` and never potentially good there (`v(j) = −5`).
+
+*Needs:* §§4.1, 4.4, 4.5a.1; Mathlib `WeierstrassCurve.HasAdditiveReduction`, `WeierstrassCurve.baseChange`.
 
 #### Examples
 
@@ -1526,6 +1581,8 @@ database-facing consumer that this layer's Examples exercise when they certify r
 being the singular-fibre case analysis and Kraus's the `a₁, a₃, b₂` congruences solved
 `2`-adically and `3`-adically. They share only the finite-approximation step, which the VIII.8.2
 route needs anyway.
+
+#### 4.5b.1 Kraus local and global criteria
 
 - **Kraus local and global criteria — owned here with named contracts.** These live in
   `TauCeti/AlgebraicGeometry/EllipticCurve/GlobalModels/Kraus.lean` and are implemented in this
@@ -1588,6 +1645,11 @@ route needs anyway.
   - At `3` the same `W₀` is `3`-integral, so `b₂ = 0` is a three-witness, and step 6 with
     `a₁ = 0`, `b₂ = 0`, `a₃ = 1` returns `(r, s, t) = (0, 0, 1/2)`, the same transform.
 
+*Needs:* §§4.5a.1, 4.5a.4; Mathlib `WeierstrassCurve.VariableChange`, `WeierstrassCurve.IsMinimal`,
+`NumberField.RingOfIntegers`, `IsDedekindDomain.HeightOneSpectrum`.
+
+#### 4.5b.2 Patching local minimal changes of variables
+
 - **Patching local minimal changes of variables — a separate AEC contract.** For each prime in
   the finite support of the defect, Layer 4 supplies a local minimal change
   `(uᵥ, rᵥ, sᵥ, tᵥ)`. If the defect ideal is principal, choose the corresponding
@@ -1597,12 +1659,22 @@ route needs anyway.
   infrastructure with Kraus's exact-invariant construction, but the two patching theorems are not
   silently identified.
 
+*Needs:* §§4.1, 4.5a.2, 4.5a.4, 4.5b.1; Mathlib `WeierstrassCurve.exists_isMinimal`,
+`WeierstrassCurve.VariableChange`.
+
+#### 4.5b.3 Global-minimality equivalence
+
 - **Global-minimality equivalence — number fields only.** For `O = 𝓞 K`, the global construction
   proves
   `globalMinimalityClass O E = 1` if and only if `E` admits an integral equation that is globally minimal
   (AEC VIII.8.2), and hence class number one implies existence (VIII.8.3). The forward implication
   uses the local-change patching contract above (or, as a second proof, the exact-invariant Kraus
   theorem); it is not retroactively attributed to Layer 4.5a or to an arbitrary Dedekind domain.
+
+*Needs:* §§4.5a.2, 4.5a.4, 4.5b.1, 4.5b.2; Mathlib `ClassGroup`, `NumberField.classNumber`.
+
+#### 4.5b.4 The reduced minimal equation over `ℚ`
+
 - **Existence and uniqueness of the reduced minimal equation over `ℚ`.** Specialize the preceding
   theorem to `K = ℚ`, using `Rat.classNumber_eq` and `Rat.ringOfIntegersEquiv` to obtain an
   equation globally minimal over `ℤ`. Normalize its residual integral change-of-variables freedom
@@ -1611,6 +1683,12 @@ route needs anyway.
   equations related by an integral variable change with `u = ±1` have equal coefficients. The
   `existsUnique_reducedMinimal` therefore asserts uniqueness of the **equation** in the
   `ℚ`-variable-change orbit; its change-of-variables witness need not be unique.
+
+*Needs:* §§4.5a.6, 4.5b.3; Mathlib `Rat.classNumber_eq`, `Rat.ringOfIntegersEquiv`,
+`WeierstrassCurve.VariableChange`.
+
+#### 4.5b.5 External integration contract
+
 - **External integration contract.** An unconditional finite-avoidance corollary would use the
   general number-field statement that every ideal class has a prime-ideal representative outside
   any prescribed finite set. Its ownership, proof and analytic prerequisites are outside this
@@ -1632,6 +1710,11 @@ route needs anyway.
 
   end NumberField
   ```
+
+*Needs:* Mathlib `ClassGroup.mk0`, `IsDedekindDomain.HeightOneSpectrum`, `NumberField.RingOfIntegers`.
+
+#### 4.5b.6 Sharp construction at a supplied representative prime
+
 - **Sharp construction at a supplied representative prime.** Let `v₀` represent
   `globalMinimalityClass (𝓞 K) E` and assume `v₀ ∤ 6`. For an integral model `W` of `E`, let
   `𝔍_W` be its defect ideal. The comparison with the curve-level class gives
@@ -1651,6 +1734,9 @@ route needs anyway.
   by the primes above `2` and `3` would give the unconditional finite-avoidance corollary; that
   corollary belongs to external integration, not to this roadmap.
 
+*Needs:* §§4.1, 4.5a.2, 4.5a.4, 4.5a.5, 4.5b.1; Mathlib `WeierstrassCurve.exists_isMinimal`,
+`FractionalIdeal`.
+
 #### Examples
 
 - **The reduced minimal model is unique, so a label names an equation:**
@@ -1659,7 +1745,7 @@ route needs anyway.
   name a particular equation; the minimal discriminant and the absolute real period are already
   presentation-independent by their own invariance and sign-independence theorems. ⚠ It is a
   *long* equation, and is not the canonical minimal-pair short equation that
-  §Layer 8's height is computed from; the two canonical equations are certified separately.
+  §8.2's height is computed from; the two canonical equations are certified separately.
 
 #### Dependencies
 
@@ -1850,7 +1936,7 @@ subgroup.
   `WeierstrassCurve.Affine.approx_parallelogram_law` and
   `WeierstrassCurve.Affine.finite_naiveHeight_le` in `Mathlib/NumberTheory/Height/EllipticCurve.lean`;
   §Exact supplier contracts). The namespace is what keeps it apart from
-  §Layer 8's curve-level `WeierstrassCurve.naiveHeight`; the two are different quantities on
+  §8.2's curve-level `WeierstrassCurve.naiveHeight`; the two are different quantities on
   different types and neither name is reserved against the other.
   The **canonical (Néron–Tate) height is a separate, later
   milestone** (consumed by regulators, isogeny compatibility, and BSD, not by Mordell–Weil):
@@ -1899,8 +1985,8 @@ subgroup.
   a computed fact about the existing definition, not a convention to be made here), the
   discriminant form — `x, y ∈ ℤ` and `y = 0` or `y² ∣ Δ` (Tau Ceti's `WeierstrassCurve.lutz_nagell`;
   AEC VIII.7), weaker by the factor `16` than the classical `y² ∣ 4A³ + 27B²`. The classical
-  form is the sharper target of this layer (`sq_dvd_four_mul_cube_add_of_isOfFinAddOrder` in
-  `Suggested.lean`), from the same integrality argument: for `P = (x, y)` with `y ≠ 0`, the
+  form is the sharper target of this layer (*In Tau Ceti:* `WeierstrassCurve.lutz_nagell_sharp`,
+  `DivisionPolynomial/ShortNagellLutz.lean`), from the same integrality argument: for `P = (x, y)` with `y ≠ 0`, the
   abscissa of `2P` is integral, and `y²` then divides `−(4A³ + 27B²)`, the discriminant of the
   cubic `x³ + Ax + B`. Route:
   division polynomials (⚠ *mathlib-track*: the division-polynomial material being upstreamed
@@ -2034,13 +2120,14 @@ of §Layer 7; the canonical height is its own later milestone, consumed by the r
   transfer of Sha finiteness across an isogeny; and the transformation of the regulator,
   periods, Tamagawa numbers, and torsion under isogeny. For the *truth of BSD* to be
   isogeny-invariant one must also prove that isogenous curves have the **same local Euler
-  factors**, hence the same `L`-function (`LFunction_eq_of_isogeny` in `Suggested.lean`, over any
+  factors**, hence the same `L`-function (over any
   number field; Milne, ADT I.7.1(a) and its proof, for the factors at the primes of good
   reduction). At a prime of bad reduction the factor is read off the reduction type of the minimal
   model — split multiplicative, nonsplit multiplicative, additive — and its invariance under
   isogeny is a milestone of this layer, extending Tau Ceti's
   `TauCeti.Isogeny.localPolynomial_eq_of_hasPotentialGoodReduction` to potentially multiplicative
-  reduction. The quotient's target is fixed and
+  reduction. *In Tau Ceti:* `TauCeti.Isogeny.localEulerFactor_eq_of_localField` (every reduction type),
+  `TauCeti.Isogeny.LFunction_eq` (`LFunction/Isogeny.lean`). The quotient's target is fixed and
   pinned to **`K = ℚ`**: the milestone is the full quotient, period included — the period-free
   part is not isogeny-invariant, so it would gut Cassels' theorem — with
   the real period of the **global minimal** Weierstrass equation. Two prerequisites, each an
@@ -2064,8 +2151,8 @@ of §Layer 7; the canonical height is its own later milestone, consumed by the r
   `ω` (Layer 1), minimality and the `c_p` (Layer 4), the regulator (Layer 6), `Ш` (this
   layer). ⚠ Over a general number field there is no global minimal model in general, and the honest
   general-`K` period is defined through complex uniformisation on `ℂ/Λ` (J. Cremona) —
-  exactly the material this roadmap excludes; the general-`K` BSD quotient
-  therefore belongs to the complex-analytic successor roadmap (where Mathlib's `℘`-function
+  exactly the material this roadmap excludes, which ModularCurvesPartII §1.2 states; the general-`K`
+  period and BSD factor therefore belong to EllipticCurvePeriodsAndModularParametrizations §§2.5 and 3.6 (where Mathlib's `℘`-function
   is ready for it). The choice of `ℚ` is forced, not aesthetic: the elementary period needs
   every infinite place real (a complex place makes the local period a genuinely
   two-dimensional integral) and the unit group `{±1}` (with infinite units only the
@@ -2140,6 +2227,8 @@ modular-curves roadmap; complete integral-point lists to a Diophantine-approxima
 (§integral points below); and analytic `Ш` to an analytic-BSD or `L`-function roadmap. Naming the
 boundary is the point: this layer is useful without pretending to be exhaustive.
 
+#### 8.1 The minimal-pair integral short equation
+
 - **The minimal-pair integral short equation.** The prerequisite for the height below, and a
   milestone in its own right (Tau Ceti's `WeierstrassCurve.IsMinimalPairNF` and
   `WeierstrassCurve.MinimalPairModel`), since the height's whole content is
@@ -2155,7 +2244,7 @@ boundary is the point: this layer is useful without pretending to be exhaustive.
   base change to `E`. The milestones are `exists_minimalPairModel` and `minimalPairModel_unique`:
   existence of the bundle and uniqueness of its **equation** outright, since the only remaining
   coefficient freedom is
-  `(a₄, a₆) ↦ (u⁴a₄, u⁶a₆)` with `u = ±1` and `u⁴ = u⁶ = 1`. ⚠ This is **not** §Layer 4.5b's
+  `(a₄, a₆) ↦ (u⁴a₄, u⁶a₆)` with `u = ±1` and `u⁴ = u⁶ = 1`. ⚠ This is **not** §4.5b.4's
   reduced minimal model, which is a *long* equation: they are different canonical models serving
   different purposes, both stored separately in a database record, and neither substitutes for
   the other. The bundled change-of-variables witness need not be unique; only the equation and
@@ -2168,6 +2257,11 @@ boundary is the point: this layer is useful without pretending to be exhaustive.
   - `(0, 64)` is not a minimal pair (`2⁴ ∣ 0`, `2⁶ ∣ 64`) and reduces to `(0, 1)`, the `A = 0` edge.
   - Uniqueness: the only rescalings `(u⁴A, u⁶B)` with `u ∈ ℚ` keeping a minimal pair integral and
     minimal are `u = ±1`, which fix it.
+
+*Needs:* Mathlib `WeierstrassCurve.IsShortNF`, `WeierstrassCurve.VariableChange`,
+`WeierstrassCurve.baseChange`.
+
+#### 8.2 The height of a curve over `ℚ`
 
 - **The height of a curve over `ℚ`.** Two declarations, and the split is the point:
   `shortEquationHeight W = max (4·|a₄|³) (27·a₆²) : ℕ` for an integral short equation over `ℤ`,
@@ -2210,6 +2304,10 @@ boundary is the point: this layer is useful without pretending to be exhaustive.
     for `(−16, 16)`.
   - `Δ = −16(4A³ + 27B²)` on the minimal pair: `−16·(−4 + 0) = 64` for `y² = x³ − x`.
 
+*Needs:* §8.1; Mathlib `Set.Finite`, `WeierstrassCurve.Δ`, `WeierstrassCurve.VariableChange`.
+
+#### 8.3 The abc quality of a curve
+
 - **The abc quality of a curve.** With `j/1728 = a/c` in lowest terms and `b = c − a`,
   `abcQuality E = log max(|a|, |b|, |c|) / log rad(a·b·c)`, defined **under the hypothesis
   `j ∉ {0, 1728}`** — exactly the condition making `a·b·c ≠ 0`. ⚠ Do not define it totally: at
@@ -2229,9 +2327,13 @@ boundary is the point: this layer is useful without pretending to be exhaustive.
     has the same radical `222` as the reduced `(64, −27, 37)` and would give quality `≈ 2.15` in
     place of `≈ 0.770`.
 
+*Needs:* Mathlib `WeierstrassCurve.j`, `UniqueFactorizationMonoid.radical`, `Real.log`.
+
+#### 8.4 The Szpiro ratio and the conjecture statements
+
 - **The Szpiro ratio, and the conjecture statements.** `algorithmicSzpiroRatio E = log |Δ_min| / log N`
   (Tau Ceti's `WeierstrassCurve.algorithmicSzpiroRatio`, `Szpiro.lean`),
-  with `Δ_min` the minimal discriminant of §Layer 4.5a and `N` the conductor assembled from
+  with `Δ_min` the minimal discriminant of §4.5a.3 and `N` the conductor assembled from
   §Layer 4's exponents, defined **under `N > 1`** so the logarithm's denominator is nonzero.
   Then three statements, none proved: **Szpiro's conjecture**, `|Δ_min| ≪_ε N^{6+ε}`; the
   **modified Szpiro conjecture**, `max(|c₄|³, c₆²) ≪_ε N^{6+ε}`; and the **abc conjecture**,
@@ -2254,6 +2356,10 @@ boundary is the point: this layer is useful without pretending to be exhaustive.
     `p` there.
   - The hypothesis `N > 1` is what makes `log N ≠ 0`; with `N = 1` the quotient would read `0`.
 
+*Needs:* §§4.4, 4.5a.3, 4.5a.7; Mathlib `UniqueFactorizationMonoid.radical`, `Real.log`.
+
+#### 8.5 The implications between them
+
 - **The implications between them.** Milestones, in increasing order of work:
   **modified Szpiro ⟹ Szpiro**, immediate from `1728Δ = c₄³ − c₆²`; **Szpiro ⟹ abc with
   exponent `3/2`**, by the Frey-curve estimate `|Δ| ≍ (abc)²`, `N ≍ rad(abc)` — the exponent is
@@ -2264,6 +2370,11 @@ boundary is the point: this layer is useful without pretending to be exhaustive.
   controlling common factors against the conductor support, the normalisation of the abc-triple,
   and separate handling at `2` and `3`. The milestone is sized by that bookkeeping, not by the
   length of the argument on paper.
+
+*Needs:* §§4.4, 4.5a.3, 4.5a.7, 8.4; Mathlib `WeierstrassCurve.c_relation`.
+
+#### 8.6 Asymptotic Fermat from Szpiro
+
 - **Asymptotic Fermat from Szpiro.** With the Frey curve of §Worked examples — semistable, with
   minimal discriminant `(abc)^{2p}/2⁸` and conductor `rad(abc)` — Szpiro's inequality gives
   `2⁻⁸|abc|^{2p} ≪_ε rad(abc)^{6+ε}`, contradiction for all sufficiently large `p`. ⚠ That is
@@ -2273,6 +2384,11 @@ boundary is the point: this layer is useful without pretending to be exhaustive.
   `google-deepmind/formal-conjectures`; this roadmap restates it locally because the
   implications above quantify over it, and the two spellings are compared in one lemma rather
   than left to coincide.
+
+*Needs:* §§4.4, 4.5a.3, 4.5a.7, 8.4.
+
+#### 8.7 Integral points of an integral model
+
 - **Integral points of an integral model.** `integralPoints W`: the affine points of `W` with
   `x, y ∈ ℤ`, for `W` **integral over `ℤ`** — `W : WeierstrassCurve ℤ` read over `ℚ`,
   equivalently `W : WeierstrassCurve ℚ` with `[IsIntegral ℤ W]`. ⚠ Integrality is not decoration.
@@ -2297,6 +2413,9 @@ boundary is the point: this layer is useful without pretending to be exhaustive.
     the model is what makes the set stable under negation.
   - `u ≠ ±1` changes the set: `5P = (1/4, −5/8)` on 37.a1 becomes `(1, −5)` on the rescaled
     `[0, 0, 8, −16, 0]`, integral there and not on 37.a1.
+
+*Needs:* Mathlib `WeierstrassCurve.Affine.Point`, `WeierstrassCurve.IsIntegral`,
+`WeierstrassCurve.VariableChange`.
 
 #### Examples
 
@@ -2365,7 +2484,7 @@ across Layers 4, 4.5a and 8.
   once. Exactly one entry is even; put it in the `b` position. The other two are then odd with
   `a + c ≡ 0 (mod 4)`, so one of them is `≡ −1 (mod 4)` and **swapping the two odd entries**
   achieves the congruence. That argument is part of the milestone. The conclusion is that the
-  curve is **semistable** in the sense of §Layer 4.5a, with minimal discriminant
+  curve is **semistable** in the sense of §4.5a.7, with minimal discriminant
   `(a·b·c)^{2p}/2⁸` and **algorithmic conductor ideal** `rad(a·b·c)` — Layer 4's Ogg exponent
   `v(Δ) − m + 1`, which is `1` at every prime dividing `abc` and `0` elsewhere. ⚠ That is a
   Tate's-algorithm computation and is what this roadmap states. The **arithmetic (Artin)
@@ -2396,7 +2515,7 @@ scheme-facing story above, including the comparison of these isogenies with sche
 Modular curves, moduli, and the representability questions around them are a separate project.
 **Complex uniformisation** `ℂ/Λ ≅ E(ℂ)` is left out: its honest form is analytic, not
 arithmetic — it needs a complex-manifold structure on `E(ℂ)`, a substantial and orthogonal
-development — and belongs on a dedicated complex-analytic roadmap. The **Birch–Swinnerton-Dyer
+development — and ModularCurvesPartII §1.2 states it. The **Birch–Swinnerton-Dyer
 conjecture** is not proved here, and its unconditional *statement* needs the analytic
 continuation of `L(E, s)`, which Mathlib does not have; rather than rule it out on those
 grounds, §Layer 7 carries a **statement-only milestone**: full BSD over `ℚ` with the analytic
@@ -2462,7 +2581,9 @@ and `Suggested.lean` does not restate them (files relative to `TauCeti/Algebraic
   `WeierstrassCurve.hasPotentialGoodReduction_iff_finite_image_tateModuleGaloisRepresentation`
   (`TateModule/PotentialGoodReduction.lean`); the Tate uniformisation map
   `TauCeti.tateUniformization` (`TateCurve/Uniformization.lean`), its injectivity
-  `TauCeti.tateUniformization_injective` (`TateCurve/Injectivity.lean`), its Galois equivariance
+  `TauCeti.tateUniformization_injective` (`TateCurve/Injectivity.lean`), its bijectivity and additivity
+  `TauCeti.tateUniformization_bijective` (`TateCurve/Surjectivity.lean`) and
+  `TauCeti.tateUniformization_mul` (`TateCurve/Homomorphism.lean`), its Galois equivariance
   `TauCeti.map_algEquiv_tateUniformizationBaseChange` (`TateCurve/Galois.lean`), and the split
   multiplicative reduction of the Tate curve over a discrete valuation ring,
   `TauCeti.hasSplitMultiplicativeReduction_tateCurveAt` (`TateCurve/Reduction.lean`).
@@ -2485,11 +2606,11 @@ and `Suggested.lean` does not restate them (files relative to `TauCeti/Algebraic
   `WeierstrassCurve.exists_quadraticTwist_hasSplitMultiplicativeReduction`
   (`QuadraticTwist/SplitMultiplicative.lean`).
 - Layer 6: `WeierstrassCurve.Affine.fg_point_of_numberField` (`MordellWeil/FinitelyGenerated.lean`);
-  `WeierstrassCurve.lutz_nagell` (`DivisionPolynomial/ShortNagellLutz.lean`); the canonical height
+  `WeierstrassCurve.lutz_nagell` and `WeierstrassCurve.lutz_nagell_sharp` (`DivisionPolynomial/ShortNagellLutz.lean`); the canonical height
   `WeierstrassCurve.Affine.Point.canonicalHeight` (`CanonicalHeight/Basic.lean`); the regulator
   `WeierstrassCurve.Affine.regulator` (`MordellWeil/Regulator/Basic.lean`).
 - Layer 7: `WeierstrassCurve.sha` (`GaloisCohomology/Selmer/NumberField.lean`);
-  `WeierstrassCurve.finite_selmerGroup` (`GaloisCohomology/Selmer/Finite.lean`); the quotient
+  `WeierstrassCurve.finite_selmerGroup` (`GaloisCohomology/Selmer/Finite.lean`); `TauCeti.Isogeny.LFunction_eq` (`LFunction/Isogeny.lean`); the quotient
   `WeierstrassCurve.bsdQuotient` (`BirchSwinnertonDyer/Quotient.lean`) and the statement
   `TauCeti.BirchSwinnertonDyerConjecture` (`BirchSwinnertonDyer/Statement.lean`).
 - Layer 8, in the namespace `WeierstrassCurve`: `IsMinimalPairNF`, `MinimalPairModel`,
@@ -2499,10 +2620,8 @@ and `Suggested.lean` does not restate them (files relative to `TauCeti/Algebraic
   (`FreyCurve/Basic.lean`), `TauCeti.AlgorithmicSzpiroConjecture` (`Szpiro.lean`) and
   `TauCeti.AlgorithmicSzpiroConjecture.asymptoticFermat` (`FreyCurve/Szpiro.lean`).
 
-The headline theorems the pinned Tau Ceti does not prove are Tate's uniformisation of §Layer 4
-(the uniformisation map is a bijective homomorphism), the classical Nagell–Lutz bound of §Layer 6
-and, in §Layer 7, the equality of the `L`-functions of isogenous curves and Cassels' theorem;
-`Suggested.lean` states these four.
+The one headline theorem the pinned Tau Ceti does not prove is Cassels' theorem of §Layer 7;
+`Suggested.lean` states it.
 
 ## Exact supplier contracts
 
@@ -2558,7 +2677,7 @@ This is the foundation the roadmap builds on; it is consumed, not rebuilt.
   consumed by Layer 7 with the coefficient module forced discrete, as fixed at the head of that
   layer. (Mathlib's Weierstrass
   `℘`-function exists but is not consumed anywhere on this roadmap — complex uniformisation
-  is out of scope; the complex-analytic successor roadmap is where it becomes relevant.)
+  is out of scope, and ModularCurvesPartII §1.2 states it through the lattice Weierstrass model of `℘` in its §1.1.)
 
 What is *not* here is the roadmap: places and the divisor calculus, isogenies and the dual, the
 Weil pairing and the Tate module, the finiteness
@@ -2567,19 +2686,12 @@ the Tate curve, the twists, the Mordell–Weil theorem, and Selmer/Sha.
 
 ### From Tau Ceti
 
-The four headline theorems the pinned Tau Ceti does not prove are stated against its objects:
-the uniformisation map `TauCeti.tateUniformization` (`TateCurve/Uniformization.lean`) for
-Layer 4's Tate uniformisation; the short model `WeierstrassCurve.shortCurve`
-(`ShortWeierstrass.lean`) for Layer 6's classical Nagell–Lutz bound, which sharpens the
-discriminant form `WeierstrassCurve.lutz_nagell` (`DivisionPolynomial/ShortNagellLutz.lean`) by
-the same integrality; and `TauCeti.Isogeny`,
+The one headline theorem the pinned Tau Ceti does not prove is stated against its objects
+`TauCeti.Isogeny`,
 `WeierstrassCurve.sha` and `WeierstrassCurve.bsdQuotient`, whose period factor is
 `WeierstrassCurve.minimalRealPeriod` (`MinimalModel/RealPeriod.lean`), for Cassels' theorem in
 Layer 7, which also consumes the transfer of `Ш` finiteness across an isogeny,
-`TauCeti.Isogeny.Hom.finite_sha_iff` (`GaloisCohomology/Isogeny/Sha.lean`); the equality of
-`L`-functions is stated for Mathlib's `WeierstrassCurve.LFunction` and extends Tau Ceti's
-`TauCeti.Isogeny.localPolynomial_eq_of_hasPotentialGoodReduction` (`TateModule/Isogeny.lean`)
-to every prime. Files are relative
+`TauCeti.Isogeny.Hom.finite_sha_iff` (`GaloisCohomology/Isogeny/Sha.lean`). Files are relative
 to `TauCeti/AlgebraicGeometry/EllipticCurve/`; the rest of this roadmap's Tau Ceti development is
 listed in §Scope and ownership.
 
@@ -2738,7 +2850,7 @@ only hold for, these revisions:
   here is the intrinsic `WeierstrassCurve` statement over `Submodule.torsionBy ℤ (E.Point) N`,
   over a **separably** closed field, stated as an additive equivalence with `(ZMod N)²`
   (`torsion_addEquiv_prod`).
-- **Hasse bound (Layer 3).** Proved in the AINTLIB `HasseWeil` project as `hasse_bound` /
+- **Hasse bound (§3.4).** Proved in the AINTLIB `HasseWeil` project as `hasse_bound` /
   `hasse_bound_unconditional` (`HasseWeil/WeilPairing/HasseBound.lean`), in the real form
   `|#E(𝔽_q) − q − 1| ≤ 2√q` over `Fintype.card W.toAffine.Point` (the projective count, matching the
   stated form; the integer form `a_q² ≤ 4q` is the trivial corollary). The flagship's `#print axioms` output —
@@ -2748,7 +2860,7 @@ only hold for, these revisions:
   `trace_sq_le_four_mul_deg` quadratic-form step belongs to that separate conditional route, not the
   flagship.) Its equation-level Frobenius and kernel-cardinality degrees are the **computational
   counterparts** of
-  Layer 1's isogeny notions (§Layer 3). Tau Ceti's bound (`HasseBound.lean`) takes nothing from
+  Layer 1's isogeny notions (§3.4). Tau Ceti's bound (`HasseBound.lean`) takes nothing from
   this proof: it is proved against the degree form. The monorepo copy (`projects/HasseWeil` at the `dev/modular-curves` pin
   of the NagellLutz entry) restructures the tree and carries the
   invariant-differential/ramification module the Layer-1 API is modelled on:

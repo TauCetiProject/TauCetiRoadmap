@@ -12,7 +12,7 @@ builds the structure theory of these algebras and five results.
 - **The cone of squares is symmetric.** The squares form a closed convex cone that is self-dual
   for the inner product `tr(x ∘ y)`, and the linear automorphisms of the cone act transitively on
   its interior. A unital linear order isomorphism between two Euclidean Jordan algebras is a Jordan
-  isomorphism (Koecher).
+  isomorphism, the statement this roadmap calls Koecher's theorem.
 - **The Koecher–Vinberg theorem.** Conversely, let `C` be a self-dual closed convex cone in a
   finite-dimensional real inner-product space whose automorphisms act transitively on its interior,
   and let `e` be an interior point. Then the space has exactly one Euclidean Jordan product with
@@ -31,7 +31,7 @@ derivations of a Jordan algebra; this roadmap builds on them.
 [CompactQuantumMetricSpaces](../CompactQuantumMetricSpaces/README.md) Layer 0 supplies order-unit
 spaces and their states, and Euclidean Jordan algebras become finite-dimensional examples of them
 with an explicit norm and state space.
-[LieHighestWeight](../RepresentationTheory/LieHighestWeight/README.md) Layer 8 supplies the compact
+[LieHighestWeight](../RepresentationTheory/LieHighestWeight/README.md) §8.5 supplies the compact
 Albert algebra, whose spectral and frame statements are instances of the general theory here.
 [LieGroups](../RepresentationTheory/LieGroups/README.md) Layer 2 supplies the closed-subgroup
 theorem, used once, for the automorphism group of a cone. For `Herm_n(ℂ)` the roadmap gives the
@@ -143,6 +143,10 @@ a commutative Jordan algebra over `K`, because the linearized identity is multil
 it for a field of rational functions.
 
 *Needs:* §0.1; Mathlib `Polynomial`, `TensorProduct`. Faraut–Korányi, Chapter II.
+
+*In Tau Ceti:* `TauCeti.Jordan.npowRec_add`, `TauCeti.Jordan.commute_mulLeft_npowRec`,
+`TauCeti.Jordan.mul_mem_span_range_npowRec`, `TauCeti.Jordan.mul_assoc_of_mem_span_range_npowRec`,
+for the powers and their span.
 
 *Lean:* `jpow`.
 
@@ -458,10 +462,11 @@ correspond to the primitive idempotents, and that every state is a convex combin
 Prove that the effect interval `[0,e]` is compact and convex, that `a` is an effect exactly when
 its eigenvalues lie in `[0,1]`, and that its extreme points are exactly the idempotents. Prove
 that an effect `p` is an idempotent exactly when `0` is the only effect below both `p` and
-`e − p`, and that idempotents `p, q` are orthogonal exactly when `p + q ≤ e`. Deduce Koecher's
-theorem: for EJAs `J` and `K`, a linear bijection `f : J → K` with `f(e) = e` and `f(C_J) = C_K`
-is a Jordan isomorphism, and conversely. Hence the Jordan automorphisms of `J` are exactly the
-elements of `G(Ω)` fixing `e`, and they are isometries for `‖·‖_e` and for `B`.
+`e − p`, and that idempotents `p, q` are orthogonal exactly when `p + q ≤ e`. Deduce the theorem
+that this roadmap calls Koecher's theorem: for EJAs `J` and `K`, a linear bijection `f : J → K`
+with `f(e) = e` and `f(C_J) = C_K` is a Jordan isomorphism, and conversely. Hence the Jordan
+automorphisms of `J` are exactly the elements of `G(Ω)` fixing `e`, and they are isometries for
+`‖·‖_e` and for `B`.
 
 *Needs:* §1.2, §3.5, §4.1. Westerbaan–Westerbaan–van de Wetering, Proposition 36.
 
@@ -612,14 +617,15 @@ Let `(c_i)` be a Jordan frame of a nontrivial EJA `J`, and join `i ≠ j` by an 
 
 ### 6.3 Ranks one and two
 
-Prove that a simple EJA of rank `1` is isomorphic to `ℝ`, and that a simple EJA of rank `2` is
+Prove that every EJA of rank `1`, simple or not, is isomorphic to `ℝ`: by §2.3 each `ℝ[x]` has
+dimension at most `1` and contains `x` and `e ≠ 0`, so `J = ℝ e`. Prove that a simple EJA of rank `2` is
 isomorphic to `Spin_n` with `n = d + 1 ≥ 2`. Put `W = ℝ(c_1 − c_2) ⊕ J_12` with the inner product
 `B/2`. Then `(c_1 − c_2)² = e`, `(c_1 − c_2) ∘ u = 0` for `u ∈ J_12` by §2.2, and `u² = ½ B(u,u) e`
 by item 2 of §6.2; so `w² = ½ B(w,w) e` for every `w ∈ W`, which polarizes to
 `u ∘ v = ½ B(u,v) e`, and `J = ℝ e ⊕ W`. Conversely prove that `Spin_n` is simple
 of rank `2` with `d = n − 1` for `n ≥ 2`.
 
-*Needs:* §0.2, §2.4, §6.2. Faraut–Korányi, Corollary IV.1.5.
+*Needs:* §0.2, §2.3, §2.4, §6.2. Faraut–Korányi, Corollary IV.1.5.
 
 *Lean:* `simple_rank_one`, `simple_rank_two`.
 
@@ -650,11 +656,11 @@ Jordan homomorphism `Herm_n(ℂ) → Herm_m(ℂ)` has a unique complex-linear ex
 `M_n(ℂ) → M_m(ℂ)`, which preserves the adjoint and the symmetrized product, and that restriction
 is its inverse.
 
-The compact Albert algebra is `TauCeti.CompactAlbertAlgebra ℝ` of LieHighestWeight Layer 8. This
+The compact Albert algebra is `TauCeti.CompactAlbertAlgebra ℝ` of LieHighestWeight §8.5. This
 roadmap takes from that layer the carrier, its coordinate product, formal reality, the Peirce
 calculations at the three diagonal idempotents, the coordinate trace and cubic determinant with
 the associativity of the trace form and the cubic characteristic identity, and the Jordan
-identity, which is a target of that layer. Given these it is one more EJA, and the only targets
+identity, an `IsCommJordan` instance in Tau Ceti. Given these it is one more EJA, and the only targets
 here that are specific to it are the table row above and the equalities of `tr` and `det` with
 the coordinate trace and determinant; for `det`, `χ_x` and the coordinate cubic are monic of
 degree three and vanish at `x`, so they agree at regular `x`, hence everywhere. The general
@@ -664,7 +670,7 @@ keeps its model-specific targets as it states them; this roadmap supplies the ge
 and the comparison.
 
 *Needs:* §0.2, §2.4, §4.1, §4.2, §6.1, §6.2; Mathlib `Matrix.IsHermitian` spectral theory;
-LieHighestWeight Layer 8; CompactQuantumMetricSpaces §0.2.
+LieHighestWeight §8.5; CompactQuantumMetricSpaces §0.2.
 
 **Checks.**
 
@@ -846,8 +852,8 @@ The modules `Peirce` and `TraceForm` are Tau Ceti commits `9dee29bbef` and `cd51
 - `TauCeti.Algebra.Jordan.Basic`: `TauCeti.Jordan.mul_mul_mul_sub_add_add_eq_zero`, the linearized
   Jordan identity in product form.
 - `TauCeti.Algebra.Jordan.Peirce`: `TauCeti.Jordan.peirceSpace`, the projections `peirceOne`,
-  `peirceHalf`, `peirceZero`, the decomposition `peirceLinearEquiv`, and the multiplication rules
-  for one idempotent. Layer 2 extends these to complete systems.
+  `peirceHalf`, `peirceZero`, the decomposition `isInternal_peirceSpaces`, and the multiplication
+  rules for one idempotent. Layer 2 extends these to complete systems.
 - `TauCeti.Algebra.Jordan.TraceForm`: `TauCeti.Jordan.mulTrace` and `traceForm` with
   `traceForm_comm`, `traceForm_assoc` and `traceForm_derivation`. Its positivity is §1.3.
 - `TauCeti.Algebra.Jordan.Derivation`: `TauCeti.jordanInnerDerivation` in
@@ -869,7 +875,8 @@ The modules `Peirce` and `TraceForm` are Tau Ceti commits `9dee29bbef` and `cd51
   `27`, the Peirce calculations at the three diagonal idempotents, and the coordinate trace and
   cubic determinant with the associativity of the trace form and the cubic characteristic
   identity.
-- The Jordan identity `IsCommJordan (TauCeti.CompactAlbertAlgebra ℝ)`, a target of that layer.
+- The Jordan identity `IsCommJordan (TauCeti.CompactAlbertAlgebra ℝ)`, an instance in
+  `TauCeti.Algebra.AlbertAlgebra.Compact.Jordan`.
 
 ### From LieGroups Layer 2
 

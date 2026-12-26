@@ -258,7 +258,7 @@ Fix the relation between Tau Ceti's elliptic height and the normalizations of th
 
 For rational scalar denominators m≠0, the canonical x-height h_x (Tau Ceti's `canonicalHeight`) extends uniquely to a quadratic form h_ℚ on the ℚ-vector space ℚ ⊗_ℤ E(K), written scalar first as in the Lean carrier, with h_ℚ(q ⊗ P) = q²·h_x(P); torsion goes to zero. Later layers write the same space E(K) ⊗ ℚ, identified with it by `TensorProduct.comm`. The same holds for h_(O)=h_x/2 and for the pairings B_x and ½B_x. Equivalently, the restriction of h_ℚ along P ↦ 1 ⊗ P is Tau Ceti's `canonicalHeightQuadratic`. Averages of points, such as a normalised average of a Galois orbit, live here.
 
-Assume K is a field with admissible absolute values and decidable equality, and W is an elliptic Weierstrass curve over K. The headline `canonicalHeightRat_exists_unique` asserts a unique q : QuadraticMap ℚ (ℚ ⊗[ℤ] W.Point) ℝ with q(1 ⊗ P)=P.canonicalHeight. Use Mathlib `TensorProduct.leftModule` on this scalar-first carrier. Transport through `TensorProduct.comm` to the point-first notation E(K) ⊗ ℚ of later layers; the transported ℚ-action is part of that convention.
+Assume K is a field with admissible absolute values and decidable equality, and W is an elliptic Weierstrass curve over K. The headline asserts a unique q : QuadraticMap ℚ (ℚ ⊗[ℤ] W.Point) ℝ with q(1 ⊗ P)=P.canonicalHeight. Use Mathlib `TensorProduct.leftModule` on this scalar-first carrier. Transport through `TensorProduct.comm` to the point-first notation E(K) ⊗ ℚ of later layers; the transported ℚ-action is part of that convention.
 
 *Outline.* h_x is a ℤ-quadratic map W.Point → ℝ (canonicalHeightQuadratic) and ℝ is a ℚ-vector space; a ℤ-quadratic map into a ℚ-vector space extends uniquely along M → M ⊗ ℚ, because M ⊗ ℚ is the localisation of M at the nonzero integers and h_x(nP) = n²h_x(P) forces the value on P ⊗ (1/n). Torsion maps to zero in M ⊗ ℚ, consistently with h_x vanishing on torsion.
 
@@ -281,6 +281,8 @@ Its API consists of the following facts:
 ([Explicit Gross–Zagier and Waldspurger formulae](https://arxiv.org/abs/1408.1733v2), §1, after Theorem 1.1, p. 2 (arXiv v2).)
 
 *Needs:* Tau Ceti `WeierstrassCurve.Affine.canonicalHeightQuadratic`, Tau Ceti `WeierstrassCurve.Affine.Point.canonicalHeight_nsmul`, Mathlib `QuadraticMap`, Mathlib `TensorProduct`, Mathlib `QuadraticMap.map_smul`, Tau Ceti `WeierstrassCurve.Affine.Point.canonicalHeight_nonneg`, Tau Ceti `WeierstrassCurve.Affine.Point.canonicalHeight_eq_zero_iff_isOfFinAddOrder` (under `Northcott`).
+
+*In Tau Ceti:* `WeierstrassCurve.Affine.canonicalHeightRat`, `WeierstrassCurve.Affine.canonicalHeightRat_tmul`, `WeierstrassCurve.Affine.canonicalHeightRat_exists_unique`, `WeierstrassCurve.Affine.eq_canonicalHeightRat_iff`, `WeierstrassCurve.Affine.canonicalHeightRat_nonneg`, `WeierstrassCurve.Affine.neronTatePairingRat`.
 
 ### 0.3 The motivic centre s = 1 and the unitary centre s = 1/2
 
@@ -5094,7 +5096,7 @@ The rational adapter E(p,a)=(1+p−a)/p represents the untwisted good-prime fact
 
 For a weight-two newform f with trivial nebentypus and p ∤ N, E_p(f) = 1 − a_p/p + 1/p = (1 + p − a_p)/p is nonzero, by |σ(a_p)| ≤ 2√p < p + 1 for each complex embedding. For an elliptic curve E/ℚ with good reduction at p, E_p(E) = #Ẽ(𝔽_p)/p. For elliptic curves and p ≥ 7 its p-adic valuation is 0 if a_p = 1 and −1 otherwise. At p = 5 it is 0 when a₅ = 1 or −4, and −1 otherwise; no such rational-integer dichotomy is asserted for a general Hecke field. For general f, ∏_σ (1 + p − σ(a_p)) = #Ã_f(𝔽_p) ≥ 1. For a finite-order χ prime to p the twisted factor is 1 − χ^(-1)(p̄) a_p/p + χ^(-2)(p̄)/p, obtained from Brooks/BDP at χ′ = χN of infinity type (1, 1), where χ′(p̄) = pχ(p̄).
 
-Assume p ∤ N, so f has good reduction at p and ε_f(p) = 1. The Hasse bound |a_p| ≤ 2√p for elliptic curves (TauCetiRoadmap.EllipticCurves Layer 3. Tau Ceti `WeierstrassCurve.hasse_bound`) and the Ramanujan–Petersson bound for weight-two newforms (AutomorphicGaloisRepresentations §4.2 (Hilbert Ramanujan–Petersson, including F=ℚ)) give |a_p| < p + 1.
+Assume p ∤ N, so f has good reduction at p and ε_f(p) = 1. The Hasse bound |a_p| ≤ 2√p for elliptic curves (TauCetiRoadmap.EllipticCurves §3.4. Tau Ceti `WeierstrassCurve.hasse_bound`) and the Ramanujan–Petersson bound for weight-two newforms (AutomorphicGaloisRepresentations §4.2 (Hilbert Ramanujan–Petersson, including F=ℚ)) give |a_p| < p + 1.
 
 *Outline.* 1 + p − a_p = #Ẽ(𝔽_p) ≥ 1 for E (the identity is a point), or > 0 by |a_p| ≤ 2√p < p + 1. For elliptic curves and p ≥ 7, 1 ≤ #Ẽ(𝔽_p) ≤ p + 1 + 2√p < 2p. Hence divisibility by p occurs exactly at #Ẽ = p, and gives valuation zero. At p = 5 Hasse permits #Ẽ = 10 as well as 5; these correspond to a₅ = −4 and 1. Otherwise the numerator is prime to p and E_p has valuation −1. The χ-twisted factor is the specialisation of Brooks's (1 − χ^(-1)(p̄) a_p + χ^(-2)(p̄) ε_f(p) p) at a character of infinity type (1, 1), divided by the norm.
 
@@ -5102,7 +5104,7 @@ Assume p ∤ N, so f has good reduction at p and ε_f(p) = 1. The Hasse bound |a
 
 ([The Birch and Swinnerton-Dyer formula for elliptic curves of analytic rank one](https://arxiv.org/abs/1512.06894v1), §5.1.5, Proposition 5.1.6, p. 34; [Shimura curves and special values of p-adic L-functions](https://infoscience.epfl.ch/server/api/core/bitstreams/c151dcd9-ff05-4c82-90d5-de19eec6f189/content), §8.6, Proposition 8.12, p. 4239.)
 
-*Needs:* TauCetiRoadmap.EllipticCurves Layer 3, AutomorphicGaloisRepresentations §4.2 `Hilbert Ramanujan–Petersson`.
+*Needs:* TauCetiRoadmap.EllipticCurves §3.4, AutomorphicGaloisRepresentations §4.2 `Hilbert Ramanujan–Petersson`.
 
 ### 9.8 In weight two the p-adic Abel–Jacobi map is the formal logarithm
 

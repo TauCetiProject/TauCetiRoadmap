@@ -9,8 +9,7 @@ public import TauCeti.NumberTheory.ModularForms.Newforms.Fields
 
 **This file is not the roadmap.** The roadmap is `README.md`; this file states,
 against the pinned Mathlib and Tau Ceti, those of its headline theorems that are
-statable there. The pins are Mathlib 1b1ccf4b088b32fa3f23f2de1127433254a81e1e and
-Tau Ceti 2fd255d997f47c0b5d834ee416c7015d55444ce5.
+statable there.
 
 The density-one ordinary-prime theorem of README §7.7 is stated on Tau Ceti's
 actual classical newforms and coefficient fields. Ordinarity means that the
