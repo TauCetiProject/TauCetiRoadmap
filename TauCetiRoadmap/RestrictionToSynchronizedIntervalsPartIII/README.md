@@ -666,7 +666,7 @@ OAI26TSF §17, "Elementary tests for matrix invariance" (from p. 455), is the ma
 ## Downstream consumers
 
 - **RestrictionToSynchronizedIntervalsPartIV** (hearing of slot evaluations, branch stability, slot meshes, the guard theorem, radix synchronization, the probe law and budgets) uses the action of Z_G and torsion-freeness (1.3, 1.3(a)), discrete mean values and the size of function types (1.7, 1.7(a), 1.7(d)), readiness (2.11), the descent along forks (3.12, 3.12(b)), the turnstile of a paddle action (3.13(a)), the paddles and their count (4.15), and the marquee, cursors, reach, the exact length, the splice, cues, ports and the dial theorem (5.16–5.18 with 5.16(c), 5.18(a)–(d)).
-- **RestrictionToSynchronizedIntervalsPartV** (subquotients presented by relations, the bindings of a synchronized cut) uses the pencils of 1.2 and the telescoping on an interval with its quadratic and chunk forms (1.7(b)).
+- **RestrictionToSynchronizedIntervalsPartV** (subquotients presented by relations, the bindings of a synchronized cut) uses the telescoping on an interval with its quadratic and chunk forms (1.7(b)).
 - **RestrictionToSynchronizedIntervalsPartVI** (slot bindings, vertical and local actions, spreads, joints and lens bindings) uses the pencils of 1.2, with 1.2(d).
 - **RestrictionToSynchronizedIntervalsPartVII** (the rebased trial, its pages and totality, good cuts, the gain law, mesh sales, nets and the upgrade) uses the pencils of 1.2, with 1.2(d).
 - **RestrictionToSynchronizedIntervalsPartVIII** (transfer along a chute, the request to the flux theorem, the proofs of the headlines) uses marquees (5.16), the ports bound (5.18(c)) and the maps of 5.16–5.18.
