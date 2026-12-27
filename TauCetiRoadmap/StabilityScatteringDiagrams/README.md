@@ -21,9 +21,9 @@ Use small skeleta in a fixed universe, with stacks valued in groupoids in a larg
 
 ### 1.1 Exceptional coordinates
 
-For a full split exceptional sequence T₀,…,Tₙ in an essentially small k-linear triangulated category with finite total Ext, construct the isomorphism ℤ^(n+1) → K₀ sending the standard vectors to the classes. Require End(Tᵢ)=k, vanishing self Ext in every nonzero shift, vanishing from later to earlier in all shifts, and thick generation. Compute the Euler matrix by summing (−1)^p dim Hom(Tᵢ,Tⱼ[p]) over all integers (MAI Definition 2.28 and basis assertion immediately following, §2.6).
+For a full split exceptional sequence T₀,…,Tₙ in an essentially small k-linear triangulated category with finite total Ext, use the basis isomorphism from TriangulatedGenerationAndDecompositionsDictionary §3.1(iv), ℤ^(n+1) → K₀ sending the standard vectors to the classes. Require End(Tᵢ)=k, vanishing self Ext in every nonzero shift, vanishing from later to earlier in all shifts, and thick generation. Compute the Euler matrix by summing (−1)^p dim Hom(Tᵢ,Tⱼ[p]) over all integers (MAI Definition 2.28 and basis assertion immediately following, §2.6).
 
-Starting with X and working backwards through the sequence, take the evaluation map from the finite direct sum of shifts Tᵢ[p], one summand for each basis element of Hom(Tᵢ[p],X) in the current remainder. Replace the remainder by its cone. Exceptionality kills all maps from shifts of Tᵢ and semiorthogonality preserves the later vanishings. The final right orthogonal is zero by thick generation. The triangle relations give spanning and the unit triangular Euler matrix gives independence. No functorial choice of cones is required.
+Apply the exhaustion by cones of TriangulatedGenerationAndDecompositionsDictionary §3.1(ii)–(iii) to express X in the marked basis. Prove that the Euler matrix is upper unitriangular by semiorthogonality and the split endomorphism assumption. Pair the expansion of X with each Tᵢ on the left.
 
 - For X, solve the unit triangular system with right side χ(Tᵢ,X) for its coordinates.
 - An exact k-linear equivalence preserving the marking preserves coordinates and both Euler arguments.
@@ -32,7 +32,7 @@ Starting with X and working backwards through the sequence, take the evaluation 
 
 - An empty full sequence gives K₀=0. For a single exceptional object its shift has coordinate −1, ruling out unsigned total dimension.
 
-*Needs:* GrothendieckEulerForms §2.4.
+*Needs:* TriangulatedGenerationAndDecompositionsDictionary §3.1, GrothendieckEulerForms §2.4.
 
 ### 1.2 The shifted module heart
 
@@ -51,11 +51,11 @@ Truncate the endomorphism dg algebra through degree zero cycles and project to H
 
 ### 1.3 The seed from the heart
 
-In a bounded length heart with finitely many simples use their classes eᵢ as basis and nonzero nonnegative combinations as N⁺. For the Euler form and seed assume additionally that the ambient category is k-linear with finite total Ext as in §1.1, so that Σ_{p∈ℤ} dimₖ Hom(X,Y[p]) is finite for every pair X,Y. For the split module realization of §1.2 identify this basis with the shifted Euler duals. Take all vertices mutable and all multipliers one. Set ε=χ−χᵀ and Bᵢⱼ=βᵢⱼ=εⱼᵢ. In the derived module realization use all Ext degrees in χ. Separately, for finite quivers without relations use the dimension-vector lattice whether or not the vertex simples exhaust the simples. The arrow differential computes the Euler pairing there, giving βᵢⱼ equal to arrows i → j minus arrows j → i (MAI Remark 2.31 and §5.2, MOU §3.3.1 (seed comparison)).
+In a bounded length heart with finitely many simples use their classes eᵢ as basis and nonzero nonnegative combinations as N⁺. For the Euler form and seed assume additionally that the ambient category is k-linear with finite total Ext as in §1.1, so that `Σ_{p∈ℤ} dimₖ Hom(X,Y[p])` is finite for every pair X,Y. For the split module realization of §1.2 identify this basis with the shifted Euler duals. Take all vertices mutable and all multipliers one. Use `skewEuler` for β. Set ε=χ−χᵀ and Bᵢⱼ=βᵢⱼ=εⱼᵢ. In the derived module realization use all Ext degrees in χ. Separately, for finite quivers without relations use the dimension-vector lattice whether or not the vertex simples exhaust the simples. The arrow differential computes the Euler pairing there, giving βᵢⱼ equal to arrows i → j minus arrows j → i (MOU §3.3.1 (seed comparison)).
 
 Use the bounded-heart K₀ isomorphism with inverse given by alternating heart cohomology. Apply composition multiplicities and the left-module resolution. For bound modules compare derived and abelian Ext by projective resolutions.
 
-- On vectors a,b the hereditary value is Σ aᵢbᵢ−Σ_{i→j} aᵢbⱼ.
+- On vectors a,b the hereditary value is `Σ aᵢbᵢ−Σ_{i→j} aᵢbⱼ`.
 - Relabelling permutes both matrix indices and the positive span. Using β as a quantum frame additionally requires the compatible-pair equation Bᵀβ=D with D positive diagonal in the square convention.
 
 **Checks.**
@@ -70,7 +70,7 @@ Use the bounded-heart K₀ isomorphism with inverse given by alternating heart c
 
 For finite-dimensional representations of a finite quiver without relations, prove derived reflection at any sink or source, allowing cycles away from that vertex. For the simple list restrict to the extension closure of the vertex simples, equivalently representations annihilated by all sufficiently long paths. The reflection functors preserve this restriction since a path through the reflecting vertex can only start or end there. At a sink k in this restriction, the reflected module heart inside the old bounded derived category is generated under extensions by Sₖ[1] and the universal extensions 0 → Sₖ⊗Ext¹(Sᵢ,Sₖ)ᵛ → Uᵢ → Sᵢ → 0 for i≠k, classified by the identity. These are its simples. The new basis is −eₖ and eᵢ+[−εᵢₖ]₊eₖ. At a source the inverse uses Sₖ[−1] and universal coextensions 0 → Sᵢ → Vᵢ → Sₖ⊗Ext¹(Sₖ,Sᵢ) → 0, with [εᵢₖ]₊. Iterate along admissible sequences using the new span each time (MOU Theorem 4.9 and §4.1 (derived hereditary lift)).
 
-On complexes replace the sink by the fibre of the incoming sum, with projection arrows. The inverse replaces the new source by the cone of its outgoing map. Fibre–cone triangles recover each complex naturally, and vertexwise acyclic complexes stay acyclic. On the full category the inverse heart consists of the extension closure of objects with surjective incoming sum and shifted sink sums in the tilt with torsion class Hom(−,Sₖ)=0 and free class add Sₖ. Indeed the kernel of the outgoing map splits off copies of the source simple. Apply the cone to the vertex simples and read the identity extension on arrow coordinates. Dualize for a source.
+On complexes replace the sink by the fibre of the incoming sum, with projection arrows. The inverse replaces the new source by the cone of its outgoing map. Fibre–cone triangles recover each complex naturally, and vertexwise acyclic complexes stay acyclic. On the full category the inverse heart consists of the extension closure of objects with surjective incoming sum and shifted sink sums. This is the shift by [1] of the tilt of BridgelandStability §7.1, namely `⟨F[1], T⟩` for `T = {X | Hom(X,Sₖ)=0}` and `F = add Sₖ`. Indeed the kernel of the outgoing map splits off copies of the source simple. Apply the cone to the vertex simples and read the identity extension on arrow coordinates. Dualize for a source.
 
 **Checks.**
 
@@ -84,7 +84,7 @@ For two arrows 1 → 2 the reflected simples have classes (1,2) and (0,−1). Th
 
 ### Dependencies
 
-GrothendieckEulerForms §§2.4, 2.5, 4.2, 4.4, DGAInfinity §§1.2, 5.4, 5.5, 6.3, 6.4, 10.2, BridgelandStability §§1.1, 3.3, 7.1, 8.2, RepresentationTheory/QuiverRepresentations §§1.1, 3.3, 4.1, 4.2, ClusterAlgebras §§1.5, 3.1, 3.2, Tau Ceti `TauCeti.extEuler_eq_eulerForm_dimVector`, Tau Ceti `TauCeti.isEulerAdmissibleOn_isFG_pathAlgebra`, EtaleDualityAndPerverseSheaves §2.3.
+TriangulatedGenerationAndDecompositionsDictionary §3.1, GrothendieckEulerForms §§2.4, 2.5, 4.2, 4.4, DGAInfinity §§1.2, 5.4, 5.5, 6.3, 6.4, 10.2, BridgelandStability §§1.1, 3.3, 7.1, 8.2, RepresentationTheory/QuiverRepresentations §§1.1, 3.3, 4.1, 4.2, ClusterAlgebras §§1.5, 3.1, 3.2, Tau Ceti `TauCeti.extEuler_eq_eulerForm_dimVector`, Tau Ceti `TauCeti.isEulerAdmissibleOn_isFG_pathAlgebra`, EtaleDualityAndPerverseSheaves §2.3.
 
 ## Layer 2: Hall products and the middle factor
 
@@ -102,11 +102,11 @@ Use charge θ+i size. Its phase increases with μ. Length supplies existence and
 
 - The split sum S₁⊕S₂ at (−1,1) has total zero but the subobject S₁ has weight −1. The nonsplit arrow has only S₂ proper nonzero, of weight 1.
 
-*Needs:* BridgelandStability §§2.1, 3.4, 8.2, ScatteringDiagrams §0.1.
+*Needs:* BridgelandStability §2.1, ScatteringDiagrams §0.1.
 
 ### 2.2 Convolution on flags
 
-Construct the size-completed graded Hall algebra with (f∗g)(X)=Σ_{U⊂X} f(X/U)g(U) on rational isomorphism-invariant functions when flags, Hom and Ext¹ are finite. Over ℂ use finite type Artin stack classes with affine stabilizers over the object stack in each degree, with quasi-compact diagonal throughout the geometric presentations, scissors and equal-fibre Zariski fibration relations after scheme pullback. Require algebraic finite type exact flag correspondences realizing the exact flags in families, with zero stack a point, grading open and closed, and closure under the indicated fibre products. Pull back exterior products along (quotient,subobject) and compose with the middle-object map (BRI Definition 5.1 and §§5.2–5.6).
+Construct the size-completed graded Hall algebra with `(f∗g)(X)=Σ_{U⊂X} f(X/U)g(U)` on rational isomorphism-invariant functions when flags, Hom and Ext¹ are finite. Over ℂ use the relative group `K(St/𝔐)` of DonaldsonThomasTheoryDictionary §6.1. For quivers take the opposite of its §6.2 product on the flags of §4.2. Explicitly, `f ∗ g = g ⋅ f` because `⋅` takes the subobject first. Complete by size. For a general graded length category use finite type Artin stack classes with affine stabilizers over the object stack in each degree, with quasi-compact diagonal throughout the geometric presentations, scissors and equal-fibre Zariski fibration relations after scheme pullback. Require algebraic finite type exact flag correspondences realizing the exact flags in families, with zero stack a point, grading open and closed, and closure under the indicated fibre products. Pull back exterior products along (quotient,subobject) and compose with the middle-object map (BRI Definition 5.1 and §§5.2–5.6).
 
 Base change preserves the two relations. Both triple convolutions classify U⊂V⊂X with factors X/V,V/U,U. Positive degree products raise size, so after rationalization exponential and logarithm identify the positive commutator BCH group with one plus positive terms.
 
@@ -119,11 +119,11 @@ Base change preserves the two relations. Both triple convolutions classify U⊂V
 - Over 𝔽₂ the product of two line indicators on a plane is 3, its number of lines. Counting ordered bases would give 6.
 - Over 𝔽₂ the three-dimensional space gives 7·3=21 complete flags by either parenthesization. Forgetting the intermediate plane would give 7.
 
-*Needs:* §2.1, SchemeAndStackFoundations §§1.18, 1.19, 1.20, 1.21, ScatteringDiagrams §§0.2, 0.3, 0.4, 0.5.
+*Needs:* §2.1, DonaldsonThomasTheoryDictionary §§4.2, 6.1, 6.2, SchemeAndStackFoundations §§1.18, 1.19, 1.20, 1.21, ScatteringDiagrams §§0.2, 0.3, 0.4, 0.5.
 
 ### 2.3 Quiver strata
 
-For every finite quiver over ℂ, including loops and oriented cycles, use dimension-vector grading and realize the degree stacks by [∏ Hom(ℂᵈⁱ,ℂᵈʲ)/∏ GL(dᵢ)] with one factor per arrow. Construct all exact flag stacks and prove that the strata of given Harder–Narasimhan type are constructible and have the same relative class as the corresponding semistable flag stacks (BRI §§4.2–4.5, §5.2, Lemmas 6.2–6.3 and proof of Proposition 6.4 (20)).
+For every finite quiver over ℂ, including loops and oriented cycles, use dimension-vector grading and use the representation and flag stacks of DonaldsonThomasTheoryDictionary §4.2, with degree stacks [∏ Hom(ℂᵈⁱ,ℂᵈʲ)/∏ GL(dᵢ)] with one factor per arrow. For the opposite product of §2.2 applied to these stacks, prove that the strata of given Harder–Narasimhan type are constructible and have the same relative class as the corresponding semistable flag stacks (BRI §§4.2–4.5, §5.2, Lemmas 6.2–6.3 and proof of Proposition 6.4 (20)).
 
 For finitely many path relations restrict to their closed zero locus. In a product of vertex flags impose arrow invariance by vanishing of the maps to quotient bundles. Destabilizing incidence projects closed by projectivity, hence semistability is open. Frame the successive quotients locally to obtain the exact correspondences. For each type the semistable incidence over the representation variety is injective on geometric points by uniqueness. Prove piecewise isomorphism in characteristic zero by taking reduced closures, passing to the generic finite degree-one field extension on each dominant component and shrinking to the isomorphism locus. The maximal such open over a dense image is invariant under base change of frames. Induct on the invariant complement and descend scissors. Stabilizers are closed matrix subgroups.
 
@@ -131,7 +131,7 @@ For finitely many path relations restrict to their closed zero locus. In a produ
 
 - For one arrow of dimension (1,1) the subspace type (1,0) occurs exactly on the closed zero-arrow locus. Omitting incidence would give the whole affine line.
 
-*Needs:* §2.1, §2.2, RepresentationTheory/QuiverRepresentations §1.1, SchemeAndStackFoundations §§1.1, 1.21, 2.6, AlgebraicModuliForArithmeticGeometry §§1.3, 1.7.
+*Needs:* §2.1, §2.2, RepresentationTheory/QuiverRepresentations §1.1, DonaldsonThomasTheoryDictionary §§4.2, 6.1, 6.2, SchemeAndStackFoundations §§1.1, 1.21, 2.6, AlgebraicModuliForArithmeticGeometry §§1.3, 1.7.
 
 ### 2.4 Consistent Hall walls
 
@@ -151,13 +151,13 @@ For 1 → 2 at (1,−1), the identity arrow has highest slope subobject S₂ and
 
 ### Dependencies
 
-BridgelandStability §§2.1, 3.4, 8.2, ScatteringDiagrams §§0.1, 0.2, 0.3, 0.4, 0.5, 1.2, 2.1, 2.2, 2.3, SchemeAndStackFoundations §§1.1, 1.18, 1.19, 1.20, 1.21, 2.6, RepresentationTheory/QuiverRepresentations §1.1, AlgebraicModuliForArithmeticGeometry §§1.3, 1.7.
+BridgelandStability §2.1, ScatteringDiagrams §§0.1, 0.2, 0.3, 0.4, 0.5, 1.2, 2.1, 2.2, 2.3, DonaldsonThomasTheoryDictionary §§4.2, 6.1, 6.2, SchemeAndStackFoundations §§1.1, 1.18, 1.19, 1.20, 1.21, 2.6, RepresentationTheory/QuiverRepresentations §1.1, AlgebraicModuliForArithmeticGeometry §§1.3, 1.7.
 
 ## Layer 3: Weights, masses and the Euler twist
 
 ### 3.1 Weights on stack classes
 
-Extend W(X)=Σᵢ,ₙ(−1)ⁱ(−y)ⁿ dim grⁿ_W Hⁱ_c(X,ℚ), with i the cohomological index, from complex varieties to a ring homomorphism on classes of finite type complex Artin stacks with affine stabilizers and quasi-compact diagonal, valued in ℚ(y). For [U/GLᵣ] use W(U)/∏_{j=0}^{r−1}(y²ʳ−y²ʲ) (EKE Theorem 1.2 and proof, KRE Lemma 4.5.1 and Proposition 4.5.2, BRI §5.3, DM §6.3.1).
+Extend W(X)=Σᵢ,ₙ(−1)ⁱ(−y)ⁿ dim grⁿ_W Hⁱ_c(X,ℚ), with i the cohomological index, from complex varieties to a ring homomorphism on classes of finite type complex Artin stacks with affine stabilizers and quasi-compact diagonal, valued in ℚ(y). For [U/GLᵣ] use `W(U)/∏_{j=0}^{r−1}(y²ʳ−y²ʲ)` (EKE Theorem 1.2 and proof, KRE Lemma 4.5.1 and Proposition 4.5.2, BRI §5.3, DM §6.3.1).
 
 Strict localization and the exterior product give scissors and multiplication. For a finite type quasi-separated space use an étale presentation by a finite disjoint union of affines. On a dense affine piece of the reduced atlas the étale equivalence relation has finite generic fibres. Shrink to make both projections finite étale by clearing denominators in the finite generic algebras and removing components over proper closed subsets. Remove the saturations of bad loci inside this presentation, which remain lower dimensional by quasi-finiteness. On the resulting saturated open, choose an affine open containing one whole finite orbit inside the original affine atlas. Shrink to a saturated principal open by taking the norm of a denominator along the relation (the orbit product is invariant and nonzero on that orbit). Apply the affine fppf coequalizer to this restricted finite étale relation. Induct on the complement to stratify by schemes.
 
@@ -183,7 +183,7 @@ Let the first factor F parametrize quotients and the second G subobjects, with c
     I(F ∗ G) = I(F) I(G),    I(F) = y^χ(a,a) M(F) Xᵃ,
     Xᵃ Xᵇ = y^(χ(b,a)−χ(a,b)) X^(a+b).
 
-Integrate the flag correspondence over its ends. The exponent left after dividing by the two individual twists is χ(a+b,a+b)−χ(a,a)−χ(b,b)−2χ(a,b)=χ(b,a)−χ(a,b). Prove the formula is additive over disjoint strata, compatible with degree truncation and valid for two supported series whenever the condition holds for every participating pair of degrees. For an ordered filtration, prove the iterated formula by requiring the condition at each cut between a partial product and the next factor. Checking it only on successive individual factors is insufficient.
+Integrate the flag correspondence over its ends. The exponent left after dividing by the two individual twists is χ(a+b,a+b)−χ(a,a)−χ(b,b)−2χ(a,b)=χ(b,a)−χ(a,b). Prove the formula is additive over disjoint strata, compatible with degree truncation and valid for two supported series whenever the condition holds for every participating pair of degrees. For an ordered filtration, prove the iterated formula by requiring the condition at each cut between a partial product and the next factor. Checking it only on successive individual factors is insufficient. The signatures `integrated`, `integrated_extension` and `integrated_strata` check the twist for one degree, one extension and a finite sum of strata. Compare BRI Theorem 11.1 for the quiver integration homomorphism.
 
 Deduce the following comparison. Let C, U and V be isomorphism-invariant collections containing zero. Require the Hall identity 1_C = 1_V ∗ 1_U in the model of §2.2 and the relative mass condition on V × U. To obtain the identity from a unique filtration, prove both that every extension with quotient in V and subobject in U has middle term in C and that forgetting these flags gives the indicator of C in counts or its relative class in the geometric model. Then its integrated series is I(V) I(U). In the opposite torus this is I(U) ∘ I(V). If U has nonnegative weight and V nonpositive weight, the zero-weight factor in the latter order is I(U₀) ∘ I(V₀). This follows by separating the positive part of the first factor and the negative part of the second, retaining the order of the two zero parts. Prove naturality for exact equivalences transporting these flags, the masses and the Euler pairing. The theorem requires no multiplication rule on pairs outside V × U.
 
@@ -199,7 +199,7 @@ Deduce the following comparison. Let C, U and V be isomorphism-invariant collect
 
 For a finite quiver without relations with zero potential and finite dimensional ends A,B of dimensions a,b, the fibre of exact sequences with identified quotient A and subobject B has weight y^(−2χ(a,b)) over ℂ and groupoid mass q^(−χ(a,b)) over 𝔽_q. The geometric factor applies after arbitrary finite type base change by end families in the Hall model (BRI §5.4 and (9), DM (76) and (93) (extension calculation)).
 
-Use RepresentationTheory/QuiverRepresentations §4.1 and the Tau Ceti arrow extensions for the fibrewise Hom differential, extension classification and Euler identity, including cycles. In families split the vertex sequences locally. The extension stack is the quotient of the off-diagonal entries ⊕_{i→j} Hom(Aᵢ,Bⱼ) by translations from ⊕ᵢ Hom(Aᵢ,Bᵢ) via f ↦ (Bα fᵢ−fⱼ Aα). Changes of splitting give the descent maps and the kernel gives the stabilizers. This presentation pulls back with the ends. Apply the vector quotient formula to the two bundles, or orbit–stabilizer for counts.
+Use RepresentationTheory/QuiverRepresentations §4.1 and the Tau Ceti arrow extensions for the fibrewise Hom differential, extension classification and Euler identity, including cycles. In families split the vertex sequences locally. The extension stack is the quotient of the off-diagonal entries `⊕_{i→j} Hom(Aᵢ,Bⱼ)` by translations from ⊕ᵢ Hom(Aᵢ,Bᵢ) via f ↦ (Bα fᵢ−fⱼ Aα). Changes of splitting give the descent maps and the kernel gives the stabilizers. This presentation pulls back with the ends. Apply the vector quotient formula to the two bundles, or orbit–stabilizer for counts.
 
 **Checks.**
 
@@ -252,9 +252,9 @@ For a single vertex without loops the extension fibre of a line by a line is the
 
 ### 4.1 The vertex series
 
-For a vertex i without a loop in a finite free-path quiver with zero potential, suppose the positive classes of weight zero are exactly the positive multiples of eᵢ. Then the integrated series is E(X^(eᵢ)) with log E(x)=Σ_{r≥1}(−1)^(r−1)xʳ/(r(yʳ−y⁻ʳ)). This holds in both realizations (MOU (3.10), DM (18) and Example 7.2 for the noncentral loop distinction).
+For a vertex i without a loop in a finite free-path quiver with zero potential, suppose the positive classes of weight zero are exactly the positive multiples of eᵢ. Then the integrated series is E(X^(eᵢ)) with `log E(x)=Σ_{r≥1}(−1)^(r−1)xʳ/(r(yʳ−y⁻ʳ))`. This holds in both realizations (MOU (3.10), DM (18) and Example 7.2 for the noncentral loop distinction).
 
-In dimension r eᵢ every arrow map vanishes and all subobjects have weight zero. The rth coefficient is y^(r²)/∏_{j<r}(y^(2r)−y^(2j)) by BGLᵣ. The ratio to the preceding coefficient is y/(y^(2r)−1). Thus E(y²x)=(1+yx)E(x), identifying the supplier series. Compare logarithms. All positive-index denominators are nonzero for the indeterminate and for q>1.
+In dimension r eᵢ every arrow map vanishes and all subobjects have weight zero. The rth coefficient is `y^(r²)/∏_{j<r}(y^(2r)−y^(2j))` by BGLᵣ. The ratio to the preceding coefficient is y/(y^(2r)−1). Thus E(y²x)=(1+yx)E(x), identifying the supplier series. Compare logarithms. All positive-index denominators are nonzero for the indeterminate and for q>1.
 
 **Checks.**
 
@@ -265,7 +265,7 @@ In dimension r eᵢ every arrow map vanishes and all subobjects have weight zero
 
 ### 4.2 The independent quantum completion
 
-For any finite basis and integral alternating ε use the positive simple cone and β=−ε. Construct the consistent completion with full hyperplanes eᵢ⊥ labelled E(X^(eᵢ)) defined independently by E(0)=1 and E(y²x)=(1+yx)E(x), all corrections outgoing, unique up to path equivalence. Use weight space with direction ρ(d)=ε(d,−), normal d and incoming test ρ(d) in the closed wall cone (MOU Definition 3.4 and (3.10), DM Definition 7.3 (weight-space realization)).
+For any finite basis and integral alternating ε use the positive simple cone and β=−ε. Construct the consistent completion with full hyperplanes eᵢ⊥ labelled E(X^(eᵢ)) defined independently by E(0)=1 and E(y²x)=(1+yx)E(x), all corrections outgoing, unique up to path equivalence. Use weight space with direction ρ(d)=ε(d,−), normal d and incoming test ρ(d) in the closed wall cone (MOU Definition 3.4 and (3.10), DM §7.1 before (93) (weight-space realization)).
 
 Use the full degree line for nonzero normals proportional to d and zero otherwise. Here a generic path has endpoints off the support, meets walls transversely away from joints and boundaries, and passes the finite-order tests at every cutoff. The bracket normal for d,e is proportional to β(d,e)(d+e), and the bracket vanishes when this scalar is zero. Apply directed completion. For faithful conjugation extend β on N⊕Nᵛ by β((a,u),(b,v))=β(a,b)+v(a)−u(b). Act on all Laurent probes with positive degree shifts tracked separately. A nonzero leading degree d is detected by some v(d)≠0, also after exponentiation.
 
@@ -280,7 +280,7 @@ Use the full degree line for nonzero normals proportional to d and zero otherwis
 
 ### 4.3 Recognition by incoming semistable factors
 
-Take the lattice, positive cone and alternating form of §4.2, allowing directed cycles and a radical. First suppose a continuous graded integration carries the Hall products of §2.4 into the completed quantum torus with the specified skew twist. At each finite cutoff subdivide by the finitely many possible subobject and object dimension hyperplanes. The signs in §2.1 show that the semistable loci are constant on each relatively open cell. Require integration to be independent of the weight chosen in that cell and compatible with truncation. Require the following two tests in the torus.
+Take the lattice, positive cone and alternating form of §4.2, allowing directed cycles and a radical. First suppose a continuous graded integration carries the Hall products of §2.4 into the completed quantum torus with the specified skew twist. At each finite cutoff subdivide by the finitely many possible subobject and object dimension hyperplanes. The signs in §2.1 show that the semistable loci are constant on each relatively open cell. Require integration to be independent of the weight chosen in that cell and compatible with truncation. Require the following two tests in the torus (compare the incoming walls of genteel quivers in DM Definition 7.3).
 
 - On the generic pieces of each vertex hyperplane the series supported on multiples of that vertex is E.
 - For every primitive mixed d visible at this cutoff and every generic facet in d⊥ whose closure contains ρ(d), the integrated semistable factor on the d-ray is the identity modulo the cutoff.
@@ -293,7 +293,7 @@ Require in the restricted case that each factor be assigned by the same degreewi
 
 - If ρ(d)=0 every closed conical facet contains it. For such a mixed primitive class the second test forbids every nontrivial generic factor on its ray.
 
-- For a finite acyclic quiver without relations use §3.3 and §4.1. On a mixed support with an edge choose a source i incident to an outgoing edge. Every representation has quotient Sᵢ but ε(d,eᵢ)>0, excluding semistability near the incoming direction. On edgeless mixed support every vertex summand would need weight zero, impossible on a generic facet. This verifies both tests.
+- For a finite acyclic quiver without relations use §3.3 and §4.1 (compare BRI Theorem 1.5 and §11.5 for the classical diagram). On a mixed support with an edge choose a source i incident to an outgoing edge. Every representation has quotient Sᵢ but ε(d,eᵢ)>0, excluding semistability near the incoming direction. On edgeless mixed support every vertex summand would need weight zero, impossible on a generic facet. This verifies both tests.
 
 *Needs:* §2.4, §3.1a, §4.2, ScatteringDiagrams §§2.3, 2.4, 3.4.
 
@@ -315,7 +315,7 @@ Write L₊,L₋ from the new lattice to the old for columns −eₖ and eᵢ+[±
 
 Give a categorical criterion for the open identifications. At each generic weight in either open half require an exact equivalence between the old and new categories of weight-zero semistables inducing the indicated class map. Require it to preserve the families with their integrated weights, or the counting masses and diagonal Euler twists. It then identifies the two integrated factors degree by degree. In the geometric case an equivalence on closed points alone does not establish equality of weights. Apply §4.3 separately when transporting this statement to seed diagrams.
 
-Subtract columns to get the shear. Each change preserves the mutated skew matrix and the weight pairing. Apply the label equalities on the two halves. At a generic seam only the vertex survives and θ′ₖ=−θₖ, with L±e′ₖ=−eₖ. Concatenate in reverse chronological order. Work with the finite union of both cutoff tests pulled to each half, using equivalence of lattice norms on the common effective cones. This avoids applying a single substitution to a completed product across the seam. Since m=−θ, the positive θ chart uses MOU’s minus mutation, which adds [βᵢₖ]₊eₖ. A path with no seam uses just T₀(P₀). Deduce equality of normalized logarithm coefficients in corresponding degrees on either open half by applying the substitution to the logarithm at finite order. Iterate along any finite sequence of compatible charts with the indicated degree changes, recording the crossing sign at each seam.
+Subtract columns to get `shear` and check `shear_preserves` on the old lattice. Each change preserves the mutated skew matrix and the weight pairing. Apply the label equalities on the two halves. At a generic seam only the vertex survives and θ′ₖ=−θₖ, with L±e′ₖ=−eₖ. Concatenate in reverse chronological order. Work with the finite union of both cutoff tests pulled to each half, using equivalence of lattice norms on the common effective cones. This avoids applying a single substitution to a completed product across the seam. In MOU §4.1.3 take `{sᵢ,sⱼ}=Bᵢⱼ=βᵢⱼ`, so `1 → 2` gives `B₁₂=1` and at the sink 2 the positive chart sends `e′₁` to `e₁+e₂`. Since m=−θ, the positive θ chart uses MOU’s minus mutation, which adds [βᵢₖ]₊eₖ. A path with no seam uses just T₀(P₀). Deduce equality of normalized logarithm coefficients in corresponding degrees on either open half by applying the substitution to the logarithm at finite order. Iterate along any finite sequence of compatible charts with the indicated degree changes, recording the crossing sign at each seam.
 
 **Checks.** The examples here additionally use §4.4.
 
@@ -336,7 +336,7 @@ For 1 → 2 cross the sink first in the opposite-chamber calculation. At (−1,1
 
 ### 5.1 Logarithms and multiple covers
 
-Define C_d=h[Xᵈ]log g for the combined positive germ on a ray. For semistable coefficients A_b=[Xᵇ](g−1) prove C_d=h Σ_{j≥1}(−1)^(j−1) Σ_{b₁+⋯+bⱼ=d} A_{b₁}⋯A_{bⱼ}/j with all bᵢ positive. Over ℚ(y) separate unique rational functions Ω_b(y) by C_d=Σ_{r≥1, r b=d} (−1)^(r−1) h Ω_b((−1)^(r−1)yʳ)/(r(yʳ−y⁻ʳ)) (DM (18), (24)–(26), (88), (93) and Corollary 6.20 (formal separation)).
+Define C_d=h[Xᵈ]log g for the combined positive germ on a ray. For semistable coefficients A_b=[Xᵇ](g−1) prove `C_d=h Σ_{j≥1}(−1)^(j−1) Σ_{b₁+⋯+bⱼ=d} A_{b₁}⋯A_{bⱼ}/j` with all bᵢ positive. Over ℚ(y) separate unique rational functions Ω_b(y) by `C_d=Σ_{r≥1, r b=d} (−1)^(r−1) h Ω_b((−1)^(r−1)yʳ)/(r(yʳ−y⁻ʳ))` (DM (18), (24)–(26), (88), (93) and Corollary 6.20 (formal separation)).
 
 The ray twist vanishes. Expand the ordinary logarithm and then the signed Adams exponential in the variable −y⁻¹. Equivalently the r=1 term is Ω_d and all others have smaller size, giving existence and uniqueness over ℚ(y). A proved integral refined decomposition identifies Ω by uniqueness. Only after removing the explicit r>1 terms does that hypothesis give Laurent integrality.
 
@@ -368,9 +368,9 @@ A proper equal-slope subobject would split d into two positive multiples. This e
 
 ### 5.3 A regular Lie algebra
 
-Over R={f/g in ℚ(y) with Laurent numerator and denominator and g(1)≠0}, take positive degree basis D_d=Xᵈ/h in the rational torus. Construct the graded Lie algebra and its action on monomials with [D_a,D_b]=[β(a,b)]ᵧ D_{a+b} and D_a(Xᵇ)=[β(a,b)]ᵧ X^(a+b), where [m]ᵧ=(yᵐ−y⁻ᵐ)/h. Evaluation at one gives the skew Lie algebra and the Poisson action with coefficient β(a,b) (DM §§2.2.3–2.2.4 (local basis), MOU Theorem 3.10).
+Over R={f/g in ℚ(y) with Laurent numerator and denominator and g(1)≠0}, take positive degree basis D_d=Xᵈ/h in the rational torus. Construct the graded Lie algebra and its action on monomials with `[D_a,D_b]=[β(a,b)]ᵧ D_{a+b}` and D_a(Xᵇ)=[β(a,b)]ᵧ X^(a+b), where `[m]ᵧ` denotes `TauCeti.laurentEval y (TauCeti.laurentQuantumInteger m)`. Evaluation at one gives the skew Lie algebra and the Poisson action with coefficient β(a,b) (DM §§2.2.3–2.2.4 (local basis), MOU Theorem 3.10).
 
-For m>0 the quotient is Σ_{i=0}^{m−1} y^(m−1−2i). Use zero for m=0 and oddness for m<0. Restrict commutators and inner derivations along the injection into the field. Bilinearity of β gives the specialized Leibniz rule.
+`TauCeti.sub_inv_mul_laurentEval_laurentQuantumInteger` gives `h [m]ᵧ = yᵐ−y⁻ᵐ`, fixing the sign in `monomial_commutator`. Use `TauCeti.laurentQuantumInteger_natCast_eq_sum` for the positive expansion and `TauCeti.laurentEval_one_laurentQuantumInteger` for specialization. Restrict commutators and inner derivations along the injection into the field. Bilinearity of β gives the specialized Leibniz rule.
 
 - Scalar extension to ℚ(y) identifies each line with the full quantum line and exponential action with conjugation.
 - The same formulas on the extended lattice give coefficient v(a) on a pure dual probe after evaluation.
@@ -379,7 +379,7 @@ For m>0 the quotient is Σ_{i=0}^{m−1} y^(m−1−2i). Use zero for m=0 and od
 
 - For β₁₂=3 both bracket and action have coefficient y²+1+y⁻², specializing to 3. Swapping the arguments gives −3 and a radical pair gives zero.
 
-*Needs:* §4.2, ScatteringDiagrams §§0.2, 0.6, 4.2, 4.3.
+*Needs:* §4.2, ScatteringDiagrams §§0.2, 0.6, 4.2, 4.3, Tau Ceti `TauCeti.laurentQuantumInteger`, Tau Ceti `TauCeti.sub_inv_mul_laurentEval_laurentQuantumInteger`, Tau Ceti `TauCeti.laurentEval_one_laurentQuantumInteger`.
 
 ### 5.4 Specialization of transport
 
@@ -399,7 +399,7 @@ Two arrows give the stable quotient ℙ¹ for dimension (1,1) and weight (−1,1
 
 ### Dependencies
 
-§4.1, §4.2, §2.1, §3.1, ScatteringDiagrams §§0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 2.3, 3.3, 3.4, 4.2, 4.3, StackPointsAndResidualGerbes §2.2, ClusterAlgebras §5.1.
+§4.1, §4.2, §2.1, §3.1, ScatteringDiagrams §§0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 2.3, 3.3, 3.4, 4.2, 4.3, StackPointsAndResidualGerbes §2.2, ClusterAlgebras §5.1, Tau Ceti `TauCeti.laurentQuantumInteger`, Tau Ceti `TauCeti.sub_inv_mul_laurentEval_laurentQuantumInteger`, Tau Ceti `TauCeti.laurentEval_one_laurentQuantumInteger`.
 
 ## Layer 6: Stable families and moduli groupoids
 
@@ -431,7 +431,7 @@ Relatively perfect means pseudo-coherent with finite Tor amplitude over the base
 
 ### 6.3 From stable families to a wall coefficient
 
-Suppose a moduli stack of stable objects over ℂ admits a universal family over a finite type variety M, with scalar automorphisms in families. Require that every family be locally a pullback along its classifying map to M in the fppf topology and that scalar automorphisms act by the usual line twists. Prove the stack is M×B𝔾ₘ. The sheaf of isomorphisms from the pullback is a scalar torsor. Twisting the pullback by this torsor recovers the family by descent, naturally in the base and with all automorphisms.
+Suppose a moduli stack of stable objects over ℂ admits a universal family over a finite type variety M, with scalar automorphisms in families. Require that every family be locally a pullback along its classifying map to M in the fppf topology and that scalar automorphisms act by the usual line twists. Prove the stack is M×B𝔾ₘ. The sheaf of isomorphisms from the pullback is a scalar torsor. Twisting the pullback by this torsor recovers the family by descent, naturally in the base and with all automorphisms. For the universal family in the primitive dimension-vector case see MAI Remark 2.20(4).
 
 Transport through the equivalence of §6.2 when present. Suppose the degree-d coefficient of an integrated middle factor is the Euler-twisted weight of this stack, and d is indecomposable in its positive support monoid. Prove its normalized logarithm contributes y^(χ(d,d)−1)W(M). Apply §5.2 after dividing by the scalar weight. The same computation requires only a piecewise weight identity if no global universal family is given.
 
@@ -455,11 +455,11 @@ For a new heart, use §3.1a for the filtrations that enter the calculation and �
 
 ## Scope and ownership
 
-DGAInfinity §§5.5, 6.3–6.4 and 10.2 and GrothendieckEulerForms §§2.4–2.5 supply the underlying derived and Euler theory. The exceptional marking and its shifted simple basis are the comparison here. RepresentationTheory/QuiverRepresentations §4.2 owns ordinary reflection. The tilt comparison above takes place in the derived category. A braid move on projectives represents a seed move only with the corresponding shifted dual heart and the simple-class identities of §1.4.
+TriangulatedGenerationAndDecompositionsDictionary §3.1 supplies the exceptional basis. DGAInfinity §§5.5, 6.3–6.4 and 10.2 and GrothendieckEulerForms §§2.4–2.5 supply the underlying derived and Euler theory. The exceptional marking and its shifted simple basis are the comparison here. RepresentationTheory/QuiverRepresentations §4.2 owns ordinary reflection. The tilt comparison above takes place in the derived category. A braid move on projectives represents a seed move only with the corresponding shifted dual heart and the simple-class identities of §1.4.
 
 BridgelandStability §§2.1 and 7.1 supply stability and the tilt interface. ScatteringDiagrams §§2.3, 3.1–3.4 and 4.2–4.3 own reconstruction, completion, principal actions and the quantum torus with its dilogarithm. ClusterAlgebras §§3.1–3.2 and 5.1 own signed mutation and classical cluster scattering. Here the KS degree is retained even when the ordinary inner action vanishes. The comparison uses the full weight space. The skew pullback in DM §7.1 requires a nonzero form and cannot detect all labels.
 
-CountingBundlesAndHallAlgebrasOfCurves §2.1 supplies mass Fubini. Its §§3.1–3.4, 4.5–4.7 and 8.2 concern curve and Higgs calculations with their own twists and support conditions. The untwisted length-category product above uses quotient first. BRI uses the opposite weight and the opposite flag order. The family theorem strengthens coarse comparisons by identifying all isomorphisms. General vanishing-cycle integration lies outside these conclusions.
+DonaldsonThomasTheoryDictionary §§4.2, 6.1–6.2 supply the complex quiver stacks and motivic Hall product. Here we complete the opposite algebra, treat general exact flags in graded length categories, and establish constructibility and integration for the stated families. CountingBundlesAndHallAlgebrasOfCurves §2.1 supplies mass Fubini. Its §§3.1–3.4, 4.5–4.7 and 8.2 concern curve and Higgs calculations with their own twists and support conditions. The untwisted length-category product above uses quotient first. BRI uses the opposite weight and the opposite flag order. The family theorem strengthens coarse comparisons by identifying all isomorphisms. General vanishing-cycle integration lies outside these conclusions.
 
 ## Exact supplier contracts
 
@@ -475,6 +475,15 @@ CountingBundlesAndHallAlgebrasOfCurves §2.1 supplies mass Fubini. Its §§3.1�
 - `TauCeti.QuiverRep.exists_arrowExtension_iso_fixing_ends` and `TauCeti.QuiverRep.exists_arrowExtension_hom_fixing_ends_iff` in TauCeti/RepresentationTheory/Quiver/Representation/ArrowExtension/Classification.lean present short exact sequences over a field by arrow entries and characterize maps fixing the ends by equality of cokernel classes. With HasExt and enough projectives, `TauCeti.QuiverRep.homDifferentialCokerEquivExt` in TauCeti/RepresentationTheory/Quiver/Representation/ArrowExtension/HomDifferentialExt.lean identifies the cokernel linearly with Ext¹.
 - `TauCeti.QuantumTorus.monomial_mul_monomial` in TauCeti/Algebra/QuantumTorus/Basic.lean uses a unit of a commutative semiring and an integral bilinear form on an additive commutative group. The comparison above takes that form alternating.
 - `TauCeti.AffineGroupSchemeCat.exists_isClosedImmersion_generalLinear` in TauCeti/Algebra/AlgebraicGroup/Representation/Embedding.lean supplies a closed embedding of an affine group scheme locally of finite type over a field in a general linear group, within one universe.
+- In TauCeti/QuantumGroups/QuantumInteger/Laurent/Basic.lean, `TauCeti.laurentQuantumInteger` supplies the Laurent polynomial, `TauCeti.laurentQuantumInteger_natCast_eq_sum` its expansion, `TauCeti.sub_inv_mul_laurentEval_laurentQuantumInteger` its product with `y−y⁻¹` after evaluation and `TauCeti.laurentEval_one_laurentQuantumInteger` its value at one.
+
+### From TauCetiRoadmap.TriangulatedGenerationAndDecompositionsDictionary
+
+§3.1(ii)–(iv) supplies the cone decomposition and the basis of K₀ for a full exceptional collection. Here each division ring is k.
+
+### From TauCetiRoadmap.DonaldsonThomasTheoryDictionary
+
+§4.2 supplies the representation and flag stacks for quivers with relations. §§6.1–6.2 supply relative stack classes and convolution with the subobject first.
 
 ### From TauCetiRoadmap.ScatteringDiagrams
 
@@ -490,7 +499,7 @@ CountingBundlesAndHallAlgebrasOfCurves §2.1 supplies mass Fubini. Its §§3.1�
 
 ### From TauCetiRoadmap.BridgelandStability
 
-§1.1, §2.1, §3.3, §3.4, §7.1, §8.2 supply bounded hearts, slope stability via a central charge, stable factors, the simple-class basis for finite length hearts with finitely many simples and tilt conventions.
+§1.1, §2.1, §3.3, §7.1, §8.2 supply bounded hearts, slope stability via a central charge, the simple-class basis for finite length hearts with finitely many simples and tilt conventions.
 
 ### From TauCetiRoadmap.EtaleDualityAndPerverseSheaves
 
@@ -534,7 +543,7 @@ CountingBundlesAndHallAlgebrasOfCurves §2.1 supplies mass Fubini. Its §§3.1�
 
 ## References
 
-- BRI. Tom Bridgeland, [Scattering diagrams, Hall algebras and stability conditions](https://arxiv.org/abs/1603.00416v4), §§2–6, Theorem 1.5 and §11.7.
+- BRI. Tom Bridgeland, [Scattering diagrams, Hall algebras and stability conditions](https://arxiv.org/abs/1603.00416v4), §§2–6, Theorems 1.5 and 11.1, §11.5.
 - DM. Ben Davison and Travis Mandel, [Strong positivity for quantum theta bases of quantum cluster algebras](https://arxiv.org/abs/1910.12915v3), §§2.2, 2.4, 6–7 and Appendix A.
 - MOU. Lang Mou, [Scattering diagrams of quivers with potentials and mutations](https://arxiv.org/abs/1910.13714v1), §§3–5.
 - MAI. Andrea Maiorana, [Moduli of semistable sheaves as quiver moduli](https://arxiv.org/abs/1709.05555v3), §§2.2–2.7 and 5.2–5.3.
