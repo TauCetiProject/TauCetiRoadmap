@@ -26,19 +26,21 @@ The headline theorems of the roadmap are these three.
   `(c ⌊a + k/S⌋ - c (ramp S (a + k/S)))²` is at most `(c (⌊a⌋ + 1) - c ⌊a⌋)/S`, which is at
   most `1/S`.
 
-Not statable at the pins: the extraction theorem and the second half, and with them every
-statement of Layers 1–5 of the README other than 2.5(f). Their carriers are the hyperfinite
-universe that HyperfiniteLengthCategories and its Parts II, III, IV and VI plan: internal types,
-transfer, testable types and legal families; scales, the residue field `R_G` of a scale and its
-residue sums and averages; length categories at a scale, with the modular lattice of subobjects of
-an object and its `R_G`-valued dimension; flags of an object with their distance, pairing and
-squared hinges; and the tapes, lanes, menus, sectors and shifted bins built on them. On these rest
-the definitions of ExtractionOfGaussianFlags that the two statements are made of (recipients,
-equipment, the absence of a port, ray certificates, `Output`, located cubes and the three fields)
-and the calculus of rays of ExtractionOfGaussianFlagsPartV. Neither Mathlib nor Tau Ceti has these
-carriers at the pins: Mathlib's `Hyperreal`, an ultrapower of `ℝ`, has no internal types, scales,
-residue fields at a scale, length categories or flags. The real clause 2.5(f) needs none of them
-and is stated below.
+Not statable at the pins: the extraction theorem and the second half, and with them every statement
+of Layers 1–5 of the README other than 2.5(f) and 4.18. Their carriers are the hyperfinite universe
+that HyperfiniteLengthCategories and its Parts II, III, IV and VI plan: internal types, transfer,
+testable types and legal families; scales, the residue field `R_G` of a scale and its residue sums
+and averages; length categories at a scale, with the modular lattice of subobjects of an object and
+its `R_G`-valued dimension; flags of an object with their distance, pairing and squared hinges; and
+the tapes, lanes, menus, sectors and shifted bins built on them. On these rest the definitions of
+ExtractionOfGaussianFlags that the two statements are made of (recipients, equipment, the absence of
+a port, ray certificates, `Output`, located cubes and the three fields) and the calculus of rays of
+ExtractionOfGaussianFlagsPartV. Neither Mathlib nor Tau Ceti has these carriers at the pins:
+Mathlib's `Hyperreal`, an ultrapower of `ℝ`, has no internal types, scales, residue fields at a
+scale, length categories or flags. The real clause 2.5(f) needs none of them and is stated below.
+Nor does README 4.18, the prediction identity for finitely exchangeable families of random variables
+on a probability space, which Tau Ceti's finite exchangeability makes statable at the pins; it is no
+headline, and the README states it.
 -/
 
 @[expose] public section
