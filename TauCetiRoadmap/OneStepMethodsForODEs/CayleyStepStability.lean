@@ -4,7 +4,7 @@ Released under the MIT license as described in the file CayleyStepStability.MIT.
 Authors: Richard J. Reyes
 -/
 import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.InnerProductSpace.Positive
 import TauCetiRoadmap.OneStepMethodsForODEs.Suggested
 
 /-!
@@ -82,9 +82,8 @@ theorem norm_sub_smul_sq_of_skew {K : F →ₗ[ℝ] F} (hK : ∀ u, ⟪K u, u⟫
 
 /-- 6.4: for `K` skew, `u + s • K u` and `u - s • K u` have the same norm. -/
 theorem norm_add_smul_eq_norm_sub_smul {K : F →ₗ[ℝ] F} (hK : ∀ u, ⟪K u, u⟫ = 0) (s : ℝ) (u : F) :
-    ‖u + s • K u‖ = ‖u - s • K u‖ := by
-  exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).mp
-    ((norm_add_smul_sq_of_skew hK s u).trans (norm_sub_smul_sq_of_skew hK s u).symm)
+    ‖u + s • K u‖ = ‖u - s • K u‖ :=
+  (norm_sub_eq_norm_add (𝕜 := ℝ) (by rw [real_inner_smul_left, hK, mul_zero])).symm
 
 /-! ### The Cayley step -/
 
@@ -172,28 +171,20 @@ section Complete
 
 variable [CompleteSpace F] {G K : F →L[ℝ] F} {m M h : ℝ}
 
-/-- An operator `T` with `m * ‖u‖ ^ 2 ≤ ⟪T u, u⟫` for some `m > 0` is invertible (Lax–Milgram). -/
-theorem isUnit_of_forall_mul_sq_le_inner {T : F →L[ℝ] F} (hm : 0 < m)
-    (hT : ∀ u, m * ‖u‖ ^ 2 ≤ ⟪T u, u⟫) : IsUnit T := by
-  have hB : IsCoercive ((innerSL ℝ).comp T : F →L[ℝ] F →L[ℝ] ℝ) :=
-    ⟨m, hm, fun u ↦ by simpa [mul_assoc, sq] using hT u⟩
-  have : (hB.continuousLinearEquivOfBilin : F →L[ℝ] F) = T := by
-    ext u
-    exact ext_inner_right ℝ fun w ↦ by simp
-  rw [← this]
-  exact (ContinuousLinearEquiv.toUnit hB.continuousLinearEquivOfBilin).isUnit
-
 /-- 6.4: **solvability without a step-size restriction.** -/
 theorem isUnit_one_sub_half_smul (hm : 0 < m) (hlow : ∀ u, m * ‖u‖ ^ 2 ≤ ⟪G u, u⟫)
     (hK : ∀ u, h * ⟪G (K u), u⟫ ≤ 0) : IsUnit (1 - (h / 2) • K) := by
+  have hcoer {T : F →L[ℝ] F} (hT : ∀ u, m * ‖u‖ ^ 2 ≤ ⟪T u, u⟫) : IsUnit T :=
+    T.isUnit_of_forall_le_norm_inner_map (c := ⟨m, hm.le⟩) hm fun u ↦
+      (mul_comm _ _).trans_le ((hT u).trans (le_abs_self _))
   have h₁ : IsUnit (G * (1 - (h / 2) • K)) := by
-    refine isUnit_of_forall_mul_sq_le_inner hm fun u ↦ (hlow u).trans ?_
+    refine hcoer fun u ↦ (hlow u).trans ?_
     have h₂ : (G * (1 - (h / 2) • K)) u = G u - (h / 2) • G (K u) := by
       change G (u - (h / 2) • K u) = _
       rw [map_sub, map_smul]
     rw [h₂, inner_sub_left, real_inner_smul_left]
     linarith [hK u]
-  exact ((isUnit_of_forall_mul_sq_le_inner hm hlow).mul_left_iff).mp h₁
+  exact ((hcoer hlow).mul_left_iff).mp h₁
 
 /-- 6.4: the Cayley step does not increase the energy. -/
 theorem inner_cayleyStep_le (hG : (G : F →ₗ[ℝ] F).IsSymmetric) (hm : 0 < m)

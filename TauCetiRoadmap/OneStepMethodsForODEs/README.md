@@ -1014,8 +1014,8 @@ For skew fields, prove:
   (`exists_linearIsometryEquiv_of_skew`).
 
 Route: `⟪G (u − (h/2) • K u), u⟫ ≥ ⟪G u, u⟫ ≥ m ‖u‖²`, so `G` and `G (1 − (h/2) K)` are coercive,
-hence invertible by the Lax–Milgram theorem, and so is `1 − (h/2) K`. With
-`y = u − (h/2) • K u` the step is `u + (h/2) • K u`, and the energy identity with `s = h/2`
+hence invertible (Mathlib's `ContinuousLinearMap.isUnit_of_forall_le_norm_inner_map`), and so is
+`1 − (h/2) K`. With `y = u − (h/2) • K u` the step is `u + (h/2) • K u`, and the energy identity with `s = h/2`
 compares the two energies. The bound for `n` steps compares the norm with the energy once at each
 end. (Classical; proved here.) 6.1 bounds the distance of two given steps in the norm of the space,
 and 6.2 gives the conservation of the energy when `⟪G (K u), u⟫ = 0`, both for a given stage
@@ -1039,8 +1039,9 @@ vector; 2.3 gives a stage vector for `|h| ‖K‖ < 2`.
 - `K = 0` or `h = 0`: `cayleyStep K h = 1`.
 
 *Needs:* 2.1; the tableau `implicitMidpoint` of 3.3; 2.3 and 6.3 in the Checks; Mathlib
-`Ring.inverse`, `LinearMap.IsSymmetric`, `IsCoercive.continuousLinearEquivOfBilin`, `skewAdjoint`,
-`unitary`, `ContinuousLinearMap.norm_map_iff_adjoint_comp_self`, `LinearEquiv.ofInjectiveEndo`.
+`Ring.inverse`, `LinearMap.IsSymmetric`, `skewAdjoint`, `unitary`,
+`ContinuousLinearMap.isUnit_of_forall_le_norm_inner_map`,
+`ContinuousLinearMap.norm_map_iff_adjoint_comp_self`, `LinearEquiv.ofInjectiveEndo`.
 
 ### Examples
 
@@ -1197,9 +1198,9 @@ Out of scope:
     `0` at a non-unit;
   - `LinearMap.IsSymmetric` (`Mathlib/Analysis/InnerProductSpace/Symmetric.lean`):
     `⟪T x, y⟫ = ⟪x, T y⟫` for all `x`, `y`;
-  - `IsCoercive.continuousLinearEquivOfBilin`
-    (`Mathlib/Analysis/InnerProductSpace/LaxMilgram.lean`): the Lax–Milgram theorem, on a complete
-    real inner product space;
+  - `ContinuousLinearMap.isUnit_of_forall_le_norm_inner_map`
+    (`Mathlib/Analysis/InnerProductSpace/Positive.lean`): on a complete inner product space an
+    operator `T` with `‖u‖² c ≤ |⟪T u, u⟫|` for all `u` and some `c > 0` is invertible;
   - `skewAdjoint` and `unitary` for the star ring `F →L[ℝ] F` of a complete `F`, and
     `ContinuousLinearMap.norm_map_iff_adjoint_comp_self`
     (`Mathlib/Analysis/InnerProductSpace/Adjoint.lean`): `u` preserves norms if and only if
