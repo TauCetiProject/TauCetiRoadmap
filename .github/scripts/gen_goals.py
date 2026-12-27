@@ -231,9 +231,6 @@ class Closure(gu.Goal):
         self.build()
         self.unread = [self._located(p) for p in self.find_unread()]
         self.unread_inside = [self._located(p) for p in self.unread_inside]
-        live = set(self.slug.values())
-        self.vanished = [(slug, mark, kept) for slug, (mark, kept) in self.state.items()
-                         if slug not in live and (mark != " " or kept)]
 
     def build(self) -> None:
         super().build()
@@ -874,6 +871,10 @@ class GoalFile:
             self.recorded = read_state(self.items_path)
             state = {slug: shown_state(saved) for slug, saved in self.recorded.items()}
             self.closure = Closure(tree, roots, exclude, path, state, exceptions)
+            live = set(self.closure.slug.values())
+            # from the file as read, so that a record `shown_state` leaves out is named too
+            self.vanished = [(slug, mark, kept) for slug, (mark, kept) in self.recorded.items()
+                             if slug not in live and (mark != " " or kept)]
         except GoalError as e:
             raise GoalError(f"{where}: {e}") from None
         self.refused: list[str] = []      # what keeps the goal from being a work list (`main`)
@@ -1539,7 +1540,7 @@ def main(argv: list[str]) -> int:
         return 1 if problems else 0
     gone = [f"{GOAL_DIR}/{g.items_path.name}: {slug} [{mark}]" + (f" ({'; '.join(kept)})" if kept else "")
             + " is no longer an item; what the file recorded for it is dropped"
-            for g in goals for slug, mark, kept in g.closure.vanished]
+            for g in goals for slug, mark, kept in g.vanished]
     gone += [line for g in goals for line in unsaved(g)]
     outputs = withdrawn
     for g in goals:

@@ -1468,6 +1468,33 @@ public theorem same (n : Nat) : n = n := rfl
         self.assertEqual(run("--fix")[0], gg.PROBLEMS_ONLY)
         self.assertNotIn("tauceti-targets", items_path.read_text(encoding="utf-8"))
 
+    def test_saved_state_of_an_item_that_leaves_the_goal_is_named_in_either_format(self) -> None:
+        # the goal loses the items in the regeneration that also changes the format
+        for fmt in gg.LIST_MARKERS:
+            with self.subTest(list_format=fmt):
+                root = self.tree(f"leaves{fmt}", {"Alpha": SUPPLIERS["Alpha"]}, goals={"G": goal(("Alpha", None))})
+                run = self.command(root)
+                self.assertEqual(run("--fix")[0], 0)
+                items_path = root / "goals" / "G-items.md"
+                text = items_path.read_text(encoding="utf-8")
+                for was, now in (("[ ] `Alpha.1.2` — §1.2 Base (", "[x] `Alpha.1.2` — §1.2 Base (partial: #17; "),
+                                 ("[ ] `Alpha.9.1`", "[~] `Alpha.9.1`")):
+                    self.assertIn(was, text)
+                    text = text.replace(was, now)
+                items_path.write_text(text, encoding="utf-8")
+                script = root / ".github" / "scripts" / "gen_goals.py"
+                script.write_text(script.read_text(encoding="utf-8").replace(
+                    "\nLIST_FORMAT = 1\n", f"\nLIST_FORMAT = {fmt}\n"), encoding="utf-8")
+                (root / "goals" / "G.toml").write_text(goal(("Alpha", ["1.1"])), encoding="utf-8")
+                for args, status in (((), 1), (("--fix",), 0)):
+                    code, output = run(*args)
+                    self.assertEqual(code, status, output)
+                    for dropped in ("Alpha.1.2 [x] (partial: #17)", "Alpha.9.1 [~]"):
+                        self.assertEqual(output.count(f"goals/G-items.md: {dropped} is no longer an item; what the file "
+                                                      "recorded for it is dropped"), 1, output)
+                self.assertEqual(list(self.items(items_path.read_text(encoding="utf-8"))), ["Alpha.1.1"])
+                self.assertEqual(run("--fix"), (0, ""))
+
     def test_an_umbrella_s_saved_state_is_not_shown_in_format_2(self) -> None:
         # the umbrella's list keeps format 1 and what it saves, which the goal's list does not take
         root = self.tree("umbrella2", {"Alpha": SUPPLIERS["Alpha"]}, goals={"G": goal(("Alpha", None))})
