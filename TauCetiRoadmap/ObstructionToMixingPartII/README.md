@@ -279,7 +279,7 @@ Locators: OAI26lib RankCircuits/HX/Signature.lean (Knobs, Knobs.Coherent, Sig) a
 
 **Checks.**
 
-- For the finite-index operations of abelian groups, on ℤ², subtotal_{0}(2, 3) = 2 and codiag(2, 3) = 5 = 3 + 2. Replacing subtotal_(p∪{i}) by subtotal_p would give codiag = 0 and violate codiag∘single_0 = id on ℤ.
+- For the finite-index operations of abelian groups, on ℤ², subtotal_({0})(2, 3) = 2 and codiag(2, 3) = 5 = 3 + 2. Replacing subtotal_(p∪{i}) by subtotal_p would give codiag = 0 and violate codiag∘single_0 = id on ℤ.
 - One zero wire with only its zero arrow satisfies all the identities, including id = 0. Thus signatures do not assert the existence of a nonzero object.
 
 ### 0.31 Length categories at a scale
