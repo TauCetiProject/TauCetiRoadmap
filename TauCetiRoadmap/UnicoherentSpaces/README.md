@@ -641,3 +641,14 @@ no target here is stated with `HasContinuousLogOn`.
   `Borsukian_sphere`, `Borsukian_open_Un`, `Borsukian_closed_Un`). These lemmas do not cover the
   converses (§2.5, §3.5, §3.9, and the converse of §1.5 in §5.3), the cocycle results (§1.1, §5.1,
   §5.2), products (§5.5) or directed unions (§5.8).
+- Other Lean developments, found after this roadmap was written; it was written independently of
+  them and nothing here is taken from them. `google-deepmind/formal-papers` (Apache 2.0),
+  `PaperLib/Topology/Connected/Unicoherent.lean`: `TopologicalSpace.IsUnicoherentSpace`, the
+  definition of §0.1 as a predicate; `Homeomorph.isUnicoherentSpace_iff` (§0.3);
+  `IsUnicoherentSpace.of_isClosedMonotoneSurjection` (§4.1); `isUnicoherentSpace_real` (a Check of
+  §1.3, there for conditionally complete linear orders); `not_isUnicoherentSpace_circle` (§1.4).
+  `DRMacIver/topology-by-example` (Apache 2.0) defines unicoherence for continua only; its
+  `isUnicoherent_of_lifts` is §1.5 for continua. A keyword search of both found none of the frontier
+  theorems of Layer 2, the separation theorems of Layer 3 or the cocycle results of Layer 5. An
+  implementer should check both again before starting, and coordinate with their authors on §0.1,
+  §0.3, §1.4 and §4.1.
