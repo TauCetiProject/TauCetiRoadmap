@@ -38,9 +38,9 @@ def signedSignature {E : Type*} [AddCommGroup E] [Module ℝ E]
     (Q : QuadraticForm ℝ E) : ℤ :=
   (_root_.sigPos Q : ℤ) - (_root_.sigNeg Q : ℤ)
 
-/-- Reversing the form reverses the signature, including its radical. -/
+/-- Negating the form negates the difference of its Mathlib inertia indices. -/
 theorem signedSignature_neg {E : Type*} [AddCommGroup E] [Module ℝ E]
-    [FiniteDimensional ℝ E] (Q : QuadraticForm ℝ E) :
+    (Q : QuadraticForm ℝ E) :
     signedSignature (-Q) = -signedSignature Q := by
   simp [signedSignature]
 

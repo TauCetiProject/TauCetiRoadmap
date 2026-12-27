@@ -9782,7 +9782,7 @@ a functor on paths sending every specified relation to identity is
 independent of the path between fixed markings. Prove compatibility
 with mapping-class actions, sewing, disjoint union and the capped-
 homology maps of §1.7.3. The Lagrangian construction belongs to the
-modular-functor consumer, §§0.2 and 5.1. Keep central/boundary twists
+modular-functor consumer. Keep central/boundary twists
 visible rather than quotienting them to the closed-torus group.
 
 *Needs:* §§1.7, 1.7.2–1.7.3, 9.3, 11.2.1;
@@ -10851,13 +10851,12 @@ Part II, and is no input of this layer.
   constructions; the CW structure of a realization and its transport along homeomorphisms, which
   it also uses, are Tau Ceti's at the pin.
   It also uses Layer 11.1's polyhedra and, through the smooth triangulations of Layer 11.3, that
-  compact smooth manifolds have finite CW type. In the other direction, Layer 11.6 consumes
-  AlgebraicTopology §§4.10 and 8.9 (CW approximation and relative obstruction theory); no section
-  of this roadmap needs Layer 11.6.
+  compact smooth manifolds have finite CW type. Nothing of AlgebraicTopology is consumed here.
 - **ModularFunctorsAndAnomalyReconstruction** consumes §1.7.3's marked/rayed
   surface carrier, capped-homology and topological sewing maps, and §9.3.8's
   complete Lego–Teichmüller marking complex. It owns the Lagrangian pullback,
-  Maslov correction and weighted cobordism specialization built on them.
+  Maslov correction and weighted cobordism specialization built on them. Its
+  §§0.2 and 5.1 specify the Lagrangian construction and its role in sewing.
 - **ClassifyingSpaces** consumes Layer 11.1's polyhedra, their weak topology and the cellular
   chains of countable joins.
 - **CharacteristicClasses**, **GeneralizedCohomology**, **TopologicalKTheory**,

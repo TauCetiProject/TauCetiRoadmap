@@ -44,13 +44,14 @@ projective K-modules, with tensor unit K. The category construction uses an
 actual split finite K-linear ribbon category C: simple representatives X_i,
 End(X_i)≅K, zero off-diagonal Hom, complete finite decompositions and finite
 projective Hom spaces. Require the ribbon fusion input to be modular:
-its categorical S matrix is invertible, equivalently its Müger centre is
-trivial. Require invertible simple dimensions d_i, a chosen unit D with D²=Σ_i d_i², and the
-units Δ±=Σ_i d_i²θ_i^±1 with Δ+Δ−=D². These inputs are proved for ribbon
-fusion categories over an algebraically closed characteristic-zero field
-only under that nondegeneracy hypothesis, using the cited suppliers. They
-are not asserted for every commutative K or every ribbon fusion category:
-Rep(ℤ/2) and sVec are degenerate controls and are excluded.
+its categorical S matrix is invertible. Require invertible simple
+dimensions d_i, a chosen unit D with D²=Σ_i d_i², and the units
+Δ±=Σ_i d_i²θ_i^±1 with Δ+Δ−=D². For ribbon fusion categories over an
+algebraically closed field of characteristic zero, §2.1 identifies S
+invertibility with triviality of the Müger centre. In that field case it
+derives the scalar identities under nondegeneracy and the stated choice of
+D, using the cited suppliers. Rep(ℤ/2) and sVec are degenerate controls
+and are excluded.
 A unitary specialization has K=ℂ and a compatible categorical dagger.
 
 Use the forward ribbon twist θ_i. Put κ=Δ+/D=D/Δ−. Thus κ is the anomaly
@@ -88,9 +89,14 @@ For compact oriented smooth three-manifolds with parametrized closed
 boundary, specify a componentwise rational boundary Lagrangian and an
 integer weight. Construct boundary-preserving diffeomorphisms, collars,
 gluing, cylinders and disjoint union. Use AlgebraicTopology §6.4 to prove
-that ker(H₁(∂M;ℚ)→H₁(M;ℚ)) is Lagrangian; distinguish this induced
-kernel from the chosen boundary Lagrangian. Prove the homological-relation
-composition formula by Mayer–Vietoris and the four-term identity, and define
+that ker(H₁(∂M;ℚ)→H₁(M;ℚ)) is Lagrangian. For a union Σ of boundary
+components let Σᶜ=∂M∖Σ and write i_Σ and i_Σᶜ for the inclusion-induced
+maps to H₁(M;ℚ). Transport the chosen Lagrangian λ(Σᶜ) across M by
+setting λ_M(Σ)=i_Σ⁻¹(i_Σᶜ(λ(Σᶜ))). Prove this image under the
+homological relation is Lagrangian. When Σ=∂M it is the full-boundary
+kernel. On an end of Σ×I it is the chosen Lagrangian transported from
+the other end. Prove composition of these relations by Mayer–Vietoris
+and use the four-term identity for the correction, with
 
     w(M∪_ΣN)=w(M)+w(N)−τ_Σ(λ_M(Σ),λ(Σ),λ_N(−Σ)).
 
@@ -103,15 +109,21 @@ pin the same convention by
 Construct the central weight-one cylinder and the framed-surgery adapter.
 For handlebodies H₁,H₂,H₃ with common oriented boundary Σ and
 λ_i=ker(H₁(Σ;ℚ)→H₁(H_i;ℚ)), construct the four-manifold W by
-attaching the three I×H_i cyclically to D²×Σ and prove the exact comparison
-signature(W)=τ_Σ(λ₁,λ₂,λ₃), with no extra minus sign. State more
+attaching the three I×H_i in the cyclic order of Gilmer–Masbaum's
+Figure 4 to the product-oriented D²×Σ, with D² given its standard
+orientation. Define signature(W) on the compact oriented W with boundary
+using the intersection form on H₂(W;ℝ). For x,y in that group, take the
+Poincaré–Lefschetz duals in H²(W,∂W;ℝ), cup the dual of x with the image
+of the dual of y in H²(W;ℝ), and evaluate on [W,∂W]. Take the signature
+on the quotient by the radical. Prove the exact comparison
+signature(W)=τ_Σ(λ₁,λ₂,λ₃). State more
 general Wall nonadditivity only for an explicit four-manifold decomposition
 with its boundary-intersection orientation; do not infer a free-standing
 signature-additivity rule.
 
 *Needs:* TauCetiRoadmap.WrappedFukayaCategoriesDictionary §9.4;
 TauCetiRoadmap.AlgebraicTopology §§6.3–6.4;
-TauCetiRoadmap.GeometricTopology §§1.1, 1.7, 5.2;
+TauCetiRoadmap.GeometricTopology §§1.1, 1.7, 5.2, 9.1;
 Tau Ceti's canonical TauCeti.SymplecticForm.IsLagrangian and Mathlib
 quadratic forms, sigPos/sigNeg, homology and groupCohomology.IsCocycle₂.
 
@@ -152,7 +164,7 @@ Mathlib categories, isotopy quotients, integer addition and monoidal functors.
 weights. Reversing the surface orientation negates μ, as the displayed
 orientation-reversal rule requires.
 
-Source: Andersen–Ueno §2, Definition 2.5 and Remark 2.3;
+Source: Andersen–Ueno §2, Definitions 2.2, 2.4–2.5 and Remark 2.1 (p. 6);
 Gilmer–Masbaum §3 equation (2).
 
 ### 0.2 Ordered sewing and factorization surfaces
@@ -242,7 +254,8 @@ vectors and bases, including multiplicities greater than one.
 *Needs:* §§1.1–1.2; TauCetiRoadmap.GeometricTopology §9.3.8;
 Mathlib bases, finite direct sums and linear equivalences.
 
-Source: Andersen–Ueno Theorem 1.2 and Lemma 3.1;
+Source: Andersen–Ueno Definition 3.1 (A and B), the normalization of
+ζ₀ and ζ(λ), and equation (3) in §3 (pp. 11–12);
 Bakalov–Kirillov §4.7 and Main Theorem 4.9.
 
 ## Layer 2: construction from a modular tensor category
@@ -327,8 +340,9 @@ quotiented before comparing with capped closed homology.
 *Needs:* §§0.0, 0.2, 2.1–2.3; TauCetiRoadmap.GeometricTopology §§1.7.3, 9.3.8;
 Mathlib linear equivalences and finite direct sums.
 
-Source: Andersen–Petersen Definition 5.1.1, Lemmas 5.1.1–5.1.2 and
-Theorem 5.3.1.
+Source: Andersen–Petersen Definition 5.2.1 (p. 14) for the sewing
+block, Definition 5.1.1 (p. 12) for the weighted functor, and
+Theorem 5.3.1 (p. 14) for Walker's axioms.
 
 ### 2.5 Coherent states and the full Walker construction
 
@@ -347,7 +361,9 @@ extension. This target is the full modular functor, not only its torus matrices.
 *Needs:* §§0.1–0.2, 1.1–1.2, 2.2–2.4;
 Mathlib quotients, linear equivalences and monoidal natural isomorphisms.
 
-Source: Andersen–Petersen Theorem 5.3.1.
+Source: Andersen–Petersen §7.3.1 (p. 19) for the transition map and
+coherent families, Definition 5.1.1 (p. 12) for the integer-weight
+factor, and Theorem 5.3.1 (p. 14) for Walker's axioms.
 
 ## Layer 3: the general anomalous TQFT
 
@@ -450,13 +466,23 @@ natural isomorphisms and linear maps.
 
 For the constructed functor build the orientation-reversal adapter using
 q_i, the dual-to-negative annulus coupon and the consistently chosen
-half-twist. Define the pairing Z(Σ)⊗Z(−Σ)→K by the categorical cylinder
-pairing after that adapter. Prove perfection, naturality for weighted
-morphisms, multiplicativity, orthogonality of different sewing summands,
-the precise invertible diagonal sewing factors and the source's orientation-
-reversal factor. State these equations explicitly rather than assuming
-strict sewing/self-duality. Include both same-component and different-
-component sewing. The axiomatic duality structure is not used in Layer 5.
+half-twist. Construct the perfect pairing Z(Σ)⊗Z(−Σ)→K using the
+categorical cylinder and compare its conventions with the modular-functor
+surface pairing. Fix the twist units of the comparison on the two-point
+sphere, using the paired orientation adapters on the sewing maps as well.
+In the twist-free comparison, for the matched sewing maps g_i and
+g_i^opp on opposite orientations, prove
+
+    P_Σ(g_i x,g_i^opp y)=D^ε d_i⁻¹ P_(Σ(i))(x,y),
+
+where ε=0 for different components and ε=1 for a single component.
+Compare the paired ribbon composites, including the Dehn-twist transition
+of the opposite parametrization in Andersen–Petersen (27) and in the
+proof of Proposition 11.4.5. Track this twist in other ray conventions. Prove naturality for weighted morphisms,
+multiplicativity, orthogonality of different sewing summands and the
+orientation-reversal factor. The closed RT evaluations on the cylinder
+coevaluation states use the convention compared in §4.4. The axiomatic
+duality structure is not used in Layer 5.
 
 *Needs:* §§2.4–2.5, 3.2–3.3; TauCetiRoadmap.PivotalSpherical §§3.1–3.3;
 Mathlib perfect bilinear pairings and dual modules.
@@ -492,43 +518,77 @@ and its explicit duality/Hermitian compatibility factor. If
 q_i†q_i=λ_i id, retain the source's sewing weights: D d_i⁻¹λ_i when the two
 points are on the same component, and d_i⁻¹λ_i when they are on different
 components, with the source's positive rank convention. Prove positivity
-and all diagrams before applying any normalization. A dagger alone without
-positivity is not this structure.
+and all diagrams before applying any normalization. In the convention of
+Andersen–Petersen (32), (35) and (39), the comparison scalar is the product
+of (λ_i μ_i)⁻¹ over marks, where μ_i is the label reversal scalar from
+duality. A dagger alone without positivity is not this structure.
 
 *Needs:* §§2.1–2.5, 4.1; Mathlib complex inner products, adjoint linear maps,
 finite-dimensional positivity and norms.
 
-Source: Andersen–Petersen Definition 12.0.1 and Theorem 13.0.1.
+Source: Andersen–Petersen Definition 12.0.1 and Theorem 13.0.1,
+especially equations (36)–(39) (p. 38). Equations (37) and (38) are
+Hermitian identities, with the factor λ_i from q_i†q_i.
 
 ### 4.4 Genus-normalized pairings and symplectic multiplicity
 
-Over an integral domain normalize q on non-self-dual pairs, with compatible
-specified roots. Scale sewing and duality by dual-invariant units u,w;
-normalize the pairing on connected genus g by D^(−g), multiplicatively on
-components. Define s_i=√(w_iw_(i*))√d_i/√(u_i u_(i*)) using the declared
-roots, not a choice-free square-root operation. Under u_i=s_i w_i prove
-strict sewing compatibility and reversal sign (−1)^ν, where ν counts
-marked points carrying a self-dual label whose duality sign is −1, with
-multiplicity. Construct pairing-preserving
-natural equivalences between solutions under the needed roots. Over ℂ with
-unitary q and |w_i|=1 prove the corresponding Hermitian compatibility and
-isometries. Give the exact equations, including the root hypotheses for a
-self-dual ratio; dual-invariance alone does not supply a square root in K.
+Over an integral domain choose q with reversal scalar μ_i=1 on
+non-self-dual pairs and use compatible specified roots. Use §4.1's surface pairing and scale it by D^(−g) on
+each connected genus-g component. Sewing between different components
+preserves the sum of their genera and introduces no rank factor. Sewing
+within one component increases the genus by one, so D^(−g) cancels the
+factor D there. This leaves d_i⁻¹ in both cases.
+
+If q(u)_i=u_i q_i is used for sewing and q(w)_i=w_i q_i for duality,
+with dual-invariant units u and w, the remaining factor is
+u_i u_(i*)/(d_i w_i w_(i*)). Multiply the pairing based on q(w) by
+s_i⁻¹ at each mark of label i, with compatible choices satisfying
+
+    s_i s_(i*) = d_i w_i w_(i*)/(u_i u_(i*)).
+
+Indeed the input has the two extra marks, so the ratio of the output
+scale to the input scale contributes s_i s_(i*). For a self-dual label
+specify the required square root in K or in a stated extension.
+With dual-invariant label scalings, prove the reversal sign (−1)^ν,
+where ν counts the marks with a self-dual label of duality sign −1.
+Construct pairing-preserving natural equivalences between solutions
+under the required roots. In the unitary setting use the positive
+Hermitian scale D^(−g)∏_p h_(label(p)). Choose q and u so that
+λ_i |u_i|² is invariant under i ↦ i*, and take positive h_i satisfying
+h_i h_(i*)=λ_i |u_i|²/d_i. For unitary q and dual-invariant u take
+h_i=|u_i|/√d_i. Prove the resulting compatibility between the two
+structures and the corresponding isometries.
 
 *Needs:* §§4.1–4.3; Mathlib units, integral domains, integer powers and complex norms.
 
-Source: Andersen–Petersen Definition 14.0.2, Theorem 15.0.1 and
-Definition 15.0.2. In arXiv:1602.04907v2, Theorem 13.0.1 formula (37)
-gives the same-component Hermitian sewing factor D·d_i⁻¹λ_i, whereas
-Proposition 11.4.4, formula (28), Definition 14.0.2 and formulas (44),
-(49), (51) and (53) retain the internally inconsistent D⁴/D^(−4g)
-branch. This roadmap follows formula (37) and hence uses D^(−g).
+Source: Andersen–Petersen arXiv:1602.04907v2, Proposition 11.4.4
+(p. 30), equations (37)–(38) (p. 38), and §§14–15. At u=1, (37)
+gives D·d_i⁻¹λ_i, whereas (49) gives D⁴·d_i⁻¹λ_i for the same
+Hermitian sewing calculation. Use (37)–(38) for the rank convention.
+Definition 14.0.2 and (44), (49), (51) and (53) record the D⁴/D^(−4g)
+branch. The mark factors above follow from cancelling the sewing
+weights, including their direction: with the roots named in (52), the
+bilinear scale uses the inverse root product of (51).
 
-**Check.** Before genus normalization, same-component sewing in label i
-multiplies the pairing by D·d_i⁻¹. The sphere dual-pair state has pairing
-D⁻¹d_i, while its sewn torus basis state has pairing 1. Thus D^(−g),
-not the source's inconsistent D^(−4g), cancels one factor D per created
-handle. For the semion D=√2; D^(−4g) would leave 2^(−3/2) per handle.
+**Check.** Use the sewing-normalized dual-pair vector of §1.3
+(Andersen–Ueno §3, pp. 11–12). In the unit gauge of §4.1 the nonzero
+sphere pairing p satisfies p=d_i⁻¹p², since separating sewing of two
+such spheres returns the same vector. Thus p=d_i. The twist in
+Andersen–Petersen (42), p. 39, gives k_i⁻¹d_i on their marked pair,
+where k_i is the ribbon twist scalar. Keep that factor when using
+those marking conventions. Handle-creating
+sewing has weight D·d_i⁻¹ in the twist-free comparison and gives
+torus pairing D. Applying just the genus factor gives d_i on the
+sphere and 1 on the torus and leaves separating sewing unchanged.
+
+The closed RT controls are τ(S³, unknot coloured i)=D⁻¹d_i and
+τ(S²×S¹, two fibres coloured i and i*)=1. On these connected controls
+the closed evaluations are D⁻¹ times the corresponding surface
+pairings. Sewing two sphere controls in the closed convention therefore
+has factor D·d_i⁻¹. Compare Andersen–Petersen §7.2 (p. 19), which
+separates the closed evaluation from the operator adapter. For the semion D=√2 and d_i=1,
+the surface pairings are 1 and √2. A factor D^(−4g) would give
+2^(−3/2) on the torus.
 
 ### 4.5 Fundamental symplectic characters and strict normalization
 
@@ -636,11 +696,11 @@ its source Dehn-twist scalar, which the source calls d_i: it is not the
 categorical dimension d_i of Conventions. With all multiplicity spaces
 and bases as in the source, prove
 
-    S(λ)_(μ,a)^(ν,b)=Σ_(κ,m,r) t_κ⁻¹ t_μ S_(κ*,0)
-      F̃_(μ*,ν)[[κ,μ*],[ν*,λ]]_(r,a)^(b,m) R_(m,r).
+    S(λ)_(μ,a)^(ν,b)=Σ_(j,m,r) t_j⁻¹ t_μ S_(j*,0)
+      F̃_(μ*,ν)[[j,μ*],[ν*,λ]]_(r,a)^(b,m) R_(m,r).
 
 Define F̃ as the source ordered composite (BR²⊗id) F (id⊗BR), with each
-intermediate label space explicit. Derive S_(κ*,0) from the already
+intermediate label space explicit. Derive S_(j*,0) from the already
 reconstructed S, rather than using the formula circularly. Compare t_i
 with the categorical twist through the actual surface/ribbon adapter.
 Retain the central extension and boundary twist: in the boundary-based
@@ -719,7 +779,7 @@ TauCeti.SymplecticForm.IsLagrangian in Geometry/Symplectic/Lagrangian/Basic.lean
 ReshetikhinTuraevSurgeryInvariants retains closed-link Kirby calculus and
 the weight-zero invariant. TuraevViroCentreComparison retains its specific
 TV/centre equivalence and GradedCentresAndHQFTComparison its graded HQFT
-comparison. TuraevViroCentreComparison consumes and specializes §§2.3 and 3.1–3.4
+comparison. TuraevViroCentreComparison consumes and specializes §§2.2–2.3 and 3.1–3.4
 to the centre; it is a downstream consumer, with no reverse dependency
 here. This roadmap supplies the ordinary interface of §3.5 without
 restating the TV/centre or graded equivalences. Numerical modular-data classification,
@@ -777,7 +837,7 @@ The low-degree groupCohomology.IsCocycle₂ convention supplies comparison
 of the resulting central extension with cohomology, not a new assigned
 cocycle substituted for the geometric Maslov form.
 
-## Prototypes at the retained pins
+## Statements in `Suggested.lean`
 
 `Suggested.lean` proves only the following statable scalar and character API:
 `signedSignature` and `signedSignature_neg` (§0.0); `weightedScalar` and

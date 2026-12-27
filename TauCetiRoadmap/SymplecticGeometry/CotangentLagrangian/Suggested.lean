@@ -65,8 +65,6 @@ these names, and the Layer 3 and Layer 4 theorems below use them.
 noncomputable section
 @[expose] public section
 open scoped Manifold ContDiff
-public section
-
 namespace TauCetiRoadmap.SymplecticGeometry
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
