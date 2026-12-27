@@ -450,7 +450,7 @@ For `n` independent Rademacher signs, Hoeffding gives `P(|∑ εᵢ| ≥ t) ≤ 
 
 ### Dependencies
 
-Layers 0–1; SSP-D06, SSP-D13; Mathlib `HasSubgaussianMGF`.
+Layers 0–1; SSP-D06, SSP-D13; Mathlib `HasSubgaussianMGF`. §2.7 also needs MartingaleCentralLimitTheorem §1.1.
 
 ## Layer 3: transforms, moments and named spectral laws
 
@@ -1612,6 +1612,7 @@ Owned elsewhere and consumed here:
 
 ### From TauCetiRoadmap roadmaps
 
+- MartingaleCentralLimitTheorem: §1.1 (martingale difference arrays), for §2.7.
 - StandardDistributions: Layers 0 and 3–6, `wishartGramMeasure`, target 12.1 (uniform ball law).
 - OrthogonalL2Bases: Parts A–B.
 - RepresentationTheory/CompactGroups: Layer 0.
