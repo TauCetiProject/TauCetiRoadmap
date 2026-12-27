@@ -778,10 +778,10 @@ The eight codes of volume at most 1 for the masses 1/2 and 1/3, and dyadic(0) (6
 ## Downstream consumers
 
 A citation "§n" or "§n(x)" of this roadmap in the family's numbering refers to the section with minor id n (Conventions).
-- *InterpolationAtRetainedPlacesPartII* is to use marks (1.1), hues (1.3(b)), finite subadditivity and loads (2.6(a), 2.6(c)), integer boxes (2.7, 2.7(a)), the entropy ceiling (2.9, 2.9(b)), Fits and masked caps (2.10, 2.10(a)), granules and exact sequences (2.11(a)–(c)), swatches (3.12, 3.12(b)–(c)), wheels (3.13, 3.13(a)), the discount (5.19) and rich palettes (6.20, 6.20(a)–(d)), the last four in many-input forms of its own.
+- *InterpolationAtRetainedPlacesPartII* is to use marks (1.1), the cancellation of a nonzero multiplier in a tag (1.3(a)), hues (1.3(b)), finite subadditivity and loads (2.6(a), 2.6(c)), integer boxes (2.7, 2.7(a)), the entropy ceiling (2.9, 2.9(b)), Fits and masked caps (2.10, 2.10(a)), granules and exact sequences (2.11(a)–(c)), swatches (3.12, 3.12(b)–(c)), wheels (3.13, 3.13(a)), the discount (5.19) and rich palettes (6.20, 6.20(a)–(d)), the last four in many-input forms of its own; it is also to extend the masked cap and the coat (2.10(b)–(c)) and twists and Denom (3.14) to many inputs.
 - *InterpolationAtRetainedPlacesPartIII* is to use marks (1.1), hues (1.3(b)), crayons (1.4, 1.4(a)), the finite subadditivity of 2.6(a), integer boxes (2.7(b)), profiles (2.9, 2.9(a)) and orePi (6.21(a)).
 - *InterpolationAtRetainedPlacesPartIV* is to use crayons and the dye mask (1.4), the finite subadditivity of 2.6(a) and the dial (4.15).
-- *InterpolationAtRetainedPlacesPartV* is to use integer boxes (2.7, 2.7(a)–(b)), twists (3.14), the shifts of hearing (5.16(d)) and duo (5.17(d)).
+- *InterpolationAtRetainedPlacesPartV* is to use integer boxes (2.7, 2.7(a)–(b)), twists (3.14), hearing, coefficient modules and blends (5.16, 5.16(a)–(b)), the shifts of hearing (5.16(d)) and duo (5.17(d)).
 - *VerticalFluxReductionPartII* and *VerticalFluxReductionPartIII* are to use rich palettes (6.20) and pools, paints and Prediction (6.21); RestrictionToSynchronizedIntervalsPartVIII is to use a pool whose book is the transfer of an eligibility (6.21).
 - The marks and dyes of 1.1–1.2, the integer boxes of 2.7 and the granules of 2.11(a) are stated for every setup, every abelian group and every number field, for roadmaps that need them.
 
