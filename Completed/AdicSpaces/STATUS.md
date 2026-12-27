@@ -1,15 +1,15 @@
-<!--tauceti-status:v1 {"roadmap":"AdicSpaces","to_sha":"70bbc0d8454159067760de92e60a35c90023abea","ts":"2026-12-26T06:26:27Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","state":"done"},{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","state":"done"},{"id":"Layer 6","state":"done"}],"readme_sha":"421a1540a785dd06a75fbd7c683993d6f096a9876aca846046cd66ac944b3eab","roadmap":"AdicSpaces","to_sha":"70bbc0d8454159067760de92e60a35c90023abea"}-->
+<!--tauceti-status:v1 {"roadmap":"AdicSpaces","to_sha":"7e5df5431275b4b4a2ed2abb835344a65ddb57ac","ts":"2026-12-26T16:54:09Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","state":"done"},{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","state":"done"},{"id":"Layer 6","state":"done"}],"readme_sha":"421a1540a785dd06a75fbd7c683993d6f096a9876aca846046cd66ac944b3eab","roadmap":"AdicSpaces","to_sha":"7e5df5431275b4b4a2ed2abb835344a65ddb57ac"}-->
 # Status: AdicSpaces
 
-This file documents the status of the AdicSpaces roadmap up until `70bbc0d` (2026-12-26T06:26:27Z). There may have been subsequent updates.
+This file documents the status of the AdicSpaces roadmap up until `7e5df54` (2026-12-26T16:54:09Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Every layer of the roadmap is done. The general theory runs from Huber rings through Tate acyclicity, sheafiness and gluing. The final application, the adic Fargues–Fontaine curve `𝒳 = 𝒴 / φ^ℤ`, is an adic space and is the quotient of `𝒴` by Frobenius in the category of adic spaces. Recent work only reworks existing lemmas, most recently the fact that [elements outside `K · 1` of an algebra in which `K` is integrally closed are transcendental](https://taucetiproject.org/docs/TauCeti/RingTheory/IntegralClosure/IntegrallyClosed.html#IsIntegrallyClosedIn.transcendental_of_notMem_span_one).
+**At a glance.** Every layer of the roadmap is done. The general theory runs from Huber rings through Tate acyclicity, sheafiness and gluing. The final application, the adic Fargues–Fontaine curve `𝒳 = 𝒴 / φ^ℤ`, is an adic space and is the quotient of `𝒴` by Frobenius in the category of adic spaces. Recent work only reworks existing lemmas, most recently by stating Wedhorn's Propositions 7.51 and 7.52(2) for henselian Huber pairs: over such a pair [an element is a unit exactly when no point of `Spa(A, A⁺)` vanishes on it](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/AdicSpace/Spa/Support.html#TauCeti.ValuationSpectrum.isUnit_iff_forall_mem_spa_notMem_supp).
 
 ### Named results
 
