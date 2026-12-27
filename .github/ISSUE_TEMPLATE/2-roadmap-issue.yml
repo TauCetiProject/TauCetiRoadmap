@@ -147,6 +147,7 @@ body:
         - BreuilKisinModules
         - BridgelandStability
         - BrownianSnake
+        - BrownianSnakeExcursions
         - BunGAndNewtonStrata
         - CATZeroSpaces
         - CFSGBasicProperties
@@ -409,6 +410,7 @@ body:
         - FiniteGraphConnectionEnergies
         - FiniteGroupExtensionSplitting
         - FiniteGroupInvariants
+        - FiniteGroupLatticeAnyons
         - FiniteLinearConstraintCertificates
         - FiniteSamplingDiscrepancy
         - FiniteTensorAndExactModuleCategories
@@ -563,6 +565,7 @@ body:
         - HodgeTateAndCanonicalSubgroups
         - HoffsteinLockhart
         - HolderMapsBetweenManifolds
+        - HomogeneousBorelWeilBott
         - HomologicalStabilityOfGeneralLinearGroups
         - HomotopySpheres
         - HopfBraidingAndDoubles
@@ -913,6 +916,7 @@ body:
         - PopulationDynamics
         - PortfolioTheory
         - PositiveDefiniteSequencesAndToeplitzForms
+        - PositiveLabelledTrees
         - PositiveMass
         - PositiveOperatorsAndMuntzTheorems
         - PositiveScalarCurvature
@@ -1177,6 +1181,7 @@ body:
         - StirlingLahAndBellNumbers
         - StochasticApproximationAveraging
         - StochasticCalculus
+        - StochasticDifferentialEquationsWithJumps
         - StochasticOrders
         - StokesReciprocity
         - StringOrientation
@@ -1230,6 +1235,7 @@ body:
         - TopologicalDataAnalysis
         - TopologicalKTheory
         - TopologicalMirrorSymmetryForHitchinSystems
+        - TopologicalQuantumOrderAndSpectralStability
         - TopologicalSheafCohomology
         - ToricIdealsAndMarkovBases
         - ToricWeakFactorization
