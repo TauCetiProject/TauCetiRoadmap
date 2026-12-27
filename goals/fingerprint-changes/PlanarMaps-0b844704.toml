@@ -1,0 +1,287 @@
+[[section]]
+key = "PlanarMaps.1.1"
+from_fp = "9228f3637664"
+to_fp = "b27aac7d88fb"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening wording and the Lean context moved: the BGW import gives way to Tau Ceti's PlaneTree Unit, LocallyFiniteTree, prune and offspringMean and to local copies of BGW's defs with equal bodies or values; elaborated constants match main's one for one."
+
+[[section]]
+key = "PlanarMaps.1.2"
+from_fp = "739ff65c815b"
+to_fp = "ede53270444a"
+fp_rule = 1
+kind = "editorial"
+note = "Own text now writes the same Tau Ceti lemmas by full name (TauCeti.PermutationTriple.eulerChar_smul and others its Needs line already cites); opening wording and the Lean context (BGW import replaced by Tau Ceti carriers of the same meaning) moved too."
+
+[[section]]
+key = "PlanarMaps.1.3"
+from_fp = "44ab99f487e7"
+to_fp = "54328e4f0fef"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening wording and the Lean context moved: the BGW import gives way to Tau Ceti's PlaneTree Unit, LocallyFiniteTree, prune and offspringMean and to local copies of BGW's defs with equal bodies or values; elaborated constants match main's one for one."
+
+[[section]]
+key = "PlanarMaps.1.4"
+from_fp = "5b29fad80ccd"
+to_fp = "7f35fb8fb244"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening wording and the Lean context moved: the BGW import gives way to Tau Ceti's PlaneTree Unit, LocallyFiniteTree, prune and offspringMean and to local copies of BGW's defs with equal bodies or values; elaborated constants match main's one for one."
+
+[[section]]
+key = "PlanarMaps.1.5"
+from_fp = "f7f30022a83f"
+to_fp = "77514709f46b"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening wording and the Lean context moved: the BGW import gives way to Tau Ceti's PlaneTree Unit, LocallyFiniteTree, prune and offspringMean and to local copies of BGW's defs with equal bodies or values; elaborated constants match main's one for one."
+
+[[section]]
+key = "PlanarMaps.1.6"
+from_fp = "33ec54dd911c"
+to_fp = "52a8b6dd71c9"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening wording and the Lean context moved: the BGW import gives way to Tau Ceti's PlaneTree Unit, LocallyFiniteTree, prune and offspringMean and to local copies of BGW's defs with equal bodies or values; elaborated constants match main's one for one."
+
+[[section]]
+key = "PlanarMaps.1.7"
+from_fp = "da563f51ab48"
+to_fp = "ca144a6403a9"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening wording and the Lean context moved: the BGW import gives way to Tau Ceti's PlaneTree Unit, LocallyFiniteTree, prune and offspringMean and to local copies of BGW's defs with equal bodies or values; elaborated constants match main's one for one."
+
+[[section]]
+key = "PlanarMaps.2.1"
+from_fp = "1454c9c4f94f"
+to_fp = "07a88fca5866"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening wording and the Lean context moved: the BGW import gives way to Tau Ceti's PlaneTree Unit, LocallyFiniteTree, prune and offspringMean and to local copies of BGW's defs with equal bodies or values; elaborated constants match main's one for one."
+
+[[section]]
+key = "PlanarMaps.2.2"
+from_fp = "da9232f1ba06"
+to_fp = "cbef113fcfdb"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening wording and the Lean context moved: the BGW import gives way to Tau Ceti's PlaneTree Unit, LocallyFiniteTree, prune and offspringMean and to local copies of BGW's defs with equal bodies or values; elaborated constants match main's one for one."
+
+[[section]]
+key = "PlanarMaps.2.3"
+from_fp = "e121755c074e"
+to_fp = "e01f39445873"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening wording and the Lean context moved: the BGW import gives way to Tau Ceti's PlaneTree Unit, LocallyFiniteTree, prune and offspringMean and to local copies of BGW's defs with equal bodies or values; elaborated constants match main's one for one."
+
+[[section]]
+key = "PlanarMaps.2.4"
+from_fp = "301bff575c6e"
+to_fp = "bd07c7ec0288"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening wording and the Lean context moved: the BGW import gives way to Tau Ceti's PlaneTree Unit, LocallyFiniteTree, prune and offspringMean and to local copies of BGW's defs with equal bodies or values; elaborated constants match main's one for one."
+
+[[section]]
+key = "PlanarMaps.2.5"
+from_fp = "e0ef8f8547a5"
+to_fp = "13eba1e73154"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening wording and the Lean context moved: the BGW import gives way to Tau Ceti's PlaneTree Unit, LocallyFiniteTree, prune and offspringMean and to local copies of BGW's defs with equal bodies or values; elaborated constants match main's one for one."
+
+[[section]]
+key = "PlanarMaps.2.6"
+from_fp = "8c7a8148d585"
+to_fp = "96c4f67e15da"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening wording and the Lean context moved: the BGW import gives way to Tau Ceti's PlaneTree Unit, LocallyFiniteTree, prune and offspringMean and to local copies of BGW's defs with equal bodies or values; elaborated constants match main's one for one."
+
+[[section]]
+key = "PlanarMaps.3.1"
+from_fp = "997e4a0f2ebb"
+to_fp = "27c23f07dc40"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening wording and the Lean context moved: the BGW import gives way to Tau Ceti's PlaneTree Unit, LocallyFiniteTree, prune and offspringMean and to local copies of BGW's defs with equal bodies or values; elaborated constants match main's one for one."
+
+[[section]]
+key = "PlanarMaps.3.2"
+from_fp = "b0d8b0c679a7"
+to_fp = "394d26e1dd22"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening wording and the Lean context moved: the BGW import gives way to Tau Ceti's PlaneTree Unit, LocallyFiniteTree, prune and offspringMean and to local copies of BGW's defs with equal bodies or values; elaborated constants match main's one for one."
+
+[[section]]
+key = "PlanarMaps.3.3"
+from_fp = "f15f3d281f9e"
+to_fp = "2869a9bf32f4"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening wording and the Lean context moved: the BGW import gives way to Tau Ceti's PlaneTree Unit, LocallyFiniteTree, prune and offspringMean and to local copies of BGW's defs with equal bodies or values; elaborated constants match main's one for one."
+
+[[section]]
+key = "PlanarMaps.3.4"
+from_fp = "7449b9fca66d"
+to_fp = "a0fad4e2f926"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening wording and the Lean context moved: the BGW import gives way to Tau Ceti's PlaneTree Unit, LocallyFiniteTree, prune and offspringMean and to local copies of BGW's defs with equal bodies or values; elaborated constants match main's one for one."
+
+[[section]]
+key = "PlanarMaps.3.5"
+from_fp = "4393c3296023"
+to_fp = "830d6e84b077"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening wording and the Lean context moved: the BGW import gives way to Tau Ceti's PlaneTree Unit, LocallyFiniteTree, prune and offspringMean and to local copies of BGW's defs with equal bodies or values; elaborated constants match main's one for one."
+
+[[section]]
+key = "PlanarMaps.3.6"
+from_fp = "9e8489dbb096"
+to_fp = "47ba8571a5c9"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening wording and the Lean context moved: the BGW import gives way to Tau Ceti's PlaneTree Unit, LocallyFiniteTree, prune and offspringMean and to local copies of BGW's defs with equal bodies or values; elaborated constants match main's one for one."
+
+[[section]]
+key = "PlanarMaps.4.1"
+from_fp = "e959b6a0d712"
+to_fp = "295bd1a968ce"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening wording and the Lean context moved: the BGW import gives way to Tau Ceti's PlaneTree Unit, LocallyFiniteTree, prune and offspringMean and to local copies of BGW's defs with equal bodies or values; elaborated constants match main's one for one."
+
+[[section]]
+key = "PlanarMaps.4.2"
+from_fp = "b62a22a81a1b"
+to_fp = "98f6a90949fd"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening wording and the Lean context moved: the BGW import gives way to Tau Ceti's PlaneTree Unit, LocallyFiniteTree, prune and offspringMean and to local copies of BGW's defs with equal bodies or values; elaborated constants match main's one for one."
+
+[[section]]
+key = "PlanarMaps.4.3"
+from_fp = "8a3492e066d8"
+to_fp = "1d8c6412c983"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening wording and the Lean context moved: the BGW import gives way to Tau Ceti's PlaneTree Unit, LocallyFiniteTree, prune and offspringMean and to local copies of BGW's defs with equal bodies or values; elaborated constants match main's one for one."
+
+[[section]]
+key = "PlanarMaps.4.4"
+from_fp = "da8e06a0774b"
+to_fp = "98982691d6e7"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening wording and the Lean context moved: the BGW import gives way to Tau Ceti's PlaneTree Unit, LocallyFiniteTree, prune and offspringMean and to local copies of BGW's defs with equal bodies or values; elaborated constants match main's one for one."
+
+[[section]]
+key = "PlanarMaps.4.5"
+from_fp = "48f8c1c05e3b"
+to_fp = "ce47c4c162e0"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening wording and the Lean context moved: the BGW import gives way to Tau Ceti's PlaneTree Unit, LocallyFiniteTree, prune and offspringMean and to local copies of BGW's defs with equal bodies or values; elaborated constants match main's one for one."
+
+[[section]]
+key = "PlanarMaps.4.6"
+from_fp = "9210394658be"
+to_fp = "4a4cb5e7cffd"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening wording and the Lean context moved: the BGW import gives way to Tau Ceti's PlaneTree Unit, LocallyFiniteTree, prune and offspringMean and to local copies of BGW's defs with equal bodies or values; elaborated constants match main's one for one."
+
+[[section]]
+key = "PlanarMaps.4.7"
+from_fp = "4ed80935ffa3"
+to_fp = "1315cd7e61a3"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening wording and the Lean context moved: the BGW import gives way to Tau Ceti's PlaneTree Unit, LocallyFiniteTree, prune and offspringMean and to local copies of BGW's defs with equal bodies or values; elaborated constants match main's one for one."
+
+[[section]]
+key = "PlanarMaps.Layer1"
+from_fp = "d0dd85ab1743"
+to_fp = "cad9b1448373"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening wording and the Lean context moved: the BGW import gives way to Tau Ceti's PlaneTree Unit, LocallyFiniteTree, prune and offspringMean and to local copies of BGW's defs with equal bodies or values; elaborated constants match main's one for one."
+
+[[section]]
+key = "PlanarMaps.Layer2"
+from_fp = "3974c1bc0688"
+to_fp = "873047781bee"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening wording and the Lean context moved: the BGW import gives way to Tau Ceti's PlaneTree Unit, LocallyFiniteTree, prune and offspringMean and to local copies of BGW's defs with equal bodies or values; elaborated constants match main's one for one."
+
+[[section]]
+key = "PlanarMaps.Layer3"
+from_fp = "17e668fadc17"
+to_fp = "f132b2fa3391"
+fp_rule = 1
+kind = "editorial"
+note = "Own text unchanged; only the opening moved: the overview says the topology of surfaces instead of naming two roadmaps, and the Trees convention names Tau Ceti's PlaneTree with unit labels as BGW's plane trees. Nothing to prove changes."
+
+[[section]]
+key = "PlanarMaps.Layer4"
+from_fp = "f47c79214085"
+to_fp = "aade122eff0c"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening wording and the Lean context moved: the BGW import gives way to Tau Ceti's PlaneTree Unit, LocallyFiniteTree, prune and offspringMean and to local copies of BGW's defs with equal bodies or values; elaborated constants match main's one for one."
+
+[[section]]
+key = "PlanarMaps.N6F2"
+from_fp = "3dce427f21e2"
+to_fp = "e31410b9878e"
+fp_rule = 1
+kind = "editorial"
+note = "Own text unchanged; only the opening moved: the overview says the topology of surfaces instead of naming two roadmaps, and the Trees convention names Tau Ceti's PlaneTree with unit labels as BGW's plane trees. Nothing to prove changes."
+
+[[section]]
+key = "PlanarMaps.W"
+from_fp = "4fba691e2127"
+to_fp = "d461eb63d022"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening wording and the Lean context moved: the BGW import gives way to Tau Ceti's PlaneTree Unit, LocallyFiniteTree, prune and offspringMean and to local copies of BGW's defs with equal bodies or values; elaborated constants match main's one for one."
+
+[[section]]
+key = "PlanarMaps.Z2"
+from_fp = "7c95e1c161d8"
+to_fp = "3484ecc4985c"
+fp_rule = 1
+kind = "editorial"
+note = "Own text unchanged; only the opening moved: the overview says the topology of surfaces instead of naming two roadmaps, and the Trees convention names Tau Ceti's PlaneTree with unit labels as BGW's plane trees. Nothing to prove changes."
+
+[[section]]
+key = "PlanarMaps.Z32"
+from_fp = "9220bcf64e19"
+to_fp = "be1700c347c4"
+fp_rule = 1
+kind = "editorial"
+note = "Own text unchanged; only the opening moved: the overview says the topology of surfaces instead of naming two roadmaps, and the Trees convention names Tau Ceti's PlaneTree with unit labels as BGW's plane trees. Nothing to prove changes."
+
+[[section]]
+key = "PlanarMaps.n1"
+from_fp = "c0c2f5af9729"
+to_fp = "e267c0c2c0ed"
+fp_rule = 1
+kind = "editorial"
+note = "Own text unchanged; only the opening moved: the overview says the topology of surfaces instead of naming two roadmaps, and the Trees convention names Tau Ceti's PlaneTree with unit labels as BGW's plane trees. Nothing to prove changes."
+
+[[section]]
+key = "PlanarMaps.rootwithtwochildrenoflabel1"
+from_fp = "344625996144"
+to_fp = "d89fb8a5fbe3"
+fp_rule = 1
+kind = "editorial"
+note = "Own text unchanged; only the opening moved: the overview says the topology of surfaces instead of naming two roadmaps, and the Trees convention names Tau Ceti's PlaneTree with unit labels as BGW's plane trees. Nothing to prove changes."
