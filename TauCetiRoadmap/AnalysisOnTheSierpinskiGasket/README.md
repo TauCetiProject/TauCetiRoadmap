@@ -1006,8 +1006,7 @@ Route (proved here; Barlow gives the symmetry argument in a few lines).
    `P_y(exit at z, duration d) = ν{d}/deg_n(y)` for every neighbour `z` of `y` in `G_n`.
 3. *Strong Markov property.* The `σ_k` are stopping times (6.1), finite almost surely by
    induction on `k` (step 2). Given `s_k`, the path from `σ_k` on is the walk from `s_k`,
-   independent of the past up to `σ_k`; without the condition it is not, since `s_k` is seen both
-   by the past and at time `0` of that path. The strong Markov property is applied to the events
+   independent of the past up to `σ_k`. The strong Markov property is applied to the events
    `{s₁ = y₁, …, s_k = y_k, D₀ = d₀, …, D_(k−1) = d_(k−1)}`, which lie in the σ-algebra of `σ_k`
    because `σ_j ≤ σ_k` for `j ≤ k`, and which fix `s_k = y_k` (`s₀ = x` when `k = 0`). The next
    skeleton point and the duration are functions of the future path. By step 2 and induction on `k`,
