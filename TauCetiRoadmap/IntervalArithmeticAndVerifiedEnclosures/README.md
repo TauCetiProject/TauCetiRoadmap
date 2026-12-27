@@ -489,6 +489,13 @@ a matrix (`Matrix.Norms.L2Operator`), and `𝕜` is `ℝ` or `ℂ`.
 `two_mul_le_add_of_sq_le_mul`, `ContinuousLinearMap.opNorm_le_bound`,
 `isUnit_one_sub_of_norm_lt_one`.
 
+Sources: [SNO, Appendix B, Corollary B.1 and its proof, p. 12] bounds the norm of an operator on
+`V_h × V_⊥`, for a finite-dimensional `V_h ⊆ H₀¹(Ω)` and its orthogonal complement, by the norm of
+the `2 × 2` matrix of the norms of its blocks, and applies this to the inverse of a linearized
+elliptic operator; this is the case `K = L = V_h` of the third item for a bounded operator. For
+finite direct sums of Hilbert spaces, `‖T‖ ≤ ‖(‖Tₖᵢ‖)‖` is [Ra, (6), p. 2], where it is attributed
+to Hou and Du. The remaining items are elementary consequences, for which no source is claimed.
+
 **Checks.**
 
 - `M = [[1, 1], [1, 1]]` has norm `2`: the test accepts `u = 2` with equality in the third
@@ -907,3 +914,12 @@ The locators refer to these editions; page numbers are printed page numbers.
   (background for Layers 1–3).
 - A. Neumaier, *Interval Methods for Systems of Equations*, Cambridge University Press, 1990
   (background for Layer 3 and the interval Newton and Krawczyk tests, cited through [R] and [M]).
+- [SNO] K. Sekine, M. T. Nakao and S. Oishi, *A new formulation for the numerical proof of the
+  existence of solutions to elliptic problems*, arXiv:1910.00759v1, 2019 (numbering and pages of
+  this version); published as *A new formulation using the Schur complement for the numerical
+  existence proof of solutions to elliptic problems: without direct estimation for an inverse of
+  the linearized operator*, Numerische Mathematik, doi:10.1007/s00211-020-01155-7.
+- [Ra] M. H. M. Rashid, *Improved upper bounds for numerical radius inequalities of operator
+  matrices and their applications*, arXiv:2508.00845v1, 2025. It cites, for the bound used in 5.4,
+  J. C. Hou and H. K. Du, *Norm inequalities of positive operator matrices*, Integral Equations
+  Operator Theory 22 (1995), 281–294, doi:10.1007/BF01378777, which was not consulted.
