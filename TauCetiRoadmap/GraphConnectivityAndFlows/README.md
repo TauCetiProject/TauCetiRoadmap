@@ -2161,6 +2161,8 @@ named above.
   edge-labelled graphs.
 - NeronModelsAndSemistableAbelianVarieties uses §1.1 (component count), §1.3 (assignments and excess)
   and §8.1 (signed circulations and the excess fibres).
+- RestrictionToSynchronizedIntervals uses §4.5 (monotone minimizers): both claims, with the
+  uniqueness clause.
 
 ## Scope and ownership
 
