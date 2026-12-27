@@ -19,7 +19,8 @@ Headline theorems, for a set `S` of measures of mass at most `1`:
   to `P` is the *reverse information projection* of `P` on `S`. It belongs to the *effective null*,
   the set of measures under which every e-variable for `S` has integral at most `1`, and the
   greatest value of `∫ log X dP` over e-variables is the least value of the Kullback–Leibler
-  divergence from `P` to the effective null, attained at this projection.
+  divergence, without correction for the masses (§4.1), from `P` to the effective null, attained at
+  this projection.
 - *Data processing and products.* A Markov kernel applied to `P` and to `S` does not increase the
   greatest expected utility. For the logarithm the greatest expected utility for a product of nulls
   and a product alternative is the sum of the two, and the numeraire is the product of the
@@ -35,8 +36,8 @@ mathematics: it is marked there.
 
 [FDivergencesAndStatisticalInformation](../FDivergencesAndStatisticalInformation/README.md) supplies
 the extended integral of functions with values in `[−∞, ∞]`.
-[MathematicalStatisticsFoundations](../MathematicalStatisticsFoundations/README.md) owns tests and
-p-values for parametric experiments; §1.2 connects e-variables to both.
+[MathematicalStatisticsFoundations](../MathematicalStatisticsFoundations/README.md) owns tests for
+parametric experiments; §1.2 connects e-variables to tests, and defines the p-variables.
 [GeneralTheoryOfProcesses](../GeneralTheoryOfProcesses/README.md) proves Komlós lemmas for bounded
 and for uniformly integrable sequences; §1.4 proves the one for nonnegative functions with no
 integrability.
@@ -59,9 +60,9 @@ and the hypotheses on the parameter of a Bernoulli law.
   and `y/0 = ∞` for `y > 0`. So `∫⁻ X/X dP = P(0 < X < ∞)`.
 - **Convexity** of sets of functions `𝓧 → ℝ≥0∞` is `Convex ℝ≥0∞`: closure under `a • X + b • Y` with
   `a + b = 1`.
-- **Expected utilities** are extended integrals: `∫ g dP` for `g : 𝓧 → EReal` is Tau Ceti's
-  `erealIntegral`, `∫⁻ g⁺ dP − ∫⁻ g⁻ dP`, which is `⊥` as soon as `∫⁻ g⁻ dP = ∞`
-  (FDivergencesAndStatisticalInformation §5.1). An expected utility is therefore always defined.
+- **Expected utilities** are extended integrals: `∫ g dP` for `g : 𝓧 → EReal` is the
+  `erealIntegral` of FDivergencesAndStatisticalInformation §5.1, `∫⁻ g⁺ dP − ∫⁻ g⁻ dP`, which is `⊥`
+  as soon as `∫⁻ g⁻ dP = ∞`. An expected utility is therefore always defined.
 - **Utilities.** The word *utility* is reserved in the names of this roadmap to the prefix
   `EVarUtility`: a function of the value of an e-variable (§2.1), not of wealth or consumption.
 - **Bernoulli laws** `Ber p` are on `Bool`, with mass `p` at `true`, and `klBin p q` is Tau Ceti's
@@ -70,8 +71,9 @@ and the hypotheses on the parameter of a Bernoulli law.
   `log ∞ = ⊤`.
 - **Names** are those of Statlib, except `Utility`, `logUtility`, `boundedLogUtility`, `maxUtility`
   and `maxRandUtility`, which are renamed `EVarUtility`, `EVarUtility.log`,
-  `EVarUtility.boundedLog`, `maxEVarUtility` and `maxRandEVarUtility`, and `eintegral`, which is Tau
-  Ceti's `erealIntegral`.
+  `EVarUtility.boundedLog`, `maxEVarUtility` and `maxRandEVarUtility`; `eintegral`, which is
+  `erealIntegral`; and the names with `IsLogNumeraireFor`, since that case of `IsNumeraireFor` has
+  no name here.
 
 ## Layer 1: e-variables
 
@@ -88,9 +90,10 @@ e-value is drawn after seeing the data.
    antitonicity in `S`; e-variables for `S ∪ T` are those for both; invariance under changes on sets
    that are null for every `μ ∈ S`. An e-variable is finite `μ`-almost everywhere for `μ ∈ S`.
 2. *Closure.* The set of e-variables for `S` is convex, and is closed under the lower limit of a
-   sequence (`isEVar_liminf`). For independent data see §5.1.
+   sequence. For independent data see §5.1.
 3. *Randomization.* `κ` is a randomized e-variable if and only if its mean `ω ↦ ∫⁻ x, x ∂(κ ω)` is
-   an e-variable (`isRandEVar_iff_isEVar`).
+   an e-variable (`isRandEVar_iff_isEVar`). This only compares the two definitions: the mean is
+   measurable by Mathlib's `Measurable.lintegral_kernel`.
 4. *Pullback.* If `Y` is an e-variable for the images of `S` by a measurable map `φ`, `Y ∘ φ` is one
    for `S`; if `ξ` is a randomized e-variable for the images of `S` by a Markov kernel `κ`, `ξ ∘ₖ κ`
    is one for `S`.
@@ -117,10 +120,10 @@ A *p-variable* for `S` is a measurable `p : 𝓧 → ℝ≥0∞` with `μ {p ≤
 2. *Tests.* For `0 < α < ∞` and a measurable `φ : 𝓧 → [0, 1]`, `φ` is a randomized test of level
    `α`, that is `∫⁻ φ dμ ≤ α` for every `μ ∈ S`, if and only if `φ/α` is an e-variable. So tests of
    level `α` are the e-variables bounded by `1/α`.
-3. *Calibration* (Vovk–Wang). Let `f : ℝ≥0∞ → ℝ≥0∞` be antitone, zero on `(1, ∞]`, with
-   `∫⁻_{[0, 1]} f(u) du ≤ 1`. Then `f ∘ p` is an e-variable for `S` for every p-variable `p` for
-   `S`. Conversely an antitone `f`, zero on `(1, ∞]`, for which this holds with `S` the uniform law
-   on `[0, 1]` satisfies `∫⁻_{[0, 1]} f(u) du ≤ 1`.
+3. *Calibration* (Vovk–Wang, Proposition 2.1). Let `f : ℝ≥0∞ → ℝ≥0∞` be antitone, zero on
+   `(1, ∞]`, with `∫⁻_{[0, 1]} f(u) du ≤ 1`. Then `f ∘ p` is an e-variable for `S` for every
+   p-variable `p` for `S`. Conversely an antitone `f`, zero on `(1, ∞]`, for which this holds with
+   `S` the uniform law on `[0, 1]` satisfies `∫⁻_{[0, 1]} f(u) du ≤ 1`.
 
 *Route.* Target 3: `∫⁻ f ∘ p dμ = ∫⁻ μ{f ∘ p > t} dt` by the layer-cake formula. The set `{f > t}`
 is an interval starting at `0`, of length `s_t ≤ 1`; it is `[0, s_t]` or `[0, s_t)`, so
@@ -146,8 +149,8 @@ construction of numeraires uses.
 
 1. The e-variables for a sub-probability null form such a class (`isEVarClass_isEVar`). The
    intersection of a class with a convex set of functions that contains `1` and is closed under
-   lower limits is a class (`IsEVarClass.inter`): for example the e-variables bounded by a constant
-   `c ≥ 1`, or measurable with respect to a sub-σ-algebra.
+   lower limits is a class: for example the e-variables bounded by a constant `c ≥ 1`, or measurable
+   with respect to a sub-σ-algebra.
 2. *Largest infinite set.* For an s-finite measure `P` there is `Z ∈ 𝓔` such that for every `X ∈ 𝓔`,
    `Z = ∞` `P`-almost everywhere on `{X = ∞}`.
 
@@ -164,10 +167,11 @@ measures, and the lower limit of the finite combinations `Σ_{k ≤ n} 2^(−k�
 
 ### 1.4 A Komlós lemma for nonnegative functions
 
-*Theorem.* Let `P` be an s-finite measure and `(X_n)` a sequence of measurable functions with values
-in `[0, ∞]`. There are `Y_n` in the convex hull of `{X_n, X_{n+1}, …}` and a measurable `Y` with
-values in `[0, ∞]` such that `Y_n → Y` `P`-almost everywhere. No integrability or boundedness is
-assumed, and the limit may be infinite.
+*Theorem* (Delbaen–Schachermayer, Lemma A1.1; Larsson–Ramdas–Ruf, Lemma 2.8). Let `P` be an s-finite
+measure and `(X_n)` a sequence of measurable functions with values in `[0, ∞]`. There are `Y_n` in
+the convex hull of `{X_n, X_{n+1}, …}` and a measurable `Y` with values in `[0, ∞]` such that
+`Y_n → Y` `P`-almost everywhere. No integrability or boundedness is assumed, and the limit may be
+infinite.
 
 *Route.* It is enough to treat a finite `P`. Let `φ(X) = ∫ e^(−2X) dP`, with values in `[0, P(𝓧)]`.
 Choose `Y_n` in the convex hull of the tail such that `φ(Y_n)` is within `1/n` of the infimum of `φ`
@@ -279,17 +283,26 @@ the maximality of `∫ U(X) dP` in `𝓔`. `IsNumeraire X S P` is the case of th
 e-variables for `S`. *The value `−∞` is excluded* because the extended integral takes it whenever
 the integral of the negative part is infinite, also if that of the positive part is.
 
+For a probability measure `P` and a sub-probability null `S`, `IsNumeraire X S P` is Definition 2.1
+of Larsson–Ramdas–Ruf: `X` is an e-variable, positive `P`-almost everywhere, with `∫⁻ Y/X dP ≤ 1` for
+every e-variable `Y`, where `∞/∞ = 1`. Here `∞/∞ = 0` and the bound is `P(0 < X < ∞)` (target 4). The
+two conditions are equivalent, because `{X = ∞}` is null for every measure of `S`, so that an
+e-variable `Y` can be replaced with one that is infinite there.
+
 **Targets.**
 
-1. *Optimality.* `∫ U(Y) dP ≤ ∫ U(X) dP` for `Y ∈ 𝓔` (`IsNumeraireFor.eintegral_utility_le`); for
-   the e-variables for `S`, `maxEVarUtility P S U = ∫ U(X) dP`.
-2. *Uniqueness.* If `U'` is strictly decreasing on `[0, ∞)`, two numeraires are equal `P`-almost
-   everywhere.
+1. *Optimality.* `∫ U(Y) dP ≤ ∫ U(X) dP` for `Y ∈ 𝓔`; for the e-variables for `S`,
+   `maxEVarUtility P S U = ∫ U(X) dP` (`IsNumeraireFor.maxEVarUtility_eq`).
+2. *Uniqueness.* If `U'` is strictly decreasing on `[0, ∞)`, two numeraires that are
+   `P`-almost everywhere measurable, as they are if `𝓔` is a class as in §1.3, are equal `P`-almost
+   everywhere (`IsNumeraireFor.ae_unique`; Larsson–Ramdas–Ruf, after Definition 2.1, for the
+   logarithm).
 3. *Support.* If `U'(0) = ∞` and `1 ∈ 𝓔`, a numeraire is positive `P`-almost everywhere. If `U' > 0`
    on `[0, ∞)`, a numeraire is infinite `P`-almost everywhere where some `Y ∈ 𝓔` is.
 4. *The logarithm.* For a finite measure `P`, `X ∈ 𝓔` is a numeraire if and only if
-   `∫⁻ Y/X dP ≤ P(0 < X < ∞)` for every `Y ∈ 𝓔` (`isLogNumeraireFor_iff`), and if and only if
-   `∫⁻ Y/X dP ≤ ∫⁻ X/X dP` for every `Y ∈ 𝓔`. Then also `∫ log(Y/X) dP ≤ 0`.
+   `∫⁻ Y/X dP ≤ P(0 < X < ∞)` for every `Y ∈ 𝓔` (`isNumeraire_iff`, for the e-variables), and if and
+   only if `∫⁻ Y/X dP ≤ ∫⁻ X/X dP` for every `Y ∈ 𝓔`. Then also `∫ log(Y/X) dP ≤ 0`
+   (Larsson–Ramdas–Ruf, (2.1) and Proposition 2.4).
 5. *When `1` is a numeraire.* For a probability measure `P` and a class `𝓔` as in §1.3, `1` is a
    numeraire if and only if `U'(1) = 0` or every `Y ∈ 𝓔` is an e-variable for `P`. In particular if
    `P ∈ S` and `S` is a sub-probability null, `1` is a numeraire and the maximal expected logarithm
@@ -302,7 +315,7 @@ Target 4: `U'(X)(Y − X) = Y/X − X/X` for the logarithm.
 
 **Checks.**
 
-- `S = {Q}` with `P ≪ Q`: the likelihood ratio `dP/dQ` is the numeraire, and
+- `S = {Q}` for probability measures `P ≪ Q`: the likelihood ratio `dP/dQ` is the numeraire, and
   `∫⁻ Y/(dP/dQ) dP = ∫⁻_{dP/dQ > 0} Y dQ ≤ 1`.
 - `S = {Ber q : q ≤ 1/4}` and `P = Ber p` with `p ≥ 1/4`: the numeraire is `4p` at `true` and
   `4(1 − p)/3` at `false`. If `p < 1/4` this function is not an e-variable for `Ber 0 ∈ S`, and the
@@ -315,20 +328,26 @@ Target 4: `U'(X)(Y − X) = Y/X − X/X` for the logarithm.
 
 1. *Bounded utility.* If `U ≤ b` for some real `b`, there is a numeraire for `U`, `𝓔` and `P`
    (`IsEVarClass.exists_isNumeraireFor`).
-2. *Logarithm.* There is a numeraire for the logarithm (`IsEVarClass.exists_isLogNumeraireFor`),
+2. *Logarithm.* There is a numeraire for the logarithm (`IsEVarClass.exists_isNumeraireFor_log`),
    even if `sup ∫ log X dP = ∞`. Hence there is a numeraire of the e-variables for every
-   sub-probability null (`exists_isNumeraire`).
+   sub-probability null (Larsson–Ramdas–Ruf, Theorem 2.6).
 
-A numeraire `numeraire P S` is then chosen. It is an e-variable for `S`, `P`-almost everywhere equal
-to every numeraire, and `maxEVarUtility P S EVarUtility.log = ∫ log (numeraire P S) dP`.
+A numeraire `numeraire P S` is then chosen (`isNumeraire_numeraire`). It is an e-variable for `S`,
+`P`-almost everywhere equal to every numeraire, and
+`maxEVarUtility P S EVarUtility.log = ∫ log (numeraire P S) dP`.
 
 *Route* (Larsson–Ramdas–Ruf, Lemmas 2.9 and 2.10). Part 1: take a sequence whose expected utilities
 tend to the supremum. By the Komlós lemma (§1.4) and concavity, there are convex combinations of its
 tails, still maximizing, which converge `P`-almost everywhere; their lower limit is in `𝓔`, and is a
 maximizer by Fatou's lemma, since `U` is bounded above. To have a maximizer that is infinite
 wherever this is possible, mix it with the function `Z` of §1.3 target 2 (infinite values of the
-maximizer matter where `U' = 0`). The first-order condition follows from the concavity of
-`t ↦ ∫ U((1 − t) X + t Y) dP` and monotone convergence as `t ↓ 0`. Part 2: apply part 1 to
+maximizer matter where `U' = 0`). Let `X` be this maximizer. If `Y ∈ 𝓔` and `Y ≥ δ` for a real
+`δ > 0`, the difference quotients of `t ↦ U((1 − t) X + t Y)` at `0` increase as `t ↓ 0`, since `U`
+is concave, and are at least `U(δ) − b`; their integrals are at most `0`, so by monotone convergence
+`∫ U'(X)(Y − X) dP` is at most `0`, and is not `−∞`. For `Y = 1` this shows that `U'(X)(1 − X)` is
+integrable, and hence so is `U'(X) X`, which Lemma 2.9 of the source has as a hypothesis. For any
+`Y ∈ 𝓔`, apply the condition to `δ + (1 − δ) Y` and let `δ ↓ 0`, by Fatou's lemma with the integrable
+lower bound `−U'(X) X`; this bound also excludes the value `−∞`. Part 2: apply part 1 to
 `boundedLog N`, for `N = 1, 2, …`, extract convergent convex combinations of the numeraires `X_N`,
 and pass to the limit in `∫⁻ Y (1/X_N − 1/(X_N + N)) dP ≤ ∫⁻ X_N (1/X_N − 1/(X_N + N)) dP ≤ P(𝓧)`,
 using that `x ↦ 1/x` is convex.
@@ -350,9 +369,10 @@ using that `x ↦ 1/x` is convex.
 
 `ripr P S` is the measure with density `(numeraire P S)⁻¹` with respect to `P`. The *effective null*
 `effectiveSet S` is the set of the measures `μ` such that `∫⁻ X dμ ≤ 1` for every e-variable `X` for
-`S`. `klIntegral μ ν`, in `EReal`, is `∫ log(dμ/dν) dμ` if `μ ≪ ν` and `log(dμ/dν)` is
-`μ`-integrable, and `⊤` otherwise. It is Mathlib's `klDiv μ ν` if `μ` and `ν` have the same finite
-mass, but not in general: `klDiv` adds `ν(𝓧) − μ(𝓧)`.
+`S` (Larsson–Ramdas–Ruf, Definitions 3.1 and 3.4). `klIntegral μ ν`, in `EReal`, is
+`∫ log(dμ/dν) dμ` if `μ ≪ ν` and `log(dμ/dν)` is `μ`-integrable, and `⊤` otherwise. It is Mathlib's
+`klDiv μ ν` if `μ` and `ν` have the same finite mass, but not in general: `klDiv` adds
+`ν(𝓧) − μ(𝓧)`.
 
 **Targets.** For a sub-probability null `S`:
 
@@ -362,7 +382,7 @@ mass, but not in general: `klDiv` adds `ν(𝓧) − μ(𝓧)`.
 2. *Effective null.* `S ⊆ effectiveSet S`; the two sets have the same e-variables, and
    `effectiveSet (effectiveSet S) = effectiveSet S`; its elements have mass at most `1`.
 3. *Membership.* For a probability measure `P`, `ripr P S ∈ effectiveSet S`
-   (`ripr_mem_effectiveSet`).
+   (`ripr_mem_effectiveSet`; Larsson–Ramdas–Ruf, Lemma 3.3).
 
 *Route.* Target 3 is `∫⁻ Y/X* dP ≤ 1` (§3.1 target 4).
 
@@ -388,8 +408,11 @@ mass, but not in general: `klDiv` adds `ν(𝓧) − μ(𝓧)`.
    `maxEVarUtility P S U ≤ klIntegral P μ`.
 3. *Strong duality.* For a probability measure `P`,
    `maxEVarUtility P S U = min {klIntegral P μ : μ ∈ effectiveSet S}`, attained at `ripr P S`
-   (`maxEVarUtility_eq_iInf_klIntegral_effectiveSet`).
-4. *A single law.* For probability measures `P`, `Q`, `maxEVarUtility P {Q} U = klDiv P Q`.
+   (`maxEVarUtility_eq_iInf_klIntegral_effectiveSet`; Larsson–Ramdas–Ruf, (3.3) in Theorem 3.6, and
+   Theorem 3.13 for an infinite numeraire).
+4. *A single law.* For probability measures `P`, `Q`, `maxEVarUtility P {Q} U = klDiv P Q`
+   (`maxEVarUtility_singleton_eq_klDiv`; Larsson–Ramdas–Ruf, Example 2.2 and Corollary 3.15, for the
+   numeraire).
 
 *Route.* Target 2: `∫ log(X dμ/dP) dP ≤ log ∫⁻ X (dμ/dP) dP ≤ log 1`, by Jensen's inequality. Target
 1: §3.2 and §4.1 target 1; if the numeraire is infinite with positive probability, both sides are
@@ -423,8 +446,12 @@ mass, but not in general: `klDiv` adds `ν(𝓧) − μ(𝓧)`.
 4. *Dependent alternatives.* For a finite measure `R` on `𝓧 × 𝓨`, the sum of the maximal expected
    logarithms for its marginals is at most the maximal expected logarithm for `R` and `S × T`.
 
-*Route.* Target 2: for an e-variable `Z` for `S × T`, `x ↦ ∫⁻ Z(x, y)/Y*(y) dQ(y)` is an e-variable
-for `S`: exchange the integrals and use that `y ↦ ∫⁻ Z(x, y) dμ(x)` is an e-variable for `T`.
+*Route.* Target 2: let `X*`, `Y*` be the two numeraires, `c = Q(0 < Y* < ∞)`, and `Z` an e-variable
+for `S × T`. For `μ ∈ S` the function `y ↦ ∫⁻ Z(x, y) dμ(x)` is an e-variable for `T`. So, exchanging
+the integrals, `W(x) = ∫⁻ Z(x, y)/Y*(y) dQ(y)` satisfies `∫⁻ W dμ ≤ c` (§3.1 target 4). If `c > 0`,
+`W/c` is an e-variable for `S`; if `c = 0`, `Y*` is infinite `Q`-almost everywhere and `W = 0`. In
+both cases `∫⁻ Z/(X* Y*) d(P.prod Q) = ∫⁻ W/X* dP ≤ c · P(0 < X* < ∞)`, the bound of §3.1 target 4
+for the product.
 
 *Needs:* §1.1, §§3.1–3.2; Mathlib `Measure.prod`, `Measure.pi`, `lintegral_lintegral_swap`.
 
@@ -475,14 +502,15 @@ Left to other roadmaps:
 
 - FDivergencesAndStatisticalInformation owns the extended integral and the divergences between two
   measures.
-- MathematicalStatisticsFoundations owns statistical models, most powerful tests and p-values of
-  families of tests.
+- MathematicalStatisticsFoundations owns statistical models and most powerful tests. The p-variables
+  of §1.2 are defined here.
 - GeneralTheoryOfProcesses §3.1 owns the Komlós lemmas in `L²` and `L¹`.
 - PortfolioTheory owns the expected utility of wealth, and DiscreteTimeFinance the numeraires of a
   market. No statement here is about a market.
 
 Outside the scope: e-processes, test martingales, sequential tests and confidence sequences;
-multiple testing with e-values; divergences between two sets of measures; and the choice of a prior on a composite alternative.
+multiple testing with e-values; divergences between two sets of measures; and the choice of a prior
+on a composite alternative.
 
 ## Exact supplier contracts
 
@@ -499,14 +527,16 @@ multiple testing with e-values; divergences between two sets of measures; and th
 
 ### From FDivergencesAndStatisticalInformation
 
-- §5.1: the action of `ℝ≥0` and `ℝ≥0∞` on `EReal`; the algebra of the extended integral
-  `erealIntegral`: sums, strict monotonicity, the upper-limit form of Fatou's lemma, `EIntegrable`,
-  and the integral against `κ ∘ₘ μ`.
+- §5.1: the action of `ℝ≥0` and `ℝ≥0∞` on `EReal`; the extended integral `erealIntegral` and its
+  algebra: sums, strict monotonicity, the upper-limit form of Fatou's lemma, `EIntegrable`, and the
+  integral against `κ ∘ₘ μ`.
 
 ### From Tau Ceti
 
 - `TauCeti/MeasureTheory/Integral/EReal/Basic.lean`: `erealIntegral`, with `erealIntegral_mono`,
-  `erealIntegral_eq_bot_iff` and monotone convergence.
+  `erealIntegral_eq_bot_iff` and monotone convergence. This file is not in the version of Tau Ceti
+  that `Suggested.lean` is compiled against, so `Suggested.lean` uses the definition written out in
+  FDivergencesAndStatisticalInformation.
 - `TauCeti/InformationTheory/KullbackLeibler/Bernoulli.lean`: `klBin` and `klDiv_bernoulliMeasure`.
 
 ## Implementation provenance: Statlib
@@ -562,13 +592,14 @@ the Conventions.
 ## References
 
 - M. Larsson, A. Ramdas, J. Ruf, *The numeraire e-variable and reverse information projection*, Ann.
-  Statist. 53 (2025), 1015–1043; arXiv:2402.18810. Definitions and results of Layers 3 and 4.
+  Statist. 53 (2025), 1015–1043; arXiv:2402.18810. Definitions and results of Layers 3 and 4. The
+  numbers above are those of version 4 on arXiv.
 - P. Grünwald, R. de Heide, W. Koolen, *Safe testing*, J. R. Stat. Soc. Ser. B 86 (2024), 1091–1128:
   growth-rate optimal e-variables and the reverse information projection.
 - A. Ramdas, R. Wang, *Hypothesis testing with e-values*, Foundations and Trends in Statistics,
   2025; arXiv:2410.23614.
 - V. Vovk, R. Wang, *E-values: calibration, combination and applications*, Ann. Statist. 49 (2021),
-  1736–1754: calibrators (§1.2).
+  1736–1754; arXiv:1912.06116: calibrators (§1.2). The number above is that of version 4 on arXiv.
 - J. Komlós, *A generalization of a problem of Steinhaus*, Acta Math. Acad. Sci. Hungar. 18 (1967),
   217–229; F. Delbaen, W. Schachermayer, *A general version of the fundamental theorem of asset
   pricing*, Math. Ann. 300 (1994), 463–520, Lemma A1.1: convex combinations of nonnegative functions

@@ -40,7 +40,8 @@ structure IsRandEVar (κ : Kernel 𝓧 ℝ≥0∞) (S : Set (Measure 𝓧)) : Pr
   markov : IsMarkovKernel κ
   lintegral_le_one ⦃μ : Measure 𝓧⦄ (hμ : μ ∈ S) : ∫⁻ ω, ∫⁻ x, x ∂κ ω ∂μ ≤ 1
 
-/-- 1.1 A Markov kernel is a randomized e-variable if and only if its mean is an e-variable. -/
+/-- 1.1 A Markov kernel is a randomized e-variable if and only if its mean is an e-variable. This is
+a check of the two definitions, which differ by the measurability of the mean only. -/
 theorem isRandEVar_iff_isEVar {κ : Kernel 𝓧 ℝ≥0∞} [IsMarkovKernel κ] {S : Set (Measure 𝓧)} :
     IsRandEVar κ S ↔ IsEVar (fun ω ↦ ∫⁻ x, x ∂κ ω) S := by
   sorry
