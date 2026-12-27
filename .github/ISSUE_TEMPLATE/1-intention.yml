@@ -327,6 +327,7 @@ body:
         - EffectiveClassNumbers
         - EffectiveCountsOfNumberFieldsAndClassGroupTorsion
         - EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII
+        - EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartIII
         - EffectiveDiophantineMethods
         - EigenvalueAndSingularValueInequalities
         - EigenvalueApproximationAndAdaptiveFiniteElements
@@ -561,6 +562,9 @@ body:
         - HiddenMarkovIdentifiabilityAndGrowthTransforms
         - HiddenMarkovModels
         - HigherHidaAndColemanTheory
+        - HigherLocalClassFieldTheoryFesenko
+        - HigherLocalClassFieldTheoryFoundations
+        - HigherLocalClassFieldTheoryKato
         - HigherRecursionTheory
         - HilbertModularForms
         - HilbertModularSurfaces
@@ -604,6 +608,7 @@ body:
         - InfinitaryModelExistence
         - InfiniteVolumeGibbsPointProcesses
         - InfinitelyDivisibleLawsAndTriangularArrays
+        - InfinityCategoryTheory
         - InformationTheoreticCryptography
         - InstantonFloerTheory
         - IntegerPolyhedraAndTotalUnimodularity
@@ -650,6 +655,7 @@ body:
         - KestenAmenabilityAndSpectralRadius
         - KestenStigumAndCriticalBranching
         - KhovanovHomology
+        - KineticHypocoercivity
         - KleinianGroups
         - KloostermanMomentsAndPotentialAutomorphy
         - KloostermanSheavesAndBesselIsocrystals
@@ -669,6 +675,7 @@ body:
         - LargeDeviations
         - LatticePackingsAndPerfectForms
         - LatticePointEnumeration
+        - LatticesInLieGroups
         - LawOfTheIteratedLogarithm
         - LaxEquivalenceAndFiniteDifferenceSchemes
         - LefschetzPencilsAndVanishingCycles
