@@ -1,0 +1,56 @@
+name: Publish lists
+
+# The generated lists, current with `main`, on the branch `lists`.
+#
+# The umbrellas' target lists and the goals' items files are computed from the roadmaps' READMEs.
+# On `main` they are written by sync-main.yml, which waits for a quiet merge queue or a day, since
+# every move of `main` outside the queue makes the queue rebuild its candidates; until then the
+# lists on `main` describe the READMEs as they were. The branch `lists` has no queue to disturb.
+# After every push to `main` this workflow commits there `main`'s tree with the lists regenerated
+# and a file `.lists-source` holding the commit of `main` it was made from, so whoever reads the
+# branch reads READMEs and lists of one commit and can tell which. The copies on `main` stay, and
+# sync-main.yml keeps them as before. A run that cannot regenerate or check the lists fails and
+# publishes nothing, so `.lists-source` always names the commit the lists were made from.
+#
+# The branch is written with the workflow's own token, which starts no other workflow. It must be
+# outside any ruleset that restricts creating or updating branches. Nothing is merged from it.
+
+on:
+  push:
+    branches: [main]
+  # The first publication, and a rerun after a failure.
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+# One run at a time, each from the tip of `main`: a run that waits is replaced by a newer one and
+# loses nothing.
+concurrency:
+  group: publish-lists
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      # Regenerates both kinds of list, checks the final tree and publishes it (publish_lists.sh). If a
+      # generator fails, or the tree fails a check, the job fails and `lists` keeps its tip: the branch
+      # holds one commit's READMEs and lists, or an older commit's, never a mixture.
+      - name: Regenerate and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          set -euo pipefail
+          .github/scripts/publish_lists.sh "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"

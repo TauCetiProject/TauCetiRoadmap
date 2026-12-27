@@ -70,7 +70,9 @@ hypothesis, not part of the meaning of normed space. Enflo's construction in B4.
 Argyros–Haydon construction of B4.1, the cotype-2 bound and Dvoretzky's theorem are over `ℝ`;
 their complex versions are stated separately where they are claimed. The Banach–Mazur distance,
 finite representability, local reflexivity, John's theorem and the projection theorems of B7 are
-over `𝕜`. All duals are continuous duals `StrongDual 𝕜 E`; reflexivity means surjectivity of
+over `𝕜`; in B7.HermitianNorms the least-volume inner-product norm bounded above by a given norm
+is over `𝕜` and the rest over `ℂ`.
+All duals are continuous duals `StrongDual 𝕜 E`; reflexivity means surjectivity of
 `NormedSpace.inclusionInDoubleDual`, not algebraic reflexivity. Weak and weak-star topologies are
 `WeakSpace 𝕜 E` and `WeakDual 𝕜 E` with explicit transport; weak convergence in a dual differs
 from weak-star convergence. Operators are `ContinuousLinearMap`; subspaces and quotients are
@@ -181,7 +183,7 @@ form: if `uₙ → x` weakly, then for every `n` and `ε > 0` some convex combin
 `uₙ, uₙ₊₁, …` lies within `ε` of `x` in norm, and such combinations, one from each tail, converge
 to `x` in norm.
 
-*In Tau Ceti:* `AbsConvex.bipolar_eq_closure`, `StrongDual.bipolar_eq_closedAbsConvexHull`, `TauCeti.exists_sum_smul_norm_sub_lt_of_tendsto_weak`, `TauCeti.exists_tendsto_sum_smul_of_tendsto_weak`.
+*In Tau Ceti:* `AbsConvex.bipolar_eq_closure`, `StrongDual.bipolar_eq_closedAbsConvexHull`, `TauCeti.exists_sum_smul_mem_of_tendsto_weak`, `TauCeti.exists_tendsto_sum_smul_of_tendsto_weak`.
 
 *Needs:* Mathlib `NormedSpace.inclusionInDoubleDual`, `exists_extension_norm_eq`,
 `WeakDual.isCompact_polar`, `Convex.toWeakSpace_closure`.
@@ -1458,9 +1460,13 @@ variation splitting and phase arguments of §5.4).
 
 Construct the isometric duality `(L¹(μ))* ≅ L∞(μ)` for σ-finite `μ` by the bilinear integral
 pairing (`exists_lpInftyDualEquiv`): Tau Ceti's `MeasureTheory.Lp.toDual` is an isometry for
-σ-finite `μ`, and Tau Ceti's `MeasureTheory.Lp.dualOneEquiv` is the finite-measure case; prove
-surjectivity by a countable finite-measure exhaustion, gluing the finite-measure densities. For
-`1 < p < ∞` and `q = p/(p − 1)`, on native scalar `Lp` spaces over an arbitrary measure `μ` prove
+σ-finite `μ`, and Tau Ceti's `MeasureTheory.Lp.toDual_surjective` proves it onto whenever the
+predual exponent is finite; at the `L¹` endpoint the proof passes to a finite measure with the
+same null sets as `μ`.
+
+*In Tau Ceti:* `MeasureTheory.Lp.toDual`, `MeasureTheory.Lp.toDual_surjective`, `MeasureTheory.Lp.dualEquiv`, `MeasureTheory.Lp.dualEquiv_apply`.
+
+For `1 < p < ∞` and `q = p/(p − 1)`, on native scalar `Lp` spaces over an arbitrary measure `μ` prove
 the isometric duality `(Lᵖ(μ))* ≅ L^q(μ)` by `φ_g(f) = ∫ f g`, bilinear without conjugation
 (`exists_lpDualEquiv`). Consume the uniform convexity and reflexivity of `Lᵖ` (§2.3) and the
 norm attainment of functionals on reflexive spaces (§2.2): the derivative of the `p`-norm identifies
@@ -1479,7 +1485,7 @@ p. 133, which removes σ-finiteness for `1 < p < ∞`).
   conjugate-linear and not a linear isometric equivalence onto the dual.
 
 *Needs:* Mathlib `MeasureTheory.Lp`, `ContinuousLinearMap.lpPairing`, `ENNReal.HolderConjugate`;
-Tau Ceti `MeasureTheory.Lp.toDual`, `MeasureTheory.Lp.dualOneEquiv`; §2.3 (uniform convexity
+Tau Ceti `MeasureTheory.Lp.toDual`, `MeasureTheory.Lp.toDual_surjective`; §2.3 (uniform convexity
 and reflexivity of `Lᵖ`) and §2.2 (norm attainment).
 
 ### 5.7 The Dunford–Pettis criterion and the Dunford–Pettis property
@@ -1925,16 +1931,16 @@ that ellipsoid, construct contact points `u_i`, unit vectors with `Re ⟨x, u_i�
 symmetric-body statement (Ball, Lecture 3, Theorem 3.1); for `𝕜 = ℂ` the decomposition and the
 distance bound below are stated for `ℂⁿ` with a norm in Arias–Figiel–Johnson–Schechtman, §1, p. 3,
 where the ellipsoid of minimal volume containing the ball and the dual ellipsoid of maximal
-volume are compared. Derive John's bound (`banachMazurDist_euclideanSpace_le_sqrt`): an
+volume are compared. Derive John's bound: an
 `n`-dimensional normed space over `𝕜` is at Banach–Mazur distance (§7.1) at most `√n` from
 `ℓ₂ⁿ` (Ball, Lecture 3, p. 13: `B ⊆ K ⊆ √n B` in John's position; Arias–Figiel–Johnson–Schechtman,
-§1, p. 3, over `ℝ` and `ℂ`). Derive the Kadec–Snobar projection theorem (`kadec_snobar`): every
+§1, p. 3, over `ℝ` and `ℂ`). Derive the Kadec–Snobar projection theorem: every
 subspace `F` of dimension `n` of a normed `𝕜`-space is the range of a projection of norm at most
 `√n` (Albiac–Kalton, 13.1.7). In John's position of `F` extend the contact functionals
 `⟨u_i, ·⟩`, which are `𝕜`-linear, from `F` by Hahn–Banach to `φ̃_i` with the same norm `1` and put
 `P x = Σ c_i φ̃_i(x) u_i`;
 Cauchy–Schwarz with `Σ c_i = n` and `‖·‖_F ≤ |·|₂` gives `‖P‖ ≤ √n`, over either field. Prove the
-Garling–Gordon projection theorem (`garling_gordon`), its dual: for every `ε > 0`, every closed
+Garling–Gordon projection theorem, its dual: for every `ε > 0`, every closed
 subspace `M` of a normed `𝕜`-space `X` whose quotient `X/M` has finite dimension `n` is the
 kernel of a projection of norm at most `√n + ε` (Garling–Gordon 1971; Pietsch, *Eigenvalues and
 s-Numbers*, 1987, 1.7.17); by monotonicity of `√n` the same holds for codimension at most `n`.
@@ -1969,10 +1975,43 @@ continuous. The lift of the quotient norm is the sole source of `ε`.
   square `⟨1, i⟩² = i² = −1` refutes `Σ c_i ⟨x, u_i⟩² = ‖x‖²` over `ℂ`, and the functional
   `⟨·, i⟩` is conjugate-linear, so it cannot serve as the contact functional.
 
+*In Tau Ceti:* `TauCeti.banachMazurDist_euclideanSpace_le_sqrt_finrank`, `Submodule.exists_projection_norm_le_sqrt_finrank`, `Submodule.exists_isIdempotentElem_ker_eq_norm_le_sqrt_finrank_add`.
+
 *Needs:* Mathlib `ConvexBody`, `EuclideanSpace`, `LinearMap.det`, Lebesgue measure, Hahn–Banach
 (`exists_extension_norm_eq`), normed quotients; §7.1 (the Banach–Mazur distance); Ball
 Lecture 3; Arias–Figiel–Johnson–Schechtman §1; Albiac–Kalton 13.1.5, 13.1.7; Garling–Gordon;
 Pietsch, *Eigenvalues and s-Numbers*, 1.7.17.
+
+### B7.HermitianNorms. Hermitian norms close to a given norm
+
+Let `E` be a complex vector space of finite dimension `n ≥ 1` with a norm `‖·‖`. Deduce from
+`d(E,ℓ²_n) ≤ √n` over `ℂ` that `E` has a Hermitian inner product whose norm `‖·‖_H` satisfies
+`‖x‖_H ≤ ‖x‖ ≤ √n·‖x‖_H` for every `x`.
+Prove, for every normed `𝕜`-space `V` of finite dimension `n ≥ 1`, that among the norms of
+`𝕜`-inner products on `V` (Euclidean for `𝕜 = ℝ`, Hermitian for `𝕜 = ℂ`) bounded above by its
+norm `‖·‖` there is a unique one `‖·‖_J` whose unit ball has the least volume, and that
+`‖x‖_J ≤ ‖x‖ ≤ √n·‖x‖_J` for every `x ∈ V` (Chen–Moriwaki, arXiv:1903.10798v1, §1.2.8,
+Theorem 1.2.54, p. 84). Deduce that if a conjugate-linear involution
+`τ` of `E` preserves `‖·‖`, then `‖τ(x)‖_J = ‖x‖_J`: `x ↦ ‖τ(x)‖_J` is a Hermitian norm bounded
+above by `‖·‖` whose unit ball has the same volume, and `‖·‖_J` is unique.
+
+In the position of the maximal-volume `ℂ`-ellipsoid there is a `ℂ`-linear isomorphism
+`T : ℓ²_n → E` with `‖T‖·‖T⁻¹‖ ≤ √n`. With `|·|` the Euclidean norm of `ℓ²_n`, put
+`‖x‖_H = |T⁻¹x|/‖T⁻¹‖`. The bound is the John–Löwner theorem: F. John 1948 over `ℝ`; over `ℝ`
+and `ℂ`, with the uniqueness of the extremal Hermitian norm, Chen–Moriwaki, Theorem 1.2.54
+(numbering of arXiv:1903.10798v1). Gaudron 2008 (§2, Définition–Théorème 2.4 and the complex
+case) derives Hermitian norms for a complex space from the ellipsoids of the underlying real
+space, with the constant `√(2n)`.
+*Needs:* John's theorem over `𝕜` and `d(E,ℓ²_n) ≤ √n` of this layer; for the first clause, Tau Ceti
+`TauCeti.exists_isMaxVolumeEllipsoid` (a maximal-volume `ℂ`-ellipsoid `T : ℓ²_n → E`),
+`ContinuousLinearEquiv.IsMaxVolumeEllipsoid.norm_le_one` (`‖T‖ ≤ 1`) and
+`ContinuousLinearEquiv.IsMaxVolumeEllipsoid.norm_le_sqrt_finrank_mul_norm_apply` (`|y| ≤ √n·‖T y‖`).
+The existence and uniqueness of `‖·‖_J`, which the deduction for `τ` uses, are proved in this item.
+
+**Checks.**
+- `ℓ^∞` on `ℂ^n`: `‖·‖_H = n^(−1/2)·ℓ²`, with `n^(−1/2)|x|_2 ≤ |x|_∞ ≤ |x|_2`.
+- `ℓ¹` on `ℂ^n`: `‖·‖_H = ℓ²`, with `|x|_2 ≤ |x|_1 ≤ √n·|x|_2`. The factor `√n` is attained at
+  `(1, …, 1)`.
 
 ### 7.3 Dvoretzky's theorem
 
@@ -2194,9 +2233,9 @@ layers above. Besides those, the roadmap consumes:
     `MeasureTheory.exists_seq_continuous_norm_le_tendsto_integral_norm_sub`
     (`MeasureTheory/Function/ContinuousApproximation.lean`, finitely many finite weakly regular
     measures on a normal Borel space), also for B5.LocalHaarDual.
-- `MeasureTheory.Lp.dualOneEquiv` (`MeasureTheory/Function/L1Space/Dual.lean:102`, finite
-  measure) and `MeasureTheory.Lp.toDual` (`MeasureTheory/Function/Lp/Duality.lean:431`, an
-  isometry for σ-finite measures; surjectivity is not asserted there), for §5.6.
+- `MeasureTheory.Lp.toDual` (`MeasureTheory/Function/Lp/Duality.lean:1241`, an isometry for
+  σ-finite measures) and its surjectivity `MeasureTheory.Lp.toDual_surjective`
+  (`MeasureTheory/Function/Lp/Dual.lean:331`, finite predual exponent), for §5.6.
 - `PositiveLinearMap.addContentLpTopEquiv` (`MeasureTheory/Function/Lp/AddContent.lean:254`,
   positive functionals on `L∞` as finitely additive contents), for §5.8.
 - `TauCeti.radialRetraction` (`Analysis/Normed/Module/Ball/Retraction.lean:85`), for
@@ -2247,6 +2286,18 @@ Layer 5 (P5): the boundaryless Hölder carriers, compared with the interval litt
   dimensional Banach spaces*, Israel J. Math. **9** (1971), 346–361.
 - A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge Studies in Advanced Mathematics 13, 1987,
   1.7.17 (the Garling–Gordon projection theorem).
+- F. John, *Extremum problems with inequalities as subsidiary conditions*, in Studies and Essays
+  Presented to R. Courant on his 60th Birthday, Interscience, New York, 1948, 187–204: the maximal
+  ellipsoid (B7.HermitianNorms).
+- É. Gaudron, *Pentes des fibrés vectoriels adéliques sur un corps global*, Rend. Sem. Mat. Univ.
+  Padova **119** (2008), 21–95, <http://www.numdam.org/item/RSMUP_2008__119__21_0/>: §2,
+  Définition–Théorème 2.4 (John and Löwner ellipsoids, constant `√n` over `ℝ`) and the complex
+  case with (12) (constant `√(2n)`); §4, Définition 4.6 (John and Löwner bundles)
+  (B7.HermitianNorms).
+- H. Chen and A. Moriwaki, *Arakelov Geometry over Adelic Curves*, Lecture Notes in Mathematics
+  **2258**, Springer, 2020, doi:10.1007/978-981-15-1728-0, cited in the numbering of
+  arXiv:1903.10798v1: §1.2.8, Theorem 1.2.54, the John–Löwner theorem over `ℝ` and `ℂ`
+  (B7.HermitianNorms).
 - G. A. Muñoz, Y. Sarantopoulos and A. Tonge, *Complexifications of real Banach spaces,
   polynomials and multilinear maps*, Studia Math. **134** (1999), 1–33
   (<https://doi.org/10.4064/sm-134-1-1-33>), Propositions 3, 4 and 7, pp. 5–9.

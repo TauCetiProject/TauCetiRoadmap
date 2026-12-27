@@ -58,8 +58,11 @@ field (3.1), rational ⊙ algebraic (4.1), the diagonal theorem (4.2), D-finite 
 termwise products (5.1), the orders of equations for sums and products (5.2), and the closure
 theorems 6.1–6.3. They are stated there with `sorry`, and so are the supporting targets that
 their routes use: the diagonals of `f(x) g(y)` and of `f(x y)` (1.2), arbitrary denominators and
-rescaling (2.1), the inverse and the one-variable item of 2.3, the binomial identity (4.1), and
-shifts, tails and partial sums (5.1). The other statements with a Lean name are API of the
+rescaling (2.1), the inverse, the one-variable item and the normal form of 2.3, the binomial
+identity (4.1), and shifts, tails and partial sums (5.1). Further targets, also with `sorry`, are
+the degree and derivative items of 3.2, the two characterizations of 5.3, and the inhomogeneous
+order bound of 6.2. The other statements with
+a Lean name are API of the
 definitions and are proved there: every item of 1.1; the coefficient lemma, linearity, unit and
 one-variable items of 1.2; coefficient fields in 2.1; polynomials and ring operations in 2.3; the
 rational item of 3.1; positive characteristic in 5.1 and 5.2; and integration and membership in
@@ -265,6 +268,10 @@ the two finite-dimensional shift spans under `PowerSeries.hadamardBilin` (Mathli
   rational, with the junk value `0` when the constant coefficient vanishes.
 - **One variable** (`MvPowerSeries.isRational_toMvPowerSeries_iff`): `f.toMvPowerSeries i` is
   rational iff `Sequences.IsRational f`.
+- **Denominators with nonzero constant term**
+  (`MvPowerSeries.IsRational.exists_constantCoeff_ne_zero`): for finite `σ`, a rational `F` has
+  `Q * F = P` with polynomials `P, Q` and `constantCoeff Q ≠ 0` [EC1, Chapter 4, Exercise 2(b), over
+  `ℂ`; EC2, proof of Theorem 6.3.3, uses it].
 
 Hence the rational series form a subring of `MvPowerSeries σ K` containing the polynomials; this
 is stated in prose.
@@ -274,7 +281,12 @@ a domain. Inverse: if `Q F = P` and `F` is a unit, then `P F⁻¹ = Q` and `P �
 would force `Q = 0`. One variable: polynomials in `X` map to polynomials in `X i`
 (`MvPolynomial.rename`); conversely, if `Q f(X i) = P`, take a monomial `μ` in the variables other
 than `i` at which `Q` has a nonzero part `Q_μ ∈ K[X i]`; comparing the parts at `μ` gives
-`Q_μ f = P_μ`, and 2.1 applies.
+`Q_μ f = P_μ`, and 2.1 applies. Denominators with nonzero constant term: let `𝔪` be the ideal of
+the variables and `A` the localization of `MvPolynomial σ K` at `𝔪`, a noetherian local ring. If
+`F_n` is the truncation of `F` below total degree `n`, then `P − Q F_n` is a polynomial whose
+monomials have total degree at least `n`, so `P ∈ Q A + 𝔪ⁿ A` for every `n`; Krull's intersection
+theorem in `A/QA` (Mathlib `Ideal.iInf_pow_eq_bot_of_isLocalRing`) gives `P = Q P′/Q′` with
+`Q′ ∉ 𝔪`, and then `Q′ F = P′`, since `Q ≠ 0` is a non-zero-divisor of `MvPowerSeries σ K`.
 
 **Checks.**
 - `(1 − x − y)⁻¹` is rational, with `Q = 1 − x − y` and `P = 1`.
@@ -283,8 +295,11 @@ than `i` at which `Q` has a nonzero part `Q_μ ∈ K[X i]`; comparing the parts 
 - `exp(x)` is not rational in two variables, by the one-variable item and
   ClassicalArithmeticCompletion §2.26.
 - Negative control: without `Q ≠ 0` every series is rational.
+- `F = 1` has the pair `Q = x y`, `P = x y` with `constantCoeff Q = 0`; the normal form is
+  `Q = P = 1`.
 
-*Needs:* 2.1; Mathlib `MvPolynomial`, `MvPowerSeries.inv_eq_zero`.
+*Needs:* 2.1; Mathlib `MvPolynomial`, `MvPowerSeries.inv_eq_zero`,
+`Ideal.iInf_pow_eq_bot_of_isLocalRing`, `Localization.AtPrime`.
 
 ### Dependencies
 
@@ -350,6 +365,50 @@ forward by mapping the polynomial; backward since `L[X]` is integral over `K[X]`
 `Polynomial.reverse`, `PowerSeries.substAlgHom`, `IsAlgebraic.isIntegral`, `IsIntegral.isUnit`,
 `IsAlgebraic.restrictScalars`, `IsAlgebraic.restrictScalars_of_isIntegral`,
 `isAlgebraic_algHom_iff`, `PowerSeries.derivative_subst`; ClassicalArithmeticCompletion §2.26.
+
+### 3.2 The degree of an algebraic series and derivatives in `K(x, f)`
+
+`K` is a field. A series `f : K⟦X⟧` is read in `K⸨X⸩` (Mathlib's `Algebra K⟦X⟧ K⸨X⸩`), an
+extension of the field `RatFunc K` through Mathlib's scoped instance `RatFunc.liftAlgebra`.
+
+- **Degree** (`PowerSeries.algDegree`): `(minpoly (RatFunc K) (f : K⸨X⸩)).natDegree`, the degree
+  of the minimal polynomial of `f` over `K(X)`; it is `0` when `f` is transcendental, `minpoly`
+  being `0` then [EC2, Definition 6.1.1].
+- **Positivity** (`PowerSeries.algDegree_pos_iff`): `0 < algDegree f` iff `IsAlgebraic K[X] f`.
+- **Field degree** (`PowerSeries.algDegree_eq_finrank`): for algebraic `f`, `algDegree f` is the
+  degree of `K(X)(f)` over `K(X)` [EC2, §6.1].
+- **Annihilators** (`PowerSeries.algDegree_le_natDegree`, `PowerSeries.exists_natDegree_eq_algDegree`):
+  every nonzero `P ∈ K[X][Y]` with `aeval f P = 0` has `algDegree f ≤ P.natDegree`, and some
+  nonzero annihilator has degree exactly `algDegree f`; so the degree is the least `d` in
+  Stanley's (6.2).
+- **Degree one** (`PowerSeries.algDegree_eq_one_iff`): `algDegree f = 1` iff
+  `Sequences.IsRational f`.
+- **Derivatives** (`PowerSeries.iterate_derivative_mem_adjoin`): in characteristic `0`, for
+  algebraic `f`, every iterated derivative `(d⁄dX)^[i] f`, read in `K⸨X⸩`, lies in `K(X)(f)` [EC2,
+  (6.12), p. 183].
+
+*Proof route.* Algebraicity over `K[X]` and over `RatFunc K` agree (Mathlib
+`IsFractionRing.isAlgebraic_iff`, with `isAlgebraic_algHom_iff` for the injective map
+`K⟦X⟧ → K⸨X⸩`). Field degree: Mathlib `IntermediateField.adjoin.finrank`. Annihilators: clearing
+the denominators of `minpoly` gives an annihilator in `K[X][Y]` of the same degree, and every
+annihilator, mapped to `RatFunc K`, is a multiple of `minpoly` (Mathlib `minpoly.dvd`). Degree
+one: a linear annihilator `Q Y − P` gives `f Q = P` with `Q ≠ 0`, and 2.1 (arbitrary
+denominators) applies; conversely 3.1 (rational series). Derivatives: as in the derivative item
+of 3.1, `P_Y(X, f) f′ = −P_X(X, f)` with `P_Y(X, f) ≠ 0`, so
+`f′ = −P_X(X, f)/P_Y(X, f) ∈ K(X)(f)`; the derivation of `K⸨X⸩` maps `K(X)` to itself and `f` into
+`K(X)(f)`, so it maps `K(X)(f)` to itself, and the iterates follow by induction.
+
+*Needs:* 2.1, 3.1; Mathlib `minpoly`, `minpoly.dvd`, `IntermediateField.adjoin`,
+`IntermediateField.adjoin.finrank`, `IsFractionRing.isAlgebraic_iff`, `isAlgebraic_algHom_iff`,
+`RatFunc.liftAlgebra`.
+
+**Checks.**
+- The Catalan series has degree `2`: it is a root of `X Y² − Y + 1` and is not rational.
+- `(1 − X)⁻¹` has degree `1`, although its annihilator `(1 − X) Y − 1` has total degree `2`: the
+  degree counts `Y` only.
+- `algDegree (exp ℚ) = 0`, the value for a transcendental series.
+- `B = (1 − 4X)^{−1/2}`: `B′ = 2B/(1 − 4X) ∈ ℚ(X)(B)`; for the Catalan series,
+  `C′ = (1 − (1 − 2X) C)/(X (1 − 4X)) ∈ ℚ(X)(C)`.
 
 ### Dependencies
 
@@ -605,6 +664,37 @@ of order at most `r + s`, respectively `r s`.
 `PowerSeries.coeff_iterate_derivative`, `Nat.factorial_dvd_ascFactorial`,
 `linearIndependent_le_span'`.
 
+### 5.3 Spans of derivatives and inhomogeneous equations
+
+`K` is a field, and `f : K⟦X⟧` is read in `K⸨X⸩` over `RatFunc K` as in 3.2.
+
+- **Span of the derivatives** (`PowerSeries.isDFinite_iff_finiteDimensional_span`): `f` is
+  D-finite over `K` iff the `RatFunc K`-span of the derivatives `(d⁄dX)^[i] f`, `i ≥ 0`, read in
+  `K⸨X⸩`, is finite-dimensional [EC2, Proposition 6.4.1, p. 203].
+- **Inhomogeneous equations** (`PowerSeries.isDFinite_iff_exists_inhomogeneous`): `f` is D-finite
+  over `K` iff `∑ i ≤ n, qᵢ • (d⁄dX)^[i] f = p` for some polynomials `qᵢ, p ∈ K[X]` with
+  `qₙ ≠ 0` [EC2, Proposition 6.4.1, p. 203].
+
+*Proof route.* Span: by Tau Ceti's `PowerSeries.isDFinite_iff_exists_smul_iterate_mem_span`,
+nonzero polynomial multiples of all derivatives lie in the `K[X]`-span of a finite set, whose
+`RatFunc K`-span is finite-dimensional; conversely, if the span has dimension `d`, then
+`f, …, f⁽ᵈ⁾` are linearly dependent over `RatFunc K`, clearing denominators gives a dependence
+over `K[X]`, and Tau Ceti's `PowerSeries.isDFinite_iff_not_linearIndependent` applies.
+Inhomogeneous: `p = 0` gives one direction; conversely, differentiating `deg p + 1` times gives,
+by the Leibniz rule, a homogeneous equation of order `n + deg p + 1` with leading coefficient `qₙ`.
+
+*Needs:* Tau Ceti `PowerSeries.isDFinite_iff_exists_smul_iterate_mem_span`,
+`PowerSeries.isDFinite_iff_not_linearIndependent`; Mathlib `Submodule.span`, `FiniteDimensional`,
+`RatFunc.liftAlgebra`, `PowerSeries.derivative`.
+
+**Checks.**
+- `exp ℚ`: every derivative is the series itself, a one-dimensional span.
+- `(1 − X)⁻¹`: the derivatives `k! (1 − X)^{−k−1}` all lie in its `ℚ(X)`-span.
+- The Catalan series satisfies the inhomogeneous equation `X (1 − 4X) C′ + (1 − 2X) C = 1` of
+  order `1`, so all its derivatives lie in the `ℚ(X)`-span of `1` and `C`.
+- Over `ZMod 2`, `f = ∑ X^(2ⁿ)` has `f′ = 1` and `f″ = 0`, so its derivatives span a space of
+  dimension `2`, consistent with 5.2.
+
 ### Dependencies
 
 Tau Ceti D-finite series at the pin; Mathlib. Layer 5 does not use Layers 1–4.
@@ -642,6 +732,9 @@ are stated in prose.
 - **Order bound** (`PowerSeries.exists_equation_le_natDegree`): in characteristic `0`, if
   `aeval f P = 0` for a nonzero `P ∈ K[X][Y]`, then `f` satisfies an equation of order at most
   `P.natDegree` [EC2, Theorem 6.4.6, p. 205; Me, Proposition 2.14, p. 60].
+- **Inhomogeneous order bound** (`PowerSeries.exists_inhomogeneous_equation_lt_natDegree`): in
+  characteristic `0`, under the same hypotheses, `∑ i ≤ n, cᵢ • (d⁄dX)^[i] f = p` for some
+  `n < P.natDegree` and polynomials `cᵢ, p ∈ K[X]` with `cₙ ≠ 0` [EC2, Theorem 6.4.6, p. 205].
 
 Hence rational series are D-finite (3.1); this is stated in prose.
 
@@ -655,6 +748,10 @@ stable under differentiation (Tau Ceti `PowerSeries.smul_derivative_mem`). So ev
 `PowerSeries.isDFinite_iff_exists_smul_iterate_mem_span` gives D-finiteness, and the linear
 dependence of `f, f′, …, f⁽ᵈ⁾` (Mathlib `linearIndependent_le_span'`), with its last nonzero
 coefficient as leading coefficient, gives an equation of order at most `d ≤ P.natDegree`.
+Inhomogeneous: by 3.2 the series `1, f, f′, …, f⁽ᵈ⁻¹⁾`, read in `K⸨X⸩`, lie in `K(X)(f)`, of
+dimension `d` over `K(X)`, so they are linearly dependent; the coefficients of the derivatives are
+not all `0`, since `1 ≠ 0`; clearing denominators and taking the last nonzero coefficient of a
+derivative gives an inhomogeneous equation of order at most `d − 1 < P.natDegree`.
 
 **Checks.**
 - The Catalan series has degree `2` and satisfies `X(1 − 4X) C″ + (2 − 10X) C′ − 2C = 0`, and no
@@ -665,7 +762,7 @@ coefficient as leading coefficient, gives an equation of order at most `d ≤ P.
 - The inhomogeneous equation `X(1 − 4X) C′ + (1 − 2X) C = 1` has order `1 = d − 1`
   [EC2, Theorem 6.4.6, p. 205]; differentiating once gives the homogeneous equation above.
 
-*Needs:* 3.1, 5.2; Tau Ceti `PowerSeries.isDFinite_iff_exists_smul_iterate_mem_span`,
+*Needs:* 3.1, 3.2, 5.2; Tau Ceti `PowerSeries.isDFinite_iff_exists_smul_iterate_mem_span`,
 `PowerSeries.smul_derivative_mem`; Mathlib `linearIndependent_le_span'`.
 
 ### 6.3 Algebraic substitution
@@ -704,7 +801,8 @@ Layers 1, 3 and 5. Layer 6 uses 3.1 and 6.2 but not the algebraicity theorems of
 
 ## Downstream consumers
 
-No roadmap on main consumes this one. Its natural consumers are the enumeration of lattice paths
+NoncommutativeRationalAndAlgebraicSeries uses the diagonal (1.2) and rational series in several
+variables with their normal form (2.3). Other natural consumers are the enumeration of lattice paths
 and walks with algebraic or D-finite generating functions, holonomic summation and creative
 telescoping (which need closure of P-recursive sequences under products and sums), and the
 asymptotics of coefficients of D-finite series at regular singular points.
@@ -720,19 +818,21 @@ Owned here:
   finite number of variables with its API (Layer 1);
 - rationality with arbitrary denominators and the shift characterization in one variable, the
   closure of rational series under rescaling, coefficient maps and Hadamard products, and rational
-  series in several variables, `MvPowerSeries.IsRational`, with their subring and inverses
-  (Layer 2);
+  series in several variables, `MvPowerSeries.IsRational`, with their subring, inverses and
+  denominators with nonzero constant term (Layer 2);
 - the closure of algebraic series under rescaling, inversion, substitution and differentiation,
-  and their invariance under algebraic extension of the coefficient field (Layer 3);
+  their invariance under algebraic extension of the coefficient field, the degree of an algebraic
+  series and the membership of its derivatives in `K(x, f)` (Layer 3);
 - the algebraicity of rational ⊙ algebraic in characteristic `0`, and of diagonals of bivariate
   rational series over every field (Layer 4);
 - P-recursive sequences `IsPRecursive` with their closure properties, the equivalence of
   D-finiteness with P-recursiveness of the coefficients over every field `k` and every
   commutative `k`-algebra `K`, D-finiteness in positive characteristic, closure under
-  integration, the subalgebra `dfiniteSubalgebra` and the orders of equations for sums and
-  products (Layer 5);
+  integration, the subalgebra `dfiniteSubalgebra`, the orders of equations for sums and
+  products, and the characterizations of D-finiteness by the span of the derivatives over `K(x)`
+  and by inhomogeneous equations (Layer 5);
 - closure of D-finite series under Hadamard products and algebraic substitution, D-finiteness of
-  algebraic series and the order bound by the degree (Layer 6).
+  algebraic series and the homogeneous and inhomogeneous order bounds by the degree (Layer 6).
 
 Prose targets, each a one-line consequence of named targets or of Tau Ceti: sums, negation and
 scalar multiples of P-recursive sequences (5.1); the subring of rational
@@ -756,7 +856,9 @@ Boundaries with neighbouring roadmaps:
   order, and its order statements (5.2, 6.2) bound the order of some equation. §5.1 also lists
   as an API target, for a subfield `k` of `ℂ` and coefficients in `k`, the equivalence of
   D-finiteness with a polynomial recurrence; 5.1 here proves it for every field `k` and every
-  commutative `k`-algebra `K`, which contains that case.
+  commutative `k`-algebra `K`, which contains that case. §5.1 there also states, for a subfield `k`
+  of `ℂ` and `f ∈ ℂ⟦z⟧`, that D-finiteness over `k` is the finite-dimensionality of the `k(z)`-span
+  of the derivatives; 5.3 here proves that equivalence for coefficient field and base field equal.
 - [DiophantineApproximationAndTranscendencePartII][dat2]
   §0.4 owns Eisenstein's theorem on the denominators of algebraic series over `ℚ̄`, and §4.1 the
   descent of annihilating operators from `ℚ̄` to `ℚ`; the coefficient-field statement of 3.1
@@ -770,6 +872,10 @@ Boundaries with neighbouring roadmaps:
   scope; this roadmap's Hadamard products are formal.
 - The roadmap TransferMatrixMethod owns the rational generating functions of transfer
   matrices; 2.2 is a closure theorem for rational series and does not use them.
+- PlaneTreesAndDissections owns plane `S`-trees and their encodings.
+- NoncommutativeRationalAndAlgebraicSeries owns series in noncommuting variables and the
+  specialization of multivariate algebraic series at `1` (EC2 Proposition 6.1.12); it reproves the
+  diagonal theorem of 4.2 through noncommutative diagonals and states it nowhere as a target.
 - The roadmap HypergeometricTermsAndCreativeTelescoping owns hypergeometric terms (its Layer 1),
   Gosper's algorithm (Layer 3), Sister Celine's and Zeilberger's theorems (5.1, 5.3), the
   recurrences they give for definite sums (5.5) and Wilf–Zeilberger pairs (Layer 6). Those sums
@@ -797,7 +903,9 @@ commutative `k`-algebra `K`, unless another file is named:
 - `PowerSeries.IsDFinite`: `∑ i ≤ n, pᵢ • (d⁄dX)^[i] f = 0` with `pᵢ ∈ k[X]`, `pₙ ≠ 0`. Used
   throughout Layers 5–6.
 - `PowerSeries.isDFinite_iff_exists_smul_iterate_mem_span`: D-finite iff nonzero `k[X]`-multiples
-  of all derivatives lie in the `k[X]`-span of a finite set. Used in 6.2, 6.3.
+  of all derivatives lie in the `k[X]`-span of a finite set. Used in 5.3, 6.2, 6.3.
+- `PowerSeries.isDFinite_iff_not_linearIndependent`: D-finite iff the derivatives are linearly
+  dependent over `k[X]`. Used in 5.3.
 - `PowerSeries.IsDFinite.add`, `PowerSeries.IsDFinite.neg`, `PowerSeries.IsDFinite.mul`: closure
   under sums, negation and products. Used in 5.1, 5.2.
 - `PowerSeries.isDFinite_polynomial`, `PowerSeries.isDFinite_algebraMap`,
@@ -827,6 +935,11 @@ commutative `k`-algebra `K`, unless another file is named:
   `isAlgebraic_algHom_iff`, `IsAlgebraic.isIntegral` and `IsIntegral.isUnit` (an element of a
   domain algebraic over a field is integral, and a nonzero one is a unit), `Algebra.IsIntegral`,
   `AlgebraicClosure`, `IsAlgClosed`. Used in Layers 3–4 and 6.
+- Degrees over `K(X)`: `minpoly`, `minpoly.dvd`, `IntermediateField.adjoin`,
+  `IntermediateField.adjoin.finrank`, `IsFractionRing.isAlgebraic_iff`, and the scoped instance
+  `RatFunc.liftAlgebra`. Used in 3.2, 5.3, 6.2.
+- Localization: `Localization.AtPrime`, `Ideal.iInf_pow_eq_bot_of_isLocalRing` (Krull's intersection
+  theorem). Used in 2.3.
 - Polynomials: `Polynomial.Monic`, `Polynomial.coeff_map`, `Polynomial.reverse`,
   `Polynomial.taylor`, `Polynomial.compRingHom`, `Polynomial.derivative`,
   `Polynomial.pow_mul_divByMonic_rootMultiplicity_eq`, `MvPolynomial.rename`. Used in 2.1, 2.3,
@@ -904,12 +1017,14 @@ commutative `k`-algebra `K`, unless another file is named:
 
 Page numbers are the printed pages of the editions listed. For [EC1] and [EC2] they are those of
 the Cambridge University Press books (Cambridge Studies in Advanced Mathematics 49 and 208), not
-of any other version of the text.
+of any other version of the text, except where an entry says otherwise.
 
 - [EC1] R. P. Stanley, *Enumerative Combinatorics, Volume 1*, 2nd ed., Cambridge University
-  Press, 2012; Chapter 4 begins on p. 464. Used: §4.2, Proposition 4.2.5, p. 471.
+  Press, 2012; Chapter 4 begins on p. 464. Used: §4.2, Proposition 4.2.5, p. 471;
+  Chapter 4, Exercise 2(b), p. 605 in the author's version of 15 July 2011
+  (https://math.mit.edu/~rstan/ec/ec1.pdf).
 - [EC2] R. P. Stanley, *Enumerative Combinatorics, Volume 2*, 2nd ed., Cambridge University
-  Press, 2024. Used: Definition 6.1.1, p. 174; pp. 175–176; Proposition 6.1.11, p. 182, and
+  Press, 2023. Used: Definition 6.1.1, p. 174; pp. 175–176; Proposition 6.1.11, p. 182, and
   (6.12), p. 183; Definition 6.3.1, p. 194; Example 6.3.2, pp. 194–195; Theorem 6.3.3, p. 195,
   proof pp. 195–196; Proposition 6.4.1, p. 203; Example 6.4.2, the definition (6.34) and
   Proposition 6.4.3, p. 204, proof pp. 204–205; Example 6.4.4,

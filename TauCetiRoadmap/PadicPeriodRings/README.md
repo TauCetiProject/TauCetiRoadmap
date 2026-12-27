@@ -667,9 +667,8 @@ Prove `t/ξ∈B_cris^+` by the logarithm expansion, hence `tx_n→0` there. Thus
 - `K=Frac W(𝔽_p(s)^perf)` is allowed despite being infinite over `ℚ_p`; `K₀=K`, and no finite-residue-field or local compactness assumption is inserted.
 - `ξ∈pA_max`, and the map from the principal envelope sends every `γ_n(ξ)` to
   `(p^n/n!)(ξ/p)^n`. The maximal period ring does not replace the PD completion defining `A_cris`.
-- Under the supplied embeddings, `φ(B_max)⊆B_cris⊆B_max⊆B_dR`. The auxiliary `B_max`-admissibility
-  criterion is compared with §7.3's crystalline predicate in ShortGRH/CrystallineRepresentationsAndKisinModules
-  §7.2, not by identifying `B_cris` and `B_max` as rings.
+- Under the supplied embeddings, `φ(B_max)⊆B_cris⊆B_max⊆B_dR`. Section 7.3 uses the Frobenius
+  factorisation through `B_cris` to prove the maximal-period criterion for crystallinity.
 - The ramified presentation and its comparison with `K⊗_{K₀}B_max⁺` give the same map into `B_dR⁺`;
   the `θ_v` proof uses linear coordinates, not an identification of these period rings with power-series rings.
 - `φ(t)=pt` and `N_pφ=pφN_p`; assigning `φ(u)=u` would violate the latter identity on `u`.
@@ -758,6 +757,30 @@ Galois transform, forcing every coefficient to be fixed and hence to lie in `B^{
 Dimension bounds and the period-line invertibility criterion characterizing dimension equality are stated
 for finite-dimensional continuous `V`, as in the usual regularity theorem.
 
+**Crystalline and maximal invariant periods.** For a finite-dimensional `ℚ_p`-vector space
+`V` with a linear action of `G_K`, with `K` as in the Conventions, put
+`D_max(V)=(B_max⊗_{ℚ_p}V)^{G_K}`. The equivariant embedding `B_cris→B_max` of §5.2 induces a
+natural `K₀`-linear isomorphism `D_cris(V) ≃ D_max(V)`, compatible with semilinear Frobenius
+and any commuting coefficient action. The square given by the period-ring embedding and
+the two comparison maps commutes. In particular `B_max⊗_{K₀}D_max(V)→B_max⊗_{ℚ_p}V` is injective.
+
+Indeed, Frobenius on `D_cris(V)` is injective by §§5.2–5.3 and semilinear for the automorphism of
+`K₀=W(k)[1/p]` from the perfect residue field. Injectivity of the crystalline comparison map bounds
+`dim_{K₀} D_cris(V)` by `dim_{ℚ_p} V` by extension to `Frac(B_cris)`. This makes the
+semilinear Frobenius bijective on `D_cris(V)`. For `x∈D_max(V)`, its Frobenius image lies in `D_cris(V)` by §5.2. Choose
+`y∈D_cris(V)` with the same Frobenius image. Injectivity on `B_max⊗_{ℚ_p}V` gives `x=y`
+under the embedding. For injectivity of the maximal comparison map, apply Frobenius to a
+finite relation of `K₀`-independent invariant periods with coefficients in `B_max`. The transformed
+periods remain independent over `K₀` and their coefficients lie in `B_cris`. The crystalline
+comparison-map injectivity above forces those coefficients to vanish, and injective Frobenius
+on `B_max` gives the original assertion. For the trivial line this gives `B_max^{G_K}=K₀` by §7.1.
+The argument applies at `p=2`, to arbitrary perfect residue fields and, by equality of
+invariants under a surjection, to the pulled-back action of §6.1.
+
+*Source for the invariant comparison:* Colmez, *Théorie d'Iwasawa des représentations de
+de Rham d'un corps local*, §III.2, author-posted p. 24, on replacing `B_cris` by `B_max`.
+Frobenius injectivity is supplied by §5.3 (Brinon, Theorem 1).
+
 **Stable period lines and invertibility.** This section owns the classification and unit statements
 for the concrete period rings, at the general base of the Conventions. Put `P₀=W(k̄)[1/p]`, the
 completed maximal unramified constants inside `C_K`, and let P be its algebraic closure inside
@@ -802,6 +825,26 @@ period action and `Γ`-invariants of §6.1. Define potential crystallinity by cr
 one finite extension of `K` (or its inverse-image subgroup in `Γ`). A stable lattice is called crystalline
 when its rational representation is; this does not define an integral or torsion crystalline condition.
 
+**Maximal-period criterion for crystallinity.** For every `K` of the Conventions and every
+`ℚ_p`-vector space `V` with a linear `G_K`-action, prove that `IsCrystalline V` holds if and only if
+`(B_max⊗_{ℚ_p}V)^{G_K}` spans `B_max⊗_{ℚ_p}V` over `B_max`. The same criterion holds for the
+pulled-back period action of a group `Γ` surjecting onto `G_K` as in §6.1, with invariants under `Γ`.
+The criterion uses the same algebraic comparison-isomorphism predicate over all these fields and actions.
+
+For the forward implication, extend the comparison isomorphism along the equivariant ring embedding
+`B_cris→B_max` of §5.2. The images of crystalline invariant periods are maximal invariant periods and
+already span. Conversely, write each `1⊗v` as a finite `B_max`-linear combination of maximal invariant
+periods. Apply `φ⊗1` to this equality. By §5.2, Frobenius commutes with the period action and factors
+through `B_cris`, so both the transformed coefficients and transformed invariant periods belong to
+the crystalline tensor expression. The left side remains `1⊗v`. Since `B_cris⊗_{ℚ_p}V→B_max⊗_{ℚ_p}V`
+is injective, this gives the same equality in `B_cris⊗_{ℚ_p}V` and makes `α_cris,V` surjective.
+Use §7.2 for its injectivity. For the pulled-back action the same argument applies since the image
+of `Γ` on the period rings is the image of `G_K`, so the coefficient fixed fields are unchanged.
+
+*Source for the maximal-period criterion:* Colmez, *Théorie d'Iwasawa des représentations de
+de Rham d'un corps local*, §III.2, author-posted p. 24, for `φ(B_max)⊆B_cris⊆B_max`.
+Use §7.2 for comparison-map injectivity and §5.3 (Brinon, Theorem 1) for Frobenius injectivity.
+
 **Coefficient-field independence.** This definition both avoids restricting to coefficient fields finite-dimensional
 over `ℚ_p` and avoids specifying a chosen coefficient field as part of the definition. For example it applies
 directly to a finite-dimensional `ℚ̄_p`-representation, viewed as a `ℚ_p`-vector space. A commuting coefficient
@@ -841,7 +884,7 @@ This section owns the general theorems. PadicHodgeTheory and FiniteFlatGroupsAnd
 
 *Source:* Fontaine, Représentations p-adiques semi-stables, §5.1.7, pp.157–158 (the period comparison implications at perfect-residue base); Brinon–Conrad, Proposition 9.1.9, p.133, and Lemmas 9.2.12–9.2.13, p.145, at arbitrary perfect residue field. The algebraic proof above uses the general period embeddings, injective comparison maps and scalar extension, rather than a dimension count.
 
-*Needs:* §§5.4–5.5, 6.1–6.2, 7.1–7.2; Mathlib algebraic scalar extension, bases and faithful flatness.
+*Needs:* §§5.2, 5.4–5.5, 6.1–6.2, 7.1–7.2; Mathlib algebraic scalar extension, bases and faithful flatness.
 
 ### 7.4 The fundamental exact sequence
 

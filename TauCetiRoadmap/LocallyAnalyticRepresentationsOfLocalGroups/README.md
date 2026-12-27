@@ -80,18 +80,18 @@ The proof route for (ii) applies the analytic inverse function theorem to N² �
 
 ### 0.2 Locally analytic representations
 
-Let G be a locally F-analytic group (by 0.1 when F = ℚ_p) and E a finite extension of ℚ_p containing F. Define a locally F-analytic representation of G over E to be a barrelled Hausdorff locally convex E-vector space V (LocallyAnalyticDistributions §0.0; gap:barrelled-banach-steinhaus) with an action of G by continuous E-linear maps such that for every v ∈ V the orbit map g ↦ g·v is a locally F-analytic V-valued function, that is, on a cover by charts it is given by convergent power series with coefficients in a BH-subspace of V (Schneider–Teitelbaum 2002, §3, p. 12). Morphisms are continuous G-equivariant E-linear maps; write Rep^(la)_E(G), or Rep^(F-la)_E(G) when F must be named. V is of compact type, LB or Banach when its underlying space is. Equivalently, V is barrelled and the inclusion of the locally analytic vectors of CompletedCohomologyPartII F.4 into V is a bijection (Emerton's memoir, Definition 3.6.9, p. 72).
+Let G be a locally F-analytic group (by 0.1 when F = ℚ_p) and E a finite extension of ℚ_p containing F. Define a locally F-analytic representation of G over E to be a barrelled Hausdorff locally convex E-vector space V (LocallyAnalyticDistributions §0.0, *Barrelled spaces*) with an action of G by continuous E-linear maps such that for every v ∈ V the orbit map g ↦ g·v is a locally F-analytic V-valued function, that is, on a cover by charts it is given by convergent power series with coefficients in a BH-subspace of V (Schneider–Teitelbaum 2002, §3, p. 12). Morphisms are continuous G-equivariant E-linear maps; write Rep^(la)_E(G), or Rep^(F-la)_E(G) when F must be named. V is of compact type, LB or Banach when its underlying space is. Equivalently, V is barrelled and the inclusion of the locally analytic vectors of CompletedCohomologyPartII F.4 into V is a bijection (Emerton's memoir, Definition 3.6.9, p. 72).
 
 API:
 
-- For barrelled V the action map G × V → V is jointly continuous: each g acts continuously, orbit maps are continuous, and the operators of a compact subset of G are equicontinuous by Banach–Steinhaus (Mathlib `PolynormableSpace.banach_steinhaus` through the lattice comparison of gap:barrelled-banach-steinhaus; Schneider–Teitelbaum 2002, §3, p. 12).
+- For barrelled V the action map G × V → V is jointly continuous: each g acts continuously, orbit maps are continuous, and the operators of a compact subset of G are equicontinuous by Banach–Steinhaus (LocallyAnalyticDistributions §0.0, *Banach–Steinhaus for barrelled spaces*, which compares the lattice form with Mathlib `PolynormableSpace.banach_steinhaus`; Schneider–Teitelbaum 2002, §3, p. 12).
 - Morphisms form an additive E-linear category; closed G-stable subspaces of a representation of compact type, and the quotients by them, are again locally analytic representations of compact type.
 - Restriction along a locally analytic homomorphism H → G, in particular to a closed analytic subgroup, is a functor Rep^(la)_E(G) → Rep^(la)_E(H).
 - A locally L-analytic representation is locally ℚ_p-analytic, and the inclusion of categories is full.
 - A smooth representation of G (SmoothRepresentationsOfLocalGroups SR.0.1, *is-smooth*) of countable dimension, with its finest locally convex topology, is locally analytic with locally constant orbit maps.
 - A finite-dimensional algebraic representation of 𝐆 ×_L E (ReductiveGroups Layer 1), restricted to G, is locally L-analytic: its orbit maps are polynomial in matrix entries.
 
-*Needs:* 0.1; LocallyAnalyticDistributions §0.0; Mathlib `BarrelledSpace`, `PolynormableSpace.banach_steinhaus` with gap:barrelled-banach-steinhaus; CompletedCohomologyPartII F.4 (V-valued locally analytic functions and locally analytic vectors); PadicLocalLanglandsForGL2Qp §0.1 (spaces of compact type); SmoothRepresentationsOfLocalGroups SR.0.1; ReductiveGroups Layer 1.
+*Needs:* 0.1; LocallyAnalyticDistributions §0.0 (*Barrelled spaces*, *Banach–Steinhaus for barrelled spaces*); Mathlib `BarrelledSpace`, `PolynormableSpace.banach_steinhaus`; CompletedCohomologyPartII F.4 (V-valued locally analytic functions and locally analytic vectors); PadicLocalLanglandsForGL2Qp §0.1 (spaces of compact type); SmoothRepresentationsOfLocalGroups SR.0.1; ReductiveGroups Layer 1.
 
 **Checks.**
 
@@ -115,7 +115,7 @@ API:
 - Naturality: every morphism f of locally analytic representations satisfies f(x·v) = x·f(v).
 - For F = ℚ_p, the components g_σ act by commuting operators and U(g_σ) for different σ commute.
 
-*Needs:* 0.1, 0.2; CompletedCohomologyPartII F.4 (differentiated Lie action); Mathlib `UniversalEnvelopingAlgebra`, `UniversalEnvelopingAlgebra.lift`, `PolynormableSpace.banach_steinhaus`; gap:barrelled-banach-steinhaus.
+*Needs:* 0.1, 0.2; CompletedCohomologyPartII F.4 (differentiated Lie action); Mathlib `UniversalEnvelopingAlgebra`, `UniversalEnvelopingAlgebra.lift`, `PolynormableSpace.banach_steinhaus`; LocallyAnalyticDistributions §0.0 (*Banach–Steinhaus for barrelled spaces*).
 
 **Checks.**
 
@@ -154,7 +154,7 @@ Let V be a locally F-analytic representation of G over E. Prove that there is a 
 
 The proof route integrates orbit maps chartwise: for fixed v and a compact chart meeting the support of μ, the orbit map factors through a BH-subspace of V, where its convergent power series is integrated against μ; finitely many charts suffice and the result is independent of choices. No identity C^an(G, V) = C^an(G, E) ⊗̂ V for arbitrary barrelled V is used. Uniqueness follows from Hahn–Banach (LocallyAnalyticDistributions §0.2), and the module axioms hold on Dirac distributions and extend by density of E[G] (0.4 (ii)). For locally σ-analytic V, the orbit map near g is x ↦ exp(x)·(g·v) = Σ_n x^n·(g·v)/n! for small x ∈ g (Schneider–Teitelbaum 2002, §3, p. 13), and x = Σ_i a_ix_i (a_i ∈ L, (x_i) an L-basis of g) acts as Σ_i σ(a_i)x_i, so the orbit maps are power series in the σ(a_i), hence locally σ-analytic, and integration factors through D_σ(G, E).
 
-*Needs:* 0.2, 0.3, 0.4; Mathlib `PolynormableSpace.banach_steinhaus` with gap:barrelled-banach-steinhaus; LocallyAnalyticDistributions §0.2 (*The nonarchimedean Hahn–Banach theorem*).
+*Needs:* 0.2, 0.3, 0.4; Mathlib `PolynormableSpace.banach_steinhaus`; LocallyAnalyticDistributions §0.0 (*Banach–Steinhaus for barrelled spaces*), §0.2 (*The nonarchimedean Hahn–Banach theorem*).
 
 **Checks.**
 
@@ -211,7 +211,7 @@ The proof route reduces to the seminormed quotients V_q = V/ker q for the contin
 
 Let V_i be a locally F-analytic representation of G_i on a space of compact type, i = 1, 2. Prove: the completed tensor product V_1 ⊗̂_E V_2 (inductive and projective completions agree here, LocallyAnalyticDistributions §0.0, *Compact-type tensor comparison*) is of compact type and a locally analytic representation of G_1 × G_2 with (g_1, g_2)(v_1 ⊗ v_2) = g_1v_1 ⊗ g_2v_2; its strong dual is V_1′_b ⊗̂_E V_2′_b as a module over D(G_1 × G_2, E) ⊇ D(G_1, E) ⊗_E D(G_2, E), with D(H_1 × H_2, E) = D(H_1, E) ⊗̂_E D(H_2, E) for compact open H_i; the construction is functorial and exact in each variable on strict short exact sequences of spaces of compact type; restriction along the diagonal G → G × G gives the internal completed tensor product, in particular the twist V ⊗ χ by a locally analytic character χ (Emerton's memoir, Propositions 1.1.31–1.1.32, pp. 18–19, and Proposition 3.6.18, p. 74; Ding, §3.1.3, (3.19), arXiv v2 p. 43; Breuil–Hellmann–Schraen, §5.2, p. 390). Admissibility of external products is 1.5.
 
-The proof route takes the compact-type and dual statements from LocallyAnalyticDistributions §0.0 (*Compact-type tensor comparison*), exactness in each variable from gap:compact-type-tensor, and gets local analyticity of the product action from Emerton's tensor compatibility of analytic vectors (Proposition 3.6.18, via 3.5.15 and 3.6.12) on compact-type Banach presentations; density of elementary tensors alone would not give it, since analytic vectors need not form a closed subspace.
+The proof route takes the compact-type and dual statements from LocallyAnalyticDistributions §0.0 (*Compact-type tensor comparison*), exactness in each variable from LocallyAnalyticDistributions §0.0 (*Exactness of the compact-type completed tensor*), and gets local analyticity of the product action from Emerton's tensor compatibility of analytic vectors (Proposition 3.6.18, via 3.5.15 and 3.6.12) on compact-type Banach presentations; density of elementary tensors alone would not give it, since analytic vectors need not form a closed subspace.
 
 API:
 
@@ -219,7 +219,7 @@ API:
 - The dual identification (V_1 ⊗̂ V_2)′_b ≅ V_1′_b ⊗̂ V_2′_b as D(G_1 × G_2, E)-modules.
 - The twist V ⊗ χ := restriction of V ⊗̂ χ along the diagonal, for a locally analytic character χ.
 
-*Needs:* 0.2, 0.6; LocallyAnalyticDistributions §0.0 (completed tensors, *Compact-type tensor comparison*) with gap:compact-type-tensor; PadicLocalLanglandsForGL2Qp §0.1 (D(H_1 × H_2) and products of charts).
+*Needs:* 0.2, 0.6; LocallyAnalyticDistributions §0.0 (completed tensors, *Compact-type tensor comparison*, *Exactness of the compact-type completed tensor*); PadicLocalLanglandsForGL2Qp §0.1 (D(H_1 × H_2) and products of charts).
 
 **Checks.**
 
@@ -238,7 +238,7 @@ API:
 
 ### Dependencies
 
-ReductiveGroupsPartII RG2.0.2; ReductiveGroups Layers 1–2; LocallyAnalyticDistributions §§0.0, 0.2 with gap:barrelled-banach-steinhaus and gap:compact-type-tensor; LocallyAnalyticDistributionsPartII §1.1; PadicLocalLanglandsForGL2Qp §0.1; CompletedCohomologyPartII F.4; SmoothRepresentationsOfLocalGroups SR.0.1; Mathlib `UniversalEnvelopingAlgebra`, `UniversalEnvelopingAlgebra.lift`, `LieGroup`, `BarrelledSpace`, `PolynormableSpace.banach_steinhaus`; Tau Ceti `Module.Basis.pbwBasis`.
+ReductiveGroupsPartII RG2.0.2; ReductiveGroups Layers 1–2; LocallyAnalyticDistributions §0.0 (with *Barrelled spaces*, *Banach–Steinhaus for barrelled spaces* and *Exactness of the compact-type completed tensor*) and §0.2; LocallyAnalyticDistributionsPartII §1.1; PadicLocalLanglandsForGL2Qp §0.1; CompletedCohomologyPartII F.4; SmoothRepresentationsOfLocalGroups SR.0.1; Mathlib `UniversalEnvelopingAlgebra`, `UniversalEnvelopingAlgebra.lift`, `LieGroup`, `BarrelledSpace`, `PolynormableSpace.banach_steinhaus`; Tau Ceti `Module.Basis.pbwBasis`.
 
 ## Layer 1: Coadmissible modules, admissibility, locally algebraic representations and Ext groups
 
@@ -319,7 +319,7 @@ Let V_i be admissible locally F-analytic representations of G_i, i = 1, 2. Prove
 
 The proof route identifies the strong dual with M_1 ⊗̂_E M_2 (0.9). For compatible radii, D_r(H_1 × H_2, E) = D_r(H_1, E) ⊗̂_E D_r(H_2, E) by the product chart and the power-series norm, and the module at radius r is M_(1,r) ⊗̂_E M_(2,r), finitely generated over the product Banach algebra by products of generators. Flat transition base changes identify the radius transitions, and the inverse limit recovers M_1 ⊗̂ M_2 by nuclearity; this is a coadmissible system, and 1.3 concludes. The admissibility assertion is derived from these inputs.
 
-*Needs:* 0.9, 1.3; PadicLocalLanglandsForGL2Qp §0.1 (Fréchet–Stein structure of D(H, E), D(H_1 × H_2, E) = D(H_1, E) ⊗̂ D(H_2, E)); LocallyAnalyticDistributionsPartII §1.4 (coadmissible modules) and §1.5 (the radius algebras D_r); LocallyAnalyticDistributions §0.0 (*Compact-type tensor comparison*) with gap:compact-type-tensor.
+*Needs:* 0.9, 1.3; PadicLocalLanglandsForGL2Qp §0.1 (Fréchet–Stein structure of D(H, E), D(H_1 × H_2, E) = D(H_1, E) ⊗̂ D(H_2, E)); LocallyAnalyticDistributionsPartII §1.4 (coadmissible modules) and §1.5 (the radius algebras D_r); LocallyAnalyticDistributions §0.0 (*Compact-type tensor comparison*, *Exactness of the compact-type completed tensor*).
 
 **Checks.**
 
@@ -423,7 +423,7 @@ The proof route for (1): the centre of U(g ⊗ E) acts on F_λ ⊗ W through the
 
 ### Dependencies
 
-Layer 0; PadicLocalLanglandsForGL2Qp §0.1; LocallyAnalyticDistributions §§0.0, 0.2 with gap:compact-type-tensor; SmoothRepresentationsOfLocalGroups SR.0.4, SR.0d.2; ReductiveGroups Layer 1 and §10B; ReductiveGroupsPartII RG2.0.2; LocallyAnalyticDistributionsPartII §§1.3–1.5; LieHighestWeight Layers 7, 9; `TauCeti.harishChandraIso`, `TauCeti.vermaCentralCharacter_eq_iff`; Mathlib `Ext`, `CategoryTheory.Abelian.Ext`, `ModuleCat`, `DualNumber`.
+Layer 0; PadicLocalLanglandsForGL2Qp §0.1; LocallyAnalyticDistributions §0.0 (with *Exactness of the compact-type completed tensor*) and §0.2; SmoothRepresentationsOfLocalGroups SR.0.4, SR.0d.2; ReductiveGroups Layer 1 and §10B; ReductiveGroupsPartII RG2.0.2; LocallyAnalyticDistributionsPartII §§1.3–1.5; LieHighestWeight Layers 7, 9; `TauCeti.harishChandraIso`, `TauCeti.vermaCentralCharacter_eq_iff`; Mathlib `Ext`, `CategoryTheory.Abelian.Ext`, `ModuleCat`, `DualNumber`.
 
 ## Layer 2: Admissible Banach representations and derived locally analytic vectors
 
@@ -796,9 +796,9 @@ The proof route: −λ is dominant integral for 𝔟⁻ and −u·λ is the 𝔟
 
 ### 4.6 Kostant homology of nilradicals
 
-For a standard parabolic P = M_P N_P ⊇ B of a split reductive group over E with Lie algebras 𝔫_P, 𝔫_P⁻ and a finite-dimensional algebraic representation V, prove that H_q(𝔫, V) ≅ H^q(𝔫, V^∨)^∨ as algebraic M_P-representations, for 𝔫 = 𝔫_P or 𝔫_P⁻, where V^∨ is the contragredient, by duality of the finite-dimensional Chevalley–Eilenberg complexes, keeping the action on ∧^q 𝔫. With Kostant's theorem (ArithmeticLocallySymmetricSpaces ALS.4.5; gap:kostant-split-reductive) this gives, for V = L(λ) with λ dominant and W^P Kostant's minimal-length representatives, H_q(𝔫_P⁻, L(λ)) ≅ ⊕_(w∈W^P, ℓ(w)=q) V^(M_P)_w·λ (apply Kostant to the opposite positive system and dualise) and H_q(𝔫_P, L(λ)) ≅ ⊕_(w∈W^P, ℓ(w)=q) (V^(M_P)_(w·λ^∨))^∨ with λ^∨ = −w_0λ the highest weight of L(λ)^∨; for P = B these are the characters w·λ and −(w·(−w_0λ)) = w_0(w′·λ) with w′ = w_0ww_0 (Schraen, Théorème 4.10 and (4.40)–(4.42), p. 82, for the homological form).
+For a standard parabolic P = M_P N_P ⊇ B of a split reductive group over E with Lie algebras 𝔫_P, 𝔫_P⁻ and a finite-dimensional algebraic representation V, prove that H_q(𝔫, V) ≅ H^q(𝔫, V^∨)^∨ as algebraic M_P-representations, for 𝔫 = 𝔫_P or 𝔫_P⁻, where V^∨ is the contragredient, by duality of the finite-dimensional Chevalley–Eilenberg complexes, keeping the action on ∧^q 𝔫. With Kostant's theorem (ArithmeticLocallySymmetricSpaces ALS.4.5 and ALS.4.14) this gives, for V = L(λ) with λ dominant and W^P Kostant's minimal-length representatives, H_q(𝔫_P⁻, L(λ)) ≅ ⊕_(w∈W^P, ℓ(w)=q) V^(M_P)_w·λ (apply Kostant to the opposite positive system and dualise) and H_q(𝔫_P, L(λ)) ≅ ⊕_(w∈W^P, ℓ(w)=q) (V^(M_P)_(w·λ^∨))^∨ with λ^∨ = −w_0λ the highest weight of L(λ)^∨; for P = B these are the characters w·λ and −(w·(−w_0λ)) = w_0(w′·λ) with w′ = w_0ww_0 (Schraen, Théorème 4.10 and (4.40)–(4.42), p. 82, for the homological form).
 
-*Needs:* 4.1; ArithmeticLocallySymmetricSpaces ALS.4.5 with gap:kostant-split-reductive.
+*Needs:* 4.1; ArithmeticLocallySymmetricSpaces ALS.4.5 and ALS.4.14.
 
 **Checks.**
 
@@ -812,7 +812,7 @@ For a standard parabolic P = M_P N_P ⊇ B of a split reductive group over E wit
 
 ### Dependencies
 
-LieHighestWeight Layers 3, 7, 9; ReductiveGroups Layers 1, 4, 7 and 8, §9A, item 5 (*The split-field producer used here*), and §§9C and 10A; ArithmeticLocallySymmetricSpaces ALS.4.5 with gap:kostant-split-reductive; `TauCeti.VermaModule`, `TauCeti.irreducibleQuotient`, `TauCeti.existsUnique_isDominantIntegral_highestWeight_of_finiteDimensional_irreducible`, `TauCeti.exists_isCompl_of_isKilling`, `TauCeti.complementedLattice_lieSubmodule_of_isSemisimple_center`, `TauCeti.harishChandraIso`, `TauCeti.vermaCentralCharacter_eq_iff`; Mathlib `UniversalEnvelopingAlgebra`.
+LieHighestWeight Layers 3, 7, 9; ReductiveGroups Layers 1, 4, 7 and 8, §9A, item 5 (*The split-field producer used here*), and §§9C and 10A; ArithmeticLocallySymmetricSpaces ALS.4.5 and ALS.4.14; `TauCeti.VermaModule`, `TauCeti.irreducibleQuotient`, `TauCeti.existsUnique_isDominantIntegral_highestWeight_of_finiteDimensional_irreducible`, `TauCeti.exists_isCompl_of_isKilling`, `TauCeti.complementedLattice_lieSubmodule_of_isSemisimple_center`, `TauCeti.harishChandraIso`, `TauCeti.vermaCentralCharacter_eq_iff`; Mathlib `UniversalEnvelopingAlgebra`.
 
 ## Layer 5: Locally analytic parabolic induction, principal series and Schraen's spectral sequence
 
@@ -958,9 +958,9 @@ Prove that F^G_P : O^p_alg × Rep^(∞,adm)_E(L_P(L)) → Rep^a_E(G(L)) is a bif
 
 ### 6.3 Transitivity along parabolics
 
-For parabolics Q ⊇ P and M ∈ O^q_alg ⊆ O^p_alg, prove F^G_P(M, π_P) ≅ F^G_Q(M, i^(L_Q)_(P∩L_Q)(π_P)) for every smooth admissible π_P, where i^(L_Q)_(P∩L_Q)(π_P) = (Ind_(P(L)∩L_Q(L))^(L_Q(L)) π_P)^∞ is unnormalised smooth induction, of finite length when π_P is (gap:finite-length-finite-coefficients) (Orlik–Strauch, Introduction, main theorem (iii), p. 3, and Proposition 4.9(b), p. 22; Breuil, socle I, §2, (8), p. 10). The proof route: for M ∈ O^q_alg take W ⊆ M stable under q, so the induction from P factors through Q (5.1 (iii)); the condition of being killed by ker(φ) involves only the algebraic part along L_Q, and the inner induction of the smooth factor is the smooth one.
+For parabolics Q ⊇ P and M ∈ O^q_alg ⊆ O^p_alg, prove F^G_P(M, π_P) ≅ F^G_Q(M, i^(L_Q)_(P∩L_Q)(π_P)) for every smooth admissible π_P, where i^(L_Q)_(P∩L_Q)(π_P) = (Ind_(P(L)∩L_Q(L))^(L_Q(L)) π_P)^∞ is unnormalised smooth induction, of finite length when π_P is (Orlik–Strauch, Introduction, main theorem (iii), p. 3, and Proposition 4.9(b), p. 22; Breuil, socle I, §2, (8), p. 10). The proof route: for M ∈ O^q_alg take W ⊆ M stable under q, so the induction from P factors through Q (5.1 (iii)); the condition of being killed by ker(φ) involves only the algebraic part along L_Q, and the inner induction of the smooth factor is the smooth one. For finite length, extend scalars along an embedding E ↪ ℂ, which commutes with induction (SmoothRepresentationsOfLocalGroups SR.0.4 *coefficient-change*, SR.2.2 *parabolic-induction*): π_P is finitely generated, having finite length, so ℂ ⊗_E π_P is finitely generated and, ℂ being flat over E, admissible; it has finite length by SR.3.1 *finite-length* (2), and so has its induction by (1), applied to its twist by the inverse square root of the modulus character; a strictly increasing chain of subrepresentations over E stays strictly increasing over ℂ, so the length over E is at most the length over ℂ.
 
-*Needs:* 6.1, 5.1; SmoothRepresentationsOfLocalGroups SR.2.1 (*induction-in-stages*).
+*Needs:* 6.1, 5.1; SmoothRepresentationsOfLocalGroups SR.0.4 (*coefficient-change*), SR.2.1 (*induction-in-stages*), SR.2.2 (*parabolic-induction*), SR.3.1 (*finite-length*).
 
 **Checks.**
 
@@ -974,7 +974,7 @@ For M ∈ O^p_alg and π_P smooth admissible, prove that F^G_P(M, π_P) is topol
 
 The proof route: reduce to P maximal for M by 6.3; then D(G_0) ⊗_(D(g,P_0)) M is a simple D(G_0)-module for a compact open G_0 (Orlik–Strauch, Theorems 5.3, 5.5, 5.8), and irreducibility under G follows; uniqueness recovers M and π_Q from the n-invariants of the dual, H^0(n, F^G_Q(M, π_Q)′) ≅ Ev⁺ ⊗ π_Q′ for a highest-weight vector v⁺ of M, whose torus weight is the highest weight of M only when π_Q ≠ 0 (Breuil, socle I, Proposition 2.4 and the proof of Corollary 2.7, pp. 11–12).
 
-*Needs:* 6.2, 6.3; 4.3; gap:finite-length-finite-coefficients.
+*Needs:* 6.2, 6.3; 4.3.
 
 **Checks.**
 
@@ -990,7 +990,7 @@ Prove: (1) for M ∈ O^p_alg with Jordan–Hölder series M = M^0 ⊋ ⋯ ⊋ M^
 
 The proof route: (1) from 6.2, 6.3 and 6.4; (2)–(3) from the computation of N_Q-invariants of the dual, an irreducible subrepresentation F^G_Q(M, π_Q) giving a quotient W(Q) ⊗ π_Q′ of W(Q) ⊗ i(π_P)′, with other constituents excluded by comparing torus weights of highest-weight vectors; (4) through Orlik's functor U ↦ colim_k H^0(u_P^k, U′), almost a section of F^G_P.
 
-*Needs:* 6.2, 6.3, 6.4, 1.4; 4.5; gap:finite-length-finite-coefficients.
+*Needs:* 6.2, 6.3, 6.4, 1.4; 4.5.
 
 **Checks.**
 
@@ -1030,7 +1030,7 @@ The proof route: for the lower radical of P_I⁻, 4.6 gives the degree-r Levi we
 
 ### Dependencies
 
-Layers 0–2, 4 and 5; SmoothRepresentationsOfLocalGroups SR.2.1 with gap:finite-length-finite-coefficients; ReductiveGroups Layer 7.
+Layers 0–2, 4 and 5; SmoothRepresentationsOfLocalGroups SR.0.4, SR.2.1, SR.2.2 and SR.3.1; ReductiveGroups Layer 7.
 
 ## Layer 7: Jacquet modules, closed induction and the adjunction theorems
 
@@ -1108,7 +1108,7 @@ The proof route goes through the adjunction 7.4: choose E′ and an eigencharact
 
 **Checks.**
 
-- For π_alg = I_sm(φ) ⊗ L(λ) of GL_n(L) with φ generic (8.2), J_B(π_alg) ≅ J_N(I_sm(φ)) ⊗ L(λ)^N is a direct sum of n! distinct characters of T (OverconvergentAutomorphicForms §0.6 and gap:principal-series-jacquet-finite-coefficients), finite-dimensional as (ii) predicts.
+- For π_alg = I_sm(φ) ⊗ L(λ) of GL_n(L) with φ generic (8.2), J_B(π_alg) ≅ J_N(I_sm(φ)) ⊗ L(λ)^N is a direct sum of n! distinct characters of T (OverconvergentAutomorphicForms §0.6 and 8.2), finite-dimensional as (ii) predicts.
 - Degenerate case: J_P(0) = 0.
 - Non-example: for a smooth supercuspidal π of GL_2(ℚ_p), J_B(π) = 0, so (i) gives no principal-series embedding, consistent with π not being a subquotient of a principal series.
 - Non-example to an E-valued character in (i): for G = M = P = ℚ_3^× (N = 1) over E = ℚ_3, let ℤ_3^× act trivially on V = E² and 3 act by the matrix (0 3; 1 0). V is very strongly admissible, being a finite-dimensional Banach representation, and topologically irreducible, since X² − 3 has no root in ℚ_3; J_G(V) = V ≠ 0, while the induction of any character of ℚ_3^× is that character, of dimension 1, so V is a subquotient of no such induction. With E′ = E(√3) and χ̃(3) = √3, χ̃ trivial on ℤ_3^×, the line E′ regarded over E has basis (1, √3), on which 3 acts by (0 3; 1 0): U = V, as (i) asserts.
@@ -1134,11 +1134,11 @@ Breuil's positive-monoid Hom uses the unaveraged Hecke sum, so his smooth argume
 
 ### Dependencies
 
-Layers 0–2, 4–6; OverconvergentAutomorphicForms §0.6; ReductiveGroupsPartII RG2.4.2; SmoothRepresentationsOfLocalGroups SR.2.1, SR.2.2 with gap:principal-series-jacquet-finite-coefficients.
+Layers 0–2, 4–6; OverconvergentAutomorphicForms §0.6; ReductiveGroupsPartII RG2.4.2; SmoothRepresentationsOfLocalGroups SR.2.1, SR.2.2.
 
 ## Layer 8: Ext groups of the locally analytic principal series of GL_n
 
-This layer computes the extension groups of the locally algebraic representation π_alg(φ, h) of GL_n(L) by the representations cut out of the locally analytic principal series: the constituents C(w, u) and C(I, s_(i,σ)) of PS(w(φ), h) (8.3–8.6), the representations PS_1 and π_1 (8.7), the self-extensions of π_alg (8.8) and the lines Ext¹(π_alg, C(I, s)) (8.9), which together give the maps ζ_w (8.10), the isomorphism Hom(T(L), E) ≅ Ext¹(π_alg, PS_1) (8.11), the dimension n + (2^n − 1)d_L of Ext¹(π_alg, π_1) (8.12) and the filtration of 8.14. It uses the Orlik–Strauch constituents of Layer 6, the closed induction and adjunctions of Layer 7 and the Ext theory of Layers 1 and 5. Standing setting: L/ℚ_p finite (Ding's K), d_L = [L:ℚ_p], E/ℚ_p finite containing all embeddings Σ_L; G = GL_n(L) with upper Borel B = TN and lower Borel B⁻ = TN⁻; inductions locally ℚ_p-analytic and unnormalised; φ a generic smooth character of T(L), h strictly dominant and λ = h − θ. All Ext groups are those of 1.7. The label and sign conventions of Conventions 6 are used; where Ding's printed formulas differ, the correction is listed under Source corrections.
+This layer computes the extension groups of the locally algebraic representation π_alg(φ, h) of GL_n(L) by the representations cut out of the locally analytic principal series: the constituents C(w, u) and C(I, s_(i,σ)) of PS(w(φ), h) (8.3–8.6), the representations PS_1 and π_1 (8.7), the self-extensions of π_alg (8.8) and the lines Ext¹(π_alg, C(I, s)) (8.9), which together give the maps ζ_w (8.10), the isomorphism Hom(T(L), E) ≅ Ext¹(π_alg, PS_1) (8.11), the dimension n + (2^n − 1)d_L of Ext¹(π_alg, π_1) (8.12) and the filtration of 8.14; 8.15 states the ordered character maps of the Bernstein centre that 8.8 uses. It uses the Orlik–Strauch constituents of Layer 6, the closed induction and adjunctions of Layer 7 and the Ext theory of Layers 1 and 5. Standing setting: L/ℚ_p finite (Ding's K), d_L = [L:ℚ_p], E/ℚ_p finite containing all embeddings Σ_L; G = GL_n(L) with upper Borel B = TN and lower Borel B⁻ = TN⁻; inductions locally ℚ_p-analytic and unnormalised; φ a generic smooth character of T(L), h strictly dominant and λ = h − θ. All Ext groups are those of 1.7. The label and sign conventions of Conventions 6 are used; where Ding's printed formulas differ, the correction is listed under Source corrections.
 
 ### 8.1 Parameters for GL_n(L) and the locally algebraic representation π_alg(φ, h)
 
@@ -1162,14 +1162,14 @@ API:
 - Non-example: φ_1 ⊠ φ_1|·|_L is not generic, and its smooth principal series is reducible.
 - Degenerate case: for n = 1, Hom_(g′)(T(L), E) = Hom(L^×, E), of dimension 1 + d_L.
 
-**8.2 The locally algebraic representation π_alg(φ, h).** For φ generic, I_sm(φ) := (Ind_(B⁻(L))^(GL_n(L)) φη)^∞ is absolutely irreducible with End = E and I_sm(φ) ≅ I_sm(w(φ)) =: π_sm(φ) for all w (gap:generic-principal-series-finite-coefficients); define π_alg(φ, h) := π_sm(φ) ⊗_E L(λ). Prove that π_alg(φ, h) is an admissible, topologically irreducible locally algebraic representation with End_G = E, isomorphic to I_sm(w(φ)) ⊗_E L(λ) for every w; fix isomorphisms π_alg(φ, h) ≅ L(λ) ⊗_E I_sm(w(φ)) for all w (Ding's (3.2)), on which the constructions below depend only up to scalars that cancel in Ext¹ (Ding, §3.1.1, p. 36, §3.1.2, p. 37, (3.2), p. 38, and Remark 3.4, p. 40). The proof route: 1.6 (ii) and Schur's lemma for absolutely irreducible admissible representations.
+**8.2 The locally algebraic representation π_alg(φ, h).** For φ generic, prove that I_sm(φ) := (Ind_(B⁻(L))^(GL_n(L)) φη)^∞ has unnormalised Jacquet modules J_(N⁻)(I_sm(φ)) ≅ ⊕_(w∈S_n) w(φ)η and J_N(I_sm(φ)) ≅ ⊕_(w∈S_n) w(φ)ηδ_B, each a sum of n! pairwise distinct characters, and is absolutely irreducible with End = E and I_sm(φ) ≅ I_sm(w(φ)) =: π_sm(φ) for all w; define π_alg(φ, h) := π_sm(φ) ⊗_E L(λ). Prove that π_alg(φ, h) is an admissible, topologically irreducible locally algebraic representation with End_G = E, isomorphic to I_sm(w(φ)) ⊗_E L(λ) for every w; fix isomorphisms π_alg(φ, h) ≅ L(λ) ⊗_E I_sm(w(φ)) for all w (Ding's (3.2)), on which the constructions below depend only up to scalars that cancel in Ext¹ (Ding, §3.1.1, p. 36, §3.1.2, p. 37, (3.2), p. 38, and Remark 3.4, p. 40). The proof route for I_sm(φ): extension of scalars commutes with induction and Jacquet modules (SmoothRepresentationsOfLocalGroups SR.0.4 *coefficient-change*, SR.2.2 *jacquet-module*, *parabolic-induction*), and δ_(B⁻)^(−1/2)η = |det|_L^((n−1)/2), so along an embedding E ↪ ℂ, I_sm(φ) becomes the normalised induction from B⁻ of φ|det|_L^((n−1)/2), whose Jacquet modules for N⁻ and, after conjugation by w_0, for N have the characters above as graded pieces and split, these being pairwise distinct (SR.2.2 *principal-series-jacquet*); the eigenlines of these E-valued characters are defined over E. Over an algebraic closure Ē it is the normalised product, in reverse order, of the characters φ_i|·|_L^((n−1)/2), whose one-term segments are pairwise unlinked because φ is generic, so it is irreducible (SR.5.2 *modular-generic-segments*, in characteristic zero) and End = E by Schur's lemma over Ē. First adjointness (SR.2.2 *first-adjointness*) and J_(N⁻) give a nonzero map I_sm(φ) → I_sm(w(φ)), an isomorphism because it is one over Ē. For π_alg(φ, h): 1.6 (ii) and Schur's lemma for absolutely irreducible admissible representations.
 
 API:
 
 - π_alg(φ ⊗ (χ ∘ det), h) ≅ π_alg(φ, h) ⊗ (χ ∘ det) for a smooth character χ of L^×.
 - π_alg(φ, h) is locally algebraic: its locally algebraic vectors are everything.
 
-*Needs:* 8.1, 1.6; gap:generic-principal-series-finite-coefficients; SmoothRepresentationsOfLocalGroups SR.2.1; Layer 4.1.
+*Needs:* 8.1, 1.6; SmoothRepresentationsOfLocalGroups SR.0.4 (*coefficient-change*), SR.2.1, SR.2.2 (*jacquet-module*, *parabolic-induction*, *principal-series-jacquet*, *first-adjointness*), SR.5.2 (*modular-generic-segments*); Layer 4.1.
 
 **Checks.**
 
@@ -1198,9 +1198,9 @@ API:
 
 **8.4 Constituents and socle of the principal series.** For w ∈ S_n prove: (1) the irreducible constituents of PS(w(φ), h) are the C(w, u), u ∈ W_Σ, pairwise non-isomorphic, those with lg(u) = 1 of multiplicity one; (2) soc_G PS(w(φ), h) ≅ I_sm(w(φ)) ⊗_E L(λ) ≅ π_alg(φ, h); (3) soc_G (PS(w(φ), h)/π_alg(φ, h)) ≅ ⊕_(lg(u)=1) C(w, u); (4) for w, w′ ∈ S_n and lg(u) = lg(u′) = 1, C(w, u) ≅ C(w′, u′) if and only if u = u′ = s_(i,σ) for some i, σ and w(w′)⁻¹ lies in the Weyl group W_i = S_i × S_(n−i) of L_(P_i) (Ding, Proposition 3.1 and its proof, arXiv v2 p. 37).
 
-The proof route: (1) and (4) from 6.5 (1) and 6.4 (uniqueness) with 4.5 (i): for u ≠ 1 the maximal parabolic of L⁻(−u·λ) is proper and genericity makes the smooth induction to it irreducible (gap:generic-principal-series-finite-coefficients), and C(w, s_(i,σ)) = F^G_(P_i⁻)(L⁻(−s_(i,σ)·λ), i^(L_i)(w(φ)η)) depends on the smooth induction to L_i, invariant exactly under W_i acting on the left; (2) from 6.5 (2). For (3), the source deduces it from Orlik's full-faithfulness theorem, which is locally L-analytic with trivial smooth argument (6.5 (4)) and does not apply here; the route here uses only exactness and socles. Let K = rad M⁻(−λ), so 0 → K → M⁻(−λ) → L⁻(−λ) → 0 and, by 6.2, PS/π_alg ≅ F(K, w(φ)η). By 4.5 (ii), K is a quotient of ⊕_(lg(u)=1) M⁻(−u·λ), so F(K, w(φ)η) embeds into ⊕_(lg(u)=1) (Ind_B⁻ z^(u·λ)w(φ)η)^an, whose socle is ⊕_(lg(u)=1) C(w, u) by 6.5 (2); conversely each L⁻(−u·λ) with lg(u) = 1 is a quotient of K, so C(w, u) = F(L⁻(−u·λ), w(φ)η) embeds into F(K, w(φ)η). Hence soc F(K, w(φ)η) = ⊕_(lg(u)=1) C(w, u).
+The proof route: (1) and (4) from 6.5 (1) and 6.4 (uniqueness) with 4.5 (i): for u ≠ 1 the maximal parabolic of L⁻(−u·λ) is proper and genericity makes the smooth induction to it irreducible (8.2 for each GL-factor of its Levi), and C(w, s_(i,σ)) = F^G_(P_i⁻)(L⁻(−s_(i,σ)·λ), i^(L_i)(w(φ)η)) depends on the smooth induction to L_i, invariant exactly under W_i acting on the left; (2) from 6.5 (2). For (3), the source deduces it from Orlik's full-faithfulness theorem, which is locally L-analytic with trivial smooth argument (6.5 (4)) and does not apply here; the route here uses only exactness and socles. Let K = rad M⁻(−λ), so 0 → K → M⁻(−λ) → L⁻(−λ) → 0 and, by 6.2, PS/π_alg ≅ F(K, w(φ)η). By 4.5 (ii), K is a quotient of ⊕_(lg(u)=1) M⁻(−u·λ), so F(K, w(φ)η) embeds into ⊕_(lg(u)=1) (Ind_B⁻ z^(u·λ)w(φ)η)^an, whose socle is ⊕_(lg(u)=1) C(w, u) by 6.5 (2); conversely each L⁻(−u·λ) with lg(u) = 1 is a quotient of K, so C(w, u) = F(L⁻(−u·λ), w(φ)η) embeds into F(K, w(φ)η). Hence soc F(K, w(φ)η) = ⊕_(lg(u)=1) C(w, u).
 
-*Needs:* 8.3, 6.2, 6.4, 6.5; 4.5; gap:generic-principal-series-finite-coefficients, gap:finite-length-finite-coefficients.
+*Needs:* 8.2, 8.3, 6.2, 6.3, 6.4, 6.5; 4.5.
 
 **Checks.**
 
@@ -1265,9 +1265,9 @@ API:
 
 Prove: (1) for w ∈ S_n and ψ ∈ Hom_(g′)(T(L), E), I_(B⁻)(w(φ)ηz^λ(1 + ψε)) (7.2) is a self-extension of π_alg(φ, h), and ζ_w : Hom_(g′)(T(L), E) → Ext¹_(GL_n(L))(π_alg, π_alg), ψ ↦ I_(B⁻)(w(φ)ηz^λ(1 + ψε)), is bijective and restricts to Hom_sm(T(L), E) ≅ Ext¹_lalg(π_alg, π_alg); hence dim Ext¹_lalg = n and dim Ext¹_(GL_n(L))(π_alg, π_alg) = n + d_L; for ψ = ψ_1 + ψ_0 ∘ det with ψ_1 smooth, I(w(φ)ηz^λ(1 + ψε)) ≅ (Ind_B⁻ w(φ)η(1 + ψ_1ε))^∞ ⊗ L(λ) ⊗_(E[ε]) (1 + εψ_0 ∘ det); (2) for w_1, w_2 ∈ S_n, ζ_(w_2) ∘ (w_2w_1⁻¹) = ζ_(w_1) on Hom_(g′)(T(L), E), with the action of Convention 6; ζ_w does not depend on the isomorphisms (3.2) (Ding, Proposition 3.3, (3.4)–(3.6), its proof and Remark 3.4, arXiv v2 pp. 38–40).
 
-The proof route: the canonical embedding of w(φ)ηz^λ(1 + ψε)δ_B into J_B of the deformed induction factors through the displayed E[ε]-module, which by 7.2 (iv) is the closed induction, a self-extension of π_alg. With central character fixed, Ext¹_(lalg,Z) ≅ Ext¹_(G,Z) (1.10 (2)), and smooth theory gives Hom_sm(T/Z, E) ≅ Ext¹_(lalg,Z) of dimension n − 1; comparing 0 → Hom_sm(T(L)/Z, E) → Hom_(g′)(T(L), E) → Hom(Z(L), E) → 0 with 0 → Ext¹_Z → Ext¹ → Hom(Z(L), E) → 0 shows ζ_w bijective. For (2), determinant twists ψ_0 ∘ det are permutation-invariant, so it suffices to treat ψ ∈ Hom_sm(T(L), E), where ζ_w(ψ) = κ_w(ψ) ⊗ L(λ) with κ_w(ψ) ∈ Ext¹_sm(π_sm(φ), π_sm(φ)) the class of (Ind_B⁻ w(φ)η(1 + ψε))^∞. Put u = w_2w_1⁻¹ and take the morphisms 𝒥_w : X_w → Spec 𝒵, p_u : X_(w_1) → X_(w_2) and the injective map θ of gap:ordered-character-map (Caraiani–Emerton–Gee–Geraghty–Paškūnas–Shin, Lemma 3.22). Since 𝒥_(w_2) ∘ p_u = 𝒥_(w_1), p_u(w_1(φ)) = w_2(φ) and the tangent map of p_u at w_1(φ) is ψ ↦ u·ψ (Convention 6), d𝒥_(w_2)(u·ψ) = d𝒥_(w_1)(ψ); as θ ∘ κ_w = d𝒥_w and θ is injective, κ_(w_2)(u·ψ) = κ_(w_1)(ψ), hence ζ_(w_2)(u·ψ) = ζ_(w_1)(ψ).
+The proof route: the canonical embedding of w(φ)ηz^λ(1 + ψε)δ_B into J_B of the deformed induction factors through the displayed E[ε]-module, which by 7.2 (iv) is the closed induction, a self-extension of π_alg. With central character fixed, Ext¹_(lalg,Z) ≅ Ext¹_(G,Z) (1.10 (2)), and smooth theory gives Hom_sm(T/Z, E) ≅ Ext¹_(lalg,Z) of dimension n − 1; comparing 0 → Hom_sm(T(L)/Z, E) → Hom_(g′)(T(L), E) → Hom(Z(L), E) → 0 with 0 → Ext¹_Z → Ext¹ → Hom(Z(L), E) → 0 shows ζ_w bijective. For (2), determinant twists ψ_0 ∘ det are permutation-invariant, so it suffices to treat ψ ∈ Hom_sm(T(L), E), where ζ_w(ψ) = κ_w(ψ) ⊗ L(λ) with κ_w(ψ) ∈ Ext¹_sm(π_sm(φ), π_sm(φ)) the class of (Ind_B⁻ w(φ)η(1 + ψε))^∞. Put u = w_2w_1⁻¹ and take the morphisms 𝒥_w : X_w → Spec 𝒵, p_u : X_(w_1) → X_(w_2) and the injective map θ of 8.15. Since 𝒥_(w_2) ∘ p_u = 𝒥_(w_1), p_u(w_1(φ)) = w_2(φ) and the tangent map of p_u at w_1(φ) is ψ ↦ u·ψ (Convention 6), d𝒥_(w_2)(u·ψ) = d𝒥_(w_1)(ψ); as θ ∘ κ_w = d𝒥_w and θ is injective, κ_(w_2)(u·ψ) = κ_(w_1)(ψ), hence ζ_(w_2)(u·ψ) = ζ_(w_1)(ψ).
 
-*Needs:* 8.2, 7.2, 1.9, 1.10, 8.1; gap:ordered-character-map; SmoothRepresentationsOfLocalGroups SR.0d.2 (*central-ext-vanishing*), SR.3.2 (*bernstein-centre-blocks*).
+*Needs:* 8.2, 7.2, 1.9, 1.10, 8.1, 8.15; SmoothRepresentationsOfLocalGroups SR.0d.2 (*central-ext-vanishing*), SR.3.2 (*bernstein-centre-blocks*).
 
 **Checks.**
 
@@ -1278,9 +1278,9 @@ The proof route: the canonical embedding of w(φ)ηz^λ(1 + ψε)δ_B into J_B o
 
 **8.9 One-dimensional extension groups with a constituent.** For every C(I, s_(i,σ)) prove: (1) Ext¹(π_alg(φ, h), C(I, s_(i,σ))) ≅ Ext¹(π_alg, (Ind_B⁻ z^(s_(i,σ)·λ)w(φ)η)^an) ≅ Hom_(T(L))(H_1(N⁻(L), π_alg), z^(s_(i,σ)·λ)w(φ)η) ≅ E for w⁻¹({1, …, i}) = I; (2) for a nonsplit π̃_alg ∈ Ext¹(π_alg, π_alg), pull-back along π̃_alg ↠ π_alg is a bijection Ext¹(π_alg, C(I, s_(i,σ))) ≅ Ext¹(π̃_alg, C(I, s_(i,σ))) (Ding, Lemma 3.5 and its proof, (3.7)–(3.9), arXiv v2 pp. 40–41). The opposite group Ext¹(C(I, s_(i,σ)), π_alg), which Ding quotes from a locally L-analytic computation, is not used and not stated.
 
-The proof route: 5.5 for Σ = π_alg (locally algebraic) and ρ = z^(s·λ)w(φ)η gives E_2^(p,q) = Ext^p_T(H_q(N⁻, π_alg), ρ); H_q(N⁻, π_alg) = H_q(n⁻, L(λ)) ⊗ J_(N⁻)(I_sm(φ)) with J_(N⁻)(I_sm(φ)) ≅ ⊕_w′ w′(φ)η (gap:principal-series-jacquet-finite-coefficients) and Kostant (4.6); distinct torus characters have no Ext (5.3), so in total degree one only Hom_T(H_1(N⁻, π_alg), ρ) ≅ Hom_T(ρ, ρ) = E survives. Push-forward along C(I, s) ↪ (Ind ρ)^an is an isomorphism on Ext¹(π_alg, −) because the other constituents have lg ≥ 2 relative to λ (6.7). For (2), the same computation for π̃_alg, whose restriction to SL_n(L) is locally algebraic so that 5.5 applies, gives Ext¹(π̃_alg, C(I, s)) ≅ Hom_T(w(φ)ηz^(s·λ)(1 + ψε), w(φ)ηz^s·λ) with ψ = ζ_w⁻¹(π̃_alg) ≠ 0, one-dimensional; the pull-back is injective by dévissage.
+The proof route: 5.5 for Σ = π_alg (locally algebraic) and ρ = z^(s·λ)w(φ)η gives E_2^(p,q) = Ext^p_T(H_q(N⁻, π_alg), ρ); H_q(N⁻, π_alg) = H_q(n⁻, L(λ)) ⊗ J_(N⁻)(I_sm(φ)) with J_(N⁻)(I_sm(φ)) ≅ ⊕_w′ w′(φ)η (8.2) and Kostant (4.6); distinct torus characters have no Ext (5.3), so in total degree one only Hom_T(H_1(N⁻, π_alg), ρ) ≅ Hom_T(ρ, ρ) = E survives. Push-forward along C(I, s) ↪ (Ind ρ)^an is an isomorphism on Ext¹(π_alg, −) because the other constituents have lg ≥ 2 relative to λ (6.7). For (2), the same computation for π̃_alg, whose restriction to SL_n(L) is locally algebraic so that 5.5 applies, gives Ext¹(π̃_alg, C(I, s)) ≅ Hom_T(w(φ)ηz^(s·λ)(1 + ψε), w(φ)ηz^s·λ) with ψ = ζ_w⁻¹(π̃_alg) ≠ 0, one-dimensional; the pull-back is injective by dévissage.
 
-*Needs:* 8.8, 8.5, 5.5, 5.4, 5.3, 6.7; 4.6; gap:principal-series-jacquet-finite-coefficients.
+*Needs:* 8.8, 8.5, 8.2, 5.5, 5.4, 5.3, 6.7; 4.6.
 
 **Checks.**
 
@@ -1359,6 +1359,19 @@ API:
 - Degenerate case: for n = 1, Ext¹_g′ = Ext¹_w = Ext¹ = Hom(L^×, E) and Ext¹_g = Hom_sm(L^×, E).
 - Non-example: for n ≥ 2 a single Ext¹_w is proper, n(1 + d_L) < n + (2^n − 1)d_L.
 
+### 8.15 The ordered character maps of the Bernstein centre
+
+Over a finite extension E of ℚ_p and for generic φ, let π_sm = (Ind_B⁻ φη)^∞, let 𝒵 be the Bernstein centre over E of its block and x ∈ Spec 𝒵 its point, let 𝒵_j be the Bernstein centre over E of the block of φ_j as a character of L^× (so Spec 𝒵_j is the torus of unramified twists of φ_j), and for w ∈ S_n let X_w = ∏_(i=1)^n Spec 𝒵_(w⁻¹(i)), whose points are the ordered tuples (φ′_i) with φ′_i an unramified twist of φ_(w⁻¹(i)), among them w(φ). Let 𝒥_w : X_w → Spec 𝒵 send (φ′_i) to the point of (Ind_B⁻ (⊠_i φ′_i)η)^∞, so 𝒥_w(w(φ)) = x, and for u = w_2w_1⁻¹ let p_u : X_(w_1) → X_(w_2) be the isomorphism (φ′_i) ↦ (φ′_(u⁻¹(i))). Prove: (1) p_u(w_1(φ)) = w_2(φ) and 𝒥_(w_2) ∘ p_u = 𝒥_(w_1), equivalently 𝒥_(w_1)^* = p_u^* ∘ 𝒥_(w_2)^* : 𝒵 → O(X_(w_1)) on rings of functions; (2) the map θ from Ext¹_sm(π_sm, π_sm) to the tangent space of Spec 𝒵 at x, which sends a self-extension to the derivation at x by which 𝒵 acts on it, is injective and sends the class κ_w(ψ) of the first-order deformation (Ind_B⁻ w(φ)η(1 + ψε))^∞, a self-extension of π_sm through the intertwining isomorphism of 8.2, to d𝒥_w(ψ), where ψ ∈ Hom_sm(T(L), E) is read as the tangent vector of X_w at w(φ) given by the deformation (w(φ)_i(1 + ψ_iε))_i and d𝒥_w is the tangent map of 𝒥_w at w(φ) (Caraiani–Emerton–Gee–Geraghty–Paškūnas–Shin, Lemma 3.22 and Proposition 3.23, p. 47, for 𝒵 as the Weyl-invariant functions on the cuspidal component over E; Ding, proof of Proposition 3.3(2), arXiv v2 pp. 39–40).
+
+The proof route: over Ē, through a field isomorphism Ē ≅ ℂ, SR.3.2 describes 𝒵 ⊗_E Ē as the functions on the torus of unramified twists of the character φ|det|_L^((n−1)/2) of T(L) that are invariant under its Bernstein Weyl group, 𝒵 being those defined over E (Caraiani–Emerton–Gee–Geraghty–Paškūnas–Shin, loc. cit.), and 𝒵 acts on a normalised principal series through the point of its cuspidal support. As ηδ_(B⁻)^(−1/2) = |det|_L^((n−1)/2) is permutation-invariant (8.2), 𝒥_w(φ′) is the class of (⊠_i φ′_i)|det|_L^((n−1)/2), which depends only on the multiset of the φ′_i; this gives (1). On the universal unramified twist over O(X_w), an element z ∈ 𝒵 acts by the function 𝒥_w^*(z), so on its specialisation κ_w(ψ) at the E[ε]-point (w(φ)_i(1 + ψ_iε))_i it acts through the value there: θ ∘ κ_w = d𝒥_w. The φ_i are pairwise distinct (φ generic), so no nontrivial permutation fixes w(φ), the quotient map is étale there and d𝒥_w is an isomorphism; hence κ_w is injective. First adjointness for the exact functors J_(N⁻) and Ind_(B⁻) gives Ext¹_sm(π_sm, π_sm) ≅ Ext¹_sm(J_(N⁻)(π_sm), w(φ)η), the second over T(L), which by 8.2 and the vanishing of Ext between distinct characters is Ext¹_sm(w(φ)η, w(φ)η) = Hom_sm(T(L), E) (as in 1.9 (iii)), of dimension n. So κ_w is bijective and θ = d𝒥_w ∘ κ_w⁻¹ is injective.
+
+*Needs:* 8.2, 1.9; SmoothRepresentationsOfLocalGroups SR.0.4 (*coefficient-change*), SR.0d.2 (*central-ext-vanishing*), SR.2.1 (*induction-exactness*), SR.2.2 (*jacquet-lemma*, *first-adjointness*), SR.3.2 (*bernstein-components*, *bernstein-centre-blocks*, *universal-unramified-twist*).
+
+**Checks.**
+
+- Degenerate case: for n = 1, X_1 = Spec 𝒵, 𝒥_1 is the identity and θ identifies Ext¹_sm(φ_1, φ_1) = Hom_sm(L^×, E), of dimension 1, with the tangent line of the torus of unramified twists of φ_1.
+- Non-example: for n = 2 and φ_1 = φ_2, which is not generic, in coordinates x, y on the torus of twists the quotient by S_2 has the coordinates e_1 = x + y and e_2 = xy, whose differentials dx + dy and a(dx + dy) at a diagonal point (a, a) are proportional, so d𝒥_1 has rank 1 and is not injective; genericity is what makes 𝒥_w étale at w(φ).
+
 ### Examples
 
 - For n = 2 and L = ℚ_p: PS(φ, h) has constituents π_alg and C(1, s); π_1 = π(φ, h) has length 3; Ext¹(π_alg, π_1) has dimension 5 with the filtration 2 ⊆ 3 ⊆ 4.
@@ -1366,7 +1379,7 @@ API:
 
 ### Dependencies
 
-Layers 1, 2, 4–7; SmoothRepresentationsOfLocalGroups SR.0.4, SR.0d.2, SR.2.1, SR.2.2, SR.3.2 with gap:generic-principal-series-finite-coefficients, gap:principal-series-jacquet-finite-coefficients, gap:finite-length-finite-coefficients, gap:ordered-character-map; ReductiveGroups Layer 7.
+Layers 1, 2, 4–7; SmoothRepresentationsOfLocalGroups SR.0.4, SR.0d.2, SR.2.1, SR.2.2, SR.3.2 and SR.5.2; ReductiveGroups Layer 7.
 
 ## Layer 9: Parabolic induction and the amalgamation of π_1
 
@@ -1611,7 +1624,7 @@ The following corrections are made to the sources at the places cited; each is f
 - Ding, the case n_i = 1 before Lemma 3.10: the positional weight index is k = n_1 + ⋯ + n_(i−1) + 1, and the smooth factor is the character in gr^i F_P (9.1).
 - Ding, the construction between (3.25) and (3.26): the first graded piece of the tensor filtration is ⊕_i B_i ⊠ ⊗̂_(j≠i) A_j (9.5).
 - Ding, the two inductions in the last paragraph of §3.1.3: they are from P⁻_(n−1) (Levi GL_(n−1) × GL_1) and P⁻_1 (Levi GL_1 × GL_(n−1)) (9.7).
-- Ding, proof of Proposition 3.3(2), arXiv v2 pp. 39–40: the intertwining relation is 𝒥_(w_1) = 𝒥_(w_2) ∘ (w_2w_1⁻¹), with w_2w_1⁻¹ the permutation ∏_i Spec H_(w_1⁻¹(i)) → ∏_i Spec H_(w_2⁻¹(i)) defined there; the printed composite of that permutation after 𝒥_(w_1) is not defined, since 𝒥_(w_1) takes values in Spec H (8.8, gap:ordered-character-map).
+- Ding, proof of Proposition 3.3(2), arXiv v2 pp. 39–40: the intertwining relation is 𝒥_(w_1) = 𝒥_(w_2) ∘ (w_2w_1⁻¹), with w_2w_1⁻¹ the permutation ∏_i Spec H_(w_1⁻¹(i)) → ∏_i Spec H_(w_2⁻¹(i)) defined there; the printed composite of that permutation after 𝒥_(w_1) is not defined, since 𝒥_(w_1) takes values in Spec H (8.8, 8.15).
 - Ding, (3.32) and Remark 3.17: C(w, s_(i,σ)), with first argument the permutation; and the amalgam descriptions use π_alg(φ, h) and π_1(φ, h), indexed by h (8.7, 10.4, 10.6).
 - Ding, proof of Proposition 3.1(2)–(3): the cited full-faithfulness theorem of Orlik is locally L-analytic with trivial smooth argument; (3) is proved here from the radical layers of the Verma module, exactness and socles (8.4).
 - Schraen, Proposition 4.7(2): the spectral sequence of the proof gives Ext^n_(G,λ)(F_λ ⊗ W_1, F_λ ⊗ W_2) ≅ Ext^n_∞(W_1, W_2) for n ≤ 2; concentration in the least nonvanishing degree holds only when smooth Ext is concentrated in one degree (1.10).
@@ -1633,7 +1646,7 @@ This roadmap owns:
 - locally analytic parabolic induction and principal series, Ext between locally analytic characters of a split torus, homology of locally analytic representations under a unipotent radical, and Schraen's spectral sequence (Layer 5);
 - the Orlik–Strauch functors in their locally ℚ_p-analytic form with exactness, transitivity, irreducibility, Jordan–Hölder series and socles, their extension to products of groups over different fields, and the vanishing of Ext¹ into inductions from weights of length at least two (Layer 6);
 - the compact-support adjunction for Emerton's Jacquet module, the Jacquet modules of very strongly admissible representations, Emerton's closed induction, balanced maps and the adjunction theorems of Emerton and Breuil (Layer 7);
-- for GL_n(L) and a generic smooth character φ with a strictly dominant weight h: the extension groups of the locally algebraic representation π_alg(φ, h) by the locally analytic principal series, its constituents and the amalgam π_1(φ, h), the maps ζ_w : Hom(T(L), E) → Ext¹(π_alg, π_1) and the dimension n + (2^n − 1)[L:ℚ_p] (Layer 8); their compatibility with parabolic induction from Levi blocks and the amalgamation of the two endpoint parabolics (Layer 9); and their decomposition over the embeddings σ ∈ Σ_L by locally σ-analytic representations (Layer 10).
+- for GL_n(L) and a generic smooth character φ with a strictly dominant weight h: the extension groups of the locally algebraic representation π_alg(φ, h) by the locally analytic principal series, its constituents and the amalgam π_1(φ, h), the maps ζ_w : Hom(T(L), E) → Ext¹(π_alg, π_1), the ordered character maps of the Bernstein centre that compare them (8.15), and the dimension n + (2^n − 1)[L:ℚ_p] (Layer 8); their compatibility with parabolic induction from Levi blocks and the amalgamation of the two endpoint parabolics (Layer 9); and their decomposition over the embeddings σ ∈ Σ_L by locally σ-analytic representations (Layer 10).
 
 It leaves the following to the roadmaps named, and does not restate them.
 
@@ -1644,8 +1657,8 @@ It leaves the following to the roadmaps named, and does not restate them.
 - **Locally analytic vectors.** The locally ℚ_p-analytic vectors V^la of a continuous representation, with their topology from the fixed-radius analytic stages, compact-open restriction, the differentiated Lie algebra action, the locally F_v-analytic variant, and the derived functor RLA(V) = RΓ_cts(H, C^la(H, V)) on general continuous representations (CompletedCohomologyPartII F.4); the admissible unitary Banach category with its compact-open test (CompletedCohomologyPartII F.1).
 - **Character spaces and Emerton's Jacquet module.** The rigid character space Ẑ of a topologically finitely generated abelian locally analytic group with its product decomposition and Mellin map, essentially admissible representations, the finite-slope part, the averaged Hecke operators and the locally analytic Jacquet module J_P with its M-action, independence of N_0, left exactness, preservation of essential admissibility, the smooth comparison J_P(V) = V_N, the locally algebraic comparison J_P(X ⊗_B W) ≅ X_N ⊗_B W^N and the coherent sheaf on T̂ attached to J_B of an admissible representation (OverconvergentAutomorphicForms §0.6, after Emerton's Jacquet I, §§3–4, and Emerton's memoir, §6.4).
 - **Analytic charts on rational points.** The analytic manifold structure of 𝐆(L) for a smooth affine group 𝐆 over L, with analytic group law and tangent space identified with the dual of the cotangent space (ReductiveGroupsPartII RG2.0.2, target *smooth-group-analytic-charts*); the Iwasawa decomposition and the Iwahori factorisation (RG2.4.4, RG2.4.2).
-- **Smooth representations.** Smooth and admissible representations over any coefficient ring, smooth induction, Jacquet modules and Jacquet's lemma, modulus characters and the Bernstein centre (SmoothRepresentationsOfLocalGroups SR.0–SR.3).
-- **Lie theory.** Verma modules and their simple quotients for a Lie algebra with nondegenerate Killing form and a split Cartan subalgebra over a field of characteristic zero, Weyl's complete reducibility and complete reducibility for reductive Lie algebras with semisimple central action (Tau Ceti, listed in the supplier contracts); the classification of finite-dimensional irreducibles by dominant integral highest weight and the Harish-Chandra isomorphism over an algebraically closed field of characteristic zero (Tau Ceti); PBW, the centre of U(g) and reductive Lie algebras and gl_n (LieHighestWeight Layers 3, 7 and 9); the finite-dimensional simple modules of dominant integral highest weight of a split reductive Lie algebra over any field of characteristic zero, with their base change to an algebraic closure (ReductiveGroups §9A, item 5, *The split-field producer used here*); Kostant's theorem on the cohomology of a nilradical over a splitting field (ArithmeticLocallySymmetricSpaces ALS.4.5).
+- **Smooth representations.** Smooth and admissible representations over any coefficient ring, smooth induction, Jacquet modules and Jacquet's lemma, modulus characters and the Bernstein centre (SmoothRepresentationsOfLocalGroups SR.0–SR.3); the irreducibility of products of pairwise unlinked segments of GL_n over an algebraically closed field (SR.5.2 *modular-generic-segments*).
+- **Lie theory.** Verma modules and their simple quotients for a Lie algebra with nondegenerate Killing form and a split Cartan subalgebra over a field of characteristic zero, Weyl's complete reducibility and complete reducibility for reductive Lie algebras with semisimple central action (Tau Ceti, listed in the supplier contracts); the classification of finite-dimensional irreducibles by dominant integral highest weight and the Harish-Chandra isomorphism over an algebraically closed field of characteristic zero (Tau Ceti); PBW, the centre of U(g) and reductive Lie algebras and gl_n (LieHighestWeight Layers 3, 7 and 9); the finite-dimensional simple modules of dominant integral highest weight of a split reductive Lie algebra over any field of characteristic zero, with their base change to an algebraic closure (ReductiveGroups §9A, item 5, *The split-field producer used here*); Kostant's theorem on the cohomology of a nilradical over a splitting field and for an arbitrary split connected reductive group over a field of characteristic zero (ArithmeticLocallySymmetricSpaces ALS.4.5 and ALS.4.14).
 - **p-adic Banach spaces.** The model spaces c_0(I, −), Serre's theorem that every Banach space over a discretely valued field is one of them, Mahler's theorem and Amice's basis of the analytic stages on ℤ_p (PadicFunctionalAnalysis §§2.1, 2.3, 3.2, 4.4).
 - **Locally convex foundations.** Nonarchimedean locally convex spaces, limits, strict morphisms, completed tensor products, the Hahn–Banach theorem over a spherically complete field and the Fréchet open mapping theorem (LocallyAnalyticDistributions §§0.0, 0.2); quasi-Stein spaces with Theorems A and B (AdicSpacesPartIII §R3.4); solid E-vector spaces over the analytic ring E_■ (VStackSheavesAndLisseCategories §VS2.2).
 - **GL_2(ℚ_p) special cases.** The locally algebraic vectors of an admissible unitary Banach representation of GL_2(ℚ_p) with their decomposition by algebraic type, and the locally analytic principal series of GL_2(ℚ_p) with its central character, its special subrepresentation and St^an (PadicLocalLanglandsForGL2Qp §§2.4 and 4.8); 1.6 and 5.2 state the constructions for a split reductive 𝐆 over L and specialise to them.
@@ -1657,7 +1670,7 @@ Not in this roadmap: the trianguline variety and its local model (TriangulineVar
 ### From Mathlib
 
 - `Ext` (`Mathlib/CategoryTheory/Abelian/Ext.lean`, in the root namespace): the Ext functors of an R-linear abelian category with enough projectives, as left derived functors of Hom through projective resolutions, here on `ModuleCat` over D(G, E); and `CategoryTheory.Abelian.Ext` (`Mathlib/Algebra/Homology/DerivedCategory/Ext/Basic.lean`): the Ext groups of an abelian category with `HasExt`, as shifted morphisms in the derived category, with their long exact sequences. Either computes the Ext groups of 1.7.
-- `BarrelledSpace`, `BaireSpace.instBarrelledSpace`, `WithSeminorms.banach_steinhaus` and `PolynormableSpace.banach_steinhaus` (`Mathlib/Analysis/LocallyConvex/Barrelled.lean`): barrelled spaces over a nontrivially normed field, defined by continuity of every lower semicontinuous seminorm, the barrelledness of every topological vector space that is a Baire space (in particular Banach and Fréchet spaces over E), and the Banach–Steinhaus theorem that a pointwise bounded family of continuous linear maps from a barrelled space to a space with a generating family of seminorms is equicontinuous. These hold over the nonarchimedean field E; what remains to be supplied is gap:barrelled-banach-steinhaus below.
+- `BarrelledSpace`, `BaireSpace.instBarrelledSpace`, `WithSeminorms.banach_steinhaus` and `PolynormableSpace.banach_steinhaus` (`Mathlib/Analysis/LocallyConvex/Barrelled.lean`): barrelled spaces over a nontrivially normed field, defined by continuity of every lower semicontinuous seminorm, the barrelledness of every topological vector space that is a Baire space (in particular Banach and Fréchet spaces over E), and the Banach–Steinhaus theorem that a pointwise bounded family of continuous linear maps from a barrelled space to a space with a generating family of seminorms is equicontinuous. These hold over the nonarchimedean field E; LocallyAnalyticDistributions §0.0 (*Barrelled spaces*, *Banach–Steinhaus for barrelled spaces*), below, compares them with barrelledness and equicontinuity in the lattice sense.
 - `DualNumber` and `DualNumber.eps` (`Mathlib/Algebra/DualNumber.lean`): the coefficient ring E[ε]/(ε²) of self-extensions.
 - `UniversalEnvelopingAlgebra` and `UniversalEnvelopingAlgebra.lift` (`Mathlib/Algebra/Lie/UniversalEnveloping.lean`): U(g) and its universal property.
 - `continuousCohomology` (`Mathlib/RepresentationTheory/Homological/ContCohomology/Basic.lean`): continuous group cohomology with coefficients in a `TopRep`; used for compact groups with Banach coefficients.
@@ -1676,9 +1689,9 @@ Not in this roadmap: the trianguline variety and its local model (TriangulineVar
 
 §0.0 (*Locally convex spaces and separation*, *Locally convex limits*, *Strict maps and the quasi-abelian categories*, *Projective tensor and separated completion*, *Inductive tensor and Fréchet comparison*, *Compact-type tensor comparison*): nonarchimedean locally convex spaces as spaces with a basis of open O_E-lattices, their limits, strict morphisms and completed tensor products; for spaces V_1, V_2 of compact type over a spherically complete field, the agreement of the completed inductive and projective tensor products, the compact-type limit V_1 ⊗̂ V_2 = lim_n V_(1,n) ⊗̂ V_(2,n), and its strong dual V_1′_b ⊗̂ V_2′_b, a nuclear Fréchet space (Emerton's memoir, Propositions 1.1.31–1.1.32, pp. 18–19). §0.2 (*The nonarchimedean Hahn–Banach theorem*, *Fréchet open mapping*, *Extensions of spaces of compact type*): norm-preserving extension of functionals over a spherically complete field, openness of surjections between Fréchet spaces, and the three-space property for compact type.
 
-What LocallyAnalyticDistributions must provide (gap:barrelled-banach-steinhaus): for nonarchimedean locally convex E-spaces in the sense of §0.0, the comparison of barrelledness in the lattice sense (every closed O_E-lattice is open) with Mathlib's `BarrelledSpace` over E, and of pointwise boundedness and equicontinuity of families of continuous linear maps in the lattice sense with the hypothesis and the conclusion of `PolynormableSpace.banach_steinhaus`; and the barrelledness of spaces of compact type and of locally convex inductive limits of barrelled spaces (Schneider, Nonarchimedean functional analysis, §6). Barrelledness of Banach and Fréchet spaces and the Banach–Steinhaus theorem itself are Mathlib's, listed above.
+§0.0 (*Barrelled spaces*, *Banach–Steinhaus for barrelled spaces*): for nonarchimedean locally convex E-spaces in the sense of §0.0, barrelledness in the lattice sense (every closed O_E-lattice is open), which Mathlib's `BarrelledSpace` over E implies, which Banach, Fréchet and compact-type spaces have and which passes to locally convex inductive limits; and, for a barrelled source, the equicontinuity of every pointwise bounded family of continuous linear maps, in the lattice sense and as the conclusion of `PolynormableSpace.banach_steinhaus` under its hypothesis (Schneider, Nonarchimedean functional analysis, §6). Barrelledness of Banach and Fréchet spaces and the Banach–Steinhaus theorem itself are Mathlib's, listed above.
 
-What LocallyAnalyticDistributions must provide (gap:compact-type-tensor): for spaces of compact type over a finite extension of ℚ_p, the completed tensor product of §0.0 (*Compact-type tensor comparison*) is functorial in each variable and exact in each variable on strict short exact sequences of spaces of compact type, equivalently the completed projective tensor product with a nuclear Fréchet space is exact on strict short exact sequences of nuclear Fréchet spaces.
+§0.0 (*Exactness of the compact-type completed tensor*): over a finite extension of ℚ_p, the completed tensor product of *Compact-type tensor comparison* is functorial in each variable, and tensoring a strictly exact sequence of spaces of compact type with a space of compact type gives an exact sequence of spaces of compact type whose right map is a strict surjection and whose left map is a continuous injection onto the closed kernel.
 
 ### From TauCetiRoadmap.LocallyAnalyticDistributionsPartII
 
@@ -1710,15 +1723,7 @@ RG2.0.2 (*points-topological-group*, *smooth-group-analytic-charts*): the topolo
 
 ### From TauCetiRoadmap.SmoothRepresentationsOfLocalGroups
 
-SR.0.1 (*is-smooth*, *smooth-vectors*), SR.0.2 (*smooth-rep-abelian*), SR.0.4 (*admissible*, *smooth-character*), SR.0d.1 (*grothendieck-abelian*), SR.0d.2 (*central-ext-vanishing*), SR.2.1 (*smooth-induction*, *compact-induction*, *induction-exactness*, *induction-in-stages*), SR.2.2 (*modulus-character*, *jacquet-module*, *jacquet-lemma*, *principal-series-jacquet*), SR.2.3 (*jacquet-invariants*), SR.3.1 (*finite-length*, *generic-irreducibility*), SR.3.2 (*bernstein-centre-blocks*), SR.3.4 (*steinberg*). Coefficients are an arbitrary commutative ring in SR.0–SR.2 and ℂ in SR.3.
-
-What SmoothRepresentationsOfLocalGroups must provide (gap:generic-principal-series-finite-coefficients): for GL_n(L), a field E of characteristic zero and a smooth character φ : T(L) → E^× with φ_iφ_j⁻¹ ∉ {1, |·|_L} for i ≠ j, the unnormalised induction (Ind_B⁻^(GL_n(L)) φη)^∞ is absolutely irreducible with End = E and is isomorphic to the induction of w(φ)η for every w ∈ S_n by E-rational intertwining isomorphisms (Bernstein–Zelevinsky), the explicit criterion that the Zariski-open statement of SR.3.1 *generic-irreducibility* does not supply.
-
-What SmoothRepresentationsOfLocalGroups must provide (gap:principal-series-jacquet-finite-coefficients): over a field E of characteristic zero and for φ as in the previous gap, the unnormalised Jacquet module for N⁻ of (Ind_B⁻^(GL_n(L)) φη)^∞ is the direct sum ⊕_(w∈S_n) w(φ)η of pairwise distinct characters, and the Jacquet module for the upper N is ⊕_w w(φ)ηδ_B, the E-valued unnormalised form of SR.2.2 *principal-series-jacquet*.
-
-What SmoothRepresentationsOfLocalGroups must provide (gap:finite-length-finite-coefficients): over a finite extension E of ℚ_p, smooth parabolic induction of an admissible finite-length representation of a Levi has finite length, with compatibility with extension of scalars to ℂ along an embedding E ↪ ℂ, the E-valued form of SR.3.1 *finite-length* (1).
-
-What SmoothRepresentationsOfLocalGroups must provide (gap:ordered-character-map): over a finite extension E of ℚ_p and for generic φ, let π_sm = (Ind_B⁻ φη)^∞, let 𝒵 be the Bernstein centre over E of its block and x ∈ Spec 𝒵 its point, let 𝒵_j be the Bernstein centre over E of the block of φ_j as a character of L^× (so Spec 𝒵_j is the torus of unramified twists of φ_j), and for w ∈ S_n let X_w = ∏_(i=1)^n Spec 𝒵_(w⁻¹(i)), whose points are the ordered tuples (φ′_i) with φ′_i an unramified twist of φ_(w⁻¹(i)), among them w(φ). The morphism 𝒥_w : X_w → Spec 𝒵 sends (φ′_i) to the point of (Ind_B⁻ (⊠_i φ′_i)η)^∞, so 𝒥_w(w(φ)) = x; for u = w_2w_1⁻¹ the isomorphism p_u : X_(w_1) → X_(w_2), (φ′_i) ↦ (φ′_(u⁻¹(i))), satisfies p_u(w_1(φ)) = w_2(φ) and 𝒥_(w_2) ∘ p_u = 𝒥_(w_1), equivalently 𝒥_(w_1)^* = p_u^* ∘ 𝒥_(w_2)^* : 𝒵 → O(X_(w_1)) on rings of functions; and the map θ from Ext¹_sm(π_sm, π_sm) to the tangent space of Spec 𝒵 at x, which sends a self-extension to the derivation at x by which 𝒵 acts on it, is injective and sends the class of the first-order deformation (Ind_B⁻ w(φ)η(1 + ψε))^∞, a self-extension of π_sm through the intertwining isomorphism of gap:generic-principal-series-finite-coefficients, to d𝒥_w(ψ), where ψ ∈ Hom_sm(T(L), E) is read as the tangent vector of X_w at w(φ) given by the deformation (w(φ)_i(1 + ψ_iε))_i and d𝒥_w is the tangent map of 𝒥_w at w(φ) (Caraiani–Emerton–Gee–Geraghty–Paškūnas–Shin, Lemma 3.22, p. 47, for 𝒵 as the Weyl-invariant functions on the cuspidal component over E).
+SR.0.1 (*is-smooth*, *smooth-vectors*), SR.0.2 (*smooth-rep-abelian*), SR.0.4 (*admissible*, *smooth-character*, *coefficient-change*), SR.0d.1 (*grothendieck-abelian*), SR.0d.2 (*central-ext-vanishing*), SR.2.1 (*smooth-induction*, *compact-induction*, *induction-exactness*, *induction-in-stages*), SR.2.2 (*modulus-character*, *jacquet-module*, *jacquet-lemma*, *parabolic-induction*, *first-adjointness*, *principal-series-jacquet*), SR.2.3 (*jacquet-invariants*), SR.3.1 (*finite-length*, *generic-irreducibility*), SR.3.2 (*bernstein-components*, *bernstein-centre-blocks*, *universal-unramified-twist*), SR.3.4 (*steinberg*), SR.5.2 (*modular-generic-segments*). Coefficients are ℂ in *principal-series-jacquet* and in SR.3, an algebraically closed field of characteristic different from p in *modular-generic-segments*, and an arbitrary commutative ring elsewhere in SR.0–SR.2. 6.3, 8.2 and 8.15 obtain the E-valued forms they use (finite length of smooth parabolic induction, the Jacquet modules and the absolute irreducibility of generic principal series of GL_n(L), their intertwining isomorphisms, and the Bernstein centre of their block) by extension of scalars along an embedding E ↪ ℂ or to an algebraic closure of E.
 
 ### From TauCetiRoadmap.ReductiveGroups and TauCetiRoadmap.RepresentationTheory.LieHighestWeight
 
@@ -1728,7 +1733,7 @@ ReductiveGroups Layer 1 (finite-dimensional algebraic representations as comodul
 
 ALS.4.5 (*Kostant's theorem over a splitting field*): H^q(n_P, V_λ) ≅ ⊕_(w∈W^P, ℓ(w)=q) V^M_w·λ as algebraic M-representations, over a characteristic-zero field splitting 𝐆 = Res_(F/ℚ)G.
 
-What ArithmeticLocallySymmetricSpaces must provide (gap:kostant-split-reductive): the statement of ALS.4.5 for an arbitrary split connected reductive group over a field of characteristic zero with a parabolic P = MN containing a Borel, not only for base changes of Weil restrictions of groups over number fields; ALS.4.5's descent proof uses only the split group.
+ALS.4.14 (*Kostant's theorem for split reductive groups*): the statement of ALS.4.5 for an arbitrary split connected reductive group over a field of characteristic zero with a parabolic P = MN containing a Borel, not only for base changes of Weil restrictions of groups over number fields; its proof is ALS.4.5's descent, which uses only the split group.
 
 ### From TauCetiRoadmap.VStackSheavesAndLisseCategories
 
