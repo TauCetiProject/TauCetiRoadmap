@@ -1,0 +1,14 @@
+# Progress log: MatroidIntersectionCohomology
+
+An append-only record of what landed on the MatroidIntersectionCohomology roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"318de7109123a79052926d6700504af9830083a0","prs":["forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#19202"],"roadmap":"MatroidIntersectionCohomology","to_sha":"5bfb6b7ff5fb7804c4e02463a0f4598899a7fdb2"}-->
+## MatroidIntersectionCohomology: 2026-12-22 to 2026-12-23 (`318de71` to `5bfb6b7`)
+
+The roadmap's first construction has landed: the [augmented Chow ring](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/ChowRing/Augmented.html#Matroid.AugmentedChowRing) of a matroid, with coefficients in any commutative ring. It is built as the actual quotient of the polynomial ring in variables `x_F` (proper flats) and `y_e` (ground elements) by the [defining relations](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/ChowRing/Augmented.html#Matroid.augmentedChowRelations) of §1.1, carries the [grading](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/ChowRing/Augmented.html#Matroid.augmentedChowGrading) inherited from total degree, and comes with its [universal property](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/ChowRing/Augmented.html#Matroid.AugmentedChowRing.lift) (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/19202).
+
+Most of the work is the monomial calculus the roadmap asks for. The classes `y_e` square to zero, a product of `y_e` over a dependent set vanishes, and independent sets with the same closure give the same product, so the flat monomial [y_F](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/ChowRing/Augmented.html#Matroid.AugmentedChowRing.yFlat) does not depend on the basis chosen and sits in degree rk F. The product rule of the graded Möbius algebra also holds inside the ring: [y_F y_G = y_(F∨G)](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/ChowRing/Augmented.html#Matroid.AugmentedChowRing.yFlat_mul_yFlat_eq_yFlat_sup_of_eRk_add_eq) when the ranks add, and the product is zero otherwise. Supporting lemmas about flat lattices back this up, including a [rank-additivity criterion](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/Flat/Lattice.html#Matroid.Flat.eRk_add_eRk_eq_eRk_sup_iff) in terms of bases, and there are a few general facts about pushing finite sums and products through homomorphisms.
+
+The rest of §1.1 is still open: the top-degree map and its normalisation, vanishing above rank d, the comparison C/(y) ≅ A(M), and the Möbius algebra H as a separate graded algebra with an injective map into C. The minor maps, Gysin maps, deletion decomposition and everything in Layers 2 and 3 have not begun.

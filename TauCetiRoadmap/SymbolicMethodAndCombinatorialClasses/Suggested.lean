@@ -3,6 +3,8 @@ import TauCeti.Algebra.LinearRecurrence.ClosedForm
 import TauCeti.Combinatorics.Enumerative.IncidenceAlgebra
 import TauCeti.Combinatorics.NoncrossingPartition.Narayana
 import TauCeti.Combinatorics.Young.HookLength.Formula
+import TauCeti.Combinatorics.Young.StandardTableau.Basic
+import TauCeti.FieldTheory.RatFunc.Mobius
 import TauCeti.RingTheory.LaurentSeries.RamificationIndex
 import TauCeti.RingTheory.PowerSeries.Expand
 import TauCeti.RingTheory.PowerSeries.Log.Basic
@@ -14,21 +16,34 @@ This file is not the roadmap: the roadmap is `README.md`, and this file is not a
 checklist. It states, against the pinned Mathlib and Tau Ceti and each with `sorry`, the headlines
 of the README that carry a Lean name, each with every conclusion the README attaches to it,
 together with the definitions their statements need. The headline theorems are:
+- Layer 0: `PowerSeries.summable_iff_tendsto_order`,
+  `PowerSeries.multipliable_one_add_iff_tendsto_order`;
 - Layer 1: `Finset.sum_subset_eq_iff`, `Finset.sum_superset_eq_iff`, `sum_choose_eq_iff`,
   `egf_mul_egf`, `IncidenceAlgebra.sum_Iic_eq_iff`, `TauCeti.RamificationIndex.mu_apply`;
-- Layer 2: `PowerSeries.exists_mul_mk_eq_iff`, `PowerSeries.exists_eq_eval_iff`,
-  `PowerSeries.eval_one_eq_factorial_mul_leadingCoeff`;
+- Layer 2: `PowerSeries.exists_mul_mk_eq_iff`, `PowerSeries.coeff_mul_mk_eq_zero_iff`,
+  `PowerSeries.exists_eq_eval_iff`, `PowerSeries.eval_one_eq_factorial_mul_leadingCoeff` (2.1, 2.3);
+  `negSeries_eval_mul_one_sub_X_pow`, `invVars_one_sub_monomial` (2.4);
+  `existsUnique_int_extension` (2.5); `exists_degree_lt_iff_eq_exceptionalCorrection`,
+  `aeval_shift_tail_eq_zero_iff` (2.6); `negSeries_mul_reflect`, `ratFunc_negSeries`,
+  `value_at_neg_sub_natDegree` (2.7); `mem_quasipolynomials_iff_leastQuasiperiod_dvd` (2.8);
+  `exists_quasipolynomial_iff`, `exists_quasipolynomial_of_mul_prod`,
+  `exists_quasipolynomial_eventually_of_mul_prod`, `exists_quasipolynomial_iff_dvd`,
+  `rootMultiplicity_inv_eq`, `leastQuasiperiod_dvd_iff`, `negSeries_quasipolynomial` (2.9);
+  `fwdDiff_iter_eq_zero_iff_newton`, `exists_quasipolynomial_iff_fwdDiff`,
+  `exists_polynomial_iff_fwdDiff_int` (2.10);
 - Layer 3: `CombinatorialClass.ogf_sum_and_ogf_prod`, `ogf_seq`, `hasProd_ogf_mset`, `ogf_mset`,
   `hasProd_ogf_pset`, `ogf_pset`, `two_mul_ogf_sym2`, `ogf_cyc`, and `card_cycle_length_mul`;
 - Layer 4: `LabelledClass.egf_sum_and_egf_prod`, `egf_seq`, `count_set`, `egf_set`, `egf_cyc`;
 - Layer 5: `ogf_rootedTrees`, `count_rootedTrees_add_count_edgeRootedTrees`,
   `two_mul_ogf_freeTrees`;
 - Layer 6: `card_triangulations`, `card_avoids_231`, `standardCount_rect_two`,
-  `card_dyckWord_numPeaks`, `narayana_genFun`.
+  `card_dyckWord_numPeaks`, `narayana_genFun`, `exists_equiv_twoRowSteps`,
+  `numPeaks_eq_card_top_to_bottom`.
 
-The one proved declaration is the helper `TauCeti.RamificationIndex.mem_divisors`. The README's
-other headlines are targets of the same standing, stated there in prose with their locators or
-proof routes:
+The proved declarations are the helpers `TauCeti.RamificationIndex.mem_divisors`,
+`injective_aeval_inv_X`, which the definition of `invVars` uses, and `fwdDiff_ringChoose`. The
+README's other headlines are targets of the same standing, stated there in prose with their locators
+or proof routes:
 - the exponential form `B(x) = eˣ A(x)` of binomial inversion (1.2), one instance of
   `egf_mul_egf` with `a = 1`;
 - the classification by fixed points `n! = ∑ C(n, k) D_k` (1.3), from the count of permutations
@@ -45,6 +60,13 @@ proof routes:
   (2.2), `exists_mul_mk_eq_iff` with Tau Ceti's closed form for linear recurrences;
 - the exact-degree criterion `deg f = d ↔ P(1) ≠ 0` (2.3), from
   `eval_one_eq_factorial_mul_leadingCoeff` and `P = (1 - x)^{d-e} P_e` when `deg f = e < d`;
+- the comparison of `invVars` in one variable with `invX`, and the additivity and
+  multiplicativity of the values `ratFunc` and `frac` (2.4);
+- the recurrence of the coefficients, the position of the last exceptional index and the
+  minimality criterion by degrees of the closed form (2.6); the first nonzero value at nonnegative
+  arguments, the symmetry criterion and the improper case (2.7);
+- the periodic-coefficient form, the degree and the closure properties of quasipolynomials (2.8),
+  and the closed form over the `N`-th roots of unity (2.9);
 - the length-restricted sequences SEQₖ(A) with generating function `A(x)^k` (3.2), the product
   rule iterated;
 - the restricted constructions SETₖ and CYCₖ (4.3, 4.4), from the `k`-block form of the
@@ -66,7 +88,9 @@ products of power series are taken in Mathlib's coefficientwise topology
 every statement about a count assumes the finiteness it needs. The exponential generating function
 `egf` and the block-product sum `blockProductSum` are verbatim copies of
 ExponentialFormulaAndLabelledStructures 1.1, and `LinearRecurrence.ofMonic` is a local copy of
-the definition stated in ClassicalArithmeticCompletion 2.27. The divisor poset of 1.5 is Tau Ceti's
+the definition stated in ClassicalArithmeticCompletion 2.27; `Sequences.IsRational` and
+`MvPowerSeries.IsRational` are copies of the definitions of ClassicalArithmeticCompletion 2.26 and
+HadamardProductsAndDFiniteSeries 2.3. The divisor poset of 1.5 is Tau Ceti's
 `TauCeti.RamificationIndex`. The definitions and instances carry no `sorry`.
 -/
 
@@ -98,7 +122,45 @@ def LinearRecurrence.ofMonic {R : Type*} [CommRing R] (p : Polynomial R) :
     _root_.LinearRecurrence R :=
   ⟨p.natDegree, fun i ↦ -p.coeff i⟩
 
+/-- Verbatim copy of `Sequences.IsRational` of ClassicalArithmeticCompletion 2.26. -/
+def Sequences.IsRational {K : Type*} [Field K] (f : PowerSeries K) : Prop :=
+  ∃ P Q : Polynomial K, Q.coeff 0 ≠ 0 ∧ f * (Q : PowerSeries K) = (P : PowerSeries K)
+
+/-- Verbatim copy of `MvPowerSeries.IsRational` of HadamardProductsAndDFiniteSeries 2.3. -/
+def MvPowerSeries.IsRational {σ K : Type*} [Field K] (F : _root_.MvPowerSeries σ K) : Prop :=
+  ∃ P Q : MvPolynomial σ K, Q ≠ 0 ∧ (Q : _root_.MvPowerSeries σ K) * F = P
+
 end Suppliers
+
+/-! ## Layer 0: convergence of formal power series -/
+
+section Convergence
+
+open Filter Topology
+
+/-- 0.1 Convergence of sums (Stanley EC1, Proposition 1.1.8): over a ring with the discrete
+topology, a sequence of power series is summable coefficientwise if and only if the orders tend
+to infinity. -/
+theorem PowerSeries.summable_iff_tendsto_order {R : Type*} [Ring R] [TopologicalSpace R]
+    [DiscreteTopology R] (F : ℕ → PowerSeries R) :
+    Summable F ↔ Tendsto (fun j => (F j).order) atTop (𝓝 ⊤) := by
+  sorry
+
+/-- 0.1 Convergence of products (Stanley EC1, Proposition 1.1.9): over a commutative ring with the
+discrete topology, `∏ (1 + G j)` with all constant coefficients of the `G j` zero converges
+coefficientwise if and only if the orders of the `G j` tend to infinity. -/
+theorem PowerSeries.multipliable_one_add_iff_tendsto_order {R : Type*} [CommRing R]
+    [TopologicalSpace R] [DiscreteTopology R] (G : ℕ → PowerSeries R)
+    (hG : ∀ j, PowerSeries.constantCoeff (G j) = 0) :
+    Multipliable (fun j => 1 + G j) ↔ Tendsto (fun j => (G j).order) atTop (𝓝 ⊤) := by
+  sorry
+
+#check @PowerSeries.WithPiTopology.summable_of_tendsto_order_atTop_nhds_top
+#check @PowerSeries.WithPiTopology.multipliable_one_add_of_tendsto_order_atTop_nhds_top
+#check @PowerSeries.WithPiTopology.tendsto_iff_coeff_tendsto
+#check @Summable.tendsto_atTop_zero
+
+end Convergence
 
 /-! ## Layer 1: inversion formulas -/
 
@@ -224,6 +286,15 @@ theorem PowerSeries.exists_mul_mk_eq_iff {R : Type*} [CommRing R] [Nontrivial R]
       (LinearRecurrence.ofMonic Q.reverse).IsSolution f := by
   sorry
 
+/-- 2.1 The general form (Stanley EC1, recurrence (4.2), is the case `Q₀ = 1` over `ℂ`): over every commutative ring and for
+every `Q`, the coefficients of `xᵐ`, `m ≥ deg Q`, of `Q · ∑ f(n) xⁿ` all vanish if and only if
+`Q₀ f(n + d) + Q₁ f(n + d − 1) + ⋯ + Q_d f(n) = 0` for all `n`, `d = natDegree Q`. -/
+theorem PowerSeries.coeff_mul_mk_eq_zero_iff {R : Type*} [CommRing R] (Q : R[X]) (f : ℕ → R) :
+    (∀ m, Q.natDegree ≤ m →
+        PowerSeries.coeff m ((Q : PowerSeries R) * PowerSeries.mk f) = 0) ↔
+      ∀ n, ∑ i ∈ Finset.range (Q.natDegree + 1), Q.coeff i * f (n + Q.natDegree - i) = 0 := by
+  sorry
+
 /-- 2.3 The polynomial case (Stanley EC1, Corollary 4.3.1, p. 472): over a field of characteristic
 `0`, `f` agrees with a polynomial of degree at most `d` if and only if
 `(1 - x)^{d+1} ∑ f(n) xⁿ` is a polynomial of degree at most `d`, if and only if the `(d+1)`-st
@@ -252,6 +323,435 @@ theorem PowerSeries.eval_one_eq_factorial_mul_leadingCoeff {K : Type*} [Field K]
 #check @Polynomial.fwdDiff_iter_degree_eq_factorial
 
 end Rational
+
+/-! ### 2.4 The involution `x ↦ 1/x` -/
+
+section Inversion
+
+open Polynomial
+open scoped _root_.PowerSeries
+
+section OneVariable
+
+variable {K : Type*} [Field K]
+
+/-- 2.4 The substitution `x ↦ 1/x` on `K(x)`: Tau Ceti's automorphism exchanging `0` and `∞`. -/
+def invX : RatFunc K ≃ₐ[K] RatFunc K :=
+  _root_.TauCeti.RatFunc.branchPointAut K (Equiv.swap 0 2)
+
+/-- 2.4 For `deg P ≤ d`, `P(1/x) = x^(-d) · reflect d P`. -/
+theorem invX_algebraMap_eq {P : K[X]} {d : ℕ} (hP : P.natDegree ≤ d) :
+    invX (algebraMap K[X] (RatFunc K) P) =
+      RatFunc.X ^ (-(d : ℤ)) * algebraMap K[X] (RatFunc K) (P.reflect d) := by
+  sorry
+
+/-- 2.4 The degree of `r(1/x)` is minus the order of `r` at `0` (not minus the degree of `r`). -/
+theorem intDegree_invX {P Q : K[X]} (hP : P.coeff 0 ≠ 0) (hQ : Q.coeff 0 ≠ 0) (k : ℤ) :
+    (invX (RatFunc.X ^ k * (algebraMap K[X] (RatFunc K) P / algebraMap K[X] (RatFunc K) Q))
+      ).intDegree = -k := by
+  sorry
+
+/-- 2.4 The value of a rational series as a rational function, read off from a chosen
+presentation `f · Q = P`; `ratFunc_eq` says that it does not depend on the choice. -/
+def Sequences.IsRational.ratFunc {f : K⟦X⟧} (hf : Sequences.IsRational f) : RatFunc K :=
+  algebraMap K[X] (RatFunc K) hf.choose / algebraMap K[X] (RatFunc K) hf.choose_spec.choose
+
+/-- 2.4 The value is the unique rational function with the same Laurent expansion at `0` as `f`. -/
+theorem Sequences.IsRational.coe_ratFunc {f : K⟦X⟧} (hf : Sequences.IsRational f) :
+    (hf.ratFunc : LaurentSeries K) = (f : LaurentSeries K) ∧
+      ∀ r : RatFunc K, (r : LaurentSeries K) = (f : LaurentSeries K) → r = hf.ratFunc := by
+  sorry
+
+/-- 2.4 Whenever `f · Q = P` with `Q ≠ 0`, the value of `f` is `P / Q`. -/
+theorem Sequences.IsRational.ratFunc_eq {f : K⟦X⟧} (hf : Sequences.IsRational f) {P Q : K[X]}
+    (hQ : Q ≠ 0) (h : f * (Q : K⟦X⟧) = (P : K⟦X⟧)) :
+    hf.ratFunc = algebraMap K[X] (RatFunc K) P / algebraMap K[X] (RatFunc K) Q := by
+  sorry
+
+/-- 2.4 Exact quotients of rational series are rational (Stanley EC1, 4.2, the remark before
+Proposition 4.2.5). -/
+theorem Sequences.IsRational.of_mul {f g h : K⟦X⟧} (hf : Sequences.IsRational f)
+    (hg : Sequences.IsRational g) (hg0 : g ≠ 0) (hfg : f = g * h) : Sequences.IsRational h := by
+  sorry
+
+end OneVariable
+
+/-- The series `F̄(x) = ∑_{n ≥ 1} f(-n) xⁿ` of the values of `f : ℤ → R` at negative integers. -/
+def negSeries {R : Type*} [Semiring R] (f : ℤ → R) : R⟦X⟧ :=
+  PowerSeries.mk fun n => if n = 0 then 0 else f (-(n : ℤ))
+
+/-- 2.4 (Stanley EC1, Lemma 3.15.11) polynomial reciprocity, denominators cleared, over every
+commutative ring. -/
+theorem negSeries_eval_mul_one_sub_X_pow {R : Type*} [CommRing R] {f : R[X]} {p : ℕ}
+    (hf : f.natDegree ≤ p) {P : R[X]}
+    (hP : PowerSeries.mk (fun m : ℕ => f.eval (m : R)) * (1 - PowerSeries.X) ^ (p + 1) =
+      (P : R⟦X⟧)) :
+    negSeries (fun m : ℤ => f.eval (m : R)) * (1 - PowerSeries.X) ^ (p + 1) =
+      (-1) ^ p * PowerSeries.X * ((P.reflect p : R[X]) : R⟦X⟧) := by
+  sorry
+
+section Multivariate
+
+variable {σ K : Type*} [Field K]
+
+/-- 2.4 substituting `x_i ↦ x_i⁻¹` in a polynomial is injective: for `n` dominating the
+exponents of `P`, `x^n · P(1/x)` is the image of a polynomial with the same coefficients. -/
+theorem injective_aeval_inv_X :
+    Function.Injective (MvPolynomial.aeval (R := K)
+      (fun i : σ => (algebraMap (MvPolynomial σ K) (FractionRing (MvPolynomial σ K))
+        (MvPolynomial.X i))⁻¹)) := by
+  classical
+  set ι := algebraMap (MvPolynomial σ K) (FractionRing (MvPolynomial σ K))
+  set g : σ → FractionRing (MvPolynomial σ K) := fun i => (ι (MvPolynomial.X i))⁻¹
+  have hι : Function.Injective ι := IsFractionRing.injective _ _
+  have hX : ∀ i, ι (MvPolynomial.X i) ≠ 0 := fun i h =>
+    MvPolynomial.X_ne_zero (R := K) i (hι (h.trans (map_zero ι).symm))
+  -- `x^d · x^(-d) = 1`
+  have hinv : ∀ d : σ →₀ ℕ,
+      ι (MvPolynomial.monomial d 1) * MvPolynomial.aeval g (MvPolynomial.monomial d (1 : K)) =
+        1 := by
+    intro d
+    rw [MvPolynomial.aeval_monomial, (algebraMap K _).map_one, one_mul,
+      MvPolynomial.monomial_eq, MvPolynomial.C_1, one_mul, map_finsuppProd, ← Finsupp.prod_mul]
+    refine Finset.prod_eq_one fun i _ => ?_
+    simp only [map_pow, g]
+    rw [← mul_pow, mul_inv_cancel₀ (hX i), one_pow]
+  -- `x^n · x^(-d) = x^(n - d)` for `d ≤ n`
+  have key : ∀ n d : σ →₀ ℕ, d ≤ n → ∀ c : K,
+      ι (MvPolynomial.monomial n 1) * MvPolynomial.aeval g (MvPolynomial.monomial d c) =
+        ι (MvPolynomial.monomial (n - d) c) := by
+    intro n d hd c
+    have h1 : (MvPolynomial.monomial n (1 : K)) =
+        MvPolynomial.monomial (n - d) 1 * MvPolynomial.monomial d 1 := by
+      rw [MvPolynomial.monomial_mul_monomial, tsub_add_cancel_of_le hd, mul_one]
+    have h2 : ∀ e : σ →₀ ℕ, (MvPolynomial.monomial e c : MvPolynomial σ K) =
+        MvPolynomial.C c * MvPolynomial.monomial e 1 := fun e => by
+      rw [MvPolynomial.C_mul_monomial, mul_one]
+    have hC : ι (MvPolynomial.C c) = algebraMap K _ c :=
+      (IsScalarTower.algebraMap_apply K (MvPolynomial σ K) _ c).symm
+    rw [h1, h2 d, h2 (n - d), map_mul, map_mul, map_mul, MvPolynomial.aeval_C, hC]
+    linear_combination (ι (MvPolynomial.monomial (n - d) 1) * algebraMap K _ c) * hinv d
+  rw [injective_iff_map_eq_zero]
+  intro P hP
+  set n := P.support.sup id
+  have hle : ∀ d ∈ P.support, d ≤ n := fun d hd => Finset.le_sup (f := id) hd
+  set Q : MvPolynomial σ K := ∑ d ∈ P.support, MvPolynomial.monomial (n - d) (P.coeff d)
+  have hQ : ι Q = 0 := by
+    have : ι (MvPolynomial.monomial n 1) * MvPolynomial.aeval g P = ι Q := by
+      conv_lhs => rw [P.as_sum]
+      rw [map_sum, Finset.mul_sum, map_sum]
+      exact Finset.sum_congr rfl fun d hd => key n d (hle d hd) _
+    rw [← this, hP, mul_zero]
+  have hQ0 : Q = 0 := hι (hQ.trans (map_zero ι).symm)
+  refine MvPolynomial.ext _ _ fun d => ?_
+  by_contra hd
+  have hd' : P.coeff d ≠ 0 := by simpa using hd
+  have hdmem : d ∈ P.support := MvPolynomial.mem_support_iff.2 hd'
+  have : Q.coeff (n - d) = P.coeff d := by
+    rw [MvPolynomial.coeff_sum, Finset.sum_eq_single d]
+    · simp [MvPolynomial.coeff_monomial]
+    · intro e he hed
+      have hne : n - e ≠ n - d := fun h =>
+        hed ((tsub_right_inj (hle e he) (hle d hdmem)).1 h)
+      simp [MvPolynomial.coeff_monomial, hne]
+    · intro h; exact absurd hdmem h
+  simp [hQ0] at this
+  exact hd' this.symm
+
+/-- 2.4 the inversion of the variables `x_i ↦ x_i⁻¹` on the field of rational functions in the
+variables `σ`. -/
+def invVars : FractionRing (MvPolynomial σ K) →ₐ[K] FractionRing (MvPolynomial σ K) :=
+  IsFractionRing.liftAlgHom (R := K) (A := MvPolynomial σ K)
+    (K := FractionRing (MvPolynomial σ K))
+    (g := MvPolynomial.aeval (R := K)
+      (fun i : σ => (algebraMap (MvPolynomial σ K) (FractionRing (MvPolynomial σ K))
+        (MvPolynomial.X i))⁻¹))
+    injective_aeval_inv_X
+
+/-- 2.4 `invVars` is an involution. -/
+theorem invVars_invVars (r : FractionRing (MvPolynomial σ K)) : invVars (invVars r) = r := by
+  sorry
+
+/-- 2.4 the Laurent monomial `x^γ` for `γ : σ →₀ ℤ`. -/
+def laurentMonomial (γ : σ →₀ ℤ) : FractionRing (MvPolynomial σ K) :=
+  γ.prod fun i k => algebraMap (MvPolynomial σ K) _ (MvPolynomial.X i) ^ k
+
+/-- 2.4 `invVars (1 − x^β) = −x^(−β) (1 − x^β)`. -/
+theorem invVars_one_sub_monomial (β : σ →₀ ℕ) :
+    invVars (1 - algebraMap (MvPolynomial σ K) (FractionRing (MvPolynomial σ K))
+        (MvPolynomial.monomial β 1)) =
+      -laurentMonomial (-(β.mapRange (Nat.cast : ℕ → ℤ) Nat.cast_zero)) *
+        (1 - algebraMap (MvPolynomial σ K) _ (MvPolynomial.monomial β 1)) := by
+  sorry
+
+/-- 2.4 the value `P / Q` of a rational series in several variables, read off from a chosen
+presentation `Q · F = P`; `frac_eq` says that it does not depend on the choice. -/
+def MvPowerSeries.IsRational.frac {F : _root_.MvPowerSeries σ K}
+    (hF : MvPowerSeries.IsRational F) : FractionRing (MvPolynomial σ K) :=
+  algebraMap (MvPolynomial σ K) _ hF.choose /
+    algebraMap (MvPolynomial σ K) _ hF.choose_spec.choose
+
+/-- 2.4 the value does not depend on the presentation. -/
+theorem MvPowerSeries.IsRational.frac_eq {F : _root_.MvPowerSeries σ K}
+    (hF : MvPowerSeries.IsRational F) {P Q : MvPolynomial σ K} (hQ : Q ≠ 0)
+    (h : (Q : _root_.MvPowerSeries σ K) * F = P) :
+    hF.frac = algebraMap _ _ P / algebraMap _ _ Q := by
+  sorry
+
+end Multivariate
+
+end Inversion
+
+/-! ### 2.5–2.7 Recurrences on `ℤ`, the exceptional set and reciprocity -/
+
+section Reciprocity
+
+open Polynomial
+open scoped _root_.PowerSeries
+
+section Shift
+
+variable {R : Type*} [CommRing R]
+
+/-- The shift `g ↦ (n ↦ g (n + 1))` of sequences indexed by `ℤ`. -/
+abbrev shiftInt (R : Type*) [CommRing R] : Module.End R (ℤ → R) :=
+  LinearMap.funLeft R R (· + 1)
+
+/-- 2.5 when `p(0)` is a unit, restriction to `ℕ` is a bijection from the sequences on `ℤ`
+annihilated by `p` at the shift onto those on `ℕ`. -/
+theorem existsUnique_int_extension {p : R[X]} (hp : IsUnit (p.coeff 0)) {f : ℕ → R}
+    (hf : Polynomial.aeval (LinearMap.funLeft R R Nat.succ) p f = 0) :
+    ∃! g : ℤ → R, Polynomial.aeval (shiftInt R) p g = 0 ∧ ∀ n : ℕ, g n = f n := by
+  sorry
+
+/-- 2.5 exponential polynomials on `ℤ` with unit bases are annihilated by `p` when each
+coefficient polynomial has degree below the multiplicity of its base. -/
+theorem aeval_shiftInt_sum_eval_mul_zpow {p : R[X]} {s : Finset Rˣ} {P : Rˣ → R[X]}
+    (hP : ∀ θ ∈ s, (P θ).degree < p.rootMultiplicity (θ : R)) :
+    Polynomial.aeval (shiftInt R) p
+      (fun n : ℤ => ∑ θ ∈ s, (P θ).eval (n : R) * ((θ ^ n : Rˣ) : R)) = 0 := by
+  sorry
+
+end Shift
+
+/-- 2.6 The exceptional correction of `P / Q`, as a finitely supported sequence recorded by its
+coefficients: minus the quotient of `P` by `Q` in the division algorithm. -/
+def exceptionalCorrection {K : Type*} [Field K] (P Q : K[X]) : K[X] :=
+  -(P / Q)
+
+/-- 2.6 The finite prefix (Stanley EC1, Proposition 4.2.2): `f + f₁` has a numerator of degree
+`< deg Q` exactly when `f₁` is the exceptional correction. -/
+theorem exists_degree_lt_iff_eq_exceptionalCorrection {K : Type*} [Field K] {P Q : K[X]}
+    (hQ : Q.coeff 0 ≠ 0) {f : ℕ → K} (hf : PowerSeries.mk f * (Q : K⟦X⟧) = (P : K⟦X⟧))
+    (f₁ : K[X]) :
+    (∃ R : K[X], R.degree < Q.degree ∧
+      PowerSeries.mk (fun n => f n + f₁.coeff n) * (Q : K⟦X⟧) = (R : K⟦X⟧)) ↔
+      f₁ = exceptionalCorrection P Q := by
+  sorry
+
+/-- 2.6 A rational series has exactly one presentation in lowest terms whose denominator
+is normalized at zero. -/
+theorem Sequences.IsRational.existsUnique_reduced {K : Type*} [Field K] {f : K⟦X⟧}
+    (hf : Sequences.IsRational f) :
+    ∃! p : K[X] × K[X], IsCoprime p.1 p.2 ∧ p.2.coeff 0 = 1 ∧
+      f * (p.2 : K⟦X⟧) = (p.1 : K⟦X⟧) := by
+  sorry
+
+/-- 2.6 Minimal eventual recurrences: for `∑ f(n) xⁿ = P / Q ≠ 0` in lowest terms with `Q(0) = 1`,
+the polynomials annihilating the tail of `f` from index `k` on are the multiples of
+`X^(e - k) · Q.reverse`, with `e = max (0, deg P - deg Q + 1)`. -/
+theorem aeval_shift_tail_eq_zero_iff {K : Type*} [Field K] {P Q : K[X]} (hPQ : IsCoprime P Q)
+    (hQ : Q.coeff 0 = 1) (hP : P ≠ 0) {f : ℕ → K}
+    (hf : PowerSeries.mk f * (Q : K⟦X⟧) = (P : K⟦X⟧)) (k : ℕ) (g : K[X]) :
+    Polynomial.aeval (LinearMap.funLeft K K Nat.succ) g (fun n => f (n + k)) = 0 ↔
+      X ^ (P.natDegree + 1 - Q.natDegree - k) * Q.reverse ∣ g := by
+  sorry
+
+/-- 2.7 Reciprocity with denominators cleared, over every commutative ring: if `f : ℤ → R`
+satisfies the recurrence read off from `Q` on all of `ℤ` and `F · Q = P`, then
+`F̄ · reflect d Q = -reflect d P` with `d = natDegree Q`. -/
+theorem negSeries_mul_reflect {R : Type*} [CommRing R] {Q P : R[X]} {f : ℤ → R}
+    (hf : Polynomial.aeval (shiftInt R) (Q.reflect Q.natDegree) f = 0)
+    (hFQ : PowerSeries.mk (fun n : ℕ => f n) * (Q : R⟦X⟧) = (P : R⟦X⟧)) :
+    negSeries f * ((Q.reflect Q.natDegree : R[X]) : R⟦X⟧) =
+      -((P.reflect Q.natDegree : R[X]) : R⟦X⟧) := by
+  sorry
+
+/-- 2.7 Popoviciu's reciprocity (Stanley EC1, Proposition 4.2.3; Beck–Sanyal, Theorem 4.1.6):
+both series are rational, and `F̄ = -F(1/x)` as rational functions. -/
+theorem ratFunc_negSeries {K : Type*} [Field K] {Q : K[X]} (hQ : Q.coeff 0 ≠ 0) {f : ℤ → K}
+    (hf : Polynomial.aeval (shiftInt K) (Q.reflect Q.natDegree) f = 0) :
+    ∃ (hF : Sequences.IsRational (PowerSeries.mk fun n : ℕ => f n))
+      (hF' : Sequences.IsRational (negSeries f)), hF'.ratFunc = -invX hF.ratFunc := by
+  sorry
+
+/-- 2.7 The first nonzero value at negative arguments (Stanley EC1, Corollary 4.2.4 (ii), where the
+printed coefficient `β_s` should be `β_(d-s)`): it stands at `-s`, `s = deg Q - deg P`, and is
+minus the quotient of the leading coefficients of `P` and `Q`. -/
+theorem value_at_neg_sub_natDegree {K : Type*} [Field K] {P Q : K[X]} (hQ : Q.coeff 0 = 1)
+    {f : ℤ → K} (hf : Polynomial.aeval (shiftInt K) (Q.reflect Q.natDegree) f = 0) (hf0 : f ≠ 0)
+    (hP : PowerSeries.mk (fun n : ℕ => f n) * (Q : K⟦X⟧) = (P : K⟦X⟧)) :
+    P.natDegree < Q.natDegree ∧
+      f (-((Q.natDegree - P.natDegree : ℕ) : ℤ)) = -(Q.leadingCoeff⁻¹ * P.leadingCoeff) ∧
+      ∀ n : ℕ, 1 ≤ n → n < Q.natDegree - P.natDegree → f (-(n : ℤ)) = 0 := by
+  sorry
+
+end Reciprocity
+
+/-! ### 2.8–2.9 Quasipolynomials and their generating functions -/
+
+section Quasipolynomials
+
+open Polynomial
+open scoped _root_.PowerSeries
+
+/-- 2.8 the quasipolynomials of quasiperiod `N` on `ℤ`: the functions `g` with
+`g n = (c n).eval n` for constituents `c : ZMod N → R[X]`. It is a subalgebra of `ℤ → R`. -/
+def quasipolynomials (R : Type*) [CommRing R] (N : ℕ) [NeZero N] : Subalgebra R (ℤ → R) where
+  carrier := {g | ∃ c : ZMod N → R[X], ∀ n : ℤ, g n = (c n).eval (n : R)}
+  mul_mem' := by
+    rintro f g ⟨c, hc⟩ ⟨d, hd⟩
+    exact ⟨c * d, fun n => by simp [hc n, hd n]⟩
+  add_mem' := by
+    rintro f g ⟨c, hc⟩ ⟨d, hd⟩
+    exact ⟨c + d, fun n => by simp [hc n, hd n]⟩
+  algebraMap_mem' r := ⟨fun _ => Polynomial.C r, fun n => by simp⟩
+
+/-- 2.8 a quasipolynomial is a function on `ℤ` with some positive quasiperiod. -/
+def IsQuasipolynomial {R : Type*} [CommRing R] (g : ℤ → R) : Prop :=
+  ∃ (N : ℕ) (_ : NeZero N), g ∈ quasipolynomials R N
+
+/-- 2.8 quasipolynomials of quasiperiods `N` and `M` are quasipolynomials of quasiperiod
+`lcm N M`; together with `quasipolynomials_mono` this makes all quasipolynomials a subalgebra. -/
+theorem quasipolynomials_mono {R : Type*} [CommRing R] {N M : ℕ} [NeZero N] [NeZero M]
+    (h : N ∣ M) : quasipolynomials R N ≤ quasipolynomials R M := by
+  sorry
+
+/-- 2.8 over a domain of characteristic zero the constituents are unique. -/
+theorem quasipolynomials.constituent_unique {R : Type*} [CommRing R] [IsDomain R] [CharZero R]
+    {N : ℕ} [NeZero N] {c d : ZMod N → R[X]}
+    (h : ∀ n : ℤ, (c n).eval (n : R) = (d n).eval (n : R)) : c = d := by
+  sorry
+
+/-- 2.8 The least quasiperiod of a quasipolynomial; it is `1` for the zero function, and `0` for a
+function that is not a quasipolynomial. -/
+def leastQuasiperiod {R : Type*} [CommRing R] (g : ℤ → R) : ℕ :=
+  sInf {N | ∃ _ : NeZero N, g ∈ quasipolynomials R N}
+
+/-- 2.8 Over a domain of characteristic zero the quasiperiods are the multiples of the least. -/
+theorem mem_quasipolynomials_iff_leastQuasiperiod_dvd {R : Type*} [CommRing R] [IsDomain R]
+    [CharZero R] {g : ℤ → R} (hg : IsQuasipolynomial g) (N : ℕ) [NeZero N] :
+    g ∈ quasipolynomials R N ↔ leastQuasiperiod g ∣ N := by
+  sorry
+
+/-- 2.9 The denominator `(1 - x^N)^(d+1)` (Beck–Sanyal, Proposition 4.5.1): `f` agrees at every
+`n ≥ 0` with a quasipolynomial of quasiperiod `N` and degree `≤ d` if and only if
+`(1 - x^N)^(d+1) ∑ f(n) xⁿ` is a polynomial of degree `< N (d + 1)`. -/
+theorem exists_quasipolynomial_iff {K : Type*} [Field K] [CharZero K] {N : ℕ} [NeZero N]
+    (d : ℕ) (f : ℕ → K) :
+    (∃ c : ZMod N → K[X], (∀ a, (c a).natDegree ≤ d) ∧ ∀ n : ℕ, f n = (c n).eval (n : K)) ↔
+      ∃ P : K[X], P.natDegree < N * (d + 1) ∧
+        PowerSeries.mk f * (1 - PowerSeries.X ^ N) ^ (d + 1) = (P : K⟦X⟧) := by
+  sorry
+
+/-- 2.9 Products of denominators, exact form: a proper fraction over `∏ (1 - x^(N j))` gives a
+quasipolynomial of quasiperiod `lcm N j` and degree `≤ #J - 1` that agrees with `f` at every
+`n ≥ 0`, `n = 0` included. -/
+theorem exists_quasipolynomial_of_mul_prod {K ι : Type*} [Field K] [CharZero K] {J : Finset ι}
+    (hJ : J.Nonempty) {N : ι → ℕ} (hN : ∀ j ∈ J, 1 ≤ N j) [NeZero (J.lcm N)] {f : ℕ → K} {P : K[X]}
+    (hP : P.natDegree < ∑ j ∈ J, N j)
+    (hf : PowerSeries.mk f * ∏ j ∈ J, (1 - PowerSeries.X ^ N j) = (P : K⟦X⟧)) :
+    ∃ c : ZMod (J.lcm N) → K[X], (∀ a, (c a).natDegree ≤ J.card - 1) ∧
+      ∀ n : ℕ, f n = (c n).eval (n : K) := by
+  sorry
+
+/-- 2.9 Products of denominators, eventual form: without a bound on `deg P` the agreement holds
+for `n + ∑ N j > deg P`, and when `∑ N j ≤ deg P` it fails at `n = deg P - ∑ N j`. -/
+theorem exists_quasipolynomial_eventually_of_mul_prod {K ι : Type*} [Field K] [CharZero K]
+    {J : Finset ι} (hJ : J.Nonempty) {N : ι → ℕ} (hN : ∀ j ∈ J, 1 ≤ N j) [NeZero (J.lcm N)]
+    {f : ℕ → K} {P : K[X]}
+    (hf : PowerSeries.mk f * ∏ j ∈ J, (1 - PowerSeries.X ^ N j) = (P : K⟦X⟧)) :
+    ∃ c : ZMod (J.lcm N) → K[X], (∀ a, (c a).natDegree ≤ J.card - 1) ∧
+      (∀ n : ℕ, P.natDegree < n + ∑ j ∈ J, N j → f n = (c n).eval (n : K)) ∧
+      ∀ n : ℕ, P.natDegree = n + ∑ j ∈ J, N j → f n ≠ (c n).eval (n : K) := by
+  sorry
+
+/-- 2.9 Rational functions with roots of unity as poles (Stanley EC1, Proposition 4.4.1 (i) ⇔ (ii),
+with the condition on `Q` stated as a divisibility, so that it does not depend on the field). -/
+theorem exists_quasipolynomial_iff_dvd {K : Type*} [Field K] [CharZero K] {N : ℕ} [NeZero N]
+    {f : ℕ → K} {P Q : K[X]} (hPQ : IsCoprime P Q) (hQ : Q.coeff 0 ≠ 0)
+    (hf : PowerSeries.mk f * (Q : K⟦X⟧) = (P : K⟦X⟧)) (d : ℕ) :
+    (∃ c : ZMod N → K[X], (∀ a, (c a).natDegree ≤ d) ∧ ∀ n : ℕ, f n = (c n).eval (n : K)) ↔
+      P.degree < Q.degree ∧ Q ∣ (1 - X ^ N) ^ (d + 1) := by
+  sorry
+
+/-- 2.9 The multiplicity clause of Stanley EC1, Proposition 4.4.1: for `P / Q` in lowest terms and
+`f(n) = ∑_γ p_γ(n) γⁿ` over the `N`-th roots of unity, the multiplicity of `γ⁻¹` as a root of `Q`
+is `0` if `p_γ = 0` and `deg p_γ + 1` otherwise. -/
+theorem rootMultiplicity_inv_eq {K : Type*} [Field K] [CharZero K] {N : ℕ} [NeZero N]
+    {f : ℕ → K} {P Q : K[X]} (hPQ : IsCoprime P Q) (hQ : Q.coeff 0 ≠ 0)
+    (hf : PowerSeries.mk f * (Q : K⟦X⟧) = (P : K⟦X⟧)) {p : K → K[X]}
+    (hp : ∀ n : ℕ, f n = ∑ γ ∈ nthRootsFinset N (1 : K), (p γ).eval (n : K) * γ ^ n)
+    {γ : K} (hγ : γ ∈ nthRootsFinset N (1 : K)) :
+    (p γ = 0 → Q.rootMultiplicity γ⁻¹ = 0) ∧
+      (p γ ≠ 0 → Q.rootMultiplicity γ⁻¹ = (p γ).natDegree + 1) := by
+  sorry
+
+/-- 2.9 The least quasiperiod read off from the reduced denominator: it divides `N` if and only if
+`Q ∣ (1 - x^N)^(deg Q)`. -/
+theorem leastQuasiperiod_dvd_iff {K : Type*} [Field K] [CharZero K] {g : ℤ → K}
+    (hg : IsQuasipolynomial g) {P Q : K[X]} (hPQ : IsCoprime P Q) (hQ : Q.coeff 0 ≠ 0)
+    (hf : PowerSeries.mk (fun n : ℕ => g n) * (Q : K⟦X⟧) = (P : K⟦X⟧)) {N : ℕ} (hN : 1 ≤ N) :
+    leastQuasiperiod g ∣ N ↔ Q ∣ (1 - X ^ N) ^ Q.natDegree := by
+  sorry
+
+/-- 2.9 Reciprocity for quasipolynomials with denominators cleared, over every commutative ring. -/
+theorem negSeries_quasipolynomial {R : Type*} [CommRing R] {N : ℕ} [NeZero N] {d : ℕ}
+    {c : ZMod N → R[X]} (hc : ∀ a, (c a).natDegree ≤ d) {q : ℤ → R}
+    (hq : ∀ n : ℤ, q n = (c n).eval (n : R)) :
+    ∃ P : R[X], P.natDegree < N * (d + 1) ∧
+      PowerSeries.mk (fun n : ℕ => q n) * (1 - PowerSeries.X ^ N) ^ (d + 1) = (P : R⟦X⟧) ∧
+      negSeries q * (1 - PowerSeries.X ^ N) ^ (d + 1) =
+        (-1) ^ d * ((P.reflect (N * (d + 1)) : R[X]) : R⟦X⟧) := by
+  sorry
+
+end Quasipolynomials
+
+/-! ### 2.10 Finite differences on `ℤ` -/
+
+section FiniteDifferences
+
+open Polynomial
+
+/-- 2.10 `Δ binom(n, k+1) = binom(n, k)` for all integers `n`: a helper for Newton's expansion,
+proved here. -/
+theorem fwdDiff_ringChoose (k : ℕ) :
+    fwdDiff (1 : ℤ) (fun n : ℤ => Ring.choose n (k + 1)) = fun n => Ring.choose n k := by
+  ext n
+  simp [fwdDiff, Ring.choose_succ_succ]
+
+/-- 2.10 The Newton expansion on all of `ℤ`, with values in any abelian group (Stanley EC1,
+Proposition 1.9.2 (b), over a field of characteristic `0`). -/
+theorem fwdDiff_iter_eq_zero_iff_newton {G : Type*} [AddCommGroup G] (f : ℤ → G) (d : ℕ) :
+    (∀ n, (fwdDiff (1 : ℤ))^[d + 1] f n = 0) ↔
+      ∀ n, f n = ∑ j ∈ range (d + 1), Ring.choose n j • (fwdDiff (1 : ℤ))^[j] f 0 := by
+  sorry
+
+/-- 2.10 Quasipolynomials on `ℤ` by iterated differences of step `N`; the case `N = 1` is the
+criterion for polynomials (Stanley EC1, Proposition 1.9.2 (a)). -/
+theorem exists_quasipolynomial_iff_fwdDiff {K : Type*} [Field K] [CharZero K] {N : ℕ} [NeZero N]
+    (f : ℤ → K) (d : ℕ) :
+    (∃ c : ZMod N → K[X], (∀ a, (c a).natDegree ≤ d) ∧ ∀ n : ℤ, f n = (c n).eval (n : K)) ↔
+      ∀ n, (fwdDiff (N : ℤ))^[d + 1] f n = 0 := by
+  sorry
+
+/-- 2.10 The criterion for polynomials on all integers (Stanley EC1, Proposition 1.9.2 (a)). -/
+theorem exists_polynomial_iff_fwdDiff_int {K : Type*} [Field K] [CharZero K] (f : ℤ → K) (d : ℕ) :
+    (∃ p : K[X], p.natDegree ≤ d ∧ ∀ n : ℤ, f n = p.eval (n : K)) ↔
+      ∀ n, (fwdDiff (1 : ℤ))^[d + 1] f n = 0 := by
+  sorry
+
+end FiniteDifferences
 
 /-! ## Layer 3: unlabelled combinatorial classes -/
 
@@ -664,6 +1164,31 @@ theorem narayana_genFun {G : PowerSeries (Polynomial ℤ)}
     PowerSeries.X * (G - 1) ^ 2 +
         (PowerSeries.X * PowerSeries.C Polynomial.X + PowerSeries.X - 1) * (G - 1) +
           PowerSeries.X * PowerSeries.C Polynomial.X = 0 := by
+  sorry
+
+/-- 6.5 The steps of a standard tableau with two rows of length `n`: for the entries in increasing
+order, `U` when the entry stands in the top row and `D` when it stands in the bottom row. -/
+def twoRowSteps {n : ℕ} (T : _root_.TauCeti.StandardYoungTableau (YoungDiagram.rect 2 n)) :
+    List DyckStep :=
+  List.ofFn fun j => if (T.toTableau.symm j).1.1 = 0 then DyckStep.U else DyckStep.D
+
+/-- 6.5 Recording the rows is a bijection from the standard tableaux of shape `(n, n)` onto the
+Dyck words of semilength `n` (Stanley, Catalan Numbers, item 168, p. 44). -/
+theorem exists_equiv_twoRowSteps (n : ℕ) :
+    ∃ e : _root_.TauCeti.StandardYoungTableau (YoungDiagram.rect 2 n) ≃
+        {p : DyckWord // p.semilength = n},
+      ∀ T, (e T).1.toList = twoRowSteps T := by
+  sorry
+
+/-- 6.5 The peaks of the word of `T` are the changes of row from top to bottom: their number is
+the number of entries `j` in the top row whose successor `j + 1` is in the bottom row. -/
+theorem numPeaks_eq_card_top_to_bottom {n : ℕ}
+    (T : _root_.TauCeti.StandardYoungTableau (YoungDiagram.rect 2 n)) {p : DyckWord}
+    (hp : p.toList = twoRowSteps T) :
+    DyckWord.numPeaks p =
+      Nat.card {j : Fin (YoungDiagram.rect 2 n).card //
+        ∃ h : j.1 + 1 < (YoungDiagram.rect 2 n).card,
+          (T.toTableau.symm j).1.1 = 0 ∧ (T.toTableau.symm ⟨j.1 + 1, h⟩).1.1 = 1} := by
   sorry
 
 #check @catalan_succ
