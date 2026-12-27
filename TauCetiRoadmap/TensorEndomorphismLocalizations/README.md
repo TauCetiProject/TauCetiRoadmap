@@ -288,7 +288,7 @@ compatibility with orthogonal sums, tensor products and adjoints.
 
 Deduce Φₙ(u†)=Φₙ(u)† and that R is unitary, using unitarity of
 the braiding on a unitary fusion category. Consume from
-CategoricalOperatorAlgebras §CA2d, the theorem that every given braiding
+CategoricalOperatorAlgebras §CA10c, the theorem that every given braiding
 of a unitary fusion category is unitary against the native C*-tensor
 interfaces (Galindo, Theorem 3.2, with the corrected proof in
 arXiv:1209.2022v3). The theorem is proved once in that analytic home;
@@ -297,7 +297,7 @@ Transport the construction along a tensor equivalence
 from a unitarizable input category, carrying the braiding explicitly.
 
 *Needs:* §§1.2, 2.1–2.2, 3.1;
-CategoricalOperatorAlgebras §§CA1a, CA2a, CA2d;
+CategoricalOperatorAlgebras §§CA1a, CA2a, CA10c;
 Mathlib finite-dimensional inner-product spaces and polar decomposition.
 
 ## Scope and ownership
@@ -305,7 +305,7 @@ Mathlib finite-dimensional inner-product spaces and polar decomposition.
 This roadmap owns the constructive sufficient localization theorem,
 its full endomorphism-tower realization, kernel/image APIs, normalized
 traces and the regular-method dimension controls. CategoricalOperatorAlgebras
-§CA2d owns the braiding-unitarity theorem consumed by §4.1. PivotalSpherical
+§CA10c owns the braiding-unitarity theorem consumed by §4.1. PivotalSpherical
 §6.5 owns finite copowers and their basis-independent comparison; this roadmap
 owns the additional tensor, endomorphism and Hilbert comparisons needed by
 the localization construction. It does not require
@@ -351,7 +351,7 @@ constructs the application to ⟨X⊗X̄⟩. Use one fusion-ring proof.
 ### From CategoricalOperatorAlgebras
 
 CA1a supplies native C*-categories, dagger, positivity and unitary
-arrows. CA2a supplies unitary tensor categories and duality. CA2d supplies
+arrows. CA2a supplies unitary tensor categories and duality. CA10c supplies
 unitarity of every given braiding on a unitary fusion category. Layer 4
 constructs the finite-copower Hilbert comparisons, unitary η and the
 adjoint-preserving tower maps, then consumes that theorem for the final braiding step.

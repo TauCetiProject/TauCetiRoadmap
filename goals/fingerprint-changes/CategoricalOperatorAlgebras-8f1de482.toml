@@ -1,9 +1,0 @@
-[[section]]
-key = "CategoricalOperatorAlgebras.CA2"
-from_fp = "ea4c1f693910"
-to_fp = "659ba5d39a49"
-fp_rule = 1
-kind = "strengthened"
-note = "CA2 gains the new CA2d braiding-unitarity proof target, which is consumed by TensorEndomorphismLocalizations §4.1."
-
-# aided by Muse Spark and Codex

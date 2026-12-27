@@ -30,7 +30,7 @@ are not replaced here with private stand-ins. In particular:
 * README §4.1: the maps preserve adjoints and R is unitary for unitary inputs.
   This needs the preceding constructions and the native C*-tensor/copower
   Hilbert interfaces, unitary intertwiners and the braiding-unitarity theorem
-  owned by CategoricalOperatorAlgebras §CA2d.
+  owned by CategoricalOperatorAlgebras §CA10c.
 
 Accordingly the native tower theorem is asserted here, while the other three
 headline statements and the trace/dimension refinements are not. Their precise
