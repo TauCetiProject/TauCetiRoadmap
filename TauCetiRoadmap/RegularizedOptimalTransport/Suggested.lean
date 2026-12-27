@@ -2780,9 +2780,11 @@ theorem quadratic_potentials_stability :
 `η̂_ε = min(ε√ϑ_ε/(2γ_ε), ε q̂_ε/(2(1 + γ_ε)), ε κ̂_ε/(2(1 + γ_ε)))`: if `Δ_* < η̂_ε`, then with
 `a = ∫ (g' - g) dν`, `‖f - f' - a‖_𝒳 ≤ (1 + γ_ε) q̂_ε⁻¹ Δ_*`,
 `‖g - g' + a‖_𝒴 ≤ (1 + γ_ε) κ̂_ε⁻¹ Δ_*` and `‖h - h'‖_{𝒳×𝒴} ≤ (1 + γ_ε)(q̂_ε⁻¹ + κ̂_ε⁻¹) Δ_*`.
-The norms are suprema over the sets. -/
+The norms are suprema over the sets, which are bounded so that the suprema are finite (the
+constants do not depend on the sets; see the README). -/
 theorem quadratic_potentials_uniform_stability {𝒳 𝒴 : Set (EuclideanSpace ℝ (Fin d))}
-    (h𝒳 : μ.support ∪ μ'.support ⊆ 𝒳) (h𝒴 : ν.support ∪ ν'.support ⊆ 𝒴) :
+    (h𝒳 : μ.support ∪ μ'.support ⊆ 𝒳) (h𝒴 : ν.support ∪ ν'.support ⊆ 𝒴)
+    (h𝒳b : Bornology.IsBounded 𝒳) (h𝒴b : Bornology.IsBounded 𝒴) :
     let γ : ℝ := 16 * δμ⁻¹ * max (8 * L / ε) 1 ^ d * (Lam ^ 2 / lam ^ 2) *
       (⌈8 * L * Metric.diam μ.support / ε⌉₊ : ℝ) ^ (d + 2) /
         ⨅ y : ν.support, (ν (Metric.ball ↑y (ε / (8 * L)))).toReal
@@ -2889,7 +2891,8 @@ and `L²(μ̄)`, `μ̄ = (μ ⊗ ν + μ' ⊗ ν')/2`: if `max(Δ, Δ') < η_�
 `‖h - h'‖_{L²(μ⊗ν)} ≤ γ_𝔇 Δ`, `‖h - h'‖_{L²(μ'⊗ν')} ≤ γ_𝔇 Δ'`, `‖h - h'‖_{L²(μ̄)} ≤ γ_𝔇 Δ̄`; and if
 `Δ_* < η*_𝔇` then `‖h - h'‖_{𝒳×𝒴} ≤ C_𝔇 Δ_*`. -/
 theorem quadratic_potentials_stability_classD {𝒳 𝒴 : Set (EuclideanSpace ℝ (Fin d))}
-    (h𝒳 : μ.support ∪ μ'.support ⊆ 𝒳) (h𝒴 : ν.support ∪ ν'.support ⊆ 𝒴) :
+    (h𝒳 : μ.support ∪ μ'.support ⊆ 𝒳) (h𝒴 : ν.support ∪ ν'.support ⊆ 𝒴)
+    (h𝒳b : Bornology.IsBounded 𝒳) (h𝒴b : Bornology.IsBounded 𝒴) :
     let γD : ℝ := 16 * δ₀⁻¹ * max (8 * L / ε₀) 1 ^ d * (Lam₀ ^ 2 / lam₀ ^ 2) *
       (⌈8 * L * D / ε₀⌉₊ : ℝ) ^ (d + 2) / q₀
     let ϑD : ℝ := δ₀ * min ((ε₀ / (8 * L)) ^ d) 1 * q₀
@@ -2970,8 +2973,8 @@ theorem optimal_coupling_stability_classD
 `hausdorffDist Σ Σ' ≤ (1 + (√2 + 1) L/a) Δ_Ω + δ_*/a`. Distances in `E × E` are those of
 `WithLp 2 (E × E)`. -/
 theorem hausdorffDist_support_le_classD {𝒳 𝒴 : Set (EuclideanSpace ℝ (Fin d))}
-    (h𝒳 : μ.support ∪ μ'.support ⊆ 𝒳)
-    (h𝒴 : ν.support ∪ ν'.support ⊆ 𝒴)
+    (h𝒳 : μ.support ∪ μ'.support ⊆ 𝒳) (h𝒴 : ν.support ∪ ν'.support ⊆ 𝒴)
+    (h𝒳b : Bornology.IsBounded 𝒳) (h𝒴b : Bornology.IsBounded 𝒴)
       {π π' : Measure (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d))}
     (lb : IntegrableSplitLowerBound (fun z ↦ (c z : EReal)) μ ν)
     (lb' : IntegrableSplitLowerBound (fun z ↦ (c' z : EReal)) μ' ν')

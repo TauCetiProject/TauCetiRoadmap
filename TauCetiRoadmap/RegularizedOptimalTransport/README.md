@@ -1894,9 +1894,14 @@ Prove the following.
 ### 10.2 Lipschitz stability of the potentials
 
 In §§10.2–10.3 there are two data `(μ, ν, c, ε)` and `(μ', ν', c', ε')` on `E`, with `c` and `c'`
-both `L`-Lipschitz, and sets `𝒳, 𝒴 ⊆ E` with `Ω_μ ∪ Ω_μ' ⊆ 𝒳` and `Ω_ν ∪ Ω_ν' ⊆ 𝒴`. For a
-function `w`, `‖w‖_𝒳`, `‖w‖_𝒴` and `‖w‖_{𝒳×𝒴}` are suprema over these sets; they play the role
-of the sets on which the stability paper defines its costs. `W_1` is OptimalTransport's
+both `L`-Lipschitz, and bounded sets `𝒳, 𝒴 ⊆ E` with `Ω_μ ∪ Ω_μ' ⊆ 𝒳` and `Ω_ν ∪ Ω_ν' ⊆ 𝒴`. For
+a function `w`, `‖w‖_𝒳`, `‖w‖_𝒴` and `‖w‖_{𝒳×𝒴}` are suprema over these sets; they play the role
+of the sets on which the stability paper defines its costs. The paper allows unbounded sets (for
+a cost that is Lipschitz on all of `E × E`, `𝒳 = 𝒴 = E`). There `‖c − c'‖_{𝒳×𝒴}` and the norms
+in the conclusions can be infinite, and a real supremum is then `0` in Lean, which makes the
+statements false. Boundedness loses nothing: the constants below do not depend on `𝒳`, `𝒴`, so the
+estimates for `𝒳 ∩ B_R(0)` and `𝒴 ∩ B_R(0)` give, as `R → ∞`, those for unbounded sets whenever
+`‖c − c'‖_{𝒳×𝒴}` is finite. `W_1` is OptimalTransport's
 Wasserstein distance, on `E × E` for the Euclidean norm (Pinned conventions). Let `(μ, ν, c, ε)`
 satisfy (E) with a ball constant `δ_μ`, and let `μ'`, `ν'` have finite second moments. Let
 `(f, g)` be the potentials of the first datum, `(f', g')` any potentials of the second (§8.1),
