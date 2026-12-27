@@ -177,7 +177,16 @@ preconnected then the complement of each component of `sᶜ` is preconnected. It
 is the union of two sets `a`, `b`, neither meeting the closure of the other, then `c ∪ b` is
 preconnected. Neither statement uses unicoherence.
 
-*Needs:* Mathlib `connectedComponentIn`.
+Two facts about a component `C` of `sᶜ` are used below and are not targets. The *frontier
+inclusion*: in a locally connected space `frontier C ⊆ frontier s`, for every set `s`. Indeed Tau
+Ceti's `TauCeti.frontier_connectedComponentIn_subset_compl_interior`, applied to `sᶜ`, gives
+`frontier C ⊆ closure s`, and `C ⊆ sᶜ` gives `frontier C ⊆ closure sᶜ`. The *nonempty frontier*:
+in a preconnected space, if `s` is nonempty and `C` is the component of a point outside `s`, then
+`frontier C` is nonempty, by Mathlib's `nonempty_frontier_iff`, since `C` is nonempty and misses
+`s`.
+
+*Needs:* Mathlib `connectedComponentIn`, `nonempty_frontier_iff`; Tau Ceti
+`TauCeti.frontier_connectedComponentIn_subset_compl_interior`.
 
 ### 2.2 Sets with connected complement
 Prove `IsPreconnected.frontier_of_compl`: in a unicoherent space, if `s` and `sᶜ` are
@@ -193,7 +202,7 @@ Neither closedness of `s` nor local connectedness of the space is assumed. Prove
 `IsConnected.frontier_connectedComponentIn_compl`: if moreover `s` is nonempty and `x ∉ s`, the
 frontier of the component of `x` is connected.
 
-*Needs:* §2.1, §2.2; Tau Ceti `TauCeti.nonempty_frontier_connectedComponentIn_compl`.
+*Needs:* §2.1 (also for the nonempty frontier), §2.2.
 
 **Checks.** In `ℂ` with `s` a closed disc, the only component of `sᶜ` has the circle as frontier.
 In `Circle` the conclusion fails: for `s` a closed arc with more than one point which is not
@@ -201,18 +210,19 @@ the whole circle, `sᶜ` is an open arc and its frontier is
 two points. So unicoherence cannot be dropped.
 
 ### 2.4 The two sides of a closed set
-Prove `exists_isClosed_sides`: in a connected, locally connected space let `s` be a nonempty
-closed set and `h`, `k` disjoint closed subsets of `s` such that the frontier of every component
+Prove `exists_isClosed_sides`: in a connected, locally connected space let `s` be a closed
+set and `h`, `k` disjoint closed subsets of `s` such that the frontier of every component
 of `sᶜ` lies in `h` or in `k`. Then there are disjoint closed sets `a`, `b` with `sᶜ ⊆ a ∪ b`,
 `a ∩ s = h` and `b ∩ s = k`.
 
 Proof. Let `a` be `h` together with the components of `sᶜ` whose frontier lies in `h`. Its
 complement is open: a point of `s \ h` has a connected open neighbourhood `N` missing `h`, and a
 component `W` of the first kind meeting `N` would give a point of `N ∩ frontier W ⊆ h`; a point
-of a component of the other kind has that component as a neighbourhood. The frontier of a
-component is nonempty, so no component is of both kinds.
+of a component of the other kind has that component as a neighbourhood. If `s` is nonempty,
+the frontier of a component is nonempty (§2.1), so no component is of both kinds. If `s` is empty,
+take `a = univ` and `b = ∅`.
 
-*Needs:* Mathlib `nonempty_frontier_iff`, `IsPreconnected.subset_of_closure_inter_subset`.
+*Needs:* §2.1 (the nonempty frontier); Mathlib `IsPreconnected.subset_of_closure_inter_subset`.
 
 ### 2.5 The converse of the frontier theorem
 Prove `UnicoherentSpace.of_forall_isPreconnected_frontier`: a connected, locally connected space in
@@ -224,7 +234,7 @@ union of disjoint nonempty closed sets `h`, `k`, then some component of `sᶜ` h
 not preconnected. Proof: otherwise each such frontier lies in `h` or in `k`, and §2.4 splits `t`
 into two closed pieces.
 
-*Needs:* §0.4, §2.3, §2.4; Tau Ceti `TauCeti.frontier_connectedComponentIn_compl_subset_frontier`.
+*Needs:* §0.4, §2.1 (the frontier inclusion), §2.3, §2.4.
 
 ### 2.6 Complements of open sets
 Prove `exists_not_isPreconnected_compl_connectedComponentIn`: in a unicoherent, locally connected
@@ -250,7 +260,7 @@ in `a ∪ b`. Since `y ∉ u` and `y ∉ a ∪ b`, and `closure u = u ∪ fronti
 `a` or in `b`, say in `a`. Then `v ∩ aᶜ` is closed and open in `aᶜ`, so the component of `x` in
 `aᶜ`, which contains `y ∈ v`, lies in `v`; this contradicts `x ∉ v`.
 
-*Needs:* §2.3; Tau Ceti `TauCeti.frontier_connectedComponentIn_compl_subset_frontier`.
+*Needs:* §2.1 (the frontier inclusion), §2.3.
 
 ### 3.2 Unions of non-separating closed sets
 Prove `IsPreconnected.compl_union`: if `a`, `b` are disjoint closed sets and `aᶜ`, `bᶜ` are
@@ -269,7 +279,7 @@ Prove `IsPreconnected.frontier_of_frontier_subset`: if `s`, `t` are disjoint and
 `frontier s ⊆ frontier t`, then `frontier s` is preconnected. Proof: for `t` nonempty,
 `frontier s` equals the frontier of the component of `sᶜ` containing `t`.
 
-*Needs:* §2.3; Tau Ceti `TauCeti.frontier_connectedComponentIn_compl_subset_frontier`.
+*Needs:* §2.1 (the frontier inclusion), §2.3.
 
 ### 3.5 The converse
 Prove `UnicoherentSpace.of_forall_mem_connectedComponentIn_compl_union_of_locallyConnectedSpace`:
@@ -282,8 +292,7 @@ complement of `closure w`; its frontier lies in `h ∪ k`. If it met both, say a
 off `k`, so they would be joined off `h ∪ k`, which is the frontier of `w`. So §2.4 applies to
 `closure w` and splits the connected set `wᶜ` (§2.1) into two closed pieces.
 
-*Needs:* §2.1, §2.4, §2.5, §3.1; Tau Ceti
-`TauCeti.frontier_connectedComponentIn_compl_subset_frontier`.
+*Needs:* §2.1 (also for the frontier inclusion), §2.4, §2.5, §3.1.
 
 Prove `UnicoherentSpace.of_forall_mem_connectedComponentIn_compl_union`: a connected normal space
 with the property of §3.1 is unicoherent. Proof: if `s ∩ t` is the union of disjoint closed sets
@@ -303,7 +312,7 @@ proof of §3.1. Then `v` is open, contains `y` and not `x`, and `frontier v` lie
 preconnected by §2.3. Take `k = frontier v`: the component of `x` in `kᶜ` does not meet `v`, because
 a preconnected set that meets the open set `v` and misses its frontier lies in `v`.
 
-*Needs:* §2.3; Tau Ceti `TauCeti.frontier_connectedComponentIn_compl_subset_frontier`; Mathlib
+*Needs:* §2.1 (the frontier inclusion), §2.3; Mathlib
 `IsPreconnected.subset_of_closure_inter_subset`.
 
 ### 3.7 Irreducible separators
@@ -378,9 +387,7 @@ By (O), `A ∩ B` is preconnected. Finally, the property of §3.1 holds: for dis
 `a` and in `b`. So their intersection is preconnected; it contains `x` and `y` and misses `a ∪ b`,
 so `y` is in the component of `x` in `(a ∪ b)ᶜ`. Then §3.5 gives unicoherence.
 
-*Needs:* §2.1, §3.3, §3.5; Tau Ceti
-`TauCeti.frontier_connectedComponentIn_compl_subset_frontier`,
-`TauCeti.nonempty_frontier_connectedComponentIn_compl`,
+*Needs:* §2.1 (also for the frontier inclusion and the nonempty frontier), §3.3, §3.5; Tau Ceti
 `IsPreconnected.subset_of_disjoint_frontier`.
 
 ## Layer 4: maps
@@ -397,13 +404,13 @@ unicoherence of `X` to the two preimages and take the image.
 ## Layer 5: cocycles and continuous logarithms
 
 ### 5.1 The sides of a component
-Prove `exists_isClosed_sides_connectedComponentIn_compl_union`: in a unicoherent, locally
-connected space let `p`, `q` be disjoint closed sets and `c` a component of `(p ∪ q)ᶜ`. Then
-`cᶜ` is the union of disjoint closed sets `a`, `b` with `closure c ∩ a ⊆ p` and
-`closure c ∩ b ⊆ q`. Proof: §2.4 for `closure c`, whose complementary components have connected
+Prove `exists_isClosed_sides_connectedComponentIn_compl_union`: in a unicoherent, locally connected
+space let `p`, `q` be disjoint closed sets and `c` the component of a point `x` in `(p ∪ q)ᶜ` (empty
+if `x ∈ p ∪ q`). Then `cᶜ` is the union of disjoint closed sets `a`, `b` with `closure c ∩ a ⊆ p`
+and `closure c ∩ b ⊆ q`. Proof: §2.4 for `closure c`, whose complementary components have connected
 frontiers by §2.3.
 
-*Needs:* §2.3, §2.4; Tau Ceti `TauCeti.frontier_connectedComponentIn_compl_subset_frontier`,
+*Needs:* §2.1 (the frontier inclusion), §2.3, §2.4; Tau Ceti
 `Set.closure_connectedComponentIn_inter_self`.
 
 ### 5.2 The cocycle theorem
@@ -568,8 +575,7 @@ no target here is stated with `HasContinuousLogOn`.
 
 ### From Tau Ceti
 `TauCeti.Topology.ConnectedComponents`:
-`TauCeti.frontier_connectedComponentIn_compl_subset_frontier`,
-`TauCeti.nonempty_frontier_connectedComponentIn_compl`,
+`TauCeti.frontier_connectedComponentIn_subset_compl_interior`,
 `Set.closure_connectedComponentIn_inter_self`.
 
 `TauCeti.Topology.Frontier`: `IsPreconnected.subset_of_disjoint_frontier`.
@@ -596,12 +602,19 @@ no target here is stated with `HasContinuousLogOn`.
   frontier of a connected set with connected complement is connected (§2.2 here); disjoint connected
   sets with nested frontiers (§3.4); open connected sets with disjoint frontiers (§3.8); the
   Phragmén–Brouwer property (§3.1 and the first statement of §3.5); a closed set separating two
-  points has a component separating them (§3.6). Its proof contains the construction of §2.4 and
-  the statement of §2.5. Theorem 3 (§4.1 there) is the equivalence of §3.9, with the proof sketched
-  there; its easy half (§4.2 there) is §3.3. Stone credits the equivalence with unicoherence of the
-  frontier property, the Phragmén–Brouwer property and separation by a component, for normal
-  spaces, to K. Kuratowski, *Une caractérisation topologique de la surface de la sphère*, Fund.
-  Math. 13 (1929), 307–318.
+  points has a component separating them (§3.6). Its proof contains the construction of §2.4 and the
+  statement of §2.5. Theorem 3 (§4.1 there) is the equivalence of §3.9, with the proof sketched
+  there; its easy half (§4.2 there) is §3.3. Theorem 2 (c) (§3.3 there) is the classical form of
+  §1.2: a connected, locally arcwise connected Hausdorff space in which every simple closed curve is
+  contractible is unicoherent; §3.4 there deduces §1.3, for convex subsets of a linear topological
+  space. Theorem 6 (§6.1 there) is the counting form of §5.2: in a unicoherent space, sets `A`, `B`
+  with disjoint frontiers satisfy `b₀(A ∩ B) + b₀(A ∪ B) = b₀(A) + b₀(B)`, where `b₀` is the number
+  of components minus one; the proof (Lemma 6.2 there) uses the graph whose vertices are the pieces
+  of `A` and of `B`, joined when they meet. Two open sets covering the space have disjoint
+  frontiers, so for them the graph is a tree when it is finite. Stone credits the equivalence with
+  unicoherence of the frontier property, the Phragmén–Brouwer property and separation by a
+  component, for normal spaces, to K. Kuratowski, *Une caractérisation topologique de la surface de
+  la sphère*, Fund. Math. 13 (1929), 307–318.
 - S. Eilenberg, *Transformations continues en circonférence et la topologie du plan*, Fund. Math. 26
   (1936), 61–112, Part I. For metric spaces. Théorème 2 is §1.5, with the same proof. Théorème 3 is
   the equivalence of §5.3 (connected, locally connected spaces). Théorème 5 is the product theorem

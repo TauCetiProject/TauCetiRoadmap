@@ -32,7 +32,8 @@ class UnicoherentSpace (X : Type*) [TopologicalSpace X] : Prop extends Connected
   isPreconnected_inter : ∀ ⦃s t : Set X⦄, IsClosed s → IsClosed t → IsPreconnected s →
     IsPreconnected t → s ∪ t = univ → IsPreconnected (s ∩ t)
 
-/-- The defining property, in dot notation (§0.1). -/
+/-- The defining property, in dot notation (§0.1). This is the class field with its arguments
+reordered, so it asks for no new proof. -/
 theorem _root_.IsPreconnected.inter_of_union_eq_univ [UnicoherentSpace X]
     (hs : IsPreconnected s) (ht : IsPreconnected t) (hsc : IsClosed s) (htc : IsClosed t)
     (h : s ∪ t = univ) : IsPreconnected (s ∩ t) := by
@@ -106,10 +107,12 @@ theorem _root_.Convex.unicoherentSpace {E : Type*} [AddCommGroup E] [Module ℝ 
     {s : Set E} (hs : Convex ℝ s) (hne : s.Nonempty) : UnicoherentSpace s := by
   sorry
 
-/-- The complex plane is unicoherent, by instance search (§1.3). -/
+/-- The complex plane is unicoherent (§1.3). A check that instance search finds the instance of
+§1.2, not a target. -/
 example : UnicoherentSpace ℂ := inferInstance
 
-/-- The real line is unicoherent, by instance search (§1.3). -/
+/-- The real line is unicoherent (§1.3). A check that instance search finds the instance of
+§1.2, not a target. -/
 example : UnicoherentSpace ℝ := inferInstance
 
 /-- The circle is not unicoherent (§1.4). -/
@@ -159,8 +162,8 @@ theorem _root_.IsConnected.frontier_connectedComponentIn_compl [UnicoherentSpace
 
 /-- The two sides of a closed set (§2.4). -/
 theorem exists_isClosed_sides [ConnectedSpace X] [LocallyConnectedSpace X] {s h k : Set X}
-    (hs : IsClosed s) (hne : s.Nonempty) (hh : IsClosed h) (hk : IsClosed k) (hhs : h ⊆ s)
-    (hks : k ⊆ s) (hhk : Disjoint h k)
+    (hs : IsClosed s) (hh : IsClosed h) (hk : IsClosed k) (hhs : h ⊆ s) (hks : k ⊆ s)
+    (hhk : Disjoint h k)
     (H : ∀ x ∉ s, frontier (connectedComponentIn sᶜ x) ⊆ h ∨
       frontier (connectedComponentIn sᶜ x) ⊆ k) :
     ∃ a b : Set X, IsClosed a ∧ IsClosed b ∧ Disjoint a b ∧ sᶜ ⊆ a ∪ b ∧ a ∩ s = h ∧
@@ -312,7 +315,7 @@ theorem UnicoherentSpace.of_isClosedMap [UnicoherentSpace X] {f : X → Y} (hf :
 /-- The sides of a component of `(p ∪ q)ᶜ` (§5.1). -/
 theorem exists_isClosed_sides_connectedComponentIn_compl_union [UnicoherentSpace X]
     [LocallyConnectedSpace X] {p q : Set X} (hp : IsClosed p) (hq : IsClosed q)
-    (hpq : Disjoint p q) {x : X} (hx : x ∉ p ∪ q) :
+    (hpq : Disjoint p q) (x : X) :
     ∃ a b : Set X, IsClosed a ∧ IsClosed b ∧ Disjoint a b ∧
       a ∪ b = (connectedComponentIn (p ∪ q)ᶜ x)ᶜ ∧
       closure (connectedComponentIn (p ∪ q)ᶜ x) ∩ a ⊆ p ∧
