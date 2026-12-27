@@ -1673,7 +1673,8 @@ theorem regularizedTransportCost_le_add_of_lipschitz {c : X × Y → ℝ} (hc : 
     (lb : IntegrableSplitLowerBound (fun z ↦ (c z : EReal)) μ ν) {L : ℝ}
     (hL : ∀ x y y', |c (x, y) - c (x, y')| ≤ L * dist y y') {ι : Type*} [Fintype ι]
     [MeasurableSpace ι] [MeasurableSingletonClass ι] {q : Y → ι} (hq : Measurable q) {δ : ℝ}
-    (hδ : ∀ j, ν (q ⁻¹' {j}) ≠ 0 → Bornology.IsBounded (q ⁻¹' {j}) ∧ Metric.diam (q ⁻¹' {j}) ≤ δ) (ε : ℝ≥0) :
+    (hδ : ∀ j, ν (q ⁻¹' {j}) ≠ 0 → Bornology.IsBounded (q ⁻¹' {j}) ∧ Metric.diam (q ⁻¹' {j}) ≤ δ)
+      (ε : ℝ≥0) :
     regularizedTransportCost h ε (fun z ↦ (c z : EReal)) μ ν (μ.prod ν) lb ≤
       transportCostBddBelow (fun z ↦ (c z : EReal)) μ ν lb + ((L * δ : ℝ) : EReal) +
         (ε : EReal) * ((∑ j, ((ν (q ⁻¹' {j})).toReal ^ 2 * h (1 / (ν (q ⁻¹' {j})).toReal) +
@@ -1748,8 +1749,7 @@ section Quadratic
 
 variable {d : ℕ}
 
-set_option hygiene false in
-local notation "E" => EuclideanSpace ℝ (Fin d)
+-- In this section the docstrings write `E` for `EuclideanSpace ℝ (Fin d)`.
 
 /-- 5.7 Item 1, block products move the quadratic cost to second order: for marginals of finite
 second moment, a coupling `σ` and a finite measurable partition `C` of `E × E` whose cells of
@@ -1757,18 +1757,30 @@ positive `σ`-measure have diameter at most `δ` for the Euclidean metric of `Wi
 `|∫ c d(blockProduct σ C) - ∫ c dσ| ≤ δ²/4`, `c(x, y) = ‖x - y‖²/2`; and hence
 `C_ε ≤ ∫ c dσ + δ²/4 + ε I_h(w)`. The first two integrals are Bochner integrals, which are the
 README's `∫ c dπ` for this nonnegative cost of finite integral. -/
-theorem abs_integral_blockProduct_sub_le {μ ν : Measure E} [IsProbabilityMeasure μ]
-    [IsProbabilityMeasure ν] (hμ : MemLp (fun x : E ↦ x) 2 μ) (hν : MemLp (fun y : E ↦ y) 2 ν)
-    {σ : Measure (E × E)} (hσ : IsCoupling σ μ ν) {κ : Type*} [Fintype κ]
-    {C : κ → Set (E × E)} (hC : ∀ k, MeasurableSet (C k))
+theorem abs_integral_blockProduct_sub_le {μ ν : Measure (EuclideanSpace ℝ (Fin d))}
+    [IsProbabilityMeasure μ]
+    [IsProbabilityMeasure ν] (hμ : MemLp (fun x : EuclideanSpace ℝ (Fin d) ↦ x) 2 μ)
+      (hν : MemLp (fun y : EuclideanSpace ℝ (Fin d) ↦ y) 2 ν)
+    {σ : Measure (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d))} (hσ : IsCoupling σ μ ν)
+      {κ : Type*} [Fintype κ]
+    {C : κ → Set (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d))}
+      (hC : ∀ k, MeasurableSet (C k))
     (hdisj : Pairwise (Function.onFun Disjoint C)) (hcov : ⋃ k, C k = univ) {δ : ℝ}
     (hδ : ∀ k, σ (C k) ≠ 0 →
-      Bornology.IsBounded (WithLp.toLp 2 '' C k : Set (WithLp 2 (E × E))) ∧
-        Metric.diam (WithLp.toLp 2 '' C k : Set (WithLp 2 (E × E))) ≤ δ)
-    (lb : IntegrableSplitLowerBound (fun z : E × E ↦ ((‖z.1 - z.2‖ ^ 2 / 2 : ℝ) : EReal)) μ ν)
+      Bornology.IsBounded
+        (WithLp.toLp 2 '' C k : Set
+          (WithLp 2 (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d)))) ∧
+        Metric.diam
+          (WithLp.toLp 2 '' C k : Set
+            (WithLp 2 (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d)))) ≤ δ)
+    (lb : IntegrableSplitLowerBound
+      (fun z : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d) ↦
+        ((‖z.1 - z.2‖ ^ 2 / 2 : ℝ) : EReal)) μ ν)
     (ε : ℝ≥0) :
     |∫ z, ‖z.1 - z.2‖ ^ 2 / 2 ∂(blockProduct σ C) - ∫ z, ‖z.1 - z.2‖ ^ 2 / 2 ∂σ| ≤ δ ^ 2 / 4 ∧
-      regularizedTransportCost h ε (fun z : E × E ↦ ((‖z.1 - z.2‖ ^ 2 / 2 : ℝ) : EReal)) μ ν
+      regularizedTransportCost h ε
+        (fun z : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d) ↦
+          ((‖z.1 - z.2‖ ^ 2 / 2 : ℝ) : EReal)) μ ν
           (μ.prod ν) lb ≤
         planCostBddBelow σ hσ lb + ((δ ^ 2 / 4 : ℝ) : EReal) +
           (ε : EReal) * ((∑ k, ((σ (C k)).toReal ^ 2 * h (1 / (σ (C k)).toReal) +
@@ -1778,13 +1790,19 @@ theorem abs_integral_blockProduct_sub_le {μ ν : Measure E} [IsProbabilityMeasu
 /-- 5.7 Item 4, the rate for `quadPenalty` and the quadratic cost: for `μ`, `ν` carried by
 `Metric.closedBall 0 R` and `0 < ε ≤ 1`, `C_ε ≤ C₀ + (4dR² + 2^{d-1}) ε^{2/(d+2)}`. -/
 theorem regularizedTransportCost_quadPenalty_sq_le_rate (hd : 1 ≤ d) {R : ℝ} (hR : 0 ≤ R)
-    {μ ν : Measure E} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
+    {μ ν : Measure (EuclideanSpace ℝ (Fin d))} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     (hμ : μ (Metric.closedBall 0 R)ᶜ = 0) (hν : ν (Metric.closedBall 0 R)ᶜ = 0)
-    (lb : IntegrableSplitLowerBound (fun z : E × E ↦ ((‖z.1 - z.2‖ ^ 2 / 2 : ℝ) : EReal)) μ ν)
+    (lb : IntegrableSplitLowerBound
+      (fun z : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d) ↦
+        ((‖z.1 - z.2‖ ^ 2 / 2 : ℝ) : EReal)) μ ν)
     (ε : ℝ≥0) (hε : 0 < ε) (hε1 : ε ≤ 1) :
-    regularizedTransportCost quadPenalty ε (fun z : E × E ↦ ((‖z.1 - z.2‖ ^ 2 / 2 : ℝ) : EReal))
+    regularizedTransportCost quadPenalty ε
+      (fun z : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d) ↦
+        ((‖z.1 - z.2‖ ^ 2 / 2 : ℝ) : EReal))
         μ ν (μ.prod ν) lb ≤
-      transportCostBddBelow (fun z : E × E ↦ ((‖z.1 - z.2‖ ^ 2 / 2 : ℝ) : EReal)) μ ν lb +
+      transportCostBddBelow
+        (fun z : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d) ↦
+          ((‖z.1 - z.2‖ ^ 2 / 2 : ℝ) : EReal)) μ ν lb +
         (((4 * d * R ^ 2 + 2 ^ (d - 1)) * (ε : ℝ) ^ (2 / ((d : ℝ) + 2)) : ℝ) : EReal) := by
   sorry
 
@@ -2021,8 +2039,7 @@ section Euclidean
 
 variable {d : ℕ}
 
-set_option hygiene false in
-local notation "E" => EuclideanSpace ℝ (Fin d)
+-- In this section the docstrings write `E` for `EuclideanSpace ℝ (Fin d)`.
 
 /-- 8.1 Potentials on Euclidean data (González-Sanz–Nutz, stability paper, Proposition 2.2):
 for marginals of finite second moment, an `L`-Lipschitz cost for the Euclidean metric of
@@ -2030,21 +2047,27 @@ for marginals of finite second moment, an `L`-Lipschitz cost for the Euclidean m
 `Γ(f, g) = (quadraticDualValue ε c μ ν μ ν f g).toReal`; and there are `L`-Lipschitz potentials
 satisfying the first-order conditions at every point, maximizing `Γ`, such that the optimal
 coupling has density `(f ⊕ g - c)₊/ε` against `μ ⊗ ν`. -/
-theorem exists_lipschitz_quadratic_potentials {μ ν : Measure E} [IsProbabilityMeasure μ]
-    [IsProbabilityMeasure ν] (hμ : MemLp (fun x : E ↦ x) 2 μ) (hν : MemLp (fun y : E ↦ y) 2 ν)
-    {c : E × E → ℝ} {L : ℝ≥0} (hc : LipschitzWith L fun z : WithLp 2 (E × E) ↦ c (WithLp.ofLp z))
+theorem exists_lipschitz_quadratic_potentials {μ ν : Measure (EuclideanSpace ℝ (Fin d))}
+    [IsProbabilityMeasure μ]
+    [IsProbabilityMeasure ν] (hμ : MemLp (fun x : EuclideanSpace ℝ (Fin d) ↦ x) 2 μ)
+      (hν : MemLp (fun y : EuclideanSpace ℝ (Fin d) ↦ y) 2 ν)
+    {c : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d) → ℝ} {L : ℝ≥0}
+      (hc : LipschitzWith L fun z : WithLp 2
+        (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d)) ↦ c (WithLp.ofLp z))
     (lb : IntegrableSplitLowerBound (fun z ↦ (c z : EReal)) μ ν) {ε : ℝ≥0} (hε : 0 < ε) :
     (regularizedTransportCost quadPenalty ε (fun z ↦ (c z : EReal)) μ ν (μ.prod ν) lb).toReal +
         ε / 2 =
-      ⨆ p : {p : (E → ℝ) × (E → ℝ) // MemLp p.1 2 μ ∧ MemLp p.2 2 ν},
+      ⨆ p :
+        {p : (EuclideanSpace ℝ (Fin d) → ℝ) × (EuclideanSpace ℝ (Fin d) → ℝ) // MemLp p.1 2 μ ∧
+          MemLp p.2 2 ν},
         (quadraticDualValue ε c μ ν μ ν p.1.1 p.1.2).toReal ∧
-    ∃ f g : E → ℝ, LipschitzWith L f ∧ LipschitzWith L g ∧
+    ∃ f g : EuclideanSpace ℝ (Fin d) → ℝ, LipschitzWith L f ∧ LipschitzWith L g ∧
       (∀ x, ∫ y, max (f x + g y - c (x, y)) 0 ∂ν = ε) ∧
       (∀ y, ∫ x, max (f x + g y - c (x, y)) 0 ∂μ = ε) ∧
       (quadraticDualValue ε c μ ν μ ν f g).toReal =
         (regularizedTransportCost quadPenalty ε (fun z ↦ (c z : EReal)) μ ν (μ.prod ν) lb).toReal +
           ε / 2 ∧
-      ∀ π : Measure (E × E),
+      ∀ π : Measure (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d)),
         IsRegularizedOptimal quadPenalty ε (fun z ↦ (c z : EReal)) π μ ν (μ.prod ν) lb →
           (fun z ↦ (π.rnDeriv (μ.prod ν) z).toReal) =ᵐ[μ.prod ν]
             fun z ↦ max (f z.1 + g z.2 - c z) 0 / ε := by
@@ -2053,15 +2076,22 @@ theorem exists_lipschitz_quadratic_potentials {μ ν : Measure E} [IsProbability
 /-- 8.1 The support of the optimal coupling is the closure of
 `{(x, y) ∈ Ω_μ × Ω_ν : f(x) + g(y) > c(x, y)}`, for Lipschitz potentials satisfying the first-order
 conditions everywhere. -/
-theorem support_eq_closure_of_quadratic_potentials {μ ν : Measure E} [IsProbabilityMeasure μ]
-    [IsProbabilityMeasure ν] (hμ : MemLp (fun x : E ↦ x) 2 μ) (hν : MemLp (fun y : E ↦ y) 2 ν)
-    {c : E × E → ℝ} {L : ℝ≥0} (hc : LipschitzWith L fun z : WithLp 2 (E × E) ↦ c (WithLp.ofLp z))
+theorem support_eq_closure_of_quadratic_potentials {μ ν : Measure (EuclideanSpace ℝ (Fin d))}
+    [IsProbabilityMeasure μ]
+    [IsProbabilityMeasure ν] (hμ : MemLp (fun x : EuclideanSpace ℝ (Fin d) ↦ x) 2 μ)
+      (hν : MemLp (fun y : EuclideanSpace ℝ (Fin d) ↦ y) 2 ν)
+    {c : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d) → ℝ} {L : ℝ≥0}
+      (hc : LipschitzWith L fun z : WithLp 2
+        (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d)) ↦ c (WithLp.ofLp z))
     (lb : IntegrableSplitLowerBound (fun z ↦ (c z : EReal)) μ ν) {ε : ℝ≥0} (hε : 0 < ε)
-    {f g : E → ℝ} (hf : LipschitzWith L f) (hg : LipschitzWith L g)
+    {f g : EuclideanSpace ℝ (Fin d) → ℝ} (hf : LipschitzWith L f) (hg : LipschitzWith L g)
     (hfoc₁ : ∀ x, ∫ y, max (f x + g y - c (x, y)) 0 ∂ν = ε)
-    (hfoc₂ : ∀ y, ∫ x, max (f x + g y - c (x, y)) 0 ∂μ = ε) {π : Measure (E × E)}
+    (hfoc₂ : ∀ y, ∫ x, max (f x + g y - c (x, y)) 0 ∂μ = ε)
+      {π : Measure (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d))}
     (hπ : IsRegularizedOptimal quadPenalty ε (fun z ↦ (c z : EReal)) π μ ν (μ.prod ν) lb) :
-    π.support = closure {z : E × E | z.1 ∈ μ.support ∧ z.2 ∈ ν.support ∧ c z < f z.1 + g z.2} := by
+    π.support = closure
+      {z : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d) | z.1 ∈ μ.support ∧ z.2 ∈ ν.support ∧
+        c z < f z.1 + g z.2} := by
   sorry
 
 /-- 8.1 Under (E), written as hypotheses (item 1: `Ω_μ` convex and compact, `μ ≪ volume` with
@@ -2069,15 +2099,19 @@ density in `[λ, Λ]` almost everywhere on `Ω_μ`; item 2: `Ω_ν` compact; ite
 for the Euclidean metric of `E × E`, `L > 0`): Lipschitz potentials with the first-order
 conditions are unique up to `(f + a, g - a)` on the supports; a ball constant `δ_μ ∈ (0, 1]`
 exists; and `q_ν(r) = inf_{y ∈ Ω_ν} ν(B_r(y)) > 0` for every `r > 0`. -/
-theorem quadratic_potentials_unique_and_ball_constant (hd : 1 ≤ d) {μ ν : Measure E}
+theorem quadratic_potentials_unique_and_ball_constant (hd : 1 ≤ d)
+    {μ ν : Measure (EuclideanSpace ℝ (Fin d))}
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] {lam Lam : ℝ} (hlam : 0 < lam)
     (hlamLam : lam ≤ Lam) (hμconv : Convex ℝ μ.support) (hμcpt : IsCompact μ.support)
     (hμac : μ ≪ volume)
-    (hdens : ∀ᵐ x ∂(volume : Measure E), x ∈ μ.support →
+    (hdens : ∀ᵐ x ∂(volume : Measure (EuclideanSpace ℝ (Fin d))), x ∈ μ.support →
       lam ≤ (μ.rnDeriv volume x).toReal ∧ (μ.rnDeriv volume x).toReal ≤ Lam)
-    (hνcpt : IsCompact ν.support) {c : E × E → ℝ} {L : ℝ≥0} (hL : 0 < L)
-    (hc : LipschitzWith L fun z : WithLp 2 (E × E) ↦ c (WithLp.ofLp z)) {ε : ℝ≥0} (hε : 0 < ε) :
-    (∀ f g f' g' : E → ℝ, LipschitzWith L f → LipschitzWith L g → LipschitzWith L f' →
+    (hνcpt : IsCompact ν.support) {c : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d) → ℝ}
+      {L : ℝ≥0} (hL : 0 < L)
+    (hc : LipschitzWith L fun z : WithLp 2 (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d)) ↦ c
+      (WithLp.ofLp z)) {ε : ℝ≥0} (hε : 0 < ε) :
+    (∀ f g f' g' : EuclideanSpace ℝ (Fin d) → ℝ, LipschitzWith L f → LipschitzWith L g →
+      LipschitzWith L f' →
       LipschitzWith L g' →
       (∀ x, ∫ y, max (f x + g y - c (x, y)) 0 ∂ν = ε) →
       (∀ y, ∫ x, max (f x + g y - c (x, y)) 0 ∂μ = ε) →
@@ -2092,8 +2126,10 @@ theorem quadratic_potentials_unique_and_ball_constant (hd : 1 ≤ d) {μ ν : Me
 /-- 8.3 A nonlocal Poincaré inequality on convex sets (PL paper, Lemma 3.3): for a bounded convex
 measurable `Ω ⊆ E`, `ϱ > 0` and `h ∈ L²(Ω)`,
 `∫_Ω ∫_Ω (h(x) - h(z))² dz dx ≤ ⌈diam(Ω)/ϱ⌉^{d+2} ∫_Ω ∫_{B_ϱ(x) ∩ Ω} (h(x) - h(z))² dz dx`. -/
-theorem integral_sq_sub_le_nonlocal {Ω : Set E} (hΩ : Bornology.IsBounded Ω)
-    (hΩc : Convex ℝ Ω) (hΩm : MeasurableSet Ω) {ϱ : ℝ} (hϱ : 0 < ϱ) {u : E → ℝ}
+theorem integral_sq_sub_le_nonlocal {Ω : Set (EuclideanSpace ℝ (Fin d))}
+    (hΩ : Bornology.IsBounded Ω)
+    (hΩc : Convex ℝ Ω) (hΩm : MeasurableSet Ω) {ϱ : ℝ} (hϱ : 0 < ϱ)
+      {u : EuclideanSpace ℝ (Fin d) → ℝ}
     (hu : MemLp u 2 (volume.restrict Ω)) :
     ∫ x in Ω, ∫ z in Ω, (u x - u z) ^ 2 ≤
       (⌈Metric.diam Ω / ϱ⌉₊ : ℝ) ^ (d + 2) *
@@ -2107,28 +2143,36 @@ first-order conditions, and bounded measurable `f`, `g`: with
 `M = ‖f ⊕ g - f* ⊕ g*‖_{L^∞(μ⊗ν)}` and `‖DΓ(f, g)‖` the norm of `quadraticDualGradient` in
 `L²(μ) × L²(ν)`, `‖f ⊕ g - f* ⊕ g*‖_{L²(μ⊗ν)} ≤ γ_ε max(M, ε) ‖DΓ(f, g)‖` and
 `‖DΓ(f, g)‖² ≥ (QOT_ε - Γ(f, g))/(γ_ε max(M, ε))`, `QOT_ε = C_ε + ε/2`. -/
-theorem quadratic_errorBound_and_polyakLojasiewicz (hd : 1 ≤ d) {μ ν : Measure E}
+theorem quadratic_errorBound_and_polyakLojasiewicz (hd : 1 ≤ d)
+    {μ ν : Measure (EuclideanSpace ℝ (Fin d))}
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] {lam Lam : ℝ} (hlam : 0 < lam)
     (hlamLam : lam ≤ Lam) (hμconv : Convex ℝ μ.support) (hμcpt : IsCompact μ.support)
     (hμac : μ ≪ volume)
-    (hdens : ∀ᵐ x ∂(volume : Measure E), x ∈ μ.support →
+    (hdens : ∀ᵐ x ∂(volume : Measure (EuclideanSpace ℝ (Fin d))), x ∈ μ.support →
       lam ≤ (μ.rnDeriv volume x).toReal ∧ (μ.rnDeriv volume x).toReal ≤ Lam)
-    (hνcpt : IsCompact ν.support) {c : E × E → ℝ} {L : ℝ≥0} (hL : 0 < L)
-    (hc : LipschitzWith L fun z : WithLp 2 (E × E) ↦ c (WithLp.ofLp z))
+    (hνcpt : IsCompact ν.support) {c : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d) → ℝ}
+      {L : ℝ≥0} (hL : 0 < L)
+    (hc : LipschitzWith L fun z : WithLp 2 (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d)) ↦ c
+      (WithLp.ofLp z))
     (lb : IntegrableSplitLowerBound (fun z ↦ (c z : EReal)) μ ν) {ε : ℝ≥0} (hε : 0 < ε)
     {δμ : ℝ} (hδμ : 0 < δμ) (hδμ1 : δμ ≤ 1)
     (hball : ∀ x ∈ μ.support, ∀ r : ℝ, 0 < r → δμ * min (r ^ d) 1 ≤ (μ (Metric.ball x r)).toReal)
-    {fs gs : E → ℝ} (hfs : LipschitzWith L fs) (hgs : LipschitzWith L gs)
+    {fs gs : EuclideanSpace ℝ (Fin d) → ℝ} (hfs : LipschitzWith L fs) (hgs : LipschitzWith L gs)
     (hfoc₁ : ∀ x, ∫ y, max (fs x + gs y - c (x, y)) 0 ∂ν = ε)
     (hfoc₂ : ∀ y, ∫ x, max (fs x + gs y - c (x, y)) 0 ∂μ = ε)
-    {f g : E → ℝ} (hf : IsBoundedMeasurable f) (hg : IsBoundedMeasurable g) :
+    {f g : EuclideanSpace ℝ (Fin d) → ℝ} (hf : IsBoundedMeasurable f) (hg : IsBoundedMeasurable g) :
     let γ : ℝ := 16 * δμ⁻¹ * max (8 * L / ε) 1 ^ d * (Lam ^ 2 / lam ^ 2) *
       (⌈8 * L * Metric.diam μ.support / ε⌉₊ : ℝ) ^ (d + 2) /
         ⨅ y : ν.support, (ν (Metric.ball ↑y (ε / (8 * L)))).toReal
-    let M : ℝ := (eLpNorm (fun z : E × E ↦ f z.1 + g z.2 - (fs z.1 + gs z.2)) ∞ (μ.prod ν)).toReal
+    let M : ℝ :=
+      (eLpNorm
+        (fun z : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d) ↦ f z.1 + g z.2 -
+          (fs z.1 + gs z.2)) ∞ (μ.prod ν)).toReal
     let D : ℝ := √((eLpNorm (quadraticDualGradient ε c μ ν f g).1 2 μ).toReal ^ 2 +
       (eLpNorm (quadraticDualGradient ε c μ ν f g).2 2 ν).toReal ^ 2)
-    (eLpNorm (fun z : E × E ↦ f z.1 + g z.2 - (fs z.1 + gs z.2)) 2 (μ.prod ν)).toReal ≤
+    (eLpNorm
+      (fun z : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d) ↦ f z.1 + g z.2 -
+        (fs z.1 + gs z.2)) 2 (μ.prod ν)).toReal ≤
         γ * max M ε * D ∧
       ((regularizedTransportCost quadPenalty ε (fun z ↦ (c z : EReal)) μ ν (μ.prod ν) lb).toReal +
           ε / 2 - (quadraticDualValue ε c μ ν μ ν f g).toReal) / (γ * max M ε) ≤ D ^ 2 := by
@@ -2328,17 +2372,19 @@ section Rates
 
 variable {d : ℕ}
 
-set_option hygiene false in
-local notation "E" => EuclideanSpace ℝ (Fin d)
+-- In this section the docstrings write `E` for `EuclideanSpace ℝ (Fin d)`.
 
-variable {μ ν : Measure E} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] {lam Lam : ℝ}
-  {c : E × E → ℝ} {L : ℝ≥0} {ε : ℝ≥0} {δμ : ℝ} {fs gs : E → ℝ}
+variable {μ ν : Measure (EuclideanSpace ℝ (Fin d))} [IsProbabilityMeasure μ]
+    [IsProbabilityMeasure ν] {lam Lam : ℝ}
+  {c : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d) → ℝ} {L : ℝ≥0} {ε : ℝ≥0} {δμ : ℝ}
+    {fs gs : EuclideanSpace ℝ (Fin d) → ℝ}
   (hd : 1 ≤ d) (hlam : 0 < lam) (hlamLam : lam ≤ Lam) (hμconv : Convex ℝ μ.support)
   (hμcpt : IsCompact μ.support) (hμac : μ ≪ volume)
-  (hdens : ∀ᵐ x ∂(volume : Measure E), x ∈ μ.support →
+  (hdens : ∀ᵐ x ∂(volume : Measure (EuclideanSpace ℝ (Fin d))), x ∈ μ.support →
     lam ≤ (μ.rnDeriv volume x).toReal ∧ (μ.rnDeriv volume x).toReal ≤ Lam)
   (hνcpt : IsCompact ν.support) (hL : 0 < L)
-  (hc : LipschitzWith L fun z : WithLp 2 (E × E) ↦ c (WithLp.ofLp z)) (hε : 0 < ε)
+  (hc : LipschitzWith L fun z : WithLp 2 (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d)) ↦ c
+    (WithLp.ofLp z)) (hε : 0 < ε)
   (hδμ : 0 < δμ) (hδμ1 : δμ ≤ 1)
   (hball : ∀ x ∈ μ.support, ∀ r : ℝ, 0 < r → δμ * min (r ^ d) 1 ≤ (μ (Metric.ball x r)).toReal)
   (hfs : LipschitzWith L fs) (hgs : LipschitzWith L gs)
@@ -2353,23 +2399,31 @@ measurable `(f₀, g₀)`, `η ∈ (0, ε)` and `n ≥ 1`, with `M₀ = ‖f₀ 
 iterates stay within `2M₀` of the potentials in `L^∞(μ ⊗ ν)`, `Δ_n ≤ (1 - q)^n Δ_0` with
 `q = η(1 - η/ε)/(γ_ε max(2M₀, ε))`, and
 `‖f_n ⊕ g_n - f* ⊕ g*‖²_{L²} ≤ γ_ε² max(2M₀, ε)² Δ_0 (1 - q)^n/(η(1 - η/ε))`. -/
-theorem quadraticGradientAscent_linear_rate {f₀ g₀ : E → ℝ} (hf₀ : IsBoundedMeasurable f₀)
+theorem quadraticGradientAscent_linear_rate {f₀ g₀ : EuclideanSpace ℝ (Fin d) → ℝ}
+    (hf₀ : IsBoundedMeasurable f₀)
     (hg₀ : IsBoundedMeasurable g₀) {η : ℝ} (hη : 0 < η) (hηε : η < ε) {n : ℕ} (hn : 1 ≤ n) :
     let γ : ℝ := 16 * δμ⁻¹ * max (8 * L / ε) 1 ^ d * (Lam ^ 2 / lam ^ 2) *
       (⌈8 * L * Metric.diam μ.support / ε⌉₊ : ℝ) ^ (d + 2) /
         ⨅ y : ν.support, (ν (Metric.ball ↑y (ε / (8 * L)))).toReal
-    let p : ℕ → (E → ℝ) × (E → ℝ) := quadraticGradientAscent ε c μ ν η f₀ g₀
+    let p : ℕ → (EuclideanSpace ℝ (Fin d) → ℝ) ×
+      (EuclideanSpace ℝ (Fin d) → ℝ) := quadraticGradientAscent ε c μ ν η f₀ g₀
     let QOT : ℝ :=
       (regularizedTransportCost quadPenalty ε (fun z ↦ (c z : EReal)) μ ν (μ.prod ν) lb).toReal +
         ε / 2
     let Δ : ℕ → ℝ := fun k ↦ QOT - (quadraticDualValue ε c μ ν μ ν (p k).1 (p k).2).toReal
     let M₀ : ℝ :=
-      (eLpNorm (fun z : E × E ↦ f₀ z.1 + g₀ z.2 - (fs z.1 + gs z.2)) ∞ (μ.prod ν)).toReal
+      (eLpNorm
+        (fun z : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d) ↦ f₀ z.1 + g₀ z.2 -
+          (fs z.1 + gs z.2)) ∞ (μ.prod ν)).toReal
     let q : ℝ := η * (1 - η / ε) / (γ * max (2 * M₀) ε)
-    (eLpNorm (fun z : E × E ↦ (p n).1 z.1 + (p n).2 z.2 - (fs z.1 + gs z.2)) ∞
+    (eLpNorm
+      (fun z : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d) ↦ (p n).1 z.1 + (p n).2 z.2 -
+        (fs z.1 + gs z.2)) ∞
         (μ.prod ν)).toReal ≤ 2 * M₀ ∧
       Δ n ≤ (1 - q) ^ n * Δ 0 ∧
-      (eLpNorm (fun z : E × E ↦ (p n).1 z.1 + (p n).2 z.2 - (fs z.1 + gs z.2)) 2
+      (eLpNorm
+        (fun z : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d) ↦ (p n).1 z.1 + (p n).2 z.2 -
+          (fs z.1 + gs z.2)) 2
           (μ.prod ν)).toReal ^ 2 ≤
         γ ^ 2 * max (2 * M₀) ε ^ 2 * Δ 0 * (1 - q) ^ n / (η * (1 - η / ε)) := by
   sorry
@@ -2381,13 +2435,14 @@ by `ε/2`: with `(φ_n, ψ_n) = regularizedSinkhorn quadPenalty ε c μ ν (g₀
 (PL paper, Corollary 2.7), `‖g_{n+1} - g*‖_{L^∞(ν)} ≤ ‖f_n - f*‖_{L^∞(μ)} ≤ ‖g_n - g*‖_{L^∞(ν)}
 ≤ ‖g₀ - g*‖_{L^∞(ν)}`, `Δ_n ≤ (1 - q)^n Δ_0` with `q = ε/(2γ_ε max(2‖g₀ - g*‖_{L^∞(ν)}, ε))`, and
 `‖f_n ⊕ g_n - f* ⊕ g*‖²_{L²} ≤ 2γ_ε² max(2‖g₀ - g*‖_{L^∞(ν)}, ε)² Δ_0 (1 - q)^n/ε`. -/
-theorem coordinateAscent_linear_rate {g₀ : E → ℝ} (hg₀ : IsBoundedMeasurable g₀) (n : ℕ) :
+theorem coordinateAscent_linear_rate {g₀ : EuclideanSpace ℝ (Fin d) → ℝ}
+    (hg₀ : IsBoundedMeasurable g₀) (n : ℕ) :
     let γ : ℝ := 16 * δμ⁻¹ * max (8 * L / ε) 1 ^ d * (Lam ^ 2 / lam ^ 2) *
       (⌈8 * L * Metric.diam μ.support / ε⌉₊ : ℝ) ^ (d + 2) /
         ⨅ y : ν.support, (ν (Metric.ball ↑y (ε / (8 * L)))).toReal
-    let F : ℕ → E → ℝ := fun k x ↦
+    let F : ℕ → EuclideanSpace ℝ (Fin d) → ℝ := fun k x ↦
       (regularizedSinkhorn quadPenalty ε c μ ν (fun y ↦ g₀ y - ε / 2) k).1 x + ε / 2
-    let G : ℕ → E → ℝ := fun k y ↦
+    let G : ℕ → EuclideanSpace ℝ (Fin d) → ℝ := fun k y ↦
       (regularizedSinkhorn quadPenalty ε c μ ν (fun y ↦ g₀ y - ε / 2) k).2 y + ε / 2
     let QOT : ℝ :=
       (regularizedTransportCost quadPenalty ε (fun z ↦ (c z : EReal)) μ ν (μ.prod ν) lb).toReal +
@@ -2402,7 +2457,9 @@ theorem coordinateAscent_linear_rate {g₀ : E → ℝ} (hg₀ : IsBoundedMeasur
       (eLpNorm (fun x ↦ F n x - fs x) ∞ μ).toReal ≤ (eLpNorm (fun y ↦ G n y - gs y) ∞ ν).toReal ∧
       (eLpNorm (fun y ↦ G n y - gs y) ∞ ν).toReal ≤ D₀ ∧
       Δ n ≤ (1 - q) ^ n * Δ 0 ∧
-      (eLpNorm (fun z : E × E ↦ F n z.1 + G n z.2 - (fs z.1 + gs z.2)) 2 (μ.prod ν)).toReal ^ 2 ≤
+      (eLpNorm
+        (fun z : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d) ↦ F n z.1 + G n z.2 -
+          (fs z.1 + gs z.2)) 2 (μ.prod ν)).toReal ^ 2 ≤
         2 * γ ^ 2 * max (2 * D₀) ε ^ 2 * Δ 0 * (1 - q) ^ n / ε := by
   sorry
 
@@ -2411,26 +2468,31 @@ bounded measurable `(f₀, g₀)` and `η ∈ (0, ε/√2)`, the larger of `‖f
 `‖g_n - g*‖_{L^∞(ν)}` does not increase, `Δ_n ≤ (1 - q)^n Δ_0` with
 `q = η(1 - η/(2ε))/(2γ_ε max(2M₀, ε))`, and
 `‖f_n ⊕ g_n - f* ⊕ g*‖²_{L²} ≤ 2γ_ε² max(2M₀, ε)² Δ_0 (1 - q)^n/(η(1 - η/(2ε)))`. -/
-theorem quadraticCoordinateGradientAscent_linear_rate {f₀ g₀ : E → ℝ}
+theorem quadraticCoordinateGradientAscent_linear_rate {f₀ g₀ : EuclideanSpace ℝ (Fin d) → ℝ}
     (hf₀ : IsBoundedMeasurable f₀) (hg₀ : IsBoundedMeasurable g₀) {η : ℝ} (hη : 0 < η)
     (hηε : η < ε / √2) (n : ℕ) :
     let γ : ℝ := 16 * δμ⁻¹ * max (8 * L / ε) 1 ^ d * (Lam ^ 2 / lam ^ 2) *
       (⌈8 * L * Metric.diam μ.support / ε⌉₊ : ℝ) ^ (d + 2) /
         ⨅ y : ν.support, (ν (Metric.ball ↑y (ε / (8 * L)))).toReal
-    let p : ℕ → (E → ℝ) × (E → ℝ) := quadraticCoordinateGradientAscent ε c μ ν η f₀ g₀
+    let p : ℕ → (EuclideanSpace ℝ (Fin d) → ℝ) ×
+      (EuclideanSpace ℝ (Fin d) → ℝ) := quadraticCoordinateGradientAscent ε c μ ν η f₀ g₀
     let QOT : ℝ :=
       (regularizedTransportCost quadPenalty ε (fun z ↦ (c z : EReal)) μ ν (μ.prod ν) lb).toReal +
         ε / 2
     let Δ : ℕ → ℝ := fun k ↦ QOT - (quadraticDualValue ε c μ ν μ ν (p k).1 (p k).2).toReal
     let M₀ : ℝ :=
-      (eLpNorm (fun z : E × E ↦ f₀ z.1 + g₀ z.2 - (fs z.1 + gs z.2)) ∞ (μ.prod ν)).toReal
+      (eLpNorm
+        (fun z : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d) ↦ f₀ z.1 + g₀ z.2 -
+          (fs z.1 + gs z.2)) ∞ (μ.prod ν)).toReal
     let q : ℝ := η * (1 - η / (2 * ε)) / (2 * γ * max (2 * M₀) ε)
     max (eLpNorm (fun x ↦ (p (n + 1)).1 x - fs x) ∞ μ).toReal
         (eLpNorm (fun y ↦ (p (n + 1)).2 y - gs y) ∞ ν).toReal ≤
       max (eLpNorm (fun x ↦ (p n).1 x - fs x) ∞ μ).toReal
         (eLpNorm (fun y ↦ (p n).2 y - gs y) ∞ ν).toReal ∧
       Δ n ≤ (1 - q) ^ n * Δ 0 ∧
-      (eLpNorm (fun z : E × E ↦ (p n).1 z.1 + (p n).2 z.2 - (fs z.1 + gs z.2)) 2
+      (eLpNorm
+        (fun z : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d) ↦ (p n).1 z.1 + (p n).2 z.2 -
+          (fs z.1 + gs z.2)) 2
           (μ.prod ν)).toReal ^ 2 ≤
         2 * γ ^ 2 * max (2 * M₀) ε ^ 2 * Δ 0 * (1 - q) ^ n / (η * (1 - η / (2 * ε))) := by
   sorry
@@ -2693,25 +2755,29 @@ section PotentialStability
 
 variable {d : ℕ}
 
-set_option hygiene false in
-local notation "E" => EuclideanSpace ℝ (Fin d)
+-- In this section the docstrings write `E` for `EuclideanSpace ℝ (Fin d)`.
 
-variable {μ ν μ' ν' : Measure E} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
+variable {μ ν μ' ν' : Measure (EuclideanSpace ℝ (Fin d))} [IsProbabilityMeasure μ]
+    [IsProbabilityMeasure ν]
   [IsProbabilityMeasure μ'] [IsProbabilityMeasure ν'] {lam Lam : ℝ}
-  {c c' : E × E → ℝ} {L : ℝ≥0} {ε ε' : ℝ≥0} {δμ : ℝ} {f g f' g' : E → ℝ}
+  {c c' : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d) → ℝ} {L : ℝ≥0} {ε ε' : ℝ≥0} {δμ : ℝ}
+    {f g f' g' : EuclideanSpace ℝ (Fin d) → ℝ}
   (hd : 1 ≤ d) (hlam : 0 < lam) (hlamLam : lam ≤ Lam) (hμconv : Convex ℝ μ.support)
   (hμcpt : IsCompact μ.support) (hμac : μ ≪ volume)
-  (hdens : ∀ᵐ x ∂(volume : Measure E), x ∈ μ.support →
+  (hdens : ∀ᵐ x ∂(volume : Measure (EuclideanSpace ℝ (Fin d))), x ∈ μ.support →
     lam ≤ (μ.rnDeriv volume x).toReal ∧ (μ.rnDeriv volume x).toReal ≤ Lam)
   (hνcpt : IsCompact ν.support) (hL : 0 < L)
-  (hc : LipschitzWith L fun z : WithLp 2 (E × E) ↦ c (WithLp.ofLp z)) (hε : 0 < ε)
+  (hc : LipschitzWith L fun z : WithLp 2 (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d)) ↦ c
+    (WithLp.ofLp z)) (hε : 0 < ε)
   (hδμ : 0 < δμ) (hδμ1 : δμ ≤ 1)
   (hball : ∀ x ∈ μ.support, ∀ r : ℝ, 0 < r → δμ * min (r ^ d) 1 ≤ (μ (Metric.ball x r)).toReal)
   (hf : LipschitzWith L f) (hg : LipschitzWith L g)
   (hfoc₁ : ∀ x, ∫ y, max (f x + g y - c (x, y)) 0 ∂ν = ε)
   (hfoc₂ : ∀ y, ∫ x, max (f x + g y - c (x, y)) 0 ∂μ = ε)
-  (hμ' : MemLp (fun x : E ↦ x) 2 μ') (hν' : MemLp (fun y : E ↦ y) 2 ν')
-  (hc' : LipschitzWith L fun z : WithLp 2 (E × E) ↦ c' (WithLp.ofLp z)) (hε' : 0 < ε')
+  (hμ' : MemLp (fun x : EuclideanSpace ℝ (Fin d) ↦ x) 2 μ')
+    (hν' : MemLp (fun y : EuclideanSpace ℝ (Fin d) ↦ y) 2 ν')
+  (hc' : LipschitzWith L fun z : WithLp 2 (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d)) ↦ c'
+    (WithLp.ofLp z)) (hε' : 0 < ε')
   (hf' : LipschitzWith L f') (hg' : LipschitzWith L g')
   (hfoc₁' : ∀ x, ∫ y, max (f' x + g' y - c' (x, y)) 0 ∂ν' = ε')
   (hfoc₂' : ∀ y, ∫ x, max (f' x + g' y - c' (x, y)) 0 ∂μ' = ε')
@@ -2740,7 +2806,9 @@ theorem quadratic_potentials_stability :
         (wassersteinEDist 1 ν ν').toReal ^ 2) +
       (eLpNorm (fun z ↦ c z - c' z) 2 (μ.prod ν)).toReal + |(ε : ℝ) - ε'|
     let L2 : ℝ :=
-      (eLpNorm (fun z : E × E ↦ f z.1 + g z.2 - (f' z.1 + g' z.2)) 2 (μ.prod ν)).toReal
+      (eLpNorm
+        (fun z : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d) ↦ f z.1 + g z.2 -
+          (f' z.1 + g' z.2)) 2 (μ.prod ν)).toReal
     let S : ℝ := ⨆ z ∈ μ.support ×ˢ ν.support, |f z.1 + g z.2 - (f' z.1 + g' z.2)|
     L2 ≤ γ / ε * max S ε * Δ ∧
       (∀ δ : ℝ, 0 < δ → Δ < min δ ε * √(ϑ δ) / (2 * γ) → S < δ) ∧
@@ -2754,7 +2822,7 @@ theorem quadratic_potentials_stability :
 `a = ∫ (g' - g) dν`, `‖f - f' - a‖_𝒳 ≤ (1 + γ_ε) q̂_ε⁻¹ Δ_*`,
 `‖g - g' + a‖_𝒴 ≤ (1 + γ_ε) κ̂_ε⁻¹ Δ_*` and `‖h - h'‖_{𝒳×𝒴} ≤ (1 + γ_ε)(q̂_ε⁻¹ + κ̂_ε⁻¹) Δ_*`.
 The norms are suprema over the sets. -/
-theorem quadratic_potentials_uniform_stability {𝒳 𝒴 : Set E}
+theorem quadratic_potentials_uniform_stability {𝒳 𝒴 : Set (EuclideanSpace ℝ (Fin d))}
     (h𝒳 : μ.support ∪ μ'.support ⊆ 𝒳) (h𝒴 : ν.support ∪ ν'.support ⊆ 𝒴) :
     let γ : ℝ := 16 * δμ⁻¹ * max (8 * L / ε) 1 ^ d * (Lam ^ 2 / lam ^ 2) *
       (⌈8 * L * Metric.diam μ.support / ε⌉₊ : ℝ) ^ (d + 2) /
@@ -2810,28 +2878,33 @@ section ClassD
 
 variable {d : ℕ}
 
-set_option hygiene false in
-local notation "E" => EuclideanSpace ℝ (Fin d)
+-- In this section the docstrings write `E` for `EuclideanSpace ℝ (Fin d)`.
 
-variable {μ ν μ' ν' : Measure E} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
+variable {μ ν μ' ν' : Measure (EuclideanSpace ℝ (Fin d))} [IsProbabilityMeasure μ]
+    [IsProbabilityMeasure ν]
   [IsProbabilityMeasure μ'] [IsProbabilityMeasure ν']
-  {c c' : E × E → ℝ} {L : ℝ≥0} {ε ε' ε₀ D lam₀ Lam₀ δ₀ q₀ : ℝ} {f g f' g' : E → ℝ}
+  {c c' : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d) → ℝ} {L : ℝ≥0}
+    {ε ε' ε₀ D lam₀ Lam₀ δ₀ q₀ : ℝ} {f g f' g' : EuclideanSpace ℝ (Fin d) → ℝ}
   (hd : 1 ≤ d) (hL : 0 < L) (hε₀ : 0 < ε₀) (hD : 0 < D) (hlam₀ : 0 < lam₀) (hlamLam₀ : lam₀ ≤ Lam₀)
   (hδ₀ : 0 < δ₀) (hδ₀1 : δ₀ ≤ 1) (hq₀ : 0 < q₀) (hq₀1 : q₀ ≤ 1)
   -- the first datum is in the class `𝔇(ε₀, D, L, λ₀, Λ₀, δ₀, q₀)`
-  (hε : ε₀ ≤ ε) (hc : LipschitzWith L fun z : WithLp 2 (E × E) ↦ c (WithLp.ofLp z))
+  (hε : ε₀ ≤ ε)
+    (hc : LipschitzWith L fun z : WithLp 2 (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d)) ↦ c
+      (WithLp.ofLp z))
   (hμcpt : IsCompact μ.support) (hμconv : Convex ℝ μ.support)
   (hμdiam : Metric.diam μ.support ≤ D) (hμac : μ ≪ volume)
-  (hdens : ∀ᵐ x ∂(volume : Measure E), x ∈ μ.support →
+  (hdens : ∀ᵐ x ∂(volume : Measure (EuclideanSpace ℝ (Fin d))), x ∈ μ.support →
     lam₀ ≤ (μ.rnDeriv volume x).toReal ∧ (μ.rnDeriv volume x).toReal ≤ Lam₀)
   (hball : ∀ x ∈ μ.support, ∀ r : ℝ, 0 < r → δ₀ * min (r ^ d) 1 ≤ (μ (Metric.ball x r)).toReal)
   (hνcpt : IsCompact ν.support)
   (hq : q₀ ≤ ⨅ y : ν.support, (ν (Metric.ball ↑y (ε₀ / (8 * L)))).toReal)
   -- the second datum is in the same class
-  (hε' : ε₀ ≤ ε') (hc' : LipschitzWith L fun z : WithLp 2 (E × E) ↦ c' (WithLp.ofLp z))
+  (hε' : ε₀ ≤ ε')
+    (hc' : LipschitzWith L fun z : WithLp 2
+      (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d)) ↦ c' (WithLp.ofLp z))
   (hμcpt' : IsCompact μ'.support) (hμconv' : Convex ℝ μ'.support)
   (hμdiam' : Metric.diam μ'.support ≤ D) (hμac' : μ' ≪ volume)
-  (hdens' : ∀ᵐ x ∂(volume : Measure E), x ∈ μ'.support →
+  (hdens' : ∀ᵐ x ∂(volume : Measure (EuclideanSpace ℝ (Fin d))), x ∈ μ'.support →
     lam₀ ≤ (μ'.rnDeriv volume x).toReal ∧ (μ'.rnDeriv volume x).toReal ≤ Lam₀)
   (hball' : ∀ x ∈ μ'.support, ∀ r : ℝ, 0 < r →
     δ₀ * min (r ^ d) 1 ≤ (μ' (Metric.ball x r)).toReal)
@@ -2856,7 +2929,7 @@ quantity `Δ` of `quadratic_potentials_stability` with the norms of `L²(μ ⊗ 
 and `L²(μ̄)`, `μ̄ = (μ ⊗ ν + μ' ⊗ ν')/2`: if `max(Δ, Δ') < η_𝔇` then
 `‖h - h'‖_{L²(μ⊗ν)} ≤ γ_𝔇 Δ`, `‖h - h'‖_{L²(μ'⊗ν')} ≤ γ_𝔇 Δ'`, `‖h - h'‖_{L²(μ̄)} ≤ γ_𝔇 Δ̄`; and if
 `Δ_* < η*_𝔇` then `‖h - h'‖_{𝒳×𝒴} ≤ C_𝔇 Δ_*`. -/
-theorem quadratic_potentials_stability_classD {𝒳 𝒴 : Set E}
+theorem quadratic_potentials_stability_classD {𝒳 𝒴 : Set (EuclideanSpace ℝ (Fin d))}
     (h𝒳 : μ.support ∪ μ'.support ⊆ 𝒳) (h𝒴 : ν.support ∪ ν'.support ⊆ 𝒴) :
     let γD : ℝ := 16 * δ₀⁻¹ * max (8 * L / ε₀) 1 ^ d * (Lam₀ ^ 2 / lam₀ ^ 2) *
       (⌈8 * L * D / ε₀⌉₊ : ℝ) ^ (d + 2) / q₀
@@ -2867,12 +2940,14 @@ theorem quadratic_potentials_stability_classD {𝒳 𝒴 : Set E}
     let CD : ℝ := (1 + γD) * (q₀⁻¹ + κD⁻¹)
     let W : ℝ := 2 * L * √((wassersteinEDist 1 μ μ').toReal ^ 2 +
       (wassersteinEDist 1 ν ν').toReal ^ 2)
-    let μbar : Measure (E × E) := (2 : ℝ≥0∞)⁻¹ • (μ.prod ν + μ'.prod ν')
+    let μbar : Measure (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d)) := (2 : ℝ≥0∞)⁻¹ •
+      (μ.prod ν + μ'.prod ν')
     let Δ : ℝ := W + (eLpNorm (fun z ↦ c z - c' z) 2 (μ.prod ν)).toReal + |ε - ε'|
     let Δ' : ℝ := W + (eLpNorm (fun z ↦ c z - c' z) 2 (μ'.prod ν')).toReal + |ε - ε'|
     let Δbar : ℝ := W + (eLpNorm (fun z ↦ c z - c' z) 2 μbar).toReal + |ε - ε'|
     let Δs : ℝ := W + (⨆ z ∈ 𝒳 ×ˢ 𝒴, |c z - c' z|) + |ε - ε'|
-    let H : E × E → ℝ := fun z ↦ f z.1 + g z.2 - (f' z.1 + g' z.2)
+    let H : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d) → ℝ := fun z ↦ f z.1 + g z.2 -
+      (f' z.1 + g' z.2)
     (max Δ Δ' < ηD →
       (eLpNorm H 2 (μ.prod ν)).toReal ≤ γD * Δ ∧ (eLpNorm H 2 (μ'.prod ν')).toReal ≤ γD * Δ' ∧
         (eLpNorm H 2 μbar).toReal ≤ γD * Δbar) ∧
@@ -2885,7 +2960,8 @@ with optimal couplings `π`, `π'` and optimal densities `ζ = (h - c)₊/ε`, `
 `W₁(π, π') ≤ D_* Δ̂/2 + √2 ((A + A')/2 + ((√2 + 1) L D_*/4)(1/ε + 1/ε')) Δ_W`, with the README's
 `Δ_W`, `Δ_TV`, `A`, `A'`, `D_*` and `Δ̂`; `‖σ - σ'‖_TV = sup_A |σ(A) - σ'(A)|` over measurable
 `A`, and `W₁` on `E × E` is taken for the metric of `WithLp 2 (E × E)`. -/
-theorem optimal_coupling_stability_classD {π π' : Measure (E × E)}
+theorem optimal_coupling_stability_classD
+    {π π' : Measure (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d))}
     (lb : IntegrableSplitLowerBound (fun z ↦ (c z : EReal)) μ ν)
     (lb' : IntegrableSplitLowerBound (fun z ↦ (c' z : EReal)) μ' ν')
     (hπ : IsRegularizedOptimal quadPenalty ε.toNNReal (fun z ↦ (c z : EReal)) π μ ν (μ.prod ν)
@@ -2897,25 +2973,30 @@ theorem optimal_coupling_stability_classD {π π' : Measure (E × E)}
     let ϑD : ℝ := δ₀ * min ((ε₀ / (8 * L)) ^ d) 1 * q₀
     let ηD : ℝ := ε₀ * √ϑD / (2 * γD)
     let W : ℝ := √((wassersteinEDist 1 μ μ').toReal ^ 2 + (wassersteinEDist 1 ν ν').toReal ^ 2)
-    let μbar : Measure (E × E) := (2 : ℝ≥0∞)⁻¹ • (μ.prod ν + μ'.prod ν')
+    let μbar : Measure (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d)) := (2 : ℝ≥0∞)⁻¹ •
+      (μ.prod ν + μ'.prod ν')
     let Δ : ℝ := 2 * L * W + (eLpNorm (fun z ↦ c z - c' z) 2 (μ.prod ν)).toReal + |ε - ε'|
     let Δ' : ℝ := 2 * L * W + (eLpNorm (fun z ↦ c z - c' z) 2 (μ'.prod ν')).toReal + |ε - ε'|
     let Δbar : ℝ := 2 * L * W + (eLpNorm (fun z ↦ c z - c' z) 2 μbar).toReal + |ε - ε'|
-    let TV : Measure E → Measure E → ℝ := fun σ σ' ↦
-      ⨆ (A : Set E) (_ : MeasurableSet A), |(σ A).toReal - (σ' A).toReal|
+    let TV : Measure (EuclideanSpace ℝ (Fin d)) → Measure (EuclideanSpace ℝ (Fin d)) →
+      ℝ := fun σ σ' ↦
+      ⨆ (A : Set (EuclideanSpace ℝ (Fin d))) (_ : MeasurableSet A), |(σ A).toReal - (σ' A).toReal|
     let ΔTV : ℝ := TV μ μ' + TV ν ν'
-    let G : Set (E × E) := (μ.support ∪ μ'.support) ×ˢ (ν.support ∪ ν'.support)
+    let G : Set (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d)) := (μ.support ∪ μ'.support) ×ˢ
+      (ν.support ∪ ν'.support)
     let A : ℝ := 1 + 6 * (⨆ z ∈ G, |c z|) / ε
     let A' : ℝ := 1 + 6 * (⨆ z ∈ G, |c' z|) / ε'
     let Ds : ℝ := Metric.diam (WithLp.toLp 2 '' ((μ.support ×ˢ ν.support) ∪
-      (μ'.support ×ˢ ν'.support)) : Set (WithLp 2 (E × E)))
+      (μ'.support ×ˢ ν'.support)) : Set
+        (WithLp 2 (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d))))
     let cL2 : ℝ := (eLpNorm (fun z ↦ c z - c' z) 2 μbar).toReal
     let Δhat : ℝ := min ((γD * Δbar + cL2 + A' * |ε - ε'|) / ε)
       ((γD * Δbar + cL2 + A * |ε - ε'|) / ε')
     max Δ Δ' < ηD →
       (eLpNorm (fun z ↦ max (f z.1 + g z.2 - c z) 0 / ε -
         max (f' z.1 + g' z.2 - c' z) 0 / ε') 2 μbar).toReal ≤ Δhat ∧
-      (⨆ (B : Set (E × E)) (_ : MeasurableSet B), |(π B).toReal - (π' B).toReal|) ≤
+      (⨆ (B : Set (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d))) (_ : MeasurableSet B),
+        |(π B).toReal - (π' B).toReal|) ≤
         Δhat / 2 + (A + A') / 2 * ΔTV ∧
       (wassersteinEDist 1 (π.map (WithLp.toLp 2)) (π'.map (WithLp.toLp 2))).toReal ≤
         Ds * Δhat / 2 +
@@ -2929,8 +3010,10 @@ theorem optimal_coupling_stability_classD {π π' : Measure (E × E)}
 `δ_* = C_𝔇 Δ_* + ‖c - c'‖_{𝒳×𝒴}`: if `Δ_* < η*_𝔇` then
 `hausdorffDist Σ Σ' ≤ (1 + (√2 + 1) L/a) Δ_Ω + δ_*/a`. Distances in `E × E` are those of
 `WithLp 2 (E × E)`. -/
-theorem hausdorffDist_support_le_classD {𝒳 𝒴 : Set E} (h𝒳 : μ.support ∪ μ'.support ⊆ 𝒳)
-    (h𝒴 : ν.support ∪ ν'.support ⊆ 𝒴) {π π' : Measure (E × E)}
+theorem hausdorffDist_support_le_classD {𝒳 𝒴 : Set (EuclideanSpace ℝ (Fin d))}
+    (h𝒳 : μ.support ∪ μ'.support ⊆ 𝒳)
+    (h𝒴 : ν.support ∪ ν'.support ⊆ 𝒴)
+      {π π' : Measure (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d))}
     (lb : IntegrableSplitLowerBound (fun z ↦ (c z : EReal)) μ ν)
     (lb' : IntegrableSplitLowerBound (fun z ↦ (c' z : EReal)) μ' ν')
     (hπ : IsRegularizedOptimal quadPenalty ε.toNNReal (fun z ↦ (c z : EReal)) π μ ν (μ.prod ν)
@@ -2955,7 +3038,9 @@ theorem hausdorffDist_support_le_classD {𝒳 𝒴 : Set E} (h𝒳 : μ.support 
       Metric.hausdorffDist ν.support ν'.support ^ 2)
     let δs : ℝ := CD * Δs + ⨆ z ∈ 𝒳 ×ˢ 𝒴, |c z - c' z|
     Δs < ηsD →
-      Metric.hausdorffDist (WithLp.toLp 2 '' π.support : Set (WithLp 2 (E × E)))
+      Metric.hausdorffDist
+        (WithLp.toLp 2 '' π.support : Set
+          (WithLp 2 (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d))))
           (WithLp.toLp 2 '' π'.support) ≤
         (1 + (√2 + 1) * L / a) * ΔΩ + δs / a := by
   sorry
@@ -3126,17 +3211,18 @@ section Brenier
 
 variable {d : ℕ}
 
-set_option hygiene false in
-local notation "E" => EuclideanSpace ℝ (Fin d)
+-- In this section the docstrings write `E` for `EuclideanSpace ℝ (Fin d)`.
 
-variable {μ ν : Measure E} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] {lam Lam : ℝ}
-  {c : E × E → ℝ} {L : ℝ≥0}
+variable {μ ν : Measure (EuclideanSpace ℝ (Fin d))} [IsProbabilityMeasure μ]
+    [IsProbabilityMeasure ν] {lam Lam : ℝ}
+  {c : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d) → ℝ} {L : ℝ≥0}
   (hd : 1 ≤ d) (hlam : 0 < lam) (hlamLam : lam ≤ Lam) (hμconv : Convex ℝ μ.support)
   (hμcpt : IsCompact μ.support) (hμac : μ ≪ volume)
-  (hdens : ∀ᵐ x ∂(volume : Measure E), x ∈ μ.support →
+  (hdens : ∀ᵐ x ∂(volume : Measure (EuclideanSpace ℝ (Fin d))), x ∈ μ.support →
     lam ≤ (μ.rnDeriv volume x).toReal ∧ (μ.rnDeriv volume x).toReal ≤ Lam)
   (hνcpt : IsCompact ν.support) (hL : 0 < L)
-  (hc : LipschitzWith L fun z : WithLp 2 (E × E) ↦ c (WithLp.ofLp z))
+  (hc : LipschitzWith L fun z : WithLp 2 (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d)) ↦ c
+    (WithLp.ofLp z))
   (hcsq : ∀ z ∈ μ.support ×ˢ ν.support, c z = ‖z.1 - z.2‖ ^ 2 / 2)
   (lb : IntegrableSplitLowerBound (fun z ↦ (c z : EReal)) μ ν)
 
@@ -3146,10 +3232,11 @@ include hd hlam hlamLam hμconv hμcpt hμac hdens hνcpt hL hc hcsq
 `Ω_μ × Ω_ν`, `∫ φ₀ dμ + ∫ ψ₀ dν = C₀`) exists and is unique up to the gauge on the supports. `C₀`
 is the real value of `transportCostBddBelow`. -/
 theorem existsUnique_kantorovichPair :
-    (∃ φ₀ ψ₀ : E → ℝ, ContinuousOn φ₀ μ.support ∧ ContinuousOn ψ₀ ν.support ∧
+    (∃ φ₀ ψ₀ : EuclideanSpace ℝ (Fin d) → ℝ, ContinuousOn φ₀ μ.support ∧ ContinuousOn ψ₀ ν.support ∧
       (∀ x ∈ μ.support, ∀ y ∈ ν.support, φ₀ x + ψ₀ y ≤ c (x, y)) ∧
       ∫ x, φ₀ x ∂μ + ∫ y, ψ₀ y ∂ν = (transportCostBddBelow (fun z ↦ (c z : EReal)) μ ν lb).toReal) ∧
-    ∀ φ₀ ψ₀ φ₁ ψ₁ : E → ℝ, ContinuousOn φ₀ μ.support → ContinuousOn ψ₀ ν.support →
+    ∀ φ₀ ψ₀ φ₁ ψ₁ : EuclideanSpace ℝ (Fin d) → ℝ, ContinuousOn φ₀ μ.support →
+      ContinuousOn ψ₀ ν.support →
       ContinuousOn φ₁ μ.support → ContinuousOn ψ₁ ν.support →
       (∀ x ∈ μ.support, ∀ y ∈ ν.support, φ₀ x + ψ₀ y ≤ c (x, y)) →
       (∀ x ∈ μ.support, ∀ y ∈ ν.support, φ₁ x + ψ₁ y ≤ c (x, y)) →
@@ -3161,12 +3248,14 @@ theorem existsUnique_kantorovichPair :
 /-- 11.2 Convergence of the potentials: Lipschitz potentials `(f_ε, g_ε)` with the first-order
 conditions, normalized by `f_ε(x₀) = 0` at `x₀ ∈ Ω_μ`, converge uniformly on `Ω_μ` and `Ω_ν` as
 `ε ↓ 0` to the Kantorovich pair with `φ₀(x₀) = 0`. -/
-theorem tendstoUniformlyOn_quadratic_potentials {x₀ : E} (hx₀ : x₀ ∈ μ.support)
-    {f g : ℝ≥0 → E → ℝ} (hf : ∀ ε, 0 < ε → LipschitzWith L (f ε))
+theorem tendstoUniformlyOn_quadratic_potentials {x₀ : EuclideanSpace ℝ (Fin d)}
+    (hx₀ : x₀ ∈ μ.support)
+    {f g : ℝ≥0 → EuclideanSpace ℝ (Fin d) → ℝ} (hf : ∀ ε, 0 < ε → LipschitzWith L (f ε))
     (hg : ∀ ε, 0 < ε → LipschitzWith L (g ε))
     (hfoc₁ : ∀ ε, 0 < ε → ∀ x, ∫ y, max (f ε x + g ε y - c (x, y)) 0 ∂ν = ε)
     (hfoc₂ : ∀ ε, 0 < ε → ∀ y, ∫ x, max (f ε x + g ε y - c (x, y)) 0 ∂μ = ε)
-    (hnorm : ∀ ε, 0 < ε → f ε x₀ = 0) {φ₀ ψ₀ : E → ℝ} (hφ₀ : ContinuousOn φ₀ μ.support)
+    (hnorm : ∀ ε, 0 < ε → f ε x₀ = 0) {φ₀ ψ₀ : EuclideanSpace ℝ (Fin d) → ℝ}
+      (hφ₀ : ContinuousOn φ₀ μ.support)
     (hψ₀ : ContinuousOn ψ₀ ν.support)
     (hle : ∀ x ∈ μ.support, ∀ y ∈ ν.support, φ₀ x + ψ₀ y ≤ c (x, y))
     (hval : ∫ x, φ₀ x ∂μ + ∫ y, ψ₀ y ∂ν =
@@ -3179,21 +3268,27 @@ optimal plan `π₀` (`IsRegularizedOptimal` at `ε = 0`) and the contact set `Z
 pair: every open `U ⊇ Z` contains `spt π_ε` for all small `ε > 0`; every open set meeting
 `spt π₀` meets `spt π_ε` for all small `ε > 0`; and if `Z = spt π₀`, the Hausdorff distance of
 the supports, for the metric of `WithLp 2 (E × E)`, tends to `0`. -/
-theorem support_quadratic_optimal_tendsto {π : ℝ≥0 → Measure (E × E)}
+theorem support_quadratic_optimal_tendsto
+    {π : ℝ≥0 → Measure (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d))}
     (hπ : ∀ ε, 0 < ε →
       IsRegularizedOptimal quadPenalty ε (fun z ↦ (c z : EReal)) (π ε) μ ν (μ.prod ν) lb)
-    {π₀ : Measure (E × E)}
+    {π₀ : Measure (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d))}
     (hπ₀ : IsRegularizedOptimal quadPenalty 0 (fun z ↦ (c z : EReal)) π₀ μ ν (μ.prod ν) lb)
-    {φ₀ ψ₀ : E → ℝ} (hφ₀ : ContinuousOn φ₀ μ.support) (hψ₀ : ContinuousOn ψ₀ ν.support)
+    {φ₀ ψ₀ : EuclideanSpace ℝ (Fin d) → ℝ} (hφ₀ : ContinuousOn φ₀ μ.support)
+      (hψ₀ : ContinuousOn ψ₀ ν.support)
     (hle : ∀ x ∈ μ.support, ∀ y ∈ ν.support, φ₀ x + ψ₀ y ≤ c (x, y))
     (hval : ∫ x, φ₀ x ∂μ + ∫ y, ψ₀ y ∂ν =
       (transportCostBddBelow (fun z ↦ (c z : EReal)) μ ν lb).toReal) :
-    let Z : Set (E × E) := {z | z.1 ∈ μ.support ∧ z.2 ∈ ν.support ∧ φ₀ z.1 + ψ₀ z.2 = c z}
-    (∀ U : Set (E × E), IsOpen U → Z ⊆ U → ∀ᶠ ε in 𝓝[>] 0, (π ε).support ⊆ U) ∧
-      (∀ U : Set (E × E), IsOpen U → (U ∩ π₀.support).Nonempty →
+    let Z : Set (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d)) :=
+      {z | z.1 ∈ μ.support ∧ z.2 ∈ ν.support ∧ φ₀ z.1 + ψ₀ z.2 = c z}
+    (∀ U : Set (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d)), IsOpen U → Z ⊆ U →
+      ∀ᶠ ε in 𝓝[>] 0, (π ε).support ⊆ U) ∧
+      (∀ U : Set (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d)), IsOpen U →
+        (U ∩ π₀.support).Nonempty →
         ∀ᶠ ε in 𝓝[>] 0, (U ∩ (π ε).support).Nonempty) ∧
       (Z = π₀.support → Tendsto (fun ε ↦ Metric.hausdorffDist
-        (WithLp.toLp 2 '' (π ε).support : Set (WithLp 2 (E × E)))
+        (WithLp.toLp 2 '' (π ε).support : Set
+          (WithLp 2 (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d))))
         (WithLp.toLp 2 '' π₀.support)) (𝓝[>] 0) (𝓝 0)) := by
   sorry
 
