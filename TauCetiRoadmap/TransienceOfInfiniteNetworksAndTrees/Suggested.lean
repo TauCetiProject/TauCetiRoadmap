@@ -42,7 +42,8 @@ conductance. -/
 def IsLocallyFiniteNetwork : Prop :=
   ∀ x, (Function.support (N.cond x)).Finite
 
-/-- 1.1: a locally finite network has finite weights. -/
+/-- 1.1, sanity check of the hypothesis of Layers 1 and 2 (not a target): a locally finite
+network has finite weights. -/
 theorem IsLocallyFiniteNetwork.summable {N : ElectricalNetwork V} (hlf : IsLocallyFiniteNetwork N)
     (x : V) : Summable (N.cond x) :=
   summable_of_hasFiniteSupport (hlf x)
