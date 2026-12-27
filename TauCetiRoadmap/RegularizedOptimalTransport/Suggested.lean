@@ -2624,9 +2624,14 @@ superlinear, `C²` on `(0, ∞)` with `1 ≤ (λ₁ + λ₂ t) h''(t)` (`h''` wr
 `(∫ ρ d|π - π*|)² ≤ (4 max(λ₁, λ₂)/ε) (∫ ρ² d(μ ⊗ ν + π + π*)) (F(π) - F(π*))`, with
 `F(π) = ∫ c dπ + ε densityPenalty h π (μ ⊗ ν)` in `EReal` and `|π - π*|` the total variation of
 the signed measure `π - π*`. The instances `IsProbabilityMeasure π`, `IsProbabilityMeasure π*`,
-which follow from the coupling property, are needed to form `toSignedMeasure`. -/
-theorem lintegral_totalVariation_sq_le {c : X × Y → ℝ} (hc : Continuous c) {μ : Measure X}
-    {ν : Measure Y} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
+which follow from the coupling property, are needed to form `toSignedMeasure`. The standing
+hypotheses of §10.1 (finite `p`-th moments about `x₀`, `y₀` and growth of order `p` of `c`) make
+`F(π*)` finite; without them `F(π) - F(π*)` can be `⊤ - ⊤ = ⊥` in `EReal`. -/
+theorem lintegral_totalVariation_sq_le {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) {μ : Measure X}
+    {ν : Measure Y} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] (x₀ : X) (y₀ : Y)
+    (hμ : ∫⁻ x, edist x₀ x ^ p.toReal ∂μ < ∞) (hν : ∫⁻ y, edist y₀ y ^ p.toReal ∂ν < ∞)
+    {c : X × Y → ℝ} (hc : Continuous c) {K₀ : ℝ}
+    (hgrowth : ∀ x y, |c (x, y)| ≤ K₀ * (1 + dist x₀ x ^ p.toReal + dist y₀ y ^ p.toReal))
     (lb : IntegrableSplitLowerBound (fun z ↦ (c z : EReal)) μ ν) {ε : ℝ≥0} (hε : 0 < ε)
     {πs : Measure (X × Y)}
     (hπs : IsRegularizedOptimal h ε (fun z ↦ (c z : EReal)) πs μ ν (μ.prod ν) lb)
@@ -2680,10 +2685,11 @@ include hconv hcont h1 hsl hC2 hlam₁ hlam₂ hh'' in
 `q ∈ [1, p]` and marginals with finite `2q`-th moments, the optimal couplings satisfy
 `W_q(π*, π̃*) ≤ 2^{1/q - 1/p} Δ + K (L Δ)^{1/(2q)}`, `Δ = W_p((μ, ν), (μ̃, ν̃))`. "`K` depends
 only on `λ₁/ε`, `λ₂/ε` and the `2q`-th moments of `μ` and `ν`" is written as a function `K` of
-these four numbers, chosen before the data (the moments are about `x₀`, `y₀`). -/
+these four numbers, chosen before the data (the moments are about `x₀`, `y₀`), with values in
+`ℝ≥0`: a constant `⊤` would make the bound empty. -/
 theorem wassersteinEDist_optimal_le {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] (hp : p ≠ ∞)
     (hqp : q ≤ p) (x₀ : X) (y₀ : Y) :
-    ∃ K : ℝ → ℝ → ℝ≥0∞ → ℝ≥0∞ → ℝ≥0∞, ∀ (μ μ' : Measure X) (ν ν' : Measure Y)
+    ∃ K : ℝ → ℝ → ℝ≥0∞ → ℝ≥0∞ → ℝ≥0, ∀ (μ μ' : Measure X) (ν ν' : Measure Y)
       [IsProbabilityMeasure μ] [IsProbabilityMeasure μ'] [IsProbabilityMeasure ν]
       [IsProbabilityMeasure ν'],
       ∫⁻ x, edist x₀ x ^ p.toReal ∂μ' < ∞ → ∫⁻ y, edist y₀ y ^ p.toReal ∂ν' < ∞ →
@@ -2703,8 +2709,8 @@ theorem wassersteinEDist_optimal_le {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1
           2 ^ (1 / q.toReal - 1 / p.toReal) *
               (wassersteinEDist p μ μ' ^ p.toReal + wassersteinEDist p ν ν' ^ p.toReal) ^
                 (1 / p.toReal) +
-            K (lam₁ / ε) (lam₂ / ε) (∫⁻ x, edist x₀ x ^ (2 * q.toReal) ∂μ)
-                (∫⁻ y, edist y₀ y ^ (2 * q.toReal) ∂ν) *
+            (K (lam₁ / ε) (lam₂ / ε) (∫⁻ x, edist x₀ x ^ (2 * q.toReal) ∂μ)
+                (∫⁻ y, edist y₀ y ^ (2 * q.toReal) ∂ν) : ℝ≥0∞) *
               (ENNReal.ofReal L * (wassersteinEDist p μ μ' ^ p.toReal +
                 wassersteinEDist p ν ν' ^ p.toReal) ^ (1 / p.toReal)) ^ (1 / (2 * q.toReal)) := by
   sorry

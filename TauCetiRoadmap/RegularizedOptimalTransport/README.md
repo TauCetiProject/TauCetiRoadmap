@@ -189,8 +189,8 @@ only when its definitions carry the basic API it describes.
   the value is `∫ h(dπ/dP) dP ∈ [0, ∞]`. For `h ≥ 0` the second integral is `0` and the formula
   has the shape of Mathlib's `InformationTheory.klDiv_eq_lintegral_klFun`. The argument order is
   that of `klDiv π P`. For measures that are not probability measures the value is junk and no
-  theorem uses it. For superlinear `h` it is the `f`-divergence of `h`; the roadmap uses no
-  general `f`-divergence theory.
+  theorem uses it. For superlinear `h` it is the `f`-divergence of `h`, and §0.2 identifies it
+  with the `fDiv` of FDivergencesAndStatisticalInformation.
 * **The conjugate** is `TauCeti.penaltyConj h s = ⨆ t : Set.Ici (0 : ℝ), s * t − h t`, written
   `h*(s) = sup_{t ≥ 0} (s t − h t)`, a real supremum. For superlinear `h` the family is bounded
   above, so the supremum is a genuine one (§0.1); otherwise the value is junk and no theorem uses
@@ -1645,6 +1645,10 @@ almost-everywhere classes of `f` and `g` (§6.1). By the quadratic bound of §8.
 proof that gives `Γ(f_{n+1}, g_{n+1}) ≥ Γ(f_n, g_n) + η(1 − η/ε) ‖DΓ(f_n, g_n)‖²` is its
 sufficient decrease.
 
+`Suggested.lean` takes `LipschitzSmoothWith` and `gradientDescent` from
+`TauCetiRoadmap.FirstOrderOptimization.Suggested`, which it imports; a rename there must be
+followed here and in §9.4.
+
 *Needs:* §6.1, §8.2, §8.4; FirstOrderOptimization §1.1, §2.1.
 
 **Checks.**
@@ -1714,6 +1718,9 @@ coupling `π*(C)` of §3.1, by §3.3 and the continuity of `(h*)'`.
 `s ≤ −1`, so the matrices above can have many zero entries. `klFun` is not strongly convex on
 `[0, ∞)`, as `klFun''(t) = 1/t`, and its `(h*)' = exp` is not Lipschitz. The smooth dual of a
 strongly convex regularization is Blondel–Seguy–Rolet's.
+
+As in §9.1, `LipschitzSmoothWith` and `gradientDescent` are the declarations of
+`TauCetiRoadmap.FirstOrderOptimization.Suggested`, which `Suggested.lean` imports.
 
 *Needs:* §3.3, §3.5; FirstOrderOptimization §1.1, §2.2; Mathlib `StrongConvexOn`.
 
@@ -2655,7 +2662,7 @@ Blondel–Seguy–Rolet) and the spectral analysis of gradient descent
 * **Mathlib** has `InformationTheory.klDiv`, `InformationTheory.klFun` with its convexity,
   derivative and nonnegativity, and `InformationTheory.klDiv_eq_lintegral_klFun`. It has no
   general `f`-divergence; the roadmap FDivergencesAndStatisticalInformation owns them, and §0.2
-identifies `densityPenalty` with its `fDiv`. For a nonnegative `h`,
+  identifies `densityPenalty` with its `fDiv`. For a nonnegative `h`,
   `densityPenalty` has the shape of `klDiv_eq_lintegral_klFun`, so that its bridge to `klDiv` is
   that lemma.
 * **Statlib** (`https://github.com/stat-lib/statlib`, Apache 2.0), into which the
