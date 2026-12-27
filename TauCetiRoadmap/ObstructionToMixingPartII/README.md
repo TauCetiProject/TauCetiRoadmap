@@ -11,11 +11,11 @@ Its headline theorems:
 - *Ready gates.* A packed piece of the stock of p whose inputs contain every slot of every layer below the top one has a table ready at tolerance 1/L; the padded piece of every parade is packed, ready at 1/L and agrees with its star on the seats; and the walk is ready at 1/L, each of its nonzero entries joining a hub slot and a stage slot of one node.
 - *Stakes.* The stake of the nodes of a board agrees with its scaled price up to the factor e^(s^450) and lies between half and twice the coin, the scaled unit price; and for every one-bit step, every suite that is regular at the grid size of its source board loses stake at most A^(−100) on the nodes where it is not good.
 
-ObstructionToMixing, the first part, supplies the stages, prices, boards, rises, palettes, tiles, regular suites and lanes from which the stock of a stage is built, together with environments and the logarithmic comparison. ActivationOfProjectedProductsPartII gives the activation problems and matrix certificates that panel activation constructs, PressureLawsAndTaggedPacketsPartIV the sectors of slopes and their angular measure, and HyperfiniteLengthCategoriesPartIII the length categories and maps in which actions take their values. The cells, bricks, stocks, signed cell tables, scalars and readiness on which every layer rests are stated in Layer 0.
+ObstructionToMixing, the first part, supplies the stages, prices, boards, rises, palettes, tiles, regular suites and lanes from which the stock of a stage is built, together with environments and the logarithmic comparison. ActivationOfProjectedProductsPartII gives the activation problems and matrix certificates that panel activation constructs, PressureLawsAndTaggedPacketsPartIV the sectors of slopes and their angular measure, and the local foundations supply the length categories and maps in which actions take their values. NonstandardExtensionsAndTransfer supplies the ultrapower transfer theorem, and ValuationsOfOrderedFields supplies the growth classes and coefficient fields used by these foundations. Layer 0 states both these foundations and the cells, bricks, stocks, signed cell tables, scalars and readiness used throughout.
 
 ## How to read the build
 
-Below, Layer 0 defines cells, bricks and stocks over an environment, the tables of a stock with its signed cell tables, scalars, square law and readiness, and proves what Layer 1 uses of the sectors and masses of good cells and bricks and of the range at an entry of a signed cell table. Layer 1 defines actions, closes scalars and signed cell tables under their operations, defines pieces, panels and packs with weights of sets of slots and frame boxes, and builds the certificate of a pack, which gives panel activation. Layer 2 builds the finite stock of a stage: its layers, nodes, shares, forks, batches and slots with their counts, the hub and stage cells, the light, flash and cable bricks, and the fit of the stock to e(p). Layer 3 builds bobbins and the cable lines between them, which are packed, and proves that bridges, padded parades and the walk are ready at tolerance 1/L. Layer 4 defines stakes, switches and baskets, estimates the stakes of scenes, clips, flags and heads, balances the retained sets of a design and bounds the stake lost by a regular suite; its last section compares the roadmap with the manuscript.
+Below, Layer 0 builds internal types, legality, scales, signatures and the calculus of length categories, defines cells, bricks and stocks over an environment, the tables of a stock with its signed cell tables, scalars, square law and readiness, and proves what Layer 1 uses of the sectors and masses of good cells and bricks and of the range at an entry of a signed cell table. Layer 1 defines actions, closes scalars and signed cell tables under their operations, defines pieces, panels and packs with weights of sets of slots and frame boxes, and builds the certificate of a pack, which gives panel activation. Layer 2 builds the finite stock of a stage: its layers, nodes, shares, forks, batches and slots with their counts, the hub and stage cells, the light, flash and cable bricks, and the fit of the stock to e(p). Layer 3 builds bobbins and the cable lines between them, which are packed, and proves that bridges, padded parades and the walk are ready at tolerance 1/L. Layer 4 defines stakes, switches and baskets, estimates the stakes of scenes, clips, flags and heads, balances the retained sets of a design and bounds the stake lost by a regular suite; its last section compares the roadmap with the manuscript.
 
 ## Conventions
 
@@ -29,16 +29,16 @@ Below, Layer 0 defines cells, bricks and stocks over an environment, the tables 
   | §§16–21 | 4.16–4.21 | stakes; switches and diagonal masks; baskets; stakes of scenes; clips, flags and heads; balance and the chosen suite |
   | §22 | 4.22 | what the manuscript states |
 
-  Layer 0 continues that numbering with the sections 0.23–0.26, which are cited by these ids.
+  Layer 0 continues that numbering with the sections 0.23–0.33, which are cited by these ids.
 
 - **Sources and statuses.** OAI26TSF is the manuscript, cited by printed numbers and pages, and compared only (4.22): no route takes an input from it. OAI26lib is its formal library at commit 25d68c0; a Locators line names files under lean/OAI/NumberTheory/EllipticRank (Housing/… and Geo/…) and declarations in plain type, the library's names and not Lean names of this roadmap. Both texts are machine-written and unrefereed.
   - Every section carries a status. *T1*: the route written is complete from Mathlib, the cited sections of the named roadmaps and earlier sections, its numerical inequalities included; "T1 given ObstructionToMixing" marks a route whose inputs from that roadmap are cited sections. *T2*: the statement is exact, the route names the library's steps in order, and the detailed numerical side conditions are in the library's files named; where they could be written out here they are. *Definition*: the section only defines. 4.22 is a *comparison*.
-  - Every statement of 0.23–4.21 has a declaration with a closed term at its locator and is proved in the collection's Lean development, a statement of Layers 2–4 for the medium the library chooses; nothing is built here. The route of 0.26, the API of 1.1, the general clause 4.17(a), the passage of Layers 2–4 from that medium to every medium (the stage and the medium, below), the Checks and the worked values are written here, each with its own route.
+  - Every statement of 0.23–0.26 and 1.1–4.21 has a declaration with a closed term at its locator and is proved in the collection's Lean development, a statement of Layers 2–4 for the medium the library chooses; nothing is built here. Sections 0.27–0.33 state the general foundations for internal actions, with the collection's definitions and the generality specified at each section. The route of 0.26, the API of 1.1, the general clause 4.17(a), the passage of Layers 2–4 from that medium to every medium (the stage and the medium, below), the Checks and the worked values are written here, each with its own route.
 - **Environments and stocks (Layers 0 and 1).** e is an environment (ObstructionToMixing §0.28(a)) with its numbers d, s, zmin, M, ε and δ = ε·s^20; "valid" is its validity. For a valid e: 1000 ≤ d ≤ s^(−1/2), s ≤ 10^(−6), s^(−1000) ≤ zmin ≤ M and ε ≤ M^(−10) ≤ 1. S is a stock with e's d (0.23(d)); slots, labels, colours, cells, bricks, place(i), payload, Good, CellCone, BrickCone, travel, rectangles, core and Apart are those of 0.23, and tables, signed cell tables, scalars, identity, mul, post, pre, Missing, Square, cellSector, brickSector, activation(G, h), mass(h) and Ready(tol, G) those of 0.24; Mom = ℝ^({∗} ⊔ Axis(d)) with Axis(d) the d ballast coordinates and the six tags, tag 0 being called H. For a set X of slots, weight(X) = Σ_(x∈X) payload(place x). A table G(z, x, y) has z the target slot, x the source slot and y the label, and a signed cell table asks τ(place z) − τ(place x) = σ(brick y) on the six tags: target minus source.
 - **Logarithmic comparison.** Up(a, x, y) means 0 ≤ x ≤ e^a·y and Close(a, x, y) means Up(a, x, y) and Up(a, y, x) (ObstructionToMixing §0.28(b)), with the calculus of ObstructionToMixing §0.28(c)–(e), the sums over a finite set among it. *Witness:* Up(0, 2, 1) fails and Up(log 2, 2, 1) holds; Close(0, x, y) is x = y ≥ 0. Environments are those of the same section, so that e(p) is an environment in the sense of 0.23, the one to which Fits is applied in 2.10(c), and e(p) and the results of ObstructionToMixing cited below are read with these notions.
 - **The order of a product.** mul(a, b)(z, x) = Σ_i a(z, i)·b(i, x), so b acts first, and an action sends mul(a, b) to scalar(a)∘scalar(b). *Witness:* on two slots 0 and 1 of one colour, let a have the single nonzero entry a(1, 0) = 1 and b = diag({0}) (4.17); then mul(a, b) = a and mul(b, a) = 0, so the stated law gives scalar(a)∘scalar(b) = scalar(a) and scalar(b)∘scalar(a) = scalar(0) = 0, while the reversed law scalar(mul(x, y)) = scalar(y)∘scalar(x) would give scalar(b)∘scalar(a) = scalar(a) and scalar(a)∘scalar(b) = 0; the two hold together only when scalar(a) = 0. With E_ij the matrix unit at (i, j), the transpose u ↦ uᵀ, acting on ℤ² by left multiplication, satisfies the reversed law, as (mul(x, y))ᵀ = yᵀ·xᵀ; there scalar(b)∘scalar(a) = E₀₀·E₀₁ = E₀₁ = scalar(a) ≠ 0 and scalar(a)∘scalar(b) = E₀₁·E₀₀ = 0, so it fails the stated law.
 - **The stage, the medium and their constants (Layers 2–4).** p is a stage (ObstructionToMixing §1.1) with its natural numbers n and half and its real L; N = n, A = n^500, d = n^200, s = exp(−n^40), w = n^100, spec = n^140, e = e(p) with zmin = e^L, M = exp(L^20) and ε = exp(−L^30). Shapes, boards, hues, push, the dials P and B, price, lanes, unit, signal, count, steps, blocks, rises, the boxes and the palette of a rise, y-tiles, designs, suites, Regular, Good, bypass, media with their maps read, On, Lanes, cylinders, pool(s, i), passes, freq and the blank board, the board with every hue full and the default glyph at every hue, are ObstructionToMixing's (§§1.2–1.7, 2.8, 3.13–3.18, 4.19–4.21 and 5.24–5.27 there). A *medium* of p is fixed with p: lanes, cylinders, passes and the chart of a step are read in it, every object of Layers 2–4 depends on it, and every statement holds for each medium, because the routes use only the axioms of a medium and ObstructionToMixing §§5.26(b)–(d) and 5.27(c), which hold for every medium (§§5.26(e) and 5.27(d) there). The medium chosen in ObstructionToMixing §5.26(a) is one instance, and the formal library works with it. For a step f from a board s to t = push(s, i, 1) along the hue i, its rise r has the numbers t_r, u_r, h_r, I_r and α_r (ObstructionToMixing §3.13), cut, span_r and T_r (§3.14 there), rows, R_r, C_r and good_r (§3.15 there), and the passes Pass_r and y-tiles YID_r (§3.17 there).
-- **Letters.** As in ObstructionToMixing, a board is written s, t or u. The stage's constant exp(−n^40) appears only in powers s^k and in the inequality s ≤ tol; s as the argument of a function of boards (ν(s), shares(s), level(s, j), scene(s), price(s)) or as the source of a step is a board. A repetition set is D with elements ρ, and θ = s^(−100) is the parameter P of a certificate's specification, so that P keeps naming a piece and the dial. Some letters are also bound inside one section, and that binding holds there: H names tag 0, but is a real with |H| ≤ 1 put at tag 0 in 1.6, and the number ⌈16·L⌉ of layers of the stock wherever layers are counted (2.8, 3.12 and the Examples of Layer 2); M is the environment's bound, but a pack in 1.7 (and M_k the packs in the route of 1.3(d)); N is the stage's n, but in 1.7 a real with #D·N ≤ s^(−10); κ is the constant of dens in 0.25 and 1.5 and dust_p·mesh/zmin in 3.11; and w is n^100 only in the counts of shapes (2.9), being elsewhere a width or, in 4.16(b), a triple (lane, phase, grid cell). The letter n is the stage's n wherever it stands, the index of knot_n (Knots) aside: the size of a cylinder is m in 4.20, as in ObstructionToMixing §5.26, and an atlas size (4.21) is a grid size, written with no letter.
+- **Letters.** As in ObstructionToMixing, a board is written s, t or u. The stage's constant exp(−n^40) appears only in powers s^k and in the inequality s ≤ tol; s as the argument of a function of boards (ν(s), shares(s), level(s, j), scene(s), price(s)) or as the source of a step is a board. A repetition set is D with elements ρ, and θ = s^(−100) is the parameter P of a certificate's specification, so that P keeps naming a piece and the dial. Some letters are also bound inside one section, and that binding holds there: H is the internal horizon in 0.28–0.30 and names tag 0 in the stock geometry, but is a real with |H| ≤ 1 put at tag 0 in 1.6, and the number ⌈16·L⌉ of layers of the stock wherever layers are counted (2.8, 3.12 and the Examples of Layer 2); M is the environment's bound, but a pack in 1.7 (and M_k the packs in the route of 1.3(d)); N is the stage's n, but in 1.7 a real with #D·N ≤ s^(−10); κ is the constant of dens in 0.25 and 1.5 and dust_p·mesh/zmin in 3.11; and w is n^100 only in the counts of shapes (2.9), being elsewhere a width or, in 4.16(b), a triple (lane, phase, grid cell). The letter n is the stage's n wherever it stands, the index of knot_n (Knots) aside: the size of a cylinder is m in 4.20, as in ObstructionToMixing §5.26, and an atlas size (4.21) is a grid size, written with no letter.
 - **Citing other roadmaps.** On the needs lines and in the Dependencies paragraphs, a section of another roadmap is written as the roadmap's full name followed by the section sign and the id of the section's heading there, one id per item and the name repeated before each id (`ObstructionToMixing §5.26`). Each such id is that roadmap's, never the section of this roadmap with the same number.
 - **Knots.** For n ≥ 1, w ∈ ℝ and i < n, knot_n(w, i) = (i + 1/2)·w/n − w/2 (ActivationOfProjectedProductsPartII §4.14(e)).
 - **Junk values.** ⌈x⌉ and ⌊x⌋ of a nonnegative real are natural numbers (Mathlib `Nat.ceil`, `Nat.floor`); division by zero gives 0, so dens(0) = κ/0 = 0 in 1.5 (radius(0) = 0 is an ordinary product); cardinalities of sets of slots, shares and lanes are natural numbers read in ℝ; finite sums over finite types are Mathlib's `finsum`, as in the library.
@@ -52,11 +52,11 @@ Below, Layer 0 defines cells, bricks and stocks over an environment, the tables 
   - A *piece* (1.3(a)) is not the piece of a signal along a face of ActivationOfProjectedProductsPartII §3.12. A *panel* (1.3(b)) is not a panel of InterpolationAtRetainedPlacesPartIII nor a panel certificate of NoPatchRuleByDiagonalizationPartIII; a *pack* (1.3(c)) is not the pack of a cube of ObstructionToMixing §2.9, nor the pack of ActivationOfProjectedProductsPartV §3.13; a *cable* (2.10) is not a cable of InterpolationAtRetainedPlacesPartIII.
   - A *switch* (4.17) is a colour-preserving partial bijection of slots, not a switch of ControlledPermutationNetworks §5.2 (a two-element subset) nor the switch of ArithmeticTensorProductFormula §13.1 (a concatenation of wires); a *basket* (4.18) is a set of shares, not a basket of trades of SimultaneousFeasibilityOfPrices §4.17(c) or of SimultaneousFeasibilityOfPricesPartII §0.17(c).
   - *Good* is said of cells and bricks (0.23), of pieces (1.3) and of frames (1.5); Good(S, a, x) of a suite is ObstructionToMixing §4.21's.
-- **Formal statements.** The companion Lean file is written against the pinned Mathlib and Tau Ceti alone, and none of the headline theorems is statable there: panel activation 1.7(c) and the ready gates 3.12, 3.14 and 3.15 need Ready (0.24(e)), which rests on the sectors and the angular measure of PressureLawsAndTaggedPacketsPartIV §5.10 and the matrix certificates of ActivationOfProjectedProductsPartII §4.14(c); the fit 2.10(c) needs the stages, rises, y-tiles and media of ObstructionToMixing, from which the stock of a stage is built; the stakes 4.16(c) and 4.21(b), (d) need the stages, boards, prices, regular suites and media of ObstructionToMixing; and actions (1.1) need internal types, legality and length categories at a scale (HyperfiniteLengthCategories §§2.4, 2.5, 4.9 and 4.10, HyperfiniteLengthCategoriesPartIII §2.4). The pinned libraries have none of these carriers, so the file states no theorem and its docstring names each headline with the carrier it lacks. The definitions of Layer 0 are carriers of these headlines and its facts are lemmas; since no headline that uses them becomes statable, they are stated in this README only. The closure laws 1.2, the laws of packs 1.3(d) and the switch calculus 4.17(a), which would need only the combinatorial data of a stock (slots, labels, colours and the tag vectors of cells and bricks), integer matrices, tables and `PartialEquiv`, and for 1.3(d) also boxes, rectangles, core and Up, are lemmas of the calculus, not headlines, and are stated in this README only; the matrix identities of 4.17 are Mathlib's laws of `PEquiv.toMatrix`. No definition rests on a theorem left open: the medium is a parameter, never chosen, and 4.21(d) also holds in the form of the existence of a suite regular at ν(s) whose lost stake is at most A^(−100).
+- **Formal statements.** The companion Lean file is written against the pinned Mathlib and Tau Ceti alone, and none of the headline theorems is statable there: panel activation 1.7(c) and the ready gates 3.12, 3.14 and 3.15 need Ready (0.24(e)), which rests on the sectors and the angular measure of PressureLawsAndTaggedPacketsPartIV §5.10 and the matrix certificates of ActivationOfProjectedProductsPartII §4.14(c); the fit 2.10(c) needs the stages, rises, y-tiles and media of ObstructionToMixing, from which the stock of a stage is built; the stakes 4.16(c) and 4.21(b), (d) need the stages, boards, prices, regular suites and media of ObstructionToMixing; and actions (1.1) need the internal types, legality and length categories at a scale of 0.27–0.33. The pinned libraries have none of these carriers, so the file states no theorem and its docstring names each headline with the carrier it lacks. The definitions of Layer 0 are carriers of these headlines and its facts are lemmas; since no headline that uses them becomes statable, they are stated in this README only. The closure laws 1.2, the laws of packs 1.3(d) and the switch calculus 4.17(a), which would need only the combinatorial data of a stock (slots, labels, colours and the tag vectors of cells and bricks), integer matrices, tables and `PartialEquiv`, and for 1.3(d) also boxes, rectangles, core and Up, are lemmas of the calculus, not headlines, and are stated in this README only; the matrix identities of 4.17 are Mathlib's laws of `PEquiv.toMatrix`. No definition rests on a theorem left open: the medium is a parameter, never chosen, and 4.21(d) also holds in the form of the existence of a suite regular at ν(s) whose lost stake is at most A^(−100).
 
 ## Layer 0: Cells, bricks, stocks and readiness
 
-This layer defines cells, bricks and stocks over an environment, the tables of a stock with its signed cell tables, scalars, square law and readiness, and proves the facts about the sectors and masses of good cells and bricks, and the range at an entry of a signed cell table, on which Layer 1 runs. Its sections belong with Layer 1 of SimultaneousArithmeticRealization (Scope and ownership).
+This layer defines cells, bricks and stocks over an environment, the tables of a stock with its signed cell tables, scalars, square law and readiness, and proves the facts about the sectors and masses of good cells and bricks, and the range at an entry of a signed cell table, on which Layer 1 runs. Sections 0.23–0.26 belong with Layer 1 of SimultaneousArithmeticRealization. Sections 0.27–0.33 build the internal types, legality, scales, signatures, length categories and graph maps needed for actions, naming their intended owners in each section (Scope and ownership).
 
 ### 0.23 Cells, bricks and stocks
 
@@ -176,6 +176,184 @@ This section belongs with the pins of SimultaneousArithmeticRealization Layer 1;
 - *Tag H needs Fits.* If brick y had σ_H = 1 (its active tag being another), (a) would fail at the tag H, where τ_H(place(z)^h) − τ_H(place(x)^h) = h − h = 0 ≠ 1.
 - *The normalisation.* If p and q satisfy every hypothesis of (b), then 2·p and 2·q satisfy all of them but (p + q)_∗ = 1, the three cones being closed under positive multiples, and 2·q_∗ ≥ 2·(1 − s^8)·δ > (1 + s^8)·δ lies outside the window: (b) needs the normalisation.
 
+### 0.27 Internal types and transfer in a directed universe
+
+These foundations belong in HyperfiniteLengthCategories, Layers 2–3. They are stated here for a general directed system of representations. Fix an ultrafilter U on W, nonempty types J and T of level 0, and maps t_j : W → T. Order J by j ≤ k when t_j = r ∘ t_k for U-most worlds, for some r : T → T, and assume this preorder is directed. Write U_j = (t_j)_*U. The collection's bounded universe is the instance with its worlds, samples and trims; a full ultrapower with W of level 0 is the instance J = {∗}, T = W and t_∗ = id.
+
+(a) For every type A of level u, let B(A) be the classes [a ∘ t_j] in the germs of A-valued functions along U. For D_u = Σ_(A : Type u) A, let type : B(D_u) → B(Type u) be the first projection. An *internal type* I of level u is an element of B(Type u); its elements are the fibre of type over I. Construct a copy of that fibre at level u, with a bijection payload to the fibre. A standard type A gives the constant class ★A, and its elements identify with B(A). Standard elements are constant classes. Representation of I by A_t at j means I = [A_t ∘ t_j]; representation of an element by a_t ∈ A_t means its payload is [(A_t, a_t) ∘ t_j].
+
+Prove the representation API:
+
+- Two families representing elements at j give the same element exactly when they agree for U_j-most samples. Constants embed injectively.
+- Reindexing along r with t_j = r ∘ t_k preserves the represented type and element; every finite collection of represented data has a common stage.
+- Given a representation of I, every element of I has a representative after such a reindexing. Families with values defined only for U_j-most samples are represented after changing the exceptional samples by a reindexing that is the identity U_j-almost everywhere.
+- Each fibre is small at level u: representatives, with their stage and reindexing, form a surjective family indexed by a type of that level.
+
+(b) The notation ★ for a term with internal parameters means evaluation on representatives at a common stage, followed by taking its class; for a proposition it means truth at U_j-most samples. Prove independence of the representation, compatibility with substitution and equality, and transfer of Boolean connectives and quantifiers over internal types, including dependent types and empty fibres. In particular ★(∀x ∈ A_t, P_t(x)) holds exactly when P holds on every element of the internal type, and likewise for ∃. Quantified transfer must allow all later reindexings of the parameters. For nonempty sorts this agrees with the elementary directed union of image ultrapowers of NonstandardExtensionsAndTransfer §1.1(a), (d).
+
+(c) Define internal maps I →ᵢ K and internal predicates on I by ★ of function types and predicates, with evaluation and membership. Prove extensionality, identity, composition, constants, products, dependent pairs and sections, and restriction and patching along internal predicates. Define internal finiteness by ★Finite and internal cardinality |I|ₕ by ★Nat.card. An internally finite I is internally bijective with [|I|ₕ], where [m] = {i ∈ ★ℕ : i < m}; cardinality is invariant under internal bijections and multiplicative on products. Give K = ★ℝ its ordered field structure and standard ordered embedding of ℝ. Its real closedness follows from ValuationsOfOrderedFields §3.4 and the elementary directed-union comparison in (b).
+
+Route. Use germs and common stages for (a), and the image-ultrapower theorem for (b); empty fibres and dependent witnesses use the reindexing in (a). The constructions and identities in (c) are transfers of the corresponding ordinary functions and statements. This gives the typed form of transfer, rather than a new ultrapower theorem.
+
+*Needs:* NonstandardExtensionsAndTransfer §1.1; ValuationsOfOrderedFields §3.4; Mathlib `Filter.Germ`, `Ultrafilter.map`, `Small`, `Shrink`, `Nat.card`, `Finite`.
+
+Locators: OAI26lib RankCircuits/NSA/Boot.lean (GermKit.G, GermKit.Fiber, payload, Rep, Rep.exists_rep, Rep.eq_iff), Runtime.lean (tr_eq, tr_ex, tr_all), Internal.lean (Arr, IPred, HFinite, hcard), and Real.lean. These give the collection's instance; the route above applies to every directed system specified here.
+
+*Status:* definitions and their API; the stated route applies to every directed universe of 0.27.
+
+**Checks.**
+
+- For U principal at w, [a ∘ t_j] is the constant class of a(t_j(w)); ★∅ has no elements and ★{0, 1} has exactly two. Existential transfer on ★∅ is false on both sides, and universal transfer is true on both sides.
+- At a common stage, adding the constant families 2 and 3 gives the constant class 5. Directedness is what makes a common stage available for nonconstant families too.
+
+### 0.28 Probes, spaces and legality
+
+This section belongs in HyperfiniteLengthCategories, Layers 3–4. In the universe of 0.27 fix an internal natural H exceeding every standard natural. An internal type I is *testable* if it is internally finite and |I|ₕ ≤ H^n for some standard n ∈ ℕ. A *probe* is a testable internal type at level 3. Prove closure of testability under internal subsets, finite products and disjoint unions, and that every testable type is an internal retract of a probe, using an internal bijection with [|I|ₕ] and a universe lift. Empty types are testable. The one-stage ultrapower over a nonprincipal ultrafilter on ℕ, with H = [n ↦ n], is an instance of these standing data.
+
+(a) A *space* consists of a carrier and a class of maps from each probe into it, called plots. Require every map from an empty probe to be a plot, closure under internal reindexing between probes, and closure under patching two plots along an internal predicate. A *law* on A is a coding map A → S into a space S. Families in types carrying laws into the same space are plots when their codes are plots. An element is *legal* if its constant family is a plot on every probe. Prove locality under an internal bipartition and that every member of a plot is legal.
+
+(b) Construct product spaces with componentwise plots, pullbacks of laws, laws on subtypes, and the trivial space in which every family is a plot. Proofs have the trivial law. Define the relation space S ⇒ T: a family R_i of relations is a plot if, after every internal reindexing r : J →ᵢ I, any plot x_j and any family y_j satisfying R_(r(j))(x_j, y_j) give a plot y. A dependent function f is coded by the relation of pairs (code x, code(f x)). Define the witness space of S on predicates of S: a family of predicates is a plot when it has a plot of witnesses. A relation R ⊆ A × B, with A carrying a law, gives B the presented law b ↦ {code a : R(a, b)}.
+
+(c) For an internal type I, use its internal families as plots and code elements into the internal type ★D_u by (I, x). Prove that these form a space and that every element is legal. A family into I over a probe is a plot exactly when it is internal. A legal map from a testable internal type to any internal type is internal, including predicates and dependent sections. Give propositions the coding by their standard truth values, so a plotted family of propositions on a probe is exactly an internal predicate.
+
+(d) Prove the legality calculus: identities, composition, evaluation, pairing, projections and internal quotation preserve plots; legal functions are precisely those that carry plots of arguments to plots of values. A family on a probe is a plot exactly when it is legal as a function. For a presented law, a family on a testable type is legal exactly when it admits a legal family of witnesses. For internal families of types, legal dependent sections over testable indices are evaluations of internal sections. These statements include empty indices.
+
+Route. Patching gives locality by retracting onto each nonempty part. The relation and witness spaces satisfy the axioms by locality and internal reindexing. Internal plots are closed under patching by 0.27(b). Evaluate a legal map on the identity plot of a probe, and pass from probes to testable domains along their retractions. Presented families lift by the definition of the witness space and the same retractions.
+
+*Needs:* 0.27; Mathlib `Filter.hyperfilter`.
+
+Locators: OAI26lib RankCircuits/NSA/Horizon.lean (Testable, Probe), Law.lean (Space, Law, Plot, Legal, Space.hom, Space.witness, Law.present), InternalLaw.lean (plot_internal, Testable.exists_retract, Legal.internal, Legal.dinternal), LegalRules.lean and Present.lean (legal_family_present_iff).
+
+*Status:* definitions and their API; the stated route applies to every directed universe of 0.27.
+
+**Checks.**
+
+- On the internal interval [H], the function that is 1 at standard naturals and 0 elsewhere is a plot into the trivial space on ★ℕ but is not an internal plot: its 1-fibre would have a greatest member m, whereas m + 1 is another standard member below H. Thus declaring all families internal gives the wrong legality law.
+- Patching the constant values 2 and 3 on the two-point probe along {0} gives (2, 3), an internal plot; its sum after swapping the coordinates is the constant plot (5, 5). The empty probe has exactly one family into any fixed carrier, regardless of that carrier's legal elements.
+
+### 0.29 Scales, residue values and precisions
+
+This section belongs in HyperfiniteLengthCategoriesPartII, Layers 1–2, and, for precisions, HyperfiniteLengthCategoriesPartIII, Layer 1. Let K = ★ℝ and let H also denote the image in K of the horizon of 0.28. Use the growth classes of ValuationsOfOrderedFields §4.1. A *scale* is a growth class strictly below [H]. Its value v(G) is 2 for the least class, and max(2, |r_G|) for a chosen representative r_G otherwise. Set P_G = {x : |x| ≤ v(G)^n for some standard n} and m_G = {x : |x| < v(G)^(−n) for every standard n}; call their elements moderate and tiny, respectively. The order of scales is inclusion of P_G. These are the convex rings and their maximal ideals of ValuationsOfOrderedFields §2.3, and v(G) is below H in the sense v(G)^n < H for every standard n.
+
+Choose, using ValuationsOfOrderedFields §3.3, a maximal subfield C_G of P_G containing the standard reals. Write R_G for this ordered field, val : R_G → K for its inclusion, and res : K → R_G for the residue retraction on P_G, extended by zero outside P_G. In particular val x − val y ∈ m_G if and only if x = y. Equip R_G with the presented law whose witnesses for y are moderate x ∈ K with res x = y.
+
+Prove the API of these specialisations:
+
+- The scales form a linear order with least element [2], v(G) ≥ 2 and [v(G)] = G. If G ≤ G′, then P_G ⊆ P_G′ and m_G′ ⊆ m_G. Moderate elements form a ring and tiny elements its ideal, so their usual addition, negation and multiplication closure rules hold.
+- Every R_G-element is legal. A family in R_G over a testable index is legal exactly when it has an internal family of moderate lifts. Addition, negation and multiplication in R_G are legal, as is res on moderate arguments. No legality of val or of res on all K is required.
+- An internal type is *G-small* when it is internally finite and its cardinality lies in P_G. G-small types are testable; they are closed under internal subsets, finite products and disjoint unions, and a G-small type is G′-small for G ≤ G′.
+- A *precision* at G is a pair (q, u) with q ≤ G a scale and 0 < u ∈ R_G. An x ∈ R_G vanishes at this precision if val(x/u) ∈ m_q. At the finest precision ⊤ = (G, 1), vanishing is equivalent to x = 0. Vanishing is closed under sums and differences; q-small implies G-small.
+
+Route. Apply the cited valuation results to the real closed field of 0.27; the standard reals lie in every P_G. For legality take moderate internal lifts, operate on them and use the residue homomorphism. For smallness, |I|ₕ ≤ v(G)^n < H, while product and sum cardinalities are bounded by another standard power. Vanishing is membership in the additive subgroup u·m_q; at ⊤ use C_G ∩ m_G = {0}.
+
+*Needs:* 0.27; 0.28; ValuationsOfOrderedFields §2.3; ValuationsOfOrderedFields §3.3; ValuationsOfOrderedFields §4.1.
+
+Locators: OAI26lib RankCircuits/NSA/Scale.lean (Scale, Scale.v, Scale.Mod, Scale.Tiny), Coefficient.lean (Scale.coefficient), Residue.lean (Scale.R, Scale.res), ResidueLaw.lean (Legal.liftRes), and RankCircuits/HX/Obs.lean (Obs, Obs.Vanish, vanish_top).
+
+*Status:* definitions and their API; the stated route applies to every directed universe of 0.27.
+
+**Checks.**
+
+- The classes of 0 and 2 coincide, but their scale value is 2, not 0. At this scale a nonzero infinitesimal ε has res ε = 0, while res(ε/ε) = 1 and res ε/res ε = 0; division cannot be passed through residue without a non-tiny denominator.
+- At ⊤, 0 vanishes and 1 does not: |0| < 2^(−n) for every n, whereas 1 < 2^0 fails. For q < G, v(G)^(−1) is q-tiny but not G-tiny, since v(G)^(−1) < v(G)^(−2) fails. This pins the direction of precision.
+
+### 0.30 Signatures for internal families
+
+This section belongs in HyperfiniteLengthCategoriesPartIII, Layer 1. A *system of knobs* has wires A, abelian groups Arr(A, B), and a predicate of arity on internal index types of level 0. Wires have a law into the internal tagged values of level 1, arrows into those of level 0, and every wire and arrow is legal. Its operations are a binary product A × B, identities, composition, pairing, projections and injections; and, for each internal I and wire family W_i, a wire ΠW, tuple maps from families of arrows A → W_i, evaluations ΠW → W_i, diagonal A → Π_I A, injections W_i → ΠW, and subtotal_p : Π_I A → A for internal predicates p on I. Define block(f) by tuple(i ↦ f_i∘eval_i) and codiag as subtotal over all indices.
+
+Call the knobs *coherent* when all binary operations, including arrow addition and negation, are legal; the indexed operations are legal on arities; and the following identities hold:
+
+- fst∘inl = id, snd∘inr = id, fst∘inr = 0, snd∘inl = 0, and inl∘fst + inr∘snd = id; fst∘⟨f, g⟩ = f and snd∘⟨f, g⟩ = g.
+- At every arity I, eval_i∘diag = id, subtotal_∅ = 0 and subtotal_(p∪{i}) = eval_i + subtotal_p for i ∉ p. For legal W and f, eval_i∘tuple(f) = f_i; for legal W, eval_j∘single_i is id when i = j and 0 otherwise.
+- At every arity I, codiag∘single_i = id for a constant wire family, and f∘codiag = codiag∘block(i ↦ f).
+
+A *signature at G* is coherent knobs for which every G-small type is an arity. No associativity or distributivity of the wire composition is added to coherence; its action on pins in 0.31 supplies the identities needed for the maps of objects.
+
+For every signature, prove legality of the derived product arrows, swap, addition and subtraction arrows, block and codiag, by composition of its legal operations. The definition retains arbitrary coherent knobs; it does not restrict wires to abelian groups or arrows to internal homomorphisms.
+
+*Needs:* 0.27; 0.28; 0.29; Mathlib `AddCommGroup`, `AddMonoidHom`, `Finset.sum`.
+
+Locators: OAI26lib RankCircuits/HX/Signature.lean (Knobs, Knobs.Coherent, Sig) and its derived operations Arr.prod, swap, add, sub, block and codiag.
+
+*Status:* definitions and their API; the statements hold for every signature and length category satisfying the stated axioms.
+
+**Checks.**
+
+- For the finite-index operations of abelian groups, on ℤ², subtotal_{0}(2, 3) = 2 and codiag(2, 3) = 5 = 3 + 2. Replacing subtotal_(p∪{i}) by subtotal_p would give codiag = 0 and violate codiag∘single_0 = id on ℤ.
+- One zero wire with only its zero arrow satisfies all the identities, including id = 0. Thus signatures do not assert the existence of a nonzero object.
+
+### 0.31 Length categories at a scale
+
+This section belongs in HyperfiniteLengthCategoriesPartIII, Layer 2. For a scale G and a signature kx, a *length category* consists of abelian groups Pin_s(A), one for every precision s and wire A, and types of zones U of each A. A zone has a subgroup U_s of Pin_s(A) at each s and a length len U ∈ R_G. An arrow f : A → B acts Pin_s(A) → Pin_s(B), additively both in the pin and in f, with id acting as identity and g∘f acting as successive application. The remaining axioms are:
+
+- Zones are determined by their subgroups at ⊤. Write U ≤ V for U_⊤ ⊆ V_⊤; length is monotone. Whenever U ≤ V, at every s the reverse inclusion V_s ⊆ U_s holds exactly when len V − len U vanishes at s.
+- There are zones ⊥, f(U), ker(U, f) and U × V, whose subgroups at every s are respectively {0}, the image of U_s, its intersection with the kernel of f, and the pairs of elements of U_s and V_s under the two projections. They satisfy len ker(U, f) + len f(U) = len U.
+- Pins at each precision and zones carry laws into spaces, all their elements being legal. Pin zero and addition, arrow action, length, and the four zone operations above are legal. For legal families of wires, zones U_i, arrows f_i and pins y_i in f_i(U_i), indexed by a probe, there is a legal family x_i ∈ U_i with f_i x_i = y_i.
+- For q-small I, with s = (q, u), there is a legal tuple map from families of pins of A_i to Pin_s(ΠA). For legal A and x, its i-th evaluation is x_i; for legal A all pins of ΠA with the same evaluations are equal. For G-small I there is a legal product-zone operation ΠU; at any s for which I is q-small, a pin lies in ΠU precisely when all evaluations lie in U_i, provided A and U are legal.
+- The data also carry an arbitrary additional predicate on families of zones indexed by internal types of level 3. No axiom below depends on its value; the collection includes this field with default value true.
+
+This is a definition on all signatures and all scales of 0.29, with the signature supplied as data. No transport between different pin precisions is assumed. Write U ⊆[s] V for U_s ⊆ V_s. Prove that ≤ implies ⊆[s] for every s; indeed the kernel of subtraction on U × V represents the intersection at all precisions, and extensionality at ⊤ identifies it with U when U ≤ V. The other zone laws are in 0.32.
+
+*Needs:* 0.28; 0.29; 0.30; Mathlib `AddCommGroup`, `AddSubgroup`.
+
+Locators: OAI26lib RankCircuits/HX/Basic.lean (HX, all its fields), Pin.lean (pair, fst_pair, snd_pair, eta), and Zone.lean (Zone.le_iff, Zone.leAt_iff).
+
+*Status:* definitions and their API; the statements hold for every signature and length category satisfying the stated axioms.
+
+**Checks.**
+
+- In the zero system, pins and zones are singletons and len = 0; the length and detection equations are 0 + 0 = 0 and 0 = 0 at every precision, including empty products.
+- Detection cannot be replaced by monotonicity and rank–nullity. With ordinary vector-space pins and subspaces, assigning length 0 to every subspace satisfies 0 + 0 = 0 for rank–nullity, but at ⊤ the inclusion 0 ⊂ ℚ has length difference 0 without ℚ ⊆ 0. This tests the axioms on finite linear data, not an assertion that finite-dimensional spaces furnish every internal product.
+
+### 0.32 Zones, subquotients and their dimensions
+
+This section belongs in HyperfiniteLengthCategoriesPartIII, Layers 2–3. In any length category of 0.31, define the intersection of zones U, V of A as the first projection of ker(U × V, fst − snd), and their sum as the image of U × V under fst + snd. For f : A → B, define where(U, f, V) as the first projection of ker(U × V, f∘fst − snd). Prove that their pins are, at every precision, respectively intersections, sums and {x ∈ U_s : f x ∈ V_s}. Set dim U = len U and D(U, V) = dim U − dim(U ⊓ V).
+
+Prove the zone API:
+
+- Zones form a modular lattice with least element ⊥; the constructions above are legal. The bottom zone has length zero. Dimension is nonnegative and strictly increasing on strict inclusions. The formula dim(U ⊓ V) + dim(U ⊔ V) = dim U + dim V holds, as do dim(U × V) = dim U + dim V and dim ker(U, f) + dim f(U) = dim U.
+- U ⊆[s] V exactly when D(U, V) vanishes at s; in particular D(U, V) = 0 exactly when U ≤ V. These relations are preorders, and the relation at ⊤ is ≤.
+
+An *object* X is a wire A and zones den ≤ num. Its group X_s at s is num_s modulo den_s; write view for the quotient map. Code objects by (A, num, den), and give their elements the presented law from numerator pins. A *subobject* is a zone U with den ≤ U ≤ num. Its elements are the views of U_s, its dimension is dim U − dim den, and dim X = dim num − dim den. Prove that subobjects form a bounded modular lattice; their bottom and top are den and num, their meet and join are zone intersection and sum, and all these operations are legal. Dimension is nonnegative, detects bottom and is additive on the lattice identity above; inclusion at s is detected by vanishing of dim U − dim(U ⊓ V). A family of object-elements on a testable domain is legal exactly when it lifts to a legal family of numerator pins.
+
+Route. Kernel and image axioms give all membership descriptions. Rank–nullity on the projections, the subtraction arrow and the addition arrow gives the dimension identities, with len ⊥ = 0 obtained from rank–nullity on the identity of the bottom zone. Detection applied to U ⊓ V ≤ U gives the vanishing criterion. The object statements restrict the zone lattice to [den, num] and subtract dim den; legality of elements is the presented-law lifting rule of 0.28.
+
+*Needs:* 0.28; 0.29; 0.30; 0.31; Mathlib `QuotientAddGroup.mk`, `IsModularLattice`.
+
+Locators: OAI26lib RankCircuits/HX/Zone.lean, ZoneDim.lean (dim_bot, dim_prod, dim_ker_add_image, dim_inf_add_sup), Object.lean (Obj, Obj.El, Obj.view, Obj.plot_el), and Sub.lean (Obj.Sub, Obj.Sub.dim, Obj.dim).
+
+*Status:* definitions and their API; the statements hold for every signature and length category satisfying the stated axioms.
+
+**Checks.**
+
+- On finite linear data, a plane P in ℚ³ modulo a line ℓ ⊂ P has dimension 2 − 1 = 1, whereas P modulo 0 has dimension 2 − 0 = 2. The numerator alone cannot determine an object's dimension.
+- For the coordinate lines U, V in ℚ², dim(U ⊓ V) + dim(U ⊔ V) = 0 + 2 = 1 + 1, and D(U, V) = 1 − 0 = 1. For U = V both sides of the lattice identity are 2 and D(U, U) = 0.
+
+### 0.33 Graph maps and their legal families
+
+This section belongs in HyperfiniteLengthCategoriesPartIII, Layer 3. An arrow of wires descends between objects X and Y when it carries num_X into num_Y and den_X into den_Y. Define its action by view p ↦ view(f p), and define X × Y by the products of their numerator and denominator zones. Prove that descending arrows, their actions, binary products and the product, sum and inverse operations on object-elements are legal, with their usual additive identities.
+
+A relation X → Y is a subobject of X × Y. Construct its domain and range by the projections, its inverse by swapping, its vertical part {y : (0, y) ∈ R}, its kernel {x : (x, 0) ∈ R}, and relational composition by intersection and projection in X × Y × Z. Prove the indicated membership descriptions at every precision and legality of these operations. A relation is a graph at s precisely when every x ∈ X_s has exactly one related y ∈ Y_s, equivalently when its domain contains X_s and its vertical part has only zero at s. A graph at ⊤ is a graph at every precision, by 0.32's inclusion criterion.
+
+A *map* X → Y is a relation that is a graph at ⊤; give maps the law of their graph. Prove the following API:
+
+- Every map acts additively at every precision and is determined by its action at ⊤. Identity and composition come from the diagonal and composition of relations. With addition and negation defined by the graphs of pointwise operations, each set of maps is an abelian group and composition is associative, unital and bilinear. These operations, evaluation, pairing and the maps of descending wire arrows are legal.
+- Define f(U) and f⁻¹(V) by relational image and preimage, ker f = f⁻¹(⊥), range f = f(⊤). Their elements are the images and preimages at every s. Prove their Galois connection, monotonicity, preservation of joins by images and meets by preimages, and compatibility with composition. Prove f⁻¹(f(U)) = U ⊔ ker f and f(f⁻¹(V)) = V ⊓ range f.
+- Prove dim(U ⊓ ker f) + dim f(U) = dim U, and hence dim ker f + dim range f = dim X. All these constructions are legal. Over a testable index, for legal families X_i, Y_i, f_i : X_i → Y_i, subobjects U_i and elements y_i ∈ f_i(U_i), there are legal x_i ∈ U_i with f_i(x_i) = y_i.
+
+Route. Descending maps pass to the quotient groups. Images, kernels and products of zones construct the relation operations. Lift a plotted family in a relation's domain through its first projection, using the lifting axiom of 0.31, and take the second projection; for a graph uniqueness makes this its evaluation. Extensionality at ⊤ proves the map laws. Apply rank–nullity to both projections of graph f intersected with U × Y to obtain the last formula.
+
+*Needs:* 0.28; 0.30; 0.31; 0.32; Mathlib `GaloisConnection`, `AddCommGroup`.
+
+Locators: OAI26lib RankCircuits/HX/External.lean (Descends), Prod.lean (Obj.prod), Rel.lean (Obj.Sub.after, Obj.Sub.lift_dom), Graph.lean (Obj.Sub.IsGraph, IsGraph.atObs, legal_run), Hom.lean (Hom, Hom.ext, Hom.comp, the AddCommGroup instance), and Image.lean (Hom.image, Hom.preimage, Hom.ker, Hom.dim_inf_ker_add_image, Hom.lift_image).
+
+*Status:* definitions and their API; the statements hold for every signature and length category satisfying the stated axioms.
+
+**Checks.**
+
+- On finite linear data the projection ℚ² → ℚ has kernel dimension 1 and image dimension 1, so rank–nullity reads 1 + 1 = 2. For the zero endomorphism of a line, f(f⁻¹(⊤)) = 0 = ⊤ ⊓ range f, rather than ⊤, and its kernel has dimension 1.
+- The full relation ℚ × ℚ has two outputs 0 and 1 at input 0 and is not a graph; the diagonal has the unique output x at x. The identity of the wire ℚ descends from (ℚ, ℚ, 0) to (ℚ, ℚ, ℚ), but not back: the latter denominator would have to map into 0.
+
 ### Examples
 
 The witness environment of ObstructionToMixing §0.28 (Checks) with its good cell and good brick; a stock of one colour, one label and one slot with these, which fits it; the table 0 and its activation problems.
@@ -184,17 +362,19 @@ The witness environment of ObstructionToMixing §0.28 (Checks) with its good cel
 
 0.23 uses ObstructionToMixing §0.28 and PressureLawsAndTaggedPacketsPartIV §5.10. 0.24 uses 0.23, PressureLawsAndTaggedPacketsPartIV §5.10 and ActivationOfProjectedProductsPartII §4.14. 0.25 uses 0.23, 0.24, ObstructionToMixing §0.28, PressureLawsAndTaggedPacketsPartIV §5.10 and Mathlib's volume of a box, compactness and set integrals. 0.26 uses 0.23–0.25.
 
+Section 0.27 uses NonstandardExtensionsAndTransfer §1.1, ValuationsOfOrderedFields §3.4 and Mathlib; 0.28 uses 0.27. Section 0.29 uses 0.27–0.28; ValuationsOfOrderedFields §2.3; ValuationsOfOrderedFields §3.3; ValuationsOfOrderedFields §4.1. Section 0.30 uses 0.27–0.29; 0.31 uses 0.28–0.30; 0.32 uses 0.28–0.31; and 0.33 uses 0.28 and 0.30–0.32.
+
 ## Layer 1: Actions of a stock and panel activation
 
 This layer defines actions of a stock on an object of a length category, closes scalars and signed cell tables under products, negatives, post and pre, defines pieces, panels, packs and packed pieces, weighs sets of slots, puts frame boxes around the boxes of a panel, and builds from a pack a matrix certificate of its activation problem, which proves that packed pieces leaving out little input weight have ready tables.
 
 ### 1.1 Actions of a stock on an object
 
-Let G be a scale (HyperfiniteLengthCategoriesPartII §1.2), kx a signature (HyperfiniteLengthCategoriesPartIII §1.2), C a length category at G with signature kx (§2.4 there) and V an object of C (§3.9 there). Let e be an internal environment and S an internal stock with e's number d: elements of the internal types ★Env and ★Stock(d) of the types of environments (ObstructionToMixing §0.28(a)) and of stocks with dimension d (0.23(d)) (HyperfiniteLengthCategories §§2.4 and 2.5).
+Fix a directed internal universe and horizon as in 0.27–0.28. Let G be a scale (0.29), kx a signature (0.30), C a length category at G with signature kx (0.31) and V an object of C (0.32). Let e be an internal environment and S an internal stock with e's number d: elements of the internal types ★Env and ★Stock(d) of the types of environments (ObstructionToMixing §0.28(a)) and of stocks with dimension d (0.23(d)) (0.27).
 
-An *action* of S on V consists of a map scalar from the internal integer matrices on slots × slots to the maps V → V and a map gate from the internal tables to the maps V → V (HyperfiniteLengthCategoriesPartIII §3.12(a)), such that:
+An *action* of S on V consists of a map scalar from the internal integer matrices on slots × slots to the maps V → V and a map gate from the internal tables to the maps V → V (0.33), such that:
 
-- scalar and gate are legal (HyperfiniteLengthCategories §§4.9 and 4.10);
+- scalar and gate are legal (0.28);
 - scalar(identity) = id;
 - scalar(mul(a, b)) = scalar(a)∘scalar(b) for internal scalars a and b;
 - scalar(a + b) = scalar(a) + scalar(b) for scalars a, b with a + b a scalar, and gate(a + b) = gate(a) + gate(b) for signed cell tables a, b with a + b a signed cell table;
@@ -202,7 +382,7 @@ An *action* of S on V consists of a map scalar from the internal integer matrice
 - gate(a) = 0 for a signed cell table a with Missing(e, S, a);
 - gate(a)∘gate(b) = gate(c)∘gate(d) for signed cell tables a, b, c, d with Square(e, S, a, b, c, d).
 
-The predicates "scalar", "signed cell table", Missing and Square are those of 0.24 read at internal data by the quotation ★; the maps are total, and each law is asked only where its hypotheses hold.
+The predicates "scalar", "signed cell table", Missing and Square are those of 0.24 read at internal data by the quotation ★; the maps are total, and each law is asked only where its hypotheses hold. The collection's action is this definition in its bounded universe with its horizon.
 
 API (each by the laws above):
 
@@ -211,7 +391,7 @@ API (each by the laws above):
 
 Route. The bullets of the API: additivity with u + (−u) = 0, and the two composition laws applied in turn.
 
-*Needs:* 0.23; 0.24; 1.2; ObstructionToMixing §0.28; HyperfiniteLengthCategories §2.4; HyperfiniteLengthCategories §2.5; HyperfiniteLengthCategories §4.9; HyperfiniteLengthCategories §4.10; HyperfiniteLengthCategoriesPartII §1.2; HyperfiniteLengthCategoriesPartIII §1.2; HyperfiniteLengthCategoriesPartIII §2.4; HyperfiniteLengthCategoriesPartIII §3.9; HyperfiniteLengthCategoriesPartIII §3.12.
+*Needs:* 0.23; 0.24; 1.2; ObstructionToMixing §0.28; 0.27; 0.28; 0.29; 0.30; 0.31; 0.32; 0.33.
 
 The veto of ObstructionToMixingPartIII quantifies over actions of an internal stock S and, for a hyperreal L, asks of them that the gate of every internal table g with ★Ready(1/L, g) have kernel ⊥; in its route S is the internal stock of an internal stage p and L the real of p. That hypothesis, activity, is not a law of an action.
 
@@ -222,7 +402,7 @@ Locators: OAI26lib Housing/Action.lean (Action, with the fields scalar, gate, le
 **Checks.**
 
 - *The zero object.* On V = 0 every map V → V is 0 = id, so the constant maps scalar = gate = 0 form an action, the only one.
-- *Gates may vanish.* gate ≡ 0 satisfies every law that involves gates (additivity, post, pre, Missing, Square), so the definition leaves room for an action with no information in its gates. Activity, the injectivity at ready tables that ObstructionToMixingPartIII assumes of the internal stock of an internal stage p (L the real of p, as above), does not exclude it on V = 0, where ker 0 = ⊤ = ⊥ and the action of the previous Check is active. It excludes it on an object of length 1, where ⊤ ≠ ⊥ (dim ⊤ = 1 and dim ⊥ = 0, HyperfiniteLengthCategoriesPartIII §3.9(c)), as soon as some internal table g has ★Ready(1/L, g): the zero map gate(g) has kernel 0⁻¹(⊥) = ⊤ (HyperfiniteLengthCategoriesPartIII §3.12(b)). For the internal stock of an internal stage the walk is such a table, ready at 1/L by 3.15 and transfer (HyperfiniteLengthCategories §2.5); 3.15, a later section, is used by this Check only, and 1.1 does not need it.
+- *Gates may vanish.* gate ≡ 0 satisfies every law that involves gates (additivity, post, pre, Missing, Square), so the definition leaves room for an action with no information in its gates. Activity, the injectivity at ready tables that ObstructionToMixingPartIII assumes of the internal stock of an internal stage p (L the real of p, as above), does not exclude it on V = 0, where ker 0 = ⊤ = ⊥ and the action of the previous Check is active. It excludes it on an object of length 1, where ⊤ ≠ ⊥ (dim ⊤ = 1 and dim ⊥ = 0, 0.32), as soon as some internal table g has ★Ready(1/L, g): the zero map gate(g) has kernel 0⁻¹(⊥) = ⊤ (0.33). For the internal stock of an internal stage the walk is such a table, ready at 1/L by 3.15 and transfer (0.27(b)); 3.15, a later section, is used by this Check only, and 1.1 does not need it.
 - *scalar is not constant.* On a nonzero V the constant map scalar ≡ id fails additivity at a = b = 0, which forces scalar(0) = 2·scalar(0), that is scalar(0) = 0 ≠ id.
 - *The order of composition.* With the witness of the Conventions, mul(a, b) = a and mul(b, a) = 0: the law scalar(mul(a, b)) = scalar(a)∘scalar(b) gives scalar(a)∘scalar(b) = scalar(a) and scalar(b)∘scalar(a) = scalar(0) = 0, while the reversed reading would give scalar(b)∘scalar(a) = scalar(a) and scalar(a)∘scalar(b) = 0; the two agree on this pair only when scalar(a) = 0, and the transposed model of the Conventions satisfies the reversed reading with scalar(a) ≠ 0.
 
@@ -410,7 +590,7 @@ The empty pack and the single-piece pack of a good piece with a valid panel; the
 
 ### Dependencies
 
-1.1 uses 0.23, 0.24, ObstructionToMixing §0.28, internal types, transfer and legality (HyperfiniteLengthCategories §2.4, HyperfiniteLengthCategories §2.5, HyperfiniteLengthCategories §4.9 and HyperfiniteLengthCategories §4.10), scales (HyperfiniteLengthCategoriesPartII §1.2), and signatures, length categories, objects and maps (HyperfiniteLengthCategoriesPartIII §1.2, HyperfiniteLengthCategoriesPartIII §2.4, HyperfiniteLengthCategoriesPartIII §3.9 and HyperfiniteLengthCategoriesPartIII §3.12); its API uses 1.2. 1.2 uses 0.24. 1.3 uses 0.23, 0.24 and ObstructionToMixing §0.28. 1.4 uses 0.23, 0.25, 1.3 and ObstructionToMixing §0.28. 1.5 uses 0.23, 0.24, 0.25, ObstructionToMixing §0.28 and PressureLawsAndTaggedPacketsPartIV §5.10. 1.6 uses 0.23, 0.24, 0.25, 1.3 and 1.5. 1.7 uses 0.24, 0.25, 0.26, 1.3–1.6, ObstructionToMixing §0.28, ActivationOfProjectedProductsPartII §4.14 and PressureLawsAndTaggedPacketsPartIV §5.10.
+1.1 uses 0.23, 0.24, ObstructionToMixing §0.28, the internal types, transfer, legality, scales, signatures, length categories, objects and maps of 0.27–0.33; its API uses 1.2. 1.2 uses 0.24. 1.3 uses 0.23, 0.24 and ObstructionToMixing §0.28. 1.4 uses 0.23, 0.25, 1.3 and ObstructionToMixing §0.28. 1.5 uses 0.23, 0.24, 0.25, ObstructionToMixing §0.28 and PressureLawsAndTaggedPacketsPartIV §5.10. 1.6 uses 0.23, 0.24, 0.25, 1.3 and 1.5. 1.7 uses 0.24, 0.25, 0.26, 1.3–1.6, ObstructionToMixing §0.28, ActivationOfProjectedProductsPartII §4.14 and PressureLawsAndTaggedPacketsPartIV §5.10.
 
 ## Layer 2: The finite stock of a stage
 
@@ -791,20 +971,22 @@ A citation §k or §k(x) of this roadmap in the roadmaps below means section L.k
 
 This roadmap owns:
 
+- internal types and typed transfer, probes and legality, scales with residue values and precisions, signatures, length-category axioms, zones, subquotients and their graph maps (0.27–0.33);
 - rectangles, cells, bricks, stocks and Fits; tables, signed cell tables, scalars, identity, mul, post, pre, Missing, votes and Square, chosen sectors, activation problems of a table, mass(h) and Ready; the sectors and masses of good cells and bricks and the range at an entry of a signed cell table (Layer 0);
 - actions of a stock on an object of a length category at a scale, the closure of scalars and signed cell tables under products, negatives, post and pre, pieces, panels, packs and packed pieces, weights of sets of slots, frame boxes, panels at frames, the certificate of a pack and panel activation (Layer 1);
 - the layers, nodes, shares, forks, batches and slots of a stage, their tags and cells, the light, flash and cable bricks, the stock of a stage and its fit (Layer 2);
 - bobbins and their cable lines with drum panels, bridges, masks, attics and halls, padded parades, the march and the walk (Layer 3);
 - stakes, coins and streaks, switches and diagonal masks for every stock, baskets with Adds, Advance and their exchange, the stakes of scenes, clips, flags and heads, atlas sizes, the balance of retentions and the lost stake of regular suites (Layer 4).
 
-Layer 0 belongs with Layer 1 of SimultaneousArithmeticRealization, its cells, bricks, stocks, signed cell tables, scalars, square law, activation problems, sectors, masses and pins; it is stated here because every layer of this roadmap rests on it. Sections 1.2 and 4.17(a) belong with the scalars and signed cell tables of 0.24, of which they are the closure laws and the calculus of colour-preserving partial bijections.
+Sections 0.23–0.26 belong with Layer 1 of SimultaneousArithmeticRealization, its cells, bricks, stocks, signed cell tables, scalars, square law, activation problems, sectors, masses and pins; they are stated here because every layer of this roadmap rests on them. Sections 0.27–0.28 belong in HyperfiniteLengthCategories Layers 2–4, 0.29 in HyperfiniteLengthCategoriesPartII Layers 1–2 and HyperfiniteLengthCategoriesPartIII Layer 1, and 0.30–0.33 in HyperfiniteLengthCategoriesPartIII Layers 1–3. Their general foundations are owned here for the actions of 1.1; the statements use arbitrary signatures, directed universes and horizons. Sections 1.2 and 4.17(a) belong with the scalars and signed cell tables of 0.24, of which they are the closure laws and the calculus of colour-preserving partial bijections.
 
 It leaves to named roadmaps, and states none of:
 
 - environments and their validity, and Up and Close with their calculus: stated by ObstructionToMixing §0.28;
 - activation problems, groupings, specifications, blocks and matrix certificates with their validity and claims, and knots: stated by ActivationOfProjectedProductsPartII §4.14;
 - sectors of slopes, their cones, the angular measure, its density and the mass of a sector: stated by PressureLawsAndTaggedPacketsPartIV §5.10;
-- internal types, transfer and the quotation ★, and legality: stated by HyperfiniteLengthCategories §§2.4, 2.5, 4.9 and 4.10; scales: stated by HyperfiniteLengthCategoriesPartII §1.2; signatures, length categories, objects and maps: stated by HyperfiniteLengthCategoriesPartIII §§1.2, 2.4, 3.9 and 3.12;
+- the many-sorted ultrapower transfer theorem and directed unions of image ultrapowers: stated by NonstandardExtensionsAndTransfer §1.1;
+- convex rings at a scale, growth classes and fields of representatives: stated by ValuationsOfOrderedFields §§2.3, 3.3 and 4.1; 0.29 specialises these to the internal real field and adds the legality law and precisions;
 - stages and their envelope, shapes, the dials, prices, the unit, the signal and the count, frequencies and coarse comparisons, boards and push, rises, the boxes and the palette of a rise, y-tiles and tiles, retention, suites and regular suites, Good, blocks and steps, media, lanes and cylinders, passes and charts: stated by ObstructionToMixing §§1.1–1.7, 2.8, 3.13–3.15, 3.17, 3.18, 4.19–4.21, 5.24, 5.26 and 5.27;
 - finite sums, floors and ceilings, partial equivalences and finite cardinalities, and the matrices of partial equivalences with their products, composites and identities, which are the matrix identities of 4.17: already in the library (Mathlib; the contracts from Mathlib below).
 
@@ -814,6 +996,8 @@ This roadmap proves readiness of tables, not activity: the injectivity of gates 
 
 ### From Mathlib
 
+- `Filter.Germ`, `Filter.Germ.coe_eq`, `Ultrafilter.map`, `Filter.hyperfilter`, `Small` and `Shrink`: germs, image ultrafilters and copies of the typed fibres (0.27–0.28).
+- `AddCommGroup`, `AddSubgroup`, `QuotientAddGroup.mk`, `IsModularLattice` and `GaloisConnection`: the group, quotient, lattice and order vocabulary of 0.30–0.33.
 - `finsum` and its evaluation on a finite type (`finsum_eq_sum_of_fintype`): the finite sums of mul, post, pre, weight and mass (1.2–1.7).
 - `Nat.ceil`, `Nat.floor`, `Nat.le_ceil`, `Nat.ceil_lt_add_one`, `Nat.floor_le`, `Nat.lt_floor_add_one`: H, copies, ν(s), shares(s) and grits (2.8, 2.10).
 - `PartialEquiv`, `PartialEquiv.symm`, `PartialEquiv.ofSet`: switches, their reverses and masks (4.17, 4.18).
@@ -834,21 +1018,16 @@ No declaration of the pinned Tau Ceti is used.
 
 - §5.10: Mom, slopes and dir; sectors of slopes and their cones, a slope lying in a sector exactly when its dir lies in the cone; rectangles of slopes with positive widths as sectors, with their cones (§5.10(a)); the angular measure with density c/|dir x|^(#ι+2), the mass of a sector and its positivity (0.23–0.25, 1.5, 1.7).
 
-### From TauCetiRoadmap.HyperfiniteLengthCategories
+### From TauCetiRoadmap.NonstandardExtensionsAndTransfer
 
-- §2.4: internal types, among them ★Env and the internal types of stocks, matrices and tables (1.1).
-- §2.5: transfer and the quotation ★, by which the predicates of 0.24 are read at internal data (1.1).
-- §§4.9 and 4.10: legal elements and legality on internal types, so that scalar and gate are legal families (1.1).
+- §1.1(a), (d): transfer for many-sorted ultrapowers and the elementary union of the image ultrapowers of a directed family of sampling maps; 0.27 builds the typed fibres and dependent representation calculus on this theorem.
 
-### From TauCetiRoadmap.HyperfiniteLengthCategoriesPartII
+### From TauCetiRoadmap.ValuationsOfOrderedFields
 
-- §1.2: scales (1.1).
-
-### From TauCetiRoadmap.HyperfiniteLengthCategoriesPartIII
-
-- §1.2 and §2.4: signatures and length categories at a scale (1.1).
-- §3.9: objects of a length category (1.1).
-- §3.12(a)–(b): maps, identity, composites, sums and zero, forming an abelian group, and kernels (1.1).
+- §2.3(a), (d): the convex ring P_g of elements bounded by a standard power of max(2, |g|), its maximal ideal m_g, their order relations and residue comparisons (0.29).
+- §3.3(a)–(b): maximal subfields of a convex ring in an ordered real closed field containing a specified subfield, and their unique residue retractions (0.29).
+- §3.4: real closedness of ultrapowers and the ordered diagonal embedding (0.27).
+- §4.1(a): the linearly ordered growth classes, with their least class and their order by inclusion of rings (0.29).
 
 ### From TauCetiRoadmap.ObstructionToMixing
 
@@ -874,4 +1053,4 @@ No declaration of the pinned Tau Ceti is used.
 ## References
 
 - [OAI26TSF] OpenAI, *Finiteness of Tate–Shafarevich groups of abelian varieties over number fields*, preprint, 2026, in the authors' repository openai/math at commit 25d68c0. Machine-written and not refereed. Definitions 8.5 and 8.6 (p. 169); Definitions 8.7–8.9 (p. 170); Theorem 12.9 (p. 338) with its requirements and the paragraph "Repeating the matrices" (p. 339); §12.4.2 (from p. 341), with its layers and link tag (p. 341); the paragraph "Lengths of repeated copies" (p. 345).
-- [OAI26lib] OpenAI, formal library accompanying the OpenAI Math Release preprints, folder lean/OAI of openai/math at commit 25d68c0. Machine-written and not refereed. The files under lean/OAI/NumberTheory/EllipticRank named at each section: Housing/Basic, Ops, Region, Ready, Cell, Bounds, Brick, Mass, Pin, Action, Closure, Panel, Pack, Weight, Sums, Frame, PanelFrame, Canon, DeclareACT, Block, Cert and Activate; Geo/Tower, Population, Paint, Booth, Lights, Inventory, Bobbin, Drum, Limits, Yards, Routes, Pad, Walk, Stake, Switch, Basket, Faces, Expose, Balance and Sample; and, for the headline of ObstructionToMixingPartIII, Geo/Relative and Production.
+- [OAI26lib] OpenAI, formal library accompanying the OpenAI Math Release preprints, folder lean/OAI of openai/math at commit 25d68c0. Machine-written and not refereed. The files under lean/OAI/NumberTheory/EllipticRank named at each section: Housing/Basic, Ops, Region, Ready, Cell, Bounds, Brick, Mass, Pin, Action, Closure, Panel, Pack, Weight, Sums, Frame, PanelFrame, Canon, DeclareACT, Block, Cert and Activate; Geo/Tower, Population, Paint, Booth, Lights, Inventory, Bobbin, Drum, Limits, Yards, Routes, Pad, Walk, Stake, Switch, Basket, Faces, Expose, Balance and Sample; and, for the headline of ObstructionToMixingPartIII, Geo/Relative and Production. For 0.27–0.33, the RankCircuits/NSA and RankCircuits/HX files and declarations are named at those sections.

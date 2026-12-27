@@ -38,10 +38,12 @@ The headline theorems are these:
   far more than a few simple definitions, so they are not declared again in this file.
 
 The actions of a stock (README 1.1), on which ObstructionToMixingPartIII runs its veto, take values
-in length categories at a scale (HyperfiniteLengthCategories and its Parts II and III), which
-neither library has. The cells, bricks and stocks with the predicate `Fits`, the signed cell
-tables, scalars and readiness of README Layer 0 are carriers of these headlines, and the facts of
-that layer are lemmas; since declaring them makes no headline statable, they stay in the README.
+in length categories at a scale (README 0.27–0.33), whose internal types, legality, signatures,
+pins, zones and subquotient maps neither library has. These foundations are specified locally,
+using NonstandardExtensionsAndTransfer for ultrapower transfer and ValuationsOfOrderedFields
+for growth classes and coefficient fields. The cells, bricks and stocks with the predicate `Fits`,
+the signed cell tables, scalars and readiness of README Layer 0 are carriers of these headlines,
+and the facts of that layer are lemmas; since declaring them makes no headline statable, they stay in the README.
 The closure laws of scalars and signed cell tables (README 1.2), the laws of
 packs (README 1.3(d)) and the switch calculus (README 4.17) are lemmas of the calculus, not
 headlines, and stay in the README; the matrix identities of the switch calculus are Mathlib's laws
