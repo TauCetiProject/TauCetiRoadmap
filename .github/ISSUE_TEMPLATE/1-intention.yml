@@ -818,6 +818,7 @@ body:
         - NashBlowups
         - NeronModelsAndSemistableAbelianVarieties
         - NeronModelsAndSemistableAbelianVarietiesPartII
+        - NeukirchUchida
         - Neuromanifolds
         - NevanlinnaPickInterpolation
         - NewtonAndQuasiNewtonMethods
@@ -1273,6 +1274,7 @@ body:
         - TuttePolynomialAndArrangements
         - TwistedAutomorphicDescents
         - TwoKacMoodyAlgebras
+        - TwoStepNilpotentGaloisGroups
         - TypeAHeckeAlgebras
         - TypeCotype
         - TypeTwoComputability
