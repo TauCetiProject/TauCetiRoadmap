@@ -152,6 +152,7 @@ body:
         - BrauerOvalsAndMinimalGersgorinSets
         - BreuilKisinModules
         - BridgelandStability
+        - BrownianMap
         - BrownianRayKnightTheorems
         - BrownianSnake
         - BrownianSnakeExcursions
@@ -397,6 +398,7 @@ body:
         - ExponentialIntegrators
         - ExponentialStructuresAndPartitionLattice
         - ExponentialSumsAndCircleMethodPartII
+        - FDivergencesAndStatisticalInformation
         - FactorRigidity
         - FactorizationOfPolynomials
         - FairDivision
