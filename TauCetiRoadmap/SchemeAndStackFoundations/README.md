@@ -10197,7 +10197,7 @@ takes both parts of §4.12a at their stated generality.
 
 TannakaDualityForStacks uses §1.33 (the tensor product of `Stacks.QCoh` and the strong symmetric
 monoidal pullback) in its §0.1, and also §§0.2, 0.2a, 0.12, 0.15, 0.21, 1.1, 1.1a, 1.3–1.10,
-1.18–1.23, 4.8 and 4.10.
+1.18–1.23, 4.8 and 4.10, and, for a Check only, §5.7.
 
 ## Scope and ownership
 
