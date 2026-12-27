@@ -223,6 +223,8 @@ D\le D^*\le A_Z,\quad D\le\widetilde D\le d_Z,\quad
 D(0,t)=\widetilde D(0,t),\quad
 D(t,s_*)=\widetilde D(t,s_*)=Z_t+\Delta .
 $$
+For the bound $\widetilde D\le d_Z$ and the two identities, see
+U Proposition 3.2(i)–(iii).
 Pass the discrete inequalities first on the grid, using convergence of
 all minimum times to $s_*$. Prove that $d_e(s,t)=0$ implies
 $\widetilde D(s,t)=0$ and hence $D(s,t)=0$.
@@ -440,7 +442,7 @@ Prove the extremal-lift theory of G §§4–7, with the following targets.
   Prove monotonicity and the appropriate one-sided continuity.
 - Fix $0<U<1$, $0<u_0<U/2$, $0<\delta<u_0/2$ and $\eta>0$. Uniformly for
   $u_0\le u<v\le U$, $\alpha>0$, let $V$ mean the minimal lift visits
-  $(u,v]$ (`visits`). Prove `visit_bound`.
+  $(u,v]$ (`visits`). Prove `visit_bound` (G Lemma 5.1, (10)).
   $$
   \Pr(V,\ g_u>\eta,\ \min_{[\eta/2,g_u]} W_u>\eta,\
              m_g(u-\delta,u)>g_u-\alpha)\le C\alpha\Pr(V),
@@ -503,7 +505,8 @@ along the joint realizations of the two parametrized boundaries to the
 images of first and last hits of $-r$ in the cut quotient.
 Use the last occurrence of the preceding level to approximate a new
 vertex, first for deterministic interior levels and then by equicontinuity.
-Prove disjointness in the interior by §3.3 and the no-increase lemma.
+Prove that the two limiting geodesics have disjoint interiors
+(U Proposition 3.2(iv)) using §3.3 and the no-increase lemma.
 Prove `separation`. There are $\epsilon,\eta>0$ such that, for every
 sufficiently large $n$, with probability at least $\eta$,
 $$
