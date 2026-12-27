@@ -29,7 +29,7 @@ Layer 1 builds the integer table of a matrix in kit coordinates and, at a view o
   | — | 2.29, 4.28 | the graph criterion in every length category; offers on tubes and moves |
 
   The sections 2.29 and 4.28 have no counterpart in that numbering; they take the next free minor ids after the comparison, 4.28 first; 2.3 uses 2.29 and 4.14 uses 4.28. The primed clauses (3.12(a′)–(c′), 4.14′, 4.15(c′), 4.16(d′), 4.17(c′), 4.18(c′)–(d′), 4.19′, 5.24′, 5.25′ and 5.26(b′)–(c′)) also lie outside that numbering: each is the clause before it without the hypotheses PrismAPI, WAPI or the prime number theorem.
-- **The family's suppliers.** Every supplier is cited by the ids of its own sections. In the family each section is known by a number n, and the supplier's id is k.n with k the layer that holds it; so a family citation "§13(v)" of GlobalAndLocalRegisters is GlobalAndLocalRegisters §5.13(v) here, "§2(d)" of HyperfiniteLengthCategoriesPartV is HyperfiniteLengthCategoriesPartV §1.2(d), and "§21(b)" of ObstructionToMixingPartIII is ObstructionToMixingPartIII §6.21(b). InterpolationAtRetainedPlaces numbers its sections 1.1–1.4, 2.5–2.11, 3.12–3.14, 4.15, 5.16–5.19, 5.22 and 6.20–6.21, and InterpolationAtRetainedPlacesPartII numbers its sections 1.1–1.9, 2.10–2.15, 3.16–3.19, 4.20–4.27 and 5.28–5.36. On the lines of needs and in the Dependencies paragraphs, a section of HyperfiniteLengthCategories, HyperfiniteLengthCategoriesPartII, HyperfiniteLengthCategoriesPartIII, HyperfiniteLengthCategoriesPartV or SimultaneousArithmeticRealization is written as the roadmap's full name followed by the id, with the name repeated before every id and no section sign; each such id is a section of the roadmap named before it, never one of this roadmap. InterpolationAtRetainedPlaces, InterpolationAtRetainedPlacesPartII, ObstructionToMixingPartII and ObstructionToMixingPartIII are cited with the section sign everywhere. PressureLawsAndTaggedPackets is cited by its own ids: flows, contexts, ent and the flow laws are its §§1.6–1.8, setups, desks, H_x, e_x, ht_x, Carries, Vanish and the simple tag its §1.9, the world rules, the tag rule and WAPI its §2.1, Grading its §2.3, Sensors and the pressure laws Laws its §2.5, and entries, Tagged, separated families, μ(e), ℓ(e), breadth(e) and Harvest its §2.6.
+- **The family's suppliers.** Every supplier is cited by the ids of its own sections. In the family each section is known by a number n, and the supplier's id is k.n with k the layer that holds it; so a family citation "§13(v)" of GlobalAndLocalRegisters is GlobalAndLocalRegisters §5.13(v) here, "§2(d)" of HyperfiniteLengthCategoriesPartV is HyperfiniteLengthCategoriesPartV §1.2(d), and "§21(b)" of ObstructionToMixingPartIII is ObstructionToMixingPartIII §6.21(b). InterpolationAtRetainedPlaces numbers its sections 1.1–1.4, 2.5–2.11, 3.12–3.14, 4.15, 5.16–5.19, 5.22 and 6.20–6.21, and InterpolationAtRetainedPlacesPartII numbers its sections 1.1–1.9, 2.10–2.15, 3.16–3.19, 4.20–4.27 and 5.28–5.36. On the lines of needs, HyperfiniteLengthCategories, HyperfiniteLengthCategoriesPartII, HyperfiniteLengthCategoriesPartIII, HyperfiniteLengthCategoriesPartV and SimultaneousArithmeticRealization are named without ids, as the sections of each that the Dependencies of the layer list for the section, and the Dependencies paragraph lists those sections section by section. Every supplier section written on a line of needs or in a Dependencies paragraph follows the roadmap's full name with the section sign, § before one id and §§ before a list or a range. PressureLawsAndTaggedPackets is cited by its own ids: flows, contexts, ent and the flow laws are its §§1.6–1.8, setups, desks, H_x, e_x, ht_x, Carries, Vanish and the simple tag its §1.9, the world rules, the tag rule and WAPI its §2.1, Grading its §2.3, Sensors and the pressure laws Laws its §2.5, and entries, Tagged, separated families, μ(e), ℓ(e), breadth(e) and Harvest its §2.6.
 - **Sources and statuses.** OAI26TSF (M2) and OAI26BSD (M1) are the manuscripts, cited by printed number and page. OAI26lib is their formal library at commit 25d68c0 ("the library" in this README always means OAI26lib, never Mathlib or Tau Ceti), cited by path and declaration name in plain type, with ER = lean/OAI/NumberTheory/EllipticRank, Amb = ER/Ambient, Ar = ER/Arrow, Ac = Amb/Acoustics, Ga = Amb/Gallery and DT = lean/OAI/NumberTheory/RankCircuits/DeskTheory; these are the library's names, not Lean names of this roadmap. All three are machine-written and unrefereed; they serve as comparisons and locators, never as inputs of a T1 route.
   - *T1*: the route written is complete from Mathlib, the cited sections and earlier sections, every inequality it uses written out; *T1 given cited*: the same, where a cited section on the route has a weaker status. *T2*: the statement is exact, and the route names the library's steps in order with what each takes, the side conditions on scales being the library's. *Definitions*: the section, or the part of it so marked, only defines.
   - Every theorem of 1.1–5.26 has a declaration with a closed term at its locator, under the hypotheses and instance arguments stated, and is proved in the collection's Lean development. The section 2.29, the section 4.28 as a separate statement, the clause table(A) = table(coeff A) of 1.1(a) and the Mathlib form of the table there (its third bullet), the primed clauses, the Checks and the worked values are written here, each with its own route.
@@ -79,7 +79,7 @@ Route (T1).
 - (b) Transfer (HyperfiniteLengthCategories §2.5); "represents" is the identity of (a) with OK, and natMat(d) = d·1 is integral.
 - (c) The motor law strut(M) = track(A) at the representing matrix M = table(A) (RestrictionSpacesOfStationsPartIII §2.7(b)) and (b); strut(0) from strut(0 + 0) = 2·strut(0); d·M = (d·1)·M = M·(d·1) with multiplicativity.
 
-*Needs:* RestrictionSpacesOfStations §§1.4, 1.7 and 1.21; RestrictionSpacesOfStationsPartII §§1.2 and 1.3; RestrictionSpacesOfStationsPartIII §2.7; HyperfiniteLengthCategories 2.5; Mathlib `LinearMap.toMatrix'`, `Algebra.leftMulMatrix`, `Algebra.leftMulMatrix_mulVec_repr`, `AlgHom.mapMatrix`, `Matrix.compAlgEquiv`.
+*Needs:* RestrictionSpacesOfStations §§1.4, 1.7 and 1.21; RestrictionSpacesOfStationsPartII §§1.2 and 1.3; RestrictionSpacesOfStationsPartIII §2.7; Mathlib `LinearMap.toMatrix'`, `Algebra.leftMulMatrix`, `Algebra.leftMulMatrix_mulVec_repr`, `AlgHom.mapMatrix`, `Matrix.compAlgEquiv`; the sections of HyperfiniteLengthCategories that the Dependencies of this layer list for this section.
 
 Locators: OAI26lib ER/Dense/GridOps.lean (table, table_coord, table_eq, table_one, table_add, table_mul, table_nat, represents_iff, table_natMat, strut_table, slide_track, strut_zero, strut_sub, strut_smul).
 
@@ -108,7 +108,7 @@ Route.
 - (c) (T1) The laws of track for OK matrices from 1.1(b) and (a); the grid-motor laws are (a), with strut(M) = track(A) when M represents A by 1.1(b).
 - (d) (T2) 10^9 ≤ 10^12 ≤ K0 from the stage limits (InterpolationAtRetainedPlacesPartII §1.1(b)), and bar = v(R) is moderate at R ≤ SlackS_600000000; val δ ≈ 1/Ej_15, and Ej_15 lies above every standard power of Ej_12 (HyperfiniteLengthCategoriesPartII §5.14(e)); the moderateness of rolls is the library's scale tactic.
 
-*Needs:* §1.1; RestrictionSpacesOfStations §5.17; RestrictionSpacesOfStationsPartII §1.4; RestrictionSpacesOfStationsPartIII §§2.7 and 2.12; GlobalAndLocalRegisters §§2.5, 4.12, 5.13 and 5.15; HyperfiniteLengthCategories 4.12; HyperfiniteLengthCategoriesPartII 5.14; InterpolationAtRetainedPlacesPartII §§1.1, 1.6 and 1.8; HyperfiniteLengthCategoriesPartIII 2.22 and HyperfiniteLengthCategoriesPartIII 4.17 and RestrictionSpacesOfStationsPartII §3.8 (for the Checks only).
+*Needs:* §1.1; RestrictionSpacesOfStations §5.17; RestrictionSpacesOfStationsPartII §1.4; RestrictionSpacesOfStationsPartIII §§2.7 and 2.12; GlobalAndLocalRegisters §§2.5, 4.12, 5.13 and 5.15; InterpolationAtRetainedPlacesPartII §§1.1, 1.6 and 1.8; RestrictionSpacesOfStationsPartII §3.8 (for the Checks only); the sections of HyperfiniteLengthCategories, HyperfiniteLengthCategoriesPartII and HyperfiniteLengthCategoriesPartIII that the Dependencies of this layer list for this section and its Checks.
 
 Locators: OAI26lib Amb/Rack.lean (Rack, Chorus, rawWire, strut, wire, bank, bank_one, bank_add, bank_mul, legal_bank, chassis, gridMotor); Amb/Gauge.lean (gaugeLike, gauge, pairing, δ, lip); Amb/Tuning.lean (Playhouse.mesh, mesh_finish, rebate, width_mod). Comparison: OAI26BSD Definition 3.42 (p. 63) names four scales; the levels here are EjS_17 and EjS_50 (What the manuscripts state).
 
@@ -124,7 +124,7 @@ The table of i over ℚ(i) and the failure of the identities at (1/2) over ℚ (
 
 ### Dependencies
 
-1.1 needs RestrictionSpacesOfStations §§1.4, 1.7 and 1.21, RestrictionSpacesOfStationsPartII §§1.2 and 1.3, RestrictionSpacesOfStationsPartIII §2.7 and HyperfiniteLengthCategories 2.5. 1.2 needs 1.1, RestrictionSpacesOfStations §5.17, RestrictionSpacesOfStationsPartII §1.4, RestrictionSpacesOfStationsPartIII §§2.7 and 2.12, GlobalAndLocalRegisters §§2.5, 4.12, 5.13 and 5.15, HyperfiniteLengthCategories 4.12, HyperfiniteLengthCategoriesPartII 5.14 and InterpolationAtRetainedPlacesPartII §§1.1, 1.6 and 1.8; its Checks also need HyperfiniteLengthCategoriesPartIII 2.22 and HyperfiniteLengthCategoriesPartIII 4.17 and RestrictionSpacesOfStationsPartII §3.8.
+1.1 needs RestrictionSpacesOfStations §§1.4, 1.7 and 1.21, RestrictionSpacesOfStationsPartII §§1.2 and 1.3, RestrictionSpacesOfStationsPartIII §2.7 and HyperfiniteLengthCategories §2.5. 1.2 needs 1.1, RestrictionSpacesOfStations §5.17, RestrictionSpacesOfStationsPartII §1.4, RestrictionSpacesOfStationsPartIII §§2.7 and 2.12, GlobalAndLocalRegisters §§2.5, 4.12, 5.13 and 5.15, HyperfiniteLengthCategories §4.12, HyperfiniteLengthCategoriesPartII §5.14 and InterpolationAtRetainedPlacesPartII §§1.1, 1.6 and 1.8; its Checks also need HyperfiniteLengthCategoriesPartIII §§2.22 and 4.17, and RestrictionSpacesOfStationsPartII §3.8.
 
 ## Layer 2: rank criteria in a length category and the action of tables and scalars on the hall
 
@@ -164,7 +164,7 @@ Route (T1).
 
 Classification: (e) is rank–nullity for one map (HyperfiniteLengthCategoriesPartIII §3.12(c)); (d) is the graph criterion 2.29 for relations from V to V.
 
-*Needs:* §2.29; RestrictionSpacesOfStations §3.13; HyperfiniteLengthCategoriesPartIII 2.4, HyperfiniteLengthCategoriesPartIII 3.9, HyperfiniteLengthCategoriesPartIII 3.10, HyperfiniteLengthCategoriesPartIII 3.11, HyperfiniteLengthCategoriesPartIII 3.12 and HyperfiniteLengthCategoriesPartIII 3.13; HyperfiniteLengthCategoriesPartIII 2.22 (for the Checks only).
+*Needs:* §2.29; RestrictionSpacesOfStations §3.13; the sections of HyperfiniteLengthCategoriesPartIII that the Dependencies of this layer list for this section and its Checks.
 
 Locators: OAI26lib Ar/Chime.lean (Du, Chime, Echo, answer, Echo.mem); Ar/Alto.lean (mask, add, slide, square, keeps, adds, slides, squares, twice, isGraph, active). The library proves (d) for whole V only; its general form is 2.29.
 
@@ -190,7 +190,7 @@ Route (T1).
 - (b) ker b = f(ker a), and injective maps keep dimensions (HyperfiniteLengthCategoriesPartIII §3.13(a)); the kernel of a block map is the product of the kernels (RestrictionSpacesOfStations §3.13(c)), with the dimension of products (HyperfiniteLengthCategoriesPartIII §4.17(c)); the laws hold coordinatewise; graph many(a) is the image of Π graph a, of weight Σ_I 0 = 0 (HyperfiniteLengthCategoriesPartIII §4.17(b)).
 - (c) Factorisation through an injection (HyperfiniteLengthCategoriesPartIII §3.13(b)); each law by composing with the injective i.
 
-*Needs:* RestrictionSpacesOfStations §3.13; HyperfiniteLengthCategoriesPartIII 3.12, HyperfiniteLengthCategoriesPartIII 3.13, HyperfiniteLengthCategoriesPartIII 4.15 and HyperfiniteLengthCategoriesPartIII 4.17; ObstructionToMixingPartII §1.1.
+*Needs:* RestrictionSpacesOfStations §3.13; ObstructionToMixingPartII §1.1; the sections of HyperfiniteLengthCategoriesPartIII that the Dependencies of this layer list for this section.
 
 Locators: OAI26lib Ar/Legato.lean (Links and its laws, byMap_prod, Links.weight_epi, weight_byMap); Ar/Repeat.lean (Links.kernel, many, kernel_many, byMap_many, weight_many, atKey_many); Ar/Subaction.lean (Key, atKey, Stable, pullback, ker_pullback_le).
 
@@ -214,7 +214,7 @@ Route (T1).
 - (b) w good means Prices at the empty menu for the reader's table (GlobalAndLocalRegisters §2.6), so (a) applies; the rate clause is Blanket (SimultaneousFeasibilityOfPrices §1.7(b)); the two identities are reindexings of entropy along the bijections of contexts of InterpolationAtRetainedPlacesPartII §1.7(b), under the invariance of the blanket table.
 - (c) GlobalAndLocalRegisters §2.6(d) for the bounded reader e(x, f) (GlobalAndLocalRegisters §3.10), the mill clause master.eval(e(x, f)) ≈_G val dim(zone(x).image f) (GlobalAndLocalRegisters §5.13(v)), and val reflecting the order modulo ≈_G (HyperfiniteLengthCategoriesPartII §2.6).
 
-*Needs:* SimultaneousArithmeticRealization 2.7, SimultaneousArithmeticRealization 3.13, SimultaneousArithmeticRealization 3.14 and SimultaneousArithmeticRealization 3.15; SimultaneousFeasibilityOfPrices §1.7; GlobalAndLocalRegisters §§2.6, 3.10 and 5.13; HyperfiniteLengthCategoriesPartII 2.6; InterpolationAtRetainedPlacesPartII §§1.3 and 1.7; Mathlib `convexHull_min`.
+*Needs:* SimultaneousFeasibilityOfPrices §1.7; GlobalAndLocalRegisters §§2.6, 3.10 and 5.13; InterpolationAtRetainedPlacesPartII §§1.3 and 1.7; Mathlib `convexHull_min`; the sections of SimultaneousArithmeticRealization and HyperfiniteLengthCategoriesPartII that the Dependencies of this layer list for this section.
 
 Locators: OAI26lib ER/Gate/Unwrap.lean (convex_extra, unwrap); Ar/Broadcast.lean (db, voice, on_rate, on_chorus, on_plain); Ar/Audition.lean (dim_image_le, le_dim_image).
 
@@ -241,7 +241,7 @@ Route (T1).
 - (b) The mill's volume bound (GlobalAndLocalRegisters §5.13(iv)); rate(full) = 2·volume (InterpolationAtRetainedPlacesPartII §1.7(c)) gives dim U = 2·res(volume) for U = inscription(full); U ≤ fst(U) × snd(U) gives dim fst(U) ≥ res(volume). Whole: for a zone V of padWire, fst(U) ⊔ V has dimension at most res(volume) = dim fst(U), so equals fst(U) (HyperfiniteLengthCategoriesPartIII §3.9(c)). ht is a weight and ht(fst U) ≤ ht(U) ≤ cost(full) = 0 (RestrictionSpacesOfStations §5.17(b)).
 - (d) pack gives an inverse of (pick_j)_j (InterpolationAtRetainedPlacesPartII §1.6(a), (c)), so the tuple is bijective (HyperfiniteLengthCategoriesPartIII §3.13(b)); the dimension of products (HyperfiniteLengthCategoriesPartIII §4.17(d)); volume = pad·width and res is multiplicative on moderate values (HyperfiniteLengthCategoriesPartII §2.6).
 
-*Needs:* §§2.4 and 2.5; GlobalAndLocalRegisters §5.13; RestrictionSpacesOfStations §§3.13 and 5.17; HyperfiniteLengthCategoriesPartII 2.6; HyperfiniteLengthCategoriesPartIII 3.9, HyperfiniteLengthCategoriesPartIII 3.13 and HyperfiniteLengthCategoriesPartIII 4.17; InterpolationAtRetainedPlacesPartII §§1.5, 1.6 and 1.7.
+*Needs:* §§2.4 and 2.5; GlobalAndLocalRegisters §5.13; RestrictionSpacesOfStations §§3.13 and 5.17; InterpolationAtRetainedPlacesPartII §§1.5, 1.6 and 1.7; the sections of HyperfiniteLengthCategoriesPartII and HyperfiniteLengthCategoriesPartIII that the Dependencies of this layer list for this section.
 
 Locators: OAI26lib Ar/Hall.lean (inscription, hall, dim_hall, ht_hall, line, dim_line); Ar/Booth.lean (booth, solo, returnTo, solos_bijective, dim_booth).
 
@@ -264,7 +264,7 @@ Route (T1).
 - (a) 2.3(d): dim line(gate a) ≈ rate(gate a) = volume (InterpolationAtRetainedPlacesPartII §1.7(c)), and dim hall ≤ dim fst(line) by 2.5(c), since at good w the graph clause of Voice gives volume ≤ e(note, fst)(w) + s with s tiny.
 - (b) 2.3(e) with 2.5(c) and the active clause of Voice: volume ≤ e(note, snd)(w) + tol·volume + s; res(tol·volume) = res(tol)·res(volume).
 
-*Needs:* §§2.3, 2.5 and 2.6; SimultaneousArithmeticRealization 1.2 and SimultaneousArithmeticRealization 3.15; InterpolationAtRetainedPlacesPartII §1.7; HyperfiniteLengthCategoriesPartIII 3.13 (for the Checks only).
+*Needs:* §§2.3, 2.5 and 2.6; InterpolationAtRetainedPlacesPartII §1.7; the sections of SimultaneousArithmeticRealization and HyperfiniteLengthCategoriesPartIII that the Dependencies of this layer list for this section and its Checks.
 
 Locators: OAI26lib Ar/Solo.lean (gate_isGraph, play, play_active, button).
 
@@ -282,7 +282,7 @@ With z and m as in 2.6 and P the production of z: tune(L) is the lyric with the 
 
 Route (T1). The zone of the lines is the zone of the chorus bundle (a zone of a product is the product, GlobalAndLocalRegisters §5.13(v)); 2.5(c) with c = 4·dim hall + dim line(Y), 2.5(b) for the chorus identity, and rate(Y) ≈ dim line(Y) (2.6(c)). The second statement is the first with X = Y = gate a and e = s, using pulse ≲ rate and s tiny.
 
-*Needs:* §§2.3, 2.5, 2.6 and 2.7; SimultaneousArithmeticRealization 3.14; GlobalAndLocalRegisters §5.13.
+*Needs:* §§2.3, 2.5, 2.6 and 2.7; GlobalAndLocalRegisters §5.13; the sections of SimultaneousArithmeticRealization that the Dependencies of this layer list for this section.
 
 Locators: OAI26lib Ar/Genre.lean (Genre, tune, chord); Ar/Tune.lean (Tune, Echo, tune); Ar/Ensemble.lean (chorus, pulse, ensemble, quartet).
 
@@ -306,7 +306,7 @@ Route (T1).
 - (b) The slot laws of the stage (InterpolationAtRetainedPlacesPartII §1.6(a), (c); SimultaneousArithmeticRealization §3.14(a)) and the laws of byMap (RestrictionSpacesOfStations §3.13(b)); arguments that are not scalars give 0.
 - (c) Sharp gives b with Limit and b ≲ rate(mask u). For play: 2.3(b) on 2.8 with e = b − pulse + s and the keeps clause of Voice. For button: 2.3(c) with 2.5(c), the keepsSlot clause of Voice and the PlainSum identity of 2.5(b).
 
-*Needs:* §§2.3, 2.5, 2.6, 2.7 and 2.8; SimultaneousArithmeticRealization 1.2, SimultaneousArithmeticRealization 3.14 and SimultaneousArithmeticRealization 3.15; RestrictionSpacesOfStations §3.13; InterpolationAtRetainedPlacesPartII §§1.6 and 1.7.
+*Needs:* §§2.3, 2.5, 2.6, 2.7 and 2.8; RestrictionSpacesOfStations §3.13; InterpolationAtRetainedPlacesPartII §§1.6 and 1.7; the sections of SimultaneousArithmeticRealization that the Dependencies of this layer list for this section.
 
 Locators: OAI26lib Ar/Round.lean (play_sum, play_square); Ar/Steps.lean (play_post, play_pre, play_lane, play_missing); Ar/Prelude.lean (button_id, button_mul, button_add, channel, button_lane); Ar/Curtain.lean (play_keeps, button_keeps).
 
@@ -329,7 +329,7 @@ Route (T1).
 - (b) Put r_i = returnTo_i and p_i = part_i. Each r_i∘p_j is a channel (InterpolationAtRetainedPlacesPartII §1.6(c)), so it commutes with strike(k). Since p_0∘r_0 = id, r_0 is injective and r_0∘p_0 fixes its range; commutation makes that range stable. Pull back by 2.4(c): r_0 links act(k) to strike(k). Cancelling r_0 in the intertwining identity for r_0∘p_i gives that p_i links strike(k) to act(k). Since r_i = (r_i∘p_0)∘r_0, r_i links act(k) to strike(k). For q = byMap(strut M) on the booth, r_0∘q∘p_0 is the block lane at (0, 0, M) (InterpolationAtRetainedPlacesPartII §1.6(c)), so it commutes with strike(k); cancel r_0 and compose with r_0, using p_0∘r_0 = id, to get q∘act(k) = act(k)∘q. The surjection p_0 and 2.4(a) give ht(graph act(k)) ≤ ht(graph strike(k)) = 0, weights being nonnegative. Kernel bound: the family (p_i)_i is legal (byMap of the internal picks), Pad is G-small and the tuple is bijective (2.6(d)); 2.4(b) gives dim ker play(a) = res(pad)·dim ker(recital gate a); apply 2.7(b), substitute dim hall = res(pad)·dim booth, and cancel res(pad) > 0.
 - (c) 2.6(d); weights on products (HyperfiniteLengthCategoriesPartIII §4.17); the unit by 1.2(c).
 
-*Needs:* §§1.2, 2.4, 2.6, 2.7, 2.8 and 2.9; ObstructionToMixingPartII §1.1; HyperfiniteLengthCategoriesPartIII 4.17; InterpolationAtRetainedPlacesPartII §§1.6 and 1.7; InterpolationAtRetainedPlacesPartII §1.2 (for the Checks only).
+*Needs:* §§1.2, 2.4, 2.6, 2.7, 2.8 and 2.9; ObstructionToMixingPartII §1.1; InterpolationAtRetainedPlacesPartII §§1.6 and 1.7; InterpolationAtRetainedPlacesPartII §1.2 (for the Checks only); the sections of HyperfiniteLengthCategoriesPartIII that the Dependencies of this layer list for this section.
 
 Locators: OAI26lib Ar/Concert.lean (concert, strike, strike_lane, strike_keeps, ht_strike); Ar/Recital.lean (recital, act, link_pick, link_poke, link_strut, ht_act, recital_active); Ar/Home.lean (box, home, roof_top, ht_roof, dim_home, dim_roof).
 
@@ -349,7 +349,7 @@ Route (T1). dom R ≤ ⊤ and dim X ≤ dim dom R give dom R = ⊤ (HyperfiniteL
 
 This is the general form of 2.3(d), for every relation between objects of every length category. It belongs in HyperfiniteLengthCategoriesPartIII, at the end of its Layer 3 (objects and maps), beside the graphs of its §3.11, which state the elementwise criterion; it is stated here in a section of its own (Scope and ownership).
 
-*Needs:* HyperfiniteLengthCategoriesPartIII 3.9, HyperfiniteLengthCategoriesPartIII 3.11 and HyperfiniteLengthCategoriesPartIII 3.12; HyperfiniteLengthCategoriesPartIII 2.22 and HyperfiniteLengthCategoriesPartIII 3.23 (for the Checks only).
+*Needs:* the sections of HyperfiniteLengthCategoriesPartIII that the Dependencies of this layer list for this section and its Checks.
 
 Locators: OAI26lib Ar/Alto.lean (isGraph, which is 2.3(d) for whole V); the general form is written here.
 
@@ -364,7 +364,7 @@ The add query on a line (2.3); one pad, where the booth is the hall (2.6); the i
 
 ### Dependencies
 
-2.3 needs 2.29, RestrictionSpacesOfStations §3.13 and HyperfiniteLengthCategoriesPartIII 2.4, HyperfiniteLengthCategoriesPartIII 3.9, HyperfiniteLengthCategoriesPartIII 3.10, HyperfiniteLengthCategoriesPartIII 3.11, HyperfiniteLengthCategoriesPartIII 3.12 and HyperfiniteLengthCategoriesPartIII 3.13, and its Checks HyperfiniteLengthCategoriesPartIII 2.22. 2.4 needs RestrictionSpacesOfStations §3.13, HyperfiniteLengthCategoriesPartIII 3.12, HyperfiniteLengthCategoriesPartIII 3.13, HyperfiniteLengthCategoriesPartIII 4.15 and HyperfiniteLengthCategoriesPartIII 4.17 and ObstructionToMixingPartII §1.1. 2.5 needs SimultaneousArithmeticRealization 2.7, SimultaneousArithmeticRealization 3.13, SimultaneousArithmeticRealization 3.14 and SimultaneousArithmeticRealization 3.15, SimultaneousFeasibilityOfPrices §1.7, GlobalAndLocalRegisters §§2.6, 3.10 and 5.13, HyperfiniteLengthCategoriesPartII 2.6 and InterpolationAtRetainedPlacesPartII §§1.3 and 1.7. 2.6 needs 2.4, 2.5, GlobalAndLocalRegisters §5.13, RestrictionSpacesOfStations §§3.13 and 5.17, HyperfiniteLengthCategoriesPartII 2.6, HyperfiniteLengthCategoriesPartIII 3.9, HyperfiniteLengthCategoriesPartIII 3.13 and HyperfiniteLengthCategoriesPartIII 4.17 and InterpolationAtRetainedPlacesPartII §§1.5, 1.6 and 1.7. 2.7 needs 2.3, 2.5, 2.6, SimultaneousArithmeticRealization 1.2 and SimultaneousArithmeticRealization 3.15 and InterpolationAtRetainedPlacesPartII §1.7, and its Checks HyperfiniteLengthCategoriesPartIII 3.13. 2.8 needs 2.3, 2.5–2.7, SimultaneousArithmeticRealization 3.14 and GlobalAndLocalRegisters §5.13. 2.9 needs 2.3, 2.5–2.8, SimultaneousArithmeticRealization 1.2, SimultaneousArithmeticRealization 3.14 and SimultaneousArithmeticRealization 3.15, RestrictionSpacesOfStations §3.13 and InterpolationAtRetainedPlacesPartII §§1.6 and 1.7. 2.10 needs 1.2, 2.4, 2.6–2.9, ObstructionToMixingPartII §1.1, HyperfiniteLengthCategoriesPartIII 4.17 and InterpolationAtRetainedPlacesPartII §§1.6 and 1.7, and its Checks InterpolationAtRetainedPlacesPartII §1.2. 2.29 needs HyperfiniteLengthCategoriesPartIII 3.9, HyperfiniteLengthCategoriesPartIII 3.11 and HyperfiniteLengthCategoriesPartIII 3.12, and its Checks HyperfiniteLengthCategoriesPartIII 2.22 and HyperfiniteLengthCategoriesPartIII 3.23; 2.3 uses it, a forward need inside this layer.
+2.3 needs 2.29, RestrictionSpacesOfStations §3.13 and HyperfiniteLengthCategoriesPartIII §§2.4, 3.9, 3.10, 3.11, 3.12 and 3.13, and its Checks HyperfiniteLengthCategoriesPartIII §2.22. 2.4 needs RestrictionSpacesOfStations §3.13, HyperfiniteLengthCategoriesPartIII §§3.12, 3.13, 4.15 and 4.17 and ObstructionToMixingPartII §1.1. 2.5 needs SimultaneousArithmeticRealization §§2.7, 3.13, 3.14 and 3.15, SimultaneousFeasibilityOfPrices §1.7, GlobalAndLocalRegisters §§2.6, 3.10 and 5.13, HyperfiniteLengthCategoriesPartII §2.6 and InterpolationAtRetainedPlacesPartII §§1.3 and 1.7. 2.6 needs 2.4, 2.5, GlobalAndLocalRegisters §5.13, RestrictionSpacesOfStations §§3.13 and 5.17, HyperfiniteLengthCategoriesPartII §2.6, HyperfiniteLengthCategoriesPartIII §§3.9, 3.13 and 4.17 and InterpolationAtRetainedPlacesPartII §§1.5, 1.6 and 1.7. 2.7 needs 2.3, 2.5, 2.6, SimultaneousArithmeticRealization §§1.2 and 3.15 and InterpolationAtRetainedPlacesPartII §1.7, and its Checks HyperfiniteLengthCategoriesPartIII §3.13. 2.8 needs 2.3, 2.5–2.7, SimultaneousArithmeticRealization §3.14 and GlobalAndLocalRegisters §5.13. 2.9 needs 2.3, 2.5–2.8, SimultaneousArithmeticRealization §§1.2, 3.14 and 3.15, RestrictionSpacesOfStations §3.13 and InterpolationAtRetainedPlacesPartII §§1.6 and 1.7. 2.10 needs 1.2, 2.4, 2.6–2.9, ObstructionToMixingPartII §1.1, HyperfiniteLengthCategoriesPartIII §4.17 and InterpolationAtRetainedPlacesPartII §§1.6 and 1.7, and its Checks InterpolationAtRetainedPlacesPartII §1.2. 2.29 needs HyperfiniteLengthCategoriesPartIII §§3.9, 3.11 and 3.12, and its Checks HyperfiniteLengthCategoriesPartIII §§2.22 and 3.23; 2.3 uses it, a forward need inside this layer.
 
 ## Layer 3: the interpolation target and its reduction to six hypotheses
 
@@ -392,7 +392,7 @@ Let z be a playhouse (InterpolationAtRetainedPlacesPartII §1.8).
 
 Route of (a) (T1): plain sheets have den = ⊥, so strut(M)(den) ≤ den holds; the scope clause is the second clause of a grid action.
 
-*Needs:* §§1.2 and 2.6; RestrictionSpacesOfStationsPartII §§1.1, 1.2, 1.4, 2.7, 3.16, 4.18 and 5.19; RestrictionSpacesOfStationsPartIII §§2.7, 2.8, 2.9 and 2.12; ObstructionToMixingPartIII §6.21; InterpolationAtRetainedPlacesPartII §§1.1, 1.6, 1.7, 1.8 and 1.9; HyperfiniteLengthCategories 3.6; InterpolationAtRetainedPlacesPartII §2.13 (for the Checks only).
+*Needs:* §§1.2 and 2.6; RestrictionSpacesOfStationsPartII §§1.1, 1.2, 1.4, 2.7, 3.16, 4.18 and 5.19; RestrictionSpacesOfStationsPartIII §§2.7, 2.8, 2.9 and 2.12; ObstructionToMixingPartIII §6.21; InterpolationAtRetainedPlacesPartII §§1.1, 1.6, 1.7, 1.8 and 1.9; InterpolationAtRetainedPlacesPartII §2.13 (for the Checks only); the sections of HyperfiniteLengthCategories that the Dependencies of this layer list for this section.
 
 Locators: OAI26lib Amb/Showpiece.lean (ScopeLaw, Showpiece, Ready); Amb/Souvenirs.lean (Souvenirs, traceMask, pins, pin, ear, Imprint, Signed); Amb/Premiere.lean (Showpiece.Premiere); Amb/Delivered.lean (Delivered). Comparison: OAI26TSF Theorem 15.1 and Definition 15.2 (p. 399) and Definition 15.8 (p. 401) (What the manuscripts state, (1)–(4)).
 
@@ -422,7 +422,7 @@ Route.
 
 Where each hypothesis is proved, in the roadmaps that prove them: the goal, by the theorem of ObstructionToMixingPartIII §6.21; Audience, by the realization theorem of SimultaneousArithmeticRealizationPartV §5.24(c) under WAPI and PrismAPI; Hospitality, by SimultaneousArithmeticRealization §4.16(b) from the modular prices of the star scene; Uniform, by SimultaneousArithmeticRealization §4.17(c) under PrismAPI and WAPI from Hospitality; Ready, by SimultaneousNearMinimizers §4.21; the delivery, by the construction of GlobalAndLocalRegistersPartV (the family's §16(d) of that part); WAPI, by PressureLawsAndTaggedPacketsPartIII §4.9(d); PrismAPI, by PressureLawsAndTaggedPacketsPartIII §3.8. Choreography(★Retail) is proved in InterpolationAtRetainedPlacesPartII §3.19(c), and Virtuosity in InterpolationAtRetainedPlacesPartV (the family's §27(a) of that part). This roadmap proves none of these and composes none of them.
 
-*Needs:* §3.11; InterpolationAtRetainedPlacesPartII §§1.4, 1.8, 2.13, 2.14, 2.15 and 3.19; ObstructionToMixingPartIII §6.21; SimultaneousArithmeticRealization 3.15, SimultaneousArithmeticRealization 4.16 and SimultaneousArithmeticRealization 4.17; HyperfiniteLengthCategoriesPartV 1.2; GlobalAndLocalRegisters §5.15; HyperfiniteLengthCategories 2.5; PressureLawsAndTaggedPackets §2.1; PressureLawsAndTaggedPacketsPartIII §4.9 (for the primed clauses only).
+*Needs:* §3.11; InterpolationAtRetainedPlacesPartII §§1.4, 1.8, 2.13, 2.14, 2.15 and 3.19; ObstructionToMixingPartIII §6.21; GlobalAndLocalRegisters §5.15; PressureLawsAndTaggedPackets §2.1; PressureLawsAndTaggedPacketsPartIII §4.9 (for the primed clauses only); the sections of SimultaneousArithmeticRealization, HyperfiniteLengthCategoriesPartV and HyperfiniteLengthCategories that the Dependencies of this layer list for this section.
 
 Locators: OAI26lib Amb/Rehearsal.lean (playhouse_veto, Virtuosity, premiere). Comparison: OAI26TSF 15.1.1 (p. 398) and OAI26BSD Proposition 3.43 (p. 63) (What the manuscripts state, (2)).
 
@@ -438,7 +438,7 @@ The quantifier order ∃K0 ∀s ∃z ∃b of Delivered (3.11(f)); the vacuous pr
 
 ### Dependencies
 
-3.11 needs 1.2, 2.6, RestrictionSpacesOfStationsPartII §§1.1, 1.2, 1.4, 2.7, 3.16, 4.18 and 5.19, RestrictionSpacesOfStationsPartIII §§2.7–2.9 and 2.12, ObstructionToMixingPartIII §6.21, InterpolationAtRetainedPlacesPartII §§1.1, 1.6, 1.7, 1.8 and 1.9 and HyperfiniteLengthCategories 3.6, and its Checks InterpolationAtRetainedPlacesPartII §2.13. 3.12 needs 3.11, InterpolationAtRetainedPlacesPartII §§1.4, 1.8, 2.13, 2.14, 2.15 and 3.19, ObstructionToMixingPartIII §6.21, SimultaneousArithmeticRealization 3.15, SimultaneousArithmeticRealization 4.16 and SimultaneousArithmeticRealization 4.17, HyperfiniteLengthCategoriesPartV 1.2, GlobalAndLocalRegisters §5.15, HyperfiniteLengthCategories 2.5 and PressureLawsAndTaggedPackets §2.1; its primed clauses also need PressureLawsAndTaggedPacketsPartIII §4.9.
+3.11 needs 1.2, 2.6, RestrictionSpacesOfStationsPartII §§1.1, 1.2, 1.4, 2.7, 3.16, 4.18 and 5.19, RestrictionSpacesOfStationsPartIII §§2.7–2.9 and 2.12, ObstructionToMixingPartIII §6.21, InterpolationAtRetainedPlacesPartII §§1.1, 1.6, 1.7, 1.8 and 1.9 and HyperfiniteLengthCategories §3.6, and its Checks InterpolationAtRetainedPlacesPartII §2.13. 3.12 needs 3.11, InterpolationAtRetainedPlacesPartII §§1.4, 1.8, 2.13, 2.14, 2.15 and 3.19, ObstructionToMixingPartIII §6.21, SimultaneousArithmeticRealization §§3.15, 4.16 and 4.17, HyperfiniteLengthCategoriesPartV §1.2, GlobalAndLocalRegisters §5.15, HyperfiniteLengthCategories §2.5 and PressureLawsAndTaggedPackets §2.1; its primed clauses also need PressureLawsAndTaggedPacketsPartIII §4.9.
 
 ## Layer 4: strict entropy bounds for signals tagged at the cores of stamps
 
@@ -457,7 +457,7 @@ Route (T1). A dial has N ≥ 10^6, n ≥ N^10000, n ≤ H, H^10000 ≤ 1/s, ε �
 - (d) N + 7 + N² ≤ N³ ≤ n·N^(−10)/2, as 2N^13 ≤ N^10000 ≤ n; and 2n·N^(−98) ≤ n·N^(−10)/2, as 4 ≤ N^88.
 - (e) log(1/ε) ≤ N^(1/10000), so 200·log(1/ε) ≤ N² and e^(−N²) ≤ ε^200; with 1 + ε² ≤ 2 it suffices that 200·ε^200 ≤ ε^103, that is 200·ε^97 ≤ 1, which holds as ε ≤ 1/4.
 
-*Needs:* SimultaneousArithmeticRealization 2.7.
+*Needs:* the sections of SimultaneousArithmeticRealization that the Dependencies of this layer list for this section.
 
 Locators: OAI26lib Ac/Wharf.lean (bound, small, beat, room, wage).
 
@@ -545,7 +545,7 @@ Route.
 - (d) (T1) (c) with x = 1/n: 4.15(c) at each seat gives H_d(f(·)(v)) ≤ rods·ε^101 ≤ rods·ε^100 ≤ mass(aperture v)·rods = mass(aperture v)·par·(1/n).
 - (d′) (T1) (d) with 4.15(c′).
 
-*Needs:* §4.15; RestrictionSpacesOfStationsPartII §1.3; SimultaneousArithmeticRealization 2.8, SimultaneousArithmeticRealization 2.9 and SimultaneousArithmeticRealization 2.10; PressureLawsAndTaggedPackets §1.8; InterpolationAtRetainedPlaces §2.6; InterpolationAtRetainedPlacesPartII §1.2; Mathlib `NumberField.Embeddings.card`.
+*Needs:* §4.15; RestrictionSpacesOfStationsPartII §1.3; PressureLawsAndTaggedPackets §1.8; InterpolationAtRetainedPlaces §2.6; InterpolationAtRetainedPlacesPartII §1.2; Mathlib `NumberField.Embeddings.card`; the sections of SimultaneousArithmeticRealization that the Dependencies of this layer list for this section.
 
 Locators: OAI26lib Ac/CastingCall.lean (Seat, aperture, audience, Song, audience_par, audience_rent, audience_pos); Ac/HouseQuiet.lean (subadd, seating, Reach.quiet).
 
@@ -572,7 +572,7 @@ Route (T1).
 - (b) 2 ≤ e; integers of absolute value below 1 are 0; types by ActivationOfProjectedProductsPartII §1.2(b)–(c); the bound per seat by ActivationOfProjectedProductsPartII §1.3(d) and the count of integer boxes (InterpolationAtRetainedPlaces §2.7(b)), the logarithm of the number of values being at most rods·(x + 2), then 4.16(c); the tone gives the type at each seat.
 - (c) Finite sums; crayons (InterpolationAtRetainedPlaces §1.4(a)–(b)). (c′) The same at the proof of PrismAPI (PressureLawsAndTaggedPacketsPartIII §3.8), with InterpolationAtRetainedPlaces §1.4(a)–(b) taken there.
 
-*Needs:* §4.16; ActivationOfProjectedProductsPartII §§1.2 and 1.3; SimultaneousArithmeticRealization 3.13; InterpolationAtRetainedPlaces §§1.1, 1.3, 1.4 and 2.7; InterpolationAtRetainedPlacesPartII §§1.6 and 3.16; PressureLawsAndTaggedPackets §2.5; Mathlib `ZMod.valMinAbs`, `ZMod.coe_valMinAbs`; PressureLawsAndTaggedPacketsPartIII §3.8 (for (c′) only); RestrictionSpacesOfStationsPartII §1.3 (for the Checks only).
+*Needs:* §4.16; ActivationOfProjectedProductsPartII §§1.2 and 1.3; InterpolationAtRetainedPlaces §§1.1, 1.3, 1.4 and 2.7; InterpolationAtRetainedPlacesPartII §§1.6 and 3.16; PressureLawsAndTaggedPackets §2.5; Mathlib `ZMod.valMinAbs`, `ZMod.coe_valMinAbs`; PressureLawsAndTaggedPacketsPartIII §3.8 (for (c′) only); RestrictionSpacesOfStationsPartII §1.3 (for the Checks only); the sections of SimultaneousArithmeticRealization that the Dependencies of this layer list for this section.
 
 Locators: OAI26lib Ac/Tape.lean (record, replay, record_replay, album, album_injective, album_coord, timbre_album); Ac/Sings.lean (Timbre, Range and its laws, Timbre.cap); Ac/Timbre.lean (sing, play and its laws, shade, shade_mono, shade_play, shade_sing).
 
@@ -603,7 +603,7 @@ Route.
 - (d) (T1) The kernel of Grading for the desk of p at entrance∘signal (PressureLawsAndTaggedPackets §2.3): a desk d with e_d = e_p − H_p(entrance∘signal), carried from that of p, on which the entrances vanish; e_d ≤ H_d(encore) by injectivity and subadditivity on pairs; (c) and 4.17(c) give Hears at every seat; the Within bound of the encore is Soft(t_f·ℓ(s_f)); 4.15(b) and 4.16(d) give H_d(encore)/E(r) ≤ 1/n. The cap: Within(n·span(a)), as fold > 0, then 4.17(b) with x = n·span(a). The peak: by InterpolationAtRetainedPlaces §2.6(a) over Pad.
 - (c′), (d′) (T1) The same with 4.16(d′) and 4.17(c′).
 
-*Needs:* §§4.15, 4.16 and 4.17; RestrictionSpacesOfStationsPartII §1.3; PressureLawsAndTaggedPackets §§2.3 and 2.5; SimultaneousArithmeticRealization 2.7 and SimultaneousArithmeticRealization 3.13; InterpolationAtRetainedPlaces §§1.1, 1.4 and 2.6; InterpolationAtRetainedPlacesPartII §§3.16 and 3.17.
+*Needs:* §§4.15, 4.16 and 4.17; RestrictionSpacesOfStationsPartII §1.3; PressureLawsAndTaggedPackets §§2.3 and 2.5; InterpolationAtRetainedPlaces §§1.1, 1.4 and 2.6; InterpolationAtRetainedPlacesPartII §§3.16 and 3.17; the sections of SimultaneousArithmeticRealization that the Dependencies of this layer list for this section.
 
 Locators: OAI26lib Ac/Released.lean (Scenery.Curtained, letter, Released, release, flicker, Released.flicker); Ac/Cutout.lean (entrance, encore, shortfall, album_cap, peak).
 
@@ -673,7 +673,7 @@ The core of the stamp ((1, 2), 1) at trim 0.1 (4.15); the count rods = 6 for ℚ
 
 ### Dependencies
 
-4.13 needs SimultaneousArithmeticRealization 2.7. 4.14 needs 4.28, PressureLawsAndTaggedPackets §§1.6–1.9, 2.1, 2.3, 2.5 and 2.6, PressureLawsAndTaggedPacketsPartIII §3.7 and PressureLawsAndTaggedPacketsPartIV §3.6; 4.14′ also needs PressureLawsAndTaggedPacketsPartIII §§3.8 and 4.9. 4.15 needs 4.13, 4.14, RestrictionSpacesOfStations §1.6, RestrictionSpacesOfStationsPartII §1.3, PressureLawsAndTaggedPackets §2.6, InterpolationAtRetainedPlaces §§1.3 and 2.9, InterpolationAtRetainedPlacesPartII §1.2, and the prime number theorem from Mathlib (`Chebyshev.isEquivalent_theta_id`, `Real.tendsto_exp_atTop`, `Asymptotics.IsEquivalent.comp_tendsto`) for its route of (c). 4.16 needs 4.15, RestrictionSpacesOfStationsPartII §1.3, SimultaneousArithmeticRealization 2.8, SimultaneousArithmeticRealization 2.9 and SimultaneousArithmeticRealization 2.10, PressureLawsAndTaggedPackets §1.8, InterpolationAtRetainedPlaces §2.6 and InterpolationAtRetainedPlacesPartII §1.2. 4.17 needs 4.16, ActivationOfProjectedProductsPartII §§1.2 and 1.3, SimultaneousArithmeticRealization 3.13, InterpolationAtRetainedPlaces §§1.1, 1.3, 1.4 and 2.7, InterpolationAtRetainedPlacesPartII §§1.6 and 3.16 and PressureLawsAndTaggedPackets §2.5; 4.17(c′) also needs PressureLawsAndTaggedPacketsPartIII §3.8, and the Checks of 4.17 need RestrictionSpacesOfStationsPartII §1.3. 4.18 needs 4.15–4.17, RestrictionSpacesOfStationsPartII §1.3, PressureLawsAndTaggedPackets §§2.3 and 2.5, SimultaneousArithmeticRealization 2.7 and SimultaneousArithmeticRealization 3.13, InterpolationAtRetainedPlaces §§1.1, 1.4 and 2.6, and InterpolationAtRetainedPlacesPartII §§3.16 and 3.17. 4.19 needs 4.18, RestrictionSpacesOfStationsPartII §1.3 and InterpolationAtRetainedPlacesPartII §§1.7, 5.28, 5.29, 5.30, 5.33 and 5.34. 4.28 needs PressureLawsAndTaggedPackets §§1.5, 1.9, 2.1, 2.5 and 2.6, PressureLawsAndTaggedPacketsPartIII §3.7 and PressureLawsAndTaggedPacketsPartIV §§3.4 and 3.6; 4.14 uses it, a forward need inside this layer.
+4.13 needs SimultaneousArithmeticRealization §2.7. 4.14 needs 4.28, PressureLawsAndTaggedPackets §§1.6–1.9, 2.1, 2.3, 2.5 and 2.6, PressureLawsAndTaggedPacketsPartIII §3.7 and PressureLawsAndTaggedPacketsPartIV §3.6; 4.14′ also needs PressureLawsAndTaggedPacketsPartIII §§3.8 and 4.9. 4.15 needs 4.13, 4.14, RestrictionSpacesOfStations §1.6, RestrictionSpacesOfStationsPartII §1.3, PressureLawsAndTaggedPackets §2.6, InterpolationAtRetainedPlaces §§1.3 and 2.9, InterpolationAtRetainedPlacesPartII §1.2, and the prime number theorem from Mathlib (`Chebyshev.isEquivalent_theta_id`, `Real.tendsto_exp_atTop`, `Asymptotics.IsEquivalent.comp_tendsto`) for its route of (c). 4.16 needs 4.15, RestrictionSpacesOfStationsPartII §1.3, SimultaneousArithmeticRealization §§2.8, 2.9 and 2.10, PressureLawsAndTaggedPackets §1.8, InterpolationAtRetainedPlaces §2.6 and InterpolationAtRetainedPlacesPartII §1.2. 4.17 needs 4.16, ActivationOfProjectedProductsPartII §§1.2 and 1.3, SimultaneousArithmeticRealization §3.13, InterpolationAtRetainedPlaces §§1.1, 1.3, 1.4 and 2.7, InterpolationAtRetainedPlacesPartII §§1.6 and 3.16 and PressureLawsAndTaggedPackets §2.5; 4.17(c′) also needs PressureLawsAndTaggedPacketsPartIII §3.8, and the Checks of 4.17 need RestrictionSpacesOfStationsPartII §1.3. 4.18 needs 4.15–4.17, RestrictionSpacesOfStationsPartII §1.3, PressureLawsAndTaggedPackets §§2.3 and 2.5, SimultaneousArithmeticRealization §§2.7 and 3.13, InterpolationAtRetainedPlaces §§1.1, 1.4 and 2.6, and InterpolationAtRetainedPlacesPartII §§3.16 and 3.17. 4.19 needs 4.18, RestrictionSpacesOfStationsPartII §1.3 and InterpolationAtRetainedPlacesPartII §§1.7, 5.28, 5.29, 5.30, 5.33 and 5.34. 4.28 needs PressureLawsAndTaggedPackets §§1.5, 1.9, 2.1, 2.5 and 2.6, PressureLawsAndTaggedPacketsPartIII §3.7 and PressureLawsAndTaggedPacketsPartIV §§3.4 and 3.6; 4.14 uses it, a forward need inside this layer.
 
 ## Layer 5: panels, cables and the contracts of a run
 
@@ -691,7 +691,7 @@ Route (T1).
 - (a) Equality follows from equality of all ears, read being injective. record, replay and strut are defined coordinatewise through read, and 4.17(a) gives record∘replay = id. For u : paths → S, assemble at each pocket j a satchel by applying the inverse of Stereo ≅ Π_Pad Rim (InterpolationAtRetainedPlacesPartII §1.6(a)) to the two families i ↦ ear_j(u(inl i)) and i ↦ ear_j(u(inr i)); this defines rewind(u). Reading every ear proves spool(a)(rewind u) = u(a). If all spools of two socks agree, all leads of each pocket agree, so the two pad families in each pocket, and hence the socks, agree; this is the other inverse identity. spool and rewind are linear. The replay formula follows by reading ear_j of spool(a).
 - (b) Cue is coordinatewise. Equal calls give equal signals of each packet, hence equal symbols by the injectivity of packets, and so equal points of the floor. A projection onto masked(k) selects the image of its unique slot, identifies the key there with mask(k), and identifies the coordinate with f of the source label (GlobalAndLocalRegisters §3.9(a)); transport the desk and its signal along that equality of keys; Quality tunes this packet to item k (SimultaneousArithmeticRealization §3.15(c)), and the identity of coordinates gives hear(x, f) = g∘sym_j with g injective. For lot(k) choose its j-th slot; the identity and the two inclusions of a product give the elementary projections, and composing the slot embeddings with their identities of coordinates gives transitivity.
 
-*Needs:* §4.17; SimultaneousArithmeticRealization 2.8, SimultaneousArithmeticRealization 3.13 and SimultaneousArithmeticRealization 3.15; GlobalAndLocalRegisters §3.9; InterpolationAtRetainedPlacesPartII §1.6.
+*Needs:* §4.17; GlobalAndLocalRegisters §3.9; InterpolationAtRetainedPlacesPartII §1.6; the sections of SimultaneousArithmeticRealization that the Dependencies of this layer list for this section.
 
 Locators: OAI26lib Ga/Panel.lean (Panel, soloPanel, piPanel, ear, record, replay, strut, Sock, spool, rewind, replay_spool); Ga/Cue.lean (Cue, masked, Panel.lot, floor, call, hear, tuner, Projects).
 
@@ -715,7 +715,7 @@ A *run* is a playhouse z with a view v and a rack r; feed = input(v), press = th
 
 Route (T1). Transfer (HyperfiniteLengthCategories §2.5); fineness of prod (GlobalAndLocalRegisters §3.9(c)) and Cue of products (5.20(b)); the mill (GlobalAndLocalRegisters §5.13(v)); orePi (InterpolationAtRetainedPlaces §6.21(a)); the unit by 1.2(c).
 
-*Needs:* §§1.2 and 5.20; GlobalAndLocalRegisters §§3.7, 3.9 and 5.13; HyperfiniteLengthCategories 2.5; InterpolationAtRetainedPlaces §6.21; InterpolationAtRetainedPlacesPartII §§1.8 and 5.29; InterpolationAtRetainedPlacesPartII §1.7 (for the Checks only).
+*Needs:* §§1.2 and 5.20; GlobalAndLocalRegisters §§3.7, 3.9 and 5.13; InterpolationAtRetainedPlaces §6.21; InterpolationAtRetainedPlacesPartII §§1.8 and 5.29; InterpolationAtRetainedPlacesPartII §1.7 (for the Checks only); the sections of HyperfiniteLengthCategories that the Dependencies of this layer list for this section.
 
 Locators: OAI26lib Ga/Run.lean (Run, strings, unit, unit_pos); Ga/Cable.lean (Path, stepIn, stepOut, here, there, width, Sock, spool, lot, cable, pull, push, both); Ga/Feed.lean (Feed, combine, gather, projects_eval, feed_gather).
 
@@ -734,7 +734,7 @@ Route (T1).
 - (a) The plain clause of Direct (2.5(b); SimultaneousArithmeticRealization §3.13(e)); the cold cost of the kit of an exact read is n·ent, divided by Z(r) = n·E(r) (SimultaneousArithmeticRealization §2.9).
 - (b) Let Γ be the parameter of the input of GlobalAndLocalRegisters §2.5: Γ > 0, 1 ≺_v(G) Γ and Γ ≤ M. Fineness means count(x) ≤ v(G)^k for some standard k (HyperfiniteLengthCategoriesPartII §1.2(d)), whereas Γ > v(G)^k for every such k; so count(x) < Γ ≤ M ≤ M^5. GlobalAndLocalRegisters §2.6(d) gives good w and w′ with ω.eval F ≲ v ≲ ω.eval F; the mill clause (GlobalAndLocalRegisters §5.13(v)) gives the dimension of the image.
 
-*Needs:* §§2.5, 5.20 and 5.21; SimultaneousArithmeticRealization 2.9 and SimultaneousArithmeticRealization 3.13; GlobalAndLocalRegisters §§2.5, 2.6 and 5.13; HyperfiniteLengthCategoriesPartII 1.2.
+*Needs:* §§2.5, 5.20 and 5.21; GlobalAndLocalRegisters §§2.5, 2.6 and 5.13; the sections of SimultaneousArithmeticRealization and HyperfiniteLengthCategoriesPartII that the Dependencies of this layer list for this section.
 
 Locators: OAI26lib Ga/Readout.lean (Plain, fresh, heardEnt, cold_heard); Ga/Listener.lean (heard, Feed.plain, size_image).
 
@@ -753,7 +753,7 @@ Route (T1).
 - (a) Compose with the left inverse; (spool(a))_a is invertible (5.20(a)).
 - (b) f is injective on U by (a). The reduction law gives image(red₂(p, U), f) ≤ red₂(p, image(U, f)) (RestrictionSpacesOfStations §§5.17(a) and 5.18(a)), and likewise for each spool(a); a zero spool image stays zero and a factorisation through f is kept, so the reduced zone is tapped. Its image has its own dimension, active(p)·dim U, and so has the reduction of image(U, f) (RestrictionSpacesOfStations §5.18(a)); the inclusion and the equality of dimensions give equality (HyperfiniteLengthCategoriesPartIII §2.7(b)).
 
-*Needs:* §§5.20 and 5.21; RestrictionSpacesOfStations §§5.17 and 5.18; HyperfiniteLengthCategoriesPartIII 2.7.
+*Needs:* §§5.20 and 5.21; RestrictionSpacesOfStations §§5.17 and 5.18; the sections of HyperfiniteLengthCategoriesPartIII that the Dependencies of this layer list for this section.
 
 Locators: OAI26lib Ga/Tapped.lean (tap_pin, spool_pin, Tapped, Tapped.dim, Tapped.red, tapped_pull).
 
@@ -784,7 +784,7 @@ Route (T1).
 - (e) axis(0) = ⊥ by dimensions; cube(x) has width x only at here, and card(s, x, y, A) has x at here, y at there and 0 elsewhere (InterpolationAtRetainedPlacesPartII §5.33); 5.23(b); earn(card) = x + y − μ_s (InterpolationAtRetainedPlacesPartII §5.29), with Keeps from InterpolationAtRetainedPlacesPartII §5.34.
 - 5.24′ The same at the proof of PrismAPI.
 
-*Needs:* §§3.11, 5.21 and 5.23; GlobalAndLocalRegisters §5.13; RestrictionSpacesOfStations §5.17; RestrictionSpacesOfStationsPartII §§1.4 and 3.8; HyperfiniteLengthCategoriesPartII 2.6; InterpolationAtRetainedPlacesPartII §§1.1, 1.2, 1.8, 1.9, 3.17, 5.28, 5.29, 5.33 and 5.34; PressureLawsAndTaggedPacketsPartIII §§3.7 and 3.8.
+*Needs:* §§3.11, 5.21 and 5.23; GlobalAndLocalRegisters §5.13; RestrictionSpacesOfStations §5.17; RestrictionSpacesOfStationsPartII §§1.4 and 3.8; InterpolationAtRetainedPlacesPartII §§1.1, 1.2, 1.8, 1.9, 3.17, 5.28, 5.29, 5.33 and 5.34; PressureLawsAndTaggedPacketsPartIII §§3.7 and 3.8; the sections of HyperfiniteLengthCategoriesPartII that the Dependencies of this layer list for this section.
 
 Locators: OAI26lib Ga/Span.lean (axis, liner, sheets, Starry, Span); Ga/BoxOffice.lean (le_dim_cable, fee_cable, le_dim_cube, free_axis); Ga/Reel.lean (spool_void, tapped_axis, tapped_pair, pairzone_le, pairzone_dim). Comparison: OAI26TSF Definition 15.2 (p. 399) (What the manuscripts state, (3)).
 
@@ -852,7 +852,7 @@ The single panel, where the sock is the pair register (5.20); the volume of the 
 
 ### Dependencies
 
-5.20 needs 4.17, SimultaneousArithmeticRealization 2.8, SimultaneousArithmeticRealization 3.13 and SimultaneousArithmeticRealization 3.15, GlobalAndLocalRegisters §3.9 and InterpolationAtRetainedPlacesPartII §1.6. 5.21 needs 1.2, 5.20, GlobalAndLocalRegisters §§3.7, 3.9 and 5.13, HyperfiniteLengthCategories 2.5, InterpolationAtRetainedPlaces §6.21 and InterpolationAtRetainedPlacesPartII §§1.8 and 5.29; its Checks also need InterpolationAtRetainedPlacesPartII §1.7. 5.22 needs 2.5, 5.20, 5.21, SimultaneousArithmeticRealization 2.9 and SimultaneousArithmeticRealization 3.13, GlobalAndLocalRegisters §§2.5, 2.6 and 5.13 and HyperfiniteLengthCategoriesPartII 1.2. 5.23 needs 5.20, 5.21, RestrictionSpacesOfStations §§5.17 and 5.18 and HyperfiniteLengthCategoriesPartIII 2.7. 5.24 needs 3.11, 5.21, 5.23, GlobalAndLocalRegisters §5.13, RestrictionSpacesOfStations §5.17, RestrictionSpacesOfStationsPartII §§1.4 and 3.8, HyperfiniteLengthCategoriesPartII 2.6, InterpolationAtRetainedPlacesPartII §§1.1, 1.2, 1.8, 1.9, 3.17, 5.28, 5.29, 5.33 and 5.34 and PressureLawsAndTaggedPacketsPartIII §§3.7 and 3.8. 5.25 needs 5.24, RestrictionSpacesOfStationsPartII §§3.8, 3.9, 3.13 and 5.19, RestrictionSpacesOfStationsPartIII §§2.8 and 2.9 and InterpolationAtRetainedPlacesPartII §§5.28, 5.29, 5.32, 5.33 and 5.34; 5.25′ also PressureLawsAndTaggedPacketsPartIII §3.8. 5.26 needs 5.24, 5.25, RestrictionSpacesOfStationsPartVI §§1.1, 1.2, 1.4 and 5.31, InterpolationAtRetainedPlacesPartII §§2.15 and 5.28 and PressureLawsAndTaggedPackets §2.1; its primed clauses also PressureLawsAndTaggedPacketsPartIII §§3.8 and 4.9.
+5.20 needs 4.17, SimultaneousArithmeticRealization §§2.8, 3.13 and 3.15, GlobalAndLocalRegisters §3.9 and InterpolationAtRetainedPlacesPartII §1.6. 5.21 needs 1.2, 5.20, GlobalAndLocalRegisters §§3.7, 3.9 and 5.13, HyperfiniteLengthCategories §2.5, InterpolationAtRetainedPlaces §6.21 and InterpolationAtRetainedPlacesPartII §§1.8 and 5.29; its Checks also need InterpolationAtRetainedPlacesPartII §1.7. 5.22 needs 2.5, 5.20, 5.21, SimultaneousArithmeticRealization §§2.9 and 3.13, GlobalAndLocalRegisters §§2.5, 2.6 and 5.13 and HyperfiniteLengthCategoriesPartII §1.2. 5.23 needs 5.20, 5.21, RestrictionSpacesOfStations §§5.17 and 5.18 and HyperfiniteLengthCategoriesPartIII §2.7. 5.24 needs 3.11, 5.21, 5.23, GlobalAndLocalRegisters §5.13, RestrictionSpacesOfStations §5.17, RestrictionSpacesOfStationsPartII §§1.4 and 3.8, HyperfiniteLengthCategoriesPartII §2.6, InterpolationAtRetainedPlacesPartII §§1.1, 1.2, 1.8, 1.9, 3.17, 5.28, 5.29, 5.33 and 5.34 and PressureLawsAndTaggedPacketsPartIII §§3.7 and 3.8. 5.25 needs 5.24, RestrictionSpacesOfStationsPartII §§3.8, 3.9, 3.13 and 5.19, RestrictionSpacesOfStationsPartIII §§2.8 and 2.9 and InterpolationAtRetainedPlacesPartII §§5.28, 5.29, 5.32, 5.33 and 5.34; 5.25′ also PressureLawsAndTaggedPacketsPartIII §3.8. 5.26 needs 5.24, 5.25, RestrictionSpacesOfStationsPartVI §§1.1, 1.2, 1.4 and 5.31, InterpolationAtRetainedPlacesPartII §§2.15 and 5.28 and PressureLawsAndTaggedPackets §2.1; its primed clauses also PressureLawsAndTaggedPacketsPartIII §§3.8 and 4.9.
 
 ## What the manuscripts state
 
