@@ -26,12 +26,12 @@ over `ℝ`. Where the README registers a class-valued statement as an instance, 
 here.
 
 Not stated here, each for a missing carrier: README §1.3's equivalence with Banach disks
-(`IsBanachDisk`, LocallyConvexDuality §1.4, is not in the pinned libraries); §5.5's spaces of `C^ℓ`
-maps and their exponential law (the compact-open `C^ℓ` topology on `LC.ContDiffMapOn` is a
-construction of the README, not a declaration of the pinned libraries). Not stated here although
-statable: §2.4's statement on curves, §3.2's higher-order form, §§3.4–3.5 beyond products and
-multilinear maps, §5.4 beyond the two comparisons with `C^n` maps, and the Checks of the README
-other than those of §§4.1 and 6.2.
+(`IsBanachDisk`, LocallyConvexDuality §1.4, is not in the pinned libraries); §5.5's topology on
+the spaces of `C^ℓ` maps and their exponential law (the compact-open `C^ℓ` topology on
+`LC.ContDiffMapOn` is a construction of the README, not a declaration of the pinned libraries).
+Not stated here although statable: §2.4's statement on curves, §3.2's higher-order form,
+§§3.4–3.5 beyond products and multilinear maps, §5.4 beyond the two comparisons with `C^n` maps,
+and the Checks of the README other than those of §§4.1 and 6.2.
 -/
 
 noncomputable section
@@ -61,13 +61,17 @@ variable (𝕜) in
 def IsLocallyConvexSet (s : Set E) : Prop :=
   ∀ x ∈ s, ∃ t ⊆ s, t ∈ 𝓝[s] x ∧ Convex 𝕜 t
 
-theorem Convex.isLocallyConvexSet {s : Set E} (hs : Convex 𝕜 s) : IsLocallyConvexSet 𝕜 s := by
-  sorry
+/-- A sanity check of the definition, by unfolding it: a convex set is its own convex
+neighbourhood at each of its points (README §0.2). -/
+theorem Convex.isLocallyConvexSet {s : Set E} (hs : Convex 𝕜 s) : IsLocallyConvexSet 𝕜 s :=
+  fun _ _ => ⟨s, Subset.rfl, self_mem_nhdsWithin, hs⟩
 
+/-- Open sets are locally convex: points have bases of convex neighbourhoods (README §0.2). -/
 theorem IsOpen.isLocallyConvexSet [IsTopologicalAddGroup E] [ContinuousSMul 𝕜 E]
     [PolynormableSpace 𝕜 E] {s : Set E} (hs : IsOpen s) : IsLocallyConvexSet 𝕜 s := by
   sorry
 
+/-- Locally convex sets stay locally convex under intersection with an open set (README §0.2). -/
 theorem IsLocallyConvexSet.inter_isOpen [IsTopologicalAddGroup E] [ContinuousSMul 𝕜 E]
     [PolynormableSpace 𝕜 E] {s u : Set E} (hs : IsLocallyConvexSet 𝕜 s) (hu : IsOpen u) :
     IsLocallyConvexSet 𝕜 (s ∩ u) := by
@@ -86,6 +90,7 @@ theorem IsLocallyConvexSet.span_feasible_eq_top [IsTopologicalAddGroup E] [Conti
 class SequentiallyCompleteSpace (X : Type*) [UniformSpace X] : Prop where
   cauchySeq_tendsto : ∀ u : ℕ → X, CauchySeq u → ∃ a, Tendsto u atTop (𝓝 a)
 
+/-- Complete spaces are sequentially complete (README §0.3). -/
 instance (priority := 100) CompleteSpace.sequentiallyCompleteSpace {X : Type*} [UniformSpace X]
     [CompleteSpace X] : SequentiallyCompleteSpace X :=
   ⟨fun _ hu => cauchySeq_tendsto_of_complete hu⟩
@@ -116,6 +121,7 @@ variable (𝕜) in
 def weakIntervalIntegral (γ : ℝ → E) (a b : ℝ) : E :=
   if h : ∃ z, HasWeakIntervalIntegral 𝕜 γ a b z then h.choose else 0
 
+/-- Uniqueness of weak integrals, by Hahn–Banach [GN26, 1.1.7] (README §1.1). -/
 theorem HasWeakIntervalIntegral.unique [PolynormableSpace 𝕜 E] [T2Space E] {γ : ℝ → E}
     {a b : ℝ} {z z' : E} (h : HasWeakIntervalIntegral 𝕜 γ a b z)
     (h' : HasWeakIntervalIntegral 𝕜 γ a b z') : z = z' := by
@@ -205,6 +211,7 @@ def lineDeriv (f : E → F) (x v : E) : F :=
   deriv (fun t : 𝕜 ↦ f (x + t • v)) (0 : 𝕜)
 
 omit [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul 𝕜 E] in
+/-- For a normed codomain the counterpart is Mathlib's `HasLineDerivWithinAt` (README §2.1). -/
 theorem hasLineDerivWithinAt_iff {F' : Type*} [NormedAddCommGroup F'] [NormedSpace 𝕜 F']
     {f : E → F'} {f' : F'} {s : Set E} {x v : E} :
     LC.HasLineDerivWithinAt 𝕜 f f' s x v ↔ _root_.HasLineDerivWithinAt 𝕜 f f' s x v :=
@@ -232,58 +239,74 @@ def ContDiffWithinAt (n : ℕ∞) (f : E → F) (s : Set E) (x : E) : Prop :=
     ∃ p : E → FormalMultilinearSeries 𝕜 E F, LC.HasFTaylorSeriesUpToOn 𝕜 m f p u
 
 variable (𝕜) in
+/-- Mathlib's `ContDiffOn`, with the Bastiani calculus (README §2.2). -/
 def ContDiffOn (n : ℕ∞) (f : E → F) (s : Set E) : Prop :=
   ∀ x ∈ s, LC.ContDiffWithinAt 𝕜 n f s x
 
 variable (𝕜) in
+/-- Mathlib's `ContDiffAt`, with the Bastiani calculus (README §2.2). -/
 def ContDiffAt (n : ℕ∞) (f : E → F) (x : E) : Prop :=
   LC.ContDiffWithinAt 𝕜 n f univ x
 
 variable (𝕜) in
+/-- Mathlib's `ContDiff`, with the Bastiani calculus: a Bastiani Taylor series on the whole space
+(README §2.2). -/
 def ContDiff (n : ℕ∞) (f : E → F) : Prop :=
   ∃ p : E → FormalMultilinearSeries 𝕜 E F, LC.HasFTaylorSeriesUpToOn 𝕜 n f p univ
 
+/-- A Taylor series on a set is one on every subset (README §2.2). -/
 theorem HasFTaylorSeriesUpToOn.mono {n : ℕ∞} {f : E → F} {p : E → FormalMultilinearSeries 𝕜 E F}
     {s t : Set E} (h : LC.HasFTaylorSeriesUpToOn 𝕜 n f p s) (hts : t ⊆ s) :
     LC.HasFTaylorSeriesUpToOn 𝕜 n f p t := by
   sorry
 
+/-- Mathlib's `ContDiffWithinAt.mono` (README §2.2). -/
 theorem ContDiffWithinAt.mono {n : ℕ∞} {f : E → F} {s t : Set E} {x : E}
     (h : LC.ContDiffWithinAt 𝕜 n f s x) (hts : t ⊆ s) : LC.ContDiffWithinAt 𝕜 n f t x := by
   sorry
 
+/-- A sanity check of the definition, by unfolding it: lowering the order (README §2.2). -/
 theorem ContDiffWithinAt.of_le {m n : ℕ∞} {f : E → F} {s : Set E} {x : E}
-    (h : LC.ContDiffWithinAt 𝕜 n f s x) (hmn : m ≤ n) : LC.ContDiffWithinAt 𝕜 m f s x := by
-  sorry
+    (h : LC.ContDiffWithinAt 𝕜 n f s x) (hmn : m ≤ n) : LC.ContDiffWithinAt 𝕜 m f s x :=
+  fun k hk => h k (hk.trans hmn)
 
+/-- Mathlib's `ContDiffWithinAt.congr_of_eventuallyEq` (README §2.2). -/
 theorem ContDiffWithinAt.congr_of_eventuallyEq {n : ℕ∞} {f g : E → F} {s : Set E} {x : E}
     (h : LC.ContDiffWithinAt 𝕜 n f s x) (hfg : g =ᶠ[𝓝[s] x] f) (hx : g x = f x) :
     LC.ContDiffWithinAt 𝕜 n g s x := by
   sorry
 
+/-- Mathlib's `contDiffWithinAt_inter`: intersecting with a neighbourhood changes nothing
+(README §2.2). -/
 theorem contDiffWithinAt_inter {n : ℕ∞} {f : E → F} {s t : Set E} {x : E} (ht : t ∈ 𝓝 x) :
     LC.ContDiffWithinAt 𝕜 n f (s ∩ t) x ↔ LC.ContDiffWithinAt 𝕜 n f s x := by
   sorry
 
+/-- `C^n` maps are continuous (README §2.2). -/
 theorem ContDiffWithinAt.continuousWithinAt {n : ℕ∞} {f : E → F} {s : Set E} {x : E}
     (h : LC.ContDiffWithinAt 𝕜 n f s x) : ContinuousWithinAt f s x := by
   sorry
 
+/-- `C⁰` on a set is continuity on it (README §2.2). -/
 theorem contDiffOn_zero {f : E → F} {s : Set E} : LC.ContDiffOn 𝕜 0 f s ↔ ContinuousOn f s := by
   sorry
 
+/-- `C^∞` on a set is `C^n` for every finite `n` (README §2.2). -/
 theorem contDiffOn_top {f : E → F} {s : Set E} :
     LC.ContDiffOn 𝕜 ⊤ f s ↔ ∀ n : ℕ, LC.ContDiffOn 𝕜 n f s := by
   sorry
 
+/-- Being `C^n` on a set is a local property (README §2.2). -/
 theorem contDiffOn_of_locally_contDiffOn {n : ℕ∞} {f : E → F} {s : Set E}
     (h : ∀ x ∈ s, ∃ u, IsOpen u ∧ x ∈ u ∧ LC.ContDiffOn 𝕜 n f (s ∩ u)) :
     LC.ContDiffOn 𝕜 n f s := by
   sorry
 
+/-- The identity is `C^n` (README §2.2). -/
 theorem contDiff_id {n : ℕ∞} : LC.ContDiff 𝕜 n (id : E → E) := by
   sorry
 
+/-- Continuous linear maps are `C^n` (README §2.2). -/
 protected theorem ContinuousLinearMap.contDiff {n : ℕ∞} (L : E →L[𝕜] F) : LC.ContDiff 𝕜 n L := by
   sorry
 
@@ -304,6 +327,7 @@ def fderivWithin (f : E → F) (s : Set E) (x : E) : E →L[𝕜] F :=
   if h : ∃ L : E →L[𝕜] F, ∀ v, LC.HasLineDerivWithinAt 𝕜 f (L v) s x v then h.choose else 0
 
 variable (𝕜) in
+/-- Mathlib's `fderiv`, with the Bastiani calculus (README §2.3). -/
 def fderiv (f : E → F) (x : E) : E →L[𝕜] F :=
   LC.fderivWithin 𝕜 f univ x
 
@@ -326,11 +350,14 @@ def iteratedFDerivWithin (m : ℕ) (f : E → F) (s : Set E) (x : E) :
   LC.iteratedFDerivWithinAux 𝕜 f s m x
 
 variable (𝕜) in
+/-- Mathlib's `iteratedFDeriv`, with the Bastiani calculus (README §2.3). -/
 def iteratedFDeriv (m : ℕ) (f : E → F) (x : E) :
     ContinuousMultilinearMap 𝕜 (fun _ : Fin m ↦ E) F :=
   LC.iteratedFDerivWithin 𝕜 m f univ x
 
 variable (𝕜) in
+/-- Mathlib's `ftaylorSeriesWithin`: the series of the canonical iterated differentials
+(README §2.3). -/
 def ftaylorSeriesWithin (f : E → F) (s : Set E) (x : E) : FormalMultilinearSeries 𝕜 E F :=
   fun m ↦ LC.iteratedFDerivWithin 𝕜 m f s x
 
@@ -348,6 +375,8 @@ protected theorem ContDiffOn.ftaylorSeriesWithin [T2Space F] {n : ℕ∞} {f : E
     LC.HasFTaylorSeriesUpToOn 𝕜 n f (LC.ftaylorSeriesWithin 𝕜 f s) s := by
   sorry
 
+/-- Mathlib's `iteratedFDerivWithin_succ_apply_left`: the differential of order `m + 1` is the
+differential of the one of order `m` (README §2.3). -/
 theorem iteratedFDerivWithin_succ_apply_left [T2Space F] {n : ℕ∞} {f : E → F} {s : Set E}
     (hs : IsLocallyConvexSet 𝕜 s) (hd : s ⊆ closure (interior s)) {m : ℕ}
     (hf : LC.ContDiffOn 𝕜 n f s) (hm : (m : ℕ∞) < n) {x : E} (hx : x ∈ s) (v : E)
@@ -356,6 +385,7 @@ theorem iteratedFDerivWithin_succ_apply_left [T2Space F] {n : ℕ∞} {f : E →
       LC.fderivWithin 𝕜 (fun y ↦ LC.iteratedFDerivWithin 𝕜 m f s y w) s x v := by
   sorry
 
+/-- Mathlib's `contDiffOn_univ` (README §2.3). -/
 theorem contDiffOn_univ [T2Space F] {n : ℕ∞} {f : E → F} :
     LC.ContDiffOn 𝕜 n f univ ↔ LC.ContDiff 𝕜 n f := by
   sorry
@@ -375,10 +405,12 @@ theorem HasFTaylorSeriesUpToOn.lc {n : ℕ∞} {f : E' → F'} {p : E' → Forma
     LC.HasFTaylorSeriesUpToOn 𝕜 n f p s := by
   sorry
 
+/-- Fréchet `C^n` within a set at a point implies Bastiani `C^n` there (README §2.4). -/
 theorem ContDiffWithinAt.lc {n : ℕ∞} {f : E' → F'} {s : Set E'} {x : E'}
     (h : _root_.ContDiffWithinAt 𝕜 (n : WithTop ℕ∞) f s x) : LC.ContDiffWithinAt 𝕜 n f s x := by
   sorry
 
+/-- Fréchet `C^n` maps are Bastiani `C^n` (README §2.4). -/
 theorem ContDiff.lc {n : ℕ∞} {f : E' → F'} (h : _root_.ContDiff 𝕜 (n : WithTop ℕ∞) f) :
     LC.ContDiff 𝕜 n f := by
   sorry
@@ -423,6 +455,8 @@ theorem HasFTaylorSeriesUpToOn.hasWeakIntervalIntegral_sub [PolynormableSpace �
       (f y - f x) := by
   sorry
 
+/-- Mathlib's `contDiffOn_succ_iff_fderivWithin`, with the differential as a map on
+`s ×ˢ univ` [GN26, 1.3.1, 1.4.4] (README §3.1). -/
 theorem contDiffOn_succ_iff_fderivWithin [PolynormableSpace 𝕜 F] [T2Space F] {n : ℕ∞} {f : E → F}
     {s : Set E} (hs : IsLocallyConvexSet 𝕜 s) (hd : s ⊆ closure (interior s)) :
     LC.ContDiffOn 𝕜 (n + 1) f s ↔
@@ -448,11 +482,13 @@ theorem ContDiffWithinAt.comp [PolynormableSpace 𝕜 G] [T2Space G] {n : ℕ∞
     (hst : MapsTo f s t) (hx : x ∈ s) : LC.ContDiffWithinAt 𝕜 n (g ∘ f) s x := by
   sorry
 
+/-- The chain rule on sets: the target set must be locally convex (README §3.3). -/
 theorem ContDiffOn.comp [PolynormableSpace 𝕜 G] [T2Space G] {n : ℕ∞} {g : F → G} {f : E → F}
     {s : Set E} {t : Set F} (ht : IsLocallyConvexSet 𝕜 t) (hg : LC.ContDiffOn 𝕜 n g t)
     (hf : LC.ContDiffOn 𝕜 n f s) (hst : MapsTo f s t) : LC.ContDiffOn 𝕜 n (g ∘ f) s := by
   sorry
 
+/-- The differential of a composite (README §3.3). -/
 theorem fderivWithin_comp [PolynormableSpace 𝕜 F] [T2Space F] [PolynormableSpace 𝕜 G] [T2Space G]
     {g : F → G} {f : E → F} {s : Set E} {t : Set F} (hs : IsLocallyConvexSet 𝕜 s)
     (hds : s ⊆ closure (interior s)) (ht : IsLocallyConvexSet 𝕜 t)
@@ -462,6 +498,7 @@ theorem fderivWithin_comp [PolynormableSpace 𝕜 F] [T2Space F] [PolynormableSp
       (LC.fderivWithin 𝕜 g t (f x)).comp (LC.fderivWithin 𝕜 f s x) := by
   sorry
 
+/-- Maps into a product of two spaces [GN26, 1.3.3, 1.4.6] (README §3.4). -/
 theorem ContDiffWithinAt.prodMk {n : ℕ∞} {f : E → F} {g : E → G} {s : Set E} {x : E}
     (hf : LC.ContDiffWithinAt 𝕜 n f s x) (hg : LC.ContDiffWithinAt 𝕜 n g s x) :
     LC.ContDiffWithinAt 𝕜 n (fun y ↦ (f y, g y)) s x := by
@@ -485,6 +522,7 @@ theorem contDiffOn_pi {ι : Type*} {F' : ι → Type*} [∀ i, AddCommGroup (F' 
     LC.ContDiffOn 𝕜 n f s ↔ ∀ i, LC.ContDiffOn 𝕜 n (fun y ↦ f y i) s := by
   sorry
 
+/-- Products of maps, on products of sets (README §3.4). -/
 theorem ContDiffOn.prodMap {E₂ F₂ : Type*} [AddCommGroup E₂] [Module 𝕜 E₂] [TopologicalSpace E₂]
     [IsTopologicalAddGroup E₂] [ContinuousSMul 𝕜 E₂] [AddCommGroup F₂] [Module 𝕜 F₂]
     [TopologicalSpace F₂] [IsTopologicalAddGroup F₂] [ContinuousSMul 𝕜 F₂] {n : ℕ∞} {f : E → F}
@@ -492,6 +530,7 @@ theorem ContDiffOn.prodMap {E₂ F₂ : Type*} [AddCommGroup E₂] [Module 𝕜 
     (hg : LC.ContDiffOn 𝕜 n g t) : LC.ContDiffOn 𝕜 n (Prod.map f g) (s ×ˢ t) := by
   sorry
 
+/-- Continuous multilinear maps are `C^n` [GN26, 1.3.5] (README §3.4). -/
 protected theorem ContinuousMultilinearMap.contDiff {ι : Type*} [Fintype ι] {n : ℕ∞}
     (M : ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ E) F) : LC.ContDiff 𝕜 n M := by
   sorry
@@ -513,6 +552,8 @@ theorem LC.ContDiffWithinAt.contDiffWithinAt {k : ℕ∞} {f : E → F} {s : Set
     _root_.ContDiffWithinAt 𝕜 (k : WithTop ℕ∞) f s x := by
   sorry
 
+/-- At order `∞` the two calculi agree on locally convex sets [GN26, 2.3.17(a), (b)]
+(README §4.1). -/
 theorem LC.contDiffOn_top_iff {f : E → F} {s : Set E} (hs : IsLocallyConvexSet 𝕜 s) :
     LC.ContDiffOn 𝕜 ⊤ f s ↔ _root_.ContDiffOn 𝕜 ∞ f s := by
   sorry
@@ -524,6 +565,7 @@ theorem contDiffOn_iff_lc_and_continuousOn {k : ℕ} {f : E → F} {s : Set E}
       LC.ContDiffOn 𝕜 k f s ∧ ContinuousOn (LC.iteratedFDerivWithin 𝕜 k f s) s := by
   sorry
 
+/-- The canonical differentials are Mathlib's for Fréchet `C^k` maps (README §4.1). -/
 theorem LC.iteratedFDerivWithin_eq {k : ℕ∞} {f : E → F} {s : Set E}
     (hs : IsLocallyConvexSet 𝕜 s) (hd : s ⊆ closure (interior s))
     (hf : _root_.ContDiffOn 𝕜 (k : WithTop ℕ∞) f s) {m : ℕ} (hm : (m : ℕ∞) ≤ k) {x : E}
@@ -616,6 +658,26 @@ def ContDiffOn₂ (k ℓ : ℕ∞) (f : E × E₂ → F) (s : Set E) (t : Set E�
       ContinuousOn (fun q : (E × E₂) × (Fin i → E) × (Fin j → E₂) ↦ d i j q.1 q.2.1 q.2.2)
         ((s ×ˢ t) ×ˢ univ))
 
+variable (𝕜) in
+/-- `C^{0,ℓ}` maps on `P ×ˢ t`, with parameters in a topological space `X` [GN26, 1.7.2]
+(README §5.4): the definition of `LC.ContDiffOn₂` with derivatives in the second variable
+only. -/
+def ContDiffOnParam {X : Type*} [TopologicalSpace X] (ℓ : ℕ∞) (f : X × E₂ → F) (P : Set X)
+    (t : Set E₂) : Prop :=
+  ∃ d : (j : ℕ) → X × E₂ → (Fin j → E₂) → F,
+    (∀ z ∈ P ×ˢ t, d 0 z 0 = f z) ∧
+    (∀ j : ℕ, (j : ℕ∞) < ℓ → ∀ z ∈ P ×ˢ t, ∀ (w' : E₂) (w : Fin j → E₂),
+      LC.HasLineDerivWithinAt 𝕜 (fun y ↦ d j (z.1, y) w) (d (j + 1) z (Fin.cons w' w)) t z.2
+        w') ∧
+    (∀ j : ℕ, (j : ℕ∞) ≤ ℓ →
+      ContinuousOn (fun q : (X × E₂) × (Fin j → E₂) ↦ d j q.1 q.2) ((P ×ˢ t) ×ˢ univ))
+
+variable (𝕜 F) in
+/-- The carrier of the space `C^ℓ(s, F)` of README §5.5: the functions on `s` whose extension by
+`0` is `C^ℓ` on `s`. Its compact-open `C^ℓ` topology is a construction of the README. -/
+def ContDiffMapOn (ℓ : ℕ∞) (s : Set E) : Type _ :=
+  {f : s → F // LC.ContDiffOn 𝕜 ℓ (Function.extend Subtype.val f 0) s}
+
 /-- [GN26, 1.7.33] (README §5.4). -/
 theorem ContDiffOn.contDiffOn₂ [PolynormableSpace 𝕜 F] [T2Space F] {k ℓ : ℕ∞} {f : E × E₂ → F}
     {s : Set E} {t : Set E₂} (hs : IsLocallyConvexSet 𝕜 s) (hds : s ⊆ closure (interior s))
@@ -623,6 +685,7 @@ theorem ContDiffOn.contDiffOn₂ [PolynormableSpace 𝕜 F] [T2Space F] {k ℓ :
     (hf : LC.ContDiffOn 𝕜 (k + ℓ) f (s ×ˢ t)) : LC.ContDiffOn₂ 𝕜 k ℓ f s t := by
   sorry
 
+/-- A map is `C^∞` if and only if it is `C^{∞,∞}` [GN26, 1.7.34] (README §5.4). -/
 theorem contDiffOn₂_top_iff [PolynormableSpace 𝕜 F] [T2Space F] {f : E × E₂ → F} {s : Set E}
     {t : Set E₂} (hs : IsLocallyConvexSet 𝕜 s) (hds : s ⊆ closure (interior s))
     (ht : IsLocallyConvexSet 𝕜 t) (hdt : t ⊆ closure (interior t)) :
@@ -751,6 +814,7 @@ structure LC.ModelWithCorners extends PartialEquiv H E where
 
 namespace LC.ModelWithCorners
 
+/-- A model is applied as its forward map, as in Mathlib. -/
 instance : CoeFun (LC.ModelWithCorners 𝕜 E H) (fun _ ↦ H → E) :=
   ⟨fun I ↦ I.toFun⟩
 
@@ -772,6 +836,7 @@ theorem isLocallyConvexSet_range_inter [PolynormableSpace 𝕜 E] (I : LC.ModelW
 end LC.ModelWithCorners
 
 variable (𝕜 E) in
+/-- Mathlib's `modelWithCornersSelf`: the identity of `E` (README §7.1). -/
 def LC.modelWithCornersSelf : LC.ModelWithCorners 𝕜 E E where
   toPartialEquiv := PartialEquiv.refl E
   source_eq := rfl
@@ -826,6 +891,7 @@ def LC.ModelWithCorners.ofNormed (I : _root_.ModelWithCorners 𝕜 E' H) :
   continuous_toFun := I.continuous_toFun
   continuous_invFun := I.continuous_invFun
 
+/-- The coercion `↑I` of a Mathlib model (README §7.1). -/
 instance : Coe (_root_.ModelWithCorners 𝕜 E' H) (LC.ModelWithCorners 𝕜 E' H) :=
   ⟨LC.ModelWithCorners.ofNormed⟩
 
@@ -890,10 +956,12 @@ theorem LC.closedUnderRestriction_contDiffGroupoid [PolynormableSpace 𝕜 E] [T
     ClosedUnderRestriction (LC.contDiffGroupoid n I) := by
   sorry
 
+/-- The groupoid decreases with the order (README §7.2). -/
 theorem LC.contDiffGroupoid_le [PolynormableSpace 𝕜 E] [T2Space E] {m : ℕ∞} (hmn : m ≤ n) :
     LC.contDiffGroupoid n I ≤ LC.contDiffGroupoid m I := by
   sorry
 
+/-- At order `0` the groupoid is the continuous groupoid (README §7.2). -/
 theorem LC.contDiffGroupoid_zero_eq [PolynormableSpace 𝕜 E] [T2Space E] :
     LC.contDiffGroupoid 0 I = continuousGroupoid H := by
   sorry
@@ -907,14 +975,18 @@ theorem LC.contDiffGroupoid_top_ofNormed (J : _root_.ModelWithCorners 𝕜 E' H)
     LC.contDiffGroupoid ⊤ (LC.ModelWithCorners.ofNormed J) = _root_.contDiffGroupoid ∞ J := by
   sorry
 
+/-- At finite orders Mathlib's groupoid is contained in this roadmap's (README §7.2). -/
 theorem contDiffGroupoid_le_lc (k : ℕ) (J : _root_.ModelWithCorners 𝕜 E' H) :
     _root_.contDiffGroupoid k J ≤ LC.contDiffGroupoid k (LC.ModelWithCorners.ofNormed J) := by
   sorry
 
+/-- At finite orders, with a shift of one, this roadmap's groupoid is contained in Mathlib's
+(README §7.2). -/
 theorem LC.contDiffGroupoid_succ_le (k : ℕ) (J : _root_.ModelWithCorners 𝕜 E' H) :
     LC.contDiffGroupoid (k + 1) (LC.ModelWithCorners.ofNormed J) ≤ _root_.contDiffGroupoid k J := by
   sorry
 
+/-- On finite-dimensional model spaces the two groupoids agree at every order (README §7.2). -/
 theorem LC.contDiffGroupoid_ofNormed_of_finiteDimensional [FiniteDimensional 𝕜 E'] (k : ℕ∞)
     (J : _root_.ModelWithCorners 𝕜 E' H) :
     LC.contDiffGroupoid k (LC.ModelWithCorners.ofNormed J) =
@@ -931,7 +1003,8 @@ variable {H' : Type*} [TopologicalSpace H'] (I' : LC.ModelWithCorners 𝕜 E' H'
 every finite `m ≤ n`, near `I x` the function read in the models agrees, on the image of
 `insert x s`, with a map `g` that is `C^m` within the range of `I` and takes its values in the
 range of `I'`. -/
-def LC.ContDiffWithinAtProp (f : H → H') (s : Set H) (x : H) : Prop :=
+def LC.ContDiffWithinAtProp (I : LC.ModelWithCorners 𝕜 E H) (I' : LC.ModelWithCorners 𝕜 E' H')
+    (n : ℕ∞) (f : H → H') (s : Set H) (x : H) : Prop :=
   ∀ m : ℕ, (m : ℕ∞) ≤ n → ∃ g : E → E',
     LC.ContDiffWithinAt 𝕜 m g (range I) (I x) ∧
     (∀ᶠ y in 𝓝[range I] (I x), g y ∈ range I') ∧
@@ -941,11 +1014,12 @@ def LC.ContDiffWithinAtProp (f : H → H') (s : Set H) (x : H) : Prop :=
 theorem LC.contDiffWithinAt_localInvariantProp_of_le [PolynormableSpace 𝕜 E] [T2Space E]
     [PolynormableSpace 𝕜 E'] [T2Space E'] {m : ℕ∞} (hnm : n ≤ m) :
     (LC.contDiffGroupoid m I).LocalInvariantProp (LC.contDiffGroupoid m I')
-      (LC.ContDiffWithinAtProp n I I') := by
+      (LC.ContDiffWithinAtProp I I' n) := by
   sorry
 
+/-- Within a neighbourhood of the point the property is the expected one (README §7.3). -/
 theorem LC.contDiffWithinAtProp_iff_of_mem_nhds {f : H → H'} {s : Set H} {x : H} (hs : s ∈ 𝓝 x) :
-    LC.ContDiffWithinAtProp n I I' f s x ↔
+    LC.ContDiffWithinAtProp I I' n f s x ↔
       LC.ContDiffWithinAt 𝕜 n (I' ∘ f ∘ I.symm) (range I) (I x) := by
   sorry
 
@@ -954,15 +1028,17 @@ section Normed
 variable {F₁ F₂ : Type*} [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁] [NormedAddCommGroup F₂]
   [NormedSpace 𝕜 F₂] (J : _root_.ModelWithCorners 𝕜 F₁ H) (J' : _root_.ModelWithCorners 𝕜 F₂ H')
 
+/-- At order `∞` the property implies Mathlib's, for Mathlib models (README §7.3). -/
 theorem LC.ContDiffWithinAtProp.contDiffWithinAtProp {f : H → H'} {s : Set H} {x : H}
-    (h : LC.ContDiffWithinAtProp ⊤ (LC.ModelWithCorners.ofNormed J)
-      (LC.ModelWithCorners.ofNormed J') f s x) :
+    (h : LC.ContDiffWithinAtProp (LC.ModelWithCorners.ofNormed J)
+      (LC.ModelWithCorners.ofNormed J') ⊤ f s x) :
     _root_.ContDiffWithinAtProp J J' ∞ f s x := by
   sorry
 
+/-- Within a neighbourhood of the point the property is Mathlib's at order `∞` (README §7.3). -/
 theorem LC.contDiffWithinAtProp_ofNormed_iff {f : H → H'} {s : Set H} {x : H} (hs : s ∈ 𝓝 x) :
-    LC.ContDiffWithinAtProp ⊤ (LC.ModelWithCorners.ofNormed J)
-        (LC.ModelWithCorners.ofNormed J') f s x ↔
+    LC.ContDiffWithinAtProp (LC.ModelWithCorners.ofNormed J)
+        (LC.ModelWithCorners.ofNormed J') ⊤ f s x ↔
       _root_.ContDiffWithinAtProp J J' ∞ f s x := by
   sorry
 

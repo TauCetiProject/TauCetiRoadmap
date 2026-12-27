@@ -240,8 +240,8 @@ when it exists and `0` otherwise. In the statements below `E` is a locally conve
 continuous on `[[a, b]]`. Prove:
 
 - uniqueness [GN26, 1.1.7], by §0.1;
-- linearity in `γ`, additivity `∫_a^b + ∫_b^c = ∫_a^c`, reversal, and `∫_a^b v = (b − a) • v` for
-  constant curves [GN26, 1.1.8];
+- linearity in `γ`, additivity `∫_a^b + ∫_b^c = ∫_a^c` for `γ` continuous on `[[a, b]]` and on
+  `[[b, c]]`, reversal, and `∫_a^b v = (b − a) • v` for constant curves [GN26, 1.1.8];
 - for continuous linear `T : E →L[𝕜] F`, `T z` is the weak integral of `T ∘ γ`
   [GN26, Exercise 1.1.3(a)];
 - for `a ≤ b` the weak integral lies in `(b − a) • closedConvexHull 𝕜 (γ '' [a, b])`
@@ -375,23 +375,23 @@ LC.ContDiffAt 𝕜 n f x := LC.ContDiffWithinAt 𝕜 n f univ x
 LC.ContDiff 𝕜 n f := ∃ p, LC.HasFTaylorSeriesUpToOn 𝕜 n f p univ
 ```
 
-Port the statements of `Mathlib/Analysis/Calculus/ContDiff/Defs.lean` that hold for arbitrary
-sets, with these hypotheses: for `LC.HasFTaylorSeriesUpToOn`, `mono`, `of_le`, `congr`,
-`zero_eq'`, `continuousOn`, `hasFTaylorSeriesUpToOn_zero_iff`, `hasFTaylorSeriesUpToOn_top_iff`
-and `hasFTaylorSeriesUpToOn_succ_iff_left` (for `n = k + 1`: up to order `k`, and order `k + 1` is
-the line derivative of order `k`); for `LC.ContDiffWithinAt`, `mono`, `mono_of_mem_nhdsWithin`,
-`of_le`, `congr`, `congr_of_eventuallyEq`, `congr_of_eventuallyEq_insert`,
-`contDiffWithinAt_inter`, `contDiffWithinAt_insert`, `contDiffWithinAt_top`, `continuousWithinAt`,
+Port the statements of `Mathlib/Analysis/Calculus/ContDiff/Defs.lean` that hold for arbitrary sets,
+with these hypotheses: for `LC.HasFTaylorSeriesUpToOn`, `mono`, `of_le`, `congr`, `zero_eq'`,
+`continuousOn`, `hasFTaylorSeriesUpToOn_zero_iff`, `hasFTaylorSeriesUpToOn_top_iff` and
+`hasFTaylorSeriesUpToOn_succ_iff_left` (for `n = k + 1`: up to order `k`, and order `k + 1` is the
+line derivative of order `k`); for `LC.ContDiffWithinAt`, `mono`, `mono_of_mem_nhdsWithin`, `of_le`,
+`congr`, `congr_of_eventuallyEq`, `congr_of_eventuallyEq_insert`, `contDiffWithinAt_inter`,
+`contDiffWithinAt_insert`, `contDiffWithinAt_top`, `continuousWithinAt`,
 `contDiffWithinAt_singleton` and `contDiffWithinAt_nat` (a finite order is witnessed by a single
 neighbourhood); for `LC.ContDiffOn`, `contDiffOn_zero` (`C⁰` is `ContinuousOn`), `contDiffOn_top`,
 `contDiffOn_of_locally_contDiffOn`, `contDiffOn_empty`, `mono`, `of_le`, `congr` and
 `IsOpen.contDiffOn_iff`; and the relations between `LC.ContDiffWithinAt`, `LC.ContDiffOn` and
 `LC.ContDiffAt` (`LC.contDiffOn_univ`, for `LC.ContDiff`, is in §2.3). Prove that the identity,
-constants and continuous linear maps are `LC.ContDiff` at every order (`LC.contDiff_id`,
-`LC.contDiff_const`, `LC.ContinuousLinearMap.contDiff`), and that composition with a continuous
-linear map on the right, `LC.ContDiffWithinAt.comp_continuousLinearMap` (`f ∘ L` from
-`MapsTo L t s`), and on the left, `LC.ContDiffWithinAt.continuousLinearMap_comp`, hold for
-arbitrary sets.
+constants and continuous linear maps are `LC.ContDiff` at every order (`LC.contDiff_id`, the
+counterpart of Mathlib's `contDiff_const`, and `LC.ContinuousLinearMap.contDiff`), and that
+composition with a continuous linear map on the right,
+`LC.ContDiffWithinAt.comp_continuousLinearMap` (`f ∘ L` from `MapsTo L t s`), and on the left, the
+counterpart of Mathlib's `ContDiffWithinAt.continuousLinearMap_comp`, hold for arbitrary sets.
 
 **Checks.**
 
@@ -433,11 +433,11 @@ Prove, for `[T2Space F]` and `s` locally convex with dense interior:
   `LC.HasFTaylorSeriesUpToOn 𝕜 n f (LC.ftaylorSeriesWithin 𝕜 f s) s`; the local series glue by
   uniqueness. Hence `LC.ContDiffOn 𝕜 n f s` holds if and only if `f` has a Bastiani Taylor series
   up to order `n` on `s`, and `LC.contDiffOn_univ`;
-- `LC.iteratedFDerivWithin_zero_apply`, `LC.iteratedFDerivWithin_one_apply`
-  (`LC.iteratedFDerivWithin 𝕜 1 f s x v = LC.fderivWithin 𝕜 f s x (v 0)` for `C¹` maps) and
-  `LC.iteratedFDerivWithin_succ_apply_left` (the term of order `m + 1` at `Fin.cons v w` is
-  `LC.fderivWithin 𝕜 (fun y ↦ LC.iteratedFDerivWithin 𝕜 m f s y w) s x v` for `C^(m+1)` maps),
-  as in Mathlib;
+- the counterparts of Mathlib's `iteratedFDerivWithin_zero_apply`,
+  `iteratedFDerivWithin_one_apply` (`LC.iteratedFDerivWithin 𝕜 1 f s x v = LC.fderivWithin 𝕜 f s x
+  (v 0)` for `C¹` maps) and `iteratedFDerivWithin_succ_apply_left` (the term of order `m + 1` at
+  `Fin.cons v w` is `LC.fderivWithin 𝕜 (fun y ↦ LC.iteratedFDerivWithin 𝕜 m f s y w) s x v` for
+  `C^(m+1)` maps);
 - locality: `LC.fderivWithin` and `LC.iteratedFDerivWithin` within `s` and within `s ∩ u`
   agree at points of `s ∩ u` for open `u`, and they agree for functions equal on `s`.
 
@@ -457,12 +457,13 @@ For normed spaces `E` and `F` over `𝕜`, prove:
   `HasFDerivWithinAt.hasLineDerivWithinAt` applied to `p · m` and evaluated at `w`, and joint
   continuity from continuity for the operator norm;
 - hence `ContDiffWithinAt.lc`, `ContDiffOn.lc`, `ContDiffAt.lc` and `ContDiff.lc`, from Mathlib's
-  predicates at `(n : ℕ∞)` to this roadmap's, on every set; in particular Mathlib's smooth
-  functions (`Real.exp`, `Real.sin`, polynomials, `Ring.inverse` on a complete normed algebra) are
-  `LC.ContDiff`;
+  predicates at `(n : ℕ∞)` to this roadmap's, on every set; in particular `Real.exp`, `Real.sin`
+  and polynomials are `LC.ContDiff`, and `Ring.inverse` on a complete normed algebra is
+  `LC.ContDiffAt` at every unit, by Mathlib's `contDiffAt_ringInverse` (it is not continuous at
+  the non-units);
 - **curves**: on an interval `J ⊆ ℝ` with nonempty interior and `F` a real locally convex space,
   `LC.ContDiffOn ℝ 1 γ J` holds exactly for the `C¹` curves of §1.2, the
-  derivative being `LC.fderivWithin ℝ γ J t 1` [GN26, 1.4.13, 1.4.14]; and the same for `C^k`
+  derivative being `LC.fderivWithin ℝ γ J t 1` [GN26, 1.4.13]; and the same for `C^k`
   with iterated derivatives.
 
 *Needs:* Mathlib `HasFTaylorSeriesUpToOn`, `ContDiffWithinAt`, `ContDiffOn`, `ContDiff`,
@@ -520,10 +521,10 @@ For `s ⊆ E` let `s^[1] = {(x, v, t) ∈ E × E × 𝕜 | x ∈ s ∧ x + t •
 1.4.9]: for `s` open, or locally convex with dense interior, `f` is `LC.ContDiffOn 𝕜 1 f s` if and
 only if there is `g : E × E × 𝕜 → F` continuous on `s^[1]` with
 `g (x, v, t) = t⁻¹ • (f (x + t • v) − f x)` for `t ≠ 0` (`LC.contDiffOn_one_iff_slope`), and then
-`g (x, v, 0) = LC.fderivWithin 𝕜 f s x v`. Prove the higher-order form [BGN04] for `s` open, where
-`s^[1]` is open: `f` is `C^(k+1)` if and only if it is `C¹` and such a `g` is `C^k` on `s^[1]`.
-Together these say that over `ℝ` and `ℂ`, for locally convex spaces and open domains, the calculus
-of [BGN04] is the one of this roadmap.
+`g (x, v, 0) = LC.fderivWithin 𝕜 f s x v`. Prove the higher-order form [BGN04], as recalled in
+[GN26, §1.9], for `s` open, where `s^[1]` is open: `f` is `C^(k+1)` if and only if it is `C¹` and
+such a `g` is `C^k` on `s^[1]`. Together these say that over `ℝ` and `ℂ`, for locally convex spaces
+and open domains, the calculus of [BGN04] is the one of this roadmap.
 
 **Checks.**
 
@@ -543,20 +544,21 @@ Prove [GN26, 1.2.13, 1.3.4, 1.4.10]:
   `x ∈ s`, then `LC.ContDiffWithinAt 𝕜 n (g ∘ f) s x`. The source set `s` is arbitrary; the target
   set must be locally convex, because the derivative of `g` along the curve `τ ↦ f (x + τ • v)`
   is computed with the mean value theorem on segments of `t`;
-- `LC.ContDiffOn.comp`, `LC.ContDiffAt.comp`, `LC.ContDiff.comp`, and the variants
-  `LC.ContDiff.comp_contDiffOn`, `LC.ContDiffWithinAt.comp_inter` and
-  `LC.ContDiffWithinAt.comp_of_mem_nhdsWithin_image` of Mathlib's `ContDiff/Basic.lean`, each with
-  the target set locally convex;
+- `LC.ContDiffOn.comp`, and the counterparts of Mathlib's `ContDiffAt.comp`, `ContDiff.comp`,
+  `ContDiff.comp_contDiffOn`, `ContDiffWithinAt.comp_inter` and
+  `ContDiffWithinAt.comp_of_mem_nhdsWithin_image` in `ContDiff/Basic.lean`, each with the target
+  set locally convex;
 - `LC.fderivWithin_comp`: for `s` and `t` locally convex with dense interior and `C¹` maps,
   `LC.fderivWithin 𝕜 (g ∘ f) s x = (LC.fderivWithin 𝕜 g t (f x)).comp (LC.fderivWithin 𝕜 f s x)`;
-- **Faà di Bruno's formula** [GN26, 1.3.18] (`LC.HasFTaylorSeriesUpToOn.comp`): if `q` is a
+- **Faà di Bruno's formula** [GN26, 1.3.18] (the counterpart of Mathlib's
+  `HasFTaylorSeriesUpToOn.comp`): if `q` is a
   Bastiani series of `g` on `t` and `p` one of `f` on `s`, `t` is locally convex and
   `MapsTo f s t`, then `g ∘ f` has on `s` the series whose term of order `m` at `x` is the sum, over
   the ordered partitions `c : OrderedFinpartition m`, of `q (f x) c.length` applied to the blocks
   `p x (c.partSize i)`. This is Mathlib's `FormalMultilinearSeries.taylorComp`, which Mathlib
-  defines for normed spaces although its definition uses only compositions and finite sums; the
-  counterpart `LC.FormalMultilinearSeries.taylorComp` is defined for topological vector spaces,
-  and Mathlib's `HasFTaylorSeriesUpToOn.comp` is the normed case.
+  defines for normed spaces although its definition uses only compositions and finite sums; its
+  counterpart is defined for topological vector spaces, and Mathlib's
+  `HasFTaylorSeriesUpToOn.comp` is the normed case.
 
 The proof is by induction on the order, with the series of `g ∘ f` built from those of `g` and
 `f`; the key lemma is that for a Bastiani series `q` on a locally convex `t` and a curve
@@ -573,11 +575,12 @@ of the two partial differentials.
 
 Prove, on arbitrary sets unless a hypothesis is named:
 
-- **products** [GN26, 1.3.3, 1.4.6]: `LC.ContDiffWithinAt.prodMk`, `LC.contDiffWithinAt_prod_iff`,
-  `LC.contDiff_fst`, `LC.contDiff_snd`, `LC.ContDiffWithinAt.prodMap` and `LC.ContDiffOn.prodMap`
-  on `s ×ˢ t`; for maps into `∀ i, F i`: on a common domain and for an arbitrary index type,
-  `LC.HasFTaylorSeriesUpToOn.pi` (a series on `s` is a family of series of the components on `s`,
-  on any set), `LC.contDiff_pi`, and `LC.contDiffOn_pi` on locally convex sets with dense
+- **products** [GN26, 1.3.3, 1.4.6]: `LC.ContDiffWithinAt.prodMk` and `LC.ContDiffOn.prodMap` on
+  `s ×ˢ t`, with the counterparts of Mathlib's `contDiffWithinAt_prod_iff`, `contDiff_fst`,
+  `contDiff_snd` and `ContDiffWithinAt.prodMap`; for maps into `∀ i, F i`: on a common domain and
+  for an arbitrary index type, the counterparts of Mathlib's `hasFTaylorSeriesUpToOn_pi` (a series
+  on `s` is a family of series of the components on `s`, on any set) and `contDiff_pi`, and
+  `LC.contDiffOn_pi` on locally convex sets with dense
   interior, where the components have series on all of `s` (§2.3); at a point,
   `LC.contDiffWithinAt_pi` for a finite index type;
 - sums, negation, differences, scalar multiples by constants, and finite sums of `C^n` maps;
@@ -756,8 +759,9 @@ with dense interior, the `C^{0,ℓ}` maps `LC.ContDiffOnParam 𝕜 ℓ f P t` fo
   [GN26, 1.7.33]; a map is `C^∞` if and only if it is `C^{∞,∞}` (`LC.contDiffOn₂_top_iff`)
   [GN26, 1.7.34];
 - **chain rules** [GN26, 1.7.26, 1.7.28]: `f ∘ (g₁ × g₂)` is `C^{k,ℓ}` for `f` `C^{k,ℓ}`, `g₁`
-  `C^k` and `g₂` `C^ℓ` with values in locally convex sets; `h ∘ f` is `C^{k,ℓ}` for `f` `C^{k,ℓ}`
-  and `h` `C^(k+ℓ)` on a locally convex set.
+  `C^k` and `g₂` `C^ℓ` with values in locally convex sets with dense interior, on which `f` is
+  `C^{k,ℓ}`; `h ∘ f` is `C^{k,ℓ}` for `f` `C^{k,ℓ}` and `h` `C^(k+ℓ)` on a locally convex set with
+  dense interior containing the values of `f`. These are the hypotheses of [GN26].
 
 **Check.** `f(x, y) = |x| y` on `ℝ × ℝ` is `C^{0,∞}` and not `C^{1,0}`.
 
@@ -934,13 +938,15 @@ and prove its fields as Mathlib does, as the theorems `LC.contDiffPregroupoid_co
 `LC.contDiffPregroupoid_id`, `LC.contDiffPregroupoid_locality` and `LC.contDiffPregroupoid_congr`
 that the definition uses: `comp` by `LC.ContDiffOn.comp` with `mono` (the target
 `I.symm ⁻¹' v ∩ range I` is locally convex by §7.1), `id_mem` by `LC.contDiff_id` and `congr`,
-`locality` by `LC.contDiffOn_of_locally_contDiffOn`, `congr` by `LC.ContDiffOn.congr`. Port the
+`locality` by `LC.contDiffOn_of_locally_contDiffOn`, `congr` by the counterpart of Mathlib's
+`ContDiffOn.congr`. Port the
 rest of the `contDiffGroupoid` part of `IsManifold/Basic.lean`: `LC.contDiffGroupoid_le` (the
 groupoid decreases with `n`, by `of_le`), `LC.contDiffGroupoid_zero_eq` (it is
-`continuousGroupoid H` at `n = 0`, by `LC.contDiffOn_zero`), `LC.ofSet_mem_contDiffGroupoid`,
-`LC.symm_trans_mem_contDiffGroupoid`, `LC.contDiffGroupoid_prod` (by `LC.ContDiffOn.prodMap`), the
-instance `ClosedUnderRestriction (LC.contDiffGroupoid n I)`,
-`LC.ContDiffGroupoid.mem_of_source_eq_empty` (by `LC.contDiffOn_empty`), and the membership
+`continuousGroupoid H` at `n = 0`, by `LC.contDiffOn_zero`), the counterparts of Mathlib's
+`ofSet_mem_contDiffGroupoid`, `symm_trans_mem_contDiffGroupoid`, `contDiffGroupoid_prod` (by
+`LC.ContDiffOn.prodMap`) and `ContDiffGroupoid.mem_of_source_eq_empty` (by the counterpart of
+`contDiffOn_empty`), the instance `ClosedUnderRestriction (LC.contDiffGroupoid n I)`
+(`LC.closedUnderRestriction_contDiffGroupoid`), and the membership
 criterion of Mathlib's `mem_groupoid_of_pregroupoid`: an open partial homeomorphism is in the
 groupoid if and only if it and its inverse are `C^n` read in the model.
 
@@ -1009,8 +1015,8 @@ an open subset of `range I'`, with `g`, which is where the values of `g` must li
 ## Downstream consumers
 
 - A planned roadmap on manifolds modelled on locally convex spaces, not yet in this repository,
-  would define `LC.IsManifold I n M` as `HasGroupoid M (LC.contDiffGroupoid n I)` and
-  `LC.ContMDiffWithinAt` as Mathlib's `LiftPropWithinAt (LC.ContDiffWithinAtProp I I' n)`, and use
+  would define manifolds by `HasGroupoid M (LC.contDiffGroupoid n I)` and `C^n` maps between them
+  by Mathlib's `LiftPropWithinAt (LC.ContDiffWithinAtProp I I' n)`, and use
   the calculus of Layers 2–5 in the charts. It would consume §7.1 (`LC.ModelWithCorners`,
   `LC.ModelWithCorners.ofNormed`), §7.2 (`LC.contDiffGroupoid` and its comparison with
   `contDiffGroupoid`) and §7.3 (`LC.ContDiffWithinAtProp` as a `LocalInvariantProp`), and its
@@ -1035,9 +1041,12 @@ being `C^n` in charts (Layer 7).
 fields is Tau Ceti's; Banach disks are LocallyConvexDuality §1.4's, and locally convex direct sums
 its §3.2. Manifolds, `C^n` maps between them, tangent and vector bundles, vector fields, forms, Lie
 groups, spaces of `C^ℓ` maps on manifolds and manifolds of mappings are not in this roadmap; they
-are the subject of the planned roadmap of Downstream consumers. The
-weak Whitney topology on maps between normed spaces is Tau Ceti's. Everything that needs a normed,
-Banach or finite-dimensional space is Mathlib's, and applies here through Layer 4.
+are the subject of the planned roadmap of Downstream consumers. The weak Whitney topology on maps
+between normed spaces is Tau Ceti's. The Pettis integral of measurable functions with values in a
+normed space, on a measure space, is BochnerSpaces' (Layer 6); for a continuous curve in a Banach
+space and Lebesgue measure on `[a, b]` it is the weak integral of §1.1, which this roadmap defines
+for curves in arbitrary locally convex spaces. Everything that needs a normed, Banach or
+finite-dimensional space is Mathlib's, and applies here through Layer 4.
 
 **Not in this roadmap.** Analytic maps over `ℝ` and `ℂ` [GN26, §§2.1–2.2]; ordinary differential
 equations beyond the counterexamples of §6.2 [GN26, §2.4]; calculus on metrizable, Silva and
@@ -1121,24 +1130,15 @@ is a Banach disk, consumed by §1.3.
 ## References
 
 - [GN26] H. Glöckner and K.-H. Neeb, *Infinite-dimensional Lie groups*, book manuscript,
-  [arXiv:2602.12362](https://arxiv.org/abs/2602.12362) (2026). Chapter 1 (§§1.1–1.4, 1.6, 1.7) and
-  §§2.3–2.4.
+  [arXiv:2602.12362](https://arxiv.org/abs/2602.12362) (2026). Chapter 1 (§§1.1–1.4, 1.6, 1.7,
+  1.9) and §§2.3–2.4.
 - [Bas64] A. Bastiani, *Applications différentiables et variétés différentiables de dimension
   infinie*, Journal d'Analyse Mathématique 13 (1964), 1–114.
 - [BGN04] W. Bertram, H. Glöckner and K.-H. Neeb, *Differential calculus over general base fields
   and rings*, Expositiones Mathematicae 22 (2004), 213–282.
-- [Glö02] H. Glöckner, *Infinite-dimensional Lie groups without completeness restrictions*, in
-  *Geometry and Analysis on Finite- and Infinite-Dimensional Lie Groups*, Banach Center
-  Publications 55 (2002), 43–59.
 - [Ham82] R. S. Hamilton, *The inverse function theorem of Nash and Moser*, Bulletin of the
   American Mathematical Society 7 (1982), 65–222. Section I.5.5.
 - [Hn23] M. Hanusch, *A `C^k`-Seeley-extension-theorem for Bastiani's differential calculus*,
   Canadian Journal of Mathematics 75 (2023).
-- [Kel74] H. H. Keller, *Differential calculus in locally convex spaces*, Lecture Notes in
-  Mathematics 417, Springer, 1974.
 - [KM97] A. Kriegl and P. W. Michor, *The convenient setting of global analysis*, Mathematical
   Surveys and Monographs 53, American Mathematical Society, 1997. Lemma 2.2 and Theorem 2.14.
-- [Mil84] J. Milnor, *Remarks on infinite-dimensional Lie groups*, in *Relativity, Groups and
-  Topology II*, Les Houches 1983, North-Holland, 1984, 1007–1057.
-- [Nee06] K.-H. Neeb, *Towards a Lie theory of locally convex groups*, Japanese Journal of
-  Mathematics 1 (2006), 291–468. Chapter I.
