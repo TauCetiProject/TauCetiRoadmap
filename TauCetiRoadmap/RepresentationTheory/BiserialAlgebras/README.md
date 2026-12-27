@@ -1,6 +1,6 @@
 # Roadmap: serial, biserial, Brauer graph and gentle algebras
 
-**Summary.** Develop the representation theory of Nakayama, biserial, special biserial, string, Brauer tree, Brauer graph, gentle and clannish algebras. The main goals are the classification and representation-finiteness of Artinian serial rings; quiver-and-relation descriptions of elementary Nakayama algebras and of basic biserial algebras; the classification of special-biserial modules by strings, bands and exceptional projective-injectives, together with explicit homomorphism spaces; and the tameness of special biserial algebras. Functorial filtrations provide a reusable proof method. Brauer graphs connect symmetric special biserial algebras to cyclic-defect blocks, while trivial extensions connect them to gentle algebras. Homotopy strings and bands give the derived classification and derived tameness of gentle algebras. Dihedral group algebras and explicit algebras of dihedral type supply further examples.
+**Summary.** Develop the representation theory of Nakayama, biserial, special biserial, string, Brauer tree, Brauer graph, gentle and clannish algebras. The main goals are the classification and representation-finiteness of Artinian serial rings; quiver-and-relation descriptions of elementary Nakayama algebras and of basic biserial algebras; the classification of special-biserial modules by strings, bands and exceptional projective-injectives, together with explicit homomorphism spaces; and the tameness of special biserial algebras. Layer 4 also treats tree modules, almost-split sequences and brick finiteness. Functorial filtrations provide a reusable proof method. Brauer graphs connect symmetric special biserial algebras to cyclic-defect blocks, while trivial extensions connect them to gentle algebras. Homotopy strings and bands give the derived classification and derived tameness of gentle algebras. Dihedral group algebras and explicit algebras of dihedral type supply further examples.
 
 Quiver representations supply admissible presentations, and Artin-algebra theory supplies projective covers and Morita equivalence. Modular block theory supplies defect groups for the cyclic-defect application. Homological algebra supplies the homotopy and derived categories for the gentle classification.
 
@@ -141,6 +141,8 @@ Sources: [CB18, §§8–10, especially Theorems 9.1–9.2 and Lemma 10.2], restr
 
 *Needs:* Layers 0.1 and 2.1; linear relations, subquotients, finite-dimensional splitting, and the elementary-divisor classification over 𝕜[t]. Layer 3 owns the word carriers and filtration constructions.
 
+<a id="layer-4-special-biserial-modules-and-their-homomorphisms"></a>
+
 ## Layer 4: Tree modules and the representation theory of special biserial algebras
 
 A string records a line of basis vectors joined by labelled arrows. Allowing a branching tree over a monomial algebra gives a larger class of modules whose maps still have a basis indexed by common subtrees. For elementary special biserial algebras we describe every almost-split sequence over an arbitrary field. The description includes the extra middle summands that disappear on passage to the string quotient. The same maps compute stable morphisms and first extensions, detect bricks and rigidity, and determine irreducible maps and mesh relations. Minimal presentations give an independent computation of the translate. Band modules form homogeneous tubes. Over an algebraically closed field there are infinitely many bricks up to isomorphism exactly when some band module is a brick.
@@ -181,9 +183,6 @@ Sources: [Kr91, admissible triples and lemma on pp.189–190, Theorem and proof 
 
 ### 4.3 Tree modules over zero-relation algebras
 
-<a id="layer-4-special-biserial-modules-and-their-homomorphisms"></a>
-[Layer 4 overview and classification](#layer-4-tree-modules-and-the-representation-theory-of-special-biserial-algebras)
-
 In §§4.3–4.4 let C = 𝕜Q/I be a finite admissible monomial presentation over any field. Allow arbitrary valencies in Q. A tree winding is a quiver map F from a nonempty finite oriented tree S to Q, injective separately on arrows entering each vertex and on arrows leaving it. Take the underlying undirected graph with edge multiplicities retained. Require that no directed path of S maps into I. Give the equivalent test using the forbidden path generators. Isomorphisms are quiver isomorphisms over Q.
 
 At i take the free space on the vertices x with F(x) = i. An arrow α acts on eₓ by eᵧ if x → y lifts α, and by zero otherwise. Prove the path lifting formula, annihilation by I, the dimension vector formula and compatibility with change of tree representative. Use the representation–module equivalence for 𝕜Q. Prove the descent here. Since I acts by zero, the action map factors uniquely through C = 𝕜Q/I, giving the left C-module M(F). A linear map commutes with the induced actions exactly when it commutes with the original actions, by surjectivity of the quotient map. The path test is necessary as well as sufficient. Here “tree module” means a module isomorphic to such a push-down. A basis with tree-shaped coefficient quiver alone need not satisfy the two local injectivity conditions.
@@ -192,7 +191,7 @@ Identify successor-closed subtrees with the corresponding coordinate submodules 
 
 For the coordinate construction and the tree–tree Hom calculation below, give the same formulas over a commutative ring with finite free vertex modules and monomial relations. Work directly with representations for this version. No splitting or field hypothesis enters the coefficient equations.
 
-*Needs:* §§0.1, 2.1, 3.1 and 4.2 for the presentation, valency, lines and windings. QuiverRepresentations §1.1 supplies the equivalence for path algebras and §3.2 supplies admissible presentations.
+*Needs:* §§0.1, 2.1, 3.1 and 4.2 for the presentation, valency, lines and windings. QuiverRepresentations §§1.1 and 3.2 supply the path-algebra equivalence and admissible presentations, respectively.
 
 Sources: [Kr91, pp. 187–188]. The base-ring version follows by the indicated coordinate calculation.
 
@@ -321,7 +320,7 @@ The matrix and inflation descriptions are deductions above. The gentle specializ
 
 For a finite direct sum M of the classified indecomposables, prove that M is rigid exactly when Ext¹_A(Y,X) vanishes for every ordered pair of summands X,Y, including equal summands. Projective Y contributes zero. For nonprojective Y compute Hom_A(X,τY) by §4.2 and test whether every basis map factors through an injective by §4.10. Include the exceptional translate rad P of §4.8. Deduce from the nonsplit self-extension in §4.7 that no indecomposable band is rigid.
 
-*Needs:* §§4.1–4.2, 4.7–4.8 and 4.10.
+*Needs:* §§4.1–4.2, 4.7–4.8 and 4.10, together with ArtinAlgebras §4.2.
 
 Apply additivity of Ext¹ and the stable duality formula of ArtinAlgebras §4.2.
 
