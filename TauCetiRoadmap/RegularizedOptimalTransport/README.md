@@ -80,6 +80,9 @@ analysis it needs is one-dimensional and is built here, with one exception: the 
 for general product references uses Tau Ceti's Fenchel–Rockafellar theorem. Mathlib supplies the
 Kullback–Leibler divergence, written as an integral of `t log t − t + 1` of the density. Layers 10
 and 11 also use OptimalTransport's Wasserstein distance, disintegration and Brenier theory.
+The penalty functional is an `f`-divergence: §0.2 identifies it with the `fDiv` of
+FDivergencesAndStatisticalInformation and takes that roadmap's general properties of
+`f`-divergences through this bridge.
 Layer 9 instantiates the gradient method of FirstOrderOptimization, and Layer 12 uses Tau Ceti's
 empirical measures and Efron–Stein inequality.
 
@@ -334,11 +337,7 @@ part of `h(ρ)` is `P`-integrable and
 finite exactly when `π ≪ P` and `h(dπ/dP)` is `P`-integrable, that then
 `densityPenalty h π P = ENNReal.ofReal (∫ h(dπ/dP) dP)` with `0 ≤ ∫ h(dπ/dP) dP`, and that it is
 `∞` when `π` is not absolutely continuous with respect to `P`. Prove: `densityPenalty h P P = 0`;
-monotonicity in `h`, for any two functions with `h ≤ h'` on `[0, ∞)`; additivity in `h`, among
-penalty functions; homogeneity under multiplication of `h` by a positive constant, which fails
-for the constant `0` when `π` is not absolutely continuous with respect to `P`; for strictly
-convex `h`,
-`densityPenalty h π P = 0 ↔ π = P`; and, for strictly convex `h`, strict convexity of
+and, for strictly convex `h`, strict convexity of
 `π ↦ densityPenalty h π P` on the convex set of probability measures at which it is finite, for
 scalars in `ℝ≥0`, over which measures form a module. Prove
 the bridge `densityPenalty klFun π P = klDiv π P`. Prove uniform integrability: for superlinear
@@ -347,7 +346,20 @@ the bridge `densityPenalty klFun π P = klDiv π P`. Prove uniform integrability
 `∫_{ρ > R} ρ dP ≤ (K + h*(0)) sup_{t > R} t / h t` for large `R`, where
 `h*(0) = −min_{t ≥ 0} h(t) ≥ 0` (de la Vallée-Poussin's criterion; used in §5.4).
 
-*Needs:* §0.1; Mathlib `MeasureTheory.Measure.rnDeriv`, `MeasureTheory.Measure.AbsolutelyContinuous`,
+The penalty functional is an `f`-divergence, and its general properties are those of the roadmap
+FDivergencesAndStatisticalInformation. For a subgradient `a` of `h` at `1`, the function
+`t ↦ h t − a (t − 1)` is nonnegative, convex, continuous and superlinear on `[0, ∞)`, with value
+`0` at `1`; it gives the divergence function `DivFunction.ofReal (fun t ↦ h t − a (t − 1))` of that
+roadmap (its §1.1), whose slope at infinity is `∞`. Prove the bridge: for probability measures,
+`densityPenalty h π P = fDiv (DivFunction.ofReal (fun t ↦ h t − a (t − 1))) π P`. Both sides are
+`∞` unless `π ≪ P`, and otherwise they differ by `a ∫ (dπ/dP − 1) dP = 0`. Through the bridge,
+monotonicity in `h` (a subgradient of `h` at `1` is one of every penalty function `h' ≥ h`),
+additivity and positive homogeneity in `h`, `densityPenalty h π P = 0 ↔ π = P` for strictly convex
+`h`, joint convexity, and the inequality for images of §0.3 are that roadmap's §§2.1–2.4, and are not
+restated here.
+
+*Needs:* §0.1; FDivergencesAndStatisticalInformation §§1.1–1.2 and 2.1; Mathlib
+`MeasureTheory.Measure.rnDeriv`, `MeasureTheory.Measure.AbsolutelyContinuous`,
 `MeasureTheory.UnifIntegrable` and `InformationTheory.klDiv_eq_lintegral_klFun`.
 
 **Checks.**
@@ -375,21 +387,21 @@ reduces to the displayed form by taking `ψ = −h*(φ)`; their entropy function
 and in the proof a penalty function that takes negative values is reduced to that case by
 subtracting `a(t − 1)`, which for probability measures changes neither side of the formula). On a Polish space with its Borel
 σ-algebra, prove that the supremum may be taken over bounded continuous `g` (their Remark 2.8,
-p. 19, for completely regular spaces, which include Polish ones). Deduce joint convexity of
-`(π, P) ↦ densityPenalty h π P` on pairs of probability measures, for scalars in `ℝ≥0`, and, on a
-Polish space, joint
+p. 19, for completely regular spaces, which include Polish ones). Deduce, on a Polish space, joint
 lower semicontinuity for the weak topology on `ProbabilityMeasure Ω × ProbabilityMeasure Ω`
 (their Corollary 2.9, p. 21, which is for pairs of finite measures). The relative-entropy cases are Tau Ceti's
 `TauCeti.klDiv_eq_iSup_boundedContinuousFunction_integral_sub_integral_exp_sub_one` and
 `TauCeti.lowerSemicontinuous_klDiv_probabilityMeasure`, which these theorems specialize.
 
-For a measurable map `T` and probability measures `π`, `P`, prove
-`densityPenalty h (π.map T) (P.map T) ≤ densityPenalty h π P`, since the supremum for the images
-runs over the test functions `g ∘ T`; and prove equality when `π ≪ P` with `dπ/dP = ρ ∘ T`
+For a measurable map `T` and probability measures `π`, `P`, the inequality for images
+`densityPenalty h (π.map T) (P.map T) ≤ densityPenalty h π P` is FDivergencesAndStatisticalInformation
+§2.3 through the bridge of §0.2 (it also follows from the variational formula, since the supremum
+for the images runs over the test functions `g ∘ T`). Prove equality when `π ≪ P` with `dπ/dP = ρ ∘ T`
 `P`-almost everywhere for a measurable `ρ`, in which case `π.map T = (P.map T).withDensity ρ`
 (Hernández–Tangpi, Lemma A.2, p. 22).
 
-*Needs:* §§0.1–0.2; Mathlib `MeasureTheory.ProbabilityMeasure` with its weak topology,
+*Needs:* §§0.1–0.2; FDivergencesAndStatisticalInformation §2.3; Mathlib
+`MeasureTheory.ProbabilityMeasure` with its weak topology,
 `BoundedContinuousFunction`, `MeasureTheory.Measure.map` and `MeasureTheory.Measure.withDensity`.
 
 **Checks.**
@@ -409,7 +421,9 @@ entropy; the penalty function `t log t`, which changes sign and gives the same p
 
 ### Dependencies
 
-§§0.1–0.3 use Mathlib: measure theory, convex analysis on the line and `InformationTheory.klFun`.
+§§0.1–0.3 use Mathlib: measure theory, convex analysis on the line and `InformationTheory.klFun`;
+§§0.2–0.3 also use FDivergencesAndStatisticalInformation §§1.1–1.2 and 2.1–2.4, through the bridge
+of §0.2.
 
 ## Layer 1: the regularized problem
 
@@ -2383,7 +2397,9 @@ uses §§12.2–12.3. §12.5 uses §§12.2–12.3. §12.6 uses §§5.6–5.7 and
 ## Scope and ownership
 
 This roadmap owns penalty functions, the penalty functional `π ↦ ∫ h(dπ/dP) dP` for superlinear `h`
-with its variational formula, lower semicontinuity and behaviour under images, and optimal transport
+with what FDivergencesAndStatisticalInformation does not state about it (the reduction for a
+sign-changing `h`, strict convexity in `π`, uniform integrability, the variational formula, lower
+semicontinuity and the equality case for images), and optimal transport
 regularized by it against an explicit reference, for extended-real costs bounded below by
 integrable split terms: existence, uniqueness and stability of optimizers, duality and potentials,
 the `(c, ε, h)`-transform, the generalized Sinkhorn algorithm, the finite problem, the
@@ -2420,6 +2436,10 @@ gradient method, with its rates, are FirstOrderOptimization's; §§9.1 and 9.4 i
 prove only what is specific to the dual of regularized transport. Cyclical monotonicity of
 optimal plans is OptimalTransport's (its §2.7). The empirical measures, the Efron–Stein
 inequality, the bounded-differences inequality and the extreme points of polyhedra are Tau Ceti's.
+
+FDivergencesAndStatisticalInformation owns general `f`-divergences; the penalty functional is one
+of them by the bridge of §0.2, and its monotonicity and linearity in `h`, positivity, joint
+convexity and inequality for images are that roadmap's.
 
 Outside this roadmap: general `f`-divergences and regularization by penalties of linear growth,
 such as the squared Hellinger distance and total variation (Terjék–González-Sánchez);
@@ -2592,6 +2612,11 @@ Blondel–Seguy–Rolet) and the spectral analysis of gradient descent
   Layer 10; §1.5 and §2.7, an optimal plan is concentrated on a measurable `c`-cyclically
   monotone set, for §5.7; §5.5 Brenier's theorem and §5.6 uniqueness of potentials, for §11.2. §§1.6, 11.1,
   13.4 and 13.10 are cited for comparison only.
+* [FDivergencesAndStatisticalInformation](../FDivergencesAndStatisticalInformation/README.md):
+  §1.1 divergence functions and `DivFunction.ofReal`, §1.2 the slope at infinity and §2.1 `fDiv`,
+  for the bridge of §0.2; through it, §2.1 linearity in `f`, §2.2 positivity and monotonicity in
+  `f`, §2.3 the inequality for measurable maps (used for images in §§0.3, 5.5, 7.1, 10.1 and 12.1)
+  and §2.4 joint convexity.
 * [FirstOrderOptimization](../FirstOrderOptimization/README.md): §1.1 `LipschitzSmoothWith` with
   its sufficient decrease; §2.1 the iteration `gradientDescent`; §2.2 the rate
   `‖x₀ − x⋆‖²/(2ηk)` for convex smooth functions and the convergence of the iterates in finite
@@ -2624,7 +2649,8 @@ Blondel–Seguy–Rolet) and the spectral analysis of gradient descent
   it; the smoothness and the iteration are that roadmap's (§9.1).
 * **Mathlib** has `InformationTheory.klDiv`, `InformationTheory.klFun` with its convexity,
   derivative and nonnegativity, and `InformationTheory.klDiv_eq_lintegral_klFun`. It has no
-  general `f`-divergence, and no roadmap of this repository owns one. For a nonnegative `h`,
+  general `f`-divergence; the roadmap FDivergencesAndStatisticalInformation owns them, and §0.2
+identifies `densityPenalty` with its `fDiv`. For a nonnegative `h`,
   `densityPenalty` has the shape of `klDiv_eq_lintegral_klFun`, so that its bridge to `klDiv` is
   that lemma.
 * **Statlib** (`https://github.com/stat-lib/statlib`, Apache 2.0), into which the

@@ -59,6 +59,12 @@ roadmap file `TauCetiRoadmap.FirstOrderOptimization.Suggested`, which is importe
 proof suppliers of these sections (`TauCeti.Probability.efronStein`, McDiarmid's inequality,
 `TauCeti.finite_extremePoints_polyhedron`, `IsCompact.convexHull_extremePoints`) occur in no
 statement and are not imported.
+
+README §0.2 identifies `densityPenalty` with the `fDiv` of the roadmap
+FDivergencesAndStatisticalInformation. That bridge, and the properties the README takes from that
+roadmap through it (monotonicity and linearity in `h`, `densityPenalty h π P = 0 ↔ π = P`, joint
+convexity and the inequality for images), are not stated here: `fDiv` is in neither the pinned
+Mathlib nor Tau Ceti.
 -/
 
 open MeasureTheory InformationTheory Set Filter TauCeti
@@ -462,35 +468,6 @@ theorem densityPenalty_of_not_absolutelyContinuous {π P : Measure Ω} [IsProbab
     densityPenalty h π P = ∞ := by
   sorry
 
-/-- 0.2 Monotonicity in `h` on `[0, ∞)`. The README states it among penalty functions; it holds
-for all `h`, `h'`, since the positive part increases and the negative part decreases. -/
-theorem densityPenalty_mono_h {π P : Measure Ω} [IsProbabilityMeasure π] [IsProbabilityMeasure P]
-    (hle : ∀ t, 0 ≤ t → h t ≤ h' t) : densityPenalty h π P ≤ densityPenalty h' π P := by
-  sorry
-
-include hconv hcont h1 in
-/-- 0.2 Additivity in `h`, among penalty functions `h`, `h'` (false without the hypotheses, or for
-measures that are not probability measures). -/
-theorem densityPenalty_add_h {π P : Measure Ω} [IsProbabilityMeasure π] [IsProbabilityMeasure P]
-    (hconv' : ConvexOn ℝ (Ici 0) h') (hcont' : ContinuousOn h' (Ici 0)) (h1' : h' 1 = 0) :
-    densityPenalty (fun t ↦ h t + h' t) π P = densityPenalty h π P + densityPenalty h' π P := by
-  sorry
-
-/-- 0.2 Homogeneity under multiplication of `h` by a positive constant. It holds for every `h`.
-At `r = 0` it is false when `π` is not absolutely continuous with respect to `P` (`∞` on the left,
-`0 * ∞ = 0` on the right), so `0 < r` is assumed. -/
-theorem densityPenalty_const_mul_h {π P : Measure Ω} [IsProbabilityMeasure π]
-    [IsProbabilityMeasure P] {r : ℝ≥0} (hr : 0 < r) :
-    densityPenalty (fun t ↦ r * h t) π P = r * densityPenalty h π P := by
-  sorry
-
-include hconv hcont h1 hsc in
-/-- 0.2 For strictly convex `h`: `densityPenalty h π P = 0 ↔ π = P`. `hconv` follows from
-`hsc`. -/
-theorem densityPenalty_eq_zero_iff {π P : Measure Ω} [IsProbabilityMeasure π]
-    [IsProbabilityMeasure P] : densityPenalty h π P = 0 ↔ π = P := by
-  sorry
-
 include hconv hcont h1 hsl hsc in
 /-- 0.2 For strictly convex `h`, `π ↦ densityPenalty h π P` is strictly convex on the convex
 set of probability measures at which it is finite (convexity with `ℝ≥0` scalars, the scalars of
@@ -538,30 +515,12 @@ theorem densityPenalty_eq_iSup_boundedContinuous {Ω : Type*} [TopologicalSpace 
   sorry
 
 include hconv hcont h1 hsl in
-/-- 0.3 Joint convexity of `(π, P) ↦ densityPenalty h π P` on pairs of probability measures
-(convexity with `ℝ≥0` scalars on `Measure Ω × Measure Ω`; the set of pairs of probability
-measures is convex because `a + b = 1`). -/
-theorem convexOn_densityPenalty :
-    ConvexOn ℝ≥0
-      {p : Measure Ω × Measure Ω | IsProbabilityMeasure p.1 ∧ IsProbabilityMeasure p.2}
-      (fun p ↦ densityPenalty h p.1 p.2) := by
-  sorry
-
-include hconv hcont h1 hsl in
 /-- 0.3 Joint lower semicontinuity for the weak topology on pairs of probability measures of a
 Polish space with its Borel σ-algebra. -/
 theorem lowerSemicontinuous_densityPenalty {Ω : Type*} [TopologicalSpace Ω]
     [PolishSpace Ω] [MeasurableSpace Ω] [BorelSpace Ω] :
     LowerSemicontinuous fun p : ProbabilityMeasure Ω × ProbabilityMeasure Ω ↦
       densityPenalty h (p.1 : Measure Ω) (p.2 : Measure Ω) := by
-  sorry
-
-include hconv hcont h1 hsl in
-/-- 0.3 Behaviour under images: `densityPenalty h (π.map T) (P.map T) ≤ densityPenalty h π P`
-for probability measures `π`, `P`. -/
-theorem densityPenalty_map_le {T : Ω → Z} (hT : Measurable T) (π P : Measure Ω)
-    [IsProbabilityMeasure π] [IsProbabilityMeasure P] :
-    densityPenalty h (π.map T) (P.map T) ≤ densityPenalty h π P := by
   sorry
 
 include hconv hcont h1 hsl in
