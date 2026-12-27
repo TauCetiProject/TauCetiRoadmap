@@ -1,48 +1,42 @@
-<!--tauceti-status:v1 {"roadmap":"SplinesAndMultiresolution","to_sha":"a6aa384582d87000366d08332f0d2562829cbe9d","ts":"2026-12-22T20:08:48Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"§1.3: the mean value theorem and continuity of divided differences in the nodes","state":"partial"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","remaining":"the extended partition, the Curry–Schoenberg basis theorem and Schoenberg–Whitney","state":"partial"},{"id":"Layer 4","remaining":"§4.3: error bounds of complete spline interpolation, the Hall–Meyer constants and their sharpness","state":"partial"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"}],"readme_sha":"42d8d683a7fc33610616b08ec4e96114e5d73406e17e7f3905ee13fb69d90eea","roadmap":"SplinesAndMultiresolution","to_sha":"a6aa384582d87000366d08332f0d2562829cbe9d"}-->
+<!--tauceti-status:v1 {"roadmap":"SplinesAndMultiresolution","to_sha":"70bbc0d8454159067760de92e60a35c90023abea","ts":"2026-12-26T06:26:27Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","remaining":"the function form of Curry–Schoenberg (§3.2): B-splines restricted to [a, b] as a basis of splines as functions","state":"partial"},{"id":"Layer 4","remaining":"completeSpline_error_le_two as stated, a direct corollary of the proved Hall–Meyer bound","state":"partial"},{"id":"Layer 5","remaining":"§5.3 the mother wavelet and its orthonormal translates; §5.4 the wavelet Hilbert bases of L²(ℝ)","state":"partial"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"}],"readme_sha":"42d8d683a7fc33610616b08ec4e96114e5d73406e17e7f3905ee13fb69d90eea","roadmap":"SplinesAndMultiresolution","to_sha":"70bbc0d8454159067760de92e60a35c90023abea"}-->
 # Status: SplinesAndMultiresolution
 
-This file documents the status of the SplinesAndMultiresolution roadmap up until `a6aa384` (2026-12-22T20:08:48Z). There may have been subsequent updates.
+This file documents the status of the SplinesAndMultiresolution roadmap up until `70bbc0d` (2026-12-26T06:26:27Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** The B-spline layer (Layer 2) is done. Divided differences, spline spaces and cubic splines (Layers 1, 3 and 4) are partial, and each still lacks one or two major theorems: the mean value theorem, Curry–Schoenberg and Schoenberg–Whitney, and the error bounds. Multiresolution analysis, Daubechies wavelets and n-term approximation (Layers 5–7) have not begun.
+**At a glance.** The univariate spline theory is essentially complete. Divided differences and B-splines (Layers 1–2) are done. Spline spaces and cubic splines (Layers 3–4) have all their theorems and lack only one corollary each. Multiresolution analysis (Layer 5) is partial, with its definition and the refinement mask but no wavelet yet. Daubechies wavelets and n-term approximation (Layers 6–7) have not begun.
 
 ### Named results
 
-- **Existence and uniqueness of interpolating cubic splines** — on at least two increasing breakpoints, any data and the natural, periodic or complete end condition determine exactly one interpolating cubic spline on `[x₀, xₙ]` ([`existsUnique_cubicSpline`](https://taucetiproject.org/docs/TauCeti/Analysis/Spline/Cubic/Existence.html#TauCeti.existsUnique_cubicSpline)).
-- **Minimum curvature of interpolating cubic splines** — under the end conditions, a cubic spline interpolating `f ∈ K²` has bending energy `∫ s''²` at most `∫ f''²`. The proof goes through Holladay's identity ([`bendingEnergy_cubicSpline_le`](https://taucetiproject.org/docs/TauCeti/Analysis/Spline/Cubic/Holladay.html#TauCeti.bendingEnergy_cubicSpline_le), [`bendingEnergy_sub_cubicSpline`](https://taucetiproject.org/docs/TauCeti/Analysis/Spline/Cubic/Holladay.html#TauCeti.bendingEnergy_sub_cubicSpline)).
-- **Marsden's identity and de Boor–Fix duality** — `(y − x)^k = ∑ᵢ ψ_{i,k}(y) N_{i,k}(x)`, and the de Boor–Fix functionals satisfy `λᵢ N_{j,k} = δᵢⱼ`, so they read off B-spline coefficients ([`marsden_identity`](https://taucetiproject.org/docs/TauCeti/Analysis/Spline/BSpline/Marsden.html#TauCeti.marsden_identity), [`deBoorFix_bSpline`](https://taucetiproject.org/docs/TauCeti/Analysis/Spline/BSpline/DeBoorFix.html#TauCeti.deBoorFix_bSpline)).
-- **The B-spline as a divided difference** — for nondecreasing knots, `N_{i,k}(x) = (t_{i+k+1} − tᵢ) [tᵢ, …, t_{i+k+1}] (· − x)₊^k` at every `x`, knots included. Its Peano-kernel counterpart writes divided differences as integrals against B-splines ([`bSpline_eq_dividedDifference`](https://taucetiproject.org/docs/TauCeti/Analysis/Spline/BSpline/DividedDifference.html#TauCeti.bSpline_eq_dividedDifference), [`dividedDifference_eq_integral_bSpline`](https://taucetiproject.org/docs/TauCeti/Analysis/Spline/BSpline/PeanoKernel.html#Monotone.dividedDifference_eq_integral_bSpline)).
-- **Dimension of a spline space** — splines of degree `n` with multiplicities `mᵢ ≤ n + 1` at the interior breakpoints form a space of dimension `n + 1 + ∑ mᵢ` ([`finrank_splineSpace`](https://taucetiproject.org/docs/TauCeti/Analysis/Spline/Space.html#TauCeti.finrank_splineSpace)).
+- **The Curry–Schoenberg theorem** — on an extended partition with strictly increasing breakpoints and multiplicities `mᵢ ≤ n + 1`, the polynomial pieces of the `n + 1 + ∑ mᵢ` B-splines of degree `n` form a basis of the spline space ([`curry_schoenberg`](https://taucetiproject.org/docs/TauCeti/Analysis/Spline/CurrySchoenberg.html#TauCeti.curry_schoenberg)).
+- **The Schoenberg–Whitney theorem** — at strictly increasing sites, the B-spline collocation matrix is invertible exactly when every diagonal value `N_{r,k}(τ_r)` is nonzero. Spline interpolation is then uniquely solvable ([`det_bSpline_collocation_ne_zero_iff`](https://taucetiproject.org/docs/TauCeti/Analysis/Spline/BSpline/TotalPositivity.html#TauCeti.det_bSpline_collocation_ne_zero_iff), [`forall_existsUnique_sum_mul_bSpline_eq_iff`](https://taucetiproject.org/docs/TauCeti/Analysis/Spline/BSpline/TotalPositivity.html#TauCeti.forall_existsUnique_sum_mul_bSpline_eq_iff)).
+- **The error bounds of Hall and Meyer** — the complete cubic interpolant of a `C⁴` function with `|f⁽⁴⁾| ≤ L` has error at most `c_k L h^{4−k}` with `c = 5/384, 1/24, 3/8`, and the first two constants are optimal ([`completeSpline_error_le_hallMeyer`](https://taucetiproject.org/docs/TauCeti/Analysis/Spline/Cubic/HallMeyer/Basic.html#TauCeti.completeSpline_error_le_hallMeyer), [`hallMeyerConst_sharp`](https://taucetiproject.org/docs/TauCeti/Analysis/Spline/Cubic/HallMeyer/Sharp.html#TauCeti.hallMeyerConst_sharp)).
+- **The mean value theorem for divided differences** — on nondecreasing nodes, possibly repeated, `[x₀, …, xₙ] f = f⁽ⁿ⁾(ξ)/n!` for some `ξ ∈ [x₀, xₙ]` ([`exists_dividedDifference_eq_iteratedDeriv`](https://taucetiproject.org/docs/TauCeti/Analysis/Calculus/DividedDifference/MeanValue.html#TauCeti.exists_dividedDifference_eq_iteratedDeriv)).
+- **Minimum curvature of interpolating cubic splines** — under the natural, periodic or complete end condition, an interpolating cubic spline has bending energy at most that of any interpolated `f ∈ K²`. The proof goes through Holladay's identity ([`bendingEnergy_cubicSpline_le`](https://taucetiproject.org/docs/TauCeti/Analysis/Spline/Cubic/Holladay.html#TauCeti.bendingEnergy_cubicSpline_le)).
 
 ### Notable definitions and infrastructure
 
-- **The divided difference with repeated nodes** ([`dividedDifference`](https://taucetiproject.org/docs/TauCeti/Analysis/Calculus/DividedDifference/Basic.html#TauCeti.dividedDifference)) is defined by the recurrence and is total, taking the value `f⁽ⁿ⁾(x₀)/n!` when the outer nodes agree. This is what lets the B-spline identities hold at the knots.
-- **The de Boor–Fix functional** ([`deBoorFix`](https://taucetiproject.org/docs/TauCeti/Analysis/Spline/BSpline/DeBoorFix.html#TauCeti.deBoorFix)) is local and linear on functions that are `C^k` at the evaluation point. Applied to a B-spline combination it [returns a single coefficient](https://taucetiproject.org/docs/TauCeti/Analysis/Spline/BSpline/DeBoorFix.html#TauCeti.deBoorFix_sum_mul_bSpline). That is the linear-independence half of Curry–Schoenberg.
-- **The spline space** ([`splineSpace`](https://taucetiproject.org/docs/TauCeti/Analysis/Spline/Space.html#TauCeti.splineSpace)) consists of tuples of polynomial pieces whose jumps are divisible by `(X − x_{i+1})^{n+1−mᵢ}`. A linear equivalence with the first piece and the jump quotients gives its dimension.
+- **The divided difference with repeated nodes** ([`dividedDifference`](https://taucetiproject.org/docs/TauCeti/Analysis/Calculus/DividedDifference/Basic.html#TauCeti.dividedDifference)) is total and recursive. It is now also continuous in the nodes, which is what lets identities pass from distinct nodes to repeated ones.
+- **The spline space with multiplicities** ([`splineSpace`](https://taucetiproject.org/docs/TauCeti/Analysis/Spline/Space.html#TauCeti.splineSpace)) is a space of tuples of polynomial pieces. Its dimension count and the B-spline pieces on an [extended partition](https://taucetiproject.org/docs/TauCeti/Analysis/Spline/CurrySchoenberg.html#TauCeti.IsExtendedPartition) together give Curry–Schoenberg.
+- **Orthonormal multiresolution analyses** ([`IsOrthonormalMRA`](https://taucetiproject.org/docs/TauCeti/Analysis/Wavelet/Multiresolution.html#TauCeti.IsOrthonormalMRA)) of `L²(ℝ)` are built on the wavelet atoms `2^{j/2} g(2^j · − k)`. Each comes with its [refinement mask](https://taucetiproject.org/docs/TauCeti/Analysis/Wavelet/Multiresolution.html#TauCeti.exists_refinementMask), which satisfies the orthogonality relations and is finite for compactly supported scaling functions. This is the input that the mother wavelet and Daubechies' construction need.
 
 ### Roadmap coverage
 
-- **Layer 2** is done:
-  - the recurrence, the polynomial pieces, support and positivity;
-  - [smoothness `C^{k−μ}`](https://taucetiproject.org/docs/TauCeti/Analysis/Spline/BSpline/Smoothness.html#TauCeti.contDiffAt_bSpline) at a knot of multiplicity `μ ≤ k`;
-  - the divided-difference form, the derivative and the Peano kernel;
-  - the partition of unity, Marsden's identity and the dual functionals.
-
-  Boehm's knot insertion is also proved.
-- **Layer 1** is partial. §§1.1–1.2 are done, and so are the polynomial case and Leibniz's rule from §1.3. A search of the tree finds no mean value theorem and no continuity in the nodes.
-- **Layer 3** is partial. §3.1 is done. Nothing for the extended partition, Curry–Schoenberg or Schoenberg–Whitney is in the tree.
-- **Layer 4** is partial. §§4.1–4.2 are done. §4.3, the error bounds with the Hall–Meyer constants, is untouched.
-- **Layers 5–7** are untouched. The tree has nothing on multiresolution analyses, wavelets or n-term approximation.
+- **Layers 1 and 2 are done.** This includes the mean value theorem and continuity in the nodes, which closed out §1.3.
+- **Layer 3** is done except for the function form of Curry–Schoenberg in §3.2, where the B-splines restricted to `[a, b]` form a basis of splines as functions. A search of the tree finds no statement of it.
+- **Layer 4** is done except for the separate bound with constant two (`completeSpline_error_le_two`), which is not in the tree. It follows directly from the Hall–Meyer bound, since those constants are below two and `(K + K⁻¹)/2 ≤ K` when `K ≥ 1`.
+- **Layer 5** is partial. §§5.1–5.2 are done. Nothing in the tree realises the mother wavelet (§5.3) or the wavelet Hilbert bases (§5.4).
+- **Layers 6 and 7** are untouched. The tree has no Daubechies masks, no Temlyakov property and no n-term sets.
 
 ## The frontier
 
-- **Curry–Schoenberg (§3.2)** — this needs the extended partition and a proof that the B-spline pieces lie in the spline space and span it. Linear independence can come from the de Boor–Fix coefficient extraction, and spanning then follows from the dimension count.
-- **Error of complete spline interpolation (§4.3)** — the error bound with constant two, the Hall–Meyer constants and their sharpness. The complete interpolant they are stated for now exists and is unique.
-- **Mean value theorem and continuity in the nodes (§1.3)** — both are still open. The roadmap proves the mean value theorem via Rolle's theorem with multiplicities from RungePhenomenonAndLebesgueConstants, and continuity via Hermite–Genocchi. The Peano kernel landed without either, since its Peano representation allows repeated nodes as long as the outer two differ.
-- **Schoenberg–Whitney (§3.3)** — the invertibility criterion for B-spline collocation, which follows Curry–Schoenberg.
-- **Layer 7 setting** — this layer does not depend on Layers 1–6. It can start from unconditional bases with Temlyakov's property and the discrete Hardy inequalities of ApproximationSpaces.
+- **Mother wavelet (§5.3)** — define `ψ = ∑ (−1)ⁿ h_{1−n} φ(2 · − n)` from the refinement mask and prove that its integer translates are an orthonormal basis of `V₁ ⊖ V₀`. The mask and its orthogonality relations are already in place.
+- **Wavelet bases (§5.4)** — the Hilbert bases `{ψ_{j,k}}` of `L²(ℝ)` and the level-`j₀` bases mixing `φ_{j₀,k}` and `ψ_{j,k}`. These need §5.3.
+- **Two small corollaries** — the constant-two error bound of §4.3 and the function form of Curry–Schoenberg of §3.2. Each is a short deduction from results already proved: the Hall–Meyer bound, and `curry_schoenberg` with the partition of unity.
+- **Layer 7 setting** — Temlyakov's property, n-term sets and the coefficient quasi-norm, then Jackson's and Bernstein's inequalities. This layer does not depend on Layers 1–6, but §7.4 consumes the discrete Hardy inequalities of ApproximationSpaces.
+- **Daubechies masks (§6.1)** — existence of masks of every order `N`. This needs the spectral factorization of `P_N` by Riesz's lemma, and the rest of Layer 6 also waits on Layer 5.
