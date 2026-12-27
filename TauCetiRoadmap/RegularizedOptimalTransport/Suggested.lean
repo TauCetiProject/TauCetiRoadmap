@@ -1673,7 +1673,7 @@ theorem regularizedTransportCost_le_add_of_lipschitz {c : X × Y → ℝ} (hc : 
     (lb : IntegrableSplitLowerBound (fun z ↦ (c z : EReal)) μ ν) {L : ℝ}
     (hL : ∀ x y y', |c (x, y) - c (x, y')| ≤ L * dist y y') {ι : Type*} [Fintype ι]
     [MeasurableSpace ι] [MeasurableSingletonClass ι] {q : Y → ι} (hq : Measurable q) {δ : ℝ}
-    (hδ : ∀ j, ν (q ⁻¹' {j}) ≠ 0 → Metric.diam (q ⁻¹' {j}) ≤ δ) (ε : ℝ≥0) :
+    (hδ : ∀ j, ν (q ⁻¹' {j}) ≠ 0 → Bornology.IsBounded (q ⁻¹' {j}) ∧ Metric.diam (q ⁻¹' {j}) ≤ δ) (ε : ℝ≥0) :
     regularizedTransportCost h ε (fun z ↦ (c z : EReal)) μ ν (μ.prod ν) lb ≤
       transportCostBddBelow (fun z ↦ (c z : EReal)) μ ν lb + ((L * δ : ℝ) : EReal) +
         (ε : EReal) * ((∑ j, ((ν (q ⁻¹' {j})).toReal ^ 2 * h (1 / (ν (q ⁻¹' {j})).toReal) +
@@ -1690,7 +1690,7 @@ theorem regularizedTransportCost_quadPenalty_le_rate_of_lipschitz {c : X × Y �
     (hL : ∀ x y y', |c (x, y) - c (x, y')| ≤ L * dist y y') {A d δ₀ : ℝ} (hA : 0 < A)
     (hd : 0 < d) (hδ₀ : 0 < δ₀)
     (hcover : ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ → ∃ (N : ℕ) (q : Y → Fin N), Measurable q ∧
-      (∀ j, ν (q ⁻¹' {j}) ≠ 0 → Metric.diam (q ⁻¹' {j}) ≤ δ) ∧
+      (∀ j, ν (q ⁻¹' {j}) ≠ 0 → Bornology.IsBounded (q ⁻¹' {j}) ∧ Metric.diam (q ⁻¹' {j}) ≤ δ) ∧
       ((Finset.univ.filter fun j ↦ ν (q ⁻¹' {j}) ≠ 0).card : ℝ) ≤ A * δ ^ (-d))
     (ε : ℝ≥0) (hε : 0 < ε) (hεδ : (ε : ℝ) ≤ δ₀ ^ (d + 1)) :
     regularizedTransportCost quadPenalty ε (fun z ↦ (c z : EReal)) μ ν (μ.prod ν) lb ≤
@@ -1706,7 +1706,7 @@ theorem regularizedTransportCost_powPenalty_le_rate_of_lipschitz {c : X × Y →
     (hL : ∀ x y y', |c (x, y) - c (x, y')| ≤ L * dist y y') {A d δ₀ : ℝ} (hA : 0 < A)
     (hd : 0 < d) (hδ₀ : 0 < δ₀)
     (hcover : ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ → ∃ (N : ℕ) (q : Y → Fin N), Measurable q ∧
-      (∀ j, ν (q ⁻¹' {j}) ≠ 0 → Metric.diam (q ⁻¹' {j}) ≤ δ) ∧
+      (∀ j, ν (q ⁻¹' {j}) ≠ 0 → Bornology.IsBounded (q ⁻¹' {j}) ∧ Metric.diam (q ⁻¹' {j}) ≤ δ) ∧
       ((Finset.univ.filter fun j ↦ ν (q ⁻¹' {j}) ≠ 0).card : ℝ) ≤ A * δ ^ (-d))
     {p : ℝ} (hp : 1 < p) (hp2 : p ≤ 2)
     (ε : ℝ≥0) (hε : 0 < ε) (hεδ : (ε : ℝ) ≤ δ₀ ^ ((p - 1) * d + 1)) :
@@ -1722,7 +1722,7 @@ theorem regularizedTransportCost_klFun_le_rate_of_lipschitz {c : X × Y → ℝ}
     (hL : ∀ x y y', |c (x, y) - c (x, y')| ≤ L * dist y y') {A d δ₀ : ℝ} (hA : 0 < A)
     (hd : 0 < d) (hδ₀ : 0 < δ₀)
     (hcover : ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ → ∃ (N : ℕ) (q : Y → Fin N), Measurable q ∧
-      (∀ j, ν (q ⁻¹' {j}) ≠ 0 → Metric.diam (q ⁻¹' {j}) ≤ δ) ∧
+      (∀ j, ν (q ⁻¹' {j}) ≠ 0 → Bornology.IsBounded (q ⁻¹' {j}) ∧ Metric.diam (q ⁻¹' {j}) ≤ δ) ∧
       ((Finset.univ.filter fun j ↦ ν (q ⁻¹' {j}) ≠ 0).card : ℝ) ≤ A * δ ^ (-d))
     (ε : ℝ≥0) (hε : 0 < ε) (hεδ : (ε : ℝ) ≤ δ₀) :
     regularizedTransportCost klFun ε (fun z ↦ (c z : EReal)) μ ν (μ.prod ν) lb ≤
@@ -1739,7 +1739,7 @@ theorem exists_partition_of_cube {d : ℕ} (hd : 1 ≤ d) {R : ℝ} (hR : 0 < R)
     {ν : Measure (EuclideanSpace ℝ (Fin d))} [IsProbabilityMeasure ν]
     (hν : ν {y | ∀ i, |y i| ≤ R}ᶜ = 0) {δ : ℝ} (hδ : 0 < δ) (hδ₀ : δ ≤ 2 * R * √d) :
     ∃ (N : ℕ) (q : EuclideanSpace ℝ (Fin d) → Fin N), Measurable q ∧
-      (∀ j, ν (q ⁻¹' {j}) ≠ 0 → Metric.diam (q ⁻¹' {j}) ≤ δ) ∧
+      (∀ j, ν (q ⁻¹' {j}) ≠ 0 → Bornology.IsBounded (q ⁻¹' {j}) ∧ Metric.diam (q ⁻¹' {j}) ≤ δ) ∧
       ((Finset.univ.filter fun j ↦ ν (q ⁻¹' {j}) ≠ 0).card : ℝ) ≤
         (4 * R * √d) ^ d * δ ^ (-(d : ℝ)) := by
   sorry
@@ -1763,7 +1763,8 @@ theorem abs_integral_blockProduct_sub_le {μ ν : Measure E} [IsProbabilityMeasu
     {C : κ → Set (E × E)} (hC : ∀ k, MeasurableSet (C k))
     (hdisj : Pairwise (Function.onFun Disjoint C)) (hcov : ⋃ k, C k = univ) {δ : ℝ}
     (hδ : ∀ k, σ (C k) ≠ 0 →
-      Metric.diam (WithLp.toLp 2 '' C k : Set (WithLp 2 (E × E))) ≤ δ)
+      Bornology.IsBounded (WithLp.toLp 2 '' C k : Set (WithLp 2 (E × E))) ∧
+        Metric.diam (WithLp.toLp 2 '' C k : Set (WithLp 2 (E × E))) ≤ δ)
     (lb : IntegrableSplitLowerBound (fun z : E × E ↦ ((‖z.1 - z.2‖ ^ 2 / 2 : ℝ) : EReal)) μ ν)
     (ε : ℝ≥0) :
     |∫ z, ‖z.1 - z.2‖ ^ 2 / 2 ∂(blockProduct σ C) - ∫ z, ‖z.1 - z.2‖ ^ 2 / 2 ∂σ| ≤ δ ^ 2 / 4 ∧
@@ -1958,7 +1959,6 @@ theorem quadraticDualValue_le_objective (hε : 0 < ε) {f : X → ℝ} {g : Y �
         ((ε / 2 : ℝ) : EReal) := by
   sorry
 
-include hμμ' hμ'μ hν hν' hdμ hdμinv hdν hdνinv hcm hc2 hlb1 hlb2 in
 /-- 6.1 The identity with `regularizedDualValue quadPenalty` for bounded `f`, `g`, `c`: the
 `quadraticDualValue` at `(f, g)` is the `regularizedDualValue` at `(f - ε/2, g - ε/2)` plus `ε/2`,
 for the product reference `μ ⊗ ν`. -/
@@ -2086,7 +2086,7 @@ theorem quadratic_potentials_unique_and_ball_constant (hd : 1 ≤ d) {μ ν : Me
       ∃ a : ℝ, (∀ x ∈ μ.support, f' x = f x + a) ∧ ∀ y ∈ ν.support, g' y = g y - a) ∧
     (∃ δμ : ℝ, 0 < δμ ∧ δμ ≤ 1 ∧ ∀ x ∈ μ.support, ∀ r : ℝ, 0 < r →
       δμ * min (r ^ d) 1 ≤ (μ (Metric.ball x r)).toReal) ∧
-    ∀ r : ℝ, 0 < r → 0 < ⨅ y ∈ ν.support, (ν (Metric.ball y r)).toReal := by
+    ∀ r : ℝ, 0 < r → 0 < ⨅ y : ν.support, (ν (Metric.ball ↑y r)).toReal := by
   sorry
 
 /-- 8.3 A nonlocal Poincaré inequality on convex sets (PL paper, Lemma 3.3): for a bounded convex
@@ -2124,7 +2124,7 @@ theorem quadratic_errorBound_and_polyakLojasiewicz (hd : 1 ≤ d) {μ ν : Measu
     {f g : E → ℝ} (hf : IsBoundedMeasurable f) (hg : IsBoundedMeasurable g) :
     let γ : ℝ := 16 * δμ⁻¹ * max (8 * L / ε) 1 ^ d * (Lam ^ 2 / lam ^ 2) *
       (⌈8 * L * Metric.diam μ.support / ε⌉₊ : ℝ) ^ (d + 2) /
-        ⨅ y ∈ ν.support, (ν (Metric.ball y (ε / (8 * L)))).toReal
+        ⨅ y : ν.support, (ν (Metric.ball ↑y (ε / (8 * L)))).toReal
     let M : ℝ := (eLpNorm (fun z : E × E ↦ f z.1 + g z.2 - (fs z.1 + gs z.2)) ∞ (μ.prod ν)).toReal
     let D : ℝ := √((eLpNorm (quadraticDualGradient ε c μ ν f g).1 2 μ).toReal ^ 2 +
       (eLpNorm (quadraticDualGradient ε c μ ν f g).2 2 ν).toReal ^ 2)
@@ -2357,7 +2357,7 @@ theorem quadraticGradientAscent_linear_rate {f₀ g₀ : E → ℝ} (hf₀ : IsB
     (hg₀ : IsBoundedMeasurable g₀) {η : ℝ} (hη : 0 < η) (hηε : η < ε) {n : ℕ} (hn : 1 ≤ n) :
     let γ : ℝ := 16 * δμ⁻¹ * max (8 * L / ε) 1 ^ d * (Lam ^ 2 / lam ^ 2) *
       (⌈8 * L * Metric.diam μ.support / ε⌉₊ : ℝ) ^ (d + 2) /
-        ⨅ y ∈ ν.support, (ν (Metric.ball y (ε / (8 * L)))).toReal
+        ⨅ y : ν.support, (ν (Metric.ball ↑y (ε / (8 * L)))).toReal
     let p : ℕ → (E → ℝ) × (E → ℝ) := quadraticGradientAscent ε c μ ν η f₀ g₀
     let QOT : ℝ :=
       (regularizedTransportCost quadPenalty ε (fun z ↦ (c z : EReal)) μ ν (μ.prod ν) lb).toReal +
@@ -2384,7 +2384,7 @@ by `ε/2`: with `(φ_n, ψ_n) = regularizedSinkhorn quadPenalty ε c μ ν (g₀
 theorem coordinateAscent_linear_rate {g₀ : E → ℝ} (hg₀ : IsBoundedMeasurable g₀) (n : ℕ) :
     let γ : ℝ := 16 * δμ⁻¹ * max (8 * L / ε) 1 ^ d * (Lam ^ 2 / lam ^ 2) *
       (⌈8 * L * Metric.diam μ.support / ε⌉₊ : ℝ) ^ (d + 2) /
-        ⨅ y ∈ ν.support, (ν (Metric.ball y (ε / (8 * L)))).toReal
+        ⨅ y : ν.support, (ν (Metric.ball ↑y (ε / (8 * L)))).toReal
     let F : ℕ → E → ℝ := fun k x ↦
       (regularizedSinkhorn quadPenalty ε c μ ν (fun y ↦ g₀ y - ε / 2) k).1 x + ε / 2
     let G : ℕ → E → ℝ := fun k y ↦
@@ -2416,7 +2416,7 @@ theorem quadraticCoordinateGradientAscent_linear_rate {f₀ g₀ : E → ℝ}
     (hηε : η < ε / √2) (n : ℕ) :
     let γ : ℝ := 16 * δμ⁻¹ * max (8 * L / ε) 1 ^ d * (Lam ^ 2 / lam ^ 2) *
       (⌈8 * L * Metric.diam μ.support / ε⌉₊ : ℝ) ^ (d + 2) /
-        ⨅ y ∈ ν.support, (ν (Metric.ball y (ε / (8 * L)))).toReal
+        ⨅ y : ν.support, (ν (Metric.ball ↑y (ε / (8 * L)))).toReal
     let p : ℕ → (E → ℝ) × (E → ℝ) := quadraticCoordinateGradientAscent ε c μ ν η f₀ g₀
     let QOT : ℝ :=
       (regularizedTransportCost quadPenalty ε (fun z ↦ (c z : EReal)) μ ν (μ.prod ν) lb).toReal +
@@ -2733,9 +2733,9 @@ Theorem 3.1): for a datum `(μ, ν, c, ε)` satisfying (E) (as hypotheses) with 
 theorem quadratic_potentials_stability :
     let γ : ℝ := 16 * δμ⁻¹ * max (8 * L / ε) 1 ^ d * (Lam ^ 2 / lam ^ 2) *
       (⌈8 * L * Metric.diam μ.support / ε⌉₊ : ℝ) ^ (d + 2) /
-        ⨅ y ∈ ν.support, (ν (Metric.ball y (ε / (8 * L)))).toReal
+        ⨅ y : ν.support, (ν (Metric.ball ↑y (ε / (8 * L)))).toReal
     let ϑ : ℝ → ℝ := fun δ ↦ δμ * min ((δ / (8 * L)) ^ d) 1 *
-      ⨅ y ∈ ν.support, (ν (Metric.ball y (δ / (8 * L)))).toReal
+      ⨅ y : ν.support, (ν (Metric.ball ↑y (δ / (8 * L)))).toReal
     let Δ : ℝ := 2 * L * √((wassersteinEDist 1 μ μ').toReal ^ 2 +
         (wassersteinEDist 1 ν ν').toReal ^ 2) +
       (eLpNorm (fun z ↦ c z - c' z) 2 (μ.prod ν)).toReal + |(ε : ℝ) - ε'|
@@ -2758,13 +2758,13 @@ theorem quadratic_potentials_uniform_stability {𝒳 𝒴 : Set E}
     (h𝒳 : μ.support ∪ μ'.support ⊆ 𝒳) (h𝒴 : ν.support ∪ ν'.support ⊆ 𝒴) :
     let γ : ℝ := 16 * δμ⁻¹ * max (8 * L / ε) 1 ^ d * (Lam ^ 2 / lam ^ 2) *
       (⌈8 * L * Metric.diam μ.support / ε⌉₊ : ℝ) ^ (d + 2) /
-        ⨅ y ∈ ν.support, (ν (Metric.ball y (ε / (8 * L)))).toReal
+        ⨅ y : ν.support, (ν (Metric.ball ↑y (ε / (8 * L)))).toReal
     let ϑε : ℝ := δμ * min ((ε / (8 * L)) ^ d) 1 *
-      ⨅ y ∈ ν.support, (ν (Metric.ball y (ε / (8 * L)))).toReal
+      ⨅ y : ν.support, (ν (Metric.ball ↑y (ε / (8 * L)))).toReal
     let Δs : ℝ := 2 * L * √((wassersteinEDist 1 μ μ').toReal ^ 2 +
         (wassersteinEDist 1 ν ν').toReal ^ 2) +
       (⨆ z ∈ 𝒳 ×ˢ 𝒴, |c z - c' z|) + |(ε : ℝ) - ε'|
-    let qh : ℝ := ⨅ y ∈ ν.support, (ν (Metric.ball y (ε / (4 * L)))).toReal
+    let qh : ℝ := ⨅ y : ν.support, (ν (Metric.ball ↑y (ε / (4 * L)))).toReal
     let κh : ℝ := δμ * min ((ε / (4 * L)) ^ d) 1
     let ηh : ℝ :=
       min (ε * √ϑε / (2 * γ)) (min (ε * qh / (2 * (1 + γ))) (ε * κh / (2 * (1 + γ))))
@@ -2826,7 +2826,7 @@ variable {μ ν μ' ν' : Measure E} [IsProbabilityMeasure μ] [IsProbabilityMea
     lam₀ ≤ (μ.rnDeriv volume x).toReal ∧ (μ.rnDeriv volume x).toReal ≤ Lam₀)
   (hball : ∀ x ∈ μ.support, ∀ r : ℝ, 0 < r → δ₀ * min (r ^ d) 1 ≤ (μ (Metric.ball x r)).toReal)
   (hνcpt : IsCompact ν.support)
-  (hq : q₀ ≤ ⨅ y ∈ ν.support, (ν (Metric.ball y (ε₀ / (8 * L)))).toReal)
+  (hq : q₀ ≤ ⨅ y : ν.support, (ν (Metric.ball ↑y (ε₀ / (8 * L)))).toReal)
   -- the second datum is in the same class
   (hε' : ε₀ ≤ ε') (hc' : LipschitzWith L fun z : WithLp 2 (E × E) ↦ c' (WithLp.ofLp z))
   (hμcpt' : IsCompact μ'.support) (hμconv' : Convex ℝ μ'.support)
@@ -2836,7 +2836,7 @@ variable {μ ν μ' ν' : Measure E} [IsProbabilityMeasure μ] [IsProbabilityMea
   (hball' : ∀ x ∈ μ'.support, ∀ r : ℝ, 0 < r →
     δ₀ * min (r ^ d) 1 ≤ (μ' (Metric.ball x r)).toReal)
   (hνcpt' : IsCompact ν'.support)
-  (hq' : q₀ ≤ ⨅ y ∈ ν'.support, (ν' (Metric.ball y (ε₀ / (8 * L)))).toReal)
+  (hq' : q₀ ≤ ⨅ y : ν'.support, (ν' (Metric.ball ↑y (ε₀ / (8 * L)))).toReal)
   -- potentials of the two data
   (hf : LipschitzWith L f) (hg : LipschitzWith L g)
   (hfoc₁ : ∀ x, ∫ y, max (f x + g y - c (x, y)) 0 ∂ν = ε)
@@ -3223,7 +3223,7 @@ theorem concaveOn_selfTransport_potential {d : ℕ} (hd : 1 ≤ d)
 theorem deltaST_properties {d : ℕ} {μ : Measure (EuclideanSpace ℝ (Fin d))}
     [IsProbabilityMeasure μ] (hμ1 : μ.support ⊆ Metric.closedBall 0 1) :
     let δST : ℝ → ℝ := fun ε ↦ sInf {r : ℝ | 0 < r ∧
-      ε < r * ⨅ x ∈ μ.support, (μ (Metric.ball x √r)).toReal}
+      ε < r * ⨅ x : μ.support, (μ (Metric.ball ↑x √r)).toReal}
     MonotoneOn δST (Ioi 0) ∧ (∀ ε, 0 < ε → ε ≤ δST ε) ∧
       ∀ ε C : ℝ, 0 < ε → 0 < C → δST (C * ε) ≤ max C 1 * δST ε := by
   sorry
@@ -3249,7 +3249,7 @@ theorem selfTransport_support_bounds :
     ∀ π : Measure (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d)),
     IsRegularizedOptimal quadPenalty ε (fun z ↦ (c z : EReal)) π μ μ (μ.prod μ) lb →
     let δST : ℝ := sInf {r : ℝ | 0 < r ∧
-      (ε : ℝ) < r * ⨅ x ∈ μ.support, (μ (Metric.ball x √r)).toReal}
+      (ε : ℝ) < r * ⨅ x : μ.support, (μ (Metric.ball ↑x √r)).toReal}
     (⨆ z ∈ π.support, ‖z.1 - z.2‖) ≤ Cub * min (√δST) (Metric.diam μ.support) ∧
       (∃ z ∈ π.support, √2 * Clb * min (√δST) (Metric.diam μ.support) ≤ ‖z.1 - z.2‖) ∧
       ∀ δμ : ℝ, 0 < δμ → δμ ≤ 1 →
@@ -3536,7 +3536,7 @@ theorem integral_abs_empiricalRegularizedCost_lipschitz_le [MetricSpace Y] [Poli
     (hL : ∀ x y y', |c (x, y) - c (x, y')| ≤ L * dist y y') {A d δ₀ : ℝ} (hA : 0 < A)
     (hd : 0 < d) (hδ₀ : 0 < δ₀)
     (hcover : ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ → ∃ (N : ℕ) (q : Y → Fin N), Measurable q ∧
-      (∀ j, ν (q ⁻¹' {j}) ≠ 0 → Metric.diam (q ⁻¹' {j}) ≤ δ) ∧
+      (∀ j, ν (q ⁻¹' {j}) ≠ 0 → Bornology.IsBounded (q ⁻¹' {j}) ∧ Metric.diam (q ⁻¹' {j}) ≤ δ) ∧
       ((Finset.univ.filter fun j ↦ ν (q ⁻¹' {j}) ≠ 0).card : ℝ) ≤ A * δ ^ (-d))
     {n : ℕ} [NeZero n] (hn : (δ₀ ^ (d + 1)) ^ (-(1 + 1 / (d + 1))) ≤ n) :
     ∫ p, |empiricalRegularizedCost quadPenalty

@@ -106,7 +106,7 @@ and 1 and, for its last section, §3.2. Layer 8 needs Layer 6. §§9.1–9.3 nee
 §11.1 needs only §3.1, §11.2 needs Layer 8 and §5.3, and §11.3 needs Layer 8. §§12.1–12.5 need
 Layer 2 and §§3.1 and 3.4, and §12.6 also needs §§5.6–5.7. §§5.5–5.7 need only §§0.2–0.3, §1.1
 and §5.2. §9.5 needs §2.2, and §9.6 needs §3.5. §§9.1 and 9.4 also use FirstOrderOptimization. A section is complete
-only when its definitions carry the basic API it describes. Claims should take one section, or one definition with its API.
+only when its definitions carry the basic API it describes.
 
 ## Conventions
 
@@ -1111,9 +1111,10 @@ recovery (§5.2), prove that for every sequence `ε_n ↓ 0` the functionals
 sequence for `π` is `σ_{k(n)}` with `k(n) → ∞` slowly enough that
 `ε_n densityPenalty h σ_{k(n)} (μ.prod ν) → 0`. Convergence of the values alone does not give
 Γ-convergence (Check). Di Marino–Gerolin's Proposition 3.8 (p. 7, the sentence after its item (b),
-with the proof on p. 14) states the convergence of the values and of the optimal couplings for
-bounded costs, with no continuity hypothesis; in that generality it is false, by the Check of
-§5.1.
+with the proof on p. 14) states the convergence of the optimal couplings for bounded costs, with
+no continuity hypothesis; in that generality this sentence is false, by the Check of §5.1, where
+`π_ε = μ ⊗ ν` for every `ε`. The value statement of that proposition, its item (a), concerns the
+debiased value and holds in that example.
 
 *Needs:* §1.3, §5.2; OptimalTransport §1.3, §10.6; Tau Ceti `TauCeti.TendstoGamma` and
 `TauCeti.Coupling`.
@@ -1220,7 +1221,7 @@ Let `X` be a measurable space, `Y` a Polish space with a compatible metric, `P =
 `|c(x, y) − c(x, y')| ≤ L dist(y, y')` for all `x`, `y`, `y'`. Let `B j = q ⁻¹' {j}` be a finite
 measurable partition of `Y`, given by its cell map `q : Y → ι` as in §5.5, whose cells of
 positive `ν`-measure have diameter at most `δ`
-(`Metric.diam (B j) ≤ δ`), with weights `w_j = ν(B_j)`. Prove, for every `ε ≥ 0`,
+(`Bornology.IsBounded (B j) ∧ Metric.diam (B j) ≤ δ`), with weights `w_j = ν(B_j)`. Prove, for every `ε ≥ 0`,
 `C_ε ≤ C₀ + L δ + ε I_h(w)`.
 For a coupling `σ` of finite cost, the block product of `σ` for the cells `X ×ˢ B j` has cost at
 most `∫ c dσ + L δ`: the measure `∑_j σ|_{X × B_j}(dx, dy) ⊗ cond ν (B j)(dy')` on `X × Y × Y`
@@ -1254,8 +1255,8 @@ is Lipschitz in `x`.
 
 * `Y = [0, 1]`: the intervals of length `1/⌈1/δ⌉` give at most `2 δ^{−1}` cells for `δ ≤ 1`, so
   `A = 2`, `d = 1` and, for `quadPenalty`, `C_ε ≤ C₀ + (L + 1) ε^{1/2}`.
-* For `ν = δ_{y₀}` one cell of diameter `0` suffices, and the bound reads `C_ε ≤ C₀`: the only
-  coupling is the product, of penalty `0`.
+* For `ν = δ_{y₀}` the partition `{y₀}`, `Y \ {y₀}` has one cell of positive measure, of diameter
+  `0`, and the bound reads `C_ε ≤ C₀`: the only coupling is the product, of penalty `0`.
 
 ### 5.7 Rate for the quadratic cost
 
@@ -2347,8 +2348,9 @@ uses §§12.2–12.3. §12.5 uses §§12.2–12.3. §12.6 uses §§5.6–5.7 and
   negative for a signed cost (Check of §1.1).
 * The regularized cost tends to the transport cost as `ε ↓ 0` for every bounded measurable cost,
   and limits of optimal couplings are optimal plans. False for the diagonal cost of §5.1; the
-  values converge exactly under finite-penalty recovery (§5.2). Di Marino–Gerolin's
-  Proposition 3.8 is stated without it.
+  values converge exactly under finite-penalty recovery (§5.2). The sentence of Di Marino–Gerolin's
+  Proposition 3.8 after its item (b) states the convergence of the optimal couplings without a
+  continuity or recovery hypothesis.
 * Convergence of the values `C_ε → C₀` gives Γ-convergence of the regularized functionals to the
   transport functional. False (Check of §5.3); it needs weak recovery (§5.2).
 * The debiased value `C_ε(μ, ν) − (C_ε(μ, μ) + C_ε(ν, ν))/2` is nonnegative for general `h`.
