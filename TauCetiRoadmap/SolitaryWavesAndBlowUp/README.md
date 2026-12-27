@@ -606,6 +606,14 @@ Prove the following.
   for every `d ≥ 1`. If `d ≥ 3` and `ω > 0`, a nonzero real solution in this class exists exactly
   when `ω < 2κ`, and then there is one that is positive, radial and nonincreasing in `|x|`.
 
+See Killip–Oh–Pocovnicu–Vişan for the cubic–quintic case `β = γ = 1` in dimension `d = 3`, with the
+same normalization: Lemma 2.1, p. 13, gives `0 < ω < 3/16` for every nonzero solution in `H¹`, by
+the Pohozaev identity and the sign of the polynomial; Theorem 2.2, p. 13, gives a positive
+decreasing radial solution for each such `ω`; and the identity (4.4), p. 29, is the mass bound
+`E(f) + (3/32)M(f) ≥ ½D(f)` with its completed square. Carles–Sparber, Proposition 3.1, p. 12, has
+the same threshold for `d ≤ 3`. No source is claimed for general powers and coefficients, where the
+argument is the same with Bernoulli's inequality in place of the completed square.
+
 Route:
 - *The bounds.* With `Q = (pA/(rB))^{1/(r−p)}` and `z = q/Q`,
   `Aq^p − Bq^r = AQ^p(z^p − (p/r)z^r)`, and Bernoulli's inequality for `(z^p)^{r/p}` gives
@@ -1565,6 +1573,12 @@ Prove the following.
   sequence `(x_n)` with `Q(x_n) → m` and `limsup 𝓔(x_n) ≤ e` is eventually in `S_r`, for every
   `r > 0`.
 
+See Cazenave–Lions, Theorem II.2, p. 556, and Carles–Sparber, Definition 1.5, p. 3, and §5.1,
+pp. 17–19, where this argument proves the stability of the set of minimizers of the energy at fixed
+mass, for one power and for the cubic–quintic nonlinearity. There the energy is conserved. The
+metric form, which separates (A) and (B) from the function spaces and allows a nonincreasing `𝓔`, is
+an elementary abstraction of it, for which no source is claimed.
+
 For `X = H¹`, `Q = M`, `𝓔 = E` and `S = 𝒪_ω`, the first statement of §6.1 is the condition on
 sequences, and the second statement of §6.1 follows. The set `S` need not be one orbit: for a
 nonlinearity for which the uniqueness of minimizers is not known, `S` is the set of all minimizers
@@ -1612,6 +1626,13 @@ infimum of the energy `E` of §2.5 over the `f ∈ H¹ ∩ L^{α′+2}` with `M(
 finite, and that if `e(m) < 0`, then
 - `e(θm) < θe(m)` for every `θ > 1`, so `e` is negative on `[m, ∞)`;
 - `e(m) < e(u) + e(m − u)` for `0 < u < m`.
+
+See Lions, part 1, for the role of strict subadditivity (§1.4), and Carles–Sparber, §5.1, pp. 17–19,
+for the dilation `f(θ^{−1/d}·)`, which excludes the splitting of minimizing sequences in the
+cubic–quintic case. For `d = 3` and that case, Killip–Oh–Pocovnicu–Vişan, Theorem 4.1, p. 28, proves
+more: `e` is concave and nonincreasing, vanishes up to a critical mass and is negative beyond it.
+The two statements above for `e(m) < 0` follow from this. No source is claimed for them for general
+powers.
 
 Route: for the criterion, multiply `I(m)/m ≤ I(u_i)/u_i` by `u_i` and add. For the power
 nonlinearity, `f ↦ λ^{2/α}f(λ·)` multiplies the mass by `λ^{4/α−d}` and the energy by
@@ -2866,7 +2887,9 @@ repository `math`, revision `b59519cbaa8936bee3f3184973503e2cf151aff9`:
 No code of these files is included, and the rights in them are unchanged. The extensions to
 nonincreasing energies, several summands and general powers, and the proofs, are AI-assisted. The
 use of conserved minimizing sequences for stability is due to Cazenave and Lions, and strict
-subadditivity as a criterion for compactness to Lions; see §6.1 and §1.4.
+subadditivity as a criterion for compactness to Lions; see §6.1 and §1.4. The completed square and
+the lower bound of the cubic–quintic case are in Killip–Oh–Pocovnicu–Vişan, (4.4), and were
+published before the files above.
 
 ## References
 
@@ -2883,6 +2906,9 @@ subadditivity as a criterion for compactness to Lions; see §6.1 and §1.4.
 - H. Berestycki, P.-L. Lions, *Nonlinear scalar field equations, II. Existence of infinitely many
   solutions*, Arch. Rational Mech. Anal. 82 (1983), 347–375: Theorems 7 and 9 (pp. 352 and 357)
   (§10.2); Theorem 6 with (7.3) (p. 348), Remark 9.2 (p. 368) and Section 10.2 (p. 369) (§10.3).
+- R. Carles, C. Sparber, *Orbital stability vs. scattering in the cubic-quintic Schrödinger
+  equation*, Rev. Math. Phys. 33 (2021), 2150004, numbering and pages of arXiv:2002.05431v3:
+  Proposition 3.1 (p. 12) (§2.5); Definition 1.5 (p. 3) (§6.5); §5.1 (pp. 17–19) (§6.5, §6.6).
 - T. Cazenave, *Semilinear Schrödinger Equations*, Courant Lecture Notes in Mathematics 10,
   American Mathematical Society, 2003:
   - Proposition 1.7.1 and Lemmas 1.7.2–1.7.3 (pp. 20–21) (§1.1); Lemma 1.7.7 (p. 24) (§1.3);
@@ -2903,7 +2929,7 @@ subadditivity as a criterion for compactness to Lions; see §6.1 and §1.4.
     Theorem 6.6.10, Proposition 6.6.11 and Lemma 6.6.12 (p. 201), with their proofs (pp. 201–204)
     (§8.3); Remark 6.6.2 (p. 196) and Remark 6.7.6 (p. 208) (§8.4).
 - T. Cazenave, P.-L. Lions, *Orbital stability of standing waves for some nonlinear Schrödinger
-  equations*, Comm. Math. Phys. 85 (1982), 549–561: Theorem II.2 (p. 556) (§6.1).
+  equations*, Comm. Math. Phys. 85 (1982), 549–561: Theorem II.2 (p. 556) (§6.1, §6.5).
 - S.-M. Chang, S. Gustafson, K. Nakanishi, T.-P. Tsai, *Spectra of linearized operators for NLS
   solitary waves*, SIAM J. Math. Anal. 39 (2007), 1070–1111, numbering and pages of
   arXiv:math/0611483v1: (2.1)–(2.5) (pp. 10–11) (§5.1, §5.6), Lemma 2.1 (pp. 11–12) (§5.4),
@@ -2932,6 +2958,10 @@ subadditivity as a criterion for compactness to Lions; see §6.1 and §1.4.
   (§7.2); (1.8) (p. 2816) (§8.2); Theorem 1.1 (pp. 2816–2817) and Theorem 2.1 (p. 2817) with its
   proof (pp. 2818–2819) (§8.3); Theorems 2.3 and 2.4 (p. 2820) with their proofs (pp. 2819–2822)
   (§8.4).
+- R. Killip, T. Oh, O. Pocovnicu, M. Vişan, *Solitons and scattering for the cubic–quintic nonlinear
+  Schrödinger equation on ℝ³*, Arch. Ration. Mech. Anal. 225 (2017), 469–548, numbering and pages of
+  arXiv:1409.6734v1: Lemma 2.1 and Theorem 2.2 (p. 13), (4.4) (p. 29) (§2.5); Theorem 4.1 (p. 28)
+  (§6.6).
 - R. Killip, M. Visan, *Nonlinear Schrödinger equations at critical regularity*, in Evolution
   Equations, Clay Math. Proc. 17 (2013), 325–437, page numbers of the authors' copy: Lemma A.5
   (p. 105) (§1.2), Theorem 4.1 (pp. 31–32) (§3.3, §4.5), Corollary 4.3 (p. 33) (§8.1).
