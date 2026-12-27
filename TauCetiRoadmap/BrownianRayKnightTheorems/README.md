@@ -36,7 +36,8 @@ characterization, the link with the equation, the squared norms of Brownian moti
 additivity. Layer 2 splits a Brownian path at a level into the pieces above and below it, proves
 the two glued pieces independent, and proves that stochastic integrals below the level are
 orthogonal to the piece above it. Layer 3 derives the Ray–Knight theorems from Tanaka's formula,
-Layer 2 and the martingale problem.
+Layer 2 and the martingale problem, and Ray's theorem from the first of them, the uniqueness of
+the law and planar Brownian motion.
 
 ## Conventions
 
@@ -56,7 +57,25 @@ Layer 2 and the martingale problem.
   indistinguishable, since a continuous density of a measure is unique.
 - **Random times.** `T = inf{t : B_t = −a}`, `T_a = inf{t : B_t = a}` and
   `τ = τ_r = inf{t : L_t^0 > r}` are infima over `ℝ≥0`; on the null set where the set is empty
-  the infimum is `0`.
+  the infimum is `0`. For an arbitrary `L` with `IsBrownianLocalTime`, `τ` need not be a
+  stopping time, nor even measurable: the predicate constrains `L` only almost surely, and on a
+  null set carrying events that are not measurable `L` may split them. The statements are not
+  affected (they depend only on the indistinguishability classes of `B` and `L`); the routes use
+  the adapted versions below.
+- **Adapted versions.** Let `B̃` be a version of `B` that is continuous for every `ω`,
+  measurable at each time and indistinguishable from `B` (route of §2.1), and `𝒢` the null
+  augmentation of its natural filtration (StochasticCalculus §0.3); `B̃` is a Brownian motion
+  relative to `𝒢` (StochasticCalculus §1.3, natural-filtration and augmentation adapters). Take
+  the continuous density `L*` of StochasticCalculus §6.6 for `B̃` and a measurable null set `N`
+  outside which `L*` has the properties of `IsBrownianLocalTime` and
+  `L*_t^z = lim_n (n/2) Leb{s ∈ (0, t] : |B̃_s − z| < 1/n}` for all `t` and `z` (occupation
+  formula for the indicator of `(z − 1/n, z + 1/n)`, and continuity in the level). Put `L̃ = L*`
+  off `N` and `L̃ = 0` on `N`. Every path of `L̃` is continuous, and `L̃_t^z` is
+  `𝒢_t`-measurable: off `N` it is the upper limit of functionals of `B̃` on `[0, t]`, and
+  `N ∈ 𝒢_0`. Off a null set `L` and `L̃` are continuous densities of the same occupation
+  measures, so they are indistinguishable (uniqueness of a continuous density), and the random
+  times built from `B̃, L̃` agree with `T, T_a, τ` off a null set. Conclusions proved for `B̃, L̃`
+  transfer back by indistinguishability.
 - **Squared Bessel law.** `IsBESQLaw P δ x T Z` (§1.1) for a horizon `T ∈ [0, ∞]`. The factor
   `(1 + 2λk)^{−δ/2}` is a real power of a number `≥ 1`. Its conditioning is on the process's own
   past `(Z_c)_{c ≤ h}`, through measurable functionals `G ≥ 0` of the restricted path and lower
@@ -125,15 +144,17 @@ functional `G` of the path on `[0, a]`,
 Then `IsBESQLaw P δ x T Z` (`isBESQLaw_of_martingaleProblem`; Proved here). No sign condition on
 `δ` or `x` is needed: the hypotheses force `x ≥ 0`.
 
-*Needs:* StochasticCalculus §0.3, §2.2, §2.4, §4.1, §5.1.
+*Needs:* §1.1; StochasticCalculus §0.3, §2.2, §2.4, §4.1, §5.1.
 
 **Checks.**
 
 - `Z ≡ 0` with `δ = x = 0` satisfies the hypotheses; the conclusion is the first Check of §1.1.
-- Negative control (the bracket identity). `Z_h = x + δh` with `x > 0`, `δ ≥ 0` satisfies every
-  hypothesis except the second identity (with `G = 1`, `a = 0`, `b > 0` its left side is
-  `−4(xb + δb²/2) ≠ 0`), and it is not a squared Bessel law: its Laplace value at `b` is
-  `e^{−λ(x+δb)}`, while §1.1's moments give variance `2b(δb + 2x) > 0`.
+- Negative control (the bracket identity). For a horizon `T > 0`, `Z_h = x + δh` with `x > 0`,
+  `δ ≥ 0` satisfies every hypothesis except the second identity (with `G = 1`, `a = 0`,
+  `0 < b ≤ T` its left side is `−4(xb + δb²/2) ≠ 0`), and it is not a squared Bessel law on
+  `[0, T]`: its Laplace value at `b` is `e^{−λ(x+δb)}`, while §1.1's moments give variance
+  `2b(δb + 2x) > 0`. At `T = 0` only `a = b = 0` is tested, and the constant `x` satisfies both
+  the hypotheses and `IsBESQLaw P δ x 0`.
 
 Route. First replace `Z` by a process indistinguishable from it that is continuous on `[0, T]`
 for every `ω` and measurable at each level (possible since each `Z_h` is a.e. measurable and almost
@@ -159,7 +180,9 @@ continuous and adapted with `Z_t = x + δt + ∫_0^t 2√(Z_s) dβ_s` for all `t
 integral being Tau Ceti's Itô integral of an integrand equal to `2√Z` almost everywhere on each
 `(0, T] × Ω`. Then `IsBESQLaw P δ x ∞ Z` (`isBESQLaw_of_sde`). This target is upstreamed: its
 content (nonnegativity of solutions and the Laplace transition) is proved in PaperLib for the
-Feller equation `dX = c dt + √(2aX⁺) dW`, of which this is the case `a = 2`, `c = δ` (Scope).
+Feller equation `dX = c dt + √(2aX⁺) dW`, of which this is the case `a = 2`, `c = δ` (Scope),
+for square-integrable solutions; this target does not assume square integrability, and the route
+below derives the moments from its hypotheses.
 
 *Needs:* §1.2; StochasticCalculus §2.2, §3.2, §3.4, §4.1, §5.1.
 
@@ -191,13 +214,14 @@ For `d ∈ ℕ`, a `d`-dimensional Brownian motion `W = (W_1, …, W_d)` (Tau Ce
 `IsBESQLaw P d |x|² ∞ Z` (`isBESQLaw_sum_sq`; Mörters–Peres, Lemma 12.16 and the transition used
 in Lemma 6.35, for `d = 2`; Proved here for every `d`).
 
-*Needs:* Mathlib `ProbabilityTheory.gaussianReal`; Tau Ceti `TauCeti.Probability.IsBrownianVector`.
+*Needs:* §1.1; Mathlib `ProbabilityTheory.gaussianReal`; Tau Ceti
+`TauCeti.Probability.IsBrownianVector`.
 
 **Checks.**
 
 - `d = 1`, `x = 0`: `E e^{−λW_h²} = (1 + 2λh)^{−1/2}`, the identity of §1.1 at `a = 0`.
-- `d = 2`, `x = 0`: `|W_h|²` is exponential with mean `2h`, since `(1 + 2λh)^{−1}` is the
-  Laplace transform of that law.
+- `d = 2`, `x = 0`, `h > 0`: `|W_h|²` is exponential with mean `2h`, since `(1 + 2λh)^{−1}` is
+  the Laplace transform of that law (at `h = 0` it is the point mass at `0`).
 - `d = 0`: `Z ≡ 0`, the first Check of §1.1.
 
 Route. Continuity, nonnegativity and `Z_0 = |x|²` are immediate. Fix `a ≤ b` and put
@@ -237,9 +261,10 @@ monotone convergence passes to every measurable `G ≥ 0`.
 
 ### Dependencies
 
-§1.1 uses Tau Ceti's finite-dimensional Laplace determinacy; §1.2 uses StochasticCalculus §§0.3,
-2.2, 2.4, 4.1, 5.1; §1.3 uses §1.2 and StochasticCalculus §§2.2, 3.2, 3.4, 4.1, 5.1; §1.4 uses
-Mathlib's Gaussian laws and Tau Ceti's Brownian vectors; §1.5 uses §1.1.
+§1.1 uses Tau Ceti's finite-dimensional Laplace determinacy; §1.2 uses §1.1 and
+StochasticCalculus §§0.3, 2.2, 2.4, 4.1, 5.1; §1.3 uses §1.2 and StochasticCalculus §§2.2, 3.2,
+3.4, 4.1, 5.1; §1.4 uses §1.1, Mathlib's Gaussian laws and Tau Ceti's Brownian vectors; §1.5 uses
+§1.1.
 
 ## Layer 2: Brownian motion above and below a level
 
@@ -372,7 +397,7 @@ Let `L` be a Brownian local time of `B` (`IsBrownianLocalTime`), `a ∈ ℝ` and
 Aïdékon–Hu–Shi, Theorem 1.1(ii) at `μ = 1`). For `a ≤ 0` the horizon is `0` and the statement
 reduces to `L_T^{−a} = 0`.
 
-*Needs:* §§1.2, 2.1, 2.2; StochasticCalculus §0.3, §3.2, §3.4, §6.2, §6.6.
+*Needs:* §§1.2, 2.1, 2.2; StochasticCalculus §0.3, §0.4, §1.3, §3.2, §3.4, §6.2, §6.6.
 
 **Checks.**
 
@@ -380,12 +405,16 @@ reduces to `L_T^{−a} = 0`.
   agrees with the Green function `2 min(a, h)` of Brownian motion from `a` killed at `0`.
 - Variance. `Var L_T^{h−a} = 4h²`: §1.1 gives `2h(2h + 0)`, and Kac's moment formula gives
   `2G(a, h)G(h, h) − (2h)² = 2(2h)(2h) − 4h²`.
-- `h = a`: `L_T^0` is exponential with mean `2a` (§1.4, `d = 2`).
-- `h = 0`: `L_T^{−a} = 0`, since `B ≥ −a` on `[0, T]`.
+- `h = a > 0`: `L_T^0` is exponential with mean `2a` (§1.4, `d = 2`).
+- `h = 0`: `L_T^{−a} = 0`. For `a ≥ 0`, `B ≥ −a` on `[0, T]`, so the occupation density vanishes
+  below `−a` and, by continuity in the level, at `−a`; for `a < 0`, `B ≤ −a` on `[0, T]` and the
+  same holds from above.
 
-Route. Assume `a > 0` (for `a ≤ 0`, `L_T^{−a} = 0` because `B` stays on one side of `−a` before
-`T`, and the predicate at horizon `0` reduces to this). Use the null augmentation of the natural
-filtration of `B` (StochasticCalculus §0.3); `T` is an a.s. finite stopping time (§6.2). Write
+Route. Replace `B` and `L` by the adapted versions `B̃` and `L̃` of the Conventions, with the
+filtration `𝒢` (StochasticCalculus §0.3); the conclusion transfers back. Assume `a > 0` (for
+`a ≤ 0`, `L_T^{−a} = 0` by the last Check, and the predicate at horizon `0` reduces to this).
+`T` is the hitting time of the closed set `{−a}` by the continuous adapted process `B̃`, a
+stopping time (StochasticCalculus §0.4), finite almost surely (§6.2). Write
 `Z_h = L_T^{h−a}` and `x_h = h − a ∈ [−a, 0]`.
 *Mean.* For `−a ≤ z ≤ 0`, the negative-part Tanaka formula (§6.6) at `T ∧ n` gives
 `½E L^z_{T∧n} = E(B_{T∧n} − z)⁻`; as `0 ≤ (B_{T∧n} − z)⁻ ≤ z + a`, dominated and monotone
@@ -421,8 +450,9 @@ surely `L^x_{T_a} > 0` for every `0 ≤ x < a` (`rayKnight_ray`; Mörters–Pere
 
 **Checks.**
 
-- The level `a` itself is excluded: `L^a_{T_a} = 0`, since `B ≤ a` on `[0, T_a]` and the
-  occupation density vanishes above `a`.
+- The level `a` itself is excluded: `L^a_{T_a} = 0`. For `a ≥ 0`, `B ≤ a` on `[0, T_a]`, so the
+  occupation density vanishes above `a` and, by continuity in the level, at `a`; for `a < 0`,
+  `B ≥ a` there and the same holds from below.
 - For `a ≤ 0` the statement is empty.
 
 Route. Let `a > 0`. The process `−B` is a Brownian motion with local time `(t, z) ↦ L_t^{−z}`
@@ -431,9 +461,11 @@ Route. Let `a > 0`. The process `−B` is a Brownian motion with local time `(t,
 planar Brownian motion `W` (a product of two copies of Wiener measure, StochasticCalculus §1.2),
 `|W|²` satisfies `IsBESQLaw 2 0 ∞` (§1.4). By §1.1 the two processes have the same
 finite-dimensional laws on `[0, a]`; both are almost surely continuous there, so the event
-`{∃ y ∈ (0, a] : Z_y = 0} = ⋃_k {inf_{y ∈ [1/k, a] ∩ ℚ} Z_y = 0}` has the same probability for
-both. For `|W|²` it is `0`: planar Brownian motion from `0` does not return to `0` at a positive
-time (StochasticCalculus §6.4, `d = 2`; the coordinate predicates of Tau Ceti and of
+`{∃ y ∈ (0, a] : Z_y = 0} = ⋃_k {inf_{y ∈ [1/k, a] ∩ ℚ} Z_y = 0}`, the union over the positive
+integers `k` with `1/k < a` (so that each window is a nondegenerate interval and its rational
+points are dense in it), has the same probability for both. For `|W|²` it is `0`: planar
+Brownian motion from `0` does not return to `0` at a positive time (StochasticCalculus §6.4,
+`d = 2`; the coordinate predicates of Tau Ceti and of
 StochasticCalculus agree, both asking for independent coordinates satisfying `IsBrownianReal`).
 So almost surely `L^x_{T_a} = Z_{a−x} > 0` for `0 ≤ x < a`.
 
@@ -443,7 +475,7 @@ For a Brownian motion `B` with local time `L`, `r ≥ 0` and `τ = inf{t : L_t^0
 `h ↦ L_τ^{−h}` and `h ↦ L_τ^{h}` satisfy `IsBESQLaw P 0 r ∞` (`rayKnight_second`;
 Aïdékon–Hu–Shi, Theorem 1.1(i) at `μ = 1`; Mörters–Peres state it in the notes to Chapter 6).
 
-*Needs:* §§1.2, 2.1, 2.2; StochasticCalculus §0.3, §3.2, §3.4, §6.1, §6.6.
+*Needs:* §§1.2, 2.1, 2.2; StochasticCalculus §0.3, §0.4, §1.3, §3.2, §3.4, §6.1, §6.6.
 
 **Checks.**
 
@@ -457,13 +489,16 @@ Aïdékon–Hu–Shi, Theorem 1.1(i) at `μ = 1`; Mörters–Peres state it in t
 - Negative control (`r ≥ 0`). For `r < 0`, `τ = 0` and both processes are `0`, which does not
   start at `r`.
 
-Route. *The random time.* `L_t^0 > 0` for every `t > 0` almost surely: with
-`ρ = inf{t : L_t^0 > 0}`, Tanaka's formula makes `|B_{t∧ρ}| = ∫_0^{t∧ρ} sgn(B) dB` a nonnegative
-continuous local martingale from `0`, hence `0`, so `B = 0` on `[0, ρ]` and `ρ = 0`. By Brownian
+Route. *Versions.* Replace `B` and `L` by the adapted versions `B̃` and `L̃` of the Conventions;
+the conclusion transfers back. The filtration `𝒢` is right-continuous (StochasticCalculus §6.1),
+so the first entry times `ρ = inf{t : L̃_t^0 > 0}` and `τ` of the continuous adapted process
+`L̃^0` into the open sets `(0, ∞)` and `(r, ∞)` are stopping times (StochasticCalculus §0.4).
+*The random time.* `L_t^0 > 0` for every `t > 0` almost surely: Tanaka's formula
+makes `|B_{t∧ρ}| = ∫_0^{t∧ρ} sgn(B) dB` a nonnegative continuous local martingale from `0`,
+hence `0`, so `B = 0` on `[0, ρ]` and `ρ = 0`. By Brownian
 scaling (Mathlib's `IsBrownianReal.smul` and the occupation formula, `L^0_c` has the law of
-`√c L^0_1`), `P(sup_t L_t^0 ≤ r) ≤ P(L^0_1 ≤ r/√c) → P(L^0_1 = 0) = 0`, so `τ < ∞`. In the
-null-augmented natural filtration (StochasticCalculus §0.3), which is right-continuous
-(StochasticCalculus §6.1), `τ` is a stopping time. `L^0` grows only when
+`√c L^0_1`), `P(sup_t L_t^0 ≤ r) ≤ P(L^0_1 ≤ r/√c) → P(L^0_1 = 0) = 0`, so `τ < ∞`
+almost surely. `L^0` grows only when
 `B = 0` (on an interval where `B ≠ 0`, the occupation formula and continuity of `L` in the level
 keep `L^0` constant), so `B_τ = 0` and `L^0_τ = r`.
 *Mean bound.* For every `z`, `E L^z_{τ∧n} = E|B_{τ∧n} − z| − |z| ≤ E|B_{τ∧n}| = E L^0_{τ∧n} ≤ r`
@@ -489,8 +524,10 @@ and whose `τ` is the same.
 
 In the setting of §3.3, `h ↦ L_τ^{−h}` and `h ↦ L_τ^{h}` are independent
 (`rayKnight_second_indep`; Aïdékon–Hu–Shi, Corollary 2.4 at `μ = 1`, which is §2.1 at `x = 0`).
-By §1.5, the sum `h ↦ L_τ^{h} + L_τ^{−h}`, the occupation density of `|B|` at level `h > 0` up
-to `τ`, then has the squared Bessel law of dimension `0` from `2r`.
+
+A corollary outside the target, not used by any section: with §3.3 and §1.5, the sum
+`h ↦ L_τ^{h} + L_τ^{−h}`, the occupation density of `|B|` at level `h > 0` up to `τ`, has the
+squared Bessel law of dimension `0` from `2r`.
 
 *Needs:* §§2.1, 3.3; StochasticCalculus §6.6.
 
@@ -500,7 +537,9 @@ to `τ`, then has the squared Bessel law of dimension `0` from `2r`.
 - Covariance. Independence gives `E[L_τ^{h}L_τ^{−h}] = r²`, so the sum has variance
   `2 · 4rh = 4(2r)h`, the variance of the squared Bessel law of dimension `0` from `2r`.
 
-Route. Let `r > 0`. For a level `z > 0`, `L_τ^z = L^z_{α^{+,0}_σ}` with
+Route. Work with a version of `B` with continuous paths and measurable coordinates, as in §2.1
+(the factorization is unchanged by indistinguishable replacements). Let `r > 0`. For a level
+`z > 0`, `L_τ^z = L^z_{α^{+,0}_σ}` with
 `σ = A_τ^{+,0} = inf{u : L^0_{α_u^{+,0}} > r}`, and `L^0_{α_u^{+,0}}` is the limit as `z ↓ 0` of
 the occupation densities of `X^{+,0}` (last API fact of §2.1); so `h ↦ L_τ^h` is almost surely a
 measurable functional of `X^{+,0}`. The same argument below `0`, with
@@ -510,9 +549,10 @@ factorization.
 
 ### Dependencies
 
-§3.1 uses §§1.2, 2.1, 2.2 and StochasticCalculus §§0.3, 3.2, 3.4, 6.2, 6.6; §3.2 uses §§1.1,
-1.4, 3.1 and StochasticCalculus §§1.2, 6.4; §3.3 uses §§1.2, 2.1, 2.2 and StochasticCalculus
-§§0.3, 3.2, 3.4, 6.1, 6.6; §3.4 uses §§2.1, 3.3 and StochasticCalculus §6.6.
+§3.1 uses §§1.2, 2.1, 2.2 and StochasticCalculus §§0.3, 0.4, 1.3, 3.2, 3.4, 6.2, 6.6; §3.2
+uses §§1.1, 1.4, 3.1 and StochasticCalculus §§1.2, 6.4; §3.3 uses §§1.2, 2.1, 2.2 and
+StochasticCalculus §§0.3, 0.4, 1.3, 3.2, 3.4, 6.1, 6.6; §3.4 uses §§2.1, 3.3 and
+StochasticCalculus §6.6.
 
 ## Scope and ownership
 
@@ -529,27 +569,43 @@ semimartingales are not used.
 
 Relation to StableHeightProcess. StableHeightProcess §3.6 proves the Ray–Knight theorem for the
 height process of the spectrally positive `α`-stable process, `1 < α < 2`, and leaves `α = 2`
-to its Checks. This roadmap is the Brownian counterpart; neither roadmap uses the other.
+to its Checks. This roadmap is the Brownian counterpart; neither roadmap uses the other. The
+corollary of §3.4 recovers the `α = 2` Check of StableHeightProcess §3.6, where `X = √2 B`,
+`u_b(λ) = λ/(1 + bλ)`, and the local times `Z_a` of the height `X − I` at the first passage
+`T_r` of `X` below `−r` have the transitions
+`E[e^{−λZ_b} | Z_c, c ≤ a] = exp(−λZ_a/(1 + λ(b − a)))`.
+For a standard Brownian motion `β`, Tanaka's formula and Skorokhod's lemma write
+`(|β|, L^0(β))` as `(W − I^W, −I^W)` for the Brownian motion `W = ∫ sgn(β) dβ`, the same
+functional of `W` as `(B − I^B, −I^B)` of `B`. So the height `√2(B − I^B)` has the law of `√2|β|`,
+`T_r` corresponds to `τ_{r/√2}` of `β`, and `Z_a` has the law of `2^{−1/2}S_{a/√2}`, where
+`S_h = L^h_τ + L^{−h}_τ` is the sum of §3.4 at `r/√2`, of dimension `0` from `√2 r`; the
+transition of `S` over `(b − a)/√2` at `λ/√2` is the one displayed.
 
 No consumer of this roadmap is recorded.
 
 Prior formalization. google-deepmind/formal-papers (Apache 2.0), directory
-`PaperLib/Probability/Diffusion/SquaredBesselCIR/`, proves, for `dX = (bX + c) dt +
-√(2a max(X, 0)) dW`: strong existence (`ProbabilityTheory.exists_isFellerBranchingSDE`),
-Yamada–Watanabe pathwise uniqueness (`ProbabilityTheory.indistinguishable_of_isFellerBranchingSDE`),
-nonnegativity for `c ≥ 0` (`ProbabilityTheory.IsFellerBranchingSDE.ae_nonneg`), the
-finite-dimensional exponential transition identity for `b = 0`
-(`ProbabilityTheory.fellerExpIdentity_of_isL2ItoProcess`), and path-law uniqueness from that
-identity for laws on Skorokhod space started at `0`
-(`ProbabilityTheory.measure_eq_of_feller_exp_martingale`). §1.3 restates the nonnegativity and
-the transition identity at `a = 2`, `b = 0`, `c = δ` in this roadmap's law-level shape, and §1.1
-proves uniqueness for every starting point and horizon; neither imports PaperLib, which is not a
-dependency of Tau Ceti. Public Lean libraries also contain discrete Ray–Knight identities: an
-isomorphism theorem for random walks on finite graphs (nitromannitol/Lattice-Probability,
-leobon12/lean-formalizations, `P2RayKnight.lean`) and a two-state chain statement
-(google-deepmind/formal-papers-2022, `identDistrib_twoState_rayKnight`). They are different
-statements and nothing here uses them. No public Lean library known to us has Brownian local time
-or a Brownian Ray–Knight theorem.
+`PaperLib/Probability/Diffusion/SquaredBesselCIR/`, proves, for
+`dX = (bX + c) dt + √(2a max(X, 0)) dW`: strong existence
+(`ProbabilityTheory.exists_isFellerBranchingSDE`), Yamada–Watanabe pathwise uniqueness
+(`ProbabilityTheory.indistinguishable_of_isFellerBranchingSDE`), nonnegativity for `a ≥ 0`, `c ≥ 0`
+and `X₀ ≥ 0` almost surely (`ProbabilityTheory.IsFellerBranchingSDE.ae_nonneg`; its solutions,
+`IsFellerBranchingSDE`, are square-integrable Itô processes); for nonnegative
+continuous square-integrable Itô solutions with `b = 0` and `a, c ≥ 0`, the identity
+`∫_A e^{−λX_u} dP = Φ ∫_A e^{−ψX_s} dP` for `s ≤ u`, `λ > 0` and every event `A` of the filtration
+at `s` (`ProbabilityTheory.setIntegral_fellerLaplace_eq_of_isL2ItoProcess`; at `a = 2`, `c = δ`,
+`Φ = (1 + 2λ(u − s))^{−δ/2}` and `ψ = λ/(1 + 2λ(u − s))`, the conditional Laplace transform of §1.1)
+and its finite-dimensional form (`ProbabilityTheory.fellerExpIdentity_of_isL2ItoProcess`); and
+path-law uniqueness from that identity for laws on Skorokhod space started at `0`
+(`ProbabilityTheory.measure_eq_of_feller_exp_martingale`). §1.3 restates the nonnegativity and the
+transition identity at `a = 2`, `b = 0`, `c = δ` in this roadmap's law-level shape, with the initial
+condition `x ≥ 0` and without assuming square integrability (its route derives the moments from its
+own hypotheses), and §1.1 proves uniqueness for every starting point and horizon; neither imports
+PaperLib, which is not a dependency of Tau Ceti. Public Lean libraries also contain discrete
+Ray–Knight identities: an isomorphism theorem for random walks on finite graphs
+(nitromannitol/Lattice-Probability, leobon12/lean-formalizations, `P2RayKnight.lean`) and a
+two-state chain statement (google-deepmind/formal-papers-2022, `identDistrib_twoState_rayKnight`).
+They are different statements and nothing here uses them. No public Lean library known to us has
+Brownian local time or a Brownian Ray–Knight theorem.
 
 ## Exact supplier contracts
 
@@ -585,8 +641,14 @@ or a Brownian Ray–Knight theorem.
 
 ### From TauCetiRoadmap.StochasticCalculus
 
-- §0.3: `ambientNullAugmentation`, the null augmentation of a filtration (§§1.2, 3.1, 3.3).
+- §0.3: `ambientNullAugmentation`, the null augmentation of a filtration (§§1.2, 3.1, 3.3, and
+  the adapted versions of the Conventions).
+- §0.4: hitting times of closed sets by everywhere-continuous adapted processes are stopping
+  times, and first entry times into open sets are stopping times for a right-continuous
+  filtration (§§3.1, 3.3).
 - §1.2: `exists_wienerMeasure`, Wiener measure (a planar Brownian motion as a product, §3.2).
+- §1.3: natural-filtration and null-augmentation adapters for filtered Brownian motion
+  (the adapted versions of the Conventions; §§3.1, 3.3).
 - §6.1: `brownian_strongMarkov` (§2.1) and `brownian_natural_augmentation_isRightContinuous`,
   right continuity of the null-augmented natural filtration (§3.3).
 - §2.2: Doob's `L²` maximal inequality; §2.4: continuous versions of local martingales, and the
@@ -601,9 +663,10 @@ or a Brownian Ray–Knight theorem.
   continuous adapted processes of finite variation, with complex real/imaginary formulations.
 - §6.2: `brownian_hitting_laplace`, every level is hit in finite time almost surely.
 - §6.4: `brownian_point_polar`, points are polar for Brownian motion in dimension `d ≥ 2`.
-- §6.6: `exists_brownian_localTime`, a jointly continuous local time with occupation density
-  with respect to Lebesgue measure and Tanaka's formula with `sgn 0 = 0`; the positive-part
-  formula with correction `½L`; the one-sided Skorokhod reflection map.
+- §6.6: `exists_brownian_localTime` (the adapted versions of the Conventions), a jointly
+  continuous local time with occupation density with respect to Lebesgue measure and Tanaka's
+  formula with `sgn 0 = 0`; the positive-part formula with correction `½L`; the one-sided
+  Skorokhod reflection map.
 - §7.2: `dambisDubinsSchwarz`, a centered continuous local martingale with bracket tending to
   infinity is a Brownian motion run at its bracket, for all times almost surely.
 
