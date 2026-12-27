@@ -33,10 +33,10 @@ note = "A Check writes hellingerDiv in full, where the letter H is the Hellinger
 [[section]]
 key = "FDivergencesAndStatisticalInformation.5.7"
 from_fp = "cceb0a78fb1b"
-to_fp = "d3c3f2c33df3"
+to_fp = "bfc2522ea3ea"
 fp_rule = 1
 kind = "editorial"
-note = "The citation of Chernoff's formula gives the theorem of van Erven–Harremoës and its hypotheses; the targets are unchanged."
+note = "The citation of Chernoff's formula gives the theorem of van Erven–Harremoës and its hypotheses, the route covers a supremum that is not attained, and a Check gives an example of it; the targets are unchanged."
 
 [[section]]
 key = "FDivergencesAndStatisticalInformation.5.7.2"
@@ -157,3 +157,11 @@ to_fp = "089f433c92ac"
 fp_rule = 1
 kind = "strengthened"
 note = "The Gaussian mechanism is for every order at least 0."
+
+[[section]]
+key = "FDivergencesAndStatisticalInformation.5.7.4"
+from_fp = "3f0c583a4994"
+to_fp = "b9e5b80bba35"
+fp_rule = 1
+kind = "editorial"
+note = "The route of target 2, which follows this target in the text, covers a supremum that is not attained; this target is unchanged."

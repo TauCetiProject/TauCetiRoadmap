@@ -984,15 +984,24 @@ along the first `n` coordinates, and finite products.
 4. *Bernoulli laws.* For `0 < p < q < 1`, `chernoffDiv 1 (Ber p) (Ber q) = klBin r p = klBin r q`
    with `r = log((1 − p)/(1 − q)) / (log(q/p) + log((1 − p)/(1 − q)))`.
 
-*Route.* Target 2: `≥` is §5.4. For `≤`, let `a*` maximize the concave function
-`a ↦ (1 − a) renyiDiv a μ ν`: at an interior maximum the two divergences of the Rényi measure of
-order `a*` are equal, and at an end point use the limit of the Rényi measures.
+*Route.* Target 2: by target 1, let `μ` and `ν` be probability measures. `≥` is §5.4, and if `μ`
+and `ν` are mutually singular both sides are `∞`. For `≤` in the other case, let
+`g(a) = (1 − a) renyiDiv a μ ν`, which is finite and concave on `(0, 1)` and has the same supremum
+there as on `[0, 1]` (§5.3 target 3), and let `ρ_a = renyiMeasure a μ ν`. Then
+`klDiv ρ_a μ = g(a) + (1 − a) g'(a)` and `klDiv ρ_a ν = g(a) − a g'(a)`. If `g` has a maximum at
+some `a ∈ (0, 1)`, both are equal to `g(a)`. Otherwise `g` is monotone. If it is increasing, the larger
+one is `klDiv ρ_a μ`, and it tends to `sup g` as `a → 1`: `g` has the finite limit
+`−log μ{dν/dμ > 0}`, and `0 ≤ (1 − a) g'(a) ≤ g(a) − g(2a − 1)` for `a > 1/2`, by concavity. The
+decreasing case is the same one after the exchange of `μ` and `ν`.
 
-*Needs:* §§5.3–5.4; RenyiDivergenceAndPrivacy §§2.1–2.2, §3.2; Tau Ceti `klBin`.
+*Needs:* §§5.3–5.4; RenyiDivergenceAndPrivacy §1.3, §§2.1–2.2, §3.2; Tau Ceti `klBin`.
 
 **Checks.**
 - `Ber (1/4)`, `Ber (1/2)`: `r = 0.36907` and `chernoffDiv 1 = 0.034688`, larger than the value
   `0.034668` of `(1 − a) renyiDiv a` at `a = 1/2`.
+- The supremum in target 2 may not be attained: for `μ = Ber (1/2)` and `ν = δ_false`,
+  `(1 − a) renyiDiv a μ ν` is `a log 2` for `a < 1` and `0` for `a = 1`, and
+  `chernoffDiv 1 μ ν = log 2`, the divergence of `δ_false` from `μ`.
 - The inequality for products can be strict. The Chernoff divergence of `Ber (1/4) ⊗ Ber (1/2)` and
   `Ber (1/2) ⊗ Ber (1/10)` is `0.14676`, less than `0.03469 + 0.11238 = 0.14707`: the suprema of
   target 2 for the two factors are attained at the different orders `0.488` and `0.542`.
