@@ -1,38 +1,46 @@
-<!--tauceti-status:v1 {"roadmap":"ThompsonGroupF","to_sha":"02914fb202af6e52004f565026b67287c163bdb3","ts":"2026-12-21T17:13:38Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"dyadic subdivisions from binary trees, ofTreePair and reduced pairs, and generation by x 0 and x 1","state":"untouched"},{"id":"Layer 3","remaining":"the infinite presentation with the normal form, and the two-relator finite presentation","state":"untouched"},{"id":"Layer 4","remaining":"shift non-surjectivity and F × F ↪ F; abelianization via endpoint slopes; torsion-freeness, wreath products; normal and free subgroups; growth","state":"partial"}],"readme_sha":"bf8a83d5797d32ee437a14b9fb0393fc1b3f17eeaf591186bf254827922794fa","roadmap":"ThompsonGroupF","to_sha":"02914fb202af6e52004f565026b67287c163bdb3"}-->
+<!--tauceti-status:v1 {"roadmap":"ThompsonGroupF","to_sha":"c7483bbfab1e53caab482e0efec3939a7ed90ee5","ts":"2026-12-26T12:17:55Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"§2.3: the right-vine formula and generation of F by x 0 and x 1","state":"partial"},{"id":"Layer 3","remaining":"the infinite presentation with the normal form, and the two-relator finite presentation","state":"untouched"},{"id":"Layer 4","remaining":"abelianization (kernel = commutator on all of F); normal subgroups and simplicity of F'; the ℤ ≀ ℤ subgroup; growth, asdim, non-hyperbolicity","state":"partial"}],"readme_sha":"bf8a83d5797d32ee437a14b9fb0393fc1b3f17eeaf591186bf254827922794fa","roadmap":"ThompsonGroupF","to_sha":"c7483bbfab1e53caab482e0efec3939a7ed90ee5"}-->
 # Status: ThompsonGroupF
 
-This file documents the status of the ThompsonGroupF roadmap up until `02914fb` (2026-12-21T17:13:38Z). There may have been subsequent updates.
+This file documents the status of the ThompsonGroupF roadmap up until `c7483bb` (2026-12-26T12:17:55Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Layer 1 is done: the group, its generators and their relations. Layer 4 has a start in the shift. Tree pairs (Layer 2) and the presentations and normal form (Layer 3) have not begun.
+**At a glance.** Layer 1 (the group and its generators) is done. In Layer 2, dyadic subdivisions and tree pairs are done, including uniqueness of reduced pairs, but generation by x₀ and x₁ is not. Layer 4 is well under way: the shift, F × F ⊂ F, free abelian subgroups, the trivial centre and the Brin–Squier theorem are in place. The abelianization, simplicity of the commutator subgroup, wreath products and the large-scale results are not. Layer 3, the presentations and the normal form, has not begun.
 
 ### Named results
 
-- **The unit-interval description** — restriction to [0, 1] is an injective homomorphism into the homeomorphisms of the interval, and its image is exactly the dyadic piecewise linear homeomorphisms, so the subgroup of order automorphisms of ℝ is the textbook group ([`ThompsonF.mem_range_restrictUnitInterval_iff`](https://taucetiproject.org/docs/TauCeti/GroupTheory/SpecificGroups/ThompsonF/Basic.html#TauCeti.ThompsonF.mem_range_restrictUnitInterval_iff)).
-- **The generator recursion** — each xₙ₊₁ is the conjugate x₀⁻ⁿ x₁ x₀ⁿ of x₁ ([`ThompsonF.x_succ_eq`](https://taucetiproject.org/docs/TauCeti/GroupTheory/SpecificGroups/ThompsonF/Generators.html#TauCeti.ThompsonF.x_succ_eq)).
-- **The infinite family of relations** — xₖ⁻¹ xₙ xₖ = xₙ₊₁ whenever k < n. Layer 3 will show that these relations present F ([`ThompsonF.inv_x_mul_x_mul_x`](https://taucetiproject.org/docs/TauCeti/GroupTheory/SpecificGroups/ThompsonF/Generators.html#TauCeti.ThompsonF.inv_x_mul_x_mul_x)).
-- **Disjoint supports commute** — elements whose supports are disjoint commute. In particular x₀x₁⁻¹ commutes with xₙ for n ≥ 2, which is what makes the two relators of the finite presentation hold ([`ThompsonF.commute_of_forall_apply_eq_or`](https://taucetiproject.org/docs/TauCeti/GroupTheory/SpecificGroups/ThompsonF/Generators.html#TauCeti.ThompsonF.commute_of_forall_apply_eq_or)).
-- **Conjugating the shift** — x₀⁻¹ · shift f · x₀ = shift (shift f) ([`ThompsonF.inv_x_zero_mul_shift_mul_x_zero`](https://taucetiproject.org/docs/TauCeti/GroupTheory/SpecificGroups/ThompsonF/Generators.html#TauCeti.ThompsonF.inv_x_zero_mul_shift_mul_x_zero)).
+- **Unique reduced tree pairs**: every element of F is given by exactly one reduced pair of binary trees ([`ThompsonF.existsUnique_isReduced_and_ofTreePair_eq`](https://taucetiproject.org/docs/TauCeti/GroupTheory/SpecificGroups/ThompsonF/TreePair.html#TauCeti.ThompsonF.existsUnique_isReduced_and_ofTreePair_eq)).
+- **The Brin–Squier theorem**: F contains no free group on two or more generators. It is deduced from a general statement about groups of order automorphisms of a conditionally complete linear order ([`ThompsonF.not_injective_freeGroup_hom`](https://taucetiproject.org/docs/TauCeti/GroupTheory/SpecificGroups/ThompsonF/FreeSubgroup.html#TauCeti.ThompsonF.not_injective_freeGroup_hom)).
+- **Dyadic subdivisions are trees**: every subdivision of [0, 1] into consecutive standard dyadic intervals is the leaf subdivision of a unique binary tree ([`List.IsDyadicSubdivision.existsUnique_dyadicIntervals_eq`](https://taucetiproject.org/docs/TauCeti/Data/Tree/DyadicIntervals.html#List.IsDyadicSubdivision.existsUnique_dyadicIntervals_eq)).
+- **F × F embeds in F**: rescaling onto the two halves of [0, 1] gives an injective homomorphism, whose image is the stabiliser of 1/2 ([`ThompsonF.join_injective`](https://taucetiproject.org/docs/TauCeti/GroupTheory/SpecificGroups/ThompsonF/Halves.html#TauCeti.ThompsonF.join_injective)).
+- **The infinite family of relations**: xₖ⁻¹ xₙ xₖ = xₙ₊₁ whenever k < n. Layer 3 must show that they present F ([`ThompsonF.inv_x_mul_x_mul_x`](https://taucetiproject.org/docs/TauCeti/GroupTheory/SpecificGroups/ThompsonF/Generators.html#TauCeti.ThompsonF.inv_x_mul_x_mul_x)).
 
 ### Notable definitions and infrastructure
 
-- **Thompson's group F** ([`ThompsonF`](https://taucetiproject.org/docs/TauCeti/GroupTheory/SpecificGroups/ThompsonF/Basic.html#TauCeti.ThompsonF)) sits inside the order automorphisms of ℝ, as the conventions require, so Mathlib's multiplication fixes the direction of every relation. Its elements fix 0 and 1, preserve [0, 1], and map dyadic numbers exactly onto dyadic numbers.
-- **Dyadic piecewise linear maps** ([`IsDyadicPL`](https://taucetiproject.org/docs/TauCeti/GroupTheory/SpecificGroups/ThompsonF/Basic.html#TauCeti.IsDyadicPL)) are closed under composition and inversion. The inverse's breakpoints are the images of the original breakpoints. This predicate is what proves the subgroup axioms, and it is the natural input for building elements from tree pairs.
-- **The shift** ([`ThompsonF.shift`](https://taucetiproject.org/docs/TauCeti/GroupTheory/SpecificGroups/ThompsonF/Generators.html#TauCeti.ThompsonF.shift)) rescales an element onto [1/2, 1]. It is injective and sends xₙ to xₙ₊₁. This makes it the tool for the inductive arguments about the generators.
+- **Thompson's group F** ([`ThompsonF`](https://taucetiproject.org/docs/TauCeti/GroupTheory/SpecificGroups/ThompsonF/Basic.html#TauCeti.ThompsonF)) is a subgroup of the order automorphisms of ℝ, and restriction identifies it with the dyadic piecewise linear homeomorphisms of [0, 1].
+- **The element of a tree pair** ([`ThompsonF.ofTreePair`](https://taucetiproject.org/docs/TauCeti/GroupTheory/SpecificGroups/ThompsonF/TreePair.html#TauCeti.ThompsonF.ofTreePair)) maps the leaf intervals of one tree affinely onto those of the other. It is surjective onto F, compatible with inverses and products, and characterised by these properties.
+- **The endpoint slopes** ([`ThompsonF.logSlopeZero`](https://taucetiproject.org/docs/TauCeti/GroupTheory/SpecificGroups/ThompsonF/EndpointSlope.html#TauCeti.ThompsonF.logSlopeZero) and its partner at 1) are the base-two logarithms of the slopes at 0 and 1, as homomorphisms to ℤ. They are jointly surjective and take the expected values on the generators, and their common kernel is the set of elements that are the identity near both endpoints. They are the candidate abelianization map.
 
 ### Roadmap coverage
 
-Layer 1 is done. §1.1 has the subgroup, its fixed points and dyadic invariance, inversion, and the restriction to the unit interval with its range. §1.2 has the generators, their recursion, the relations for k < n, and commutation for disjoint supports. Layer 4 is partial. In §4.2 the shift is defined, is injective, satisfies shift xₙ = xₙ₊₁ and the conjugation identity; it has not been shown to be non-surjective, and F × F has not been embedded in F. A search of the tree turned up nothing for §§4.1, 4.3, 4.4 or 4.5. Layers 2 and 3 are untouched: the tree holds no dyadic subdivisions of binary trees, no tree pairs, no generation theorem, and no presentation or normal form for F.
+- **Layer 1** is done.
+- **Layer 2** is partial. §2.1 (leaf intervals, uniqueness of the tree, finite sets of dyadic points as endpoints) and §2.2 (expansions, common expansions, reduced pairs, the product rule, x₀ as a tree pair) are done. §2.3 is open: the tree index has no right-vine formula and no proof that x₀ and x₁ generate F.
+- **Layer 3** is untouched.
+- **Layer 4** is partial.
+  - §4.2 is done: the shift is not surjective, with range the elements that are the identity on [0, 1/2], and F × F embeds.
+  - §4.3 is done except for the wreath product. Free abelian subgroups of every finite and of countable rank are in place, and the centre is trivial. Torsion-freeness comes from an instance on the whole group of order automorphisms of a linear order, which contains F ([`OrderIso.instIsMulTorsionFree`](https://taucetiproject.org/docs/TauCeti/Algebra/Order/Group/End.html#OrderIso.instIsMulTorsionFree)).
+  - §4.1 is partial. Commutators lie in the kernel of the slopes, but the converse is proved only for elements of the subgroup generated by x₀ and x₁, and there is no abelianization isomorphism.
+  - §4.4 has the Brin–Squier theorem and the fact that F is not simple. It lacks the theorem that nontrivial normal subgroups contain the commutator subgroup, and simplicity of the commutator subgroup.
+  - §4.5 is untouched.
 
 ## The frontier
 
-- **Dyadic subdivisions from binary trees (§2.1)** — define the leaf intervals of a `BinaryTree Unit` and show that they give exactly the standard dyadic subdivisions of [0, 1]. Every later layer except the shift runs through this.
-- **Tree pairs (§2.2)** — `ofTreePair S T`, with invariance under expansion, the existence of a pair for each element, and uniqueness of the reduced pair. The dyadic piecewise linear API should supply membership in F.
-- **Two-generation (§2.3)** — the right-vine formula `ofTreePair Rₙ T = x₀^b₀ ⋯ xₙ^bₙ` and `Subgroup.closure {x 0, x 1} = ⊤`. This needs §2.2.
-- **Finishing the shift (§4.2)** — show that the shift is not surjective, since its range misses x₀, and embed F × F in F by rescaling onto the two halves of [0, 1].
-- **Torsion-freeness and abelian subgroups (§4.3)** — these need only §§1.2 and 4.2, and the commuting-support lemma is already there. The wreath-product part also waits on LamplighterGroups §1.1.
+- **Two-generation (§2.3)**: the right-vine formula `ofTreePair Rₙ T = x₀^b₀ ⋯ xₙ^bₙ`, and `Subgroup.closure {x 0, x 1} = ⊤`. It unblocks the next two items.
+- **The abelianization (§4.1)**: once F = ⟨x₀, x₁⟩, the existing restricted characterisation of commutators gives kernel = commutator subgroup for all of F. What remains after that is the isomorphism of the abelianization with ℤ × ℤ.
+- **The infinite presentation and the normal form (§3.1)**, then the two-relator finite presentation (§3.2). These need §2.3 and Mathlib's presented groups. The relations and the commutation x₀x₁⁻¹ ↔ xₙ (n ≥ 2) are already proved.
+- **Normal subgroups and simplicity (§4.4)**: every nontrivial normal subgroup contains the commutator subgroup, and the commutator subgroup is simple. These need §§3.1 and 4.1.
+- **Wreath products and large scale (§§4.3, 4.5)**: the copy of ℤ ≀ ℤ generated by x₀ and an element supported in [1/4, 1/2], then exponential growth, infinite asymptotic dimension and non-hyperbolicity. These wait on LamplighterGroups §1.1 and on the growth, asymptotic-dimension and hyperbolicity roadmaps.
