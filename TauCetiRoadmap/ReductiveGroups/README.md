@@ -7180,7 +7180,7 @@ their absolute simplicity.
   and its restriction to `G_1` is two copies of the trivial module. `L(3) ≅ L(1)⊗L(1)^[1]` has
   dimension `4`, which agrees with the digit formula `(1+1)(1+1)` of 10C. Its restriction to
   `G_1` is two copies of `L(1)`.
-- `GL_n` with `r≥1`: `det^(p^r) = (det)^[r]` is a one-dimensional module on which `G_r` acts
+- `GL_n` with `n≥1` and `r≥1`: `det^(p^r) = (det)^[r]` is a one-dimensional module on which `G_r` acts
   trivially. Here `λ⁰=0` and `μ=(1,…,1)`, so the restriction is simple although `μ≠0`.
 - `PGL₂`, with `X=ℤα`, `r=1`: at `p=3`, `X_1(T)={0,α}` and `L(α)` is the three-dimensional
   adjoint module. Pulled back to `SL₂`, `L(4α) ≅ L(α)⊗L(α)^[1]` is `L(8) ≅ L(2)⊗L(2)^[1]`, of
