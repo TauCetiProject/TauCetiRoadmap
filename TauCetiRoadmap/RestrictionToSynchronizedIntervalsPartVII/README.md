@@ -48,7 +48,7 @@ Below, Layer 1 builds the rebased plates: the hot objects on the interval as sec
   | RestrictionToSynchronizedIntervalsPartV | §§1–5; §§6–10 | §§1.1–1.5; §§2.6–2.10 |
   | RestrictionToSynchronizedIntervalsPartVI | §§1–3, 6, 10–11; §§12–17 | §§1.1–1.3, 1.6, 1.10–1.11; §§2.12–2.17 |
 
-  The table is a key to the numbering, not a list of the sections used: those are on the needs lines and in the Dependencies of each layer, and the other sections of these roadmaps cited here, RestrictionSpacesOfStations §§1.3, 1.5 and 1.7, follow the same rule. So the descent of maps, cited by the family as Part V §2, is RestrictionToSynchronizedIntervalsPartV §1.2; the sky, cited as Part VI §11, is RestrictionToSynchronizedIntervalsPartVI §1.11; the slot bindings (Part V §9) are RestrictionToSynchronizedIntervalsPartV §2.9; the section page (RSS-II §8) is RestrictionSpacesOfStationsPartII §3.8; and the rebased sheets (RSS-III §12(e)) are RestrictionSpacesOfStationsPartIII §2.12(e). An unlettered paragraph of a supplier is cited by its section and named in words ("RestrictionToSynchronizedIntervalsPartV §2.9, its Definition"). On the *Needs:* lines, HyperfiniteLengthCategories, HyperfiniteLengthCategoriesPartII, HyperfiniteLengthCategoriesPartIII, HyperfiniteLengthCategoriesPartVI, VerticalFluxReduction, RestrictionToSynchronizedIntervalsPartII and RestrictionToSynchronizedIntervalsPartVI are named without ids, and the Dependencies of each layer list, section by section and with the section sign, the sections of these seven roadmaps that each section uses; RestrictionSpacesOfStations, RestrictionSpacesOfStationsPartII, RestrictionSpacesOfStationsPartIII, RestrictionToSynchronizedIntervalsPartIV and RestrictionToSynchronizedIntervalsPartV are cited with their ids on the *Needs:* lines.
+  The table is a key to the numbering, not a list of the sections used: those are on the needs lines and in the Dependencies of each layer, and the other sections of these roadmaps cited here, RestrictionSpacesOfStations §§1.3, 1.5 and 1.7, follow the same rule. So the descent of maps, cited by the family as Part V §2, is RestrictionToSynchronizedIntervalsPartV §1.2; the sky, cited as Part VI §11, is RestrictionToSynchronizedIntervalsPartVI §1.11; the slot bindings (Part V §9) are RestrictionToSynchronizedIntervalsPartV §2.9; the section page (RSS-II §8) is RestrictionSpacesOfStationsPartII §3.8; and the rebased sheets (RSS-III §12(e)) are RestrictionSpacesOfStationsPartIII §2.12(e). An unlettered paragraph of a supplier is cited by its section and named in words ("RestrictionToSynchronizedIntervalsPartV §2.9, its Definition"). On the *Needs:* lines, HyperfiniteLengthCategories, HyperfiniteLengthCategoriesPartII, HyperfiniteLengthCategoriesPartIII, HyperfiniteLengthCategoriesPartVI, VerticalFluxReduction and RestrictionToSynchronizedIntervalsPartII are named without ids, and the Dependencies of each layer list, section by section and with the section sign, the sections of these six roadmaps that each section uses; RestrictionSpacesOfStations, RestrictionSpacesOfStationsPartII, RestrictionSpacesOfStationsPartIII, RestrictionToSynchronizedIntervalsPartIV, RestrictionToSynchronizedIntervalsPartV and RestrictionToSynchronizedIntervalsPartVI are cited with their ids on the *Needs:* lines.
 - **Standing hypotheses.** z is plain plates (RestrictionSpacesOfStationsPartII §2.7) with Rooted(z) (RestrictionSpacesOfStationsPartIII §2.12(b)), unless a section states weaker hypotheses; so z has Pages and PlusPage, mesh parameters, G = EjS_17 = sharp, z is roomy (d = bigger), G ≤ EjS_54, and some synchronised cold zone contains every cold zone of the lane wire. The other hypotheses that occur are smallness of index types at G (HyperfiniteLengthCategoriesPartII §2.7(d)), smallness of Quota at G (RestrictionSpacesOfStationsPartIII §2.9(a); it holds for rooted z by RestrictionSpacesOfStationsPartIII §2.12(f)), and rolls on a length category (RestrictionSpacesOfStations §2.8). No other hypothesis of a deep kind occurs.
 - **Notation of z.** R = R_G with res and val (HyperfiniteLengthCategoriesPartII §2.6); B = res(bar); δ = rate(z), the rebate rate of the gauge; q the distinguished prime of the menu; n ∈ ℕˢ the natural parameter of the settings of z, which is positive (RestrictionSpacesOfStations §1.7(c)) and enters the scopes κ/n of grid actions in 3.17 and the bound on separating bills in 2.12; w the lane wire; for a cold zone T of w, restrict(T, x), mass(T) and Sync(z, T) are those of RestrictionSpacesOfStationsPartIII §2.10; widths, wide widths, live and dyadic slots, valid modes, Seats, the scales basic, bigger, d and the elements floorWide, slotCap, loft, ledge are those of RestrictionSpacesOfStationsPartII §§1.1, 1.6 and 3.12; x ≲ y and x ≈ y are ≤ₐ and =ₐ at v(sharp), and x ≲_G y, x ≈_G y at v(G) (HyperfiniteLengthCategoriesPartII §1.1). μ_s, ν_s, self_s and the band ends s.a, s.b and thickness s.t of a slot are those of RestrictionSpacesOfStations §1.6; the fields of a span and of a slot never collide, since a span is written b and its amount a. Free(X, B, m) says that X is a free bar of length B and mass m, and Im_τ(X), ρ_τ are the roll images and the roll (RestrictionSpacesOfStations §§2.8–2.9). D(U, V) = dim U − dim(U ⊓ V) is the leakage (HyperfiniteLengthCategoriesPartIII §2.8). clamp(x) = min(ledge, max(0, x)).
 - **The span and the rebased plates.** A span b = (L, U) consists of cold zones L ≤ U of w with Sync(z, L) and Sync(z, U); it is the span (U₀, U₁) of RestrictionSpacesOfStationsPartIII §2.12(d) with U₀ = L and U₁ = U. a = amount(b) = mass U − mass L. z_b, the *rebased plates*, are the rebased sheets of RestrictionSpacesOfStationsPartIII §2.12(e) (not plain; den = L; unit a; sharp = EjS_54 and roomy false, so d = basic; liner v′(x) = (U ⊓ v(clamp x)) ⊔ L) with the printing of 1.5. The objects and maps of z_b carry a prime: V′(x), X′(s) = V′(μ_s), V₂′(x, p), the film film′(x, p), the window Vy′(x, p) with its projection proj′(x, p), Y′(s, p, m), Y₂′(s, p), Lens′(s, t, p), tray′, pour′, cost′, ev′, restrict′, mass′, MM′ and so on. "Width, wide, valid, Seat, CheapB, Pass of z_b" are read with the settings of z_b, and ≲ in z_b is at v(EjS_54); unprimed objects and predicates are those of z. Every width of z_b is a width of z, and x ≲ y in z_b gives x ≲ y in z (RestrictionToSynchronizedIntervalsPartV §2.6(d)).
@@ -85,7 +85,7 @@ Below, Layer 1 builds the rebased plates: the hot objects on the interval as sec
   - *Amounts telescope.* For cold zones ⊥ ≤ L ≤ U ≤ top with top containing every cold zone, amount(⊥, L) + amount(L, U) + amount(U, top) = mass(top) − mass(⊥) = unit − 0 = unit (3.18(c)).
   - *Pairs.* For bands (1, 2) and (2, 4) of thickness 1 and p = 2 in the menu, Pairing(s, t, 2, 1) holds, so Pairs(s, t, 2); with (3, 6) in place of (2, 4) it fails, as 3 ≠ 2^k for every k > 0.
 - **Junk values.** x/0 = 0 in R and in ℝˢ; res x = 0 for x not moderate at G; ⌊x⌋₊ = 0 for x < 0; an etched map is 0 when its condition fails; allot(j, m) = 0 unless Board(m) and Sit(j); cost′(s, p, m) = 0 unless s is live and p in the menu; the hot objects off the menu are empty quotients (1.1(c)).
-- **Statuses and the formal library.** Every section carries a status. *T1*: the route written is complete from Mathlib, the cited sections of the named roadmaps and earlier sections, every inequality written out. *T2*: the statement is exact; the route names the steps of the collection's proof in order with what each takes, the detailed proof being the collection's in the files named at the section. *Definitions*: the section defines. *Cited*: the clause recalls a statement of the supplier section named at it. Every theorem of 1.1–5.25, other than the clauses this roadmap writes, has a declaration with a closed term in the files its section names and is proved in the collection's Lean development (OAI26lib, lean/OAI/NumberTheory/EllipticRank/Rebase at commit 25d68c0, abbreviated RB); its file and declarations are named at the section in plain type, as the library's names and not as Lean names of this roadmap; files outside that folder are named by their full paths. The library calls the sector quotient tablet and emptyTablet, tray′, pour′ and cost′ basin, spill and flood, the induced maps etch_vx, …, etch_beam, the rebased plates paper, Pairs Params.Wraps, and address(c) seatOf. Written here, and not the collection's: 2.16(c), 4.20(f), 4.21(f)–(h), 4.24(e), every Check, the comparisons, and the arithmetic of the routes that the library's tactics close without display. OAI26TSF (M2) and OAI26BSD (M1) are cited by printed number and page and compared, never used. All three texts are machine-written and unrefereed.
+- **Statuses and the formal library.** Every section carries a status. *T1*: the route written is complete from Mathlib, the cited sections of the named roadmaps and earlier sections, every inequality written out. *T2*: the statement is exact; the route names the steps of the collection's proof in order with what each takes, the detailed proof being the collection's in the files named at the section. *Definitions*: the section defines. *Cited*: the clause recalls a statement of the supplier section named at it. Every theorem of 1.1–5.25, other than the clauses this roadmap writes, has a declaration with a closed term in the files its section names and is proved in the collection's Lean development (OAI26lib, lean/OAI/NumberTheory/EllipticRank/Rebase at commit 25d68c0, abbreviated RB); its file and declarations are named at the section in plain type, as the library's names and not as Lean names of this roadmap; files outside that folder are named by their full paths. The library calls the sector quotient tablet and emptyTablet, tray′, pour′ and cost′ basin, spill and flood, the induced maps etch_vx, …, etch_beam, the rebased plates paper, Pairs Params.Wraps, and address(c) seatOf. Written here, and not the collection's: the every-air forms of 2.12(a)–(b) and 2.13(c)–(d), 2.16(c), 4.20(f), 4.21(f)–(h), 4.24(e), every Check, the comparisons, and the arithmetic of the routes that the library's tactics close without display. The collection proves the chosen-air specialisations of 2.12(a)–(b) and 2.13(c)–(d); their every-air forms use AirPage(ω) and the results of RestrictionToSynchronizedIntervalsPartVI. OAI26TSF (M2) and OAI26BSD (M1) are cited by printed number and page and compared, never used. All three texts are machine-written and unrefereed.
 - **Classification.** 2.7(a), 2.8(a), 2.14(a), 3.18(a) and 4.23(e) are rules for maps between subquotients presented by traces: the length-category forms of the isomorphism theorems and of rank–nullity for modules of finite length. Their module counterparts (Mathlib `Submodule.mapQ` with `Submodule.ker_mapQ` and `Submodule.range_mapQ`, `LinearMap.finrank_range_add_finrank_ker`, `Module.length_eq_add_of_exact`) and abelian counterparts (Tau Ceti `TauCeti.SubquotientPresentation` with `TauCeti.SubquotientPresentation.MapsTo`, `CategoryTheory.length_eq_add_of_shortExact`) are comparisons; the statements here use the framework of HyperfiniteLengthCategoriesPartIII, as RestrictionToSynchronizedIntervalsPartV §1.2 does. 4.23(a) is an identity on hyperfinite products in every length category. 4.21(b) (separation of floor indices), the choice of a net in 4.21(c) and 4.21(d) are elementary.
 - **Formal statements.** Length categories at a scale, internal types, legality, plates, pages, traces and synchronised cuts are planned in HyperfiniteLengthCategories and its Parts, RestrictionSpacesOfStations and its Parts and the earlier parts of this family; neither pinned library has them. So no headline theorem of this roadmap is statable at the pins: the roadmap's Lean file names the four headline theorems of the Summary in its module docstring, with the carriers they lack (length categories at a scale, plates with their pages, traces and their descents, synchronised cuts and spans, the rebased plates). The clauses that live on numbers, 2.16(c), 4.21(f)–(h) and 4.24(e), name none of the roadmap's objects and are README targets with their Checks.
 
@@ -112,7 +112,7 @@ Route (T1). The bindings are monotone in the cut, so knot₂(L, s, p) ≤ knot�
 
 Locator: OAI26lib RB/Tablet.lean (tablet, emptyTablet, tablet_frames, dim_empty, Params.Wraps, yTab, y₂Tab, lensTab, ry, ry₂, rl, fy, fy₂, fl).
 
-*Needs:* RestrictionSpacesOfStationsPartII §§1.4, 2.7 and 3.11; RestrictionSpacesOfStationsPartIII §2.12; RestrictionToSynchronizedIntervalsPartV §§1.3 and 2.9; and the sections of HyperfiniteLengthCategoriesPartIII, HyperfiniteLengthCategoriesPartVI and RestrictionToSynchronizedIntervalsPartVI that the Dependencies of this layer list for this section.
+*Needs:* RestrictionSpacesOfStationsPartII §§1.4, 2.7 and 3.11; RestrictionSpacesOfStationsPartIII §2.12; RestrictionToSynchronizedIntervalsPartV §§1.3 and 2.9; RestrictionToSynchronizedIntervalsPartVI §2.15; and the sections of HyperfiniteLengthCategoriesPartIII and HyperfiniteLengthCategoriesPartVI that the Dependencies of this layer list for this section.
 
 *Status:* definitions; (d) T1.
 
@@ -159,7 +159,7 @@ Route (T1). glaze(T, s, t, p) = lo(s, t, p)(knot(T, s, p, canon)). For a sight, 
 
 Locator: OAI26lib RB/Sight.lean (Sight, Shines, focus, beam).
 
-*Needs:* RestrictionSpacesOfStationsPartII §§1.2, 2.7, 3.10 and 3.15; RestrictionSpacesOfStationsPartIII §2.10; RestrictionToSynchronizedIntervalsPartV §2.9; and the sections of RestrictionToSynchronizedIntervalsPartVI that the Dependencies of this layer list for this section.
+*Needs:* RestrictionSpacesOfStationsPartII §§1.2, 2.7, 3.10 and 3.15; RestrictionSpacesOfStationsPartIII §2.10; RestrictionToSynchronizedIntervalsPartV §2.9; RestrictionToSynchronizedIntervalsPartVI §§1.11 and 2.15.
 
 *Status:* definitions; the statement T1.
 
@@ -237,7 +237,7 @@ Route (T1).
 
 Locator: OAI26lib RB/Etch.lean (fx_mu, etch_vx, …, etch_beam) and RB/Print.lean (printing, paper, the twenty sends lemmas, port).
 
-*Needs:* 1.1; 1.2; 1.3; 1.4; RestrictionSpacesOfStationsPartII §§1.1, 1.2, 2.7 and 3.12; RestrictionSpacesOfStationsPartIII §§2.10 and 2.12; RestrictionToSynchronizedIntervalsPartV §§1.2, 2.6, 2.7, 2.8, 2.9 and 2.10; and the sections of RestrictionToSynchronizedIntervalsPartVI that the Dependencies of this layer list for this section.
+*Needs:* 1.1; 1.2; 1.3; 1.4; RestrictionSpacesOfStationsPartII §§1.1, 1.2, 2.7 and 3.12; RestrictionSpacesOfStationsPartIII §§2.10 and 2.12; RestrictionToSynchronizedIntervalsPartV §§1.2, 2.6, 2.7, 2.8, 2.9 and 2.10; RestrictionToSynchronizedIntervalsPartVI §§1.6, 1.11 and 2.15.
 
 *Status:* definitions; (a)–(c) T1.
 
@@ -252,7 +252,7 @@ The trivial span L = U, for which every object of z_b has dimension 0 (1.1); the
 
 ### Dependencies
 
-1.1, 1.2 and 1.3 use no other section of this roadmap; 1.4 uses 1.1; 1.5 uses 1.1–1.4. The supplier sections that the needs line of a section names without ids are these. 1.1 uses HyperfiniteLengthCategoriesPartIII §§3.9 and 3.14; HyperfiniteLengthCategoriesPartVI §4.14; and RestrictionToSynchronizedIntervalsPartVI §2.15. 1.3 uses RestrictionToSynchronizedIntervalsPartVI §§1.11 and 2.15. 1.5 uses RestrictionToSynchronizedIntervalsPartVI §§1.6, 1.11 and 2.15. The needs lines of 1.2 and 1.4 name every supplier section with its id. The first Check of 1.1 also uses 2.8, and the second 2.6; the first Check of 1.2 uses 2.6 and RestrictionToSynchronizedIntervalsPartV §1.1, and the second RestrictionSpacesOfStationsPartII §1.1 and HyperfiniteLengthCategoriesPartII §1.2; the Check of 1.3 uses HotPage (2) (RestrictionSpacesOfStationsPartII §3.11); the first Check of 1.4 uses 2.9.
+1.1, 1.2 and 1.3 use no other section of this roadmap; 1.4 uses 1.1; 1.5 uses 1.1–1.4. Supplier references include the following. 1.1 uses HyperfiniteLengthCategoriesPartIII §§3.9 and 3.14; HyperfiniteLengthCategoriesPartVI §4.14; and RestrictionToSynchronizedIntervalsPartVI §2.15. 1.3 uses RestrictionToSynchronizedIntervalsPartVI §§1.11 and 2.15. 1.5 uses RestrictionToSynchronizedIntervalsPartVI §§1.6, 1.11 and 2.15. The needs lines of 1.2 and 1.4 name every supplier section with its id. The first Check of 1.1 also uses 2.8, and the second 2.6; the first Check of 1.2 uses 2.6 and RestrictionToSynchronizedIntervalsPartV §1.1, and the second RestrictionSpacesOfStationsPartII §1.1 and HyperfiniteLengthCategoriesPartII §1.2; the Check of 1.3 uses HotPage (2) (RestrictionSpacesOfStationsPartII §3.11); the first Check of 1.4 uses 2.9.
 
 ## Layer 2: the nine pages and totality
 
@@ -331,7 +331,7 @@ Route.
 
 Locator: OAI26lib RB/Invoice.lean (Mounts.cost, instance flight, double_free, wraps, ledger, short_free, sends_change, spills, fee, invoice, change_range, tray_diff).
 
-*Needs:* 1.4; 1.5; RestrictionSpacesOfStations §§2.8 and 2.9; RestrictionSpacesOfStationsPartII §§3.10, 3.11, 3.12 and 5.20; RestrictionSpacesOfStationsPartIII §1.6; RestrictionToSynchronizedIntervalsPartV §§1.2, 1.4 and 2.9; and the sections of HyperfiniteLengthCategoriesPartIII and RestrictionToSynchronizedIntervalsPartVI that the Dependencies of this layer list for this section.
+*Needs:* 1.4; 1.5; RestrictionSpacesOfStations §§2.8 and 2.9; RestrictionSpacesOfStationsPartII §§3.10, 3.11, 3.12 and 5.20; RestrictionSpacesOfStationsPartIII §1.6; RestrictionToSynchronizedIntervalsPartV §§1.2, 1.4 and 2.9; RestrictionToSynchronizedIntervalsPartVI §§1.10, 2.12 and 2.16; and the sections of HyperfiniteLengthCategoriesPartIII that the Dependencies of this layer list for this section.
 
 *Status:* (a), (b) T1; (c)–(e) T2. (a) holds in every length category with rolls.
 
@@ -360,7 +360,7 @@ Route.
 
 Locator: OAI26lib RB/Calibration.lean (mod_load_neg, neg_fare, safe_unwind, positive, negative, twist_rate, loose, loose_dim, cost_zero, basin_dim).
 
-*Needs:* 1.4; 2.8; RestrictionSpacesOfStations §2.9; RestrictionSpacesOfStationsPartII §§1.2, 1.6 and 3.12; RestrictionToSynchronizedIntervalsPartV §§1.1 and 1.4; and the sections of RestrictionToSynchronizedIntervalsPartVI that the Dependencies of this layer list for this section.
+*Needs:* 1.4; 2.8; RestrictionSpacesOfStations §2.9; RestrictionSpacesOfStationsPartII §§1.2, 1.6 and 3.12; RestrictionToSynchronizedIntervalsPartV §§1.1 and 1.4; RestrictionToSynchronizedIntervalsPartVI §§1.10 and 2.16.
 
 *Status:* (a) T1; (b)–(d) T2.
 
@@ -392,7 +392,7 @@ Route (T2).
 
 Locator: OAI26lib RB/Suffix.lean (rollY, sends_pow, strict_pow, pow_down, into_roll, suffix) and RB/Ember.lean (instance ember).
 
-*Needs:* 1.1; 1.5; 2.7; 2.8; 2.9; RestrictionSpacesOfStations §2.9; RestrictionSpacesOfStationsPartII §3.11; RestrictionSpacesOfStationsPartIII §1.6; RestrictionToSynchronizedIntervalsPartV §§1.2, 1.4, 2.9 and 2.10; and the sections of RestrictionToSynchronizedIntervalsPartVI that the Dependencies of this layer list for this section.
+*Needs:* 1.1; 1.5; 2.7; 2.8; 2.9; RestrictionSpacesOfStations §2.9; RestrictionSpacesOfStationsPartII §3.11; RestrictionSpacesOfStationsPartIII §1.6; RestrictionToSynchronizedIntervalsPartV §§1.2, 1.4, 2.9 and 2.10; RestrictionToSynchronizedIntervalsPartVI §§2.12 and 2.16.
 
 *Status:* T2.
 
@@ -442,7 +442,7 @@ Route (T2).
 
 Locator: OAI26lib RB/Tide.lean (raise, sends_air, pour_air, coast, edge_air, edge_all, instance tide).
 
-*Needs:* 1.5; 2.8; 2.10; RestrictionSpacesOfStations §§1.5, 1.7 and 2.10; RestrictionSpacesOfStationsPartII §§1.1, 1.2, 1.6, 3.11, 3.12, 5.19 and 5.20; RestrictionSpacesOfStationsPartIII §§1.2, 1.6 and 2.12; RestrictionToSynchronizedIntervalsPartV §§1.2, 1.4, 2.6 and 2.9; and the sections of RestrictionToSynchronizedIntervalsPartVI that the Dependencies of this layer list for this section.
+*Needs:* 1.5; 2.8; 2.10; RestrictionSpacesOfStations §§1.5, 1.7 and 2.10; RestrictionSpacesOfStationsPartII §§1.1, 1.2, 1.6, 3.11, 3.12, 5.19 and 5.20; RestrictionSpacesOfStationsPartIII §§1.2, 1.6 and 2.12; RestrictionToSynchronizedIntervalsPartV §§1.2, 1.4, 2.6 and 2.9; RestrictionToSynchronizedIntervalsPartVI §§1.10 and 1.11.
 
 *Status:* T2.
 
@@ -472,7 +472,7 @@ Route.
 
 Locator: OAI26lib RB/Shade.lean (Sends.neg, sends_row, lay, lift_MM, clear_shadow) and RB/Emits.lean (muted, emits, instance masks).
 
-*Needs:* 1.2; 1.5; 2.6; 2.7; 2.10; 2.11; 2.12; RestrictionSpacesOfStationsPartII §§3.12 and 3.13; RestrictionToSynchronizedIntervalsPartV §§1.2, 1.3 and 1.5; and the sections of RestrictionToSynchronizedIntervalsPartVI that the Dependencies of this layer list for this section.
+*Needs:* 1.2; 1.5; 2.6; 2.7; 2.10; 2.11; 2.12; RestrictionSpacesOfStationsPartII §§3.12 and 3.13; RestrictionToSynchronizedIntervalsPartV §§1.2, 1.3 and 1.5; RestrictionToSynchronizedIntervalsPartVI §§1.1, 1.2, 1.10 and 1.11.
 
 *Status:* (a) T1; (b)–(e) T2. (a) is the corollary of RestrictionToSynchronizedIntervalsPartV §1.2(a) at 0 − f.
 
@@ -494,7 +494,7 @@ Route.
 
 Locator: OAI26lib RB/Glass.lean (Sends.kernel_within, lo_ker, hi_ker, layer_kernel, paired, hi_safe, instance glass).
 
-*Needs:* 1.5; 2.10; RestrictionSpacesOfStationsPartII §§1.1, 1.2, 1.6, 2.7 and 3.15; RestrictionToSynchronizedIntervalsPartV §1.2; and the sections of RestrictionToSynchronizedIntervalsPartVI that the Dependencies of this layer list for this section.
+*Needs:* 1.5; 2.10; RestrictionSpacesOfStationsPartII §§1.1, 1.2, 1.6, 2.7 and 3.15; RestrictionToSynchronizedIntervalsPartV §1.2; RestrictionToSynchronizedIntervalsPartVI §§2.14 and 2.15.
 
 *Status:* (a) T1; (b)–(d) T2. (a) holds in every length category; at E = U₀ it is one inclusion of the kernel clause of RestrictionToSynchronizedIntervalsPartV §1.2(b).
 
@@ -520,7 +520,7 @@ Route.
 
 Locator: OAI26lib RB/FullRead.lean (cut_vy, cut_comp, down_read, suffix_rolls, full_read) and RB/Datum.lean (instance digit).
 
-*Needs:* 1.2; 1.5; 2.7; 2.10; RestrictionSpacesOfStationsPartII §§1.2, 3.11 and 3.14; RestrictionToSynchronizedIntervalsPartV §§1.2, 1.4, 2.6, 2.7 and 2.9; and the sections of RestrictionToSynchronizedIntervalsPartVI that the Dependencies of this layer list for this section.
+*Needs:* 1.2; 1.5; 2.7; 2.10; RestrictionSpacesOfStationsPartII §§1.2, 3.11 and 3.14; RestrictionToSynchronizedIntervalsPartV §§1.2, 1.4, 2.6, 2.7 and 2.9; RestrictionToSynchronizedIntervalsPartVI §2.14.
 
 *Status:* (a) T1; (b)–(d) T2.
 
@@ -556,7 +556,7 @@ The ℤ/p⁴ model at integer times of the mount rule (2.8); the sign of the cal
 
 ### Dependencies
 
-Inside this roadmap: 2.6 uses 1.2 and 1.5; 2.7 uses 1.2, 1.5 and 2.6; 2.8 uses 1.4 and 1.5; 2.9 uses 1.4 and 2.8; 2.10 uses 1.1, 1.5, 2.7, 2.8 and 2.9; 2.11 uses 1.2, 1.5, 2.8 and 2.9; 2.12 uses 1.5, 2.8 and 2.10; 2.13 uses 1.2, 1.5, 2.6, 2.7, 2.10, 2.11 and 2.12; 2.14 uses 1.5 and 2.10; 2.15 uses 1.2, 1.5, 2.7 and 2.10; 2.16 uses 1.1, 1.4, 1.5, 2.6, 2.8 and 2.11. The supplier sections that the needs line of a section names without ids are these. 2.6 uses HyperfiniteLengthCategoriesPartII §2.6. 2.7 uses HyperfiniteLengthCategoriesPartII §4.12; and HyperfiniteLengthCategoriesPartIII §§3.13 and 4.17. 2.8 uses HyperfiniteLengthCategoriesPartIII §3.12; and RestrictionToSynchronizedIntervalsPartVI §§1.10, 2.12 and 2.16. 2.9 uses RestrictionToSynchronizedIntervalsPartVI §§1.10 and 2.16. 2.10 uses RestrictionToSynchronizedIntervalsPartVI §§2.12 and 2.16. 2.12 uses RestrictionToSynchronizedIntervalsPartVI §§1.10 and 1.11. 2.13 uses RestrictionToSynchronizedIntervalsPartVI §§1.1, 1.2, 1.10 and 1.11. 2.14 uses RestrictionToSynchronizedIntervalsPartVI §§2.14 and 2.15. 2.15 uses RestrictionToSynchronizedIntervalsPartVI §2.14. 2.16 uses HyperfiniteLengthCategoriesPartIII §§3.12 and 3.13. The needs line of 2.11 names every supplier section with its id. The first Check of 2.6 also uses RestrictionSpacesOfStationsPartIII §2.12; the first Check of 2.7 uses 2.6; the first Check of 2.10 uses RestrictionToSynchronizedIntervalsPartV §1.1; the Check of 2.11 uses 2.7; the Check of 2.12 uses 2.11.
+Inside this roadmap: 2.6 uses 1.2 and 1.5; 2.7 uses 1.2, 1.5 and 2.6; 2.8 uses 1.4 and 1.5; 2.9 uses 1.4 and 2.8; 2.10 uses 1.1, 1.5, 2.7, 2.8 and 2.9; 2.11 uses 1.2, 1.5, 2.8 and 2.9; 2.12 uses 1.5, 2.8 and 2.10; 2.13 uses 1.2, 1.5, 2.6, 2.7, 2.10, 2.11 and 2.12; 2.14 uses 1.5 and 2.10; 2.15 uses 1.2, 1.5, 2.7 and 2.10; 2.16 uses 1.1, 1.4, 1.5, 2.6, 2.8 and 2.11. Supplier references include the following. 2.6 uses HyperfiniteLengthCategoriesPartII §2.6. 2.7 uses HyperfiniteLengthCategoriesPartII §4.12; and HyperfiniteLengthCategoriesPartIII §§3.13 and 4.17. 2.8 uses HyperfiniteLengthCategoriesPartIII §3.12; and RestrictionToSynchronizedIntervalsPartVI §§1.10, 2.12 and 2.16. 2.9 uses RestrictionToSynchronizedIntervalsPartVI §§1.10 and 2.16. 2.10 uses RestrictionToSynchronizedIntervalsPartVI §§2.12 and 2.16. 2.12 uses RestrictionToSynchronizedIntervalsPartVI §§1.10 and 1.11. 2.13 uses RestrictionToSynchronizedIntervalsPartVI §§1.1, 1.2, 1.10 and 1.11. 2.14 uses RestrictionToSynchronizedIntervalsPartVI §§2.14 and 2.15. 2.15 uses RestrictionToSynchronizedIntervalsPartVI §2.14. 2.16 uses HyperfiniteLengthCategoriesPartIII §§3.12 and 3.13. The needs line of 2.11 names every supplier section with its id. The first Check of 2.6 also uses RestrictionSpacesOfStationsPartIII §2.12; the first Check of 2.7 uses 2.6; the first Check of 2.10 uses RestrictionToSynchronizedIntervalsPartV §1.1; the Check of 2.11 uses 2.7; the Check of 2.12 uses 2.11.
 
 ## Layer 3: grids, good cuts and ranks
 
@@ -609,7 +609,7 @@ Route (T1).
 
 Locator: OAI26lib RB/Current.lean (Frames.rank_stripe, current, fill).
 
-*Needs:* 1.1; 1.5; RestrictionSpacesOfStationsPartII §3.8; RestrictionSpacesOfStationsPartIII §§2.10 and 2.12; RestrictionToSynchronizedIntervalsPartV §§1.1 and 1.2; and the sections of HyperfiniteLengthCategoriesPartIII, RestrictionToSynchronizedIntervalsPartII and RestrictionToSynchronizedIntervalsPartVI that the Dependencies of this layer list for this section.
+*Needs:* 1.1; 1.5; RestrictionSpacesOfStationsPartII §3.8; RestrictionSpacesOfStationsPartIII §§2.10 and 2.12; RestrictionToSynchronizedIntervalsPartV §§1.1 and 1.2; RestrictionToSynchronizedIntervalsPartVI §2.13; and the sections of HyperfiniteLengthCategoriesPartIII and RestrictionToSynchronizedIntervalsPartII that the Dependencies of this layer list for this section.
 
 *Status:* T1. (a) holds in every length category; it is the bound rank f′ ≤ dim X′ − dim down_r(ker f) read through the dimension formula of RestrictionToSynchronizedIntervalsPartV §1.1(c).
 
@@ -624,7 +624,7 @@ The two ends T = L and T = U of the interval (3.17); the vector-space instances 
 
 ### Dependencies
 
-3.17 uses 1.2 and 1.5; 3.18 uses 1.1 and 1.5. The supplier sections that the needs line of a section names without ids are these. 3.17 uses HyperfiniteLengthCategoriesPartIII §§2.7 and 3.9. 3.18 uses HyperfiniteLengthCategoriesPartIII §§2.8 and 3.12; RestrictionToSynchronizedIntervalsPartII §4.12; and RestrictionToSynchronizedIntervalsPartVI §2.13. The Check of 3.17 also uses 2.6.
+3.17 uses 1.2 and 1.5; 3.18 uses 1.1 and 1.5. Supplier references include the following. 3.17 uses HyperfiniteLengthCategoriesPartIII §§2.7 and 3.9. 3.18 uses HyperfiniteLengthCategoriesPartIII §§2.8 and 3.12; RestrictionToSynchronizedIntervalsPartII §4.12; and RestrictionToSynchronizedIntervalsPartVI §2.13. The Check of 3.17 also uses 2.6.
 
 ## Layer 4: prices
 
@@ -658,7 +658,7 @@ Route.
 
 Locator: OAI26lib RB/BillBase.lean (onDouble_sup, vx_rebate, Params.full_powMat, flat_restrict, ev_red, guard, guard_gen, guard_floor).
 
-*Needs:* RestrictionSpacesOfStations §§5.17 and 5.19; RestrictionSpacesOfStationsPartII §§1.2, 1.4, 3.8, 3.9 and 5.19; RestrictionSpacesOfStationsPartIII §§1.1, 1.4, 2.10 and 2.12; RestrictionToSynchronizedIntervalsPartV §§1.5, 2.7 and 2.9; and the sections of HyperfiniteLengthCategoriesPartIII and RestrictionToSynchronizedIntervalsPartVI that the Dependencies of this layer list for this section.
+*Needs:* RestrictionSpacesOfStations §§5.17 and 5.19; RestrictionSpacesOfStationsPartII §§1.2, 1.4, 3.8, 3.9 and 5.19; RestrictionSpacesOfStationsPartIII §§1.1, 1.4, 2.10 and 2.12; RestrictionToSynchronizedIntervalsPartV §§1.5, 2.7 and 2.9; RestrictionToSynchronizedIntervalsPartVI §§1.3 and 2.17; and the sections of HyperfiniteLengthCategoriesPartIII that the Dependencies of this layer list for this section.
 
 *Status:* (a), (c) and the first claim of (d) T1; the rest T2. (a) and (c) are corollaries of RestrictionToSynchronizedIntervalsPartV §1.5(a) and of RestrictionSpacesOfStationsPartIII §1.1(a).
 
@@ -797,7 +797,7 @@ Route (T1).
 
 Locator: OAI26lib RB/Replace.lean (unplug, plugOff, plugSpell, off_eq, Params.replace_self, emitCart_one, emitCart_replace, helm, helm_cart, helm_paid) and RB/Value.lean (Sends.porthole, value, sale).
 
-*Needs:* 1.2; 1.5; 2.13; 4.19; 4.20; 4.21; RestrictionSpacesOfStations §5.19; RestrictionSpacesOfStationsPartIII §§1.4, 2.9, 2.10, 2.11, 2.12 and 2.13; RestrictionToSynchronizedIntervalsPartV §§1.1, 1.2 and 1.3; and the sections of HyperfiniteLengthCategoriesPartII, HyperfiniteLengthCategoriesPartIII, VerticalFluxReduction and RestrictionToSynchronizedIntervalsPartVI that the Dependencies of this layer list for this section.
+*Needs:* 1.2; 1.5; 2.13; 4.19; 4.20; 4.21; RestrictionSpacesOfStations §5.19; RestrictionSpacesOfStationsPartIII §§1.4, 2.9, 2.10, 2.11, 2.12 and 2.13; RestrictionToSynchronizedIntervalsPartV §§1.1, 1.2 and 1.3; RestrictionToSynchronizedIntervalsPartVI §1.1; and the sections of HyperfiniteLengthCategoriesPartII, HyperfiniteLengthCategoriesPartIII and VerticalFluxReduction that the Dependencies of this layer list for this section.
 
 *Status:* T1. (a) and (e) hold in every length category, for all products and traces.
 
@@ -843,7 +843,7 @@ The client with band (1, 2) and the separation of floor indices with its failing
 
 ### Dependencies
 
-Inside this roadmap: 4.19 uses none; 4.20 uses 4.19; 4.21 uses none; 4.22 uses 4.19, 4.20 and 4.21; 4.23 uses 1.2, 1.5, 2.13, 4.19, 4.20 and 4.21; 4.24 uses 4.21. The supplier sections that the needs line of a section names without ids are these. 4.19 uses HyperfiniteLengthCategoriesPartIII §§2.7, 2.8 and 3.14; and RestrictionToSynchronizedIntervalsPartVI §§1.3 and 2.17. 4.20 uses HyperfiniteLengthCategoriesPartIII §§3.10, 3.12 and 4.17; and VerticalFluxReduction §2.3. 4.21 uses HyperfiniteLengthCategories §2.5; and HyperfiniteLengthCategoriesPartII §5.14. 4.22 uses HyperfiniteLengthCategoriesPartII §§1.1, 1.2, 2.6 and 5.14. 4.23 uses HyperfiniteLengthCategoriesPartII §§1.1 and 5.14; HyperfiniteLengthCategoriesPartIII §§4.15 and 4.16; VerticalFluxReduction §2.3; and RestrictionToSynchronizedIntervalsPartVI §1.1. 4.24 uses HyperfiniteLengthCategoriesPartII §§1.1, 1.2 and 5.14. The second Check of 4.22 also uses 3.18(c); the second Check of 4.23 uses 2.14.
+Inside this roadmap: 4.19 uses none; 4.20 uses 4.19; 4.21 uses none; 4.22 uses 4.19, 4.20 and 4.21; 4.23 uses 1.2, 1.5, 2.13, 4.19, 4.20 and 4.21; 4.24 uses 4.21. Supplier references include the following. 4.19 uses HyperfiniteLengthCategoriesPartIII §§2.7, 2.8 and 3.14; and RestrictionToSynchronizedIntervalsPartVI §§1.3 and 2.17. 4.20 uses HyperfiniteLengthCategoriesPartIII §§3.10, 3.12 and 4.17; and VerticalFluxReduction §2.3. 4.21 uses HyperfiniteLengthCategories §2.5; and HyperfiniteLengthCategoriesPartII §5.14. 4.22 uses HyperfiniteLengthCategoriesPartII §§1.1, 1.2, 2.6 and 5.14. 4.23 uses HyperfiniteLengthCategoriesPartII §§1.1 and 5.14; HyperfiniteLengthCategoriesPartIII §§4.15 and 4.16; VerticalFluxReduction §2.3; and RestrictionToSynchronizedIntervalsPartVI §1.1. 4.24 uses HyperfiniteLengthCategoriesPartII §§1.1, 1.2 and 5.14. The second Check of 4.22 also uses 3.18(c); the second Check of 4.23 uses 2.14.
 
 ## Layer 5: the rolling family
 
