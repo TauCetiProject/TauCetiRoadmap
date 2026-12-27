@@ -292,7 +292,7 @@ theorem contDiffOn_zero {f : E → F} {s : Set E} : LC.ContDiffOn 𝕜 0 f s ↔
   sorry
 
 /-- `C^∞` on a set is `C^n` for every finite `n` (README §2.2). -/
-theorem contDiffOn_top {f : E → F} {s : Set E} :
+theorem contDiffOn_infty {f : E → F} {s : Set E} :
     LC.ContDiffOn 𝕜 ⊤ f s ↔ ∀ n : ℕ, LC.ContDiffOn 𝕜 n f s := by
   sorry
 
@@ -781,12 +781,11 @@ theorem leftShift_ode_not_unique :
   sorry
 
 /-- Non-existence for a linear differential equation on the finitely supported sequences, for
-every vector topology in which the right shift and the coordinates are continuous
-[GN26, Example 2.4.2] (README §6.2). The space carries the topology as a type `V` identified
-with `ℕ →₀ ℝ` by a linear equivalence `e`. -/
+every vector topology in which the coordinates are continuous [GN26, Example 2.4.2]
+(README §6.2); the right shift need not be continuous. The space carries the topology as a type
+`V` identified with `ℕ →₀ ℝ` by a linear equivalence `e`. -/
 theorem rightShift_ode_no_solution {V : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
     [IsTopologicalAddGroup V] [ContinuousSMul ℝ V] (e : V ≃ₗ[ℝ] (ℕ →₀ ℝ))
-    (hA : Continuous (e.symm.toLinearMap ∘ₗ Finsupp.lmapDomain ℝ ℝ Nat.succ ∘ₗ e.toLinearMap))
     (heval : ∀ n : ℕ, Continuous (Finsupp.lapply (R := ℝ) (M := ℝ) n ∘ₗ e.toLinearMap))
     {ε : ℝ} (hε : 0 < ε) :
     ¬ ∃ γ : ℝ → V, γ 0 = e.symm (Finsupp.single 0 1) ∧ ∀ t ∈ Ioo (-ε) ε,

@@ -32,9 +32,9 @@ The headline theorems, for Hausdorff locally convex spaces over `ℝ` or `ℂ`:
   order. On `ℓ²`, for every finite `k ≥ 1`, the map `x ↦ ((n + 1)⁻ᵏ sin((n + 1) xₙ))ₙ` is
   Bastiani `C^k` and not Fréchet `C^k`.
 - **Inverse functions with Banach fibres.** For a Bastiani `C^k` map, `k ≥ 2`, between open
-  subsets of Banach spaces, with parameters in a locally convex set, the inverse and implicit
-  function theorems hold with `C^k` conclusions. Beyond Banach spaces they fail, and so do
-  existence and uniqueness for linear differential equations.
+  subsets of Banach spaces, with parameters in a locally convex set with dense interior, the
+  inverse and implicit function theorems hold with `C^k` conclusions. Beyond Banach spaces they
+  fail, and so do existence and uniqueness for linear differential equations.
 - **Manifold interface.** Models with corners on locally convex spaces, the groupoid of `C^n`
   transition maps, and the property of being `C^n` in charts, which is a local invariant property
   in Mathlib's sense. For a Mathlib model with corners on a normed space, the groupoid at order `∞`
@@ -375,21 +375,23 @@ LC.ContDiffAt 𝕜 n f x := LC.ContDiffWithinAt 𝕜 n f univ x
 LC.ContDiff 𝕜 n f := ∃ p, LC.HasFTaylorSeriesUpToOn 𝕜 n f p univ
 ```
 
-Port the statements of `Mathlib/Analysis/Calculus/ContDiff/Defs.lean` that hold for arbitrary sets,
-with these hypotheses: for `LC.HasFTaylorSeriesUpToOn`, `mono`, `of_le`, `congr`, `zero_eq'`,
-`continuousOn`, `hasFTaylorSeriesUpToOn_zero_iff`, `hasFTaylorSeriesUpToOn_top_iff` and
+Port the statements of `Mathlib/Analysis/Calculus/ContDiff/FTaylorSeries.lean` and
+`Mathlib/Analysis/Calculus/ContDiff/Defs.lean` that hold for arbitrary sets, and
+`contDiffWithinAt_singleton` of `ContDiff/Basic.lean`, with these hypotheses: for
+`LC.HasFTaylorSeriesUpToOn`, `mono`, `of_le`, `congr`, `zero_eq'`, `continuousOn`,
+`hasFTaylorSeriesUpToOn_zero_iff`, `hasFTaylorSeriesUpToOn_top_iff` and
 `hasFTaylorSeriesUpToOn_succ_iff_left` (for `n = k + 1`: up to order `k`, and order `k + 1` is the
 line derivative of order `k`); for `LC.ContDiffWithinAt`, `mono`, `mono_of_mem_nhdsWithin`, `of_le`,
 `congr`, `congr_of_eventuallyEq`, `congr_of_eventuallyEq_insert`, `contDiffWithinAt_inter`,
-`contDiffWithinAt_insert`, `contDiffWithinAt_top`, `continuousWithinAt`,
-`contDiffWithinAt_singleton` and `contDiffWithinAt_nat` (a finite order is witnessed by a single
-neighbourhood); for `LC.ContDiffOn`, `contDiffOn_zero` (`C⁰` is `ContinuousOn`), `contDiffOn_top`,
-`contDiffOn_of_locally_contDiffOn`, `contDiffOn_empty`, `mono`, `of_le`, `congr` and
-`IsOpen.contDiffOn_iff`; and the relations between `LC.ContDiffWithinAt`, `LC.ContDiffOn` and
-`LC.ContDiffAt` (`LC.contDiffOn_univ`, for `LC.ContDiff`, is in §2.3). Prove that the identity,
-constants and continuous linear maps are `LC.ContDiff` at every order (`LC.contDiff_id`, the
-counterpart of Mathlib's `contDiff_const`, and `LC.ContinuousLinearMap.contDiff`), and that
-composition with a continuous linear map on the right,
+`contDiffWithinAt_insert`, the counterpart of Mathlib's `contDiffWithinAt_infty`,
+`continuousWithinAt`, `contDiffWithinAt_singleton` and `contDiffWithinAt_nat` (a finite order is
+witnessed by a single neighbourhood); for `LC.ContDiffOn`, `contDiffOn_zero` (`C⁰` is
+`ContinuousOn`), the counterpart of `contDiffOn_infty`, `contDiffOn_of_locally_contDiffOn`,
+`contDiffOn_empty`, `mono`, `of_le`, `congr` and `IsOpen.contDiffOn_iff`; and the relations between
+`LC.ContDiffWithinAt`, `LC.ContDiffOn` and `LC.ContDiffAt` (`LC.contDiffOn_univ`, for `LC.ContDiff`,
+is in §2.3). Prove that the identity, constants and continuous linear maps are `LC.ContDiff` at
+every order (`LC.contDiff_id`, the counterpart of Mathlib's `contDiff_const`, and
+`LC.ContinuousLinearMap.contDiff`), and that composition with a continuous linear map on the right,
 `LC.ContDiffWithinAt.comp_continuousLinearMap` (`f ∘ L` from `MapsTo L t s`), and on the left, the
 counterpart of Mathlib's `ContDiffWithinAt.continuousLinearMap_comp`, hold for arbitrary sets.
 
@@ -459,8 +461,8 @@ For normed spaces `E` and `F` over `𝕜`, prove:
 - hence `ContDiffWithinAt.lc`, `ContDiffOn.lc`, `ContDiffAt.lc` and `ContDiff.lc`, from Mathlib's
   predicates at `(n : ℕ∞)` to this roadmap's, on every set; in particular `Real.exp`, `Real.sin`
   and polynomials are `LC.ContDiff`, and `Ring.inverse` on a complete normed algebra is
-  `LC.ContDiffAt` at every unit, by Mathlib's `contDiffAt_ringInverse` (it is not continuous at
-  the non-units);
+  `LC.ContDiffAt` at every unit, by Mathlib's `contDiffAt_ringInverse` (it need not be continuous
+  at a non-unit: on `ℝ` it is not continuous at `0`);
 - **curves**: on an interval `J ⊆ ℝ` with nonempty interior and `F` a real locally convex space,
   `LC.ContDiffOn ℝ 1 γ J` holds exactly for the `C¹` curves of §1.2, the
   derivative being `LC.fderivWithin ℝ γ J t 1` [GN26, 1.4.13]; and the same for `C^k`
@@ -855,9 +857,10 @@ Prove these counterexamples, which bound what the downstream roadmaps can use.
   solution `η(t) = (h⁽ⁿ⁾(t))ₙ` for Mathlib's `expNegInvGlue = h`, which is nonzero at every
   `t > 0`.
 - **Existence for differential equations** [GN26, Example 2.4.2] (`rightShift_ode_no_solution`):
-  on the finitely supported real sequences, for any vector topology in which the right shift `S`
-  and the coordinates are continuous, `y' = S y`, `y(0) = e₀` has no solution on any open interval
-  around `0`: its coordinates would be `tⁿ/n!`. The locally convex direct sum topology of
+  on the finitely supported real sequences, for any vector topology in which the coordinates are
+  continuous, `y' = S y` for the right shift `S`, `y(0) = e₀`, has no solution on any open interval
+  around `0`: its coordinates would be `tⁿ/n!`. The argument uses only the coordinates, so
+  continuity of `S` is not assumed. The locally convex direct sum topology of
   LocallyConvexDuality §3.2, which is complete, is one such topology; the statement is made for
   all of them.
 
