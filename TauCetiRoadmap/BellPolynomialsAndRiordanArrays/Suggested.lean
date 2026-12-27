@@ -20,7 +20,8 @@ The headline theorems, each with `sorry`, are:
   `exists_toMatrix_eq_iff_exists_aSequence`, and the `Z`-sequence `existsUnique_zSequence` with
   `RiordanGroup.d_mul_one_sub_X_mul_subst`;
 * Layer 4: the count `Finpartition.card_filter_map_card_parts_eq_bell`, the multinomial formula
-  `MvPolynomial.partialBell_eq_sum_partition`, the recurrence `MvPolynomial.partialBell_succ_succ`,
+  `MvPolynomial.partialBell_eq_sum_partition`, the number of maps with given fibre sizes
+  `card_fibreSizes_eq_descFactorial_mul_bell`, the recurrence `MvPolynomial.partialBell_succ_succ`,
   the powers `PowerSeries.factorial_mul_coeff_pow` and the binomial convolution
   `MvPolynomial.eval_completeBell_add`;
 * Layer 5: the Faà di Bruno formula `PowerSeries.factorial_mul_coeff_subst`, the Bell matrix of a
@@ -33,7 +34,7 @@ The headline theorems, each with `sorry`, are:
 The other statements with `sorry` are API of the definitions that is not one step from them:
 `riordanArray_self`, `RiordanGroup.constantCoeff_aSeries`,
 `MvPolynomial.sum_finpartition_prod_X_eq_partialBell`, `MvPolynomial.vars_partialBell` and
-`RiordanGroup.toExpMatrix_injective`. These 29 statements are the targets of this file. The proof
+`RiordanGroup.toExpMatrix_injective`. These 30 statements are the targets of this file. The proof
 of `egf_eq_subst_exp_iff` reduces it to the coefficients of `logOf (egf μ)` by Tau Ceti's
 `PowerSeries.subst_exp_logOf` and `PowerSeries.logOf_subst_exp`; that remaining step carries the
 `sorry`.
@@ -582,6 +583,16 @@ theorem Finpartition.card_filter_map_card_parts_eq_bell {α : Type*} [DecidableE
     (s : Finset α) (m : Multiset ℕ) (hm : m.sum = s.card) (h0 : 0 ∉ m) :
     ((univ : Finset (Finpartition s)).filter (fun P ↦ P.parts.val.map Finset.card = m)).card =
       m.bell := by
+  sorry
+
+/-- 4.2: **maps with given fibre sizes**: if `0 ∉ μ` and `μ.sum = #N`, the maps `N → X` whose
+multiset of nonempty fibre sizes is `μ` number `#X (#X - 1) ⋯ (#X - k + 1) · μ.bell`, `k` the number
+of elements of `μ`. The fibre sizes are written out as in StirlingLahAndBellNumbers 3.5. -/
+theorem card_fibreSizes_eq_descFactorial_mul_bell (N X : Type*) [Fintype N] [Fintype X]
+    [DecidableEq X] (μ : Multiset ℕ) (hμ : μ.sum = Fintype.card N) (h0 : 0 ∉ μ) :
+    Nat.card {f : N → X //
+        ((univ : Finset X).val.map fun b ↦ #{a | f a = b}).filter (· ≠ 0) = μ} =
+      (Fintype.card X).descFactorial (Multiset.card μ) * μ.bell := by
   sorry
 
 namespace MvPolynomial

@@ -1150,11 +1150,29 @@ Construct a generic fixed-cohomology one-parameter family with prescribed
 admissible endpoints, at every period cutoff: transverse critical-point slides,
 ordinary trajectory tangency/cancellation, isolated critical birth/death and
 closed-orbit degenerations, with the semi-isolation and good-parameter conditions
-of Hutchings rt3 §2 (good times are rt3 Definition 2.6, p. 220). Consume [HeegaardFloer §1.5 (M.5)](../HeegaardFloer/README.md)'s ordinary local A₂
-fold, relative partial-jet transversality and signed elementary chain change.
+of Hutchings rt3 §2 (good times are rt3 Definition 2.6, p. 220). Consume [CerfTheory](../CerfTheory/README.md)'s ordinary local A₂ fold (§2.2,
+the family normal form), its birth–death genericity for exact families α_t=df_t
+(§2.5, closed manifolds), and [HeegaardFloer §1.5 (M.5)](../HeegaardFloer/README.md)'s signed
+elementary chain change.
 Construct the closed-one-form specialization using local exact potentials
 and exact cutoff perturbations, retaining the global cohomology class,
-period cutoffs and cover/lift comparisons. Choose the metric Euclidean in
+period cutoffs and cover/lift comparisons. In a nonzero class α_t has no global
+potential, and a local potential on a chart need not stay fixed in t near the chart's
+boundary, so it is a path in no triad space of CerfTheory §2.5. There take birth–death
+genericity chart by chart from the pinned Tau Ceti's relative genericity
+`TauCeti.exists_eqOn_zero_and_norm_lt_hasBirthDeathCriticalPointsOn_sub_mul_cubicPerturbation`:
+subtract from the local potential a small polynomial of degree at most three times a
+cutoff in t and a bump function in x, which changes α_t by an exact form, leaves the
+family unchanged near the ends and leaves only birth–death degeneracies on the chart's
+compact piece; keep that property on the charts already treated by
+`TauCeti.HasBirthDeathCriticalPointsOn.exists_pos_forall_hasBirthDeathCriticalPointsOn`;
+the degenerate zeros are then finitely many on each compact piece, hence isolated
+(`TauCeti.HasBirthDeathCriticalPointsOn.finite_setOf_fderiv_eq_zero_and_not_isNondegenerateCriticalPoint`).
+In the chart of CerfTheory §2.2 the local potential is
+`c(t)+x₁³+σ(t)x₁−Σ_(j=2)^i x_j²+Σ_(j>i)x_j²`, with σ(t₀)=0 and σ′(t₀)≠0.
+Drop c(t), which d_x does not see, rescale x₁ by 3^(1/3) and the quadratic coordinates
+by √2, and reparametrize t increasingly near t₀ so that 3^(−1/3)σ becomes ±(t−t₀), the
+sign being that of σ′(t₀) (+ a death, − a birth). Choose the metric Euclidean in
 the resulting Cerf chart and pin the potential and positive metric dual
 with precisely that local normalization:
 `α_t=d(x₁³/3 ± (t−t₀)x₁ − Σ_(j=2)^i x_j²/2 + Σ_(j>i)x_j²/2)` and
@@ -1186,7 +1204,7 @@ The API includes:
 - In the normal form with sign + and t<t₀, −V_t has x₁-component (t₀−t)−x₁², so the single connecting trajectory runs along the x₁-axis from the index-i point x₁=−√(t₀−t) to the index-(i−1) point x₁=√(t₀−t), with elementary coefficient ±1.
 - At a closed-orbit-only degeneration CN and ζ are unchanged: by §5.2's cubic Check the total local index is −1 before and after.
 
-*Needs:* Layers 1–5; HeegaardFloer §1.5 (M.5) and F0; DifferentialGeometry relative exact perturbations.
+*Needs:* Layers 1–5; CerfTheory §§2.2 and 2.5; Tau Ceti `TauCeti.exists_eqOn_zero_and_norm_lt_hasBirthDeathCriticalPointsOn_sub_mul_cubicPerturbation`, `TauCeti.HasBirthDeathCriticalPointsOn.exists_pos_forall_hasBirthDeathCriticalPointsOn` and `TauCeti.HasBirthDeathCriticalPointsOn.finite_setOf_fderiv_eq_zero_and_not_isNondegenerateCriticalPoint`; HeegaardFloer §1.5 (M.5) and F0; DifferentialGeometry relative exact perturbations.
 
 ### 6.2 Self-slides and all-order cancellation
 
@@ -1748,6 +1766,8 @@ MorseTheory M1–M4 and M6 own ordinary critical-point theory and compact-band M
 topology. HeegaardFloer Lane M owns ordinary Morse moduli and continuation; §2.8
 (F0.6) owns generic return germs, section transitions and derivative conjugacy.
 Layer 5 applies those germs to −α♯ and develops their index and zeta invariants.
+CerfTheory §2.2 owns the family normal form at a birth–death point and §2.5 birth–death
+genericity for paths of functions.
 DifferentialGeometry Layers 0–3, 5–6, 8, 10 and 12 own forms, flows, integration,
 period comparison, degree and metrics. AlgebraicTopology Stages 1–7 and
 GeometricTopology Layers 1, 3–5 and 11 own the topological and smooth suppliers
@@ -2046,6 +2066,28 @@ modelled on a finite-dimensional real normed space, which in top degree with int
 coefficients is the orientation local system
 (AlgebraicTopology/Singular/LocalHomology/System.lean).
 
+For §6.1's birth–death genericity in a nonzero class consume, for a one-parameter family
+f_t of functions on a finite-dimensional real normed space and a compact set K of pairs
+(t, x): the predicate `TauCeti.HasBirthDeathCriticalPointsOn`, that at every point of K
+where x is critical for f_t the derivative of (t, x) ↦ d(f_t)_x is onto and
+D³(f_t)_x(v, v, v) ≠ 0 for every nonzero v in the kernel of the Hessian; its persistence
+`TauCeti.HasBirthDeathCriticalPointsOn.exists_pos_forall_hasBirthDeathCriticalPointsOn`,
+that when the differential d(f_t)_x, the derivative of (t, x) ↦ d(f_t)_x, and the Hessian
+and third derivative of f_t along unit vectors are continuous on K, some δ > 0 keeps the
+property on K for every family whose four corresponding derivatives are within δ of those
+of f at every point of K; the finiteness
+`TauCeti.HasBirthDeathCriticalPointsOn.finite_setOf_fderiv_eq_zero_and_not_isNondegenerateCriticalPoint`,
+that if f has the property on K and is jointly C³ at every point of K, only finitely many
+points of K are degenerate critical points
+(Analysis/Calculus/Morse/Cerf/Persistence.lean); and the relative genericity
+`TauCeti.exists_eqOn_zero_and_norm_lt_hasBirthDeathCriticalPointsOn_sub_mul_cubicPerturbation`
+(Analysis/Calculus/Morse/Cerf/Relative.lean), that if f is jointly C⁴ at every point of K
+and has the property at the points of K whose parameter lies outside (a, b), then for
+a′ < a and b < b′ there is a smooth cutoff χ of t with values in [0, 1], equal to 0
+outside (a′, b′) and to 1 on [a, b], and for every ε > 0 a polynomial p of degree at most
+three without constant term, with coefficients of norm less than ε, for which f_t − χ(t)p
+has the property on K.
+
 For §6.4 consume also smooth triangulations `TauCeti.IsSmoothTriangulation`
 (Geometry/Manifold/SmoothTriangulation/Basic.lean), whose barycentric subdivisions are
 smooth triangulations by
@@ -2117,14 +2159,22 @@ equality that Layer 7 uses are the pinned Tau Ceti theorems above.
 
 Consume Lane M §§1.1–1.5: stable/unstable manifolds, the λ-lemma, broken ordinary
 trajectories, coherent orientations, ordinary Morse/singular comparison and
-continuation. Consume §1.5 (M.5) for the relative A₂ fold and signed elementary
-chain change. Consume Lane F0 for Banach-manifold Fredholm/transversality and
+continuation. Consume §1.5 (M.5) for the signed elementary chain change. Consume Lane F0 for Banach-manifold Fredholm/transversality and
 §2.8 (F0.6) for C^k local return germs, k≥1, including reverse branches,
 section conjugacy, all positive iterates and the normal-derivative comparison.
 The latter uses a compact periodic orbit, not a complete flow or compact ambient
 manifold. Layer 5's fixed-cohomology perturbations must preserve closedness.
 Consume §1.9 (M.9)'s Morse Euler/index proof for §7.1's comparison with the
 vector-field Poincaré–Hopf theorem.
+
+### From TauCetiRoadmap.CerfTheory
+
+§2.2 (the family normal form at a birth–death point, the local A₂ fold), a local
+statement applied to the local exact potentials of the generic fixed-cohomology
+one-parameter families of §6.1. §2.5 on closed manifolds (birth–death genericity for
+paths of smooth functions with fixed endpoint germs and Morse ends), for the exact
+families α_t=df_t of §6.1 only; in a nonzero class §6.1 takes birth–death genericity
+from the pinned Tau Ceti chart statements in the Tau Ceti contract above.
 
 ### From TauCetiRoadmap.DifferentialGeometry
 

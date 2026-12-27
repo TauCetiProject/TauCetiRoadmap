@@ -21,7 +21,8 @@ and their simply blocked homologies `GĤ` as bigraded `K`-modules, for every com
 characteristic two; so the integer `τ` read off the `U`-tower of `GH⁻` is a knot invariant. For a
 grid knot, `|τ(K)| ≤ u(K)`, where `u` counts crossing changes; and the `(p, q)` torus knot, for
 coprime positive `p` and `q`, has unknotting number `(p − 1)(q − 1)/2`: the Milnor conjecture, proved
-combinatorially.
+combinatorially. For knots in `S³`, twice `τ` is bounded by twice the slice genus and sharp on torus
+knots, the hypotheses from which GeometricTopology derives the Milnor conjecture.
 
 For plumbings the headline is invariance under Némethi's blow-ups: if `P` is a negative-definite
 plumbing graph of spheres, `k` a characteristic covector and `ε` odd, then the characteristic-two
@@ -633,24 +634,36 @@ grids (`TauCeti.GridDiagram.two_mul_tau_torusLink`, for grid knots
 `TauCeti.GridLink.two_mul_tau_toGridLink_torusLink`); the upper bounds
 `u(T_{P,Q}) ≤ (P − 1)(Q − 1)/2` for `Q ≡ 1 mod P` and for `P = 2`
 (`TauCeti.GridLink.unknottingNumber_toGridLink_torusLink_mul_le`,
-`TauCeti.GridLink.unknottingNumber_toGridLink_torusLink_one_two_mul_le`); and the conditional
-crossing change inequality `TauCeti.GridDiagram.IsKnot.tau_swapColumns_mem_Icc_of_homotopy`, which
-assumes the two crossing-change homotopies. Construct the crossing-change maps of a
+`TauCeti.GridLink.unknottingNumber_toGridLink_torusLink_one_two_mul_le`); and the crossing change
+inequalities `TauCeti.GridDiagram.IsKnot.tau_swapColumns_mem_Icc_of_mem_columnArc` and
+`TauCeti.GridDiagram.IsKnot.tau_swapColumns_mem_Icc_of_notMem_columnArc` for cyclically adjacent
+interleaving columns, one for each crossing sign. Construct the crossing-change maps of a
 cross-commutation `G → G′` of knot grids and prove their homotopy equations (the composites are
 homotopic to multiplication by the variables at the two columns), so that `τ` changes by at most
 one, by the source's rule `τ(K₊) − 1 ≤ τ(K₋) ≤ τ(K₊)` for a change from a positive crossing
 (`K₊`) to a negative one (`K₋`) (Ozsváth–Stipsicz–Szabó, Theorem 6.1.7). Prove
-`natAbs_tau_le_unknottingNumber`: for a grid knot `L` and a field `K` of characteristic two,
+that for a grid knot `L` and a field `K` of characteristic two,
 `|τ(L)| ≤ u(L)` (Corollary 6.1.8). Prove the upper bound
 `u(T_{P,Q}) ≤ (P − 1)(Q − 1)/2` for all coprime `P` and `Q` by explicit crossing changes on the
-standard grids (Lemma 6.3.4), and with it `unknottingNumber_toGridLink_torusLink`, the Milnor
-conjecture: for `p + 1` and `q + 1` coprime the knot presented by `TauCeti.GridDiagram.torusLink p q`
-has unknotting number `pq/2` (Corollary 6.3.3, after Sarkar). Kronheimer and Mrowka
-first proved it with gauge theory; here the proof is combinatorial.
+standard grids (Lemma 6.3.4), and with it the Milnor
+conjecture for grid knots: for `p + 1` and `q + 1` coprime the knot presented by
+`TauCeti.GridDiagram.torusLink p q` has unknotting number `pq/2` (Corollary 6.3.3, after Sarkar).
+This is a statement about the crossing-change graph of grid links, proved with no smooth topology
+by the argument of GeometricTopology §6.6 with the grid unknotting number in place of the slice
+genus. For knots in `S³` the Milnor conjecture, in its slice-genus and unknotting forms, is
+GeometricTopology §6.6's theorem, whose hypotheses §3.10 verifies for `2τ`. Kronheimer and Mrowka
+first proved it with gauge theory.
+
+*In Tau Ceti:* `TauCeti.GridDiagram.unblockedDifferential_crossingChangeHomotopy_add_eq_of_mem_columnArc`,
+`TauCeti.GridDiagram.unblockedDifferential_crossingChangeHomotopy_add_eq_of_notMem_columnArc`,
+`TauCeti.GridDiagram.IsKnot.tau_swapColumns_mem_Icc_of_mem_columnArc`,
+`TauCeti.GridDiagram.IsKnot.tau_swapColumns_mem_Icc_of_notMem_columnArc`,
+`TauCeti.GridLink.IsKnot.natAbs_tau_le_unknottingNumber`, `TauCeti.GridLink.unknottingNumber_toGridLink_torusLink`.
 
 *Needs:* §3.5; Tau Ceti `TauCeti.GridLink.IsCrossingChange`, `TauCeti.GridLink.unknottingNumber`,
 `TauCeti.GridLink.IsCrossingChange.unknottingNumber_le`, `TauCeti.GridDiagram.crossingChangeHomotopy`,
-`TauCeti.GridDiagram.IsKnot.tau_swapColumns_mem_Icc_of_homotopy`, `TauCeti.GridLink.IsKnot.tau`,
+`TauCeti.GridDiagram.IsKnot.tau_swapColumns_mem_Icc_of_mem_columnArc`,
+`TauCeti.GridDiagram.IsKnot.tau_swapColumns_mem_Icc_of_notMem_columnArc`, `TauCeti.GridLink.IsKnot.tau`,
 `TauCeti.GridLink.tau_unknot`, `TauCeti.GridDiagram.two_mul_tau_torusLink`,
 `TauCeti.GridLink.crossingChangeGraph_edist_torusLink_add_le`; §2.2 only to read `u` as the
 unknotting number of the knot in `S³`.
@@ -752,13 +765,28 @@ saddles between them. Prove `|τ(K)| ≤ g_s(K)` for a grid knot, where `g_s` is
 `TauCeti.sliceGenus` of the smooth knot the grid presents (§2.3), through maps on grid homology
 induced by saddle, birth and death moves and the normal form (Corollary 8.1.2, from
 `|τ(K₀) − τ(K₁)| ≤ g` for knots connected by a cobordism of genus `g`, Theorem 8.1.1): the most
-topologically substantial step of the combinatorial line. With the Seifert surface of the positive
-torus knot it gives the combinatorial form of the Kronheimer–Mrowka theorem,
-`g_s(T_{p,q}) = (p − 1)(q − 1)/2`.
+topologically substantial step of the combinatorial line.
 
-*Needs:* §3.5, §3.6; §2.3 (grid diagrams to smooth embeddings); Tau Ceti `TauCeti.sliceGenus`,
-`TauCeti.KnotCobordism`, `TauCeti.KnotCobordism.genus`; KhovanovHomology Layer 7 (the movie
-presentation of a link cobordism); GeometricTopology §4.3 (Seifert surfaces).
+Obtain the Milnor conjecture from GeometricTopology §6.6 by verifying its hypotheses for
+`ν = 2τ`, read as a function of the smooth knot a grid presents (§§2.1–2.3, 3.5). The bound
+`2τ(K) ≤ 2|τ(K)| ≤ 2g_s(K)` is the one above. For the torus values, prove that
+`TauCeti.GridDiagram.torusLink (p − 1) (q − 1)`, for coprime `p, q ≥ 1`, presents the mirror image
+of `TauCeti.torusKnot p q` (§2.3, against GeometricTopology §4.11's braid presentation), so that
+Tau Ceti's `2τ = −(p − 1)(q − 1)` on that grid and `τ(m(K)) = −τ(K)` (§3.8) give
+`2τ(T_{p,q}) = (p − 1)(q − 1)`. GeometricTopology §6.6's
+`sliceGenus_torusKnot_of_le_two_mul_sliceGenus` then gives `g_s(T_{p,q}) = (p − 1)(q − 1)/2`, the
+Kronheimer–Mrowka theorem, and `u(T_{p,q}) ≥ (p − 1)(q − 1)/2`. The cobordism bound of Theorem
+8.1.1 and the torus values also give, by GeometricTopology §6.6, `2τ(K) = 2g_s(K) = 2g(K) = 1 + k − n`
+for a knot `K` that is the closure of a positive braid word with `n` strands and `k` letters, and
+Livingston's values on knots bounding subsurfaces of torus knot Seifert surfaces. That `2τ` is a
+slice-torus invariant also needs its additivity under connected sum, which is not a target here.
+
+*Needs:* §3.5, §3.6, §3.8; §§2.1–2.3 (grid diagrams to smooth embeddings, the torus grids as
+braid closures); Tau Ceti `TauCeti.sliceGenus`, `TauCeti.KnotCobordism`,
+`TauCeti.KnotCobordism.genus`, `TauCeti.torusKnot`, `TauCeti.GridDiagram.two_mul_tau_torusLink`;
+KhovanovHomology Layer 7 (the movie presentation of a link cobordism); GeometricTopology §4.3
+(Seifert surfaces), §4.11 (torus knots), §6.1 (invariance of `g_s` under concordance, hence under
+isotopy), §6.6 (the Milnor conjecture from a sharp slice bound).
 
 **Checks.**
 - For the positive `T_{3,4}`, `τ = 3` and a Seifert surface of genus `(3 − 1)(4 − 1)/2 = 3` give
@@ -835,7 +863,9 @@ Layer 2 only in §§3.4, 3.7, 3.8, 3.9 and 3.10, for statements about the presen
 the whole grid library listed in the supplier contracts, including the Alexander-graded
 invariance of `GH⁻` and of `τ`, and the knot cobordisms with their genus. GeometricTopology
 §§4.1, 4.3, 4.4 and 6.2 for the mirror, the Seifert genus, the Alexander polynomial and the
-signature. KhovanovHomology K7 in §3.10, for movie presentations of cobordisms.
+signature, and §§4.11, 6.1 and 6.6 in §3.10, for torus knots, the concordance invariance of the
+slice genus and the Milnor conjecture from a sharp slice bound. KhovanovHomology K7 in §3.10, for
+movie presentations of cobordisms.
 
 ## Layer 4: lattice homology (Lane L)
 
@@ -1330,7 +1360,7 @@ polynomial of links and the comparisons of Layer 2; grid homology beyond what Ta
 invariance of `GH⁻` and `GĤ`, the stabilization formula for `GH̃`, link invariance and the link
 module, the crossing-change maps, `|τ| ≤ u`, the Milnor conjecture for grid knots, the symmetries
 and the genus bound, the skein sequence and thinness, the normal form of knot cobordisms and the
-slice-genus bound, the Legendrian and transverse invariants, integer coefficients and the filtered
+slice-genus bound with the verification for `2τ` of the hypotheses of GeometricTopology §6.6, the Legendrian and transverse invariants, integer coefficients and the filtered
 theory; lattice homology in the four models of Layer 4 with their comparisons, the blow-up
 invariance, the correction-term identity and Seifert-fibered plumbings; and the stable combinatorial
 `HF̂` of Layer 5 with its Reidemeister–Singer reconciliation.
@@ -1355,7 +1385,8 @@ space and `S¹ × S²` diagrams. The exact declarations are listed under the sup
 
 - The knot theory of `S³` (link types, diagrams, braid closures, Seifert surfaces, the Alexander
   polynomial of a knot and the one-variable polynomial of links, the unknotting number) is
-  GeometricTopology Layer 4's, link exteriors its Layer 5.1's and the prime decomposition of
+  GeometricTopology Layer 4's, the derivation of the Milnor conjecture for knots in `S³` from any
+  invariant bounded by twice the slice genus and sharp on torus knots is its §6.6's, link exteriors its Layer 5.1's and the prime decomposition of
   three-manifolds its §8.2's; the ordinary Morse and handle foundation is MorseTheory Layers 1–2's,
   and the movie presentation of link cobordisms KhovanovHomology K7's. All are consumed as stated
   in the supplier contracts.
@@ -1490,9 +1521,10 @@ Paths are under `TauCeti/`. Each item is assumed as stated in the layers.
   `TorusLink/UnknottingNumber.lean`): `TauCeti.GridDiagram.IsCrossCommutation`,
   `TauCeti.GridLink.IsCrossingChange`, `TauCeti.GridLink.unknottingNumber` (the distance to the
   unknot in the crossing change graph, `ℕ∞`), `TauCeti.GridLink.IsCrossingChange.unknottingNumber_le`,
-  `TauCeti.GridDiagram.crossingChangeHomotopy` (its homotopy equation not proved),
-  `TauCeti.GridDiagram.IsKnot.tau_swapColumns_mem_Icc_of_homotopy` (conditional on the two
-  homotopies), `TauCeti.GridLink.crossingChangeGraph_edist_torusLink_add_le`,
+  `TauCeti.GridDiagram.crossingChangeHomotopy`,
+  `TauCeti.GridDiagram.IsKnot.tau_swapColumns_mem_Icc_of_mem_columnArc`,
+  `TauCeti.GridDiagram.IsKnot.tau_swapColumns_mem_Icc_of_notMem_columnArc`,
+  `TauCeti.GridLink.crossingChangeGraph_edist_torusLink_add_le`,
   `TauCeti.GridLink.unknottingNumber_toGridLink_torusLink_mul_le`,
   `TauCeti.GridLink.unknottingNumber_toGridLink_torusLink_one_two_mul_le`,
   `TauCeti.GridLink.unknottingNumber_toGridLink_torusLink_two_three_le_three`,
@@ -1553,7 +1585,11 @@ Paths are under `TauCeti/`. Each item is assumed as stated in the layers.
 Reidemeister's theorem and braid closures; §4.3 Seifert surfaces, the Seifert genus and the Seifert
 form; §4.4 the Alexander module and Alexander polynomial of a knot and the one-variable polynomial
 of links, from which §2.3 builds the multivariable polynomial; §4.7.1 the unknotting number `u(K)`;
-Layer 5.1 the exterior of a link; §6.2 the signature; §8.2 the Kneser–Milnor prime decomposition
+§4.11 torus knots and their braid presentation; Layer 5.1 the exterior of a link; §6.1 the
+invariance of the slice genus under concordance, hence under isotopy, used in §3.10; §6.2 the
+signature; §6.6 the Milnor conjecture from a sharp slice bound
+(`sliceGenus_torusKnot_of_le_two_mul_sliceGenus`) and the consequences of the cobordism bound and
+the torus values, used in §3.10; §8.2 the Kneser–Milnor prime decomposition
 of closed oriented three-manifolds, used in §5.5. Assumed as stated there.
 
 ### From TauCetiRoadmap.KhovanovHomology

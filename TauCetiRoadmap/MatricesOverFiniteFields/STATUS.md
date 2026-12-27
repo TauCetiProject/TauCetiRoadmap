@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"MatricesOverFiniteFields","to_sha":"f5dcd9f0769ee52f239c814bed2c5e5ada20dfb5","ts":"2026-12-26T00:27:27Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"GL(V) acting on flags with GL_n ⧸ B ≅ flags and partial-flag stabilizers (§1.3), Schubert cells on flags, and the trace-zero count (§1.5)","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","remaining":"torsion-module automorphism counts over a PID, Hall's identity over a PID, Euler's product, centralizers, the cycle index and its specializations","state":"partial"}],"readme_sha":"f4683871311b5b4f109ed3f8a63e77b25511a47c3bb1b8c6800cb1c8f1535927","roadmap":"MatricesOverFiniteFields","to_sha":"f5dcd9f0769ee52f239c814bed2c5e5ada20dfb5"}-->
+# Status: MatricesOverFiniteFields
+
+This file documents the status of the MatricesOverFiniteFields roadmap up until `f5dcd9f` (2026-12-26T00:27:27Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 1 is mostly done: the subspace, complement, flag and adapted-basis counts, the order of GL_n(𝔽_q) from flags, and the Bruhat decomposition over every field with uniqueness, relative positions and double-coset sizes. Layer 1 still lacks the action of the general linear group on flags (§1.3) and the trace-zero count (§1.5). Layer 2 has not begun. Layer 3 has only a partition identity of Hall type.
+
+### Named results
+
+- **The Bruhat decomposition with uniqueness**: over any field, 𝔽_2 included, every invertible matrix lies in the double coset B P_w B of exactly one permutation matrix, with no Tits-system hypothesis ([`existsUnique_mem_doubleCoset_permutationGL`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Diagonal/Bruhat.html#TauCeti.existsUnique_mem_doubleCoset_permutationGL)).
+- **Bruhat cells as relative positions**: g lies in B P_w B exactly when dim(E_j ∩ g E_i) = #{l < i : w(l) < j} for the standard flag E ([`mem_doubleCoset_permutationGL_iff_finrank`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Diagonal/RelativePosition.html#TauCeti.mem_doubleCoset_permutationGL_iff_finrank)).
+- **The size of a Bruhat double coset**: |B P_w B| = |R|^(n choose 2) |Rˣ|^n |R|^ℓ(w), with ℓ the Coxeter length ([`natCard_doubleCoset_permutationGL_eq_pow_length`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/UpperUnitriangular/BruhatCell.html#TauCeti.natCard_doubleCoset_permutationGL_eq_pow_length)).
+- **The order of GL_n(𝔽_q) through flags**: |GL_n(𝔽_q)| = q^(n choose 2) (q − 1)^n [n]_q!, the number of bases adapted to one complete flag times the number [n]_q! of complete flags ([`natCard_GL_eq_mul_qFactorial`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Card.html#TauCeti.natCard_GL_eq_mul_qFactorial), with [`card_flag_submodule`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Submodule/Flag/Card.html#TauCeti.card_flag_submodule)).
+- **Partial flags and Gaussian multinomials**: the chains of subspaces of a given type number the Gaussian multinomial coefficient [n; a_0, …, a_k]_q ([`card_partialFlag_eq_qMultinomial`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Submodule/Flag/Card.html#TauCeti.card_partialFlag_eq_qMultinomial)).
+
+### Notable definitions and infrastructure
+
+- **Complete flags as sequences of subspaces**: complete flags of an n-dimensional space correspond to strictly increasing sequences V_0 < ⋯ < V_n with dim V_i = i. It bridges Mathlib's maximal chains and the counting arguments ([`Submodule.flagEquiv`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Submodule/Flag/Basic.html#Submodule.flagEquiv)).
+- **Pivots relative to a flag**: the dimensions at which W ⊓ b.flag jumps. They turn Bruhat-coset membership into a combinatorial condition and drive the relative-position theorem ([`Module.Basis.flagPivots`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Basis/Flag.html#Module.Basis.flagPivots)).
+- **The normal form of GL_n ⧸ B**: (w, j) ↦ j P_w B is a bijection from pairs of a permutation and an element of U_w onto the quotient. It gives Stanley's canonical bases and the cell decomposition of the quotient ([`sigmaUnitriangularInversionGroupEquivQuotient`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/UpperUnitriangular/BruhatCell.html#TauCeti.sigmaUnitriangularInversionGroupEquivQuotient)).
+
+### Roadmap coverage
+
+Layer 1 is partial, with three of its five sections complete. §1.1 is done: there are interval counts ([`card_submodule_Icc_finrank_eq_gaussianBinomial`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Submodule/CardFinrank.html#TauCeti.card_submodule_Icc_finrank_eq_gaussianBinomial)), the q^(k(n−k)) complements ([`Submodule.natCard_isCompl`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Submodule/CardFinrank.html#Submodule.natCard_isCompl)), and the count of linearly independent k-tuples ([`natCard_linearIndependent`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/LinearIndependent/Card.html#TauCeti.natCard_linearIndependent)). That last count is not separately restated for injective linear maps. §1.2 is done. §1.3 is partial: |B| and its index [n]_q! are there, but I found no action of GL(V) on flags, no transitivity or stabilizer statement, and no bijection GL_n ⧸ B ≅ flags, for complete or partial flags. §1.4 is done on the quotient GL_n ⧸ B, which is the disjoint union of its Bruhat cells; Schubert cells as sets of flags wait on the §1.3 bijection. §1.5, the trace-zero count, has not begun. Layer 2 is untouched: searches for an orbit type of an endomorphism, the classification of similarity classes by it, and the count Σ_λ q^ℓ(λ) of conjugacy classes found nothing. Layer 3 is partial at most. The tree holds Hall's identity for partitions, weights q^(Σ(λ′_i)²)/∏(q; q)_(m_i), with a finite form ([`Nat.Partition.sum_pow_div_prod_qPochhammer_eq`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/Partition/HallIdentity.html#Nat.Partition.sum_pow_div_prod_qPochhammer_eq)). I have not checked whether this covers §3.2's identity in every commutative ring. Nothing was found for the rest of Layer 3.
+
+## The frontier
+
+- **General linear group acting on flags (§1.3)**: the action of GL(V) on complete flags, its transitivity, the stabilizer of b.toFlag, and the bijection GL_n ⧸ B ≅ flags. Also needed: partial flags and their block-triangular stabilizer. The bijection would carry the cell decomposition of GL_n ⧸ B to Schubert cells of flags.
+- **Invertible matrices of trace zero (§1.5)**: the factorization g = j P_w b of double-coset elements and the coset sizes are in place. What remains is the recursion for unit tuples summing to zero, equidistribution of the trace on every cell other than B, and the formula for γ_0(n, q).
+- **Automorphisms of finite torsion modules over a PID (§3.1)**: the injective-map and automorphism counts for ⊕ R/(f^(e_i)). It needs nothing from Layer 2 and underlies Hall's identity over a PID and the centralizers of §3.3.
+- **The orbit type of an endomorphism (§2.1)**: Layer 2 starts here, and the classification, the conjugacy-class count, and Layer 3's centralizers and cycle index all depend on it.
+- **Hall's identity over a PID and Euler's product (§3.2)**: the partition identity is available. What remains is the mass identity over every residue field, Euler's product in 𝕜⟦x⟧, and confirming that the identity is stated in the generality §3.2 asks for.

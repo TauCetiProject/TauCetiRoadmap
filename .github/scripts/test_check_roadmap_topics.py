@@ -64,10 +64,11 @@ class CheckRoadmapTopicsTest(unittest.TestCase):
         self.roadmap("TauCetiRoadmap/Delta",
                      'topic = "math.PR"\nfacades = ["TauCeti.Probability.DeFinetti", "TauCeti.«A b».C"]\n')
         self.roadmap("TauCetiRoadmap/Epsilon", 'topic = "math.PR"\nfacades = []\nid = "EpsilonPrime"\n')
+        self.roadmap("TauCetiRoadmap/Zeta", 'topic = "math.AG"\ncore = true\n')
         (self.root / "TauCetiRoadmap" / "Scratch").mkdir()  # no README, so not a roadmap
         code, output, _ = self.run_check()
         self.assertEqual(code, 0, output)
-        self.assertIn("Roadmap topics valid (5 roadmaps).", output)
+        self.assertIn("Roadmap topics valid (6 roadmaps).", output)
 
     def test_missing_in_either_root(self) -> None:
         self.roadmap("TauCetiRoadmap/Alpha", None)
@@ -93,6 +94,8 @@ class CheckRoadmapTopicsTest(unittest.TestCase):
             "FacadeRoot": ('topic = "math.NT"\nfacades = ["TauCeti"]\n', "'TauCeti' is not a TauCeti module"),
             "FacadeNumber": ('topic = "math.NT"\nfacades = [3]\n', "3 is not a TauCeti module name"),
             "FacadeTwice": ('topic = "math.NT"\nfacades = ["TauCeti.A", "TauCeti.A"]\n', "lists a module twice"),
+            "CoreFalse": ('topic = "math.NT"\ncore = false\n', "`core` is `true` or absent"),
+            "CoreString": ('topic = "math.NT"\ncore = "true"\n', "`core` is `true` or absent"),
             "Table": ('[topic]\ncode = "math.NT"\n', "must be a string"),
             "Number": ("topic = 3\n", "must be a string"),
             "List": ('topic = ["math.NT"]\n', "must be a string"),

@@ -1,2 +1,3 @@
 topic = "math.CA"
 facades = ["TauCeti.Analysis.Fourier.STFT.Moyal"]
+core = true

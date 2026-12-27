@@ -29,8 +29,9 @@ interpretation of the residue field and value group, and the finitely ramified A
 SaturationAndQuantifierElimination, which supplies saturated extensions, model completeness,
 quantifier elimination tests, the theory of `ℤ`-groups and decidability; and on
 LocalFieldsRamificationPartII, which supplies henselization, coarsening and Krasner's lemma. It
-feeds two planned roadmaps of the same series: GaloisCharacterizationOfPadicallyClosedFields,
-which proves the converse of Layer 7, and CiFieldsAndArtinsConjecture. It is the general form of
+feeds GaloisCharacterizationOfPadicallyClosedFields, which proves the converse of Layer 7 for
+`ℚ_p` (`G_K ≅ G_{ℚ_p}` implies `K ≡ ℚ_p`), and the planned roadmap CiFieldsAndArtinsConjecture of
+the same series. It is the general form of
 the Macintyre elimination that LogicAndDefinabilityInNumberTheory states over a fixed finite
 extension of `ℚ_p`.
 
@@ -498,12 +499,12 @@ Layer 3.
 
 ## Downstream consumers
 
-GaloisCharacterizationOfPadicallyClosedFields and CiFieldsAndArtinsConjecture are planned roadmaps
-of the same series.
+CiFieldsAndArtinsConjecture is a planned roadmap of the same series.
 
-- **GaloisCharacterizationOfPadicallyClosedFields.** Layer 7 as the direction it reverses: a field
-  whose absolute Galois group is an open subgroup of `G_{ℚ_p}` is p-adically closed. Layer 5's
-  uniqueness and definability of the p-valuation (Thm. 6.15).
+- **GaloisCharacterizationOfPadicallyClosedFields.** Layer 7 for the easy direction of its Main
+  Theorem, `K ≡ ℚ_p ⇒ G_K ≅ G_{ℚ_p}`, and §§1.1, 3.3 for the fields elementarily equivalent to
+  `ℚ_p`: the p-adically closed fields of p-rank `1`; for each, the relative algebraic closure of
+  `ℚ` is the henselization of `ℚ` at `p`. It proves the converse, `G_K ≅ G_{ℚ_p} ⇒ K ≡ ℚ_p`.
 - **CiFieldsAndArtinsConjecture.** Layer 3 for the models of `Th(ℚ_p)` and their fixed-prime
   theory.
 - **LogicAndDefinabilityInNumberTheory.** Its §2.2 states Macintyre's elimination over a fixed
@@ -538,7 +539,10 @@ Boundaries:
   dimension theory over a fixed finite extension of `ℚ_p` in its language with coefficients from
   `F`, and the Denef–Pas language.
 - **MassFormula** owns the counting and finiteness of totally ramified extensions of a local field.
-- The converse of Layer 7, the Galois characterization, is GaloisCharacterizationOfPadicallyClosedFields'.
+- The converse of Layer 7 for `ℚ_p`, that `G_K ≅ G_{ℚ_p}` implies `K ≡ ℚ_p`, is
+  GaloisCharacterizationOfPadicallyClosedFields'. The converse for finite extensions `F ≠ ℚ_p`, that
+  `G_K` isomorphic to an open subgroup of `G_{ℚ_p}` implies `K` p-adically closed, is not built in
+  either roadmap.
 - Real closed fields are RealAlgebraicGeometry's; nothing about orderings is treated here.
 
 ## Exact supplier contracts
