@@ -309,7 +309,8 @@ noncomputable def compatible (R : Type u) [CommRing R] : Submodule R (ι → R) 
     exact ⟨fun i j h => congrArg (fun b : R => a • b) (hx.1 i j h),
       fun i hi => by simp [hx.2 i hi]⟩
 
-/-- Component coordinates read off the entries of any representative. -/
+/-- Auxiliary coordinate step for §4.4. Read a class value on any representative.
+The tree application separately identifies these classes with overlap components. -/
 theorem componentCoordinates (R : Type u) [CommRing R] :
     ∃ e : compatible s bad R ≃ₗ[R] (Allowed s bad → R),
       ∀ (x : compatible s bad R) (c : Allowed s bad) (i : ι),

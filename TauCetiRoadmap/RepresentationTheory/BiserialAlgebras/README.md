@@ -181,15 +181,20 @@ Sources: [Kr91, admissible triples and lemma on pp.189–190, Theorem and proof 
 
 ### 4.3 Tree modules over zero-relation algebras
 
+<a id="layer-4-special-biserial-modules-and-their-homomorphisms"></a>
+[Layer 4 overview and classification](#layer-4-tree-modules-and-the-representation-theory-of-special-biserial-algebras)
+
 In §§4.3–4.4 let C = 𝕜Q/I be a finite admissible monomial presentation over any field. Allow arbitrary valencies in Q. A tree winding is a quiver map F from a nonempty finite oriented tree S to Q, injective separately on arrows entering each vertex and on arrows leaving it. Take the underlying undirected graph with edge multiplicities retained. Require that no directed path of S maps into I. Give the equivalent test using the forbidden path generators. Isomorphisms are quiver isomorphisms over Q.
 
-At i take the free space on the vertices x with F(x) = i. An arrow α acts on eₓ by eᵧ if x → y lifts α, and by zero otherwise. Prove the path lifting formula, annihilation by I, the dimension vector formula and compatibility with change of tree representative. Transport the representation to a left C-module M(F). The path test is necessary as well as sufficient. Here “tree module” means a module isomorphic to such a push-down. A basis with tree-shaped coefficient quiver alone need not satisfy the two local injectivity conditions.
+At i take the free space on the vertices x with F(x) = i. An arrow α acts on eₓ by eᵧ if x → y lifts α, and by zero otherwise. Prove the path lifting formula, annihilation by I, the dimension vector formula and compatibility with change of tree representative. Use the representation–module equivalence for 𝕜Q. Prove the descent here. Since I acts by zero, the action map factors uniquely through C = 𝕜Q/I, giving the left C-module M(F). A linear map commutes with the induced actions exactly when it commutes with the original actions, by surjectivity of the quotient map. The path test is necessary as well as sufficient. Here “tree module” means a module isomorphic to such a push-down. A basis with tree-shaped coefficient quiver alone need not satisfy the two local injectivity conditions.
 
 Identify successor-closed subtrees with the corresponding coordinate submodules and predecessor-closed subtrees with coordinate quotients. More generally split a closed forest into the direct sum on its components. Prove that line windings give exactly the words of §3.1 up to reversal, including the point. Over a string algebra any trivalent vertex would give either three arrows on one side or two allowed continuations or predecessors of one arrow. Deduce that every tree winding there is a line.
 
 For the coordinate construction and the tree–tree Hom calculation below, give the same formulas over a commutative ring with finite free vertex modules and monomial relations. Work directly with representations for this version. No splitting or field hypothesis enters the coefficient equations.
 
-*Needs:* §0.1 and QuiverRepresentations Layer 3 for bound representations, §3.1 for the line comparison and §2.1 for the valency argument. Use the winding condition of §4.2. Source [Kr91, pp. 187–188]. The base-ring version follows by the indicated coordinate calculation.
+*Needs:* §§0.1, 2.1, 3.1 and 4.2 for the presentation, valency, lines and windings. QuiverRepresentations §1.1 supplies the equivalence for path algebras and §3.2 supplies admissible presentations.
+
+Sources: [Kr91, pp. 187–188]. The base-ring version follows by the indicated coordinate calculation.
 
 ### 4.4 Common subtrees and graph maps
 
@@ -203,13 +208,17 @@ Compute gᵥ ∘ gᵤ by intersecting the two projected subtrees in the middle t
 
 For a tree and a primitive cyclic winding over the same monomial presentation, in either order, use the band construction of §3.1 with the same path test. Each matched component embeds on the tree side and is a line since it immerses in the cycle. Allow repeated positions on the cycle side. Prove the §4.2 block formula with one unrestricted linear map per admissible component by propagation along this line. Do not impose a monodromy equation on an open overlap.
 
-*Needs:* §§3.1, 4.2–4.3, finite trees, finite sums and matrix multiplication. Sources [CB89M, pp. 259–263] for tree maps and [Kr91, pp. 189–193] for admissible triples and block propagation. The product and nilpotence arguments above are deductions.
+*Needs:* §§3.1, 4.2–4.3, finite trees, finite sums and matrix multiplication.
+
+Sources: [CB89M, pp. 259–263] for tree maps and [Kr91, pp. 189–193] for admissible triples and block propagation. The product and nilpotence arguments above are deductions.
 
 ### 4.5 Endomorphism rings and bricks
 
 Call a nonzero module a brick when its endomorphism ring is a division ring. For a tree winding over a field prove that this is equivalent to having only the diagonal admissible self-overlap, by §4.4. Apply this to strings. For a primitive oriented band b put Xᵣ = M(b,𝕜[t]/(fʳ)) as in §3.1, with r ≥ 1 and f monic irreducible with f(0) ≠ 0. For Xᵣ prove that its endomorphism residue field is K = 𝕜[t]/(f). Use the band filtration functor of Layer 3 to recover the parameter maps and reflect isomorphisms on the chosen band family. The open self-overlaps factor through strings and lie in the radical. Prove that the full-period coefficient modulo f induces the stated residue isomorphism. Deduce that Xᵣ is a brick exactly when r = 1 and there is no admissible open self-overlap. Check the exceptional P = Aeᵢ by testing eᵢ(rad A)eᵢ = 0.
 
-*Needs:* §§2.2, 3.1–3.3, 4.1–4.4 and ArtinAlgebras §§0.1–0.6. The brick criteria follow from the overlap decomposition and the endomorphism radical.
+*Needs:* §§2.2, 3.1–3.3, 4.1–4.4 and ArtinAlgebras §§0.1–0.6.
+
+The brick criteria follow from the overlap decomposition and the endomorphism radical.
 
 ### 4.6 Minimal presentations, syzygies and the transpose
 
@@ -219,11 +228,13 @@ From here on let A be elementary special biserial. Work over A itself, and apply
 
 Take the cover of ΩX and compose with its inclusion to get d₁ in a minimal presentation P₁ → P₀ → X → 0. Compute the right module Tr X as the cokernel of Hom_A(d₁,A). Compute D Tr X from these matrices, returning zero on projectives. Lift morphisms to projective presentations and prove independence of the lift modulo maps through injectives.
 
-**Iteration.** Prove that the first n with ΩⁿX projective is the projective dimension for nonzero X, with infinity if none exists. For an orbit contained in a finite list of indecomposable types closed under syzygy summands, compute the multiplicity transition matrix. Use the directed graph of its nonzero entries. A reachable cycle gives infinite projective dimension, otherwise compute the longest path from X. Distinguish repetition of a summand from repetition of the entire multiplicity vector. Prove that equality of two nonzero vectors along the orbit gives eventual periodicity, with least period given by the first return on the cycle.
+**Iteration.** Prove that the first n with ΩⁿX projective is the projective dimension for nonzero X, with infinity if none exists. For an orbit contained in a finite list of indecomposable types closed under syzygy summands, compute the multiplicity transition matrix. Draw an edge U → V whenever V occurs in ΩU. Include projective types as sinks and count edges, so a nonzero projective first syzygy gives length one. A reachable cycle gives infinite projective dimension, otherwise compute the longest path from X. Distinguish repetition of a summand from repetition of the entire multiplicity vector. Prove that equality of two nonzero vectors along the orbit gives eventual periodicity, with least period given by the first return on the cycle.
 
 For B reduce the iteration to a finite list from the second syzygy onwards. Prove from the arm description that the first syzygy of a string is a sum of uniserial path tails and two-arm strings generated at a meeting. For a band only meetings occur. At the next step the kernel over each such cyclic module is a sum of principal left ideals generated by nonzero paths, by taking the minimal paths killing its generator. Prove closure for these ideals by the same prefix rule. For A keep the actual binomial identifications in the iteration. No finiteness of arbitrary A-orbits is assumed.
 
-*Needs:* §§0.1, 2.2, 3.1–3.3, 4.1 and ArtinAlgebras §§1.5 and 4.1–4.2. The path and iteration rules are deductions from these presentations and minimal covers.
+*Needs:* §§0.1, 2.2, 3.1–3.3, 4.1 and ArtinAlgebras §§4.1–4.2.
+
+The path and iteration rules are deductions from these presentations and minimal covers.
 
 ### 4.7 Almost-split sequences over string algebras
 
@@ -248,7 +259,9 @@ with column (π,j) and row (j,−π). Prove exactness, nonsplitting and the almo
 
 For the proof use the PID calculation for cyclic overlaps. Maps from a shorter primary block factor through j, maps from a longer one through π, and nonunits at equal length through multiplication by f. Lift every open overlap through the surjection on coefficient spaces at one position and propagate. Use the residue-field computation of §4.5 to detect units and nonsplitting. Deduce minimality from the indecomposable kernel and nonsplitting. This covers r = 1 and inseparable f as well.
 
-*Needs:* §§2.2, 3.1–3.3, 4.1–4.2, 4.5–4.6, ArtinAlgebras §§3.3 and 4.1–4.3, finite-dimensional duality and the elementary divisor theorem. Source [BR87, pp. 162–166 for filtration functors and bands, pp. 166–173 for the canonical string sequences]. The incoming rule uses traversal order and the dual of the starting-sequence description.
+*Needs:* §§2.2, 3.1–3.3, 4.1–4.2, 4.5–4.6, ArtinAlgebras §§3.3 and 4.1–4.3, finite-dimensional duality and the elementary divisor theorem.
+
+Sources: [BR87, pp. 162–166 for filtration functors and bands, pp. 166–173 for the canonical string sequences]. The incoming rule uses traversal order and the dual of the starting-sequence description.
 
 ### 4.8 Almost-split sequences over special biserial algebras
 
@@ -264,7 +277,9 @@ with column (i,q) and row (π,−h) is almost split. Identify the kernel by the 
 
 Conclude that these two lists exhaust the almost-split sequences up to isomorphism. Give the boundary maps rad P → P and P → P/soc P for projective and injective endpoints, respectively, with the corresponding formulas for all other indecomposable projectives and injectives. Bound the number of indecomposable middle summands by three, counted with multiplicity. Compare each first term with D Tr computed over A in §4.6. In particular identify D Tr_A(P/S) with rad P even though Tr_B(P/S) vanishes.
 
-*Needs:* §§2.2, 4.1, 4.6–4.7 and ArtinAlgebras §§3.3 and 4.1–4.3. This is a deduction from the socle reduction and the indicated lifting argument. No symmetry or self-injectivity of A is assumed.
+*Needs:* §§2.2, 4.1, 4.6–4.7 and ArtinAlgebras §§3.3 and 4.1–4.3.
+
+This is a deduction from the socle reduction and the indicated lifting argument. No symmetry or self-injectivity of A is assumed.
 
 ### 4.9 Irreducible maps, mesh relations and band tubes
 
@@ -276,7 +291,9 @@ Prove the row components from copies of X give a right F_X-basis and the column 
 
 **Homogeneous tubes.** For each primitive oriented b and irreducible f as in §4.7 prove that the vertices Xᵣ for r ≥ 1 form one whole connected component. Its only arrows are between consecutive indices in both directions, represented by j and π. Each has valuation (1,1) and ground-field dimension degree(f). Identify both residue actions with multiplication in K. Translation fixes each vertex. Prove that the components agree exactly under the rotation and reciprocal identifications of §3.1. Use both almost-split maps to exclude incident arrows from any other family. This is a description of the valued translation quiver and the displayed mesh relations. It makes no claim that these relations present every morphism in the component.
 
-*Needs:* §§3.1, 4.1–4.2, 4.5 and 4.7–4.8, ArtinAlgebras §§0.6 and 5.1–5.3. Use its irreducible-morphism space and valuation convention. The explicit tensors follow by decomposing the zero composites. For the tube description see [BR87, pp. 165–166].
+*Needs:* §§3.1, 4.1–4.2, 4.5 and 4.7–4.8, ArtinAlgebras §§0.6 and 5.1–5.3. Use its irreducible-morphism space and valuation convention.
+
+The explicit tensors follow by decomposing the zero composites. For the tube description see [BR87, pp. 165–166].
 
 ### 4.10 Stable morphisms and first extensions
 
@@ -296,19 +313,27 @@ Compute the last image by evaluating the extra zero paths on the off-diagonal bl
 - For a band use its doubly infinite periodic word at the cut. In the mixed case splice one full traversal into the string at the overlap, keeping every turn already present in the string. In the two-band case join the two cut periods. Follow [CPS, Theorems B–D] for short and multi-period overlaps in both orientations. Compute the scalar by transporting the gluing maps and the sign of the difference map around the resulting cycle. If the cycle is d repeated m times with total scalar c, compute the module on primitive d using the companion operator of tᵐ−c. Prove this by grouping positions modulo one period. Decompose by primary factors with multiplicities, including inseparable powers.
 - For isomorphic quasi-simple bands use the finite admissible overlaps together with the r = 1 sequence of §4.7 in place of the full periodic match. Verify exactness, independence and spanning in the off-diagonal model. For the basis proof reduce the equations of each quadratic zero relation to paired entries or forced zeros. Track changes of splitting along the matched segments. Show the surviving coordinates are precisely the joins, exchanges and full-cycle class above. Compare each resulting middle term with §4.1.
 
-*Needs:* §§2.1–2.2, 3.1, 4.1–4.2 and 4.7–4.8, ArtinAlgebras §§3.1 and 4.1–4.2. The matrix and inflation descriptions are deductions above. The gentle specialization uses [CPS, Definition 3.1 and Theorems A–E] with the primary decomposition of §3.1 for repeated periods.
+*Needs:* §§2.1–2.2, 3.1, 4.1–4.2 and 4.7–4.8, ArtinAlgebras §§3.1 and 4.1–4.2.
+
+The matrix and inflation descriptions are deductions above. The gentle specialization uses [CPS, Definition 3.1 and Theorems A–E] with the primary decomposition of §3.1 for repeated periods.
 
 ### 4.11 Rigidity
 
 For a finite direct sum M of the classified indecomposables, prove that M is rigid exactly when Ext¹_A(Y,X) vanishes for every ordered pair of summands X,Y, including equal summands. Projective Y contributes zero. For nonprojective Y compute Hom_A(X,τY) by §4.2 and test whether every basis map factors through an injective by §4.10. Include the exceptional translate rad P of §4.8. Deduce from the nonsplit self-extension in §4.7 that no indecomposable band is rigid.
 
-*Needs:* §§4.1–4.2, 4.7–4.8 and 4.10. Apply additivity of Ext¹ and the stable duality formula of ArtinAlgebras §4.2.
+*Needs:* §§4.1–4.2, 4.7–4.8 and 4.10.
+
+Apply additivity of Ext¹ and the stable duality formula of ArtinAlgebras §4.2.
 
 ### 4.12 Brick finiteness
 
-Over an algebraically closed field prove that an elementary special biserial A has only finitely many bricks up to isomorphism exactly when no band module is a brick. Prove that a brick band gives infinitely many pairwise nonisomorphic bricks by varying its nonzero parameter. Conversely prove the long-string argument of [STV, Lemma 5.2 and proof of Theorem 5.1] on B = A/L. Find a repeated turn cutting out a primitive band, and show that in the absence of brick bands a proper self-map of the band yields a proper self-overlap of the long string. Bound the remaining words by finiteness of the alphabet and the lengths of surviving directed paths. Add the finite exceptional list over A.
+Over an algebraically closed field prove that an elementary special biserial A has only finitely many bricks up to isomorphism exactly when no band module is a brick. Prove first that a brick band gives infinitely many pairwise nonisomorphic bricks by varying its nonzero parameter. Conversely prove the long-string argument of [STV, Lemma 5.2 and proof of Theorem 5.1] on B = A/L. Find a repeated turn cutting out a primitive band, and show that in the absence of brick bands a proper self-map of the band yields a proper self-overlap of the long string. Bound the remaining words by finiteness of the alphabet and the lengths of surviving directed paths. Add the finite exceptional list over A.
 
-*Needs:* §§2.2, 3.1, 4.1–4.2 and 4.5. Use the word argument in [STV, Lemma 5.2 and proof of Theorem 5.1].
+**Arbitrary fields.** Deduce the same criterion for elementary A over any field 𝕜. By §4.5 the existence of a brick on a primitive band depends only on the absence of admissible open self-overlaps. Take exponent one and vary the monic irreducible f with f(0) ≠ 0. Given a finite list, a factor of 1 + t ∏ f lies outside it, and inversion identifies at most two parameters for a fixed band. Conversely, pass to the algebraic closure for the string quotient. The forbidden paths and admissible overlaps are unchanged, so the absence of brick bands persists and the algebraically closed case bounds the brick strings. Distinct string words up to reversal stay distinct and their brick test is unchanged by §4.5. Restore the finite exceptional list over A.
+
+*Needs:* §§2.2, 3.1, 4.1–4.2 and 4.5.
+
+Sources: [STV, Lemma 5.2 and proof of Theorem 5.1] for the word argument over an algebraically closed field. The arbitrary-field consequence follows from §4.5.
 
 ## Layer 5: Crawley-Boevey–Vila Freyer structure of biserial algebras
 
@@ -510,7 +535,7 @@ Sources: [PS91] for the original derived-tame result, [BM03] for the explicit cl
 
 ## Scope and ownership
 
-Layer 4 owns the winding-tree and graph-map constructions over monomial presentations and the explicit computations for elementary special biserial algebras. The gentle extension bases and the brick finiteness criterion use algebraically closed fields. The component description is confined to the tubes containing band modules. Generalised windings beyond trees and primitive cycles, arbitrary coefficient-tree representations without the winding conditions, global component classification and almost-split theory for general monomial algebras are outside scope.
+Layer 4 owns the winding-tree and graph-map constructions over monomial presentations and the explicit computations for elementary special biserial algebras. The gentle extension bases use algebraically closed fields. For brick finiteness §4.12 deduces the arbitrary-field criterion from the algebraically closed case. The component description is confined to the tubes containing band modules. Generalised windings beyond trees and primitive cycles, arbitrary coefficient-tree representations without the winding conditions, global component classification and almost-split theory for general monomial algebras are outside scope.
 
 This is a sub-roadmap of RepresentationTheory. It owns the serial/biserial predicates, finite-dimensional tame-family interface, word and filtration constructions, the special-biserial classification and homomorphism description, the clannish classification, Brauer graph constructors, the socle-quotient criterion for self-injective algebras, and the gentle derived classification. A string/band classification of all biserial algebras is not asserted.
 
@@ -525,8 +550,8 @@ Existing special cases are comparison targets: [StablePeriodicCurved §8.2](../.
 | Mathlib `RingTheory.Jacobson.Radical` | `Module.jacobson`, `Ring.jacobson`; functoriality of the module radical | Layers 0, 1, 2 and 5 |
 | Mathlib `RingTheory.Length` | `Module.length`, finite length and additivity | Layer 1 |
 | Mathlib module categories and polynomial modules | `ModuleCat`, `CategoryTheory.Indecomposable`, submodules, quotient modules, PID elementary divisors | Layers 0, 1, 3 and 4 |
-| [QuiverRepresentations Layer 3](../QuiverRepresentations/README.md) | Bound representations and the comparison with modules | Winding push-downs and common subtrees in §§4.3–4.4 |
-| [ArtinAlgebras §§0.1–0.6, 1.5, 3.1, 3.3 and 4.1–4.3](../ArtinAlgebras/README.md) | Local endomorphism rings, radicals, covers, extension classes, transpose, stable duality, source and sink maps | Explicit calculations in §§4.5–4.8 and 4.10–4.11 |
+| [QuiverRepresentations §§1.1 and 3.2](../QuiverRepresentations/README.md) | Representations and modules over the path algebra, admissible ideals and bound quiver algebras | Winding push-downs and common subtrees in §§4.3–4.4 |
+| [ArtinAlgebras §§0.1–0.6, 3.1, 3.3 and 4.1–4.3](../ArtinAlgebras/README.md) | Local endomorphism rings, radicals, covers, extension classes, transpose, stable duality, source and sink maps | Explicit calculations in §§4.5–4.8 and 4.10–4.11 |
 | [ArtinAlgebras §§5.1–5.3](../ArtinAlgebras/README.md) | Irreducible bimodules, ordered valuations and multiplicities | Mesh and tube calculations in §4.9 |
 | Tau Ceti `RepresentationTheory.Quiver.Representation.Basic`; Mathlib linear maps and finite direct sums | `TauCeti.QuiverRep` is the functor category `CategoryTheory.Paths Q ⥤ ModuleCat 𝕜`; morphisms are natural transformations with vertex linear maps | Layer 4.2 constructs the admissible-overlap decomposition and the comparison with native module morphisms |
 | Mathlib `Algebra.Module.PID` | `Module.equiv_directSum_of_isTorsion`, decomposition of a finite torsion PID module into prime-power cyclic modules | Layer 3 specializes to 𝕜[t] with invertible t; uniqueness and the reciprocal-polynomial comparison are proved here |
@@ -546,8 +571,8 @@ Use existing native constructions wherever their types give these contracts. The
 
 ## References
 
-- **[CPS]** İ. Çanakçı, D. Pauksztello and S. Schroll, [On extensions for gentle algebras](https://arxiv.org/pdf/1707.06934), Definition 3.1 and Theorems A–E. For Theorem D use the companion operator in §4.10 before splitting into primary summands.
-- **[STV]** S. Schroll, H. Treffinger and Y. Valdivieso, [arXiv:1911.09021](https://arxiv.org/pdf/1911.09021), Lemma 5.2 and the long-string argument in the proof of Theorem 5.1.
+- **[CPS]** İ. Çanakçı, D. Pauksztello and S. Schroll, [On extensions for gentle algebras](https://arxiv.org/pdf/1707.06934), Canad. J. Math. 73 (2021), 249–292, Definition 3.1 and Theorems A–E. For Theorem D use the companion operator in §4.10 before splitting into primary summands.
+- **[STV]** S. Schroll, H. Treffinger and Y. Valdivieso, [On band modules and τ-tilting finiteness](https://arxiv.org/pdf/1911.09021), Math. Z. 299 (2021), 2405–2417, Lemma 5.2 and the long-string argument in the proof of Theorem 5.1.
 - **[GR92]** P. Gabriel and A. V. Roiter, *Representations of Finite-Dimensional Algebras*, Encyclopaedia of Mathematical Sciences 73, Springer, 1992; paperback 1997. [Publisher](https://link.springer.com/book/9783540537328). General background; Layer 1's ring-level theorem uses the explicit primary locator [EG71].
 - **[EG71]** D. Eisenbud and P. Griffith, *Serial Rings*, J. Algebra 17 (1971), 389–400. Theorems 1.2 and 4.1. [Author PDF](https://eisenbud.github.io/papers/pdfs/1971-001.pdf).
 - **[CB25]** W. Crawley-Boevey, *Representations of Algebras*, lecture notes, final version July 2025. §1.11, pp.48–53, especially the Nakayama criterion and classification on pp.51–52. [Author PDF](https://www.math.uni-bielefeld.de/~wcrawley/25RA/Representations_of_Algebras_final_version_2025-07.pdf).
