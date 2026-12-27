@@ -894,6 +894,16 @@ and its norm tends to `∞` at the sphere, so 4.3 applies. The minimum at the or
 has a smaller value than `0` for small `t > 0`. The threshold: with `A = a² + b`,
 `(g² - ρ² a²) A = b (g² - a² c)`, so `g - ρ a` and `g - a √c` have the same sign.
 
+*Sources.* On the line, for `r = 1`: Dessein–Papadakis–Rouas, Table 2, p. 31, lists
+`-√(1 - x²)` on `[-1, 1]`, with conjugate finite on `ℝ`, among the convex regularizers of optimal
+transport ("Hellinger distance"), and Table 3, p. 32, gives the derivatives `x (1 - x²)^(-1/2)` and
+`y (1 + y²)^(-1/2)` of the function and its conjugate. The passage from the line to the norm,
+`(φ ∘ ‖·‖)* = φ* ∘ ‖·‖` for even `φ`, is Orabona, Lemma 6.26, p. 66, in finite dimension, where it
+is attributed to Bauschke–Combettes. For
+general `D` with `Δ > 0`, `D x = Δ/b - b ‖x - g/b‖²` reduces the conjugate to the hemisphere by a
+translation and a dilation. The gap identity and the two criteria at the origin are elementary, and
+no source is claimed for them.
+
 *Needs:* 4.3; Tau Ceti `fenchelConjugate_le`, `sub_le_fenchelConjugate`,
 `fenchelConjugate_innerₗ_fenchelConjugate_innerₗ`; Mathlib `abs_real_inner_le_norm`, `StarConvex`,
 `Real.sqrt`.
@@ -1422,10 +1432,13 @@ The locators refer to these editions; page numbers are printed page numbers.
   Press, 2010, Chs. 1, 2, 4, 6, 7.
 - S. Boyd and L. Vandenberghe, *Convex Optimization*, Cambridge University Press, 2004, Chs. 2,
   3, 5.
+- A. Dessein, N. Papadakis and J.-L. Rouas, *Regularized optimal transport and the rot mover's
+  distance*, J. Mach. Learn. Res. 19 (2018), 1–53, pages of arXiv:1610.06447v4 (4.7).
 - J.-B. Hiriart-Urruty and C. Lemaréchal, *Convex Analysis and Minimization Algorithms I*,
   Grundlehren 305, Springer, 1993, Chs. III, IV, VI, VII.
 - J.-B. Hiriart-Urruty and C. Lemaréchal, *Convex Analysis and Minimization Algorithms II*,
   Grundlehren 306, Springer, 1993, Chs. X, XI.
+- F. Orabona, *A Modern Introduction to Online Learning*, arXiv:1912.13213v7 (4.7).
 - R. T. Rockafellar and R. J.-B. Wets, *Variational Analysis*, Grundlehren 317, Springer, 1998,
   Chs. 3, 6, 11.
 - R. Schneider, *Convex Bodies: The Brunn–Minkowski Theory*, Encyclopedia of Mathematics and its
