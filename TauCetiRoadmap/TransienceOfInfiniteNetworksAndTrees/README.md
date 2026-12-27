@@ -609,8 +609,11 @@ commit `704d409a`):
   for `d ≥ 2`, the `λ`-biased walk on the `d`-regular tree is transient for `0 < λ < d − 1` and
   recurrent for `λ ≥ d − 1`. formal-papers-2026, `BPVETTransience.lean`,
   `ae_isTransient_bpvetLevelConductance`: almost sure transience of the level-conductance walk on
-  random trees with bounded offspring when `∑ 1/(M_k c_k) < ∞`. No outside library defines the
-  branching number; Lyons's theorem on general trees is new here.
+  the tree of a branching process in varying environment whose offspring numbers are almost surely
+  in `{1, …, D}` at every generation, for a fixed `D`, when `c_k > 0` for `k ≥ 1` and
+  `∑_{k ≥ 1} 1/(M_k c_k) < ∞`; here `M_k` is the mean size of generation `k`, and `c_k` the
+  conductance of the edges from generation `k − 1` to generation `k`. No outside library defines
+  the branching number; Lyons's theorem on general trees is new here.
 - Worked example: the binary tree at `λ = 2` is covered by the level-cut criterion of
   formal-papers-2026, and the transient tree, with deterministic offspring `2` or `4`, by its
   bounded-offspring theorem.
