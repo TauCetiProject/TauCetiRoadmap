@@ -394,7 +394,7 @@ Comparison. OAI26TSF, in the proof of Theorem 16.13 (p. 443), §16.4.3 (pp. 452�
 (e) *Prefix split.* Let b be a width, e ∈ ℕˢ with b ≈ fare(p, e), h moderate at G and b + h·s.b ≲ s.t·log p, and put K = knot(U, s, p, canon), D = range powY(s, p, canon, e) and E = Im_(res h)(Y(s, p, canon)). Then K ⊓ (D ⊔ E) ≤ (K ⊓ D) ⊔ (K ⊓ E).
 
 Route (T2).
-- Preliminaries: TrayPage (2), (3)–(6), (9) and (13) at j = 0 with powMat(p, 0) = 1, and HotPage (10) with the mass of the arc, DigitPage (6) and (11) (RestrictionSpacesOfStationsPartII §§3.11, 3.12 and 3.14); Seat 0 as load(0) = 0, and floorWide ≥ floorWide.
+- Preliminaries: TrayPage (2), (3)–(6), (9) and (13) at j = 0 with powMat(p, 0) = 1, and HotPage (1), DigitPage (6) and (11) (RestrictionSpacesOfStationsPartII §§3.11, 3.12 and 3.14); Seat 0 as load(0) = 0, and floorWide ≥ floorWide.
 - (a) The crop form of 1.4(c) for the mount of the preliminaries, the tray at 0 being Im_(B/2); the arc form by the last preliminary and 2.8(f); monotonicity by 2.7(a) and TrayPage (9).
 - (b) Put J = ey₂(s, p, x)(bind₂(U, p, x)). Through x₀ = s.t·log p, (a), its monotonicity and 2.8(f) give B·mass(U)·res μ_s ≤ dim ρ_B(J); ρ_(2B)(J) = ⊥, as Y₂(s, p) is free of bar 2B, so the chord (RestrictionSpacesOfStations §2.9(d)) gives 2B·mass(U)·res μ_s ≤ dim J. onDouble(p, restrict(U, x) ⊓ ker ev(s, x)) ≤ bind₂(U, p, x) ⊓ ker ey₂(s, p, x) by TrayPage (2); rank–nullity with ev(s, x)(restrict(U, x)) = restrict(U, μ_s) (2.7(a)) and the masses of 2.7 give equality; J is free by RestrictionSpacesOfStations §2.10(c).
 - (c) (b) at floorWide; 1.4(b)–(c) for the pour, a wrap; and equal dimensions (HyperfiniteLengthCategoriesPartIII §3.9(c)).
