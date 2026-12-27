@@ -1017,7 +1017,19 @@ Route: `⟪G (u − (h/2) • K u), u⟫ ≥ ⟪G u, u⟫ ≥ m ‖u‖²`, so `
 hence invertible (Mathlib's `ContinuousLinearMap.isUnit_of_forall_le_norm_inner_map`), and so is
 `1 − (h/2) K`. With `y = u − (h/2) • K u` the step is `u + (h/2) • K u`, and the energy identity with `s = h/2`
 compares the two energies. The bound for `n` steps compares the norm with the energy once at each
-end. (Classical; proved here.) 6.1 bounds the distance of two given steps in the norm of the space,
+end.
+
+Sources: for the Euclidean inner product and finite dimension, Achleitner–Arnold–Mehrmann,
+Lemma 4.1(ii), p. 18: if `A` is semi-dissipative, then `1 − A` is invertible and
+`(1 + A)(1 − A)⁻¹` is a contraction. They refer to Sz.-Nagy–Foias–Bercovici–Kérchy for the Cayley
+transform. An energy `G` replaces the inner product by `⟪G ·, ·⟫`. Maier–Marheineke–Frommer,
+Theorem 3, p. 3, and (5.15)–(5.16), p. 11, treat fields that are skew for such an inner product,
+and show that the midpoint step exists for every `h` and preserves the energy.
+Arnold–Egger–Mehrmann–Nigsch, §4.3, p. 15, use the midpoint step as a scaled Cayley transform on a
+Hilbert space. The bound `√(M/m)` for `n` steps follows from the contraction in the energy and the
+equivalence of the two norms; no source is claimed for its form here.
+
+6.1 bounds the distance of two given steps in the norm of the space,
 and 6.2 gives the conservation of the energy when `⟪G (K u), u⟫ = 0`, both for a given stage
 vector; 2.3 gives a stage vector for `|h| ‖K‖ < 2`.
 
@@ -1219,11 +1231,20 @@ Out of scope:
 
 ## References
 
+- F. Achleitner, A. Arnold and V. Mehrmann, *Hypocoercivity and hypocontractivity concepts for
+  linear dynamical systems*, Electron. J. Linear Algebra **39** (2023), 33–61,
+  doi:10.13001/ela.2023.7531; numbering and pages of arXiv:2204.13033v3.
+- A. Arnold, S. Egger, V. Mehrmann and E. A. Nigsch, *Connection of hypocoercivity and
+  hypocontractivity via the Cayley transform*, arXiv:2601.09656v2, 2026.
 - J. C. Butcher, *Runge–Kutta methods*, Scholarpedia **2**(9):3147, 2007, revision 91735,
   <http://www.scholarpedia.org/article/Runge-Kutta_methods>.
+- S. Maier, N. Marheineke and A. Frommer, *Energy-preserving iteration schemes for Gauss
+  collocation integrators*, arXiv:2504.10211v1, 2025.
 - D. Mirzaei, *Lecture notes: numerical solution of ODEs*, arXiv:2412.19959v1, 2024.
 - J. M. Sanz-Serna, *Symplectic Runge–Kutta schemes for adjoint equations, automatic
   differentiation, optimal control and more*, arXiv:1503.04021v2, 2015.
 - E. Süli, *Numerical solution of ordinary differential equations*, lecture notes, Mathematical
   Institute, University of Oxford, version of 2 March 2022,
   <https://people.maths.ox.ac.uk/suli/nsodes.pdf>.
+- B. Sz.-Nagy, C. Foias, H. Bercovici and L. Kérchy, *Harmonic Analysis of Operators on Hilbert
+  Space*, 2nd ed., Springer, 2010 (background for 6.4, cited through Achleitner–Arnold–Mehrmann).
