@@ -263,7 +263,8 @@ for units by applying them also to inverses. Use equality of meromorphic germs a
 point, independent of the value assigned to a representative at a pole.
 [BvP, §§2.1 and 5.1][BvP]
 
-Over `R`, prove the finite projective category of §0.2a is abelian. The torsion in a
+Let `q ∈ ℂˣ` have infinite multiplicative order. Over `R`, prove the finite projective
+category of §0.2a is abelian. The torsion in a
 cokernel has finite shift-invariant support in `ℂˣ`, hence vanishes. Use the Laurent PID
 property to obtain finite free kernels and cokernels. The functor to `ℂ(z)` preserves
 exact sequences and detects zero objects. [BvP, Lemma 2.3 and Remark 2.4][BvP]
@@ -299,7 +300,7 @@ from rational bases and trivial bundles, and give the comparisons for tensor, du
 pullback. Specialize to `(ℙ¹_ℂ,z ↦ qz)`. [K16, Definition 1.5][K16].
 
 *Needs:* §§0.1–0.5; AlgebraicVectorBundles §§1.1–1.2 and 3.1–3.2, and AlgebraicCurves §§1.1–1.2 and
-Layer 12.
+AlgebraicCurves Layer 12.
 
 ### 1.2 Bundle models and local lattices
 
@@ -310,7 +311,7 @@ carries each lattice into the corresponding lattice. For isomorphisms use equali
 Transport `A` to the maps from `Λₚ` to the pullback lattices, and compare with completed
 lattices, finite changes and the tensor, dual and determinant lattice operations.
 
-*Needs:* §1.1, AlgebraicCurves §§1.1–1.2, 5.7 and Layer 12.
+*Needs:* §1.1, AlgebraicCurves §§1.1–1.2, 5.7 and AlgebraicCurves Layer 12.
 
 ### 1.3 Smith type and determinant divisor
 
@@ -1804,7 +1805,7 @@ These inputs are the general algebra of the cited sections.
 [S24]: https://www.numdam.org/articles/10.5802/afst.1784/
 [B04]: https://arxiv.org/abs/math/0209144v2
 [K16]: https://arxiv.org/abs/1506.06718v2
-[A57]: https://math.berkeley.edu/~nadler/atiyah.classification.pdf
+[A57]: https://doi.org/10.1112/plms/s3-7.1.414
 [M19]: https://arxiv.org/abs/1902.03551v1
 [SPF]: https://stacks.math.columbia.edu/tag/02ZH
 [SPQ]: https://stacks.math.columbia.edu/tag/04UV
