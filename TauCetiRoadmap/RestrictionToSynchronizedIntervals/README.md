@@ -138,7 +138,7 @@ Locators: OAI26lib RC/Flags/Tariff.lean (fid, fid_nonneg, fid_seg, fid_diag, fid
 
 ### 0.22 Stable updates and the two-point barycentre
 
-Let P be a pair-law cone over K, ι a finite type and w weights on ι. A map U : (ι → P) → P is a *stable update* for w if U(i ↦ 0) = 0, tr U(X) = E_w(i ↦ tr X_i), U is monotone (X_i ≤ X′_i for every i gives U(X) ≤ U(X′)) and d(U(X), U(X′)) ≤ E_w(i ↦ d(X_i, X′_i)) (`PairLawCone.IsStableUpdate`).
+Let P be a pair-law cone over K, ι a finite type and w weights on ι. A map U : (ι → P) → P is a *stable update* for w if U(i ↦ 0) = 0, tr U(X) = E_w(i ↦ tr X_i), U is monotone (X_i ≤ X′_i for every i gives U(X) ≤ U(X′)) and d(U(X), U(X′)) ≤ E_w(i ↦ d(X_i, X′_i)) (`PairLawCone.IsStableUpdate`). The four clauses make sense for any w : ι → K, and the shift and owe laws of (a) hold for a stable update for any such w: their routes use neither w_i ≥ 0 nor Σ_i w_i = 1.
 
 - (a) If every X has a best (U(X), c(X)) for a tariff (0.21(c)), U is a stable update (`PairLawCone.isStableUpdate_of_isBest`). A stable update has, for a : ι → K and X, Y : ι → P: U(i ↦ shift(X_i, a_i)) = shift(U(X), E_w a) (`PairLawCone.IsStableUpdate.shift_eq`); U(i ↦ c(a_i)) = c(E_w a), so U(i ↦ c(b)) = c(b) for b ∈ K; if every X_i has box a_i, U(X) has box E_w a; owe(U(X), U(Y), E_w a) ≤ E_w(i ↦ owe(X_i, Y_i, a_i)) (`PairLawCone.IsStableUpdate.owe_le`), and the same for tail; d₁(U(X), U(Y)) ≤ E_w(i ↦ d₁(X_i, Y_i)); norm U(X) ≤ E_w(i ↦ norm X_i).
 - (b) *Two points.* Let ι = {1, 2}, 0 ≤ τ ≤ 1 and w = (1 − τ, τ). For every X : ι → P, (seg(X_1, X_2, τ), 0) is best for (the zero tariff, w, X), and fid(w, X, seg(X_1, X_2, τ)) = τ(1 − τ)d(X_1, X_2)²/2.

@@ -22,9 +22,9 @@ square-root map, finitely many inputs and weights `wᵢ ≥ 0` of total `1`):
   (`PairLawCone.IsBest.dist_le`); and inputs ordered pointwise give ordered best points
   (`PairLawCone.IsBest.le_of_forall_le`);
 * *stable updates* (README 0.22(a)): a choice of best points is a stable update
-  (`PairLawCone.isStableUpdate_of_isBest`), and a stable update moves shifts to the weighted mean
-  shift (`PairLawCone.IsStableUpdate.shift_eq`) and does not increase the hinge functional `owe`
-  beyond its weighted mean (`PairLawCone.IsStableUpdate.owe_le`).
+  (`PairLawCone.isStableUpdate_of_isBest`), and a stable update, for any `w`, moves shifts to the
+  weighted mean shift (`PairLawCone.IsStableUpdate.shift_eq`) and does not increase the hinge
+  functional `owe` beyond its weighted mean (`PairLawCone.IsStableUpdate.owe_le`).
 
 The structures `JointLaw` and `PairLawCone` restate the definitions of
 HyperfiniteLengthCategoriesPartVI §0.17, which owns them; the derived operations (`zero`, `tr`,
@@ -122,8 +122,9 @@ structure JointLaw (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 (`√x ≥ 0` and `(√x)² = max(x, 0)`, which determine it), a weight `m`, constants `c` and a
 pairing `π`, such that (J) any two elements have a joint law, (A) addition is monotone, (S) the
 pairing is superadditive in its first argument and (O) the pairing increases under sorting. The
-weighted models `K^A` with positive weights, and the points of every object of an arena at a
-scale, are pair-law cones. -/
+weighted models `K^A` (finite `A`, positive weights) with the truncated action
+`t • f = max(t, 0)·f`, not Mathlib's pointwise action on `A → K`, and the points of every object
+of an arena at a scale, are pair-law cones. -/
 structure PairLawCone (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     (P : Type*) [Lattice P] [Add P] [SMul K P] where
   /-- The square-root map of `K`. -/
@@ -261,17 +262,16 @@ theorem isStableUpdate_of_isBest {C : PairLawCone K P} {rate : P → K → Prop}
     {U : (ι → P) → P} {price : (ι → P) → K} (hU : ∀ X, C.IsBest rate w X (U X) (price X)) :
     C.IsStableUpdate w U := sorry
 
-/-- README 0.22(a): a stable update moves shifts to the weighted mean shift,
+/-- README 0.22(a): for any `w : ι → K`, a stable update moves shifts to the weighted mean shift,
 `U(i ↦ shift(Xᵢ, aᵢ)) = shift(U(X), ∑ᵢ wᵢ aᵢ)`. -/
 theorem IsStableUpdate.shift_eq {C : PairLawCone K P} {ι : Type*} [Fintype ι] {w : ι → K}
-    (hw : IsWeights w) {U : (ι → P) → P} (hU : C.IsStableUpdate w U) (X : ι → P) (a : ι → K) :
+    {U : (ι → P) → P} (hU : C.IsStableUpdate w U) (X : ι → P) (a : ι → K) :
     U (fun i => C.shift (X i) (a i)) = C.shift (U X) (∑ i, w i * a i) := sorry
 
 /-- README 0.22(a): `owe(U(X), U(Y), ∑ᵢ wᵢ aᵢ) ≤ ∑ᵢ wᵢ owe(Xᵢ, Yᵢ, aᵢ)` for a stable
-update `U`. -/
+update `U`, for any `w : ι → K`. -/
 theorem IsStableUpdate.owe_le {C : PairLawCone K P} {ι : Type*} [Fintype ι] {w : ι → K}
-    (hw : IsWeights w) {U : (ι → P) → P} (hU : C.IsStableUpdate w U) (X Y : ι → P)
-    (a : ι → K) :
+    {U : (ι → P) → P} (hU : C.IsStableUpdate w U) (X Y : ι → P) (a : ι → K) :
     C.owe (U X) (U Y) (∑ i, w i * a i) ≤ ∑ i, w i * C.owe (X i) (Y i) (a i) := sorry
 
 end PairLawCone
