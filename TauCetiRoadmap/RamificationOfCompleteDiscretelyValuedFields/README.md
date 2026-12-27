@@ -1058,13 +1058,16 @@ III §6, Proposition 13; IV §1, Propositions 2 and 4.)
 - (i) The codifferent of `O_F″` over `O_F` is that of `O_F″` over `O_F′` times that of `O_F′`
   over `O_F`, from `Tr_(F″/F) = Tr_(F′/F) ∘ Tr_(F″/F′)` (Mathlib's
   `differentIdeal_eq_differentIdeal_mul_differentIdeal`), and `v_F″ = e(F″/F′)·v_F′` on `F′`; so
-  `d(F″/F) = d(F″/F′) + e(F″/F′)·d(F′/F)`. Divide by `e(F″/K) = e(F″/F′)·e(F′/K)`.
+  `d(F″/F) = d(F″/F′) + e(F″/F′)·d(F′/F)`. Divide by `e(F″/K) = e(F″/F′)·e(F′/K)`. Over
+  nonarchimedean local fields the case `F = K` is Tau Ceti's `TauCeti.localRootDiscrExp_tower`.
 - (ii) Choose `N ⊇ F′` finite Galois over `F`, with `G = Gal(N/F)`, lower groups `G_i` and
   `U = Gal(N/F′)`. Hilbert's formula of §3a.1 gives `d(N/F) = Σ_(i ≥ 0) (#G_i − 1)` and, the lower
   groups of `U` being the `G_i ∩ U` (§3a.1), `d(N/F′) = Σ_(i ≥ 0) (#(G_i ∩ U) − 1)`; by (i),
   `ν(F′/F) = ν(N/F) − ν(N/F′) = (1/e(N/K))·Σ_(i ≥ 0) (#G_i − #(G_i ∩ U))`. Every term is
   `≥ 0`, and the sum is `0` exactly when `G_0 ⊆ U` (then `G_i ⊆ G_0 ⊆ U` for every `i`), which is
-  the criterion of §3a.1 for `F′/F` to be unramified. For `E` unramified over `K` and `N ⊇ F·E`
+  the criterion of §3a.1 for `F′/F` to be unramified. Over nonarchimedean local fields the case
+  `F = K` of this is Tau Ceti's `TauCeti.localRootDiscrExp_nonneg` and
+  `TauCeti.localRootDiscrExp_eq_zero_iff`. For `E` unramified over `K` and `N ⊇ F·E`
   finite Galois over `K`, with group `G` and lower groups `G_i`, the group of `N/E` contains `G_0`
   (§3a.1), so the inertia group `G_0 ∩ Gal(N/F)` of `N/F` lies in `Gal(N/F·E)`: `F·E` is
   unramified over `F`, so `e(F·E/F) = 1`, and (i) gives `ν(F·E/K) = ν(F·E/F) + ν(F/K) = ν(F/K)`.
@@ -1189,6 +1192,12 @@ projections and inertia, `ψ_(L/K)` with its tower law, the open-subgroup identi
 the absolute Galois group and of its solvable quotients, the second for arithmetically profinite
 extensions and their fields of norms. Integral `p`-adic Hodge theory reaches the package through
 PadicPeriodRings.
+LocalDifferentsThroughEmbeddingsPartII consumes §3a.1 (the lower groups of a subgroup, the
+unramified criterion, monogenicity, the lower index at a generator and Hilbert's formula) and
+§4a.4 (the tower law, the unramified and totally ramified steps, the subgroup formula with
+subadditivity over composita, the last break and the nested displacements), over `ℚ_p` and its
+finite unramified extensions, for its laws of local differents and root discriminants of number
+fields.
 
 ## Scope and ownership
 
