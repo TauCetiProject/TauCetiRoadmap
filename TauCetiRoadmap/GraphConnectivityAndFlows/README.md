@@ -1234,7 +1234,7 @@ applied to `−w_t`.
   `1/2`-maximiser of `w_0`; and `(t − s) · (μ (a ⊔ b) − μ b) = 1 = ε + ε′`, while `a ⊔ b = 2` and
   `a ⊓ b = 1` are exact maximisers of `w_0` and `w_1`. The exact maximisers of `w_θ` are `2`, `1` and
   `0` at `θ = 0, 1, 2`: they decrease as the tilt grows, which the reversed convention `w + θ · μ`
-  would turn around.
+  would replace by the maximiser `2` at every tilt.
 - Strict monotonicity is needed in (iii). For `μ` constant (modular and monotone) and `w = 0`, every
   element maximises every `w_θ`, so on the chain `1 < 2` the maximiser `2` of `w_t` is not below the
   maximiser `1` of `w_s`.
@@ -2203,6 +2203,8 @@ named above.
   edge-labelled graphs.
 - NeronModelsAndSemistableAbelianVarieties uses §1.1 (component count), §1.3 (assignments and excess)
   and §8.1 (signed circulations and the excess fibres).
+- VerticalFluxReductionPartII uses §4.5 (clauses (i) and (ii′)) and, through it, §4.1: approximate
+  maximisers at two tilts of a supermodular function on a lattice of sectors.
 
 ## Scope and ownership
 
