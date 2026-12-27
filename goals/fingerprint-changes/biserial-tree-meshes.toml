@@ -1,39 +1,15 @@
 [[section]]
 key = "BiserialAlgebras.Layer4"
 from_fp = "dd219237abf0"
-to_fp = "9eda76dcd39a"
+to_fp = "6dad3ced1cd4"
 fp_rule = 1
 kind = "strengthened"
-note = "Add tree modules, almost-split sequences and their applications in sections 4.3 through 4.12."
+note = "Sections 4.3–4.12 add tree modules, almost-split sequences and their applications."
 
-[[section]]
-key = "BiserialAlgebras.4.1"
-from_fp = "5640127e4cf5"
-to_fp = "10cc8ee00b7e"
-fp_rule = 1
+[[roadmap]]
+roadmap = "BiserialAlgebras"
 kind = "editorial"
-note = "Only the inherited layer heading and overview changed. The section targets are unchanged."
-
-[[section]]
-key = "BiserialAlgebras.4.2"
-from_fp = "1ade6b700933"
-to_fp = "eaae6c09ed3a"
 fp_rule = 1
-kind = "editorial"
-note = "Only the inherited layer heading and overview changed. The section targets are unchanged."
-
-[[section]]
-key = "BiserialAlgebras.BR87"
-from_fp = "194f11a3e162"
-to_fp = "0071f2d2a1bd"
-fp_rule = 1
-kind = "editorial"
-note = "Extend the page locator for the canonical sequences."
-
-[[section]]
-key = "BiserialAlgebras.Kr91"
-from_fp = "4755bd5391cc"
-to_fp = "389a1276f4a0"
-fp_rule = 1
-kind = "editorial"
-note = "Add the page locator for windings."
+sections = 71
+digest = "afb4d7053055e690dee3df79b42eac4c8c68ded7798c286d0977164ac217ea59"
+note = "The summary announces Layer 4. The inherited overview leaves 4.1 and 4.2 unchanged. The anchor after 3.3 and the page references for BR87 and Kr91 change no requirements."
