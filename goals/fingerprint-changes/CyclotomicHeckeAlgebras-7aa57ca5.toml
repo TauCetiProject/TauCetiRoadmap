@@ -1,0 +1,39 @@
+[[section]]
+key = "CyclotomicHeckeAlgebras.0.4"
+from_fp = "8d0884defe78"
+to_fp = "4db0ca9c637a"
+fp_rule = 1
+kind = "editorial"
+note = "the eigenvalue lemma and its Lean declarations move to the new §0.6 with the same statement; §0.4 keeps its other content unchanged and now requires less, so completion recorded against the earlier text covers it"
+
+[[section]]
+key = "CyclotomicHeckeAlgebras.1.2"
+from_fp = "52892309ef40"
+to_fp = "4ee03388d6cc"
+fp_rule = 1
+kind = "editorial"
+note = "adds a remark on the order of evaluation of power series, and the Needs line cites the eigenvalue lemma at its new place §0.6; statements unchanged"
+
+[[section]]
+key = "CyclotomicHeckeAlgebras.1.3"
+from_fp = "c9c22faf5323"
+to_fp = "e8d32bd340ff"
+fp_rule = 1
+kind = "editorial"
+note = "adds an alternative proof by one map and a dimension count, and Checks; the Needs line keeps the same inputs; statement unchanged"
+
+[[section]]
+key = "CyclotomicHeckeAlgebras.1.4"
+from_fp = "a27cf763997b"
+to_fp = "95e39252b913"
+fp_rule = 1
+kind = "editorial"
+note = "cites Rouquier's Theorems 3.16 and 3.19 at §1.8, where they are proved in completed form, and the eigenvalue lemma at §0.6, adding both to the Needs line; statement unchanged"
+
+[[section]]
+key = "CyclotomicHeckeAlgebras.3.4"
+from_fp = "bbd66b5985c3"
+to_fp = "ede8a7ce47d7"
+fp_rule = 1
+kind = "editorial"
+note = "adds §3.7 (the comparison with Uglov's charged Fock spaces) and FockSpacesAndUglovCanonicalBases §§4.3–4.4 (Uglov's bar involution and Yvonne's stability in the charge, for e > 0) to the Needs line, and spells out GDN's construction of the bar involution for e > 0 from them, with the lifts of the multicharge of one total charge and gaps of at least D + e, and names GDN Lemma 3.3 as the step giving the lexicographic triangularity that GDN Hypothesis 3.7 already required; the bar involution, the dual canonical basis and the polynomials d_(λμ) to be constructed are unchanged"
