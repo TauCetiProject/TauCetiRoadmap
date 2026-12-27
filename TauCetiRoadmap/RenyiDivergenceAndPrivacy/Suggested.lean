@@ -9,13 +9,14 @@ few definitions they need; every definition has a real body. Every headline theo
 is statable at the pins and is stated here. The README's remaining targets, API lists and Checks
 are not restated.
 
-Measures are probability measures throughout. The Hellinger integral of order `α` is
+Measures are probability measures in the theorems. The Hellinger integral of order `α` is
 `∫ p^α q^(1-α) dμ` in `ℝ≥0∞`, with `p`, `q` the densities of `P`, `Q` with respect to
 `μ = P + Q`; the conventions of `ℝ≥0∞` (`0 ^ y = ∞` for `y < 0`, `0 · ∞ = 0`) make the integrand
 `∞` where `q = 0 < p` and `α > 1`, as in van Erven–Harremoës. The Rényi divergence of order `α`
 is `log (Hellinger integral) / (α - 1)` in `ℝ≥0∞`, and `∞` when the Hellinger integral is `0` or
-`∞`. Only the orders `α ∈ (0, 1) ∪ (1, ∞)` are meant: at `α = 1` and at `α ≤ 0` the definition
-has junk values, and every theorem below excludes them. Logarithms are natural, so the privacy
+`∞`, for `α ∉ {0, 1}`. The order `1` is the Kullback–Leibler divergence and the order `0` is
+`-log Q(p > 0)`. The definition normalizes its two arguments, so that it is meaningful for all
+finite nonzero measures. Negative orders have junk values. Logarithms are natural, so the privacy
 parameter `ε` of `(ε, δ)`-differential privacy is measured in nats.
 -/
 
@@ -35,31 +36,53 @@ and `μ = P + Q`, computed in `ℝ≥0∞` (van Erven–Harremoës, Definition 2
 def hellingerIntegral (α : ℝ) (P Q : Measure X) : ℝ≥0∞ :=
   ∫⁻ x, P.rnDeriv (P + Q) x ^ α * Q.rnDeriv (P + Q) x ^ (1 - α) ∂(P + Q)
 
-/-- 1.2 The Rényi divergence of order `α`: `log (hellingerIntegral α P Q) / (α - 1)`, and `∞`
-when the Hellinger integral is `0` or `∞` (van Erven–Harremoës, Definition 2). -/
+/-- 1.2 The Rényi divergence of order `α` of two finite measures, computed on their normalizations
+`P'` and `Q'` (which are `P` and `Q` for probability measures). For `α ∉ {0, 1}` it is
+`log (hellingerIntegral α P' Q') / (α - 1)`, and `∞` when the Hellinger integral is `0` or `∞`
+(van Erven–Harremoës, Definition 2). The order `1` is the Kullback–Leibler divergence and the order
+`0` is `-log Q'(p > 0)` (van Erven–Harremoës, Theorems 5 and 4). -/
 def renyiDiv (α : ℝ) (P Q : Measure X) : ℝ≥0∞ :=
-  if hellingerIntegral α P Q = 0 ∨ hellingerIntegral α P Q = ∞ then ∞
-  else ENNReal.ofReal (Real.log (hellingerIntegral α P Q).toReal / (α - 1))
+  let P' := (P Set.univ)⁻¹ • P
+  let Q' := (Q Set.univ)⁻¹ • Q
+  if α = 0 then (-ENNReal.log (Q' {x | 0 < P.rnDeriv Q x})).toENNReal
+  else if α = 1 then klDiv P' Q'
+  else if hellingerIntegral α P' Q' = 0 ∨ hellingerIntegral α P' Q' = ∞ then ∞
+  else ENNReal.ofReal (Real.log (hellingerIntegral α P' Q').toReal / (α - 1))
 
-/-- 1.3 Positivity: for a simple order the Rényi divergence vanishes exactly on equal laws
-(van Erven–Harremoës, Theorem 8). -/
+/-- 1.2 The Rényi divergence of order `1` is the Kullback–Leibler divergence. -/
+theorem renyiDiv_one (P Q : Measure X) [IsProbabilityMeasure P] [IsProbabilityMeasure Q] :
+    renyiDiv 1 P Q = klDiv P Q := by
+  sorry
+
+/-- 1.2 The Rényi divergence of order `0` is `-log Q(p > 0)`. -/
+theorem renyiDiv_zero (P Q : Measure X) [IsProbabilityMeasure P] [IsProbabilityMeasure Q] :
+    renyiDiv 0 P Q = (-ENNReal.log (Q {x | 0 < P.rnDeriv Q x})).toENNReal := by
+  sorry
+
+/-- 1.2 The Rényi divergence does not depend on the masses of its two arguments. -/
+theorem renyiDiv_smul_smul (α : ℝ) (P Q : Measure X) {c d : ℝ≥0∞} (hc : c ≠ 0) (hc' : c ≠ ∞)
+    (hd : d ≠ 0) (hd' : d ≠ ∞) :
+    renyiDiv α (c • P) (d • Q) = renyiDiv α P Q := by
+  sorry
+
+/-- 1.3 Positivity: for a positive order, `1` included, the Rényi divergence vanishes exactly on
+equal laws (van Erven–Harremoës, Theorem 8). -/
 theorem renyiDiv_eq_zero_iff (P Q : Measure X) [IsProbabilityMeasure P] [IsProbabilityMeasure Q]
-    {α : ℝ} (hα : 0 < α) (hα1 : α ≠ 1) :
+    {α : ℝ} (hα : 0 < α) :
     renyiDiv α P Q = 0 ↔ P = Q := by
   sorry
 
-/-- 1.3 For `α ∈ (0, 1)` the Rényi divergence is infinite exactly for mutually singular laws
+/-- 1.3 For `α ∈ [0, 1)` the Rényi divergence is infinite exactly for mutually singular laws
 (van Erven–Harremoës, Theorem 24). -/
 theorem renyiDiv_eq_top_iff_mutuallySingular (P Q : Measure X) [IsProbabilityMeasure P]
-    [IsProbabilityMeasure Q] {α : ℝ} (hα : 0 < α) (hα1 : α < 1) :
+    [IsProbabilityMeasure Q] {α : ℝ} (hα : 0 ≤ α) (hα1 : α < 1) :
     renyiDiv α P Q = ∞ ↔ P ⟂ₘ Q := by
   sorry
 
 /-- 1.4 Gaussian laws with a common variance `v > 0`:
-`D_α(N(m₀, v) ‖ N(m₁, v)) = α (m₀ - m₁)² / (2 v)` for every simple order (van Erven–Harremoës,
+`D_α(N(m₀, v) ‖ N(m₁, v)) = α (m₀ - m₁)² / (2 v)` for every order `α ≥ 0` (van Erven–Harremoës,
 equation (10); Mironov, Proposition 7, for `α > 1`). -/
-theorem renyiDiv_gaussianReal (m₀ m₁ : ℝ) {v : ℝ≥0} (hv : v ≠ 0) {α : ℝ} (hα : 0 < α)
-    (hα1 : α ≠ 1) :
+theorem renyiDiv_gaussianReal (m₀ m₁ : ℝ) {v : ℝ≥0} (hv : v ≠ 0) {α : ℝ} (hα : 0 ≤ α) :
     renyiDiv α (gaussianReal m₀ v) (gaussianReal m₁ v) =
       ENNReal.ofReal (α * (m₀ - m₁) ^ 2 / (2 * v)) := by
   sorry
@@ -81,10 +104,10 @@ theorem tendsto_renyiDiv_nhdsGT_one (P Q : Measure X) [IsProbabilityMeasure P]
     Tendsto (fun α ↦ renyiDiv α P Q) (𝓝[>] 1) (𝓝 (klDiv P Q)) := by
   sorry
 
-/-- 2.2 The Rényi divergence is nondecreasing in the order on `(0, 1) ∪ (1, ∞)`, across `1`
-included (van Erven–Harremoës, Theorem 3). -/
+/-- 2.2 The Rényi divergence is nondecreasing in the order on `[0, ∞)` (van Erven–Harremoës,
+Theorem 3). In particular `D_α ≤ KL ≤ D_β` for `α ≤ 1 ≤ β`. -/
 theorem renyiDiv_le_renyiDiv_of_le (P Q : Measure X) [IsProbabilityMeasure P]
-    [IsProbabilityMeasure Q] {α β : ℝ} (hα : 0 < α) (hαβ : α ≤ β) (hα1 : α ≠ 1) (hβ1 : β ≠ 1) :
+    [IsProbabilityMeasure Q] {α β : ℝ} (hα : 0 ≤ α) (hαβ : α ≤ β) :
     renyiDiv α P Q ≤ renyiDiv β P Q := by
   sorry
 
@@ -93,7 +116,7 @@ theorem renyiDiv_le_renyiDiv_of_le (P Q : Measure X) [IsProbabilityMeasure P]
 /-- 3.1 Data processing: a Markov kernel does not increase the Rényi divergence
 (van Erven–Harremoës, Theorem 1 and Example 2). -/
 theorem renyiDiv_comp_le (P Q : Measure X) [IsProbabilityMeasure P] [IsProbabilityMeasure Q]
-    (κ : Kernel X Y) [IsMarkovKernel κ] {α : ℝ} (hα : 0 < α) (hα1 : α ≠ 1) :
+    (κ : Kernel X Y) [IsMarkovKernel κ] {α : ℝ} (hα : 0 ≤ α) :
     renyiDiv α (κ ∘ₘ P) (κ ∘ₘ Q) ≤ renyiDiv α P Q := by
   sorry
 
@@ -101,7 +124,7 @@ theorem renyiDiv_comp_le (P Q : Measure X) [IsProbabilityMeasure P] [IsProbabili
 factors). -/
 theorem renyiDiv_prod (P Q : Measure X) (P' Q' : Measure Y) [IsProbabilityMeasure P]
     [IsProbabilityMeasure Q] [IsProbabilityMeasure P'] [IsProbabilityMeasure Q'] {α : ℝ}
-    (hα : 0 < α) (hα1 : α ≠ 1) :
+    (hα : 0 ≤ α) :
     renyiDiv α (P.prod P') (Q.prod Q') = renyiDiv α P Q + renyiDiv α P' Q' := by
   sorry
 
@@ -109,7 +132,7 @@ theorem renyiDiv_prod (P Q : Measure X) (P' Q' : Measure Y) [IsProbabilityMeasur
 `D_α(μ ⊗ₘ κ ‖ ν ⊗ₘ η) ≤ D_α(μ ‖ ν) + c` (Mironov, proof of Proposition 1). -/
 theorem renyiDiv_compProd_le [MeasurableSpace.CountableOrCountablyGenerated X Y]
     (μ ν : Measure X) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] (κ η : Kernel X Y)
-    [IsMarkovKernel κ] [IsMarkovKernel η] {α : ℝ} (hα : 0 < α) (hα1 : α ≠ 1) (c : ℝ≥0∞)
+    [IsMarkovKernel κ] [IsMarkovKernel η] {α : ℝ} (hα : 0 ≤ α) (c : ℝ≥0∞)
     (hc : ∀ x, renyiDiv α (κ x) (η x) ≤ c) :
     renyiDiv α (μ ⊗ₘ κ) (ν ⊗ₘ η) ≤ renyiDiv α μ ν + c := by
   sorry

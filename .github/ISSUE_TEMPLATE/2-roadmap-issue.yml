@@ -146,7 +146,10 @@ body:
         - BrauerOvalsAndMinimalGersgorinSets
         - BreuilKisinModules
         - BridgelandStability
+        - BrownianMap
+        - BrownianRayKnightTheorems
         - BrownianSnake
+        - BrownianSnakeExcursions
         - BunGAndNewtonStrata
         - CATZeroSpaces
         - CFSGBasicProperties
@@ -318,6 +321,7 @@ body:
         - EffectiveClassNumbers
         - EffectiveCountsOfNumberFieldsAndClassGroupTorsion
         - EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII
+        - EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartIII
         - EffectiveDiophantineMethods
         - EigenvalueAndSingularValueInequalities
         - EigenvalueApproximationAndAdaptiveFiniteElements
@@ -389,6 +393,7 @@ body:
         - ExponentialIntegrators
         - ExponentialStructuresAndPartitionLattice
         - ExponentialSumsAndCircleMethodPartII
+        - FDivergencesAndStatisticalInformation
         - FactorRigidity
         - FactorizationOfPolynomials
         - FairDivision
@@ -409,6 +414,7 @@ body:
         - FiniteGraphConnectionEnergies
         - FiniteGroupExtensionSplitting
         - FiniteGroupInvariants
+        - FiniteGroupLatticeAnyons
         - FiniteLinearConstraintCertificates
         - FiniteSamplingDiscrepancy
         - FiniteTensorAndExactModuleCategories
@@ -539,6 +545,7 @@ body:
         - HardyAndRellichInequalitiesInSeveralVariables
         - HardyHilbertAndCarlemanInequalities
         - HeatEquationOnTheLineAndWidder
+        - HeavyTrafficLimitsOfSingleServerQueues
         - HeckeStacksAndLocalShtukas
         - HeckeStacksAndLocalShtukasPartII
         - HeegaardFloer
@@ -549,6 +556,9 @@ body:
         - HiddenMarkovIdentifiabilityAndGrowthTransforms
         - HiddenMarkovModels
         - HigherHidaAndColemanTheory
+        - HigherLocalClassFieldTheoryFesenko
+        - HigherLocalClassFieldTheoryFoundations
+        - HigherLocalClassFieldTheoryKato
         - HigherRecursionTheory
         - HilbertModularForms
         - HilbertModularSurfaces
@@ -563,6 +573,7 @@ body:
         - HodgeTateAndCanonicalSubgroups
         - HoffsteinLockhart
         - HolderMapsBetweenManifolds
+        - HomogeneousBorelWeilBott
         - HomologicalStabilityOfGeneralLinearGroups
         - HomotopySpheres
         - HopfBraidingAndDoubles
@@ -591,6 +602,7 @@ body:
         - InfinitaryModelExistence
         - InfiniteVolumeGibbsPointProcesses
         - InfinitelyDivisibleLawsAndTriangularArrays
+        - InfinityCategoryTheory
         - InformationTheoreticCryptography
         - InstantonFloerTheory
         - IntegerPolyhedraAndTotalUnimodularity
@@ -637,10 +649,12 @@ body:
         - KestenAmenabilityAndSpectralRadius
         - KestenStigumAndCriticalBranching
         - KhovanovHomology
+        - KineticHypocoercivity
         - KleinianGroups
         - KloostermanMomentsAndPotentialAutomorphy
         - KloostermanSheavesAndBesselIsocrystals
         - KnottedSurfaceMovies
+        - KottwitzGerbsAndGlobalIsocrystals
         - KrylovMethodsAndOrthogonalPolynomials
         - KrylovSubspaceMethodsAndOptimalRelaxation
         - LFunctions
@@ -655,6 +669,7 @@ body:
         - LargeDeviations
         - LatticePackingsAndPerfectForms
         - LatticePointEnumeration
+        - LatticesInLieGroups
         - LawOfTheIteratedLogarithm
         - LaxEquivalenceAndFiniteDifferenceSchemes
         - LefschetzPencilsAndVanishingCycles
@@ -791,6 +806,7 @@ body:
         - MultilevelAndDomainDecompositionMethods
         - MultiquadraticPartII
         - MultivariateMomentProblemsAndPositivstellensatze
+        - MultivariateResultantsAndDiscriminants
         - MultivariateSignDetermination
         - NBodyProblemAndCentralConfigurations
         - NashBlowups
@@ -913,6 +929,7 @@ body:
         - PopulationDynamics
         - PortfolioTheory
         - PositiveDefiniteSequencesAndToeplitzForms
+        - PositiveLabelledTrees
         - PositiveMass
         - PositiveOperatorsAndMuntzTheorems
         - PositiveScalarCurvature
@@ -1031,6 +1048,7 @@ body:
         - ResolutionOfSingularitiesCharacteristicZero
         - RestrictedBoltzmannMachines
         - RestrictedPowerSeries
+        - Resultants
         - ReverseMathematics
         - RicciFlow
         - RiemannHypothesisForDirichletLFunctions
@@ -1231,6 +1249,7 @@ body:
         - TopologicalDataAnalysis
         - TopologicalKTheory
         - TopologicalMirrorSymmetryForHitchinSystems
+        - TopologicalQuantumOrderAndSpectralStability
         - TopologicalSheafCohomology
         - ToricIdealsAndMarkovBases
         - ToricWeakFactorization
