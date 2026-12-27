@@ -7,17 +7,17 @@ public import TauCeti.Probability.InfinitelyDivisible.Exponent
 public import TauCetiRoadmap.PositiveSelfSimilarMarkovProcesses.Suggested
 
 /-!
-# Continuous-state branching processes
+# Continuous-state branching processes — target signatures
 
-**This file is not the roadmap.** The README is definitive. These are suggested
-forms of its main targets, not an exhaustive checklist. Definitions have bodies.
-The supplier prototype provides the absorbed strong Markov family and power clocks
-missing at the pin, and the order-isomorphism test for half-line J1 convergence.
-To use these signatures with the same coordinate measurable space, import this
-module and activate the supplier's public declaration locally as below. The
-Laplace exponent is the
-formula of SpectrallyPositiveLevyProcesses §1.2 at a174bcad3 adapted to the pinned
-triplet, including nondecreasing drivers.
+The roadmap is `README.md`. These signatures cover the Laplace flow, the two
+directions of the additive Lamperti transform, extinction, stable branching
+and convergence of rescaled generation sizes.
+
+We import PositiveSelfSimilarMarkovProcesses for the absorbed families,
+power clocks and path convergence test used in Layers 2–5 (§§1.1–1.2,
+2.1–2.3 and 6.3 of that roadmap). These interfaces are absent from the
+pinned library. From Layer 1 onwards we use its abbreviation `D` for
+`TauCeti.Cadlag ℝ` and its coordinate measurable space, activated locally.
 -/
 
 @[expose] public section
@@ -32,16 +32,20 @@ open TauCetiRoadmap.PositiveSelfSimilarMarkovProcesses
 
 attribute [local instance] coordSpace
 
+/-! ## Layer 1. Mechanisms and the flow -/
+
 /-- §1.1. A branching mechanism is indexed by a triplet supported on positive jumps. -/
 def PositiveJumps (T : LevyTriplet) : Prop := T.levyMeasure (Iio 0) = 0
 
-/-- The log Laplace exponent on `Ici 0`, with truncation at and including one.
-Values at negative arguments have no specified meaning. -/
+/-- §1.1. Local spelling of SpectrallyPositiveLevyProcesses §1.2's
+`tripletLogLaplace` on `TauCeti.LevyTriplet`. The supplier uses a distinct
+triplet structure. Only values on `Ici 0` enter the statements. -/
 def mechanism (T : LevyTriplet) (s : ℝ) : ℝ :=
   -(T.drift * s) + (T.gaussVar : ℝ) * s ^ 2 / 2 +
     ∫ y, (Real.exp (-(s * y)) - 1 + if |y| ≤ 1 then s * y else 0) ∂T.levyMeasure
 
-/-- §1.1. The underlying Lévy path starts at zero. -/
+/-- §1.1. The law of SkorokhodSpace §4.4 with the time-one law specified by
+InfinitelyDivisibleLawsAndTriangularArrays §3.2, written on Tau Ceti paths. -/
 def Driver (T : LevyTriplet) (Q : Measure D) : Prop :=
   IsLevyProcess (fun t (z : D) ↦ z t) Q ∧ HasLevyTriplet (Q.map (fun z ↦ z 1)) T
 
@@ -57,10 +61,6 @@ def Conservative (ψ : ℝ → ℝ) : Prop :=
 
 variable {T : LevyTriplet} {Q : Measure D} {u : ℝ≥0 → ℝ≥0 → ℝ}
   {P : ℝ≥0 → Measure D}
-
-/-- §1.1. Every admissible triplet gives a driver, including monotone cases. -/
-theorem existsUnique_driver (hT : PositiveJumps T) :
-    ∃! R, Driver T R := by sorry
 
 /-- §1.1. The driver transform at nonnegative arguments, including subordinators. -/
 theorem driver_laplace (hT : PositiveJumps T) (hQ : Driver T Q) (t s : ℝ≥0) :
@@ -78,6 +78,8 @@ theorem existsUnique_flow (hT : PositiveJumps T) :
 /-- §1.2. The conservativity test. -/
 theorem conservative_iff (hT : PositiveJumps T) (hu : Flow (mechanism T) u) :
     Conservative (mechanism T) ↔ ∀ t, Tendsto (u t) (𝓝[>] 0) (𝓝 0) := by sorry
+
+/-! ## Layer 2. The additive Lamperti construction -/
 
 /-- §2.1. Stop the shifted path at the supplier's lifetime, including a possible start at zero. -/
 def stopped (x : ℝ≥0) (z : D) : D :=
@@ -129,6 +131,8 @@ theorem lamperti_forward (hT : PositiveJumps T) (hQ : Driver T Q)
 theorem law_unique {R : ℝ≥0 → Measure D} (hP : Absorbed P) (hR : Absorbed R)
     (hp : Transforms P u) (hr : Transforms R u) : P = R := by sorry
 
+/-! ## Layer 3. Recovering the driver -/
+
 /-- §3.1. Recover the mechanism intrinsically. -/
 theorem branching_mechanism (h : Branching P) :
     ∃! S : LevyTriplet, PositiveJumps S ∧ Conservative (mechanism S) ∧
@@ -140,6 +144,8 @@ theorem recover_driver (h : Branching P) (hT : PositiveJumps T) (hQ : Driver T Q
     (P x).map (change 1) = killedLaw Q x ∧
     ∀ᵐ z ∂P x, Regular z ∧ IsCadlag (raw 1 z) ∧
       life (change 1 z) = clock 1 z ⊤ ∧ change (-1) (change 1 z) = z := by sorry
+
+/-! ## Layer 4. Extinction and scaling -/
 
 /-- §4.1. Grey's tail condition includes ultimate strict positivity. -/
 def Grey (ψ : ℝ → ℝ) : Prop :=
@@ -172,8 +178,8 @@ theorem exists_stable_branching {α : ℝ} (ha : α ∈ Ioc 1 2) :
       Branching (population R) ∧ Transforms (population R) v := by sorry
 
 /-- §4.2. Self-similarity, the stable Laplace flow and the fixed-time extinction law.
-The flow formula on positive parameters is the expression in StableHeightProcess §3.6
-at a174bcad3, including here the Gaussian endpoint. -/
+For `1 < α < 2` the flow at positive parameters agrees with StableHeightProcess §3.6.
+Here the formula also covers the Gaussian endpoint `α = 2`. -/
 theorem stable_case (h : Branching P) (hT : PositiveJumps T) (hu : Flow (mechanism T) u)
     (hp : Transforms P u) {α : ℝ} (ha : α ∈ Ioc 1 2)
     (hs : ∀ s : ℝ, 0 < s → mechanism T s = s ^ α) :
@@ -183,6 +189,8 @@ theorem stable_case (h : Branching P) (hT : PositiveJumps T) (hu : Flow (mechani
     ∀ x t : ℝ≥0, 0 < t →
       (P x).real {z | life z ≤ t} =
         Real.exp (-(x : ℝ) * (((α - 1) * (t : ℝ)) ^ (-1 / (α - 1)))) := by sorry
+
+/-! ## Layer 5. From generations to continuous masses -/
 
 /-- §5.1. One generation on mass scale b and time scale r. -/
 def row (ν : Measure ℕ) (b r s : ℝ) : ℝ :=
