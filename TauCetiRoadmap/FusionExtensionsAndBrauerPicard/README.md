@@ -164,7 +164,8 @@ and compatibility with the balanced product. Compute the resulting
 action h(B,β)=(hB,hβ), with
 (hβ)(x,y)=β(h⁻¹x,h⁻¹y), and prove boundary equivariance.
 
-Source: [DN] §5.1, Proposition 5.5, Corollary 5.6 and Remark 5.7.
+Source: [DN] §3.3, Definition 3.8, Theorem 3.10 and equation (36);
+§5.1, Proposition 5.5, Corollary 5.6 and Remark 5.7.
 *Needs:* §0.3; ConcreteFusionCategories §§2.1, 2.3;
 Mathlib finite groups and quotient groups.
 
@@ -244,7 +245,7 @@ precomposition by h, as follows by conjugating with the displayed lift
 CohomologyOfGroups §6.1; Tau Ceti `TauCeti.CrossedModule`.
 
 **Checks.** For sVec, A=C₂ and q(1)=−1, P=C₂ and ∂ is trivial.
-For A=C₄ and q(a)=(−1)^a, P=1. For each cyclic group of order n,
+For A=C₄ and q(a)=(−1)^a, P=1. For each cyclic group of even order n,
 let χ(a)=ζ^a for a primitive n-th root ζ, set q=χ^(n/2), and write
 f(mχ)=pm in ℤ/nℤ.
 The character condition from §1.8 is pm²≡(n/2)pm mod n for every m.
