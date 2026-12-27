@@ -1,16 +1,18 @@
 # Roadmap: monoidal supercategories
 
-**Summary.** A *supercategory* is a category enriched in super modules: every Hom space is
+**Summary.** Frobenius Heisenberg categories need the signed string diagrams, envelopes and
+products built here. These constructions support their basis theorems and the identification of
+the split Grothendieck ring of the Karoubi envelope of the Heisenberg category with the
+Heisenberg double.
+
+A *supercategory* is a category enriched in super modules: every Hom space is
 `ℤ/2`-graded and composition is even. In a *monoidal supercategory* the tensor product of
 morphisms obeys the super interchange law, `(f ⊗ g) ∘ (h ⊗ k) = (−1)^(|g||h|) (f ∘ h) ⊗ (g ∘ k)`.
 So sliding an odd morphism past another changes a sign, and string diagrams are invariant only up
 to those signs. These categories carry every diagrammatic categorification with odd generators:
 Frobenius superalgebras in Frobenius Heisenberg categories, Clifford algebras in isomeric
 categorification, odd nilHecke algebras and odd Khovanov homology, and Lie
-superalgebras. The roadmap is written for
-Frobenius Heisenberg categories. Their basis theorems, and the
-identification of the split Grothendieck ring of the Karoubi envelope of the Heisenberg category
-with the Heisenberg double, rest on the diagram calculus, envelopes and products built here.
+superalgebras.
 
 A *`Π`-supercategory* has, for each object `λ`, an object `Πλ` with an odd isomorphism `Πλ ≅ λ`.
 The comparison theorems are those of Brundan–Ellis, *Monoidal supercategories* (cited as BE), and
@@ -176,8 +178,10 @@ super-opposites (BE Remark 1.3).
 ### 0.4 Symmetric Frobenius superalgebras
 
 Symmetric Frobenius superalgebras over `k`. Such an `A` is free of finite rank, possibly with an
-integer grading. It carries a homogeneous supersymmetric trace whose pairing is **perfect**, so `A`
-has dual homogeneous bases. Nondegeneracy is not enough over a ring. Frobenius Heisenberg categories use the
+integer grading. It carries a homogeneous supersymmetric trace whose pairing is **perfect**.
+Given a finite homogeneous basis of `A`, prove that the dual basis for this pairing is homogeneous.
+Over a general ring the existence of such a basis is an extra hypothesis for this assertion alone.
+Nondegeneracy is not enough over a ring. Frobenius Heisenberg categories use the
 case of an even trace of degree `−2d`. Construct the basis-independent Casimir tensor. Two even
 homogeneous traces of the same degree differ by a degree-zero even central unit
 (Brundan–Savage–Webster, *Foundations of Frobenius Heisenberg categories*, cited as BSW-F,
