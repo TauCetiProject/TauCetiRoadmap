@@ -18,11 +18,13 @@ copied below verbatim, on the carrier `TauCeti.Cadlag`, each marked for replacem
 SkorokhodSpace declaration. The Lindley recursion and its transition kernel are copied from the
 roadmap LindleyRecursionAndQueueRuinDuality (§1.1, §3.1), and the queue input and its waiting
 times from the roadmap QueueingTheory (§0.1, §2.1, §2.2), in the namespace `QueueingTheory`
-because that roadmap's two-sequence recursion is also called `lindley`. Brownian motion is
-Mathlib's `IsBrownianReal`, a Wiener measure being any probability measure on `C(ℝ≥0, ℝ)` whose
-coordinate process satisfies it; convergence in law is Mathlib's `TendstoInDistribution`; the
-exponential law is Mathlib's `expMeasure`; the ruin probability is Tau Ceti's
-`TauCeti.Probability.ruinProb`.
+because that roadmap's two-sequence recursion is also called `lindley`. The reflection map
+`reflect` is a temporary definition, to be replaced by Tau Ceti's
+`TauCeti.Cadlag.skorokhodReflection` (StochasticCalculus §6.6), which the pins do not have.
+Brownian motion is Mathlib's `IsBrownianReal`, a Wiener measure being any probability measure on
+`C(ℝ≥0, ℝ)` whose coordinate process satisfies it; convergence in law is Mathlib's
+`TendstoInDistribution`; the exponential law is Mathlib's `expMeasure`; the ruin probability is
+Tau Ceti's `TauCeti.Probability.ruinProb`.
 -/
 
 noncomputable section
@@ -145,7 +147,10 @@ end QueueingTheory
 
 /-- 1.1 The one-sided reflection map `ψ(x)(t) = x(t) + sup_{s ≤ t} max(−x(s), 0)` on
 `D([0,∞);ℝ)`. The formula is càdlàg for every càdlàg `x` (1.1), so the junk branch of
-`TauCeti.Cadlag.ofFun` is never taken. -/
+`TauCeti.Cadlag.ofFun` is never taken. A temporary definition: the map is asked for by the roadmap
+StochasticCalculus (§6.6), and Tau Ceti's implementation `TauCeti.Cadlag.skorokhodReflection`,
+which agrees with it on every path, is not in the pinned Tau Ceti; this definition is to be
+replaced by that declaration. -/
 def reflect (x : Cadlag ℝ) : Cadlag ℝ :=
   Cadlag.ofFun fun t ↦ x t + ⨆ s : Iic t, max (-x s) 0
 

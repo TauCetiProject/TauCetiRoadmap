@@ -67,8 +67,16 @@ and the diffusion approximation of ruin probabilities.
 ### 1.1 Continuity of the reflection map
 
 Define `reflect` and prove `continuous_reflect`: the one-sided reflection map is continuous from
-`D([0,∞);ℝ)` to itself for the J1 topology. (Proved here; for continuous paths the regulator and
-its minimality are in Harrison, Chapter 2, §2.)
+`D([0,∞);ℝ)` to itself for the J1 topology. (Whitt, *Stochastic-Process Limits*, pp. 439–440,
+Lemmas 13.5.1–13.5.2 and Theorem 13.5.1, by the same argument on finite intervals; for continuous
+paths the regulator and its minimality are in Harrison, Chapter 2, §2.)
+
+The one-sided reflection map is asked for by StochasticCalculus §6.6, in the signed form used here:
+it is defined on every path, negative starts included. Tau Ceti implements it as
+`TauCeti.Cadlag.skorokhodReflection`, which agrees with `reflect` on every path, together with the
+time-change identity and the factor-2 bound below; that implementation is not in the pinned Tau
+Ceti, so `reflect` is a temporary definition, to be replaced by it. The J1 continuity is not part
+of that implementation and is the target of this section.
 
 - For every càdlàg `x`, the regulator `L` is finite, nondecreasing and right-continuous, so `ψ(x)`
   is càdlàg and `reflect x` is the formula of the Conventions at every time.
@@ -76,7 +84,7 @@ its minimality are in Harrison, Chapter 2, §2.)
 - For `t ≥ 0`, `|ψ(y)(t) − ψ(x)(t)| ≤ 2 sup_{s≤t} |y(s) − x(s)|`.
 
 *Needs:* SkorokhodSpace §1.2; Tau Ceti `TauCeti.Cadlag.ofFun`, `TauCeti.Cadlag.coe_ofFun`,
-`TauCeti.Cadlag.finite_setOf_jumpSize_gt`;
+`TauCeti.Cadlag.finite_setOf_jumpSize_gt`.
 
 **Checks.**
 
@@ -156,8 +164,8 @@ under a Wiener measure. (Proved here; the theorem bears the names of Iglehart an
 **Checks.**
 
 - A fixed centred law `Y` of variance `σ²`, shifted to `μₙ = law(Y − c/√n)`, satisfies the
-  hypotheses: `√n mₙ = −c`, the variance is `σ²`, and the Lindeberg integrals tend to `0` by
-  dominated convergence.
+  hypotheses: for `n ≥ 1`, `√n mₙ = −c` and the variance is `σ²`, and the Lindeberg integrals
+  tend to `0` by dominated convergence.
 - `σ = 0`, `c = 1`, `μₙ = δ_{−1/√n}`, `wₙ = 0`: the queue stays at `0`, and the limit is
   `ψ(−id) = 0`.
 - `c = −1` (overload) is allowed: `μₙ = δ_{1/√n}`, `wₙ = 0` give `n^{-1/2} W_{⌊nt⌋} = ⌊nt⌋/n`,
@@ -166,8 +174,9 @@ under a Wiener measure. (Proved here; the theorem bears the names of Iglehart an
 Route. Let `ρₙ` be the image of `μₙ` under `x ↦ x/√n`. The sum of `n` independent draws from `ρₙ`
 is `Σ (xᵢ − mₙ)/√n + √n mₙ`. The first sum satisfies the hypotheses of Tau Ceti's Lindeberg
 theorem (`ProbabilityTheory.HasLaw.tendstoInDistribution_sum_of_lindeberg`): its terms are
-independent and centred, their variances add up to the variance of `μₙ`, and its Lindeberg sum is
-the integral of the hypothesis. It converges to `N(0, σ²)`, so its characteristic functions
+independent and centred and, for `n ≥ 1`, their variances add up to the variance of `μₙ` and its
+Lindeberg sum is the integral of the hypothesis (for `n = 0` both sums are empty, which does not
+affect the limits). It converges to `N(0, σ²)`, so its characteristic functions
 converge (Mathlib `TendstoInDistribution.tendsto_charFun`); multiplying them by `e^{iθ√n mₙ}`,
 which tends to `e^{−iθc}`, gives the characteristic functions of the full sums, which tend to
 that of `ν = N(−c, σ²)`, and Lévy's continuity theorem (Mathlib `of_tendsto_charFun`) gives
@@ -201,8 +210,9 @@ Prove `tendstoInDistribution_stepPath_waitingTime`. On a probability space, let 
 second moments. For each `n` let `Q n` be a queue input of QueueingTheory §2.1 with services
 `S k` and gaps `aₙ A k`, and assume `√n (aₙ E A − E S) → c` and `Var(S − aₙ A) → σ²`. Then the
 step paths at speed `n` of `k ↦ n^{-1/2}` times the waiting times of QueueingTheory §2.2 converge
-in law to `ψ(σB − c·id)`. With `E A > 0`, `aₙ` is the mean gap divided by `E A`, so
-`aₙ E A − E S` is the mean gap minus the mean service, `1 − ρₙ` times the mean gap. (Proved here.)
+in law to `ψ(σB − c·id)`. In a row with `aₙ E A > 0`, the mean gap is `aₙ E A`, the traffic
+intensity is `ρₙ = E S/(aₙ E A)`, and `aₙ E A − E S`, the mean gap minus the mean service, is
+`1 − ρₙ` times the mean gap. (Proved here.)
 
 *Needs:* §2.1; QueueingTheory §§0.1, 2.1, 2.2; LindleyRecursionAndQueueRuinDuality §1.1;
 SkorokhodSpace §4.1; Tau Ceti `MeasureTheory.TendstoInDistribution.congr_map`; Mathlib
@@ -217,14 +227,18 @@ SkorokhodSpace §4.1; Tau Ceti `MeasureTheory.TendstoInDistribution.congr_map`; 
 
 Route. The increments `ξⁿ_k = S k − aₙ A k` are independent with a common law `μₙ`, of mean
 `−(aₙ E A − E S)`, so `√n` times the mean tends to `−c`, and of variance tending to `σ²`. The
-Lindeberg condition follows by domination. If `E A ≠ 0`, `aₙ E A − E S → 0`, so `aₙ` is bounded
-by some `M`. If `E A = 0`, the gaps `aₙ A k` are nonnegative, so `aₙ = 0` or `A` has a constant
-sign and then `A = 0` almost surely. In every case the centred increment is dominated by
-`G = 2 (S − E S)² + 2 M² (A − E A)²`, integrable, so the Lindeberg integrals are at most
-`E[G; G ≥ ε² n] → 0`. The waiting times of QueueingTheory §2.2 are `lindley 0 ξⁿ` (both copies of
-the recursion agree by induction), and the law of `(ξⁿ_k)ₖ` is `μₙ^{⊗ℕ}` (Mathlib
-`iIndepFun_iff_map_fun_eq_infinitePi_map`). Apply §2.1 with `wₙ = 0` and transfer the laws (Tau
-Ceti `congr_map`; the step paths are measurable functions of the sequence by SkorokhodSpace §4.1).
+Lindeberg condition follows by domination. If `E A ≠ 0`, `aₙ E A − E S → 0`, so `|aₙ|` is bounded
+by some `M`. If `E A = 0`, the gaps `aₙ A k` are nonnegative, so either every `aₙ` is `0`, or a
+nonzero `aₙ` gives `A` a constant sign and then `A = 0` almost surely; in both cases take `M = 0`.
+In every case the square of the centred increment,
+`((S − E S) − aₙ (A − E A))² ≤ 2 (S − E S)² + 2 aₙ² (A − E A)²`, is at most
+`G = 2 (S − E S)² + 2 M² (A − E A)²` almost surely, and `G` is integrable. On
+`{ε√n ≤ |ξⁿ − E ξⁿ|}` the square is at least `ε² n`, so `G ≥ ε² n` there, and the Lindeberg
+integrals are at most `E[G; G ≥ ε² n] → 0`. The waiting times of QueueingTheory §2.2 are
+`lindley 0 ξⁿ` (both copies of the recursion agree by induction), and the law of `(ξⁿ_k)ₖ` is
+`μₙ^{⊗ℕ}` (Mathlib `iIndepFun_iff_map_fun_eq_infinitePi_map`). Apply §2.1 with `wₙ = 0` and
+transfer the laws (Tau Ceti `congr_map`; the step paths are measurable functions of the sequence
+by SkorokhodSpace §4.1).
 
 ### Dependencies
 
@@ -261,7 +275,8 @@ Prove `integral_unusedWorkLaw`: for an integrable probability measure `m` and an
 probability measure `π` of `lindleyKernel m`, the mean of `unusedWorkLaw m π` is `−∫ x dm`. No
 moment of `π` is assumed. (Proved here.)
 
-*Needs:* LindleyRecursionAndQueueRuinDuality §3.1; Mathlib dominated convergence.
+*Needs:* LindleyRecursionAndQueueRuinDuality §3.1; Mathlib
+`MeasureTheory.tendsto_integral_of_dominated_convergence`.
 
 **Checks.**
 
@@ -281,7 +296,7 @@ with finite second moment and mean `−ε`, whose variances tend to `σ² > 0` a
 uniformly integrable as `ε → 0+`, and let `π ε` be an invariant probability measure of
 `lindleyKernel (m ε)` (one exists by LindleyRecursionAndQueueRuinDuality §3.3). Then the law of
 `εW` for `W ∼ π ε` converges, as `ε → 0+`, to the exponential law of mean `σ²/2`. (Kingman's
-theorem, as stated in Boon–Janssen–van Leeuwaarden, §1.1, equation (2); their Theorem 1 proves a
+theorem, as stated in Boon–Janssen–van Leeuwaarden, §1, equation (2); their Theorem 1 proves a
 version with exponential moments; proved here with second moments.)
 
 *Needs:* §3.1, §3.2; Tau Ceti `TauCeti.Probability.charFun_expMeasure`,
@@ -290,9 +305,11 @@ version with exponential moments; proved here with second moments.)
 
 **Checks.**
 
-- `m ε = p δ₁ + (1 − p) δ₋₁` with `p = (1 − ε)/2`: the stationary law is geometric with ratio
-  `r = (1 − ε)/(1 + ε)`, and `P(εW > u) = r^{⌊u/ε⌋ + 1} → e^{−2u}`, the exponential law of mean
-  `1/2 = σ²/2`.
+- `m ε = p δ₁ + (1 − p) δ₋₁` with `p = (1 − ε)/2` for `0 < ε ≤ 1`: the stationary law is
+  geometric with ratio `r = (1 − ε)/(1 + ε)`, and for `u ≥ 0`,
+  `P(εW > u) = r^{⌊u/ε⌋ + 1} → e^{−2u}`, the exponential law of mean `1/2 = σ²/2`. For `ε > 1`,
+  `p` would be negative; to have a family for every `ε > 0`, take `m ε = δ_{−ε}` and `π ε = δ₀`
+  for `ε > 1`, which changes no limit.
 - `σ² > 0` is needed: `m ε = δ_{−ε}` has variance `0` and invariant law `π ε = δ₀`, so `εW = 0`;
   but with `σ² = 0` the rate `2/σ²` is `0` and `expMeasure 0` is the zero measure, since its
   density carries the factor `0¹`, so no random variable has that law.
@@ -334,8 +351,9 @@ Route. Put `ε(ρ) = E S (1 − ρ)/ρ`, which decreases to `0` as `ρ → 1−`
 `E S − E S/ρ = −ε(ρ)`, variance tending to `σ²`, and square at most `2S² + 8 (E S/E A)² A²` for
 `ρ > 1/2`, an integrable bound, so its squares are uniformly integrable. §3.3 applied to the
 families indexed by `ε`, `m ε` and `π (ρ(ε))`, gives `εW → Exp(2/σ²)` in law; since
-`ρ ↦ ε(ρ)` tends to `0+` as `ρ → 1−`, this holds along `ρ → 1−` with `ε = ε(ρ)` (Tau Ceti `comp_tendsto`). Let `G` be the
-distribution function of `Exp(2/σ²)`, which is continuous. Since `1 − ρ = ε/(E S + ε)`,
+`ρ ↦ ε(ρ)` tends to `0+` as `ρ → 1−`, this holds along `ρ → 1−` with `ε = ε(ρ)`
+(Tau Ceti `comp_tendsto`). Let `G` be the distribution function of `Exp(2/σ²)`, which is
+continuous. Since `1 − ρ = ε/(E S + ε)`,
 `P((1 − ρ) W ≤ x) = P(εW ≤ x (E S + ε))`. For `δ > 0`, eventually
 `x E S − δ ≤ x (E S + ε) ≤ x E S + δ`, so by monotonicity this probability lies between the
 distribution functions of `εW` at `x E S ∓ δ`, which tend to `G(x E S ∓ δ)` (Tau Ceti
@@ -356,8 +374,9 @@ ever exceeds `u/ε` tends to `e^{−2u/σ²}` as `ε → 0+`. (Proved here.)
 
 - `u ≥ 0` is needed: for `u < 0` the walk exceeds `u/ε` at time `0`, so the ruin probability is
   `1`, while `e^{−2u/σ²} > 1`.
-- `u = 0`: the ruin probabilities tend to `1`, the probability that a walk with small negative
-  drift ever becomes positive.
+- `u = 0`: the ruin probability is the probability that the walk ever becomes positive. For each
+  fixed `ε > 0` it is less than `1` (RuinTheory §1.3), and it tends to `1` as the negative drift
+  `ε` tends to `0`.
 
 Route. For `ε > 0`, LindleyRecursionAndQueueRuinDuality §3.3 applied to `ξ − ε` (measurable,
 independent, identically distributed, of mean `−ε < 0`) gives an invariant probability measure
@@ -391,9 +410,9 @@ Brownian motion, characteristic functions and weak convergence of products and i
 
 Not treated here: Brownian local time, the reflected Brownian barrier and rectangle models and the
 two-sided reflection map (StochasticCalculus §6.6, which also asks for the one-sided reflection map
-there, with no topology on `D`); Little's law and the FIFO construction (QueueingTheory); the M/M/1
-stationary law and the existence and uniqueness of stationary laws
-(LindleyRecursionAndQueueRuinDuality);
+itself, with no topology on `D`; this roadmap's `reflect` is a temporary definition of it, see
+§1.1); Little's law and the FIFO construction (QueueingTheory); the M/M/1 stationary law and the
+existence and uniqueness of stationary laws (LindleyRecursionAndQueueRuinDuality);
 generator-based diffusion approximation (MarkovProcesses); queue lengths and workloads in
 continuous time, many-server and network limits; the stationary law of reflected Brownian motion
 and the interchange of the limits `n → ∞` and `t → ∞`; convergence of moments.
@@ -447,6 +466,8 @@ states a heavy-traffic limit in law.
   (`Mathlib/Probability/Independence/InfinitePi.lean`): coordinatewise images of product measures,
   and independence as a product law.
 - `MeasureTheory.ProbabilityMeasure.tendsto_measure_of_null_frontier_of_tendsto`: portmanteau.
+- `MeasureTheory.tendsto_integral_of_dominated_convergence`
+  (`Mathlib/MeasureTheory/Integral/DominatedConvergence.lean`): dominated convergence along `ℕ`.
 - `ProbabilityTheory.Kernel.Invariant`, `MeasureTheory.Measure.infinitePi`,
   `ProbabilityTheory.expMeasure`, `ProbabilityTheory.gaussianReal`.
 
@@ -455,8 +476,8 @@ states a heavy-traffic limit in law.
 - `TauCeti.Cadlag`, `TauCeti.Cadlag.ofFun`, `TauCeti.Cadlag.coe_ofFun`,
   `TauCeti.Cadlag.finite_setOf_jumpSize_gt`
   (`TauCeti/Probability/Process/SkorokhodSpace/Basic.lean`):
-  càdlàg paths, the function-to-path map that is the identity on càdlàg functions, and compactness
-  of the values on `[0, T]`.
+  càdlàg paths, the function-to-path map that is the identity on càdlàg functions, and compact
+  closure of the values on `[0, T]`.
 - `ProbabilityTheory.HasLaw.tendstoInDistribution_sum_of_lindeberg`
   (`TauCeti/Probability/CentralLimitTheorem/Lindeberg.lean`): for rows of independent, centred,
   square-integrable variables with variance sums tending to `v` and Lindeberg sums tending to `0`,
@@ -526,14 +547,17 @@ states a heavy-traffic limit in law.
 ## References
 
 - M. A. A. Boon, A. J. E. M. Janssen, J. S. H. van Leeuwaarden, *Heavy-traffic single-server
-  queues and the transform method*, arXiv:2206.09844v1 (2022), §1.2, Theorem 1.
+  queues and the transform method*, arXiv:2206.09844v1 (2022), §1, equation (2), and §1.2,
+  Theorem 1.
   <https://arxiv.org/abs/2206.09844v1>
 - J. M. Harrison, *Brownian Motion and Stochastic Flow Systems*, Wiley, 1985, Chapter 2, §2,
   pp. 19–21 (the one-sided regulator of continuous paths).
 - D. L. Iglehart, W. Whitt, *Multiple channel queues in heavy traffic. I*, Advances in Applied
   Probability 2 (1970), 150–177 (named in §2.1; no statement or proof is taken from it).
 - J. F. C. Kingman, *On queues in heavy traffic*, Journal of the Royal Statistical Society B 24
-  (1962), 383–392 (cited second-hand, as stated in Boon–Janssen–van Leeuwaarden, §1.1, [19]).
+  (1962), 383–392 (cited second-hand, as stated in Boon–Janssen–van Leeuwaarden, §1, [18, 19]).
 - S. M. Varma, P. R. Jhunjhunwala, D. Hurtado-Lange, S. T. Maguluri, *Transform method for
   stochastic processing and matching networks*, arXiv:2607.22618v2 (2026), §§2.1–2.3, equations
   (1)–(13). <https://arxiv.org/abs/2607.22618v2>
+- W. Whitt, *Stochastic-Process Limits*, Springer, 2002, pp. 439–440, Lemmas 13.5.1–13.5.2 and
+  Theorem 13.5.1 (continuity of the one-sided reflection map in the J1 topology).
