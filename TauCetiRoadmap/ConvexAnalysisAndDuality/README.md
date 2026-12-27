@@ -851,6 +851,71 @@ the real-valued function `f - y₀` on the closed, hence complete, sublevel set
 - Negative control for finiteness in `epsSubdifferential`: at a point where `f = ⊤` it is empty,
   not the whole space that the inequality alone would give.
 
+### 4.7 Square roots of concave quadratics
+
+The conjugate pair `-√(r² - ‖x‖²)` and `r √(1 + ‖y‖²)` is the standard example of a function of
+Legendre type with bounded domain: it exchanges the lower hemisphere with the area integrand, and
+the Lagrangian of a relativistic free particle with its Hamiltonian. This subsection computes it on
+an arbitrary real inner product space `H`, complete or not, for every concave quadratic.
+
+Let `b > 0`, `c ∈ ℝ`, `a, g ∈ H`, `D x = c + 2⟪g, x⟫ - b ‖x‖²` and `Δ = ‖g‖² + b c`.
+
+- *The domain.* `D x ≥ 0` exactly when `‖b x - g‖² ≤ Δ`. So `{D ≥ 0}` is empty for `Δ < 0`, and
+  for `Δ ≥ 0` it is the closed ball of radius `√Δ/b` about `g/b`.
+- *The gap identity.* If `D x ≥ 0`, `D y ≥ 0` and `√(D y) a = g - b y`, then
+  `(√(D y) + ⟪a, x - y⟫)² - D x = ⟪a, x - y⟫² + b ‖x - y‖²`. The sign of `b` is not used. If also
+  `b > 0`, `x ≠ y` and `√(D y) + ⟪a, x - y⟫ ≥ 0`, then `⟪a, y⟫ - √(D y) < ⟪a, x⟫ - √(D x)`.
+- *The minimizer.* Let `Δ ≥ 0`. The function `x ↦ ⟪a, x⟫ - √(D x)` on `{D ≥ 0}` has the unique
+  minimizer `z = (g - ρ a)/b` with `ρ = √(Δ/(‖a‖² + b))`. There `D z = ρ²` and
+  `√(D z) a = g - b z`, and the minimum is `(⟪a, g⟫ - √((‖a‖² + b) Δ))/b`. If `Δ > 0`, then
+  `√(D z) + ⟪a, x - z⟫ > 0` whenever `D x ≥ 0`.
+- *The conjugate.* Let `Δ ≥ 0`, and let `f` be `-√D` on `{D ≥ 0}` and `⊤` elsewhere. Then
+  `f* y = (⟪g, y⟫ + √((‖y‖² + b) Δ))/b` for the pairing `innerₗ H`.
+- *The hemisphere.* For `r ≥ 0` let `f_r` be `-√(r² - ‖x‖²)` on the closed ball of radius `r` about
+  `0` and `⊤` elsewhere. Then `f_r* y = r √(1 + ‖y‖²)`. If `H` is complete, then `f_r** = f_r`. If
+  `H` is finite-dimensional and `r > 0`, then `f_r` is of Legendre type,
+  `∇f_r x = x/√(r² - ‖x‖²)` on the open ball, and the inverse map is `∇f_r* y = r y/√(1 + ‖y‖²)`.
+- *The minimum at the origin.* Let `c > 0`, and let `C ⊆ H` be star-convex about `0`. The function
+  `x ↦ ⟪a, x⟫ - √(D x)` on `C ∩ {D ≥ 0}` is least at `0` exactly when `⟪√c a - g, x⟫ ≥ 0` for every
+  `x ∈ C`, that is, when `g - √c a` is in `normalCone (innerₗ H) C 0`. Then every `x ≠ 0` in
+  `C ∩ {D ≥ 0}` has a strictly larger value.
+- *The threshold on the line.* Let `H = ℝ` and `c ≥ 0`. The minimizer `z` is positive exactly when
+  `a √c < g`. On `{x ≥ 0 : D x ≥ 0}` the function `x ↦ a x - √(D x)` has the unique minimizer
+  `max(0, z)`, which is `0` exactly when `g ≤ a √c`.
+
+*Proof route.* The domain: complete the square. The gap identity: pair `√(D y) a = g - b y` with
+`x - y`. The minimizer: `b (√(D z) + ⟪a, x - z⟫) = √((‖a‖² + b) Δ) + ⟪a, b x - g⟫`, which is
+nonnegative by Cauchy–Schwarz and the description of the domain, so the gap identity applies. The
+conjugate is minus the minimum for `-y` in place of `a`, and `g = 0`, `b = 1`, `c = r²` gives the
+hemisphere. Biconjugation is Tau Ceti's `fenchelConjugate_innerₗ_fenchelConjugate_innerₗ`. For the
+Legendre property, `f_r` is strictly convex on the ball, its gradient on the open ball is as stated,
+and its norm tends to `∞` at the sphere, so 4.3 applies. The minimum at the origin: if
+`⟪g, x⟫ ≤ √c ⟪a, x⟫`, then `D x < (√c + ⟪a, x⟫)²` for `x ≠ 0`; if `⟪g, x⟫ > √c ⟪a, x⟫`, then `t x`
+has a smaller value than `0` for small `t > 0`. The threshold: with `A = a² + b`,
+`(g² - ρ² a²) A = b (g² - a² c)`, so `g - ρ a` and `g - a √c` have the same sign.
+
+*Needs:* 4.3; Tau Ceti `fenchelConjugate_le`, `sub_le_fenchelConjugate`,
+`fenchelConjugate_innerₗ_fenchelConjugate_innerₗ`; Mathlib `abs_real_inner_le_norm`, `StarConvex`,
+`Real.sqrt`.
+
+**Checks.**
+
+- `H = ℝ`, `r = 2`, `y = 3/4`: `f_r* y = 2 √(25/16) = 5/2`, attained at `x = 6/5`, where
+  `x y + √(4 - x²) = 9/10 + 8/5`.
+- `H = ℝ`, `b = c = g = 1`: for `a = 0` the minimizer is `1`, with `D = 2` and value `-√2`; for
+  `a = 1` it is `0`, at the threshold `g = a √c`, with value `-1`.
+- `H = ℝ²`, `a = (1, 0)`, `g = (0, 1)`, `b = 1`, `c = 0`: `Δ = 1`, `ρ = 1/√2`, the minimizer is
+  `(-1/√2, 1)` and the minimum `-√2`.
+- Negative control for `Δ ≥ 0`: for `g = 0`, `b = 1`, `c = -1` the set `{D ≥ 0}` is empty and `f*` is
+  `⊥`, while the formula with Lean's `√(-1) = 0` would give `0`.
+- Negative control for `Δ > 0` in the strict inequality: for `H = ℝ`, `b = g = 1`, `c = -1`,
+  `D x = -(x - 1)²`, the ball is the point `1` and `√(D z) + a (x - z) = 0` there.
+- Negative control for star-convexity: for `H = ℝ`, `C = {0, 1}`, `a = 0`, `b = c = 1` and
+  `g = 1/10`, the values at `0` and `1` are `-1` and `-√(1/5)`, so `0` is the minimizer, while
+  `(√c a - g) · 1 = -1/10 < 0`.
+- Agreement with 4.2: `f_r - ‖·‖²/(2r)` is convex, since on the line `f_r'' = r²/(r² - x²)^(3/2) ≥
+  1/r`, and `∇f_r* y = r y/√(1 + ‖y‖²)` is `r`-Lipschitz.
+
 ### Examples
 
 - Bregman divergences of a Legendre function, such as the Kullback–Leibler divergence of
@@ -1126,7 +1191,8 @@ The roadmap is complete when Tau Ceti proves all of the following.
    smoothness, essential strict convexity and functions of Legendre type; maximal monotonicity of
    subdifferentials, Rockafellar's cyclic monotonicity theorem and uniqueness of the potential;
    Mazur's theorem and Fréchet differentiability on a dense `G_δ` when the dual is separable; the
-   `ε`-subdifferential and the Brøndsted–Rockafellar theorem.
+   `ε`-subdifferential and the Brøndsted–Rockafellar theorem; the conjugate and the constrained
+   minimizers of square roots of concave quadratics.
 5. **Duality.** Fenchel–Rockafellar duality under a continuity qualification and under the
    relative-interior qualification; the Karush–Kuhn–Tucker theorem under Slater's condition and
    the sufficiency of its conditions; linear-programming duality with complementary slackness;
@@ -1212,7 +1278,7 @@ Every result that is not listed in a layer belongs to the
 ### From Tau Ceti
 
 - **Conjugate** (`TauCeti/Analysis/Convex/Conjugate.lean`): `TauCeti.fenchelConjugate`,
-  `sub_le_fenchelConjugate`, `le_add_fenchelConjugate`.
+  `sub_le_fenchelConjugate`, `fenchelConjugate_le`, `le_add_fenchelConjugate`.
 - **Subdifferential** (`TauCeti/Analysis/Convex/Subdifferential/Basic.lean`):
   `TauCeti.subdifferential`, `mem_subdifferential_coe_iff_isMinOn_sub` (the Fermat rule),
   `apply_le_apply_of_mem_subdifferential`, `mem_subdifferential_iff_add_fenchelConjugate_eq`
@@ -1322,6 +1388,22 @@ prescriptive:
 | 12.39–12.43 | 5.1, 5.2, 1.4, 5.3, 5.4 |
 | 12.53 | 4.5 (separable-dual case; Asplund spaces are beyond) |
 | 12.64–12.69 | 4.2, 2.5, 3.7, 3.4, 4.6, 4.4 |
+
+`SquareRootEnvelopes.lean` proves the statements of 4.7, except biconjugation and the Legendre
+property of `f_r`, on an arbitrary real inner product space. The one-dimensional case (the gap
+identity, the strict minimum, the domain, the stationary point with its value and uniqueness, and
+the threshold on `x ≥ 0`) originates in work of Richard J. Reyes, Independent Researcher, Wave
+Confinement Theory (WCT) ([ORCID 0009-0005-5975-8718](https://orcid.org/0009-0005-5975-8718),
+[GitHub](https://github.com/rickyjreyes), [website](https://rickyjreyes.github.io)): the exact
+finite-wavenumber dispersion minimum of the manuscript F06, Step 5, formalized in
+[`lean/MathProofs/DispersionMinimum.lean`](https://github.com/rickyjreyes/math/blob/b59519cbaa8936bee3f3184973503e2cf151aff9/lean/MathProofs/DispersionMinimum.lean)
+of the repository `math`, revision `b59519cbaa8936bee3f3184973503e2cf151aff9`, first recorded
+2026-10-26 (`tangent_square_identity`, `zMinus_unique_min`, `qStar_eq`, `d_qStar`, `stationary`,
+`zMinus_qStar`, `sharp_initial_slope_criterion`, `min_at_zero_of_not_finiteScale`,
+`exact_positive_wavenumber_minimum`, `exact_minimum_frequency`). No code of that file is included,
+and the rights in it are unchanged. The statements for general coefficients and for inner product
+spaces, the conjugate and the proofs are AI-assisted adaptations. The conjugacy of the hemisphere
+and the area integrand is classical.
 
 Mathlib has no subgradient of a real-valued convex function at the pinned version. A bridge from
 Tau Ceti's `subdifferential` with `innerₗ E` to any such Mathlib notion belongs to 3.1 and changes
