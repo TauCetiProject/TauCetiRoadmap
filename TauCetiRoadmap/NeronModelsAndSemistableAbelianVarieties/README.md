@@ -3340,8 +3340,11 @@ Let `R` be a henselian local ring with residue field `k`, `G` a smooth commutati
 `R` and `n` a positive integer invertible in `R`. Prove that reduction `G(R)[n] → G(k)[n]` is
 bijective; hence, for every prime `ℓ` invertible in `R`, reduction induces isomorphisms
 `TauCeti.TateModule ℓ (G(R)) ≅ TauCeti.TateModule ℓ (G(k))` and `V_ℓ G(R) ≅ V_ℓ G(k)`. No properness and no discrete
-valuation is assumed; 5.0a is the case of an abelian scheme over a henselian discrete valuation ring,
-with its Galois equivariance.
+valuation is assumed. Over a henselian discrete valuation ring `R` this compares rational torsion
+only; the identification of geometric torsion in 5.0a, for an abelian scheme `𝒜` over such an `R`
+with generic fibre `A`, follows from this statement over the strict henselisation `R^sh`, with fraction field `K^sh`, where
+properness gives `𝒜(R^sh) = A(K^sh)` and makes `𝒜[n]` finite étale, hence constant, so that every
+geometric `n`-torsion point of `A` is defined over `K^sh`.
 
 Route. Multiplication `[n]` acts on the invariant differentials `ω_G` by `n`, an isomorphism, and
 `Ω¹_(G/R)` is the pull-back of `ω_G` (SchemeAndStackFoundations §3.8), so `[n]^*Ω¹_(G/R) → Ω¹_(G/R)` is
@@ -3361,7 +3364,13 @@ the transition maps.
 - (non-example) `𝔾_m` over `ℤ_2` with `n = 2`: `{±1}` maps to the one element `1` of `𝔽_2^×`, and
   `𝔾_a` over `ℤ_p` with `n = p` has `𝔾_a(ℤ_p)[p] = 0` while `𝔾_a(𝔽_p)[p] = 𝔽_p`: invertibility of `n`
   is needed.
-- Over the henselian, non-reduced `𝔽_3[ε]/(ε²)` with `n = 2`, `𝔾_a` has zero `2`-torsion on both sides.
+- Over the henselian, non-reduced `𝔽_3[ε]/(ε²)` with `n = 2`, `(a + bε)² = 1` forces `a = ±1` and
+  `2ab = 0`, hence `b = 0`, so `𝔾_m` has `2`-torsion `{±1}` on both sides, while
+  `𝔾_m(𝔽_3[ε]/(ε²))` has `6` elements and `𝔾_m(𝔽_3)` has `2`: reduction is bijective on the
+  `2`-torsion but not on the whole group.
+- (non-example) Over the local ring `ℤ_(5)`, which is not henselian, `μ_4(ℤ_(5)) = {±1}` while
+  `μ_4(𝔽_5) = 𝔽_5^×` has four elements, although `4` is invertible: the henselian hypothesis is
+  needed.
 
 ### 5.9 The local Euler polynomial through the identity component
 
@@ -3377,8 +3386,11 @@ of 5.6 are not used.
 Route. Let `R^sh` be the strict henselisation of `R`, with fraction field `K^sh`, the maximal
 unramified extension, and residue field `k̄` (`k` is finite, hence perfect). Galois descent on the
 torsion of order prime to `char K` gives `A[ℓ^n](K^sep)^I = A[ℓ^n](K^sh)`, so
-`V_ℓ A(K^sep)^I = V_ℓ A(K^sh)`. The base change of `M` to `R^sh` is the Néron model of `A_(K^sh)`
-(1.10), so `A(K^sh) = M(R^sh)` by the mapping property (1.1). Reduction `M(R^sh)[ℓ^n] → M_k(k̄)[ℓ^n]` is
+`V_ℓ A(K^sep)^I = V_ℓ A(K^sh)`. For each finite unramified extension `L/K` inside `K^sh`, with ring of
+integers `O_L`, the morphism `Spec O_L → Spec R` is finite étale, hence smooth, so the mapping
+property (1.1) gives `M(O_L) = A(L)`. As `R^sh` and `K^sh` are the filtered unions of the `O_L` and of
+the `L`, and `M` and `A` are of finite presentation, `M(R^sh) = colim M(O_L) = colim A(L) = A(K^sh)`
+(SchemeAndStackFoundations §0.9, `finite_presentation_limits`). Reduction `M(R^sh)[ℓ^n] → M_k(k̄)[ℓ^n]` is
 bijective (5.8, `R^sh` being henselian), and `M_k⁰(k̄)` has finite index in `M_k(k̄)`, the quotient
 being the component group (2.2), so `V_ℓ M_k⁰(k̄) = V_ℓ M_k(k̄)`. These maps commute with the
 decomposition group. Finally `H¹_ℓ(A) = Hom(V_ℓ A, ℚ_ℓ)` (ArithmeticGaloisRepresentations §6.3), and a
@@ -3389,7 +3401,7 @@ the polarization `φ_L` (AbelianSchemesAndArithmeticModuli §A2.5). Inertia acts
 `ℚ_ℓ(−1)` and geometric Frobenius acts on it by `q`, so
 `(H¹_ℓ)^I ≅ V_ℓ A(K^sep)^I ⊗ ℚ_ℓ(−1)` with `Frob_q` acting as `q` times its action on the first factor,
 which gives the formula.
-*Needs:* 1.1, 1.10, 2.1, 2.2, 5.8; ArithmeticGaloisRepresentations §6.3 **Local Euler factors**;
+*Needs:* 1.1, 2.1, 2.2, 5.8; SchemeAndStackFoundations §0.9; ArithmeticGaloisRepresentations §6.3 **Local Euler factors**;
 AbelianSchemesAndArithmeticModuli §§A2.5, A2.8 and A4.1.
 
 **Checks.**
@@ -3421,7 +3433,7 @@ Layers 1, 3 and 4; ArithmeticGaloisRepresentations §§2.1–2.5, 3.1–3.7, 6.1
 PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (period rings, functors and predicates),
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5a, R07.3.0 and R07.4.27,
 CrystallineCohomology CR.2.1, CR.2.3, CR.3.4 and
-SmoothRepresentationsOfLocalGroups SR.5.2, `classical-llc-normalization`, for 5.3.
+SmoothRepresentationsOfLocalGroups SR.5.2, `classical-llc-normalization`, for 5.3. Section 5.8 uses SchemeAndStackFoundations §§0.14, 3.8 and 4.1 and Tau Ceti `TauCeti.TateModule`; section 5.9 uses 1.1, 2.1, 2.2 and 5.8, SchemeAndStackFoundations §0.9, ArithmeticGaloisRepresentations §6.3 **Local Euler factors** and AbelianSchemesAndArithmeticModuli §§A2.5, A2.8 and A4.1.
 
 ## Layer 6: interfaces for modularity and finiteness
 
@@ -4274,6 +4286,10 @@ Mathlib's Weierstrass reduction predicates and `IsPGroup` fixed-point theorems. 
   §2.10): isogeny functoriality 2.5, the component pairing 4.6 and its perfectness over a finite
   residue field 4.15.
 - **AbelianSurfacesModularity** (local points at 2 and 3): the local constancy of 6.15.
+- **NeronModelsAndHeightsPartII** (local polynomials and heights over global function fields): the
+  abelian-scheme models of 1.8, the identity component and component group of 2.1–2.2, the Euler
+  polynomials of 5.0c and 5.6, the torsion of a smooth commutative group over a henselian local ring
+  5.8 (its §2.2) and the local Euler polynomial through the identity component 5.9 (its §2.7).
 
 ## Provenance
 
@@ -4793,7 +4809,7 @@ and the rational-divisor-class obstruction; §3.8 for `invariant_differentials`;
 one-dimensional resolution; and §4.15 for the moduli of stable curves. The §4.10 algebraisation contract
 concerns coherent modules and compatible morphisms on given proper schemes. The
 polarised algebraisation of the formal abelian quotient uses
-AbelianSchemesAndArithmeticModuli A4.8, whose polarised input is established in 3.13.
+AbelianSchemesAndArithmeticModuli A4.8, whose polarised input is established in 3.13. Section 5.8 uses §0.14 for the section property of henselian local rings, §3.8 for `invariant_differentials` and §4.1 for `etale_iff_formallyEtale`; section 5.9 uses §0.9 for `finite_presentation_limits`, the descent of schemes of finite presentation and of their morphisms along a limit of affine schemes, which gives their points over a filtered colimit of rings.
 
 ### From `PadicMeasuresIwasawaAlgebras`
 
