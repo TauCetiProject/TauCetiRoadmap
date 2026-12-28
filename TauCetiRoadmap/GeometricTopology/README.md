@@ -746,8 +746,8 @@ the pinned `TauCeti.IsLocallyCollared.isCollared`: attach the external collar `�
 choose a PL partition of unity `φᵢ` subordinate to the domains of the local collars, and push
 along the lines of the `i`-th local collar by `aᵢ = φᵢ/4`. The pinned theorem supplies the scheme
 and not the maps: its push by a depth function `a` is `s ↦ a(x) + (1 − 2a(x)) s` at depths
-`0 ≤ s ≤ 1/2`, which is not PL when `a` is not constant (for `a(x) = x/4` on `[0, 1]` it is
-`x/4 + s − xs/2`, affine on no open set). Here the push translates by `aᵢ(x)` at depths `s ≤ 0`
+`0 ≤ s ≤ 1/2`, which need not be PL for a nonconstant depth function (for `a(x) = x/4` on
+`[0, 1]` it is `x/4 + s − xs/2`, affine on no open set). Here the push translates by `aᵢ(x)` at depths `s ≤ 0`
 and is the identity at depths `s ≥ 1/2`. In between, take a triangulation of a compact
 neighbourhood of the support of `φᵢ` in the domain of the `i`-th local collar on whose simplices
 `φᵢ` is affine, and one order of all its vertices; on each prism `σ × [0, 1/2]`, subdivided into
@@ -11217,7 +11217,7 @@ This roadmap owns the following, by layer.
   neighbourhoods, their marked form for a neat PL submanifold, and the restriction and inclusion
   statements for the gluing of Layer 1.6 with supplied PL collars. Regular neighbourhoods, the
   uniqueness of PL collars and their existence on PL manifolds other than these realizations are
-  stated by SurgeryTheory §1.2; SurgeryTheory consumes this roadmap, which cites none of its
+  stated by SurgeryTheory §1.2; SurgeryTheory consumes this roadmap, which needs none of its
   sections.
 - **Layer 2.** The structural theory of locally flat embeddings beyond what Tau Ceti has at
   the pins (composition and codimension-one collaring), Brown's generalized Schoenflies
