@@ -283,9 +283,10 @@ of the maximal purely inseparable extension of `K_c`, `R_c(K)` the `t₀`-adic c
 - `Aut_FP(R_c(K))`, the group of automorphisms that are P-continuous, preserve `R(K_c)` and
   preserve `v_K`; each is given by the data (a) `ψ|_k = σ^n`; (b)
   `ψ(t₀) = γ₀t₀ + Σ_{i ≥ 1} γ_it₀^{b_i}`, `γ₀ ≠ 0`, `b_i ∈ ℤ[1/p]` increasing, `b₁ > 1`; (c)
-  `ψ(τ₀) = γ'₀τ₀ + Σ γ'_iτ₀^{i} + Σ γ_{ij}τ₀^jt₀^{c_i}`, as in [Abrashkin 2003, §2.1]. `ψ(K_c) = K_c`
-  if and only if all `b_i ∈ ℤ`, and `ψ` is the identity on the first residue field if and only if
-  `γ'₀ = 1` and `γ'_i = 0` for `i ≥ 1`;
+  `ψ(τ₀) = γ'₀τ₀ + ρ(τ₀) + Σ_{i ≥ 1, j} γ_{ij}τ₀^jt₀^{c_i}`, `γ'₀ ≠ 0`, `ρ ∈ τ₀²k[[τ₀]]`,
+  `c_i ∈ ℤ[1/p]_{>0}` increasing to `∞`, `γ_{ij} = 0` for `j` below a bound depending on `i`
+  [Abrashkin 2003, §2.1]. `ψ(K_c) = K_c` if and only if all `b_i ∈ ℤ`, and `ψ` is the identity on
+  the first residue field if and only if `γ'₀ = 1`, `ρ = 0` and `n = 0`;
 - `Iso_P(K_c, K, K̄)`, the group of P-continuous automorphisms `ψ` of `R_c(K)^alg` with
   `ψ(R_c(K)) = R_c(K)` and `ψ(K_c) = K_c`; restriction maps it to `Aut_FP(R_c(K))`, and
   `Co : ψ ↦ ψ^*` maps it to the automorphisms of `Γ_K`.
@@ -296,8 +297,8 @@ Mathlib `IsPurelyInseparable`, `Valued`.
 **Checks.**
 
 - `ψ` with `ψ|_k = id`, `ψ(t₀) = t₀ + t₀^{1+1/p}`, `ψ(τ₀) = τ₀` lies in `Aut_FP(R_c(K))` but not in
-  the image of `Iso_P(K_c, K, K̄)`, since `b₁ = 1 + 1/p ∉ ℤ`. `ψ(τ₀) = τ₀ + t₀` gives an element that
-  is the identity on the first residue field.
+  the image of `Iso_P(K_c, K, K̄)`, since `b₁ = 1 + 1/p ∉ ℤ`. The `ψ` with `ψ|_k = id`, `ψ(t₀) = t₀`,
+  `ψ(τ₀) = τ₀ + t₀` lies in `Aut¹_FP(R_c(K))` (2.4) and is not the identity.
 
 ### 2.2 The action on `Γ^ab_1 ⊗ k`
 
