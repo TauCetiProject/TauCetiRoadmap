@@ -5,7 +5,7 @@ roadmap = "GeometricTopology"
 kind = "editorial"
 fp_rule = 1
 sections = 54
-digest = "fd56a814608abc585c50ad3f62e5d298a898df6fccb7414e82586f88a4206c56"
+digest = "ab7a0bd17b5c2f0d768cb5fe0faef98c03da26cf295cf0ab46ab8b04e5135b14"
 note = "Existing obligations are unchanged. The new marked-surface and Lego-Teichmuller sections are new IDs, not replacements for Counting; existing prototype mathematical statements are unchanged, their exports are exposed to importing consumers, and deprecated primitive names are corrected."
 
 [[roadmap]]
