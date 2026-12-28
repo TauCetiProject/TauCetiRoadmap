@@ -1394,11 +1394,12 @@ Route.
   evaluation of `H⁰ = V ⊕ W` at the first point has kernel `W`, at the second kernel `V`.
 
 Locator: OAI26lib, UniformRankGap/EvalEventual.lean (VB.eventually_evalSplit),
+UniformRankGap/EvalLift.lean (EvalSplit.eventually_evalComplete),
 UniformRankGap/EvalComplete.lean (EvalComplete.of_probes,
 fwd_of_probes) and UniformRankGap/Supply.lean. The manuscript's counterpart is OAI26TCD Lemma 5.4
 (p. 27): a reference bundle with fibrewise injective evaluation.
 Status: T2; proved in OAI26lib, in its presentation, in the files named, (i) by
-VB.eventually_evalSplit and (iii) by supply.
+VB.eventually_evalSplit, (ii) by EvalSplit.eventually_evalComplete and (iii) by supply.
 *Needs:* 6.1; 3.1; AlgebraicModuliForArithmeticGeometry §1.8; SchemeAndStackFoundations §§0.33,
 0.35 and 2.6.
 
