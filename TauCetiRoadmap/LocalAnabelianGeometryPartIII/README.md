@@ -74,6 +74,8 @@ the theorem in characteristic `0`.
     `B1 = {(a, 0) : a ∈ ℕ, p ∤ a}`, `B = B2 ∪ B1`, `B0 = B ∪ {(0, 0)}`;
   - `s(a) = max{−v_p(a), 0}` for `a ≠ 0`, `s(0) = 0`, and `s(j) = s(a)` for `j = (a, b)`.
 
+  `Suggested.lean` states `A2`, `B2` and `s` as `indexA2`, `indexB2` and `sExp`.
+
 ## Layer 0: Witt–Artin–Schreier coordinates for `N = 2`
 
 ### 0.1 Liftings
@@ -92,8 +94,8 @@ Teichmüller representatives of `t₀`, `τ₀`. The targets:
 This is the two-dimensional form of LocalAnabelianGeometryPartII §1.2, with the `p`-basis
 `{t₀, τ₀}` in place of `{t}`.
 
-*Needs:* HigherLocalClassFieldTheoryFesenko §1.1; HigherLocalClassFieldTheoryFoundations §0.3;
-Mathlib `TruncatedWittVector`, `WittVector.frobenius`.
+*Needs:* HigherLocalClassFieldTheoryFesenko §1.1; HigherLocalClassFieldTheoryFoundations
+§§0.3–0.4; Mathlib `TruncatedWittVector`, `WittVector.frobenius`.
 
 ### 0.2 The basis of `O_M(K)/(σ − id)` and its dual
 
@@ -133,9 +135,9 @@ of integers, `A0(ω) = {(i, j) ∈ A0 : i ≤ I(ω), j ≤ J_i(ω)}` and `A(ω) 
 ### 0.3 The generators `D_{jn}` and the element `e_M`
 
 [Abrashkin 2003, §§1.4–1.5]. The targets:
-- **the reindexing** `f2 : B2 → A2`, `(a, b) ↦ (ap^{s(a)}, bp^{s(a)})`, is a bijection; with the
-  identities `f1 : B1 → A1` and `f0` on `{(0, 0)}` it gives `f : B0 ≅ A0`, and
-  `B0(ω) = f⁻¹(A0(ω))`, `B(ω) = f⁻¹(A(ω))`;
+- **the reindexing** `f2 : B2 → A2`, `(a, b) ↦ (ap^{s(a)}, bp^{s(a)})` (`reindexB2`), is a
+  bijection (`bijOn_reindexB2`); with the identities `f1 : B1 → A1` and `f0` on `{(0, 0)}` it
+  gives `f : B0 ≅ A0`, and `B0(ω) = f⁻¹(A0(ω))`, `B(ω) = f⁻¹(A(ω))`;
 - the generators `D_{(a,b),n} = Σ_r σ^{n−s}(α_r)D^{(r)}_{f(a,b)}`, `s = s(a)`, and
   `D_{(0,0),n} = σ^n(α₀)D_{(0,0)}`, for `n ∈ ℤ/N₀`, which identify `Γ^ab_M ⊗ W_M(k)` with the
   profinite completion of the free `W_M(k)`-module on `{D_{jn} : j ∈ B0, n ∈ ℤ/N₀}`; `D_{jn}` for
@@ -180,13 +182,22 @@ targets:
 [Abrashkin 2003, §§3.1–3.2; Abrashkin 2004, §1.5]. Let `𝓛_M` be the free pro-finite Lie
 `ℤ/p^M`-algebra on the P-topological module `Γ^ab_M`, taken modulo `C₃`, with its finite and
 formal variants `𝓛^f_M`, `𝓛^{pf}_M`. The targets:
-- a solution `f_M ∈ G(𝓛_M ⊗̂ O_M(K^sep))` of `(id ⊗ σ)f_M ∘ (−f_M) = e_M`, by induction along `C₂`
-  using the surjectivity of `σ − id` (§0.1);
-- `ψ_M : τ ↦ ((τ ⊗ id)f_M) ∘ (−f_M)` is an isomorphism `Γ/Γ^{p^M}C₃(Γ) ≅ G(𝓛_M)`, compatible in
-  `M`. The steps are those of LocalAnabelianGeometryPartII §7.2: `ψ_M` is a homomorphism because its
-  values are Galois invariant; it is onto because `G(𝓛_M)` is pro-`p` and `ψ_M^ab` is the
-  Witt–Artin–Schreier isomorphism of §0.3; it is injective because `Γ_K(p)` is free pro-`p`
-  (LocalAnabelianGeometryPartII §1.1) and both sides have `C₂/C₃ ≅ ∧̂²` of the abelianization;
+- a solution `f_M ∈ G(𝓛_M ⊗̂ O_M(K^sep))` of `(id ⊗ σ)f_M = f_M ∘ e_M`, that is
+  `(−f_M) ∘ (id ⊗ σ)f_M = e_M`, by induction along `C₂` using the surjectivity of `σ − id`
+  (§0.1). This is the equation of [Abrashkin 2004, §1.5 (a)] and of LocalAnabelianGeometryPartII
+  §7.2;
+- `ψ_M : τ ↦ ((τ⁻¹ ⊗ id)f_M) ∘ (−f_M)` is an isomorphism `Γ/Γ^{p^M}C₃(Γ) ≅ G(𝓛_M)`, compatible
+  in `M`. The steps are those of LocalAnabelianGeometryPartII §7.2: the values of `ψ_M` are
+  `σ`-invariant, since `e_M ∈ 𝓛_M ⊗̂ O_M(K)` is fixed by `Γ`, so they lie in `𝓛_M` and are fixed
+  by `Γ`, and `ψ_M(τ₁τ₂) = ψ_M(τ₁) ∘ ψ_M(τ₂)`; it is onto because `G(𝓛_M)` is pro-`p` and
+  `ψ_M^ab` is, up to sign, the Witt–Artin–Schreier isomorphism of §0.3; it is injective because
+  `Γ_K(p)` is free pro-`p` (LocalAnabelianGeometryPartII §1.1) and both sides have
+  `C₂/C₃ ≅ ∧̂²` of the abelianization. [Abrashkin 2004, §1.5 (b)] uses `τ ↦ ((τ ⊗ id)f_M) ∘ (−f_M)`,
+  which is `τ ↦ ψ_M(τ⁻¹)`; both send a closed subgroup to the same subset, so the ideals below
+  are the same for either. [Abrashkin 2003, §3.1] writes the equation as
+  `(id ⊗ σ)f_M ∘ (−f_M) = e_M` with the map `τ ↦ ((τ ⊗ id)f_M) ∘ (−f_M)`; with that equation
+  `σ(ψ(τ)) = e_M ∘ ψ(τ) ∘ (−e_M)`, which differs from `ψ(τ)` by `[e_M, ψ(τ)] ≠ 0` in class two,
+  so the pair here is that of [Abrashkin 2004], whose Theorem 5.1 (1.2) is stated for it;
 - the filtration `Γ^{(j)}`, `j ∈ J(2)`, gives closed ideals `𝓛_M^{(j)}` with
   `ψ_M(image of Γ^{(j)}) = G(𝓛_M^{(j)})`.
 
@@ -383,8 +394,10 @@ Compatibility modulo `C₂` gives only `α_{j'jn} ≢ 0 mod p ⇒ j' ≤ j` (4.2
 ### 3.3 The invariants `δ(j)` and the alternatives
 
 [Abrashkin 2003, §4.4]. The targets:
-- `α_δ(j) = α_{j−δ,j,0} mod p` (and `0` if `j − δ ∉ B2`), `δ(j)` the least `δ > (0, 0)` with
-  `α_δ(j) ≠ 0` (it exists by Prop. 1.4), `B2,int = {(a, b) ∈ B2 : a ∈ ℕ}` and
+- `α_δ(j) = α_{j−δ,j,0} mod p` (and `0` if `j − δ ∉ B2`); `δ(j)` is the least `δ > (0, 0)` with
+  `α_δ(j) ≠ 0` when there is one (the least element exists by the P-continuity of `F^ab`, through
+  Prop. 1.4 and its Corollary), and `δ(j) = +∞` otherwise, as for `F = id`; by Prop. 4.2,
+  `pr_1δ(j) > 0` when `a(j) > 0`. `B2,int = {(a, b) ∈ B2 : a ∈ ℕ}` and
   `B2,int(j₀) = {j ∈ B2,int : j ≥ j₀}`;
 - **Prop. 4.4**: for `N₀ ≥ 3`, `j⁰ = (a⁰, b⁰)` with `a⁰ ∈ ℕ`, `b⁰ ∈ pℤ`, `j⁰ ≥ j₀ + (p + 1, 1)`, and
   `δ < min{pδ₀₁, pδ₀₂, pδ₁₁, (1 − p⁻¹)j₀}`, `α_δ(j)` depends only on `j mod pℤ²` for
@@ -428,9 +441,13 @@ necessarily standard.
 [Abrashkin 2003, Introduction]. The targets:
 - `Aut^rf_P(Γ_K)`, the group of automorphisms `θ` of `Γ_K` with (a) `θ(Γ_K^{(j)}) = Γ_K^{(j)}` for
   all `j ∈ J(2)`, and (b) for every finite separable `E/K` such that `E` and the field `E'` with
-  `θ(Γ_E) = Γ_{E'}` have standard F-structures, the induced `Γ^ab_{E,1} → Γ^ab_{E',1}` is
-  P-continuous. This is the form of (b) that the proof uses [Abrashkin 2007, Remark (1) of §9.2];
-  it is implied by P-continuity on `H^ab` for every open `H`, the form of [Abrashkin 2003];
+  `θ(Γ_E) = Γ_{E'}` have standard F-structures, and every `M ≥ 1`, the induced
+  `Γ^ab_E(p)/p^M → Γ^ab_{E'}(p)/p^M` is P-continuous; equivalently `Γ^ab_E(p) → Γ^ab_{E'}(p)` is
+  P-continuous for the inverse-limit topology (HigherLocalFieldRamification §0.2). This is (b)
+  of [Abrashkin 2007, Thm. 5], and by Remark (1) of §9.2 there the form that the proof of
+  [Abrashkin 2003] uses; it is implied by P-continuity on `H^ab` for every open `H`, the form of
+  [Abrashkin 2003]. Layer 3 applies it through `F^ab` on `𝓛 = lim_M 𝓛_M`, and 4.3 through its
+  case `M = 1`;
 - **the image of `Co`**: for `ψ ∈ Iso_P(K_c, K, K̄)`, `ψ^* ∈ Aut^rf_P(Γ_K)`, by
   HigherLocalFieldRamification §§0.4, 2.4 (functoriality);
 - **injectivity of `Co`**: let `ψ^* = id`. `ψ` preserves the separable closure of `R_c(K)` in
@@ -460,10 +477,11 @@ targets:
 ### 4.3 Normalizing along the first residue field
 
 [Abrashkin 2003, §5.2]. For `E ∈ M(θ)`, `θ` restricts to a filtered `θ_E : Γ_E ≅ Γ_{E'}`
-(HigherLocalFieldRamification §2.4, restriction and group invariance) and to a P-continuous
-`θ_E^ab : Γ^ab_{E,1} → Γ^ab_{E',1}`. Fix parameters with `E = k_E((τ₀))((t₀))`, `E_c = k_E((t₀))`,
-and the generators `D_{jn}` of `Γ^ab_{E,1} ⊗ k_E`. `Aut¹_rf(Γ_E)` is the group of filtered
-automorphisms inducing the identity on `Γ_{E^{(1)}}`. The targets:
+(HigherLocalFieldRamification §2.4, restriction and group invariance) and to P-continuous
+`Γ^ab_E(p)/p^M → Γ^ab_{E'}(p)/p^M` for every `M`, among them `θ_E^ab : Γ^ab_{E,1} → Γ^ab_{E',1}`.
+Fix parameters with `E = k_E((τ₀))((t₀))`, `E_c = k_E((t₀))`, and the generators `D_{jn}` of
+`Γ^ab_{E,1} ⊗ k_E`. `Aut¹_rf(Γ_E)` is the group of filtered automorphisms inducing the identity
+on `Γ_{E^{(1)}}`. The targets:
 - **Prop. 5.2**: there is a P-continuous automorphism `ψ_E` of `R_c(K)^alg` with (a)
   `ψ_E(R_c(E)) = R_c(E')`; (b) `θ_E ∘ ψ_E^* ∈ Aut¹_rf(Γ_E)`; (c) `θ_E^ab ∘ ψ_E^{*ab}` satisfies
   N1–N3. The route is the source's: `θ` induces a filtered `Γ_{E^{(1)}} ≅ Γ_{E'^{(1)}}`
@@ -507,13 +525,14 @@ automorphisms inducing the identity on `Γ_{E^{(1)}}`. The targets:
 [Abrashkin 2007, Thm. 5, for `N = 2`]. **Theorem.** Let `K`, `K'` be two-dimensional local fields
 of characteristic `p ≥ 3` with F-structures `K_c`, `K'_c`, and `ι : Γ_K ≅ Γ_{K'}` an isomorphism
 such that (a) `ι(Γ_K^{(j)}) = Γ_{K'}^{(j)}` for all `j ∈ J(2)`, and (b) for finite separable
-`E/K`, `E'/K'` with `ι(Γ_E) = Γ_{E'}` and both F-structures standard, the induced
-`Γ^ab_E(p)/p → Γ^ab_{E'}(p)/p` is P-continuous. Then there is a unique P-continuous field
-isomorphism `μ : R_c(K)^alg → R_c(K')^alg` with `μ(K_c) = K'_c`, `μ(R_c(K)) = R_c(K')` and
+`E/K`, `E'/K'` with `ι(Γ_E) = Γ_{E'}` and both F-structures standard, and every `M ≥ 1`, the
+induced `Γ^ab_E(p)/p^M → Γ^ab_{E'}(p)/p^M` is P-continuous. Then there is a unique P-continuous
+field isomorphism `μ : R_c(K)^alg → R_c(K')^alg` with `μ(K_c) = K'_c`, `μ(R_c(K)) = R_c(K')` and
 `μ^* = ι`.
 
-[Abrashkin 2003] proves the case `K = K'`, and [Abrashkin 2007, §9.2] states the isomorphism form
-as following along the same lines. The reduction to 4.4 is a target here, by these steps:
+[Abrashkin 2007, §9.2, p. 726] says Theorem 5 was proved in [Abrashkin 2003] for `N = 2` and
+that general `N` goes along the same lines; [Abrashkin 2003] treats only the case `K = K'` (4.4).
+The reduction of the isomorphism form to 4.4 is supplied here, and is a target, by these steps:
 1. by 4.2, with `ι` in place of `θ`, there is a finite Galois `E/K` with `E` and the field `E'`,
    `ι(Γ_E) = Γ_{E'}`, standard; `E'/K'` is Galois, and `ι` restricts to a filtered `Γ_E ≅ Γ_{E'}`
    (HigherLocalFieldRamification §2.4);
@@ -524,8 +543,9 @@ as following along the same lines. The reduction to 4.4 is a target here, by the
    continuity to `ξ̃ : R_c(K)^alg → R_c(K')^alg`; `ξ̃` is P-continuous (HigherLocalClassFieldTheoryFesenko
    §1.1, finite extensions) and `ξ̃(R_c(E)) = R_c(E')`;
 3. `h = (ξ̃^*)⁻¹ ∘ ι|_{Γ_E}` lies in `Aut^rf_P(Γ_E)`: it is filtered by step 1 and
-   HigherLocalFieldRamification §2.4 (functoriality), and P-continuous on `Γ^ab_{E₁,1}` for standard
-   `E₁` by (b) and HigherLocalFieldRamification §0.4, since `ξ̃` preserves standard F-structures;
+   HigherLocalFieldRamification §2.4 (functoriality), and P-continuous on `Γ^ab_{E₁}(p)/p^M` for
+   standard `E₁` and every `M` by (b) and HigherLocalFieldRamification §0.4, since `ξ̃` preserves
+   standard F-structures;
 4. 4.4 for `E` gives `ψ ∈ Iso_P(E_c, E, Ē)` with `ψ^* = h`. Put `μ = ξ̃ ∘ ψ`; then
    `μ(R_c(E)) = R_c(E')`, `μ(E_c) = E'_c` and `μ^* = ι` on `Γ_E`;
 5. for `τ ∈ Γ_K` put `μ' = ι(τ)⁻¹ ∘ μ ∘ τ`. `E/K` and `E'/K'` are Galois, so `μ'` also carries
@@ -620,13 +640,18 @@ as following along the same lines. The reduction to 4.4 is a target here, by the
 ### 5.5 Special extensions and Condition C
 
 [Abrashkin 2007, §§4.3.5–4.3.6]. The targets:
-- the vectors `v̄^n`, `ū^n` and the tower `O_{ū⁰} ⊂ O_{v̄¹} ⊂ O_{ū¹} ⊂ ⋯`; the ideals
-  `m^1_𝒦(c) = {o : v^1_𝒦(o) ≥ c}`;
+- with the `m_r` of 5.4 strictly increasing and `ū⁰ = (u⁰_1, …, u⁰_N)` the index parameter of
+  5.3, for `n ≥ 1` the vectors `v̄^n = (v^n_1, …, v^n_N)` with `v^n_N = u⁰_N + n − 1` and
+  `v^n_r = m_r(v^n_{r+1} + 1)` for `r < N`, and `ū^n = v̄^n + (1, …, 1)` [Abrashkin 2007, §4.3.5,
+  pp. 699–700]; every `K_{w₁…w_N}` with `v^n_r ≤ w_r ≤ v^n_r + 1` has standard F-structure; the
+  tower `O_{ū⁰} ⊂ O_{v̄¹} ⊂ O_{ū¹} ⊂ O_{v̄²} ⊂ ⋯ ⊂ O_{v̄^n} ⊂ O_{ū^n} ⊂ ⋯`, `O_{w̄} = O_{K_{w̄}}`;
+  the valuation `v^1_𝒦 = pr_1v_𝒦` and the ideals `m^1_𝒦(c) = {o ∈ O_{C(N)_p} : v^1_𝒦(o) ≥ c}`;
 - **Prop. 4.9**: for `c^*_1 ≤ v^1_𝒦(p)`, the `p`-th power maps `O_{ū^n} mod m^1_𝒦(c^*_1)` onto
   `O_{v̄^n} mod m^1_𝒦(c^*_1)`, and an `N`-th parameter of `K_{ū^n}` has `p`-th power congruent to
   an `N`-th parameter of `K_{v̄^n}`;
-- **Cor. 4.10**: the tower satisfies Condition C of HigherLocalFieldRamification §1.4 with
-  `c = c^*_1`;
+- **Cor. 4.10**: the tower `K_{ū⁰} ⊂ K_{v̄¹} ⊂ K_{ū¹} ⊂ ⋯` satisfies Condition C of
+  HigherLocalFieldRamification §1.4 with `c = c^*_1`, the `K_{v̄^n}` and `K_{ū^n}` in the places
+  of the `Ẽ_n` and `E_n` there;
 - `U(m₁, …, m_r)` and **Prop. 4.11**: elements `τ^{(r)}_u ∈ C(r)_p`, `u ≥ u⁰_r`, with
   `τ^{(r)p}_{u+1} ≡ τ^{(r)}_u mod m^1_𝒦(c^*_1)`, giving local parameters of `K_ū(r)` for
   `ū ∈ U(m₁, …, m_{r−1})`.
@@ -661,7 +686,7 @@ as following along the same lines. The reduction to 4.4 is a target here, by the
 
 *Needs:* §6.1; §5.5.
 
-### 6.3 The categories `LF_R(N)` and `\widetilde{LF}_R(N)`
+### 6.3 The categories `LF_R(N)` and `L̃F_R(N)`
 
 [Abrashkin 2007, §5.3]. The targets:
 - `LF_R(N)`: closed `N`-dimensional subfields `K ⊂ R_0(N)` with `K(r) = R_0(r) ∩ K`; morphisms are
@@ -669,17 +694,17 @@ as following along the same lines. The reduction to 4.4 is a target here, by the
   into `L`;
 - `R(L)`, the `v^1`-adic closure of the maximal purely inseparable extension of `L` in `R_0(N)`;
   the equivalence `K ∼ L` iff `K(r)R(K(r − 1)) = L(r)R(L(r − 1))` for all `r`; the category
-  `\widetilde{LF}_R(N)` of classes `cl(K)`, with morphisms the sequentially P-continuous automorphisms
+  `L̃F_R(N)` of classes `cl(K)`, with morphisms the sequentially P-continuous automorphisms
   `f` of `R_0(N)` compatible with the F-structure and with `f(K(r)) ⊂ L(r)R(L(r − 1))`;
 - **Prop. 5.4**: separable extensions of degree `m` transport uniquely along `∼` (Krasner's lemma
-  for the first valuation), so finite separable extensions in `\widetilde{LF}_R(N)` make sense.
+  for the first valuation), so finite separable extensions in `L̃F_R(N)` make sense.
 
 *Needs:* §6.1; HigherLocalFieldRamification §2.1.
 
 ### 6.4 The class `cl(𝒦)`
 
 [Abrashkin 2007, §§5.4–5.5]. The targets:
-- **Prop. 5.5**: all fields of `X(𝒦)` are equivalent in `\widetilde{LF}_R(N)`; their class is
+- **Prop. 5.5**: all fields of `X(𝒦)` are equivalent in `L̃F_R(N)`; their class is
   `cl(𝒦)`;
 - **Cor. 5.6**: for `v̄(u) ∈ U(m₁, …, m_{N−1})` with last coordinate `u`, the `u`-th projection
   identifies `O_{K_{v̄(u)}} mod m^1_𝒦(p^uc^*_1)` with `O_{K_{v̄(u)}} mod m^1_{K_u}(p^uc^*_1)`,
@@ -711,12 +736,12 @@ as following along the same lines. The reduction to 4.4 is a target here, by the
 ### 7.1 Theorem 2
 
 [Abrashkin 2007, §7.1]. For `𝒦 ∈ B^{fa}(N)`, `B^a_𝒦(N)` is the category of separable extensions of
-`𝒦` in `B(N)`, with isomorphisms trivial on `𝒦`, and `\widetilde{LF}_R(N)_K` that of finite
+`𝒦` in `B(N)`, with isomorphisms trivial on `𝒦`, and `L̃F_R(N)_K` that of finite
 separable extensions of `cl(𝒦)`. The targets:
 - `X_𝒦(ℒ) = cl(L)`, built through a finite Galois `ℰ ⊃ ℒ` in `B^{fa}(N)` (Prop. 4.5) and the Galois
   extension `E ∈ cl(ℰ)` of `K`; **Prop. 7.1**: it does not depend on the choices; and `X_𝒦` on
   morphisms;
-- **Theorem 2**: (a) `X_𝒦` is an equivalence `B^a_𝒦(N) ≃ \widetilde{LF}_R(N)_K`; (b) it induces
+- **Theorem 2**: (a) `X_𝒦` is an equivalence `B^a_𝒦(N) ≃ L̃F_R(N)_K`; (b) it induces
   `ψ_𝒦 : Γ_𝒦̂ ≅ Γ_K`, `K ∈ cl(𝒦)`, `K^sep` taken in `R_0(N)`; (c) `ψ_𝒦` identifies
   `Γ_{K_0}^{(φ_𝒦(j))} ∩ Γ_𝒦̂` with `Γ_K^{(j)}`.
 
@@ -738,12 +763,28 @@ separable extensions of `cl(𝒦)`. The targets:
   and **Prop. 7.3** (`X` is faithful; `R(X_𝒦(ℒ)) = X(ℒ)`);
 - Fontaine's element `ε = (ζ_{p^n} mod p)_n ∈ R(1)`, `ζ_1 = 1`, `ζ_p ≠ 1`, and the group
   `ε^{ℤ_p}`;
-- **Prop. 7.4**: (a) `f ↦ f_R` identifies `Aut C(N)_p` with the subgroup of `Aut R_0(N)` of the
-  `g` with `g(ε^{ℤ_p}) = ε^{ℤ_p}`; (b) sequential P-continuity and compatibility with F-structures
-  pass from `f` to `f_R`. The route: `C(N)_p` is a complete algebraically closed field for its first
-  valuation, hence perfectoid with tilt `R_0(N)`; Fontaine's map
-  `γ : W(R(N)) → O_{C(N)_p}` is onto with kernel generated by
-  `1 + [ε]^{1/p} + ⋯ + [ε]^{(p−1)/p}`, so `W(g)` preserves the kernel and descends.
+- **Prop. 7.4**: (a) `f ↦ f_R` identifies the group of automorphisms of `C(N)_p` with
+  `f(O_{C(N)_p}) = O_{C(N)_p}` with the group of automorphisms `g` of `R_0(N)` with
+  `g(R(N)) = R(N)` and `g(ε^{ℤ_p}) = ε^{ℤ_p}`; (b) `f` is sequentially P-continuous (respectively,
+  compatible with the F-structures) if and only if `f_R` is. The route of (a): `C(N)_p` is a
+  complete algebraically closed field for its first valuation, hence perfectoid with tilt
+  `R_0(N)`; Fontaine's map `γ : W(R(N)) → O_{C(N)_p}` is onto with kernel generated by
+  `1 + [ε]^{1/p} + ⋯ + [ε]^{(p−1)/p}`, so `W(g)` preserves the kernel and descends. The
+  restriction to automorphisms preserving the first valuation rings is needed: `f ↦ f_R` is
+  defined through `O_{C(N)_p}/p`, and an arbitrary field automorphism of `C(N)_p`, for instance
+  one extending `x ↦ x⁻¹` on a transcendence basis that contains some `x` of positive first
+  valuation, induces nothing on `R(N)`. [Abrashkin 2007, §7.3, p. 718] states (a) for all
+  automorphisms and (b) only from `f` to `f_R`. Its §9.3.4 uses the converse of (b), that `f` is
+  sequentially P-continuous when `f_R` is, without comment; the converse is a target here, with
+  the route through the identification of `R(N) mod m^1_{R,𝒦}(c)` with `O_{C(N)_p} mod m^1_𝒦(c)`
+  of Prop. 5.1, which is compatible with the P-topologies (6.1), for the reduction modulo `p`, and
+  through `γ` along the `p`-adic filtration. For F-structures, `γ` maps `W(R(r))` onto
+  `O_{C(r)_p}`;
+- sequentially P-continuous automorphisms preserve the first valuation rings, so (a) applies to
+  them: such an `f` preserves `T = {x : xⁿ → 0}`, which lies between the maximal ideal and the
+  valuation ring of the first valuation, and `x ∈ O_{C(N)_p}` if and only if `xy ∈ T` for every
+  `n ≥ 1` and every `y` with `yⁿ = p`. In `R_0(N)`, for `g` with `g(ε^{ℤ_p}) = ε^{ℤ_p}`, the same
+  holds with `yⁿ = ε^a − 1`, `a ∈ ℤ_p^×`, in place of `yⁿ = p`.
 
 *Needs:* §7.1; PerfectoidSpaces §§P1.16–P1.19.
 
@@ -768,7 +809,15 @@ separable extensions of `cl(𝒦)`. The targets:
 - `Γ^ab_𝒦̂(p)/p^M = lim_n Γ^ab_{K_n}(p)/p^M`, and every `v ∈ K^*_{n₀}` lies in
   `(1 + pO_{K_n})^× mod K_n^{*p^M}` for `n ≫ n₀`, by the computation along the tower of §4.3.5;
   so `Γ^ab_𝒦̂(p)/p^M = lim_n Γ̃^ab_{K_n}(p)/p^M` (HigherLocalFieldRamification §0.3);
-- its P-topology, with basis the annihilators of `1 + pD`, `D ∈ C_b(K_n)`.
+- its P-topology, with basis the annihilators of `1 + pD`, `D ∈ C_b(K_n)`, for some `n`;
+- this topology is the inverse limit of the P-topologies that HigherLocalFieldRamification §0.3
+  puts on the whole groups `Γ^ab_{K_n}(p)/p^M`, and also of those on the `Γ̃^ab_{K_n}(p)/p^M`.
+  The topology with basis the annihilators of the `1 + pD` is the coarser of the two, as each
+  `1 + pD` is sequentially compact in `K_n^×`; for the converse, the computation above, made
+  uniform on a sequentially compact subset of `K^×_{n₀}`, puts its image modulo `K_n^{×p^M}`,
+  `n ≫ n₀`, in the image of some `1 + pD`, `D ∈ C_b(K_n)`.
+  [Abrashkin 2007, §8.3] passes between the two without comment; the comparison is a target, and
+  it is what lets hypothesis (b) of Theorem 6, stated for the whole groups, feed Theorem 4 (9.3).
 
 *Needs:* §5.5; HigherLocalFieldRamification §§0.1, 0.3.
 
@@ -799,7 +848,7 @@ Mathlib `PowerSeries.exp`.
 ### 9.1 Functoriality
 
 [Abrashkin 2007, §§9.2–9.3, first paragraphs]. The targets:
-- an isomorphism `f` of `\widetilde{LF}_R(N)` from `cl(K)` to `cl(K')` has `f^*` filtered and
+- an isomorphism `f` of `L̃F_R(N)` from `cl(K)` to `cl(K')` has `f^*` filtered and
   P-continuous on `Γ^ab_E(p)/p^M` for finite `E/K`;
 - the same for a sequentially P-continuous automorphism `f` of `C(N)_p` compatible with the
   F-structure, `f(K) = K'`, `K, K' ∈ LF_0(N)`, on `Γ^ab_E(p)/p^M` for `E ∋ ζ_{p^M}`.
@@ -808,11 +857,14 @@ Mathlib `PowerSeries.exp`.
 
 ### 9.2 Theorem 5 for `N = 2` in `LF_R(2)`
 
-[Abrashkin 2007, Thm. 5, for `N = 2`]. For `K, K' ∈ LF_R(2)`, `R_c(K)^alg` is the closure `R(K̄)` of
-`K̄` in `R_0(2)`, and the `μ` of 4.5 is an isomorphism `cl(K) → cl(K')` of `\widetilde{LF}_R(2)`
-defined on `R(K̄)`. For `K ∈ cl(𝒦)`, `𝒦 ∈ B^{fa}(2)`, `R(K̄) = R_0(2)` (Prop. 6.7), and `μ` is an
-automorphism of `R_0(2)`. This is the statement of [Abrashkin 2007, Thm. 5] for `N = 2`, and the
-form 9.3 uses.
+[Abrashkin 2007, Thm. 5, for `N = 2`]. For `K, K' ∈ LF_R(2)`, `R_c(K)^alg` is the closure `R(K̄)`
+of `K̄` in `R_0(2)`, and 4.5 gives `μ : R(K̄) → R(K̄')`. For `K ∈ cl(𝒦)` and `K' ∈ cl(𝒦')`,
+`𝒦, 𝒦' ∈ B^{fa}(2)`, `R(K̄) = R(K̄') = R_0(2)` (Prop. 6.7), so `μ` is an automorphism of `R_0(2)`
+and an isomorphism `cl(K) → cl(K')` of `L̃F_R(2)`. This is the statement of [Abrashkin 2007,
+Thm. 5] for `N = 2` for such `K`, `K'`, and the form 9.3 uses. [Abrashkin 2007, Thm. 5] is stated
+for all `K, K' ∈ L̃F_R(N)`, whose morphisms are automorphisms of `R_0(N)`; Prop. 6.7 gives
+`R(K̄) = R_0(N)` only for `K ∈ cl(𝒦)`, and for other `K` it is not shown here that `μ` extends
+to `R_0(2)`, so the statement for them is not a target.
 
 *Needs:* §§4.5, 6.3, 6.5.
 
@@ -821,7 +873,9 @@ form 9.3 uses.
 [Abrashkin 2007, Thm. 6, §§9.3.1–9.3.4]. **Theorem 6.** Let `p ≥ 3`, `K, K' ∈ LF_0(2)`, and
 `ι : Γ_K ≅ Γ_{K'}` with (a) `ι(Γ_K^{(j)}) = Γ_{K'}^{(j)}` for all `j ∈ J(2)`, and (b) for finite
 `E/K`, `E'/K'` containing `ζ_{p^M}` with `ι(Γ_E) = Γ_{E'}`, the induced
-`Γ^ab_E(p)/p^M → Γ^ab_{E'}(p)/p^M` is P-continuous. Then there is a unique sequentially
+`Γ^ab_E(p)/p^M → Γ^ab_{E'}(p)/p^M` is P-continuous, for the P-topology that
+HigherLocalFieldRamification §0.3 defines on the whole group by Kummer duality. Then there is a
+unique sequentially
 P-continuous automorphism `f` of `C(2)_p`, compatible with the F-structure, with `f(K) = K'` and
 `f^* = ι`. The targets are the steps:
 - §9.3.1: `ι` induces filtered `ι(r) : Γ_{K(r)} ≅ Γ_{K'(r)}`; `ι(1)` is induced by
@@ -832,26 +886,37 @@ P-continuous automorphism `f` of `C(2)_p`, compatible with the F-structure, with
   `ℒ'`, and Theorem 1 (HigherLocalFieldRamification §1.3) applied in each dimension as in the
   source;
 - §9.3.3: for `F ∈ cl(ℱ)`, `F' ∈ cl(ℱ')`, Theorem 2 turns `ι` into a filtered `ι_F : Γ_F ≅ Γ_{F'}`;
-  for standard finite `E/F` and `E'/F'` matched by `ι_F`, `E ∈ cl(ℰ)`, `E' ∈ cl(ℰ')`, and Theorem 4
-  at `E` and at `E'` turns (b) into the P-continuity of `Γ^ab_E(p)/p^M → Γ^ab_{E'}(p)/p^M`. Then
-  9.2 gives `f_R : R_0(2) → R_0(2)` with `f_R^* = ι_F`;
-- §9.3.4: `f_R|_{R_0(1)}` is induced by `f(1)`, so `f_R(ε^{ℤ_p}) = ε^{ℤ_p}`, and Prop. 7.4 gives `f`
-  with `f_R` its tilt; `f` intertwines `τ` and `ι(τ)`, so `f(K) = f(C(2)_p^{Γ_K}) =
-  C(2)_p^{Γ_{K'}} = K'` (HigherLocalFieldRamification §2.1, fixed field);
+  for standard finite `E/F` and `E'/F'` matched by `ι_F`, `E ∈ cl(ℰ)`, `E' ∈ cl(ℰ')`. Hypothesis
+  (b) at the fields `E_n`, `E'_n`, `n ≫ 0`, gives a P-continuous map of the inverse limits
+  `Γ^ab_ℰ̂(p)/p^M → Γ^ab_{ℰ̂'}(p)/p^M` for the limit of the topologies of
+  HigherLocalFieldRamification §0.3, which is the topology of 8.1; Theorem 4 at `E` and at `E'`
+  turns this into the P-continuity of `Γ^ab_E(p)/p^M → Γ^ab_{E'}(p)/p^M`. Then 9.2 gives
+  `f_R : R_0(2) → R_0(2)` with `f_R^* = ι_F`;
+- §9.3.4: `f_R|_{R_0(1)}` is induced by `f(1)`, so `f_R(ε^{ℤ_p}) = ε^{ℤ_p}`; `f_R` is
+  sequentially P-continuous, so it preserves `R(2)` (7.2), and Prop. 7.4 (a) gives `f` with `f_R`
+  its tilt, sequentially P-continuous and compatible with the F-structure by Prop. 7.4 (b) (the
+  converse direction); `f` intertwines `τ` and `ι(τ)`, so
+  `f(K) = f(C(2)_p^{Γ_K}) = C(2)_p^{Γ_{K'}} = K'` (HigherLocalFieldRamification §2.1, fixed
+  field);
 - uniqueness: let `f = f₂⁻¹f₁` with `f^* = id`. `f` commutes with `Γ_K`, so it preserves the
   fixed field `F_n` of `Γ_{F_n}` in `C(2)_p` for every `n` (HigherLocalFieldRamification §2.1), and
-  is an automorphism of `ℱ` in `B^{fa}(2)`. Then `f_R = X_ℱ(f)` is an automorphism of `cl(F)` in
-  `\widetilde{LF}_R(2)`, that is an element of `Iso_P(F(1), F, F̄)` on `R(F̄) = R_0(2)`, with trivial
-  image under `Co` by Theorem 2 (b). 4.1 gives `f_R = id`, and Prop. 7.4 (a) gives `f = id`.
+  is an automorphism of `ℱ` in `B^{fa}(2)`. `f` is not a morphism of `B^a_ℱ(2)`, which are trivial
+  on `ℱ`, so `X_ℱ(f)` is not defined; what is used is the construction of `X` on isomorphisms in
+  [Abrashkin 2007, §7.2] (7.2): `f_R` carries the fields of `cl(F)` to those of `cl(f(ℱ)) = cl(F)`,
+  so it is an automorphism of `cl(F)` in `L̃F_R(2)`, that is an element of `Iso_P(F(1), F, F̄)` on
+  `R(F̄) = R_0(2)`, with trivial image under `Co`, since `f^* = id` and the identification `ψ_ℱ`
+  of Theorem 2 (b) is compatible with `f ↦ f_R`. 4.1 gives `f_R = id`, and Prop. 7.4 (a) gives
+  `f = id` (`f` preserves `O_{C(2)_p}`, 7.2).
 
 *Needs:* §§4.1, 5.2, 7.1, 7.2, 8.2, 9.1, 9.2; HigherLocalFieldRamification §§1.3, 2.1, 2.4;
 LocalAnabelianGeometryPartII §6.5.
 
 **Checks.**
 
-- `N = 1` is not the case of this theorem but its input: for `N = 1`, (b) is automatic, as the
-  P-topology on `Γ^ab_E(p)/p^M` is the Krull topology (HigherLocalFieldRamification §0.2), and the
-  statement is LocalAnabelianGeometryPartII §6.5 in characteristic `0`.
+- `N = 1` is not the case of this theorem but its input: for `N = 1`, (b) is automatic, as
+  `E^×/E^{×p^M}` is finite and the P-topology on `Γ^ab_E(p)/p^M` is the Krull topology
+  (HigherLocalFieldRamification §0.3), and the statement is LocalAnabelianGeometryPartII §6.5 in
+  characteristic `0`.
 
 ## Scope and ownership
 
@@ -863,7 +928,7 @@ This roadmap owns:
 - the analogue of the Grothendieck conjecture for two-dimensional local fields of characteristic
   `p ≥ 3`, for automorphisms and for isomorphisms;
 - Abrashkin's higher field-of-norms functor in every dimension `N`: the categories `B(N)`,
-  `B^a(N)`, `B^{fa}(N)`, `LF_R(N)`, `\widetilde{LF}_R(N)`, the fields `X(𝒦)`, Theorems 2–4;
+  `B^a(N)`, `B^{fa}(N)`, `LF_R(N)`, `L̃F_R(N)`, the fields `X(𝒦)`, Theorems 2–4;
 - the analogue of the Grothendieck conjecture for two-dimensional local fields of characteristic
   `0`, `p ≥ 3`.
 
@@ -904,7 +969,8 @@ It does not own:
 
 ### From HigherLocalClassFieldTheoryFoundations
 
-- **§0.3**: local parameters and the classification `K ≅ k((t_N))⋯((t_1))` in characteristic `p`.
+- **§§0.3–0.4**: local parameters (§0.3) and the classification `K ≅ k((t_N))⋯((t_1))` in
+  characteristic `p` (§0.4).
 
 ### From HigherLocalClassFieldTheoryFesenko
 
@@ -916,8 +982,8 @@ It does not own:
 
 ### From FieldOfNorms
 
-- **§§1.1, 2.2, 3.3**: the field of norms, the isomorphism `ι_{L/K}` and its ramification
-  statement, read in the Check of 7.1.
+- **§§1.1, 1.4, 2.2, 3.3**: the field of norms, the ring `A_K(L)`, the isomorphism `ι_{L/K}` and
+  its ramification statement, read in the Check of 7.1.
 
 ### From PerfectoidSpaces
 

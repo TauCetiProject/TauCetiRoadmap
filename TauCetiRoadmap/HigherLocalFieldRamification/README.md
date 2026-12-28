@@ -1,10 +1,15 @@
 # Roadmap: ramification theory of higher local fields
 
-**Summary.** Let `K` be an `N`-dimensional local field whose first residue field has
-characteristic `p`. Its absolute Galois group `Γ_K` has no canonical ramification filtration: the
-classical theory needs a perfect residue field, and the first residue field of `K` is a local
-field of dimension `N − 1`. Abrashkin builds one after choosing an **F-structure**, the chain of
-closed subfields `K(1) ⊂ ⋯ ⊂ K(N) = K` of `r`-dimensional constants. The filtration
+**Summary.** This roadmap builds the ramification filtration and the P-topology on which
+LocalAnabelianGeometryPartIII rests: its analogue of the Grothendieck conjecture for
+two-dimensional local fields and its higher field-of-norms functor. It builds them in every
+dimension. Let `K` be an `N`-dimensional local field whose first residue field has characteristic
+`p`. For `N ≥ 2` that residue field is a local field of dimension `N − 1`, which is imperfect, so
+the classical ramification theory, which needs a perfect residue field, does not by itself give a
+filtration of the absolute Galois group `Γ_K`; for `N = 1` it gives the classical upper
+filtration, which is the case `N = 1` below. Abrashkin builds a filtration after choosing an
+**F-structure**, the chain of closed subfields `K(1) ⊂ ⋯ ⊂ K(N) = K` of `r`-dimensional
+constants. The filtration
 `Γ_K^{(j)}` is indexed by the ordered set `J(N) = J_1 ⊔ ⋯ ⊔ J_N`, `J_r = {j ∈ ℚ^r : j ≥ 0}` with
 the lexicographic order, every element of `J_r` lying below every element of `J_{r+1}`. Its
 `J_1, …, J_r` part is the filtration of the constants `K(r)`, and its `J_N` part is built from
@@ -25,9 +30,7 @@ constants and to the first residue field), and Krasner's lemma for higher local 
 HigherLocalClassFieldTheoryFoundations supplies the fields, their local parameters and
 classification, and HigherLocalClassFieldTheoryFesenko the higher topology. FunctionFieldArithmetic
 supplies Witt–Artin–Schreier duality and EtaleDualityAndPerverseSheavesPartII Epp's theorem, which
-is the two-dimensional case of the co-Epp theorem. LocalAnabelianGeometryPartIII, Abrashkin's
-higher-dimensional analogue of the Grothendieck conjecture and his higher field-of-norms functor,
-consumes everything here.
+is the two-dimensional case of the co-Epp theorem.
 
 Layer 0 builds sequentially compact sets for the P-topology and the P-topology on `Γ_K^ab(p)/p^M`.
 Layer 1 is the category of pairs `(K, E)` with constants of codimension one and the co-Epp theorem.
@@ -52,6 +55,11 @@ Krasner's lemma.
   [Abrashkin 2003] writes `t_0` for `t_1` and `τ_0` for `t_2` when `N = 2`, so its
   `K = k((τ_0))((t_0))` is `𝔽_q((t₁))((t₂))` of HigherLocalClassFieldTheoryFoundations with
   `t₁ = τ_0`, `t₂ = t_0`.
+- **Valuation rings.** `𝒪_K^{(1)}` is the valuation ring of the first valuation of `K`, a complete
+  discrete valuation ring with residue field `K^{(1)}`, and `𝒪_K` is the rank-`N` valuation ring
+  of [Abrashkin 2007, §1.1], the preimage of `𝒪_{K^{(1)}}` in `𝒪_K^{(1)}` (`𝒪_K = K` for
+  `N = 0`), with maximal ideal `𝔪_K`. For `N ≥ 2` they differ: in `𝔽_p((t_2))((t_1))`,
+  `t_2^{−1} ∈ 𝒪_K^{(1)} \ 𝒪_K`, and `t_2` lies in `𝔪_K` but is a unit of `𝒪_K^{(1)}`.
 - **Vector valuations.** `ℚ^r` carries the lexicographic order with the first coordinate
   dominant (Mathlib `Lex (Fin r → ℚ)`), `0̄_r = (0, …, 0)` and `J_r = {j ∈ ℚ^r : j ≥ 0̄_r}`.
   `J(N)` is the ordered disjoint union `J_1 ⊔ ⋯ ⊔ J_N` in which `J_r` precedes `J_{r+1}`.
@@ -84,9 +92,12 @@ characteristic, the canonical lifting `h : K^{(1)} → K` of HigherLocalClassFie
 §0.4 (in characteristic `p`, `h` sends `t̄_i ↦ t_i` and is the identity on `k`). Define the family
 `C_b(K)` by induction on `N`: for `N = 0` it is `{K}`; for `N ≥ 1` and `K` of characteristic `p`,
 or of characteristic `0` with `t_1` a local parameter of `K(1)` (2.1), it is the family of the
-sets `∑_{a ∈ ℤ} t_1^a h(C_a)` with `C_a ∈ C_b(K^{(1)})` and `C_a = {0}` for `a ≪ 0`; for `K`
-finite over such a `K_0` with a `K_0`-basis of `K`, it is the family of the `C^n`,
-`C ∈ C_b(K_0)`, through the basis. The targets:
+sets `∑_{a ≥ a_0} t_1^a h(C_a)` with `a_0 ∈ ℤ` and `C_a ∈ C_b(K^{(1)})` for every `a ≥ a_0`; for
+`K` finite over such a `K_0` with a `K_0`-basis of `K`, it is the family of the `C^n`,
+`C ∈ C_b(K_0)`, through the basis. [Abrashkin 2007, §1.2, p. 676] writes the sum over `a ∈ ℤ`
+with `C_a ∈ C_b(K^{(1)})` and `C_a = {0}` for `a ≪ 0`; read literally that family is empty for
+`N = 1`, since `C_b(𝔽_q) = {𝔽_q}` does not contain `{0}`. The form here is the one its proof of
+Prop. 1.1 uses. The targets:
 - **Prop. 1.1**: `C_b(K)` is a basis of sequentially compact subsets of `K`: each member is
   sequentially P-compact, and every sequentially P-compact subset is a closed subset of some
   member;
@@ -97,12 +108,12 @@ Mathlib `IsSeqCompact`.
 
 **Checks.**
 
-- `N = 1`, `K = 𝔽_q((t))`: `C_b(K)` is the family `t^a𝒪_K`, which generates the compact
-  subsets of the locally compact field `K`.
+- `N = 1`, `K = 𝔽_q((t))`: `C_b(K)` is the family `t^{a_0}𝒪_K`, `a_0 ∈ ℤ`, which generates the
+  compact subsets of the locally compact field `K`.
 - `N = 2`, `K = 𝔽_p((t_2))((t_1))`: no infinite subset of `{t_2^{−n} : n ≥ 1}` lies in a member
   of `C_b(K)`, since `t_2^{−n} = t_1^0h(t̄_2^{−n})` and a member's coefficient set `C_0` is
   bounded below `t̄_2`-adically. So the sequence `t_2^{−n}` has no P-convergent subsequence,
-  although every term has first valuation `0` and lies in `𝒪_K`.
+  although every term has first valuation `0` and lies in `𝒪_K^{(1)}`.
 
 ### 0.2 Witt–Artin–Schreier duality with the P-topology
 
@@ -130,16 +141,33 @@ FunctionFieldArithmetic §3.1 is perfect. The targets:
 
 ### 0.3 Kummer duality with the P-topology
 
-[Abrashkin 2007, §8.2]. For `K` of characteristic `0` containing a primitive `p^M`-th root of
-unity `ζ_{p^M}`, let `Γ̃_K^ab(p)/p^M` be the quotient of `Γ_K^ab(p)/p^M` by the annihilator of
-`(1 + p𝒪_K)^×` for the Kummer pairing `Γ_K^ab(p)/p^M × K^×/K^{×p^M} → ⟨ζ_{p^M}⟩`. The targets:
-- the induced pairing `Γ̃_K^ab(p)/p^M × (1 + p𝒪_K)^× → ⟨ζ_{p^M}⟩` is perfect;
+[Abrashkin 2007, §8.2, p. 720]. For `K` of characteristic `0` containing a primitive `p^M`-th
+root of unity `ζ_{p^M}`, the Kummer pairing `Γ_K^ab(p)/p^M × K^×/K^{×p^M} → ⟨ζ_{p^M}⟩` is perfect.
+Let `U = (1 + p𝒪_K)^×`, `Ū = U/(U ∩ K^{×p^M})` its image in `K^×/K^{×p^M}`, and
+`Γ̃_K^ab(p)/p^M` the quotient of `Γ_K^ab(p)/p^M` by the annihilator of `Ū`. The targets:
+- the **P-topology on `Γ_K^ab(p)/p^M`**: its basis of open subgroups is the family of
+  annihilators of the images in `K^×/K^{×p^M}` of the sequentially compact subsets of `K^×`, for
+  the topology of HigherLocalClassFieldTheoryFesenko §1.2. This is the structure that the first
+  sentence of [Abrashkin 2007, §8.2] defines by Kummer duality, and the one in the hypothesis of
+  Theorem 6 there;
+- the induced pairing `Γ̃_K^ab(p)/p^M × Ū → ⟨ζ_{p^M}⟩` is perfect;
 - the **P-topology on `Γ̃_K^ab(p)/p^M`**: its basis of open subgroups is the family of
-  annihilators of the sets `1 + pD`, `D ∈ C_b(K)`, `D ⊂ 𝒪_K`;
-- compatibility with finite extensions `E/K` containing `ζ_{p^M}`, as in 0.2.
+  annihilators of the images in `Ū` of the sets `1 + pD`, `D ∈ C_b(K)`, `D ⊂ 𝒪_K`. Each `1 + pD`
+  is sequentially compact in `K^×`, so the projection `Γ_K^ab(p)/p^M → Γ̃_K^ab(p)/p^M` is
+  P-continuous;
+- compatibility with finite extensions `E/K`, as in 0.2, for both topologies.
 
-*Needs:* §0.1; HigherLocalClassFieldTheoryFoundations §0.5; Mathlib Kummer theory
-(`IsCyclotomicExtension`, `Polynomial.X_pow_sub_C`).
+*Needs:* §0.1; HigherLocalClassFieldTheoryFoundations §0.5; HigherLocalClassFieldTheoryFesenko
+§1.2; Mathlib Kummer theory (`IsCyclotomicExtension`, and `Mathlib/FieldTheory/KummerExtension.lean`
+with `X_pow_sub_C_splits_of_isPrimitiveRoot` and `autEquivRootsOfUnity`).
+
+**Checks.**
+
+- The pairing of `Γ̃_K^ab(p)/p^M` with `U` itself has right kernel `U ∩ K^{×p^M}`, which need not
+  be trivial: for `K = ℚ_2`, `p = 2`, `M = 1`, `9 = 3² ∈ 1 + 2ℤ_2` pairs trivially with every
+  element. So perfectness holds for `Ū`, not for `U`.
+- `N = 1`: `K^×/K^{×p^M}` is finite, so every subset is compact, the annihilators are the open
+  subgroups of finite index, and both P-topologies are the Krull topology.
 
 ### 0.4 Morphisms
 
@@ -150,9 +178,12 @@ unity `ζ_{p^M}`, let `Γ̃_K^ab(p)/p^M` be the quotient of `Γ_K^ab(p)/p^M` by 
 - for `f` an isomorphism `K ≅ K'` extended to separable closures, and `E` finite over `K`, the
   map `f_M : W_M(E)/(σ − id) → W_M(f(E))/(σ − id)` is sequentially P-continuous, hence maps
   sequentially compact sets to sequentially compact sets, and the dual `(f^*)_M` on
-  `Γ_E^ab(p)/p^M` is P-continuous. The same holds for the Kummer form of 0.3.
+  `Γ_E^ab(p)/p^M` is P-continuous. The same holds for the Kummer forms of 0.3, for `E`
+  containing `ζ_{p^M}`: `f` maps `E^×` to `f(E)^×` sequentially continuously and carries
+  `(1 + p𝒪_E)^×` onto `(1 + p𝒪_{f(E)})^×`, so `(f^*)_M` is P-continuous on `Γ_E^ab(p)/p^M` and
+  induces a P-continuous map of the quotients `Γ̃_E^ab(p)/p^M`.
 
-*Needs:* §§0.2–0.3; HigherLocalClassFieldTheoryFesenko §1.1 (sequential continuity of
+*Needs:* §§0.2–0.3; HigherLocalClassFieldTheoryFesenko §§1.1–1.2 (sequential continuity of
 multiplication).
 
 ## Layer 1: constants of codimension one and the elimination of wild ramification
@@ -165,9 +196,13 @@ for `N = 1` and `char K = 0`, `E` is the maximal unramified extension of `ℚ_p`
 `(K, E) → (K', E')` are sequentially P-continuous field morphisms `f : K → K'` with
 `f(E) ⊆ E'`. `(K, E)` is **standard** when there are local parameters `t_1, …, t_N` of `K` with
 `t_1, …, t_{N−1}` local parameters of `E`; `t_N` is then an `N`-th local parameter. The targets:
-- `E^{(1)}` is separably closed in `K^{(1)}`, and algebraically closed when `(K, E)` is standard
-  (Remark of §2.1);
-- (a) every `(K, E)` contains a standard `(K_0, E)` with `K_0 = E{{t}}` for some `t ∈ 𝒪_K`;
+- for `N ≥ 2`, `E^{(1)}` is separably closed in `K^{(1)}`, and algebraically closed when `(K, E)`
+  is standard (Remark of §2.1);
+- (a) for `N ≥ 2`, every `(K, E)` contains a standard `(K_0, E)` with `K_0 = E{{t}}` for some
+  `t ∈ 𝒪_K` (HigherLocalClassFieldTheoryFoundations §0.2, which needs `E` complete discretely
+  valued); for `N = 1`, `(K, E)` is itself standard by (d), and `K_0 = K`. [Abrashkin 2007, §2.1]
+  states (a) for every `(K, E) ∈ LC`; for `N = 1` the field `E` is finite, or one-dimensional
+  with `E{{t}}` two-dimensional, so `E{{t}}` is not the `K_0` there;
 - (b) if `(K̃, E)` is standard and `K ⊂ K̃` closed with `(K, E) ∈ LC(N)`, then `(K, E)` is
   standard, `[K̃ : K] < ∞`, and the norm of an `N`-th local parameter of `K̃` is one of `K`;
 - (c) if `(K, E)` is standard and `E'/E` is finite, then `(KE', E')` is standard, with the same
@@ -209,11 +244,12 @@ extension `E'/E` such that `(KE', E')` is standard.
 
 For `N = 1` there is nothing to prove. For `N = 2` it is Epp's theorem
 (EtaleDualityAndPerverseSheavesPartII §1.3) applied to the extension of complete traits
-`𝒪_E → 𝒪_K`: the residue field of `𝒪_E` is finite, hence perfect, and the maximal perfect
-subfield of `K^{(1)}` is its last residue field, which is algebraic over it. After the finite
-extension `E'/E`, the special fibre of the normalization is reduced, so `KE'/E'` has ramification
-index `1` and a uniformizer of `E'` is one of `KE'`; with a lift of a uniformizer of `(KE')^{(1)}`
-it gives standard parameters. The case `N ≥ 3` is 1.4.
+`𝒪_E → 𝒪_K^{(1)}` (the first valuation ring of `K`, not the rank-two ring `𝒪_K`, which is not a
+discrete valuation ring): the residue field of `𝒪_E` is finite, hence perfect, and the maximal
+perfect subfield of `K^{(1)}` is its last residue field, which is algebraic over it. After the
+finite extension `E'/E`, the special fibre of the normalization is reduced, so `KE'/E'` has
+ramification index `1` and a uniformizer of `E'` is one of `KE'`; with a lift of a uniformizer of
+`(KE')^{(1)}` it gives standard parameters. The case `N ≥ 3` is 1.4.
 
 *Needs:* §1.1; EtaleDualityAndPerverseSheavesPartII §1.3.
 
@@ -232,17 +268,25 @@ in a tower of extensions of the following types, so it suffices to treat them (�
 - **(c)** `K/K_0` purely inseparable of degree `p`.
 
 The targets:
-- §2.6, **Condition C** for towers `E ⊂ E_1 ⊂ ⋯` of finite extensions of `E` with parameters
-  `t_{1n}, …, t_{N−1,n}` of `E_n`: there is `c > 0` with
-  `t_{i,n+1}^p ≡ t_{in} mod 𝔪^1(c)` for all `i` and `n`, where `𝔪^1(c)` is the ideal of
-  first valuation `≥ c`; and **Prop. 2.2**: in cases (b) and (c), for such a tower with the
-  `c` of Condition C, Theorem 1 holds with `E' = E_n` for some `n`;
+- §2.6, **Condition C** for an interleaved tower `E ⊂ Ẽ_1 ⊂ E_1 ⊂ Ẽ_2 ⊂ E_2 ⊂ ⋯` of finite
+  extensions of `E`, with local parameters `t̃_{1n}, …, t̃_{N−1,n}` of `Ẽ_n` and
+  `t_{1n}, …, t_{N−1,n}` of `E_n`: there is `c > 0` with `v^1(t_{in}^p/t̃_{in} − 1) ≥ c` for all
+  `1 ≤ i ≤ N − 1` and `n ≥ 1`, where `v^1` is the first valuation on `Ē` normalized by
+  `v^1(t_1) = 1` for a first uniformizer `t_1` of `E` [Abrashkin 2007, §2.6, p. 680]. The ratio
+  matters: a congruence `t_{in}^p ≡ t̃_{in}` modulo first valuation `≥ c` holds for
+  `t_{1n} = t̃_{1n} = t_1` and `c = 1`, a tower that never changes the first uniformizer. And
+  **Prop. 2.2**: in cases (b) and (c), there is `n_*`, depending only on `K/K_0` and on `c`, such
+  that Theorem 1 holds with `E' = E_{n_*}`;
 - §2.7, case (b2), `K = K_0(θ)`, `θ^p − θ = ξ`: the reduced representative
   `ξ_E = ξ'_E + ξ''_E` (terms without, resp. with, a power of `t_N`), the invariants
-  `A = v^1(ξ'_E)`, `B = v^1(ξ''_E)`, `B^{(s)}` (the part with `v_p(a_N) = s`) and their analogues
-  `A_i`, `B_i`, `B_i^{(s)}` over the tower; Lemma 2.3 (`B < 0`); Lemmas 2.4–2.5 (`A_{i+1} ≥ A_i`
-  and `B_{i+1}^{(s)} ≥ min_u p^{−u}B_i^{(s+u)}`); Lemma 2.6 (the improvement by `c` across
-  the special steps); Lemma 2.7 (`A_i → 0`, and `min_{s ≥ 1} B_i^{(s)} → 0`); the invariant
+  `A = v^1(ξ'_E)`, `B = v^1(ξ''_E)` and `B^{(s)} = v^1(ξ''_{E,s})`, `ξ''_{E,s}` the part with
+  `v_p(a_N) = s`, with the source's conventions `A = 0` when `ξ'_E = 0` and `B^{(s)} = 0` when
+  `ξ''_{E,s} = 0` (p. 681; `ξ''_E ≠ 0`), and their analogues `Ã_i`, `B̃_i`, `B̃_i^{(s)}` over `Ẽ_i`
+  and `A_i`, `B_i`, `B_i^{(s)}` over `E_i`, with the same conventions; Lemma 2.3 (`B < 0`);
+  Lemmas 2.4–2.5 (`Ã_{i+1} ≥ A_i` and `B̃_{i+1}^{(s)} ≥ min_u p^{−u}B_i^{(s+u)}`, with
+  `A_0 = A`, `B_0^{(s)} = B^{(s)}`); Lemma 2.6 (across the special steps `E_i/Ẽ_i`,
+  `A_i ≥ min{p^{−1}Ã_i, Ã_i + c}` and the analogous estimates (b)–(c) for `B_i^{(s)}`);
+  Lemma 2.7 (`A_i → 0`, and `min_{s ≥ 1} B_i^{(s)} → 0`); the invariant
   `h(ξ) = sup{v_0(ξ, L) : L ⊂ Ē, [L : E] < ∞}` and Lemma 2.8
   (`h(ξ) = min_s p^{−s}v_0(ξ''_{E,s})`); Corollary 2.9 (`pr_1h(ξ) = min_s p^{−s}B_i^{(s)}` for every
   `i`); Lemma 2.10 (an index `n_*` with `A_{n_*} > B_{n_*}`); and the conclusion that a system of
@@ -254,7 +298,8 @@ The targets:
   `L = L_0(v^{1/p})` with `v ∈ 1 + π_1𝔪_{L_0}` iff `L = L_0(θ)`, `θ^p − θ = w`,
   `w ∈ p^{−1}𝔪_{L_0}`; (b) `w` may be replaced by `w + η^p − η` for `η^p ∈ p^{−1}𝔪_{L_0}`. The
   proof is through the Artin–Hasse exponential
-  `E(X) = exp(X + X^p/p + X^{p²}/p² + ⋯) ∈ ℤ_p[[X]]` and the congruence
+  `E(X) = exp(X + X^p/p + X^{p²}/p² + ⋯)`, which with its inverse lies in `ℤ_p[[X]]`
+  (PadicDifferentialEquationsAndRigidCohomology §RD.1.63), and the congruence
   `E(X)^p ≡ E(X^p + pX) mod (p²X, pX^p, X^{p²})`;
 - §2.10, case (b1): first for `ζ_p ∈ E` (§2.10.1: reduction to principal units `v_n`, the case
   `v_n ∈ 1 + p𝔪` by Prop. 2.12 and the argument of §2.7, and the remaining case by the argument
@@ -262,7 +307,7 @@ The targets:
   `p` and acts on an `N`-th parameter by a character that must be trivial).
 
 *Needs:* §§1.1–1.3; HigherLocalClassFieldTheoryFoundations §0.5; FunctionFieldArithmetic §3.1;
-Mathlib `PowerSeries.exp`.
+PadicDifferentialEquationsAndRigidCohomology §RD.1.63; Mathlib `PowerSeries.exp`.
 
 ## Layer 2: F-structures and the ramification filtration
 
@@ -278,9 +323,12 @@ Mathlib `PowerSeries.exp`.
   `φ(C(i)_p) = C(i)_p` for all `i` and `φ(K) ⊆ L`;
 - `Γ_K = Aut(K̄/K)` is the group of sequentially P-continuous automorphisms of `C(N)_p` fixing
   `K` and preserving every `C(i)_p`;
-- **the fixed field**: `C(N)_p^{Γ_K} = K`, and so `C(i)_p^{Γ_K} = K(i)` for every `i`. The source
-  is [Hyodo 1986], cited by [Abrashkin 2007, §3.1]; a proof route is Ax's estimate on Galois
-  conjugates [Ax 1970], which uses only completeness and characteristic `0`;
+- **the fixed field**: `C(N)_p^{Γ_K} = K`, and so `C(i)_p^{Γ_K} = K(i)` for every `i`.
+  [Abrashkin 2007, §3.1, p. 688] states it as well known and cites [Hyodo 1986] without a
+  locator; Hyodo's paper was not read here, so the statement and its hypotheses are taken from
+  [Abrashkin 2007] unverified. A proof route is Ax's estimate on Galois conjugates [Ax 1970],
+  which uses only completeness and characteristic `0`; Ax was not read either, and the route is
+  part of the target;
 - the **category `LF_p(N)`**, built the same way from `L_p = 𝔽_p((t_N))⋯((t_1))` with
   `L_p(0) = 𝔽_p`, and `C(N)_p^{Γ_K} = R(K)`, the radical closure of `K` (the completion of its
   maximal purely inseparable extension), with `C(i)_p^{Γ_K} = R(K(i))`. The route is the same,
@@ -312,30 +360,53 @@ targets:
 
 ### 2.3 The ramification filtration
 
-[Abrashkin 2007, §3.3; Abrashkin 2004, §§2.1–2.3]. For finite `E/K` in `K̄`, let `I_{E/K}` be the
-set of sequentially P-continuous `K`-embeddings `E → K̄`, and `I_{E/K, 0̄_r}` those that are the
-identity on `E(r − 1)`. The targets:
+[Abrashkin 2007, §3.3, pp. 689–691; Abrashkin 2004, §§2.1–2.3]. For finite separable `E/K` in
+`K̄`, let `I_{E/K}` be the set of `K`-embeddings `E → K̄` (restrictions of elements of `Γ_K`, so
+sequentially P-continuous), and `I_{E/K, 0̄_r}` those that are the identity on `E(r − 1)`. Then
+`E(r)/K(r)` is separable, and restriction maps `I_{E/K, 0̄_r}` onto `I_{E(r)/K(r), 0̄_r}`. The
+targets:
 - **lower numbering**: for `j ∈ J_r`, choose a finite `E'/E(r − 1)` in `K̄` such that
   `(Ẽ(r), E')` is standard, `Ẽ(r) = E'E(r)`, `K̃(r) = K(r)E'`, with `r`-th local parameter `θ`,
-  so `𝒪_{Ẽ(r)} = 𝒪_{K̃(r)}[θ]` (1.2); through `I_{E/K, 0̄_r} = I_{Ẽ(r)/K̃(r)}` put
-  `I_{E/K, j} = {τ : v_{Ẽ(r)}(τ(θ) − θ) ≥ v_{Ẽ(r)}(θ) + j}`. It does not depend on `E'` or `θ`;
+  so `𝒪_{Ẽ(r)} = 𝒪_{K̃(r)}[θ]` (1.2). Through the identification
+  `I_{E(r)/K(r), 0̄_r} = I_{Ẽ(r)/K̃(r)}` put
+  `I_{E(r)/K(r), j} = {τ : v_{E(r)}(τ(θ) − θ) ≥ v_{E(r)}(θ) + j}`, where `v_{E(r)}` is the
+  canonical valuation of `E(r)` (2.2) extended to `Ẽ(r)`, and let `I_{E/K, j}` be the preimage of
+  `I_{E(r)/K(r), j}` under restriction. It does not depend on `E'` or `θ`;
 - the **Herbrand function** `φ_{E/K} : J(N) → J(N)`,
-  `φ_{E/K}(j) = ē(E(r)/K(r))^{−1}∫_{0̄_r}^{j} |I_{E/K, j'}| dj'` on `J_r`, the integral taken along
-  the lexicographic segment (piecewise linear, finitely many edge points), and the **upper
-  numbering** `I^{(j)}_{E/K} = I_{E/K, j'}` with `φ_{E/K}(j') = j`;
-- the **composition property**: for `K ⊂ E_1 ⊂ E_2`, `φ_{E_2/K} = φ_{E_1/K} ∘ φ_{E_2/E_1}`, and
-  the projection `I_{E_2/K} → I_{E_1/K}` maps `I^{(j)}_{E_2/K}` onto `I^{(j)}_{E_1/K}`. For `N = 2`
-  [Abrashkin 2004, §2.1, (8)] reduces it, after eliminating wild ramification over a common
-  `E_c`, to the one-dimensional argument of [Serre, *Local Fields*, IV] on the first residue
-  fields;
+  `φ_{E/K}(j) = ē(E(r)/K(r))^{−1}∫_{0̄_r}^{j} |I_{E(r)/K(r), j'}| dj'` on `J_r`, the integral taken
+  along the lexicographic segment (piecewise linear, finitely many edge points), so that
+  `φ_{E/K} = φ_{E(r)/K(r)}` on `J_r`; and the **upper numbering** `I^{(j)}_{E/K} = I_{E/K, j'}`
+  with `φ_{E/K}(j') = j`;
+- the **composition property**: for separable `K ⊂ E_1 ⊂ E_2`,
+  `φ_{E_2/K} = φ_{E_1/K} ∘ φ_{E_2/E_1}`, and the projection `I_{E_2/K} → I_{E_1/K}` maps
+  `I^{(j)}_{E_2/K}` onto `I^{(j)}_{E_1/K}`. For `N = 2` [Abrashkin 2004, §2.1, (8)] reduces it,
+  after eliminating wild ramification over a common `E_c`, to the one-dimensional argument of
+  [Serre, *Local Fields*, IV] on the first residue fields;
 - the **ramification subgroups** `Γ_K^{(j)} = lim_E I^{(j)}_{E/K}`, a `J(N)`-filtration of
-  `Γ_K`, which depends on the F-structure;
+  `Γ_K`, which depends on the F-structure; for `j ∈ J_r`, `r < N`, `Γ_K^{(j)}` is the preimage of
+  `Γ_{K(r)}^{(j)}` under restriction, as in [Abrashkin 2004, §2.2, p. 305] for `N = 2`;
 - the example of §3.3: for `[E : K] = p^N` and `ē(E/K) = (p, …, p)` there are
   `α_r ∈ J_r`, `α_r > 0̄_r`, with `φ_{E/K}(j) = j` for `j < α_r` and
   `φ_{E/K}(j) = α_r + (j − α_r)/p` for `j ≥ α_r`, `j ∈ J_r`;
 - edge points, the last edge point `(i(E/K), j(E/K))`, and the **multiplicity**
-  `mult_{E/K}(j) = g_−(j)/g_+(j)`: it is `1` iff `j` is not an edge point, prime to `p` iff
-  `j = 0̄_r`, a power of `p` for `j ≠ 0̄_r`, and `∏_j mult_{E/K}(j) = [E : KE(0)]`.
+  `mult_{E/K}(j) = g_−(j)/g_+(j)` with `g_±(j)` the orders `|I_{E(r)/K(r), j'}|` just below and
+  just above `j ∈ J_r`, and `g_−(0̄_r) = [E(r) : K(r)E(r − 1)]`: it is `1` iff `j` is not an edge
+  point; `mult_{E/K}(0̄_r)` is prime to `p`, and `mult_{E/K}(j)` is a power of `p` for
+  `j > 0̄_r`, so a nontrivial one at the edge points `j > 0̄_r`; and
+  `∏_j mult_{E/K}(j) = [E : KE(0)]`.
+
+Three points differ from the text of [Abrashkin 2007, §3.3]. (i) The source identifies
+`I_{E/K, 0̄_r}` itself with `I_{Ẽ(r)/K̃(r)}` and counts `|I_{E/K, j'}|` in the integral. For
+`r < N` that is not a bijection: for `K = 𝔽_3((u))((t))`, `K(1) = 𝔽_3((t))`, and `E = K(√u)`,
+`E(1) = K(1)`, so `I_{E/K, 0̄_1}` has two elements and `I_{E(1)/K(1)}` one, and the source's
+integral would give `φ_{E/K}(j) = 2j` on `J_1` instead of `j`. The pullback form is that of
+[Abrashkin 2004, §2.2]. (ii) The source measures with the normalized `v_{Ẽ(r)}`, which depends on
+`E'` when `E'/E(r − 1)` ramifies: for `k = ℚ_3(ζ_3)`, `π = ζ_3 − 1`, `K = k{{u}}`, `E = K(v)`,
+`v³ = u`, and `τ(v) = ζ_3v`, the choice `E' = k` gives `v_E(τv − v) − v_E(v) = (1, 0)` and
+`E' = k(√π)` gives `(2, 0)` for the normalized valuation of `EE'`, while `v_E` gives `(1, 0)`
+for both. (iii) The source lists "prime to `p` iff `j = 0̄_r`", which the first clause
+contradicts at every non-edge point `j > 0̄_r`, where the multiplicity is `1`. The source's
+`φ_−(j) = φ_+(j)` in the definition of an edge point is a misprint for `≠`.
 
 *Needs:* §§1.2–1.4, §§2.1–2.2; RamificationOfCompleteDiscretelyValuedFields §§4a.1–4a.2.
 
@@ -370,15 +441,15 @@ from [Abrashkin 2002]; the routes below are from the definitions of 2.3. The tar
   So a filtered isomorphism `ι : Γ_K ≅ Γ_{K'}` induces filtered isomorphisms
   `ι(r) : Γ_{K(r)} ≅ Γ_{K'(r)}`, and `ι(Γ_{KF}) = Γ_{K'F'}` for `F` finite separable over `K(r)`
   and `F'` the field with `ι(r)(Γ_F) = Γ_{F'}`;
-- **the first residue field** [Abrashkin 2004, §§2.2, 5.1; Abrashkin 2003, proof of Prop. 5.2,
-  citing Abrashkin 2002, Prop. 10]: for `N = 2` and `E` with standard F-structure, the action on
-  first residue fields maps `Γ_E^{(0̄_2)} = Gal(E^sep/E·E(1)^sep)` onto the inertia subgroup of
-  `Γ_{E^{(1)}}`; its kernel is the closed subgroup `H_E` generated by the `Γ_E^{(j)}`, `j ∈ J_2`,
-  `pr_1(j) > 0`, and it carries `Γ_E^{((0, v))}` onto `Γ_{E^{(1)}}^{(v)}` for `v ≥ 0`. A filtered
+- **the first residue field** [Abrashkin 2004, §2.2, p. 305; Abrashkin 2003, proof of Prop. 5.2]:
+  for `N = 2` and `E` with standard F-structure, the action on first residue fields carries
+  `Γ_E^{((0, v))}` onto the ramification subgroup `Γ_{E^{(1)}}^{(v)}` of the inertia subgroup,
+  `v ≥ 0`, with kernel `Γ_E^{((0, ∞))}`, the closure of the union of the `Γ_E^{(j)}`,
+  `j = (a, b) ∈ J_2`, `a > 0`; [Abrashkin 2004, §2.2] states this without proof. A filtered
   isomorphism `Γ_E ≅ Γ_{E'}` of fields with standard F-structures induces an isomorphism
-  `Γ_{E^{(1)}} ≅ Γ_{E'^{(1)}}` that is filtered for the classical upper filtrations. The
-  statement is [Abrashkin 2002, Prop. 10] as [Abrashkin 2003] uses it; the target includes its
-  proof from the definitions of 2.3;
+  `Γ_{E^{(1)}} ≅ Γ_{E'^{(1)}}` that is filtered for the classical upper filtrations; this is the
+  form [Abrashkin 2003, proof of Prop. 5.2] uses, citing [Abrashkin 2002, Prop. 10], which was
+  not read here. The target includes proofs of both from the definitions of 2.3;
 - **functoriality** [Abrashkin 2007, §§9.2–9.3]: an isomorphism `f` in `LF(N)` with
   `f(K) = K'` satisfies `f^*(Γ_K^{(j)}) = Γ_{K'}^{(j)}` for all `j`.
 
@@ -394,7 +465,9 @@ from [Abrashkin 2002]; the routes below are from the definitions of 2.3. The tar
 
 ### 2.5 Krasner's lemma
 
-[Abrashkin 2007, §3.4]. Let `L ⊃ K` in `LF(N)` with `L(N − 1) = K(N − 1)`, `E` finite over
+[Abrashkin 2007, §3.4, pp. 691–692]. Let `L ⊃ K` in `LF(N)` be finite separable (for `L/K`
+purely inseparable, `F` below has `F' = 0` and only one embedding, and Cor. 3.4 fails) with
+`L(N − 1) = K(N − 1)`, `E` finite over
 `L(N − 1)` with `(LE, E)` standard, `L̃ = LE`, `K̃ = KE`, `𝒪_{L̃} = 𝒪_{K̃}[θ]`, and `F` the minimal
 polynomial of `θ`, an `N`-th Eisenstein polynomial with roots `θ_1 = θ, …, θ_d`. The targets:
 - **Prop. 3.2**: if `α ∈ K̄` has `v_K(F(α)) = A + (0, …, 0, 1)` with `A > 0̄_N`, then (1) some
@@ -450,6 +523,7 @@ It does not own:
 
 - **§1.1**: the higher topology, its independence of presentation, `IsTopologicalAddGroup`,
   sequential continuity of multiplication, and the topology of a finite extension.
+- **§1.2**: the topology on `Kˣ`, read in 0.3 for the sequentially compact subsets of `Kˣ`.
 
 ### From EtaleDualityAndPerverseSheavesPartII
 
@@ -468,6 +542,11 @@ It does not own:
   of complete discretely valued fields with perfect residue field, with the tower law; they are
   the case `N = 1` of 2.3.
 
+### From PadicDifferentialEquationsAndRigidCohomology
+
+- **§RD.1.63**: the Artin–Hasse exponential and its inverse have coefficients in `ℤ_p`, read in
+  the proof of Prop. 2.12 (1.4).
+
 ### From PadicPeriodRings
 
 - **§2.1**: the completed algebraic closure of a `p`-adic field and the Ax–Sen–Tate theorem over a
@@ -481,7 +560,8 @@ It does not own:
 ### From Mathlib
 
 - `TruncatedWittVector`, `WittVector.frobenius`, `IsSeqCompact`, `SeqContinuous`, `Lex`,
-  `PowerSeries.exp`, the infinite Galois correspondence.
+  `PowerSeries.exp`, the infinite Galois correspondence, and the Kummer theory of
+  `Mathlib/FieldTheory/KummerExtension.lean`.
 
 ## References
 
@@ -493,7 +573,8 @@ It does not own:
 - V. Abrashkin, *Towards explicit description of ramification filtration in the 2-dimensional
   case*, J. Théor. Nombres Bordeaux **16** (2004), 293–333 — §2.1 (the two-dimensional filtration
   and the composition property (8), pp. 303–304), §2.2 (the filtration indexed by
-  `J = J_1 ⊔ J_2`, p. 305), §2.3 (`n` dimensions, p. 305).
+  `J = J_1 ⊔ J_2`, the pullback of the `J_1` part from the constants and the first residue
+  field, p. 305), §2.3 (`n` dimensions, pp. 305–306).
 - V. A. Abrashkin, *An analogue of the Grothendieck conjecture for two-dimensional local fields
   of finite characteristic*, Trudy Mat. Inst. Steklova **241** (2003), 8–42; English transl.
   Proc. Steklov Inst. Math. **241** (2003), 2–34 — §1.2 (P-topology on `Γ^ab_M`), the proofs of
@@ -506,9 +587,10 @@ It does not own:
 - H. Epp, *Eliminating wild ramification*, Invent. Math. **19** (1973), 235–249; through
   EtaleDualityAndPerverseSheavesPartII §1.3.
 - O. Hyodo, *On the Hodge–Tate decomposition in the imperfect residue field case*, J. Reine
-  Angew. Math. **365** (1986), 97–113 — the fixed field of 2.1.
+  Angew. Math. **365** (1986), 97–113 — the fixed field of 2.1, as [Abrashkin 2007, §3.1] cites
+  it; not read here.
 - J. Ax, *Zeros of polynomials over local fields — the Galois action*, J. Algebra **15** (1970),
-  417–428.
+  417–428 — the proof route of 2.1; not read here.
 - I. Zhukov, *Higher dimensional local fields*, in *Invitation to higher local fields*, Geom.
   Topol. Monogr. **3** (2000), 5–18 — the P-topology, through HigherLocalClassFieldTheoryFesenko.
 - I. Zhukov, *On ramification theory in the case of an imperfect residue field*, Mat. Sb. **194**

@@ -9,21 +9,25 @@ public import Mathlib
 These statements suggest Lean forms for a few milestones; discharging them finishes neither a
 layer nor the roadmap.
 
-Stated here, against the pinned Mathlib:
+Stated here, against the pinned Mathlib, as a check on the index sets rather than a headline
+theorem:
 
 * the index sets `A2 ⊂ ℤ²` and `B2 ⊂ ℚ × ℤ` of [Abrashkin 2003, §§1.2, 1.4] (README conventions),
-  which index the dual basis of `Γ^ab_M` and its `W(k)`-form;
-* the reindexing `f2 : (a, b) ↦ (ap^{s(a)}, bp^{s(a)})`, `s(a) = max{−v_p(a), 0}`, and the
-  statement that it is a bijection `B2 → A2` (README 0.3).
+  which index the dual basis of `Γ^ab_M` and its `W(k)`-form, as `indexA2` and `indexB2`;
+* `s(a) = max{−v_p(a), 0}` as `sExp`, the reindexing `f2 : (a, b) ↦ (ap^{s(a)}, bp^{s(a)})` as
+  `reindexB2`, and the statement `bijOn_reindexB2` that it is a bijection `B2 → A2` (README 0.3).
 
-Not stated here:
+Not stated here, because their objects have no declaration at the pins:
 
-* two-dimensional local fields, their liftings `O_M(K)` and the P-topology (README Layer 0), the
-  class-two Lie algebras and the ramification ideals (Layer 1), and the groups of analytic
-  automorphisms (Layers 2–4): they need the higher local fields of
-  HigherLocalClassFieldTheoryFoundations and the filtration of HigherLocalFieldRamification, which
-  have no declaration at the pins;
-* the towers and the higher field of norms (Layers 5–9), which live on the same objects.
+* the headline theorems: the automorphism theorem `Co : Iso_P(K_c, K, K̄) ≅ Aut^rf_P(Γ_K)` and its
+  isomorphism form, Theorem 5 for `N = 2` (README 4.4–4.5); Theorems 2–4 of [Abrashkin 2007], the
+  higher field-of-norms functor and its compatibility with the filtrations and the P-topologies
+  (README 7.1, 7.3, 8.2); and Theorem 6 for `N = 2`, the characteristic-`0` theorem (README 9.3);
+* what they rest on: two-dimensional local fields, their liftings `O_M(K)` and the P-topology
+  (README Layer 0), the class-two Lie algebras and the ramification ideals (Layer 1), the groups
+  of analytic automorphisms (Layers 2–3), and the towers of Layers 5–6. They need the higher
+  local fields of HigherLocalClassFieldTheoryFoundations and the filtration of
+  HigherLocalFieldRamification.
 
 Suggested home: `TauCeti/NumberTheory/HigherLocalField/Anabelian/`.
 -/
