@@ -1,0 +1,7 @@
+[[section]]
+key = "VectorBundlesAndIsocrystalsPartII.1.3"
+from_fp = "5335d7254852"
+to_fp = "bc58f5326fab"
+fp_rule = 1
+kind = "strengthened"
+note = "The generalized invariants are now taken for the Galois group of the cyclotomic extension acting on the invariants under the absolute Galois group of that extension. The earlier definition, by nilpotence over the whole Galois group on the whole representation, gives a strictly larger space for the representation C, so the stated value K was false; a check records the counterexample."
