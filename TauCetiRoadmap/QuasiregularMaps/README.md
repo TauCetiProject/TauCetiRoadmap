@@ -446,9 +446,11 @@ SobolevMapsBetweenManifolds §6.3 (Rickman1993, Ch. I).
 
 Prove the following. If `f` is `K`-quasiregular and `U ⊆ M` is open, then `f|_U` is
 `K`-quasiregular. Here `U` carries the restricted metric (DifferentialGeometry 12.1) and the
-restricted orientation `TauCeti.Manifold.Orientation.restrict`, and `K_O(f|_U) ≤ K_O(f)`. A
-continuous `f` is `K`-quasiregular iff every point has an open neighbourhood `U` with `f|_U`
-`K`-quasiregular. For every open cover `(U_i)` of `M` and continuous `f`,
+restricted orientation `TauCeti.Manifold.Orientation.restrict`, and `K_O(f|_U) ≤ K_O(f)`. For
+`K ≥ 1`, a continuous `f` is `K`-quasiregular iff every point of `M` has an open neighbourhood
+`U` with `f|_U` `K`-quasiregular; the hypothesis `1 ≤ K` is automatic when `M` is non-empty,
+since a `K`-quasiregular restriction has `1 ≤ K` (§2.1). For every open cover `(U_i)` of `M`
+and continuous `f`,
 `K_O(f) = max(1, sup_i K_O(f|_{U_i}))`; the `max` matters only for the empty cover of `M = ∅`,
 since every `K_O(f|_{U_i})` is at least `1`. Route: locality of the class
 (SobolevMapsBetweenManifolds §4.5), a countable subcover (second countability) and
@@ -463,6 +465,8 @@ since every `K_O(f|_{U_i})` is at least `1`. Route: locality of the class
 - `z ↦ z²` on `{Re z > 0}` is injective and `1`-quasiregular.
 - For `M = ∅` and the empty cover, `K_O(f) = 1` (§2.3), while the supremum of the empty family
   in `[0, ∞]` is `0`. The bare supremum would give `0`, and `max(1, ·)` restores `1`.
+- For `M = ∅` and `K = 0` every point of `M` has such a neighbourhood, vacuously, while no map
+  is `0`-quasiregular (§2.1). So `1 ≤ K` cannot be dropped from the locality statement.
 
 *Needs:* §2.1, §2.2; Tau Ceti `TauCeti.IsNullSet.iUnion`, `TauCeti.Manifold.Orientation.restrict`;
 DifferentialGeometry 12.1; SobolevMapsBetweenManifolds §4.5.
