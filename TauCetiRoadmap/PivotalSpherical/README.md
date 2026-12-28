@@ -1043,7 +1043,7 @@ monoidal equivalence `Vec^ω_(C₃) ≃ Vec^(ω⁻¹)_(C₃)` acting on morphism
 two are not `ℂ`-linearly monoidally equivalent: such equivalence classes of the categories
 `Vec^ω_G` are the orbits of `Out(G)` on `H³(G, ℂˣ)` (PresentationsOfMonoidalCategories §§3.2 and
 3.4; [EGNO] Remark 4.10.4, p. 78, with Definition 4.2.5, p. 66), and automorphisms of `C₃` act
-trivially on `H³(C₃, ℂˣ)`. A category need not be `k`-linearly equivalent to its conjugates.
+trivially on `H³(C₃, ℂˣ)`. A fusion category need not be `k`-linearly monoidally equivalent to its conjugates.
 
 ### 12.5 Conjugation and Deligne products
 
