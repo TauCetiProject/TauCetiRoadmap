@@ -17,6 +17,11 @@ and its id, which `roadmap_ids.py` checks and resolves:
 
     id = "IntegralLatticesDiscriminantForms"
 
+A roadmap in the core areas of mathematics says so; one outside them leaves the key out. Workers that
+choose a roadmap for themselves choose among the core ones unless their operator asks for all:
+
+    core = true
+
 The topic has a file of its own rather than a line in the README because the progress tooling
 identifies the specification a coverage assessment was made against by a hash of the README
 (`readme_sha`). Filing a roadmap under a topic, or moving it to another, must not make its
@@ -43,7 +48,7 @@ except ModuleNotFoundError:  # Python < 3.11
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 ROADMAP_PARENTS = [ROOT / "TauCetiRoadmap", ROOT / "Completed"]
 METADATA = "metadata.toml"
-KEYS = {"topic", "facades", "id"}
+KEYS = {"topic", "facades", "id", "core"}
 # A TauCeti module name: dot-separated components after the library root, guillemets allowed.
 FACADE = re.compile(r"\ATauCeti(?:\.(?:«[^»]+»|[^\s.«»/]+))+\Z")
 TAXONOMY = "https://arxiv.org/category_taxonomy"
@@ -117,7 +122,7 @@ def problem(roadmap: pathlib.Path) -> str | None:
         return f"{rel}: not valid TOML ({e})"
     extra = sorted(set(data) - KEYS)
     if extra:
-        return f"{rel}: unknown key {', '.join(extra)}; the keys are `topic`, `facades` and `id`"
+        return f"{rel}: unknown key {', '.join(extra)}; the keys are `topic`, `facades`, `id` and `core`"
     facades = data.get("facades", [])
     if not isinstance(facades, list):
         return f"{rel}: `facades` must be a list of module names such as [\"TauCeti.NumberTheory.Foo\"]"
@@ -129,6 +134,8 @@ def problem(roadmap: pathlib.Path) -> str | None:
             return f"{rel}: facade {module!r} is not a TauCeti module name{hint}"
     if len(set(facades)) != len(facades):
         return f"{rel}: `facades` lists a module twice"
+    if data.get("core", True) is not True:
+        return f"{rel}: `core` is `true` or absent; a roadmap outside the core areas leaves it out"
     topic = data.get("topic")
     if topic is None:
         return f"{rel}: no `topic`"

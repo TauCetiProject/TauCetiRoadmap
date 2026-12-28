@@ -50,11 +50,20 @@ the j-map `c₄(t)³/Δ(t)` and its degree `max(3 deg c₄, deg Δ) − deg gcd(
 certificates and a specialization inequality, and the minimal Weierstrass data of the Jacobian
 fibration on `ℙ¹`.
 
-Neighbouring roadmaps. ArithmeticStatisticsPartI §0.3 and ArithmeticStatisticsPartII §§1.5–1.7
-supply the binary quartic and ternary cubic carriers with their invariants and covariants, and own
-the orbit parametrizations of `E(K)/nE(K)` and `Sel_n(E)` (n = 2, …, 5), which restrict the
-correspondence with `ker Ob_n` built here to soluble and locally soluble classes;
-ArithmeticStatisticsPartII §1.14 owns the stabilizer group schemes. EllipticCurves Layers 5 and 7
+In characteristic not 2, 3 or 5, the stabilizer of a non-singular model of degree n = 2, …, 5 in
+`𝒢_n`, modulo the central torus
+that acts trivially, is the group of automorphisms of `C_Φ` preserving its hyperplane class, an
+extension of `Aut(E_Φ, O)` by `E_Φ[n]`; its determinant-one part, a central extension of `E_Φ[n]`
+by `G_m`, is the theta group of the hyperplane class for n ≤ 4 and a double cover of it for n = 5.
+Restricting the correspondence with `ker Ob_n` to soluble and
+locally soluble models identifies them with `E(K)/nE(K)` and, over a number field, with
+`Sel_n(E/K)`.
+
+Neighbouring roadmaps. ArithmeticStatisticsPartI §0.3 supplies the binary quartic carrier with its
+invariants and twisted action. ArithmeticStatisticsPartII consumes the models of degrees 2 to 5: its
+ternary cubic invariants, stabilizers, descent in degrees 3 to 5 and integral representatives are
+the instances of the theory here in the normalizations of arithmetic statistics, beside its explicit
+binary-quartic two-descent. EllipticCurves Layers 5 and 7
 supply twists, the Kummer sequence and `WC(E/K)`, and HeightsRationalPointsAndObstructions §3.17
 the marked-torsor reading of `H¹(K, E)`. SchemeAndStackFoundations §3.6 and JacobianChallengePartII
 Layers 0–1 supply Jacobians without a rational point, over a field and over a base. The
@@ -67,9 +76,10 @@ curves, invariants, Weierstrass models and invariant differentials. Layer 2 prov
 theorem, in characteristic not 2 or 3 by Fisher's twisting argument and in all characteristics by
 the `a`-invariants, with the degree-two, three and four forms as corollaries, and in
 characteristic 0 for genus-one normal curves of every degree through Fisher's matrix Ω. Layer 3
-builds covariants and the n-covering map, with the explicit 2-covering of a binary quartic. Layer 4
-identifies models, n-coverings and `H¹(K, E[n])` through the obstruction map and the Weil–Châtelet
-group. Layer 5 studies families over `k[t]` and the degrees of their j-maps, and Layer 6 the
+builds covariants and the n-covering map, with the explicit 2-covering of a binary quartic, and the
+stabilizers of models. Layer 4 identifies models, n-coverings and `H¹(K, E[n])` through the
+obstruction map and the Weil–Châtelet group, and reads off soluble and locally soluble models.
+Layer 5 studies families over `k[t]` and the degrees of their j-maps, and Layer 6 the
 minimal Weierstrass data of their Jacobian fibrations. Layer 7 treats minimisation over discrete
 valuation rings and number fields, and reduction.
 
@@ -90,8 +100,9 @@ valuation rings and number fields, and reduction.
      projective plane `ℙ(1, 1, 2)` with y of weight 2. `𝒢_2(R)` consists of `[μ, r, M]` with
      `μ ∈ R^×`, `r = (r₀, r₁, r₂) ∈ R³`, `M ∈ GL₂(R)`, acting by `x ← m₁₁x + m₂₁z`,
      `z ← m₁₂x + m₂₂z`, `y ← μ⁻¹y + r₀x² + r₁xz + r₂z²`, with `det = μ det M`.
-   - `X_3(R)`: ternary cubics in the ten coordinates of ArithmeticStatisticsPartII §1.7.
-     `𝒢_3(R) = R^× × GL₃(R)`; `[μ, M]` multiplies by μ and substitutes `x_j ← Σ_i m_ij x_i`;
+   - `X_3(R)`: ternary cubics `U = a x³ + b y³ + c z³ + a₂ x²y + a₃ x²z + b₁ xy² + b₃ y²z +
+     c₁ xz² + c₂ yz² + m xyz`, recorded by Fisher's ten coordinates `(a, b, c, a₂, a₃, b₁, b₃, c₁,
+     c₂, m)` ([Fi], §7.2, p. 27). `𝒢_3(R) = R^× × GL₃(R)`; `[μ, M]` multiplies by μ and substitutes `x_j ← Σ_i m_ij x_i`;
      `det = μ det M`.
    - `X_4(R)`: ordered pairs `(Q₁, Q₂)` of quadratic forms in four variables. `𝒢_4(R) =
      GL₂(R) × GL₄(R)`; `[M, N]` replaces `(Q₁, Q₂)` by `(m₁₁Q₁ + m₁₂Q₂, m₂₁Q₁ + m₂₂Q₂)` and
@@ -104,20 +115,19 @@ valuation rings and number fields, and reduction.
 
    Models Φ, Φ' are R-equivalent if `Φ' = gΦ` for some `g ∈ 𝒢_n(R)`, and properly equivalent if
    moreover `det g = 1` ([Fi], Definition 4.12, p. 12). Binary substitutions are row-vector
-   substitutions `(x, z) ← (x, z)M`, the convention of ArithmeticStatisticsPartII; the substitutions
+   substitutions `(x, z) ← (x, z)M`, the convention of ArithmeticStatisticsPartI §0.3; the substitutions
    for n ≥ 3 act on column vectors, `x ← Mᵀx`.
 3. **Binary quartics.** A binary quartic `g = (a, b, c, d, e)` (ArithmeticStatisticsPartI §0.3
    `BinaryQuartic R = Fin 5 → R`, descending x-degree) is the model `(0, g) ∈ X_2(R)`. For these
    models we use the coordinates of ArithmeticStatistics: the curve is `C_g : z² = g(x, y)` in
    `ℙ(1, 1, 2)` with z of weight 2, so `(x, z; y)` of item 2 become `(x, y; z)`. The twisted action
-   `γ ⋆ g = (det γ)⁻²(γ·g)` of ArithmeticStatisticsPartII §1.5 is proper equivalence by
-   `[(det γ)⁻¹, 0, γ]`. I, J and the integral fixed-degree discriminant `Δ(g)` with
-   `27Δ(g) = 4I³ − J²` are those of ArithmeticStatisticsPartI §0.3; `g₄` and `g₆` are the
-   Cremona–Fisher covariants of ArithmeticStatisticsPartII §1.5, with the syzygy
-   `27g₆² = g₄³ − 48Ig²g₄ − 64Jg³`.
+   `γ ⋆ g = (det γ)⁻²(γ·g)` of ArithmeticStatisticsPartI §0.3 (`BinaryQuartic.twistedSMul`) is
+   proper equivalence by `[(det γ)⁻¹, 0, γ]`. I, J and the integral fixed-degree discriminant `Δ(g)`
+   with `27Δ(g) = 4I³ − J²` are those of ArithmeticStatisticsPartI §0.3; `g₄` and `g₆` are the
+   Cremona–Fisher covariants of §1.7, with the syzygy `27g₆² = g₄³ − 48Ig²g₄ − 64Jg³`.
 4. **Invariants.** `c₄, c₆, Δ ∈ ℤ[X_n]` are the invariants of §1.3. On binary quartics,
-   `c₄(0, g) = 2⁴I`, `c₆(0, g) = 2⁵J`, `Δ(0, g) = 2⁴Δ(g)`; on ternary cubics they are the `c₄(U)`,
-   `c₆(U)` of ArithmeticStatisticsPartII §1.7 (`c₄ = −48A`, `c₆ = −864B` on the Weierstrass cubic
+   `c₄(0, g) = 2⁴I`, `c₆(0, g) = 2⁵J`, `Δ(0, g) = 2⁴Δ(g)`; on ternary cubics they are Fisher's
+   `c₄(U)`, `c₆(U)` of §1.3 (`c₄ = −48A`, `c₆ = −864B` on the Weierstrass cubic
    `y²z − x³ − Axz² − Bz³`); on quadric intersections `c₄(Q) = I(F_Q)`, `c₆(Q) = J(F_Q)/2` and
    `Δ(Q) = 2⁻⁸Δ(F_Q)`, where `F_Q(λ, μ) = det(λA₁ + μA₂)` with `A_i` the matrix of second partial
    derivatives of `Q_i` ([CFS], Definition 2.4, p. 5). A model is non-singular if `Δ(Φ)` is a unit
@@ -126,7 +136,7 @@ valuation rings and number fields, and reduction.
    `Y² = X³ − 27c₄X − 54c₆`, Tau Ceti's `WeierstrassCurve.shortCurve (−27c₄) (−54c₆)`, and
    `E_Φ := E⟨c₄(Φ), c₆(Φ)⟩`. Its invariant differential is `ω_E = dX/(2Y)` (Tau Ceti
    `WeierstrassCurve.Affine.invariantDifferential`). For binary quartics we also use
-   `E_{I,J} : Y² = X³ − 27IX − 27J`, ArithmeticStatisticsPartII's `BinaryQuartic.curveIJ I J`; it is
+   `E_{I,J} : Y² = X³ − 27IX − 27J`, Tau Ceti's `WeierstrassCurve.shortCurve (−27I) (−27J)`; it is
    not Bhargava–Shankar's `y² = x³ − (I/3)x − J/27` ([BS], Theorem 3.2, p. 23), which is isomorphic
    to it by `(x, y) ↦ (x/9, y/27)`. Thus `E_{(0,g)} = E⟨16I, 32J⟩ = E_{16I,64J}`.
 6. **Isomorphism of short curves.** For `u ∈ K^×`, `β_u : E⟨u⁴c₄, u⁶c₆⟩ → E⟨c₄, c₆⟩` is
@@ -255,32 +265,43 @@ Define `X_n(R)` and `𝒢_n(R)` (convention 2) for every commutative ring R, fun
 the action of `𝒢_n(R)` on `X_n(R)` and the character `det : 𝒢_n → G_m`. Prove:
 
 - The action is a left action and `det` is a homomorphism.
-- Scalars act through `det`: for n = 4 the elements `[t⁻²I₂, tI₄]` and for n = 5 the elements
-  `[A, B]` with `A = aI₅`, `B = bI₅`, `a²b = 1`, act trivially and have determinant 1.
+- Scalars act through `det`: the central torus `Z_n ≅ G_m` of the elements `[t⁻², 0, tI₂]`
+  (n = 2), `[t⁻³, tI₃]` (n = 3), `[t⁻²I₂, tI₄]` (n = 4) and `[tI₅, t⁻²I₅]` (n = 5), that is
+  `[A, B]` with `A = aI₅`, `B = bI₅`, `a²b = 1`, acts trivially and has determinant 1; over a field
+  it is the kernel of the action of `𝒢_n` on `X_n`.
 - Weights and degrees: let `G_n` be the commutator subgroup of `𝒢_n` (`G₃ = SL₃`,
   `G₄ = SL₂ × SL₄`, `G₅ = SL₅ × SL₅`; [Fi], §4, p. 8). A polynomial `F ∈ K[X_n]` is an invariant
   of weight k if `F ∘ g = (det g)^k F` for all `g ∈ 𝒢_n(K̄)`. For n = 3, 4, 5 an invariant homogeneous of degree d
   in the coefficients has weight `k = (6 − n)d/n`. For n = 1, 2 an invariant of degree d has weight
   `k = d` for the grading `deg a_i = i`, `deg(l, m, n) = 1`, `deg(a, …, e) = 2` ([Fi], Lemma 4.3, p. 8).
-- Comparison with ArithmeticStatisticsPartII's carriers: the twisted `PGL₂` action on binary
-  quartics is proper equivalence on models `(0, g)` (convention 3); its degree-four group
-  `{(g₂, g₄) : det g₂ det g₄ = 1}/G_m` and degree-five group `{(h, g) : det h (det g)² = 1}/G_m`
-  are the determinant-one parts of `𝒢_4`, `𝒢_5` modulo the scalars above.
+- Proper equivalence modulo `Z_n`: the elements `[μ, 0, M]` of determinant one, `μ = (det M)⁻¹`,
+  act on the models `(0, g)` by the twisted action `M ⋆ g` of ArithmeticStatisticsPartI §0.3
+  (convention 3), and modulo `Z_2` they form `PGL₂`; for n = 3, 4, 5 the determinant-one subgroup
+  of `𝒢_n` modulo `Z_n` is `{[μ, M] : μ det M = 1}/Z_3 ≅ PGL₃` (acting by
+  `U ↦ (det M)⁻¹ U(Mᵀx)`), `{[M, N] : det M det N = 1}/Z_4` and
+  `{[A, B] : (det A)² det B = 1}/Z_5`. Over a field K these quotients evaluated on K are the
+  quotients of the K-points, because `H¹(K, G_m) = 0`, so their orbits on `X_n(K)` are the proper
+  K-equivalence classes.
 
 For the proof, the action laws are direct; the weight statement uses that the rational characters
 of `𝒢_n` are products of powers of the determinants of the factors, evaluated on central elements.
+The kernel of the action over a field: an element acting trivially fixes every model, so its
+linear part is scalar on the ambient space (on the pencil and the ambient space for n = 4, and
+on both factors for n = 5), and the scalar relation is read off from one model.
 
-*Needs:* Mathlib `Matrix.GeneralLinearGroup`, `Matrix.det`, `MvPolynomial`,
-`WeierstrassCurve.VariableChange`; ArithmeticStatisticsPartII, pgl2 orbits and stabilizers of binary
-quartic forms (§1.5), genus one stabilizer schemes (§1.14).
+*Needs:* Mathlib `Matrix.GeneralLinearGroup`, `Matrix.det`, `Matrix.ProjGenLinGroup`,
+`MvPolynomial`, `WeierstrassCurve.VariableChange`; ArithmeticStatisticsPartI §0.3 (twisted action
+of binary quartics).
 
 ([CFS], Definitions 2.1–2.4, pp. 4–5; [Fi], §§3–4, pp. 6–8; [Fi5m], §1, p. 2.)
 
 **Checks.**
 
 - `[2, 0, diag(2, 1)] ∈ 𝒢_2` has determinant 4; on `(0, x⁴ − y⁴)` it gives the model with
-  `Q = 4(16x⁴ − y⁴)`, while `[1/2, 0, diag(2, 1)]` (determinant 1) gives ArithmeticStatisticsPartII's
-  `4x⁴ − y⁴/4`.
+  `Q = 4(16x⁴ − y⁴)`, while `[1/2, 0, diag(2, 1)]` (determinant 1) gives the twisted transform
+  `diag(2, 1) ⋆ (x⁴ − y⁴) = 4x⁴ − y⁴/4`.
+- `[−1, 0, I₂]` has determinant −1 and fixes every model `(0, g)`, but not `(P, Q)` with `P ≠ 0`:
+  it lies outside `Z_2`, which acts trivially on all of `X_2`.
 - `[t⁻²I₂, tI₄]` has `det = t⁻⁴t⁴ = 1`; `[aI₅, a⁻²I₅]` has `det = a¹⁰a⁻¹⁰ = 1`.
 - `c₄` has degree 2 in the coefficients of a binary quartic, 4 for ternary cubics, 8 for quadric
   intersections and 20 for n = 5: `4n/(6 − n) = 4, 8, 20` for n = 3, 4, 5.
@@ -336,11 +357,21 @@ For `n = 1, …, 5` there are polynomials `c₄, c₆, Δ ∈ ℤ[X_n]` with:
   `char K = 3` it is `K[b₂, Δ]`.
 
 Explicitly: for n = 2, `c₄(P, Q) = I(P² + 4Q)` and `2c₆(P, Q) = J(P² + 4Q)`, so `c₄(0, g) = 2⁴I`,
-`c₆(0, g) = 2⁵J`, `Δ(0, g) = 2⁴Δ(g)`; for n = 3 the invariants of ArithmeticStatisticsPartII §1.7,
-characterized by `H(λU + μH) = 3(c₄λ²μ + 2c₆λμ² + c₄²μ³)U + (λ³ − 3c₄λμ² − 2c₆μ³)H` with
-`H = −½ det(∂²U)`; for n = 4 the formulas of convention 4; for n = 5 the geometric invariants of the
+`c₆(0, g) = 2⁵J`, `Δ(0, g) = 2⁴Δ(g)`; for n = 3, in the coordinates of convention 2, the
+invariants of degrees 4 and 6 characterized by Fisher's normalization
+`H(λU + μH) = 3(c₄λ²μ + 2c₆λμ² + c₄²μ³)U + (λ³ − 3c₄λμ² − 2c₆μ³)H` with
+`H = −½ det(∂²U)`, namely `c₄ = −216abcm + 144abc₁c₂ + … + m⁴` (25 terms) and
+`c₆ = 5832a²b²c² − 3888a²bb₃cc₂ + … − m⁶` (103 terms); for n = 4 the formulas of convention 4; for n = 5 the geometric invariants of the
 generic model (§1.5), whose existence as polynomials is part of the theorem and which are evaluated
 by Fisher's covariant algorithm when `char K ≠ 2, 3, 5` ([Fi], Algorithm 8.5, p. 30).
+
+For n = 3 the invariants are constructed as polynomials over ℤ in the ten coefficients, by reading
+off the `λ²μ` and `λμ²` coefficients of `H(λU + μH)` (exact division by the coefficient a), and
+then evaluated in R; neither division by 2 or 1728 nor uniqueness from the Hessian identity is
+asserted after specialization to characteristic 2 or 3. Their weights give
+`c₄(U ∘ M) = (det M)⁴c₄(U)` and `c₆(U ∘ M) = (det M)⁶c₆(U)` for every 3 × 3 matrix M over a
+commutative ring, `(U ∘ M)(x) = U(Mᵀx)`, as identities of polynomials in the coefficients of U and
+the entries of M, proved over ℚ on elementary and diagonal matrices and specialized.
 
 For the proof, define `c₄`, `c₆` on the generic model over `ℚ(X_n)` as the geometric invariants of
 `(C_Φ, ω_Φ)` (§§0.2, 1.5); Proposition 5.19 of [Fi] (§1.5 here) shows they are invariants of
@@ -351,18 +382,21 @@ nodal model. The ring of invariants is computed by restriction to the Weierstras
 because every non-singular model is equivalent to a Weierstrass model over `K̄`.
 
 *Needs:* §§0.2, 1.1, 1.2, 1.4, 1.5; ArithmeticStatisticsPartI, binary quartic invariants (§0.3);
-ArithmeticStatisticsPartII, ternary cubic forms and their invariants and invariance of ternary cubic
-invariants (§1.7); Mathlib `MvPolynomial`, `WeierstrassCurve.c₄`, `WeierstrassCurve.c₆`,
+Mathlib `MvPolynomial`, `Matrix.det`, `WeierstrassCurve.c₄`, `WeierstrassCurve.c₆`,
 `WeierstrassCurve.Δ`.
 
-([Fi], Theorem 4.4, p. 9, Lemma 4.15 and Remark 4.16, p. 13, §7, pp. 26–28, Lemma 10.1, p. 34,
-Theorem 10.2, p. 35; [CFS], Definitions 2.2–2.4, pp. 4–5, Theorem 2.8, p. 6; [Fi5I], Theorem 1.2,
-p. 2.)
+([Fi], Theorem 4.4, p. 9, Lemma 4.15 and Remark 4.16, p. 13, §7, pp. 26–28 (the ternary cubic
+normalization in §7.2, p. 27), Lemma 10.1, p. 34, Theorem 10.2, p. 35; [CFS], Definitions 2.2–2.4,
+pp. 4–5, Theorem 2.8, p. 6, and Lemma 3.11, pp. 13–14; [Fi5I], Theorem 1.2, p. 2.)
 
 **Checks.**
 
 - `(0, x⁴ − y⁴)`: `I = −12`, `J = 0`, `c₄ = −192`, `c₆ = 0`, `Δ = 16·(−256)`.
 - The Fermat cubic has `(c₄, c₆) = (0, 5832)` and `Δ = −5832²/1728 = −19683`.
+- `c₄(y²z − x³ + xz²) = 48`, not −48: the sign of Fisher's normalization is pinned.
+- The zero cubic has `c₄ = c₆ = Δ = 0`, while the singular cubic `xyz` has `c₄ = 1`, `c₆ = −1` and
+  `Δ = 0`: a vanishing discriminant does not force both invariants to vanish.
+- `c₄` of the Weierstrass cubic of `y² = x³ + Ax + B` moved by any `M ∈ SL₃(ℤ)` is still `−48A`.
 - For n = 2, `c₄(P, Q)` and `Δ(P, Q)` are integral although completing the square needs `1/4`: the
   model `y² + xzy = 0` has `c₄ = I(x²z²) = 1`, `c₆ = J(x²z²)/2 = −1`, `Δ = 0` (it is singular).
 - Over `𝔽₂`, `y² + xy = x³ + 1` and `y² + xy = x³ + x² + 1` have `a₁ = Δ = 1` but are not
@@ -427,9 +461,15 @@ have the same geometric invariants (§0.2): `(−48A, −864B) = (−48A', −86
 
 ### 1.6 Comparisons of model invariants
 
-Prove the degree-changing comparisons: for a ternary cubic with a rational point at `(0 : 1 : 0)`
-its projection quartic (ArithmeticStatisticsPartII §1.7) defines the same curve, with `c₄`, `c₆`
-multiplied by `2⁴`, `2⁶` (that is, `(I, J) = (c₄, 2c₆)`); for a binary quartic h, the
+Prove the degree-changing comparisons: for a ternary cubic U with `b = 0`, that is with
+`(0 : 1 : 0)` on `U = 0`, write `U = f₁(x, z)y² − f₂(x, z)y − f₃(x, z)` with `f₁ = b₁x + b₃z`,
+`f₂ = −(a₂x² + mxz + c₂z²)` and `f₃ = −(ax³ + a₃x²z + c₁xz² + cz³)`. Its projection quartic is the
+binary quartic `F_U = f₂² + 4f₁f₃` in `(x, z)`, the discriminant in y of U along the line through
+`(0 : 1 : 0)` with slope `(x : z)`; it has coefficients in every ring containing those of U, and
+`I(F_U) = c₄(U)`, `J(F_U) = 2c₆(U)` are identities of polynomials in the coefficients (the factor 4
+completes the square of the generalized quartic `y² + f₂y = f₁f₃` without dividing by 2). The model
+`(0, F_U)` defines the same curve as U, with `c₄`, `c₆` multiplied by `2⁴`, `2⁶`; for a binary
+quartic h, the
 double-cover pair `Q^h = (x₁x₃ − x₂², x₄² − h(x₁, x₂, x₃))` with
 `h(x₁, x₂, x₃) = ax₁² + bx₁x₂ + cx₂² + dx₂x₃ + ex₃²` defines the image of `C_h` under
 `(x : y : z) ↦ (x² : xy : y² : z)`, with `c₄(Q^h) = I(F_{Q^h}) = 16I(h)`; and adding or removing a
@@ -437,7 +477,8 @@ K-rational point moves between degrees n and n ± 1 for n = 2, …, 5 (unproject
 preserving the discriminant.
 
 Over a principal ideal domain O with fraction field K, `SL_m(O)` acts transitively on `ℙ^{m−1}(K)`
-for every m ≥ 2 (ArithmeticStatisticsPartII §1.7 states m = 3), and unprojection and projection
+for every m ≥ 2: every primitive vector of `O^m` (coordinates generating the unit ideal) is the j-th
+column of a matrix in `SL_m(O)`, for each prescribed j. Unprojection and projection
 keep integral models integral: if Φ is a model of degree n with coefficients in O and `Δ(Φ) ≠ 0`,
 and `P ∈ C_Φ(K)`, there are a model Φ' of degree n + 1 (n = 2, 3, 4), respectively n − 1
 (n = 3, 4), with coefficients in O and `Δ(Φ') = Δ(Φ)`, and an isomorphism `C_{Φ'} ≅ C_Φ` over K
@@ -448,8 +489,11 @@ For a non-singular model Φ over a perfect field K (`(2 : K) ≠ 0` when n = 5):
 - The geometric invariants (§0.2) of `(C_Φ, ω_Φ)` are `c₄(Φ)`, `c₆(Φ)`.
 
 For the proof of transitivity, a point of `ℙ^{m−1}(K)` has a representative in `O^m` whose
-coordinates generate the unit ideal; it spans a direct summand of `O^m`, so it is the first column
-of a matrix in `SL_m(O)`. For integrality, transitivity with m = n moves the image of P (in `ℙ¹(K)`
+coordinates generate the unit ideal; it spans a direct summand of `O^m` (the quotient is finitely
+generated and torsion-free, hence free), so it extends to a basis; permute the basis to put it in
+column j and rescale another column by the inverse of the determinant. For the projection quartic,
+the lines through `(0 : 1 : 0)` are parametrized by `(x : z)` and their residual quadratic in y has
+discriminant `F_U`; the invariant identities are checked with indeterminate coefficients. For integrality, transitivity with m = n moves the image of P (in `ℙ¹(K)`
 for n = 2) to a coordinate point by a substitution of determinant 1. A model with coefficients in O
 whose curve passes through a coordinate point has no term that is a power of that coordinate alone
 (for n = 2 after `y ← y + ηx²`, where η lies in O because it is integral over O), so it splits,
@@ -458,8 +502,8 @@ degree n ± 1. For the proof of the last item, the geometric invariants agree on
 and every non-singular model is properly equivalent to one over `K̄` (§1.4), where both sides
 transform with weights 4 and 6.
 
-*Needs:* §§0.2, 1.1–1.5; ArithmeticStatisticsPartII §1.7 (projection of a plane cubic from a rational
-point); Mathlib `WeierstrassCurve.VariableChange`, `IsPrincipalIdealRing`,
+*Needs:* §§0.2, 1.1–1.5; ArithmeticStatisticsPartI, binary quartic invariants (§0.3); Mathlib
+`WeierstrassCurve.VariableChange`, `IsPrincipalIdealRing`, `Module.free_of_finite_type_torsion_free'`,
 `Matrix.SpecialLinearGroup`.
 
 ([CFS], Lemmas 3.9–3.10, p. 13, Lemma 3.13, p. 14, Lemmas 3.14–3.15, pp. 15–16, and the proofs of
@@ -472,10 +516,49 @@ Lemmas 3.9–3.10, pp. 16–17; [Fi5m], Lemmas 2.3–2.4, pp. 4–5, and the pro
   `c₄ = −48A`, `c₆ = −864B`.
 - The binary quartic `π_2` of `y² = x³ + Ax + B` is `x³z + Axz³ + Bz⁴`, with `(I, J) = (−3A, −27B)`,
   `c₄ = 2⁴I = −48A`; the projection quartic of the Weierstrass cubic is `4(x³z + Axz³ + Bz⁴)`, with
-  `(I, J) = (2⁴(−3A), 2⁶(−27B))`.
+  `(I, J) = (2⁴(−3A), 2⁶(−27B))`. For `A = −7`, `B = 10` this is `I(F) = 336`, `J(F) = −17280`.
+- `v = (1290, −383, 1000)`, the point `2(3, 5)` of `y² = x³ − 2` in projective coordinates, is a
+  column of a matrix in `SL₃(ℤ)`, whereas `(2, 0, 0)` is not primitive and is a column of no
+  matrix of determinant one.
 - For `h = (a, b, c, d, e)`, `F_{Q^h}(λ, μ) = 4λ³μ + 4cλ²μ² + (4bd − 16ae)λμ³ + (4ad² + 4b²e − 16ace)μ⁴`,
   with `I(F_{Q^h}) = 16I(h)`; it has the linear factor μ because the pencil contains the rank-three
   quadric `x₁x₃ − x₂²`.
+
+### 1.7 Binary quartic covariants
+
+For `g = (a, b, c, d, e)` over a commutative ring, define the Cremona–Fisher covariants
+
+- `g₄ = (3b² − 8ac)x⁴ + 4(bc − 6ad)x³y + 2(2c² − 24ae − 3bd)x²y² + 4(cd − 6be)xy³ + (3d² − 8ce)y⁴`;
+- `g₆ = (b³ + 8a²d − 4abc)x⁶ + 2(16a²e + 2abd − 4ac² + b²c)x⁵y + 5(8abe + b²d − 4acd)x⁴y² +
+  20(b²e − ad²)x³y³ − 5(8ade + bd² − 4bce)x²y⁴ − 2(16ae² + 2bde − 4c²e + cd²)xy⁵ −
+  (d³ + 8be² − 4cde)y⁶`
+
+(`g₄`, `g₆`), and prove:
+
+- covariance for the twisted action of convention 3: `g₄(γ ⋆ g)(x, y) = (det γ)⁻² g₄(g)((x, y)γ)` and
+  `g₆(γ ⋆ g)(x, y) = (det γ)⁻³ g₆(g)((x, y)γ)`;
+- the Hessian relation `3g₄ = −(g_xx g_yy − g_xy²)`;
+- the syzygy `27g₆² = g₄³ − 48I g² g₄ − 64J g³` in `ℤ[a, b, c, d, e, x, y]`;
+- `Res(g, g₆) = Δ(g)³` ([CF], proof of Lemma 3, p. 3, which gives `(4I³ − J²)³/3⁹` with
+  `4I³ − J² = 27Δ(g)`), so over a field g and `g₆` have no common zero in `ℙ¹` when `Δ(g) ≠ 0`.
+
+The seminvariants are `g₄(1, 0) = 3b² − 8ac` and `g₆(1, 0) = b³ + 8a²d − 4abc`.
+
+For the proof, all four statements are polynomial identities over ℤ (with `det γ` inverted for the
+first): expand both sides.
+
+*Needs:* ArithmeticStatisticsPartI, binary quartic form (§0.3), binary quartic invariants (§0.3),
+twisted action (§0.3).
+
+([CF], Section 1, p. 2, and Lemma 5, p. 5.)
+
+**Checks.**
+
+- `g₄(x³y) = 3x⁴` and `g₆(x³y) = x⁶`.
+- At the root `(1, 1)` of `x⁴ − y⁴`, `g₄ = 48x²y²` takes the value `48 ≠ 0`.
+- At `(1, 0)` the syzygy is `27r² = p³ − 48Ia²p − 64Ja³` with `p = g₄(1, 0)`, `r = g₆(1, 0)`.
+- For `g = x³y − xy³` (`Δ = 4`), `g₆ = x⁶ − 5x⁴y² − 5x²y⁴ + y⁶`, which takes the values `1, 1, −8, −8`
+  at the four zeros `(1 : 0), (0 : 1), (±1 : 1)` of g.
 
 ## Layer 2: the Jacobian theorem
 
@@ -638,7 +721,7 @@ The following are the specializations of §§2.4–2.5 used elsewhere; each is a
   `jacobian C_g ≅ E_{(0,g)} = E_{16I,64J} ≅ E_{I(g),J(g)}` (by `β_2`). With `ω_g = 2ω_{(0,g)}`, the
   composite `ψ_g := β_2 ∘ ψ` satisfies `ψ_g^*ω_E = ω_g/6`; `[C_g] ∈ WC(E_{I,J}/K)` depends only on
   the `PGL₂(K)`-orbit of g; `C_g` is K-isomorphic to `E_{I,J}` iff g is K-soluble
-  (ArithmeticStatisticsPartII `BinaryQuartic.IsSoluble`); and for `λ ∈ K^×`, `C_{λ²g}` is a torsor
+  (convention 7: `z² = g(x, y)` has a solution in K with `(x, y) ≠ (0, 0)`); and for `λ ∈ K^×`, `C_{λ²g}` is a torsor
   under `E_{λ⁴I,λ⁶J} ≅ E_{I,J}` with the class transported by `β_λ`.
 - **Plane cubics.** `jacobian C_U ≅ E⟨c₄(U), c₆(U)⟩ = E_{c₄(U),2c₆(U)}`; when U has a rational
   point at `(0 : 1 : 0)` the projection of §1.6 induces `jacobian C_U ≅ jacobian C_{F_U}`, compatible
@@ -647,7 +730,7 @@ The following are the specializations of §§2.4–2.5 used elsewhere; each is a
   quartic h the embedding `C_h → C_{Q^h}` of §1.6 induces `jacobian C_h ≅ jacobian C_{Q^h}`,
   compatible with `β_2`.
 
-*Needs:* §§1.6, 2.4; ArithmeticStatisticsPartII §1.5 (soluble binary quartic forms).
+*Needs:* §§1.6, 2.4.
 
 ([We]; [Fi], Proposition 2.3, p. 4; [CFS], Theorem 2.8(iii), p. 6.)
 
@@ -657,7 +740,7 @@ The following are the specializations of §§2.4–2.5 used elsewhere; each is a
   `WC(E/ℝ) = H¹(ℂ/ℝ, E(ℂ))`; `x⁴ + y⁴` has the same Jacobian and is soluble, so the two classes
   differ.
 - Lind–Reichardt: `g = 2x⁴ − 34y⁴` over ℚ has `(I, J) = (−816, 0)` and `[C_g]` is a nonzero element
-  of `Ш(E_{−816,0}/ℚ)[2]` (ArithmeticStatisticsPartII §1.6 Checks).
+  of `Ш(E_{−816,0}/ℚ)[2]`: it is soluble over ℝ and every `ℚ_p` but has no rational point.
 - The quartic `x³z + Axz³ + Bz⁴` has Jacobian `E_{−3A,−27B} : Y² = X³ + 81AX + 729B`, the curve
   `y² = x³ + Ax + B` scaled by `u = 3`.
 
@@ -783,7 +866,7 @@ For the proof, restrict to the Hesse family `u_n : 𝔸² → X_n`, on which eve
 equivalent to one (char ∤ 6n), and identify covariants with discrete covariants for the normalizer
 of the Heisenberg group, a finite group whose order is prime to the characteristic.
 
-*Needs:* §§1.1–1.3; ArithmeticStatisticsPartII, covariants of a binary quartic (§1.5); Mathlib
+*Needs:* §§1.1–1.3, 1.7; Mathlib
 `MvPolynomial`, `Matrix.SpecialLinearGroup`.
 
 ([FiH], Lemma 2.6, p. 3, Theorem 2.7, p. 4, Definition 6.6, p. 13, Theorem 8.2, p. 18,
@@ -815,7 +898,7 @@ is the quotient by `E[5]`, hence `π_Φ` up to the identification of §2.4. For 
 classical formulas are checked symbolically against §3.1 on Weierstrass models and transported by
 equivariance.
 
-*Needs:* §§3.1, 3.2; ArithmeticStatisticsPartII, syzygy of binary quartic covariants (§1.5).
+*Needs:* §§1.7, 3.1, 3.2.
 
 ([AKMMMP]; [Fi5c], Lemmas 8.1–8.5 and Theorem 8.6, pp. 17–19; [CFS], Lemma 4.6, p. 21.)
 
@@ -834,15 +917,16 @@ ramification points. Concretely:
 
 - In the projective coordinates of Tau Ceti's `WeierstrassCurve.projModel` of `E_{I,J}`,
   `π_g = (6g₄(x, y)z : 27g₆(x, y) : 8z³)`, which never vanish simultaneously on `C_g` because
-  `Res(g, g₆) = Δ³ ≠ 0` (ArithmeticStatisticsPartII convention).
-- The linear-factor form `q_O = x³y − (I/3)xy³ − (J/27)y⁴` (ArithmeticStatisticsPartII §1.5
-  `quarticOfPoint` at O) has `φ_O : C_{q_O} → E_{I,J}`, `(x : y : z) ↦ (9x/y, 27z/y²)`,
+  `Res(g, g₆) = Δ³ ≠ 0` (§1.7).
+- The linear-factor form `q_O = x³y − (I/3)xy³ − (J/27)y⁴` (`linearFactorForm`; it has the
+  linear factor y and invariants `(I, J)`) has `φ_O : C_{q_O} → E_{I,J}`, `(x : y : z) ↦ (9x/y, 27z/y²)`,
   `(1 : 0 : 0) ↦ O`, an isomorphism with `φ_O^*ω_E = ω_{q_O}/6`, and `π_{q_O} = [2] ∘ φ_O`. At a
   point `(X : 1 : z)` with `z ≠ 0` this reads `π_{q_O}(X : 1 : z) = 2·(9X, 27z)` in the group of
   nonsingular points of `E_{I,J}(K)`, and in this form it holds for all I, J
   (`covering_linearFactorForm_eq_two_smul`).
-- For a zero r of g over L, choose `γ ∈ GL₂(L)` with `γ ⋆ q_O = g` and `rγ ∝ (1, 0)`
-  (ArithmeticStatisticsPartII §1.5 linear factor forms (b)); then `ψ_r := φ_O ∘ γ_γ` is an isomorphism
+- For a zero r of g over L, choose `γ ∈ GL₂(L)` with `γ ⋆ q_O = g` and `rγ ∝ (1, 0)` (to
+  send r to `(1 : 0)`, translate x to clear the `x²y²` coefficient and rescale: a quartic
+  `x³y + cxy³ + dy⁴` has `I = −3c`, `J = −27d`); then `ψ_r := φ_O ∘ γ_γ` is an isomorphism
   `C_{g,L} → E_{I,J,L}` with `ψ_r^*ω_E = ω_g/6`, `ψ_r(r) = O` and `π_g = [2] ∘ ψ_r`; the four
   choices of r give the four translates by `E[2]`.
 
@@ -852,8 +936,7 @@ is an equality of rational functions on `E_{I,J}`: with Mathlib's `WeierstrassCu
 `z = v/27` and reducing modulo the Weierstrass equation (a polynomial identity over
 `ℤ[1/6][I, J, u, v]`). For general g, use the equivariance of §3.1.
 
-*Needs:* §§2.6, 3.1, 3.3; ArithmeticStatisticsPartII, covariants of a binary quartic (§1.5), syzygy
-of binary quartic covariants (§1.5), linear factor forms (§1.5), quartic of a point (§1.6); Mathlib
+*Needs:* §§1.7, 2.6, 3.1, 3.3; Mathlib
 `WeierstrassCurve.Affine.slope`, `WeierstrassCurve.Affine.addX`, `WeierstrassCurve.Affine.addY`; Tau
 Ceti `WeierstrassCurve.projModel`, `WeierstrassCurve.projModelPoint`.
 
@@ -861,40 +944,100 @@ Ceti `WeierstrassCurve.projModel`, `WeierstrassCurve.projModelPoint`.
 
 **Checks.**
 
-- For `g = q(P)` with `P = (ξ, η)` affine, `g₄(1, 0) = 4ξ/3` and `g₆(1, 0) = −8η/27`, so
-  `π_g(1 : 0 : 1) = (ξ, −η) = −P` and `π_g(1 : 0 : −1) = P`.
+- For `P = (ξ, η)` an affine point of `E_{I,J}` and
+  `g = x⁴ − (ξ/6)x²y² − (η/27)xy³ + ((36I − ξ²)/432)y⁴`, one has `g₄(1, 0) = 4ξ/3` and
+  `g₆(1, 0) = −8η/27`, so `π_g(1 : 0 : 1) = (ξ, −η) = −P` and `π_g(1 : 0 : −1) = P`.
 - For `(I, J) = (3, 0)`, `q_O = x³y − xy³` and `φ_O(0 : 1 : 0) = (0, 0)`, `φ_O(±1 : 1 : 0) = (±9, 0)`:
   the three affine ramification points go to the three points of order two.
 - Dropping the factor `27/8` on `g₆` gives a map to `Y² = (8/27)²(X³ − 27IX − 27J)`, not to `E_{I,J}`.
 - For `g = x⁴ − y⁴` over `ℚ(i)`, the four ψ's attached to `±1, ±i` differ pairwise by the three
   points of order two of `E_{−12,0} : Y² = X³ + 324X`.
 
-### 3.5 Rational points of a binary quartic and the cubic invariant
+### 3.5 Rational points of a binary quartic
 
 Let g be K-soluble with `Δ(g) ≠ 0`, `char K ≠ 2, 3`. Then `π_g(C_g(K))` is a single coset
-`P₀ + 2E(K)` of `2E(K)` in `E(K) = E_{I,J}(K)` (`covering_image_eq_coset`, §3.1). The coset is cut
-out by the cubic invariant: if the irrational covariant
-`G_g(x₀, y₀) = g₄(x₀, y₀)/3 − (4g(x₀, y₀)/9)·T` (`irrationalCovariant`) is a unit of
-`K[T]/(T³ − 27IT − 27J)` at some `(x₀, y₀) ∈ K²` (such a point exists when `#K ≠ 5`), then
-`π_g(C_g(K))` is the fibre of Tau Ceti's descent map `μ = WeierstrassCurve.Affine.μ` over the square
-class `z(g)` of `G_g(x₀, y₀)`, the cubic invariant of ArithmeticStatisticsPartII §1.5
-(`covering_image_eq_μ_fibre`). In particular the soluble orbit attached to `P ∈ E(K)/2E(K)` by
-ArithmeticStatisticsPartII §1.6 is the orbit of the quartics g with `P ∈ π_g(C_g(K))`.
+`P₀ + 2E(K)` of `2E(K)` in `E(K) = E_{I,J}(K)` (`covering_image_eq_coset`). This is the
+rational-points statement of §3.1 for the model `(0, g)`, transported by the group isomorphism
+`β₂` of convention 6.
 
-For the proof, reduce by §3.1 equivariance to `g = q(P)`, where `π(1 : 0 : −1) = P` (§3.4 Checks)
-and `z(q(P)) = μ(P)` (ArithmeticStatisticsPartII §1.6; [CF], Theorem 13, p. 10), and use
-`ker μ = 2E(K)` (Tau Ceti `WeierstrassCurve.Affine.ker_μ_eq`).
-
-*Needs:* §§3.1, 3.4; ArithmeticStatisticsPartII, cubic invariant of a binary quartic (§1.5), binary
-quartic parametrization of e mod 2e (§1.6), cubic invariant of the quartic of a point (§1.6); Tau
-Ceti `WeierstrassCurve.Affine.A`, `WeierstrassCurve.Affine.M`, `WeierstrassCurve.Affine.μ`,
-`WeierstrassCurve.Affine.ker_μ_eq`.
+*Needs:* §§3.1, 3.4.
 
 **Checks.**
 
-- ArithmeticStatisticsPartII's check curve `y² = x³ − 43x + 42` is `E_{I,J}` with
-  `(I, J) = (43/27, −42/27)`; for `P = (−3, 12)` the coset `P + 2E(ℚ)` is `π_g(C_g(ℚ))` for
-  `g = q(P)`, with μ-class `(−1, −1, 1)`.
+- On `y² = x³ − 43x + 42`, which is `E_{I,J}` with `(I, J) = (43/27, −42/27)`, take `P = (−3, 12)`
+  and `g = x⁴ − (ξ/6)x²y² − (η/27)xy³ + ((36I − ξ²)/432)y⁴` with `(ξ, η) = (−3, 12)` (§3.4 Checks).
+  Then `π_g(C_g(ℚ)) = P + 2E(ℚ)`, which is not `2E(ℚ)`: the roots of `x³ − 43x + 42` are
+  `1, 6, −7`, and `x(P) − 1 = −4` is not a square.
+
+### 3.6 Stabilizers of models
+
+Let `n ∈ {2, …, 5}`, K a field of characteristic not 2, 3 or 5, Φ a non-singular model over K with curve
+`C = C_Φ`, hyperplane class H and Jacobian `E = E_Φ` (§2.4). Let `Stab_Φ ⊂ 𝒢_n` be the stabilizer
+group scheme of Φ and `S_Φ = Stab_Φ ∩ ker(det)`. Prove:
+
+- `g ↦ γ_g` induces an isomorphism of K-group schemes from `Stab_Φ/Z_n` onto the group scheme
+  `Aut(C, H)` of automorphisms of C fixing the class H, and `det g` is the scalar by which `γ_g`
+  acts on `ω_Φ` (§1.5).
+- `Aut(C, H)` is an extension of `Aut(E, O)`, through the linear parts, by the group of
+  translations by `E[n]`; here `Aut(E, O)` is the finite étale K-group scheme of the `β_u` (§0.3)
+  with `u⁴c₄(Φ) = c₄(Φ)` and `u⁶c₆(Φ) = c₆(Φ)`, that is `μ₂`, `μ₄` or `μ₆`, whose `K^s`-points are
+  the group `Aut(E_{K^s}, O)` of EllipticCurves Layer 5 with its Galois action. `S_Φ/Z_n` is the
+  translation subgroup, so `S_Φ/Z_n ≅ E[n]` as K-group schemes, and `S_Φ` is a central extension
+  of `E[n]` by `Z_n ≅ G_m`.
+- Over `K̄`, after choosing ψ as in §3.1, the action on `H⁰(C, H)` maps `S_Φ` onto the theta group
+  `G(L)` of `L = ψ_*O_C(H)`. For n = 2, 3, 4 this is an isomorphism, since `Z_n` acts on
+  `H⁰(C, H)` by `t ↦ tI_n`. For n = 5, `Z_5` acts by `t ↦ t⁻²I₅`, so the kernel is
+  `{[±I₅, I₅]} ≅ μ₂` and `Z_5/μ₂ ≅ G_m`; the commutator pairing of `S_Φ`, with values in
+  `Z_5 ≅ G_m`, is the square of that of `G(L)` up to inversion, so `S_Φ` is a double cover of
+  `G(L)` and not isomorphic to it as a central extension of `E[5]` by `G_m`.
+- `Stab_Φ` is smooth, and on K-points `S_Φ(K)/Z_n(K) = (S_Φ/Z_n)(K) ≅ E(K)[n]` and
+  `Stab_Φ(K)/Z_n(K) = Aut(C, H)(K)`.
+- For n = 2 and `Φ = (0, g)`: `[−1, 0, I₂] ∈ Stab_Φ` has determinant −1 and acts on `C_g` as
+  `ι(x : y : z) = (x : y : −z)`, whose linear part is `[−1]`.
+
+For the proof:
+
+- The map `g ↦ γ_g` has kernel `Z_n`: an element acting trivially on C acts by a scalar on the span
+  `ℙ^{n−1}` (on `ℙ(1, 1, 2)` for n = 2), and fixing Φ pins it in `Z_n` as in §1.1.
+- It is surjective: an automorphism α of C fixing H acts on `H⁰(C, H)`, so it is the restriction of
+  a linear automorphism of the span of C (of `ℙ(1, 1, 2)` for n = 2), that is `α = γ_g` with
+  `g ∈ 𝒢_n` and `C_{gΦ} = C`. The homogeneous ideal of C is generated by Φ (§1.2), so gΦ and Φ
+  differ by an element of `𝒢_n` acting trivially on the ambient space, and g can be corrected by it.
+- Det-one elements preserve `ω_Φ` (§1.5), so `γ_g` is a translation `τ_T` (§2.1, after choosing a
+  base point over `K̄`). Since `τ_T^*H ∼ H − nT` in `Pic(C)`, `τ_T` fixes H iff `T ∈ E[n]`.
+- Smoothness: an element `1 + εX` of `Stab_Φ(K[ε])` gives an infinitesimal automorphism of C fixing
+  H. These are the global vector fields, the infinitesimal translations (`H⁰(C, T_C) = K`), and the
+  derivative of `T ↦ τ_T^*H − H` is multiplication by `−n`, injective since `char K ∤ n`. Hence
+  `Lie(Stab_Φ) = Lie(Z_n)` has dimension 1, the dimension of `Stab_Φ`.
+- K-points: the sequences `1 → Z_n → S_Φ → E[n] → 1` and `1 → Z_n → Stab_Φ → Aut(C, H) → 1` stay
+  exact on K-points because `H¹(K, G_m) = 0`.
+
+*Needs:* §§0.3, 1.1, 1.2, 1.5, 2.1, 2.4, 3.1; Tau Ceti
+`TauCeti.AlgebraicGeometry.EllipticCurveGeom.torsion` (the group scheme `E[n] = ker [n]` of
+`WeierstrassCurve.toEllipticCurveGeom E`, with its points and base change);
+AbelianSchemesAndArithmeticModuli §A3.2 (`E[n]` is finite étale since n is invertible in K, for E
+read as an abelian scheme over K through Tau Ceti's `WeierstrassCurve.toAbelianVariety` and the
+field adapter of §A0.1) and §A3.6 (theta groups); EllipticCurves Layer 2 (`E[N]` as a group of
+points) and Layer 5 (`Aut(E_{K^s}, O)` with its Galois action); SchemeAndStackFoundations §3.6
+(Picard torsors of a curve).
+
+([BH], Theorem 4.1 and Remarks 4.2–4.3, p. 26 (n = 2), Theorem 4.5, p. 27 (n = 3), Theorem 4.11 and
+Remark 4.13, p. 30 (n = 4), Theorem 4.14 and Remark 4.15, p. 31 (n = 5); [CFONSS1], Lemma 1.8 and
+its proof, pp. 7–8, for the translations; [Fi5I], (6), p. 7, and Lemma 5.3 with the paragraph after
+it, pp. 12–13, for the double cover of the theta group when n = 5. [BH] §4, p. 24, assumes
+characteristic not 2, 3 or 5, and so does this section.)
+
+**Checks.**
+
+- If `j(E) ∉ {0, 1728}`, `Stab_Φ(K̄)/Z_n(K̄)` has order `2n²`: 8, 18, 32, 50 for n = 2, 3, 4, 5.
+- Fermat cubic `U = x³ + y³ + z³` over `ℚ(ζ₃)`: `[1, M]` with M the cyclic permutation matrix and
+  `[1, diag(1, ζ₃, ζ₃²)]` lie in `S_U`; their commutator is `[1, ζ₃I₃] ∈ Z_3`, nontrivial, so `S_U`
+  is not commutative while its image `E[3]` is.
+- `[−1, 0, I₂]` fixes `(0, g)` but not `(P, Q)` with `P ≠ 0`; its image in `Aut(E, O)` is `[−1]`,
+  which does not fix ω.
+- n = 5: `[−I₅, I₅]` is the element t = −1 of `Z_5`, of determinant `(−1)¹⁰ = 1`, and acts
+  trivially on `H⁰(C, H)`, so `S_Φ → G(L)` is not injective; for n = 2, 3, 4 the only element of
+  `Z_n` acting trivially on `H⁰(C, H)` is t = 1.
 
 ## Layer 4: models, n-coverings and `H¹(K, E[n])`
 
@@ -972,12 +1115,11 @@ some `P ∈ E(K)` iff Φ is K-soluble, and the n-covering attached to `ξ_Φ` is
 For the proof, the twist of `[E → ℙ^{n−1}]` by `ξ ∈ ker Ob_n` is a genus-one normal curve
 `C ⊂ ℙ^{n−1}` (a double cover of `ℙ¹` for n = 2), hence `C_Φ` for some Φ by §1.2; rescaling by `𝒢_n`
 fixes `(c₄, c₆)` because `(C, ω_Φ)` is pinned by the torsor structure. Two models with the same
-class give isomorphic diagrams, so they are equivalent by some g (§1.2), and the transformation law
-of §1.5 forces `det g` to preserve `ω`, hence `det g = 1` after composing with an element of the
-stabilizer.
+class give diagrams isomorphic as twists, by a linear map of `ℙ^{n−1}` (of `ℙ(1, 1, 2)` for n = 2)
+that lifts to some g with `gΦ = Φ'` (§1.2); `γ_g` respects the torsor structures, which are pinned by
+`ω_Φ` and `ω_{Φ'}`, so `γ_g^*ω_Φ = ω_{Φ'}` and the transformation law of §1.5 gives `det g = 1`.
 
-*Needs:* §§1.2, 1.5, 2.4, 3.1, 4.1, 4.2; ArithmeticStatisticsPartII, genus one stabilizer schemes
-(§1.14).
+*Needs:* §§1.2, 1.5, 2.4, 3.1, 4.1, 4.2.
 
 ([Fi5I], Theorem 6.1 and its proof, p. 16, and the remark on `−Φ`, p. 17, for n = 5; [CF],
 Theorem 11, p. 7, and §6, Remarks (1)–(2), p. 11, for n = 2; [Fi], Proposition 5.19, p. 22. [Fi5I]
@@ -998,13 +1140,8 @@ proved here by the argument above.)
 
 For Φ as in §4.3, `ι(ξ_Φ) = [C_Φ] ∈ WC(E/K)` (§2.4), so `n[C_Φ] = 0`, and `[C_Φ] = 0` iff
 `C_Φ(K) ≠ ∅`. A torsor class `c ∈ WC(E/K)` is represented by a model of degree n (n ≤ 5) iff C has a
-K-rational divisor of degree n, iff c lifts to `ker Ob_n`. The following restrictions of §4.3 are
-owned by ArithmeticStatisticsPartII and are cited, not rebuilt: K-soluble classes correspond to
-`E(K)/nE(K)` and, over number fields, everywhere locally soluble classes to `Sel_n(E/K)`
-(ArithmeticStatisticsPartII §1.6, "binary quartic parametrization of two selmer" (§1.7), and
-"Degree-three, four and five descent" (Supporting descent and integral realization)), and
-stabilizers to `E[n]` (§1.14). The statement here is their common source in all degrees and for all
-of `ker Ob_n`, not only soluble or locally soluble classes.
+K-rational divisor of degree n, iff c lifts to `ker Ob_n`. The soluble and everywhere locally
+soluble classes are described in §4.5.
 
 *Needs:* §§2.4, 4.1–4.3; HeightsRationalPointsAndObstructions §3.17; SchemeAndStackFoundations §3.6
 (period and index).
@@ -1017,6 +1154,41 @@ of `ker Ob_n`, not only soluble or locally soluble classes.
   `Ш[2]` represented by a locally soluble quartic.
 - Over a number field, every class in `Ш(E/K)[n]` lifts to `Sel_n(E/K) ⊂ ker Ob_n` (§4.2), so it is
   represented by a model of degree n (n ≤ 5).
+
+### 4.5 Soluble and locally soluble models
+
+Let `n ∈ {2, …, 5}`, `char K ∤ 6n`, `c₄³ ≠ c₆²` and `E = E⟨c₄, c₆⟩`, and restrict the bijection of
+§4.3. Prove:
+
+- If Φ is K-soluble (convention 7) and `Q ∈ C_Φ(K)`, then `ξ_Φ = δ(π_Φ(Q))`; so the proper
+  K-equivalence classes of K-soluble models with invariants `(c₄, c₆)` correspond to
+  `δ(E(K)) ≅ E(K)/nE(K)`, and the class of Φ corresponds to the coset `π_Φ(C_Φ(K))` of §3.1.
+- For a field extension `L/K`, `ξ_{Φ_L}` is the restriction of `ξ_Φ`.
+- Over a number field K, call Φ everywhere locally soluble if `Φ_{K_v}` is `K_v`-soluble for every
+  place v. Then Φ is everywhere locally soluble iff `ξ_Φ ∈ Sel_n(E/K)`, and since
+  `Sel_n(E/K) ⊂ ker Ob_n` (§4.2), the proper K-equivalence classes of everywhere locally soluble
+  models with invariants `(c₄, c₆)` correspond to `Sel_n(E/K)`.
+- If `char K ≠ 5`, each such class has `(S_Φ/Z_n)(K) ≅ E(K)[n]` (§3.6). The elements of determinant −1 of
+  `𝒢_n(K)` act on the classes as `ξ ↦ −ξ` (§4.3).
+
+For the proof, put `P = π_Φ(Q)` and `ψ = [· − Q] : C_Φ → E`, an isomorphism over K. By §3.1,
+`π_Φ = τ_P ∘ [n] ∘ ψ`, so the n-covering `(C_Φ, π_Φ)` attached to `ξ_Φ` (§4.3) is isomorphic to
+`(E, τ_P ∘ [n])`, which is `δ(P)` (§4.1). Conversely the twist by `δ(P)` is soluble. Base change
+holds because the Brauer–Severi diagram and the torsor structure of §2.4 commute with base change.
+For the local statement apply the first item over each `K_v` together with base change.
+
+*Needs:* §§2.4, 3.1, 3.6, 4.1–4.3; EllipticCurves Layer 7 (`Sel_n`, Kummer sequence);
+SchemeAndStackFoundations §3.6.
+
+([CFONSS1], Remark 1.10, p. 8, and Remark 1.15, pp. 8–9.)
+
+**Checks.**
+
+- n = 2: `2x⁴ − 34y⁴` is everywhere locally soluble and not ℚ-soluble, so its class is a nonzero
+  element of `Sel_2(E/ℚ)` outside `δ(E(ℚ))`, for `E = E_{I,J}` with `(I, J) = (−816, 0)` (§2.6).
+- The Weierstrass model `π_n(φ)` with `H = n·O` is soluble with class `δ(O) = 0`.
+- Over ℝ and n odd, `E(ℝ)/nE(ℝ) = 0`, so every ℝ-soluble model is properly ℝ-equivalent to a
+  Weierstrass model.
 
 ## Layer 5: families of models and their j-maps
 
@@ -1034,8 +1206,8 @@ coefficients `(lc_α(a₀), lc_{α+β}(a₁), …)`, where `lc_m(p)` is the coef
 For the proof, I, J and Δ are homogeneous of degrees 2, 3, 6 and isobaric of weights 4, 6, 12 (every
 monomial `∏ a_{i_r}` has `Σ i_r` equal to the weight); `g₄` and `g₆` are isobaric covariants.
 
-*Needs:* §§1.1, 1.3; ArithmeticStatisticsPartI, binary quartic invariants (§0.3);
-ArithmeticStatisticsPartII, covariants of a binary quartic (§1.5); Mathlib `Polynomial.natDegree_mul_le`.
+*Needs:* §§1.1, 1.3, 1.7; ArithmeticStatisticsPartI, binary quartic invariants (§0.3); Mathlib
+`Polynomial.natDegree_mul_le`.
 
 **Checks.**
 
@@ -1332,11 +1504,11 @@ minimal models).
 
 **Checks.**
 
-- For 571a1 every element of `Sel_2` (ArithmeticStatisticsPartII §1.7 Checks) has an integral model
+- For 571a1 every element of `Sel_2(E/ℚ)` (of order 4, with `E(ℚ) = 0`) has an integral model
   `(P, Q)` with `Δ(P, Q) = Δ_min(E)`; for `P = 0` this means `2⁴Δ(g) = Δ_min(E)`, so models with
   `P ≠ 0` are needed whenever `2⁴ ∤ Δ_min(E)`.
-- The integral representative of ArithmeticStatisticsPartII, with invariants `(2⁴I, 2⁶J)`, has level 1
-  at 2 when E is minimal; §7.3 improves it to level 0.
+- An integral binary quartic model `(0, g)` with `(I(g), J(g)) = (2⁴I, 2⁶J)` has level 1 at 2 when E
+  is minimal; §7.3 improves it to level 0.
 
 ### 7.4 Reduction
 
@@ -1376,12 +1548,17 @@ Owned here:
   quadric-intersection forms as corollaries; the Jacobian of a genus-one normal curve of every
   degree `n ≥ 3` in characteristic 0 by Fisher's alternating matrix Ω and its invariants, with the
   comparison to models in degrees 3 to 5 (§2.7).
+- The Cremona–Fisher covariants `g₄`, `g₆` of a binary quartic with their syzygy (§1.7), ternary
+  cubic invariants and the projection of a plane cubic from a rational point (§§1.3, 1.6).
 - Covariants, contravariants and Hesse pencils of genus-one models; the n-covering map of a model
-  and its covariant formula; the explicit 2-covering of a binary quartic and its relation to the
-  cubic invariant.
+  and its covariant formula; the explicit 2-covering of a binary quartic and the coset of its
+  rational points.
+- Stabilizer group schemes of models of degrees 2 to 5 and their identification with `E[n]`
+  modulo `Z_n` (§3.6).
 - The interpretations of `H¹(K, E[n])` (torsor divisor class pairs, n-coverings, Brauer–Severi
   diagrams), the obstruction map `Ob_n`, and the bijection between models with fixed invariants and
-  `ker Ob_n`, with the map to `WC(E/K)[n]`.
+  `ker Ob_n`, with the map to `WC(E/K)[n]`; the soluble classes `E(K)/nE(K)` and, over number
+  fields, the everywhere locally soluble classes `Sel_n(E/K)` (§4.5).
 - Degrees of j-maps of families of models, the gcd formula for `ratFuncMapDegree`, certificates and
   specialization; minimalization of short curves over `k(t)` and the index of a family; the
   identification of the Jacobian fibration of a family.
@@ -1390,13 +1567,12 @@ Owned here:
 
 Not owned here, with owners:
 
-- Binary quartic coefficients, invariants, discriminant and heights: ArithmeticStatisticsPartI §0.3.
-  Binary quartic covariants, syzygy, `PGL₂`-orbits and the cubic invariant, ternary cubic
-  invariants and projections, the orbit parametrizations of `E(K)/nE(K)` and `Sel_n(E)` for
-  n = 2, …, 5, integral representatives in the ArithmeticStatistics scaling, and genus-one
-  stabilizer group schemes: ArithmeticStatisticsPartII §§1.5–1.7, 1.14 and "Supporting descent and
-  integral realization". This roadmap supplies their common geometric source (§§2.4, 4.3) and
-  consumes their carriers.
+- Binary quartic coefficients, invariants, discriminant, twisted action and heights:
+  ArithmeticStatisticsPartI §0.3.
+- Integral orbit counting, the cubic invariant of a binary quartic, `PGL₂`-orbit classification by
+  the cubic invariant, integral representatives in the ArithmeticStatistics scaling and the
+  ternary-pair embedding: ArithmeticStatisticsPartII, which consumes conventions 2 and 9 and
+  §§1.1, 1.3–1.4, 1.6–1.7, 2.6, 3.1, 3.4–3.6, 4.3, 4.5 and 7.1–7.3 of this roadmap.
 - The correspondence between marked genus-one torsors and `H¹(K, E)`, and vanishing exactly when
   there is a rational point: HeightsRationalPointsAndObstructions §3.17.
 - Pole-divisor degree and `[k(t) : k(f)]`: AlgebraicCurves §3.5; `Height.logHeight₁` on `RatFunc k`
@@ -1436,14 +1612,14 @@ From `TauCeti.AlgebraicGeometry.EllipticCurve.ShortWeierstrass`: `WeierstrassCur
 `WeierstrassCurve.smul_shortCurve`, `WeierstrassCurve.ofCInvariants`. From the
 `TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.*` modules: `WeierstrassCurve.projModel`,
 `WeierstrassCurve.projModelPoint`, `WeierstrassCurve.toEllipticCurveGeom`,
-`WeierstrassCurve.pointAddEquivPicZero`, `WeierstrassCurve.toAbelianVariety`. From the
+`WeierstrassCurve.pointAddEquivPicZero`, `WeierstrassCurve.toAbelianVariety`,
+`TauCeti.AlgebraicGeometry.EllipticCurveGeom.torsion` (the group scheme `E[n] = ker [n]`, with its
+points and base change; it asserts no finiteness). From the
 `TauCeti.AlgebraicGeometry.EllipticCurve.Affine.*` modules:
 `WeierstrassCurve.Affine.invariantDifferential`,
 `WeierstrassCurve.Affine.mapSemilinear_translation_invariantDifferential`. From the
 `TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.*` modules:
 `TauCeti.Isogeny.pullbackDifferential_mulByIntIsogeny_invariantDifferential`. From
-`TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.XSubT`: `WeierstrassCurve.Affine.A`,
-`WeierstrassCurve.Affine.M`, `WeierstrassCurve.Affine.μ`, `WeierstrassCurve.Affine.ker_μ_eq`. From
 `TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Basic`: `WeierstrassCurve.quadraticTwistOf`.
 From `TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Basic`:
 `WeierstrassCurve.exists_smul_eq_minimal`. From `TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.GenusOne`:
@@ -1453,19 +1629,18 @@ From `TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Basic`:
 ### From ArithmeticStatisticsPartI
 
 Binary quartic form, binary quartic invariants, relative invariance of i and j, quartic
-discriminant is the polynomial discriminant (all §0.3), with their normalizations: descending
+discriminant is the polynomial discriminant, and the twisted action `BinaryQuartic.twistedSMul`
+with its scalar triviality and composition law (all §0.3), with their normalizations: descending
 x-degree, row-vector substitution, `27Δ = 4I³ − J²` integrally.
 
-### From ArithmeticStatisticsPartII
+### From AbelianSchemesAndArithmeticModuli
 
-From §1.5: pgl2 orbits and stabilizers of binary quartic forms, soluble binary quartic forms,
-covariants of a binary quartic, syzygy of binary quartic covariants, cubic invariant of a binary
-quartic, linear factor forms. From §1.6: quartic of a point, cubic invariant of the quartic of a
-point, binary quartic parametrization of e mod 2e. From §1.7: primitive vectors extend to special
-linear matrices, ternary cubic forms and their invariants, invariance of ternary cubic invariants,
-projection of a plane cubic from a rational point, binary quartic parametrization of two selmer.
-From §1.14: genus one stabilizer schemes. From "Supporting descent and integral realization":
-degree-three, four and five descent. The carrier `BinaryQuartic.curveIJ` is `E_{I,J}`.
+§A0.1: the field adapter reading an abelian variety over K as an abelian scheme over `Spec K`.
+§A3.2: for an abelian scheme A and `n ≠ 0`, `A[n] = ker [n]` is finite locally free of rank
+`n^{2g}`, finite étale where n is invertible, and its formation commutes with base change; used for
+an elliptic curve over a field in which n is invertible. §A3.6: the theta group `G(L)` of a line bundle on an abelian scheme, the central extension
+`1 → G_m → G(L) → K(L) → 1` and its formation under base change; used over a field for an elliptic
+curve and `L` of degree n, where `K(L) = E[n]`.
 
 ### From HyperellipticCurves
 
@@ -1483,7 +1658,8 @@ its base change).
 
 ### From EllipticCurves
 
-Layer 0.5 (translations, Galois actions and descent), Layer 4 (minimal models over a DVR), Layer 4.5b
+Layer 0.5 (translations, Galois actions and descent), Layer 2 (`E[N]` as a group of points), Layer 4
+(minimal models over a DVR), Layer 4.5b
 (global equations and global minimal models), Layer 5 (twists and `Aut(E, O)`), Layer 7 (the Kummer
 sequence, `Sel_n`, `Ш` and `WC(E/K)`).
 
@@ -1540,7 +1716,8 @@ Definition 6.4, p. 41; Proposition 6.7, p. 43; Lemma 6.8, p. 46.
 
 [Fi5I] Tom Fisher. [Invariant theory for the elliptic normal quintic, I. Twists of X(5)](https://arxiv.org/abs/1110.3520).
 arXiv:1110.3520v1 (16 October 2011); Mathematische Annalen 356 (2013), 589–616. Locators use the
-arXiv v1 pagination: Theorem 1.2, p. 2; Theorem 6.1, p. 16; Proposition 7.2, p. 23.
+arXiv v1 pagination: Theorem 1.2, p. 2; (6), p. 7; Lemma 5.3, pp. 12–13; Theorem 6.1, p. 16;
+Proposition 7.2, p. 23.
 
 [Fi5c] Tom Fisher. [Invariant theory for the elliptic normal quintic, II. The covering map](https://arxiv.org/abs/1303.2550).
 arXiv:1303.2550v1 (11 March 2013); Proceedings of the London Mathematical Society (3) 107 (2013),
@@ -1568,8 +1745,8 @@ p. 16; §8, pp. 18–21; Theorem 9.1, p. 21; Propositions 9.2–9.3, p. 22.
 [CFONSS1] J. E. Cremona, T. A. Fisher, C. O'Neil, D. Simon and M. Stoll. [Explicit n-descent on
 elliptic curves, I. Algebra](https://arxiv.org/abs/math/0606580). arXiv:math/0606580v1 (23 June 2006);
 Journal für die reine und angewandte Mathematik 615 (2008), 121–155. Locators use the arXiv v1
-pagination: Introduction, p. 4; §1, pp. 5–14 (Propositions 1.9 and 1.14 and Remarks 1.10 and 1.15,
-p. 8; Proposition 1.19, p. 9); §2 (Lemma 2.1, p. 14; Corollary 2.5 and Remark 2.6, p. 16).
+pagination: Introduction, p. 4; §1, pp. 5–14 (Lemma 1.8, pp. 7–8; Propositions 1.9 and 1.14 and
+Remark 1.10, p. 8; Remark 1.15, pp. 8–9; Proposition 1.19, p. 9); §2 (Lemma 2.1, p. 14; Corollary 2.5 and Remark 2.6, p. 16).
 
 [CFONSS2] J. E. Cremona, T. A. Fisher, C. O'Neil, D. Simon and M. Stoll. [Explicit n-descent on
 elliptic curves, II. Geometry](https://arxiv.org/abs/math/0611606). arXiv:math/0611606v1 (20 November
@@ -1584,7 +1761,7 @@ Mathematics 198 (2005), 366–382.
 
 [CF] J. E. Cremona and T. A. Fisher. [On the equivalence of binary quartics](https://johncremona.github.io/papers/quartequiv.pdf).
 Journal of Symbolic Computation 44 (2009), 673–682. Locators use the page numbers printed on the
-authors' preprint at the link: Section 1, p. 2; Lemma 5, p. 5; Theorem 11, p. 7; Theorem 13, p. 10;
+authors' preprint at the link: Section 1, p. 2; proof of Lemma 3, p. 3; Lemma 5, p. 5; Theorem 11, p. 7; Theorem 13, p. 10;
 §6, Remarks (1)–(2), p. 11.
 
 [We] André Weil. Remarques sur un mémoire d'Hermite. Archiv der Mathematik 5 (1954), 197–202.
@@ -1598,6 +1775,12 @@ Editrice, Pisa, 1989.
 [BS] Manjul Bhargava and Arul Shankar. [Binary quartic forms having bounded invariants, and the
 boundedness of the average rank of elliptic curves](https://arxiv.org/abs/1006.1002v3).
 arXiv:1006.1002v3; Annals of Mathematics 181 (2015), 191–242. Locators use the arXiv v3 pagination.
+
+[BH] Manjul Bhargava and Wei Ho. [Coregular spaces and genus one curves](https://arxiv.org/abs/1306.4424).
+arXiv:1306.4424v1 (19 June 2013); Cambridge Journal of Mathematics 4 (2016), no. 1,
+doi:10.4310/CJM.2016.v4.n1.a1. Locators use the arXiv v1 pagination: §4, p. 24; Theorem 4.1 and
+Remarks 4.2–4.3, p. 26; Theorem 4.5, p. 27; Theorem 4.11 and Remark 4.13, p. 30; Theorem 4.14 and
+Remark 4.15, p. 31.
 
 [Ca] J. W. S. Cassels. *Lectures on Elliptic Curves*. London Mathematical Society Student Texts 24,
 Cambridge University Press, 1991.

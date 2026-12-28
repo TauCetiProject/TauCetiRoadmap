@@ -598,6 +598,13 @@ potential probability measures, and a proof-theoretic independence calculus are 
 roadmap. They require their own mathematical specifications and supplier contracts. The conditional
 failure-of-CH model theorem above is in scope.
 
+The general theory of transitive classes under their inherited membership structure belongs to
+TransitiveModelsAndAbsoluteness: the Lévy hierarchy and absoluteness, the axioms in `V_λ` and
+`H_κ`, inner models, reflection, the transitive collapse of a set-like well-founded relation, and
+elementary embeddings of transitive classes with their critical points. That roadmap builds on
+the language of set theory, the ZFC sentences and the inherited structure of Layer 4 item 1, which
+remain here.
+
 The Boolean-valued universe of set theory (Layer 3) is an explicit construction here, because the
 comparison of Layer 6 needs it; it is not an assumed dependency. Boolean-valued structures for
 arbitrary first-order languages and Boolean-valued analysis are outside this roadmap, which

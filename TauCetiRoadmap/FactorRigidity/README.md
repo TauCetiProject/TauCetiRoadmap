@@ -15,9 +15,11 @@ relation. If `P ⊆ M` has relative property (T) and `M` has the Haagerup proper
 subalgebra `Q`, then `P ≺_M Q`: `L²(M)` contains a nonzero `P`–`Q` sub-bimodule of finite dimension
 over `Q`.
 
-The roadmap has five main theorems. [Suggested.lean](Suggested.lean) states the two about groups;
-the libraries it is written against cannot express the other three. The first is relative property
-(T) of the pairs `(ℤ²⋊G, ℤ²)` for nonamenable `G ≤ SL₂(ℤ)`. Kazhdan and Margulis proved it for `G = SL₂(ℤ)`, and
+The roadmap has five main theorems. Of the two about groups, the Tau Ceti library proves the first
+and [Suggested.lean](Suggested.lean) states the second. Of the other three, the libraries it is
+written against can express only the primeness half of the last, which Suggested.lean also
+states. The first is relative property (T) of the pairs `(ℤ²⋊G, ℤ²)` for
+nonamenable `G ≤ SL₂(ℤ)`. Kazhdan and Margulis proved it for `G = SL₂(ℤ)`, and
 Burger for every nonamenable `G`. The second is Haagerup's theorem: the free group on any set of
 generators has the Haagerup property.
 
@@ -259,13 +261,13 @@ AmenableGroups Layers 1–3.
 
 ### 3.1 Relative property (T) for groups
 
-Define `HasAlmostInvariantVectors ρ` for a representation `ρ` of a discrete group: for every finite
+Define when a representation `ρ` of a discrete group has almost invariant vectors: for every finite
 `F` and `ε > 0` some unit vector is moved by less than `ε` by each element of `F`. Define
-`RelativePropertyT Λ` for a subgroup `Λ ≤ Γ`: every unitary representation of `Γ` with almost
+relative property (T) of a subgroup `Λ ≤ Γ`: every unitary representation of `Γ` with almost
 invariant vectors has a nonzero `Λ`-invariant vector (Anantharaman–Popa, Definition 14.1.1,
 p. 241). Property (T) of `Γ` is the case `Λ = Γ`.
 
-- `RelativePropertyT Λ` iff there are finite `F` and `δ > 0` (a Kazhdan pair) such that every
+- `Λ` has relative property (T) iff there are finite `F` and `δ > 0` (a Kazhdan pair) such that every
   unitary representation with a `(F,δ)`-invariant unit vector has a nonzero `Λ`-invariant vector,
   and iff the quantitative form holds: for every `ε>0` some `(F,δ)` forces a `Λ`-invariant vector
   `ε`-close to the given one (Anantharaman–Popa, Proposition 14.1.2 (a)–(c), p. 241).
@@ -273,18 +275,20 @@ p. 241). Property (T) of `Γ` is the case `Λ = Γ`.
   uniformly on `Λ` (same proposition, (d)–(e)).
 - Restriction to intermediate subgroups, passage to quotients, and finite-index transfer.
 
-Define the action `slTwoAction` of `SL₂(ℤ)` on the multiplicative copy of `ℤ²` by
+Define the action of `SL₂(ℤ)` on the multiplicative copy of `ℤ²` by
 `v ↦ g·v` (column vectors).
+
+*In Tau Ceti:* `ContRepresentation.HasAlmostInvariantVectors`, `Subgroup.RelativePropertyT`, `TauCeti.slTwoAction`.
 
 **Checks.**
 
-- For `g = [[1,1],[0,1]]`, `slTwoAction g` sends `(0,1)` to `(1,1)` and fixes `(1,0)`; a row-vector
+- For `g = [[1,1],[0,1]]`, the action of `g` sends `(0,1)` to `(1,1)` and fixes `(1,0)`; a row-vector
   convention `v ↦ vg` would send `(0,1)` to `(0,1)` and `(1,0)` to `(1,1)`.
-- `RelativePropertyT ⊥` holds for every `Γ`: a representation with almost invariant vectors is
-  nonzero, and every vector is `{1}`-invariant.
-- For finite `Γ`, `RelativePropertyT ⊤` holds: averaging an `(Γ, ε)`-invariant unit vector over
+- The trivial subgroup has relative property (T) in every `Γ`: a representation with almost
+  invariant vectors is nonzero, and every vector is `{1}`-invariant.
+- For finite `Γ`, `Γ` has property (T): averaging an `(Γ, ε)`-invariant unit vector over
   `Γ` gives a nonzero invariant vector when `ε < 1`.
-- `RelativePropertyT ⊤` fails for `Γ = ℤ`: the regular representation on `ℓ²(ℤ)` has almost
+- Property (T) fails for `Γ = ℤ`: the regular representation on `ℓ²(ℤ)` has almost
   invariant vectors `|I_n|^(-1/2) 1_(I_n)` for intervals `I_n` and no nonzero invariant vector.
 - Asking for a `Γ`-invariant rather than a `Λ`-invariant vector would turn relative property (T) of
   `(ℤ²⋊SL₂(ℤ), ℤ²)` into property (T) of `ℤ²⋊SL₂(ℤ)`, which fails: the group surjects onto
@@ -295,12 +299,12 @@ Define the action `slTwoAction` of `SL₂(ℤ)` on the multiplicative copy of `�
 
 ### 3.2 The pairs `(ℤ²⋊G, ℤ²)`
 
-Prove `relativePropertyT_inl_slTwo`: the pair `(ℤ²⋊SL₂(ℤ), ℤ²)` has relative property (T)
-(Kazhdan, Margulis; Anantharaman–Popa, Example 14.2.8, p. 245). More generally prove
-`relativePropertyT_inl_of_not_isAmenableDiscrete`: for every subgroup `G ≤ SL₂(ℤ)` that is not
-amenable, `(ℤ²⋊G, ℤ²)` has relative property (T) (Burger; same example). Here `IsAmenableDiscrete G`
-is existence of a left-invariant mean on the bounded real functions on `G`: a positive linear
-functional on `ℓ∞(G)` with value `1` on the constant `1`, unchanged by `f ↦ (x ↦ f(g⁻¹x))`. Route:
+Prove that the pair `(ℤ²⋊SL₂(ℤ), ℤ²)` has relative property (T) (Kazhdan, Margulis;
+Anantharaman–Popa, Example 14.2.8, p. 245). More generally prove that for every subgroup
+`G ≤ SL₂(ℤ)` that is not amenable, `(ℤ²⋊G, ℤ²)` has relative property (T) (Burger; same
+example). Here amenability of `G` is existence of a left-invariant mean on the bounded real
+functions on `G`: a positive linear functional on `ℓ∞(G)` with value `1` on the constant `1`,
+unchanged by `f ↦ (x ↦ f(g⁻¹x))`. Route:
 restrict a representation with almost invariant vectors to `ℤ²`, take the projection-valued spectral
 measure on the dual torus `𝕋² = ℝ²/ℤ²`, push it to the projective line, and show that a sequence of
 almost invariant unit vectors without `ℤ²`-invariant part produces a `G`-invariant mean on the
@@ -308,16 +312,18 @@ projective line, which forces amenability of `G` because the point stabilizers o
 projective line are amenable. Construct the spectral measures and their
 `G`-equivariance used by this argument.
 
+*In Tau Ceti:* `TauCeti.relativePropertyT_inl_slTwo` (Kazhdan–Margulis), `Subgroup.relativePropertyT_inl_of_not_amenable` (Burger, with amenability as `TauCeti.Amenable` for the discrete topology of `G`), `TauCeti.not_relativePropertyT_inl_range_transvectionHom` (the second Check, for the upper and the lower unipotent subgroup).
+
 **Checks.**
 
-- `IsAmenableDiscrete` holds for the trivial group (evaluation at `1`) and for `ℤ` (a Banach limit
+- This amenability holds for the trivial group (evaluation at `1`) and for `ℤ` (a Banach limit
   of averages over `[0,n]`); it fails for `F₂ ≤ SL₂(ℤ)`, generated by `[[1,2],[0,1]]` and
   `[[1,0],[2,1]]` (AmenableGroups Layer 3), so the second theorem applies to `G = F₂` and to
   `G = SL₂(ℤ)` itself.
 - For the amenable subgroup `G = {[[1,n],[0,1]] : n ∈ ℤ}`, `(ℤ²⋊G, ℤ²)` fails relative property
   (T): `ℤ²⋊G` is amenable and infinite, and the regular representation restricted to `ℤ²` has no
   nonzero invariant vector. So the nonamenability hypothesis cannot be dropped.
-- Under the discrete topology `IsAmenableDiscrete G` agrees with AmenableGroups' `Amenable G`,
+- Under the discrete topology this amenability of `G` agrees with AmenableGroups' `Amenable G`,
   since every bounded function on a discrete group is uniformly continuous.
 
 *Needs:* §3.1; Mathlib spectral theory for commuting unitaries and `lp`; AmenableGroups Layers 1–3.
@@ -331,8 +337,8 @@ Property (T) of `M` is the case `B = M`.
 
 - Equivalent correspondence criterion with tracial, almost `M`-central unit vectors and a nearby
   `B`-central vector (Anantharaman–Popa, Proposition 14.2.4, p. 243).
-- For `Λ ≤ Γ`, `RelativePropertyT Λ` iff `L(Λ) ⊆ L(Γ)` is relatively rigid (Anantharaman–Popa,
-  Proposition 14.2.7, p. 245).
+- For `Λ ≤ Γ`, `Λ` has relative property (T) in `Γ` iff `L(Λ) ⊆ L(Γ)` is relatively rigid
+  (Anantharaman–Popa, Proposition 14.2.7, p. 245).
 - Invariance under trace-preserving isomorphism; persistence through a trace-compatible unital
   inclusion `M ⊆ M̃`: compress a CP map on `M̃` by `E_M`, apply rigidity in `M`, and use the
   subunital Schwarz contraction `‖φ̃(b)−b‖₂² ≤ 2‖b‖₂‖E_M(φ̃(b))−b‖₂`.
@@ -355,7 +361,7 @@ form).
 For a unitary representation on the orthogonal complement of its invariant vectors define spectral
 gap by a finite `F` and `C > 0` with `‖ξ‖² ≤ C Σ_(g∈F) ‖ρ(g)ξ−ξ‖²` (Anantharaman–Popa, Remark
 15.1.2, p. 258: Definition 15.1.1 on that complement); prove equivalence with failure of weak
-containment of the trivial representation there (Corollary 15.1.4). For trace-preserving actions
+containment of the trivial representation there (Definition 15.1.1). For trace-preserving actions
 use the Koopman representation on `L²(M)⊖ℂ1`.
 Build the finite-cylinder Hilbert decomposition for Bernoulli actions of infinite groups
 from VonNeumannAlgebras `V8.BernoulliArbitraryDiscrete` and extend it to a general standard base;
@@ -402,7 +408,7 @@ CStarAlgebras §C4; ClassicalErgodicTheory §0.9.
 
 ### 4.1 Positive-definite functions and the Haagerup property of groups
 
-Define `IsPositiveDefinite φ` for `φ : G → ℂ`: `Σᵢⱼ conj(cᵢ)cⱼ φ(gᵢ⁻¹gⱼ) ≥ 0` for all finite
+Define positive definiteness of `φ : G → ℂ`: `Σᵢⱼ conj(cᵢ)cⱼ φ(gᵢ⁻¹gⱼ) ≥ 0` for all finite
 families. Define conditionally negative-definite functions and prove Schoenberg's theorem that
 `exp(−tψ)` is positive definite for `t > 0` (Anantharaman–Popa, Examples 16.1.2). Define
 `HasHaagerupProperty G`: for every finite `F ⊆ G` and `ε > 0` there is a positive-definite
@@ -420,6 +426,8 @@ Anantharaman–Popa, Definition 16.1.1, p. 273).
   any rank, given a finite `F`, extend `exp(−t|·|_S)` by zero from the free subgroup on the finite
   set `S` of generators that occur in the elements of `F`.
 
+*In Tau Ceti:* `TauCeti.HasHaagerupProperty` (positive definiteness as positive semidefiniteness of the kernel `(g, h) ↦ φ(g⁻¹h)`), `TauCeti.hasHaagerupProperty_freeGroup` (countable rank), `TauCeti.HasHaagerupProperty.of_forall_finset_subset` (a group has the property when each of its finite subsets lies in a subgroup that has it), `TauCeti.not_hasHaagerupProperty_of_relativePropertyT_top` and `TauCeti.not_hasHaagerupProperty_semidirectProduct_slTwo` (the last Check: an infinite group with property (T) fails the property, and so does `ℤ²⋊SL₂(ℤ)`).
+
 **Checks.**
 
 - For finite `G`, `φ = 1` witnesses the property, since every function vanishes at infinity along
@@ -431,7 +439,7 @@ Anantharaman–Popa, Definition 16.1.1, p. 273).
 - An infinite group with property (T), such as `SL₃(ℤ)`, fails the Haagerup property; so does
   `ℤ²⋊SL₂(ℤ)`, by Layer 3.2 and the uniform convergence on `ℤ²` that relative (T) forces.
 
-*Needs:* Mathlib `FreeGroup`, `Filter.cofinite`; §3.1 (for the non-example).
+*Needs:* Mathlib `FreeGroup`, `Filter.cofinite`; §§3.1–3.2 (for the non-examples).
 
 ### 4.2 Haagerup approximation of tracial algebras
 
@@ -716,8 +724,8 @@ continuous pointwise in `L²`, with `α_0` the given inclusion and a trace-prese
 `M̃ → M`. An s-malleable deformation uses a one-parameter automorphism group of `M̃` and a
 trace-preserving involution `β` fixing `M` pointwise with `βα_tβ = α_(−t)` (Popa, Strong rigidity
 I, §1; Popa, ICM 2006, §§6.2–6.3). Unlike Popa, Strong rigidity I, §1.4, it does not ask for the
-conditions (a)–(c) of (1.4.3), among them that `M` and `α_1(M)` generate `M̃` and that
-`τ̃(y₁α_1(x)y₂) = τ̃(x)τ̃(y₁y₂)` for `x, y₁, y₂ ∈ M`.
+conditions (a)–(c) of (1.4.3), among them that the linear span of `Mα_1(M)` is weakly dense in
+`M̃` and that `τ̃(y₁α_1(x)y₂) = τ̃(x)τ̃(y₁y₂)` for `x, y₁, y₂ ∈ M`.
 
 - Transversality `‖α_(2t)(x) − x‖₂ ≤ 2‖α_t(x) − E_M(α_t(x))‖₂` for `x ∈ M`.
 - Uniform convergence of `α_t → id` on the unit ball of a relatively rigid subalgebra, and
@@ -955,7 +963,9 @@ support, use spectral gap of its commutant for uniform small-time deformation bo
 force a diffuse corner into the other free copy, contradicting Lemma 19.1.4.
 
 Define a II₁ factor prime when it is not isomorphic to `M₁⊗̄M₂` with both `M_i` diffuse finite
-factors. Deduce primeness of `L(F_n)`, `2 ≤ n ≤ ∞`: solidity makes both tensor factors amenable, so
+factors; a finite factor is diffuse exactly when it is infinite-dimensional. Deduce primeness of
+`L(F_n)`, `2 ≤ n ≤ ∞` (`isEmpty_starAlgEquiv_spatialTensor_freeGroup`): solidity makes both
+tensor factors amenable, so
 their product is amenable, but `L(F_n)` is not (VonNeumannAlgebras §§V12–V13; for countable rank via
 the expected `L(F₂)`). Comparison of `L(F_m)` with `L(F_n)` is not a target.
 
@@ -1029,14 +1039,14 @@ this roadmap.
 | Supplier | Exact input |
 | --- | --- |
 | Mathlib | `VonNeumannAlgebra`, `WStarAlgebra`, `StarAlgHom`, `CompletelyPositiveMap` (`→CP`), `PositiveLinearMap`, opposite algebras, algebraic tensor products and `Algebra.TensorProduct.lift`, `unitary`, `ContinuousLinearMap.adjoint`, orthogonal projections; `ContRepresentation` and `Representation.invariants`; `Matrix.SpecialLinearGroup`, `Matrix.SpecialLinearGroup.toLin'`, `SemidirectProduct`, `FreeGroup`, `lp`; `MeasureTheory.Measure.infinitePi`. Mathlib has no property (T), Haagerup property, group von Neumann algebra, crossed product or amplification. |
-| Tau Ceti | `IsUnitary` for continuous representations and `isUnitary_iff_norm_map` in `TauCeti.RepresentationTheory.Continuous.Unitary.Basic`: unitarity of a representation is equivalent to norm preservation by each operator. |
+| Tau Ceti | `IsUnitary` for continuous representations and `isUnitary_iff_norm_map` in `TauCeti.RepresentationTheory.Continuous.Unitary.Basic`: unitarity of a representation is equivalent to norm preservation by each operator. For §§3.1–3.2: `ContRepresentation.HasAlmostInvariantVectors` in `TauCeti.RepresentationTheory.Continuous.AlmostInvariant`, `Subgroup.RelativePropertyT` in `TauCeti.GroupTheory.PropertyT.Basic`, `TauCeti.slTwoAction` in `TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Action`, and the theorems of Kazhdan–Margulis and Burger and the unipotent non-example in `TauCeti.GroupTheory.PropertyT.SpecialLinear`. For §4.1: `TauCeti.HasHaagerupProperty` in `TauCeti.GroupTheory.HaagerupProperty.Basic`, the countable-rank theorem in `TauCeti.GroupTheory.HaagerupProperty.FreeGroup`, the finite-subset criterion in `TauCeti.GroupTheory.HaagerupProperty.DirectedUnion`, and the failure of the property for infinite groups with property (T) in `TauCeti.GroupTheory.HaagerupProperty.PropertyT` and for `ℤ²⋊SL₂(ℤ)` in `TauCeti.GroupTheory.PropertyT.SpecialLinear`. For the primeness statement of §10.3: `TauCeti.groupVonNeumannAlgebra` in `TauCeti.Analysis.VonNeumannAlgebra.Group.Basic`, `VonNeumannAlgebra.spatialTensor` in `TauCeti.Analysis.VonNeumannAlgebra.SpatialTensor`, `VonNeumannAlgebra.IsFactor` in `TauCeti.Analysis.VonNeumannAlgebra.Factor` and `VonNeumannAlgebra.IsFinite` in `TauCeti.Analysis.VonNeumannAlgebra.Finite`. |
 | Subfactors | Layer 1 (§§1.1–1.2): normal correspondences, intertwiners, direct sums, conjugates, Connes fusion and bounded vectors; Layer 2 (§§2.1–2.2): expectations, Pimsner–Popa bases and the basic construction for II₁ factors. |
 | VonNeumannAlgebras (the roadmap of that name with the modular-theory and injectivity layers V0–V13) | §V2: corners, spatial tensor products, Borel logarithms of unitaries; §V3: type I structure; §V4: preduals, normality, ultraweak topology, Lusin–Novikov selection; §§V5–V6: projection comparison, center-valued traces, tracial standard form; §V7: coupling dimension and the trace-preserving expectation onto a subfactor; §V8: group algebras, discrete crossed products, subgroup expectations, and `V8.BernoulliArbitraryDiscrete` (Bernoulli shift of an infinite discrete group over a finite atomic base, cylinder density, ergodicity, mixing, proper outerness, II₁ crossed product); §V11: nonsingular countable measured relations, full groups, hyperfinite exhaustions, their untwisted algebras, and trace-preserving expectations onto every subalgebra of a finite algebra; §V12: tracial ultrapowers, central sequences and the free-factor commutator estimate; §§V13a–V13b: injectivity, semidiscreteness, hypertraces, the hyperfinite II₁ factor `R`, and the commuting-representation minimal-norm criterion. |
 | CStarAlgebras | §C3: completely bounded maps; §C4: Stinespring dilation and the Schwarz inequality for unital 2-positive maps; §C5: the algebraic tensor product `A⊙B` and its minimal and maximal C*-norms, the minimal norm being the spatial one. |
 | HilbertModules | §H3: the interior tensor product of C*-correspondences, compared with normal fusion after completion. |
 | FreeProbability | §F3: reduced free products of tracial algebras and the reduced-word decomposition of their `L²`; §F4: amalgamated free products and their expectations. |
 | OperatorAlgebraDynamics | §D1: covariant representations on `ContRepresentation`; §D2: the regular representation, the P₂ amenability criterion and its converse to an invariant mean. |
-| AmenableGroups | Layers 1–2: invariant means `Mean`, `Amenable`, and its topology-free discrete form; Layer 3: nonamenability of `F₂` and of every group containing it; Layers 4–5: closure properties and Følner criteria. Under the discrete topology `Amenable G` is the predicate `IsAmenableDiscrete G` of this roadmap. |
+| AmenableGroups | Layers 1–2: invariant means `Mean`, `Amenable`, and its topology-free discrete form; Layer 3: nonamenability of `F₂` and of every group containing it; Layers 4–5: closure properties and Følner criteria. Under the discrete topology `Amenable G` agrees with the amenability of §3.2. |
 | ClassicalErgodicTheory | §0.9: standard probability spaces, the probabilities whose completion is isomorphic modulo null sets to that of a probability on a standard Borel space, atoms allowed, and among them the atomless ones, those whose completion is isomorphic modulo null sets to that of Lebesgue measure on the unit interval. |
 
 ## References

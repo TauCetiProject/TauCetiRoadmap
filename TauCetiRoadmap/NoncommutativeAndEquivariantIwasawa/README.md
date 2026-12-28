@@ -4081,7 +4081,18 @@ Section F.6 owns this general period-boundary construction independently of its 
 - For the inclusion `ℚ_p→V` and quotient `V→ℚ_p(1)` of that extension, the source and middle exponential maps vanish although the quotient exponential is nonzero. Naturality still holds: the nonzero tangent space of the quotient need not lift to `D_dR(V)/Fil⁰`. Thus naturality cannot assume exactness of the de Rham tangent-space functor on all continuous representations.
 - Restriction followed by corestriction multiplies the exponential class by `[K′:K]` for a finite extension `K′/K`; coefficient extension and tensor symmetry preserve the displayed cocycle sign.
 
-**Construction of the finite complex.** For a de Rham `L`-representation `V` of `G_K`, define the Bloch–Kato finite complex `[D_cris(V) → D_cris(V) ⊕ t_V]` in degrees zero and one, where `t_V=D_dR(V)/Fil⁰` and the map is `x↦((1−φ)x,x mod Fil⁰)`. At general `K` take the scalar-restricted Frobenius complex on `D_cris`, keeping its `K₀`-structure and the map to the `K`-space `t_V`; at `K=ℚ_p` these are the displayed `L`-linear terms. Use the companion sequence above to construct its map to `RΓ(K,V)`, prove `H⁰_f=H⁰` and name the subspace `blochKatoF K V` as the kernel of `H¹(K,V)→H¹(K,B_cris⊗V)`. Prove that `H¹` of the finite complex identifies with this subspace. The kernel definition makes sense for all continuous finite-dimensional `V`. Prove functoriality and scalar change. For finite `K/ℚ_p`, prove that `H¹_f(K,V)` and `H¹_f(K,V*(1))` are exact annihilators. Use the finite complex, the Bloch–Kato duality calculation for its period sequence, and the local Tate pairing of §F.3. Its map to cochains retains the degree-zero and degree-one comparisons. (Bloch–Kato, Corollary 3.8.4 and Proposition 3.8; Nekovář, 12.5.6.1–12.5.6.5, p. 447; Brinon–Conrad, §9.3, (9.3.1), for the fundamental period identity.)
+**Construction of the finite complex.** For a de Rham `L`-representation `V` of `G_K`, define the Bloch–Kato finite complex `[D_cris(V) → D_cris(V) ⊕ t_V]` in degrees zero and one, where `t_V=D_dR(V)/Fil⁰` and the map is `x↦((1−φ)x,x mod Fil⁰)`. At general `K` take the scalar-restricted Frobenius complex on `D_cris`, keeping its `K₀`-structure and the map to the `K`-space `t_V`; at `K=ℚ_p` these are the displayed `L`-linear terms. For every continuous finite-dimensional `V`, define `blochKatoF K V` as the kernel of
+`H¹(K,V)→H¹(K,B_cris⊗V)` in continuous cohomology. Use the companion sequence above to
+construct the map from the finite complex to `RΓ(K,V)` for de Rham `V`. Its cohomology
+identifications `H⁰_f=H⁰` and `H¹_f=blochKatoF K V` give the exact sequence
+`0→H⁰(K,V)→D_cris(V)→D_cris(V)⊕t_V→H¹_f(K,V)→0`. Prove functoriality and scalar change. For finite `K/ℚ_p`, prove that `H¹_f(K,V)` and `H¹_f(K,V*(1))` are exact annihilators. Use the finite complex, the Bloch–Kato duality calculation for its period sequence, and the local Tate pairing of §F.3. Its map to cochains retains the degree-zero and degree-one comparisons. (Bloch–Kato, Corollary 3.8.4 and Proposition 3.8; Nekovář, 12.5.6.1–12.5.6.5, p. 447; Brinon–Conrad, §9.3, (9.3.1), for the fundamental period identity.)
+
+**Rational dimension over a finite base.** For finite `K/ℚ_p` and de Rham `V`, prove
+`dim_{ℚ_p} H¹_f(K,V) = dim_{ℚ_p} t_V + dim_{ℚ_p} H⁰(K,V)`,
+where `dim_{ℚ_p} t_V = [K:ℚ_p]·dim_K t_V`. Take the Euler characteristic of the two-term
+complex over `ℚ_p`, cancelling the two copies of the finite-dimensional `D_cris(V)`.
+The argument applies at `p=2`. (Bloch–Kato, Corollary 3.8.4 and equation (3.8.5), pp. 355–356.)
+SelmerIwasawaCohomology uses this formula for lattice rank and finite-quotient counts.
 
 **Checks for the finite complex.**
 

@@ -748,6 +748,33 @@ The raw extraction `multiplicityCoefficient d P=d!·coeff_d(P)` is defined for e
 
 is §0.5's. The sum ranges only over the finitely many top-dimensional minimal support primes, and all localized lengths are finite before conversion to integers. Prove the scaling and vanishing theorems above and the following comparisons. Completion preserves Hilbert functions and multiplicities. A flat local map with `m_B=m_A B` preserves them under scalar extension, with lengths measured in their own residue fields. For a finite local map use the factor `[k_B:k_A]` in length and multiplicity, and retain the ideal `m_A B` rather than substituting `m_B` without equality. Source: Stone, Lemma 8, Theorem 10 and Proposition 14, pp. 9–10, 13–14, 18–20; Emerton–Gee, Lemma 2.2.8, p. 7; Stacks, Algebra §§10.52, 10.97. Needs: §3.11, PadicLocalLanglandsForGL2Qp §0.5's dimension-normalized multiplicity, associativity formula and intrinsic/ambient comparison, native finite-length additivity and completion.
 
+### 3.12a The order of an element on a module free of finite rank over a discrete valuation ring
+
+Let `O` be a discrete valuation ring, not necessarily complete and of any characteristic, with fraction field `E` and normalized valuation `v`. Let `B` be a commutative `O`-algebra, `M` a `B`-module that is free of finite rank over `O`, and `a∈B` an element acting injectively on `M⊗_O E`. Then `a` is injective on `M`, `M/aM` has finite length over `O`, and
+
+`θ(a;M) := length_O(M/aM) = v(det_E(a|M⊗_O E))`.
+
+This determinant form is Tau Ceti's `Matrix.length_quotient_range_mulVecLin_eq_ord_det` read in a basis of `M`, with Mathlib's `Ring.ord_eq_addVal`; Stacks 02MI is its form for the lattice `M` and its image `aM⊆M`. The target of this section is the expression of `θ(a;M)` by primes,
+
+`θ(a;M) = Σ_P length_(B_P)(M_P)·v(N_(κ(P)/E)(ā))`,
+
+which holds since `v(det_E(a|·))` is additive along a composition series of `M⊗_O E` whose factors are the `κ(P)`, each occurring `length_(B_P)(M_P)` times, and `det_E(ā)=N_(κ(P)/E)(ā)` on `κ(P)`. The sum runs over the finitely many primes `P` of `B` in the support of `M` with `P∩O=0`. Their residue fields `κ(P)` are finite over `E`, and `ā` is the image of `a` in `κ(P)`.
+
+**Checks.**
+
+- `O` complete, `B=O[[X]]`, `M=B/(X(X-πⁿ))` with `n≥1` (free of rank `2` over `O` by Weierstrass division), `a=X+π^m` with `m≠n`. The two points `X=0` and `X=πⁿ` give `θ=m+min(m,n)`. Directly, `M/aM=O/(π^m(π^m+πⁿ))` has length `m+min(m,n)`. Without completeness `M` need not be finitely generated over `O`: for `O=Z_(p)`, `O[[X]]/(X-p)≅Z_p`. Polynomials in place of power series avoid this.
+- For `a=X` the hypothesis fails, because `a` vanishes at the point `X=0`, and `M/aM≅O` has infinite length.
+
+The route is as follows.
+
+- `B` acts on `M` through `B̄:=B/Ann_B(M)`, a subalgebra of `End_O(M)` that is finite over `O`.
+- In a basis of `M` over `O`, `a` acts by a square matrix `A` over `O` with `det A=det_E(a|M⊗_O E)`, nonzero because `a` is injective on `M⊗_O E`. `Matrix.length_quotient_range_mulVecLin_eq_ord_det` gives `length_O(M/aM)=Ring.ord O (det A)`, which `Ring.ord_eq_addVal` identifies with `v(det A)`, finite since `det A≠0`. The element `a` is injective on `M` because `M` embeds in `M⊗_O E`.
+- `B̄⊗_O E⊆End_E(M⊗E)` is finite-dimensional over `E`, hence Artinian. `B⊗E` itself need not be: take `B=O[X]` and `M=O` with `XM=0`.
+- `M⊗E` is a module of finite length over `B̄⊗_O E`, with a composition series whose factors are the `κ(P)`, `P` as above, each occurring `length_(B_P)(M_P)` times. The primes of `B̄⊗E` are those of `B` that contain `Ann_B(M)` and meet `O` in `0`.
+- On `κ(P)`, `det_E(ā)=N_(κ(P)/E)(ā)`. Tau Ceti's `LinearMap.det_restrictScalars_lsmul_eq_norm_residue_pow_length` gives the local step at once: `M⊗E` is the product of its localizations `(M⊗E)_P` over the local factors `(B̄⊗E)_P` of the Artinian ring `B̄⊗E`, and on each of them the determinant of `a` over `E` is `N_(κ(P)/E)(ā)^length_(B_P)(M_P)`. When `M⊗E` is the algebra `B̄⊗E` itself, the whole product over primes is Tau Ceti's `TauCeti.Algebra.norm_eq_finprod_norm_residue_pow_length`.
+
+Source: Stacks, Algebra, Lemma 10.121.7, tag 02MI, for the determinant form for lattices. The sum over primes is an elementary adapter, proved from the determinant form by the route above. Needs: Tau Ceti `Matrix.length_quotient_range_mulVecLin_eq_ord_det` and `LinearMap.det_restrictScalars_lsmul_eq_norm_residue_pow_length`; Mathlib `Ring.ord_eq_addVal`, `Module.length` with its additivity in short exact sequences, `LinearMap.det` and `Algebra.norm`.
+
 ### 3.13 Parameters and initial-form inequalities
 
 For nonzero finite `M` of dimension `d` and a parameter list `x` of length `d`, its Koszul homologies have finite length and
@@ -852,7 +879,7 @@ The DVR computes every shift in local duality and separates intrinsic from ambie
 
 ### Dependencies
 
-Layer 1; the depth, CM, Serre and excellence contracts of SchemeAndStackFoundations; PadicLocalLanglandsForGL2Qp §0.5's Hilbert–Samuel polynomial and multiplicity; ModularCurves §0.9; the supplied native Koszul and module tensor/Hom/completion interfaces; native projective resolutions, Ext, local cohomology and finite length; Tau Ceti injective envelopes, Artin–Rees and the pinned regular-local results.
+Layer 1; the depth, CM, Serre and excellence contracts of SchemeAndStackFoundations; PadicLocalLanglandsForGL2Qp §0.5's Hilbert–Samuel polynomial and multiplicity; ModularCurves §0.9; the supplied native Koszul and module tensor/Hom/completion interfaces; native projective resolutions, Ext, local cohomology, finite length, determinants, orders of vanishing and field norms; Tau Ceti injective envelopes, Artin–Rees, the cokernel length of a square matrix over a principal ideal domain, the determinant of an element of a local algebra on a finite-dimensional module and the pinned regular-local results.
 
 ## Layer 4: Finiteness, integral points and completed local coordinates
 
@@ -1931,7 +1958,7 @@ The rest of these folders is outside this roadmap. Abstract deformation categori
 
 ## Scope and ownership
 
-This is Part I. It owns coefficient-category adapters, relative local presentations and their relation spaces; the commutative algebra needed to use finite actions; canonical CM duals and explicit duality comparisons; graded Hilbert series and multiplicity comparisons on the shared Hilbert–Samuel polynomial; the algebraic finiteness and point arguments for complete local rings; balanced module patching; component and specialization comparisons; finite-order approximation and coefficient comparisons; and the simultaneous patching and support arguments themselves.
+This is Part I. It owns coefficient-category adapters, relative local presentations and their relation spaces; the commutative algebra needed to use finite actions; canonical CM duals and explicit duality comparisons; graded Hilbert series and multiplicity comparisons on the shared Hilbert–Samuel polynomial, and the expression by primes of the order of an element on a module free of finite rank over a discrete valuation ring (§3.12a; its determinant form is Tau Ceti's); the algebraic finiteness and point arguments for complete local rings; balanced module patching; component and specialization comparisons; finite-order approximation and coefficient comparisons; and the simultaneous patching and support arguments themselves.
 
 The following boundaries are part of the specification. They prevent two constructions with the same mathematical meaning from acquiring incompatible APIs.
 
@@ -1954,7 +1981,7 @@ The following boundaries are part of the specification. They prevent two constru
 
 ### From Mathlib
 
-At Mathlib `1b1ccf4b088b32fa3f23f2de1127433254a81e1e`, use `Ideal`, `Submodule`, quotient maps, `Localization.AtPrime`, `PrimeSpectrum`, `Module.support`, associated primes, `Module.length` and finite-length additivity. The intended carriers are the native modules, ideals and spectra; set-theoretic support is not replaced by a new spectrum.
+At Mathlib `9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52`, use `Ideal`, `Submodule`, quotient maps, `Localization.AtPrime`, `PrimeSpectrum`, `Module.support`, associated primes, `Module.length` and finite-length additivity. Section 3.12a also uses `LinearMap.det`, `Algebra.norm`, `Ring.ord` (the length of `O/dO`) and `Ring.ord_eq_addVal` (in `Mathlib.RingTheory.OrderOfVanishing.Noetherian`), which on a discrete valuation ring identifies `Ring.ord` with the normalized valuation `IsDiscreteValuationRing.addVal`. The intended carriers are the native modules, ideals and spectra; set-theoretic support is not replaced by a new spectrum.
 
 `RingTheory.Sequence.IsWeaklyRegular`, `RingTheory.Sequence.IsRegular`, their flat-base-change API, `Module.Flat`, `Module.FaithfullyFlat`, `Module.Projective`, `Module.Free`, `IsRegularLocalRing`, `ringKrullDim`, and `CategoryTheory.projectiveDimension` supply the basic predicates. `ModuleCat.exists_isRegular_tfae` already identifies regular sequences in an ideal with the corresponding finite-module Ext vanishings under `IM<M`; its two directional theorems in `RingTheory.Depth.Rees` are used rather than replanned. In particular `ModuleCat.projectiveDimension_quotSMulTop_eq_succ_of_isSMulRegular` and `ModuleCat.projectiveDimension_quotient_eq_length` are already available; only the missing local comparisons and end formulas are built here.
 
@@ -1966,7 +1993,7 @@ Use native `Ultrafilter`, germs, localization, finite products and cofiltered fi
 
 ### From Tau Ceti
 
-At Tau Ceti `2fd255d997f47c0b5d834ee416c7015d55444ce5`, use `TauCeti.ArtinRees.exists_controlled_lift`, the finite-length comparisons in `TauCeti.RingTheory.Length`, finite integral dimension comparison `TauCeti.ringKrullDim_eq_of_isIntegral_of_faithfulSMul`, and `TauCeti.RingTheory.MvPowerSeries.Evaluation` for adic evaluation bounds. `TauCeti.IsInjectiveEnvelope` and `TauCeti.IsInjectiveEnvelope.exists_linearEquiv` in `TauCeti.Algebra.Module.Injective.Envelope.Basic` supply the injective-envelope predicate and uniqueness used when selecting the residue injective hull. `TauCeti.fittingIdeal` in `TauCeti.RingTheory.FittingIdeal.Basic` supplies Fitting ideals of finite modules; `TauCeti.fittingIdeal_baseChange` in `TauCeti.RingTheory.FittingIdeal.BaseChange` supplies arbitrary scalar extension. Their presentation and base-change calculus is consumed in §9.1. `TauCeti.linearHomComplexEnrichedCategory` supplies the linear Hom-complex enrichment and its actual composition signs.
+At Tau Ceti `f98bd9c3c208db35fc8f57a4d28b8c152fb83008`, use `TauCeti.ArtinRees.exists_controlled_lift`, the finite-length comparisons in `TauCeti.RingTheory.Length`, finite integral dimension comparison `TauCeti.ringKrullDim_eq_of_isIntegral_of_faithfulSMul`, and `TauCeti.RingTheory.MvPowerSeries.Evaluation.Basic` for adic evaluation bounds. `TauCeti.IsInjectiveEnvelope` and `TauCeti.IsInjectiveEnvelope.exists_linearEquiv` in `TauCeti.Algebra.Module.Injective.Envelope.Basic` supply the injective-envelope predicate and uniqueness used when selecting the residue injective hull. `TauCeti.fittingIdeal` in `TauCeti.RingTheory.FittingIdeal.Basic` supplies Fitting ideals of finite modules; `TauCeti.fittingIdeal_baseChange` in `TauCeti.RingTheory.FittingIdeal.BaseChange` supplies arbitrary scalar extension. Their presentation and base-change calculus is consumed in §9.1. `TauCeti.linearHomComplexEnrichedCategory` supplies the linear Hom-complex enrichment and its actual composition signs. `Matrix.length_quotient_range_mulVecLin_eq_ord_det` in `TauCeti.RingTheory.Length.Determinant` supplies, over a principal ideal domain, the length of the cokernel of a square matrix with nonzero determinant as `Ring.ord` of its determinant; §3.12a reads it in a basis of `M`. `LinearMap.det_restrictScalars_lsmul_eq_norm_residue_pow_length` in `TauCeti.RingTheory.Norm.FiniteAlgebra` supplies, for a local algebra over a field acting compatibly on a finite-dimensional vector space, the determinant of an element as the field norm of its residue raised to the length of the space over the algebra; §3.12a applies it to the local pieces of `M⊗E`.
 
 Tau Ceti also supplies `TauCeti.IsRegularLocalRing.isDomain`, `TauCeti.IsRegularLocalRing.quotient_span_singleton`, `TauCeti.IsRegularLocalRing.quotient_span_singleton_iff`, and `TauCeti.IsRegularLocalRing.isDiscreteValuationRing_iff_ringKrullDim_eq_one` in `RingTheory.RegularLocalRing.Basic`. Their hypotheses include regular locality, and the quotient equivalence requires a nonzero element in `m`. These are supplier statements, including the regular-parameter example, rather than new goals.
 

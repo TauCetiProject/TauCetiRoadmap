@@ -101,6 +101,7 @@ vanishes anyway. So `jacobsonLie R p` is defined over every ring `R`. Prove
 polynomial), that `Λ_p(a, b) = 0` when `a` and `b` commute, and that in a Lie algebra in which
 `p = 0` the value `Λ_p(a, b)` does not depend on the representatives.
 *Needs:* Mathlib `FreeLieAlgebra`, `FreeLieAlgebra.lift`, `LieRing.ofAssociativeRing`.
+*In Tau Ceti:* `TauCeti.LieAlgebra.jacobsonLie`, `TauCeti.LieAlgebra.jacobson`, `TauCeti.LieAlgebra.lift_jacobsonLie`, `TauCeti.LieAlgebra.add_pow_eq_jacobson`, `LieHom.map_jacobson`, `TauCeti.LieAlgebra.jacobson_eq_zero_of_lie_eq_zero`, `TauCeti.LieAlgebra.sum_nsmul_jacobsonCoeff_eq_jacobson`.
 
 **Checks.**
 
@@ -127,6 +128,7 @@ characteristic `p` with `pMap a = a^p` (`ad(a^p) = (ad a)^p` is
 than an instance because the commutator Lie ring is a local instance; `Module.End R M` as a
 special case; a Lie subalgebra of a restricted Lie algebra closed under `pMap`.
 *Needs:* 0.1; Tau Ceti `TauCeti.LieAlgebra.ad_pow_expChar_pow`; Mathlib `LieAlgebra.ad`.
+*In Tau Ceti:* `TauCeti.RestrictedLieAlgebra`, `TauCeti.RestrictedLieHom` (with `TauCeti.RestrictedLieHom.id` and `TauCeti.RestrictedLieHom.comp`), `TauCeti.RestrictedLieSubalgebra`, `LieSubalgebra.restrictedLieAlgebra`, `TauCeti.RestrictedLieHom.ker`, `TauCeti.RestrictedLieAlgebra.ofAssociativeAlgebra`, `TauCeti.RestrictedLieAlgebra.ofModuleEnd`.
 
 **Checks.**
 
@@ -161,6 +163,7 @@ Prove `iterate_leibniz`: in characteristic `p`, `D^[p](ab) = a D^[p](b) + b D^[p
 
 *Needs:* 0.1, 0.2; Mathlib `Derivation.mk'`, `Derivation.leibniz_pow`,
 `KaehlerDifferential.linearMapEquivDerivation`; Tau Ceti `Derivation.extendOfIsLocalization`.
+*In Tau Ceti:* `Derivation.iterate_leibniz`, `Derivation.pPow`, `Derivation.pPow_const_smul`, `Derivation.pPow_smul`, `Derivation.ad_pPow`, `Derivation.pPow_add`, `Derivation.instRestrictedLieAlgebra`, `Derivation.toLinearMapRestrictedLieHom`, `Derivation.pPow_baseChange`, `Derivation.pPow_extendOfIsLocalization`, `Module.Basis.lie_dualDerivation_eq_zero`, `Derivation.pPow_dualDerivation_eq_zero`.
 
 **Checks.**
 
@@ -187,6 +190,7 @@ in every characteristic. They are the operator identities behind 1.1 (`[∇_D, a
 the gauge computation of 1.4 (the connection `D − D(u)/u` is `u ∘ D ∘ u⁻¹`).
 *Needs:* Mathlib `Derivation.leibniz`, `Derivation.leibniz_of_mul_eq_one`, `LinearMap.mulLeft`,
 `Module.End`.
+*In Tau Ceti:* `Derivation.lie_mulLeft`, `Derivation.mulLeft_mul_mul_mulLeft_inv`.
 
 **Checks.**
 
@@ -226,6 +230,7 @@ analogue of the commutator identity of 0.4) and the commutator expansion of `(�
 characteristic `p`. Hence `ψ(D) ∈ End_A(M)`, and `ψ(D)` kills the horizontal sections.
 *Needs:* CrystallineCohomology CR.1.3; FormalConnectionsOpers §2.1; 0.3 `pPow`; the
 commutator identity of 0.4.
+*In Tau Ceti:* `TauCeti.ModuleConnection.pCurvature`, `TauCeti.ModuleConnection.evalDerivation_pow_leibniz`, `TauCeti.ModuleConnection.pCurvature_apply_eq_zero_of_apply_eq_zero`.
 
 **Checks.**
 
@@ -257,6 +262,7 @@ Consequently, when `Ω¹_{A/R}` is free on `ds_1, …, ds_r`, `ψ` is determined
 `M → M ⊗_A F^*Ω¹_{A^{(p)}/R}` (Katz 1970, §5; the twist is that of Layer 2.0).
 *Needs:* 1.1; 0.1, 0.3; FormalConnectionsOpers §2.3; Tau Ceti
 `TauCeti.kaehlerBasisOfFormallyEtale`.
+*In Tau Ceti:* `TauCeti.ModuleConnection.pCurvature_smul`, `TauCeti.ModuleConnection.IsFlat.pCurvature_add`, `TauCeti.ModuleConnection.IsFlat.commute_evalDerivation_pPow`, `TauCeti.ModuleConnection.IsFlat.commute_pCurvature_evalDerivation`, `TauCeti.ModuleConnection.IsFlat.commute_pCurvature_evalDerivation_pPow`, `TauCeti.ModuleConnection.IsFlat.commute_pCurvature`, `TauCeti.ModuleConnection.IsFlat.commute_evalDerivation_pCurvature`, `TauCeti.ModuleConnection.IsFlat.pCurvature_eq_sum_smul` (not the `p`-curvature tensor).
 
 **Checks.**
 
@@ -312,6 +318,7 @@ connection `d − du/u`, with horizontal section `u`), then `ψ = 0`: by 0.4,
 `D + ω(D) = u ∘ D ∘ u⁻¹`, whose `p`-th power is `u ∘ D^p ∘ u⁻¹`, and likewise for `D^p`.
 *Needs:* 1.1; 0.1, 0.3; the commutator and conjugation identities of 0.4; Mathlib
 `LinearMap.mulLeft`.
+*In Tau Ceti:* `Derivation.add_mulLeft_pow_char`, `Derivation.rankOne_pCurvature_eq`, `Derivation.pow_add_iterate_eq_of_unit`, `Derivation.sub_mulLeft_inv_mul_pow_expChar` (rank one; not the matrix formula).
 
 **Checks.**
 
@@ -368,9 +375,12 @@ image of the relative Frobenius `A ⊗_{R, F_R} R → A`, `a ⊗ r ↦ r a^p`, o
 SchemeAndStackFoundations §0.29 on `Spec A`. Prove `apply_eq_zero_of_mem_frobeniusImage` (every
 derivation vanishes on it). For `A` smooth over `R` of characteristic `p`, prove that the
 relative Frobenius is injective with image `frobeniusImage R A p` (it is finite locally free of
-positive rank, `relativeFrobenius_smooth_rank`), and `kaehlerD_eq_zero_iff`: `d a = 0` if and only
-if `a ∈ frobeniusImage R A p` (degree `0` of `DerivedDeRham.smoothCartier`). The horizontal
-sections of a connection form a `frobeniusImage R A p`-submodule of `M`, not an `A`-submodule.
+positive rank, SchemeAndStackFoundations §0.29, *finrank_relativeFrobenius_of_smooth*), and
+`kaehlerD_eq_zero_iff`: `d a = 0` if and only if `a ∈ frobeniusImage R A p` (degree `0` of
+`DerivedDeRham.smoothCartier`). Define
+`horizontalSections p ∇`, the horizontal sections `M^∇ = {m | ∇ m = 0}` of a connection on `M`,
+as a `frobeniusImage R A p`-submodule of `M` (by the Leibniz rule, since `d` vanishes on
+`frobeniusImage R A p`); it is not an `A`-submodule.
 *Needs:* SchemeAndStackFoundations §0.29; DerivedDeRhamCohomology §3.6; 1.1; Mathlib
 `Algebra.adjoin`, `KaehlerDifferential.D`, `Algebra.Smooth`.
 
@@ -386,9 +396,10 @@ sections of a connection form a `frobeniusImage R A p`-submodule of `M`, not an 
 
 ### 2.1 The descent theorem
 
-Prove Cartier descent (Katz 1970, Theorem 5.1, affine form): for `A` smooth over `R` of
-characteristic `p` and `∇` flat with `ψ = 0`, the map `A ⊗_{A′} M^∇ → M`,
-`A′ = frobeniusImage R A p`, is bijective. Conversely, for every `A′`-module `N`, the canonical
+Prove Cartier descent, `cartier_descent` (Katz 1970, Theorem 5.1, affine form): for `A` smooth
+over `R` of characteristic `p` and `∇` flat with `ψ = 0`, the map `A ⊗_{A′} M^∇ → M`,
+`a ⊗ m ↦ a m`, with `A′ = frobeniusImage R A p` and `M^∇ = horizontalSections p ∇`, is
+bijective. Conversely, for every `A′`-module `N`, the canonical
 connection `∇_D(a ⊗ n) = D(a) ⊗ n` on `A ⊗_{A′} N` is flat with `ψ = 0`, and
 `N → (A ⊗_{A′} N)^∇` is bijective. Together, with morphisms the horizontal maps, these give the
 equivalence between `A′`-modules and flat connections on `A`-modules with `ψ = 0`, compatible
@@ -417,8 +428,8 @@ Theorem 3.11 (arXiv numbering); this roadmap follows Katz's elementary route.
 ### 2.2 Consequences
 
 Under the hypotheses of 2.1 (`A` smooth over `R` of characteristic `p`, `∇` flat): `ψ = 0` if and
-only if `M` is spanned by horizontal sections; for `M` finite projective of rank `n` over a local
-`A`, if and only if `M` has a basis of `n` horizontal sections. The direction `⇐` of both holds
+only if `M` is spanned over `A` by its horizontal sections (`pCurvature_eq_zero_iff_span`); for
+`M` finite projective of rank `n` over a local `A`, if and only if `M` has a basis of `n` horizontal sections. The direction `⇐` of both holds
 for every connection, by 1.3. Rank one: flat connections on invertible `A`-modules with `ψ = 0`
 correspond to invertible `A′`-modules, and on the trivial module `A` the connections `d + ω` with
 `ψ = 0` and a horizontal unit are exactly `d − du/u`, `u ∈ A^×`.
@@ -440,6 +451,7 @@ and only if `a^p + D^{p−1}(a) = 0`. This needs no smoothness: Katz's projector
 `P = Σ_{k<p} (−x)^k/k! (D + a)^k`, has horizontal values and `Σ_{j<p} x^j/j! P (D + a)^j = 1`.
 It applies to `κ(x)`, `κ[[x]]` and the local rings of `κ[x]`.
 *Needs:* 1.4; 0.3; Mathlib `IsLocalRing`.
+*In Tau Ceti:* `Derivation.exists_unit_horizontal_iff`.
 
 **Checks.**
 
@@ -636,8 +648,12 @@ needs 4.3.
 ## Downstream consumers
 
 GaussManinAndKatzPCurvature globalizes 1.1–1.3, 1.5 and 2.0–2.2 to schemes and uses them for the
-`p`-curvature of Gauss–Manin connections and Katz's `p`-curvature formula. The research that uses
-Layers 0–2 is listed under *Research context*.
+`p`-curvature of Gauss–Manin connections and Katz's `p`-curvature formula. K3Surfaces §0.2
+uses 0.1–0.3 for the restricted structure on the vector fields of a scheme in characteristic `p`.
+DiophantineApproximationAndTranscendence §5.8 uses 1.1 and 1.3–1.5 for the matrix formula, the
+behaviour under duals and the nilpotence of the `p`-curvature of the reductions modulo primes of a
+system satisfying Galochkin's condition.
+The research that uses Layers 0–2 is listed under *Research context*.
 
 ## Research context
 
@@ -735,7 +751,7 @@ GaussManinAndKatzPCurvature's.
 
 ## Exact supplier contracts
 
-**From Mathlib** (at the pinned revision `f6090c70`).
+**From Mathlib** (at the pinned revision `9a422c5b`).
 
 - Derivations: `Derivation`, `Derivation.mk'`, `Derivation.leibniz_pow`, the Lie ring and Lie
   algebra of `Derivation R A A`, `LinearMap.compDer`, `Polynomial.derivative'`,
@@ -749,7 +765,7 @@ GaussManinAndKatzPCurvature's.
   `NumberField.RingOfIntegers`, `IsDedekindDomain.HeightOneSpectrum`, `ringChar`, `CharP`,
   `IsLocalRing`, `Algebra.adjoin`.
 
-**From Tau Ceti** (at the pinned revision `358314d4`).
+**From Tau Ceti** (at the pinned revision `f98bd9c3`).
 
 - `TauCeti.LieAlgebra.ad_pow_expChar_pow` (`TauCeti/Algebra/Lie/AdjointAction/Frobenius.lean`):
   `ad(a^{p^n}) = (ad a)^{p^n}` in an associative algebra; the restricted structure of 0.2.
@@ -758,6 +774,10 @@ GaussManinAndKatzPCurvature's.
   localization of connections (1.3).
 - `TauCeti.kaehlerBasisOfFormallyEtale` (`TauCeti/RingTheory/Kaehler/FormallyEtale.lean`): bases
   of `Ω¹` from étale coordinates (1.2, 2.1).
+- `TauCeti.ModuleConnection`, `TauCeti.ModuleConnection.evalDerivation` and
+  `TauCeti.ModuleConnection.IsFlat` (`Basic.lean`, `Evaluation.lean` and `Flat.lean` in
+  `TauCeti/RingTheory/Connection/`): CR.1.3's connection for `Ω = Ω¹_{A/R}`, its evaluation on
+  derivations and flatness in the bracket form, on which `Suggested.lean` states 2.1 and 2.2.
 - `NumberField.Chebotarev.infinite_frobeniusPrimeSet`, `NumberField.Chebotarev.frobeniusPrimeSet`
   (`TauCeti/NumberTheory/Chebotarev/`): Layer 4.1.
 
@@ -773,11 +793,8 @@ and its comparison with zero curvature when `Ω¹_{A/R}` is finite projective.
 `DerivedDeRham.smoothCartier`, `H^i(Ω•_{B/A}) ≅ ∧^i Ω¹_{B^{(1)}/A}`; Layer 2.0 uses degree `0`.
 
 **From SchemeAndStackFoundations.** §0.29, `SchemeFrobenius.schemeFrobeniusTwist`,
-`SchemeFrobenius.relativeFrobenius` and `relativeFrobenius_smooth_rank` (2.0); §0.8,
+`SchemeFrobenius.relativeFrobenius` and *finrank_relativeFrobenius_of_smooth* (2.0); §0.8,
 `etale_coordinates` (2.1); §0.9, `finite_presentation_limits` and `spreading_out_models` (3.2).
-
-Neither pin has restricted Lie algebras, Jacobson's formula, the `p`-th power of a derivation as
-a derivation, algebraic connections, or the `p`-curvature.
 
 ## References
 

@@ -41,8 +41,19 @@ need the admissible coefficient categories, derived continuous cochains, normali
 complexes and dual abelian varieties (D7). Greenberg–Wiles and the auxiliary-prime theorems need
 the general arithmetic Selmer carrier, its defined local Tate pairings and the residual Galois
 representation and Frobenius interfaces (R02.5–R02.6). The fixed-determinant cohomological quotient
-in D8 additionally needs the adjoint trace sequence and its connecting map. Generic exact-sequence
-lemmas or linear-algebra counts do not substitute for these statements.
+in D8 additionally needs the adjoint trace sequence and its connecting map. The three results of
+R02.7 are deferred too. Spaces of primes and free products of local groups need the profinite space
+of primes of an infinite Galois extension with its one-point compactifications, decomposition and
+inertia groups at those primes, and continuous families of subgroups indexed by a profinite space
+with their free pro-`c` products (ProfiniteCohomology §14.1). Neumann's theorem needs places,
+ramification and the maximal extension unramified outside `S` for infinite algebraic extensions of
+`ℚ`, which `maxUnramifiedOutside` below builds only over a `NumberField` from its
+`HeightOneSpectrum`; its corollaries need the maximal pro-`p` and pro-`c` subextensions `k_S(p)`
+and `k_S(c)`. The localization defect for infinite `S` needs the localization maps from `G_{K,S}`
+to the local Galois groups at the finite places of `S`, which have no decomposition-group carrier
+here (only the infinite places of `K_S` and their stabilizers appear), and the dual `Hom(A, E_S)`
+over the `S`-units; the Sha statements below use Mathlib's all-place kernel over `Γ_K`. Generic
+exact-sequence lemmas or linear-algebra counts do not substitute for these statements.
 -/
 
 noncomputable section

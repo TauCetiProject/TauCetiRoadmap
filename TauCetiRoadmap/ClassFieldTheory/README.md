@@ -1072,7 +1072,16 @@ quadratic étale `K`-algebra: a separable quadratic field extension of `K`, or `
 when `K = ℂ`). Write `N_{L/K}(Lˣ)` for the image of `Lˣ` under the norm of the étale algebra
 (Mathlib's `Algebra.norm K`, which is `(x, y) ↦ xy` on `K × K`; Tau Ceti's `normGroup K L` when
 `L` is a field). The **norm character** `η_{L/K} : Kˣ → {±1}` is `η_{L/K}(a) = 1` for
-`a ∈ N_{L/K}(Lˣ)` and `η_{L/K}(a) = −1` otherwise. Prove that it is a continuous homomorphism with
+`a ∈ N_{L/K}(Lˣ)` and `η_{L/K}(a) = −1` otherwise. For a field `L` it is Tau Ceti's
+`Subgroup.signIndicatorHom` of `normGroup K L`, the `±1` indicator of a subgroup of index dividing
+two as a homomorphism to `ℤˣ` with that subgroup as kernel (`Subgroup.ker_signIndicatorHom`); the
+index is `2`, by `index_normGroup_of_isMulCommutative` for `K` nonarchimedean and by the first item
+below for `ℂ/ℝ`. For `char K ≠ 2` it is also `TauCeti.hilbertSymbolHom d`, whose kernel is the
+group of norms from `K[X]/(X² − d)` (`TauCeti.ker_hilbertSymbolHom`), in the presentation of the
+last item below; after `d` it takes a proof that this group has index dividing two: the index is
+`1` when `d` is a square (`TauCeti.quadraticNormSubgroup_eq_top_of_isSquare`), and `2` otherwise,
+by `TauCeti.quadraticNormSubgroup_index_eq_two_of_not_isSquare` for `K` nonarchimedean and by the
+first item below for `ℂ/ℝ`. Prove that it is a continuous homomorphism with
 kernel `N_{L/K}(Lˣ)`, nontrivial exactly when `L` is a field, depending on `L` only up to
 `K`-isomorphism, with the following descriptions.
 
@@ -1133,10 +1142,13 @@ symbol, III Theorem 4.4(d), p. 113, and Remark 4.5, p. 114.
 
 *Needs:* Layer 6 (`localArtinMap`, `localArtinMap_quadratic_eq_nontrivial_iff_not_norm`,
 `localArtinMap_quadratic_eq_hilbertSymbol`); §7.1 (`conductorExponent`, `characterConductorExp`);
-Tau Ceti `normGroup`, `unitFiltration_conductorExponent_le_normGroup`, `conductorExponent_le_iff`,
-`mem_normGroup_iff_dvd_normalizedValuation`, `normalizedValuation`,
+Tau Ceti `normGroup`, `index_normGroup_of_isMulCommutative`, `Subgroup.signIndicatorHom`,
+`Subgroup.ker_signIndicatorHom`, `unitFiltration_conductorExponent_le_normGroup`,
+`conductorExponent_le_iff`, `mem_normGroup_iff_dvd_normalizedValuation`, `normalizedValuation`,
 `normalizedValuation_algebraMap`, `IsUnramified.ramificationIndex_eq_one`, `TauCeti.hilbertSymbol`,
-`TauCeti.hilbertSymbol_eq_one_iff_exists_unit_norm_eq`; Mathlib `Algebra.norm`,
+`TauCeti.hilbertSymbol_eq_one_iff_exists_unit_norm_eq`, `TauCeti.hilbertSymbolHom`,
+`TauCeti.ker_hilbertSymbolHom`, `TauCeti.quadraticNormSubgroup_eq_top_of_isSquare`,
+`TauCeti.quadraticNormSubgroup_index_eq_two_of_not_isSquare`; Mathlib `Algebra.norm`,
 `QuadraticAlgebra`, `QuadraticAlgebra.det_toLinearMap_eq_norm`, `Matrix.GeneralLinearGroup.det`,
 `Matrix.GeneralLinearGroup.continuous_det`.
 
@@ -1151,6 +1163,51 @@ Tau Ceti `normGroup`, `unitFiltration_conductorExponent_le_normGroup`, `conducto
 - `K = 𝔽₂((t))`, `L = K(y)` with `y² + y = t⁻¹`: the conjugate of `y` is `y + 1`, so
   `N(y) = y² + y = t⁻¹` and `η(t) = 1`. The conductor exponent is `2` (§7.1, Checks), so `η` is
   trivial on `U(K,2)` and not on `U(K,1) = ⟨1 + t⟩·U(K,2)`, whence `η(1 + t) = −1`.
+
+### 7.3 Uniqueness of the local Artin map
+
+Let `K` be a nonarchimedean local field, in either characteristic, and `r : Kˣ → G_K^ab` a
+homomorphism such that
+
+- (Frobenius) for every uniformizer `π`, every lift `σ ∈ G_K` of `r(π)` is an arithmetic Frobenius
+  lift (`IsArithFrobeniusLift K σ`);
+- (norms) for every finite abelian Galois `L/K` inside `AlgebraicClosure K`, `x ∈ Kˣ` and lift
+  `σ` of `r(x)`, if the restriction of `σ` to `L` is trivial then `x ∈ normGroup K L`.
+
+Then `r = artinMap K` (`eq_artinMap_of_isArithFrobeniusLift_of_normGroup`). `artinMap K` itself
+satisfies both conditions: the first is `isArithFrobeniusLift_of_mk_eq_artinMap_uniformizer`, and
+the second, even as an equivalence, is
+`mem_normGroup_iff_restrictNormalHom_eq_one_of_mk_eq_artinMap`. Only the stated direction of the
+norm condition, and only at uniformizers, enters the argument below; a consumer has the weaker
+hypothesis to verify. This is the uniqueness clause of [Milne, *Class Field Theory*, I Theorem 1.1];
+the proof there (I Theorem 1.13) uses the local existence theorem, which the following argument does
+not, so it holds in either characteristic. The uniformizers generate `Kˣ`, and `G_K^ab` is the limit
+of the `Gal(L/K)` over finite abelian `L/K`, so it suffices that `r(π)` and `artinMap K π` agree on
+every such `L`. Let `d` be divisible by `[L : K]`, `K_d` the unramified extension of degree `d`
+(`existsUnique_isUnramified_finrank_eq`), and `M` the fixed field of `r(π)` in `LK_d`. The order of
+`r(π)` on `LK_d` is the least common multiple of its orders on `L`, which divides `[L : K]`, and on
+`K_d`, which is `d` by the Frobenius condition; so it is `d`. Hence `M ∩ K_d = K` and `MK_d = LK_d`.
+By the norm condition for `M`, `π ∈ N_{M/K}Mˣ`, so `artinMap K π` is trivial on `M`; it is Frobenius
+on `K_d`, and so agrees with `r(π)`, which is also trivial on `M` and Frobenius on `K_d`, on `MK_d =
+LK_d ⊇ L`.
+
+**Checks.**
+
+- The geometric Artin map `geometricArtinMap` satisfies the norm condition but not the Frobenius
+  condition, and differs from `artinMap`: the Frobenius condition cannot be dropped.
+- The norm condition cannot be dropped either. Choose a unit `ε` with `artinMap K ε ≠ 1` (the norm
+  group of a totally ramified quadratic `L/K` has index `2` and contains a uniformizer, so it
+  omits a unit), and put `r(x) = artinMap K (x · ε^{v(x)})`. Then `r` is a homomorphism,
+  `π ↦ πε` permutes the uniformizers, so `r` satisfies the Frobenius condition, and
+  `r(π) = artinMap K π · artinMap K ε ≠ artinMap K π`; by this section it fails the norm
+  condition.
+- The trivial homomorphism satisfies the Frobenius condition for no `K` and fails the norm
+  condition at the unramified quadratic extension `L`, whose norm group has index `2` in `Kˣ`.
+
+*Needs:* §7.1; Tau Ceti `TauCeti.ClassFieldTheory.artinMap`,
+`mem_normGroup_iff_restrictNormalHom_eq_one_of_mk_eq_artinMap`,
+`isArithFrobeniusLift_of_mk_eq_artinMap_uniformizer`, `existsUnique_isUnramified_finrank_eq`,
+`TauCeti.IsArithFrobeniusLift`, `TauCeti.normGroup`, `TauCeti.IsUniformizer`.
 
 ### Examples
 
@@ -1618,9 +1675,9 @@ Prove:
    `w ∣ v`: that of the field `E_w` when one place lies above `v`, and `F_vˣ` when two do. At a
    finite place, `localArtinAt_eq_one_iff_mem_normGroup` identifies that group with the kernel of
    `localArtinAt F E v`, so the local symbol of `x_v` is nontrivial exactly when
-   `η_v(x_v) = −1`. At a real place with `E_v ≅ ℂ` the same holds for `infiniteLocalArtinAt`, by
-   `infiniteArtinAt_eq_one_iff_of_isReal` (Layer 10); where `E_v` splits, the decomposition group
-   and `η_v` are trivial. Triviality on `Fˣ` is then `globalArtinMap_principal`.
+   `η_v(x_v) = −1`. At an infinite place the same holds for `infiniteLocalArtinAt F E v`, whose
+   kernel is the same norm group (`infiniteLocalArtinAt_eq_one_iff_mem_normGroup`). Triviality on
+   `Fˣ` is then `globalArtinMap_principal`.
 2. **Kernel.** For a field `E`, the kernel on `C_F` is the norm group `N_{E/F}(C_E)`
    (`ker_globalArtinMap`), of index two (`surjective_globalArtinMap`). Through `{±1} ⊆ ℂˣ`,
    `η_{E/F}` is a finite-order element of the carrier `HeckeCharacter F` of GlobalNumberFields
@@ -1668,21 +1725,22 @@ states `χ_D` as a Dirichlet character, of which item 4 is the reading on ideles
 ray class character, and IdelicReciprocityCountsAndCyclotomicClassGroups §7.2 states the case of
 a CM field `E/E⁺` by its kernel on ideles, `E⁺ˣ·N(𝔸_Eˣ)`, the preimage of the norm group of
 item 2. AnalyticNumberTheoryPartI §2.7 reads the idele class character of a quadratic extension of
-number fields as the primitive quadratic ray class character whose conductor is the relative
-discriminant. The character of item 5 is the character `χ_(E/F)` of §13.3. The function-field
-counterpart is FunctionFieldArithmetic §4.11.
+number fields as the primitive quadratic ray class character whose conductor has finite part the
+relative discriminant. The character of item 5 is the character `χ_(E/F)` of §13.3. The
+function-field counterpart is FunctionFieldArithmetic §4.11.
 
 Source: Milne, *Class Field Theory*, V Proposition 5.2, p. 178 (the global Artin map as the
 product of the local ones) and V Theorem 5.3, pp. 178–179 (trivial on the principal ideles; on
 idele classes its kernel is the norm group); for the conductor in item 4, V Example 3.11, p. 159.
 
-*Needs:* §7.2; Layer 10 (`infiniteArtinAt_eq_one_iff_of_isReal`); §11.1 (`globalArtinMap`,
+*Needs:* §7.2; Layer 10 (`infiniteArtinAt`); §11.1 (`globalArtinMap`,
 `globalArtinMap_principal`, `localArtinAt`, `globalArtinMap_ideal`); NumberFieldArithmetic §2.5
 (`artinHomAway`); GlobalNumberFields Layers 2, 7, 8, 9 and 10 (`narrowModulus`, `rayClassQuotient`,
 the adele base change, `HeckeCharacter` and ray class characters, `ratModulus`); Tau Ceti
 `apply_globalArtinMap_eq_finsum`,
 `infiniteLocalArtinAt`, `ker_globalArtinMap`, `surjective_globalArtinMap`,
-`localArtinAt_eq_one_iff_mem_normGroup`, `globalArtinMap_quadratic_prime`,
+`localArtinAt_eq_one_iff_mem_normGroup`, `infiniteLocalArtinAt_eq_one_iff_mem_normGroup`,
+`globalArtinMap_quadratic_prime`,
 `IsDedekindDomain.HeightOneSpectrum.adicCompletionSemilocalEquiv`,
 `GlobalNumberFields.infiniteSemilocalEquiv`,
 `GlobalNumberFields.HeckeCharacter.ofDirichletCharacter`,
@@ -2263,6 +2321,9 @@ GlobalQuadraticForms §4.2 consumes the first fundamental inequality of Layer 10
 quadratic Hasse norm theorem of Layer 13. QuadraticFormInvariants consumes the cohomological
 Hilbert symbol of Layer 5 and Tau Ceti's comparisons of its norm-equation symbol with it. PadicPeriodRings and LocalAnabelianGeometry use the absolute
 unit-filtration comparison; none supplies an input to this roadmap.
+HigherLocalClassFieldTheoryFesenko §4.7 and HigherLocalClassFieldTheoryKato §2.4 consume the
+characterization of `artinMap` of §7.3 to compare their reciprocity maps with it in dimension
+one.
 ExplicitNumberFields consumes the change of base field of §11.2, AutomorphicPadicLFunctionsPartII the ray class tower of §13.2, and ComplexMultiplicationAndExplicitReciprocityPartII the norm image of §13.3.
 FunctionFieldArithmetic §4.11 builds the quadratic character of a function field from the local
 norm characters of §7.2.
@@ -2774,7 +2835,7 @@ The declarations below supply the native arithmetic and cohomology contracts.
 | class fields as subfields | `classField`, `classField_le_classField_iff`, `galClassFieldEquiv` |
 | the local Brauer group and invariant | `Br`, `invMap`, `unitsRep` |
 | local class formation and finite local reciprocity | `localClassFormation`, `localArtinEquiv`, `localArtinMap`, `normResidue`, `normGroup` |
-| the absolute local Artin map | `artinMap`, `artinMap_restrict`, `artinMap_norm`, `artinMap_congr`, `continuous_artinMap`, `denseRange_artinMap`, `ker_artinMap_eq_iInf`, `inertiaSubgroup`, `mem_inertiaSubgroup_of_mk_eq_artinMap`, `map_artinMap_unitFiltration_zero` |
+| the absolute local Artin map | `artinMap`, `mem_normGroup_iff_restrictNormalHom_eq_one_of_mk_eq_artinMap`, `existsUnique_isUnramified_finrank_eq`, `artinMap_restrict`, `artinMap_norm`, `artinMap_congr`, `continuous_artinMap`, `denseRange_artinMap`, `ker_artinMap_eq_iInf`, `inertiaSubgroup`, `mem_inertiaSubgroup_of_mk_eq_artinMap`, `map_artinMap_unitFiltration_zero` |
 | local norm subgroups and abelian layers | `localNormSubgroup`, `isOpen_localNormSubgroup`, `finiteIndex_localNormSubgroup`, `localNormSubgroup_mono`, `localNormSubgroup_sup`, `localNormSubgroup_inf_of_isAbelian`, `localNormSubgroup_maximalAbelianLayer`, `localAbelianGaloisEquiv`, `index_localNormSubgroup` |
 | local coefficients and local Tate duality | `GalRep`, `muNRep`, `tateDual`, `tateDualityPairing`, `dualityMap0_kummerCoeff_bijective`, `dualityMap1_kummerCoeff_bijective`, `dualityMap2_kummerCoeff_bijective`, `subsingleton_h3_unitsRep` |
 | ramification and conductors | `unitFiltration`, `LocalFieldsRamification.upperRamificationGroup`, `discriminantExponent` |
@@ -2786,13 +2847,13 @@ The declarations below supply the native arithmetic and cohomology contracts.
 | cohomological dimension, in characteristic zero (Layer 6) | `subsingleton_h3_unitsRep`, `cohomologicalDimensionAt_absoluteGaloisGroup_eq_two`, `strictCohomologicalDimensionAt_absoluteGaloisGroup_eq_two` |
 | normalizations of the local Artin map (Layers 6 and 7) | `localArtinMap_uniformizer`, `localArtinMap_eq_frobenius_pow_valuation`, `localArtinMap_quadratic_eq_nontrivial_iff_not_norm`, `localArtinMap_quadratic_eq_hilbertSymbol`, `unramifiedCoordinate_artinMap`, `localCyclotomicCharacter_artinMap_padic`, `localCyclotomicCharacter_artinMap_unit`, `abelianizedLocalCyclotomicCharacter_artinMap_norm`, `geometricArtinMap` |
 | local conductors (Layer 7) | `conductorExponent`, `conductorIdeal`, `characterConductorExp`, `unitFiltration_le_normGroup_iff_upperRamificationGroup_eq_bot`, `conductorExponent_fixedField_ker`, `unitFiltration_conductorExponent_le_normGroup`, `conductorExponent_le_iff` |
-| the norm character of a quadratic étale algebra (§7.2) | `mem_normGroup_iff_dvd_normalizedValuation`, `normalizedValuation`, `normalizedValuation_algebraMap`, `IsUnramified.ramificationIndex_eq_one`, `TauCeti.hilbertSymbol`, `TauCeti.hilbertSymbol_eq_one_iff_exists_unit_norm_eq` |
+| the norm character of a quadratic étale algebra (§7.2) | `index_normGroup_of_isMulCommutative`, `Subgroup.signIndicatorHom`, `Subgroup.ker_signIndicatorHom`, `TauCeti.hilbertSymbolHom`, `TauCeti.ker_hilbertSymbolHom`, `TauCeti.quadraticNormSubgroup_eq_top_of_isSquare`, `TauCeti.quadraticNormSubgroup_index_eq_two_of_not_isSquare`, `mem_normGroup_iff_dvd_normalizedValuation`, `normalizedValuation`, `normalizedValuation_algebraMap`, `IsUnramified.ramificationIndex_eq_one`, `TauCeti.hilbertSymbol`, `TauCeti.hilbertSymbol_eq_one_iff_exists_unit_norm_eq` |
 | inputs of Layer 7's open targets and of its kernel identity, which the Layer 13 targets read: finite and absolute unit-filtration reciprocity, compactness of the unit groups, the finite Galois levels of the absolute upper filtration, and the two character-conductor consequences | `ClassFormation.artinMap_quotient`, `normResidue_mk`, `normResidue_mk_eq_one_iff`, `conductorExponent_le_iff_upperRamificationGroup_eq_bot`, `LocalFieldsRamification.map_restrictNormalHom_upperRamificationGroup`, `LocalFieldsRamification.artinConductorExponent_le_iff`, `LocalFieldsRamification.finsum_artinConductorExponent_eq_discriminantExponent`, `AlgHom.restrictNormalHom_restrictNormalHom`, `isCompact_unitFiltration`, `finiteIntermediateFieldValuativeRel`, `finiteIntermediateFieldTopology`, `finiteIntermediateField_isNonarchimedeanLocalField`, `finiteIntermediateField_valuativeExtension` |
 | local existence and the local correspondence (Layer 8) | `localAbelianExistence`, `localAbelianExistence_primeToResidueCharacteristic`, `localClassField_unique`, `localClassFieldCorrespondence`, `localClassFieldCorrespondencePrimeToResidueCharacteristic`, `injective_artinMap` |
 | conductors of local class fields (Layer 8; every theorem but the prime-to-`p` form assumes `[CharZero K]`) | `conductorExponent_localClassField_le_iff`, `conductorExponent_localClassFieldPrimeToResidueCharacteristic_le_iff`, `unitFiltrationSupZpowers`, `conductorExponent_localClassField_unitFiltrationSupZpowers`, `conductorExponent_localClassField_unitFiltrationSupZpowers_one_eq_zero` |
 | the local Weil group (Layer 9) | `localWeilGroup`, `WeilGroup`, `weilDegree`, `inertiaToWeil`, `isOpenEmbedding_inertiaToWeil`, `weilTopology_unique`, `weilTransfer`, `index_range_weilTransfer`, `weilDegree_weilTransfer`, `weilRestrict`, `range_weilTransfer_eq_ker_weilRestrict`, `localWeilArtinEquiv`, `localWeilArtinEquiv_compat` |
 | the Brauer sequence of a number field (Layer 10) | `brLocalization_injective`, `sumLocalInv_brLocalization_eq_zero`, `range_brLocalization`, `exists_br_of_sum_eq_zero`, `infiniteInvMap`, `infiniteArtinAt`, `infiniteArtinAt_eq_one_iff_of_isReal`, `globalInv` |
-| global reciprocity (Layer 11) | `globalClassFormation`, `globalArtinEquiv`, `globalArtinMap`, `ker_globalArtinMap`, `surjective_globalArtinMap`, `globalArtinMap_principal`, `globalArtinMap_local`, `globalArtinMap_ideal`, `globalArtinMap_isArithFrobAt`, `apply_globalArtinMap_eq_finsum`, `infiniteLocalArtinAt`, `localArtinAt_eq_one_iff_mem_normGroup`, `globalArtinMap_quadratic_prime` |
+| global reciprocity (Layer 11) | `globalClassFormation`, `globalArtinEquiv`, `globalArtinMap`, `ker_globalArtinMap`, `surjective_globalArtinMap`, `globalArtinMap_principal`, `globalArtinMap_local`, `globalArtinMap_ideal`, `globalArtinMap_isArithFrobAt`, `apply_globalArtinMap_eq_finsum`, `infiniteLocalArtinAt`, `localArtinAt_eq_one_iff_mem_normGroup`, `infiniteLocalArtinAt_eq_one_iff_mem_normGroup`, `globalArtinMap_quadratic_prime` |
 | the quadratic character of a quadratic extension of number fields (§11.3) | `IsDedekindDomain.HeightOneSpectrum.adicCompletionSemilocalEquiv`, `GlobalNumberFields.infiniteSemilocalEquiv`, `GlobalNumberFields.HeckeCharacter`, `GlobalNumberFields.HeckeCharacter.ofDirichletCharacter`, `conductor_ofDirichletCharacter_finitePart_eq_span`, `conductor_ofDirichletCharacter_infinitePart_eq_empty_iff`, `TauCeti.Multiquadratic.fundamentalDiscriminantChar`, `fundamentalDiscriminantCharCast`, `conductor_fundamentalDiscriminantCharCast`, `fundamentalDiscriminantChar_discr_eq_one_iff`, `fundamentalDiscriminantChar_discr_eq_neg_one_iff`, `fundamentalDiscriminantChar_neg_one`, `GlobalNumberFields.HeckeCharacter.isFiniteOrder_ofDirichletCharacter`, `GlobalNumberFields.HeckeCharacter.conductor_dvd_iff`, `GlobalNumberFields.ratModulus`, `GlobalNumberFields.dvd_ratModulus_iff`, `GlobalNumberFields.HeckeCharacter.ofDirichletCharacter_changeLevel`, `GlobalNumberFields.rayClassQuotient_ofAdicCompletion_of_isUniformizer`, `GlobalNumberFields.onIdeals_ratDirichletEquiv_symm`, `GlobalNumberFields.RayClassCharacter.onIdeals`, `GlobalNumberFields.RayClassCharacter.ext` |
 | global existence and the global correspondence (Layer 12) | `globalAbelianExistence`, `globalClassField_unique`, `globalClassFieldCorrespondence`, `globalClassField_le_iff`, `globalClassField_orderReversing`, `globalAbelianGaloisEquiv`, `card_ideleClassNormQuotient` |
 | norm theorems and class fields (Layer 13) | `cyclicHasseNorm`, `isGlobalNorm_iff_isLocalNormEverywhere`, `exists_sq_sub_mul_sq_iff_forall_completion`, `abelianConductor`, `isAdmissibleModulus_iff_abelianConductor_dvd`, `rayClassArtinMap`, `rayClassField`, `hilbertClassField`, `narrowHilbertClassField`, `hilbertClassArtinEquiv`, `fieldRange_le_hilbertClassField_iff`, `ringClassField`, `ringClassArtinEquiv`, `kroneckerWeber` |

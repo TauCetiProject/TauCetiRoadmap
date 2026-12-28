@@ -1,51 +1,57 @@
-<!--tauceti-status:v1 {"roadmap":"StokesReciprocity","to_sha":"2e5ce2b8d1db4312b184b42c5ee179ba0461e696","ts":"2026-12-13T16:46:42Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"covariance of derivatives, stress and the Stokes equations under rigid motions x ↦ Ox + c; closure of solutions under constant pressure shifts","state":"partial"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","state":"untouched"}],"readme_sha":"715f3bb047a61a52c939372b766698b2c212503830ae199daa0265d23bdd7432","roadmap":"StokesReciprocity","to_sha":"2e5ce2b8d1db4312b184b42c5ee179ba0461e696"}-->
+<!--tauceti-status:v1 {"roadmap":"StokesReciprocity","to_sha":"60d20a3f9e61779462285003ca03dae654693043","ts":"2026-12-24T00:24:15Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"closure of solutions (IsStokesSolutionAt) under constant pressure shifts","state":"partial"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","remaining":"response matrix and gauge invariance on Ω, normal-representative independence, partition additivity, isometric transport, dimension one","state":"partial"}],"readme_sha":"715f3bb047a61a52c939372b766698b2c212503830ae199daa0265d23bdd7432","roadmap":"StokesReciprocity","to_sha":"60d20a3f9e61779462285003ca03dae654693043"}-->
 # Status: StokesReciprocity
 
-This file documents the status of the StokesReciprocity roadmap up until `2e5ce2b` (2026-12-13T16:46:42Z). There may have been subsequent updates.
+This file documents the status of the StokesReciprocity roadmap up until `60d20a3` (2026-12-24T00:24:15Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Every headline theorem is proved on coordinate boxes: the general boundary-work identity, Lorentz reciprocity, work–dissipation, and the boundary-response matrix with its symmetry, positivity, congruence and gauge laws. The stress algebra is complete. The differential layer now has its Laplacian bridge and coordinate-free formulation, but not rigid-motion transport. The bounded-Lipschitz-domain layer has not begun.
+**At a glance.** Every headline theorem is proved on coordinate boxes. The general work identity, Lorentz reciprocity and work–dissipation now also hold on bounded Lipschitz domains, in dimension at least two. The stress algebra is complete. The differential layer lacks only closure of solutions under constant pressure shifts. On general domains, the response matrix, gauge invariance, partition additivity and isometric transport have not begun.
 
 ### Named results
 
-- **Lorentz reciprocity on a box**: for two incompressible Stokes solutions `(u,p,f)` and `(v,q,g)` with the same real viscosity, `B_Q(v;u,p) + ∫ v·f = B_Q(u;v,q) + ∫ u·g`. With zero body forces the two boundary works are equal. [`boxBoundaryWork_reciprocity`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Stokes/BoxBoundaryWork.html#TauCeti.Stokes.boxBoundaryWork_reciprocity)
-- **The general box work identity**: if `(u,p)` solves the momentum equation and `v` is any `C¹` comparison field, the boundary work plus the body-force work equals `∫ (2μ e(u):e(v) − p div v)`. The field `v` need not satisfy any PDE, and neither field need be incompressible. [`boxBoundaryWork_add_setIntegral_dotProduct`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Stokes/BoxBoundaryWork.html#TauCeti.Stokes.boxBoundaryWork_add_setIntegral_dotProduct)
-- **Work–dissipation on a box**: for an incompressible solution, the boundary work plus the body-force work equals `2μ ∫ e(u):e(u)` for every real `μ`. It is [nonnegative](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Stokes/BoxBoundaryWork.html#TauCeti.Stokes.boxBoundaryWork_dissipation_nonneg) when `μ ≥ 0`. [`boxBoundaryWork_dissipation`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Stokes/BoxBoundaryWork.html#TauCeti.Stokes.boxBoundaryWork_dissipation)
-- **The boundary-response matrix**: take a finite family of force-free solutions. The matrix of their mutual boundary works is [symmetric](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Stokes/ResponseMatrix.html#TauCeti.Stokes.boxBoundaryResponse_isSymm), [positive semidefinite](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Stokes/ResponseMatrix.html#TauCeti.Stokes.boxBoundaryResponse_posSemidef) when `μ ≥ 0`, and [unchanged by constant pressure shifts](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Stokes/ResponseMatrix.html#TauCeti.Stokes.boxBoundaryResponse_add_pressure_of_trace_velocityGradient_eq_zero). A linear change of the family turns it into `CᵀRC`. [`boxBoundaryResponse_sum_smul`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Stokes/ResponseMatrix.html#TauCeti.Stokes.boxBoundaryResponse_sum_smul)
-- **The Laplacian form of the stress divergence**: `Div σ(u,p) = −grad p + μΔu + μ grad(div u)`, stated with Mathlib's gradient and Laplacian. As a corollary, on an [open incompressible set](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Stokes/Laplacian.html#TauCeti.Stokes.forall_stressDivergence_stress_add_eq_zero_iff_of_isOpen) the momentum equation is `−grad p + μΔu + f = 0`. [`toLp_stressDivergence_stress`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Stokes/Laplacian.html#TauCeti.Stokes.toLp_stressDivergence_stress)
+- **Lorentz reciprocity on a bounded Lipschitz domain** — for two incompressible Stokes solutions with the same real viscosity, `B_Ω(v;u,p) + ∫_Ω v·f = B_Ω(u;v,q) + ∫_Ω u·g`, with velocities `C²` and pressures `C¹` near the closure. The [box version](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Stokes/BoxBoundaryWork.html#TauCeti.Stokes.boxBoundaryWork_reciprocity) is also proved. [`boundaryWork_reciprocity`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Stokes/LipschitzDomain.html#TauCeti.Stokes.boundaryWork_reciprocity)
+- **The general work identity** — integrating the momentum equation against any comparison field that is `C¹` near the closure gives boundary plus body-force work equal to `∫ (2μ e(u):e(v) − p div v)`. It needs no PDE for `v` and no incompressibility; it holds on boxes and Lipschitz domains. [`boundaryWork_add_setIntegral_inner`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Stokes/LipschitzDomain.html#TauCeti.Stokes.boundaryWork_add_setIntegral_inner)
+- **Work–dissipation** — for an incompressible solution, boundary plus body-force work equals `2μ ∫ e(u):e(u)` for every real `μ`, and is [nonnegative](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Stokes/LipschitzDomain.html#TauCeti.Stokes.boundaryWork_dissipation_nonneg) when `μ ≥ 0`. Proved on boxes and Lipschitz domains. [`boundaryWork_dissipation`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Stokes/LipschitzDomain.html#TauCeti.Stokes.boundaryWork_dissipation)
+- **The box boundary-response matrix** — the matrix of mutual boundary works of finitely many force-free solutions has four properties:
+  - it is [symmetric](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Stokes/ResponseMatrix.html#TauCeti.Stokes.boxBoundaryResponse_isSymm);
+  - it is [positive semidefinite](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Stokes/ResponseMatrix.html#TauCeti.Stokes.boxBoundaryResponse_posSemidef) when `μ ≥ 0`;
+  - it is [gauge invariant](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Stokes/ResponseMatrix.html#TauCeti.Stokes.boxBoundaryResponse_add_pressure_of_trace_velocityGradient_eq_zero);
+  - it transforms to `CᵀRC` under a linear change of the family, by [`boxBoundaryResponse_sum_smul`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Stokes/ResponseMatrix.html#TauCeti.Stokes.boxBoundaryResponse_sum_smul).
+- **Covariance of the Stokes equations under rigid motions** — transporting velocity, pressure and force along `x ↦ Ox + c` gives a solution exactly when the original is one. The velocity gradient and stress are conjugated by `O`. [`isStokesSolutionAt_rigidMotion_iff`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Stokes/RigidMotion.html#TauCeti.Stokes.isStokesSolutionAt_rigidMotion_iff)
 
 ### Notable definitions and infrastructure
 
-- **Box boundary work**: the oriented sum of face integrals of `v·σ(u,p)eᵢ`. Because it is identified with Tau Ceti's box boundary flux, the divergence theorem applies to it directly. It is bilinear and additive over finite families, which is what the congruence law of the response matrix uses. [`boxBoundaryWork`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Stokes/BoxBoundaryWork.html#TauCeti.Stokes.boxBoundaryWork)
-- **The pointwise Stokes predicate**: a transparent structure holding exactly the momentum and incompressibility equations at a point. Regularity stays separate, so solutions can be added, scaled and summed under explicit differentiability hypotheses. [`IsStokesSolutionAt`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Stokes/LocalIdentities.html#TauCeti.Stokes.IsStokesSolutionAt)
-- **Coordinate-free stress**: `−pI + μ(Du + Du†)` on a finite-dimensional inner-product space. In every orthonormal basis, the coordinate Stokes equations [hold exactly when the coordinate-free ones do](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Stokes/CoordinateFree.html#TauCeti.Stokes.isStokesSolutionAt_equivFunL_comp_iff). It also carries the identity [`(Div σ)·a = div(σa)`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Stokes/CoordinateFree.html#TauCeti.Stokes.inner_traceL_fderiv_stressOperator), the form in which Layer 5 is to use the momentum equation. [`stressOperator`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Stokes/CoordinateFree.html#TauCeti.Stokes.stressOperator)
+- **Boundary work on a domain** — `∫_∂Ω v·σ(u,p)ν` against Hausdorff surface measure and the outer normal. Every remaining Layer 5 statement is phrased through it. [`boundaryWork`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Stokes/LipschitzDomain.html#TauCeti.Stokes.boundaryWork)
+- **The divergence theorem on a bounded Lipschitz domain** — this is the theorem the Layer 5 identities are derived from, rather than from an assumed Gauss–Green formula. It is stated in dimension `n ≥ 2`. [`setIntegral_trace_fderiv_eq_setIntegral_inner_outerNormal_of_isBounded`](https://taucetiproject.org/docs/TauCeti/Analysis/BoundedVariation/LipschitzDomain/OuterNormal.html#Set.IsLipschitzDomain.setIntegral_trace_fderiv_eq_setIntegral_inner_outerNormal_of_isBounded)
+- **Coordinate-free stress** — the stress `−pI + μ(Du + Du†)` on a finite-dimensional inner-product space. In every orthonormal basis it agrees with the coordinate stress, and it is covariant under [linear isometric equivalences](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Stokes/RigidMotion.html#LinearIsometryEquiv.stressOperator_rigidMotion). [`stressOperator`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Stokes/CoordinateFree.html#TauCeti.Stokes.stressOperator)
 
 ### Roadmap coverage
 
-Layers 1, 3 and 4 are done.
+- **Layers 1, 3 and 4 are done.**
+- **Layer 2 is partial.** It has:
+  - the local identities;
+  - the Laplacian bridge;
+  - the coordinate-free formulation with basis agreement;
+  - rigid-motion covariance, in coordinates and coordinate-free.
 
-- **Layer 1** has the trace-pairing algebra and orthogonal covariance, including reflections.
-- **Layer 3** has the face formula, the one-dimensional endpoint case, bilinearity and total pressure-gauge invariance.
-- **Layer 4** has dissipation and its sign, and for the response matrix: symmetry, semidefiniteness, the quadratic-form identity, congruence and gauge invariance.
-
-Layer 2 is partial. It has:
-
-- the local pairing, reciprocal-flux and single-flow identities;
-- regularity of stress and flux;
-- closure of solutions under linear combinations;
-- the Laplacian bridge;
-- the coordinate-free stress with agreement in every orthonormal basis.
-
-It lacks covariance under `x ↦ Ox + c` and closure of solutions under constant pressure shifts. Layer 5 is untouched. No worked examples appear in the tree index.
+  What remains is closure of `IsStokesSolutionAt` under constant pressure shifts. The algebraic shift `σ(u,p+c) = σ(u,p) − cI` is proved.
+- **Layer 5 is partial.** It has the general work identity, reciprocity (including the force-free case) and dissipation on bounded Lipschitz domains in dimension at least two. The roadmap asks for every positive dimension. Still missing are:
+  - pressure-gauge invariance;
+  - the response matrix on `Ω`;
+  - independence of the normal representative;
+  - identification with the classical normal of a `C¹` domain;
+  - partition additivity;
+  - isometric transport of boundary work.
+- **Worked examples.** None appear in the tree index.
 
 ## The frontier
 
-- **Rigid-motion transport**: what remains is covariance of derivatives, stress, traction and the Stokes equations under `x ↦ Ox + c`. It can build on the existing matrix covariance under `A ↦ OAOᵀ`. Together with constant-pressure-shift closure of `IsStokesSolutionAt`, which is also unproved, this would finish Layer 2.
-- **The general work identity and reciprocity on Lipschitz domains**: the first targets of Layer 5. The coordinate-free stress and `(Div σ)·a = div(σa)` are ready. The tree index also holds a [divergence theorem on a Lipschitz domain](https://taucetiproject.org/docs/TauCeti/Analysis/BoundedVariation/LipschitzDomain/OuterNormal.html#Set.IsLipschitzDomain.setIntegral_trace_fderiv_eq_setIntegral_inner_outerNormal), stated in dimension at least two. Whether its hypotheses match what this layer needs is not established here. The smooth-cutoff localisation to fields that are `C¹` only near the closure belongs to this roadmap.
-- **The rest of Layer 5**: dissipation and the response-matrix results on `Ω`, independence of the normal representative, partition additivity, and isometric transport.
-- **Worked examples**: the box examples can be done now. These are the forced polynomial flow, which catches sign errors in forced reciprocity, and the two-flow response example with `CᵀRC = μ|Q| diag(4,0)`, which now exercises the congruence law.
+- **Pressure-shift closure of solutions**: show that a solution with its pressure shifted by a constant is again a solution. This finishes Layer 2.
+- **Response matrix and gauge invariance on `Ω`**: carry the box response-matrix results to `Ω`, namely symmetry, semidefiniteness, the quadratic-form identity, congruence and gauge invariance. The domain reciprocity and dissipation identities they rest on are now in place.
+- **Isometric transport of boundary work**: this is invariance of work and dissipation under `x ↦ Ox + c`, including reflections. The pointwise covariance of stress and traction is ready. What remains is how the outer normal and the surface measure transform under the isometry.
+- **Normal representatives and partitions**: show that boundary work is independent of the choice of a.e.-equal normal, identify the normal with the classical one for `C¹` domains, and prove additivity over a finite measurable partition of the frontier.
+- **Dimension one and worked examples**: the domain results currently assume dimension at least two, while the roadmap asks for every positive dimension. The box examples, such as the forced polynomial flow and the `CᵀRC = μ|Q| diag(4,0)` family, can be done now.
