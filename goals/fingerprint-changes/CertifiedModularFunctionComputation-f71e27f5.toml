@@ -2168,16 +2168,16 @@ note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locat
 
 [[section]]
 key = "ReductiveGroups.9A"
-from_fp = "27ec26932640"
-to_fp = "e426855f2e5e"
+from_fp = "c5f18a1cce09"
+to_fp = "109980f83f14"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9A.1"
-from_fp = "1adcf07fb14d"
-to_fp = "be0d852ad0df"
+from_fp = "bedf54e16ae8"
+to_fp = "df5ac1ef2312"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
@@ -2208,40 +2208,40 @@ note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locat
 
 [[section]]
 key = "ReductiveGroups.9A.1c"
-from_fp = "2e6da99cee6f"
-to_fp = "fa5a16b28c53"
+from_fp = "9485dc21eec1"
+to_fp = "d8d506f0356b"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9A.2"
-from_fp = "9b8159a96334"
-to_fp = "7fdc262ce1dc"
+from_fp = "b937a532b7ac"
+to_fp = "1137aed2e89f"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9A.3"
-from_fp = "799e61bba1b6"
-to_fp = "003126ca30dc"
+from_fp = "8caafa733292"
+to_fp = "1201b0d2526c"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9A.4"
-from_fp = "5379ae0c00b1"
-to_fp = "8ce6dfdc6561"
+from_fp = "673a6cdeaa01"
+to_fp = "5b62fc71107a"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9A.5"
-from_fp = "1b10cfe56321"
-to_fp = "60b590926607"
+from_fp = "0a056c320914"
+to_fp = "dda901446f62"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
@@ -2368,8 +2368,8 @@ note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locat
 
 [[section]]
 key = "ReductiveGroups.9C"
-from_fp = "e84022fd133d"
-to_fp = "c126a1e76083"
+from_fp = "76dca9e1bf35"
+to_fp = "8ddac5c58767"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
