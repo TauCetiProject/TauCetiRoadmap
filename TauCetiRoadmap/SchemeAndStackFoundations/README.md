@@ -3064,15 +3064,24 @@ Lemma 66.4.3 (03H4), p. 5298). The stack extension of this construction is `Stac
 ### 1.8 Fibre products and étale-local properties of morphisms
 
 Prove `isAlgebraicSpace_pullback`: fibre products of algebraic spaces are algebraic spaces.
-`EtaleLocal.baseChange` gives `EtaleLocal P (AlgSpace.pullbackSnd f g)` for `P` with Mathlib's
+`EtaleLocal.baseChange` gives `EtaleLocal P snd` for the second projection `snd` of every pullback
+square over `f` and `g` in the category of algebraic spaces, for `P` with Mathlib's
 `IsLocalAtSource` and `IsLocalAtTarget` for `Scheme.etalePrecoverage` and `IsStableUnderBaseChange`;
 its route uses only the last: pulling the square back along an atlas `h_W → G` gives the square
 `U ×_H W → V ×_H W` over `F ×_H G → G`, whose top arrow is a base change of the given one.
 `spacePresentation`
 identifies the quotient projection with the chosen atlas, and
 *ofScheme_preservesPullback* identifies both projections under its comparison
-isomorphism (Stacks, §65.7 and §67.22 (03MJ, 04RD)). The named fibre-product API is
-`AlgSpace.pullbackObj`, *pullbackFst*, `pullbackSnd`, *ofScheme_preservesPullback*, and
+isomorphism (Stacks, §65.7 and §67.22 (03MJ, 04RD)). Fibre products of algebraic spaces are
+Mathlib's `pullback`, `pullback.fst`, `pullback.snd` and `IsPullback` in the full subcategory
+`AlgSpace`, and no wrapper is named. By `isAlgebraicSpace_pullback` that subcategory is closed under
+fibre products of presheaves; state this as an instance of Mathlib's
+`ObjectProperty.IsClosedUnderLimitsOfShape` for `WalkingCospan` on Tau Ceti's object property
+`TauCeti.AlgebraicGeometry.Spaces.IsAlgebraicSpace`, on which `TauCeti.AlgebraicGeometry.Spaces.AlgSpace`
+is built, so that Mathlib's instances for full subcategories give the pullbacks of `AlgSpace` and
+show that its inclusion into presheaves creates them. Instance search does not unfold this
+roadmap's definition `Spaces.isAlgebraicSpace` (§1.4), so an instance stated for it is not found for
+Tau Ceti's `AlgSpace`. The named fibre-product API is *ofScheme_preservesPullback* and
 *ofScheme_relativelyRepresentable* (every `h_U → F` is relatively representable); chart products:
 for atlases `U → F`, `V → G`, the scheme representing `U ×_H V`
 exists by the representable diagonal of `H` (for a presheaf, a representable diagonal is
@@ -3096,11 +3105,12 @@ conditions prove *EtaleLocal.iff_forall_square* (independence of the square), *E
 (agreement with `MorphismProperty.presheaf P` when `f` is representable) when `P` is moreover stable
 under base change and fppf local on the base, the hypotheses of the last clause of Lemma 67.22.1
 (03MJ). *Needs:* §1.3, §1.6; Mathlib `IsLocalAtSource`, `IsLocalAtTarget`,
-`IsStableUnderBaseChange`, `IsStableUnderComposition`.
+`IsStableUnderBaseChange`, `IsStableUnderComposition`, `ObjectProperty.IsClosedUnderLimitsOfShape`,
+`IsPullback`.
 
 **Checks.**
-- A consumer obtains `P` for the specified
-  second pullback projection directly from the theorem.
+- A consumer obtains `P` for the second projection of any pullback square of algebraic spaces,
+  in particular for Mathlib's `pullback.snd f g`, directly from the theorem.
 
 - Take `F = G = H = Spec k` and `W = Spec k ⊔ Spec k`.
   Lift `U = V = Spec k` to different components of `W`. Then `U ×_W V = ∅`,
@@ -3124,9 +3134,8 @@ under base change and fppf local on the base, the hypotheses of the last clause 
   square (`h = f`) fails `P` as well. The third condition excludes this `P`: `𝟙_X` has `P`, while its
   composite with the open immersion `X ⊂ Y` does not.
 
-*Lean:* `Spaces.isAlgebraicSpace_pullback`, `Spaces.AlgSpace.pullbackObj`,
-`Spaces.AlgSpace.pullbackSnd`, `Spaces.EtaleLocal`, `Spaces.EtaleLocal.baseChange` (its conclusion
-is about the specified second projection `AlgSpace.pullbackSnd f g`). *pullbackFst*, the
+*Lean:* `Spaces.isAlgebraicSpace_pullback`, `Spaces.EtaleLocal`, `Spaces.EtaleLocal.baseChange` (its
+conclusion is about the second projection of an arbitrary `IsPullback` square in `AlgSpace`). The
 comparisons with schemes and the rest of the `EtaleLocal` API are specified in this README only.
 
 ### 1.9 Separation and properness
@@ -4583,6 +4592,66 @@ pp.7–8). The statement rests on that source and is not derived here.
 - The henselian hypothesis cannot be dropped: over the pair `(ℤ_(5), 5ℤ_(5))`, which is not
   henselian, `11` is a unit that is a square modulo `5` but not in `ℚ`, so its class in
   `H¹(ℤ_(5), μ_2) = ℤ_(5)^×/(ℤ_(5)^×)²` is nonzero and maps to zero in `H¹(𝔽_5, μ_2)`.
+
+### 1.34 Galois gerbs with smooth kernel in positive characteristic
+
+Let `k` be a field of characteristic `p > 0` with a separable closure `k^s`, let `k'/k` be a Galois
+extension inside `k^s`, and let `Γ = Gal(k'/k)` with the Krull topology. Let `H` be a linear
+algebraic group over `k'` (§1.24) that is smooth over `k'`. Define `GaloisGerb` for these data by
+the conditions of §1.25:
+
+- a topological extension `1 → H(k') → E → Γ → 1` with discrete kernel (`TopologicalExtension`);
+- an action of `E` on `O(H)` by ring automorphisms that respect the Hopf structure. An element `e`
+  over `σ` acts by a `σ`-semilinear automorphism (`SemilinearAut`), whose map on `H(k')` is the
+  conjugation by `e`. An element `h` of `H(k')` acts by the inner automorphism of `H` that `h`
+  defines;
+- a splitting chart (`LocalSplitChart`) on an open subgroup `U ⊆ Γ` such that every element of
+  `O(H)` has an open stabilizer in `U`, for the action of `U` through the chart.
+
+The only difference from §1.25 is that the smoothness of `H` replaces characteristic zero. In
+characteristic zero every linear algebraic group is smooth (Tau Ceti
+`TauCeti.smoothCommHopfAlgProperty_of_charZero`), so one definition for smooth kernels serves both
+sections. (Flicker–Scheiderer–Sujatha 1998, §§1.1–1.4, pp. 4–5, §1.7 (iii), p. 6, and §§1.18–1.19,
+p. 9, for smooth groups over a separable closure of an arbitrary field; Kottwitz 2014, §§2.1–2.3,
+pp. 7–8, for finite `k'/k` and kernels of multiplicative type.)
+
+For these gerbs prove the following.
+
+- `.kernel`, `.local_chart` and `.conjugation`, as in §1.25. For `k'/k` finite, `Γ` and `E` are
+  discrete and the trivial subgroup of `Γ` carries a chart. So a gerb is then an extension of
+  abstract groups with an action of `E` on `O(H)` as in the second condition.
+- `neutral`: for a smooth linear algebraic group `H₀` over `k`, the semidirect product
+  `H₀(k') ⋊ Γ` with the standard semilinear action on `k' ⊗_k O(H₀)` is a gerb with kernel
+  `H₀ ⊗_k k'`.
+- `GaloisGerbMorphism`, with `identity`, `comp` and `kernel_points`, and `GerbConjugacy`, with
+  `refl`, `symm` and `trans`, by the definitions of §1.25. The algebraic homomorphism of the kernels
+  is part of a morphism.
+- `splitting_field_extension`: let `k'' ⊇ k'` be Galois over `k` inside `k^s`. Pull the extension
+  back along `Gal(k''/k) → Γ`, and push its kernel out along `H(k') → H(k'')`. An element `(e, τ)`
+  of the pulled-back extension acts on `O(H) ⊗_{k'} k''` by the action of `e` on `O(H)` and by `τ`
+  on `k''`. An element of `H(k'')` acts by the inner automorphism that it defines. The two actions
+  agree on `H(k')`, so they give an action of the push-out. The result is a `k''/k`-gerb with kernel
+  `H ⊗_{k'} k''`, compatibly with morphisms and conjugacy.
+
+These statements are specified in this README only.
+
+*Needs:* §§1.24–1.25; Tau Ceti `TauCeti.smoothCommHopfAlgProperty`,
+`TauCeti.smoothCommHopfAlgProperty_of_charZero`; Mathlib `GroupExtension`, `krullTopology`,
+`Algebra.Smooth`.
+
+**Checks.**
+- The group `μ_n` is an admissible kernel exactly when `p ∤ n`. For `n = pm` the ring
+  `k'[x]/(x^n − 1)` is not reduced, since `x^n − 1 = (x^m − 1)^p`.
+- For the group `μ_p`, which is not smooth, `μ_p(k^s)` is trivial. So `Gal(k^s/k)` is its only
+  extension by `μ_p(k^s)`, and the extension carries no information on `μ_p`.
+- Let `k = 𝔽_q((t))`, `k' = 𝔽_{q²}((t))`, `x ↦ x̄` the nontrivial element of `Γ`, and `H = 𝔾_m` with
+  the standard semilinear action. Then `E = k'^× ∪ k'^× j` with `j² = t` and `j x j⁻¹ = x̄` is a
+  gerb. It is not neutral: a splitting would give `x ∈ k'^×` with `(xj)² = x x̄ t = 1`, but `x x̄`
+  has even valuation.
+- For `k'/k` finite, every gerb with kernel `𝔾_a` is neutral. The kernel acts trivially on
+  `O(𝔾_a) = k'[x]`, and `σ` sends `x` to `c_σ x` with a 1-cocycle `c` in `k'^×`. By Hilbert 90 the
+  action is standard for a suitable coordinate `x`, and `H²(Γ, k') = 0`.
+- For `k' = k` the group `Γ` is trivial, and a gerb is the group `H` with the discrete group `H(k)`.
 
 ### Examples
 
@@ -10835,6 +10904,10 @@ for §1.1a.
   is 1–99.
 - van Hoften 2024: *Mod p points on Shimura varieties of parahoric level*,
   https://arxiv.org/abs/2010.10496v4.
+- Flicker–Scheiderer–Sujatha 1998: *Grothendieck's theorem on non-abelian H² and local-global
+  principles*, J. AMS 11 (1998), 731–750, https://arxiv.org/abs/math/9803113v1. Section numbers and
+  pages here are those of the arXiv version.
+- Kottwitz 2014: *B(G) for all local and global fields*, https://arxiv.org/abs/1401.5728v1.
 - Poonen 2017: *Rational points on varieties*, GSM 186, AMS.
 - Cadman 2005: *Using stacks to impose tangency conditions on curves*,
   https://arxiv.org/abs/math/0312349v3.

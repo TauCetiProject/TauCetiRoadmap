@@ -1,0 +1,15 @@
+[[section]]
+key = "RelativeFarguesFontaine.0.12"
+from_fp = "ff85276508da"
+to_fp = "df2665c648bb"
+fp_rule = 1
+kind = "strengthened"
+note = "The lift was defined as the transport of the twisted vector (a,0,...), which has the required ghosts Q_n(a) only when Q(0)=0. It is now the unique natural map with ghost components Q_n(a); the transport description is a law under Q(0)=0; Needs gains 0.2. The Conventions name the lift accordingly."
+
+[[roadmap]]
+roadmap = "RelativeFarguesFontaine"
+kind = "editorial"
+fp_rule = 1
+sections = 95
+digest = "7bba9632a30c2ff5d0a323ef024bb736127d9d54a7d947dc68e91c2775474acf"
+note = "One sentence of the Conventions now names the Q-Teichmüller lift of 0.12 where it said transported Teichmüller lift; the sections' own text and Lean statements are unchanged."
