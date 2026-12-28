@@ -49,12 +49,14 @@ def renyiDiv (α : ℝ) (P Q : Measure X) : ℝ≥0∞ :=
   else if hellingerIntegral α P' Q' = 0 ∨ hellingerIntegral α P' Q' = ∞ then ∞
   else ENNReal.ofReal (Real.log (hellingerIntegral α P' Q').toReal / (α - 1))
 
-/-- 1.2 The Rényi divergence of order `1` is the Kullback–Leibler divergence. -/
+/-- 1.2 The Rényi divergence of order `1` is the Kullback–Leibler divergence. This is a check of the
+definition, and holds by unfolding it. -/
 theorem renyiDiv_one (P Q : Measure X) [IsProbabilityMeasure P] [IsProbabilityMeasure Q] :
     renyiDiv 1 P Q = klDiv P Q := by
   sorry
 
-/-- 1.2 The Rényi divergence of order `0` is `-log Q(p > 0)`. -/
+/-- 1.2 The Rényi divergence of order `0` is `-log Q(p > 0)`. This is a check of the definition, and
+holds by unfolding it. -/
 theorem renyiDiv_zero (P Q : Measure X) [IsProbabilityMeasure P] [IsProbabilityMeasure Q] :
     renyiDiv 0 P Q = (-ENNReal.log (Q {x | 0 < P.rnDeriv Q x})).toENNReal := by
   sorry
@@ -114,7 +116,7 @@ theorem renyiDiv_le_renyiDiv_of_le (P Q : Measure X) [IsProbabilityMeasure P]
 /-! ## Layer 3: data processing, products and the chain bound -/
 
 /-- 3.1 Data processing: a Markov kernel does not increase the Rényi divergence
-(van Erven–Harremoës, Theorem 1 and Example 2). -/
+(van Erven–Harremoës, Theorem 9 and Example 2). -/
 theorem renyiDiv_comp_le (P Q : Measure X) [IsProbabilityMeasure P] [IsProbabilityMeasure Q]
     (κ : Kernel X Y) [IsMarkovKernel κ] {α : ℝ} (hα : 0 ≤ α) :
     renyiDiv α (κ ∘ₘ P) (κ ∘ₘ Q) ≤ renyiDiv α P Q := by
@@ -140,11 +142,10 @@ theorem renyiDiv_compProd_le [MeasurableSpace.CountableOrCountablyGenerated X Y]
 /-! ## Layer 4: Rényi differential privacy -/
 
 /-- 4.1 From a Rényi bound to an `(ε, δ)` bound: if `α > 1`, `D_α(P ‖ Q) ≤ ρ` and `δ > 0`, then
-`P A ≤ exp (ρ + log (1/δ) / (α - 1)) · Q A + δ` for every measurable `A` (Mironov,
-Proposition 3). -/
+`P A ≤ exp (ρ + log (1/δ) / (α - 1)) · Q A + δ` for every set `A` (Mironov, Proposition 3). -/
 theorem measureReal_le_of_renyiDiv_le (P Q : Measure X) [IsProbabilityMeasure P]
     [IsProbabilityMeasure Q] {α : ℝ} (hα : 1 < α) {ρ : ℝ≥0} (hρ : renyiDiv α P Q ≤ ρ) {δ : ℝ}
-    (hδ : 0 < δ) {A : Set X} (hA : MeasurableSet A) :
+    (hδ : 0 < δ) (A : Set X) :
     P.real A ≤ Real.exp (ρ + Real.log (1 / δ) / (α - 1)) * Q.real A + δ := by
   sorry
 
@@ -155,21 +156,21 @@ def IsRenyiDP {𝒟 : Type*} (Adj : 𝒟 → 𝒟 → Prop) (M : 𝒟 → Measur
   ∀ D D', Adj D D' → renyiDiv α (M D) (M D') ≤ ε
 
 /-- 4.3 Adaptive composition: releasing `y ∼ M D` and then `z ∼ K D y` is
-`(α, ε₁ + ε₂)`-Rényi differentially private (Mironov, Proposition 1). -/
+`(α, ε₁ + ε₂)`-Rényi differentially private (Mironov, Proposition 1, for `α > 1`). -/
 theorem isRenyiDP_compProd [MeasurableSpace.CountableOrCountablyGenerated Y Z] {𝒟 : Type*}
     (Adj : 𝒟 → 𝒟 → Prop) (M : 𝒟 → Measure Y) [∀ D, IsProbabilityMeasure (M D)]
-    (K : 𝒟 → Kernel Y Z) [∀ D, IsMarkovKernel (K D)] {α : ℝ} (hα : 1 < α) {ε₁ ε₂ : ℝ≥0}
+    (K : 𝒟 → Kernel Y Z) [∀ D, IsMarkovKernel (K D)] {α : ℝ} (hα : 0 ≤ α) {ε₁ ε₂ : ℝ≥0}
     (hM : IsRenyiDP Adj M α ε₁) (hK : ∀ y, IsRenyiDP Adj (fun D ↦ K D y) α ε₂) :
     IsRenyiDP Adj (fun D ↦ M D ⊗ₘ K D) α (ε₁ + ε₂) := by
   sorry
 
 /-- 4.4 The Gaussian mechanism: adding independent `N(0, v)` noise, `v > 0`, to each coordinate of
 a query `f` whose values on adjacent data sets are at Euclidean distance at most `Δ` is
-`(α, α Δ² / (2 v))`-Rényi differentially private for every `α > 1` (Mironov, Corollary 3, for one
-coordinate and `Δ = 1`). -/
+`(α, α Δ² / (2 v))`-Rényi differentially private for every `α ≥ 0` (Mironov, Corollary 3, for one
+coordinate, `Δ = 1` and `α > 1`). -/
 theorem isRenyiDP_gaussianMechanism {𝒟 : Type*} (Adj : 𝒟 → 𝒟 → Prop) {d : ℕ}
     (f : 𝒟 → Fin d → ℝ) {Δ : ℝ} (hf : ∀ D D', Adj D D' → ∑ i, (f D i - f D' i) ^ 2 ≤ Δ ^ 2)
-    {v : ℝ≥0} (hv : v ≠ 0) {α : ℝ} (hα : 1 < α) :
+    {v : ℝ≥0} (hv : v ≠ 0) {α : ℝ} (hα : 0 ≤ α) :
     IsRenyiDP Adj (fun D ↦ Measure.pi fun i ↦ gaussianReal (f D i) v) α
       (Real.toNNReal (α * Δ ^ 2 / (2 * v))) := by
   sorry
