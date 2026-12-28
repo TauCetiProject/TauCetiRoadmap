@@ -8,7 +8,7 @@ The first direction is Fontaine's arithmetic theory, whose main theorems assume 
 
 The other two directions assume, like the parent, that the residue field and `O_C/p` are countable. The second, due to Colmez and Nizioł, enlarges Banach–Colmez spaces topologically. A Topological Vector Space (TVS) is a uniformly bounded functor from sympathetic algebras to the left heart of nonarchimedean locally convex `ℚ_p`-spaces. There, a space can be divided by a non-closed subspace. The central computation is a natural `C`-linear isomorphism `Ext¹_TVS(V₁, V₁) ≅ C`, where `V₁` is the functor `Λ ↦ Λ`. It sends the class of `0 → V₁ → B₂ → V₁ → 0`, with `B₂ = B_dR⁺/t²` and first map multiplication by `t`, to 1, and is computed on a perfectoid cover of the unit disc. Finally come quasi-Banach–Colmez spaces (qBC): TVS with a filtration whose outer pieces are classical Banach–Colmez spaces of positive and negative curvature, and whose middle piece is a left-heart quotient of topological `B_dR⁺/t^m`-modules. For two reasonable qBCs of the same type (conditions on these middle pieces), every TVS map between them preserves the filtrations and is a qBC morphism.
 
-The third direction returns to the parent's category VS of sympathetic Vector Spaces and studies the contravariant functor `h(W) = Hom_VS(W, B_dR)` on classical Banach–Colmez spaces `W`. The height–rank formula says that `h(W)` and `Ext¹_VS(W, B_dR)` are finite-dimensional over the ring of de Rham periods, with `rank h(W) = ht(W) + rank Ext¹_VS(W, B_dR)`. In curvature `≤ 0` the `Ext¹` term vanishes. This direction needs a statement the parent must still provide: every VS map `W → B_dR` lands in `t^(−N)B_dR⁺` for a single `N`.
+The third direction returns to the parent's category VS of sympathetic Vector Spaces and studies the contravariant functor `h(W) = Hom_VS(W, B_dR)` on classical Banach–Colmez spaces `W`. The height–rank formula says that `h(W)` and `Ext¹_VS(W, B_dR)` are finite-dimensional over the ring of de Rham periods, with `rank h(W) = ht(W) + rank Ext¹_VS(W, B_dR)`. In curvature `≤ 0` the `Ext¹` term vanishes. This direction rests on the parent's statement that every VS map `W → B_dR` lands in `t^(−N)B_dR⁺` for a single `N`.
 
 Besides the parent, the roadmap builds on PadicPeriodRings for the Galois action on `C` and the period rings, and on LocallyAnalyticDistributions for the left heart. PerfectoidSpaces and PerfectoidTowers provide the pro-étale tools of the disc computation. CstConjectureForDaggerVarieties uses the qBC filtration and full faithfulness.
 
@@ -495,13 +495,36 @@ API:
 - `[0 → B_m]` is the period Module of `B_m`.
 - On `c₀(ℕ, C)`, the injection `(x_n) ↦ (p^n x_n)` has dense proper image: finitely supported vectors are in the image, but `(p^n)_n` has no preimage in `c₀`. Its Pair has a nonzero algebraic quotient; replacing the image by its closure would give zero.
 
+### 2.15 Finite-length exhaustion of period Pairs
+
+Fix `m ≥ 1`. For a model `M`, a complete Hausdorff locally convex `B_m`-module with continuous scalar action as in §2.7, let `F(M)` be the set of its finitely generated `B_m`-submodules, directed by inclusion. Each `N ∈ F(M)` has finite length and carries its canonical topology: the quotient topology from any `B_m`-linear surjection `B_m^k → N`. This topology does not depend on the surjection, is Banach, and makes the inclusion `N → M` continuous. The realizations `𝐍` of §2.7, which are the parent's curvature-zero finite-length objects, and the induced maps `𝐍 → 𝐍′ → 𝐌` for `N ⊆ N′` form a directed system of continuous natural `B_m(Λ)`-linear maps. For every sympathetic `Λ`, the union of the images of the `𝐍(Λ)` in `𝐌(Λ)` is a dense `B_m(Λ)`-submodule containing the image of the algebraic balanced tensor `B_m(Λ) ⊗_{B_m} M`.
+
+Let `M₁ → M₂` be a topological period pair for this `m` as in §2.8, with Pair `𝐏 = [𝐌₁ → 𝐌₂]`; neither reasonableness nor strictness is assumed. Let `Q` be a covariant functor from sympathetic algebras to Hausdorff nonarchimedean locally convex `ℚ_p`-spaces with continuous transition maps, embedded in the left heart by `Λ ↦ [0 → Q(Λ)]`. A natural map `g : 𝐏 → Q` is, at each `Λ`, a continuous linear map `g_Λ : 𝐌₂(Λ) → Q(Λ)` vanishing on `𝐌₁(Λ)`, natural in `Λ`. Then `g = 0` if and only if `g ∘ ι_N = 0` for every `N ∈ F(M₂)`, where `ι_N : 𝐍 → 𝐌₂` is the induced map. In particular, if `Q(Λ)` is `B_dR⁺(Λ)` or `B_dR(Λ)` with any Hausdorff locally convex topology for which the maps induced by algebra maps are continuous, every natural map `𝐏 → Q` is zero: each `g ∘ ι_N` is a VS map to `B_dR` from a BC object that carries a `B_dR⁺`-Module structure killed by `t^m` (the presentation used in CN25, proof of Theorem 9.8, p. 57).
+
+A proof route: `B_dR⁺` is a complete discrete valuation ring with uniformizer `t`, so the ideals of `B_m` are the `t^a B_m` and a finitely generated `B_m`-module is a finite sum `⊕_j B_(m_j)` with `m_j ≤ m`, of finite length. Two surjections from finite free modules onto `N` are related by `B_m`-linear maps between finite free modules, which are continuous, so they give the same quotient topology. In a suitable basis of `B_m^k` the kernel of such a surjection is `⊕_i t^(a_i) B_m`, and `t^a B_m` is closed as the kernel of multiplication by `t^(m−a)`, so the quotient is Banach. Continuity of scalar multiplication on `M` makes `B_m^k → M` continuous, hence `N → M`. Functoriality of the completed balanced tensor of §2.7 in continuous `B_m`-linear maps gives the directed system. A finite sum `Σ a_i ⊗ x_i` of the algebraic tensor lies in the image of `𝐍(Λ)` for `N` generated by the `x_i`, and the algebraic tensor has dense image in its separated completion `𝐌(Λ)`. For the description of `g`, apply `Hom(−, [0 → Q(Λ)])` to the exact sequence `0 → 𝐌₁ → 𝐌₂ → 𝐏 → 0` of §2.8 and use full faithfulness of the classical embedding of LocallyAnalyticDistributions §0.0. If every `g ∘ ι_N` vanishes, `g_Λ` vanishes on a dense subspace of `𝐌₂(Λ)` and so is zero, since `Q(Λ)` is Hausdorff. For `B_dR⁺` and `B_dR` apply the parent's vanishing of VS maps from torsion period modules to `ι_N` composed with `g`.
+
+*Needs:* §2.6; §2.7; §2.8; LocallyAnalyticDistributions §0.0; PadicPeriodRings §§3.1–3.3; VectorBundlesAndIsocrystals, Layer 5, *Curvature-zero finite-length modules* and *VS Hom vanishing from torsion period modules*.
+
+API:
+
+- The directed set `F(M)` of finitely generated `B_m`-submodules of a model, with their canonical Banach topologies and continuous inclusions.
+- The realized directed system `𝐍 → 𝐍′ → 𝐌` of continuous natural maps, with dense union of images in every `𝐌(Λ)`.
+- For `Q` valued in Hausdorff spaces, the identification of natural maps `𝐏 → Q` with natural continuous maps `𝐌₂ → Q` vanishing on `𝐌₁`.
+- The test `g = 0` if and only if every `g ∘ ι_N = 0`, and the vanishing of all natural maps from a Pair to `B_dR⁺` or `B_dR`.
+
+**Checks.**
+
+- For a finite-length model `M`, for instance `M = B_m`, `M` is the largest element of `F(M)`, so the union of images is all of `𝐌(Λ)` and the test is the parent's statement for finite-length objects.
+- `m = 1`, `M = c₀(ℕ, C)` and `Λ` with an infinite countable Banach basis indexed by `I = ℕ`: by §2.6, `𝐌(Λ) = c₀(I, M)` and the image of `𝐍(Λ)` is `c₀(I, N)`. The union of images consists of the elements whose coordinates span a finite-dimensional subspace of `M`. The element `(p^i e_i)_(i ∈ I)` lies in `c₀(I, M)` but not in that union, so the union is dense and proper; the statement asserts density, not equality.
+- The Hausdorff hypothesis on `Q` cannot be dropped: with `D(Λ)` the union of the preceding Check and `Q(Λ) = 𝐌(Λ)/D(Λ)` with its quotient topology, the projection is a continuous natural map from the Pair `[0 → 𝐌]` that vanishes on every `𝐍` and is nonzero.
+
 ### Examples
 
 The dense proper diagonal injection on `c₀` has a nonzero algebraic quotient because `(p^n)` has no preimage in `c₀`, while its separated quotient is 0. Completed realization sends the incomplete model `c₀₀` to `c₀`.
 
 ### Dependencies
 
-`CategoryTheory.Functor`; `TauCeti.ExactStructure`; `WithSeminorms.banach_steinhaus`; LocallyAnalyticDistributions §§0.0 and 0.2; CompactOperators §0.5; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 7.1–7.4; VectorBundlesAndIsocrystals, Layer 5, *Sympathetic Vector Spaces*, *Exact faithful Banach realization*, *Finite-Dimensional Banach–Colmez presentations*, *HN decomposition and connected components* and *Curvature-zero finite-length modules*.
+`CategoryTheory.Functor`; `TauCeti.ExactStructure`; `WithSeminorms.banach_steinhaus`; LocallyAnalyticDistributions §§0.0 and 0.2; CompactOperators §0.5; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 7.1–7.4; VectorBundlesAndIsocrystals, Layer 5, *Sympathetic Vector Spaces*, *Exact faithful Banach realization*, *Finite-Dimensional Banach–Colmez presentations*, *HN decomposition and connected components* and *Curvature-zero finite-length modules*. Section 2.15 also uses VectorBundlesAndIsocrystals, Layer 5, *VS Hom vanishing from torsion period modules*.
 
 ## Layer 3: The perfectoid disc extension class
 
@@ -988,9 +1011,9 @@ A proof route: for an arbitrary map, apply the orthogonality arguments of §5.3 
 
 Over `ℚ_p`, let `E₁ = LA(ℤ_p, ℚ_p)`, `E₀ = C(ℤ_p, ℚ_p)`, and `J : E₁ → E₀` the canonical dense proper continuous inclusion. Its left-heart cokernel `X = [E₁ → E₀]` is nonzero. `Hom_LH(X, ℚ_p) = 0`, and `Ext¹_LH(X, ℚ_p) = D(ℤ_p, ℚ_p)/Mes(ℤ_p, ℚ_p)`, the algebraic quotient, or its left-heart object if the non-Hausdorff topology is kept. Zero is dense in the induced quotient topology. This is an example in the left heart, not a claim that `X` is a period Pair or a qBC (CN25, Remark 4.8(ii), p. 22). The topologies are the locally analytic inductive-limit topology, the uniform topology on `C(ℤ_p, ℚ_p)` and their continuous duals. Finite-dimensional strict extensions split over the spherically complete `ℚ_p`, a fact that is not applied to arbitrary `C`-spaces.
 
-A proof route: LocallyAnalyticDistributions §§0.1, 0.3 and Layer 1 supply `LA`, `C⁰` and their duals. Give `D` the projective limit of the analytic-stage Banach dual topologies, which agrees with its strong dual topology over `ℚ_p`, and `D/Mes` the quotient topology. `LA → C⁰` is dense and proper, so its left-heart cokernel has a nonzero algebraic quotient and zero separated quotient. Apply `Hom(−, ℚ_p)` to the presentation. Finite-rank strict splitting over `ℚ_p` gives `Ext¹(C⁰, ℚ_p) = 0`, so the five-term sequence identifies `Ext¹(X, ℚ_p)` with the cokernel of `Mes → D`. Density gives `Hom(X, ℚ_p) = 0`. Prove that measures are dense for the stated distribution topology, so zero is dense in the quotient.
+A proof route: LocallyAnalyticDistributions §§0.1 and 0.3 supply `LA`, `C⁰` and their duals. Give `D` the projective limit of the analytic-stage Banach dual topologies, which agrees with its strong dual topology over `ℚ_p`, and `D/Mes` the quotient topology. `LA → C⁰` is dense and proper, so its left-heart cokernel has a nonzero algebraic quotient and zero separated quotient. Apply `Hom(−, ℚ_p)` to the presentation. Finite-rank strict splitting over `ℚ_p` gives `Ext¹(C⁰, ℚ_p) = 0`, so the five-term sequence identifies `Ext¹(X, ℚ_p)` with the cokernel of `Mes → D`. Density gives `Hom(X, ℚ_p) = 0`. Prove that measures are dense for the stated distribution topology, so zero is dense in the quotient.
 
-*Needs:* LocallyAnalyticDistributions §§0.0, 0.1, 0.2, 0.3 and Layer 1.
+*Needs:* LocallyAnalyticDistributions §§0.0, 0.1, 0.2 and 0.3.
 
 API:
 
@@ -1012,17 +1035,17 @@ The heights of `0`, `ℚ_p`, `C/ℚ_p` and a pure reasonable Pair are 0, 1, −1
 
 ### Dependencies
 
-Layers 2 and 4; LocallyAnalyticDistributions §§0.0–0.3 and Layer 1; VectorBundlesAndIsocrystals, Layer 5, *Dimension and the abelian BC category*, *Canonical curvature filtration*, *Curvature-zero finite-length modules*, *HN decomposition and connected components*, *Curvature and HN support*, *Curvature orthogonality* and *Torsion at an untilt point*.
+Layers 2 and 4; LocallyAnalyticDistributions §§0.0, 0.1, 0.2 and 0.3; VectorBundlesAndIsocrystals, Layer 5, *Dimension and the abelian BC category*, *Canonical curvature filtration*, *Curvature-zero finite-length modules*, *HN decomposition and connected components*, *Curvature and HN support*, *Curvature orthogonality* and *Torsion at an untilt point*.
 
 ## Layer 6: The period-valued height functor
 
 ### 6.1 The contravariant period-valued height functor
 
-For a classical BC `W`, define `h(W) = Hom_VS(W, B_dR)`, with `B_dR` acting by multiplication on the target. Precomposition makes `h` a contravariant `B_dR`-linear functor. The canonical comparisons identify `h(W)` with `colim_{k ≥ 0} Hom_VS(W, t^(−k)B_dR⁺)` and with `Hom_VS(W, B_dR⁺) ⊗_{B_dR⁺} B_dR`. Finite-dimensionality and the rank formula are §6.7 (CN25, §3.3, p. 19; Corollary 3.18 and proof, p. 18). VS is the parent's category of sympathetic Vector Spaces with its exact structure, neither the arithmetic category nor TVS. That every BC-source map has bounded period target is the supplier statement gap:G-HOM.
+For a classical BC `W`, define `h(W) = Hom_VS(W, B_dR)`, with `B_dR` acting by multiplication on the target. Precomposition makes `h` a contravariant `B_dR`-linear functor. The canonical comparisons identify `h(W)` with `colim_{k ≥ 0} Hom_VS(W, t^(−k)B_dR⁺)` and with `Hom_VS(W, B_dR⁺) ⊗_{B_dR⁺} B_dR`. Finite-dimensionality and the rank formula are §6.7 (CN25, §3.3, p. 19; Corollary 3.18 and proof, p. 18). VS is the parent's category of sympathetic Vector Spaces with its exact structure, neither the arithmetic category nor TVS. That every BC-source map has bounded period target is VectorBundlesAndIsocrystals, Layer 5, *Bounded period targets of BC maps*.
 
-A proof route: use the parent's period functors `B_dR⁺`, `B_dR` and its morphism groups, define scalar multiplication on natural transformations and verify the functor laws. By gap:G-HOM every map factors through some `t^(−N)B_dR⁺`. Identify `t^(−k)`-target Hom with the lattice multiple of positive-target Hom. Localizing along `t` gives the filtered colimit; this localization is not itself the boundedness.
+A proof route: use the parent's period functors `B_dR⁺`, `B_dR` and its morphism groups, define scalar multiplication on natural transformations and verify the functor laws. By VectorBundlesAndIsocrystals, Layer 5, *Bounded period targets of BC maps*, every map factors through some `t^(−N)B_dR⁺`. Identify `t^(−k)`-target Hom with the lattice multiple of positive-target Hom. Localizing along `t` gives the filtered colimit; this localization is not itself the boundedness.
 
-*Needs:* VectorBundlesAndIsocrystals, Layer 5, *Sympathetic Vector Spaces* and *VS Hom vanishing from torsion period modules*; gap:G-HOM; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 7.1–7.4.
+*Needs:* VectorBundlesAndIsocrystals, Layer 5, *Sympathetic Vector Spaces*, *VS Hom vanishing from torsion period modules* and *Bounded period targets of BC maps*; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 7.1–7.4.
 
 API:
 
@@ -1067,7 +1090,7 @@ For every VS `F`, evaluation of `1 ∈ ℚ_p` over `C` identifies `Hom_VS(ℚ_p,
 
 For every classical BC `W`, the canonical map `colim_{k ≥ 0} Ext¹_VS(W, t^(−k)B_dR⁺) → Ext¹_VS(W, B_dR)` is bijective. Prove the compactness or pseudocoherence of these BC sources through the VS-to-sheaf comparison, and identify the colimit with localization at `t`; `Ext` does not commute with arbitrary filtered colimits (AnschutzLeBras25, proof of Corollary 3.8, pp. 3675–3676, and Theorem 3.9, pp. 3676–3678; CN25, Lemma 3.26, pp. 19–20).
 
-*Needs:* §6.2; gap:G-HOM.
+*Needs:* §6.2; VectorBundlesAndIsocrystals, Layer 5, *Bounded period targets of BC maps*.
 
 **Checks.**
 
@@ -1123,11 +1146,11 @@ For `ℚ_p`, `C` and `C/ℚ_p`, the ranks of `(h, Ext¹)` are `(1, 0)`, `(0, 0)`
 
 ### Dependencies
 
-gap:G-HOM; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 7.1–7.4; DiamondsAndVStacks §D2.2; VectorBundlesAndIsocrystals, Layer 5, *Sympathetic Vector Spaces*, *VS Hom vanishing from torsion period modules*, *Le Bras equivalence*, *The tilted coherent heart*, *Nonpositive curvature extension criterion*, *Curvature-zero finite-length modules*, *Finite-Dimensional Banach–Colmez presentations* and *Dimension and the abelian BC category*.
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 7.1–7.4; DiamondsAndVStacks §D2.2; VectorBundlesAndIsocrystals, Layer 5, *Sympathetic Vector Spaces*, *VS Hom vanishing from torsion period modules*, *Bounded period targets of BC maps*, *Le Bras equivalence*, *The tilted coherent heart*, *Nonpositive curvature extension criterion*, *Curvature-zero finite-length modules*, *Finite-Dimensional Banach–Colmez presentations* and *Dimension and the abelian BC category*.
 
 ## Downstream consumers
 
-CstConjectureForDaggerVarieties uses the qBC filtration and full faithfulness of Layer 5. The Colmez–Nizioł comparisons of CohomologyComparisons §§4.8–4.11 work in the same setting (countable perfect residue field, `C` the completion of `K̄`) and are the natural consumer of the period Hom and `Ext` statements of Layers 1 and 4 and of the height–rank formula. Neither is a supplier of this roadmap.
+CstConjectureForDaggerVarieties uses the qBC filtration and full faithfulness of Layer 5. The Colmez–Nizioł comparisons of CohomologyComparisons §§4.8–4.11 work in the same setting (countable perfect residue field, `C` the completion of `K̄`) and are the natural consumer of the period Hom and `Ext` statements of Layers 1 and 4 and of the height–rank formula. Neither is a supplier of this roadmap. CstConjectureForDaggerVarieties §5.4 uses the finite-length exhaustion of §2.15 for the torsion Pair of its geometric recovery.
 
 ## Scope and ownership
 
@@ -1137,7 +1160,7 @@ It leaves to other roadmaps:
 
 - VectorBundlesAndIsocrystals, Layer 5: sympathetic algebras and Vector Spaces, classical Banach–Colmez presentations, Dimension, the abelian BC category, curvature, HN invariants, finite-length period realizations, the Artinian property, morphism calculus and Le Bras's equivalence. These are imported by section heading.
 - CompactOperators §0.5: compactoid subsets of Banach spaces and maps of compactoid image over a complete nontrivially normed ultrametric field. The `B_m`-relative notion and compact-type limits over `C` and `B_m`, with their completeness, regularity and permanence, are this roadmap's §2.5.
-- LocallyAnalyticDistributions §§0.0–0.3 and Layer 1: the generic nonarchimedean locally convex category, its strict derived category and left heart, completed tensors, three-space and functional-extension theorems, locally analytic functions, continuous functions, distributions and measures. The sympathetic functor categories and their period comparisons are what this roadmap adds.
+- LocallyAnalyticDistributions §§0.0, 0.1, 0.2 and 0.3: the generic nonarchimedean locally convex category, its strict derived category and left heart, completed tensors, three-space and functional-extension theorems, locally analytic functions, continuous functions, distributions and measures. The sympathetic functor categories and their period comparisons are what this roadmap adds.
 - PadicPeriodRings §§1.1–1.2: the continuous action of `G_K` on `ℂ_p` for finite `K/ℚ_p`, by the completion map of each automorphism, with its uniqueness, isometry, composition and joint-continuity laws, and the fixed field `ℂ_p^{G_K} = K`.
 - PadicPeriodRings §§2.1–2.8, 3.1–3.3, 5.1–5.6, 7.1–7.4: the period carriers, their topologies and Galois actions, the fixed fields and the twist invariants. Section 3.1 supplies the canonical lift of algebraic constants and its density.
 - PadicHodgeTheory §4.4 and FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.2: Sen modules and operators.
@@ -1191,7 +1214,7 @@ The exact structures of `B(G_K)` and TVS are `TauCeti.ExactStructure` values, th
 
 The parent's Layer 5 supplies *Sympathetic Vector Spaces*. That includes the functorial period objects `B_dR⁺(Λ)`, `B_dR(Λ)` and `B_m(Λ)` on sympathetic algebras with their compatibility with algebra maps, reduction modulo the Cartier parameter, finite sums and evaluation at `C`. It also supplies *Finite-Dimensional Banach–Colmez presentations*, *Exact faithful Banach realization*, *Dimension and the abelian BC category*, *Dimensions of standard Banach–Colmez spaces*, *Curvature orthogonality*, *The tilted coherent heart*, *Le Bras equivalence*, *HN decomposition and connected components*, *Canonical curvature filtration*, *Artinian property of BC*, *Banach–Colmez morphism calculus*, *Torsion at an untilt point*, *Curvature-zero finite-length modules*, *VS Hom vanishing from torsion period modules*, *Curvature and HN support*, *Height of torsion period subobjects* and *Nonpositive curvature extension criterion*. Its Artinian property says that a proper BC subobject of `V₁` is a finite-dimensional `ℚ_p`-space. Together with Dimension this gives the analytic surjectivity and finite-kernel lemma used in Layers 0–1.
 
-What VectorBundlesAndIsocrystals must provide (gap:G-HOM): in its Layer 5, *VS Hom vanishing from torsion period modules*, for every classical BC `W`, every VS natural map `W → B_dR` factors through the sub-VS `t^(−N)B_dR⁺` for one `N ≥ 0` independent of `Λ` (CN25, Corollary 3.18 and proof, p. 18). The parent proves the vanishing for torsion sources only. The bounded factorization for every BC source is the missing statement. Read pointwise, "for each `Λ` and each element some `N`", the condition would be empty, since `B_dR(Λ)` is the union of the `t^(−N)B_dR⁺(Λ)`.
+The parent's Layer 5 also supplies *Bounded period targets of BC maps*: for every classical BC `W`, every VS natural map `W → B_dR` factors through the sub-VS `t^(−N)B_dR⁺` for one `N ≥ 0` independent of `Λ` (CN25, Corollary 3.18 and proof, p. 18). Read pointwise, "for each `Λ` and each element some `N`", the condition would be empty, since `B_dR(Λ)` is the union of the `t^(−N)B_dR⁺(Λ)`.
 
 ### From TauCetiRoadmap.PadicPeriodRings
 
@@ -1203,7 +1226,7 @@ Section 4.4 supplies the Sen module and the Sen operator of a finite-dimensional
 
 ### From TauCetiRoadmap.LocallyAnalyticDistributions
 
-Section 0.0 supplies the category of nonarchimedean locally convex spaces, its strict derived category and left heart (*Left hearts and strict exactness*), bounded sets, projective tensors and separated completions. Section 0.2 supplies the comparison of strict sequences with the left heart, the closure of Banach and Fréchet spaces under extensions, Fréchet open mapping, *Continuous functional extension in countable type*, and *Strict countable inverse limits and cohomology* with its strict Roos surjectivity and finite-dimensional Mittag–Leffler hypotheses. Its *Extensions of spaces of compact type* keeps the subsection hypothesis of a finite `K/ℚ_p` and its spherical-completeness-or-separability alternatives, so this roadmap's §4.6 proves the separable extension over `C` needed here. Its compact-type contract of §0.0, completeness and regularity, is stated for countable Banach systems with injective compact transitions over finite `K/ℚ_p`; over `C` a compact map of Banach spaces is zero, so it is not used for `C`-spaces or `B_m`-models, and §2.5 here states the compactoid version. Sections 0.1 and 0.3 and Layer 1 supply locally analytic functions, continuous functions, distributions, measures and their analytic-stage and strong dual topologies over `ℚ_p`.
+Section 0.0 supplies the category of nonarchimedean locally convex spaces, its strict derived category and left heart (*Left hearts and strict exactness*), bounded sets, projective tensors and separated completions. Section 0.2 supplies the comparison of strict sequences with the left heart, the closure of Banach and Fréchet spaces under extensions, Fréchet open mapping, *Continuous functional extension in countable type*, and *Strict countable inverse limits and cohomology* with its strict Roos surjectivity and finite-dimensional Mittag–Leffler hypotheses. Its *Extensions of spaces of compact type* keeps the subsection hypothesis of a finite `K/ℚ_p` and its spherical-completeness-or-separability alternatives, so this roadmap's §4.6 proves the separable extension over `C` needed here. Its compact-type contract of §0.0, completeness and regularity, is stated for countable Banach systems with injective compact transitions over finite `K/ℚ_p`; over `C` a compact map of Banach spaces is zero, so it is not used for `C`-spaces or `B_m`-models, and §2.5 here states the compactoid version. Sections 0.1 and 0.3 supply locally analytic functions, continuous functions, distributions, measures and their analytic-stage and strong dual topologies over `ℚ_p`.
 
 ### From TauCetiRoadmap.CompactOperators
 

@@ -1403,7 +1403,7 @@ The API proves the following facts.
 - `X_k` is projective over `ℤ`, hence so is every closed subscheme of `X_k`, such as the closure `K̄`
   of Layer 7: the characters `χ^u`, `u ∈ P_k ∩ ℤ^k`, are sections of the line bundle `O(D_{P_k})` and
   define a closed immersion `X_k → ℙ^{N_k}_ℤ`, `N_k = |P_k ∩ ℤ^k| − 1`, compatible with base change
-  (supplier contract gap:toric-polytope-projective-embedding, with AnalyticToricGeometryPartII
+  (AnalyticToricGeometryPartII §0.11, with AnalyticToricGeometryPartII
   §§0.3 and 0.5).
 - The signed permutation group `{±1}^k ⋊ S_k` acts on `Σ_k` and on `X_k`, transitively on maximal
   cones, extending the action on `𝔾_m^k`.
@@ -1424,8 +1424,8 @@ The API proves the following facts.
   not adapted: its support function `|x| + |y|` is linear on each whole quadrant, not only on the
   chambers of `Σ₂`, so it gives a divisor on `X₂` that is not ample.
 
-*Needs:* §4.2; ShimuraCompactifications §§0.16–0.18; AnalyticToricGeometryPartII §§0.3, 0.5 and
-gap:toric-polytope-projective-embedding; Tau Ceti toric fans and cones as consumed by those
+*Needs:* §4.2; ShimuraCompactifications §§0.16–0.18; AnalyticToricGeometryPartII §§0.3, 0.5, 0.8
+and 0.11; Tau Ceti toric fans and cones as consumed by those
 sections.
 
 ### 6.2 A nondegenerate compactification of the moment potential
@@ -2653,7 +2653,7 @@ What is stated elsewhere is consumed by section:
   §§0.16–0.18 (toric schemes of finite fans over every commutative ring, properness by the support
   criterion and the integral toric boundary) supply the scheme geometry of the integral models;
   AnalyticToricGeometryPartII §§0.3 and 0.5 (character sections and toric line bundles over every
-  commutative ring) and its projective-embedding contract below supply their projectivity.
+  commutative ring) and §0.11 (the lattice-point projective embedding) supply their projectivity.
 - LefschetzPencilsAndVanishingCycles §§2.4–2.8 (ordinary quadratic points, their vanishing cycles and
   the Picard–Lefschetz formula), the Fresán–Sabbah–Yu discriminant computation in the Examples of
   Layer LPV.2, and §6.6 (vanishing cycles of an isolated singularity of a regular total space,
@@ -2935,12 +2935,14 @@ keeps the reductive-group Bessel constructions and the `F`-isocrystal companion 
 - §0.3 (the character module `S_A(D) = ⊕_{u ∈ W_Σ(D)} Aχ^u` of an invariant divisor over every
   commutative ring `A`, identified with global sections) and §0.5 (the line bundle `O(D)` on `X_{Σ,A}`
   of an integral invariant divisor on a regular fan, for every commutative ring `A`).
-- What AnalyticToricGeometryPartII must provide (gap:toric-polytope-projective-embedding): for a
-  full-dimensional lattice polytope `P ⊂ M_ℝ` whose normal fan `Σ_P` is regular, the invariant divisor
-  `D_P = Σ_ρ −min_{u ∈ P}⟨u, v_ρ⟩·D_ρ` and every commutative ring `A`, the sections `χ^u`,
-  `u ∈ P ∩ M`, of `O(D_P)` on `X_{Σ_P,A}` generate it and define a closed immersion
+- §0.8 (normal fans of lattice polytopes: for a full-dimensional lattice polytope `P ⊂ M_ℝ`, the
+  normal fan `Σ_P`, defined through `h_P(v) = min_{u ∈ P}⟨u, v⟩`, is a complete fan whose maximal
+  cones are the cones `σ_w` of the vertices `w` of `P`); §6.1 above identifies `Σ_{P_k}` with `Σ_k`.
+- §0.11 (for a full-dimensional lattice polytope `P ⊂ M_ℝ` whose normal fan `Σ_P` is regular, the
+  invariant divisor `D_P = Σ_ρ −min_{u ∈ P}⟨u, v_ρ⟩·D_ρ` and every commutative ring `A`, the sections
+  `χ^u`, `u ∈ P ∩ M`, of `O(D_P)` on `X_{Σ_P,A}` generate it and define a closed immersion
   `X_{Σ_P,A} → ℙ^{|P ∩ M| − 1}_A`, compatible with base change in `A`; in particular `X_{Σ_P,A}` is
-  projective over `A`.
+  projective over `A`).
 
 ### From TauCetiRoadmap.LefschetzPencilsAndVanishingCycles
 

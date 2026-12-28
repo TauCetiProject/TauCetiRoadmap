@@ -502,7 +502,7 @@ trace τ_A, since `τ_A(⟨ξ,η⟩_A)=⟨ξ,η⟩`, and the localisation of a f
 (Austad–Enstad 2020, Proposition 3.7). The image is not all of L²(M) in general. Prove that the
 B-norm `‖_B⟨ξ,ξ⟩‖^(1/2)` and the A-norm agree on S(M) (rieffel88 line 634, p. 273), so 𝓔 is also the
 B-completion.
-*Needs:* 3.3; HilbertModules H1, H3.
+*Needs:* 3.3; HilbertModules Layer 1, Layer 3.
 
 **Checks.**
 
@@ -524,7 +524,7 @@ a B–A imprimitivity bimodule, that the left action is a *-isomorphism `B≅K_A
 to `θ_(ξ,η)`, and that `𝓔⊗_A𝓔*≅B` and `𝓔*⊗_B𝓔≅A` with the pairings as evaluation maps (rieffel88
 line 639, Theorem 2.15, p. 273, for lattices). Prove that induction along 𝓔 takes the Schrödinger
 representation of A on L²(M) to that of B.
-*Needs:* 3.1, 3.3, 4.1; HilbertModules H2, H3.
+*Needs:* 3.1, 3.3, 4.1; HilbertModules Layer 2, Layer 3.
 
 **Checks.**
 
@@ -571,7 +571,7 @@ square root of the frame operator in S(D,β). A single window is not asserted. O
 forming a Parseval frame over L in the sense of `IsParsevalFrame` (`Σ_jΣ_(x∈L)|⟨π_xg_j,f⟩|²=‖f‖₂²`
 for every Schwartz f); the right A-frame condition over E and the Parseval condition over E are the
 same, because `π_e^*` is a unimodular multiple of `π_(−e)` and `E=−E`.
-*Needs:* 3.1, 4.2; HilbertModules H2; Mathlib `SchwartzMap`, `IsZLattice`, `contDiffAt_ringInverse`.
+*Needs:* 3.1, 4.2; HilbertModules Layer 2; Mathlib `SchwartzMap`, `IsZLattice`, `contDiffAt_ringInverse`.
 
 **Checks.**
 
@@ -614,7 +614,7 @@ for the induced trace). On `ℝ^k` this is `parsevalFrame_trace`: if Schwartz wi
 Parseval frame over L in the sense of `IsParsevalFrame`, then `Σ_j‖g_j‖₂²=ZLattice.covolume L`. A
 rescaling of the Haar measure of M by r>0 multiplies module vectors by `r^(−1/2)` and leaves
 `dim_A𝓔` unchanged.
-*Needs:* 5.1; HilbertModules H2.
+*Needs:* 5.1; HilbertModules Layer 2.
 
 **Checks.**
 

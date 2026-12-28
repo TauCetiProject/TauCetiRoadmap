@@ -505,11 +505,11 @@ character and `π^{K(M)} ≠ 0` is at most `c (M(H + 1))^A` ([FormalProof],
 ArithmeticLocallySymmetricSpaces ALS.5b.6 (for `K` totally real or CM), applied to the regular `L`-algebraic twist
 `π|det|^{(1−n)/2}`, the twist `π|det|` contributes to the cuspidal cohomology of the connected-compact locally symmetric space of level `K(3M)` with the coefficient system
 `ξ` determined by `λ`, which injects into its Betti cohomology (ALS.5b.5); by strong multiplicity one, distinct `π`
-give distinct Hecke eigensystems, so the number of `π` is at most the total dimension of that cohomology. ALS.2.4
+give distinct Hecke eigensystems, so the number of `π` is at most the total dimension of that cohomology. ALS.2.11
 gives a finite triangulation at the neat level `K(3)` whose cells lift with free action of `K(3)/K(3M)`, so the level
 `K(3M)` has `[K(3) : K(3M)] ≤ (3M)^{n²[K:ℚ]}` times as many cells, and the cohomology has dimension at most the number
 of cells times `dim ξ`. Weyl's dimension formula makes `dim ξ` polynomial in `H + 1`. This bounds the count for one
-weight; sum over the at most `(2H + 1)^{n[K:ℚ]}` weights `λ` with `|λ_{τ,i}| ≤ H`. *Needs:* ArithmeticLocallySymmetricSpaces ALS.1.5, ALS.2.4, ALS.5b.5, ALS.5b.6; AutomorphicFormsOnReductiveGroups §§5.2, 5.5; RepresentationTheory/LieHighestWeight Layer 6
+weight; sum over the at most `(2H + 1)^{n[K:ℚ]}` weights `λ` with `|λ_{τ,i}| ≤ H`. *Needs:* ArithmeticLocallySymmetricSpaces ALS.1.5, ALS.2.4, ALS.2.11, ALS.5b.5, ALS.5b.6; AutomorphicFormsOnReductiveGroups §§5.2, 5.5; RepresentationTheory/LieHighestWeight Layer 6
 (Weyl's dimension formula), or ClassicalGroups Layer 5 for `GL_n`.
 
 **Checks.**
@@ -1926,19 +1926,7 @@ place above `ℓ`, `b` odd, and every integer `n ≥ 0` with `n ≡ a mod 2`, th
 clauses (w1), (w2) of
 HeckeIdealsAndTaylorWilesRelations §3.13a(f);
 
-(e₀) (*the window at principal series components*) Let `M` be a totally complex number field, `n ≥ 1` and `Π` a cuspidal
-automorphic representation of `GL_n(𝔸_M)`. There is a real `t` such that at every finite place `w` at which `Π_w` has cuspidal
-support made of characters, no two of them with an unramified ratio of value `Nw` at a uniformiser, every character `ξ` of the
-support satisfies `(Nw)^{t−1/2} < |ξ(ϖ_w)| < (Nw)^{t+1/2}`. Conversely, these inequalities at `w`, for any `t`, exclude such a
-ratio ([FormalProof],
-`Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/LeviSmoothLocalization/WinUpDown.lean`
-(`UpperTheory.V.Z.ImaginaryQuadraticEtaCharacter.WinOf`),
-`Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/LeviSmoothLocalization/PrincipalSeriesMatching/NormAbsPowUnif.lean`
-(`UpperTheory.V.Z.ImaginaryQuadraticEtaCharacter.winOf`); for the converse,
-`Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/LeviSmoothLocalization/WinUpDown.lean`
-(`UpperTheory.V.Z.ImaginaryQuadraticEtaCharacter.WinUnl`),
-`Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/LeviSmoothLocalization/PrincipalSeriesMatching/WinUnl.lean`
-(`UpperTheory.V.Z.ImaginaryQuadraticEtaCharacter.winUnl`));
+(e₀) (*the window at principal series components*) is §3.24;
 
 (e₁) (*automorphy off one auxiliary place*) For each of the two summands `J_i`, with auxiliary place `v_i` of `L⁺`, and `ρ` as in
 (aut) whose point lies over `V(J_i)`: `ρ|_{G_L} ⊗ κ` is attached to a regular algebraic conjugate self-dual cuspidal
@@ -2152,7 +2140,7 @@ would then give `Q^{m_{v,i} − m_{v,j}}` absolute value `1`, against `m_{v,i} �
 characteristic polynomial, and a coset argument in rank four, using the ratio of order `> 4`, moves it into every nonempty open
 subset of `G_{L(μ_{ℓ^∞})}`.
 
-*Needs:* 3.14, 3.15, 3.16, 3.19, 3.22; IntegralIwasawaTheory §§3.4,
+*Needs:* 3.14, 3.15, 3.16, 3.19, 3.22, 3.24; IntegralIwasawaTheory §§3.4,
 5.6; ArithmeticGaloisDuality R02.5.1; ClassFieldTheory Layers 7, 11, 13; Chebotarev Layer 10;
 EndoscopicTransferAndUnitaryTraceComparison §6.26; PotentialAutomorphyInfrastructurePartII §§0.8, 0.9, 7.5 and HeckeIdealsAndTaylorWilesRelations §§3.13a, 4.2a, 9.9;
 AutomorphicGaloisRepresentationsPartII AG2.5, AG2.6; ModularityAndLanglandsExtensions §2.43.
@@ -2447,7 +2435,7 @@ change to `L` (PotentialAutomorphyInfrastructurePartII §0.9).
 (b′) (i)–(iv): the Galois representation of the eigenform of (b) and its ordinarity (PadicFamilies §§1.7, 1.8, 1.8a, 1.9);
 [FormalProof] deduces the plainness from the data of the ordinary eigenform (among them: the eigenvalues of `U_p` at the primes
 dividing the level are `ℓ`-adic units). (v) follows from two properties of the Frobenius eigenvalues `α, β` of `ρ` at `p ≠ ℓ`:
-`|α| < p|β|` (3.20(e₀)) and `|α|² ≠ p|β|²`; no bound of Ramanujan type is used ([FormalProof],
+`|α| < p|β|` (3.24) and `|α|² ≠ p|β|²`; no bound of Ramanujan type is used ([FormalProof],
 `Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/SymmetricPowerTransfer/UnlinkedHalfIntegral/UnlinkedHeckeRoots/SplitTwo.lean`
 (`UpperTheory.V.Z.Sym.Unl.adUnl`)).
 (d₁): `κ` is a continuous algebraic character of `G_L` with `κ(g)κ(cgc⁻¹) = (χ′η_Kθ_w)(g)⁻¹χ_ℓ(g)^{−(m+1)}`, unramified at the
@@ -2464,7 +2452,7 @@ at `P`, and with `a_w, a_w² ≠ |·|^{±1}` at `S₀` (above `ℓ` from the fla
 representation of `U₃` (BaseChangeAndGaloisRepresentationsForUnitaryGroups §§14.1, 16.1) is `ad⁰r₂ ⊗ χ_ℓ⁻¹`, which is therefore
 attached to a regular algebraic conjugate self-dual cuspidal `Π`, unramified outside `M′` and plain at a place of `S₀` that may be
 chosen at will above any place dividing `M′`; so at every finite place some cuspidal representation attached to `ad⁰r₂ ⊗ χ_ℓ⁻¹` is
-unramified or plain, and 3.20(e₀) gives the window at every place ([FormalProof],
+unramified or plain, and 3.24 gives the window at every place ([FormalProof],
 `Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/AdjointLiftTransferToUnitaryGroupTwo.lean`
 (`UpperTheory.V.Z.Sym.W.aboveWeight`),
 `Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/UfOfCharpoly.lean`
@@ -2506,7 +2494,7 @@ divides the level), which the same coset computation gives. The Deligne–Serre 
 places prime to the level, for two characters of finite order with `η₁η₂ = ω`; the congruences give `(η₁(w) − 1)(η₂(w) − 1) ≡ 0`
 there, so one of `η₁, η₂` is `≡ 1` at every idele (Artin reciprocity, ClassFieldTheory Layer 11, and Chebotarev Layer 10), and the
 eigenvalues at a place of `P` above `ℓ` and at a place above `ℓ` outside `P` then force `ω(w) ≡ 1` at one of them, against the
-hypothesis. *Needs:* 3.20(e₀), 3.23; ModularForms Layer 0 and Conventions; AlgebraicModularFormsAndSerreWeights §§1.2, 2.10, 2.15,
+hypothesis. *Needs:* 3.23, 3.24; ModularForms Layer 0 and Conventions; AlgebraicModularFormsAndSerreWeights §§1.2, 2.10, 2.15,
 2.1, 2.5–2.8 (q-expansions, integral Hecke operators and eigensequences on the integral cusp lattice), §5.10; GL2AutomorphicRepresentationsAndTransfer R16.1.6; NoncommutativeAndEquivariantIwasawa §F.5;
 ArithmeticLocallySymmetricSpaces ALS.F.6; AdelicAlgebraicGroups §4.2;
 DirichletPadicLFunctions §§0.4, 2.3, 2.4; PadicFamilies §§1.7, 1.8, 1.8a, 1.9; PotentialAutomorphyInfrastructurePartII §§0.8, 0.9;
@@ -2569,6 +2557,24 @@ AG2.0.
   unramified at the primes dividing `d_K`. Indeed `κ ∘ Ver` restricts to `χ_ℓ⁻¹` on `G_K` and takes the value `κ(c²) = 1` at complex
   conjugation, so it is `η_Kχ_ℓ⁻¹` (`χ_ℓ⁻¹` is odd), which is ramified at the primes of `d_K`, while `κ` unramified at `𝔭 | p` would make
   `κ ∘ Ver` unramified at `p`. This is why 3.16 asks only for order prime to `ℓ` on inertia away from `ℓ`.
+
+### 3.24 The window at principal series components
+
+Let `M` be a totally complex number field, `n ≥ 1` and `Π` a cuspidal
+automorphic representation of `GL_n(𝔸_M)`. There is a real `t` such that at every finite place `w` at which `Π_w` has cuspidal
+support made of characters, no two of them with an unramified ratio of value `Nw` at a uniformiser, every character `ξ` of the
+support satisfies `(Nw)^{t−1/2} < |ξ(ϖ_w)| < (Nw)^{t+1/2}`. Conversely, these inequalities at `w`, for any `t`, exclude such a
+ratio ([FormalProof],
+`Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/LeviSmoothLocalization/WinUpDown.lean`
+(`UpperTheory.V.Z.ImaginaryQuadraticEtaCharacter.WinOf`),
+`Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/LeviSmoothLocalization/PrincipalSeriesMatching/NormAbsPowUnif.lean`
+(`UpperTheory.V.Z.ImaginaryQuadraticEtaCharacter.winOf`); for the converse,
+`Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/LeviSmoothLocalization/WinUpDown.lean`
+(`UpperTheory.V.Z.ImaginaryQuadraticEtaCharacter.WinUnl`),
+`Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/LeviSmoothLocalization/PrincipalSeriesMatching/WinUnl.lean`
+(`UpperTheory.V.Z.ImaginaryQuadraticEtaCharacter.winUnl`)).
+
+*Needs:* the cited [FormalProof] development.
 
 ### Examples
 
@@ -4122,7 +4128,7 @@ SR.1.4 (Iwahori decompositions), SR.2.1 (smooth induction), SR.2.2 (Jacquet func
 ### From TauCetiRoadmap.ArithmeticLocallySymmetricSpaces
 
 ALS.F.6(i) (finite dimensionality of the automorphic forms of a fixed level, `K_∞`-types and infinitesimal-character ideal), in
-the route of 3.22(g); ALS.1.5 (Betti cohomology as group cohomology); ALS.2.4 (finite triangulation at a neat level, with free lifting to smaller normal levels); ALS.5b.5 (cuspidal cohomology injects into Betti cohomology); ALS.5b.6 (for `F` totally real or CM, regular algebraic cuspidal representations of `GL_n` contribute to cohomology).
+the route of 3.22(g); ALS.1.5 (Betti cohomology as group cohomology); ALS.2.11 (finite triangulation at a neat level, with free lifting to smaller normal levels); ALS.2.4 (finiteness of Betti cohomology from that cell structure); ALS.5b.5 (cuspidal cohomology injects into Betti cohomology); ALS.5b.6 (for `F` totally real or CM, regular algebraic cuspidal representations of `GL_n` contribute to cohomology).
 
 ### From TauCetiRoadmap.AutomorphicFormsOnReductiveGroups
 

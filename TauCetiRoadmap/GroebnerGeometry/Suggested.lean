@@ -20,7 +20,8 @@ uniqueness of reduced Gröbner bases `MonomialOrder.existsUnique_isReducedGroebn
 standard-monomial basis `MonomialOrder.IsGroebnerBasis.basisQuotient`, the elimination theorem
 `MonomialOrder.IsGroebnerBasis.comap_rename` (Layer 1); the binomial presentation of a toric
 ideal `TauCeti.toricIdeal_eq_span` and the implication from normality to saturation
-`AddSubmonoid.nsmulSaturation_inf_closure_eq` (Layer 2); the SAGBI criterion for a monic family
+`AddSubmonoid.nsmulSaturation_inf_closure_eq_self_of_isIntegrallyClosed_addMonoidAlgebra`
+(Layer 2); the SAGBI criterion for a monic family
 `MonomialOrder.isSAGBIBasis_range_iff_forall_exists_aeval_eq` (Layer 3).
 
 Headline theorems that are not statable at the pins:
@@ -59,7 +60,8 @@ noncomputable def weightInitialIdeal {σ k : Type*} [CommSemiring k] (w : σ →
 Proposition 7.25). Let `S` be a finitely generated submonoid of a finitely generated free abelian
 group `L` which is saturated in the subgroup it generates: every element of that subgroup with a
 positive multiple in `S` lies in `S`. Then the semigroup ring `k[S]` is integrally closed, for
-every field `k`. The converse is Tau Ceti's `AddSubmonoid.nsmulSaturation_inf_closure_eq`. -/
+every field `k`. Tau Ceti proves the converse in
+`AddSubmonoid.nsmulSaturation_inf_closure_eq_self_of_isIntegrallyClosed_addMonoidAlgebra`. -/
 theorem isIntegrallyClosed_addMonoidAlgebra_of_saturated {L : Type*} [AddCommGroup L]
     [Module.Free ℤ L] [Module.Finite ℤ L] (k : Type*) [Field k] (S : AddSubmonoid L)
     (hS : S.FG)

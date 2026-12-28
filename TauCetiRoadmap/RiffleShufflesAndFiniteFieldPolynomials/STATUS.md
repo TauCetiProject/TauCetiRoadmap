@@ -1,0 +1,37 @@
+<!--tauceti-status:v1 {"roadmap":"RiffleShufflesAndFiniteFieldPolynomials","to_sha":"1bdd5e16ef6a897e8ad9b7de873fcd610f6d9515","ts":"2026-12-22T04:43:58Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"1.1 (standardization classes as fundamental quasisymmetric polynomials) and 1.2 (the Bayer–Diaconis formula)","state":"partial"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","remaining":"4.1 expected fixed points (letter-removal count already in) and 4.2 the separation/total-variation bound after k shuffles","state":"untouched"}],"readme_sha":"6f7f34354db6fdf633f6f1ef9e222213e62c766a9aaa7f955a208faf493f3b7d","roadmap":"RiffleShufflesAndFiniteFieldPolynomials","to_sha":"1bdd5e16ef6a897e8ad9b7de873fcd610f6d9515"}-->
+# Status: RiffleShufflesAndFiniteFieldPolynomials
+
+This file documents the status of the RiffleShufflesAndFiniteFieldPolynomials roadmap up until `1bdd5e1` (2026-12-22T04:43:58Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layers 2 and 3 are done, and the summit is proved: the Gessel–Reutenauer bijection and the Diaconis–McGrath–Pitman theorem are both in the tree. Layer 1 is partial. The composition law is proved, but the Bayer–Diaconis formula and the quasisymmetric generating polynomial it rests on are not. Neither Layer 4 consequence is proved yet, though one counting lemma toward the fixed-point formula has landed.
+
+### Named results
+
+- **The Diaconis–McGrath–Pitman theorem.** Over a finite field with q elements, the cycle type of a q-shuffle of n cards, fixed points included, has the same law as the multiset of irreducible factor degrees of a uniformly random monic polynomial of degree n ([`TauCeti.Probability.riffleShuffle_partition_eq_factorDegrees`](https://taucetiproject.org/docs/TauCeti/Probability/RiffleShuffle/FactorDegrees.html#TauCeti.Probability.riffleShuffle_partition_eq_factorDegrees)).
+- **The Gessel–Reutenauer bijection.** The words of length n are in bijection with the multisets of Lyndon words of total length n. The bijection preserves letter counts and sends the cycle lengths of a word's standardization to the lengths of the Lyndon words ([`TauCeti.exists_equiv_lyndonMultiset`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Words/Lyndon/GesselReutenauer.html#TauCeti.exists_equiv_lyndonMultiset)).
+- **Shuffle cycles and Chen–Fox–Lyndon lengths.** Over any linearly ordered alphabet, the number of words whose standardization has cycle type μ equals the number whose Chen–Fox–Lyndon factorization has factor lengths μ. The alphabet size need not be a prime power ([`TauCeti.card_partition_standardize_eq_card_isCFLFactorization_map_length`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Words/Lyndon/GesselReutenauer.html#TauCeti.card_partition_standardize_eq_card_isCFLFactorization_map_length)).
+- **Irreducible polynomials versus Lyndon words.** Over a finite domain with q elements, the monic irreducible polynomials of degree d are as many as the Lyndon words of length d on q letters ([`Polynomial.ncard_monicIrreduciblesOfDegree_eq_card_isLyndon`](https://taucetiproject.org/docs/TauCeti/FieldTheory/Finite/Irreducible/Lyndon.html#Polynomial.ncard_monicIrreduciblesOfDegree_eq_card_isLyndon)). There is also a degree-preserving bijection between the two ([`TauCeti.Polynomial.exists_equiv_monicIrreducible_isLyndon`](https://taucetiproject.org/docs/TauCeti/FieldTheory/Finite/Irreducible/Lyndon.html#TauCeti.Polynomial.exists_equiv_monicIrreducible_isLyndon)).
+- **Shuffles compose by multiplying the number of piles.** An a-shuffle convolved with a b-shuffle is an ab-shuffle ([`TauCeti.Probability.riffleShuffle_mconv`](https://taucetiproject.org/docs/TauCeti/Probability/RiffleShuffle/Basic.html#TauCeti.Probability.riffleShuffle_mconv)).
+
+### Notable definitions and infrastructure
+
+- **Standardization of a word.** [`Tuple.standardize`](https://taucetiproject.org/docs/TauCeti/Data/Fin/Tuple/Standardize.html#Tuple.standardize) ranks the positions of a word by letter, breaking ties from left to right. Its multiplicativity drives the composition law. The Gessel–Reutenauer bijection reads its cycles along the stable sort.
+- **The q-shuffle as a measure.** [`TauCeti.Probability.riffleShuffle`](https://taucetiproject.org/docs/TauCeti/Probability/RiffleShuffle/Basic.html#TauCeti.Probability.riffleShuffle) is the image of the uniform law on words under standardization. Its mass on a set of permutations is a word count divided by qⁿ, and every counting argument in Layers 3 and 4 goes through this description.
+- **Multisets of Lyndon words.** [`TauCeti.LyndonMultiset`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Words/Lyndon/CFLFactorization.html#TauCeti.LyndonMultiset) collects the multisets of Lyndon words of total length n. Concatenating such a multiset in nonincreasing order is a bijection onto words, which is the Chen–Fox–Lyndon factorization read backwards. This is the common target of the Gessel–Reutenauer bijection and of the Layer 4 counts.
+
+### Roadmap coverage
+
+Layer 2 (2.1) and Layer 3 (3.1, 3.2 and 3.3) are done. In Layer 1, 1.3 is done, and 1.1 (a standardization class sums to a fundamental quasisymmetric polynomial) and 1.2 (the Bayer–Diaconis mass formula) are open: the tree has neither statement. Their prerequisites are now present, though. The tree has [fundamental quasisymmetric polynomials](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Quasisymmetric/Fundamental.html#TauCeti.fundamentalQuasisymmetric), their [monomial description](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Quasisymmetric/Fundamental.html#TauCeti.fundamentalQuasisymmetric_eq_sum_prod_X), a version indexed by descent sets, and [the descent set of a word](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/Descent.html#TauCeti.descentSet). No milestone of Layer 4 is proved. Neither the fixed-point expectation (4.1) nor the separation and total-variation bound (4.2) is in the tree. The only Layer 4 work so far is the letter-removal count for 4.1.
+
+## The frontier
+
+- **Expected fixed points (4.1).** This is now mostly assembly. The Gessel–Reutenauer bijection turns fixed points into one-letter Lyndon factors, and [the count of Lyndon multisets containing m copies of a letter](https://taucetiproject.org/docs/TauCeti/Combinatorics/Words/Lyndon/Multiplicity.html#TauCeti.LyndonMultiset.card_replicate_letterFactor_le_eq_pow) is in. What remains is summing over letters and m, then dividing by qⁿ.
+- **Standardization classes as fundamental quasisymmetric polynomials (1.1).** The inputs are all in the tree. What remains is the reindexing by w⁻¹ and the equivalence, for monotone words, between stability and strict steps at the descents of w⁻¹.
+- **The Bayer–Diaconis formula (1.2).** Evaluate 1.1 at all ones, then count weakly increasing maps with forced strict steps by multichoose. It is blocked only on 1.1.
+- **Separation and total variation after k shuffles (4.2).** The composition law is done, and the tree bounds total variation by separation distance ([`ProbabilityTheory.Kernel.tvDist_pow_apply_div_two_le_sepDist`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/Separation.html#ProbabilityTheory.Kernel.tvDist_pow_apply_div_two_le_sepDist)). The blocker is 1.2.

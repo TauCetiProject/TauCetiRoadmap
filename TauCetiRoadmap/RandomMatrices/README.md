@@ -264,7 +264,7 @@ and Sherman–Morrison–Woodbury are Mathlib's (`Matrix.invOf_fromBlocks₁₁_
 `Matrix.det_fromBlocks₁₁`, `Matrix.det_one_add_mul_comm`, `Matrix.add_mul_mul_inv_eq_sub`). Prove
 the resolvent identity, positivity and support statements, and uniform-integrability estimates from
 trace powers; take the Hermitian dilation of a rectangular matrix from SSP-D06. *Needs:* §1.1;
-SSP-D06; Tau Ceti resolvents and spectral measures; Mathlib `resolventTransform` and the block
+SpectralSubspacePerturbation §D.6; Tau Ceti resolvents and spectral measures; Mathlib `resolventTransform` and the block
 identities.
 
 **Checks.**
@@ -390,7 +390,7 @@ of `λ_max(∑ Yᵢ) ≥ (1+δ)μ_max` is at most `d[e^δ/(1+δ)^(1+δ)]^(μ_max
 probability of `λ_min(∑ Yᵢ) ≤ (1-δ)μ_min` is at most `d[e^(-δ)/(1-δ)^(1-δ)]^(μ_min/L)` for `0 < δ <
 1` (Tropp 2012, Theorem 1.1); `L = 0` is handled directly. Give rectangular Bernstein through the
 Hermitian dilation of SSP-D06. These are theorems under summand hypotheses, not consequences of an
-assumed matrix moment-generating-function estimate. *Needs:* §2.1; SSP-D06, SSP-D13; Mathlib matrix
+assumed matrix moment-generating-function estimate. *Needs:* §2.1; SpectralSubspacePerturbation §D.6, SpectralSubspacePerturbation §D.13; Mathlib matrix
 exponential and continuous functional calculus.
 
 **Checks.**
@@ -565,11 +565,11 @@ renormalization estimates (Bai 1999, Theorem 2.4; AGZ Theorem 2.1.21 is the i.i.
 of one infinite array, almost surely the empirical spectral measures converge weakly to
 `semicircleReal 0 1` (Bai 1999, Theorem 2.1). The real part of the mean is removed by the rank bound
 of §1.2. The imaginary part `ic S/√n`, where `S` has `+1` above the diagonal and `-1` below it, has
-full rank and eigenvalues `c cot((2k-1)π/2n)/√n`; the fewer than `4|c| n^{3/4}` of them that exceed
-`n^{-1/4}` in absolute value are removed by the rank bound, and the rest by the Lévy-distance form
-of Hoffman–Wielandt (Bai 1999, proof of Theorem 2.1, with Lemmas 2.2–2.3). The diagonal is removed
-by truncation at `ε√n`, the rank bound for the few large entries and the operator-norm bound for the
-rest. The centred case with a diagonal of finite second moment is T Theorem 2.4.2. No fourth moment
+eigenvalues `c cot((2k-1)π/2n)/√n` (including a zero eigenvalue when `n` is odd); at most
+`4|c| n^{3/4}` of them exceed `n^{-1/4}` in absolute value. Remove these by the rank bound and
+control the rest by the Lévy-distance form of Hoffman–Wielandt (Bai 1999, proof of Theorem 2.1,
+with Lemmas 2.2–2.3). Remove the diagonal by truncation at `ε√n`, the rank bound for the few large
+entries and the operator-norm bound for the rest. The centred case with a diagonal of finite second moment is T Theorem 2.4.2. No fourth moment
 is required for the global law. Provide the resolvent proof's self-consistency estimate, fluctuation
 bound, stability and uniqueness argument in the upper half-plane, and the identification with §3.3.
 *Needs:* §§4.1–4.2, 1.2, 3.2, 3.3.
@@ -678,7 +678,13 @@ Proposition 4.1.6, (4.1.6)), from the spectral change of variables of §5.2 for 
 Specialize it to the circular unitary ensemble: eigenangles in `[0,2π)` with density
 `((2π)^n n!)⁻¹ ∏_{i<j}|e^{iθᵢ}-e^{iθⱼ}|²` and independent Haar eigenflags. Prove complex Schur
 triangularization and the complex Ginibre joint eigenvalue density by the Schur change of variables
-with its triangular-coordinate Jacobian. Prove the HCIZ integral for Hermitian `A, B` and real `t`,
+with its triangular-coordinate Jacobian, in exchangeable form
+(`ginibreComplex_eigenvalue_density`): for `M` of law `ginibreComplex n n` (entries of
+`E|Mᵢⱼ|² = 1`), the eigenvalues numbered by an independent uniform permutation have density
+`ϕ_n(z) = (π^n ∏_{k=1}^n k!)⁻¹ e^{-∑|zᵢ|²} ∏_{i<j}|zᵢ-zⱼ|²` on `ℂⁿ`, that is
+`E F(λ₁, …, λ_n) = ∫ F ϕ_n` for every symmetric bounded measurable `F`
+(Khoruzhenko–Sommers, (18.2.3), after Ginibre).
+Prove the HCIZ integral for Hermitian `A, B` and real `t`,
 with continuous extensions at repeated eigenvalues and `t = 0`:
 `∫ exp(t tr(AUBU*)) dU = c_n t^(-n(n-1)/2) det[exp(t aᵢ bⱼ)] / (Δ(a)Δ(b))`, `c_n = 1!·2!⋯(n-1)!`,
 `Δ(a) = ∏_{i<j}(aⱼ-aᵢ)`, when `t ≠ 0` and both spectra are simple, and a separate nonsingular
@@ -690,6 +696,8 @@ rank-one formula. *Needs:* §5.2; RepresentationTheory/CompactGroups.
 - HCIZ, `n = 2`: as `t → 0`, `det ≈ t(a₂-a₁)(b₂-b₁)` and the right side tends to `c_2 = 1 = ∫ 1`;
   the opposite Vandermonde sign would give `-1`.
 - Complex Ginibre, `n = 1`: density `π⁻¹ e^{-|z|²}`.
+- Complex Ginibre, `n = 2`: `∫∫ e^{-|z₁|²-|z₂|²}|z₁-z₂|² = 2π² = π² · 1! · 2!`, so `ϕ_2` has mass
+  `1`.
 
 ### Examples
 
@@ -956,10 +964,11 @@ measurable, so for bounded Borel `B₁, …, B_m` the joint count law, the law o
 `P(N(B) = 0)`. Define the `k`-point correlation function relative to a reference measure `μ` by
 the factorial-moment identity
 `E ∏ⱼ N(Bⱼ)(N(Bⱼ)-1)⋯(N(Bⱼ)-kⱼ+1) = ∫_{B₁^{k₁}×⋯×B_m^{k_m}} ρ_k dμ^k` for pairwise disjoint
-`Bⱼ` and `k = ∑ kⱼ` (AGZ Definition 4.2.3 and Lemma 4.2.5(b)). Prove that when the counts have
-exponential moments the correlation functions determine the joint count law, since the
-generating function `E ∏ⱼ zⱼ^{N(Bⱼ)} = ∑_k ∏ⱼ (zⱼ-1)^{kⱼ}/kⱼ! · E ∏ⱼ N(Bⱼ)(N(Bⱼ)-1)⋯(N(Bⱼ)-kⱼ+1)`
-is then entire. Under `x ↦ c(x-a)`, `c > 0`, the counts
+`Bⱼ` and `k = ∑ kⱼ` (AGZ Definition 4.2.3 and Lemma 4.2.5(b)). When `E exp(η ∑ⱼ N(Bⱼ)) < ∞` for
+some `η > 0`, prove that the correlation functions determine the joint count law. The expansion
+of the generating function `E ∏ⱼ zⱼ^{N(Bⱼ)} = ∑_k ∏ⱼ (zⱼ-1)^{kⱼ}/kⱼ! · E ∏ⱼ N(Bⱼ)(N(Bⱼ)-1)⋯(N(Bⱼ)-kⱼ+1)`
+holds near `z = (1, …, 1)` and determines the generating function on the unit polydisc by analytic
+uniqueness. Under `x ↦ c(x-a)`, `c > 0`, the counts
 become `N'(B) = N(a + c⁻¹B)` and the correlation functions relative to Lebesgue measure become
 `ρ'_k(y) = c^(-k) ρ_k(a+y₁/c, …, a+y_k/c)`. Convergence of point processes in this roadmap means
 convergence of joint count laws on bounded Borel sets whose boundaries are Lebesgue-null, and of
@@ -1016,8 +1025,10 @@ Lemmas 1–2 and (1.14)) and AGZ §4.2.2, are outside this definition.
 
 For an accepted kernel `K` and pairwise disjoint relatively compact Borel `B₁, …, B_m`, a joint
 count law of `K` on `(B₁, …, B_m)` is a probability measure `P` on `ℕ^m` whose generating function
-is the Fredholm determinant: `∑_{k ∈ ℕ^m} P{k} ∏ⱼ zⱼ^{kⱼ} = det(I - ∑ⱼ (1-zⱼ) 1_{Bⱼ} K 1_{Bⱼ})`
-for `z ∈ ℂ^m` with every `|zⱼ| ≤ 1`. Prove that it is unique when it exists, since a probability
+is the Fredholm determinant `∑_{k ∈ ℕ^m} P{k} ∏ⱼ zⱼ^{kⱼ} = det(I + K_W M_g)`
+for `z ∈ ℂ^m` with every `|zⱼ| ≤ 1`. Here `W = ⋃ⱼ Bⱼ`, `K_W` is the restriction to `L²(W)`, and
+`M_g` multiplies by `g = ∑ⱼ (zⱼ-1) 1_{Bⱼ}`; the determinant retains the cross-window blocks of
+`K_W` (Soshnikov 2000, Theorem 2, (1.28)). Prove that it is unique when it exists, since a probability
 measure on `ℕ^m` is determined by its generating function on the closed unit polydisc, that its
 factorial moments are `∫_{B₁^{k₁}×⋯×B_m^{k_m}} det[K(xᵢ,xⱼ)] dμ^k` (so `det[K(xᵢ,xⱼ)]` are its
 correlation functions in the sense of §8.1), and that its void probability is
@@ -1057,6 +1068,9 @@ Part C; Tau Ceti `Matrix.det_gram_le_prod_norm_sq`.
   matrices and zero integral operator, yet `∫_{[0,1]} K(x,x) dx = 1`; its `det[K(xᵢ,xⱼ)]` are the
   correlation functions of the unit-rate Poisson process, whose void probability on `[0,1]` is
   `e^{-1} ≠ det(I-0) = 1`. Continuity of the kernel excludes it.
+- `K = φ⊗φ` with `‖φ‖ = 1`, with half the mass of `|φ|²` on each of two disjoint bounded windows:
+  exactly one point lies in their union, and the joint generating function is `(z₁+z₂)/2`.
+  Keeping only the two diagonal blocks would instead give `(1+z₁)(1+z₂)/4`.
 - `K = λ φ⊗φ` with `‖φ‖ = 1`: for `0 ≤ λ ≤ 1` the count law on `B` is Bernoulli(`λ∫_B φ²`),
   with `P(N(B)=0) = 1 - λ∫_B φ² = det(I-K_B)`; for `λ > 1` the contraction bound fails and
   `det(I-K) = 1-λ < 0` is the value at `z = 0` of no generating function.
@@ -1209,17 +1223,24 @@ singular diagonal is not treated as a continuous kernel. *Needs:* §§9.1–9.2.
 ### 9.4 Equilibrium measures and capacity
 
 Develop the variational characterization: the effective potential `V(x) - 2∫ log|x-y| dμ(y)` of the
-minimizer `μ` equals the equilibrium constant `C` for `μ`-almost every `x` and exceeds `C` at every
-`x` outside the support (AGZ Lemma 2.6.2(e), (2.6.9)–(2.6.10), printed p. 73). Define logarithmic
-capacity (AGZ, just before Lemma 2.6.2). For `V = x²/2` identify the minimizer as
+minimizer `μ` equals the equilibrium constant `C` for `μ`-almost every `x` and is at least `C` at
+every `x` outside the support (AGZ Lemma 2.6.2(e), (2.6.9)–(2.6.10), printed p. 73; see
+the [authors' errata](https://www.wisdom.weizmann.ac.il/~zeitouni/cormat.pdf#page=1), items 19–20).
+Define logarithmic capacity (AGZ, just before Lemma 2.6.2). For `V = x²/2` identify the minimizer as
 `semicircleReal 0 1` and evaluate its energy and normalization constants. *Needs:* §9.2, §3.3.
+
+This is the case `d = 1`, `s = 0` of the equilibrium problem with an external field of
+[CoulombAndRieszGases](../CoulombAndRieszGases/README.md), which owns the general problem (its
+§1.2): with its potential `V/2`, its energy is `E_V/2`, the minimizer of §9.2 is its equilibrium
+measure, the equilibrium constant here is twice its Frostman constant, and the sets of zero
+capacity here are its polar sets (`IsGasPolar 0`). Nothing here depends on it.
 
 **Checks.**
 
 - `∫ log|x-y| d semicircleReal 0 1 (y) = x²/4 - 1/2` on `[-2,2]`, so the effective potential of
   `V = x²/2` is the constant `1` there.
 - At `x = 3`, outside the support, the effective potential is
-  `1 + 3√5/2 - 2 log((3+√5)/2) ≈ 2.429 > 1`, the strict inequality of (2.6.10).
+  `1 + 3√5/2 - 2 log((3+√5)/2) ≈ 2.429 > 1`; the bound is strict in this Gaussian example.
 - The interval `[-2,2]` has capacity `1` (length over `4`); a point has capacity `0`.
 - `cap(cE) = c · cap(E)` for `c > 0`, so `cap [0,1] = 1/4`, and a finite set has capacity `0`;
   a capacity defined as the energy minimum itself, not its exponential, would not scale
@@ -1329,6 +1350,11 @@ Layers 0–5.
   Tau Ceti's `semicircleReal` and `marchenkoPastur`, the GUE, Ginibre and Haar carriers of
   Layer 5, and the free products, transforms of measures, Weingarten and expected-moment
   interface of Layer 6.
+- [CoulombAndRieszGases](../CoulombAndRieszGases/README.md) consumes §5.4 (the Ginibre eigenvalue
+  density, for its bridge `gasMeasure_eq_ginibreEigenvalueLaw` in its §2.2). Its §2.2 proves the
+  large deviation principle for Coulomb and Riesz gases in every dimension; its case `d = 1`,
+  `s = 0` (with `V_Serfaty = V/2`) agrees with §9.3, which stays the owner of the one-dimensional
+  statement, and §§9.3, 9.4 and 10.3 are Checks there.
 
 ## Scope and ownership
 
@@ -1432,6 +1458,9 @@ Owned elsewhere and consumed here:
 
 ### From Tau Ceti
 
+- Ginibre: `TauCeti.Probability.ginibreComplex`
+  (`TauCeti/Probability/RandomMatrices/Ginibre/Basic.lean`), for §5.4's exchangeable eigenvalue
+  density.
 - `TauCeti.Probability.empiricalMeasureOfFintype` and `empiricalMeasureOfFintype_toMeasure`
   (`TauCeti/Probability/Process/EmpiricalMeasure.lean`): the empirical probability measure of a
   nonempty finite family, with evaluation, integration, pushforward and measurability API.
@@ -1589,3 +1618,6 @@ Owned elsewhere and consumed here:
   [arXiv:math/0002099](https://arxiv.org/abs/math/0002099).
 - K. Johansson, *On fluctuations of eigenvalues of random Hermitian matrices*, Duke Math. J. 91
   (1998).
+- B. A. Khoruzhenko, H.-J. Sommers, *Non-Hermitian ensembles*, Chapter 18 of *The Oxford Handbook
+  of Random Matrix Theory*, Oxford University Press, 2011,
+  [arXiv:0911.5645](https://arxiv.org/abs/0911.5645).

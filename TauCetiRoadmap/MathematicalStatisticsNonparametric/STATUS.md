@@ -1,50 +1,54 @@
-<!--tauceti-status:v1 {"roadmap":"MathematicalStatisticsNonparametric","to_sha":"2843bb3f0450e701334fe1dddc734c847d207883","ts":"2026-12-09T17:58:42Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"chi-squared divergence (1.2) and its 1.4 bound; Hellinger data processing through Markov kernels (1.1)","state":"partial"},{"id":"Layer 2","remaining":"Hellinger forms of Le Cam (2.2) and Assouad (2.5), and Le Cam's n-sample version","state":"partial"},{"id":"Layer 3","remaining":"location/scale scores and locally most powerful rank tests (3.2); sections 3.3 to 3.6","state":"partial"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","remaining":"Sobolev ellipsoids, Pinsker's theorem, soft thresholding, the chi-bar-squared law and the detection boundary (6.2 to 6.6)","state":"partial"},{"id":"Layer 7","remaining":"convex-minorant form of the isotonic fit (7.1); isotonic risk (7.2), Grenander, Chernoff's law, log-concave MLE (7.3 to 7.5)","state":"partial"},{"id":"Layer 8","state":"untouched"}],"readme_sha":"2a50e8b820762dec09e5b5cbe237f8362fb462e81aa790eb18f9f745c032a149","roadmap":"MathematicalStatisticsNonparametric","to_sha":"2843bb3f0450e701334fe1dddc734c847d207883"}-->
+<!--tauceti-status:v1 {"roadmap":"MathematicalStatisticsNonparametric","to_sha":"02914fb202af6e52004f565026b67287c163bdb3","ts":"2026-12-21T17:13:38Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"Hellinger affinity data processing through Markov kernels (1.1); the Gaussian-mixture chi-squared identity (1.2); klDiv ≤ log(1 + χ²) (1.4)","state":"partial"},{"id":"Layer 2","remaining":"Hellinger forms of Le Cam (2.2) and Assouad (2.5), and Le Cam's n-sample version","state":"partial"},{"id":"Layer 3","remaining":"Mann–Whitney, Kendall, Spearman, Kruskal–Wallis (3.3); Hodges–Lehmann (3.4); one-sample KS, Gnedenko–Korolyuk (3.5); limit laws (3.6); scores, LMP tests (3.2)","state":"partial"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","remaining":"local polynomial leave-one-out and equivalent kernel (5.4); all theorems of 5.1–5.3 and 5.5–5.9","state":"partial"},{"id":"Layer 6","remaining":"Sobolev ellipsoids (6.2), Pinsker's theorem (6.3), the chi-bar-squared law (6.5) and the detection boundary (6.6)","state":"partial"},{"id":"Layer 7","remaining":"convex-minorant form of the isotonic fit (7.1); isotonic risk (7.2), Grenander, Chernoff's law, log-concave MLE (7.3 to 7.5)","state":"partial"},{"id":"Layer 8","remaining":"eigen-expansions and trace norm (8.2), Karhunen–Loève (8.3), Hilbert Gaussian measures and CLT (8.4, 8.5), FPCA (8.6), functional regression (8.7)","state":"partial"}],"readme_sha":"f73265c544064d3bedfac1b1bbda41c6a24a27696965001fcf73f2ccb6c9f6a2","roadmap":"MathematicalStatisticsNonparametric","to_sha":"02914fb202af6e52004f565026b67287c163bdb3"}-->
 # Status: MathematicalStatisticsNonparametric
 
-This file documents the status of the MathematicalStatisticsNonparametric roadmap up until `2843bb3` (2026-12-09T17:58:42Z). There may have been subsequent updates.
+This file documents the status of the MathematicalStatisticsNonparametric roadmap up until `02914fb` (2026-12-21T17:13:38Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Le Cam's two-point method, Fano's method and Assouad's lemma are all in place, so the minimax lower-bound layer lacks only its Hellinger forms, and their inputs now exist. The Hellinger theory is complete except data processing, the chi-squared divergence is untouched, exact rank theory has its foundations but no classical statistics, and shape constraints have begun with isotonic least squares. Rank asymptotics, smoothing and functional data have not begun, and the Gaussian sequence model is only defined.
+**At a glance.** The minimax lower-bound layer is done apart from its Hellinger and `n`-sample forms: Le Cam's two-point method, Fano's method and Assouad's lemma are all proved. Divergences, exact rank theory, smoothing, the Gaussian sequence model, shape constraints and functional data are each partial. Rank and goodness-of-fit asymptotics (Layer 4) have not begun.
 
 ### Named results
 
-- **Le Cam's two-point bound**: if two parameters are `2s` apart, every estimator misses one of them by `s` with probability at least `(1 - tvDist/2)/2`. A Kullback–Leibler form follows ([`max_measure_ge_of_tvDist`](https://taucetiproject.org/docs/TauCeti/Statistics/Minimax/LeCam.html#TauCeti.max_measure_ge_of_tvDist), [`max_measure_ge_of_klDiv`](https://taucetiproject.org/docs/TauCeti/Statistics/Minimax/LeCam.html#TauCeti.max_measure_ge_of_klDiv)).
-- **Fano's method**: a test that guesses which of `M ≥ 2` laws produced the data errs with probability at least `1 - (I + log 2)/log M`. With Varshamov–Gilbert packings this becomes a lower bound on Mathlib's minimax risk ([`fano`](https://taucetiproject.org/docs/TauCeti/Statistics/Minimax/Fano.html#TauCeti.fano), [`minimaxRisk_ge_of_fano`](https://taucetiproject.org/docs/TauCeti/Statistics/Minimax/Fano.html#TauCeti.minimaxRisk_ge_of_fano)).
-- **Assouad's lemma**: over a cube of laws indexed by `ι → Bool`, every estimator has worst expected Hamming loss at least `card ι / 2` times the smallest testing affinity between neighbouring vertices. It also has a metric form ([`assouad`](https://taucetiproject.org/docs/TauCeti/Statistics/Minimax/Assouad.html#TauCeti.assouad), [`assouad_metric`](https://taucetiproject.org/docs/TauCeti/Statistics/Minimax/Assouad.html#TauCeti.assouad_metric)).
-- **The law of the ranks**: for an i.i.d. sample whose law has null singletons, the rank vector is uniform on permutations and independent of the order statistics. Under a symmetric law, the signs are fair coins independent of the absolute ranks ([`measure_rank_eq_perm`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/OrderStatistic/Ranks.html#MeasureTheory.Measure.measure_rank_eq_perm), [`measure_signs_absRank_eq`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/OrderStatistic/Ranks.html#MeasureTheory.Measure.measure_signs_absRank_eq)).
-- **The characterization of isotonic regression** (Robertson–Wright–Dykstra, Theorem 1.4.4): for positive weights on a finite linear order, the max–min formula over weighted block averages is the unique monotone weighted least-squares fit, and it equals the min–max formula ([`isMinOn_isotonicRegression`](https://taucetiproject.org/docs/TauCeti/Statistics/Nonparametric/Isotonic/Basic.html#TauCeti.isMinOn_isotonicRegression)).
+- **Fano's method**: a test that guesses which of `M ≥ 2` laws produced the data errs with probability at least `1 - (I + log 2)/log M`. With Varshamov–Gilbert packings this becomes a lower bound on Mathlib's minimax risk ([`minimaxRisk_ge_of_fano`](https://taucetiproject.org/docs/TauCeti/Statistics/Minimax/Fano.html#TauCeti.minimaxRisk_ge_of_fano)).
+- **Assouad's lemma**: over a cube of laws, every estimator's worst expected Hamming loss is at least `card ι / 2` times the smallest testing affinity between neighbours. Kullback–Leibler and metric forms are also proved ([`assouad`](https://taucetiproject.org/docs/TauCeti/Statistics/Minimax/Assouad.html#TauCeti.assouad)).
+- **The law of the ranks**: for an i.i.d. sample from a law with null singletons, the rank vector is uniform on permutations and independent of the order statistics ([`measure_rank_eq_perm`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/OrderStatistic/Ranks.html#MeasureTheory.Measure.measure_rank_eq_perm)).
+- **The null law of the Wilcoxon signed-rank statistic**: under a symmetric atomless law, `W⁺` is distributed as `∑ j B_j` with independent fair coins, so its mean is `n(n + 1)/4` and its variance `n(n + 1)(2n + 1)/24` ([`map_signedRankStatistic_pi`](https://taucetiproject.org/docs/TauCeti/Statistics/Nonparametric/SignedRank.html#MeasureTheory.Measure.map_signedRankStatistic_pi)).
+- **The soft-threshold oracle inequality** (Johnstone, Prop 8.8): in a finite Gaussian sequence model, soft thresholding at `σ√(2 log n)` has risk within a factor `2 log n + 1` of the ideal risk `σ² + ∑ min(θᵢ², σ²)` ([`soft_threshold_oracle`](https://taucetiproject.org/docs/TauCeti/Statistics/Nonparametric/GaussianSequence/SoftThreshold.html#TauCeti.soft_threshold_oracle)).
 
 ### Notable definitions and infrastructure
 
-- **The testing affinity**: the least total error of a test, randomized or given by a Markov kernel, is `1 - tvDist/2`, and by Scheffé's identity this equals `∫ min(p, q)`. Le Cam and Assouad both reduce to it, and Le Cam's inequalities compare it with Hellinger distance ([`iInf_test_eq_one_sub_tvDist`](https://taucetiproject.org/docs/TauCeti/Statistics/Testing/Affinity.html#TauCeti.iInf_test_eq_one_sub_tvDist), [`sqHellinger_le_tvDist_le`](https://taucetiproject.org/docs/TauCeti/InformationTheory/Hellinger/TotalVariation.html#TauCeti.sqHellinger_le_tvDist_le)).
-- **Tensorization of the Hellinger affinity**: the affinity of products is the product of the affinities. As a result, `n` i.i.d. observations are at squared distance `2 (1 - (1 - H²/2)^n)`, and Gaussian sequence laws have affinity `exp(-‖θ - θ'‖²/(8ε²))`. These are the inputs to the sample and Hellinger forms of Le Cam and Assouad ([`sqHellinger_pi_const`](https://taucetiproject.org/docs/TauCeti/InformationTheory/Hellinger/Pi.html#TauCeti.sqHellinger_pi_const), [`hellingerAffinity_infinitePi_gaussianReal`](https://taucetiproject.org/docs/TauCeti/InformationTheory/Hellinger/Gaussian.html#TauCeti.hellingerAffinity_infinitePi_gaussianReal)).
-- **Ranks, linear rank statistics and exact scores**: the rank vocabulary comes with the exact mean and variance of `∑ cᵢ a(Rᵢ)`, which are the inputs to every classical rank statistic of 3.3 ([`rank`](https://taucetiproject.org/docs/TauCeti/Data/Fin/Tuple/Rank.html#TauCeti.rank), [`variance_linearRankStatistic`](https://taucetiproject.org/docs/TauCeti/Statistics/Nonparametric/LinearRankStatistic.html#MeasureTheory.Measure.variance_linearRankStatistic), [`exactScore`](https://taucetiproject.org/docs/TauCeti/Statistics/Nonparametric/LinearRankStatistic.html#TauCeti.exactScore)).
+- **The testing affinity**: the least total error of a test is `1 - tvDist/2`. Both Le Cam's method and Assouad's method reduce to this identity ([`iInf_test_eq_one_sub_tvDist`](https://taucetiproject.org/docs/TauCeti/Statistics/Testing/Affinity.html#TauCeti.iInf_test_eq_one_sub_tvDist)).
+- **Local polynomial regression**: the coefficients `(XᵀWX)⁻¹XᵀWY` are characterized by the normal equations and reproduce polynomials, with Nadaraya–Watson as degree zero. They are the base for the asymptotics of 5.5 and the cross-validation of 5.7 ([`localPolynomialCoeff`](https://taucetiproject.org/docs/TauCeti/Statistics/Nonparametric/Smoothing/LinearSmoother.html#TauCeti.localPolynomialCoeff)).
+- **The centered covariance operator** of a Hilbert-valued random element is positive and compact, has trace `E‖X - m‖²`, and carries `X - m` almost surely in the closure of its range. It feeds the eigen-expansions of Layer 8 ([`centeredCovariance_trace`](https://taucetiproject.org/docs/TauCeti/Probability/Moments/CenteredCovariance.html#TauCeti.centeredCovariance_trace)).
 
 ### Roadmap coverage
 
-- **Layer 1 (divergences)** is partial.
-  - The Kullback–Leibler complements (1.3) are done.
-  - The comparison inequalities (1.4) are done except the chi-squared bound.
-  - Hellinger (1.1) is done except data processing through Markov kernels. Only invariance under measurable embeddings exists.
-  - The chi-squared divergence (1.2) is untouched.
-- **Layer 2 (minimax lower bounds)** is done except the Hellinger forms of Le Cam and Assouad and Le Cam's `n`-sample version.
-- **Layer 3 (exact rank theory)** is partial.
-  - Section 3.1 is done.
-  - Section 3.2 is done apart from the scores of location and scale families and locally most powerful rank tests.
-  - Sections 3.3–3.6 are untouched.
-- **Layer 6** has only its set-up (6.1).
-- **Layer 7 (shape constraints)** is partial: 7.1 is done except the convex-minorant description of the fit, and 7.2–7.5 are untouched.
-- **Layers 4, 5 and 8** are untouched.
+- **Layer 1** is partial.
+  - Kullback–Leibler is done.
+  - Chi-squared lacks only the Gaussian-mixture identity.
+  - The comparisons lack only `klDiv ≤ log(1 + χ²)`.
+  - Hellinger lacks only data processing for the affinity through Markov kernels. A map form exists for the Hellinger integral ([`hellingerIntegral_le_hellingerIntegral_map`](https://taucetiproject.org/docs/TauCeti/InformationTheory/Hellinger/DataProcessing.html#TauCeti.hellingerIntegral_le_hellingerIntegral_map)).
+- **Layer 2** is done except the Hellinger forms of Le Cam and Assouad and Le Cam's `n`-sample version.
+- **Layer 3** is partial.
+  - 3.1 is done.
+  - 3.2 lacks location and scale scores and locally most powerful rank tests.
+  - 3.3 has the sign test and the signed-rank statistic, but not Mann–Whitney, Kendall, Spearman or Kruskal–Wallis.
+  - 3.5 has the full Cramér–von Mises target and a distribution-free two-sample Kolmogorov–Smirnov statistic. It lacks the one-sample statistic and Gnedenko–Korolyuk.
+  - 3.4 and 3.6 are untouched.
+- **Layer 5** is partial. In 5.4, Nadaraya–Watson, local polynomials and both leave-one-out results are done, while the local polynomial leave-one-out fit and the equivalent kernel are missing. A [kernel density estimator](https://taucetiproject.org/docs/TauCeti/Statistics/Nonparametric/KernelDensity.html#TauCeti.finiteKernelDensityEstimator) is defined, but none of the theorems of 5.1–5.3 or 5.5–5.9 is in the tree.
+- **Layer 6** is partial: 6.1 and 6.4 are done, while 6.2, 6.3, 6.5 and 6.6 are untouched.
+- **Layer 7** is partial: the isotonic fit is characterized, but its convex-minorant form and 7.2–7.5 are missing.
+- **Layer 8** is partial: 8.1 is done, and 8.2–8.7 are untouched, including the trace-norm form that the roadmap places in 8.2.
+- **Layer 4** is untouched.
 
 ## The frontier
 
-- **Hellinger forms and samples of Le Cam and Assouad (2.2, 2.5)**: all the inputs are now present, namely Le Cam's Hellinger–total-variation inequality and the `n`-sample Hellinger formula. The Kullback–Leibler sample version needs only the existing finite tensorization.
-- **Classical rank statistics (3.3)**: this covers the Wilcoxon signed-rank null law and the null moments of Mann–Whitney, Spearman and Kruskal–Wallis, all of which follow from 3.1 and 3.2. Kendall's tau also needs Foundations' U-statistics.
-- **The risk of isotonic regression (7.2), and the convex minorant (7.1)**: the `n^{-2/3}` minimax lower bound needs only the metric Assouad lemma and 7.1, both of which are in place. The upper bound goes through Kolmogorov's maximal inequality.
-- **Hellinger data processing (1.1)**: monotonicity of the affinity under Markov kernels. The README's route uses conditional Cauchy–Schwarz.
-- **The chi-squared divergence (1.2)**: this covers products, Gaussian laws, the Gaussian-mixture identity used by the detection boundary of 6.6, and the chi-squared bound of 1.4.
+- **The remaining classical rank statistics (3.3)**: the null moments of Mann–Whitney, Spearman and Kruskal–Wallis follow from 3.1 and 3.2. Kendall's tau also needs U-statistics, and [`uStatistic`](https://taucetiproject.org/docs/TauCeti/Statistics/Samples/UStatistic.html#TauCeti.uStatistic) is now in the tree.
+- **Hodges–Lehmann (3.4)**: Tukey's identity and the crossing characterization need only the signed-rank statistic, which is now in place.
+- **The rest of 3.5**: the one-sample Kolmogorov–Smirnov statistic, its order-statistic formula and distribution-freeness, and the Gnedenko–Korolyuk formula that 3.6 needs. The roadmap expects `ksStatistic` from Foundations, and the tree index has no such declaration.
+- **Finishing 5.4, then 5.5**: the local polynomial leave-one-out fit and the equivalent kernel, then the bias–variance expansions.
+- **Eigen-expansions (8.2)**: the spectral expansion of a compact positive operator and the trace-norm form of the covariance operator, the gateway to Karhunen–Loève.

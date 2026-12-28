@@ -293,7 +293,7 @@ group. Products of smooth `S`-schemes are smooth, so multiplication, inverse and
 identity are extensions in the sense of 1.3, and the group axioms and the compatibility of
 homomorphisms follow from `hom_ext`. A generic isogeny extends to a homomorphism of models; it is
 not asserted to extend to a finite flat morphism. *Needs:* 1.3, 1.4;
-`AbelianSchemesAndArithmeticModuli:A0.1–A1` for the abelian-variety and abelian-scheme carriers over a
+`AbelianSchemesAndArithmeticModuli:A0.1–A0.3, A1` for the abelian-variety and abelian-scheme carriers over a
 base and the group objects of `Over S`; Mathlib `GrpObj`, `IsCommMonObj`.
 
 **Checks.**
@@ -389,7 +389,7 @@ quasi-compactness and bijective restriction for every smooth test scheme.
 ### 1.8 Abelian schemes are Néron models
 
 Prove `AbelianSchemeModel`: an abelian scheme `𝒜` over `S` (smooth proper group scheme with
-geometrically connected fibres, `AbelianSchemesAndArithmeticModuli:A0.1–A1`) satisfies the Néron
+geometrically connected fibres, `AbelianSchemesAndArithmeticModuli:A0.1–A0.3, A1`) satisfies the Néron
 mapping property, hence is the marked Néron model of its generic fibre
 (Bosch–Lütkebohmert–Raynaud, §1.2, Proposition 8, p. 15). The proof is the extension theorem for
 rational maps from a smooth `S`-scheme into an abelian scheme over the connected Dedekind
@@ -397,7 +397,7 @@ base, supplied by AbelianSchemesAndArithmeticModuli A1.8 (Weil's extension theor
 followed by 1.4. Define `GoodReduction` of `A` at a closed point
 `s` as the existence of an abelian scheme over the local ring at `s` with generic fibre
 `A`; it is not the equation-level predicate of EllipticCurves, and 6.5 proves the comparison.
-*Needs:* 1.4; AbelianSchemesAndArithmeticModuli A0.1–A1.2 (abelian schemes, pointed
+*Needs:* 1.4; AbelianSchemesAndArithmeticModuli A0.1–A0.3, A1.1–A1.2 (abelian schemes, pointed
 rigidity), A1.8 (Weil extension over a connected Dedekind base).
 
 *Lean:* `HasGoodModel` in `Suggested.lean` is this predicate over a discrete valuation ring,
@@ -429,7 +429,7 @@ property; the gluing spreads each local model and its marking to an open neighbo
 and their cocycle condition, and checks the mapping property locally on the finite open cover
 (Bosch–Lütkebohmert–Raynaud, §1.4, Proposition 1 and Theorem 3, pp. 18–20). Apply it to the ring
 of integers and the rings of `S`-integers of a number field. *Needs:* 1.4, 1.7, 1.8;
-`AbelianSchemesAndArithmeticModuli:A0.1–A1`; Mathlib `AlgebraicGeometry.Scheme.OpenCover`, `Scheme.GlueData`.
+`AbelianSchemesAndArithmeticModuli:A0.1–A0.3, A1`; Mathlib `AlgebraicGeometry.Scheme.OpenCover`, `Scheme.GlueData`.
 
 *Lean:* `DedekindExistence` in `Suggested.lean` states the resulting global existence theorem
 for every connected Dedekind scheme and abelian variety over its function field. The base is
@@ -482,7 +482,7 @@ variety `𝒜_s`; that an `S`-flat closed subscheme of `𝒜` smooth over `S` is
 generic fibre, so good reduction of `H` over `S` is the same as the extension of `H` to a smooth
 relative divisor of `𝒜/S`; and that good reduction of `H` at `s` depends only on `H ⊆ A` and
 the local ring at `s`, not on `S` (uniqueness of the model, 1.4 and 1.8). *Needs:* 1.4, 1.8, 1.9;
-`AbelianSchemesAndArithmeticModuli:A0.1–A1`; FiniteFlatGroupsAndIntegralPadicHodgeTheory
+`AbelianSchemesAndArithmeticModuli:A0.1–A0.3, A1`; FiniteFlatGroupsAndIntegralPadicHodgeTheory
 §R07.1.20; AlgebraicModuliForArithmeticGeometry §5.4; Mathlib `AlgebraicGeometry.Scheme.Hom.image`,
 `Scheme.Hom.imageι`, `Scheme.Hom.smoothLocus`, `AlgebraicGeometry.Smooth`, `Flat`;
 Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier`
@@ -592,7 +592,7 @@ affine charts.
 
 ### Dependencies
 
-Mathlib's scheme-morphism classes and `Over.pullback`; `AbelianSchemesAndArithmeticModuli:A0.1–A1`
+Mathlib's scheme-morphism classes and `Over.pullback`; `AbelianSchemesAndArithmeticModuli:A0.1–A0.3, A1`
 for abelian schemes over a base; SchemeAndStackFoundations §§0.16, 0.20–0.21 (excellent rings) and §§4.11–4.13
 (modifications) for 1.7; ReductiveGroupsPartII RG2.3.2 is a sibling, not an input: its
 locally-finite-type Néron models of tori share the mapping property of 1.1 and are compared with
@@ -1200,9 +1200,9 @@ recovered from it, consume the dual Raynaud extensions, their torsion sequences 
 from 3.13–3.14 (`RaynaudExtension.dual_abelian`, `RaynaudOneMotive.torsion_exact` and
 `RaynaudOneMotive.dual`). Those subsections need only 2.4 and 3.1, so they are built before
 this one, and 3.7–3.12 after it.
-*Needs:* 3.5, 3.13, 3.14; `AbelianSchemesAndArithmeticModuli:A3` and A4.1 for Cartier duality
+*Needs:* 3.5, 3.13, 3.14; `AbelianSchemesAndArithmeticModuli:A3` and AbelianSchemesAndArithmeticModuli §A4.1 for Cartier duality
 and the integral Weil pairing `AbelianTate.dualPairing`, with its Galois packaging in
-`ArithmeticGaloisRepresentations:§§6.1–6.2`; A4.5 for transitions; SchemeAndStackFoundations §1.1
+`ArithmeticGaloisRepresentations:§§6.1–6.2`; AbelianSchemesAndArithmeticModuli §A4.5 for transitions; SchemeAndStackFoundations §1.1
 (flat descent).
 
 **Checks.**
@@ -1949,7 +1949,7 @@ is the curried pairing itself, quotient classes have kernel `range(u♯)`, and
 `rankOne n y x = n*y*x`. This last arithmetic definition permits `n = 0`, unlike
 the finite discriminant-group contract of the symmetric integral-lattice supplier;
 its coefficient is `n`, whereas that supplier's rank-one form has coefficient `2m`. *Needs:* 2.4, 3.13; `AbelianSchemesAndArithmeticModuli:A2` (dual abelian variety and Poincaré biextension),
-A3 (finite flat torsion and Cartier duality), A4.5 (the full BT tower);
+AbelianSchemesAndArithmeticModuli Layer A3 (finite flat torsion and Cartier duality), AbelianSchemesAndArithmeticModuli §A4.5 (the full BT tower);
 the dual `1`-motive data of 3.14; EtaleCohomologyFoundations §F.3a for the general-trait
 inertia, twist and tame character, identified with the Galois and coefficient carriers of 3.5.
 
@@ -2152,21 +2152,21 @@ changes the rational value by an integer), `zero_left`, `zero_right`, `functoria
 (`⟨f_* a, b⟩_B = ⟨a, (f^∨)_* b⟩_A`) and `good` (good reduction has the zero pairing on zero
 groups). Perfectness beyond the semistable case is not asserted. At the lattice level construct `LatticePairing.discriminantPairing` for finite free
 `ℤ`-modules `X,Y`, an integral pairing `u : Y →ₗ[ℤ] X →ₗ[ℤ] ℤ`, an injective adjoint
-`u♯` and finite cokernel. Its intended signature is
+`u♯` and finite cokernel. Its signature is
 `componentGroup u →+ (componentGroup u.flip →+ AddCircle (1 : ℚ))`, where the second
-cokernel uses the transpose and no symmetry of `u` is assumed. This construction and
-its comparison are README targets. Its defining evaluation theorem is
+cokernel uses the transpose and no symmetry of `u` is assumed. Its comparison is a
+README target. Its defining evaluation theorem is
 `discriminantPairing_mk`: if `u♯ y = m a` with `m ≠ 0`, the value on the specified functional
 classes `[a], [b]` is `b(y)/m` modulo `ℤ`. The rank-one classes `rankOneClass n r` and
 `rankOneDualClass n s` are the classes of the functionals `x ↦ r x` and `y ↦ s y`; their API gives zero
 at representative zero, equality after adding `n`, and nonvanishing of the class of
 `1` for `n > 1`, using Mathlib's quotient operations. In particular,
-`discriminantPairing_rankOne` gives `rs/n` for `n > 0`;
-`discriminantPairing_zero_left` and `zero_right` state vanishing on either zero class.
-`LatticePairing.exists_discriminantPairing` states existence of the biadditive pairing with
-this evaluation formula and bijective adjoint maps in both directions.
-`LatticePairing.discriminantPairing_perfect` states perfectness of the chosen pairing.
+`discriminantPairing_rankOne` gives `rs/n` for `n > 0`. The pairing vanishes on either
+zero class, both of its adjoints being additive. The biadditive pairing with this evaluation
+formula exists, and its adjoint maps in both directions are bijective: the pairing is perfect.
 These statements use the same injectivity and finite-cokernel hypotheses. *Needs:* 4.3, 4.5.
+
+*In Tau Ceti:* `TauCeti.LatticePairing.discriminantPairing`, `TauCeti.LatticePairing.discriminantPairing_mk`, `TauCeti.LatticePairing.bijective_discriminantPairing`, `TauCeti.LatticePairing.bijective_discriminantPairing_flip` (perfectness, for reflexive `X` and `Y`, which finite free modules are), `TauCeti.LatticePairing.discriminantPairing_rankOne`, `TauCeti.LatticePairing.rankOneClass`, `TauCeti.LatticePairing.rankOneDualClass`, `TauCeti.LatticePairing.rankOneClass_eq_zero_iff`, `TauCeti.LatticePairing.rankOneClass_eq_iff`, `TauCeti.LatticePairing.rankOneDualClass_eq_zero_iff`, `TauCeti.LatticePairing.rankOneDualClass_eq_iff`.
 
 The sign is fixed by Werner’s comparison, not by Theorem 11.5 alone. In Werner’s
 notation, the positive valuation form gives a Yoneda class map `σ`, and the connecting
@@ -2506,6 +2506,33 @@ correspondences) and HilbertModularVarietiesAndShimuraCurves R18.5.17–R18.5.18
 these general targets. SerreWeightAndLevelOptimisation §§2.6–2.10 consumes the one-place
 and two-place interfaces (4.14 and 6.0a). These are downstream realizations and applications; this
 roadmap takes none of them as a prerequisite.
+
+### 4.15 Perfectness of Grothendieck's pairing over a finite residue field
+
+Let `R` be a complete discrete valuation ring with fraction field `K` and finite residue field
+`k`, `A` an abelian variety over `K` with dual abelian variety `A^∨`, and `Φ_A`, `Φ_{A^∨}` the
+component groups of their Néron models (2.2). Prove that Grothendieck's pairing of 4.6 on the
+geometric component groups, `Φ_A(k̄) × Φ_{A^∨}(k̄) → ℚ/ℤ`, is perfect, with no semistability
+hypothesis: its adjoint maps `Φ_A(k̄) → Hom(Φ_{A^∨}(k̄), ℚ/ℤ)` and
+`Φ_{A^∨}(k̄) → Hom(Φ_A(k̄), ℚ/ℤ)` are isomorphisms. By the Galois equivariance of 4.6 the first
+is then an isomorphism of `Gal(k̄/k)`-modules, `σ` acting on a homomorphism `f` by
+`(σf)(x) = f(σ⁻¹x)`, and `#Φ_A(k̄) = #Φ_{A^∨}(k̄)`. For semistable `A` this is the perfectness
+proved in 4.6; for general `A` the statement is taken from the literature and is not derived in
+this section (Lorenzini, *Torsion and Tamagawa numbers*, the paragraph before Proposition 4.3,
+p. 2032, where it is credited to McCallum). For complete `R` with finite residue field this
+section thus drops the semistability hypothesis that the introduction to this layer places on
+its pairing statements and 4.6 on perfectness. *Needs:* 2.2, 4.6.
+
+**Checks.**
+
+- For `p ≥ 5` the curve `y² = x³ + p²` over `ℚ_p` has additive reduction of Kodaira type IV
+  (`v_p(Δ) = 4`), so `Φ_E(k̄) = ℤ/3`. With `E = E^∨` through the principal polarisation, the
+  statement says that the pairing is `(a, b) ↦ ±ab/3`; the zero pairing, which nothing in 4.6
+  rules out for this curve, fails it.
+- Perfectness concerns the geometric groups only. For non-split multiplicative reduction of type
+  `I₄`, Frobenius acts on `Φ_E(k̄) = ℤ/4` by `a ↦ −a`, so `Φ_E(k) = {0, 2}`, and the pairing
+  `(a, b) ↦ ab/4` takes the value `4/4 ≡ 0` at `(2, 2)`: its restriction to `Φ_E(k) × Φ_E(k)`
+  is zero. A variant asking for perfectness on rational component groups is false here.
 
 ### Examples
 
@@ -3078,10 +3105,9 @@ configurations above, `χ(X_k̄) = m − 1 + ε(E)`
 (Milne, *Étale Cohomology*, Ch. III, §4, the Kummer sequence and Picard groups;
 Saito 1988, §1; Liu 1994, Introduction, p. 51).
 *Needs:* 5.3a–5.3b; ArithmeticGaloisRepresentations §6.1 (elliptic Tate comparison)
-and §3.4 (conductor duality); EtaleCohomologyFoundations §F.0
-`universalHomeomorphismEtaleEquivalence`, §F.1 `finiteCoefficientCohomology`,
-§F.3 `etaleFiniteness`, and §F.4 `classicalAdicRealization`,
-`rationalAdicRealization`, `adicFiniteness`; AbelianSchemesAndArithmeticModuli
+and §3.4 (conductor duality); EtaleCohomologyFoundations §F.0.4 (`universalHomeomorphismEtaleEquivalence`),
+§F.1 (`finiteCoefficientCohomology`), §F.3 (`etaleFiniteness`), §F.4.2 (`classicalAdicRealization`),
+§F.4.5 (`rationalAdicRealization`) and §F.4.4 (`adicFiniteness`); AbelianSchemesAndArithmeticModuli
 A3.5 and A4.1 (torsion pairing and Tate module).
 
 **Checks.**
@@ -3683,13 +3709,14 @@ Let `R` be a discrete valuation ring and `W` a minimal integral Weierstrass mode
 curve `E` over `K`. Prove `EquationGoodComparison`: Mathlib's `WeierstrassCurve.HasGoodReduction R W`
 (the multiplicative valuation of the discriminant is `1`, that is, `ord(Δ) = 0`; equivalently
 `hasGoodReduction_iff_isElliptic_reduction`) holds if and only if the smooth proper Weierstrass
-scheme of `W` over `R` (ModularCurves Layer 1 and `AbelianSchemesAndArithmeticModuli:A0.1–A1`) is an
+scheme of `W` over `R` (ModularCurves Layer 1 and `AbelianSchemesAndArithmeticModuli:A0.1–A0.3, A1`) is an
 abelian scheme, if and only if `E` has good reduction in the sense of 1.8; the scheme-level
 property is independent of the chosen minimal model (Bosch–Lütkebohmert–Raynaud, §1.5,
 pp. 20–23). The smooth-locus comparison 2.7 is stated over an arbitrary discrete valuation
 ring, so it is applied over `R` itself, with no passage to a larger residue field.
 *Needs:* 1.8, 2.7; Mathlib `WeierstrassCurve.HasGoodReduction`,
-`hasGoodReduction_iff_isElliptic_reduction`; EllipticCurves Layer 4; ModularCurves Layer 1.
+`hasGoodReduction_iff_isElliptic_reduction`; EllipticCurves Layer 4; ModularCurves Layer 1;
+AbelianSchemesAndArithmeticModuli §§A0.1 (abelian schemes) and A1.6 (relative elliptic equivalence).
 
 *Lean:* `EquationGoodComparison` in `Suggested.lean` states these equivalences for every DVR
 and minimal elliptic equation. It expresses the abelian-scheme model as an object of
@@ -3970,7 +3997,7 @@ a purely toric fibre has `B = 0` and is ordinary. Prove that the `p`-primary fin
 parts of 3.5 (through `p`-divisible groups, not inertia invariants) give the connected–étale
 decomposition of the `p`-divisible group of `B`. *Needs:* 2.3, 3.1, 3.5, 3.6;
 `AbelianSchemesAndArithmeticModuli:A4.5` (the connected–étale BT tower)
-and its ordinary specialisation in A4.10.
+and its ordinary specialisation in AbelianSchemesAndArithmeticModuli §A4.10.
 
 **Checks.**
 
@@ -4048,6 +4075,61 @@ asserted. *Needs:* 3.9a, 3.12; StableReduction Layer 7 (`HasNodalReduction`);
   `N^{4g²}`.
 - A curve already semistable at a valuation stays semistable after the extension.
 
+### 6.15 Local constancy in `p`-adic families
+
+Let `K` be a finite extension of `ℚ_p` with ring of integers `O`, maximal ideal `m` and residue
+field `k`, let `X` be a smooth `K`-variety, `A → X` an abelian scheme with a polarisation `λ`,
+`x ∈ X(K)` and `N, n ≥ 1`. Prove that `x` has an open neighbourhood `U` in `X(K)`, for the
+`p`-adic topology, such that every `y ∈ U` satisfies:
+
+- `A_y[N] ≅ A_x[N]` as `Gal(K̄/K)`-modules, by an isomorphism carrying the Weil pairing of `λ_y`
+  to that of `λ_x`;
+- for every prime `ℓ ≠ p`, the Frobenius-semisimplified Weil–Deligne representations of
+  `V_ℓ(A_y)` and `V_ℓ(A_x)` are isomorphic; so `A_y` has good, semistable or semistable ordinary
+  (as in 6.11, with `B` ordinary over `k`) reduction exactly when `A_x` does, with the same local
+  Euler factor, and with the same toric rank when they are semistable;
+- if `A` and `λ` extend to a polarised abelian scheme `𝒜` over a smooth `O`-scheme `𝒳` with
+  generic fibre `X`, `x ∈ 𝒳(O)` and `𝒜_x` has ordinary special fibre, then `y ∈ 𝒳(O)` with the
+  same reduction in `𝒳(k)`, and `𝒜_y[p^n] ≅ 𝒜_x[p^n]` as finite flat group schemes over `O`.
+
+No local constancy of `V_p(A_y)` is asserted. The first item is Krasner's lemma for the finite
+étale cover `A[N] → X` with its Weil pairing. The second is Kisin's local constancy (Kisin 1999,
+Theorem 5.1, cited by its locator) for one prime `ℓ₀ ≠ p`; it passes to every `ℓ ≠ p` through
+the common Frobenius-semisimple parameter over `ℚ̄` of 6.10, since Weil–Deligne representations
+that become isomorphic after an extension of scalars are already isomorphic (the Noether–Deuring
+theorem). Good and semistable reduction are read from the Weil–Deligne representation by 5.1 and
+3.11, the toric rank of a semistable fibre as the rank of its monodromy, and the Euler factor and
+the Frobenius polynomial of the abelian part of the special fibre, which decides its ordinarity,
+by 3.5 and the weights of 6.10. For the third, the residue disc of `x` in `𝒳(O)` is open and its
+points have special fibre `𝒜_{x,k}`; the Serre–Tate coordinate `q` of
+`AbelianSchemesAndArithmeticModuli:A4.9–A4.10`, descended from `k̄` to `k`, takes values in the
+group of `O`-points of the formal Serre–Tate torus, on whose characters Frobenius acts through the
+étale Tate modules of `𝒜_{x,k}` and its dual; it is given on the disc by convergent power series,
+and the class of `𝒜_y[p^n]` as an extension of its étale part by its multiplicative part is the
+image of `q(y)` modulo `p^n`-th powers in that group, which form an open subgroup. *Needs:* 3.5,
+3.11, 5.1, 6.10, 6.11; `AbelianSchemesAndArithmeticModuli:A3.2` (`A[N]` finite étale over `X`),
+AbelianSchemesAndArithmeticModuli §A3.7 (the Weil pairing of `λ`), AbelianSchemesAndArithmeticModuli §§A4.9–A4.10; Mathlib `IsKrasner.krasner` with
+`IsKrasner.of_completeSpace_of_normal` (Krasner's lemma).
+
+**Checks.**
+
+- For `p` odd and split Tate curves over `ℚ_p`, `E_p[p]` and `E_{p(1+p)}[p]` are not isomorphic:
+  their Kummer classes differ by `1 + p`, which is not a `p`-th power, and no power `p^a` with
+  `a` prime to `p` agrees with `p(1 + p)` modulo `p`-th powers. The neighbourhood depends on `N`.
+- For split Tate curves the ratio `log_p(q)/v_p(q)` is an isomorphism invariant of `V_p(E_q)`, and
+  it changes from `q` to `q(1 + p)`; `V_ℓ` is the same for both, and so is the Weil–Deligne
+  representation at `p` (6.10); only `V_p` changes, and `q(1 + p^r)` gives such pairs arbitrarily
+  close to `q`, so `V_p` itself is not locally constant.
+- For an ordinary elliptic curve `E₀` over `𝔽_p`, `p` odd, with unit Frobenius root `u`, Frobenius
+  acts on the character of the Serre–Tate torus by `u²`, and `u² ≠ 1` since `a_p = u + p/u` and
+  `|a_p| ≤ 2√p < p + 1`. The deformations over `ℤ_p` thus have coordinates `t ∈ 1 + pW(𝔽̄_p)`
+  with `σ(t) = t^{u²}` for the Frobenius `σ` of `W(𝔽̄_p)`, a group isomorphic to `ℤ_p` that
+  meets `1 + pℤ_p` only in `1`, and the class of `E[p]` is `t` modulo `p`-th powers in that
+  group. The canonical lift (`t = 1`, split `E[p]`) and a deformation whose coordinate generates
+  the group lie in one residue disc but have non-isomorphic `E[p]`, so the third item needs more
+  than the same special fibre; the untwisted coordinate `1 + p` gives a deformation over
+  `W(𝔽̄_p)`, not over `ℤ_p`.
+
 ### Examples
 
 The worked comparisons of this roadmap combines the layers on four examples, each under its own
@@ -4067,10 +4149,10 @@ good) is the `N = 3`, `k = 𝔽₂` instance used by the abelian-surface modular
 All earlier layers; ReductiveGroups Layer 4; EllipticCurves Layers 1 and 4; ModularCurves
 Layer 1; StableReduction Layer 7; SchemeAndStackFoundations §3.8;
 ArithmeticGaloisRepresentations §§2.1–2.5, 3.1–3.7, 6.1–6.2,
-§6.3 **The Tate curve**/**Local Euler factors**, §6.6 **Serre's wild bound**; `AbelianSchemesAndArithmeticModuli:A0.1–A1`,
+§6.3 **The Tate curve**/**Local Euler factors**, §6.6 **Serre's wild bound**; `AbelianSchemesAndArithmeticModuli:A0.1–A0.3, A1`,
 `A3`, `A4.4`; CrystallineCohomology CR.2.1, CR.2.3, CR.3.4;
 SmoothRepresentationsOfLocalGroups SR.5.2, `classical-llc-normalization`;
-Mathlib's Weierstrass reduction predicates and `IsPGroup` fixed-point theorems.
+Mathlib's Weierstrass reduction predicates and `IsPGroup` fixed-point theorems. Section 6.15 also uses `AbelianSchemesAndArithmeticModuli:A4.9–A4.10` and Mathlib's Krasner lemma `IsKrasner.krasner`.
 
 ## Downstream consumers
 
@@ -4118,6 +4200,10 @@ Mathlib's Weierstrass reduction predicates and `IsPGroup` fixed-point theorems.
   connected Néron torsors and localization (6.4b), isogenies and component defects (6.4c) and
   exact cotangents of semistable quotients (6.4d). Its Eisenstein-specific kernels, component maps,
   integral modular differential comparison and formal-immersion theorem remain with the consumer.
+- **LogicAndDefinabilityInNumberTheory** (Néron point counts of dual abelian varieties, its
+  §2.10): isogeny functoriality 2.5, the component pairing 4.6 and its perfectness over a finite
+  residue field 4.15.
+- **AbelianSurfacesModularity** (local points at 2 and 3): the local constancy of 6.15.
 
 ## Provenance
 
@@ -4323,7 +4409,7 @@ It leaves to other roadmaps, and consumes from them:
   The quotient by the period lattice belongs to 3.14 here; polarised algebraisation
   uses AbelianSchemesAndArithmeticModuli A4.8. Finite analytic isogeny quotients do not
   supply a quotient by an infinite lattice.
-- **AbelianSchemesAndArithmeticModuli** A0.1–A1 (abelian schemes over a base, rigidity, homomorphisms,
+- **AbelianSchemesAndArithmeticModuli** A0.1–A0.3, A1 (abelian schemes over a base, rigidity, homomorphisms,
   products), A2 (the dual abelian scheme and the Poincaré biextension) and A3 (finite flat
   torsion, isogenies and the Weil pairing), together with A4.1,
   A4.5, A4.3 and A4.2 (integral Tate modules, the minimal
@@ -4473,7 +4559,7 @@ lattice theory.
 
 ## Exact supplier contracts
 
-The library pins are Mathlib `1b1ccf4b` and Tau Ceti `2fd255d9`.
+The library pins are Mathlib `9a422c5b` and Tau Ceti `f98bd9c3`.
 Roadmap section contracts describe the requested mathematics independently of implementation.
 
 ### From Mathlib
@@ -4507,7 +4593,7 @@ on which the canonical morphism is an isomorphism; this is the input for 3.3.
 
 The declarations listed under "Already in Tau Ceti" above, with these contracts:
 `TauCeti.AlgebraicGeometry.AbelianVariety` is over a field and supplies the generic fibre; abelian schemes over a
-base are `AbelianSchemesAndArithmeticModuli:A0.1–A1`. `TauCeti.Model` carries a flat finitely presented
+base are `AbelianSchemesAndArithmeticModuli:A0.1–A0.3, A1`. `TauCeti.Model` carries a flat finitely presented
 model with a generic-fibre marking over `Spec R`; `Model.subsingleton_iso` needs a separated
 target; `ext_of_genericFiberι_eq` needs a flat source and a separated target over `Spec R`.
 `componentGroupScheme` and `identityComponentSpec` require an affine finite-type group over an
@@ -4526,7 +4612,11 @@ the formal group. `tateCurve` is the Tate curve over `ℤ⟦q⟧`; `tateModuleGa
 the Galois representation on `T_ℓ(E)`.
 The abelian-variety carrier and base change are in
 `TauCeti/AlgebraicGeometry/AbelianVariety/Basic.lean`; its rigidity supplier is
-`TauCeti.AlgebraicGeometry.isMonHom_of_one_hom` in `AbelianVariety/Hom/Rigidity.lean`.
+`TauCeti.AlgebraicGeometry.isMonHom_of_one_hom` in `Rigidity/GroupScheme.lean`.
+The abelian-scheme carrier of AbelianSchemesAndArithmeticModuli A0.1 is
+`TauCeti.AlgebraicGeometry.AbelianScheme`, in `TauCeti/AlgebraicGeometry/AbelianScheme/Basic.lean`:
+a group object of `Over S` whose structure morphism is proper and smooth with geometrically
+connected fibres.
 `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`, in
 `TauCeti/AlgebraicGeometry/AbelianVariety/Isogeny/Basic.lean`, is the predicate that the underlying
 scheme morphism of a homomorphism is finite and surjective; it includes inseparable isogenies,
@@ -4542,7 +4632,7 @@ For a symmetric nondegenerate integral lattice, use
 `TauCeti.IntegralLattice.discriminantPairing` and `discriminantPairing_mk` in
 `TauCeti/LinearAlgebra/IntegralLattice/Discriminant/Bilinear.lean`;
 `TauCeti.IntegralLattice.rankOneClass` and `TauCeti.IntegralLattice.discriminantPairing_zsmul_rankOneClass`
-in `TauCeti/LinearAlgebra/IntegralLattice/RankOne.lean` pin the positive rank-one
+in `TauCeti/LinearAlgebra/IntegralLattice/RankOne/Discriminant.lean` pin the positive rank-one
 value `kl/(2m)` modulo integers for `m : ℤ` with `m ≠ 0`: its lattice is `⟨2m⟩`,
 not `⟨m⟩`. Thus at `m = 2` its generator has self-pairing `1/4`, whereas the scalar
 pairing `rankOne 5` in 4.3 has coefficient `5` and inverse value `1/5`.
@@ -4689,7 +4779,8 @@ finitely presented and universal-global-functions hypotheses; §§C3.2f.1–C3.2
 `picardZeroSheaf` and `picardZeroCriterion` for fibrewise Picard identity components. Sections 3.8–3.9 here
 establish the stronger separated semi-abelian curve case and its Néron comparison.
 AbelianSchemesAndArithmeticModuli A0.1 supplies abelian schemes over bases, A1 supplies
-products and rigidity, A2 supplies dual abelian schemes and Poincaré biextensions,
+products and rigidity, and its A1.6 the equivalence between abelian schemes of relative dimension
+one and elliptic curves over a base, used in 6.5; A2 supplies dual abelian schemes and Poincaré biextensions,
 and A3 supplies isogenies, finite flat quotients, Cartier-dual kernels and Weil pairings.
 Its A4.1, A4.2, A4.3, A4.5 and A4.10 supply integral Tate modules, universal vector
 extensions, degree-one de Rham cohomology, Barsotti–Tate towers and ordinary coordinates,
@@ -4697,7 +4788,7 @@ with the prime-to-characteristic and henselian/perfect-field restrictions stated
 Its A4.4 `exteriorCohomology` supplies `H^n_ét(A, ℤ_ℓ) ≅ Λ^n H¹_ét(A, ℤ_ℓ)` over an
 algebraically closed field, naturally in `A`, for 6.10; its A6.5 `poincareReducibility`
 supplies Poincaré complete reducibility over an arbitrary field, imperfect fields
-included, for 3.10.
+included, for 3.10. Section 6.15 uses A4.9 and A4.10 for the Serre–Tate coordinates of ordinary deformations.
 
 Tate modules and Weil pairings have one carrier. For an abelian variety `A` over a field `K`
 and a prime `ℓ ≠ char K`, the Tate module is AbelianSchemesAndArithmeticModuli A4.1's
@@ -4874,6 +4965,9 @@ formulas are consumed from FreeGroupsAndLimitGroups §2.2a.
 - A. Werner, *On Grothendieck’s pairing of component groups in the semistable reduction case*,
   J. reine angew. Math. 486 (1997), 205–215: §§3–5, pp. 209–214, Proposition 5.1,
   pp. 213–214; [public scan](https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0486/LOG_0012.pdf).
+- D. Lorenzini, *Torsion and Tamagawa numbers*, Annales de l'Institut Fourier 61 (2011),
+  1995–2037; [public text](https://aif.centre-mersenne.org/item/10.5802/aif.2664.pdf): the
+  paragraph before Proposition 4.3, p. 2032, for 4.15.
 - X. Yuan and S.-W. Zhang, *On the averaged Colmez conjecture*, Annals of Mathematics 187
   (2018), 533–638: §1.1 (p. 534), §2.3 (pp. 549–550); and their Erratum, Annals of Mathematics
   198 (2023), 867–878 (author version of 18 December 2022, pp. 1–2).
@@ -4956,3 +5050,5 @@ formulas are consumed from FreeGroupsAndLimitGroups §2.2a.
   1976, §I, Theorem 1, for the determinant-line construction of 5.3d.
 - P. Deligne, *Le discriminant d'une courbe*, Appendix 3 to *Lettre à Quillen*,
   for the discriminant section in 5.3d–5.3e.
+- M. Kisin, *Local constancy in p-adic families of Galois representations*, Math. Z. 230 (1999),
+  569–593, DOI 10.1007/PL00004706: Theorem 5.1, for 6.15, cited by its locator.

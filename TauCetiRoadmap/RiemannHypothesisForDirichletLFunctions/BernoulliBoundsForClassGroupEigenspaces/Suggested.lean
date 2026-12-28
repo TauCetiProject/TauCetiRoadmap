@@ -45,8 +45,9 @@ representation `V_λ(f)` of a newform with its Bloch–Kato group.
   `BGL(R)^+` and its homotopy groups) and the Hurewicz map.
 * The vanishing of Bloch–Kato groups (14.1), with the splitting at reducible places (13.1): for a
   newform `f` of weight `k ≥ 2`, an abelian field `K`, a place `λ` with `(f, λ)` admissible over
-  `K` and `1 ≤ r ≤ k − 1`, `r ≠ k/2`, `H¹_f(K, V_λ(f)(r)) = 0`; admissibility holds for `f`
-  without complex multiplication when `V_λ(f)` is reducible on the decomposition group at `p`.
+  `K` and `1 ≤ r ≤ k − 1`, `r ≠ k/2`, `H¹_f(K, V_λ(f)(r)) = 0` (for `f` with complex
+  multiplication under the hypotheses stated in 14.1); admissibility holds for `f` without
+  complex multiplication when `V_λ(f)` is reducible on the decomposition group at `p`.
   It lacks the Galois representation `V_λ(f)` of a newform, admissible pairs, Momose's
   quaternion algebra, and the Bloch–Kato local conditions with the group `H¹_f`.
 

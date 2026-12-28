@@ -5,7 +5,9 @@ import TauCeti.GroupTheory.Coxeter.Bruhat
 
 The roadmap is the README. These statements use actual Coxeter systems,
 TauCeti Bruhat order, Mathlib `Polynomial.reflect`, and distinguished Boolean
-masks. Interval finiteness is needed for the finite-support convolution proof.
+masks. The inverse family has two-sided signed convolution conditions,
+existence/uniqueness, constant coefficient and coefficient-support targets.
+Interval finiteness is needed for the finite-support convolution proof.
 The increasing-path formula additionally needs the positive-root/reflection
 order and directed-path carriers of README §2.3. The lattice-path formula
 also needs the composition and Ψ/Υ polynomial constructions of §3.2.
@@ -102,5 +104,35 @@ theorem deodhar (cs : CoxeterSystem M W) (Rt : W → W → Polynomial ℕ)
         Polynomial.X ^ (m.1.count false) := by
   sorry
 
+
+/-- Bruhat support and both signed inverse-KL interval convolution identities. -/
+def QConditions (cs : CoxeterSystem M W) (P Q : W → W → Polynomial ℤ) : Prop := by
+  classical
+  exact (∀ u v, ¬ cs.BruhatLE u v → Q u v = 0) ∧
+    (∀ u v, cs.BruhatLE u v → intervalConvolution cs
+      (fun a b => (-1) ^ (cs.length b - cs.length a) * P a b) Q u v =
+        if u = v then 1 else 0) ∧
+    (∀ u v, cs.BruhatLE u v → intervalConvolution cs Q
+      (fun a b => (-1) ^ (cs.length b - cs.length a) * P a b) u v =
+        if u = v then 1 else 0)
+
+/-- The signed inverse family is uniquely determined on every finite Bruhat interval. -/
+theorem exists_unique_Q (cs : CoxeterSystem M W) (R P : W → W → Polynomial ℤ)
+    (hR : RConditions cs R) (hP : PConditions cs R P) :
+    ∃! Q : W → W → Polynomial ℤ, QConditions cs P Q := by
+  sorry
+
+/-- Eulerian Bruhat inversion gives constant coefficient one on comparable pairs. -/
+theorem Q_constant (cs : CoxeterSystem M W) (R P Q : W → W → Polynomial ℤ)
+    (hR : RConditions cs R) (hP : PConditions cs R P) (hQ : QConditions cs P Q)
+    (u v : W) (huv : cs.BruhatLE u v) : (Q u v).coeff 0 = 1 := by
+  sorry
+
+/-- Off the diagonal the inverse family has the strict half-degree coefficient bound. -/
+theorem Q_coeff_eq_zero (cs : CoxeterSystem M W) (R P Q : W → W → Polynomial ℤ)
+    (hR : RConditions cs R) (hP : PConditions cs R P) (hQ : QConditions cs P Q)
+    (u v : W) (huv : cs.BruhatLE u v) (hne : u ≠ v) (i : ℕ)
+    (hi : cs.length v - cs.length u ≤ 2 * i) : (Q u v).coeff i = 0 := by
+  sorry
 end
 end TauCetiRoadmap.KazhdanLusztigCombinatorics

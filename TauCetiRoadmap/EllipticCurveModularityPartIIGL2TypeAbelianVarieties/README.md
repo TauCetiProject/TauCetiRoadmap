@@ -307,7 +307,7 @@ The proof uses the following steps.
   and `K_f = ℚ(√5)`.
 - `N = 13` on Γ₁: `J₁(13)` is `A_f` for the newform with character of order 6; `K_f = ℚ(√−3)` is CM.
 
-*Needs:* `ModularCurvesPartII §§16.1–16.7`; `AutomorphicGaloisRepresentations §§6.1–6.4`; `AutomorphicGaloisRepresentations §§1.5 and 4.8`; `FaltingsFinitenessAndIsogenyTheorems R28.4`; §1.3; `ModularForms Layers 4–5 and 8G`; `Chebotarev Layer 10`; `ModularForms Layer 8`.
+*Needs:* `ModularCurvesPartII §§16.1–16.7`; `AutomorphicGaloisRepresentations §§6.1–6.4`; `AutomorphicGaloisRepresentations §§1.5 and 4.8`; `FaltingsFinitenessAndIsogenyTheorems R28.4`; §1.3; `ModularForms Layers 4–5 and §8.2`; `Chebotarev Layer 10`; `ModularForms Layer 8`.
 
 Sources: [Ribet92](#references), §3, p. 4.
 

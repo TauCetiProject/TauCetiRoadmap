@@ -114,7 +114,7 @@ normed space, every point of the weak closure of `A ⊆ K` is the weak limit of 
 the finite-dimensional spans of `x, a₁, …, aₙ₋₁` with `|f(aₙ − x)| < 1/n` on `D₁ ∪ ⋯ ∪ Dₙ`; the
 union `D` of the `Dₙ` is `1/2`-norming on the separable closed span `Y` of `{x, a₁, a₂, …}`, so
 every weak cluster point `y ∈ Y` of `(aₙ)` satisfies `f(y − x) = 0` on `D` and equals `x`; a
-sequence in a compact set with a unique cluster point converges to it. *Needs:* B2's finite
+sequence in a compact set with a unique cluster point converges to it. *Needs:* BanachSpaceTheory §B2's finite
 norming sets (Hahn–Banach `exists_dual_vector` and compactness of finite-dimensional spheres),
 weak compactness of `K`.
 
@@ -126,8 +126,8 @@ weak lower semicontinuity are the same notions over `ℝ` and over `𝕜`, the d
 correspond isometrically and `V` is reflexive over `𝕜` iff it is reflexive over `ℝ`. Prove that
 every complete inner-product space over `𝕜` is reflexive: B2's Milman–Pettis theorem applies
 because `InnerProductSpace.toUniformConvexSpace` makes it uniformly convex; the Riesz
-isomorphism `InnerProductSpace.toDual` gives a direct route. *Needs:* B2 Milman–Pettis or
-Mathlib `InnerProductSpace.toDual`; B1's evaluation criteria.
+isomorphism `InnerProductSpace.toDual` gives a direct route. *Needs:* BanachSpaceTheory §B2 Milman–Pettis or
+Mathlib `InnerProductSpace.toDual`; BanachSpaceTheory §B1's evaluation criteria.
 
 - Bounded sublevels relative to `S` are inherited by subsets of `S` and by the sum with an
   energy bounded below on `S`.
@@ -162,7 +162,7 @@ affine terms; for a complex space convexity is real convexity. Give the sequenti
 second route: apply B1's Mazur lemma to convex combinations drawn from every tail of a
 weakly convergent sequence, along a subsequence realizing the lower limit; convex combinations
 of the whole sequence do not control the limiting energy (Check below). *Needs:* Mathlib
-`Convex.toWeakSpace_closure`; B1 Mazur.
+`Convex.toWeakSpace_closure`; BanachSpaceTheory §B1 Mazur.
 
 **Checks.**
 
@@ -233,7 +233,7 @@ bounded sets of minimizers, subsequential weak convergence of bounded near-minim
 stability under restriction to a nonempty weakly (respectively sequentially weakly) closed
 subset. Near-minimizers converge in energy only; norm convergence needs the coercivity of
 Layer 2.2. *Needs:* 1.1, 1.3; Mathlib `NormedSpace.isCompact_closure_of_isBounded`,
-`LowerSemicontinuousOn.exists_isMinOn`; B2 reflexivity and Eberlein–Šmulian for the sequential
+`LowerSemicontinuousOn.exists_isMinOn`; BanachSpaceTheory §B2 reflexivity and Eberlein–Šmulian for the sequential
 version. (Ivrii §13.1, proof of Theorem 4, step 1, is the sequential route for a Dirichlet
 energy; Hunter §4.2, p. 95, names the direct method and takes the Riesz route instead.)
 
@@ -715,7 +715,7 @@ compactness and symmetry (Hunter §4.8, equation (4.26), p. 106). Normalize sign
 `mem_resolventSet_subScalar_iff` and `resolvent_subScalar` the shift is `subScalar A (−α)`.
 For nonreal `z` consume `IsSelfAdjoint.smul_sub_bijective` and SA-D17–SA-D19. Identify Layer 4's
 ordered eigenbasis with the eigenbasis of `A`: `A (j uₙ) = λₙ j uₙ`, and `S_α (j uₙ) = (λₙ+α)⁻¹ j uₙ`.
-*Needs:* 2.3, 2.4, 4.1, 4.2; UO-D06 (`closedFormOperator`, graph characterization, witness
+*Needs:* 2.3, 2.4, 4.1, 4.2; UnboundedOperators §4.7 (`closedFormOperator`, graph characterization, witness
 independence, real-shift criterion); Tau Ceti `IsCoercive.formSolutionOperator` and its
 compactness and symmetry, `mem_resolventSet_subScalar_iff`, `resolvent_subScalar`,
 `IsSelfAdjoint.smul_sub_bijective`; SelfAdjointSpectralTheory SA-D17–SA-D22.
@@ -763,7 +763,7 @@ it (Hunter §4.10, the alternatives after Theorem 4.25, p. 109–110); off the s
 uniqueness and the bound through the resolvent. For `ℓ : StrongDual 𝕜 V` use 2.3's dual-forcing
 map and the expansion in `V`; distinguish `H`-forcing, dual forcing and membership in `dom A`.
 *Needs:* 4.3, 5.1; Tau Ceti `LinearPMap.resolventSet`, `IsResolventAt`; SelfAdjointSpectralTheory
-SA-C39, SA-D02, SA-E03, SA-E05; UO-D06 (`realSpectralRestriction`, `P_R`).
+SA-C39, SA-D02, SA-E03, SA-E05; UnboundedOperators §4.7 (`realSpectralRestriction`, `P_R`).
 
 **Checks.**
 

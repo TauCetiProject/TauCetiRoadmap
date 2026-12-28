@@ -70,8 +70,8 @@ so that a target proved by another route is not blocked behind an unrelated sect
    generators are the contractible one-periodic orbits of `X_H`, all nondegenerate; there are finitely
    many, by the open-and-closed contractible sector argument of DGFloer §7.C.1. A degenerate
    Hamiltonian never generates a complex: its Floer cohomology and product are those of a
-   nondegenerate perturbation, identified across perturbations by continuation (DGFloer §7.C.4 and
-   §6.3 below), and never a count of unperturbed generators.
+   nondegenerate perturbation, identified across perturbations by continuation (DGFloer §7.C.4,
+   §7.C.6 and §6.3 below), and never a count of unperturbed generators.
 3. **Floer equation and ends.** Almost complex structures are `ω`-compatible
    (`TauCeti.SmoothTwoForm.Compatible`) unless a statement says tame (`TauCeti.SmoothTwoForm.Tames`).
    On a cylinder the equation is `u_s + J(u_t − X_H) = 0`. Positive ends are inputs and negative ends
@@ -719,8 +719,8 @@ and use the corresponding Hom differential. Prove:
 - continuation maps intertwine the products on homology
   (`TauCeti.NovikovModule.kernelMap_kernelProduct_sub_kernelProduct_kernelMap_of_mem_gradeBy`,
   `TauCeti.NovikovModule.cohomologyMap_cohomologyProduct_kernelProduct`), so, being isomorphisms
-  on homology (DGFloer §7.C.4 on the classical branch and §5.4 above on the rational branch), they
-  are algebra isomorphisms;
+  on homology (DGFloer §7.C.4, §7.C.6 on the classical branch and §5.4 above on the rational
+  branch), they are algebra isomorphisms;
 - graded commutativity on homology, `m₂(a, b) = (−1)^(ab) m₂(b, a)`
   (`TauCeti.NovikovModule.kernelProduct_sub_negOnePow_smul_kernelProduct_of_tensorDifferential`);
 - associativity on homology
@@ -730,8 +730,8 @@ In each case the kernel identity is the boundary count of the family, and the Ta
 it into the chain homotopy. The chain product need not be strictly associative or strictly
 commutative.
 
-*Needs:* §2.1, §3.3–§3.4, §4.2–§4.5 or §5.3, §6.1–§6.2; DGFloer §7.C.4; Tau Ceti the theorems
-listed.
+*Needs:* §2.1, §3.3–§3.4, §4.2–§4.5 or §5.3, §6.1–§6.2; DGFloer §7.C.4, §7.C.6; Tau Ceti the
+theorems listed.
 
 ### 6.4 The unit
 
@@ -772,9 +772,9 @@ Prove that the product and the unit on homology do not depend on the choices.
 
 ### Dependencies
 
-Layers 1–5; DGFloer §7.C.4, §7.C.5b; HeegaardFloer §1.3; ImplicitAtlases §5.3; Tau Ceti's kernel
-maps, kernel products, completed tensor products and the Leibniz, continuation, commutativity,
-associativity and unit theorems.
+Layers 1–5; DGFloer §7.C.4, §7.C.5b, §7.C.6; HeegaardFloer §1.3; ImplicitAtlases §5.3; Tau Ceti's
+kernel maps, kernel products, completed tensor products and the Leibniz, continuation,
+commutativity, associativity and unit theorems.
 
 ## Layer 7: multiplicative PSS is a geometric comparison (H7)
 

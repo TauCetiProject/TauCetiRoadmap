@@ -1004,7 +1004,7 @@ Let `ε > 0`, `f ∈ C²` and `u₀ ∈ L^∞(E)`. With `Γ_s = TauCeti.heatKern
   `N · TV(u₀) = 1 · 2`.
 
 *Needs:* §5.2–§5.3, §6.1–§6.3; Tau Ceti
-`isCompact_closure_of_comp_add_sub_of_unifTight`; GeometricMeasureTheory G3–G4.
+`isCompact_closure_of_comp_add_sub_of_unifTight`; GeometricMeasureTheory Layers 3–4.
 
 ### Examples
 
