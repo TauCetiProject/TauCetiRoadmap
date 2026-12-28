@@ -229,7 +229,7 @@ Hom action is Qi's `(h·f)(m) = Σ h₂ f(S⁻¹(h₁)m)` (Qi, Lemma 2.3), the s
 `A = k`; it is the
 action of `*M ⊗ N` for the left dual `*M` through `S⁻¹`, its invariants are the `H`-linear maps,
 and the formula `Σ h₁ f(S(h₂)m)`, the action of `N ⊗ M*` through the right dual, is a different
-module structure on the same space and is not used. *Needs:* QuantumGroups Q8 item 5; Layer 1
+module structure on the same space and is not used. *Needs:* QuantumGroups §8.5; Layer 1
 for the finite-dimensional ideal statements and for `S⁻¹`.
 
 **Checks.**
@@ -518,7 +518,7 @@ invertible exactly when its cone lies in the kernel of the quotient functor, and
 the closure of `S` under direct summands (the Stacks project, Tag 05RK), which is `S` itself. The
 first map need not be injective. *Needs:* Mathlib `CategoryTheory.ObjectProperty.trW`,
 `CategoryTheory.ObjectProperty.triangEnvelope`; Tau Ceti `TauCeti.TriangulatedK0`,
-`TauCeti.TriangulatedK0.liftEquiv`.
+`TauCeti.TriangulatedK0.lift`.
 
 Form `K₀(H-stmod)` as `TauCeti.TriangulatedK0` of the triangulated category `H-stmod`; the tensor
 product, a triangle functor in each variable, makes it a ring with `[M]·[N] = [M ⊗ N]`
@@ -843,7 +843,7 @@ prime); `IsPrimitiveRoot`. Each is used as it stands at the pin.
   structures and conflation-exact functors. `TauCeti.ExactK0`
   (`TauCeti.CategoryTheory.GrothendieckGroup.Exact`) and `TauCeti.TriangulatedK0` with
   `TauCeti.TriangulatedK0.of_distTriang`, `TauCeti.TriangulatedK0.of_shift` (`[X⟦n⟧] = (−1)ⁿ[X]`)
-  and `TauCeti.TriangulatedK0.liftEquiv` (`TauCeti.CategoryTheory.GrothendieckGroup.Triangulated`):
+  and `TauCeti.TriangulatedK0.lift` (`TauCeti.CategoryTheory.GrothendieckGroup.Triangulated.Basic`):
   the exact and triangulated Grothendieck groups of an essentially small category, with their
   universal properties and functoriality. `TauCeti.TriangulatedK0.shiftZPow`
   (`TauCeti.CategoryTheory.GrothendieckGroup.Graded`): the `ℤ`-action `[M] ↦ [M{n}]` of a

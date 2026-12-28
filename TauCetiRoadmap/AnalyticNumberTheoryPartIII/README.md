@@ -63,9 +63,9 @@ rectangle inside the region, and 10.3 supplies the region and the bound in the c
 Layer 12 uses only finite sums and limits. A proof sketch names one route and its inputs; a
 target's *Needs* line lists what its statement and that route use, so another route is not
 blocked. `Suggested.lean` states the definitions `deltaSpike`, `smoothCutoff`, `inghamExponent`,
-`sigmaC`, `generalizedDivisor`, `factorialFactorCount`, `EvenGoldbachUpTo` and `OddGoldbachUpTo`,
-which the headline statements need, and the headline theorems of 7.1, 7.3, 7.4, 8.1, 8.1a, 8.1b,
-8.2, 8.3, 9.4, 10.1, 10.2, 10.3, 11.2, 11.3, 11.4, 12.1, 13.1 and 13.2; 8.1 is stated with
+`sigmaC` and `generalizedDivisor`, which the headline statements need, and the headline theorems
+of 7.1, 7.3, 7.4, 8.1, 8.1a, 8.1b, 8.2, 8.3, 9.4, 10.1, 10.2, 10.3, 11.2, 11.3, 11.4 and 12.1;
+those of 13.1 and 13.2 are proved in the pinned Tau Ceti and are not restated; 8.1 is stated with
 `TauCeti.Contour.residue` and 10.3 with `TauCeti.LFunctions.heckeLFunctionC`, and the file imports
 the two Tau Ceti modules that declare them. The definitions *mellinConv* (9.1),
 *IsCompletelyMultiplicative* (11.1) and the approximate factorizations of 13.1 with their *waste*,
@@ -1164,11 +1164,12 @@ junk `0` when none exists, which happens exactly when `B` is smaller than the la
 Prove, as `n → ∞`:
 
 - `factorialFactorCount (n²) n = n/2 − n/(2 log n) + o(n/log n)`; this is
-  `factorialFactorCount_sq_sub_isLittleO` (Erdős problem 392; ieantn-erdos392 lines 16–21, with
-  the upper bound at lines 72–75 and the lower bound at lines 87–89);
+  `Nat.factorialFactorCount_sq_sub_isLittleO` (Erdős problem 392; ieantn-erdos392, the module
+  docstring, with the upper bound `Erdos392.v1.factors_le_n_sq` and the lower bound
+  `Erdos392.v1.factors_le_n_sq_lower`);
 - `factorialFactorCount n n = n − n/log n + o(n/log n)`; this is
-  `factorialFactorCount_self_sub_isLittleO` (ieantn-erdos392 lines 25–26, with the upper bound at
-  lines 62–65).
+  `Nat.factorialFactorCount_self_sub_isLittleO` (ieantn-erdos392, the module docstring, with the
+  upper bound `Erdos392.v1.factors_le_n`).
 
 The upper bounds are kontorovichtao-pntplus lines 3096–3101 (Theorems 8.1.1–8.1.2): a factorization
 into factors at most `n`, balanced by the waste-and-score argument of lines 2984–3095 (stated
@@ -1248,6 +1249,8 @@ These are README targets, for a fixed `n ≥ 1`:
 `Chebyshev.theta_le_log4_mul_x`, `Stirling.factorial_isEquivalent_stirling`,
 `Stirling.le_factorial_stirling`.
 
+*In Tau Ceti:* `Nat.factorialFactorCount`, `Nat.factorialFactorCount_le_self`, `Nat.log_factorial_le_factorialFactorCount_mul_log`, `Nat.antitoneOn_factorialFactorCount`, `Nat.factorialFactorCount_sq_le`, `Nat.factorialFactorCount_sq_sub_isLittleO`, `Nat.factorialFactorCount_self_sub_isLittleO`, `Nat.factorialFactorizationWaste`, `Nat.factorialFactorizationBalance`, `Nat.factorialFactorizationImbalance`, `Nat.factorialFactorizationScore`, `Nat.exists_factorialFactorizationScore_reduction`, `Nat.exists_exact_factorization_card_mul_log_le_add_score`, `Nat.factorialFactorizationInitial`, `Nat.exists_factorialFactorizationScore_le_mul`.
+
 ### 13.2 Goldbach ranges
 
 Define, for real `H`, `EvenGoldbachUpTo H`: every even `n` with `4 ≤ n ≤ H` is a sum of two primes;
@@ -1261,7 +1264,7 @@ repeat) (ieantn-goldbach-vocabulary lines 25–36 and 38–51, for natural `H`).
 - the interval transfer: let `x₀`, `H` and `Δ` be real, and suppose that for every natural number
   `x ≥ x₀` the interval `(x(1 − 1/Δ), x]` contains a prime (`1/Δ` is Mathlib's real division, `0` at
   `Δ = 0`). Then `EvenGoldbachUpTo H` and `OddGoldbachUpTo (x₀ + 4)` give
-  `OddGoldbachUpTo ((H − 4)Δ + 4)`; this is `oddGoldbachUpTo_of_primeGaps` (the prime-ladder
+  `OddGoldbachUpTo ((H − 4)Δ + 4)`; this is `TauCeti.oddGoldbachUpTo_of_primeGaps` (the prime-ladder
   argument recalled in helfgottplatt2013 lines 27–31, with a multiplicative gap;
   ieantn-goldbach lines 54–73, for natural `x₀`, `H` and `Δ`). The hypothesis is needed at
   integers only, and there is no condition on `x₀` or `Δ`: for `Δ ≤ 0` the interval is empty at
@@ -1294,6 +1297,8 @@ Examples).
 
 *Needs:* Mathlib `Nat.Prime`, `Even`, `Odd`; the published verifications only as hypotheses;
 Mathlib `Nat.exists_prime_lt_and_le_two_mul` for the Check.
+
+*In Tau Ceti:* `TauCeti.EvenGoldbachUpTo`, `TauCeti.OddGoldbachUpTo`, `TauCeti.evenGoldbachUpTo_iff_forall_le_floor`, `TauCeti.oddGoldbachUpTo_iff_forall_le_floor`, `TauCeti.evenGoldbachUpTo_antitone`, `TauCeti.oddGoldbachUpTo_antitone`, `TauCeti.EvenGoldbachUpTo.oddGoldbachUpTo_add_three`, `TauCeti.oddGoldbachUpTo_of_primeGaps`.
 
 ### Examples
 
@@ -1484,10 +1489,15 @@ objects.
   AsymptoticExpansions §8.2. 8.1 and 8.1a here differ in being finite-height rectangle statements
   with no decay hypothesis, and 8.1b in moving a segment of finite height to the left, with decay
   only as `Re s → −∞`.
+- Hadamard's three-circles theorem on an annulus, with the convexity of the logarithm of the
+  maximum modulus in `log r`: RiemannHypothesisStatementsAndConsequences §3.2a, proved in Tau Ceti
+  (`TauCeti.Complex.iSup_norm_sphere_le_rpow_mul_rpow`, `TauCeti.Complex.iSup_norm_sphere_pos`,
+  `TauCeti.Complex.eqOn_zero_closure_of_iSup_norm_sphere_eq_zero`,
+  `DiffContOnCl.convexOn_log_iSup_norm_sphere`). No target here uses it.
 - The sine integral `Si` as an entire function, with its continuation, asymptotics and Gibbs
   phenomenon: SpecialFunctionsEiLiErfIncompleteGamma Layer 9. 7.2 here states only two uniform
   bounds on the real truncated Dirichlet integral, without defining a function.
-- The Fejér means of circle `L¹` functions and their `L¹` approximation: ToeplitzOperators T1.
+- The Fejér means of circle `L¹` functions and their `L¹` approximation: ToeplitzOperators §1.2.
 - The Laplace carrier `HasLaplace` and Delange's theorem: ArithmeticDirichletSeriesPartII §0.1 and
   §3.2. Layer 7 works with Mathlib's Fourier carrier and needs neither.
 

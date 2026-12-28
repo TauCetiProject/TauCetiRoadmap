@@ -374,7 +374,7 @@ Böttcher, Theorem 6.2, p.79, boettcher-survey line 905).
 - I−E₀₀ has symbol 1, essential spectrum {1}, yet kernel dimension 1; the
   quotient comparison does not preserve invertibility of arbitrary lifts.
 
-*Needs:* §1.1 Hardy Fourier unitary, §2.1; CStarAlgebras C8 and C1;
+*Needs:* §1.1 Hardy Fourier unitary, §2.1; CStarAlgebras Layer 8 and Layer 1;
 OperatorKTheory K4 and the AddCircle-to-Circle transport.
 
 ### 3.2 Winding, Fredholmness and index
@@ -565,7 +565,7 @@ of the family are uniformly bounded (Böttcher, §7, p.82, boettcher-survey line
 - The finite operator carriers at n=0,1,2 have Hilbert dimensions 1,2,3;
   block rank 2 gives 2,4,6, with identity norm 1 in every case.
 
-*Needs:* native bounded-product C*-norm; CStarAlgebras C5 norm-null ideal and
+*Needs:* native bounded-product C*-norm; CStarAlgebras Layer 5 norm-null ideal and
 C1 quotient; Neumann estimates. The block/scalar comparison also needs §1.1 and §2.3.
 
 ### 4.2 Coordinate compressions and condition numbers
@@ -791,7 +791,7 @@ matrix multiplication (Böttcher–Silbermann, *Large Truncated*, §6.2).
   even when one of its finitely many initial sections is zero.
 
 *Needs:* §5.1 representation, boundary ideals and strong adjoint limits;
-CStarAlgebras C1 spectral permanence; §4.1 quotient stability and §4.3 inverse
+CStarAlgebras Layer 1 spectral permanence; §4.1 quotient stability and §4.3 inverse
 convergence; §3.3 only for reducing the scalar criterion to winding zero.
 
 ### Examples

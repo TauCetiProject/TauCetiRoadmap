@@ -7,7 +7,7 @@ public import TauCeti.Analysis.Sobolev.W1p.Restriction
 public import TauCeti.Analysis.Sobolev.W1p.Zero
 public import TauCeti.Analysis.Sobolev.Wkp.Restriction
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.Basic
-public import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence
+public import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.Basic
 
 /-!
 # Mixed and nonconforming finite elements: suggested target signatures
@@ -176,9 +176,7 @@ of `lagrangeSubmoduleW1p` of GalerkinMethodsAndLagrangeFiniteElements, §4.2. -/
 def lagrangeSubmoduleW1p (Ω : Opens (E d)) (p : ℝ≥0∞) [Fact (1 ≤ p)] (M : SimplicialMesh d)
     (k : ℕ) : Submodule ℝ (W1p volume Ω p) where
   carrier := {u | ∃ v ∈ lagrangeSpace M k, ⇑(W1p.value u) =ᵐ[volume.restrict (Ω : Set (E d))] v}
-  zero_mem' := ⟨0, zero_mem _, by
-    simpa only [← W1p.valueL_apply, map_zero] using
-      Lp.coeFn_zero ℝ p (volume.restrict (Ω : Set (E d)))⟩
+  zero_mem' := ⟨0, zero_mem _, W1p.value_zero_ae⟩
   add_mem' := by
     rintro u w ⟨v, hv, huv⟩ ⟨v', hv', hwv⟩
     exact ⟨v + v', add_mem hv hv', (W1p.value_add_ae u w).trans (huv.add hwv)⟩
@@ -807,9 +805,7 @@ are those of `lagrangeSubmoduleW1p` of GalerkinMethodsAndLagrangeFiniteElements,
 def submoduleW1pOf (Ω : Opens (E d)) (p : ℝ≥0∞) [Fact (1 ≤ p)] (S : Submodule ℝ (E d → ℝ)) :
     Submodule ℝ (W1p volume Ω p) where
   carrier := {u | ∃ v ∈ S, ⇑(W1p.value u) =ᵐ[volume.restrict (Ω : Set (E d))] v}
-  zero_mem' := ⟨0, zero_mem _, by
-    simpa only [← W1p.valueL_apply, map_zero] using
-      Lp.coeFn_zero ℝ p (volume.restrict (Ω : Set (E d)))⟩
+  zero_mem' := ⟨0, zero_mem _, W1p.value_zero_ae⟩
   add_mem' := by
     rintro u w ⟨v, hv, huv⟩ ⟨v', hv', hwv⟩
     exact ⟨v + v', add_mem hv hv', (W1p.value_add_ae u w).trans (huv.add hwv)⟩

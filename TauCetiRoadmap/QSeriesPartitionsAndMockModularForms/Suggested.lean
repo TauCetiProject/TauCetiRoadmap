@@ -1,5 +1,5 @@
 import Mathlib
-import TauCeti.Analysis.SpecialFunctions.Erf
+import TauCeti.Analysis.SpecialFunctions.Erf.Basic
 
 /-!
 # QSeriesPartitionsAndMockModularForms: target signatures
@@ -8,7 +8,7 @@ The roadmap is README.md; this file is not the roadmap. It states the roadmap's
 headline theorems against the pinned Mathlib and Tau Ceti APIs, with only the
 explicit definitions needed to state them.
 
-The statable headlines are the analytic q-binomial and Euler identities, Ramanujan's
+The statable headlines are the large-base q-binomial theorem, Ramanujan's
 bilateral summation, Bailey's transformation, both Rogers–Ramanujan counting and
 analytic identities, the quintuple product, rank/crank equidistribution, prime-power
 partition congruences, the completed Lerch elliptic and full modular laws, the
@@ -17,7 +17,9 @@ transformation laws of the completed third-order vector H₃ = F₃ − G₃, wh
 correction is a period integral of three unary theta series along a vertical ray, the
 weight-1/2 law of the root-of-unity rank completions F_(j/t) on a principal congruence
 subgroup with one multiplier for all j, and the resulting mock modularity of the
-rank-residue deviations Σ (N(r,t;n) − p(n)/t) q^(n−1/24).
+rank-residue deviations Σ (N(r,t;n) − p(n)/t) q^(n−1/24). The small-base analytic
+q-binomial theorem and the Euler identities are proved in the pinned Tau Ceti, so they
+are not restated here.
 
 The following full headlines are not statable at the pins:
 * Layer 7's general signature-(r−1,1) theta transformations need the negative-cone
@@ -51,30 +53,12 @@ local notation3 "P[" a ", " q ", " n "]" =>
 
 /-! ## Layer 2: basic hypergeometric series on their actual domains -/
 
-/-- The q-binomial theorem converges absolutely on the open bidisc; Gasper (1.2.8). -/
-theorem qBinomial (a q z : ℂ) (hq : ‖q‖ < 1) (hz : ‖z‖ < 1) :
-    HasSum (fun n : ℕ => P[a, q, n] * z ^ n / P[q, q, n])
-      ((∏' j : ℕ, (1 - a * z * q ^ j)) / (∏' j : ℕ, (1 - z * q ^ j))) ∧
-    Summable (fun n : ℕ => ‖P[a, q, n] * z ^ n / P[q, q, n]‖) := by
-  sorry
-
 /-- Base inversion gives the large-base binomial theorem on its actual radius domain. -/
 theorem qBinomial_largeBase (a q z : ℂ) (hq : 1 < ‖q‖) (hz : ‖a * z / q‖ < 1) :
     HasSum (fun n : ℕ => P[a, q, n] * z ^ n / P[q, q, n])
       ((∏' j : ℕ, (1 - z / q * (q⁻¹) ^ j)) /
         (∏' j : ℕ, (1 - a * z / q * (q⁻¹) ^ j))) ∧
     Summable (fun n : ℕ => ‖P[a, q, n] * z ^ n / P[q, q, n]‖) := by
-  sorry
-
-/-- Euler's inverse series is a disc identity; the quadratically weighted series is entire in z. -/
-theorem euler_qExponential (q z : ℂ) (hq : ‖q‖ < 1) :
-    (‖z‖ < 1 →
-      HasSum (fun n : ℕ => z ^ n / P[q, q, n])
-        ((∏' j : ℕ, (1 - z * q ^ j))⁻¹) ∧
-      Summable (fun n : ℕ => ‖z ^ n / P[q, q, n]‖)) ∧
-    HasSum (fun n : ℕ => q ^ (n * (n - 1) / 2) * z ^ n / P[q, q, n])
-      (∏' j : ℕ, (1 + z * q ^ j)) ∧
-    Summable (fun n : ℕ => ‖q ^ (n * (n - 1) / 2) * z ^ n / P[q, q, n]‖) := by
   sorry
 
 /-- The 1-psi-1 summand uses a regular negative-index quotient, including b=0. -/

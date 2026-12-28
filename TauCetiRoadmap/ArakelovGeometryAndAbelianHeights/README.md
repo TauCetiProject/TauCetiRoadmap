@@ -75,6 +75,8 @@ The source identifications are [Deligne](https://www.numdam.org/item/SB_1983-198
 
 *Needs:* Mathlib `NumberField.RingOfIntegers`; Mathlib `Module.Projective`; Mathlib `Module.finrank`; Mathlib `InnerProductSpace`; Mathlib `NumberField.InfinitePlace`; Mathlib `NumberField.InfinitePlace.mult`.
 
+*In Tau Ceti:* `TauCeti.HermitianMetric` (the forms `h_σ`, with the conjugation condition `TauCeti.HermitianMetric.form_conjugate_tmul`), `TauCeti.HermitianBundle` with `TauCeti.HermitianBundle.rank` and `TauCeti.HermitianBundle.rank_eq_finrank_tensorProduct`, `TauCeti.HermitianBundle.trivial`, `TauCeti.HermitianMetric.fractionalIdeal` (the line of `𝔞` with weights `λ_v`), `TauCeti.HermitianMetric.IsometryEquiv` with `TauCeti.HermitianMetric.IsometryEquiv.toLinearEquiv_injective`, `TauCeti.HermitianBundle.rescale`, `TauCeti.HermitianMetric.placeNorm` with `TauCeti.HermitianMetric.placeNorm_mk`. `Pic^(O_K)` is realised as `TauCeti.ArakelovPicardGroup` (Arakelov divisors modulo principal divisors), with which `TauCeti.HermitianMetric.arakelovClass` identifies the isometry classes of hermitian lines (`TauCeti.HermitianMetric.arakelovClass_eq_arakelovClass_iff`, `TauCeti.ArakelovDivisor.exists_arakelovClass_hermitianMetric_eq`), taking `⊗`, the dual and `Ō_K` to the sum, the negative and zero (`TauCeti.HermitianMetric.arakelovClass_tmul`, `TauCeti.HermitianMetric.arakelovClass_dual`, `TauCeti.HermitianMetric.arakelovClass_trivial`).
+
 **Checks.**
 
 - `rank Ō_K = 1` and the rank of the zero module with the empty family of forms is 0.
@@ -112,6 +114,8 @@ The source identifications are [Deligne](https://www.numdam.org/item/SB_1983-198
 
 *Needs:* §1.1; Mathlib `InnerProductSpace`.
 
+*In Tau Ceti:* `TauCeti.HermitianBundle.prod`, `TauCeti.HermitianBundle.tmul`, `TauCeti.HermitianBundle.dual`, `TauCeti.HermitianBundle.exteriorPower`, `TauCeti.HermitianBundle.det` (of rank one, `TauCeti.HermitianBundle.rank_det`), `TauCeti.HermitianBundle.ofSubmodule`, `TauCeti.HermitianBundle.quotient` (for `E/F` torsion-free), `TauCeti.HermitianBundle.baseChange` with `TauCeti.HermitianMetric.isometryEquivBaseChangeSelf` and `TauCeti.HermitianMetric.isometryEquivBaseChangeBaseChange` (along the identity and along a composite), `TauCeti.HermitianBundle.isometryEquivDetProd`, `TauCeti.HermitianBundle.isometryEquivDetQuotient`, `TauCeti.HermitianBundle.isometryEquivDetDual`, `TauCeti.HermitianMetric.isometryEquivDualDual`; base change commutes with `⊗`, the dual and `det` by `TauCeti.HermitianBundle.isometryEquivBaseChangeTmul`, `TauCeti.HermitianBundle.isometryEquivBaseChangeDual` and `TauCeti.HermitianBundle.isometryEquivBaseChangeDet`.
+
 **Checks.**
 
 - `Ō_K ⊗ Ē ≅ Ē` isometrically.
@@ -146,6 +150,8 @@ The source identifications are [Deligne](https://www.numdam.org/item/SB_1983-198
 
 *Needs:* §1.1; §1.2; Mathlib `FractionalIdeal.absNorm`; Mathlib `NumberField.InfinitePlace.mult`.
 
+*In Tau Ceti:* `TauCeti.HermitianMetric.sectionDegree` (the formula with a section, summed over embeddings; over places with multiplicities in `TauCeti.HermitianMetric.sectionDegree_eq_sum_infinitePlace`), `TauCeti.HermitianMetric.lineDegree`, `TauCeti.HermitianBundle.degree` (through `det`), `TauCeti.HermitianBundle.normalizedDegree`, `TauCeti.HermitianBundle.slope` (for nonzero rank), `TauCeti.HermitianMetric.lineDegree_eq_neg_log_absNorm_ofSection_sub_sum_log_genericNorm` (the formula through a generic section), `TauCeti.HermitianBundle.degree_trivial`, `TauCeti.HermitianMetric.lineDegree_rescale` and `TauCeti.HermitianBundle.degree_rescale`, `TauCeti.HermitianMetric.sectionDegree_fractionalIdeal`, `TauCeti.HermitianMetric.IsometryEquiv.lineDegree_eq` and `TauCeti.HermitianMetric.IsometryEquiv.degree_eq`.
+
 **Checks.**
 
 - `deg^(Ō_K) = 0`, using `s = 1`.
@@ -174,6 +180,8 @@ The source identifications are [Deligne](https://www.numdam.org/item/SB_1983-198
 
 *Needs:* §1.3; Mathlib `NumberField.prod_abs_eq_one`; Mathlib `NumberField.InfinitePlace.prod_eq_abs_norm`; Mathlib `FractionalIdeal.absNorm_span_singleton`.
 
+*In Tau Ceti:* `TauCeti.HermitianMetric.sectionDegree_eq_sectionDegree` and `TauCeti.HermitianBundle.sectionDegree_eq_sectionDegree` (two nonzero sections of a line give the same value), `TauCeti.HermitianMetric.lineDegree_eq_sectionDegree`, `TauCeti.HermitianMetric.IsometryEquiv.sectionDegree_map` (a section transported by an isometry).
+
 **Checks.**
 
 - Replacing `s` by `2s` in `Ō_ℚ` leaves `log 2 − log 2 = 0`.
@@ -198,6 +206,8 @@ The source identifications are [Deligne](https://www.numdam.org/item/SB_1983-198
 
 *Needs:* §1.3; §1.4; §1.2; Mathlib `FractionalIdeal.absNorm`.
 
+*In Tau Ceti:* `TauCeti.HermitianMetric.lineDegree_tmul`, `TauCeti.HermitianMetric.lineDegree_dual`, `TauCeti.HermitianBundle.degree_dual` (in every rank), `TauCeti.HermitianBundle.degree_prod`, `TauCeti.HermitianBundle.degree_eq_add` (the exact sequence of a saturated sub-bundle), `TauCeti.HermitianMetric.sectionDegree_map_eq_add_log_cardQuot_range` (the index term for `L ⊂ L′`), and the homomorphism `TauCeti.ArakelovPicardGroup.degree` with `TauCeti.HermitianMetric.degree_arakelovClass` (its value at the class of a line is the degree of the line).
+
 **Checks.**
 
 - `deg^` of the Hodge line of a product is the sum (Layer 2/§2.5); in Deligne §2.1 the exact sequence of group schemes gives `deg ω(A) = deg ω(A′) + deg ω(A″)`.
@@ -221,6 +231,8 @@ The second statement adds the index term of §1.5.
 The source identifications are [Deligne](https://www.numdam.org/item/SB_1983-1984__26__25_0/), §1.2 (Remarque), p. 27; [Faltings, Endlichkeitssätze](https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0073/LOG_0026.pdf), §3, p. 354; [Yuan–Zhang](https://arxiv.org/abs/1507.06903v3), §1.1, pp. 2–3 (arXiv v3).
 
 *Needs:* §1.3; §1.5; §1.2; Mathlib `Ideal.absNorm`; Mathlib `Algebra.norm`; Mathlib `Algebra.norm_norm`; Mathlib `Ideal.absNorm_algebraMap`.
+
+*In Tau Ceti:* `TauCeti.HermitianBundle.degree_baseChange`, `TauCeti.HermitianBundle.normalizedDegree_baseChange`, `TauCeti.HermitianMetric.lineDegree_baseChange`, `TauCeti.HermitianMetric.sectionDegree_map_baseChange` (a lattice `L′` containing a base change, with the index term).
 
 **Checks.**
 
@@ -498,7 +510,7 @@ The archimedean terms are `Σ_v mult(v) log max_i |x_i|_v`, matching `NumberFiel
 
 For the Fubini–Study metric, the finite-place factor of `TauCeti.arakelovMulHeight_eq` is the same `∏ᶠ_𝔭 max_i |x_i|_𝔭 = N(𝔟)^{-1}`, and its archimedean factor `∏_w (Σ_i |x_i|²_w)^{mult(w)/2}` is the product over the `[K:ℚ]` embeddings of the Fubini–Study norms of the coordinate vector, so the degree is `TauCeti.arakelovLogHeight x` with no change of normalisation. The two-sided comparison with the sup degree is the cited pair of pinned theorems, not a target here.
 
-The source identifications are [Faltings, Endlichkeitssätze](https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0073/LOG_0026.pdf), §3, Lemma 3 and its proof, p. 356; [Deligne](https://www.numdam.org/item/SB_1983-1984__26__25_0/), §1.7, p. 29; [Szpiro](https://www.numdam.org/item/AST_1985__127__11_0/), §1.2, Corollaire, p. 14.
+The source identifications are [Faltings, Endlichkeitssätze](https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0073/LOG_0026.pdf), §3, p. 354; [Deligne](https://www.numdam.org/item/SB_1983-1984__26__25_0/), §1.7, p. 29; [Szpiro](https://www.numdam.org/item/AST_1985__127__11_0/), §1.2, Corollaire, p. 14.
 
 *Needs:* §1.7; §1.12; Mathlib `Height.logHeight`; Mathlib `Projectivization.logHeight`; Mathlib `NumberField.mulHeight_eq`; Mathlib `NumberField.absNorm_mul_finprod_finitePlace_eq_one`; Tau Ceti `TauCeti.arakelovLogHeight`, `TauCeti.arakelovMulHeight_eq`, `TauCeti.logHeight_le_arakelovLogHeight` and `TauCeti.arakelovLogHeight_le_mul_log_natCard_add_logHeight`; Tau Ceti `TauCeti.absoluteProjectiveTupleHeight` (absolute tuple and scalar heights).
 
@@ -564,7 +576,7 @@ Use the invariant-differential Hodge line from the suppliers. The new content is
 
 ### 2.0 Semi-abelian families and extension of homomorphisms
 
-Use the semi-abelian geometric-fibre condition of **NeronModelsAndSemistableAbelianVarieties** §3.1: a connected smooth commutative group over a field is an extension of an abelian variety by a torus. For a smooth separated commutative group scheme `G → S` of finite presentation, define `G` to be a *semi-abelian family* when this condition holds on every geometric fibre. It is a predicate on the existing group-scheme object over `S`. Toric rank may jump; this predicate does not require `G` globally to be an extension of an abelian scheme by a torus. Prove that the predicate is stable under base change, transported along isomorphisms and closed under fibre products, that it holds on each geometric fibre of a semi-abelian family, and that the toric-rank-zero locus is the locus where `G` is an abelian scheme. On `Spec O_K`, an everywhere semistable abelian variety has such an identity model by the Néron supplier. (Faltings–Chai `I`, Definition 2.3 and Remark 2.4, p. 8; Remark 2.8, p. 11.)
+Use the semi-abelian geometric-fibre condition of **NeronModelsAndSemistableAbelianVarieties** §3.1: a connected smooth commutative group over a field is an extension of an abelian variety by a torus. For a smooth separated commutative group scheme `G → S` of finite presentation, `G` is a *semi-abelian family* when this condition holds on every geometric fibre, that is when `G` is a semi-abelian scheme of **AbelianSchemesAndArithmeticModuli** §A7.1. It is a predicate on the existing group-scheme object over `S`. Toric rank may jump; this predicate does not require `G` globally to be an extension of an abelian scheme by a torus. Prove that the predicate is stable under base change, transported along isomorphisms and closed under fibre products, that it holds on each geometric fibre of a semi-abelian family, and that the toric-rank-zero locus is the locus where `G` is an abelian scheme. On `Spec O_K`, an everywhere semistable abelian variety has such an identity model by the Néron supplier. (Faltings–Chai `I`, Definition 2.3 and Remark 2.4, p. 8; Remark 2.8, p. 11.)
 
 Prove the extension theorem for homomorphisms: if `S` is Noetherian and normal, `U ⊂ S` is dense open, and `G` and `H` are semi-abelian families over `S`, restriction `Hom_S(G,H) → Hom_U(G_U,H_U)` is bijective. Supply compatibility with identities, composition and restriction to smaller dense opens. In particular, an isomorphism over `U` extends to an isomorphism over `S`. On a Dedekind arithmetic base, a semi-abelian model with abelian generic fibre is the Néron identity component, compatibly with the comparison of **NeronModelsAndSemistableAbelianVarieties** §3.3. The extension proof reduces to traits by closure of the graph and normality; in the abelian-generic-fibre case the Néron mapping property identifies the extension. (Faltings–Chai `I`, Proposition 2.7 and proof, pp. 9–11.)
 
@@ -575,7 +587,7 @@ Prove the extension theorem for homomorphisms: if `S` is Noetherian and normal, 
 - `𝔾_a` over a field fails the predicate: its connected affine fibre is unipotent, rather than a torus. The zero group over `S` satisfies it and has unit determinant line.
 - For `𝔾_m` over a normal integral `S`, the generic homomorphism `t ↦ t²` extends uniquely as `t ↦ t²`, including at residue characteristic two; no étaleness is required for this extension theorem.
 
-*Needs:* **NeronModelsAndSemistableAbelianVarieties** §§3.1 and 3.3 for the fibre condition and Dedekind specialization; **SchemeAndStackFoundations** §§0.6 and 3.8 for normal-base extension and invariant differentials; **AbelianSchemesAndArithmeticModuli** §A1.1.
+*Needs:* **NeronModelsAndSemistableAbelianVarieties** §§3.1 and 3.3 for the fibre condition and Dedekind specialization; **SchemeAndStackFoundations** §§0.6 and 3.8 for normal-base extension and invariant differentials; **AbelianSchemesAndArithmeticModuli** §§A1.1 and A7.1.
 
 ### 2.1 The Faltings metric on top differential forms
 
@@ -845,7 +857,7 @@ For `ℂ/(ℤ+iℤ), ‖dz‖²=1`; for `ℂ/(ℤ+2iℤ)`, it is 2. On a product
 
 ### Dependencies
 
-Layer 1; AbelianSchemesAndArithmeticModuli A1–A6; NeronModelsAndSemistableAbelianVarieties §§1.1–1.11; DifferentialGeometry; Tau Ceti’s Gram/covolume theorem; ComplexComparisonPartII §§C−1.1, C0.4 and C5.1; PELModuli §§M3.9 and M6.3–M6.10; §2.0; Tau Ceti’s minimal discriminant ideal; Mathlib modular discriminant and covolume.
+Layer 1; AbelianSchemesAndArithmeticModuli A1–A6 and §A7.1; NeronModelsAndSemistableAbelianVarieties §§1.1–1.11; DifferentialGeometry; Tau Ceti’s Gram/covolume theorem; ComplexComparisonPartII §§C−1.1, C0.4 and C5.1; PELModuli §§M3.9 and M6.3–M6.10; §2.0; Tau Ceti’s minimal discriminant ideal; Mathlib modular discriminant and covolume.
 
 ## Layer 3: Relative and stable Faltings heights
 
@@ -994,6 +1006,41 @@ The source identifications are [Deligne](https://www.numdam.org/item/SB_1983-198
 **Checks.**
 
 - For `27.a3` over `ℚ, h(E/ℚ) − h_st(E) ≥ (log 3)/[ℚ(E[15]):ℚ]`.
+
+### 3.7 The semistable hermitian tangent bundle of a polarized abelian variety
+
+Let `A` be an abelian variety of dimension `g ≥ 0` over a number field `K` and `L` an ample line bundle on `A`. For `σ ∈ Σ_K` write `A_σ(ℂ) = V_σ/Λ_σ` with `V_σ = Lie(A) ⊗_{K,σ} ℂ`, and let `H_{L,σ}` be the Riemann form of `L_σ`: a positive definite hermitian form on `V_σ`, linear in its first variable, with `Im H_{L,σ}` integral on `Λ_σ` (**AbelianSchemesAndArithmeticModuli** §§A5.2–A5.3). Let `K′/K` be a finite extension over which `A` has semistable reduction at every prime (§3.4) and `𝒜′` the Néron model of `A_{K′}` over `O_{K′}`. The semistable hermitian tangent bundle of `(A, L)` over `K′` is `t̄(A, L; K′) = (Lie(𝒜′/O_{K′}), (h_τ)_{τ∈Σ_{K′}})`, with `h_τ(v, w) = H_{L,τ|K}(w, v)` on `Lie(𝒜′) ⊗_{O_{K′},τ} ℂ = V_{τ|K}`, so that `‖v‖²_τ = H_{L,τ|K}(v, v)`. Its dual `t̄^∨(A, L; K′)` is the module `ω_{𝒜′}` of invariant differentials with the dual metrics (§1.2), and for `n ≥ 0` the symmetric powers `Sym^n t̄` and `Sym^n t̄^∨` are the modules `Sym^n_{O_{K′}}`, each the quotient of the `n`-th tensor power by a saturated submodule, with the quotient metrics of §1.2. For every finite extension `K″/K′` the map `Lie(𝒜′) ⊗_{O_{K′}} O_{K″} → Lie(𝒜″)` induced by the morphism `𝒜′ ⊗_{O_{K′}} O_{K″} → 𝒜″` of the Néron mapping property is an isomorphism and an isometry at every `τ ∈ Σ_{K″}`. Hence `t̄(A, L; K′)_{O_{K″}} ≅ t̄(A, L; K″)` isometrically, compatibly with composite extensions, and likewise for `t̄^∨`, `Sym^n t̄` and `Sym^n t̄^∨`; and the saturated sub-bundle of any of these bundles on a `K′`-subspace `W` of its generic fibre pulls back to the saturated sub-bundle on `W ⊗_{K′} K″`. Consequently the normalized slope `deĝ(Ē)/([K′:ℚ]·rank Ē)` of each of these bundles `Ē` of positive rank, and of each of their nonzero saturated sub-bundles, is unchanged under passage to `K″`. Fix an algebraic closure `K̄` of `K`: if `K₁, K₂ ⊂ K̄` are finite extensions of `K` over which `A` has semistable reduction at every prime, each of `t̄`, `t̄^∨`, `Sym^n t̄` and `Sym^n t̄^∨` has the same normalized slope over `K₁` as over `K₂`, and for a subspace of `Lie(A) ⊗_K K̄` (or of the corresponding `K̄`-space of the dual or of a symmetric power) that is defined over both `K₁` and `K₂`, the saturated sub-bundles on it over `K₁` and over `K₂` have equal normalized slopes. The metrics depend on `L` only through its polarization, and `t̄(A, L^{⊗m}; K′) = t̄(A, L; K′)(−½ log m)` for `m ≥ 1`, in the notation `Ē(c)` of §1.1.
+
+`A` an abelian variety over a number field `K` and `L` ample on `A` over `K`; `K′` any finite extension over which `A` is semistable at every prime, which exists by §3.4; `n ≥ 0`. The finite lattice is that of the Néron model after semistable extension: before it, the Néron lattice changes under finite extension (§3.6).
+
+Provide the following maps and identities.
+
+- `t̄(A, L; K′)`: the hermitian vector bundle of rank `g` on `Lie(𝒜′/O_{K′})` with the Riemann metrics of `L`.
+- `t̄^∨(A, L; K′)` on `ω_{𝒜′}`, and `Sym^n t̄`, `Sym^n t̄^∨` with the quotient metrics, for every `n ≥ 0`.
+- The isometry `t̄(A, L; K′)_{O_{K″}} ≅ t̄(A, L; K″)` for `K″/K′` finite, compatible with identities and composites, and the induced isometries of the duals and the symmetric powers.
+- Under these isometries, saturated sub-bundles pull back to saturated sub-bundles.
+- Invariance of the normalized slopes of these bundles and of their saturated sub-bundles under finite extension, and their independence of the semistable extension.
+- Dependence on `L` only through its polarization, and `t̄(A, L^{⊗m}; K′) = t̄(A, L; K′)(−½ log m)`.
+
+Module: `Lie(𝒜′/O_{K′})` is the dual of `ω_{𝒜′} = e^*Ω¹`, projective of rank `g` by the imported Hodge-line interface; it equals `Lie(𝒜′⁰)` because `𝒜′⁰` is an open subgroup containing the unit section; its generic fibre is `Lie(A) ⊗_K K′`, and at `τ` its complexification is the tangent space `V_{τ|K}` of **AbelianSchemesAndArithmeticModuli** §A5.1.
+
+Metric: `h_τ` is positive definite and conjugate-linear in its first argument, as the Conventions require. The conjugation condition of §1.1 holds because `A_{σ̄}` is the conjugate variety of `A_σ`: complex conjugation identifies the period lattices, reverses the complex structure and changes the sign of the first Chern class, hence of `Im H`, so `H_{L,σ̄}` is the complex conjugate of `H_{L,σ}` on `Lie(A) ⊗ 1`.
+
+Base change: as `A_{K′}` is semistable, `𝒜′⁰ ⊗_{O_{K′}} O_{K″} → 𝒜″⁰` is an isomorphism (**NeronModelsAndSemistableAbelianVarieties** §3.3, as in §3.3), so the map on `Lie`, which commutes with base change, is an isomorphism; it is the identity on generic fibres, and at `τ ∈ Σ_{K″}` both metrics are the Riemann form of `L` at `τ|K`. Duals commute with base change (§1.2); for the symmetric powers the module isomorphism is Tau Ceti's `pullbackSymmetricPowerIso`, with `tildeSymmetricPowerIso` on `Spec O_{K′}`, and the quotient metrics are computed in the same complex spaces. The base change of a saturated submodule along the flat `O_{K′} → O_{K″}` has projective quotient, so it is the saturated submodule on `W ⊗ K″`.
+
+Slopes: §1.6 multiplies degrees by `[K″:K′]`. For `K₁` and `K₂`, the compositum `K₁K₂ ⊂ K̄` is finite over `K` and `A` is semistable over it (**NeronModelsAndSemistableAbelianVarieties** §3.3); compare both bundles with the bundle over it. Polarization: changing `L` by an element of `Pic⁰` leaves its Riemann form unchanged, and `L^{⊗m}` has Riemann form `m·H_L` (**AbelianSchemesAndArithmeticModuli** §A5.3), so every norm is multiplied by `√m`.
+
+The source identifications are [Bost](https://www.numdam.org/item/SB_1994-1995__37__115_0/), §2.1.2, pp. 117–118, for the Riemann metric on the tangent space; §5.1.1, pp. 132–133, for the tangent lattice after semistable extension, there with `g ≥ 2` and `L` symmetric; and Appendice A.4, p. 149, for the quotient metrics on symmetric powers.
+
+*Needs:* §1.1; §1.2; §1.3; §1.6; §3.3; §3.4; the imported Hodge-line interface; **AbelianSchemesAndArithmeticModuli** §A5.1 (`AbelianLattice`); **AbelianSchemesAndArithmeticModuli** §A5.2 (`RiemannForm.hermitian`); **AbelianSchemesAndArithmeticModuli** §A5.3 (`appellHumbert`); **NeronModelsAndSemistableAbelianVarieties** §1.1 (`NeronMappingProperty`); **NeronModelsAndSemistableAbelianVarieties** §1.11 (`DifferentialLattice`); **NeronModelsAndSemistableAbelianVarieties** §3.3 (`SemistableIdentityBasechange`); Tau Ceti `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.symmetricPower`, `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pullbackSymmetricPowerIso` and `TauCeti.AlgebraicGeometry.tildeSymmetricPowerIso`; Mathlib `InnerProductSpace`.
+
+**Checks.**
+
+- On `ℂ/(ℤ + iℤ)` with `L = O([0])` the Riemann form is `H(v, w) = v w̄`, so the period `1` has length `1`; for `L^{⊗4}` it has length `2` and the dual norm of `dz` is `½`. Accordingly, for every elliptic curve the normalized slope of the tangent line drops by `log 2` when `L` is replaced by `L^{⊗4}`.
+- For an elliptic curve `E` semistable over `K` and `L = O_E(m[0])` with `m ≥ 1`, the Riemann form on `ℂ/Λ_σ` is `H(v, w) = m·v w̄/covol(Λ_σ)`, so `dz` has squared norm `covol(Λ_σ)/m` in `t̄^∨`, while `‖dz‖²_Fal = covol(Λ_σ)` (§2.1); hence `deĝ(t̄^∨)/[K:ℚ] = h(E/K) + ½ log m` and `deĝ(t̄)/[K:ℚ] = −h(E/K) − ½ log m`. For `11.a2` over `ℚ` and `m = 1` the tangent line has degree `≈ 0.3080`; over `ℚ(i)` its degree doubles and its normalized slope is unchanged.
+- The semistable extension is needed: for `E : y² + y = x³` (27.a3) and a finite `K′/ℚ` over which `E` is semistable at every prime, the Néron tangent line over `ℚ` with the same metrics has normalized degree `−h(E/ℚ) − ½ log m`, strictly below the value `−h_st(E) − ½ log m` for `t̄(E, O_E(m[0]); K′)` (§§3.3–3.4); after base change its Néron lattice is a proper sublattice of the semistable one.
+- In dimension zero `t̄` is the zero bundle and `Sym^0 t̄ = Ō_{K′}`, of slope `0`.
+- If `e₁, e₂` are orthonormal for `h_τ`, the monomials `e₁², e₁e₂, e₂²` of `Sym² t̄` have squared quotient norms `1, ½, 1`; giving every monomial norm `1` is the wrong metric.
 
 ### Examples
 
@@ -1257,7 +1304,7 @@ The API consists of the open immersion `𝔄_g → Ā_{g,Σ}`, the boundary divi
 
 Construct the minimal compactification `A_g^*`, a normal projective scheme over all of `Spec ℤ` containing the coarse moduli `A_g` as a dense open. Its intended construction is `Proj` of the integral graded ring `⊕_{k≥0} H⁰(Ā_{g,Σ},ω̄_G^{⊗k})` of sections of powers of the Hodge line `ω̄_G = det ω_G`; prove finite generation and independence of the smooth cone decomposition. Supply an integer `m ≥ 1` and an ample line bundle `L` on `A_g^*`, the contraction `π_Σ:Ā_{g,Σ} → A_g^*`, and the isomorphism `π_Σ^*L ≅ ω̄_G^{⊗m}`. On the open this is the descent of the universal Hodge power through the coarse map. The exponent annihilates the inertia action on Hodge fibres and can be enlarged to make `L` very ample. The construction retains the finite-place lattice at every prime of `ℤ`. (Faltings–Chai V, Proposition 2.1 and Theorem 2.3(1)–(3), pp. 149–150.)
 
-Prove that a positive Hodge power is globally generated on the toroidal stack. Prove also the Hodge-degree criterion: if `C` is a smooth proper geometrically connected curve over an algebraically closed field, `G → C` is a semi-abelian family with principally polarized abelian generic fibre, and `deg(det ω_G) ≤ 0`, then `det ω_G` is torsion, its degree is zero, and `G` is an isotrivial abelian scheme (constant after a finite étale cover). In this principally polarized case the algebraic theta sections show that a nonpositive Hodge degree forces all theta moduli to be constant; the generic abelian scheme then has good reduction everywhere. These results give the projective contraction and the ample descended line. (Faltings–Chai V, Propositions 2.1–2.2 and their proofs, pp. 149–150.) The API also includes compatibility of `π_Σ` and its line comparison under common refinements; the finite surjective level map `q_n : A^*_{g,n} → A_g^*⊗ℤ[1/n]` for `n ≥ 3`, with the fixed-`ζ_n` version over `ℤ[1/n,ζ_n]`, satisfying `q_n⁻¹(A_g) = A_{g,n}`; and the identification of `q_n^*L` with the `m`-th power of the extended fine-level Hodge line on the whole minimal compactification, compatible with toroidal pullback. Surjectivity follows from properness and surjectivity on the dense moduli open; the boundary strata map to strata of the same abelian dimension (Faltings–Chai V, Theorem 2.5(3)–(6), pp. 152–153). The level-one integral model, rather than a model over `ℤ[1/n]` alone, fixes the height in §5.5. A coarse point extends to `A_g^*` by properness, and §5.0a supplies its toroidal stack lift after a finite extension when its generic point is in `A_g`. (Faltings–Chai V, Propositions 2.1–2.2 and Theorem 2.3, pp. 149–151; Theorem 2.5, pp. 152–153.)
+Prove that a positive Hodge power is globally generated on the toroidal stack. Prove also the Hodge-degree criterion: if `C` is a smooth proper geometrically connected curve over an algebraically closed field, `G → C` is a semi-abelian family with principally polarized abelian generic fibre, and `deg(det ω_G) ≤ 0`, then `det ω_G` is torsion, its degree is zero, and `G` is an isotrivial abelian scheme (AbelianSchemesAndArithmeticModuli §A1.6a: constant after a finite étale cover). In this principally polarized case the algebraic theta sections show that a nonpositive Hodge degree forces all theta moduli to be constant; the generic abelian scheme then has good reduction everywhere. These results give the projective contraction and the ample descended line. (Faltings–Chai V, Propositions 2.1–2.2 and their proofs, pp. 149–150.) The API also includes compatibility of `π_Σ` and its line comparison under common refinements; the finite surjective level map `q_n : A^*_{g,n} → A_g^*⊗ℤ[1/n]` for `n ≥ 3`, with the fixed-`ζ_n` version over `ℤ[1/n,ζ_n]`, satisfying `q_n⁻¹(A_g) = A_{g,n}`; and the identification of `q_n^*L` with the `m`-th power of the extended fine-level Hodge line on the whole minimal compactification, compatible with toroidal pullback. Surjectivity follows from properness and surjectivity on the dense moduli open; the boundary strata map to strata of the same abelian dimension (Faltings–Chai V, Theorem 2.5(3)–(6), pp. 152–153). The level-one integral model, rather than a model over `ℤ[1/n]` alone, fixes the height in §5.5. A coarse point extends to `A_g^*` by properness, and §5.0a supplies its toroidal stack lift after a finite extension when its generic point is in `A_g`. (Faltings–Chai V, Propositions 2.1–2.2 and Theorem 2.3, pp. 149–151; Theorem 2.5, pp. 152–153.)
 
 **Checks.**
 
@@ -1266,7 +1313,7 @@ Prove that a positive Hodge power is globally generated on the toroidal stack. P
 - On every positive-dimensional contraction fibre, the pulled-back `L` has degree zero. Thus the Hodge power is semiample on the toroidal model, while ampleness is the property on the minimal scheme.
 - A common cone refinement gives the same projective scheme and the same line pullback. Restricting only to `ℤ[1/n]` cannot distinguish extensions differing at primes dividing `n`, so it does not replace the level-one integral comparison.
 
-*Needs:* §5.0a; the imported Hodge-line interface (the base-change comparison of `ω̄_G` and its compatibility with composites); **PELModuli** §§M6.3, M6.5 and M6.9; **SchemeAndStackFoundations** §0.3 (relative `Proj`), §1.22 (a quasi-coherent module on a stack is a family of modules on the schemes `T`, one for each object over `T`, with pullback isomorphisms satisfying the cocycle condition; with the base-change cocycle this makes `ω̄_G` a line on the toroidal stack) and §1.23 (coarse moduli); Tau Ceti `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.det`, `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.detIsoDeterminant`, `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pullbackDeterminantIso`, `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pullbackDeterminantIso_hom_app_id` and `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pullbackDeterminantIso_hom_app_comp` (the Hodge line `ω̄_G = det ω_G` of the rank-`g` bundle, its pullbacks along refinement and level maps, and their cocycle), and `AlgebraicGeometry.Scheme.Modules.pullbackToModulesMonoidal` (pullback of its tensor powers).
+*Needs:* §5.0a; **AbelianSchemesAndArithmeticModuli** §A1.6a (isotrivial abelian schemes); the imported Hodge-line interface (the base-change comparison of `ω̄_G` and its compatibility with composites); **PELModuli** §§M6.3, M6.5 and M6.9; **SchemeAndStackFoundations** §0.3 (relative `Proj`), §1.22 (a quasi-coherent module on a stack is a family of modules on the schemes `T`, one for each object over `T`, with pullback isomorphisms satisfying the cocycle condition; with the base-change cocycle this makes `ω̄_G` a line on the toroidal stack) and §1.23 (coarse moduli); Tau Ceti `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.det`, `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.detIsoDeterminant`, `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pullbackDeterminantIso`, `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pullbackDeterminantIso_hom_app_id` and `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pullbackDeterminantIso_hom_app_comp` (the Hodge line `ω̄_G = det ω_G` of the rank-`g` bundle, its pullbacks along refinement and level maps, and their cocycle), and `AlgebraicGeometry.Scheme.Modules.pullbackToModulesBraided` (pullback of its tensor powers).
 
 ### 5.1 Hermitian metrics with logarithmic singularities
 
@@ -1539,13 +1586,36 @@ The source identifications are [Gaudron–Rémond, Périodes](https://arxiv.org/
 - For `E = 11.a2, h_st,Fal(E) ≈ −0.308` and `h(j)/12 = log(122023936)/12 ≈ 1.552`, consistent with the bound.
 - As a worked numerical check, the fundamental-domain values are `U ≈ 0.0020239` near `τ ≈ −½+0.8944i` with `j=−1`, and `U ≈ 0.0020272` at `j=0`. The first value suggests envelopes `h_Fal−h(j)/12 ≈ −1.3210` and `h_Del−h(j)/12 ≈ −0.7486`. These two values do not characterize a global minimum or an equality case for either envelope. The uniform inequalities have the constants 3 and 2.95. The minimum of the stable elliptic Faltings height itself occurs at `j=0`, approximately `−1.3211` (Faltings) or `−0.7488` (Deligne), as described by Deligne, Remark 1.5.
 
+### 5.10 Cubist models of symmetric ample line bundles
+
+Let `A` be an abelian variety of dimension `g ≥ 1` over a number field `K` and `L` a symmetric ample line bundle on `A`. There are a finite extension `K′/K`, a smooth separated group scheme `π : 𝒜 → Spec O_{K′}` with generic fibre `A_{K′}` whose fibres have semi-abelian identity components (the fibres may be disconnected), and a cubist hermitian line bundle `ℒ` on `𝒜` extending `L_{K′}`, rigidified along the zero section, whose curvature form at each complex embedding `σ` is the translation-invariant form of the Riemann form of `L_σ` (**AbelianSchemesAndArithmeticModuli** §A5.2), with the following properties.
+
+- `π_*ℒ` is a projective `O_{K′}`-module of rank `χ(L) = h⁰(A, L)`. With the `L²` metrics `‖s‖²_σ = ∫_{A_σ(ℂ)} ‖s‖²_{ℒ,σ} dμ_σ`, `μ_σ` the Haar probability measure, it is a hermitian vector bundle with `deg^(π_*ℒ)/(χ(L)[K′:ℚ]) = −½h_F(A) + ¼ log(χ(L)/(2π)^g)`, where `h_F` is the stable Faltings height in Deligne's normalisation (§§2.7, 3.4).
+- Every point `x` of the theta kernel `K(L)` (**AbelianSchemesAndArithmeticModuli** §A3.6) is a `K′`-point and extends to a section of `𝒜`; translation by it is an automorphism of `𝒜`, and there is an isometric isomorphism `t_x^*ℒ ≅ ℒ`. The induced maps are isometric automorphisms of the hermitian bundle `π_*ℒ`; on the generic fibre they are the action of the theta group `G(L)` on `H⁰(A_{K′}, L)`, and this action is irreducible.
+- These data pull back to data with the same properties over every finite extension `K″/K′`, with `π_*ℒ` pulling back isometrically, so the normalised degree does not depend on `K′` (§1.6).
+
+Applied to `L^{⊗n}`, `n ≥ 1`, which is symmetric and ample, the section lattice has rank `χ(L^{⊗n}) = n^g χ(L)` (**AbelianSchemesAndArithmeticModuli** §A2.4) and the same degree identity. For the symmetric principally polarizing line and `n = 1` or `n = r²` this is the degree identity of §5.8.
+
+`A` of dimension `g ≥ 1` over a number field `K`; `L` symmetric and ample on `A` over `K`; `K′` depends on `L`.
+
+Extend the construction of §5.8 from the principally polarizing line. Pass to a finite extension over which `A` has semistable reduction (**NeronModelsAndSemistableAbelianVarieties** §3.10) and the points of `K(L)` are rational, and take the Moret–Bailly model of `(A, L, K(L))`: the group scheme `𝒜` with sections extending the points of `K(L)` and the cubist hermitian extension `ℒ` of `L`. On the generic fibre, and on `𝒜` when it is an abelian scheme (good reduction), `ℒ` is unique up to isometry by the theorem of the cube (**AbelianSchemesAndArithmeticModuli** §A1.5); on a semistable model, whose fibres may be disconnected and non-proper, `π_*ℒ` does not depend on the model up to the induced isometry, as in the independence target of §5.8, which Pazuki's Theorem 3.4(iii) states for every symmetric ample line bundle. The cube theorem also gives, for each `x ∈ K(L)`, an isomorphism `t_x^*ℒ ≅ ℒ` of cubist hermitian lines, which becomes isometric after a further finite extension. The irreducibility is Mumford's theorem that the theta group of an ample line bundle in characteristic zero acts irreducibly on its sections. The degree identity is the key formula of §5.8 for the cubist ample line `ℒ`, of rank `χ(L)` by §A2.4.
+
+The source identifications are [Bost](https://www.numdam.org/item/SB_1994-1995__37__115_0/), §4.2, Théorème 4.2 and the following remarks, pp. 128–130, for the model, the slope and the isometric theta-group action in good reduction, Mumford's irreducibility, and the extension to semistable models through Moret–Bailly's models; [Pazuki](https://arxiv.org/abs/0907.1458v2), Definition 3.1 and Theorem 3.4, §§3.1–3.2, pp. 10–13 (arXiv v2), for the Moret–Bailly model and its key formula.
+
+*Needs:* §5.8; §§1.1–1.6; §2.7; §3.4; **AbelianSchemesAndArithmeticModuli** §§A1.5, A2.4, A3.6 (`ThetaGroup`) and A5.2; **NeronModelsAndSemistableAbelianVarieties** §3.10 (semistable reduction after finite extension).
+
+**Checks.**
+
+- On a product `E₁ × E₂` of elliptic curves, the symmetric line `pr₁^*O(0) ⊗ pr₂^*O(2[0])` has `χ = 2`, so `π_*ℒ^{⊗n}` has rank `2n²` and normalised degree `−½h_F + ¼ log(2n²/(2π)²)`, exceeding the value `−½h_F + ¼ log(n²/(2π)²)` of the principal product line at rank `n²` by `¼ log 2`. No power of it is principal, so §5.8 alone does not give it.
+- For an elliptic curve and `L = O(2[0])`, `K(L) = E[2]` has order `4 = χ(L)²`. Lifts to `G(L)` of two points `P, Q` of `E[2]` with `e₂(P, Q) = −1` anticommute on the two-dimensional `H⁰(E, L)`, so no line is stable under both: the action is irreducible, while the translations by `E[2]` alone define only a projective representation.
+
 ### Examples
 
 At `q=0, −log|q|` and its square root satisfy logarithmic bounds, whereas `|q|^(−1/2)` does not. A zero or negative function is not a frame norm. For `g=1` the modular discriminant section has norm `(2π)^12|Δ(τ)|(Im τ)^6`, so its point height is exactly 12 times the stable Faltings height. At theta level `r=2` use the four half-characteristics at `τ`, including the vanishing odd constant. The `j`-height comparison is an upper estimate and cannot by itself turn a Faltings upper bound into a `j`-height upper bound.
 
 ### Dependencies
 
-Layers 1–3; AbelianSchemesAndArithmeticModuli A3/A5; Tau Ceti’s absolute and Euclidean heights; ComplexComparisonPartII §§C−1.1, C0.4 and C5.1; SchemeAndStackFoundations §4.17; PELModuli §§M3.9 and M6.3–M6.10; §§5.0a–5.0b; Mathlib modular discriminant.
+Layers 1–3; AbelianSchemesAndArithmeticModuli A3/A5; Tau Ceti’s absolute and Euclidean heights; ComplexComparisonPartII §§C−1.1, C0.4 and C5.1; SchemeAndStackFoundations §4.17; PELModuli §§M3.9 and M6.3–M6.10; §§5.0a–5.0b; Mathlib modular discriminant. Section 5.10 also uses AbelianSchemesAndArithmeticModuli §§A1.5 and A2.4 and NeronModelsAndSemistableAbelianVarieties §3.10. Section 5.0b also uses AbelianSchemesAndArithmeticModuli §A1.6a.
 
 ## Layer 6: Finiteness and uniform height bounds
 
@@ -1706,6 +1776,8 @@ ShimuraCompactifications imports the semi-abelian family predicate and the homom
 
 GrossZagierAndArithmeticHeights uses the hermitian degree and arithmetic-divisor pairing, including proper cycles inside a non-proper arithmetic scheme. HilbertModularVarietiesAndShimuraCurves uses the metrized arithmetic Hodge line. CM height developments use the Deligne normalization, the hermitian dual pairing and the integral component-line convention. Period and isogeny bounds use the metric dictionary and degree estimates; uniform Bogomolov applications use the stable height of a Jacobian, whose determinant metric is identified in Szpiro, Lemma 3.2.1, p. 26, and Yuan, Lemma 3.4, pp. 43–44.
 
+FaltingsFinitenessAndIsogenyTheoremsPartII uses the semistable hermitian tangent bundle of §3.7, with its dual and their symmetric powers, for the tangent heights of its period and endomorphism estimates. It uses the cubist models and section lattices of symmetric ample line bundles of §5.10 for the auxiliary sections of its period theorem.
+
 ## Provenance
 
 This section is secondary: it records an existing formalization that overlaps this roadmap and prescribes nothing.
@@ -1745,7 +1817,7 @@ Use `NumberField.RingOfIntegers`, `Module.Projective`, `Module.finrank`, `InnerP
 
 Tau Ceti’s module `TauCeti.AlgebraicGeometry.VectorBundle.FiniteLocallyFree` supplies `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf X`, the full subcategory of `X.Modules` of locally free finitely presented `O_X`-modules, with its pullback functor. The operations on these sheaves are pinned as follows.
 
-- Tensor product: `AlgebraicGeometry.Scheme.Modules.isMonoidal_isFiniteLocallyFree` (module `TauCeti.AlgebraicGeometry.VectorBundle.FiniteLocallyFree`) makes `FiniteLocallyFreeSheaf X` a monoidal full subcategory of `X.Modules`, and `AlgebraicGeometry.Scheme.Modules.pullbackToModulesMonoidal` (module `TauCeti.AlgebraicGeometry.Modules.Pullback.Monoidal.Basic`) makes pullback of quasi-coherent sheaves along an arbitrary morphism of schemes strong monoidal.
+- Tensor product: `AlgebraicGeometry.Scheme.Modules.isMonoidal_isFiniteLocallyFree` (module `TauCeti.AlgebraicGeometry.VectorBundle.FiniteLocallyFree`) makes `FiniteLocallyFreeSheaf X` a monoidal full subcategory of `X.Modules`, and `AlgebraicGeometry.Scheme.Modules.pullbackToModulesBraided` (module `TauCeti.AlgebraicGeometry.Modules.Pullback.Monoidal.Basic`) makes pullback of quasi-coherent sheaves along an arbitrary morphism of schemes strong monoidal.
 - Dual: `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.dual` with the rigid structure `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rigidCategory` (module `TauCeti.AlgebraicGeometry.VectorBundle.Dual.Basic`) and the base-change isomorphism `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pullbackDualIso` (module `TauCeti.AlgebraicGeometry.VectorBundle.Dual.Pullback`).
 - Exterior and symmetric powers: the endofunctors `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.exteriorPower X n` and `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.symmetricPower X n` (modules `TauCeti.AlgebraicGeometry.VectorBundle.ExteriorPower.Basic` and `TauCeti.AlgebraicGeometry.VectorBundle.SymmetricPower.Basic`), of rank `choose r n` and `multichoose r n` at a point where the sheaf has rank `r` (`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_exteriorPower_apply`, `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_symmetricPower_apply`), with the base-change isomorphisms `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pullbackExteriorPowerIso` and `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pullbackSymmetricPowerIso`.
 - Determinant: `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.det E`, the invertible sheaf that is `⋀^r E` on the clopen locus where `E` has rank `r` (module `TauCeti.AlgebraicGeometry.VectorBundle.Determinant.LocallyConstantRank`); the fixed-rank determinant functor `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.determinant X r` from sheaves of constant rank `r` to `InvertibleSheaf X` (module `TauCeti.AlgebraicGeometry.VectorBundle.Determinant.Basic`), which agrees with `det` in constant rank (`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.detIsoDeterminant`), is the sheaf itself in rank one (`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.determinantOneIso`) and the trivial line in rank zero (`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.determinantZeroIso`); and the base-change isomorphisms `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pullbackDetIso f E` for `det` in locally constant rank and `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pullbackDeterminantIso f r`, a natural isomorphism `f^*(⋀^r E) ≅ ⋀^r(f^*E)` of fixed-rank determinants for `E` of constant rank `r` (module `TauCeti.AlgebraicGeometry.VectorBundle.Determinant.Pullback`). Only the constant-rank comparison carries the coherences: along the identity it is induced by the identity isomorphisms of pullback (`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pullbackDeterminantIso_hom_app_id`), and along a composite `f ≫ h` it is the comparison along `h` followed by the comparison along `f`, through the composition isomorphisms of pullback of fixed-rank and of invertible sheaves (`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pullbackDeterminantIso_hom_app_comp`).
@@ -1792,7 +1864,7 @@ The field comparison of heights uses two distinct assertions of the pinned Tau C
 
 ### From abelian schemes and Néron models
 
-**AbelianSchemesAndArithmeticModuli** §§A1.1 and A1.3 supplies `relativeProductsAndDimension` and `relativeInvariantForms`; §§A2.2 and A3.5 supplies `normalizedPoincare`, duals and `dualIsogenyCartierKernel`; §§A3.1, A3.6–A3.7 and A3.11 supplies `IsAbelianIsogeny`, `ThetaGroup`, `polarizedWeilPairing` and `principalQuotient`. The multiplication pullback of a symmetric line is §A1.5. Sections A4.3, A5.1, A5.3–A5.4 and A5.7–A5.8 supplies `AbelianH1dR`, `AbelianLattice`, `appellHumbert`, `polarizationType`, `realizationConventions` and `SiegelFamily`. Sections A6.13, A6.18, A6.22 and A6.38 supplies `polarizedIsogenyDegree`, `polarizedAutomorphisms`, `CoefficientHom` and `AbelianHodgeLine`.
+**AbelianSchemesAndArithmeticModuli** §§A1.1 and A1.3 supplies `relativeProductsAndDimension` and `relativeInvariantForms`; §§A2.2 and A3.5 supplies `normalizedPoincare`, duals and `dualIsogenyCartierKernel`; §§A3.1, A3.6–A3.7 and A3.11 supplies `IsAbelianIsogeny`, `ThetaGroup`, `polarizedWeilPairing` and `principalQuotient`. The multiplication pullback of a symmetric line is §A1.5. Sections A4.3, A5.1, A5.3–A5.4 and A5.7–A5.8 supplies `AbelianH1dR`, `AbelianLattice`, `appellHumbert`, `polarizationType`, `realizationConventions` and `SiegelFamily`. Sections A6.13, A6.18, A6.22 and A6.38 supplies `polarizedIsogenyDegree`, `polarizedAutomorphisms`, `CoefficientHom` and `AbelianHodgeLine`. Section A1.6a supplies isotrivial abelian schemes, used in the Hodge-degree criterion of §5.0b. Section A7.1 supplies semi-abelian schemes, which are the semi-abelian families of §2.0.
 
 The supplied theta group and its action are the algebraic inputs to §5.7. That section constructs Pazuki’s good translated basis: good lifts for `A[r²]`, representatives modulo `A[r]`, basis and base-change compatibility, and changes by a common scalar times permutation and root-of-unity phases. These additional basis identities are targets here. A general complex unitary change of basis is insufficient for the finite-place identity.
 

@@ -858,7 +858,7 @@ use in the family, and the backward-error roadmap of the family consumes it.
 
 - `TauCeti.conditionNumber`, in `TauCeti/Analysis/Normed/Ring/StableSequence.lean`.
 - `Module.End.exists_jordanChainBasis`, in `TauCeti/LinearAlgebra/End/JordanChain/Basic.lean`.
-- `ContinuousLinearMap.sylvester`, in `TauCeti/Analysis/InnerProductSpace/Sylvester.lean`.
+- `ContinuousLinearMap.sylvester`, in `TauCeti/Analysis/InnerProductSpace/Sylvester/Basic.lean`.
 
 ### From BanachAlgebras
 

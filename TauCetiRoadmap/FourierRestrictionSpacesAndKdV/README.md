@@ -18,8 +18,8 @@ headline theorems are:
 - **Global well-posedness.** For all `T` and `R` there is a constant `C` such that two solutions
   whose data have `H^s` norm at most `R` satisfy `‖u(t) − v(t)‖_{H^s} ≤ C‖u(0) − v(0)‖_{H^s}` for
   `|t| ≤ T`. So the flow extends to rough data. This holds
-  - for KdV, if `s > −3/4` on the line, and if `s ≥ −1/2` on `𝕋`, for data with the same mean;
-  - for mKdV with either sign, if `s > 1/4` on the line, and if `s ≥ 1/2` on `𝕋`, for data with the
+  - for KdV, if `s ≥ −3/4` on the line, and if `s ≥ −1/2` on `𝕋`, for data with the same mean;
+  - for mKdV with either sign, if `s ≥ 1/4` on the line, and if `s ≥ 1/2` on `𝕋`, for data with the
     same `L²` norm;
   - for the cubic Schrödinger equation on `𝕋`, if `s ≥ 0`.
 - **Failure of uniform continuity.** For all `T, R > 0`, the flow from the ball of radius `R` in
@@ -28,9 +28,19 @@ headline theorems are:
   - for mKdV with either sign, if `−1/2 < s < 1/4` on the line, and if `−1 ≤ s < 1/2` on `𝕋`, for
     pairs of data with equal `L²` norms;
   - for the cubic Schrödinger equation with either sign, if `s < 0`, on the line and on `𝕋`.
+- **Unconditional uniqueness.** On `𝕋`, a weak solution of KdV in `C(I; L²)`, or of mKdV in
+  `C(I; H^s)` for `s ≥ 1/2`, is determined by its value at one time, and it is the solution above.
+- **Nonlinear smoothing.** On `𝕋`, for `s > −1/2` and `0 ≤ a < min(2s + 1, 1)`, a solution of KdV
+  with mean zero differs from the free solution `W(t)u(0)` by a function that is bounded in
+  `H^{s+a}` on bounded sets of data in `H^s` and bounded time intervals.
+- **The global attractor.** For `γ > 0` and a real `f ∈ L²(𝕋)` with mean zero, the weakly damped,
+  forced equation `∂ₜu + ∂ₓ³u + γu = 6u∂ₓu + f` has a global attractor in the real functions in
+  `L²(𝕋)` with mean zero. It is a compact subset of `H^s` for every `s < 1`, and it is a single
+  stationary solution if `γ^{3/2} > 11‖f‖₂`.
 
-The roadmap uses **DispersiveHarmonicAnalysis** for the Strichartz estimate of the Airy equation,
-and **NonlinearSchrodingerEquations** for the cubic Schrödinger equation on the line.
+The roadmap uses **DispersiveHarmonicAnalysis** for the dispersive, Strichartz, smoothing and
+maximal estimates of the Airy equation, **NonlinearSchrodingerEquations** for the cubic Schrödinger
+equation on the line, and **AnalyticNumberTheoryPartI** for the divisor bound.
 **ComplexCurveModuli** owns the Sobolev spaces of a fixed circle. The bounds here are uniform in its
 length. **FormalConnectionsOpers** owns the formal algebra of KdV and of Miura's transformation.
 
@@ -38,7 +48,10 @@ Layer 1 builds the spaces. Layers 2 and 3 prove the bilinear and multilinear est
 solves the equations locally. Layer 5 has the conservation laws, the global solutions they give, and
 Miura's transformation. Layers 6 and 7 prove the global theorems by modified energies (the
 I-method), for KdV on the line and on `𝕋`, and for mKdV through Miura's transformation. Layer 8
-proves the failure of uniform continuity.
+proves the failure of uniform continuity. Layer 9 reaches the endpoints `−3/4` and `1/4` on the line
+with resolution spaces and a second correction term. Layer 10 proves unconditional uniqueness and
+nonlinear smoothing on `𝕋` by differentiation by parts (normal forms). Layer 11 constructs the
+global attractor of the weakly damped, forced equation.
 
 ## Conventions
 
@@ -70,18 +83,22 @@ proves the failure of uniform continuity.
 - **Equations.** The equations are
   - (KdV) `∂ₜu + ∂ₓ³u = 6u∂ₓu`;
   - (mKdV) `∂ₜv + ∂ₓ³v = 6μv²∂ₓv`;
-  - (NLS) `i∂ₜu + ∂ₓ²u = μ|u|²u`,
+  - (NLS) `i∂ₜu + ∂ₓ²u = μ|u|²u`;
+  - (DKdV) `∂ₜu + ∂ₓ³u + γu = 6u∂ₓu + f` on `𝕋`, with `γ > 0` and `f` independent of time (Layer
+    11),
 
-  with `μ ∈ {1, −1}` in the last two. Solutions of (KdV) and (mKdV) are real valued unless a
-  statement allows complex values. Those of (NLS) are complex valued. In `Suggested.lean`,
+  with `μ ∈ {1, −1}` in (mKdV) and (NLS). Solutions of (KdV), (mKdV) and (DKdV) are real valued
+  unless a statement allows complex values. Those of (NLS) are complex valued. In `Suggested.lean`,
   `IsSchwartzSolution k μ` and `IsPeriodicSolution k μ` concern `∂ₜu + ∂ₓ³u = 6μu^k∂ₓu`. So (KdV) is
   the case `k = 1`, `μ = 1`, and (mKdV) is the case `k = 2`. For (NLS), `IsSchwartzNLSSolution μ`
-  and `IsPeriodicNLSSolution μ` are used.
-- **Symmetries.** All three equations are invariant under translations. (KdV) and (mKdV) are
-  invariant under `u(t, x) ↦ u(−t, −x)`, and (NLS) under `u(t, x) ↦ ū(−t, x)`. The scalings map
-  solutions on `𝕋_κ` to solutions on `𝕋_{λκ}`. For (KdV) they are
-  `u_λ(t, x) = λ^{−2}u(λ^{−3}t, λ^{−1}x)`, for (mKdV) `v_λ(t, x) = λ^{−1}v(λ^{−3}t, λ^{−1}x)`, and
-  for (NLS) `u_λ(t, x) = λ^{−1}u(λ^{−2}t, λ^{−1}x)`. Two changes of variables apply on circles:
+  and `IsPeriodicNLSSolution μ` are used. The weak solutions of Layer 10 are
+  `IsPeriodicWeakSolution k μ s T`, and the smooth solutions of (DKdV) are
+  `IsDampedForcedSolution γ f`.
+- **Symmetries.** (KdV), (mKdV) and (NLS) are invariant under translations, and (DKdV) under
+  translations in time. (KdV) and (mKdV) are invariant under `u(t, x) ↦ u(−t, −x)`, and (NLS) under
+  `u(t, x) ↦ ū(−t, x)`. The scalings map solutions on `𝕋_κ` to solutions on `𝕋_{λκ}`. For (KdV) they
+  are `u_λ(t, x) = λ^{−2}u(λ^{−3}t, λ^{−1}x)`, for (mKdV) `v_λ(t, x) = λ^{−1}v(λ^{−3}t, λ^{−1}x)`,
+  and for (NLS) `u_λ(t, x) = λ^{−1}u(λ^{−2}t, λ^{−1}x)`. Two changes of variables apply on circles:
   - **Removing the mean (KdV).** If `w` solves (KdV) and `c ∈ ℝ`, then `u(t, x) = w(t, x + 6ct) + c`
     solves (KdV).
   - **Renormalization (mKdV).** Let `v` solve (mKdV) on `𝕋`, and let `A = ∫_𝕋 v²`, which does not
@@ -2285,6 +2302,920 @@ Layers 1 and 3–5; NonlinearSchrodingerEquations §2.2; IncompressibleFluids §
 Ceti, the analytic implicit function theorem. From Mathlib, Grönwall's inequality and dominated
 convergence.
 
+## Layer 9: the endpoints s = −3/4 for KdV and s = 1/4 for mKdV on the line
+
+At `s = −3/4` the bilinear estimate fails in every space `X^{s,b}` (§3.6), and the argument of §6.7
+stops (its Check). This layer reaches the endpoint on the line, following Guo, *Global
+well-posedness of Korteweg–de Vries equation in H^{−3/4}(ℝ)*. Two changes are needed. The local
+theory uses resolution spaces: in each frequency block the norm is an `ℓ¹` sum over the modulations,
+and the low frequencies are measured in `L²_xL^∞_t`. The global theory uses the modified energy
+`E⁴`, with two correction terms, and a quintilinear estimate that gains `N^{−15/4}`. Throughout,
+`p = 3/4` in §6.1, so `m(ξ) = N^{3/4}|ξ|^{−3/4}` for `|ξ| ≥ 2N`. The statements and proofs of §6.1,
+§6.3, §6.4 and §6.5 hold for `p = 3/4` without change.
+
+Kishimoto proved the same results in another space (*Differential Integral Equations* 22 (2009)
+447–464, as described in Kishimoto's survey). The survey, in *RIMS Kôkyûroku* 1693 (2010), states
+them in Theorem 1, p. 5, and Corollary 1, p. 6, and compares the two spaces on p. 15. Guo's paper is
+cited in the numbering and pages of arXiv:0810.3445v2. Its Fourier transform has no factor `2π`, so
+its frequency `ξ` is `2πξ` here and its block `2^k` is the block `N ~ 2^k/(2π)`. Its scaling
+parameter `λ ≤ 1` is `1/λ` in §6.1, and its (4.3), p. 12, and the constants of its §4, pp. 11–16,
+are in the normalization of Colliander, Keel, Staffilani, Takaoka and Tao, whose equation is solved
+by `−6u` when `u` solves (KdV).
+
+### 9.1 Resolution spaces
+
+In this layer `P_N` is smooth: fix `χ ∈ C_c^∞(−2, 2)` with `χ = 1` on `[−1, 1]`, let `P₁` have the
+symbol `χ(ξ)` and `P_N` for `N ≥ 2` the symbol `χ(ξ/N) − χ(2ξ/N)`. The projections `Q_L` stay sharp.
+For `N ≥ 2` and `u` whose transform vanishes outside `N/2 < |ξ| < 2N`, put
+`‖u‖_{X_N} = Σ_L L^{1/2}‖Q_Lu‖₂`, summed over the modulation blocks `L ≥ 1`. For `−3/4 ≤ s ≤ 0` let
+`F^s` be the space of `u` on `ℝ × ℝ` with
+`‖u‖²_{F^s} = ‖P₁u‖²_{L²_xL^∞_t} + Σ_{N≥2} N^{2s}‖P_Nu‖²_{X_N} < ∞`, and for `0 < T ≤ 1` let
+`‖u‖_{F^s_T}` be the infimum of `‖P₁u‖_{L²_xL^∞_{|t|≤T}} + ‖P_{≥2}U‖_{F^s}` over all `U` that equal
+`u` for `|t| ≤ T`, where `P_{≥2} = 1 − P₁`. Prove the following, with `ψ ∈ C_c^∞(ℝ)` equal to `1` on
+`[−1, 1]`.
+- **Embeddings.** `‖u‖_{L^∞_tH^s} ≲ ‖u‖_{F^s}`, and `P_{≥2}u ∈ C(ℝ; H^s)`. A multiplication in time
+  by a function of `t` with `‖g‖_∞ ≤ 1` does not increase `‖·‖_{L²_xL^∞_t}`, and the cut-offs
+  `η(t/T)` act on `X_N` with a bound that does not depend on `T`.
+- **Free solutions.** For every block `N` and every `φ` whose transform vanishes outside the support
+  of the symbol of `P_N`, `‖sup_{|t|≤1}|W(t)φ|‖_{L²_x} ≲ N^{3/4}‖φ‖₂` (the local maximal estimate),
+  and for `N ≥ 2`, `‖W(t)φ‖_{L^∞_xL²_t} ≲ N^{−1}‖φ‖₂`, from the smoothing identity of
+  DispersiveHarmonicAnalysis §8.3 applied to `∂ₓ^{−1}φ`. Together with
+  `‖sup_t|W(t)φ|‖_{L⁴_x} ≲ ‖D^{1/4}φ‖₂` (DispersiveHarmonicAnalysis §8.4), these are the three
+  bounds for free solutions.
+- **Transfer.** Let `ũ` vanish outside `ℝ` times the support of the symbol of `P_N`. For `N ≥ 2`,
+  the three bounds hold for `u` in place of `W(t)φ`, with `‖u‖_{X_N}` in place of `‖φ‖₂`, and with
+  `N^{1/4}‖u‖_{X_N}` in place of `‖D^{1/4}φ‖₂`. For `N = 1` and `b > 1/2`, the local maximal
+  estimate holds for `u` with `‖u‖_{X^{0,b}}` in place of `‖φ‖₂`.
+- **Linear estimates.** `‖ψ(t)W(t)φ‖_{F^s} ≲ ‖φ‖_{H^s}`. On each block `N ≥ 2`, the Duhamel integral
+  satisfies `‖ψ𝒟F‖_{X_N} ≲ ‖⟨τ − h(ξ)⟩^{−1}F̃‖_{X_N}`.
+
+See Guo, (2.2)–(2.8), pp. 4–5, Lemma 3.1, p. 5, Lemma 3.2, pp. 5–6, Proposition 3.3, p. 6, and
+Proposition 4.1, p. 12. Guo quotes the local maximal estimate from Kenig, Ponce and Vega without a
+theorem number.
+
+Route:
+- *The local maximal estimate.* Fix `P̃_N` with a smooth symbol that equals `1` on the support of
+  the symbol of `P_N` and vanishes outside `N/4 < |ξ| < 4N`, or outside `|ξ| < 4` for `N = 1`, so
+  that `φ = P̃_Nφ`. For `N = 1` the kernel of `W(t)P̃₁` is bounded by `C⟨x⟩^{−2}` for `|t| ≤ 1`, so
+  the bound follows from Young's inequality. For `N ≥ 2` write `W(t)P̃_N²φ = K_t ∗ φ`. Integration
+  by parts in `ξ` gives `|K_t(x)| ≲ N⟨Nx⟩^{−2}` when `|x| ≥ CN²|t|`, and the dispersive estimate of
+  DispersiveHarmonicAnalysis §8.2 with `θ = 1` gives `|K_t(x)| ≲ (N|t|)^{−1/2}`. So
+  `sup_{|t|≤2}|K_t(x)| ≲ min(N, N^{1/2}|x|^{−1/2})` for `|x| ≤ CN²`, and `≲ N⟨Nx⟩^{−2}` otherwise.
+  This majorant has integral `≲ N^{3/2}`, so by the `TT*` argument the square of the norm is
+  `≲ N^{3/2}`.
+- *Transfer.* As in §1.3, `u = ∫ e^{2πitθ}W(t)f_θ dθ` with `f_θ(ξ) = ũ(θ + h(ξ), ξ)`, and on each
+  modulation block the Cauchy–Schwarz inequality gives `∫_{|θ|~L}‖f_θ‖₂ dθ ≤ L^{1/2}‖Q_Lu‖₂`. For
+  `N = 1`, the Cauchy–Schwarz inequality in `θ` gives `∫‖f_θ‖₂ dθ ≤ C_b‖u‖_{X^{0,b}}` instead. The
+  three norms do not change under multiplication by `e^{2πitθ}`.
+- *Linear estimates.* The first is the Check of §1.2 on each block. For the second, the Duhamel
+  integral of `F` with modulation in a block `L` is the sum of a free solution and a function with
+  modulation `~L`, as in §1.5.
+
+**Checks.**
+
+- The power `N^{3/4}` is sharp. Let `φ̂` be the indicator function of `[N, N + N^{−1/2}]`. Then
+  `|W(t)φ(x)| ≳ N^{−1/2}` when `|x + 12π²N²t| ≤ cN^{1/2}`. As `t` runs through `[−1, 1]`, this
+  covers an interval of length `~N²`, so the left side is `≳ N^{−1/2}·N = N^{1/2}`, while
+  `‖φ‖₂ = N^{−1/4}`.
+
+*Needs:* §1.1, §§1.2–1.6; DispersiveHarmonicAnalysis §8.2, §8.3 and §8.4.
+
+### 9.2 The bilinear estimate at −3/4
+
+Let `B(u, v) = ψ(t/4)𝒟(3∂ₓ(ψ(t)²uv))`. Prove that for `−3/4 ≤ s ≤ 0`,
+`‖B(u, v)‖_{F^s} ≲ ‖u‖_{F^s}‖v‖_{F^{−3/4}} + ‖u‖_{F^{−3/4}}‖v‖_{F^s}`.
+
+See Guo, Propositions 3.4–3.9, pp. 7–11, and Proposition 4.2, p. 12, with the proof on pp. 12–13.
+Proposition 3.4 is Tao's estimate (*Multilinear weighted convolution of L² functions*,
+Proposition 6.1, pp. 25–28), which §2.1 states in bilinear form. The output at low frequencies is
+the difficulty. Measured in the norm of `X_N` taken at the block `1`, the interaction of two inputs
+at the same high frequency `N` costs `(1 + log N)N^{−3/2}` (Proposition 3.8(a), (3.25), p. 9), and
+the logarithm is not summable after the weights of `H^{−3/4}`. Measured in `L²_xL^∞_t`,
+Proposition 3.9 removes it.
+
+Prove in particular the following estimate (Proposition 3.9). Let `N₁ ≥ 2^{10}`, let `ũ` vanish
+outside `N₁/2 < |ξ| < 2N₁` and `ṽ` outside `N₂/2 < |ξ| < 2N₂`, with `N₁/N₂ ∈ [2^{−5}, 2^5]`, and put
+`N = N₁`. Then `‖ψ(t)P₁𝒟(∂ₓ(uv))‖_{L²_xL^∞_t} ≲ N^{−3/2}‖u‖_{X_{N₁}}‖v‖_{X_{N₂}}`.
+
+Guo proves it for free solutions, and deduces the general case by Lemma 3.2 of the paper. That lemma
+applies to operators that act at a fixed time, and the Duhamel integral is not one: for inputs
+`e^{2πitθ_j}W(t)f_j`, the time integral has the phase `12π²ξξ₁ξ₂ − θ₁ − θ₂` in place of `12π²ξξ₁ξ₂`.
+The route below closes this step. It is not in the sources.
+
+Route:
+- *The other blocks.* Use Propositions 3.5–3.8 of the paper, which follow from §2.1, the bounds of
+  §9.1 and the Cauchy–Schwarz inequality, and sum them as on pp. 12–13. The weights of `H^{−3/4}`
+  make each sum converge, except for the high-high to low interaction of the next item.
+- *Proposition 3.9, free solutions.* For `u = W(t)u₀` and `v = W(t)v₀` the time integral is
+  explicit. The result is the free solution with the transform `ξ(u₀ ∗ v₀)/(12π²ξξ₁ξ₂)` at time `0`,
+  which §9.1 bounds at the low frequency, minus `P₁` of a product of two free solutions with one
+  factor `ξ_j^{−1}` each, which the bound in `L⁴_xL^∞_t` of §9.1 bounds.
+- *Proposition 3.9, inputs in `X_N`.* Split the output frequencies by a smooth partition into blocks
+  `|ξ| ~ M` with `M ≤ 1`, and split the inputs at the modulation `cN²M`, with `c` small.
+  - If an input has modulation above `cN²M`, use no cancellation. For `|t| ≤ 4` the kernel of
+    `W(t)P_M∂ₓ` is bounded by `CM²⟨Mx⟩^{−2}`, so the part is bounded in `L²_xL^∞_t` by
+    `M‖uv‖_{L²_xL¹_t}`. Put the input of high modulation in `L²` and the other in `L^∞_xL²_t` by
+    §9.1. This gives `M^{1/2}N^{−2}` times the norms, which can be summed over `M ≤ L/(cN²)` for
+    each modulation block `L`.
+  - If both inputs have modulation at most `cN²M`, decompose them as in the transfer of §9.1 into
+    pairs with `|θ₁|, |θ₂| ≤ cN²M`. Then `|θ₁ + θ₂| ≤ |12π²ξξ₁ξ₂|/2`, so expand
+    `(12π²ξξ₁ξ₂ − θ₁ − θ₂)^{−1}` in powers of `(θ₁ + θ₂)/(12π²ξξ₁ξ₂)`. The term of order `j` is the
+    free case with output multiplier `ξ^{−j}` on the block `M`, input multipliers `ξ₁^{−j}` and
+    `ξ₂^{−j}`, and size `(2c)^j`. A fixed pair occurs in the blocks `M ≥ max|θ_i|/(cN²)`. Summed
+    over these blocks, its terms of order `0` give the free case with a smooth output cut-off, and
+    those of order `j ≥ 1` decay geometrically in `M`. Integrate over the pairs.
+
+**Checks.**
+
+- The phase of the free case. For `ξ = ξ₁ + ξ₂`,
+  `h(ξ) − h(ξ₁) − h(ξ₂) = 4π²(ξ³ − ξ₁³ − ξ₂³) = 12π²ξξ₁ξ₂`, which vanishes at `ξ = 0` together with
+  the factor `ξ` of `∂ₓ`. With modulated inputs, it vanishes at `ξ = (θ₁ + θ₂)/(12π²ξ₁ξ₂)`, where
+  `∂ₓ` gives no factor `0`.
+- The weights at the critical interaction: for the output block `1` and inputs at `N`, the weight of
+  `H^{−3/4}` is `N^{3/2}`, so a bound `(1 + log N)N^{−3/2}` diverges after the sum over `N`, and
+  `N^{−3/2}` does not.
+
+*Needs:* §1.5, §2.1, §3.1 and §9.1.
+
+### 9.3 KdV at s = −3/4
+
+Prove the following.
+- **Local theory.** For every `R` there are `T ∈ (0, 1]` and `C` such that every `φ ∈ H^{−3/4}(ℝ)`,
+  real or complex, with `‖φ‖_{H^{−3/4}} ≤ R` has a solution `u ∈ C([−T, T]; H^{−3/4})` of
+  `u(t) = W(t)φ + 𝒟(3∂ₓ(u²))(t)` on `[−T, T]`. After the rescaling of the route, `u` is the
+  restriction to `[−1, 1]` of the unique fixed point of §4.1 in a small ball of `F^{−3/4}`. Here
+  `T ≳ ⟨R⟩^{−4}`. The map from `φ` to `u ∈ C([−T, T]; H^{−3/4})` is Lipschitz with constant `C`.
+- **Agreement.** If `φ ∈ H^s` with `s > −3/4`, this is the solution of §4.3. So it is the unique
+  extension of the flow on smooth data, it persists in `H^s`, and it is real for real data.
+- **Maximal solutions.** The local solutions glue to maximal ones, and the norm in `H^{−3/4}` tends
+  to infinity at a finite end of the maximal interval.
+
+See Guo, Theorem 1.1, p. 2, with the local existence on pp. 11–13, and Kishimoto's survey,
+Theorem 1, p. 5. Guo states the uniqueness, the Lipschitz dependence and the persistence without
+proof (p. 13). The paper's scaling bound in the display after (4.1), p. 11, has the extra term
+`λ^{3/2}`, which is not needed.
+
+Route:
+- *Small data.* By the rescaling of the Conventions with `λ ≥ 1`,
+  `‖u_λ(0)‖_{H^{−3/4}} ≤ λ^{−3/4}‖u(0)‖_{H^{−3/4}}`. So data of norm `R` become data of norm `ε` for
+  `λ = (R/ε)^{4/3}`, and the time `1` becomes `λ^{−3} = (ε/R)⁴`.
+- *The fixed point.* Apply §4.1 with `k = 2` in `F^{−3/4}`, with `Sf = ψ(t/4)W(t)f` and `Φ = B` of
+  §9.2. The solution solves the equation on `[−1, 1]`, where `ψ(t/4) = ψ(t) = 1`.
+- *Uniqueness and agreement.* Uniqueness in the ball is part of §4.1. The argument of §4.2 does not
+  apply here, because at the endpoint §9.2 gives no factor `T^θ`. Work after the rescaling, with
+  `‖φ‖_{H^{−3/4}} ≤ ε`, and let `x` be the fixed point. For an interval `J ⊆ [−1, 1]`, let
+  `‖v‖_{F(J)}` be the infimum of `‖V‖_{F^{−3/4}}` over all `V` equal to `v` on `J`. If two solutions
+  on `J` agree at `t₁ ∈ J`, their difference is on `J` the Duhamel integral from `t₁` of `3∂ₓ` of
+  the difference times the sum, which depends only on the values on `J`. By §9.2 and §9.1 its norm
+  in `F(J)` is at most `C` times the sum of the norms of the two solutions in `F(J)` times its own
+  norm, so the solutions agree on `J` if those norms are small. Now let `φ ∈ H^s` with `s > −3/4`,
+  fix `s′` with `−3/4 < s′ ≤ min(s, 0)`, and let `u` be the solution of §4.3, with `b > 1/2`. Its
+  product and that of §9.2 agree, by density. If `u = x` at `t₁`, then near `t₁`, `u` is the free
+  solution of `x(t₁)`, of norm at most `Cε` in `F(J)`, plus a Duhamel term whose norm in
+  `X^{s′,b}_J` tends to `0` with the length of `J`. For `V ∈ X^{s′,b}` and a cut-off `ψ̃` that
+  equals `1` on `[−1, 1]` and vanishes outside `[−2, 2]`, the Cauchy–Schwarz inequality in each
+  block gives `‖P_N(ψ̃V)‖_{X_N} ≲ ‖P_NV‖_{X^{0,b}}`, and the transfer of §9.1 on `[−2, 2]` bounds
+  `P₁(ψ̃V)` in `L²_xL^∞_t`. So `‖v‖_{F(J)} ≲ ‖v‖_{X^{s′,b}_J}`, and the set of times up to which
+  `u = x` is open and closed in the interval of existence of `u`. The persistence part of §4.1, with
+  §9.2 at `s′`, gives `x ∈ F^{s′}`; the constant of §9.2 can be taken independent of `s`, by letting
+  the higher input of each pair of blocks carry `F^s`. So `‖u(t)‖_{H^{s′}}` stays bounded, `u`
+  exists on `[−1, 1]`, and `u = x` there.
+- *Maximal solutions.* By agreement and the Lipschitz bound, the solution on `[−T, T]` is the limit
+  in `C([−T, T]; H^{−3/4})` of the solutions of §4.3 whose data in `H^∞` tend to `φ`. These restart
+  at every time, so local solutions started at different times agree where both are defined. Glue
+  them as in §4.2. Since `T` depends only on `R`, the norm in `H^{−3/4}` tends to infinity at a
+  finite end of the maximal interval.
+
+**Checks.**
+
+- The scaling bound is sharp. For `λ ≥ 1`, `‖u_λ(0)‖²_{H^{−3/4}}/‖u(0)‖²_{H^{−3/4}}` is a weighted
+  average of `λ^{−3}((1 + λ²η²)/(1 + η²))^{3/4}`, which increases in `|η|` to `λ^{−3/2}`.
+
+*Needs:* §1.3, §1.6, §4.1, §4.2, §4.3, §9.1 and §9.2.
+
+### 9.4 The second correction term
+
+Let `p = 3/4`. With `S` and `α` as in §6.3 and §6.4, put `σ₄ = −S/(48π⁴α)` on the hyperplane
+`ξ₁ + ξ₂ + ξ₃ + ξ₄ = 0`, and `σ₄ = 0` where `α = 0`. Let `E⁴(u) = E³(u) + Λ₄(σ₄; u)`. Prove the
+following for `u ∈ H^∞(ℝ)` and solutions `u ∈ C(J; H^∞(ℝ))` of (KdV), possibly complex valued.
+- **Well defined.** `σ₄` is symmetric, and `|σ₄| ≲ f(ρ)/((N + |ξ₁|)²(N + |ξ₃|)²)` with the numbering
+  of §6.4.
+- **The derivative.** `(d/dt)E⁴(u) = Λ₅(M₅; u)`, where `M₅` is the symmetric form of
+  `24πi(ξ₄ + ξ₅)σ₄(ξ₁, ξ₂, ξ₃, ξ₄ + ξ₅)`, and
+  `|M₅| ≲ [m(N*)²N₄₅/((N + N₁)(N + N₂)(N + N₃)(N + N₄₅))]_sym`. Here `N_j` and `N₄₅` are the sizes
+  of `|ξ_j|` and `|ξ₄ + ξ₅|`, and `N*` is the smallest of `N₁`, `N₂`, `N₃`, `N₄₅` and the sizes of
+  the pair sums of the first three frequencies.
+- **Fixed times.** `|E³(u) − E²(u)| ≲ N^{−3/2}‖Iu‖₂³` and `|E⁴(u) − E³(u)| ≲ N^{−3}‖Iu‖₂⁴`.
+- **Symbols.** Cut the frequencies smoothly into blocks, and the sums of two frequencies smoothly by
+  their dyadic sizes `K ≥ N`, with one piece for the sizes below `N`. On each piece, a derivative of
+  `σ₄` or of `M₅` in a frequency of block size `N_j` multiplies the bound by at most a constant
+  times `N_j^{−1}`, and one in a sum of size `K` by at most a constant times `K^{−1}`. The terms
+  that vary in a sum of size `K ≥ 2N` on a scale below the block sizes carry the factor `f(K)`.
+
+See Colliander, Keel, Staffilani, Takaoka and Tao, *Sharp global well-posedness*, (3.7)–(3.9),
+pp. 8–9, Lemma 4.6, p. 15, and (6.14)–(6.15), p. 20, for `s > −3/4`, and Guo, (4.19)–(4.21) and
+Proposition 4.4, p. 14, who says that their argument works at `s = −3/4`. In the normalization of
+Colliander, Keel, Staffilani, Takaoka and Tao, `S` is `−36` times the multiplier `M₄` of their
+(4.16), p. 12. Their (4.5), p. 10, has the wrong sign: on the hyperplane their `M₃` is
+`+(i/3)Σm(ξ_j)²ξ_j`.
+
+Route: by §6.3, `(d/dt)Λ₄(σ₄) = Λ₄(24π³iασ₄) + Λ₅(M₅)`, using `Σξ_j³ = 3α`, and
+`24π³iασ₄ = −(i/2π)S` cancels the derivative of `E³`. The bound for `σ₄` is (S) of §6.4. If a pair
+sum is `0`, then `S = 0`, so `σ₄` is bounded near `α = 0`. For `M₅`, apply the bound for `σ₄` with
+`ξ₄ + ξ₅` in place of `ξ₄`. For the fixed times, §6.5 holds at `p = 3/4` as written, since its last
+sum is `≲ N^{1/2}N^{−3/2}N^{−1/2}`. For `E⁴ − E³`, put `v = Iu` and split into blocks; the bound for
+`σ₄` divided by `m` at the four frequencies, Bernstein's inequality for the two lowest blocks and
+the Cauchy–Schwarz inequality for the two highest give the bound. For the symbols, write each
+difference in the formulas for `S` in the route of §6.4 as an integral of a derivative, so that the
+factors of `α` cancel explicitly; for instance, with `ψ(x) = f(x)/x` as there,
+`ψ(x) − ψ(x − a) − ψ(x − b) + ψ(x − a − b) = ab∫₀¹∫₀¹ψ″(x − ya − zb) dy dz`. When all four
+frequencies are comparable to `K` and two pair sums `a` and `b` are small, the only term that varies
+in `b` on a scale below `K` is a multiple of `f(b)/P`, with `P = ξ₁ξ₂ξ₃ξ₄` as there.
+
+**Checks.**
+
+- The cancellation is exact: `24π³iα·(−S/(48π⁴α)) + (i/2π)S = 0`.
+- At `(ξ₁, ξ₂, ξ₃, ξ₄) = (a, −a, b, −b)` the sums `ξ₁ + ξ₂` and `ξ₃ + ξ₄` vanish, and so do `α` and
+  `S`.
+
+*Needs:* §1.1, §§6.3–6.5.
+
+### 9.5 Almost conservation at −3/4
+
+Prove the following, with `p = 3/4`.
+- **Local bounds for `Iu`.** There are `c > 0` and `C` such that every solution `u ∈ C(J; H^∞(ℝ))`
+  of (KdV), possibly complex valued, with `J = [t₀ − 1, t₀ + 1]` and `‖Iu(t₀)‖₂ ≤ c`, satisfies
+  `‖Iu‖_{F⁰_J} ≤ C‖Iu(t₀)‖₂`, with `F⁰_J` defined as `F⁰_T` for the interval `J`.
+- **Five factors.** Let `N₁ ≥ N₂ ≥ … ≥ N₅` be blocks with `N₂ ≥ 2^{10}`, and let `w_j` have
+  transforms in the block `N_j`. Then for every measurable `g` with `|g| ≤ 1`,
+  `|∫_J∫ g(t)w₁⋯w₅ dx dt| ≲ (N₃N₄N₅)^{5/12}(N₁N₂)^{−1}∏‖w_j‖`, with the norm of `X_{N_j}`, or of
+  `L²_xL^∞_t` if `N_j = 1`.
+- **Almost conservation.** For `0 < δ ≤ 1`, `|∫₀^δ Λ₅(M₅; u(t)) dt| ≲ N^{−15/4}‖Iu‖⁵_{F⁰_{[0,δ]}}`.
+
+See Guo, Proposition 4.3, p. 14, and Propositions 4.5 and 4.6, p. 15, and Colliander, Keel,
+Staffilani, Takaoka and Tao, Lemma 5.2, p. 16, for `s > −3/4`. Guo states Proposition 4.3 without
+proof. In the proof of Proposition 4.6, the bound `1/(m(N₄)m(N₅)) ≲ N^{−3/2}N₄^{3/4}N₅^{3/4}` fails
+when `N₄` or `N₅` is less than `N`, and only one ordering of the frequencies is treated. The
+statement holds; the route below gives a proof.
+
+Route:
+- *Local bounds.* By §6.1, `m(ξ)/(m(ξ₁)m(ξ₂)) ≲ ⟨ξ₁⟩^{3/4}⟨ξ₂⟩^{3/4}⟨ξ⟩^{−3/4}`, so the estimate of
+  §9.2 for `−3/4` holds for the bilinear form `I∂ₓ(I^{−1}v₁·I^{−1}v₂)` at `s = 0`, uniformly in `N`.
+  `I` is the identity on `P₁`. Argue as in §6.2, with §9.3 in place of §4.2.
+- *Five factors.* Put the three lowest factors in `L³_xL^∞_t`, interpolating the local maximal
+  estimate and the bound in `L⁴_xL^∞_t` of §9.1 with weights `1/3` and `2/3`, which gives the
+  constant `N_j^{1/4+1/6} = N_j^{5/12}`, and the two highest in `L^∞_xL²_t`.
+- *Almost conservation.* With `a(x) = 1/((N + x)m(x))` and `b(x) = 1/m(x)`, the bound for `M₅` in
+  §9.4 divided by `∏m(N_j)` is at most a sum of products of three factors `a` and two factors `b`.
+  Since `b/a = N + x` increases, the worst case puts `b` on the two largest frequencies, which are
+  comparable. Then `a(x) ≲ N^{−3/4}x^{−1/4}` for all `x` and the five-factor bound give
+  `N^{−15/4}(N₁N₂)^{−1/4}(N₃N₄N₅)^{1/6}`, up to a constant. This is summable over `N₃, N₄, N₅ ≤ N₂`,
+  and the sum over `N₁ ~ N₂` follows from the Cauchy–Schwarz inequality.
+- *Separating `M₅`.* The last step needs more than a bound for `|M₅|`. Colliander, Keel, Staffilani,
+  Takaoka and Tao replace the transforms by their absolute values (Lemma 5.2, p. 16). That keeps the
+  norms of `X_N`, but not the norm in `L²_xL^∞_t` of the factors at the block `1`, and the cut-off
+  `1_{[0,δ]}(t)` does not act on `X_N`. Instead, separate the variables. On each piece of the symbol
+  bounds of §9.4, rescale each variable by its block size or by the size `K` of its sum, and expand
+  `M₅` in a Fourier series; the sum of the coefficients is bounded by the supremum of the piece.
+  These suprema decay geometrically in `K/N`, through `f(K) = (N/K)^{3/2}`. This is needed: at
+  `s = −3/4` the sum over `N₁ ~ N₂` leaves no room for a factor `log(N₁/N)`, and the bound of §9.4
+  for `|M₅|` does not decrease in the sizes of the pair sums other than the smallest. Each term of
+  the expansion is a product of translates in `x` of the factors, which have the same norms, and the
+  cut-off `1_{[0,δ]}(t)` is the factor `g` of the five-factor bound. This step is not written out in
+  the sources.
+
+**Checks.**
+
+- The exponents. Interpolating `N^{3/4}` (in `L²`) and `N^{1/4}` (in `L⁴`) with weights `1/3` and
+  `2/3` gives `N^{1/4+1/6} = N^{5/12}` for `L³_xL^∞_t`. In the worst case the weight is
+  `N^{−15/4}(N₁N₂)^{3/4−1}` for the two largest frequencies, and the three others give
+  `N_j^{−1/4+5/12} = N_j^{1/6}`.
+- The local maximal estimate is needed. With the bound in `L⁴_xL^∞_t` for three factors and
+  `L⁸_xL²_t` for two, as in Lemma 5.1 of Colliander, Keel, Staffilani, Takaoka and Tao, p. 15, the
+  sum over `N₃, N₄, N₅` grows like `(log(N₁/N))³` at exactly `s = −3/4`.
+
+*Needs:* §6.1, §6.2, §9.1, §9.2, §9.3 and §9.4.
+
+### 9.6 Global solutions at the endpoints
+
+Prove the following.
+- **KdV.** For real data in `H^{−3/4}(ℝ)` the solutions of §9.3 are global, and bounded on bounded
+  time intervals in terms of the norm of the data. For every `T` the map from real data in
+  `H^{−3/4}(ℝ)` to solutions in `C([−T, T]; H^{−3/4}(ℝ))` is Lipschitz on bounded sets
+  (`exists_sobolevNormSq_sub_le_kdv_endpoint`, for Schwartz solutions).
+- **mKdV.** For `μ ∈ {1, −1}` and real data in `H^{1/4}(ℝ)`, the solutions of §4.3 are global, and
+  the map to `C([−T, T]; H^{1/4}(ℝ))` is Lipschitz on bounded sets
+  (`exists_sobolevNormSq_sub_le_mkdv_endpoint`, for Schwartz solutions).
+
+See Guo, Theorem 1.2, p. 2, with the proof on pp. 13–16, and Kishimoto's survey, Corollary 1, p. 6.
+Guo's bound (4.27), p. 16, `‖u(t)‖_{H^{−3/4}} ≲ (1 + |t|)‖u(0)‖_{H^{−3/4}}`, is not what the
+argument gives. The route below gives a bound by a power of `‖u(0)‖_{H^{−3/4}}` and `T`, and only
+the existence of a bound is claimed.
+
+Route:
+- *KdV.* Argue as in §6.7 with `p = 3/4`, `E⁴` in place of `E³`, §9.5 in place of §6.6, and steps of
+  length `δ` in place of the averages over windows. By §9.4, `E⁴(u_λ(t))` differs from `‖Iu_λ(t)‖₂²`
+  by `O(N^{−3/2}ε₀³)`. Here `λ` is a multiple of `N`, and each step changes `E⁴` by
+  `O(N^{−15/4}ε₀⁵)`. The number of steps needed is a multiple of `λ³ ~ N³`, so the total change is
+  `O(N^{−3/4}ε₀⁵)`, which is small for large `N`. By the rescaling of §6.1, the a priori bound
+  follows, and global well-posedness as in the last step of §6.7.
+- *mKdV.* Argue as in §7.3 and §7.4 on the line with `s = 1/4` and `p = 3/4`. For `μ = 1`, the bound
+  for (KdV) above replaces §6.7, and `‖v²‖_{H^{−3/4}} ≲ ‖v‖₂²` by §1.1. For `μ = −1`, run the
+  argument of the first item for the complex solution `u = −v² + iv_x`, with `Re E⁴` in place of
+  `Re E³`, and the bound `‖I(v_λ²)‖₂ ≲ N^{1/2}λ^{−1}‖v‖₂²` of §7.3, which tends to `0` because
+  `λ ~ N`. The local theory of §4.3 at `s = 1/4` gives the Lipschitz bound.
+
+**Checks.**
+
+- The counting at the endpoint. With `p = 3/4`, `λ` is a multiple of `N^{2p/(3−2p)} = N`, and
+  `λ³ = N³` steps are needed. The decay `N^{−3}(1 + log N)` of §6.6 is not enough, and `N^{−15/4}`
+  is: `N³·N^{−15/4} = N^{−3/4}`.
+
+*Needs:* §1.1, §4.3, §6.1, §6.7, §7.3, §7.4, §9.3, §9.4 and §9.5.
+
+### Examples
+
+The acceptance examples of this layer are the free solution that shows that the local maximal
+estimate is sharp, the scaling bound at `−3/4`, and the cancellation that defines `σ₄`.
+
+### Dependencies
+
+Layers 1–7; DispersiveHarmonicAnalysis §8.2, §8.3 and §8.4.
+
+## Layer 10: normal forms on the circle
+
+The uniqueness of §4.2 holds among functions in restriction spaces, and §4.6 removes that condition
+only for solutions in `C(I; H²)`. This layer proves uniqueness among all real solutions in
+`C(I; L²(𝕋))` for (KdV), and in `C(I; H^s(𝕋))` with `s ≥ 1/2` for (mKdV), with no other condition
+(unconditional uniqueness). The method is differentiation by parts: in the variables of the free
+group, the equation becomes a system of ordinary differential equations for the Fourier
+coefficients, and integrating by parts in time on the nonresonant frequencies gains derivatives. The
+same identity gives nonlinear smoothing: `u(t) − W(t)u(0)` is smoother than `u(0)`. Solutions in
+this layer are real.
+
+The sources are Babin, Ilyin and Titi, *On the regularization mechanism for the periodic Korteweg–de
+Vries equation*, cited in the numbering and pages of arXiv:0910.1389v2, Kwon and Oh, *On
+unconditional well-posedness of modified KdV*, cited in those of arXiv:1007.0270v2, and Erdoğan and
+Tzirakis, *Dispersive Partial Differential Equations*, §3.4, pp. 82–90, and §4.1, pp. 117–129. The
+first and third write (KdV) as `U_T + U_YYY + UU_Y = 0` on `ℝ/2πℤ`, up to the direction of time, and
+the second writes (mKdV) as `∂_Tw = ∂_Y³w ± w²∂_Yw`. The changes of variables
+`u(t, x) = −(2π²/3)U(8π³t, 2πx)` and `v(t, x) = π(2/3)^{1/2}w(−8π³t, 2πx)` turn them into (KdV) and
+(mKdV), where the sign `+` of the second gives `μ = −1`. All identities below are stated in the
+normalization of this roadmap. Those printed in the sources contain errors (§10.2), and are not to
+be copied.
+
+### 10.1 Interaction variables and weak solutions
+
+Let `I` be an interval with nonempty interior. A real `u ∈ C(I; L²(𝕋))` is a **weak solution** of
+(KdV) on `I` (`IsPeriodicWeakSolution`) if `∂ₜu + ∂ₓ³u = 3∂ₓ(u²)` holds in the sense of
+distributions on the interior of `I` times `𝕋`. A real `v ∈ C(I; H^s(𝕋))` with `s ≥ 1/2` is a weak
+solution of (mKdV) if `∂ₜv + ∂ₓ³v = 2μ∂ₓ(v³)` holds in the same sense. Here `u² ∈ C(I; L¹)`, and
+`v³ ∈ C(I; L¹)` because `‖v³‖₁ ≤ ‖v‖₂‖v‖₄²` and
+`‖v‖₄² = ‖v̂ ∗ v̂‖_{ℓ²} ≤ ‖v̂‖²_{ℓ^{4/3}} ≲ ‖v‖²_{H^{1/2}}`, by Young's and Hölder's inequalities
+for the coefficients. For `u : I → L²(𝕋)` put `a_n(t) = e^{−8π³in³t}û(t, n)`, which is the transform
+of `W(−t)u(t)`. Prove the following.
+- **The equation for the coefficients.** A real `u ∈ C(I; L²(𝕋))` with mean zero is a weak solution
+  of (KdV) if and only if every `a_n` is absolutely continuous and
+  `∂ₜa_n = 6πin Σ_{n₁+n₂=n} e^{−24π³inn₁n₂t}a_{n₁}a_{n₂}` (K) almost everywhere, the sum over
+  nonzero `n₁` and `n₂`. The series converges absolutely, and its sum is at most `6π|n|‖u‖₂²`.
+- **The mean.** The mean of a weak solution of (KdV) is constant. The change of variables that
+  removes the mean (Conventions) maps weak solutions to weak solutions.
+- **Renormalization.** Let `v` be a weak solution of (mKdV) on `I`, let `t₀ ∈ I`, let
+  `A(t) = ∫_𝕋 v(t)²`, and let `w(t, x) = v(t, x − 6μ∫_{t₀}^t A)`. Then `w ∈ C(I; H^s)`,
+  `∫_𝕋 w(t)² = A(t)`, and `w` is a weak solution of the renormalized equation
+  `∂ₜw + ∂ₓ³w = 6μ(w² − ∫_𝕋 w²)∂ₓw`. Conversely, a weak solution of the renormalized equation gives
+  one of (mKdV) by the opposite translation. The function `A` need not be constant here.
+- **Agreement.** The solutions of §4.4 with real data are weak solutions: of (KdV) for `s ≥ 0`, and
+  of (mKdV) and the renormalized equation for `s ≥ 1/2`, on their maximal intervals.
+
+Erdoğan and Tzirakis define the solutions of §3.4 by the integrated form of (K) (p. 88), and Babin,
+Ilyin and Titi by the same form in `L^∞([0, T]; L²)` (Definition 3.1, p. 6, with Remark 3.1). The
+renormalization with a time-dependent `A` is Remark 1.2 of Kwon and Oh, (1.4), pp. 2–3. The first
+and last items are not proved in the sources, which construct their own solutions.
+
+Route:
+- *The coefficients.* Test the equation against `φ(t)e^{−2πinx}` with `φ ∈ C_c^∞`. This gives
+  `∂ₜû(t, n) = 8π³in³û + 6πin(û ∗ û)(n)` in the sense of distributions on `I`. The right side is
+  continuous in `t`, because `(û ∗ û)(n)` is the coefficient of `u²` and `u² ∈ C(I; L¹)`. So
+  `û(·, n)` is continuously differentiable, and (K) holds at every time. Conversely, (K) for every
+  `n` gives the equation against trigonometric polynomials in `x`, which are dense in the test
+  functions.
+- *The mean.* For `n = 0`, the right side of the equation for `û(t, 0)` is `0`.
+- *Renormalization.* For `v ∈ C(I; H^{1/2})`, `A` is continuous. Write the equation for
+  `ŵ(t, n) = e^{−12πiμn∫_{t₀}^tA}v̂(t, n)` as in the first item. The translation adds
+  `−12πiμnA(t)ŵ(t, n)`, which is the coefficient of `−6μA(t)∂ₓw`.
+- *Agreement.* By §1.6, `Y^s` is contained in `C(ℝ; H^s)`. The bilinear map `3∂ₓ(u₁u₂)` from
+  `Y⁰ × Y⁰` to `Z⁰` of §3.2 and the map to distributions given by the pointwise product agree on
+  trigonometric polynomials, and both are continuous into distributions. So they agree on `Y⁰`. In
+  the Duhamel formula of §4.2, the derivative of `W(−t)u(t)` in the sense of distributions is then
+  `W(−t)` applied to the nonlinearity. For the renormalized equation, use `ℛ` of §3.4 in the same
+  way.
+
+**Checks.**
+
+- The resonance identity. For `n = n₁ + n₂`, `n³ − n₁³ − n₂³ = 3nn₁n₂`, and the phase in (K) is
+  `8π³·3nn₁n₂ = 24π³nn₁n₂`. For `n = n₁ + n₂ + n₃`,
+  `n³ − n₁³ − n₂³ − n₃³ = 3(n₁ + n₂)(n₂ + n₃)(n₃ + n₁)`. If `P = (n₁ + n₂)(n₂ + n₃)(n₃ + n₁)` is not
+  `0`, then `|P| ≥ max_j|n_j|`: with `p, q, r` the three pair sums, `2n₁ = p − q + r` and so on, and
+  `p + q + r` is even. If the two smaller of `|p|`, `|q|`, `|r|` are `1`, the largest is even, and
+  otherwise the product is at least twice the largest. Either way `|p| + |q| + |r| ≤ 2|pqr|`.
+  Equality `|P| = max|n_j|` holds for `(1, 1, −2)`, where `P = 2`.
+
+*Needs:* §1.1, §1.6, §3.2, §3.4, §4.2 and §4.4.
+
+### 10.2 Differentiation by parts for KdV
+
+For sequences `f, g, h` on `ℤ ∖ {0}` and `n ≠ 0`, put
+- `B₂(f, g)_n = (1/4π²)Σ_{n₁+n₂=n} e^{−24π³inn₁n₂t}f_{n₁}g_{n₂}/(n₁n₂)`;
+- `ρ(f)_n = −(3i/(πn))|f_n|²f_n`;
+- `D₃(f, g, h)_n = (3i/π)Σ e^{−24π³iPt}f_{n₁}g_{n₂}h_{n₃}/n₁` and
+  `B₃(f, g, h)_n = −(1/8π⁴)Σ e^{−24π³iPt}f_{n₁}g_{n₂}h_{n₃}/(n₁P)`, both summed over
+  `n₁ + n₂ + n₃ = n` with `P = (n₁ + n₂)(n₂ + n₃)(n₃ + n₁) ≠ 0`;
+- `B₄(f)_n = (3i/4π³)Σ e^{−iψt}(n₁ + 2n₃ + 2n₄)f_{n₁}f_{n₂}f_{n₃}f_{n₄}/Q`, summed over
+  `n₁ + n₂ + n₃ + n₄ = n` with `n₃ + n₄ ≠ 0` and `Q ≠ 0`, where
+  `Q = n₁(n₁ + n₂)(n₁ + n₃ + n₄)(n₂ + n₃ + n₄)` and
+  `ψ = 24π³((n₁ + n₂)(n₁ + n₃ + n₄)(n₂ + n₃ + n₄) + (n₃ + n₄)n₃n₄)`.
+
+The variables `n_j` are nonzero. Prove the following for the coefficients `a = (a_n)` of a real weak
+solution of (KdV) with mean zero, and every `N ≥ 1`.
+- **(DP1)** `∂ₜ(a_n + B₂(a, a)_n) = ρ(a)_n + D₃(a, a, a)_n`.
+- **(DP2)** `∂ₜ(a_n + B₂(a, a)_n − B₃(a, a, a)_n) = ρ(a)_n + B₄(a)_n`.
+- **Bounds.** With `ℓ²` norms over `|n| > N`, and `‖a‖ = ‖u‖₂`:
+  `‖B₂(a, a)‖ + ‖B₃(a, a, a)‖ ≲ N^{−1/4}(‖a‖² + ‖a‖³)`, `‖B₄(a)‖ ≲ ‖a‖⁴` and `‖ρ(a)‖ ≲ N^{−1}‖a‖³`.
+  For `|n| ≤ N`, the right side of (K) is at most `CN^{3/2}‖a‖²` in `ℓ²`. All these maps are
+  Lipschitz on bounded sets of `ℓ²`, with the same factors.
+
+See Erdoğan and Tzirakis, pp. 83–87, with the bounds in Proposition 3.23, p. 87, proved on
+pp. 89–90, and Babin, Ilyin and Titi, (3.13)–(3.31), pp. 7–10, with the bounds in Lemmas 7.2, 7.6,
+7.11 and 7.14, pp. 28–40. The identities printed there are not correct. With their own definitions,
+(3.37), p. 86, of the first source lacks a factor `2` on the right side, and (3.38) should read
+`∂ₜ(v + B₂ − 2B₃) = 2ρ + 2B₄`. Its sums for `B₃(v_t, v, v)` and `B₄` must exclude `k₃ + k₄ = 0`,
+where `(v_t)₀ = 0`. In the second source, (3.15), p. 7, has the wrong sign and needs `k₂ + k₃ ≠ 0`,
+and (3.21) and (3.31) contain the terms with `k₂ + k₃ = 0`. The bounds hold, since they concern
+absolute values.
+
+Route:
+- *(DP1).* The time derivative of the phase of `B₂(a, a)_n` is `−24π³inn₁n₂`, so that part of
+  `∂ₜB₂(a, a)_n` is `−∂ₜa_n`. The rest is `2B₂(a, ∂ₜa)_n`. Insert (K) for `∂ₜa_{n₂}`. The factor
+  `n₂` cancels, and the phases combine by the second identity of §10.1. The terms with `P = 0` give
+  `ρ`, because the sum over `n₁` of `|a_{n₁}|²/n₁` is `0` for real `u`.
+- *(DP2).* The derivative of the phase of `B₃` gives `D₃`. The terms in which (K) is inserted into
+  one argument of `B₃` give `−B₄`. Their phases combine by
+  `(n₁ + n₂ + n₃ + n₄)³ − Σn_j³ = 3((n₁ + n₂)(n₁ + n₃ + n₄)(n₂ + n₃ + n₄) + (n₃ + n₄)n₃n₄)`, which
+  gives `ψ`.
+- *Exchanging the sums with the derivative.* The sums converge absolutely, and by (K)
+  `|∂ₜa_n| ≤ 6π|n|‖a‖²`. So the partial sums are uniformly Lipschitz in `t`, and the identities hold
+  for the sums.
+- *Bounds.* Use `|n|/|n₁n₂| ≤ 1/|n₁| + 1/|n₂|`, the lower bound `|P| ≥ max|n_j|` of §10.1, and on
+  the nonresonant set `|P| ≳ |n₂|^{3/4}|n|^{1/4}` with the Cauchy–Schwarz inequality, as on
+  pp. 89–90 of the first source.
+
+**Checks.**
+
+- At an instant where `a` vanishes outside `{1, −1}`, take `n = 1`. Then `∂ₜa₁ = 0`,
+  `B₂(a, a)₁ = −(1/4π²)e^{48π³it}a₂a_{−1}`, and `∂ₜa₂ = 12πie^{−48π³it}a₁²`. So the left side of
+  (DP1) is `−(3i/π)|a₁|²a₁ = ρ(a)₁`. Here `D₃(a, a, a)₁ = 0`, since every arrangement of
+  `(1, 1, −1)` has `P = 0`. In the variables of the first source, the same computation gives twice
+  its `ρ`.
+- The boundary term gains a derivative: `(Σ n²|B₂(a, a)_n|²)^{1/2} ≤ ‖a‖²/(2·3^{1/2}π)`, by
+  `|n|/|n₁n₂| ≤ 1/|n₁| + 1/|n₂|`, Young's inequality and `Σ_{n≠0}n^{−2} = π²/3`.
+- `Re(conj(a_n)ρ(a)_n) = 0`. So the resonant part `∂ₜa_n = ρ(a)_n` rotates each coefficient:
+  `a_n(t) = e^{−3i|a_n(0)|²t/(πn)}a_n(0)`.
+
+*Needs:* §10.1.
+
+### 10.3 Unconditional uniqueness for KdV
+
+Prove the following.
+- **Uniqueness.** Two real weak solutions of (KdV) in `C(I; L²(𝕋))` that agree at one time are equal
+  (`periodicSobolevNormSq_sub_eq_zero_of_isPeriodicWeakSolution`, with `k = 1`, for solutions on
+  `[0, T]` that agree at `0`).
+- **Agreement.** A real weak solution in `C(I; L²(𝕋))` is the restriction to `I` of the solution of
+  §4.4 with the same value at one time. So it is global, and `∫_𝕋 u(t)²` is constant.
+
+See Erdoğan and Tzirakis, pp. 87–89, with Remark 3.24, p. 89, which calls this unconditional
+uniqueness, and Babin, Ilyin and Titi, Theorems 6.3–6.4, pp. 27–28. The second source proves
+uniqueness for the solution that it constructs, and says in Remark 3.5, p. 10, that every solution
+satisfies its normal form. The first source justifies this step by the bound for `∂ₜv_k`, (3.46),
+p. 88.
+
+Route: by §10.1 we may assume mean zero. Let `δ > 0` and `N ≥ 1`, and let `Θ_N` be the map that
+sends `a ∈ C([t₀, t₀ + δ]; ℓ²)` to the right side of (K) integrated from `t₀` for `|n| ≤ N`, and to
+the integrated form of (DP2) for `|n| > N`, with the value of `a` at `t₀`.
+- *Every weak solution is a fixed point.* By §10.2, `a = Θ_N(a)` for every `N`.
+- *Contraction.* By the bounds of §10.2, choose first `N` large in terms of `‖a(t₀)‖`, and then `δ`
+  small in terms of `N` and `‖a(t₀)‖`. Then `Θ_N` is a contraction on the set where
+  `‖a(t)‖ ≤ 2‖a(t₀)‖`. A weak solution stays in this set for some time, so two weak solutions agree
+  on an interval after `t₀`.
+- *Uniqueness.* Let `t₁` be the supremum of the times up to which two weak solutions agree, and
+  restart there, as in §4.2. Earlier times follow from `u(t, x) ↦ u(−t, −x)`.
+- *Agreement.* By §10.1 the solution of §4.4 is a weak solution with the same value at `t₀`. By §5.1
+  and continuous dependence, it conserves `∫u²`.
+
+**Checks.**
+
+- Uniqueness without conditions is a statement about all of `C(I; L²)`. The solutions of §4.4 for
+  `s ≥ 0` are in `Y⁰_J`, and the condition `u ∈ Y⁰_J` is not assumed here.
+
+*Needs:* §4.2, §4.4, §5.1, §10.1 and §10.2; Mathlib's `ContractingWith`.
+
+### 10.4 Unconditional uniqueness for mKdV
+
+Let `s ≥ 1/2`. Prove the following.
+- **Uniqueness.** Two real weak solutions of (mKdV) in `C(I; H^s(𝕋))` that agree at one time are
+  equal (`periodicSobolevNormSq_sub_eq_zero_of_isPeriodicWeakSolution`, with `k = 2`, for solutions
+  on `[0, T]` that agree at `0`). The same holds for the renormalized equation.
+- **Agreement.** A real weak solution of (mKdV) in `C(I; H^s(𝕋))` is the restriction to `I` of the
+  solution of §4.4 with the same value at one time. So `∫_𝕋 v(t)²` is constant.
+
+See Kwon and Oh, Theorem 1.1, p. 2, and Corollary 1.4, p. 3. Their proof treats the renormalized
+equation (Remark 1.2, pp. 2–3), and the sign `+` of their equation, which gives `μ = −1`. They note
+(footnote 3, p. 4) that the sign plays no role.
+
+Route:
+- *Reduction.* By §10.1, two weak solutions of (mKdV) with the same value at `t₀` give weak
+  solutions `w₁` and `w₂` of the renormalized equation with the same value at `t₀`. If `w₁ = w₂`,
+  then their `L²` norms agree, so the translations agree, and `v₁ = v₂`.
+- *The coefficients.* For the renormalized equation, `a_n(t) = e^{−8π³in³t}ŵ(t, n)` satisfies
+  `∂ₜa_n = 4πiμn Σ e^{−24π³iPt}a_{n₁}a_{n₂}a_{n₃} − 12πiμn|a_n|²a_n`, summed over `n₁ + n₂ + n₃ = n`
+  with `P = (n₁ + n₂)(n₂ + n₃)(n₃ + n₁) ≠ 0`. This is (1.7) of the source, p. 4.
+- *One differentiation by parts.* Split the nonresonant sum into the part where all `|n_j| ≤ K` and
+  the rest, and differentiate the rest by parts, as in §10.2. The bounds are Lemmas 2.1–2.4,
+  pp. 6–9, of the source, in `H^s`. For `s > 1/2` the argument of §10.3 then applies (§3 of the
+  source, pp. 9–11). For `s = 1/2`, a part of the quintic term is differentiated by parts once more
+  (§4 of the source, pp. 11–17).
+- *Agreement.* As in §10.3, with the solution `w` of §4.4.
+
+**Checks.**
+
+- The resonant term only rotates: `Re(conj(a_n)·(−12πiμn|a_n|²a_n)) = 0`.
+- The translation is needed. Without it, the coefficients of a solution of (mKdV) satisfy an
+  equation with the extra term `12πiμnA(t)a_n`, which is not small at high frequencies.
+
+*Needs:* §4.4, §10.1, §10.2 and §10.3.
+
+### 10.5 The L⁶ estimate on the circle
+
+Prove that for every `ε > 0` and every bounded interval `J`, `‖W(t)f‖_{L⁶(J × 𝕋)} ≲ ‖f‖_{H^ε}`, and
+that `‖u‖_{L⁶(J × 𝕋)} ≲ ‖u‖_{X^{ε,b}}` for `b > 1/2`.
+
+See Erdoğan and Tzirakis, Theorem 2.9(ii), pp. 24–25, and Corollary 3.17(ii), p. 73. The estimate is
+due to Bourgain (Part II of the paper in the References), as Erdoğan and Tzirakis note before their
+Theorem 2.9. The counting claim in the proof on p. 24, that `k₁ + k₂ + k₃ = p` and
+`k₁³ + k₂³ + k₃³ = q` have `O(N^ε)` solutions in `[−N, N]³`, fails for `q = p³`, where `(k, −k, p)`
+is a solution for every `k`.
+
+Route: `W(t)` has period `1/(4π²)` in `t`, so let `J` be one period. Expand `|W(t)f|⁶` for `f` with
+coefficients in `[−K, K]`. By Parseval's identity in `(t, x)`, the sixth power of the norm is a
+constant times `Σ_{p,q}|Σ f̂(k₁)f̂(k₂)f̂(k₃)|²`, over `k₁ + k₂ + k₃ = p` and `k₁³ + k₂³ + k₃³ = q`.
+For `q ≠ p³`, `p³ − q = 3(k₁ + k₂)(k₂ + k₃)(k₃ + k₁)` is a nonzero integer of size `≲ K³`. By the
+divisor bound, it has `O(K^ε)` divisors, and the pair sums determine the `k_j`. So the
+Cauchy–Schwarz inequality gives `O(K^ε‖f‖₂⁶)`. For `q = p³`, a pair sum is `0`, and these terms are
+at most a constant times `Σ_p|f̂(p)|²(Σ_k|f̂(k)f̂(−k)|)² ≤ ‖f‖₂⁶`. Sum over dyadic blocks with `ε`
+to spare. The second bound follows by §1.3.
+
+**Checks.**
+
+- The case `q = p³` needs its own treatment. For `f̂ = 1` on `[−K, K]` and a fixed `p`, about `6K`
+  triples have `q = p³`. The Cauchy–Schwarz inequality with the number of triples would give
+  `K‖f‖₂⁶` for these terms, and the factored form gives `‖f‖₂⁶`.
+
+*Needs:* §1.3; AnalyticNumberTheoryPartI §3.1 (the divisor bound); Mathlib's Parseval identity
+`tsum_sq_fourierCoeff`, in `x` and in `t`.
+
+### 10.6 Nonlinear smoothing
+
+Let `s > −1/2` and `0 ≤ a < min(2s + 1, 1)`. Let `γ ≥ 0`, let `V ∈ H^{s+3}(𝕋)` and
+`f ∈ H^{s+3/2}(𝕋)` be real, with mean zero, and independent of time, and consider
+`∂ₜu + ∂ₓ³u + γu = 3∂ₓ(u²) + 6∂ₓ(Vu) + f` (KdV_V) with real data of mean zero. Let
+`W_γ(t) = e^{−γt}W(t)`. Prove the following, with constants that depend on `s`, `a`, `γ`,
+`‖V‖_{H^{s+3}}` and `‖f‖_{H^{s+3/2}}`.
+- **Local theory.** With `𝒳 = Y^s` for `Ξ = ℤ ∖ {0}`, the nonlinearity `3∂ₓ(u²) + 6∂ₓ(Vu) − γu + f`
+  has the properties of §4.2 with the affine terms included. So the local results of §4.2 hold, with
+  a time of existence that depends on `‖u(0)‖_{H^s}`.
+- **One step.** For every `R` there are `δ > 0` and `C` such that every solution with
+  `‖u(0)‖_{H^s} ≤ R` exists on `[0, δ]`, and `u(t) − W_γ(t)u(0)` is continuous on `[0, δ]` with
+  values in `H^{s+a}` and at most `C` there.
+- **Bounded intervals.** If a solution satisfies `‖u(t)‖_{H^s} ≤ R` for `0 ≤ t ≤ T`, then
+  `‖u(t) − W_γ(t)u(0)‖_{H^{s+a}} ≤ C(R, T)` there.
+- **KdV.** For (KdV), real data with mean zero and `‖u(0)‖_{H^s} ≤ R`,
+  `‖u(t) − W(t)u(0)‖_{H^{s+a}} ≤ C(R, T)` for `|t| ≤ T`
+  (`exists_tsum_fourierCoeff_sub_le_of_isPeriodicSolution`, for smooth solutions).
+
+See Erdoğan and Tzirakis, Theorem 4.3, p. 118, with the proof in their §§4.1.2–4.1.3, pp. 119–129,
+and Theorem 3.21 and Lemma 3.22, p. 81, for the local theory. Their bound in Theorem 4.3 uses a time
+`δ` that the statement does not define; in the proof it is the time of the local theory,
+`δ ≈ T(t)^{−6−}` (p. 126). The constants there grow with `T`, and only bounded intervals are claimed
+here.
+
+Route:
+- *Local theory.* For `−γu + f`, `‖η_Tu‖_{Z^s} ≲ T^{1/2}‖u‖_{Y^s}` and
+  `‖η_Tf‖_{Z^s} ≲ T^{1/2}‖f‖_{H^s}`, since both are bounded by the norm in `L²_tH^s_x`, by the
+  Cauchy–Schwarz inequality in `τ` for the part of `Z^s` in `L²_ξL¹_τ`. For `6∂ₓ(Vu)`, `V` has mean
+  zero, and for `m ≠ 0`, `h(n) − h(n − m) = 4π²m(3n(n − m) + m²)`, whose size is at least `π²|m|³`
+  and comparable to `|m|n²` for `|n| ≥ 2|m|`. So one of the modulations of `V̂(m)ũ(τ, n − m)` and of
+  the output is large, and pays for the factor `n` of `∂ₓ`; for `|n| < 2|m|` the regularity of `V`
+  pays.
+- *One differentiation by parts.* In the variables `a_n = (e^{γt}W(−t)u(t))^(n)`, insert the
+  equation into `B₂` as in (DP1). The result is `u(t) − W_γ(t)u(0)` written as boundary terms, the
+  Duhamel integral of a resonant cubic term `ρ̃`, and that of a nonresonant cubic term `D̃`,
+  together with the terms that contain `V` and `f` (pp. 120–122). At `V = f = γ = 0` this is (DP1).
+- *Boundary and resonant terms.* `‖B₂(u, v)‖_{H^{s+a}} ≲ ‖u‖_{H^s}‖v‖_{H^s}` for `a ≤ 1`, and the
+  resonant term is bounded in `H^{s+a}` by `‖u‖_{H^s}(‖V‖²_{H^{s+a}} + ‖u‖²_{H^s})` for `a ≤ 2s + 1`
+  (Lemma 4.5, p. 123). The second condition is the source of `a < 2s + 1`.
+- *The nonresonant term.* `‖D̃(u, v, w)‖_{X^{s+a,b−1}_δ} ≲ ‖u‖_{Y^s_δ}‖v‖_{Y^s_δ}‖w‖_{Y^s_δ}` for
+  some `b > 1/2` (Proposition 4.7, p. 126, proved on pp. 127–129). By duality it is a bound for an
+  integral of four factors. Use the lower bound `|P| ≥ max|n_j|` of §10.1, the bound `|P| ≳ |n|`
+  where an argument is small, §10.5 for three factors and `L²` for the fourth, and §2.2 where
+  `−1/2 < s ≤ −1/3`. The inputs have `b = 1/2` and the dual function `b = 1/2 − ε`, and §10.5 needs
+  `b > 1/2`. The largest of the four modulations is `≳ |P|`, and `∏_j⟨σ_j⟩^{1/2−ε} ≳ |P|^{1/2−7ε}`
+  times the product of `⟨σ_j⟩^{1/2+ε}` over the other three (Erdoğan and Tzirakis, (4.23), p. 128).
+  So those three factors have `b = 1/2 + ε`, and the strict inequality `a < min(2s + 1, 1)` leaves
+  room for the loss `|P|^{−7ε}` and for the `ε` derivatives of §10.5 ((4.24), p. 128).
+- *Steps.* By §1.5, the Duhamel integrals are in `C([0, δ]; H^{s+a})`. On `[0, T]`, write
+  `u(t) − W_γ(t)u(0)` as the sum of `W_γ(t − jδ)(u(jδ) − W_γ(δ)u((j − 1)δ))` over the steps, which
+  has at most `T/δ + 1` terms. For (KdV), the bound of §7.2 gives `R` on `[−T, T]`, and negative
+  times follow from `u(t, x) ↦ u(−t, −x)`.
+
+**Checks.**
+
+- The first iterate shows the gain. For `u = W(t)g` the quadratic term of the Duhamel formula has
+  the coefficients `6πin Σ e^{8π³in³t}(e^{−24π³inn₁n₂t} − 1)ĝ(n₁)ĝ(n₂)/(−24π³inn₁n₂)`, whose size is
+  at most `(1/2π²)Σ|ĝ(n₁)ĝ(n₂)|/|n₁n₂|`. By the second Check of §10.2 this is in `H¹`.
+
+*Needs:* §1.5, §1.6, §2.2, §4.2, §4.4, §7.2, §10.1, §10.2 and §10.5.
+
+### Examples
+
+The acceptance examples of this layer are the hand computation of (DP1) on the frequencies `±1`, the
+bound for the boundary term, the rotation of a single coefficient by the resonant term, and the
+solutions `(k, −k, p)` of the counting problem.
+
+### Dependencies
+
+Layers 1–5 and §7.2; AnalyticNumberTheoryPartI §3.1. From Mathlib, the Banach fixed-point theorem
+and Parseval's identity.
+
+## Layer 11: the weakly damped, forced equation and its global attractor
+
+This layer treats (DKdV) `∂ₜu + ∂ₓ³u + γu = 6u∂ₓu + f` on `𝕋` for `t ≥ 0`, where `γ > 0` and `f` is
+real, does not depend on time, and lies in `L̇²(𝕋)`, the space of real functions in `L²(𝕋)` with
+mean zero. `Ḣ^s(𝕋)` is the space of real functions in `H^s(𝕋)` with mean zero. The damping makes the
+flow dissipative: all solutions enter a fixed ball of `L̇²(𝕋)`, and their behaviour for large times
+is described by a compact invariant set, the global attractor. Integrating the equation gives
+`(d/dt)∫_𝕋 u = −γ∫_𝕋 u`, so the mean of a solution stays `0`. Unlike for (KdV), no change of
+variables turns a nonzero mean into `0`, because it would turn `f` into a forcing that depends on
+time. So the phase space is `L̇²(𝕋)`.
+
+The sources write the equation as `U_T + U_XXX + γ′U + UU_X = F` on `ℝ/2πℤ`. The change of variables
+`u(t, x) = −(2π²/3)U(8π³t, 2πx)`, `γ = 8π³γ′` and `f(x) = −(16π⁵/3)F(2πx)` turns it into (DKdV), and
+`‖f‖₂/γ` and `‖u‖₂` are the same multiple, `(2π²/3)(2π)^{−1/2}`, of the sources' `‖F‖/γ′` and `‖U‖`,
+the norms taken over a period. So bounds of the form `‖u‖₂ ≤ c‖f‖₂/γ` carry over unchanged.
+
+### 11.1 Global attractors
+
+Let `X` be a metric space, and let `S(t) : X → X` for `t ≥ 0` be continuous maps with `S(0) = id`
+and `S(t + t′) = S(t)S(t′)`. Continuity in `(t, x)` jointly is not assumed; Mathlib's `Flow` assumes
+it, so `S` is a family of maps. Define the following.
+- A set `B ⊆ X` is **absorbing** (`IsAbsorbing`) if for every bounded `D ⊆ X` there is `T` with
+  `S(t)D ⊆ B` for all `t ≥ T`.
+- `S` is **asymptotically compact** on `B` (`IsAsymptoticallyCompact`) if for all `x_n ∈ B` and all
+  `t_n → ∞` the sequence `S(t_n)x_n` has a convergent subsequence.
+- A **global attractor** (`IsGlobalAttractor`) is a compact set `𝒜 ⊆ X` with `S(t)𝒜 = 𝒜` for all `t`
+  that attracts every bounded set `D`: for every `ε > 0`, `S(t)D` lies in the `ε`-neighbourhood of
+  `𝒜` for all large `t`.
+- The **ω-limit set** of `B` is `ω(B) = ⋂_{s≥0} cl(⋃_{t≥s} S(t)B)`, which is Mathlib's
+  `omegaLimit atTop S B`.
+
+Prove the following.
+- **Existence** (`isGlobalAttractor_omegaLimit`). If `B` is bounded and absorbing and `S` is
+  asymptotically compact on `B`, then `ω(B)` is a global attractor. It is contained in the closure
+  of `B`, and it is nonempty if `X` is. A point `y` is in `ω(B)` if and only if `y = lim S(t_n)x_n`
+  for some `x_n ∈ B` and `t_n → ∞`.
+- **Uniqueness.** A global attractor contains every bounded set `Y` with `S(t)Y = Y` for all `t`,
+  and it is contained in every closed set that attracts the bounded sets. So there is at most one,
+  and `ω(B′) = ω(B)` for every other bounded absorbing set `B′`.
+
+Erdoğan and Tzirakis state this criterion as Theorem 5.16, p. 165, after Temam's
+*Infinite-Dimensional Dynamical Systems in Mechanics and Physics*, with the definitions on
+pp. 164–165. There (Definitions 5.13 and 5.14) an attractor need only attract each point, and with
+that definition the uniqueness claimed in Theorem 5.16 fails (Checks). Erdoğan and Tzirakis, *Long
+time dynamics for forced and weakly damped KdV on the torus*, Theorem A, p. 5, state the criterion
+with maximality in place of uniqueness.
+
+Route:
+- *The characterization.* `X` is first countable. A point of the intersection is a limit of points
+  `S(t_n)x_n` with `t_n ≥ n`.
+- *Compactness and nonemptiness.* `ω(B)` is closed. A sequence `y_k = lim_n S(t_{k,n})x_{k,n}` in it
+  is close to `S(t_{k,n_k})x_{k,n_k}` with `t_{k,n_k} ≥ k`, and these have a convergent subsequence.
+  If `X` is nonempty, so is `B`, since it absorbs a point, and a cluster point of `S(n)x` with
+  `x ∈ B` lies in `ω(B)`.
+- *Invariance.* `S(t)ω(B) ⊆ ω(B)` because `S(t)` is continuous. For `y = lim S(t_n)x_n`, a cluster
+  point `z` of `S(t_n − t)x_n` lies in `ω(B)`, and `S(t)z = y`.
+- *Attraction.* Otherwise there are `ε > 0`, `x_n ∈ B` and `t_n → ∞` with
+  `dist(S(t_n)x_n, ω(B)) ≥ ε`, and a cluster point of `S(t_n)x_n` contradicts the characterization.
+  A bounded `D` satisfies `S(t + T)D ⊆ S(t)B` for `T = T(D)`.
+- *Uniqueness.* If `Y` is bounded and invariant, then `Y = S(t)Y` lies within any distance of `𝒜`
+  for large `t`, and `𝒜` is closed. If `C` is closed and attracts bounded sets, apply this to
+  `𝒜 = S(t)𝒜`. Since `S(t)B ⊆ B` for large `t`, `ω(B)` lies in the closure of `B`.
+
+**Checks.**
+
+- Attraction of bounded sets is needed for uniqueness. For `x′ = x − x³` on `ℝ`, the global
+  attractor is `[−1, 1]`. The set `{−1, 0, 1}` is also compact and invariant, and every orbit
+  converges to one of its points. But it does not attract `[0, 1]`: `S(t)` maps `[0, 1]` onto
+  itself, so `S(t)[0, 1]` contains `1/2` for every `t`.
+- For `S(t)x = e^{−t}x` on an infinite-dimensional Hilbert space, the unit ball `B` is absorbing and
+  not compact, `S` is asymptotically compact on it, and `ω(B) = {0}`.
+- The empty set is compact and invariant, but it attracts no nonempty set. So a global attractor of
+  a nonempty space is nonempty.
+
+*Needs:* Mathlib's `omegaLimit`, `isClosed_omegaLimit`, `mem_omegaLimit_iff_frequently`,
+`Metric.thickening` and `isCompact_iff_isSeqCompact`.
+
+### 11.2 The equation in L̇²
+
+Prove the following.
+- **Well-posedness.** For `g, f ∈ L̇²(𝕋)` there is a unique `u ∈ C([0, ∞); L̇²(𝕋))` with `u(0) = g`
+  that is a solution in the sense of §4.2 for `𝒳 = Y⁰` with mean zero, with the nonlinearity
+  `3∂ₓ(u²) − γu + f` in the Duhamel term. For every `T`, the map from `(g, f)` to `u` in
+  `C([0, T]; L²)` is Lipschitz on bounded sets. So for fixed `f` the maps `S(t)g = u(t)` are
+  continuous on `L̇²(𝕋)`, and `S(t + t′) = S(t)S(t′)`.
+- **Smooth solutions.** If `g, f ∈ H^∞`, then `u` is smooth on `[0, ∞) × 𝕋` and solves (DKdV) at
+  every point (`IsDampedForcedSolution`).
+- **Energy.** `(d/dt)‖u‖₂² = −2γ‖u‖₂² + 2∫_𝕋 fu`, and so
+  `‖u(t)‖₂ ≤ e^{−γt}‖g‖₂ + (1 − e^{−γt})‖f‖₂/γ` and
+  `‖u(t)‖₂² ≤ e^{−γt}‖g‖₂² + (1 − e^{−γt})‖f‖₂²/γ²` for `t ≥ 0`
+  (`integral_sq_le_of_isDampedForcedSolution`, for smooth solutions).
+- **Absorbing balls.** For every `r > ‖f‖₂/γ`, the ball `B_r` of radius `r` in `L̇²(𝕋)` is
+  absorbing: `‖g‖₂ ≤ R` implies `S(t)g ∈ B_r` for `t ≥ γ^{−1}log(R/(r − ‖f‖₂/γ))`. The ball of
+  radius `‖f‖₂/γ` is mapped into itself.
+
+Erdoğan and Tzirakis treat the local theory in §3.3.3, pp. 80–82: the equation (3.31), the energy
+bound (3.33), p. 80, and Theorem 3.21 with Lemma 3.22, p. 81. They derive the absorbing ball from
+(5.7), p. 166. Their paper does the same in Theorem 2.1, p. 7, and (2), pp. 2–3. The bound
+`‖u‖_{Y^s_δ} ≤ C‖g‖_{H^s}` in Theorem 3.21 and in Theorem 2.1 omits the forcing: for `g = 0` and
+`f ≠ 0` the solution is not `0`. Theorem 3.21 assumes `f ∈ C²_tH^{s+3/2}_x`, more than the `f ∈ L²`
+of the book's §5.4, and the ball of radius `2‖f‖₂/γ` on p. 166 is `{0}` when `f = 0`, which is not
+absorbing.
+
+Route:
+- *Local theory.* For `u ∈ Y⁰` and a time-independent `f`, `‖η_Tu‖_{Z⁰} ≲ T^{1/2}‖u‖_{Y⁰}` and
+  `‖η_Tf‖_{Z⁰} ≲ T^{1/2}‖f‖₂`: both are bounded by the norm in `L²_{t,x}`, by the Cauchy–Schwarz
+  inequality in `τ` for the part of `Z⁰` in `L²_ξL¹_τ`. Together with (N2) for `3∂ₓ(u₁u₂)` (§4.4),
+  the proof of §4.1 applies to the map `x ↦ ηW(t)g + η𝒟(3∂ₓ((η_Tx)²) − γη_Tx + η_Tf)`. Its linear
+  and constant terms are small for small `T`, and `T` depends on `‖g‖₂`, `γ` and `‖f‖₂`. Uniqueness,
+  maximal solutions and Lipschitz dependence follow as in §4.2, and the dependence on `f` is
+  Lipschitz as well.
+- *Smooth solutions.* The same argument in `Y^s` gives persistence of regularity from `s₀ = 0` to
+  every `s ≥ 0` when `f ∈ H^s`. For `g, f ∈ H^∞`, the Duhamel formula then holds in
+  `C¹([0, T]; H^s)`, as in §4.6.
+- *Energy.* For smooth solutions, multiply by `u` and integrate: `∫u∂ₓ³u = 0` and `∫u²∂ₓu = 0` on
+  `𝕋`. Pass to general `(g, f)` by the Lipschitz dependence. For the first bound, apply Grönwall's
+  inequality to `(‖u‖₂² + ε²)^{1/2}` and let `ε → 0`. For the second, use `2∫fu ≤ γ‖u‖₂² + ‖f‖₂²/γ`.
+  Global existence follows from the bound and the local theory.
+
+**Checks.**
+
+- The change of variables to the sources' normalization is exact: substituting
+  `u(t, x) = −(2π²/3)U(8π³t, 2πx)` and `f(x) = −(16π⁵/3)F(2πx)` gives `−(16π⁵/3)` times
+  `U_T + U_XXX + γ′U + UU_X − F` at `(8π³t, 2πx)`. The `L²` norms on `𝕋` of `u` and of `f/(8π³)`
+  carry the same factor, so `‖f‖₂/γ` keeps its form.
+- Stationary solutions with a given profile. For smooth `v` with mean zero, `v` is a stationary
+  solution for `f = ∂ₓ³v + γv − 6v∂ₓv`, and `∫fv = γ‖v‖₂²`. So `‖v‖₂ ≤ ‖f‖₂/γ`, in agreement with
+  the invariant ball. For `v = a cos 2πx`, `f = 8π³a sin 2πx + γa cos 2πx + 6πa² sin 4πx`.
+
+*Needs:* §1.6, §4.1, §4.2, §4.4, §4.6 and §11.1; Mathlib's Grönwall inequality.
+
+### 11.3 Asymptotic smoothing
+
+Let `W_γ(t) = e^{−γt}W(t)`, the group of the linear damped equation. Prove, for `0 < s < 1` and data
+`g ∈ L̇²(𝕋)`:
+- **Smoothing.** `u(t) − W_γ(t)g ∈ C([0, ∞); H^s)`, and
+  `sup_{t≥0}‖u(t) − W_γ(t)g‖_{H^s} ≤ C(s, γ, ‖g‖₂, ‖f‖₂)`.
+- **After absorption.** There is `T = T(γ, ‖g‖₂, ‖f‖₂)` with
+  `‖u(t) − W_γ(t − T)u(T)‖_{H^s} ≤ C(s, γ, ‖f‖₂)` for all `t ≥ T`
+  (`exists_tsum_fourierCoeff_sub_le_of_isDampedForcedSolution`, for smooth solutions).
+
+See Erdoğan and Tzirakis, Theorem 5.18 and Corollary 5.19, pp. 167–168, and their paper, Theorem 1.1
+and Corollary 1.2, p. 3. Both state the smoothing on `𝕋 × ℝ`, but the proofs use the energy bound of
+§11.2, which holds for `t ≥ 0` only.
+
+Route (the book, pp. 167–168):
+1. *Removing the forcing.* Let `v = ∂ₓ^{−3}f`, the function with mean zero and transform
+   `f̂(ξ)/(2πiξ)³`, so that `v ∈ Ḣ³` and `‖v‖_{H³} ≲ ‖f‖₂`. Then `w = u − v` solves
+   `∂ₜw + ∂ₓ³w + γw = 3∂ₓ(w²) + 6∂ₓ(vw) + f_v` with `f_v = 6v∂ₓv − γv ∈ Ḣ²`. This is (KdV_V) of
+   §10.6 with the potential `v ∈ H³`, damping `γ` and forcing `f_v ∈ H²`. The function `v` does not
+   depend on time, so it satisfies the Duhamel formula of `∂ₜv + ∂ₓ³v + γv = f + γv`, and `ηv ∈ Y⁰`
+   for a cut-off `η` in time, since `v ∈ H³`. Subtracting this formula from that of `u` gives the
+   Duhamel formula of (KdV_V) for `w`, so `w` is the solution of §10.6, by its uniqueness.
+2. *One step.* By §10.6 with `0` in place of `s` and with `a = s`, there are `δ > 0` and `C`,
+   depending on `R`, `γ` and `‖f‖₂`, such that `‖w(t) − W_γ(t)w(0)‖_{H^s} ≤ C` for `0 ≤ t ≤ δ` when
+   `‖w(0)‖₂ ≤ R`. Also `‖v − W_γ(t)v‖_{H^s} ≤ 2‖v‖_{H³}`. So the same holds for `u`.
+3. *All times.* By §11.2, `‖u(jδ)‖₂ ≤ ‖g‖₂ + ‖f‖₂/γ` for all `j`. Write
+   `u(t) − W_γ(t)g = Σ_j W_γ(t − jδ)[u(jδ) − W_γ(δ)u((j − 1)δ)]` plus the last partial step.
+   `W_γ(t)` has norm `e^{−γt}` on `H^s`, so the sum is at most `C/(1 − e^{−γδ})`.
+4. *After absorption.* Take `T` with `u(T) ∈ B_r` for `r = 1 + ‖f‖₂/γ` (§11.2), and apply the first
+   statement to the data `u(T)`.
+
+**Checks.**
+
+- Without the nonlinearity there is no limit on `s`. The solution of the linear equation
+  `∂ₜu + ∂ₓ³u + γu = f` has
+  `û(t, ξ) = e^{(8π³iξ³−γ)t}ĝ(ξ) + f̂(ξ)(1 − e^{(8π³iξ³−γ)t})/(γ − 8π³iξ³)`, and
+  `|γ − 8π³iξ³| ≳ ⟨ξ⟩³` for `ξ ≠ 0`, so `u(t) − W_γ(t)g` is bounded in `H³`. The restriction `s < 1`
+  comes from `6u∂ₓu`.
+
+*Needs:* §1.1, §10.6 and §11.2.
+
+### 11.4 The global attractor
+
+Prove that the maps `S(t)` of §11.2 on `X = L̇²(𝕋)` have a global attractor `𝒜` in the sense of
+§11.1, that `‖a‖₂ ≤ ‖f‖₂/γ` for `a ∈ 𝒜`, and that for every `0 < s < 1`, `𝒜` is a compact subset of
+`H^s`, bounded in `H^s` by a constant that depends only on `s`, `γ` and `‖f‖₂`.
+
+See Erdoğan and Tzirakis, Theorem 5.17, p. 167, with the proof on pp. 167–169, and their paper,
+Theorem 1.6, p. 6. The paper's §5 shows that each orbit is precompact, and calls this stronger than
+asymptotic compactness. It is weaker, but the bound there is uniform on bounded sets of data, which
+is what the book's proof uses. Ghidaglia (*J. Differential Equations* 74 (1988)) found a global
+attractor in `H²` for the weak topology, of finite Hausdorff dimension in `H¹`, Goubet (*Discrete
+Contin. Dyn. Syst.* 6 (2000)) a global attractor in `L̇²` that is a compact subset of `H³`, and
+Tsugawa (*Commun. Pure Appl. Anal.* 3 (2004)) one in `Ḣ^s` for `s > −3/8`, as described by Erdoğan
+and Tzirakis, pp. 166–167, and by Li and Wu, p. 2.
+
+Route:
+- *Absorbing set.* `B_r` with `r = 1 + ‖f‖₂/γ` (§11.2).
+- *Asymptotic compactness.* For `x_n ∈ B_r` and `t_n → ∞`, write
+  `S(t_n)x_n = W_γ(t_n)x_n + (S(t_n)x_n − W_γ(t_n)x_n)`. The first term has norm at most
+  `e^{−γt_n}r`. By §11.3 the second lies in a ball of `H^s` for some `s > 0`, which is compact in
+  `L²(𝕋)`: on it the frequencies `|ξ| > K` carry at most `⟨K⟩^{−2s}` times the square of the radius,
+  uniformly.
+- *Bounds.* For every `r > ‖f‖₂/γ`, `ω(B_r) = 𝒜` (§11.1), and it lies in the closed ball of radius
+  `r`. By §11.3, the sets `cl ⋃_{t≥τ}S(t)B_r` lie, for large `τ`, in a `δ_τ`-neighbourhood in `L²`
+  of the closed ball of radius `C(s, γ, ‖f‖₂)` in `H^s`, with `δ_τ → 0`. That ball is closed in
+  `L²`, because the norm of `H^s` is lower semicontinuous for convergence in `L²`, so it contains
+  `𝒜`. Compactness in `H^s` follows from the bound in `H^{s′}` for some `s < s′ < 1`.
+
+**Checks.**
+
+- For `f = 0` every solution satisfies `‖u(t)‖₂ ≤ e^{−γt}‖g‖₂`, and `𝒜 = {0}`.
+
+*Needs:* §11.1, §11.2 and §11.3.
+
+### 11.5 Large damping
+
+Let `c₀ = 24σ_*^{1/2}`, where `σ_*` is the supremum over `γ > 0` of
+`γΣ_{ξ∈ℤ∖{0}} 4π²ξ²/(γ² + 64π⁶ξ⁶)`. Then `σ_* < 0.19`, so `c₀ < 11`. Prove that if
+`γ^{3/2} > c₀‖f‖₂`, then:
+- there is a unique `v ∈ Ḣ³(𝕋)` with `∂ₓ³v + γv − 6v∂ₓv = f` and `‖∂ₓv‖_∞ ≤ γ/12`, and `v` is smooth
+  if `f` is;
+- every solution satisfies `‖u(t) − v‖₂ ≤ e^{−3γt/4}‖u(0) − v‖₂`
+  (`exists_stationary_of_isDampedForcedSolution`, for smooth `f` and smooth solutions, with `11` in
+  place of `c₀`);
+- so `𝒜 = {v}`.
+
+See Erdoğan and Tzirakis, §5.4.1, pp. 169–171, Lemma 5.20 and the convergence argument on p. 171,
+after Cabral and Rosa (*Physica D* 192 (2004)). In the hypothesis of Lemma 5.20, `min` should be
+`max`. For every value of its constant `C` and `0 < ‖f‖₂ < 4/C⁴`, `C²‖f‖₂ < (2C‖f‖₂)^{2/3}`. Every
+`γ` with `C²‖f‖₂ ≤ γ < (2C‖f‖₂)^{2/3}` satisfies the printed condition, but then
+`Cγ^{−1/2}‖f‖₂ > γ/2`, and the set `X` of the lemma is empty. The map `T` of the proof does not
+preserve the condition `v(0) = 0`. The route below iterates on `∂ₓv` instead.
+
+Route:
+- *The stationary solution.* Let `A = ∂ₓ³ + γ`, with symbol `γ − 8π³iξ³`, so `‖A^{−1}‖ ≤ γ^{−1}` on
+  `L²(𝕋)`, and `‖∂ₓA^{−1}h‖_∞ ≤ G(γ)^{1/2}‖h‖₂` with `G(γ) = Σ_{ξ≠0}4π²ξ²/(γ² + 64π⁶ξ⁶)`, by the
+  Cauchy–Schwarz inequality for the Fourier series. For a real continuous `p` with `‖p‖_∞ ≤ γ/12`,
+  `‖6pA^{−1}‖ ≤ 1/2`, so `A − 6p` is invertible with `‖(A − 6p)^{−1}‖ ≤ 2γ^{−1}`. Let
+  `Φ(p) = ∂ₓ(A − 6p)^{−1}f`. Then `‖Φ(p)‖_∞ ≤ 2G(γ)^{1/2}‖f‖₂ ≤ γ/12`, and
+  `‖Φ(p) − Φ(q)‖_∞ ≤ 24G(γ)^{1/2}γ^{−1}‖f‖₂‖p − q‖_∞`, which is a contraction factor less than `1`.
+  At the fixed point `p`, `v = (A − 6p)^{−1}f` has `∂ₓv = p` and solves the equation. Its mean is
+  `0`: integrating gives `γ∫v = ∫f = 0`. If `f ∈ H^k`, the equation gives `v ∈ H^{k+3}`.
+- *Convergence.* `w = u − v` satisfies `(d/dt)‖w‖₂² = −2γ‖w‖₂² + 6∫(∂ₓv)w²`, so
+  `‖w(t)‖₂ ≤ e^{−(γ−3‖∂ₓv‖_∞)t}‖w(0)‖₂`. This also gives the uniqueness of `v` among stationary
+  solutions in `L̇²`.
+
+**Checks.**
+
+- `γG(γ) → 1/6` as `γ → ∞`, since the sum approaches `∫ 4π²ξ²/(γ² + 64π⁶ξ⁶) dξ = 1/(6γ)`, and
+  `γG(γ) → 0` as `γ → 0`. Numerically the supremum `σ_* ≈ 0.1875` is attained near `γ = 300`.
+- The condition is sufficient, not necessary. For `v = a cos 2πx` (§11.2), `‖∂ₓv‖_∞ = 2πa`, so the
+  convergence argument gives `𝒜 = {v}` when `6πa < γ`, for instance for `γ = 1` and `a = 0.02`,
+  where `γ^{3/2} = 1` is far below `c₀‖f‖₂ ≈ 36`.
+
+*Needs:* §11.2 and §11.4; Mathlib's Banach fixed-point theorem (`ContractingWith`).
+
+### Examples
+
+The acceptance examples of this layer are the flow of `x′ = x − x³`, for which the global attractor
+is `[−1, 1]` and not `{−1, 0, 1}`; the stationary solution `a cos 2πx` with its forcing; and the
+constant `c₀` of the large damping condition.
+
+### Dependencies
+
+§1.1, §1.6, Layer 4 (§4.1, §4.2, §4.4 and §4.6) and Layer 10 (§10.6). From Mathlib, ω-limit sets,
+`Metric.thickening`, sequential compactness, Grönwall's inequality and the Banach fixed-point
+theorem.
+
 ## Downstream consumers
 
 - The theory of Strichartz estimates on tori by decoupling, and of nonlinear Schrödinger equations
@@ -2296,6 +3227,10 @@ convergence.
   of §4.1.
 - The theory of KdV and mKdV by complete integrability uses the smooth and Schwartz solutions of
   §4.6 and §5.2 and Miura's transformation (§5.3).
+- Unconditional uniqueness and nonlinear smoothing for other periodic dispersive equations, such as
+  the cubic Schrödinger equation on `𝕋`, use the differentiation by parts of §10.2 and §10.4.
+- The long-time dynamics of damped, forced dispersive equations use the criterion of §11.1 and the
+  smoothing of §10.6.
 
 ## Scope and ownership
 
@@ -2315,13 +3250,23 @@ This roadmap owns:
 - the conservation laws of §5.1 and Miura's transformation as a map between Sobolev spaces;
 - modified energies and almost conservation for KdV, and global well-posedness of KdV and mKdV;
 - the failure of uniform continuity and of smoothness of the flows in Layer 8, with the small
-  travelling waves.
+  travelling waves;
+- the resolution spaces of Layer 9 with the local maximal estimate for the Airy group on frequency
+  blocks (§9.1), the second modified energy `E⁴`, and global well-posedness of KdV at `s = −3/4` and
+  of mKdV at `s = 1/4` on the line;
+- weak solutions of KdV and mKdV on `𝕋`, differentiation by parts, unconditional uniqueness, the
+  `L⁶` estimate for the Airy group on `𝕋`, and nonlinear smoothing for KdV with a potential, damping
+  and forcing;
+- global attractors of semigroups of continuous maps on metric spaces (§11.1), and the global
+  attractor of (DKdV).
 
 The neighbouring roadmaps own the following, and nothing of it is restated here.
 - **DispersiveHarmonicAnalysis** owns the Airy group on `L²(ℝ)`, its dispersive, Strichartz,
   smoothing and maximal estimates (Layer 8), the bilinear refinement for the Schrödinger equation
-  (§9.1), and the fractional Leibniz rules (Layer 3). Only §8.1 and §8.2 are used here. It excludes
-  the restriction norm spaces, and it has no bilinear estimate for the Airy equation.
+  (§9.1), and the fractional Leibniz rules (Layer 3). Only §§8.1–8.4 are used here. It excludes the
+  restriction norm spaces and local-in-time maximal estimates in `L²_xL^∞_T`, and it has no bilinear
+  estimate for the Airy equation. §9.1 here proves the local maximal estimate for the Airy group on
+  frequency blocks.
 - **NonlinearSchrodingerEquations** owns the Cauchy theory of the nonlinear Schrödinger equation on
   `ℝ^d`. Its scope excludes Fourier restriction norm spaces, the equation on tori and ill-posedness.
   Its notion of solution (§1.2) uses the Euclidean Strichartz spaces, so §4.5 defines solutions on
@@ -2342,6 +3287,12 @@ The neighbouring roadmaps own the following, and nothing of it is restated here.
   solution depends analytically on the data, and it contains a statement on persistence.
 - **OneParameterSemigroups** and **OperatorTheory/SelfAdjointSpectralTheory** own semigroups,
   Stone's theorem and multiplication operators. The groups here are given by explicit multipliers.
+  The semigroups of §11.1 are families of nonlinear maps, without generators.
+- **PoincareBendixson**, **LyapunovStabilityOfODEs** and **ConesOfRankKAndMonotoneFlows** own
+  ω-limit sets of flows and semiflows in finite dimension. §11.1 uses Mathlib's `omegaLimit` for
+  sets of initial data in a metric space, with no compactness of the space.
+- **AnalyticNumberTheoryPartI** §3.1 owns the divisor bound: the number `d(n)` of divisors of `n`
+  satisfies `d(n) ≤ C_εn^ε`. It is used in §10.5.
 - **FormalConnectionsOpers** owns the formal theory: KdV as a flow on differential polynomials
   (§7.3), and Miura's transformation for opers (§7.5). The equation in §7.3 there is (KdV), and the
   transformation in §7.5 there, `q = u² − u′`, is `M₊` after a change of sign. Here §5.3 treats the
@@ -2356,13 +3307,21 @@ The neighbouring roadmaps own the following, and nothing of it is restated here.
   equations. No spectral or scattering theory is used here.
 
 Not part of this roadmap:
-- the endpoint `s = −3/4` for KdV, and `s = 1/4` for global solutions of mKdV, on the line;
+- uniqueness of the solutions at `s = −3/4` outside the small balls of §9.3; unconditional
+  uniqueness and nonlinear smoothing on the line; and unconditional uniqueness of KdV below `L²(𝕋)`
+  and of mKdV below `H^{1/2}(𝕋)`;
+- maximal estimates in `L²_xL^∞_T` for groups other than the Airy group, and in other mixed norms,
+  and the mixed-norm Leibniz and chain rules;
 - the theory below the thresholds of uniform continuity, where the flows of KdV on the line and on
   the circle are still continuous in `H^{−1}`, and norm inflation and discontinuity of flows;
 - growth rates of Sobolev norms;
-- inverse scattering, Lax pairs, conservation laws in negative Sobolev spaces, and normal forms;
-- decoupling, and Strichartz estimates on tori of dimension at least two;
-- invariant measures, random data, and forced or damped equations;
+- inverse scattering, Lax pairs, conservation laws in negative Sobolev spaces, and Birkhoff normal
+  forms;
+- decoupling, Strichartz estimates on tori of dimension at least two, and the `L⁶` estimate for the
+  Schrödinger equation on `𝕋`;
+- invariant measures and random data;
+- the global attractor of (DKdV) below `L²`, its finite dimension and its regularity in `H^s` for
+  `s ≥ 1`, and the long-time dynamics of forced or damped equations other than (DKdV);
 - the stability of solitary and travelling waves, and the Benjamin–Ono and generalized KdV
   equations.
 
@@ -2389,7 +3348,8 @@ At the revision `1b1ccf4` pinned by the content repository's `lake-manifest.json
   (`Mathlib/MeasureTheory/Integral/IntervalIntegral/Periodic.lean:69`). The coefficients
   `fourierCoeff` (`Mathlib/Analysis/Fourier/AddCircle.lean:297`) and `fourierCoeffOn` (`:352`),
   Parseval's identity `tsum_sq_fourierCoeff` (`:452`), and the convergence theorem
-  `has_pointwise_sum_fourier_series_of_summable` (`:503`). Used in the Conventions and §1.1.
+  `has_pointwise_sum_fourier_series_of_summable` (`:503`). Used in the Conventions and §1.1, and
+  `tsum_sq_fourierCoeff` also in §10.5.
 - `integrable_rpow_neg_one_add_norm_sq`
   (`Mathlib/Analysis/SpecialFunctions/JapaneseBracket.lean:145`): `⟨x⟩^{−r}` is integrable on `ℝ`
   for `r > 1`. Used in §1.1 and §1.3.
@@ -2413,9 +3373,9 @@ At the revision `1b1ccf4` pinned by the content repository's `lake-manifest.json
   `ContinuousMultilinearMap.norm_image_sub_le`
   (`Mathlib/Analysis/Normed/Module/Multilinear/Basic.lean:666`) and
   `ContinuousMultilinearMap.analyticOnNhd` (`Mathlib/Analysis/Analytic/CPolynomial.lean:166`). Used
-  in §4.1.
+  in §4.1, and `ContractingWith` also in §10.3 and §11.5.
 - Grönwall's inequality, `norm_le_gronwallBound_of_norm_deriv_right_le`
-  (`Mathlib/Analysis/ODE/Gronwall.lean:134`). Used in §4.6, §8.3 and §8.4.
+  (`Mathlib/Analysis/ODE/Gronwall.lean:134`). Used in §4.6, §8.3, §8.4 and §11.2.
 - The mean value inequality, `Convex.norm_image_sub_le_of_norm_deriv_le`
   (`Mathlib/Analysis/Calculus/MeanValue.lean:728`), and Taylor's formula,
   `taylor_mean_remainder_bound` (`Mathlib/Analysis/Calculus/Taylor.lean:390`). Used in §6.4.
@@ -2424,6 +3384,11 @@ At the revision `1b1ccf4` pinned by the content repository's `lake-manifest.json
   (`Mathlib/Analysis/Calculus/LineDeriv/Basic.lean:109`) and `iteratedDeriv`
   (`Mathlib/Analysis/Calculus/IteratedDeriv/Defs.lean:55`). Used in `Suggested.lean`, and
   `SchwartzMap` also in §4.6.
+- ω-limit sets, `omegaLimit` (`Mathlib/Dynamics/OmegaLimit.lean:50`), with `isClosed_omegaLimit`
+  (`:84`) and `mem_omegaLimit_iff_frequently` (`:120`); `Metric.thickening`
+  (`Mathlib/Topology/MetricSpace/Thickening.lean:53`) with `Metric.mem_thickening_iff` (`:143`); and
+  `isCompact_iff_isSeqCompact` (`Mathlib/Topology/Sequences.lean:415`). Used in §11.1 and
+  `Suggested.lean`.
 
 ### From Tau Ceti
 
@@ -2456,7 +3421,15 @@ At the revision `2fd255d` pinned by the content repository's `lake-manifest.json
 
 - §8.1: the Airy group `W(t)` on `L²(ℝ)`, consumed in §2.4.
 - §8.2: the Strichartz estimate `‖D^{θ/4}W(t)f‖_{L^{4/θ}_tL^{2/(1−θ)}_x} ≲ ‖f‖₂` for `θ = 2/3`,
-  which is `‖D^{1/6}W(t)f‖_{L⁶(ℝ²)} ≲ ‖f‖₂`, consumed in §2.4.
+  which is `‖D^{1/6}W(t)f‖_{L⁶(ℝ²)} ≲ ‖f‖₂`, consumed in §2.4; and the dispersive estimate for
+  `θ = 1`, `‖D^{1/2}W(t)f‖_∞ ≲ |t|^{−1/2}‖f‖₁`, consumed in §9.1.
+- §8.3: the smoothing identity `∫_ℝ|∂ₓW(t)f(x)|² dt = ‖f‖₂²/3` for every `x`, consumed in §9.1.
+- §8.4: the maximal estimate `‖sup_t|W(t)f|‖_{L⁴(ℝ)} ≲ ‖D^{1/4}f‖₂`, consumed in §9.1.
+
+### From TauCetiRoadmap.AnalyticNumberTheoryPartI
+
+- §3.1: for every `ε > 0` the number `d(n)` of divisors of `n` satisfies `d(n) ≤ C_εn^ε` for all
+  `n ≥ 1`, consumed in §10.5.
 
 ### From TauCetiRoadmap.NonlinearSchrodingerEquations
 
@@ -2490,6 +3463,11 @@ At the revision `2fd255d` pinned by the content repository's `lake-manifest.json
 
 Page numbers of arXiv versions are those of the version named.
 
+- A. V. Babin, A. A. Ilyin, E. S. Titi, *On the regularization mechanism for the periodic
+  Korteweg–de Vries equation*, Comm. Pure Appl. Math. 64 (2011), 591–648, numbering and pages of
+  arXiv:0910.1389v2: Definition 3.1 with Remark 3.1 (p. 6) (§10.1); (3.13)–(3.31) (pp. 7–10) and
+  Lemmas 7.2, 7.6, 7.11 and 7.14 (pp. 28–40) (§10.2); Remark 3.5 (p. 10) and Theorems 6.3–6.4
+  (pp. 27–28) (§10.3).
 - J. Bourgain, *Fourier transform restriction phenomena for certain lattice subsets and applications
   to nonlinear evolution equations*:
   - Part I, *Schrödinger equations*, Geom. Funct. Anal. 3 (1993), 107–156: Theorem 5 (p. 110)
@@ -2503,6 +3481,8 @@ Page numbers of arXiv versions are those of the version named.
   (N.S.) 3 (1997), 115–159: §6 (pp. 155–158) (§8.6).
 - N. Burq, P. Gérard, N. Tzvetkov, *An instability property of the nonlinear Schrödinger equation on
   S^d*, Math. Res. Lett. 9 (2002), 323–335: Theorem 1 (p. 324) (§8.2).
+- M. Cabral, R. Rosa, *Chaos for a damped and forced KdV equation*, Physica D 192 (2004), 265–278,
+  as described by Erdoğan and Tzirakis, §5.4.1 (pp. 169–171) (§11.5).
 - M. Christ, J. Colliander, T. Tao, *Asymptotics, frequency modulation, and low regularity
   ill-posedness for canonical defocusing equations*, Amer. J. Math. 125 (2003), 1235–1293, numbering
   and pages of arXiv:math/0203044v3: Lemma 9.1 (p. 36) (§5.3); (11.1)–(11.4) (p. 42) (§8.1); Theorem
@@ -2525,7 +3505,9 @@ Page numbers of arXiv versions are those of the version named.
     and §6 (pp. 17–22) (§6.7);
   - Lemma 8.1 (p. 34) and Lemma 8.2 (p. 36) (§7.1); Theorem 2 (p. 6) and §8.3 (p. 36) (§7.2); Lemmas
     9.1 and 9.2 (pp. 37–38), §9.2 with Lemma 9.3 (pp. 39–41), and §9.3 (p. 41) (§7.3); Theorems 3
-    and 4 (p. 6) (§7.4).
+    and 4 (p. 6) (§7.4);
+  - (3.7)–(3.9) (pp. 8–9), (4.5) (p. 10), (4.16) (p. 12), Lemma 4.6 (p. 15) and (6.14)–(6.15)
+    (p. 20) (§9.4); Lemmas 5.1 and 5.2 (pp. 15–16) (§9.5).
 - J. Colliander, M. Keel, G. Staffilani, H. Takaoka, T. Tao, *Multilinear estimates for periodic KdV
   equations, and applications*, J. Funct. Anal. 211 (2004), 173–218, numbering and pages of
   arXiv:math/0110049v3: (1.2)–(1.3) (p. 3) and Lemma 3.1 (pp. 8–9) (§1.6); (11.1) (pp. 26–27)
@@ -2538,11 +3520,37 @@ Page numbers of arXiv versions are those of the version named.
   (§1.5); pp. 71–73 (§1.6); p. 65 (§1.7); Theorem 3.18 (pp. 74–76) (§2.2); Theorem 3.19 (p. 76)
   (§3.2); Proposition 3.26 (pp. 91–92) (§3.5); pp. 70–79 (§4.4); Theorems 3.27 and 3.28 (pp. 92–93)
   (§4.5); Theorem 3.28 (p. 92) (§5.2); §3.1 (pp. 50–60) with Remark 3.5 (p. 58) (§4.6); Theorem 3.32
-  (pp. 97–98) (§8.2).
+  (pp. 97–98) (§8.2); §3.4 (pp. 82–90) and §4.1 (pp. 117–129) (Layer 10); p. 88 (§10.1); pp. 83–87
+  with Proposition 3.23 (p. 87) and pp. 89–90 (§10.2); pp. 87–89 with (3.46) (p. 88) and Remark 3.24
+  (p. 89) (§10.3); Theorem 2.9(ii) (pp. 24–25) and Corollary 3.17(ii) (p. 73) (§10.5); Theorem 4.3
+  (p. 118), §§4.1.2–4.1.3 (pp. 119–129) with Lemma 4.5 (p. 123), Proposition 4.7 (p. 126) and
+  (4.23)–(4.24) (p. 128), and Theorem 3.21 with Lemma 3.22 (p. 81) (§10.6); Definitions 5.13 and
+  5.14 and Theorem 5.16 (pp. 164–165) (§11.1); §3.3.3 (pp. 80–82) with (3.31) and (3.33) (p. 80) and
+  Theorem 3.21 with Lemma 3.22 (p. 81), §5.4 and (5.7) (p. 166) (§11.2); Theorem 5.18 and
+  Corollary 5.19 (pp. 167–168) (§11.3); Theorem 5.17 (pp. 167–169) and pp. 166–167 (§11.4); §5.4.1
+  with Lemma 5.20 (pp. 169–171) (§11.5).
+- M. B. Erdoğan, N. Tzirakis, *Long time dynamics for forced and weakly damped KdV on the torus*,
+  Commun. Pure Appl. Anal. 12 (2013), numbering and pages of arXiv:1108.3358v1: Theorem A (p. 5)
+  (§11.1); Theorem 2.1 (p. 7) and (2) (pp. 2–3) (§11.2); Theorem 1.1 and Corollary 1.2 (p. 3)
+  (§11.3); Theorem 1.6 (p. 6) and §5 (§11.4).
+- J.-M. Ghidaglia, *Weakly damped forced Korteweg–de Vries equations behave as a finite dimensional
+  dynamical system in the long time*, J. Differential Equations 74 (1988), 369–390, as described by
+  Erdoğan and Tzirakis, pp. 166–167 (§11.4).
 - J. Ginibre, *Le problème de Cauchy pour des EDP semi-linéaires périodiques en variables d'espace
   (d'après Bourgain)*, Séminaire Bourbaki 1994/95, exposé 796, Astérisque 237 (1996), 163–187:
   (3.7)–(3.9) (p. 169) (§1.2); Lemma 3.3 (p. 172) (§1.3); Lemmas 3.1 and 3.2 (pp. 170–171) (§1.5);
   (4.18) (p. 177) (§2.2); p. 182 (§3.1); (5.1) (p. 178) (§3.5); Theorem 5.1 (p. 178) (§4.5).
+- O. Goubet, *Asymptotic smoothing effect for weakly damped forced Korteweg–de Vries equations*,
+  Discrete Contin. Dyn. Syst. 6 (2000), 625–644, as described by Erdoğan and Tzirakis, pp. 166–167
+  (§11.4).
+- Z. Guo, *Global well-posedness of Korteweg–de Vries equation in H^{−3/4}(ℝ)*, J. Math. Pures Appl.
+  91 (2009), 583–597, numbering and pages of arXiv:0810.3445v2: (4.3) (p. 12) and §4 (pp. 11–16)
+  (Layer 9); (2.2)–(2.8) (pp. 4–5), Lemma 3.1 (p. 5), Lemma 3.2 (pp. 5–6), Proposition 3.3 (p. 6)
+  and Proposition 4.1 (p. 12) (§9.1); Propositions 3.4–3.9 (pp. 7–11), (3.25) (p. 9), Lemma 3.2
+  (pp. 5–6) and Proposition 4.2 (pp. 12–13) (§9.2); Theorem 1.1 (p. 2) and pp. 11–13 with (4.1)
+  (p. 11) (§9.3); (4.19)–(4.21) and Proposition 4.4 (p. 14) (§9.4); Proposition 4.3 (p. 14) and
+  Propositions 4.5 and 4.6 (p. 15) (§9.5); Theorem 1.2 (p. 2) and pp. 13–16 with (4.27) (p. 16)
+  (§9.6).
 - T. Kappeler, P. Topalov, *Global wellposedness of KdV in H^{−1}(𝕋, ℝ)*, Duke Math. J. 135 (2006),
   327–360: Lemma A.1 (p. 354) (§8.2).
 - T. Kato, *On the Cauchy problem for the (generalized) Korteweg–de Vries equation*, Studies in
@@ -2560,6 +3568,18 @@ Page numbers of arXiv versions are those of the version named.
   600–601) (§3.6); (3.36) (p. 590) (§4.2); Theorem 1.5 (p. 576; proof pp. 586–590) (§4.3).
 - C. E. Kenig, G. Ponce, L. Vega, *On the ill-posedness of some canonical dispersive equations*,
   Duke Math. J. 106 (2001), 617–633, as described by Linares and Ponce, pp. 179–180 (§8.4).
+- N. Kishimoto, *Well-posedness of the Cauchy problem for the Korteweg–de Vries equation at the
+  critical regularity*, Differential Integral Equations 22 (2009), 447–464, as described in the
+  survey below (Layer 9).
+- N. Kishimoto, *Well-posedness of the Cauchy problem for the KdV equation at the critical
+  regularity*, RIMS Kôkyûroku 1693 (2010), pages of the survey's own numbering: Theorem 1 (p. 5)
+  (Layer 9, §9.3); Corollary 1 (p. 6) (Layer 9, §9.6); p. 15 (Layer 9).
+- S. Kwon, T. Oh, *On unconditional well-posedness of modified KdV*, Int. Math. Res. Not. IMRN 2012,
+  3509–3534, numbering and pages of arXiv:1007.0270v2: Remark 1.2 and (1.4) (pp. 2–3) (§10.1);
+  Theorem 1.1 (p. 2), Remark 1.2 (pp. 2–3), Corollary 1.4 (p. 3), (1.7) and footnote 3 (p. 4),
+  Lemmas 2.1–2.4 (pp. 6–9), §3 (pp. 9–11) and §4 (pp. 11–17) (§10.4).
+- Y. Li, Y. Wu, *Global attractor for weakly damped forced KdV equation in low regularity on 𝕋*,
+  arXiv:0910.4652v1, 2009: p. 2 (§11.4).
 - F. Linares, G. Ponce, *Introduction to Nonlinear Dispersive Equations*, 2nd ed., Universitext,
   Springer, 2015: (7.83)–(7.89) (pp. 172–174) (§1.4); Corollary 7.4 (p. 177) (§3.1); Corollary 5.6
   (pp. 109–110) (§4.1); Theorem 7.8 (p. 177), p. 153 and Theorem 7.1 (pp. 158–161) (§4.3);
@@ -2575,8 +3595,9 @@ Page numbers of arXiv versions are those of the version named.
   Theorem 1 (i) (p. 571) (§3.6).
 - T. Tao, *Multilinear weighted convolution of L² functions, and applications to nonlinear
   dispersive equations*, Amer. J. Math. 123 (2001), 839–908, numbering and pages of
-  arXiv:math/0005001v6: Lemma 4.1 (p. 22) and Proposition 6.1 (pp. 25–28) (§2.1); Proposition 6.2
-  (pp. 28–30) (§2.3); Corollary 6.5 (p. 32) (§3.2); Corollary 6.3 (p. 30) (§3.3).
+  arXiv:math/0005001v6: Lemma 4.1 (p. 22) and Proposition 6.1 (pp. 25–28) (§2.1); Proposition 6.1
+  (pp. 25–28) (§9.2); Proposition 6.2 (pp. 28–30) (§2.3); Corollary 6.5 (p. 32) (§3.2);
+  Corollary 6.3 (p. 30) (§3.3).
 - T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
   Series in Mathematics 106, American Mathematical Society, 2006:
   - p. 216 (Conventions); Definition 2.7, Lemma 2.8 and the remarks after them (pp. 99–100) (§1.2);
@@ -2586,5 +3607,10 @@ Page numbers of arXiv versions are those of the version named.
     Exercise 1.51 (p. 48) (§4.1);
   - (4.6) (p. 199) (§5.1); Proposition 3.23 (p. 145) (§5.2); (4.9) (p. 200) (§5.3); p. 215 (§6.6);
     Proposition 3.35 (p. 175) and p. 184 (§8.3).
+- R. Temam, *Infinite-Dimensional Dynamical Systems in Mechanics and Physics*, Applied Mathematical
+  Sciences 68, Springer, 1997, as cited by Erdoğan and Tzirakis, p. 165 (§11.1).
+- K. Tsugawa, *Existence of the global attractor for weakly damped forced KdV equation on Sobolev
+  spaces of negative index*, Commun. Pure Appl. Anal. 3 (2004), 301–318, as described by Erdoğan and
+  Tzirakis, pp. 166–167, and by Li and Wu, p. 2 (§11.4).
 - N. Tzvetkov, *Remark on the local ill-posedness for KdV equation*, C. R. Acad. Sci. Paris Sér. I
   Math. 329 (1999), 1043–1047: Theorem 2 (p. 1044) (§8.6).

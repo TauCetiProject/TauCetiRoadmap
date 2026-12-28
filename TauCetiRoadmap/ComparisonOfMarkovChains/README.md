@@ -452,7 +452,7 @@ state spaces.
 
 ### From Tau Ceti
 
-- `ProbabilityTheory.Kernel.toMatrix` (`TauCeti/Probability/Kernel/Matrix.lean`), used by the
+- `ProbabilityTheory.Kernel.toMatrix` (`TauCeti/Probability/Kernel/Matrix/Basic.lean`), used by the
   copied `transitionMatrix`.
 - `LinearMap.IsSymmetric.eigenvalues_eq_iSup_iInf_re_inner`
   (`TauCeti/Analysis/InnerProductSpace/CourantFischer.lean`): on a finite-dimensional inner

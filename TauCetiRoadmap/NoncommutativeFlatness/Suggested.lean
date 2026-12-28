@@ -6,7 +6,7 @@ public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Associator
 public import TauCeti.Algebra.Category.ModuleCat.Flat.FilteredFree
 public import TauCeti.Algebra.Category.ModuleCat.Projective.TensorHom
 public import TauCeti.Algebra.Category.ModuleCat.CartanMap.Morita
-public import TauCeti.RingTheory.Morita.Corner
+public import TauCeti.RingTheory.Morita.Corner.Basic
 public import TauCeti.Algebra.Module.AuslanderReiten.TensorCokernel
 public import TauCeti.Algebra.Module.AuslanderReiten.Equivalence
 public import TauCeti.RingTheory.GlobalDimension

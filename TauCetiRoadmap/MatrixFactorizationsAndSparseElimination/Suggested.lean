@@ -88,9 +88,9 @@ theorem conditionNumber_eq_singularValues_div {n : ℕ}
 spectral norm. -/
 theorem spectralRadius_map_le_l2OpNorm {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) :
     spectralRadius ℂ (A.map (algebraMap ℝ ℂ)) ≤ ‖A‖₊ := by
-  have h := spectralRadius_le_nnnorm (𝕜 := ℂ) (A.map (algebraMap ℝ ℂ))
+  have h := spectralRadius_le_eNorm (𝕜 := ℂ) (A.map (algebraMap ℝ ℂ))
   have h2 : ‖A.map (algebraMap ℝ ℂ)‖₊ = ‖A‖₊ := Subtype.ext (l2OpNorm_map_ofReal A)
-  rwa [h2] at h
+  simpa only [eNorm_eq_nnNorm, h2] using h
 
 end L2
 
@@ -102,11 +102,11 @@ open scoped Matrix.Norms.Operator
 `ℓ∞` operator norm, the largest absolute row sum. -/
 theorem spectralRadius_map_le_linftyOpNorm {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) :
     spectralRadius ℂ (A.map (algebraMap ℝ ℂ)) ≤ ‖A‖₊ := by
-  have h := spectralRadius_le_nnnorm (𝕜 := ℂ) (A.map (algebraMap ℝ ℂ))
+  have h := spectralRadius_le_eNorm (𝕜 := ℂ) (A.map (algebraMap ℝ ℂ))
   have h2 : ‖A.map (algebraMap ℝ ℂ)‖₊ = ‖A‖₊ := by
     rw [Matrix.linfty_opNNNorm_def, Matrix.linfty_opNNNorm_def]
     simp
-  rwa [h2] at h
+  simpa only [eNorm_eq_nnNorm, h2] using h
 
 end Linfty
 

@@ -256,9 +256,11 @@ so are potentially crystalline by the character criterion of PadicHodgeTheory §
 §3.3: finite extensions detect the de Rham property), and the stalk, a direct summand of its
 coefficient extension viewed over `ℚ_ℓ`, is de Rham (its §3.1). Each geometric connected component
 of the canonical model is geometrically connected over a finite extension `E′` of `E` and contains a
-special point, so the one-point rigidity of gap:derham-local-system-cohomology makes `𝕍_ℓ` a de Rham
-lisse sheaf on each component at each place of `E′` above `ℓ`. The étale cohomology of a component
-with coefficients in `𝕍_ℓ` is that of its analytification, by Huber's proper algebraic comparison
+special point, so the one-point rigidity of HeckeStacksAndLocalShtukas §HS2.19, item 3, applied with
+`p = ℓ` to the `GL_N(ℤ_ℓ)`-torsor of frames of a stable lattice of rank `N` over the base change of the
+component to the completion of `E′` at a place above `ℓ` (connected, and smooth over `ℚ_ℓ`), makes
+`𝕍_ℓ` a de Rham lisse sheaf on each component at each place of `E′` above `ℓ`. The étale cohomology
+of a component with coefficients in `𝕍_ℓ` is that of its analytification, by Huber's proper algebraic comparison
 (ClassicalAdicEtaleCohomology §8.2) applied to the `ℓ`-power torsion quotients of a stable lattice
 and passed to the limit; the filtered comparison of PadicHodgeTheory §7.2 then makes it de Rham, and
 finite induction (PadicHodgeTheory §3.3) makes `H^i_et(Sh_K ⊗_E ℚ̄, 𝕍_ℓ)` de Rham.
@@ -341,7 +343,7 @@ compact covers. The statements below hold in both cases.
   irrational `a ∈ ℚ(√5)`; an `H_ℚ(G(𝔸_f),K)`-stable `ℚ`-structure of dimension `r` would give `T_p`
   the rational characteristic polynomial `(x − a)^r`, whose coefficient `−ra` is irrational. So the
   complex part is a line and the `ℚ`-rational part is not defined; over `L = ℚ(√5)` the model
-  exists (gap:quaternionic-rational-model) and the `L`-rational part is a line.
+  exists (GL2AutomorphicRepresentationsAndTransfer §R17.3.13) and the `L`-rational part is a line.
 - Replacing `ρ` by its dual exchanges degrees `i` and `2D − i` under Poincaré duality, with the twist
   `(D)`.
 - The de Rham argument is made component by component: `Sh_K` has `π₀(Sh_K ⊗_E ℚ̄)` in bijection with
@@ -385,7 +387,7 @@ AutomorphicFormsOnReductiveGroups §§7.4, 7.6 (the definite case);
 ShimuraData §§3.1, 3.3, 4.3, 4.9; ComplexKahlerGeometry §K6.1 and
 gap:vhs-hodge-decomposition; ShimuraVarieties §§4.3, 6.7, 8.1; ComplexComparisonPartII §C6.6;
 EtaleCohomologyFoundations §§F.2.1–F.2.2, F.3; ClassicalAdicEtaleCohomology §8.2; PadicHodgeTheory
-§§3.1, 3.3, 3.6, 7.2 and gap:derham-local-system-cohomology; MotivesAndAlgebraicCycles §7.15.
+§§3.1, 3.3, 3.6, 7.2; HeckeStacksAndLocalShtukas §HS2.19; MotivesAndAlgebraicCycles §7.15.
 
 ### 0.3 Pullback and normalized trace along morphisms of Shimura data
 
@@ -530,7 +532,7 @@ the coefficient pairing and Poincaré duality give `V_i ≃ V_i^∨(−d)` (IP23
 p. 98). Here `(π_{i,f})^K(L)` is the space of `K`-invariants of a `B_i^×(𝔸_f)`-stable model of `π_{i,f}`
 over `L` itself, unique up to homothety: `π_{i,f}` has trivial central character (§0.1) and
 `ℚ(π_{i,f}) = ℚ(π_f) = L` (GL2AutomorphicRepresentationsAndTransfer §R17.3.7), so
-gap:quaternionic-rational-model applies; equality of rationality fields alone does not give the model
+§R17.3.13 applies; equality of rationality fields alone does not give the model
 (§R17.3.8), and `L` is not enlarged. The rank `2^d` is the multiplicity one of `π_i` in the discrete
 spectrum (§R17.3.6) times the dimension of the relative Lie algebra cohomology of `π_{i,∞}`.
 
@@ -555,12 +557,12 @@ spectrum (§R17.3.6) times the dimension of the relative Lie algebra cohomology 
   by `χ₃(−1) = −1`, so `π₃^{K₁(3^r)} = 0`; its model is the line `ℚ`, on which `g` acts by
   `χ₃(det g) = ±1`. The finite part of the quadratic idele class character of conductor `3`,
   composed with `det`, is a global instance for `D = M₂(ℚ)`. This is why
-  gap:quaternionic-rational-model gives one-dimensional split components their character line; the
+  §R17.3.13 gives one-dimensional split components their character line; the
   components `π_{i,v}` at places where `B_i` splits are those of the cuspidal `π`, infinite-dimensional,
   and use the newvector line.
 
 *Needs:* §§0.1–0.3; GL2AutomorphicRepresentationsAndTransfer §§R16.4.5, R17.3.1, R17.3.5, R17.3.6,
-R17.3.7, R17.3.8 and gap:quaternionic-rational-model; AutomorphicFormsOnReductiveGroups §§2.6, 5.4;
+R17.3.7, R17.3.8, R17.3.13; AutomorphicFormsOnReductiveGroups §§2.6, 5.4;
 Tau Ceti `TauCeti.Hodge.HodgeStructureOn.tateTwist`.
 
 ### 0.6 Archimedean sign lines
@@ -615,14 +617,14 @@ in `H¹` of two Shimura curves over `F`, `B` is ramified at `{𝔭, 𝔮}`, and 
 ### Dependencies
 
 GL2AutomorphicRepresentationsAndTransfer §§R16.4.5, R17.1.5, R17.3.1, R17.3.5–R17.3.8 and
-gap:quaternionic-rational-model; MotivesAndAlgebraicCycles §§2.2–2.3, 2.6–2.7, 7.1, 7.15;
+R17.3.13; MotivesAndAlgebraicCycles §§2.2–2.3, 2.6–2.7, 7.1, 7.15;
 AutomorphicBundles §§0.1–0.2, 3.4–3.5, 3.7–3.8;
 ArithmeticLocallySymmetricSpaces gap:shimura-matsushima-comparison; AutomorphicSpectralTheory §4.7;
 ShimuraData §§3.1, 3.3, 4.3, 4.9; ShimuraVarieties §§1.3, 1.6, 4.3, 6.7, 8.1, 8.3, 8.5; AdelicAlgebraicGroups
 §§3.4, 4.3; AlgebraicTopology §§2.6, 5.3; ComplexKahlerGeometry §K6.1 and gap:vhs-hodge-decomposition;
 ComplexComparisonPartII §C6.6; EtaleCohomologyFoundations §§0.8, F.2.1–F.2.2, F.3;
-ClassicalAdicEtaleCohomology §8.2; PadicHodgeTheory §§3.1, 3.3, 3.6, 7.2 and
-gap:derham-local-system-cohomology; ClassFieldTheory Layer 10; AutomorphicFormsOnReductiveGroups
+ClassicalAdicEtaleCohomology §8.2; PadicHodgeTheory §§3.1, 3.3, 3.6, 7.2;
+HeckeStacksAndLocalShtukas §HS2.19; ClassFieldTheory Layer 10; AutomorphicFormsOnReductiveGroups
 §§2.6, 5.4, 7.4, 7.6; Tau Ceti `TauCeti.Hodge`, `TauCeti.symPowerRep`, `TauCeti.brauerCohomologyEquiv`.
 
 ## Layer 1: the Hermitian exterior construction
@@ -747,13 +749,17 @@ similitude for `⋀^r g` with multiplier `ν(g)^r` (IP23, §5.1 and Proposition 
 
 ### 1.3 The exterior operator
 
-For `dim_E U = 4`, a sesquilinear `H` and `d_U : ⋀⁴U ≃ E`, the predicate `IsExteriorStar` says that a
-`σ`-semilinear `L : ⋀²U → ⋀²U` satisfies `d_U(L(u₁∧u₂) ∧ y) = det[H(u_i, ·)](y)` for all `u₁, u₂` and
+For `dim_E U = 4`, a sesquilinear `H` and `d_U : ⋀⁴U ≃ E`, call a `σ`-semilinear `L : ⋀²U → ⋀²U` an
+exterior operator of `H` if it satisfies `d_U(L(u₁∧u₂) ∧ y) = det[H(u_i, ·)](y)` for all `u₁, u₂` and
 `y ∈ ⋀²U`, the left side being Mathlib's `exteriorPower.wedgePairing` and the right side
-`exteriorPower.pairingDual` applied to `H u₁ ∧ H u₂`. Prove `existsUnique_isExteriorStar`: exactly one
-such `L` exists, for every sesquilinear `H` (IP23, §5.2, pp. 27–28: `L = ψ⁻¹ ∘ ι ∘ ∧²φ`). The
+`exteriorPower.pairingDual` applied to `H u₁ ∧ H u₂`. Prove that exactly one such `L` exists, for
+every sesquilinear `H` (IP23, §5.2, pp. 27–28: `L = ψ⁻¹ ∘ ι ∘ ∧²φ`). The
 construction regards the conjugate-linear map `φ : U → U^∨` as a linear map on the conjugate module
 before taking `⋀²`, and uses that the wedge pairing is perfect.
+
+*In Tau Ceti:* `LinearMap.IsExteriorStar`, `LinearMap.exteriorStar`,
+`LinearMap.existsUnique_isExteriorStar`, `LinearMap.smul_exteriorStar_of_apply_eq_mul`,
+`LinearMap.BilinForm.exteriorStar_eq_hodgeStar_symm`, `LinearMap.IsOrthoᵢ.smul_exteriorStar_exteriorPower`.
 
 - `L` is additive and `σ`-semilinear.
 - For an orthogonal basis with `H = diag(a₁,…,a₄)` and `d_U(e₁₂₃₄) = −1`, `L` sends
@@ -783,7 +789,7 @@ before taking `⋀²`, and uses that the wedge pairing is perfect.
 
 ### 1.4 The square of the exterior operator
 
-Prove `IsExteriorStar.comp_self`: if `H` is Hermitian and `L` satisfies `IsExteriorStar`, then
+Prove `IsExteriorStar.comp_self`: if `H` is Hermitian and `L` is an exterior operator of `H`, then
 `L (L x) = vol(H, d_U)·x` for every `x ∈ ⋀²U`, with the volume computed in any basis as in §1.1
 (IP23, Proposition 5.3, pp. 28–29). Nondegeneracy of `H` is not needed; the volume is zero exactly
 for degenerate `H`. For a diagonal form with `d_U(e₁₂₃₄) = −1`, every `L∘L` coefficient is
@@ -1532,7 +1538,7 @@ reduces to the theta lift of `χ = η|_{𝔸_E¹}` from `U(1)` to the rank-two s
 the standard splitting of that unitary dual pair (MetaplecticAutomorphicForms §3.3), where
 `L(1, χ) ≠ 0` and the Rallis inner product formula reduce it to local nonvanishing, given at the places
 where `B` splits, archimedean ones included, by the unitary stable range of
-gap:unitary-stable-range and at the places where `B` ramifies by the conservation relation
+MetaplecticAutomorphicForms §3.45 and at the places where `B` ramifies by the conservation relation
 (MetaplecticAutomorphicForms §3.16).
 
 **Checks.**
@@ -1544,7 +1550,7 @@ gap:unitary-stable-range and at the places where `B` ramifies by the conservatio
 - The central character of `π(η)` is `η|_{𝔸^×} ξ_E`; for `η` trivial on `𝔸^×` it is `ξ_E`.
 
 *Needs:* GL2AutomorphicRepresentationsAndTransfer §§R16.4.4, R17.3.1, R17.4.16;
-MetaplecticAutomorphicForms §§3.3, 3.16, 3.23, 3.24, 5.6, 6.13, 6.14 and gap:unitary-stable-range;
+MetaplecticAutomorphicForms §§3.3, 3.16, 3.23, 3.24, 3.45, 5.6, 6.13, 6.14;
 AutomorphicLFunctionsAndLocalFactors §AL.3.6.3 (Rankin–Selberg nonvanishing on the boundary, at
 `GL₁ × GL₁`); §0.4.
 
@@ -1664,8 +1670,8 @@ dihedral form of central character `ξ_E`.
 
 ### Dependencies
 
-Layers 0–3; MetaplecticAutomorphicForms §§3.3, 3.3c, 3.7, 3.16, 3.23–3.28, 3.34, 3.36, 3.38, 5.6, 6.4,
-6.10–6.15 and gap:unitary-stable-range, gap:quaternionic-shimizu-lift,
+Layers 0–3; MetaplecticAutomorphicForms §§3.3, 3.3c, 3.7, 3.16, 3.23–3.28, 3.34, 3.36, 3.38, 3.45,
+5.6, 6.4, 6.10–6.15 and gap:quaternionic-shimizu-lift,
 gap:quaternionic-doubling-residue; GL2AutomorphicRepresentationsAndTransfer §§R16.4.4, R17.3.1, R17.4.16;
 AutomorphicLFunctionsAndLocalFactors §AL.3.6.3; AdelicAlgebraicGroups §3.4.
 
@@ -1833,7 +1839,7 @@ outside the local norm group exchanges the two norm-support cosets (IP23, Lemma 
 - The hyperspecial condition at `v₀` keeps the finite vectors fixed by the translation.
 - The two cosets are those of `F^×N(𝔸_E^×)` in `𝔸^×`, of index two.
 
-*Needs:* §§2.5, 7.5; ClassFieldTheory §5.4 and Layer 8.
+*Needs:* §§2.5, 7.5; ClassFieldTheory §W.4 and Layer 8.
 
 ### 7.7 The auxiliary finite-order character
 
@@ -2224,7 +2230,7 @@ for the Bloch–Kato subgroups of AnabelianGeometryAndNonabelianChabauty §4.6,
 `H¹_g(K, ℚ_ℓ) = H¹_f(K, ℚ_ℓ) = Hom(K^×/𝒪_K^×, ℚ_ℓ)` under local reciprocity (IP23, Remark 11.10, p. 90). For a finite place `v ∤ ℓ` of a number field every continuous
 `c : G_{k_v} → ℚ_ℓ` is unramified, since `𝒪_v^×` has no nonzero continuous `ℚ_ℓ`-valued homomorphism.
 *Proof route:* a de Rham extension is Hodge–Tate, so the class of `c` dies in `H¹(G_K, ℂ_ℓ)`, which is
-spanned by `log χ` (PadicPeriodRings §1.4); by Sen's theory the restriction of `c` to inertia then has
+spanned by `log χ` (PadicPeriodRings §1.9); by Sen's theory the restriction of `c` to inertia then has
 finite image, hence is zero.
 
 **Checks.**
@@ -2234,7 +2240,7 @@ finite image, hence is zero.
 - The unramified homomorphism `Frob ↦ 1` defines a crystalline, hence de Rham, extension.
 - At `v ∤ ℓ` the statement is about all of `H¹`, not only `H¹_f`.
 
-*Needs:* PadicPeriodRings §1.4; PadicHodgeTheory §§3.3, 4.4; SelmerIwasawaCohomology §§2.7, 4.9;
+*Needs:* PadicPeriodRings §1.9; PadicHodgeTheory §§3.3, 4.4; SelmerIwasawaCohomology §§2.7, 4.9;
 AnabelianGeometryAndNonabelianChabauty §4.6; ClassFieldTheory Layers 6–8.
 
 ### 9.4 Triviality of geometric unipotent extensions
@@ -2286,7 +2292,7 @@ predicts that `H²[Π^S](1)` has trivial semisimplification.
 ### Dependencies
 
 Layers 0, 5, 8; ReductiveGroupsPartII §§RG2.5.1–RG2.5.2;
-ClassFieldTheory Layers 6–8, 11; GlobalNumberFields Layers 2, 4, 10; PadicPeriodRings §1.4;
+ClassFieldTheory Layers 6–8, 11; GlobalNumberFields Layers 2, 4, 10; PadicPeriodRings §1.9;
 PadicHodgeTheory §§3.1, 3.3, 4.4; SelmerIwasawaCohomology §§2.7, 4.9;
 AnabelianGeometryAndNonabelianChabauty §4.6; Mathlib `exteriorPower.map`.
 
@@ -2351,7 +2357,7 @@ ensures at the finite places and `E` being CM at the real ones.
   `2·½ = 0`, and `E` embeds. For `B = M₂(ℚ)` every invariant is `0` and every quadratic field embeds.
 
 *Needs:* §0.4; GlobalNumberFields Layer 1; EndoscopicTransferAndUnitaryTraceComparison §8.3;
-ClassFieldTheory Layers 5 and 10 and §5.4; Tau Ceti `TauCeti.brauerCohomologyEquiv`,
+ClassFieldTheory Layers 5 and 10 and §W.4; Tau Ceti `TauCeti.brauerCohomologyEquiv`,
 `TauCeti.brauerCohomologyEquiv_baseChange`.
 
 ### 10.3 The realization-compatible restriction map
@@ -2384,7 +2390,7 @@ normalized trace, and so `Res_c`, in the `L`-structure (§0.3).
   measures gives `c·I` with `c ∈ ℚ_{>0}`, which changes neither the `L`-structure nor invertibility.
 
 *Needs:* §§0.3, 0.5, 0.7, 5.3, 5.4, 7.3; GL2AutomorphicRepresentationsAndTransfer
-gap:quaternionic-rational-model; MotivesAndAlgebraicCycles §§2.3, 7.15.
+§R17.3.13; MotivesAndAlgebraicCycles §§2.3, 7.15.
 
 ### 10.4 Invertibility of the theta correspondence
 
@@ -2469,7 +2475,7 @@ not used.
   `L ⊃ ℚ(k)`.
 
 *Needs:* §§0.4, 0.5, 0.7, 10.6; GL2AutomorphicRepresentationsAndTransfer §§R17.3.6, R17.3.7 and
-gap:quaternionic-rational-model (the `L`-models of §0.5); MotivesAndAlgebraicCycles §7.1.
+R17.3.13 (the `L`-models of §0.5); MotivesAndAlgebraicCycles §7.1.
 
 ### 10.8 Conditional Hodge–Tate correspondence
 
@@ -2490,7 +2496,7 @@ every `ℓ`-adic realization and the class of §10.7 lies in `HT` without the hy
 - Without `K_{2d}(Π)` the statement is not asserted.
 
 *Needs:* §§0.1, 0.2, 0.5, 9.5, 10.3, 10.6, 10.7; GL2AutomorphicRepresentationsAndTransfer
-gap:quaternionic-rational-model; MotivesAndAlgebraicCycles §7.15.
+§R17.3.13; MotivesAndAlgebraicCycles §7.15.
 
 ### 10.9 The rational weight-two correspondence
 
@@ -2520,7 +2526,7 @@ factors, which belong to different groups, is asserted.
   isomorphism `2 ≃ 2`, and no isomorphism of the full summands is claimed.
 
 *Needs:* §§0.2, 0.5, 0.7, 10.3, 10.7, 10.8; GL2AutomorphicRepresentationsAndTransfer
-gap:quaternionic-rational-model (the `ℚ`-models of `π_{i,f}`); MotivesAndAlgebraicCycles §§2.2–2.3,
+§R17.3.13 (the `ℚ`-models of `π_{i,f}`); MotivesAndAlgebraicCycles §§2.2–2.3,
 2.6–2.7.
 
 ### Examples
@@ -2533,14 +2539,14 @@ structures of type `(1,0) + (0,1)`, `ℋ` is the `ℚ`-space `H²(Sh, ℚ)[I]` o
 
 Layers 0–9; MotivesAndAlgebraicCycles §§2.2–2.3, 2.6–2.7, 7.1, 7.15; ShimuraVarieties §§4.2, 4.3,
 4.9, 8.5, 8.6; GL2AutomorphicRepresentationsAndTransfer §§R16.4.5, R16.6.3, R17.3.1, R17.3.6, R17.3.7
-and gap:quaternionic-rational-model, gap:norm-subgroup-restriction; GlobalNumberFields Layer 1;
+and R17.3.13, gap:norm-subgroup-restriction; GlobalNumberFields Layer 1;
 ClassFieldTheory Layers 5, 10 and §5.4; EndoscopicTransferAndUnitaryTraceComparison §8.3; Tau Ceti
 `TauCeti.brauerCohomologyEquiv`, `TauCeti.brauerCohomologyEquiv_baseChange`;
 ArithmeticLocallySymmetricSpaces gap:shimura-matsushima-comparison; Mathlib `MvPolynomial.funext`.
 
 ## Downstream consumers
 
-The Hermitian exterior construction of Layers 1–2 and the operator `L` of `IsExteriorStar` are general
+The Hermitian exterior construction of Layers 1–2 and the exterior operator `L` of §1.3 are general
 inputs for any treatment of `U(2,2)`-type exceptional isomorphisms and quaternionic theta pairs. The
 realization targets §§0.2–0.3 serve roadmaps on the cohomology of compact Shimura varieties with
 coefficients; the Hodge-type criterion of §8.6 and the local statement of §9.3 serve the same
@@ -2654,9 +2660,9 @@ It leaves the following to the named roadmaps and does not state them again.
   the Rallis inner product formula and nonvanishing criterion, the global see-saw and the toric theta
   pairing are MetaplecticAutomorphicForms §§0.15–0.17, 2.4c, 3.3, 3.7, 3.16, 3.23–3.36, 3.38, 5.6,
   6.4, 6.10–6.15 and 6.22. The Periods-I splitting of `B₁ ⊗_E B₂`, which its §3.32a compares with
-  its §3.24 without constructing it, and the stable-range nonvanishing for unitary dual pairs, which
-  its §3.9 states for orthogonal–symplectic pairs only, are asked of it in
-  gap:quaternionic-shimizu-lift and gap:unitary-stable-range.
+  its §3.24 without constructing it, is asked of it in gap:quaternionic-shimizu-lift; the
+  stable-range nonvanishing that its §3.9 states for orthogonal–symplectic pairs is its §3.45 for a
+  Hermitian line and the split skew-Hermitian plane.
 - Vogan–Zuckerman modules, their relative Lie algebra cohomology and its Hermitian Hodge
   decomposition are AutomorphicFormsOnReductiveGroups §§5.2 and 5.4; fields of rationality and
   descent are its §5.7; explicit `GL₂(ℝ)` modules are its §2.6; algebraic modular forms, with their
@@ -2669,10 +2675,10 @@ It leaves the following to the named roadmaps and does not state them again.
   gap:shimura-matsushima-comparison. The transfer of a finite covering is AlgebraicTopology §5.3 and
   the finite étale trace in étale cohomology is EtaleCohomologyFoundations §0.8. The spectral
   decomposition of a compact quotient is AutomorphicSpectralTheory §4.7.
-- Global Jacquet–Langlands, strong multiplicity one, cohomological rationality, Hilbert algebraic
-  weights, base change, the adjoint lift and quadratic automorphic induction are
-  GL2AutomorphicRepresentationsAndTransfer §§R16.4.4, R16.4.5, R16.6.3, R17.3.1, R17.3.5–R17.3.8,
-  R17.4.2, R17.4.13 and R17.4.16.
+- Global Jacquet–Langlands, strong multiplicity one, cohomological rationality, rational models with
+  trivial central character, Hilbert algebraic weights, base change, the adjoint lift and quadratic
+  automorphic induction are GL2AutomorphicRepresentationsAndTransfer §§R16.4.4, R16.4.5, R16.6.3,
+  R17.3.1, R17.3.5–R17.3.8, R17.3.13, R17.4.2, R17.4.13 and R17.4.16.
 - Finite level maps with their effective quotient actions, holomorphic maps of data, canonical
   models, reflex norms, finite-level reciprocity, functoriality in the datum and zero-dimensional
   Shimura varieties are ShimuraVarieties §§1.3, 1.6, 4.2, 4.3, 4.9, 6.7, 8.1, 8.3, 8.5 and 8.6; neat
@@ -2698,8 +2704,10 @@ It leaves the following to the named roadmaps and does not state them again.
   analytification, for torsion coefficients, is ClassicalAdicEtaleCohomology §8.2. Admissible
   representations and their stability under subobjects and quotients are PadicHodgeTheory §3.1;
   de Rham representations are its §3.3, the character criterion with coefficients its §3.6, and the
-  de Rham comparison for lisse coefficients on proper smooth adic spaces its §7.2; Tate's
-  computation of `H¹(G_K, ℂ_p)` is PadicPeriodRings §1.4; the unramified and Bloch–Kato finite local
+  de Rham comparison for lisse coefficients on proper smooth adic spaces its §7.2; the rigidity of
+  the de Rham property of a torsor from one classical point is HeckeStacksAndLocalShtukas §HS2.19,
+  item 3; Tate's
+  computation of `H¹(G_K, ℂ_p)` is PadicPeriodRings §1.9; the unramified and Bloch–Kato finite local
   conditions are SelmerIwasawaCohomology §§2.7 and 4.9, and the Bloch–Kato subgroup `H¹_g` of de Rham
   classes is AnabelianGeometryAndNonabelianChabauty §4.6.
 
@@ -2761,7 +2769,7 @@ Kottwitz's conjecture: the all-`ℓ` statement is conditional on the explicit hy
   the identification of the Brauer group of central simple algebras over a field `K` with
   `H²(G_K, (Kˢ)ˣ)`, under which scalar extension to a finite separable `L/K` is restriction; through
   it the cohomological invariants of ClassFieldTheory are read on quaternion algebras (§§0.4, 10.2).
-- `TauCeti.symPowerRep` (`TauCeti/RepresentationTheory/ClassicalGroups/SymmetricPower.lean`): the
+- `TauCeti.symPowerRep` (`TauCeti/RepresentationTheory/ClassicalGroups/SymmetricPower/Basic.lean`): the
   `d`-th symmetric power of the standard representation of `GL n` over a commutative ring, used at
   `n = 2` for the factors `Sym^{k_v−2}` of `τ_k`.
 - `Orientation.barHodgeStar` and `Orientation.barHodgeStar_barHodgeStar`
@@ -2944,19 +2952,19 @@ strong multiplicity one through agreeing unitary eigensystems off a finite set; 
 `k_τ + 2m_τ = w`; §R17.4.2 cyclic base change; §R17.4.13 the adjoint lift `Ad(π) = Sym²π ⊗ ω_π⁻¹`;
 §R17.4.16 quadratic automorphic induction, whose base change is `θ ⊞ θ^σ`.
 
-What GL2AutomorphicRepresentationsAndTransfer must provide (gap:quaternionic-rational-model): for a
-quaternion algebra `D` over a number field `F` and an irreducible admissible representation `π′_f` of
-`D^×(𝔸_{F,f})` with trivial central character, a `D^×(𝔸_{F,f})`-stable model of `π′_f` over every
-subfield `L ⊂ ℂ` containing `ℚ(π′_f)`, unique up to homothety, whose `K`-invariants are, for every
-compact open `K`, the `H_ℚ(D^×(𝔸_{F,f}), K)`-stable `L`-structure of `(π′_f)^K` (rational Hecke
-algebra as in the Conventions), unique up to homothety. Locally, at a place `v` where `D` splits, a
-one-dimensional `π′_v = χ_v∘det` has the model `L` itself, on which `g` acts by
-`χ_v(det g) ∈ ℚ(π′_v)`, and an infinite-dimensional `π′_v` has the model spanned over `L` by the
-translates of a nonzero vector of its newvector line, the one-dimensional space of
+§R17.3.13, *Rational models with trivial central character*: for a quaternion algebra `D` over a
+number field `F` and an irreducible admissible representation `π′_f` of `D^×(𝔸_{F,f})` with trivial
+central character, a `D^×(𝔸_{F,f})`-stable model of `π′_f` over every subfield `L ⊂ ℂ` containing
+`ℚ(π′_f)`, unique up to homothety, whose `K`-invariants are, for every compact open `K`, the
+`H_ℚ(D^×(𝔸_{F,f}), K)`-stable `L`-structure of `(π′_f)^K` (rational Hecke algebra as in the
+Conventions, for the Haar measure giving `K` volume one), unique up to homothety. Locally, at a
+place `v` where `D` splits, a one-dimensional `π′_v = χ_v∘det` has the model `L` itself, on which
+`g` acts by `χ_v(det g) ∈ ℚ(π′_v)`, and an infinite-dimensional `π′_v` has the model spanned over `L`
+by the translates of a nonzero vector of its newvector line, the one-dimensional space of
 `K₁(𝔭_v^c)`-invariants at its conductor `c`; a one-dimensional `π′_v` with ramified `χ_v` has no
 `K₁(𝔭_v^r)`-invariants for any `r`, so the newvector clause is not applied to it. At a place where
 `D` ramifies the model is spanned over `L` by the translates of a nonzero vector of a line fixed by a
-maximal torus, and there the trivial central character cannot be dropped (Wal85, Lemma I.1, p. 123,
+maximal torus, and there the trivial central character is used (Wal85, Lemma I.1, p. 123,
 Lemmas I.2.1–I.2.2, p. 124, whose proof treats dimension one separately, and §II.1 with its remark,
 pp. 147–148; IP23, §3.2, p. 19). This is the case with `L = ℚ(π′_f)` that §R17.3.8 leaves to a finite
 extension.
@@ -3017,13 +3025,12 @@ theorem that the global similitude theta lift formed with it, from `B^×` to
 `π̄_{B₁} ⊠ π̄_{B₂}` for the Jacquet–Langlands transfers of the transfer `π` of `σ`, and zero when
 either transfer is missing (IP23, proof of Lemma 9.2, p. 58).
 
-What MetaplecticAutomorphicForms must provide (gap:unitary-stable-range): for a local field `F_v` of
-characteristic zero, archimedean or not and of any residue characteristic, a quadratic étale algebra
-`E_v/F_v`, a one-dimensional Hermitian `E_v`-space `V_v` and the split two-dimensional
-skew-Hermitian `E_v`-space `W_v`, the theta lift of every character of `U(V_v)` to `U(W_v)`, for the
-Weil representation of §3.3 with any admissible pair of splitting characters, is nonzero (the stable
-range for unitary dual pairs, which §3.9 states for orthogonal–symplectic pairs only; IP23, proof of
-Lemma 9.1, p. 57).
+§3.45 `unitaryTheta_lineStableRange`: for a local field `F_v` of characteristic zero, archimedean or
+not and of any residue characteristic, a quadratic étale algebra `E_v/F_v`, a one-dimensional
+Hermitian `E_v`-space `V_v` and the split two-dimensional skew-Hermitian `E_v`-space `W_v`, the theta
+lift of every character of `U(V_v)` to `U(W_v)`, for the Weil representation of §3.3 with any
+admissible pair of splitting characters, is nonzero (the stable range of this unitary dual pair,
+which §3.9 states for orthogonal–symplectic pairs only; IP23, proof of Lemma 9.1, p. 57).
 
 ### From TauCetiRoadmap.GeometryOfNumbersAndQuadraticArithmetic
 
@@ -3101,15 +3108,20 @@ discretely valued `k/ℚ_p` with perfect residue field, and, for a de Rham lisse
 `X` with associated filtered bundle `E`, the Galois-equivariant strictly filtered comparison
 `H^i(X_{k̄}, L) ⊗ B_dR ≃ H^i_dR(X, E) ⊗_k B_dR`, so that `H^i(X_{k̄}, L)` is a de Rham representation
 with `D_dR = H^i_dR(X, E)`).
-PadicPeriodRings §1.4 (`H¹(G_K, ℂ_p)` is spanned by `log χ`).
+PadicPeriodRings §1.9 (`H¹(G_K, ℂ_p)` is spanned by `log χ`).
 SelmerIwasawaCohomology §2.7 the unramified condition and §4.9 the Bloch–Kato local condition `H¹_f`,
 with `H¹_f(K, ℚ_p) = H¹_ur(K, ℚ_p)` for the trivial representation.
 
-What PadicHodgeTheory must provide (gap:derham-local-system-cohomology): a lisse `ℚ_p`-sheaf `𝕃` on a
-geometrically connected smooth variety over a finite extension `K` of `ℚ_p` whose stalk at one
-classical point `x`, defined over a finite extension `K′` of `K`, is a de Rham representation of
-`G_{K′}` is de Rham in the sense of §7.2 (the de Rham input of IP23, Remark 11.10, p. 90). That
-subquotients of de Rham representations are de Rham is §3.1 for `B = B_dR`, consumed from there.
+That subquotients of de Rham representations are de Rham is §3.1 for `B = B_dR`, consumed from there.
+
+### From TauCetiRoadmap.HeckeStacksAndLocalShtukas
+
+§HS2.19, item 3, the one-point rigidity: for a connected reductive `G` over `ℚ_p`, a quasi-parahoric
+model `𝒢` and a minuscule `μ` with local reflex field `E`, a pro-étale `𝒢(ℤ_p)`-torsor over a connected
+smooth `E`-scheme that is de Rham at one classical point is de Rham, de Rham torsors being defined by
+the de Rham lisse sheaves of PadicHodgeTheory Layer 7. Used in §0.2 with `p = ℓ`, `G = GL_N` and
+`𝒢 = GL_N` over `ℤ_ℓ`, split, so that every local reflex field is `ℚ_ℓ`, for the frames of a stable
+lattice of `𝕍_ℓ` (the de Rham input of IP23, Remark 11.10, p. 90).
 
 ### From TauCetiRoadmap.AnabelianGeometryAndNonabelianChabauty
 

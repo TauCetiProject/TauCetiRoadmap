@@ -2,7 +2,12 @@
 Copyright (c) 2026 Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
+import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
+import Mathlib.NumberTheory.NumberField.Discriminant.Basic
+import Mathlib.NumberTheory.Harmonic.EulerMascheroni
+import Mathlib.FieldTheory.AbsoluteGaloisGroup
+import Mathlib.RepresentationTheory.Irreducible
+import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
 import TauCeti.AlgebraicGeometry.AbelianVariety.Basic
 import TauCeti.AlgebraicGeometry.AffineGroupScheme.CartierDuality.Constant
 import TauCeti.NumberTheory.LocalField.AbsoluteRamificationIndex

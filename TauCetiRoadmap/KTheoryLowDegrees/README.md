@@ -157,10 +157,6 @@ Use SchemeAndStackFoundations §5.7's geometric rank through the affine comparis
 
 *Needs:* SchemeAndStackFoundations §5.7, rank; SchemeKTheoryOperations §6.2.4, rank section; Mathlib stalk rank and clopen–idempotent correspondence; §1.2, projective classes.
 
-Prove the localization-kernel characterization: a class lies in the supplied rank kernel exactly when its image in `K₀(R_p)` vanishes for every prime `p`. Use the local calculation of §2.2; the intersection of these kernels may be nonzero (Weibel II.2, Definition 2.3, p. 71).
-
-*Needs:* §2.2, the local K₀ calculation; SchemeAndStackFoundations §5.7, affine rank and localization.
-
 At object level define `P_U=Re_U`, `P(f)` for locally constant natural-valued `f` by clopen gluing, and `ranks P` as the finite set of values of the existing stalk rank. Their APIs give restriction, zero/constant values, base change, the orthogonal fibre idempotents and the direct-sum decomposition of `P` into its rank pieces. Rank fibres are not connected components. Connectedness of `Spec(R)`, for nonzero `R`, is equivalent to every finite projective having constant rank (Weibel II.2, pp. 71–72).
 
 *Needs:* SchemeAndStackFoundations §5.7, rank; SchemeKTheoryOperations §6.2.4, rank section; Mathlib stalk rank and clopen–idempotent correspondence; §1.2, projective classes.
@@ -222,6 +218,12 @@ Prove that the displayed fractions lie in `A` for `a∈I`, that both maps are A-
 - At a=2, ι(a)=(−1+s,−1−s) and πι(a)=2; reversing the sign of the second coordinate would give −6+4s.
 - At a=1+s, ι(a)=(−3,2−s) and πι(a)=1+s, so both ideal generators have integral images despite the denominators.
 - At a=0, both maps give zero. In contrast a=1 is not in I and (−1+s)/2 is not in A, so this formula does not define a map A→A².
+
+### 2.4 The rank kernel by localization
+
+Prove the localization-kernel characterization: a class lies in the supplied rank kernel of §2.1 exactly when its image in `K₀(R_p)` vanishes for every prime `p`. Use the local calculation of §2.2; the intersection of these kernels may be nonzero (Weibel II.2, Definition 2.3, p. 71).
+
+*Needs:* §2.1, rank section; §2.2, the local K₀ calculation; SchemeAndStackFoundations §5.7, affine rank and localization.
 
 ### Examples
 
@@ -1202,9 +1204,9 @@ Define the arithmetic and congruence group topologies on `SL_n(F)`, with `Γ's` 
 
 ### 11.4 Serre's relative elementary group in rank two
 
-Prove the coarse fundamental-domain finite-generation theorem: if a group acts on a nonempty connected space by homeomorphisms, an open set whose translates cover the space and whose self-overlap transporters form a finite set makes the group finitely generated. Those transporters generate, by connectedness of the translate cover (Morris, Proposition 4.7.4, pp. 61–62). Apply AdelicAlgebraicGroups AA.3.6's fixed-`K` Siegel cover and finite-overlap theorems to `Res_{F/ℚ}SL₂`. Construct an open coarse fundamental domain by enlarging its finitely many windows, retaining finite overlaps; this supplies the `S=∅` case (Morris §19.3(i), pp. 395–396).
+Prove the coarse fundamental-domain finite-generation theorem: if a group acts on a nonempty connected space by homeomorphisms, an open set whose translates cover the space and whose self-overlap transporters form a finite set makes the group finitely generated. Those transporters generate, by connectedness of the translate cover (Morris, Proposition 4.7.4, pp. 61–62). Apply AdelicAlgebraicGroups §3.6's fixed-`K` Siegel cover and finite-overlap theorems to `Res_{F/ℚ}SL₂`. Construct an open coarse fundamental domain by enlarging its finitely many windows, retaining finite overlaps; this supplies the `S=∅` case (Morris §19.3(i), pp. 395–396).
 
-*Needs:* AdelicAlgebraicGroups AA.3.6, finite Siegel cover and overlaps; ReductiveGroupsPartII RG2.2, the SL₂ lattice tree; GlobalNumberFields Layers 6–7, approximation; native connected spaces, tree paths and Schreier finite generation.
+*Needs:* AdelicAlgebraicGroups §3.6, finite Siegel cover and overlaps; ReductiveGroupsPartII RG2.2, the SL₂ lattice tree; GlobalNumberFields Layers 6–7, approximation; native connected spaces, tree paths and Schreier finite generation.
 
 For `S=S₀∪{p}` with `p∉S₀`, restrict ReductiveGroupsPartII RG2.2/*sl2-tree*'s `BTTree.smul` to `SL₂(O_{F,S})` on the tree over `F_p`. Construct the arithmetic tree-orbit comparison: approximation makes this group dense in `SL₂(F_p)`, so its vertex and edge orbits agree with the local ones, giving two vertex orbits and one edge orbit, without inversions. Construct the arithmetic tree-stabilizer comparison: choosing rational lattice representatives identifies each vertex stabilizer with a subgroup commensurable with a `GL₂(F)`-conjugate of `SL₂(O_{F,S₀})`; exhibit their common subgroup of finite index in both. Integrality at `p` removes the newly allowed denominators. For an action without inversions on a connected tree with finite quotient, prove that chosen vertex stabilizers and finitely many edge transporters generate the acting group, by lifting edge paths. This is the finite-edge-transporter argument used with these two comparisons (Serre 1970 §1.2, p. 490, for the arithmetic finite-generation theorem; the supplied lattice-tree model and this path-lifting argument give its inductive realization).
 
@@ -1322,7 +1324,7 @@ The Gaussian levels distinguish the order at one level from the stable congruenc
 
 ### Dependencies
 
-Layers 5, 8–10, supplied S-integer and unit interfaces, ray class field theory, Chebotarev and approximation, local/global Hilbert symbols, native profinite completion and finite inverse-limit exactness. AdelicAlgebraicGroups AA.3.6 supplies the fixed-`K` Siegel cover and finite overlaps; ReductiveGroupsPartII RG2.2/*sl2-tree* supplies the local lattice tree and action. The coarse-domain finite-generation theorem, the arithmetic tree-orbit comparison, the arithmetic tree-stabilizer comparison and finite-edge-transporter generation are the additional prerequisites constructed in §11.4. The relative central-extension and `SL₂` local-to-global classification targets belong to this layer. The character application exports a group-theoretic input to the existing Hecke/cohomology consumers.
+Layers 5, 8–10, supplied S-integer and unit interfaces, ray class field theory, Chebotarev and approximation, local/global Hilbert symbols, native profinite completion and finite inverse-limit exactness. AdelicAlgebraicGroups §3.6 supplies the fixed-`K` Siegel cover and finite overlaps; ReductiveGroupsPartII RG2.2/*sl2-tree* supplies the local lattice tree and action. The coarse-domain finite-generation theorem, the arithmetic tree-orbit comparison, the arithmetic tree-stabilizer comparison and finite-edge-transporter generation are the additional prerequisites constructed in §11.4. The relative central-extension and `SL₂` local-to-global classification targets belong to this layer. The character application exports a group-theoretic input to the existing Hecke/cohomology consumers.
 
 ## Layer 12: regular curves, rank and determinant
 
@@ -1929,7 +1931,7 @@ ClassFieldTheory Layers 7 and 11–14's reciprocity/existence and ray-class inte
 
 Native profinite groups, inverse limits and completions supply the carriers and compactness results. Layer 11 owns the arithmetic/congruence topology comparison, its cofinality and finite inverse-limit argument. It also owns the relative `SL₂` metaplectic extension and its classification by the exceptional root-of-unity group under positive S-unit rank, with realization and normalization stated in §11.5. ProfiniteArithmetic §2 concerns continuous automorphisms and outer actions; its congruence topology is not this metaplectic classification.
 
-AdelicAlgebraicGroups AA.3.6 supplies the fixed-`K` finite Siegel cover and finite-overlap theorems. ReductiveGroupsPartII RG2.2, *sl2-tree*, supplies `BTTree.Vertex`, `tree`, `isTree`, `smul` and the type-preserving `SL₂` action. Section 11.4 constructs the open fundamental-domain and arithmetic orbit/stabilizer comparisons needed to apply these inputs to finite generation.
+AdelicAlgebraicGroups §3.6 supplies the fixed-`K` finite Siegel cover and finite-overlap theorems. ReductiveGroupsPartII RG2.2, *sl2-tree*, supplies `BTTree.Vertex`, `tree`, `isTree`, `smul` and the type-preserving `SL₂` action. Section 11.4 constructs the open fundamental-domain and arithmetic orbit/stabilizer comparisons needed to apply these inputs to finite generation.
 
 ## References
 

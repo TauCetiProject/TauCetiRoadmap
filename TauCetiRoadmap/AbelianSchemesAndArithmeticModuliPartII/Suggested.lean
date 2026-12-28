@@ -1,5 +1,5 @@
 import Mathlib
-import TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny
+import TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny.Basic
 
 /-!
 # Abelian schemes and arithmetic moduli, part II: target signatures

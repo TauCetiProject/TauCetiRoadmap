@@ -3,15 +3,15 @@ module
 public import Mathlib
 public import TauCeti.RingTheory.Huber.Basic
 public import TauCeti.RingTheory.Huber.Padic.Basic
-public import TauCeti.NumberTheory.Padics.PadicIntegers
+public import TauCeti.NumberTheory.Padics.PadicInt.Basic
 public import TauCeti.NumberTheory.Padics.Distribution.Amice.Basis
 public import TauCeti.NumberTheory.Padics.Distribution.Amice.Character
 public import TauCeti.NumberTheory.Padics.Distribution.LocallyAnalytic
 public import TauCeti.RingTheory.PowerSeries.OpenDisc.Basic
-public import TauCeti.NumberTheory.Padics.WeightSpace
+public import TauCeti.NumberTheory.Padics.WeightSpace.Basic
 public import TauCeti.NumberTheory.Padics.Measure.CharacterIntegral
 public import TauCeti.Analysis.Normed.Module.Bases.Orthonormal
-public import TauCeti.NumberTheory.Padics.Measure.CompletedGroupAlgebra
+public import TauCeti.NumberTheory.Padics.Measure.CompletedGroupAlgebra.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.PowerSeries
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicInt.Basic
 

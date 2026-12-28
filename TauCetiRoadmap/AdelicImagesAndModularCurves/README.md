@@ -379,7 +379,7 @@ states only at primes.
   contained in `PSL₂(𝔽_ℓ)`, i.e. `ℓ ≡ ±3 mod 8`, and `𝔽_ℓˣ²` when `ℓ ≡ ±1 mod 8`. So
   `G_{S₄}(ℓ)` has `IsFullDet` exactly for `ℓ ≡ ±3 mod 8`, and `G_{A₄}(ℓ)`, `G_{A₅}(ℓ)` never.
 
-*Needs:* 0.2; MC2 §3.8; AGR §§4.2–4.4; Mathlib `Algebra.IsEtale` is not needed — the étale
+*Needs:* 0.2; ModularCurvesPartII §3.8; AGR §§4.2–4.4; Mathlib `Algebra.IsEtale` is not needed — the étale
 rank-two algebras over `ℤ/p^k` are classified directly by the discriminant of the basis.
 
 Of the standard subgroups, `Suggested.lean` declares only `Γ₀(N)` (`Gamma0Zhat`, with
@@ -567,8 +567,9 @@ In `Suggested.lean`: `genus`.
   `(ℓ − 1)/2` cusps, all of width `ℓ`, forming one orbit; `C_s⁺(ℓ)` has one rational cusp and
   one orbit of size `(ℓ − 1)/2`.
 
-*Needs:* 1.1; the action is pure finite group theory. The identification with the geometric
-cusps of `X_H` and their residue fields is Layer 5.1.
+The identification with the geometric cusps of `X_H` and their residue fields is Layer 5.1.
+
+*Needs:* 1.1; the action is pure finite group theory.
 
 `rationalCusps`, `cuspOrbits` and `cuspField` have no declaration in `Suggested.lean`, whose
 `Cusps H` is the `⟨T⟩`-orbit set of 1.1; their definitions above (for `IsFullDet H` only) and
@@ -1701,7 +1702,7 @@ arithmetic with Layers 0–4.
   (`G = ±H'`) has `[±G : ±H'] = 1`, so it induces an isomorphism `X_{H'} ≅ X_{±H'}` (the knowl
   `modcurve.modular_cover`).
 
-*Needs:* 1.1–1.5; MC2 §§5.10–5.12, 5.15, 6.1, 6.3, 8.3.
+*Needs:* 1.1–1.5; ModularCurvesPartII §§5.10–5.12, 5.15, 6.1, 6.3, 8.3.
 
 **Checks.**
 
@@ -1764,7 +1765,7 @@ Let `K` be a number field and `IsFullDet H`.
   prefix of the **maximal** modular curve `X_{H_E}` (coarse version `X_{±H_E}`) on which `E`
   defines a rational point, the knowls `columns.ec_curvedata.adelic_*` verbatim.
 
-*Needs:* 3.2–3.5, 5.1; MC2 §9.7, §5.16; EC Layer 5 (twists as `H¹(G_K, Aut)`).
+*Needs:* 3.2–3.5, 5.1; ModularCurvesPartII §§9.7, 5.16; EC Layer 5 (twists as `H¹(G_K, Aut)`).
 
 **Checks.**
 
@@ -1948,7 +1949,7 @@ Tau Ceti `TauCeti.Divisor.conorm`, `TauCeti.Divisor.conorm_principal`,
   each part may itself be entangled, so this is weaker than `entanglementIndex H = 1`). The list
   of factor labels is not a target.
 
-*Needs:* 0.2, 2.3; MC2 §§3.12, 5.16.
+*Needs:* 0.2, 2.3; ModularCurvesPartII §§3.12, 5.16.
 
 **Checks.**
 
@@ -1973,7 +1974,7 @@ Tau Ceti `TauCeti.Divisor.conorm`, `TauCeti.Divisor.conorm_principal`,
   decompositions 5.9 coincide, which is why the LMFDB stores them per Gassmann class.
 - Conversely, isogenous Jacobians do not imply Gassmann equivalence (no converse is claimed).
 
-*Needs:* 2.8, 5.1; MC2 §§5.15–5.16, Layer 13 (Jacobians); JC.
+*Needs:* 2.8, 5.1; ModularCurvesPartII §§5.15–5.16, Layer 13 (Jacobians); JC.
 
 ### 5.7 Twists of `X_H` and the cyclotomic isomorphism
 
@@ -1993,7 +1994,7 @@ Tau Ceti `TauCeti.Divisor.conorm`, `TauCeti.Divisor.conorm_principal`,
   target; owned here is that the twist class with `IsFullDet` has members of least level, and that all members
   share `genus`, `cusps`, `cusp_widths`, `nu2`, `nu3`, `psl2index`, `sl2level` (2.6).
 
-*Needs:* 2.6, 5.1; MC2 §§5.12, 5.14.
+*Needs:* 2.6, 5.1; ModularCurvesPartII §§5.12, 5.14.
 
 ### 5.8 Local obstructions and real points
 
@@ -2078,7 +2079,7 @@ modular Jacobians), an abelian variety over `ℚ` of dimension `g`.
   `J₀(13) = 0`, both Jacobians are the same three-dimensional abelian variety up to isogeny
   (worked example 3).
 
-*Needs:* 1.2, 5.1, 5.6; MC2 Layers 9, 13, 16 (§§16.2–16.3), §9.5; MF §§4.1, 8.2; Tau Ceti
+*Needs:* 1.2, 5.1, 5.6; ModularCurvesPartII Layers 9, 13, 16 (§§16.2–16.3), §9.5; MF §§4.1, 8.2; Tau Ceti
 `HeckeRing.GL2.Newform`, `HeckeRing.GL2.Newform.analyticRank`; Mathlib `ModularForm.L`; JC.
 
 **Checks.**
@@ -2382,10 +2383,10 @@ In `Suggested.lean` the classification is `mazur_torsion` (with additive equival
 proves the classification once the three declared gaps `gap:x1-16-rational-points`,
 `gap:x1-18-rational-points` and `gap:nebentypus-rank-zero` are supplied.
 
-*Needs:* 1.2–1.3, 5.1–5.2, 5.9, 6.3; EI §8.8; EM2 §§5.0b, 6.0d; `gap:nebentypus-rank-zero` (at
+*Needs:* 1.2–1.3, 5.1–5.2, 5.9, 6.3; EI §8.8; EllipticCurveModularityPartII §§5.0b, 6.0d; `gap:nebentypus-rank-zero` (at
 `N = 25` only); `gap:x1-16-rational-points`, `gap:x1-18-rational-points` (at `N = 16, 18` only);
 ED §§3.10–3.11, 3.20; Tau Ceti `WeierstrassCurve.existsUnique_variableChange_tateNormalForm`;
-MC Layer 5A; MC2 §§5.17, 8.2, 9.3; MF §0.2; AC 12C; CMG §§2.1, 2.5, 9.1; Mathlib `fermatLastTheoremThree`;
+MC Layer 5A; ModularCurvesPartII §§5.17, 8.2, 9.3; MF §0.2; AC 12C; CMG §§2.1, 2.5, 9.1; Mathlib `fermatLastTheoremThree`;
 EC Layer 6.
 
 **Checks.**
@@ -2472,7 +2473,7 @@ EC Layer 6.
   point of discriminant `−P` (6.3). The LMFDB's `isogeny_degrees` and `class_deg` over `ℚ` take
   values in Kenku's set.
 
-*Needs:* 4.5, 5.3, 6.1–6.3; EM2 §§5.0a–5.0b, 6.0b.
+*Needs:* 4.5, 5.3, 6.1–6.3; EllipticCurveModularityPartII §§5.0a–5.0b, 6.0b.
 
 In `Suggested.lean` the class-size corollary is `kenku_isogenyClassSize`.
 
@@ -2507,7 +2508,7 @@ In `Suggested.lean` the class-size corollary is `kenku_isogenyClassSize`.
   uniform in `E`, as Kenku's set is over `ℚ`, is not a target over any other `K`; the LMFDB's
   `ecnf` pages record the computed classes.
 
-*Needs:* 4.4, 6.2–6.3; EM2 §6.0f.
+*Needs:* 4.4, 6.2–6.3; EllipticCurveModularityPartII §6.0f.
 
 ### Examples
 
@@ -2746,8 +2747,8 @@ finiteness of `nonmaximalPrimes A` only); JC; `HyperellipticCurves`; `SatoTateGr
 
 ModularIwasawaMainConjectures uses 2.2's lifting theorem for `SL₂(ℤ_p)`, `p ≥ 5`, in its §3.6, to
 obtain the full `p`-adic image of an elliptic curve from a surjective residual image.
-KatoEulerSystems uses 4.3, surjectivity onto `GL₂(ℤ_ℓ)` for all but finitely many `ℓ`. The
-LMFDB-facing roadmaps on curves and Galois images (`HyperellipticCurves`, `SatoTateGroups`,
+
+The LMFDB-facing roadmaps on curves and Galois images (`HyperellipticCurves`, `SatoTateGroups`,
 `CanonicalModelsAndGonality`) leave the Galois images of genus-two Jacobians (Layer 7) and the
 arithmetic of `X_H` (Layer 5) to this roadmap.
 

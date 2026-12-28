@@ -36,8 +36,9 @@ and rigidity theorems for solutions that are compact modulo symmetries. The head
   satisfies the interaction Morawetz estimate
   `∫_I∫|u|⁴ dx dt ≤ C‖u₀‖₂² sup_{t∈I}‖D^{1/2}u(t)‖₂²` on every interval `I`. For `4/3 < α < 4`,
   every solution with data in `H¹` is global and scatters in `H¹`. For the cubic equation and
-  `4/5 < s < 1`, every datum in `H^s` has a global solution that scatters in `H^s`. This rests on
-  the I-method: the energy of a smoothed solution `Iu` is almost conserved.
+  `5/7 < s < 1`, every datum in `H^s` has a global solution that scatters in `H^s`. This rests on
+  the I-method: the energy of a smoothed solution `Iu` is almost conserved, and Dodson's
+  linear–nonlinear decomposition controls its increment over many intervals at once.
 
 **NonlinearSchrodingerEquations** supplies the local theory in `H¹` and `H^s`, the notions of
 solution and of scattering, and the symmetries of the Schrödinger equation.
@@ -55,7 +56,8 @@ with finite speed of propagation and Lorentz transformations. Layer 6 proves the
 estimates near `W` and `Q`. Layer 7 builds nonlinear profiles and critical elements, and Layer 8
 proves that solutions below the thresholds that are compact modulo symmetries are zero. Layer 9
 proves the threshold theorems and their sharpness. Layer 10 proves the interaction Morawetz
-estimates and the theorems for defocusing equations.
+estimates and the theorems for defocusing equations, and Layer 11 lowers the regularity in the
+theorem for the cubic equation in `H^s` from `s > 4/5` to `s > 5/7`.
 
 ## Conventions
 
@@ -76,7 +78,7 @@ estimates and the theorems for defocusing equations.
   - the **energy-critical** power `α = 4/(d − 2)` with `d ∈ {3, 4, 5}` (`energyCriticalPower`), for
     which `α + 2 = 2*`;
   - the **cubic** power `α = 2` with `d = 3`;
-  - in Layer 10, `d = 3` and `0 < α < 4`.
+  - in Layers 10 and 11, `d = 3` and `0 < α < 4`.
 
   `(NLW)` is `∂ₜ²u − Δu + μ|u|^{4/(d−2)}u = 0` with `d ∈ {3, 4, 5}`, the equation of
   SemilinearWaveEquations with `m = 0` and the critical power `p* = (d + 2)/(d − 2)`. Kenig and
@@ -3110,7 +3112,8 @@ The interaction Morawetz estimate of Colliander, Keel, Staffilani, Takaoka and T
 on any time interval by the mass and the `Ḣ^{1/2}` norm, with no symmetry assumption (§10.1). It
 gives scattering in `H¹` for `4/3 < α < 4` (§10.2) and, combined with the almost conservation of a
 smoothed energy (§10.3), global well-posedness and scattering for the cubic equation in `H^s`,
-`s > 4/5` (§10.4). The other layers do not use this one.
+`s > 4/5` (§10.4). Layer 11 builds on §10.1, §10.3 and §10.4; the other layers do not use this
+one.
 
 ### 10.1 Interaction Morawetz estimates
 
@@ -3562,6 +3565,334 @@ DispersiveHarmonicAnalysis §1.1, §3.1; Tau Ceti's Hardy–Littlewood–Sobolev
 Layers 1, 5 and 8; NonlinearSchrodingerEquations §1.2, §1.3, §3.1, §5.1, §5.2, §6.1, §6.3 and §8.1;
 PDE §1.4, §2.1, §2.3, §§7.1–7.3, §8.2; DispersiveHarmonicAnalysis §1.1, §1.2, §2.2, §3.1; Mathlib's
 three-lines theorem; Tau Ceti's dispersive estimate and Hardy–Littlewood–Sobolev inequality.
+## Layer 11: the linear–nonlinear decomposition and rough data below `4/5`
+
+Throughout this layer `d = 3`, `μ = 1`, `α = 2` and `½ < s < 1`. The operator `I = I_N`, the
+modified energy `E(Iφ)`, the norm `Z_I(J)` and the constants `ε₀, N₀, C₀` are those of §10.3, and
+`φ` is an `H¹` solution of the cubic equation on `ℝ` (§10.1). For `K > 0`, `P_{≤K}` and `P_K` are
+the Fourier multipliers with symbols `χ(ξ/K)` and `ψ(ξ/K)`, where `χ` and `ψ` are those of PDE
+§7.1, so `P_K` has its symbol supported in `K ≤ |ξ| ≤ 4K`; `P_{>K} = 1 − P_{≤K}`, and in sums `K`
+runs over the powers of `2`. Let `ω(ξ) = 2π|ξ|m_N(ξ)`, the symbol of the Leibniz rule of §10.3 with
+`θ = 1`; the symbol of `∇I` is `2πiξm_N(ξ)`, of modulus `ω(ξ)`. For `c > 0` and an interval `J` let
+
+    Y_c(J) = (Σ_{K≥cN} ‖P_K∇Iφ‖²_{L²(J; L⁶)})^{1/2}.
+
+Dodson's linear–nonlinear decomposition bounds the increment of the modified energy on an interval
+by `Y_c(J)²` (§11.1) and shows that the Duhamel term contributes little to `Y_c` (§11.2). Together
+they control the increment on unions of many intervals at once (§11.3), which lowers the
+threshold `4/5` of §10.4 to `5/7` (§11.4). The other layers do not use this one.
+
+### 11.1 The refined increment
+
+Prove: there is `c ∈ (0, 1)`, depending only on `χ`, and for `δ > 0` a constant `C(s, δ)`, such
+that, if `N ≥ N₀`, `J = [a, b]` is compact, `‖φ‖_{L⁴(J × E)} ≤ ε₀` and `E(Iφ(t₀)) ≤ 1` for some
+`t₀ ∈ J`, then for `t, t′ ∈ J`
+
+    |E(Iφ(t)) − E(Iφ(t′))| ≤ C(s, δ)(N^{−1+δ}Y_c(J)² + N^{−2+δ}).
+
+Route:
+- By §10.3, `Z_I(J) ≤ C₀`, and `E(Iφ(t)) − E(Iφ(t′))` is the integral over `[t′, t]` of the
+  quartic and the sextic term of `Λ`. Split each factor into the blocks `P_K` as in §10.3. The
+  symbol vanishes unless the largest frequency is at least `cN`, and then the two largest
+  frequencies are comparable.
+- *Quartic term.* When every frequency is at least `N^{−2}`, put the pieces at the two largest
+  frequencies into `L²(J; L⁶)`, each bounded by a neighbouring block of `∇Iφ`, and the other two
+  into `L^∞(J; L²)` and `L^∞(J; L⁶)`, the latter by Sobolev's inequality (PDE §1.4). The symbol
+  bounds of §10.3 leave a factor `CN^{−1}`, and the sums over the lower frequencies cost
+  `C(log N)²`. The Cauchy–Schwarz inequality over pairs of comparable frequencies gives
+  `CN^{−1}(log N)²Y_c(J)²`. When the lowest frequency `K` is below `N^{−2}`, Bernstein's inequality
+  (PDE §7.1) gives `‖P_Kφ‖_{L⁴(J; L^∞)} ≤ CK^{3/4}ε₀`. With the other three factors in
+  `L⁴(J; L³)`, these pieces give `CN^{−5/2}(log N)²`.
+- *Sextic term.* Split `φ` at frequency `N`. By the third bound on `I` in §10.3 and Bernstein's
+  inequality on the blocks, `‖P_{>N}φ‖_{L^∞(J; L²)} ≤ CN^{−1}Z_I(J)`,
+  `‖P_{>N}φ‖_{L^∞(J; L³)} ≤ CN^{−1/2}Z_I(J)` and `‖P_{≤N}φ‖_{L^∞(J × E)} ≤ CN^{1/2}Z_I(J)`. In
+  `|φ|²φ`, the terms with at most one factor `P_{>N}φ` have `∇I` of them at most `CZ_I(J)³` in
+  `L²(J × E)`. The Leibniz rule of §10.3 is stated for `ω(D)`, and the Riesz transforms (PDE
+  §2.3) pass between `ω(D)` and `∇I`. Without a factor `P_{>N}φ`, the rule
+  puts the factor under `∇I` in `L²(J; L⁶)` and the other two in `L^∞(J; L⁶)`, by Sobolev's
+  inequality. With one, apply the rule to the high factor and the product of the low ones at the
+  pairs `(6, 3)` and `(3, 6)`: `∇I` of the high factor in `L²(J; L⁶)` meets the low product in
+  `L^∞(J; L³)`, and the high factor in `L^∞(J; L³)` meets `∇I` of the low product, at most
+  `CN^{1/2}Z_I(J)²` in `L²(J; L⁶)` by the boundedness of `I` on `L⁶` (the Mihlin–Hörmander
+  theorem) and the product rule. Bernstein's inequality on `P_M` gives the factor `M^{−1}`. The
+  terms with two or three such factors have `∇I` of them at most `CN^{−1}Z_I(J)³` in
+  `L²(J; L^{6/5})`: apply the rule first with the low factor, if there is one, against the
+  product of the high ones, with those in `L^∞(J; L²)` or `L^∞(J; L³)` and the low one in
+  `L^∞(J; L⁶)`. Sobolev's inequality from `Ẇ^{1,6/5}` to `L²` (PDE §1.4) passes to `L²(J × E)`.
+  So `‖P_MI(|φ|²φ)‖_{L²(J × E)} ≤ C(M^{−1} + N^{−1})Z_I(J)³` for every `M`. The case analysis of
+  the quartic term, with this factor in place of `ΔIφ`, gives at most `C(s, δ)N^{−2+δ}`.
+
+Sources: Dodson, Theorem 4.1 and the Remark after it (p. 8), and its proof: the quartic term,
+(4.7) with Cases 1–4 (pp. 9–12), Lemma 4.2 with its proof ((4.10)–(4.14), pp. 12–13), and the
+sextic term, (4.15) and the cases after it (pp. 13–17). Dodson states the bound with
+`‖P_{>cN}∇Iu‖²_{L²L⁶}` in place of `Y_c(J)²`. To pass from the sum over pairs of blocks to that
+norm, the proof (p. 10) cites the "`l²` summation rule" (2.5) (p. 4),
+`‖u‖²_{L^p} ∼ Σ_j‖u_{2^j}‖²_{L^p}` for `1 < p < ∞`. This equivalence holds only for `p = 2`, and
+the direction used fails for `p = 6` (see the Checks). The square sum `Y_c(J)²` is what the cases
+give. It is additive over intervals, and §11.3 bounds it. Dodson's (4.12) puts both low factors
+in `L^∞L⁶`, which covers `∇I` on the high factor only; with `∇I` on a low factor, the high one
+would be needed in `L⁶`. The `L^∞` bound on `P_{≤N}φ` against the `L³` bound on `P_{>N}φ` is own.
+
+**Checks.**
+
+- Hölder exponents: `1/6 + 1/6 + 1/2 + 1/6 = 1` in space and `1/2 + 1/2 = 1` in time for the main
+  pieces; `1/3 + 1/3 + 1/3 = 1` and `4·(1/4) = 1` for the lowest ones. Bernstein's inequality from
+  `L⁴` to `L^∞` costs `K^{3/4}`, and `Σ_{K<N^{−2}}K^{3/4} ≤ CN^{−3/2}`.
+- The square sum cannot be replaced by `‖P_{>cN}∇Iφ‖²_{L²(J; L⁶)}` through a bound
+  `Σ_K‖P_Kf‖₆² ≤ C‖f‖₆²`, which fails. Let `η` be a Schwartz function with `𝓕η` supported in
+  `2 ≤ |ξ| ≤ 3`, and `f = Σ_{k=1}^n 2^{3k/2}η(2^{3k}·)`. Each term has `L⁶` norm `‖η‖₆`, meets
+  three blocks, and is their sum, and no block meets two terms. So
+  `Σ_K‖P_Kf‖₆² ≥ n‖η‖₆²/3`. Meanwhile `|f(x)| ≤ C|x|^{−1/2}` for `2^{−3n} ≤ |x| ≤ 1`,
+  `|f| ≤ C2^{3n/2}` nearer `0`, and `f` decays rapidly beyond `1`, so `‖f‖₆⁶ ≤ Cn`.
+- `Y_c(J)² = Σ_m Y_c(J_m)²` when `J` is the union of intervals `J_m` with disjoint interiors,
+  because the `L²` norms in time add up in square.
+- Bernstein from `L²` to `L^∞` costs `K^{3/2}`, and `‖∇P_Kφ‖₂ ≤ CZ_I(J)` for `K < 2N`, so
+  `Σ_{K<2N}K^{1/2} ≤ CN^{1/2}` bounds `P_{≤N}φ` in `L^∞(J × E)`. Against the `L³` bound on
+  `P_{>N}φ`, `N^{1/2}N^{−1/2} = 1`, with `1/3 + 0 + 1/6 = 1/2` in space and `1/2` in time. The
+  blocks of `P_{>N}φ` are summable in `L^p` only for `p < 6/(3 − 2s)`, below `6`.
+
+*Needs:* §10.3; PDE §1.4, §2.3, §7.1.
+
+### 11.2 Smoothing of the Duhamel term
+
+Prove:
+- **a bilinear estimate with forcing**: let `J` be an interval, `t₀ ∈ J` and `0 < M ≤ K`. Let
+  `u ∈ C(J; L²)` satisfy `u(t) = e^{i(t−t₀)Δ}u(t₀) − i∫_{t₀}^t e^{i(t−τ)Δ}F(τ) dτ` with
+  `F ∈ L¹(J; L²)`, and `v` the same with `G`. If the Fourier transforms of `u(t₀)` and `F(τ)`
+  vanish outside `|ξ| ≤ M` and those of `v(t₀)` and `G(τ)` inside `|ξ| < K`, for almost every
+  `τ`, then
+
+      ‖uv‖_{L²(J × E)} ≤ C(M/K^{1/2})(‖u(t₀)‖₂ + ‖F‖_{L¹(J; L²)})(‖v(t₀)‖₂ + ‖G‖_{L¹(J; L²)});
+
+- **low frequencies of the nonlinearity**: under the hypotheses of §11.1,
+  `‖φ‖_{L⁴(J; L⁶)} ≤ C(s)`, and `‖P_K(|φ|²φ)‖_{L¹(J; L²)} ≤ C(s)K^{−1}` for `4K ≤ N`;
+- **smoothing**: under the hypotheses of §11.1, let
+  `φ^{nl}(t) = −i∫_a^t e^{i(t−τ)Δ}(|φ|²φ)(τ) dτ`, so that `φ(t) = e^{i(t−a)Δ}φ(a) + φ^{nl}(t)` on
+  `J` by Duhamel's formula (NonlinearSchrodingerEquations §1.2). For `c ∈ (0, 1]` and `δ > 0`
+  there is `C(s, c, δ)` such that, for every admissible pair `(q, r)` and every `t ∈ J`,
+
+      (Σ_{K≥cN} ‖P_K∇Iφ^{nl}‖²_{L^q(J; L^r)})^{1/2} ≤ C(s, c, δ)N^{−1/2+δ},
+      (Σ_{K≥cN} ‖P_K∇Iφ^{nl}(t)‖₂²)^{1/2} ≤ C(s, c, δ)N^{−1+δ}.
+
+Route:
+- *Bilinear estimate.* For `t ≥ t₀`, `u(t) = e^{itΔ}f₀ − i∫_{[t₀,t]} e^{itΔ}f_τ dτ`, where
+  `f₀ = e^{−it₀Δ}u(t₀)` and `f_τ = e^{−iτΔ}F(τ)` have the Fourier supports and the `L²` norms of
+  `u(t₀)` and `F(τ)`. The same holds for `v` and for `t ≤ t₀`. Expand `uv` and apply Minkowski's
+  inequality in the time variables of the two integrals. The restrictions to `[t₀, t]` only shrink
+  the domain of each product of free solutions, and DispersiveHarmonicAnalysis §9.1 bounds each
+  product with the constant `C(M^{d−1}/K)^{1/2} = CM/K^{1/2}`.
+- *Low frequencies.* For `K < N`, Bernstein's inequalities and the admissible pair `(4, 3)` give
+  `‖P_Kφ‖_{L⁴(J; L⁶)} ≤ CK^{1/2}‖P_Kφ‖_{L⁴(J; L³)} ≤ CK^{−1/2}Z_I(J)`. For `K ≥ N` the bound is
+  `CK^{½−s}N^{s−1}Z_I(J)`, because `1/m_N ≤ C(K/N)^{1−s}` on the support of `P_K`. Both
+  sums converge, as `s > ½`, and `‖P_{≤1}φ‖_{L⁴(J; L⁶)} ≤ C‖φ‖_{L⁴(J × E)}`. For the second bound,
+  `‖P_Kg‖₂ ≤ CK^{−1}‖∇P_Kg‖₂` (PDE §7.1), and `P_K∇ = P_K∇I` when `4K ≤ N`. The Leibniz rule of
+  §10.3 with `θ = 1`, used twice, and the Riesz transforms (PDE §2.3) give
+  `‖∇I(|φ|²φ)‖_{L¹(J; L²)} ≤ C‖∇Iφ‖_{L²(J; L⁶)}‖φ‖²_{L⁴(J; L⁶)}`.
+- *Smoothing.* Let `φ_l = P_{≤cN/16}φ` and `φ_h = φ − φ_l`. The Fourier transform of
+  `|φ_l|²φ_l` vanishes outside `|ξ| ≤ 3cN/8`. In each term of `|φ|²φ` with exactly one factor
+  `φ_h` or `conj φ_h`, replacing that factor by `P_{>cN/4}φ_h` changes the term only in
+  `|ξ| < cN`. So for `K ≥ cN`, `P_K(|φ|²φ) = P_K(T₁ + T₂)`. Here `T₁` collects the terms with one
+  high factor `P_{>cN/4}φ_h`, whose Fourier transform vanishes inside `|ξ| < cN/4`, and `T₂` those
+  with two or three factors `φ_h`. Apply PDE §8.2 to each block, with no data since
+  `φ^{nl}(a) = 0`. For the dual exponents, which are at most `2`, Minkowski's inequality and the
+  square function (PDE §7.1) give `Σ_K‖P_Kg‖²_{L^{q̃′}(J; L^{r̃′})} ≤ C‖g‖²_{L^{q̃′}(J; L^{r̃′})}`.
+  - *Two or three high factors.* `‖φ_h‖_{L^∞(J; L²)} ≤ CN^{−1}Z_I(J)`, by the third bound on `I`
+    in §10.3 with `β = 1`, and Bernstein's inequalities on the blocks, as above, give
+    `‖φ_h‖_{L^∞(J; L³)} ≤ CN^{−1/2}Z_I(J)`. With the Leibniz rule of §10.3 and `Ḣ¹ ⊆ L⁶` (PDE
+    §1.4), these bound `∇IT₂` by `CN^{−1}` in `L²(J; L^{6/5})`. Apply the rule first with the low
+    factor, if there is one, against the product of the two high factors, and then to that
+    product. A derivative on a high factor leaves the other high factor in `L^∞(J; L²)` and the
+    low one in `L^∞(J; L⁶)`. A derivative on the low factor, or any derivative when all three
+    factors are high, leaves two high factors in `L^∞(J; L³)`. With a high factor outside, the
+    rule would need `φ_h` in `L^∞(J; L⁶)`, which `Z_I(J)` does not control.
+  - *One high factor.* Let `ξ = ξ₁ + ξ₂ + ξ₃`, where `ξ₃` is the variable of the high factor.
+    Take an output block `P_K`, `K ≥ cN`, and a block `P_{K₃}` of the high factor,
+    `K₃ ≥ cN/16`. The symbol `ψ(ξ/K)(2πiξ)m_N(ξ)/ω(ξ₃)` satisfies the bounds of the
+    dyadic lemma of §10.3, with balls of radius `cN/4` for the two low variables. There
+    `|ξ₁ + ξ₂| < cN/2 ≤ |ξ|/2`, so `|ξ|` and `|ξ₃|` are comparable, and only boundedly many `K₃`
+    occur for each `K`. Its Fourier series, as in the proof of that lemma, writes `P_K∇I` of the
+    term as an absolutely summable combination of products of translates of `φ_l`, `conj φ_l`
+    and `H_{K₃} = ω(D)P_{K₃}P_{>cN/4}φ_h` or its conjugate. As `ω`, `χ`, `ψ` are real and even and
+    `|f conj g| = |fg|`, conjugation changes none of the bounds below, and translations preserve
+    all the norms and the bilinear estimate. Hölder's inequality at the dual pair `(4/3, 3/2)`
+    leaves `‖φ_l‖_{L⁴(J; L⁶)}` and `‖H_{K₃}φ_l‖_{L²(J × E)}`. Let `d_{K₃}` be the sum of the norms
+    of the data `ω(D)P_{K₃}P_{>cN/4}φ(a)` of `H_{K₃}` in `L²` and of its forcing
+    `ω(D)P_{K₃}P_{>cN/4}(|φ|²φ)` in `L¹(J; L²)`. Then `Σ_{K₃}d²_{K₃} ≤ C`, by the orthogonality of
+    the blocks, Minkowski's inequality in time and the bound on `‖∇I(|φ|²φ)‖_{L¹(J; L²)}` above.
+    Let `K₀` be the power of `2` with `N^{−2} ≤ K₀ < 2N^{−2}`. The symbols telescope, and `φ_l`
+    has Fourier support in `|ξ| ≤ cN/8`, so `φ_l = P_{≤K₀}φ_l + Σ_{K₀≤K₁<cN/8}P_{K₁}φ_l`. The
+    first piece is at most `CN^{−1/2}ε₀` in `L⁴(J; L⁶)` by Bernstein's inequality, and PDE §8.2
+    bounds `H_{K₃}` by `Cd_{K₃}` in `L⁴(J; L³)`; the bound `‖∇Iφ‖_{L⁴(J; L³)} ≤ Z_I(J)` would not
+    do, as its blocks need not be square summable. For each block `P_{K₁}φ_l`, the bilinear
+    estimate with `M = min(4K₁, cN/8)` and `max(K₃, cN/4) ≥ M` in place of `K` (the Fourier
+    transforms of `H_{K₃}` and of its forcing vanish inside `|ξ| < max(K₃, cN/4)`), the data at
+    `a` and the forcing bounded by the low-frequency bound of the statement (`4K₁ < N`) gives
+    `C(K₁/K₃^{1/2})K₁^{−1}d_{K₃}`. There are at most `C log N` low blocks, and the square sum over
+    `K₃` gives `CN^{−1/2}log N`.
+  - *The `L²` bound.* It suffices to bound `‖P_{>cN}∇Iφ^{nl}(t)‖₂` for every `c`. The terms `T₂`
+    contribute `CN^{−1}` by the dual Strichartz estimate. For `T₁`, fix `t` and pair with
+    `h ∈ L²` whose Fourier transform vanishes inside `|ξ| < cN`. The pairing becomes
+    `∫_a^t⟨P_{>cN}∇IT₁(τ), w(τ)⟩ dτ` with the free solution `w(τ) = e^{i(τ−t)Δ}h`. After the same
+    Fourier series, the Cauchy–Schwarz inequality bounds it by `‖H_{K₃}φ_l‖_{L²}‖wφ_l‖_{L²}`, up
+    to translations. The bilinear estimate bounds both factors by `CN^{−1/2}log N`, the second
+    times `‖h‖₂`.
+
+Sources: Dodson, Lemma 2.1 ((2.20)–(2.22), p. 6), which refers to the literature for its proof;
+Lemma 5.1 with its proof ((5.1)–(5.2), pp. 17–18); Theorem 5.2 with its proof ((5.3)–(5.11),
+pp. 18–20). The derivation of the bilinear estimate from DispersiveHarmonicAnalysis §9.1 is own.
+Dodson moves `∇I` onto the high factor because "`|ξ|m(|ξ|)` is increasing" (p. 18); the Fourier
+series argument here is own. Dodson's Theorem 5.2 bounds `P_{>N}`, while (6.9) uses `P_{>cN}`;
+the same proof gives the latter with the low part cut at a multiple of `cN`, as here. The
+statement here is square-summed over blocks, as §11.1 needs. Dodson's duality argument for the
+`L²` bound pairs with `f ∈ L¹L²`. Its (5.11) (p. 20) states the equation of
+`v(τ) = ∫_τ^T e^{i(τ−t)Δ}f(t) dt` as `iv_τ − Δv = −f`, while `∂_τv = −f + iΔv` gives
+`i∂_τv + Δv = −if`. The pairing with a free solution at a fixed time is own. Dodson's Duhamel
+formulas (2.20)–(2.21), (5.4) and (6.17) omit the factor `−i`. Lemma 2.1 says "for any `δ > 0`",
+and no `δ` appears in (2.22).
+
+**Checks.**
+
+- Scaling of the bilinear estimate in `d = 3`: under `f ↦ f(λ·)` the left side squared scales like
+  `λ^{−5}`, and `M²K^{−1}‖f‖₂²‖g‖₂²` like `λ²λ^{−1}λ^{−6} = λ^{−5}`.
+- Bernstein: `3(1/3 − 1/6) = ½` from `L³` to `L⁶`, and `3(1/4 − 1/6) = ¼` from `L⁴` to `L⁶`, so
+  `‖P_{≤K₀}f‖₆ ≤ CK₀^{1/4}‖f‖₄ ≤ C(2N^{−2})^{1/4}‖f‖₄ ≤ CN^{−1/2}‖f‖₄`.
+- The split of `φ_l`: `P_{≤K₀} + Σ_{K₀≤K₁≤K′}P_{K₁} = P_{≤2K′}` for powers of `2`, since
+  `ψ(ξ/K₁) = χ(ξ/(2K₁)) − χ(ξ/K₁)`; for the largest power `K′` of `2` below `cN/8`,
+  `2K′ ≥ cN/8`, so `P_{≤2K′}φ_l = φ_l`. A cut at `N^{−2}` itself would be exact only for
+  `N^{−2}` a power of `2`.
+- Supports: `φ_l` has Fourier support in `|ξ| ≤ cN/8`, so `|φ_l|²φ_l` has it in `|ξ| ≤ 3cN/8`.
+  `P_{≤cN/4}φ_h` has it in `|ξ| ≤ cN/2`, and `cN/2 + 2·cN/8 < cN`.
+- Bernstein from `L²` to `L³` costs `K^{1/2}`, so the blocks of `φ_h`, which vanish unless
+  `K > cN/64`, give `Σ_{cN/64<K≤N}K^{−1/2} + Σ_{K>N}K^{½−s}N^{s−1} ≤ C(s, c)N^{−1/2}` in
+  `L^∞(J; L³)`, as `s > ½`; the same sums over `K > N/4` give the bound on `P_{>N}φ` in §11.1.
+- The exponents: `(4, 3)` and `(2, 6)` are admissible; `1/2 + 1/4 + 1/4 = 1` and
+  `1/6 + 1/6 + 1/6 = 1/2` in the `L¹(J; L²)` bound; `1/6 + 1/2 + 1/6 = 5/6` and
+  `1/6 + 1/3 + 1/3 = 5/6` in `L²(J; L^{6/5})`.
+- The count: the low blocks `K₀ ≤ K₁ < cN/8` number `3log₂N + O(1)`, each contributes
+  `C(K₁/K₃^{1/2})K₁^{−1} = CK₃^{−1/2}`, and `Σ_{K₃≥cN/16}K₃^{−1}d²_{K₃} ≤ CN^{−1}`.
+
+*Needs:* §10.3, §11.1; NonlinearSchrodingerEquations §1.2; PDE §1.4, §2.3, §7.1, §8.2;
+DispersiveHarmonicAnalysis §9.1.
+
+### 11.3 Big intervals
+
+Let `c` be the constant of §11.1 and `0 < δ < ½`. Prove: there is `C(s, δ)` such that, if
+`N ≥ N₀` and `J = [a, b]` is the union of consecutive compact intervals `J_1, …, J_L` with
+`L ≤ N^{1−2δ}`, `‖φ‖_{L⁴(J_m × E)} ≤ ε₀` for each `m`, and `E(Iφ(t)) ≤ 1` for `t ∈ J`, then
+`Y_c(J) ≤ C(s, δ)` and `|E(Iφ(t)) − E(Iφ(a))| ≤ C(s, δ)N^{−1+δ}` for `t ∈ J`.
+
+Route:
+- Write `J_m = [a_m, a_{m+1}]` with `a_1 = a`, and let `φ^{nl}_m` be the Duhamel term of §11.2 on
+  `J_m`, from `a_m`. By induction on `m`, on `J_m`
+
+      φ(t) = e^{i(t−a)Δ}φ(a) + Σ_{j<m} e^{i(t−a_{j+1})Δ}φ^{nl}_j(a_{j+1}) + φ^{nl}_m(t).
+
+- *`Y_c(J)`.* PDE §8.2 at the endpoint pair `(2, 6)` and the orthogonality of the blocks (PDE
+  §7.1) bound the first term by `C‖∇Iφ(a)‖₂ ≤ C√2`. The same estimate for each `j` and the `L²`
+  bound of §11.2 bound the second by `CL·N^{−1+δ} ≤ CN^{−δ}`. For the third, the square sum over
+  the blocks of `‖P_K∇Iφ^{nl}_m‖²_{L²(J_m; L⁶)}`, summed over `m`, is at most `L·CN^{−1+2δ} ≤ C`
+  by the first bound of §11.2.
+- *Increment.* Apply §11.1 on each `J_m` and sum: the `Y_c(J_m)²` add up to `Y_c(J)²`, and
+  `L·N^{−2+δ} ≤ N^{−1−δ}`.
+
+Sources: Dodson, the proof of Theorem 6.1, (6.7)–(6.10) (pp. 22–23), where the intervals `J` are
+the big intervals and the `J_m` the little intervals, a scheme the paper credits to Colliander and
+Roy. Dodson's (6.9) evaluates `u^{nl}_m` at the left end `a_m`, where it vanishes; the term needed
+is at the right end, as in (6.7). The proof bounds `E(Iu) ≤ 1` on a big interval "crudely, by
+(4.2)", whose hypothesis is that bound. The statement here assumes it, and §11.4 provides it by
+continuity.
+
+**Checks.**
+
+- `L·N^{−1+δ} ≤ N^{−δ}`, `L·N^{−1+2δ} ≤ 1` and `L·N^{−2+δ} ≤ N^{−1−δ}` for `L ≤ N^{1−2δ}`.
+- The induction: `φ(a_{m+1}) = e^{i(a_{m+1}−a_m)Δ}φ(a_m) + φ^{nl}_m(a_{m+1})`, by Duhamel's formula
+  from `a_m` (NonlinearSchrodingerEquations §1.2).
+- For `L = 1` the statement is §11.1 with §11.2.
+
+*Needs:* §11.1, §11.2; NonlinearSchrodingerEquations §1.2; PDE §7.1, §8.2.
+
+### 11.4 The cubic equation in `H^s`, `s > 5/7`
+
+Let `5/7 < s < 1`, and let the maximal `H^s` solution be as in §10.4. Prove the conclusions of
+§10.4 for these `s`:
+- **an a priori bound**: for `A > 0` there is `C(s, A)` such that every `H¹` solution `φ` on `ℝ`
+  with `‖φ(0)‖_{H^s} ≤ A` has `∫_ℝ∫|φ|⁴ ≤ C(s, A)` and `sup_t‖φ(t)‖_{H^s} ≤ C(s, A)`;
+- **global well-posedness**: for `u₀ ∈ H^s` the maximal `H^s` solution `φ` is global, satisfies
+  the same bounds, and is the `H¹` solution of §10.1 when `u₀ ∈ H¹`. It satisfies
+  `IsNLSSolutionOn 1 2 univ φ` and `sobolevNormSq s (φ t) ≠ ⊤`, and `t ↦ ‖φ(t)‖_{H^s}²` is
+  continuous;
+- **scattering**: `sup_{(q,r)}‖J^sφ‖_{L^q(ℝ; L^r)} < ∞`, and `φ` scatters in `H^s` in both
+  directions (`exists_isNLSSolutionOn_scattersInSobolev_of_five_div_seven_lt`);
+- **wave operators**: for every `u₊ ∈ H^s` there is a unique global `H^s` solution that scatters
+  to `u₊` as `t → ∞`, and the same as `t → −∞`; the maps `u_± ↦ φ(0)` are bijections of `H^s`.
+
+Route: steps 3, 5 and 6 of §10.4 apply as they stand, since they use only `s ≥ 2/3`. Steps 1, 2
+and 4 change as follows.
+- *Step 1, scaling.* As in §10.4, with `λ = κN^{(1−s)/(s−½)}`, where `κ = κ(s, A)` is the constant
+  `c(s, A)` of §10.4, renamed because `c` is the frequency constant of this layer. The kinetic
+  part of `E(I_Nφ^λ(0))` is at most `Cκ^{1−2s}A²`, which is small for large `κ`. The potential
+  part is at most `Cλ^{−1}A⁴` for `s ≥ 3/4`, as in §10.4. For `s < 3/4`,
+  `‖D^{3/4}I_Nf‖₂ ≤ CN^{3/4−s}‖D^sf‖₂` and `Ḣ^{3/4} ⊆ L⁴` (Tau Ceti's Hardy–Littlewood–Sobolev
+  inequality) give `‖I_Nφ^λ(0)‖₄⁴ ≤ C(N^{3/4−s}λ^{½−s}A)⁴ = Cκ^{2−4s}N^{−1}A⁴`. So
+  `E(I_Nφ^λ(0)) ≤ ¼` for `N ≥ N₁(s, A)`.
+- *Step 2, bootstrap.* Let `S` be the set of `T ≥ 0` with `E(Iφ^λ(t)) ≤ ½` for `t ∈ [0, T]`.
+  Then `0 ∈ S`, and `S` is closed because `t ↦ E(Iφ^λ(t))` is continuous. Let `T ∈ S`. By
+  continuity, `E(Iφ^λ) ≤ 1` on some `[0, T′]` with `T′ > T`, so `‖∇Iφ^λ(t)‖₂ ≤ √2` there. The
+  interaction Morawetz estimate, with the frequency split of §10.4, gives
+  `‖φ^λ‖⁴_{L⁴([0,T′] × E)} ≤ C₃(A)λ^{3/2}`. Split `[0, T′]` into `L ≤ 1 + C₃λ^{3/2}/ε₀⁴`
+  intervals on which `‖φ^λ‖_{L⁴} ≤ ε₀`. Group them, in order, into `B ≤ 1 + 2L/N^{1−2δ}` big
+  intervals of at most `N^{1−2δ}` each. By §11.3, with `C₄` its constant `C(s, δ)`,
+  `E(Iφ^λ(t)) ≤ ¼ + BC₄N^{−1+δ}` on `[0, T′]`, and
+  `BN^{−1+δ} ≤ C(N^{−1+δ} + N^{−2+3δ} + κ^{3/2}N^{3(1−s)/(2s−1)−2+3δ})`. As
+  `3(1 − s)/(2s − 1) < 2` for `s > 5/7`, this is at most `1/(4C₄)` for a small `δ = δ(s)` and
+  large `N`. Then `T′ ∈ S`, so `S` is open in `[0, ∞)`, and `S = [0, ∞)`. The interaction
+  Morawetz estimate on `[0, ∞)` then gives the bound `‖φ^λ‖⁴_{L⁴([0,∞) × E)} ≤ C₃λ^{3/2}` that
+  step 3 unscales.
+- *Step 4, `H^s` data.* As in §10.4, with NonlinearSchrodingerEquations §6.3 and PDE §7.2, except
+  for `s < 3/4`, where `H^s ⊄ L⁴`. There the `L⁴` bound passes to the limit by Fatou's lemma,
+  along a subsequence of the approximating solutions that converges almost everywhere on
+  `[0, T] × E`; the convergence in `C([0, T]; L²)` provides one. The integrability condition of
+  `IsNLSSolutionOn`, `φ ∈ L^{8/3}(K; L⁴)` for compact `K ⊆ ℝ`, comes from the Strichartz spaces at
+  regularity `s` of NonlinearSchrodingerEquations §6.1 at the admissible pair `(8/3, 4)`.
+
+Sources: Dodson, Theorem 1.2 (pp. 2–3) and Theorem 6.1 with its proof (pp. 21–24): the scaling and
+the bound on the potential part ((6.1)–(6.2) and the display after them, p. 21), the bootstrap set
+(Dodson's `W`, (6.3), p. 21), the count ((6.6) and (6.11), pp. 22–23) and the scattering
+((6.12)–(6.21), pp. 23–24), which follows Colliander et al. Dodson works on `[0, ∞)`; the passage
+to `H^s` data, the uniqueness class, the backward direction and the wave operators are those of
+§10.4. Step 4 for `s < 3/4` is own.
+
+**Checks.**
+
+- The threshold: `3(1 − s)/(2s − 1) < 2` is `3 − 3s < 4s − 2`, that is `s > 5/7`, and at
+  `s = 5/7` the exponent is `(6/7)/(3/7) = 2`. In §10.4 the same exponent had to be below `1`,
+  which is `s > 4/5`: a big interval of `N^{1−2δ}` small intervals costs the increment
+  `N^{−1+δ}`, as one small interval did there.
+- The count: `λ^{3/2} = κ^{3/2}N^{(3/2)(1−s)/(s−½)} = κ^{3/2}N^{3(1−s)/(2s−1)}`, and
+  `(λ^{3/2}/N^{1−2δ})·N^{−1+δ} = κ^{3/2}N^{3(1−s)/(2s−1)−2+3δ}`.
+- The potential part for `s < 3/4`: `(2π|ξ|)^{3/4}m_N(ξ) ≤ (4πN)^{3/4−s}(2π|ξ|)^s` for
+  `|ξ| ≤ 2N`, and `(2π|ξ|)^{3/4}(|ξ|/N)^{s−1} ≤ (2π)^{3/4−s}2^{−1/4}N^{3/4−s}(2π|ξ|)^s` for
+  `|ξ| ≥ 2N`. With `λ^{½−s} = κ^{½−s}N^{s−1}`, `N^{3/4−s}λ^{½−s} = κ^{½−s}N^{−1/4}`.
+- `s = 3/4`: `λ^{3/2} = κ^{3/2}N^{3/2}`, so §10.4's count `N^{3/2}N^{−1+δ}` diverges, while the
+  count here, `N^{3/2}N^{−2+3δ}`, tends to `0`.
+- `5/7 > 2/3`, so steps 5 and 6 of §10.4 apply: `Z` controls `‖J^{2/3}φ‖_{L⁶(L^{18/7})}`.
+
+*Needs:* §10.1, §10.4, §11.3; NonlinearSchrodingerEquations §6.1, §6.3; PDE §7.2; Tau Ceti's
+Hardy–Littlewood–Sobolev inequality.
+
+### Examples
+
+- `f` with `𝓕f(ξ) = (1 + |ξ|²)^{−9/8}` lies in `H^s` exactly for `s < 3/4`, since
+  `∫(1 + |ξ|²)^{s−9/4} dξ < ∞` exactly when `2s − 9/2 < −3`. §11.4 makes its solution of the
+  defocusing cubic equation global and scattering in `H^s` for `5/7 < s < 3/4`. §10.4 does not
+  apply, as `f ∉ H^{4/5}`.
+- For `s = 18/25`, `3(1 − s)/(2s − 1) = 21/11`, between `1` and `2`: §11.4 applies and §10.4
+  does not.
+
+### Dependencies
+
+Layer 10; NonlinearSchrodingerEquations §1.2, §6.1 and §6.3; PDE §1.4, §2.3, §§7.1–7.2, §8.2;
+DispersiveHarmonicAnalysis §9.1; Tau Ceti's Hardy–Littlewood–Sobolev inequality.
 ## Downstream consumers
 
 - The theory of the mass-critical equations, through profile decompositions in `L²`, uses the
@@ -3574,7 +3905,8 @@ three-lines theorem; Tau Ceti's dispersive estimate and Hardy–Littlewood–Sob
 - The theory of other focusing equations below the ground state, such as equations with combined
   powers and the Klein–Gordon equation, follows Layers 7–9 with the profile decompositions of
   Layer 3.
-- The I-method for other defocusing equations uses the operator `I` and the Leibniz rule of §10.3.
+- The I-method for other defocusing equations uses the operator `I` and the Leibniz rule of §10.3,
+  and the linear–nonlinear decomposition of Layer 11.
 
 ## Scope and ownership
 
@@ -3597,8 +3929,9 @@ This roadmap owns:
   `(NLW)`), Holmer–Roudenko and Duyckaerts–Holmer–Roudenko;
 - the interaction Morawetz estimate and its consequences in `d = 3`: scattering in `H¹` for the
   defocusing powers `4/3 < α < 4`; the operator `I`, its Leibniz rule and the almost conservation
-  of the modified energy; and global well-posedness with scattering for the defocusing cubic
-  equation in `H^s`, `4/5 < s < 1`.
+  of the modified energy; the refined increment, the bilinear estimate with forcing in
+  `L¹(J; L²)` and the smoothing of the Duhamel term of the linear–nonlinear decomposition; and
+  global well-posedness with scattering for the defocusing cubic equation in `H^s`, `5/7 < s < 1`.
 
 The neighbouring roadmaps own the following.
 - **NonlinearSchrodingerEquations** owns the solutions on `[0, T)` and Duhamel's formula (§1.2),
@@ -3624,8 +3957,9 @@ The neighbouring roadmaps own the following.
 - **DispersiveHarmonicAnalysis** owns the Riesz and Bessel derivatives and the Littlewood–Paley
   characterizations (Layer 1), the Coifman–Meyer theorem (§2.2), the Kato–Ponce inequality
   (Layer 3), the fractional chain rules (Layer 4) and the bilinear refinement of the Strichartz
-  estimate (Layer 9). The profile decompositions here need neither a refined Strichartz estimate
-  nor bilinear restriction theory.
+  estimate (Layer 9). §11.2 here derives from its §9.1 the form with frequency-localized data and
+  forcing in `L¹(J; L²)`; its §9.2 bounds forcing in `L^{2(d+2)/(d+4)}` instead. The profile
+  decompositions here need neither a refined Strichartz estimate nor bilinear restriction theory.
 - **PDE** owns the Sobolev spaces and embeddings (§§1.2–1.4), the maximal function (§2.1), the
   Riesz transforms and the Mihlin–Hörmander theorem (§2.3), interior regularity and the De
   Giorgi–Nash–Moser theory (§5.1, §5.4), the Littlewood–Paley blocks, Besov spaces and paraproducts
@@ -3649,7 +3983,7 @@ Not part of this roadmap:
 - dynamics at and above the threshold energy, soliton resolution, type II blow-up, and the
   nondegeneracy of `W`;
 - the cubic equation with data in `Ḣ^{1/2}` outside `H¹`, the focusing cubic equation below `H¹`,
-  and the defocusing cubic equation in `H^s` for `s ≤ 4/5`;
+  and the defocusing cubic equation in `H^s` for `s ≤ 5/7`;
 - interaction Morawetz estimates in `d ≥ 4`;
 - the energy-critical equations in `d ≥ 6`, and on curved spaces or domains.
 
@@ -3659,31 +3993,30 @@ Not part of this roadmap:
 
 At the revision `1b1ccf4` pinned by the content repository's `lake-manifest.json`:
 
-- `SchwartzMap` (`Mathlib/Analysis/Distribution/SchwartzSpace/Basic.lean:75`) with
-  `SchwartzMap.toLp` (`:1312`), `MeasureTheory.Lp`
-  (`Mathlib/MeasureTheory/Function/LpSpace/Basic.lean:89`), and the Fourier transform on `L²`,
-  `MeasureTheory.Lp.fourierTransformₗᵢ` (`Mathlib/Analysis/Fourier/LpSpace.lean:51`) with the
-  instance `MeasureTheory.Lp.instFourierTransform` (`:58`). Used in the Conventions and in
+- `SchwartzMap` (`Mathlib/Analysis/Distribution/SchwartzSpace/Basic.lean`) with `SchwartzMap.toLp`,
+  `MeasureTheory.Lp` (`Mathlib/MeasureTheory/Function/LpSpace/Basic.lean`), and the Fourier
+  transform on `L²`, `MeasureTheory.Lp.fourierTransformₗᵢ` (`Mathlib/Analysis/Fourier/LpSpace.lean`)
+  with the instance `MeasureTheory.Lp.instFourierTransform`. Used in the Conventions and in
   `Suggested.lean`.
-- The Laplacian: the class `Laplacian` (`Mathlib/Analysis/Distribution/DerivNotation.lean:264`),
-  with `SchwartzMap.instLaplacian` (`Mathlib/Analysis/Distribution/SchwartzSpace/Deriv.lean:191`)
-  and `InnerProductSpace.instLaplacian` (`Mathlib/Analysis/InnerProductSpace/Laplacian.lean:138`).
+- The Laplacian: the class `Laplacian` (`Mathlib/Analysis/Distribution/DerivNotation.lean`),
+  with `SchwartzMap.instLaplacian` (`Mathlib/Analysis/Distribution/SchwartzSpace/Deriv.lean`)
+  and `InnerProductSpace.instLaplacian` (`Mathlib/Analysis/InnerProductSpace/Laplacian.lean`).
   Used in `Suggested.lean`.
-- `Function.IsRadial` (`Mathlib/Analysis/Normed/Group/RadialFunction.lean:36`), `fderiv`
-  (`Mathlib/Analysis/Calculus/FDeriv/Defs.lean:162`), `ContDiff`
-  (`Mathlib/Analysis/Calculus/ContDiff/Defs.lean:1067`), `HasDerivWithinAt`
-  (`Mathlib/Analysis/Calculus/Deriv/Basic.lean:124`), `Module.finrank`
-  (`Mathlib/LinearAlgebra/Dimension/Finrank.lean:61`), `Filter.cocompact`
-  (`Mathlib/Topology/Defs/Filter.lean:356`), `MeasureTheory.lintegral`
-  (`Mathlib/MeasureTheory/Integral/Lebesgue/Basic.lean:48`) and `intervalIntegral`
-  (`Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.lean:655`). Used in `Suggested.lean`.
-- `Real.Gamma` (`Mathlib/Analysis/SpecialFunctions/Gamma/Basic.lean:402`), in the volume of the
+- `Function.IsRadial` (`Mathlib/Analysis/Normed/Group/RadialFunction.lean`), `fderiv`
+  (`Mathlib/Analysis/Calculus/FDeriv/Defs.lean`), `ContDiff`
+  (`Mathlib/Analysis/Calculus/ContDiff/Defs.lean`), `HasDerivWithinAt`
+  (`Mathlib/Analysis/Calculus/Deriv/Basic.lean`), `Module.finrank`
+  (`Mathlib/LinearAlgebra/Dimension/Finrank.lean`), `Filter.cocompact`
+  (`Mathlib/Topology/Defs/Filter.lean`), `MeasureTheory.lintegral`
+  (`Mathlib/MeasureTheory/Integral/Lebesgue/Basic.lean`) and `intervalIntegral`
+  (`Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.lean`). Used in `Suggested.lean`.
+- `Real.Gamma` (`Mathlib/Analysis/SpecialFunctions/Gamma/Basic.lean`), in the volume of the
   sphere. Used in `Suggested.lean` (`kineticEnergyW_eq`).
 - Hadamard's three-lines theorem,
   `Complex.HadamardThreeLines.norm_le_interp_of_mem_verticalClosedStrip'`
-  (`Mathlib/Analysis/Complex/Hadamard.lean:611`). Used in §10.1.
+  (`Mathlib/Analysis/Complex/Hadamard.lean`). Used in §10.1.
 - `MeasureTheory.Measure.addHaar_preimage_linearMap`
-  (`Mathlib/MeasureTheory/Measure/Lebesgue/EqHaar.lean:261`): the measure of the preimage under a
+  (`Mathlib/MeasureTheory/Measure/Lebesgue/EqHaar.lean`): the measure of the preimage under a
   linear map. Used in §5.6.
 
 ### From Tau Ceti
@@ -3691,47 +4024,47 @@ At the revision `1b1ccf4` pinned by the content repository's `lake-manifest.json
 At the revision `2fd255d` pinned by the content repository's `lake-manifest.json` (file paths under
 `TauCeti/`). `Suggested.lean` imports no Tau Ceti module.
 
-- `TauCeti.D1p0` (`Analysis/Sobolev/D1p0/Basic.lean:117`), the completion of real test functions in
-  the gradient norm, with the dense map of test functions `TauCeti.D1p0.denseRange_ofTestFunctionₗ`
-  (`:155`), the inner product `TauCeti.D1p0.inner_def` (`:215`), and the Sobolev embedding
-  `TauCeti.D1p0.sobolevEmbeddingL` (`:246`) with its bound `TauCeti.D1p0.norm_sobolevEmbeddingL_le`
-  (`:275`). Used in §1.1, §1.2, §3.1 and §6.1.
+- `TauCeti.D1p0` (`Analysis/Sobolev/D1p0/Basic.lean`), the completion of real test functions in
+  the gradient norm, with the dense map of test functions `TauCeti.D1p0.denseRange_ofTestFunctionₗ`,
+  the inner product `TauCeti.D1p0.inner_def`, and the Sobolev embedding
+  `TauCeti.D1p0.sobolevEmbeddingL` with its bound `TauCeti.D1p0.norm_sobolevEmbeddingL_le`. Used in
+  §1.1, §1.2, §3.1 and §6.1.
 - The chain rule for weak derivatives, `TauCeti.W1p.hasWeakFDerivOn_comp`
-  (`Analysis/Sobolev/W1p/ChainRule.lean:375`), for a `C¹` function with bounded derivative, and the
+  (`Analysis/Sobolev/W1p/ChainRule.lean`), for a `C¹` function with bounded derivative, and the
   local Rellich theorem `TauCeti.W1p.isCompactOperator_valueL_restrictL`
-  (`Analysis/Sobolev/W1p/LocalCompactness.lean:111`). Used in §1.2.
-- The bubbles: `TauCeti.Yamabe.bubble` (`Analysis/PDE/Yamabe/Bubble/Basic.lean:132`) with
-  `TauCeti.Yamabe.conformalCoefficient_mul_neg_laplacian_bubble` (`:368`);
+  (`Analysis/Sobolev/W1p/LocalCompactness.lean`). Used in §1.2.
+- The bubbles: `TauCeti.Yamabe.bubble` (`Analysis/PDE/Yamabe/Bubble/Basic.lean`) with
+  `TauCeti.Yamabe.conformalCoefficient_mul_neg_laplacian_bubble`;
   `TauCeti.Yamabe.integral_bubble_rpow_criticalExponent_eq_roundSphereVolume`
-  (`Analysis/PDE/Yamabe/Bubble/SobolevQuotient.lean:69`) and
-  `TauCeti.Yamabe.conformalCoefficient_mul_integral_norm_fderiv_bubble_sq_eq_roundSphereVolume`
-  (`:77`); `TauCeti.Yamabe.memLp_bubble` (`Analysis/PDE/Yamabe/Bubble/Energy.lean:89`) and
-  `TauCeti.Yamabe.memLp_fderiv_bubble` (`:102`). Used in §6.1.
-- `TauCeti.roundSphereVolume` (`Geometry/Euclidean/Volume/Sphere.lean:376`) with
-  `TauCeti.roundSphereVolume_eq_two_mul_pi_rpow_div_Gamma` (`:397`). Used in §6.1.
+  (`Analysis/PDE/Yamabe/Bubble/SobolevQuotient.lean`) and
+  `TauCeti.Yamabe.conformalCoefficient_mul_integral_norm_fderiv_bubble_sq_eq_roundSphereVolume`;
+  `TauCeti.Yamabe.memLp_bubble` (`Analysis/PDE/Yamabe/Bubble/Energy.lean`) and
+  `TauCeti.Yamabe.memLp_fderiv_bubble`. Used in §6.1.
+- `TauCeti.roundSphereVolume` (`Geometry/Euclidean/Volume/Sphere.lean`) with
+  `TauCeti.roundSphereVolume_eq_two_mul_pi_rpow_div_Gamma`. Used in §6.1.
 - Interior `H²` regularity for a constant principal matrix,
   `TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL`
-  (`Analysis/PDE/Regularity/Interior.lean:855`). Used in §8.6.
+  (`Analysis/PDE/Regularity/Interior.lean`). Used in §8.6.
 
 At the revision `2fd255d`, Tau Ceti has no Schrödinger or wave group, no dispersive estimate and no
 Hardy–Littlewood–Sobolev inequality. Tau Ceti `main` at revision `34bc930` has them, by the
 declarations below, which the layers above cite at `34bc930`:
 
-- the Schrödinger group `TauCeti.schrodingerPropagator` (`Analysis/PDE/Schrodinger/Basic.lean:58`).
+- the Schrödinger group `TauCeti.schrodingerPropagator` (`Analysis/PDE/Schrodinger/Basic.lean`).
   Used in §1.1;
 - the dispersive estimate `TauCeti.eLpNorm_schrodingerPropagator_le`
-  (`Analysis/PDE/Schrodinger/Dispersive.lean:283`). Used in §4.2, §5.1 and §10.2;
-- the free wave, `TauCeti.waveCosPropagator` (`Analysis/PDE/Wave/Propagator.lean:289`) and
-  `TauCeti.waveSinPropagator` (`:297`). Used in §1.1;
+  (`Analysis/PDE/Schrodinger/Dispersive.lean`). Used in §4.2, §5.1 and §10.2;
+- the free wave, `TauCeti.waveCosPropagator` (`Analysis/PDE/Wave/Propagator.lean`) and
+  `TauCeti.waveSinPropagator`. Used in §1.1;
 - the Hardy–Littlewood–Sobolev inequality `TauCeti.exists_eLpNorm_rieszPotential_le`
-  (`MeasureTheory/Integral/RieszPotential/Basic.lean:829`). Used in §1.1, §4.2, §5.1 and §10.4.
+  (`MeasureTheory/Integral/RieszPotential/Basic.lean`). Used in §1.1, §4.2, §5.1, §10.4 and §11.4.
 
 ### From TauCetiRoadmap.NonlinearSchrodingerEquations
 
 - §1.1: the nonlinearity, the mass, the energy and the momentum, with `|P(f)| ≤ ‖f‖₂‖∇f‖₂`,
   consumed in §7.3 and §8.3.
 - §1.2: the solutions on `[0, T)`, Duhamel's formula and the gluing of solutions, consumed in §4.1,
-  §5.1 and §10.1.
+  §5.1, §10.1, §11.2 and §11.3.
 - §1.3: scattering, with the criterion by the dual Strichartz estimate, consumed in §4.4, §5.1 and
   §10.2.
 - §2.1: scaling, translations, phases and time reversal, consumed in §1.3.
@@ -3745,8 +4078,8 @@ declarations below, which the layers above cite at `34bc930`:
   solutions continuous into `H¹`, its blow-up criterion and conservation of energy, consumed in
   §4.1.
 - §6.1: the maximal `H^s` solution for subcritical powers, its Strichartz spaces at regularity `s`
-  and its blow-up alternative, consumed in §10.4.
-- §6.3: continuous dependence in `H^s`, consumed in §10.4.
+  and its blow-up alternative, consumed in §10.4 and §11.4.
+- §6.3: continuous dependence in `H^s`, consumed in §10.4 and §11.4.
 - §7.1: conservation of momentum, consumed in §7.3 and §8.3.
 - §8.1: the energy bound `‖∇u(t)‖₂² ≤ 2E(u₀)` for the defocusing equation, consumed in §10.1.
 - §9.1: the virial identity, compared with §8.1.
@@ -3782,25 +4115,27 @@ declarations below, which the layers above cite at `34bc930`:
 - §3.1: the Kato–Ponce inequality, consumed in §4.2 and §10.4; §10.3 follows its proof.
 - §4.1: the fractional chain rule for `C¹` functions, consumed in §4.2.
 - §4.3: the fractional chain rule for power nonlinearities, consumed in §4.2.
+- §9.1: the bilinear estimate for free solutions with separated frequencies, consumed in §11.2.
 
 ### From TauCetiRoadmap.PDE
 
 - §1.2 (A2): `W^{2,2}_0` as the closure of `C_c^∞`, and mollification, consumed in §8.7.
-- §1.4 (A4): the Sobolev embeddings, consumed in §3.2, §4.1, §5.1, §5.6, §8.6, §10.2, §10.3 and
-  §10.4.
+- §1.4 (A4): the Sobolev embeddings, consumed in §3.2, §4.1, §5.1, §5.6, §8.6, §10.2, §10.3,
+  §10.4, §11.1 and §11.2.
 - §2.1 (B8): the maximal theorem, consumed in §4.2 and §10.3.
-- §2.3 (B10): the Riesz transforms and the Mihlin–Hörmander theorem, consumed in §4.2 and §10.3.
+- §2.3 (B10): the Riesz transforms and the Mihlin–Hörmander theorem, consumed in §4.2, §10.3,
+  §11.1 and §11.2.
 - §5.1 (E20): interior `H²` regularity, consumed in §8.6.
 - §5.4 (E23): the inhomogeneous local estimate for `−div(a∇u) = f` with `f ∈ L^q`, `q > n/2`,
   consumed in §8.6.
 - §7.1 (X0.1): the Littlewood–Paley blocks, Bernstein's inequalities and the square function,
-  consumed in §2.1, §4.2 and §10.3.
-- §7.2 (X0.2): Besov spaces, consumed in §2.1 and §10.4.
+  consumed in §2.1, §4.2, §10.3, §11.1, §11.2 and §11.3.
+- §7.2 (X0.2): Besov spaces, consumed in §2.1, §10.4 and §11.4.
 - §7.3 (X0.3): Bony's paraproduct decomposition, consumed in §10.3.
 - §8.1 (X1.1): the Schrödinger group and its dispersive estimate, through Tau Ceti, consumed in §1.1
   and §1.4.
 - §8.2 (X1.2): the Schrödinger Strichartz estimates, consumed in §3.1, §3.2, §4.1, §4.4, §5.1,
-  §10.1, §10.2, §10.3 and §10.4.
+  §10.1, §10.2, §10.3, §10.4, §11.2 and §11.3.
 - §8.3 (X1.3): the wave Strichartz estimates, consumed in §1.1, §1.4, §3.3 and §5.3.
 
 ### From TauCetiRoadmap.Yamabe
@@ -3830,6 +4165,15 @@ Page numbers of arXiv versions are those of the version named.
   (p. 14), and Lemma 3.2 with its proof (pp. 16–17) (§10.3); Theorem 1.1 (p. 2), the remark after
   Proposition 3.1 (p. 10), Proposition 4.1 with its proof ((4.1)–(4.16), pp. 17–19),
   (4.17)–(4.22) (pp. 19–20) and (4.23)–(4.32) (p. 21) (§10.4).
+- B. Dodson, *Global well-posedness and scattering for the defocusing, cubic nonlinear
+  Schrödinger equation when n = 3 via a linear-nonlinear decomposition*, Discrete Contin. Dyn.
+  Syst. 33 (2013), 1905–1926, numbering and pages of arXiv:0910.2260v2: (2.5) (p. 4), Theorem 4.1
+  and the Remark after it (p. 8), (4.7) with Cases 1–4 (pp. 9–12), Lemma 4.2 with (4.10)–(4.14)
+  (pp. 12–13) and (4.15) with the cases after it (pp. 13–17) (§11.1); Lemma 2.1 ((2.20)–(2.22),
+  p. 6), Lemma 5.1 ((5.1)–(5.2), pp. 17–18), Theorem 5.2 with its proof ((5.3)–(5.11),
+  pp. 18–20), (6.9) (p. 22) and (6.17) (p. 24) (§11.2); (4.2) (p. 8) and the proof of Theorem 6.1,
+  (6.7)–(6.10) (pp. 22–23) (§11.3); Theorem 1.2 (pp. 2–3) and Theorem 6.1 with its proof
+  ((6.1)–(6.21), pp. 21–24) (§11.4).
 - B. Dodson, J. Murphy, *A new proof of scattering below the ground state for the 3D radial
   focusing cubic NLS*, Proc. Amer. Math. Soc. 145 (2017), 4859–4867, numbering and pages of
   arXiv:1611.04195v1: Theorem 1.1 (p. 2) (§9.3); p. 1 (§9.4).

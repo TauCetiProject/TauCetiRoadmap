@@ -9,7 +9,7 @@ public import TauCeti.InformationTheory.KullbackLeibler.ChainRule
 public import TauCeti.InformationTheory.KullbackLeibler.Convex
 public import TauCeti.InformationTheory.KullbackLeibler.Finite
 public import TauCeti.InformationTheory.KullbackLeibler.Variational
-public import TauCeti.Probability.McDiarmid
+public import TauCeti.Probability.McDiarmid.Basic
 public import TauCeti.Probability.Distributions.PoissonBinomial.Count
 public import TauCeti.Probability.Distributions.Binomial.Tail
 public import TauCeti.Probability.Distributions.OrderStatistic.Joint
@@ -18,13 +18,13 @@ public import TauCeti.MeasureTheory.Function.Lp.Translation
 public import TauCeti.Analysis.InnerProductSpace.HilbertSchmidt.Basic
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.HilbertSchmidt
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Positive
-public import TauCeti.MeasureTheory.Measure.TotalVariation
+public import TauCeti.MeasureTheory.Measure.TotalVariation.Basic
 public import TauCeti.Probability.Distributions.Binomial.Basic
 public import TauCeti.Data.Fin.Tuple.OrderStatistic
 public import TauCeti.Probability.Quantile
 public import TauCeti.Probability.Distributions.Gaussian.Projection
 public import TauCeti.Probability.Process.EmpiricalMeasure
-public import TauCeti.MeasureTheory.Integral.PrekopaLeindler
+public import TauCeti.MeasureTheory.Integral.PrekopaLeindler.Basic
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.MinMax
 public import TauCeti.Analysis.InnerProductSpace.Spectrum
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Basic
@@ -2887,7 +2887,7 @@ end Layer8
 #check @ProbabilityTheory.Kernel.comp
 #check @ProbabilityTheory.HasSubgaussianMGF
 #check @ProbabilityTheory.tendstoInDistribution_inv_sqrt_mul_sum_sub
-#check @tendstoInDistribution_iff_tendstoInDistribution_inner
+#check @MeasureTheory.tendstoInDistribution_iff_tendstoInDistribution_inner
 #check @MeasureTheory.tendsto_ae_condExp
 #check @MeasureTheory.tendsto_eLpNorm_condExp
 #check @ProbabilityTheory.IsPreBrownianReal
@@ -2943,8 +2943,8 @@ end Layer8
 #check @TauCeti.two_mul_sq_measureReal_sub_le_klDiv
 #check @TauCeti.klDiv_prod_prod
 #check @TauCeti.klDiv_prod_prod_eq_add
-#check @TauCeti.klDiv_prod_left
-#check @TauCeti.klDiv_prod_right
+#check @MeasureTheory.Measure.klDiv_prod_left
+#check @MeasureTheory.Measure.klDiv_prod_right
 #check @TauCeti.klDiv_compProd_eq_add_lintegral
 #check @TauCeti.klDiv_smul_add_smul_le
 #check @TauCeti.klDiv_eq_sum_klFun_singleton

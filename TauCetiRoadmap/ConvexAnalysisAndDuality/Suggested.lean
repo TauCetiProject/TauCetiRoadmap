@@ -2,17 +2,17 @@ module
 
 public import Mathlib
 public import TauCeti.Analysis.Convex.Conjugate
-public import TauCeti.Analysis.Convex.Subdifferential
+public import TauCeti.Analysis.Convex.Subdifferential.Basic
 public import TauCeti.Analysis.Convex.FenchelMoreau
 public import TauCeti.Analysis.Convex.Polyhedron.Basic
 public import TauCeti.Analysis.Convex.Superlinear
 public import TauCeti.Analysis.Convex.Differentiability
-public import TauCeti.Analysis.Convex.SubgradientImage
+public import TauCeti.Analysis.Convex.Subgradient.Image
 public import TauCeti.Analysis.Convex.Hessian
 public import TauCeti.Analysis.Convex.Alexandrov
 public import TauCeti.Analysis.Convex.Strong
 public import TauCeti.Analysis.Convex.EffectiveDomain
-public import TauCeti.Analysis.Convex.RecessionConstant
+public import TauCeti.Analysis.Convex.Recession.Constant
 public import TauCeti.Analysis.Calculus.Rademacher
 public import TauCeti.Analysis.LocallyConvex.Bipolar
 public import TauCeti.Geometry.Convex.Cone.Alternative
@@ -696,8 +696,8 @@ end TauCetiRoadmap.ConvexAnalysisAndDuality
 #check @TauCeti.IsCyclicallyMonotone
 #check @TauCeti.pairingCost
 #check @TauCeti.isCyclicallyMonotone_pairingCost_iff_exists_fenchelConjugate
-#check @TauCeti.contDiff_fenchelConjugate_toReal_of_superlinear
-#check @TauCeti.mem_subdifferential_iff_eq_gradient_fenchelConjugate_of_superlinear
+#check @StrictConvexOn.contDiff_legendreTransformToReal_of_superlinear
+#check @StrictConvexOn.mem_subdifferential_iff_eq_gradient_legendreTransformToReal_of_superlinear
 #check @TauCeti.convexOn_of_hasFDerivAt_gradient
 #check @TauCeti.isCompact_toWeakSpace_of_isClosed_of_convex_of_isBounded
 #check @TauCeti.recessionConstant

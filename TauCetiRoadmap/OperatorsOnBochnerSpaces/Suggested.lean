@@ -2,9 +2,14 @@
 Copyright (c) 2026 Emiel Lorist. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import TauCeti.Analysis.Normed.Module.Complexification
-import TauCeti.Analysis.Sobolev.GraphStep.Basic
+module
+
+public import Mathlib
+public import TauCeti.Analysis.Fourier.FourierType.Basic
+public import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Basic
+public import TauCeti.Analysis.Normed.Interpolation.RealMethod.Basic
+public import TauCeti.Analysis.Normed.Module.Complexification
+public import TauCeti.Analysis.Sobolev.GraphStep.Basic
 
 /-!
 # Operators on Bochner spaces: suggested target signatures
@@ -14,6 +19,8 @@ Proofs marked `sorry` are roadmap targets. The README gives the Bochner interpol
 the second mean norms, the RNP difference-quotient and curve criteria, and fractional Sobolev
 interpolation using Tau Ceti's interpolation spaces, `HasRNP` and `MemW1pLoc`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -487,13 +494,10 @@ section Fourier
 
 variable [NormedSpace ℂ X] [CompleteSpace X] {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
-/-- An operator norm bound for an extension of the Euclidean Fourier integral
-on L¹ ∩ Lᵖ. Here q is the conjugate of p in the Fourier-type theorems. -/
-def FourierBound (X : Type*) [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X]
+/-- Tau Ceti's Fourier bound on Euclidean space of dimension `d`. -/
+abbrev FourierBound (X : Type*) [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X]
     (d : ℕ) (p q : ℝ≥0∞) [Fact (1 ≤ p)] [Fact (1 ≤ q)] (A : ℝ≥0) : Prop :=
-  ∃ U : Lp X p (volume : Measure (Euclid d)) →L[ℂ] Lp X q (volume : Measure (Euclid d)),
-    ‖U‖ ≤ A ∧ ∀ f : Lp X p (volume : Measure (Euclid d)), Integrable (f : Euclid d → X) →
-      ((U f : Euclid d → X) =ᵐ[volume] 𝓕 (f : Euclid d → X))
+  TauCeti.FourierBound X (Euclid d) p q A
 
 /-- Agreement on scalar tensors determines the integral transform on all of L¹ ∩ Lᵖ. -/
 theorem fourier_agrees_of_extendsOnTensors {d : ℕ} (hfin : p ≠ ⊤)
@@ -593,6 +597,31 @@ theorem fourierBound_torus_lattice {d : ℕ} (hd : 0 < d) (hp₁ : 1 < p) (hp₂
   sorry
 
 end Fourier
+
+section Peetre
+
+open TauCeti.CompatibleCouple
+
+/-- §7.3. Peetre's real-to-complex and complex-to-real embeddings are the identity in
+the sum space. The second real-method exponent is the conjugate of the first. -/
+theorem peetre_embeddings {X₀ X₁ V : Type*}
+    [NormedAddCommGroup X₀] [NormedSpace ℂ X₀] [CompleteSpace X₀]
+    [NormedAddCommGroup X₁] [NormedSpace ℂ X₁] [CompleteSpace X₁]
+    [AddCommGroup V] [Module ℂ V] [TopologicalSpace V] [ContinuousAdd V] [T1Space V]
+    (C : TauCeti.CompatibleCouple ℂ X₀ X₁ V) {θ : ℝ} (hθ : θ ∈ Ioo 0 1)
+    {p₀ p₁ p q₀ q₁ q : ℝ≥0∞} [Fact (1 ≤ p₀)] [Fact (1 ≤ p₁)] [Fact (1 ≤ p)]
+    [Fact (1 ≤ q₀)] [Fact (1 ≤ q₁)] [Fact (1 ≤ q)]
+    (hp₀ : p₀ ≤ 2) (hp₁ : p₁ ≤ 2) (h₀ : p₀.HolderConjugate q₀)
+    (h₁ : p₁.HolderConjugate q₁) (hq : p.HolderConjugate q)
+    (hp : (p⁻¹).toReal = (1 - θ) * (p₀⁻¹).toReal + θ * (p₁⁻¹).toReal)
+    {A₀ A₁ : ℝ≥0} (hX₀ : TauCeti.FourierBound X₀ ℝ p₀ q₀ A₀)
+    (hX₁ : TauCeti.FourierBound X₁ ℝ p₁ q₁ A₁) :
+    ∃ (i : C.KMethodSpace θ p →L[ℂ] C.ComplexMethodSpace θ)
+      (j : C.ComplexMethodSpace θ →L[ℂ] C.KMethodSpace θ q),
+      (∀ x, ComplexMethodSpace.toSum (i x) = KMethodSpace.toSum x) ∧
+      (∀ y, KMethodSpace.toSum (j y) = ComplexMethodSpace.toSum y) := by sorry
+
+end Peetre
 
 section FourierCores
 variable {d : ℕ} [NormedSpace ℂ X] [CompleteSpace X]

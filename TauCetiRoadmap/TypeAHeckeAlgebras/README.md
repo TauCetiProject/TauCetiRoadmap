@@ -1176,7 +1176,7 @@ the whole algebraic tower (Neretin, §§1.6–1.7, §3.1, Theorem 1.1, equations
 - At Q = 1 the identity divided by Q − 1 gives `tr(ζₘ) = p_m`, the value of a Thoma character on
   an m-cycle.
 
-### 3.14 Atomic models for every positive-real Markov trace
+### 3.14 Construction of positive-real Markov trace models
 
 For the whole closed interval at Q ≠ 1 put `s = Q − (Q + 1)η_W` and `c = Q − 1 − s`. For Q > 1 the
 positive Thoma list is `α_i = s/Q^i` and the negative list `β_i = c/Q^i`, i ≥ 1, realized in the
@@ -1195,9 +1195,24 @@ positive weights give `η_W = a_(−r)(Q)` and the negative weights `a_r(Q)`, wh
 `a_(−r)(Q) = (Q^r − Q)/((Q + 1)(Q^r − 1))` and `a_r(Q) = 1 − a_(−r)(Q)` for Q ≠ 1, with the removable
 limits `a_(−r)(1) = (r − 1)/(2r)` and `a_r(1) = (r + 1)/(2r)`. At Q = 1 use the finite atomic models
 for these discrete traces and the regular trace of `S_∞` for the collapsed interval point
-`η_W = 1/2`, and prove that this exhausts the classification of §3.6; the regular trace has Thoma
-parameter γ = 1 and is a carrier separate from the atomic densities, which have γ = 0. The case
-r = 1 is the scalar characters.
+`η_W = 1/2`; the regular trace has Thoma parameter γ = 1 and is a carrier separate from the
+atomic densities, which have γ = 0. The case r = 1 is the scalar characters.
+
+*Needs:* §§1.5, 3.5, 3.12, 3.13 for the models, their positivity and their Markov identity; Tau
+Ceti `TauCeti.signedCheckedRep`.
+
+**Checks.**
+- Q > 1 at the endpoint `η_W = 1/(1 + Q)`: c = 0, s = Q − 1, and the only list is
+  `α_i = (Q − 1)/Q^i`, of total mass 1.
+- r = 2, Q = 2: the positive R-order weights are (2/3, 1/3), and `η_W = a_(−2)(2) = 2/9 = p₁p₂`,
+  the trace of the projection onto the antisymmetric two-colour vectors.
+- In 0 < Q < 1 with t = Q, the products telescope to `(1 − Ax)/(1 + Bx)` with A = −c and B = −s,
+  which is again `(1 + cx)/(1 − sx)`.
+
+### 3.15 Exhaustion of the positive-real Markov traces by the atomic models
+
+At Q = 1, prove that the finite atomic models and the regular trace of `S_∞` of §3.14 exhaust the
+classification of §3.6.
 
 Prove `exists_signedCheckedRep_trace_eq_ocneanuTrace`: for q real with Q ≠ 1, every positive Markov
 trace τ is realized by such a model. There are a countable ordered alphabet J of positive and
@@ -1217,18 +1232,9 @@ unitary `Uₙ` of §3.11 conjugates ρ with parameter q to ρ with parameter √
 relative commutant, the corner indices and the relative entropy of every family after these
 comparisons; a trace identity alone identifies none of those invariants.
 
-*Needs:* §§1.5, 3.5, 3.12, 3.13 for the models, their positivity and their Markov identity; §3.6
-as well for the exhaustion and for `exists_signedCheckedRep_trace_eq_ocneanuTrace`; Tau Ceti
-`TauCeti.signedCheckedRep`, `TauCeti.InfiniteTypeAHeckeAlgebra.braidHom`,
+*Needs:* §3.6 for the classification; §3.14 for the models, their positivity and their Markov
+identity; Tau Ceti `TauCeti.signedCheckedRep`, `TauCeti.InfiniteTypeAHeckeAlgebra.braidHom`,
 `TauCeti.ArtinGroup.exponentSum`.
-
-**Checks.**
-- Q > 1 at the endpoint `η_W = 1/(1 + Q)`: c = 0, s = Q − 1, and the only list is
-  `α_i = (Q − 1)/Q^i`, of total mass 1.
-- r = 2, Q = 2: the positive R-order weights are (2/3, 1/3), and `η_W = a_(−2)(2) = 2/9 = p₁p₂`,
-  the trace of the projection onto the antisymmetric two-colour vectors.
-- In 0 < Q < 1 with t = Q, the products telescope to `(1 − Ax)/(1 + Bx)` with A = −c and B = −s,
-  which is again `(1 + cx)/(1 − sx)`.
 
 ### Examples
 
@@ -2269,7 +2275,7 @@ discrete families) are proved. At Q = 1 use the finite-colour Schur–Weyl and r
 §§4.3–4.4, not §4.6. Include the scalar endpoints η = 0, 1 (§4.17), together with all the explicit
 nontrivial real, root-of-unity and Q = 1 families.
 
-*Needs:* §§3.14, 4.2–4.7, 4.16, 4.17.
+*Needs:* §§3.14–3.15, 4.2–4.7, 4.16, 4.17.
 
 **Checks.**
 - The interval endpoint at Q > 1 with B = 0 has only positive colours of weights
@@ -2286,9 +2292,9 @@ nontrivial real, root-of-unity and Q = 1 families.
 
 ### Dependencies
 
-Layers 1–3 (§§1.3, 1.6, 1.7, 1.8, 1.10, 2.1, 3.5–3.7, 3.10–3.14). Tau Ceti: the Ocneanu trace and its
-uniqueness, the complement automorphism, the row insertion and its bijection, standard tableaux and
-their count, Schur polynomials and power sums, and the simultaneous empirical frequencies of a
+Layers 1–3 (§§1.3, 1.6, 1.7, 1.8, 1.10, 2.1, 3.5–3.7, 3.10–3.15). Tau Ceti: the Ocneanu trace and
+its uniqueness, the complement automorphism, the row insertion and its bijection, standard tableaux
+and their count, Schur polynomials and power sums, and the simultaneous empirical frequencies of a
 conditionally i.i.d. sequence. Mathlib: measures and almost-everywhere convergence, polynomials,
 matrices, Gram–Schmidt, `Real.negMulLog`. SchurWeyl Layers 0–8. Exchangeability's empirical
 frequencies, through Tau Ceti. VonNeumannAlgebras Layers 0–2, 6, 8, 10–11 and 13. Subfactors §§2.2,

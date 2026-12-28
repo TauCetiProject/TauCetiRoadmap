@@ -542,14 +542,14 @@ Left to other roadmaps and to the libraries:
 
 ### From Tau Ceti
 
-- `TauCeti/Probability/Kernel/Matrix.lean`: `ProbabilityTheory.Kernel.toMatrix` (entries
+- `TauCeti/Probability/Kernel/Matrix/Basic.lean`: `ProbabilityTheory.Kernel.toMatrix` (entries
   `κ a {b}` in `ℝ≥0`), `Kernel.coe_toMatrix_apply` (for a finite kernel), `Kernel.toMatrix_pow`
   (for a finite kernel on a finite type with measurable singletons) and
   `Kernel.toMatrix_mem_rowStochastic` (for a Markov kernel).
 - `TauCeti/Probability/Kernel/Reachability.lean`:
   `ProbabilityTheory.Kernel.isIrreducible_count_iff_forall_reaches` (with measurable singletons,
   irreducibility for counting measure means that every state reaches every state).
-- `TauCeti/Probability/Kernel/ClosedClass.lean`: `ProbabilityTheory.Kernel.IsClosedSet` (no mass
+- `TauCeti/Probability/Kernel/ClosedClass/Basic.lean`: `ProbabilityTheory.Kernel.IsClosedSet` (no mass
   leaves the set in one step), `ProbabilityTheory.Kernel.subtype` (the restriction to a measurable
   set) and `ProbabilityTheory.Kernel.isMarkovKernel_subtype_iff_isClosedSet` (for a Markov kernel the
   restriction is Markov exactly when the set is closed); used in 3.2.

@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "TannakianCategories"
+kind = "editorial"
+fp_rule = 1
+sections = 33
+digest = "02d9ca21071abe2a216a482b6c95920b0e1b6952a194e39a9d2d3889ab61acbf"
+note = "The 22 existing numbered sections and six existing layer introductions/dependency blocks are unchanged. Opening material now describes the new Layer 6; its new sections do not strengthen existing sections. Existing theorem statements retain their hypotheses."
