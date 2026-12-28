@@ -50,6 +50,13 @@ the theorem in characteristic `0`.
   numbering of local parameters with `t_1` the first uniformizer, vector valuations in `ℚ^r` with
   the lexicographic order and the first coordinate dominant, F-structures, the index set
   `J(N) = J_1 ⊔ ⋯ ⊔ J_N`, the filtration `Γ_K^{(j)}`, and the P-topology on `Γ_E^ab(p)/p^M`.
+- **Valuation rings.** As in HigherLocalFieldRamification, `O_K` is the rank-`N` valuation ring
+  `{o : v_K(o) ≥ 0̄_N}` and `O_K^{(1)} ⊋ O_K` (for `N ≥ 2`) that of the first valuation. In
+  Layers 5–9, `O_{C(N)_p} = {o ∈ C(N)_p : v_K(o) ≥ 0̄_N}` for the extension of the canonical
+  valuation of any `K ∈ LF_0(N)`, the rank-`N` ring of [Abrashkin 2007, §5.1, p. 702], with
+  maximal ideal `𝔪_{C(N)_p}`, and `O^{(1)}_{C(N)_p} = {o : v^1_K(o) ≥ 0}`. `R(N)` (6.1) is built
+  from `O_{C(N)_p}`; the tilt `lim O^{(1)}_{C(N)_p}/p` of the first valuation ring is the
+  valuation ring of the first valuation of `R_0(N)`, and contains `R(N)` strictly for `N ≥ 2`.
 - **Coordinates for `N = 2` in characteristic `p`.** Layers 0–4 follow [Abrashkin 2003]: `t₀` is
   HigherLocalFieldRamification's `t_1` and `τ₀` its `t_2`, `K = k((τ₀))((t₀))`, `K_c = k((t₀))`,
   `k ≅ 𝔽_{p^{N₀}}`, `v_K(t₀) = (1, 0)`, `v_K(τ₀) = (0, 1)`. This is the standard F-structure.
@@ -144,7 +151,8 @@ of integers, `A0(ω) = {(i, j) ∈ A0 : i ≤ I(ω), j ≤ J_i(ω)}` and `A(ω) 
   `n ∈ ℤ` means `D_{j, n mod N₀}`;
 - **the element** `e_M = lim_ω e_M(ω) ∈ Γ^ab_M ⊗̂ O_M(K)`, `e_M(ω) = Σ α_rτ^{−j}t^{−i}D^{(r)}_{(i,j)} +
   α₀D_{(0,0)}`, which converges in the P-topology [Abrashkin 2004, §§1.4–1.5], and its form
-  `e_M = Σ_{j=(a,b) ∈ B(ω), s = s(j)} τ^{−bp^s}t^{−ap^s}D_{js}` (1.5). Its class modulo
+  `e_M(ω) = Σ_{j=(a,b) ∈ B0(ω), s = s(j)} τ^{−bp^s}t^{−ap^s}D_{js}` (1.5), where `j = (0, 0)`
+  gives the term `D_{(0,0),0} = α₀D_{(0,0)}`. Its class modulo
   `σ − id` is the identity of `O_M(K)/(σ − id)` under
   `Γ^ab_M ⊗̂ O_M(K)/(σ − id) = End_{P-top}(O_M(K)/(σ − id))`, so it does not depend on the choices.
   If `(id ⊗ σ)f_M − f_M = e_M` with `f_M ∈ Γ^ab_M ⊗ O_M(K^sep)`, then
@@ -213,6 +221,9 @@ formal variants `𝓛^f_M`, `𝓛^{pf}_M`. The targets:
   `p^{n₁}b₁ + p^{n₂}b₂ = γ₂`, `s_i = s(a_i)`;
 - if `γ₂ = bp^m ∈ ℤ \ {0}`, `p ∤ b`, `F_γ = bp^mD_{(a,b),m} − (the same sum)`, `a = γ₁p^{−m}`.
 
+Everywhere `D_{jn} = 0` for `j ∉ B` [Abrashkin 2004, §4.2, p. 316]; so the leading term
+`bp^mD_{(a,b),m}` is `0` when `(a, b) ∉ B2`, for instance for `p = 5`, `γ = (1/3, 1)`.
+
 The targets:
 - `F_γ ∈ 𝓛^f_{M,k}` [Abrashkin 2004, §4.2];
 - the ideal `𝓛^f_M(γ⁰)`, the smallest closed ideal with `𝓛^f_M(γ⁰) ⊗ W_M(k)` containing every
@@ -248,7 +259,7 @@ constants), and [Abrashkin 2004, §5.1] describes it by the one-dimensional theo
   `𝓛_{M,k}`, and `Δ_{j,n+N₀} = Δ_{jn}`;
 - the formulas for `F_γ` in the `Δ_{jn}`: for `b(γ) ∉ ℤ` or `b(γ) = 0`,
   `F_γ = −Σ_{n₁ ≥ 0, p^{n₁}j₁ + p^{n₂}j₂ = γ} η(n₁ − s₁, n₂ − s₂)p^{n₁}b₁[Δ_{j₁n₁}, Δ_{j₂n₂}]`; for
-  `b(γ) ∈ ℤ \ {0}`, `γ = p^mγ'` with `γ' ∈ B2` and
+  `b(γ) ∈ ℤ \ {0}`, `γ = p^mγ'` with `γ' ∈ B2` (otherwise the leading term is `0`, as in 1.2) and
   `F_γ = b(γ')p^mΔ_{γ'm} − Σ_{0 ≤ n < m, p^nj₁ + p^nj₂ = γ} η(n − s₁, n − s₂)p^nb₁[Δ_{j₁n}, Δ_{j₂n}]`.
   Only `Δ_{jn}` with `j ∈ B2` occur.
 
@@ -371,9 +382,12 @@ Compatibility modulo `C₂` gives only `α_{j'jn} ≢ 0 mod p ⇒ j' ≤ j` (4.2
 ### 3.1 The first normalization
 
 [Abrashkin 2003, §4.1]. The targets:
-- **N1**: `α_{j'j0} ≡ δ(j', j) mod p` for `j, j' ∈ {(0, b) : p ∤ b}`. By the **Remark**, `F^ab`
-  satisfies N1 if and only if it comes from an automorphism of `Γ` that induces the identity on the
-  Galois group of the first residue field;
+- **N1**: `α_{j'j0} ≡ δ(j', j) mod p` for `j, j' ∈ {(0, b) : p ∤ b}`. By the **Remark**, if
+  `F^ab` comes from an automorphism of `Γ` that induces the identity on the Galois group of the
+  first residue field, then it satisfies N1. [Abrashkin 2003, §4.1, p. 27] states the Remark as an
+  equivalence without saying for which `F^ab`; the converse fails for an arbitrary filtered
+  automorphism of `𝓛`, since N1 constrains only the `α_{j'j0} mod p` with `j, j' ∈ {(0, b)}`,
+  and 4.3–4.4 use only the direction stated here;
 - **Prop. 4.1**: under N1, (a) `α(j) = α_{jj0} mod p` depends only on `a(j)`; (b)
   `α(j₁)α(j₂) = α(j)` when `a(j) = a(j₁) + a(j₂)`; (c) `α_{jjn} = 0` for `0 > n > −N₀`, so
   `α(j) ≠ 0`.
@@ -459,7 +473,7 @@ necessarily standard.
   `ψ|_{R_c(E)} = id`. Such `E` are cofinal (HigherLocalFieldRamification §2.2, Prop. 3.1), so
   `ψ = id`.
 
-*Needs:* §§2.1, 2.3; HigherLocalFieldRamification §§0.4, 2.2, 2.4.
+*Needs:* §§2.1, 2.3; HigherLocalFieldRamification §§0.2, 0.4, 2.2–2.4.
 
 ### 4.2 Cofinal standard extensions
 
@@ -706,9 +720,15 @@ The reduction of the isomorphism form to 4.4 is supplied here, and is a target, 
 [Abrashkin 2007, §§5.4–5.5]. The targets:
 - **Prop. 5.5**: all fields of `X(𝒦)` are equivalent in `L̃F_R(N)`; their class is
   `cl(𝒦)`;
-- **Cor. 5.6**: for `v̄(u) ∈ U(m₁, …, m_{N−1})` with last coordinate `u`, the `u`-th projection
-  identifies `O_{K_{v̄(u)}} mod m^1_𝒦(p^uc^*_1)` with `O_{K_{v̄(u)}} mod m^1_{K_u}(p^uc^*_1)`,
-  carrying `v_K` to `v_{K_u}`;
+- for `K ∈ X(𝒦)` and `ū = (u_1, …, u_{N−1}, u) ∈ U(m₁, …, m_{N−1})`, the field
+  `K^R_ū = K(σ^{u−u_{N−1}}K(N − 1))⋯(σ^{u−u_1}K(1)) ⊂ R_0(N)`, `σ` the `p`-th power map, with
+  local parameters `σ^{u−u_1}τ^{(1)}, …, σ^{u−u_{N−1}}τ^{(N−1)}, τ^{(N)}`;
+- **Cor. 5.6**: for `u > u⁰_N` and `v̄(u) ∈ U(m₁, …, m_{N−1})` with last coordinate `u`, the
+  `u`-th projection identifies `O_{K^R_{v̄(u)}} mod m^1_{R,𝒦}(p^uc^*_1)` with
+  `O_{K_{v̄(u)}} mod m^1_{K_u}(p^uc^*_1) = O_{K_{v̄(u)}} mod m^1_𝒦(c^*_1)`, `K_{v̄(u)}` the
+  characteristic-`0` field of 5.3, carrying `v_K` to `v_{K_u}`. [Abrashkin 2007, Cor. 5.6, p. 708]
+  writes `O_{K_{v̄(u)}}` on both sides; the left one is `K^R_{v̄(u)}`, as in the proof of
+  Prop. 5.5 there;
 - **Prop. 5.7**: if `𝒦̂ = ℒ̂`, then `R(K) = R(L)` for `K ∈ cl(𝒦)`, `L ∈ cl(ℒ)`.
 
 *Needs:* §§6.2–6.3.
@@ -769,8 +789,9 @@ separable extensions of `cl(𝒦)`. The targets:
   compatible with the F-structures) if and only if `f_R` is. The route of (a): `C(N)_p` is a
   complete algebraically closed field for its first valuation, hence perfectoid with tilt
   `R_0(N)`; Fontaine's map `γ : W(R(N)) → O_{C(N)_p}` is onto with kernel generated by
-  `1 + [ε]^{1/p} + ⋯ + [ε]^{(p−1)/p}`, so `W(g)` preserves the kernel and descends. The
-  restriction to automorphisms preserving the first valuation rings is needed: `f ↦ f_R` is
+  `1 + [ε]^{1/p} + ⋯ + [ε]^{(p−1)/p}`, so `W(g)` preserves the kernel and descends (`γ` maps
+  `W(R(N))` into `O_{C(N)_p}`, which is open in `O^{(1)}_{C(N)_p}`, hence closed). The
+  restriction to automorphisms preserving the valuation rings is needed: `f ↦ f_R` is
   defined through `O_{C(N)_p}/p`, and an arbitrary field automorphism of `C(N)_p`, for instance
   one extending `x ↦ x⁻¹` on a transcendence basis that contains some `x` of positive first
   valuation, induces nothing on `R(N)`. [Abrashkin 2007, §7.3, p. 718] states (a) for all
@@ -780,11 +801,17 @@ separable extensions of `cl(𝒦)`. The targets:
   of Prop. 5.1, which is compatible with the P-topologies (6.1), for the reduction modulo `p`, and
   through `γ` along the `p`-adic filtration. For F-structures, `γ` maps `W(R(r))` onto
   `O_{C(r)_p}`;
-- sequentially P-continuous automorphisms preserve the first valuation rings, so (a) applies to
-  them: such an `f` preserves `T = {x : xⁿ → 0}`, which lies between the maximal ideal and the
-  valuation ring of the first valuation, and `x ∈ O_{C(N)_p}` if and only if `xy ∈ T` for every
-  `n ≥ 1` and every `y` with `yⁿ = p`. In `R_0(N)`, for `g` with `g(ε^{ℤ_p}) = ε^{ℤ_p}`, the same
-  holds with `yⁿ = ε^a − 1`, `a ∈ ℤ_p^×`, in place of `yⁿ = p`.
+- sequentially P-continuous automorphisms preserve the rank-`N` valuation rings, so (a) applies
+  to them: `T = {x : xⁿ → 0}` is the maximal ideal `𝔪_{C(N)_p}` of `O_{C(N)_p}` (for `x` in some
+  `K ∈ LF_0(N)` this is the statement that `xⁿ → 0` in the higher topology of `K` if and only if
+  `v_K(x) > 0̄_N`, HigherLocalClassFieldTheoryFesenko §1.1; for general `x` by approximation for
+  the first valuation, which is part of the target), and a sequentially P-continuous `f` has
+  `f(T) ⊆ T`. If `x ∉ O_{C(N)_p}`, then `x⁻¹ ∈ T`, so `f(x)⁻¹ ∈ T` and `f(x) ∉ O_{C(N)_p}`; hence
+  `f⁻¹(O_{C(N)_p}) ⊆ O_{C(N)_p}`. Both are valuation rings of rank `N`, and a valuation ring
+  contained in another of the same finite rank equals it, so `f(O_{C(N)_p}) = O_{C(N)_p}`. The
+  same argument in `R_0(N)` shows that a sequentially P-continuous `g` preserves `R(N)`, whose
+  topologically nilpotent elements form its maximal ideal by Prop. 5.1. Testing against `p` alone
+  would not do: `x = t_2^{−1}` has `xy ∈ T` for every `y` with `yⁿ = p`, but `x ∉ O_{C(N)_p}`.
 
 *Needs:* §7.1; PerfectoidSpaces §§P1.16–P1.19.
 
@@ -908,8 +935,8 @@ P-continuous automorphism `f` of `C(2)_p`, compatible with the F-structure, with
   of Theorem 2 (b) is compatible with `f ↦ f_R`. 4.1 gives `f_R = id`, and Prop. 7.4 (a) gives
   `f = id` (`f` preserves `O_{C(2)_p}`, 7.2).
 
-*Needs:* §§4.1, 5.2, 7.1, 7.2, 8.2, 9.1, 9.2; HigherLocalFieldRamification §§1.3, 2.1, 2.4;
-LocalAnabelianGeometryPartII §6.5.
+*Needs:* §§4.1, 5.2, 6.4, 7.1, 7.2, 8.1, 8.2, 9.1, 9.2; HigherLocalFieldRamification §§1.3, 2.1,
+2.4; LocalAnabelianGeometryPartII §6.5.
 
 **Checks.**
 

@@ -16,8 +16,9 @@ the lexicographic order, every element of `J_r` lying below every element of `J_
 the ramification of `K` over `K(N − 1)`. The construction rests on a theorem that plays the part
 of Epp's elimination of wild ramification for constants of codimension one: for a pair
 `(K, E)` with `E ⊂ K` closed, algebraically closed in `K` and of dimension `N − 1`, some finite
-separable extension `E'/E` makes `KE'` and `E'` share `N − 1` local parameters
-[Abrashkin 2007, Thm. 1].
+extension `E'/E` makes `KE'` and `E'` share `N − 1` local parameters, and `E'` can be taken
+separable when `K` is separable over `E`, which always holds in characteristic `0` and for
+`N ≤ 2` ([Abrashkin 2007, Thm. 1], corrected in 1.3).
 
 The roadmap also builds the second structure the anabelian theorems use: the higher topology
 (Parshin's and Fesenko's, Abrashkin's **P-topology**) transported by Witt–Artin–Schreier duality,
@@ -62,7 +63,8 @@ Krasner's lemma.
   `t_2^{−1} ∈ 𝒪_K^{(1)} \ 𝒪_K`, and `t_2` lies in `𝔪_K` but is a unit of `𝒪_K^{(1)}`.
 - **Vector valuations.** `ℚ^r` carries the lexicographic order with the first coordinate
   dominant (Mathlib `Lex (Fin r → ℚ)`), `0̄_r = (0, …, 0)` and `J_r = {j ∈ ℚ^r : j ≥ 0̄_r}`.
-  `J(N)` is the ordered disjoint union `J_1 ⊔ ⋯ ⊔ J_N` in which `J_r` precedes `J_{r+1}`.
+  `J(N)` is the ordered disjoint union `J_1 ⊔ ⋯ ⊔ J_N` in which `J_r` precedes `J_{r+1}`
+  (`RamificationIndexSet N` in `Suggested.lean`).
   `pr_1 : ℚ^r → ℚ` is the first coordinate. For a field `L` with standard F-structure (2.2) and
   compatible parameters `t_1, …, t_N`, `v_L : L → ℚ^N ∪ {∞}` is the valuation with
   `v_L(t_r)` the `r`-th unit vector, and `v_L^1 = pr_1 ∘ v_L` is its first valuation.
@@ -134,10 +136,14 @@ FunctionFieldArithmetic §3.1 is perfect. The targets:
 
 **Checks.**
 
-- `N = 1`, `K = 𝔽_q((t))`: for `D = t^a𝒪_K` the image of `W_M(D)` in
-  `W_M(K)/(σ − id)W_M(K)` is finite: modulo `(σ − id)`, `W_M(t𝒪_K)` vanishes, and what remains is
-  spanned by the classes of the constants and of the `[c]t^{−b}`, `p ∤ b ≤ −a`. So the
-  annihilators have finite index, and the P-topology is the Krull topology.
+- `N = 1`, `K = 𝔽_q((t))`, `a ≤ 0`: for `D = t^a𝒪_K` the image of `W_M(D)` in
+  `W_M(K)/(σ − id)W_M(K)` is finite. Modulo `(σ − id)`, `W_M(t𝒪_K)` vanishes, and the `n`-th Witt
+  component of a sum is homogeneous of degree `p^n` in the components of the summands, so the
+  image lies in the `W_M(𝔽_q)`-span of the classes of the constants and of the `[t^{−b}]`,
+  `p ∤ b ≤ −p^{M−1}a`. For `M = 1` the bound is `b ≤ −a`; for `M ≥ 2` it is not: for `p = 3`,
+  `M = 2`, `a = −1`, `(t^{−1} + 1, 0) = [t^{−1}] + [1] + (0, t^{−2} + t^{−1})`, and the class of
+  `(0, t^{−2}) ≡ 3[t^{−2}]` is not in the span with `b ≤ 1`. So the annihilators have finite
+  index, and the P-topology is the Krull topology.
 
 ### 0.3 Kummer duality with the P-topology
 
@@ -239,28 +245,73 @@ for `N = 1` and `char K = 0`, `E` is the maximal unramified extension of `ℚ_p`
 
 ### 1.3 The co-analogue of Epp's theorem
 
-[Abrashkin 2007, Thm. 1]. **Theorem 1.** For `(K, E) ∈ LC(N)` there is a finite separable
-extension `E'/E` such that `(KE', E')` is standard.
+[Abrashkin 2007, Thm. 1], corrected. In characteristic `p`, call `K` **separable over `E`** when
+a `p`-basis of `E` stays `p`-independent in `K`, that is when `K` and `E^{1/p}` are linearly
+disjoint over `E`. **Theorem 1.** For `(K, E) ∈ LC(N)` there is a finite extension `E'/E` such
+that `(KE', E')` is standard; if `K` is separable over `E`, or `char K = 0`, `E'` can be taken
+separable over `E`. The targets are the statement and:
+- **separability is automatic for `N ≤ 2`**: for `N = 1`, `E` is finite; for `N = 2`, `E` has the
+  `p`-basis `{t_1}`, and `t_1^{1/p} ∉ K` because `E` is algebraically closed in `K`;
+- **the general case from the separable one**, for `N ≥ 3`: let `K_0 = E{{t}} ⊂ K` be as in
+  1.1 (a), `K_1` the separable closure of `K_0` in `K`, and `m` with `K^{p^m} ⊂ K_1`. For
+  `E_m = E^{p^{−m}}`, `KE_m ⊂ K_1·E_m{{t^{p^{−m}}}}`, which is separable over `E_m`; the
+  algebraic closure `E''` of `E_m` in `KE_m` is finite and separable over `E_m`,
+  `(KE_m, E'') ∈ LC(N)` with `KE_m` separable over `E''`, and the separable case (1.4) gives
+  `E'/E''`.
 
-For `N = 1` there is nothing to prove. For `N = 2` it is Epp's theorem
-(EtaleDualityAndPerverseSheavesPartII §1.3) applied to the extension of complete traits
-`𝒪_E → 𝒪_K^{(1)}` (the first valuation ring of `K`, not the rank-two ring `𝒪_K`, which is not a
-discrete valuation ring): the residue field of `𝒪_E` is finite, hence perfect, and the maximal
-perfect subfield of `K^{(1)}` is its last residue field, which is algebraic over it. After the
-finite extension `E'/E`, the special fibre of the normalization is reduced, so `KE'/E'` has
-ramification index `1` and a uniformizer of `E'` is one of `KE'`; with a lift of a uniformizer of
-`(KE')^{(1)}` it gives standard parameters. The case `N ≥ 3` is 1.4.
+[Abrashkin 2007, Thm. 1] asserts a separable `E'` for every `(K, E)`, and [Abrashkin 2007,
+Prop. 3.1] the same for F-structures; for `N ≥ 3` in characteristic `p` both fail (first Check).
+The step that fails is in case (c) of the proof (§2.8, p. 684): if no term of `ξ_E` has
+`p ∤ a_N`, the source infers that `E` is not algebraically closed in `K`. What follows is
+`θ ∈ K_0E^{1/p}`, which contradicts algebraic closedness for `N = 2` only; for `K` separable
+over `E` it contradicts `[KE^{1/p} : K] = p^{N−1}`, since `KE^{1/p} = K_0E^{1/p}` has degree
+`p^{N−2}` over `K`.
 
-*Needs:* §1.1; EtaleDualityAndPerverseSheavesPartII §1.3.
+*Needs:* §1.1; §1.4, which proves the separable case for every `N`, so that 1.3 itself adds the
+statement, the case `N ≤ 2` of the hypothesis and the reduction to the separable case;
+EtaleDualityAndPerverseSheavesPartII §1.3 for the second Check.
+
+**Checks.**
+
+- The separable form fails without the hypothesis. Let `E = 𝔽_p((s))((t))`,
+  `K_0 = 𝔽_p((u))((s))((t))` (first uniformizer `t`, so `(K_0, E)` is standard) and
+  `K = K_0(θ)`, `θ^p = t + su^p`. `(K, E) ∈ LC(3)`: if `x ∈ K` is algebraic over `E`, then
+  `c = x^p ∈ E ∩ K^p`, so `dc` is a multiple of `dt + u^pds` in `Ω_{K_0/K_0^p}`, which forces
+  `dc = 0`, `c ∈ E^p` and `x ∈ E`. For a finite separable `E'/E` with `(KE', E')` standard the
+  parameters `t_1', t_2', t_3'` would be `p`-independent in `KE'`, so
+  `[KE'·E'^{1/p} : KE'] = p²`; but `E'^{1/p} = E'(s^{1/p}, t^{1/p})` and
+  `t^{1/p} = θ − s^{1/p}u`, so that degree is at most `p`. The inseparable `E' = E^{1/p}` works:
+  `KE' = 𝔽_p((u))((s^{1/p}))((t^{1/p}))`. With `K(2) = E` and `K(1) = 𝔽_p((t))`, `K` is an
+  object of `LF_p(3)` (2.1) for which no separable `E'` as in [Abrashkin 2007, Prop. 3.1]
+  exists.
+- `N = 2`: Epp's theorem (EtaleDualityAndPerverseSheavesPartII §1.3), applied to the extension
+  of complete traits `𝒪_E → 𝒪_K^{(1)}` (the first valuation ring of `K`, not the rank-two ring
+  `𝒪_K`, which is not a discrete valuation ring), gives a finite `E'`: the residue field of
+  `𝒪_E` is finite, hence perfect, and the maximal perfect subfield of `K^{(1)}` is its last
+  residue field, which is algebraic over it. After the finite extension `E'/E`, the special
+  fibre of the normalization is reduced, so `KE'/E'` has ramification index `1` and a uniformizer
+  of `E'` is one of `KE'`; with a lift of a uniformizer of `(KE')^{(1)}` it gives standard
+  parameters. Epp's `E'` need not be separable: for `K = 𝔽_p((t_2))((t_1))(θ)`, `θ^p = t_1t_2`,
+  `E = 𝔽_p((t_1))`, the evident extension is `E(t_1^{1/p})`, while `E' = E(s)`,
+  `s^p + t_1s − t_1 = 0`, is separable, with `t_1 = s^p/(1 − s)`, `(θ/s)^p = t_2/(1 − s)`, and
+  `KE'` has parameters `s, θ/s`. The separable `E'` for `N = 2` comes from 1.4.
 
 ### 1.4 The proof of Theorem 1
 
-[Abrashkin 2007, §§2.3–2.10]. Induction on `N`; the case `N = 2` is 1.3. Choose a standard
+[Abrashkin 2007, §§2.3–2.10]. The separable case of Theorem 1: `(K, E) ∈ LC(N)` with `K`
+separable over `E` in characteristic `p`. Induction on `N`, starting at `N = 1`, where there is
+nothing to prove; the step covers every `N ≥ 2`, including `N = 2`, for which [Abrashkin 2007,
+§2.3] points to Epp's theorem, which does not give separability (1.3). Separability over `E`
+passes to subfields of `K` containing `E` and to `KE_1` over `E_1` for `E_1/E` finite separable;
+that the reduction below to the cases (a0)–(c) can be made through fields separable over `E` is
+part of the target, as [Abrashkin 2007, §2.3] gives the reduction in one sentence. Choose a
+standard
 `(K_0, E) ⊂ (K, E)` (1.1 (a)) with parameters `t_1, …, t_N`. Every finite extension of `K_0` lies
 in a tower of extensions of the following types, so it suffices to treat them (§2.3):
 - **(a0)** after a finite `E'/E`, `KE'` is unramified over `K_0E'` (same first uniformizer,
   separable first residue extension) (§2.4: by induction on the first residue fields, which form
-  an object of `LC(N − 1)`, and lifting parameters);
+  an object of `LC(N − 1)`, separable because `(KE')^{(1)}` is separable over `(K_0E')^{(1)}`,
+  which is standard over `E'^{(1)}`, and lifting parameters);
 - **(a1)** `K/K_0` cyclic of degree prime to `p` (§2.5);
 - **(b)** `K/K_0` cyclic of degree `p` such that after every finite extension of `E` the first
   residue extension is trivial or purely inseparable, an infernal elementary extension in the
@@ -292,7 +343,8 @@ The targets:
   `i`); Lemma 2.10 (an index `n_*` with `A_{n_*} > B_{n_*}`); and the conclusion that a system of
   parameters of `E_{n_*}` extends to one of `KE_{n_*}`;
 - §2.8, case (c), `K = K_0(θ)`, `θ^p = ξ_E`: the analogous invariants and Lemma 2.11, and the
-  same conclusion;
+  same conclusion. That `ξ_E` has a term with `p ∤ a_N` uses the separability of `K` over `E`
+  (1.3), not only the algebraic closedness of `E` in `K` as in the source;
 - §2.9, **Prop. 2.12**, the characteristic-`0` Artin–Schreier theory: for `L_0` complete
   discretely valued of characteristic `0` with `ζ_p ∈ L_0` and `π_1^{p−1} = −p`, (a)
   `L = L_0(v^{1/p})` with `v ∈ 1 + π_1𝔪_{L_0}` iff `L = L_0(θ)`, `θ^p − θ = w`,
@@ -306,7 +358,7 @@ The targets:
   of §2.8), then for `ζ_p ∉ E` (§2.10.2: descent along `E(ζ_p)/E`, whose group has order prime to
   `p` and acts on an `N`-th parameter by a character that must be trivial).
 
-*Needs:* §§1.1–1.3; HigherLocalClassFieldTheoryFoundations §0.5; FunctionFieldArithmetic §3.1;
+*Needs:* §§1.1–1.2; HigherLocalClassFieldTheoryFoundations §0.5; FunctionFieldArithmetic §3.1;
 PadicDifferentialEquationsAndRigidCohomology §RD.1.63; Mathlib `PowerSeries.exp`.
 
 ## Layer 2: F-structures and the ramification filtration
@@ -334,7 +386,7 @@ PadicDifferentialEquationsAndRigidCohomology §RD.1.63; Mathlib `PowerSeries.exp
   maximal purely inseparable extension), with `C(i)_p^{Γ_K} = R(K(i))`. The route is the same,
   with the perfect closure in place of `K`.
 
-*Needs:* §0.4; Layer 1; HigherLocalClassFieldTheoryFoundations §0.5; PadicPeriodRings §2.1.
+*Needs:* §0.4; §1.1; HigherLocalClassFieldTheoryFoundations §0.5; PadicPeriodRings §2.1.
 
 ### 2.2 Standard F-structures and vector invariants
 
@@ -342,15 +394,23 @@ PadicDifferentialEquationsAndRigidCohomology §RD.1.63; Mathlib `PowerSeries.exp
 parameters `t_1, …, t_N` of `L` with `t_1, …, t_r` local parameters of `L(r)` for every `r`;
 equivalently `(L, L(N − 1)) ∈ LC(N)` is standard and `L(N − 1)` has a standard F-structure. The
 targets:
-- **Prop. 3.1**: for every `E ∈ LF(N)` there is a finite separable `E'/E(N − 1)` such that `EE'`
-  has a standard F-structure (from Theorem 1 by induction);
+- **Prop. 3.1**: for every `E ∈ LF(N)` there is a finite `E'/E(N − 1)` such that `EE'` has a
+  standard F-structure, and `E'` can be taken separable in characteristic `0` and for `N ≤ 2`
+  (from Theorem 1 by induction on `N`, with 1.1 (c)). [Abrashkin 2007, Prop. 3.1] asserts a
+  separable `E'` for every `E`; the field of the first Check of 1.3 is a counterexample in
+  `LF_p(3)`;
 - the **vector ramification index** `ē(M/L) = (e_1, …, e_N)`,
-  `e_r = [M(r) : L(r)M(r − 1)]`, and `e_N = 1` iff `M = L·M(N − 1)`;
+  `e_r = [M(r) : L(r)M(r − 1)]`, and `e_N = 1` iff `M = L·M(N − 1)`. [Abrashkin 2007, §3.2 (a),
+  p. 689] writes `e_r = [M(r) : L(r)]/[M(r − 1) : L(r − 1)] = [M(r) : L(r)M(r − 1)]`; the two
+  agree when `L(r)` and `M(r − 1)` are linearly disjoint over `L(r − 1)`, as for separable `M/L`,
+  since `L(r − 1)` is algebraically closed in `L(r)`, but not in general: for the `K` of the
+  first Check of 1.3 and `M = K(s^{1/p})`, `e_3` is `1` in the second form and `1/p` in the
+  first;
 - the **canonical `N`-valuation** `v_L`: for standard `L` as in the conventions; otherwise
   `v_L = ē(L_1/L)^{−1}v_{L_1}` for a standard finite `L_1/L`, independent of `L_1`; it extends
   uniquely to algebraic extensions, and `v_{L'} = ē(L'/L)v_L` for finite `L'/L`.
 
-*Needs:* §§1.3–1.4, §2.1.
+*Needs:* §§1.1, 1.3–1.4, §2.1.
 
 **Checks.**
 
@@ -387,7 +447,8 @@ targets:
   `Γ_{K(r)}^{(j)}` under restriction, as in [Abrashkin 2004, §2.2, p. 305] for `N = 2`;
 - the example of §3.3: for `[E : K] = p^N` and `ē(E/K) = (p, …, p)` there are
   `α_r ∈ J_r`, `α_r > 0̄_r`, with `φ_{E/K}(j) = j` for `j < α_r` and
-  `φ_{E/K}(j) = α_r + (j − α_r)/p` for `j ≥ α_r`, `j ∈ J_r`;
+  `φ_{E/K}(j) = α_r + (j − α_r)/p` for `j ≥ α_r`, `j ∈ J_r` (the function `herbrandElementary` of
+  `Suggested.lean`);
 - edge points, the last edge point `(i(E/K), j(E/K))`, and the **multiplicity**
   `mult_{E/K}(j) = g_−(j)/g_+(j)` with `g_±(j)` the orders `|I_{E(r)/K(r), j'}|` just below and
   just above `j ∈ J_r`, and `g_−(0̄_r) = [E(r) : K(r)E(r − 1)]`: it is `1` iff `j` is not an edge
