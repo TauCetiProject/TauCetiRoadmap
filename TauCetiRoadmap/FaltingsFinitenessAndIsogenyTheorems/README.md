@@ -1642,7 +1642,7 @@ there is a finite set of stable lattices such that every stable lattice is `g(Λ
 constructions*).
 
 Define `isStableLattice ρ Λ` to mean that `Λ : Submodule ℤ_[l] V` satisfies
-Mathlib's `Submodule.IsLattice ℚ_[l] Λ` and `ρ(γ)(Λ) ⊆ Λ` for every `γ ∈ Γ`.
+Mathlib's `Submodule.IsFullLattice ℚ_[l] Λ` and `ρ(γ)(Λ) ⊆ Λ` for every `γ ∈ Γ`.
 The `ℤ_l`-module structure on `V` and scalar tower `ℤ_l → ℚ_l → V` are explicit;
 semisimplicity means that the associated group-algebra module is semisimple.
 
@@ -1675,7 +1675,7 @@ finitely many orbits of stable lattices under `Aut_B(V) = Aut_Γ(V)`.
 
 *Needs:* ArithmeticStatisticsPartI Layer 0, *Supporting constructions* (local order orbit
 finiteness); ClassicalArithmeticCompletion §§7.4 (orders) and 7.56 (containing maximal order);
-Mathlib `IsSemisimpleModule`, `IsSemisimpleRing`, `Algebra.traceForm`, `Submodule.IsLattice`
+Mathlib `IsSemisimpleModule`, `IsSemisimpleRing`, `Algebra.traceForm`, `Submodule.IsFullLattice`
 (Tau Ceti `Submodule.finrank_eq_finrank` and
 `LinearEquiv.extendOfIsLattice` in `TauCeti.Algebra.Module.Lattice`), `PadicInt`.
 
@@ -1750,7 +1750,7 @@ for a finite-dimensional semisimple `ℚ`-algebra `E`, a `ℤ`-order `O ⊆ E` a
 geometrically closed conjugacy orbit `X ⊆ E` of the algebraic group `E^×`, the set
 `X(ℚ) ∩ O` has finitely many `O^×`-orbits. Construct this specialization of arithmetic
 orbit finiteness (Milne, I Theorem 15.5, pp. 65–66, citing Borel 1969, §9.11) using
-AdelicAlgebraicGroups AA.3.3: reductive subgroup reduction, closed-orbit lattice finiteness
+AdelicAlgebraicGroups §3.3: reductive subgroup reduction, closed-orbit lattice finiteness
 and rational points on closed orbits. Here `E^×` is reductive by its geometric matrix
 algebra decomposition, and `O^×` is arithmetic by the left-regular embedding: it is the
 stabilizer of the lattice `O`. The supplied Siegel-domain reduction and lattice bounds
@@ -1788,7 +1788,7 @@ isomorphic factors. Finite generation of Hom and rational semisimplicity identif
 `End_k(A)` with an order, and the preceding idempotent theorem applies.
 
 *Needs:* PadicDifferentialEquationsAndRigidCohomology §RD.5.116 (Zarhin's trick);
-ClassicalArithmeticCompletion §7.4 (orders); AdelicAlgebraicGroups AA.3.3
+ClassicalArithmeticCompletion §7.4 (orders); AdelicAlgebraicGroups §3.3
 (the three reduction contracts above); AbelianSchemesAndArithmeticModuli A2.2
 `AbelianScheme.dual`, A6.7 `homFreeFinite`, A6.8 `endQ_isSemisimple`;
 the arithmetic closed-orbit adapter and
@@ -1978,7 +1978,7 @@ AbelianSchemesAndArithmeticModuliPartII B4.1; AbelianSchemesAndArithmeticModuli 
 NeronModelsAndSemistableAbelianVarieties Layers 3, 5; ArithmeticGaloisRepresentations Layers 1, 5, 6, 7;
 WeightsInEtaleCohomology R34.2; DeligneWeightsAndPurity DWP.0, DWP.1; FiniteFlatGroupsAndIntegralPadicHodgeTheory
 R07.1; ClassicalArithmeticCompletion §§7.4, 7.21, 7.56; ArithmeticStatisticsPartI Layer 0;
-AdelicAlgebraicGroups AA.3.3;
+AdelicAlgebraicGroups §3.3;
 PadicDifferentialEquationsAndRigidCohomology §RD.5.116; Mathlib (polynomials, induced
 representations, transfer, cyclotomic fields, semisimple rings, lattices).
 
@@ -2418,7 +2418,7 @@ supplier states, the additional statement is part of that target here.
   `LinearMap.BilinForm.finrank_add_finrank_orthogonal`, `LinearMap.det`, `LinearMap.trace`, `Matrix`,
   `Polynomial` (with `Polynomial.roots` and Vieta's formulas), `Polynomial.finite_mahlerMeasure_le`
   (bounded degree and Mahler measure over `ℤ`),
-  `Polynomial.mahlerMeasure_eq_leadingCoeff_mul_prod_roots`, `Submodule.IsLattice`, Nakayama's lemma.
+  `Polynomial.mahlerMeasure_eq_leadingCoeff_mul_prod_roots`, `Submodule.IsFullLattice`, Nakayama's lemma.
 - Galois theory and representations: `Field.absoluteGaloisGroup`, `cyclotomicCharacter`,
   `modularCyclotomicCharacter`, `Representation.ind`, the transfer `MonoidHom.transfer` with
   `MonoidHom.transfer_eq_prod_quotient_orbitRel_zpowers_quot`.
@@ -2576,7 +2576,7 @@ The Weierstrass Hom modules are `TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny
   semisimple `K₀`-algebra `C`, an `O₀`-order `R ⊆ C` contained in a maximal order and a
   finite-dimensional left `C`-module `N`, the full `R`-stable `O₀`-lattices in `N` have finitely many
   orbits under `Aut_C(N)`. Used in R28.5.9.
-- *AdelicAlgebraicGroups*: AA.3.3, “Reduction for reductive subgroups of GL_n”,
+- *AdelicAlgebraicGroups* §3.3, “Reduction for reductive subgroups of GL_n”,
   “Closed-orbit lattice finiteness” and “Rational points on closed orbits”. R28.5.12 constructs
   the arithmetic closed-conjugacy-orbit adapter from these reduction results.
 

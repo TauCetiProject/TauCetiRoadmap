@@ -28,7 +28,7 @@ The carrier is Tau Ceti's `AbelianVariety K` for a field `K` with `[Finite K]`, 
 `𝔽_q` with `q = Nat.card K`; the dimension is `A.dim` and every statement "of dimension `g`"
 carries `A.dim = g`. Nothing here is a new kind of object: the Frobenius is an element of Tau
 Ceti's `End A`, the characteristic polynomial is the one every endomorphism has, the orders are
-`NumberFieldOrder`s of Tau Ceti's orders library or `ℤ`-subalgebras that are `Submodule.IsLattice`
+`NumberFieldOrder`s of Tau Ceti's orders library or `ℤ`-subalgebras that are `Submodule.IsFullLattice`
 in a finite étale `ℚ`-algebra, and Deligne modules are finite free `ℤ`-modules with an
 endomorphism.
 
@@ -92,7 +92,7 @@ for `[L : K] = r` (DWP.1 §1.1 states this for its model of `𝔽_{q^r}`; here f
 `π_A` is an isogeny of degree `q^g` (DWP.1 §1.1), and `π_A ∘ π_A^† = [q]` for the Rosati adjoint
 of any polarization (A6.21), so the Verschiebung `V_A := π_A^† ∈ End A` is independent of the
 polarization and `π_A V_A = V_A π_A = [q]`.
-*Needs:* DWP.1 §1.1; A6.21; A3.9; Tau Ceti `End`, `prod`, `End.baseChange`;
+*Needs:* DeligneWeightsAndPurity §1.1; AbelianSchemesAndArithmeticModuli §A6.21; AbelianSchemesAndArithmeticModuli §A3.9; Tau Ceti `End`, `prod`, `End.baseChange`;
 SchemeAndStackFoundations §0.29 (`qPowerFrobenius` is natural for all `K`-morphisms).
 
 **Checks.**
@@ -131,9 +131,10 @@ restricts to `A[n](K^{sep}) ≃+ A[n](K̄)` for every `n ≥ 1`, powers of `p` i
 `ι` identifies `End (A.baseChange (SeparableClosure K))` with `End (A.baseChange K̄)` as rings,
 compatibly with `End.baseChange` from `End A`. Every `A(K̄)`, `A[n](K̄)` and `End(A_{K̄})` below is
 read through this comparison; its one input is that `K` is perfect.
-*Needs:* DWP.1 §§1.1, 1.5, 1.9; A6.1, A6.10; Mathlib `FiniteField.algEquivExtension`,
-`PerfectField.ofFinite`, `Algebra.IsAlgebraic.isSeparable_of_perfectField`,
-`separableClosure.eq_top_iff`, `IntermediateField.topEquiv`; Tau Ceti `End.baseChange`.
+*Needs:* DeligneWeightsAndPurity §§1.1, 1.5, 1.9; AbelianSchemesAndArithmeticModuli §A6.1, AbelianSchemesAndArithmeticModuli §A6.10; Mathlib
+`FiniteField.algEquivExtension`, `PerfectField.ofFinite`,
+`Algebra.IsAlgebraic.isSeparable_of_perfectField`, `separableClosure.eq_top_iff`,
+`IntermediateField.topEquiv`; Tau Ceti `End.baseChange`.
 
 **Checks.**
 
@@ -169,8 +170,8 @@ CurvesOverFiniteFields 1.1's `IsWeilPolynomial q P_A` and 1.4's `IsWeilSymmetric
 CurvesOverFiniteFields Layer 1 to apply to `P_A`; in particular the real Weil polynomial
 `h_{P_A} := realWeilPolynomial q g P_A` has `P_A(T) = T^g h_{P_A}(T + q/T)` and real roots in
 `[−2√q, 2√q]` (its 1.4).
-*Needs:* DWP.1 §§1.3, 1.4; A6.21; Part II F0.2; Mathlib `Polynomial.reverse`; CurvesOverFiniteFields
-§§1.1, 1.4.
+*Needs:* DeligneWeightsAndPurity §§1.3, 1.4; AbelianSchemesAndArithmeticModuli §A6.21; Part II F0.2; Mathlib `Polynomial.reverse`;
+CurvesOverFiniteFields §§1.1, 1.4.
 
 **Checks.**
 
@@ -190,7 +191,7 @@ each distinct product `∏_{i∈S} α_i` with its signed multiplicity, and the p
 `√q` are exactly the `α_i`, each with coefficient `−(multiplicity)`);
 for `g ≤ 2` the two counts `#A(𝔽_q) = P_A(1)` and `#A(𝔽_{q²}) = P_A(1) P_A(−1)` already determine
 `a_1, a_2` linearly; and `P_{A_L} = P_{A,r}` for `[L : K] = r` (1.1).
-*Needs:* 1.1, 1.2; DWP.1 §1.9; A6.11; CurvesOverFiniteFields §§1.10, 1.11.
+*Needs:* 1.1, 1.2; DeligneWeightsAndPurity §1.9; AbelianSchemesAndArithmeticModuli §A6.11; CurvesOverFiniteFields §§1.10, 1.11.
 
 **Checks.**
 
@@ -250,8 +251,9 @@ untwisted rational form, `H¹(C_{K̄}, ℚ_ℓ) ≅ (V_ℓ J)^∨` with geometri
 polynomial `P_{π_J}`, and InverseGaloisAndArithmeticFundamentalGroups §IG.0.T1, which DWP.1
 imports, its finite level `H¹(C_{K^{sep}}, ℤ/ℓⁿ) ≅ Hom(J[ℓⁿ](K^{sep}), ℤ/ℓⁿ)`; the twisted and
 untwisted forms differ by the twist that the fourth and fifth Checks pin.
-*Needs:* 1.3, 1.4; DWP.1 §§1.1, 1.6, 1.7 (with the InverseGaloisAndArithmeticFundamentalGroups
-§IG.0.T1 comparison they import); SchemeAndStackFoundations §§2.9, 2.11, 3.6; A4.1;
+*Needs:* 1.3, 1.4; DeligneWeightsAndPurity §§1.1, 1.6, 1.7 (with the
+InverseGaloisAndArithmeticFundamentalGroups §IG.0.T1 comparison they import);
+SchemeAndStackFoundations §§2.9, 2.11, 3.6; AbelianSchemesAndArithmeticModuli §A4.1;
 EtaleCohomologyFoundations §F.0.3; JacobianChallenge Layers D–E; FunctionFieldArithmetic §§5.3–5.4.
 
 **Checks.**
@@ -288,7 +290,7 @@ elliptic check, made a theorem against Tau Ceti's declarations); the
 Frobenius `π_E` is `frobeniusIsogeny` under the dictionary; and `L_E = 1 − aT + qT²`, the Euler
 factor of [EllipticCurves](../EllipticCurves/README.md) Layer 3. The dimension-zero variety has
 `P = 1`, `L = 1`, one point over every `L`.
-*Needs:* 1.2, 1.3; A0.2; A6.10; Tau Ceti `WeierstrassCurve.frobeniusTrace`, `pointCount`,
+*Needs:* 1.2, 1.3; AbelianSchemesAndArithmeticModuli §A0.2; AbelianSchemesAndArithmeticModuli §A6.10; Tau Ceti `WeierstrassCurve.frobeniusTrace`, `pointCount`,
 `frobeniusIsogeny`, `AbelianVariety.trivial`, `dim_trivial`.
 
 **Checks.**
@@ -316,7 +318,7 @@ surjective); `IsIsogenous (A.baseChange L) (B.baseChange L)` for every `L`
 `φ ↦ (1/n) g φ f` is a
 `ℚ`-algebra isomorphism `End⁰(B) ≃ End⁰(A)` carrying `π_B` to `π_A`, and `Hom⁰(A, B)` depends
 only on the two classes.
-*Needs:* Tau Ceti `IsIsogeny`, `isogenies`; A3.1, A3.5, A6.1, A6.7.
+*Needs:* Tau Ceti `IsIsogeny`, `isogenies`; AbelianSchemesAndArithmeticModuli §A3.1, AbelianSchemesAndArithmeticModuli §A3.5, AbelianSchemesAndArithmeticModuli §A6.1, AbelianSchemesAndArithmeticModuli §A6.7.
 
 **Checks.**
 
@@ -329,7 +331,7 @@ only on the two classes.
 If `IsIsogenous A B` then `P_A = P_B` (1.1 and A6.11: `V_ℓ f` is an isomorphism intertwining the
 two Frobenii), hence `#A(𝔽_{q^r}) = #B(𝔽_{q^r})` for all `r` (Part II F0.5), `L_A = L_B`, and every
 function of `P_A` in this roadmap is an invariant of the class. The converse is AS Tate.
-*Needs:* 1.1, 1.2, 1.7; A6.11; Part II F0.5.
+*Needs:* 1.1, 1.2, 1.7; AbelianSchemesAndArithmeticModuli §A6.11; Part II F0.5.
 
 **Checks.**
 
@@ -379,8 +381,8 @@ generated by `T_ℓ π_A`; a `ℤ_ℓ`-linear map `φ : T_ℓ A → T_ℓ B` is 
 `V_ℓ A` (A6.21), so `V_ℓ A` is a semisimple `ℚ_ℓ[π_A]`-module and `ℚ_ℓ[π_A] ⊆ End(V_ℓ A)` is a
 product of fields; `charpoly (T_ℓ π_A) = P_A` (A6.11). Geometric Frobenius is `π_A⁻¹` on `V_ℓ A`
 and never enters a statement below.
-*Needs:* 1.2; A4.1, A6.11, A6.21; DWP.1 §1.1; Tau Ceti `TateModule`, `TateModule.map_comp`,
-`TateModule.map_id`.
+*Needs:* 1.2; AbelianSchemesAndArithmeticModuli §A4.1, AbelianSchemesAndArithmeticModuli §A6.11, AbelianSchemesAndArithmeticModuli §A6.21; DeligneWeightsAndPurity §1.1; Tau Ceti `TateModule`,
+`TateModule.map_comp`, `TateModule.map_id`.
 
 **Checks.**
 
@@ -410,7 +412,7 @@ subextension `L ⊆ K^{sep}` with `End(A_L) = End(A_{K^{sep}})`; it exists and i
 unique `d ≥ 1`, which Layer 5 identifies with the geometric extension degree of `P_A`
 (CurvesOverFiniteFields 1.10). Layer 5
 writes `End(A_{K̄})` for `End(A_{K^{sep}})`, the two being identified by 1.2.
-*Needs:* 1.1, 1.2; AS Tate; A3.4, A6.7; Tau Ceti `Hom.baseChange`.
+*Needs:* 1.1, 1.2; AS Tate; AbelianSchemesAndArithmeticModuli §A3.4, AbelianSchemesAndArithmeticModuli §A6.7; Tau Ceti `Hom.baseChange`.
 
 **Checks.**
 
@@ -458,7 +460,7 @@ curve (5.3 below makes this precise). Every other simple `A` has `F` a CM field 
 quadratic over the totally real `ℚ(π_A + V_A)`), as CurvesOverFiniteFields 1.8
 (`isCMField_weilNumberField`) proves on the polynomial side, with its 1.5 for the real-rooted
 irreducibles; the Rosati involution restricts to complex conjugation of `F`.
-*Needs:* 1.3; Part II F1.11, F3.2; A6.14; CurvesOverFiniteFields §§1.5, 1.8.
+*Needs:* 1.3; Part II F1.11, F3.2; AbelianSchemesAndArithmeticModuli §A6.14; CurvesOverFiniteFields §§1.5, 1.8.
 
 **Checks.**
 
@@ -476,7 +478,7 @@ Part II F3.2), and for `L` containing the endomorphism field (2.8) it is `End⁰
 endomorphism algebra tables record, for each `L = 𝔽_{q^r}` with `r ∣ d`, the list of pairs
 `(F_i, D_i)` with `divalg_dim = e_i²`, `center = F_i` and the `inv_v` at `v ∣ p`; Part II F1.11 and
 F3.2 compute every entry.
-*Needs:* 1.7, 2.8; AS Tate, F1.11, F3.2; A6.5, A6.8.
+*Needs:* 1.7, 2.8; AS Tate, F1.11, F3.2; AbelianSchemesAndArithmeticModuli §A6.5, AbelianSchemesAndArithmeticModuli §A6.8.
 
 **Checks.**
 
@@ -568,7 +570,7 @@ hypothesis of Layers 8–9, not an LMFDB column; the LMFDB `simple_distinct` is 
 `simpleFactors A` and `simple_multiplicities` its multiplicities. `dim A = ∑ n_i g_i`. For products:
 `simpleFactors (A × B) = simpleFactors A + simpleFactors B`; for the dual:
 `simpleFactors A^∨ = simpleFactors A` (`P_{A^∨} = P_A`, 1.1).
-*Needs:* 1.1, 1.7, 1.8; Part II F0.2, F3.2, AS Tate; A6.4, A6.5; CurvesOverFiniteFields §1.9.
+*Needs:* 1.1, 1.7, 1.8; Part II F0.2, F3.2, AS Tate; AbelianSchemesAndArithmeticModuli §A6.4, AbelianSchemesAndArithmeticModuli §A6.5; CurvesOverFiniteFields §1.9.
 
 **Checks.**
 
@@ -616,7 +618,7 @@ factor of `P_{A,d}` occurs to exactly its exponent `e` over `𝔽_{q^d}`), knowl
 `av.geometrically_squarefree`; it is stable under further extension (the decomposition has
 stabilized), fails for every supersingular `A` of dimension `≥ 2` (`A_{𝔽_{q^r}} ~ E^g`, 6.3) and for
 `2.2.a_ae` (`A_{𝔽_4} ~ E²`, 5.2) although both are `is_squarefree`.
-*Needs:* 2.8, 3.4, 5.1, 5.2; A6.4, A6.7; CurvesOverFiniteFields §1.10.
+*Needs:* 2.8, 3.4, 5.1, 5.2; AbelianSchemesAndArithmeticModuli §A6.4, AbelianSchemesAndArithmeticModuli §A6.7; CurvesOverFiniteFields §1.10.
 
 **Checks.**
 
@@ -645,7 +647,7 @@ equality iff the two ranks agree). Hence `geometric_extension_degree = d`,
 exponent of the group generated by the root-of-unity ratios, which lie in a number field of degree
 `≤ (2g)!`, so `d ≤ ` the largest order of a root of unity in such a field (CurvesOverFiniteFields
 1.10: the lcm is over finitely many torsion ratios, so `d` is finite).
-*Needs:* 1.2, 2.8, 3.4; A3.4, A6.7; CurvesOverFiniteFields §1.10.
+*Needs:* 1.2, 2.8, 3.4; AbelianSchemesAndArithmeticModuli §A3.4, AbelianSchemesAndArithmeticModuli §A6.7; CurvesOverFiniteFields §1.10.
 
 **Checks.**
 
@@ -722,7 +724,7 @@ equal `p`-rank, slopes and angle rank of `P_A` and `P_B` (6.4 and 6.5: all three
 `P_{A,r}` for one `r`, CurvesOverFiniteFields §§1.6, 1.7, 1.10). Example: over `𝔽_2` the three supersingular classes `1.2.a`, `1.2.ac`,
 `1.2.c` form one twist class with `max_twist_degree = 8` (`(i√2)^8 = (1 + i)^8 = 16`, and no smaller
 power works), while the ordinary classes `1.2.ab`, `1.2.b` form a class of degree `2`.
-*Needs:* 1.4, 5.4; Part II F3.2, AS Tate; A6.7, A6.34; CurvesOverFiniteFields §§1.6, 1.7, 1.10.
+*Needs:* 1.4, 5.4; Part II F3.2, AS Tate; AbelianSchemesAndArithmeticModuli §A6.7, AbelianSchemesAndArithmeticModuli §A6.34; CurvesOverFiniteFields §§1.6, 1.7, 1.10.
 
 **Checks.**
 
@@ -794,7 +796,7 @@ isomorphism on `A[p^∞]`; one of degree a power of `p` preserves the étale hei
 Layer 3. That roadmap states the predicate on `E[p](K^{sep})`, while the pinned
 `WeierstrassCurve.IsSupersingular` is stated on `E[p](AlgebraicClosure K)` (its file records that
 over an imperfect field the two differ); over the finite `K` here they agree by 1.2.
-*Needs:* 1.2; A3.5, A4.5; JacobianChallenge Layer E (duals); EllipticCurves Layer 3.
+*Needs:* 1.2; AbelianSchemesAndArithmeticModuli §A3.5, AbelianSchemesAndArithmeticModuli §A4.5; JacobianChallenge Layer E (duals); EllipticCurves Layer 3.
 
 **Checks.**
 
@@ -821,7 +823,7 @@ Consequences: **`pRank A` = multiplicity of the slope `0`** (the
 criterion `IsOrdinary A ↔ p ∤ coeff g P_A` (its `isOrdinary_iff_not_dvd_coeff`); `p_rank_deficit := g − pRank A` (the LMFDB
 `p_corank`). Isogenous varieties have the same polygon (1.8), and
 `slopes (A × B) = slopes A + slopes B` (CurvesOverFiniteFields 1.6, polygon of a product).
-*Needs:* 1.3, 1.8, 6.1; Part II F1.3 and F1.5; A4.5; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.2.15,
+*Needs:* 1.3, 1.8, 6.1; Part II F1.3 and F1.5; AbelianSchemesAndArithmeticModuli §A4.5; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.2.15,
 R07.2.16; CrystallineCohomology §CR.4.7 (*Slope decomposition on the existing isocrystal carrier*);
 CurvesOverFiniteFields §1.6.
 
@@ -859,7 +861,7 @@ isogeny, base change, products, duals, and inherited by abelian subvarieties and
 (CurvesOverFiniteFields 1.6: slopes of factors). For `g = 1` the three predicates `IsSupersingular E` (this
 layer), EllipticCurves' `E[p](K̄) = 0`, and `p ∣ frobeniusTrace` coincide (6.1, 1.6; the trace criterion of EllipticCurves
 Layer 3).
-*Needs:* 1.6, 3.3, 6.1, 6.2; Part II F3.2; A4.5; CurvesOverFiniteFields §§1.6, 1.7; EllipticCurves Layer 3.
+*Needs:* 1.6, 3.3, 6.1, 6.2; Part II F3.2; AbelianSchemesAndArithmeticModuli §A4.5; CurvesOverFiniteFields §§1.6, 1.7; EllipticCurves Layer 3.
 
 **Checks.**
 
@@ -967,7 +969,7 @@ most `pRank A`; `#A(K)[ℓ^∞] = ℓ^{v_ℓ(P_A(1))}` (the determinant of `π_A
 `T_ℓ π_A − 1` on the `ℤ_ℓ[π_A]`-module `T_ℓ A`, which depends on `A` and not only on its isogeny
 class (two isogenous varieties have different `T_ℓ A ⊆ V_ℓ A` in general: `1.5.ac` below has
 members with `ℤ/4` and with `(ℤ/2)²`).
-*Needs:* 1.2, 6.1; A4.1, A4.5, A6.11.
+*Needs:* 1.2, 6.1; AbelianSchemesAndArithmeticModuli §A4.1, AbelianSchemesAndArithmeticModuli §A4.5, AbelianSchemesAndArithmeticModuli §A6.11.
 
 **Checks.**
 
@@ -1084,7 +1086,7 @@ The acceptance predicate `IsOrder` specializes the full-lattice condition below.
 Let `E` be a commutative `ℚ`-algebra with `[Module.Finite ℚ E] [Algebra.Etale ℚ E]` (equivalently
 `IsReduced E`, since `ℚ` is perfect; Mathlib `IsArtinianRing.equivPi` then gives `E ≅ ∏ F_i` with
 `F_i` number fields). An **order** of `E` is a `Λ : Subalgebra ℤ E` with
-`Submodule.IsLattice ℚ (Subalgebra.toSubmodule Λ)`, ClassicalArithmeticCompletion §7.4's
+`Submodule.IsFullLattice ℚ (Subalgebra.toSubmodule Λ)`, ClassicalArithmeticCompletion §7.4's
 `IntegralOrder.IsOrder`.
 Milestones: every element of an order is integral (`IsIntegral ℤ`); the **maximal order**
 `𝓞_E := integralClosure ℤ E` contains every order and is an order: for an order `Λ` with a
@@ -1105,7 +1107,7 @@ squarefree `P_A` is not: for `P = (T² − T + 2)(T² + T + 2) = T⁴ + 3T² + 4
 `𝓞_E = ℤ[α]²` (and `[ℤ[π, V] : ℤ[π]] = 2`: `disc ℤ[π] = 3136 = 8² · 49`); it does not contain the
 idempotent `(1, 0)`, so it is not a product of orders of the factors).
 *Needs:* ClassicalArithmeticCompletion §§7.4, 7.21, 7.49; Mathlib `integralClosure`, `Algebra.Etale`,
-`IsArtinianRing.equivPi`, `Submodule.IsLattice`; Tau Ceti `NumberFieldOrder`, `index`.
+`IsArtinianRing.equivPi`, `Submodule.IsFullLattice`; Tau Ceti `NumberFieldOrder`, `index`.
 
 **Checks.**
 
@@ -1126,7 +1128,7 @@ The acceptance definitions `IsFractionalIdeal`, `colon`, `multiplierRing`, `IsIn
 `finite_pic` states Picard finiteness.
 
 A **fractional `Λ`-ideal** is a `Λ`-submodule `I ⊆ E` that is a `ℤ`-lattice of `E`
-(`Submodule.IsLattice ℚ I`); `(I : J) := {x ∈ E | x J ⊆ I}` is a fractional ideal when `I, J` are
+(`Submodule.IsFullLattice ℚ I`); `(I : J) := {x ∈ E | x J ⊆ I}` is a fractional ideal when `I, J` are
 (finitely many generators of `J`); the **multiplier ring** `(I : I)` is an overorder of `Λ`
 (Tau Ceti `multiplierRing` in the field case); `I` is **invertible** iff `I (Λ : I) = Λ`, iff `I`
 is locally principal at every maximal ideal of `Λ`, iff `(I : I) = Λ` and `I (Λ : I) = Λ`; the
@@ -1200,7 +1202,7 @@ ring in the class is an overorder of `ℤ[π, V]`**. `ℤ[π, V]` is conjugate s
 with equality iff `V ∈ ℤ[π]`, i.e. iff `q ∈ π ℤ[π]` (`V = q/π`), which holds for `g = 1` (`V = a − π`) and fails for
 `2.2.ad_f` (`[ℤ[π, V] : ℤ[π]] = 2`). Comparison with the elliptic order `End E ⊇ ℤ[π_q]` of
 EllipticCurves Layer 1 and with *Complex multiplication and explicit reciprocity* 5.2 for `g = 1`.
-*Needs:* 1.1, 1.7, 3.3, 3.4, 8.1, 8.2; A6.7; CurvesOverFiniteFields §1.4; Tau Ceti
+*Needs:* 1.1, 1.7, 3.3, 3.4, 8.1, 8.2; AbelianSchemesAndArithmeticModuli §A6.7; CurvesOverFiniteFields §1.4; Tau Ceti
 `discr_eq_index_sq_mul`.
 
 **Checks.**
@@ -1351,6 +1353,77 @@ prime-field hypotheses every overorder is realizable, so this poset is the full 
 - For q=5 and P=T²−2T+5, both overorders ℤ[2i] and ℤ[i] occur.
 - For S=ℤ[2i] the conductor is 2ℤ[i], so ℤ+𝔣_S=S and R+𝔣_S=S; conjugation fixes both orders.
 
+### 8.8 Discriminants of orders in a finite étale `ℚ`-algebra
+
+**API.**
+
+- The discriminant of an order is `Algebra.discr ℤ` of any `ℤ`-basis; the library gives its
+  change under nested orders.
+- Under `E ≅ ∏ F_i` the maximal order has discriminant `∏ disc F_i`.
+- Under `E ≅ ∏ F_i` every order has discriminant `index² · ∏ disc F_i`, product or not.
+
+Let `E` and an order `Λ` of `E` be as in 8.1. `Λ` is a free `ℤ`-module of finite rank, and its
+**discriminant** `disc Λ ∈ ℤ` is `Algebra.discr ℤ b` for a `ℤ`-basis `b` of `Λ`, the determinant
+of the matrix `Algebra.trace ℤ Λ (b_i b_j)`. The library has the following, none of it a target
+here. `disc Λ` does not depend on the basis (Mathlib `Algebra.discr_eq_discr`). Its image in `ℚ`
+is the Gram determinant `det (Algebra.trace ℚ E (b_i b_j))` of the trace form of `E` (Tau Ceti
+`Algebra.algebraMap_regularDiscr` for the inclusion of `Λ` in `E`, with
+`Algebra.regularDiscr_eq_discr` on both sides). It is not `0` (Tau Ceti
+`Algebra.regularDiscr_ne_zero`; `E` is a finite product of fields, hence semisimple). For orders
+`Λ ⊆ Λ'` of `E`, `disc Λ = [Λ' : Λ]² · disc Λ'`, where `[Λ' : Λ] = Nat.card (Λ' ⧸ Λ)` is the
+relative index of the additive groups (Tau Ceti `Subring.regularDiscr_eq_relIndex_sq_mul`, stated
+for subrings of any ring with `ℤ`-bases of one size, with `Algebra.regularDiscr_eq_discr`).
+Milestones:
+
+- **The maximal order of a product.** Let `e : E ≃ₐ[ℚ] (∀ i, F i)` be an isomorphism onto a
+  finite product of number fields (8.1 obtains one from Mathlib `IsArtinianRing.equivPi`). Then
+  `disc 𝓞_E = ∏ i, NumberField.discr (F i)`. Under `e`, `𝓞_E` corresponds to `∏ i, 𝓞 (F i)`
+  (8.1); integral bases of the `𝓞 (F i)`, each placed in its own coordinate, form a `ℤ`-basis of
+  the product; the trace of `E` is the sum of the traces of the factors (Tau Ceti
+  `TauCeti.Algebra.trace_pi`, carried along `e` by Mathlib `Algebra.trace_eq_of_algEquiv`), so
+  the Gram matrix of the trace form of `E` in this basis is block diagonal, with blocks the Gram
+  matrices of the trace forms of the `F i` in the integral bases, whose determinants are the
+  `NumberField.discr (F i)` (Mathlib `NumberField.discr_eq_discr`, with
+  `Algebra.algebraMap_regularDiscr` for `𝓞 (F i)` in `F i`).
+- **Every order.** With `e` as above and every order `Λ` of `E`,
+  `disc Λ = (index Λ)² · ∏ i, NumberField.discr (F i)`, with `index Λ = Nat.card (𝓞_E ⧸ Λ)` as
+  in 8.1: the library formula for `Λ ⊆ 𝓞_E` and the product formula. In particular
+  `|disc Λ| = (index Λ)² · ∏ i, |NumberField.discr (F i)|`. `Λ` need not be a product of orders
+  of the `F i`.
+- **Comparison.** For `E = F` a number field and `Λ` the subalgebra of an `O : NumberFieldOrder F`
+  (8.1), `disc Λ = O.discr` (Tau Ceti
+  `TauCeti.GlobalNumberFields.NumberFieldOrder.discr_eq_discr`), and the formula for every order
+  is Tau Ceti `TauCeti.GlobalNumberFields.NumberFieldOrder.discr_eq_index_sq_mul`.
+
+For `Λ = frobeniusOrder A` the formula for every order is the identity
+`disc ℤ[π, V] = zfv_index² · disc 𝓞_{E_A}` of 8.3.
+
+*Needs:* §8.1; Tau Ceti `Algebra.regularDiscr_eq_discr`, `Algebra.algebraMap_regularDiscr`,
+`Algebra.regularDiscr_ne_zero`, `Subring.regularDiscr_eq_relIndex_sq_mul`,
+`TauCeti.Algebra.trace_pi`, `TauCeti.GlobalNumberFields.NumberFieldOrder.discr`,
+`TauCeti.GlobalNumberFields.NumberFieldOrder.discr_eq_discr`,
+`TauCeti.GlobalNumberFields.NumberFieldOrder.discr_eq_index_sq_mul`; Mathlib `Algebra.discr`,
+`Algebra.discr_eq_discr`, `Algebra.trace_eq_of_algEquiv`, `IsArtinianRing.equivPi`,
+`NumberField.discr`, `NumberField.discr_eq_discr`.
+
+**Checks.**
+
+- For `E = ℚ × ℚ` and `Λ = {(a, b) ∈ ℤ² : a ≡ b mod 2}` with basis `(1, 1)`, `(0, 2)`, the trace
+  is `a + b` and the Gram matrix is `[[2, 2], [2, 4]]`, of determinant `4 = 2² · 1 · 1`, the index
+  being 2. Both projections of `Λ` are `ℤ`, of discriminant 1, so a formula read off the
+  projections, or one assuming `Λ = Λ₁ × Λ₂`, would give 1.
+- For the Frobenius order of 8.1, `ℤ[π, V] = {(a, b) ∈ ℤ[α]² : a ≡ b mod 2}` of index 4 in
+  `ℤ[α]²` with `E ≅ ℚ(√−7)²`: `disc ℤ[π, V] = 4² · (−7) · (−7) = 784`, positive though both
+  field discriminants are negative. With `[ℤ[π, V] : ℤ[π]] = 2`, the library formula for nested
+  orders gives `disc ℤ[π] = 2² · 784 = 3136 = 8² · 49`, the value of 8.1, which is also the
+  discriminant `16 · 4 · (3² − 4 · 4)²` of `T⁴ + 3T² + 4`.
+- For `E = 0` the only order is `0 = 𝓞_E`, with empty basis, discriminant `1` (the determinant
+  of the empty matrix), index 1 and an empty product of field discriminants: `1 = 1² · 1`.
+- For `E = ℚ[ε]/(ε²)`, which is not étale, `Λ = ℤ[ε] ⊆ Λ' = ℤ + ℤ · ε/2` has index 2; the trace
+  of `ε` is 0, the Gram matrices in the bases `1, ε` and `1, ε/2` are both `[[2, 0], [0, 0]]`, and
+  the library formula for nested orders reads `0 = 2² · 0`. The integral closure of `ℤ` contains
+  `ℚ ε` and is not a lattice, so the nonvanishing and the formula for every order need étaleness.
+
 ### Examples
 
 The order ℤ[2i] has index 2, conductor 2ℤ[i], one Picard class and two ideal classes.
@@ -1453,7 +1526,7 @@ depends on; a different `ε` changes `T` by a `p`-adic CM-type twist and the equ
 the functor by an automorphism of the target, so every statement below is independent of `ε`.
 Consequence for `End`: `End A ≅ End(T(A), F)`, an order of `End⁰ A ≅ End_ℚ(T(A) ⊗ ℚ, F)`
 containing `ℤ[π_A, V_A]` (8.3).
-*Needs:* 6.3, 8.3, 9.1; *Abelian schemes and arithmetic moduli* A4.9, A4.10, A5.1; Deligne 1969.
+*Needs:* 6.3, 8.3, 9.1; AbelianSchemesAndArithmeticModuli §A4.9, §A4.10, §A5.1; Deligne 1969.
 
 **Checks.**
 
@@ -1677,7 +1750,7 @@ isomorphism is finite and is the LMFDB's per-class count; the number of isomorph
 principally polarized pairs `(B, λ)` in the class is finite. Howe's criteria for
 simple ordinary classes are consumed through 10.4 in dimension two; no criterion in terms of `P_A`
 alone is claimed in higher dimension.
-*Needs:* 1.7, 7.4, 8.6, 9.4, 10.1; JacobianChallenge Layer E; A2.5, A6.30–A6.33.
+*Needs:* 1.7, 7.4, 8.6, 9.4, 10.1; JacobianChallenge Layer E; AbelianSchemesAndArithmeticModuli §A2.5, AbelianSchemesAndArithmeticModuli §§A6.30–A6.33.
 
 **Checks.**
 
@@ -1706,7 +1779,7 @@ and Weil restrictions are principally polarized surfaces with the stated `P`); t
 is Weil's theorem, stated with its proof outline: `Θ² = 2` and `h⁰(Θ) = 1` make `Θ` a reduced
 connected curve of arithmetic genus `2`, whose components are either one smooth genus-`2` curve or
 two genus-`1` curves meeting transversally in one point.
-*Needs:* 10.2; Part II F3.1d; JacobianChallenge Layer E; A2.4, A6.30–A6.33; Weil 1957.
+*Needs:* 10.2; Part II F3.1d; JacobianChallenge Layer E; AbelianSchemesAndArithmeticModuli §A2.4, AbelianSchemesAndArithmeticModuli §§A6.30–A6.33; Weil 1957.
 
 **Checks.**
 
@@ -1813,7 +1886,7 @@ subvarieties, A6.3), and since `η` is fixed by the Rosati involution of `λ` (`
 argument. For `g = 2` it is the case `h = (x − s)(x − t)`, `|s − t| = 1`, of a class `E_1 × E_2`
 with `E_1 ≁ E_2`, the first exclusion of HNR Theorem 2.1 (p. 5), which their proof in §5 (p. 10)
 attributes to Serre.
-*Needs:* 1.1, 1.3, 10.3; A3.9, A6.3, A6.21; Mathlib `Polynomial.resultant`; HNR Theorem 2.1 and
+*Needs:* 1.1, 1.3, 10.3; AbelianSchemesAndArithmeticModuli §A3.9, AbelianSchemesAndArithmeticModuli §A6.3, AbelianSchemesAndArithmeticModuli §A6.21; Mathlib `Polynomial.resultant`; HNR Theorem 2.1 and
 §5 only for the comparison at `g = 2`.
 
 **Checks.**
@@ -1942,6 +2015,10 @@ CurvesOverFiniteFields is a supplier (its Layer 1, 2.3 and 3.4), not a consumer:
 polynomial predicate for `q = p` and `q = p²` by polynomial identities, and the agreement for every
 `q = p^r` on the traces that occur is 6.3 here (through Waterhouse's list, 4.6); that roadmap
 consumes neither.
+
+ComplexMultiplicationAndExplicitReciprocityPartII uses the formula of 8.8 in its 12.1 and 12.4: the
+discriminant of the centre of the endomorphism ring of a CM point, an order in a finite product
+of CM fields that need not be a product of orders, is `(index)² · ∏ |disc K_i|` in absolute value.
 
 ## Worked examples
 
@@ -2270,7 +2347,7 @@ DWP.1 §1.4, for which the second has only the Riemann hypothesis for all smooth
   R28.5.1).
 - Linear algebra: `LinearMap.charpoly`, `Matrix.charpoly`, `Module.End.IsSemisimple`,
   `Module.finrank`, `Module.Free`, `Module.Finite`, `AddCommGroup.equiv_directSum_zmod_of_finite`,
-  `Submodule.IsLattice`, `Submodule.span`, `FractionalIdeal`, `ClassGroup`, `IsDedekindDomain`,
+  `Submodule.IsFullLattice`, `Submodule.span`, `FractionalIdeal`, `ClassGroup`, `IsDedekindDomain`,
   `IsLocalization.AtPrime`, `Ideal.IsMaximal`, `IsArtinianRing.equivPi`,
   `IsArtinianRing.isField_of_isReduced_of_isLocalRing`.
 - Number fields: `NumberField`, `𝓞 K`, `NumberField.discr`, `InfinitePlace`, `IsReal`,
@@ -2311,6 +2388,10 @@ DWP.1 §1.4, for which the second has only the Riemann hypothesis for all smooth
   group law, base change, splitting, quaternion classes, the real Brauer group, Wedderburn,
   Skolem–Noether, centralizers, degree and index.
 - `TauCeti.NumberTheory.NumberField.ComplexConjugation.CMField`: CM fields and their involution.
+- `TauCeti.RingTheory.Discriminant.Regular`: `Algebra.regularDiscr_eq_discr`,
+  `Algebra.algebraMap_regularDiscr`, `Algebra.regularDiscr_ne_zero`,
+  `Subring.regularDiscr_eq_relIndex_sq_mul`; `TauCeti.RingTheory.NormTrace.Pi`:
+  `TauCeti.Algebra.trace_pi` (used in 8.8).
 
 ### From supplier roadmaps
 
@@ -2449,8 +2530,8 @@ DWP.1 §1.4, for which the second has only the Riemann hypothesis for all smooth
   algebra in this roadmap is `invMap` composed with this comparison at the completion.
 - From [ClassicalArithmeticCompletion](../ClassicalArithmeticCompletion/README.md) §7.4 and
   §7.21: `IntegralOrder.IsOrder Λ` (a `ℤ`-subalgebra of a finite-dimensional `ℚ`-algebra that
-  is `Submodule.IsLattice ℚ`) and `IntegralOrder.IsMaximalOrder`. Layer 8 states its
-  étale-algebra theorems with the hypothesis `Submodule.IsLattice ℚ (Subalgebra.toSubmodule Λ)`
+  is `Submodule.IsFullLattice ℚ`) and `IntegralOrder.IsMaximalOrder`. Layer 8 states its
+  étale-algebra theorems with the hypothesis `Submodule.IsFullLattice ℚ (Subalgebra.toSubmodule Λ)`
   spelled out, which is that predicate. §7.49 *One trace-dual lattice bounds every overorder*: for
   an order `Λ` with a `ℚ`-basis `e_i ∈ Λ` and `r := det(Tr(e_i e_j)) ≠ 0`, every overorder of `Λ`
   lies in `r⁻¹ ∑_i ℤ e_i`; 8.1 consumes it for the finiteness of `𝓞_E` and of the overorders.

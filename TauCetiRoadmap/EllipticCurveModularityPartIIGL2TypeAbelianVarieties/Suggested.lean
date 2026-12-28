@@ -1,7 +1,7 @@
 import Mathlib
 import TauCeti.AlgebraicGeometry.AbelianVariety.End.Basic
 import TauCeti.AlgebraicGeometry.AbelianVariety.Product
-import TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny
+import TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny.Basic
 import TauCeti.AlgebraicGeometry.AbelianVariety.TangentSpace
 
 /-!

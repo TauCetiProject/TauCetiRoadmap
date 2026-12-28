@@ -1,13 +1,13 @@
 module
 
 public import Mathlib
-public import TauCeti.GroupTheory.Coxeter.Geometric
+public import TauCeti.GroupTheory.Coxeter.Geometric.Basic
 public import TauCeti.GroupTheory.Coxeter.Graph
 public import TauCeti.LinearAlgebra.RootSystem.Coxeter.DynkinType
 public import TauCeti.LinearAlgebra.RootSystem.Coxeter.Presentation
 public import TauCeti.LinearAlgebra.RootSystem.Inversions.Basic
 public import TauCeti.LinearAlgebra.RootSystem.FiniteType.Classification
-public import TauCeti.LinearAlgebra.RootSystem.HighestRoot
+public import TauCeti.LinearAlgebra.RootSystem.HighestRoot.Basic
 public import TauCeti.LinearAlgebra.RootSystem.RootLength
 
 /-!

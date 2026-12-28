@@ -1,34 +1,48 @@
-<!--tauceti-status:v1 {"roadmap":"SpecialFunctionsLame","to_sha":"1b93b9e6a15c1cfd5c5d717ba8b86c513806ba1b","ts":"2026-12-05T16:52:09Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"continuity and 2K-periodicity of the potential, the Hill normalization, the complex singular points, and the Weierstrass form (1.3)","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"}],"readme_sha":"556a66ee9a55696259b34f242adb73ff460eee9929020f201411a28172733f38","roadmap":"SpecialFunctionsLame","to_sha":"1b93b9e6a15c1cfd5c5d717ba8b86c513806ba1b"}-->
+<!--tauceti-status:v1 {"roadmap":"SpecialFunctionsLame","to_sha":"4439b07132087ce79efeeea6c9398909eb6a6baf","ts":"2026-12-22T12:04:06Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"the complex singular points (1.1), a solution-level trigonometric form (1.2), and the Weierstrass form (1.3)","state":"partial"},{"id":"Layer 2","remaining":"the eigenvalue families a^m, b^m with reality, simplicity and growth (2.1); Hill's eigenvalues and the interlacing (2.2)","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","remaining":"identification with a^j_n, b^j_n and the 2n+1 total (4.1), type-u matrix (4.2), zeros on K to K+iK' (4.3), second solution and DLMF-indexed duality (4.4)","state":"partial"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"}],"readme_sha":"556a66ee9a55696259b34f242adb73ff460eee9929020f201411a28172733f38","roadmap":"SpecialFunctionsLame","to_sha":"4439b07132087ce79efeeea6c9398909eb6a6baf"}-->
 # Status: SpecialFunctionsLame
 
-This file documents the status of the SpecialFunctionsLame roadmap up until `1b93b9e` (2026-12-05T16:52:09Z). There may have been subsequent updates.
+This file documents the status of the SpecialFunctionsLame roadmap up until `4439b07` (2026-12-22T12:04:06Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Only Layer 1 has begun. Lamé's coefficient is defined with its symmetries, and Dassios's form of the equation is proved. Periodicity, the Hill normalization and the Weierstrass form are still open, and nothing from the eigenvalues onward (Layers 2–6) has started.
+**At a glance.** Layer 4 is the most advanced, and partial: eigenvalues are counted per type, the real zeros are fully described and the duality `k ↔ k′` holds for polynomials, but nothing yet ties them to the Layer 2 eigenvalues `a^m_n`, `b^m_n`, which have not been enumerated. Layer 1 lacks only its complex-analytic parts. Lamé functions (Layer 3), Hermite's solution (Layer 5) and ellipsoidal harmonics (Layer 6) have not begun.
 
 ### Named results
 
-- **Dassios's form of Lamé's equation** — if `E` is a `C²` solution of Dassios's equation (2.63) on `(−h₃, h₃)` with `0 < h₃ < h₂`, then `E(h₃ sn(z, k))` with `k = h₃/h₂` solves Lamé's equation with `h = B/h₂²` on `(−K, K)`. This is the bridge from ellipsoidal coordinates that Layer 6 will use ([`lame_dassios_form`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Lame/Basic.html#TauCeti.lame_dassios_form)).
-- **The trigonometric form of Lamé's equation** — with `φ = π/2 − am(z, k)`, the Jacobi-form left side for `w(z) = W(φ)` equals the left side of DLMF 29.2.4. It is proved pointwise only, as an identity of expressions, with no solution-level corollary yet ([`lame_jacobi_form_eq_trigonometric_form`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Lame/Basic.html#TauCeti.lame_jacobi_form_eq_trigonometric_form)).
+- **The eigenvalues of each type** — for `k ≠ 0`, `k² < 1` and order `n = 2m + s + c + d`, exactly `m + 1` distinct real values `h` admit a Lamé polynomial of type `(s, c, d)`. Each one admits a single polynomial up to a factor, and it is of one type only ([`exists_strictMono_range_eq_setOf_isLamePolynomial`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Lame/Polynomial.html#TauCeti.exists_strictMono_range_eq_setOf_isLamePolynomial), [`IsLamePolynomial.type_eq`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Lame/Polynomial.html#TauCeti.IsLamePolynomial.type_eq)).
+- **Stieltjes' theorem on the zeros of Lamé polynomials** — for `0 < k < 1`, the polynomial part `P` has `deg P` simple real zeros in `(0, 1) ∪ (1, k⁻²)`. As many of them lie in `(0, 1)` as the Lamé polynomial has zeros in `(0, K)`, and they satisfy Stieltjes' equations (DLMF 29.12.13) ([`lamePolynomial_zeros`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Lame/Zeros.html#TauCeti.lamePolynomial_zeros)).
+- **Stieltjes' electrostatic interpretation** — on the region of DLMF 29.12.12, the product `g` of 29.12.11 attains its maximum at the zeros of `P` and nowhere else ([`lamePolynomial_zeros_maximize`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Lame/Electrostatic.html#TauCeti.lamePolynomial_zeros_maximize)).
+- **The duality of Lamé polynomials** — substituting `ξ ↦ (1 − k′²ξ)/k²` swaps the type factors `sn` and `dn` and sends eigenvalue `h` to `n(n + 1) − h` ([`IsLamePolynomial.comp_complementary`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Lame/Duality.html#TauCeti.IsLamePolynomial.comp_complementary)). Hence the `i`-th smallest eigenvalue of a type and the `i`-th largest of the dual type sum to `n(n + 1)` ([`lame_eigenvalue_add_eigenvalue_rev`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Lame/Duality.html#TauCeti.lame_eigenvalue_add_eigenvalue_rev)).
+- **The four boundary problems** — for `k² < 1`, each of `w_I′(K; h)`, `w_II′(K; h)`, `w_I(K; h)`, `w_II(K; h)` vanishes exactly when Lamé's equation has a nonzero solution of the matching parity and period or antiperiod `2K`, for example [an even solution of period `2K`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Lame/BoundaryProblems.html#TauCeti.deriv_hillWI_lamePotential_eq_zero_iff).
 
 ### Notable definitions and infrastructure
 
-- **The Lamé potential** `Q(x) = −ν(ν + 1) k² sn²(x, k)` ([`lamePotential`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Lame/Basic.html#TauCeti.lamePotential)). This makes Lamé's equation a Hill equation `w″ + (h + Q)w = 0`, the shape in which the later layers will consume SpecialFunctionsMathieu. It is proved [even](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Lame/Basic.html#TauCeti.lamePotential_even) for every real `k` and [symmetric about `K`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Lame/Basic.html#TauCeti.lamePotential_legendreK_sub) for `k² < 1`. These are the two parities that Layer 2's four boundary problems rest on.
-- **A pointwise second-order chain rule** ([`hasDerivAt_deriv_comp`](https://taucetiproject.org/docs/TauCeti/Analysis/Calculus/Deriv/Second.html#TauCeti.hasDerivAt_deriv_comp)), the engine behind every change of variable in 1.2. The Jacobi-function side gained the derivative of `cn dn` in terms of `sn` and the bound `sn ∈ (−1, 1)` on `(−K, K)`.
+- **The Lamé polynomial operator** ([`lamePolynomialOperator`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Lame/Polynomial.html#TauCeti.lamePolynomialOperator)) makes `P` an eigenvector exactly when `sn^s cn^c dn^d P(sn²)` is a Lamé polynomial.
+- **Three-term operators and their Jacobi matrices**. For an operator acting on coefficients by a three-term rule, the roots of the truncated matrix's characteristic polynomial are exactly its polynomial eigenvalues ([`eval_charpoly_jacobiMatrix_eq_zero_iff_exists_polynomial`](https://taucetiproject.org/docs/TauCeti/RingTheory/Polynomial/ThreeTermRecurrence/Operator.html#TauCeti.eval_charpoly_jacobiMatrix_eq_zero_iff_exists_polynomial)). It drives the exact count.
+- **The Hill normalization**. Rescaling by `2K/π` turns Lamé's equation into Hill's equation for a continuous, `π`-periodic potential, with eigenvalue `(2K/π)² h` ([`isHillSolution_lameHillPotential_iff`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Lame/Basic.html#TauCeti.isHillSolution_lameHillPotential_iff)).
 
 ### Roadmap coverage
 
-Layer 1 is partial. In 1.1, the potential, its evenness and its symmetry about `K` are in place, as is the check that it vanishes at `k = 0`. The bundled `lamePotential_periodic` (continuity and `2K`-periodicity) is not, nor is the Hill normalization `lameHillPotential_spec`, nor the singular points in the complex plane. In 1.2, Dassios's form is done and the trigonometric form is done pointwise. The algebraic (Heun) form, which the roadmap consumes from SpecialFunctionsHeun, is not recorded here. 1.3, the Weierstrass form, is untouched. Layers 2 through 6 (the eigenvalues, Lamé functions, Lamé polynomials, Hermite's solution and the finite-gap property, ellipsoidal harmonics) are untouched.
+**Layer 1 is partial.** Periodicity, the Hill normalization, the Heun form and Dassios's form are done; missing are the regular singular points in the complex plane (1.1), a solution-level trigonometric form (only the pointwise identity exists), and the Weierstrass form (1.3).
+
+**Layer 2 is partial.** Only the four boundary characterizations are there; missing are the eigenvalues `a^m_ν`, `b^m_ν` with their reality, simplicity and growth, Hill's eigenvalues and the interlacing.
+
+**Layer 4 is partial.**
+- In 4.1, the count per type, uniqueness and disjointness across types are done. Missing are the `2n + 1` total as a theorem, the identification with `a^j_n`, `b^j_n` via Table 29.12.1, and the doubly periodic extension.
+- 4.2 lacks the type-`u` matrix of DLMF 29.15.2 and its Fourier series.
+- 4.3 is done except the matching of zeros in `(1, k⁻²)` with the segment from `K` to `K + iK′`.
+- In 4.4, the duality is proved for polynomials, type by type. Missing are the second solution, the imaginary transformation in `z`, and the duality in DLMF's `a^m_n`, `b^m_n` indexing.
+
+**Layers 3, 5 and 6 are untouched.**
 
 ## The frontier
 
-- **Periodicity of the potential (1.1)** — continuity and `2K`-periodicity of `lamePotential ν k` for `0 < k < 1`, bundled with the parities already proved. Per the README, this follows from Tau Ceti's antiperiodicity of `sn`.
-- **The Hill normalization (1.1)** — `lameHillPotential` with `Q̃(x) = (2K/π)² Q(2Kx/π)` continuous and `π`-periodic, and the equivalence of solutions with `λ = (2K/π)² h`. Every application of SpecialFunctionsMathieu in Layer 2 goes through this rescaling.
-- **The Weierstrass form (1.3)** — the constants `e₁ > e₂ > e₃` and the translation `Λ(u) = w(2Ku + iK′)` with `B = (2K)²(ν(ν + 1)(1 + k²)/3 − h)`. This needs the relation between `sn` and `℘` from SpecialFunctionsJacobiElliptic 7.1, and also 2.1 and 3.4 there.
-- **The four boundary problems (2.1)** — the eigenvalues `a^m_ν`, `b^m_ν` as roots of `w_I′(K)`, `w_II′(K)`, `w_I(K)`, `w_II(K)`. This needs the separated Sturm–Liouville problems of SpecialFunctionsMathieu 3.1 as well as the Hill normalization.
-- **Singular points in the complex plane (1.1)** — regular singular points at `2pK + (2q + 1)iK′` with exponents `−ν` and `ν + 1`. This waits on the poles of the complex `sn` from SpecialFunctionsJacobiElliptic 2.3.
+- **The four eigenvalue families (2.1)**: enumerate the roots of `w_I′(K; ·)` and its siblings as `a^{2m}`, `a^{2m+1}`, `b^{2m+1}`, `b^{2m+2}`, and prove they are real and simple and tend to infinity. This needs the separated Sturm–Liouville problems of SpecialFunctionsMathieu 3.1. It blocks Layers 3 and 4.
+- **The identification in 4.1 and the duality in DLMF form (4.4)**: match each type's eigenvalues with `a^j_n`, `b^j_n` by parity and zero count (Table 29.12.1); the type-by-type duality then becomes DLMF 29.3.7–29.3.8.
+- **The type-`u` matrix (4.2)**: specialise the Jacobi-matrix theorem to DLMF 29.15.2 and its roots `H_m = 2a^{2m}_{2n} − ν(ν + 1)k²`.
+- **The zeros on `K` to `K + iK′` (4.3)** and **the second solution (4.4)**: both need Lamé polynomials as functions of complex `z`.
+- **The Weierstrass form (1.3)**: the constants `e₁ > e₂ > e₃` and the translation `Λ(u) = w(2Ku + iK′)`. This needs SpecialFunctionsJacobiElliptic 2.1, 3.4 and 7.1.

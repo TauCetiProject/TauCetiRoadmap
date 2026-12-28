@@ -1,6 +1,7 @@
 module
 
 public import Mathlib
+public import TauCeti.Analysis.ODE.Gronwall.Integrable
 public import TauCeti.Analysis.ODE.DysonSeries
 public import TauCeti.Analysis.ODE.GlobalSolution
 public import TauCeti.Analysis.ODE.Gronwall

@@ -1,0 +1,36 @@
+<!--tauceti-status:v1 {"roadmap":"ConvolutionLayersAdjointsAndSpectra","to_sha":"ab545a05a8f149e6a5c012f878b38163c490dc31","ts":"2026-12-23T15:06:22Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"}],"readme_sha":"3a9414d32ac9fea49a1b533d58985fc20a1157b27a5bd7de52aeb73b7f318425","roadmap":"ConvolutionLayersAdjointsAndSpectra","to_sha":"ab545a05a8f149e6a5c012f878b38163c490dc31"}-->
+# Status: ConvolutionLayersAdjointsAndSpectra
+
+This file documents the status of the ConvolutionLayersAdjointsAndSpectra roadmap up until `ab545a0` (2026-12-23T15:06:22Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Every milestone of the roadmap is proved. That covers the convolution layer's adjoint, gradients and parity theorem (Layer 1), the Fourier spectrum of circular convolution (Layer 2), both norm bounds for zero-padded layers (Layer 3) and max pooling (Layer 4). What is left is a handful of the README's worked checks and topics that the README places outside its scope.
+
+### Named results
+
+- **The adjoint of a convolution layer is the transposed convolution.** For every stride (zero included), padding, kernel and output size, pairing the layer's output with an array equals pairing the image with the transposed convolution of that array ([`conv2d_adjoint`](https://taucetiproject.org/docs/TauCeti/Analysis/NeuralNetwork/Conv2d/Basic.html#TauCeti.conv2d_adjoint)).
+- **Same padding and the parity of the kernel.** With all sizes and channel numbers positive, every same-padded stride-one layer has the same-padded flipped convolution as its adjoint exactly when the kernel size is odd. The "only if" direction has no counterpart in the prior formalizations the roadmap credits ([`conv2d_same_adjoint_iff_odd`](https://taucetiproject.org/docs/TauCeti/Analysis/NeuralNetwork/Conv2d/SamePadding.html#TauCeti.conv2d_same_adjoint_iff_odd)).
+- **The singular values of circular convolution (Sedghi, Gupta and Long).** On `ℤ/n × ℤ/n'`, the characteristic polynomial of `MᵀM` is the product over the `n n'` frequencies of the characteristic polynomials of `PᴴP` for the `O × C` symbol matrices. So the squared singular values are, with multiplicity, the union of those of the symbols ([`charpoly_transpose_mul_circularConvMatrix`](https://taucetiproject.org/docs/TauCeti/Analysis/NeuralNetwork/Conv2d/Circular.html#TauCeti.charpoly_transpose_mul_circularConvMatrix)). Its consequence that the ℓ² operator norm is the largest symbol norm is [`l2_opNorm_circularConvMatrix`](https://taucetiproject.org/docs/TauCeti/Analysis/NeuralNetwork/Conv2d/Circular.html#TauCeti.l2_opNorm_circularConvMatrix).
+- **The ℓ² bound of a zero-padded layer by a circular convolution.** For positive stride, any padding and any output size, the layer is bounded in ℓ² by the largest symbol norm of its kernel wrapped onto any torus with `n ≥ h + kh − 1` and `n' ≥ w + kw − 1` ([`sum_sq_conv2d_le`](https://taucetiproject.org/docs/TauCeti/Analysis/NeuralNetwork/Conv2d/Torus.html#TauCeti.sum_sq_conv2d_le)).
+- **Max pooling is differentiable almost everywhere, whatever the tie-breaking.** For any rule that picks a maximizer in each window, with no measurability assumed, the 0/1 selection map is the derivative at Lebesgue-almost every input ([`ae_hasFDerivAt_maxPool`](https://taucetiproject.org/docs/TauCeti/Analysis/NeuralNetwork/MaxPool/Deriv.html#TauCeti.ae_hasFDerivAt_maxPool)).
+
+### Notable definitions and infrastructure
+
+- **The layer and its transpose.** [`conv2d`](https://taucetiproject.org/docs/TauCeti/Analysis/NeuralNetwork/Conv2d/Basic.html#TauCeti.conv2d) and [`convTranspose2d`](https://taucetiproject.org/docs/TauCeti/Analysis/NeuralNetwork/Conv2d/Basic.html#TauCeti.convTranspose2d) are defined for every stride, padding and output size, with the output size left free. This is why none of the Layer 1 and Layer 3 theorems depends on a size formula.
+- **The circular convolution matrix and its symbols.** [`circularConvMatrix`](https://taucetiproject.org/docs/TauCeti/Analysis/NeuralNetwork/Conv2d/Circular.html#TauCeti.circularConvMatrix) and [`convSymbol`](https://taucetiproject.org/docs/TauCeti/Analysis/NeuralNetwork/Conv2d/Circular.html#TauCeti.convSymbol), together with the [two-dimensional Fourier matrix](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/ZMod/Product.html#TauCeti.fourierMatrix2), give the [block diagonalization](https://taucetiproject.org/docs/TauCeti/Analysis/NeuralNetwork/Conv2d/Circular.html#TauCeti.circularConvMatrix_mul_kronecker_fourier) that both spectral theorems rest on.
+- **Moving a layer onto a torus.** [`embedKernel`](https://taucetiproject.org/docs/TauCeti/Analysis/NeuralNetwork/Conv2d/Torus.html#TauCeti.embedKernel) wraps a kernel onto `ZMod n × ZMod n'`. This lets a zero-padded layer be compared with a circular one, and so lets the spectral theory of Layer 2 bound it.
+
+### Roadmap coverage
+
+All four layers are done. Layer 1 has the adjoint (1.1), the [gradients](https://taucetiproject.org/docs/TauCeti/Analysis/NeuralNetwork/Conv2d/Gradient.html#TauCeti.fderiv_conv2dLayer) (1.2) and the parity theorem (1.3). Layer 2 has the Fourier block diagonalization (2.1), the singular values (2.2) and the operator norm (2.3), for arbitrary channel numbers on a rectangular torus. Layer 3 has the [sup-norm operator norm](https://taucetiproject.org/docs/TauCeti/Analysis/NeuralNetwork/Conv2d/SupNorm.html#TauCeti.norm_conv2d_le_and_attained), attained when some output window lies inside the image (3.1), and the ℓ² bound by `σ` (3.2). The earlier gap in 3.2, the passage from the comparison with circular cross-correlation to the symbol bound, closed once 2.3 landed. Layer 4 has the derivative off ties (4.1), the almost-everywhere statement (4.2), and both Lipschitz constants (4.3): 1 in the sup norms, and a least squared ℓ² constant equal to the largest window overlap ([`isLeast_sum_sq_maxPool_sub_maxPool`](https://taucetiproject.org/docs/TauCeti/Analysis/NeuralNetwork/MaxPool/Basic.html#TauCeti.isLeast_sum_sq_maxPool_sub_maxPool)).
+
+## The frontier
+
+- **No roadmap milestone remains.** Every target from 1.1 through 4.3 is in the tree under the name the README gives it.
+- **A few worked checks.** Most of the README's checks are now examples, including the counterexample with the conjugate sign convention, the two-channel kernel with `MᵀM` eigenvalues `2, 2, 0, 0` and norm `√2`, and the non-differentiability of max pooling at a tie. A search of the example files found no example showing that `s ≥ 1` is needed in 3.2, and none of the `q = 4` overlap example for stride-one `2 × 2` pooling. These are optional illustrations, not milestones.
+- **Beyond the roadmap's scope.** Dilated, grouped and depthwise-separable convolutions as separate objects, average pooling, projecting a layer onto an operator-norm ball (Sedghi, Gupta and Long, §3), and the Clarke Jacobian of max pooling are explicitly not treated. Each would need a new roadmap, not a continuation of this one.

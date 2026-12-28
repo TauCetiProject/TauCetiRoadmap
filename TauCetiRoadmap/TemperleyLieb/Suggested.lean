@@ -1,7 +1,7 @@
 import Mathlib
 import TauCeti.QuantumGroups.QuantumInteger.Chebyshev
 import TauCeti.Combinatorics.PlanarMatching.Basic
-import TauCeti.Algebra.TemperleyLieb.Trace
+import TauCeti.Algebra.TemperleyLieb.Trace.Basic
 import TauCeti.Algebra.Cellular.Basic
 
 /-!

@@ -1,5 +1,5 @@
 import Mathlib
-import TauCeti.KnotTheory.Grid.Homology.Bigraded
+import TauCeti.KnotTheory.Grid.Homology.Bigraded.Basic
 import TauCeti.KnotTheory.Grid.Homology.HatBigrading
 import TauCeti.KnotTheory.Grid.Move.Components
 import TauCeti.KnotTheory.Grid.Move.Tau
@@ -14,14 +14,16 @@ import TauCeti.LowDimTopology.Plumbing.EdgeBlowUp
 The roadmap is `README.md`; this file is not the roadmap. It states, against the pinned Mathlib
 and Tau Ceti, the headline theorems of the roadmap that are statable on the native carriers:
 invariance of the grid homologies `GH⁻` and `GĤ` of a knot grid under grid moves, as bigraded
-modules (Layer 3, §3.5), the bound `|τ(K)| ≤ u(K)` and the Milnor conjecture for grid knots
-(Layer 3, §3.7), and invariance of the characteristic-two lattice homology of a negative-definite
-plumbing under the two genus-zero `(-1)`-blow-ups of valence at most two (Layer 4, §4.1, after
+modules (Layer 3, §3.5), and invariance of the characteristic-two lattice homology of a
+negative-definite plumbing under the two genus-zero `(-1)`-blow-ups of valence at most two (Layer 4, §4.1, after
 Némethi, arXiv:0709.0841, Proposition 3.4.2 and Remark 3.4.3(a)).
 
 The Alexander-graded invariance of `GH⁻` and the invariance of `τ` under grid moves are proved at
 the Tau Ceti pin, as `TauCeti.GridDiagram.IsKnot.unblockedHomologyIsomorphic_of_movesTo` and
-`TauCeti.GridDiagram.IsKnot.tau_eq_of_movesTo`, and are not restated here.
+`TauCeti.GridDiagram.IsKnot.tau_eq_of_movesTo`, and so are the bound `|τ(K)| ≤ u(K)` and the
+Milnor conjecture for grid knots (§3.7), as
+`TauCeti.GridLink.IsKnot.natAbs_tau_le_unknottingNumber` and
+`TauCeti.GridLink.unknottingNumber_toGridLink_torusLink`; none of them is restated here.
 The fully blocked homology `GH̃` is not an invariant of the knot; its relation
 `GH̃(G) ≅ GĤ(K) ⊗ W^⊗(n−1)` to `GĤ` is a target of README §3.5, not a headline.
 
@@ -32,8 +34,10 @@ Headline theorems that are not statable at the pins, and the missing carrier of 
 * `χ(GĤ(K)) = Δ_K(t)` (§3.4): Tau Ceti's Alexander polynomial `TauCeti.KnotTheory.alexander` is
   defined on Seifert matrices, and no Seifert matrix or Alexander polynomial of a grid knot
   exists at the pin;
-* `|τ(K)| ≤ g_s(K)` (§3.10): no map from grid knots to smooth knots, on which Tau Ceti's slice
-  genus `TauCeti.sliceGenus` is defined;
+* `|τ(K)| ≤ g_s(K)` and the torus values `2τ(T_{p,q}) = (p − 1)(q − 1)` (§3.10): no map from grid
+  knots to smooth knots, on which Tau Ceti's slice genus `TauCeti.sliceGenus` and torus knots
+  `TauCeti.torusKnot` are defined; the resulting `g_s(T_{p,q}) = (p − 1)(q − 1)/2` is
+  GeometricTopology §6.6's theorem;
 * the invariance of the filtered quasi-isomorphism type of the Alexander-filtered grid complex
   (§3.13): no filtered chain homotopy equivalence at the pins;
 * Cromwell's theorem (§2.2): no map from grid diagrams to links in `S³`;
@@ -64,7 +68,7 @@ def BigradedUnblockedHomologyIsomorphic {n m : ℕ} {G : TauCeti.GridDiagram n}
   letI := hG.unblockedHomologyModule K
   letI := hG'.unblockedHomologyModule K
   ∃ e : G.unblockedHomology K ≃ₗ[K[X]] G'.unblockedHomology K,
-    TauCeti.LinearMap.IsHomogeneous e.toLinearMap
+    LinearMap.IsHomogeneous e.toLinearMap
       (hG.toOddComponentGridDiagram.bigradedUnblockedHomologyGrading K).piece
       (hG'.toOddComponentGridDiagram.bigradedUnblockedHomologyGrading K).piece 0
 
@@ -94,28 +98,10 @@ theorem simplyBlockedHomology_equiv_of_movesTo {n m : ℕ} {G : TauCeti.GridDiag
         (ModuleCat.restrictScalars
           (MvPolynomial.C : K →+* MvPolynomial {c : Fin m // c ≠ i'} K)).obj
           ((G'.simplyBlockedComplex K i').homology ()),
-      TauCeti.LinearMap.IsHomogeneous e.toLinearMap
+      LinearMap.IsHomogeneous e.toLinearMap
         (hG.toOddComponentGridDiagram.bigradedHatHomologyGrading K i).piece
         ((h.isKnot_iff.mpr hG).toOddComponentGridDiagram.bigradedHatHomologyGrading K i').piece
         0 := by
-  sorry
-
-/-- **`τ` bounds the unknotting number.** For a grid knot `L` and a field `K` of characteristic
-two, `|τ(L)| ≤ u(L)`, where the unknotting number `u(L)` is the least number of crossing changes,
-each a cross-commutation of presenting grid diagrams, that turn `L` into the unknot
-(Ozsváth–Stipsicz–Szabó, *Grid Homology for Knots and Links*, Corollary 6.1.8). -/
-theorem natAbs_tau_le_unknottingNumber {L : TauCeti.GridLink} (hL : L.IsKnot)
-    (K : Type*) [Field K] [CharP K 2] :
-    ((hL.tau K).natAbs : ℕ∞) ≤ L.unknottingNumber := by
-  sorry
-
-/-- **The Milnor conjecture for grid knots.** If `p + 1` and `q + 1` are coprime, the knot
-presented by the standard grid `torusLink p q` of the `(p + 1, q + 1)` torus knot has unknotting
-number `p q / 2`, that is `(P - 1)(Q - 1) / 2` for `P = p + 1` and `Q = q + 1`
-(Ozsváth–Stipsicz–Szabó, *Grid Homology for Knots and Links*, Corollary 6.3.3, after Sarkar,
-arXiv:1011.5265). -/
-theorem unknottingNumber_toGridLink_torusLink {p q : ℕ} (h : (p + 1).Coprime (q + 1)) :
-    (TauCeti.GridDiagram.torusLink p q).toGridLink.unknottingNumber = ((p * q / 2 : ℕ) : ℕ∞) := by
   sorry
 
 /-! ## Layer 4: lattice homology -/

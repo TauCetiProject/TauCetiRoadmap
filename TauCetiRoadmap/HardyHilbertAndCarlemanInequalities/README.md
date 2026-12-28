@@ -758,7 +758,7 @@ Owned here:
 - `TauCeti.lintegral_Lp_lintegral_le` (`TauCeti/MeasureTheory/Integral/MinkowskiIntegral.lean`,
   imported): Minkowski's integral inequality in `ℝ≥0∞`, for a σ-finite and an s-finite measure and
   `p ≥ 1`. Used in §5.2.
-- `TauCeti.integral_rpow_mul_one_add_rpow` (`TauCeti/Analysis/SpecialFunctions/Beta.lean`,
+- `TauCeti.integral_rpow_mul_one_add_rpow` (`TauCeti/Analysis/SpecialFunctions/Beta/Basic.lean`,
   imported): `∫ x in Ioi 0, x ^ (a − 1) * (1 + x) ^ (-(a + b)) = beta a b` for `a, b > 0`. Used in
   §3.1.
 - `TauCeti.le_mul_exp_of_le_add_mul_integral` (`TauCeti/Analysis/ODE/Gronwall.lean`, imported):

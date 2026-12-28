@@ -1,37 +1,50 @@
-<!--tauceti-status:v1 {"roadmap":"AsymptoticSpectra","to_sha":"1b93b9e6a15c1cfd5c5d717ba8b86c513806ba1b","ts":"2026-12-05T16:52:09Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"asymptotic spectrum, Zorn/totality steps and the duality theorem (1.2); compactness, asymptotic rank and subrank (1.3)","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"}],"readme_sha":"26bce2a2cd5236794048b80c8b634d7a440fad5fbd6e56697dc6cdd1aae43396","roadmap":"AsymptoticSpectra","to_sha":"1b93b9e6a15c1cfd5c5d717ba8b86c513806ba1b"}-->
+<!--tauceti-status:v1 {"roadmap":"AsymptoticSpectra","to_sha":"4cab27443e99d25fbc06aed4485251807c6ffd71","ts":"2026-12-24T13:59:13Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"1.3 (compactness, asymptotic rank and subrank); the spectrum of an ordered semiring as its order ring homomorphisms to ℝ (1.1)","state":"partial"},{"id":"Layer 2","remaining":"cohomLE as a Strassen preorder, graph rank/subrank, Shannon capacity, theta and fractional clique cover","state":"partial"},{"id":"Layer 3","remaining":"flattening ranks as spectral points and the two-party case (3.2); ofHolor (3.1); 2^ω as asymptotic rank of ⟨2,2,2⟩ (3.3, needs 1.3)","state":"partial"}],"readme_sha":"26bce2a2cd5236794048b80c8b634d7a440fad5fbd6e56697dc6cdd1aae43396","roadmap":"AsymptoticSpectra","to_sha":"4cab27443e99d25fbc06aed4485251807c6ffd71"}-->
 # Status: AsymptoticSpectra
 
-This file documents the status of the AsymptoticSpectra roadmap up until `1b93b9e` (2026-12-05T16:52:09Z). There may have been subsequent updates.
+This file documents the status of the AsymptoticSpectra roadmap up until `4cab274` (2026-12-24T13:59:13Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** The foundations of Layer 1 are in place. Strassen preorders and the asymptotic preorder are defined, and the asymptotic preorder is known to be a closed Strassen preorder with Strassen's cancellation laws. The asymptotic spectrum, the duality theorem and asymptotic rank and subrank have not begun, and neither have the graph and tensor instances (Layers 2 and 3).
+**At a glance.** Layer 1 reaches its main theorem, Strassen's duality theorem, but asymptotic rank and subrank (milestone 1.3) have not begun. The tensor layer is well advanced: restriction is a Strassen preorder whose rank is tensor rank, and the exponent ω satisfies `2 ≤ ω ≤ log₂ 7`. What it lacks is flattening ranks as spectral points and the identification of `2^ω` as an asymptotic rank. The graph layer has its carrier and preorder and no theorems.
 
 ### Named results
 
-- **The asymptotic preorder is a closed Strassen preorder** — for any Strassen preorder, `a ≲ b` (meaning `aⁿ ≤ 2^(o(n)) bⁿ`) is again a Strassen preorder containing `≤`, and its own asymptotic preorder is itself ([`isStrassenPreorder_asympLE`](https://taucetiproject.org/docs/TauCeti/Algebra/Order/AsymptoticSpectrum/AsymptoticPreorder.html#TauCeti.isStrassenPreorder_asympLE), [`asympLE_asympLE`](https://taucetiproject.org/docs/TauCeti/Algebra/Order/AsymptoticSpectrum/AsymptoticPreorder.html#TauCeti.asympLE_asympLE)).
-- **Strassen's cancellation laws** — in the asymptotic preorder, `a + c ≲ b + c` gives `a ≲ b`; `a·c ≲ b·c` gives `a ≲ b` when `c` is not below `0`; and `n·a ≲ n·b + c` for every `n` gives `a ≲ b` ([`asympLE_cancel`](https://taucetiproject.org/docs/TauCeti/Algebra/Order/AsymptoticSpectrum/Cancellation.html#TauCeti.asympLE_cancel)).
-- **The one-step extension lemma** — a closed Strassen preorder in which `b` is not below `a` can be enlarged to a Strassen preorder in which `a ≤ b`. This is the step that the Zorn argument for duality iterates ([`isStrassenPreorder_extendLE`](https://taucetiproject.org/docs/TauCeti/Algebra/Order/AsymptoticSpectrum/Extension.html#TauCeti.isStrassenPreorder_extendLE)).
-- **Ordered semirings are Strassen preorders** — the order of an Archimedean ordered commutative semiring of characteristic zero whose elements are all nonnegative, such as ℕ, ℚ≥0 or ℝ≥0, is a Strassen preorder ([`isStrassenPreorder_le`](https://taucetiproject.org/docs/TauCeti/Algebra/Order/AsymptoticSpectrum/StrassenPreorder.html#TauCeti.isStrassenPreorder_le)).
+- **Strassen's duality theorem**: for a Strassen preorder, `a ≲ b` holds in the asymptotic preorder exactly when `φ a ≤ φ b` for every point of the asymptotic spectrum ([`asympLE_iff_forall_mem_asymptoticSpectrum`](https://taucetiproject.org/docs/TauCeti/Algebra/Order/AsymptoticSpectrum/Duality.html#TauCeti.asympLE_iff_forall_mem_asymptoticSpectrum)). A separating spectral point ([`exists_mem_asymptoticSpectrum_lt`](https://taucetiproject.org/docs/TauCeti/Algebra/Order/AsymptoticSpectrum/Duality.html#TauCeti.exists_mem_asymptoticSpectrum_lt)) shows the spectrum is never empty.
+- **The asymptotic preorder is a closed Strassen preorder**: the relation `aⁿ ≤ 2^(o(n)) bⁿ` is again a Strassen preorder, and taking it twice gives nothing new ([`isStrassenPreorder_asympLE`](https://taucetiproject.org/docs/TauCeti/Algebra/Order/AsymptoticSpectrum/AsymptoticPreorder.html#TauCeti.isStrassenPreorder_asympLE)).
+- **Restriction of tensors is a Strassen preorder**: with at least two parties, and over any semifield rather than only a field, restriction with direct sum, Kronecker product and unit tensors satisfies Strassen's axioms ([`isStrassenPreorder_restrictLE`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/CoordTensor/StrassenPreorder.html#TauCeti.CoordTensor.isStrassenPreorder_restrictLE)). Its rank, the least `r` with `t ≤ ⟨r⟩`, is the tensor rank ([`tensorRank_eq_sInf_restrictLE_unaryCast`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/CoordTensor/Basic.html#TauCeti.CoordTensor.tensorRank_eq_sInf_restrictLE_unaryCast)).
+- **Strassen's bound on the exponent of matrix multiplication**: Strassen's identity writes the `2 × 2` matrix multiplication tensor as seven products, which gives ω ≤ log₂ 7 over any commutative ring ([`matMulExponent_le_logb_two_seven`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/CoordTensor/MatMulExponent.html#TauCeti.CoordTensor.matMulExponent_le_logb_two_seven)). Flattening gives 2 ≤ ω over any nontrivial commutative semiring ([`two_le_matMulExponent`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/CoordTensor/MatMulExponent.html#TauCeti.CoordTensor.two_le_matMulExponent)).
+- **The bound of Bini, Capovani, Lotti and Romani**: a border-rank argument improves the upper bound to ω ≤ 3 log₁₂ 10 ([`matMulExponent_le_three_mul_logb_twelve_ten`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/CoordTensor/Bini.html#TauCeti.CoordTensor.matMulExponent_le_three_mul_logb_twelve_ten)). The roadmap does not ask for this.
 
 ### Notable definitions and infrastructure
 
-- **Strassen preorders** ([`IsStrassenPreorder`](https://taucetiproject.org/docs/TauCeti/Algebra/Order/AsymptoticSpectrum/StrassenPreorder.html#TauCeti.IsStrassenPreorder)) ask for the semiring laws only up to `a ≤ b ≤ a`. That is what will later let graphs and tensors be instances without passing to isomorphism classes.
-- **The class semiring** ([`IsStrassenPreorder.Classes`](https://taucetiproject.org/docs/TauCeti/Algebra/Order/AsymptoticSpectrum/StrassenPreorder.html#TauCeti.IsStrassenPreorder.Classes)): the equivalence classes form an honest ordered commutative semiring of characteristic zero, so arguments can use ordinary algebra and then be pulled back to the preorder.
-- **The asymptotic preorder** ([`asympLE`](https://taucetiproject.org/docs/TauCeti/Algebra/Order/AsymptoticSpectrum/AsymptoticPreorder.html#TauCeti.asympLE)), together with a criterion that it is enough to find, for each `ε > 0`, one exponent `N` with `aᴺ ≤ 2^(εN) bᴺ` ([`asympLE_of_forall_exists_le`](https://taucetiproject.org/docs/TauCeti/Algebra/Order/AsymptoticSpectrum/AsymptoticPreorder.html#TauCeti.asympLE_of_forall_exists_le)).
+- **Strassen preorders** ([`IsStrassenPreorder`](https://taucetiproject.org/docs/TauCeti/Algebra/Order/AsymptoticSpectrum/StrassenPreorder.html#TauCeti.IsStrassenPreorder)) require the semiring laws only up to `a ≤ b ≤ a`. Graphs and tensors are then instances without passing to isomorphism classes.
+- **The asymptotic spectrum** ([`asymptoticSpectrum`](https://taucetiproject.org/docs/TauCeti/Algebra/Order/AsymptoticSpectrum/Spectrum.html#TauCeti.asymptoticSpectrum)) consists of the monotone maps to ℝ that preserve addition, multiplication and one.
+- **Coordinate tensors** ([`CoordTensor`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/CoordTensor/Basic.html#TauCeti.CoordTensor)) come with restriction, tensor rank, flattenings and border rank, and with the square and rectangular matrix multiplication tensors.
 
 ### Roadmap coverage
 
-Layer 1 is partial. Milestone 1.1 is done except for the second half of the ordered-semiring statement, the identification of the spectrum with order ring homomorphisms to ℝ, which cannot be stated until the spectrum is defined. Of 1.2, only the one-step extension (Lemma B) has landed. Milestone 1.3 is untouched. Layers 2 (graphs) and 3 (tensors) are untouched. Both are built on the Strassen-preorder interface, which did not exist before this work.
+**Layer 1 is partial.** Milestone 1.2, duality and nonemptiness, is done. Milestone 1.1 is done except for identifying the spectrum of an Archimedean ordered semiring with its order ring homomorphisms to ℝ. Milestone 1.3 is untouched: the tree has no abstract rank or subrank, no asymptotic rank or subrank, and no compactness of the spectrum.
+
+**Layer 2 is partial** only in the sense that [`FinGraph`](https://taucetiproject.org/docs/TauCeti/Algebra/Order/AsymptoticSpectrum/Graph.html#TauCeti.FinGraph) and the cohomomorphism preorder are defined. None of the following is in the tree:
+- that this preorder is a Strassen preorder;
+- graph rank and subrank;
+- the Shannon capacity theorem;
+- theta's additivity and its membership in the spectrum;
+- the fractional clique cover number.
+
+**Layer 3 is partial.**
+- 3.1 is done except for the comparison with Mathlib's holors (`ofHolor`, `tensorRank_ofHolor`), which is absent.
+- In 3.2, flattening ranks are defined and bounded by border rank. The rest of the milestone is absent: flattening ranks as spectral points, their monotonicity under restriction, and the two-party classification.
+- 3.3 is done except that `2^ω` is the asymptotic rank of `⟨2, 2, 2⟩`, which needs 1.3.
 
 ## The frontier
 
-- **The asymptotic spectrum and Strassen's duality theorem** (1.2) — define `asymptoticSpectrum` and prove that `a ≲ b` exactly when every spectral point has `φ a ≤ φ b`. Closedness, cancellation and the extension lemma are all available. What remains is the Zorn step, the proof that maximal Strassen preorders are total, and the inf/sup construction of a spectral point from a total preorder.
-- **The spectrum of an ordered semiring** (1.1) — show that the spectrum of an ordered semiring is its set of order ring homomorphisms to ℝ. This becomes a short addition as soon as the spectrum is defined.
-- **Asymptotic rank and subrank** (1.3) — the spectrum's compactness, and rank and subrank as the largest and least spectral values via Fekete's lemma. These depend on duality.
-- **Graphs and Zuiddam's theorem** (Layer 2) — `FinGraph`, the cohomomorphism preorder, and the Shannon capacity as an asymptotic subrank. It needs Layer 1's duality and the strong product and theta function from the supplier roadmap LovaszThetaFunction.
-- **Tensors and the exponent ω** (Layer 3) — `CoordTensor`, restriction as a Strassen preorder, flattening ranks as spectral points and `2 ≤ ω ≤ log₂ 7`. None of it has started.
+- **Asymptotic rank and subrank** (1.3): define rank and subrank, prove that the spectrum is compact, and identify asymptotic rank and subrank as the extreme spectral values via Fekete's lemma. This also unblocks `2^ω` in 3.3 and the Shannon capacity in 2.1.
+- **Flattening ranks as spectral points** (3.2): prove that flattening rank is monotone under restriction (the roadmap's Lemma G), additive and multiplicative. The last two need block-diagonal and Kronecker rank lemmas. Then show that for two parties matrix rank is the only spectral point. `flatRank` already exists.
+- **Graphs as a Strassen preorder** (2.1): prove that `cohomLE` on `FinGraph` is a Strassen preorder, and compute a graph's rank and subrank as its clique cover number and independence number. The Shannon capacity then follows once 1.3 is in.
+- **The theta function as a spectral point** (2.2): the supplier already provides [multiplicativity of ϑ under the strong product](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/LovaszTheta/StrongProduct.html#SimpleGraph.lovaszTheta_strongProd). What remains is additivity under disjoint union and monotonicity for `cohomLE`, which need 2.1's Strassen-preorder instance.
+- **The spectrum of an ordered semiring** (1.1): show that the spectrum of an Archimedean ordered semiring is its set of order ring homomorphisms to ℝ. A short addition now that the spectrum exists.

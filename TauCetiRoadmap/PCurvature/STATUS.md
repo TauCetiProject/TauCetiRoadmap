@@ -1,51 +1,48 @@
-<!--tauceti-status:v1 {"roadmap":"PCurvature","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9","ts":"2026-12-03T18:48:12Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"the operator commutator identity [D, mulLeft a] = mulLeft (D a) of 0.4","state":"partial"},{"id":"Layer 1","remaining":"the p-curvature of a connection (1.1), Katz's structure theorem (1.2), functoriality (1.3), the matrix formula of 1.4, nilpotence (1.5)","state":"partial"},{"id":"Layer 2","remaining":"the Frobenius image (2.0), Cartier descent (2.1), its consequences (2.2), rank one over k(x) (2.4)","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"}],"readme_sha":"075b51825d89236c1e67c15a4029d1cb6910615330e622450957192723c5e25a","roadmap":"PCurvature","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9"}-->
+<!--tauceti-status:v1 {"roadmap":"PCurvature","to_sha":"f5dcd9f0769ee52f239c814bed2c5e5ada20dfb5","ts":"2026-12-26T00:27:27Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","state":"done"},{"id":"Layer 1","remaining":"ψ of direct sums, tensors, duals/Hom and the étale faithfully flat equivalence (1.3); the p-curvature tensor (1.2); nilpotence (1.5)","state":"partial"},{"id":"Layer 2","remaining":"ker d = Frobenius image for smooth A (2.0), Cartier descent (2.1), the direction ⇒ of 2.2, rank one over κ(x) (2.4)","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"}],"readme_sha":"77ef1ae632743c5c875927d4c67d55e422ab351f5edb25d42fc21bc8eda0873d","roadmap":"PCurvature","to_sha":"f5dcd9f0769ee52f239c814bed2c5e5ada20dfb5"}-->
 # Status: PCurvature
 
-This file documents the status of the PCurvature roadmap up until `de05ab6` (2026-12-03T18:48:12Z). There may have been subsequent updates.
+This file documents the status of the PCurvature roadmap up until `f5dcd9f` (2026-12-26T00:27:27Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Layer 0, Jacobson's theory of restricted Lie algebras and the `p`-th power of a derivation, is complete apart from one small operator identity. The first rank-one `p`-curvature results also hold, along with the one-variable horizontal-unit criterion of Cartier descent. The general `p`-curvature of a connection, Katz's structure theorem, Cartier descent itself, and Layers 3 and 4 have not begun.
+**At a glance.** Layer 0 is done: Jacobson's theory of restricted Lie algebras and the `p`-th power of a derivation. Layer 1 has the `p`-curvature, Katz's structure theorem and the matrix formula, and functoriality is half done; nilpotence has not begun. Layer 2 now has most of the local groundwork for Cartier descent, but not the descent theorem itself. Layers 3 and 4 have not begun.
 
 ### Named results
 
-- **Jacobson's formula** — in a ring of characteristic `p`, `(a + b)^p = a^p + b^p + Λ_p(a, b)` with `Λ_p` a universal Lie polynomial; it is natural in Lie morphisms and vanishes on commuting elements ([`add_pow_eq_jacobson`](https://taucetiproject.org/docs/TauCeti/Algebra/Lie/Restricted/Jacobson.html#TauCeti.LieAlgebra.add_pow_eq_jacobson)).
-- **Jacobson's formula for derivations** — `(D + E)^p = D^p + E^p + Λ_p(D, E)`, which makes the derivations of a characteristic-`p` algebra a restricted Lie algebra ([`pPow_add`](https://taucetiproject.org/docs/TauCeti/RingTheory/Derivation/PPow.html#Derivation.pPow_add), [`instRestrictedLieAlgebra`](https://taucetiproject.org/docs/TauCeti/RingTheory/Derivation/PPow.html#Derivation.instRestrictedLieAlgebra)).
-- **Hochschild's formula** — `(aD)^p = a^p D^p + ((aD)^{p−1} a) D`, with the corrected sign recorded in the roadmap; this is the input to the `p`-linearity half of Katz's structure theorem ([`pPow_smul`](https://taucetiproject.org/docs/TauCeti/RingTheory/Derivation/PPow.html#Derivation.pPow_smul)).
-- **The rank-one `p`-curvature formula** — a connection acting as `D + a` along `D` and as `D^p + b` along `D^p` has `p`-curvature multiplication by `a^p + D^{p−1}(a) − b`. This is stated as an identity in `Module.End R A`, not for a general connection carrier ([`rankOne_pCurvature_eq`](https://taucetiproject.org/docs/TauCeti/RingTheory/Derivation/PCurvature/RankOne.html#Derivation.rankOne_pCurvature_eq)).
+- **Jacobson's formula** — in a ring of characteristic `p`, `(a + b)^p = a^p + b^p + Λ_p(a, b)` with `Λ_p` a universal Lie polynomial. ([`add_pow_eq_jacobson`](https://taucetiproject.org/docs/TauCeti/Algebra/Lie/Restricted/Jacobson.html#TauCeti.LieAlgebra.add_pow_eq_jacobson), [`instRestrictedLieAlgebra`](https://taucetiproject.org/docs/TauCeti/RingTheory/Derivation/PPow.html#Derivation.instRestrictedLieAlgebra)).
+- **Katz's structure theorem** — `ψ(aD) = a^p ψ(D)` for every connection, and `ψ(D + E) = ψ(D) + ψ(E)` for flat ones ([`pCurvature_smul`](https://taucetiproject.org/docs/TauCeti/RingTheory/Derivation/PCurvature/Basic.html#TauCeti.ModuleConnection.pCurvature_smul), [`IsFlat.pCurvature_add`](https://taucetiproject.org/docs/TauCeti/RingTheory/Derivation/PCurvature/Flat.html#TauCeti.ModuleConnection.IsFlat.pCurvature_add)).
+- **The coordinate criterion for zero `p`-curvature** — if `Ω¹_{A/R}` has a basis of exact differentials, possibly infinite, a flat connection has `ψ = 0` exactly when every `(∇_{∂_i})^p` vanishes ([`IsFlat.forall_pCurvature_eq_zero_iff`](https://taucetiproject.org/docs/TauCeti/RingTheory/Derivation/PCurvature/Semilinear.html#TauCeti.ModuleConnection.IsFlat.forall_pCurvature_eq_zero_iff)).
+- **The matrix formula** — on `A^n` with `∇_D = D + Γ(D)`, the `p`-curvature is `Γ_p(D) − Γ(D^p)`, where `Γ_0 = 1` and `Γ_{k+1} = D(Γ_k) + Γ(D) Γ_k`. It reduces to `ω(D)^p + D^{p−1}(ω(D)) − ω(D^p)` in rank one ([`pCurvature_eq_toLin'`](https://taucetiproject.org/docs/TauCeti/RingTheory/Derivation/PCurvature/Matrix.html#TauCeti.ModuleConnection.pCurvature_eq_toLin'), [`pCurvature_eq_mulLeft`](https://taucetiproject.org/docs/TauCeti/RingTheory/Derivation/PCurvature/Matrix.html#TauCeti.ModuleConnection.pCurvature_eq_mulLeft)).
 - **Horizontal units in one variable** — over a local ring of characteristic `p` with `D^p = 0` and `D x = 1`, `D + a` has a horizontal unit exactly when `a^p + D^{p−1}(a) = 0` ([`exists_unit_horizontal_iff`](https://taucetiproject.org/docs/TauCeti/RingTheory/Derivation/PCurvature/RankOne.html#Derivation.exists_unit_horizontal_iff)).
 
 ### Notable definitions and infrastructure
 
-- **Restricted Lie algebras** — the class with its `p`-map axioms, morphisms, restricted subalgebras and ideals, and the associative and `Module.End` examples. Every later "restricted morphism" statement is phrased in it ([`RestrictedLieAlgebra`](https://taucetiproject.org/docs/TauCeti/Algebra/Lie/Restricted/Basic.html#TauCeti.RestrictedLieAlgebra)).
-- **The `p`-th power of a derivation** — `D^[p]` packaged as a derivation, compatible with base change and localization. It supplies the term `∇_{D^p}` in the definition of the `p`-curvature ([`pPow`](https://taucetiproject.org/docs/TauCeti/RingTheory/Derivation/PPow.html#Derivation.pPow)).
-- **Coordinate derivations** — the derivations dual to a basis `ds_i` of exact differentials commute and have vanishing `p`-th power, and every derivation is a finite combination of them. Katz's reduction of `ψ` to the `ψ(∂_i)` will need this ([`dualDerivation`](https://taucetiproject.org/docs/TauCeti/RingTheory/Kaehler/DualDerivation.html#Module.Basis.dualDerivation), [`pPow_dualDerivation_eq_zero`](https://taucetiproject.org/docs/TauCeti/RingTheory/Derivation/PPow.html#Derivation.pPow_dualDerivation_eq_zero)).
+- **The `p`-curvature** — `ψ(D) = (∇_D)^p − ∇_{D^p}` is defined on Tau Ceti's Kähler-valued connections as an `A`-linear endomorphism ([`pCurvature`](https://taucetiproject.org/docs/TauCeti/RingTheory/Derivation/PCurvature/Basic.html#TauCeti.ModuleConnection.pCurvature)). For flat connections it is also a Frobenius-semilinear map on derivations ([`IsFlat.pCurvatureSemilinear`](https://taucetiproject.org/docs/TauCeti/RingTheory/Derivation/PCurvature/Semilinear.html#TauCeti.ModuleConnection.IsFlat.pCurvatureSemilinear)), so its vanishing can be tested on any spanning set of derivations.
+- **Flat connections** — the covariant derivative preserves brackets. Additivity, and every descent statement after it, depends on this ([`IsFlat`](https://taucetiproject.org/docs/TauCeti/RingTheory/Connection/Flat.html#TauCeti.ModuleConnection.IsFlat)).
+- **The Frobenius image and horizontal sections** — `A′` is the `R`-subalgebra generated by the `p`-th powers ([`frobeniusImage`](https://taucetiproject.org/docs/TauCeti/RingTheory/Derivation/Frobenius.html#TauCeti.frobeniusImage)), and `M^∇` is the module of horizontal sections ([`horizontalSections`](https://taucetiproject.org/docs/TauCeti/RingTheory/Connection/Horizontal.html#TauCeti.ModuleConnection.horizontalSections)). So far `M^∇` is only an `R`-submodule.
 
 ### Roadmap coverage
 
-**Layer 0 is partial, but close to done.**
-- Sections 0.1–0.3 are done as stated, including the examples, base change, localization and coordinates.
-- From 0.4, the conjugation identity `u ∘ D ∘ u⁻¹ = D − u⁻¹ D(u)` has landed. The bare commutator identity `[D, a] = D(a)` in `Module.End R A` does not appear among the landed declarations.
+- **Layer 0 is done.**
+- **Layer 1 is partial.** 1.1 and 1.4 are done. 1.2 is done except for packaging `ψ` as the tensor `M → M ⊗ F^*Ω¹`; the semilinear map on derivations is a step towards it. In 1.3 the following are done:
+  - horizontal maps intertwine `ψ`;
+  - spanning horizontal sections force `ψ = 0`;
+  - `ψ` passes to quotients;
+  - `ψ` [commutes with base change along compatible derivations](https://taucetiproject.org/docs/TauCeti/RingTheory/Derivation/PCurvature/BaseChange.html#TauCeti.ModuleConnection.pCurvature_baseChange), which earlier reports missed;
+  - vanishing of `ψ` is Zariski-local.
 
-**Layer 1 is partial.** Only the rank-one part of 1.4 holds: the formula above, and zero `p`-curvature for `d − du/u`, proved as operator identities on `A`. Still missing are:
-- the definition of `ψ` for a connection, with its `A`-linearity (1.1);
-- Katz's structure theorem (1.2);
-- functoriality (1.3);
-- the matrix formula of 1.4;
-- nilpotence (1.5).
-
-**Layer 2 is partial.** Only 2.3 is done. Sections 2.0, 2.1, 2.2 and 2.4 are untouched.
-
-**Layers 3 and 4 are untouched.**
+  Still missing from 1.3 are direct sums, tensor products, duals and `Hom`, and the equivalence for étale faithfully flat covers. Nilpotence (1.5) is untouched.
+- **Layer 2 is partial.** 2.3 and the direction `⇐` of 2.2 are done. Over a local ring, finite flat modules spanned by horizontal sections are exactly those with a horizontal basis ([`span_eq_top_iff_exists_basis`](https://taucetiproject.org/docs/TauCeti/RingTheory/Connection/HorizontalBasis.html#TauCeti.ModuleConnection.span_eq_top_iff_exists_basis)), and horizontal sections are compatible with localization. Of 2.0, the Frobenius image and the fact that derivations vanish on it are done; `kaehlerD_eq_zero_iff` for smooth `A` is not. Cartier descent (2.1), the direction `⇒` of 2.2 and rank one over `κ(x)` (2.4) are not done.
+- **Layers 3 and 4 are untouched.**
 
 ## The frontier
 
-- **The `p`-curvature of a connection (1.1).** Define `ψ(D) = (∇_D)^p − ∇_{D^p}` on CrystallineCohomology CR.1.3's connection carrier, evaluated through FormalConnectionsOpers §2.1, and prove that it is `A`-linear. The missing commutator identity of 0.4 is the operator form of the step `[∇_D, a] = D(a)`. The rank-one formula should then specialise directly.
-- **Rank one over `κ(x)` (2.4).** Building on 2.3, prove that zero `p`-curvature is equivalent to `a` having simple poles, vanishing at `∞` and having residues in `𝔽_p`. The descent from `κ̄(x)` to `κ(x)` uses the base change of 1.3.
-- **Katz's structure theorem (1.2).** The Layer 0 inputs are in place: Hochschild's formula gives `ψ(aD) = a^p ψ(D)`, and Jacobson's formula in both `Der_R(A)` and `End_R(M)` gives additivity for flat connections. This needs 1.1.
-- **Kronecker's theorem and partial fractions (4.1, 4.2).** These are independent of Layers 0–3, and 4.1 rests on Tau Ceti's infinitude of primes with a given Frobenius class. Nothing has landed yet.
-- **The Frobenius image and Cartier descent (2.0, 2.1).** These need the relative Frobenius and étale coordinates of SchemeAndStackFoundations and the degree-`0` Cartier isomorphism of DerivedDeRhamCohomology. So far there are only lemmas that derivations kill `p`-th powers.
+- **Cartier descent (2.1).** The local reduction now has its inputs: Zariski-local vanishing of `ψ`, localization of horizontal sections, and horizontal bases over local rings. What remains is to identify `A′` with `ker d` for smooth `A`, which needs the relative Frobenius of SchemeAndStackFoundations and the degree-`0` Cartier isomorphism of DerivedDeRhamCohomology. After that come the `A′`-module structure on `M^∇` and Katz's projector argument in étale coordinates.
+- **The rest of functoriality (1.3).** This means direct sums, tensor products, duals and `Hom` of `ψ`, then the étale faithfully flat equivalence for flat connections. Layer 3 waits on that equivalence.
+- **Rank one over `κ(x)` (2.4).** Zero `p`-curvature should hold exactly when `a` has simple poles, vanishes at `∞` and has residues in `𝔽_p`. Passing from `κ̄(x)` down to `κ(x)` needs base change of `ψ`, and that is now in the tree.
+- **Nilpotence (1.5).** The iterated connection matrices with a single off-diagonal entry make the unipotent example of 1.4 close.
+- **Kronecker's theorem and partial fractions (4.1, 4.2).** These are independent of Layers 0–3. 4.1 rests on Tau Ceti's infinitude of Frobenius primes from Chebotarev.

@@ -81,7 +81,7 @@ are supplied by HF5 only at RQFT6.HyperfunctionAlternative.
 - Against a compact test equal to `1/(1+2x)` near `0` the term `⟨δ^(n)/n!,f⟩=(−1)^n f^(n)(0)/n!` equals `2^n`, so the partial sums diverge; against `exp(x)` times a cutoff the terms are `(−1)^n/n!` and converge, which shows that convergence depends on the test and the series does not converge in `𝒟′`.
 - The primitive on a smaller relatively compact interval of a distribution of order `k` has order at most `k`; `PV(1/x)` has the primitive `log|x|`, of order `0`, and no smaller order.
 
-*Needs:* ComplexKahlerGeometry K5a.DistributionLocalStructure (finite-order extension, cutoffs, derivative theorem); Hyperfunctions HF5 only through RQFT6.HyperfunctionAlternative.
+*Needs:* ComplexKahlerGeometry K5a.DistributionLocalStructure (finite-order extension, cutoffs, derivative theorem); Hyperfunctions Layer 5 only through RQFT6.HyperfunctionAlternative.
 
 ### 0.4 The angular Fourier transform, Plancherel and the Schwartz Schur lemma
 
@@ -107,7 +107,7 @@ Prove that an infinite-dimensional separable real Banach space admits no nonzero
 - In `ℝ³`, `|x|^(−2)` is locally integrable at `0` (`2<3`) and not integrable outside the unit ball (`∫_1^∞ r^(−2)r²dr=∞`); `|x|^(−4)` is integrable outside and not at `0`; in `ℝ¹` with `s=1` both integrals diverge logarithmically.
 - For `Z` a standard Gaussian and `ψ` smooth, `X(x)=Zψ(x)` is a smooth random field with covariance `ψ(x)ψ(y)`; it is a rank-one example and supplies no translation-invariant covariance.
 
-*Needs:* Mathlib separable Banach spaces and Riesz separation; StochasticCalculus S1.2 (Wiener laws); Mathlib improper power integrals for the radial criterion.
+*Needs:* Mathlib separable Banach spaces and Riesz separation; StochasticCalculus §1.2 (Wiener laws); Mathlib improper power integrals for the radial criterion.
 
 ### 0.6 Finite-dimensional Gaussian integration, formal series and the free kernel
 
@@ -416,7 +416,7 @@ as `existsUnique_shell_decomposition` (with `IsRestrictedLorentz` and `minkowski
 - The regularization of `G_R` puts both energy poles at `p⁰=±ω−iε`; for `x⁰<0` the inverse kernel `exp(−iη(p,x))` decays in the upper half-plane, so closing there gives `0`: the retarded kernel vanishes in the past.
 - For `m>0` the invariant distributions on the shell `p²=m²`, `p⁰>0`, which is a single orbit with unimodular stabilizer `SO(3)`, are the scalar multiples of `D_+`; for `m=0` the point mass `δ₀` is invariant with `p²δ₀=0` and is neither `D_+` nor `D_−`, so the classification needs `m>0`.
 
-*Needs:* §0.9 (`B_±`), §0.8 (the transform `K`), §1.1 for the causal kernels compared; Mathlib `TemperedDistribution`; NoncompactQuantumSymmetry M0 for the connected Lorentz group; Borcherds–Barnard §6.2 (p. 40).
+*Needs:* §0.9 (`B_±`), §0.8 (the transform `K`), §1.1 for the causal kernels compared; Mathlib `TemperedDistribution`; NoncompactQuantumSymmetry Layer 3 for the connected Lorentz group; Borcherds–Barnard §6.2 (p. 40).
 
 ### 1.10 FundamentalSolutionAffineCarrier — fundamental solutions as an affine space over the kernel
 
@@ -451,7 +451,7 @@ Consume D8's Fock carrier with the second-quantization API of QuantumFoundations
 - LocalVariationalFieldTheory's form `Q=−g` has a timelike unit vector squaring to `−1` under `v²=Q(v)`, while this layer's gamma relation gives `(γ⁰)²=+I`; the conversion is the sign of the form.
 - The scalar, vector and Dirac bundles have fibre dimensions `1`, `4`, `4`; the Weyl bundles have dimension `2` and are modules for the even Clifford algebra only.
 
-*Needs:* OperatorAlgebraDynamics D8; QuantumFoundations §6.3–§6.4; LocalVariationalFieldTheory Layer 3; NoncompactQuantumSymmetry M2 and M4; Tau Ceti `Spin(3,1) ≃ SL(2,ℂ)`.
+*Needs:* OperatorAlgebraDynamics D8; QuantumFoundations §6.3–§6.4; LocalVariationalFieldTheory Layer 3; NoncompactQuantumSymmetry Layer 5 and Layer 7; Tau Ceti `Spin(3,1) ≃ SL(2,ℂ)`.
 
 ### 2.2 Involutive anti-automorphisms of matrix algebras
 
@@ -674,7 +674,7 @@ For the central extensions of the Lorentz group (Borcherds–Barnard §9.5, p. 7
 - `SL(2,ℂ)→SO₀(3,1)` is the universal cover with kernel `{±1}`, discrete and central.
 - `ℝ→SO(2)` is a cover with kernel `ℤ`, not finite: connectedness alone does not bound the kernel; the abstract universal central extension of a perfect group is a different object from the topological cover.
 
-*Needs:* LieGroups Layer 5; InductionRestriction Layer 7; NoncompactQuantumSymmetry M0; Borcherds–Barnard §9.5 (p. 74).
+*Needs:* LieGroups Layer 5; InductionRestriction Layer 7; NoncompactQuantumSymmetry Layer 3; Borcherds–Barnard §9.5 (p. 74).
 
 ### 2.12 Minimal gamma-matrix size and the Weyl modules
 
@@ -698,7 +698,7 @@ In the fixed `(+---)` convention, check both UNSW p17 gamma-matrix realizations 
 - The boost block `[[cosh θ,−sinh θ],[sinh θ,cosh θ]]` has determinant `cosh²θ+sinh²θ=cosh 2θ>1` for `θ≠0`, so it is not a Lorentz matrix; the Lorentz boost has both off-diagonal entries of the same sign.
 - `γ⁰(γ^μ)†γ⁰=γ^μ` holds in the standard representation because `γ⁰` is Hermitian and the `γ^i` are anti-Hermitian.
 
-*Needs:* §2.4 and §2.12; Mathlib matrix exponential; NoncompactQuantumSymmetry M0.
+*Needs:* §2.4 and §2.12; Mathlib matrix exponential; NoncompactQuantumSymmetry Layer 3.
 
 ### 2.14 Dirac solutions, the Dirac adjoint, chirality and P, C, T
 
@@ -714,7 +714,7 @@ Build covariant first-order Dirac solutions and the Dirac adjoint with the invar
 
 ### 2.15 The one-particle positive-frequency Hilbert space
 
-From the covariant classical solution spaces define the one-particle positive-frequency Hilbert space using the declared invariant inner product and mass-shell measure; prove positivity, completeness, Lorentz covariance and the map to the selected positive-energy Poincaré representation. State separately the finite-volume mode normalization used by the UNSW notes and its continuum delta-normalized limit. Derive scalar and spinor mode expansions, charge and Hamiltonian on the finite-particle domain. A divergent vacuum-energy constant is handled by a stated normal-ordering/renormalization convention, not set to zero as an equality of unregularized infinite sums.
+From the covariant classical solution spaces define the one-particle positive-frequency Hilbert space using the declared invariant inner product and mass-shell measure; prove positivity, completeness, Lorentz covariance and the map to the selected positive-energy Poincaré representation. State separately the finite-volume mode normalization used by the UNSW notes and its continuum delta-normalized limit. Derive scalar and spinor mode expansions, charge and Hamiltonian on the finite-particle domain. A divergent vacuum-energy constant is handled by a stated normal-ordering/renormalization convention, not set to zero as an equality of unregularized infinite sums. This space is consumed by §3.3–§3.4.
 
 **Checks.**
 
@@ -722,7 +722,7 @@ From the covariant classical solution spaces define the one-particle positive-fr
 - The finite-volume normalization `1/√(2ω_kL³)` gives `[a_k,a_(k′)†]=δ_(kk′)` and the continuum limit `d³p/((2π)³2ω)` of §3.3.
 - The vacuum energy `Σ_kω_k/2` on the lattice diverges as the cutoff grows; normal ordering subtracts it as a convention, not as an identity of infinite sums.
 
-*Needs:* NoncompactQuantumSymmetry M2 and M4; QuantumFoundations §6.3–§6.4; §1.9; consumed by §3.3–§3.4.
+*Needs:* NoncompactQuantumSymmetry Layer 5 and Layer 7; QuantumFoundations §6.3–§6.4; §1.9.
 
 ### Examples
 
@@ -786,19 +786,18 @@ Dirac field: use CAR on the positive/negative energy spinor mass-shell space, sp
 
 ### 3.5 The photon polarization quotient
 
-Photon/Maxwell field: over each nonzero future null k define the complex polarization quotient `P_k={ε∈ℂ⁴:k·ε=0}/ℂk`, with Hermitian form `−bar(ε)·ε′`. Prove it is well-defined, positive and dimension2, with the helicity ±1 decomposition (NoncompactQuantumSymmetry M4 labels ε_E=+1, ℓ=±2) and invariant mass-shell L² completion; do not assume a global continuous polarization frame. This is the physical one-photon supplier for the scattering examples. Specify separately whether the field realization uses this physical transverse-photon Hilbert space, a gauge-fixed indefinite-metric state space, or a local observable algebra. State Gauss law, constraints, test-function quotient and observable subalgebra; do not treat all four-potential components as independent positive-metric physical oscillators.
+Photon/Maxwell field: over each nonzero future null k define the complex polarization quotient `P_k={ε∈ℂ⁴:k·ε=0}/ℂk`, with Hermitian form `−bar(ε)·ε′`. Prove it is well-defined, positive and dimension2. Its helicity ±1 decomposition (NoncompactQuantumSymmetry M4 labels ε_E=+1, ℓ=±2) and invariant mass-shell L² completion, with no global continuous polarization frame assumed, are proved in §3.8 from its fibre maps and Lorentz action. This is the physical one-photon supplier for the scattering examples. Specify separately whether the field realization uses this physical transverse-photon Hilbert space, a gauge-fixed indefinite-metric state space, or a local observable algebra. State Gauss law, constraints, test-function quotient and observable subalgebra; do not treat all four-potential components as independent positive-metric physical oscillators.
 
 **Checks.**
 
 - `{ε∈ℂ⁴:k·ε=0}` has dimension `3` and contains `k` (since `k·k=0`), so the quotient `P_k` has dimension `2`.
 - For `k=(1,0,0,1)` the representatives with `ε⁰=ε³=0` give `−η(ε̄,ε)=|ε¹|²+|ε²|²>0`, so the form is positive definite on the quotient.
-- The helicity `±1` decomposition corresponds to the NoncompactQuantumSymmetry labels `(ε_E,ℓ)=(+1,±2)`, since `ℓ=2h`; a global continuous polarization frame on the punctured cone would be a nonvanishing section of a bundle that has none.
 
-*Needs:* NoncompactQuantumSymmetry M4; §3.8 for the fibre maps and the Lorentz action.
+*Needs:* NoncompactQuantumSymmetry Layer 7.
 
 ### 3.6 The box transverse potential and its continuum limit
 
-For UNSW pp50–51, construct the source-free Hermitian transverse potential in a fixed inertial frame with `A⁰=0` and `div A=0`, on a periodic box of side L with a finite negation-symmetric set of nonzero modes. Choose orthonormal transverse polarization vectors at these finitely many momenta, take `ω_k=|k|`, and derive the `1/√(2ω_k L³)` normalization with unit mode CCR. Derive the electric/magnetic expansions and `H=Σ_{k,α}ω_k(a†_{k,α}a_{k,α}+1/2)` on the finite-particle core; subtracting the finite vacuum scalar `Σω_k/2` gives the number-operator Hamiltonian. Pair spatial components by the Euclidean dot product and periodize spacetime tests in their spatial variables before pairing with the box field. For complex Schwartz vector tests f,g define `Kf(k)=∫e^{i(|k|t−k·x)}f(t,x)dtd³x`. Prove convergence of the vacuum sesquilinear two-point functions `⟨Ω,A(f)*A(g)Ω⟩` to `∫overline(Kf(k))·P_T(k)Kg(k) d³k/((2π)³2|k|)`, with `P_T(k)=I−kkᵀ/|k|²`. Remove the momentum cutoff first at fixed L, then take L→∞, proving convergence in the Schwartz-test topology through uniform seminorm bounds. The finite polarization sum equals P_T, so the limit is independent of those choices. Convert invariant-measure wavefunctions F to Lebesgue wavefunctions `f=F/√((2π)³2|k|)` and prove this rescaling is unitary. For smooth compactly supported transverse f with support away from zero, define point-sampled box coefficients `f_L(k)=(2π/L)^(3/2)f(k)` and prove convergence of their norms and inner products by Riemann sums. Use the full photon box one-particle space `ℓ²(hℤ³∖{0};k⊥)` with its finite-mode cutoff projections. Exhaust those projections at fixed h before h→0. Build the full L² comparison using the preceding cell-average map: at k≠0 take transverse coefficients `P_T(k)A_h f(k)` and set the zero-mode coefficient to zero. Prove this map is well-defined on L² equivalence classes and contractive. Reconstruct an ambient Lebesgue L² vector function by giving its k-cell the constant value `h^(−3/2)P_T(k)A_h f(k)` (zero on the zero-mode cell), and prove strong convergence to every transverse f as h→0. Use density of the smooth transverse core, convergence of ordinary cell averages, and bounded convergence for the cellwise projectors; control the omitted zero-mode cell by absolute continuity of the L² integral. On the smooth core prove the averaged and sampled coefficients differ by a norm tending to zero. Polarization frames give coordinates in each finite box fiber and preserve these norms. For a Schwartz spacetime test g, the field creates the chosen off-zero function `v_g(k)=P_T(k)Kg(k)/sqrt((2π)^3 2|k|)`. Its box coefficients are `h^(3/2)v_g(k)`, k≠0. Prove their ℓ² distance from `P_T(k)A_h v_g(k)` tends to zero: near zero use `Σ_(0<|k|<δ)h³/|k|≤Cδ²` and the corresponding continuum L² bound; away from zero use derivative and rapid-decay estimates. Then the reconstructed box one-particle field vector converges to the continuum vector. Sampling applies to these specified mass-shell representatives and the smooth packet core; arbitrary L² classes use cell averages. Deduce the vacuum and finite-particle polynomial matrix-element limits by Wick expansion and these Gram limits. In the fixed frame, `u∈k⊥⊂ℂ³ ↦ [(0,u)]∈P_k` is a unitary isomorphism; this Coulomb-gauge potential is frame-dependent and is not asserted local or Lorentz covariant. Second-quantize the Lorentz action on the physical polarization bundle from NQS M4's helicity ±1 representations, using the second-quantization functor of QuantumFoundations §6.3. Prove the potential's gauge-compensation intertwining law and deduce quantum field-strength covariance. Compute the field-strength commutator: differentiation cancels the nonlocal transverse-projector term and yields causal support and microcausality. RQFT1 supplies the classical gauge/solution comparison, not this quantum covariance theorem. At k=0 prove local integrability of the displayed `1/|k|` weight in three spatial dimensions; omit the box zero mode and prove it does not change this limit. Consume the Fock and domain API of QuantumFoundations §6.3–§6.4. UNSW states no volume convention, so compare its C-coefficients to normalized box modes rather than assigning unit CCR at arbitrary volume.
+For UNSW pp50–51, construct the source-free Hermitian transverse potential in a fixed inertial frame with `A⁰=0` and `div A=0`, on a periodic box of side L with a finite negation-symmetric set of nonzero modes. Choose orthonormal transverse polarization vectors at these finitely many momenta, take `ω_k=|k|`, and derive the `1/√(2ω_k L³)` normalization with unit mode CCR. Derive the electric/magnetic expansions and `H=Σ_{k,α}ω_k(a†_{k,α}a_{k,α}+1/2)` on the finite-particle core; subtracting the finite vacuum scalar `Σω_k/2` gives the number-operator Hamiltonian. Pair spatial components by the Euclidean dot product and periodize spacetime tests in their spatial variables before pairing with the box field. For complex Schwartz vector tests f,g define `Kf(k)=∫e^{i(|k|t−k·x)}f(t,x)dtd³x`. Prove convergence of the vacuum sesquilinear two-point functions `⟨Ω,A(f)*A(g)Ω⟩` to `∫overline(Kf(k))·P_T(k)Kg(k) d³k/((2π)³2|k|)`, with `P_T(k)=I−kkᵀ/|k|²`. Remove the momentum cutoff first at fixed L, then take L→∞, proving convergence in the Schwartz-test topology through uniform seminorm bounds. The finite polarization sum equals P_T, so the limit is independent of those choices. Convert invariant-measure wavefunctions F to Lebesgue wavefunctions `f=F/√((2π)³2|k|)` and prove this rescaling is unitary. For smooth compactly supported transverse f with support away from zero, define point-sampled box coefficients `f_L(k)=(2π/L)^(3/2)f(k)` and prove convergence of their norms and inner products by Riemann sums. Use the full photon box one-particle space `ℓ²(hℤ³∖{0};k⊥)` with its finite-mode cutoff projections. Exhaust those projections at fixed h before h→0. Build the full L² comparison using the preceding cell-average map: at k≠0 take transverse coefficients `P_T(k)A_h f(k)` and set the zero-mode coefficient to zero. Prove this map is well-defined on L² equivalence classes and contractive. Reconstruct an ambient Lebesgue L² vector function by giving its k-cell the constant value `h^(−3/2)P_T(k)A_h f(k)` (zero on the zero-mode cell), and prove strong convergence to every transverse f as h→0. Use density of the smooth transverse core, convergence of ordinary cell averages, and bounded convergence for the cellwise projectors; control the omitted zero-mode cell by absolute continuity of the L² integral. On the smooth core prove the averaged and sampled coefficients differ by a norm tending to zero. Polarization frames give coordinates in each finite box fiber and preserve these norms. For a Schwartz spacetime test g, the field creates the chosen off-zero function `v_g(k)=P_T(k)Kg(k)/sqrt((2π)^3 2|k|)`. Its box coefficients are `h^(3/2)v_g(k)`, k≠0. Prove their ℓ² distance from `P_T(k)A_h v_g(k)` tends to zero: near zero use `Σ_(0<|k|<δ)h³/|k|≤Cδ²` and the corresponding continuum L² bound; away from zero use derivative and rapid-decay estimates. Then the reconstructed box one-particle field vector converges to the continuum vector. Sampling applies to these specified mass-shell representatives and the smooth packet core; arbitrary L² classes use cell averages. Deduce the vacuum and finite-particle polynomial matrix-element limits by Wick expansion and these Gram limits. In the fixed frame, `u∈k⊥⊂ℂ³ ↦ [(0,u)]∈P_k` is a unitary isomorphism; this Coulomb-gauge potential is frame-dependent and is not asserted local or Lorentz covariant. Second-quantize the Lorentz action on the physical polarization bundle, constructed in §3.8 from NQS M4's helicity ±1 representations, using the second-quantization functor of QuantumFoundations §6.3. Prove the potential's gauge-compensation intertwining law and deduce quantum field-strength covariance. Compute the field-strength commutator: differentiation cancels the nonlocal transverse-projector term and yields causal support and microcausality. RQFT1 supplies the classical gauge/solution comparison, not this quantum covariance theorem. At k=0 prove local integrability of the displayed `1/|k|` weight in three spatial dimensions; omit the box zero mode and prove it does not change this limit. Consume the Fock and domain API of QuantumFoundations §6.3–§6.4. UNSW states no volume convention, so compare its C-coefficients to normalized box modes rather than assigning unit CCR at arbitrary volume.
 
 **Checks.**
 
@@ -807,7 +806,7 @@ For UNSW pp50–51, construct the source-free Hermitian transverse potential in 
 - Near zero `Σ_(0<|k|<δ)h³/|k|` is a Riemann sum of `∫_(|k|<δ)d³k/|k|=2πδ²`, so the zero-mode neighbourhood contributes `O(δ²)`.
 - The point-sampled coefficients `(2π/L)^(3/2)f(k)` and the cell averages differ on the smooth core by a norm tending to `0` as `L→∞`.
 
-*Needs:* §3.2, §3.5; QuantumFoundations §6.3–§6.4; Mathlib Riemann sums and `lp`.
+*Needs:* §3.2, §3.5, §3.8; QuantumFoundations §6.3–§6.4; Mathlib Riemann sums and `lp`.
 
 ### 3.7 Wick's theorem and the automorphism count of disjoint unions
 
@@ -837,10 +836,11 @@ For scalar mass m≥0 and for the transverse potential, prove the mass-shell res
 
 - `P_T(k)=I−nnᵀ` is idempotent with kernel `ℂn` and trace `2`; the measure `d³k/((2π)³2|k|)` is locally finite at `0` since `∫_(|k|<1)d³k/|k|=2π`.
 - `C_nu=n×u` satisfies `C_n²=−I` on `k^⊥`, so `(iC_n)²=I` and `(P_T±iC_n)/2` are orthogonal rank-one projections summing to `P_T`.
+- The helicity `±1` decomposition corresponds to the NoncompactQuantumSymmetry labels `(ε_E,ℓ)=(+1,±2)`, since `ℓ=2h`; a global continuous polarization frame on the punctured cone would be a nonvanishing section of a bundle that has none.
 - For a rotation `R` the fibre map is `T(R,k)u=Ru`, since `(R(0,u))⁰=0`; for a boost along `k` the subtraction of `((Λ(0,u))⁰/q⁰)q⃗` is nonzero and keeps the representative temporal-zero.
 - The bound `|Kf(ω(k),k)|≤C_Np_N(f)(1+|k|)^(−N)` together with `∫_(|k|<1)|k|⁻¹d³k<∞` gives `‖Kf‖_(L²(μ))≤C p_N(f)` for one finite seminorm, so `K` is continuous.
 
-*Needs:* Mathlib `MeasureTheory.Lp`, `EuclideanSpace`; NoncompactQuantumSymmetry M4; §0.8; §3.5.
+*Needs:* Mathlib `MeasureTheory.Lp`, `EuclideanSpace`; NoncompactQuantumSymmetry Layer 7; §0.8; §3.5.
 
 ### 3.9 The common domain, Nelson's theorem and the n-point distributions
 
@@ -864,7 +864,7 @@ Construct the quantum Maxwell field strength from the differentiated potential s
 - The potential commutator `[A_i(f),A_j(g)]` retains `P_T` and does not vanish at spacelike separation, so the Coulomb potential is nonlocal.
 - `⊕_(n≥1)Sym^n(h_ph)` is invariant under `Γ(U)` but `a†(h)` maps the vacuum into it, so it is not a domain for the creation operators.
 
-*Needs:* §3.8, §3.9; §1.4 for the classical comparison; NoncompactQuantumSymmetry M4.
+*Needs:* §3.8, §3.9; §1.4 for the classical comparison; NoncompactQuantumSymmetry Layer 7.
 
 ### Examples
 
@@ -889,11 +889,11 @@ Factor these data and laws into a vacuum field system with a specified normalize
 - The fixed-frame Coulomb potential fails locality (§3.10) and covariance, so it is not a Wightman field although its field strength is.
 - The classical commuting Dirac field has no Hilbert space and no anticommutation relations; it is not a quantum field.
 
-*Needs:* §3.3, §3.4, §3.10; NoncompactQuantumSymmetry M2, M4; Streater–Wightman Chapter 3.
+*Needs:* §3.3, §3.4, §3.10; NoncompactQuantumSymmetry Layer 5, Layer 7; Streater–Wightman Chapter 3.
 
 ### 4.2 Haag–Kastler nets and the free observable nets
 
-Define a Haag–Kastler net on bounded open regions with isotony, locality, Poincaré covariance, spectrum/vacuum conditions and the declared additivity/duality assumptions. Construct the free scalar/Dirac observable nets and prove only established Wightman-to-net implications; do not assert equivalence without the needed reconstruction, field-generation and charge assumptions. Give the exact field-to-net and net-to-field/reconstruction routes as named theorems with their hypotheses.
+Define a Haag–Kastler net on bounded open regions with isotony, locality, Poincaré covariance, spectrum/vacuum conditions and the declared additivity/duality assumptions. Construct the free scalar/Dirac observable nets and prove only established Wightman-to-net implications; do not assert equivalence without the needed reconstruction, field-generation and charge assumptions. Give the exact field-to-net and net-to-field/reconstruction routes as named theorems with their hypotheses; they are §4.4 (field to net) and §4.5 (net to point field).
 
 **Checks.**
 
@@ -901,7 +901,7 @@ Define a Haag–Kastler net on bounded open regions with isotony, locality, Poin
 - Locality of the net does not give a field: the trivial net `O↦ℂ` satisfies all axioms and has no point fields.
 - The free Dirac field algebra is not a local net: for spacelike separated supports `ψ(f)` and `ψ̄(g)` anticommute, so `[ψ(f),ψ̄(g)]=2ψ(f)ψ̄(g)`, which is nonzero on the vacuum because `ψ(f)ψ̄(g)Ω=−ψ̄(g)ψ(f)Ω` has a two-particle component; the Dirac observable net is generated by the even `U(1)`-invariant bilinears such as `ψ̄(f)ψ(g)`, and products of two anticommuting elements commute.
 
-*Needs:* §3.3, §3.4; VonNeumannAlgebras V4.Core; §4.4 and §4.5 for the two directions.
+*Needs:* §3.3, §3.4; VonNeumannAlgebras V4.Core.
 
 ### 4.3 GenericReconstruction — moment reconstruction from Wightman distributions
 
@@ -1255,7 +1255,7 @@ For the converse, if an antiunitary with these vacuum/field/covariance data exis
 - For `n=2` every spacelike `ξ` is a Jost point; for `n=3` the pair `ξ₁,ξ₂` spacelike with `ξ₁+ξ₂` timelike is not, so the Jost condition is stronger than pairwise spacelikeness.
 - `Θ` fixes the translation generators and negates the Lorentz generators, since it reverses `i` and conjugates `U(a,A)` to `U(−a,A)`.
 
-*Needs:* §4.15 (analytic prerequisites); Mathlib `≃ₗᵢ⋆[ℂ]`; NoncompactQuantumSymmetry M0; Greenberg §5 (17)–(28); Borchers–Yngvason §2.1; Streater–Wightman Chapter 4.
+*Needs:* §4.15 (analytic prerequisites); Mathlib `≃ₗᵢ⋆[ℂ]`; NoncompactQuantumSymmetry Layer 3; Greenberg §5 (17)–(28); Borchers–Yngvason §2.1; Streater–Wightman Chapter 4.
 
 ### 4.15 WightmanDomainAndSpinStatistics — axioms, analytic prerequisites and the noncircular conclusion
 
@@ -1280,7 +1280,7 @@ Use these same analytic prerequisites for the PCT construction, and state any fu
 - The reflection identity `‖φ_a(f)*Ω‖²=εs‖φ_a(Rf)Ω‖²` is consistent for the scalar field (`ε=s=1`) and forces both sides to `0` when `ε≠s`.
 - The complexified action `X↦AXA†` on Hermitian matrices with `A↦(A,conj A)` recovers the real Lorentz action; replacing `conj A` by `A` would not preserve Hermiticity.
 
-*Needs:* §0.8 (Fourier conventions); §3.3, §3.4, §3.10 (the verified models); Mathlib several-variable holomorphy; NoncompactQuantumSymmetry M0; Fewster §3.1 (16)–(22); Streater–Wightman Chapters 2–4.
+*Needs:* §0.8 (Fourier conventions); §3.3, §3.4, §3.10 (the verified models); Mathlib several-variable holomorphy; NoncompactQuantumSymmetry Layer 3; Fewster §3.1 (16)–(22); Streater–Wightman Chapters 2–4.
 
 ### 4.16 StrongLocalNet — a sufficient field-to-net comparison
 
@@ -1321,7 +1321,7 @@ that clause; they are not identified by notation. Both differ from K_reg and K_t
 
 ### 5.2 Half-edge graphs and formal graph amplitudes
 
-Define finite labelled half-edge graphs with vertex types, external legs, edge decorations, connected components, contractions/subgraphs, quotient graphs, graph isomorphisms and automorphism groups. State the conventions for tadpoles, multiple edges, external labels, graph symmetry factors and whether loops are allowed. On the half-edge presentation compute valence from incidence, with loops contributing twice. Derive the internal-edge list by choosing the smaller half-edge in each two-element involution orbit, and the external-vertex list from its fixed points. Prove the incidence-count identity, recovery of loops/parallel edges and invariance up to edge order and orientation. Conversely construct the half-edge graph from finite internal/external lists; require any separately declared valence function to agree with the derived incidence count. A freely chosen degree function is decoration, not the actual graph valence. These are presentation adapters on the same graph scope, not a second graph theory. Define formal graph amplitudes coefficientwise on products of spacetime; RQFT5 owns the symbolic graph map and combinatorics, while RQFT6 owns distribution-valued realization and extension; for each internal edge assign the selected propagator and each vertex the specified local polynomial/differential coupling. Prove graph-isomorphism invariance, spacetime translation covariance, disjoint-union multiplicativity as the external tensor product on independent variable factors, edge-addition recursion where product exists, and compatibility under relabeling/diagonal maps. Distinguish this external tensor product (always defined for distributional factors) from same-variable multiplication (only defined under the wavefront criterion).
+Define finite labelled half-edge graphs with vertex types, external legs, edge decorations, connected components, contractions/subgraphs, quotient graphs, graph isomorphisms and automorphism groups. State the conventions for tadpoles, multiple edges, external labels, graph symmetry factors and whether loops are allowed. On the half-edge presentation compute valence from incidence, with loops contributing twice. Derive the internal-edge list by choosing the smaller half-edge in each two-element involution orbit, and the external-vertex list from its fixed points. Prove the incidence-count identity, recovery of loops/parallel edges and invariance up to edge order and orientation. Conversely construct the half-edge graph from finite internal/external lists; require any separately declared valence function to agree with the derived incidence count. A freely chosen degree function is decoration, not the actual graph valence. These are presentation adapters on the same graph scope, not a second graph theory. Define formal graph amplitudes coefficientwise on products of spacetime; RQFT5 owns the symbolic graph map and combinatorics, while RQFT6 owns distribution-valued realization and extension; for each internal edge assign the selected propagator and each vertex the specified local polynomial/differential coupling. Prove graph-isomorphism invariance, spacetime translation covariance, disjoint-union multiplicativity as the external tensor product on independent variable factors, edge-addition recursion where product exists, and compatibility under relabeling/diagonal maps. Distinguish this external tensor product (always defined for distributional factors) from same-variable multiplication (only defined under the wavefront criterion). The metric realization of these graphs and its automorphism comparison are §5.3.
 
 **Checks.**
 
@@ -1330,7 +1330,7 @@ Define finite labelled half-edge graphs with vertex types, external legs, edge d
 - A declared degree function assigning `3` to the vertex of a single loop disagrees with the incidence count `2` and is rejected as a valence.
 - The external tensor product of two amplitudes on disjoint variable sets is always defined, while the same-variable product of two Feynman propagators needs the criterion of §6.5.
 
-*Needs:* Mathlib finite types, `Equiv.Perm`, quotients of finite graphs; §6.5 for the product criterion; §5.3 for the metric comparison.
+*Needs:* Mathlib finite types, `Equiv.Perm`, quotients of finite graphs; §6.5 for the product criterion.
 
 ### 5.3 MarkedMetricRealization — metric realizations of graphs and their automorphisms
 
@@ -1630,7 +1630,7 @@ For the zero-dimensional quartic integral `Z(j,λ)=∫ℝexp(−φ²/2−λφ⁴
 - `Γ=W−jφ` with `φ=W_j` gives `Γ=−φ²/2−λφ⁴/24−λφ²/4−λ/8+½log(2π)+O(λ²)`; the Euler–Lagrange equation `Γ_φ=−j` reproduces `j=φ+λφ³/6+λφ/2+O(λ²)`.
 - `A=−(□+m²)/2` has Hessian `H=2A`; `Δ=A⁻¹=−2E` and `H⁻¹=−E` when `E` inverts `□+m²`.
 
-*Needs:* LocalVariationalFieldTheory Layer 3 (`Borcherds52Quadratic`); §5.15 for the Gaussian theorem; §6.32 for the realization; Borcherds–Barnard §4–§5 (pp. 22–32).
+*Needs:* LocalVariationalFieldTheory Layer 3 (`Borcherds52Quadratic`); §5.15 for the Gaussian theorem; Borcherds–Barnard §4–§5 (pp. 22–32).
 
 ### 5.15 GaussianAdapters — finite Gaussian and formal Legendre adapters
 
@@ -1788,7 +1788,7 @@ Square the finite spatial Kronecker delta using δ_K²=δ_K and sum final modes 
 `|M|² (2π)^4 δ⁴(Σp_i−Σq_f) Π_f[d³q_f/((2π)^3 2E_f)] / (Π_i2E_i)`.
 For identical final species compare unordered normalized occupation states with the full permutation orbit of the momentum-plus-spin/polarization labels. For a permutation-invariant final observable and an ordered phase-space integral summing that full label orbit, divide once by `S_f=Π_species n_species!`, proving the equivalence including repeated-mode normalization. For a fixed spin pattern, detector-labelled selection or partial label orbit derive the actual orbit/stabilizer factor instead: a single fixed ↑/↓ ordering integrated over both momenta already counts each such two-fermion state once and is not divided again by2. Never combine an unordered-state sum with an extra factorial divisor. Keep fixed initial spins, their declared ensemble average, and final-spin sums distinct; general initial occupation factors belong to the actual Fock-state theorem, not a guessed symmetry denominator.
 
-Construct the future mass-shell measures and prove the needed Lorentz invariance and coarea formulas on regular strata; exclude zero massless momenta from that initial compact test region. Prove the comparison for tests avoiding critical thresholds, soft/collinear loci and internal singularities of M. At those loci retain the full channel scope by owning the specific distribution-product, extension and tested-integrability/removal theorems in RQFT6/RQFT9 before extending the rate statement. A product of arbitrary Feynman boundary values with its conjugate is not defined by the amplitude rules. Do not treat a square of a continuum momentum delta as a distribution.
+Construct the future mass-shell measures and prove the needed Lorentz invariance and coarea formulas on regular strata; exclude zero massless momenta from that initial compact test region. Prove the comparison for tests avoiding critical thresholds, soft/collinear loci and internal singularities of M. At those loci retain the full channel scope by owning the specific distribution-product, extension and tested-integrability/removal theorems in RQFT6/RQFT9 before extending the rate statement; for the singular regions these are §6.25 and Layer 9. A product of arbitrary Feynman boundary values with its conjugate is not defined by the amplitude rules. Do not treat a square of a continuum momentum delta as a distribution.
 
 For two incoming particles with positive invariant flux, put `v_M=sqrt((p₁·p₂)²−m₁²m₂²)/(E₁E₂)` and prove that dividing the V-normalized per-pair rate by v_M gives
 `dσ=|M|² dΦ_(n_f)/(S_f·4sqrt((p₁·p₂)²−m₁²m₂²))`,
@@ -1806,7 +1806,7 @@ These are finite-order/formal coefficient and phase-space statements. Their inte
 - Two identical final photons give `S_f=2!`; a fixed `↑↓` spin ordering integrated over both momenta counts each state once and is not divided by `2`.
 - Switching `r` vertices independently gives the profile `χ(t/T)^r` and duration `T‖χ^r‖²`; for `r=2` and `χ` the indicator-like bump this differs from `T‖χ‖²`.
 
-*Needs:* §3.2, §3.3, §3.4, §3.5; §1.9 for the mass-shell measures; Weinberg, *The Quantum Theory of Fields I*, §3.4; §6.25 and §9 for the singular regions.
+*Needs:* §3.2, §3.3, §3.4, §3.5; §3.6 and §3.8 for the physical transverse-photon Fock modes and their box comparison; §1.9 for the mass-shell measures; Weinberg, *The Quantum Theory of Fields I*, §3.4.
 
 ### Examples
 
@@ -1851,7 +1851,7 @@ Own the generic engineering-dimension and superficial-degree API used in the lat
 
 This degree is a leading UV count, not a pointwise estimate for Lorentzian i0 distributions on their mass shells. Prove the corresponding Euclidean ultraviolet bounds for rational propagators with the stated polynomial numerator bounds, and a comparison with position-space scaling degree under the proved Fourier/extension hypotheses. For a graph momentum routing fix a finite labelled rational presentation with A_e≥1 denominator factors at each original physical edge e: `D_(e,a)=|ℓ_e(k,p)|²+m_(e,a)²`, m_(e,a)>0 and positive integer s_(e,a). The integrand is `P(k,p)∏_e∏_(a=1)^A_e D_(e,a)^(−s_(e,a))`, where P is a polynomial valued in the finite-dimensional normed tensor space of uncontracted indices and includes every edge numerator N_e and vertex tensor. Each factor at edge e uses that edge’s same routed momentum ℓ_e. A_e counts labelled factors, not powers s_(e,a), and A_e=1 is the single-factor case. For each nonempty cycle-support subgraph γ (every edge varies along its cycle space), define `deg_γP` as the polynomial degree along `H₁(γ;ℝ)⊗ℝ⁴`, with external and complementary loop coordinates as parameters. Prove independence of cycle basis and routing. Factor the numerator into vertex tensors V_v and propagator numerators N_e, followed by the specified contractions, with derivative degrees d_v and numerator degrees n_e. Prove `deg_γP≤Σ_(v∈γ)d_v+Σ_(e∈γ)n_e`; the Dirac numerator contributes n_e=1 and cannot be omitted. For the fixed edge presentation use `r_e=2Σ_a s_(e,a)−n_e`. There is still one physical graph edge e with its original two incidences; denominator factors are not extra edges or cuts. Finite sums are handled on a fixed tensor/common-denominator presentation with proved routed numerator bounds, retaining any cancellation needed for its asserted order. For A_e=1 write s_e=s_(e,1), recovering `r_e=2s_e−n_e`. Define `ω_γ=4b₁(γ)−2Σ_(e∈γ)Σ_(a=1)^A_e s_(e,a)+deg_γP` and prove its upper bound by the corresponding nominal subgraph count. A cancellation can lower the actual degree, so a nominal upper bound does not prove divergence. Bridges carry fixed momenta along this cycle space and must not be counted as varying denominators. Prove the massive Euclidean convergence criterion: absolute convergence if every such γ, including the full loop-support core and disconnected cycle supports, has ω_γ<0. Use sector decomposition or equivalent simultaneous large-momentum estimates, handling arbitrary large-loop subspaces by their edge support; the positive masses control the infrared region.
 
-For massless internal edges define an auxiliary infrared-regulated Euclidean integrand by replacing each zero-mass labelled factor by `D_(e,a,μ)=|ℓ_e|²+μ²`, μ>0, retaining its exponent s_(e,a), all original positive-mass factors, every edge numerator and the same labelled factor presentation. The integrand is the corresponding `P∏_(e,a)D_(e,a,μ)^(−s_(e,a))`, with unchanged positive-mass factors understood. The ultraviolet degree uses `−2Σ_(e∈γ)Σ_a s_(e,a)` in exactly the preceding formula. RegulatorContinuation and ForestConvergence use this identical fixed-μ family and multiply each labelled denominator factor by `(D_(e,a,μ)/κ²)^(−z)`; factors remain labels within the original edge, not extra cuts. Prove the same ultraviolet-degree criterion for every fixed μ>0; the degrees and the sufficient criterion are independent of μ, while estimates may depend on μ. This introduces no physical photon/graviton mass, gauge-preserving regulator, or μ→0 theorem. Physical massless infrared limits and symmetry-compatible renormalization have their separate hypotheses. Keep ultraviolet convergence, local extension ambiguities and infrared convergence separate. Derive bounds before claiming convergence; symmetries/cancellations and nonzero divergence coefficients need separate proofs. RQFT9 and RQFT11 consume this generic API rather than redefining it.
+For massless internal edges define an auxiliary infrared-regulated Euclidean integrand by replacing each zero-mass labelled factor by `D_(e,a,μ)=|ℓ_e|²+μ²`, μ>0, retaining its exponent s_(e,a), all original positive-mass factors, every edge numerator and the same labelled factor presentation. The integrand is the corresponding `P∏_(e,a)D_(e,a,μ)^(−s_(e,a))`, with unchanged positive-mass factors understood. The ultraviolet degree uses `−2Σ_(e∈γ)Σ_a s_(e,a)` in exactly the preceding formula. RegulatorContinuation and ForestConvergence use this identical fixed-μ family and multiply each labelled denominator factor by `(D_(e,a,μ)/κ²)^(−z)`; factors remain labels within the original edge, not extra cuts. Prove the same ultraviolet-degree criterion for every fixed μ>0; the degrees and the sufficient criterion are independent of μ, while estimates may depend on μ. This introduces no physical photon/graviton mass, gauge-preserving regulator, or μ→0 theorem. Physical massless infrared limits and symmetry-compatible renormalization have their separate hypotheses. Keep ultraviolet convergence, local extension ambiguities and infrared convergence separate. Derive bounds before claiming convergence; symmetries/cancellations and nonzero divergence coefficients need separate proofs. RQFT9 and RQFT11 consume this generic API rather than redefining it; it is consumed by §6.23–§6.25, §9.20 and §11.5.
 
 **Checks.**
 
@@ -1860,7 +1860,7 @@ For massless internal edges define an auxiliary infrared-regulated Euclidean int
 - The auxiliary mass `μ>0` on a massless edge leaves `ω_γ` unchanged: the degree formula counts `−2Σ_as_(e,a)` whatever the mass.
 - Omitting the Dirac numerator would give `r_e=2` for a fermion edge and the wrong degree `0` for vacuum polarization instead of `2`.
 
-*Needs:* §6.2; Mathlib absolute integrability and sector decomposition estimates; consumed by §6.23–§6.25, §9.20, §11.5.
+*Needs:* §6.2; Mathlib absolute integrability and sector decomposition estimates.
 
 ### 6.4 Wavefront sets of propagators and graph kernels
 
@@ -2294,7 +2294,7 @@ covectors ζ, must satisfy the full no-zero-sum criterion with all subsequent
 factors; tangential coefficient control alone does not imply it. When a
 condition fails, record the obstruction instead of asserting a canonical
 product. The stage0 scalar Feynman and stated differential/tensor systems remain
-owned here; TotalDegreeInsertion owns the additional intrinsic 𝓛/𝓕 verification. At each block with fresh freedom use an intrinsic translation-invariant extension in the controlled class proved above; preserve the full prepared input from all proper blocks. An alternative Taylor-cutoff map requires its own controlled wavefront proof. Prove these maps, switching and gluing preserve the estimates, with the prescribed logarithmic losses. For each new Δ_ρ°, the input includes the counterterms already fixed on finer strata; prove its scaling and wavefront estimates before applying extension. In the generic distribution theorem, extend tangential coefficient distributions at coarser partitions with the inherited bounds. For a supplied intrinsic graph-local operation system satisfying the hypotheses, propagate its more restrictive block tensors and insertion maps. Its actual construction and verification for 𝓛/𝓕 are owned later by TotalDegreeInsertion; arbitrary generic tangential coefficient extensions do not supply it. Prove compatibility on overlaps, preservation of already prescribed restrictions and commutation of fixed compatible operations on disjoint same-stage strata. This independence concerns the fixed prescription; the later graph-local verification must also establish its declared product rules and the generic controlled ambiguity bounds.
+owned here; TotalDegreeInsertion owns the additional intrinsic 𝓛/𝓕 verification. At each block with fresh freedom use an intrinsic translation-invariant extension in the controlled class proved above; preserve the full prepared input from all proper blocks. An alternative Taylor-cutoff map requires its own controlled wavefront proof. Prove these maps, switching and gluing preserve the estimates, with the prescribed logarithmic losses. For each new Δ_ρ°, the input includes the counterterms already fixed on finer strata; prove its scaling and wavefront estimates before applying extension. In the generic distribution theorem, extend tangential coefficient distributions at coarser partitions with the inherited bounds. For a supplied intrinsic graph-local operation system satisfying the hypotheses, propagate its more restrictive block tensors and insertion maps. Its actual construction and verification for 𝓛/𝓕 are owned later by TotalDegreeInsertion; arbitrary generic tangential coefficient extensions do not supply it. Prove compatibility on overlaps, preservation of already prescribed restrictions and commutation of fixed compatible operations on disjoint same-stage strata. This independence concerns the fixed prescription; the later graph-local verification must also establish its declared product rules and the generic controlled ambiguity bounds. The intrinsic `𝓛/𝓕` operation systems to which the theorem is applied are those of §6.12.
 
 **Checks.**
 
@@ -2303,7 +2303,7 @@ owned here; TotalDegreeInsertion owns the additional intrinsic 𝓛/𝓕 verific
 - A self-loop at a vertex adds no stratum: the configuration space is unchanged and the loop is evaluated by the tadpole map of §6.12.
 - The induction order is by `c(π)`: all codimension-`4` strata are extended before the codimension-`8` total diagonal of three points.
 
-*Needs:* §6.9; PseudodifferentialOperators P8; §6.12 for the intrinsic `𝓛/𝓕` operation systems.
+*Needs:* §6.9; PseudodifferentialOperators P8.
 
 ### 6.11 CommonOpenTensorData — open tensors and nominal degrees
 
@@ -2532,7 +2532,7 @@ For a finite component group, first prove the actual chosen kernel/prescription 
 - For the Lorentz Lie algebra the Killing form is nondegenerate and `H¹(𝔤,C_γ)=0`, so `b_γ` is a coboundary `ρ(g)v−v`; for the translation group `ℝ⁴` acting trivially on `ℝ⁴` the cocycle `b(a)=a` is not a coboundary, so the hypothesis is not vacuous.
 - The affine group `[[A,v],[0,1]]` is closed in `GL(C_γ⊕ℝ)` and its Lie algebra is the affine matrix algebra; the parity average `(R+P·R)/2` is `P`-invariant since `P²=1` and stays in a `P`-stable affine set.
 
-*Needs:* NoncompactQuantumSymmetry M0 and P.4; Tau Ceti `TauCeti.exists_isCompl_of_isKilling`; LieGroups Layers 2–3; §0.8 (the reindexing `ι_M`); Hollands–Wald Lemma 4.1.
+*Needs:* NoncompactQuantumSymmetry Layer 3 and P.4; Tau Ceti `TauCeti.exists_isCompl_of_isKilling`; LieGroups Layers 2–3; §0.8 (the reindexing `ι_M`); Hollands–Wald Lemma 4.1.
 
 ### 6.14 Collision induction, forests and the momentum-forest comparison
 
@@ -4031,7 +4031,7 @@ comparison.
 - Every distribution on an open subset extends to a hyperfunction on the whole space (flabbiness), including `exp(1/x²)` on `ℝ∖{0}`, which has no distributional extension; the hyperfunction extension carries non-distributional ambiguities.
 - For `r=0` the configuration space and its quotient are a point.
 
-*Needs:* Hyperfunctions HF3 and HF5; ComplexKahlerGeometry K5a.DistributionLocalStructure (for §0.3); §6.9.
+*Needs:* Hyperfunctions Layer 3 and Layer 5; ComplexKahlerGeometry K5a.DistributionLocalStructure (for §0.3); §6.9.
 
 ### 6.35 Invariant theory spaces, renormalization group and Ward identities
 
@@ -4690,7 +4690,7 @@ Export the objects and equalities constructed in steps 4–5 as part of the theo
 - The radical `N` of the reflected form on `B₊` need not be a left ideal of the Euclidean Borchers algebra, so fields are not defined by left multiplication; the free model's Wick-ordered construction of §7.6 is the comparison.
 - The ten skew-symmetric generators span the Poincaré Lie algebra; the mixed-word estimate `‖A_(i₁)⋯A_(i_r)v‖≤C_vR_v^rr!` is the input to the local exponential, and individual analytic vectors would not suffice.
 
-*Needs:* §7.2; §4.3 (moment reconstruction); UnboundedOperators UO-E03; NoncompactQuantumSymmetry M4 (simply connected cover); §0.8 for the coordinate map; Osterwalder–Schrader II §IV.
+*Needs:* §7.2; §4.3 (moment reconstruction); UnboundedOperators UO-E03; NoncompactQuantumSymmetry Layer 7 (simply connected cover); §0.8 for the coordinate map; Osterwalder–Schrader II §IV.
 
 ### 7.6 FreeReflection — the massive scalar covariance and its positive-time norm
 
@@ -4926,18 +4926,18 @@ with r outgoing and s incoming packets. Fix the orientation of the chronological
 - With `θ_T′=h_(−T)−h_(+T)` and `f` a positive-frequency solution, `(□+m²)(θ_Tf)=θ_T″f+2θ_T′∂_tf`, so `L_(+T)(f)−L_(−T)(f)=−iZ^(−1/2)φ((□+m²)(θ_Tf))`; for the free field `Z=1`.
 - The coincidence set of velocities `{p/ω_p=q/ω_q}` has measure zero for the massive shell measure, so disjoint-velocity tensors are dense in `Sym^nH₁`.
 
-*Needs:* §3.3 (mass-shell map `K`), §4.1, §4.15 (Reeh–Schlieder), §7.5 (the Wightman model); VonNeumannAlgebras V10.Affiliation; UnboundedOperators; NoncompactQuantumSymmetry M4; Dybalski §1, Lemmas 2.1–2.2, Theorem 1.1; Collins §VIII–§XII, §XIV; Haag Chapter VI.
+*Needs:* §3.3 (mass-shell map `K`), §4.1, §4.15 (Reeh–Schlieder), §7.5 (the Wightman model); VonNeumannAlgebras V10.Affiliation; UnboundedOperators; NoncompactQuantumSymmetry Layer 7; Dybalski §1, Lemmas 2.1–2.2, Theorem 1.1; Collins §VIII–§XII, §XIV; Haag Chapter VI.
 
 ### 8.2 Boundaries of the scattering theorems
 
-Do not claim that the formal perturbative S-matrix converges, is unitary as an actual operator or defines a nonperturbative interacting four-dimensional theory. For QED, massless photons and infrared divergences invalidate massive-particle LSZ without an infrared prescription/dressed-state framework; state this explicitly and allocate any such construction to a separate precise target, not to the scalar theorem.
+Do not claim that the formal perturbative S-matrix converges, is unitary as an actual operator or defines a nonperturbative interacting four-dimensional theory. For QED, massless photons and infrared divergences invalidate massive-particle LSZ without an infrared prescription/dressed-state framework; state this explicitly and allocate any such construction to a separate precise target, not to the scalar theorem. The bound-state alternative is §9.21.
 
 **Checks.**
 
 - The massless photon has no isolated mass shell, so the hypotheses of §8.1 fail for QED and no charged LSZ pole is asserted.
 - Unitarity of the formal Dyson series is an order-by-order identity of formal coefficients, not an operator statement.
 
-*Needs:* §8.1; §9.21 for the bound-state alternative.
+*Needs:* §8.1.
 
 ### Examples
 
@@ -5429,7 +5429,7 @@ The spin labels of UNSW p. 8 mean massive SU(2) spin for m>0 and absolute helici
 - The spin label gives no theorem: the free spin-`2` field and the interacting Einstein–Hilbert expansion of §11.5 have the same one-particle content and different power counting.
 - Helicity is a Lorentz invariant only for `m=0`: a boost along the momentum of a massive particle faster than the particle reverses its momentum and the sign of `p·J/|p|`, so the massive label is the `SU(2)` spin `s` with its `2s+1` states, not a helicity; for a massless particle no such boost exists and the helicity `±2` is absolute, so a definition that assigned a Lorentz-invariant helicity to the massive spin-`2` field would be wrong.
 
-*Needs:* NoncompactQuantumSymmetry M4; §6.2.
+*Needs:* NoncompactQuantumSymmetry Layer 7; §6.2.
 
 ### 11.2 The Einstein–Hilbert conventions and the gauge fixing
 
@@ -5441,7 +5441,7 @@ Use `g_μν=η_μν+κh_μν`, η=(+---), with h symmetric, and the normalizatio
 - In this Ricci convention the unit `2`-sphere has `R=−2`; a convention with `R=+2` differs by the overall sign, which the comparison with the curvature operator records.
 - De Donder gauge `F_μ=∂^νh_(μν)−½∂_μh` at linear order gives `Mξ=□ξ` for the gauge variation `δ_ξh=∂ξ+∂ξ`, since `∂^ν(∂_μξ_ν+∂_νξ_μ)−∂_μ∂·ξ=□ξ_μ`.
 
-*Needs:* SmoothBundlesConnections B3–B4 (`CovariantDerivative.curvatureOperator`); HopfRinow Layer 1 (Tau Ceti `TauCeti.Manifold.ContMDiffNondegenerateMetric`); LocalVariationalFieldTheory Layer 6; Donoghue 1994 §2.
+*Needs:* SmoothBundlesConnections Layers 3–4 (`CovariantDerivative.curvatureOperator`); HopfRinow Layer 1 (Tau Ceti `TauCeti.Manifold.ContMDiffNondegenerateMetric`); LocalVariationalFieldTheory Layer 6; Donoghue 1994 §2.
 
 ### 11.3 The formal jet carrier of the Einstein–Hilbert action
 
@@ -5465,7 +5465,7 @@ Derive the linearized equation and pure-gauge subspace on tempered solutions who
 - The quotient has dimension `10−4−4=2`, the two helicity lines; on transverse-traceless representatives `B` is the spatial sum of squares, positive.
 - The identification with the helicity `±2` models uses the labels `(+1,±4)` of NoncompactQuantumSymmetry M4; zero momentum is excluded from the measure `d³p/((2π)³2|p|)`.
 
-*Needs:* NoncompactQuantumSymmetry M4; §3.1, §3.8 (invariant-domain and Fock construction); §11.2.
+*Needs:* NoncompactQuantumSymmetry Layer 7; §3.1, §3.8 (invariant-domain and Fock construction); §11.2.
 
 ### 11.5 Gauge fixing, ghosts and graviton power counting
 

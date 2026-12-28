@@ -651,7 +651,7 @@ At Mathlib `1b1ccf4b`:
 - `Real.num_convergent`, `Real.den_convergent`, `Real.fib_succ_le_den_convergent`,
   `Real.monotone_den_convergent`, `Real.abs_sub_convergent_le`,
   `Real.one_div_lt_abs_sub_convergent` and `Irrational.not_of_terminatedAt`
-  (TauCeti/NumberTheory/DiophantineApproximation/ContinuedFractions.lean): the casts of the
+  (TauCeti/NumberTheory/DiophantineApproximation/ContinuedFractions/Basic.lean): the casts of the
   convergent numerator and denominator to the continuants, the Fibonacci lower bound and
   monotonicity of the denominators, the two-sided bounds on the convergent error, and the
   non-termination of the continued fraction of an irrational number.

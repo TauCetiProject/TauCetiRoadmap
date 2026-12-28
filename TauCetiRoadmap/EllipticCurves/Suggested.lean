@@ -1,4 +1,3 @@
-import Mathlib
 import TauCeti.AlgebraicGeometry.EllipticCurve.BirchSwinnertonDyer.Quotient
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.ShortWeierstrass

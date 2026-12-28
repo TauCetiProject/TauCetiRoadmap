@@ -679,12 +679,12 @@ of `f` with eigenvalue `λ_k`. The field `k` is genuinely nonlinear (`IsGenuinel
   and `Φ(ε, a)` are joined by an elementary `k`-wave with states in `U` [HR, Theorems 5.6
   and 5.7, pp. 231–232, and Theorem 5.16, p. 253]. Route: integral curves of `r_k`, whose local
   flow is `C¹` jointly in the initial point and the time (Tau Ceti's
-  `ODE.exists_contDiffAt_localFlow`; `ODE_solution_unique` for uniqueness), for `ε > 0` in a
+  `ODE.exists_contDiffOn_localFlow`; `ODE_solution_unique` for uniqueness), for `ε > 0` in a
   genuinely nonlinear field, the Hugoniot
   curve of 8.3 for `ε < 0`, and both coincide in a linearly degenerate field, where every jump
   on them is a contact.
 
-*Needs:* 8.3; Mathlib `ODE_solution_unique`; Tau Ceti `ODE.exists_contDiffAt_localFlow`.
+*Needs:* 8.3; Mathlib `ODE_solution_unique`; Tau Ceti `ODE.exists_contDiffOn_localFlow`.
 
 ### 8.5 Lax's theorem
 
@@ -865,7 +865,7 @@ Left to other roadmaps or outside the family:
   `L¹_loc` of sequences bounded in `L¹_loc` with bounded variation.
 - `TauCeti.Real.ofReal_sum_abs_sub_le_totalVariationOn`: the variation along Lebesgue points is at
   most the total variation.
-- `ODE.exists_contDiffAt_localFlow` (`TauCeti/Analysis/ODE/InitialCondition.lean`): the local flow
+- `ODE.exists_contDiffOn_localFlow` (`TauCeti/Analysis/ODE/LocalFlow.lean`): the local flow
   of a `C^{n+1}` vector field, `C^{n+1}` jointly in the initial point and the time; for the wave
   curves of 8.4.
 

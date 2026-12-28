@@ -1,50 +1,57 @@
-<!--tauceti-status:v1 {"roadmap":"PadicDifferentialEquationsAndRigidCohomology","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9","ts":"2026-12-03T18:48:12Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer RD.0","remaining":"Robba topologies and Frobenius lifts, Kedlaya's rings Gamma, Bezout theory, dagger algebras, Serre's theorem over R[t] and non-flat base change","state":"partial"},{"id":"Layer RD.1","remaining":"differential modules over annuli, twisted polynomials, generic radii and breaks, and all Frobenius-module and slope targets","state":"partial"},{"id":"Layer RD.2","state":"untouched"},{"id":"Layer RD.3","state":"untouched"},{"id":"Layer RD.4","state":"untouched"},{"id":"Layer RD.5","state":"untouched"},{"id":"Layer RD.6","state":"untouched"},{"id":"Layer RD.7","state":"untouched"}],"readme_sha":"7a354b27b5ea0b60b3b1521e80ff59009da3dfcc28660f489d3bef3dbc4db085","roadmap":"PadicDifferentialEquationsAndRigidCohomology","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9"}-->
+<!--tauceti-status:v1 {"roadmap":"PadicDifferentialEquationsAndRigidCohomology","to_sha":"02914fb202af6e52004f565026b67287c163bdb3","ts":"2026-12-21T17:13:38Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer RD.0","remaining":"Robba inductive-limit and weak topologies, Frobenius lifts and substitution, Kedlaya's rings Gamma, Bezout theory, Omega^1 = R dt, dagger algebras, Serre over R[t]","state":"partial"},{"id":"Layer RD.1","remaining":"nabla-modules over annuli and R, Newton polygons of twisted polynomials, spectral norms, radii and breaks, sigma-modules over Robba-type rings and slopes","state":"partial"},{"id":"Layer RD.2","state":"untouched"},{"id":"Layer RD.3","state":"untouched"},{"id":"Layer RD.4","state":"untouched"},{"id":"Layer RD.5","state":"untouched"},{"id":"Layer RD.6","state":"untouched"},{"id":"Layer RD.7","state":"untouched"}],"readme_sha":"a2be6a92eec15be69ffd256bcc75287be561cadbc8e5fe425dda886d87126ff8","roadmap":"PadicDifferentialEquationsAndRigidCohomology","to_sha":"02914fb202af6e52004f565026b67287c163bdb3"}-->
 # Status: PadicDifferentialEquationsAndRigidCohomology
 
-This file documents the status of the PadicDifferentialEquationsAndRigidCohomology roadmap up until `de05ab6` (2026-12-03T18:48:12Z). There may have been subsequent updates.
+This file documents the status of the PadicDifferentialEquationsAndRigidCohomology roadmap up until `02914fb` (2026-12-21T17:13:38Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** The work so far is at the bottom of the build. In Layer RD.1, Katz's cyclic-vector theorem (§§RD.1.3–RD.1.5) is complete. In Layer RD.0, the Robba, bounded Robba and Amice rings exist with their Gauss norms, and two commutative-algebra targets are done or nearly done: unimodular vectors (§RD.0.56) and finite free resolutions (§RD.0.55). The rest of RD.0 and RD.1 is open, as are the analytic topologies, Frobenius lifts, slopes and differential radii. Nothing has landed for Layers RD.2–RD.7.
+**At a glance.** All the work so far is in the two foundational layers, and both are partial. In Layer RD.1, Katz's cyclic-vector theorem is complete, and so is the general linear algebra of differential modules up to `Ext¹`. In Layer RD.0 the coefficient carriers are done, and their analytic structure has started: the open-annulus charts, `d/dt`, and a first Frobenius estimate. Frobenius lifts, Kedlaya's rings, radii and slopes have not begun, and nothing has landed in Layers RD.2–RD.7.
 
 ### Named results
 
-- **Katz's cyclic-vector theorem, local form**: over a local ring with `(n−1)!` invertible, take a parameter `x` with `x′ = 1` in the maximal ideal. Then Katz's explicit candidate built from any basis is a cyclic vector ([`isCyclicVector_katzCandidate_of_mem_maximalIdeal`](https://taucetiproject.org/docs/TauCeti/RingTheory/Derivation/KatzCyclicVector.html#TauCeti.isCyclicVector_katzCandidate_of_mem_maximalIdeal)).
-- **Katz's cyclic-vector theorem, global form**: take more than `n(n−1)` parameters whose pairwise differences are units. The determinants of the iterates of their candidates generate the unit ideal, so the loci where the candidates are cyclic cover the spectrum ([`span_det_pow_apply_katzCandidate_eq_top`](https://taucetiproject.org/docs/TauCeti/RingTheory/Derivation/KatzCyclicVector.html#TauCeti.span_det_pow_apply_katzCandidate_eq_top)).
-- **Horrocks' theorem with Quillen patching**: over an integral domain, a unimodular vector of polynomials with a monic entry can be carried to its vector of constant terms by an invertible matrix ([`unimodularEquiv_C_eval_zero_of_monic`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Unimodular/Patching.html#TauCeti.unimodularEquiv_C_eval_zero_of_monic)). This is §RD.0.56(a).
-- **Unimodular extension and stably free modules**: a commutative ring has the unimodular extension property exactly when every finite stably free module over it is free ([`hasUnimodularExtension_iff`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Unimodular/Extension.html#TauCeti.hasUnimodularExtension_iff)). This is §RD.0.56(b), Lang XXI.3.6.
-- **`R^bd = R ∩ E`**: an element of the Amice ring comes from the bounded Robba ring exactly when its series converges on some annulus `r < |t| < 1` ([`mem_range_boundedToAmice`](https://taucetiproject.org/docs/TauCeti/RingTheory/Robba/Amice.html#TauCeti.RobbaRing.mem_range_boundedToAmice)). This is part (c) of §RD.0.26.
+- **Katz's cyclic-vector theorem** — over a local ring with `(n−1)!` invertible, Katz's explicit candidate is a cyclic vector ([`isCyclicVector_katzCandidate_of_mem_maximalIdeal`](https://taucetiproject.org/docs/TauCeti/RingTheory/Derivation/KatzCyclicVector.html#TauCeti.isCyclicVector_katzCandidate_of_mem_maximalIdeal)).
+- **The cyclic presentation of a differential module** — a cyclic vector of rank `n` identifies the module with `R{T}/R{T}P` for a unique monic `P` of degree `n` ([`twistedQuotientEquiv`](https://taucetiproject.org/docs/TauCeti/RingTheory/Derivation/TwistedPolynomial.html#TauCeti.IsCyclicVector.twistedQuotientEquiv)). Over a differential field of characteristic zero with nonzero derivation, every finite-dimensional module has such a presentation ([`exists_twistedQuotientEquiv`](https://taucetiproject.org/docs/TauCeti/RingTheory/Derivation/TwistedPolynomial.html#TauCeti.IsDifferentialModuleMap.exists_twistedQuotientEquiv)).
+- **Extensions are classified by `H¹` of the internal Hom** — two extension classes give equivalent extensions exactly when they differ by a coboundary of `Hom(V, W)` ([`exists_linearEquiv_extensionMap_iff`](https://taucetiproject.org/docs/TauCeti/RingTheory/Derivation/TensorHom.html#TauCeti.IsDifferentialModuleMap.exists_linearEquiv_extensionMap_iff)).
+- **The cokernel of `d/dt` on the Robba ring** — in characteristic zero, a Robba series is a derivative exactly when its `t⁻¹` coefficient vanishes ([`exists_derivative_eq_iff`](https://taucetiproject.org/docs/TauCeti/RingTheory/Robba/Derivative.html#TauCeti.RobbaRing.exists_derivative_eq_iff)).
+- **The bounded Robba ring is the integral one with `π` inverted** — inverting a nonzero constant of norm below one turns `R^int` into `R^bd` ([`isLocalizationAway_bounded`](https://taucetiproject.org/docs/TauCeti/RingTheory/Robba/Localization.html#TauCeti.RobbaRing.isLocalizationAway_bounded)) and `O_E` into `E` ([`AmiceRing.isLocalizationAway`](https://taucetiproject.org/docs/TauCeti/RingTheory/Robba/Localization.html#TauCeti.AmiceRing.isLocalizationAway)).
 
 ### Notable definitions and infrastructure
 
-- **The [Robba ring](https://taucetiproject.org/docs/TauCeti/RingTheory/Robba/Basic.html#TauCeti.RobbaRing)**: the union of its annular subalgebras `A(r,1)`, together with its [bounded subring](https://taucetiproject.org/docs/TauCeti/RingTheory/Robba/Basic.html#TauCeti.RobbaRing.bounded), its integral subring and the [Amice ring](https://taucetiproject.org/docs/TauCeti/RingTheory/Robba/Amice.html#TauCeti.AmiceRing). It works over a complete ultrametric normed coefficient ring. Its Gauss norm is [submultiplicative](https://taucetiproject.org/docs/TauCeti/RingTheory/Robba/Basic.html#TauCeti.laurentGaussNorm_addRingConvolution_le). Every later differential and Frobenius module lives over these carriers.
-- **[Convolution rings](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/InfiniteSum/ConvolutionRing.html#TauCeti.IsConvolutionRing)**: a single framework that turns a module of two-sided coefficient families with convergent convolution into a commutative algebra. The Robba ring, the Amice ring and the two-sided restricted series `A⟨X, X⁻¹⟩` are all built through it. The extracted declaration list here is incomplete, so some of its API may be missing from this account.
-- **[Finite free resolutions](https://taucetiproject.org/docs/TauCeti/Algebra/Module/FiniteFreeResolution/Basic.html#TauCeti.Module.HasFiniteFreeResolution)**: the resolutions come with two-out-of-three, Schanuel's lemma and flat base change. A finite projective module has one [exactly when it is stably free](https://taucetiproject.org/docs/TauCeti/Algebra/Module/FiniteFreeResolution/Basic.html#TauCeti.Module.hasFiniteFreeResolution_iff_isStablyFree). Together with §RD.0.56, this is the algebraic half of the rigid-analytic Quillen–Suslin theorem.
+- **The [Robba ring](https://taucetiproject.org/docs/TauCeti/RingTheory/Robba/Basic.html#TauCeti.RobbaRing) and its relatives.** These are the bounded and integral subrings and the Amice ring, which over a discretely valued field is a field with a multiplicative Gauss norm. All of them carry [`d/dt`](https://taucetiproject.org/docs/TauCeti/RingTheory/Robba/Derivative.html#TauCeti.RobbaRing.derivative) with the bound `|f′|_ρ ≤ ρ⁻¹|f|_ρ`.
+- **The [open-annulus Fréchet chart](https://taucetiproject.org/docs/TauCeti/RingTheory/Robba/OpenAnnulus.html#TauCeti.OpenAnnulusRing) `A(r,1)`.** It is complete and is the projective limit of the closed-annulus Banach algebras.
+- **Tensor products, duals, internal Hom and base change of differential modules**, over an arbitrary differential ring ([`tensor`](https://taucetiproject.org/docs/TauCeti/RingTheory/Derivation/TensorHom.html#TauCeti.IsDifferentialModuleMap.tensor), [`dual`](https://taucetiproject.org/docs/TauCeti/RingTheory/Derivation/TensorHom.html#TauCeti.IsDifferentialModuleMap.dual)). Their structure maps are horizontal.
 
 ### Roadmap coverage
 
-Layer RD.0 is partial.
-- **Done:** §RD.0.56 entirely.
+**Layer RD.0 is partial.**
+- **Done:** §RD.0.1, now including `R^bd = R^int[1/π]` and `E = O_E[1/π]`, and §RD.0.56, Horrocks' theorem with Quillen patching.
 - **Partly done:**
-  - §RD.0.1: the carriers and their convolution products are in place, but not the valuation-field structure on the Amice ring.
-  - §RD.0.26: only part (c) has landed.
-  - §RD.0.55: parts (a), (b) and the flat half of (c) are done. The non-flat base change in (c) and Serre's theorem over `R[t]` in (d) are missing.
-- **Not begun:** the topologies (§§RD.0.2–RD.0.5), Frobenius lifts, Kedlaya's analytic rings `Γ`, the Bézout and closed-ideal theory, and dagger algebras.
+  - §RD.0.2: only the charts on `(r,1)`.
+  - §RD.0.26: only part (c).
+  - §RD.0.36: everything except continuity, `Ω¹ = R dt` and the Frobenius chain rule.
+  - §RD.0.46: only its first step. Near the boundary, a lift `u = t^q + πf` has `|u|_s = s^q` and `|u/t^q − 1|_s < 1` ([`eventually_laurentGaussNorm_eq_zpow_…_of_sub_eq_smul`](https://taucetiproject.org/docs/TauCeti/RingTheory/Robba/Frobenius.html#TauCeti.RobbaRing.eventually_laurentGaussNorm_eq_zpow_and_monomial_mul_sub_one_lt_one_of_sub_eq_smul)). The cyclotomic lift also has a sharp radius criterion.
+  - §RD.0.55: everything except non-flat base change and Serre's theorem over `R[t]`.
+- **Not begun:** the Robba inductive-limit topology, the weak topology, Frobenius lifts on `O_E`, Kedlaya's rings `Γ`, the Bézout theory and dagger algebras.
 
-Layer RD.1 is partial.
-- **Done:** §§RD.1.3–RD.1.5 (Katz's candidate, determinant criterion and theorem), plus the bare notion of a cyclic vector.
-- **Not begun:** differential modules over annuli (§RD.1.1), twisted polynomials (§RD.1.2), radii, breaks and every Frobenius-module target.
+**Layer RD.1 is partial.**
+- **Done:** §§RD.1.3–RD.1.5.
+- **Partly done:**
+  - §RD.1.1: the general API is in place. The annulus and Robba-ring parts are missing.
+  - §RD.1.2: everything except Newton polygons and matching the opposite ring with duals.
+  - §RD.1.7: only the field statement.
+  - §RD.1.23: only the README's Witt-vector check. A one-dimensional isocrystal over an algebraically closed field is isomorphic to exactly one standard one ([`existsUnique_nonempty_standardOneDimIsocrystal_equiv`](https://taucetiproject.org/docs/TauCeti/RingTheory/Isocrystal/DecentBasis/WittVector.html#WittVector.existsUnique_nonempty_standardOneDimIsocrystal_equiv)).
+- **Not begun:** spectral norms, radii and breaks, and `σ`-modules over the Robba-type rings together with their slopes.
 
-Layers RD.2 through RD.7 are untouched.
+**Layers RD.2–RD.7 are untouched.**
 
 ## The frontier
 
-- **Serre's theorem over `R[t]` (§RD.0.55(d)) and non-flat base change (§RD.0.55(c), second case)**: these are the two missing pieces of §RD.0.55. Both feed directly into step 3 of the rigid Quillen–Suslin proof, and the resolution API they need is now in place.
-- **Rigid-analytic Quillen–Suslin (§RD.3.27)**: with §RD.0.56 done and §RD.0.55 nearly done, the remaining inputs are analytic. They are distinguished coordinates over a rank-one valued field (§RD.3.26), Weierstrass preparation and division for restricted power series, and dagger algebras from AdicSpacesPartIV.
-- **Differential modules over annuli and the Robba ring (§RD.1.1)**: now that the carriers exist, the next step is to put the derivation `d/dt` on them (§RD.0.36) and define `∇`-modules. Katz's theorem then applies to them directly, and with §RD.1.2 it gives the twisted-polynomial presentations needed for radii.
-- **Topologies on the Robba ring (§RD.0.2)**: Fréchet charts on each `A(r,1)` and the inductive-limit topology on their union, which need LocallyAnalyticDistributions Layer 0. The submultiplicative Gauss norms are the first ingredient.
-- **The rest of §RD.0.26**: `R^int` as a henselian discrete valuation ring with residue field `k((t))`. The roadmap routes this through Kedlaya's analytic rings (§RD.0.25, §RD.0.8), none of which has started.
+- **Newton polygons of twisted polynomials (rest of §RD.1.2).** This is the lower convex hull of `(−i, v(aᵢ))`. Christol–Dwork (§RD.1.9) and Robba's factorisation (§RD.1.10) need it.
+- **`∇`-modules over annuli and the Robba ring (rest of §RD.1.1).** The algebra is general and `d/dt` exists on every carrier. Combined with the cokernel computation, the nonsplit unipotent example should be a short step. Freeness over `R` waits on the Bézout theory (§§RD.0.29–RD.0.30).
+- **Frobenius substitution (rest of §RD.0.46).** The boundary estimate on `u` exists. Still missing are `σ` itself on `R^bd`, `E` and `R` and the norm identity `|σ(f)|_{ρ^{1/q}} = |f|_ρ`. They wait on weak convergence (§RD.0.4) and the Robba inductive-limit topology.
+- **The Robba inductive-limit topology (rest of §RD.0.2).** This is the locally convex limit over the charts `A(r,1)`, plus charts on general intervals and discs. Continuity of `d/dt` (§RD.0.36) waits on it.
+- **Frobenius modules over the coefficient rings (§§RD.1.21, RD.1.27).** Over a field, the tree already has standard blocks `D(s,r)` with their universal property ([`standardBlockHomEquiv`](https://taucetiproject.org/docs/TauCeti/Algebra/Category/FiniteIsocrystal/StandardBlock.html#TauCeti.FiniteIsocrystal.standardBlockHomEquiv)), as well as the twisted-norm formula for iterating `c·φ`. `σ`-modules over `R^int`, `R^bd`, `R` and `E` are still missing, and they need the Frobenius lifts first.

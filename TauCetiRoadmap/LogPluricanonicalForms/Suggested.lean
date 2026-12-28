@@ -4,7 +4,7 @@ import TauCeti.AlgebraicGeometry.VectorBundle.Determinant.LocallyConstantRank
 import TauCeti.AlgebraicGeometry.LineBundle.TensorProduct
 import TauCeti.AlgebraicGeometry.LineBundle.Dual
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Invertible
-import TauCeti.CategoryTheory.Monoidal.TensorPow
+import TauCeti.CategoryTheory.Monoidal.TensorPow.Basic
 
 /-!
 # Logarithmic pluricanonical forms: target signatures

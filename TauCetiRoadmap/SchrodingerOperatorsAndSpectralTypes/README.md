@@ -199,14 +199,14 @@ following laws (teschl line 4399–4411, the proof of Lemma 3.19, p. 106; rs1 §
   `TauCeti.ProjValMeasure ℝ ℋ`; its field `proj_univ` is the normalisation `P(ℝ) = 1`), the identity
   integral `A_P := id[P] = ∫ λ dP(λ)` (UO-A01) is self-adjoint (UO-A02) and its spectral measure is
   `P`: for `Im z ≠ 0` the bounded integral `∫ (z − s)⁻¹ dP(s)` maps `ℋ` into `dom A_P` and is a
-  two-sided inverse of `z − A_P` (UO-A02 with gap:spectral-integral-resolvent), so `A_P` satisfies
+  two-sided inverse of `z − A_P` (UO-A09), so `A_P` satisfies
   the resolvent formula of SA-E05 with `P`, and SA-E44 gives `P_{A_P} = P` (teschl line 3983–3992,
   Theorem 3.7, p. 96, the uniqueness clause). Hence 1.1–1.9, which depend on `A` only through `P_A`,
   hold with `P` in place of `P_A`.
 
 The proof of the transport law checks the resolvent formula SA-E05 for `B ↦ U P_A(B) U⁻¹` and
 applies SA-E44. *Needs:* SelfAdjointSpectralTheory SA-B44–SA-B45, SA-C25–SA-C28, SA-D18, SA-E01,
-SA-E05, SA-E44; UnboundedOperators UO-A01–UO-A02 with gap:spectral-integral-resolvent (last item
+SA-E05, SA-E44; UnboundedOperators UO-A01–UO-A02 and UO-A09 (last item
 only); Tau Ceti `TauCeti.ProjValMeasure.diag`, `TauCeti.ProjValMeasure.inner_proj`,
 `TauCeti.ProjValMeasure.proj_mul_comm`, `LinearPMap.resolvent`,
 `LinearPMap.resolvent_eq_of_isResolventAt`.
@@ -750,8 +750,8 @@ over the form domain with the closed form of UO-D06 (teschl line 5044–5052, Th
 `ε > 0`, `λ₀(A) ∈ σ(A)` (SA-D12) gives `P_A([λ₀(A), λ₀(A) + ε)) ≠ 0` (UO-C01, as
 `P_A((−∞, λ₀(A))) = 0`), and a unit vector in its range lies in `dom A` with `⟪x, Ax⟫ ≤ λ₀(A) + ε`
 (SA-E13); the quadratic form is continuous for the graph norm, in which a core is dense (SA-C39),
-and `dom A` is a form core of the closed form (UO-D06). *Needs:* SelfAdjointSpectralTheory SA-D12,
-SA-D18, SA-D22, SA-E08, SA-E11, SA-E13, SA-C39; UnboundedOperators UO-C01, UO-D06.
+and `dom A` is a form core of the closed form (UO-D08). *Needs:* SelfAdjointSpectralTheory SA-D12,
+SA-D18, SA-D22, SA-E08, SA-E11, SA-E13, SA-C39; UnboundedOperators UO-C01, UO-D06, UO-D08.
 
 - `λ₀(A + c) = λ₀(A) + c` for real `c`, and `λ₀(UAU⁻¹) = λ₀(A)` for unitary `U`.
 - `λ₀(A) ∈ σ(A)`.
@@ -838,8 +838,8 @@ the lower bound `−a_ε/(1 − ε)` for every `ε ∈ (0, 1)`. Bounded potentia
 
 ### Dependencies
 
-SelfAdjointSpectralTheory Parts C, D, E; UnboundedOperators UO-C01, UO-D06; Tau Ceti Kato–Rellich.
-Independent of Layer 1.
+SelfAdjointSpectralTheory Parts C, D, E; UnboundedOperators UO-C01, UO-D06, UO-D08; Tau Ceti
+Kato–Rellich. Independent of Layer 1.
 
 ## Layer 3: The Laplace–Beltrami operator on a Riemannian manifold
 
@@ -891,7 +891,7 @@ nonnegative with `⟪u, Δ₀u⟫ = ∫ ⟨du, du⟩_g dvol_g`, and closable (`�
 - For an open `Y ⊆ X` with the restricted metric, extension by zero maps the initial operator of `Y`
   into that of `X`.
 
-*Needs:* 3.1; SmoothBundlesConnections B2.2; HilbertModules H6 (`(closure T)* = T*`); Tau Ceti
+*Needs:* 3.1; SmoothBundlesConnections B2.2; HilbertModules Layer 6 (`(closure T)* = T*`); Tau Ceti
 `TauCeti.riemannianVolume` with `TauCeti.isLocallyFiniteMeasure_riemannianVolume` and its
 open-positivity instance; Mathlib `LinearPMap.IsFormalAdjoint.le_adjoint`,
 `LinearPMap.adjoint_isClosed`, `LinearPMap.isClosable_iff_exists_closed_extension`.
@@ -907,9 +907,10 @@ open-positivity instance; Mathlib `LinearPMap.IsFormalAdjoint.le_adjoint`,
 
 ### 3.3 The maximal operator
 
-For `u ∈ L²(X)` let `Δu` be the distribution of ComplexKahlerGeometry K5a obtained by the transpose
-action of the scalar operator `Δ` on test densities, `⟨Δu, φ dvol_g⟩ = ∫ u·Δφ dvol_g`. Define the
-**maximal operator** `Δ_max` with domain `{u ∈ L²(X) : Δu ∈ L²(X)}` and action `u ↦ Δu` (bms02 line
+For `u ∈ L²(X)` let `Δu` be the distribution of ComplexKahlerGeometry K5a.DistributionalAction
+obtained by the transpose action of the scalar operator `Δ` on test densities,
+`⟨Δu, φ dvol_g⟩ = ∫ u·Δφ dvol_g`. Define the **maximal operator** `Δ_max` with domain
+`{u ∈ L²(X) : Δu ∈ L²(X)}` and action `u ↦ Δu` (bms02 line
 151–157, §2.1, p. 4). Prove:
 
 - `Δ₀† = Δ_max` (bms02 line 152–155, §2.1);
@@ -917,8 +918,8 @@ action of the scalar operator `Δ` on test densities, `⟨Δu, φ dvol_g⟩ = �
   the scalar case);
 - on `C²` functions `u ∈ L²(X)` with `Δu ∈ L²(X)`, `Δ_max u` is the classical `Δu`.
 
-*Needs:* 3.2; ComplexKahlerGeometry K5a (`BundleDistribution`, distributional action, `H^s_loc`,
-interior regularity); PseudodifferentialOperators P1.0; Mathlib
+*Needs:* 3.2; ComplexKahlerGeometry K5a (`BundleDistribution`, `H^s_loc`, interior regularity) and
+K5a.DistributionalAction (distributional action); PseudodifferentialOperators P1.0; Mathlib
 `LinearPMap.mem_adjoint_domain_of_exists`.
 
 **Checks.**
@@ -931,10 +932,10 @@ interior regularity); PseudodifferentialOperators P1.0; Mathlib
 
 ### 3.4 Sobolev spaces, the energy form and the Friedrichs Laplacian
 
-Define `H¹(X) := {u ∈ L²(X) : du ∈ L²(T*X ⊗ ℂ)}`, with `du` the distributional differential (K5a)
-and `L²(T*X ⊗ ℂ)` the space of SmoothBundlesConnections B2.2 for the metric dual to `g`, normed by
-`‖u‖²_{H¹} = ‖u‖² + ‖du‖²`; let `H¹₀(X)` be the closure of `C_c^∞(X; ℂ)` in `H¹(X)`, and
-`𝔞(u, v) := ⟪du, dv⟫` (grigoryan09 Ch. 4). Prove:
+Define `H¹(X) := {u ∈ L²(X) : du ∈ L²(T*X ⊗ ℂ)}`, with `du` the distributional differential
+(K5a.DistributionalAction) and `L²(T*X ⊗ ℂ)` the space of SmoothBundlesConnections B2.2 for the
+metric dual to `g`, normed by `‖u‖²_{H¹} = ‖u‖² + ‖du‖²`; let `H¹₀(X)` be the closure of
+`C_c^∞(X; ℂ)` in `H¹(X)`, and `𝔞(u, v) := ⟪du, dv⟫` (grigoryan09 Ch. 4). Prove:
 
 - `H¹(X)` is a Hilbert space and `H¹₀(X)` a closed subspace; both embed injectively and densely in
   `L²(X)`;
@@ -962,12 +963,12 @@ charts (each piece is in `H¹` by the Leibniz rule `d(ρv) = ρ dv + v dρ`), ca
 `W^{1,2}` by the chart comparison, mollify it there at small radius (PDE §1.2: the mollifications of
 a compactly supported `W^{1,2}` function converge to it in `W^{1,2}`), and carry the smooth
 approximants back. For Green's formula, both sides equal `∫ conj(Δv)·u dvol_g` when
-`v ∈ C_c^∞(X; ℂ)`, by the transpose definitions of `Δu` and `du` (K5a) and 3.1's Green formula
-for test functions; both sides are continuous in `v` for `H¹` convergence with supports in a fixed
-compact set, and compact support supplies such approximants. *Needs:* 3.1, 3.2, 3.3;
-SmoothBundlesConnections B2.2; ComplexKahlerGeometry K5a; HilbertModules H6; UnboundedOperators
-UO-D06; PDE §1.2 (mollification of compactly supported `W^{1,2}` functions), §1.3
-(`W^{1,2}(ℝⁿ) = H^{1,2}(ℝⁿ)`); Tau Ceti `TauCeti.Wkp`.
+`v ∈ C_c^∞(X; ℂ)`, by the transpose definitions of `Δu` and `du` (K5a.DistributionalAction) and
+3.1's Green formula for test functions; both sides are continuous in `v` for `H¹` convergence with
+supports in a fixed compact set, and compact support supplies such approximants. *Needs:* 3.1, 3.2,
+3.3; SmoothBundlesConnections B2.2; ComplexKahlerGeometry K5a and K5a.DistributionalAction;
+HilbertModules Layer 6; UnboundedOperators UO-D06; PDE §1.2 (mollification of compactly supported
+`W^{1,2}` functions), §1.3 (`W^{1,2}(ℝⁿ) = H^{1,2}(ℝⁿ)`); Tau Ceti `TauCeti.Wkp`.
 
 **Checks.**
 
@@ -1033,7 +1034,7 @@ formula on `H¹` with this `u` and `v = χ_k² u`. (c) For `u ∈ H¹(X)`, `χ_k
 `H¹ = H¹₀`. (d) `closure Δ₀ ⊆ Δ_F ⊆ Δ_max = (closure Δ₀)† = closure Δ₀`. (e) The square-root and
 form identifications are UO-D06's for the form `𝔞` on `H¹₀ = H¹`. (f) A self-adjoint `T ⊇ Δ₀` is
 closed (`T = T†`), so `Δ_X = closure Δ₀ ⊆ T`; and every `y ∈ dom T†` has `⟪T†y, x⟫ = ⟪y, Δ₀x⟫` for
-`x ∈ dom Δ₀`, so `T = T† ⊆ Δ₀† = Δ_X`; hence `T = Δ_X`. *Needs:* 3.1–3.5; HilbertModules H6
+`x ∈ dom Δ₀`, so `T = T† ⊆ Δ₀† = Δ_X`; hence `T = Δ_X`. *Needs:* 3.1–3.5; HilbertModules Layer 6
 (`(closure T)* = T*`); UnboundedOperators UO-D06; ComplexKahlerGeometry K5a; Mathlib
 `IsRiemannianManifold` (completeness in its extended-metric form, Conventions),
 `LinearPMap.adjoint_isClosed`, `LinearPMap.IsClosable.graph_closure_eq_closure_graph`,
@@ -1300,9 +1301,9 @@ evaluated at `(log y − n)/n`, whence
 `v_j := u_{2^j} / ‖u_{2^j}‖` have disjoint supports (`log y ∈ [2^{j+1}, 3·2^j]` and
 `3·2^j < 2^{j+2}`), so they are orthonormal, lie in `dom Δ_X` and satisfy
 `‖(Δ_X − 1/4 − t²) v_j‖ → 0`. Weyl's criterion in the direction "an orthonormal sequence in `dom A`
-with `‖(A − λ) v_j‖ → 0` forces `λ ∈ σ_ess(A)`" (UnboundedOperators UO-C02, gap:weyl-criterion;
+with `‖(A − λ) v_j‖ → 0` forces `λ ∈ σ_ess(A)`" (UnboundedOperators UO-C06;
 teschl line 6277–6281, Lemma 6.17, p. 145) then gives `1/4 + t² ∈ σ_ess(Δ_X)`. *Needs:* 3.1, 3.6;
-UnboundedOperators UO-C02 with gap:weyl-criterion; Tau Ceti `TauCeti.UpperHalfSpace` with its
+UnboundedOperators UO-C02, UO-C06; Tau Ceti `TauCeti.UpperHalfSpace` with its
 hyperbolic metric, `TauCeti.IsLocalRiemannianIsometry`, `TauCeti.Manifold.instRiemannianBundleOpen`
 (the cusp charts).
 
@@ -1431,8 +1432,8 @@ AutomorphicSpectralTheory §1.16a treats `Γ₀(N)` in finite-stabilizer orbifol
 Layers 1 and 2; DifferentialGeometry Layer 12; RiemannianGeometry R5c (3.8, 3.9) and R7.8;
 Completed/HopfRinow; HilbertModules H6; ComplexKahlerGeometry K5a (with its supported Rellich
 theorem in 3.11); PDE §§1.2–1.3 (3.4);
-PseudodifferentialOperators P1.0; SmoothBundlesConnections B2.2; UnboundedOperators UO-C02 (with
-gap:weyl-criterion), UO-D06 (forms, Friedrichs extension, and the complexification of a real
+PseudodifferentialOperators P1.0; SmoothBundlesConnections B2.2; UnboundedOperators UO-C02, UO-C06,
+UO-D06 (forms, Friedrichs extension, and the complexification of a real
 self-adjoint operator in 3.8 and 3.9); SelfAdjointSpectralTheory SA-C54, SA-C86; Tau Ceti Riemannian
 volume, Laplace–Beltrami and Green identities, Hilbert complexification, compact resolvents and
 their eigenbases, the upper half-plane with its hyperbolic metric, local Riemannian isometries and
@@ -1724,15 +1725,17 @@ with bounded real potentials on `ℝ^d`. The following are owned elsewhere and c
   with the spectral projections (SA-E26–SA-E30), the spectral decomposition of compact normal
   operators (SA-C86) and cyclic decompositions (SA-B85).
 - **Stated by TauCetiRoadmap.OperatorTheory/UnboundedOperators.** The unbounded spectral integral
-  and multiplier model (UO-A01, UO-A02, UO-A07), spectral support (UO-A06), approximate eigenvectors
+  and multiplier model (UO-A01, UO-A02, UO-A07), the resolvent and spectral measure of a coordinate
+  integral (UO-A09), spectral support (UO-A06), approximate eigenvectors
   (UO-C01), the essential spectrum with its Fredholm and finite-rank-window characterisations
-  (UO-C02; its Weyl criterion is gap:weyl-criterion below), the decomposition
+  (UO-C02) and its Weyl criterion (UO-C06), the decomposition
   `ℋ = ℋ_pp ⊕ ℋ_ac ⊕ ℋ_sc` into reducing subspaces with commuting projections preserving `dom A`,
   the restrictions `A_pp`, `A_ac`, `A_sc`, `σ(A) = σ(A_pp) ∪ σ(A_ac) ∪ σ(A_sc)` and
   `σ(A_pp) = closure σ_p(A)`, together with the scalar atomic/continuous split of a σ-finite Borel
   measure (UO-C03), strong commutation (UO-B03: a bounded self-adjoint operator commutes with the
   group `e^{isA}` iff it commutes with every `P_A(B)`), closed forms, the Friedrichs extension and
-  the self-adjoint complexification of a real self-adjoint operator (UO-D06), graph cores (UO-E01),
+  the self-adjoint complexification of a real self-adjoint operator (UO-D06), form cores and
+  Rayleigh infima of closed forms (UO-D08), graph cores (UO-E01),
   relatively compact perturbations and the invariance of the essential spectrum (UO-E04), worked
   cores (UO-E05), and the free Laplacian on `H²(ℝ³)` with real potentials in `L²(ℝ³) + L^∞(ℝ³)`
   (UO-E06). Layer 1 identifies these subspaces with the Lebesgue decomposition; it does not
@@ -1770,8 +1773,8 @@ with bounded real potentials on `ℝ^d`. The following are owned elsewhere and c
   several components, dimension `0`, the empty manifold, and bounded measurable potentials `V` with
   their two-sided min–max bound.
 - **Stated by TauCetiRoadmap.ComplexKahlerGeometry K5a.** Distributions on a manifold
-  (`BundleDistribution`), the distributional action of differential operators, `H^s_loc` on a
-  noncompact manifold, its Sobolev embeddings and supported Rellich compactness, interior elliptic
+  (`BundleDistribution`), the distributional action of differential operators
+  (K5a.DistributionalAction), `H^s_loc` on a noncompact manifold, its Sobolev embeddings and supported Rellich compactness, interior elliptic
   regularity `Pu ∈ H^s_loc ⇒ u ∈ H^{s+2}_loc` for Laplace-type operators, and on a compact manifold
   the `H²` realisation of the scalar Hodge Laplacian with compact resolvent and a complete smooth
   eigenbasis.
@@ -1871,7 +1874,7 @@ with bounded real potentials on `ℝ^d`. The following are owned elsewhere and c
   `TauCeti.ProjValMeasure.integral` in `.../ProjValMeasure/Integral.lean`. The diagonal measures are
   finite and carried as data tied to the projections by `inner_proj`.
 - `LinearPMap.IsRelativelyBounded` (`‖Vx‖ ≤ a‖x‖ + b‖Ax‖`, with `dom A ≤ dom V`) in
-  `TauCeti/Analysis/Normed/Operator/LinearPMap/RelativeBound.lean`;
+  `TauCeti/Analysis/Normed/Operator/LinearPMap/Relative/Bound.lean`;
   `IsSelfAdjoint.add_of_isRelativelyBounded` (self-adjoint `A`, symmetric `V`, `b < 1`) in
   `TauCeti/Analysis/InnerProductSpace/LinearPMap/KatoRellich.lean`; `IsSelfAdjoint.isFormalAdjoint`
   in `.../LinearPMap/SelfAdjoint.lean`; `LinearPMap.isSelfAdjoint_perturb_bounded` in
@@ -1922,7 +1925,7 @@ with bounded real potentials on `ℝ^d`. The following are owned elsewhere and c
   `TauCeti/Geometry/Manifold/Riemannian/Hyperbolic/UpperHalfSpace/Basic.lean` (for `E = ℝ` it is `ℍ`
   with `(dx² + dy²)/y²`); the restricted metric on an open submanifold,
   `TauCeti.Manifold.instRiemannianBundleOpen` in
-  `TauCeti/Geometry/Manifold/Riemannian/Restriction.lean`. These carry the cusp ends of 3.10.
+  `TauCeti/Geometry/Manifold/Riemannian/Restriction/Basic.lean`. These carry the cusp ends of 3.10.
 - `LinearPMap.resolvent` (`(λI − A)⁻¹` on the resolvent set, an unspecified `Classical.choose` value
   off it), `LinearPMap.resolvent_eq_of_isResolventAt` (any exhibited two-sided inverse of `λ − A` is
   the resolvent) and the resolvent identity `LinearPMap.resolvent_sub_resolvent`,
@@ -1999,19 +2002,22 @@ of `−d²/dx²` and of the free Laplacian on `ℝ³`), UO-E06 (the free Laplaci
 relative compactness when `V_∞` vanishes at infinity; the three-dimensional case of 4.4 and a Check
 of 4.2).
 
-What OperatorTheory/UnboundedOperators must provide (gap:weyl-criterion): in §3.2 (UO-C02), Weyl's
-criterion as a stated item: for self-adjoint `A` on a complex Hilbert space and real `λ`,
+UO-C06 (Weyl's criterion): for self-adjoint `A` on a complex Hilbert space and real `λ`,
 `λ ∈ σ_ess(A)` iff there are `u_n ∈ dom A` with `‖u_n‖ = 1`, `u_n → 0` weakly and
 `‖(A − λ)u_n‖ → 0`, and the sequence may then be chosen orthonormal (teschl line 6277–6281, Lemma
-6.17, p. 145, which UO-C02 already uses in its proof of the Fredholm characterisation). 3.10 uses
-the direction from an orthonormal sequence to `λ ∈ σ_ess(A)`.
+6.17, p. 145). 3.10 uses the direction from an orthonormal sequence to `λ ∈ σ_ess(A)`.
 
-What OperatorTheory/UnboundedOperators must provide (gap:spectral-integral-resolvent): in §1.2
-(UO-A02), for every normalized projection-valued measure `P` on `ℝ` (`TauCeti.ProjValMeasure ℝ ℋ`)
-and every `z` with `Im z ≠ 0`, the bounded integral `∫ (z − s)⁻¹ dP(s)` maps `ℋ` into `dom id[P]`
-and is a two-sided inverse of `z − id[P]` on the actual domains (domain inclusion from
+UO-A09 (resolvent and spectral measure of a coordinate integral): for every normalized
+projection-valued measure `P` on `ℝ` (`TauCeti.ProjValMeasure ℝ ℋ`) and every `z` with
+`Im z ≠ 0`, the bounded integral `∫ (z − s)⁻¹ dP(s)` maps `ℋ` into `dom id[P]` and is a two-sided
+inverse of `z − id[P]` on the actual domains (domain inclusion from
 `|s/(z − s)| ≤ 1 + |z|/|Im z|`), so that SA-E44 identifies the spectral measure of `id[P]` with `P`.
 The last item of 1.1 uses it to apply Layer 1 to a bare projection-valued measure.
+
+UO-D08 (form cores and Rayleigh infima of closed forms): for the self-adjoint operator `A`
+represented by a closed form in the model of UO-D06, `dom A` is a form core of the form, and on a
+nonzero space the Rayleigh quotients over `dom A` and over the form domain have the same infimum.
+2.1 uses it for the infimum over the form domain.
 
 ### From TauCetiRoadmap.QuantumFoundations
 
@@ -2033,20 +2039,20 @@ adjoint of the closure with the adjoint.
 ### From TauCetiRoadmap.ComplexKahlerGeometry
 
 K5a: `BundleTest` and `BundleDistribution` on a finite-dimensional second-countable Hausdorff
-manifold, the distributional action of a differential operator by transpose, `H^s_loc` on a
-noncompact manifold defined through chart localisations in the Bessel scale, the embeddings
-`H^s → C^k` for `s > k + n/2` and the supported Rellich compactness `H^s → H^r`, `r < s`, for a
-fixed compact support (§5.4), the interior estimate and regularity `Pu ∈ H^s_loc ⇒ u ∈ H^{s+2}_loc`
-for smooth Laplace-type operators (including the `L²_loc → H¹_loc` starting step, §5.7), and on a
-compact boundaryless manifold the `H²` self-adjoint realisation of the nonnegative scalar Hodge
-Laplacian (the negative of `laplaceBeltrami` on functions) with compact resolvent,
-finite-dimensional kernel and complete smooth eigenbasis, including K5a.ComponentwiseCompact for
-finitely many components.
+manifold, the distributional action of a differential operator by transpose
+(K5a.DistributionalAction, §5.11), `H^s_loc` on a noncompact manifold defined through chart
+localisations in the Bessel scale, the embeddings `H^s → C^k` for `s > k + n/2` and the supported
+Rellich compactness `H^s → H^r`, `r < s`, for a fixed compact support (§5.4), the interior estimate
+and regularity `Pu ∈ H^s_loc ⇒ u ∈ H^{s+2}_loc` for smooth Laplace-type operators (including the
+`L²_loc → H¹_loc` starting step, §5.7), and on a compact boundaryless manifold the `H²` self-adjoint
+realisation of the nonnegative scalar Hodge Laplacian (the negative of `laplaceBeltrami` on
+functions) with compact resolvent, finite-dimensional kernel and complete smooth eigenbasis,
+including K5a.ComponentwiseCompact for finitely many components.
 
 ### From TauCetiRoadmap.PseudodifferentialOperators
 
 P1.0: scalar differential operators on manifolds, their formal adjoints with respect to a smooth
-density and the density transpose used by K5a's distributional action.
+density and the density transpose used by K5a.DistributionalAction.
 
 ### From TauCetiRoadmap.SmoothBundlesConnections
 

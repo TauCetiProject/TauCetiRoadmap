@@ -2513,7 +2513,7 @@ its Brownian motion files (`Mathlib/Probability/BrownianMotion/`) define `IsPreB
   (`TauCeti/Probability/Kernel/Randomization.lean`), which turns a Markov kernel into a
   randomized statistic `T(X, U)` with `U` uniform (7.4).
 - **Prékopa–Leindler and log-concave marginals**
-  (`TauCeti/MeasureTheory/Integral/PrekopaLeindler.lean`), used by Anderson's lemma (7.5): `TauCeti.hasPrekopaLeindler_volume`, the Prékopa–Leindler
+  (`TauCeti/MeasureTheory/Integral/PrekopaLeindler/Basic.lean`), used by Anderson's lemma (7.5): `TauCeti.hasPrekopaLeindler_volume`, the Prékopa–Leindler
   property at every weight `0 ≤ θ ≤ 1` of the volume of a finite-dimensional real inner product
   space with its Borel σ-algebra; `HasPrekopaLeindler.withDensity`, its preservation under a
   measurable log-concave density; `TauCeti.LogConcave.lintegral_prod_right`, log-concavity of the

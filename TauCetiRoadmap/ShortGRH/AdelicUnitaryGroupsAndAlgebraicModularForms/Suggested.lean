@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.NumberTheory.NumberField.AdeleRing
+import Mathlib.NumberTheory.NumberField.CMField
 import TauCeti.NumberTheory.NumberField.Global.Adeles.GaloisAction
 
 /-!
@@ -92,7 +93,9 @@ that preserves the sign form (3.2 (c)), can be chosen with `x′ = a⁻¹xg` and
 `x⁻¹(aγa⁻¹)x = g(x′⁻¹γx′)g⁻¹` for every `γ ∈ U(J′)(E⁺)`; so the rational points of `V` and `V′`
 are conjugate in `G(s)`. The last identity is a consequence of `x′ = a⁻¹xg`, and holds for every
 `γ ∈ GL_n(E)`. The README derives it from Landherr's theorem for hermitian spaces
-(HermitianFormsAndLattices §3.1), without the 5040 condition under which 3.3 states it. -/
+(HermitianFormsAndLattices §3.1). No root of unity in `E` is assumed: 3.3 states (a) for every CM
+field, and a proof under the 5040 condition, or under any hypothesis on roots of unity, does not
+complete this target. -/
 theorem FramedSpace.landherr {E : Type*} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
     {s : Fin n → ℤˣ} (V V' : FramedSpace E s) :
     ∃ (a : GL (Fin n) E) (g : GL (Fin n) (AdeleRing (𝓞 E) E)),

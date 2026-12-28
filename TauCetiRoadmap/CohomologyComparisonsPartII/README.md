@@ -222,7 +222,7 @@ The tube-filtered variant replaces the algebraic filtered term by overconvergent
 
 Independence of the embedding uses the Poincaré lemma for smooth morphisms of embeddings and invariance under proper morphisms of compactifications (HuberKings Proposition 2.1.6, HuberKings line 495; BesserI line 1116–1119), with dagger forms identified with forms on strict neighbourhoods (HuberKings Proposition 2.1.7, HuberKings line 532). For proper X take X̄=Y=X and P=X_K: then I=0, the tube is X_K^an, the filtered component of κ_r is analytification, and proper GAGA on each Ω^j gives the equivalence on the finite stupid filtration.
 
-*Needs:* §2.1; contract `relative-hodge`; contract `rigid-realizations`; ColemanIntegration §L3.Fb.1; EtaleCohomologyFoundations §§G.2–G.3; AdicSpacesPartIV §§F1.5,F1.7; RigidAnalyticGeometry §§8.1,8.4; EnhancedDerivedSheaves §§0.1–0.4; Mathlib `CochainComplex.mappingCone`.
+*Needs:* §2.1; contract `relative-hodge`; contract `rigid-realizations`; ColemanIntegration §L3.Fb.1; EtaleCohomologyFoundations §§G.2–G.3; AdicSpacesPartIV §§F1.5,F1.7; RigidAnalyticGeometry §8.1; AdicSpacesPartIII §R3.7; EnhancedDerivedSheaves §§0.1–0.4; Mathlib `CochainComplex.mappingCone`.
 
 **Checks.**
 
@@ -260,7 +260,7 @@ Use a point in weights 0, 1 and −1, the generic-fibre-only smooth V-scheme Spe
 
 ### Dependencies
 
-AdicSpacesPartIV §§F1.5–F1.9; RigidAnalyticGeometry §§8.1,8.4; EnhancedDerivedSheaves §§0.1–0.4; EtaleCohomologyFoundations §§G.2–G.3; ColemanIntegration §L3.Fb.1; contracts rigid-realizations and relative-hodge. Every contract is used on its stated domain.
+AdicSpacesPartIV §§F1.5–F1.9; RigidAnalyticGeometry §8.1; AdicSpacesPartIII §R3.7; EnhancedDerivedSheaves §§0.1–0.4; EtaleCohomologyFoundations §§G.2–G.3; ColemanIntegration §L3.Fb.1; contracts rigid-realizations and relative-hodge. Every contract is used on its stated domain.
 
 ## Layer 3: Divided and undivided log-syntomic complexes
 
@@ -462,6 +462,22 @@ Form the enhanced recollement pullback of the closed fibre and open direct image
 - With no closed part the gluing gives only the open direct image, rather than a zero syntomic sheaf on X.
 - At weight zero the closed and open units glue to the unit and its period image is 1.
 
+### 4.6 Formal semistable schemes
+
+Let 𝔛 be a p-adic formal scheme over V that is étale locally Spf R, with R the p-adic completion of an algebra étale over a chart of 4.4, V[x₁^±1,…,x_a^±1,x_(a+1),…,x_d,x_(d+1)]/(x_(d+1)x_(a+1)…x_(a+b)−π^h), 1≤h≤e, with log structure from the special fibre and x_(a+b+1)…x_d=0. Write U for the open part of its rigid generic fibre where the log structure is trivial, and λ:U_et→𝔛_0,et for the specialization, through 𝔛_et=𝔛_0,et (ClassicalAdicEtaleCohomology §4.1). The complexes S′_n(r) of 3.2 depend only on the reductions 𝔛_n=𝔛⊗ℤ/p^n and are formed on 𝔛_0,et as for the charts of 4.4. On each Spf R the local Fontaine–Messing map of CN Theorem 4.16, built from the Poincaré lemma and the fundamental sequences used in 4.2, sends the undivided syntomic complex of R to continuous cochains of the Galois group G_R of the maximal extension of R[1/p] étale over U; composed with their identification with étale cochains of U∩Sp(R[1/p]), these maps glue over Čech covers by such Spf R to α′_n,r:S′_n(r)→Rλ_*(L_EN(r)/p^n). For all n≥1, r≥0 and 0≤q≤r, H^q(α′_n,r):H^q(S′_n(r))→R^qλ_*(L_EN(r)/p^n) has kernel and cokernel killed by p^A, with A=A(e,p,r) the integer of 4.4, independent of n and 𝔛; if K has enough roots in the sense of 4.4, they are killed by p^(Nr+c_p) with the N and c_p of 4.4, for p=2 the largest of the c_2 for the chart dimensions d that occur in 𝔛. Assume p is prime; V is a complete mixed-characteristic (0,p) DVR with perfect residue field k; K=Frac(V), K0=Frac(W(k)); e=[K:K0] and π is a uniformizer; 𝔛 has the stated completed charts and log boundary, and need not be quasi-compact, but for p=2 its chart dimension d is bounded; n≥1; r≥0; 0≤q≤r. (CN §2.2.2 for the completed charts; CN Theorems 4.14 and 4.16.)
+
+- Quantifiers are ∃A(e,p,r), ∀𝔛,n,q≤r, as in 4.4.
+- For 𝔛 the p-adic completion of a scheme with the charts of 4.4, S′_n(r) is the same complex and the approximation and rigid étale comparison steps of 4.4 identify the two targets, so the statement is that of 4.4.
+
+The proof of 4.4 passes through the completed charts and is used here without its passage from algebraic to completed charts. On Spf R, CN Theorems 4.14 and 4.16 bound by p^(Nr+c_p), in degrees ≤r, the comparison of Syn(R,r)_n with continuous cohomology of G_R when K has enough roots; the K(π,1) step of 4.4 identifies that cohomology with étale cohomology of U∩Sp(R[1/p]); cyclotomic extension and the ramified descent of 4.4 give A(e,p,r). The approximation and rigid étale comparison steps of 4.4 are not used. A formal étale neighbourhood of a geometric point of 𝔛_0 is again étale over a completed chart, the stalks of both sheaves are colimits of the groups of such neighbourhoods, and one constant serves all of them (for p=2 because d is bounded), so the bounds pass to the sheaves.
+
+*Needs:* §3.2; §4.1; §4.2; §4.4; ClassicalAdicEtaleCohomology §4.1.
+
+**Checks.**
+
+- A completed chart xy=π^h with h>1, from a ramified base change, is admitted, as in 4.4.
+- The statement is local on 𝔛_0,et, so it applies to formal schemes that are not quasi-compact, such as the standard formal model of the Drinfeld half-plane over the integers of a finite extension of ℚ_p, which is étale locally the completed chart xy=π and whose special fibre is a tree of projective lines with infinitely many components.
+
 ### Examples
 
 Use p=2,r=0 for exact comparison, p=2,r=1 for the bounded result, and a ramified chart xy=π^h with horizontal boundary. Compute every lattice rescaling before quoting an error exponent.
@@ -469,6 +485,8 @@ Use p=2,r=0 for exact comparison, p=2,r=1 for the bounded result, and a ramified
 ### Dependencies
 
 Layers 2–3; EtaleCohomologyFoundations §§F.0.3,F.1,F.4.1–F.4.5; contracts period-rings, local-period-fundamental-sequences, nearby-cycle-inputs, nearby-cycle-cartier, nearby-cycle-graded, local-period-pd-radius, local-period-annulus-entry, local-period-frobenius-change, local-period-lie, local-period-lazard, local-period-annulus-change, local-period-phi-psi, local-period-disk-change, local-period-galois, local-period-approximation, local-period-kpi1, local-period-etale-gaga, local-period-descent, local-period-koszul-resolution; AInfCohomology §AI.1.7; DerivedModuleAlgebra §0.K.1. Every contract is used on its stated domain.
+
+4.6 also uses ClassicalAdicEtaleCohomology §4.1.
 
 ## Layer 5: Semistable and rational descent adapters
 
@@ -619,7 +637,7 @@ For every i≥0, prove coherence of R^iu_rig j†O and bijectivity of c_i in eac
 
 Apply relative-rigid-projective-finiteness in (a) and relative-rigid-log-finiteness in (b). Independently apply relative-hodge to the proper de Rham or compactification log-de Rham complex to obtain algebraic finiteness and all filtered-connection hypotheses of 6.2. With coherence established in all degrees, use geometric base change and the absolute/logarithmic comparison to prove c_i invertible and horizontal. Then apply 6.2; rigid coherence supplies no substitute for algebraic finiteness.
 
-*Needs:* §6.1; §6.2; §6.3; contract `relative-rigid-coefficients`; contract `relative-rigid-projective-finiteness`; contract `relative-rigid-log-finiteness`; contract `relative-hodge`; contract `rigid-realizations`; RigidAnalyticGeometry §8.4.
+*Needs:* §6.1; §6.2; §6.3; contract `relative-rigid-coefficients`; contract `relative-rigid-projective-finiteness`; contract `relative-rigid-log-finiteness`; contract `relative-hodge`; contract `rigid-realizations`; AdicSpacesPartIII §R3.7.
 
 **Checks.**
 
@@ -689,7 +707,7 @@ For P¹/S compute H⁰=O, H¹=0 and H²=O(−1). For G_m/S compute the residues 
 
 ### Dependencies
 
-Layer 1; Layer 2 comparison diagram; AdicSpacesPartIV §§F1.5,F1.7–F1.9; RigidAnalyticGeometry §§7.3–7.4,8.1,8.4; contracts relative-rigid-realization, relative-rigid-coefficients, relative-rigid-projective-finiteness, relative-rigid-log-finiteness, relative-hodge, rigid-gysin and rigid-realizations. Every contract is used on its stated domain.
+Layer 1; Layer 2 comparison diagram; AdicSpacesPartIV §§F1.5,F1.7–F1.9; RigidAnalyticGeometry §§7.3–7.4,8.1; AdicSpacesPartIII §R3.7; contracts relative-rigid-realization, relative-rigid-coefficients, relative-rigid-projective-finiteness, relative-rigid-log-finiteness, relative-hodge, rigid-gysin and rigid-realizations. Every contract is used on its stated domain.
 
 ## Layer 7: Frobenius-point specialization and absolute evaluation
 
@@ -798,6 +816,7 @@ Layers 1–6; AdicSpacesPartIV §§F1.5,F1.9; contracts rigid-realizations, rigi
 
 - **PadicHodgeRegulators**: Rigid/log syntomic producers (the rigid syntomic fibre in every integer weight with the fixed coordinates of §2.2, its tube-filtered variant and comparison map, and the boundary rescaling ω_Q∘δ_U=p^r·δ_D of §3.4), period maps, exact-category extension evaluation, geometric coefficient objects, residue and specialization maps. Owns all symbol/regulator constructions, the AM (−1)^n symbol comparison and its restricted hypotheses.
 - **EllipticRegulators**: Absolute syntomic targets and relative open-curve residues/evaluation, via regulator producers; no reverse dependency.
+- **ProetaleCohomologyOfPAdicCurvesAndTowers**: the bounded comparison for formal semistable schemes of 4.6, in its §5.3.
 
 The direction of supply is the named suppliers → CohomologyComparisonsPartII → regulator consumers. ColemanIntegrationPartII §§3.0c,3.1a,7.0 constructs its curve, index and Tate-chart bridges on the common rigid realizations; those interfaces and this roadmap’s syntomic values meet in regulator applications. Its integration theory requires no construction from this Part II. The classical curve comparison and residue interfaces keep nonsplit finite étale boundaries; scalar-extension and trace comparisons of the imported realizations remain explicit base contracts. No integration pairing, regulator or special-value theorem is silently added to those contracts.
 
@@ -809,7 +828,7 @@ CrystallineCohomology §§CR.5:log-algebra.1–CR.5:log-algebra.5, CR.5.1–CR.5
 
 PadicDifferentialEquationsAndRigidCohomology §§RD.3.13,RD.3.25,RD.3.28–RD.3.32 own general overconvergent Frobenius connections and change of lift; §§RD.4.5–RD.4.11,RD.4.18,RD.4.23–RD.4.24,RD.4.31 own rigid cohomology, its independence, absolute continuous-form comparison and scalar extension; §RD.5.115 owns liftable proper smooth direct images. Its §§RD.5.107–RD.5.109 supply relative log convergent/crystalline perfectness; its §RD.6.88 supplies the finite-field curve Gysin sequence. The variants here retain algebraic Hodge filtration, strict exactness and relative residue/evaluation, with the stronger domains of the stated contracts. They do not reconstruct those unfiltered theories.
 
-AdicSpacesPartIV §§F1.5,F1.7–F1.9,F1.12,F1.16 own weak completions, dagger geometry, coherent acyclicity, continuous differentials and logarithmic complexes; RigidAnalyticGeometry §§6.1–6.2,7.3–7.4,8.1,8.4 own classical rigid sites, analytification and proper GAGA. Section 6.5 here keeps the relative direct-image edge comparison, rather than a second affinoid coherent-vanishing theorem. EnhancedDerivedSheaves §§0.1–0.4,E2:towers.1,E5:abstract own enhanced fibres, tensors and inverse limits. EtaleCohomologyFoundations §§F.0.3,F.1,F.3a,F.4.1–F.4.5 own Tate sheaves and étale realizations, and its §§G.2–G.3 own Nagata compactification and common refinements of compactifications. DerivedModuleAlgebra §0.K.1 owns scalar-sequence Koszul complexes; AInfCohomology §AI.1.7 owns cochain Koszul complexes of commuting module endomorphisms. The arithmetic semidirect-product totalization and its continuous-cohomology comparison enter through `local-period-koszul-resolution`.
+AdicSpacesPartIV §§F1.5,F1.7–F1.9,F1.12,F1.16 own weak completions, dagger geometry, coherent acyclicity, continuous differentials and logarithmic complexes; RigidAnalyticGeometry §§6.1–6.2,7.3–7.4,8.1 own classical rigid sites and analytification, and AdicSpacesPartIII §R3.7 owns proper GAGA. Section 6.5 here keeps the relative direct-image edge comparison, rather than a second affinoid coherent-vanishing theorem. EnhancedDerivedSheaves §§0.1–0.4,E2:towers.1,E5:abstract own enhanced fibres, tensors and inverse limits. EtaleCohomologyFoundations §§F.0.3,F.1,F.3a,F.4.1–F.4.5 own Tate sheaves and étale realizations, and its §§G.2–G.3 own Nagata compactification and common refinements of compactifications. DerivedModuleAlgebra §0.K.1 owns scalar-sequence Koszul complexes; AInfCohomology §AI.1.7 owns cochain Koszul complexes of commuting module endomorphisms. The arithmetic semidirect-product totalization and its continuous-cohomology comparison enter through `local-period-koszul-resolution`.
 
 Mathlib's mapping cone, semilinear isocrystals, abelian Ext, de Rham period-ring completion carriers and p-adic integer scalar action are already in the library. Tau Ceti's Quillen exact structures, opposite and monoidal exact structures, conflation-exact functors and cone contractibility theorem are already in the library. Their precise declarations are supplier contracts below. Tau Ceti's standard syntomic algebra predicate concerns morphisms and does not provide cohomology. GrothendieckEulerForms Layers 0 and 5 state the general exact-structure and abelian Ext boundaries; general exact-category Yoneda theory enters through `exact-yoneda`, without an abelian instance on FilFMIC.
 
@@ -850,7 +869,15 @@ AdicSpacesPartIV §F1.5, §F1.7, §F1.8, §F1.9, §F1.12, §F1.16: Weak completi
 
 ### From TauCetiRoadmap.RigidAnalyticGeometry
 
-RigidAnalyticGeometry §6.1, §6.2, §7.3, §7.4, §8.1, §8.4: Classical rigid sites, coherent/proper cohomology, analytification and proper GAGA; not general open-family coherence.
+RigidAnalyticGeometry §6.1, §6.2, §7.3, §7.4, §8.1: Classical rigid sites, coherent/proper cohomology and analytification; not general open-family coherence.
+
+### From TauCetiRoadmap.AdicSpacesPartIII
+
+AdicSpacesPartIII §R3.7: exact analytification of coherent sheaves and proper GAGA, absolute (coherent cohomology of a scheme proper over an affinoid base) and relative (higher direct images under a proper morphism). Used in 2.2 and 6.4.
+
+### From TauCetiRoadmap.ClassicalAdicEtaleCohomology
+
+ClassicalAdicEtaleCohomology §4.1: étale morphisms and étale sites of formal schemes of type (S), the generic fibre of such a formal scheme and the specialization from its étale site, with the identification of the étale site of the formal scheme with that of its special fibre. Used in 4.6.
 
 ### From TauCetiRoadmap.EnhancedDerivedSheaves
 
