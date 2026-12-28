@@ -4034,7 +4034,7 @@ All paths are under `TauCeti/AlgebraicTopology/` unless they start with `TauCeti
   `CategoryTheory.nerve.coCartesianFibration_nerveMap_iff`, `SSet.coCartesianFunctors`,
   `SSet.coCartesianFunctors.comp`, `SSet.coCartesianFunctors.id`, `SSet.coCartesianSections`. Check:
   `coCartesianFunctors p q` is a subcomplex of `ihomOver q p`, with the source fibration as first argument.
-- `SimplicialSet/Fiber.lean`, `Slice.lean`, `Coslice.lean`, `InternalHom/Basic.lean`, `Join/Basic.lean`,
+- `SimplicialSet/Fiber.lean`, `Slice/Basic.lean`, `Coslice.lean`, `InternalHom/Basic.lean`, `Join/Basic.lean`,
   `CoherentIso.lean`: `SSet.fiber`, `SSet.fiber.map`, `SSet.fiber.isoOfIsPullback`, `SSet.slice`,
   `SSet.slice.restrictionMap`, `SSet.slice.homEquiv`, `SSet.coslice`, `SSet.ihomOver`, `SSet.coherentSections`,
   `SSet.join`, `SSet.join.π`, `SSet.join.inl`, `SSet.join.inr`, `SSet.join.map`, `SSet.join.homEquiv`,
