@@ -5675,4 +5675,11 @@ cyclic-affine and logarithmic-transform constructions remain in ComplexTori.
 - [Stacks] The Stacks Project, <https://stacks.math.columbia.edu>: tags 0BEV (Lemma 33.45.9), 081I
   (Lemma 29.26.16), 052A (Proposition 29.28.1), 02L2 (Lemma 35.23.17),
   047P (Lemma 39.8.4), 047N (Lemma 39.8.2), 05YF (Proposition 97.11.5), 05YC
-  (Lemma 97.11.2), 0D24 (§99.11), 0F14 (Lemma 59.97.2), 0A1H (Lemma 36.30.1).
+  (Lemma 97.11.2), 0D24 (§99.11), 0F14 (Lemma 59.97.2), 0A1H (Lemma 36.30.1). Also tag 054F (Lemma 28.5.10).
+- [EGA IV₄] A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique IV. Étude locale des
+  schémas et des morphismes de schémas (Quatrième partie)*, Publications Mathématiques de l'IHÉS 32
+  (1967), 5–361; Numdam, <https://www.numdam.org/item/PMIHES_1967__32__5_0/>. Corollaires 17.9.5
+  (p. 80) and 18.12.6 (p. 182). Printed pages.
+- [SGA 7 I] A. Grothendieck, *Biextensions de faisceaux de groupes*, Exposé VII of *Groupes de monodromie
+  en géométrie algébrique (SGA 7 I)*, Lecture Notes in Mathematics 288, Springer, 1972; cited by its
+  locator.
