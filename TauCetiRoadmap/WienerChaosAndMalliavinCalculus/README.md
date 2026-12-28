@@ -729,9 +729,10 @@ martingale representation for the d-dimensional motion is used.
 **Checks.**
 
 - F = ‖B_T‖²: D^(j)_t F = 2B^j_T, E[D^(j)_t F | 𝓕_t] = 2B^j_t and E F = dT, so the formula is Itô's
-  ‖B_T‖² = dT + 2Σ_j ∫₀^T B^j_t dB^j_t; without the conditional expectation the integrand 2B^j_T
-  would not be adapted.
-- Negative control for adaptedness: u = B¹_T·e₁·1_[0,T] is not adapted, and (B¹_T)² − T is a
+  ‖B_T‖² = dT + 2Σ_j ∫₀^T B^j_t dB^j_t; for T > 0, without the conditional expectation the
+  integrand 2B^j_T would not be adapted.
+- Negative control for adaptedness, at T > 0 (at T = 0 every process is 0 in H and both second
+  moments below vanish): u = B¹_T·e₁·1_[0,T] is not adapted, and (B¹_T)² − T is a
   divergence of u (§5.2), with second moment 3T² − 2T² + T² = 2T², while E‖u‖²_H = T²; the
   isometry of the first statement needs adaptedness, and the trace term of §5.3 is the missing T².
 
@@ -766,8 +767,8 @@ Completion means:
   process), the Itô integral and the martingale representation theorem are owned by
   [StochasticCalculus](../StochasticCalculus/README.md) (§§1.2–1.3, Layer 3 and §6.1), and the
   Cameron–Martin theory of Gaussian measures on Banach spaces and the identification of the Wiener
-  Cameron–Martin space by its Layer 8. This roadmap consumes §1.3, Layer 3, §§5.4, 6.1 and 6.4,
-  and only in Layer 7.
+  Cameron–Martin space by its Layer 8. This roadmap consumes §1.3, Layer 3 and §6.1, and only in
+  Layer 7.
 - The finite-dimensional Ornstein–Uhlenbeck semigroup on ℝᵈ with its Mehler kernel,
   generator, Hermite eigenfunctions, entropy decay and finite-dimensional hypercontractivity
   belong to OrnsteinUhlenbeckSemigroup, which excludes the infinite-dimensional case, moment

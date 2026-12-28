@@ -523,11 +523,19 @@ inverse weight of 2.5.
 - Spatial derivatives: for faithful normal semifinite weights `φ_i` on `M_i` and `ψ_i′` on `M_i′`,
   `d(φ₁ ⊗ φ₂)/d(ψ₁′ ⊗ ψ₂′) = dφ₁/dψ₁′ ⊗ dφ₂/dψ₂′` on `H₁ ⊗ H₂`, the commutant of `M₁ ⊗̄ M₂` being
   `M₁′ ⊗̄ M₂′` (VonNeumannAlgebras §11.3). Route: the closed forms that define the two sides in
-  VonNeumannAlgebras §11.4 agree on the algebraic tensor product of the bounded vectors, which is a
-  form core of both.
+  VonNeumannAlgebras §11.4 agree on the algebraic tensor product of the bounded vectors of finite
+  form value, by the finite-value tensor formula of VonNeumannAlgebras §11.2 and
+  `R_(ξ₁⊗ξ₂) = R_(ξ₁) ⊗ R_(ξ₂)`; this is a form core of the right side, since those vectors are a
+  form core of each `dφ_i/dψ_i′`. So the form of the left side extends that of the right side, and
+  the left side is the smaller in the form order. The same argument for the commutant weights, with
+  `(M₁′ ⊗̄ M₂′)′ = M₁ ⊗̄ M₂` and the reciprocal identity `dψ′/dφ = (dφ/dψ′)⁻¹` of
+  VonNeumannAlgebras §11.4, makes the inverse of the left side the smaller. Inversion reverses the
+  form order of nonsingular positive self-adjoint operators, so the two sides are equal, and the
+  tensor product of the two form cores is a form core of both.
 - Inverse weights: for faithful normal conditional expectations `E_i : M_i → N_i`,
   `(E₁ ⊗ E₂)⁻¹ = E₁⁻¹ ⊗ E₂⁻¹` as operator-valued weights from `(N₁′ ⊗̄ N₂′)₊` to the extended
-  positive part of `M₁′ ⊗̄ M₂′`. Route: put `E = E₁ ⊗ E₂`, `φ = φ₁ ⊗ φ₂` and `ψ′ = ψ₁′ ⊗ ψ₂′`. The
+  positive part of `M₁′ ⊗̄ M₂′`. Route: for faithful normal semifinite weights `φ_i` on `N_i` and
+  `ψ_i′` on `M_i′`, put `E = E₁ ⊗ E₂`, `φ = φ₁ ⊗ φ₂` and `ψ′ = ψ₁′ ⊗ ψ₂′`. The
   first law, for the `E_i` and for the operator-valued weights `E_i⁻¹` of the inclusions
   `M_i′ ⊆ N_i′`, and the second law applied twice, show that `T = E₁⁻¹ ⊗ E₂⁻¹` satisfies the
   relation `d(ψ′ ∘ T)/dφ = dψ′/d(φ ∘ E)` of 2.5. So `ψ′ ∘ T` and `ψ′ ∘ E⁻¹` have the same spatial
@@ -551,6 +559,11 @@ inverse weight of 2.5.
   `(25/4)·4 = 25`, where a sum of the two indices would give `41/4`.
 - For `N ⊗ 1 ⊂ N ⊗ M_n(ℂ)`, `E = id ⊗ tr` with the normalised trace `tr` is the tensor product of
   `id : N → N`, of inverse weight `id` and index `1`, and `tr`, of index `n²`, so `Ind(E) = n²`.
+- A bounded vector need not have finite form value: for `M₁ = B(ℓ²)`, the weight `z1 ↦ z` on
+  `M₁′ = ℂ1`, for which every vector `ξ` is bounded with `R_ξ(z) = zξ`, and `φ₁ = Tr(h·)` with
+  `h = diag(1, 2, 3, …)`, the vector `ξ = (1/n)_(n≥1)` has `φ₁(R_ξR_ξ*) = ⟨ξ, hξ⟩ = Σ_n 1/n = ∞`.
+  With `M₂ = ℂ` on `ℂ` and the same weight on both sides, `ξ ⊗ 1` is a bounded vector outside the
+  form domain of each side of the spatial-derivative law.
 
 *Needs:* 2.5; VonNeumannAlgebras §§11.2–11.4, 11.6 and 11.7.
 

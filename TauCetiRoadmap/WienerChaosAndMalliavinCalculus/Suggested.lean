@@ -599,7 +599,7 @@ theorem IsIsonormal.eLpNorm_le_of_mem_wienerChaos (hW : IsIsonormal W P) {n : â„
 
 end OrnsteinUhlenbeck
 
--- The Mathlib and Tau Ceti declarations that the README and the module docstring name.
+/-! ## Supplier names used in the README -/
 
 #check @TauCeti.gaussianHermiteHilbertBasis
 #check @Polynomial.hermite

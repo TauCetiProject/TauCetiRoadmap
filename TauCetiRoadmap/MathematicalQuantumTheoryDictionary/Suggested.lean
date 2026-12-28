@@ -137,9 +137,10 @@ def coherentVector {N : ℕ} [NeZero N] (M : ℕ) (R : Matrix.specialUnitaryGrou
     EuclideanSpace ℂ (Fin M → Fin N) :=
   WithLp.toLp 2 (fun i ↦ ∏ k, (R : Matrix (Fin N) (Fin N) ℂ) (i k) 0)
 
-/-- The Husimi function `u_ρ(R) = ⟨e_R, ρ e_R⟩` of an operator `ρ` on the tensor power, for the
-`SU(N)` coherent vectors (README §6.2; Nicola–Riccardi–Tilli, *The Wehrl-type entropy conjecture
-for symmetric SU(N) coherent states: cases of equality and stability*, (2.2)). -/
+/-- The Husimi function `u_ρ(R) = Re⟨e_R, ρ e_R⟩` of an operator `ρ` on the tensor power, for the
+`SU(N)` coherent vectors; for a density operator the inner product is real and `u_ρ(R)` is
+`⟨e_R, ρ e_R⟩` (README §6.2; Nicola–Riccardi–Tilli, *The Wehrl-type entropy conjecture for
+symmetric SU(N) coherent states: cases of equality and stability*, (2.2)). -/
 def husimi {N : ℕ} [NeZero N] {M : ℕ}
     (ρ : EuclideanSpace ℂ (Fin M → Fin N) →L[ℂ] EuclideanSpace ℂ (Fin M → Fin N))
     (R : Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
@@ -182,7 +183,8 @@ def grassmannDeriv {ι : Type*} (i : ι) : Module.End K (ExteriorAlgebra K (ι �
 /-- The Berezin integral on the Grassmann algebra of a finite linearly ordered `ι`: the coefficient
 of the top monomial `θ_(i₁) θ_(i₂) ⋯ θ_(i_m)`, `i₁ < ⋯ < i_m`, obtained by applying
 `∂_(θ_(i₁))`, then `∂_(θ_(i₂))`, …, then `∂_(θ_(i_m))`, and taking the degree-`0` part (README §7.3;
-Bauerschmidt–Crawford–Helmuth–Swan, (2.5)). -/
+Bauerschmidt–Crawford–Helmuth, *Percolation transition for random forests in d ≥ 3*, §1.2, after
+(1.13)). -/
 def berezin {ι : Type*} [Fintype ι] [LinearOrder ι] (F : ExteriorAlgebra K (ι → K)) : K :=
   ExteriorAlgebra.algebraMapInv
     ((((Finset.univ : Finset ι).sort (· ≤ ·)).map grassmannDeriv).reverse.prod F)

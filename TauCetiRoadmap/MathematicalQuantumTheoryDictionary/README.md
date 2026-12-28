@@ -30,9 +30,9 @@ The headline statements are these.
   paths, invariant under rotations.
 - *Complete rationality is stable under tensor products.* If two conformal nets on the circle are
   split, strongly additive and of finite μ-index, so is their tensor product, and its μ-index is the
-  product of theirs. This rests on two results the roadmap records from the literature, that the
-  tensor product of two conformal nets is a conformal net and that the two-interval inclusions of a
-  split, strongly additive net are irreducible.
+  product of theirs. The roadmap proves the two facts this rests on: the tensor product of two
+  conformal nets is a conformal net, and the two-interval inclusions of a strongly additive
+  conformal net are irreducible.
 - *Coherent states and Grassmann Gaussians.* For a density operator `ρ` on `Sym^M(ℂ^N)`, the Husimi
   function `R ↦ ⟨(Re₁)^(⊗M), ρ(Re₁)^(⊗M)⟩` integrates to `1/C(N + M − 1, M)` against Haar
   probability on `SU(N)`. For odd generators `ξ_x, η_x` the Berezin integral of
@@ -232,8 +232,10 @@ API, proved here:
   (CriticalDispersiveScattering §1.2) gives `‖∇|ψ|‖ ≤ ‖∇ψ‖`, and the interaction depends on `|ψ|²`
   only.
 - Scaling: if `ψ₁` minimises at coupling `1`, then `ψ_α(x) = α^(3/2)ψ₁(αx)` minimises at coupling
-  `α`, and `e_Pek(α) = α²e_Pek(1)`; the opposite dilation `α^(−3/2)ψ₁(x/α)` gives
-  `α⁻²‖∇ψ₁‖² − D(|ψ₁|², |ψ₁|²)`, which is not `α²𝒫_1(ψ₁)`.
+  `α`, and `e_Pek(α) = α²e_Pek(1)`; for `α ≠ 1` the opposite dilation `α^(−3/2)ψ₁(x/α)` gives
+  `α⁻²‖∇ψ₁‖² − D(|ψ₁|², |ψ₁|²)`, which is not `α²𝒫_1(ψ₁)`: stationarity of `λ ↦ 𝒫_1((ψ₁)_λ)` at
+  `λ = 1` gives `D(|ψ₁|², |ψ₁|²) = 2‖∇ψ₁‖²`, so the difference is `(α − α⁻¹)²‖∇ψ₁‖² > 0`. At
+  `α = 1` both dilations are the identity.
 - Scaling of the pair: for `φ_α(x) = α^(5/2)φ(αx)`, `‖φ_α‖² = α²‖φ‖²` and
   `√α⟨φ_α, v∗|ψ_α|²⟩ = α²⟨φ, v∗|ψ|²⟩`, so `E_α(ψ_α, φ_α) = α²E_1(ψ, φ)` term by term; and
   `‖∇φ_α‖² = α⁴‖∇φ‖²`, so `m_LP(φ_α) = α⁴m_LP(φ)` for the functional `m_LP` of 2.4, the power of
@@ -277,7 +279,7 @@ papers are:
 
 - the *standard form* `H_α`, with `(κ, ν, γ) = (1, 1, √α)`: `−Δ + N − √α(a(v_x) + a†(v_x))`
   (Seiringer, §1.1, (1.8)–(1.9));
-- the *strong-coupling form* `h_α`, with `(κ, ν, γ) = (1, α⁻², α⁻¹)`:
+- the *strong-coupling form* `h_α`, for `α > 0`, with `(κ, ν, γ) = (1, α⁻², α⁻¹)`:
   `−Δ + α⁻²dΓ(1) − a_α†(v_x) − a_α(v_x)` (Brooks–Seiringer Part I, §1, (1.1); Brooks, §1, (1.2));
 - the *Feynman form* `H_α^F`, with `(κ, ν, γ) = (1/2, 1, √α)`: kinetic energy `−Δ/2`
   (Dybalski–Spohn, §1, (1.1), whose coupling term has the opposite sign, which the unitary `Γ(−1)`
@@ -333,8 +335,8 @@ For `p ∈ ℝ³` and parameters `(κ, ν, γ)`, the *fibre operator* on `F` is
 
 where `P_f = dΓ(P)` is the field momentum of QuantumFoundations §8.5; at cut-off `v^Λ` it is
 self-adjoint on `D(P_f²) ∩ D(N)` by Kato–Rellich, and for `v` itself it is the operator of the limit
-of the cut-off forms on the form domain of `P_f² + N`, by the same definition as in 2.1 (Brooks, §1,
-(1.14); Dybalski–Spohn, §1, (1.4)). The *fibre energy* is `E(p) = inf σ(H(p))` (Dybalski–Spohn,
+`q_p` of the cut-off forms on the form domain of `P_f² + N`, by the same definition as in 2.1
+(Brooks, §1, (1.14); Dybalski–Spohn, §1, (1.4)). The *fibre energy* is `E(p) = inf σ(H(p))` (Dybalski–Spohn,
 (1.5)). In the strong-coupling form, `H(p) = (p − P_f)² + α⁻²dΓ(1) − a_α†(v) − a_α(v)`, the
 Lee–Low–Pines fibre form at strong coupling, and its fibre energy is written `E_α(p)`.
 
@@ -362,8 +364,11 @@ SchrodingerOperatorsAndSpectralTypes §2.3.
   `κ|p − Σk_i|² + nν ≥ nν`, with infimum `ν` at `n = 1`, `k₁ = p`. In the strong-coupling form this
   is `min(|p|², α⁻²)`, the continuum threshold `α⁻²` of Brooks–Seiringer Part II, (1.1); a fibre
   energy `κ|p|²` for all `p` would miss the one-phonon threshold.
-- `⟨Ω, H(p)Ω⟩ = κ|p|²`: `P_fΩ = 0`, `NΩ = 0`, and the cut-off interaction has vacuum expectation
-  `0` for every `Λ`.
+- `q_p[Ω] = κ|p|²`: `P_fΩ = 0`, `NΩ = 0`, and the cut-off interaction has vacuum expectation `0`
+  for every `Λ`. For `γ > 0` this is a form value and not `⟨Ω, H(p)Ω⟩`, since `Ω` is not in the
+  domain of `H(p)`: the unit one-phonon vector `f_R = v^R/‖v^R‖`, of bounded momentum support, has
+  `q_p(f_R, Ω) = −γ⟨f_R, v^Λ⟩ = −γ‖v^R‖ = −γ√(2R/π)` for every cut-off `Λ ≥ R`, unbounded in `R`,
+  while a vector of the domain would give `|⟨f_R, H(p)Ω⟩| ≤ ‖H(p)Ω‖`.
 - `E(Rp) = E(p)` for every rotation `R`; at zero coupling, `min(κ|Rp|², ν) = min(κ|p|², ν)`.
 
 ### 2.3 The energy–momentum effective mass
@@ -375,14 +380,14 @@ For a Fröhlich Hamiltonian with parameters `(κ, ν, γ)`, the *energy–moment
     M_eff = lim_(p→0) |p|²/(2(E(p) − E(0))),
 
 when `E(p) > E(0)` for small `p ≠ 0` and the limit exists (Brooks–Seiringer Part II, §1, the
-definition before Corollary 1.2; Brooks, §1, (1.6); Sellke, §1, (1.1)). For the strong-coupling form
-it is written `m_eff(α)` (Brooks's notation) or `M_eff(α)` (Brooks–Seiringer's), and for the Feynman
-form `M_eff^F(α)`.
+definition before Corollary 1.2; Brooks, §1, (1.6); Sellke, §1, (1.1)). For the strong-coupling form,
+defined for `α > 0` only, it is written `m_eff(α)` (Brooks's notation) or `M_eff(α)`
+(Brooks–Seiringer's), and for the Feynman form `M_eff^F(α)`.
 
 API, proved here:
 
 - *Unit independence.* The standard and strong-coupling forms have the same effective mass at every
-  `α`: the scaling law of 2.1 gives `E^(std)_α(p) = α² E_α(p/α)`, so the two quotients agree at
+  `α > 0`: the scaling law of 2.1 gives `E^(std)_α(p) = α² E_α(p/α)`, so the two quotients agree at
   `p` and `p/α`.
 - *Feynman form.* `M_eff` of `H_α` is `½M_eff^F(α/√2)`: the dilation `λ = 1/√2` of 2.1 gives
   `E_α^(std)(p) = E^F_(α/√2)(√2 p)`.
@@ -391,10 +396,13 @@ API, proved here:
 
 **Checks.**
 
-- At zero coupling `E(p) = min(κ|p|², ν)` (2.2), so `M_eff = 1/(2κ)`: `1/2` for the standard and
-  strong-coupling forms, `1` for the Feynman form, the bare masses of the Conventions.
-- The two unit relations agree at zero coupling: `M_eff(H_0) = 1/2 = ½·M_eff^F(0)`, while a relation
-  without the factor `½` would give `1`.
+- At zero coupling `γ = 0`, `E(p) = min(κ|p|², ν)` (2.2), so `M_eff = 1/(2κ)`: `1/2` for the
+  standard form `H_0`, `1` for the Feynman form `H^F_0`, the bare masses of the Conventions. The
+  strong-coupling form has `γ = α⁻¹` and no zero-coupling case: removing its interaction at a fixed
+  `α > 0` gives the parameters `(1, α⁻², 0)`, again with `M_eff = 1/2`, an operator that is not
+  `h_α`.
+- The Feynman relation holds at zero coupling, where both forms are defined:
+  `M_eff(H_0) = 1/2 = ½·M_eff^F(0)`, while a relation without the factor `½` would give `1`.
 - Recorded (Brooks, Theorem 1.1, with the upper bound of Brooks–Seiringer Part II, Corollary 1.2):
   `α⁻⁴m_eff(α) → m_LP` as `α → ∞`, with `m_LP` of 2.4.
 
@@ -569,10 +577,11 @@ be its effective diffusion coefficient (3.3), when the limit exists; free Browni
 `σ² = 1`. The *effective mass of the Fröhlich polaron* is `m_eff(α) = 1/σ²(α) ∈ [0, ∞]`, with
 `1/0 = ∞` and `1/∞ = 0` (Sellke, §1, (1.3); Dybalski–Spohn, §1, (1.8) and §2, (2.5)–(2.7)).
 This function is not the strong-coupling effective mass that 2.3 also writes `m_eff(α)` in Brooks's
-notation: by the unit relations of 2.3 that one is `½M_eff^F(α/√2)`, equal to `1/2` at `α = 0`
-where the function here is `1`, and the recorded limit `α⁻⁴m_eff(α) → m_LP` of 2.3 is about it.
-Granted Spohn's theorem below, the function here is `M_eff^F(α)`, which is `2·m_eff(√2·α)` in
-terms of the strong-coupling mass of 2.3.
+notation, which is defined for `α > 0` only: by the unit relations of 2.3 that one is
+`½M_eff^F(α/√2)`, the effective mass of the standard form `H_α`, whose value at `α = 0` is `1/2`
+(2.3, Checks) where the function here is `1`, and the recorded limit `α⁻⁴m_eff(α) → m_LP` of 2.3 is
+about it. Granted Spohn's theorem below, the function here is `M_eff^F(α)`, which for `α > 0` is
+`2·m_eff(√2·α)` in terms of the strong-coupling mass of 2.3.
 
 Recorded, not assumed: the energy–momentum definition, `E(P) = E(0) + |P|²/(2m_eff(α)) + o(|P|²)`
 for the fibre energies of the Feynman form `H^F_α` of 2.1 and 2.2, that is `m_eff(α) = M_eff^F(α)`
@@ -691,17 +700,30 @@ For Möbius covariant nets `A` on `H_A` and `B` on `H_B`, the *tensor product ne
 the von Neumann algebra generated by the `x ⊗ 1` and `1 ⊗ y` (VonNeumannAlgebras Layer 2), which
 is Tau Ceti's `VonNeumannAlgebra.spatialTensor`.
 
-Recorded, not assumed: `A ⊗ B` is a Möbius covariant net, and a conformal net when `A` and `B` are
-(Carpi–Kawahigashi–Longo–Weiner, §3.3, after (38)).
-
 API, proved here:
 
-- Isotony, locality, covariance and positive energy of `A ⊗ B` (`L₀ = L₀^A ⊗ 1 + 1 ⊗ L₀^B`).
+- *`A ⊗ B` is a Möbius covariant net, and a conformal net when `A` and `B` are*
+  (Carpi–Kawahigashi–Longo–Weiner, §3.3, after (38)). Isotony, locality, covariance and positive
+  energy (`L₀ = L₀^A ⊗ 1 + 1 ⊗ L₀^B`) hold factor by factor, and `Ω_A ⊗ Ω_B` is invariant and
+  cyclic, since `(A ⊗ B)(I)` contains `A(I) ⊗ 1` and `1 ⊗ B(I)`. Uniqueness of the vacuum: identify
+  an invariant vector `ξ` with a Hilbert–Schmidt operator `T` from the conjugate space `H̄_B` to
+  `H_A` (VonNeumannAlgebras Layer 4), so that `U_A(g)T = TŪ_B(g)` for `g ∈ Möb`. Then `T*T` is
+  compact and commutes with `Ū_B`, so its eigenspaces for nonzero eigenvalues are
+  finite-dimensional invariant subspaces, and `Möb` acts trivially on each: in a finite-dimensional
+  unitary representation of `Möb ≅ PSL(2, ℝ)` (4.1), the images of `τ(s) = [[1, s], [0, 1]]` act by
+  `e^(isP)` with `P` Hermitian, and `δ(t)τ(s)δ(t)⁻¹ = τ(e^t s)` for `δ(t) = diag(e^(t/2), e^(−t/2))`
+  makes `P` unitarily equivalent to `e^tP` for every `t`, so `P = 0`; the same holds for the
+  transposes `τ(s)ᵀ`, and the two families generate `PSL(2, ℝ)`. By uniqueness of the vacuum of `B`
+  the range of `T*T` lies in `ℂΩ̄_B`, so `T` has rank at most one, and `TΩ̄_B`, invariant under
+  `U_A`, lies in `ℂΩ_A`; hence `ξ ∈ ℂ(Ω_A ⊗ Ω_B)`. For conformal nets, `g ↦ U_A(g) ⊗ U_B(g)` is a
+  projective representation of `Diff₊(S¹)` that extends `U_A ⊗ U_B`, well defined because phases
+  multiply, continuous because the tensor product of unitaries is jointly strongly continuous, and
+  with `U_A(g) ⊗ U_B(g) ∈ A(I) ⊗̄ B(I)` for `g ∈ Diff_I(S¹)`.
 - `((A ⊗ B)(I))′ = A(I)′ ⊗̄ B(I)′`, by the commutation theorem (VonNeumannAlgebras §11.3).
 - For `E = I₁ ∪ I₃` with `I₁, I₃ ∈ 𝓘` of disjoint closures, `(A ⊗ B)(E) = A(E) ⊗̄ B(E)`, where
   `A(E) = A(I₁) ∨ A(I₃)`: the left side contains `A(I_j) ⊗ 1` and `1 ⊗ B(I_j)`.
 
-*Needs:* §4.2; VonNeumannAlgebras Layer 2; VonNeumannAlgebras §11.3; Tau Ceti
+*Needs:* §§4.1 and 4.2; VonNeumannAlgebras Layers 2 and 4; VonNeumannAlgebras §11.3; Tau Ceti
 `VonNeumannAlgebra.spatialTensor`.
 
 **Checks.**
@@ -715,7 +737,9 @@ A *representation* of a conformal net `A` is a family `π = (π_I)_(I∈𝓘)` o
 *-representations `π_I` of `A(I)` on one separable Hilbert space `H_π`, with `π_(I₂)|A(I₁) = π_(I₁)`
 for `I₁ ⊆ I₂`. A morphism `π → π′` is a bounded operator `T : H_π → H_π′` with `Tπ_I(x) = π′_I(x)T`
 for all `I` and `x ∈ A(I)`. The *vacuum representation* is the identity family on `H₀`. `π` is
-*irreducible* when its self-intertwiners are the scalars (Gui, §2.1; Kawahigashi, §3.2).
+*irreducible* when `H_π ≠ 0` and its self-intertwiners are the scalars (Gui, §2.1; Kawahigashi,
+§3.2). The *zero representation*, on `H_π = 0`, is a representation whose self-intertwiners
+`B(0) = {0} = ℂ1` are the scalars; it is not irreducible.
 
 Recorded, not assumed: every representation is covariant for the central extension of the universal
 cover of `Diff₊(S¹)` of Gui, §2.1, (2.1)–(2.4) (Gui, §2.1, citing Henriques).
@@ -726,9 +750,9 @@ cover of `Diff₊(S¹)` of Gui, §2.1, (2.1)–(2.4) (Gui, §2.1, citing Henriqu
 
 - The vacuum representation and finite direct sums of representations are representations.
 - For a unitary `W : H_π → K`, `(Wπ_I(·)W*)_I` is a representation isomorphic to `π`.
-- The self-intertwiners of `π` form the von Neumann algebra `⋂_I π_I(A(I))′`, and `π` is irreducible
-  exactly when this algebra is `ℂ1`; for the vacuum representation of a conformal net it is
-  `⋂_I A(I)′ = (⋁_I A(I))′ = ℂ1`. `Diff₊(S¹)` is generated by the `Diff_I(S¹)`
+- The self-intertwiners of `π` form the von Neumann algebra `⋂_I π_I(A(I))′`, and `π` with
+  `H_π ≠ 0` is irreducible exactly when this algebra is `ℂ1`; for the vacuum representation of a
+  conformal net it is `⋂_I A(I)′ = (⋁_I A(I))′ = ℂ1`. `Diff₊(S¹)` is generated by the `Diff_I(S¹)`
   (Carpi–Kawahigashi–Longo–Weiner, §3.1, after Remark 3.1), so the axiom `U(g) ∈ A(I)` of 4.2
   puts a representing unitary of each `U(g)`, `g ∈ Möb`, in `⋁_I A(I)`; an element `X` of the
   commutant then commutes with `U(Möb)`, `XΩ` is invariant and equals `cΩ` by uniqueness of the
@@ -760,8 +784,9 @@ API, proved here:
 
 - *Trivial inclusion.* `[M : M]_min = 1`, attained by the identity.
 - *Agreement.* For II₁ factors `[M : N]_min` is the minimal index of Subfactors §2.5.
-- *Irreducible inclusions.* If `N′ ∩ M = ℂ1` there is at most one conditional expectation, and the
-  minimal index is its index.
+- *Irreducible inclusions.* If `N′ ∩ M = ℂ1` there is at most one normal conditional expectation
+  of `M` onto `N` (Kawahigashi, §2.4); when there is one, it is faithful, because its support
+  projection lies in `N′ ∩ M`, and the minimal index is its index.
 
 Tensor products of expectations are taken from Subfactors §2.7: for faithful normal conditional
 expectations `E_i : M_i → N_i` between factors, `E₁ ⊗ E₂` is a faithful normal conditional
@@ -790,8 +815,10 @@ expectation of `M₁ ⊗̄ M₂` onto `N₁ ⊗̄ N₂`, with `(E₁ ⊗ E₂)�
 *localised in `I₀`* when `π_(I₀′) = id`. When moreover `ρ = π_(I₀)` maps `A(I₀)` into itself, which
 the recorded Haag duality and additivity of 4.2 give for every conformal net, `ρ` is the *localised
 endomorphism* of `π` (Kawahigashi, §3.2). For a net whose
-local algebras are type III factors every representation is unitarily equivalent to one localised in
-any given `I₀` (Kawahigashi, §3.2, recorded). The *statistical dimension* of such a `π` is
+local algebras are type III factors every representation on a nonzero Hilbert space is unitarily
+equivalent to one localised in any given `I₀` (Kawahigashi, §3.2, recorded); the zero
+representation is equivalent to none, since `H₀` contains the unit vector `Ω`. The *statistical
+dimension* of such a `π` is
 
     d(π) = [A(I₀) : ρ(A(I₀))]_min^(1/2) ∈ [1, ∞],
 
@@ -807,13 +834,15 @@ representations are `λ ↦ λ1_(H_π)` and which has no localised representativ
 over `ℂ`) and the flip as braiding, and the intrinsic dimension of a finite-dimensional `H_π` is
 `dim H_π`. `Rep^f(A)` is the
 full subcategory of dualisable objects, those with a conjugate in the sense of
-CategoricalOperatorAlgebras §CA2a.
+CategoricalOperatorAlgebras §CA2a. The zero representation is the zero object of `Rep(A)`, its own
+conjugate, with intrinsic dimension `0`; the statistical dimension, which is at least `1`, is
+defined for nonzero representations only.
 
 Recorded, not assumed: `Rep(A)` with this tensor product and braiding is a braided C*-tensor
 category (Gui, §2.1, citing Fredenhagen–Rehren–Schroer; Kawahigashi, Theorem 3.11); `d(π)` does not
-depend on `I₀` (Kawahigashi, §3.2); for a net of type III factors `π` is dualisable exactly when
-`d(π) < ∞`, and then `d(π)` is its intrinsic dimension, so `Rep^f(A)` is rigid (Kawahigashi, §3.2;
-the endomorphism dimension of CategoricalOperatorAlgebras §CA9 is the same number).
+depend on `I₀` (Kawahigashi, §3.2); for a net of type III factors a nonzero `π` is dualisable
+exactly when `d(π) < ∞`, and then `d(π)` is its intrinsic dimension, so `Rep^f(A)` is rigid
+(Kawahigashi, §3.2; the endomorphism dimension of CategoricalOperatorAlgebras §CA9 is the same number).
 
 *Needs:* §§4.4 and 4.5; Subfactors Layer 1 and Subfactors §§2.4 and 2.5;
 RelativisticQuantumFieldTheory §4.6; BraidedFusionAndModularData §0.1; CategoricalOperatorAlgebras
@@ -840,10 +869,13 @@ A Möbius covariant net, or any net of von Neumann algebras `I ↦ A(I)` with a 
 property* if for all `I, J ∈ 𝓘` with the closure of `I` inside `J` there is a type I factor `F` with
 `A(I) ⊆ F ⊆ A(J)` (Carpi–Kawahigashi–Longo–Weiner, §3.3, (42); Kawahigashi–Longo–Müger, §2).
 
-Recorded, not assumed: when the `A(I)` are factors, the split property is equivalent to the natural
-isomorphism `A(I) ∨ A(J′) ≅ A(I) ⊗̄ A(J′)`, `xy ↦ x ⊗ y` (Kawahigashi–Longo–Müger, §2, which
-states the equivalence for nets of factors); the trace-class condition `Tr(e^(−βL₀)) < ∞` for all
-`β > 0` implies the split property (Carpi–Kawahigashi–Longo–Weiner, §3.3).
+Recorded, not assumed: for a Möbius covariant net (4.2), whose `A(I)` are factors by the recorded
+dichotomy of 4.2, the split property is equivalent to the natural isomorphism
+`A(I) ∨ A(J′) ≅ A(I) ⊗̄ A(J′)`, `xy ↦ x ⊗ y` (Kawahigashi–Longo–Müger, §2, which states the
+equivalence for nets of factors under its standing hypotheses of irreducibility and Haag duality on
+`S¹`; the nets of 4.2 satisfy both, Carpi–Kawahigashi–Longo–Weiner, §1); the trace-class condition
+`Tr(e^(−βL₀)) < ∞` for all `β > 0` implies the split property (Carpi–Kawahigashi–Longo–Weiner,
+§3.3).
 
 *Needs:* §§4.2 and 4.3; VonNeumannAlgebras Layers 2 and 3.
 
@@ -890,9 +922,20 @@ and does not depend on `E` it is the *μ-index* `μ_A`
 (Kawahigashi–Longo–Müger, §2, Proposition 5, and §3, after Definition 8;
 Carpi–Kawahigashi–Longo–Weiner, §3.3, (44)).
 
-Recorded, not assumed: for split, strongly additive nets the index does not depend on `E` and the
-inclusion `A(E) ⊆ A(E′)′` is irreducible (Kawahigashi–Longo–Müger, Proposition 5 (a) and (b)); for
-split conformal nets it does not depend on `E` (Carpi–Kawahigashi–Longo–Weiner, §3.3).
+Recorded, not assumed: for split, strongly additive nets the index does not depend on `E`
+(Kawahigashi–Longo–Müger, Proposition 5 (a)); for split conformal nets it does not depend on `E`
+(Carpi–Kawahigashi–Longo–Weiner, §3.3).
+
+API, proved here:
+
+- *Irreducibility.* For a strongly additive conformal net and every `E`, `A(E)′ ∩ A(E′)′ = ℂ1`, so
+  the inclusion `A(E) ⊆ A(E′)′` is irreducible and `A(E)` and `A(E′)′` are factors
+  (Kawahigashi–Longo–Müger, §2, Proposition 1 and the paragraph after it, and Proposition 5 (b)).
+  Route: cutting an arc `J ∈ 𝓘` at those endpoints of `E` that lie in it and applying strong
+  additivity at each cut gives `A(J) ⊆ A(E) ∨ A(E′)`, since each piece lies in one of the four arcs
+  of `S¹` minus the endpoints of `E`, two of them in `E` and two in `E′`; so `A(E) ∨ A(E′)` contains
+  `⋁_J A(J) = B(H₀)` (4.4, Checks), and `A(E)′ ∩ A(E′)′ = (A(E) ∨ A(E′))′ = ℂ1`. By locality the
+  centres of `A(E)` and of `A(E′)′` lie in this relative commutant.
 
 By the dichotomy of 4.2 these inclusions are of the kind on which the two indices of 4.5 agree: for a
 net of type III factors, `A(E)` contains the type III factor `A(I₁)`, so wherever `μ_A(E)` is defined
@@ -900,7 +943,7 @@ it is an infinite factor on the separable `H₀`, and for the trivial net both i
 `1`. So the μ-index here is that of Kawahigashi–Longo–Müger, and the results of that paper recorded
 here and in 4.10 apply to it.
 
-*Needs:* §§4.2 and 4.5.
+*Needs:* §§4.2, 4.4, 4.5 and 4.8.
 
 **Checks.**
 
@@ -922,23 +965,18 @@ and the braiding of `Rep^f(A)` is nondegenerate in the sense of BraidedFusionAnd
 (Kawahigashi–Longo–Müger, Theorem 33 and Corollary 37, whose modular PCT hypothesis holds for
 conformal nets by §3 there; Kawahigashi, §3.4).
 
-*Needs:* §§4.3 and 4.7–4.9; BraidedFusionAndModularData §1.2.
+*Needs:* §§4.3, 4.5 and 4.7–4.9; BraidedFusionAndModularData §1.2.
 
 **Checks.**
 
 - The trivial net is completely rational, with μ-index `1`.
-- By two recorded results, that `A ⊗ B` is a conformal net (4.3) and that the two-interval
-  inclusions of a split, strongly additive net are irreducible (4.9, Kawahigashi–Longo–Müger,
-  Proposition 5 (b)): if `A` and `B` are completely rational, so is `A ⊗ B`, and
-  `μ_(A⊗B) = μ_A·μ_B`. It is split and strongly additive (4.7 and 4.8, Checks). At each `E` its
-  two-interval inclusion is `A(E) ⊗̄ B(E) ⊆ A(E′)′ ⊗̄ B(E′)′` (4.3), and this inclusion is
-  irreducible: an inclusion `A(E) ⊆ A(E′)′` is irreducible exactly when `A(E) ∨ A(E′) = B(H_A)`, and
-  `(A ⊗ B)(E) ∨ (A ⊗ B)(E′)` contains `(A(E) ∨ A(E′)) ⊗ 1 = B(H_A) ⊗ 1` and `1 ⊗ B(H_B)`. So each
-  of the three inclusions has exactly one conditional expectation, the one for `A ⊗ B` is the tensor
-  product of the two others, and `μ_(A⊗B)(E) = μ_A(E)·μ_B(E) = μ_A·μ_B` for every `E` (4.5); in
-  particular the index of `A ⊗ B` does not depend on `E`, with no appeal to Proposition 5 (a) for
-  `A ⊗ B`. Without the two recorded results, 4.3, 4.5, 4.7 and 4.8 give that the split property and
-  strong additivity pass to `A ⊗ B` and that `μ_(A⊗B)(E) ≤ μ_A(E)·μ_B(E)` at each `E`.
+- If `A` and `B` are completely rational, so is `A ⊗ B`, and `μ_(A⊗B) = μ_A·μ_B`. `A ⊗ B` is a
+  conformal net (4.3), split and strongly additive (4.7 and 4.8, Checks). At each `E` its
+  two-interval inclusion is `A(E) ⊗̄ B(E) ⊆ A(E′)′ ⊗̄ B(E′)′` (4.3), and the inclusions for `A`, `B`
+  and `A ⊗ B` are irreducible (4.9). So each has at most one normal conditional expectation (4.5):
+  those for `A` and `B` exist because their μ-indices are finite, the tensor product of the two is
+  one for `A ⊗ B` (4.5), and `μ_(A⊗B)(E) = μ_A(E)·μ_B(E) = μ_A·μ_B` for every `E`; in particular the
+  index of `A ⊗ B` does not depend on `E`, with no appeal to Proposition 5 (a) for `A ⊗ B`.
 
 ### Examples
 
@@ -949,13 +987,13 @@ the inclusions `ℂ ⊂ M_n(ℂ)` and `N ⊗ 1 ⊂ N ⊗ M_n(ℂ)`.
 
 4.1 uses GeometricTopology §3.1, BallQuotientsAndComplexHyperbolicLattices §1.6 and
 QuantumFoundations §7.2. 4.2 uses 4.1, VonNeumannAlgebras Layers 1 and 4 and QuantumFoundations
-§7.2. 4.3 uses 4.2, and VonNeumannAlgebras Layer 2 and VonNeumannAlgebras §11.3. 4.4 uses 4.2 and
-VonNeumannAlgebras Layer 4. 4.5 uses Subfactors §§2.5 and 2.7 and VonNeumannAlgebras §§11.2 and
-11.4. 4.6 uses 4.4 and 4.5. It also uses Subfactors Layer 1, Subfactors §§2.4 and 2.5,
-RelativisticQuantumFieldTheory §4.6, BraidedFusionAndModularData §0.1 and
+§7.2. 4.3 uses 4.1 and 4.2, and VonNeumannAlgebras Layers 2 and 4 and VonNeumannAlgebras §11.3.
+4.4 uses 4.2 and VonNeumannAlgebras Layer 4. 4.5 uses Subfactors §§2.5 and 2.7 and
+VonNeumannAlgebras §§11.2 and 11.4. 4.6 uses 4.4 and 4.5. It also uses Subfactors Layer 1,
+Subfactors §§2.4 and 2.5, RelativisticQuantumFieldTheory §4.6, BraidedFusionAndModularData §0.1 and
 CategoricalOperatorAlgebras §§CA1a and CA2a. 4.7 uses 4.2, and 4.3 in a Check. It also uses
-VonNeumannAlgebras Layers 2 and 3. 4.8 uses 4.1 and 4.2, and 4.3 in a Check. 4.9 uses 4.2 and 4.5.
-4.10 uses 4.3, 4.7, 4.8 and 4.9, and BraidedFusionAndModularData §1.2.
+VonNeumannAlgebras Layers 2 and 3. 4.8 uses 4.1 and 4.2, and 4.3 in a Check. 4.9 uses 4.2, 4.4,
+4.5 and 4.8. 4.10 uses 4.3, 4.5, 4.7, 4.8 and 4.9, and BraidedFusionAndModularData §1.2.
 
 ## Layer 5: conformal nets of vertex operator algebras
 
@@ -995,10 +1033,14 @@ Let `(V, (·|·))` be unitary, with modes `a_n` of a homogeneous `a ∈ V_d` ind
 `Y(a, z) = Σ a_n z^(−n−d)`. `a` satisfies *polynomial energy bounds* if there are integers
 `s, k > 0` and `M > 0` with `‖a_n b‖ ≤ M(|n| + 1)^s‖(L₀ + 1)^k b‖` for all `n` and `b ∈ V`; `V` is
 *energy-bounded* when every `a ∈ V` satisfies energy bounds (Carpi–Kawahigashi–Longo–Weiner, §6,
-(100); Gui, §3.1). For `f ∈ C^∞(S¹)` with Fourier coefficients `f̂_n = (2π)⁻¹∫f(e^(iϑ))e^(−inϑ)dϑ`,
-the *smeared vertex operator* `Y(a, f)` is the closure of `Y₀(a, f)b = Σ_n f̂_n a_n b`, `b ∈ V`, on
-the Hilbert space completion `H` of `V` (Carpi–Kawahigashi–Longo–Weiner, §6, (105)–(108)); the sum
-converges by the energy bounds, and the operator is closable because its adjoint is densely defined.
+(100); Gui, §3.1). For a homogeneous `a` satisfying energy bounds and `f ∈ C^∞(S¹)` with Fourier
+coefficients `f̂_n = (2π)⁻¹∫f(e^(iϑ))e^(−inϑ)dϑ`, let `Y₀(a, f)` be the operator with domain `V` in
+the Hilbert space completion `H` of `V` given by `Y₀(a, f)b = Σ_n f̂_n a_n b`: the series converges
+in `H` because `‖f̂_n a_n b‖ ≤ M(|n| + 1)^s|f̂_n|‖(L₀ + 1)^k b‖` and the `f̂_n` decay faster than
+every power of `|n|`. It is closable because its adjoint is densely defined, and the *smeared vertex
+operator* `Y(a, f)` is its closure (Carpi–Kawahigashi–Longo–Weiner, §6, (105)–(108), for
+energy-bounded `V`). For energy-bounded `V`, `Y₀(a, f)` is defined in the same way for every
+`a ∈ V`, the modes being linear in `a`, and `Y(a, f)` is again its closure.
 
 API, proved here:
 
@@ -1007,7 +1049,12 @@ API, proved here:
 - `e^(itL₀)Y(a, f)e^(−itL₀) = Y(a, f_t)` with `f_t(z) = f(e^(−it)z)` (Carpi–Kawahigashi–Longo–Weiner,
   (111)).
 - Energy bounds pass to unitary subalgebras and to tensor products (Carpi–Kawahigashi–Longo–Weiner,
-  §6, the remark after (100) for subalgebras and Corollary 6.2 for tensor products).
+  §6, the remark after (100) for subalgebras and Corollary 6.2 for tensor products). A *unitary
+  subalgebra* of `V` is a vertex subalgebra `W` compatible with the grading,
+  `W = ⊕_n (W ∩ V_n)`, and closed under adjoint modes: `(a_n)⁺b ∈ W` for homogeneous `a ∈ W`,
+  `b ∈ W` and `n ∈ ℤ`, where `(a_n)⁺` is the adjoint of `a_n` on `V` for `(·|·)`
+  (Carpi–Kawahigashi–Longo–Weiner, Definition 5.22; equivalently `θW ⊆ W` and `L₁W ⊆ W`,
+  Proposition 5.23).
 
 *Needs:* §5.1; OperatorTheory/UnboundedOperators §5.1; Mathlib `LinearPMap.closure`, `fourierCoeff`.
 
@@ -1022,7 +1069,10 @@ API, proved here:
   vector of weight `h` reads `h ≤ √(c/2)(h + 1)`, and in `L(1/2, 0)` the vector `ν = L₋₂Ω`, of
   weight `2` with `‖ν‖² = c/2 = 1/4`, has `‖L₀ν‖ = 2‖ν‖`, while `√(c/2)‖(L₀ + 1)ν‖ = (3/2)‖ν‖`. At
   `n = 0` the constant `1` suffices, since `‖L₀a‖ ≤ ‖(L₀ + 1)a‖`.
-- For `f = 1` and `a ∈ V_d`, `Y(a, 1) = a₀`, the mode preserving the `L₀`-grading.
+- For `f = 1` and `a ∈ V_d` satisfying energy bounds, `f̂_n = δ_(n,0)`, so `Y₀(a, 1) = a₀` on `V`,
+  the mode preserving the `L₀`-grading, and `Y(a, 1)` is its closure in `H`. The two have different
+  domains already for the vacuum of `L(1/2, 0)`, where `V ≠ H`: `Y₀(Ω, 1)` is the identity of `V`
+  and `Y(Ω, 1)` that of `H`.
 
 ### 5.3 Strongly local vertex operator algebras and their conformal nets
 
@@ -1262,7 +1312,10 @@ the dual basis vector of `ξ` on `ExteriorAlgebra K V` (Bauerschmidt–Crawford�
 *Berezin integral* `∫∏_x dη_x dξ_x F` is the coefficient of the top monomial `∏_x ξ_xη_x` of `F`,
 the order of the pairs being immaterial since each `ξ_xη_x` is even; equivalently it is the
 composite of the `∂_(η_x)∂_(ξ_x)` over all `x` (Bauerschmidt–Crawford–Helmuth, §1.2, after (1.13);
-Bauerschmidt–Crawford–Helmuth–Swan, (2.5); Bauerschmidt–Brydges–Slade, §11.3.2). For odd generators
+Bauerschmidt–Brydges–Slade, §11.3.2). The hyperbolic fermionic integral of
+Bauerschmidt–Crawford–Helmuth–Swan, (2.5), is another functional: it applies the same derivatives to
+`∏_x z_x⁻¹F` with `z_x = 1 − ξ_xη_x`, so at one site it gives `∂_η∂_ξ(1 + ξη) = 1` on the constant
+`1`, where the integral here gives `0`. For odd generators
 `θ₁, …, θ_m` in a fixed order, the Berezin integral is the coefficient of `θ₁θ₂⋯θ_m`. Integrands
 built from functions of even elements (7.2) are integrated through their expansion in the
 generators.
@@ -1296,8 +1349,10 @@ generators is `∏_x ξ_xη_x`, and `berezin_exp_pfaffian` states the second wit
 - Two sites: the degree-`4` part of `exp(Σξ_xA_(xy)η_y)` is `(A₁₁A₂₂ − A₁₂A₂₁)ξ₁η₁ξ₂η₂`, since
   `ξ₁η₂ξ₂η₁ = −ξ₁η₁ξ₂η₂`; so the Gaussian integral is `det A`, and a sign error in the reordering would
   give the permanent `A₁₁A₂₂ + A₁₂A₂₁`.
-- Scaling: for one site, `∫dηdξ F(λξ, η) = λ∫dηdξ F(ξ, η)`, the inverse of the bosonic rule
-  `∫f(λx)dx = λ⁻¹∫f(x)dx`; and `∫∂_(ξ_x)G = 0`.
+- Scaling: for one site and every `λ ∈ K`, `∫dηdξ F(λξ, η) = λ∫dηdξ F(ξ, η)`, the inverse of the
+  bosonic rule `∫f(λx)dx = λ⁻¹∫f(x)dx` for `λ > 0`. For real `λ ≠ 0` the bosonic factor is
+  `|λ|⁻¹`: at `λ = −1` and the indicator `f` of `[−1, 1]`, `∫f(λx)dx = 2 = |λ|⁻¹∫f`, while
+  `λ⁻¹∫f = −2`. And `∫∂_(ξ_x)G = 0`.
 - Pfaffian: for `n = 1`, `exp(½(θ₁A₁₂θ₂ + θ₂A₂₁θ₁)) = 1 + A₁₂θ₁θ₂`, with integral `A₁₂ = Pf(A)`;
   for `n = 2` the top coefficient is `A₁₂A₃₄ − A₁₃A₂₄ + A₁₄A₂₃`, the Pfaffian on `Fin 4` of
   QuadraticMajoranaHamiltonians §1.1.
@@ -1460,18 +1515,21 @@ expectation bound for nonnegative exponential supermartingales and Novikov's cri
 ### From TauCetiRoadmap.WienerChaosAndMalliavinCalculus
 
 WienerChaosAndMalliavinCalculus §7.4 (the Clark–Ocone formula for a Brownian motion `B` in `ℝ^d` on
-`[0, T]`: every square-integrable adapted `ℝ^d`-valued process is in the domain of the divergence,
-which is its Itô integral, and `F = E F + Σ_j∫₀ᵀE[D^(j)_tF | 𝓕_t]dB^j_t` for `F ∈ 𝔻¹,²` measurable
-for the Brownian σ-algebra; used at `d = 3` for the regularised interactions `F = αI_T^ε` of 3.2),
+`[0, T]`: every square-integrable adapted `ℝ^d`-valued process `u` is in the domain of the
+divergence and its Itô integral is a divergence of `u`, which is the only one, so that it is
+`δ(u)`, when `B` generates the σ-algebra of the probability space up to null sets; and
+`F = E F + Σ_j∫₀ᵀE[D^(j)_tF | 𝓕_t]dB^j_t` for `F ∈ 𝔻¹,²` measurable for the Brownian σ-algebra;
+used at `d = 3` for the regularised interactions `F = αI_T^ε` of 3.2),
 §4.2 (the Sobolev space `𝔻¹,²` as the domain of the closure of the derivative of smooth cylinder
 functionals, used to put `αI_T^ε` in `𝔻¹,²`).
 
 ### From TauCetiRoadmap.VonNeumannAlgebras
 
 Layer 1 (von Neumann algebras), Layer 2 (Hilbert and spatial tensor products), Layer 3 (type I
-factors), Layer 4 (normal representations), Layer 10 (affiliated operators), §11.2 (tensor products
-of weights), §11.3 (the standard form and the commutation theorem `(M ⊗̄ N)′ = M′ ⊗̄ N′`), §11.4
-(operator-valued weights and spatial derivatives).
+factors), Layer 4 (normal representations, and the unitary identification of the Hilbert–Schmidt
+operators `H → K` with `K ⊗̄ conjugate(H)`, for 4.3), Layer 10 (affiliated operators), §11.2
+(tensor products of weights), §11.3 (the standard form and the commutation theorem
+`(M ⊗̄ N)′ = M′ ⊗̄ N′`), §11.4 (operator-valued weights and spatial derivatives).
 
 ### From TauCetiRoadmap.Subfactors
 
