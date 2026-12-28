@@ -38,6 +38,7 @@ body:
         - AdicSpacesPartIII
         - AdicSpacesPartIV
         - AdicSpacesPartV
+        - AdjointFunctorsAndLocalizations
         - AdmissiblePairsAndPadicHodgeStructures
         - AffineHeckePolynomialRepresentations
         - AffineLieAlgebras
@@ -54,6 +55,7 @@ body:
         - AlgebraicTopologyPartII
         - AlgebraicVectorBundles
         - AlgebraicWeakFactorizationSystems
+        - AllenCahnPhaseTransitions
         - AlmostPeriodicityAndBohrSets
         - AmenableGroups
         - AmenableTracesOnCStarAlgebras
@@ -119,6 +121,8 @@ body:
         - AutomorphyLiftingBeyondTaylorWiles
         - AxKochenErshov
         - AxiomaticCharacterizationsOfEntropy
+        - BGGCategoryO
+        - BMWAlgebras
         - BackwardErrorAnalysisOfMatrixAlgorithms
         - BallQuotientsAndComplexHyperbolicLattices
         - BallsIntoBinsAndTwoChoices
@@ -136,7 +140,9 @@ body:
         - BienaymeGaltonWatsonTrees
         - BilinearComplexityAndBorderRank
         - BinomialToBlackScholes
+        - BirmanHildenTheory
         - BochnerSpaces
+        - BooleanCircuitsAndBitArithmetic
         - BooleanFunctionAnalysis
         - BordismFormalGroups
         - BorelEquivalenceRelations
@@ -263,6 +269,7 @@ body:
         - CrystallineCohomologyPartII
         - CrystallineLocalGlobalCompatibilityCM
         - CstConjectureForDaggerVarieties
+        - CubicalHierarchiesAndCombination
         - CurieWeissModel
         - CurvesOverFiniteFields
         - CyclicCoverDescent
@@ -315,6 +322,7 @@ body:
         - DirectSummandsAndBigCohenMacaulay
         - DirectedMatrixTreeAndBEST
         - DirichletPadicLFunctions
+        - DiscreteAndEuclideanGeometryDictionary
         - DiscreteTimeFinance
         - DiscriminantAnalysisAndLogisticRegression
         - DispersiveHarmonicAnalysis
@@ -325,6 +333,7 @@ body:
         - DynamicalDegreesOfRationalMaps
         - DysonBrownianMotion
         - ECM
+        - EdgeSeparatorsOfMinorSparseGraphs
         - EffectiveBoundsPartII
         - EffectiveClassNumbers
         - EffectiveCountsOfNumberFieldsAndClassGroupTorsion
@@ -335,6 +344,7 @@ body:
         - EigenvalueApproximationAndAdaptiveFiniteElements
         - EigenvalueIterations
         - EinsteinConstraintEquations
+        - EinsteinEvolutionAndBlackHolesDictionary
         - EisensteinIdealAndRationalTorsion
         - ElectricalNetworksAndRandomWalks
         - ElementarySubgroupsOfChevalleyGroups
@@ -355,6 +365,7 @@ body:
         - EllipticProblemsOnNonsmoothDomains
         - EllipticSurfacesAndUniruledness
         - EllipticSystemsAndElasticity
+        - EmbeddedContactHomologyDictionary
         - EndoscopicTransferAndUnitaryTraceComparison
         - EndoscopicTransferAndUnitaryTraceComparisonPartII
         - EnhancedDerivedSheaves
@@ -402,6 +413,7 @@ body:
         - ExponentialIntegrators
         - ExponentialStructuresAndPartitionLattice
         - ExponentialSumsAndCircleMethodPartII
+        - ExtensionsAndCocyclesOfMeasurePreservingSystems
         - FDivergencesAndStatisticalInformation
         - FactorRigidity
         - FactorizationOfPolynomials
@@ -435,14 +447,17 @@ body:
         - FirstPassagePercolationShapeTheorem
         - FlagVarieties
         - FlatCohomologyOfHenselianAndCompleteRings
+        - FlatLevelSetsInPhaseTransitions
         - FloatingPointArithmetic
         - FlowMatching
+        - FluidInterfacesAndBoundaryLayersDictionary
         - Foams
         - FoliationCStarAlgebras
         - Forcing
         - FormalConnectionsOpers
         - FormalLagrangeInversion
         - FormalLaurentPuiseux
+        - FourDimensionalTorusSurgery
         - FourManifolds
         - FourierAnalyticAdditiveCombinatorics
         - FourierCosineSineAndHankelTransforms
@@ -473,6 +488,7 @@ body:
         - GaloisSectionsPadicPeriodMaps
         - GammaBetaAndLaplaceIntegralsOnMatrixCones
         - GanGrossPrasadUnitaryGroups
+        - GarsideTheory
         - GaugeQuiltFieldTheory
         - GaussManinAndKatzPCurvature
         - GaussQuadratureErrorsAndExtrapolation
@@ -504,6 +520,7 @@ body:
         - GeometryOfNumbersAndQuadraticArithmeticPartII
         - GibbsMeasuresAndTheIsingModel
         - GibbsSpecificationsGeneralSpinAndPseudolikelihood
+        - GlNLinkHomologyFunctoriality
         - GlauberDynamicsOfTheIsingModel
         - GlaubermanZStar
         - GlimmEffros
@@ -529,6 +546,7 @@ body:
         - GroebnerEliminationAndBezout
         - GroebnerGeometry
         - GromovHausdorffProkhorov
+        - GromovHyperbolicGroups
         - GromovWittenTheory
         - GrossZagierAndArithmeticHeights
         - GrossZagierAndArithmeticHeightsPartII
@@ -555,6 +573,7 @@ body:
         - HardSphereDynamicsAndKineticLimits
         - HardyAndRellichInequalitiesInSeveralVariables
         - HardyHilbertAndCarlemanInequalities
+        - HarmonicMapsDictionary
         - HartreeFockTheory
         - HeatEquationOnTheLineAndWidder
         - HeavyTrafficLimitsOfSingleServerQueues
@@ -572,6 +591,7 @@ body:
         - HigherLocalClassFieldTheoryFoundations
         - HigherLocalClassFieldTheoryKato
         - HigherRecursionTheory
+        - HigherTeichmullerTheoryDictionary
         - HilbertModularForms
         - HilbertModularSurfaces
         - HilbertModularVarietiesAndShimuraCurves
@@ -586,6 +606,7 @@ body:
         - HoffsteinLockhart
         - HolderMapsBetweenManifolds
         - HomogeneousBorelWeilBott
+        - HomogeneousDynamicsOnHyperbolicManifolds
         - HomologicalStabilityOfGeneralLinearGroups
         - HomotopySpheres
         - HopfBraidingAndDoubles
@@ -593,6 +614,7 @@ body:
         - HopfieldNetworks
         - HopfologicalAlgebra
         - HorosphericalHomogeneousSpaces
+        - HostKraSeminormsAndCubeMeasures
         - HyperbolicDynamicsAndThermodynamicFormalism
         - HyperbolicSystemsOfConservationLaws
         - HyperellipticCurves
@@ -690,6 +712,7 @@ body:
         - LaxEquivalenceAndFiniteDifferenceSchemes
         - LefschetzPencilsAndVanishingCycles
         - LefschetzPencilsAndVanishingCyclesPartII
+        - LengthSpacesAndPointedLimitsDictionary
         - LevelOneAutomorphicFormsForClassicalGroups
         - LevyItoDecomposition
         - LevyProcesses
@@ -706,6 +729,7 @@ body:
         - LinearMultistepMethods
         - LinearQuadraticControl
         - LinearSystemsAndControl
+        - LinearityOfBraidAndArtinGroups
         - LinesOnSurfacesInThreeSpace
         - LocalAnabelianGeometry
         - LocalAnabelianGeometryPartII
@@ -723,6 +747,7 @@ body:
         - LocallyAnalyticDistributionsPartII
         - LocallyAnalyticRepresentationsOfLocalGroups
         - LocallyCompactAbelianGroups
+        - LocallyCompactGroupsAndGleasonYamabe
         - LocallyConvexDuality
         - LocallyNilpotentDerivationsAndExponentialMaps
         - LogCalabiYauPairs
@@ -777,6 +802,7 @@ body:
         - MatroidZetaFunctions
         - MaxPlusSpectralTheory
         - McKaySkewGroup
+        - MeanCurvatureFlowDictionary
         - MeanFieldAndBeliefPropagation
         - MeanWidthAndCauchyFormulas
         - MeansMajorizationAndDiscreteInequalities
@@ -786,6 +812,8 @@ body:
         - MetaplecticAutomorphicForms
         - MetaplecticAutomorphicFormsPartII
         - MetastabilityAndCapacitiesOfMarkovChains
+        - MetricPoincareInequalities
+        - MinimalConesAndBernsteinProblem
         - MinimalRealizationsOfLinearSystems
         - MinimumCostFlowsAndWeightedBipartiteMatching
         - MixedAndNonconformingFiniteElements
@@ -859,6 +887,7 @@ body:
         - NormalizedLinksAndModelFunctions
         - NumberFieldEnumeration
         - OcneanuRigidity
+        - OddKhovanovHomology
         - OddOrderTheorem
         - OddsTheoremAndSecretaryVariants
         - OneStepMethodsForODEs
@@ -1065,6 +1094,8 @@ body:
         - RenewalTheoryInInfiniteMean
         - RenyiDivergenceAndPrivacy
         - RepresentationTheory
+        - ResidualFinitenessAndSubgroupSeparability
+        - ResolutionInPositiveCharacteristic
         - ResolutionOfSingularitiesCharacteristicZero
         - RestrictedBoltzmannMachines
         - RestrictedPowerSeries
@@ -1076,6 +1107,7 @@ body:
         - RiemannianManifoldsWithConvexBoundary
         - RieszPotentialTheory
         - RiffleShufflesAndFiniteFieldPolynomials
+        - RightAngledArtinGroupsAndSpecialCubeComplexes
         - RigidAnalyticGeometry
         - RiskMeasures
         - RobustnessCertificates
@@ -1182,11 +1214,13 @@ body:
         - SpecialFunctionsTheta
         - SpectralGraphBounds
         - SpectralManifolds
+        - SpectralPointsOfPlacedTensors
         - SpectralSequencesAndConvergence
         - SpectralSequencesAndConvergencePartII
         - SpectralSparsification
         - SpectralSteepestDescent
         - SpectrallyPositiveLevyProcesses
+        - SphereSystemsInThreeManifolds
         - SphericalCodesAndKissingNumbers
         - SpidersAndWebs
         - SpinGeometry
@@ -1248,6 +1282,7 @@ body:
         - TableauAlgorithms
         - TableauEnumeration
         - TangentialBordism
+        - TanglesLongKnotsAndSatellites
         - TannakianCategories
         - TateShafarevichFiniteness
         - TauberianBoundaryConvergence
@@ -1288,6 +1323,7 @@ body:
         - TurningPointsAndUniformAiryExpansions
         - TuttePolynomialAndArrangements
         - TwistedAutomorphicDescents
+        - TwistedBundlesAndHermitianPencils
         - TwoKacMoodyAlgebras
         - TwoStepNilpotentGaloisGroups
         - TypeAHeckeAlgebras
@@ -1321,6 +1357,7 @@ body:
         - WeilConjectures
         - WeilPositivityAndLiCriterion
         - WellQuasiOrdersAndKruskal
+        - WhiteheadTorsionAndSCobordism
         - WidthsOfFunctionClasses
         - WienerChaosAndMalliavinCalculus
         - WilksLambdaAndMANOVA
