@@ -122,7 +122,7 @@ of the rest and holds for every `p`.
   classes `α₀` and `t^{−a}·c` in `O(K)/(σ − id)O(K)` (1.3). With `ψ_f(τ) = (τ⁻¹f)·f⁻¹`,
   `1 + D₀` is the image of `τ₀⁻¹` and `1 + D_a^{(r)}` that of `(τ_a^{(r)})⁻¹` (1.6 (b)). Under
   class field theory, `D₀` therefore corresponds to `t⁻¹` and `D_{an}` to the inverse of
-  `Σ_r σⁿ(α_r) ⊗ E(β_r, t^a)^{1/a}`. [Abrashkin 2010, §1.4, pp. 7–8] says `t` and
+  `Σ_r σⁿ(α_r) ⊗ E(β_r, t^a)^{1/a}`. [Abrashkin 2010, §1.4, p. 8] says `t` and
   `E(β_r, t^a)^{1/a}`, because its `ψ_f(τ) = (τf)f⁻¹` has no inverse. This is the normalization in
   which the diagonal element is `e = α₀D₀ + Σ t^{−a}D_{a0}`.
   **Source correction.** [Abrashkin 2000, §2.1, pp. 139–140] defines its special basis by the
