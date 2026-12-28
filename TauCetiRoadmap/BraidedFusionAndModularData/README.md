@@ -141,16 +141,18 @@ reverse. They are counted as structures on this monoidal category, not up to equ
 structure is used. The unit is simple, so the hypothesis excludes every nontrivial invertible object
 `X`, for which `X ⊗ Xᘁ` is the unit.
 
-The statement is this roadmap's own, with the following proof. By 1.2 the functor of 0.2 is an
-equivalence, so every simple object of `Z(C)` is the image of some `A ⊠ B` with `A`, `B` simple, and
-it lies over `A ⊗ B`. For a section `s` as in 1.3 and `X` simple, `s(X)` is simple, because a
-decomposition of it would decompose `X`. Hence `s(X)` comes from `X ⊠ 𝟙` or from `𝟙 ⊠ X`. An
-isomorphism in `Z(C)` between two half-braidings on the same simple `X` is a scalar, so the
-half-braidings are equal, and `s(X)` is `(X, β_(X,-))` or `(X, (β_(-,X))⁻¹)`. If `X` and `Y` are not
-isomorphic to the unit, `s(X)` is of the first kind and `s(Y)` of the second, then `s(X ⊗ Y)` is the
-image of `X ⊠ Y` and simple. Since `s` is faithful and additive, `X ⊗ Y` is simple, against the
-hypothesis. So `s` is of one kind on all simples, and by naturality on all objects. The two
-braidings are different, since otherwise `C` is symmetric, hence equal to its transparent centre.
+This is the case of one prime factor of [Nik19] Corollary 4.8: the hypothesis on products excludes
+nontrivial invertible objects and nontrivial factorizations of `C`. The following proof does not use
+the prime factorization. By 1.2 the functor of 0.2 is an equivalence, so every simple object of
+`Z(C)` is the image of some `A ⊠ B` with `A`, `B` simple, and it lies over `A ⊗ B`. For a section
+`s` as in 1.3 and `X` simple, `s(X)` is simple, because a decomposition of it would decompose `X`.
+Hence `s(X)` comes from `X ⊠ 𝟙` or from `𝟙 ⊠ X`. An isomorphism in `Z(C)` between two half-braidings
+on the same simple `X` is a scalar, so the half-braidings are equal, and `s(X)` is `(X, β_(X,-))` or
+`(X, (β_(-,X))⁻¹)`. If `X` and `Y` are not isomorphic to the unit, `s(X)` is of the first kind and
+`s(Y)` of the second, then `s(X ⊗ Y)` is the image of `X ⊠ Y` and simple. Since `s` is faithful and
+additive, `X ⊗ Y` is simple, against the hypothesis. So `s` is of one kind on all simples, and by
+naturality on all objects. The two braidings are different, since otherwise `C` is symmetric, hence
+equal to its transparent centre.
 
 *Needs:* 0.1–0.2, 1.2–1.3.
 
@@ -352,7 +354,8 @@ equal. The given braiding and its reverse differ over `k` because they differ ov
 The condition on `k` concerns `C` only. It does not pass to `Z(C)`, so §§1.2 and 2.3 are not
 asserted over such `k`.
 
-*Needs:* 1.4, 3.3; PresentationsOfMonoidalCategories §§0.2, 2.2–2.4, 4.1–4.2, 4.5, 5.2–5.3, 6.1–6.3,
+*Needs:* 1.4, 3.3; `TauCeti.globalDim_ne_zero`, applied to `C_K`, for `D ≠ 0` when `S` is not
+invertible; PresentationsOfMonoidalCategories §§0.2, 2.2–2.4, 4.1–4.2, 4.5, 5.2–5.3, 6.1–6.3,
 7.1–7.2.
 
 **Checks.**
@@ -364,8 +367,10 @@ asserted over such `k`.
 - For pointed `C₃` over `ℚ(z)`, `z` a primitive cube root of unity, with `F = 1`,
   `R^{ab}_{a+b} = z^{ab}` and all `d_a = 1`, `S_ab = z^(−2ab)` and `θ_a = z^(−a²)`. With
   `T = diag(θ_a⁻¹)` one has `(S T)³ = τ- S²`; with `diag(θ_a)` the cube is `τ+ D I`.
-- The splitting condition is needed. `Rep(C₃)` over `ℚ` has a simple object with endomorphism field
-  `ℚ(z)`.
+- The splitting condition is needed. `Rep(C₃)` over `ℚ` has a two-dimensional simple object `V` with
+  endomorphism field `ℚ(z)`. With `N_ij^k = dim_ℚ Hom(V_k, V_i ⊗ V_j)` one has
+  `N_VV^𝟙 = N_VV^V = 2`, and `S_ab = d_a d_b`. At `i = j = V` and `a = 𝟙` the fusion-character
+  identity would read `2·1 + 2·2 = 2·2`.
 - `Vec(C₃)` over `ℚ` satisfies the condition, and its centre does not: a half-braiding on a graded
   line is given by a character of `C₃`, and the two nontrivial characters need `z`.
 
@@ -462,3 +467,6 @@ Theorem 8.16.1 and Proposition 8.20.12.
 - [DGNO] V. Drinfeld, S. Gelaki, D. Nikshych, V. Ostrik,
   *On braided fusion categories I*, arXiv:0906.0620, Proposition 3.7
   for the pivot-free general characteristic-zero criterion.
+- [Nik19] D. Nikshych, *Classifying braidings on fusion categories*, in
+  *Tensor Categories and Hopf Algebras*, Contemporary Mathematics 728,
+  AMS, 2019, 155–167, arXiv:1801.06125, Corollary 4.8.
