@@ -36,8 +36,10 @@ point, and a componentwise Lagrangian in integral first homology. Use the
 realified intersection form for the Wall correction. The rational extension
 in weighted cobordisms is compared with this lattice convention. Pointed
 isotopies preserving first jets and marked isotopies preserving projective
-rays are different notions. Boundary-based Lego markings and Walker point
-markings are also different structures; their adapters are constructions.
+rays are different notions, related by the isotopy-class bijection that
+GeometricTopology §1.7.3 proves; use that comparison explicitly.
+Boundary-based Lego markings and Walker point markings are also different
+structures; their adapters are constructions.
 
 For the axiomatic theory use a commutative coefficient ring K and finite
 projective K-modules, with tensor unit K. The category construction uses an
@@ -880,7 +882,8 @@ complex. Use §1.1 for collars, §1.7 for compact smooth surfaces, §1.7.2
 for mapping class groups and Dehn twists, §5.2 for Dehn filling and
 framed surgery, and §9.1 for handlebodies. The existing boundary-pointwise Mod(F)
 and connected pants graph are not aliases for the new groupoid and its
-simply-connected marked complex.
+simply-connected marked complex; they are related only through the
+comparisons proved in §§1.7.3 and 9.3.8.
 
 ### From AlgebraicTopology
 
