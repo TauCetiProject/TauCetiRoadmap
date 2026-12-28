@@ -2,11 +2,12 @@
 
 **Summary.** The result this roadmap serves is the finiteness of the Tate–Shafarevich group `Ш` and
 the rank and leading-coefficient formula of Birch and Swinnerton-Dyer for abelian varieties over
-global function fields, which DivisorClassesOnSurfacesOverFiniteFields states given named inputs. One
-of those inputs, that the formula follows once one primary part of `Ш` is finite, has a formal proof
-whose step at the characteristic rests on the syntomic window comparison stated here;
-FunctionFieldLeadingTermsPartIII and FunctionFieldLeadingTermsPartIV apply it on the torus over the
-prime field, and through them FunctionFieldLeadingTerms reaches
+global function fields, which DivisorClassesOnSurfacesOverFiniteFields states given named inputs. The
+formal route to it passes through the statement that the formula follows once one primary part of `Ш`
+is finite, which DivisorClassesOnSurfacesOverFiniteFields also derives from the theorem of Kato and
+Trihan, and whose proof in the formal library rests, at the characteristic, on the syntomic window
+comparison stated here; FunctionFieldLeadingTermsPartIII and FunctionFieldLeadingTermsPartIV apply the
+comparison on the torus over the prime field, and through them FunctionFieldLeadingTerms reaches
 DivisorClassesOnSurfacesOverFiniteFields. This sixth part of CrystalsAndSyntomicWindows builds Selmer
 complexes of a commutative group over `Spec 𝔽_p[T, T⁻¹]` with local conditions at the ends `0` and
 `∞`, a local syntomic theory on lifts with a Frobenius lift and a derivation, and the comparison.
@@ -28,7 +29,7 @@ matrices `P` and `V`. The headline theorems:
   Cartier, Artin–Schreier and restricted Verschiebung statements of the earlier parts,
   `0 → A(S) → Q̄ → M̄ ⊕ M̄ → M̄ → 0` is exact, where `Q̄` is the lift torsor modulo `pⁿ` and
   `M̄ = (T/pⁿ)^I` for the ring `T` of the lift; the maps are a lift followed by `pⁿ`, the crystalline
-  operators `(d, θ)`, and the connection minus Verschiebung.
+  operators `(d, θ)`, and the connection minus `x ↦ x − V·σ(x)`.
 - *The window.* For `j > 0` the Selmer complex of the module coefficients modulo `pⁿ` with tails of
   order `j` has cohomology only in degree `1`, identified with `Slot(j)` by exactly one isomorphism
   compatible with the connecting map from the two ends.
@@ -63,7 +64,7 @@ coefficients (3.6), and tails, spans and the comparison with its constant (3.7).
   strictly henselian local ring, Tau Ceti's `TauCeti.IsStrictlyHenselianLocalRing` (henselian, with
   separably closed residue field). Rings and schemes lie in one universe; Godement cochains on the
   small étale site are products over geometric points and lie one universe higher
-  (SchemeAndStackFoundations, its section on Godement cochains on the small étale site), and so do the
+  (SchemeAndStackFoundations §2.28), and so do the
   complexes of 1.1(e)–(i) and of Layer 3 and the sheaf that 3.5(a) builds from a presheaf on charts,
   whose sections are families over geometric points; wherever that sheaf or its sections are compared
   with a sheaf or a group in the universe of `X` (3.5(a)(ii), 3.5(b), 3.6(c) and the Checks of 3.5),
@@ -93,18 +94,19 @@ coefficients (3.6), and tails, spans and the comparison with its constant (3.7).
   strict localisations) and its pull-back maps are DivisorClassesOnSurfacesOverFiniteFieldsPartIII
   §1.2(a)–(c). Every sheaf and every cohomology group of this roadmap is on Mathlib's small étale site
   (`AlgebraicGeometry.Scheme.smallEtaleTopology`); `RΓ(X, F)` denotes the Godement complex of global
-  sections `Γ(X, G^(•+1)(F))` of the section on Godement cochains on the small étale site of
-  SchemeAndStackFoundations Layer 2, strictly functorial along morphisms of schemes. That section
-  (*Godement cochains on the small étale site*) and the section *Étale direct images along integral
-  morphisms: exactness, geometric lifts and stalks* are the two sections that RankGapsOnThickCrosses
-  adds at the end of SchemeAndStackFoundations Layer 2. This roadmap cites both by their titles, as
-  SchemeAndStackFoundations Layer 2 (its section on Godement cochains on the small étale site) and
-  SchemeAndStackFoundations Layer 2 (its section on étale direct images along integral morphisms).
+  sections `Γ(X, G^(•+1)(F))` of SchemeAndStackFoundations §2.28, strictly functorial along
+  morphisms of schemes. That section (*Godement cochains on the small étale site*) and
+  SchemeAndStackFoundations §2.27 (*Étale direct images along integral morphisms: exactness, geometric
+  lifts and stalks*) are the two sections that RankGapsOnThickCrosses adds at the end of
+  SchemeAndStackFoundations Layer 2. This roadmap cites them by those ids, and the section *Lang's
+  theorem over strictly henselian rings* that CrystalsAndSyntomicWindowsPartII adds at the end of
+  ReductiveGroupsPartII Layer RG2.3 as ReductiveGroupsPartII §RG2.3.11; its *Needs:* lines name these
+  three sections by their layers and titles instead.
 - **Two theorems the formal library takes as hypotheses.** *Integral base change*: base change and
   stalk formulas for direct images along integral and finite morphisms, SchemeAndStackFoundations
-  §2.11 (`finite_pushforward_exact`) and SchemeAndStackFoundations Layer 2 (its section on étale direct
-  images along integral morphisms, `finite_pushforward_stalk`). *(QC)*: for every affine
-  scheme `X` and `i > 0`, `Hⁱ(X_ét, O_X) = 0`, which is SchemeAndStackFoundations §2.10
+  §2.11 (`finite_pushforward_exact`) and SchemeAndStackFoundations §2.27 (`finite_pushforward_stalk`).
+  *(QC)*: for every affine scheme `X` and `i > 0`, `Hⁱ(X_ét, O_X) = 0`, which is
+  SchemeAndStackFoundations §2.10
   (`quasiCoherent_topology_comparison`) together with Tau Ceti's
   `AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_succ_of_isAffine` (SchemeAndStackFoundations
   §2.6). The formal library assumes both as class arguments; here they are theorems of their homes,
@@ -118,7 +120,7 @@ coefficients (3.6), and tails, spans and the comparison with its constant (3.7).
   section ids of their own READMEs: a family citation `§N(x)` of such a part is the section with minor
   id `N`, with its clause letter (CrystalsAndSyntomicWindows §§1.1, 2.3, 3.4;
   CrystalsAndSyntomicWindowsPartII §§1.1, 1.2, 2.4, 3.5, with the named paragraphs *Lifting* and
-  *Laurent examples* of §1.2 and its Addition 3; CrystalsAndSyntomicWindowsPartIV §§2.3, 3.4;
+  *Laurent examples* of §1.2; CrystalsAndSyntomicWindowsPartIV §§2.3, 3.4;
   AbelianDualityAndLifting §§1.1, 3.5; AbelianDualityAndLiftingPartII §§1.1, 1.2, 3.5;
   NeronModelsAndHeights §1.1). The *Needs:* lines name these roadmaps without ids, and the
   `### Dependencies` of each layer list, section by section and clause by clause, the ids used. A
@@ -168,9 +170,9 @@ coefficients (3.6), and tails, spans and the comparison with its constant (3.7).
   packages; the pins have commutative group objects over a base, abelian schemes and weak
   completions, but not universal vector extensions in cocycle form, models or packages. The window
   (3.6(b)) speaks of the total complex of the dossier `mFile(m, n, j)`, which needs the Godement
-  cochains on the small étale site (SchemeAndStackFoundations, its section on Godement cochains on the
-  small étale site), which neither pinned library has, and the sheaf on étale charts of a coefficient
-  system (3.5), a construction rather than a simple definition.
+  cochains on the small étale site (SchemeAndStackFoundations §2.28), which neither pinned library
+  has, and the sheaf on étale charts of a coefficient system (3.5), a construction rather than a simple
+  definition.
 
 ## Layer 0: Mapping fibres and frames in an abelian category
 
@@ -396,8 +398,7 @@ of the local conditions `Dᵥ`, is the fibre of `U × ∏ᵥ Dᵥ → ∏ᵥ L�
 cospans) give short exact sequences of `C` (of `tot`). A *pocket* is a scheme `X`, schemes `Tᵥ` with
 morphisms `fᵥ : Tᵥ → X`, an abelian sheaf `U` on `X_ét`, abelian sheaves `Lᵥ` on `(Tᵥ)_ét` and maps
 `resᵥ : fᵥ⁻¹U → Lᵥ`; its bank takes the Godement complexes of global sections `RΓ(X, U)` and
-`RΓ(Tᵥ, Lᵥ)` (SchemeAndStackFoundations, its section on Godement cochains on the small étale site),
-with the maps given by the strict functoriality of
+`RΓ(Tᵥ, Lᵥ)` (SchemeAndStackFoundations §2.28), with the maps given by the strict functoriality of
 Godement cochains along `fᵥ` followed by `resᵥ`, and its `C` is the bank's. Maps of pockets (morphisms
 `g : X′ → X` and `gᵥ : T′ᵥ → Tᵥ` with `fᵥ∘gᵥ = g∘f′ᵥ`, and maps `g⁻¹U → U′`, `gᵥ⁻¹Lᵥ → L′ᵥ`
 compatible with `res`) and short exact sequences of pockets over the same schemes (short exact on
@@ -539,7 +540,7 @@ the Dependencies of this layer list for this section.
 
 1.1 needs 0.8 (fibres, frames and goodness), DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2
 (clauses (a) and (c): the sheaf `A_s`, its sections, stalks and pull-backs), SchemeAndStackFoundations
-Layer 2 (its section on Godement cochains on the small étale site: `etaleGodement_cohomology`,
+§2.28 (Godement cochains on the small étale site: `etaleGodement_cohomology`,
 `etaleGodement_functorial`), NeronModelsAndHeights §1.1 (clause (a): `G`, `Lᵥ`, `ιᵥ`),
 CrystalsAndSyntomicWindows §1.1 (clause (a): `Gᵍ`, `ℓ`, `c` and `φ`) and AbelianDualityAndLifting
 §1.1 (clause (a): commutative groups over a base).
@@ -626,8 +627,8 @@ in `B` of the unit `p`-basis of `S` is a unit `p`-basis (CrystalsAndSyntomicWind
 étale algebras); then (d). (ii) With integral base change: let `y` be the geometric point of
 `Spec T` under `x`; for the closed immersion `Spec S → Spec T`, `x` is the only geometric point over
 `y` and the strict local ring of `S` at `x` is the tensor product over `T` of the strict local ring
-of `T` at `y` with `S` (SchemeAndStackFoundations Layer 2, its section on étale direct images along
-integral morphisms, `finite_pushforward_stalk`, with SchemeAndStackFoundations §2.11, applied to the
+of `T` at `y` with `S` (SchemeAndStackFoundations §2.27, `finite_pushforward_stalk`, with
+SchemeAndStackFoundations §2.11, applied to the
 structure sheaf of `Spec S`: its direct image has sections `T′ ⊗_T S` on an affine étale
 `Spec T′ → Spec T`, so its stalk at `y`, the colimit of these over the étale neighbourhoods of `y`,
 is the strict local ring of `T` at `y` tensored with `S`, while by that section it is the stalk at
@@ -712,8 +713,8 @@ representative `x`, `top x = D x − P·σ(x)` with `D` the diagonal matrix with
 **(d) Modulo `p`.** Let `ν : M(X) → (I → S)` be the reduction and `P₁ = P mod ρ`, which is bijective;
 `H` sends `y : I_Lie → S` to `P₁(y, 0)` and is injective, `F` is `H` on the Lie part, and
 `ψ(y) = y − F(y^(p))` is the map `x ↦ x − L(x^(p))` of CrystalsAndSyntomicWindowsPartII §2.4, clause
-(5), and of its Addition 3. Write `d₁`, `θ₁` for `d`, `θ` followed by `ν`, and `q̄` for the reduction
-of `q ∈ Q(X)` to a point of the vector extension over `r` (the map `red` of
+(5), and of ReductiveGroupsPartII §RG2.3.11. Write `d₁`, `θ₁` for `d`, `θ` followed by `ν`, and `q̄`
+for the reduction of `q ∈ Q(X)` to a point of the vector extension over `r` (the map `red` of
 CrystalsAndSyntomicWindowsPartIV §3.4(e)). Then:
 - (1) `ν∘bot = ψ∘ν`;
 - (2) if `ν v` vanishes on `I_vec`, `d₁(ins v) = −P₁((ν v)^(p))`;
@@ -806,8 +807,8 @@ exact. Its first map is a lift followed by `pⁿ`: its composite with `point̄` 
 a point of infinite order, and equals it when `A(X.r) = 0` (for `n = 0`, `liftP` is the inverse of
 `point̄`).
 
-Routes. (a) T2: Lang's theorem for `x ↦ x − L(x^(p))` over a strictly henselian ring, Addition 3 of
-CrystalsAndSyntomicWindowsPartII in its case `G = 𝔾_aⁿ`, `f(x) = L·x^(p)`: over a strictly henselian
+Routes. (a) T2: Lang's theorem for `x ↦ x − L(x^(p))` over a strictly henselian ring,
+ReductiveGroupsPartII §RG2.3.11 in its case `G = 𝔾_aⁿ`, `f(x) = L·x^(p)`: over a strictly henselian
 local ring `R` with `p = 0`, `x ↦ x − L·x^(p)` is onto `Rⁿ` for every `n × n` matrix `L` over `R`.
 (b) T2, the formal library's route: the reduction of `p q` is `ṽ` (CrystalsAndSyntomicWindows §2.3(i))
 of the Frobenius image of `point q`; if `p q = 0`, `ṽ` is injective (Artin–Schreier) and Frobenius on
@@ -835,7 +836,7 @@ SyntomicCohomology/ProbeResolution.lean: upgrade, botBar_surjective, liftP_injec
 liftP_of_zero, lift_cycle.)
 
 *Needs:* §§2.2, 2.3; ReductiveGroupsPartII Layer RG2.3 (the section on Lang's theorem over a strictly
-henselian ring that CrystalsAndSyntomicWindowsPartII adds to it as its Addition 3); Tau Ceti
+henselian ring that CrystalsAndSyntomicWindowsPartII adds to it); Tau Ceti
 `TauCeti.IsStrictlyHenselianLocalRing`; and the sections of CrystalsAndSyntomicWindows,
 CrystalsAndSyntomicWindowsPartII, AbelianDualityAndLifting and AbelianDualityAndLiftingPartII that the
 Dependencies of this layer list for this section.
@@ -861,8 +862,7 @@ Dependencies of this layer list for this section.
 
 ### Dependencies
 
-2.2 needs HabiroRings §§0.2 and 0.4 for (e)(i), SchemeAndStackFoundations §2.11 and
-SchemeAndStackFoundations Layer 2 (its section on étale direct images along integral morphisms) for
+2.2 needs HabiroRings §§0.2 and 0.4 for (e)(i), SchemeAndStackFoundations §§2.11 and 2.27 for
 (e)(ii), Tau Ceti's frames of a Frobenius lift for (a) and its ind-étale algebras and strict
 henselisations for (h); of the family it uses CrystalsAndSyntomicWindowsPartII §1.2 (its clauses (a),
 (b) and (e) and its paragraphs *Lifting* and *Laurent examples*), CrystalsAndSyntomicWindowsPartIV §3.4
@@ -876,11 +876,11 @@ models), CrystalsAndSyntomicWindowsPartIV §2.3 (its clause (c), the index set o
 CrystalsAndSyntomicWindowsPartIV §3.4 (its clause (e), packages), CrystalsAndSyntomicWindows §2.3 (its
 clauses (h) and (i)), CrystalsAndSyntomicWindowsPartII §1.1 (its clause (e)) and
 CrystalsAndSyntomicWindowsPartII §2.4 (its clause (5)). 2.4 needs 2.2 (Euler lifts and unit
-`p`-bases), 2.3, Tau Ceti's strictly henselian local rings and, for (a), the case `𝔾_aⁿ` of the
-section on Lang's theorem that CrystalsAndSyntomicWindowsPartII adds to ReductiveGroupsPartII Layer
-RG2.3 as its Addition 3; of the family it uses CrystalsAndSyntomicWindows §2.3 (its clauses (h) and
-(i)), CrystalsAndSyntomicWindows §3.4 (the Artin–Schreier statement), CrystalsAndSyntomicWindowsPartII
-§2.4 (the Cartier statement), CrystalsAndSyntomicWindowsPartII §3.5 (its clause (e)),
+`p`-bases), 2.3, Tau Ceti's strictly henselian local rings and, for (a), the case `𝔾_aⁿ` of
+ReductiveGroupsPartII §RG2.3.11 (Lang's theorem over strictly henselian rings); of the family it uses
+CrystalsAndSyntomicWindows §2.3 (its clauses (h) and (i)), CrystalsAndSyntomicWindows §3.4 (the
+Artin–Schreier statement), CrystalsAndSyntomicWindowsPartII §2.4 (the Cartier statement),
+CrystalsAndSyntomicWindowsPartII §3.5 (its clause (e)),
 AbelianDualityAndLifting §1.1 (its clause (b), dual pairs) and AbelianDualityAndLiftingPartII §1.2 (its
 clause (c): a group with a universal vector extension is an abelian scheme).
 
@@ -1205,9 +1205,8 @@ its five inputs supplied by their homes: the Cartier statement is a theorem of
 CrystalsAndSyntomicWindowsPartII §2.4, the restricted Verschiebung statement of
 CrystalsAndSyntomicWindowsPartII §3.5(e), the Artin–Schreier statement of CrystalsAndSyntomicWindows
 §3.4 (there given the degree of Verschiebung, AbelianDualityAndLifting §3.5(c)), integral base change
-of SchemeAndStackFoundations §2.11 and of the section on étale direct images along integral morphisms
-of SchemeAndStackFoundations Layer 2 (or, avoiding it, 2.2(h) in
-place of 2.2(e)(ii)), and (QC) of SchemeAndStackFoundations §2.10 with Tau Ceti. It is the content of
+of SchemeAndStackFoundations §§2.11 and 2.27 (or, avoiding §2.27, 2.2(h) in place of 2.2(e)(ii)),
+and (QC) of SchemeAndStackFoundations §2.10 with Tau Ceti. It is the content of
 the formal library's closed term of the class.
 
 Routes. (a), (b) T1 (definitions); the maps of (b) preserve the deep subgroups by the fields of (a):
@@ -1313,17 +1312,16 @@ layer list for this section.
 
 3.5 needs 1.1 (cospans, Godement complexes and their exactness), 2.2 (Euler lifts over charts and
 strict localisations, rigidity), DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2,
-SchemeAndStackFoundations §2.10, SchemeAndStackFoundations Layer 2 (its section on Godement cochains on
-the small étale site), Mathlib's affine étale site and Tau Ceti's strictly henselian local rings. 3.6
-needs 1.1, 2.2, 2.3, 3.5 and DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2 (its clause (a),
-stalks); of the family it uses CrystalsAndSyntomicWindows §1.1 (its clauses (d), (f), (i), (j) and
-(k): Laurent coefficients in `ℤ_p`, readings, supports, tails and the window projection with its
-rule). 3.7 needs 0.8 (its clause (f)), 1.1, 2.2 (the local probes, and for (g) its
-clauses (e)(ii) and (h)), 2.3, 2.4, 3.5 and 3.6 and, for (g),
-SchemeAndStackFoundations §§2.10 and 2.11 and SchemeAndStackFoundations Layer 2 (its section on étale
-direct images along integral morphisms); of the family it uses AbelianDualityAndLifting §1.1 (its
-clause (b)), AbelianDualityAndLiftingPartII §3.5 (its clause (e)), CrystalsAndSyntomicWindows §1.1
-(its clauses (d) and (j)), CrystalsAndSyntomicWindows §3.4 (the Artin–Schreier statement),
+SchemeAndStackFoundations §§2.10 and 2.28 (Godement cochains on the small étale site), Mathlib's
+affine étale site and Tau Ceti's strictly henselian local rings. 3.6 needs 1.1, 2.2, 2.3, 3.5 and
+DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2 (its clause (a), stalks); of the family it uses
+CrystalsAndSyntomicWindows §1.1 (its clauses (d), (f), (i), (j) and (k): Laurent coefficients in
+`ℤ_p`, readings, supports, tails and the window projection with its rule). 3.7 needs 0.8 (its
+clause (f)), 1.1, 2.2 (the local probes, and for (g) its clauses (e)(ii) and (h)), 2.3, 2.4, 3.5 and
+3.6 and, for (g), SchemeAndStackFoundations §§2.10, 2.11 and 2.27; of the family it uses
+AbelianDualityAndLifting §1.1 (its clause (b)), AbelianDualityAndLiftingPartII §3.5 (its clause (e)),
+CrystalsAndSyntomicWindows §1.1 (its clauses (d) and (j)), CrystalsAndSyntomicWindows §3.4 (the
+Artin–Schreier statement),
 CrystalsAndSyntomicWindowsPartII §2.4 (the Cartier statement), CrystalsAndSyntomicWindowsPartII §3.5
 (its clause (e)) and CrystalsAndSyntomicWindowsPartIV §3.4 (its clause (e)).
 
@@ -1379,7 +1377,7 @@ It leaves to named roadmaps:
 - CrystalsAndSyntomicWindowsPartII: `dlog` (§1.1), unit `p`-bases with their Euler derivation and
   their stability, adic lifts and the Laurent examples (§1.2), the Cartier statement and the map `ψ`
   (§2.4), the restricted Verschiebung statement (§3.5(e)), and Lang's theorem over a strictly henselian
-  ring, which it adds to ReductiveGroupsPartII Layer RG2.3 as its Addition 3;
+  ring, which it adds to ReductiveGroupsPartII as §RG2.3.11;
 - CrystalsAndSyntomicWindowsPartIII: the convention of good test rings;
 - CrystalsAndSyntomicWindowsPartIV: models with their index sets (§2.3(c)), the display matrix over the
   frame of a Frobenius lift (§3.4(d)), and packages of a model, their laws and the three-term complex
@@ -1392,8 +1390,8 @@ It leaves to named roadmaps:
   fibre sequence over a finite field), the goodness of étale frames over a finite field, which this
   roadmap does not state;
 - SchemeAndStackFoundations: Godement cochains on the small étale site and étale direct images along
-  integral morphisms (the two sections RankGapsOnThickCrosses adds to its Layer 2), finite pushforward
-  (§2.11) and the comparison of quasi-coherent cohomology across topologies (§2.10);
+  integral morphisms (§§2.28 and 2.27, which RankGapsOnThickCrosses adds to its Layer 2), finite
+  pushforward (§2.11) and the comparison of quasi-coherent cohomology across topologies (§2.10);
 - HabiroRings: lifting étale algebras along any quotient and completing the lift (§§0.2, 0.4).
 
 This roadmap does not prove the tail hypothesis for particular families of conditions, and does not
@@ -1497,8 +1495,8 @@ two ends of `𝔾_m` and the Laurent structure of `G_c` and `L_c`.
   henselisation, adic lifts and their uniqueness, and the unit `p`-basis `T` of the Laurent rings.
 - §2.4: the Cartier statement (Cart), with clause (5) and the map `x ↦ x − L(x^(p))`.
 - §3.5(e): the restricted Verschiebung statement (RV).
-- Its Addition 3 to ReductiveGroupsPartII Layer RG2.3, in the case `𝔾_aⁿ`: over a strictly henselian
-  local ring with `p = 0`, `x ↦ x − L·x^(p)` is onto for every square matrix `L`.
+- The section it adds to ReductiveGroupsPartII, §RG2.3.11, in the case `𝔾_aⁿ`: over a strictly
+  henselian local ring with `p = 0`, `x ↦ x − L·x^(p)` is onto for every square matrix `L`.
 
 ### From TauCetiRoadmap.CrystalsAndSyntomicWindowsPartIII
 
@@ -1537,10 +1535,10 @@ two ends of `𝔾_m` and the Laurent structure of `G_c` and `L_c`.
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
 - §2.6, §2.10 (`quasiCoherent_topology_comparison`): with the Tau Ceti declaration above, (QC).
-- §2.11 (`finite_pushforward_exact`) and the section *Étale direct images along integral morphisms:
-  exactness, geometric lifts and stalks* that RankGapsOnThickCrosses adds to Layer 2
+- §2.11 (`finite_pushforward_exact`) and §2.27, *Étale direct images along integral morphisms:
+  exactness, geometric lifts and stalks*, which RankGapsOnThickCrosses adds to Layer 2
   (`finite_pushforward_stalk`): integral base change.
-- The section *Godement cochains on the small étale site* that RankGapsOnThickCrosses adds to Layer 2:
+- §2.28, *Godement cochains on the small étale site*, which RankGapsOnThickCrosses adds to Layer 2:
   `etaleGodement_cohomology`, `etaleGodement_functorial` (strict functoriality),
   `etaleGodement_structureSheaf`.
 
@@ -1553,10 +1551,9 @@ two ends of `𝔾_m` and the Laurent structure of `G_c` and `L_c`.
 
 ### From TauCetiRoadmap.ReductiveGroupsPartII
 
-- Layer RG2.3, the section on Lang's theorem over a strictly henselian ring that
-  CrystalsAndSyntomicWindowsPartII adds as its Addition 3, at the end of that layer (after
-  §RG2.3.10); it contains §RG2.3.7(a), Lang's theorem over an algebraic closure of a finite field, as
-  a case (after `x ↦ x⁻¹`).
+- §RG2.3.11, Lang's theorem over strictly henselian rings, which CrystalsAndSyntomicWindowsPartII adds
+  at the end of Layer RG2.3 (after §RG2.3.10); it contains §RG2.3.7(a), Lang's theorem over an
+  algebraic closure of a finite field, as a case (after `x ↦ x⁻¹`).
 
 ## References
 
