@@ -733,7 +733,8 @@ In the conjugation ŜT̂Ŝ⁻¹, the last term is
     Z(T̂′)=κ⁻¹ Z(Ŝ) Z(T̂) Z(Ŝ)⁻¹.
 
 Also compute (ŜT̂)³=c∘Ŝ² from §0.1. On the vacuum torus let e_i be the
-solid torus whose core, oriented along α, carries the label i. The
+solid torus whose meridian is α and whose core, oriented along β,
+carries the label i. The
 boundary parametrization of the outgoing solid torus reverses its
 orientation, so its label enters the Hopf-link pairing dualized. With
 BraidedFusionAndModularData's unnormalized S̃_ij, the trace of the double
@@ -892,12 +893,14 @@ extension, normalized group cocycle and weighted-cobordism specialization.
 
 Use PivotalSpherical §§2.1, 3.1–3.4, 8.2–8.3, 10.1 for scalar traces,
 perfect split pairings and ribbon/pivotal structures. Use
-BraidedFusionAndModularData §§1.1, 2.1–2.2, 3.3 for categorical modularity,
-nonzero dimensions, Verlinde and Gauss identities at the stated field
-generality. The general-ring split projective input is explicit data of
-this roadmap, not inferred from a characteristic-zero field theorem. Use
-ConcreteFusionCategories §§2.1–2.2 for the semion's pointed braided
-category, ribbon twist and S matrix; only its anomaly computation is owned here.
+BraidedFusionAndModularData §§1.1, 2.1–2.2, 3.2–3.3 for categorical modularity,
+the cubic modular relation, nonzero dimensions, Verlinde and Gauss
+identities at the stated field generality. The general-ring split
+projective input is explicit data of this roadmap, not inferred from a
+characteristic-zero field theorem. Use
+ConcreteFusionCategories §§2.1–2.2 for the semion and ℤ/3 pointed braided
+categories, their ribbon twists and S matrices; only their anomaly computations
+are owned here.
 
 ### From DiagrammaticCoherence and ReshetikhinTuraevSurgeryInvariants
 
