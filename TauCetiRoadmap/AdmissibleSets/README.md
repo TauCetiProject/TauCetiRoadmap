@@ -400,12 +400,28 @@ of `α` are special cases; this is the generality in which the lemma is used for
 here.
 
 Route. First prove, without `KP`, that there is a formula `Λ(y, γ)` of the form `∃ w, ψ` with
-`ψ` in `Δ₀` such that for every limit
-`α > ω` and all `y, γ ∈ L_α`, `L_α ⊨ Λ(y, γ)` iff `γ` is an ordinal and `y = L_γ`. `Λ` says that
-there is a sequence `⟨L_ν : ν ≤ γ⟩` with unions at limits and each successor step given by the
-Gödel operations of §2.3 together with a witnessing satisfaction relation for `Def`; every clause
-is `Δ₀` in the witnesses. Correctness: a `Σ` formula true in the transitive set `L_α` is true
-(§1.2), and the true witnesses for `γ < α` lie in `L_{γ+ω} ⊆ L_α` since `α` is a limit. Then:
+`ψ` in `Δ₀` such that for every limit `α > ω` and all `y, γ ∈ L_α`, `L_α ⊨ Λ(y, γ)` iff `γ` is an
+ordinal and `y = L_γ`. `Λ` says that there is a sequence `⟨L_ν : ν ≤ γ⟩` with unions at limits
+and each successor step given by the Gödel operations of §2.3 together with a witnessing
+satisfaction relation for `Def`; every clause is `Δ₀` in the witnesses. Correctness has two
+halves. If a transitive set satisfies `Λ(y, γ)` then `y = L_γ`, since `ψ` is absolute (§1.2);
+this is the upward persistence used below. Conversely, the true witnesses `W(γ)` for `γ` lie in
+`L_{max(γ, ω)+n}` for some finite `n`, by induction on `γ`:
+
+- `γ ≤ ω`: `⟨L_m : m < ω⟩ = ⟨V_m : m < ω⟩` and the satisfaction relations of the finite levels
+  are definable over `L_ω = V_ω` (§2.1), so they lie in `L_{ω+1}`. The satisfaction relation of
+  a finite `L_m` is an infinite subset of `V_ω`, which is why the bound is not `L_{γ+ω}`.
+- `γ = δ + 1` with `δ ≥ ω`: the finite sequences of elements of `L_δ` are elements of `L_{δ+3}`,
+  so the restriction of satisfaction for `L_δ` to formulas of depth `≤ m` is definable over
+  `L_{δ+j}` for a finite `j` that does not depend on `m`. Being such a restriction is `Δ₀` in
+  the witnesses, so the sequence of restrictions, its union and `L_{δ+1} = Def(L_δ)` are
+  elements of `L_{δ+k}` for a fixed finite `k`, and `W(γ) ∈ L_{δ+n+k}` when `W(δ) ∈ L_{δ+n}`.
+- `γ > ω` a limit: then `γ ≥ ω·2`, so by induction `W(ν) ∈ L_γ` for every `ν < γ`, and `Λ` is
+  correct over `L_γ` for `ν < γ`. Hence `⟨L_ν : ν < γ⟩` and the satisfaction relations of
+  these levels are definable over `L_γ` by `Λ` itself; they lie in `L_{γ+1}`, and
+  `W(γ) ∈ L_{γ+2}`.
+
+Since `α > ω` is a limit, `α ≥ ω·2`, so `L_{max(γ, ω)+n} ⊆ L_α` for every `γ < α`. Then:
 
 1. `X` is extensional, since `L_α` satisfies `∃ z, z ∈ x ↔ z ∉ y` for distinct `x, y ∈ X`;
    let `π : X → M` be the collapse (§1.6). Being an ordinal is `Δ₀`, so `π` maps the ordinals
