@@ -1,0 +1,63 @@
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.Layer10"
+from_fp = "f3e1fdfdc873"
+to_fp = "6bd285736597"
+fp_rule = 1
+kind = "strengthened"
+note = "Layer 10 gains the required sections 10.8 and 10.9."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.10.1"
+from_fp = "dcdeebd354fe"
+to_fp = "2f523f58b901"
+fp_rule = 1
+kind = "editorial"
+note = "The Dependencies sentence added to Layer 10 is scoped to sections 10.8-10.9; this section keeps its own Needs line and what it must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.10.2"
+from_fp = "2ba8b3f48678"
+to_fp = "75c73219733f"
+fp_rule = 1
+kind = "editorial"
+note = "The Dependencies sentence added to Layer 10 is scoped to sections 10.8-10.9; this section keeps its own Needs line and what it must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.10.3"
+from_fp = "37a2f6780b11"
+to_fp = "f27ae481477c"
+fp_rule = 1
+kind = "editorial"
+note = "The Dependencies sentence added to Layer 10 is scoped to sections 10.8-10.9; this section keeps its own Needs line and what it must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.10.4"
+from_fp = "2248cd77eee3"
+to_fp = "fff1c4f4a4a1"
+fp_rule = 1
+kind = "editorial"
+note = "The Dependencies sentence added to Layer 10 is scoped to sections 10.8-10.9; this section keeps its own Needs line and what it must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.10.5"
+from_fp = "003b4619cee5"
+to_fp = "d0dcc609fb03"
+fp_rule = 1
+kind = "editorial"
+note = "The Dependencies sentence added to Layer 10 is scoped to sections 10.8-10.9; this section keeps its own Needs line and what it must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.10.6"
+from_fp = "fca0c5f8e27e"
+to_fp = "281431d4942a"
+fp_rule = 1
+kind = "editorial"
+note = "The Dependencies sentence added to Layer 10 is scoped to sections 10.8-10.9; this section keeps its own Needs line and what it must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.10.7"
+from_fp = "eeb26c1927ad"
+to_fp = "710508e72b90"
+fp_rule = 1
+kind = "editorial"
+note = "The Dependencies sentence added to Layer 10 is scoped to sections 10.8-10.9; this section keeps its own Needs line and what it must prove is unchanged."
