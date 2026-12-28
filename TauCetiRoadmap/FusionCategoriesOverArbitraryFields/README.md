@@ -197,7 +197,17 @@ to carry a semilinear action and descent, and derives semisimplicity of the exte
 separability of `L/K`; the extension `k → K` here is arbitrary. Neither separability nor a
 split unit is required for the scalar-Hom construction or its additive universal property.
 Perfectness, or separability of the simple endomorphism algebras, enters the semisimplicity
-assertion.
+assertion. That section cites this one for the arbitrary-extension statement.
+
+The same construction has a third specification, the module-object model of
+[TannakianCategories](../TannakianCategories/README.md) §4.1: for a finite-dimensional
+commutative `k`-algebra `A`, the category of pairs `(X, α : A → End X)`, with
+`A ⊗ₖ Hom(X,Y) ≅ Hom(iX, iY)`, which is a tensor category over a finite separable extension.
+That roadmap owns scalar extension of tensor categories in its sense, and
+TensorGroupActionsAndEquivariantization §5.1 proves the two models agree for abelian
+categories and a finite separable extension. Neither its hypotheses nor its conclusion is used
+here: `K/k` is an arbitrary field extension, not assumed finite or separable, and Layers 0–2
+do not assume `End(1) = k`.
 
 ### 2.2 Splitting a simple object
 
@@ -369,9 +379,15 @@ with RealSurfacePeriodIndex; §4.1 owns only its two-power consequence.
 TensorGroupActionsAndEquivariantization §§5.1 and 5.5(c) are the comparison
 for finite Galois semilinear actions and simple-orbit descent. The comparisons in §§2.1–2.2
 separate the arbitrary-extension construction from its finite Galois specialization and
-separate split from nonsplit multiplicities. Which roadmap owns the scalar-Hom construction
-and its universal property is a reviewer decision that is still open; this roadmap keeps its
-arbitrary-extension statement until it is made.
+separate split from nonsplit multiplicities. Those two sections cite this roadmap in return,
+so that neither states the construction without the other. Which of the two owns the
+scalar-Hom construction and its universal property is a reviewer decision that is still open;
+this roadmap keeps its arbitrary-extension statement until it is made.
+
+TannakianCategories Layer 4 owns modules in a tensor category and scalar extension of tensor
+categories in its sense, along a finite separable extension or for Tannakian categories. That
+model is cited as the boundary in §2.1 and is not consumed: it assumes a finite-dimensional
+commutative algebra and a split unit, and neither assumption is available here.
 
 PresentationsOfMonoidalCategories keeps the split F- and R-matrix theory. Nonsplit presentations
 need bimodules over the endomorphism division algebras. TensorMoritaAndCentres and

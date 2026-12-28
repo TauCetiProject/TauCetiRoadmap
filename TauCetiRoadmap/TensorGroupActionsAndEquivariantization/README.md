@@ -919,6 +919,11 @@ fully faithful because Hom_(D_(L))(L ⊗_K X,L ⊗_K Y) ≅ Hom_D(X,Y) ⊗_K L. 
 separable: the separability idempotent splits the action map L ⊗_K X → X by a morphism of L-modules. No condition on End(1) or on lengths is needed. So D_L
 is the scalar extension of TannakianCategories §4.1 when D is a tensor category in the sense of that roadmap.
 
+FusionCategoriesOverArbitraryFields §2.1 specifies the same extension of scalars on Hom spaces, for an arbitrary
+extension of fields and without assuming a split unit, and compares itself with this section. The semilinear action,
+the finite Galois hypothesis and everything the rest of this layer derives from them are this roadmap's. Which of the
+two owns the construction and its universal property is open.
+
 **Checks.**
 
 - Rep_ℝ(C₃) has two simple objects, and its extension to ℂ has three: the
@@ -1081,6 +1086,11 @@ m is the index of the class of c in Br(L/L^H).
 For linear actions §1.2 uses representations of a central extension of the
 stabilizer with scalars acting linearly; here scalars do not commute with u_h, and
 the crossed product replaces the twisted group algebra.
+
+FusionCategoriesOverArbitraryFields §§2.2–2.3 compare the multiplicity m of (c) with the Wedderburn decomposition of
+L ⊗_k End(S) over a perfect base field, in the other direction along the same Galois extension. Both indices in
+m=ind(Δ)/ind(D) are taken over the centre of the algebra, so ind(D)=1 says that D is commutative and not that S is
+split; the first Check below is a nonsplit simple with ind(D)=1.
 
 *Proof sketch.* First reduce to H=Γ by a relative induction; §1.1 induces only from the trivial subgroup. For (X,u) over the orbit of S, the
 S-isotypic summand X_S has the restricted action of H, and X=⊕ u_g(T_g(X_S)) over representatives g of the left cosets gH. Conversely, for an
