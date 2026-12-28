@@ -676,7 +676,9 @@ Mathlib linear endomorphisms, finite sums and bases.
 Source: Andersen–Ueno Definition 4.1 and the composite preceding it;
 §7's definition of E, Lemma 7.2 and the pentagon calculation proving E≠0.
 The source's displayed coordinate composite has inconsistent output
-indices; the typed maps above determine the intended spaces.
+indices; the typed maps above determine the intended spaces. On p. 14 the
+tangent-direction set of the second factorization component Σ̃″ is
+printed Ṽ′=V∪{v″}; it is Ṽ″, as used in Σ̃″=(Σ̃″,P̃″,Ṽ″).
 
 ### 5.3 Annulus invertibility and Dehn-twist reconstruction
 
@@ -730,19 +732,39 @@ In the conjugation ŜT̂Ŝ⁻¹, the last term is
     ŜT̂Ŝ⁻¹=c∘T̂′,
     Z(T̂′)=κ⁻¹ Z(Ŝ) Z(T̂) Z(Ŝ)⁻¹.
 
-Also compute (ŜT̂)³=c∘Ŝ² from §0.1. On the vacuum torus, identify
-Z(Ŝ_AU) with the normalized categorical S-matrix by the Hopf-link
-pairing of the two solid tori, in the basis with S_0i=d_i/D.
+Also compute (ŜT̂)³=c∘Ŝ² from §0.1. On the vacuum torus let e_i be the
+solid torus whose core, oriented along α, carries the label i. The
+boundary parametrization of the outgoing solid torus reverses its
+orientation, so its label enters the Hopf-link pairing dualized. With
+BraidedFusionAndModularData's unnormalized S̃_ij, the trace of the double
+braiding, and H=S̃/D, prove
+
+    Z(Ŝ_AU)_(i,j)=S̃_(i*,j)/D,    that is,    Z(Ŝ_AU)=H⁻¹.
+
+Since S̃_(i*,j*)=S̃_(i,j), dualizing the other label gives the same
+matrix; H⁻¹=H only when every label is self-dual. The forward twist forces
+the inverse: Z(T̂)=T=diag(θ_i) and (ŜT̂)³=c∘Ŝ² give
+(Z(Ŝ_AU)T)³=κZ(Ŝ_AU)², while BraidedFusionAndModularData §3.2's
+(S̃T⁻¹)³=Δ−S̃², stated with the inverse twist, is equivalent to
+(H⁻¹T)³=κH⁻². No central scalar turns H into H⁻¹. Row 0 and column 0 of
+H and H⁻¹ agree, equal to d_i/D, so the vacuum normalization S_0i=d_i/D
+and the entries S_(j*,0) of the coordinate formula do not depend on
+this choice.
 
 Keep the endomorphism at L distinct from the changes of Lagrangian in the
 source's sewing comparison. Follow Andersen–Ueno's proof of Theorem 1.1:
 transport the weight-zero endomorphism at Θ^α by the cut identification
-f_α to obtain S(λ)⁻¹. Use that inverse identification in deriving the
+f_α to obtain S(λ)⁻¹. The composition identity displayed on p. 19 has a
+map (Θ^α,λ)→(Θ^β,λ) on its left and a composite with domain (Θ^β,λ) on
+its right; read it as the endomorphism of (Θ^α,λ) given by
+Id:(Θ^β,λ)→(Θ^α,λ) after S:(Θ^α,λ)→(Θ^β,λ), which is what p. 20
+transports. Use that inverse identification in deriving the
 ordered formula for S(λ) above. When expressing the second twist by
 conjugation in this derivation, use the displayed κ⁻¹ factor in Z(T̂′).
 
 *Needs:* §§0.1, 1.3, 3.3–3.4, 5.2–5.3;
 TauCetiRoadmap.GeometricTopology §9.3.8;
+TauCetiRoadmap.BraidedFusionAndModularData §3.2;
 Mathlib finite sums, matrix entries and equality of linear maps.
 
 Source: Andersen–Ueno, arXiv:math/0611087v1, Remark 2.2 and
@@ -787,27 +809,38 @@ Retain the normalization of S_0i=d_i/D. Compute the semion rank and anomaly
 of §3.4, the effect of increasing weight by one, and both separating and
 nonseparating sewing with the respective factors of §4.3. On the
 one-holed torus test the boundary-twist relation and the lifts of §5.4.
-For the semion, put
+Write X=Z(Ŝ_AU)=H⁻¹ as in §5.4. For the semion, put
 
     H=(1/√2) [[1,1],[1,−1]],    T=diag(1,i),    κ=(1+i)/√2.
 
-On the vacuum torus check
+Here H⁻¹=H. On the vacuum torus check
 
-    Z(T̂′)=κ⁻¹HTH⁻¹,    T⁻¹(κ⁻¹HTH⁻¹)⁻¹T⁻¹=H=Z(Ŝ_AU),
-    (HT)³=κH².
+    Z(T̂′)=κ⁻¹XTX⁻¹,    T⁻¹(κ⁻¹XTX⁻¹)⁻¹T⁻¹=X,
+    (XT)³=κX².
 
 Here the factor κ in the cubic relation comes from the central
 weight in (ŜT̂)³=c∘Ŝ². Equivalently, the conjugate of T̂ differs
-from the weight-zero second twist by c.
-Use the braided pointed category of the metric group (ℤ/2,q), q(s)=i,
-constructed in ConcreteFusionCategories §§2.1–2.2. From its supplied
-dimensions (1,1), twist (1,i) and S matrix [[1,1],[1,−1]], compute D,
-Δ± and κ here. Do not reconstruct its abelian cocycle, pentagon, hexagon
-or ribbon structure in this roadmap. These checks use the supplied actual
-category and maps, not arbitrary matrices that happen to satisfy a modular relation.
+from the weight-zero second twist by c. The semion cannot distinguish H
+from H⁻¹, so also check a non-self-dual case. For the pointed category of
+(ℤ/3,q), q(a)=ω^(a²) with ω=exp(2πi/3), the supplied dimensions are 1,
+the twist is T=diag(1,ω,ω) and the unnormalized S matrix is
+b_q(a,b)=ω^(2ab). Thus D=√3, Δ±=±i√3, κ=i and H_(a,b)=ω^(2ab)/√3,
+with H²=C for the charge conjugation C(a)=−a. Check
+
+    (HT)³=iI≠iC=κH²,    (H⁻¹T)³=iC=κH⁻²,
+    T⁻¹(κ⁻¹HTH⁻¹)⁻¹T⁻¹=H⁻¹≠H,
+
+so X=H⁻¹, whose (1,1) entry is ω/√3, whereas H has ω²/√3.
+Use the braided pointed categories of the metric groups (ℤ/2,q), q(s)=i,
+and (ℤ/3,q) above, constructed in ConcreteFusionCategories §§2.1–2.2.
+From the supplied dimensions, twists and S matrices, such as (1,1),
+(1,i) and [[1,1],[1,−1]] for the semion, compute D, Δ± and κ here.
+Do not reconstruct their abelian cocycles, pentagons, hexagons or ribbon
+structures in this roadmap. These checks use the supplied actual
+categories and maps, not arbitrary matrices that happen to satisfy a modular relation.
 
 *Needs:* §§2.5, 3.3–3.4, 4.3, 5.4–5.5;
-TauCetiRoadmap.BraidedFusionAndModularData §2.2;
+TauCetiRoadmap.BraidedFusionAndModularData §§2.2, 3.2;
 TauCetiRoadmap.ConcreteFusionCategories §§2.1–2.2;
 TauCetiRoadmap.PivotalSpherical §8.1;
 Mathlib finite-dimensional linear algebra and complex arithmetic.
