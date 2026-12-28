@@ -863,7 +863,7 @@ the image of `1 − Φ`, so `deg_k` induces `deg` on `H²(W)`; `deg` vanishes on
 (e) This is the case `U = U_p` of ArithmeticGaloisDuality §R02.4.10 (a trace on compactly supported `H³`
 of `𝔾_m` on an open curve), read through this dictionary. `U_p` is `ℙ¹` over `𝔽_p` without the points
 `0` and `∞`, both of degree one (NeronModelsAndHeights §1.1 (b)), so the greatest common divisor of the
-degrees is `1`, and `Pic(Spec G_k) = 0` (1.5 (b), (c)). The completions at `0` and `∞` are `L_p` through
+degrees is `1`. The completions at `0` and `∞` are `L_p` through
 `ι_0` and `ι_∞`, the order at `∞` in the parameter `1/T` being `ord_∞` of the Conventions. With the
 Godement complexes as that section's choice of complexes, its fibre `RΓ_c(U_p, 𝔾_m)` is the compact
 complex of `GM_p`, the complexes of the pocket computing `CategoryTheory.Sheaf.H`
@@ -1205,7 +1205,7 @@ with the invariant map on `H³_c(G_(F,S), μ_m)`), §R02.2.1 and §D7.5, for the
   *Arithmetic Duality Theorems*, II, Theorem 3.1 and Corollary 3.3, p. 177). Used in 2.14 for `U = U_p`
   and a prime `ℓ ≠ p`.
 - **§R02.4.10, a trace on compactly supported `H³` of `𝔾_m` on an open curve.** For `U = X ∖ {x_1, …, x_r}`
-  (`r ≥ 1`) a smooth geometrically connected affine curve over `𝔽_q` with `H¹(U_k̄, 𝔾_m) = 0`, compact
+  (`r ≥ 1`) a smooth geometrically connected affine curve over `𝔽_q`, compact
   support of `𝔾_m` defined as the fibre over the complete local fields, `W` the fibre of `1 − φ` on its
   geometric analogue and `h` the base-change map: `h/n` is a quasi-isomorphism for every `n ≥ 1`, and
   there is an additive `tr : H³_c(U, 𝔾_m) → ℚ/ℤ` with `tr(cup_n(∂u)) = (Σ_i deg(x_i)·ord_i(u_i))/n` for every
