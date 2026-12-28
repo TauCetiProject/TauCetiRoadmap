@@ -95,21 +95,23 @@ coordinate form of the formal library (3.4) and over every base of characteristi
   with the clause and the subject used; they name AbelianDualityAndLiftingPartII with the subject used
   and refer to the Dependencies of their layer for its ids; the other roadmaps are cited there by id
   directly.
-  Statements of the family that have their homes in other roadmaps are cited at those homes by layer
-  and title: the tangent modules of
-  a group scheme over a base, at the end of SchemeAndStackFoundations Layer 3; the Lie bundle of a smooth
-  group scheme, at the end of NeronModelsAndSemistableAbelianVarieties Layer 1; weak completeness
-  relative to a subring, at the end of AdicSpacesPartIV Layer F1; and the henselian property of rings
-  weakly complete over a subring, at the end of PadicDifferentialEquationsAndRigidCohomology Layer RD.3.
-  The first two are stated by AbelianDualityAndLifting and NeronModelsAndHeights, the last two by
-  AbelianDualityAndLiftingPartII. Its §1.1(a) takes from the third the definitions (linear growth,
-  sums, weak completeness relative to a subring, the weak completion, dagger-finite rings) and proves
-  its clauses (i)–(v); the facts of clause (a) of the third that this roadmap uses (the quotients of the
-  weak completion modulo `pⁿ`, its weak completeness, the unique extension of ring maps, the regularity
-  of `p` on it, the units `1 − pa` and the integral clause) are cited at the third directly. Its §3.5(d)
-  derives from the fourth that maps from smooth algebras lift along surjections out of weakly complete
-  rings whose kernel lies in the radical of `pR`, and its §2.3(a) shows that such a surjection has a
-  henselian kernel; this roadmap cites the fourth through those two clauses.
+  Statements of the family that have their homes in other roadmaps are cited at those homes, on the
+  lines of needs by layer and title: the Lie bundle of a smooth group scheme, at the end of
+  NeronModelsAndSemistableAbelianVarieties Layer 1 (its §1.13, the id that the routes, the Dependencies
+  and the supplier contracts give), stated by NeronModelsAndHeights; weak completeness relative to a
+  subring, at the end of AdicSpacesPartIV Layer F1; and the henselian property of rings weakly complete
+  over a subring, at the end of PadicDifferentialEquationsAndRigidCohomology Layer RD.3, the last two
+  stated by AbelianDualityAndLiftingPartII. Its §1.1(a) takes from the second the definitions (linear
+  growth, sums, weak completeness relative to a subring, the weak completion, dagger-finite rings) and
+  proves its clauses (i)–(v); the facts of clause (a) of the second that this roadmap uses (the quotients
+  of the weak completion modulo `pⁿ`, its weak completeness, the unique extension of ring maps, the
+  regularity of `p` on it, the units `1 − pa` and the integral clause) are cited at the second directly.
+  Its §3.5(d) derives from the third that maps from smooth algebras lift along surjections out of weakly
+  complete rings whose kernel lies in the radical of `pR`, and its §2.3(a) shows that such a surjection
+  has a henselian kernel; this roadmap cites the third through those two clauses. The identification of
+  the tangent module of a group scheme over a base with the dual of its pulled-back invariant
+  differentials, naturally in the base, is cited at FunctorOfPoints §5.1 and JetSchemesAndArcSpaces
+  §5.2.
 - **Numbering.** A citation `§N` of this roadmap by the other roadmaps of the family is the section with
   minor id `N`, clause letters and numerals kept: `§1` is 1.1, `§2` is 1.2, `§3` is 2.3 and `§4` is 3.4,
   so that `§1(f)(ii)` is 1.1(f)(ii), `§3(h)` is 2.3(h) and `§4(a)` is 3.4(a); `§4(c)` is 1.5. The sections
@@ -674,8 +676,8 @@ WeakCompletion/LiftPoint.lean: WC.smooth_lift_point, WC.smooth_lift_agp, WC.smoo
 WC.smooth_lift_uve; NumberTheory/Transcendence/PeriodRelations/LocalMotives/Pair/AffineLift.lean for
 the device.)
 
-*Needs:* (j); Mathlib `Algebra.Smooth`; SchemeAndStackFoundations Layer 4 (its section on Jouanolou's
-device); AdicSpacesPartIV Layer F1 (its section on weak completeness relative to a subring: the units
+*Needs:* (j); Mathlib `Algebra.Smooth`; SchemeAndStackFoundations §4.27 (Jouanolou's device);
+AdicSpacesPartIV Layer F1 (its section on weak completeness relative to a subring: the units
 `1 − pa`); and the sections of AbelianDualityAndLiftingPartII that the Dependencies of this layer list
 for this clause (universal vector extensions, henselian surjections, and lifting along surjections out
 of weakly complete rings).
@@ -699,8 +701,8 @@ AbelianDualityAndLiftingPartII §§2.3(a) and 3.5(d).
   lifts to a unit of `ℤ_5`; along the pair `(ℤ, (5))`, which is not henselian, the point `2` of
   `𝔾_m(𝔽_5) = 𝔽_5^×` has no lift, the units `±1` of `ℤ` reducing to `1` and `4`.
 
-*Needs:* Mathlib `HenselianRing`, `Algebra.Smooth`; SchemeAndStackFoundations §0.14;
-SchemeAndStackFoundations Layer 4 (its section on Jouanolou's device); and the section of
+*Needs:* Mathlib `HenselianRing`, `Algebra.Smooth`; SchemeAndStackFoundations §§0.14 and 4.27 (the
+lifting of smooth algebras along henselian pairs and Jouanolou's device); and the section of
 AbelianDualityAndLiftingPartII that the Dependencies of this layer list for this clause (universal vector
 extensions).
 
@@ -948,11 +950,12 @@ exists, indexed by `{1, …, d}` where `d` is the rank of `Tan_s G` for any `s` 
 T2: base change of tangent modules: for `G` smooth over `Spec k`, `s : k → R` and `φ : R → R′`, `Tan_s G`
 is finite projective over `R` and the semilinear map `Tan_s G → Tan_(φ∘s) G` of
 AbelianDualityAndLifting §1.1(g) induces `R′ ⊗_R Tan_s G ≅ Tan_(φ∘s) G`, because `Tan_s G` is, naturally
-in `R`, the module of sections over `Spec R` of the pullback of `Lie(G)` (AbelianDualityAndLifting
-§1.1(g), through the section on tangent modules of a group scheme over a base at the end of
-SchemeAndStackFoundations Layer 3) and `Lie(G)` is locally free of finite rank, compatibly with base
-change (the section on the Lie bundle of a smooth group scheme at the end of
-NeronModelsAndSemistableAbelianVarieties Layer 1); applied with `(R, s) = (k, id)`. (OAI26lib,
+in `R`, the module of sections over `Spec R` of the pullback of `Lie(G)`, that is `Hom_R(s^*ω_G, R)`
+(FunctorOfPoints §5.1, its comparison with the sheaf of differentials at the zero point over `s`, gives
+the `R`-linear identification; JetSchemesAndArcSpaces §5.2 with `m = 0`, by which the kernel of
+`J_1 G → G` is the vector group of `ω_G`, gives it naturally in the base) and `ω_G` and `Lie(G)` are
+locally free of finite rank, compatibly with base change (NeronModelsAndSemistableAbelianVarieties
+§1.13); applied with `(R, s) = (k, id)`. (OAI26lib,
 CrystallineCohomology/TanI.lean: tanI,
 tanI_injective, tan_exact, tan_surjective; CrystallineCohomology/Coord.lean: Coord;
 CrystallineCohomology/TanBasis.lean: TanBasis, basis; CrystallineCohomology/TanBasisLift.lean:
@@ -962,11 +965,11 @@ exists_from_global, exists_tanBasis, exists_tanBasis_of_finrank; LieAlgebras/BC.
 - For an elliptic curve (`n = 1`), `Tan_s E` is free of rank `2` with coordinates `(Lie, vector)`, and
   `i(εv)` has coordinates `(0, v)`; the block convention matches the matrices `D` and `E` of 1.1(l).
 
-*Needs:* (a); AbelianDualityAndLifting §1.1 (clause (g): tangent modules); SchemeAndStackFoundations
-Layer 3 (its section on tangent modules of a group scheme over a base);
-NeronModelsAndSemistableAbelianVarieties Layer 1 (its section on the Lie bundle of a smooth group
-scheme); and the section of AbelianDualityAndLiftingPartII that the Dependencies of this layer list for
-this clause (vector extensions with coordinates).
+*Needs:* (a); AbelianDualityAndLifting §1.1 (clause (g): tangent modules); FunctorOfPoints §5.1 (the
+comparison of tangent spaces with the sheaf of differentials); JetSchemesAndArcSpaces §5.2 (the kernel
+of `J_1 G → G` as the vector group of `ω_G`); NeronModelsAndSemistableAbelianVarieties Layer 1 (its
+section on the Lie bundle of a smooth group scheme); and the section of AbelianDualityAndLiftingPartII
+that the Dependencies of this layer list for this clause (vector extensions with coordinates).
 
 **(h) The map `pc`.** Let `F̃r : (E, s) → (E, t)` be the lift (e) of `Fr`. For `x ∈ E(s)`, define
 `pc(x) ∈ Rⁿ` by `i(pc x) = E(Frob)(x) − F̃r(R)(x)` in `E(t)` (the right side lies in the kernel of `q`,
@@ -1026,10 +1029,10 @@ AbelianDualityAndLiftingPartII §1.1 (clause (c)); 2.3(d) uses AbelianDualityAnd
 (clauses (b) and (c)); 2.3(e) uses clause (d) of its section and AbelianDualityAndLiftingPartII §1.2
 (clause (c)); 2.3(f) uses DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1 and
 AbelianDualityAndLiftingPartII §1.2 (clause (c)); 2.3(g) uses AbelianDualityAndLifting §1.1 (clause
-(g)), SchemeAndStackFoundations Layer 3 (its section on tangent modules of a group scheme over a base),
-NeronModelsAndSemistableAbelianVarieties Layer 1 (its section on the Lie bundle of a smooth group
-scheme) and AbelianDualityAndLiftingPartII §1.2 (clause (b)), and its Check also uses 1.1(l); 2.3(h)
-uses 1.5; 2.3(i) uses AbelianDualityAndLifting §3.5 (clause (a)) and
+(g)), FunctorOfPoints §5.1 (the comparison with the sheaf of differentials), JetSchemesAndArcSpaces
+§5.2 (the kernel of `J_1 G → G`), NeronModelsAndSemistableAbelianVarieties §1.13 (the Lie bundle of a
+smooth group scheme) and AbelianDualityAndLiftingPartII §1.2 (clause (b)), and its Check also uses
+1.1(l); 2.3(h) uses 1.5; 2.3(i) uses AbelianDualityAndLifting §3.5 (clause (a)) and
 AbelianDualityAndLiftingPartII §1.2 (clause (c)).
 
 ## Layer 3: The Artin–Schreier sequence
@@ -1400,11 +1403,11 @@ Cited and not restated:
   2.3(a) and 3.5(d).
 - The Laurent rings over `𝔽_p`, coefficient maps and the end maps, with the injectivity of the end maps
   and their commutation with coefficient maps: NeronModelsAndHeights §1.1(a).
-- Tangent modules of a group scheme over a base as homomorphisms out of `ω_G`, with base change: the
-  section on them at the end of SchemeAndStackFoundations Layer 3, stated by AbelianDualityAndLifting.
-  Lie bundles of smooth group schemes are locally free and commute with base change: the section on the
-  Lie bundle of a smooth group scheme at the end of NeronModelsAndSemistableAbelianVarieties Layer 1,
-  stated by NeronModelsAndHeights.
+- Tangent modules of a group scheme over a base as homomorphisms out of `ω_G`, naturally in the base:
+  FunctorOfPoints §5.1 (the comparison with the sheaf of differentials) and JetSchemesAndArcSpaces §5.2
+  (the kernel of `J_1 G → G` is the vector group of `ω_G`). Lie bundles of smooth group schemes are
+  locally free and commute with base change: NeronModelsAndSemistableAbelianVarieties §1.13, stated by
+  NeronModelsAndHeights.
 - The quotients modulo `pⁿ`, weak completeness, extension property and regularity of `p` of weak
   completions, the units `1 − pa` of weakly complete rings and the integral clause: clause (a) of the
   section on weak completeness relative to a subring at the end of AdicSpacesPartIV Layer F1, stated by
@@ -1515,9 +1518,10 @@ as comparisons (1.1, 1.1(h)), and so does the elementary unipotent group `U(M)` 
 - The Conventions and §1.1(a): commutative groups over a base (commutative group objects of `Over S`,
   separated and of finite type), their points over ring-valued points and Cartesian arrows; good
   projective groups are the projective abelian schemes (clause (a3)). §1.1(g): tangent modules
-  `Tan(G, s)`, their module structure, semilinear base change and linear maps from homomorphisms, with
-  the identification `Tan(G, s) ≅ Hom_R(s^*ω_G, R)` and its base change, which it takes from the section
-  on tangent modules of a group scheme over a base at the end of SchemeAndStackFoundations Layer 3.
+  `Tan(G, s)`, their module structure, semilinear base change and linear maps from homomorphisms, and
+  their comparison with the tangent space of FunctorOfPoints §5.1 at the zero point; the identification
+  `Tan(G, s) ≅ Hom_R(s^*ω_G, R)` naturally in `R` is taken from FunctorOfPoints §5.1 and
+  JetSchemesAndArcSpaces §5.2 (below).
 - §2.3: isogenies (finite, flat, surjective homomorphisms) and their degrees over a field.
 - §3.5(a): for `G` smooth over `S` with `p = 0` in `Γ(S, O_S)` and a Cartesian arrow along `F_S^n`, the
   Verschiebung `V` with `V∘F = pⁿ` and `F∘V = pⁿ`, natural, and the only homomorphism with `V∘F = pⁿ`
@@ -1568,15 +1572,28 @@ as comparisons (1.1, 1.1(h)), and so does the elementary unipotent group `U(M)` 
   quasi-projective over an affine scheme), there are a vector bundle `F` of rank `m` and an `F`-torsor
   `π : X̃ → X` with `X̃` affine, Zariski-locally on `X` the projection `U × 𝔸^m → U`; every morphism
   from an affine scheme to `X` lifts to `X̃`. Used by 1.2(i), (j).
-- The section on tangent modules of a group scheme over a base at the end of Layer 3, stated by
-  AbelianDualityAndLifting: `Tan(G, s) ≅ Hom_R(s^*ω_G, R)`, natural in `R` and compatible with base
-  change; for `G` smooth, the sections over `Spec R` of the pullback of `Lie(G)`. Used by 2.3(g).
+
+### From TauCetiRoadmap.FunctorOfPoints
+
+- §5.1: the tangent space of a functor of points at a point `x` over `A`, through the dual numbers
+  `A[ε]`, with its `A`-module structure; its comparison with the sheaf of differentials: for `X` over
+  `Spec R` and `x : Spec A → X`, the tangent space at `x` is `A`-linearly `Hom_A(x^*Ω_{X/R}, A)`. At the
+  zero point over `s` of a group `G` over `Spec k` it gives `Tan(G, s) ≅ Hom_R(s^*ω_G, R)`. Used by
+  2.3(g).
+
+### From TauCetiRoadmap.JetSchemesAndArcSpaces
+
+- §5.2: for a group scheme `G` over `S` with `ω_G = e^*Ω_{G/S}`, the kernel of `J_1 G → G` is
+  commutative and isomorphic, as a group scheme over `S`, to the vector group of `ω_G`, its points over
+  `T → S` being the elements of `G(T[u]/(u²))` over the unit of `G(T)` and forming
+  `Hom(ω_G ⊗ O_T, u·O_T)` with `u·O_T ≅ O_T`; so `Tan(G, s) ≅ Hom_R(s^*ω_G, R)` naturally in `R`. Used by
+  2.3(g).
 
 ### From TauCetiRoadmap.NeronModelsAndSemistableAbelianVarieties
 
-- The section on the Lie bundle of a smooth group scheme at the end of Layer 1, stated by
-  NeronModelsAndHeights: for a smooth group scheme `G` over `S`, `Lie(G)` is finite locally free of rank
-  the relative dimension and commutes with base change. Used by 2.3(g).
+- §1.13, stated by NeronModelsAndHeights: for a smooth group scheme `G` over `S`, `ω_G` and `Lie(G)` are
+  finite locally free of rank the relative dimension and their formation commutes with base change.
+  Used by 2.3(g).
 
 ### From TauCetiRoadmap.AdicSpacesPartIV
 
