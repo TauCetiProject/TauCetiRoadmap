@@ -773,9 +773,10 @@ locally free of the same rank: it is the Lie bundle `Lie(G/S)` of NeronModelsAnd
 
 (c) *Euler characteristic and volumes.* Let `B` be a base and `G` a commutative group over `X`.
 
-- For `G` smooth, `χ(G) = Σᶠ_i (−1)^i dim_k Hⁱ(X, Lie G) ∈ ℤ`, dimensions over the constant field `k`.
-  As in the formal library, an infinite-dimensional `Hⁱ` contributes `0` and a sum of infinite support
-  is `0`.
+- For `G` smooth, `χ(G)` is the Euler characteristic
+  `χ(X, Lie(G/X)) = Σᶠ_i (−1)^i dim_k Hⁱ(X, Lie G) ∈ ℤ` of NeronModelsAndSemistableAbelianVarieties
+  §1.13, dimensions over the constant field `k`. As in the formal library, an infinite-dimensional `Hⁱ`
+  contributes `0` and a sum of infinite support is `0`; over a base neither occurs (below).
 - For a place `v` (`G` need not be smooth), the *local volume* is
   `vol_v(G) = #G(κ(v)) / #Lie_v(G) ∈ ℚ`. Here `G(κ(v))` is the group of points of `G` over the
   `κ(v)`-point of `X` at `v`, `Lie_v(G)` is the tangent space of `G` at the origin over that point (the
@@ -935,7 +936,7 @@ This roadmap owns:
 - the invariant differentials `ω_G` of a commutative group over a scheme, smooth or not; for a smooth
   one, the functoriality, affine charts and dual-number clause of its Lie bundle, which is the Lie
   bundle of NeronModelsAndSemistableAbelianVarieties §1.13, where its local freeness, rank and base
-  change are stated; the Euler characteristic `χ(G)` and the volumes over a base (§3.4).
+  change are stated, as is its Euler characteristic `χ(G)`; the volumes over a base (§3.4).
 
 It leaves to named roadmaps:
 
@@ -1046,7 +1047,8 @@ used as stated at the pin.
 - §1.13 (the Lie bundle of a smooth group scheme): for a smooth group scheme `G` over any scheme `S`,
   `ω_G` and `Lie(G/S)` are finite locally free of rank the relative dimension along the unit section
   and commute with every base change, and for `S` proper over a field the cohomology of `Lie(G/S)` is
-  finite-dimensional and vanishes above the dimension of `S`; used in §3.4(b)–(c).
+  finite-dimensional and vanishes above the dimension of `S`, so that its Euler characteristic
+  `χ(S, Lie(G/S))` is an integer; used in §3.4(b)–(c).
 - §2.1 (the open identity model `M⁰ ⊂ M` over a connected Dedekind scheme) and §2.2 (the component
   group of a group scheme of finite type over a field), for §§2.2(a) and 2.3.
 - §2.10 (finite index of the sections of the identity component): over a connected Dedekind scheme the
