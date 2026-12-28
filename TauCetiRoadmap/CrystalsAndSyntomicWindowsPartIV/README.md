@@ -104,7 +104,9 @@ and the functoriality of its display (3.7).
   CrystalsAndSyntomicWindowsPartIII and AbelianDualityAndLiftingPartII are cited by the ids their
   headings carry. The family also cites a section by its minor id alone: `§N(x)` of such a roadmap is
   section `N` of the layer that holds it, with its clause letter (Part III `§4(c)` is
-  CrystalsAndSyntomicWindowsPartIII §4.4(c)).
+  CrystalsAndSyntomicWindowsPartIII §4.4(c)). The *Needs:* lines cite CrystalsAndSyntomicWindowsPartIII
+  by its ids and name the other three of these roadmaps without ids; the `### Dependencies` of each
+  layer list, section by section and clause by clause, the ids each section uses from all four.
 - **Numbering.** In that short form this roadmap's `§N` is its section with minor id `N`: `§1`, `§2`,
   `§3` and `§4` are 1.1, 2.2, 2.3 and 3.4, so that `§1(g)(iv)` is 1.1(g)(iv) and `§4(e)` is 3.4(e).
   Clause letters, numerals and the labels (S1)–(S13), (R1)–(R4), (L1)–(L7), (D1)–(D4), (M1)–(M3), (N)
@@ -342,9 +344,9 @@ reduce_jet.)
 
 *Needs:* Mathlib `RingHom.isLocalHom_iff_ker_le_jacobson`, `RingHom.map_det`, `Ring.mem_jacobson_iff`,
 `Ideal.isUnit_of_sub_one_mem_jacobson`, `Matrix.isUnit_iff_isUnit_det`, `DualNumber`; Tau Ceti
-`Matrix.isUnit_map_iff`, `Matrix.isUnit_det_one_add_smul`; CrystalsAndSyntomicWindows §§1.1(l), 1.2(a),
-2.3(a), 2.3(d), 2.3(e) and 2.3(g); CrystalsAndSyntomicWindowsPartII §1.2; AbelianDualityAndLiftingPartII
-§§1.1(a), 1.1(b), 1.1(c), 1.2(b) and 1.2(c).
+`Matrix.isUnit_map_iff`, `Matrix.isUnit_det_one_add_smul`; and the sections of CrystalsAndSyntomicWindows,
+CrystalsAndSyntomicWindowsPartII and AbelianDualityAndLiftingPartII that the Dependencies of this layer
+list for this section.
 
 ### 1.5 Uniqueness of initial shells
 
@@ -514,9 +516,9 @@ send_sp, send_jet, response, initial; for the cited notions Faint.lean, HasLog.l
   in `F_c(i(εw))` and the value `Lw` of the linear part of `F`; this pins `λ_f(0, w) = Lw`.
 
 *Needs:* 1.1; CrystalsAndSyntomicWindowsPartIII §§2.2(b), 2.2(c), 2.2(f), 4.4(a), 4.4(c), 4.4(d),
-4.4(e), 4.4(f) and 4.4(g); CrystalsAndSyntomicWindows §§1.2(i), 2.3(d), 2.3(e) and 2.3(g);
-CrystalsAndSyntomicWindowsPartII §1.1(c); AbelianDualityAndLiftingPartII §§1.1(a), 1.1(b), 1.2(b) and
-1.2(c).
+4.4(e), 4.4(f) and 4.4(g); and the sections of CrystalsAndSyntomicWindows,
+CrystalsAndSyntomicWindowsPartII and AbelianDualityAndLiftingPartII that the Dependencies of this layer
+list for this section.
 
 ### 2.3 Retracts and the initial shell of a model
 
@@ -588,8 +590,9 @@ lifting, summand, initial; WeakCompletion/WeakUniversality.lean: WeakUniversalit
 - `A = Spec k` (`n = 0`): `B = Spec R` with `j = r = id` is a model, and `H_m = 0`.
 - The model's base satisfies 1.1(a): `π` is a reduction, so `ker π = pR`.
 
-*Needs:* 1.1, 2.2; CrystalsAndSyntomicWindowsPartIII §§1.1 and 3.3(c); CrystalsAndSyntomicWindows
-§§2.3(a), 2.3(e) and 2.3(g); AbelianDualityAndLiftingPartII §§1.1(b) and 3.5(e).
+*Needs:* 1.1, 2.2; CrystalsAndSyntomicWindowsPartIII §§1.1 and 3.3(c); and the sections of
+CrystalsAndSyntomicWindows and AbelianDualityAndLiftingPartII that the Dependencies of this layer list
+for this section.
 
 ### Examples
 
@@ -950,9 +953,9 @@ AbelianSchemesAndArithmeticModuli §§A4.2, A4.6, A4.7 and A4.CR.7.2 (for the co
 `TauCeti.DeltaRing.IsFrobeniusLift`, `TauCeti.DisplayFrame.ofFrobeniusLift`,
 `TauCeti.DisplayFrame.isPFrame_ofFrobeniusLift`, `TauCeti.NormalPair`,
 `Submodule.NormalDecomposition`, `TauCeti.DisplayFrame.Tilde`, `TauCeti.DisplayFrame.tildeBasis`;
-CrystalsAndSyntomicWindowsPartIII §1.1; CrystalsAndSyntomicWindows §§1.1(l), 1.2(a), 2.3(a), 2.3(b),
-2.3(e), 2.3(g), 2.3(h) and 2.3(i); CrystalsAndSyntomicWindowsPartII §§1.1(c), 1.1(d) and 1.1(e);
-AbelianDualityAndLiftingPartII §§1.1(b) and 3.5(e).
+CrystalsAndSyntomicWindowsPartIII §1.1; and the sections of CrystalsAndSyntomicWindows,
+CrystalsAndSyntomicWindowsPartII and AbelianDualityAndLiftingPartII that the Dependencies of this layer
+list for this section.
 
 ### 3.6 Transport of the crystal between initial shells on one base
 
@@ -1007,8 +1010,8 @@ injective (3.4(b)(vi)); for `ins`, `u(vec(Dv)) = vec′(UDv) = vec′(D·D⁻¹U
   `Q(s) = 0` and `Q′(s) = ℤ/2`, of orders `1` and `2`, and no `u_s` is defined; at every test ring both
   are `0`.
 
-*Needs:* 1.5, 3.4; 2.3 (for the last Check only); CrystalsAndSyntomicWindows §1.1(c) (for the Checks
-only).
+*Needs:* 1.5, 3.4; 2.3 (for the last Check only); and, for the Checks only, the section of
+CrystalsAndSyntomicWindows that the Dependencies of this layer list for this section.
 
 ### 3.7 Functoriality of the display
 
@@ -1052,7 +1055,8 @@ with `φ^*[g] = [g′]` (1.1(b), 1.1(e)).
 - `g = p·id` gives `C = p·1`, a morphism of displays; `g = id` gives `C = 1`.
 
 *Needs:* 1.1, 3.4; FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII §§0.9, 0.11 and 0.12; Tau Ceti
-`TauCeti.DisplayFrame.Hom.ofFrobeniusLift`; CrystalsAndSyntomicWindows §2.3(b).
+`TauCeti.DisplayFrame.Hom.ofFrobeniusLift`; and the section of CrystalsAndSyntomicWindows that the
+Dependencies of this layer list for this section.
 
 ### Examples
 
