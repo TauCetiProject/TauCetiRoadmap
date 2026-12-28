@@ -4153,13 +4153,13 @@ number ring:
 By the Néron mapping property `M = j_*A` on the étale site of `U`. The localization description over a
 Dedekind scheme of finite type over `ℤ` (Layer 6, its section of that title), applied to `U`, gives that
 `H¹(U, M) → H¹(K, A)` is injective and maps the classes trivial at every `Spec κ(v)`, `v ∈ U`, bijectively
-onto `L_U(A)`; a class is trivial at `Spec κ(v)` if and only if its restriction to `Spec O^h_v` is `0` (the
-cohomology of henselian local rings with arbitrary coefficients, SchemeAndStackFoundations Layer 2).
-`H¹(O^h_v, G) = 0`: a `G`-torsor over the henselian `O^h_v` is an algebraic space
-(SchemeAndStackFoundations §1.15), smooth over `O^h_v`; its closed fibre is a torsor under the smooth
-connected `G_v` over the finite field `κ(v)` and has a rational point by Lang's theorem
-(ReductiveGroupsPartII §RG2.3.7; AbelianSchemesAndArithmeticModuliPartII §F5.1 for an abelian variety), and
-the point lifts (SchemeAndStackFoundations §0.14). The component sequence `0 → G → M → ⊕_v (i_v)_*Φ_v → 0`,
+onto `L_U(A)`. A class is trivial at `Spec κ(v)` if and only if its restriction to `Spec O^h_v` is `0`:
+restriction to `Spec κ(v)` factors through `Spec O^h_v`, and an `M`-torsor over the henselian `O^h_v` is an
+algebraic space (SchemeAndStackFoundations §1.15), smooth over `O^h_v` as `M` is, so a rational point of its
+closed fibre lifts to a section (SchemeAndStackFoundations §0.14). `H¹(O^h_v, G) = 0`: the closed fibre of a
+`G`-torsor is a torsor under the smooth connected `G_v` over the finite field `κ(v)`, has a rational point
+by Lang's theorem (ReductiveGroupsPartII §RG2.3.7; AbelianSchemesAndArithmeticModuliPartII §F5.1 for an
+abelian variety), and the point lifts in the same way. The component sequence `0 → G → M → ⊕_v (i_v)_*Φ_v → 0`,
 built over `U` as 6.4b builds it over a number ring (`G` is an open subgroup scheme of `M`, 2.1, and the
 quotient is supported at the finitely many `v` with `Φ_v ≠ 0`), gives the kernel of `H¹(U, G) → H¹(U, M)`
 as the cokernel of `M(U) = A(K) → ⊕_v Φ_v(κ(v))` and the exactness of
@@ -4173,8 +4173,7 @@ pp. 201–202; the local component
 calculation, I, Proposition 3.8, p. 46. *Needs:* 1.2, 1.8, 1.9, 1.10, 2.1, 2.2 and 6.4b; Layer 6 (its
 section on the localization description over a Dedekind scheme of finite type over `ℤ`);
 ReductiveGroupsPartII §RG2.3.7; AbelianSchemesAndArithmeticModuliPartII §F5.1; SchemeAndStackFoundations
-§§0.14 and 1.15; SchemeAndStackFoundations Layer 2 (its section on cohomology of henselian local rings
-with arbitrary coefficients).
+§§0.14 and 1.15.
 
 **Checks.**
 
@@ -4212,6 +4211,8 @@ ArithmeticGaloisRepresentations §§2.1–2.5, 3.1–3.7, 6.1–6.2,
 `A3`, `A4.4`; CrystallineCohomology CR.2.1, CR.2.3, CR.3.4;
 SmoothRepresentationsOfLocalGroups SR.5.2, `classical-llc-normalization`;
 Mathlib's Weierstrass reduction predicates and `IsPGroup` fixed-point theorems. Section 6.15 also uses `AbelianSchemesAndArithmeticModuli:A4.9–A4.10` and Mathlib's Krasner lemma `IsKrasner.krasner`.
+Section 6.16 also uses ReductiveGroupsPartII §RG2.3.7, AbelianSchemesAndArithmeticModuliPartII §F5.1 and
+SchemeAndStackFoundations §§0.14 and 1.15.
 
 ## Downstream consumers
 
@@ -4263,6 +4264,8 @@ Mathlib's Weierstrass reduction predicates and `IsPGroup` fixed-point theorems. 
   §2.10): isogeny functoriality 2.5, the component pairing 4.6 and its perfectness over a finite
   residue field 4.15.
 - **AbelianSurfacesModularity** (local points at 2 and 3): the local constancy of 6.15.
+- **FunctionFieldLeadingTermsPartII** (rational points of a family, its 2.6; `Ш` from the frame, its
+  3.10): abelian schemes as Néron models 1.8 and the abelian-scheme clause (d) of 6.16.
 
 ## Provenance
 
@@ -4957,6 +4960,12 @@ used in 3.5–3.12, 4.3 and 5.1 and its local-field comparison;
 ArithmeticGaloisRepresentations §2.1a supplies its transport to global decomposition groups.
 The downstream Picard and graph targets of LefschetzPencilsAndVanishingCycles consume
 Layers 3–4 here.
+
+### From `AbelianSchemesAndArithmeticModuliPartII`
+
+§F5.1, Lang's theorem for an abelian variety over a finite field: for an abelian variety `B` over `𝔽_q`,
+`H¹(𝔽_q, B) = 0`, the vanishing of ReductiveGroupsPartII §RG2.3.7 read for `B`. Section 6.16 uses it on
+its route at the closed points where the identity fibre is an abelian variety.
 
 ### Additional supplier contracts
 
