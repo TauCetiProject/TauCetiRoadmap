@@ -17,18 +17,19 @@ The headline theorems are these.
   The map `x ↦ P_K (x - γ F x)` contracts `K` with factor `√(1 - 2γα + γ²L²)`; its unique fixed
   point is the unique solution, and the iterates converge to it geometrically.
 - *Lions–Stampacchia.* For a bounded bilinear form `a` with `a(u, u) ≥ α ‖u‖²` for some `α > 0`
-  and a nonempty closed convex `K`, each bounded linear functional `ℓ` gives exactly one `u ∈ K`
-  with `a(u, v - u) ≥ ℓ(v - u)` for `v ∈ K`, and `α ‖u₁ - u₂‖ ≤ ‖ℓ₁ - ℓ₂‖`.
+  and a nonempty closed convex `K` in a Hilbert space, each bounded linear functional `ℓ` gives
+  exactly one `u ∈ K` with `a(u, v - u) ≥ ℓ(v - u)` for `v ∈ K`, and `α ‖u₁ - u₂‖ ≤ ‖ℓ₁ - ℓ₂‖`.
 - *Existence.* If `F` is continuous on a closed convex `K` and some `x₀ ∈ K` makes the set
   `{y ∈ K | ⟪F y, y - x₀⟫ ≤ 0}` compact, a solution exists. For compact `K` this is the
   Hartman–Stampacchia theorem. In a Hilbert space a monotone hemicontinuous operator on a
   nonempty bounded closed convex set has a solution, and a hemicontinuous strongly monotone
   operator on a nonempty closed convex set has exactly one, with no Lipschitz hypothesis.
-- *Rosen's theorems on concave games.* With payoffs concave in each player's own strategy, the
-  Nash equilibria are the solutions of a variational inequality for the weighted pseudogradient.
-  Under diagonal strict concavity on nonempty compact strategy sets in finite dimension there is
-  exactly one equilibrium, and a negative definite Jacobian of the weighted pseudogradient gives
-  diagonal strict concavity.
+- *Rosen's theorems on concave games.* With payoffs concave and differentiable in each player's
+  own strategy, the Nash equilibria are the solutions of a variational inequality for the
+  weighted pseudogradient. On nonempty compact strategy sets in finite dimension, with continuous
+  payoffs, concave and differentiable in each player's own strategy and diagonally strictly
+  concave, there is exactly one equilibrium, and a negative definite Jacobian of the weighted
+  pseudogradient gives diagonal strict concavity.
 
 The roadmap builds on FirstOrderOptimization §3.1 (the projection onto a closed convex set and
 its firm nonexpansiveness) and on KakutaniFixedPointAndContinuousGames (Fan's KKM lemma, §4.2, for
@@ -76,8 +77,9 @@ rather than through Mathlib's `ProperCone.innerDual`, which needs completeness. 
 `x ⬝ᵥ y` is the dot product, `M *ᵥ x` the matrix-vector product and `0 ≤ x` is coordinatewise.
 
 For games, `ι` is a finite set of players and player `i` chooses `s i ∈ S i ⊆ E i`, with `E i` a
-real Hilbert space; `u i` is player `i`'s payoff, which the player maximizes.
-`IsPureNashEquilibrium` is copied verbatim from KakutaniFixedPointAndContinuousGames §5.1. The
+real Hilbert space; `u i` is player `i`'s payoff, which the player maximizes. Pure Nash
+equilibria are Tau Ceti's `TauCeti.IsPureNashEquilibrium`, with real payoffs the notion of
+KakutaniFixedPointAndContinuousGames §5.1. The
 pseudogradient `g s` has `i`-th component the gradient (Mathlib's `gradient`) at `s i` of
 `t ↦ u i (Function.update s i t)`. For weights `r : ι → ℝ` the payoffs are diagonally strictly
 concave on the product `∏ S i` when `∑ i, r i ⟪g s i - g t i, t i - s i⟫ > 0` for distinct
@@ -295,7 +297,9 @@ and by 1.1 it solves the inequality.
 - `K = ℝ`, `F ≡ 1` (unbounded `K`): no solution. The second Check of 1.1 (`F` not
   hemicontinuous on the bounded `[0, 1]`): no solution.
 
-*Needs:* 1.1; KakutaniFixedPointAndContinuousGames §4.2 (`fan_kkm`).
+*Needs:* 1.1; KakutaniFixedPointAndContinuousGames §4.2 (`fan_kkm`); Tau Ceti
+`TauCeti.surjective_inclusionInDoubleDual_of_uniformConvexSpace`,
+`TauCeti.isCompact_toWeakSpace_of_isClosed_of_convex_of_isBounded`.
 
 ### 3.3 Strongly monotone operators
 
@@ -303,7 +307,7 @@ Let `E` be complete, `K` nonempty, closed and convex, and `F` hemicontinuous and
 monotone on `K` with modulus `α > 0`. Then the inequality has exactly one solution:
 `existsUnique_mem_viSolutionSet_of_stronglyMonotone`. (Proved here.) No Lipschitz bound is
 assumed, so this is not a case of 2.1. A finite-dimensional space is complete
-(`FiniteDimensional.complete`) and an operator continuous on a convex `K` is hemicontinuous on
+(`FiniteDimensional.completeSpace`) and an operator continuous on a convex `K` is hemicontinuous on
 it, so every continuous operator strongly monotone with modulus `α > 0` on a nonempty closed
 convex subset of a finite-dimensional space is a case.
 
@@ -337,7 +341,7 @@ KakutaniFixedPointAndContinuousGames §4.2 (`fan_kkm`); Tau Ceti
 `TauCeti.isCompact_toWeakSpace_of_isClosed_of_convex_of_isBounded`; Mathlib
 `ContinuousOn.preimage_isClosed_of_isClosed`, `Set.Finite.isCompact_convexHull`, `convexHull_min`,
 `InnerProductSpace.toUniformConvexSpace`, `Convex.toWeakSpace_closure`,
-`IsCompact.inter_iInter_nonempty`, `FiniteDimensional.complete`.
+`IsCompact.inter_iInter_nonempty`, `FiniteDimensional.completeSpace`.
 
 ## Layer 4: complementarity
 
@@ -477,8 +481,8 @@ points `s + τ d`, `τ ∈ [0, 1]`, lie in the convex `∏ S i`. By the chain ru
 
 ### Dependencies
 
-KakutaniFixedPointAndContinuousGames §5.1 (`IsPureNashEquilibrium`, copied) and §5.2
-(`exists_isPureNashEquilibrium`); Mathlib `gradient`, `ConcaveOn.quasiconcaveOn`,
+KakutaniFixedPointAndContinuousGames §5.2 (`exists_isPureNashEquilibrium`); Tau Ceti
+`TauCeti.IsPureNashEquilibrium`; Mathlib `gradient`, `ConcaveOn.quasiconcaveOn`,
 `IsLocalMaxOn.hasFDerivWithinAt_nonpos`, `mem_posTangentConeAt_of_segment_subset`,
 `HasFDerivAt.comp_hasDerivAt`, `strictAntiOn_of_deriv_neg`.
 
@@ -616,8 +620,8 @@ constant, not a packaged structure.
 
 ## Exact supplier contracts
 
-Pins: Mathlib `1b1ccf4b088b32fa3f23f2de1127433254a81e1e`, Tau Ceti
-`2fd255d997f47c0b5d834ee416c7015d55444ce5`.
+Pins: Mathlib `9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52`, Tau Ceti
+`f98bd9c3c208db35fc8f57a4d28b8c152fb83008`.
 
 ### From Mathlib
 
@@ -634,7 +638,7 @@ Pins: Mathlib `1b1ccf4b088b32fa3f23f2de1127433254a81e1e`, Tau Ceti
 - `Set.Finite.isCompact_convexHull`, `convexHull_min`, `IsCompact.inter_iInter_nonempty`
   (`Mathlib/Topology/Compactness/Compact.lean`), `InnerProductSpace.toUniformConvexSpace`
   (`Mathlib/Analysis/InnerProductSpace/Convex.lean`), `Convex.toWeakSpace_closure`
-  (`Mathlib/Analysis/LocallyConvex/WeakSpace.lean`) (3.2); `FiniteDimensional.complete` (3.3).
+  (`Mathlib/Analysis/LocallyConvex/WeakSpace.lean`) (3.2); `FiniteDimensional.completeSpace` (3.3).
 - `PointedCone`, `EuclideanSpace.inner_eq_star_dotProduct`, `Matrix.mulVec`,
   `dotProduct` (4.1, 4.2).
 - `gradient`, `ConcaveOn.quasiconcaveOn`, `IsLocalMaxOn.hasFDerivWithinAt_nonpos`,
@@ -649,6 +653,8 @@ Pins: Mathlib `1b1ccf4b088b32fa3f23f2de1127433254a81e1e`, Tau Ceti
 - `TauCeti.isCompact_toWeakSpace_of_isClosed_of_convex_of_isBounded`
   (`TauCeti/Analysis/Normed/Module/Dual/Reflexive/WeakCompact.lean`): in a reflexive space a
   closed, convex, bounded set is compact in the weak topology (3.2).
+- `TauCeti.IsPureNashEquilibrium` (`TauCeti/GameTheory/PureNash.lean`): `s` lies in the product
+  of the strategy sets and no unilateral deviation within `S i` raises `u i` (5.1, 5.2).
 
 ### From TauCetiRoadmap.FirstOrderOptimization
 
@@ -665,7 +671,6 @@ Pins: Mathlib `1b1ccf4b088b32fa3f23f2de1127433254a81e1e`, Tau Ceti
 - §4.2 `fan_kkm`: in a real normed space, if `F x` is closed for `x ∈ X`, some `F x` with
   `x ∈ X` is compact, and the convex hull of every finite `t ⊆ X` is covered by the `F x` with
   `x ∈ t`, then `⋂ x ∈ X, F x` is nonempty (3.1).
-- §5.1 `IsPureNashEquilibrium` (copied verbatim).
 - §5.2 `exists_isPureNashEquilibrium`: finite-dimensional spaces, nonempty compact convex `S i`,
   payoffs continuous on `∏ S i` and quasiconcave in the player's own strategy at every profile of
   `∏ S i`; then a pure Nash equilibrium exists (5.2).

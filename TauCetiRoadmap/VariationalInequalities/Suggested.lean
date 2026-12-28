@@ -1,21 +1,22 @@
 import Mathlib
+import TauCeti.GameTheory.PureNash
 
 /-!
 # Variational inequalities and monotone operators: target signatures
 
-This file is not the roadmap: the roadmap is `README.md`. It states the roadmap's headline
-theorems against the pinned Mathlib, each with `sorry`, together with the definitions they need,
-all with real bodies; every headline is statable at the pins. The headlines are Minty's lemma
+This file is not the roadmap: the roadmap is `README.md`. It states the roadmap's headline theorems
+against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the definitions they
+need, all with real bodies; every headline is statable at the pins. The headlines are Minty's lemma
 (1.1), the projection iteration for strongly monotone Lipschitz operators (2.1), the
 Lions–Stampacchia theorem (2.2), existence under a compact sublevel condition with
 Hartman–Stampacchia as its compact case (3.1), existence for monotone hemicontinuous operators on
 bounded closed convex sets of a Hilbert space (3.2), unique solvability of hemicontinuous strongly
-monotone problems on closed convex sets of a Hilbert space (3.3), complementarity on cones
-(4.1, 4.2) and Rosen's theorems on concave games (5.1–5.3).
+monotone problems on closed convex sets of a Hilbert space (3.3), complementarity on cones (4.1,
+4.2) and Rosen's theorems on concave games (5.1–5.3).
 
-`IsMonotoneSet` is copied verbatim from ConvexAnalysisAndDuality 4.4, `convexProjection` from
-FirstOrderOptimization 3.1 and `IsPureNashEquilibrium` from KakutaniFixedPointAndContinuousGames
-5.1. Suppliers used by the routes and not restated: FirstOrderOptimization 3.1
+`IsMonotoneSet` is copied verbatim from ConvexAnalysisAndDuality 4.4 and `convexProjection` from
+FirstOrderOptimization 3.1; pure Nash equilibria are Tau Ceti's `TauCeti.IsPureNashEquilibrium`.
+Suppliers used by the routes and not restated: FirstOrderOptimization 3.1
 (`convexProjection_firmlyNonexpansive`) and KakutaniFixedPointAndContinuousGames 4.2 (`fan_kkm`)
 and 5.2 (`exists_isPureNashEquilibrium`).
 -/
@@ -205,19 +206,6 @@ theorem existsUnique_linearComplementarity {ι : Type*} [Fintype ι] (M : Matrix
 
 /-! ## Layer 5: concave games -/
 
-section Games
-
-variable {ι : Type*} [Fintype ι] [DecidableEq ι] {E : ι → Type*}
-  [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace ℝ (E i)]
-
-/-- 5.1 A pure Nash equilibrium of the game with strategy sets `S i` and payoffs `u i`, which
-players maximize: a profile `s` with `s i ∈ S i` for every `i` from which no player gains by a
-unilateral deviation within `S i`. Copied verbatim from KakutaniFixedPointAndContinuousGames 5.1. -/
-def IsPureNashEquilibrium (S : ∀ i, Set (E i)) (u : ι → (∀ i, E i) → ℝ) (s : ∀ i, E i) : Prop :=
-  s ∈ Set.univ.pi S ∧ ∀ i, ∀ t ∈ S i, u i (Function.update s i t) ≤ u i s
-
-end Games
-
 section ConcaveGames
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {E : ι → Type*}
@@ -245,7 +233,7 @@ theorem isPureNashEquilibrium_iff {S : ∀ i, Set (E i)} {u : ι → (∀ i, E i
     {s : ∀ i, E i} (hwpos : ∀ i, 0 < r i)
     (hcave : ∀ i, ConcaveOn ℝ (S i) fun t => u i (Function.update s i t))
     (hgrad : ∀ i, DifferentiableAt ℝ (fun t => u i (Function.update s i t)) (s i)) :
-    IsPureNashEquilibrium S u s ↔
+    TauCeti.IsPureNashEquilibrium S u s ↔
       s ∈ Set.univ.pi S ∧
         ∀ t ∈ Set.univ.pi S, ∑ i, r i * ⟪pseudogradient u s i, t i - s i⟫ ≤ 0 := by
   sorry
@@ -263,7 +251,7 @@ theorem existsUnique_isPureNashEquilibrium [∀ i, FiniteDimensional ℝ (E i)]
     (hgrad : ∀ i, ∀ s ∈ Set.univ.pi S,
       DifferentiableAt ℝ (fun t => u i (Function.update s i t)) (s i))
     (hwnn : ∀ i, 0 ≤ r i) (hrosen : IsDiagonallyStrictlyConcaveOn S u r) :
-    ∃! s, IsPureNashEquilibrium S u s := by
+    ∃! s, TauCeti.IsPureNashEquilibrium S u s := by
   sorry
 
 /-- 5.3 **Rosen's sufficient condition.** Let each `S i` be convex and let the pseudogradient
