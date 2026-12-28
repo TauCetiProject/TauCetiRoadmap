@@ -1,0 +1,7 @@
+[[section]]
+key = "WrappedFukayaCategoriesDictionary.2.3"
+from_fp = "594ef6170232"
+to_fp = "562e9e23188d"
+fp_rule = 1
+kind = "strengthened"
+note = "The first check no longer concludes that the closed page of the open book of the three-sphere is a Liouville hypersurface for the standard contact form, which is false because the differential of the form vanishes along the boundary of the page. It now asserts the truncated discs for the standard form, the degeneracy on the closed page, and the closed page for a rescaled contact form."
