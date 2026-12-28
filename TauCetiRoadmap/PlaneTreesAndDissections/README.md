@@ -51,7 +51,7 @@ trees to dissections.
   (`PlaneTree.degrees`, `PlaneForest.degrees`), the path `lukasiewiczPath w j`, which is the height
   of the prefix of length `j`, and the predicate `IsForestCode` are those of
   BienaymeGaltonWatsonTrees §2.1. Here `IsForestCode w r` takes the word first, the argument
-  order of Tau Ceti's `List.IsForestCode`, which is later than the pin.
+  order of Tau Ceti's `List.IsForestCode` (`TauCeti/Combinatorics/Tree/Plane/Lukasiewicz.lean`).
 - **The alphabet.** The letters are all natural numbers, an infinite alphabet. Definitions and
   statements about single words hold over it. A finite alphabet is assumed only where words of a
   given length are summed or counted without any other condition.

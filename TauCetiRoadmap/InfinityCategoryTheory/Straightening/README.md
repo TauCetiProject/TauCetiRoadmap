@@ -4039,7 +4039,7 @@ Paths are relative to `TauCeti/` in the Tau Ceti repository.
   (`AlgebraicTopology/Quasicategory/Slice.lean`,
   `AlgebraicTopology/SimplicialSet/AnodyneExtensions/LeftRight/Slice.lean`).
 - `SSet.slice`, `SSet.slice.π`, `SSet.slice.homEquiv`, `SSet.coslice`, `SSet.coslice.π`, `SSet.coslice.homEquiv`,
-  `SSet.coslice.opSliceIso` (`AlgebraicTopology/SimplicialSet/Slice.lean`, `Coslice.lean`); `SSet.join`,
+  `SSet.coslice.opSliceIso` (`AlgebraicTopology/SimplicialSet/Slice/Basic.lean`, `…/SimplicialSet/Coslice.lean`); `SSet.join`,
   `SSet.join.stdSimplexIso`, `SSet.join.opIso` (`…/SimplicialSet/Join/`). **Check:** `slice.homEquiv : (X ⟶ slice
   p) ≃ {τ : join X K ⟶ C // join.inr X K ≫ τ = p}`.
 - `SSet.slice.rightFibration_π`, `SSet.coslice.leftFibration_π`, `SSet.coslice.leftFibration_map`,

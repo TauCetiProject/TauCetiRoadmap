@@ -609,8 +609,11 @@ the measurability of multivariate Gaussian measures in their parameters, the cha
 polynomial of a block triangular matrix, its invariance under conjugation, and
 `charpoly (A B) = charpoly (B A)`, all in Mathlib; the state-space model, the Kalman filter, its
 covariance recursion with the positivity of the covariances, and the image of a Gaussian law under
-an affine map, in the pinned Tau Ceti library, which has no controlled system, regulator gain or
-observer.
+an affine map, in the pinned Tau Ceti library. That library also has the controlled system without
+noise, `TauCeti.ltvState` (`TauCeti/LinearAlgebra/Matrix/Control/DiscreteTime.lean`), and the
+regulator gain and cost-to-go matrices, `Matrix.lqrGain` and `TauCeti.valueMatrix`
+(`TauCeti/LinearAlgebra/Matrix/Control/Regulator.lean`); it has no controlled system with noise and
+no observer.
 
 Not treated here: continuous-time LQG and the Kalman–Bucy filter; randomized or non-causal
 policies; correlated process and observation noise, and cross terms between state and input in the

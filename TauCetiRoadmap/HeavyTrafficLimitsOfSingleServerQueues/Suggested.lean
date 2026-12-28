@@ -15,7 +15,12 @@ returns a function itself when it is càdlàg and a constant path otherwise. The
 Borel σ-algebra, continuous paths as càdlàg paths and step paths are those of the roadmap
 SkorokhodSpace (§1.2 and §4.1). They are not in the pinned libraries, so their definitions are
 copied below verbatim, on the carrier `TauCeti.Cadlag`, each marked for replacement by the
-SkorokhodSpace declaration. The Lindley recursion and its transition kernel are copied from the
+SkorokhodSpace declaration. Of the two definitions under the J1 topology, also copied, the pinned
+Tau Ceti has counterparts in modules that this file does not import: `OrderIso.logSlope`
+(`TauCeti/Probability/Process/SkorokhodSpace/LogSlope.lean`), with the two suprema of `logSlope` in
+the other order, and `TauCeti.Cadlag.j1EDist` (`J1EDist.lean` in the same folder), for a
+`PseudoEMetricSpace` and with `min 1 (edist _ _)` for `ENNReal.ofReal (min 1 (dist _ _))`.
+The Lindley recursion and its transition kernel are copied from the
 roadmap LindleyRecursionAndQueueRuinDuality (§1.1, §3.1), and the queue input and its waiting
 times from the roadmap QueueingTheory (§0.1, §2.1, §2.2), in the namespace `QueueingTheory`
 because that roadmap's two-sequence recursion is also called `lindley`. The reflection map

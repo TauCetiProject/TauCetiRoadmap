@@ -1794,16 +1794,14 @@ coefficients.
   `TauCeti.ComoduleAlgebra.exact_contractedProductMap`.
 
 *Versions.* The Tau Ceti names in this README were checked at commit `c7483bbfab1e` of its main branch. The
-following are not yet in `f98bd9c3c208`, the commit that this repository pins. `Suggested.lean` compiles at the
+following are not yet in `9843f4fa61c9`, the commit that this repository pins. `Suggested.lean` compiles at the
 pin and uses none of them.
 
-- In `AlgebraicGeometry.Scheme`: `IdealSheafData.dualSheafSection` and
+- In `AlgebraicGeometry.Scheme`:
   `Modules.isFiniteLocallyFree_iff_forall_pullback_of_mem_fpqcTopology`.
 - In `BialgHom`: `isUnipotentRadicalCandidate_unipotentDefiningHopfIdeal_map_parabolic`,
   `lTensor_coact_eq_tmul_one_of_forall_pairing_le` and `parabolicCharacterEquivLevi`.
-- In `CategoryTheory`: `Adjunction.rightDerivedTensorIdentityIso`,
-  `CommSq.higherDirectImageBaseChange_horiz_comp`,
-  `CommSq.isIso_higherDirectImageBaseChange_app_horiz_comp_iff_of_flat`, `Functor.rightAcyclic`,
+- In `CategoryTheory`: `Adjunction.rightDerivedTensorIdentityIso`, `Functor.rightAcyclic`,
   `Functor.rightDerivedCompObjIsoOfRightAcyclic`, `Functor.rightDerivedObjIsoOfAcyclicResolution`,
   `Functor.rightDerivedPrecompIsoOfAdapted` and `ShortComplex.ShortExact.rightAcyclic_X₃`.
 - In `CoalgHom`: `preservesInjectiveObjects_inducedFunctor`.
@@ -1813,12 +1811,10 @@ pin and uses none of them.
   `exists_latticeDotAction_mem_dominantChamber_or`, `latticeDotAction`, `latticeDotAction_ofIdx_eq_self_iff` and
   `two_smul_latticeDotAction_add`.
 - In `TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle`:
-  `isZero_higherDirectImage_projection_of_rank_le`, `symmetricPowerIsoPushforwardTwistingSheaf` and
-  `twistingSheafTensorProductIso`.
+  `isZero_higherDirectImage_projection_of_rank_le` and `symmetricPowerIsoPushforwardTwistingSheaf`.
 - In `TauCeti.AlgebraicGeometry.projectiveLine`:
-  `cohomologyOneDifferentialsLinearEquiv_eq_relativeDifferentialsResidueTrace` and
-  `exists_mem_pullback_mk_eq_pullback_twistingSheafClass`.
-- In `TauCeti`: `Comodule.inducedBaseChangeEquiv`, `Comodule.quasiIso_toCobarResolution`,
+  `cohomologyOneDifferentialsLinearEquiv_eq_relativeDifferentialsResidueTrace`.
+- In `TauCeti`: `Comodule.quasiIso_toCobarResolution`,
   `Comodule.tensorInducedIso`, `ComoduleAlgebra.baseChangeContractedProductEquiv`,
   `ComoduleAlgebra.exact_contractedProductMap`, `ComoduleCat.instEnoughInjectivesOfFlat`,
   `ComoduleCat.retractCofreeOfInjective`,

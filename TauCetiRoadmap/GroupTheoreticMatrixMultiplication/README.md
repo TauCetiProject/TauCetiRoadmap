@@ -563,8 +563,11 @@ of `x y = g` with `x`, `y` in given conjugacy classes, and `TauCeti.productOneTr
 classes; the group tensor is the array of all solutions of `a b c = 1`, without classes. Tau Ceti
 also has the coordinate tensors, restriction and tensor rank used here, with restriction a
 preorder compatible with sum and product and the tensor rank monotone under it
-(`TauCeti/LinearAlgebra/CoordTensor/Basic.lean`); it has no matrix multiplication tensor and no
-exponent `ω`. Pinned Mathlib has the group algebra, semidirect products, permutations and
+(`TauCeti/LinearAlgebra/CoordTensor/Basic.lean`), and the rectangular matrix multiplication tensor
+`TauCeti.CoordTensor.mmRect` (`TauCeti/LinearAlgebra/CoordTensor/MatrixMultiplication.lean`), with
+the dimensions and coordinates of the `mmRect` copied here, over any `F` with `0` and `1` where the
+copy takes a field; it has no exponent `ω`.
+Pinned Mathlib has the group algebra, semidirect products, permutations and
 Artin–Wedderburn, and a CP rank of holors, `Holor.cprank` (`Mathlib/Data/Holor.lean`), which
 AsymptoticSpectra 3.1 relates to its tensor rank; neither library has the triple product property
 or group tensors.
