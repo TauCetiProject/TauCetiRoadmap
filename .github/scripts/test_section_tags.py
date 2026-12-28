@@ -1426,6 +1426,8 @@ class CheckTest(unittest.TestCase):
         assert tags.where("9zzzzz") == [f"9zzzzz  {A}:7  on a line that defines no unit"]
         assert tags.where("2zzzzz") == ["2zzzzz  retired -> 3zzzzz"] and tags.where("4zzzzz") == ["4zzzzz  retired"]
         assert tags.where("5zzzzz") == ["5zzzzz  unknown"]
+        assert tags.found("5zzzzz") == [] and tags.found("4zzzzz") == ["4zzzzz  retired"]
+        assert tags.found(t["Alpha 1.2"]) == tags.where(t["Alpha 1.2"])
 
 
 class ScriptTest(unittest.TestCase):
@@ -1512,6 +1514,18 @@ class ScriptTest(unittest.TestCase):
         assert code == 1 and output.startswith(f"{B}:7: not valid UTF-8 (invalid start byte)"), output
         code, output = self.run_script(root, "assign", "TauCetiRoadmap/Beta")
         assert code == 1 and f"{B}: refused: not valid UTF-8" in output and b"\xff" in (root / B).read_bytes(), output
+
+    def test_where_fails_for_an_unknown_tag_only(self) -> None:
+        # the exit status is read from the lookup, not from the line printed: a section may be titled `unknown`
+        root = self.tmp / "where"
+        self.tree(root, {A: ALPHA.replace("### 1.2 Second", "### 1.2 unknown")})
+        assert self.run_script(root, "assign", "--all") == (0, "tagged 6 units in 1 files\n")
+        tag = tags_of({A: (root / A).read_text(encoding="utf-8")})["Alpha 1.2"]
+        assert self.run_script(root, "where", tag) == (0, f"{tag}  {A}:9  Alpha §1.2  unknown\n")
+        assert self.run_script(root, "where", "2zzzzz") == (1, "2zzzzz  unknown\n")
+        assert self.run_script(root, "where", tag, "2zzzzz") == (1, f"{tag}  {A}:9  Alpha §1.2  unknown\n2zzzzz  unknown\n")
+        (root / ".github/scripts/retired_section_tags.txt").write_text("2zzzzz\n", encoding="utf-8")
+        assert self.run_script(root, "where", "2zzzzz") == (0, "2zzzzz  retired\n")
 
     def test_the_file_is_read_back_after_it_is_written(self) -> None:
         # a file whose text without tags is not what it was once written is put back and refused

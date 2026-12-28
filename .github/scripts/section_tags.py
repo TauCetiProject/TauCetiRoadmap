@@ -1875,10 +1875,10 @@ class Tags:
             tagged += len({a.line for a in self.anchors[path]} & lines.keys())
         return f"Section tags valid: {units} units, {tagged} tagged; {len(self.text)} files"
 
-    def where(self, tag: str) -> list[str]:
-        """`TAG  path:line  Name §id  title` for each unit that carries the tag; `TAG  path:line  on a line
-        that defines no unit` for an anchor elsewhere; else `TAG  retired` (with its replacement, if
-        any) or `TAG  unknown`."""
+    def found(self, tag: str) -> list[str]:
+        """The lines of `where` for a tag that a unit or an anchor carries or that is retired; none for
+        a tag that is none of these. Whether a tag is known is read from this, never from the text of a
+        line: a section may be titled `unknown`."""
         out = []
         for path, line in self.places(tag):
             u = self.units(path)[line]
@@ -1887,7 +1887,13 @@ class Tags:
                 if a.line not in self.units(path)]
         if tag in self.retired:
             out.append(f"{tag}  retired" + (f" -> {self.retired[tag]}" if self.retired[tag] else ""))
-        return out or [f"{tag}  unknown"]
+        return out
+
+    def where(self, tag: str) -> list[str]:
+        """`TAG  path:line  Name §id  title` for each unit that carries the tag; `TAG  path:line  on a line
+        that defines no unit` for an anchor elsewhere; else `TAG  retired` (with its replacement, if
+        any) or `TAG  unknown`."""
+        return self.found(tag) or [f"{tag}  unknown"]
 
 
 # --- the comparison with a base commit ------------------------------------------------------------
@@ -2106,9 +2112,8 @@ def main(argv: list[str], root: pathlib.Path = ROOT) -> int:
         return 2
     tags = load(root)
     if args.command == "where":
-        lines = [line for tag in args.tags for line in tags.where(tag)]
-        print("\n".join(lines))
-        return 1 if any(line.endswith("  unknown") for line in lines) else 0
+        print("\n".join(line for tag in args.tags for line in tags.where(tag)))
+        return 0 if all(tags.found(tag) for tag in args.tags) else 1
     if args.command == "check":
         already, notes = [], []
         if args.base is not None:
