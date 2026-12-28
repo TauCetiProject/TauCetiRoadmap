@@ -133,8 +133,10 @@ uses a section of Layer 3.
   AbelianDualityAndLiftingPartII are cited in the text by section and clause (`§2.3(g)` is clause (g)
   of section 2.3). In the lines of needs and in the Dependencies of each layer each of these roadmaps
   is named before every id it supplies, and the clauses used are named in the text of the section; the
-  id carries its section sign (`NeronModelsAndHeights §2.2`). The section that this roadmap adds to
-  NeronModelsAndSemistableAbelianVarieties is cited as
+  id carries its section sign (`NeronModelsAndHeights §2.2`). The one exception is
+  AbelianDualityAndLiftingPartII on the lines of needs, which name it with the subjects used and refer
+  to the Dependencies of their layer, where its ids are given in that form. The section that this
+  roadmap adds to NeronModelsAndSemistableAbelianVarieties is cited as
   NeronModelsAndSemistableAbelianVarieties §2.11; the section on the Lie bundle of a smooth group scheme
   that NeronModelsAndHeights adds to Layer 1 of that roadmap, §1.13 there, is cited on the lines of
   needs by that layer and its title, and in the Dependencies of Layer 2 by its id.
@@ -973,7 +975,8 @@ Status of 3.4: T2; the side conditions are the formal library's.
 
 *Needs:* 1.1, 2.2, 2.3; CrystalsAndSyntomicWindows §1.1; CrystalsAndSyntomicWindows §1.2;
 CrystalsAndSyntomicWindowsPartIV §3.4; CrystalsAndSyntomicWindowsPartVI §2.2;
-CrystalsAndSyntomicWindowsPartVI §2.3; AbelianDualityAndLiftingPartII §§1.1, 1.2 and 3.5.
+CrystalsAndSyntomicWindowsPartVI §2.3; and the sections of AbelianDualityAndLiftingPartII on weak
+completions, universal vector extensions and models that the Dependencies of this layer list for 3.4.
 
 ### 3.5 Rows and estimates
 
@@ -1202,8 +1205,9 @@ Status of 3.7: (a), (c), (d), (e) T2; (b) T1.
 *Needs:* 1.1, 1.10, 2.2, 2.3, 3.4, 3.5, 3.6; CrystalsAndSyntomicWindows §1.1;
 CrystalsAndSyntomicWindowsPartIV §3.4; CrystalsAndSyntomicWindowsPartVI §1.1;
 CrystalsAndSyntomicWindowsPartVI §2.2; CrystalsAndSyntomicWindowsPartVI §2.3;
-CrystalsAndSyntomicWindowsPartVI §3.6; CrystalsAndSyntomicWindowsPartVI §3.7;
-AbelianDualityAndLiftingPartII §§1.2 and 3.5.
+CrystalsAndSyntomicWindowsPartVI §3.6; CrystalsAndSyntomicWindowsPartVI §3.7; and the sections of
+AbelianDualityAndLiftingPartII on universal vector extensions and models that the Dependencies of this
+layer list for 3.7.
 
 ### 3.9 Deep tails for every admissible slack
 
