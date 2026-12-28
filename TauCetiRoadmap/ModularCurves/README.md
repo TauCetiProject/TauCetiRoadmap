@@ -639,14 +639,36 @@ Prove the remaining forms:
 
 Do not assert effectivity for an arbitrary projective scheme without descended polarisation data.
 For spreading out, prove finite-presentation models for a polarised relative curve, section, group
-law, subgroup, and level data; prove that morphisms and equalities descend to a common model; and
-prove that the agreement locus for two finitely presented morphisms is representable and contains
-the original base after enlargement. Equality on geometric fibres is not used as a substitute for
-equality over a nonreduced base. The elliptic application using `𝒪_E(3[0])` is §1.5, after that
-line bundle has been constructed.
+law, subgroup, and level data, and prove that morphisms and equalities descend to a common model.
+The agreement of two morphisms is used in two forms, each with its hypotheses:
+
+- *Agreement locus.* Let `f : X ⟶ S` be finite locally free, or more generally affine with
+  `Γ(X, f⁻¹ U)` projective over `Γ(S, U)` for every affine open `U` of `S`, and let
+  `a, b : X ⟶ Y` be morphisms which agree after composition with a separated morphism `Y ⟶ Z`
+  (for instance two `S`-morphisms to a separated `S`-scheme). Then there is a closed subscheme of
+  `S` through which `t : T ⟶ S` factors exactly when `a` and `b` agree on `X ×_S T`, and its
+  formation commutes with base change. It is the Weil restriction along `f` of the equaliser of
+  `a` and `b`, which is a closed subscheme of `X` because `Y ⟶ Z` is separated (Tau Ceti's
+  `IdealSheafData.weilRestriction` with `weilRestriction_le_ker_iff`).
+- *Enlargement.* For a cofiltered limit `S = lim S_i` with affine transition maps, two morphisms
+  over some `S_i` to a target locally of finite type which agree over `S` agree over some `S_j`
+  (Mathlib `Scheme.exists_hom_comp_eq_comp_of_locallyOfFiniteType`). In the situation of the first
+  form, `S_j ⟶ S_i` then factors through the agreement locus. No representability is used here.
+
+**Check.** The agreement locus is not representable for a source which is only flat of finite
+presentation. For the open immersion `Spec ℤ[1/2] ⟶ Spec ℤ` and the two components of
+`Spec (ℤ × ℤ)`, the two maps agree over `T` exactly when `2` is locally nilpotent on `T`. A scheme
+representing this condition would have a single point, so it would be `Spec A` with `2ᵐ = 0` in
+`A` for some `m`; but `Spec ℤ/2ᵐ⁺¹` satisfies the condition, and a ring map `A ⟶ ℤ/2ᵐ⁺¹` would
+send `2ᵐ` to zero.
+
+Equality on geometric fibres is not used as a substitute for equality over a nonreduced base. The
+elliptic application using `𝒪_E(3[0])` is §1.5, after that line bundle has been constructed.
 
 *Needs:* §0.2 for the group-scheme cases; Mathlib `Scheme.fpqcTopology` with its subcanonicity and
-effective-epimorphism instances, and Mathlib's limits of schemes and finite presentation; Tau Ceti
+effective-epimorphism instances, Mathlib's limits of schemes and finite presentation, and
+`Scheme.exists_hom_comp_eq_comp_of_locallyOfFiniteType`; Tau Ceti
+`IdealSheafData.weilRestriction` with `weilRestriction_le_ker_iff`,
 `TauCeti.DescentDatum`, `TauCeti.sectionDescentEquiv`, `TauCeti.homDescentEquiv`,
 `DescentDatum.baseChangeHomEquiv`, `DescentDatum.descended`,
 `DescentDatum.isIso_toBaseChangeDescended_hom`, `DescentDatum.isPullback_toDescended`,
