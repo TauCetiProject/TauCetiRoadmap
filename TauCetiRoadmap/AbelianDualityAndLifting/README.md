@@ -205,7 +205,7 @@ injective rows; faithfulness is preserved by base change and by pullback along a
 `X → S`, equivalently `(1 × g)^*P = (f × 1)^*Q` in `Pic(A ×_S E)`. Prove: adjoint pairs compose and
 commute with base change; `([n], [n])` is an adjoint pair of `P` with itself for biadditive `P` and every
 integer `n` (the formal library's form is the case `n ≥ 0`; the case `n < 0` follows by composing with
-`([−1], [−1])`, adjoint by (c)); if `P` is biadditive and `j : H → E` is a kernel of `g`, then
+`([−1], [−1])`, adjoint by (c)); if `(f, g)` is an adjoint pair, `P` is biadditive and `j : H → E` is a kernel of `g`, then
 `(f × j)^*Q = 0`; if `P` is faithful, two homomorphisms into `D` with the same pairings are equal, so
 `g` is determined by `f`. For abelian schemes `A`, `B` over `S` with their Poincaré classes on
 `A × A^∨` and `B × B^∨` (AbelianSchemesAndArithmeticModuli §A2.2), the dual homomorphism
