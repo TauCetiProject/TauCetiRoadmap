@@ -15,8 +15,9 @@ Every `4ᵐ` occurs over a suitable characteristic-zero field; over a number fie
 Brauer class of order dividing two, and the two associator classes after algebraic closure.
 
 BasedRingsAndFusionGradings supplies the finite ordinary-ring comparisons, while
-SemisimpleAlgebras supplies division algebras and splitting theory. TemperleyLieb supplies
-additive monoidal envelopes; RealSurfacePeriodIndex and BorelRegulators supply the general
+SemisimpleAlgebras supplies division algebras and splitting theory. The additive and Karoubi
+envelope structures are Tau Ceti's, and TemperleyLieb supplies the extension of monoidal
+functors along them; RealSurfacePeriodIndex and BorelRegulators supply the general
 Brauer prime-support and number-field inputs.
 
 Layers 0–1 specify weak based rings and nonsplit Grothendieck data. Layer 2 constructs scalar
@@ -190,11 +191,13 @@ FiniteTensorAndExactModuleCategories §0.1 for the progenerator proof pattern on
 Source: [EG] §3.1; [EGNO] §4.16. The perfect-field product is an explicit target here.
 
 The scalar-Hom construction is also specified in
-[TensorGroupActionsAndEquivariantization §5.1](https://github.com/TauCetiProject/TauCetiRoadmap/pull/7931).
-There it is used for a finite Galois extension and semilinear descent; the extension `k → K`
-here is arbitrary. Neither separability nor a split unit is required for the scalar-Hom
-construction or its additive universal property. Perfectness, or separability of the simple
-endomorphism algebras, enters the semisimplicity assertion.
+[TensorGroupActionsAndEquivariantization](../TensorGroupActionsAndEquivariantization/README.md)
+§5.1. Its Layer 5 fixes a finite Galois extension `L/K` with group `Γ`, uses the construction
+to carry a semilinear action and descent, and derives semisimplicity of the extension from
+separability of `L/K`; the extension `k → K` here is arbitrary. Neither separability nor a
+split unit is required for the scalar-Hom construction or its additive universal property.
+Perfectness, or separability of the simple endomorphism algebras, enters the semisimplicity
+assertion.
 
 ### 2.2 Splitting a simple object
 
@@ -210,11 +213,16 @@ Mathlib `FiniteDimensional`, `Algebra.IsSeparable`, `IsGalois`.
 Source: [EG] §3.1 and the proof of Theorem 4.3; [EGNO] §4.16.
 
 For a finite Galois splitting field `L/k`, compare the simple-orbit formula with
-[TensorGroupActionsAndEquivariantization §5.5(c)](https://github.com/TauCetiProject/TauCetiRoadmap/pull/7931).
+TensorGroupActionsAndEquivariantization §5.5(c).
 Writing `S_L = m · ⊕_{T ∈ O} T`, the split case has `End(T) = L` and
 `L ⊗ₖ End(S) ≅ ∏_{T ∈ O} M_m(L)`, so `dimₖ End(S) = |O| m²`. In the general
 descent formula there, `m = ind(Δ) / ind(D)`, with `D` the endomorphism division algebra
-of an `L`-simple and `Δ` that of the descended simple; only the split case has `ind(D) = 1`.
+of an `L`-simple and `Δ` that of the descended simple, each index taken over the centre of
+that algebra. In the split case `D = L`, so `ind(D) = 1` and `m = ind(Δ)`; in general
+`ind(D) = 1` exactly when `D` is commutative, that is when `D` equals its centre, which does
+not require `D = L`. The first Check of that section is such a case, in its own notation:
+for `Rep(C₃)` over `L = ℚ(√2)` descended to `ℚ`, the nontrivial simple has
+`D = ℚ(√2, ζ₃) ≠ L`, so it is not split, yet `ind(D) = 1` and `m = 1`.
 For a finite separable splitting extension which is not Galois, make the orbit comparison
 in a finite Galois closure. These comparisons impose no new characteristic restriction.
 
@@ -358,11 +366,12 @@ algebras and nonsimple external products. Sections 3.2–3.3 retain the full per
 classification in characteristic different from two. The general period–index theorem remains
 with RealSurfacePeriodIndex; §4.1 owns only its two-power consequence.
 
-TensorGroupActionsAndEquivariantization §§5.1 and 5.5(c), specified in
-[pull request #7931](https://github.com/TauCetiProject/TauCetiRoadmap/pull/7931), are the comparison
+TensorGroupActionsAndEquivariantization §§5.1 and 5.5(c) are the comparison
 for finite Galois semilinear actions and simple-orbit descent. The comparisons in §§2.1–2.2
 separate the arbitrary-extension construction from its finite Galois specialization and
-separate split from nonsplit multiplicities.
+separate split from nonsplit multiplicities. Which roadmap owns the scalar-Hom construction
+and its universal property is a reviewer decision that is still open; this roadmap keeps its
+arbitrary-extension statement until it is made.
 
 PresentationsOfMonoidalCategories keeps the split F- and R-matrix theory. Nonsplit presentations
 need bimodules over the endomorphism division algebras. TensorMoritaAndCentres and
