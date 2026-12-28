@@ -1,0 +1,23 @@
+[[section]]
+key = "CategoricalOperatorAlgebras.CA2"
+from_fp = "0d8b4ed75606"
+to_fp = "a436aa8d3607"
+fp_rule = 1
+kind = "editorial"
+note = "names existing Tau Ceti inputs or corrects a section label; what must be proved is unchanged"
+
+[[section]]
+key = "CategoricalOperatorAlgebras.CA7"
+from_fp = "845a3b04667d"
+to_fp = "7e70d1891a84"
+fp_rule = 1
+kind = "editorial"
+note = "names existing Tau Ceti inputs or corrects a section label; what must be proved is unchanged"
+
+[[roadmap]]
+roadmap = "PivotalSpherical"
+kind = "editorial"
+fp_rule = 1
+sections = 6
+digest = "caa004c077838d86a503ad0fe1bf8002a0679f66c392125fb37b5dd50e9f38c5"
+note = "adds lines naming the Tau Ceti declarations that realise 6.1, 6.2, 11.1, 11.2 and part of 11.7; what must be proved is unchanged"
