@@ -145,31 +145,39 @@ note = "adds lines naming the Tau Ceti declarations that realise 6.1, 6.2, 11.1,
 [[section]]
 key = "PivotalSpherical.11.7"
 from_fp = "9beaec451b2c"
-to_fp = "82c95fea9648"
+to_fp = "bf0e959cba30"
 fp_rule = 1
 kind = "editorial"
-note = "adds lines naming the Tau Ceti declarations that realise 6.1, 6.2, 11.1, 11.2 and part of 11.7; what must be proved is unchanged"
+note = "adds an In Tau Ceti paragraph naming CategoryTheory.Center.leftDim_induction_obj_f and rightDim_induction_obj_f (the case h = 1 of step 2) and saying the two formulas are not included; the statement is unchanged"
 
 [[section]]
 key = "PivotalSpherical.11.7.5"
 from_fp = "68376fa7c307"
-to_fp = "d1e315e676a1"
+to_fp = "104e4e0b76e5"
 fp_rule = 1
 kind = "editorial"
-note = "adds lines naming the Tau Ceti declarations that realise 6.1, 6.2, 11.1, 11.2 and part of 11.7; what must be proved is unchanged"
+note = "adds an In Tau Ceti paragraph naming CategoryTheory.Center.leftDim_induction_obj_f and rightDim_induction_obj_f (the case h = 1 of step 2) and saying the two formulas are not included; the statement is unchanged"
 
 [[section]]
 key = "PivotalSpherical.6.1"
 from_fp = "742962f12535"
-to_fp = "6c5a79a552f2"
+to_fp = "d23beafadf45"
 fp_rule = 1
 kind = "editorial"
-note = "adds lines naming the Tau Ceti declarations that realise 6.1, 6.2, 11.1, 11.2 and part of 11.7; what must be proved is unchanged"
+note = "prose unchanged; the Lean statements leave Suggested.lean for TauCeti's at the pin: doubleDualTrace and squaredNorm with the same bodies, squaredNorm_pivotalIsoApp identical, squaredNorm_congr more general (CommSemiring, surjective); nothing more to prove"
 
 [[section]]
 key = "PivotalSpherical.6.2"
 from_fp = "fec393722650"
-to_fp = "d94ca99f9978"
+to_fp = "95c50c9cedcc"
 fp_rule = 1
 kind = "editorial"
-note = "adds lines naming the Tau Ceti declarations that realise 6.1, 6.2, 11.1, 11.2 and part of 11.7; what must be proved is unchanged"
+note = "prose unchanged; normGlobalDim and normGlobalDim_eq_globalDim leave Suggested.lean for TauCeti's at the pin: the same sum, and the comparison under weaker hypotheses than the fusion ones; nothing more to prove"
+
+[[section]]
+key = "PivotalSpherical.6.7"
+from_fp = "2cbeae512e67"
+to_fp = "55f6fae9c38e"
+fp_rule = 1
+kind = "editorial"
+note = "README text and exists_radfordIso unchanged; doubleDualTrace in it now resolves to TauCeti.doubleDualTrace, whose body is that of the removed local definition, so dropping that signature changes nothing to prove"
