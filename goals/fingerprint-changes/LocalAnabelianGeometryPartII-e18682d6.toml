@@ -1,7 +1,0 @@
-[[section]]
-key = "LocalAnabelianGeometryPartII.16"
-from_fp = "9abfb0e2aa2d"
-to_fp = "7b2d207d63f6"
-fp_rule = 1
-kind = "editorial"
-note = "The Scope item on higher-dimensional local fields now says what LocalAnabelianGeometryPartIII owns (two-dimensional fields with p ≥ 3 and the higher field of norms in every dimension) and that dimension ≥ 3 is in no roadmap; the item still excludes all of it, so what this roadmap must prove is unchanged."
