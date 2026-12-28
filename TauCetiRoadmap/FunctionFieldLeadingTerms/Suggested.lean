@@ -24,7 +24,7 @@ The headline theorems of the roadmap are:
   `A[ℓ^n]` is the `ℓ`-adic valuation of the incomplete L-function at `z`, which is `v_ℓ(a) + r·m` for
   its lead `(r, a)`; its last equality, the `ℓ`-adic reading of a lead (README 1.3(b)), is stated
   below as `Fraction.IsLead.valuation_eval_probe`;
-* the formal library's route (README 4.15(a), 5.20(b)): the class of cells gives the class of the
+* the formal library's route (README 4.15(a), 5.20(c)): the class of cells gives the class of the
   twisted length test on Selmer frames and, with the tame class and the Frobenius-polynomial
   hypothesis, an L-fraction of every abelian scheme over the torus `Spec 𝔽_p[T, T⁻¹]`.
 
@@ -38,7 +38,7 @@ Not statable at the pins, and not stated here:
   needs the compactly supported étale cohomology of `U ⊗ 𝔽̄_q` with coefficients `A[ℓ^n]` and its
   geometric Frobenius; the pins have étale sheaf cohomology, its pull-back and extension by zero along
   an open immersion, but not compactly supported cohomology with its Frobenius.
-* README 4.15(a) and 5.20(b) need functors with an operator on étale sheaves with their fibre and
+* README 4.15(a) and 5.20(c) need functors with an operator on étale sheaves with their fibre and
   compact models, pockets over the torus and its ends with their compact complexes, frames of Selmer
   conditions, and the geometric Frobenius polynomials of the fibres of a commutative group over a
   finite field; the pins have none of them.

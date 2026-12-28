@@ -1020,7 +1020,9 @@ IntegralCellularCohomology/Twist.lean, estimate, cost, ratio_value.)
 
 - *Zero differential.* `P¹ = ℤ_ℓ`, `F₁ = (1)`, `P² = 0`: `R = 1 − X`, `v_ℓ(R(z)) = v_ℓ(−ℓ^m) = m`, and
   `H¹_n = ℤ/ℓ^(m²)` with `1 − z h_n = −ℓ^m`, whose kernel has order `ℓ^m`.
-- *An isomorphism.* For `d = id` and `F₁ = F₂`, both cohomology groups vanish and `R = 1`.
+- *An isomorphism.* For `d = id` and `F₁ = F₂ = F`, both cohomology groups vanish and
+  `R = (det(1 − XF), det(1 − XF))` is cross-equal to `1` (for `F = (1)` it is `(1 − X, 1 − X)`, not
+  `1`), so `v_ℓ(R(z)) = 0` wherever `det(1 − zF) ≠ 0`, in particular for every `m ≥ m₀`.
 
 ### Examples
 
@@ -1325,7 +1327,8 @@ AbelianDualityAndLifting §1.1 (clause (a3)); Mathlib `Matrix.charpoly_inv`; Tau
 - *The arithmetic convention is excluded.* With the arithmetic Frobenius in place of `σ_x`, the factor
   at `Spec k` of `E` would be `(1 − aT + qT²)⁻¹`, whose first ghost component `a` is not the trace sum
   `a/q` of 1.26.
-- *Degenerate cases.* For `X` empty, or `A` of relative dimension `0`, `L = 1`.
+- *Degenerate cases.* For `X` empty, or `A` of relative dimension `0`, `L_ℓ(X, A, T) = 1`, and `L(X, A)`
+  is cross-equal to `1`.
 
 ### Examples
 
@@ -1622,8 +1625,9 @@ DeligneWeightsAndPurity §0.8.
   (2.7), of rationality on the torus (4.15) and of the twisted length test (5.20) as the homes of the
   formal library's terms in its assembly; and through it the family reaches the formal library's form of
   the joint of DivisorClassesOnSurfacesOverFiniteFields.
-- TransferToTheTorus states its leading-term statement of a family in terms of the fractions and leads of
-  1.1(a) and 1.3(a), the trace sums and L-fractions of 1.26 and the families over windows of 1.27.
+- TransferToTheTorus is to state its leading-term statement of a family in terms of the fractions and
+  leads of 1.1(a) and 1.3(a), the trace sums and L-fractions of 1.26 and the families over windows of
+  1.27, citing these sections rather than stating them again.
 - AbelianDualityOnTori names the bounds and bridge classes of 2.7 as provenance of class arguments of
   the formal library, in prose.
 
