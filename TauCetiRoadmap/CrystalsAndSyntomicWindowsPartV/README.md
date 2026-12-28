@@ -503,7 +503,7 @@ group over a ring `S` with universal vector extension `U` and a model `m` over s
 condition of exponent `#k` and with the characteristic polynomial of `c(x, x)(v)` fixed by `σ_W`. Then
 `#k · tr(A_(x.r)) = trace c(x, x)(v)` in the fraction field of `W`. Route. Every abelian variety over `k` has
 a universal vector extension with a model over `π_W` by (UV) and (Mod): `W` is weakly complete, `p` is a
-non-zero-divisor on it and `π_W` is a reduction at `p` (CrystalsAndSyntomicWindows §1.1 (f)), and `W` is
+non-zero-divisor on it and `π_W` is a reduction at `p` (CrystalsAndSyntomicWindows §§1.1 (e) and 1.1 (f)), and `W` is
 dagger-finite, a weakly complete ring with a reduction onto a finite ring being so
 (AbelianDualityAndLiftingPartII §1.1 (a)). The fibre `G = A_(x.r)` is an abelian variety; take a model `n` of
 `G` over `π_W` and its identity point `o`, and the identification `a` of `G` with the fibre. Then
@@ -689,7 +689,7 @@ A6.10 and A6.11; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.2.18; Tau Cet
 ### Dependencies
 
 §2.2 (a) needs Tau Ceti `Matrix.det_aeval_eq_resultant` and AbelianSchemesAndArithmeticModuli §A6.9. §2.2 (b)
-needs §2.2 (f). §2.2 (c) needs §2.2 (b), §1.1, CrystalsAndSyntomicWindows §1.1 (f),
+needs §2.2 (f). §2.2 (c) needs §2.2 (b), §1.1, CrystalsAndSyntomicWindows §§1.1 (e) and 1.1 (f),
 CrystalsAndSyntomicWindowsPartIV §3.4 (g), AbelianDualityAndLiftingPartII §§1.1 (a), 1.2 (e) and 3.5 (e) and
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.2.18. §2.2 (d) needs CrystalsAndSyntomicWindows §§1.1 (c),
 1.1 (e), 2.3 (b) and CrystalsAndSyntomicWindowsPartIV §§3.4 (e) and 3.4 (g). §2.2 (e) needs §2.2 (c), §2.2 (d),
