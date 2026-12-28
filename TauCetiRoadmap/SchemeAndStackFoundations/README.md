@@ -7494,6 +7494,7 @@ Layer 0: §0.7 (dimension). Layer 1: §1.1, §1.18–§1.19 (stacks, for §3.7).
 (line bundles, coherent cohomology, genus, Riemann–Roch and Serre duality for line bundles);
 JacobianChallenge Layers C–F (§§3.6–3.8); StableReduction Layers
 0–2; AlgebraicVectorBundles L0B–L0C; ClassFieldTheory Layer 5.
+§3.9 needs JacobianChallenge §B.2.
 
 ## Layer 4: deformations, formal schemes, models and alterations
 
@@ -11098,6 +11099,8 @@ projections, the quotient `X/R` is affine, `X → X/R` is finite locally free an
 39.23.9 (03BM)), for §1.9a; 0E, its Layer 0.5 (along a flat surjective quasi-compact `p : S' ⟶ S`,
 every `TauCeti.DescentDatum p X` with `X ⟶ S'` affine is effective; Stacks, Lemma 35.37.1 (0245)),
 for §1.1a.
+§3.9 uses JacobianChallenge §B.2 (the trace as a sum of residues, the residue theorem and Serre
+duality through the trace).
 
 ### Scheme and site contracts owned here
 
