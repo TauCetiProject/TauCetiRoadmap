@@ -698,10 +698,10 @@ Source: Andersen–Ueno Propositions 5.1–5.2.
 
 ### 5.4 Punctured-torus S maps and the ordered coordinate formula
 
-On every punctured-torus sector construct the actual extended mapping-
-class lifts S,T,T′ and prove S=T⁻¹(T′)⁻¹T⁻¹ with T′=STS⁻¹ in the source's
-convention. Recover each S(λ) from §5.3's twists and sewing. Prove the
-ordered F/R coordinate expression of Andersen–Ueno Theorem 1.2. Write t_i for
+Use the underlying mapping-class identities S=T⁻¹(T′)⁻¹T⁻¹ and T′=STS⁻¹
+in Andersen–Ueno's convention. Construct their lifts and recover each S(λ)
+from §5.3's twists and sewing. Prove the ordered F/R coordinate expression
+of Andersen–Ueno Theorem 1.2. Write t_i for
 its source Dehn-twist scalar, which the source calls d_i: it is not the
 categorical dimension d_i of Conventions. With all multiplicity spaces
 and bases as in the source, prove
@@ -717,24 +717,38 @@ Retain the central extension and boundary twist: in the boundary-based
 marking groupoid S⁴=T_boundary⁻¹, not the closed-torus relation S⁴=1;
 compare its lifts and integer corrections in the weighted point model.
 
-For that comparison on the one-holed torus, fix L=⟨α⟩ and let c be
-the central weight-one identity. Choose the weight-zero lifts
-T̂=([T],0) and T̂′=([T′],0), and define the Andersen–Ueno lift
+Fix L=⟨α⟩, α·β=1, S(α)=β, S(β)=−α and T(β)=β+α, and let c be
+the central weight-one identity. Write T̂=([T],0), T̂′=([T′],0) and
+Ŝ=([S],0) for the endomorphisms at L. In the product below the Maslov
+terms vanish because T fixes L, so
 
-    Ŝ_AU=T̂⁻¹(T̂′)⁻¹T̂⁻¹.
+    Ŝ_AU=T̂⁻¹(T̂′)⁻¹T̂⁻¹=Ŝ.
 
-Compute the Maslov terms in the three compositions and prove
-Ŝ_AU=([S],0). The lift that compares with the normalized categorical
-S-matrix is instead Ŝ_cat=c∘Ŝ_AU=([S],1), with adapter
-Z(Ŝ_cat)=κ Z(Ŝ_AU). Carry this adapter through the ordered coordinate
-formula; the unweighted mapping-class identity in the source does not by
-itself identify these two lifts.
+In the conjugation ŜT̂Ŝ⁻¹, the last term is
+−μ(⟨α−β⟩,⟨β⟩,⟨α⟩)=+1 in §0.0's convention. Prove
 
-*Needs:* §§1.3, 5.2–5.3; TauCetiRoadmap.GeometricTopology §9.3.8;
+    ŜT̂Ŝ⁻¹=c∘T̂′,
+    Z(T̂′)=κ⁻¹ Z(Ŝ) Z(T̂) Z(Ŝ)⁻¹.
+
+Also compute (ŜT̂)³=c∘Ŝ² from §0.1. On the vacuum torus, identify
+Z(Ŝ_AU) with the normalized categorical S-matrix by the Hopf-link
+pairing of the two solid tori, in the basis with S_0i=d_i/D.
+
+Keep the endomorphism at L distinct from the changes of Lagrangian in the
+source's sewing comparison. Follow Andersen–Ueno's proof of Theorem 1.1:
+transport the weight-zero endomorphism at Θ^α by the cut identification
+f_α to obtain S(λ)⁻¹. Use that inverse identification in deriving the
+ordered formula for S(λ) above. When expressing the second twist by
+conjugation in this derivation, use the displayed κ⁻¹ factor in Z(T̂′).
+
+*Needs:* §§0.1, 1.3, 3.3–3.4, 5.2–5.3;
+TauCetiRoadmap.GeometricTopology §9.3.8;
 Mathlib finite sums, matrix entries and equality of linear maps.
 
-Source: Andersen–Ueno Theorem 1.2 (coordinate formula), Theorem 3.1
-(genus-zero determination) and Theorem 6.1 (punctured-torus reduction);
+Source: Andersen–Ueno, arXiv:math/0611087v1, Remark 2.2 and
+Definition 2.5 (p. 6), Theorem 6.1 and its proof (p. 17), the proof of
+Theorem 1.1 (pp. 19–20), and Theorem 1.2 (coordinate formula);
+Theorem 3.1 (genus-zero determination).
 Bakalov–Kirillov §4.19 and §4.22, relations (4.14)–(4.16).
 
 ### 5.5 Full natural-equivalence determination
@@ -772,18 +786,19 @@ and categorical Verlinde:
 Retain the normalization of S_0i=d_i/D. Compute the semion rank and anomaly
 of §3.4, the effect of increasing weight by one, and both separating and
 nonseparating sewing with the respective factors of §4.3. On the
-one-holed torus test the boundary-twist relation and the two lifts of
-§5.4. For the semion, put
+one-holed torus test the boundary-twist relation and the lifts of §5.4.
+For the semion, put
 
-    H=(1/√2) [[1,1],[1,−1]],    T=diag(1,i).
+    H=(1/√2) [[1,1],[1,−1]],    T=diag(1,i),    κ=(1+i)/√2.
 
-Then check
+On the vacuum torus check
 
-    T⁻¹(HTH⁻¹)⁻¹T⁻¹=κ⁻¹H=Z(Ŝ_AU),
-    Z(Ŝ_cat)=κ Z(Ŝ_AU)=H.
+    Z(T̂′)=κ⁻¹HTH⁻¹,    T⁻¹(κ⁻¹HTH⁻¹)⁻¹T⁻¹=H=Z(Ŝ_AU),
+    (HT)³=κH².
 
-Thus the rebuilt Andersen–Ueno lift agrees with the categorical normalized
-S only after the specified central weight-one adapter.
+Here the factor κ in the cubic relation comes from the central
+weight in (ŜT̂)³=c∘Ŝ². Equivalently, the conjugate of T̂ differs
+from the weight-zero second twist by c.
 Use the braided pointed category of the metric group (ℤ/2,q), q(s)=i,
 constructed in ConcreteFusionCategories §§2.1–2.2. From its supplied
 dimensions (1,1), twist (1,i) and S matrix [[1,1],[1,−1]], compute D,
