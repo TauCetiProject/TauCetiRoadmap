@@ -876,9 +876,17 @@ not an admitted theorem.
 
 Use §1.7.3 for actual marked/rayed surfaces, capped homology and
 topological sewing, and §9.3.8 for the full Lego–Teichmüller marking
-complex. Use §1.1 for collars and §9.1 for handlebodies. The existing boundary-pointwise Mod(F)
+complex. Use §1.1 for collars, §1.7 for compact smooth surfaces, §1.7.2
+for mapping class groups and Dehn twists, §5.2 for Dehn filling and
+framed surgery, and §9.1 for handlebodies. The existing boundary-pointwise Mod(F)
 and connected pants graph are not aliases for the new groupoid and its
 simply-connected marked complex.
+
+### From AlgebraicTopology
+
+Use AlgebraicTopology §§6.3–6.4 for fundamental classes and
+Poincaré–Lefschetz duality: the intersection form in Section 0.0's
+signature comparison and the surface Poincaré duality of Section 0.2.
 
 ### From linear symplectic suppliers
 
@@ -889,10 +897,11 @@ canonical SymplecticForm.IsLagrangian, orthogonal and transport API;
 Section 0.0 owns only the comparison, rational
 extension, normalized group cocycle and weighted-cobordism specialization.
 
-### From PivotalSpherical and BraidedFusionAndModularData
+### From PivotalSpherical, BraidedFusionAndModularData and ConcreteFusionCategories
 
-Use PivotalSpherical §§2.1, 3.1–3.4, 8.2–8.3, 10.1 for scalar traces,
-perfect split pairings and ribbon/pivotal structures. Use
+Use PivotalSpherical §§2.1, 3.1–3.4, 8.1–8.3, 10.1 for scalar traces,
+perfect split pairings, twisted pointed categories and ribbon/pivotal
+structures. Use
 BraidedFusionAndModularData §§1.1, 2.1–2.2, 3.2–3.3 for categorical modularity,
 the cubic modular relation, nonzero dimensions, Verlinde and Gauss
 identities at the stated field generality. The general-ring split
