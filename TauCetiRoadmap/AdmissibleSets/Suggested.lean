@@ -12,14 +12,14 @@ public import TauCeti.ModelTheory.Scott.Rank
 public import TauCeti.ModelTheory.Scott.Sentence
 
 /-!
-# Admissible sets: target signatures for the most delicate interfaces
+# Admissible sets: definitions and target statements
 
-**This file is not the roadmap and is not exhaustive.** It prototypes the interfaces whose shape
-decides the rest of the roadmap: the set-theoretic substrate and Kripke–Platek set theory, the
-`Δ₀` and `Σ` formula classes, the constructible hierarchy, the bridge to higher recursion theory,
-admissible languages and set-coded syntax, the external and internal infinitary calculi, Barwise
-completeness and compactness, solid models of prescribed height with Sacks's theorem, and Nadel's
-bound.
+**This file is not the roadmap and is not exhaustive.** It states the definitions and
+theorems on whose form the rest of the roadmap depends: the set-theoretic substrate and
+Kripke–Platek set theory, the `Δ₀` and `Σ` formula classes, the constructible hierarchy, the bridge
+to higher recursion theory, admissible languages and set-coded syntax, the external and internal
+infinitary calculi, Barwise completeness and compactness, solid models of prescribed height with
+Sacks's theorem, and Nadel's bound.
 
 Substrate: Mathlib's `ZFSet.{u}` (Layers 0–2 for every universe `u`, Layers 3–7 at `u = 0`),
 with Tau Ceti's language of set theory `Language.set`, the structure on a set `A` given by the
@@ -56,11 +56,12 @@ Definitions:
   (§6.2);
 * `tupleCode`, `structCode`: set codes of a countable relational structure (§7.1).
 
-Not prototyped: the predicate language `set⁺` and relative admissibility (§0.4; the Layer 0–2
+Not stated: the predicate language `set⁺` and relative admissibility (§0.4; the Layer 0–2
 statements here are the case of the empty predicate), relativization (§§3.1,
 3.5), the `Δ₁` presentation of syntax and proof objects (§4.5), constant substitution in internal
 derivations (§4.5), the bridge between HigherRecursionTheory indices and set codes (§5.4), the
-neutrality of padding and Nadel's theorem as stated by Marker (§7.4). `Σ` collection and `Δ₁`
+neutrality of padding and Nadel's theorem as stated by Marker (§7.4). Truncation is stated for
+structures of `EpsLang A` (§6.1), not in the `set⁺` form of §1.6. `Σ` collection and `Δ₁`
 separation are stated for every model of `KP` and for admissible sets; `Σ` reflection and recursion
 are stated for admissible sets, the transitive case of the roadmap's statement for every model of
 `KP`. The Mostowski collapse and the sets `H(κ)` are TransitiveModelsAndAbsoluteness's (§§4.1 and
@@ -336,7 +337,7 @@ theorem exists_equiv_constructible_of_sigmaOne_elementary {α : Ordinal.{u}}
 /-! ### Layer 3: bridges to higher recursion theory
 
 The bridge theorems consume the HigherRecursionTheory vocabulary. The stand-ins below have the
-same meaning, and HigherRecursionTheory's declarations replace them: `ω₁^Y` in the form of the
+same meaning, since this file cannot import HigherRecursionTheory: `ω₁^Y` in the form of the
 supremum of the order types of the well-orders of `ℕ` computable from the oracle `Y` (§3.1 proves
 it equal to the notation definition), and lightface `Σ¹₁` in Kleene normal form with witnesses in
 Baire space. -/
