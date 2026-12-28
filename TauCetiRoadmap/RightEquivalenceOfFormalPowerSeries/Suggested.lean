@@ -1,4 +1,6 @@
 import Mathlib
+import TauCeti.RingTheory.MvPowerSeries.Ideal.LocalOrder
+import TauCeti.RingTheory.MvPowerSeries.Order
 
 /-!
 # Right equivalence of formal power series
@@ -15,8 +17,10 @@ roadmap is `README.md`; this file is not the roadmap and not an exhaustive check
 against the pinned Mathlib and Tau Ceti, every headline result (all are statable at the pins)
 and the numbered targets their routes use. Target 0.2 consists of identities between integer
 polynomials in the coefficients, proved by expanding both sides, and is not stated here. The
-Jacobian matrix at the origin is a verbatim copy of the definition of FormalLagrangeInversion
-§3.1, whose inverse function theorem the route of 1.2 consumes.
+description of `𝔪^k` by coefficients is pinned Tau Ceti's
+`MvPowerSeries.mem_maximalIdeal_pow_iff_le_order` with `MvPowerSeries.le_order_iff`, imported
+above and not restated. The Jacobian matrix at the origin is a verbatim copy of the definition
+of FormalLagrangeInversion §3.1, whose inverse function theorem the route of 1.2 consumes.
 -/
 
 open MvPowerSeries
@@ -81,20 +85,6 @@ def jacobianAtZero (g : σ → MvPowerSeries τ R) : Matrix σ τ R :=
   Matrix.of fun i j ↦ MvPowerSeries.coeff (Finsupp.single j 1) (g i)
 
 end InverseFunction
-
-/-! ## Layer 0: powers of the maximal ideal and binary cubics -/
-
-section Layer0
-
-variable {σ K : Type*} [Field K] [Fintype σ]
-
-/-- 0.1 A series lies in `𝔪^k` exactly when its coefficients of total degree `< k` vanish. -/
-theorem mem_maximalIdeal_pow_iff (f : MvPowerSeries σ K) (k : ℕ) :
-    f ∈ IsLocalRing.maximalIdeal (MvPowerSeries σ K) ^ k ↔
-      ∀ d : σ →₀ ℕ, d.degree < k → coeff d f = 0 := by
-  sorry
-
-end Layer0
 
 /-! ## Layer 1: automorphisms and invariants -/
 
