@@ -57,7 +57,7 @@ Definitions:
 * `tupleCode`, `structCode`: set codes of a countable relational structure (§7.1).
 
 Not prototyped: the predicate language `set⁺` and relative admissibility (§0.4; the Layer 0–2
-statements here are the case of the empty predicate), condensation (§2.4), relativization (§§3.1,
+statements here are the case of the empty predicate), relativization (§§3.1,
 3.5), the `Δ₁` presentation of syntax and proof objects (§4.5), constant substitution in internal
 derivations (§4.5), the bridge between HigherRecursionTheory indices and set codes (§5.4), the
 neutrality of padding and Nadel's theorem as stated by Marker (§7.4). `Σ` collection and `Δ₁`
@@ -319,6 +319,18 @@ def IsAdmissibleOrdinal (α : Ordinal.{u}) : Prop :=
 are `L (ordinalOf A)`, which is admissible (Barwise §II.6; Marks, Exercise 5.4). -/
 theorem constructible_inner_model {A : ZFSet.{u}} (hA : IsAdmissible A) :
     IsAdmissibleOrdinal (ordinalOf A) ∧ constructible (ordinalOf A) ⊆ A := by
+  sorry
+
+/-- §2.4: **condensation**. For a limit ordinal `α > ω`, a set `X ⊆ L α` that is Lévy
+`Σ₁`-elementary in `L α` (for formulas `∃ y₁ ⋯ ∃ yₘ, φ` with `φ` in `Δ₀` and parameters from `X`)
+is isomorphic to `L β` for some `β ≤ α`. As `L β` is transitive, it is the Mostowski collapse of
+`X`. -/
+theorem exists_equiv_constructible_of_sigmaOne_elementary {α : Ordinal.{u}}
+    (hα : Order.IsSuccLimit α) (hω : Ordinal.omega0 < α) {X : ZFSet.{u}} (hX : X ⊆ constructible α)
+    (helem : ∀ (n m : ℕ) (φ : Language.set.BoundedFormula (Fin n) m), φ.IsDeltaZero →
+      ∀ v : Fin n → X, φ.exs.Realize v ↔
+        φ.exs.Realize fun i => (⟨(v i).1, hX (v i).2⟩ : constructible α)) :
+    ∃ β ≤ α, ∃ e : X ≃ constructible β, ∀ x y : X, x.1 ∈ y.1 ↔ (e x).1 ∈ (e y).1 := by
   sorry
 
 /-! ### Layer 3: bridges to higher recursion theory
