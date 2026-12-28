@@ -1,0 +1,8 @@
+# Layer 3 now lists the suppliers of the new §3.4 in its dependency summary.
+# The statements and inputs of the existing sections are unchanged.
+[[roadmap]]
+roadmap = "LanglandsParametersAndPacketsDictionary"
+kind = "editorial"
+fp_rule = 1
+sections = 5
+digest = "fdd5f679041ac15138b2d47a8f3ff41eede93bbe42cb14be755fb9a5ffa87167"

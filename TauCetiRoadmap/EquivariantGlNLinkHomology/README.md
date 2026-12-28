@@ -863,7 +863,9 @@ Layers 2–5. SpectralSequencesAndConvergence §§3.4, 5.1, 5.3. Tau Ceti: filte
 Throughout this layer coefficients are `ℂ`, `N ≥ 2`, and knots carry the label `1`. The
 concordance properties of the invariants defined here (slice-genus bounds, Lobb's homomorphisms
 `s_N`, the comparison with Rasmussen's invariant, slice-torus invariants) need the cobordism maps
-of the downstream GlNLinkHomologyFunctoriality roadmap and are proved there.
+of the downstream GlNLinkHomologyFunctoriality roadmap and are proved there; the axioms of a
+slice-torus invariant, their consequences and the Milnor conjecture they imply are
+GeometricTopology §6.6's.
 
 ### 7.1 The filtration degrees of a knot
 
@@ -967,7 +969,14 @@ three- and four-term cancellations.
   factorization literature that it uses are stated and proved for the foam complexes.
 - *Triply graded (HOMFLYPT) homology* (Khovanov–Rozansky, *Matrix factorizations and link homology
   II*) and Lewark's reduced–unreduced spectral sequence and linear independence results built on
-  it (Lewark, Theorems 1–3): they rest on Soergel bimodules, which no roadmap in the library owns.
+  it (Lewark, Theorems 1–3): triply graded homology from Soergel bimodules is the SoergelBimodules
+  roadmap's (its Layer 6); the Khovanov–Rozansky matrix factorization definition and Rasmussen's
+  spectral sequences from it to `sl(N)` homology are outside that roadmap as well (its Scope and
+  ownership), since the StablePeriodicCurved roadmap owns only `ℤ/2`-graded matrix factorizations
+  (its Layer 7) and no roadmap owns the internally graded ones of a homogeneous potential that
+  Khovanov–Rozansky's complexes are built from; Lewark's results, which are proved with
+  Khovanov–Rozansky's matrix factorization complexes and Rasmussen's spectral sequences, are not
+  targets here.
 - *Lewark–Lobb's sliceness obstructions beyond slice-torus invariants and computer calculations*
   (their §§4–6), and the topological applications of `ℷ_N` (their Propositions 1.11–1.12): they rest
   on computations with specific knots.

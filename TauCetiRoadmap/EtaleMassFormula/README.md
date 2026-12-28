@@ -23,6 +23,11 @@ and the discriminant exponent); the [`p`-adic extension families
 roadmap](../PadicExtensionFamilies/README.md) consumes its classification of extensions by their
 unramified part.
 
+Every target of Layers 0–3 is proved in Tau Ceti at the pinned commit, on the objects this README
+specifies; *From Tau Ceti* below lists the declarations, and `Suggested.lean` states the headline
+targets of those layers on them and closes each by the library's theorem. Layer 4 is open at the
+pin.
+
 Suggested home: `TauCeti/NumberTheory/LocalField/EtaleMassFormula/`.
 
 ## How to read the build
@@ -33,8 +38,9 @@ by their unramified part and supplies the subfield form and the orbit count Laye
 computes the transitive mass by residue degree from Serre's formula over `K_f`. Layer 3 assembles
 Bhargava's formulas. Layer 4 applies them over each finite subextension to get the wreath-product
 masses of Kedlaya and Wood. A target's `*Needs:*` line names the earlier subsections, supplier contracts
-and library declarations it rests on. `Suggested.lean` states the definitions and the headline
-theorems of every layer; the classification of §1.1 and the transport of §2.1 are README only.
+and library declarations it rests on. `Suggested.lean` states the headline theorems of Layers 0–3
+on Tau Ceti's declarations, each closed by the library's theorem, and the definitions and headline
+theorems of Layer 4, which are open; the transport of §2.1 is README only.
 
 ## Conventions
 
@@ -53,11 +59,10 @@ theorems of every layer; the classification of §1.1 and the transport of §2.1 
   Galois sets is the sum over classes weighted by `1/#Aut` (§0.4). Do not state the mass formulas
   over a quotient type of étale algebras.
 - **Invariants of subextensions are totalized.** For `L : IntermediateField K (SeparableClosure K)`,
-  `intermediateFieldDiscriminantExponent L` and `intermediateFieldInertiaDegree L` are
-  `TauCeti.discriminantExponent K L` and `TauCeti.inertiaDegree K L` for the local-field structure
-  of the `TauCeti.finiteIntermediateField*` adapters when `L / K` is finite, and `0` otherwise. The
-  first is Tau Ceti's `IntermediateField.discriminantExponent`; the second goes beside it as
-  `IntermediateField.inertiaDegree`.
+  `L.discriminantExponent` and `L.inertiaDegree` (Tau Ceti's `IntermediateField.discriminantExponent`
+  and `IntermediateField.inertiaDegree`) are `TauCeti.discriminantExponent K L` and
+  `TauCeti.inertiaDegree K L` for the local-field structure of the
+  `TauCeti.finiteIntermediateField*` adapters when `L / K` is finite, and `0` otherwise.
 - **Sums are in `ℝ≥0∞`.** In equal characteristic `p` there are infinitely many Galois sets of size
   `n ≥ p`, so every mass is a `∑'` valued in `ℝ≥0∞`, and equality with a finite value encodes
   convergence.
@@ -73,11 +78,11 @@ theorems of every layer; the classification of §1.1 and the transport of §2.1 
 ### 0.1 the orbit weight
 
 For a set `X` with an action of `Gal(K^sep/K)`, `orbitDiscriminantExponent K X` is the sum, over the
-orbits, of `intermediateFieldDiscriminantExponent` of the fixed field of the stabilizer of a point of
+orbits, of `IntermediateField.discriminantExponent` of the fixed field of the stabilizer of a point of
 the orbit, defined with `∑ᶠ` over `MulAction.orbitRel.Quotient` and `Quotient.out`. The choice of
 point does not matter: the fixed field of the stabilizer of `σ • x` is the image of that of `x`
 under `σ`, hence `K`-isomorphic to it
-(`intermediateFieldDiscriminantExponent_fixedField_stabilizer_smul`). *Needs:* the MassFormula
+(`discriminantExponent_fixedField_stabilizer_smul`). *Needs:* the MassFormula
 contract (invariance under `K`-isomorphism); Mathlib `IntermediateField.fixedField`,
 `MulAction.stabilizer`.
 
@@ -131,7 +136,8 @@ Galois sets of `g` at the fixed field of the stabilizer of `0` is `(n − 1)!` t
 
 ### 0.4 the bridge to étale algebras
 
-`homMulAction` is the action of `Gal(K^sep/K)` by composition on `A →ₐ[K] SeparableClosure K`, and
+`AlgEquiv.mulActionAlgHom` is the action of `Gal(K^sep/K)` by composition on
+`A →ₐ[K] SeparableClosure K`, and
 `etaleDiscriminantExponent K A` its weight. For a finite product of finite subextensions the weight
 is the sum of their discriminant exponents (`etaleDiscriminantExponent_pi`): a map from a product of
 fields to a field factors through one projection, so the orbits are indexed by the factors, and the
@@ -175,8 +181,9 @@ degree `f` onto the orbit set `𝒯(K_f, n/f)/Gal(K_f/K)`: two choices differ by
 which gives surjectivity. Two `K_f`-classes are `K`-isomorphic exactly when they lie in one orbit,
 and every degree-`n` class arises for exactly one `f ∣ n`. The classification covers inseparable
 finite extensions too; the separable classes in `𝒯(K_f, n/f)` are the classes of `σ_{K_f}(n/f)`.
-README only. *Needs:* the LocalFieldsRamification contract (unramified extensions, the
-factorization).
+Lean form `TauCeti.totallyRamifiedOrbitEquiv`, over an unramified `F/K` and on isomorphism classes
+(`TauCeti.TotallyRamifiedClass`, `TauCeti.FiniteExtensionClass`). *Needs:* the
+LocalFieldsRamification contract (unramified extensions, the factorization).
 
 **Checks.**
 
@@ -214,7 +221,7 @@ Inside `SeparableClosure K`, `L^ur` is `L ⊓ K^ur`, and for `L` finite over `K`
 `K_{f(L/K)} ≤ L` (`unramifiedExtension_inertiaDegree_le`). So the subextensions of degree `n` and
 residue degree `f` are exactly those containing `K_f` that are totally ramified of degree `n/f` over
 it. **The residue degree is an invariant of the `K`-isomorphism class**, junk case included
-(`intermediateFieldInertiaDegree_eq_of_algEquiv`, from the invariance of `TauCeti.inertiaDegree`
+(`IntermediateField.inertiaDegree_eq_of_algEquiv`, from the invariance of `TauCeti.inertiaDegree`
 under isomorphism of the residue fields). **The orbit count for every finite subextension**
 (`ncard_isomorphic_mul_natCard_algEquiv_eq_finrank`): `L/K` separable of degree `n` has `n`
 embeddings into `SeparableClosure K`, and those with a given image form an `Aut_K(L)`-torsor. It is
@@ -270,7 +277,7 @@ this one. *Needs:* 1.3, 2.1; `TauCeti.discriminantExponent_tower`,
 ### 2.3 splitting symbols and the transitive mass
 
 `GaloisSet.splittingSymbol` is the multiset, over the orbits, of `(f, e)` for the fixed field `F` of
-a point stabilizer, with `f = intermediateFieldInertiaDegree F` and `e = [F : K] / f` ([Bhargava
+a point stabilizer, with `f = IntermediateField.inertiaDegree F` and `e = [F : K] / f` ([Bhargava
 2007, (2.1)]); well defined on orbits since `f` and the degree are invariants of the
 `K`-isomorphism class (1.3). **The transitive mass** (`etaleMass_isTransitive_splittingSymbol`):
 the Galois sets of size `fe` with symbol `{(f, e)}` have one orbit, whose stabilizers' fixed field
@@ -565,8 +572,7 @@ In Tau Ceti these are `TauCeti.tsum_one_div_natCard_residueField_pow_wildExponen
 those names. The orbit count there is the totally ramified case of
 `IntermediateField.ncard_isomorphic_mul_natCard_algEquiv_of_isSepClosed`
 (`TauCeti/FieldTheory/IntermediateField/Isomorphic.lean`), for any finite separable `E/K` inside a
-separably closed `Ω`; §1.3 consumes that one. `Suggested.lean` states `intermediateFieldDiscriminantExponent` with the body of the
-Tau Ceti declaration, and cites Theorem 1 from the README.
+separably closed `Ω`; §1.3 consumes that one.
 
 ### From [LocalFieldsRamification](../../Completed/LocalFieldsRamification/README.md), implemented in Tau Ceti
 
@@ -597,6 +603,47 @@ Layer 0 (residue degree and the structure adapters):
 - **The structure adapters** `TauCeti.finiteIntermediateFieldValuativeRel`,
   `TauCeti.finiteIntermediateFieldTopology`, `TauCeti.finiteIntermediateField_isNonarchimedeanLocalField`
   and `TauCeti.finiteIntermediateField_valuativeExtension` (`FiniteExtension/IntermediateField.lean`).
+
+### From Tau Ceti
+
+At the pinned commit Tau Ceti proves every target of Layers 0–3; Layer 4 is not there. Files are
+under `TauCeti/NumberTheory/LocalField/EtaleMassFormula/` unless another directory is given; names
+are in namespace `TauCeti` unless they begin with `IntermediateField.` or `AlgEquiv.`.
+
+- *Layer 0*: `GaloisSet` with `GaloisSet.mulAction`, `GaloisSet.IsTransitive`,
+  `GaloisSet.finrank_fixedField_stabilizer` and `GaloisSet.tsum_isTransitive`
+  (`TauCeti/FieldTheory/Galois/GaloisSet/Basic.lean`); `orbitDiscriminantExponent`,
+  `discriminantExponent_fixedField_stabilizer_smul` and `orbitDiscriminantExponent_sum`
+  (`OrbitWeight.lean`); `GaloisSet.discriminantExponent`,
+  `GaloisSet.discriminantExponent_of_isTransitive`, `etaleMass`, `etaleMass_zero` and
+  `etaleMass_one` (`Mass.lean`); `AlgEquiv.mulActionAlgHom`
+  (`TauCeti/Algebra/GroupAction/AlgHom.lean`), `etaleDiscriminantExponent` and
+  `etaleDiscriminantExponent_pi` (`EtaleWeight.lean`); `tsum_etaleDiscriminantExponent`
+  (`EtaleAlgebra.lean`).
+- *Layer 1*: `totallyRamifiedOrbitEquiv` (`Classification.lean`); `IntermediateField.inertiaDegree`,
+  `IntermediateField.inertiaDegree_eq_of_algEquiv`,
+  `IntermediateField.inf_maximalUnramifiedExtension`,
+  `IntermediateField.unramifiedExtension_inertiaDegree_le` and
+  `IntermediateField.natCard_algEquiv_eq_mul`
+  (`TauCeti/NumberTheory/LocalField/Unramified/IntermediateField.lean`); the weighted identity of
+  1.2 as `tsum_div_natCard_algEquiv_eq_inv_mul_of_inertiaDegree_eq` (`AutomorphismCount.lean`); and
+  the orbit count `IntermediateField.ncard_isomorphic_mul_natCard_algEquiv_of_isSepClosed`
+  (`TauCeti/FieldTheory/IntermediateField/Isomorphic.lean`).
+- *Layer 2*: `tsum_inertiaDegree_eq` (`SubfieldCount.lean`); `GaloisSet.splittingSymbol` and
+  `etaleMass_isTransitive_splittingSymbol` (`Transitive.lean`).
+- *Layer 3*: `splittingSymbolAut`, `splittingSymbolExponent`, `ramificationPartition` and
+  `tsum_one_div_splittingSymbolAut_ramificationPartition` (`SplittingSymbol.lean`);
+  `etaleMass_splittingSymbol`, `etaleMass_ramificationPartition`,
+  `etaleMass_ramificationPartition_eq_zero`, `etaleMass_unramified`, `etaleMass_eq`,
+  `tsum_etaleDiscriminantExponent_eq`, `etaleMass_two`, `etaleMass_three` and `etaleMass_four`
+  (`Main.lean`); `infinite_galoisSet_iff` (`Finite.lean`).
+- *Checks*: `etaleMass_two_padicTwo` and `setOf_finrank_eq_two_padicTwo` (`PadicTwo.lean`),
+  `natCard_algEquiv_unramifiedExtension_two_sup_adjoin_padicTwo` (`UnramifiedPart.lean`) and
+  `tsum_finrank_eq_two_one_div_natCard_residueField_pow_discriminantExponent`
+  (`OddResidueCharacteristic.lean`), all under
+  `TauCeti/Examples/NumberTheory/LocalField/EtaleMassFormula/`. Three of Layer 1's checks have no
+  Lean statement at the pin: the cubic count over `ℚ_3`, the Frobenius orbits over `ℚ_4`, and the
+  moved class of `ℚ_2(∜−3)`.
 
 ### From Mathlib
 

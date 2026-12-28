@@ -1,8 +1,6 @@
 import Mathlib
 import TauCeti.RepresentationTheory.ClassicalGroups.DominantWeight
 import TauCeti.RepresentationTheory.ClassicalGroups.GelfandTsetlin.Basic
-import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Rational
-import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Basic
 import TauCeti.LinearAlgebra.RootSystem.Positive
 import TauCeti.LinearAlgebra.RootSystem.KostantPartition.Basic
 
@@ -19,10 +17,7 @@ dominant-weight triples (Layer 1); the chamberwise polynomiality of pointed unim
 vector partition functions and its wall agreement (1.5); the polarized Abel series of
 a lattice list, its absolute convergence and its rational function, and the cone
 identity (1.6); the reconstruction of a hive from its Gelfand–Tsetlin pattern, the
-uniform-gap bound and the stable equivalence (2.1); the hive model of the
-Littlewood–Richardson rule in its Schur-polynomial form and in its
-representation-theoretic form on the pinned rational Weyl modules (the intertwiner
-and invariant dimensions), and the commutativity of hive counts (2.3); the type-A
+uniform-gap bound and the stable equivalence (2.1); the type-A
 Kostant partition function as an interval-matrix count, its total unimodularity and
 chamber polynomiality (2.6); associativity of the hive ring (3.2); the type-A PRV
 theorem and saturation (4.4, 4.6); multiplicity-one stretching (6.8); the Hermitian
@@ -31,14 +26,22 @@ of the README (polyhedrality and compactness of fibres, integral heights, chambe
 covering, growth bounds, the spectrum through the characteristic polynomial) are
 README targets and are not stated here.
 
+The pinned Tau Ceti proves the hive model of the Littlewood–Richardson rule of 2.3, on
+its own hive count: the Schur-polynomial form, the intertwiner and invariant dimensions
+on the rational Weyl modules, and the commutativity of hive counts
+(`TauCeti.Hive.schur_mul_eq_finsum_hiveCount`, `TauCeti.Hive.finrank_hom_eq_hiveCount`,
+`TauCeti.Hive.finrank_invariants_eq_hiveCount`, `TauCeti.Hive.hiveCount_comm`), so they
+are not restated here.
+
 Not statable at the pins, with the carrier each lacks: the hive–honeycomb correspondence and the honeycomb overlay (Layer 4: no honeycomb
 carrier); the puzzle rule, the integral Schubert ring of the complex Grassmannian and
 the Grassmannian cup-product theorem (Layers 5–6: no puzzle carrier and no integral
 Schubert cohomology of the finite Grassmannian); the Fourier boundary-value,
 wall-crossing and Todd reconstruction theorems (1.6: the tempered lattice sum
 `Σ_b c(b) δ_b` is a construction target, not a declaration); the diagonal overgroup
-restriction comparison (2.7: the overgroup carriers are a declared ClassicalGroups
-gap); the excavation associator and the hive commutor as bijections and their cactus
+restriction comparison (2.7: the overgroup carriers and the external representation are
+ClassicalGroups Layer 6A's, declared only in that roadmap's file, which this file cannot
+import); the excavation associator and the hive commutor as bijections and their cactus
 coherence (Layers 3 and 9: only their count consequences are stated); the Kempf–Ness
 bridge (7.3: no projective flag orbits with moment maps); the Horn recursion (7.5:
 the Horn triples are a recursive construction target); and every type-A path and
@@ -353,49 +356,6 @@ theorem exists_stable_gt_equiv {n : ℕ} (l m g : TauCeti.DominantWeight (n + 1)
       ∀ h v, h.1.value v =
         gtCompletion l (e h).1 (v.1 2).val (n + 1 - (v.1 0).val) := by
   sorry
-
-/-- The hive model of the Littlewood–Richardson rule (Knutson–Tao–Woodward, *A positive
-proof*, Theorem 1): for polynomial dominant weights the
-product of Schur polynomials in `n` variables expands in Schur polynomials with hive
-counts as coefficients (Knutson–Tao I, Theorem 4 with Appendix 2, Proposition 4, for
-the hive form). The support is finite (1.2) and non-polynomial `γ` have count
-zero. In more than `n` variables the identity fails: for `n = 1` and two variables
-`s₍₁₎² = s₍₂₎ + s₍₁,₁₎`, while the rank-one hive count sees only `γ = (2)`. -/
-theorem schur_mul_eq_finsum_hiveCount {n : ℕ} (lam μ : TauCeti.DominantWeight n)
-    (hl : lam.IsPolynomial) (hm : μ.IsPolynomial) :
-    TauCeti.diagramSchurPoly n ℤ lam.shape * TauCeti.diagramSchurPoly n ℤ μ.shape =
-      ∑ᶠ γ : TauCeti.DominantWeight n,
-        (hiveCount (productBoundary lam μ γ) : ℤ) •
-          TauCeti.diagramSchurPoly n ℤ γ.shape := by
-  sorry
-
-open CategoryTheory MonoidalCategory in
-/-- The hive model of the Littlewood–Richardson rule on the pinned rational Weyl modules
-(Knutson–Tao–Woodward, *A positive proof*, Theorem 1; Knutson–Tao I, Theorem 4 with
-Appendix 2): for all dominant weights `λ, μ, γ` of `GLₙ(ℂ)`, the dimension of the space
-of intertwiners from `V_γ` to `V_λ ⊗ V_μ` in `FDRep ℂ (GL (Fin n) ℂ)` is the number of
-integer hives with boundary `(λ, μ, γ*)`. The pin builds `TauCeti.rationalWeylFDRep ℂ n γ`
-as an irreducible rational representation without identifying it as the irreducible of
-highest weight `γ`; the statement is on the native objects as they are. -/
-theorem finrank_hom_eq_hiveCount {n : ℕ} (lam μ γ : TauCeti.DominantWeight n) :
-    Module.finrank ℂ (TauCeti.rationalWeylFDRep ℂ n γ ⟶
-        TauCeti.rationalWeylFDRep ℂ n lam ⊗ TauCeti.rationalWeylFDRep ℂ n μ) =
-      hiveCount (productBoundary lam μ γ) := by sorry
-
-open CategoryTheory MonoidalCategory in
-/-- The invariant form of the hive model (2.3; Knutson–Tao I, Theorem 4 with Appendix 2):
-for all dominant weights `λ, μ, ν` of `GLₙ(ℂ)`, the dimension of the `GLₙ(ℂ)`-invariants of
-`V_λ ⊗ V_μ ⊗ V_ν`, the space of morphisms from the unit object of
-`FDRep ℂ (GL (Fin n) ℂ)`, is the number of integer hives with cyclic boundary `(λ, μ, ν)`. -/
-theorem finrank_invariants_eq_hiveCount {n : ℕ} (lam μ ν : TauCeti.DominantWeight n) :
-    Module.finrank ℂ (𝟙_ (FDRep ℂ (GL (Fin n) ℂ)) ⟶
-        TauCeti.rationalWeylFDRep ℂ n lam ⊗ TauCeti.rationalWeylFDRep ℂ n μ ⊗
-          TauCeti.rationalWeylFDRep ℂ n ν) =
-      hiveCount ![lam.1, μ.1, ν.1] := by sorry
-
-/-- Commutativity of the hive ring (2.3, 9.1): `c^γ_(λ,μ) = c^γ_(μ,λ)` for hive counts. -/
-theorem hiveCount_comm {n : ℕ} (l m p : TauCeti.DominantWeight n) :
-    hiveCount (productBoundary l m p) = hiveCount (productBoundary m l p) := by sorry
 
 /-! ## Layer 2.6: the type-A Kostant partition function -/
 

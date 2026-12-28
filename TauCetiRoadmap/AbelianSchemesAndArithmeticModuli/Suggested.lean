@@ -58,8 +58,13 @@ comparison. The invariant differentials (A1.3) and the Hodge line bundle (A6.38)
 relative differentials of a morphism to an arbitrary base scheme, with its base-change and
 zero-section comparisons: Tau Ceti's `Scheme.relativeDifferentials R X` is relative to `Spec R`
 (finite locally free under smoothness, invertible in relative dimension one), and A6.38 also needs
-determinants of finite locally free sheaves. None of these missing objects is replaced by an
-unspecified predicate.
+determinants of finite locally free sheaves. Semi-abelian schemes, extensions of abelian schemes by
+tori over a base and 1-motives are absent at the pins: the extension theorem for semi-abelian
+schemes, the classification of torus extensions, the Hodge realization of 1-motives and its
+families, Deligne's equivalence, Cartier duality and polarizations, the symmetric description and
+the analytic quotient (A7) need them, with the represented dual and, over `ℂ`, scheme
+analytification; Tau Ceti's mixed Hodge structures, polarizations and Lie exponential do not
+supply them. None of these missing objects is replaced by an unspecified predicate.
 -/
 
 open CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory AlgebraicGeometry MonObj

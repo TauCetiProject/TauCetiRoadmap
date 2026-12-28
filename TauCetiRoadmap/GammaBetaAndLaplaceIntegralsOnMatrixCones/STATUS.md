@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"GammaBetaAndLaplaceIntegralsOnMatrixCones","to_sha":"28c6021624fd8a34249cc749e8da87bafa2424b2","ts":"2026-12-27T11:34:56Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"§1.1: the determinant law det(P(x) y) = det(x)² det(y) and (Det P(x))^r = (det x)^(2n) in a Euclidean Jordan algebra","state":"partial"},{"id":"Layer 2","remaining":"§2.2 inversion Jacobian and inversion-invariance of d_*X; §2.4 spectral coordinates with their constant; §2.5 logarithmic coordinates","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"}],"readme_sha":"d0cca48d1db7fa65dc76b1cee30c129052ffa53a154aa6682a0da5d30d175bdb","roadmap":"GammaBetaAndLaplaceIntegralsOnMatrixCones","to_sha":"28c6021624fd8a34249cc749e8da87bafa2424b2"}-->
+# Status: GammaBetaAndLaplaceIntegralsOnMatrixCones
+
+This file documents the status of the GammaBetaAndLaplaceIntegralsOnMatrixCones roadmap up until `28c6021` (2026-12-27T11:34:56Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 1 is done apart from the Jordan-algebraic determinant law of §1.1. Layer 2 has its measures, the congruence Jacobian and the triangular change of variables, but it still lacks inversion and the spectral and logarithmic coordinates. The gamma, beta and Dirichlet integrals (Layer 3) and the Laplace transform (Layer 4) have not begun.
+
+### Named results
+
+- **The triangular change of variables** — on the cone of positive definite real symmetric or complex Hermitian matrices, `X = T Tᴴ` with `T` lower triangular of positive diagonal gives `dX = 2^m ∏ᵢ tᵢᵢ^(1 + d(m − 1 − i)) dT`, counting `i` from zero. This is the substitution through which Layer 3 will evaluate the gamma and beta integrals ([`lintegral_posCone_eq_lowerChart`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/SelfAdjointMatrix/Triangular.html#TauCeti.SelfAdjointMatrix.lintegral_posCone_eq_lowerChart)).
+- **The congruence Jacobian and invariance of `d_*X`** — for invertible `C`, substituting `X ↦ C X Cᴴ` multiplies `dX` by `|det C|^(2h)`, so the invariant measure is preserved by every congruence ([`lintegral_comp_selfAdjointConjugate_coordVolume`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/SelfAdjointMatrix/CoordVolume.html#TauCeti.SelfAdjointMatrix.lintegral_comp_selfAdjointConjugate_coordVolume), [`map_selfAdjointConjugate_invMeasure`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/SelfAdjointMatrix/CoordVolume.html#TauCeti.SelfAdjointMatrix.map_selfAdjointConjugate_invMeasure)).
+- **The triangular decomposition of the cone** — every positive definite matrix over `ℝ` or `ℂ` is `T Tᴴ` for exactly one lower triangular `T` with positive diagonal ([`existsUnique_lowerGram`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/GeneralizedPower.html#TauCeti.SelfAdjointMatrix.existsUnique_lowerGram)).
+- **Triangular multiplicativity of generalized powers** — `Δ_s(T Y Tᴴ) = Δ_s(T Tᴴ) Δ_s(Y)`. It is proved whenever `T` has nonzero real diagonal and `Y` has nonzero leading minors, which is more general than the roadmap asks ([`vectorPower_selfAdjointConjugate_lowerPart`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/GeneralizedPower.html#TauCeti.SelfAdjointMatrix.vectorPower_selfAdjointConjugate_lowerPart)).
+- **Spectra of symmetrized products** — for positive semidefinite `X` and `Y`, the matrices `X^(1/2) Y X^(1/2)` and `Y^(1/2) X Y^(1/2)` have the same characteristic polynomial, and hence the same `Δ(I − ·)` ([`Matrix.PosSemidef.charpoly_sqrt_mul_mul_sqrt_comm`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/Sqrt.html#Matrix.PosSemidef.charpoly_sqrt_mul_mul_sqrt_comm)).
+
+### Notable definitions and infrastructure
+
+- **The coordinate and invariant measures** — `dX` is the product of Lebesgue measures in the independent real entries, and it is shown to agree with the existing symmetric and Hermitian Lebesgue measures. `d_*X = Δ(X)^(−h) dX` is supported on the cone. Every integral of Layers 3 and 4 is stated against one of these two ([`coordVolume`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/SelfAdjointMatrix/CoordVolume.html#TauCeti.SelfAdjointMatrix.coordVolume), [`invMeasure`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/SelfAdjointMatrix/CoordVolume.html#TauCeti.SelfAdjointMatrix.invMeasure)).
+- **Generalized powers** — `Δ_s(X) = ∏ⱼ (Δⱼ X / Δⱼ₋₁ X)^(sⱼ)`, defined through real logarithms of leading minors. It is additive in the exponent and reduces to a power of the determinant for constant exponents, so the vector-exponent gamma and beta integrals can be stated with it ([`vectorPower`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/GeneralizedPower.html#TauCeti.SelfAdjointMatrix.vectorPower)).
+- **Polynomial extension from the cone** — a polynomial identity in the real coordinates of the self-adjoint matrices that holds on the positive definite matrices holds everywhere. This is how spectral identities proved on the cone are carried to all matrices ([`Module.Basis.mvPolynomial_funext_of_forall_posDef`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/PosDef/PolynomialIdentity.html#Module.Basis.mvPolynomial_funext_of_forall_posDef)).
+
+### Roadmap coverage
+
+**Layer 1** is partial. §1.2 and §1.3 are done. §1.1 is open: the tree index has the Jordan quadratic representation and its [fundamental formula](https://taucetiproject.org/docs/TauCeti/Algebra/Jordan/FundamentalFormula.html#TauCeti.Jordan.fundamentalFormula), but neither `det(P(x) y) = det(x)² det(y)` nor `(Det P(x))^r = (det x)^(2n)`. **Layer 2** is partial. §2.1 and §2.3 are done. §2.2 has congruence and congruence-invariance, but it lacks the inversion Jacobian and invariance under inversion; the index defines no inverse on the cone for both fields. §2.4 (spectral coordinates with `spectralConstant`) and §2.5 (logarithmic coordinates) are not in the index. **Layers 3 and 4** are untouched: a search finds no gamma function of the cone, no convergence criterion for `etr X Δ_s(X)`, no beta, Dirichlet or polar-coordinate integral, no tube logarithm and no cone Laplace transform.
+
+## The frontier
+
+- **The gamma function of the cone (§3.1)** — `coneGammaVec`, `integrable_vectorPower_iff` and `integral_vectorPower`. Both inputs the proof route uses are now in place, the triangular change of variables and triangular multiplicativity, so this target is no longer blocked.
+- **Inversion on the cone (§2.2)** — `lintegral_posCone_comp_hermInv`, with Jacobian `Δ(X)^(−2h)`, and the inversion half of `map_invMeasure`. The real case already exists for the symmetric Lebesgue measure ([`TauCeti.map_symmetricInv_symmetricLebesgue`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/SymmetricMatrix/Inv.html#TauCeti.map_symmetricInv_symmetricLebesgue)); what remains is the version for both fields and `coordVolume`.
+- **Spectral and logarithmic coordinates (§§2.4–2.5)** — `lintegral_coordVolume_spectral`, with the constant evaluated through Mehta's integral, and then `lintegral_invMeasure_logSpectral`. They depend on RandomMatrices §5.2 and SpecialFunctionsGamma §10.3.
+- **The beta and Dirichlet integrals (§§3.2–3.4)** — these come after the gamma integral. Their integrands are written in the form `Δ(I − X^(1/2) Y X^(1/2))`, which the product-argument identity now covers.
+- **The determinant law (§1.1)** — `det_quadratic_frame` and `det_linearMap_quadratic`. These need EuclideanJordanAlgebras §§2.4, 3.1, 6.1 and 6.2, and no later section of this roadmap uses them.
