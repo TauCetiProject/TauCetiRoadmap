@@ -390,30 +390,35 @@ in `KP⁺` as a relation of `(X, φ, s)`, with formulas coded in `V_ω`.
 
 ### 2.4 Condensation
 
-For a limit ordinal `α > ω` and `X ⊆ L_α` with `(X, ∈) ≺_{Σ₁} (L_α, ∈)` (elementary for `Σ`
-formulas with parameters from `X`), prove that the Mostowski collapse of `X` is `L_β` for some
-`β ≤ α` (Gödel's condensation lemma, in the form of Devlin, *Constructibility*, Chapter II, §5).
-Full elementarity and admissibility of `α` are special cases; this is the generality in which the
-lemma is used for `L`, so it is stated here.
+For a limit ordinal `α > ω` and `X ⊆ L_α` with `(X, ∈) ≺_{Σ₁} (L_α, ∈)`, prove that the Mostowski
+collapse of `X` is `L_β` for some `β ≤ α` (Gödel's condensation lemma, in the form of Devlin,
+*Constructibility*, Chapter II, §5). Here `≺_{Σ₁}` is Lévy `Σ₁`-elementarity,
+TransitiveModelsAndAbsoluteness §1.2: the inclusion preserves formulas `∃ y₁ ⋯ ∃ yₖ ψ` with `ψ` in
+`Δ₀` and parameters from `X`. This is weaker than elementarity for the `Σ` formulas of §1.1, which
+allow bounded `∀` in front of `∃`, and it is all the route uses. Full elementarity and admissibility
+of `α` are special cases; this is the generality in which the lemma is used for `L`, so it is stated
+here.
 
-Route. First prove, without `KP`, that there is a `Σ` formula `Λ(y, γ)` such that for every limit
+Route. First prove, without `KP`, that there is a formula `Λ(y, γ)` of the form `∃ w, ψ` with
+`ψ` in `Δ₀` such that for every limit
 `α > ω` and all `y, γ ∈ L_α`, `L_α ⊨ Λ(y, γ)` iff `γ` is an ordinal and `y = L_γ`. `Λ` says that
 there is a sequence `⟨L_ν : ν ≤ γ⟩` with unions at limits and each successor step given by the
 Gödel operations of §2.3 together with a witnessing satisfaction relation for `Def`; every clause
 is `Δ₀` in the witnesses. Correctness: a `Σ` formula true in the transitive set `L_α` is true
 (§1.2), and the true witnesses for `γ < α` lie in `L_{γ+ω} ⊆ L_α` since `α` is a limit. Then:
 
-1. `X` is extensional, since `L_α` satisfies the `Σ` sentence `∃ z, z ∈ x ↔ z ∉ y` for distinct
-   `x, y ∈ X`; let `π : X → M` be the collapse (§1.6). Being an ordinal is `Δ₀`, so `π` maps the
-   ordinals of `X` onto those of `M`, an ordinal `β ≤ α`; `β` is a limit, since `γ + 1` is
-   `Σ`-definable from `γ`.
+1. `X` is extensional, since `L_α` satisfies `∃ z, z ∈ x ↔ z ∉ y` for distinct `x, y ∈ X`;
+   let `π : X → M` be the collapse (§1.6). Being an ordinal is `Δ₀`, so `π` maps the ordinals
+   of `X` onto those of `M`, an ordinal `β ≤ α`; `β` is a limit, since `L_α` satisfies
+   `∃ z, z = γ ∪ {γ}` for `γ ∈ X`.
 2. For an ordinal `γ ∈ X`, `L_α ⊨ ∃ y, Λ(y, γ)`, so the same holds in `X` and, transporting along
    `π`, `M` contains some `y` with `M ⊨ Λ(y, π γ)`; by upward persistence `y = L_{π γ}`. As `M` is
    transitive, `L_β ⊆ M`.
 3. For `x ∈ X`, `L_α ⊨ ∃ γ ∃ y, Λ(y, γ) ∧ x ∈ y`, so `π x` lies in some `L_{π γ}`, hence
    `M ⊆ L_β`.
 
-*Needs:* Mathlib `FirstOrder.Language.ElementarySubstructure`; §§1.2, 1.6, 2.1, 2.3.
+*Needs:* Mathlib `FirstOrder.Language.ElementarySubstructure`; TransitiveModelsAndAbsoluteness
+§1.2; §§1.2, 1.6, 2.1, 2.3.
 
 **Checks.**
 
@@ -422,9 +427,9 @@ is `Δ₀` in the witnesses. Correctness: a `Σ` formula true in the transitive 
   `L_β`.
 - Some elementarity is needed: `X = {∅, {∅}, {{∅}}} ⊆ L_ω` is transitive, so it is its own
   collapse, and it is no `L_β`, since `L_2` has two elements and `L_3` has four. It is not
-  `Σ`-elementary: `L_ω` satisfies `∃ z, z = {∅, {∅}}`, and `X` has no such element.
-- At `α = ω` every element of `L_ω` is `Σ`-definable without parameters, so `X ≺_{Σ₁} L_ω` forces
-  `X = L_ω`.
+  `Σ₁`-elementary: `L_ω` satisfies `∃ z, z = {∅, {∅}}`, and `X` has no such element.
+- At `α = ω` every element of `L_ω` is the unique solution of a `Δ₀` formula preceded by `∃`,
+  without parameters, so `X ≺_{Σ₁} L_ω` forces `X = L_ω`.
 
 ### Examples
 
@@ -1346,6 +1351,7 @@ Outside this roadmap:
 - §0.4: `ZFSet.hereditarilyLT κ`, written `H_κ` there and `H(κ)` here, with
   `x ∈ H_κ ↔ card (transitiveClosure x) < κ`, transitivity, `β.toZFSet ∈ H_κ ↔ β < κ.ord`, and,
   for regular `κ`, `x ∈ H_κ` exactly when `x ⊆ H_κ` and `card x < κ` (§0.2).
+- §1.2: `Σ_n`-elementary maps, for the Lévy `Σ₁`-elementarity of condensation (§2.4).
 - §2.3: pairing, union and collection for every relation in `H_κ`, for regular uncountable `κ`
   (§0.2).
 - §4.1: the collapsing map `collapse r` of a set-like well-founded relation, its membership law
