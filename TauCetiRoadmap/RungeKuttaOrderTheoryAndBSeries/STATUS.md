@@ -1,47 +1,48 @@
-<!--tauceti-status:v1 {"roadmap":"RungeKuttaOrderTheoryAndBSeries","to_sha":"2b41f506460301a641a6ce8dd3942d3624351092","ts":"2026-12-05T22:39:59Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"comparison with Mathlib rooted trees; orderings (2.2), tree counts and Cayley's generating function (2.3), labellings (2.4)","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","remaining":"TreeConditions, Butcher's theorem 4.2, and the comparison with OneStepMethodsForODEs (4.4)","state":"partial"},{"id":"Layer 5","remaining":"D(ζ), the simplifying-assumption order theorem 5.1, the Butcher barriers and methods attaining them","state":"partial"},{"id":"Layer 6","remaining":"collocation polynomial (6.2), superconvergence (6.4), Gauss/Radau IIA/Lobatto IIIA orders (6.5), the bound p ≤ 2s (6.6)","state":"partial"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"}],"readme_sha":"d7ea9da5d7eff1ea32c4cdc62ecc9588922f5fb91cd834aff7239c724f9a2039","roadmap":"RungeKuttaOrderTheoryAndBSeries","to_sha":"2b41f506460301a641a6ce8dd3942d3624351092"}-->
+<!--tauceti-status:v1 {"roadmap":"RungeKuttaOrderTheoryAndBSeries","to_sha":"4439b07132087ce79efeeea6c9398909eb6a6baf","ts":"2026-12-22T12:04:06Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"comparison with Mathlib's finite rooted trees (2.1); the sums (n − 1)! and n^(n−1) over trees of order n (2.4)","state":"partial"},{"id":"Layer 3","remaining":"B-series and the exact-flow expansion (3.2); the B-series of a Runge–Kutta step (3.4)","state":"partial"},{"id":"Layer 4","remaining":"Butcher's theorem (4.2); HasOrder vs TreeConditions for explicit tableaux and the eight conditions for p ≤ 4 (4.4)","state":"partial"},{"id":"Layer 5","remaining":"D(ζ), the simplifying-assumption order theorem 5.1, the Butcher barriers and methods attaining them","state":"partial"},{"id":"Layer 6","remaining":"superconvergence (6.4), Gauss/Radau IIA/Lobatto IIIA orders (6.5), uniqueness of the Gauss method at order 2s (6.6)","state":"partial"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"}],"readme_sha":"d7ea9da5d7eff1ea32c4cdc62ecc9588922f5fb91cd834aff7239c724f9a2039","roadmap":"RungeKuttaOrderTheoryAndBSeries","to_sha":"4439b07132087ce79efeeea6c9398909eb6a6baf"}-->
 # Status: RungeKuttaOrderTheoryAndBSeries
 
-This file documents the status of the RungeKuttaOrderTheoryAndBSeries roadmap up until `2b41f50` (2026-12-05T22:39:59Z). There may have been subsequent updates.
+This file documents the status of the RungeKuttaOrderTheoryAndBSeries roadmap up until `4439b07` (2026-12-22T12:04:06Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Layer 1, convergence of Euler polygons in a Lipschitz rectangle, is done. The rooted trees, the order notions, the simplifying assumptions and collocation are partly in place. The analytic core has not begun: elementary differentials, B-series, Butcher's order theorem, the barriers, the Butcher group and Gragg's error expansion.
+**At a glance.** Layer 1, the convergence of Euler polygons, is done, and the rooted-tree combinatorics of Layer 2 is nearly complete. The order theory has its vocabulary, the stage branch and the collocation polynomial, but none of the theorems that need B-series yet: the exact-flow expansion, Butcher's theorem, `D(ζ)` and the barriers are missing. The Butcher group (Layer 7) and Gragg's error expansion (Layer 8) have not begun.
 
 ### Named results
 
-**Uniform convergence of Euler polygons** — take a rectangle where `f` is bounded by `A`, Lipschitz in the state and continuous in time, over a complete space. Then there is a solution, and every Euler polygon on a variable mesh with small enough steps is uniformly within `ε` of it ([`exists_eulerPolygon_uniform_limit`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/OneStep/EulerPolygon.html#TauCeti.exists_eulerPolygon_uniform_limit)).
+**Uniform convergence of Euler polygons** — on a rectangle where `f` is bounded, Lipschitz in the state and continuous, over a complete space, a solution exists, and every Euler polygon on a fine enough variable mesh is uniformly close to it ([`exists_eulerPolygon_uniform_limit`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/OneStep/EulerPolygon.html#TauCeti.exists_eulerPolygon_uniform_limit)).
 
-**Euler polygons stay in the rectangle** — under `0 ≤ A` and `A a ≤ b`, the polygons never leave the ball where the bound on `f` holds, and no continuity is needed for this ([`eulerPolygon_mem_closedBall`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/OneStep/EulerPolygon.html#TauCeti.eulerPolygon_mem_closedBall)).
+**Cayley's generating function** — the numbers `θₙ` of rooted trees satisfy `∑ θₙ₊₁ Xⁿ = ∏ (1 − Xⁿ)^(−θₙ)` modulo every power of `X`, and their values `1, 1, 2, 4, 9, …, 719` through order ten are checked ([`trunc_treeCount_generatingFunction`](https://taucetiproject.org/docs/TauCeti/Combinatorics/ButcherTree/Counting.html#TauCeti.ButcherTree.trunc_treeCount_generatingFunction), [`treeCount_values`](https://taucetiproject.org/docs/TauCeti/Combinatorics/ButcherTree/Counting.html#TauCeti.ButcherTree.treeCount_values)).
 
-**Local and autonomous order agree** — under the row-sum condition `c = A𝟙`, a tableau has order `p` on non-autonomous problems exactly when it has order `p` on autonomous ones, by appending `t' = 1` ([`hasLocalOrder_iff_hasAutonomousOrder`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/RungeKutta/Order.html#TauCeti.ButcherTableau.hasLocalOrder_iff_hasAutonomousOrder)).
+**The stage branch** — for a `C^r` field and any tableau, explicit or implicit, the stage equations have a locally unique `C^r` solution branch through `h = 0`. This is what makes the order of an implicit method meaningful ([`exists_stageBranch`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/RungeKutta/StageBranch.html#TauCeti.ButcherTableau.exists_stageBranch)).
 
-**Characterization of collocation methods** — a tableau with distinct nodes satisfying `B(s)` is the collocation tableau of its nodes if and only if it satisfies `C(s)` ([`eq_collocationTableau_iff`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/RungeKutta/Collocation.html#TauCeti.ButcherTableau.eq_collocationTableau_iff)).
+**The collocation polynomial** — for distinct nodes and a field Lipschitz in the state, the collocation polynomial exists and is unique for small nonzero steps, and it reproduces the step of the collocation tableau ([`existsUnique_collocationPolynomial`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/RungeKutta/Collocation/Polynomial.html#TauCeti.existsUnique_collocationPolynomial)).
+
+**The order bound `p ≤ 2s`** — an `s`-stage tableau satisfying the tree conditions through `p` has `p ≤ 2s`, because its weights and row sums form a quadrature rule of that degree ([`le_two_mul_of_treeConditions`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/RungeKutta/Order/Bound.html#TauCeti.ButcherTableau.le_two_mul_of_treeConditions)).
 
 ### Notable definitions and infrastructure
 
-- **Rooted trees.** [`ButcherTree`](https://taucetiproject.org/docs/TauCeti/Combinatorics/ButcherTree/Basic.html#TauCeti.ButcherTree) is the type of ordered trees up to reordering of children. It carries order, density `γ` and symmetry `σ`, with the multiplicity factors, along with invariance under the choice of representative and the recursions on `[t₁, …, t_m]`. These are the index set for every tree condition and B-series to come.
-- **Order along stage branches.** [Autonomous order](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/RungeKutta/Order.html#TauCeti.ButcherTableau.HasAutonomousOrder) and [local order](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/RungeKutta/Order.html#TauCeti.ButcherTableau.HasLocalOrder) measure the local error along any stage branch that is continuous at `h = 0`, in every dimension. They therefore cover implicit tableaux without the junk value of the stage solver. These are the statements Butcher's theorem will characterize.
-- **Collocation tableaux.** The [collocation tableau](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/RungeKutta/Collocation.html#TauCeti.collocationTableau) of distinct nodes is built from integrals of Lagrange basis polynomials. It satisfies `B(s)`, `C(s)` and the row-sum condition, which is what the superconvergence argument of 6.4 starts from.
+- **Rooted trees.** [`ButcherTree`](https://taucetiproject.org/docs/TauCeti/Combinatorics/ButcherTree/Basic.html#TauCeti.ButcherTree) is the type of ordered trees up to reordering of children, with order, density and symmetry. It is now known to have finitely many trees of each order, so it can index truncated B-series.
+- **Elementary differentials and weights.** The [elementary differential](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/RungeKutta/ElementaryDifferentials.html#TauCeti.ButcherTree.differential) of a vector field and the [elementary weight](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/RungeKutta/ElementaryWeights.html#TauCeti.ButcherTree.weight) of a tableau are the two ingredients of the Runge–Kutta B-series.
+- **Tree conditions.** [`TreeConditions`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/RungeKutta/TreeConditions.html#TauCeti.ButcherTableau.TreeConditions) states `Φ(t) = 1/γ(t)` for all trees through order `p`. It is the right-hand side of Butcher's theorem, and it already yields the quadrature conditions and the bound `p ≤ 2s`.
 
 ### Roadmap coverage
 
-Layer 1 is done: both 1.1 and 1.2 are proved. Four layers are partial:
-
-- **Layer 2:** 2.1 is in place except the comparison with Mathlib's finite rooted trees. Orderings, counting and labellings (2.2–2.4) are absent.
-- **Layer 4:** it has the order notions with their basic API and the non-autonomous comparison 4.3. It lacks `TreeConditions`, Butcher's theorem 4.2 and the comparison 4.4.
-- **Layer 5:** only the definitions of `B` and `C` exist. `D(ζ)`, the simplifying-assumption order theorem and all three barriers are missing.
-- **Layer 6:** 6.1 and 6.3 are done, while 6.2 and 6.4–6.6 are not.
-
-Layers 3, 7 and 8 are untouched.
+- **Layer 1** is done.
+- **Layer 2** is partial. Trees, orderings (2.2) and counting (2.3) are done. Still missing are the comparison with Mathlib's rooted trees (2.1) and the sums `(n − 1)!` and `n^(n−1)` of 2.4. The divisibility `σγ ∣ |t|!` is proved, with its quotient `α(t)`.
+- **Layer 3** is partial. Elementary differentials (3.1), elementary weights (3.3) and the stage branch (3.4) are done. B-series with the exact-flow expansion (3.2) and the B-series of a step (3.4) are missing.
+- **Layer 4** is partial. It has the definitions (4.1), the [equivalence of local and autonomous order](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/RungeKutta/Order/Basic.html#TauCeti.ButcherTableau.hasLocalOrder_iff_hasAutonomousOrder) under `c = A𝟙` (4.3) and the quadrature part of 4.4. It lacks Butcher's theorem (4.2) and the other two comparisons of 4.4.
+- **Layer 5** is partial. `B` and `C` are defined, but `D(ζ)`, theorem 5.1 and the barriers are missing.
+- **Layer 6** is partial. 6.1–6.3 are done, including the [characterization by `C(s)`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/RungeKutta/Collocation/Basic.html#TauCeti.ButcherTableau.eq_collocationTableau_iff), and so is the bound of 6.6. Superconvergence (6.4), the Gauss, Radau IIA and Lobatto IIIA orders (6.5) and the uniqueness of the Gauss method (6.6) are missing.
+- **Layers 7 and 8** are untouched.
 
 ## The frontier
 
-- **Elementary differentials and the exact-flow B-series (3.1–3.2)** — the analytic layer everything after it depends on. A Taylor estimate for the first-order residual exists, but there are no elementary differentials, no symmetry of `C^m` iterated derivatives, and no B-series. The exact-flow expansion also needs the labelling count of 2.4.
-- **Tree counting and labellings (2.2–2.4)** — what remains is the identity that `σ(t)` times the number of orderings of `t` is its ordered weight, Cayley's generating function with the values `1, 1, 2, 4, 9, …, 719`, and the divisibility `σ γ ∣ |t|!` with its two sums. So far only `γ ∣ |t|!` is proved.
-- **Superconvergence of collocation (6.4)** — this needs `D(ζ)` and the simplifying-assumption theorem 5.1, which in turn rests on the tree conditions of Layer 4. The collocation side, `B(s)` and `C(s)`, is ready.
-- **Butcher's theorem (4.2)** — `TreeConditions` and the stage weights `Φ` (3.3) still have to be defined. The proof also needs the stage-branch B-series (3.4) and the independence of elementary differentials.
-- **The Butcher group and Gragg's expansion (Layers 7–8)** — nothing has started. Layer 8 depends only on one-step-method infrastructure from OneStepMethodsForODEs, so it could proceed independently of the tree theory.
+- **B-series of the exact flow and of a step (3.2, 3.4)** — `bSeries` and `exactCoeff` are not defined. The exact-flow expansion needs the derivative formula through `α(t)`, which now exists. The step expansion can build on the stage branch, which is in place.
+- **Butcher's theorem (4.2)** — this needs both expansions for sufficiency and the independence of elementary differentials for necessity. The comparisons of 4.4 follow from it.
+- **`D(ζ)` and the simplifying-assumption theorem (5.1)** — this unlocks superconvergence (6.4) and the Gauss, Radau IIA and Lobatto IIIA orders (6.5), and together with 4.2 the barriers of 5.2.
+- **The Gauss method is the only one with order `2s` (6.6)** — the bound is proved, but the statement that equality forces the shifted Legendre nodes and the collocation tableau is not.
+- **Remaining tree combinatorics (2.1, 2.4)** — the bijection with Mathlib's finite rooted trees, and the sums `(n − 1)!` and `n^(n−1)`. Layer 8 needs only one-step infrastructure and could proceed independently of everything above.

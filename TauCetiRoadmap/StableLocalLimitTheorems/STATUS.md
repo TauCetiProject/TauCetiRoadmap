@@ -1,0 +1,36 @@
+<!--tauceti-status:v1 {"roadmap":"StableLocalLimitTheorems","to_sha":"70bbc0d8454159067760de92e60a35c90023abea","ts":"2026-12-26T06:26:27Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","remaining":"state localLimit_firstHit (4.2) by feeding localLimit_stable_lattice into localLimit_firstHit_of_localLimit; the stable tree-size example 4.3 beyond normal attraction","state":"partial"}],"readme_sha":"ac64c42632a51db34a963c50318dbcd16640128bbd84f74aa6fd2046d655ad0f","roadmap":"StableLocalLimitTheorems","to_sha":"70bbc0d8454159067760de92e60a35c90023abea"}-->
+# Status: StableLocalLimitTheorems
+
+This file documents the status of the StableLocalLimitTheorems roadmap up until `70bbc0d` (2026-12-26T06:26:27Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The roadmap's two summits are proved. Gnedenko's lattice theorem and Stone's nonlattice theorem now hold in every stable domain of attraction, under the domain-of-attraction hypothesis alone, and the setting and the uniform bound are done. What remains is in Layer 4: first passage of left-continuous walks in a general stable domain is not yet stated, and the stable tree-size example is proved only under normal attraction.
+
+### Named results
+
+- **Gnedenko's local limit theorem in a stable domain** — for integer summands of maximal span `d` on `c + dℤ` with `(Sₙ − bₙ)/aₙ → ν` not a point mass, `(aₙ/d) P(Sₙ = k) − g((k − bₙ)/aₙ) → 0` uniformly over `k ∈ nc + dℤ`, with `g = charFunDensity ν` ([`localLimit_stable_lattice`](https://taucetiproject.org/docs/TauCeti/Probability/LocalLimit/Stable/Lattice.html#ProbabilityTheory.iIndepFun.localLimit_stable_lattice)). A [real-lattice form](https://taucetiproject.org/docs/TauCeti/Probability/LocalLimit/Stable/Lattice.html#ProbabilityTheory.iIndepFun.localLimit_stable_lattice_real) comes with it.
+- **Stone's local limit theorem in a stable domain** — for nonlattice real summands under the same hypothesis, `aₙ P(Sₙ ∈ [x, x + h]) − h g((x − bₙ)/aₙ) → 0`. It is uniform in `x` and also in `h ∈ [0, H]`, which is more than the roadmap asked ([`localLimit_stable_nonlattice`](https://taucetiproject.org/docs/TauCeti/Probability/LocalLimit/Stable/Nonlattice.html#ProbabilityTheory.iIndepFun.localLimit_stable_nonlattice)).
+- **The uniform bound** — under the domain-of-attraction hypothesis, lattice or not, `|aₙ| P(x ≤ Sₙ ≤ x + h) ≤ C(1 + h)` for all `n`, `x` and `h ≥ 0` ([`exists_abs_mul_measureReal_Icc_le`](https://taucetiproject.org/docs/TauCeti/Probability/LocalLimit/UniformBound.html#ProbabilityTheory.iIndepFun.exists_abs_mul_measureReal_Icc_le)).
+- **Every norming is regularly varying** — `aₙ = n^(1/α) L(n)` with `L` measurable and slowly varying, whatever the centering ([`exists_isRegularlyVarying_zero_norming`](https://taucetiproject.org/docs/TauCeti/Probability/InfinitelyDivisible/DomainOfAttraction/Norming.html#ProbabilityTheory.iIndepFun.exists_isRegularlyVarying_zero_norming)).
+- **The size of a critical BGW tree, stable case** — if the offspring generating function is `w + c(1 − w)^α + o(|1 − w|^α)` with `α > 1`, then `n^(1 + 1/α) P(|T| = n) → d p(0)` along `n ≡ 1 (mod d)` ([`tendsto_bgwLaw_vertexCount_of_isLittleO`](https://taucetiproject.org/docs/TauCeti/Probability/GaltonWatson/LocalLimit/Stable.html#MeasureTheory.Measure.tendsto_bgwLaw_vertexCount_of_isLittleO)).
+
+### Notable definitions and infrastructure
+
+- **Maximal span `d`** ([`HasMaximalSpan`](https://taucetiproject.org/docs/TauCeti/Probability/LocalLimit/MaximalSpan/Basic.html#MeasureTheory.Measure.HasMaximalSpan)), with its reduction to span one, is the lattice hypothesis of every lattice statement here.
+- **Esseen's concentration inequality for intervals** ([`measureReal_Icc_le_integral_norm_charFun`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/CharacteristicFunction/Esseen.html#MeasureTheory.Measure.measureReal_Icc_le_integral_norm_charFun)). Together with Pólya smoothing and [interval probabilities from characteristic functions](https://taucetiproject.org/docs/TauCeti/Probability/LocalLimit/Interval.html#TauCeti.Probability.eventually_abs_mul_measureReal_Icc_sub_charFunDensity_le), it carries the smoothing argument behind Stone's theorem.
+- **The first-passage transfer** ([`localLimit_firstHit_of_localLimit`](https://taucetiproject.org/docs/TauCeti/Probability/LocalLimit/FirstHit.html#ProbabilityTheory.iIndepFun.localLimit_firstHit_of_localLimit)) uses the hitting-time theorem to turn any lattice local limit theorem for a left-continuous walk into the estimate `|(aₙ/d) n P(τₖ = n) − k g((−k − bₙ)/aₙ)| ≤ εk`.
+
+### Roadmap coverage
+
+Layers 1, 2 and 3 are done. Layer 1 has Potter's bounds, the identification of the limit as [a stable law of positive scale](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Stable/Classification.html#ProbabilityTheory.iIndepFun.exists_eq_stableMeasure_of_tendstoInDistribution), the norming results and the [characteristic-function bound](https://taucetiproject.org/docs/TauCeti/Probability/LocalLimit/Stable/CharFun.html#ProbabilityTheory.iIndepFun.exists_norm_charFun_pow_le_exp). Layers 2 and 3 are the two theorems above, and the examples the README lists for them are in place: passage times of the simple random walk with a [Lévy-density limit](https://taucetiproject.org/docs/TauCeti/Probability/LocalLimit/Stable/PassageTime.html#TauCeti.Probability.IsSimpleRandomWalk.localLimit_hittingAfter), integer laws with power-law tails, and stable summands. Layer 4 is partial. 4.1 is done. 4.2 is proved only conditionally on a lattice local limit theorem, and unconditionally at the scale `√n`. The index holds no `localLimit_firstHit` under the domain-of-attraction hypothesis. Example 4.3 is proved under normal attraction (the generating-function expansion above), not for a general slowly varying norming.
+
+## The frontier
+
+- **First passage in a stable domain (4.2).** Both pieces are now in the index. Feeding `localLimit_stable_lattice` into `localLimit_firstHit_of_localLimit` gives `localLimit_firstHit`. The recorded consequences for fixed `k` and for `k ≤ A aₙ` are already proved under the same conditional hypothesis and would follow at once.
+- **The size of a BGW tree for a general stable norming (4.3).** This is the case `aₙ = n^(1/α) L(n)` with `bₙ = 0`, beyond normal attraction. Either apply 4.2 at `k = 1`, or combine Gnedenko's theorem directly with [the transfer to the value `n − 1`](https://taucetiproject.org/docs/TauCeti/Probability/GaltonWatson/LocalLimit/Basic.html#MeasureTheory.Measure.tendsto_mul_convolutionPower_offspringSpan_of_localLimit) and Kemperman's formula [`natCast_mul_bgwLaw_vertexCount`](https://taucetiproject.org/docs/TauCeti/Probability/GaltonWatson/VertexCount.html#MeasureTheory.Measure.natCast_mul_bgwLaw_vertexCount).
+- **Scaling limits of BGW trees in a stable domain.** This is the README's downstream consumer, outside this roadmap. Layers 2 and 4.1 are now available to it, and 4.2 at `k ≍ aₙ` is the piece still to come.

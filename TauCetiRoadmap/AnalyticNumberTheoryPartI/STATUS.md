@@ -1,56 +1,38 @@
-<!--tauceti-status:v1 {"roadmap":"AnalyticNumberTheoryPartI","to_sha":"c84fe6f2cfb75293a286f59ab843813772f665d4","ts":"2026-12-06T04:36:03Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"assemble §0.34, then §§0.1, 0.6, 0.9, 0.18, 0.24, 0.28, 0.32; the explicit Rosser–Schoenfeld-type bounds","state":"partial"},{"id":"Layer 1","remaining":"every section; nearest are the half-interval explicit formula and the Hilbert inequality","state":"partial"},{"id":"Layer 2","remaining":"the Bessel ODE, Eisenstein series, Hecke and Artin continuation, Zaman's bound, Brauer-Siegel","state":"partial"},{"id":"Layer 3","remaining":"the zeta moments, Shiu and Halász bounds, Dickman's asymptotic, the Beurling PNT, Landau–Ramanujan","state":"partial"}],"readme_sha":"459048064e44fb179a7e9b77f363baa2a8b0fe324f3005f261ba9f48723c58bf","roadmap":"AnalyticNumberTheoryPartI","to_sha":"c84fe6f2cfb75293a286f59ab843813772f665d4"}-->
+<!--tauceti-status:v1 {"roadmap":"AnalyticNumberTheoryPartI","to_sha":"c7483bbfab1e53caab482e0efec3939a7ed90ee5","ts":"2026-12-26T12:17:55Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"the character PNT §0.18 with §0.28 and Siegel–Walfisz §0.32; the Schoenfeld and Rosser–Schoenfeld bounds §§0.3, 0.5; the rest of §0.30a","state":"partial"},{"id":"Layer 1","remaining":"the mean-square theorem §1.5; the half-interval explicit formula §1.4; §§1.1–1.3 and 1.7–1.10","state":"partial"},{"id":"Layer 2","remaining":"the surfaces of §2.1c, induction and Brauer continuation for §2.18a, Hecke continuation, Zaman's bound, Brauer–Siegel","state":"partial"},{"id":"Layer 3","remaining":"Atkinson's formula and the zeta moments, Shiu and Halász bounds, Dickman's asymptotic, the Beurling PNT, Landau–Ramanujan","state":"partial"}],"readme_sha":"87051574080a248eab4a9c17547bdc2ae0c7ee53ea64db70f54581470f11f2b7","roadmap":"AnalyticNumberTheoryPartI","to_sha":"c7483bbfab1e53caab482e0efec3939a7ed90ee5"}-->
 # Status: AnalyticNumberTheoryPartI
 
-This file documents the status of the AnalyticNumberTheoryPartI roadmap up until `c84fe6f` (2026-12-06T04:36:03Z). There may have been subsequent updates.
+This file documents the status of the AnalyticNumberTheoryPartI roadmap up until `c7483bb` (2026-12-26T12:17:55Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Both ingredients of the central theorem are now proved, but the exclusion of Landau–Siegel zeros that combines them is not yet stated, and none of its consequences have begun. Layer 0's analytic foundation is done. Layer 3's elementary and definitional sections are largely done, but not its mean-value theorems or moments. Layers 1 and 2 have only isolated ingredients.
+**At a glance.** The central theorem, the uniform exclusion of Landau–Siegel zeros, is proved, together with its direct consequences: no exceptional zeros or conductors, Siegel's theorem, the quadratic class-number bounds and the exception-free zero-free region. The prime-counting consequences, Siegel–Walfisz among them, have not begun. Layer 1 has the full Montgomery–Vaughan weighted Hilbert inequality but not yet the mean-square theorem built on it. Layer 3's elementary sections are largely done but its moments are not. Layer 2 has isolated results.
 
 ### Named results
 
-- **Green's inert-prime bound** — for a primitive nonprincipal quadratic character of conductor `q` and `X = q^C` with `3 ∣ C`, the primes with `χ(p) = −1` carry at most `(1 + 1/C)(2/3 + 1/(2C)) log X + O_C(1)` of the Mertens mass, under three quarters for large `C` (determinant method; [`inert_prime_sum_le`](https://taucetiproject.org/docs/TauCeti/NumberTheory/DirichletCharacter/Quadratic/InertPrimeSum/Basic.html#TauCeti.inert_prime_sum_le)).
-- **Landau's deduction** — a real zero `β` of `L(s, χ)` leaves at most `A(log N + (1 − β)(log X)²)` of the weight `Σ log p/p` to the primes with `χ(p) = 1` ([`exists_sum_primesLE_filter_eq_one_log_div_le_of_LFunction_eq_zero`](https://taucetiproject.org/docs/TauCeti/NumberTheory/DirichletCharacter/LFunction/PrimeBias.html#DirichletCharacter.exists_sum_primesLE_filter_eq_one_log_div_le_of_LFunction_eq_zero)).
-- **Hadamard's factorization theorem** — a nonzero entire function of order at most `ρ` is `z^m e^(P(z))` times the genus-`⌊ρ⌋` canonical product over its zeros ([`finite_order_hadamard`](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/Hadamard/FiniteOrder.html#TauCeti.finite_order_hadamard)).
-- **The zero-free strip of `ζ`** — `ζ` has no zeros on `Re s ≥ 1 − β/log(|Im s| + 2)` apart from the pole, and there `ζ′/ζ + 1/(s − 1) = O(log(|Im s| + 2))` ([`riemannZeta_deriv_logDeriv_bound`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LSeries/RiemannZeta/LogDeriv/RightOfCurve.html#TauCeti.riemannZeta_deriv_logDeriv_bound)).
-- **Mertens's third theorem** — `∏_{p≤x} (1 − 1/p)^(−1) = e^γ log x + O(1)` ([`isBigO_prod_primesLE_one_sub_inv_inv_sub_exp_mul_log`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Mertens/Basic.html#TauCeti.isBigO_prod_primesLE_one_sub_inv_inv_sub_exp_mul_log)).
+- **The uniform exclusion of Landau–Siegel zeros**: there is an absolute `c > 0` with `(1 − β) log q ≥ c` for every real zero `β` of `L(s, χ)` and every primitive nonprincipal quadratic character `χ` of conductor `q`, with no conductors set aside ([`landau_siegel_exclusion`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LSeries/Quadratic/LandauSiegel.html#TauCeti.landau_siegel_exclusion)). The constant is only asserted to exist, so effectivity is not expressed.
+- **Siegel's theorem and the class-number bounds**: `L(1, χ) ≥ c/log N` for every nonprincipal quadratic character of level `N` ([`quadratic_LFunction_one_lower_bound`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LSeries/Quadratic/EffectiveSiegel.html#TauCeti.quadratic_LFunction_one_lower_bound)). With the class-number formula this gives `h ≥ c√|D|/log |D|` for imaginary quadratic fields ([`imaginary_classNumber_lower_bound_sqrt_div_log`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Quadratic/EffectiveSiegel.html#TauCeti.NumberField.imaginary_classNumber_lower_bound_sqrt_div_log)) and `hR ≥ c√D/log D` for real ones.
+- **The classical zero-free region for Dirichlet `L`-functions**: every zero of `L(s, χ)`, for nonprincipal `χ` of level `q`, has `Re ρ ≤ 1 − c/log(q(|Im ρ| + 3))`, with no exceptional zero allowed ([`exists_pos_re_le_one_sub_div_log_of_LFunction_eq_zero`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LFunctions/Zeros/ZeroFreeRegion/ExceptionFree.html#TauCeti.LFunctions.exists_pos_re_le_one_sub_div_log_of_LFunction_eq_zero)).
+- **The Montgomery–Vaughan weighted Hilbert inequality**: `|Σ_{r≠s} u_r ū_s/(λ_r − λ_s)| ≤ (3π/2) Σ_r |u_r|²/δ_r` when `δ_r` is at most the distance from `λ_r` to the other frequencies ([`norm_sum_div_sub_le`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/LargeSieve/CosecantForm.html#TauCeti.norm_sum_div_sub_le)), obtained by scaling from the weighted cosecant inequality.
+- **Hadamard's factorization theorem**: a nonzero entire function of order at most `ρ` is `z^m e^(P(z))` times the genus-`⌊ρ⌋` canonical product over its zeros ([`finite_order_hadamard`](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/Hadamard/FiniteOrder.html#TauCeti.finite_order_hadamard)).
 
 ### Notable definitions and infrastructure
 
-- **The Dickman function** [`dickman`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Dickman.html#TauCeti.dickman) is the unique solution of `u ρ′(u) = −ρ(u − 1)`. With `Ψ(x, y)` and Rankin's bound, it prepares the asymptotic `Ψ(x, x^(1/u)) ~ ρ(u) x`.
-- **The Halász coefficient class** [`HalaszCoefficientClass`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LSeries/HalaszClass/Basic.html#TauCeti.HalaszCoefficientClass) holds the multiplicative `f` with `−L′/L` coefficients bounded by `κΛ`, including `1`, `μ` and `λ`. It is the hypothesis class of the Shiu and Halász bounds.
-- **The pretentious distance** [`pretentiousDist`](https://taucetiproject.org/docs/TauCeti/NumberTheory/PretentiousDistance.html#TauCeti.pretentiousDist) comes with its triangle inequalities, the language of Halász's theorem.
+- **The narrow class–cycle bijection** [`hjCycleEquiv`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/NarrowClassGroup/ContinuedFraction.html#NumberField.NarrowClassGroup.hjCycleEquiv) matches the narrow ideal classes of a real quadratic field with the periodic minus continued-fraction cycles of reduced irrationals. The groups `Γ_A` of the quadratic periods are built from these cycles.
+- **The Artin local polynomial** [`localPolynomial`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ArtinRepresentation/LocalPolynomial/Basic.html#TauCeti.ArtinRep.localPolynomial) is `det(1 − TΦ | V^I)` on inertia invariants, defined at ramified places too and multiplicative in direct sums. The Artin `L`-functions of §2.18a will be built from it.
+- **The generalized Riemann hypothesis** [`DirichletGRH`](https://taucetiproject.org/docs/TauCeti/NumberTheory/DirichletCharacter/LFunction/GRH.html#TauCeti.DirichletGRH) is a proposition, not an assumption, and is the conditional interface of §1.6.
 
 ### Roadmap coverage
 
-**Layer 0 is partial.** Done:
-- §0.4
-- §§0.10–0.12 with §§0.11a–0.11d
-- §§0.14, 0.15, 0.17 (as the Landau–Page two-real-zero inequality) and 0.21–0.23
-- §0.25, under its finite-range hypothesis
-- §§0.26, 0.29, 0.33 and 0.33a
-- §§0.34a–0.34c
-
-Partial:
-- §0.30a has the window form and safe heights for `ζ`, and a level-uniform local expansion for `L(s, χ)`.
-- §0.31b has the separation from `L(1, χ)`, built on the near-one derivative bound of §0.31a, but its uniform gap waits on §0.34.
-
-Open: §0.34 itself, everything downstream of it (§§0.1, 0.6, 0.9, 0.18, 0.24, 0.28, 0.32), and the Rosser–Schoenfeld-type bounds.
-
-**Layer 1 is partial, by ingredients only.** It has a half-interval truncated Perron formula, the mean square of a Dirichlet polynomial expanded into Hilbert forms, and an additive large sieve. No section is complete.
-
-**Layer 2 is partial.** It has the quadratic class-number values at one, §2.1a except the Bessel equation, and the lower Artin conductor with its tame formula. Hecke and Artin continuation, Zaman's bound and Brauer–Siegel are open.
-
-**Layer 3 is partial.** Done, among others, are §§3.4, 3.5, 3.7, 3.8, 3.10, 3.11, 3.18–3.22, 3.25, 3.27–3.29, 3.35, 3.38–3.40 and 3.43. Open: the moments of `ζ`, Shiu and Halász, Dickman's asymptotic, the Beurling prime number theorem, Landau–Ramanujan and the coprime Möbius sums.
+**Layer 0 is partial.** Done: §§0.1, 0.4, 0.6, 0.9, 0.10–0.12 with §§0.11a–0.11d, 0.14, 0.15, 0.17, 0.21–0.23, 0.26, 0.29, 0.33, 0.33a, 0.34 with §§0.34a–0.34c, §0.25 under its finite-range hypothesis, and §0.31b. §0.24 has an exceptional-conductor predicate, proved empty, and a repulsion theorem taking the two-real-zero bound as a hypothesis. §0.30a is partial. Nothing was found for the Schoenfeld and Rosser–Schoenfeld bounds (§§0.3, 0.5) or for §§0.18, 0.28 and 0.32. Siegel–Walfisz exists only as the hypothesis [`SiegelWalfiszBound`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Chebyshev/SiegelWalfisz.html#TauCeti.SiegelWalfiszBound). **Layer 1 is partial.** §§1.5a and 1.6 are done. §1.5 has its Hilbert-form expansion and §1.4 its subtracted Perron step. §§1.1–1.3 and 1.7–1.10 are open. Weil's formula for `ζ` covers only compactly supported tests, not §1.8a's `C¹` class. **Layer 2 is partial.** It has §2.13, the quadratic class-number values at one, §2.1a, the lower Artin conductor, part of §2.18a and the reduced-cycle part of §2.1c. Hecke and Artin continuation, Zaman's bound and Brauer–Siegel are open. **Layer 3 is partial.** §§3.4, 3.5, 3.7, 3.8, 3.10, 3.11, 3.18–3.22, 3.25, 3.27–3.29, 3.35, 3.38–3.40 and 3.43 are done, and §3.23 has its Atkinson cutoff. The moments of `ζ`, the Shiu and Halász bounds, Dickman's asymptotic, the Beurling prime number theorem and Landau–Ramanujan are open.
 
 ## The frontier
 
-- **The exclusion theorem (§0.34)** — combine the split-prime and inert-prime bounds at `X = q^C`, and below the threshold use the gap `1 − β ≥ log φ/(512 N)` ([`div_level_le_one_sub_of_LFunction_eq_zero`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LSeries/Quadratic/RealZero.html#DirichletCharacter.div_level_le_one_sub_of_LFunction_eq_zero)). Every ingredient appears to be present.
-- **Effective Siegel and its relatives (§§0.1, 0.6, 0.9, 0.24)** — these follow from §0.34 and the conductor-uniform zero-free region of ZerosOfLFunctions 6.3–6.4, through §0.30.
-- **The half-interval explicit formula (§1.4)** — the Perron pieces and local expansions are in. The contour shift through the functional equation and the zero-weight sum of §1.4d remain.
-- **The weighted Hilbert inequality (§1.5a)** — the reduction to the cosecant form is proved. The cosecant bound itself remains, and it completes §1.5.
-- **Dickman's asymptotic and the Halász mean bound (§§3.34, 3.33)** — the definitions are in place. The analytic estimates remain.
+- **Mean square of a Dirichlet polynomial (§1.5)**: the expansion into a diagonal and two Hilbert forms and the weighted Hilbert inequality are both in. What remains is to apply it at the frequencies `log n`, using `log(1 + 1/n) ≥ 1/(2n)`, for the error `6π Σ n|a_n|²`.
+- **The character prime-number estimate and Siegel–Walfisz (§§0.18, 0.28, 0.32)**: the step from a uniform half-interval explicit formula to a conductor-uniform prime estimate is proved ([`exists_norm_sum_mul_vonMangoldt_add_exceptional_le_of_half_interval`](https://taucetiproject.org/docs/TauCeti/NumberTheory/DirichletCharacter/LFunction/ExplicitFormula/ExceptionalEstimate.html#DirichletCharacter.exists_norm_sum_mul_vonMangoldt_add_exceptional_le_of_half_interval)). The missing input is that formula, §1.4.
+- **Nielsen surfaces of the reduced cycles (§2.1c)**: the cycles and the class–cycle bijection are in. The groups `Γ_A`, the surfaces `F_A` with area `πℓ_A` and boundary length `2 log ε_D`, and the boundary projection were not found.
+- **Artin `L`-functions (§2.18a)**: local polynomials and their multiplicativity in direct sums are in. The local factors under induction, the one-dimensional comparison and Brauer continuation remain.
+- **Atkinson's formula (§3.23)**: the summation cutoff is in. The amplitude, phases, Atkinson sums and the formula itself remain.

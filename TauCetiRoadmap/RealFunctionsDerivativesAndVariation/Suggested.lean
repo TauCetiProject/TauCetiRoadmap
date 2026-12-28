@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import TauCeti.MeasureTheory.Covering.EssentialBoundary
+public import TauCeti.MeasureTheory.Covering.EssentialBoundary.Basic
 
 /-!
 # Real functions, derivatives and variation: target signatures

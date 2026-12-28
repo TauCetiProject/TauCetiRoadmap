@@ -3,7 +3,7 @@ module
 public import Mathlib
 public import TauCeti.Topology.Semicontinuity.GammaConvergence
 public import TauCeti.Analysis.Convex.Conjugate
-public import TauCeti.Analysis.Convex.Subdifferential
+public import TauCeti.Analysis.Convex.Subdifferential.Basic
 public import TauCeti.Topology.MetricSpace.Ekeland
 
 /-!

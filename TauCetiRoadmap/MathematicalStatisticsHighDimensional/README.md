@@ -1537,7 +1537,7 @@ unit `u` with `⟪v, Mv⟫ ≤ ⟪u, Mu⟫‖v‖²` for every `v`, that is, `Mu
 
 *Needs:* Tau Ceti `LinearMap.IsSymmetric.abs_eigenvalue_sub_eigenvalue_le_norm`,
 `TauCeti.UnitarilyInvariantSeminorm.mul_map_starProjection_comp_le_map_sylvester_apply`,
-`TauCeti.UnitarilyInvariantSeminorm.opNorm`; OperatorTheory/SpectralSubspacePerturbation SSP-C17.
+`TauCeti.UnitarilyInvariantSeminorm.opNorm`; OperatorTheory/SpectralSubspacePerturbation §C.17.
 
 **Checks.**
 
@@ -1859,7 +1859,7 @@ Every result that is not listed in a layer belongs to the
   (`TauCeti/Analysis/InnerProductSpace/UnitarilyInvariantSeminorm/`), for 1.4 and 7.1.
 - **Convex analysis and nets:** `TauCeti.subdifferential` with
   `TauCeti.mem_subdifferential_coe_iff_isMinOn_sub`
-  (`TauCeti/Analysis/Convex/Subdifferential.lean`), for 3.1; the net bounds
+  (`TauCeti/Analysis/Convex/Subdifferential/Basic.lean`), for 3.1; the net bounds
   `TauCeti.exists_finset_isCover_of_subset_closedBall`, for 1.5, and
   `TauCeti.exists_finset_isCover_sphere`, `(1 + 2/η)^d` points, for 8.2
   (`TauCeti/Analysis/Normed/Module/CoveringNumber.lean`).

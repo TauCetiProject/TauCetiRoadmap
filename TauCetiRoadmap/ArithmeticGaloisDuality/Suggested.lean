@@ -147,7 +147,7 @@ theorem highDegree_restriction_bijective [IsSepClosed Ω] [Algebra.IsAlgebraic K
       fun v : {v : InfinitePlace K // v.IsReal} =>
         ContinuousCohomology.map
           (⟨(MulAction.stabilizer (galoisGroupS K Ω S) (w v)).subtype,
-            continuous_subtype_val⟩ :
+            continuous_subtypeVal⟩ :
             MulAction.stabilizer (galoisGroupS K Ω S) (w v) →ₜ* galoisGroupS K Ω S)
           (TauCeti.ofDiscreteModulePair
             (MulAction.stabilizer (galoisGroupS K Ω S) (w v)).subtype

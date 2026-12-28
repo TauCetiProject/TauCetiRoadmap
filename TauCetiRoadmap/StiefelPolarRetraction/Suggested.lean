@@ -1,6 +1,6 @@
 import Mathlib
 import TauCeti.Analysis.InnerProductSpace.Polar.Finite
-import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Frobenius
+import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Frobenius.Basic
 
 /-!
 # The polar retraction on the Stiefel manifold: target signatures

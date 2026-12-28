@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Topology.Compactification.OnePoint.Basic
+import Mathlib.Algebra.TrivSqZeroExt.Basic
+import Mathlib.RingTheory.RingHom.Etale
+import Mathlib.RingTheory.RingHom.Smooth
 import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Adic
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Analytic
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Completion.Homeomorph

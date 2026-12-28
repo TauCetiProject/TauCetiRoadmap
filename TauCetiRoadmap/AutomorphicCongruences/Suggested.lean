@@ -15,8 +15,9 @@ and the carrier it lacks:
   quadratic field, their Pontryagin duals as modules over a completed group algebra with
   coefficients in a Hida branch, characteristic (divisorial) ideals over such rings, and the
   three-variable Skinner–Urban p-adic L-function. The pins have continuous cohomology
-  `TauCeti.ContCohomology.H1` and Mordell–Weil 2-Selmer groups, but no Selmer group over an
-  Iwasawa tower, no characteristic ideal of an Iwasawa module and no p-adic L-function.
+  `TauCeti.ContCohomology.H1`, Mordell–Weil 2-Selmer groups and the characteristic ideals
+  `TauCeti.Iwasawa.charIdeal` and `TauCeti.Iwasawa.divisorialCharIdeal` of a torsion module, but
+  no Selmer group over an Iwasawa tower and no p-adic L-function.
 * The Castella–Liu–Wan divisibility and its p-inverted form (README §2.7 and §2.8) need, in
   addition, the localization of the anticyclotomic-by-cyclotomic Iwasawa algebra at its
   cyclotomic subring and the Castella–Liu–Wan p-adic L-function.

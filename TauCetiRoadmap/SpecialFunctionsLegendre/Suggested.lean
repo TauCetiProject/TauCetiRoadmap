@@ -494,7 +494,7 @@ theorem conicalQHat_eq_cut {μ τ : ℝ} (hμτ : τ ≠ 0 ∨ Real.cos (μ * π
 #check @Complex.slitPlane
 #check @DiffContOnCl.circleIntegral_sub_inv_smul
 #check @DifferentiableOn.analyticOnNhd
-#check @fourierBasis
+#check @AddCircle.fourierBasis
 #check @GenContFract.convs
 #check @GenContFract.dens
 #check @hasDerivAt_integral_of_dominated_loc_of_deriv_le

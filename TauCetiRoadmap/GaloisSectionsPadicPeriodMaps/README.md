@@ -187,7 +187,7 @@ The API includes the following facts.
 - A submodule W ≤ V with ω(W, W) = 0.
 - An isotropic W equal to its own orthogonal; over a field with V of dimension 2d, an isotropic subspace of dimension d.
 - π₀SP(C), the set of isomorphism classes, the target of the maps in §5.3 (Betts–Stix Proposition 4.11).
-- Forgetting the G-action, a symplectic module over a finite étale algebra over a field is the datum of MordellLawrenceVenkatesh §§3.1–3.19, with gap:variable-rank-abelian-by-finite for locally constant rank, and the model-free period-map contract, whose Lagrangian submodules form the period domain.
+- Forgetting the G-action, a symplectic module over a finite étale algebra over a field is the datum of MordellLawrenceVenkatesh §§3.1–3.19, with MordellLawrenceVenkatesh §3.20 for locally constant rank, and the model-free period-map contract, whose Lagrangian submodules form the period domain.
 - Two morphisms of pairs are equal if their algebra, module and line components are equal; a morphism is an isomorphism exactly when all three components are isomorphisms.
 
 **Checks.**
@@ -200,13 +200,13 @@ The API includes the following facts.
 - For A = ℚₚ, V = 0 and L = ℚₚ² the unique pairing is alternating and induces 0 ≅ Hom_A(0,L), but it is not a symplectic module because L has rank two. Perfectness alone does not impose the rank-one condition.
 - For A=ℚₚ[ε]/(ε²), there is exactly one ℚₚ-point, ε↦0, while dim A=2; the standard rank-two alternating module over A is perfect. Nilpotents cannot be detected by counting Σ.
 
-*Needs:* TauCetiRoadmap.MordellLawrenceVenkatesh gap:variable-rank-abelian-by-finite; TauCetiRoadmap.InverseGaloisAndArithmeticFundamentalGroups §§IG.0, IG.1.3, local systems and characteristic-zero geometric fundamental-group base change; TauCetiRoadmap.ArithmeticGaloisRepresentations §1.3, induction from open subgroups; TauCetiRoadmap.MordellLawrenceVenkatesh §§3.1–3.19 and the model-free period-map contract; Mathlib `LinearMap.IsAlt`; Mathlib `LinearMap.Nondegenerate`; Mathlib `Matrix.symplecticGroup`.
+*Needs:* TauCetiRoadmap.MordellLawrenceVenkatesh §3.20; TauCetiRoadmap.InverseGaloisAndArithmeticFundamentalGroups §§IG.0, IG.1.3, local systems and characteristic-zero geometric fundamental-group base change; TauCetiRoadmap.ArithmeticGaloisRepresentations §1.3, induction from open subgroups; TauCetiRoadmap.MordellLawrenceVenkatesh §§3.1–3.19 and the model-free period-map contract; Mathlib `LinearMap.IsAlt`; Mathlib `LinearMap.Nondegenerate`; Mathlib `Matrix.symplecticGroup`.
 
 ### 1.2 The symplectic pair of a fibre
 
-Let X → Y′ → Y be an abelian-by-finite family (MordellLawrenceVenkatesh §§2.1–2.4, gap:variable-rank-abelian-by-finite and the model-free polarised-fibre contract) over a scheme Y of characteristic zero with polarisation λ, F a field and y ∈ Y(F). Then `H^{≤1}_ét(X_{y,F̄}, ℚₚ)` := (`H⁰_ét(X_{y,F̄}, ℚₚ)`, `H¹_ét(X_{y,F̄}, ℚₚ)`), with the pairing ω_λ^ét: ∧² over H⁰_ét of H¹_ét → H⁰_ét(−1) of the polarisation, is a symplectic pair of continuous G_F-representations (§1.1). Its algebra `H⁰_ét(X_{y,F̄}, ℚₚ)` = `H⁰_ét(Y′_{y,F̄}, ℚₚ)` = `∏_{Y′_y(F̄)} ℚₚ` is split, with Σ = Y′_y(F̄) as a G_F-set, and its fibre at the point ψ given by y′ ∈ Y′_y(F̄) is H¹_ét of the abelian variety `X_{y′}` over F(y′). Isomorphisms of families over Y induce isomorphisms of pairs, and the construction commutes with field extension F ⊆ F′.
+Let X → Y′ → Y be an abelian-by-finite family (MordellLawrenceVenkatesh §§2.1–2.4, 2.12 and the model-free polarised-fibre contract) over a scheme Y of characteristic zero with polarisation λ, F a field and y ∈ Y(F). Then `H^{≤1}_ét(X_{y,F̄}, ℚₚ)` := (`H⁰_ét(X_{y,F̄}, ℚₚ)`, `H¹_ét(X_{y,F̄}, ℚₚ)`), with the pairing ω_λ^ét: ∧² over H⁰_ét of H¹_ét → H⁰_ét(−1) of the polarisation, is a symplectic pair of continuous G_F-representations (§1.1). Its algebra `H⁰_ét(X_{y,F̄}, ℚₚ)` = `H⁰_ét(Y′_{y,F̄}, ℚₚ)` = `∏_{Y′_y(F̄)} ℚₚ` is split, with Σ = Y′_y(F̄) as a G_F-set, and its fibre at the point ψ given by y′ ∈ Y′_y(F̄) is H¹_ét of the abelian variety `X_{y′}` over F(y′). Isomorphisms of families over Y induce isomorphisms of pairs, and the construction commutes with field extension F ⊆ F′.
 
-Allow locally constant relative dimension on Y′ via gap:variable-rank-abelian-by-finite: at a geometric point y′ of dimension d(y′), H¹_ét has rank 2d(y′) over its coefficient factor. For constant dimension d this is rank 2d over H⁰_ét; constant d>0 is imposed only in the trichotomy and its applications. char F = 0, so étale cohomology with ℚₚ coefficients has the abelian cohomology properties of MordellLawrenceVenkatesh §§2.1–2.4 and the model-free polarised-fibre contract and the decomposition over Y′_y(F̄) holds.
+Allow locally constant relative dimension on Y′ via MordellLawrenceVenkatesh §2.12: at a geometric point y′ of dimension d(y′), H¹_ét has rank 2d(y′) over its coefficient factor. For constant dimension d this is rank 2d over H⁰_ét; constant d>0 is imposed only in the trichotomy and its applications. char F = 0, so étale cohomology with ℚₚ coefficients has the abelian cohomology properties of MordellLawrenceVenkatesh §§2.1–2.4 and the model-free polarised-fibre contract and the decomposition over Y′_y(F̄) holds.
 
 (bs, Definition 4.1 and §4.1.1, pp. 32–33; bs, Example 4.5, (4.1) and Lemma 4.2, pp. 32–34; bs, Remark 6.6, p. 46).
 
@@ -227,11 +227,11 @@ The API includes the following facts.
 - Split finite base: for Y = Spec F, Y′ = Spec(F × F) and X = E ⊔ E with E/F an elliptic curve, H⁰_ét = ℚₚ² with trivial G_F-action, `dim (H⁰_ét)^{G_F}` = 2, dim H¹_ét = 4, and Σ consists of two G_F-fixed points.
 - Non-split finite base: for a quadratic field L/F, an elliptic curve E′/L and X = E′ over Y′ = Spec L, viewed over Y = Spec F, H⁰_ét is again ℚₚ² but G_F exchanges its two primitive idempotents, so `dim (H⁰_ét)^{G_F}` = 1; dim H¹_ét = 4 and H¹_ét = `Ind_{G_L}^{G_F} H¹_ét(E′_{F̄}, ℚₚ)`. The two pairs have equal ranks but non-isomorphic algebras, whether L/F is ramified or unramified and including p = 2; a construction recording only the ranks of H⁰ and H¹ cannot separate them.
 
-*Needs:* TauCetiRoadmap.MordellLawrenceVenkatesh gap:variable-rank-abelian-by-finite; §1.1; TauCetiRoadmap.MordellLawrenceVenkatesh §§2.1–2.4 and the model-free polarised-fibre contract; TauCetiRoadmap.MordellLawrenceVenkatesh §§1.2, 1.4–1.16.
+*Needs:* TauCetiRoadmap.MordellLawrenceVenkatesh §2.12; §1.1; TauCetiRoadmap.MordellLawrenceVenkatesh §§2.1–2.4 and the model-free polarised-fibre contract; TauCetiRoadmap.MordellLawrenceVenkatesh §§1.2, 1.4–1.16.
 
 ### 1.3 The relative symplectic pair `R^{≤1}π_*ℚₚ`
 
-Let π: X → Y′ → Y be an abelian-by-finite family over a normal connected nonempty scheme Y of characteristic zero, with polarisation λ and locally constant relative dimension on Y′ as in gap:variable-rank-abelian-by-finite. Then R^•π_*ℚₚ ≅ ∧^• over π_*ℚₚ of R¹π_*ℚₚ as ℚₚ-local systems on Y_ét. The relative Chern class c₁^ét(λ)/Y := ½ c₁^ét((1, λ)^*P)/Y ∈ H⁰(Y, R²π_*ℚₚ(1)) is defined as the image of the class of a line bundle under H¹(X, G_m) → H⁰(Y, R¹π_*G_m) → H⁰(Y, R²π_*ℤₚ(1)) → H⁰(Y, R²π_*ℚₚ(1)) (Leray, then the limit of Kummer boundaries). It induces a perfect pairing ω_λ: ∧² over π_*ℚₚ of R¹π_*ℚₚ → π_*ℚₚ(−1), so `R^{≤1}π_*ℚₚ` := (π_*ℚₚ, R¹π_*ℚₚ) is a symplectic pair of ℚₚ-local systems on Y_ét. Its fibre at a geometric point ȳ is the pair `H^{≤1}_ét(X_ȳ, ℚₚ)` of §1.2, compatibly with the Galois action when ȳ lies over a point with values in a field.
+Let π: X → Y′ → Y be an abelian-by-finite family over a normal connected nonempty scheme Y of characteristic zero, with polarisation λ and locally constant relative dimension on Y′ as in MordellLawrenceVenkatesh §2.12. Then R^•π_*ℚₚ ≅ ∧^• over π_*ℚₚ of R¹π_*ℚₚ as ℚₚ-local systems on Y_ét. The relative Chern class c₁^ét(λ)/Y := ½ c₁^ét((1, λ)^*P)/Y ∈ H⁰(Y, R²π_*ℚₚ(1)) is defined as the image of the class of a line bundle under H¹(X, G_m) → H⁰(Y, R¹π_*G_m) → H⁰(Y, R²π_*ℤₚ(1)) → H⁰(Y, R²π_*ℚₚ(1)) (Leray, then the limit of Kummer boundaries). It induces a perfect pairing ω_λ: ∧² over π_*ℚₚ of R¹π_*ℚₚ → π_*ℚₚ(−1), so `R^{≤1}π_*ℚₚ` := (π_*ℚₚ, R¹π_*ℚₚ) is a symplectic pair of ℚₚ-local systems on Y_ét. Its fibre at a geometric point ȳ is the pair `H^{≤1}_ét(X_ȳ, ℚₚ)` of §1.2, compatibly with the Galois action when ȳ lies over a point with values in a field.
 
 π smooth proper, so by smooth proper base change the systems (R^iπ_*ℤ/pⁿ)ₙ are compatible finite locally constant systems of finite ℤ/pⁿ-modules compatible with base change; modulo torsion they give a lisse ℤₚ-lattice, and R^iπ_*ℚₚ is its rationalisation. It therefore lies in the isogeny category of InverseGaloisAndArithmeticFundamentalGroups §IG.0.3 and, Y being connected with a geometric point, is a continuous ℚₚ-representation of π₁^ét(Y): EtaleCohomologyFoundations §F.0.2 supplies finite-lisse monodromy on every connected nonempty scheme, so the levelwise action and its inverse limit require no local Noetherianity; the comparison with arbitrary rational local systems on a normal Noetherian base is not needed. A rational line with monodromy p around a nodal loop has no stable lattice and is not of this form.
 
@@ -253,7 +253,7 @@ The API includes the following facts.
 - For the Legendre family y²=x(x−1)(x−λ) on P¹ ∖ {0,1,∞}, H⁰ has rank 1 and H¹ rank 2. Its geometric monodromy is Zariski dense in SL₂, of dimension 3, whereas a constant rank-two system has trivial geometric monodromy (MordellLawrenceVenkatesh §3.11).
 - For E×E → E → E, with the first map pr₂ and the second [2], and E:y²=x³−x, geometric monodromy on H⁰ is the regular permutation action of E[2] on four elements. Its invariant dimension is 1, whereas a constant rank-four algebra has invariant dimension 4; H¹ has total rank 8.
 
-*Needs:* TauCetiRoadmap.MordellLawrenceVenkatesh §3.11 for the monodromy Check; TauCetiRoadmap.EtaleCohomologyFoundations §F.0.2; TauCetiRoadmap.MordellLawrenceVenkatesh gap:variable-rank-abelian-by-finite; §1.2; §1.1; TauCetiRoadmap.InverseGaloisAndArithmeticFundamentalGroups §§IG.0, IG.1.3, local systems and characteristic-zero geometric fundamental-group base change; TauCetiRoadmap.MordellLawrenceVenkatesh §§2.1–2.4 and the model-free polarised-fibre contract.
+*Needs:* TauCetiRoadmap.MordellLawrenceVenkatesh §3.11 for the monodromy Check; TauCetiRoadmap.EtaleCohomologyFoundations §F.0.2; TauCetiRoadmap.MordellLawrenceVenkatesh §2.12; §1.2; §1.1; TauCetiRoadmap.InverseGaloisAndArithmeticFundamentalGroups §§IG.0, IG.1.3, local systems and characteristic-zero geometric fundamental-group base change; TauCetiRoadmap.MordellLawrenceVenkatesh §§2.1–2.4 and the model-free polarised-fibre contract.
 
 ### 1.4 The symplectic pair attached to a Galois section
 
@@ -365,7 +365,7 @@ For the Legendre family the coefficient algebra is ℚₚ and H¹ has rank 2. It
 
 ### Dependencies
 
-TauCetiRoadmap.EtaleCohomologyFoundations §§F.0.2, F.0.A2; TauCetiRoadmap.MordellLawrenceVenkatesh gap:variable-rank-abelian-by-finite; TauCetiRoadmap.InverseGaloisAndArithmeticFundamentalGroups §§IG.0, IG.1.3, local systems and characteristic-zero geometric fundamental-group base change; TauCetiRoadmap.MordellLawrenceVenkatesh §§3.1–3.19 and the model-free period-map contract; Mathlib `LinearMap.IsAlt`; Mathlib `LinearMap.Nondegenerate`; Mathlib `Matrix.symplecticGroup`; TauCetiRoadmap.MordellLawrenceVenkatesh §§2.1–2.4 and the model-free polarised-fibre contract; TauCetiRoadmap.MordellLawrenceVenkatesh §§1.2, 1.4–1.16; TauCetiRoadmap.AnabelianGeometryAndNonabelianChabauty §7.1, section classes, rational-point section map, Kummer comparison and the field-general injectivity criterion; TauCetiRoadmap.ArithmeticGaloisRepresentations §1.3, induction from open subgroups, and §§2.1, 4.1, restriction to decomposition groups at finite and real places; TauCetiRoadmap.HeightsRationalPointsAndObstructions §§2.3–2.4, 2.11a, 3.1–3.5, adelic points and finite étale torsor descent. Internal dependencies are specified in each subsection.
+TauCetiRoadmap.EtaleCohomologyFoundations §§F.0.2, F.0.A2; TauCetiRoadmap.MordellLawrenceVenkatesh §§2.12, 3.20; TauCetiRoadmap.InverseGaloisAndArithmeticFundamentalGroups §§IG.0, IG.1.3, local systems and characteristic-zero geometric fundamental-group base change; TauCetiRoadmap.MordellLawrenceVenkatesh §§3.1–3.19 and the model-free period-map contract; Mathlib `LinearMap.IsAlt`; Mathlib `LinearMap.Nondegenerate`; Mathlib `Matrix.symplecticGroup`; TauCetiRoadmap.MordellLawrenceVenkatesh §§2.1–2.4 and the model-free polarised-fibre contract; TauCetiRoadmap.MordellLawrenceVenkatesh §§1.2, 1.4–1.16; TauCetiRoadmap.AnabelianGeometryAndNonabelianChabauty §7.1, section classes, rational-point section map, Kummer comparison and the field-general injectivity criterion; TauCetiRoadmap.ArithmeticGaloisRepresentations §1.3, induction from open subgroups, and §§2.1, 4.1, restriction to decomposition groups at finite and real places; TauCetiRoadmap.HeightsRationalPointsAndObstructions §§2.3–2.4, 2.11a, 3.1–3.5, adelic points and finite étale torsor descent. Internal dependencies are specified in each subsection.
 
 ## Layer 2: Filtered discrete (φ, N, G_v)-modules and their automorphism groups
 
@@ -696,9 +696,9 @@ The API includes the following facts.
 - For two elliptic components over F the ranks are (2,4), H⁰_dR=F×F and F¹H¹_dR has F-dimension 2. The two nontrivial idempotents (1,0) and (0,1) separate the components; replacing the algebra by F loses this decomposition.
 - For an elliptic curve over a quadratic field L/F, viewed as an F-scheme by structural composition, the ranks are again (2,4) and F¹ has F-dimension 2, but H⁰_dR=L has no nontrivial idempotent. After a finite extension E/F splitting L, E⊗_F L=E×E. This distinguishes the field algebra from F×F despite the identical ranks and tests finite-extension compatibility.
 
-*Needs:* TauCetiRoadmap.MordellLawrenceVenkatesh gap:variable-rank-abelian-by-finite; §1.1; §1.2; §2.1; TauCetiRoadmap.CohomologyComparisons §§6.4–6.7, naturality, cup products, trace-normalised Tate line and first Chern classes; TauCetiRoadmap.MordellLawrenceVenkatesh §§2.1–2.4 and the model-free polarised-fibre contract.
+*Needs:* TauCetiRoadmap.MordellLawrenceVenkatesh §2.12; §1.1; §1.2; §2.1; TauCetiRoadmap.CohomologyComparisons §§6.4–6.7, naturality, cup products, trace-normalised Tate line and first Chern classes; TauCetiRoadmap.MordellLawrenceVenkatesh §§2.1–2.4 and the model-free polarised-fibre contract.
 
-**5.2 The symplectic pairs `M^{≤1}(Φ)` of Lagrangian filtrations.** Let X → Y′ → Y be an abelian-by-finite family over a smooth K_v-variety Y and y₀ ∈ Y(K_v), allowing locally constant relative dimension over Y′ via gap:variable-rank-abelian-by-finite. Use the Lagrangian period variety `H_{y₀}`, namely the K_v-variety of Lagrangian `H⁰_dR(X_{y₀}/K_v)`-submodules of `H¹_dR(X_{y₀}/K_v)` (the period variety MordellLawrenceVenkatesh §§3.1–3.19 and the model-free period-map contract of the symplectic module H¹_dR over the finite étale algebra `H⁰_dR(X_{y₀}/K_v)` = `O(Y′_{y₀})`), a closed subvariety of the flag variety `G_{y₀}`. For Φ ∈ `H_{y₀}(K_v)`, M¹(Φ) := (`H¹_pst(X_{y₀}/ℚₚⁿʳ)`, `H¹_dR(X_{y₀}/K_v)`, c_dR ∘ c_BO) with the filtration F^i = H¹_dR for i ≤ 0, F¹ = Φ, F^i = 0 for i ≥ 2, and M⁰ := `H⁰_pH(X_{y₀}/K_v)`. Then M¹(Φ) is a symplectic M⁰-module in MF(φ, N, G_v) for the pairing ω_λ^pH, and `M^{≤1}(Φ)` := (M⁰, M¹(Φ)) is a symplectic pair. The Hodge filtration point Φ₀ = `F¹H¹_dR(X_{y₀})` gives `M^{≤1}(Φ₀)` = `H^{≤1}_pH(X_{y₀}/K_v)`.
+**5.2 The symplectic pairs `M^{≤1}(Φ)` of Lagrangian filtrations.** Let X → Y′ → Y be an abelian-by-finite family over a smooth K_v-variety Y and y₀ ∈ Y(K_v), allowing locally constant relative dimension over Y′ via MordellLawrenceVenkatesh §2.12. Use the Lagrangian period variety `H_{y₀}`, namely the K_v-variety of Lagrangian `H⁰_dR(X_{y₀}/K_v)`-submodules of `H¹_dR(X_{y₀}/K_v)` (the period variety MordellLawrenceVenkatesh §§3.1–3.19 and the model-free period-map contract of the symplectic module H¹_dR over the finite étale algebra `H⁰_dR(X_{y₀}/K_v)` = `O(Y′_{y₀})`), a closed subvariety of the flag variety `G_{y₀}`. For Φ ∈ `H_{y₀}(K_v)`, M¹(Φ) := (`H¹_pst(X_{y₀}/ℚₚⁿʳ)`, `H¹_dR(X_{y₀}/K_v)`, c_dR ∘ c_BO) with the filtration F^i = H¹_dR for i ≤ 0, F¹ = Φ, F^i = 0 for i ≥ 2, and M⁰ := `H⁰_pH(X_{y₀}/K_v)`. Then M¹(Φ) is a symplectic M⁰-module in MF(φ, N, G_v) for the pairing ω_λ^pH, and `M^{≤1}(Φ)` := (M⁰, M¹(Φ)) is a symplectic pair. The Hodge filtration point Φ₀ = `F¹H¹_dR(X_{y₀})` gives `M^{≤1}(Φ₀)` = `H^{≤1}_pH(X_{y₀}/K_v)`.
 
 Φ is Lagrangian for ω_λ^dR, which is what makes the retwisted pairing a morphism of filtered modules into M⁰⟨−1⟩.
 
@@ -708,7 +708,7 @@ A proof can proceed as follows. Use the imported Lagrangian period variety over 
 
 The API includes the following facts.
 
-- `H_{y₀}` ⊆ `G_{y₀}`: Lagrangian `H⁰_dR(X_{y₀})`-submodules of `H¹_dR(X_{y₀})`, the period variety of MordellLawrenceVenkatesh §3.8 with the componentwise extension gap:variable-rank-abelian-by-finite.
+- `H_{y₀}` ⊆ `G_{y₀}`: Lagrangian `H⁰_dR(X_{y₀})`-submodules of `H¹_dR(X_{y₀})`, the period variety of MordellLawrenceVenkatesh §3.8 with its componentwise extension MordellLawrenceVenkatesh §3.20.
 - M¹(Φ) = retwist of `H¹_pH(X_{y₀}/K_v)` by F¹ = Φ.
 - M⁰ = `H⁰_pH(X_{y₀}/K_v)`, a split algebra in MF(φ, N, G_v) when `Y′_{y₀}` splits over K_v, and in general Ind of units over the residue fields of `Y′_{y₀}`.
 - `M^{≤1}(Φ)` = (M⁰, M¹(Φ)), a symplectic pair in MF(φ, N, G_v).
@@ -721,13 +721,13 @@ The API includes the following facts.
 - For A=F×F and V=F²⊕F² with the two standard forms, put D=diag(1,−1). The graph of D has dimension 2 and trace pairing ω(v,w)+ω(Dv,Dw)=0, since det D=−1. It is not A-stable: (1,0)·(v,Dv)=(v,0) is outside the graph for v≠0. It is excluded from the A-linear period variety despite being Lagrangian for the trace form.
 - In a symplectic four-space with ω(e₁,f₁)=1, Φ=span(e₁,f₁) has dimension 2 but ω(Φ,Φ)≠0. The filtered pairing would send F¹⊗F¹ to a nonzero element of F² of a line whose F² is zero.
 
-*Needs:* TauCetiRoadmap.MordellLawrenceVenkatesh gap:variable-rank-abelian-by-finite; §5.1; §2.2; §2.3; TauCetiRoadmap.MordellLawrenceVenkatesh §§3.1–3.19 and the model-free period-map contract; TauCetiRoadmap.MordellLawrenceVenkatesh §§2.1–2.4 and the model-free polarised-fibre contract.
+*Needs:* TauCetiRoadmap.MordellLawrenceVenkatesh §§2.12, 3.20; §5.1; §2.2; §2.3; TauCetiRoadmap.MordellLawrenceVenkatesh §§3.1–3.19 and the model-free period-map contract; TauCetiRoadmap.MordellLawrenceVenkatesh §§2.1–2.4 and the model-free polarised-fibre contract.
 
 ### 5.3 Period maps of abelian-by-finite families
 
 Let X → Y′ → Y be an abelian-by-finite family over a smooth variety Y over a finite extension K_v of ℚₚ, y₀ ∈ Y(K_v), and `U_{y₀}` ⊆ Y^an an admissible open isomorphic to a closed polydisc over which H⁰_dR(X/Y)^an and H¹_dR(X/Y)^an have full bases of horizontal sections. Then the period map `Φ_{y₀}` of H¹_dR(X/Y) takes values in `H^an_{y₀}`, and for every y ∈ `U_{y₀}(K_v)`, `D_pH(H^{≤1}_ét(X_{y,K̄_v}, ℚₚ))` ≅ `H^{≤1}_pH(X_y/K_v)` ≅ `M^{≤1}(Φ_{y₀}(y))` as symplectic pairs in MF(φ, N, G_v). That is, the map Y(K_v) → `π₀SP(Rep^dR_{ℚₚ}(G_v))`, y ↦ [`H^{≤1}_ét(X_{y,K̄_v}, ℚₚ)`], restricted to `U_{y₀}(K_v)`, equals the composite of `Φ_{y₀}`, `M^{≤1}` and the inverse of D_pH on isomorphism classes (D_pH is injective on isomorphism classes by full faithfulness, and `M^{≤1}(Φ_{y₀}(y))` lies in its image).
 
-Allow locally constant relative dimension over Y′ via gap:variable-rank-abelian-by-finite. No model or reduction hypothesis; K_v any finite extension of ℚₚ.
+Allow locally constant relative dimension over Y′ via MordellLawrenceVenkatesh §2.12. No model or reduction hypothesis; K_v any finite extension of ℚₚ.
 
 (bs, Proposition 4.11 and proof, p. 37; bs, Lemma 4.8, Remark 4.9 and §4.2, pp. 36–37; bs, §1.1.2, (1.2), p. 4).
 
@@ -737,13 +737,13 @@ A proof can proceed as follows. Choose horizontal bases for degrees 0 and 1. The
 
 - Consequently two points of `U_{y₀}(K_v)` with the same period value have isomorphic symplectic pairs of local representations.
 
-*Needs:* TauCetiRoadmap.MordellLawrenceVenkatesh gap:variable-rank-abelian-by-finite; §4.5; §5.1; §5.2; §4.3; TauCetiRoadmap.MordellLawrenceVenkatesh §§2.1–2.4 and the model-free polarised-fibre contract; TauCetiRoadmap.MordellLawrenceVenkatesh §§3.1–3.19 and the model-free period-map contract; TauCetiRoadmap.PadicHodgeTheory §§3.3–3.5, 5.1, 5.3, 7.3, 8.1–8.2 and the horizontal-period contract.
+*Needs:* TauCetiRoadmap.MordellLawrenceVenkatesh §2.12; §4.5; §5.1; §5.2; §4.3; TauCetiRoadmap.MordellLawrenceVenkatesh §§2.1–2.4 and the model-free polarised-fibre contract; TauCetiRoadmap.MordellLawrenceVenkatesh §§3.1–3.19 and the model-free period-map contract; TauCetiRoadmap.PadicHodgeTheory §§3.3–3.5, 5.1, 5.3, 7.3, 8.1–8.2 and the horizontal-period contract.
 
 ### 5.4 Decomposition of the period domain over the fibre of Y′
 
 In the setting of §5.2, let `(y′_i)_{i∈I}` be the closed points of `Y′_{y₀}`, `L_{w_i}` := K_v(y′_i) with a fixed K_v-embedding into K̄_v and `G_{w_i}` ≤ G_v. Then `H_{y₀}` = ∏_i `Res^{L_{w_i}}_{K_v} H_{y′_i}` with `H_{y′_i}` := `LGrass(H¹_dR(X_{y′_i}/L_{w_i}))` (4.3); every Φ ∈ `H_{y₀}(K_v)` is a product ∏_i Φ′_i of Lagrangian `L_{w_i}`-subspaces Φ′_i of `H¹_dR(X_{y′_i}/L_{w_i})`; and M¹(Φ) = ∏_i `Ind_{G_{w_i}}^{G_v} M¹_i(Φ′_i)` in MF(φ, N, G_v), compatibly with the symplectic structures over M⁰ ≅ ∏_i `Ind_{G_{w_i}}^{G_v} 1`, where M¹_i(Φ′_i) := (`H¹_pst(X_{y′_i}/ℚₚⁿʳ)`, `H¹_dR(X_{y′_i}/L_{w_i})` with F¹ = Φ′_i, c_dR ∘ c_BO) in `MF(φ, N, G_{w_i})`.
 
-Let d_i be the relative dimension at y′_i, allowed to vary via gap:variable-rank-abelian-by-finite. Index the product by all closed points y′_i of the finite étale fibre, and use `H¹_dR(X_{y′_i}/L_{w_i})` in the i-th factor. Each residue extension is finite separable.
+Let d_i be the relative dimension at y′_i, allowed to vary via MordellLawrenceVenkatesh §2.12. Index the product by all closed points y′_i of the finite étale fibre, and use `H¹_dR(X_{y′_i}/L_{w_i})` in the i-th factor. Each residue extension is finite separable.
 
 (bs, §4.2.1, (4.3) and Lemma 4.12 with proof, p. 38).
 
@@ -755,7 +755,7 @@ A proof can proceed as follows. Decompose the finite étale fibre into its close
 - For two elliptic components with residue degrees 1 and 2, the total H¹ rank is 2+4=6 and the period dimension is 1+2=3.
 - A dimension-zero abelian component contributes H¹=0 and the one-point variety LGr(0,0), of dimension 0; together with an elliptic component over the split base the period variety is P¹, of dimension 1.
 
-*Needs:* TauCetiRoadmap.MordellLawrenceVenkatesh gap:variable-rank-abelian-by-finite; §5.2; §2.1; TauCetiRoadmap.MordellLawrenceVenkatesh §§3.1–3.19 and the model-free period-map contract; TauCetiRoadmap.AbelianSchemesAndArithmeticModuli §§A3.5, A3.7, A4.3–A4.4, A6.30–A6.31, polarised cohomology and Weil restriction.
+*Needs:* TauCetiRoadmap.MordellLawrenceVenkatesh §§2.12, 3.20; §5.2; §2.1; TauCetiRoadmap.MordellLawrenceVenkatesh §§3.1–3.19 and the model-free period-map contract; TauCetiRoadmap.AbelianSchemesAndArithmeticModuli §§A3.5, A3.7, A4.3–A4.4, A6.30–A6.31, polarised cohomology and Weil restriction.
 
 ### Examples
 
@@ -763,7 +763,7 @@ For an elliptic fibre H=P¹, the algebra is the unit, and the rank-two pairing t
 
 ### Dependencies
 
-TauCetiRoadmap.MordellLawrenceVenkatesh gap:variable-rank-abelian-by-finite; TauCetiRoadmap.CohomologyComparisons §§6.4–6.7, naturality, cup products, trace-normalised Tate line and first Chern classes; TauCetiRoadmap.MordellLawrenceVenkatesh §§2.1–2.4 and the model-free polarised-fibre contract; TauCetiRoadmap.MordellLawrenceVenkatesh §§3.1–3.19 and the model-free period-map contract; TauCetiRoadmap.PadicHodgeTheory §§3.3–3.5, 5.1, 5.3, 7.3, 8.1–8.2 and the horizontal-period contract; TauCetiRoadmap.AbelianSchemesAndArithmeticModuli §§A3.5, A3.7, A4.3–A4.4, A6.30–A6.31, polarised cohomology and Weil restriction. Internal dependencies are specified in each subsection.
+TauCetiRoadmap.MordellLawrenceVenkatesh §§2.12, 3.20; TauCetiRoadmap.CohomologyComparisons §§6.4–6.7, naturality, cup products, trace-normalised Tate line and first Chern classes; TauCetiRoadmap.MordellLawrenceVenkatesh §§2.1–2.4 and the model-free polarised-fibre contract; TauCetiRoadmap.MordellLawrenceVenkatesh §§3.1–3.19 and the model-free period-map contract; TauCetiRoadmap.PadicHodgeTheory §§3.3–3.5, 5.1, 5.3, 7.3, 8.1–8.2 and the horizontal-period contract; TauCetiRoadmap.AbelianSchemesAndArithmeticModuli §§A3.5, A3.7, A4.3–A4.4, A6.30–A6.31, polarised cohomology and Weil restriction. Internal dependencies are specified in each subsection.
 
 ## Layer 6: The Lawrence–Venkatesh loci and the principal trichotomy
 
@@ -852,7 +852,7 @@ The API includes the following facts.
 - P¹(F) is covered by the two compact coordinate discs |t|≤1 and |1/t|≤1, with the second containing infinity. For the extension of |p|=p⁻¹, the points p⁻ⁿ in A¹(F) have |p⁻ⁿ|=pⁿ, unbounded, so no finite union of compact coordinate discs covers them all. Local étale charts exist in both cases; proper compactness supplies the finite cover.
 - Condition (i) holds under full monodromy by the model-free extension of MordellLawrenceVenkatesh §3.18; (ii) is proved type by type in Layers 7 and 8.
 
-*Needs:* §6.2; §6.1; §5.2; §5.3; §2.1; §2.3; TauCetiRoadmap.HeightsRationalPointsAndObstructions §§2.3a, 2.11, proper local-point compactness and product topology, and §2.11a, local étale charts; TauCetiRoadmap.MordellLawrenceVenkatesh §§3.1–3.19 and the model-free period-map contract.
+*Needs:* §6.2; §6.1; §5.2; §5.3; §2.1; §2.3; TauCetiRoadmap.HeightsRationalPointsAndObstructions §§2.3a, 2.11 and 2.29, proper local-point compactness and product topology, and §2.11a, local étale charts; TauCetiRoadmap.MordellLawrenceVenkatesh §§3.1–3.19 and the model-free period-map contract.
 
 ### 6.4 The projected adelic locus and the rational points lie in the S-good locus
 
@@ -910,7 +910,7 @@ The API includes the following facts.
 - For d=2, take V=W₁⊕W₂ with non-isomorphic absolutely irreducible rank-two G_K-representations, each symplectic into the same line L₀, and choose a nonsquare c∈ℚₚ^×. The forms ω₁⊕ω₂ and ω₁⊕cω₂ have identical algebra–module pairs. Schur's lemma forces any equivariant module isomorphism to have scalars a₁,a₂ on the summands, while the common line map has scalar b. Preserving the pairing requires b=a₁²=c a₂², impossible for c nonsquare. Thus the symplectic pairs are non-isomorphic.
 - After forgetting the Galois action, choose symplectic bases (e_i,f_i) of those same planes. The map fixing e₁,f₁,e₂ and sending f₂ to c⁻¹f₂ identifies ω₁⊕ω₂ with ω₁⊕cω₂ with line multiplier 1. Its failure to commute with the absolutely irreducible action is essential to the preceding negative control.
 
-*Needs:* §6.2; §6.1; TauCetiRoadmap.MordellLawrenceVenkatesh Layer LV.8 and the characteristic-zero local-fibre contract.
+*Needs:* §6.2; §6.1; TauCetiRoadmap.MordellLawrenceVenkatesh Layer LV.8 and §8.15.
 
 ### 6.7 The algebra of a fibre and its points
 
@@ -972,7 +972,7 @@ The API includes the following facts.
 - For A = `H⁰_ét((Spec L)_{K̄_v}, ℚₚ)` with L/K_v of degree 5, Σ_A is one orbit of size 5, so A is not of type (c) for any d.
 - A pair with A = ℚₚ is never of type (a): the unique point has index 1 < 4.
 - For V_ψ = `H¹_ét(E_{K̄}, ℚₚ)` of an elliptic curve with good ordinary reduction at w_ψ (rank two, so every line is isotropic), the unramified line is `G_{w_ψ}`-stable of Hodge–Tate weight 0 and gives nothing; type (b) needs a stable line of weight 1, which exists only when the extension of the weight-1 quotient by the unramified line splits, as for curves with complex multiplication split at w_ψ.
-- Points of type (a) are handled by Faltings' lemma and dimension counts, type (b) by the four-isotropic-Lagrangian contract (§7.6), and type (c) by choosing the family (Layers 7 and 8).
+- Points of type (a) are handled by Faltings' lemma and dimension counts, type (b) by §7.6 with MordellLawrenceVenkatesh §7.10, and type (c) by choosing the family (Layers 7 and 8).
 - The ordinary elliptic-line check concerns the fibre condition only: an index-one coefficient point still gives neither type (a) nor type (b), whatever its Hodge weights.
 - For a constant elliptic family with Y′=Y, every coefficient point has index 1, so the local loci (a) and (b) are empty and (c) is all of Y(K_v): their membership values at every local point are false, false, true.
 - For the zero algebra A=ℚₚ^∅ and d=1, Σ_A=∅ and the cardinality definition of type (c) reads 0≥0, which is true. size_v(∅) is undefined; assigning it 0 would instead give the false inequality 0≥1/2. Only the cardinality definition applies to this algebra.
@@ -985,7 +985,7 @@ For A=ℚₚ the unique coefficient point has index 1 and forces type (c), never
 
 ### Dependencies
 
-TauCetiRoadmap.HeightsRationalPointsAndObstructions §§2.3a, 2.11, proper local-point compactness and product topology, and §2.11a, local étale charts; TauCetiRoadmap.WeightsInEtaleCohomology Layer R34.1 and §R34.2, geometric-Frobenius purity and integrality; TauCetiRoadmap.PadicHodgeTheory §§3.3–3.5, 5.1, 5.3, 7.3, 8.1–8.2 and the horizontal-period contract; TauCetiRoadmap.ArithmeticGaloisRepresentations §§1.3, 1.12, 2.1, induction, Mackey and local restriction; TauCetiRoadmap.MordellLawrenceVenkatesh §§1.2, 1.4–1.16; TauCetiRoadmap.MordellLawrenceVenkatesh §§2.1–2.4 and the model-free polarised-fibre contract; TauCetiRoadmap.MordellLawrenceVenkatesh §§3.1–3.19 and the model-free period-map contract; TauCetiRoadmap.MordellLawrenceVenkatesh Layer LV.8 and the characteristic-zero local-fibre contract. Internal dependencies are specified in each subsection.
+TauCetiRoadmap.HeightsRationalPointsAndObstructions §§2.3a, 2.11 and 2.29, proper local-point compactness and product topology, and §2.11a, local étale charts; TauCetiRoadmap.WeightsInEtaleCohomology Layer R34.1 and §R34.2, geometric-Frobenius purity and integrality; TauCetiRoadmap.PadicHodgeTheory §§3.3–3.5, 5.1, 5.3, 7.3, 8.1–8.2 and the horizontal-period contract; TauCetiRoadmap.ArithmeticGaloisRepresentations §§1.3, 1.12, 2.1, induction, Mackey and local restriction; TauCetiRoadmap.MordellLawrenceVenkatesh §§1.2, 1.4–1.16; TauCetiRoadmap.MordellLawrenceVenkatesh §§2.1–2.4 and the model-free polarised-fibre contract; TauCetiRoadmap.MordellLawrenceVenkatesh §§3.1–3.19 and the model-free period-map contract; TauCetiRoadmap.MordellLawrenceVenkatesh Layer LV.8 and §8.15. Internal dependencies are specified in each subsection.
 
 ## Layer 7: Finiteness for points of types (a) and (b)
 
@@ -993,7 +993,7 @@ TauCetiRoadmap.HeightsRationalPointsAndObstructions §§2.3a, 2.11, proper local
 
 This section defines the sets T_i of local classes of type (a), proves them finite, and shows that their Lagrangians are not Zariski dense after Weil restriction when `[L_{w_i} : K_v]` ≥ 4. Section 7.4 uses §7.1 and §7.3.
 
-In the setting of §5.4, with S suitable, let d_i := dim `X_{y′_i}` (the relative dimension at y′_i, which may vary with i under gap:variable-rank-abelian-by-finite), δ := deg(Y′ → Y) and B := `dim_{K_v} H¹_dR(X_{y₀}/K_v)` = `Σ_j 2d_j·[L_{w_j} : K_v]`, the total rank of H¹ of the base fibre; for constant relative dimension d, B = 2dδ. Use the bounded-degree form of T_i: the set of isomorphism classes of symplectic modules D of rank 2d_i over the unit object 1 of `MF(φ, N, G_{w_i})` for which there exist: a finite extension L/K of degree ≤ δ, unramified outside S; a v-adic place w_i of L with `L_{w_i}` ≅ K_v(y′_i) over K_v; and a GSp-irreducible symplectic representation V of G_L of rank 2d_i, de Rham at the places above p and unramified and pure of weight 1 outside the places above S, every Frobenius eigenvalue there being an algebraic integer of degree over ℚ at most B; with D ≅ `D_pH,w_i(V|G_{w_i})` as symplectic filtered discrete (φ, N, `G_{w_i}`)-modules. `H_{y′_i}(L_{w_i})_(a)` ⊆ `H_{y′_i}(L_{w_i})` is the set of Lagrangians Φ′_i with [M¹_i(Φ′_i)] ∈ T_i.
+In the setting of §5.4, with S suitable, let d_i := dim `X_{y′_i}` (the relative dimension at y′_i, which may vary with i as in MordellLawrenceVenkatesh §2.12), δ := deg(Y′ → Y) and B := `dim_{K_v} H¹_dR(X_{y₀}/K_v)` = `Σ_j 2d_j·[L_{w_j} : K_v]`, the total rank of H¹ of the base fibre; for constant relative dimension d, B = 2dδ. Use the bounded-degree form of T_i: the set of isomorphism classes of symplectic modules D of rank 2d_i over the unit object 1 of `MF(φ, N, G_{w_i})` for which there exist: a finite extension L/K of degree ≤ δ, unramified outside S; a v-adic place w_i of L with `L_{w_i}` ≅ K_v(y′_i) over K_v; and a GSp-irreducible symplectic representation V of G_L of rank 2d_i, de Rham at the places above p and unramified and pure of weight 1 outside the places above S, every Frobenius eigenvalue there being an algebraic integer of degree over ℚ at most B; with D ≅ `D_pH,w_i(V|G_{w_i})` as symplectic filtered discrete (φ, N, `G_{w_i}`)-modules. `H_{y′_i}(L_{w_i})_(a)` ⊆ `H_{y′_i}(L_{w_i})` is the set of Lagrangians Φ′_i with [M¹_i(Φ′_i)] ∈ T_i.
 
 Assume d_i>0 for every i in this type-(a) construction, so B≥1. S suitable; L ranges over extensions of degree at most δ inside a fixed algebraic closure.
 
@@ -1021,7 +1021,7 @@ The API includes the following facts.
 - If `[L_{w_i} : K_v]` ≥ 4, `H_{y′_i}(L_{w_i})_(a)` is not Zariski dense in `Res^{L_{w_i}}_{K_v} H_{y′_i}` (§7.3).
 - If δ=1 and the chosen local discrete data disagree with every qualifying global class, the associated Lagrangian set is empty, even though the ambient period variety is nonempty.
 
-*Needs:* TauCetiRoadmap.MordellLawrenceVenkatesh gap:variable-rank-abelian-by-finite; §5.2; §5.4; §2.1; §2.3; §6.1; TauCetiRoadmap.MordellLawrenceVenkatesh §§1.2, 1.4–1.16 and gap:symplectic-faltings-finiteness; TauCetiRoadmap.PadicHodgeTheory §§3.3–3.5, 5.1, 5.3, 7.3, 8.1–8.2 and the horizontal-period contract.
+*Needs:* TauCetiRoadmap.MordellLawrenceVenkatesh §2.12; §5.2; §5.4; §2.1; §2.3; §6.1; TauCetiRoadmap.MordellLawrenceVenkatesh §§1.2, 1.4–1.16 and gap:symplectic-faltings-finiteness; TauCetiRoadmap.PadicHodgeTheory §§3.3–3.5, 5.1, 5.3, 7.3, 8.1–8.2 and the horizontal-period contract.
 
 **7.2 Finiteness of the sets T_i.** Each set T_i of §7.1 is finite.
 
@@ -1103,7 +1103,7 @@ If `[L_{w_i} : K_v]` ≥ 4, then the set `H_{y′_i}(L_{w_i})_(b)` of Lagrangian
 
 (bs, Lemma 6.17, (6.1) and proof, pp. 50–51; bs, Sublemma 6.18 and Remark 6.19, p. 51).
 
-A proof can proceed as follows. Split the Weil restriction over K̄_v into the factors indexed by all residue-field embeddings. Choose lifts whose action on ℚₚⁿʳ is an integral Frobenius power. A φ-stable isotropic submodule gives one common isotropic subspace in these realisations, meeting each of the r filtrations in at least half its dimension. The four-isotropic-Lagrangian contract places these tuples in a proper closed subset. This uses the condition simultaneously for every embedding.
+A proof can proceed as follows. Split the Weil restriction over K̄_v into the factors indexed by all residue-field embeddings. Choose lifts whose action on ℚₚⁿʳ is an integral Frobenius power. A φ-stable isotropic submodule gives one common isotropic subspace in these realisations, meeting each of the r filtrations in at least half its dimension. MordellLawrenceVenkatesh §7.10 places these tuples in a proper closed subset. This uses the condition simultaneously for every embedding.
 
 **Checks.**
 
@@ -1111,7 +1111,7 @@ A proof can proceed as follows. Split the Weil restriction over K̄_v into the f
 - Over K̄_v, for d=1 and r=4 the lines span(e), span(f), span(e+f), span(e+2f) are distinct, including in residue characteristic 2 because K_v has characteristic zero. No line equals all four, so no common half-meeting isotropic line exists.
 - If all r filtrations equal span(e), W=span(e) meets each in dimension 1≥1/2; the exceptional locus is nonempty and the distinct-line condition in the preceding Checks is necessary.
 
-*Needs:* §5.2; §5.4; §2.1; TauCetiRoadmap.MordellLawrenceVenkatesh §§3.1–3.19 and the model-free period-map contract; TauCetiRoadmap.MordellLawrenceVenkatesh Layer LV.7 and the four-isotropic-Lagrangian contract; TauCetiRoadmap.AbelianSchemesAndArithmeticModuli §§A3.5, A3.7, A4.3–A4.4, A6.30–A6.31, polarised cohomology and Weil restriction.
+*Needs:* §5.2; §5.4; §2.1; TauCetiRoadmap.MordellLawrenceVenkatesh §§3.1–3.19 and the model-free period-map contract; TauCetiRoadmap.MordellLawrenceVenkatesh Layer LV.7 and §7.10; TauCetiRoadmap.AbelianSchemesAndArithmeticModuli §§A3.5, A3.7, A4.3–A4.4, A6.30–A6.31, polarised cohomology and Weil restriction.
 
 ### 7.7 The type (b) period locus: non-density and finiteness under full monodromy
 
@@ -1159,7 +1159,7 @@ At d=1 and residue degree 4 the orbit bound is 3<4, while degree 3 gives 3=3 and
 
 ### Dependencies
 
-TauCetiRoadmap.MordellLawrenceVenkatesh gap:variable-rank-abelian-by-finite; TauCetiRoadmap.MordellLawrenceVenkatesh §§1.2, 1.4–1.16 and gap:symplectic-faltings-finiteness; TauCetiRoadmap.PadicHodgeTheory §§3.3–3.5, 5.1, 5.3, 7.3, 8.1–8.2 and the horizontal-period contract; TauCetiRoadmap.ArithmeticGaloisDuality §R02.3.1, Hermite finiteness with bounded degree and ramification set; TauCetiRoadmap.MordellLawrenceVenkatesh §§3.1–3.19 and the model-free period-map contract; TauCetiRoadmap.AbelianSchemesAndArithmeticModuli §§A3.5, A3.7, A4.3–A4.4, A6.30–A6.31, polarised cohomology and Weil restriction; TauCetiRoadmap.MordellLawrenceVenkatesh Layer LV.7 and the four-isotropic-Lagrangian contract. Internal dependencies are specified in each subsection.
+TauCetiRoadmap.MordellLawrenceVenkatesh §2.12; TauCetiRoadmap.MordellLawrenceVenkatesh §§1.2, 1.4–1.16 and gap:symplectic-faltings-finiteness; TauCetiRoadmap.PadicHodgeTheory §§3.3–3.5, 5.1, 5.3, 7.3, 8.1–8.2 and the horizontal-period contract; TauCetiRoadmap.ArithmeticGaloisDuality §R02.3.1, Hermite finiteness with bounded degree and ramification set; TauCetiRoadmap.MordellLawrenceVenkatesh §§3.1–3.19 and the model-free period-map contract; TauCetiRoadmap.AbelianSchemesAndArithmeticModuli §§A3.5, A3.7, A4.3–A4.4, A6.30–A6.31, polarised cohomology and Weil restriction; TauCetiRoadmap.MordellLawrenceVenkatesh Layer LV.7 and §7.10. Internal dependencies are specified in each subsection.
 
 ## Layer 8: Kodaira–Parshin families and points of type (c)
 
@@ -1235,20 +1235,20 @@ A proof can proceed as follows. For a subgroup of index 2 or 3 its residue degre
 
 This section gives conditions on the odd prime q under which the Kodaira–Parshin family X_q has no points of type (c) at v, and shows that such a q exists at every finite place. Sections 8.6 and 9.1 use §8.4 and §8.5.
 
-Let Y be a smooth projective geometrically connected curve of genus g ≥ 2 over a number field K, v a finite place above p, and X_q → Y′_q → Y the Kodaira–Parshin family with parameter an odd prime q (MordellLawrenceVenkatesh Layer LV.8 and the characteristic-zero local-fibre contract), of relative dimension d_q = (g − 1/2)(q − 1). Suppose (1) q − 1 is divisible neither by 4 nor by any odd prime dividing q_v(q_v + 1)(q_v³ − 1), and (2) q − 1 ≥ 9n_v. Then `Y(K_v)^LV_{X_q,(c)}` = ∅; equivalently `size_v(Y′_{q,y}(K̄_v))` < 1/(d_q + 1) for every y ∈ Y(K_v).
+Let Y be a smooth projective geometrically connected curve of genus g ≥ 2 over a number field K, v a finite place above p, and X_q → Y′_q → Y the Kodaira–Parshin family with parameter an odd prime q (MordellLawrenceVenkatesh Layer LV.8 and §8.15), of relative dimension d_q = (g − 1/2)(q − 1). Suppose (1) q − 1 is divisible neither by 4 nor by any odd prime dividing q_v(q_v + 1)(q_v³ − 1), and (2) q − 1 ≥ 9n_v. Then `Y(K_v)^LV_{X_q,(c)}` = ∅; equivalently `size_v(Y′_{q,y}(K̄_v))` < 1/(d_q + 1) for every y ∈ Y(K_v).
 
 The odd primes dividing q_v(q_v + 1)(q_v³ − 1) are those dividing `q_v·∏_{i≤3}(q_v^i − 1)`; in particular 3 always divides it, so condition (1) excludes 3 | q − 1. Put k = (q − 1)/2; condition (1) makes k odd, prime to p, and coprime to q_v^i − 1 for i ≤ 3.
 
 (bs, §6.4, Proposition 6.20 and proof, footnotes 22–24, pp. 52–53).
 
-A proof can proceed as follows. The local-fibre contract gives an equivariant equal-fibre surjection from the finite base fibre to primitive cyclic characters modulo k. Their number is `k^(2g)∏_{r|k}(1−r^(−2g))`, strictly larger than k^(2g)/ζ(2g). The small-orbit count and equal-fibre comparison bound the proportion by ζ(2g)n_v/k^g. Since g≥2, ζ(2g)≤ζ(4)=π⁴/90<9/8, and 2k=q−1≥9n_v implies the proportion is less than 1/(4k^(g−1)). With k>1, 4k^(g−1)>(2g−1)k+1, giving strict exclusion of type (c).
+A proof can proceed as follows. MordellLawrenceVenkatesh §8.15, followed by reduction from the modulus q − 1 = 2k to the odd modulus k, gives an equivariant equal-fibre surjection from the finite base fibre to primitive cyclic characters modulo k. Their number is `k^(2g)∏_{r|k}(1−r^(−2g))`, strictly larger than k^(2g)/ζ(2g). The small-orbit count and equal-fibre comparison bound the proportion by ζ(2g)n_v/k^g. Since g≥2, ζ(2g)≤ζ(4)=π⁴/90<9/8, and 2k=q−1≥9n_v implies the proportion is less than 1/(4k^(g−1)). With k>1, 4k^(g−1)>(2g−1)k+1, giving strict exclusion of type (c).
 
 **Checks.**
 
 - For g = 2 and v ∤ 6 (n_v = 7), condition (2) asks q − 1 ≥ 63.
 - The proof never uses good reduction of Y or of the family at v, nor that v is unramified over Q.
 
-*Needs:* TauCetiRoadmap.MordellLawrenceVenkatesh Layer LV.8 and the characteristic-zero local-fibre contract; TauCetiRoadmap.MordellLawrenceVenkatesh §§0.4–0.5, 0.9–0.12, 0.18; §8.1; §8.3; §8.2; §6.9; §6.7; Mathlib `hasSum_zeta_four`.
+*Needs:* TauCetiRoadmap.MordellLawrenceVenkatesh Layer LV.8 and §8.15; TauCetiRoadmap.MordellLawrenceVenkatesh §§0.4–0.5, 0.9–0.12, 0.18; §8.1; §8.3; §8.2; §6.9; §6.7; Mathlib `hasSum_zeta_four`.
 
 **8.5 Choosing the Kodaira–Parshin parameter.** For every finite place v of K there is an odd prime q satisfying the conditions of §8.4; for such q the Kodaira–Parshin family X_q → Y′_q → Y has constant positive relative dimension, full monodromy, and `Y(K_v)^LV_{X_q,(c)}` = ∅.
 
@@ -1270,7 +1270,7 @@ Let Y have genus g ≥ 2. The argument of this roadmap proves `Y(K_v)^LV_{X_q,S}
 
 (bs, Remark 6.23 (I)–(III), pp. 53–54; bs, §1, Remark 1.3 and footnote 1, p. 3).
 
-A proof can proceed as follows. For the density-one assertion choose r₀ above 100, every odd divisor of the Galois-closure degree and every rational prime ramified in that closure. Take the least prime q≡3 mod 4 and q≡2 modulo every odd prime<r₀. The Linnik contract and elementary prime estimates give log q=O(r₀). Every odd divisor of q−1 is≥r₀, so there are O(r₀/log r₀) such divisors. Cyclotomic ramification and the ramified-prime bound give disjointness from the Galois closure. Chebotarev bounds the permitted-place density below by `∏_{r|q−1,r odd}max(1−18/(r−1),0)`, which tends to 1. The other comparison assertions follow by testing the stated inequalities; they impose no restriction on the end theorem’s set of places.
+A proof can proceed as follows. For the density-one assertion choose r₀ above 100, every odd divisor of the Galois-closure degree and every rational prime ramified in that closure. Take the least prime q≡3 mod 4 and q≡2 modulo every odd prime<r₀. TauCetiRoadmap.AnalyticNumberTheoryPartI §1.10 and elementary prime estimates give log q=O(r₀). Every odd divisor of q−1 is≥r₀, so there are O(r₀/log r₀) such divisors. Cyclotomic ramification and the ramified-prime bound give disjointness from the Galois closure. Chebotarev bounds the permitted-place density below by `∏_{r|q−1,r odd}max(1−18/(r−1),0)`, which tends to 1. The other comparison assertions follow by testing the stated inequalities; they impose no restriction on the end theorem’s set of places.
 
 **Checks.**
 
@@ -1278,7 +1278,7 @@ A proof can proceed as follows. For the density-one assertion choose r₀ above 
 - Over ℚ with g = 3: every q_v makes 3, 5 and 7 divide `q_v·∏_{i≤7}(q_v^i − 1)`, so q − 1 ≡ 2 mod 4 must avoid 3, 5, 7; q = 3 fails (3°) since 4·ζ(6)·8/8 > 1/6, and q = 7, 11, 19 are excluded, leaving 23, with 4·ζ(6)·8/22³ ≈ 0.0031 < 1/56. For (1)–(3), q = 11 works at a good place with q_v ≡ 2 or 3 mod 5, since 2·ζ(6)·8/10³ ≈ 0.0163 < 1/26.
 - Over the totally real field K = ℚ(√5, ζ₁₁ + ζ₁₁⁻¹) every residue cardinality q_v = p^f with p ≠ 5 satisfies q_v ≡ ±1 mod 5, because f is a multiple of the residue degree of p in ℚ(√5), which is 2 exactly when p ≡ ±2 mod 5 (including p = 2); likewise q_v ≡ ±1 mod 11 for p ≠ 11, because f is a multiple of the order of p in (ℤ/11)^×/{±1} = Gal(ℚ(ζ₁₁ + ζ₁₁⁻¹)/ℚ). Hence 5 divides q_v(q_v² − 1) and 11 divides q_v(q_v² − 1) at every place, so q = 11 violates (2) and q = 23 violates (2°) everywhere: the genus-three minima over ℚ do not transfer to this K.
 
-*Needs:* §8.4; §8.5; §3.1; TauCetiRoadmap.MordellLawrenceVenkatesh §§1.2, 1.4–1.16; TauCetiRoadmap.Chebotarev Layers 10, 13 and 14, Dirichlet density, prime counting and natural density; TauCetiRoadmap.AnalyticNumberTheoryPartI §0.32 and gap:linnik-polynomial-least-prime.
+*Needs:* §8.4; §8.5; §3.1; TauCetiRoadmap.MordellLawrenceVenkatesh §§1.2, 1.4–1.16; TauCetiRoadmap.Chebotarev Layers 10, 13 and 14, Dirichlet density, prime counting and natural density; TauCetiRoadmap.AnalyticNumberTheoryPartI §§0.32, 1.10.
 
 ### Examples
 
@@ -1286,7 +1286,7 @@ Over ℚ₅ the quadratic subfields are ℚ₅(√2), ℚ₅(√5), ℚ₅(√10
 
 ### Dependencies
 
-TauCetiRoadmap.LocalFieldsRamification Layer 1, power classes and the dyadic square-class count; TauCetiRoadmap.ClassFieldTheory Layer 5, Kummer theory; Mathlib `MulAction.orbit`; TauCetiRoadmap.MordellLawrenceVenkatesh §7.1; TauCetiRoadmap.LocalFieldsRamification Layers 0, 2 and 4; Mathlib `IntermediateField`; TauCetiRoadmap.MordellLawrenceVenkatesh §§0.4–0.5, 0.9–0.12, 0.18; TauCetiRoadmap.EtaleDualityAndPerverseSheaves §§0.3, 0.5, curve H¹ duality and equivariant alternating cup product; TauCetiRoadmap.MordellLawrenceVenkatesh Layer LV.8 and the characteristic-zero local-fibre contract; Mathlib `hasSum_zeta_four`; TauCetiRoadmap.MordellLawrenceVenkatesh Layer LV.10, Kodaira–Parshin full monodromy; Mathlib `Nat.forall_exists_prime_gt_and_eq_mod`; TauCetiRoadmap.MordellLawrenceVenkatesh §§1.2, 1.4–1.16; TauCetiRoadmap.Chebotarev Layers 10, 13 and 14, Dirichlet density, prime counting and natural density; TauCetiRoadmap.LocalGaloisGroups Layer 7; TauCetiRoadmap.AnalyticNumberTheoryPartI §0.32 and gap:linnik-polynomial-least-prime. Internal dependencies are specified in each subsection.
+TauCetiRoadmap.LocalFieldsRamification Layer 1, power classes and the dyadic square-class count; TauCetiRoadmap.ClassFieldTheory Layer 5, Kummer theory; Mathlib `MulAction.orbit`; TauCetiRoadmap.MordellLawrenceVenkatesh §7.1; TauCetiRoadmap.LocalFieldsRamification Layers 0, 2 and 4; Mathlib `IntermediateField`; TauCetiRoadmap.MordellLawrenceVenkatesh §§0.4–0.5, 0.9–0.12, 0.18; TauCetiRoadmap.EtaleDualityAndPerverseSheaves §§0.3, 0.5, curve H¹ duality and equivariant alternating cup product; TauCetiRoadmap.MordellLawrenceVenkatesh Layer LV.8 and §8.15; Mathlib `hasSum_zeta_four`; TauCetiRoadmap.MordellLawrenceVenkatesh Layer LV.10, Kodaira–Parshin full monodromy; Mathlib `Nat.forall_exists_prime_gt_and_eq_mod`; TauCetiRoadmap.MordellLawrenceVenkatesh §§1.2, 1.4–1.16; TauCetiRoadmap.Chebotarev Layers 10, 13 and 14, Dirichlet density, prime counting and natural density; TauCetiRoadmap.LocalGaloisGroups Layer 7; TauCetiRoadmap.AnalyticNumberTheoryPartI §§0.32, 1.10. Internal dependencies are specified in each subsection.
 
 ## Layer 9: Finiteness of the Lawrence–Venkatesh locus, of Selmer localisations and of finite-descent projections
 
@@ -1389,7 +1389,7 @@ AnabelianGeometryAndNonabelianChabauty §7.1 supplies section classes, the point
 
 Mathlib supplies absolute Galois groups, continuous homomorphisms, connected components, completions, alternating and perfect pairings, CM fields, intermediate fields and group orbits. Tau Ceti supplies the symplectic group scheme. These objects are used directly. Ordinary induction, Mackey decomposition, decomposition groups and complex conjugations belong to ArithmeticGaloisRepresentations §§1.3, 1.12, 2.1 and 4.1; the new induction here is the filtered discrete-module construction. General adelic points, their topology and torsor descent belong to HeightsRationalPointsAndObstructions §§2.3–2.4, 2.11 and 3.1–3.5. This roadmap owns the modified adelic points of every proper finite-type K-scheme, and, for smooth projective geometrically connected varieties, the finite-cover locus and its comparison with sections; that roadmap's §3.17d uses modified adeles only for torsors under an abelian variety and does not construct the general carrier. ArithmeticGaloisDuality §R02.4.6 owns the Tate-modified adelic groups and duality of tori; their restricted products and real norm quotients are distinct from the proper-scheme carrier here.
 
-MordellLawrenceVenkatesh §§0.5 and 0.18 own unit groups of finite-dimensional algebras and orbit-dimension geometry. Its §§1.4–1.16 own maximal CM subfields, infinity types, friendly places, filtration weights, induced de Rham periods and abelian-variety representation properties. Its §§2.1, 3.1–3.11, LV.8 and LV.10 own abelian-by-finite families, Lagrangian Grassmannians and period varieties, Kodaira–Parshin families and full monodromy. The Mordell theorem is HeightsRationalPointsAndObstructions §6.4 and is not proved here. The dimension formula for that family is used rather than redefined. The self-conjugate and model-free variants below differ by admitting ramified places, every residue characteristic and families without a good model; the variable-rank supplier contract also admits locally constant relative dimension over the finite étale base.
+MordellLawrenceVenkatesh §§0.5 and 0.18 own unit groups of finite-dimensional algebras and orbit-dimension geometry. Its §§1.4–1.16 own maximal CM subfields, infinity types, friendly places, filtration weights, induced de Rham periods and abelian-variety representation properties. Its §§2.1, 3.1–3.11, LV.8 and LV.10 own abelian-by-finite families, Lagrangian Grassmannians and period varieties, Kodaira–Parshin families and full monodromy. The Mordell theorem is HeightsRationalPointsAndObstructions §6.4 and is not proved here. The dimension formula for that family is used rather than redefined. The self-conjugate and model-free variants below differ by admitting ramified places, every residue characteristic and families without a good model; MordellLawrenceVenkatesh §2.12 also admits locally constant relative dimension over the finite étale base.
 
 PadicHodgeTheory §§3.3–3.5, 5.1, 5.3 and 7.3 supplies period functors, finite-level filtered monodromy modules, de Rham monodromy and de Rham pairs. CohomologyComparisons §§6.4–6.7 owns cup, trace, duality and Chern-class compatibility for Scholze's comparison. AbelianSchemesAndArithmeticModuli §§A3.5, A3.7, A4.3–A4.4 owns the abelian cohomology and polarisation ingredients; §§A6.30–A6.31 owns Weil restriction and its splitting. This roadmap assembles these into symplectic pairs and their section and period constructions, rather than reconstructing those generic theories.
 
@@ -1425,7 +1425,7 @@ Sections 1.3 and 1.12 supply induction from open subgroups, restriction and the 
 
 ### From `TauCetiRoadmap.HeightsRationalPointsAndObstructions`
 
-Sections 2.3–2.4 supply scheme adelic points and independence of integral models; §§2.3a and 2.11 supply the proper local-point compactness and product topology, including the analytic topology of each archimedean factor X(K_u). Section 2.11a supplies local étale charts and smooth openness. Sections 3.1–3.5 supply evaluation of torsors, twists, local matching and the finite étale descent set, with twisting convention eval(x)=ξ for a lift to the ξ-twist. The modified adelic carrier, its projection, its finite-cover locus and the global-section equivalence are constructed here (§§0.4–0.5).
+Sections 2.3–2.4 supply scheme adelic points and independence of integral models; §§2.3a, 2.11 and 2.29 supply the proper local-point compactness and product topology, including the analytic topology of each archimedean factor X(K_u). Section 2.11a supplies local étale charts and smooth openness. Sections 3.1–3.5 supply evaluation of torsors, twists, local matching and the finite étale descent set, with twisting convention eval(x)=ξ for a lift to the ξ-twist. The modified adelic carrier, its projection, its finite-cover locus and the global-section equivalence are constructed here (§§0.4–0.5).
 
 ### From `TauCetiRoadmap.PadicHodgeTheory`
 
@@ -1441,17 +1441,17 @@ Sections 6.4–6.7 supply naturality, scalar extension, cup products, the trace-
 
 Sections 0.4–0.5 supply semilinear centralizer finiteness and unit-group representability. Sections 0.9–0.12 supply the affine-group centralizer, commutator-product count, primitive cyclic tuples and the cardinality bound for isotropic finite subgroups. Section 0.18 supplies orbit maps and the dimension of their geometric closure, hence the bound after quotienting a scalar torus. Sections 1.4–1.16 supply the maximal CM subfield, infinity-type factorisation, the conjugation identity for pure characters, local algebraicity, the friendly-place specialisations, filtration weights and induction of de Rham periods. Sections 2.1–2.4 supply families and good models. Section 2.11 and §§4.1–4.2 supply crystalline transport and its good-model fibre comparison in their unramified p>2 setting; §4.3 supplies Frobenius-centralizer orbits. Sections 3.1–3.11 supply Lagrangian geometry and full monodromy, including dimension d(d+1)/2. Layer LV.7 supplies the five-Lagrangian comparison and its unramified Frobenius small-orbit variant. Layers LV.8 and LV.10 supply the Kodaira–Parshin family and its full monodromy. The contracts below state the larger domains used here.
 
-What MordellLawrenceVenkatesh must provide (gap:variable-rank-abelian-by-finite): Extend §§2.1–2.4 and 3.8–3.9 to a polarised abelian scheme of locally constant relative dimension over a surjective finite étale cover, with its finite locally free H¹ module and the product of Weil-restricted Lagrangian varieties indexed by the constant-rank components.
-
 What MordellLawrenceVenkatesh must provide (gap:model-free-polarised-fibres): For polarised abelian-by-finite families over characteristic-zero fields, provide the induced H⁰-linear perfect alternating H¹ pairings from half the Poincaré Chern class, their Lagrangian de Rham filtration, and horizontal transport preserving algebra, module and pairing on any trivialising closed polydisc, including the induced trivialisation of the finite étale base.
 
 What MordellLawrenceVenkatesh must provide (gap:model-free-period-maps): For smooth varieties over every finite F/ℚₚ and every F-point, provide local horizontal trivialisations and the inverse-transport period map, its flag functor, comparison of its Zariski closure with complex periods at F-rational centres, density under full monodromy, and finite intersection with a proper closed subvariety on a closed curve disc.
 
 What MordellLawrenceVenkatesh must provide (gap:symplectic-faltings-finiteness): For every number field L, prime p, finite S containing the places above p and infinity, and integers n≥0, d>0 and B≥1, there are finitely many isomorphism classes of GSp-irreducible symplectic ℚₚ-representations (V, L₀, ω) of G_L with V of rank 2d, unramified and pure of weight n outside S, whose Frobenius eigenvalues outside S are algebraic integers of degree over ℚ at most B; B=2d includes the integer-polynomial case.
 
-What MordellLawrenceVenkatesh must provide (gap:four-isotropic-lagrangians): For every finite-dimensional symplectic space over a field and r≥4, prove that r-tuples admitting a nonzero isotropic subspace meeting each Lagrangian in at least half its dimension lie in a proper Zariski-closed subscheme of the r-fold Lagrangian Grassmannian.
+MordellLawrenceVenkatesh §2.12 extends §§2.1–2.4 to a polarised abelian scheme of locally constant relative dimension over a surjective finite étale cover, with its finite locally free H¹ module; MordellLawrenceVenkatesh §3.20 extends §§3.8–3.9 to symplectic modules of locally constant rank over a finite étale algebra, whose period variety is the product of Weil-restricted Lagrangian varieties indexed by the constant-rank components.
 
-What MordellLawrenceVenkatesh must provide (gap:kodaira-parshin-local-fibres): For every characteristic-zero extension F/K and y∈Y(F), describe the geometric finite-base fibre of the Kodaira–Parshin family G_F-equivariantly by conjugacy classes of punctured-curve surjections to Aff(q) nontrivial on inertia, with the equal-fibre surjection to primitive cyclic characters, including F=K_v.
+MordellLawrenceVenkatesh §7.10 supplies, for every finite-dimensional symplectic space over a field and r≥4, that the r-tuples admitting a nonzero isotropic subspace meeting each Lagrangian in at least half its dimension lie in a proper Zariski-closed subscheme of the r-fold Lagrangian Grassmannian.
+
+MordellLawrenceVenkatesh §8.15 describes, for every characteristic-zero extension F/K and y∈Y(F), including F=K_v, the geometric finite-base fibre of the Kodaira–Parshin family G_F-equivariantly by conjugacy classes of punctured-curve surjections to Aff(q) nontrivial on inertia, with the equal-fibre surjection to primitive cyclic characters.
 
 ### From `TauCetiRoadmap.AbelianSchemesAndArithmeticModuli`
 
@@ -1513,7 +1513,7 @@ Layer 10 supplies Dirichlet-density Chebotarev for finite Galois extensions, and
 
 Section 0.32 supplies quantitative prime distribution in arithmetic progressions in its stated logarithmic-modulus range. The density-one comparison in §8.6 needs the stronger least-prime input below; it is used only for that comparison, not to exclude any finite place from the end theorems.
 
-What AnalyticNumberTheoryPartI must provide (gap:linnik-polynomial-least-prime): There are absolute constants C>0 and L>0 such that every coprime residue class a modulo m≥2 contains a prime q≤C m^L, with constants independent of a and m.
+Section 1.10 supplies Linnik's theorem: there are absolute constants C>0 and L>0 such that every coprime residue class a modulo m≥2 contains a prime q≤C m^L, with constants independent of a and m.
 
 ## References
 

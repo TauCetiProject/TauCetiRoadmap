@@ -425,7 +425,7 @@ complement in its Sylow `2`-subgroup `Q₈ ∗ C₄` of index `3` but none in th
 Define `quotientConjugationAction N : MulDistribMulAction (G ⧸ N) N` as the evaluation action
 pulled back along `QuotientGroup.lift N MulAut.conjNormal`, which descends because `N` acts
 trivially on itself by conjugation (`N` abelian). Prove `quotientExtension_inducesAction`:
-`TauCeti.GroupExtension.InducesAction (quotientExtension N)` for this action, that is,
+`GroupExtension.InducesAction (quotientExtension N)` for this action, that is,
 `(quotientExtension N).conjAct g n = mk g • n`. For a normalized section `σ` of the quotient
 extension (`σ 1 = 1`), the pinned `TauCeti.GroupExtension.factorSet σ hσ hact` is a factor set
 with class `cohomologyClass ∈ H²(G ⧸ N, N)`, independent of `σ` by
@@ -722,7 +722,7 @@ abelian kernel.
   `MonoidHom.transfer_comp`, `MonoidHom.transfer_transfer`: the transfer with arbitrary representatives,
   its naturality and transitivity. They are consumed for the comparison of §2.1 with the
   classical transfer when the action on `N` is trivial.
-- `TauCeti.GroupExtension.InducesAction S`, `TauCeti.GroupExtension.factorSet σ hσ hact`,
+- `GroupExtension.InducesAction S`, `TauCeti.GroupExtension.factorSet σ hσ hact`,
   `TauCeti.GroupExtension.factorSetToGroupExtensionEquiv`,
   `TauCeti.GroupExtension.cohomologyClass_factorSet_eq`,
   `TauCeti.GroupExtension.inducesAction_iff_conjActOfSection_eq`,

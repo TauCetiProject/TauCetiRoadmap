@@ -163,7 +163,7 @@ theorem measurePreserving_finThreeArrow {β : Type*} [MeasurableSpace β] (ν : 
     [SigmaFinite ν] :
     MeasurePreserving (TauCeti.finThreeArrow (β := β)) (Measure.pi fun _ : Fin 3 => ν)
       (ν.prod (ν.prod ν)) :=
-  TauCeti.measurePreserving_finThreeArrow ν
+  TauCeti.measurePreserving_finThreeArrow (fun _ ↦ ν)
 
 theorem finThreeArrow_apply {β : Type*} [MeasurableSpace β] (x : Fin 3 → β) :
     TauCeti.finThreeArrow x = (x 0, x 1, x 2) :=
@@ -175,7 +175,7 @@ theorem measurePreserving_finFourArrow {β : Type*} [MeasurableSpace β] (ν : M
     [SigmaFinite ν] :
     MeasurePreserving (TauCeti.finFourArrow (β := β)) (Measure.pi fun _ : Fin 4 => ν)
       (ν.prod (ν.prod (ν.prod ν))) :=
-  TauCeti.measurePreserving_finFourArrow ν
+  TauCeti.measurePreserving_finFourArrow (fun _ ↦ ν)
 
 theorem finFourArrow_apply {β : Type*} [MeasurableSpace β] (x : Fin 4 → β) :
     TauCeti.finFourArrow x = (x 0, x 1, x 2, x 3) :=
@@ -536,7 +536,7 @@ theorem stepGraphonAvg_apply_of_measure_eq_zero_left (P : Finpartition (Set.univ
     (hP : ∀ p ∈ P.parts, MeasurableSet p) (W : Graphon Ω μ) {p q : P.parts} {x y : Ω}
     (hp : μ (p : Set Ω) = 0) (hx : x ∈ (p : Set Ω)) (hy : y ∈ (q : Set Ω)) :
     stepGraphonAvg (μ := μ) P hP W x y = 0 :=
-  TauCeti.DenseGraphLimits.stepGraphonAvg_apply_of_measure_eq_zero_left P hP W hp hx hy
+  TauCeti.DenseGraphLimits.stepGraphonAvg_apply_of_measure_eq_zero_left P hP W hp hx
 
 /-- **Null-cell regression**: on the carrier with masses `1/2`, `1/2`, `0`, block averaging over
 the three singletons erases the edges at the null atom, so it changes the strict graphon. -/
@@ -1432,7 +1432,7 @@ theorem sampleGraph_homDensityFin_concentration {V : Type*} [Fintype V] (F : Sim
     (hn : 2 * (Fintype.card V : ℝ) ^ 2 ≤ ε * n) :
     ((sampleGraph W n) {G | ε ≤ |homDensityFin F G - homDensity F W|}).toReal
       ≤ 2 * Real.exp (-(ε ^ 2 * n) / (2 * (Fintype.card V : ℝ) ^ 2)) :=
-  TauCeti.DenseGraphLimits.sampleGraph_homDensityFin_concentration F W hε hn
+  TauCeti.DenseGraphLimits.sampleGraph_homDensityFin_concentration F W hn
 
 /-- **Tail summability**, what Borel–Cantelli consumes. -/
 theorem tsum_sampleGraph_homDensityFin_tail_ne_top {V : Type*} [Fintype V] (F : SimpleGraph V)

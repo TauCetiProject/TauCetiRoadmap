@@ -1,6 +1,6 @@
 import Mathlib
 import TauCeti.KnotTheory.BraidWord.PDCode
-import TauCeti.KnotTheory.Khovanov.EnhancedState
+import TauCeti.KnotTheory.Khovanov.EnhancedState.Basic
 import TauCeti.KnotTheory.Khovanov.EulerCharacteristic
 import TauCeti.KnotTheory.PDCode.Basic
 import TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.Equivalence

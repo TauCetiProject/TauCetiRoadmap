@@ -167,13 +167,13 @@ section TrigComplex
 
 local instance instFactZeroLtTwoPi : Fact (0 < 2 * π) := ⟨by positivity⟩
 
-/-- 2.1 `θ ↦ cos kθ` on the circle `ℝ / 2πℤ`, the real part of Mathlib's `fourier k`. -/
+/-- 2.1 `θ ↦ cos kθ` on the circle `ℝ / 2πℤ`, the real part of Mathlib's `AddCircle.fourier k`. -/
 def cosCircle (k : ℕ) : C(AddCircle (2 * π), ℝ) :=
-  ⟨fun x => (fourier (k : ℤ) x).re, Complex.continuous_re.comp (fourier (k : ℤ)).continuous⟩
+  ⟨fun x => (AddCircle.fourier (k : ℤ) x).re, Complex.continuous_re.comp (AddCircle.fourier (k : ℤ)).continuous⟩
 
-/-- 2.1 `θ ↦ sin kθ` on the circle `ℝ / 2πℤ`, the imaginary part of Mathlib's `fourier k`. -/
+/-- 2.1 `θ ↦ sin kθ` on the circle `ℝ / 2πℤ`, the imaginary part of Mathlib's `AddCircle.fourier k`. -/
 def sinCircle (k : ℕ) : C(AddCircle (2 * π), ℝ) :=
-  ⟨fun x => (fourier (k : ℤ) x).im, Complex.continuous_im.comp (fourier (k : ℤ)).continuous⟩
+  ⟨fun x => (AddCircle.fourier (k : ℤ) x).im, Complex.continuous_im.comp (AddCircle.fourier (k : ℤ)).continuous⟩
 
 /-- 2.1 The real trigonometric polynomials of degree at most `n` on the circle `ℝ / 2πℤ`. -/
 def trigPolyDegLE (n : ℕ) : Submodule ℝ C(AddCircle (2 * π), ℝ) :=
@@ -744,7 +744,7 @@ end Stieltjes
 #check @Lagrange.basis
 #check @Lagrange.interpolate
 #check @Metric.infDist
-#check @fourier
+#check @AddCircle.fourier
 #check @AbsolutelyContinuousOnInterval
 #check @eVariationOn
 #check @Complex.slitPlane

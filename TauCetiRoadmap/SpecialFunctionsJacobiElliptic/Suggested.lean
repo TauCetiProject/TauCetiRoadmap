@@ -7,7 +7,7 @@ public import TauCeti.Analysis.SpecialFunctions.EllipticIntegral.Relation
 public import TauCeti.Analysis.SpecialFunctions.EllipticIntegral.Carlson.Basic
 public import TauCeti.Analysis.SpecialFunctions.EllipticIntegral.Carlson.RJ
 public import TauCeti.Analysis.SpecialFunctions.EllipticIntegral.Carlson.Legendre
-public import TauCeti.Analysis.SpecialFunctions.Elliptic.WeierstrassZeta
+public import TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.Zeta
 public import TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair
 
 /-!

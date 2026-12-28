@@ -391,7 +391,7 @@ resp. s = 1/2 + t; for 0 < λ < 1/4 this lies in (1/2,1), and for λ = 0 it equa
 dictionary: `spectral_parameter = spectralParameter λ` when λ ≥ 1/4; below the threshold use the imaginary parameter i√(1/4−λ); the title line "`R = 9.53369526`" of the
 form `1.1` is `spectralParameter 91.1413453…`. Prove that `r ↦ 1/4 + r²` is injective on `r ≥ 0`
 and that `K_{ir} = K_{-ir}` makes the sign of `r` immaterial in every expansion.
-*Needs:* 1.1; §4.5's `K_ν = K_{-ν}`.
+*Needs:* 1.1; AutomorphicFormsOnReductiveGroups §4.5's `K_ν = K_{-ν}`.
 
 
 Real and complementary parameters and the order `besselOrder`.
@@ -436,7 +436,8 @@ large `u` is a multiple of `K_ν` (the Wronskian K_ν I′_ν − K′_ν I_ν i
 `√(π/2) e^{-1}`; `K_0(1) = 0.4210244382…`; with `R = 9.53369526135355755`,
 `K_{iR}(2π) = 6.82794275895 · 10⁻⁸` from the integral and from the series agree; the Mellin identity
 at `ν = 1.3 i`, `s = 2.5` gives `0.72603653010…` on both sides.
-*Needs:* §4.5's `K_ν`; Mathlib's Gamma function and `mellin`; Tau Ceti’s ODE library; AutomorphicSpectralTheory §§0.25–0.28.
+*Needs:* AutomorphicFormsOnReductiveGroups §4.5's `K_ν`; Mathlib's Gamma function and `mellin`;
+Tau Ceti’s ODE library; AutomorphicSpectralTheory §§0.25–0.28.
 
 
 The complex-order kernel comparisons.
@@ -1140,7 +1141,7 @@ Prove the **Euler product**
 `L(s, f) = ∏_p (1 - λ_f(p) p^{-s} + χ(p) p^{-2s})^{-1}` on `Re s > 1` from the multiplicativity of
 4.6 (i), and the bad-prime factors from 4.6 (iv): for trivial `χ` and `p ‖ N` the factor is
 `(1 + η_p(f) p^{-1/2 - s})^{-1}`, and for `p² ∣ N` it is `1`.
-*Needs:* 4.6, 2.4; AutomorphicLFunctionsAndLocalFactors AL.2.1.1, AL.2.2.4, AL.3.5.3, AL.3.6.1 and AL.R.1–AL.R.3; Mathlib's `LSeries` and Euler products.
+*Needs:* 4.6, 2.4; AutomorphicLFunctionsAndLocalFactors §AL.3.3.5, AL.2.2.4, AL.3.5.3, AL.3.6.1 and AL.R.1–AL.R.3; Mathlib's `LSeries` and Euler products.
 
 
 The series and the coefficient comparison.

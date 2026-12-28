@@ -1,37 +1,45 @@
-<!--tauceti-status:v1 {"roadmap":"BienaymeGaltonWatsonTrees","to_sha":"268e28a4cce8667d4dcb4929416c9293537510ea","ts":"2026-12-07T03:28:42Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"finite plane trees (1.1), the bridges (1.2), truncation and toLocallyFinite (1.3), and the truncation criterion and continuity results of the local topology (1.4)","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"}],"readme_sha":"013036f9ad5adf56f939bc3f8bbe25175acc6fcc9a058a0ff419d0d149f09b9a","roadmap":"BienaymeGaltonWatsonTrees","to_sha":"268e28a4cce8667d4dcb4929416c9293537510ea"}-->
+<!--tauceti-status:v1 {"roadmap":"BienaymeGaltonWatsonTrees","to_sha":"70bbc0d8454159067760de92e60a35c90023abea","ts":"2026-12-26T06:26:27Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","state":"done"}],"readme_sha":"013036f9ad5adf56f939bc3f8bbe25175acc6fcc9a058a0ff419d0d149f09b9a","roadmap":"BienaymeGaltonWatsonTrees","to_sha":"70bbc0d8454159067760de92e60a35c90023abea"}-->
 # Status: BienaymeGaltonWatsonTrees
 
-This file documents the status of the BienaymeGaltonWatsonTrees roadmap up until `268e28a` (2026-12-07T03:28:42Z). There may have been subsequent updates.
+This file documents the status of the BienaymeGaltonWatsonTrees roadmap up until `70bbc0d` (2026-12-26T06:26:27Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** The intrinsic part of the locally finite trees is done: target 1.3, apart from its links to finite trees, and the Polish structure from 1.4. Finite plane trees, the bridges, the truncation description of the local topology and everything from the codings onward (Layers 2–5) have not begun.
+**At a glance.** All five layers are done. The summit is now proved: the local limit of size-conditioned critical trees, with no moment assumed beyond the mean. The ratio limit for the size and the spine decomposition of Kesten's tree are proved as well, and so are the topological facts and the rotation-weighted Kemperman formula that the previous snapshot listed as missing.
 
 ### Named results
 
-- **The branching recursion for generation sizes**: generation n + 1 of a tree is the disjoint union of generation n of the root's subtrees, so its size is their sum ([`generationSize_succ`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Tree/LocallyFinite.html#TauCeti.LocallyFiniteTree.generationSize_succ)). This is the identity that will connect the tree with the BGW process of PopulationDynamics.
-- **The branching recursion for the number of vertices**: a tree has one vertex more than the subtrees of its root's children together, counted in ℕ∞ ([`vertexCount_eq_one_add_sum`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Tree/LocallyFinite.html#TauCeti.LocallyFiniteTree.vertexCount_eq_one_add_sum)).
-- **Finiteness through extinction**: a locally finite tree is finite exactly when some generation is empty ([`isFinite_iff_exists_generationSize_eq_zero`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Tree/LocallyFinite.html#TauCeti.LocallyFiniteTree.isFinite_iff_exists_generationSize_eq_zero)). Its number of vertices is the sum of its generation sizes ([`vertexCount_eq_tsum_generationSize`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Tree/LocallyFinite.html#TauCeti.LocallyFiniteTree.vertexCount_eq_tsum_generationSize)). Together these will turn the extinction probability into the probability that the BGW tree is finite.
-- **The space of trees is Polish**: with the topology of pointwise convergence of degrees, the locally finite plane trees form a closed subset of the countable product of copies of ℕ ([`polishSpace`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Tree/LocallyFinite.html#TauCeti.LocallyFiniteTree.polishSpace)).
+- **The local limit of size-conditioned critical trees** — for a critical offspring law other than δ₁, of span d, the BGW tree conditioned to have n vertices converges in distribution to Kesten's tree along n ≡ 1 (mod d), assuming nothing beyond the mean ([`tendsto_integral_sizeConditionedLaw`](https://taucetiproject.org/docs/TauCeti/Probability/GaltonWatson/SizeConditionedLimit.html#MeasureTheory.Measure.tendsto_integral_sizeConditionedLaw)).
+- **Kesten's theorem** — for an offspring law of mean m ≤ 1, the BGW tree conditioned to reach generation n converges in distribution to Kesten's tree ([`tendsto_integral_cond_survival`](https://taucetiproject.org/docs/TauCeti/Probability/GaltonWatson/Survival/LocalLimit.html#MeasureTheory.Measure.tendsto_integral_cond_survival)).
+- **The spine decomposition of Kesten's tree** — the tree is a spine of independent size-biased steps, with independent BGW trees attached at the children off the spine ([`map_prune_spinalDegrees_spinalLaw`](https://taucetiproject.org/docs/TauCeti/Probability/GaltonWatson/KestenTree/Basic.html#MeasureTheory.Measure.map_prune_spinalDegrees_spinalLaw)).
+- **The ratio limit for the size** — for a critical law of span d other than δ₁, P(|T| = n + d)/P(|T| = n) → 1, with no variance assumed ([`tendsto_bgwLaw_vertexCount_ratio`](https://taucetiproject.org/docs/TauCeti/Probability/GaltonWatson/RatioLimit.html#MeasureTheory.Measure.tendsto_bgwLaw_vertexCount_ratio)).
+- **The size of a critical BGW tree** — n^(3/2)·P(|T| = n) → d/√(2πσ²) along n ≡ 1 (mod d) ([`tendsto_bgwLaw_vertexCount`](https://taucetiproject.org/docs/TauCeti/Probability/GaltonWatson/LocalLimit/Basic.html#MeasureTheory.Measure.tendsto_bgwLaw_vertexCount)).
 
 ### Notable definitions and infrastructure
 
-- **Locally finite plane trees** as canonical Ulam–Harris degree functions ([`LocallyFiniteTree`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Tree/LocallyFinite.html#TauCeti.LocallyFiniteTree)). The vertices are the addresses whose every letter lies between 1 and the degree of the prefix before it. Their basic structure is established: the vertex set is closed under prefixes, each generation is finite, the index 0 is never a child, and the complete b-ary tree has bⁿ vertices in generation n.
-- **Pruning** ([`prune`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Tree/LocallyFinite.html#TauCeti.prune)) sends any degree function to the canonical one on its addresses, and it is the identity on trees. Pushing the independent offspring field forward along `prune` is how Layer 3 defines the BGW law.
-- **The subtree at a child of the root** ([`child`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Tree/LocallyFinite.html#TauCeti.LocallyFiniteTree.child)). It is the one-vertex tree when that child is absent. This is the decomposition that the branching property of 3.2 is stated in.
+- **The BGW law** ([`bgwLaw`](https://taucetiproject.org/docs/TauCeti/Probability/GaltonWatson/Tree.html#MeasureTheory.Measure.bgwLaw)) is the image of an independent offspring field under pruning. Neveu's characterisation identifies it as the only law with the branching property ([`isBGW_iff_eq_bgwLaw`](https://taucetiproject.org/docs/TauCeti/Probability/GaltonWatson/BranchingProperty.html#MeasureTheory.Measure.isBGW_iff_eq_bgwLaw)).
+- **Kesten's tree** ([`kestenLaw`](https://taucetiproject.org/docs/TauCeti/Probability/GaltonWatson/KestenTree/Basic.html#MeasureTheory.Measure.kestenLaw)) has size biasing, a single end when m ≤ 1, and an explicit description through [`spineGraft`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Tree/Plane/Spine.html#TauCeti.spineGraft). That description is what a downstream user of 5.1 needs.
+- **Janson's limit of conditioned offspring numbers** ([`tendsto_cond_offspring_prefix`](https://taucetiproject.org/docs/TauCeti/Probability/GaltonWatson/OffspringSum/Conditioning.html#MeasureTheory.Measure.tendsto_cond_offspring_prefix)) needs no variance. Combined with the cylinder formula, it is what lets the local limit avoid any moment assumption.
 
 ### Roadmap coverage
 
-Layer 1 is partial. 1.3 is done except for the parts that refer to finite plane trees: the truncation `truncate h T`, the embedding `toLocallyFinite` and its partial inverse. 1.4 has only the Polish instance and the closedness of the canonical degree functions. The convergence criterion through truncations, the ultrametric, the countable clopen base and the continuity of the tree functionals are missing. Nothing of 1.1 (the finite `PlaneTree` with size, vertices, fringe subtrees and grafting) or of 1.2 (the bridges with ordered trees) has been established for this roadmap. Layers 2 (codings and the cycle lemma), 3 (the BGW law), 4 (weights and conditioning) and 5 (Kesten's tree and the local limits) are untouched.
+- **Layer 1 is done.** Its last gaps were in 1.4, and they closed in this window:
+  - the local ultrametric, which is complete and induces the local topology ([`metricSpace`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Tree/Plane/Ultrametric.html#TauCeti.LocallyFiniteTree.metricSpace));
+  - the continuity of the root degree and of the subtrees;
+  - the countability and density of the finite trees.
+
+  The measurability of the vertex count was already in the index.
+- **Layer 2 is done**, as before, down to the Dyck-word bijection.
+- **Layer 3 is done.** The rotation-weighted Kemperman formula of 3.5 ([`natCast_mul_setLIntegral_bgwForestLaw_degrees`](https://taucetiproject.org/docs/TauCeti/Probability/GaltonWatson/Forest.html#MeasureTheory.Measure.natCast_mul_setLIntegral_bgwForestLaw_degrees)) was the last missing piece.
+- **Layer 4 is done.** Its Cayley-tree example also landed: the uniformly labelled Poisson tree is the uniform rooted labelled tree.
+- **Layer 5 is done.** 5.1's spine decomposition, the theorem of 5.4 and the ratio limit of 5.5 all landed in this window.
 
 ## The frontier
 
-- **Finite plane trees (1.1)**: the rose-tree type with size, height, depth-first vertex list, degrees, generation sizes, fringe subtrees and grafting, with their recursions. Almost every remaining target depends on it, including the rest of 1.3, all of Layer 2 and the cylinder formula of 3.1.
-- **Truncations and the bridge to finite trees (rest of 1.3)**: `truncate h T`, the embedding `toLocallyFinite` with range the finite trees, and the fact that trees with the same truncations at every height are equal. Needs 1.1.
-- **The local topology through truncations (rest of 1.4)**: `T_n → T` exactly when every truncation eventually stabilises, together with the continuity of `rootDegree`, `generationSize n` and `child j`. Needs the truncations above, and is the prerequisite for the convergence criterion of 5.2.
-- **The BGW law (3.1)**: define `bgwLaw ν` as the image of the product measure under `prune`, and show that `prune` is measurable and the result is a probability measure. These steps need only what is already here. The cylinder formula for truncations waits on 1.1.
-- **The Łukasiewicz coding (2.1)**: the characterisation of depth-first degree words of forests by their path first reaching −r. Needs 1.1.
+- **The finite-variance route to 5.4**: the README asks for both routes to be written out. The general route, Janson's, is proved. The grafting route has its pieces in place: the graft-set limits ([`tendsto_sizeConditionedLaw_range_graft_of_offspringMean_eq_one`](https://taucetiproject.org/docs/TauCeti/Probability/GaltonWatson/SpatialMarkov.html#MeasureTheory.Measure.tendsto_sizeConditionedLaw_range_graft_of_offspringMean_eq_one)) and the [grafting criterion for convergence to Kesten's tree](https://taucetiproject.org/docs/TauCeti/Probability/GaltonWatson/Graft.html#TauCeti.tendsto_integral_kestenLaw_iff_graftSet). The index does not show them combined into a separate proof of the convergence.
+- **The uniform plane tree's local limit, as an example**: the README's example is the limiting spine with independent geometric numbers of children on each side. The general theorem and the geometric left–right split of spine steps give it, but it is not stated as one result. Only the root-degree form is there.
+- **Downstream work**: the roadmap's own targets are met. The README directs scaling limits, planar maps and random walks on BGW trees to other roadmaps built on Layers 1–4 and 5.1.

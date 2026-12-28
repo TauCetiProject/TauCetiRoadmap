@@ -764,7 +764,7 @@ theorem not_summable_besselJ_series {ν : ℝ} (hν : ∀ m : ℤ, (m : ℝ) ≠
 #check @Matrix.det
 #check @Matrix.of
 #check @fourierCoeff
-#check @fourierBasis
+#check @AddCircle.fourierBasis
 #check @hasSum_fourier_series_of_summable
 #check @tsum_sq_fourierCoeff
 #check @IsCompactOperator

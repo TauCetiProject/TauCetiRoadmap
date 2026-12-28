@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import TauCeti.AlgebraicGeometry.AbelianVariety.Albanese
-public import TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny
+public import TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny.Basic
 public import TauCeti.AlgebraicGeometry.Cohomology.Genus
 public import TauCeti.AlgebraicGeometry.Cohomology.Module.Base
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Degree.Basic

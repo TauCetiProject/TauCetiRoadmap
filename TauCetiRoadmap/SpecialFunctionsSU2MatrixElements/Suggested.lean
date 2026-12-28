@@ -6,7 +6,7 @@ public import TauCeti.RepresentationTheory.SU2.Completeness
 public import TauCeti.RepresentationTheory.SU2.Weyl.Integration
 public import TauCeti.RepresentationTheory.Compact.PeterWeyl
 public import TauCeti.RepresentationTheory.Continuous.Transport
-public import TauCeti.RepresentationTheory.Continuous.MatrixCoefficient
+public import TauCeti.RepresentationTheory.Continuous.MatrixCoefficient.Basic
 public import TauCeti.RepresentationTheory.Compact.Convolution
 public import TauCeti.InformationTheory.Coding.Krawtchouk
 

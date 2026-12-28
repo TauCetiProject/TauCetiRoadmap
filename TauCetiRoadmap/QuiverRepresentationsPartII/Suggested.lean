@@ -85,7 +85,7 @@ def Direction.step : Direction → ℤ
 
 /-- Tau Ceti homogeneity specialized to the coordinate grading. -/
 abbrev Homogeneous (S : Space) (T : Module.End ℂ S.Carrier) (c : ℤ) : Prop :=
-  TauCeti.LinearMap.IsHomogeneous T S.grade S.grade c
+  LinearMap.IsHomogeneous T S.grade S.grade c
 
 /-- A VN or WL pair with an actual endomorphism and its degree condition. -/
 structure Pair (S : Space) (d : Direction) where

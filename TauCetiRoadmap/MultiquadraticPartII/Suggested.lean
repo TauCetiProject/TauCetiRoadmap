@@ -1,4 +1,3 @@
-import Mathlib
 import TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.OrdinaryTwoRank
 import TauCeti.NumberTheory.BinaryQuadraticForm.Basic
 
