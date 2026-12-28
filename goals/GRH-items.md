@@ -837,8 +837,8 @@ the reader could not settle.
 - [ ] `BordismFormalGroups.6.5` — §6.5 [F6.5] Local group actions and completion comparisons (fp: ed456e0e4c58; needs: BordismFormalGroups.3.2, BordismFormalGroups.3.3, BordismFormalGroups.4.1, BordismFormalGroups.5.4, BordismFormalGroups.6.1, BordismFormalGroups.6.3, BordismFormalGroups.6.4, GeneralizedCohomology.2.1, GeneralizedCohomology.2.2, GeneralizedCohomology.2.3, GeneralizedCohomology.2.4, GeneralizedCohomology.2.5, GeneralizedCohomology.2.6, GeneralizedCohomology.2.7, GeneralizedCohomology.2.8, GeneralizedCohomology.2.9, GeneralizedCohomology.2.10, GeneralizedCohomology.2.11, GeneralizedCohomology.2.12, GeneralizedCohomology.3.4, GeneralizedCohomology.3.8, GeneralizedCohomology.3.9, GeneralizedCohomology.4.3, GeneralizedCohomology.4.5, GeneralizedCohomology.5.1, GeneralizedCohomology.5.4)
 
 ## CharacterSumsOverFiniteFields
-- [ ] `CharacterSumsOverFiniteFields.0.1` — §0.1 The canonical additive character (fp: 055244e08a04; needs: none)
-- [ ] `CharacterSumsOverFiniteFields.0.7` — §0.7 Characters of a product ring (fp: 3756b994e75f; needs: none)
+- [ ] `CharacterSumsOverFiniteFields.0.1` — §0.1 The canonical additive character (fp: 4908d4ca6802; needs: none)
+- [ ] `CharacterSumsOverFiniteFields.0.7` — §0.7 Characters of a product ring (fp: 78eb218a8ba2; needs: none)
 - [ ] `CharacterSumsOverFiniteFields.1.1` — §1.1 The definition of record and the trivial cases (fp: d0bb6f26756a; needs: CharacterSumsOverFiniteFields.0.1)
 - [ ] `CharacterSumsOverFiniteFields.7.1` — §7.1 Gauss sums of Dirichlet characters (fp: ceaf2a041b0e; needs: CharacterSumsOverFiniteFields.0.7, CharacterSumsOverFiniteFields.1.1)
 
