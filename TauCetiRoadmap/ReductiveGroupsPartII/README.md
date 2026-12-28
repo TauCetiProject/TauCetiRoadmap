@@ -5163,14 +5163,23 @@ raises local coordinates to the `q`-th power, and `d(a^q) = q·a^(q−1)·da = 0
 of `𝔽_q`, `G` defined over `𝔽_q` and `f` its `q`-Frobenius, the statement is *lang-theorem* (a) after
 `x ↦ x⁻¹`.
 
-Route. Let `B → B/I` be a square-zero thickening of affine schemes over `R`. Two points of `G(B)` with the
-same image in `G(B/I)` differ by a point of the kernel of reduction, which is `Lie(G) ⊗ I` functorially
-in `G`, and `f` kills it because its differential is `0`; so `f(x̃)` depends only on the reduction of
-`x̃`. Hence for `y ∈ G(B)` and `x ∈ G(B/I)` with `Φ(x) = ȳ`, the point `x̃ = y·f(x′)`, `x′` any lift of
-`x` (one exists, `G` being smooth), is the unique lift of `x` with `Φ(x̃) = y`: `Φ` is formally étale
+Route. Let `B → B/I` be a square-zero thickening of affine schemes over `R`; as `Spec B` and `Spec B/I`
+have one underlying space, a point of `G(B)` factors through an open of `G` when its reduction does. Two
+points of `G(B)` with the same image in `G(B/I)` differ by a point of the kernel of reduction, and `f`
+kills that kernel. Indeed, take affine opens `U` and `V ⊂ f⁻¹(U)` of `G` containing the unit section (an
+affine open containing the unit over the closed point does, `R` being local); a point of the kernel
+factors through `V`, where it is `ε + D` with `ε` the augmentation of `𝒪(V)` and `D : 𝒪(V) → I` an
+`ε`-derivation, and `f` sends it to `ε′ + D∘f^*`, `ε′` the augmentation of `𝒪(U)`, where `D∘f^* = 0`:
+`D` kills `1` and the square of the augmentation ideal of `𝒪(V)`, into which `f^* : 𝒪(U) → 𝒪(V)` maps
+that of `𝒪(U)` because the differential of `f` is `0`. So `f(x̃)` depends only on the reduction of `x̃`.
+Hence for an affine open `U′` of `G`, `y ∈ G(B)` and `x ∈ U′(B/I)` with `Φ(x) = ȳ`, the point
+`x̃ = y·f(x′)`, `x′` any lift of `x` to `U′(B)` (one exists, `U′` being smooth and affine over `R`: Tau Ceti
+`TauCeti.AlgebraicGeometry.FormallySmooth.of_smooth_of_isAffine`), is the unique lift of `x` to `U′(B)`
+with `Φ(x̃) = y`: the restriction of `Φ` to `U′` is formally étale
 (Tau Ceti `TauCeti.AlgebraicGeometry.formallyEtale_iff_existsUnique_lift_quotient`; over a finite field
 and for commutative `G`, `TauCeti.GroupScheme.formallyEtale_qPowerFrobeniusCommGrpHom_comp_sub_id`), and
-it is locally of finite presentation, so it is étale (`TauCeti.AlgebraicGeometry.etale_of_formallyEtale`).
+it is locally of finite presentation, so it is étale (`TauCeti.AlgebraicGeometry.etale_of_formallyEtale`);
+étaleness being local on the source, so is `Φ`.
 The same argument makes every orbit map `g ↦ g·y·f(g)⁻¹` of the closed fibre over an algebraic closure
 `κ̄` of `κ` étale, hence open; `G_κ̄` is connected, so the action `(g, y) ↦ g·y·f(g)⁻¹` has one orbit and
 `Φ` is onto on `κ̄`-points; compare the twisted-orbit argument in the proof of *lang-theorem* ([Milne AG],
@@ -5179,7 +5188,10 @@ stabiliser of its points is finite. For `y ∈ G(R)`, the fibre `Φ⁻¹(y)` is 
 closed fibre is non-empty, so it has a point over the separably closed `κ`, and that point lifts to an
 `R`-point because `R` is henselian (Tau Ceti
 `TauCeti.IsStrictlyHenselianLocalRing.existsUnique_algHom_comap_maximalIdeal_of_etale`).
-*Needs:* RG2.3.7.
+*Needs:* Tau Ceti `TauCeti.AlgebraicGeometry.FormallySmooth.of_smooth_of_isAffine`,
+`TauCeti.AlgebraicGeometry.formallyEtale_iff_existsUnique_lift_quotient`,
+`TauCeti.AlgebraicGeometry.etale_of_formallyEtale` and
+`TauCeti.IsStrictlyHenselianLocalRing.existsUnique_algHom_comap_maximalIdeal_of_etale`.
 
 **Checks.**
 
@@ -7301,6 +7313,8 @@ Moy–Prasad filtrations, the Iwahori–Weyl combinatorics and the L-group.
 ShimuraVarietiesPartII §5.4 uses RG2.3.10 (*fixer-stable-lattices*) for a lattice to which a Hodge
 embedding over `ℚ_p` extends from the full fixer scheme of a very special point.
 GanGrossPrasadUnitaryGroups §§1.1, 1.3 and 3.4 use RG2.0a.4 (*etale-hermitian-modules*, *unitary-group-scheme*), and SmoothRepresentationsOfLocalGroups §SR.3.5 uses it for unitary groups.
+CrystalsAndSyntomicWindowsPartII §2.4, in its clause (5), uses RG2.3.11 (*lang-strictly-henselian*) in
+its case `𝔾_aⁿ`.
 
 ## Scope and ownership
 
