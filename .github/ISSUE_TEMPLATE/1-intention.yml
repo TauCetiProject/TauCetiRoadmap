@@ -275,6 +275,7 @@ body:
         - DGFloerPartII
         - DeRhamCohomologyAndDuality
         - DecisionTreeComplexity
+        - DecisionTreeComplexityPartII
         - DecompositionGroupsOfNumberFields
         - DecoratedRadoGroups
         - DefectOfValuedFields
@@ -306,6 +307,7 @@ body:
         - DiffusionReverseStepKLBound
         - DigitalFunctionsAndPrimes
         - DimensionOfBrownianPaths
+        - DimensionOfMeasuresAndDigitSets
         - DimerModelsAndLozengeTilings
         - DiophantineApproximationAndTranscendence
         - DiophantineApproximationAndTranscendencePartII
@@ -389,6 +391,7 @@ body:
         - ExpanderConstructions
         - ExpanderGraphs
         - ExpanderGraphsPartII
+        - ExpanderWalksAndCodes
         - ExplicitCharacterSumsAndSieves
         - ExplicitMultiplicativeFunctions
         - ExplicitNumberFields
@@ -427,6 +430,7 @@ body:
         - FiniteTwoTransitiveGroups
         - FiniteVolumeSchemesAndHyperbolicSystems
         - FinitenessAndDualityOfGroups
+        - FirstDirichletEigenvalueAndFaberKrahn
         - FirstOrderOptimization
         - FirstPassagePercolationShapeTheorem
         - FlagVarieties
@@ -531,6 +535,7 @@ body:
         - GrothendieckEulerForms
         - GroupActionsOnRiemannSurfaces
         - GroupSchemesOverABase
+        - GroupTheoreticMatrixMultiplication
         - GrowthFragmentationSpinesAndIntrinsicArea
         - GrowthFragmentations
         - HabiroCohomologyFoundations
@@ -550,6 +555,7 @@ body:
         - HardSphereDynamicsAndKineticLimits
         - HardyAndRellichInequalitiesInSeveralVariables
         - HardyHilbertAndCarlemanInequalities
+        - HartreeFockTheory
         - HeatEquationOnTheLineAndWidder
         - HeavyTrafficLimitsOfSingleServerQueues
         - HeckeStacksAndLocalShtukas
@@ -594,9 +600,11 @@ body:
         - HypergeometricMotives
         - HypergeometricTermsAndCreativeTelescoping
         - HypergradientsAndBilevelOptimization
+        - HypothesisTestingExponents
         - IgusaVarietiesAndTorsionConcentration
         - IgusaVarietiesAndTorsionConcentrationPartII
         - IharaZetaFunction
+        - IlluminationAndCoveringByHomothets
         - ImaginaryQuadraticClassNumber
         - ImplicitAtlases
         - ImportanceSamplingAndVarianceReduction
@@ -623,6 +631,7 @@ body:
         - InteriorPointMethods
         - IntervalArithmeticAndVerifiedEnclosures
         - InvariantDescriptiveSetTheory
+        - InventoryTheory
         - InverseGaloisAndArithmeticFundamentalGroups
         - InverseGaloisAndArithmeticFundamentalGroupsPartII
         - IrreducibilityCriteriaAndPrimeDivisors
@@ -648,6 +657,7 @@ body:
         - KacMoodyPartII
         - KakutaniFixedPointAndContinuousGames
         - KalmanFiltering
+        - KalmanLQGAndSeparation
         - KatoEulerSystems
         - KazhdanLusztigCombinatorics
         - KernelSupportVectorMachines
@@ -846,6 +856,7 @@ body:
         - NonsymmetricTannakaReconstruction
         - NormalAndPoissonApproximationForDependentSums
         - NormalFormOfSmoothMaps
+        - NormalizedLinksAndModelFunctions
         - NumberFieldEnumeration
         - OcneanuRigidity
         - OddOrderTheorem
@@ -987,6 +998,7 @@ body:
         - QuantumGroupModularData
         - QuantumGroups
         - QuantumGroupsAtRootsOfUnity
+        - QuantumHarmonicOscillator
         - QuantumOptimization
         - QuantumTypeAWebs
         - QuasiHopfAlgebrasAndTwists
@@ -1038,6 +1050,7 @@ body:
         - ReductiveGroups
         - ReductiveGroupsPartII
         - ReductiveGroupsPartIII
+        - RefinedMinimaxLowerBounds
         - RefinedTraceMethods
         - RefinedTraceMethodsPartII
         - ReflectionInvariantTheory
@@ -1100,6 +1113,7 @@ body:
         - SemilinearWaveEquations
         - SemimartingaleIntegration
         - SemiringSchemes
+        - SequencingAndScheduling
         - SequentCalculusAndCutElimination
         - SeriesOfIndependentRandomVariables
         - SerreModularityByCompatibleSystems
@@ -1211,6 +1225,7 @@ body:
         - StronglyRegularAndMooreGraphs
         - StronglyRegularGraphsAndDesigns
         - StructuralRamseyAndTopologicalDynamics
+        - SturmianWordsAndThreeDistances
         - SubadditiveAndMultiplicativeErgodicTheorems
         - SubcriticalBooleanPercolation
         - Subfactors
@@ -1279,6 +1294,7 @@ body:
         - TypeCotype
         - TypeTwoComputability
         - UMDSpaces
+        - UnicoherentSpaces
         - UniformInfinitePlanarTriangulation
         - UniformQuantifierEliminationForRealClosedFields
         - UniformSpanningTreesAndTransferCurrents
