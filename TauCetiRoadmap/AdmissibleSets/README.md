@@ -1387,6 +1387,7 @@ Outside this roadmap:
 | §1.6 core and truncation | Barwise §II.8; Jensen Ch. 1, Lemma 21 and note (pp. 16–17) |
 | §2.3 absoluteness of `L` | Barwise §II.6; Marks Ex. 5.4 |
 | §2.4 condensation | Devlin Ch. II, §5 |
+| §3.1 `ω₁^a`, normal form relative to a real | HigherRecursionTheory §§1.2–1.3, 2.4, relativized |
 | §3.2 least admissible | Marks Lemma 5.2 (p. 44), Cor. 5.3, Thm 5.9, Exs. 5.7–5.8 (p. 45) |
 | §3.4 Spector–Gandy | Marks Thm 5.11 (p. 46) |
 | §3.5 relativization | Marker Def. 9.37 and footnote (p. 120) |
