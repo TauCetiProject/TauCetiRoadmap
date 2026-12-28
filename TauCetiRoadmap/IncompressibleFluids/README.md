@@ -506,8 +506,8 @@ passage to the limit are targets.
 - The regularized solutions are bounded in the energy class, and their time derivatives are
   bounded in `L^{4/d}(0,T'; H⁻¹(E; E))`, uniformly in `ε`.
 - Spatial tightness of the regularized solutions: for every finite `T' < T` and `δ > 0`,
-  there is `R > 0` such that `sup_{0 < ε ≤ 1} sup_{0 ≤ t ≤ T'}
-  ∫_{‖x‖ > R}‖u_ε(t)‖² < δ`. Prove this by localized energy estimates retaining both the
+  there is `R > 0` such that `sup_{0 < ε ≤ 1} sup_{0 ≤ t ≤ T'} ∫_{‖x‖ > R}‖u_ε(t)‖² < δ`.
+  Prove this by localized energy estimates retaining both the
   spatial tail of `u₀` and the spatial tail of `f` in `L²(0,T'; L²)`; a bound depending only
   on the total force norm cannot control its spatial tail. Combined with local compactness,
   this gives strong convergence in `L²(0,T'; L²(E))`, then in `L²(E)` at almost every time,
@@ -580,6 +580,51 @@ equals `v` on `[0,T)`.
   `2/q + d/p = 1`.
 
 *Needs:* §3.1, §3.2, §4.1; Tau Ceti Gelfand-triple energy identity.
+
+### 4.5 Reynolds numbers
+
+For a flow of viscosity `ν > 0` with a velocity scale `U > 0` and a length scale `L > 0`, define the
+Reynolds number `Re = UL/ν`. For a flow carrying a vortex, let `Γ` be its total circulation, the flux of
+the vorticity through a cross-section of the whole vortex: for a planar vortex with integrable vorticity
+`ω = ∂₁u₂ − ∂₂u₁`, `Γ = ∫_{ℝ²} ω dx`, which for a `C¹` field is the limit as `R → ∞` of the line integral
+`∮ u·dx` counterclockwise round the circle of radius `R` about the core, by Green's formula; for a vortex
+in ℝ³ whose vortex lines each cross a surface `S` once (for an axisymmetric vortex ring, a half-plane
+bounded by its axis), `Γ = ∫_S ω·n dS` with the vorticity
+`ω = curl u = (∂₂u₃ − ∂₃u₂, ∂₃u₁ − ∂₁u₃, ∂₁u₂ − ∂₂u₁)` integrable on `S` and `n` a unit normal field
+orienting `S`, fixed with `S` and not read off from `u` (for a ring about the `x₃`-axis,
+`n = e_θ = (−x₂, x₁, 0)/√(x₁² + x₂²)`, so that `Γ = ∫ ω_θ dr dz` with `ω_θ = ω·e_θ`; for a planar flow
+`(u₁, u₂)` extended to ℝ³ as `(u₁, u₂, 0)` independently of `x₃`, `S = {x₃ = 0}` with `n = e₃`, which gives
+the planar `Γ`). Both are signed, and reversing the orientation of the plane or of `S` changes the sign
+of `Γ`. For a point vortex, whose vorticity `Γδ_c` is a point mass, `Γ` is that mass, and the line
+integral round every closed curve winding once round `c` equals it. Define the circulation Reynolds
+number `Re_Γ = Γ/ν`. The scales are data chosen with the flow (a typical speed and size, the radius of a
+vortex core, the width of a diffusing layer), and `Re` and `|Re_Γ|` are the ratios of the inertial term
+`(u·∇)u` to the viscous term `νΔu` that those scales measure.
+
+- Both numbers are invariant under the changes of units of length and time. For `a, b > 0`, `(u, p)` is a
+  classical solution of the Navier–Stokes equations with viscosity `ν` and force `f` exactly when
+  `u'(x,t) = (a/b) u(x/a, t/b)`, `p'(x,t) = (a/b)² p(x/a, t/b)` is one with viscosity `ν' = (a²/b)ν` and
+  force `f'(x,t) = (a/b²) f(x/a, t/b)`: each of `∂ₜu`, `(u·∇)u`, `∇p`, `νΔu` and `f` gains the factor
+  `a/b²`. The scales become `U' = (a/b)U`, `L' = aL` and `Γ' = (a²/b)Γ`, so `U'L'/ν' = UL/ν` and
+  `Γ'/ν' = Γ/ν`.
+- The scaling of the Conventions, `u_λ(x,t) = λu(λx, λ²t)`, is the case `a = λ⁻¹`, `b = λ⁻²`, the one
+  change of units that keeps `ν`.
+
+**Checks.**
+
+- The Lamb–Oseen vortex of §4.3, `u(x,t) = (Γ/2π)(x^⊥/‖x‖²)(1 − e^{−‖x‖²/(4νt)})`, has circulation
+  `Γ(1 − e^{−r²/(4νt)})` round the circle of radius `r` about 0, which tends to `Γ` as `r → ∞`, and its
+  vorticity `(Γ/(4πνt)) e^{−‖x‖²/(4νt)}` has integral `Γ` at every time: its total circulation is `Γ`. The
+  line integral round a fixed curve would not do: round the circle of radius `√(νt)` it is
+  `(1 − e^{−1/4}) Γ ≈ 0.2212 Γ`, and round the unit circle it changes with t. For `Γ ≠ 0`, with the core
+  width `L = √(νt)` and `U` the speed at distance `L`, `U = (|Γ|/(2πL))(1 − e^{−1/4})`, so
+  `UL/ν = (|Γ|/ν)(1 − e^{−1/4})/(2π) ≈ 0.035205 |Γ|/ν` at every time: a fixed multiple of `|Re_Γ|`, as
+  the invariance under `u_λ` requires of a self-similar flow.
+- A change of units that rescaled lengths only (`b = 1`) would have to rescale `ν` by `a²`: with `ν`
+  kept fixed, `u'(x,t) = a u(x/a, t)` with `p'(x,t) = a² p(x/a, t)` is in general not a solution, its time
+  derivative, convective and pressure terms gaining `a` and its viscous term `a⁻¹`.
+
+*Needs:* the Conventions (classical solutions, scaling), §4.3.
 
 ### Examples
 
@@ -949,15 +994,13 @@ equations with every theorem about them in Layer 6.
   generation theorems; Tau Ceti implements it. Section 2.2 constructs the Stokes semigroup as
   the restriction of the vector heat semigroup to an invariant closed subspace and builds no
   generation engine.
-- **IncompressibleFlows** plans incompressible Euler and Navier–Stokes theory on the torus and
-  on Euclidean space together, and overlaps this roadmap on the whole space: both name the
-  solenoidal subspace and Leray projection, Leray–Hopf solutions, mild solutions in critical
-  spaces, local well-posedness of the Euler equations and the two-dimensional global theory.
-  This roadmap states those on `E` only, in the forms given above. It states nothing periodic,
-  and it does not cover transport by incompressible fields, renormalized solutions,
+- The solenoidal subspace and the Leray projection, Leray–Hopf solutions, mild solutions in
+  critical spaces, local well-posedness of the Euler equations and the two-dimensional global
+  theory are stated here on `E` only, in the forms given above. This roadmap states nothing
+  periodic, and it does not treat transport by incompressible fields, renormalized solutions,
   regularity criteria beyond §4.4, critical spaces beyond `H^{1/2}` and `L³`, suitable weak
-  solutions and partial regularity, or the Onsager theory, all of which IncompressibleFlows
-  plans. No periodic statement is a consequence of a whole-space statement here.
+  solutions and partial regularity, or the Onsager theory. No periodic statement is a
+  consequence of a whole-space statement here.
 - **CompressibleEulerEquations** owns the product and commutator estimates at integer order on
   its spaces `Hᵏ_Λ` (its §4.3). Section 3.3 here is the real-order statement on the Bessel
   scale `Hˢ(E)`, which at integer `s` and `Λ = 0` agrees with it.
