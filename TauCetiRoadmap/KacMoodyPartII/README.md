@@ -289,9 +289,10 @@ complete reducibility and simple classification over `ℂ` as the comparison cas
   `tᵢu₁ = u₁`.
 - In `V(1) ⊗ V(1)` for `U_q(sl₂)`, `u₊ ⊗ u₋ = a w + b f(u₊ ⊗ u₊)` with the highest vector
   `w = u₊ ⊗ u₋ − q u₋ ⊗ u₊`, `a = (1 + q²)⁻¹`, `b = q(1 + q²)⁻¹`; this is its string decomposition.
-- A non-example: for a nontrivial character `σ : Y → {±1}`, the module `k` with `Eᵢ, Fᵢ` acting by
-  `0` and `K_y` by `σ(y)` (Banff §1.4, `V₋`, for `Y = ℤh`) is integrable in Kashiwara's sense but
-  not of type 1, so it is not in `O_int`.
+- A non-example, in characteristic different from two: for a nontrivial character `σ : Y → {±1}`,
+  the module `k` with `Eᵢ, Fᵢ` acting by `0` and `K_y` by `σ(y)` (Banff §1.4, `V₋`, for `Y = ℤh`) has
+  `Eᵢ` and `Fᵢ` acting locally nilpotently but is not of type 1. So it is neither integrable nor in
+  `O_int`.
 
 ### 1.2 The modules `V(λ)`
 
@@ -394,20 +395,25 @@ type-1 weight modules to signed modules of sign `σ`, isomorphic to `k_σ ⊗ �
 finite-dimensional module on which every `K_y` acts diagonalizably with eigenvalues in `±q^ℤ` is
 the direct sum of its sign components, each signed, and is semisimple, its simple summands being the
 `k_σ ⊗ V(λ)`, `λ ∈ X⁺`, pairwise non-isomorphic (Banff Theorem 1.1 and Remark 2.2 in the rank-one
-and root-lattice cases); for `y` in the span of the `dᵢhᵢ` the eigenvalue condition is automatic.
+and root-lattice cases), where in characteristic two, since `−1 = 1` in `k`, only `σ = 1` is taken;
+for `y` in the `ℤ`-span of the `dᵢhᵢ` the condition on `K_y` is automatic in characteristic
+different from two. In characteristic two `K_y` can fail to be diagonalizable: for simply connected
+`A₁`, take `k²` with `E, F` acting by `0` and `K_h` by a unipotent matrix `u ≠ 1`, for which
+`u = u⁻¹`.
 Transport the quantum Casimir: `Ω^σ = Ω ∘ τ_σ` acts on `k_σ ⊗ V(λ)` by `q^(f_C(λ))`. *Needs:* 1.3;
 QuantumEnvelopingAlgebras 2.3; finite type for the classification.
 
-- The data `(λ, σ)` of a simultaneous eigencharacter `y ↦ σ(y)q^⟨λ,y⟩` are unique, since
-  `q^⟨μ,y⟩ = ±1` for all `y` forces `μ = 0`.
+- The weight `λ` of a simultaneous eigencharacter `y ↦ σ(y)q^⟨λ,y⟩` is unique, since
+  `q^⟨μ,y⟩ = ±1` for all `y` forces `μ = 0`. The sign `σ` is unique if the characteristic of `k` is
+  not two. In characteristic two every `σ` acts as `1`, so `k_σ = k_1`.
 
 **Checks.**
 
 - Simply connected `A₁` (`Y = ℤh`): `σ(h) = −1` gives `k_σ ⊗ V(l)`, Banff's `V(l) ⊗ V₋`, on which
   `K` acts with eigenvalues `−q^k` (Banff Remark 1.3).
-- Adjoint `A₁` (`Y = ℤϖ`, `h = 2ϖ`): `σ(ϖ) = −1` has `σ(h) = 1`, so `Kᵢ = K_h` acts on
-  `k_σ ⊗ V(λ)` exactly as on `V(λ)` and only `K_ϖ` sees the sign; a definition of signs on the
-  coroot lattice alone misses this module.
+- Adjoint `A₁` (`Y = ℤϖ`, `h = 2ϖ`), in characteristic different from two: `σ(ϖ) = −1` has
+  `σ(h) = 1`, so `Kᵢ = K_h` acts on `k_σ ⊗ V(λ)` exactly as on `V(λ)` and only `K_ϖ` sees the sign;
+  a definition of signs on the coroot lattice alone misses this module.
 - `τ_σ` respects the commutator relation for `σ(h) = −1` in `A₁`:
   `[−E, F] = −(K − K⁻¹)/(q − q⁻¹) = (τ(K) − τ(K)⁻¹)/(q − q⁻¹)`.
 
