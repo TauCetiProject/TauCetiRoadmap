@@ -807,7 +807,7 @@ the reader could not settle.
 - [ ] `ImaginaryQuadraticClassNumber.3.6` — §3.6 Recovering D and the field theorem (fp: 2ab11a58ef42; needs: ImaginaryQuadraticClassNumber.1.2, ImaginaryQuadraticClassNumber.1.3, ImaginaryQuadraticClassNumber.1.4, ImaginaryQuadraticClassNumber.3.1, ImaginaryQuadraticClassNumber.3.2, ImaginaryQuadraticClassNumber.3.3, ImaginaryQuadraticClassNumber.3.4, ImaginaryQuadraticClassNumber.3.5)
 
 ## IntegralLattices
-- [~] `IntegralLattices.Layer0` — Layer 0: the native foundation (held: unresolved reference IntegralLattices §0A, unresolved reference IntegralLattices §0G; fp: 79193d8c5253; needs: none)
+- [ ] `IntegralLattices.Layer0` — Layer 0: the native foundation (fp: c8b18a86f65b; needs: none)
 - [ ] `IntegralLattices.1L` — §1L Van der Blij's congruence (fp: aee8927712c7; needs: IntegralLattices.1G)
 - [ ] `IntegralLattices.2F` — §2F Minkowski's second theorem (fp: 3427fd2fcb69; needs: none)
 - [ ] `IntegralLattices.2G` — §2G Reduction and finiteness of classes (fp: 141b2a377dcf; needs: none)
@@ -983,7 +983,7 @@ the reader could not settle.
 - [ ] `Rank24LatticeConstructions.2.4` — §2.4 Isotropy of every glue subgroup (fp: dfa5312ce3e2; needs: Rank24LatticeConstructions.1.4, Rank24LatticeConstructions.1.5)
 - [ ] `Rank24LatticeConstructions.2.5` — §2.5 The displayed root counts (fp: 2176d0787a5e; needs: none)
 - [ ] `Rank24LatticeConstructions.2.6` — §2.6 The row D₄⁶ (fp: d22c4a56eea5; needs: Rank24LatticeConstructions.1.2, Rank24LatticeConstructions.1.5)
-- [~] `Rank24LatticeConstructions.3.1` — §3.1 Unimodularity of the 23 lattices (held: route choice Rank24LatticeConstructions §2.1 or Rank24LatticeConstructions §2.2; fp: 38ec379919f2; needs: none)
+- [ ] `Rank24LatticeConstructions.3.1` — §3.1 Unimodularity of the 23 lattices (fp: 9a17f1083256; needs: Rank24LatticeConstructions.2.1)
 - [ ] `Rank24LatticeConstructions.3.2` — §3.2 No new roots (fp: 794438487e08; needs: Rank24LatticeConstructions.2.3)
 - [ ] `Rank24LatticeConstructions.3.3` — §3.3 Names and the finite eliminator (fp: 424114458ec5; needs: Rank24LatticeConstructions.3.1, Rank24LatticeConstructions.3.2)
 - [ ] `Rank24LatticeConstructions.3.4` — §3.4 The displayed root systems are distinct (fp: db0978ac04e6; needs: Rank24LatticeConstructions.2.1, Rank24LatticeConstructions.2.2, Rank24LatticeConstructions.2.3, Rank24LatticeConstructions.2.4, Rank24LatticeConstructions.2.5, Rank24LatticeConstructions.2.6)
