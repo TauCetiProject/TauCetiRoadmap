@@ -6477,6 +6477,14 @@ the library's and is recorded after them.
   modules `O(U_S)† ⊗ F(U_S)` (tensor products over `O(U_S)`), and this map is a quasi-isomorphism: it is
   bijective on cohomology in every degree.
 
+Prove (i) and (iii) also over a complete discrete valuation ring `O_K`, in any characteristic: replace
+`ℤ`, `p`, `ℤ`-linear combinations and rings throughout by `O_K`, a uniformiser of `O_K`, `O_K`-linear
+combinations and `O_K`-algebras, and take `ℙ^ι` and the points over `O_K`. Then a weakly complete
+finitely generated `O_K`-algebra `O_K⟨Y⟩†/J = O_K[Y]†/J` (*weak-completion-universal-property*) is
+dagger-finite, the dagger ring of a finitely generated `O_K`-algebra is its weak completion of
+*weak-completion*, and in the route `B†` is noetherian with the uniformiser in its Jacobson radical by
+*weak-completion-presentation* (b) and (d) directly.
+
 For `F = O_X` the terms of (iii) are the rings `O(U_S)` and their dagger rings, and (i) is what (iii)
 gives there in degrees `0` and `1`, where only the surjectivity on cohomology is used. The companion
 statement (ii) for all rings is the library's: for every ring `R` and every morphism `g : Spec R → ℙ^ι`,
@@ -6492,7 +6500,7 @@ growth leaves one, so the tail of a sum is divisible by `pⁿ` in `A†`), `A†
 and every ring map from `A` to a ring weakly complete at `p` extends in exactly one way to `A†`: the
 image of a sequence of linear growth has linear growth, its sum gives the extension, and the target is
 `p`-adically separated (for `A` finitely generated over `ℤ`, Tau Ceti
-`TauCeti.Dagger.weakCompletion.quotientPowEquiv` and `TauCeti.Dagger.weakCompletion.algHom_ext`). For
+`TauCeti.Dagger.weakCompletion.quotientPowEquiv` and `algHom_ext` in the same namespace). For
 `p` prime and `B` of finite type over `ℤ`, writing each coefficient in `ℤ_p` by its digits identifies
 `B†` with the weak completion `(B ⊗ ℤ_p)†` of *weak-completion* over `O_K = ℤ_p`, which is noetherian
 with `p` in its Jacobson radical (*weak-completion-presentation* (b) and (d)); its ideals are then
@@ -6554,9 +6562,9 @@ proper scheme over a complete nonarchimedean field with that of its dagger analy
 analytification; the Čech exactness in the route of *weak-formal-scheme* (a) is its affine relative over
 a complete discrete valuation ring.
 
-*Needs:* §F1.5 (*weak-completion*, *weak-completion-presentation*); Mathlib
+*Needs:* §F1.5 (*weak-completion*, *weak-completion-presentation*, *weak-completion-universal-property*); Mathlib
 `AdicCompletion.flat_of_isNoetherian`, `Module.Flat`; Tau Ceti `TauCeti.Dagger.weakCompletion`,
-`TauCeti.Dagger.weakCompletion.quotientPowEquiv`, `TauCeti.Dagger.weakCompletion.algHom_ext`,
+`TauCeti.Dagger.weakCompletion.quotientPowEquiv`, `algHom_ext` (namespace `TauCeti.Dagger.weakCompletion`),
 `TauCeti.Dagger.weakCompletion.quotientAlgEquiv`, `AdicCompletion.faithfullyFlat_of_le_jacobson`,
 `AlgebraicGeometry.Scheme.Modules.homologyCechComplexIsoCohomology`,
 `AlgebraicGeometry.Scheme.Modules.subsingleton_cohomologyOn_succ_of_isAffineOpen`,
