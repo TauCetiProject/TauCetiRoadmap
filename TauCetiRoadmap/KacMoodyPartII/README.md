@@ -546,7 +546,8 @@ loop; Banff §4.4 and §8.1; Kashiwara 1991, §4):
 - `(L(∞), B(∞))` is a crystal basis of `f`: `L(∞)` is stable under `ẽᵢ`, `f̃ᵢ`, `B(∞)` is a basis
   of `L(∞)/vL(∞)`, `ẽᵢB(∞) ⊂ B(∞) ⊔ {0}`, `f̃ᵢB(∞) ⊂ B(∞)`, and `f̃ᵢb = b'` iff `ẽᵢb' = b` (Banff
   Theorem 8.1);
-- `π_λ(L(∞)) = L(λ)`, `π_λ` commutes with `f̃ᵢ`, the induced map sends `B(∞)` onto `B(λ) ⊔ {0}`,
+- `π_λ(L(∞)) = L(λ)`, `π_λ` commutes with `f̃ᵢ` on `L(∞)` modulo `vL(λ)`, the induced map sends
+  `B(∞)` onto `B(λ) ⊔ {0}`,
   `{b : π_λ(b) ≠ 0} → B(λ)` is bijective, and `ẽᵢπ_λ(b) = π_λ(ẽᵢb)` when `π_λ(b) ≠ 0` (Banff
   (8.2)–(8.6));
 - `B(∞)` is a crystal with `εᵢ(b) = max{n : ẽᵢⁿb ≠ 0}` and `φᵢ = εᵢ + ⟨hᵢ, wt⟩`, the unique
