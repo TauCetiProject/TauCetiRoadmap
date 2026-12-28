@@ -1,0 +1,39 @@
+[[roadmap]]
+roadmap = "TransienceOfInfiniteNetworksAndTrees"
+kind = "strengthened"
+fp_rule = 1
+sections = 13
+digest = "ca289fba161a86380bacb6fdcdc51cbfee0f4b2756d7b9e9c358ed2b89a4604c"
+note = "The networks now have finite weights instead of finitely many neighbours, the sums are series, and in 1.4 the cutsets may be infinite."
+
+[[section]]
+key = "TransienceOfInfiniteNetworksAndTrees.3.1"
+from_fp = "93945b17af29"
+to_fp = "4bd3391045a0"
+fp_rule = 1
+kind = "editorial"
+note = "Only the conventions changed; what must be proved is unchanged. Trees stay locally finite, so their networks have finite weights."
+
+[[section]]
+key = "TransienceOfInfiniteNetworksAndTrees.3.2"
+from_fp = "5ce082c23d88"
+to_fp = "c92228a83fb1"
+fp_rule = 1
+kind = "editorial"
+note = "One clause added: the network of a locally finite tree has finite weights. The target is unchanged."
+
+[[section]]
+key = "TransienceOfInfiniteNetworksAndTrees.3.3"
+from_fp = "e4504ba03bfa"
+to_fp = "1c8bb17dadaf"
+fp_rule = 1
+kind = "editorial"
+note = "Only the conventions changed; what must be proved is unchanged. Trees stay locally finite, so their networks have finite weights."
+
+[[section]]
+key = "TransienceOfInfiniteNetworksAndTrees.Layer3"
+from_fp = "5e2ec2d5d585"
+to_fp = "92daef84e041"
+fp_rule = 1
+kind = "editorial"
+note = "Only the conventions changed; what must be proved is unchanged. Trees stay locally finite, so their networks have finite weights."

@@ -1,56 +1,45 @@
-<!--tauceti-status:v1 {"roadmap":"Varifolds","to_sha":"1bdd5e16ef6a897e8ad9b7de873fcd610f6d9515","ts":"2026-12-22T04:43:58Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"the comparison with GeometricCurrents G6's Grassmann bundle (1.2)","state":"partial"},{"id":"Layer 2","remaining":"the rectifiability criterion and its converse, rectifiable and integral varifolds with the v(Γ, θ) laws, and the varifold of a C¹ submanifold","state":"partial"},{"id":"Layer 3","remaining":"push-forward with the Jacobian, the immersion varifold, normal-coordinate blow-ups on M and tangent spaces with multiplicity","state":"partial"},{"id":"Layer 4","remaining":"derivative of mass along flows, locally bounded first variation and 4.4 on M, isometry and dilation laws and checks of 4.4, and 4.5","state":"partial"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","remaining":"the sharp-ball identity and stationary density formula, Riemannian monotonicity, density semicontinuity and lower bound, volume growth, Gaussian area, constancy, convex hull","state":"partial"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","remaining":"regular and singular sets, isometry invariance, the rest of the G6 comparison (first variation, densities, tangent cones) and the acceptance statements","state":"partial"}],"readme_sha":"32eb616a9571e094c23a5d8ddd1cb780c50ca57d097883758ac637005f48764b","roadmap":"Varifolds","to_sha":"1bdd5e16ef6a897e8ad9b7de873fcd610f6d9515"}-->
+<!--tauceti-status:v1 {"roadmap":"Varifolds","to_sha":"28c6021624fd8a34249cc749e8da87bafa2424b2","ts":"2026-12-27T11:34:56Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"the comparison with GeometricCurrents G6's Grassmann bundle (1.2)","state":"partial"},{"id":"Layer 2","remaining":"the rectifiability criterion and its converse (2.1), the varifold of a C¹ submanifold (2.3), and 2.2 on a manifold","state":"partial"},{"id":"Layer 3","remaining":"the rectifiable push-forward formula, normal-coordinate blow-ups on M, the immersion varifold V_f, and tangent spaces with multiplicity (3.3)","state":"partial"},{"id":"Layer 4","remaining":"derivative of mass along flows, the Radon measure ‖δV‖ and Riesz decomposition on M, isometry and dilation laws, and 4.5","state":"partial"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","remaining":"Riemannian monotonicity (6.2), Gaussian area (6.3b), and densities and constancy on a manifold","state":"partial"},{"id":"Layer 7","remaining":"7.1 and 7.2 on M, Allard's rectifiability theorem, compactness, the multiplicity lemma and integral compactness","state":"partial"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","remaining":"push-forward invariance and constant multiplicity for reg^r V, 9.1a, 9.1b, the rest of 9.2–9.3, and the acceptance statements","state":"partial"}],"readme_sha":"32eb616a9571e094c23a5d8ddd1cb780c50ca57d097883758ac637005f48764b","roadmap":"Varifolds","to_sha":"28c6021624fd8a34249cc749e8da87bafa2424b2"}-->
 # Status: Varifolds
 
-This file documents the status of the Varifolds roadmap up until `1bdd5e1` (2026-12-22T04:43:58Z). There may have been subsequent updates.
+This file documents the status of the Varifolds roadmap up until `28c6021` (2026-12-27T11:34:56Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Varifolds and convergence exist in Euclidean space and on the Grassmann bundle of a Riemannian manifold, which also has a first variation. In Euclidean space the theory reaches the Riesz decomposition, the monotonicity inequality and the existence of densities. Rectifiable varifolds, push-forward, the Riemannian decomposition and monotonicity, and everything from Allard's rectifiability theorem onward have not been built.
+**At a glance.** In Euclidean space the theory now runs from varifolds through the Riesz decomposition, monotonicity, the full density theory, constancy and the convex hull property to varifold tangents and the semicontinuity of lower density bounds. On a Riemannian manifold there are push-forward, the first variation, its total variation and a Riesz theorem for sections, but no Radon measure ‖δV‖, no monotonicity and no densities. Tangent spaces with multiplicity, Allard's theorems, compactness, tangent cones and the submanifold layer have not begun.
 
 ### Named results
 
-- **The Euclidean monotonicity formula** — if ‖δV‖(B_t(x)) ≤ Λ‖V‖(B_t(x)) on balls inside W, then ρ ↦ e^{Λρ}ρ^{−k}‖V‖(B_ρ(x)) is non-decreasing. For stationary V the plain ratio is monotone (Simon 40.2; [`Euclidean.monotoneOn_exp_mul_densityRatio`](https://taucetiproject.org/docs/TauCeti/Geometry/MeasureTheory/Varifold/Density.html#Euclidean.monotoneOn_exp_mul_densityRatio)).
-- **Existence of the density** — under the same ratio bound, Θᵏ(‖V‖, x) exists and is finite., so a stationary varifold has a finite density at every point (Simon 40.5; [`Euclidean.hasDensity_upperDensity`](https://taucetiproject.org/docs/TauCeti/Geometry/MeasureTheory/Varifold/Density.html#Euclidean.hasDensity_upperDensity)).
-- **The Riesz decomposition of the first variation** — in Euclidean space, a varifold of locally bounded first variation satisfies δV(X) = −∫ ⟨H_V, X⟩ d‖V‖ + ∫ ⟨η, X⟩ dσ_V. The parts are unique, and V is stationary exactly when both vanish (Simon 39.4; [`Euclidean.firstVariation_eq_neg_integral_add_integral`](https://taucetiproject.org/docs/TauCeti/Geometry/MeasureTheory/Varifold/FirstVariation/MeanCurvature.html#Euclidean.firstVariation_eq_neg_integral_add_integral)).
-- **Lower semicontinuity of the total first variation** — if V_j → V, then ‖δV‖(U) ≤ lim inf ‖δV_j‖(U), so limits of stationary varifolds are stationary (Simon 40.7(1); [`Euclidean.firstVariationMass_le_liminf`](https://taucetiproject.org/docs/TauCeti/Geometry/MeasureTheory/Varifold/Stationary.html#Euclidean.firstVariationMass_le_liminf)).
-- **The Riesz representation theorem for sections of a Riemannian vector bundle** — a locally bounded functional on compactly supported continuous sections is integration of ⟨η, X⟩ against a unique Radon measure, with η a unit section (item 4.2 on a manifold; [`TauCeti.exists_apply_eq_integral_inner_section`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Integral/RieszMarkovKakutani/Section.html#TauCeti.exists_apply_eq_integral_inner_section)).
+- **The constancy theorem** — a stationary k-varifold whose weight is carried by a connected C² embedded k-submanifold S is zero or v(S, c) for a constant c (Simon §41; [`Euclidean.IsStationary.eq_zero_or_eq_rectifiableVarifold`](https://taucetiproject.org/docs/TauCeti/Geometry/MeasureTheory/Varifold/Constancy.html#Euclidean.IsStationary.eq_zero_or_eq_rectifiableVarifold)).
+- **The convex hull property** — a compactly supported varifold of dimension at least one that is stationary off a compact K lies in the convex hull of K (Simon §19; [`Euclidean.support_weight_subset_convexHull`](https://taucetiproject.org/docs/TauCeti/Geometry/MeasureTheory/Varifold/ConvexHull.html#Euclidean.support_weight_subset_convexHull)).
+- **The Euclidean monotonicity identity** — ρ^{−k}‖V‖(B_ρ(x)) − σ^{−k}‖V‖(B_σ(x)) is the annulus integral of r^{−k−2}|P^⊥(y − x)|², minus a first-variation term. (Simon 17.2–17.5, 40.1–40.3; [`Euclidean.monotonicity_identity`](https://taucetiproject.org/docs/TauCeti/Geometry/MeasureTheory/Varifold/Monotonicity/Identity.html#Euclidean.monotonicity_identity)).
+- **Semicontinuity of lower density bounds** — if V_j → V with locally bounded total first variation and Θ ≥ 1 almost everywhere for each V_j, then Θ ≥ 1 almost everywhere for V (Simon 40.6; [`Euclidean.ae_one_le_lowerDensity_of_varifoldTendsto`](https://taucetiproject.org/docs/TauCeti/Geometry/MeasureTheory/Varifold/LowerDensityBound.html#Euclidean.ae_one_le_lowerDensity_of_varifoldTendsto)).
+- **Existence and stationarity of varifold tangents** — at a point of finite upper density, dilations subconverge to varifold tangents. Where ρ^{1−k}‖δV‖(B_ρ(x)) → 0, these tangents are stationary cones (Simon 42.1–42.3; [`Euclidean.IsVarifoldTangent.isStationary`](https://taucetiproject.org/docs/TauCeti/Geometry/MeasureTheory/Varifold/Tangent/Basic.html#Euclidean.IsVarifoldTangent.isStationary)).
 
 ### Notable definitions and infrastructure
 
-- **The generalised mean curvature and boundary measure** H_V and σ_V. They are the parts of ‖δV‖ absolutely continuous and singular to ‖V‖, and stationarity is stated through them ([`Euclidean.generalizedMeanCurvature`](https://taucetiproject.org/docs/TauCeti/Geometry/MeasureTheory/Varifold/FirstVariation/MeanCurvature.html#Euclidean.generalizedMeanCurvature), [`Euclidean.generalizedBoundaryMeasure`](https://taucetiproject.org/docs/TauCeti/Geometry/MeasureTheory/Varifold/FirstVariation/MeanCurvature.html#Euclidean.generalizedBoundaryMeasure)).
-- **The weighted monotonicity identity** — the derivative in ρ of ρ^{−k} ∫ φ(|y − x|/ρ) h d‖V‖, written through the normal part of y − x and the first variation of a radial cut-off field (Simon 40.4). The monotonicity inequality is drawn from it ([`Euclidean.hasDerivAt_zpow_neg_mul_integral_comp_norm_sub_div_mul`](https://taucetiproject.org/docs/TauCeti/Geometry/MeasureTheory/Varifold/Monotonicity.html#Euclidean.hasDerivAt_zpow_neg_mul_integral_comp_norm_sub_div_mul)).
-- **The Riemannian first variation** δV(X) = ∫ div_S X dV on the Grassmann bundle, using the Levi-Civita tangential divergence. Riemannian 4.4 starts from it ([`TauCeti.grassmannBundle.firstVariation`](https://taucetiproject.org/docs/TauCeti/Geometry/MeasureTheory/Varifold/Bundle/FirstVariation.html#TauCeti.grassmannBundle.firstVariation)).
+- **Upper semicontinuity of the density and the lower bound on the support.** Under ‖δV‖ ≤ Λ‖V‖, Θ is upper semicontinuous, also along convergent sequences, and it is at least 1 on spt‖V‖ when it is at least 1 almost everywhere. ([`Euclidean.limsup_upperDensity_le`](https://taucetiproject.org/docs/TauCeti/Geometry/MeasureTheory/Varifold/Density.html#Euclidean.limsup_upperDensity_le)).
+- **The Riesz representation theorem for Cⁿ sections** of a bundle with continuous fibre metrics. It extends such functionals to continuous sections and represents them by a measure and a unit section, as ‖δV‖ on M needs ([`TauCeti.exists_apply_eq_integral_inner_contMDiffSection`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Integral/RieszMarkovKakutani/ContMDiffSection.html#TauCeti.exists_apply_eq_integral_inner_contMDiffSection)).
+- **Rectifiable varifolds and push-forward.** v(S, θ) is in place in E, with characterisations by immersed pieces. Push-forward with the Jacobian works both in E and on the Grassmann bundle of a Riemannian manifold ([`Euclidean.rectifiableVarifold`](https://taucetiproject.org/docs/TauCeti/Geometry/MeasureTheory/Varifold/Rectifiable/Varifold.html#Euclidean.rectifiableVarifold)).
 
 ### Roadmap coverage
 
-**Layer 1** is done except the comparison with GeometricCurrents G6's Grassmann bundle (1.2).
-
-**Layer 2** has approximate tangent spaces with uniqueness. In E, a countably rectifiable set gives the varifold of a plane field with [weight Hᵏ⌞Γ and approximate tangent planes](https://taucetiproject.org/docs/TauCeti/Geometry/MeasureTheory/Varifold/Rectifiable.html#TauCeti.CountablyRectifiable.exists_weight_graphPlan_eq). Still missing are the rectifiability criterion, rectifiable and integral varifolds, and the varifold of a submanifold.
-
-**Layer 3** has Euclidean dilations only.
-
-**Layer 4** is partial:
-- In E, 4.1–4.3 are done except the derivative of mass along flows, and Euclidean 4.4 has existence, uniqueness and both criteria.
-- On a manifold there are the first variation, 4.2 for sections, and stationarity.
-- Still missing are locally bounded first variation on M, Riemannian 4.4, the dilation and isometry laws with 4.4's checks, and 4.5.
-
-**Layer 6** is partial and Euclidean:
-- 6.1 has the weighted identity and the monotonicity of the e^{Λρ}-weighted ratio.
-- 6.3 has existence and finiteness of the density under the ratio bound, and [Borel measurability of the upper density](https://taucetiproject.org/docs/TauCeti/Geometry/MeasureTheory/Density.html#MeasureTheory.Measure.measurable_upperDensity).
-- 6.2, 6.3a, 6.3b, 6.4 and 6.5 are untouched.
-
-**Layer 9** has locality, dilation invariance of stationarity, and, in E, the [unoriented varifold of an integer-rectifiable current](https://taucetiproject.org/docs/TauCeti/Geometry/MeasureTheory/Varifold/Current/Basic.html#Distribution.IsIntegerRectifiable.toVarifold) (part of 9.3).
-
-**Layers 5, 7 and 8** are untouched.
+- **Layer 1** is done except the comparison with GeometricCurrents G6's Grassmann bundle (1.2).
+- **Layer 2** is partial. 2.2 is done in E. 2.1 has approximate tangent spaces with uniqueness, but neither the rectifiability criterion nor its converse. 2.3's [Σ] and everything on M are missing.
+- **Layer 3** is partial. 3.1 is done except the rectifiable formula. 3.2 has only Euclidean dilations, 3.2a has only an immersed-sheet measure, and 3.3 is untouched.
+- **Layer 4** is done in E, except that the derivative of mass is proved only along affine displacements, not along flows. On M it has δV, stationarity, ‖δV‖ with lower semicontinuity and now the Riesz theorem for sections. The Radon measure ‖δV‖, 4.4, the isometry and dilation laws, and 4.5 are not there.
+- **Layer 6** is partial and Euclidean. 6.1, 6.3, 6.3a (for measures and varifolds), 6.4 and 6.5 are done in E. 6.2, 6.3b, and the manifold versions of 6.3 and 6.4, are untouched.
+- **Layer 7** is partial. 7.1 and 7.2 are done in E. 7.3–7.6 and the versions on M are untouched.
+- **Layer 9** is partial. 9.1 has the definitions and locality, but neither invariance nor constant multiplicity on reg² V. 9.2 has some locality and isometry laws, and 9.3 has the varifold of an integer-rectifiable current. 9.1a, 9.1b and 9.4 are missing.
+- **Layers 5 and 8** are untouched.
 
 ## The frontier
 
-- **The sharp monotonicity identity and stationary density formula (6.1)** — the inequality is proved but the identity with its |P_{S^⊥}(y − x)|² term is not. Also missing is ω_k Θᵏ = ρ^{−k}‖V‖(B_ρ) − ∫ r^{−k−2}|P_{S^⊥}|² dV for stationary V.
-- **The rest of the Euclidean density theory (6.3, 6.5)** — upper semicontinuity in x and under convergence, the lower bound Θ ≥ 1 on the support, and the convex hull property. These need nothing beyond what is in place.
-- **Riemannian first variation measure and decomposition (4.3–4.4 on M)** — define locally bounded first variation and ‖δV‖ on M. The Riesz representation for sections then gives 4.4 on M. The Riemannian monotonicity inequality (6.2) waits on this.
-- **Rectifiable and integral varifolds (2.1–2.2)** — the rectifiability criterion, its converse, and the predicates with the laws for v(Γ, θ). These wait on GeometricMeasureTheory G2's approximate tangent planes and area formula.
-- **Push-forward and tangent spaces (3.1, 3.2a, 3.3)** — f_#V with the Jacobian, the varifold of an immersion, normal-coordinate blow-ups on M, and tangent spaces with multiplicity as limits of the existing dilations.
+- **Constant multiplicity on reg² V (9.1)** — Euclidean constancy is now in place, so this step looks close in E.
+- **The Radon measure ‖δV‖ on M (4.3–4.4)** — the Riesz theorem for sections is ready. Still to do: apply it to δV, then build H_V and σ_V. Riemannian monotonicity (6.2) and everything after it on M wait on this.
+- **Tangent spaces with multiplicity and fibre measures (3.3)** — tangent spaces as limits θ v(T, 1), together with the first rectifiability theorem. Allard's rectifiability theorem (7.3) needs them, alongside 7.1, which is now done in E.
+- **The rectifiability criterion, 2.3 and the rectifiable push-forward (2.1, 3.1)** — μ = θHᵏ⌞Γ from approximate tangent spaces almost everywhere, its converse, [Σ] for a C¹ submanifold, and f_#v(Γ, θ).
+- **Gaussian area (6.3b)** — not begun. Its prerequisite 6.3a is now done.

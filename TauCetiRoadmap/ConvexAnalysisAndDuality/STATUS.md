@@ -1,59 +1,45 @@
-<!--tauceti-status:v1 {"roadmap":"ConvexAnalysisAndDuality","to_sha":"4439b07132087ce79efeeea6c9398909eb6a6baf","ts":"2026-12-22T12:04:06Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"the line-free unbounded form of Minkowski's theorem (Schneider, Thm 1.4.3)","state":"partial"},{"id":"Layer 2","remaining":"recession functions and closed perspectives (2.4, 2.5); the polar-cone form of the bipolar theorem","state":"partial"},{"id":"Layer 3","remaining":"singleton-iff-differentiable and monotone gradients (3.3), Danskin (3.4), tangent-normal polarity and intersections (3.7), normal-cone nearest points","state":"partial"},{"id":"Layer 4","remaining":"strong convexity/Lipschitz-conjugate equivalence (4.2), Legendre functions (4.3), uniqueness of the potential, Mazur's theorem (4.5)","state":"partial"},{"id":"Layer 5","remaining":"relative-interior Fenchel-Rockafellar and the relative-interior conjugate of a sum (5.1)","state":"partial"},{"id":"Layer 6","state":"untouched"}],"readme_sha":"09a19da1020acfef7d6b0b3361d79a1acaf245276e2b692d3ccd62c82af71d96","roadmap":"ConvexAnalysisAndDuality","to_sha":"4439b07132087ce79efeeea6c9398909eb6a6baf"}-->
+<!--tauceti-status:v1 {"roadmap":"ConvexAnalysisAndDuality","to_sha":"c564c6809e20ce0e993ffd41f1f2b6197a11b1ac","ts":"2026-12-27T03:40:37Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","remaining":"Danskin's theorem (3.4) for smooth families over a compact parameter set; only the maximum-of-linear-functions case is proved","state":"partial"},{"id":"Layer 4","remaining":"functions of Legendre type (4.3): essential smoothness, steepness, strict-smooth duality and the Legendre bijection","state":"partial"},{"id":"Layer 5","state":"done"},{"id":"Layer 6","remaining":"the cone over K, Choquet simplices and the Choquet-Meyer theorem (6.2)","state":"partial"}],"readme_sha":"09a19da1020acfef7d6b0b3361d79a1acaf245276e2b692d3ccd62c82af71d96","roadmap":"ConvexAnalysisAndDuality","to_sha":"c564c6809e20ce0e993ffd41f1f2b6197a11b1ac"}-->
 # Status: ConvexAnalysisAndDuality
 
-This file documents the status of the ConvexAnalysisAndDuality roadmap up until `4439b07` (2026-12-22T12:04:06Z). There may have been subsequent updates.
+This file documents the status of the ConvexAnalysisAndDuality roadmap up until `c564c68` (2026-12-27T03:40:37Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Layer 1 is done apart from one prose target. Subgradient calculus is complete under both the continuity and the relative-interior qualifications, and the Karush–Kuhn–Tucker theorem, linear-programming duality and conic duality are proved. Layers 2–5 are each partial: recession functions, Danskin's theorem, tangent cones, Legendre functions, generic differentiability and relative-interior Fenchel–Rockafellar duality are still missing. Choquet theory (Layer 6) has not begun.
+**At a glance.** Convex sets and cones (Layer 1), operations on convex functions (Layer 2) and duality (Layer 5) are done. Three gaps remain in the other layers. Danskin's theorem is proved only for maxima of linear functions. Functions of Legendre type have not begun. Choquet simplices and the Choquet–Meyer theorem have not begun either.
 
 ### Named results
 
-- **Fenchel–Rockafellar duality** — under a continuity qualification, `⨅ x, f x + g (A x) = ⨆ u, -f⋆(-(u ∘ A)) - g⋆(u)`, and the dual is attained ([`fenchelRockafellar_of_continuousAt`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/FenchelRockafellar.html#TauCeti.fenchelRockafellar_of_continuousAt)).
-- **The Karush–Kuhn–Tucker theorem** — under Slater's condition, every minimizer of a convex program in finite dimension with an affine equality constraint has multipliers ([`exists_kkt_of_slater`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/KKT.html#ContinuousLinearMap.exists_kkt_of_slater)). Conversely, multipliers certify a minimizer with no qualification at all ([`isMinOn_of_kkt`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/KKT.html#ContinuousLinearMap.isMinOn_of_kkt)).
-- **Linear-programming and conic duality** — a feasible linear program that is bounded below has optimal primal and dual solutions with equal values ([`Matrix.linearProgramming_duality`](https://taucetiproject.org/docs/TauCeti/Geometry/Convex/LinearProgramming/Duality.html#Matrix.linearProgramming_duality)). Conic duality is proved for a closed convex cone in a real Hilbert space with constraints in finite dimension ([`conic_duality`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/ConicDuality.html#TauCeti.conic_duality)).
-- **Rockafellar's monotonicity theorems** — on a Hilbert space, the subdifferentials of proper closed convex functions are maximal monotone, and they are exactly the maximal cyclically monotone sets ([`maximal_isCyclicallyMonotone_iff`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/Subdifferential/MaximalMonotone.html#TauCeti.maximal_isCyclicallyMonotone_iff)).
-- **The Brøndsted–Rockafellar theorem** — on a Banach space, every `ε`-subgradient lies near an exact subgradient taken at a nearby point, so subgradients exist densely in the domain ([`exists_mem_subdifferential_near`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/Subdifferential/BrondstedRockafellar.html#Convex.exists_mem_subdifferential_near)).
+- **Fenchel–Rockafellar duality** — the primal value `⨅ x, f x + g (A x)` equals the dual value, and the dual is attained. This holds under a continuity qualification ([`fenchelRockafellar_of_continuousAt`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/FenchelRockafellar.html#TauCeti.fenchelRockafellar_of_continuousAt)). It also holds under the relative-interior qualification, from a Hilbert space into a finite-dimensional one ([`fenchelRockafellar_of_intrinsicInterior`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/FenchelRockafellar/Intrinsic.html#Convex.fenchelRockafellar_of_intrinsicInterior)).
+- **Choquet's theorem** — every point of a compact metrizable set in a space whose continuous linear functionals separate points is the barycenter of a probability measure carried by the extreme points ([`exists_probabilityMeasure_barycenter_extremePoints`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/Choquet/Basic.html#IsCompact.exists_probabilityMeasure_barycenter_extremePoints)). In the convex case, the measures maximal in the Choquet order are exactly those carried by the extreme points ([`isChoquetMaximal_iff_measure_notMem_extremePoints_eq_zero`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/Choquet/Maximal.html#TauCeti.isChoquetMaximal_iff_measure_notMem_extremePoints_eq_zero)).
+- **The Karush–Kuhn–Tucker theorem** — under Slater's condition, every minimizer of a finite-dimensional convex program with an affine equality constraint has multipliers ([`exists_kkt_of_slater`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/KKT.html#ContinuousLinearMap.exists_kkt_of_slater)).
+- **Rockafellar's monotonicity theorems** — on a Hilbert space, the subdifferentials of proper closed convex functions are exactly the maximal cyclically monotone sets ([`maximal_isCyclicallyMonotone_iff`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/Subdifferential/MaximalMonotone.html#TauCeti.maximal_isCyclicallyMonotone_iff)). On a Banach space, the subdifferential determines the function up to a constant ([`exists_eq_add_const_of_subdifferential_subset`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/Subdifferential/Uniqueness.html#Convex.exists_eq_add_const_of_subdifferential_subset)).
+- **Mazur's theorem** — a convex function continuous on an open subset of a separable space is Gâteaux differentiable off a meagre set ([`isMeagre_setOf_not_exists_forall_hasLineDerivAt`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/GenericDifferentiability.html#ConvexOn.isMeagre_setOf_not_exists_forall_hasLineDerivAt)). With a separable dual, the same holds for Fréchet differentiability ([`isMeagre_setOf_not_differentiableAt`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/GenericDifferentiability.html#ConvexOn.isMeagre_setOf_not_differentiableAt)).
 
 ### Notable definitions and infrastructure
 
-- **Subgradient calculus under both qualifications.** The sum rule holds under continuity ([`subdifferential_add_of_continuousAt`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/Subdifferential/Sum/Basic.html#TauCeti.subdifferential_add_of_continuousAt)). In finite dimension it also holds, with the chain rule through the adjoint, when relative interiors meet ([`subdifferential_comp_of_intrinsicInterior`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/Subdifferential/Sum/Intrinsic.html#TauCeti.subdifferential_comp_of_intrinsicInterior)). Every optimality condition in Layer 5 is read off from these rules.
-- **Infimal convolution and the conjugate of a sum.** The conjugate of an [infimal convolution](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/InfimalConvolution.html#TauCeti.infConv) is the sum of the conjugates. Dually, under the continuity qualification, the conjugate of a sum is the infimal convolution of the conjugates ([`fenchelConjugate_add_of_continuousAt`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/Conjugate/Sum.html#TauCeti.fenchelConjugate_add_of_continuousAt)).
-- **The `ε`-subdifferential** ([`epsSubdifferential`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/Subdifferential/Eps.html#TauCeti.epsSubdifferential)), together with an extended-real form of Ekeland's variational principle, is the approximate-optimality language behind Brøndsted–Rockafellar.
+- **Subgradient calculus under both qualifications.** The sum and chain rules hold under continuity and, in finite dimension, when relative interiors meet ([`subdifferential_comp_of_intrinsicInterior`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/Subdifferential/Sum/Intrinsic.html#TauCeti.subdifferential_comp_of_intrinsicInterior)). From these rules come the optimality conditions of Layer 5 and the normal cone of an intersection.
+- **The closed perspective as a support function.** The support function of the epigraph of `f⋆` is the greatest lower semicontinuous function below `t * f (t⁻¹ • x)` for `t > 0` ([`isGreatest_supportFunction_epigraph_fenchelConjugate`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/SupportFunction/Epigraph.html#TauCeti.isGreatest_supportFunction_epigraph_fenchelConjugate)). This realises 2.5 without a separately named `perspective`.
+- **The Choquet order** ([`ChoquetLE`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/Choquet/Order.html#TauCeti.ChoquetLE)). It comes with Mokobodzki's criterion for maximality, which is the input Simon's route to the Choquet–Meyer theorem needs.
 
 ### Roadmap coverage
 
-- **Layer 1** is done apart from Schneider's line-free unbounded form of Minkowski's theorem, a prose target. Minkowski–Carathéodory, Minkowski–Weyl and Farkas are all proved.
-- **Layer 2** is partial.
-  - Support functions, polars and infimal convolution (2.1–2.3) are done.
-  - The polar-cone form of the bipolar theorem is missing.
-  - Recession functions and closed perspectives (2.4, 2.5) have not begun. Only recession cones of sets and a one-variable recession constant exist.
-- **Layer 3** is partial.
-  - Done: 3.1, 3.2, 3.5 and 3.6, including the image rule for relative interiors.
-  - 3.8 has Moreau's decomposition but not the normal-cone form of nearest points.
-  - 3.3 has only the direction from differentiability to a singleton subdifferential. A Fréchet-subdifferential version of the equivalence exists elsewhere ([`ConvexOn.differentiableAt_iff_subsingleton_frechetSubdifferential`](https://taucetiproject.org/docs/TauCeti/Analysis/Calculus/FrechetSubdifferential/Differentiability.html#ConvexOn.differentiableAt_iff_subsingleton_frechetSubdifferential)).
-  - Monotone gradients (3.3), Danskin's theorem (3.4), and the tangent–normal polarity and intersection formulas (3.7) are absent.
-- **Layer 4** is partial.
-  - 4.1 and 4.6 are done.
-  - 4.4 is done except uniqueness of the potential.
-  - 4.2 has only a real-valued form of one direction.
-  - Legendre type (4.3) and generic differentiability (4.5) are untouched.
-- **Layer 5** is partial. 5.2, 5.3 and 5.4 are done. 5.1 lacks the relative-interior form of Fenchel–Rockafellar and of the conjugate of a sum.
-- **Layer 6** is untouched.
+- **Layers 1, 2 and 5 are done.** Layer 1 closes with [Minkowski's theorem for closed line-free convex sets](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/MinkowskiCaratheodory.html#Convex.convexHull_extremePoints_union_extremeRays). Layer 2 closes with the [bipolar theorem for cones](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/Polar/Cone.html#TauCeti.convexPolar_flip_convexPolar_of_smul_mem) and the closed perspective.
+- **Layer 3** is done except for Danskin's theorem (3.4).
+  - Tangent–normal polarity and the intersection formula (3.7) are now proved.
+  - For Danskin's theorem, only the case of a maximum of linear functions is in place: the [subdifferential of a support function](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/Subdifferential/SupportFunction.html#TauCeti.subdifferential_flip_supportFunction_eq_convexHull) is the convex hull of the active points.
+- **Layer 4** is done except for functions of Legendre type (4.3), which are untouched. 4.1, 4.2, 4.4, 4.5 and 4.6 are proved.
+- **Layer 6** is partial. Choquet's theorem and the characterisation of maximal measures are done. The cone over `K`, Choquet simplices and the Choquet–Meyer theorem have not begun.
 
 ## The frontier
 
-- **Relative-interior Fenchel–Rockafellar and the conjugate of a sum** (5.1). The image rule, the relative-interior chain rule and the continuity-tier proofs are all in place. What remains is to run the value-function argument at a relative-interior point.
-- **Tangent and normal cones** (3.7, 3.8). Three results remain:
-  - polarity between `posTangentConeAt` and the normal cone, which needs the polar-cone bipolar theorem from 2.2;
-  - the intersection formula for normal cones, now reachable through the relative-interior sum rule applied to indicators;
-  - the normal-cone form of nearest points.
-- **Differentiability and Danskin's theorem** (3.3, 3.4). Two parts of 3.3 remain for the roadmap's subdifferential: that a singleton subdifferential forces differentiability, and the monotone-gradient criterion. Danskin's formula for the subdifferential of a pointwise maximum is still to be proved.
-- **Smooth conjugates and Legendre functions** (4.2, 4.3). Two things remain:
-  - the Hilbert-space equivalence between strong convexity and a Lipschitz gradient of the conjugate;
-  - the definitions and the duality of essential smoothness and essential strict convexity, which need 3.3.
-- **Recession functions and perspectives** (2.4, 2.5) have not begun.
+- **Danskin's theorem** (3.4). This is the subdifferential of `x ↦ ⨆ t ∈ K, φ x t` for a jointly continuous family that is smooth in `x`, over a compact `K`. The support-function case and the max formula are in place. What remains is the directional derivative of the maximum over the active set.
+- **Choquet simplices and the Choquet–Meyer theorem** (6.2). The Choquet order, Mokobodzki's criterion and the identification of maximal measures are done. Still to come are `coneOver K`, `IsChoquetSimplex`, and the equivalence between the lattice property and unique maximal representing measures.
+- **Functions of Legendre type** (4.3). The prerequisites in 3.2 and 3.3 are done. What remains is:
+  - essential smoothness and essential strict convexity;
+  - the steepness characterisation;
+  - the strict–smooth duality under conjugation;
+  - the Legendre bijection of gradients.

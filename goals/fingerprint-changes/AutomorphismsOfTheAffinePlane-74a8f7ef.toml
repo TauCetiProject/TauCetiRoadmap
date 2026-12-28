@@ -63,14 +63,6 @@ kind = "editorial"
 note = "The closing sentence of the layer Needs line became its own paragraph, and three Needs lines write supplier layers with the layer sign (same suppliers); the route correction of I.1 is classified by its own entry."
 
 [[section]]
-key = "ClassicalSerreModularity.LayerR33.1"
-from_fp = "5a34544c941f"
-to_fp = "7726863400eb"
-fp_rule = 1
-kind = "editorial"
-note = "Two Needs lines write AutomorphicGaloisRepresentationsPartII Layers AG2.0, AG2.3 and AG2.6 with the layer sign; same suppliers; statements unchanged."
-
-[[section]]
 key = "ClassicalSerreModularity.Potentially"
 from_fp = "3df3bb8576e5"
 to_fp = "f908d85052e0"
@@ -2518,10 +2510,18 @@ fp_rule = 1
 kind = "strengthened"
 note = "Layer Dependencies: J(A) now from Tau Ceti Orientation.orientedJacobian instead of SobolevMapsBetweenManifolds 6.1 (supplier replaced)."
 
+[[section]]
+key = "ClassicalSerreModularity.LayerR33.1"
+from_fp = "f541a4d889f5"
+to_fp = "3cee72b0b8c2"
+fp_rule = 1
+kind = "editorial"
+note = "Two Needs lines write AutomorphicGaloisRepresentationsPartII Layers AG2.0, AG2.3 and AG2.6 with the layer sign; same suppliers; statements unchanged."
+
 [[roadmap]]
 roadmap = "QuasiregularMaps"
 kind = "editorial"
 fp_rule = 1
 sections = 35
-digest = "954f6bd4f6bc7b9f41fbe1414e87094816d267c021476c343e2d5c1ac8672d54"
+digest = "441648a010e7dffa0fd4a6b1c807a0703affb7993cb1b3318b1dfd6332afdaff"
 note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."

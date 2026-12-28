@@ -1,30 +1,58 @@
-<!--tauceti-status:v1 {"roadmap":"LanglandsParametersAndPacketsDictionary","to_sha":"02914fb202af6e52004f565026b67287c163bdb3","ts":"2026-12-21T17:13:38Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"nonarchimedean norm q^deg with ‖Art(x)‖ = |x|⁻¹; ι_F and the Weil–Deligne group; the topological L-group and its semisimple elements","state":"partial"},{"id":"Layer 1","state":"untouched"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"}],"readme_sha":"ee807ee747d98464bfb1de051cc1ebad925377d470fe9c654111f0806ee09e34","roadmap":"LanglandsParametersAndPacketsDictionary","to_sha":"02914fb202af6e52004f565026b67287c163bdb3"}-->
+<!--tauceti-status:v1 {"roadmap":"LanglandsParametersAndPacketsDictionary","to_sha":"28c6021624fd8a34249cc749e8da87bafa2424b2","ts":"2026-12-27T11:34:56Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"ᴸG built from the pinned dual group of a reductive G, transition maps between finite forms, the GLₙ Check; blocked on ReductiveGroupsPartII §RG2.5","state":"partial"},{"id":"Layer 1","remaining":"H²(Γ, u) and W; rigid and extended pure inner twists; J_b, B(F,T) and κ in §1.4; §1.1, duality, central characters","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","remaining":"L-parameters into ᴸG, the Weil–Deligne comparison, general-coefficient parameters, the Buzzard–Gee involution","state":"untouched"},{"id":"Layer 4","remaining":"the four component groups of §4.1 for L-parameters; §4.2 stated for L-parameters rather than cocycles","state":"partial"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","remaining":"Ψ⁺(G) and Ψ(G) as classes of parameters into ᴸG; the component groups and standard embeddings of §6.2","state":"partial"},{"id":"Layer 7","remaining":"formal parameters Ψ(N), Ψ̃(N) and their Satake classes; §7.2 global parameters of classical groups; §7.3 localization","state":"partial"}],"readme_sha":"57e7aee80e1e83d06d01f4f7da87bfd79b0e477734141cc0e9aa55bf7d9960b5","roadmap":"LanglandsParametersAndPacketsDictionary","to_sha":"28c6021624fd8a34249cc749e8da87bafa2424b2"}-->
 # Status: LanglandsParametersAndPacketsDictionary
 
-This file documents the status of the LanglandsParametersAndPacketsDictionary roadmap up until `02914fb` (2026-12-21T17:13:38Z). There may have been subsequent updates.
+This file documents the status of the LanglandsParametersAndPacketsDictionary roadmap up until `28c6021` (2026-12-27T11:34:56Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** The roadmap has only just started. In Layer 0, the norm on the archimedean Weil groups is in place, but the nonarchimedean norm, the Weil–Deligne group, the complex L-group and its semisimple elements are not. Layers 1 to 7 are untouched: inner twists and their rigidifications, relevance, L-parameters, component groups, packets and Arthur parameters.
+**At a glance.** Layer 0 is done except that the L-group is not yet built from the pinned dual group of a reductive group. Layers 1 and 4 are partial. Layer 1 has pure inner twists, the archimedean Kottwitz set and `H¹(Γ, u) = 0`, but not `H²(Γ, u)` or rigid inner twists. Layers 6 and 7 have first pieces; Layers 2, 3 and 5 have not begun.
 
 ### Named results
 
-**The archimedean Weil norm** — on `W_ℝ` the positive norm [`absNorm`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ClassFieldTheory/WeilGroup/Archimedean/Norm.html#TauCeti.ClassFieldTheory.WeilGroupReal.absNorm) is the absolute value of the reciprocity norm. It is surjective onto the positive reals, gives `j` norm 1 although the reciprocity norm sends `j` to `−1`, and [restricts on `ℂˣ`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ClassFieldTheory/WeilGroup/Archimedean/Norm.html#TauCeti.ClassFieldTheory.WeilGroupReal.absNorm_includeComplex) to the complex norm `z ↦ |z|²` ([`absNorm`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ClassFieldTheory/WeilGroup/Archimedean/Norm.html#TauCeti.ClassFieldTheory.WeilGroupComplex.absNorm)). The complex norm's [kernel is the unit circle](https://taucetiproject.org/docs/TauCeti/NumberTheory/ClassFieldTheory/WeilGroup/Archimedean/Norm.html#TauCeti.ClassFieldTheory.WeilGroupComplex.mem_ker_absNorm).
+**Vanishing of `H¹(Γ, u)`** — the first Galois cohomology of Kaletha's group u is zero over [every nonarchimedean local field](https://taucetiproject.org/docs/TauCeti/FieldTheory/GaloisCohomology/KalethaGroup/FirstCohomology/Nonarchimedean.html#TauCeti.KalethaGroup.subsingleton_H1_of_isNonarchimedeanLocalField), in any characteristic, and [at every real or complex place](https://taucetiproject.org/docs/TauCeti/FieldTheory/GaloisCohomology/KalethaGroup/FirstCohomology/Archimedean.html#TauCeti.KalethaGroup.subsingleton_H1_completion): half of the second headline.
 
-None of the roadmap's three headline statements exists yet: the comparison between the Weil–Deligne and `SL₂` forms of L-parameters, the cohomology of Kaletha's group u, and the twisting criterion for essential temperedness.
+**The central-twist criterion** — a crossed cocycle into a connected complex reductive group is essentially tempered exactly when [some central twist makes it tempered](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Langlands/Tempered/Reductive.html#TauCeti.reductiveCommHopfAlgProperty.isEssentiallyTempered_iff_exists_isTempered_centralTwist). This is the third headline, for cocycles.
+
+**The complex Kottwitz set** — the Newton map identifies `B(ℂ, G)` with [the conjugacy classes of cocharacters of G](https://taucetiproject.org/docs/TauCeti/NumberTheory/ClassFieldTheory/WeilGroup/Archimedean/KottwitzSet/Basic.html#TauCeti.ClassFieldTheory.WeilGroupComplex.kottwitzSet_newtonPoint_bijective). In general, Galois cohomology is [exactly the set of classes with trivial Newton point](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/AlgebraicCocycle/Cohomology.html#TauCeti.AlgebraicH1.mem_range_ofNonabelianH1_iff).
+
+**Semisimplicity in the L-group is independent of the finite form** — whether `(g, w)` is semisimple [does not depend on the finite quotient used to test it](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Langlands/LGroup/Semisimple.html#TauCeti.Langlands.LGroup.isSemisimplePoint_toFiniteForm_iff). This settles §0.4.
+
+**The norm of an Artin symbol** — for a nonarchimedean local field, [`‖Art(x)‖ = |x|⁻¹`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ClassFieldTheory/WeilGroup/Norm.html#TauCeti.ClassFieldTheory.coe_weilAbsNormAbelianization_weilArtinMap). This fixes the sign convention for every Weil–Deligne relation.
+
+### Notable definitions and infrastructure
+
+- **The L-group.** [`LGroup`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Langlands/LGroup/Basic.html#TauCeti.Langlands.LGroup) is `G(K) ⋊ W` for any affine group with an action. It is a topological group when an open subgroup acts trivially, with functoriality and comparison maps to finite forms.
+- **Algebraic 1-cocycles.** [`AlgebraicCocycle`](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/AlgebraicCocycle/Basic.html#TauCeti.AlgebraicCocycle) and their classes [`AlgebraicH1`](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/AlgebraicCocycle/Cohomology.html#TauCeti.AlgebraicH1) carry the Newton map and the basic subset. Extended pure inner twists over ℝ and ℂ (§1.5) will be built from them.
+- **Pure inner twists.** [`PureInnerTwist`](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/PureInnerTwist/Basic.html#TauCeti.PureInnerTwist) is a groupoid. Each twist has automorphism group `G'(k)`, and the classes [inject into `H¹`](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/PureInnerTwist/Cohomology.html#TauCeti.PureInnerTwist.isoClassToH1_injective).
 
 ### Roadmap coverage
 
-Layer 0 is partial. Of §0.1, the archimedean norms and their compatibility have landed. The index has no nonarchimedean norm `q^{deg w}` with `‖Art(x)‖ = |x|_F⁻¹`, although the Weil degree and the arithmetic Artin map it would be built from are present. §§0.2–0.4 have not begun: the embedding `ι_F` into `W_F × SL₂(ℂ)`, the Weil–Deligne group, the topological group `ᴸG = Ĝ(ℂ) ⋊ W_F` with its finite forms, and the semisimple elements of the L-group. I searched the index for each target in Layers 1 to 7 and found no declaration that realises any of them, so all seven are untouched. Neighbouring material elsewhere in Tau Ceti covers only `GLₙ`: Weil–Deligne parameters on `ℂⁿ` with their Frobenius-semisimplicity predicate, and bounded parameters into `GLₙ(ℂ)`. This roadmap's statements are about a general `ᴸG`, so that material does not settle any of its layers.
+**Layer 0** is partial. §§0.1, 0.2 and 0.4 are done. In §0.3 the L-group is built for any affine group with an action, but not yet from the pinned dual group of a reductive group, and the transition maps between finite forms and the `GLₙ` Check are missing.
+
+**Layer 1** is partial.
+- §1.2 is done except for surjectivity onto `H¹` for noncommutative G.
+- §1.4 is done for its definitions, the Newton map, the embedding of `H¹` and the case `F = ℂ`. Still missing are `J_b`, `B(F, T) ≅ X_*(T)_Γ`, Kottwitz's Proposition 10.4 and the map κ.
+- §1.6 has u and `H¹(Γ, u) = 0`, but neither `H²(Γ, u)` nor W.
+- §1.7 has only a [restricted `H¹(N → W, Z → A)`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/ContCohomology/Nonabelian/CentralRestriction.html#TauCeti.NonabelianH1.centralRestriction), with its functoriality and inflation–restriction.
+- §1.8 has only the ingredients of the `U(1)` Check.
+- §§1.1, 1.3, 1.5 and 1.9 are untouched.
+
+**Layer 4** is partial. §4.2 holds for cocycles. §4.1 has a generic [enhancement group](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Langlands/EnhancementGroup.html#MonoidHom.EnhancementGroup), the rigid `μₙ` example for `GLₙ` and the centralizers of the real norm-one torus, but not the four component groups.
+
+**Layer 6** is partial. The map `ψ ↦ φ_ψ` of §6.1 exists as [restriction along the norm diagonal](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Langlands/ArthurRestriction.html#ContinuousMonoidHom.arthurRestriction), together with its Weyl-element Check, but only for continuous homomorphisms and not for `Ψ⁺(G)`. §6.2 has only a sign-group model of `S̄_ψ`.
+
+**Layer 7** is partial. §7.1 has the proof that blocks are [recovered from their twists](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Langlands/IsobaricTwists.html#TauCeti.Langlands.isobaricTwists_injective), but formal parameters are not defined, and §§7.2–7.3 are untouched.
+
+**Layers 2, 3 and 5** are untouched: a search finds no relevance, Whittaker data, packets or L-parameter into `ᴸG`.
 
 ## The frontier
 
-- **The nonarchimedean Weil norm.** Define `‖w‖ = q^{deg w}` on `W_F`, show that it is trivial on inertia, and prove `‖Art(x)‖ = |x|_F⁻¹`. This would complete §0.1, using the existing degree map and arithmetic Artin map.
-- **The Langlands group and the Weil–Deligne group (§0.2).** Define `ι_F(w) = (w, d(w))` and the relation `Ad(d(w)) e = ‖w‖ e`. This needs only the norm above and `SL₂(ℂ)`.
-- **The complex L-group (§0.3).** Build `Ĝ(ℂ) ⋊ W_F` as a topological group, together with its finite forms. This is blocked on the pinned dual group and its Galois action from ReductiveGroupsPartII §§RG2.5.1–RG2.5.2, which the roadmap's own signature file reports as unavailable at the pins.
-- **Pure and extended pure inner twists (§§1.2–1.3).** These come before the L-group in no logical sense and could start in parallel. They depend on nonabelian `H¹` and on the basic part of the Kottwitz set `B(G)`, both of which come from neighbouring roadmaps.
-- **Kaletha's group u (§1.6).** The construction is the inverse system `Res_{E/F} μ_n / μ_n` with its transition maps. The headline `H¹(Γ, u) = 0` comes after that construction.
+- **`H²(Γ, u)` and the extension W (§1.6).** The values `ℤ̂`, `ℤ/2` and `0` remain to be computed. With W, the restricted `H¹` of §1.7 specialises to `u → W` and gives rigid inner twists.
+- **`ᴸG` of a reductive group (§0.3).** The general L-group still has to be instantiated at the pinned dual group, and the transition maps between finite forms added. This is blocked on ReductiveGroupsPartII §§RG2.5.1–RG2.5.2.
+- **Finishing §1.4, then §1.5.** The inner form `J_b`, the torus formula and its `B(ℝ, G_m) ≅ ℤ` Check remain. Then extended pure inner twists over ℝ, with `ℍˣ` as the twist of `GL₂`, can be defined from [`B(ℝ, G)`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ClassFieldTheory/WeilGroup/Archimedean/KottwitzSet/Basic.html#TauCeti.ClassFieldTheory.WeilGroupReal.KottwitzSet).
+- **L-parameters (§3.1).** Continuous semisimple homomorphisms `L_F → ᴸG` over `W_F`, needing relevance (Layer 2). They would carry the twisting criterion and Arthur restriction over to parameters.
+- **Formal parameters of `GL_N` (§7.1).** Define `Ψ(N)` and `Ψ̃(N)`, then connect the twist-string recovery to Satake classes through AutomorphicLFunctionsAndLocalFactors §AL.R.4.

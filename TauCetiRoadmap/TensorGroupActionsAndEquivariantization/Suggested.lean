@@ -7,6 +7,8 @@ The headline inverse 2-equivalences (2.2/3.2) need a coherent tensor group actio
 
 Sections 0.3–0.4 additionally construct the local right-module carrier, its braided relative tensor product in a semisimple abelian braided ambient category with simple unit, without rigidity or finitely many simples, with balancing and rigid/ribbon refinements separately and the equivalence (C_A^loc)^G ≃ (C^G)_(A,a)^loc. The pure tensor endpoint does not assume a VOA extension. The conditional HKL interface in Layer 4 requires the named vertex tensor, analytic and simplicity hypotheses; no complete native local-module/ribbon/action carrier is presumed at these pins.
 
+The main results of Layer 5, the biequivalence of 5.3 between K-linear categories and L-linear categories with a semilinear Galois action, and the classification of forms in 5.4 (d), are not stated here: neither library pin has a coherent group action on a category with the semilinearity condition, or its category of equivariant objects.
+
 The definitive targets and hypotheses are in README.md. This file records
 which headline interfaces lack carriers. The three native covariance statements
 below are sanity checks of the orientation in §1.1a. They specialize the pinned

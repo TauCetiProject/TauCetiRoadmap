@@ -646,18 +646,26 @@ morphisms; torsors and their pushout).
 
 ### 0.22 Formal series on a monoid with finite decompositions
 
-Define `TauCeti.AddMonoidPowerSeries R P` (suggested home
-`TauCeti/RingTheory/AddMonoidPowerSeries/Basic`), written `R[[P]]`. Here `R` is as in (0-a) and `P`
-is an additive commutative monoid in which every `p` has only finitely many decompositions
-`p = a + b` (Mathlib's `Finset.HasAntidiagonal P`). The carrier is the set of all functions
-`f : P → R`, `f(p)` being the coefficient of `e_p`; the sum is pointwise, the product is the
-convolution `(fg)(p) = ∑_{a+b=p} f(a)g(b)`, the unit is `e_0`, and `r ∈ R` is the constant `r e_0`.
-Associativity sums both sides over the finitely many triples with `a + b + c = p`. The ring depends
+The ring `R[[P]]` is Mathlib's `TotalAddMonoidAlgebra R P`
+(`Mathlib/Algebra/TotalMonoidAlgebra/Defs`, where it is written `R⟦P⟧`). Here `R` is as in (0-a) and
+`P` is an additive commutative monoid in which every `p` has only finitely many decompositions
+`p = a + b` (Mathlib's `Finset.HasAntidiagonal P`). Mathlib's type is the structure of all functions
+`f : P → R` (its field `coeff`, with `ofCoeff` and `coeffEquiv`), `f(p)` being the coefficient of
+`e_p`; the sum is pointwise, the product is the convolution `(fg)(p) = ∑_{a+b=p} f(a)g(b)`
+(Mathlib's `coeff_mul`), the unit is `e_0` (`single 0 1`), and `r ∈ R` is the constant `r e_0`
+(`single 0 r`).
+Mathlib proves associativity (the instance `nonUnitalSemiring`) and the semiring structure (the
+instance `semiring`, given decidable equality on `P`), and `single_mul_single` is
+`e_p e_q = e_{p+q}`; the file states these for `TotalMonoidAlgebra` and carries them to the additive
+type by `to_additive`. It has no commutative ring structure, no `R`-algebra structure and no module
+`N[[P]]`. These and the API below are developed on Mathlib's type, with no new carrier for the
+ring (suggested home `TauCeti/Algebra/TotalMonoidAlgebra/Basic`). The ring depends
 on `R` and `P` alone. For an `R`-module `N`, `N[[P]]` is the `R[[P]]`-module of all functions
-`P → N` under the same convolution. The product is Mathlib's discrete convolution
+`P → N` under the same convolution; Mathlib's type needs a semiring of coefficients, so it does not
+carry `N[[P]]`, whose carrier is these functions. The product is also Mathlib's discrete convolution
 `DiscreteConvolution.addRingConvolution` (a `tsum`, for any topology on `R`), which
-`DiscreteConvolution.addRingConvolution_eq_sum_antidiagonal` writes as this finite sum; Mathlib
-proves no associativity for it and puts no ring structure on these functions. For `P = ι →₀ ℕ`
+`DiscreteConvolution.addRingConvolution_eq_sum_antidiagonal` writes as this finite sum. For
+`P = ι →₀ ℕ`
 the identity of coefficient functions is an `R`-algebra isomorphism with Mathlib's
 `MvPowerSeries ι R`, whose carrier is `(ι →₀ ℕ) → R` and whose product is the same antidiagonal sum
 (`MvPowerSeries.coeff_mul`). For `P = ℕ`, `mapDomain` (below) along the isomorphism
@@ -675,8 +683,9 @@ statements below name the hypotheses on `P` they use:
 
 The API:
 
-- `coeff p : R[[P]] →ₗ[R] R`, with `ext` (series with the same coefficients are equal), `coeff_mul`
-  (the antidiagonal sum), `coeff_one` and `coeff_C`.
+- `coeff p : R[[P]] →ₗ[R] R`, the `R`-linear form of Mathlib's `coeff`. Mathlib has `ext` (series
+  with the same coefficients are equal) and `coeff_mul` (the antidiagonal sum); `coeff_one` and
+  `coeff_C` follow from Mathlib's `coeff_single`.
 - `ofAddMonoidAlgebra : R[P] →ₐ[R] R[[P]]`, the inclusion of the finitely supported functions: an
   injective `R`-algebra map with `e_p e_q = e_{p+q}`. For cancellative `P`,
   `coeff (p + q) (e_p f) = coeff q f`, and `coeff r (e_p f) = 0` when `r ∉ p + P`.
@@ -4877,7 +4886,9 @@ Hilbert compactifications with their semi-abelian family, Hodge line, cusps, bou
 weights, `q`-expansions, coefficient descent and cusp ideals, the comparison with Deligne–Pappas
 models, the boundary Hasse ideal and ordinary neighbourhoods, finite-level maps, and the degree-one
 comparison with compactified modular curves. The ring of formal series of a commutative monoid in
-which each element has finitely many decompositions, with its semilinear twisted automorphisms,
+which each element has finitely many decompositions (its carrier and semiring structure are
+Mathlib's `TotalAddMonoidAlgebra`), with its commutative ring and algebra structures, the modules
+of series with coefficients in a module, its semilinear twisted automorphisms,
 semi-invariant modules, comparisons with Novikov and Hahn series, and the completion of every affine
 toric chart along its closed stratum as such a ring; the series ring of the totally positive cone of
 a lattice in a totally real field, in which Hilbert `q`-expansions are semi-invariant elements.
@@ -4967,7 +4978,8 @@ number field with `NumberField.Units.dirichletUnitTheorem.exists_unit`, `NumberF
 (8.4); limits of powers (8.3); `localCohomology` (7.34). `Finset.HasAntidiagonal`, `PowerSeries`,
 `MvPowerSeries` with `MvPowerSeries.coeff_mul`, `MvPowerSeries.isNoetherianRing` and
 `MvPowerSeries.toAdicCompletionAlgEquiv`, `MvPolynomial.idealOfVars`, `AdicCompletion`, `UniqueSums`
-with `UniqueSums.of_injective_addHom`, `DiscreteConvolution.addRingConvolution` with
+with `UniqueSums.of_injective_addHom`, `TotalAddMonoidAlgebra` with its `coeff_mul` and its
+`semiring` instance, `DiscreteConvolution.addRingConvolution` with
 `DiscreteConvolution.addRingConvolution_eq_sum_antidiagonal`, and `HahnSeries` with
 `HahnSeries.toPowerSeries`, `HahnSeries.toMvPowerSeries` and `Set.IsPWO` (0.22–0.23);
 `NumberField.Embeddings.finite_of_norm_le` (8.58).

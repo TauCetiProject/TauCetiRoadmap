@@ -175,9 +175,11 @@ Use FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P3's fundamental period se
 
 ### 0.5 Maximal periods, logarithms and semistable periods
 
-Use the `A_max` (the separated `p`-adic completion of `A_inf[ξ/p]`), `B_max⁺=A_max[1/p]` and
-`B_max=B_max⁺[1/t]` of PadicPeriodRings §§3.1–3.3, 5.1–5.6, with their Frobenius, Galois action, maps into Mathlib's de Rham
-carriers and `A_cris→A_max`. Import its ramified presentation `A_max,K`, formed using
+Use the canonical `AMax`, `BMaxPlus` and `BMax` of PadicPeriodRings §5.2, with their Frobenius,
+Galois action, maps into Mathlib's de Rham carriers and `A_cris→A_max`. Write `B_max⁺=A_max[1/p]`.
+For a generator `ξ` of `ker θ` and a period `t` from a chosen Tate basis, use §5.2's presentation
+theorems identifying `A_max` with the separated `p`-adic completion of `A_inf[ξ/p]` and `B_max`
+with `B_max⁺[1/t]`. Import the ramified presentation `A_max,K` from PadicPeriodRings §5.4, formed using
 `v=([π^♭]−π)/π` over `O_K⊗_{W(k)}A_inf`, and its `B_max,K⁺≅K⊗_{K₀}B_max⁺`, norm comparisons and
 `θ_v` injectivity proof. These constructions and their compatibility and continuity all belong to the supplier;
 do not reconstruct them here. On ramified coefficients the supplied Frobenius maps to the `σ`-base-changed
@@ -196,7 +198,14 @@ Use the injective maps `K⊗_{K₀}B_max⁺→B_dR⁺` and `K⊗_{K₀}B_cris→
 `B_HT` for the subspace filtration and injectivity after taking `Frac(B_cris)` (BC Thm. 9.1.5, p.131;
 Colmez, *Espaces de Banach de dimension finie*, §8.5, p. 62).
 
-Construct the additive-valued multiplicative logarithm `λ` on `(O_C^♭)ˣ`: the convergent `log[x]` series on `1+𝔪` and zero on the canonical k̄ˣ lifts. Prove `λ(xy)=λx+λy`, `φλ=pλ`, Galois compatibility, `λ(ε^a)=at` and `λ(y)=log_dR([y]/y^♯)+log(y^♯)` when `y^♯` is algebraic (BC Lemmas 9.2.2, 9.2.7, pp.137,140).
+For every complete discretely valued mixed-characteristic `K` with perfect residue field `k`,
+use PadicPeriodRings §5.7 for the principal-unit logarithm `x↦log[x]` on `1+𝔪_{C^♭}`, including
+`p=2`. If `k` is algebraic over `𝔽_p`, the residue field of `C^♭` is `𝔽̄_p`. Extend the logarithm
+to `λ` on `(O_C^♭)ˣ` by killing the unique prime-to-`p` roots of unity lifting the nonzero residue
+classes. Equivalently, for a unit `y` whose residue has order `m`, put `λ(y)=m⁻¹ log[y^m]`.
+Prove `λ(xy)=λx+λy`,
+`φλ=pλ`, Galois compatibility, `λ(ε^a)=at` and
+`λ(y)=log_dR([y]/y^♯)+log(y^♯)` when `y^♯` is algebraic (BC Lemmas 9.2.2, 9.2.7, pp.137,140).
 
 **Checks.**
 
@@ -204,7 +213,7 @@ Construct the additive-valued multiplicative logarithm `λ` on `(O_C^♭)ˣ`: th
 - When `y^♯=1` its image is the de Rham logarithm.
 - A Galois-compatible extension with the required de Rham value on `p^♭` cannot take values in `B_cris`: that value is transcendental over `Frac(B_cris)`.
 
-Use PadicPeriodRings §§3.1–3.3, 5.1–5.6's semistable algebra, action and operators, with the arithmetic comparison of FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.3.0. Its universal logarithm gives `B_st⁺=B_cris⁺[u]`, `B_st=B_cris[u]` after choosing `u=λ_st(p^♭)`. Use its absolute monodromy `N_absolute=N_p`, so `φ(u)=pu`, `g(u)=u+c(g)t`, `N(u)=−1`, `Nφ=pφN`, ker `N=B_cris` and `N` is onto. The polynomial presentation and identities below are checks of this supplied ring, not a second `Bst` definition. The absolute-monodromy adapter compares NeronModelsAndSemistableAbelianVarieties §5.3's normalized output with this operator by `N_absolute=N_K/e_K`, compatibly with restriction and tensor monodromy, and with `N(u_π)=−1/e_K` for `u_π=λ_st(π^♭)`. On NoncommutativeAndEquivariantIwasawa §F.6's native output this comparison is the identity. Rational powers in `λ_st(y)=v^♭(y)u+λ(y/(p^♭)^(v^♭y))` use compatible roots. BC Def. 9.2.3, Remark 9.2.5, pp.138–139, and FO Def. 6.15, Props. 6.16–6.17, p.122, describe the logarithm presentation.
+Use PadicPeriodRings §§3.1–3.3, 5.1–5.6's semistable algebra, action and operators, with the arithmetic comparison of FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.3.0. Its universal logarithm gives `B_st⁺=B_cris⁺[u]`, `B_st=B_cris[u]` after choosing `u=λ_st(p^♭)`. Use its absolute monodromy `N_absolute=N_p`, so `φ(u)=pu`, `g(u)=u+c(g)t`, `N(u)=−1`, `Nφ=pφN`, ker `N=B_cris` and `N` is onto. The polynomial presentation and identities below are checks of this supplied ring, not a second `Bst` definition. The absolute-monodromy adapter compares NeronModelsAndSemistableAbelianVarieties §5.3's normalized output with this operator by `N_absolute=N_K/e_K`, compatibly with restriction and tensor monodromy, and with `N(u_π)=−1/e_K` for `u_π=λ_st(π^♭)`. On NoncommutativeAndEquivariantIwasawa §F.6's native output this comparison is the identity. When `k` is algebraic over `𝔽_p`, express the supplied logarithm as `λ_st(y)=v^♭(y)u+λ(y/(p^♭)^(v^♭y))` using compatible roots for the rational powers. BC Def. 9.2.3, Remark 9.2.5, pp.138–139, and FO Def. 6.15, Props. 6.16–6.17, p.122, describe the logarithm presentation.
 
 **Checks.**
 
@@ -212,7 +221,9 @@ Use PadicPeriodRings §§3.1–3.3, 5.1–5.6's semistable algebra, action and o
 - `φ` restricts to crystalline Frobenius, and `N` is minus the polynomial derivative.
 - `u∉B_cris` since `N(u)≠0`; BC's monodromy is −N.
 
-For `q∈m_K∖{0}` and `c∈K`, prove there is a unique extension `log_K:K̄ˣ→K̄` of the unit logarithm with `log_K(q)=c`. It is `G_K`-equivariant; replacing `c` by c' adds `v_p(x)(c'−c)/v_p(q)`. Fix `log_K(p)=0` (BC Lemma 9.2.6, pp.139–140). Use PadicPeriodRings §5.5’s general logarithmic evaluation and injective tensor map `K⊗_{K₀}B_st→B_dR`, with its formula `u↦log_dR([p^♭]/p)` for `log_K(p)=0`, crystalline restriction, Galois equivariance, branch-change formula and pullback filtration. The supplied branch interface takes only the constant `c=log_K(p)∈K`; compare the full logarithm extension just constructed by `log_K(π)=(c+log(v))/e` for `π^e=p·v`, v a unit. In particular the image of `u_π` under the embedding for that branch is the supplier’s `log_dR([π^♭]/π)+log_K(π)`. Retain the image-independence statement when `log_K(p)∈K₀` (BC §9.2, p.143; FO (6.9), p.119); do not reconstruct the field embedding here.
+For `k` algebraic over `𝔽_p`, `q∈m_K∖{0}` and `c∈K`, prove there is a unique extension `log_K:K̄ˣ→K̄` of the unit logarithm with `log_K(q)=c`. It is `G_K`-equivariant; replacing `c` by c' adds `v_p(x)(c'−c)/v_p(q)`. Fix `log_K(p)=0` (BC Lemma 9.2.6, pp.139–140).
+
+For general perfect `k`, use PadicPeriodRings §5.5’s logarithmic evaluation and injective tensor map `K⊗_{K₀}B_st→B_dR`, with its formula `u↦log_dR([p^♭]/p)` for `log_K(p)=0`, crystalline restriction, Galois equivariance, branch-change formula and pullback filtration. The supplied branch interface takes only the constant `c=log_K(p)∈K`; when `k` is algebraic over `𝔽_p`, compare it with the full logarithm extension by `log_K(π)=(c+log(v))/e` for `π^e=p·v`, v a unit. In particular the image of `u_π` under the embedding for that branch is the supplier’s `log_dR([π^♭]/π)+log_K(π)`. Retain the image-independence statement when `log_K(p)∈K₀` (BC §9.2, p.143; FO (6.9), p.119); do not reconstruct the field embedding here.
 
 **Checks.**
 
@@ -259,7 +270,7 @@ For the first two periods, `g(t)=χ(g)t` and `φ(t)=pt`, while `N(u)=−1` and `
 
 ### Dependencies
 
-Mathlib's `C_p`, Witt, theta, completion, localization and Laurent polynomial APIs; PadicPeriodRings §§1.1–1.9 for general-base Tate–Sen, §2.8 for the character criterion and §2.1 for the specified Cp comparison; PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 for the supplied period carriers and invariant functors, and FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5 for the finite-K comparison interfaces and §R07.4.1 for Breuil’s `S`; PerfectoidSpaces, §§P1.5–P1.6, P1.8, P1.10–P1.11 and P1.16–P1.18, for sharp, tilt and primitive kernel; AInfCohomology, §AI.0.1, for the cyclotomic integral specialization; DerivedDeRhamCohomology, §PD.6, for PD envelopes; DerivedModuleAlgebra §§1.1–1.9 and DerivedDeRhamCohomology §§1.14–1.22, for filtered-completion infrastructure. None of the rational comparison theorems of Layer 8 is used in this layer.
+Mathlib's `C_p`, Witt, theta, completion, localization and Laurent polynomial APIs; PadicPeriodRings §§1.1–1.9 for general-base Tate–Sen, §2.8 for the character criterion and §2.1 for the specified Cp comparison; PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 for the supplied period carriers and invariant functors, PadicPeriodRings §5.7 for the principal-unit logarithm used in §0.5, and FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5 for the finite-K comparison interfaces and §R07.4.1 for Breuil’s `S`; PerfectoidSpaces, §§P1.5–P1.6, P1.8, P1.10–P1.11 and P1.16–P1.18, for sharp, tilt and primitive kernel; AInfCohomology, §AI.0.1, for the cyclotomic integral specialization; DerivedDeRhamCohomology, §PD.6, for PD envelopes; DerivedModuleAlgebra §§1.1–1.9 and DerivedDeRhamCohomology §§1.14–1.22, for filtered-completion infrastructure. None of the rational comparison theorems of Layer 8 is used in this layer.
 
 ## Layer 1: Analytic annuli and cyclotomic coefficient rings
 
@@ -863,6 +874,8 @@ For unramified `F` and nonpositive weights, use the supplied filtered isomorphis
 For integral `T`, construct the additional crystalline image `D_cris(T)=λ_V⁻¹(im(N(T)→N(V)/πN(V)))`. It is a full integral lattice, Frobenius-stable in nonpositive weights, monotone and injective as a function of lattices in fixed `V`. Here its filtration is the image filtration under `λ_V⁻¹`; identify it with the induced crystalline filtration in the strongly divisible range below. On the underlying `ℚ_p`-representation, in bases of `D_cris(T)` and T, the determinant of `B_cris⊗_F D_cris(V)→B_cris⊗_(ℚ_p)V` lies in `t^(∑ r_i)W(k̄)^×` when the weights are `−r_i`, with `k̄` the algebraic closure of the residue field of F. (B04, Def. V.1.1, Prop. V.1.2 and Remark V.1.3, pp.28–29; BE, under *Limites de représentations cristallines*, p.3, version dated 13 October 2026).
 
 In an interval of length at most (p-1), this lattice is strongly divisible with the induced filtration and the Wach image filtration agrees with it. The converse at length (p-1) requires absence of one of the two endpoint slope parts; at length at most `p-2` there is an inclusion-preserving bijection with strongly divisible lattices and no endpoint exclusion. Identify this explicitly with Fontaine–Laffaille's correspondence after the sign change. The Wach–Breuil–Kisin comparison is imported from FiniteFlatGroupsAndIntegralPadicHodgeTheory, R07.4.26 `wachBreuilKisinComparison`. Its contract has `p>2`, the specified cyclotomic frame over `𝒪_K[[t_1,…,t_d]]`, and the dual Tate module with nonpositive weights; specialize to `d=0` here. It compares functors after the prescribed scalar extensions, rather than equating their module carriers. It supplies no `p=2` Wach comparison. (B04, Props. V.2.1, V.2.3 and Remark V.2.2, pp. 30–31).
+
+*Needs:* §§0.1, 0.4, 3.3 and 4.1–4.3; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P7.1–R07.P7.3 (the rational Sen theory extended here), §§R07.3.13–R07.3.17 (strongly divisible lattices and the Fontaine–Laffaille correspondence) and §R07.4.26 (the Wach–Breuil–Kisin comparison); PadicLocalLanglandsForGL2Qp §0.2 (the differential realizations); PhiGammaModulesAndIwasawaCohomology §§6.0–6.1 and 6.4a (the Wach modules and their filtered reduction); NoncommutativeAndEquivariantIwasawa §0.13a (the Lie algebra of a closed subgroup of `GL_n(ℤ_p)`).
 
 **Checks.**
 
@@ -1602,6 +1615,8 @@ Section 5.3 supplies the abelian `PadicComparison` and `AbelianVariety.deRham`, 
 Section F.6's generic period-realization prefix supplies `D_pst` and the Weil–Deligne realization directly, for every finite-dimensional potentially semistable E-representation of `G_K` and every prime p. Its period modules and filtered descent use general p-adic fields; the classical Weil parameter uses finite residue field. It uses the actual `B_st` invariants and their algebraic-unramified direct limit, with native monodromy `N_p=N_absolute`. Its exact tensor/dual maps, coefficient extension and descent, determinant and inertia descent, changes of semistabilizing extension and tower comparisons are inputs. The same prefix supplies nilpotence of `N_p` and filtered de Rham descent along a finite Galois semistabilizing extension. Section 5.3 imports its deRhamWeilDeligne composite, whose domain is identified by the supplier's `deRham_iff_potentiallySemistable`. The generic period prefix assumes potential semistability and uses no differential semistabilization theorem.
 
 Section F.6's stage 3, "Embedded differential lattice and semistabilization", supplies to §5.1 the embedded lattice `N_dR(V)⊂D_rig^†(V)[1/t]` of every de Rham E-representation of `G_K` for p-adic fields, its radius lattices, its characterization at every sufficiently deep cyclotomic localization by `K_n[[t]]⊗_K D_dR(V)`, uniqueness, rank, exactness, tensor/dual compatibility, arbitrary-weight twists, `N_dR(V)[1/t]=D_rig^†(V)[1/t]`, and `deRham_iff_potentiallySemistable` for every finite-dimensional continuous representation, every prime p including 2 and arbitrary Hodge–Tate weights. Its comparison with this roadmap's realization preserves the ambient `D_rig^†(V)[1/t]`, the lattice inclusion, every sufficiently deep localization, connection, Frobenius and cyclotomic action, and the supplier's uniqueness gives the lattice comparison. Section 5.1 keeps the localization presentation of the same lattice in the cyclotomic coordinates of §4.3, through PhiGammaModulesAndIwasawaCohomology §5.6a's radius lattices of that lattice inside the same ambient realization, with the crystalline comparison and the converse lattice criterion; the interpolation proof of the radius-lattice statements is the supplier's. Sections 6.3 and 8.1 use the same semistabilization theorem. Section 5.3 adds the completed-unramified constants comparison, coefficient-component adapters and semistable/crystalline criteria; the normalization adapter is the identity on the native output and rescales only the normalized Néron output.
+
+Section 4.4 uses the supplier's §0.13a, item 1, for the image of inertia in its zero-Sen criterion: a closed subgroup of `GL_n(ℤ_p)` is a compact p-adic analytic group, and its Lie algebra is the `ℚ_p`-span in `gl_n(ℚ_p)` of the logarithms of its elements in a principal congruence subgroup `1+p^k M_n(ℤ_p)`, for any `k≥1` (`k≥2` when `p=2`).
 
 ### From PerfectoidSpaces
 

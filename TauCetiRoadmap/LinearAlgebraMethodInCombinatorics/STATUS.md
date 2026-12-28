@@ -1,23 +1,23 @@
-<!--tauceti-status:v1 {"roadmap":"LinearAlgebraMethodInCombinatorics","to_sha":"9c8134debbbd9deaa4c9e0b0bf056a122a438d8a","ts":"2026-12-19T06:57:19Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","remaining":"the extremal splittings of an (a+b)-set appear only as unnamed examples, so the documentation does not show them","state":"done"},{"id":"Layer 6","state":"done"}],"readme_sha":"09488a65da94dd052920bd1a92c4798a2b0ef20266370606cfb6d8d1ccc61c4e","roadmap":"LinearAlgebraMethodInCombinatorics","to_sha":"9c8134debbbd9deaa4c9e0b0bf056a122a438d8a"}-->
+<!--tauceti-status:v1 {"roadmap":"LinearAlgebraMethodInCombinatorics","to_sha":"28c6021624fd8a34249cc749e8da87bafa2424b2","ts":"2026-12-27T11:34:56Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","remaining":"the extremal splittings of an (a+b)-set and the one-element separating pairs are not named declarations","state":"done"},{"id":"Layer 6","remaining":"the two-member family showing the strict inequality is needed is not a named declaration","state":"done"}],"readme_sha":"09488a65da94dd052920bd1a92c4798a2b0ef20266370606cfb6d8d1ccc61c4e","roadmap":"LinearAlgebraMethodInCombinatorics","to_sha":"28c6021624fd8a34249cc749e8da87bafa2424b2"}-->
 # Status: LinearAlgebraMethodInCombinatorics
 
-This file documents the status of the LinearAlgebraMethodInCombinatorics roadmap up until `9c8134d` (2026-12-19T06:57:19Z). There may have been subsequent updates.
+This file documents the status of the LinearAlgebraMethodInCombinatorics roadmap up until `28c6021` (2026-12-27T11:34:56Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** All six layers are done: the Gram-matrix bounds, the Frankl–Wilson family, Blokhuis's two-distance bound, the Graham–Pollak theorem, both set-pairs theorems and the sunflower lemma. The illustrative examples are now essentially in place too. The one gap is that the set-pairs examples contain no named declarations, so the documentation does not show the extremal splittings directly.
+**At a glance.** All six layers are done. Every theorem the roadmap names is proved: the Gram-matrix bounds, the Frankl–Wilson family, Blokhuis's two-distance bound, the Graham–Pollak theorem, both set-pairs theorems and the sunflower lemma. Most of the illustrative examples are now named theorems. Some remain unnamed, chiefly the set-pairs splittings and the two-member sunflower family.
 
 ### Named results
 
-- **The nonuniform Frankl–Wilson inequality** — a family of subsets of an `n`-set whose pairwise intersection sizes lie in a set of `s` integers has at most `C(n, 0) + ⋯ + C(n, s)` members. The Alon–Babai–Suzuki and Ray-Chaudhuri–Wilson refinements and the modular version (over any integral domain) sit beside it ([`Finset.card_le_sum_choose_of_isIntersectingOf`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SetFamily/FranklWilson.html#Finset.card_le_sum_choose_of_isIntersectingOf)).
-- **Blokhuis's bound for two-distance sets** — a finite set of points in `n`-dimensional Euclidean space with only two distinct distances has at most `C(n + 2, 2)` points ([`Finset.card_le_choose_of_dist_eq_or_eq`](https://taucetiproject.org/docs/TauCeti/Geometry/Euclidean/TwoDistanceSet.html#Finset.card_le_choose_of_dist_eq_or_eq)).
+- **The nonuniform Frankl–Wilson inequality** — a family of subsets of an `n`-set whose pairwise intersection sizes lie in a set of `s` integers has at most `C(n, 0) + ⋯ + C(n, s)` members. The subsets of at most `s` elements [attain this bound](https://taucetiproject.org/docs/TauCeti/Examples/Combinatorics/SetFamily/FranklWilson.html#TauCeti.Examples.FranklWilson.card_le_sum_choose_of_isIntersectingOf_sharp). The Alon–Babai–Suzuki and Ray-Chaudhuri–Wilson refinements and the modular version, stated over any integral domain, sit beside it ([`Finset.card_le_sum_choose_of_isIntersectingOf`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SetFamily/FranklWilson.html#Finset.card_le_sum_choose_of_isIntersectingOf)).
+- **Blokhuis's bound for two-distance sets** — a finite set of points in `n`-dimensional Euclidean space with only two distinct distances has at most `C(n + 2, 2)` points. An explicit set of [`C(n + 1, 2)` such points](https://taucetiproject.org/docs/TauCeti/Examples/Geometry/Euclidean/TwoDistanceSet.html#TauCeti.Examples.TwoDistanceSet.exists_card_eq_choose_dist_eq_or_eq) comes close to the bound ([`Finset.card_le_choose_of_dist_eq_or_eq`](https://taucetiproject.org/docs/TauCeti/Geometry/Euclidean/TwoDistanceSet.html#Finset.card_le_choose_of_dist_eq_or_eq)).
 - **The Graham–Pollak theorem** — if the edges of the complete graph on `n` vertices are split among `m` complete bipartite graphs, then `n ≤ m + 1`, and the stars show that this is sharp ([`TauCeti.card_le_of_isBicliqueDecomposition`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/BicliquePartition.html#TauCeti.card_le_of_isBicliqueDecomposition)).
 - **Frankl's skew set-pairs theorem** — if `A i` is disjoint from `B i` and meets `B j` whenever `i < j`, there are at most `C(k + l, k)` pairs, where `k` and `l` bound the sizes of the `A i` and `B i`. It strengthens Bollobás's inequality, which is also proved and needs the condition for all `i ≠ j` ([`Finset.card_le_choose_of_skew`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SetFamily/SetPairs.html#Finset.card_le_choose_of_skew)).
-- **The Erdős–Rado sunflower lemma** — more than `k! (p − 1)^k` sets of at most `k` elements always contain a sunflower with `p` members. The [transversals of `k` blocks of `p − 1` elements](https://taucetiproject.org/docs/TauCeti/Examples/Combinatorics/SetFamily/Sunflower.html#TauCeti.Examples.Sunflower.not_exists_isSunflower_subset_transversals), `(p − 1)^k` sets with no such sunflower, come within a factor `k!` of the bound ([`Finset.exists_isSunflower_of_lt_card`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SetFamily/Sunflower.html#Finset.exists_isSunflower_of_lt_card)).
+- **The Erdős–Rado sunflower lemma** — more than `k! (p − 1)^k` sets of at most `k` elements always contain a sunflower with `p` members. The [transversals of `k` blocks](https://taucetiproject.org/docs/TauCeti/Examples/Combinatorics/SetFamily/Sunflower.html#TauCeti.Examples.Sunflower.not_exists_isSunflower_subset_transversals) give `(p − 1)^k` sets with no such sunflower ([`Finset.exists_isSunflower_of_lt_card`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SetFamily/Sunflower.html#Finset.exists_isSunflower_of_lt_card)).
 
 ### Notable definitions and infrastructure
 
@@ -27,16 +27,17 @@ https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ### Roadmap coverage
 
-All six layers are done.
+All six layers are done, theorems and examples alike, apart from the unnamed examples listed below.
 
-- **Layer 1** has oddtown modulo a prime and the nonuniform Fisher inequality. It also has eventown, with a concrete family attaining the `2^⌊n/2⌋` bound.
-- **Layer 2** has all four of its sections, though the modular inequality appears under a different name from the roadmap's `card_le_sum_choose_of_zmod` and is more general.
-- **Layer 3** is Blokhuis's bound.
-- **Layer 4** has the definition, the stars, the four-vertex double cover and the Graham–Pollak theorem.
-- **Layer 5** has Bollobás's inequality and the skew theorem, the latter named `card_le_choose_of_skew` rather than `le_choose_of_skew`. Its examples module now imports both theorems and has the supporting facts about splittings of an `(a + b)`-set, such as [distinct equal-size subsets meeting each other's complement](https://taucetiproject.org/docs/TauCeti/Data/Finset/Powerset.html#Finset.inter_sdiff_nonempty_of_mem_powersetCard). The examples themselves are unnamed.
-- **Layer 6** has sunflowers, the sunflower lemma and the transversal example.
+- **Layer 1** has oddtown modulo a prime, eventown with a family attaining `2^⌊n/2⌋`, and the nonuniform Fisher inequality. Fisher's inequality is shown sharp by the [Fano plane](https://taucetiproject.org/docs/TauCeti/Examples/Combinatorics/SetFamily/Fisher.html#TauCeti.Examples.Fisher.exists_fanoLines), and a further example shows that its nonemptiness hypothesis is needed.
+- **Layer 2** has all four sections and sharpness examples for the nonuniform and Alon–Babai–Suzuki bounds. The modular inequality appears under a more general name than the roadmap's `card_le_sum_choose_of_zmod`.
+- **Layer 3** has Blokhuis's bound, the two-coordinate example and the regular pentagon.
+- **Layer 4** has the Graham–Pollak theorem, the stars and the four-vertex double cover.
+- **Layer 5** has Bollobás's inequality and the skew theorem, but its examples module still has no named declarations.
+- **Layer 6** has the sunflower lemma and the transversal example.
 
 ## The frontier
 
-- **Named set-pairs examples** — the splittings of an `(a + b)`-set, and the two one-element pairs that separate the symmetric condition from the skew one, are not visible as named declarations. Stating them as named theorems would make the extremal cases checkable from the documentation. The same holds for the two-member family showing that the sunflower lemma's strict inequality is needed.
+- **Named set-pairs examples** — the splittings of an `(a + b)`-set, extremal for both set-pairs theorems, and the two one-element pairs that separate the symmetric condition from the skew one, are still not named declarations. The supporting facts about splittings exist, so what remains is to state the examples as theorems.
+- **The remaining small examples** — the two-member family showing that the sunflower lemma needs its strict inequality is not named, and neither are the three collinear points that attain Blokhuis's bound for `n = 1` or the padded-`L` example for the Alon–Babai–Suzuki hypothesis.
 - **Beyond this roadmap** — the README rules out several natural continuations: the uniform modular Frankl–Wilson theorem, q-analogues for subspaces, the improved sunflower bounds, and applications such as the Frankl–Wilson Ramsey graphs and the Kahn–Kalai counterexample to Borsuk's conjecture. Any of these would need a new roadmap.
