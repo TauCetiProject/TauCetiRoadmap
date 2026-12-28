@@ -53,11 +53,13 @@ Stated targets:
 * the generic degeneration of Brundan–Kleshchev
   (`CyclotomicHeckeAlgebra.nonempty_algEquiv_degenerateCyclotomicHeckeAlgebra`).
 
+Not stated here: the grading of `H^Λ_n` (README §1.5) and everything graded in Layers 2–4, among
+them the Hu–Mathas graded cellular basis and the graded Specht modules. Tau Ceti grades
+`TauCeti.KLR.QuiverHeckeAlgebra` and `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra` for homogeneous
+parameters (the instance `instGradedAlgebra` of each).
+
 Not statable at the pins:
 
-* the grading of `H^Λ_n` (README §1.5) and everything graded in Layers 2–4, among them the
-  Hu–Mathas graded cellular basis and the graded Specht modules: Tau Ceti's
-  `TauCeti.KLR.QuiverHeckeAlgebra` carries no grading;
 * the Jucys–Murphy triangularity of the cellular bases (README §0.4):
   `TauCeti.CellularBasis.IsJucysMurphyFamily` needs a partial order on the standard tableaux of
   each shape, the dominance order of tableaux of README §0.4, which Mathlib and Tau Ceti lack;
@@ -67,7 +69,7 @@ Not statable at the pins:
   decomposition numbers (README Layers 3–4): they lack the integrable module `V(Λ)` of
   KacMoodyPartII §1.2 as a Tau Ceti declaration (KacMoodyPartII's `IrreducibleIntegrable` is in a
   roadmap module, which this file cannot import), and the graded Grothendieck groups of
-  KLRAlgebras §6.2 need the grading of the first item.
+  KLRAlgebras §6.2 need the grading of `H^Λ_n`.
 -/
 
 noncomputable section

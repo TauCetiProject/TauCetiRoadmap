@@ -595,9 +595,10 @@ Already in the libraries and therefore not targets: the continuity of the matrix
 invertible matrix (`continuousAt_matrix_inv`), the closedness of the positive semidefinite cone
 (`isClosed_setOfPred_posSemidef`), and the invariance of the spectrum and of the rank under
 transposition (`Matrix.spectrum_transpose`, `Matrix.rank_transpose`), in Mathlib. Tau Ceti has
-the Riccati map of KalmanFiltering 1.1 with its positivity and monotonicity (listed below), but
-neither Mathlib nor Tau Ceti has the algebraic Riccati equation of control or filtering,
-stabilizability or detectability at the pins.
+the Riccati map of KalmanFiltering 1.1 with its positivity and monotonicity (listed below) and
+states the algebraic Riccati equation as the fixed-point equation of that map, solved by the
+limit of its iterates from zero when they converge (`Matrix.dare_of_tendsto`); neither Mathlib
+nor Tau Ceti has stabilizability or detectability at the pins.
 
 Not treated here: continuous-time linear-quadratic control, the Riccati differential equation and
 the continuous-time algebraic Riccati equation; the Hamiltonian matrix and its invariant subspaces;
