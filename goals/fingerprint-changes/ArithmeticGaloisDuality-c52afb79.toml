@@ -1,0 +1,127 @@
+[[section]]
+key = "ArithmeticGaloisDuality.G"
+from_fp = "f187049dd2f9"
+to_fp = "0d66aa9f50d1"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is two new bullets in layer R02.4's Dependencies citing inputs of the new §§R02.4.9 and R02.4.10; this section's statements, hypotheses and conclusions are unchanged and it loses nothing it rested on."
+
+[[section]]
+key = "ArithmeticGaloisDuality.K"
+from_fp = "0033c18bf244"
+to_fp = "31b2fd919d4e"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is two new bullets in layer R02.4's Dependencies citing inputs of the new §§R02.4.9 and R02.4.10; this section's statements, hypotheses and conclusions are unchanged and it loses nothing it rested on."
+
+[[section]]
+key = "ArithmeticGaloisDuality.LayerR02.4"
+from_fp = "538d484fe090"
+to_fp = "5ce1f5ea5486"
+fp_rule = 1
+kind = "editorial"
+note = "Own text changes only by two Dependencies bullets citing the inputs of the new §§R02.4.9 and R02.4.10; the layer introduction and Examples are unchanged, so nothing more is required and no input is lost."
+
+[[section]]
+key = "ArithmeticGaloisDuality.R02.4.1"
+from_fp = "63709434420e"
+to_fp = "c1ce42bbabf8"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is two new bullets in layer R02.4's Dependencies citing inputs of the new §§R02.4.9 and R02.4.10; this section's statements, hypotheses and conclusions are unchanged and it loses nothing it rested on."
+
+[[section]]
+key = "ArithmeticGaloisDuality.R02.4.2"
+from_fp = "b1439053bf4a"
+to_fp = "a06332dcc61e"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is two new bullets in layer R02.4's Dependencies citing inputs of the new §§R02.4.9 and R02.4.10; this section's statements, hypotheses and conclusions are unchanged and it loses nothing it rested on."
+
+[[section]]
+key = "ArithmeticGaloisDuality.R02.4.3"
+from_fp = "6d163854725a"
+to_fp = "e56d929eb279"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is two new bullets in layer R02.4's Dependencies citing inputs of the new §§R02.4.9 and R02.4.10; this section's statements, hypotheses and conclusions are unchanged and it loses nothing it rested on."
+
+[[section]]
+key = "ArithmeticGaloisDuality.R02.4.4"
+from_fp = "57664eb0b92a"
+to_fp = "0929246e5b1d"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is two new bullets in layer R02.4's Dependencies citing inputs of the new §§R02.4.9 and R02.4.10; this section's statements, hypotheses and conclusions are unchanged and it loses nothing it rested on."
+
+[[section]]
+key = "ArithmeticGaloisDuality.R02.4.5"
+from_fp = "1724e8720c81"
+to_fp = "16bc28314d76"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is two new bullets in layer R02.4's Dependencies citing inputs of the new §§R02.4.9 and R02.4.10; this section's statements, hypotheses and conclusions are unchanged and it loses nothing it rested on."
+
+[[section]]
+key = "ArithmeticGaloisDuality.R02.4.5a"
+from_fp = "03bfa0545cb7"
+to_fp = "1bd1514083d7"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is two new bullets in layer R02.4's Dependencies citing inputs of the new §§R02.4.9 and R02.4.10; this section's statements, hypotheses and conclusions are unchanged and it loses nothing it rested on."
+
+[[section]]
+key = "ArithmeticGaloisDuality.R02.4.5a.1"
+from_fp = "054fc5d98f11"
+to_fp = "0c7f18e4ab98"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is two new bullets in layer R02.4's Dependencies citing inputs of the new §§R02.4.9 and R02.4.10; this section's statements, hypotheses and conclusions are unchanged and it loses nothing it rested on."
+
+[[section]]
+key = "ArithmeticGaloisDuality.R02.4.5a.2"
+from_fp = "ba067ed3cbb8"
+to_fp = "dd843012e99e"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is two new bullets in layer R02.4's Dependencies citing inputs of the new §§R02.4.9 and R02.4.10; this section's statements, hypotheses and conclusions are unchanged and it loses nothing it rested on."
+
+[[section]]
+key = "ArithmeticGaloisDuality.R02.4.5a.3"
+from_fp = "f17e2abed1db"
+to_fp = "a3027770c21b"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is two new bullets in layer R02.4's Dependencies citing inputs of the new §§R02.4.9 and R02.4.10; this section's statements, hypotheses and conclusions are unchanged and it loses nothing it rested on."
+
+[[section]]
+key = "ArithmeticGaloisDuality.R02.4.5b"
+from_fp = "a431f4b00a09"
+to_fp = "0ea842f5bbeb"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is two new bullets in layer R02.4's Dependencies citing inputs of the new §§R02.4.9 and R02.4.10; this section's statements, hypotheses and conclusions are unchanged and it loses nothing it rested on."
+
+[[section]]
+key = "ArithmeticGaloisDuality.R02.4.6"
+from_fp = "5fbae27083ec"
+to_fp = "e94bd9ed9c80"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is two new bullets in layer R02.4's Dependencies citing inputs of the new §§R02.4.9 and R02.4.10; this section's statements, hypotheses and conclusions are unchanged and it loses nothing it rested on."
+
+[[section]]
+key = "ArithmeticGaloisDuality.R02.4.7"
+from_fp = "9a81117572ef"
+to_fp = "026391dfe67d"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is two new bullets in layer R02.4's Dependencies citing inputs of the new §§R02.4.9 and R02.4.10; this section's statements, hypotheses and conclusions are unchanged and it loses nothing it rested on."
+
+[[section]]
+key = "ArithmeticGaloisDuality.R02.4.8"
+from_fp = "e4265e1d7452"
+to_fp = "e44d3b795b73"
+fp_rule = 1
+kind = "editorial"
+note = "The only change from main is two new bullets in layer R02.4's Dependencies citing inputs of the new §§R02.4.9 and R02.4.10; this section's statements, hypotheses and conclusions are unchanged and it loses nothing it rested on."
