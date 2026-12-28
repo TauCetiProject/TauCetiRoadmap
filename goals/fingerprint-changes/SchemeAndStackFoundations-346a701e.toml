@@ -1,0 +1,71 @@
+[[section]]
+key = "SchemeAndStackFoundations.3.1"
+from_fp = "2d680ce02a47"
+to_fp = "d5384bbbcd0e"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: the Layer 3 Dependencies gain the sentence that the new section 3.9 needs JacobianChallenge B.2. This section's text and Lean signatures are unchanged; no hypothesis, conclusion or cited result is added or lost."
+
+[[section]]
+key = "SchemeAndStackFoundations.3.2"
+from_fp = "02401bd16d87"
+to_fp = "fc2612c2ec83"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: the Layer 3 Dependencies gain the sentence that the new section 3.9 needs JacobianChallenge B.2. This section's text and Lean signatures are unchanged; no hypothesis, conclusion or cited result is added or lost."
+
+[[section]]
+key = "SchemeAndStackFoundations.3.3"
+from_fp = "bbf730326221"
+to_fp = "e9734a44aae0"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: the Layer 3 Dependencies gain the sentence that the new section 3.9 needs JacobianChallenge B.2. This section's text and Lean signatures are unchanged; no hypothesis, conclusion or cited result is added or lost."
+
+[[section]]
+key = "SchemeAndStackFoundations.3.4"
+from_fp = "7f99c9828e52"
+to_fp = "4d39dbe9d43b"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: the Layer 3 Dependencies gain the sentence that the new section 3.9 needs JacobianChallenge B.2. This section's text and Lean signatures are unchanged; no hypothesis, conclusion or cited result is added or lost."
+
+[[section]]
+key = "SchemeAndStackFoundations.3.5"
+from_fp = "9acbd2bfe242"
+to_fp = "0dd36ae8f4f8"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: the Layer 3 Dependencies gain the sentence that the new section 3.9 needs JacobianChallenge B.2. This section's text and Lean signatures are unchanged; no hypothesis, conclusion or cited result is added or lost."
+
+[[section]]
+key = "SchemeAndStackFoundations.3.6"
+from_fp = "05f8ef19f16f"
+to_fp = "48048facd722"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: the Layer 3 Dependencies gain the sentence that the new section 3.9 needs JacobianChallenge B.2. This section's text and Lean signatures are unchanged; no hypothesis, conclusion or cited result is added or lost."
+
+[[section]]
+key = "SchemeAndStackFoundations.3.7"
+from_fp = "6f63455c79a2"
+to_fp = "5a97cfdad338"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: the Layer 3 Dependencies gain the sentence that the new section 3.9 needs JacobianChallenge B.2. This section's text and Lean signatures are unchanged; no hypothesis, conclusion or cited result is added or lost."
+
+[[section]]
+key = "SchemeAndStackFoundations.3.8"
+from_fp = "5cd4871e3082"
+to_fp = "170a66030049"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: the Layer 3 Dependencies gain the sentence that the new section 3.9 needs JacobianChallenge B.2. This section's text and Lean signatures are unchanged; no hypothesis, conclusion or cited result is added or lost."
+
+[[section]]
+key = "SchemeAndStackFoundations.Layer3"
+from_fp = "80f2749cda11"
+to_fp = "4df978e58a10"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main to the layer's own text: its Dependencies gain the sentence that the new section 3.9 needs JacobianChallenge B.2. Introduction, conventions and Examples are unchanged; nothing more is required of the layer's own text."
