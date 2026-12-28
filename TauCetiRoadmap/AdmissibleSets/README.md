@@ -453,7 +453,7 @@ Since `α > ω` is a limit, `α ≥ ω·2`, so `L_{max(γ, ω)+n} ⊆ L_α` for 
 
 ### Dependencies
 
-Layer 2 uses Layers 0–1.
+Layer 2 uses Layers 0–1 and TransitiveModelsAndAbsoluteness §1.2.
 
 ## Layer 3: bridges to higher recursion theory
 
@@ -946,7 +946,7 @@ of `T*`.
 
 ### Dependencies
 
-Layer 5 uses Layers 0–1 and 4, and §§3.3–3.4 in §5.4.
+Layer 5 uses Layers 0–1 and 4, and §§3.3–3.4 and HigherRecursionTheory §§4.2, 9.1, 9.3 in §5.4.
 
 ## Layer 6: solid models, prescribed height and Sacks's theorem
 
@@ -1052,8 +1052,8 @@ Route, after Jensen:
    against `β̲ < e`. By §6.2 and `ZF⁻ ⊢ KP` (§6.2), the core is admissible (§6.1) with the
    ordinals of `A`.
 
-*Needs:* Tau Ceti `FirstOrder.Language.ConsistencyProperty.model_existence_omitting`; §§5.2–5.3,
-6.1–6.2.
+*Needs:* Tau Ceti `FirstOrder.Language.ConsistencyProperty.model_existence_omitting`; §§4.1–4.2,
+4.5, 5.2–5.3, 6.1–6.2.
 
 **Checks.**
 
@@ -1234,7 +1234,7 @@ language and the arities, which the atomic diagram omits for empty relations. Ta
 `TauCeti.realize_scottSentence_iff`, `TauCeti.selfStabilizationOrdinal`,
 `TauCeti.selfStabilizationOrdinal_le_internalScottRank`,
 `FirstOrder.Language.BoundedFormulaInf.iInfAlong`, `TauCeti.IndexCoding.ofEncodableWith`;
-§§0.4, 1.4, 2.3, 3.3, 3.5, 4.1, 7.1–7.3.
+§§0.4, 1.4, 2.1, 2.3, 3.3, 3.5, 4.1, 7.1–7.3.
 
 **Checks.**
 
@@ -1260,7 +1260,7 @@ language and the arities, which the atomic diagram omits for empty relations. Ta
 
 ### Dependencies
 
-Layer 7 uses Layers 0–1, 4 and §§3.3, 3.5.
+Layer 7 uses Layers 0–1, 4 and §§2.1, 2.3, 3.3, 3.5.
 
 ## Scope and ownership
 
