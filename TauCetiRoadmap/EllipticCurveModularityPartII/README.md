@@ -6,7 +6,7 @@ The level M₀ is the deletion level: M divided by the primes q that divide M ex
 
 The first theorem, due to Bennett and Siksek, bounds ℓ when a prime is deleted. Let ℓ ≥ 3 be a prime with E[ℓ] irreducible, and let p ≠ ℓ divide M exactly once, with ℓ dividing the exponent of p in Δ. Then ℓ ≤ (√p + 1)^((M₀ + 1)/6). Martin's theorem, that the weight-two newforms of level N with trivial character span a space of dimension g⁺(N) ≤ (N + 1)/12, makes the bound depend on the level alone.
 
-The second theorem realizes E[ℓ] on another curve. Let F♯(N) = (√(μ(N)/6) + 1)^(2g⁺(N)), where μ(N) is the index of Γ₀(N) in SL₂(ℤ). If ℓ ≥ 3 is a prime with E[ℓ] irreducible and ℓ > F♯(M₀), there is an elliptic curve C of conductor exactly M₀ whose ℓ-torsion is isomorphic to that of E as a Galois module. No Serre-weight hypothesis is made. If instead all points of order two of E are rational, for every prime ℓ above a larger threshold H♯(M₀) such a C exists with all its points of order two rational, and E[ℓ] need not be assumed irreducible. These are Kraus's thresholds: at level 11, H♯ is 13 + 4√3, where Bennett and Siksek's statement has 169.
+The second theorem realizes E[ℓ] on another curve. Let F♯(N) = (√(μ(N)/6) + 1)^(2g⁺(N)), where μ(N) is the index of Γ₀(N) in SL₂(ℤ). If ℓ ≥ 3 is a prime with E[ℓ] irreducible and ℓ > F♯(M₀), there is an elliptic curve C of conductor exactly M₀ whose ℓ-torsion is isomorphic to that of E as a Galois module. No Serre-weight hypothesis is made. If instead all points of order two of E are rational, for every prime ℓ above a larger threshold H♯(M₀) such a C exists with all its points of order two rational, and E[ℓ] need not be assumed irreducible. These are Kraus's thresholds, which Bennett and Siksek restate: at level 11, H♯ is 13 + 4√3, where the majorant without square roots (§1.8) is 169.
 
 The third theorem gives that irreducibility. If all points of order two of E are rational, E[ℓ] is irreducible, and even absolutely irreducible, for every prime ℓ ≥ 5. With one rational point of order two the same holds for every prime ℓ ≥ 11, and 11 cannot be lowered to 7. A reducible E[ℓ] would give E, or a curve isogenous to it, an isogeny defined over ℚ with cyclic kernel of order 2ℓ or 4ℓ. The Mazur–Kenku classification, proved here, excludes this: every rational cyclic isogeny has degree in {1, …, 19, 21, 25, 27, 37, 43, 67, 163}.
 
@@ -153,7 +153,7 @@ The API supplies the following facts.
 
 ### 1.8 Sharp thresholds and numerical majorants
 
-Prove F♯(N)≤F_K(N), G♯(N)≤G_K(N), hence H♯(N)≤H_K(N), for N>0, where F_K=(μ(N)/6+1)^(2g⁺(N)), G_K=(μ(lcm(N,4))/6+1)² and H_K=max(F_K,G_K). For μ(N)≥6 this follows from √x≤x at x≥1. The remaining levels N=1,2,3 have g⁺=0; also μ(lcm(N,4))≥6 for every positive N. The sharp realization targets remain stronger than realization under the majorants (Kraus, equations (7)–(9), pp. 1143–1144, for F♯, G♯ and H♯; [BS](#references), §2, p. 360, definitions of F, G and H, for the majorants written here F_K, G_K and H_K).
+Prove F♯(N)≤F_K(N), G♯(N)≤G_K(N), hence H♯(N)≤H_K(N), for N>0, where F_K=(μ(N)/6+1)^(2g⁺(N)), G_K=(μ(lcm(N,4))/6+1)² and H_K=max(F_K,G_K). For μ(N)≥6 this follows from √x≤x at x≥1. The remaining levels N=1,2,3 have g⁺=0; also μ(lcm(N,4))≥6 for every positive N. The sharp realization targets remain stronger than realization under the majorants (Kraus, equations (7)–(9), pp. 1143–1144, and [BS](#references), §2, p. 360, definitions of F, G and H, both for F♯, G♯ and H♯; F_K, G_K and H_K are the majorants formed from these by dropping the square roots).
 
 **Checks.**
 
@@ -545,7 +545,7 @@ A reducible E[ℓ] gives a forbidden 2ℓ-isogeny on E. Upgrade to absolute irre
 
 ### 5.6 Full rational two-torsion realization at the deletion level
 
-State `deletion_level_full_two_realization`: let E/ℚ be an elliptic curve with full rational 2-torsion, ℓ a prime, and M₀=`deletionLevel E ℓ`. If ℓ>H♯(M₀), there is an elliptic curve C/ℚ with full rational 2-torsion, of conductor exactly M₀, with C[ℓ]≅E[ℓ] as Galois modules; the conductor is read as in §3.4. Neither ℓ≥5 nor irreducibility of E[ℓ] is a hypothesis: the first follows from H♯(M₀)≥4 (§1.7), the second from §5.4. ([BS](#references), §2, Theorem 4, p. 360, stated there with the majorant H_K of §1.8 and with irreducibility of E[ℓ] assumed; the route is [Kraus](#references), §3.3, pp. 1145–1146, run at level M₀.)
+State `deletion_level_full_two_realization`: let E/ℚ be an elliptic curve with full rational 2-torsion, ℓ a prime, and M₀=`deletionLevel E ℓ`. If ℓ>H♯(M₀), there is an elliptic curve C/ℚ with full rational 2-torsion, of conductor exactly M₀, with C[ℓ]≅E[ℓ] as Galois modules; the conductor is read as in §3.4. Neither ℓ≥5 nor irreducibility of E[ℓ] is a hypothesis: the first follows from H♯(M₀)≥4 (§1.7), the second from §5.4. ([BS](#references), §2, Theorem 4, p. 360, stated there with the same threshold, its H being H♯, and with irreducibility of E[ℓ] assumed; the route is [Kraus](#references), §3.3, pp. 1145–1146, run at level M₀.)
 
 *Needs:* §§1.6–1.7; §3.4; §§4.3, 4.5 and 4.6; §5.1 for the predicate; §5.4 for irreducibility only; elliptic-modularity, deletion-level-lowering, coefficient-bound, newform-quotient and newform-residual-representation contracts; EllipticCurves Layer 4 for the reduction of two-torsion at odd primes of good reduction.
 
@@ -557,7 +557,7 @@ When the Serre weight of E[ℓ] is 2 and M₀=N(E[ℓ]), §4.7 is the case of th
 
 - On y²+xy+y=x³+x²−10x−10 (15a1), the two-division cubic is 4x³+5x²−38x−39=(x+1)(x−3)(4x+13), so E has full rational 2-torsion; Δ=3⁴·5⁴ with c₄=481 coprime to it, so M=15 and M₀=15 at every prime ℓ≥5. With μ(15)=24, g⁺(15)=1 and μ(60)=144, F♯(15)=9 and G♯(15)=H♯(15)=25+4√6≈34.80, so the theorem applies from ℓ=37 on, with C=E.
 - For 11a1 at ℓ=23, M₀=11, H♯(11)=13+4√3≈19.93<23 and E[23] is irreducible (the discriminant −4 of x²+2x+2 is a nonsquare modulo 23). Every elliptic curve of conductor 11 has a₃=−1, hence #C(𝔽₃)=5 is odd and C has no rational point of order two: without full rational 2-torsion of E the conclusion fails.
-- At M₀=11 the primes ℓ=7, 11, 13, 17, 19 satisfy ℓ>F♯(11)=3+2√2 but not ℓ>H♯(11); §3.4 applies to them and this theorem does not. The prime ℓ=23 satisfies ℓ>H♯(11) but not ℓ>H_K(11)=169, the threshold of the source statement.
+- At M₀=11 the primes ℓ=7, 11, 13, 17, 19 satisfy ℓ>F♯(11)=3+2√2 but not ℓ>H♯(11); §3.4 applies to them and this theorem does not. The prime ℓ=23 satisfies ℓ>H♯(11) but not ℓ>H_K(11)=169, so the theorem under the majorant of §1.8 would not reach it.
 - At ℓ=3 the hypothesis fails for every E, since H♯(M₀)≥4; there §5.4 gives no irreducibility, because a cyclic 12-isogeny is permitted by §5.0b.
 
 ### Examples

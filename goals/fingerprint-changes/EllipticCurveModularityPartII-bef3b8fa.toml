@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "EllipticCurveModularityPartII"
+kind = "editorial"
+fp_rule = 1
+sections = 66
+digest = "bef3b8fa6bef9d86be80ad53a1fe331b2427dea6d3d51a70b6a12e74efd7d54e"
+note = "Four sentences attributed to Bennett and Siksek the majorants without square roots; their F, G and H are the sharp thresholds. The summary, the citation of 1.8, the citation of 5.6 and the third check of 5.6 now say so. No statement, hypothesis, target or check value changes; the other sections change only through the summary, which is part of every fingerprint."
