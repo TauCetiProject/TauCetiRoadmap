@@ -1226,7 +1226,7 @@ theorem exists_omega1CKRel_eq {α : Ordinal.{0}} (hω : Ordinal.omega0 < α)
     ∃ a : Set ℕ, omega1CKRel a = α := by
   sorry
 
-/-- §6.5: **admissible boundedness** (Barwise §VII.3). A theory that is `Σ` on a countable
+/-- §6.5: **admissible boundedness** (Barwise §III.7). A theory that is `Σ` on a countable
 admissible set `A`, in an admissible language, and has models in which the relation `R` is
 well-founded of every rank below `o(A)`, has a model in which `R` is ill-founded. -/
 theorem exists_model_not_wellFounded {L : FirstOrder.Language.{u, v}} {A : ZFSet.{0}}

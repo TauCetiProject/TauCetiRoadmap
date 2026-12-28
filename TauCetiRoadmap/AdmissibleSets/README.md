@@ -1095,7 +1095,8 @@ are unbounded in `ω₁`.
 Prove, for `A` countable admissible, an admissible language with a binary relation symbol `≺`,
 and `T` whose sentences all have codes in `A` and with `code '' T` `Σ` on `A`: if for every
 `β < o(A)` the theory `T` has a model in which `≺` is well-founded of rank at least `β`, then `T`
-has a model in which `≺` is ill-founded (Barwise §VII.3).
+has a model in which `≺` is ill-founded (Barwise §III.7; §VII.3 treats
+arbitrary fragments).
 
 Route. Form the theory of `EpsLang A` with the first further constant `(2, 0)` of §6.2, written
 `M̲`, the membership diagram, `ZF⁻`,
@@ -1401,7 +1402,7 @@ Outside this roadmap:
 | §6.2 `ZF⁻`, names | Jensen Ch. 0 (p. 1); Ch. 2 (pp. 19, 24), Lemma 9 (p. 24) |
 | §6.3 prescribed height | Jensen Ch. 2, Lemma 11 (pp. 24–26) |
 | §6.4 Sacks's theorem | Jensen Ch. 2, Lemma 10 (pp. 24–25); Sacks 1976 |
-| §6.5 boundedness | Barwise §VII.3 |
+| §6.5 boundedness | Barwise §III.7 |
 | §§7.2–7.3 Nadel's bound | Barwise §VII.7; Nadel 1974 |
 | §7.4 Scott sentences, relative Nadel bound | Montalbán Thm VI.15; Marker Thm 11.17 (p. 142) |
 
