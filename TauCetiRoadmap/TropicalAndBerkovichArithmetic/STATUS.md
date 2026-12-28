@@ -1,60 +1,66 @@
-<!--tauceti-status:v1 {"roadmap":"TropicalAndBerkovichArithmetic","to_sha":"59c6e4584d9d4582b7963d3556b436844110024f","ts":"2026-12-21T12:28:37Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"§0.12 Banach-ring category, §§0.15a–0.17 amalgamation/colimits/weighted affinoids, §§0.19–0.23 beyond affine, §0.25 idempotents, §0.27 onward","state":"partial"},{"id":"Layer 1","remaining":"only Gauss points centred at 0 exist; off-centre Gauss points, discs, P¹, point types, paths and annuli remain","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"}],"readme_sha":"1613718e569b03bc215954385f9c18d4994ca79746b600a80625897bfb711d90","roadmap":"TropicalAndBerkovichArithmetic","to_sha":"59c6e4584d9d4582b7963d3556b436844110024f"}-->
+<!--tauceti-status:v1 {"roadmap":"TropicalAndBerkovichArithmetic","to_sha":"28c6021624fd8a34249cc749e8da87bafa2424b2","ts":"2026-12-27T11:34:56Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"§0.12, pushouts, §0.17 affinoids, §§0.20–0.21 sheaves/atlases, §0.23, clopen→idempotent in §0.25, uniform units and §§0.28–0.31, finite étale part of §0.32","state":"partial"},{"id":"Layer 1","remaining":"only Gauss points centred at 0; off-centre Gauss points, discs, P¹ compactness, point types, paths and annuli remain","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"}],"readme_sha":"1613718e569b03bc215954385f9c18d4994ca79746b600a80625897bfb711d90","roadmap":"TropicalAndBerkovichArithmetic","to_sha":"28c6021624fd8a34249cc749e8da87bafa2424b2"}-->
 # Status: TropicalAndBerkovichArithmetic
 
-This file documents the status of the TropicalAndBerkovichArithmetic roadmap up until `59c6e45` (2026-12-21T12:28:37Z). There may have been subsequent updates.
+This file documents the status of the TropicalAndBerkovichArithmetic roadmap up until `28c6021` (2026-12-27T11:34:56Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Layer 0's spectral theory is substantially in place: compactness, nonemptiness, Berkovich's spectral formula, the unit criterion, completed residue fields, the Gelfand transform and the archimedean field classification. Rational domains and analytification exist only in their affine, presentation-free form, and the Banach-ring category, colimits, hybrid spaces and adic comparisons are not begun. Of the geometric layers, only Layer 1 has a foothold, the Gauss points of the affine line. Layers 2–7 are untouched.
+**At a glance.** Layer 0's spectral theory is broadly in place: compactness, nonemptiness, the spectral formula, the unit criterion, residue fields, the Gelfand transform, archimedean fields, filtered colimits and residue-field detection of surjectivity. The idempotent correspondence and the adic comparisons are only partly there, and the Banach-ring category, pushouts, affinoid algebras and analytic structure sheaves have not been started. Layer 1 has only Gauss points centred at 0. Layers 2–7 are untouched.
 
 ### Named results
 
-- **Ostrowski's theorem for complete archimedean fields.** A complete normed field with ‖2‖ > 1 is ℝ or ℂ with the usual absolute value raised to a unique power 0 < α ≤ 1 ([`NormedField.existsUnique_rpow_ringEquiv_real_or_complex`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Field/Archimedean.html#NormedField.existsUnique_rpow_ringEquiv_real_or_complex)).
-- **Nonemptiness of the Berkovich spectrum.** Every nontrivial normed commutative ring has a point in M(A) ([`TauCeti.Spectrum.instNonempty`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Ring/BerkovichSpectrum/SpectralFormula.html#TauCeti.Spectrum.instNonempty)). For seminormed rings, M(A) is nonempty exactly when ‖1‖ ≠ 0 ([`TauCeti.Spectrum.nonempty_iff_norm_one_ne_zero`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Ring/BerkovichSpectrum/SpectralFormula.html#TauCeti.Spectrum.nonempty_iff_norm_one_ne_zero)).
-- **Berkovich's spectral formula.** The spectral seminorm lim‖aⁿ‖^(1/n) is the supremum of x(a) over M(A), and the supremum is attained ([`TauCeti.Spectrum.smoothingFun_eq_sSup`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Ring/BerkovichSpectrum/SpectralFormula.html#TauCeti.Spectrum.smoothingFun_eq_sSup)).
+- **Berkovich's spectral formula.** The spectral seminorm lim‖aⁿ‖^(1/n) is the maximum of x(a) over M(A), and the maximum is attained ([`TauCeti.Spectrum.smoothingFun_eq_sSup`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Ring/BerkovichSpectrum/SpectralFormula.html#TauCeti.Spectrum.smoothingFun_eq_sSup)).
 - **The unit criterion.** An element is a unit exactly when every point of the spectrum is positive on it ([`TauCeti.Spectrum.isUnit_iff`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Ring/BerkovichSpectrum/Units.html#TauCeti.Spectrum.isUnit_iff)).
-- **Berkovich's picture of M(ℤ).** Every point of the spectrum of ℤ lies on the archimedean branch |·|^t or on one of the p-adic branches ([`TauCeti.Spectrum.Int.exists_eq_archimedean_or_exists_eq_padic`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Ring/BerkovichSpectrum/Int.html#TauCeti.Spectrum.Int.exists_eq_archimedean_or_exists_eq_padic)). As a consequence, M(ℤ) is [path-connected](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Ring/BerkovichSpectrum/Int.html#TauCeti.Spectrum.Int.instPathConnectedSpace).
+- **Ostrowski's theorem for complete archimedean fields.** A complete normed field with ‖2‖ > 1 is ℝ or ℂ with the usual absolute value raised to a unique power 0 < α ≤ 1 ([`NormedField.existsUnique_rpow_ringEquiv_real_or_complex`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Field/Archimedean.html#NormedField.existsUnique_rpow_ringEquiv_real_or_complex)).
+- **Surjectivity is detected on residue fields.** Over a commutative Banach ring, a linear map onto a finitely generated module is surjective exactly when it is surjective after base change to every H(x) ([`LinearMap.surjective_iff_forall_surjective_baseChange_berkovichResidueField`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Ring/BerkovichSpectrum/Surjectivity.html#LinearMap.surjective_iff_forall_surjective_baseChange_berkovichResidueField)).
+- **The spectrum of a filtered colimit.** For a directed system along norm-decreasing maps, the spectrum of the completed direct limit is the inverse limit of the spectra ([`TauCeti.Spectrum.completionDirectLimitHomeomorph`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Ring/BerkovichSpectrum/DirectLimit.html#TauCeti.Spectrum.completionDirectLimitHomeomorph)).
 
 ### Notable definitions and infrastructure
 
-- **The Berkovich spectrum** ([`TauCeti.Spectrum`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Ring/BerkovichSpectrum.html#TauCeti.Spectrum)). It is a compact Hausdorff space of norm-dominated multiplicative seminorms, with a completion homeomorphism and pullback along bounded maps.
-- **Completed residue fields** ([`MulRingSeminorm.ResidueField`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Unbundled/MulRingSeminorm/ResidueField.html#MulRingSeminorm.ResidueField)). They come with their [universal property](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Unbundled/MulRingSeminorm/ResidueField.html#MulRingSeminorm.residueFieldLift) and [isometric functoriality](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Unbundled/MulRingSeminorm/ResidueField.html#MulRingSeminorm.residueFieldMap).
-- **Affine analytification** ([`TauCeti.AffineAnalytification`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Ring/BerkovichSpectrum/Analytification.html#TauCeti.AffineAnalytification)). This is (Spec A/k)^an over a seminormed base. It is Hausdorff and locally compact for finitely generated A. Principal opens are open embeddings, and the [fibre over a base point](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Ring/BerkovichSpectrum/Analytification.html#TauCeti.AffineAnalytification.fiberHomeomorph) is identified with a base change to the residue field.
+- **The Berkovich spectrum** ([`TauCeti.Spectrum`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Ring/BerkovichSpectrum.html#TauCeti.Spectrum)) is the compact Hausdorff space of norm-dominated multiplicative seminorms. It comes with pullback along bounded maps and is invariant under completion and under [uniform completion](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Ring/BerkovichSpectrum/SpectralCompletion.html#TauCeti.SpectralCompletion.spectrumHomeomorph).
+- **Analytification of schemes** ([`TauCeti.SchemeAnalytification`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Ring/BerkovichSpectrum/SchemeAnalytification.html#TauCeti.SchemeAnalytification)) is (X/k)^an for a scheme X over a seminormed base k, as a topological space. Its points are pairs of a scheme point and a seminorm. It is functorial and [Hausdorff for separated X](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Ring/BerkovichSpectrum/SchemeAnalytification.html#TauCeti.SchemeAnalytification.instT2Space), locally compact for X locally of finite type, and its fibres over M(k) are identified with base changes. It goes beyond the affine case.
+- **The map to the adic spectrum** M(A) → Spa(A, A⁺) is [injective](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/AdicSpace/Spa/Berkovich.html#TauCeti.Spectrum.toSpa_injective) when some unit has a constant value c < 1 on M(A). It is the start of the Berkovich–adic comparisons.
 
 ### Roadmap coverage
 
 **Layer 0 is partial.** The following are done:
-- §§0.1–0.11, the basic topology of M(A);
-- §0.13, nonemptiness;
-- §0.14, the unit criterion and spectral maximum;
-- §0.15, residue fields, in the general normed form; the affinoid comparison was not found;
-- §0.24, the uniform Gelfand representation: the transform is [an isometry exactly for power-multiplicative norms](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Ring/BerkovichSpectrum/GelfandTransform.html#TauCeti.Spectrum.isometry_gelfandTransform_iff);
-- §0.26, archimedean fields.
+- §§0.1–0.11, 0.13, 0.14, 0.24 and 0.26;
+- §0.15, residue fields;
+- the filtered-colimit half of §0.16;
+- the module half of §0.32;
+- the rational-trace and encircling part of §0.29.
 
-Two sections are partial. For §0.19, rational subsets of M(A) are in place: they are closed, they form a neighbourhood basis, and every open cover has a finite rational refinement ([`TauCeti.Spectrum.nhds_basis_isRationalSubset`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Ring/BerkovichSpectrum/Rational.html#TauCeti.Spectrum.nhds_basis_isRationalSubset)). Their representing algebras A{r⁻¹T}/(gTᵢ−fᵢ) are not. §0.22 covers affine schemes only, with no gluing.
+The following are partial:
+- §0.15a: only the nonarchimedean amalgamation over a nontrivially normed base exists ([`TauCeti.exists_isometry_isAlgClosed`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Field/Amalgamation.html#TauCeti.exists_isometry_isAlgClosed)), with no trivial or archimedean case.
+- §0.19: rational subsets exist, but their representing algebras do not.
+- §0.22: the topological analytification exists, but compactness for proper X, scalar extension and GAGA do not.
+- §0.25: only injectivity of idempotents into clopen subsets.
+- §0.27: only the value identity x(z) = c and the analytic-field case.
+- §0.28: only the injective map to Spa.
 
-No declarations realising the following were found:
-- the seminormed Banach-ring category (§0.12);
-- field amalgamation (§0.15a) and contractive colimits (§0.16);
-- weighted-radius affinoid algebras (§0.17); the tree's affinoid algebras are quotients of unit-radius Tate algebras;
-- the affinoid structure sheaf and analytic atlases (§§0.20–0.21);
-- hybrid spaces (§0.23);
-- idempotents and clopen subsets (§0.25);
-- uniform units (§0.27);
-- the adic comparisons (§§0.28–0.32).
+No declarations were found for the following:
+- §0.12, the normalized Banach-ring category;
+- pushouts and general colimits;
+- §0.17, weighted affinoids;
+- §§0.20–0.21, structure sheaf and atlases;
+- §0.23, hybrid spaces;
+- §§0.30–0.31.
 
-**Layer 1 is partial only in the barest sense.** The Gauss points of radius r centred at 0 exist ([`TauCeti.AffineAnalytification.gaussPoint`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Ring/BerkovichSpectrum/Analytification.html#TauCeti.AffineAnalytification.gaussPoint)). Off-centre Gauss points, discs, P¹, point types, paths and annuli do not.
+**Layer 1 is partial.** Only the Gauss points of radius r centred at 0 exist ([`TauCeti.AffineAnalytification.gaussPoint`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Ring/BerkovichSpectrum/Analytification.html#TauCeti.AffineAnalytification.gaussPoint)).
 
-**Layers 2–7 are untouched:** skeleta, metric-graph Riemann–Roch and specialization, tropicalization, faithful tropicalization, local heights and uniformization. The tree has weight-initial forms of multivariate polynomials, but nothing yet tropicalizes a subscheme of a torus.
+**Layers 2–7 are untouched.** The searches found no skeleta, metric graphs, tropicalization, model measures or Schottky uniformization.
 
 ## The frontier
 
-- **Idempotents and clopen subsets (§0.25).** Its prerequisites, the unit criterion (§0.14) and the uniform Gelfand representation (§0.24), have both landed. What remains is the bijection between idempotents and clopen subsets of M(A).
-- **Seminormed Banach rings (§0.12).** What remains is separated completion with its universal property for contractive maps, and the comparison with the native normed carrier when ‖1‖ ≤ 1. It gates contractive colimits (§0.16) and uniform units (§0.27).
-- **Weighted affinoid algebras and rational representing algebras (§§0.17, 0.19).** Rational subsets of M(A) exist. What is missing is K{r⁻¹T} at arbitrary radii as Banach quotients, and the identification of rational domains with A{r⁻¹T}/(gTᵢ−fᵢ). They depend on RestrictedPowerSeries and AlgebraicModuliForArithmeticGeometry §7.10.2.
-- **The analytic line (§1.1 with §0.22).** The remaining pieces are Gauss points ζ(a,r) with the criterion ζ(a,r) = ζ(b,s) ⇔ r = s and |a−b| ≤ r, closed discs as affinoid domains, and gluing two charts into P¹.
-- **Isometric field amalgamation (§0.15a).** Its archimedean route was meant to use §0.26, which is now proved. The nonarchimedean route still needs the real-valued refinement of the valuation amalgamation from AdicSpacesPartII §R0.7.
+- **Idempotents and clopen subsets (§0.25).** What remains is that every clopen subset of M(A) is cut out by an idempotent. That is the Newton-lifting and Laurent-gluing argument, and the uniform completion it starts from now exists.
+- **Uniform units and the rank-one adic quotient (§§0.27–0.28).** The value identity for uniform units and the injective map to Spa are in place. What remains:
+  - defining the uniform-unit hierarchy and characterizing trivial spectrum;
+  - the homeomorphism with the normalized spectrum;
+  - the maximal Hausdorff quotient Spa → M(A), which needs DiamondsAndVStacks §D5.13.
+- **Pushouts and the Banach-ring category (§§0.12, 0.16).** Filtered colimits are done. What remains is the completed ℓ¹ tensor product as pushout, with spectrum surjecting onto the fibre product. That needs §0.15a in the trivial and archimedean cases.
+- **The analytic line (§1.1).** Scheme analytification now provides a carrier for P¹ᵃⁿ. Still missing are Gauss points ζ(a,r) with the criterion ζ(a,r) = ζ(b,s) ⇔ r = s and |a−b| ≤ r, discs as affinoid domains (blocked on §0.17), and compactness of P¹ᵃⁿ.
+- **Finite étale surjectivity (§0.32).** What remains is that M(B) → M(A) is surjective for faithfully finite étale B, and open under uniform-unit hypotheses. Openness needs the Hausdorff localizations of §0.29.
