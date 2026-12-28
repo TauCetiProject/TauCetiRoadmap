@@ -7107,7 +7107,7 @@ of sets or of groups `𝒢`, as morphisms of sheaves of sets or of groups. Prove
   isomorphism of δ-functors that is the identity in degree 0; the same holds for the
   iterated-cokernel form of the resolution, Tau Ceti's `CategoryTheory.NatTrans.resolution` of `η`
   (`CategoryTheory.NatTrans.quasiIso_toResolution_app`).
-- *etaleGodement_groups*: for a sheaf of groups `𝒢` (for instance `GL_I(O_X)` or `𝔾_m`), a
+- *etaleGodement_groups*: for a sheaf of groups `𝒢` (for instance `GL_r(O_X)` or `𝔾_m`), a
   1-cocycle of the Godement object of `𝒢`, a section `g` of `G²(𝒢)` over an étale `U → X` with
   `d¹g = d⁰g · d²g`, is étale-locally a coboundary `g = d⁰h · (d¹h)⁻¹` with `h` a section of
   `G(𝒢)`.
@@ -10720,6 +10720,15 @@ FlatCohomologyOfHenselianAndCompleteRings §§1.2 and 1.5 import that resolution
 CrystallineCohomologyPartII §1.5 uses part (i) of the flattening of §4.12a over reduced affine
 Noetherian bases with several irreducible components, and AdicCoefficientsAndComparisonsPartII §0.6
 takes both parts of §4.12a at their stated generality.
+
+RankGapsOnThickCrosses uses the direct images along affine and finite locally free morphisms of
+§0.33 in its §§2.5, 6.2 and 6.3, the diagonal of a universally injective morphism (§0.34) in its
+§3.2, Frobenius on line bundles, thickenings and fibres (§0.35) in its §§1.3, 1.4, 4.1, 4.2, 6.2
+and 6.3, the étale direct images along integral morphisms and their geometric lifts (§2.27) in its
+Conventions and its §§2.5 and 2.8, the Godement cochains on the small étale site (§2.28) in its
+§§2.1–2.3, 2.7 and 2.10, the divisor sequences and Euler characteristics along nilpotent ideals
+(§2.29) in its §§1.2, 3.2, 5.1, 5.2, 6.3 and 7.2, and the Euler characteristics of generically
+bijective maps (§2.30) in its §7.2.
 
 ## Scope and ownership
 
