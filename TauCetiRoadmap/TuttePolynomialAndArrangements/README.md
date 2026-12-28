@@ -923,7 +923,7 @@ log-concavity, and the four colour theorem.
 - `TauCeti/Combinatorics/Matroid/TuttePolynomial.lean`: `Matroid.tuttePolynomial` and the three
   recursions of 1.2. `TauCeti/Combinatorics/SimpleGraph/Connectivity/Connected.lean`:
   `SimpleGraph.numComponents`; 4.1.
-  `TauCeti/Combinatorics/SimpleGraph/Coloring/ChromaticPolynomial.lean`:
+  `TauCeti/Combinatorics/SimpleGraph/Coloring/ChromaticPolynomial/Basic.lean`:
   `SimpleGraph.chromaticPolynomial`, `SimpleGraph.eval_chromaticPolynomial`; 4.2.
 
 ### From TauCetiRoadmap.MobiusFunctionsOfLattices

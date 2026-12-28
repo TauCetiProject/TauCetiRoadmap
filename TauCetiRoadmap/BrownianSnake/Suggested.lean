@@ -1,6 +1,6 @@
 import Mathlib
 import TauCeti.Topology.PathSpace.Moore
-import TauCeti.Probability.RandomField.GaussianField
+import TauCeti.Probability.RandomField.GaussianField.Basic
 import TauCeti.Probability.Process.Kolmogorov.Basic
 import TauCeti.Probability.Process.Kolmogorov.Chentsov
 import TauCeti.Probability.Process.PathLaw.Continuous

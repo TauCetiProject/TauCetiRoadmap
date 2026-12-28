@@ -1,6 +1,6 @@
 import Mathlib
 import TauCeti.Combinatorics.Matroid.TuttePolynomial
-import TauCeti.Combinatorics.SimpleGraph.Coloring.ChromaticPolynomial
+import TauCeti.Combinatorics.SimpleGraph.Coloring.ChromaticPolynomial.Basic
 import TauCeti.RepresentationTheory.Quiver.Acyclic.Basic
 import TauCeti.RepresentationTheory.Quiver.Zigzag.Orientation
 
