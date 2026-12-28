@@ -559,8 +559,7 @@ laws of `tiny` from those of `jet` T1; (c)–(f) T1.
 
 *Needs:* AbelianDualityAndLifting 1.1 (groups over a base, tangent modules); CrystalsAndSyntomicWindows 2.3
 (tangent maps and tangent bases); CrystalsAndSyntomicWindowsPartII 1.1 (the logarithmic derivative along a
-derivation, for the clause (f) only); NeronModelsAndSemistableAbelianVarietiesPartII §1.1;
-ReductiveGroupsPartII §RG2.0.3 (the name *congruence subgroup* in (c), for the name only); Mathlib
+derivation, for the clause (f) only); NeronModelsAndSemistableAbelianVarietiesPartII §1.1; Mathlib
 `DualNumber`, `DualNumber.lift`, `Derivation`, `IsRegular`, `Ideal.Quotient.mk`.
 
 ### Examples
@@ -572,8 +571,8 @@ ReductiveGroupsPartII §RG2.0.3 (the name *congruence subgroup* in (c), for the 
 
 2.2 uses AbelianDualityAndLifting 1.1(a), AbelianDualityAndLifting 1.1(g),
 CrystalsAndSyntomicWindows 2.3(a), CrystalsAndSyntomicWindows 2.3(g),
-CrystalsAndSyntomicWindowsPartII 1.1(c)–(e) (for (f)), NeronModelsAndSemistableAbelianVarietiesPartII
-§1.1 (the home of (a)) and ReductiveGroupsPartII §RG2.0.3 (for the name *congruence subgroup* in (c)).
+CrystalsAndSyntomicWindowsPartII 1.1(c)–(e) (for (f)) and NeronModelsAndSemistableAbelianVarietiesPartII
+§1.1 (the home of (a)).
 
 ## Layer 3: Coordinates of universal vector extensions
 
@@ -1048,10 +1047,6 @@ scheme `A` closed in `ℙ^ι_K`, with the coordinates as the `s_j`.
 §1.1: for `B → C` surjective and `A′ → C` finite, `Spec(B ×_C A′)` is the finite-pinching geometric square,
 and for a Ferrand square compatible maps to a target induce a unique map from the pushout.
 
-### From TauCetiRoadmap.ReductiveGroupsPartII
-
-§RG2.0.3: the name *congruence subgroup* for the kernel of reduction of integral points, used in 2.2(c).
-
 ### From TauCetiRoadmap.HeightsRationalPointsAndObstructions
 
 §1.15b (formal identity charts: étale identity coordinates identify the points of a smooth commutative group
@@ -1100,11 +1095,14 @@ completeness relative to a subring above, and, for `p` prime, its clause (b).
 Status: (i) is stated as the formal library states it and
 is proved there; (iii) for `F = O_X` is the step from which the library derives (i), and for a general `F` it
 is the library's statement for modules over the chart rings of `ℙ^ι` over `R`, read on `X` through the
-reduction to the chart rings; the route of §F1.19 is an outline of the library's (T2) (OAI26lib,
+reduction to the chart rings; the route of §F1.19 is an outline of the library's (T2), except for the
+Noetherianity of the dagger rings of rings of finite type over `ℤ`, which it takes from §F1.5 at a prime `p`
+and reduces to that case at the other `p`, while the library proves it at every `p` by one argument (OAI26lib,
 WeakCompletion/ChartGAGA.lean: Local, Cocycle, Local.Compatible, Comparison, Glues, Theorem;
 WeakCompletion/WeakUniversalityProof.lean: gaga; WeakCompletion/ProjectiveComparison.lean, AffineRule.lean,
 Regions.lean, ReadRule.lean, CechLow.lean, DaggerBox.lean, LowMonomial.lean, TwistAcyclic.lean
-(Enhanced.acyclic, the acyclicity for modules), Noetherian.lean (DagFinite.flat_unit, the flatness);
+(Enhanced.acyclic, the acyclicity for modules), Noetherian.lean (DaggerRing.noetherian, through stage, the
+library's argument for Noetherianity; DagFinite.flat_unit, the flatness);
 NumberTheory/Transcendence/PeriodRelations/MonskyWashnitzer/Scaling/Monomials.lean and Scaling/Resolution.lean;
 NumberTheory/Transcendence/Geo/Cx/Basic.lean).
 

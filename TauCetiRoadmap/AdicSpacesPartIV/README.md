@@ -6501,9 +6501,27 @@ generated over `R` by a finite set `Y`, the image `D` of the extension `(B[Y])�
 weakly complete, as a quotient of `(B[Y])†`, and contains the images of `Y` and of `R` (the two extensions
 of `B → C†` to `B†` agree); the extension `C† → D` of `C → D`, followed by `D ⊆ C†`, is the identity of
 `C†` by uniqueness, so `C† = D` is a quotient of `(B[Y])†`, dagger-finite at `p`, hence noetherian with
-weakly complete quotients;
-for the other values of `p` the same holds with noetherianity of `B†` obtained from the faithful
-flatness of the `p`-adic completion of `B` over it. *Reduction to the chart rings.* On an affine `U_S`
+weakly complete quotients. The same argument holds at every other `p` once `B†` is noetherian with `p`
+in its Jacobson radical for every `B` of finite type over `ℤ`. The second property holds at every `p`:
+for `r ∈ B†` the sequence `(rⁿ)` has linear growth, and its sum is inverse to `1 − pr`, as
+`(1 − pr)(1 + pr + ⋯ + p^(n−1)r^(n−1)) = 1 − pⁿrⁿ` and `B†` is weakly complete. Noetherianity reduces to
+the prime case. At `p = 0`, `B† = B`, and at `p = 1`, `B† = 0`. For `p = q^h` with `q` prime the
+`p`-adic and `q`-adic completions of `B` agree, and the dagger rings at `p` and at `q` are one subring of
+it: a sequence `(x_n)` of linear growth at `p` gives the sequence at `q` with `x_n` in place `hn` and `0`
+elsewhere, and a sequence `(y_m)` at `q` gives the sequence `(Σ_(j<h) q^j y_(hn+j))_n` at `p`, of linear
+growth for the set of products of at most `h` elements of `s`; in both cases the two series define one
+element of the completion. For `p = p₁p₂` with `p₁`, `p₂` coprime, the `p`-adic completion of `B` is the
+product of the `p₁`-adic and the `p₂`-adic ones (Chinese remainders), and `B†` at `p` is the product of
+the dagger rings at `p₁` and at `p₂`. A sequence `(x_n)` at `p` gives `(p₂ⁿx_n)` at `p₁` and `(p₁ⁿx_n)` at
+`p₂`, with the same partial sums. Conversely, let `σ_n` and `τ_n` be the partial sums of sequences of
+linear growth at `p₁` and at `p₂`, and `ε_n` integers with `ε_n ≡ 1` modulo `p₁ⁿ` and `ε_n ≡ 0` modulo
+`p₂ⁿ`; the elements `ε_n σ_n + (1 − ε_n) τ_n`, which are `≡ σ_n` modulo `p₁ⁿ` and `≡ τ_n` modulo `p₂ⁿ`,
+are the partial sums of a sequence of linear growth at `p`. Indeed, compute them with the terms of the
+two sequences lifted to integer polynomials (of degree at most `m + 1` for the `m`-th term) in
+variables for the elements of `s`, the union of the two finite sets: the difference between the
+elements at `n + 1` and at `n` is divisible by `p₁ⁿ` and by `p₂ⁿ`, hence by `pⁿ`, with a quotient of
+degree at most `n + 1`. So for `p ≥ 2`, `B†` is a finite product of dagger rings of `B` at primes, each
+noetherian. *Reduction to the chart rings.* On an affine `U_S`
 the natural functions of points over all rings are the elements of `O(U_S)`, and those over the rings
 weakly complete at `p` are the elements of `O(U_S)†` (the extension property at
 `O(U_S) → O(U_S)†`), so local functions and chart 1-cocycles are Čech cochains of the two complexes of
@@ -6521,8 +6539,8 @@ dagger rings `C_S†`; the acyclicity is proved for every such module and applie
 Ceti `AlgebraicGeometry.Proj.eventually_exists_epi_free_tensor_twistingSheaf`), so it is resolved by such
 sums. The short exact sequences stay exact after the tensor products because `A → A†` is flat for `A` of
 finite type over a dagger-finite ring: `A` and `A†` are noetherian and the `p`-adic completion of `A`,
-which is that of `A†`, is flat over `A` (Mathlib `AdicCompletion.flat_of_isNoetherian`) and faithfully
-flat over `A†`, `p` lying in the Jacobson radical of `A†` (Tau Ceti
+which is that of `A†`, is flat over `A` and over `A†` (Mathlib `AdicCompletion.flat_of_isNoetherian`,
+applied to each), hence faithfully flat over `A†`, `p` lying in the Jacobson radical of `A†` (Tau Ceti
 `AdicCompletion.faithfullyFlat_of_le_jacobson`). A descending induction on the cohomological degree
 starts above the number of charts. *Negative twists.* For `O(−m)` the monomials of the chart rings are
 divided into those with a nonnegative exponent in a chosen variable, one piece for each variable, and
@@ -6696,6 +6714,10 @@ Local equations fix the differentials of the logarithmic complex and of the comp
 complex on wedges of exact forms and logarithmic coordinate forms. The compact one differentiates
 the boundary product as well as the coefficient, so its connection contains the term
 `d(t₁⋯tᵣ)`.
+
+CrystalsAndSyntomicWindowsPartIII §1.1 uses §F1.19, its clauses (i) and (ii), in step (c): over a ring
+map from the base to a ring dagger-finite at `p`, every probe of an abelian scheme is H¹-surjective for
+the rings weakly complete at `p`.
 
 ## Scope and ownership
 
