@@ -7,20 +7,24 @@ Without splitness of the simple unit, that coefficient is
 `dimₖ End(S) / dimₖ End(1) = dim_End(1) End(S)`. Thus nonsplit simples give weak diagonal
 weights, and scalar extension can split simples and create new simple classes.
 
-The endpoint is [EGNO] §4.16. Over a perfect field of characteristic different from two, a
+Over a perfect field of characteristic different from two, a
 finite semisimple rigid linear tensor category with split unit and exactly two simple classes
 `1, X`, satisfying `[X]² = n[1]`, has `n = 4ᵐ` and `dimₖ End(X) = n`.
 Every `4ᵐ` occurs over a suitable characteristic-zero field; over a number field or `ℝ`, exactly
 `n = 1` and `n = 4` occur. The classification uses the central division algebra `End(X)`, its
 Brauer class of order dividing two, and the two associator classes after algebraic closure.
 
+BasedRingsAndFusionGradings supplies the finite ordinary-ring comparisons, while
+SemisimpleAlgebras supplies division algebras and splitting theory. TemperleyLieb supplies
+additive monoidal envelopes; RealSurfacePeriodIndex and BorelRegulators supply the general
+Brauer prime-support and number-field inputs.
+
 Layers 0–1 specify weak based rings and nonsplit Grothendieck data. Layer 2 constructs scalar
 extension and finite semisimple Deligne products over perfect fields. Layer 3 constructs and
 classifies the rank-two categories. Layer 4 supplies their arithmetic restrictions and examples.
 
-Etingof–Gelaki [EG] supplies the classification statements; [EGNO] §4.16 is the book-level endpoint.
 
-## Conventions and scope
+## Conventions
 
 - A finite semisimple `k`-linear category is abelian, has finite-dimensional Hom spaces and
   finitely many simple isomorphism classes, and every object is a finite sum of simples.
@@ -185,6 +189,13 @@ RepresentationTheory/SemisimpleAlgebras Layer 2 for finite semisimple algebra mo
 FiniteTensorAndExactModuleCategories §0.1 for the progenerator proof pattern only.
 Source: [EG] §3.1; [EGNO] §4.16. The perfect-field product is an explicit target here.
 
+The scalar-Hom construction is also specified in
+[TensorGroupActionsAndEquivariantization §5.1](https://github.com/TauCetiProject/TauCetiRoadmap/pull/7931).
+There it is used for a finite Galois extension and semilinear descent; the extension `k → K`
+here is arbitrary. Neither separability nor a split unit is required for the scalar-Hom
+construction or its additive universal property. Perfectness, or separability of the simple
+endomorphism algebras, enters the semisimplicity assertion.
+
 ### 2.2 Splitting a simple object
 
 For perfect `k` and a finite separable extension splitting `End(S)`, relate the decomposition of
@@ -197,6 +208,15 @@ simple endomorphism algebras; arbitrary scalar extension need not preserve semis
 RepresentationTheory/SemisimpleAlgebras §§4.1–4.3, 6.2;
 Mathlib `FiniteDimensional`, `Algebra.IsSeparable`, `IsGalois`.
 Source: [EG] §3.1 and the proof of Theorem 4.3; [EGNO] §4.16.
+
+For a finite Galois splitting field `L/k`, compare the simple-orbit formula with
+[TensorGroupActionsAndEquivariantization §5.5(c)](https://github.com/TauCetiProject/TauCetiRoadmap/pull/7931).
+Writing `S_L = m · ⊕_{T ∈ O} T`, the split case has `End(T) = L` and
+`L ⊗ₖ End(S) ≅ ∏_{T ∈ O} M_m(L)`, so `dimₖ End(S) = |O| m²`. In the general
+descent formula there, `m = ind(Δ) / ind(D)`, with `D` the endomorphism division algebra
+of an `L`-simple and `Δ` that of the descended simple; only the split case has `ind(D) = 1`.
+For a finite separable splitting extension which is not Galois, make the orbit comparison
+in a finite Galois closure. These comparisons impose no new characteristic restriction.
 
 ### 2.3 Grothendieck data under scalar extension
 
@@ -242,8 +262,14 @@ equivalence with vector spaces. Supply compatible associator/descent data, prove
 and rigidity, and prove independence of splitting choices. The simple classes are `1, X`,
 with `End(X) ≃ₖ Q` and `X² = (dimₖ Q)·1`. Prove equivalence classification and, for `Q = k`,
 recover both pointed categories.
-The general `C₂` converse over a perfect field of characteristic different from two is a
-target of 3.2–3.3, supported by [EG] Example 3.11 and Theorem 4.3.
+Over an algebraically closed field `K` of characteristic different from two, every fusion
+category with split simple unit, simple classes `1, Z` and `Z² = 1` is equivalent to exactly
+one of `Vec_{C₂}` and `Vec_{C₂}^ω`, where `ω` represents the nontrivial associator class
+([EG] §4.2.1, arXiv v2, p. 14). Choose a skeleton and normalize the unit constraints. The
+remaining associator is a normalized 3-cocycle; the pentagon at `(g,g,g,g)` gives
+`ω(g,g,g)² = 1`, and normalized 3-coboundaries have value one at `(g,g,g)`. Thus the two
+signs are the complete invariant in every characteristic different from two. This supplies
+the pointed converse used by 3.3, including positive characteristic.
 ConcreteFusionCategories §0.1 supplies the characteristic-zero comparison over an
 algebraically closed field; it does not supply the positive-characteristic case.
 
@@ -258,9 +284,8 @@ Every categorification of `R_n` is equivalent to exactly one `D_Q^±`, modulo al
 of the division representative and the associator class. Marked and unmarked equivalence classes
 coincide, since `R_n` has no nontrivial based automorphism. Describe tensor autoequivalences
 separately; equality of equivalence classes does not assert triviality of autoequivalences.
-Keep the converse over every perfect field of characteristic different from two, including
-positive characteristic, as the target here; use ConcreteFusionCategories §0.1 only for the
-characteristic-zero comparison.
+The classification is over every perfect field of characteristic different from two,
+including positive characteristic, using the pointed converse of 3.2.
 
 *Needs:* 3.1–3.2; RepresentationTheory/SemisimpleAlgebras §6.1 for unique division
 representatives; ConcreteFusionCategories §0.1 for the characteristic-zero comparison.
@@ -324,30 +349,68 @@ Source: [EG] Theorem 4.3(v).
 - Matrix algebras have the same Brauer class as their division representative but cannot be
   a simple object's endomorphism division algebra unless their matrix size is one.
 
-## Supplier contracts and downstream boundaries
+## Scope and ownership
 
-- BasedRingsAndFusionGradings §§0.1, 0.3 supply the finite ordinary-ring and dual-positive
-  comparisons; this roadmap supplies weak weights and the finite unital symmetry proof.
-- Mathlib's Schur declarations supply invertibility and the division-ring instance.
-  `TauCeti.IsFiniteSemisimpleCategory` supplies decompositions;
-  `TauCeti.SimpleClasses`, `TauCeti.simpleMultiplicities`, `TauCeti.SplitK0` and
-  `TauCeti.fusionCoeff` supply the split interfaces to generalize and compare.
-- SemisimpleAlgebras Layer 2 supplies Wedderburn decomposition, §§4.1–4.4 scalar extensions,
-  §6.1 division representatives, §6.2 splitting, and §6.4 the real Brauer group.
-- PivotalSpherical §8.1 supplies pointed construction; ConcreteFusionCategories §0.1
-  supplies converse classification over an algebraically closed field of characteristic zero.
-  The general `C₂` converse over perfect fields of characteristic different from two is
-  owned by 3.2–3.3 here, with [EG] Example 3.11 and Theorem 4.3 as sources.
-- Tau Ceti's `Mat_` and `Karoubi` monoidal/preadditive/rigid instances and their monoidal
-  embeddings supply the envelope structures. TemperleyLieb §§7.1, 8.1 supplies monoidal
-  linear lifts and extension along these envelopes; Layer 2 supplies the new scalar-Hom
-  category, scalar restriction, tower comparisons and finite semisimple product.
-- RealSurfacePeriodIndex §0.12 supplies general period–index prime support;
-  BorelRegulators §§3.1–3.2 supply the number-field restriction and its converse examples.
-- PresentationsOfMonoidalCategories keeps the split F- and R-matrix theory. Nonsplit
-  presentations need bimodules over the endomorphism division algebras.
-- TensorMoritaAndCentres and FusionExtensionsAndBrauerPicard can consume Layer 2 for
-  changing fields; arbitrary nonabelian-cohomological forms are outside this roadmap.
+Layers 0–1 develop weak weights and nonsplit Grothendieck data, with finite ordinary-ring
+comparisons supplied by BasedRingsAndFusionGradings. Layer 2 retains arbitrary field extension,
+perfect-field finite algebra models and Deligne products, including noncentral endomorphism
+algebras and nonsimple external products. Sections 3.2–3.3 retain the full perfect-field
+classification in characteristic different from two. The general period–index theorem remains
+with RealSurfacePeriodIndex; §4.1 owns only its two-power consequence.
+
+TensorGroupActionsAndEquivariantization §§5.1 and 5.5(c), specified in
+[pull request #7931](https://github.com/TauCetiProject/TauCetiRoadmap/pull/7931), are the comparison
+for finite Galois semilinear actions and simple-orbit descent. The comparisons in §§2.1–2.2
+separate the arbitrary-extension construction from its finite Galois specialization and
+separate split from nonsplit multiplicities.
+
+PresentationsOfMonoidalCategories keeps the split F- and R-matrix theory. Nonsplit presentations
+need bimodules over the endomorphism division algebras. TensorMoritaAndCentres and
+FusionExtensionsAndBrauerPicard can consume Layer 2 for changing fields;
+arbitrary nonabelian-cohomological forms are outside this roadmap.
+
+## Exact supplier contracts
+
+### From BasedRingsAndFusionGradings
+
+Sections 0.1 and 0.3 supply the finite ordinary-ring and dual-positive comparisons;
+this roadmap supplies weak weights and the finite unital symmetry proof.
+
+### From Mathlib and Tau Ceti
+
+Mathlib's Schur declarations supply invertibility and the division-ring instance.
+`TauCeti.IsFiniteSemisimpleCategory` supplies decompositions; `TauCeti.SimpleClasses`,
+`TauCeti.simpleMultiplicities`, `TauCeti.SplitK0` and `TauCeti.fusionCoeff` supply the split
+interfaces to generalize and compare. Tau Ceti's `Mat_` and `Karoubi`
+monoidal/preadditive/rigid instances and their monoidal embeddings supply the envelope structures.
+
+### From RepresentationTheory/SemisimpleAlgebras
+
+Layer 2 supplies Wedderburn decomposition, §§4.1–4.4 scalar extensions, §6.1 division
+representatives, §6.2 splitting, and §6.4 the real Brauer group.
+
+### From FiniteTensorAndExactModuleCategories
+
+Section 0.1 supplies the progenerator proof pattern for the perfect-field algebra model in §2.1.
+Its algebraically closed simple-product statements are not used for nonsplit external products.
+
+### From TemperleyLieb
+
+Sections 7.1 and 8.1 supply monoidal linear lifts and extension along the additive and Karoubi
+envelopes. The scalar-Hom and restriction-of-scalars universal property in §2.1 is distinct
+from that existing envelope extension property.
+
+### From PivotalSpherical and ConcreteFusionCategories
+
+PivotalSpherical §8.1 supplies pointed construction and cohomologous-cocycle equivalence.
+ConcreteFusionCategories §0.1 supplies the converse over an algebraically closed field of
+characteristic zero. Section 3.2 states the pointed `C₂` converse over algebraically closed
+fields of characteristic different from two; §3.3 uses it for the perfect-field classification.
+
+### From RealSurfacePeriodIndex and BorelRegulators
+
+RealSurfacePeriodIndex §0.12 supplies general period–index prime support;
+BorelRegulators §§3.1–3.2 supply the number-field restriction and its converse examples.
 
 ## References
 
