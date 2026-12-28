@@ -454,8 +454,8 @@ It follows from the joint law, `assemble_enrich` and `map_evenRestrict`.
 - **The enrichment must stay in the conclusion.** Let every top set carry the same fair bit `B`,
   with trivial lower colours.
   - The kernel returning `1 - B`, read off the reservoir, reproduces the law of the array, so
-    it satisfies the sampled form. The lower colours must be trivial: if grade zero also carried
-    `B`, the assembled array would pair `B` with `1 - B` and the sampled form would fail too.
+    it satisfies the sampled form. If grade zero also carried `B`, the assembled array would pair
+    `B` with `1 - B` and the sampled form would fail too.
   - It fails the joint law, which pairs `B` with `B`.
 - For the i.i.d. uniform array, the joint law is the product of the law of the enrichment and the
   i.i.d. uniform law.
