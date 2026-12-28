@@ -1365,7 +1365,8 @@ and 3.5 and NeronModelsAndHeights §2.2.
   the conclusion of 5.12; that roadmap proves them through the theorem of Kato and Trihan (its §§5.3 and
   10.7 (c)), and the link to 4.10 is provenance.
 - The other parts of the family name this part as the place where their objects meet the formula:
-  FunctionFieldLeadingTerms (the class of the sign of its §1.5 (b), proved in 3.9), NeronModelsAndHeights
+  FunctionFieldLeadingTerms (the class of the sign of its §1.5 (b), proved in 3.9 given (R₀) over every
+  prime field), NeronModelsAndHeights
   (Néron models and volumes in 5.12 (g), (h)), NeronModelsAndHeightsPartII (the height, the local setup and
   heights on proper models in 5.12 (d), (f)) and AbelianDualityAndLifting (coverage and duals in 5.12 (b),
   (e)).
