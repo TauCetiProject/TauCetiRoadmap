@@ -808,6 +808,9 @@ short exact, and `f : I → J` a map, such that `m ∘ u = p ∘ a`, `t ∘ p = 
     δ_L(δ_bot x) = −δ_top(δ_R(f x))   in H^(i+2)(A),
 
 the connecting maps being those of the short exact sequences named. The case used is `𝒜` the abelian groups.
+For `J = I`, `f = id` and the middle row short exact, this is Tau Ceti's
+`HomologicalComplex.HomologySequence.δ_comp_δ_eq_neg`, with the same sign; the looms of (c) take for `f` the
+map `dot z ∘ a : I → 𝔾_a`.
 
 **(b) Unwinds and shuttles.** For `x ∈ X(U_p)`, an extension `D` of `B` at `x` (AbelianDualityAndLifting
 3.6(d)) is the extension `0 → 𝔾_m → D.G → Y → 0` cut out of `B` over `{x} × Y`, with fibre coordinate `D.ink` in
@@ -1205,7 +1208,9 @@ whistle (2.6); the grid lemma, unwinds, shuttles, looms and the loom formula (3.
 characters and the two watches (3.8); the test at `p` and the instance of the duality class (3.9); and the test
 at `p` and the duality theorem without class arguments (3.12). The specialization criterion of 1.1(f) and the
 grid lemma of 3.7(a) are general statements, about étale sheaves on a locally noetherian scheme and about
-complexes in an abelian category; they are stated here, where their first use is.
+complexes in an abelian category; they are stated here, where their first use is. Tau Ceti has the grid lemma
+for `J = I`, `f = id` and the middle row short exact (From Tau Ceti, below); 3.7(a) keeps the map `f`, which
+the looms use.
 
 What it leaves to named roadmaps, by section, as the contracts below record:
 
@@ -1276,6 +1281,10 @@ coefficients, and does not plan flat duality on curves (Milne, III, Theorem 8.2)
   (1.1(h)).
 - `AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_succ_of_isAffine`: quasi-coherent cohomology of an
   affine scheme vanishes in positive degrees (1.2(b)).
+- `HomologicalComplex.HomologySequence.δ_comp_δ_eq_neg`: for a `3 × 3` diagram of complexes in an abelian
+  category whose rows and columns are short exact, the connecting map of the bottom row followed by that of the
+  left column is minus the connecting map of the right column followed by that of the top row; the case `J = I`,
+  `f = id` of 3.7(a), with the same sign.
 
 ### From TauCetiRoadmap.AbelianDualityOnTori
 

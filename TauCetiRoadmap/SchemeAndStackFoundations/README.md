@@ -11226,6 +11226,9 @@ for §1.1a.
   course notes v6.10 (2024-11-11); Chapter 2, Proposition 2.42 to Remark 2.47, pp. 52–53.
 - Milne CA 2020: J. S. Milne, [*A Primer of Commutative Algebra*](https://www.jmilne.org/math/xnotes/CA.pdf),
   v4.03 (2020); Theorem 8.1 and Remark 8.4, pp. 34–35.
+- Tate 1968: J. Tate, *Residues of differentials on curves*, Ann. Sci. École Norm. Sup. (4) 1 (1968),
+  149–159, https://doi.org/10.24033/asens.1162; Section 3, Theorem 3 and its Corollary (p. 155), and
+  Section 4, Theorem 5 (p. 158) and its Corollary (p. 159), for §3.9.
 - The Tau Ceti roadmaps cited by name are those of https://github.com/TauCetiProject/TauCetiRoadmap.
 - BC22: Alexis Bouthier and Kęstutis Česnavičius, *Torsors on loop groups and the Hitchin
   fibration*, arXiv:1908.07480v4, preprint pagination, https://arxiv.org/pdf/1908.07480v4.
