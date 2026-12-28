@@ -4,7 +4,8 @@
 Its faces are its exposed subsets, the empty set and the polytope itself included; ordered by
 inclusion they form the face lattice, and the numbers `f_k` of `k`-dimensional faces form the
 `f`-vector. This roadmap builds the combinatorial theory of polytopes on Mathlib's `IsExposed`,
-`extremePoints` and `convexHull`, for polytopes in any finite-dimensional real normed space.
+`extremePoints` and `convexHull` and on the face theory of convex polyhedra in Tau Ceti, for
+polytopes in any finite-dimensional real normed space.
 
 The main results are these.
 
@@ -78,41 +79,38 @@ Layer 3 simplicial and simple polytopes and the upper bound theorem.
 
 ### 1.1 Vertices and faces
 
-`IsConvexPolytope.faces_spec`: for a polytope `P`, the vertex set is finite and equals the set of
-exposed points; `P` is the convex hull of its vertices; every face `F` is
-`convexHull ℝ (F ∩ vert P)`; `faces P` is finite; and every face of a face of `P` is a face of
-`P`. [Upstreaming.]
+`IsConvexPolytope.faces_spec`: for a polytope `P`, `P` is a convex polyhedron in the sense of
+Tau Ceti's `TauCeti.IsConvexPolyhedron`; the vertex set is finite and equals the set of exposed
+points; `P` is the convex hull of its vertices; every face `F` is `convexHull ℝ (F ∩ vert P)`;
+`faces P` is finite; and every face of a face of `P` is a face of `P` ([Z], Lemma 2.23,
+Propositions 2.25, 2.26 and Corollary 2.27). [Upstreaming.]
 
-Route. Ziegler [Z], Lemma 2.23 (a face `{a ≤ α}`-section of `conv S` is the hull of the points of
-`S` on the hyperplane), Proposition 2.25 (an inclusion-minimal spanning subset consists of
-exposed points, by separating `p` from `conv (V \ {p})`), Proposition 2.26 (a face of a face: add
-a small multiple of the second inequality) and Corollary 2.27. Finiteness follows: a face is
-determined by the vertices it contains. Write `S` for a finite set with `convexHull ℝ S = P`.
+This section is the interface between convex hulls of finite sets and the face theory of convex
+polyhedra in the pinned Tau Ceti; each conclusion is a short combination of pinned declarations.
 
-*Needs:* Mathlib `IsExposed`, `IsExposed.eq_inter_halfSpace`, `IsExposed.isExtreme`,
+Route. Write `P = convexHull ℝ S` with `S` finite. Then `P` is a convex polyhedron
+(`Set.Finite.isConvexPolyhedron_convexHull`) and compact (`Set.Finite.isCompact_convexHull`).
+The vertices lie in `S` (`extremePoints_convexHull_subset`), so they are finitely many. An exposed
+point is extreme (`exposedPoints_subset_extremePoints`); conversely, for a vertex `v` the singleton
+`{v}` is a convex extreme subset (`isExtreme_singleton`), hence exposed in the polyhedron `P`
+(`IsExtreme.isExposed_of_isConvexPolyhedron`), so `v` is an exposed point
+(`mem_exposedPoints_iff_exposed_singleton`). Minkowski's theorem for the compact convex set `P`
+(`IsCompact.convexHull_extremePoints`) gives `convexHull ℝ (vert P) = P`. A face `F` is compact
+and convex (`IsExposed.isCompact`, `IsExposed.convex`), so Minkowski's theorem for `F` gives
+`F = convexHull ℝ (vert F)`, and `vert F = F ∩ vert P` because `F` is an extreme subset of `P`
+(`IsExposed.isExtreme`, `IsExtreme.extremePoints_eq`). Finiteness of `faces P` is
+`TauCeti.IsConvexPolyhedron.finite_setOf_isExposed`, and a face of a face is a face by
+`IsExposed.trans_of_isConvexPolyhedron`. (Proved here.)
+
+*Needs:* Mathlib `IsExposed`, `IsExposed.isExtreme`, `IsExposed.isCompact`, `IsExposed.convex`,
+`IsExtreme.extremePoints_eq`, `isExtreme_singleton`, `convex_singleton`, `convex_convexHull`,
 `extremePoints_convexHull_subset`, `exposedPoints_subset_extremePoints`,
-`mem_exposedPoints_iff_exposed_singleton`, `Set.Finite.isCompact_convexHull`,
-`geometric_hahn_banach_point_closed`, `convexHull_mono`.
+`mem_exposedPoints_iff_exposed_singleton`, `Set.Finite.isCompact_convexHull`; Tau Ceti
+`TauCeti.IsConvexPolyhedron`, `Set.Finite.isConvexPolyhedron_convexHull`,
+`TauCeti.IsConvexPolyhedron.finite_setOf_isExposed`, `IsExtreme.isExposed_of_isConvexPolyhedron`,
+`IsExposed.trans_of_isConvexPolyhedron`, `IsCompact.convexHull_extremePoints`.
 
-### 1.2 The graded face lattice and the diamond property
-
-`IsConvexPolytope.face_graded`: on `Face P` a strict inclusion strictly raises `faceRank`, a cover
-raises it by exactly one, and an inclusion `F ⊆ G` with `faceRank G = faceRank F + 2` has exactly
-two faces strictly between. [Upstreaming.]
-
-Route. [Z] Theorem 2.36 (faces of `P` inside a face `F` are the faces of `F`, and a proper face has
-smaller dimension; a gap of two in dimension is filled by induction through 1.3), Theorem 2.43 (the
-interval `[∅, F]` is the face lattice of `F` itself, by 1.1; for a nonempty face `G ⊊ F` the
-interval `[G, F]` is the face lattice of a polytope of dimension `dim F - dim G - 1`, by 1.3 at a
-vertex of `G` and induction on `dim G`; and `[F, F]` is the one-element face lattice of `∅`) and
-Corollary 2.44 (the diamond property: by 2.43 an interval of length two is the face lattice of a
-segment, which has exactly two vertices).
-Meets are intersections (Mathlib's `IsExposed.inter`).
-
-*Needs:* 1.1, 1.3; Mathlib `IsExposed.mono`, `IsExposed.inter`, `vectorSpan_mono`,
-`Submodule.finrank_mono`, `CovBy`.
-
-### 1.3 Vertex figures
+### 1.2 Vertex figures
 
 `IsConvexPolytope.vertexFigure_faces`: each vertex `v` is separated from the other vertices by a
 hyperplane `{l = c}` with `c < l v`; for every such hyperplane the section `Q = P ∩ {l = c}` is a
@@ -126,16 +124,36 @@ At a point `P = {v}` the section is `∅` and the statement reduces to `{v} ↦ 
 
 *Needs:* 1.1; Mathlib `geometric_hahn_banach_point_closed`, `Convex.convexHull_eq`.
 
+### 1.3 The graded face lattice and the diamond property
+
+`IsConvexPolytope.face_graded`: on `Face P` a strict inclusion strictly raises `faceRank`, a cover
+raises it by exactly one, and an inclusion `F ⊆ G` with `faceRank G = faceRank F + 2` has exactly
+two faces strictly between. [Upstreaming.]
+
+Route. [Z] Theorem 2.36 (faces of `P` inside a face `F` are the faces of `F`, by 1.1; a face
+`G ⊊ F` has smaller rank: if `G` is nonempty it has smaller dimension, and if `G = ∅` its rank is
+`0 < faceRank F`; a gap of two in rank is filled by induction through 1.2), Theorem 2.43 (the
+interval `[∅, F]` is the face lattice of `F` itself, by 1.1; for a nonempty face `G ⊊ F` the
+interval `[G, F]` is the face lattice of a polytope of dimension `dim F - dim G - 1`, by 1.2 at a
+vertex of `G` and induction on `dim G`; and `[F, F]` is the one-element face lattice of `∅`) and
+Corollary 2.44 (the diamond property: by 2.43 an interval of length two is the face lattice of a
+segment, which has exactly two vertices).
+Meets are intersections (Mathlib's `IsExposed.inter`).
+
+*Needs:* 1.1, 1.2; Mathlib `IsExposed.mono`, `IsExposed.inter`, `vectorSpan_mono`,
+`Submodule.finrank_mono`, `CovBy`.
+
 ### Examples
 
-- The square `[0,1]²` has the faces `∅`, four vertices, four edges and itself; the interval from
-  a vertex to the square contains two edges (1.2).
-- A vertex figure of the `3`-cube at a vertex is a triangle (1.3), and one of the octahedron
+- A vertex figure of the `3`-cube at a vertex is a triangle (1.2), and one of the octahedron
   `conv {±e₁, ±e₂, ±e₃}` is a square.
+- The square `[0,1]²` has the faces `∅`, four vertices, four edges and itself; the interval from
+  a vertex to the square contains two edges (1.3).
 
 ### Dependencies
 
-Mathlib only.
+§1.1 uses Mathlib and the face theory of convex polyhedra in the pinned Tau Ceti; §1.2 uses §1.1,
+and §1.3 uses §§1.1–1.2; both also use Mathlib.
 
 ## Layer 2: the Euler relation, angles and three dimensions
 
@@ -189,14 +207,14 @@ Route. By Mathlib's `IncidenceAlgebra.mu_apply` and induction on the rank differ
 between `F` and `G` are the faces of the polytope `G` containing `F` (1.1 and Mathlib's
 `IsExposed.mono`). If `F = ∅`, the sum is `1 - ∑_{k ≤ dim G} (-1)^k f_k(G)`, which is `0` by 2.1.
 If `F ≠ ∅`, take a vertex `v` of `F` (1.1) and a vertex figure `Q = G ∩ {l = c}` of `G` at `v`
-(1.3): `H ↦ H ∩ {l = c}` maps the faces of `G` through `v` bijectively onto the faces of `Q`,
+(1.2): `H ↦ H ∩ {l = c}` maps the faces of `G` through `v` bijectively onto the faces of `Q`,
 lowering the rank by one, and it preserves and reflects inclusion (if
 `H ∩ {l = c} ⊆ H' ∩ {l = c}`, the face `H ∩ H'` through `v`, by Mathlib's `IsExposed.inter`, has
-the same section as `H`, so `H ∩ H' = H` by the uniqueness in 1.3). It carries the faces between
+the same section as `H`, so `H ∩ H' = H` by the uniqueness in 1.2). It carries the faces between
 `F` and `G` onto the faces of `Q` containing `F ∩ {l = c}`, whose rank is `faceRank F - 1`, and
 changes every sign, so the sum vanishes by induction. (Proved here.)
 
-*Needs:* 1.1, 1.3, 2.1; Mathlib `IsExposed.mono`, `IsExposed.inter`, `IncidenceAlgebra.mu_apply`,
+*Needs:* 1.1, 1.2, 2.1; Mathlib `IsExposed.mono`, `IsExposed.inter`, `IncidenceAlgebra.mu_apply`,
 `IncidenceAlgebra.mu_eq_neg_sum_Ico_of_ne`.
 
 ### 2.3 Face numbers of 3-polytopes
@@ -211,9 +229,9 @@ simplicial and `f_0 = 2 f_2 - 4` exactly when `P` is simple. [New.]
 - Square pyramid `(5, 8, 5)`: `8 < 9` and `5 < 6` both ways; neither simplicial nor simple.
 
 Route. [Z], Corollary 3.59: each facet is a polygon with at least three edges, and each edge lies in
-exactly two facets (1.2), so `3 f_2 ≤ 2 f_1`, with equality exactly when every facet is a triangle,
+exactly two facets (1.3), so `3 f_2 ≤ 2 f_1`, with equality exactly when every facet is a triangle,
 that is, `P` is simplicial. Dually each vertex lies in at least three edges (its vertex figure,
-1.3, is a polygon) and each edge has two vertices, so `3 f_0 ≤ 2 f_1`, with equality exactly when
+1.2, is a polygon) and each edge has two vertices, so `3 f_0 ≤ 2 f_1`, with equality exactly when
 `P` is simple. With `f_0 - f_1 + f_2 = 2` (2.1) the four bounds and the equality cases follow by
 linear arithmetic. (Proved here.)
 
@@ -262,9 +280,9 @@ Route. Pak [P], Theorem 25.3. Exchange the sums: the total defect is
 `2π f_0 - ∑_F ∑_{v ∈ F} interiorAngle F v`, the inner sums over the vertices of the facet `F`,
 which are the vertices of `P` in `F` (1.1). By 2.4 this is `2π f_0 - π ∑_F (k_F - 2)` with `k_F`
 the number of vertices of `F`. As each polygon has as many edges as vertices and each edge lies in
-exactly two facets (1.2), `∑_F k_F = 2 f_1`, so the total is `2π (f_0 - f_1 + f_2) = 4π` by 2.1.
+exactly two facets (1.3), `∑_F k_F = 2 f_1`, so the total is `2π (f_0 - f_1 + f_2) = 4π` by 2.1.
 
-*Needs:* 1.1, 1.2, 2.1, 2.4.
+*Needs:* 1.1, 1.3, 2.1, 2.4.
 
 ### Examples
 
@@ -289,13 +307,30 @@ simplicial polytopes.]
 
 Route. The empty face has the empty family of vertices, which is affinely independent, and its
 only subset spans `∅`, a face of rank `0` (Mathlib's `isExposed_empty`); this covers a point
-`P = {v}`, whose only proper face is `∅` and which has no facet. A nonempty proper face lies in a
-facet ([Z], Corollary 2.45: every face is the intersection of the facets containing it, and a
-nonempty proper face lies in at least one), a simplex; by [Z], Lemma 2.41 the
-faces of a simplex are the hulls of the subsets of its vertices, with rank `|S|` by
-`AffineIndependent.finrank_vectorSpan`, and faces of faces are faces (1.1). (Proved here.)
+`P = {v}`, whose only proper face is `∅` and which has no facet. A nonempty proper face `F` lies
+in a facet ([Z], Corollary 2.45), by the pinned facet theory of polyhedra: a point `x` of the
+relative interior of `F` (`Set.Nonempty.intrinsicInterior`) lies in the relative frontier of `P`
+(`IsExposed.subset_intrinsicFrontier`, as `F ≠ P`), so the polyhedron `P` of 1.1 has an exposed
+`G ∋ x` with `finrank ℝ (vectorSpan ℝ G) + 1 = finrank ℝ (vectorSpan ℝ P)`
+(`TauCeti.IsConvexPolyhedron.exists_facet_of_mem_intrinsicFrontier`). As faces are the exposed
+subsets and `faceDim` is `finrank ℝ (vectorSpan ℝ ·)`, this with `x ∈ G` is `IsFacet P G`.
+And `F ⊆ G`: `G ∩ F` is exposed in `F` (`IsExposed.inter_of_subset`) and contains the relative
+interior point `x`, so it is `F` (`IsExposed.eq_of_mem_intrinsicInterior`). By 1.1 the facet `G`
+is the hull of its vertices, which are affinely independent as `P` is simplicial, and the vertices
+`F ∩ vert P` of `F` are among them, hence affinely independent. For a subset `S` of the vertices
+of `F`, `convexHull ℝ S` is a convex extreme subset of `G`
+(`AffineIndependent.isExtreme_convexHull_inter`), and `G` is a polyhedron
+(`AffineIndependent.isConvexPolyhedron_convexHull`), so `convexHull ℝ S` is exposed in `G`
+(`IsExtreme.isExposed_of_isConvexPolyhedron`; [Z], Lemma 2.41), hence a face of `P` (1.1), with
+rank `|S|` by `AffineIndependent.finrank_vectorSpan`. (Proved here.)
 
-*Needs:* 1.1, 1.2; Mathlib `isExposed_empty`, `AffineIndependent.finrank_vectorSpan`.
+*Needs:* 1.1, 1.3; Mathlib `isExposed_empty`, `Set.Nonempty.intrinsicInterior`,
+`convex_convexHull`, `AffineIndependent.finrank_vectorSpan`; Tau Ceti
+`IsExposed.subset_intrinsicFrontier`, `IsExposed.inter_of_subset`,
+`IsExposed.eq_of_mem_intrinsicInterior`,
+`TauCeti.IsConvexPolyhedron.exists_facet_of_mem_intrinsicFrontier`,
+`AffineIndependent.isExtreme_convexHull_inter`, `AffineIndependent.isConvexPolyhedron_convexHull`,
+`IsExtreme.isExposed_of_isConvexPolyhedron`.
 
 ### 3.2 Dehn–Sommerville equations for simplicial polytopes
 
@@ -306,15 +341,18 @@ PaperLib proves the polar-dual statement for compact simple H-polytopes, see 3.3
 - Octahedron `h = (1, 3, 3, 1)`; `4`-cross-polytope `(1, 4, 6, 4, 1)`; pentagon `(1, 3, 1)`.
 - `d = 0`, a point: `h = (1)`. `∅` (`d = 0`): `h_0 = 1`, trivially symmetric.
 
-Route. Build the instances on `Face P`: finite by 1.1, `⊥ = ∅`, `⊤ = P`, and `grade = faceRank`,
-which is a grading by 1.2 with `grade ⊥ = 0`. By 2.2 the poset is Eulerian; by 3.1 every proper
-lower interval `[∅, F]` is isomorphic to `Finset (Fin (faceRank F))`. EulerianPosetsAndCdIndex 2.2
-(`dehnSommerville`) then gives, with `g(Y) = ∑_{i ≤ d} f_{i-1} Y^i`, the identity
-`g(X - 1) = (-1)^d g(-X)`. The `h`-polynomial is `∑_k h_k x^(d-k) = (x - 1)^d g(1/(x - 1))`;
+Route. If `P = ∅`, then `d = 0` and the claim is `h_0 = h_0`. Let `P` be nonempty, so that
+`faceRank P = d + 1`. Build the instances on `Face P`: finite by 1.1, `⊥ = ∅`, `⊤ = P`, and
+`grade = faceRank`, which is a grading by 1.3 with `grade ⊥ = 0`. By 2.2 the poset is Eulerian; by
+3.1 every proper lower interval `[∅, F]` is isomorphic to `Finset (Fin (faceRank F))`. The number
+of faces of rank `i` is `f_{i-1}`, so EulerianPosetsAndCdIndex 2.2 (`dehnSommerville`), whose sums
+run over `i < grade ⊤ = d + 1`, gives, with `g(Y) = ∑_{i ≤ d} f_{i-1} Y^i`, the identity
+`g(X - 1) = (-1)^d g(-X)`. (At `P = ∅` the supplier's sums are empty and give `0 = 0`, while
+`g = 1`.) The `h`-polynomial is `∑_k h_k x^(d-k) = (x - 1)^d g(1/(x - 1))`;
 substituting `X = x/(x - 1)` and clearing denominators gives `x^d H(1/x) = H(x)`, which is the
 claim. (Proved here.) Gallier [G], Theorem 7.8, proves it by reversing a shelling instead.
 
-*Needs:* 1.1, 1.2, 2.2, 3.1; EulerianPosetsAndCdIndex 2.2.
+*Needs:* 1.1, 1.3, 2.2, 3.1; EulerianPosetsAndCdIndex 2.2.
 
 ### 3.3 Dehn–Sommerville equations for simple polytopes
 
@@ -327,20 +365,21 @@ symmetry for compact simple H-polytopes in `ℝ^d`; see Scope.]
 - `3`-cube, `k = 0`: `8 - 12 + 6 - 1 = 1 = (-1)^0 C(3,3) f_3`. `k = 1`: `-12 + 12 - 3 = -3` and
   `-C(2,2) f_2 + C(3,2) f_3 = -6 + 3 = -3`.
 - Segment, `k = 1`: `-1` on both sides. `4`-cube and triangular prism: all `k` checked exactly.
+- `d = 0`, `k = 0`: both sides are `f_0`, which is `0` for `∅` and `1` for a point.
 
-Route. Pak [P], Theorem 8.1. Take a linear function `φ` that is nonconstant on every edge, so
-that every nonempty face has a unique lowest vertex, and let `h_i(φ)` count the vertices with `i`
-edges going up. At a vertex `v` with `i` upward edges every set of them spans a face whose lowest
-vertex is `v`: the vertex figure at `v` (1.3) is a polytope of dimension `d - 1` with `d` vertices,
-a simplex, whose vertex sets all span faces ([Z], Lemma 2.41); and `v` is the lowest vertex of
-such a face `G` because `G` lies in the cone at `v` spanned by its edges at `v` (the segment from
-`v` to a point of `G` beyond a vertex figure of `G` at `v` crosses that vertex figure, whose
-vertices lie on the edges of `G` at `v`: 1.3 and [Z], Proposition 2.30). Hence
-`f_k = ∑_i C(i, k) h_i(φ)`, which determines `h(φ)` from `f`; replacing `φ` by `-φ` turns `h_i`
-into `h_{d-i}`, and the identity is the coefficient form of `h_i = h_{d-i}` (the case `k = 0` is
-2.1).
+Route. If `d = 0` (`P` is `∅` or a point), then `k = 0` and both sides are the same sum `f_0`; let
+`d ≥ 1`, so that `P` is nonempty. Pak [P], Theorem 8.1. Take a linear function `φ` that is
+nonconstant on every edge, so that every nonempty face has a unique lowest vertex, and let `h_i(φ)`
+count the vertices with `i` edges going up. At a vertex `v` with `i` upward edges every set of them
+spans a face whose lowest vertex is `v`: the vertex figure at `v` (1.2) is a polytope of dimension
+`d - 1` with `d` vertices, a simplex, whose vertex sets all span faces ([Z], Lemma 2.41); and `v` is
+the lowest vertex of such a face `G` because `G` lies in the cone at `v` spanned by its edges at `v`
+(the segment from `v` to a point of `G` beyond a vertex figure of `G` at `v` crosses that vertex
+figure, whose vertices lie on the edges of `G` at `v`: 1.2 and [Z], Proposition 2.30). Hence
+`f_k = ∑_i C(i, k) h_i(φ)`, which determines `h(φ)` from `f`; replacing `φ` by `-φ` turns `h_i` into
+`h_{d-i}`, and the identity is the coefficient form of `h_i = h_{d-i}` (the case `k = 0` is 2.1).
 
-*Needs:* 1.1, 1.3.
+*Needs:* 1.1, 1.2, 2.1.
 
 ### 3.4 Shellings
 
@@ -382,16 +421,22 @@ new.]
   `h = (1, 4, 10, 4, 1)`. `C(8, 5)`: `h = (1, 3, 6, 6, 3, 1)`. `C(9, 6)`:
   `f = (9, 36, 84, 117, 90, 30)`, `h = (1, 3, 6, 10, 6, 3, 1)`. All computed from the vertices.
 - `d = 1`, `|T| = 3`: the hull is a segment with two vertices, which the hypothesis excludes.
+- `d = 2`, `T = {0, 1, 2}`, `S = ∅`: `2 |S| ≤ d`, and `convexHull ℝ ∅ = ∅` is a face, although
+  `∏_{s ∈ S} (t - s)²` is the constant `1`.
 
 Route. [G], Proposition 7.9 (`d + 1` points of the moment curve are affinely independent: a
 polynomial of degree `≤ d` with `d + 1` roots vanishes; so the hull has dimension `d` and every
 facet has exactly `d` vertices) and Proposition 7.10 (the polynomial `∏ (t - s)²` over `s ∈ S`
 gives a supporting hyperplane exactly through `S`; for `d ≥ 2` singletons show that every point
-`momentCurve d t` is a vertex). Neighbourliness gives
+`momentCurve d t` is a vertex). That proposition assumes `2 ≤ 2 |S|`: for `S = ∅` the product is
+the constant `1` and cuts out no hyperplane, and the claim is instead that
+`convexHull ℝ ∅ = ∅` (Mathlib's `convexHull_empty`) is a face (`isExposed_empty`); the
+polynomial argument is used for nonempty `S` with `2 |S| ≤ d`. Neighbourliness gives
 `f_{i-1} = C(n, i)` for `i ≤ d/2`, hence `h_k = ∑_i (-1)^(k-i) C(d - i, k - i) C(n, i)`, which is
 `C(n - d - 1 + k, k)`, for `k ≤ d/2` ([M], p. 181); 3.2 gives the upper half.
 
-*Needs:* 3.1, 3.2; Mathlib `Polynomial.eq_zero_of_natDegree_lt_card_of_eval_eq_zero`.
+*Needs:* 3.1, 3.2; Mathlib `convexHull_empty`, `isExposed_empty`,
+`Polynomial.eq_zero_of_natDegree_lt_card_of_eval_eq_zero`.
 
 ### 3.6 McMullen's upper bound theorem for simplicial polytopes
 
@@ -409,10 +454,14 @@ PaperLib proves a stronger, polar-dual statement for the `h`-bound.]
 
 Route. McMullen [M], pp. 182–183, the proof of his Lemma 3. For `d ≤ 2` the claims are checked
 directly (`∅`, a point, a segment, and `h = (1, n - 2, 1)` for a polygon); let `d ≥ 3`. For a vertex
-`v`, its vertex figure `P/v` (1.3) is a simplicial `(d - 1)`-polytope whose faces correspond to the
-faces of `P` through `v`, with dimension lowered by one. First relation:
-`∑_v h_k(P/v) = (k + 1) h_{k+1} + (d - k) h_k`, from `∑_v f_{j-1}(P/v) = (j + 1) f_j(P)` (each
-`j`-face is a simplex with `j + 1` vertices, 3.1) and the definition of `h`. Second relation:
+`v`, its vertex figure `P/v` (1.2) is a simplicial `(d - 1)`-polytope whose faces correspond to the
+faces of `P` through `v`, with rank lowered by one: the face `{v}` goes to `∅`, of the same
+dimension `0`, and the dimension drops by one only for faces strictly containing `v`. First
+relation: `∑_v h_k(P/v) = (k + 1) h_{k+1} + (d - k) h_k` for `k < d`, from the definition of `h`
+and `∑_v f_{j-1}(P/v) = (j + 1) f_j(P)` for `0 ≤ j < d`. For `j = 0` both sides are `n`, as
+`f_{-1}(P/v) = 1` counts the empty face of each `P/v`. For `0 < j < d` the `(j - 1)`-faces of
+`P/v` are the sections of the `j`-faces of `P` through `v`, and each `j`-face is a proper face, a
+simplex with `j + 1` vertices (3.1), so it is counted once for each of them. Second relation:
 `h_k(P/v) ≤ h_k(P)`, from a shelling with the star of `v` first (3.4), whose initial segment induces
 a shelling of `P/v` with restriction sets of the same sizes (3.4 for `P/v`, of dimension at least
 `2`). Summing the second over the `n` vertices and comparing with the first gives McMullen's
@@ -422,7 +471,7 @@ bound with `m`. Finally `f_{j-1} = ∑_k C(d - k, j - k) h_k` ([Z], Lemma 3.89) 
 coefficients, and 3.5 (with `|T| = n ≥ d + 1`) shows that the same sum with the bounds in place of
 the `h_k` is `f_{j-1}` of the cyclic polytope.
 
-*Needs:* 1.3, 3.1, 3.2, 3.4, 3.5.
+*Needs:* 1.2, 3.1, 3.2, 3.4, 3.5.
 
 ### Examples
 
@@ -431,7 +480,8 @@ the `h_k` is `f_{j-1}` of the cyclic polytope.
 
 ### Dependencies
 
-Layers 1 and 2; EulerianPosetsAndCdIndex 2.2 (3.2).
+Layers 1 and 2; the facet and simplex theory of convex polyhedra in the pinned Tau Ceti (3.1);
+EulerianPosetsAndCdIndex 2.2 (3.2).
 
 ## Scope and ownership
 
@@ -446,11 +496,27 @@ bound theorem for simplicial polytopes (3.6).
 Already in the libraries and not restated: Mathlib's exposed and extreme sets, convex hulls,
 Krein–Milman, Carathéodory, finitely generated cones and faces of pointed cones; intersections of
 exposed sets (`IsExposed.inter`) and exposed subsets of a smaller set (`IsExposed.mono`). The
-pinned Tau Ceti library has `TauCeti.IsConvexPolyhedron` (finite intersections of closed
-half-spaces) and no faces of polytopes.
+pinned Tau Ceti library has convex polyhedra (`TauCeti.IsConvexPolyhedron`, finite intersections
+of closed half-spaces) with their face theory: finitely many exposed faces, convex extreme subsets
+are exposed, and an exposed face of an exposed face is exposed
+(`TauCeti/Analysis/Convex/Polyhedron/Face.lean`); the convex hull of a finite set is a polyhedron
+(`Set.Finite.isConvexPolyhedron_convexHull`); and Minkowski's theorem that a compact convex set is
+the convex hull of its extreme points (`IsCompact.convexHull_extremePoints`). It also has the
+facets of polyhedra: every point of the relative frontier lies in an exposed face of codimension
+one (`TauCeti/Analysis/Convex/Polyhedron/Facet.lean`), and simplices are polyhedra whose vertex
+subsets span extreme subsets (`TauCeti/Analysis/Convex/Polyhedron/Simplex.lean`,
+`TauCeti/Analysis/Convex/Extreme.lean`). 1.1 connects these to convex hulls of finite sets, 3.1
+uses the facet and simplex statements, and neither proves them again.
 
 Left to other roadmaps: ConvexAnalysisAndDuality 1.3 owns the Minkowski–Weyl theorem (bounded
-polyhedra are the convex hulls of finite sets); no route here needs it. EulerianPosetsAndCdIndex
+polyhedra are the convex hulls of finite sets), which the pinned Tau Ceti proves
+(`TauCeti.isConvexPolyhedron_and_isBounded_iff_convexHull`); 1.1 uses only the direction from
+finite hulls to polyhedra, `Set.Finite.isConvexPolyhedron_convexHull`. LatticePointEnumeration
+§5.1 asks, for polytopes in `ι → ℝ`, that the vertices of `convexHull ℝ s` lie in `s` and are
+finite for finite `s`, and that `P = convexHull ℝ (Set.extremePoints ℝ P)` for every polytope. The
+inclusion is Mathlib's `extremePoints_convexHull_subset`; finiteness and spanning are conclusions
+of 1.1 for every finite-dimensional real normed space, `ι → ℝ` with `ι` finite included, and
+LatticePointEnumeration §5.1 adds rationality to them. EulerianPosetsAndCdIndex
 owns Eulerian posets and Dehn–Sommerville for Eulerian posets, and lists "the face lattices of
 polytopes and the Euler relation (no face-lattice carrier is built)" as not treated there; 2.2
 states that the face posets of polytopes satisfy its `IsEulerian`.
@@ -545,14 +611,24 @@ complexes.
 
 - `Mathlib/Analysis/Convex/Exposed.lean`: `IsExposed`
   (`B.Nonempty → ∃ l, B = {x ∈ A | ∀ y ∈ A, l y ≤ l x}`, so `∅` and `A` are exposed),
-  `isExposed_empty`, `IsExposed.refl`,
-  `IsExposed.mono`, `IsExposed.inter`, `IsExposed.sInter`, `IsExposed.eq_inter_halfSpace`,
-  `IsExposed.isExtreme`, `Set.exposedPoints`, `mem_exposedPoints_iff_exposed_singleton`,
-  `exposedPoints_subset_extremePoints`.
-- `Mathlib/Analysis/Convex/Extreme.lean`, `Mathlib/Analysis/Convex/Hull.lean`,
-  `Mathlib/Analysis/Convex/Combination.lean`: `Set.extremePoints`,
-  `extremePoints_convexHull_subset`, `convexHull`, `convexHull_mono`, `Convex.convexHull_eq`;
-  `Set.Finite.isCompact_convexHull`.
+  `isExposed_empty`, `IsExposed.mono`, `IsExposed.inter`, `IsExposed.isExtreme`,
+  `IsExposed.isCompact` (an exposed subset of a compact set is compact, in a Hausdorff space),
+  `IsExposed.convex` (an exposed subset of a convex set is convex), `Set.exposedPoints`,
+  `mem_exposedPoints_iff_exposed_singleton`, `exposedPoints_subset_extremePoints`.
+- `Mathlib/Analysis/Convex/Intrinsic.lean`: `intrinsicInterior`, `intrinsicFrontier`,
+  `Set.Nonempty.intrinsicInterior` (a nonempty convex set in a finite-dimensional real normed
+  space has nonempty relative interior).
+- `Mathlib/Analysis/Convex/Extreme.lean`: `Set.extremePoints`, `extremePoints_convexHull_subset`,
+  `isExtreme_singleton` (`IsExtreme 𝕜 A {x} ↔ x ∈ A.extremePoints 𝕜`),
+  `IsExtreme.extremePoints_eq` (`IsExtreme 𝕜 A B → B.extremePoints 𝕜 = B ∩ A.extremePoints 𝕜`).
+- `Mathlib/Analysis/Convex/Basic.lean`: `convex_singleton`.
+- `Mathlib/Analysis/Convex/Hull.lean`, `Mathlib/Analysis/Convex/Combination.lean`,
+  `Mathlib/Analysis/Convex/Topology.lean`: `convexHull`, `convex_convexHull`, `convexHull_empty`,
+  `LinearMap.image_convexHull`, `Convex.convexHull_eq`, `Set.Finite.isCompact_convexHull`.
+- `Mathlib/Topology/Algebra/Module/FiniteDimension.lean`: `ContinuousLinearEquiv.ofFinrankEq`;
+  `Mathlib/Analysis/InnerProductSpace/PiL2.lean`: `finrank_euclideanSpace_fin`;
+  `Mathlib/LinearAlgebra/AffineSpace/AffineSubspace/Basic.lean`: `AffineMap.map_vectorSpan`;
+  `Mathlib/LinearAlgebra/Dimension/Finrank.lean`: `LinearEquiv.finrank_map_eq`.
 - `Mathlib/Analysis/LocallyConvex/Separation.lean`: `geometric_hahn_banach_point_closed`.
 - `Mathlib/LinearAlgebra/AffineSpace/FiniteDimensional.lean`: `vectorSpan`, `vectorSpan_mono`,
   `AffineIndependent`, `AffineIndependent.finrank_vectorSpan`; `Submodule.finrank_mono`.
@@ -567,7 +643,44 @@ complexes.
 
 ### From Tau Ceti
 
-Nothing is used.
+Used in 1.1, except where 3.1 is named.
+
+- `TauCeti/Analysis/Convex/Polyhedron/Basic.lean`: `TauCeti.IsConvexPolyhedron s`, for `s` in a
+  real vector space `E` with a topology:
+  `∃ (n : ℕ) (g : Fin n → (E →ᴬ[ℝ] ℝ)), s = {x | ∀ i, g i x ≤ 0}`, a finite intersection
+  of closed affine half-spaces.
+- `TauCeti/Analysis/Convex/Polyhedron/MinkowskiWeyl.lean`:
+  `Set.Finite.isConvexPolyhedron_convexHull`: in a finite-dimensional real vector space with a
+  Hausdorff topology making it a topological additive group with continuous scalar
+  multiplication, the convex hull of a finite set is a
+  `TauCeti.IsConvexPolyhedron`.
+- `TauCeti/Analysis/Convex/Polyhedron/Face.lean`, for `P` a `TauCeti.IsConvexPolyhedron` in a real
+  vector space with a topology:
+  `TauCeti.IsConvexPolyhedron.finite_setOf_isExposed`, `{F | IsExposed ℝ P F}.Finite`;
+  `IsExtreme.isExposed_of_isConvexPolyhedron`, a convex `F` with `IsExtreme ℝ P F` satisfies
+  `IsExposed ℝ P F`; `IsExposed.trans_of_isConvexPolyhedron`, `IsExposed ℝ P F` and
+  `IsExposed ℝ F G` give `IsExposed ℝ P G` (the last also in 3.1).
+- `TauCeti/Analysis/Convex/MinkowskiCaratheodory.lean`: `IsCompact.convexHull_extremePoints`: in a
+  finite-dimensional real normed space, a compact convex `K` satisfies
+  `convexHull ℝ (K.extremePoints ℝ) = K`.
+- `TauCeti/Analysis/Convex/Polyhedron/Facet.lean` (3.1):
+  `TauCeti.IsConvexPolyhedron.exists_facet_of_mem_intrinsicFrontier`: for a
+  `TauCeti.IsConvexPolyhedron P` in a real vector space with a topology, with
+  `vectorSpan ℝ P` finite-dimensional, every `x ∈ intrinsicFrontier ℝ P` lies in some `F` with
+  `IsExposed ℝ P F` and `finrank ℝ (vectorSpan ℝ F) + 1 = finrank ℝ (vectorSpan ℝ P)`.
+- `TauCeti/Analysis/Convex/Exposed.lean` (3.1), in a real vector space with a topology making
+  addition and scalar multiplication continuous: `IsExposed.subset_intrinsicFrontier`,
+  `IsExposed ℝ P F` and `F ≠ P` give `F ⊆ intrinsicFrontier ℝ P`;
+  `IsExposed.eq_of_mem_intrinsicInterior`, `IsExposed ℝ P F` with a point of `F` in
+  `intrinsicInterior ℝ P` gives `F = P`; and, with no continuity assumption,
+  `IsExposed.inter_of_subset`, `IsExposed ℝ A F` and `Q ⊆ A` give `IsExposed ℝ Q (F ∩ Q)`.
+- `TauCeti/Analysis/Convex/Extreme.lean` (3.1): `AffineIndependent.isExtreme_convexHull_inter`:
+  for `s` affinely independent (over a linearly ordered field `𝕜`) and any `B`,
+  `IsExtreme 𝕜 (convexHull 𝕜 s) (convexHull 𝕜 (s ∩ B))`.
+- `TauCeti/Analysis/Convex/Polyhedron/Simplex.lean` (3.1):
+  `AffineIndependent.isConvexPolyhedron_convexHull`: under the hypotheses of
+  `Set.Finite.isConvexPolyhedron_convexHull`, the convex hull of an affinely independent set is a
+  `TauCeti.IsConvexPolyhedron`.
 
 ### From TauCetiRoadmap.RandomTessellations
 

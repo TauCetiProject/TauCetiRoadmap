@@ -1,12 +1,17 @@
 import Mathlib
+import TauCeti.Analysis.Convex.Polyhedron.MinkowskiWeyl
+import TauCeti.Analysis.Convex.Polyhedron.Face
+import TauCeti.Analysis.Convex.MinkowskiCaratheodory
 
 /-!
 # Combinatorial convex polytopes: target statements
 
-The roadmap is `README.md`. This file states its targets against the pinned Mathlib, each with
-`sorry`. A convex polytope is the convex hull of a finite set in a real normed space; its faces
-are its exposed subsets (the empty set and the polytope itself included), the dimension of a face
-is the dimension of its affine hull, and `faceNumber P k` counts the nonempty `k`-dimensional
+The roadmap is `README.md`. This file states its targets against the pinned Mathlib and Tau Ceti,
+each with `sorry`; the Tau Ceti imports carry the face theory of convex polyhedra that 1.1 connects
+to convex hulls of finite sets. A convex polytope is the convex hull of a finite set in a real
+normed space; its faces are its exposed subsets (the empty set and the polytope itself
+included), the dimension of a face is the dimension of its affine hull, and `faceNumber P k`
+counts the nonempty `k`-dimensional
 faces. The headlines are the Euler–Poincaré relation `IsConvexPolytope.euler_poincare`, the
 Eulerian property of the face lattice `IsConvexPolytope.isEulerian_face`, Descartes' theorem
 `IsConvexPolytope.sum_angleDefect_eq_four_pi`, the Dehn–Sommerville equations
@@ -38,7 +43,7 @@ def faceDim (F : Set E) : ℕ :=
   Module.finrank ℝ (vectorSpan ℝ F)
 
 open Classical in
-/-- 1.2 The rank of a face in the face lattice: `0` for `∅`, `dim F + 1` otherwise. -/
+/-- 1.3 The rank of a face in the face lattice: `0` for `∅`, `dim F + 1` otherwise. -/
 def faceRank (F : Set E) : ℕ :=
   if F.Nonempty then faceDim F + 1 else 0
 
@@ -50,7 +55,7 @@ def faceNumber (P : Set E) (k : ℕ) : ℕ :=
 def IsFacet (P F : Set E) : Prop :=
   F ∈ faces P ∧ F.Nonempty ∧ faceDim F + 1 = faceDim P
 
-/-- 1.2 The face poset of `P`: its faces ordered by inclusion. -/
+/-- 1.3 The face poset of `P`: its faces ordered by inclusion. -/
 abbrev Face (P : Set E) : Type _ :=
   {F : Set E // F ∈ faces P}
 
@@ -122,27 +127,17 @@ section Layer1
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {P : Set E}
 
-/-- 1.1 The faces of a polytope: its vertices (extreme points) are finitely many, exposed, and
-span it; every face is the convex hull of the vertices it contains; there are finitely many
-faces; and a face of a face is a face. -/
+/-- 1.1 The faces of a polytope: it is a convex polyhedron in the sense of Tau Ceti; its vertices
+(extreme points) are finitely many, exposed, and span it; every face is the convex hull of the
+vertices it contains; there are finitely many faces; and a face of a face is a face. -/
 theorem IsConvexPolytope.faces_spec (hP : IsConvexPolytope P) :
-    (P.extremePoints ℝ).Finite ∧ P.exposedPoints ℝ = P.extremePoints ℝ ∧
-      convexHull ℝ (P.extremePoints ℝ) = P ∧
+    TauCeti.IsConvexPolyhedron P ∧ (P.extremePoints ℝ).Finite ∧
+      P.exposedPoints ℝ = P.extremePoints ℝ ∧ convexHull ℝ (P.extremePoints ℝ) = P ∧
       (∀ F ∈ faces P, F = convexHull ℝ (F ∩ P.extremePoints ℝ)) ∧ (faces P).Finite ∧
       ∀ F ∈ faces P, ∀ G ∈ faces F, G ∈ faces P := by
   sorry
 
-/-- 1.2 The face poset of a polytope is graded by `faceRank` and has the diamond property:
-a strict inclusion of faces raises the rank, a cover raises it by one, and an interval of length
-two contains exactly two faces strictly inside. -/
-theorem IsConvexPolytope.face_graded (hP : IsConvexPolytope P) :
-    (∀ F G : Face P, F < G → faceRank F.1 < faceRank G.1) ∧
-      (∀ F G : Face P, F ⋖ G → faceRank G.1 = faceRank F.1 + 1) ∧
-      ∀ F G : Face P, F ≤ G → faceRank G.1 = faceRank F.1 + 2 →
-        {H : Face P | F < H ∧ H < G}.ncard = 2 := by
-  sorry
-
-/-- 1.3 Vertex figures. Every vertex `v` is cut off from the other vertices by a hyperplane
+/-- 1.2 Vertex figures. Every vertex `v` is cut off from the other vertices by a hyperplane
 `l = c`; for any such hyperplane the section `Q = P ∩ {l = c}` is a polytope, the faces of `P`
 through `v` meet it in faces of `Q` of rank one less, and every face of `Q` arises from exactly
 one face of `P` through `v`. -/
@@ -156,6 +151,16 @@ theorem IsConvexPolytope.vertexFigure_faces (hP : IsConvexPolytope P) {v : E}
             faceRank (F ∩ {x | l x = c}) + 1 = faceRank F) ∧
         ∀ G ∈ faces (P ∩ {x | l x = c}),
           ∃! F, F ∈ faces P ∧ v ∈ F ∧ F ∩ {x | l x = c} = G := by
+  sorry
+
+/-- 1.3 The face poset of a polytope is graded by `faceRank` and has the diamond property:
+a strict inclusion of faces raises the rank, a cover raises it by one, and an interval of length
+two contains exactly two faces strictly inside. -/
+theorem IsConvexPolytope.face_graded (hP : IsConvexPolytope P) :
+    (∀ F G : Face P, F < G → faceRank F.1 < faceRank G.1) ∧
+      (∀ F G : Face P, F ⋖ G → faceRank G.1 = faceRank F.1 + 1) ∧
+      ∀ F G : Face P, F ≤ G → faceRank G.1 = faceRank F.1 + 2 →
+        {H : Face P | F < H ∧ H < G}.ncard = 2 := by
   sorry
 
 end Layer1
