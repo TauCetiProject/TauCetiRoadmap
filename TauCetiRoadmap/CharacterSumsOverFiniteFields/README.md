@@ -211,7 +211,7 @@ endomorphism `σ` of `ℂ` with `σ(ζ_m) = ζ_m^t` for a primitive `m`-th root 
 read off at `γ`). The Galois conjugates of `χ`, its orbit under `Gal(ℚ(ζ_m)/ℚ)`, are exactly the
 characters `χ^t` with `gcd(t, m) = 1`, the generators of the subgroup `⟨χ⟩`: this is Tau Ceti's
 `MulChar.galoisOrbit` with `mem_galoisOrbit_iff_exists_pow` and `mem_galoisOrbit_iff_exists_algHom`,
-cited and not reproved. *Needs:* 0.3, Mathlib, Tau Ceti's `MulChar.GaloisOrbit`.
+cited and not reproved. *Needs:* 0.3, Mathlib, Tau Ceti's `MulChar.Galois.Orbit`.
 
 **Checks.**
 
@@ -308,7 +308,7 @@ factors of a character and the decomposition `ψ_15(x) = ψ_3(2 x₁) ψ_5(2 x�
 ### Dependencies
 
 Mathlib's finite fields, `MulChar`, `AddChar`, `quadraticChar`, `Algebra.trace`, `Algebra.norm`,
-`DirichletCharacter` and `ZMod.chineseRemainder`; Tau Ceti's `MulChar.GaloisOrbit` for 0.5 and
+`DirichletCharacter` and `ZMod.chineseRemainder`; Tau Ceti's `MulChar.Galois.Orbit` for 0.5 and
 `DirichletCharacter.conductor_mul_of_coprime` for 0.7. Nothing from another roadmap; 0.7 is
 independent of 0.1–0.6.
 
