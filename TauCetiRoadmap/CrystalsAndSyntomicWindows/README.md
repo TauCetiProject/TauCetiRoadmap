@@ -443,9 +443,9 @@ coefficient of index `< j` and none of index `> −j`. (iii) From the coefficien
 a `σ`-image: the left side is `Σ_k c_(i−pk)(b)·a_W(d_k)` over all `k ∈ ℤ`, with
 `d_k = (k-th coefficient of x_0) − ((−k)-th coefficient of x_∞)`; for `|i| < j ≤ |k|`,
 `|i − pk| ≥ p|k| − |i| > (p − 1)j ≥ j ≥ c·n`, so `c_(i−pk)(b)` is `0` in `W_n` and only `k` in the window
-remain. (OAI26lib, LaurentSeries/Window.lean: win, project, project_ι, project_tail, project_kernel,
-tail_global, project_mul_σ, ltail, ltail_φ, proj, proj_surjective, proj_eq_zero, eq_zero_of_ltail, proj_φ,
-proj_mul_σ.)
+remain. (OAI26lib, LaurentSeries/WDefs.lean: win; LaurentSeries/Window.lean: project, project_ι,
+project_tail, project_kernel, tail_global, project_mul_σ, ltail, ltail_φ, proj, proj_surjective,
+proj_eq_zero, eq_zero_of_ltail, proj_φ, proj_mul_σ.)
 
 **Checks.**
 - With `x = (ι_0(g), ι_∞(g))` for a Laurent polynomial `g` over `W_n`, the projection is `g_i − g_i = 0`
