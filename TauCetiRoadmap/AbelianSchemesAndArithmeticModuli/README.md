@@ -1701,7 +1701,11 @@ including its argument order and transition maps; AbelianTate.divisible_iff (a h
 `f` is divisible by `ℓ^r` in `Hom(A, B)` iff `T_ℓ f` is divisible by `ℓ^r`, the realization form of A3.4).
 `Suggested.lean` states the field-level rank theorem as `OverField.tateModule_rank`, on
 `OverField.tateModule` of the geometric point group `OverField.geometricPoints`.
-*Needs:* A2.5 and A3.7; A3.2, A3.4, A3.5; Tau Ceti `TateModule`; SchemeAndStackFoundations Layer 1.
+*Needs:* A2.5 and A3.7; A3.2, A3.4, A3.5; Tau Ceti `TateModule`;
+SchemeAndStackFoundations §1.1 (étale descent of sheaves);
+EtaleCohomologyFoundations §§F.0.1–F.0.2 (finite lisse sheaves, geometric fibres and monodromy)
+and §F.0.3 (finite Tate twists and their coefficient reductions);
+EtaleCohomologyFoundations §F.4.1 (lisse fixed-rank systems over `(ℤ_ℓ, (ℓ))` and their twists).
 
 **Checks.**
 
@@ -2399,6 +2403,8 @@ Supplied by EtaleCohomologyFoundations §F.3 /
 `VanishingCycles.adicFiniteness`; Mathlib `DividedPowers`.
 A4.4 uses these geometric contracts on proper `A` over algebraically closed `k`, with
 invertible `ℓ` and normalized constant coefficients at all finite levels.
+A4.1 uses EtaleCohomologyFoundations §§F.0.1–F.0.3 and §F.4.1 for finite lisse sheaves,
+monodromy, and the Tate module and Tate twist as lisse adic systems.
 
 
 ## Layer A5: Complex uniformization and families
@@ -4981,7 +4987,10 @@ algebra. These targets use no cohomological trace formula. The abelian cohomolog
   `properDeRhamBetti`); C5.2 Betti local systems and the Gauss–Manin comparison
   (`relativeBettiLocalSystem`, `GaussManin`, `relativeDeRhamBetti`); C5.4 the Chern normalization
   `c₁ = [(i/2π)Θ]` with the complex orientation (`chernFubiniStudyIntersection`).
-- *EtaleCohomologyFoundations.* Supplied by EtaleCohomologyFoundations §F.0.2 /
+- *EtaleCohomologyFoundations.* A4.1 uses EtaleCohomologyFoundations §§F.0.1–F.0.3
+  for finite lisse sheaves, geometric fibres, monodromy and finite Tate twists, and
+  EtaleCohomologyFoundations §F.4.1 for lisse fixed-rank adic systems and their twists.
+  Supplied by EtaleCohomologyFoundations §F.0.2 /
   `VanishingCycles.finiteEtaleGaloisCategory` (finite étale covers and `π₁`, used in A6.25).
   Supplied by EtaleCohomologyFoundations §F.3 /
   `VanishingCycles.etaleCohomologicalDimension`, `VanishingCycles.etaleFiniteness`.
@@ -5238,6 +5247,11 @@ are those of Tau Ceti `f98bd9c` (with Mathlib `9a422c5`), the revision at which 
   cocycle. No descent of an unpolarized scheme is inferred from this contract.
 
 ### From EtaleCohomologyFoundations
+
+A4.1 uses EtaleCohomologyFoundations §§F.0.1–F.0.3 for the finite lisse levels of
+`T_ℓ A`, their geometric fibres and monodromy, and the compatible twists `μ_{ℓ^r}`.
+It uses EtaleCohomologyFoundations §F.4.1 for `T_ℓ A` as a lisse fixed-rank system over
+`(ℤ_ℓ, (ℓ))` and for `ℤ_ℓ(1)` as the integral Tate twist.
 
 Supplied by EtaleCohomologyFoundations §F.3 /
 `VanishingCycles.etaleCohomologicalDimension`, `VanishingCycles.etaleFiniteness`.

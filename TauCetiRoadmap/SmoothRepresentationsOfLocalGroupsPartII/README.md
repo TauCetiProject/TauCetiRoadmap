@@ -736,7 +736,7 @@ For GL₂(ℚ_p), the generic representation i_B(`|·|^(1/4)` ⊗ `|·|^(−1/4)
 
 Additional inputs for this route: GS23, §11.1, proof of Proposition 11.2, p. 32.
 
-*Needs:* SRU.3 / rodier-heredity; SmoothRepresentationsOfLocalGroups SR.3 / langlands-classification; SmoothRepresentationsOfLocalGroups SR.3; AutomorphicLFunctionsAndLocalFactors AL.4, Shahidi local-coefficient contract; AutomorphicLFunctionsAndLocalFactors AL.4, Heiermann–Muić contract.
+*Needs:* SRU.3 / rodier-heredity; SmoothRepresentationsOfLocalGroups SR.3 / langlands-classification; SmoothRepresentationsOfLocalGroups SR.3; the Shahidi local-coefficient and Heiermann–Muić contracts stated under Exact supplier contracts.
 
 ### 3.9 Limits of generic unitary representations (*gan-savin-generic-limits*)
 
