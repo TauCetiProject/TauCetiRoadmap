@@ -512,21 +512,35 @@ smooth fields Tau Ceti's
 ### 6.2 A commuting projection and the discrete inf-sup condition
 
 - **Bounded commuting projections** (`exists_boundedCommutingProjection_div`): on a bounded
-  Lipschitz polyhedral domain and a shape-regular family there are `C` and, for each mesh, linear
+  Lipschitz polyhedral domain and a shape-regular family, assume also in dimension one a uniform
+  bound on ratios of adjacent lengths. Then there are `C` and, for each mesh, linear
   maps `J_h` on `L²(Ω)^d` and `J_h^b` on `L²(Ω)`, both of norm at most `C`, with values in the
   global `RT_k` and in the broken `P_k`, each the identity on its range, such that
   `div J_h τ = J_h^b (div τ)` on every cell whenever `τ ∈ H(div)`, that is, whenever `τ` has a
   weak divergence in `L²(Ω)`. Ern–Guermond I, Theorem 23.12, p. 296, for `p = 2`, `κ = k` and
   the divergence square of its diagram; `J_h^b` is the operator of the same construction onto
-  the broken `P_k`, not the broken `L²` projection.
+  the broken `P_k`, not the broken `L²` projection. Use the divergence square of
+  FiniteElementExteriorCalculus §6.4 via its §3.3. Convert its field and pressure ranges to the
+  cellwise witnesses here. On the empty domain use the zero maps.
+- **Necessity of a grading restriction.** Prove that shape regularity alone cannot guarantee
+  these two uniform operator bounds in dimension one, even for `k = 0`. On `(-1,1)` put one
+  interval of length `ε` at the centre and one on each side. The discrete ramp from zero to
+  one across the middle interval, constant elsewhere, is fixed. Replace it by a centred ramp
+  of width `√ε`. The two inputs differ by `O(ε^(1/4))` in `L²`, so the projected wider ramp
+  approaches the fixed one on both outer intervals. Polynomial endpoint evaluation there is
+  uniformly bounded. Its jump between the middle endpoints thus tends to one. Commutation
+  and the pressure bound instead bound that difference by `C √ε ‖ramp′‖₂ = C ε^(1/4)`.
 - **Uniform discrete inf-sup** (`exists_raviartThomas_infSup`): there is `β > 0` such that every
   broken polynomial `q` of degree `k` admits `v ∈ rtFamilies (T n) k` with
   `‖v‖²_{L²} + ‖div v‖²_{L²} ≤ ‖q‖²` and `β ‖q‖² ≤ ∫ (div v) q`. Ern–Guermond II, Lemma 51.10,
   p. 387, and Remark 51.12, p. 388. Proof route: take `τ ∈ H(div)` with `div τ = q` and
   `‖τ‖_{H(div)} ≤ c ‖q‖` (Ern–Guermond II, Lemma 51.2, p. 381), then `v = J_h τ / C'`, whose
-  divergence is `J_h^b q / C' = q / C'` because `J_h^b` fixes the broken `P_k`.
+  divergence is `J_h^b q / C' = q / C'` because `J_h^b` fixes the broken `P_k`. In dimension
+  one retain the inf-sup bound on arbitrary partitions. Integrate `q` from the left endpoint
+  of each component to get a continuous piecewise `P_{k+1}` lift. Bound its norm by the
+  domain diameter times `‖q‖₂` before normalizing.
 
-*Needs:* 6.1, 4.2; GalerkinMethodsAndLagrangeFiniteElements §2.2.
+*Needs:* 6.1, 4.2; GalerkinMethodsAndLagrangeFiniteElements §2.2; FiniteElementExteriorCalculus §6.4.
 
 **Checks.**
 
@@ -559,7 +573,10 @@ q_h, `∫ (C σ_h)·τ_h - ∫ (div τ_h) p_h = 0` and `∫ (div σ_h) q_h = ∫
   `‖p - p_h‖ ≤ C h^r (|σ|_{H^r} + |p|_{H^r})`, with norms on `L²`. Ern–Guermond II,
   Theorem 51.16 (ii), pp. 388–389, for integer `r`, with the length scale `ℓ_Ω` absorbed into
   `C`. Proof route: Layer 2 with `K_h ⊆ ker B` (6.1, 6.2) and the approximation by `J_h` and by
-  the broken `L²` projection.
+  the broken `L²` projection. For arbitrary interval partitions use the lift in 6.2 and
+  interpolate the flux by fixing its left endpoint on each cell and projecting its derivative
+  onto `P_k` before integrating. This preserves both endpoints and gives the local flux error
+  by the one-dimensional Poincaré inequality.
 
 *Needs:* 6.2, 2.2; SobolevPolynomialApproximation §4.1.
 
@@ -691,6 +708,11 @@ weak divergence of IncompressibleFluids §1.1. Sobolev spaces and Lipschitz doma
 Ceti's. Elliptic `H²` regularity is a hypothesis (5.2).
 
 ## Exact supplier contracts
+
+### From FiniteElementExteriorCalculus
+
+- §6.4 supplies the last commuting square for §6.2, including both uniform ambient bounds,
+  reproduction and the weak divergence identity through the proxies of its §3.3.
 
 ### From GalerkinMethodsAndLagrangeFiniteElements
 

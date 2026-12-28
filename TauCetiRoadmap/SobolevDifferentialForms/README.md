@@ -39,9 +39,8 @@ form a space of dimension one containing `dθ`.
 The roadmap builds on Tau Ceti's Gram inner product and Hodge star of alternating forms. In degree
 zero `WᵖΛ⁰(Ω)` is the scalar Sobolev space `W^{1,p}(Ω)`, with the same norm; that space, Lipschitz
 domains and Rellich's theorem are specified by the PDE roadmap and already in Tau Ceti. Gauss–Green
-with the outward normal and traces of BV functions come from the GeometricMeasureTheory roadmap. No
-roadmap on the main branch uses this one; one on finite element exterior calculus would be a
-natural user.
+with the outward normal and traces of BV functions come from the GeometricMeasureTheory roadmap.
+FiniteElementExteriorCalculus uses the weak complex for conforming assembly and Hodge approximation.
 
 The first layer fixes the pointwise geometry and `d` on test forms, and the second defines the weak
 exterior derivative. The third builds the spaces, their zero-boundary versions and the adjoints of
@@ -581,9 +580,10 @@ Layers 2 to 6; Tau Ceti's Lipschitz domains and Rellich.
 
 ## Downstream consumers
 
-No roadmap on the main branch consumes this one. The natural consumers are a roadmap on finite
-element exterior calculus, and on mixed formulations of Maxwell's
-equations and Hodge Laplacians on domains.
+FiniteElementExteriorCalculus uses the Gram fibre, weak derivative and gluing theorem for its assembled
+spaces (§§1.1 and 3.2), weak pullback for smoothing (§6.3), and Hodge theory and finite-dimensional
+harmonics for cohomology and convergence (§§7.1 and 7.3). MixedAndNonconformingFiniteElements §8.1
+uses the continuous Poincaré inequality from §7.4.
 
 ## Scope and ownership
 

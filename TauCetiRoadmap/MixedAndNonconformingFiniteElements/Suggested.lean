@@ -715,11 +715,14 @@ theorem hasWeakDivergenceOn_of_mem_rtFamilies (M : SimplicialMesh d) {k : ℕ}
 
 /-- **A bounded commuting pair of projections** (README 6.2): uniformly `L²`-bounded projections
 `J_h` onto the global `RT_k` and `Jb_h` onto the broken `P_k` with `div J_h τ = Jb_h (div τ)`
-for every `τ ∈ H(div)`. -/
+for every `τ ∈ H(div)`. In dimension one assume comparable adjacent intervals. -/
 theorem exists_boundedCommutingProjection_div {Ω : Opens (E d)} {σ : ℝ} (k : ℕ)
     (hΩ : (Ω : Set (E d)).IsLipschitzDomain (E (d - 1)))
     (hb : Bornology.IsBounded (Ω : Set (E d))) (T : ℕ → SimplicialMesh d)
-    (hT : ∀ n, (T n).domainOpens = Ω) (hσ : IsShapeRegular T σ) :
+    (hT : ∀ n, (T n).domainOpens = Ω) (hσ : IsShapeRegular T σ)
+    (hadj : d = 1 → ∃ C : ℝ, 1 ≤ C ∧ ∀ (n : ℕ) (i j : Fin (T n).numCells),
+      (((T n).cell i).closedInterior ∩ ((T n).cell j).closedInterior).Nonempty →
+        cellDiam ((T n).cell i) ≤ C * cellDiam ((T n).cell j)) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ n, ∃ J : Lp (E d) 2 (volume.restrict (Ω : Set (E d))) →L[ℝ]
         Lp (E d) 2 (volume.restrict (Ω : Set (E d))),
       ∃ Jb : Lp ℝ 2 (volume.restrict (Ω : Set (E d))) →L[ℝ]
