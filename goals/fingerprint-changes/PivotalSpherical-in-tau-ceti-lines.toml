@@ -41,10 +41,10 @@ note = "only the overview's sentence on what Tau Ceti has changed (it now names 
 [[section]]
 key = "CategoricalOperatorAlgebras.CA2"
 from_fp = "0d8b4ed75606"
-to_fp = "fcd2bb6add3c"
+to_fp = "e06cbc0d473b"
 fp_rule = 1
 kind = "editorial"
-note = "the layer's inputs now name the Tau Ceti C*-category, positivity, splitting and dagger monoidal declarations CA2e uses, and the overview's sentence on Tau Ceti's dagger and C*-categories changed; what must be proved is unchanged"
+note = "Dependencies add the Tau Ceti C*-category, positivity, splitting and dagger monoidal names CA2e uses, label Layers 8 and 10 as PivotalSpherical's (already meant) and Subfactors items as sections; overview sentence on Tau Ceti's dagger/C*-categories changed; no requirement changed"
 
 [[section]]
 key = "CategoricalOperatorAlgebras.CA2a"
