@@ -1,0 +1,13 @@
+[[section]]
+key = "ModularityAndLanglandsExtensions.5.2"
+from_fp = "c68728c9ffd8"
+to_fp = "6da889461e7a"
+fp_rule = 1
+kind = "strengthened"
+
+[[section]]
+key = "ReductiveGroupsPartII.RG2.5.2"
+from_fp = "e1b7e9ea8f50"
+to_fp = "606e857eebf6"
+fp_rule = 1
+kind = "strengthened"

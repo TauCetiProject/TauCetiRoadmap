@@ -6937,6 +6937,89 @@ via `μ_{G'}` ([Springer], §3.3, p. 12); so `Ĥ = ∏_τ Ĝ'` and `^LH = Ĥ ⋊
 *weil-restriction-separable-splitting*.
 *Lean:* none (README-only).
 
+**L-homomorphisms.** (*l-homomorphism*) Let `H` and `G` be connected reductive over `K`, with
+pinned duals `Ĥ` and `Ĝ` and pinned actions `μ̂_H` and `μ̂_G` (*galois-action-on-dual-group*). Let
+`W` be a topological group with a continuous homomorphism `W → Γ_K`, where `Γ_K` is Mathlib's
+`Field.absoluteGaloisGroup K` with its Krull topology: `W = Γ_K` for the Galois form, a Weil group
+for the Weil form. Let `E` be a Hausdorff topological field of coefficients. Examples are
+`E = ℂ` for the complex L-groups of automorphic representations, and `E = ℚ̄_ℓ` with its
+`ℓ`-adic topology for the Galois-form L-groups of `ℓ`-adic Galois representations. Neither `W` nor
+`E` is fixed below. Give `Ĝ(E)` the point topology of RG2.0, and give `^LG(E) = Ĝ(E) ⋊ W`
+(*l-group*, with the action pulled back to `W`) the product topology. The action factors through
+the finite image of `μ̂_G`, so it is trivial on an open subgroup of `W` and `^LG(E)` is a
+topological group. This is Tau Ceti's `TauCeti.Langlands.LGroup` with
+`TauCeti.Langlands.LGroup.isTopologicalGroup`.
+
+An *L-homomorphism* `ρ : ^LH(E) → ^LG(E)` over `W` is a continuous group homomorphism with
+`pr ∘ ρ = pr`, whose restriction to `Ĥ(E)` is the map on `E`-points of a homomorphism of
+`E`-group schemes `Ĥ_E → Ĝ_E`. That restriction lands in `Ĝ(E)`, the kernel of `pr`. Write `f` for
+it and `ρ(h, w) = (f(h) a(w), w)`. Then `a : W → Ĝ(E)` is a continuous 1-cocycle,
+`a(ww') = a(w) μ̂_G(w)(a(w'))`, and `a(w) μ̂_G(w)(f(h)) a(w)⁻¹ = f(μ̂_H(w)(h))`. Conversely, every
+such pair `(f, a)` with `f` algebraic and `a` continuous defines an L-homomorphism. Two
+L-homomorphisms are *equivalent* if they differ by conjugation by an element of `Ĝ(E)`. An
+L-homomorphism is *admissible* if `ρ(1, w)` is semisimple for every `w ∈ W`, in the sense of Tau
+Ceti's `TauCeti.Langlands.LGroup.IsSemisimple`.
+
+Let `ι : W' → W` be a continuous homomorphism, with `W'` mapping to `Γ_K` through `W`. The
+*pull-back* `ι^*ρ` is the L-homomorphism `(h, w') ↦ (f(h) a(ι w'), w')` over `W'`. The pull-back
+along `W_K → Γ_K` of an L-homomorphism of Galois forms is its *inflation* to the Weil form, and the
+pull-back along a local Weil map is its *restriction* to that place. For a continuous field
+homomorphism `E → E'`, the *base change* of `ρ = (f, a)` is `(f_{E'}, mapCoeff ∘ a)` over `E'`.
+([Borel], §15.1, p. 54, for `E = ℂ` and `W = Γ_K`; [Arthur 2003], §4, p. 44.)
+
+Prove the following.
+
+- The identity of `^LG(E)` is an admissible L-homomorphism. Composites and `Ĝ(E)`-conjugates of
+  L-homomorphisms are L-homomorphisms, and the same holds for admissible ones. Pull-back and base
+  change preserve both properties and are compatible with composition and with conjugation.
+- If `E` has characteristic zero, an admissible L-homomorphism maps semisimple elements of
+  `^LH(E)` to semisimple elements of `^LG(E)`. It therefore maps semisimple `Ĥ(E)`-conjugacy
+  classes to semisimple `Ĝ(E)`-conjugacy classes. Proof route: for a semisimple `x = (h, w)`,
+  choose `n ≥ 1` such that `w^n` acts trivially on `Ĥ` and on `Ĝ`. Then `x^n = (N, w^n)` with
+  `N ∈ Ĥ(E)` semisimple, and `ρ(x)^n = (f(N) a(w^n), w^n)`. Here `f(N)` is semisimple because `f`
+  is algebraic, `a(w^n)` is semisimple because `ρ(1, w^n)` is, and the two commute by the
+  compatibility identity. Conclude with `TauCeti.Langlands.LGroup.IsSemisimple.mul_of_commute` and
+  `TauCeti.Langlands.LGroup.isSemisimple_pow_iff`.
+- For `E = ℂ`, every L-homomorphism of Galois forms is admissible, and so is its inflation. Proof
+  route: let `U` be an open normal subgroup of `Γ_K` acting trivially on `Ĝ`. On `U`, `a` is a
+  continuous homomorphism from a profinite group to `Ĝ(ℂ)`, so its kernel is open, because a
+  compact totally disconnected subgroup of a complex Lie group is finite. Hence `a` takes finitely
+  many values, and `TauCeti.Langlands.LGroup.isSemisimple_of_finite_image_left` applies. For
+  `E = ℚ̄_ℓ` the statement is false; see the Checks.
+- Inflation is injective when `W_K → Γ_K` has dense image, as it does for the Weil groups of local
+  and global fields, because `Ĝ(E)` is Hausdorff.
+
+*Needs:* *l-group*; *galois-action-on-dual-group*; RG2.0 *affine-point-topology*;
+RG2.0 *affine-point-topology-functoriality*; RG2.0 *points-topological-group*; ReductiveGroups §4.1
+(Jordan decomposition); Tau Ceti `TauCeti.Langlands.LGroup`,
+`TauCeti.Langlands.LGroup.isTopologicalGroup`, `TauCeti.Langlands.LGroup.IsSemisimple`,
+`TauCeti.Langlands.LGroup.IsSemisimple.mul_of_commute`,
+`TauCeti.Langlands.LGroup.isSemisimple_pow_iff`,
+`TauCeti.Langlands.LGroup.isSemisimple_of_finite_image_left`; Mathlib
+`Field.absoluteGaloisGroup`, `ContinuousMonoidHom`.
+*Lean:* none (README-only).
+
+**Checks.**
+
+- `lHom_GL1_characters`: take `H` trivial and `G = GL₁`. The L-homomorphisms over `W` are
+  `w ↦ (χ(w), w)` for the continuous characters `χ : W → Eˣ`, and all are admissible. Only `χ = 1`
+  comes from *l-group* functoriality (`TauCeti.Langlands.LGroup.map`), so the cocycle `a` is not
+  redundant. In the Galois form with `E = ℂ` these characters have finite order. With
+  `E = ℚ̄_ℓ` they need not: the `ℓ`-adic cyclotomic character is one.
+- `lHom_unipotent_not_admissible` (non-example): take `H` trivial, `G = GL₂` and a nonzero
+  continuous homomorphism `ν : W → E` to the additive group. Then
+  `w ↦ (!![1, ν(w); 0, 1], w)` is an L-homomorphism that is not admissible. For `E = ℂ` and a
+  Weil group, `ν = log‖·‖` is an example; for `E = ℂ` and `W = Γ_K` there is none, since `Γ_K` is
+  profinite. For `K = ℚ`, `W = Γ_ℚ` and `E = ℚ̄_ℓ`, `ν = log_ℓ ∘ χ_cyc` is an example, with `χ_cyc`
+  the `ℓ`-adic cyclotomic character and `log_ℓ` the `ℓ`-adic logarithm. So with `ℓ`-adic coefficients
+  a Galois-form L-homomorphism need not be admissible.
+- `lHom_conj_not_algebraic` (non-example): take `E = ℂ` and `H = G = GL₁`. The map
+  `(z, w) ↦ (z̄, w)` is a continuous homomorphism over `W`. It is not an L-homomorphism, because
+  complex conjugation on `ℂˣ` is not algebraic.
+- `lHom_projection` (non-example): take `H = G = GL₁` and nontrivial `W`. The map
+  `(z, w) ↦ (z, 1)` is a continuous homomorphism that is algebraic on `Ĥ(E)`, but it does not lie
+  over `W`. A map of dual groups alone does not determine an L-homomorphism.
+
 ### RG2.5.3 twisting elements, the canonical G_m-extension and the C-group
 
 In this section `G` is connected reductive over a field `K`, with absolute based root datum
@@ -7302,7 +7385,8 @@ The roadmap owns, layer by layer:
   representation-theoretic roadmaps that cite this one.
 - RG2.5: the dual group, its Galois action, the abstract L-group functors and the finite
   semidirect-product group scheme, with their pointwise comparisons and standard Levi subgroups
-  over coefficient fields; twisting elements, the canonical `G_m`-extension `G̃` of a connected
+  over coefficient fields; L-homomorphisms of topological L-groups, in every form and over every
+  topological coefficient field, with their admissibility, pull-back, inflation and base change; twisting elements, the canonical `G_m`-extension `G̃` of a connected
   reductive group with its canonical twisting element, the dual `Ĝ̃ = (Ĝ × G_m)/μ_2` with
   `d : Ĝ̃ → G_m`, and the C-group `^CG = ^LG̃`. Spaces of Langlands parameters, Weil–Deligne parameters and the moduli of L-parameters are not part of this
   roadmap; neither is Shapiro's lemma comparing parameters of a Weil restriction with those of the
@@ -7575,9 +7659,14 @@ prove these inputs in the validity range of the ordinary and graph-twisted finit
 
 - [Adler] Jeffrey D. Adler, *Refined anisotropic K-types and supercuspidal representations*,
   Pacific J. Math. 185 (1998), 1–32. https://msp.org/pjm/1998/185-1/
+- [Arthur 2003] James Arthur, *The principle of functoriality*, Bull. Amer. Math. Soc. (N.S.) 40
+  (2003), 39–53. https://www.claymath.org/library/cw/arthur/pdf/57.pdf
 - [Anantharaman] Sivaramakrishna Anantharaman, *Schémas en groupes, espaces homogènes et espaces
   algébriques sur une base de dimension 1*, Mém. Soc. Math. France 33 (1973), 5–79.
   http://www.numdam.org/item/MSMF_1973__33__5_0.pdf
+- [Borel] Armand Borel, *Automorphic L-functions*, in *Automorphic forms, representations and
+  L-functions* (Corvallis, 1977), Part 2, Proc. Sympos. Pure Math. 33 (1979), 27–61.
+  https://doi.org/10.1090/pspum/033.2/546608
 - [Bernstein] J. Bernstein, *Representations of p-adic groups*, Harvard lectures (1992),
   written by K. Rumelhart, Ch. II §2.1, pp. 39–42.
   https://www.math.tau.ac.il/~bernstei/Publication_list/publication_texts/Bernst_Lecture_p-adic_repr.pdf

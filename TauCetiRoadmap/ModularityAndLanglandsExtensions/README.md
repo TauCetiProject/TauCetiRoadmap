@@ -2585,25 +2585,43 @@ BCG Remark 2.5’s `Sp₁₀₄` application needs a separate local unramifiedne
 
 ### 5.2 Langlands' principle of functoriality (frontier statement)
 
-For a number field F, use Galois-form L-groups `{}^LG=Ĝ⋊Γ_F`. For connected reductive G′,G with G quasi-split,and L-homomorphism `ρ:{}^LG′→{}^LG` compatible with Galois projections,Functoriality(G′,G,`ρ`) asserts: every automorphic `π′` admits automorphic `π` with `c_v(π)=ρ(c_v(π′))` outside finitely many places,both unramified. The strong refinement uses the separately supplied local Weil groups and requires all-place LLC compatibility. This is a conjectural **hypothesis**;known cases are Layers1,4,5.
+Let F be a number field, with the closures and embeddings fixed in the Conventions. `Γ_F` is Mathlib's `Field.absoluteGaloisGroup F` with its Krull topology, and `W_F → Γ_F` is the global Weil group with its continuous dense map (GL2AutomorphicRepresentationsAndTransfer §R17.5.0). For a connected reductive group G over F, `{}^LG_Γ = Ĝ(ℂ) ⋊ Γ_F` and `{}^LG_W = Ĝ(ℂ) ⋊ W_F` are the Galois and Weil forms of its complex L-group. L-homomorphisms between them, their admissibility, pull-backs and inflation are those of ReductiveGroupsPartII RG2.5.2 (*l-homomorphism*), with coefficient field `E = ℂ`. This section uses arithmetic Frobenius throughout, in place of the geometric convention of this roadmap.
 
-- Weak functoriality is compatible with composition of L-maps and their lifts.
-- The identity representation of the L-group has the original automorphic representation as its lift.
-- cuspidal `GL₂` `Sym²`;noncuspidal isobaric inputs separately use character/direct-sum transfer and isobaric assembly.
-- unrestricted cuspidal `GL₂` symmetric powers remain frontier;§1.15 supplies ranks at most five for non-CM regular algebraic Hilbert forms,§4.13 the CM and weight-one cases over ℚ,and §4.22 reduces the all-place discrete-series lifts to `SP_n`.
+**Spherical classes.** An automorphic representation of `G(𝔸_F)` is one in the sense of AutomorphicFormsOnReductiveGroups §3.2: an irreducible admissible subquotient of the space of automorphic forms. It need not be cuspidal or discrete. Factor it as `π = ⊗′π_v` by §3.5's Flath theorem, relative to the admissible maximal compact subgroup `∏K_v` fixed there. A finite place v is *spherical for π* if three conditions hold: `G_{F_v}` is unramified, `K_v` is hyperspecial, and `π_v` has a nonzero `K_v`-fixed vector. Inertia then acts trivially on Ĝ, and `c_v(π)` is the spherical parameter of `π_v` of SmoothRepresentationsOfLocalGroups SR.4.2. It is a semisimple `Ĝ(ℂ)`-conjugacy class in the coset `Ĝ(ℂ) ⋊ Fr_v` of `Ĝ(ℂ) ⋊ (W_{F_v}/I_v)`, with the local dual group identified with Ĝ through the fixed embedding of closures. Here `Fr_v` is arithmetic Frobenius, as in SR.4.2, and induction is normalized, so these are Langlands's unitary parameters.
 
-Def. of a conjectural proposition; known triples do not prove other instances.
+**Restriction to a place.** For a place v, let `ι_v : W_{F_v} → W_F` be the local Weil map of R17.5.0 attached to the fixed embedding of closures. The restriction of an L-homomorphism `ρ : {}^LH_W → {}^LG_W` to v is its pull-back `ρ_v = ι_v^*ρ : Ĥ(ℂ) ⋊ W_{F_v} → Ĝ(ℂ) ⋊ W_{F_v}` (RG2.5.2). The L-homomorphism ρ is *unramified at v* if `ρ_v(1, σ) = (1, σ)` for every σ in the inertia subgroup `I_v`. Suppose ρ is unramified at v and inertia acts trivially on Ĥ and Ĝ. Then `ρ_v` induces a homomorphism `Ĥ(ℂ) ⋊ (W_{F_v}/I_v) → Ĝ(ℂ) ⋊ (W_{F_v}/I_v)`, which maps the `Fr_v`-coset into the `Fr_v`-coset. For admissible ρ it maps semisimple conjugacy classes to semisimple conjugacy classes (RG2.5.2). Write `ρ_v(c)` for the image of a class c.
+
+**Functoriality.** Let H and G be connected reductive groups over F with G quasi-split, and let `ρ : {}^LH_W → {}^LG_W` be an admissible L-homomorphism. Functoriality_W(H, G, ρ) asserts the following. For every automorphic representation π of `H(𝔸_F)` there are an automorphic representation Π of `G(𝔸_F)` and a finite set S of places of F, containing the archimedean places, such that for every v ∉ S:
+
+- v is spherical for π and for Π;
+- ρ is unramified at v;
+- `c_v(Π) = ρ_v(c_v(π))`.
+
+For an L-homomorphism `ρ : {}^LH_Γ → {}^LG_Γ` of Galois forms, Functoriality_Γ(H, G, ρ) is Functoriality_W(H, G, ρ_W), where `ρ_W` is the inflation of ρ; `ρ_W` is admissible by RG2.5.2, since the coefficients are `ℂ`. Both are frontier statements, defined as propositions. The known triples, in Layers 1, 4 and 5, do not prove other instances. The strong refinement matches local parameters at every place through §5.3's local correspondences; it is a separate assertion.
+
+Prove the following.
+
+- Functoriality_W(H, G, ρ) depends only on the equivalence class of ρ. It is unchanged in two cases: when `ι_v` is replaced by its conjugate by some `u ∈ W_F`, with the identification of the local dual group transported by the image of u in `Γ_F`; and when the admissible maximal compact subgroup of §3.5 is replaced by another with the same factors at all but finitely many places.
+- Galois forms. Let L/F be a finite Galois extension such that the actions on Ĥ and Ĝ and the cocycle of ρ factor through `Gal(L/F)`. Then `ρ_W` is unramified at every finite place unramified in L. At such a place, `ρ_{W,v}` on the `Fr_v`-coset is the map that ρ induces from `Ĥ(ℂ) ⋊ Gal(L/F)` to `Ĝ(ℂ) ⋊ Gal(L/F)`, with `Fr_v` sent to its Frobenius element in `Gal(L/F)`. In particular, an L-homomorphism of Galois forms is unramified at all but finitely many places.
+- Identity: Functoriality_W(G, G, id) holds for quasi-split G, with Π = π.
+- Composition: for quasi-split G and G′, Functoriality_W(H, G, ρ) and Functoriality_W(G, G′, ρ′) imply Functoriality_W(H, G′, ρ′ ∘ ρ). The reason is that `(ρ′ ∘ ρ)_v = ρ′_v ∘ ρ_v`, and a composite of maps unramified at v is unramified at v.
+
+Known and frontier instances include the following.
+
+- Known: cuspidal `GL₂` `Sym²`. Noncuspidal isobaric inputs use character and direct-sum transfer and isobaric assembly instead.
+- Frontier: unrestricted cuspidal `GL₂` symmetric powers. §1.15 supplies ranks at most five for non-CM regular algebraic Hilbert forms, §4.13 the CM and weight-one cases over ℚ, and §4.22 reduces the all-place discrete-series lifts to `SP_n`.
 
 **Checks.**
 
-- `G′=1`,`G=GL₁`,`ρ(w)=(1,w)` gives trivial Hecke character;`ρ(w)=(r(w),w)` for finite-order r gives its class-field Hecke character.
-- `GL_n→GL₁` by det lifts `π` to `ω_π`.
-- For `G′=1`,`{}^LG′=Γ_F`; a finite-image Artin representation r factors through a finite quotient Gal(E/F). Weak functoriality gives almost-everywhere Artin matching;all-place matching is separate.
-- `GL₁` map(z,w)↦(z,1) fails projection compatibility;a dual-group-only map is insufficient.
+- Take `H = 1`, `G = GL₁` and `ρ(w) = (χ(w), w)` for a continuous character χ of `W_F`. A lift of the trivial representation is the Hecke character `x ↦ χ(rec_F(x))⁻¹`, where `rec_F : C_F ≅ W_F^{ab}` is the geometric reciprocity map of R17.5.0. At a place where χ is unramified, its value on a uniformizer is `χ(Fr_v)`, as `c_v` requires. For the norm `‖·‖`, with `‖Fr_v‖ = q_v`, the lift is `|·|_𝔸⁻¹`, not `|·|_𝔸`. The norm has infinite order, so this ρ is not an inflation: Galois forms give only the finite-order χ.
+- Take `H = 1`, `G = GL_n` and a continuous `r : Γ_F → GL_n(ℂ)`, with `ρ(γ) = (r(γ), γ)`. Functoriality_Γ asserts an automorphic Π such that `c_v(Π)` is the class of `r(Fr_v)` for almost all v. This is almost-everywhere Artin matching; matching at all places is §5.6.
+- The map `det : GL_n → GL₁` lifts π to its central character `ω_π`.
+- Take `H = GL₁`, `G = GL₂` and `ρ(z, w) = (diag(z, z), w)`. The lift of a Hecke character χ is the irreducible normalized induction of `χ ⊗ χ` from the Borel subgroup. It is automorphic by AutomorphicFormsOnReductiveGroups §3.2's `automorphic_iff_cuspidalInducedConstituent`, and `c_v = diag(χ_v(ϖ_v), χ_v(ϖ_v)) ⋊ Fr_v`. It is not cuspidal: Π ranges over all automorphic representations (§5.12).
+- Take `H = 1`, `G = GL₂` and `ρ(w) = (!![1, log‖w‖; 0, 1], w)`, an L-homomorphism that is not admissible. Here `ρ_v(c_v(1))` is the class of `(!![1, log q_v; 0, 1], Fr_v)`, which is not semisimple at any finite v, while every `c_v(Π)` is semisimple. The conclusion therefore fails at every finite place, so admissibility cannot be dropped.
 
-([The principle of functoriality], §4, Conjecture (Langlands [L1]), pp. 44–45 (Bull. AMS 40 (2003)).)
+([The principle of functoriality], §4, Conjecture (Langlands [L1]), pp. 44–45 (Bull. AMS 40 (2003)); [Borel, Automorphic L-functions], §15.1, p. 54, and §17.1, pp. 56–57 (Proc. Sympos. Pure Math. 33, part 2).)
 
-*Needs:* [§1.6]; ReductiveGroups Layers 6–8; ReductiveGroupsPartII RG2.5.
+*Needs:* [§1.6]; ReductiveGroups Layers 6–8; ReductiveGroupsPartII RG2.5; GL2AutomorphicRepresentationsAndTransfer §R17.5.0; AutomorphicFormsOnReductiveGroups §§3.2, 3.5; SmoothRepresentationsOfLocalGroups SR.4.2.
 
 ### 5.3 The local Langlands conjecture for a general reductive group (frontier statement)
 
@@ -2851,6 +2869,17 @@ The identity L-homomorphism fixes each Satake conjugacy class, and composition o
 ### Dependencies
 
 Use the exact supplier contracts and the prerequisites cited in this layer’s targets.
+
+### 5.12 The hypotheses of functoriality are needed
+
+Prove that the two hypotheses of §5.2's Functoriality_W that are not part of its definitions, the broad sense of automorphic representation and the quasi-splitness of G, cannot be dropped.
+
+- Cuspidal lifts do not suffice. Take `H = GL₁`, `G = GL₂`, `ρ(z, w) = (diag(z, z), w)` and a Hecke character χ. No cuspidal automorphic representation Π of `GL₂(𝔸_F)` has `c_v(Π) = diag(χ_v(ϖ_v), χ_v(ϖ_v)) ⋊ Fr_v` for almost all v. Proof route: these are the classes of the isobaric `χ ⊞ χ` of §5.2's Checks, and strong multiplicity one for isobaric sums would make Π equal to it.
+- The target must be quasi-split. Let D be the quaternion algebra over ℚ ramified at `{p, ∞}`. Then `G = D^×` is an inner form of `H = GL₂` with the same L-group, and it is not quasi-split; take ρ to be the identity. Let π be the cuspidal representation of the weight-12 level-1 form Δ; its component `π_p` is unramified. Then π has no lift Π in the sense of §5.2. Proof route: if Π is not one-dimensional, `JL_D(Π)` is cuspidal with square-integrable p-component. If `Π = χ∘Nrd`, it has the classes of the isobaric `χ|·|^{1/2} ⊞ χ|·|^{−1/2}` at split places. In both cases strong multiplicity one for isobaric sums would force equality with π.
+
+([The principle of functoriality], §4, pp. 44–45, and §5, p. 47 (Bull. AMS 40 (2003)), for the quasi-split hypothesis.)
+
+*Needs:* [§5.2]; GL2AutomorphicRepresentationsAndTransfer §R17.3.1; AutomorphicLFunctionsAndLocalFactors §AL.3.7.2.
 
 ## Downstream consumers
 
@@ -3263,6 +3292,10 @@ Unless marked journal/published or otherwise, locators use the linked edition be
 
 - James Arthur and Laurent Clozel. *Simple algebras, base change, and the advanced theory of the trace formula*. Annals of Mathematics Studies 120 (1989). Chapter III, §6, pp. 214–219, supplies cyclic automorphic induction and its cuspidality criterion.
 
+### Reference: borel-1979
+
+- Armand Borel. *Automorphic L-functions*. In *Automorphic forms, representations and L-functions* (Corvallis, 1977), Part 2, Proc. Sympos. Pure Math. 33, Amer. Math. Soc. (1979), 27–61. [DOI](https://doi.org/10.1090/pspum/033.2/546608). Locators are printed pages.
+
 ### Reference: bcg-2025
 
 - George Boxer, Frank Calegari, Toby Gee. [Cuspidal cohomology classes for GL_n(Z)](https://arxiv.org/pdf/2309.15944v3). (12 Sep 2024); published J. Amer. Math. Soc. 38 (2025)
@@ -3647,6 +3680,7 @@ Unless marked journal/published or otherwise, locators use the linked edition be
 [§4.27]: #427-bianchi-modular-forms-their-fourier-coefficients-and-parabolic-cohomology
 [CKPSS04]: #reference-ckpss-2004
 [The principle of functoriality]: #reference-arthur-2003
+[Borel, Automorphic L-functions]: #reference-borel-1979
 [§5.1]: #51-generic-transfer-from-split-classical-groups-to-gl_n-and-its-image-cogdellkimpiatetski-shapiroshahidi-ginzburgrallissoudry
 [§5.2]: #52-langlands-principle-of-functoriality-frontier-statement
 [Fargues–Scholze]: #reference-fargues-scholze-2021
