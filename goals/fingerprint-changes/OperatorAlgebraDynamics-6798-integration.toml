@@ -1,0 +1,7 @@
+[[section]]
+key = "OperatorAlgebraDynamics.D9"
+from_fp = "949010dc13a8"
+to_fp = "a587f4929041"
+fp_rule = 1
+kind = "strengthened"
+note = "The existing D9 section retains its thermodynamic targets in D9.Core and gains three generic locality/remainder/spectral-flow targets, with external prerequisites stated at the parent section. No completion for the earlier text certifies the new targets."

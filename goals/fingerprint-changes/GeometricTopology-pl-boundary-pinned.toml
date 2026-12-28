@@ -1,0 +1,7 @@
+[[section]]
+key = "GeometricTopology.commitf98bd9c3"
+from_fp = "c775f37fa18c"
+to_fp = "da63c5f9aea6"
+fp_rule = 1
+kind = "editorial"
+note = "The list of what the pinned library has gains, in its PL groupoid entry, the PL structure on the boundary of a PL manifold and the PL inclusion of the boundary (PLGroupoid/Boundary.lean), which the new 1.6a uses. No target changes."

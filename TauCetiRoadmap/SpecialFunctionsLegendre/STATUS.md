@@ -1,44 +1,57 @@
-<!--tauceti-status:v1 {"roadmap":"SpecialFunctionsLegendre","to_sha":"5979d7ef2c5457804270452c081457ab4442741f","ts":"2026-12-13T09:28:07Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"the five function definitions, the equation for each, holomorphy and symmetries (1.2), contiguous relations (1.4), integer order (1.5), 1.6 on all of D","state":"partial"},{"id":"Layer 2","remaining":"integer-order Rodrigues and 𝖯_n = Pₙ (2.1), orthogonality for m \u003e 0 (2.4), the addition theorem in Ferrers form (2.5)","state":"partial"},{"id":"Layer 3","remaining":"everything; needs Y_{l,m}, hence the Ferrers functions of 1.1","state":"untouched"},{"id":"Layer 4","remaining":"all of 4.1–4.4, and 4.5 beyond Heine's order-zero Q_ν","state":"partial"},{"id":"Layer 5","remaining":"Wronskians of the named functions, connection formulas, Whipple's formula, values on the cut","state":"untouched"},{"id":"Layer 6","remaining":"local constancy of the zero count (6.1) and the zero counts of DLMF §14.16 (6.2)","state":"partial"},{"id":"Layer 7","remaining":"second-kind recurrences for general order, 𝖰_n and Q_n (7.2), DLMF 14.11 derivatives, continued fractions (7.4)","state":"partial"},{"id":"Layer 8","remaining":"everything; Heine's-integral Q_ν exists but is not yet identified with associatedLegendreQ","state":"untouched"},{"id":"Layer 9","state":"untouched"},{"id":"Layer 10","state":"untouched"},{"id":"Layer 11","remaining":"everything; Jacobi functions exist in Tau Ceti but are not yet linked to Legendre functions","state":"untouched"}],"readme_sha":"c73b428af7e7fc9eaa01920abed4c59d0d54a6e9a5384e01d534e2daff52f810","roadmap":"SpecialFunctionsLegendre","to_sha":"5979d7ef2c5457804270452c081457ab4442741f"}-->
+<!--tauceti-status:v1 {"roadmap":"SpecialFunctionsLegendre","to_sha":"4439b07132087ce79efeeea6c9398909eb6a6baf","ts":"2026-12-22T12:04:06Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"ferrersQ, olverLegendreQ, associatedLegendreQ; the equation for each function; contiguous relations (1.4); integer order (1.5); 1.6 on all of D","state":"partial"},{"id":"Layer 2","remaining":"integer-order Rodrigues, vanishing and parity (2.1); orthogonality for m \u003e 0 (2.4); the addition theorem in Ferrers form (2.5)","state":"partial"},{"id":"Layer 3","remaining":"everything; Y_{l,m} can now be built from ferrersP","state":"untouched"},{"id":"Layer 4","remaining":"4.1–4.4, and 4.5 beyond Heine's order-zero Q_ν","state":"partial"},{"id":"Layer 5","remaining":"Wronskians of the named functions, connection formulas, Whipple's formula, values on the cut","state":"untouched"},{"id":"Layer 6","remaining":"the zero counts of DLMF §14.16 (6.2)","state":"partial"},{"id":"Layer 7","remaining":"general-order recurrences (7.1); Ferrers 𝖰_n, Q_n = n!𝑸_n, second-kind generating functions (7.2); order derivatives (7.3); continued fractions (7.4)","state":"partial"},{"id":"Layer 8","remaining":"8.1, 8.2, and 8.3 beyond Neumann's integral for Heine's Q_n on (1, ∞); needs associatedLegendreQ","state":"partial"},{"id":"Layer 9","state":"untouched"},{"id":"Layer 10","remaining":"10.1–10.3; Heine's expansion for complex first argument and its uniform convergence; Christoffel's formula in Ferrers form","state":"partial"},{"id":"Layer 11","remaining":"everything; Jacobi functions exist in Tau Ceti but are not yet linked to Legendre functions","state":"untouched"}],"readme_sha":"c73b428af7e7fc9eaa01920abed4c59d0d54a6e9a5384e01d534e2daff52f810","roadmap":"SpecialFunctionsLegendre","to_sha":"4439b07132087ce79efeeea6c9398909eb6a6baf"}-->
 # Status: SpecialFunctionsLegendre
 
-This file documents the status of the SpecialFunctionsLegendre roadmap up until `5979d7e` (2026-12-13T09:28:07Z). There may have been subsequent updates.
+This file documents the status of the SpecialFunctionsLegendre roadmap up until `4439b07` (2026-12-22T12:04:06Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** The Legendre polynomials themselves are essentially finished. They have Schläfli's and Laplace's integrals, both generating functions, orthogonality with the norms, and the Christoffel–Darboux formula. None of the five Legendre functions of general degree and order has been defined yet. Every layer that is stated in terms of them is therefore either partial or not begun.
+**At a glance.** The Legendre polynomials are essentially finished, and Heine's Q_ν now has its integer-degree theory on (1, ∞), up to Heine's expansion. The two functions of the first kind, 𝖯^μ_ν and P^μ_ν, are defined with their holomorphy and symmetries. The three functions of the second kind are not, and neither is the spherical harmonic Y_{l,m}. That leaves Layers 3, 5, 9 and 11 untouched and every other layer partial.
 
 ### Named results
 
-- **The generating function of the Legendre polynomials**: ∑ Pₙ(z) hⁿ = (1 − 2zh + h²)^{−1/2} for every complex z with |h| < min|z ± (z² − 1)^{1/2}|. It comes with the expansion at infinity in its corrected sign ([`Complex.hasSum_legP_mul_pow`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Legendre/GeneratingFunction.html#Complex.hasSum_legP_mul_pow)).
-- **Orthogonality of the Legendre polynomials**: ∫₋₁¹ Pₗ(x) Pₙ(x) dx is 2/(2n + 1) when l = n and 0 otherwise ([`TauCeti.Real.integral_legP_mul_legP`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Legendre/Orthogonality.html#TauCeti.Real.integral_legP_mul_legP)).
-- **Laplace's integral**: Pₙ(z) = π⁻¹ ∫₀^π (z + w cos φ)ⁿ dφ for every complex z and either square root w of z² − 1. It follows from Schläfli's contour integral ([`Complex.legP_eq_inv_pi_mul_integral`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Legendre/SchlafliLaplace.html#Complex.legP_eq_inv_pi_mul_integral)).
-- **The Christoffel–Darboux formula**: (x − y) ∑_{k ≤ n} (2k + 1) Pₖ(x) Pₖ(y) = (n + 1)(Pₙ₊₁(x) Pₙ(y) − Pₙ(x) Pₙ₊₁(y)), over any field where 2 ≠ 0. A confluent form is also proved ([`TauCeti.legP_christoffelDarboux`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Legendre/ChristoffelDarboux.html#TauCeti.legP_christoffelDarboux)).
-- **Sturm's comparison theorem**: if q₁ ≤ q₂, then between consecutive zeros of a solution of p y″ + p′ y′ + q₁ y = 0, every solution for q₂ has a zero, unless it is a multiple of the first solution. ([`TauCeti.exists_mem_Ioo_eq_zero_or_eq_mul_of_sturmLiouville`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/Sturm.html#TauCeti.exists_mem_Ioo_eq_zero_or_eq_mul_of_sturmLiouville)).
+- **Heine's expansion** — 1/(t − z) = ∑ (2n + 1) Qₙ(t) Pₙ(z) for z inside the ellipse with foci ±1 through a real point t > 1 ([`Complex.hasSum_heine_ofReal`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Legendre/SecondKind/HeineExpansion.html#Complex.hasSum_heine_ofReal)).
+- **Neumann's integral** — Qₙ(t) = ½ ∫₋₁¹ Pₙ(s)/(t − s) ds for t > 1, connecting Heine's function of the second kind to the polynomials ([`Complex.legendreQ_nat_eq_integral`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Legendre/SecondKind/Nat.html#Complex.legendreQ_nat_eq_integral)).
+- **The generating function of the Legendre polynomials** — ∑ Pₙ(z) hⁿ = (1 − 2zh + h²)^{−1/2} for every complex z with |h| < min|z ± (z² − 1)^{1/2}|. The expansion at infinity is also proved, with its sign corrected ([`Complex.hasSum_legP_mul_pow`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Legendre/GeneratingFunction.html#Complex.hasSum_legP_mul_pow)).
+- **Orthogonality of the Legendre polynomials** — ∫₋₁¹ Pₗ Pₙ dx is 2/(2n + 1) when l = n and 0 otherwise ([`TauCeti.Real.integral_legP_mul_legP`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Legendre/Orthogonality.html#TauCeti.Real.integral_legP_mul_legP)).
+- **Laplace's integral** — Pₙ(z) = π⁻¹ ∫₀^π (z + w cos φ)ⁿ dφ for every complex z and either square root w of z² − 1. ([`Complex.legP_eq_inv_pi_mul_integral`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Legendre/SchlafliLaplace.html#Complex.legP_eq_inv_pi_mul_integral)).
 
 ### Notable definitions and infrastructure
 
-- **Abel's identity and the span criterion for the associated Legendre equation.** (1 − z²) times the Wronskian of two solutions is constant, and two solutions whose Wronskian is nonzero span all solutions ([`TauCeti.one_sub_sq_mul_wronskian_eq_of_legendreEquation`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Legendre/Wronskian.html#TauCeti.one_sub_sq_mul_wronskian_eq_of_legendreEquation)).
-- **The branch geometry of the two cut planes.** The Möbius map and the splittings of the principal powers make the identity theorem usable in the variable ([`Complex.one_sub_sq_cpow`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Legendre/Branch.html#Complex.one_sub_sq_cpow)).
-- **Heine's function of the second kind.** Q_ν(t) is defined on t > 1 by Heine's integral ([`Complex.legendreQ`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Legendre/SecondKind.html#Complex.legendreQ)). It already has its hypergeometric form, Legendre's equation, its logarithmic singularity at 1, its decay at ∞, and the three-term recurrence. It is not yet identified with the roadmap's `associatedLegendreQ`.
+- **The Ferrers function and the associated Legendre function of the first kind.** Both are defined for all complex ν, μ through the regularized Gauss function. Both are jointly analytic in (ν, μ, z) on their cut planes, and at integer degree and order zero both agree with the Legendre polynomial ([`Complex.ferrersP`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Legendre/FirstKind.html#Complex.ferrersP)).
+- **Heine's function of the second kind.** Q_ν(t) is defined on t > 1 by Heine's integral ([`Complex.legendreQ`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Legendre/SecondKind/Basic.html#Complex.legendreQ)). It has its hypergeometric form, Legendre's equation, its behaviour at 1 and ∞, the three-term recurrence and geometric decay in the degree. It is not yet identified with the roadmap's `associatedLegendreQ`, which does not exist yet.
+- **Sturm theory for p y″ + p′ y′ + q y = 0.** It has the comparison and separation theorems, simple zeros, and [continuity of the zero count in a parameter](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/Sturm.html#TauCeti.continuousOn_ncard_setOf_eq_zero_of_sturmLiouville). This is the input the zero counts of Layer 6 need.
 
 ### Roadmap coverage
 
-**Layer 2** is partial. Schläfli's and Laplace's integrals (2.2) and the generating functions of the first kind (2.3) are done. Orthogonality (2.4) is done only at order m = 0. The Christoffel–Darboux sum (2.5) is done for the polynomials. The addition theorem exists only in the Wigner form d^l_{m0} from SU(2) representation theory ([`TauCeti.SU2.legendre_addition`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/SU2/WignerSmallD/Addition.html#TauCeti.SU2.legendre_addition)), not in Ferrers form. Of 2.1, only the order-zero Rodrigues formula is present.
+**Layer 1** is partial.
+- Done: the branch targets of 1.1, with 𝖯^μ_ν and P^μ_ν; their holomorphy, conjugation and degree symmetry (1.2); Abel's identity and the span criterion (1.3).
+- Missing: `ferrersQ`, `associatedLegendreQ` and `olverLegendreQ`, the equation for each named function, the contiguous relations (1.4) and integer order (1.5).
+- 1.6 is proved only under a norm bound.
 
-**Layer 1** is partial. It has the branch targets (1.1), Abel's identity and the span criterion (1.3), and the equation with two unequal orders (1.6), the last only under a norm bound. The tree holds none of `ferrersP`, `ferrersQ`, `associatedLegendreP`, `associatedLegendreQ` or `olverLegendreQ`. That leaves 1.2, 1.4, 1.5 and the equation for each function open.
+**Layer 2** is partial.
+- Done: agreement with the polynomial (2.1), Schläfli and Laplace (2.2), the generating functions (2.3), and Christoffel–Darboux (2.5).
+- Done at order zero only: orthogonality (2.4).
+- Missing: the integer-order Rodrigues formulas and parity of 2.1.
+- The addition theorem exists only in the SU(2) form ([`TauCeti.SU2.legendre_addition`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/SU2/WignerSmallD/Addition.html#TauCeti.SU2.legendre_addition)).
 
-**Layers 4 and 7** are partial only through Heine's Q_ν at order zero. That gives its behaviour at 1 and ∞ (4.5), its recurrence and its values Q₀ and Q₁ (7.1–7.2), and its derivative in the degree. **Layer 6** is partial: the Sturm comparison and separation theorems of 6.1 are proved, but the continuity of the zero count and all of 6.2 are not.
+**Layer 6** is partial. Sturm theory (6.1) is in place, but none of the zero counts of 6.2.
 
-**Layers 3, 5, 8, 9, 10 and 11** are untouched in the roadmap's terms, because each needs the named functions. Some inputs exist elsewhere in Tau Ceti, such as the L² density of spherical harmonics and the Jacobi functions.
+**Layers 4, 7, 8 and 10** are partial only through Heine's Q_ν on (1, ∞):
+- its behaviour at 1 and ∞ (4.5);
+- its recurrence, and Qₙ₊₁ = Pₙ₊₁ Q₀ − Wₙ (7.1–7.2);
+- Neumann's integral (8.3);
+- Christoffel's second formula and Heine's expansion for a real first argument (10.4).
+
+**Layers 3, 5, 9 and 11** are untouched. Each needs Y_{l,m} or a function of the second kind.
 
 ## The frontier
 
-- **The five functions (1.1).** Define 𝖯^μ_ν, 𝖰^μ_ν, P^μ_ν, Q^μ_ν and 𝑸^μ_ν through the regularized Gauss function, then prove the equation for each (1.3). Most other layers are blocked on this.
-- **Agreement and the integer-order Rodrigues formulas (2.1).** Two pieces remain: 𝖯_n = P_n = Pₙ, and DLMF 14.7.8–14.7.15 for m > 0 with vanishing and parity. This needs 1.1.
-- **Ferrers orthogonality and the Ferrers addition theorem (2.4–2.5).** Orthogonality is open for m > 0. The SU(2) addition theorem could transfer once d^l_{m0} is identified with 𝖯^m_l up to normalization.
-- **Identifying Heine's Q_ν with `associatedLegendreQ` (8.3).** This would turn the existing asymptotics and recurrence into milestones of 4.5 and 7.1.
-- **Zero counts (6.1–6.2).** What remains is the local constancy of the zero count in a family, followed by DLMF §14.16. This needs the Wronskians of 5.1 and the endpoint behaviour of 4.5.
+- **The functions of the second kind (1.1).** Define `ferrersQ`, `olverLegendreQ` and `associatedLegendreQ`, then identify Heine's Q_ν with `associatedLegendreQ` at μ = 0. The second step turns this window's integer-degree results into milestones on U.
+- **The equation for 𝖯^μ_ν and P^μ_ν (1.3), and the contiguous relations (1.4).** The definitions and holomorphy are in place. What remains is the reduction to the hypergeometric equation, and Layer 2's integer-order Rodrigues formulas.
+- **Ferrers orthogonality and the Ferrers addition theorem (2.4–2.5).** Both are open for m > 0. The SU(2) addition theorem could transfer once d^l_{m0} is identified with 𝖯^m_l.
+- **Spherical harmonics (Layer 3).** Y_{l,m} can now be defined from `ferrersP`. Tau Ceti already has L² density of spherical harmonics in the polynomial picture.
+- **Zero counts (6.2).** Sturm theory is ready. The counts still need the Wronskians of 5.1 and the endpoint behaviour of 4.5 for the named functions.

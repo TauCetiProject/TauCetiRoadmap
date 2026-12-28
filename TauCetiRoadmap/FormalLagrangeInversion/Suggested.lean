@@ -1,4 +1,7 @@
 import Mathlib
+import TauCeti.Combinatorics.Digraph.Arborescence
+import TauCeti.Combinatorics.SimpleGraph.RootedForest
+import TauCeti.Combinatorics.WeightedDigraph.MatrixTree
 import TauCeti.RingTheory.LaurentSeries.Derivative
 import TauCeti.RingTheory.LaurentSeries.Substitution.Basic
 import TauCeti.RingTheory.MvPowerSeries.Primitive.Basic
@@ -23,9 +26,12 @@ The headline theorems, each with `sorry`, are the Lagrange inversion formula
 formula `MvPowerSeries.coeff_subst_lagrangeSolution`, the inverse and implicit function theorems
 `existsUnique_subst_inverse_iff` and `existsUnique_subst_eq_zero`, Raney's cycle lemma
 `List.card_filter_sum_take_rotate_pos`, the forest expansion
-`coeff_pow_lagrangeSolution_eq_finsum` and the weighted cycle lemma
-`nsmul_finsum_prod_map_isForestCode`; the other statements with `sorry` are the laws of `powOf`,
-the differential equations, the API of the Laurent substitution and the tree series.
+`coeff_pow_lagrangeSolution_eq_finsum` with its word form
+`coeff_pow_lagrangeSolution_eq_finsum_isForestCode`, the weighted cycle lemma
+`nsmul_finsum_prod_map_isForestCode` and the forest polynomial
+`sum_prod_pow_numChildren_of_rootSet_eq`; the other statements with `sorry` are the laws of `powOf`,
+the differential equations, the API of the Laurent substitution, the tree series, and the bridges,
+counts and generating functions of rooted forests.
 
 Thirteen statements are short compositions of supplier lemmas and are proved here; they are API
 of the owned definitions and sanity checks of them, not targets: `constantCoeff_powOf`,
@@ -41,12 +47,13 @@ in 2.1 (Mathlib's `PowerSeries.derivative.ext`); the antiderivative laws of 2.1 
 lemma of Tau Ceti's `MvPowerSeries.primitive`); the divided form, the powers `fᵏ` and the
 inverse-series form of 4.3 (division by `n`, the case `H = Xᵏ`, the reversion of 4.1); the
 integer powers of 4.5 (the case `H = Xᵏ`); the general cycle lemma of 5.1 (BienaymeGaltonWatsonTrees
-2.4 read backwards); the word form of 5.2 (a reindexing by BienaymeGaltonWatsonTrees 2.1); the
+2.4 read backwards); the
 power formula of 5.3 (the weighted cycle lemma at `w = coeff · φ`); the one-variable form of 6.2
 (one index); the form `r/(sn + r) C(sn + r, n)` and the count of `s`-ary trees in 7.1
 (absorption, and BienaymeGaltonWatsonTrees 2.6); the series `e^(aT)` of 7.2 (the case
-`H = e^(aX)`); and the counts of rooted trees and of forests of `k` trees in 7.3 (sums of the
-headline over root sets).
+`H = e^(aX)`); the counts of rooted trees and of forests of `k` trees in 7.3 (sums of the
+headline over root sets); and, in 7.4 and 7.5, the relabelling of rooted forests and their number
+for a given root set or number of roots (the forest polynomial at `x = 1`).
 The supplier declarations named in the README are listed at the end by `#check`.
 
 Conventions. Formal series are Mathlib's `PowerSeries`, `MvPowerSeries` and `LaurentSeries`.
@@ -487,7 +494,7 @@ variable {R : Type*} [CommRing R]
 theorem isUnit_coe_lagrangeSolution (u : R⟦X⟧ˣ) :
     IsUnit ((lagrangeSolution (u : R⟦X⟧) : R⟦X⟧) : R⸨X⸩) :=
   LaurentSeries.isUnit_coe_of_isUnit_coeff_one (constantCoeff_lagrangeSolution _)
-    (by simpa [coeff_one_lagrangeSolution] using (PowerSeries.isUnit_iff_constantCoeff.mp u.isUnit))
+    (by simp [coeff_one_lagrangeSolution])
 
 /-- 4.5: **Lagrange inversion for Laurent series** (Stanley EC2, Theorem 5.4.2, (5.55), and
 Corollary 5.4.3, (5.65); Gessel, Theorem 2.1.1, (2.1.1)), over a commutative ring: if
@@ -555,6 +562,14 @@ theorem coeff_pow_lagrangeSolution_eq_finsum (φ : R⟦X⟧) (k n : ℕ) :
     coeff n (lagrangeSolution φ ^ k) =
       ∑ᶠ f ∈ {f : PlaneForest | f.length = k ∧ PlaneForest.size f = n},
         ((PlaneForest.degrees f).map fun d ↦ coeff d φ).prod := by
+  sorry
+
+/-- 5.2: **the word expansion**: `[Xⁿ] fᵏ` is the sum, over the words `w` of length `n` that code
+a forest of `k` trees, of `∏ᵢ φ_{wᵢ}`. -/
+theorem coeff_pow_lagrangeSolution_eq_finsum_isForestCode (φ : R⟦X⟧) (k n : ℕ) :
+    coeff n (lagrangeSolution φ ^ k) =
+      ∑ᶠ w ∈ {w : List ℕ | w.length = n ∧ IsForestCode k w},
+        (w.map fun d ↦ coeff d φ).prod := by
   sorry
 
 end PlaneTrees
@@ -715,6 +730,160 @@ theorem mul_card_rootedForests_top (n : ℕ) (R : Finset (Fin n)) :
 
 end LabelledForests
 
+section RootedForests
+
+open Finset
+
+variable {V : Type*} [Fintype V] [DecidableEq V]
+
+/-- 7.4: a rooted forest on `V` is a parent function `p : V → Option V`, with `p v = none` at the
+roots, in which every vertex reaches a root: adjoining `none` above the roots gives an arborescence
+of `Option V` converging to `none`. -/
+def IsRootedForest (p : V → Option V) : Prop :=
+  TauCeti.IsArborescence none fun o ↦ o.bind p
+
+/-- 7.4: the roots, the vertices without a parent. -/
+def rootSet (p : V → Option V) : Finset V := univ.filter fun v ↦ p v = none
+
+/-- 7.4: the number of children of `v`. -/
+def numChildren (p : V → Option V) (v : V) : ℕ := (univ.filter fun u ↦ p u = some v).card
+
+/-- 7.4: the edges `{v, u}` with `p v = some u`. -/
+def forestEdges (p : V → Option V) : Finset (Sym2 V) :=
+  univ.filter fun e ↦ ∃ v u, p v = some u ∧ e = s(v, u)
+
+/-- 7.4: the edges `{v, p v}` of the tree on `Option V` obtained by adjoining `none`. -/
+def treeEdges (p : V → Option V) : Finset (Sym2 (Option V)) :=
+  univ.image fun v ↦ s(some v, p v)
+
+/-- 7.4: every vertex is a root or a child of exactly one vertex. No acyclicity is needed. -/
+theorem sum_numChildren_add_card_rootSet (p : V → Option V) :
+    ∑ v, numChildren p v + (rootSet p).card = Fintype.card V := by
+  sorry
+
+/-- 7.4: in a rooted forest every vertex descends from exactly one root. -/
+theorem IsRootedForest.existsUnique_root {p : V → Option V} (hp : IsRootedForest p) (v : V) :
+    ∃! r, r ∈ rootSet p ∧ Relation.ReflTransGen (fun a b ↦ p a = some b) v r := by
+  sorry
+
+/-- 7.4: **parent functions and edge sets**: the rooted forests with root set `R` are the forests
+rooted at `R` of 7.3, here as Tau Ceti's `SimpleGraph.rootedForests`. -/
+theorem bijOn_forestEdges (R : Finset V) :
+    Set.BijOn forestEdges {p : V → Option V | IsRootedForest p ∧ rootSet p = R}
+      ((⊤ : SimpleGraph V).rootedForests R : Set (Finset (Sym2 V))) := by
+  sorry
+
+/-- 7.4: **adjoining a vertex above the roots**: the rooted forests with root set `R` are the trees
+on `Option V` in which the neighbours of `none` are the vertices of `R`. -/
+theorem bijOn_treeEdges (R : Finset V) :
+    Set.BijOn treeEdges {p : V → Option V | IsRootedForest p ∧ rootSet p = R}
+      {T | T ∈ (⊤ : SimpleGraph (Option V)).spanningTrees ∧ ∀ v, s(none, some v) ∈ T ↔ v ∈ R} := by
+  sorry
+
+open Classical in
+/-- 7.5: **the forest polynomial**: for a root set `R ≠ V`, with weight `x v` for each child of `v`,
+`∑_F ∏_v x_v^(#children v) = (∑_{v ∈ R} x_v) (∑_v x_v)^(n - #R - 1)`. -/
+theorem sum_prod_pow_numChildren_of_rootSet_eq {S : Type*} [CommSemiring S] (x : V → S)
+    {R : Finset V} (hR : R ≠ univ) :
+    ∑ p ∈ univ.filter (fun p : V → Option V ↦ IsRootedForest p ∧ rootSet p = R),
+        ∏ v, x v ^ numChildren p v =
+      (∑ v ∈ R, x v) * (∑ v, x v) ^ (Fintype.card V - R.card - 1) := by
+  sorry
+
+open Classical in
+/-- 7.5: the forest polynomial at `R = V` is `1`. -/
+theorem sum_prod_pow_numChildren_of_rootSet_eq_univ {S : Type*} [CommSemiring S] (x : V → S) :
+    ∑ p ∈ univ.filter (fun p : V → Option V ↦ IsRootedForest p ∧ rootSet p = univ),
+        ∏ v, x v ^ numChildren p v = 1 := by
+  sorry
+
+open Classical in
+/-- 7.5: the sum of the forest polynomials over the root sets of size `k`, for `1 ≤ k ≤ n`. -/
+theorem sum_prod_pow_numChildren_of_card_rootSet_eq {S : Type*} [CommSemiring S] (x : V → S)
+    {k : ℕ} (hk : 1 ≤ k) (hkn : k ≤ Fintype.card V) :
+    ∑ p ∈ univ.filter (fun p : V → Option V ↦ IsRootedForest p ∧ (rootSet p).card = k),
+        ∏ v, x v ^ numChildren p v =
+      ((Fintype.card V - 1).choose (k - 1) : S) * (∑ v, x v) ^ (Fintype.card V - k) := by
+  sorry
+
+open Classical in
+/-- 7.5: all rooted forests, with a factor `u` for each root, on a nonempty vertex set. -/
+theorem sum_pow_card_rootSet_mul_prod_pow_numChildren {S : Type*} [CommSemiring S] [Nonempty V]
+    (u : S) (x : V → S) :
+    ∑ p ∈ univ.filter (fun p : V → Option V ↦ IsRootedForest p),
+        u ^ (rootSet p).card * ∏ v, x v ^ numChildren p v =
+      u * (u + ∑ v, x v) ^ (Fintype.card V - 1) := by
+  sorry
+
+open Classical in
+/-- 7.5: there are `(n + 1)^(n - 1)` rooted forests on `n` vertices, `n = 0` included. -/
+theorem card_isRootedForest :
+    (univ.filter fun p : V → Option V ↦ IsRootedForest p).card =
+      (Fintype.card V + 1) ^ (Fintype.card V - 1) := by
+  sorry
+
+open Classical in
+/-- 7.5: rooted forests with a given root set `R ≠ V` and given numbers of children. -/
+theorem card_rootSet_numChildren_eq_mul {R : Finset V} (hR : R ≠ univ) (δ : V → ℕ)
+    (hδ : ∑ v, δ v + R.card = Fintype.card V) :
+    (univ.filter fun p : V → Option V ↦
+        IsRootedForest p ∧ rootSet p = R ∧ numChildren p = δ).card * ∏ v, (δ v).factorial =
+      (∑ v ∈ R, δ v) * (Fintype.card V - R.card - 1).factorial := by
+  sorry
+
+open Classical in
+/-- 7.5: **ordered degree sequences** (Stanley EC2, Theorem 5.3.4): rooted forests with `k ≥ 1`
+roots and given numbers of children. -/
+theorem card_numChildren_eq {k : ℕ} (hk : 1 ≤ k) (δ : V → ℕ)
+    (hδ : ∑ v, δ v + k = Fintype.card V) :
+    (univ.filter fun p : V → Option V ↦
+        IsRootedForest p ∧ (rootSet p).card = k ∧ numChildren p = δ).card =
+      (Fintype.card V - 1).choose (k - 1) * Nat.multinomial univ δ := by
+  sorry
+
+open Classical in
+/-- 7.5: **types** (Stanley EC2, Corollary 5.3.5): rooted forests with a given multiset of numbers
+of children, denominators cleared. -/
+theorem card_numChildren_multiset_eq_mul {k : ℕ} (hk : 1 ≤ k) (m : Multiset ℕ)
+    (hcard : m.card = Fintype.card V) (hsum : m.sum + k = Fintype.card V) :
+    (univ.filter fun p : V → Option V ↦
+        IsRootedForest p ∧ univ.val.map (numChildren p) = m).card *
+        ((m.map Nat.factorial).prod * ∏ i ∈ m.toFinset, (m.count i).factorial) =
+      (Fintype.card V - 1).choose (k - 1) * (Fintype.card V - k).factorial *
+        (Fintype.card V).factorial := by
+  sorry
+
+open Classical in
+/-- 7.6: the number of rooted forests on `Fin n` with `k` roots. -/
+def forestCount (k n : ℕ) : ℕ :=
+  (univ.filter fun p : Fin n → Option (Fin n) ↦ IsRootedForest p ∧ (rootSet p).card = k).card
+
+open Classical in
+/-- 7.6: the number of rooted forests on `Fin n`. -/
+def allForestCount (n : ℕ) : ℕ :=
+  (univ.filter fun p : Fin n → Option (Fin n) ↦ IsRootedForest p).card
+
+end RootedForests
+
+namespace PowerSeries
+
+variable (A : Type*) [CommRing A] [Algebra ℚ A]
+
+/-- 7.6: **powers of the tree function count rooted forests** (Stanley EC2, (5.40)):
+`Tᵏ = k! ∑ₙ p_k(n) Xⁿ / n!`; for `k = 1`, `T` is the series of rooted trees. -/
+theorem treeFunction_pow_eq (k : ℕ) :
+    treeFunction A ^ k =
+      (k.factorial : A⟦X⟧) * mk fun n ↦ algebraMap ℚ A (forestCount k n / n.factorial) := by
+  sorry
+
+/-- 7.6: **all rooted forests** (Stanley EC2, Proposition 5.3.1): `e^T = ∑ₙ p(n) Xⁿ / n!`. -/
+theorem exp_subst_treeFunction :
+    (exp A).subst (treeFunction A) =
+      mk fun n ↦ algebraMap ℚ A (allForestCount n / n.factorial) := by
+  sorry
+
+end PowerSeries
+
 end TauCetiRoadmap.FormalLagrangeInversion
 
 -- Supplier declarations named in the README.
@@ -768,4 +937,12 @@ end TauCetiRoadmap.FormalLagrangeInversion
 #check @Matrix.det
 #check @TauCeti.LaurentSeries.substAlgHom_comp_substAlgHom_apply
 #check @TauCeti.LaurentSeries.substAlgHom_X
+#check @TauCeti.IsArborescence
+#check @TauCeti.arborescenceSum
+#check @TauCeti.det_submatrix_outLaplacian
+#check @SimpleGraph.rootedForests
+#check @SimpleGraph.spanningTrees
+#check @Nat.multinomial
+#check @Finset.sum_pow_eq_sum_piAntidiag
+#check @Relation.ReflTransGen
 #check @PowerSeries.subst_substInvOfIsUnit_left
