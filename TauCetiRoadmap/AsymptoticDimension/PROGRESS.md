@@ -1,0 +1,12 @@
+# Progress log: AsymptoticDimension
+
+An append-only record of what landed on the AsymptoticDimension roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"6591cdb485ae04592bbb9a453971f4de46851397","prs":["forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#19300"],"roadmap":"AsymptoticDimension","to_sha":"acc4df3b149481dc82c441d5709f5221ef8b31c3"}-->
+## AsymptoticDimension: 2026-12-23 to 2026-12-23 (`6591cdb` to `acc4df3`)
+
+The roadmap opened with its definition and its first computation: the integers have asymptotic dimension exactly one ([`Metric.asdim_int`](https://taucetiproject.org/docs/TauCeti/Topology/MetricSpace/AsymptoticDimension/Basic.html#Metric.asdim_int)) (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/19300). The upper bound colours each integer by the parity of its quotient by a scale larger than `r` ([`Metric.asdimLE_int_one`](https://taucetiproject.org/docs/TauCeti/Topology/MetricSpace/AsymptoticDimension/Basic.html#Metric.asdimLE_int_one)), and the lower bound comes from the fact that the whole line has dimension zero at scale `r` only when `r < 1`, since from `1` on every integer is joined to `0` by unit steps ([`Metric.hasDimZeroAtScale_univ_int_iff`](https://taucetiproject.org/docs/TauCeti/Topology/MetricSpace/AsymptoticDimension/Basic.html#Metric.hasDimZeroAtScale_univ_int_iff)).
+
+Underneath sits the whole of §1.1: dimension zero at a scale ([`Metric.HasDimZeroAtScale`](https://taucetiproject.org/docs/TauCeti/Topology/MetricSpace/AsymptoticDimension/Basic.html#Metric.HasDimZeroAtScale)), the predicate "asymptotic dimension at most `n`" and the value [`Metric.asdim`](https://taucetiproject.org/docs/TauCeti/Topology/MetricSpace/AsymptoticDimension/Basic.html#Metric.asdim) in `ℕ∞`, with monotonicity in the set, the scale and `n`, and the characterisation of `asdim X ≤ n`. The chain criterion is there too: a set has dimension zero at scale `r` exactly when points joined by `r`-chains inside it are uniformly close ([`Metric.hasDimZeroAtScale_iff_reflTransGen`](https://taucetiproject.org/docs/TauCeti/Topology/MetricSpace/AsymptoticDimension/Basic.html#Metric.hasDimZeroAtScale_iff_reflTransGen)). Bounded spaces have asymptotic dimension zero. Not yet there: the equivalent forms by covers of bounded multiplicity (§1.2), any of the permanence theorems, and the line `ℝ`.

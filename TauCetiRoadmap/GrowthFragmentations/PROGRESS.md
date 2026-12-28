@@ -1,0 +1,12 @@
+# Progress log: GrowthFragmentations
+
+An append-only record of what landed on the GrowthFragmentations roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"a00b39408ea4889077bd035718e4225accafee76","prs":["forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#19526"],"roadmap":"GrowthFragmentations","to_sha":"ab545a05a8f149e6a5c012f878b38163c490dc31"}-->
+## GrowthFragmentations: 2026-12-23 to 2026-12-23 (`a00b394` to `ab545a0`)
+
+The roadmap's first work is the combinatorics of births on a single path, the deterministic half of §1.1 (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/19526). The [loss](https://taucetiproject.org/docs/TauCeti/Probability/GrowthFragmentation/Births.html#TauCeti.GrowthFragmentation.loss) at a time is the size of a downward jump strictly inside the lifetime, and it is jointly Borel in path and time. Times are ranked by the lexicographic order on (loss, time), and daughter j is born at the time with exactly j − 1 predecessors, which defines the [age](https://taucetiproject.org/docs/TauCeti/Probability/GrowthFragmentation/Births.html#TauCeti.GrowthFragmentation.age) and [initial size](https://taucetiproject.org/docs/TauCeti/Probability/GrowthFragmentation/Births.html#TauCeti.GrowthFragmentation.daughter) of each daughter, with label zero never used. When every time of positive loss has finitely many predecessors, which holds on any path with a finite limit at infinity, the used labels are [in bijection](https://taucetiproject.org/docs/TauCeti/Probability/GrowthFragmentation/Births.html#TauCeti.GrowthFragmentation.bijOn_toNNReal_age) with the times of positive loss and a [sum over daughters](https://taucetiproject.org/docs/TauCeti/Probability/GrowthFragmentation/Births.html#TauCeti.GrowthFragmentation.tsum_daughter_eq_tsum_loss) equals the corresponding sum over losses. Underneath sits a càdlàg fact: a path with a limit at infinity has [only finitely many jumps](https://taucetiproject.org/docs/TauCeti/Topology/Order/Cadlag/Jumps.html#IsCadlag.finite_setOf_dist_leftLim_ge) above each positive size.
+
+Still missing from §1.1 are the cell predicate and the measurability of ages and daughter sizes as functions of the path, which the roadmap obtains by enumerating the jump measure. Nothing has landed yet for the system law of §1.2 or for Layers 2 to 6.

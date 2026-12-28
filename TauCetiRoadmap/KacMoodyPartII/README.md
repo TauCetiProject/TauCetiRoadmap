@@ -195,7 +195,7 @@ Define `A₀` (the valuation ring of `ℚ(v)` at `v = 0`), `A_∞` (at `v = ∞`
 `A_ℚ = ℚ[v, v⁻¹]` (`laurentQ`) and `A = ℤ[v, v⁻¹]` as subrings of `ℚ(v)`, with `v` and its image
 `vA₀` in `A₀`, the evaluation `A₀ → ℚ`, `f ↦ f(0)`, with kernel `vA₀`, and the bar involution
 `v ↦ v⁻¹` (`barRat`), which exchanges `A₀` and `A_∞` and fixes `A_ℚ` and `A` as sets. Prove
-`A₀ ∩ A_∞ = ℚ`, `A ∩ A₀ = ℤ[v]`, `A_ℚ ∩ A₀ = ℚ[v]`, and Nakayama for the local ring `A₀` in the
+`A_ℚ ∩ A₀ ∩ A_∞ = ℚ`, `A ∩ A₀ = ℤ[v]`, `A_ℚ ∩ A₀ = ℚ[v]`, and Nakayama for the local ring `A₀` in the
 graded form used for crystal lattices: if `L = ⊕_λ L_λ` is a free `A₀`-module graded by weights
 with every `L_λ` finitely generated, and `N` is a graded `A₀`-submodule, `N = ⊕_λ (N ∩ L_λ)`, with
 `L = N + vL`, then `N = L` (taking `λ`-components gives `L_λ = (N ∩ L_λ) + vL_λ`, and Nakayama
@@ -289,9 +289,10 @@ complete reducibility and simple classification over `ℂ` as the comparison cas
   `tᵢu₁ = u₁`.
 - In `V(1) ⊗ V(1)` for `U_q(sl₂)`, `u₊ ⊗ u₋ = a w + b f(u₊ ⊗ u₊)` with the highest vector
   `w = u₊ ⊗ u₋ − q u₋ ⊗ u₊`, `a = (1 + q²)⁻¹`, `b = q(1 + q²)⁻¹`; this is its string decomposition.
-- A non-example: for a nontrivial character `σ : Y → {±1}`, the module `k` with `Eᵢ, Fᵢ` acting by
-  `0` and `K_y` by `σ(y)` (Banff §1.4, `V₋`, for `Y = ℤh`) is integrable in Kashiwara's sense but
-  not of type 1, so it is not in `O_int`.
+- A non-example, in characteristic different from two: for a nontrivial character `σ : Y → {±1}`,
+  the module `k` with `Eᵢ, Fᵢ` acting by `0` and `K_y` by `σ(y)` (Banff §1.4, `V₋`, for `Y = ℤh`) has
+  `Eᵢ` and `Fᵢ` acting locally nilpotently but is not of type 1. So it is neither integrable nor in
+  `O_int`.
 
 ### 1.2 The modules `V(λ)`
 
@@ -394,20 +395,25 @@ type-1 weight modules to signed modules of sign `σ`, isomorphic to `k_σ ⊗ �
 finite-dimensional module on which every `K_y` acts diagonalizably with eigenvalues in `±q^ℤ` is
 the direct sum of its sign components, each signed, and is semisimple, its simple summands being the
 `k_σ ⊗ V(λ)`, `λ ∈ X⁺`, pairwise non-isomorphic (Banff Theorem 1.1 and Remark 2.2 in the rank-one
-and root-lattice cases); for `y` in the span of the `dᵢhᵢ` the eigenvalue condition is automatic.
+and root-lattice cases), where in characteristic two, since `−1 = 1` in `k`, only `σ = 1` is taken;
+for `y` in the `ℤ`-span of the `dᵢhᵢ` the condition on `K_y` is automatic in characteristic
+different from two. In characteristic two `K_y` can fail to be diagonalizable: for simply connected
+`A₁`, take `k²` with `E, F` acting by `0` and `K_h` by a unipotent matrix `u ≠ 1`, for which
+`u = u⁻¹`.
 Transport the quantum Casimir: `Ω^σ = Ω ∘ τ_σ` acts on `k_σ ⊗ V(λ)` by `q^(f_C(λ))`. *Needs:* 1.3;
 QuantumEnvelopingAlgebras 2.3; finite type for the classification.
 
-- The data `(λ, σ)` of a simultaneous eigencharacter `y ↦ σ(y)q^⟨λ,y⟩` are unique, since
-  `q^⟨μ,y⟩ = ±1` for all `y` forces `μ = 0`.
+- The weight `λ` of a simultaneous eigencharacter `y ↦ σ(y)q^⟨λ,y⟩` is unique, since
+  `q^⟨μ,y⟩ = ±1` for all `y` forces `μ = 0`. The sign `σ` is unique if the characteristic of `k` is
+  not two. In characteristic two every `σ` acts as `1`, so `k_σ = k_1`.
 
 **Checks.**
 
 - Simply connected `A₁` (`Y = ℤh`): `σ(h) = −1` gives `k_σ ⊗ V(l)`, Banff's `V(l) ⊗ V₋`, on which
   `K` acts with eigenvalues `−q^k` (Banff Remark 1.3).
-- Adjoint `A₁` (`Y = ℤϖ`, `h = 2ϖ`): `σ(ϖ) = −1` has `σ(h) = 1`, so `Kᵢ = K_h` acts on
-  `k_σ ⊗ V(λ)` exactly as on `V(λ)` and only `K_ϖ` sees the sign; a definition of signs on the
-  coroot lattice alone misses this module.
+- Adjoint `A₁` (`Y = ℤϖ`, `h = 2ϖ`), in characteristic different from two: `σ(ϖ) = −1` has
+  `σ(h) = 1`, so `Kᵢ = K_h` acts on `k_σ ⊗ V(λ)` exactly as on `V(λ)` and only `K_ϖ` sees the sign;
+  a definition of signs on the coroot lattice alone misses this module.
 - `τ_σ` respects the commutator relation for `σ(h) = −1` in `A₁`:
   `[−E, F] = −(K − K⁻¹)/(q − q⁻¹) = (τ(K) − τ(K)⁻¹)/(q − q⁻¹)`.
 
@@ -546,7 +552,8 @@ loop; Banff §4.4 and §8.1; Kashiwara 1991, §4):
 - `(L(∞), B(∞))` is a crystal basis of `f`: `L(∞)` is stable under `ẽᵢ`, `f̃ᵢ`, `B(∞)` is a basis
   of `L(∞)/vL(∞)`, `ẽᵢB(∞) ⊂ B(∞) ⊔ {0}`, `f̃ᵢB(∞) ⊂ B(∞)`, and `f̃ᵢb = b'` iff `ẽᵢb' = b` (Banff
   Theorem 8.1);
-- `π_λ(L(∞)) = L(λ)`, `π_λ` commutes with `f̃ᵢ`, the induced map sends `B(∞)` onto `B(λ) ⊔ {0}`,
+- `π_λ(L(∞)) = L(λ)`, `π_λ` commutes with `f̃ᵢ` on `L(∞)` modulo `vL(λ)`, the induced map sends
+  `B(∞)` onto `B(λ) ⊔ {0}`,
   `{b : π_λ(b) ≠ 0} → B(λ)` is bijective, and `ẽᵢπ_λ(b) = π_λ(ẽᵢb)` when `π_λ(b) ≠ 0` (Banff
   (8.2)–(8.6));
 - `B(∞)` is a crystal with `εᵢ(b) = max{n : ẽᵢⁿb ≠ 0}` and `φᵢ = εᵢ + ⟨hᵢ, wt⟩`, the unique
@@ -1556,6 +1563,19 @@ What this roadmap leaves to named roadmaps:
   `TypeOne.lean`): the rank-one comparison over `ℂ` in 1.1.
 - `TauCeti.quantumInteger` (`TauCeti/QuantumGroups/QuantumInteger/Basic.lean`): the symmetric
   quantum integers in the quantum factorials of the restated carriers.
+- `TauCeti.range_laurentToRatFunc_comp_mapRingHom_inf_regularSubring_inf_integers_infty`,
+  `TauCeti.range_laurentToRatFunc_comp_mapRingHom_inf_regularSubring` and
+  `TauCeti.RatFunc.branchPointAut_swap_zero_two_mem_regularSubring_zero_iff`
+  (`TauCeti/FieldTheory/RatFunc/LaurentRegular.lean`): for a field `K` and a ring map `R → K`,
+  among the images in `K(T)` of the Laurent polynomials over `R`, those regular at `T = 0` and at
+  `T = ∞` are the constants from `R` and those regular at `T = 0` are the polynomials over `R`;
+  and `T ↦ T⁻¹` exchanges the functions regular at `0` and at `∞`. With `K = ℚ` and `R = ℚ` or `ℤ`
+  these are the intersections of 0.2 and the exchange of `A₀` and `A_∞`, but for Tau Ceti's
+  carriers: the image of `TauCeti.laurentToRatFunc`, the subring
+  `TauCeti.RationalSpecialization.regularSubring` at `0`, the valuation ring of
+  `TauCeti.Place.infty`, and `T ↦ T⁻¹` as a value of `TauCeti.RatFunc.branchPointAut`. Identifying
+  these with `laurentQ` and `laurentZ`, `A₀`, `Ainf` and `barRat` is what 0.2 still needs for those
+  statements.
 
 ### From TauCetiRoadmap.KacMoody
 

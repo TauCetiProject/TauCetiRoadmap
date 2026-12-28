@@ -3,15 +3,15 @@ import Mathlib
 /-!
 # Möbius functions of lattices: target signatures
 
-The roadmap is `README.md`; this file is not the roadmap. It gives suggested Lean forms of the
-roadmap's theorems against the pinned Mathlib and Tau Ceti, each with `sorry`. The headline
-theorems are Rota's sign theorem for upper semimodular lattices (`mu_sign`), the Möbius
-functions of the lattice of subspaces of a vector space over a finite field (`mu_Icc_submodule`), of
-the lattice of set partitions (`mu_setoid`) and of a distributive lattice (`mu_distribLattice`),
-the theorem on R-labelings (`flagH_eq_numChainsWithDescents`) with its count of chains with
-strictly decreasing labels (`neg_one_pow_mul_mu_eq_numChainsWithDescents`), and the flag h-vector
-of the lattice of lower sets of a finite poset (`flagH_lowerSet`). Möbius functions are Mathlib's
-`IncidenceAlgebra.mu` with integer values.
+The roadmap is `README.md`; this file is not the roadmap, and it is not an exhaustive checklist. It
+gives suggested Lean forms of the roadmap's theorems against the pinned Mathlib and Tau Ceti, each
+with `sorry`. The headline theorems are Rota's sign theorem for upper semimodular lattices
+(`mu_sign`), the Möbius functions of the lattice of subspaces of a vector space over a finite field
+(`mu_Icc_submodule`), of the lattice of set partitions (`mu_setoid`) and of a distributive lattice
+(`mu_distribLattice`), the theorem on R-labelings (`flagH_eq_numChainsWithDescents`) with its count
+of chains with strictly decreasing labels (`neg_one_pow_mul_mu_eq_numChainsWithDescents`), and the
+flag h-vector of the lattice of lower sets of a finite poset (`flagH_lowerSet`). Möbius functions
+are Mathlib's `IncidenceAlgebra.mu` with integer values.
 -/
 
 namespace TauCetiRoadmap.MobiusFunctionsOfLattices
@@ -118,12 +118,12 @@ section FlagVectors
 variable (P : Type*) [PartialOrder P] [Fintype P] [DecidableEq P] [LocallyFiniteOrder P]
   [BoundedOrder P] [GradeMinOrder ℕ P]
 
-/-- 6.1 (copied verbatim from EulerianPosetsAndCdIndex 3.1) The flag f-vector: `α(S)` is the
+/-- 6.1 (copied verbatim from EulerianPosetsAndCdIndex 1.2) The flag f-vector: `α(S)` is the
 number of chains of `P` whose set of ranks is `S`. -/
 noncomputable def flagF (S : Finset ℕ) : ℕ :=
   Nat.card {C : Finset P // IsChain (· ≤ ·) (C : Set P) ∧ C.image (grade ℕ) = S}
 
-/-- 6.1 (copied verbatim from EulerianPosetsAndCdIndex 3.1) The flag h-vector
+/-- 6.1 (copied verbatim from EulerianPosetsAndCdIndex 1.2) The flag h-vector
 `β(S) = ∑_{T ⊆ S} (-1)^(#(S \ T)) α(T)`. -/
 noncomputable def flagH (S : Finset ℕ) : ℤ :=
   ∑ T ∈ S.powerset, (-1) ^ (S \ T).card * (flagF P T : ℤ)
@@ -163,7 +163,8 @@ theorem neg_one_pow_mul_mu_eq_numChainsWithDescents {lab : P → P → ℤ}
 
 end FlagVectors
 
-/-- 6.3 The lattice of lower sets of a finite poset, graded by cardinality. -/
+/-- 6.3 The lattice of lower sets of a finite poset, graded by cardinality: a cover adds one
+element, minimal in the complement. -/
 noncomputable instance instGradeMinOrderLowerSet {Q : Type*} [PartialOrder Q] [Finite Q] :
     GradeMinOrder ℕ (LowerSet Q) where
   grade I := (I : Set Q).ncard
