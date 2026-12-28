@@ -1,0 +1,15 @@
+[[section]]
+key = "RandomTessellations.3.1"
+from_fp = "fb94d8c89bee"
+to_fp = "4c53d31afc7a"
+fp_rule = 1
+kind = "editorial"
+note = "The Euler relation for polytopes, a prose target named in the route of incidenceNumber_euler, moves to the new section 1.3; the route and the Needs line cite 1.3 instead. The targets of 3.1 are unchanged."
+
+[[section]]
+key = "RandomTessellations.1.3"
+from_fp = "cc56d8af24d5"
+to_fp = "93b3d28a274e"
+fp_rule = 1
+kind = "strengthened"
+note = "On main no section 1.3 existed: the id resolved to a supplier-contract bullet citing RandomClosedSetsAndBooleanModels §1.3, which states nothing to prove. It now names the new section 1.3, the Euler relation for polytopes (Needs 1.1), a prose target that was part of 3.1."

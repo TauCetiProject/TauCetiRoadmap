@@ -27,7 +27,9 @@ The main results are these.
   `h_k ≤ C(n - d - 1 + k, k)` for `k ≤ d` and every simplicial `d`-polytope with `n` vertices, so
   no face number exceeds that of the cyclic polytope with `n` vertices.
 
-The Eulerian property is stated as `IsEulerian` of EulerianPosetsAndCdIndex, whose
+The Euler relation itself comes from RandomTessellations, which owns it for polytopes in
+Euclidean space; here it is carried to the face numbers of polytopes in any finite-dimensional
+normed space. The Eulerian property is stated as `IsEulerian` of EulerianPosetsAndCdIndex, whose
 Dehn–Sommerville theorem for Eulerian posets with Boolean lower intervals gives the simplicial
 case here. Layer 1 builds faces and the face lattice; Layer 2 the Euler relation and angles;
 Layer 3 simplicial and simple polytopes and the upper bound theorem.
@@ -99,10 +101,12 @@ raises it by exactly one, and an inclusion `F ⊆ G` with `faceRank G = faceRank
 two faces strictly between. [Upstreaming.]
 
 Route. [Z] Theorem 2.36 (faces of `P` inside a face `F` are the faces of `F`, and a proper face has
-smaller dimension; a gap of two in dimension is filled by induction through 1.3), Theorem 2.43
-(intervals `[G, F]` are face lattices of polytopes of dimension `dim F - dim G - 1`, by 1.1 when
-`G = ∅` and by 1.3 at a vertex of `G` otherwise) and Corollary 2.44 (the diamond property: by
-2.43 an interval of length two is the face lattice of a segment, which has exactly two vertices).
+smaller dimension; a gap of two in dimension is filled by induction through 1.3), Theorem 2.43 (the
+interval `[∅, F]` is the face lattice of `F` itself, by 1.1; for a nonempty face `G ⊊ F` the
+interval `[G, F]` is the face lattice of a polytope of dimension `dim F - dim G - 1`, by 1.3 at a
+vertex of `G` and induction on `dim G`; and `[F, F]` is the one-element face lattice of `∅`) and
+Corollary 2.44 (the diamond property: by 2.43 an interval of length two is the face lattice of a
+segment, which has exactly two vertices).
 Meets are intersections (Mathlib's `IsExposed.inter`).
 
 *Needs:* 1.1, 1.3; Mathlib `IsExposed.mono`, `IsExposed.inter`, `vectorSpan_mono`,
@@ -138,7 +142,9 @@ Mathlib only.
 ### 2.1 Euler–Poincaré relation
 
 `IsConvexPolytope.euler_poincare`: for a nonempty polytope `P` with `d = faceDim P`,
-`∑_{k ≤ d} (-1)^k f_k = 1`. [New.]
+`∑_{k ≤ d} (-1)^k f_k = 1`. This is the Euler relation for polytopes in Euclidean space of
+RandomTessellations §1.3, carried to polytopes in a finite-dimensional real normed space and to
+the count `faceNumber`; 2.2–2.5 take the relation from here. [New.]
 
 **Checks.**
 - `d = 0`: a point, `f = (1)`. `d = 1`: a segment, `2 - 1 = 1`.
@@ -147,23 +153,25 @@ Mathlib only.
 - Without the improper face (`f_d` dropped) the sum is `1 - (-1)^d`; adding the empty face
   (`f_{-1} = 1` with sign `-1`) gives `0`. `∅` is excluded: all its face numbers are `0`.
 
-Route. Induction on `d`. For `d ≤ 1` the faces are listed directly. For `d = 2` each vertex lies
-in exactly two edges (the diamond property of `[{v}, P]`, 1.2) and each edge has two vertices, so
-`f_0 = f_1`. For `d ≥ 3`, Hliněný [H], §3, the alternative proof of Lemma 2, which assumes the
-relation in dimensions `d - 1` and `d - 2`: give each face of dimension `c` the charge `(-1)^c`;
-choose a line `q` in general position through relative interior points of two facets; each proper
-face of a facet `T` sends half its charge to `T` when the line through a fixed relative interior
-point of the face and the point `q ∩ aff T` meets the relative interior of `T`. A face of
-dimension at most `d - 2` sends exactly two halves (the plane through `q` and its point cuts `P` in
-a polygon, at a vertex of which the point lies). The induction hypothesis gives the final charges
-of the facets (his (8) and (9)): the two facets that contain their point `t = q ∩ aff T` receive
-from all their proper faces (2.1 in dimension `d - 1`); for every other facet `T`, the central
-projection from `t` maps `T` onto a polytope `S` of dimension `d - 2` in a hyperplane of `aff T`,
-whose proper faces are the images, with the same dimensions, of the faces of `T` that do not send
-to `T` (2.1 in dimension `d - 2`). Faces of faces are faces (1.1). Alternative routes through
-line shellings: Bruggesser–Mani [BM], Proposition 3; [Z], Theorem 3.73.
+Route. Transport. Let `m = finrank ℝ E`, write `Eucl m` for `EuclideanSpace ℝ (Fin m)` as in
+RandomTessellations, and fix a continuous linear equivalence `e : E ≃L[ℝ] Eucl m` (Mathlib's
+`ContinuousLinearEquiv.ofFinrankEq` with `finrank_euclideanSpace_fin`). For a finite `S` with
+`P = convexHull ℝ S`, the image `e '' P` is the convex hull of the finite set `e '' S`
+(`LinearMap.image_convexHull`). A subset `F` of `P` is exposed in `P` exactly when `e '' F` is
+exposed in `e '' P`: a functional `l` on `Eucl m` exposing `e '' F` gives `l ∘ e` exposing `F`, and
+conversely with `e⁻¹`. The dimension is kept, because `vectorSpan ℝ (e '' F)` is the image of
+`vectorSpan ℝ F` under `e` (Mathlib's `AffineMap.map_vectorSpan`) and a linear equivalence keeps
+`finrank`. A nonempty exposed subset of `P` is compact, as `P` is
+(`Set.Finite.isCompact_convexHull`, `IsExposed.isCompact`). So `F ↦ e '' F` is a bijection from the
+nonempty faces of `P` of dimension `k` onto the `k`-faces of `e '' P` in the sense of
+RandomTessellations §1.1 (nonempty compact exposed subsets whose affine hull has dimension `k`);
+both sets are finite by 1.1, so `faceNumber P k` is the number of `k`-faces of `e '' P` for every
+`k`, and `e '' P` has dimension `d`. The Euler relation of RandomTessellations §1.3 for the nonempty
+polytope `e '' P` is the claim.
 
-*Needs:* 1.1, 1.2.
+*Needs:* 1.1; RandomTessellations §1.1, §1.3; Mathlib `ContinuousLinearEquiv.ofFinrankEq`,
+`finrank_euclideanSpace_fin`, `LinearMap.image_convexHull`, `AffineMap.map_vectorSpan`,
+`LinearEquiv.finrank_map_eq`, `Set.Finite.isCompact_convexHull`, `IsExposed.isCompact`.
 
 ### 2.2 The face lattice is Eulerian
 
@@ -266,8 +274,9 @@ exactly two facets (1.2), `∑_F k_F = 2 f_1`, so the total is `2π (f_0 - f_1 +
 
 ### Dependencies
 
-Layer 1; EulerianPosetsAndCdIndex, Conventions (Eulerian) (the predicate `IsEulerian`, restated in
-`Suggested.lean` because a roadmap's module is not importable).
+§2.1 uses Layer 1 and RandomTessellations §1.1, §1.3; §§2.2–2.5 use Layer 1 and earlier
+sections of this layer, and §2.2 the predicate `IsEulerian` of EulerianPosetsAndCdIndex,
+Conventions (Eulerian), restated in `Suggested.lean` because a roadmap's module is not importable.
 
 ## Layer 3: simplicial and simple polytopes, and the upper bound theorem
 
@@ -278,12 +287,15 @@ affinely independent vertices, and every subset `S` of them spans a face of `P` 
 [Upstreaming: PaperLib proves the face part for the vertex sets of facets of full-dimensional
 simplicial polytopes.]
 
-Route. A proper face lies in a facet ([Z], Corollary 2.45: every face is the intersection of the
-facets containing it, and a proper face lies in at least one), a simplex; by [Z], Lemma 2.41 the
+Route. The empty face has the empty family of vertices, which is affinely independent, and its
+only subset spans `∅`, a face of rank `0` (Mathlib's `isExposed_empty`); this covers a point
+`P = {v}`, whose only proper face is `∅` and which has no facet. A nonempty proper face lies in a
+facet ([Z], Corollary 2.45: every face is the intersection of the facets containing it, and a
+nonempty proper face lies in at least one), a simplex; by [Z], Lemma 2.41 the
 faces of a simplex are the hulls of the subsets of its vertices, with rank `|S|` by
 `AffineIndependent.finrank_vectorSpan`, and faces of faces are faces (1.1). (Proved here.)
 
-*Needs:* 1.1, 1.2; Mathlib `AffineIndependent.finrank_vectorSpan`.
+*Needs:* 1.1, 1.2; Mathlib `isExposed_empty`, `AffineIndependent.finrank_vectorSpan`.
 
 ### 3.2 Dehn–Sommerville equations for simplicial polytopes
 
@@ -325,7 +337,8 @@ such a face `G` because `G` lies in the cone at `v` spanned by its edges at `v` 
 `v` to a point of `G` beyond a vertex figure of `G` at `v` crosses that vertex figure, whose
 vertices lie on the edges of `G` at `v`: 1.3 and [Z], Proposition 2.30). Hence
 `f_k = ∑_i C(i, k) h_i(φ)`, which determines `h(φ)` from `f`; replacing `φ` by `-φ` turns `h_i`
-into `h_{d-i}`, and the identity is the coefficient form of `h_i = h_{d-i}` (the case `k = 0` is 2.1).
+into `h_{d-i}`, and the identity is the coefficient form of `h_i = h_{d-i}` (the case `k = 0` is
+2.1).
 
 *Needs:* 1.1, 1.3.
 
@@ -345,13 +358,13 @@ Route. Work in `aff P`. Line shellings: Bruggesser–Mani [BM], Proposition 2 an
 [G], Theorem 7.4 and Corollary 7.5(2): for a point `p` beyond `v` (just past `v` on the ray from an
 interior point through `v`) the facets visible from `p` are exactly those containing `v` ([BM],
 Lemma 2), and a generic line through `p` and the interior lists the visible facets first. For a
-simplicial polytope the shelling condition says that each facet meets the union of the earlier ones
-in a nonempty union of its own facets ([Z], Definition 3.77 and the remark after Examples 3.78);
-this is `IsShelling`, because a face `F i ∩ F j` of the simplex `F j` lies in a union of facets of
-`F j` exactly when it lies in one of them.
-The count: [Z], Lemma 3.90, with McMullen [M], p. 182: the faces new at step `j` are those
-containing the restriction set `R_j`, so `f_{i-1} = ∑_j C(d - |R_j|, i - |R_j|)`, which inverts to
-the claim.
+simplicial polytope the shelling condition says that each facet after the first meets the union of
+the earlier ones in a nonempty union of its own facets ([Z], Definition 3.77 and the remark after
+Examples 3.78); this is `IsShelling`, because a face `F i ∩ F j` of the simplex `F j` lies in a
+union of facets of `F j` exactly when it lies in one of them. The first facet has no earlier one,
+so its restriction set is empty. The count: [Z], Lemma 3.90, with McMullen [M], p. 182: the
+faces new at step `j` are those containing the restriction set `R_j`, so
+`f_{i-1} = ∑_j C(d - |R_j|, i - |R_j|)`, which inverts to the claim.
 
 *Needs:* 1.1, 1.2, 1.3, 3.1.
 
@@ -375,8 +388,8 @@ polynomial of degree `≤ d` with `d + 1` roots vanishes; so the hull has dimens
 facet has exactly `d` vertices) and Proposition 7.10 (the polynomial `∏ (t - s)²` over `s ∈ S`
 gives a supporting hyperplane exactly through `S`; for `d ≥ 2` singletons show that every point
 `momentCurve d t` is a vertex). Neighbourliness gives
-`f_{i-1} = C(n, i)` for `i ≤ d/2`, hence `h_k = ∑_i (-1)^(k-i) C(d - i, k - i) C(n, i) =
-C(n - d - 1 + k, k)` for `k ≤ d/2` ([M], p. 181); 3.2 gives the upper half.
+`f_{i-1} = C(n, i)` for `i ≤ d/2`, hence `h_k = ∑_i (-1)^(k-i) C(d - i, k - i) C(n, i)`, which is
+`C(n - d - 1 + k, k)`, for `k ≤ d/2` ([M], p. 181); 3.2 gives the upper half.
 
 *Needs:* 3.1, 3.2; Mathlib `Polynomial.eq_zero_of_natDegree_lt_card_of_eval_eq_zero`.
 
@@ -424,7 +437,8 @@ Layers 1 and 2; EulerianPosetsAndCdIndex 2.2 (3.2).
 
 This roadmap owns: convex polytopes as convex hulls of finite sets, with faces, face dimension and
 rank, face numbers, facets and the face poset; the face lattice (1.1–1.3); the Euler–Poincaré
-relation (2.1) and the Eulerian property of face lattices (2.2); face-number bounds and equality
+relation in the form of 2.1, counted by `faceNumber` (the relation itself is RandomTessellations
+§1.3), and the Eulerian property of face lattices (2.2); face-number bounds and equality
 cases for `3`-polytopes (2.3); polygon angle sums (2.4) and Descartes' theorem (2.5); simplicial
 and simple polytopes, `h`-vectors and shellings (3.1–3.4); cyclic polytopes (3.5) and the upper
 bound theorem for simplicial polytopes (3.6).
@@ -441,17 +455,14 @@ owns Eulerian posets and Dehn–Sommerville for Eulerian posets, and lists "the 
 polytopes and the Euler relation (no face-lattice carrier is built)" as not treated there; 2.2
 states that the face posets of polytopes satisfy its `IsEulerian`.
 
-RandomTessellations 3.1, on main, owns the Euler relation for polytopes in `Eucl d` as a prose
-target, a route input of its `incidenceNumber_euler` with no Lean statement there;
-IntegralGeometryOfConvexBodies lists the same relation under "Beyond this
-roadmap". 2.1 is a separate statement, kept because 2.2–2.5 route through it: it is for hulls of
-finite sets in any finite-dimensional real normed space, counted by `faceNumber`, with its own
-route (Hliněný's induction). It specialises to the Euclidean count: for a polytope `K` the
-nonempty exposed faces are compact, so the elements of RandomTessellations' `faces K k` (nonempty
-compact exposed subsets with `finrank` of the `vectorSpan` equal to `k`) correspond to the faces
-counted by `faceNumber K k`.
+RandomTessellations §1.3 owns the Euler relation for polytopes in Euclidean space, as a prose
+target, and its §3.1 averages it for `incidenceNumber_euler`; IntegralGeometryOfConvexBodies lists
+the same relation under "Beyond this roadmap". 2.1 does not prove it again: it carries that
+relation, by a linear equivalence with Euclidean space and the bijection between the faces
+counted by `faceNumber` and the `k`-faces of RandomTessellations §1.1, to hulls of finite sets in
+any finite-dimensional real normed space, and 2.2–2.5 take it from 2.1.
 
-OrderAndChainPolytopes 1.1 (an open pull request) asks to "prove full dimension `n`; the
+OrderAndChainPolytopes §1.1 asks to "prove full dimension `n`; the
 irredundant order facets come from minimal/maximal coordinates and cover relations, and the chain
 facets from coordinates and maximal chains", and notes that "equal vertex counts do not imply
 equal face lattices"; it names no supplier for facets, dimension or face lattices. On `P → ℝ` these
@@ -503,8 +514,8 @@ is for abstract triangulated surfaces with given corner angles, not Descartes' t
 polytopes. KitaKen1/kalai-three-pow-five (Apache-2.0, commit
 `41deb21`), a proof repository for one theorem, proves the Euler–Poincaré relation for convex hulls
 of finite sets in `EuclideanSpace ℝ (Fin d)` (`Kalai5.euler_poincare`,
-`leanWithoutComparator/Kalai5/Euler/Euler.lean`); it is not a dependency of Tau Ceti, so 2.1 is
-stated here. facebookresearch/atlas-lean (commit `3641e5c`) proves finiteness and the vertex
+`leanWithoutComparator/Kalai5/Euler/Euler.lean`); it is not a dependency of Tau Ceti.
+facebookresearch/atlas-lean (commit `3641e5c`) proves finiteness and the vertex
 description of faces (`MathlibExt.Geometry.Polytope.faces_finite`,
 `MathlibExt.Geometry.Polytope.eq_convexHull_inter_of_mem_faces`,
 `MathlibExt/Geometry/Polytope/Faces.lean`) and neighbourliness and Gale evenness of cyclic polytopes
@@ -558,16 +569,30 @@ complexes.
 
 Nothing is used.
 
+### From TauCetiRoadmap.RandomTessellations
+
+- §1.1 `faces K k`, for `K : Set (Eucl d)`: the `k`-faces of `K`, elements `F` of
+  `TopologicalSpace.NonemptyCompacts (Eucl d)` with `IsExposed ℝ K F` and
+  `Module.finrank ℝ (vectorSpan ℝ F) = k`. Used in 2.1.
+- §1.3, the Euler relation for polytopes (a prose target there, Schneider–Weil (14.63)): for the
+  convex hull `K` of a nonempty finite subset of `Eucl d`, with `j = finrank ℝ (vectorSpan ℝ K)`,
+  the alternating sum `∑_{k ≤ j} (-1)^k` of the numbers of elements of `faces K k` is `1`. Used
+  in 2.1.
+
 ### From TauCetiRoadmap.EulerianPosetsAndCdIndex
 
-- Conventions (Eulerian), `IsEulerian P` for `[PartialOrder P] [Fintype P] [DecidableEq P] [LocallyFiniteOrder P]
-  [BoundedOrder P] [GradeMinOrder ℕ P]`: `∀ s t : P, s ≤ t → mu ℤ s t = (-1) ^ (grade ℕ t - grade ℕ
-  s)`. Restated verbatim in `Suggested.lean`, because a roadmap's module is not importable.
+- Conventions (Eulerian), `IsEulerian P` for `[PartialOrder P] [Fintype P] [DecidableEq P]`
+  `[LocallyFiniteOrder P] [BoundedOrder P] [GradeMinOrder ℕ P]`:
+  `∀ s t : P, s ≤ t → mu ℤ s t = (-1) ^ (grade ℕ t - grade ℕ s)`. Restated verbatim in
+  `Suggested.lean`, because a roadmap's module is not importable.
 - 2.2 `dehnSommerville`: for `hP : IsEulerian P` and
   `hsimp : ∀ t : P, t ≠ ⊤ → Nonempty (Set.Icc (⊥ : P) t ≃o Finset (Fin (grade ℕ t)))`,
-  `∑ i ∈ range (grade ℕ (⊤ : P)), (#{t : P | grade ℕ t = i} : ℤ[X]) * (X - 1) ^ i =
-  ∑ i ∈ range (grade ℕ (⊤ : P)),
-    (-1) ^ (grade ℕ (⊤ : P) - 1 - i) * (#{t : P | grade ℕ t = i} : ℤ[X]) * X ^ i`.
+  the conclusion
+  ```lean
+  ∑ i ∈ range (grade ℕ (⊤ : P)), (#{t : P | grade ℕ t = i} : ℤ[X]) * (X - 1) ^ i =
+    ∑ i ∈ range (grade ℕ (⊤ : P)),
+      (-1) ^ (grade ℕ (⊤ : P) - 1 - i) * (#{t : P | grade ℕ t = i} : ℤ[X]) * X ^ i
+  ```
   Used in 3.2.
 
 ## References
@@ -577,11 +602,10 @@ Nothing is used.
   `https://wikis.fu-berlin.de/download/attachments/528515139/Ziegler%20DiscGeo%20Lec%20Notes%20Parts%201-9.pdf`:
   Lemma 2.23,
   Propositions 2.25, 2.26, 2.30, 2.32, Corollary 2.27, Theorems 2.36, 2.43, Corollaries 2.44,
-  2.45, Lemma 2.41, Corollary 3.59, Theorem 3.73, Definition 3.77, Lemmas 3.89, 3.90.
-- [H] P. Hliněný, *A short proof of Euler–Poincaré formula*, `arXiv:1612.01271v3`, §3.
+  2.45, Lemma 2.41, Corollary 3.59, Definition 3.77, Lemmas 3.89, 3.90.
 - [BM] H. Bruggesser and P. Mani, *Shellable decompositions of cells and spheres*, Math. Scand. 29
   (1971) 197–205, `https://journals.msp.org/mscand/article/view/2310`: Lemma 2, Proposition 2 and
-  its Corollary, Proposition 3.
+  its Corollary.
 - [G] J. Gallier, *Notes on convex sets, polytopes, polyhedra, combinatorial topology, Voronoi
   diagrams and Delaunay triangulations*, `arXiv:0805.0292v1`: Theorems 7.4, 7.8, Corollary 7.5,
   Propositions 7.9, 7.10.
