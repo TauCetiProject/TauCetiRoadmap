@@ -122,7 +122,7 @@ of the rest and holds for every `p`.
   classes `α₀` and `t^{−a}·c` in `O(K)/(σ − id)O(K)` (1.3). With `ψ_f(τ) = (τ⁻¹f)·f⁻¹`,
   `1 + D₀` is the image of `τ₀⁻¹` and `1 + D_a^{(r)}` that of `(τ_a^{(r)})⁻¹` (1.6 (b)). Under
   class field theory, `D₀` therefore corresponds to `t⁻¹` and `D_{an}` to the inverse of
-  `Σ_r σⁿ(α_r) ⊗ E(β_r, t^a)^{1/a}`. [Abrashkin 2010, §1.4, p. 8] says `t` and
+  `Σ_r σⁿ(α_r) ⊗ E(β_r, t^a)^{1/a}`. [Abrashkin 2010, §1.4, pp. 7–8] says `t` and
   `E(β_r, t^a)^{1/a}`, because its `ψ_f(τ) = (τf)f⁻¹` has no inverse. This is the normalization in
   which the diagonal element is `e = α₀D₀ + Σ t^{−a}D_{a0}`.
   **Source correction.** [Abrashkin 2000, §2.1, pp. 139–140] defines its special basis by the
@@ -1455,9 +1455,10 @@ needs Layers 7, 8 and 10 and FieldOfNorms 1.4, 2.2, 3.3.
 - V. Abrashkin, *A ramification filtration of the Galois group of a local field*, Trudy
   S.-Peterburg. Mat. Obshch. **3** (1995), 47–127 — the filtration modulo `I^pC_p(I)`.
 - V. Abrashkin, *An analogue of the Grothendieck conjecture for two-dimensional local fields of
-  finite characteristic*, Trudy Mat. Inst. Steklov. **241** (2003), 8–42; and J. Algebraic Geom.
-  **16** (2007), 671–730 — the higher-dimensional sequels, built in HigherLocalFieldRamification
-  and LocalAnabelianGeometryPartIII.
+  finite characteristic*, Trudy Mat. Inst. Steklov. **241** (2003), 8–42; and *An analogue of the
+  field-of-norms functor and of the Grothendieck conjecture*, J. Algebraic Geom. **16** (2007),
+  671–730 — the higher-dimensional sequels, built in HigherLocalFieldRamification and
+  LocalAnabelianGeometryPartIII.
 - P. Deligne, *Les corps locaux de caractéristique p, limites de corps locaux de caractéristique
   0*, in J.-N. Bernstein, P. Deligne, D. Kazhdan, M.-F. Vignéras, *Représentations des groupes
   réductifs sur un corps local*, Travaux en Cours, Hermann, Paris, 1984, 119–157 — §1 (1.1–1.5),
