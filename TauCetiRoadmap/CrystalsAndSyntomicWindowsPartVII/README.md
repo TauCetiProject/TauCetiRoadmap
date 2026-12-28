@@ -116,9 +116,9 @@ uses a section of Layer 3.
   states the result exactly and outlines the formal library's route step by step with what each step
   takes; its side conditions (inequalities between depths, closed by the library's arithmetic tactics)
   are the library's. Every statement of 1.1–3.7 has a declaration with a closed term in the collection's
-  Lean development at the locator named with it; 2.8, 3.9, the uniqueness clause of 1.1(c) and
-  NeronModelsAndSemistableAbelianVarieties §2.11 have no such declaration, and their statements and
-  routes are this roadmap's own. 1.10 is the notion of a family that
+  Lean development at the locator named with it; 2.8, 3.9, NeronModelsAndSemistableAbelianVarieties
+  §2.11 and the uniqueness clauses of 1.1(c) and 1.10 have no such declaration, and their statements
+  and routes are this roadmap's own. 1.10 is the notion of a family that
   the collection's Lean development uses, written out here. No route passes through a
   class argument. The T1 routes prove the statements for the objects of the cited roadmaps; they reach
   the formal library's own groups, families and Néron models only through the identifications that
@@ -137,7 +137,8 @@ uses a section of Layer 3.
   AbelianDualityAndLiftingPartII are written plainly after the name with no section sign. The section
   that this roadmap adds to NeronModelsAndSemistableAbelianVarieties is cited as
   NeronModelsAndSemistableAbelianVarieties §2.11; the section on the Lie bundle of a smooth group scheme
-  that NeronModelsAndHeights adds to Layer 1 of that roadmap is cited by that layer and its title.
+  that NeronModelsAndHeights adds to Layer 1 of that roadmap, §1.13 there, is cited on the lines of
+  needs by that layer and its title, and in the Dependencies of Layer 2 by its id.
 - **Locators.** Paths in OAI26lib locators are relative to the folder
   `lean/OAI/AlgebraicGeometry/FunctionFieldBSD` of the repository at the commit the references give;
   declaration names follow the path, in parentheses.
@@ -841,13 +842,13 @@ scheme); CrystalsAndSyntomicWindows §1.1.
 `TauCeti.isCompleteFiltration_pow_smul_top`, for the completeness clause of (d));
 CrystalsAndSyntomicWindowsPartIII §2.2 (its clause (c), for the comparison clause of (b));
 AbelianDualityAndLifting §1.1 (its clause (g), for (e) and (f));
-NeronModelsAndSemistableAbelianVarieties Layer 1 (its section on the Lie bundle of a smooth group
-scheme, for (e) and (f)); NeronModelsAndSemistableAbelianVarieties §2.11 (the congruence filtration
+NeronModelsAndSemistableAbelianVarieties §1.13 (the Lie bundle of a smooth group scheme, for (e) and
+(f)); NeronModelsAndSemistableAbelianVarieties §2.11 (the congruence filtration
 of a smooth group scheme, its clause (ii), for the completeness clause of (d)). 2.3
 uses 1.1, 2.2 and CrystalsAndSyntomicWindows §1.1 (its clauses (a) and (f): returning elements, `ℓ`, and
 the Lang property of `k̄`). 2.8 uses 2.2(a), 2.3(a); CrystalsAndSyntomicWindows §1.1 (its clause (f), for
-`k = k̄`); NeronModelsAndSemistableAbelianVarieties Layer 1 (its section on the Lie bundle of a smooth
-group scheme); NeronModelsAndSemistableAbelianVarieties §2.11 (the congruence filtration of a smooth
+`k = k̄`); NeronModelsAndSemistableAbelianVarieties §1.13 (the Lie bundle of a smooth group scheme);
+NeronModelsAndSemistableAbelianVarieties §2.11 (the congruence filtration of a smooth
 group scheme, its clauses (ii), (iii) and (v)).
 
 ## Layer 3: The construction at an end
@@ -1446,8 +1447,8 @@ only the geometric half of `d`), and §3.7(e) (the comparison whose hypothesis 3
 §1.1(a) (`𝔽_p[T, T⁻¹]`, `𝔽_p((T))`, the ends and the end maps `ι_v`), §1.1(b) (the base `Line_p`, its
 torus window and its ends as places of degree one), §2.2(a) (Néron models of a commutative group over the
 function field of a base, with their Cartesian arrows along the generic point), and the section it adds to
-Layer 1 of NeronModelsAndSemistableAbelianVarieties, on the Lie bundle of a smooth group scheme (finite
-locally free and compatible with every base change), for 2.2(e), 2.2(f) and 2.8.
+Layer 1 of NeronModelsAndSemistableAbelianVarieties, §1.13 there, on the Lie bundle of a smooth group
+scheme (finite locally free and compatible with every base change), for 2.2(e), 2.2(f) and 2.8.
 
 ### From TauCetiRoadmap.AbelianDualityAndLifting
 

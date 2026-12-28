@@ -1033,6 +1033,7 @@ with Layer 4 supplying resolution of normal proper curve models preserving the r
 locus in 2.7; SchemeAndStackFoundations §§0.20–0.21 and §§4.11–4.13 for normalization and
 modifications; Tau Ceti's character lattices, `kerReduction` and
 `formalPointAddEquivKerReduction`.
+2.11 uses SchemeAndStackFoundations §3.8 (invariant differentials).
 
 ## Layer 3: semistable reduction and uniformisation
 
@@ -4294,6 +4295,9 @@ Mathlib's Weierstrass reduction predicates and `IsPGroup` fixed-point theorems. 
   §2.10): isogeny functoriality 2.5, the component pairing 4.6 and its perfectness over a finite
   residue field 4.15.
 - **AbelianSurfacesModularity** (local points at 2 and 3): the local constancy of 6.15.
+- **CrystalsAndSyntomicWindowsPartVII** (congruence cells of Néron models and Lang's theorem on
+  congruence levels over `K[[u]]`, `K` finite): the congruence filtration 2.11, its clause (ii) for the
+  completeness of congruence subgroups and its clauses (ii), (iii) and (v) for that form of Lang's theorem.
 
 ## Provenance
 
