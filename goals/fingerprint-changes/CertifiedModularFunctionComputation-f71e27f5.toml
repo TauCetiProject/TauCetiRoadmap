@@ -3037,3 +3037,27 @@ to_fp = "363b310032b1"
 fp_rule = 1
 kind = "editorial"
 note = "Conventions file locator of the Chebyshev arcsine results moved from Arcsine.lean to Arcsine/Zeros.lean; no statement or dependency changed."
+
+[[section]]
+key = "EmbeddedContactHomologyDictionary.1.2"
+from_fp = "e7bc8cd347a1"
+to_fp = "2e77bd096797"
+fp_rule = 1
+kind = "editorial"
+note = "The citations of the nondegeneracy predicate and of the finiteness theorem for closed orbits follow the pin: TauCeti.SmoothForm.IsStableHamiltonian.IsNondegenerateOrbit and IsStableHamiltonian.finite_setOf_closedOrbit_isPrimitive_and_period_le, read for the stable Hamiltonian structure of a contact form (were the IsContactForm declarations of the same short names). Same statements for a contact form; the section text is otherwise unchanged."
+
+[[section]]
+key = "Resultants.0.2"
+from_fp = "485f4e8468b4"
+to_fp = "888dd90350a3"
+fp_rule = 1
+kind = "editorial"
+note = "The sentence on what the pinned Tau Ceti has now names TauCeti.SymmetricAlgebra.rightResolution and TauCeti.koszulComplex.exactAt_X, which the new pin has (was: the pinned Tau Ceti does not state this). The target text of the section is unchanged."
+
+[[roadmap]]
+roadmap = "PlaneTreesAndDissections"
+kind = "editorial"
+fp_rule = 1
+sections = 20
+digest = "a152266ce4a9185934d9802cda8b32b1dffe06daa27bee1e1b6fbb51585c2163"
+note = "Only change: the opening Conventions cite List.IsForestCode with its path in Tau Ceti at the new pin (was: later than the pin). No section text and no Lean statement changes."
