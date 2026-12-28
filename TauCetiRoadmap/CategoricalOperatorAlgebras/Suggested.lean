@@ -2,21 +2,25 @@
 Copyright (c) 2026 Kim Morrison. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
+import TauCeti.Analysis.CStarAlgebra.Category.Basic
+import TauCeti.CategoryTheory.Dagger.Monoidal
+import TauCeti.CategoryTheory.Monoidal.Pivotal.PseudoUnitary.Basic
 
 /-!
 # Categorical operator algebras: target signatures
 
-The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
-theorems against the pinned Mathlib and Tau Ceti. None of them is statable at the pins, so the
-file declares nothing. Mathlib has native categories, monoidal categories, `MonObj`,
+The roadmap is `README.md`; this file is not the roadmap. It suggests forms of the roadmap's
+headline theorems against the pinned Mathlib and Tau Ceti; the markdown remains definitive.
+The CA2d braiding-unitarity target is statable and is declared below. Mathlib has native
+categories, monoidal categories, `MonObj`,
 `EndMonoidal`, `HalfBraiding`, `Center`, rigid categories, monoidal actions with their linear
 functors, module and bimodule objects with the bicategory `Bimod.monBicategory`, `CStarModule`,
 `VonNeumannAlgebra` and completely positive maps, and Tau Ceti has pivotal structures with their
 traces, the universal grading group, the twist of a braided pivotal category, free modules and the
-rigid, pivotal and abelian structures of the Drinfeld centre, but neither has a dagger category,
-C*-category or W*-category, and the headline theorems are statements about those. Each headline
-and the carrier it lacks:
+rigid, pivotal and abelian structures of the Drinfeld centre. Tau Ceti also has dagger,
+dagger-monoidal and C*-categories. The remaining unstated headlines need richer carriers such as
+unitary multitensor categories, planar algebras, C*-bicategories and W*-categories. Each such
+headline and the carrier it lacks:
 
 * CA2a, the canonical bijections between pseudounitary pivotal structures, unitary dual functors
   and positive characters of the universal grading groupoid (Penneys, Theorem A): no
@@ -53,8 +57,27 @@ and the carrier it lacks:
 * CA10, the bijection between conjugacy classes of finite-depth real objects in a fusion
   commutant and connected finite-depth unitary anchored planar algebras in `Z(C)^rev`: no
   bicommutant category and no anchored planar algebra.
+
+CA2d's module-category and Morita-transport targets still need Q-systems and unitary module
+categories, but its theorem that an already-given braiding is unitary has native carriers.
 -/
 
 namespace TauCetiRoadmap.CategoricalOperatorAlgebras
+
+open CategoryTheory CategoryTheory.Limits MonoidalCategory TauCeti
+
+universe u v
+
+/-- Every already-given braiding on a unitary fusion category is unitary. This is the native
+signature for the Galindo Theorem 3.2 target in CA2d. -/
+theorem braiding_unitary (C : Type u) [Category.{v} C] [Abelian C]
+    [MonoidalCategory C] [MonoidalPreadditive C] [RigidCategory C]
+    [Linear ℂ C] [MonoidalLinear ℂ C] [IsFiniteSemisimpleCategory C]
+    [∀ X Y : C, FiniteDimensional ℂ (X ⟶ Y)] [Simple (𝟙_ C)]
+    [Finite (SimpleClasses C)] [DaggerCategory C] [DaggerPreadditive C]
+    [DaggerLinear ℂ C] [∀ X Y : C, Norm (X ⟶ Y)] [CStarCategory C]
+    [DaggerMonoidalCategory C] [BraidedCategory C] (X Y : C) :
+    TauCeti.IsUnitary (β_ X Y).hom := by
+  sorry
 
 end TauCetiRoadmap.CategoricalOperatorAlgebras
