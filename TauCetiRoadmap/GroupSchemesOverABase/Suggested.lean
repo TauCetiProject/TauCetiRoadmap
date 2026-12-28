@@ -423,3 +423,16 @@ theorem TauCetiRoadmap.GroupSchemesOverABase.exists_comp_zsmul_id_eq (k : Type u
     ∃ y, CategoryTheory.CategoryStruct.comp y
       (n • CategoryTheory.CategoryStruct.id G).hom.hom.hom = x := by
   sorry
+
+/-! ## Layer 5: smooth group schemes over a base -/
+
+/-- **5.6.** Multiplication by an integer `n` invertible in the global functions of an arbitrary
+base scheme `S` is étale on every smooth commutative `S`-group scheme. -/
+theorem TauCetiRoadmap.GroupSchemesOverABase.etale_zsmul_id_of_isUnit
+    (S : AlgebraicGeometry.Scheme.{u})
+    (G : CategoryTheory.CommGrp (CategoryTheory.Over S))
+    [AlgebraicGeometry.Smooth G.X.hom] (n : ℤ)
+    (hn : IsUnit (n : S.presheaf.obj (Opposite.op ⊤))) :
+    AlgebraicGeometry.Etale
+      (n • CategoryTheory.CategoryStruct.id G).hom.hom.hom.left := by
+  sorry

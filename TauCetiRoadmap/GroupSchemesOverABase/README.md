@@ -1062,13 +1062,14 @@ AbelianSchemesAndArithmeticModuli A0.1.
 
 This section does not take the standing hypotheses of the layer: here `G` is any smooth commutative
 group scheme over a scheme `S`, its fibres need not be connected, and `S` need not be Noetherian. For an
-integer `n` invertible in `Γ(S, O_S)`, multiplication `[n] : G → G` is étale. For `S` the spectrum of a
+integer `n` invertible in `Γ(S, O_S)`, prove `etale_zsmul_id_of_isUnit`: multiplication `[n] : G → G` is étale. For `S` the spectrum of a
 field this is `etale_zsmul_id` of 4.10. Route: `[n]` is a
 homomorphism of group schemes, locally of finite presentation as `G` is. The group law has the sum as
 its differential along the unit section, since it restricts to the identity on `G ×_S {e}` and on
 `{e} ×_S G`, so `[n]^*` acts on `ω_G = e^*Ω¹_(G/S)` by `n`, an isomorphism; through
-`Ω¹_(G/S) ≅ π^*ω_G` (SchemeAndStackFoundations §3.8, `invariant_differentials`), compatible with the
-homomorphism `[n]`, the map `[n]^*Ω¹_(G/S) → Ω¹_(G/S)` is an isomorphism. On a first-order thickening
+`Ω¹_(G/S) ≅ π^*ω_G` (SchemeAndStackFoundations §3.8, `invariant_differentials`), the map
+`[n]^*Ω¹_(G/S) → Ω¹_(G/S)` is an isomorphism. This identification commutes with `[n]` because
+`[n]` preserves the multiplication and unit used in its construction. On a first-order thickening
 `T ⊂ T′` of affine `S`-schemes with ideal `I`, the lifts of `a : T → G` to `T′` and those of `[n] ∘ a` are
 torsors under `Hom(a^*Ω¹_(G/S), I)` and `Hom(a^*[n]^*Ω¹_(G/S), I)` (SchemeAndStackFoundations §4.1,
 `smooth_lifting_torsor`), and `a′ ↦ [n] ∘ a′` is equivariant for the isomorphism between them, hence
@@ -1091,7 +1092,7 @@ bijective; so `[n]` is formally étale, and étale (SchemeAndStackFoundations §
 
 ### Dependencies
 
-Layers 3–4; SchemeAndStackFoundations §0.9; AbelianSchemesAndArithmeticModuli A0.1.
+Layers 3–4; SchemeAndStackFoundations §0.9; AbelianSchemesAndArithmeticModuli A0.1. §5.6 uses SchemeAndStackFoundations §§3.8 and 4.1.
 
 ## Layer 6: line bundles and Picard groups of the flag scheme
 
@@ -1355,6 +1356,8 @@ ModularCurves 0C; SchemeAndStackFoundations §0.6, §3.4.
 - SpringerResolutionAndCharacteristicCycles (Scope) names 7.6, as §7.6, for the
   Grothendieck–Springer space `G̃ ⊆ G × Bor(G)`, distinct from its own additive `g̃`, and consumes
   nothing from it.
+- AbelianDualityAndLifting §2.3 uses §5.6 for étaleness of multiplication by an invertible integer
+  on a smooth commutative group scheme over an arbitrary base.
 
 ## Research context
 
@@ -1587,7 +1590,7 @@ over an arbitrary affine base*: the reductive predicate, the scheme of Borel sub
 with its functor of points, central isogenies and the simply connected cover (Layers 6–7).
 
 **From SchemeAndStackFoundations.** §0.6 (7.7), §0.9 (4.9, 5.3), §1.17 (4.1), §2.3 `NonabelianH1`
-(1.6), §2.9 (1.4, 2.3), §2.11 (1.6), §3.4 (6.3, 7.7).
+(1.6), §2.9 (1.4, 2.3), §2.11 (1.6), §3.4 (6.3, 7.7). §§3.8 and 4.1 supply invariant differentials, torsors of lifts and the formal criterion for étaleness (5.6).
 
 **From ModularCurves.** 0B (1.1, 1.5), 0C (7.1), 0E (2.3, 6.1).
 
