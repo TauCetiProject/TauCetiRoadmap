@@ -3061,3 +3061,11 @@ fp_rule = 1
 sections = 20
 digest = "a152266ce4a9185934d9802cda8b32b1dffe06daa27bee1e1b6fbb51585c2163"
 note = "Only change: the opening Conventions cite List.IsForestCode with its path in Tau Ceti at the new pin (was: later than the pin). No section text and no Lean statement changes."
+
+[[roadmap]]
+roadmap = "InfinityCategoryFoundations"
+kind = "editorial"
+fp_rule = 1
+sections = 100
+digest = "153a51c52e38d0b8a0fa62d220c65721f71e8e30788676962a92ae08664ef938"
+note = "Only change: the library file SimplicialSet/Slice.lean, which is the folder Slice/ at the new pin, is cited as SimplicialSet/Slice/Basic.lean in the Dependencies of Layer 5 and in one Needs line of Layer 7. No statement, hypothesis or Needs id changes."
