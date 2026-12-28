@@ -1,0 +1,7 @@
+[[section]]
+key = "HabiroCohomologyFoundations.1.7"
+from_fp = "30d2dec18e86"
+to_fp = "743841e31a10"
+fp_rule = 1
+kind = "strengthened"
+note = "The reverse expansion was false for odd p with every coefficient in D and y_0 independent of h; y_0 is now a polynomial in h of degree less than p−1 over D with constant coefficient in the divided-power ideal, and two checks record the example and the case p=2."
