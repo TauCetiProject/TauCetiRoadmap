@@ -322,7 +322,10 @@ commutative group `A` over `𝕋_p` the compact frame of `A` is good.
 Route. (a) Choose an `𝔽_p`-basis `(e_i)` of `k_p`. An element `x` of `L_p^g` is fixed by some `φ^m`, so its
 coefficients lie in `𝔽_(p^m)`, a finite set; writing each of these finitely many values in the basis
 gives `x = Σ_i a_i e_i` with finitely many `a_i ∈ L_p`; uniqueness by linear independence,
-coefficientwise. The same for Laurent polynomials. (b) By (a), `𝕋_p^g → 𝕋_p` and
+coefficientwise. For Laurent polynomials, `LaurentPolynomial` being the monoid algebra of `ℤ`, the
+bijection after exchanging the factors is Mathlib's `AddMonoidAlgebra.scalarTensorEquiv` over `𝔽_p` with
+scalars `k_p`, which sends `c ⊗ a` to `c` times the coefficientwise image of `a`
+(`AddMonoidAlgebra.scalarTensorEquiv_tmul`). (b) By (a), `𝕋_p^g → 𝕋_p` and
 `Spec L_p^g → Spec L_p` are the base changes along `𝔽_p → k_p`, with `φ` the base change of the
 geometric Frobenius (`σ(x)^p = x`). The pull-back arrows of the sheaves of points
 (DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2, clause (c)) along these base changes are
@@ -337,7 +340,7 @@ setupL; SelmerComplexes/Compact.lean: compact_good; EtaleCohomology/HS.lean: HS.
 
 *Needs:* CrystalsAndSyntomicWindows §1.1 (clause (a)); CrystalsAndSyntomicWindowsPartVI §1.1 (clauses (e)
 and (i)); DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.2; FunctionFieldLeadingTerms §5.17 (clause
-(b)); Mathlib `LaurentSeries`, `LaurentPolynomial`, `AlgebraicClosure`.
+(b)); Mathlib `LaurentSeries`, `LaurentPolynomial`, `AlgebraicClosure`, `AddMonoidAlgebra.scalarTensorEquiv`.
 
 **Checks.**
 
@@ -543,8 +546,8 @@ trivial, so the `𝔾_m`-torsor `G_E` over every point of `A′(𝕋_p)` is triv
 clause (c)). The formal library makes no comparison of `val_v` with local Néron functions; it proves the
 height clause directly. The known form of the statement read here is the pairing by local orders of a
 trivialisation of the Poincaré class extended to the identity components of the Néron models
-(HeightsRationalPointsAndObstructions §1.20, clause (e), the section on the Néron–Tate pairing over a
-global function field by Néron models); GrossZagierAndArithmeticHeights §1.1 states the Poincaré height
+(HeightsRationalPointsAndObstructions §1.20, clause (e), the section on the Néron–Tate pairing over the
+function field of a curve by Néron models); GrossZagierAndArithmeticHeights §1.1 states the Poincaré height
 pairing over number fields. 2.24 proves the class.
 
 Status: (a), (b) definitions (T1); (c) records the collection's instance and its route. (OAI26lib,
@@ -658,8 +661,8 @@ and `𝒫_(ny) = n·𝒫_y` by biadditivity and uniqueness; dividing by `n` give
 T1; (exists) T2, written here, beside the collection's instance recorded in 2.7(c).
 
 *Needs:* §§1.1, 2.6 and 2.7; NeronModelsAndHeights §§2.2 and 2.3; NeronModelsAndHeightsPartII §3.3
-(clause (b)); HeightsRationalPointsAndObstructions Layer 1 (its section on the Néron–Tate pairing over a
-global function field by Néron models); SchemeAndStackFoundations §3.4; AbelianDualityAndLifting §3.6
+(clause (b)); HeightsRationalPointsAndObstructions Layer 1 (its section on the Néron–Tate pairing over the
+function field of a curve by Néron models); SchemeAndStackFoundations §3.4; AbelianDualityAndLifting §3.6
 (clauses (a) and (d)); AbelianDualityOnTori §1.5 (clauses (b) and (c)) and AbelianDualityOnTori §3.9 (clause (a));
 CrystalsAndSyntomicWindowsPartVII §1.1 (clause (g)); Tau Ceti
 `TauCeti.AlgebraicGeometry.IsRegular.of_smooth`, `TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid`.
@@ -1367,7 +1370,7 @@ It leaves to named roadmaps:
   biextensions, their classes and row extensions (§3.6), and (Rig) as a named statement.
 - NeronModelsAndHeights: the line, its torus window and ends (§1.1), Néron models (§2.2), identity models
   (§2.3), the Lie bundle, `χ`, local volumes and volumes (§3.4); NeronModelsAndHeightsPartII: heights
-  (§3.3); HeightsRationalPointsAndObstructions: the Néron–Tate pairing over a global function field by
+  (§3.3); HeightsRationalPointsAndObstructions: the Néron–Tate pairing over the function field of a curve by
   Néron models (§1.20, stated with NeronModelsAndHeightsPartII).
 - DivisorClassesOnSurfacesOverFiniteFieldsPartIII: bases and points over finite local rings (§1.1), the
   sheaf of points and `Ш` (§1.2), `Ш` over windows (§2.3), and the sections stated with it in
@@ -1405,6 +1408,8 @@ cohomology on affine opens (Tau Ceti, named in the contracts below), which 4.15(
 ### From Mathlib
 
 `LaurentPolynomial`, `LaurentSeries`, `PowerSeries`, `AlgebraicClosure`, `AddCircle` (Conventions, 1.4);
+`AddMonoidAlgebra.scalarTensorEquiv` with `AddMonoidAlgebra.scalarTensorEquiv_tmul` (the base change
+`k_p ⊗_(𝔽_p) 𝔽_p[T, T⁻¹] ≅ k_p[T, T⁻¹]` of a monoid algebra, the Laurent-polynomial half of 1.4(a));
 `HahnSeries.map`, `HahnSeries.order`, `frobeniusEquiv`, `Function.periodicPts` (1.5(c) and
 `Suggested.lean`); `CategoryTheory.Sheaf.H`, `AlgebraicGeometry.Scheme.smallEtaleTopology` (1.2, 1.23);
 `IsAlgClosed.exists_root`, `IsAlgClosed.exists_pow_nat_eq` (1.5(b)); `AddSubgroup.index` (4.14);
@@ -1500,7 +1505,7 @@ existence); §3.4, clauses (b) and (c) (the Lie bundle, `χ`, `vol_v` and `volum
 
 ### From TauCetiRoadmap.HeightsRationalPointsAndObstructions
 
-§1.20, *The Néron–Tate pairing over a global function field by Néron models*, stated with
+§1.20, *The Néron–Tate pairing over the function field of a curve by Néron models*, stated with
 NeronModelsAndHeightsPartII: its clauses (a) (the extension of the Poincaré class to the product of the
 identity components, unique once rigidified) and (e) (the extension of the row at a point to the
 identity component and the pairing by local orders), for 2.7(c) and 2.24.
