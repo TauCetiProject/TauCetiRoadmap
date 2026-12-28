@@ -50,8 +50,8 @@ LowRankRandomizedAndTensorApproximation 2.3 takes `Γ† = Γᵀ (Γ Γᵀ)⁻¹
 full row rank, and its route of 2.4 applies its bound 2.1 with `R = Ω₁† V₁ᵀ`, which needs
 `Ω₁ Ω₁† = 1` for `Ω₁` of full row rank; both facts are 2.2 with `F = 1`, read through the
 Conventions.
-SchurComplementsAndInertia states its theorems for a given `G` with `A G A = A`; 1.1 provides
-such a `G` for every matrix over a field.
+SchurComplementsAndInertia Layer 3 states its theorems for a given `G` with `A G A = A`; 1.1
+provides such a `G` for every matrix over a field.
 
 ## Conventions
 
@@ -367,7 +367,17 @@ non-increasing in `k`, and if `rank A^k = rank A^(k+1)` then the column spaces o
 `A^(k+1)` coincide, so those of `A^(k+1) = A A^k` and `A^(k+2)` coincide, and the ranks stay
 equal from `k` on. Hence `index A ≤ l` exactly when `rank A^l = rank A^(l+1)`, and the column
 spaces of all `A^l` with `l ≥ index A` coincide. The set in the definition of `index` is
-nonempty by 4.3 (or by the descending chain of ranks).
+nonempty, because a non-increasing sequence of natural numbers is eventually constant.
+
+Two rank facts on group inverses and full-rank factorizations are used in 4.1 and 4.2. First, if
+`A X A = A` and `A X = X A`, then `A = A X A = X A A`, so `rank A ≤ rank A² ≤ rank A` (Mathlib
+`Matrix.rank_mul_le`) and `rank A² = rank A`. Second, let `F : Matrix n k K` and
+`G : Matrix k n K` both have rank `card k`. As in the route of 1.1 (Tau Ceti
+`Matrix.rank_eq_card_iff_mulVec_injective`, Mathlib `Matrix.rank_transpose` and
+`LinearMap.exists_leftInverse_of_injective`), there are `F'` with `F' F = 1` and `G'` with
+`G G' = 1`. Then `rank (F M G) = rank M` for every `M : Matrix k k K`, because
+`M = F' (F M G) G'` and `Matrix.rank_mul_le` bounds each rank by the other. With `A = F G`, this
+gives `rank A = rank 1 = card k` and `rank A² = rank (F (G F) G) = rank (G F)`.
 
 ### 4.1 The group inverse
 
@@ -379,16 +389,15 @@ Ben-Israel–Greville, Ch. 4 §4, Theorem 2, p. 156 (its proof refers to Ch. 2 �
 roadmap); proved here through Cline's theorem 4.2, with the uniqueness argument of
 Ben-Israel–Greville, Ch. 4 §6, proof of Theorem 7, p. 164.
 
-*Proof route.* If such `X` exists, `A = A X A = X A A`, so `rank A ≤ rank A² ≤ rank A`.
-Conversely let `A = L R` through `Fin r` with `r = rank A` (1.1). Since `L` has full column rank
-and `R` full row rank, `rank A² = rank (L (R L) R) = rank (R L)` (multiplication by `L` on the
-left and by `R` on the right preserves rank, by the one-sided inverses of 1.1), so
+*Proof route.* If such `X` exists, `rank A² = rank A` by the first rank fact at the head of the
+layer. Conversely let `A = L R` through `Fin r` with `r = rank A` (1.1), so that `L` and `R` both
+have rank `r`. By the second rank fact at the head of the layer, `rank A² = rank (R L)`, so
 `rank A² = rank A` makes the `r × r` matrix `R L` invertible, and 4.2 provides `X`. Uniqueness:
 for two solutions `X`, `Y`, the matrices `E = A X = X A` and `F = A Y = Y A` satisfy
 `E = A X = A Y A X = F E` and `F = Y A = Y A X A = F E`, so `E = F`; then
 `X = X A X = E X = F X = Y A X = Y E = Y F = Y A Y = Y`.
 
-*Needs:* 1.1, 4.2; Mathlib `Matrix.rank_mul_le`.
+*Needs:* 1.1, 4.2, the rank facts at the head of the layer.
 
 **Checks.**
 
@@ -404,13 +413,14 @@ for two solutions `X`, `Y`, the matrices `E = A X = X A` and `F = A Y = Y A` sat
 
 Ben-Israel–Greville, Ch. 4 §4, Theorem 3 (Cline), p. 157, with its proof. Proved here.
 
-*Proof route.* As in 4.1, `rank A = card k` and `rank A² = rank (G F)`. If a group inverse
-exists, `rank A² = rank A` by the first lines of 4.1 (which do not use 4.2), so `G F` has rank
-`card k` and is invertible. If `G F` is invertible, put `X = F (G F)⁻² G`: then
-`A X = F G F (G F)⁻² G = F (G F)⁻¹ G`, `X A = F (G F)⁻² G F G = F (G F)⁻¹ G`,
-`A X A = F (G F)⁻¹ G F G = F G = A` and `X A X = F (G F)⁻¹ G F (G F)⁻² G = X`.
+*Proof route.* By the second rank fact at the head of the layer, `rank A = card k` and
+`rank A² = rank (G F)`. If a group inverse exists, `rank A² = rank A` by the first rank fact
+there, so the `k × k` matrix `G F` has rank `card k` and is invertible. If `G F` is
+invertible, put `X = F (G F)⁻² G`: then `A X = F G F (G F)⁻² G = F (G F)⁻¹ G`,
+`X A = F (G F)⁻² G F G = F (G F)⁻¹ G`, `A X A = F (G F)⁻¹ G F G = F G = A` and
+`X A X = F (G F)⁻¹ G F (G F)⁻² G = X`.
 
-*Needs:* the rank facts of 4.1; Mathlib `Matrix.rank_mul_le`, `Matrix.isUnit_iff_isUnit_det`.
+*Needs:* the rank facts at the head of the layer; Mathlib `Matrix.isUnit_iff_isUnit_det`.
 
 **Checks.**
 
@@ -476,7 +486,9 @@ exponent, so `X` and `Y` both solve the equations for `L = max(l, ℓ, 1)` (`L �
 
 ### Dependencies
 
-1.1; Tau Ceti `TauCeti/Algebra/Ring/SpectralIdempotent.lean`; Mathlib `Matrix.rank_mul_le`,
+1.1; Tau Ceti `TauCeti/Algebra/Ring/SpectralIdempotent.lean`,
+`Matrix.rank_eq_card_iff_mulVec_injective`; Mathlib `Matrix.rank_mul_le`, `Matrix.rank_transpose`,
+`LinearMap.exists_leftInverse_of_injective`, `Matrix.isUnit_iff_isUnit_det`,
 `Matrix.aeval_self_charpoly`, `Matrix.charpoly_monic`,
 `Polynomial.exists_eq_pow_rootMultiplicity_mul_and_not_dvd`.
 
@@ -504,8 +516,8 @@ natural numbers lie at distance at least `1` in `𝕜`, eventually `rank (A i) =
 Otherwise put `H = A₀ᴴ A₀` and `H_i = (A i)ᴴ A i`, positive semidefinite with `H_i → H` and
 `rank H_i = rank (A i)` (Mathlib `Matrix.rank_conjTranspose_mul_self`). Ordered decreasingly, the
 eigenvalues of `H` are positive in the first `r` places and `0` after (Mathlib
-`IsHermitian.rank_eq_card_non_zero_eigs`, `PosSemidef.eigenvalues_nonneg`); let `δ` be half the
-`r`-th one. By Weyl's inequality (Tau Ceti
+`Matrix.IsHermitian.rank_eq_card_non_zero_eigs`, `Matrix.PosSemidef.eigenvalues_nonneg`); let
+`δ` be half the `r`-th one. By Weyl's inequality (Tau Ceti
 `Matrix.IsHermitian.abs_eigenvalues₀_sub_le_norm`), eventually the `r`-th eigenvalue of `H_i`
 exceeds `δ`, and when also `rank (A i) = r`, the nonzero eigenvalues of `H_i` are its first `r`,
 all at least `δ`. For such `i` and every `y`, `z = X i y = (X i A i) z` lies in the column space
