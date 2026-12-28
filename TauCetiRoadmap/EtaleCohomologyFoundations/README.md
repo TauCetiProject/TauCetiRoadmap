@@ -685,15 +685,21 @@ SGA 4½ [Rapport] §1.) *Needs:* §§F.0.2, F.0.A0; Mathlib `FiniteField.frobeni
 geometric point of the strict localisation `X^sh_s = Spec O^sh_(X,s)`, the spectrum of the strict
 henselisation of the local ring at the image of `s`, read as a geometric point of `X` through
 `X^sh_s → X` (Stacks, Section 59.75, Tag 0GJ2). `X^sh_s` is the limit of the affine étale
-neighbourhoods `(V, v)` of `s` (Tau Ceti `TauCeti.StrictHenselization.neighbourhoodLimitConeIsLimit`),
-so every such neighbourhood carries a lift of `t`, the image of `t` under the projection
-`X^sh_s → V`. For an étale sheaf of sets `F` on `X`, define the specialization map
-`sp : F_s → F_t` as the map sending the germ at `v` of a section `σ ∈ F(V)` to the germ of `σ` at that
-lift of `t`, stalks being those of §F.0.1. Prove that it is well defined and natural in `F`, that it
-is the identity of the value of a constant sheaf, and that for a sheaf of `Λ`-modules it is
-`Λ`-linear. A geometric point `t` of `X` whose image specializes to the image of `s` lifts to
-`X^sh_s` (Stacks, Remark 59.75.3, Tag 0GJ5), so specialization maps exist between the stalks at every
-such pair of geometric points.
+neighbourhoods `(V, v)` of `s`: for affine `X = Spec R`, with `s` given by an algebra map `R → Ω`,
+this is Tau Ceti `TauCeti.StrictHenselization.neighbourhoodLimitConeIsLimit`, and in general it
+follows after restricting to an affine open neighbourhood `W` of the image of `s`, the affine étale
+neighbourhoods of `s` over `W` being cofinal among all of them. So every such neighbourhood carries
+a lift of `t`, the image of `t` under the projection `X^sh_s → V`. For an étale sheaf of sets `F` on
+`X`, define the specialization map `sp : F_s → F_t` as the map sending the germ at `v` of a section
+`σ ∈ F(V)` to the germ of `σ` at that lift of `t`, stalks being those of §F.0.1. Prove that it is
+well defined and natural in `F`, that it is the identity of the value of a constant sheaf, that for a
+sheaf of `Λ`-modules it is `Λ`-linear, and that it is compatible with pullback: for a morphism
+`g : X' → X`, a geometric point `s'` of `X'` and a geometric point `t'` of `X'^sh_(s')`, the
+specialization map of `g^*F` from `s'` to `t'` is that of `F` from `g ∘ s'` to the image of `t'`
+under the induced morphism `X'^sh_(s') → X^sh_(g ∘ s')`, through the identifications of the stalks
+of `g^*F` with stalks of `F` of §F.0.1 (Stacks, Lemma 59.75.4, Tag 0GJ6). A geometric point `t` of
+`X` whose image specializes to the image of `s` lifts to `X^sh_s` (Stacks, Remark 59.75.3, Tag 0GJ5),
+so specialization maps exist between the stalks at every such pair of geometric points.
 
 **Finite locally constant sheaves through specialization maps.** Let `X` be a scheme every
 quasi-compact open of which has finitely many irreducible components (for instance a locally
@@ -1381,7 +1387,8 @@ Each step is natural in `F`. *Needs:* §§0.7 and F.2.5; SchemeAndStackFoundatio
 - For `X = ℙ¹_k` with `k` separably closed, `U = 𝔸¹` and `F = ℤ/ℓ` with `ℓ` invertible in `k`:
   `H¹(𝔸¹, ℤ/ℓ) = H²(𝔸¹, ℤ/ℓ) = 0` and `H¹(Spec K^h_∞, ℤ/ℓ) ≅ ℤ/ℓ` (tame inertia), so the sequence
   gives `H²c(𝔸¹, ℤ/ℓ) ≅ ℤ/ℓ`, the order Poincaré duality asks for. With the function field `k(T)` in
-  place of `K^h_∞` the third term would be the infinite group of Kummer classes of all `T − a`.
+  place of `K^h_∞` the third term would contain the independent Kummer classes of all `T − a`, so
+  it would be infinite.
 
 ## Layer EC.6: Adic coefficients and Frobenius
 
@@ -2529,3 +2536,4 @@ The individual targets give theorem, section, page and Stacks-tag locators.
 - The Stacks Project: [compactifications](https://stacks.math.columbia.edu/tag/0F41), [lower shriek](https://stacks.math.columbia.edu/tag/0F7H), [torsor perfectness](https://stacks.math.columbia.edu/tag/03TV), and the individual locators in the targets.
 - O. Dudas and J. Michel, *Lectures on finite reductive groups and their representations* (2015), §13, Proposition 13.6; [text](https://webusers.imj-prg.fr/~jean.michel/papiers/lectures_beijing_2015.pdf).
 - L. Illusie and W. Zheng, *Odds and ends on finite group actions and traces*, Int. Math. Res. Not. 2013, 1–62, Theorem 3.2; [text](https://arxiv.org/pdf/1001.1982v3).
+- J. S. Milne, *Arithmetic Duality Theorems*, second edition, BookSurge, 2006, II, Proposition 2.3 (d) and Lemma 2.4, pp. 166–167; [author PDF](https://www.jmilne.org/math/Books/ADTnot.pdf).
