@@ -276,11 +276,13 @@ Prove the following.
   `tr P_γ > 2`, which happens exactly when `ε(γ) = −1`.
 - If `γ` is negative hyperbolic, then every even iterate is positive hyperbolic.
 - *Contact interface.* For a contact form, nondegeneracy of `γ` is Tau Ceti's
-  `TauCeti.SmoothForm.IsContactForm.IsNondegenerateOrbit`.
+  `TauCeti.SmoothForm.IsStableHamiltonian.IsNondegenerateOrbit` for the stable Hamiltonian
+  structure `TauCeti.SmoothForm.IsContactForm.isStableHamiltonian`.
 - *Finiteness.* For a contact form on a closed three-manifold whose orbits of action at most `L`,
   iterates included, are nondegenerate, there are finitely many embedded orbits of action at most
-  `L` (`TauCeti.SmoothForm.IsContactForm.finite_setOf_closedOrbit_isPrimitive_and_period_le`), and
-  so finitely many orbits of action at most `L`, iterates included.
+  `L` (`TauCeti.SmoothForm.IsStableHamiltonian.finite_setOf_closedOrbit_isPrimitive_and_period_le`
+  for that stable Hamiltonian structure), and so finitely many orbits of action at most `L`,
+  iterates included.
 - *Mapping-torus interface.* The orbits of the suspension flow of degree `p` are the periodic
   orbits of `φ` of period `p` (`TauCeti.SmoothMappingTorus.closedOrbit`), and `P_γ` is conjugate to
   `dφ^p`. If `φ` is `d`-nondegenerate (`TauCeti.IsNondegenerateUpToPeriod I φ d`), there are
@@ -308,8 +310,9 @@ Prove the following.
 `TauCeti.SmoothForm.IsStableHamiltonian.isSymplectomorphism_linearizedReturnEquiv`,
 `TauCeti.SmoothForm.IsStableHamiltonian.linearizedReturn_natCast_mul`,
 `TauCeti.SmoothForm.IsStableHamiltonian.charpoly_linearizedReturn_eq_of_flowOf`,
-`TauCeti.SmoothForm.IsContactForm.IsNondegenerateOrbit`, `TauCeti.SmoothMappingTorus.closedOrbit`,
-`TauCeti.IsNondegenerateUpToPeriod`; SurfaceBundlesAndMappingClassGroupsOfSpheres §5.3.
+`TauCeti.SmoothForm.IsStableHamiltonian.IsNondegenerateOrbit`,
+`TauCeti.SmoothMappingTorus.closedOrbit`, `TauCeti.IsNondegenerateUpToPeriod`;
+SurfaceBundlesAndMappingClassGroupsOfSpheres §5.3.
 
 ### 1.3 Orbit sets
 
@@ -1616,10 +1619,10 @@ Not treated here:
 - `TauCeti/Geometry/Manifold/IntegralCurve/GlobalFlow.lean`: `TauCeti.globalFlow`;
   `TauCeti/Geometry/Manifold/Flow/Complete.lean`: `TauCeti.isCompleteVectorField_of_compactSpace`.
 - `TauCeti/Dynamics/Flow/ClosedOrbit.lean`: `Flow.PeriodicTrajectory`, `Flow.ClosedOrbit`.
-- `TauCeti/Geometry/Contact/ClosedOrbit/Basic.lean`:
-  `TauCeti.SmoothForm.IsContactForm.IsNondegenerateOrbit`,
-  `TauCeti.SmoothForm.IsContactForm.periodicLinearizedReturn`,
-  `TauCeti.SmoothForm.IsContactForm.finite_setOf_closedOrbit_isPrimitive_and_period_le`.
+- `TauCeti/Geometry/Contact/StableHamiltonian/ClosedOrbit/Basic.lean`:
+  `TauCeti.SmoothForm.IsStableHamiltonian.IsNondegenerateOrbit`,
+  `TauCeti.SmoothForm.IsStableHamiltonian.periodicLinearizedReturn`,
+  `TauCeti.SmoothForm.IsStableHamiltonian.finite_setOf_closedOrbit_isPrimitive_and_period_le`.
 - `TauCeti/Geometry/Manifold/Instances/MappingTorus.lean`: `TauCeti.SmoothMappingTorus`
   (`(t, x) ∼ (t + 1, φ⁻¹ x)`), `TauCeti.SmoothMappingTorus.flow`,
   `TauCeti.SmoothMappingTorus.flow_one_mk`; `MappingTorus/ClosedOrbit.lean`:
