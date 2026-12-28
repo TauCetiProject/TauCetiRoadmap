@@ -15,13 +15,15 @@ Every `4ᵐ` occurs over a suitable characteristic-zero field; over a number fie
 Brauer class of order dividing two, and the two associator classes after algebraic closure.
 
 BasedRingsAndFusionGradings supplies the finite ordinary-ring comparisons, while
-SemisimpleAlgebras supplies division algebras and splitting theory. The additive and Karoubi
+SemisimpleAlgebras supplies division algebras and splitting theory, and
+TensorGroupActionsAndEquivariantization supplies scalar extension of linear categories along an
+arbitrary field extension. The additive and Karoubi
 envelope structures are Tau Ceti's, and TemperleyLieb supplies the extension of monoidal
 functors along them; RealSurfacePeriodIndex and BorelRegulators supply the general
 Brauer prime-support and number-field inputs.
 
-Layers 0–1 specify weak based rings and nonsplit Grothendieck data. Layer 2 constructs scalar
-extension and finite semisimple Deligne products over perfect fields. Layer 3 constructs and
+Layers 0–1 specify weak based rings and nonsplit Grothendieck data. Layer 2 applies scalar
+extension and constructs finite semisimple Deligne products over perfect fields. Layer 3 constructs and
 classifies the rank-two categories. Layer 4 supplies their arithmetic restrictions and examples.
 
 
@@ -158,13 +160,12 @@ those declarations supply the comparison, not the nonsplit result.
 
 ### 2.1 Scalar extension and finite semisimple products
 
-For `k → K`, construct the category with Hom spaces `K ⊗ₖ Hom(X,Y)`, extending composition,
-tensor products and evaluation/coevaluation `K`-linearly. Supply its `K`-linear monoidal
-structure and duals, and take its additive Karoubi envelope using the existing Tau Ceti
-instances and TemperleyLieb §§7.1, 8.1. Consume that supplier's extension of additive strong
-monoidal linear functors; state the resulting universal property with restriction of scalars
-explicit. Construct the new comparisons for scalar extension, duals, tensor equivalences and
-towers of fields.
+For `k → K`, the scalar extension `C_K` is that of TensorGroupActionsAndEquivariantization
+§5.1, which states it for an arbitrary extension of fields: the idempotent completion of the
+category with Hom spaces `K ⊗ₖ Hom(X,Y)`, its universal property with restriction of scalars
+explicit, and the induced `K`-linear monoidal, braided and rigid structures. That section owns
+the construction; no finiteness, separability or split unit is assumed for it. Construct here
+the new comparisons for scalar extension, duals, tensor equivalences and towers of fields.
 
 Supply the finite algebra model over the perfect base field here: for representatives `S_i`,
 `P = ⊕ S_i` is a projective generator, and `Hom(P,−)` identifies the category with finite
@@ -181,7 +182,8 @@ algebra `End(S) ⊗ₖ End(T)`; decompose it by that algebra's Wedderburn blocks
 Do not assert that every `S ⊠ T` is simple. Prove compatibility with scalar extension using
 the algebra-model and universal-property comparisons.
 
-*Needs:* Mathlib scalar extension and idempotent completion; TemperleyLieb §§7.1, 8.1;
+*Needs:* TensorGroupActionsAndEquivariantization §5.1 for the scalar extension and its
+universal property; Mathlib scalar extension and idempotent completion; TemperleyLieb §§7.1, 8.1;
 Tau Ceti `CategoryTheory.Mat_.instMonoidalCategory`, `CategoryTheory.Mat_.instMonoidalPreadditive`,
 `CategoryTheory.Mat_.embeddingMonoidal`, `CategoryTheory.Idempotents.Karoubi.instMonoidalCategory`,
 `CategoryTheory.Idempotents.Karoubi.instMonoidalPreadditive`,
@@ -190,14 +192,14 @@ RepresentationTheory/SemisimpleAlgebras Layer 2 for finite semisimple algebra mo
 FiniteTensorAndExactModuleCategories §0.1 for the progenerator proof pattern only.
 Source: [EG] §3.1; [EGNO] §4.16. The perfect-field product is an explicit target here.
 
-The scalar-Hom construction is also specified in
+The scalar-Hom construction is supplied by
 [TensorGroupActionsAndEquivariantization](../TensorGroupActionsAndEquivariantization/README.md)
-§5.1. Its Layer 5 fixes a finite Galois extension `L/K` with group `Γ`, uses the construction
-to carry a semilinear action and descent, and derives semisimplicity of the extension from
-separability of `L/K`; the extension `k → K` here is arbitrary. Neither separability nor a
-split unit is required for the scalar-Hom construction or its additive universal property.
-Perfectness, or separability of the simple endomorphism algebras, enters the semisimplicity
-assertion. That section cites this one for the arbitrary-extension statement.
+§5.1, which owns it for an arbitrary extension of fields. That roadmap's Layer 5 then fixes a
+finite Galois extension `L/K` with group `Γ`, uses the construction to carry a semilinear action
+and descent, and derives semisimplicity of the extension from separability of `L/K`. Here the
+extension `k → K` is arbitrary, and neither separability nor a split unit is used for the
+construction or its universal property. Perfectness, or separability of the simple endomorphism
+algebras, enters only the semisimplicity assertions of this layer.
 
 The same construction has a third specification, the module-object model of
 [TannakianCategories](../TannakianCategories/README.md) §4.1: for a finite-dimensional
@@ -376,13 +378,11 @@ algebras and nonsimple external products. Sections 3.2–3.3 retain the full per
 classification in characteristic different from two. The general period–index theorem remains
 with RealSurfacePeriodIndex; §4.1 owns only its two-power consequence.
 
-TensorGroupActionsAndEquivariantization §§5.1 and 5.5(c) are the comparison
-for finite Galois semilinear actions and simple-orbit descent. The comparisons in §§2.1–2.2
-separate the arbitrary-extension construction from its finite Galois specialization and
-separate split from nonsplit multiplicities. Those two sections cite this roadmap in return,
-so that neither states the construction without the other. Which of the two owns the
-scalar-Hom construction and its universal property is a reviewer decision that is still open;
-this roadmap keeps its arbitrary-extension statement until it is made.
+TensorGroupActionsAndEquivariantization §5.1 owns the scalar-Hom construction and its
+universal property, for an arbitrary extension of fields, and §2.1 consumes it. That roadmap's
+§§5.1 and 5.5(c) also own finite Galois semilinear actions and simple-orbit descent; §2.2
+compares its split and nonsplit multiplicities with §5.5(c) and proves nothing that section
+states. Those two sections cite this roadmap only to describe these applications.
 
 TannakianCategories Layer 4 owns modules in a tensor category and scalar extension of tensor
 categories in its sense, along a finite separable extension or for Tannakian categories. That
@@ -400,6 +400,13 @@ arbitrary nonabelian-cohomological forms are outside this roadmap.
 
 Sections 0.1 and 0.3 supply the finite ordinary-ring and dual-positive comparisons;
 this roadmap supplies weak weights and the finite unital symmetry proof.
+
+### From TensorGroupActionsAndEquivariantization
+
+Section 5.1 supplies the scalar extension: the idempotent completion of the category with Hom
+spaces `K ⊗ₖ Hom(X,Y)`, its restriction-of-scalars universal property and the induced monoidal,
+braided and rigid structures, for an arbitrary extension of fields. Section 2.1 consumes them.
+Section 5.5(c) is the descent formula that §2.2 compares with.
 
 ### From Mathlib and Tau Ceti
 
@@ -422,8 +429,9 @@ Its algebraically closed simple-product statements are not used for nonsplit ext
 ### From TemperleyLieb
 
 Sections 7.1 and 8.1 supply monoidal linear lifts and extension along the additive and Karoubi
-envelopes. The scalar-Hom and restriction-of-scalars universal property in §2.1 is distinct
-from that existing envelope extension property.
+envelopes, used for the Deligne product in §2.1. The scalar-Hom and restriction-of-scalars
+universal property that §2.1 consumes is TensorGroupActionsAndEquivariantization §5.1's, and
+is distinct from that envelope extension property.
 
 ### From PivotalSpherical and ConcreteFusionCategories
 
