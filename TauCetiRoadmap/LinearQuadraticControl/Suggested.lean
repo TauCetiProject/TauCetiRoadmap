@@ -79,7 +79,7 @@ def ltvState (A : ℕ → Matrix n n ℝ) (B : ℕ → Matrix n m ℝ) (x₀ : n
 
 /-- 1.1 The cost over the horizon `N`: the stage costs `x k ⬝ᵥ Q k x k + u k ⬝ᵥ R k u k` for
 `k < N` plus the terminal cost `x N ⬝ᵥ S x N`. -/
-def lqCost (A : ℕ → Matrix n n ℝ) (B : ℕ → Matrix n m ℝ) (Q : ℕ → Matrix n n ℝ)
+def lqrCost (A : ℕ → Matrix n n ℝ) (B : ℕ → Matrix n m ℝ) (Q : ℕ → Matrix n n ℝ)
     (R : ℕ → Matrix m m ℝ) (S : Matrix n n ℝ) (N : ℕ) (x₀ : n → ℝ) (u : ℕ → m → ℝ) : ℝ :=
   (∑ k ∈ Finset.range N,
       (ltvState A B x₀ u k ⬝ᵥ Q k *ᵥ ltvState A B x₀ u k + u k ⬝ᵥ R k *ᵥ u k)) +
@@ -101,23 +101,23 @@ def lqrGain (A : Matrix n n ℝ) (B : Matrix n m ℝ) (R : Matrix m m ℝ) (P : 
 /-- 1.2 The finite-horizon regulator: if `S` and every `Q k`, `k < N`, are symmetric and every
 `R k + (B k)ᵀ P(k+1) (B k)`, `k < N`, is positive definite, the least cost from `x₀` over all
 input sequences is `x₀ ⬝ᵥ P(0) x₀`. The weights need not be positive semidefinite. -/
-theorem isLeast_lqCost (A : ℕ → Matrix n n ℝ) (B : ℕ → Matrix n m ℝ)
+theorem isLeast_lqrCost (A : ℕ → Matrix n n ℝ) (B : ℕ → Matrix n m ℝ)
     (Q : ℕ → Matrix n n ℝ) (R : ℕ → Matrix m m ℝ) (S : Matrix n n ℝ) (N : ℕ)
     (hS : S.IsHermitian) (hQ : ∀ k < N, (Q k).IsHermitian)
     (hM : ∀ k < N, (R k + (B k)ᵀ * valueMatrix A B Q R S N (k + 1) * B k).PosDef)
     (x₀ : n → ℝ) :
-    IsLeast (Set.range (lqCost A B Q R S N x₀)) (x₀ ⬝ᵥ valueMatrix A B Q R S N 0 *ᵥ x₀) := by
+    IsLeast (Set.range (lqrCost A B Q R S N x₀)) (x₀ ⬝ᵥ valueMatrix A B Q R S N 0 *ᵥ x₀) := by
   sorry
 
-/-- 1.2 Under the hypotheses of `isLeast_lqCost` an input sequence attains the least cost exactly
+/-- 1.2 Under the hypotheses of `isLeast_lqrCost` an input sequence attains the least cost exactly
 when it is the state feedback `u k = K k (x k)` at every time `k < N`, where `K k` is the
 regulator gain of `P(k+1)`. -/
-theorem lqCost_eq_iff (A : ℕ → Matrix n n ℝ) (B : ℕ → Matrix n m ℝ)
+theorem lqrCost_eq_iff (A : ℕ → Matrix n n ℝ) (B : ℕ → Matrix n m ℝ)
     (Q : ℕ → Matrix n n ℝ) (R : ℕ → Matrix m m ℝ) (S : Matrix n n ℝ) (N : ℕ)
     (hS : S.IsHermitian) (hQ : ∀ k < N, (Q k).IsHermitian)
     (hM : ∀ k < N, (R k + (B k)ᵀ * valueMatrix A B Q R S N (k + 1) * B k).PosDef)
     (x₀ : n → ℝ) (u : ℕ → m → ℝ) :
-    lqCost A B Q R S N x₀ u = x₀ ⬝ᵥ valueMatrix A B Q R S N 0 *ᵥ x₀ ↔
+    lqrCost A B Q R S N x₀ u = x₀ ⬝ᵥ valueMatrix A B Q R S N 0 *ᵥ x₀ ↔
       ∀ k < N, u k = lqrGain (A k) (B k) (R k) (valueMatrix A B Q R S N (k + 1)) *ᵥ
         ltvState A B x₀ u k := by
   sorry
@@ -163,7 +163,7 @@ theorem isSchurDetectable_iff_tendsto (A : Matrix n n ℝ) (C : Matrix p n ℝ) 
 
 /-- 3.2 The infinite-horizon cost of the time-invariant system from `x₀` under the input `u`:
 the sum in `ℝ≥0∞` of the stage costs `x k ⬝ᵥ Q x k + u k ⬝ᵥ R u k`. -/
-def lqCostInf (A : Matrix n n ℝ) (B : Matrix n m ℝ) (Q : Matrix n n ℝ) (R : Matrix m m ℝ)
+def lqrCostInf (A : Matrix n n ℝ) (B : Matrix n m ℝ) (Q : Matrix n n ℝ) (R : Matrix m m ℝ)
     (x₀ : n → ℝ) (u : ℕ → m → ℝ) : ℝ≥0∞ :=
   ∑' k : ℕ, ENNReal.ofReal
     (ltvState (fun _ => A) (fun _ => B) x₀ u k ⬝ᵥ Q *ᵥ ltvState (fun _ => A) (fun _ => B) x₀ u k +
@@ -197,20 +197,20 @@ theorem dare_of_tendsto (A : Matrix n n ℝ) (B : Matrix n m ℝ) (Q : Matrix n 
 
 /-- 3.2 The infinite-horizon regulator: if value iteration from `0` converges to `P`, the least
 infinite-horizon cost from `x₀` over all input sequences is `x₀ ⬝ᵥ P x₀`. -/
-theorem isLeast_lqCostInf (A : Matrix n n ℝ) (B : Matrix n m ℝ) (Q : Matrix n n ℝ)
+theorem isLeast_lqrCostInf (A : Matrix n n ℝ) (B : Matrix n m ℝ) (Q : Matrix n n ℝ)
     (R : Matrix m m ℝ) (hQ : Q.PosSemidef) (hR : R.PosDef) {P : Matrix n n ℝ}
     (hP : Tendsto (fun j => (riccatiMap Aᵀ Bᵀ Q R)^[j] 0) atTop (𝓝 P)) (x₀ : n → ℝ) :
-    IsLeast (Set.range (lqCostInf A B Q R x₀)) (ENNReal.ofReal (x₀ ⬝ᵥ P *ᵥ x₀)) := by
+    IsLeast (Set.range (lqrCostInf A B Q R x₀)) (ENNReal.ofReal (x₀ ⬝ᵥ P *ᵥ x₀)) := by
   sorry
 
-/-- 3.2 Under the hypotheses of `isLeast_lqCostInf`, an input sequence attains the least
+/-- 3.2 Under the hypotheses of `isLeast_lqrCostInf`, an input sequence attains the least
 infinite-horizon cost exactly when it is the stationary feedback `u k = K (x k)` with the
 regulator gain `K` of `P`. -/
-theorem lqCostInf_eq_iff (A : Matrix n n ℝ) (B : Matrix n m ℝ) (Q : Matrix n n ℝ)
+theorem lqrCostInf_eq_iff (A : Matrix n n ℝ) (B : Matrix n m ℝ) (Q : Matrix n n ℝ)
     (R : Matrix m m ℝ) (hQ : Q.PosSemidef) (hR : R.PosDef) {P : Matrix n n ℝ}
     (hP : Tendsto (fun j => (riccatiMap Aᵀ Bᵀ Q R)^[j] 0) atTop (𝓝 P)) (x₀ : n → ℝ)
     (u : ℕ → m → ℝ) :
-    lqCostInf A B Q R x₀ u = ENNReal.ofReal (x₀ ⬝ᵥ P *ᵥ x₀) ↔
+    lqrCostInf A B Q R x₀ u = ENNReal.ofReal (x₀ ⬝ᵥ P *ᵥ x₀) ↔
       ∀ k : ℕ, u k = lqrGain A B R P *ᵥ ltvState (fun _ => A) (fun _ => B) x₀ u k := by
   sorry
 

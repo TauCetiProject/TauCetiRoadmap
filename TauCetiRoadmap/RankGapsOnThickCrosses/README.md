@@ -73,7 +73,7 @@ are equalities of families, and compares the two presentations. `H^t` is the `t`
 `H` and `M(t) = M ⊗ H^t`. `H^t` also denotes the neutral rank-one class of `H^t` (§2.4).
 
 (iii) *Étale direct images along integral maps.* "(EB)" names the following package of facts,
-stated in SchemeAndStackFoundations §§2.11 and 2.26 and EtaleCohomologyFoundations §F.0.4
+stated in SchemeAndStackFoundations §§2.11 and 2.27 and EtaleCohomologyFoundations §F.0.4
 (StacksEtale Lemma 04C2, Propositions 03QP and 04FZ):
 
 - direct image along an integral morphism commutes with every base change and has no higher direct
@@ -165,7 +165,7 @@ API:
 - `D_m` is proper over `k` and `H|_{D_m}` is ample, so `(D_m, H|_{D_m})` is polarised
   (AlgebraicModuliForArithmeticGeometry §1.8);
 - `x^m` is a section of `H^m` with zero scheme `D_m`, and `x` is a nonzerodivisor, so
-  SchemeAndStackFoundations §2.28 applies to `D` as an effective Cartier divisor.
+  SchemeAndStackFoundations §2.29 applies to `D` as an effective Cartier divisor.
 
 **Checks.**
 
@@ -213,7 +213,7 @@ API:
 - `T_n` is finite, flat, surjective and universally injective, of rank `r²` at every point, as a
   base change of `T`. It is not the map `D → D` that `T` induces on the curve: for the Frobenius
   tilt of a board over a perfect field (§1.4(i)), that map is the Frobenius of the smooth curve `D`,
-  of rank `r` (SchemeAndStackFoundations §0.34(e));
+  of rank `r` (SchemeAndStackFoundations §0.35(e));
 - the identity is a tilt of scale 1, composites of tilts of scales `r` and `s` are tilts of scale
   `rs`, and iterates `T^e` are tilts of scale `r^e`; over `k` is kept by composites and iterates; a
   composite is contractive when one of its factors is, so `T^e` is contractive for `e ≥ 1` when `T`
@@ -262,7 +262,7 @@ API:
   `D` by `u ↦ −u` and fixes none of the eight marked points: it meets every other condition of a
   tilt of scale 1 and is no tilt of the panel.
 - The rank condition `r²` excludes the Frobenius of a smooth curve over a perfect field, which has
-  rank `r` (SchemeAndStackFoundations §0.34).
+  rank `r` (SchemeAndStackFoundations §0.35).
 - *The thickening map has rank `r²`.* On `𝔸² = Spec k[u, v]` over a perfect field of
   characteristic 2, with `D = V(u)` and `T` the Frobenius (`r = 2`), `T_1 : D_2 → D_1` is
   `k[v] → k[u, v]/(u²)`, `v ↦ v²`, and the target is free over the image with basis `1, u, v, uv`:
@@ -293,7 +293,7 @@ Prove:
 
 Route.
 
-- (i) By SchemeAndStackFoundations §0.34, the Frobenius `F` acts on `x`, `y`, `w`, `z` and `H`
+- (i) By SchemeAndStackFoundations §0.35, the Frobenius `F` acts on `x`, `y`, `w`, `z` and `H`
   through the canonical isomorphisms `F^*L ≅ L^{p^e}`. It is the identity on points (so on a panel
   it fixes the marked points), it is a universal homeomorphism, and it is finite and flat of rank
   `p^{2e}`. It sends `𝔪` into `𝔪^{[p^e]}`, which lies in `𝔪²` when `e ≥ 1`.
@@ -326,7 +326,7 @@ Route.
 Locator: OAI26lib, SurfaceFlags/Frobenius.lean (absTilt, high_tilt, high_board).
 Status: T2; proved in OAI26lib, in its presentation (§1.5), for a panel with `π` smooth: the tilt of
 (i) by absTilt, and (ii) by high_tilt and high_board.
-*Needs:* 1.3; SchemeAndStackFoundations §§0.9, 0.29 and 0.34; JacobianChallengePartII §0.0.
+*Needs:* 1.3; SchemeAndStackFoundations §§0.9, 0.29 and 0.35; JacobianChallengePartII §0.0.
 
 ### 1.5 Presentation by families of germs
 
@@ -430,7 +430,7 @@ OAI26lib for §1.4 (absTilt, high_tilt) are tilts in families.
 ### Dependencies
 
 §1.1 needs nothing beyond the libraries; §1.2 needs §1.1; §1.3 needs §1.2; §1.4 needs §1.3,
-SchemeAndStackFoundations §§0.9, 0.29 and 0.34 and JacobianChallengePartII §0.0; §1.5 needs
+SchemeAndStackFoundations §§0.9, 0.29 and 0.35 and JacobianChallengePartII §0.0; §1.5 needs
 §§1.1–1.4 and SchemeAndStackFoundations §2.5.
 
 ## Layer 2: The cochain model of gerbes and twisted bundles
@@ -442,7 +442,7 @@ bundle is a matrix of unit 1-cochains, and every operation is a matrix operation
 ### 2.1 The cochain rings
 
 For a scheme `X`, let `C^i(X) = Γ(X, G^{i+1}(O_X))` for `i = 0, 1, 2, 3`, where `G` is the Godement
-functor of SchemeAndStackFoundations §2.27 on the small étale site, built over all geometric points
+functor of SchemeAndStackFoundations §2.28 on the small étale site, built over all geometric points
 with algebraically closed fields. So `C⁰(X) = ∏_{p ∈ P(X)} O^sh_{X,p}`, and each `C^{i+1}` is formed
 from the stalks of the term before. These are commutative rings. Name the coface maps in the Čech
 manner: `d₀`, `d₁ : C⁰ → C¹` are the cofaces `δ¹`, `δ⁰`, and `d₀₁`, `d₀₂`, `d₁₂ : C¹ → C²` are `δ²`,
@@ -459,7 +459,7 @@ four cofaces into `C³`.
 API:
 
 - strict functoriality: `f : Y → X` gives ring maps `f^* : C^i(X) → C^i(Y)` commuting with the
-  cofaces, with `(g ∘ f)^* = f^* g^*` and `id^* = id` (SchemeAndStackFoundations §2.27);
+  cofaces, with `(g ∘ f)^* = f^* g^*` and `id^* = id` (SchemeAndStackFoundations §2.28);
 - the equaliser of `d₀`, `d₁` is `Γ(X, O_X)`, and on units it contains `Γ(X, μ_n)` as the units
   `u` with `u^n = 1`;
 - for `n` invertible on `X`, every unit of `C^i(X)` has an `n`-th root, because the stalks are
@@ -473,7 +473,7 @@ API:
 
 Locator: OAI26lib, Gerbes/Rings.lean (R0, R1, R2, v0, v1, e01, e02, e12).
 Status: definitions.
-*Needs:* SchemeAndStackFoundations §2.27.
+*Needs:* SchemeAndStackFoundations §2.28.
 
 ### 2.2 Twisted lines, curvature and gerbes
 
@@ -489,7 +489,7 @@ Prove:
 
 - `curv` is a homomorphism, and `curv(∂u) = 1` for units `u` of `C⁰`;
 - a unit `g` of `C²(X)` lies in `Gerb(X)` exactly when its coboundary in `C³(X)` is 1 (the
-  Godement complex of `𝔾_m` is exact as a complex of sheaves, SchemeAndStackFoundations §2.27);
+  Godement complex of `𝔾_m` is exact as a complex of sheaves, SchemeAndStackFoundations §2.28);
 - the groups `Gerb(X)` and the curvatures are stable under pull-back: for `f : Y → X`, `f^*` sends
   `Gerb(X)` into `Gerb(Y)` and curvatures to curvatures;
 - generic lines pull back along dominant morphisms of irreducible schemes.
@@ -498,14 +498,14 @@ Prove:
 
 - For a line bundle `M`, replacing the frame `e` by `ue`, with `u` a unit of `C⁰`, changes `L_M` by
   `(∂u)^{−1}`, so the class of `L_M` modulo coboundaries does not depend on the frame. It is the
-  class of `M` in `H¹(X, 𝔾_m)` (SchemeAndStackFoundations §2.27): the local solutions `v` of
+  class of `M` in `H¹(X, 𝔾_m)` (SchemeAndStackFoundations §2.28): the local solutions `v` of
   `∂v = L_M` are the `m/e` with `m` a local generator of `M`, a torsor isomorphic to that of the
   local generators of `M`. The inverse ratio `d₁(e)/d₀(e)` has the class of `M^∨`.
 
 Locator: OAI26lib, Gerbes/Gerb.lean (TL, TL.curv, IsGerb, Gerb) and Gerbes/GenericLine.lean
 (Gerb.GenericLine).
 Status: definitions.
-*Needs:* 2.1; SchemeAndStackFoundations §2.27.
+*Needs:* 2.1; SchemeAndStackFoundations §2.28.
 
 ### 2.3 Twisted bundles
 
@@ -533,7 +533,7 @@ Prove:
 - (iii) `h^i(A)` and `χ(A)` of a neutral bundle over a proper `X → Spec k` are those of `V(A)`.
 
 Route. (i) Neutrality makes `A` étale-locally a coboundary `d₁(e)·d₀(e)^{−1}` with `e` invertible
-over `C⁰`, by the local triviality of 1-cocycles of `GL_I` (SchemeAndStackFoundations §2.27). Then
+over `C⁰`, by the local triviality of 1-cocycles of `GL_I` (SchemeAndStackFoundations §2.28). Then
 the sections are `e·O^I`, locally free of rank `#I`. Full faithfulness compares sections locally.
 Essential surjectivity chooses frames at all geometric points. (ii) The identity
 `vec(B·X·A^{−1}) = (A^{−T} ⊗ B)·vec(X)` turns the morphism condition `d₁(F) = B·d₀(F)·A^{−1}` into
@@ -559,7 +559,7 @@ Status: T2; proved in OAI26lib, in its presentation, at the declarations named. 
 (i) with duals is derived here, from (ii) and the compatibility with tensor products, and is no
 declaration there; the realisation of every vector bundle of constant rank is argued here by the
 route above.
-*Needs:* 2.2; SchemeAndStackFoundations §2.27; Mathlib `Matrix`, `Matrix.kronecker`.
+*Needs:* 2.2; SchemeAndStackFoundations §2.28; Mathlib `Matrix`, `Matrix.kronecker`.
 
 ### 2.4 Classes
 
@@ -599,7 +599,7 @@ Let `f : X → Y` be finite, flat and of the same rank `r` at every point, with 
   `Y → Spec k`.
 
 Route ((EB) used). Constant rank makes `f` finite locally free, which is what
-SchemeAndStackFoundations §0.32 assumes: over an affine open `Spec R` of `Y` with preimage `Spec S`,
+SchemeAndStackFoundations §0.33 assumes: over an affine open `Spec R` of `Y` with preimage `Spec S`,
 the rank of `f` at a prime of `R` is the rank there of the finite flat `R`-module `S` (Mathlib
 `AlgebraicGeometry.Scheme.Hom.finrank_of_isPullback`,
 `AlgebraicGeometry.Scheme.Hom.finrank_SpecMap_algebraMap`), so `S` is finitely presented
@@ -608,9 +608,9 @@ the rank of `f` at a prime of `R` is the rank there of the finite flat `R`-modul
 geometric point of `Y` with the same field. At a geometric point `q` of `Y`, `O^sh_{Y,q} ⊗ f_*O_X`
 is the product of the strict henselisations at the lifts of `q` with the same field, which
 correspond to the points of the fibre over `q` because the field of `q` is algebraically closed
-(SchemeAndStackFoundations §2.26), and it is free of rank `r`. Choosing bases gives `B`. Uniqueness
+(SchemeAndStackFoundations §2.27), and it is free of rank `r`. Choosing bases gives `B`. Uniqueness
 and the compatibilities follow from the stalk formula and the matrix identities, and the neutral
-case is the sheaf direct image (SchemeAndStackFoundations §0.32).
+case is the sheaf direct image (SchemeAndStackFoundations §0.33).
 
 **Checks.**
 
@@ -622,7 +622,7 @@ Gerbes/ClassPush.lean and UniformRankGap/TiltPush.lean (rank_tcPush).
 Status: T2; proved in OAI26lib, in its presentation and with the facts of Convention (iii) as a
 class hypothesis, by the composition, base change, projection, charge and rank lemmas of
 Gerbes/ClassPush.lean.
-*Needs:* 2.4; SchemeAndStackFoundations §§0.32 and 2.26; Mathlib
+*Needs:* 2.4; SchemeAndStackFoundations §§0.33 and 2.27; Mathlib
 `AlgebraicGeometry.Scheme.Hom.finrank_of_isPullback`,
 `AlgebraicGeometry.Scheme.Hom.finrank_SpecMap_algebraMap`,
 `Module.FinitePresentation.of_finite_of_flat_of_rankAtStalk_constant`,
@@ -672,7 +672,7 @@ automorphism `ζ ∈ μ_n(U)` of an object acts, through pull-back along `ζ`, a
 the inertial action is pull-back along automorphisms (Definition 2.2.1.6) and weight one is scalar
 multiplication (Definition 3.1.1.1). The class of a gerbe in `H²` is that of
 AlgebraicModuliForArithmeticGeometry §4.20, and étale cohomology is computed by the Godement
-complex through the δ-functor isomorphism of SchemeAndStackFoundations §2.27.
+complex through the δ-functor isomorphism of SchemeAndStackFoundations §2.28.
 
 Let `X` be noetherian, `n ≥ 1` invertible on `X`, and `g ∈ Gerb(X)` with `g^n = 1`. Then `g` is a
 2-cocycle of the Godement complex of `μ_n`, with class `[g] ∈ H²(X, μ_n)`. Prove:
@@ -713,8 +713,8 @@ Route.
   a `μ_n`-torsor (SchemeAndStackFoundations §2.3). So `𝒢_g` is the gerbe of local primitives of the
   `μ_n`-cocycle `g`. Its class is `[g]`: compute both on a hypercovering by the Godement terms, as
   in the cocyclic description of LIE08 Remark 3.1.1.2, and compare with the derived class of
-  AlgebraicModuliForArithmeticGeometry §4.20 through SchemeAndStackFoundations §2.27. The
-  `μ_n`-cocycle classes modulo coboundaries are `H²(X, μ_n)` (SchemeAndStackFoundations §2.27),
+  AlgebraicModuliForArithmeticGeometry §4.20 through SchemeAndStackFoundations §2.28. The
+  `μ_n`-cocycle classes modulo coboundaries are `H²(X, μ_n)` (SchemeAndStackFoundations §2.28),
   which gives the remaining clauses.
 - (ii) If `u : T → T′`, then `T′ = T·∂u`, and for a section `s` of `A·T′^{−a}`, `u^a·s` is a section
   of `A·T^{−a}`; for `T′ = T` this is multiplication by `ζ^a`. The equivalence is proved for each
@@ -722,10 +722,10 @@ Route.
   weight `a` that are locally free of constant rank `r`, form stacks for the étale topology, since
   constant rank `r` is an étale-local condition. All ranks together form no stack when `X` is
   disconnected (Check below). Cochains glue, and a 1-cocycle of invertible matrices over `C⁰` is
-  locally a coboundary (SchemeAndStackFoundations §2.27). Full faithfulness is §2.3(ii). For
+  locally a coboundary (SchemeAndStackFoundations §2.28). Full faithfulness is §2.3(ii). For
   essential surjectivity: where `𝒢_g` has an object `T₀`, a module of weight `a` is determined by
   its value at `T₀`, a vector bundle `V(N)` of constant rank (§2.3(i)), and `A = N·T₀^a`.
-- (iii) Units of the Godement complex compute `H^q(X, 𝔾_m)` (SchemeAndStackFoundations §2.27). By
+- (iii) Units of the Godement complex compute `H^q(X, 𝔾_m)` (SchemeAndStackFoundations §2.28). By
   §2.2, `Gerb(X)` is the group of 2-cocycles and the curvatures are the coboundaries. Applied to
   `Spec O_{X,η} = Spec K`, this gives the generic-line clause. For a field `K` with separable
   closure `K^s`, the stalk comparison (SchemeAndStackFoundations §2.15, `etale_galois_comparison`)
@@ -769,7 +769,7 @@ cochains `g` with `g^n = 1` and classes in `H²(X, ℤ/n)`, the assertions of (i
 (HasClass.br_zero_iff); that this relation gives the class of `𝒢_g` is part of (i).
 *Needs:* 2.3; 2.5; AlgebraicModuliForArithmeticGeometry §§4.1–4.3 and 4.20;
 HeightsRationalPointsAndObstructions §§2.6a and 2.30; SchemeAndStackFoundations §§2.3, 2.15 and
-2.27; Tau Ceti `TauCeti.brauerCohomologyEquiv`.
+2.28; Tau Ceti `TauCeti.brauerCohomologyEquiv`.
 
 ### 2.8 Lifting of roots, and levels
 
@@ -820,10 +820,10 @@ Route ((EB) used).
 - At every geometric point `x` of `X`, `μ_n(O^sh_{Y,f(x)}) → μ_n(O^sh_{X,x})` is bijective, both
   rings being strictly henselian with `n` invertible. For `f` integral and universally injective,
   every geometric point of `Y` over `f(X)` has exactly one lift with the same field
-  (SchemeAndStackFoundations §2.26), and (EB) carries this to the cochain rings. Every unit of
+  (SchemeAndStackFoundations §2.27), and (EB) carries this to the cochain rings. Every unit of
   `C^i(Y)` has an `n`-th root (§2.1), so roots lift in each degree after correcting by a root of
   unity lifted from `X`.
-- For `f` surjective, `q ↦ f ∘ q` is a bijection `P(X) → P(Y)` (SchemeAndStackFoundations §2.26),
+- For `f` surjective, `q ↦ f ∘ q` is a bijection `P(X) → P(Y)` (SchemeAndStackFoundations §2.27),
   and pull-back is injective on `μ_n`-valued cochains, which gives the uniqueness clauses. A lifted
   root of `g` has a `μ_n`-valued cocycle defect that dies on `X`, so it is trivial, and the lift
   lies in `Gerb(Y)`. The curvature clause combines the lift of a root of `L` with uniqueness for
@@ -852,7 +852,7 @@ Definitions 3.2–3.4 (p. 19) and Section 3.5.1 (p. 22).
 Status: T2; proved in OAI26lib, in its presentation and with the facts of Convention (iii) as a
 class hypothesis, at the declarations named. For (ii) OAI26lib states the existence of `L′`; its
 proof keeps `N`.
-*Needs:* 2.2; 2.3; 2.4; 2.6; 1.3; SchemeAndStackFoundations §2.26; EtaleCohomologyFoundations
+*Needs:* 2.2; 2.3; 2.4; 2.6; 1.3; SchemeAndStackFoundations §2.27; EtaleCohomologyFoundations
 §F.0.4.
 
 ### 2.9 Warps, looms and batches
@@ -898,7 +898,7 @@ them strictly functorial. Let `P′` be a set of morphisms `Spec Ω → X`, with
 meeting every point of `X`, for instance the geometric points over separable closures of the residue
 fields given by Tau Ceti's `TauCeti.AlgebraicGeometry.Scheme.GeometricPoint.ofPoint`. Such a `P′`
 need not lie in `P(X)`. Let `C^i_{P′}(X)` and `C^i_{P(X) ∪ P′}(X)` be the rings built from `P′` and
-from `P(X) ∪ P′` as in SchemeAndStackFoundations §2.27. Prove that each of the two projections
+from `P(X) ∪ P′` as in SchemeAndStackFoundations §2.28. Prove that each of the two projections
 `C^i_{P(X) ∪ P′}(X) → C^i(X)` and `C^i_{P(X) ∪ P′}(X) → C^i_{P′}(X)`:
 
 - commute with the cofaces;
@@ -909,8 +909,8 @@ from `P(X) ∪ P′` as in SchemeAndStackFoundations §2.27. Prove that each of 
   classes of the gerbes of §2.7.
 
 Route. Each projection of Godement functors is a morphism of the monads of
-SchemeAndStackFoundations §2.27, so it commutes with the cosimplicial structure and induces the
-identity on cohomology (SchemeAndStackFoundations §2.27). On neutral bundles both sides present
+SchemeAndStackFoundations §2.28, so it commutes with the cosimplicial structure and induces the
+identity on cohomology (SchemeAndStackFoundations §2.28). On neutral bundles both sides present
 vector bundles fully faithfully (§2.3). Charged bundles are locally neutral after a twist by a local
 twisted line.
 
@@ -922,7 +922,7 @@ twisted line.
 
 Locator: OAI26lib, Gerbes/Rings.lean (the large rings over all geometric points).
 Status: outline, written here; OAI26lib uses the large rings only.
-*Needs:* 2.3; 2.7; SchemeAndStackFoundations §2.27; Tau Ceti
+*Needs:* 2.3; 2.7; SchemeAndStackFoundations §2.28; Tau Ceti
 `TauCeti.AlgebraicGeometry.Scheme.GeometricPoint.ofPoint`.
 
 ### Examples
@@ -935,15 +935,15 @@ Status: outline, written here; OAI26lib uses the large rings only.
 
 ### Dependencies
 
-§2.1 needs SchemeAndStackFoundations §2.27; §2.2 needs §2.1 and SchemeAndStackFoundations §2.27;
-§2.3 needs §2.2 and SchemeAndStackFoundations §2.27; §2.4 needs §2.3; §2.5 needs §2.4 and
-SchemeAndStackFoundations §§0.32 and 2.26; §2.6 needs §2.4 and
+§2.1 needs SchemeAndStackFoundations §2.28; §2.2 needs §2.1 and SchemeAndStackFoundations §2.28;
+§2.3 needs §2.2 and SchemeAndStackFoundations §2.28; §2.4 needs §2.3; §2.5 needs §2.4 and
+SchemeAndStackFoundations §§0.33 and 2.27; §2.6 needs §2.4 and
 AlgebraicModuliForArithmeticGeometry §1.8; §2.7 needs §§2.3 and 2.5,
 AlgebraicModuliForArithmeticGeometry §§4.1–4.3 and 4.20, HeightsRationalPointsAndObstructions §§2.6a
-and 2.30, SchemeAndStackFoundations §§2.3, 2.15 and 2.27 and Tau Ceti
-`TauCeti.brauerCohomologyEquiv`; §2.8 needs §§2.2–2.4, 2.6 and 1.3, SchemeAndStackFoundations §2.26
+and 2.30, SchemeAndStackFoundations §§2.3, 2.15 and 2.28 and Tau Ceti
+`TauCeti.brauerCohomologyEquiv`; §2.8 needs §§2.2–2.4, 2.6 and 1.3, SchemeAndStackFoundations §2.27
 and EtaleCohomologyFoundations §F.0.4; §2.9 needs §2.8; §2.10 needs §§2.3 and 2.7 and
-SchemeAndStackFoundations §2.27.
+SchemeAndStackFoundations §2.28.
 
 ## Layer 3: Bounds, trades and motions
 
@@ -1006,10 +1006,10 @@ gerbe `q^*g`, at cost `c` with bonus `q^*f_*1`.
 
 Route ((EB) used). `P = S ×_Y X` is finite, flat and universally injective over `S`, and `i` gives a
 section `j : S → P`. This section is a surjective closed immersion with nilpotent ideal `I`
-(SchemeAndStackFoundations §0.33). `q^*f_*A` is the direct image from `P` of the pull-back `A_P`
+(SchemeAndStackFoundations §0.34). `q^*f_*A` is the direct image from `P` of the pull-back `A_P`
 (§2.5, base change). For `U` of charge `(q^*g)^{−1}`, let `N₁ = f′^*U·A_P` and `N₂ = f′^*(U·i^*A)`,
 two neutral classes on `P`. By the projection formula, `χ(U·q^*f_*A) = χ_P(N₁)` and
-`χ(U·i^*A·f′_*O_P) = χ_P(N₂)`. By SchemeAndStackFoundations §2.28, `χ_P` of a vector bundle `N` is
+`χ(U·i^*A·f′_*O_P) = χ_P(N₂)`. By SchemeAndStackFoundations §2.29, `χ_P` of a vector bundle `N` is
 `Σ_k χ_S(j^*N ⊗ I^k/I^{k+1})`, which depends only on `j^*N`, and `j^*N₁ = j^*N₂ = U·i^*A`, since
 `f′ ∘ j` is the identity and `j` followed by the projection `P → X` is `i`. For bounds, a bound `b`
 of `U·i^*A` passes to `N₁` by the thickening rule (§3.1(v)), and then to its direct image by the
@@ -1028,7 +1028,7 @@ Gerbes/ClassSlab.lean. The manuscript's proof of OAI26TCD Lemma 5.3 (p. 26) uses
 diagonal filtration.
 Status: definitions, and the radicial trade T2, proved in OAI26lib (trade_radicial), in its
 presentation and with the facts of Convention (iii) as a class hypothesis.
-*Needs:* 2.5; 3.1; SchemeAndStackFoundations §§0.33 and 2.28.
+*Needs:* 2.5; 3.1; SchemeAndStackFoundations §§0.34 and 2.29.
 
 ### 3.3 Motions
 
@@ -1105,7 +1105,7 @@ eventually_compress for (ii) and eventually_compress_shore for (iii).
 ### Dependencies
 
 §3.1 needs §§2.5 and 2.6 and AlgebraicModuliForArithmeticGeometry §1.8; §3.2 needs §§2.5 and 3.1 and
-SchemeAndStackFoundations §§0.33 and 2.28; §3.3 needs §§1.3, 2.8, 2.9, 3.1 and 3.2.
+SchemeAndStackFoundations §§0.34 and 2.29; §3.3 needs §§1.3, 2.8, 2.9, 3.1 and 3.2.
 
 ## Layer 4: Regular alphabets
 
@@ -1123,7 +1123,7 @@ distinct values and `G_z` of charge `g^z`.
 For all large `e`, consider any `h ≥ 1`, any finite set `M`, and any family `(E_z)` of neutral
 twisted bundles of index `M` on `D_h` whose vector bundles are the direct images of those of
 `G_z|_{D_{hp^e}}` along the absolute `p^e`-Frobenius `D_{hp^e} → D_h`
-(SchemeAndStackFoundations §0.34). Then for every finite `J` with `n²` elements there are:
+(SchemeAndStackFoundations §0.35). Then for every finite `J` with `n²` elements there are:
 
 - a level `L′`, bad wherever `L` is;
 - classes `F_f` on `X` for `f : J → ℤ`, forming a batch at `L′` with bound `β` and weights
@@ -1138,7 +1138,7 @@ such that the row `⊗_{j ∈ J} E_{f(j)}` has class `F_f|_{D_h}` for every `f`.
 
 Locator: OAI26lib, UniformRankGap/Approx.lean (Approx) and UniformRankGap/Master.lean.
 Status: definition.
-*Needs:* 1.3; 2.8; 2.9; SchemeAndStackFoundations §0.34.
+*Needs:* 1.3; 2.8; 2.9; SchemeAndStackFoundations §0.35.
 
 ### 4.2 Regular alphabets
 
@@ -1160,7 +1160,7 @@ Route ((EB) used).
   most `1 + 2q·n²·x`, which is `≤ n³ − c` for `n` large.
 - A row is a product of `n²` pushed letters, of weight the sum of their weights, and is not balanced
   in general. By base change in the cartesian Frobenius square of
-  SchemeAndStackFoundations §0.34(b), the class of a row on `D_h` is the restriction of the product
+  SchemeAndStackFoundations §0.35(b), the class of a row on `D_h` is the restriction of the product
   of the pushed classes. These products are the members of the batch: each has a weight and a shore
   bound, and only their balanced looms are bounded on `X`.
 
@@ -1178,7 +1178,7 @@ HermitianEndpoint/Frob.lean (frobD). The manuscript's counterpart is OAI26TCD Le
 which rests on its Lemmas 4.2–4.4 (pp. 23–24).
 Status: T2; proved in OAI26lib, in its presentation and with the facts of Convention (iii) as a
 class hypothesis, by eventually_approx (UniformRankGap/Approx.lean).
-*Needs:* 4.1; 1.4; 2.8; 3.1; 3.3; SchemeAndStackFoundations §0.34.
+*Needs:* 4.1; 1.4; 2.8; 3.1; 3.3; SchemeAndStackFoundations §0.35.
 
 ### Examples
 
@@ -1190,8 +1190,8 @@ class hypothesis, by eventually_approx (UniformRankGap/Approx.lean).
 
 ### Dependencies
 
-§4.1 needs §§1.3, 2.8 and 2.9 and SchemeAndStackFoundations §0.34; §4.2 needs §§4.1, 1.4, 2.8, 3.1
-and 3.3 and SchemeAndStackFoundations §0.34.
+§4.1 needs §§1.3, 2.8 and 2.9 and SchemeAndStackFoundations §0.35; §4.2 needs §§4.1, 1.4, 2.8, 3.1
+and 3.3 and SchemeAndStackFoundations §0.35.
 
 ## Layer 5: Opposite charges: the rank-one threshold and the barrier
 
@@ -1230,7 +1230,7 @@ Route.
   (AlgebraicModuliForArithmeticGeometry §1.9) on `D` and on `X`, and `c_⊗` that of the tensor rule
   (AlgebraicModuliForArithmeticGeometry §1.8(c)).
 - On `D`, the bounds give negative vanishing on the layers `L^{−j}|_D` of `dD` beyond `d/2`
-  (SchemeAndStackFoundations §2.28). So the leading terms of nonzero sections of `E` and of `F` have
+  (SchemeAndStackFoundations §2.29). So the leading terms of nonzero sections of `E` and of `F` have
   orders adding to less than `d`, and the tensor `σ` of the two sections is nonzero on `dD`.
 - `σ` is a section of `P = A ⊗ B`, a neutral bundle, on `dD`. Since `H¹(X, P(−dD)) = 0`
   (AlgebraicModuliForArithmeticGeometry §1.9, `1 < e`), `σ` extends to `X`. Since
@@ -1256,7 +1256,7 @@ whose obstruction is the order of a Brauer class.
 Status: T2; proved in OAI26lib, in its presentation, by the instance of the class Slab.RankOne in
 BrauerRestriction/RankOneProof.lean.
 *Needs:* 2.2; 2.3; 2.6; AlgebraicModuliForArithmeticGeometry §§1.8 and 1.9;
-SchemeAndStackFoundations §2.28; Mathlib `Matrix.rank`; Tau Ceti
+SchemeAndStackFoundations §2.29; Mathlib `Matrix.rank`; Tau Ceti
 `Matrix.rank_le_iff_forall_det_submatrix_eq_zero`.
 
 ### 5.2 The barrier
@@ -1273,7 +1273,7 @@ Route. The board satisfies §5.1 with `L = H`, `s = x` (`H_x = H`): `X` is smoot
 constant of negative vanishing on `D`, and `n ≥ max(1, 2b + C, b + c)`.
 
 - If `h⁰_n(A) = 0`, then `h⁰_m(A) = 0` for every `m ≥ n`. The kernel of restriction from `D_m` to
-  `D_n` is filtered by the `A|_D ⊗ H^{−j}`, `n ≤ j < m` (SchemeAndStackFoundations §2.28), which
+  `D_n` is filtered by the `A|_D ⊗ H^{−j}`, `n ≤ j < m` (SchemeAndStackFoundations §2.29), which
   have no sections as `j ≥ b + c`. Likewise for `A′`.
 - Otherwise `A|_{D_n}` and `A′|_{D_n}` are neutral (calm), of bound `b` on `D`, with nonzero
   sections, and the tensor of representatives restricts to their tensor on `D_n`. Then §5.1 with
@@ -1289,7 +1289,7 @@ Locator: OAI26lib, UniformRankGap/Barrier.lean. The manuscript's counterpart is 
 Status: T1 given §5.1; proved in OAI26lib by barrier, which takes §5.1 as the class Slab.RankOne,
 supplied by the instance of §5.1.
 *Needs:* 5.1; 1.3; 2.8; 3.1; AlgebraicModuliForArithmeticGeometry §1.9; SchemeAndStackFoundations
-§2.28.
+§2.29.
 
 ### Examples
 
@@ -1305,8 +1305,8 @@ supplied by the instance of §5.1.
 ### Dependencies
 
 §5.1 needs §§2.2, 2.3 and 2.6, AlgebraicModuliForArithmeticGeometry §§1.8 and 1.9 and
-SchemeAndStackFoundations §2.28; §5.2 needs §§5.1, 1.3, 2.8 and 3.1,
-AlgebraicModuliForArithmeticGeometry §1.9 and SchemeAndStackFoundations §2.28.
+SchemeAndStackFoundations §2.29; §5.2 needs §§5.1, 1.3, 2.8 and 3.1,
+AlgebraicModuliForArithmeticGeometry §1.9 and SchemeAndStackFoundations §2.29.
 
 ## Layer 6: The reservoir, the vacuum and the correction
 
@@ -1399,8 +1399,8 @@ fwd_of_probes) and UniformRankGap/Supply.lean. The manuscript's counterpart is O
 (p. 27): a reference bundle with fibrewise injective evaluation.
 Status: T2; proved in OAI26lib, in its presentation, in the files named, (i) by
 VB.eventually_evalSplit and (iii) by supply.
-*Needs:* 6.1; 3.1; AlgebraicModuliForArithmeticGeometry §1.8; SchemeAndStackFoundations §§0.32,
-0.34 and 2.6.
+*Needs:* 6.1; 3.1; AlgebraicModuliForArithmeticGeometry §1.8; SchemeAndStackFoundations §§0.33,
+0.35 and 2.6.
 
 ### 6.3 Shadows and the vacuum
 
@@ -1441,7 +1441,7 @@ Route.
   §3.1(vii) along `ι_{qA}` with `K = H|_{D_{qA}}` and exponent 1 there, `E|_{D_{qA}}` has bound
   `b + C′` for a `C′` that depends on `A` only, and bounds are monotone (§2.6).
 - The sections of a reservoir are stable under restriction to all large thickenings and back: `H⁰`
-  of the kernels `E ⊗ H^{−j}|_D` vanishes for large `j` (SchemeAndStackFoundations §2.28 and
+  of the kernels `E ⊗ H^{−j}|_D` vanishes for large `j` (SchemeAndStackFoundations §2.29 and
   AlgebraicModuliForArithmeticGeometry §1.9).
 - The coefficient and section conditions descend to `D_{qA}` by that stability, with evaluation-
   completeness for `H^T` giving the dual sections `v`.
@@ -1454,7 +1454,7 @@ Route.
   `Q^{−1}(D_A) = D_{qA}` (§1.3). So AlgebraicModuliForArithmeticGeometry §1.10(c) makes pull-back
   along `Q_A` injective on `H¹` of `E(3T)|_{D_A}`, the vector bundle of `V|_{D_A}(3T)`.
 - Pool shadows come from base change in the cartesian square of `U` over `D_{qA}` (§1.3 and
-  SchemeAndStackFoundations §0.32).
+  SchemeAndStackFoundations §0.33).
 
 **Checks.**
 
@@ -1467,7 +1467,7 @@ ScalarGood, EvalGood), UniformRankGap/Vacuum.lean and UniformRankGap/ShadowVac.l
 Status: T2; proved in OAI26lib, in its presentation, by vacuum (UniformRankGap/Vacuum.lean) and
 VacPush.shadow (UniformRankGap/ShadowVac.lean).
 *Needs:* 6.2; 1.3; 2.3; 2.6; 3.1; AlgebraicModuliForArithmeticGeometry §§1.9 and 1.10;
-SchemeAndStackFoundations §§0.32, 0.34 and 2.28.
+SchemeAndStackFoundations §§0.33, 0.35 and 2.29.
 
 ### 6.4 Correction of rows
 
@@ -1503,9 +1503,9 @@ Status: T1; proved in OAI26lib (correctable).
 ### Dependencies
 
 §6.1 needs §§1.3 and 2.6; §6.2 needs §§6.1 and 3.1, AlgebraicModuliForArithmeticGeometry §1.8 and
-SchemeAndStackFoundations §§0.32, 0.34 and 2.6; §6.3 needs §§6.2, 1.3, 2.3, 2.6 and 3.1,
-AlgebraicModuliForArithmeticGeometry §§1.9 and 1.10 and SchemeAndStackFoundations §§0.32, 0.34 and
-2.28; §6.4 needs §§1.2, 2.3 and 2.6.
+SchemeAndStackFoundations §§0.33, 0.35 and 2.6; §6.3 needs §§6.2, 1.3, 2.3, 2.6 and 3.1,
+AlgebraicModuliForArithmeticGeometry §§1.9 and 1.10 and SchemeAndStackFoundations §§0.33, 0.35 and
+2.29; §6.4 needs §§1.2, 2.3 and 2.6.
 
 ## Layer 7: Comparison conditions; slot and graph comparisons
 
@@ -1568,10 +1568,10 @@ Route.
 
 - (i) ((EB) used) The square of `T_n` over `T` is cartesian, so
   `(T_*A)|_{D_n} = (T_n)_*(A|_{D_{rn}})` (§2.5), and `χ` and rank behave as in §2.5.
-- (ii) follows from the divisor sequences of SchemeAndStackFoundations §2.28 for `D_n = {x^n = 0}`.
+- (ii) follows from the divisor sequences of SchemeAndStackFoundations §2.29 for `D_n = {x^n = 0}`.
 - (iii) A ready class is a subframe of `rank A` copies of `H^t` on the integral curve `D` (§2.6).
   Twisting keeps subframes, `χ` decreases under subframes on an integral curve
-  (SchemeAndStackFoundations §2.29(c)), and one sums over (ii).
+  (SchemeAndStackFoundations §2.30(c)), and one sums over (ii).
 - (iv) `x^n` is a section of `H^n` with zero scheme `D_n`, which gives
   `0 → A(t − n) → A(t) → A(t)|_{D_n} → 0`. Since `A(t)` is acyclic in positive degrees (`t ≥ b`),
   `h¹_n(A(t)) = h²(A(t − n))`. For `n ≥ t + b + C`, with `C` from negative vanishing on the surface
@@ -1586,13 +1586,13 @@ Route.
     projection formula and `T` over `k`.
   - `A₁·bonus·H^{r(t−n)}` is a subframe of `m` copies of `A₂·bonus·H^{r(t−n)}`, since the bonus is
     neutral. Top cohomology increases under subframes on the surface
-    (SchemeAndStackFoundations §2.29(c)).
+    (SchemeAndStackFoundations §2.30(c)).
 - (vi) From (i) and (iii), `χ(W) = χ_{Rn}(A(w)) ≤ rank A·χ(V)`. The ranks are `R²·rank A` and `R²`.
 
 **Checks.**
 
 - (ii) for `A = O` on `ℙ²` with `D` a line and `n = 2` gives `χ(O_{2D}) = 1 + 0 = 1`
-  (SchemeAndStackFoundations §2.28).
+  (SchemeAndStackFoundations §2.29).
 - (iii) for `A = H^t` (ready at `t`, since `(H^t)^∨ ⊗ H^t = O` is globally generated; rank 1) is an
   equality, so the inequality is sharp. `A = H^{t−1}` is also ready at `t`, since `y`, `w`
   generate `H|_D`. With `δ` the degree of `H|_D`, each layer loses `δ` in `χ`, and the difference
@@ -1608,7 +1608,7 @@ is OAI26TCD Lemma 5.3(ii) (p. 26), an estimate up to `O(s/R)` where these are ex
 Status: (i) and (v) T2; (ii)–(iv) and (vi) T1 given the cited sections; all proved in OAI26lib, in
 its presentation, in the files named, (v) and (vi) in the forms stated there.
 *Needs:* 7.1; 2.5; 2.6; 3.3; AlgebraicModuliForArithmeticGeometry §1.9; SchemeAndStackFoundations
-§§2.5, 2.28 and 2.29.
+§§2.5, 2.29 and 2.30.
 
 ### Examples
 
@@ -1618,7 +1618,7 @@ its presentation, in the files named, (v) and (vi) in the forms stated there.
 ### Dependencies
 
 §7.1 needs §§1.3, 2.3, 2.9 and 6.3; §7.2 needs §§7.1, 2.5, 2.6 and 3.3,
-AlgebraicModuliForArithmeticGeometry §1.9 and SchemeAndStackFoundations §§2.5, 2.28 and 2.29.
+AlgebraicModuliForArithmeticGeometry §1.9 and SchemeAndStackFoundations §§2.5, 2.29 and 2.30.
 
 ## Downstream consumers
 
@@ -1636,7 +1636,7 @@ them is supplied here.
 - *TwistedBundlesAndHermitianPencilsPartIV* is intended to use Layer 1, §§2.1–2.3 and 2.7–2.8 and
   the Conventions, for its pair classes, pointings and positive-rank twisted bundles.
 - *TwistedBundlesAndHermitianPencilsPartV* is intended to use §§1.2, 1.4, 2.3, 2.6, 2.8 and 3.1.
-  Its Frobenius on thickenings is SchemeAndStackFoundations §0.34.
+  Its Frobenius on thickenings is SchemeAndStackFoundations §0.35.
 
 The general inputs of each section are stated in the roadmaps that its *Needs:* line cites, listed
 again in the supplier contracts below, and a continuation cites them there. Any later roadmap that needs bounds for
@@ -1671,11 +1671,11 @@ Stated elsewhere and used here, not restated:
   locally free maps: HeightsRationalPointsAndObstructions §§2.6a and 2.30.
 - Spreading out, scheme Frobenius, direct images along finite locally free morphisms, the diagonal
   of a universally injective morphism, and Frobenius on line bundles and thickenings:
-  SchemeAndStackFoundations §§0.9, 0.29 and 0.32–0.34.
+  SchemeAndStackFoundations §§0.9, 0.29 and 0.33–0.35.
 - Torsors, Godement resolutions on spaces and Grothendieck vanishing, quasi-coherent cohomology and
   Serre vanishing, étale direct images along finite and integral morphisms, Godement cochains on
   the small étale site, divisor sequences, and top cohomology: SchemeAndStackFoundations §§2.3,
-  2.5, 2.6, 2.11 and 2.26–2.29.
+  2.5, 2.6, 2.11 and 2.27–2.30.
 - The comparison of the étale cohomology of a field with continuous Galois cohomology:
   SchemeAndStackFoundations §2.15. The Brauer group of a field as continuous Galois `H²` with
   coefficients `K^{s×}` is already in Tau Ceti (`TauCeti.brauerCohomologyEquiv`). §2.7(iii)
@@ -1693,7 +1693,7 @@ Not in this roadmap:
 - *Readout through a root of unity.* The passage from cochains of `ℤ/n` to unit cochains, pair
   classes and pointings are outside this roadmap; they are the subject of the proposed
   TwistedBundlesAndHermitianPencilsPartIV. §2.7 does not use them: it computes classes in the
-  Godement complex of `μ_n` (SchemeAndStackFoundations §2.27) and compares with
+  Godement complex of `μ_n` (SchemeAndStackFoundations §2.28) and compares with
   AlgebraicModuliForArithmeticGeometry §4.20.
 - *Existence of positive-rank twisted bundles.* Gabber's theorem in cochain form is outside this
   roadmap, which does not use it; it is the subject of the proposed
@@ -1738,11 +1738,11 @@ section's statement contains it as a special case. Two differences of form matte
   StrictIntegral, in NumberTheory/Transcendence/Deep/Et/LocalSpec.lean under lean/OAI), takes the
   class as a hypothesis of its statements, and supplies it by its own term
   (EtIntegralBC.functionBSD, in SharedResults.lean, passed to the assembly in
-  Assembly/TateSurface.lean). Here they are theorems (SchemeAndStackFoundations §2.26).
+  Assembly/TateSurface.lean). Here they are theorems (SchemeAndStackFoundations §2.27).
 - OAI26lib states its cochain rings, as here, over all geometric points (Gerbes/Rings.lean), and
   assumes the finite stalk formula only at geometric points with algebraically closed field
   (EtIntegralBC). Here the indexing points have algebraically closed fields, as in
-  SchemeAndStackFoundations §2.27, so that the lifts of SchemeAndStackFoundations §2.26 exist. The
+  SchemeAndStackFoundations §2.28, so that the lifts of SchemeAndStackFoundations §2.27 exist. The
   model with one geometric point over each point (§2.10) is a comparison, not the definition,
   because pull-back along a morphism has no canonical form there.
 
@@ -1790,15 +1790,15 @@ section's statement contains it as a special case. Two differences of form matte
   relative dimension `n` (`finrank_relativeFrobenius_of_smoothOfRelativeDimension`) and the
   absolute Frobenius as a universal homeomorphism (`isUniversalHomeomorphism_frobenius`); used in
   1.4.
-- §0.32: fibres of direct images along affine morphisms, the projection formula along an affine
+- §0.33: fibres of direct images along affine morphisms, the projection formula along an affine
   morphism for every quasi-coherent coefficient on the target, and ranks and the dualizing module
   `ω_f` of the direct image along a finite locally free morphism, beside the affine base change and
   the finite locally free projection formula of Tau Ceti (*pushforward_fibre*,
   *affineProjectionFormula*, *rank_pushforward*, *finiteFlatDualizing*); used in 2.5, 6.2 and 6.3.
-- §0.33: the diagonal of a separated, locally of finite type, universally injective morphism is a
+- §0.34: the diagonal of a separated, locally of finite type, universally injective morphism is a
   surjective closed immersion with locally nilpotent ideal, and so is a section of such a morphism;
   used in 3.2.
-- §0.34: Frobenius on line bundles, the cartesian Frobenius squares of zero schemes, the fibres of
+- §0.35: Frobenius on line bundles, the cartesian Frobenius squares of zero schemes, the fibres of
   Frobenius direct images and the rank of Frobenius on smooth schemes over a perfect field; used in
   1.4, 4.1, 4.2, 6.2 and 6.3, and in a remark and a Check of 1.3.
 - §2.3: torsors under a sheaf of groups and their classes; used in 2.7.
@@ -1814,19 +1814,19 @@ section's statement contains it as a special case. Two differences of form matte
   `G_K`-modules through the stalk at `Spec K^s`, and `H^q((Spec K)_ét, F)` is the continuous
   cohomology of `G_K` with coefficients in that module (`etale_galois_comparison`); used in
   2.7(iii).
-- §2.26: étale direct images along integral morphisms: exactness, lifts of geometric points with
+- §2.27: étale direct images along integral morphisms: exactness, lifts of geometric points with
   algebraically closed fields, the finite stalk formula, vanishing off the image and the counit
   for universally injective maps (*integral_pushforward_exact*, *integral_geometricLifts*,
   *finite_pushforward_stalk*); Convention (iii), used in 2.5 and 2.8.
-- §2.27: Godement cochains on the small étale site over the geometric points with algebraically
+- §2.28: Godement cochains on the small étale site over the geometric points with algebraically
   closed fields: resolution, acyclicity, the δ-functor isomorphism with étale cohomology, local
   triviality of 1-cocycles of sheaves of groups, strict functoriality, change of point system and
   the strict henselisations as the values on `O_X` (*etaleGodement_cohomology*,
   *etaleGodement_pointSystem*); used in 2.1–2.3, 2.7 and 2.10.
-- §2.28: divisor sequences `0 → M(−nD) → M → M|_{nD} → 0`, the filtration of a vector bundle on
+- §2.29: divisor sequences `0 → M(−nD) → M → M|_{nD} → 0`, the filtration of a vector bundle on
   `nD` and Euler characteristics along a nilpotent ideal; used in 3.2, 5.1, 5.2, 6.3 and 7.2, and
   named in an API remark of 1.2 (`D` is an effective Cartier divisor).
-- §2.29: right exactness of top cohomology, Euler characteristics under injections with cokernel of
+- §2.30: right exactness of top cohomology, Euler characteristics under injections with cokernel of
   finite support, and cohomology under generically bijective maps; used in 7.2.
 
 ### From TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry

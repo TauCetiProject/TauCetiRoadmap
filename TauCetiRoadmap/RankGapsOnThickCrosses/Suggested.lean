@@ -16,7 +16,7 @@ declaration, because none of the headline theorems is statable at the pins, for 
   at the generic point of an integral `X` exactly when its Brauer class vanishes there. Its
   carriers are the rings of unit cochains `Γ(X, G^{i+1}(𝒪_X))` of the Godement resolution of the
   structure sheaf on the small étale site, built over all geometric points with algebraically
-  closed fields (README §2.1, SchemeAndStackFoundations §2.27), which neither library constructs
+  closed fields (README §2.1, SchemeAndStackFoundations §2.28), which neither library constructs
   (Tau Ceti's Godement resolution lives on topological spaces), and twisted modules of a weight on
   a banded gerbe (HeightsRationalPointsAndObstructions §2.6a), which neither library has.
 * *The rank-one threshold* (README §5.1) and the barrier (README §5.2): their statements are

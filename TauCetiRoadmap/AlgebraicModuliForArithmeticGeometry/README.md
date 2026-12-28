@@ -973,8 +973,8 @@ For the proof:
   `f^*L^{−c} = K^{−qc}`: for `n ≥ q(b + C)` every `K^{n−qc}` occurring has no higher cohomology, as
   `q ≥ 1`. No constant depends on `f` or `q`.
 - *Push (e).* `H^i(Y, f_*M ⊗ K^n) = H^i(X, M ⊗ L^{rn})` by the projection formula and the affine
-  comparison (SchemeAndStackFoundations §0.32), so `f_*M` is regular at `d`. For the dual,
-  `(f_*M)^∨ = f_*(M^∨ ⊗ ω_f)` (SchemeAndStackFoundations §0.32). The tensor rule bounds
+  comparison (SchemeAndStackFoundations §0.33), so `f_*M` is regular at `d`. For the dual,
+  `(f_*M)^∨ = f_*(M^∨ ⊗ ω_f)` (SchemeAndStackFoundations §0.33). The tensor rule bounds
   `M^∨ ⊗ ω_f` by `rd + b(ω_f) + C`, using that `M^∨` is locally free, which gives `d + C(f)`. For
   iterates, put `c = C(Q)` (`r = q`) and induct on `n`, starting from `Q^0_*M = M`. If `M` has bound
   `q^{n+1}·d`, the induction hypothesis, applied with `qd` in place of `d`, gives `Q^n_*M` the bound
@@ -988,7 +988,7 @@ For the proof:
   `H^i(F(r)) = 0` for `r ≥ m − i`. Conversely, regularity at `b` gives the vanishing of
   `H^i(F(b + N − i))` for `1 ≤ i ≤ N`, and `H^i = 0` for `i > N`.
 
-*Needs:* §1.5 (`cmRegularity`); SchemeAndStackFoundations §§0.32 and 2.6; Mathlib
+*Needs:* §1.5 (`cmRegularity`); SchemeAndStackFoundations §§0.33 and 2.6; Mathlib
 `SheafOfModules.GeneratingSections`, `AlgebraicGeometry.Scheme.Modules.pullback`,
 `AlgebraicGeometry.Scheme.Modules.pushforward`; Tau Ceti
 `TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple`,
@@ -1085,7 +1085,7 @@ For the proof:
   `b + b_R + C_⊗` (§1.8(c)), a value that does not depend on `M`. By §1.9, as `i < e`,
   `H^i(X, R ⊗ M ⊗ L^{−m}) = 0` for all large `m`. The sequence
   `0 → R ⊗ M ⊗ L^{−m} → R ⊗ M → (R ⊗ M)|_{X_m} → 0` (multiplication by `t^m`,
-  SchemeAndStackFoundations §2.28) then makes restriction
+  SchemeAndStackFoundations §2.29) then makes restriction
   `H^{i−1}(X, R ⊗ M) → H^{i−1}(X_m, (R ⊗ M)|_{X_m})` surjective.
 - `H^{i−1}(X, P ⊗ M) → H^{i−1}(X, R ⊗ M)` is surjective because `H^i(X, M) = 0`. Its composite with
   restriction to `X_m` is therefore surjective, and it factors through
@@ -1093,12 +1093,12 @@ For the proof:
   surjective, the connecting map into `H^i(X_m, M|_{X_m})` is zero, and (a) follows.
 - (b) At every point some `s_j` generates `N`, so `σ` is nonzero in the fibre.
 - (c) `g_*O_Y` is a vector bundle whose fibre at `x` is the ring of the nonempty fibre `Y_x`, so
-  `1 ≠ 0` there (SchemeAndStackFoundations §0.32). By base change and the projection formula,
+  `1 ≠ 0` there (SchemeAndStackFoundations §0.33). By base change and the projection formula,
   `(g_*O_Y ⊗ M)|_{X_m} = g_{m*}g_m^*(M|_{X_m})`, whose cohomology is that of `g_m^*(M|_{X_m})` because
-  `g_m` is affine (SchemeAndStackFoundations §0.32). Through these identifications multiplication by
+  `g_m` is affine (SchemeAndStackFoundations §0.33). Through these identifications multiplication by
   `1` is pull-back.
 
-*Needs:* §§1.8 and 1.9; SchemeAndStackFoundations §§0.32 and 2.28.
+*Needs:* §§1.8 and 1.9; SchemeAndStackFoundations §§0.33 and 2.29.
 
 **Checks.**
 
@@ -1117,7 +1117,7 @@ The rank-zero bundle has empty projectivization. An invertible bundle has `P(L)=
 
 ### Dependencies
 
-Mathlib graded rings, projective spectra and the module Grassmannian; AlgebraicVectorBundles L0C (symmetric and exterior powers, determinants); SchemeAndStackFoundations §0.3 (relative Proj), §2.6 (projective-space cohomology and Serre vanishing), §4.12 (generic flatness) and §§5.3–5.4 (Chern classes, projective bundles of locally free sheaves); StableReduction Layer 2; ModularCurves §0.7. §§1.8–1.10 also use SchemeAndStackFoundations §§0.32 (direct images along affine and finite locally free morphisms), 2.20 (Serre duality) and 2.28 (divisor sequences along nilpotent ideals).
+Mathlib graded rings, projective spectra and the module Grassmannian; AlgebraicVectorBundles L0C (symmetric and exterior powers, determinants); SchemeAndStackFoundations §0.3 (relative Proj), §2.6 (projective-space cohomology and Serre vanishing), §4.12 (generic flatness) and §§5.3–5.4 (Chern classes, projective bundles of locally free sheaves); StableReduction Layer 2; ModularCurves §0.7. §§1.8–1.10 also use SchemeAndStackFoundations §§0.33 (direct images along affine and finite locally free morphisms), 2.20 (Serre duality) and 2.28 (divisor sequences along nilpotent ideals).
 
 ## Layer 2: Hom, Isom and coherent dévissage
 
@@ -10825,7 +10825,7 @@ here needs one of their carriers, the README states it and the Lean does not. §
 | Characteristic-zero resolution and boundary geometry | ResolutionOfSingularitiesCharacteristicZero Layers 1–6 and §7.8 / `exists_resolution` (§7.8) and the statements of §§5.6, 6.2 and 6.3 | Common scheme, blowup and labelled SNC carriers; §§9.1–9.7 consume the supplier statements by section, and §§9.10, 9.11 and 9.12 construct their vanishing, numerical and division applications |
 | Matlis duality and completion | DerivedModuleAlgebra §1.M.2 / *Matlis duality and completion inputs* | §7.5 uses the arbitrary-residue-field duality in `ArithmeticCoefficients.dvrTorsionCofiniteCriterion` and `ko_cohomology_cofinite` |
 
-§§1.8–1.10 use SchemeAndStackFoundations §0.32 (cohomology and base change of affine direct images, the projection formula, and direct images of vector bundles along morphisms that are finite, flat and locally of finite presentation, with their duals `(f_*M)^∨ ≅ f_*(M^∨ ⊗ ω_f)`), SchemeAndStackFoundations §2.20 (Serre duality on a scheme proper over a field and Cohen–Macaulay of pure dimension) and SchemeAndStackFoundations §2.28 (the exact sequence `0 → M(−nD) → M → M|_{nD} → 0` of a vector bundle `M` and an effective Cartier divisor `D`). §1.8 also uses, from Tau Ceti at the commit `f98bd9c` that `lake-manifest.json` pins, `TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple`, `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorZPow`, `TauCeti.AlgebraicGeometry.InvertibleSheaf.pullback`, `AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree`, `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.dual`, Serre vanishing `TauCeti.AlgebraicGeometry.InvertibleSheaf.eventually_subsingleton_cohomology_tensor_tensorPow_of_isAmple` and the vanishing of quasi-coherent cohomology in degrees at least the number of affine opens of a cover of a scheme with affine diagonal, `AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_of_isAffineOpen_of_card_le`, and from Mathlib `SheafOfModules.GeneratingSections`.
+§§1.8–1.10 use SchemeAndStackFoundations §0.33 (cohomology and base change of affine direct images, the projection formula, and direct images of vector bundles along morphisms that are finite, flat and locally of finite presentation, with their duals `(f_*M)^∨ ≅ f_*(M^∨ ⊗ ω_f)`), SchemeAndStackFoundations §2.20 (Serre duality on a scheme proper over a field and Cohen–Macaulay of pure dimension) and SchemeAndStackFoundations §2.29 (the exact sequence `0 → M(−nD) → M → M|_{nD} → 0` of a vector bundle `M` and an effective Cartier divisor `D`). §1.8 also uses, from Tau Ceti at the commit `f98bd9c` that `lake-manifest.json` pins, `TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple`, `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorZPow`, `TauCeti.AlgebraicGeometry.InvertibleSheaf.pullback`, `AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree`, `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.dual`, Serre vanishing `TauCeti.AlgebraicGeometry.InvertibleSheaf.eventually_subsingleton_cohomology_tensor_tensorPow_of_isAmple` and the vanishing of quasi-coherent cohomology in degrees at least the number of affine opens of a cover of a scheme with affine diagonal, `AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_of_isAffineOpen_of_card_le`, and from Mathlib `SheafOfModules.GeneratingSections`.
 
 ## References
 

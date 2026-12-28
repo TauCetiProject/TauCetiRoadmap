@@ -1,0 +1,7 @@
+[[section]]
+key = "ProfiniteCohomologyPartII.2.2"
+from_fp = "b0457372330f"
+to_fp = "f05ffdd9f064"
+fp_rule = 1
+kind = "strengthened"
+note = "the action on B is stated as not trivial for n ≥ 3 only; the section now also requires that it is trivial for n = 2"
