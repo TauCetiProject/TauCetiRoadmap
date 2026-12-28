@@ -667,7 +667,7 @@ below.
    property of the decoded forcing is not the ground's ccc (Conventions), and item 3's preservation
    of cardinals uses the internal statement.
 
-*Needs:* §§1.1, 4.1–4.2, 7.1; Mathlib finite sets and cardinals.
+*Needs:* §§1.1, 4.1–4.2, 7.1–7.2; Mathlib finite sets and cardinals.
 
 ### 8.2 Atomlessness and homogeneity of Cohen forcing
 2. Prove atomlessness for infinite `I`, the coordinate-flip and coordinate-permutation actions, and
@@ -745,7 +745,7 @@ below.
    ground-coded sequence `⟨cₙ⟩`, from the absoluteness of coded measure, the closure of ground codes
    under finite meets, and countable additivity of the host measure.
 
-*Needs:* §§4.1–4.2, 8.7–8.8; Mathlib well-founded recursion and countable additivity.
+*Needs:* §§4.1–4.2, 7.2, 8.7–8.8; Mathlib well-founded recursion and countable additivity.
 
 ### 8.10 The random real
 4. Fix the forcing: the positive part of the ground's code quotient of item 3, with `G` an
