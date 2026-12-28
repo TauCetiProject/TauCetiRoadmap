@@ -638,13 +638,13 @@ finite locally free, and SchemeAndStackFoundations §3.8 gives `Ω¹_(G/S)` as t
 along the structure map. `Ω¹` commutes with base change (StableReduction §0.1), and so do the
 pull-back of a finite locally free sheaf and its dual. Over an affine `S` and for `G = Spec H` affine,
 Tau Ceti has this base change for the dual of the cotangent space of `H` at the unit when that space
-is finite projective (`Derivation.cotangentDualBaseChangeEquiv`). The coherent cohomology of a proper
+is finite projective (`Derivation.tangentScalarExtensionEquiv`). The coherent cohomology of a proper
 `k`-scheme is finite-dimensional (SchemeAndStackFoundations §2.6) and vanishes above its dimension
 (SchemeAndStackFoundations §2.5). AbelianSchemesAndArithmeticModuli §A1.3 states the case of abelian
 schemes, and 1.11 the case of Néron models with étale base change.
 *Needs:* 1.11; SchemeAndStackFoundations §§0.8, 2.5, 2.6 and 3.8; StableReduction §0.1; Mathlib
 `KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale`; Tau Ceti
-`Derivation.cotangentDualBaseChangeEquiv`.
+`Derivation.tangentScalarExtensionEquiv`.
 
 **Checks.**
 
@@ -672,6 +672,10 @@ for abelian schemes over a base; SchemeAndStackFoundations §§0.16, 0.20–0.21
 (modifications) for 1.7; ReductiveGroupsPartII RG2.3.2 is a sibling, not an input: its
 locally-finite-type Néron models of tori share the mapping property of 1.1 and are compared with
 it there, not here.
+Section 1.12 uses SchemeAndStackFoundations §§0.9, 0.15 and 0.21 (limits of schemes, Néron–Popescu
+desingularization and regular ring maps). Section 1.13 uses SchemeAndStackFoundations
+§§0.8, 2.5, 2.6 and 3.8 (étale coordinates, the vanishing and finiteness of coherent cohomology and
+invariant differentials) and StableReduction §0.1 (relative differentials and their base change).
 
 ## Layer 2: special fibres and component groups
 
@@ -4296,6 +4300,11 @@ Mathlib's Weierstrass reduction predicates and `IsPGroup` fixed-point theorems. 
 - **NeronModelsAndSemistableAbelianVarieties Part II** and **JacobianChallenge Part II**: the
   component groups and configurations of Layer 2, the Picard theory of Layer 4 and the stable
   Picard scheme 4.13.
+- **NeronModelsAndHeights** (Néron models over a curve over a finite field, their identity models and
+  the volumes in the function-field Birch–Swinnerton-Dyer leading coefficient): the mapping property,
+  marked models, uniqueness and group law of 1.1–1.5, abelian schemes, existence and base change
+  of 1.8–1.10 and 1.12, the differential lattice 1.11, the Lie bundle 1.13, the identity model 2.1,
+  the component group 2.2 and the finite index 2.10.
 - The modularity of abelian surfaces over `ℚ` (through PotentialModularityAndCompatibleSystems
   and its successors): the compatible system 6.10, the ordinary adapters 6.11–6.13 and the
   unramified-`3`-torsion example of 3.12.
@@ -4757,6 +4766,15 @@ maximal connected normal smooth unipotent subgroup of an affine finite-type grou
 on a Hopf ideal. Section 2.3 applies these inside its affine subgroup after the
 Chevalley construction, with the stated perfect-field hypothesis.
 
+`TauCeti.Excellence.RegularAlgebraMap`, in
+`TauCeti/RingTheory/RegularLocalRing/RegularAlgebraMap/Basic.lean`, is the class of flat algebras
+whose fibre over every prime of the base is geometrically regular over its residue field; 1.12 takes
+its local map to a discrete valuation ring in this class. `Derivation.tangentScalarExtensionEquiv`, in
+`TauCeti/Algebra/AlgebraicGroup/Tangent/Cotangent.lean`, needs a bialgebra `H` over `R` whose
+cotangent space `I/I²` at the counit is finite projective; for an `R`-algebra `B` it identifies
+`B ⊗_R Hom_R(I/I², R)` with the `B`-valued derivations of `H` at the counit, linearly over `B`.
+Section 1.13 uses it for an affine group over an affine base.
+
 `Representation.exists_ne_zero_apply_eq_self_of_forall_pow_eq_one` in
 `TauCeti/RepresentationTheory/PGroupInvariants.lean` supplies the nonzero invariant vector
 for a finite group representation over a commutative ring of characteristic `p`, when every
@@ -4787,6 +4805,9 @@ at-worst-nodal model) and nodal reduction of curves after a finite separable ext
 simultaneously at every place of the integral closure. Layer 8: stabilization of nodal models of
 genus at least two, and existence and uniqueness up to unique isomorphism of the stable model over
 a discrete valuation ring. All over an arbitrary discrete valuation ring unless stated.
+Section 1.13 uses §0.1: the sheaf of relative differentials `Ω_(X/S)` of a morphism over an arbitrary
+base, with its base-change isomorphism `g′^*Ω_(X/S) ≅ Ω_(X′/S′)` along every `g : S′ → S`, where
+`X′ = X ×_S S′`.
 
 ### From `TauCetiRoadmap.ProfiniteCohomology`
 
@@ -4816,6 +4837,12 @@ models of tori, their finite-type and connected open subgroups. RG2.3.7 supplies
 and `H¹(k,H) = 0` for smooth geometrically connected finite-type groups over finite fields.
 
 ### From `SchemeAndStackFoundations`
+
+Section 1.12 uses §0.9 for schemes of finite presentation, their morphisms and their smoothness over a
+cofiltered limit of schemes, §0.15 for Néron–Popescu desingularization and §0.21 for regular ring maps.
+Section 1.13 uses §0.8 for étale coordinates on a smooth morphism, §2.5 for the vanishing of
+cohomology above the dimension of a Noetherian space, §2.6 for the finiteness of the cohomology of a
+coherent sheaf on a proper scheme over a Noetherian ring, and §3.8 for the invariant differentials.
 
 The contracts are §§0.12–0.14 for henselisation, equivalence of finite étale algebras
 and the finite part of henselian quasi-finite algebras; §§0.16, 0.20–0.21 for catenary,
