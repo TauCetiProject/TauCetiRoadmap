@@ -71,7 +71,9 @@ Verschiebung; Layer 3 notes and pulses of a biextension.
   `Frob_*` is `v ↦ v^(p)`.
 - **Frames.** Frame values of a biextension are units written additively, as in AbelianDualityAndLifting
   §3.6: for a frame value `a` standing for the unit `u`, `dlog_D a = u⁻¹·Du` and `Frob(a)` stands for
-  `u^p`. For a unit `u = a + bε` of `R[ε]`, `tick(u) = a⁻¹b ∈ R`.
+  `u^p`. For a unit `u = a + bε` of `R[ε]`, `tick(u) = a⁻¹b ∈ R`; it is additive in `u`
+  (`tick(uu′) = tick(u) + tick(u′)`), commutes with ring maps (`tick(φ[ε](u)) = φ(tick(u))` for
+  `φ : R → R′` and `φ[ε] : R[ε] → R′[ε]` the map it induces) and vanishes on units of `R`.
 - **Routes and statuses.** A *complete route* (the status T1) uses only Mathlib, the pinned Tau Ceti,
   cited sections of other roadmaps and earlier sections, and writes out every side condition. *The
   library's route* (the status T2) is an exact statement with the route the formal library OAI26lib
@@ -597,6 +599,9 @@ this layer list for this section.
 So under the hypotheses of (4) the sequence `0 → A(s) → A(s′) → R^I → R^I → 0` is exact, and for `R`
 strictly henselian so is `1 → R^× → R^× → R → R → 0`.
 
+Clause (1) is `cartier_frob_injective`, stated for every commutative group object `A` of the schemes
+over `Spec k`, separated and of finite type or not (its route, 1.2(f), holds for every scheme), with
+`p` the characteristic of `R`, which leaves out the zero ring, over which `A(s)` has one element.
 Clauses (5)–(10) are statements about the ring `R` alone. As `J` ranges over the `R`-linear maps,
 `coord_s ∘ J ∘ coord_(s′)⁻¹` ranges over all `R`-linear `L : R^I → R^I`, so (5) says: for `R` strictly
 henselian with (PB), every finite `I` and every `R`-linear `L : R^I → R^I`, the map
@@ -784,7 +789,7 @@ sections of CrystalsAndSyntomicWindows that the Dependencies of this layer list 
 
 - For `𝔾_m` over a strictly henselian `R` with (PB), the sequence `1 → R^× → R^× → R → R → 0` of 2.4
   says that every `b` with `πb = b` is a logarithmic derivative `a⁻¹δa`, and every `c ∈ R` is `πb − b`.
-- For an ordinary elliptic curve `E` over `𝔽_p` and `R` with (PB), (Cross) holds for `J = dV` by 2.8,
+- For an elliptic curve `E` over `𝔽_p` and `R` with (PB), (Cross) holds for `J = dV` by 2.8,
   and 2.4 gives the exactness of `0 → E(s) → E(s′) → R → R → 0` for `R` strictly henselian.
 
 ### Dependencies
@@ -1020,8 +1025,6 @@ vector extensions in cocycle form, their universality and the class (UV)).
   2.7 and the identity 2.8.
 - FunctionFieldLeadingTermsPartIV uses (Cart), (Pulse) and (RV) (2.4, 3.5(d), (e)) through the closed
   terms of the formal library's assembly file.
-- CrystalsAndSyntomicWindowsPartV and CrystalsAndSyntomicWindowsPartVII name this part only in the
-  list of the family's headlines.
 
 Through them this roadmap reaches DivisorClassesOnSurfacesOverFiniteFields §10.7, where the joints of
 the formal route are stated.
