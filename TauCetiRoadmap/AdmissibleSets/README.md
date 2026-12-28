@@ -309,11 +309,13 @@ relation `r` on a type `X` with `Small.{u} X`, its `collapse r : X → ZFSet.{u}
 a transitive set. Barwise §I.7 is this case. Prove:
 
 - **the well-founded core** of a `set⁺`-structure `N`: the elements accessible for `∈^N`. It is
-  closed under `∈^N`-predecessors, its collapse `wfc(N)` (by `Acc.rec`) is transitive, and when
+  closed under `∈^N`-predecessors. When the core is `Small.{u}`, as it is for every `N : Type u`,
+  its collapse `wfc(N) : ZFSet.{u}` (by `Acc.rec`) is defined and transitive, and when
   `N` is extensional, `N` is an end extension of `wfc(N)` along the collapse;
 - **truncation** (Barwise §II.8; Jensen, Chapter 1, Lemma 21, pp. 16–17, for `ZF⁻`, and the note
   after it, p. 17, which states the `KP` form as Ville's lemma): if `N` is an extensional model of
-  `KP⁺`, then `wfc(N)` is admissible in `a`, the collapse of the core part of `P^N`.
+  `KP⁺` with `Small.{u}` core, then `wfc(N)` is admissible in `a`, the collapse of the core
+  part of `P^N`.
 
 Route for truncation. The core ordinals form an initial segment of the `N`-ordinals, and the
 `N`-ordinals outside it have no least element, since an ordinal all of whose members are in the
