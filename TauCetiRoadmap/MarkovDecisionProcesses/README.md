@@ -831,7 +831,7 @@ Out of scope:
     countable `α` with measurable singletons, the kernel whose row at `a` is the measure of
     `p a`, with its instance `IsMarkovKernel (Kernel.ofPMF p)`; every kernel of this roadmap
     built from `PMF`s is this one; `Kernel.toMatrix`, `Kernel.toMatrix_pow`
-    and `Kernel.comp_apply_singleton_eq_vecMul` (`TauCeti/Probability/Kernel/Matrix.lean`): the
+    and `Kernel.comp_apply_singleton_eq_vecMul` (`TauCeti/Probability/Kernel/Matrix/Basic.lean`): the
     `ℝ≥0`-valued transition matrix of a kernel on a finite type, its compatibility with powers,
     and propagation of an initial law as a row-vector product.
 

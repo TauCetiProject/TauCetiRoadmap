@@ -720,7 +720,7 @@ consumed from ImaginaryQuadraticClassNumber H3.1. These statements concern
 actual torsion representations. (BS20, §6, final Case-II argument and
 the rational-isogeny surjectivity result cited there, p. 373, and its cited Lemos theorem.)
 
-*Needs:* ModularCurves §4C; EllipticLegendreCharacterInterfaces §§0.1–0.6, 0.8–0.10, 1.2, 1.4–1.5, 2.1, 2.3, 2.5–2.8, 3.1, 3.7, 4.1, 5.1–5.2; Tau Ceti `WeierstrassCurve.quadraticTwistOf` and its point-equivariance comparison; EllipticCurves Layers 2–5 and Layer 6, the `x − θ` Kummer map and its kernel 2E(K); EllipticCurveModularityPartII §6.18 (EC.5); §1.1's modular comparison interfaces; ClassicalArithmeticCompletion §1.51; ImaginaryQuadraticClassNumber H3.1.
+*Needs:* ModularCurves §3.5; EllipticLegendreCharacterInterfaces §§0.1–0.6, 0.8–0.10, 1.2, 1.4–1.5, 2.1, 2.3, 2.5–2.8, 3.1, 3.7, 4.1, 5.1–5.2; Tau Ceti `WeierstrassCurve.quadraticTwistOf` and its point-equivariance comparison; EllipticCurves Layers 2–5 and Layer 6, the `x − θ` Kummer map and its kernel 2E(K); EllipticCurveModularityPartII §6.18 (EC.5); §1.1's modular comparison interfaces; ClassicalArithmeticCompletion §1.51; ImaginaryQuadraticClassNumber §3.1.
 
 ### 2.2 Legendre case partition
 
@@ -782,7 +782,7 @@ Under H, the native elliptic curve E_a is not CM, for every a in A(k). Its j-inv
 
 Import algebraic integrality of CM j-values and deduce integer j for rational j. At an odd divisor of abc the numerator is a unit, contradicting integrality. Classify the elementary signed powers-of-two relation and use gcd(n,d)=1 and index bounds. The contradiction uses a prime p>3 in the half interval, which Bertrand's postulate at ⌊k/2⌋ supplies for k≥8.
 
-*Needs:* §1.3 — first-family invariants and odd local properties; §1.9 — half-interval primes divide the difference; ImaginaryQuadraticClassNumber H3.1; Mathlib `Nat.exists_prime_lt_and_le_two_mul`; Mathlib `WeierstrassCurve.j`.
+*Needs:* §1.3 — first-family invariants and odd local properties; §1.9 — half-interval primes divide the difference; ImaginaryQuadraticClassNumber §3.1; Mathlib `Nat.exists_prime_lt_and_le_two_mul`; Mathlib `WeierstrassCurve.j`.
 
 ([BS20], §6 final Case-II proof, p. 373.)
 
@@ -1670,7 +1670,7 @@ any commutative ring, the Weierstrass curve Y²=X(X−A)(X+B) with coefficients
 (0,B−A,0,−AB,0), with its coefficient lemmas. Layer 1's `progressionFreyCurve`
 is this curve at the normalized coefficients (a,c), not a second Frey carrier.
 Use `WeierstrassCurve.torsionGaloisAction` in
-`TauCeti/AlgebraicGeometry/EllipticCurve/Affine/Point/Galois.lean`: the
+`TauCeti/AlgebraicGeometry/EllipticCurve/Affine/Point/Galois/Basic.lean`: the
 action of the automorphisms of a field extension on the subgroup
 `AddSubgroup.torsionBy` of the points killed by an integer, whose value at an
 automorphism and a point is `WeierstrassCurve.Affine.Point.map` of that point
@@ -1760,7 +1760,7 @@ in `TauCeti/NumberTheory/LocalField/Herbrand/UpperQuotient.lean`: for a finite t
 M/L/K with L/K and M/K Galois, restriction maps G^v(M/K) onto G^v(L/K).
 Use `TauCeti.inertiaSubgroup` in
 `TauCeti/NumberTheory/LocalField/Unramified/Inertia/Basic.lean` and
-`TauCeti.wildInertiaSubgroup` in `TauCeti/NumberTheory/LocalField/WildInertia.lean`,
+`TauCeti.wildInertiaSubgroup` in `TauCeti/NumberTheory/LocalField/WildInertia/Basic.lean`,
 the subgroups I_K ⊇ P_K of the absolute Galois group fixing the maximal unramified
 and the maximal tamely ramified extension. For a finite Galois subextension L of
 the algebraic closure with a compatible local-field structure,

@@ -616,6 +616,50 @@ the cocycle condition, and the `Y_i` glue (Mathlib `Scheme.GlueData`) to a finit
 - For `U = X`, restriction is the identity up to the isomorphism `Y ×_X X ≅ Y`, and both
   extension statements hold with no hypothesis on points.
 
+### 2.3 Restriction across a closed subset nowhere dense in the fibres
+
+Prove *restrictOpen_fullyFaithful_of_flat_geometricallyReduced* (*API*; SGA 2, Exposé XIV,
+Corollaries 1.19 and 1.4): let `f : X ⟶ S` be a morphism of locally Noetherian schemes with `Flat f` and
+`GeometricallyReduced f`, and let `Y ⊆ X` be a closed subset such that, for every `s ∈ f(Y)`, the
+set `Y ∩ f⁻¹{s}` is nowhere dense in `f⁻¹{s}` (Mathlib `IsNowhereDense`, on the fibre
+`f.fiber s` through `Scheme.Hom.fiberHomeo`). Assume one of the following: (a) the closure of
+`f(Y)` is nowhere dense in `S`; (b) for every `y ∈ Y` the fibre `f.fiber (f y)` is geometrically
+unibranch (`Scheme.IsGeometricallyUnibranchAt`) at the point corresponding to `y`. Then, for the
+open `U = X ∖ Y`, restriction from finite étale schemes over `X` to finite étale schemes over
+`U`, `TauCeti.FiniteEtaleScheme.pullback U.ι`, is fully faithful. The statement is taken from
+SGA 2, Exposé XIV, and is not derived here: Corollary 1.19 gives étale depth at least 2 of `X`
+along `Y`, which by the last sentence of Corollary 1.4 means that, for every `X′` étale over `X`,
+restriction of finite étale covers of `X′` to the preimage of `U` is fully faithful; the statement
+takes `X′ = X`. It is not a case of *restrictOpen_fullyFaithful_of_depth* (§2.2): under clause
+(b) the local rings of `X` along `Y` can have depth one over any base, for instance at the origin
+of `𝔸¹` over a field or over `k[ε]/(ε²)` (the last Check); under clause (a) this needs a
+nonreduced base. For `S` the spectrum of a field, clause (a) holds only for `Y = ∅`, and clause
+(b) asks that `X` be geometrically unibranch at the points of `Y`.
+
+*Needs:* Tau Ceti `TauCeti.FiniteEtaleScheme.pullback`,
+`AlgebraicGeometry.Scheme.IsGeometricallyUnibranchAt`; Mathlib `Flat`, `GeometricallyReduced`,
+`IsLocallyNoetherian`, `Scheme.Hom.fiber`, `Scheme.Hom.fiberHomeo`, `IsNowhereDense`.
+
+**Checks.**
+- Over a field `k`, for `X = Spec k[x, y]/(xy)` and `Y` the origin, neither clause holds: `f(Y)`
+  is the whole one-point base, and the node is not unibranch at the origin. Restriction is not
+  full: `X` is connected and `U` is the disjoint union of the two punctured axes, so the finite
+  étale `X ⊔ X → X` has two sections over `X` and four over `U`. The unibranch hypothesis of (b)
+  cannot be dropped.
+- Over a discrete valuation ring `R` with uniformizer `π`, `X = Spec R[x, y]/(xy)` is free over `R`
+  and its fibres are the nodes `xy = 0` over the residue field and the fraction field, which are
+  geometrically reduced. For `Y` the closed point `(π, x, y)`, clause (a) holds, and `U` is
+  connected: the components `y = 0` and `x = 0` of `X` meet along the section `x = y = 0`, whose
+  generic point lies in `U`. For `Y` that section itself, every `Y ∩ f⁻¹{s}` is the origin of a
+  node, nowhere dense, but `f(Y)` is all of `Spec R` and the fibres are not unibranch at the
+  origin; `U` is then the disjoint union of the two components minus the section, and the count
+  of the previous Check shows that restriction is not full. The hypothesis of (a) on `f(Y)`
+  cannot be replaced by the fibrewise one.
+- Over `S = Spec k[ε]/(ε²)` with `k` a field, for `X = 𝔸¹_S` and `Y` its closed point `(ε, x)`,
+  clause (b) holds, the fibre `𝔸¹_k` being smooth, but the local ring `k[ε][x]` at `(ε, x)` has
+  depth one: `x` is a non-zero-divisor, and in the quotient `k[ε]` the maximal ideal `(ε)` kills
+  `ε`. So *restrictOpen_fullyFaithful_of_depth* does not apply there.
+
 ### Examples
 
 - For `A = k⟦x, y, z⟧` the induction of §2.1 runs once: with `f = z`, `A ⧸ Ideal.span {z} = k⟦x, y⟧`
@@ -669,6 +713,7 @@ counterpart.
 | 2.2 | *spread_from_localScheme* | 32.20.3 (0BQ5), 32.20.4 (0EY3) | exact |
 | 2.2 | `finiteEtale_extend_of_purity` | 58.21.6 (0EY7) | exact |
 | 2.2 | *restrictOpen_fullyFaithful_of_depth*, `finiteEtale_extend_of_regular_codimTwo` | — | API |
+| 2.3 | *restrictOpen_fullyFaithful_of_flat_geometricallyReduced* | — | API |
 
 ## Downstream consumers
 
@@ -685,6 +730,8 @@ counterpart.
   finite étale covers across points where purity holds).
 - EtaleHomotopyTypes consumes §2.2 (*restrictOpen_fullyFaithful_of_depth* and
   `finiteEtale_extend_of_purity`).
+- EtaleHomotopyTypes §3.8a consumes §2.3 (*restrictOpen_fullyFaithful_of_flat_geometricallyReduced*)
+  for the relative Abhyankar step of its normal-crossings target.
 
 ## Provenance
 
@@ -816,6 +863,10 @@ Downstream consumers.
   `IsIntegralClosure.finite` (`Mathlib/RingTheory/DedekindDomain/IntegralClosure.lean`: the integral
   closure of a Noetherian integrally closed domain in a finite separable extension of its fraction
   field is finite).
+- `Flat`, `GeometricallyReduced` (`Mathlib/AlgebraicGeometry/Geometrically/Reduced.lean`: every
+  base change to the spectrum of a field is reduced), `Scheme.Hom.fiber` and
+  `Scheme.Hom.fiberHomeo` (`Mathlib/AlgebraicGeometry/Fiber.lean`: the fibre over a point and its
+  homeomorphism onto the preimage of the point), and `IsNowhereDense`.
 
 **From Tau Ceti.** Paths are under `TauCeti/`.
 
@@ -911,6 +962,9 @@ Downstream consumers.
   `AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_succ_of_isAffine` (a quasi-coherent
   module on an affine scheme has no cohomology in positive degrees, Cohomology of Schemes, Lemma
   30.2.2 (01XB); `AlgebraicGeometry/Cohomology/Affine.lean`).
+- Geometric unibranchness of a scheme at a point,
+  `AlgebraicGeometry.Scheme.IsGeometricallyUnibranchAt` (its local ring is a geometrically
+  unibranch local ring; `AlgebraicGeometry/Scheme/Unibranch.lean`).
 
 **From TauCetiRoadmap.SchemeAndStackFoundations.** §0.9 `finite_presentation_limits` (over a
 cofiltered limit of quasi-compact quasi-separated schemes `S_i` with affine transition maps,
@@ -940,7 +994,9 @@ and `completionFunctor`. Assumed as stated there.
 - A. Grothendieck, *Cohomologie locale des faisceaux cohérents et théorèmes de Lefschetz locaux et
   globaux* (SGA 2), Exposé X: Définitions 3.1–3.2 (pure pairs and pure local rings), Proposition
   3.3 (purity of a pair is purity of the local rings along the closed subset) and Théorème 3.4 (i)
-  (a regular Noetherian local ring of dimension `≥ 2` is pure).
+  (a regular Noetherian local ring of dimension `≥ 2` is pure). Exposé XIV, Corollary 1.4
+  (étale depth along a closed subset through restriction of étale covers to its complement) and
+  Corollary 1.19 (relative étale depth along a closed subset).
 - A. Grothendieck, *Revêtements étales et groupe fondamental* (SGA 1), Exposé X: Corollaire 3.2 (a
   local form of clause (2) of 0BMA, stated there as a consequence of the purity theorem and proved
   there only in dimension two) and Corollaire 3.3 (for `X` locally Noetherian regular and `Z`

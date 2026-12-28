@@ -14,11 +14,11 @@ import TauCeti.MeasureTheory.OptimalTransport.Twist.MaTrudingerWang
 import TauCeti.MeasureTheory.OptimalTransport.Entropic.Duality
 import TauCeti.MeasureTheory.OptimalTransport.Entropic.SinkhornDivergence
 import TauCeti.MeasureTheory.OptimalTransport.MetricMeasure.Basic
-import TauCeti.MeasureTheory.OptimalTransport.MetricMeasure.CurvatureDimension
+import TauCeti.MeasureTheory.OptimalTransport.MetricMeasure.CurvatureDimension.Basic
 import TauCeti.MeasureTheory.OptimalTransport.MetricMeasure.MeasureContraction
 import TauCeti.MeasureTheory.OptimalTransport.MetricMeasure.Nonbranching
 import TauCeti.MeasureTheory.OptimalTransport.GromovWasserstein.Space
-import TauCeti.MeasureTheory.Function.CheegerEnergy
+import TauCeti.MeasureTheory.Function.CheegerEnergy.Basic
 import TauCeti.Analysis.Convex.MongeAmpere.Basic
 import TauCeti.Analysis.GradientFlow.EVI.Basic
 import TauCeti.Analysis.GradientFlow.MoreauYosida.Basic

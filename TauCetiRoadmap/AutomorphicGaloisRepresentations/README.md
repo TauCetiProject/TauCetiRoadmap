@@ -87,8 +87,11 @@ independent of its coefficient-prime theorem. Layer 5 identifies ordinary
 lattices, crystalline/Wach factors and CM lines. Layer 6 constructs integral
 Hecke families and their deformation maps from the whole geometric determinant.
 Layer 7 assembles strict fixed-form systems and their large-image and
-ordinary-density consequences. The internal prerequisites of each subsection
-point backward in this build. Suggested.lean states the ordinary-prime density
+ordinary-density consequences. Follow the subsection prerequisites for the build order.
+The surface construction and weight–monodromy in §0.7 have geometric inputs.
+Section 4.2 applies the tensor comparison of §0.7 to the Hilbert representation
+constructed in §3.10.
+Suggested.lean states the ordinary-prime density
 theorem of §7.7 on the pinned newform, coefficient-field and prime-density carriers.
 The analytic-form targets of §§0.2e–0.3 require the weight modules of §§0.2a–0.2b as
 modules over `Δ_P` and the Banach form spaces of §0.2c with their controlling operator,
@@ -1025,9 +1028,9 @@ Skinner §2.4.2 pp. 253–255, footnote 9.)
 - Over a nonreduced affinoid, a nilpotent killed by all reduced points defeats
   injectivity to those fields. The asserted product map must be injective.
 
-*Needs:* PadicPeriodRings §§4.1–4.3;
+*Needs:* PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P7.1–R07.P7.2;
-AutomorphicGaloisRepresentationsPartII AG2.P, finite-coefficient period API;
+AutomorphicGaloisRepresentationsPartII §AG2.P.2 (finite-coefficient period API);
 RigidAnalyticGeometry Layers 1 and 6.
 
 ### 0.5 Wach modules of crystalline lattices
@@ -1071,9 +1074,9 @@ bound and filtered crystalline comparison.)
 - A noncrystalline Tate-curve extension has monodromy of rank one and is
   outside the crystalline Wach category, even though it is de Rham.
 
-*Needs:* PhiGammaModulesAndIwasawaCohomology §§6.0–6.1;
+*Needs:* PhiGammaModulesAndIwasawaCohomology §§6.0–6.1 and 6.4a;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.26(ii);
-PadicPeriodRings §§4.1–4.3.
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4.
 
 ### 0.6 The unitary and `GL₃` geometric realizations
 
@@ -1124,7 +1127,7 @@ Theorem 3.3.1 as used there; Blasius §§4.1–4.6 for the `GL₃` construction.
 *Needs:* PELModuli §§M1.7, M1.13, M2.8, M2.9, M4.3 and M5.5 (the moduli problem,
 Hecke action, smooth good models, universal family, canonical generic fibre and
 unitary data with prescribed signatures); EndoscopicTransferAndUnitaryTraceComparison
-§§13.1–13.4; EtaleCohomologyFoundations §§F.4–F.7;
+§§13.1–13.4; EtaleCohomologyFoundations §§F.4.0–F.4.6, F.5, F.6, F.7;
 AutomorphicGaloisRepresentationsPartII AG2.P, geometric period comparison,
 and AG2.0, algebraic-character avatars;
 GL2AutomorphicRepresentationsAndTransfer §R17.4.13.
@@ -1169,10 +1172,9 @@ intersection-cohomology case as cited in §4.2.)
 
 *Needs:* ShimuraVarieties Layers 1–4 and §§8.18–8.23; PELModuli M0–M4;
 HilbertModularVarietiesAndShimuraCurves §R18.1.7, auxiliary PEL comparison;
-EtaleCohomologyFoundations §§F.4–F.8; LefschetzPencilsAndVanishingCycles
+EtaleCohomologyFoundations §§F.4.0–F.4.6, F.5, F.6, F.7, F.8; LefschetzPencilsAndVanishingCycles
 LPV.0–LPV.2; DeligneWeightsAndPurity §§4.3, 7.15;
-ArithmeticGaloisRepresentations §2.6. The tensor identification additionally
-uses §3.10; none of the construction or surface weight theorems uses §4.2.
+ArithmeticGaloisRepresentations §2.6; §3.10 for the tensor identification.
 
 ### Examples
 
@@ -1185,7 +1187,7 @@ special WD model of Layer 4 retains nonzero monodromy under these comparisons.
 ### Dependencies
 
 The period, cohomology, PEL and analytic suppliers named above, including
-PhiGammaModulesAndIwasawaCohomology §§6.0–6.1, and, for §§0.2a–0.3,
+PhiGammaModulesAndIwasawaCohomology §§6.0–6.1 and 6.4a, and, for §§0.2a–0.3,
 GL2AutomorphicRepresentationsAndTransfer §§R17.3.8a–R17.3.8d and
 HilbertModularVarietiesAndShimuraCurves §§R18.5.16a–R18.5.16b.
 The geometric
@@ -1198,7 +1200,7 @@ surface tensor comparison consumes §3.10 only when applied in §4.2;
 
 At a fine level `n≥3`, put `r=k−2` and take `p∤nℓ`. Use AlgebraicModularFormsAndSerreWeights R15.5A.1–R15.5A.2 for the parabolic coefficient realization and its Eichler–Shimura operators. Transport them to the DFG action of §1.2 and prove in that convention `T_p=F+I_p^*V, FV=p^{r+1}`, and `R_p=p^rI_p^*`. Consequently `1−T_pX+pR_pX²=(1−FX)(1−I_p^*VX)`. The diamond factor `I_p^*` is essential away from level one. The underlying special-fibre correspondence comes from ModularCurvesPartII §§17.1–17.2; the coefficient and pairing comparison comes from R15.5A.2, and this target transports it to the DFG premotive. Its fibre tests distinguish `p+1` lines in the étale situation away from `p`, one supersingular subgroup scheme, and the connected/étale pair `μ_p` and `ℤ/p` at an ordinary characteristic-`p` fibre.
 
-*Needs:* AlgebraicModularFormsAndSerreWeights R15.5A.1–R15.5A.2; `ModularCurvesPartII:§§17.1–17.2`; `ModularCurvesPartII:§§14.1–14.4, 14.8, 14.11–14.12`; `ArithmeticGaloisRepresentations:Layer 6`.
+*Needs:* AlgebraicModularFormsAndSerreWeights §§6.1–6.2; `ModularCurvesPartII:§§17.1–17.2`; `ModularCurvesPartII:§§14.1–14.4, 14.8, 14.11–14.12`; `ArithmeticGaloisRepresentations:Layer 6`.
 
 See [Pierre Deligne](https://www.numdam.org/item/SB_1968-1969__11__139_0.pdf) — Proposition 4.8 and Theorem 4.9, printed pp. 166–167; [Pierre Deligne](https://www.numdam.org/item/SB_1968-1969__11__139_0.pdf) — Proposition 3.18(ii), printed p. 158.
 
@@ -1228,7 +1230,7 @@ For DFG's action, `T_p` is the double coset of `diag(p,1)` multiplied by
 acts by `ψ(p_p)⁻¹p^{k−2}`. These conventions hold on the entire parabolic
 structure, before selecting a newform factor.
 
-*Needs:* AlgebraicModularFormsAndSerreWeights R15.5A.1–R15.5A.2; `ModularCurvesPartII:§§14.1–14.4, 14.8, 14.11–14.12`; Mathlib `ModularForm`; Mathlib `CuspForm`.
+*Needs:* AlgebraicModularFormsAndSerreWeights §§6.1–6.2; `ModularCurvesPartII:§§14.1–14.4, 14.8, 14.11–14.12`; Mathlib `ModularForm`; Mathlib `CuspForm`.
 
 See [F. Diamond, M. Flach and L. Guo](https://arxiv.org/pdf/2512.02348v2) — Theorem 2.4, p. 24 (arXiv v2); [F. Diamond, M. Flach and L. Guo](https://arxiv.org/pdf/2512.02348v2) — §4.5, (28) and Lemma 4.12, p. 51 (arXiv v2); [F. Diamond, M. Flach and L. Guo](https://arxiv.org/pdf/2512.02348v2) — Proposition 5.6, p. 56 (arXiv v2); [F. Diamond, M. Flach and L. Guo](https://arxiv.org/pdf/2512.02348v2) — §5.2, Lemma 5.2 and formula (29), pp. 53–54 (arXiv v2); [F. Diamond, M. Flach and L. Guo](https://arxiv.org/pdf/2512.02348v2) — §1.3, p. 12 (arXiv v2).
 
@@ -1287,7 +1289,7 @@ DFG Theorem 2.4 and §§4.5, 5.2–5.4, pp. 24, 50–59.
 
 Use the primitive projector, coefficient-field model and descent of AlgebraicModularFormsAndSerreWeights R15.5A.1–R15.5A.2. In the semisimple rational new Hecke quotient denote the supplied orbit idempotent by `e_[f]` and compare its image with the DFG factor. Its image on Betti, de Rham and `λ`-adic realisations has rank two over `K_f`; extension along an embedding `σ:K_f→L` identifies the `σ(f)` eigenspace. Transport the supplied `K_f`-action to the DFG factor itself; equality of traces alone does not identify coefficient actions. With Scholl's transposed Hecke action recover the cohomological trace `a_p`, and with the other action apply the DFG conjugate-form correction. Compare Betti `±` lines with the existing modular-symbol period lines. Intersect with the fixed integral module and state any saturation/torsion-freeness requirements. The full old Hecke algebra is not the semisimple new quotient used to select `e_[f]`.
 
-*Needs:* AlgebraicModularFormsAndSerreWeights R15.5A.1–R15.5A.2; [1.3 Scholl's projector](#13-scholls-projector); [1.2 Parabolic realisations](#12-parabolic-realisations); TauCetiRoadmap.ModularForms, layer 8 modular symbols the integral hecke algebra and coefficient fields; `ModularCurvesPartII:§§14.1–14.4, 14.8, 14.11–14.12`; `ModularCurvesPartII:§§16.2–16.3`; `ModularCurvesPartII:§16.4`.
+*Needs:* AlgebraicModularFormsAndSerreWeights §§6.1–6.2; [1.3 Scholl's projector](#13-scholls-projector); [1.2 Parabolic realisations](#12-parabolic-realisations); TauCetiRoadmap.ModularForms, layer 8 modular symbols the integral hecke algebra and coefficient fields; `ModularCurvesPartII:§§14.1–14.4, 14.8, 14.11–14.12`; `ModularCurvesPartII:§§16.2–16.3`; `ModularCurvesPartII:§16.4`.
 
 See [A. J. Scholl](https://www.dpmms.cam.ac.uk/~ajs1005/preprints/mf.pdf) — Theorem 1.2.4 and Remark 1.2.6, pp. 2–3; [F. Diamond, M. Flach and L. Guo](https://arxiv.org/pdf/2512.02348v2) — §1.2, pp. 8–10; §4.5, pp. 50–51; §§5.3–5.4, pp. 56–59; [H. Darmon, F. Diamond and R. Taylor](https://www.math.mcgill.ca/darmon/pub/Articles/Expository/05.DDT/paper.pdf) — Exercise 1.18, p. 30.
 
@@ -1319,7 +1321,7 @@ The restricted Fricke pairing on `M_g^DFG` is alternating and perfect, giving
 It is continuous and unramified outside `Nℓ`, and complex conjugation is
 conjugate to `diag(1,−1)`. These rational statements hold at every finite `λ`.
 
-*Needs:* AlgebraicModularFormsAndSerreWeights R15.5A.1–R15.5A.2; [1.2 Parabolic realisations](#12-parabolic-realisations); [1.1 Coefficient Eichler–Shimura](#11-coefficient-eichlershimura); `ArithmeticGaloisRepresentations:§§1.1–1.10`; `ArithmeticGaloisRepresentations:Layer 6`; [1.4 Rational orbit projector and coefficient descent](#14-rational-orbit-projector-and-coefficient-descent).
+*Needs:* AlgebraicModularFormsAndSerreWeights §§6.1–6.2; [1.2 Parabolic realisations](#12-parabolic-realisations); [1.1 Coefficient Eichler–Shimura](#11-coefficient-eichlershimura); `ArithmeticGaloisRepresentations:§§1.1–1.10`; `ArithmeticGaloisRepresentations:Layer 6`; [1.4 Rational orbit projector and coefficient descent](#14-rational-orbit-projector-and-coefficient-descent).
 
 See [F. Diamond, M. Flach and L. Guo](https://arxiv.org/pdf/2512.02348v2) — Lemma 5.7, p. 58 (arXiv v2); [H. Darmon, F. Diamond and R. Taylor](https://www.math.mcgill.ca/darmon/pub/Articles/Expository/05.DDT/paper.pdf) — Theorem 3.1(a)–(c), p. 86, the weight-two case (revision of 9 September 2007); [A. J. Scholl](https://www.dpmms.cam.ac.uk/~ajs1005/preprints/mf.pdf) — Theorem 1.2.4(i), p. 2, with 1.0.0, p. 1, and 4.2.2, p. 9; [F. Diamond, M. Flach and L. Guo](https://arxiv.org/pdf/2512.02348v2) — §5.5, pp. 59–60, and p. 96 (arXiv v2).
 
@@ -1400,7 +1402,7 @@ of R07.3.9 as well as the niveau-`f` case.)
 *Needs:* LocalGaloisDeformationRings §1.6;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.9,
 R07.3.12–R07.3.17; ArithmeticGaloisRepresentations §2.3;
-AutomorphicGaloisRepresentationsPartII AG2.P, finite-coefficient periods.
+AutomorphicGaloisRepresentationsPartII §AG2.P.2 (finite-coefficient crystalline periods).
 
 ### 1.6 Integral newform structures
 
@@ -1429,7 +1431,7 @@ See [F. Diamond, M. Flach and L. Guo](https://arxiv.org/pdf/2512.02348v2) — §
 
 Let `f≠0` be a form of weight `k≥2`, level `N` and type `(k,ψ)`, not necessarily cuspidal, normalized or new, that is an eigenvector of `T_p` for every prime `p∤N`, with eigenvalues `λ_p(f)`, over a number field containing these eigenvalues and the character values. Use AlgebraicModularFormsAndSerreWeights R15.5A.2 for the continuous semisimple arithmetic representation of `G_ℚ` at every finite `λ`, unramified outside `Nℓ`, with good polynomial `X²−λ_p(f)X+ψ(p)p^{k−1}` at arithmetic Frobenius `p∤Nℓ`. Full good polynomials characterize it up to isomorphism. For cusp forms prove that the supplied attachment agrees with the arithmetic dual of the DFG-corrected geometric factor of the normalized newform with the same good eigenvalues; for Eisenstein forms use the two Galois characters supplied by the cusp/Eisenstein decomposition. If such eigenforms `f,f′` of weights `k,k′≥2`, levels `N,N′` and characters `ψ,ψ′` have `λ_p(f)=λ_p(f′)` on a prime set of Dirichlet density one (natural density one implies this), then `k=k′`, `ψ(p)=ψ′(p)` and `λ_p(f)=λ_p(f′)` for every prime `p∤NN′`; neither eigenform need be cuspidal. The weight-two branch uses a modular abelian quotient; Scholl's higher-weight theorem excludes that branch.
 
-*Needs:* AlgebraicModularFormsAndSerreWeights R15.5A.1–R15.5A.2; [1.1 Coefficient Eichler–Shimura](#11-coefficient-eichlershimura); [1.5 Rank-two newform realisation](#15-rank-two-newform-realisation); `ArithmeticGaloisRepresentations:§§1.1–1.10`; [1.4 Rational orbit projector and coefficient descent](#14-rational-orbit-projector-and-coefficient-descent); TauCetiRoadmap.ModularForms, layer 0 diamond operators and modular forms with character nebentypus; TauCetiRoadmap.ModularForms, layer 4 eigenforms newforms primitive forms the conductor.
+*Needs:* AlgebraicModularFormsAndSerreWeights §§6.1–6.2; [1.1 Coefficient Eichler–Shimura](#11-coefficient-eichlershimura); [1.5 Rank-two newform realisation](#15-rank-two-newform-realisation); `ArithmeticGaloisRepresentations:§§1.1–1.10`; [1.4 Rational orbit projector and coefficient descent](#14-rational-orbit-projector-and-coefficient-descent); TauCetiRoadmap.ModularForms, layer 0 diamond operators and modular forms with character nebentypus; TauCetiRoadmap.ModularForms, layer 4 eigenforms newforms primitive forms the conductor.
 
 See [Pierre Deligne and Jean-Pierre Serre](https://www.numdam.org/article/ASENS_1974_4_7_4_507_0.pdf) — Theoreme 6.1, printed p. 520; [Pierre Deligne and Jean-Pierre Serre](https://www.numdam.org/article/ASENS_1974_4_7_4_507_0.pdf) — Remarque 6.2, printed p. 521; [Pierre Deligne and Jean-Pierre Serre](https://www.numdam.org/article/ASENS_1974_4_7_4_507_0.pdf) — Corollaire 6.3, printed p. 521, for the density-one rigidity, with Lemme 3.2, printed p. 513; [Pierre Deligne and Jean-Pierre Serre](https://www.numdam.org/article/ASENS_1974_4_7_4_507_0.pdf) — footnote (1) to 3.1, printed p. 513; [Pierre Deligne and Jean-Pierre Serre](https://www.numdam.org/article/ASENS_1974_4_7_4_507_0.pdf) — Introduction, printed p. 507; [A. J. Scholl](https://www.dpmms.cam.ac.uk/~ajs1005/preprints/mf.pdf) — Theorem 1.2.4(i), p. 2, with 1.0.0, p. 1.
 
@@ -1467,7 +1469,9 @@ Hecke quotient does not assert that the full old Hecke algebra is reduced.
 
 ### Dependencies
 
-Mathlib and Tau Ceti; TauCetiRoadmap.ModularForms; ModularCurvesPartII Layers 13–17; ArithmeticGaloisRepresentations Layers 1 and 6; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.3; generic geometric comparison and resolution.
+Mathlib and Tau Ceti; TauCetiRoadmap.ModularForms; ModularCurvesPartII Layers 13–17; ArithmeticGaloisRepresentations Layers 1 and 6; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.3;
+LocalGaloisDeformationRings §1.6 and AutomorphicGaloisRepresentationsPartII §AG2.P.2 for the
+coefficient comparison in §1.5a; generic geometric comparison and resolution.
 
 ## Layer 2: Weight-one representations
 
@@ -1496,7 +1500,7 @@ define a `Sym^{k−2}` DFG premotive or a regular Hilbert infinity type: the
 comparison concerns polynomials and determinants, not a realization of §1.5's
 premotive.
 
-*Needs:* AlgebraicModularFormsAndSerreWeights R15.5A.3 (§6.4); §1.5's
+*Needs:* AlgebraicModularFormsAndSerreWeights §6.4 (§6.4); §1.5's
 polynomial normalization.
 
 (Source: Deligne–Serre Théorème 4.1 with its footnote on Artin's Frobenius
@@ -2013,7 +2017,7 @@ See [Takeshi Saito](https://arxiv.org/pdf/math/0612077v2) — Theorem 2, p. 13 o
 
 For every regular cohomological cuspidal `π`, its unitary twist `π⊗|det|^{w/2}` is tempered at every finite place. At an unramified place all roots of `P_v` have complex absolute value `q_v^{(w+1)/2}`, and `|t_v|≤2q_v^{(w+1)/2}` at every embedding. Exclude complementary-series parameters using the integrality of geometric weights and the local classification. In the remaining parallel-weight-two case use the degree-two cohomology of the quaternionic Shimura surface and weight-monodromy for surfaces; other geometric cases use the curve/unitary realisations. No residual irreducibility or finite discrete-series place is part of the theorem.
 
-*Needs:* [3.10 The unrestricted Hilbert constructor](#310-the-unrestricted-hilbert-constructor); [3.11 The representation dictionary as a theorem](#311-the-representation-dictionary-as-a-theorem); [3.1 The quaternionic multiplicity space](#31-the-quaternionic-multiplicity-space); `DeligneWeightsAndPurity:§§4.3, 7.15`; [0.7 Quaternionic surfaces and weight-monodromy](#07-quaternionic-surfaces-and-weight-monodromy); `HilbertModularVarietiesAndShimuraCurves:R18.4`; `GL2AutomorphicRepresentationsAndTransfer:R17.4`; `GL2AutomorphicRepresentationsAndTransfer:R16.2`; [0.6 The unitary and `GL₃` geometric realizations](#06-the-unitary-and-gl₃-geometric-realizations); `GL2AutomorphicRepresentationsAndTransfer:R17.5`; `ArithmeticGaloisRepresentations:§§2.1–2.6`.
+*Needs:* §§0.7 and 3.10 (quaternionic surfaces, the tensor comparison, and the unrestricted Hilbert attachment); [3.11 The representation dictionary as a theorem](#311-the-representation-dictionary-as-a-theorem); [3.1 The quaternionic multiplicity space](#31-the-quaternionic-multiplicity-space); `DeligneWeightsAndPurity:§§4.3, 7.15`; `HilbertModularVarietiesAndShimuraCurves:R18.4`; `GL2AutomorphicRepresentationsAndTransfer:R17.4`; `GL2AutomorphicRepresentationsAndTransfer:R16.2`; [0.6 The unitary and `GL₃` geometric realizations](#06-the-unitary-and-gl₃-geometric-realizations); `GL2AutomorphicRepresentationsAndTransfer:R17.5`; `ArithmeticGaloisRepresentations:§§2.1–2.6`.
 
 See [Don Blasius](https://arxiv.org/pdf/math/0511007v1) — Theorem 1, p. 1 (arXiv v1); [Don Blasius](https://arxiv.org/pdf/math/0511007v1) — §2.2, p. 15; [Don Blasius](https://arxiv.org/pdf/math/0511007v1) — §4.2, p. 21; [Christopher Skinner](https://content.ems.press/assets/public/full-texts/serials/dm/14/8965206/online/10.4171-dm-272.pdf) — §2.4.1, Remark, p. 252; [Don Blasius](https://arxiv.org/pdf/math/0511007v1) — Proposition 2, p. 11, and Proposition 5, pp. 16–17.
 
@@ -2074,7 +2078,7 @@ compare with AutomorphicGaloisRepresentationsPartII AG2.P's
 crystallinity and Iwahori semistability on an independently given member;
 the full WD identification asserted here is additional.
 
-*Needs:* §0.4; IntegralHeckeAndGaloisDeterminants IHG.1, characteristic-zero reconstruction; AutomorphicGaloisRepresentationsPartII AG2.P, “Independent classical and Hilbert members”; [3.10 The unrestricted Hilbert constructor](#310-the-unrestricted-hilbert-constructor); [3.11 The representation dictionary as a theorem](#311-the-representation-dictionary-as-a-theorem); [3.12 Hilbert Hodge–Tate property](#312-hilbert-hodgetate-property); [3.14 Determinant, total oddness and absolute irreducibility](#314-determinant-total-oddness-and-absolute-irreducibility); [4.4 All-Hilbert compatibility away from `λ`](#44-all-hilbert-compatibility-away-from-λ); [4.5 Geometric coefficient-prime comparison](#45-geometric-coefficient-prime-comparison); `FiniteFlatGroupsAndIntegralPadicHodgeTheory:§§R07.P7.1–R07.P7.3, R07.3.0–R07.3.3, R07.4.13`; `AutomorphicGaloisRepresentationsPartII:AG2.P, Finite-coefficient periods, descent and geometric comparison`; `GL2AutomorphicRepresentationsAndTransfer:R17.3`; `GL2AutomorphicRepresentationsAndTransfer:R17.4`; `GL2AutomorphicRepresentationsAndTransfer:§R17.4.13`, adjoint lift with the character conversion of §0.6; [0.6 The unitary and `GL₃` geometric realizations](#06-the-unitary-and-gl₃-geometric-realizations); [0.3 Quaternionic finite-slope families](#03-quaternionic-finite-slope-families).
+*Needs:* §0.4; IntegralHeckeAndGaloisDeterminants Layer 1, characteristic-zero reconstruction; AutomorphicGaloisRepresentationsPartII AG2.P, “Independent classical and Hilbert members”; [3.10 The unrestricted Hilbert constructor](#310-the-unrestricted-hilbert-constructor); [3.11 The representation dictionary as a theorem](#311-the-representation-dictionary-as-a-theorem); [3.12 Hilbert Hodge–Tate property](#312-hilbert-hodgetate-property); [3.14 Determinant, total oddness and absolute irreducibility](#314-determinant-total-oddness-and-absolute-irreducibility); [4.4 All-Hilbert compatibility away from `λ`](#44-all-hilbert-compatibility-away-from-λ); [4.5 Geometric coefficient-prime comparison](#45-geometric-coefficient-prime-comparison); `FiniteFlatGroupsAndIntegralPadicHodgeTheory:§§R07.P7.1–R07.P7.3, R07.3.0–R07.3.3, R07.4.13`; `AutomorphicGaloisRepresentationsPartII:AG2.P, Finite-coefficient periods, descent and geometric comparison`; `GL2AutomorphicRepresentationsAndTransfer:R17.3`; `GL2AutomorphicRepresentationsAndTransfer:R17.4`; `GL2AutomorphicRepresentationsAndTransfer:§R17.4.13`, adjoint lift with the character conversion of §0.6; [0.6 The unitary and `GL₃` geometric realizations](#06-the-unitary-and-gl₃-geometric-realizations); [0.3 Quaternionic finite-slope families](#03-quaternionic-finite-slope-families).
 
 See [Christopher Skinner](https://content.ems.press/assets/public/full-texts/serials/dm/14/8965206/online/10.4171-dm-272.pdf) — Theorem 1 and Hodge–Tate definition, p. 242; proof strategy pp. 243–244; [Christopher Skinner](https://content.ems.press/assets/public/full-texts/serials/dm/14/8965206/online/10.4171-dm-272.pdf) — §2.4, p. 251; [Christopher Skinner](https://content.ems.press/assets/public/full-texts/serials/dm/14/8965206/online/10.4171-dm-272.pdf) — §2.4.2, p. 254.
 
@@ -2486,9 +2490,9 @@ all-unit/uniformizer comparison is obtained by the intervening argument of
 
 ### 5.2 Good-prime crystalline and Wach factors
 
-For every classical `k≥2` at `p∤N`, identify `D_cris` of `M_f` with the projector factor, with degrees `0,k−1` and `φ`-polynomial `X²−a_pX+ψ(p)p^{k−1}`. No ordinarity or Fontaine–Laffaille range is required for characteristic-zero crystallinity: for `p<k` the crystalline comparison and its Frobenius polynomial come from the classical branch of §4.5, not from a comparison restricted to `p≥k`. For a fixed lattice use §0.5's Wach interface after declaring the precise dual/Tate twist needed by its weight convention. Use PhiGammaModulesAndIwasawaCohomology §§6.0–6.1 for all primes and finite coefficient fields. On the odd-prime, `ℤ_p`-coefficient overlap, §0.5 identifies its embedded lattice with R07.4.26(ii)'s `N(T)` and transports the Kisin–Ren comparison. The quotient `N(T)/π` is an integral lattice; only after inverting `p` does it equal `D_cris(T[1/p])`. Transport `φ` and filtration. A chosen semilinear Frobenius matrix changes by `U⁻¹Pφ(U)`, not ordinary conjugation. Match the Euler roots used by regulator applications after a splitting coefficient extension, and require distinct roots before separating eigenlines or dividing by their difference.
+For every classical `k≥2` at `p∤N`, identify `D_cris` of `M_f` with the projector factor, with degrees `0,k−1` and `φ`-polynomial `X²−a_pX+ψ(p)p^{k−1}`. No ordinarity or Fontaine–Laffaille range is required for characteristic-zero crystallinity: for `p<k` the crystalline comparison and its Frobenius polynomial come from the classical branch of §4.5, not from a comparison restricted to `p≥k`. For a fixed lattice use §0.5's Wach interface after declaring the precise dual/Tate twist needed by its weight convention. Use PhiGammaModulesAndIwasawaCohomology §§6.0–6.1 and 6.4a for all primes and finite coefficient fields. On the odd-prime, `ℤ_p`-coefficient overlap, §0.5 identifies its embedded lattice with R07.4.26(ii)'s `N(T)` and transports the Kisin–Ren comparison. The quotient `N(T)/π` is an integral lattice; only after inverting `p` does it equal `D_cris(T[1/p])`. Transport `φ` and filtration. A chosen semilinear Frobenius matrix changes by `U⁻¹Pφ(U)`, not ordinary conjugation. Match the Euler roots used by regulator applications after a splitting coefficient extension, and require distinct roots before separating eigenlines or dividing by their difference.
 
-*Needs:* [4.5 Geometric coefficient-prime comparison](#45-geometric-coefficient-prime-comparison); [1.6 Integral newform structures](#16-integral-newform-structures); [0.5 Wach modules of crystalline lattices](#05-wach-modules-of-crystalline-lattices); PhiGammaModulesAndIwasawaCohomology §§6.0–6.1; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.26(ii).
+*Needs:* [4.5 Geometric coefficient-prime comparison](#45-geometric-coefficient-prime-comparison); [1.6 Integral newform structures](#16-integral-newform-structures); [0.5 Wach modules of crystalline lattices](#05-wach-modules-of-crystalline-lattices); PhiGammaModulesAndIwasawaCohomology §§6.0–6.1 and 6.4a; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.26(ii).
 
 See [A. J. Scholl](https://www.dpmms.cam.ac.uk/~ajs1005/preprints/mf.pdf) — Theorem 1.2.4(ii), p. 2, for `p≥k` only (Remark 1.2.5, p. 2); [Takeshi Saito](https://doi.org/10.1007/s002220050175) — Theorem 1, Invent. Math. 129 (1997), for every `p∤N`, the classical branch of §4.5 (its Hilbert sequel, [Takeshi Saito](https://arxiv.org/pdf/math/0612077v2), records this elliptic case in its introduction, p. 1 of the arXiv version); [F. Diamond, M. Flach and L. Guo](https://arxiv.org/pdf/2512.02348v2) — §1.2, pp. 8–10; §5.4, pp. 58–59.
 
@@ -2555,7 +2559,7 @@ comparison in the small range and no automatic weight-two lift.
 
 ### Dependencies
 
-Layers 1, 3 and 4; §0.5; PhiGammaModulesAndIwasawaCohomology §§6.0–6.1; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.3–R07.4; algebraic-character induction and the labelled period functors.
+Layers 1, 3 and 4; §0.5; PhiGammaModulesAndIwasawaCohomology §§6.0–6.1 and 6.4a; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.3–R07.4; algebraic-character induction and the labelled period functors.
 
 ## Layer 6: Integral Hecke families and deformation maps
 
@@ -2737,7 +2741,7 @@ bound with `δ_Σ≥δ(ρ̄)` then includes this `f` for every finite `Σ`, so `
 
 *Needs:* SerreWeightAndLevelOptimisation §§2.10, 2.13, 4.7–4.8;
 §6.4a; Layer 6's residual representation; AlgebraicModularFormsAndSerreWeights
-R15.5, modular residual eigensystems and eigenvalue lifting; TauCetiRoadmap.ModularForms
+Layer 5, modular residual eigensystems and eigenvalue lifting; TauCetiRoadmap.ModularForms
 Layer 4, newforms and degeneracy maps; FiniteFlatGroupsAndIntegralPadicHodgeTheory
 R07.3–R07.4, the named good/ordinary/semistable residual inertia cases of R07.5;
 ArithmeticGaloisRepresentations Layer 4, finite-image restriction and induction.
@@ -3479,7 +3483,7 @@ suppliers. The unitary and `GL₃` geometric instances used here are targets of
 
 The Wach construction, including dyadic primes, finite coefficients, lattice
 recovery and filtered reduction, belongs to PhiGammaModulesAndIwasawaCohomology
-§§6.0–6.1. Section 0.5 compares its embedded lattice with the R07 realization
+§§6.0–6.1 and 6.4a. Section 0.5 compares its embedded lattice with the R07 realization
 on their common domain; §5.2 compares it with the specified eigenform lattice.
 
 
@@ -3794,7 +3798,7 @@ coefficients are multiplicative, and at `p | N_f` satisfy
 
 ### From PhiGammaModulesAndIwasawaCohomology
 
-**Sections 6.0–6.1.** Use the embedded integral Wach lattice and its rational
+**Sections 6.0–6.1 and 6.4a.** Use the embedded integral Wach lattice and its rational
 module for crystalline representations over finite unramified `K/ℚ_p`, with
 finite coefficient field `E/ℚ_p` and stable `O_E`-lattice. These sections cover
 all primes, including 2, and ramified coefficient fields. They supply existence,
@@ -3819,7 +3823,7 @@ to the specified ordinary or finite-flat Hecke families.
 
 ### Period and geometric comparison suppliers
 
-PadicPeriodRings §§4.1–4.3 supplies the actual period rings, topologies,
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 supplies the actual period rings, topologies,
 actions, invariant functors and dimension predicates. FiniteFlatGroupsAndIntegralPadicHodgeTheory
 §§R07.P7.1–R07.P7.3 supplies finite coefficient actions, labelled Hodge–Tate
 and Sen operators, and rank-one local algebraicity. Its labelled convention

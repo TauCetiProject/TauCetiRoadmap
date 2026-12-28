@@ -3,7 +3,7 @@ module
 import Mathlib
 import TauCeti.Analysis.OperatorIdeal.Family.Schatten
 import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Schatten
-import TauCeti.Analysis.Fourier.L2Multiplier
+import TauCeti.Analysis.Fourier.L2Multiplier.Basic
 import TauCeti.Analysis.Matrix.Frobenius
 import TauCeti.MeasureTheory.Measure.Atom
 

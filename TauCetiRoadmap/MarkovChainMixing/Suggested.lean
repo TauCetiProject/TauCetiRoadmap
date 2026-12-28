@@ -1,6 +1,6 @@
 import Mathlib
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Basic
-import TauCeti.Probability.Kernel.Matrix
+import TauCeti.Probability.Kernel.Matrix.Basic
 import TauCeti.Probability.MarkovChain.Period
 import TauCeti.Probability.Process.MarkovChain
 

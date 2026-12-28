@@ -549,7 +549,7 @@ On a single abelian variety, torsion Galois orbits give the usual normalized Haa
 
 ### Dependencies
 
-Layers 0–2; ArakelovGeometryAndAbelianHeightsPartII §§5.1–5.3; AbelianSchemesAndArithmeticModuliPartII B1,B4; HeightsRationalPointsAndObstructions §§5.2–5.4,5.18–5.19; native generic-sequence and Galois-orbit operations.
+Layers 0–2; ArakelovGeometryAndAbelianHeightsPartII §§5.1–5.3; AbelianSchemesAndArithmeticModuliPartII B1,B4; HeightsRationalPointsAndObstructions §§5.2–5.4,5.4c,5.18–5.19; native generic-sequence and Galois-orbit operations.
 
 ## Layer 4: The new gap principle
 
@@ -995,7 +995,7 @@ When Γ={0}, an intersection off the Ueno locus has cardinality 0 or 1. An ellip
 
 ### Dependencies
 
-Layers 0,4–5; HeightsRationalPointsAndObstructions §§1.7,5.4,5.13b–c.
+Layers 0,4–5; HeightsRationalPointsAndObstructions §§1.7,5.4,5.4c,5.13b–c.
 
 ## Layer 7: Small points over function fields
 
@@ -1742,7 +1742,7 @@ Use `Projectivization.logHeight` from Mathlib/NumberTheory/Height/Projectivizati
 
 ### From Tau Ceti
 
-Use `TauCeti.AlgebraicGeometry.AbelianVariety` and `TauCeti.AlgebraicGeometry.AbelianVariety.baseChange` from TauCeti/AlgebraicGeometry/AbelianVariety/Basic.lean:95,281 and `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny` from TauCeti/AlgebraicGeometry/AbelianVariety/Isogeny.lean:61. The carrier bundles a group scheme, properness and geometric integrality; it does not bundle a polarization or any height. The isogeny predicate is finite surjectivity of the underlying scheme homomorphism, so it includes [p] in characteristic p. Native elliptic canonical heights use the full x-height and are twice the degree-one O(0) height (the native normalization is read in TauCeti/AlgebraicGeometry/EllipticCurve/CanonicalHeight/Basic.lean and Limit.lean).
+Use `TauCeti.AlgebraicGeometry.AbelianVariety` and `TauCeti.AlgebraicGeometry.AbelianVariety.baseChange` from TauCeti/AlgebraicGeometry/AbelianVariety/Basic.lean:95,281 and `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny` from TauCeti/AlgebraicGeometry/AbelianVariety/Isogeny/Basic.lean:61. The carrier bundles a group scheme, properness and geometric integrality; it does not bundle a polarization or any height. The isogeny predicate is finite surjectivity of the underlying scheme homomorphism, so it includes [p] in characteristic p. Native elliptic canonical heights use the full x-height and are twice the degree-one O(0) height (the native normalization is read in TauCeti/AlgebraicGeometry/EllipticCurve/CanonicalHeight/Basic.lean and Limit.lean).
 
 
 Use `TauCeti.AlgebraicGeometry.AbelianVariety.IsAlbanese` from TauCeti/AlgebraicGeometry/AbelianVariety/Albanese.lean:84. It requires the chosen point to map to the identity and uniquely factors pointed morphisms through homomorphisms; it does not itself assert that X is a curve or that its map is an immersion. The headline signatures explicitly impose smoothness, properness, geometric integrality, dimension one and J.dim=g≥2. The point group is `CategoryTheory.MonObj.Hom.group` (Mathlib/CategoryTheory/Monoidal/Cartesian/Grp.lean:58), in the `CategoryTheory.MonObj` scope. Its multiplication writes the abelian-variety addition used in §§3.6 and 6.8.

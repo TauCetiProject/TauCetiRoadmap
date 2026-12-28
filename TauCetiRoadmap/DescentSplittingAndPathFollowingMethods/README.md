@@ -753,7 +753,7 @@ Ownership boundaries.
 
 ### From Tau Ceti
 
-- `subdifferential` (TauCeti/Analysis/Convex/Subdifferential.lean) and `fenchelConjugate`
+- `subdifferential` (TauCeti/Analysis/Convex/Subdifferential/Basic.lean) and `fenchelConjugate`
   (TauCeti/Analysis/Convex/Conjugate.lean), for the inner-product pairing `innerₗ`.
 
 ## Beyond this roadmap

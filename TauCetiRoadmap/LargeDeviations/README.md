@@ -143,14 +143,33 @@ minimizer there, which minimizes on `F`.
   (`LargeDeviationPrinciple.exists_pos_eventually_log_le`): for a good rate and a closed set `F`
   without zeros of `I` there is `c > 0` with `(a n)⁻¹ log μₙ(F) ≤ -c` eventually (Ellis,
   Theorem II.3.3, p. 37).
+- **Scaling, total mass and normalization** (`LargeDeviationPrinciple.smul`,
+  `LargeDeviationPrinciple.tendsto_log_measure_univ`, `LargeDeviationPrinciple.normalize`). If
+  `μ` satisfies the principle with rate `I`, `cₙ : ℝ≥0∞` with `0 < cₙ < ⊤` eventually,
+  `(a n)⁻¹ log cₙ → κ` with `κ : ℝ`, and `J : X → ℝ≥0∞` satisfies `(J x : EReal) = I x - κ` for
+  every `x`, then `cₙ • μₙ` satisfies the principle with rate `J`; this covers the shift `I + k`
+  (`κ = -k`) and the normalization below (`κ = m`). With `m = ⨅ x, I x`,
+  `(a n)⁻¹ log μₙ(univ) → -m` in `EReal`, with no further hypothesis. If moreover every `μ n` is
+  finite and `m < ⊤`, then `μₙ(univ)` is eventually positive and `μₙ(univ)⁻¹ • μₙ` satisfies the
+  principle with rate `I - m`.
+- **Almost-sure convergence** (`LargeDeviationPrinciple.ae_tendsto_infEDist_zero`): on a
+  pseudometric space, if every `μ n` is the law of `Yₙ` on a common probability space, `I` is
+  good and `∑ₙ exp(-δ a n) < ∞` for every `δ > 0`, then `Metric.infEDist (Yₙ ω) {I = 0} → 0` for
+  almost every `ω`.
 
 *Proof route.* Normalization: the upper bound at `F = univ` gives `0 ≤ -⨅ I`; a good rate
 attains `0` on the compact set `{I ≤ 1}` by 1.1. Continuity sets: monotonicity of the outer
 measure between interior and closure and the two bounds; the infimum over `s` lies between the
 two equal infima. Decay: by 1.1 the infimum `m` of `I` on a nonempty `F` is attained, hence
-positive; any `c < m` works, and `c = 1` when `F` is empty or `m = ⊤`.
+positive; any `c < m` works, and `c = 1` when `F` is empty or `m = ⊤`. Scaling: both bounds
+shift by `κ`. Mass and renormalization: the continuity-set limit at `s = univ`, whose interior
+and closure are `univ`; there the upper bound at `F = univ` and the lower bound at `U = univ`
+give it directly, so `a → ∞` is not needed. The limit is finite when `m < ⊤`, so
+`μₙ(univ)` is eventually positive; then scaling with `cₙ = μₙ(univ)⁻¹`. Almost-sure
+convergence: decay applied to the complement of the open `ε`-neighbourhood of `{I = 0}`, then
+Mathlib's Borel–Cantelli lemma `measure_limsup_atTop_eq_zero`.
 
-*Needs:* 1.1.
+*Needs:* 1.1; Mathlib `measure_limsup_atTop_eq_zero`, `Metric.infEDist`.
 
 ### 1.3 The principle of the largest term
 
@@ -498,27 +517,20 @@ semicontinuity. Differentiability on `ℝ` is Mathlib's `deriv_cgf` on the inter
 
 *Needs:* Tau Ceti `fenchelConjugate`; Mathlib `cgf`, `integrableExpSet`, `deriv_cgf`.
 
-### 4.2 Chernoff's bound and the tail limit
+### 4.2 Chernoff's bound
 
 - **Chernoff's bound** (`log_sampleMeanLaw_Ici_le`): for an integrable law `ν` on `ℝ` and
   `x ≥ ∫ y dν`, the mean of `n + 1` observations satisfies
   `(n+1)⁻¹ log P(X̄ ≥ x) ≤ -legendreRate (logMGF ν) x` for every `n` (Dembo–Zeitouni,
   (2.2.11)–(2.2.12), p. 30; Kallenberg, Theorem 24.3, p. 532, proof; Klenke, Theorem 23.3, p. 590).
-- **Cramér–Chernoff limit** (`tendsto_log_sampleMeanLaw_Ici`): under the same hypotheses,
-  `(n+1)⁻¹ log P(X̄ ≥ x) → -legendreRate (logMGF ν) x` (Kallenberg, Theorem 24.3, p. 532).
 
 *Proof route.* For `λ > 0`, Markov's inequality and independence give
 `P(X̄ ≥ x) ≤ exp (-(n+1)(λ x - Λ(λ)))` (Mathlib `measure_ge_le_exp_mul_mgf`,
 `iIndepFun.mgf_sum` where the moment is finite, and trivially where it is `⊤`). For `λ ≤ 0`,
 Jensen gives `λ x - Λ(λ) ≤ λ (x - m) ≤ 0`, so the supremum over `λ > 0` together with `0` is the
-whole transform. Let `M ≤ ∞` be the essential supremum of `ν`. For `x < M`, the lower bound of
-4.3 on the open set `(x, ∞)` gives `liminf ≥ -inf_{y > x} legendreRate (logMGF ν) y`, which is
-`-legendreRate (logMGF ν) x` because the transform is finite, convex and nondecreasing on
-`[m, M)`, hence right-continuous there. For `x = M` finite, `P(X̄ ≥ M) = ν{M}^(n+1)` exactly and
-the transform at `M` is `-log ν{M}`; for `x > M`, `P(X̄ ≥ x) = 0` for every `n` and the transform
-is `⊤`.
+whole transform.
 
-*Needs:* 4.1, 4.3 for the limit; Mathlib `measure_ge_le_exp_mul_mgf`, `iIndepFun.mgf_sum`.
+*Needs:* 4.1; Mathlib `measure_ge_le_exp_mul_mgf`, `iIndepFun.mgf_sum`.
 
 ### 4.3 Cramér's theorem on the real line
 
@@ -594,6 +606,21 @@ converging rates; tilt by `η` as in 4.3. Equivalently, 4.4 is the instance of 5
 - `sampleMeanLaw` and Chernoff at `n = 0`: for the fair coin and `x = 1`,
   `P(X̄ ≥ 1) = 1/2 = exp (-log 2)`, so 4.2 holds with equality.
 
+### 4.5 The Cramér–Chernoff tail limit
+
+- **Cramér–Chernoff limit** (`tendsto_log_sampleMeanLaw_Ici`): for an integrable law `ν` on `ℝ`
+  and `x ≥ ∫ y dν`, `(n+1)⁻¹ log P(X̄ ≥ x) → -legendreRate (logMGF ν) x` (Kallenberg,
+  Theorem 24.3, p. 532).
+
+*Proof route.* The upper bound is 4.2. Let `M ≤ ∞` be the essential supremum of `ν`. For `x < M`,
+the lower bound of 4.3 on the open set `(x, ∞)` gives `liminf ≥ -inf_{y > x} legendreRate (logMGF ν)
+y`, which is `-legendreRate (logMGF ν) x` because the transform is finite, convex and nondecreasing
+on `[m, M)`, hence right-continuous there. For `x = M` finite, `P(X̄ ≥ M) = ν{M}^(n+1)` exactly and
+the transform at `M` is `-log ν{M}`; for `x > M`, `P(X̄ ≥ x) = 0` for every `n` and the transform is
+`⊤`.
+
+*Needs:* 4.1, 4.2 (bound), 4.3 (lower bound).
+
 ### Examples
 
 - Fair coin: the means of `n + 1` fair `{0, 1}` coins have
@@ -607,7 +634,7 @@ converging rates; tilt by `η` as in 4.3. Equivalently, 4.4 is the instance of 5
 
 ### Dependencies
 
-4.1 → 4.2 (bound) → 4.3 → 4.2 (limit); 4.4 needs 1.5, 2.1, 4.1, 4.3.
+4.1 → 4.2 (bound) → 4.3 → 4.5 (limit); 4.4 needs 1.5, 2.1, 4.1, 4.3.
 
 ## Layer 5: the Gärtner–Ellis theorem
 
@@ -825,6 +852,9 @@ Prokhorov's theorem.
 - [OptimalTransport](../OptimalTransport/README.md) §13.13 proves Schilder's theorem in
   Laplace-principle form; 2.3 is the equivalence with the large deviation principle on the space
   of continuous paths, whose sup metric makes it a metric space.
+- [CoulombAndRieszGases](../CoulombAndRieszGases/README.md) uses 1.2 for the normalization of
+  unnormalized Gibbs measures and for the almost-sure convergence of empirical measures of
+  Coulomb and Riesz gases.
 - [DysonBrownianMotion](../DysonBrownianMotion/README.md) lists the large deviation theory of the
   empirical measure process among the topics outside that roadmap; Layers 1–3 are the framework
   in which it is stated.
@@ -836,11 +866,12 @@ The roadmap is complete when Tau Ceti proves all of the following.
 1. **Rate functions and the principle.** Attainment of infima of good rate functions on closed
    sets; the vanishing infimum of the rate of a principle for probability measures and the
    existence of a zero of a good rate; the limit on `I`-continuity sets; exponential decay of
-   closed sets without zeros of a good rate; the principle of the largest term; uniqueness of the
-   rate function on regular spaces; the weak principle from ball asymptotics on pseudometric
-   spaces; the upper bound on closed sets from the upper bound on compact sets and exponential
-   tightness; the full principle and goodness from the weak principle and exponential tightness;
-   exponential tightness from a good rate on Polish spaces.
+   closed sets without zeros of a good rate; scaling, total mass and normalization, and
+   almost-sure convergence to the zeros of a good rate; the principle of the largest term;
+   uniqueness of the rate function on regular spaces; the weak principle from ball asymptotics on
+   pseudometric spaces; the upper bound on closed sets from the upper bound on compact sets and
+   exponential tightness; the full principle and goodness from the weak principle and exponential
+   tightness; exponential tightness from a good rate on Polish spaces.
 2. **Exponential moments.** The exponential Chebyshev upper bound on compact sets; Varadhan's
    lemma for bounded continuous functions, and for continuous functions under the tail
    condition, with the moment condition implying it; the Laplace principle and its equivalence
@@ -916,6 +947,9 @@ Every result that is not listed in a layer belongs to the
   finite measures on pseudometrizable spaces,
   `Measure.WeaklyRegular.of_pseudoMetrizableSpace_of_isFiniteMeasure`.
 - **Strong law:** `ProbabilityTheory.strong_law_ae` (`Mathlib/Probability/StrongLaw.lean`).
+- **Borel–Cantelli and distances to sets:** `MeasureTheory.measure_limsup_atTop_eq_zero`
+  (`Mathlib/MeasureTheory/OuterMeasure/BorelCantelli.lean`), `Metric.infEDist`
+  (`Mathlib/Topology/MetricSpace/HausdorffDistance.lean`).
 - **Convex analysis:** `intrinsicInterior` (`Mathlib/Analysis/Convex/Intrinsic.lean`),
   `gradient` (`Mathlib/Analysis/Calculus/Gradient/Basic.lean`), `innerₗ`.
 

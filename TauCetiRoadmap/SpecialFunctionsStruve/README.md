@@ -1246,7 +1246,7 @@ from SpecialFunctionsBessel.
 ### From Tau Ceti
 
 - `Complex.hasSum_regularizedHGFun`
-  (`TauCeti/Analysis/SpecialFunctions/RegularizedHypergeometric.lean`): for `a.card ≤ b.card`,
+  (`TauCeti/Analysis/SpecialFunctions/RegularizedHypergeometric/Basic.lean`): for `a.card ≤ b.card`,
   `HasSum (fun n ↦ regularizedHGFunCoeff a b n * z ^ n) (regularizedHGFun a b z)` for every `z`.
   For 1.3 and 2.1.
 

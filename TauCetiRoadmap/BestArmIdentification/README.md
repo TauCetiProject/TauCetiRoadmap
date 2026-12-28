@@ -586,7 +586,7 @@ The halving learner of online learning, which discards experts that err, is a di
 ### From Tau Ceti
 
 - `MeasureTheory.etvDist_le_two_mul_iff`
-  (`TauCeti/MeasureTheory/Measure/TotalVariation.lean`): for finite measures of equal total
+  (`TauCeti/MeasureTheory/Measure/TotalVariation/Basic.lean`): for finite measures of equal total
   mass, `etvDist μ ν ≤ 2c` if and only if `μ A ≤ ν A + c` for every measurable `A`.
 
 ### From TauCetiRoadmap.MultiArmedBandits

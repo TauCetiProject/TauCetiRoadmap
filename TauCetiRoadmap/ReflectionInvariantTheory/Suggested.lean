@@ -1,7 +1,7 @@
 import Mathlib
 import TauCeti.GroupTheory.Coxeter.Poincare
 import TauCeti.LinearAlgebra.RootSystem.Coxeter.Presentation
-import TauCeti.LinearAlgebra.RootSystem.HighestRoot
+import TauCeti.LinearAlgebra.RootSystem.HighestRoot.Basic
 import TauCeti.RepresentationTheory.Pseudoreflection
 import TauCeti.RepresentationTheory.SymmetricAlgebra.Basic
 import TauCeti.RepresentationTheory.SymmetricAlgebra.HilbertIdeal

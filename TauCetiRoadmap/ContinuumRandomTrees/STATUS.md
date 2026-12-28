@@ -1,0 +1,41 @@
+<!--tauceti-status:v1 {"roadmap":"ContinuumRandomTrees","to_sha":"70bbc0d8454159067760de92e60a35c90023abea","ts":"2026-12-26T06:26:27Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"the scaling identities codedTreeClass_smul (needs RootedGHPSpace.scale) and forgetRoot_codedTreeClass_smul","state":"partial"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","remaining":"4.4: crtClass and isRealTree_codedTree_two_smul_vervaat","state":"partial"},{"id":"Layer 5","remaining":"all five theorems as stated; 5.1 needs Donsker in C([0,1]) and two-window tightness, 5.3 the forest height estimate","state":"partial"}],"readme_sha":"254cb919b3a608ea73e603c545fe11ce476eac805f11fd717b7341435995ebea","roadmap":"ContinuumRandomTrees","to_sha":"70bbc0d8454159067760de92e60a35c90023abea"}-->
+# Status: ContinuumRandomTrees
+
+This file documents the status of the ContinuumRandomTrees roadmap up until `70bbc0d` (2026-12-26T06:26:27Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layers 1 and 3 are done: real trees, and plane trees compared with their coded trees in the rooted Gromov–Hausdorff–Prokhorov space. Two pieces are missing from Layers 2 and 4. Layer 2 lacks the scaling of the coded class, and Layer 4 lacks the continuum random tree itself. Layer 5 has only conditional reductions and ingredients, and none of its five theorems.
+
+### Named results
+
+- **The four-point characterization of real trees** — a nonempty geodesic space is a real tree exactly when `d(x, y) + d(z, w)` never exceeds the larger of the other two pairings ([`isRealTree_iff_fourPointCondition`](https://taucetiproject.org/docs/TauCeti/Topology/MetricSpace/RealTree/FourPoint.html#TauCeti.isRealTree_iff_fourPointCondition)).
+- **Coded trees are real trees** — this is Le Gall's Theorem 2.2: for `g ≥ 0` vanishing at `0` and `1`, `T_g` is a compact real tree ([`isRealTree_codedTree`](https://taucetiproject.org/docs/TauCeti/Topology/MetricSpace/RealTree/CodedTree.html#TauCeti.isRealTree_codedTree)).
+- **The rooted Gromov–Hausdorff–Prokhorov bound for coded trees** — this is Abraham, Delmas and Hoscheit's Proposition 3.3: the rooted measured trees coded by `g` and `h` are at distance at most `6 ‖g − h‖∞`, for every continuous `g, h` ([`dist_codedTreeClass_le`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/OptimalTransport/MetricMeasure/GromovHausdorffProkhorov/Rooted/CodedTree.html#TauCeti.dist_codedTreeClass_le)). The Gromov–Hausdorff bound `2 ‖g − h‖∞` is also in ([`ghDist_codedTree_le`](https://taucetiproject.org/docs/TauCeti/Topology/MetricSpace/CodedTree.html#TauCeti.ghDist_codedTree_le)).
+- **Closedness of real trees** — rooted compact measured real trees form a closed subset of the rooted Gromov–Hausdorff–Prokhorov space, and the same holds unrooted and in the Gromov–Hausdorff space ([`isClosed_setOf_isRealTree_rootedGHPSpace`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/OptimalTransport/MetricMeasure/GromovHausdorffProkhorov/RealTree.html#TauCeti.isClosed_setOf_isRealTree_rootedGHPSpace)).
+- **The Brownian bridge has a unique minimum** — this is Vervaat's Lemma 0. As a result, the bridge's Vervaat transform is almost surely continuous at the sampled path ([`IsBrownianBridge.ae_existsUnique_argmin`](https://taucetiproject.org/docs/TauCeti/Probability/BrownianMotion/Bridge/Minimum.html#TauCeti.IsBrownianBridge.ae_existsUnique_argmin)).
+
+### Notable definitions and infrastructure
+
+- **Rooted classes of coded and plane trees** ([`codedTreeClass`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/OptimalTransport/MetricMeasure/GromovHausdorffProkhorov/Rooted/CodedTree.html#TauCeti.codedTreeClass), [`scaledTreeClass`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/OptimalTransport/MetricMeasure/GromovHausdorffProkhorov/PlaneTree.html#TauCeti.scaledTreeClass)). These are the state space of Aldous's theorem. The coded class is a 6-Lipschitz, measurable function of the coding. A plane tree with edges of length `a` is [within `2a`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/OptimalTransport/MetricMeasure/GromovHausdorffProkhorov/PlaneTree.html#TauCeti.dist_scaledTreeClass_toRootedGHPSpace_codedTree_le) of the class of its contour's coded tree, sharper than the roadmap's `2a + 1/n`.
+- **The continuous Vervaat transform** ([`ContinuousMap.vervaat`](https://taucetiproject.org/docs/TauCeti/Topology/ContinuousMap/Vervaat.html#ContinuousMap.vervaat)). It is measurable everywhere and continuous at loops with a unique minimum. On interpolated Łukasiewicz paths it agrees with the discrete transform, and for loops it agrees with [the Skorokhod-space transform](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Unit/Vervaat.html#TauCeti.CadlagUnit.vervaat_ofContinuous).
+- **Conditional invariance principles.** If the conditioned word converges and the Vervaat transform is almost surely continuous at the limit, [the size-conditioned tree's Łukasiewicz path](https://taucetiproject.org/docs/TauCeti/Probability/GaltonWatson/VervaatLimit.html#MeasureTheory.Measure.tendsto_integral_interpolate_lukasiewiczPath_sizeConditionedLaw) converges to the Vervaat transform of the limit. If rescaled contours converge, [height and contour converge jointly](https://taucetiproject.org/docs/TauCeti/Combinatorics/Tree/Plane/Interpolated/Limit.html#TauCeti.PlaneTree.tendstoInDistribution_smul_heightFunction_prodMk_smul_contourFunction). This reduces 5.2 to 5.1, and the height half of 5.3 to the contour half.
+
+### Roadmap coverage
+
+- **Layers 1 and 3 are done.** Layer 3's rooted bound is proved as `dist_scaledTreeClass_toRootedGHPSpace_codedTree_le` rather than under the README's name.
+- **Layer 2 is done except the scaling identities of 2.4**, `codedTreeClass_smul` and `forgetRoot_codedTreeClass_smul`. Its measurability half is in.
+- **Layer 4 is done except 4.4.** 4.1 now includes the comparison with `CadlagUnit.vervaat`, and 4.2 and 4.3 are done. 4.4, the class `crtClass`, is missing.
+- **Layer 5 is partial.** It has the Łukasiewicz bridge before time `a < 1`, the two-window tightness criterion, the two conditional reductions above and tail bounds for Bienaymé–Galton–Watson trees. It also has the uniform plane tree's contour as a conditioned simple random walk. None of 5.1–5.5 is proved as stated.
+
+## The frontier
+
+- **The continuum random tree (4.4).** What remains is to define `crtClass e = codedTreeClass (2 • e)` and prove `isRealTree_codedTree_two_smul_vervaat`. Both should follow from what is already in: the class, the real-tree theorem and the transform's nonnegativity.
+- **The Łukasiewicz bridge (5.1).** What remains is passing from the windows `[0, a]` to all of `[0, 1]`. That needs Donsker's theorem for the free interpolated path, then time reversal and [the two-window tightness criterion](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/Tight/ContinuousMap.html#TauCeti.isTightMeasureSet_iff_map_stopAt_and_map_stopAt_comp_symm). The only Donsker theorem the search found is [for step paths in the Skorokhod space](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Donsker.html#ProbabilityTheory.iIndepFun.tendstoInDistribution_stepPath_brownian), not in `C([0, 1])`. Once 5.1 lands, 5.2 follows from the conditional reduction and Vervaat's Lemma 0.
+- **Scaling of coded classes (2.4).** The unrooted identity `forgetRoot_codedTreeClass_smul` can use `GHPSpace.scale`, which is in the index. The rooted `codedTreeClass_smul` needs `RootedGHPSpace.scale`, which a search did not find. Aldous's theorem uses the rooted form.
+- **Height and contour (5.3).** What remains is the forest estimate `tendsto_walkHeight_sub_forest`, which compares heights with the Łukasiewicz walk, and the passage from that estimate to the conditioned tree. A search found neither. The height-follows-contour step is done.
+- **Aldous's and Vervaat's theorems (5.4, 5.5).** Both wait on 5.3. Aldous's also needs rooted scaling and 4.4. For Vervaat's, the uniform tree's contour as a conditioned walk and the consistency of the excursion's marginals are in.

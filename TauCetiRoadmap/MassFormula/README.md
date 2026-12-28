@@ -417,14 +417,14 @@ are in namespace `TauCeti` unless they begin with `IntermediateField.`, `Polynom
   (`TauCeti/RingTheory/DiscreteValuationRing/Hensel.lean`, over a Henselian discrete valuation
   ring); `exists_card_aroots_eq` (`TauCeti/NumberTheory/LocalField/RootCount/Basic.lean`).
 - *Layer 2*: `Matrix.card_quotient_range_mulVecLin_eq_pow`
-  (`TauCeti/LinearAlgebra/FreeModule/CardQuotient.lean`); `integerBox` and
+  (`TauCeti/LinearAlgebra/FreeModule/CardQuotient.lean`); `integerBox` (`TauCeti/MeasureTheory/Group/LocalFieldScaling.lean`) and
   `MeasureTheory.Measure.addHaar_image_mulVec`
-  (`TauCeti/MeasureTheory/Group/LocalFieldScaling.lean`).
+  (`TauCeti/NumberTheory/LocalField/Haar/Character.lean`).
 - *Layer 3*: `eisensteinSet`, `mem_eisensteinSet_iff_exists_isEisensteinAt` and
   `measure_eisensteinSet` (`Eisenstein/Region.lean`);
   `ae_separable_monicOfCoeff_restrict_eisensteinSet` (`Eisenstein/Separable.lean`);
   `IntermediateField.rootCount` (`TauCeti/FieldTheory/IntermediateField/RootCount.lean`) over
-  `Polynomial.monicOfCoeff` (`TauCeti/RingTheory/Polynomial/Monic/OfCoeff.lean`);
+  `Polynomial.monicOfCoeff` (`TauCeti/RingTheory/Polynomial/Monic/OfCoeff/Basic.lean`);
   `ae_tsum_rootCount_eq` and `aemeasurable_rootCount_restrict_eisensteinSet` (`RootCount.lean`);
   `countable_totallyRamifiedOfDegree` (`Countable.lean`);
   `IntermediateField.existsUnique_isRoot_le_addVal_iff` (`Fibre.lean`);

@@ -21,16 +21,17 @@ stated here.
   `ℓ` are defined through the period ring `B_max` (SelmerBoundsForAnticyclotomicTwists §3.1), and
   neither library declares a crystalline period ring (`B_cris` or `B_max`); the attached
   representations need the forms of the previous item.
-* Taylor–Wiles places in a triangle (4.3): a statement about the even cocycles of the Tate twists
-  `(O/ℓ^ν)(−e)` over the CM field of the data and about Frobenius data at auxiliary places, in the
-  sense of the definitions of 4.1 and of the filter of most Frobenius data (1.1). These are
-  definitions of this roadmap and of its background, built on modules of cocycles of the absolute
-  Galois group with local conditions; they are not encoded here.
+* Taylor–Wiles places in a triangle (4.3): a statement about the even classes of the Tate twists
+  `(O/ℓ^ν)(−e)`, a Selmer group over the totally real subfield of the CM field of the data, and
+  about Frobenius data at auxiliary places, in the sense of the definitions of 4.1 and of the
+  filter of most Frobenius data (1.1). These are definitions of this roadmap and of its
+  background, built on Selmer groups of continuous cohomology of absolute Galois groups with local
+  conditions at the places of a number field; they are not encoded here.
 
 Layer 3 (Ribet's method to first order: 3.2 to 3.7) is algebra over a group and a discrete
 valuation ring, and its statements could be written on Mathlib's carriers, with Tau Ceti's
 `Submodule.minorsIdeal` for the Fitting ideal of 3.1 (1). They are steps towards 6.5, not headlines,
-and they are stated in terms of the trace ideals, tie ideals, triangle costs and Ribet cocycles
+and they are stated in terms of the trace ideals, tie ideals, triangle costs and Ribet classes
 defined in 3.1; no signature is given for them in this file.
 -/
 

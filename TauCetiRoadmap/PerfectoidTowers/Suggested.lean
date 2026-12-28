@@ -100,7 +100,7 @@ map whose fibres are the orbits of `v ↦ v ∘ g`; hence `|Spa(A, A⁺)|/G ≅ 
 (Hansen Theorem 3.1, p. 4). No completeness or sheafiness is assumed. -/
 theorem invariant_spectrum_homeomorphism [Finite G] [ContinuousConstSMul G A] (P : Pair A)
     (hP : ∀ g : G, ∀ a ∈ P.plus, g • a ∈ P.plus) :
-    let q := ValuationSpectrum.spaComap (FixedPoints.subring A G).subtype continuous_subtype_val
+    let q := ValuationSpectrum.spaComap (FixedPoints.subring A G).subtype continuous_subtypeVal
       (invariantPair G P).plus P.plus (fun _ ha ↦ ha)
     IsQuotientMap q ∧ ∀ v w : ValuationSpectrum.spa P.plus,
       q v = q w ↔ ∃ g : G, w.1 = ValuationSpectrum.comap (MulSemiringAction.toRingHom G A g) v.1 :=

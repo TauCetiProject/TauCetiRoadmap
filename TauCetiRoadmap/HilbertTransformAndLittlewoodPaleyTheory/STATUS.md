@@ -1,0 +1,44 @@
+<!--tauceti-status:v1 {"roadmap":"HilbertTransformAndLittlewoodPaleyTheory","to_sha":"f5dcd9f0769ee52f239c814bed2c5e5ada20dfb5","ts":"2026-12-26T00:27:27Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"a statement of a.e. convergence of UMD Hilbert truncations; the phase-randomized βₓ⁺ bound for Haar generations behind the even-kernel estimate","state":"partial"},{"id":"Layer 2","remaining":"density of the adapted-polynomial martingale-transform bound to Lᵖ, hence β ≤ h², and the UMD equivalence","state":"partial"},{"id":"Layer 3","remaining":"the two-sided sharp, smooth and periodic Littlewood–Paley estimates; the isotropic and periodic Mihlin theorems","state":"partial"},{"id":"Layer 4","remaining":"UMD-target imaginary powers and Seeley interpolation; Schatten Hilbert estimate, Mihlin and divided-difference Schur bounds, operator-Lipschitz","state":"partial"}],"readme_sha":"b7347fe55acb2c16622bc717de682ca19af28424534cbb4dacdbf18bbe522839","roadmap":"HilbertTransformAndLittlewoodPaleyTheory","to_sha":"f5dcd9f0769ee52f239c814bed2c5e5ada20dfb5"}-->
+# Status: HilbertTransformAndLittlewoodPaleyTheory
+
+This file documents the status of the HilbertTransformAndLittlewoodPaleyTheory roadmap up until `f5dcd9f` (2026-12-26T00:27:27Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 1's summit, the bound `hₓ ≤ 2βₓ⁻βₓ⁺`, is proved, and §1.1 is complete. Layer 2 is done except for the step from adapted polynomials to `β ≤ h²` and the UMD characterization. Layer 3 has the Mihlin class, its per-shape localization and the duality half of Littlewood–Paley, but it has no Littlewood–Paley or Mihlin theorem yet. Layer 4 has `W^{k,p} = H^{k,p}` and the outer steps of the Schatten argument, but no UMD-target interpolation or operator-Lipschitz bound.
+
+### Named results
+
+- **The UMD bound for the Hilbert transform**: on Bochner `Lᵖ(ℝ; X)`, the Hilbert multiplier is bounded by twice the product of the lower and upper real-sign randomized martingale constants ([`fourierMultiplierBound_hilbert_two_mul_of_randomBound`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/Haar/UMDBound.html#TauCeti.fourierMultiplierBound_hilbert_two_mul_of_randomBound)).
+- **The Clément–Prüss condition**: the operator-norm Lebesgue values of a measurable multiplier symbol have Rademacher `p`-bound at most the multiplier constant ([`FourierMultiplierBound.radBound`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/Multiplier/Randomized.html#TauCeti.FourierMultiplierBound.radBound)), and every such bound [dominates the essential supremum](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/Multiplier/Randomized.html#TauCeti.eLpNorm_top_le_of_radBound).
+- **Martingale transforms from the Hilbert transform**: a bound `C` for the line Hilbert multiplier bounds sign changes of the stages of adapted trigonometric polynomials on `𝕋ᵈ` by `C²` ([`FourierMultiplierBound.eLpNorm_sum_mFourier_smul_units_smul_le`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/RieszTransform/Hilbert/Periodic/Adapted.html#TauCeti.FourierMultiplierBound.eLpNorm_sum_mFourier_smul_units_smul_le)).
+- **Riesz transforms have the Hilbert norm**: every unit-direction Riesz multiplier, regularized or not, has the line Hilbert norm ([`fourierMultiplierNorm_regularizedRiesz_eq_hilbert`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/RieszTransform/Lp.html#TauCeti.fourierMultiplierNorm_regularizedRiesz_eq_hilbert)).
+- **`W^{k,p} = H^{k,p}` for Banach targets**: if the line Hilbert transform is bounded on `Lᵖ(ℝ; X)`, the weak Sobolev and Bessel-potential spaces of every integer order have the same members ([`memWkp_iff_memSobolev_of_hilbert`](https://taucetiproject.org/docs/TauCeti/Analysis/Sobolev/BesselPotential/NormEquivalence/Banach.html#TauCeti.memWkp_iff_memSobolev_of_hilbert)).
+
+### Notable definitions and infrastructure
+
+- **The isotropic Mihlin bound** [`MihlinBound`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/Multiplier/Mihlin.html#TauCeti.MihlinBound) measures operator-valued symbols on Whitney cubes by the Rademacher bounds of their weighted mixed derivatives, and it allows jumps across faces. Per-shape localization absorbs [inverse Haar cutoff powers at cost `9^(a+1)`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/Haar/WhitneyCutoff.html#TauCeti.MihlinBound.randomized_whitney_cutoff_inv_fourier_shiftCorrelation_haarStep_pow_le).
+- **Petermichl shifts against Hilbert truncations**: the logarithmic average of grid-averaged Petermichl shifts agrees with `-π/8` times the annular Hilbert integral [asymptotically almost everywhere](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/Haar/Grid/LogarithmicAverage.html#TauCeti.ae_tendsto_integral_inv_smul_integral_sum_randomHaarShiftGeneration_add_hilbert). At Lebesgue points, [geometric cutoffs decide convergence](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/RieszTransform/Hilbert/Annular/Geometric.html#TauCeti.tendsto_integral_hilbertKernel_iff_geometric_cutoffs) of arbitrary ones.
+- **Spectral Schur transference**: a Fourier multiplier bound on `L^q(V; S_p(K, H))` [bounds the off-diagonal spectral Schur multiplier](https://taucetiproject.org/docs/TauCeti/Analysis/OperatorIdeal/Family/Schatten/SpectralSchur.html#TauCeti.FourierMultiplierBound.exists_schattenGauge_le_and_tendsto_schattenGauge_sum_sum_ite_ne_smul_comp_comp_sub) of two countable resolutions, with factor two.
+
+### Roadmap coverage
+
+**Layer 1 is partial.** §1.1 is done, now including the Rademacher form of the Clément–Prüss condition. §1.2 has `hₓ ≤ 2βₓ⁻βₓ⁺`, norm convergence of the truncations, a.e. convergence of Haar shifts, and the a.e. Petermichl–Hilbert comparison. Not found: a.e. convergence of the Hilbert truncations on UMD targets, and the phase-randomized `βₓ⁺` bound for Haar generations needed for the even kernel.
+
+**Layer 2 is partial.** §2.1 is done, including transference along any full-rank lattice. §2.3 is done, also on real targets. Most of §2.2 is proved, but the density step, `β ≤ h²` and the UMD equivalence were not found.
+
+**Layer 3 is partial, in ingredients only.** It has sharp dyadic reconstruction, the converse to UMD, the [lower estimate by duality](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/LittlewoodPaley/Duality.html#TauCeti.eLpNorm_sum_fourierInv_le_of_dual_randomized_bound), the reciprocal Haar cutoff, the Mihlin class with its calculus and the hat-extension bound `M ≤ 2ᵈD`. No sharp, smooth or periodic two-sided Littlewood–Paley estimate was found. Nor was either Mihlin theorem.
+
+**Layer 4 is partial.** §4.1 has `W^{k,p} = H^{k,p}`, the converse to Hilbert and Riesz bounds, and Bessel-potential duality. UMD-target imaginary powers and Seeley interpolation were not found. §4.2 has spectral Schur transference, pinching, [restriction of scalar multipliers to Schatten corners](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/Multiplier/Schatten.html#TauCeti.fourierMultiplierNorm_smul_id_schattenClass_le), Hölder's inequality for Schatten gauges, and the passage from polynomials to Lipschitz functions. Not found: the Schatten Hilbert estimate, the Mihlin and divided-difference Schur bounds, and the operator-Lipschitz theorem.
+
+## The frontier
+
+- **Almost-everywhere Hilbert truncations (§1.2)**: the Petermichl–Hilbert comparison, the geometric-cutoff criterion and a.e. convergence of random-grid shifts are all proved. What remains is to combine them into a.e. convergence of the truncations on UMD targets.
+- **The UMD characterization (§2.2)**: extend the adapted-polynomial martingale-transform bound to adapted `Lᵖ` inputs by density, then read off `β ≤ h²`. Together with `hₓ ≤ 2βₓ⁻βₓ⁺`, this gives the equivalence.
+- **Sharp Littlewood–Paley (§3.1)**: the even-kernel convolutions now reduce to phase-randomized Haar generations, and the lower bound follows by duality. Still missing are the `βₓ⁺` bound for those generations and the upper estimate with `C = 40hₓβₓ`.
+- **The isotropic Mihlin theorem (§3.3)**: localization and the cutoff powers hold on every Whitney shape. What remains is to sum over the `2ᵈ(2ᵈ−1)` shapes with duality and state the bound `100·8ᵈ min(hₓ,hᵧ)ᵈ βₓβᵧ M`. The step symbols for §3.4's circle block multipliers [already have Mihlin bounds](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/Multiplier/Mihlin/DyadicBlock.html#TauCeti.mihlinBound_dyadicBlockSymbol).
+- **Operator-Lipschitz estimates (§4.2)**: the reduction to polynomials and the corner restriction are done. Still needed are the Schatten Hilbert estimate, the divided-difference Schur bound and the Mihlin Schur bound. The last of these waits on §3.3.

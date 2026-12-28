@@ -535,7 +535,7 @@ couplings and exchangeable pairs; and bounds below on the distance.
 
 ### From Tau Ceti
 
-- `TauCeti/MeasureTheory/Measure/TotalVariation.lean`: for finite measures `μ`, `ν` on a
+- `TauCeti/MeasureTheory/Measure/TotalVariation/Basic.lean`: for finite measures `μ`, `ν` on a
   measurable space, `MeasureTheory.etvDist_eq_two_mul_iSup_sub` (if `μ univ = ν univ`,
   `etvDist μ ν` is twice the supremum of `μ A − ν A` over measurable `A`),
   `MeasureTheory.etvDist_le_two_mul_iff` (if `μ univ = ν univ`, `etvDist μ ν ≤ 2 c` if and only if
