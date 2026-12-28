@@ -1,0 +1,7 @@
+[[section]]
+key = "AdicSpacesPartIII.R2.6"
+from_fp = "01a69c945f32"
+to_fp = "0ae4cf58b2da"
+fp_rule = 1
+kind = "strengthened"
+note = "The item henselian-quasi-finite-finite-part named Mathlib's AlgebraicGeometry.LocallyQuasiFinite, which does not include locally of finite type; with that class its statement is false. Its hypothesis is now separated and locally of finite type with finite closed fibre, and a check records the counterexample. What must be proved for this item has changed."
