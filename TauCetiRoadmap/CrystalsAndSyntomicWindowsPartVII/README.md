@@ -133,9 +133,8 @@ uses a section of Layer 3.
   AbelianDualityAndLiftingPartII are cited in the text by section and clause (`§2.3(g)` is clause (g)
   of section 2.3). In the lines of needs and in the Dependencies of each layer each of these roadmaps
   is named before every id it supplies, and the clauses used are named in the text of the section; the
-  id carries its section sign (`NeronModelsAndHeights §2.2`), except that the ids of
-  AbelianDualityAndLiftingPartII are written plainly after the name with no section sign. The section
-  that this roadmap adds to NeronModelsAndSemistableAbelianVarieties is cited as
+  id carries its section sign (`NeronModelsAndHeights §2.2`). The section that this roadmap adds to
+  NeronModelsAndSemistableAbelianVarieties is cited as
   NeronModelsAndSemistableAbelianVarieties §2.11; the section on the Lie bundle of a smooth group scheme
   that NeronModelsAndHeights adds to Layer 1 of that roadmap, §1.13 there, is cited on the lines of
   needs by that layer and its title, and in the Dependencies of Layer 2 by its id.
@@ -974,8 +973,7 @@ Status of 3.4: T2; the side conditions are the formal library's.
 
 *Needs:* 1.1, 2.2, 2.3; CrystalsAndSyntomicWindows §1.1; CrystalsAndSyntomicWindows §1.2;
 CrystalsAndSyntomicWindowsPartIV §3.4; CrystalsAndSyntomicWindowsPartVI §2.2;
-CrystalsAndSyntomicWindowsPartVI §2.3; AbelianDualityAndLiftingPartII 1.1;
-AbelianDualityAndLiftingPartII 1.2; AbelianDualityAndLiftingPartII 3.5.
+CrystalsAndSyntomicWindowsPartVI §2.3; AbelianDualityAndLiftingPartII §§1.1, 1.2 and 3.5.
 
 ### 3.5 Rows and estimates
 
@@ -1205,7 +1203,7 @@ Status of 3.7: (a), (c), (d), (e) T2; (b) T1.
 CrystalsAndSyntomicWindowsPartIV §3.4; CrystalsAndSyntomicWindowsPartVI §1.1;
 CrystalsAndSyntomicWindowsPartVI §2.2; CrystalsAndSyntomicWindowsPartVI §2.3;
 CrystalsAndSyntomicWindowsPartVI §3.6; CrystalsAndSyntomicWindowsPartVI §3.7;
-AbelianDualityAndLiftingPartII 1.2; AbelianDualityAndLiftingPartII 3.5.
+AbelianDualityAndLiftingPartII §§1.2 and 3.5.
 
 ### 3.9 Deep tails for every admissible slack
 
@@ -1250,9 +1248,9 @@ clause (a): finite projective algebras over good test rings, for (d));
 CrystalsAndSyntomicWindowsPartIV §3.4 (its clause (e): packages, their laws and the first-order law
 (N)); CrystalsAndSyntomicWindowsPartVI §2.2 (its clauses (a) and (f): probes and the local probes);
 CrystalsAndSyntomicWindowsPartVI §2.3 (its clause (a): the lift torsor);
-AbelianDualityAndLiftingPartII 1.1 (its clause (a): weak completions);
-AbelianDualityAndLiftingPartII 1.2 (its clause (c): universal vector extensions);
-AbelianDualityAndLiftingPartII 3.5 (its clause (e): models). 3.5 uses 2.2, 3.4;
+AbelianDualityAndLiftingPartII §1.1 (its clause (a): weak completions);
+AbelianDualityAndLiftingPartII §1.2 (its clause (c): universal vector extensions);
+AbelianDualityAndLiftingPartII §3.5 (its clause (e): models). 3.5 uses 2.2, 3.4;
 CrystalsAndSyntomicWindows §1.1 (its clauses (f), (h) and (j)); CrystalsAndSyntomicWindowsPartVI §2.3
 (its clause (c): `bot̄`). 3.6 uses 1.1 (its clause (g): the slack and the disks), 2.3, 3.4, 3.5;
 CrystalsAndSyntomicWindows §1.1 (its clause (h)); CrystalsAndSyntomicWindowsPartIV §3.4 (its clause
@@ -1264,9 +1262,9 @@ CrystalsAndSyntomicWindowsPartVI §2.3 (`Q̄` and its maps); CrystalsAndSyntomic
 of order `j`, at its opening); CrystalsAndSyntomicWindowsPartVI §3.7 (the tail vectors, at its opening,
 with tail sides and the tail hypothesis in its clause (a)); and, for the statement of 3.7(e), 1.10
 (families), CrystalsAndSyntomicWindowsPartIV §3.4 (its clause (e): packages),
-AbelianDualityAndLiftingPartII 1.2 (its clause (c)) and AbelianDualityAndLiftingPartII 3.5 (its clause
-(e): models). 3.9 uses 1.1, 2.3, 3.4, 3.5, 3.6 and 3.7 (its route reruns 3.4–3.7 and quotes 3.4(c)), 2.2
-(2.2(e), for its Check), CrystalsAndSyntomicWindowsPartVI §1.1 (its clause (g)) and
+AbelianDualityAndLiftingPartII §1.2 (its clause (c)) and AbelianDualityAndLiftingPartII §3.5 (its
+clause (e): models). 3.9 uses 1.1, 2.3, 3.4, 3.5, 3.6 and 3.7 (its route reruns 3.4–3.7 and quotes
+3.4(c)), 2.2 (2.2(e), for its Check), CrystalsAndSyntomicWindowsPartVI §1.1 (its clause (g)) and
 CrystalsAndSyntomicWindowsPartVI §3.7 (its clause (a)).
 
 ## Downstream consumers
@@ -1302,9 +1300,8 @@ construction at an end with the class of deep tails (3.4–3.7) and its form for
 Families over a window (1.10) belong with TransferToTheTorus, whose subject is families over windows
 and the transfer of the leading-term statement to the torus; they are stated here, in the generality of
 any base and window, because 1.1(g), 1.1(h) and 3.7(e) are built on them. FunctionFieldLeadingTerms
-§1.27 states the same notion (its clause (a)) and the same theorem (its clause (b): the unique Cartesian
-arrows to the generic groups and the duality of the generic triple); that roadmap comes after this one
-in the merge order, so the citation runs from it to 1.10.
+§1.27 cites 1.10 for the notion (its clause (a)) and for the theorem (its clause (b): the unique
+Cartesian arrows to the generic groups and the duality of the generic triple).
 
 It adds one section to NeronModelsAndSemistableAbelianVarieties, §2.11 at the end of its Layer 2 (special
 fibres and component groups): the congruence filtration of a smooth group scheme that need not be affine,
