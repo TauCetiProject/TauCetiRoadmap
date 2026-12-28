@@ -3069,3 +3069,19 @@ fp_rule = 1
 sections = 100
 digest = "153a51c52e38d0b8a0fa62d220c65721f71e8e30788676962a92ae08664ef938"
 note = "Only change: the library file SimplicialSet/Slice.lean, which is the folder Slice/ at the new pin, is cited as SimplicialSet/Slice/Basic.lean in the Dependencies of Layer 5 and in one Needs line of Layer 7. No statement, hypothesis or Needs id changes."
+
+[[roadmap]]
+roadmap = "AbelianSchemesAndArithmeticModuli"
+kind = "editorial"
+fp_rule = 1
+sections = 6
+digest = "c49e2be8c94f9be38f8a8a3a6bb03cbb16bc0f306baeff5fe2f477656e2c4d7d"
+note = "Only change: the library module GroupScheme/Kernel, which is the folder GroupScheme/Kernel/ at the new pin, is cited as GroupScheme/Kernel/Basic in six places. No statement, hypothesis or Needs id changes."
+
+[[roadmap]]
+roadmap = "HilbertTransformOnTheLine"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "9742944c1482b15f7e43e922ce34a750ab626a1fdad76399679b6a867c3d60d6"
+note = "Only change: the Riesz-Thorin operator is cited at its module of the new pin, MeasureTheory/Integral/RieszThorin/Bochner (was Normed/Interpolation/ComplexMethod/RieszThorin, which the new pin does not have), in 5.1 and in the list of library modules. No statement, hypothesis or Needs id changes."
