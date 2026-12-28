@@ -221,7 +221,8 @@ formal variants `𝓛^f_M`, `𝓛^{pf}_M`. The targets:
   `p^{n₁}b₁ + p^{n₂}b₂ = γ₂`, `s_i = s(a_i)`;
 - if `γ₂ = bp^m ∈ ℤ \ {0}`, `p ∤ b`, `F_γ = bp^mD_{(a,b),m} − (the same sum)`, `a = γ₁p^{−m}`.
 
-Everywhere `D_{jn} = 0` for `j ∉ B` [Abrashkin 2004, §4.2, p. 316]; so the leading term
+In these formulas `D_{jn} = 0` for `j ∉ B` [Abrashkin 2004, §4.2, p. 316] (the generator
+`D_{(0,0),n}` of 0.3 does not occur in them); so the leading term
 `bp^mD_{(a,b),m}` is `0` when `(a, b) ∉ B2`, for instance for `p = 5`, `γ = (1/3, 1)`.
 
 The targets:
@@ -385,9 +386,8 @@ Compatibility modulo `C₂` gives only `α_{j'jn} ≢ 0 mod p ⇒ j' ≤ j` (4.2
 - **N1**: `α_{j'j0} ≡ δ(j', j) mod p` for `j, j' ∈ {(0, b) : p ∤ b}`. By the **Remark**, if
   `F^ab` comes from an automorphism of `Γ` that induces the identity on the Galois group of the
   first residue field, then it satisfies N1. [Abrashkin 2003, §4.1, p. 27] states the Remark as an
-  equivalence without saying for which `F^ab`; the converse fails for an arbitrary filtered
-  automorphism of `𝓛`, since N1 constrains only the `α_{j'j0} mod p` with `j, j' ∈ {(0, b)}`,
-  and 4.3–4.4 use only the direction stated here;
+  equivalence without saying for which `F^ab`; the converse, that an `F^ab` satisfying N1 comes
+  from such an automorphism, is not a target, and 4.3–4.4 use only the direction stated here;
 - **Prop. 4.1**: under N1, (a) `α(j) = α_{jj0} mod p` depends only on `a(j)`; (b)
   `α(j₁)α(j₂) = α(j)` when `a(j) = a(j₁) + a(j₂)`; (c) `α_{jjn} = 0` for `0 > n > −N₀`, so
   `α(j) ≠ 0`.

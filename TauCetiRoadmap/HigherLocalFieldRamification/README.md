@@ -137,11 +137,16 @@ FunctionFieldArithmetic §3.1 is perfect. The targets:
 **Checks.**
 
 - `N = 1`, `K = 𝔽_q((t))`, `a ≤ 0`: for `D = t^a𝒪_K` the image of `W_M(D)` in
-  `W_M(K)/(σ − id)W_M(K)` is finite. Modulo `(σ − id)`, `W_M(t𝒪_K)` vanishes, and the `n`-th Witt
-  component of a sum is homogeneous of degree `p^n` in the components of the summands, so the
-  image lies in the `W_M(𝔽_q)`-span of the classes of the constants and of the `[t^{−b}]`,
-  `p ∤ b ≤ −p^{M−1}a`. For `M = 1` the bound is `b ≤ −a`; for `M ≥ 2` it is not: for `p = 3`,
-  `M = 2`, `a = −1`, `(t^{−1} + 1, 0) = [t^{−1}] + [1] + (0, t^{−2} + t^{−1})`, and the class of
+  `W_M(K)/(σ − id)W_M(K)` is finite. Modulo `(σ − id)`, `W_M(t𝒪_K)` vanishes. The `n`-th Witt
+  addition polynomial is weighted homogeneous of weight `p^n` when the `i`-th components have
+  weight `p^i` (Mathlib `WittVector.wittAdd`), so each of its monomials has ordinary degree at
+  most `p^n`, and on components of valuation `≥ a`, `a ≤ 0`, it has valuation `≥ p^na`. Hence the
+  image lies in the `ℤ/p^M`-span of the classes of the Witt vectors over `𝔽_q` and of the
+  `[ct^{−b}]`, `c ∈ 𝔽_q`, `p ∤ b ≤ −p^{M−1}a`, a finite set. (The span is over `ℤ/p^M`:
+  multiplication by `W_M(𝔽_q)` does not descend to the quotient; for `M = 1`, `𝔽_9 = 𝔽_3(i)`, the
+  class of `i = i³ − i` is `0` and that of `i·i = −1` is not.) For `M = 1` the bound is
+  `b ≤ −a`; for `M ≥ 2` it is not: for `p = 3`, `M = 2`, `a = −1`,
+  `(t^{−1} + 1, 0) = [t^{−1}] + [1] + (0, t^{−2} + t^{−1})`, and the class of
   `(0, t^{−2}) ≡ 3[t^{−2}]` is not in the span with `b ≤ 1`. So the annihilators have finite
   index, and the P-topology is the Krull topology.
 
@@ -377,10 +382,10 @@ PadicDifferentialEquationsAndRigidCohomology §RD.1.63; Mathlib `PowerSeries.exp
   `K` and preserving every `C(i)_p`;
 - **the fixed field**: `C(N)_p^{Γ_K} = K`, and so `C(i)_p^{Γ_K} = K(i)` for every `i`.
   [Abrashkin 2007, §3.1, p. 688] states it as well known and cites [Hyodo 1986] without a
-  locator; Hyodo's paper was not read here, so the statement and its hypotheses are taken from
-  [Abrashkin 2007] unverified. A proof route is Ax's estimate on Galois conjugates [Ax 1970],
-  which uses only completeness and characteristic `0`; Ax was not read either, and the route is
-  part of the target;
+  locator; the statement and its hypotheses are taken from [Abrashkin 2007] and are unverified
+  against [Hyodo 1986]. A proof route is Ax's estimate on Galois conjugates [Ax 1970], which uses
+  only completeness and characteristic `0`; the route is unverified against [Ax 1970] and is part
+  of the target;
 - the **category `LF_p(N)`**, built the same way from `L_p = 𝔽_p((t_N))⋯((t_1))` with
   `L_p(0) = 𝔽_p`, and `C(N)_p^{Γ_K} = R(K)`, the radical closure of `K` (the completion of its
   maximal purely inseparable extension), with `C(i)_p^{Γ_K} = R(K(i))`. The route is the same,
@@ -399,13 +404,13 @@ targets:
   (from Theorem 1 by induction on `N`, with 1.1 (c)). [Abrashkin 2007, Prop. 3.1] asserts a
   separable `E'` for every `E`; the field of the first Check of 1.3 is a counterexample in
   `LF_p(3)`;
-- the **vector ramification index** `ē(M/L) = (e_1, …, e_N)`,
-  `e_r = [M(r) : L(r)M(r − 1)]`, and `e_N = 1` iff `M = L·M(N − 1)`. [Abrashkin 2007, §3.2 (a),
-  p. 689] writes `e_r = [M(r) : L(r)]/[M(r − 1) : L(r − 1)] = [M(r) : L(r)M(r − 1)]`; the two
-  agree when `L(r)` and `M(r − 1)` are linearly disjoint over `L(r − 1)`, as for separable `M/L`,
-  since `L(r − 1)` is algebraically closed in `L(r)`, but not in general: for the `K` of the
-  first Check of 1.3 and `M = K(s^{1/p})`, `e_3` is `1` in the second form and `1/p` in the
-  first;
+- the **vector ramification index** `ē(M/L) = (e_1, …, e_N) ∈ ℚ^N_{>0}`,
+  `e_r = [M(r) : L(r)]/[M(r − 1) : L(r − 1)]`, so that `ē(M/L) = ē(M/L')ē(L'/L)` coordinatewise
+  for `L ⊂ L' ⊂ M`. When `L(r)` and `M(r − 1)` are linearly disjoint over `L(r − 1)`, for instance
+  for separable `M/L` (as `L(r − 1)` is algebraically closed in `L(r)`),
+  `e_r = [M(r) : L(r)M(r − 1)]` is an integer, and then `e_N = 1` iff `M = L·M(N − 1)`.
+  [Abrashkin 2007, §3.2 (a), p. 689] writes `e_r = [M(r) : L(r)]/[M(r − 1) : L(r − 1)] =
+  [M(r) : L(r)M(r − 1)]`; the second form is not multiplicative in general;
 - the **canonical `N`-valuation** `v_L`: for standard `L` as in the conventions; otherwise
   `v_L = ē(L_1/L)^{−1}v_{L_1}` for a standard finite `L_1/L`, independent of `L_1`; it extends
   uniquely to algebraic extensions, and `v_{L'} = ē(L'/L)v_L` for finite `L'/L`.
@@ -417,6 +422,11 @@ targets:
 - For `N = 1`, `ē(M/L) = e(M/L)` and `v_L` is the normalized valuation.
 - For `L = 𝔽_p((t_2))((t_1))` and `M = L(t_2^{1/p})` (purely inseparable), `M(1) = L(1)` and
   `e_2 = p`, while the classical first ramification index of `M/L` is `1`.
+- With `K_0 ⊂ K` of the first Check of 1.3 and `M = K(s^{1/p}) = 𝔽_p((u))((s^{1/p}))((t^{1/p}))`:
+  `ē(K/K_0) = (1, 1, p)`, `ē(M/K) = (p, p, 1/p)` and `ē(M/K_0) = (p, p, 1)`, and
+  `v_M = ē(M/K_0)v_{K_0}` gives `v_M(u) = (0, 0, 1)`, as the parameters of `M` require. The
+  compositum form would give `ē(M/K) = (p, p, 1)`, which is not multiplicative here and would
+  give `v_M(u) = (0, 0, p)`.
 
 ### 2.3 The ramification filtration
 
@@ -509,8 +519,8 @@ from [Abrashkin 2002]; the routes below are from the definitions of 2.3. The tar
   `j = (a, b) ∈ J_2`, `a > 0`; [Abrashkin 2004, §2.2] states this without proof. A filtered
   isomorphism `Γ_E ≅ Γ_{E'}` of fields with standard F-structures induces an isomorphism
   `Γ_{E^{(1)}} ≅ Γ_{E'^{(1)}}` that is filtered for the classical upper filtrations; this is the
-  form [Abrashkin 2003, proof of Prop. 5.2] uses, citing [Abrashkin 2002, Prop. 10], which was
-  not read here. The target includes proofs of both from the definitions of 2.3;
+  form [Abrashkin 2003, proof of Prop. 5.2] uses, citing [Abrashkin 2002, Prop. 10]
+  (unverified). The target includes proofs of both from the definitions of 2.3;
 - **functoriality** [Abrashkin 2007, §§9.2–9.3]: an isomorphism `f` in `LF(N)` with
   `f(K) = K'` satisfies `f^*(Γ_K^{(j)}) = Γ_{K'}^{(j)}` for all `j`.
 
@@ -649,9 +659,9 @@ It does not own:
   EtaleDualityAndPerverseSheavesPartII §1.3.
 - O. Hyodo, *On the Hodge–Tate decomposition in the imperfect residue field case*, J. Reine
   Angew. Math. **365** (1986), 97–113 — the fixed field of 2.1, as [Abrashkin 2007, §3.1] cites
-  it; not read here.
+  it; unverified, statement taken from [Abrashkin 2007, §3.1].
 - J. Ax, *Zeros of polynomials over local fields — the Galois action*, J. Algebra **15** (1970),
-  417–428 — the proof route of 2.1; not read here.
+  417–428 — the proof route of 2.1; unverified.
 - I. Zhukov, *Higher dimensional local fields*, in *Invitation to higher local fields*, Geom.
   Topol. Monogr. **3** (2000), 5–18 — the P-topology, through HigherLocalClassFieldTheoryFesenko.
 - I. Zhukov, *On ramification theory in the case of an imperfect residue field*, Mat. Sb. **194**
