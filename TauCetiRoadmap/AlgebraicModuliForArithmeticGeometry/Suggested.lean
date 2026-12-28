@@ -163,9 +163,10 @@ def TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry.ProjectiveParameterSpace
     TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry.ProjectiveParameterSpaces.IsRegularAt L
       ((CategoryTheory.ihom M).obj (CategoryTheory.MonoidalCategoryStruct.tensorUnit X.Modules)) b
 
-/-- **Uniform regularity: generation** (README §1.8(b)). Let `X` be proper over a Noetherian ring
-and `L` an ample line bundle on `X`. There is `C ≥ 0` such that, for every coherent `𝒪_X`-module
-`M` that is `L`-regular at `b`, the twist `M ⊗ L^t` is globally generated for every `t ≥ b + C`. -/
+/-- **Regularity for an ample line bundle: generation** (README §1.8(b)). Let `X` be proper over a
+Noetherian ring and `L` an ample line bundle on `X`. There is `C ≥ 0` such that, for every coherent
+`𝒪_X`-module `M` that is `L`-regular at `b`, the twist `M ⊗ L^t` is globally generated for every
+`t ≥ b + C`. -/
 theorem TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry.ProjectiveParameterSpaces.exists_generatingSections_of_isRegularAt.{u}
     {R : Type u} [CommRing R] [IsNoetherianRing R]
     {X : AlgebraicGeometry.Scheme.{u}} (π : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of R))
@@ -178,10 +179,10 @@ theorem TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry.ProjectiveParameterS
           (CategoryTheory.MonoidalCategoryStruct.tensorObj M (L.tensorZPow t).obj)) := by
   sorry
 
-/-- **Uniform regularity: the tensor rule** (README §1.8(c)). Let `X` be proper over a Noetherian
-ring and `L` an ample line bundle on `X`. There is `C ≥ 0` such that, for every finite locally
-free `M` that is `L`-regular at `a` and every coherent `N` that is `L`-regular at `b`, the tensor
-product `M ⊗ N` is `L`-regular at `a + b + C`. -/
+/-- **Regularity for an ample line bundle: the tensor rule** (README §1.8(c)). Let `X` be proper
+over a Noetherian ring and `L` an ample line bundle on `X`. There is `C ≥ 0` such that, for every
+finite locally free `M` that is `L`-regular at `a` and every coherent `N` that is `L`-regular at
+`b`, the tensor product `M ⊗ N` is `L`-regular at `a + b + C`. -/
 theorem TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry.ProjectiveParameterSpaces.exists_isRegularAt_tensor.{u}
     {R : Type u} [CommRing R] [IsNoetherianRing R]
     {X : AlgebraicGeometry.Scheme.{u}} (π : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of R))
@@ -197,10 +198,11 @@ theorem TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry.ProjectiveParameterS
             L (CategoryTheory.MonoidalCategoryStruct.tensorObj M N) (a + b + C) := by
   sorry
 
-/-- **Uniform regularity: the pull-back rule** (README §1.8(d)). Let `X` and `Y` be proper over
-Noetherian rings, with ample line bundles `L` on `X` and `K` on `Y`. There is `C ≥ 0` such that,
-for every morphism `g : Y ⟶ X` and every `q > 0` with `g^*L ≅ K^q`, and every finite locally free
-`M` on `X` that is `L`-regular at `b`, the pull-back `g^*M` is `K`-regular at `q·(b + C)`. -/
+/-- **Regularity for an ample line bundle: the pull-back rule** (README §1.8(d)). Let `X` and `Y` be
+proper over Noetherian rings, with ample line bundles `L` on `X` and `K` on `Y`. There is `C ≥ 0`
+such that, for every morphism `g : Y ⟶ X` and every `q > 0` with `g^*L ≅ K^q`, and every finite
+locally free `M` on `X` that is `L`-regular at `b`, the pull-back `g^*M` is `K`-regular at
+`q·(b + C)`. -/
 theorem TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry.ProjectiveParameterSpaces.exists_isRegularAt_pullback.{u}
     {R S : Type u} [CommRing R] [IsNoetherianRing R] [CommRing S] [IsNoetherianRing S]
     {X Y : AlgebraicGeometry.Scheme.{u}}
@@ -220,10 +222,10 @@ theorem TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry.ProjectiveParameterS
             K ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M) (q * (b + C)) := by
   sorry
 
-/-- **Uniform regularity: the push rule** (README §1.8(e)). Let `f : X ⟶ Y` be finite and flat,
-`Y` proper over a Noetherian ring with an ample line bundle `K`, and `L` a line bundle on `X` with
-`f^*K ≅ L^r`, `r > 0`. There is `C ≥ 0` such that, for every finite locally free `M` on `X` with
-bound `r·d` for `L`, the direct image `f_*M` has bound `d + C` for `K`. -/
+/-- **Regularity for an ample line bundle: the push rule** (README §1.8(e)). Let `f : X ⟶ Y` be
+finite and flat, `Y` proper over a Noetherian ring with an ample line bundle `K`, and `L` a line
+bundle on `X` with `f^*K ≅ L^r`, `r > 0`. There is `C ≥ 0` such that, for every finite locally free
+`M` on `X` with bound `r·d` for `L`, the direct image `f_*M` has bound `d + C` for `K`. -/
 theorem TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry.ProjectiveParameterSpaces.exists_hasBound_pushforward.{u}
     {R : Type u} [CommRing R] [IsNoetherianRing R]
     {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsFinite f]
@@ -242,10 +244,10 @@ theorem TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry.ProjectiveParameterS
             K ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj M) (d + C) := by
   sorry
 
-/-- **Uniform regularity: iterates of a finite flat endomorphism** (README §1.8(e)). Let `X` be
-proper over a Noetherian ring, `L` an ample line bundle on `X`, and `Q : X ⟶ X` finite and flat
-with `Q^*L ≅ L^q`, `q ≥ 2`. There is one `C ≥ 0` such that, for every `n`, every finite locally
-free `M` with bound `q^n·d` for `L` has direct image `(Q^n)_*M` of bound `d + C`. -/
+/-- **Regularity for an ample line bundle: iterates of a finite flat endomorphism** (README
+§1.8(e)). Let `X` be proper over a Noetherian ring, `L` an ample line bundle on `X`, and `Q : X ⟶ X`
+finite and flat with `Q^*L ≅ L^q`, `q ≥ 2`. There is one `C ≥ 0` such that, for every `n`, every
+finite locally free `M` with bound `q^n·d` for `L` has direct image `(Q^n)_*M` of bound `d + C`. -/
 theorem TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry.ProjectiveParameterSpaces.exists_hasBound_pushforward_iterate.{u}
     {R : Type u} [CommRing R] [IsNoetherianRing R]
     {X : AlgebraicGeometry.Scheme.{u}} (π : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of R))
