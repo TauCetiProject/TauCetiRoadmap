@@ -638,13 +638,13 @@ finite locally free, and SchemeAndStackFoundations §3.8 gives `Ω¹_(G/S)` as t
 along the structure map. `Ω¹` commutes with base change (StableReduction §0.1), and so do the
 pull-back of a finite locally free sheaf and its dual. Over an affine `S` and for `G = Spec H` affine,
 Tau Ceti has this base change for the dual of the cotangent space of `H` at the unit when that space
-is finite projective (`Derivation.tangentScalarExtensionEquiv`). The coherent cohomology of a proper
+is finite projective (`Derivation.cotangentDualBaseChangeEquiv`). The coherent cohomology of a proper
 `k`-scheme is finite-dimensional (SchemeAndStackFoundations §2.6) and vanishes above its dimension
 (SchemeAndStackFoundations §2.5). AbelianSchemesAndArithmeticModuli §A1.3 states the case of abelian
 schemes, and 1.11 the case of Néron models with étale base change.
 *Needs:* 1.11; SchemeAndStackFoundations §§0.8, 2.5, 2.6 and 3.8; StableReduction §0.1; Mathlib
 `KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale`; Tau Ceti
-`Derivation.tangentScalarExtensionEquiv`.
+`Derivation.cotangentDualBaseChangeEquiv`.
 
 **Checks.**
 
@@ -4769,11 +4769,11 @@ Chevalley construction, with the stated perfect-field hypothesis.
 `TauCeti.Excellence.RegularAlgebraMap`, in
 `TauCeti/RingTheory/RegularLocalRing/RegularAlgebraMap/Basic.lean`, is the class of flat algebras
 whose fibre over every prime of the base is geometrically regular over its residue field; 1.12 takes
-its local map to a discrete valuation ring in this class. `Derivation.tangentScalarExtensionEquiv`, in
-`TauCeti/Algebra/AlgebraicGroup/Tangent/Cotangent.lean`, needs a bialgebra `H` over `R` whose
-cotangent space `I/I²` at the counit is finite projective; for an `R`-algebra `B` it identifies
-`B ⊗_R Hom_R(I/I², R)` with the `B`-valued derivations of `H` at the counit, linearly over `B`.
-Section 1.13 uses it for an affine group over an affine base.
+its local map to a discrete valuation ring in this class. `Derivation.cotangentDualBaseChangeEquiv`, in
+`TauCeti/Algebra/AlgebraicGroup/Tangent/Lie/BaseChange.lean`, needs a commutative bialgebra `H` over
+`R` whose cotangent space `I/I²` at the counit is finite projective; for a commutative `R`-algebra `S`
+it identifies `S ⊗_R Hom_R(I/I², R)` with the `S`-dual of the cotangent space of `S ⊗_R H` over `S`
+at its counit, linearly over `S`. Section 1.13 uses it for an affine group over an affine base.
 
 `Representation.exists_ne_zero_apply_eq_self_of_forall_pow_eq_one` in
 `TauCeti/RepresentationTheory/PGroupInvariants.lean` supplies the nonzero invariant vector
