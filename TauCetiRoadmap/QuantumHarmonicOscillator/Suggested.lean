@@ -2,6 +2,7 @@ import Mathlib
 import TauCeti.Analysis.SpecialFunctions.Hermite.Function.Lp
 import TauCeti.Analysis.SpecialFunctions.Hermite.Function.Schwartz.Basic
 import TauCeti.Analysis.OperatorIdeal.Nuclear.Basic
+import TauCeti.Probability.OrnsteinUhlenbeck.Basic
 
 /-!
 # The quantum harmonic oscillator: target signatures
@@ -18,10 +19,11 @@ The Hamiltonian is `H = ½(P² + Q²) = N + ½`, with `Q = x` and `P = -i d/dx`,
 `TauCeti.hermiteFunctionLp ℂ n` is the class of the `n`-th one in complex `L²(ℝ)`. The operators
 `e^{-tH}` and `e^{-itH}` enter through their action on this Hilbert basis: a bounded operator `T`
 with `T hₙ = e^{-t(n+½)} hₙ` for every `n` (which determines `T`), and likewise for the unitary
-group. The common invariant domains of the Rellich–Dixmier theorem are copied verbatim from
-UnboundedOperators (README §5.3), and the Ornstein–Uhlenbeck kernel, semigroup and Mehler kernel
-from OrnsteinUhlenbeckSemigroup (README 1.1–1.2), because a roadmap's file does not import
-another roadmap's module.
+group. The Ornstein–Uhlenbeck semigroup is Tau Ceti's `TauCeti.Probability.ouSemigroup` on
+`EuclideanSpace ℝ (Fin 1)`. The common invariant domains of the Rellich–Dixmier theorem are
+copied verbatim from UnboundedOperators (README §5.3), and the Mehler kernel from
+OrnsteinUhlenbeckSemigroup (README 1.2), because a roadmap's file does not import another
+roadmap's module.
 -/
 
 noncomputable section
@@ -133,28 +135,11 @@ abbrev L2 : Type := Lp ℂ 2 (volume : Measure ℝ)
 
 section OrnsteinUhlenbeck
 
-open ProbabilityTheory
 open scoped RealInnerProductSpace
 
 variable {d : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
-
-/-- 3.1 The variance-preserving noising kernel `x ↦ N(√a • x, 1 - a)` (copied verbatim from
-DenoisingDiffusion 2.1, through OrnsteinUhlenbeckSemigroup 1.1). -/
-def noiseKernel (a : ℝ) : Kernel E E :=
-  (Kernel.id ×ₖ Kernel.const E (stdGaussian E)).map (fun p ↦ √a • p.1 + √(1 - a) • p.2)
-
-/-- 3.1 The Ornstein–Uhlenbeck kernel at time `t`, the noising kernel at signal level
-`exp (-2 t)`: for `t ≥ 0` it is `x ↦ N(e^{-t} x, 1 - e^{-2t})` (copied verbatim from
-OrnsteinUhlenbeckSemigroup 1.1). -/
-def ouKernel (t : ℝ) : Kernel E E :=
-  noiseKernel (Real.exp (-2 * t))
-
-/-- 3.1 The Ornstein–Uhlenbeck semigroup on functions, `P_t f x = ∫ f d(ouKernel t x)` (copied
-verbatim from OrnsteinUhlenbeckSemigroup 1.1). -/
-def ouSemigroup (t : ℝ) (f : E → ℝ) (x : E) : ℝ :=
-  ∫ y, f y ∂(ouKernel t x)
 
 /-- 3.2 Mehler's kernel: with `ρ = e^{-t}`,
 `(1 - ρ²)^{-d/2} exp (-(ρ² ‖x‖² - 2 ρ ⟪x, y⟫ + ρ² ‖y‖²) / (2 (1 - ρ²)))` (copied verbatim from
@@ -181,7 +166,7 @@ theorem hasSum_groundStateTransform_ouSemigroup {t : ℝ} (ht : 0 ≤ t)
     {g : EuclideanSpace ℝ (Fin 1) → ℝ}
     (hg : MemLp g 2 (ProbabilityTheory.stdGaussian (EuclideanSpace ℝ (Fin 1)))) :
     ∃ (hW : MemLp (groundStateTransform g) 2 volume)
-      (hWt : MemLp (groundStateTransform (ouSemigroup t g)) 2 volume),
+      (hWt : MemLp (groundStateTransform (TauCeti.Probability.ouSemigroup t g)) 2 volume),
       eLpNorm (groundStateTransform g) 2 volume =
           eLpNorm g 2 (ProbabilityTheory.stdGaussian (EuclideanSpace ℝ (Fin 1))) ∧
         HasSum (fun n : ℕ => ((Real.exp (-(n * t)) : ℝ) : ℂ) •

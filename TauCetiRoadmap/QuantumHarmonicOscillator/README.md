@@ -24,8 +24,9 @@ For `t > 0` the operator `e^{−tH}`, characterised by `e^{−tH} hₙ = e^{−t
 operator with Mehler's kernel `(2π sinh t)^{−1/2} exp(−((x² + y²) cosh t − 2xy)/(2 sinh t))`. It
 is trace class, and its trace norm and the integral of its kernel over the diagonal both equal
 `1/(2 sinh(t/2))`, the partition function. Up to the factor `e^{t/2}`, the same operator is the
-Ornstein–Uhlenbeck semigroup transported to `L²(ℝ)` by the ground-state transform. For `0 < t < π` the unitary `e^{−itH}` is
-given on integrable square-integrable functions by Mehler's kernel
+Ornstein–Uhlenbeck semigroup transported to `L²(ℝ)` by the ground-state transform. For
+`0 < t < π` the unitary `e^{−itH}` is given on integrable square-integrable functions by Mehler's
+kernel
 `e^{−iπ/4}(2π sin t)^{−1/2} exp(i((x² + y²) cos t − 2xy)/(2 sin t))`. Finally `e^{−itH}` maps
 Schwartz space into itself and rotates position and momentum exactly:
 `e^{itH} Q e^{−itH} = Q cos t + P sin t` there.
@@ -181,11 +182,12 @@ the pair `(P, Q)`, even for irreducible pairs of self-adjoint operators: on `L²
 momentum `−i d/dx` with periodic boundary condition and the bounded `Q = x` satisfy it on
 `C_c^∞(0, 1)`. Rellich (1946) proved uniqueness when `P² + Q²` restricted to the domain is
 decomposable, a stronger hypothesis; Dixmier (1958) showed that essential self-adjointness of
-`P² + Q²` on the domain suffices (Dixmier, p. 264, describes both). The theorem is meant for uniqueness arguments where only the commutation relation on a
-domain is known (the Weyl form, consumed by QuantumFoundations §6.6 through
-MetaplecticAutomorphicForms §1.2, needs the unitary groups instead). The common invariant domain is
-UnboundedOperators' `CommonInvariantDomain` (§5.3), with its `CommonInvariantDomain.action` and
-`CommonInvariantDomain.restricted`, copied verbatim; operator `0` is `P` and operator `1` is `Q`.
+`P² + Q²` on the domain suffices (Dixmier, p. 264, describes both). The theorem is meant for
+uniqueness arguments where only the commutation relation on a domain is known (the Weyl form,
+consumed by QuantumFoundations §6.6 through MetaplecticAutomorphicForms §1.2, needs the unitary
+groups instead). The common invariant domain is UnboundedOperators' `CommonInvariantDomain` (§5.3),
+with its `CommonInvariantDomain.action` and `CommonInvariantDomain.restricted`, copied verbatim;
+operator `0` is `P` and operator `1` is `Q`.
 
 ### 2.1 The theorem
 
@@ -230,8 +232,8 @@ Route (following Dixmier, pp. 265–267, for the first two steps).
    `ℝ ∖ (2j − 1, 2j + 1)` is `H`, and SA-E10 puts `2j` in the resolvent set, a contradiction. On
    `range E({2j})` the restriction of `T*T` (SA-E09, self-adjoint) has quadratic form `2j‖x‖²`
    (SA-E13 with `β = α = 2j`), so this restriction minus `2j` is symmetric with zero quadratic form,
-   hence zero on its domain (polarization), and, being closed and densely defined in `range E({2j})`,
-   it is defined on all of it: `range E({2j}) ⊆ ker(T*T − 2j)`. Since
+   hence zero on its domain (polarization), and, being closed and densely defined in
+   `range E({2j})`, it is defined on all of it: `range E({2j}) ⊆ ker(T*T − 2j)`. Since
    `E(σ) = 1` (SA-E08) and `σ` is countable, `H` is the Hilbert sum of the `range E({2j})`; as
    eigenvectors of a self-adjoint operator for distinct eigenvalues are orthogonal, `ker(T*T − 2j)`
    is orthogonal to every `range E({2i})`, `i ≠ j`, and so equals `range E({2j})`. Thus `H` is the
@@ -256,10 +258,13 @@ Route (following Dixmier, pp. 265–267, for the first two steps).
    displayed formulas.
 5. Self-adjointness. Let `X₀` be the span of the `e(k, n)`. It is dense, contained in the domains of
    `P̄`, `Q̄`, invariant under both by step 4, and `P̄`, `Q̄` are symmetric on it (closures of
-   symmetric operators). So `(P̄, Q̄)` with carrier `X₀` is a `CommonInvariantDomain`. Every word of
-   length `m` in `P̄`, `Q̄` maps the span of `e(·, j)`, `j ≤ L`, into the span of `j ≤ L + 1` with
-   norm at most `√(2(L + 1))`, so it maps `e(k, n)` to a vector of norm at most
-   `2^(m/2) √((n + m)!/n!) ≤ 2^(n/2) 2ᵐ m!` (using `(n + m)!/(n! m!) ≤ 2^(n+m)`). Summing over the
+   symmetric operators). So `(P̄, Q̄)` with carrier `X₀` is a `CommonInvariantDomain`. Each of `P̄`
+   and `Q̄` maps the span of `e(·, j)`, `j ≤ L`, into the span of `j ≤ L + 1` with norm at most
+   `√(2(L + 1))`: by the displayed formulas it is the sum of a lowering and a raising part, each of
+   norm at most `√((L + 1)/2)` there. Applying this to the letters one at a time, a word of length
+   `m` maps `e(k, n)` into the span of `j ≤ n + m`, to a vector of norm at most
+   `∏_(i<m) √(2(n + i + 1)) = 2^(m/2) √((n + m)!/n!) ≤ 2^(n/2) 2ᵐ m!` (using
+   `(n + m)!/(n! m!) ≤ 2^(n+m)`). Summing over the
    finitely many basis vectors of an `x ∈ X₀` gives the mixed-word bound with `R = 2` and a constant
    `C > 0` depending on `x`. UnboundedOperators' `nelson_essential_selfAdjoint` (§5.3) makes the
    closures of `P̄|X₀` and `Q̄|X₀` self-adjoint. `P̄` is a symmetric extension of the self-adjoint
@@ -267,10 +272,10 @@ Route (following Dixmier, pp. 265–267, for the first two steps).
 
 *Needs:* 1.2; UnboundedOperators §5.3 (`CommonInvariantDomain`, `nelson_essential_selfAdjoint`);
 VonNeumannAlgebras V10.ClosedOperators (self-adjointness of `T*T` and `TT*`, polar decomposition of
-a closed densely defined operator); Teschl, Theorem 8.6, pp. 214–215 (step 2); SelfAdjointSpectralTheory
-SA-E01, SA-E03, SA-E08, SA-E09, SA-E10, SA-E13 (spectral measure and projections, support on the
-spectrum, spectral restriction, gap resolvent, form bounds); Mathlib `LinearPMap.closure`,
-`LinearPMap.adjoint`, `IsSelfAdjoint`, `HilbertBasis`, `exists_hilbertBasis`.
+a closed densely defined operator); Teschl, Theorem 8.6, pp. 214–215 (step 2);
+SelfAdjointSpectralTheory SA-E01, SA-E03, SA-E08, SA-E09, SA-E10, SA-E13 (spectral measure and
+projections, support on the spectrum, spectral restriction, gap resolvent, form bounds); Mathlib
+`LinearPMap.closure`, `LinearPMap.adjoint`, `IsSelfAdjoint`, `HilbertBasis`, `exists_hilbertBasis`.
 
 **Checks.**
 
@@ -311,8 +316,11 @@ This layer identifies `e^{−tH}` as an integral operator and computes its trace
 consumers that need the oscillator's heat kernel or partition function as a closed formula (heat
 kernel bounds, the trace formula, the thermal state of a mode) and for passing between the
 Gaussian picture of OrnsteinUhlenbeckSemigroup and the Lebesgue picture of `L²(ℝ)`. The
-Ornstein–Uhlenbeck objects `noiseKernel`, `ouKernel`, `ouSemigroup` and `mehlerKernel` are copied
-verbatim from OrnsteinUhlenbeckSemigroup (1.1–1.2), at dimension `d = 1` in the statements.
+Ornstein–Uhlenbeck kernel and semigroup are Tau Ceti's `TauCeti.Probability.ouKernel` and
+`TauCeti.Probability.ouSemigroup` on `EuclideanSpace ℝ (Fin 1)`, written `P_t`; they are the
+objects of OrnsteinUhlenbeckSemigroup §1.1 (its definitions coincide with them by definition).
+Mehler's kernel `mehlerKernel` is copied verbatim from OrnsteinUhlenbeckSemigroup §1.2, at
+dimension `d = 1` in the statements.
 
 ### 3.1 The Ornstein–Uhlenbeck semigroup and the oscillator
 
@@ -333,8 +341,9 @@ Route. (i) `x ↦ (x 0)` is measure preserving from `γ` to `gaussianReal 0 1`
 `TauCeti.weightL2Isometry` for the Gaussian density followed by the unitary dilation by `√2`. (ii)
 `W(Heₙ/√(n!)) = hₙ`, directly from the definition of `TauCeti.hermiteFunction`. (iii)
 OrnsteinUhlenbeckSemigroup's `TauCetiRoadmap.OrnsteinUhlenbeckSemigroup.ouSemigroup_hermiteProd` at
-`d = 1` gives `P_t Heₙ = e^{−nt} Heₙ` for `t ≥ 0`. (iv) Its `eLpNorm_ouSemigroup_le` at `p = q = 2`
-(allowed: `2 − 1 ≤ e^{2t}(2 − 1)`) makes `P_t` a contraction of `L²(γ)`; `P_t g` is defined at every
+`d = 1` gives `P_t Heₙ = e^{−nt} Heₙ` for `t ≥ 0`. (iv) Tau Ceti's
+`TauCeti.Probability.eLpNorm_ouSemigroup_le_eLpNorm` at `p = 2` (for `t ≥ 0`) makes `P_t` a
+contraction of `L²(γ)`; `P_t g` is defined at every
 point (for `t > 0`, `TauCetiRoadmap.OrnsteinUhlenbeckSemigroup.ouKernel_eq_withDensity` gives the
 kernel a density in `L²(γ)`, so `g` is integrable against it by Cauchy–Schwarz; for `t = 0` the
 kernel is the point mass at `x`), and `P_t` is linear on `L²(γ)`. (v) Tau Ceti's
@@ -342,22 +351,26 @@ kernel is the point mass at `x`), and `P_t` is linear on `L²(γ)`. (v) Tau Ceti
 continuity of `P_t` gives `P_t g = Σ e^{−nt} bₙ Heₙ/√(n!)`, and applying the isometry `W` with (ii),
 `W(P_t g) = Σ e^{−nt} bₙ hₙ` with `bₙ = ⟪hₙ, W g⟫`.
 
-*Needs:* OrnsteinUhlenbeckSemigroup 1.1 (`ouKernel`, `ouSemigroup`), 1.2
-(`TauCetiRoadmap.OrnsteinUhlenbeckSemigroup.ouKernel_eq_withDensity`), 2.4
-(`TauCetiRoadmap.OrnsteinUhlenbeckSemigroup.ouSemigroup_hermiteProd`), 3.3
-(`eLpNorm_ouSemigroup_le`); Tau Ceti `TauCeti.gaussianHermiteHilbertBasis`,
+*Needs:* OrnsteinUhlenbeckSemigroup §1.2
+(`TauCetiRoadmap.OrnsteinUhlenbeckSemigroup.ouKernel_eq_withDensity`),
+OrnsteinUhlenbeckSemigroup §2.4
+(`TauCetiRoadmap.OrnsteinUhlenbeckSemigroup.ouSemigroup_hermiteProd`); Tau Ceti
+`TauCeti.Probability.ouKernel`, `TauCeti.Probability.ouSemigroup`,
+`TauCeti.Probability.eLpNorm_ouSemigroup_le_eLpNorm`, `TauCeti.gaussianHermiteHilbertBasis`,
 `TauCeti.hermiteFunctionLp`, `TauCeti.weightL2Isometry`; Mathlib
 `ProbabilityTheory.measurePreserving_eval_multivariateGaussian`,
 `ProbabilityTheory.multivariateGaussian_zero_one`.
 
 **Checks.**
 
-- `W(Heₙ/√(n!)) = hₙ` and `‖W Heₙ‖₂² = ‖Heₙ‖²_(L²(γ)) = n!`; a transform without the dilation by `√2` sends `He₂` to a multiple of
-  `(x² − 1) e^{−x²/2}`, which is not proportional to `h₂`, a multiple of `(2x² − 1) e^{−x²/2}`.
+- `W(Heₙ/√(n!)) = hₙ` and `‖W Heₙ‖₂² = ‖Heₙ‖²_(L²(γ)) = n!`; a transform without the dilation
+  by `√2` sends `He₂` to a multiple of `(x² − 1) e^{−x²/2}`, which is not proportional to `h₂`, a
+  multiple of `(2x² − 1) e^{−x²/2}`.
 - Eigenvalue bookkeeping: `e^{−t(n+½)} = e^{−t/2} e^{−nt}`, so the right side is
   `e^{t/2} e^{−tH} W g`; the generator relation `W(L g) = −(H − ½) W g` for `L g = g″ − u g′` holds
   pointwise for `C²` functions.
-- `t ≥ 0` is needed: for `t = −1` the copied kernel is the point mass at `e·x`, and
+- `t ≥ 0` is needed: for `t = −1` the noise level `1 − e²` is negative, its real square root is
+  `0`, so the kernel at `x` is the point mass at `e·x`, and
   `P_(−1) He₂ (x) = e² x² − 1` while `e² He₂(x) = e² x² − e²`.
 
 ### 3.2 Mehler's heat kernel and the partition function
@@ -382,9 +395,10 @@ Route. The last clause is algebra: with `ρ = e^{−t}`, `sinh t = (ρ⁻¹ − 
 `K_t(x, ·)` is a Gaussian in `y`, hence in `L²`, so the integral converges absolutely for `f ∈ L2`.
 Both sides are complex-linear in `f`, so take `f` real-valued and put
 `g(u) = π^{1/4} e^{u²/4} f(u/√2)` on the one-dimensional Euclidean space, so that `W g = f` and
-`g ∈ L²(γ)` by the change of variables (i) of 3.1's route, which holds for every measurable `g`. By `TauCetiRoadmap.OrnsteinUhlenbeckSemigroup.ouKernel_eq_withDensity` (`t > 0`)
-and Mathlib's `integral_withDensity_eq_integral_smul`, `P_t g(v) = ∫ g(w) M_t(v, w) dγ(w)`; the
-substitution `w = √2 y` (`dγ(w) = π^{−1/2} e^{−y²} dy`) and the last clause give
+`g ∈ L²(γ)` by the change of variables (i) of 3.1's route, which holds for every measurable `g`.
+By `TauCetiRoadmap.OrnsteinUhlenbeckSemigroup.ouKernel_eq_withDensity` (`t > 0`) and Mathlib's
+`integral_withDensity_eq_integral_smul`, `P_t g(v) = ∫ g(w) M_t(v, w) dγ(w)`; the substitution
+`w = √2 y` (`dγ(w) = π^{−1/2} e^{−y²} dy`) and the last clause give
 `W(P_t g)(x) = e^{t/2} ∫ K_t(x, y) f(y) dy`. By 3.1 the left side is `e^{t/2} T f` in `L2`. For the
 trace: `T` agrees on the basis `TauCeti.hermiteHilbertBasis ℂ` with the conjugate of
 `lp.diagonalCLM d`, `dₙ = e^{−t(n+½)}`, by the coordinate isometry, so the two bounded operators are
@@ -395,7 +409,7 @@ with decreasing `|dₙ|` are `|dₙ|` (`lp.singularValue_diagonalCLM`); so
 `K_t(x, x) = ρ^{1/2}(π(1 − ρ²))^{−1/2} e^{−x²(1−ρ)/(1+ρ)}`, whose integral is `ρ^{1/2}/(1 − ρ)`, the
 same number.
 
-*Needs:* 3.1; OrnsteinUhlenbeckSemigroup 1.2 (`mehlerKernel`,
+*Needs:* 3.1; OrnsteinUhlenbeckSemigroup §1.2 (`mehlerKernel`,
 `TauCetiRoadmap.OrnsteinUhlenbeckSemigroup.ouKernel_eq_withDensity`); Tau Ceti
 `TauCeti.hermiteHilbertBasis`, `lp.diagonalCLM`, `lp.singularValue_diagonalCLM`,
 `ContinuousLinearMap.singularValue_comp_linearIsometryEquiv`, `ContinuousLinearMap.nuclearENorm`;
@@ -423,8 +437,9 @@ Mathlib `integral_withDensity_eq_integral_smul`, `integral_gaussian`.
 
 ### Dependencies
 
-3.1 needs OrnsteinUhlenbeckSemigroup Layers 1–3 (the cited declarations) and Tau Ceti's Gaussian
-Hermite basis; 3.2 needs 3.1, OrnsteinUhlenbeckSemigroup 1.2 and Tau Ceti's trace-class gauge.
+3.1 needs OrnsteinUhlenbeckSemigroup §§1.2 and 2.4, Tau Ceti's Ornstein–Uhlenbeck semigroup and
+its Gaussian Hermite basis; 3.2 needs 3.1, OrnsteinUhlenbeckSemigroup §1.2 and Tau Ceti's
+trace-class gauge.
 
 ## Layer 4: the unitary group
 
@@ -511,9 +526,9 @@ Route. For `|z| < 1` DLMF 18.18.28, multiplied by `π^{−1/2} e^{−(x²+y²)/2
 `Σ zⁿ hₙ(x) hₙ(y) = (π(1 − z²))^{−1/2} exp((2xyz − (x² + y²) z²)/(1 − z²) − (x² + y²)/2)`, with the
 principal square root (`Re(1 − z²) > 0` on the disc). Take `z = e^{−(ε + it)}`, `ε > 0`, and call
 `K_ε(x, y)` the right side times `e^{−(ε+it)/2}`. (a) The series converges absolutely: at the
-point `(x, x)` with `|z|` in place of `z` its terms `|z|ⁿ hₙ(x)²` are nonnegative with finite sum, and
-Cauchy–Schwarz bounds `Σ |z|ⁿ |hₙ(x) hₙ(y)|` by the geometric mean of the sums at `(x, x)` and
-`(y, y)`. For fixed `x` it also converges in `L²(dy)` (its coefficients `zⁿ hₙ(x)` are square
+point `(x, x)` with `|z|` in place of `z` its terms `|z|ⁿ hₙ(x)²` are nonnegative with finite
+sum, and Cauchy–Schwarz bounds `Σ |z|ⁿ |hₙ(x) hₙ(y)|` by the geometric mean of the sums at `(x, x)`
+and `(y, y)`. For fixed `x` it also converges in `L²(dy)` (its coefficients `zⁿ hₙ(x)` are square
 summable), so `∫ K_ε(x, y) f(y) dy = Σ e^{−(ε+it)(n+½)} cₙ hₙ(x)` for every `x`, and the right
 side, as a function of `x`, is the `L²` sum `Σ e^{−(ε+it)(n+½)} cₙ hₙ`. (b) The real part of the
 quadratic form in the exponent is `≤ 0`: in the coordinates `(x ± y)/√2` its coefficients are
@@ -564,8 +579,8 @@ vectors over `ℝ` with Schwartz space. ThetaKernelsForUnitaryDualPairs §3.45(i
 lift of `exp(θJ)` acts in the Fock model, for `N = 1`, on the polynomials of degree `k` by
 `e^{−i(k+½)θ}`. Reaching 4.2 from these statements takes at least four steps: identify `U` with that
 operator (the Bargmann transform of 3.45(i) carries the Hermite functions to the monomials, a
-dilation converts the character `x ↦ e^{2πix}` used there to the units here, and the orientation of `J`
-fixes the sign of `t`); show that `U` preserves Schwartz space (covariance and §0.18);
+dilation converts the character `x ↦ e^{2πix}` used there to the units here, and the orientation
+of `J` fixes the sign of `t`); show that `U` preserves Schwartz space (covariance and §0.18);
 differentiate the covariance on smooth vectors to pass from the Weyl operators to `Q` and `P`;
 and convert the normalisations back. The statement here is that unbounded form for `Q = x`,
 `P = −i d/dx`, proved directly from the Hermite expansion.
@@ -582,18 +597,17 @@ and is not used.) (i) Coefficients of a Schwartz function decay rapidly.
 `N hₙ = n hₙ` (`TauCeti.hermiteFunction_oscillator`), so `(n + 1)ᵏ cₙ = ⟪hₙ, (N + 1)ᵏ ψ⟫` and
 `|cₙ| ≤ ‖(N + 1)ᵏ ψ‖₂ (n + 1)^(−k)` for every `k`. (ii) Schwartz seminorms of `hₙ` grow
 polynomially: this is `TauCeti.exists_seminorm_complexHermiteSchwartzMap_le`, the transfer of
-`TauCeti.exists_seminorm_hermiteSchwartzMap_le` (cited in 4.0) to the complex `hₙ`. (iii) Hence, with `|cₙ|` decaying faster than every power,
-`Σ e^{−it(n+½)} cₙ hₙ` converges
-absolutely in every Schwartz seminorm. Its sum `φ`, defined pointwise, is smooth with termwise
-derivatives (uniform convergence of every derivative series) and is a Schwartz function, and the
-partial sums tend to `φ` in every seminorm. As `‖g‖₂ ≤ (π/2)^(1/2) sup |(1 + x²) g(x)|`, they also
-tend to `φ` in `L2`, while they tend to `U ψ` there by `TauCeti.hasSum_hermiteFunctionLp_expansion`
-and continuity of `U`; so the class of `φ` is `U ψ`. (At `t = 0`, applied to the real and
-imaginary parts of `ψ`, steps (i)–(iii) are `hasSum_hermiteSchwartzMap_expansion` of 4.0, the
-convergence of Hermite expansions in the Schwartz topology, which ThetaKernelsForUnitaryDualPairs
-uses in the route of §3.45; for `t ≠ 0` the same steps are run with the phases
-`e^{−it(n+½)}`, of modulus `1`.) (iv) `Q` and `P` are continuous on Schwartz space, so `Q φ` and
-`P φ` are the termwise series.
+`TauCeti.exists_seminorm_hermiteSchwartzMap_le` (cited in 4.0) to the complex `hₙ`. (iii) Hence,
+with `|cₙ|` decaying faster than every power, `Σ e^{−it(n+½)} cₙ hₙ` converges absolutely in every
+Schwartz seminorm. Its sum `φ`, defined pointwise, is smooth with termwise derivatives (uniform
+convergence of every derivative series) and is a Schwartz function, and the partial sums tend to `φ`
+in every seminorm. As `‖g‖₂ ≤ (π/2)^(1/2) sup |(1 + x²) g(x)|`, they also tend to `φ` in `L2`, while
+they tend to `U ψ` there by `TauCeti.hasSum_hermiteFunctionLp_expansion` and continuity of `U`; so
+the class of `φ` is `U ψ`. (At `t = 0`, applied to the real and imaginary parts of `ψ`, steps
+(i)–(iii) are `hasSum_hermiteSchwartzMap_expansion` of 4.0, the convergence of Hermite expansions in
+the Schwartz topology, which ThetaKernelsForUnitaryDualPairs uses in the route of §3.45; for `t ≠ 0`
+the same steps are run with the phases `e^{−it(n+½)}`, of modulus `1`.) (iv) `Q` and `P` are
+continuous on Schwartz space, so `Q φ` and `P φ` are the termwise series.
 Their `hₘ`-coefficients are `√((m+1)/2) e^{−it(m+3/2)} c_(m+1) + √(m/2) e^{−it(m−½)} c_(m−1)` and
 the analogous ones for `P`. The coefficients of `cos t · Qψ + sin t · Pψ` are
 `⟪Q hₘ, ψ⟫ cos t + ⟪P hₘ, ψ⟫ sin t` (both operators are symmetric on Schwartz space), and
@@ -655,6 +669,8 @@ Already in the library or on main, and used rather than restated:
   on real Schwartz space with the commutation relation, `H hₙ = (n + ½) hₙ`, and the Fourier
   eigenrelation; the Gaussian Hermite basis of `L²(γ)`; trace-class operators through the nuclear
   gauge.
+- Tau Ceti: the Ornstein–Uhlenbeck kernel and semigroup on `EuclideanSpace ℝ ι` and its
+  contraction of `Lᵖ(γ)` (used in 3.1 and 3.2).
 - Tau Ceti: the polynomial growth of the Schwartz seminorms of the Hermite functions, in
   `𝓢(ℝ, ℝ)` and in `𝓢(ℝ, ℂ)`, and the uniform bound `hₙ(x)² ≤ 2(n + 1)` (cited in 4.0 and 4.2).
 - QuantumFoundations §9.2: the closures of the ladder operators with their domains, the closed
@@ -676,9 +692,9 @@ Not treated here: the Segal–Bargmann transform and coherent states, which
 SpecialFunctionsAffineHeisenbergGroups (§3.4) and ThetaKernelsForUnitaryDualPairs (§3.45) treat,
 and which the roadmap SegalBargmannSpaceAndCoherentStates develops, with the ladder theorem here
 instantiated on the Fock space as an Example;
-Cramér's inequality `|hₙ(x)| ≤ π^{−1/4}` (DLMF 18.14.9); Plancherel–Rotach asymptotics and the classical (arcsine) limit of `|hₙ|²`;
-multidimensional and anisotropic oscillators; anharmonic perturbations; the metaplectic
-representation.
+Cramér's inequality `|hₙ(x)| ≤ π^{−1/4}` (DLMF 18.14.9); Plancherel–Rotach asymptotics and the
+classical (arcsine) limit of `|hₙ|²`; multidimensional and anisotropic oscillators; anharmonic
+perturbations; the metaplectic representation.
 
 Related formal work. The physlib library (leanprover-community/physlib, formerly PhysLean) has a
 harmonic oscillator development on Schwartz space with eigenstates, ladder operators and a
@@ -718,6 +734,16 @@ and an occupation basis. Nothing here is taken from it.
   used in 4.2.
 - `TauCeti.twoPiHermiteFunction_def` (`.../Function/Fourier/Basic.lean`),
   `TauCeti.fourier_twoPiHermiteFunctionLp` (`.../Function/Fourier/HilbertBasis.lean`).
+- `TauCeti.Probability.noiseKernel` (`Probability/DenoisingDiffusion/NoiseKernel.lean`): at
+  signal level `a` it sends `x` to the law of `√a • x + √(1 − a) • e`, `e` standard Gaussian on
+  `EuclideanSpace ℝ ι`. `TauCeti.Probability.ouKernel` at time `t` is the noising kernel at signal
+  level `e^{−2t}`, and `TauCeti.Probability.ouSemigroup` at time `t` sends `f` to the function
+  whose value at `x` is the integral of `f` against that kernel at `x`, `0` where `f` is not
+  integrable (`Probability/OrnsteinUhlenbeck/Basic.lean`); used at `ι = Fin 1` in the statement of
+  3.1 and in the routes of 3.1 and 3.2.
+- `TauCeti.Probability.eLpNorm_ouSemigroup_le_eLpNorm` (`Probability/OrnsteinUhlenbeck/Basic.lean`):
+  for `t ≥ 0` and `1 ≤ p`, `‖P_t f‖_(Lᵖ(γ)) ≤ ‖f‖_(Lᵖ(γ))` for every `f`; used at `p = 2` in
+  3.1 (iv).
 - `TauCeti.gaussianHermiteHilbertBasis` (`Probability/Distributions/Gaussian/Hermite/Basis.lean`),
   `TauCeti.weightL2Isometry` (`MeasureTheory/Function/WeightL2Isometry.lean`).
 - `ContinuousLinearMap.nuclearENorm`, `ContinuousLinearMap.nuclearENorm_id_eq_top`
@@ -757,15 +783,17 @@ and an occupation basis. Nothing here is taken from it.
 
 ### From TauCetiRoadmap.OrnsteinUhlenbeckSemigroup
 
-- 1.1 `noiseKernel`, `ouKernel`, `ouSemigroup` and 1.2 `mehlerKernel`, copied verbatim (the first
-  itself copied from DenoisingDiffusion 2.1), on `EuclideanSpace ℝ (Fin d)` with the standard
-  Gaussian `stdGaussian`.
-- 1.2 `TauCetiRoadmap.OrnsteinUhlenbeckSemigroup.ouKernel_eq_withDensity`: for `t > 0`,
-  `ouKernel t x` is the standard Gaussian with density `mehlerKernel t x ·`; used in 3.1 (iv) and
-  3.2.
-- 2.4 `TauCetiRoadmap.OrnsteinUhlenbeckSemigroup.ouSemigroup_hermiteProd`: for `t ≥ 0`,
+- OrnsteinUhlenbeckSemigroup §1.2 `mehlerKernel`, copied verbatim, on `EuclideanSpace ℝ (Fin d)`.
+  The kernel and semigroup of its §1.1 coincide by definition with Tau Ceti's
+  `TauCeti.Probability.ouKernel` and `TauCeti.Probability.ouSemigroup` at `ι = Fin d`, so the two
+  statements below apply to the Tau Ceti objects.
+- OrnsteinUhlenbeckSemigroup §1.2
+  `TauCetiRoadmap.OrnsteinUhlenbeckSemigroup.ouKernel_eq_withDensity`: for `t > 0`,
+  the Ornstein–Uhlenbeck kernel at `t` and `x` is the standard Gaussian with density
+  `mehlerKernel t x ·`; used in 3.1 (iv) and 3.2.
+- OrnsteinUhlenbeckSemigroup §2.4
+  `TauCetiRoadmap.OrnsteinUhlenbeckSemigroup.ouSemigroup_hermiteProd`: for `t ≥ 0`,
   `P_t H_α = e^{−|α|t} H_α`; used in 3.1 (iii) at `d = 1`.
-- 3.3 `eLpNorm_ouSemigroup_le`: Nelson's hypercontractivity, used at `p = q = 2` in 3.1 (iv).
 
 ## References
 
