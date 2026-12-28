@@ -1,0 +1,7 @@
+[[section]]
+key = "QuasiregularMaps.2.5"
+from_fp = "c081233896df"
+to_fp = "bf996e5f0a56"
+fp_rule = 1
+kind = "strengthened"
+note = "The locality statement was false for an empty manifold and K < 1; it now assumes K ≥ 1, and a check records the example."
