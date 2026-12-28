@@ -876,7 +876,7 @@ matrices over a semiring; transposition and reindexing decode correctly over any
 (b) Word kernels. Let `w ≥ 1` and `p ≥ 1`. An unsigned word is a natural number below `2^w`, with addition and multiplication modulo `2^w`. If `u, v` are vectors of length `n` with entries in `[0, p)` that are words, and
 `n(p − 1)² < 2^w`, then no product and no partial sum in the word computation of `Σ u_i v_i` overflows, and the remainder of the result modulo `p`, taken in the natural numbers, represents the dot product in `ℤ/p`. If the accumulator is
 reduced modulo `p` after every block of at most `b ≥ 1` terms, the condition `(p − 1) + b(p − 1)² < 2^w` suffices for every `n`; if the last block is left unreduced, a final remainder modulo `p`, taken in the natural numbers, gives the residue of the dot product. If the reduction is itself a word operation, also require `p < 2^w`. A signed word
-represents an integer in `[−2^{w−1}, 2^{w−1})` in two's complement. If the entries `u_i, v_i` are represented in this range, with `|u_i| ≤ U` and `|v_i| ≤ V`, and `nUV < 2^{w−1}`, then the signed value of the word result is the
+represents an integer in `[−2^{w−1}, 2^{w−1})` in two's complement, which is Lean core's `BitVec.toInt`; BooleanCircuitsAndBitArithmetic §§4.2 and 6.3 treat this code and a single product. If the entries `u_i, v_i` are represented in this range, with `|u_i| ≤ U` and `|v_i| ≤ V`, and `nUV < 2^{w−1}`, then the signed value of the word result is the
 integer `Σ u_i v_i`. The modulus `p` need not be prime. More generally, a computation is exact when each of its actual products and partial sums lies in the range.
 
 (c) Shards. Let `ι` be a finite type and `(s_k)_{k ∈ κ}` a finite family of finite subsets of `ι`. If every index lies in some `s_k`, then a proposition `Q i` holds for all `i` if and only if, for every `k`, it holds for all `i ∈ s_k`.
@@ -898,7 +898,7 @@ carried remainder. In the signed case partial sums are bounded in absolute value
 - For `w = 4`, `n = 1`, `u_1 = 8`, `v_1 = 0`, the inequality holds with `U = 8`, `V = 0`, but 8 is not a signed word: the entries must be representable.
 - For `n = 0` the matrix has no entries and the vector is empty.
 
-*Needs:* Mathlib Matrix; Mathlib `finProdFinEquiv`; Mathlib `Matrix.kroneckerMap`; Mathlib ZMod; Mathlib `Finset.card_biUnion`; Mathlib `Module.Basis.equivFun`.
+*Needs:* Mathlib Matrix; Mathlib `finProdFinEquiv`; Mathlib `Matrix.kroneckerMap`; Mathlib ZMod; Mathlib `Finset.card_biUnion`; Mathlib `Module.Basis.equivFun`; BooleanCircuitsAndBitArithmetic §§4.2 and 6.3.
 
 ### 0.16 Integral bases of real cyclotomic fields and Gaussian periods
 
@@ -911,7 +911,7 @@ In column vectors, the `k`-th column, `0 ≤ k < m`, of multiplication by `g(η_
 `Σ_{a ∈ (ℤ/n)^×} ζ^{aj}`; with the binomial formula this gives the trace of every power.
 
 (b) Period basis. Let `n` be squarefree. The elements `ζ^a`, `a ∈ (ℤ/n)^×`, form a `ℤ`-basis of `𝓞_K = ℤ[ζ]`. For a subgroup `H` of `(ℤ/n)^×` and `c ∈ ℤ/n` put `η_H(c) = Σ_{h ∈ H} ζ^{ch}`; it depends only on the orbit `cH`. The Gaussian periods `η_H(a)`, one for each coset `aH` in `(ℤ/n)^×`, form
-a `ℤ`-basis of the ring of integers of the fixed field `K^H`, where `H` acts through `(ℤ/n)^× ≅ Gal(K/ℚ)`. The automorphism `ζ ↦ ζ^b` sends `η_H(c)` to `η_H(bc)`; conjugation sends `η_H(a)` to `η_H(−a)`, and is trivial on `K^H` exactly when `−1 ∈ H`. The sum of the periods over all cosets is `μ(n)`, and each
+a `ℤ`-basis of the ring of integers of the fixed field `K^H`, where `H` acts through `(ℤ/n)^× ≅ Gal(K/ℚ)`. For odd `n` these two bases are ClassicalArithmeticCompletion §§7.70 and 7.75; even squarefree `n` and the formulas on coordinates are added here. The automorphism `ζ ↦ ζ^b` sends `η_H(c)` to `η_H(bc)`; conjugation sends `η_H(a)` to `η_H(−a)`, and is trivial on `K^H` exactly when `−1 ∈ H`. The sum of the periods over all cosets is `μ(n)`, and each
 period has trace `μ(n)` from `K^H` to `ℚ`. For `H ⊆ H′`, a period of `H′` is the sum of the periods of `H` over the cosets of `H` in the coset of `H′`.
 
 (c) Multiplication of periods. For squarefree `n`, `η_H(a)η_H(b) = Σ_{h ∈ H} η_H(a + bh)`. A term with argument `c`, where `gcd(c, n) = g`, is written in the period basis by `η_H(c) = μ(g) Σ η_H(a)`, the sum over all units `a` modulo `n` with `a ≡ c (mod n/g)`. Several of these units may lie in one coset of `H`, and the period then occurs with that multiplicity. For `H = {±1}` and `n > 2` this describes the basis
@@ -945,14 +945,14 @@ relation `Φ_n(ζ)ζ^{−m} = 0`, the element `ζ^{−m}` has coefficient `−1`
 
 ([L. C. Washington, *Introduction to Cyclotomic Fields*](https://link.springer.com/book/10.1007/978-1-4612-1934-7), Proposition 2.16 for the ring of integers of `K⁺`.)
 
-*Needs:* §0.1; §0.4; Mathlib `IsCyclotomicExtension.autEquivPow`; Mathlib `IsPrimitiveRoot.integralPowerBasis`; Mathlib `Polynomial.Chebyshev.C`; Mathlib `ArithmeticFunction.moebius`; Tau Ceti `IsPrimitiveRoot.toSubfield_adjoin_add_inv_eq_maximalRealSubfield`; Tau Ceti `finrank_rat_maximalRealSubfield`.
+*Needs:* §0.1; §0.4; Mathlib `IsCyclotomicExtension.autEquivPow`; Mathlib `IsPrimitiveRoot.integralPowerBasis`; Mathlib `Polynomial.Chebyshev.C`; Mathlib `ArithmeticFunction.moebius`; Tau Ceti `IsPrimitiveRoot.toSubfield_adjoin_add_inv_eq_maximalRealSubfield`; Tau Ceti `finrank_rat_maximalRealSubfield`; ClassicalArithmeticCompletion §§7.64, 7.70 and 7.75.
 
 ### 0.17 Valuations of quantum integers at roots of unity
 
 Let `L` be a field of characteristic zero with an additive valuation `v : L^× → ℚ` extending the `p`-adic valuation of `ℚ`, normalised by `v(p) = 1`. For a root of unity `ξ ∈ L` of order `r > 1`,
-`v(1 − ξ) = 1/φ(p^k)` if `r = p^k` with `k ≥ 1`, and `v(1 − ξ) = 0` if `r` is not a power of `p`. Write `δ_p(r)` for this value.
+`v(1 − ξ) = 1/φ(p^k)` if `r = p^k` with `k ≥ 1`, and `v(1 − ξ) = 0` if `r` is not a power of `p`. Write `δ_p(r)` for this value. For `L = ℂ_p` this is ColemanIntegration §L2.2.
 
-Let `q ∈ L` be a root of unity such that `q²` has order `m > 1`, and `[n]_q = (q^n − q^{−n})/(q − q^{−1})` for `n ∈ ℤ`. Then `[n]_q = 0` if and only if `m` divides `n`, and otherwise
+Let `q ∈ L` be a root of unity such that `q²` has order `m > 1`, and `[n]_q = (q^n − q^{−n})/(q − q^{−1})` for `n ∈ ℤ`. Then `[n]_q = 0` if and only if `m` divides `n`, which for natural `n` is Tau Ceti's `TauCeti.qInt_add_inv_eq_zero_iff_orderOf_sq_dvd`, and otherwise
 `v([n]_q) = δ_p(m/gcd(m, |n|)) − δ_p(m)`. In particular `v([n]_q) = 0` when `n` is prime to `m`; when `m` is a prime, every nonzero `[n]_q` has valuation 0 for every `p`, that is, it is a unit of the ring of algebraic integers. The valuations of quantum factorials, quantum binomial coefficients with nonzero factors, and quotients of products of
 quantum integers follow by additivity. For a finite extension `E` of `ℚ_p` let `w_E` be the valuation with value 1 on a uniformiser, and `v_E` the one with `v_E(p) = 1`. Then `w_E = e(E/ℚ_p)·v_E`, and for finite extensions `ℚ_p ⊆ E ⊆ E′` the restriction of `w_{E′}` to `E` is `e(E′/E)·w_E`, while that of `v_{E′}` is `v_E`.
 
@@ -971,7 +971,7 @@ The interface includes the valuation of `1 − ξ`, the vanishing criterion, the
 - For `q = exp(2πi/10)`, `m = 5` and `[2]_q = 2cos(π/5) > 1`: a unit at all finite places need not have absolute value 1.
 - For `q` of order 4, `m = 2` and `[2]_q = 0`.
 
-*Needs:* Mathlib `Polynomial.eval_one_cyclotomic_prime_pow`; Mathlib `Polynomial.eval_one_cyclotomic_not_prime_pow`; Mathlib `IsPrimitiveRoot`; Mathlib `Ideal.ramificationIdx`.
+*Needs:* Mathlib `Polynomial.eval_one_cyclotomic_prime_pow`; Mathlib `Polynomial.eval_one_cyclotomic_not_prime_pow`; Mathlib `IsPrimitiveRoot`; Mathlib `Ideal.ramificationIdx`; ColemanIntegration §L2.2; Tau Ceti `TauCeti.qInt_add_inv_eq_zero_iff_orderOf_sq_dvd`; Tau Ceti `TauCeti.sub_inv_mul_qInt_add_inv`.
 
 ### Examples
 
@@ -8084,12 +8084,13 @@ degree `d` this is `log(Height.mulHeight₁ x)/d`, whereas §§0.10–0.11 enclo
   no section here bounds the index of an auxiliary polynomial, so this directory has no counterpart in
   this roadmap.
 
-Sections 0.1–0.9 and 0.12, the parts of §0.13 other than that bound, and Layers 1–6 have no counterpart
-in these two directories: they contain no real, complex or p-adic enclosures, reductions of algebraic
-numbers modulo split primes, lattice reduction, linear forms in logarithms, descent, elliptic heights,
-Chabauty or sieve data, or p-adic heights. The repository's `NeronTate` directory is prior art for the
-Néron–Tate height that HeightsRationalPointsAndObstructions Layer 0 supplies to §§5.18–5.19, not for a
-target here.
+Sections 0.1–0.9, 0.12 and 0.14–0.17, the parts of §0.13 other than that bound, and Layers 1–6 have
+no counterpart in these two directories: they contain no real, complex or p-adic enclosures,
+reductions of algebraic numbers modulo split primes, reconstruction from such reductions, array or
+word representations, cyclotomic integral bases, valuations of quantum integers, lattice reduction,
+linear forms in logarithms, descent, elliptic heights, Chabauty or sieve data, or p-adic heights.
+The repository's `NeronTate` directory is prior art for the Néron–Tate height that
+HeightsRationalPointsAndObstructions Layer 0 supplies to §§5.18–5.19, not for a target here.
 
 ## Scope and ownership
 
