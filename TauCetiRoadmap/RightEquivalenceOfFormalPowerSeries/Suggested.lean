@@ -10,10 +10,13 @@ results are the determinacy criterion of Boubakri, Greuel and Markwig
 residual part (`exists_splitting`, `residual_unique`), the completeness of the unfolding
 `f + ∑ gᵢ sᵢ` (`exists_inducing_of_span`), and the normal forms in corank at most one and in
 corank two with Milnor number at most four (`classification_corank_le_one`,
-`classification_corank_two`). The roadmap is `README.md`; this file states its headline
-results and the targets their routes use. The Jacobian matrix at the origin is a verbatim copy
-of the definition of the roadmap FormalLagrangeInversion, whose inverse function theorem the
-route of 1.2 consumes.
+`classification_corank_two`, with the real umbilics `classification_corank_two_real`). The
+roadmap is `README.md`; this file is not the roadmap and not an exhaustive checklist. It states,
+against the pinned Mathlib and Tau Ceti, every headline result (all are statable at the pins)
+and the numbered targets their routes use. Target 0.2 consists of identities between integer
+polynomials in the coefficients, proved by expanding both sides, and is not stated here. The
+Jacobian matrix at the origin is a verbatim copy of the definition of FormalLagrangeInversion
+§3.1, whose inverse function theorem the route of 1.2 consumes.
 -/
 
 open MvPowerSeries
@@ -73,11 +76,27 @@ noncomputable section InverseFunction
 variable {σ τ υ R : Type*} [CommRing R]
 
 /-- (Conventions) The linear part `L(g)`: the Jacobian matrix at `0` of a family `g`, with
-entries the linear coefficients `[xⱼ] gᵢ` (copied verbatim from FormalLagrangeInversion 3.1). -/
+entries the linear coefficients `[xⱼ] gᵢ` (copied verbatim from FormalLagrangeInversion §3.1). -/
 def jacobianAtZero (g : σ → MvPowerSeries τ R) : Matrix σ τ R :=
   Matrix.of fun i j ↦ MvPowerSeries.coeff (Finsupp.single j 1) (g i)
 
 end InverseFunction
+
+/-! ## Layer 0: powers of the maximal ideal and binary cubics -/
+
+section Layer0
+
+variable {σ K : Type*} [Field K] [Fintype σ]
+
+/-- 0.1 A series lies in `𝔪^k` exactly when its coefficients of total degree `< k` vanish. -/
+theorem mem_maximalIdeal_pow_iff (f : MvPowerSeries σ K) (k : ℕ) :
+    f ∈ IsLocalRing.maximalIdeal (MvPowerSeries σ K) ^ k ↔
+      ∀ d : σ →₀ ℕ, d.degree < k → coeff d f = 0 := by
+  sorry
+
+end Layer0
+
+/-! ## Layer 1: automorphisms and invariants -/
 
 section Layer1
 
@@ -134,7 +153,17 @@ theorem exists_algEquiv_rename_comm {τ : Type*} (e : τ ↪ σ)
       (∀ i ∉ Set.range e, φ (X i) = X i) ∧ ∀ g, φ (rename e g) = rename e (ψ g) := by
   sorry
 
+/-- 1.7 The Milnor number of a split sum (`char K ≠ 2`): for `q = ∑_{i ∈ S} aᵢ xᵢ²` with all
+`aᵢ ≠ 0` and an embedding `e` onto the complement of `S`, `μ(q + rename e R) = μ(R)`. -/
+theorem milnorNumber_add_rename (hK : ringChar K ≠ 2) (S : Finset σ) (a : σ → K)
+    (ha : ∀ i ∈ S, a i ≠ 0) {τ : Type*} (e : τ ↪ σ) (he : Set.range e = (↑S : Set σ)ᶜ)
+    (R : MvPowerSeries τ K) :
+    milnorNumber (∑ i ∈ S, a i • X i ^ 2 + rename e R) = milnorNumber R := by
+  sorry
+
 end Layer1
+
+/-! ## Layer 2: finite determinacy -/
 
 section Layer2
 
@@ -151,6 +180,8 @@ theorem isDetermined_of_pow_le_mul_jacobianIdeal {f : MvPowerSeries σ K}
   sorry
 
 end Layer2
+
+/-! ## Layer 3: splitting lemma and normal forms -/
 
 section Layer3
 
@@ -206,17 +237,18 @@ theorem real_umbilics {f : MvPowerSeries (Fin 2) ℝ}
 
 end Layer3
 
+/-! ## Layer 4: unfoldings and normal forms -/
+
 section Layer4
 
 variable {σ K : Type*} [Field K] [Fintype σ]
 
 /-- 4.1 Completeness of the unfolding `F = f + ∑ gᵢ sᵢ` (formal version): if the
-`gᵢ ∈ 𝔪` span `𝔪` modulo `J(f)`, every unfolding `G(x, t)` of `f` satisfies
+`gᵢ` span `𝔪` modulo `J(f)`, every unfolding `G(x, t)` of `f` satisfies
 `G(Φ(x, t), t) = F(x, ϕ(t)) + α(t)` for an automorphism `Φ` fixing the parameters and equal to
 the identity at `t = 0`, a base change `ϕ` with `ϕ(0) = 0` and a constant `α` with `α(0) = 0`. -/
 theorem exists_inducing_of_span {τ κ : Type*} [Fintype τ] [Fintype κ]
-    {f : MvPowerSeries σ K} (hf : f ∈ IsLocalRing.maximalIdeal (MvPowerSeries σ K) ^ 2)
-    (g : κ → MvPowerSeries σ K) (hg : ∀ i, g i ∈ IsLocalRing.maximalIdeal (MvPowerSeries σ K))
+    {f : MvPowerSeries σ K} (g : κ → MvPowerSeries σ K)
     (hspan : ∀ h ∈ IsLocalRing.maximalIdeal (MvPowerSeries σ K),
       ∃ c : κ → K, h - ∑ i, c i • g i ∈ jacobianIdeal f)
     (G : MvPowerSeries (σ ⊕ τ) K)
@@ -252,6 +284,21 @@ theorem classification_corank_two [DecidableEq σ] [CharZero K] {f : MvPowerSeri
       ∃ (S : Finset σ) (a : σ → K) (j l : σ) (P : Cubic K),
         j ≠ l ∧ S = (Finset.univ.erase j).erase l ∧ (∀ i ∈ S, a i ≠ 0) ∧ P.discr ≠ 0 ∧
         IsRightEquiv (∑ i ∈ S, a i • X i ^ 2 + cubicForm P (X j) (X l)) f := by
+  sorry
+
+/-- 4.3 over `ℝ`: in the situation of `classification_corank_two`, the binary cubic can be
+replaced by the elliptic umbilic `x³ - 3xy²` when its discriminant is positive and by the
+hyperbolic umbilic `x³ + y³` when it is negative. -/
+theorem classification_corank_two_real [DecidableEq σ] {f : MvPowerSeries σ ℝ}
+    (hf : f ∈ IsLocalRing.maximalIdeal (MvPowerSeries σ ℝ) ^ 2) (hcr : 2 ≤ corank f)
+    (hμ : milnorNumber f ≤ 4) :
+    ∃ (S : Finset σ) (a : σ → ℝ) (j l : σ) (P : Cubic ℝ),
+      j ≠ l ∧ S = (Finset.univ.erase j).erase l ∧ (∀ i ∈ S, a i ≠ 0) ∧ P.discr ≠ 0 ∧
+      IsRightEquiv (∑ i ∈ S, a i • X i ^ 2 + cubicForm P (X j) (X l)) f ∧
+      (0 < P.discr →
+        IsRightEquiv (∑ i ∈ S, a i • X i ^ 2 + cubicForm ⟨1, 0, -3, 0⟩ (X j) (X l)) f) ∧
+      (P.discr < 0 →
+        IsRightEquiv (∑ i ∈ S, a i • X i ^ 2 + cubicForm ⟨1, 0, 0, 1⟩ (X j) (X l)) f) := by
   sorry
 
 end Layer4
