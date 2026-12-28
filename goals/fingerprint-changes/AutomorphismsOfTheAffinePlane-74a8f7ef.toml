@@ -63,6 +63,14 @@ kind = "editorial"
 note = "The closing sentence of the layer Needs line became its own paragraph, and three Needs lines write supplier layers with the layer sign (same suppliers); the route correction of I.1 is classified by its own entry."
 
 [[section]]
+key = "ClassicalSerreModularity.LayerR33.1"
+from_fp = "f541a4d889f5"
+to_fp = "3cee72b0b8c2"
+fp_rule = 1
+kind = "editorial"
+note = "Two Needs lines write AutomorphicGaloisRepresentationsPartII Layers AG2.0, AG2.3 and AG2.6 with the layer sign; same suppliers; statements unchanged."
+
+[[section]]
 key = "ClassicalSerreModularity.Potentially"
 from_fp = "3df3bb8576e5"
 to_fp = "f908d85052e0"
@@ -457,482 +465,482 @@ note = "Only the argument inside a Check (rotation number determined modulo inte
 [[section]]
 key = "Forcing.0.1"
 from_fp = "b79f1fdcf6e2"
-to_fp = "a046c0a8635c"
+to_fp = "3e5117467419"
 fp_rule = 1
 kind = "editorial"
-note = "Item 1 of the list of Layer 0 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The original item on compatibility, density, predensity, and dense-open sets is unchanged; the heading and Needs line identify the same target and its inputs."
 
 [[section]]
 key = "Forcing.0.2"
 from_fp = "e9ee88710895"
-to_fp = "58b024245e53"
+to_fp = "71dedf105c54"
 fp_rule = 1
 kind = "editorial"
-note = "Item 2 of the list of Layer 0 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The new title labels the same unchanged numbered item from main; the title-comparison warning is not a reassignment. The Needs line locates its existing inputs."
 
 [[section]]
 key = "Forcing.0.3"
 from_fp = "b887a6c0faa1"
-to_fp = "9f3a3a4fa7c1"
+to_fp = "d8b058de9e89"
 fp_rule = 1
 kind = "editorial"
-note = "Item 3 of the list of Layer 0 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The original item on antichains and maximal-antichain genericity is unchanged; the heading and Needs line identify the same target and its inputs."
 
 [[section]]
 key = "Forcing.0.4"
 from_fp = "0a7ec16a7ccb"
-to_fp = "fbb20ce9f5c9"
+to_fp = "bd1c77b7d8dd"
 fp_rule = 1
 kind = "editorial"
-note = "Item 4 of the list of Layer 0 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The original item on dense embeddings and the transport of filters is unchanged; the heading and Needs line identify the same target and its inputs."
 
 [[section]]
 key = "Forcing.0.5"
 from_fp = "167982859fb7"
-to_fp = "4b13c868bfc9"
+to_fp = "28ea61fcaa63"
 fp_rule = 1
 kind = "editorial"
-note = "Item 5 of the list of Layer 0 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The original item on the separative quotient is unchanged; the heading and Needs line identify the same target and its inputs."
 
 [[section]]
 key = "Forcing.0.6"
 from_fp = "85aa990db2c7"
-to_fp = "f2d47b60e5de"
+to_fp = "7ea9a460fdbd"
 fp_rule = 1
-kind = "strengthened"
-note = "Item 6 of the list of Layer 0 is now a titled section that also holds the layer's closing Checks paragraph, which the item did not own; the item's text is unchanged."
+kind = "editorial"
+note = "The numbered target is unchanged from main, with an explicit Needs line. Checks remain outside this section under their own heading, so the earlier note about added Checks no longer applies."
 
 [[section]]
 key = "Forcing.1.1"
 from_fp = "9dbc9f4d3400"
-to_fp = "e9ceb26d8816"
+to_fp = "a255774325f0"
 fp_rule = 1
 kind = "editorial"
-note = "Item 1 of the list of Layer 1 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The original item on finite partial functions is unchanged; the heading and Needs line identify the same target and its inputs."
 
 [[section]]
 key = "Forcing.1.2"
 from_fp = "5dab7d52d28f"
-to_fp = "450eaf153ef9"
+to_fp = "019d5b537063"
 fp_rule = 1
 kind = "editorial"
-note = "Item 2 of the list of Layer 1 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The original item on the union of a filter of finite partial functions is unchanged; the heading and Needs line identify the same target and its inputs."
 
 [[section]]
 key = "Forcing.1.3"
 from_fp = "6f0c77c8fbb2"
-to_fp = "a792a7dadc5f"
+to_fp = "5d683feff1c1"
 fp_rule = 1
 kind = "editorial"
-note = "Item 3 of the list of Layer 1 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The new title labels the same unchanged numbered item from main; the title-comparison warning is not a reassignment. The Needs line locates its existing inputs."
 
 [[section]]
 key = "Forcing.1.4"
 from_fp = "7c29bb17b40a"
-to_fp = "231e288b0090"
+to_fp = "2cdfe1c4bb7b"
 fp_rule = 1
 kind = "editorial"
-note = "Item 4 of the list of Layer 1 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The new title labels the same unchanged numbered item from main; the title-comparison warning is not a reassignment. The Needs line locates its existing inputs."
 
 [[section]]
 key = "Forcing.1.5"
 from_fp = "0b1ea580b2d3"
-to_fp = "61897f57d358"
+to_fp = "f6bcd77f98b2"
 fp_rule = 1
-kind = "strengthened"
-note = "Item 5 of the list of Layer 1 is now a titled section that also holds the layer's closing Checks paragraph, which the item did not own; the item's text is unchanged."
+kind = "editorial"
+note = "The numbered target is unchanged from main, with an explicit Needs line. Checks remain outside this section under their own heading, so the earlier note about added Checks no longer applies."
 
 [[section]]
 key = "Forcing.2.1"
 from_fp = "685cae32e574"
-to_fp = "f60099cce36d"
+to_fp = "f1d3b4d6f26f"
 fp_rule = 1
 kind = "editorial"
-note = "Item 1 of the list of Layer 2 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The original item on the complete Boolean algebra of regular elements of a frame is unchanged; the heading and Needs line identify the same target and its inputs."
 
 [[section]]
 key = "Forcing.2.2"
 from_fp = "5fc91b64600d"
-to_fp = "031877166dc7"
+to_fp = "8248cf596bc0"
 fp_rule = 1
 kind = "editorial"
-note = "Item 2 of the list of Layer 2 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The original item on the regular completion of a preorder is unchanged; the heading and Needs line identify the same target and its inputs."
 
 [[section]]
 key = "Forcing.2.3"
 from_fp = "04ed861e5235"
-to_fp = "869f4e90d684"
+to_fp = "edfc96169513"
 fp_rule = 1
 kind = "editorial"
-note = "Item 3 of the list of Layer 2 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The new title labels the same unchanged numbered item from main; the title-comparison warning is not a reassignment. The Needs line locates its existing inputs."
 
 [[section]]
 key = "Forcing.2.4"
 from_fp = "43cb9b7828ea"
-to_fp = "9298fcde561f"
+to_fp = "09a5d71ff453"
 fp_rule = 1
 kind = "editorial"
-note = "Item 4 of the list of Layer 2 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The original item on uniqueness of the completion is unchanged; the heading and Needs line identify the same target and its inputs."
 
 [[section]]
 key = "Forcing.2.5"
 from_fp = "9f02df3ba8d2"
-to_fp = "fc62cd142a10"
+to_fp = "0968c3a66cc3"
 fp_rule = 1
-kind = "strengthened"
-note = "Item 5 of the list of Layer 2 is now a titled section that also holds the layer's closing Checks paragraph, which the item did not own; the item's text is unchanged."
+kind = "editorial"
+note = "The numbered target is unchanged from main, with an explicit Needs line. Checks remain outside this section under their own heading, so the earlier note about added Checks no longer applies."
 
 [[section]]
 key = "Forcing.3.1"
 from_fp = "4b46ed595e94"
-to_fp = "2348e9b17f50"
+to_fp = "8e1fb316c981"
 fp_rule = 1
 kind = "editorial"
-note = "Item 1 of the list of Layer 3 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The original item on boolean-weighted names, membership, and equality is unchanged; the heading and Needs line identify the same target and its inputs."
 
 [[section]]
 key = "Forcing.3.2"
 from_fp = "cdfd09be4d54"
-to_fp = "7f205b04773e"
+to_fp = "b7d531fdcbc4"
 fp_rule = 1
 kind = "editorial"
-note = "Item 2 of the list of Layer 3 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The new title labels the same unchanged numbered item from main; the title-comparison warning is not a reassignment. The Needs line locates its existing inputs."
 
 [[section]]
 key = "Forcing.3.3"
 from_fp = "609d4eefefcf"
-to_fp = "0804261e75b3"
+to_fp = "4402662648a2"
 fp_rule = 1
 kind = "editorial"
-note = "Item 3 of the list of Layer 3 is now a section under a new titled heading, and an In Tau Ceti line names the library declarations for it; the item's own text is unchanged."
+note = "Canonical-name preservation, reflection and Delta-zero absoluteness are unchanged. The heading, Needs line and Tau Ceti declaration locators add no hypotheses or conclusions."
 
 [[section]]
 key = "Forcing.3.4"
 from_fp = "7508a43f8582"
-to_fp = "15ec15c0652e"
+to_fp = "95f888b58667"
 fp_rule = 1
 kind = "editorial"
-note = "Item 4 of the list of Layer 3 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The new title labels the same unchanged numbered item from main; the title-comparison warning is not a reassignment. The Needs line locates its existing inputs."
 
 [[section]]
 key = "Forcing.3.5"
 from_fp = "11ea8c1970de"
-to_fp = "6184c2738197"
+to_fp = "a09893031222"
 fp_rule = 1
 kind = "editorial"
-note = "Item 5 of the list of Layer 3 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The original item on the separated quotient is unchanged; the heading and Needs line identify the same target and its inputs."
 
 [[section]]
 key = "Forcing.3.6"
 from_fp = "3f7566b9eeb6"
-to_fp = "3e7fccdd08c1"
+to_fp = "286919942da4"
 fp_rule = 1
-kind = "strengthened"
-note = "Item 6 of the list of Layer 3 is now a titled section that also holds the layer's closing Checks paragraph, which the item did not own; the item's text is unchanged."
+kind = "editorial"
+note = "The numbered target is unchanged from main, with an explicit Needs line. Checks remain outside this section under their own heading, so the earlier note about added Checks no longer applies. The new title names the same target."
 
 [[section]]
 key = "Forcing.4.1"
 from_fp = "a22183a5d27d"
-to_fp = "841f22226f4b"
+to_fp = "4ec116e105c6"
 fp_rule = 1
 kind = "editorial"
-note = "Item 1 of the list of Layer 4 is now a section under a new titled heading, and an In Tau Ceti line names the library declarations for it; the item's own text is unchanged."
+note = "The inherited membership structure, ZFC sentences and coding targets are unchanged. The heading, Needs line and Tau Ceti declaration locators add no proof obligations."
 
 [[section]]
 key = "Forcing.4.2"
 from_fp = "8963ef4bab3d"
-to_fp = "5e6c635b7745"
+to_fp = "1b527c906d33"
 fp_rule = 1
 kind = "editorial"
-note = "Item 2 of the list of Layer 4 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The original item on posets coded in a ground is unchanged; the heading and Needs line identify the same target and its inputs."
 
 [[section]]
 key = "Forcing.4.3"
 from_fp = "d3e727ecccc0"
-to_fp = "fd156a3306d9"
+to_fp = "e8317945598e"
 fp_rule = 1
 kind = "editorial"
-note = "Item 3 of the list of Layer 4 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The new title labels the same unchanged numbered item from main; the title-comparison warning is not a reassignment. The Needs line locates its existing inputs."
 
 [[section]]
 key = "Forcing.4.4"
 from_fp = "8453106b46dc"
-to_fp = "f14edb9068e0"
+to_fp = "184d0d14e668"
 fp_rule = 1
 kind = "editorial"
-note = "Item 4 of the list of Layer 4 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The original item on the forcing relation is unchanged; the heading and Needs line identify the same target and its inputs."
 
 [[section]]
 key = "Forcing.4.5"
 from_fp = "41e72ca067c6"
-to_fp = "d660056f9fab"
+to_fp = "f0641eeea3aa"
 fp_rule = 1
 kind = "editorial"
-note = "Item 5 of the list of Layer 4 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The new title labels the same unchanged numbered item from main; the title-comparison warning is not a reassignment. The Needs line locates its existing inputs."
 
 [[section]]
 key = "Forcing.4.6"
 from_fp = "acc2bfdd02f1"
-to_fp = "c73915febc3d"
+to_fp = "9075e70d03f4"
 fp_rule = 1
 kind = "editorial"
-note = "Item 6 of the list of Layer 4 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The original item on the generic extension and the truth lemma is unchanged; the heading and Needs line identify the same target and its inputs."
 
 [[section]]
 key = "Forcing.4.7"
 from_fp = "5388cfd2e42a"
-to_fp = "714b32cb9cc7"
+to_fp = "afee1c81dee2"
 fp_rule = 1
-kind = "strengthened"
-note = "Item 7 of the list of Layer 4 is now a titled section that also holds the layer's closing Checks paragraph, which the item did not own; the item's text is unchanged."
+kind = "editorial"
+note = "The numbered target is unchanged from main, with an explicit Needs line. Checks remain outside this section under their own heading, so the earlier note about added Checks no longer applies. The new title names the same target."
 
 [[section]]
 key = "Forcing.5.1"
 from_fp = "337c469bafd8"
-to_fp = "faf7038aa644"
+to_fp = "4fb19829e7f6"
 fp_rule = 1
 kind = "editorial"
-note = "Item 1 of the list of Layer 5 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The new title labels the same unchanged numbered item from main; the title-comparison warning is not a reassignment. The Needs line locates its existing inputs."
 
 [[section]]
 key = "Forcing.5.2"
 from_fp = "a515cc592876"
-to_fp = "ba66956e6406"
+to_fp = "e737d382a4f5"
 fp_rule = 1
 kind = "editorial"
-note = "Item 2 of the list of Layer 5 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The new title labels the same unchanged numbered item from main; the title-comparison warning is not a reassignment. The Needs line locates its existing inputs."
 
 [[section]]
 key = "Forcing.5.3"
 from_fp = "29baa6b6bb7a"
-to_fp = "1c1d1fae7d33"
+to_fp = "592c5a3b38d8"
 fp_rule = 1
 kind = "editorial"
-note = "Item 3 of the list of Layer 5 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The original item on separation is unchanged; the heading and Needs line identify the same target and its inputs."
 
 [[section]]
 key = "Forcing.5.4"
 from_fp = "38fc74f59ac5"
-to_fp = "41a0368ec164"
+to_fp = "edc33f2e262f"
 fp_rule = 1
 kind = "editorial"
-note = "Item 4 of the list of Layer 5 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The original item on replacement is unchanged; the heading and Needs line identify the same target and its inputs."
 
 [[section]]
 key = "Forcing.5.5"
 from_fp = "66843930abe9"
-to_fp = "477e5c8b7959"
+to_fp = "d807b9f40296"
 fp_rule = 1
 kind = "editorial"
-note = "Item 5 of the list of Layer 5 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The original item on power Set is unchanged; the heading and Needs line identify the same target and its inputs."
 
 [[section]]
 key = "Forcing.5.6"
 from_fp = "dd8b00ada7cd"
-to_fp = "7deaec886967"
+to_fp = "60827a388b3a"
 fp_rule = 1
-kind = "strengthened"
-note = "Item 6 of the list of Layer 5 is now a titled section that also holds the layer's closing Checks paragraph, which the item did not own; the item's text is unchanged."
+kind = "editorial"
+note = "The numbered target is unchanged from main, with an explicit Needs line. Checks remain outside this section under their own heading, so the earlier note about added Checks no longer applies. The new title names the same target."
 
 [[section]]
 key = "Forcing.6.1"
 from_fp = "d0778fa9d479"
-to_fp = "f1b9e0499fb7"
+to_fp = "dd5b33c30964"
 fp_rule = 1
 kind = "editorial"
-note = "Item 1 of the list of Layer 6 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The new title labels the same unchanged numbered item from main; the title-comparison warning is not a reassignment. The Needs line locates its existing inputs."
 
 [[section]]
 key = "Forcing.6.2"
 from_fp = "f6835d6af4e2"
-to_fp = "22aaee52bb8a"
+to_fp = "056e426b0ce6"
 fp_rule = 1
 kind = "editorial"
-note = "Item 2 of the list of Layer 6 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The new title labels the same unchanged numbered item from main; the title-comparison warning is not a reassignment. The Needs line locates its existing inputs."
 
 [[section]]
 key = "Forcing.6.3"
 from_fp = "09dc3e8770fc"
-to_fp = "038934617b2e"
+to_fp = "24ecadd559c4"
 fp_rule = 1
 kind = "editorial"
-note = "Item 3 of the list of Layer 6 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The original item on the Boolean filter generated by a filter is unchanged; the heading and Needs line identify the same target and its inputs."
 
 [[section]]
 key = "Forcing.6.4"
 from_fp = "91c28372a86f"
-to_fp = "8ac762df6ee0"
+to_fp = "76af35a6ce52"
 fp_rule = 1
 kind = "editorial"
-note = "Item 4 of the list of Layer 6 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The original item on the ground-internal regular completion is unchanged; the heading and Needs line identify the same target and its inputs."
 
 [[section]]
 key = "Forcing.6.5"
 from_fp = "4e8bc4cabd08"
-to_fp = "53d3a32380e9"
+to_fp = "eaee11476e41"
 fp_rule = 1
 kind = "editorial"
-note = "Item 5 of the list of Layer 6 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The original item on ground-internal Boolean values of formulas is unchanged; the heading and Needs line identify the same target and its inputs."
 
 [[section]]
 key = "Forcing.6.6"
 from_fp = "43e655745fa8"
-to_fp = "4a2c89eae90b"
+to_fp = "3b49c29f311f"
 fp_rule = 1
-kind = "strengthened"
-note = "Item 6 of the list of Layer 6 is now a titled section that also holds the layer's closing Checks paragraph, which the item did not own; the item's text is unchanged."
+kind = "editorial"
+note = "The numbered target is unchanged from main, with an explicit Needs line. Checks remain outside this section under their own heading, so the earlier note about added Checks no longer applies. The new title names the same target."
 
 [[section]]
 key = "Forcing.7.1"
 from_fp = "2dd4aed7123b"
-to_fp = "8ba3779a201b"
+to_fp = "0cb117652abb"
 fp_rule = 1
 kind = "editorial"
-note = "Item 1 of the list of Layer 7 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The original item on linked, centered, Knaster, and ccc is unchanged; the heading and Needs line identify the same target and its inputs."
 
 [[section]]
 key = "Forcing.7.2"
 from_fp = "cb0955f2413e"
-to_fp = "cbf5714e0f46"
+to_fp = "058de5b43e58"
 fp_rule = 1
 kind = "editorial"
-note = "Item 2 of the list of Layer 7 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The new title labels the same unchanged numbered item from main; the title-comparison warning is not a reassignment. The Needs line locates its existing inputs."
 
 [[section]]
 key = "Forcing.7.3"
 from_fp = "efe49c0f7f70"
-to_fp = "aebf90096cca"
+to_fp = "6188f3f173a3"
 fp_rule = 1
 kind = "editorial"
-note = "Item 3 of the list of Layer 7 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The original item on closure and distributivity is unchanged; the heading and Needs line identify the same target and its inputs."
 
 [[section]]
 key = "Forcing.7.4"
 from_fp = "06beb5e8584b"
-to_fp = "faae4513979b"
+to_fp = "31d3c55e50d2"
 fp_rule = 1
 kind = "editorial"
-note = "Item 4 of the list of Layer 7 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The original item on distributivity and new sequences is unchanged; the heading and Needs line identify the same target and its inputs."
 
 [[section]]
 key = "Forcing.7.5"
 from_fp = "3fdaeff38f20"
-to_fp = "66ea38174258"
+to_fp = "18c0d13fce7f"
 fp_rule = 1
 kind = "editorial"
-note = "Item 5 of the list of Layer 7 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The new title labels the same unchanged numbered item from main; the title-comparison warning is not a reassignment. The Needs line locates its existing inputs."
 
 [[section]]
 key = "Forcing.7.6"
 from_fp = "7dfd0b2dca45"
-to_fp = "0e753605e856"
+to_fp = "c8d347f3b822"
 fp_rule = 1
-kind = "strengthened"
-note = "Item 6 of the list of Layer 7 is now a titled section that also holds the layer's closing Checks paragraph, which the item did not own; the item's text is unchanged."
+kind = "editorial"
+note = "The numbered target is unchanged from main, with an explicit Needs line. Checks remain outside this section under their own heading, so the earlier note about added Checks no longer applies. The new title names the same target."
 
 [[section]]
 key = "Forcing.9.1"
 from_fp = "994632efcbe4"
-to_fp = "f10b99d936f4"
+to_fp = "c4e074695f31"
 fp_rule = 1
 kind = "editorial"
-note = "Item 1 of the list of Layer 9 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The new title labels the same unchanged numbered item from main; the title-comparison warning is not a reassignment. The Needs line locates its existing inputs."
 
 [[section]]
 key = "Forcing.9.2"
 from_fp = "da0835c41b14"
-to_fp = "6dddd4a15a44"
+to_fp = "f79f4f01d539"
 fp_rule = 1
 kind = "editorial"
-note = "Item 2 of the list of Layer 9 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The new title labels the same unchanged numbered item from main; the title-comparison warning is not a reassignment. The Needs line locates its existing inputs."
 
 [[section]]
 key = "Forcing.9.3"
 from_fp = "527b2b1e932b"
-to_fp = "bb5956ee6be2"
+to_fp = "7a3c53e98c0c"
 fp_rule = 1
 kind = "editorial"
-note = "Item 3 of the list of Layer 9 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The new title labels the same unchanged numbered item from main; the title-comparison warning is not a reassignment. The Needs line locates its existing inputs."
 
 [[section]]
 key = "Forcing.9.4"
 from_fp = "c4e5c8b33680"
-to_fp = "78f8c24be818"
+to_fp = "c91153d85c2d"
 fp_rule = 1
 kind = "editorial"
-note = "Item 4 of the list of Layer 9 is now a section under a new titled heading; the item's own text is unchanged."
+note = "The new title labels the same unchanged numbered item from main; the title-comparison warning is not a reassignment. The Needs line locates its existing inputs."
 
 [[section]]
 key = "Forcing.9.5"
 from_fp = "3b7bdcb3d8ce"
-to_fp = "91cfc829e76f"
+to_fp = "2b647ac9c15d"
 fp_rule = 1
-kind = "strengthened"
-note = "Item 5 of the list of Layer 9 is now a titled section that also holds the layer's closing Checks paragraph, which the item did not own; the item's text is unchanged."
+kind = "editorial"
+note = "The numbered target is unchanged from main, with an explicit Needs line. Checks remain outside this section under their own heading, so the earlier note about added Checks no longer applies."
 
 [[section]]
 key = "Forcing.Layer0"
 from_fp = "5e629a73c7aa"
-to_fp = "7f54b3823134"
+to_fp = "d42a71b7a8e5"
 fp_rule = 1
 kind = "editorial"
-note = "The numbered items and the closing Checks, until now the layer's own text, now lie in the sections 0.1 to 0.6 under new headings; no sentence of the layer was changed."
+note = "The original targets and Checks remain in this layer, now divided by section headings with explicit Needs lines and a separate Checks heading; no mathematical obligation changes."
 
 [[section]]
 key = "Forcing.Layer1"
 from_fp = "c987e1ec3c33"
-to_fp = "44e7e36b3a41"
+to_fp = "10108a614f85"
 fp_rule = 1
 kind = "editorial"
-note = "The numbered items and the closing Checks, until now the layer's own text, now lie in the sections 1.1 to 1.5 under new headings; no sentence of the layer was changed."
+note = "The original targets and Checks remain in this layer, now divided by section headings with explicit Needs lines and a separate Checks heading; no mathematical obligation changes."
 
 [[section]]
 key = "Forcing.Layer2"
 from_fp = "3d8b245f8835"
-to_fp = "a6c71f4d136c"
+to_fp = "cd3fadbd2c25"
 fp_rule = 1
 kind = "editorial"
-note = "The numbered items and the closing Checks, until now the layer's own text, now lie in the sections 2.1 to 2.5 under new headings; no sentence of the layer was changed."
+note = "The original targets and Checks remain in this layer, now divided by section headings with explicit Needs lines and a separate Checks heading; no mathematical obligation changes."
 
 [[section]]
 key = "Forcing.Layer3"
 from_fp = "39d19975448b"
-to_fp = "94b5983140ca"
+to_fp = "346c8f79d922"
 fp_rule = 1
 kind = "editorial"
-note = "The numbered items and the closing Checks, until now the layer's own text, now lie in the sections 3.1 to 3.6 under new headings; no sentence of the layer was changed."
+note = "The original targets and Checks remain in this layer, now divided by section headings with explicit Needs lines and a separate Checks heading; no mathematical obligation changes. Added library locators identify existing targets."
 
 [[section]]
 key = "Forcing.Layer4"
 from_fp = "201abaa06b2d"
-to_fp = "681dee75eeca"
+to_fp = "4f38790a62f8"
 fp_rule = 1
 kind = "editorial"
-note = "The numbered items and the closing Checks, until now the layer's own text, now lie in the sections 4.1 to 4.7 under new headings; no sentence of the layer was changed."
+note = "The original targets and Checks remain in this layer, now divided by section headings with explicit Needs lines and a separate Checks heading; no mathematical obligation changes. Added library locators identify existing targets."
 
 [[section]]
 key = "Forcing.Layer5"
 from_fp = "1e653353638a"
-to_fp = "d0c301dcdd77"
+to_fp = "04228cb0e51c"
 fp_rule = 1
 kind = "editorial"
-note = "The numbered items and the closing Checks, until now the layer's own text, now lie in the sections 5.1 to 5.6 under new headings; no sentence of the layer was changed."
+note = "The original targets and Checks remain in this layer, now divided by section headings with explicit Needs lines and a separate Checks heading; no mathematical obligation changes."
 
 [[section]]
 key = "Forcing.Layer6"
 from_fp = "9bfdf61b8b43"
-to_fp = "55c7919d8678"
+to_fp = "38b6775485a9"
 fp_rule = 1
 kind = "editorial"
-note = "The numbered items and the closing Checks, until now the layer's own text, now lie in the sections 6.1 to 6.6 under new headings; no sentence of the layer was changed."
+note = "The original targets and Checks remain in this layer, now divided by section headings with explicit Needs lines and a separate Checks heading; no mathematical obligation changes."
 
 [[section]]
 key = "Forcing.Layer7"
 from_fp = "e0fa44a2cf22"
-to_fp = "bc9dbe43b5b7"
+to_fp = "a74016282b78"
 fp_rule = 1
 kind = "editorial"
-note = "The numbered items and the closing Checks, until now the layer's own text, now lie in the sections 7.1 to 7.6 under new headings; no sentence of the layer was changed."
+note = "The original targets and Checks remain in this layer, now divided by section headings with explicit Needs lines and a separate Checks heading; no mathematical obligation changes."
 
 [[section]]
 key = "Forcing.Layer8"
@@ -945,10 +953,10 @@ note = "The items under the Cohen, collapse and random subheadings now lie in te
 [[section]]
 key = "Forcing.Layer9"
 from_fp = "6fac87b4949d"
-to_fp = "d69515c4a684"
+to_fp = "b4b1037aa0ef"
 fp_rule = 1
 kind = "editorial"
-note = "The numbered items and the closing Checks, until now the layer's own text, now lie in the sections 9.1 to 9.5 under new headings; no sentence of the layer was changed."
+note = "The original targets and Checks remain in this layer, now divided by section headings with explicit Needs lines and a separate Checks heading; no mathematical obligation changes."
 
 [[section]]
 key = "LinesOnSurfacesInThreeSpace.2.2"
@@ -2007,6 +2015,406 @@ kind = "strengthened"
 note = "The source of the 2d-2 critical-point count in the route moved from FatouComponents 0.1 to a Tau Ceti theorem added to Needs."
 
 [[section]]
+key = "QuasiregularMaps.1.1"
+from_fp = "ed3bda263060"
+to_fp = "7577a88e93ab"
+fp_rule = 1
+kind = "editorial"
+note = "An In Tau Ceti line names LinearMap.minimalStretch, and Suggested.lean drops its own declaration of it; Layer 1 Dependencies changed only the source of J(A), which 1.1 does not use; statement and Needs unchanged."
+
+[[section]]
+key = "QuasiregularMaps.1.2"
+from_fp = "0692178166c0"
+to_fp = "ea3016d016ba"
+fp_rule = 1
+kind = "strengthened"
+note = "J(A) and its Needs move from SobolevMapsBetweenManifolds 6.1 to Tau Ceti Orientation.orientedJacobian lemmas (supplier replaced); an In Tau Ceti line names the two distortions."
+
+[[section]]
+key = "QuasiregularMaps.1.3"
+from_fp = "e1671bd33fc0"
+to_fp = "8912f09c7c19"
+fp_rule = 1
+kind = "strengthened"
+note = "Needs: SobolevMapsBetweenManifolds 6.1 replaced by Tau Ceti Orientation.abs_orientedJacobian; J(A) now Tau Ceti's."
+
+[[section]]
+key = "QuasiregularMaps.1.4"
+from_fp = "5d3698871faa"
+to_fp = "a787fed8b129"
+fp_rule = 1
+kind = "strengthened"
+note = "q_S is defined through J(A), whose supplier the layer Dependencies changed from SobolevMaps 6.1 to Tau Ceti orientedJacobian."
+
+[[section]]
+key = "QuasiregularMaps.1.5"
+from_fp = "af3d36e6643f"
+to_fp = "76895045a486"
+fp_rule = 1
+kind = "strengthened"
+note = "Needs: SobolevMapsBetweenManifolds 6.1 replaced by Tau Ceti Orientation.orientedJacobian_self; J(A) now Tau Ceti's; an In Tau Ceti line names the planar formula."
+
+[[section]]
+key = "QuasiregularMaps.11.3"
+from_fp = "9a2ac6c0b4ee"
+to_fp = "5f63c4dc7f82"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.12.1"
+from_fp = "3aae0ce431a1"
+to_fp = "9e40f973147a"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.12.4"
+from_fp = "2e2016e7b76a"
+to_fp = "3fb838f4aadd"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.2.1"
+from_fp = "5a573c657f5e"
+to_fp = "d24e30c101aa"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.2.10"
+from_fp = "1bfbda70f92f"
+to_fp = "3d716dd6cda1"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.2.2"
+from_fp = "322254c8a3dc"
+to_fp = "1247e118aa99"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.2.25"
+from_fp = "c76fcafe7b46"
+to_fp = "40ae302347d1"
+fp_rule = 1
+kind = "strengthened"
+note = "The (2.25) inequalities use q_O, q_I built on J(A), whose supplier the layer Dependencies changed to Tau Ceti orientedJacobian."
+
+[[section]]
+key = "QuasiregularMaps.2.3"
+from_fp = "f4f502ec7a59"
+to_fp = "f87ba9e27195"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.2.4"
+from_fp = "18755574c0a2"
+to_fp = "5626f6707c4b"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.2.5"
+from_fp = "bf996e5f0a56"
+to_fp = "ef5a4bdad02d"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.2.6"
+from_fp = "6c58b1a35fd4"
+to_fp = "6ca2833ea0b3"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.2.7"
+from_fp = "d0fc501bcb77"
+to_fp = "c17d29d2a334"
+fp_rule = 1
+kind = "editorial"
+note = "Needs gains SobolevMapsBetweenManifolds 3.1; no supplier removed; statements unchanged."
+
+[[section]]
+key = "QuasiregularMaps.2.8"
+from_fp = "cac4cfa84dba"
+to_fp = "a65e5f4c3f86"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.2.8"
+from_fp = "fedc28902130"
+to_fp = "f8761bb9dc4b"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.2.9"
+from_fp = "7e2b80839041"
+to_fp = "001e7d8fa7ae"
+fp_rule = 1
+kind = "editorial"
+note = "An In Tau Ceti line names TauCeti.IsQuasiregularOn, and Suggested.lean drops its own declaration of it; README statement and Needs unchanged."
+
+[[section]]
+key = "QuasiregularMaps.3.1"
+from_fp = "4f74108254ff"
+to_fp = "654987c5070a"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.3.2"
+from_fp = "2c20e39e6823"
+to_fp = "2ccb3cdfe622"
+fp_rule = 1
+kind = "editorial"
+note = "An In Tau Ceti line names the two Tau Ceti theorems, and Suggested.lean drops its own declarations of them and of IsQuasiregularOn; README statements and Needs unchanged."
+
+[[section]]
+key = "QuasiregularMaps.3.3"
+from_fp = "7eaaf300d280"
+to_fp = "1136422059a0"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.3.4"
+from_fp = "178155ddcfe5"
+to_fp = "6c5b6ae90afd"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.4.1"
+from_fp = "a0c1a757a5f7"
+to_fp = "826d96fde4b6"
+fp_rule = 1
+kind = "editorial"
+note = "The route's citation of HeikkilaPankka2025 gains the locator (1.1) and says the comparison is applied to the definition; statements and Needs unchanged."
+
+[[section]]
+key = "QuasiregularMaps.4.2"
+from_fp = "6a75a821b653"
+to_fp = "d5441cfab786"
+fp_rule = 1
+kind = "editorial"
+note = "The route's citation of HeikkilaPankka2025 gains the locator (1.1) and says the sign law is applied to the definition; statements and Needs unchanged."
+
+[[section]]
+key = "QuasiregularMaps.4.3"
+from_fp = "24ee1e1991fe"
+to_fp = "5cd55ff1dda6"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.4.4"
+from_fp = "82bf1c2abb7b"
+to_fp = "0f565f25550d"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.5.1"
+from_fp = "447adffb56cd"
+to_fp = "41891a2427ae"
+fp_rule = 1
+kind = "editorial"
+note = "An In Tau Ceti line names TauCeti.formalDeriv, TauCeti.IsACLOn and TauCeti.IsACLpOn, and Suggested.lean drops its own declarations of the three; README statements unchanged."
+
+[[section]]
+key = "QuasiregularMaps.5.2"
+from_fp = "368d485302d4"
+to_fp = "02004c97d044"
+fp_rule = 1
+kind = "editorial"
+note = "The two results carry their Tau Ceti names (an In Tau Ceti line, and TauCeti.HasWeakFDerivOn.ae_hasLineDerivAt in the text), and Suggested.lean drops its own declarations of them; README statements unchanged."
+
+[[section]]
+key = "QuasiregularMaps.5.3"
+from_fp = "5a1c5183099b"
+to_fp = "de72be36e119"
+fp_rule = 1
+kind = "editorial"
+note = "Suggested.lean states the theorem with Tau Ceti's IsACLpOn in place of the roadmap's own declaration of the predicate (arguments reordered); the README text is unchanged."
+
+[[section]]
+key = "QuasiregularMaps.6.1"
+from_fp = "f740273099b0"
+to_fp = "125322694cf2"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.6.2"
+from_fp = "3e70912af6d7"
+to_fp = "b1add544adbc"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.6.3"
+from_fp = "73fdc5f0fabb"
+to_fp = "a72fd2a275f3"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.6.4"
+from_fp = "8ac70d67955c"
+to_fp = "b25503c50c94"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.7.1"
+from_fp = "1439fd177fcb"
+to_fp = "aa47de49e9e7"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.7.2"
+from_fp = "13895251747b"
+to_fp = "541baedc8879"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.7.3"
+from_fp = "7d488ff12a41"
+to_fp = "4c8f5d4091cc"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.7.4"
+from_fp = "335cc388a83a"
+to_fp = "a5dfe06e8b94"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.7.5"
+from_fp = "88bb2c556a79"
+to_fp = "31138fd6d5c1"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.7.6"
+from_fp = "62f9c273b0a7"
+to_fp = "6400c594f0f6"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.7.7"
+from_fp = "eb2fcf104f2d"
+to_fp = "779188dee7ac"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.Layer1"
+from_fp = "8ddbd60e7d62"
+to_fp = "7934eb79a892"
+fp_rule = 1
+kind = "strengthened"
+note = "Layer Dependencies: J(A) now from Tau Ceti Orientation.orientedJacobian instead of SobolevMapsBetweenManifolds 6.1 (supplier replaced)."
+
+[[section]]
+key = "QuasiregularMaps.Layer2"
+from_fp = "957bcc40d6a4"
+to_fp = "611b15d4b180"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.Layer3"
+from_fp = "638f4b9ded5e"
+to_fp = "2814c2367e48"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.Layer4"
+from_fp = "be02709bec7d"
+to_fp = "3f35cd35e993"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.Layer5"
+from_fp = "34f9e3850d3a"
+to_fp = "050fbb97dcc9"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.Layer6"
+from_fp = "2231537647f2"
+to_fp = "31a491016705"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.Layer7"
+from_fp = "6890cdb73271"
+to_fp = "0f9683795f0a"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.PDE"
+from_fp = "b859b2a4fcb4"
+to_fp = "8a6420d9dc67"
+fp_rule = 1
+kind = "editorial"
+note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
+
+[[section]]
 key = "ThompsonGroupF.1.1"
 from_fp = "d5ff481212e6"
 to_fp = "cb0e17276881"
@@ -2389,139 +2797,3 @@ to_fp = "dc7af0b3c1eb"
 fp_rule = 1
 kind = "editorial"
 note = "Opening edits only: ZF axioms called weak forms (was Kunen's formulation) and Tau Ceti's IsDeltaZero described as including bottom; same definitions."
-
-[[section]]
-key = "QuasiregularMaps.1.1"
-from_fp = "ed3bda263060"
-to_fp = "7577a88e93ab"
-fp_rule = 1
-kind = "editorial"
-note = "An In Tau Ceti line names LinearMap.minimalStretch, and Suggested.lean drops its own declaration of it; Layer 1 Dependencies changed only the source of J(A), which 1.1 does not use; statement and Needs unchanged."
-
-[[section]]
-key = "QuasiregularMaps.1.2"
-from_fp = "0692178166c0"
-to_fp = "ea3016d016ba"
-fp_rule = 1
-kind = "strengthened"
-note = "J(A) and its Needs move from SobolevMapsBetweenManifolds 6.1 to Tau Ceti Orientation.orientedJacobian lemmas (supplier replaced); an In Tau Ceti line names the two distortions."
-
-[[section]]
-key = "QuasiregularMaps.1.3"
-from_fp = "e1671bd33fc0"
-to_fp = "8912f09c7c19"
-fp_rule = 1
-kind = "strengthened"
-note = "Needs: SobolevMapsBetweenManifolds 6.1 replaced by Tau Ceti Orientation.abs_orientedJacobian; J(A) now Tau Ceti's."
-
-[[section]]
-key = "QuasiregularMaps.1.4"
-from_fp = "5d3698871faa"
-to_fp = "a787fed8b129"
-fp_rule = 1
-kind = "strengthened"
-note = "q_S is defined through J(A), whose supplier the layer Dependencies changed from SobolevMaps 6.1 to Tau Ceti orientedJacobian."
-
-[[section]]
-key = "QuasiregularMaps.1.5"
-from_fp = "af3d36e6643f"
-to_fp = "76895045a486"
-fp_rule = 1
-kind = "strengthened"
-note = "Needs: SobolevMapsBetweenManifolds 6.1 replaced by Tau Ceti Orientation.orientedJacobian_self; J(A) now Tau Ceti's; an In Tau Ceti line names the planar formula."
-
-[[section]]
-key = "QuasiregularMaps.2.25"
-from_fp = "c76fcafe7b46"
-to_fp = "40ae302347d1"
-fp_rule = 1
-kind = "strengthened"
-note = "The (2.25) inequalities use q_O, q_I built on J(A), whose supplier the layer Dependencies changed to Tau Ceti orientedJacobian."
-
-[[section]]
-key = "QuasiregularMaps.2.7"
-from_fp = "d0fc501bcb77"
-to_fp = "c17d29d2a334"
-fp_rule = 1
-kind = "editorial"
-note = "Needs gains SobolevMapsBetweenManifolds 3.1; no supplier removed; statements unchanged."
-
-[[section]]
-key = "QuasiregularMaps.2.9"
-from_fp = "7e2b80839041"
-to_fp = "001e7d8fa7ae"
-fp_rule = 1
-kind = "editorial"
-note = "An In Tau Ceti line names TauCeti.IsQuasiregularOn, and Suggested.lean drops its own declaration of it; README statement and Needs unchanged."
-
-[[section]]
-key = "QuasiregularMaps.3.2"
-from_fp = "2c20e39e6823"
-to_fp = "2ccb3cdfe622"
-fp_rule = 1
-kind = "editorial"
-note = "An In Tau Ceti line names the two Tau Ceti theorems, and Suggested.lean drops its own declarations of them and of IsQuasiregularOn; README statements and Needs unchanged."
-
-[[section]]
-key = "QuasiregularMaps.4.1"
-from_fp = "a0c1a757a5f7"
-to_fp = "826d96fde4b6"
-fp_rule = 1
-kind = "editorial"
-note = "The route's citation of HeikkilaPankka2025 gains the locator (1.1) and says the comparison is applied to the definition; statements and Needs unchanged."
-
-[[section]]
-key = "QuasiregularMaps.4.2"
-from_fp = "6a75a821b653"
-to_fp = "d5441cfab786"
-fp_rule = 1
-kind = "editorial"
-note = "The route's citation of HeikkilaPankka2025 gains the locator (1.1) and says the sign law is applied to the definition; statements and Needs unchanged."
-
-[[section]]
-key = "QuasiregularMaps.5.1"
-from_fp = "447adffb56cd"
-to_fp = "41891a2427ae"
-fp_rule = 1
-kind = "editorial"
-note = "An In Tau Ceti line names TauCeti.formalDeriv, TauCeti.IsACLOn and TauCeti.IsACLpOn, and Suggested.lean drops its own declarations of the three; README statements unchanged."
-
-[[section]]
-key = "QuasiregularMaps.5.2"
-from_fp = "368d485302d4"
-to_fp = "02004c97d044"
-fp_rule = 1
-kind = "editorial"
-note = "The two results carry their Tau Ceti names (an In Tau Ceti line, and TauCeti.HasWeakFDerivOn.ae_hasLineDerivAt in the text), and Suggested.lean drops its own declarations of them; README statements unchanged."
-
-[[section]]
-key = "QuasiregularMaps.5.3"
-from_fp = "5a1c5183099b"
-to_fp = "de72be36e119"
-fp_rule = 1
-kind = "editorial"
-note = "Suggested.lean states the theorem with Tau Ceti's IsACLpOn in place of the roadmap's own declaration of the predicate (arguments reordered); the README text is unchanged."
-
-[[section]]
-key = "QuasiregularMaps.Layer1"
-from_fp = "8ddbd60e7d62"
-to_fp = "7934eb79a892"
-fp_rule = 1
-kind = "strengthened"
-note = "Layer Dependencies: J(A) now from Tau Ceti Orientation.orientedJacobian instead of SobolevMapsBetweenManifolds 6.1 (supplier replaced)."
-
-[[section]]
-key = "ClassicalSerreModularity.LayerR33.1"
-from_fp = "f541a4d889f5"
-to_fp = "3cee72b0b8c2"
-fp_rule = 1
-kind = "editorial"
-note = "Two Needs lines write AutomorphicGaloisRepresentationsPartII Layers AG2.0, AG2.3 and AG2.6 with the layer sign; same suppliers; statements unchanged."
-
-[[roadmap]]
-roadmap = "QuasiregularMaps"
-kind = "editorial"
-fp_rule = 1
-sections = 35
-digest = "441648a010e7dffa0fd4a6b1c807a0703affb7993cb1b3318b1dfd6332afdaff"
-note = "Only the roadmap's opening changed for these sections: the dependency paragraph and the Conventions now say which definitions and theorems the pinned Tau Ceti has and which statement Suggested.lean carries, and name Tau Ceti's Orientation.orientedJacobian for J(A), the same object as before. The sections' own text, Needs and Lean statements are unchanged."
