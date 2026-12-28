@@ -35,10 +35,11 @@ The headline theorems are these.
 
 It rests on NeronModelsAndHeightsPartII for the trace of the geometric Frobenius polynomial of a
 fibre; on CrystalsAndSyntomicWindowsPartVI for frames, pockets and Selmer conditions; on
-AbelianDualityOnTori for lisse sheaves and tameness; on DeligneWeightsAndPurity for the cohomological
-Euler product; and on EtaleCohomologyFoundations for compact cohomology with finite and `ℓ`-adic
-coefficients and its Frobenius. Fractions, leads, trace sums and the families over windows in which the
-later parts of FunctionFieldLeadingTerms state their leading-term statements are set up here.
+CrystalsAndSyntomicWindowsPartVII for families over windows; on AbelianDualityOnTori for lisse sheaves
+and tameness; on DeligneWeightsAndPurity for the cohomological Euler product; and on
+EtaleCohomologyFoundations for compact cohomology with finite and `ℓ`-adic coefficients and its
+Frobenius. Fractions, leads, trace sums and L-fractions, in which the later parts of
+FunctionFieldLeadingTerms state their leading-term statements for those families, are set up here.
 
 ## How to read the build
 
@@ -97,8 +98,10 @@ frames, the wide frame of a condition, the comparison of Selmer frames with comp
 - **Fractions.** Fractions over a commutative ring, their product, inverse, maps, cross-equality,
   series, logarithmic derivative, ghost components `gh_n` and values over a field are defined in
   1.1(a), leads in 1.3(a), trace sums and the predicate `IsL(p, A, L)` (`L` is an L-fraction of `A` for
-  `p`) in 1.26, and families over windows in 1.27. For a power series `S` with constant term `1` over a
-  ring, `gh_n(S)` is the coefficient of `X^n` in `X·S′·S⁻¹`, so that `gh_n(L) = gh_n(series of L)`.
+  `p`) in 1.26, and the abelian scheme and the generic triple of a family over a window
+  (CrystalsAndSyntomicWindowsPartVII §1.10) in 1.27. For a power series `S` with constant term `1`
+  over a ring, `gh_n(S)` is the coefficient of `X^n` in `X·S′·S⁻¹`, so that
+  `gh_n(L) = gh_n(series of L)`.
 - **Valuations and lengths.** `ℓ` is a prime and `v_ℓ` the `ℓ`-adic valuation on `ℤ_ℓ ∖ 0`
   (Mathlib `PadicInt.valuation`), on `ℚ_ℓ ∖ 0` (Mathlib `Padic.valuation`) and on `ℚ` (Mathlib
   `padicValRat`, `0` at `0`); `Padic.valuation_ratCast` says that the last is the second on the image
@@ -380,32 +383,31 @@ Let `B` be a base with function field `K` and generic point `η : Spec K → X` 
 `w = (U, j)` a window of `B` (DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1, clause (c)), with
 `η_w : Spec K → U` the factorisation of `η` through `j`.
 
-(a) *Families.* A *family* `f` over `w` consists of a dual pair `(A, D, P)` over `U` whose abelian
-schemes `A`, `D` are projective over `U` (AbelianDualityAndLifting §1.1, clauses (a3) and (b): these
-are the dual pairs of the formal library); commutative groups `A_η`, `D_η` over `Spec K`; Néron models
-`N` of `A_η` and `M` of `D_η` (NeronModelsAndHeights §2.2, clause (a)), each a commutative group over
-the curve of `B` with a Cartesian arrow from the generic group along `η`; and Cartesian arrows
-`A → N` and `D → M` along `j`. The *abelian scheme of the family* is `A_f = A`. A family *over the
-window of the line* over `𝔽_p` is a family over the window of `Line_p` (NeronModelsAndHeights §1.1,
-clause (b)), whose open is `𝕋_p`.
+(a) *Families.* A *family* `f` over `w` is a family over `w` in the sense of
+CrystalsAndSyntomicWindowsPartVII §1.10: a dual pair `(A, D, P)` over `U` whose abelian schemes `A`,
+`D` are projective over `U` (AbelianDualityAndLifting §1.1, clauses (a3) and (b): these are the dual
+pairs of the formal library); commutative groups `A_η`, `D_η` over `Spec K`; Néron models `N` of `A_η`
+and `M` of `D_η` (NeronModelsAndHeights §2.2, clause (a)), each a commutative group over the curve of
+`B` with a Cartesian arrow from the generic group along `η`; and Cartesian arrows `A → N` and `D → M`
+along `j`. The *abelian scheme of the family* is `A_f = A`. A family *over the window of the line* over
+`𝔽_p` is a family over the window of `Line_p` (NeronModelsAndHeights §1.1, clause (b)), whose open is
+`𝕋_p`.
 
 (b) Prove: `A_f` is an abelian scheme over `U`, and for the window of the line an abelian scheme over
-`𝕋_p` in the sense of the Conventions; there are unique Cartesian arrows `a_η : A_η → A` and
-`d_η : D_η → D` along `η_w` whose composites with the arrows `A → N`, `D → M` are the arrows of the
-Néron models; and with `P_η` the pull-back of `P` along `a_η × d_η`, the groups `A_η` and `D_η` are in
-duality by `P_η` (the *generic triple* of the family).
+`𝕋_p` in the sense of the Conventions. The *generic triple* of the family is `(A_η, D_η, P_η)`, where
+`a_η : A_η → A` and `d_η : D_η → D` are the unique Cartesian arrows along `η_w` whose composites with
+the arrows `A → N`, `D → M` are the arrows of the Néron models, and `P_η` is the pull-back of `P` along
+`a_η × d_η`; that these arrows exist and are unique, and that `A_η` and `D_η` are in duality by `P_η`,
+is the theorem of CrystalsAndSyntomicWindowsPartVII §1.10.
 
-Route. (b) The first clause is the definition of a dual pair together with projectivity. The arrow
-`A → N` is Cartesian along `j`, so `A` is the fibre product of `N` with `U`; since `j∘η_w = η`, the
-arrow of the Néron model, which is Cartesian along `η`, factors uniquely through `A` along `η_w`, and
-the factor is Cartesian because both the composite and `A → N` are; likewise for `D`. The fibre of a
-dual pair along `η_w`, with these Cartesian arrows, is in duality by the pulled-back class
-(AbelianDualityAndLifting §1.1, clause (b), at `u = η_w`). Status: (a) definitions; (b) T1. (OAI26lib,
-DualAbelianFamily.lean, Family, aη, dη, Pη, isDual.)
+Route. (b) By the definition of a family, `A_f = A` is an abelian scheme of a dual pair over `U` and
+is projective over `U`. For the window of the line `U = 𝕋_p`, and a projective abelian scheme over
+`𝕋_p` is what the Conventions call an abelian scheme over `𝕋_p`. Status: (a) definitions; (b) T1.
+(OAI26lib, DualAbelianFamily.lean, Family, aη, dη, Pη, isDual.)
 
-*Needs:* DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1; AbelianDualityAndLifting §1.1 (clauses
-(a3) and (b), with the Cartesian arrows of its Conventions); NeronModelsAndHeights §1.1 (clause (b)) and
-NeronModelsAndHeights §2.2 (clause (a)).
+*Needs:* CrystalsAndSyntomicWindowsPartVII §1.10; DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1;
+AbelianDualityAndLifting §1.1 (clauses (a3) and (b), with the Cartesian arrows of its Conventions);
+NeronModelsAndHeights §1.1 (clause (b)) and NeronModelsAndHeights §2.2 (clause (a)).
 
 **Checks.**
 
@@ -468,11 +470,13 @@ power series; 1.2 needs 1.1, RepresentationTheory/SchurWeyl §7.8 and Tau Ceti's
 and PadicDifferentialEquationsAndRigidCohomology §RD.6.24; 1.26 needs 1.1, NeronModelsAndHeightsPartII
 §1.1 (clause (a), the trace of a fibre), AbelianDualityAndLifting §1.1 (commutative groups and Cartesian arrows) and
 DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1 (finiteness of points); 1.27 needs
-DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1 (windows), AbelianDualityAndLifting §1.1
-(clauses (a3) and (b), dual pairs) and NeronModelsAndHeights §1.1 (clause (b), the window of the line)
-and NeronModelsAndHeights §2.2 (clause (a), Néron models); 1.5 needs 1.3, 1.26, 1.27,
-NeronModelsAndHeights §1.1 (the torus and its window), NeronModelsAndHeightsPartII §1.1 (the trace of a
-fibre) and AbelianDualityAndLifting §1.1 (abelian schemes).
+CrystalsAndSyntomicWindowsPartVII §1.10 (families over a window, their generic arrows and the duality
+of the generic groups), DivisorClassesOnSurfacesOverFiniteFieldsPartIII §1.1 (windows),
+AbelianDualityAndLifting §1.1 (clauses (a3) and (b), dual pairs) and NeronModelsAndHeights §1.1
+(clause (b), the window of the line) and NeronModelsAndHeights §2.2 (clause (a), Néron models); 1.5
+needs 1.3, 1.26, 1.27, NeronModelsAndHeights §1.1 (the torus and its window),
+NeronModelsAndHeightsPartII §1.1 (the trace of a fibre) and AbelianDualityAndLifting §1.1 (abelian
+schemes).
 
 ## Layer 2: Traces modulo `n`, functors with an operator and two cells
 
@@ -1668,16 +1672,16 @@ This roadmap owns, above: fractions over a commutative ring with their product, 
 cross-equality, series, logarithmic derivative, ghost components and values (1.1(a)), and the calculus
 of ghost components (1.1(b)–(d)); leads with their existence and uniqueness and their `ℓ`-adic reading
 (1.3); the determinant fraction (1.2); descent (1.4); trace sums and L-fractions of a commutative group
-over a scheme (1.26); families over windows with their abelian schemes and generic triples (1.27); the
-two classes on the torus as statements (1.5); traces modulo `n`, functors with an operator, fibre and
-compact models, cells and the bounds and bridge classes (2.6, 2.7); points fixed by powers of Frobenius
-on the torus (2.8); the cells of a cut of the torus and the comparison of pulling pockets over `k_p` with
-compact cohomology (2.25); towers of lattices, inversion costs, lengths of squares and of two cells and
-the length identity for two-term complexes (3.9–3.11, 3.22); the tower of `ℓ^n`-torsion of a commutative
-group over the torus with its models, fibre traces, the moment identity and rationality on the torus
-(4.12–4.15); the incomplete L-function of an abelian scheme over a separated scheme of finite type over a
-finite field with its rationality and independence of `ℓ` (4.23); and the twisted length test on frames
-and on open curves (5.16–5.20, 5.24).
+over a scheme (1.26); the abelian scheme of a family over a window and the family over the window of
+the line (1.27); the two classes on the torus as statements (1.5); traces modulo `n`, functors with an
+operator, fibre and compact models, cells and the bounds and bridge classes (2.6, 2.7); points fixed by
+powers of Frobenius on the torus (2.8); the cells of a cut of the torus and the comparison of pulling
+pockets over `k_p` with compact cohomology (2.25); towers of lattices, inversion costs, lengths of
+squares and of two cells and the length identity for two-term complexes (3.9–3.11, 3.22); the tower
+of `ℓ^n`-torsion of a commutative group over the torus with its models, fibre traces, the moment
+identity and rationality on the torus (4.12–4.15); the incomplete L-function of an abelian scheme over a
+separated scheme of finite type over a finite field with its rationality and independence of `ℓ`
+(4.23); and the twisted length test on frames and on open curves (5.16–5.20, 5.24).
 
 It leaves to named roadmaps:
 
@@ -1689,6 +1693,9 @@ It leaves to named roadmaps:
 - CrystalsAndSyntomicWindowsPartVI: frames, maps and short exact sequences of frames with their
   goodness, point frames, cospans and pockets, the pockets of a group, conditions, Selmer frames and the
   compact frame (§1.1);
+- CrystalsAndSyntomicWindowsPartVII: families over a window of a base, with the unique Cartesian arrows
+  of the generic groups into the abelian schemes and the duality of the generic groups by the
+  pulled-back class (§1.10);
 - AbelianDualityOnTori: lisse sheaves, pulling, tameness and the tame class for every abelian scheme,
   torsion with supports, and the comparison of the compact complex of a pulling pocket over `𝔽_p` with
   étale compact support (§§1.1–1.3, 1.13, 2.7);
@@ -1792,6 +1799,16 @@ sequences of frames with the two cases of goodness, point frames and their crite
 pockets with their compact and total complexes, the pockets of a commutative group over the torus with
 their base and Frobenius maps, conditions and sound conditions, the frame of a condition and the compact
 frame; for 2.7, 2.25, 4.12 and 5.16–5.19.
+
+### From TauCetiRoadmap.CrystalsAndSyntomicWindowsPartVII
+
+§1.10: a family over a window `w = (U, j)` of a base is a dual pair of projective abelian schemes over
+`U`, commutative groups over the function field, their Néron models over the base with their Cartesian
+arrows along the generic point, and Cartesian arrows of the two abelian schemes into the Néron models
+along `j`; and the theorem that there is exactly one Cartesian arrow of each generic group into its
+abelian scheme along the factorisation of the generic point through `U` compatible with the Néron
+models, the two generic groups being in duality by the pull-back of the class of the pair. For 1.27,
+and through it 1.5.
 
 ### From TauCetiRoadmap.AbelianDualityOnTori
 
