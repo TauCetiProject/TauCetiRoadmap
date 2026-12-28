@@ -15,22 +15,28 @@ the prose corollaries of the README are targets of the same standing, stated in 
 
 The bilateral Z-transform of a sequence `x : ℤ → ℂ` is `∑' n : ℤ, x n * z ^ (-n)`, in the
 engineering convention with negative powers of `z`. `HasZTransform x z w` says that `z ≠ 0`, that
-the family is summable, and that its sum is `w`; `bilateralZTransform x z` is the sum, which is the
-junk value `0` where the family is not summable or `z = 0`, and no statement uses it there. The
-unilateral transform of `x : ℕ → ℂ` is the bilateral transform of its extension by zero to negative
-indices, `zeroExtend x`. The name `zTransform` is not used: Mathlib's open pull request on
-probability generating functions gives that name to the expectation of a character.
+the family is summable, and that its sum is `w`; `bilateralZTransform x z` is the total sum, which
+equals `0` where the family is not summable and equals `x 0` at `z = 0` (since `0 ^ 0 = 1` and
+every nonzero-index term vanishes), while `HasZTransform` and `ZTransformConvergent` exclude
+`z = 0` and no statement uses the total function outside `zROC x`. The unilateral transform of
+`x : ℕ → ℂ` is the bilateral transform of its extension by zero to negative indices, `zeroExtend x`.
+The bare name `zTransform` is not used. The relation with Tau Ceti's
+`TauCeti.Probability.pgf` is stated in README §1.4.
 
 The radii of convergence are in `ℝ≥0∞`, through Mathlib's `FormalMultilinearSeries.radius`:
 `innerRadius x` is the reciprocal of the radius of `∑ x n wⁿ` and `outerRadius x` the radius of
-`∑ x (-m) wᵐ`. The region of convergence of a bilateral transform is the annulus
-`innerRadius x < ‖z‖ < outerRadius x`, `z ≠ 0`.
+`∑ x (-m) wᵐ`. The full absolute-convergence set `zROC x` lies between the closed annulus
+`innerRadius x ≤ ‖z‖ ≤ outerRadius x` (`z ≠ 0`) and its open interior
+`interior (zROC x) = {z ≠ 0 | innerRadius x < ‖z‖ < outerRadius x}`; holomorphy and termwise
+differentiation hold on `interior (zROC x)`, whereas boundary circles may still lie in `zROC x`.
 
 Two-dimensional sequences are functions `ℤ × ℤ → ℂ`, and the two variables are a pair `ℂ × ℂ`.
 Polynomials in two variables are `MvPolynomial (Fin 2) ℂ`, written in the delay variables.
 
-Every theorem below is a target with a `sorry` proof; the definitions have real bodies. The row
-conditions of the Jury table (4.5) are stated in prose in `README.md`.
+Every theorem below is a target with a `sorry` proof; the definitions have real bodies. The
+Schur–Cohn definitions and reduction theorem are owned by `RouthHurwitzAndStablePolynomials`
+§§4.1–4.2; the general row conditions of the Jury table (4.5) are stated in prose in `README.md`,
+following Jury (1964) §3.9, eqs. (3.76)–(3.78).
 -/
 
 noncomputable section
@@ -59,7 +65,7 @@ def unilateralZTransform (x : ℕ → ℂ) (z : ℂ) : ℂ := bilateralZTransfor
 /-- **1.1** Convergence of the bilateral Z-transform at `z`. -/
 def ZTransformConvergent (x : ℤ → ℂ) (z : ℂ) : Prop := ∃ w, HasZTransform x z w
 
-/-- **1.1** The region of convergence. -/
+/-- **1.1** The region of absolute convergence. -/
 def zROC (x : ℤ → ℂ) : Set ℂ := {z | ZTransformConvergent x z}
 
 /-- **1.2** The inner radius of the region of convergence, in `ℝ≥0∞`. -/
@@ -69,11 +75,6 @@ def innerRadius (x : ℤ → ℂ) : ℝ≥0∞ :=
 /-- **1.2** The outer radius of the region of convergence, in `ℝ≥0∞`. -/
 def outerRadius (x : ℤ → ℂ) : ℝ≥0∞ :=
   (FormalMultilinearSeries.ofScalars ℂ fun m : ℕ ↦ x (-(m : ℤ))).radius
-
-/-- **1.1** The value of the transform at a point of convergence. -/
-theorem HasZTransform.bilateralZTransform_eq {x : ℤ → ℂ} {z w : ℂ} (h : HasZTransform x z w) :
-    bilateralZTransform x z = w :=
-  sorry
 
 /-- **1.1** The unilateral transform is the sum over `ℕ`. -/
 theorem hasZTransform_zeroExtend_iff (x : ℕ → ℂ) (z w : ℂ) :
@@ -87,30 +88,39 @@ theorem zTransformConvergent_iff_norm {x : ℤ → ℂ} {z z' : ℂ} (h : ‖z�
     ZTransformConvergent x z ↔ ZTransformConvergent x z' :=
   sorry
 
-/-- **1.2** The region of convergence is the annulus between the two radii. -/
-theorem mem_zROC_iff (x : ℤ → ℂ) (z : ℂ) :
-    z ∈ zROC x ↔ z ≠ 0 ∧ innerRadius x < (‖z‖₊ : ℝ≥0∞) ∧ (‖z‖₊ : ℝ≥0∞) < outerRadius x :=
+/-- **1.2** The interior of the region of convergence is the open annulus between the two radii. -/
+theorem interior_zROC_eq (x : ℤ → ℂ) :
+    interior (zROC x) =
+      {z : ℂ | z ≠ 0 ∧ innerRadius x < (‖z‖₊ : ℝ≥0∞) ∧ (‖z‖₊ : ℝ≥0∞) < outerRadius x} :=
   sorry
 
-/-- **1.2** The region of convergence of a unilateral transform is the exterior of a disc. -/
-theorem mem_zROC_zeroExtend_iff (x : ℕ → ℂ) (z : ℂ) :
-    z ∈ zROC (zeroExtend x) ↔ z ≠ 0 ∧ innerRadius (zeroExtend x) < (‖z‖₊ : ℝ≥0∞) :=
+/-- **1.2** Every point of `zROC x` lies in the closed annulus between the two radii. -/
+theorem zROC_subset_closedAnnulus (x : ℤ → ℂ) {z : ℂ} (hz : z ∈ zROC x) :
+    z ≠ 0 ∧ innerRadius x ≤ (‖z‖₊ : ℝ≥0∞) ∧ (‖z‖₊ : ℝ≥0∞) ≤ outerRadius x :=
   sorry
 
-/-- **1.3** The transform is holomorphic on its region of convergence. -/
+/-- **1.2** The interior of the region of convergence of a unilateral transform is the open
+exterior of a disc. -/
+theorem interior_zROC_zeroExtend_eq (x : ℕ → ℂ) :
+    interior (zROC (zeroExtend x)) =
+      {z : ℂ | z ≠ 0 ∧ innerRadius (zeroExtend x) < (‖z‖₊ : ℝ≥0∞)} :=
+  sorry
+
+/-- **1.3** The transform is holomorphic on the interior of its region of convergence. -/
 theorem analyticOnNhd_bilateralZTransform (x : ℤ → ℂ) :
-    AnalyticOnNhd ℂ (bilateralZTransform x) (zROC x) :=
+    AnalyticOnNhd ℂ (bilateralZTransform x) (interior (zROC x)) :=
   sorry
 
-/-- **1.3** The transform is a Laurent series on its region of convergence, with coefficients
-`a k = x (-k)`. -/
-theorem hasLaurentSeriesOnAnnulus_bilateralZTransform (x : ℤ → ℂ) (h : (zROC x).Nonempty) :
+/-- **1.3** When the interior of the region of convergence is nonempty, the transform is a Laurent
+series on that open annulus, with coefficients `a k = x (-k)`. -/
+theorem hasLaurentSeriesOnAnnulus_bilateralZTransform (x : ℤ → ℂ)
+    (h : (interior (zROC x)).Nonempty) :
     TauCeti.HasLaurentSeriesOnAnnulus (bilateralZTransform x) (fun k ↦ x (-k)) 0
       (innerRadius x).toReal (outerRadius x) :=
   sorry
 
-/-- **1.3** The derivative of the transform. -/
-theorem deriv_bilateralZTransform {x : ℤ → ℂ} {z : ℂ} (hz : z ∈ zROC x) :
+/-- **1.3** The derivative of the transform on the interior of its region of convergence. -/
+theorem deriv_bilateralZTransform {x : ℤ → ℂ} {z : ℂ} (hz : z ∈ interior (zROC x)) :
     deriv (bilateralZTransform x) z = ∑' n : ℤ, (-n : ℂ) * x n * z ^ (-n - 1) :=
   sorry
 
@@ -165,8 +175,9 @@ theorem hasZTransform_reversal (x : ℤ → ℂ) {z : ℂ} (hz : z ≠ 0) (w : �
     HasZTransform (fun n ↦ x (-n)) z w ↔ HasZTransform x z⁻¹ w :=
   sorry
 
-/-- **2.2** Multiplication by `n`: the transform of `n * x n` is `-z` times the derivative. -/
-theorem hasZTransform_intCast_mul {x : ℤ → ℂ} {z : ℂ} (hz : z ∈ zROC x) :
+/-- **2.2** Multiplication by `n`: on the interior of the region of convergence, the transform of
+`n * x n` is `-z` times the derivative. -/
+theorem hasZTransform_intCast_mul {x : ℤ → ℂ} {z : ℂ} (hz : z ∈ interior (zROC x)) :
     HasZTransform (fun n ↦ (n : ℂ) * x n) z (-z * deriv (bilateralZTransform x) z) :=
   sorry
 
@@ -191,9 +202,10 @@ theorem tendsto_unilateralZTransform_cocompact (x : ℕ → ℂ)
     Tendsto (unilateralZTransform x) (cocompact ℂ) (𝓝 (x 0)) :=
   sorry
 
-/-- **2.4** The final-value theorem: if `(z - 1) X(z)` extends holomorphically to a neighbourhood
-of the closed exterior `1 ≤ ‖z‖`, then `x n → lim_{z → 1} (z - 1) X(z)`. -/
-theorem tendsto_finalValue (x : ℕ → ℂ) {F : ℂ → ℂ}
+/-- **2.4** The final-value theorem: if the unilateral transform converges somewhere and
+`(z - 1) X(z)` extends holomorphically to a neighbourhood of the closed exterior `1 ≤ ‖z‖`, then
+`x n → F 1`. -/
+theorem tendsto_finalValue (x : ℕ → ℂ) (hroc : ∃ z, z ∈ zROC (zeroExtend x)) {F : ℂ → ℂ}
     (hF : AnalyticOnNhd ℂ F {z : ℂ | 1 ≤ ‖z‖})
     (hXF : ∀ z ∈ zROC (zeroExtend x), F z = (z - 1) * unilateralZTransform x z) :
     Tendsto x atTop (𝓝 (F 1)) :=
@@ -233,23 +245,27 @@ theorem eq_of_unilateralZTransform_eqOn {x y : ℕ → ℂ} {r : ℝ} (hr : 0 < 
     x = y :=
   sorry
 
-/-- **3.2** Inversion by residues, for a transform meromorphic on the closed disc of radius `r`
-inside the region of convergence, with poles in the finite set `S`. -/
+/-- **3.2** Inversion by residues: if `F` agrees with `bilateralZTransform x` on the circle
+`‖z‖ = r` inside `zROC x`, and `z ↦ F z * z ^ (n - 1)` is meromorphic on the closed disc of
+radius `r` with all poles (points of negative meromorphic order) in the finite set `S` inside
+the open disc, then `x n` is the sum of the residues over `S`. -/
 theorem eq_sum_residue {x : ℤ → ℂ} {r : ℝ} (hr : 0 < r)
-    (h : ∀ z : ℂ, ‖z‖ = r → z ∈ zROC x) (n : ℤ) (S : Finset ℂ)
-    (hm : MeromorphicOn (fun z ↦ bilateralZTransform x z * z ^ (n - 1)) (Metric.closedBall 0 r))
+    (h : ∀ z : ℂ, ‖z‖ = r → z ∈ zROC x) (n : ℤ) (F : ℂ → ℂ)
+    (hF : ∀ z : ℂ, ‖z‖ = r → F z = bilateralZTransform x z) (S : Finset ℂ)
+    (hm : MeromorphicOn (fun z ↦ F z * z ^ (n - 1)) (Metric.closedBall 0 r))
     (hS : (S : Set ℂ) ⊆ Metric.ball 0 r)
     (hpole : ∀ z ∈ Metric.closedBall (0 : ℂ) r,
-      meromorphicOrderAt (fun z ↦ bilateralZTransform x z * z ^ (n - 1)) z ≠ 0 → z ∈ S) :
-    x n = ∑ s ∈ S, TauCeti.Contour.residue (fun z ↦ bilateralZTransform x z * z ^ (n - 1)) s :=
+      meromorphicOrderAt (fun z ↦ F z * z ^ (n - 1)) z < 0 → z ∈ S) :
+    x n = ∑ s ∈ S, TauCeti.Contour.residue (fun z ↦ F z * z ^ (n - 1)) s :=
   sorry
 
 /-- **3.3** The Fourier bridge: when the unit circle lies in the region of convergence, `x n` is
 the `(-n)`-th Fourier coefficient of `θ ↦ X (e^{iθ})` on `AddCircle (2π)`. -/
+local instance : Fact (0 < 2 * Real.pi) := ⟨Real.two_pi_pos⟩
+
 theorem eq_fourierCoeff_comp_toCircle {x : ℤ → ℂ}
     (h : ∀ z : ℂ, ‖z‖ = 1 → z ∈ zROC x) (n : ℤ) :
-    x n = haveI : Fact (0 < 2 * Real.pi) := ⟨Real.two_pi_pos⟩
-      AddCircle.fourierCoeff (T := 2 * Real.pi)
+    x n = AddCircle.fourierCoeff (T := 2 * Real.pi)
       (fun θ ↦ bilateralZTransform x ((AddCircle.toCircle θ : Circle) : ℂ)) (-n) :=
   sorry
 
@@ -268,6 +284,13 @@ theorem hasSum_parseval {x : ℤ → ℂ} {r : ℝ} (hr : 0 < r)
 def SatisfiesRecurrence (d : ℕ) (a : ℕ → ℂ) (g x : ℕ → ℂ) : Prop :=
   ∀ n : ℕ, ∑ j ∈ Finset.range (d + 1), a j * x (n + d - j) = g (n + d)
 
+/-- **4.3** The transfer function `H(z) = C (z I - A)⁻¹ B + D` of a discrete-time state-space
+system. -/
+def stateSpaceTransfer {ι μ ν : Type*} [Fintype ι] [DecidableEq ι]
+    (A : Matrix ι ι ℂ) (B : Matrix ι μ ℂ) (C : Matrix ν ι ℂ) (D : Matrix ν μ ℂ) (z : ℂ) :
+    Matrix ν μ ℂ :=
+  C * (z • (1 : Matrix ι ι ℂ) - A)⁻¹ * B + D
+
 /-- **4.4** A convolution system `h` is BIBO stable when, for every bounded input `u`, the
 convolution `h ⋆ u` exists at every point and is bounded. -/
 def IsBIBOStable (h : ℤ → ℂ) : Prop :=
@@ -275,23 +298,22 @@ def IsBIBOStable (h : ℤ → ℂ) : Prop :=
     DiscreteConvolution.AddConvolutionExists (LinearMap.mul ℂ ℂ) h u ∧
       Bornology.IsBounded (range (h ⋆ᵣ₊ u))
 
-/-- **4.5** Schur stability of a complex polynomial: every root has modulus less than one. -/
-def IsSchurStablePoly (p : ℂ[X]) : Prop := ∀ z : ℂ, p.IsRoot z → ‖z‖ < 1
-
-/-- **4.5** The conjugate reciprocal `p*` of a polynomial of degree `n`: coefficients conjugated
-and reversed, `p*(z) = zⁿ conj (p (1 / conj z))`. -/
-def conjReciprocal (p : ℂ[X]) : ℂ[X] := (p.map (starRingEnd ℂ)).reverse
-
-def schurCohnReduce (p : ℂ[X]) : ℂ[X] :=
-  (Polynomial.C (starRingEnd ℂ p.leadingCoeff) * p -
-    Polynomial.C (p.coeff 0) * conjReciprocal p).divX
-
-/-- **4.1** A rational function `B(z) / A(z)`, with `A` the denominator polynomial in `z`, is the
-unilateral transform of a causal sequence on the exterior of the disc through its outermost
-pole. -/
-theorem exists_hasZTransform_rational (B A : ℂ[X]) (hA : A ≠ 0) :
+/-- **4.1** A proper rational function `B(z) / A(z)` (`B.natDegree ≤ A.natDegree`, `A ≠ 0`) is
+the unilateral transform of a causal sequence on the exterior of the disc through the outermost
+root of `A`. -/
+theorem exists_hasZTransform_rational (B A : ℂ[X]) (hA : A ≠ 0)
+    (hdeg : B.natDegree ≤ A.natDegree) :
     ∃ x : ℕ → ℂ, ∀ z : ℂ, z ≠ 0 → (∀ w : ℂ, A.IsRoot w → ‖w‖ < ‖z‖) →
       HasZTransform (zeroExtend x) z (B.eval z / A.eval z) :=
+  sorry
+
+/-- **4.1** Any rational function `B(z) / A(z)` (`A ≠ 0`, possibly improper) is the bilateral
+transform of a sequence supported on `n ≥ -N` for some `N : ℕ`, on the exterior of the disc
+through the outermost root of `A`. -/
+theorem exists_hasZTransform_rational_bilateral (B A : ℂ[X]) (hA : A ≠ 0) :
+    ∃ x : ℤ → ℂ, (∃ N : ℕ, ∀ n : ℤ, n < -(N : ℤ) → x n = 0) ∧
+      ∀ z : ℂ, z ≠ 0 → (∀ w : ℂ, A.IsRoot w → ‖w‖ < ‖z‖) →
+        HasZTransform x z (B.eval z / A.eval z) :=
   sorry
 
 /-- **4.2** The transform of the solution of a recurrence is rational in the transforms of the
@@ -300,55 +322,63 @@ theorem unilateralZTransform_recurrence {d : ℕ} {a : ℕ → ℂ} {g x : ℕ �
     (hrec : SatisfiesRecurrence d a g x) {z : ℂ} (hx : z ∈ zROC (zeroExtend x))
     (hg : z ∈ zROC (zeroExtend g)) :
     (∑ j ∈ Finset.range (d + 1), a j * z ^ (-(j : ℤ))) * unilateralZTransform x z =
-      unilateralZTransform g z +
+      unilateralZTransform g z - ∑ j ∈ Finset.range d, g j * z ^ (-(j : ℤ)) +
         ∑ j ∈ Finset.range d, ∑ k ∈ Finset.range (j + 1),
           a k * x (j - k) * z ^ (-(j : ℤ)) :=
   sorry
 
+/-- **4.3** Outside the spectral radius of `A`, the state-space transfer function equals the
+Markov-parameter Z-transform series `D + ∑' k : ℕ, z ^ (-(k + 1 : ℤ)) • (C * A ^ k * B)`. -/
+theorem stateSpaceTransfer_eq_tsum {ι μ ν : Type*} [Fintype ι] [DecidableEq ι]
+    [Fintype μ] [Fintype ν] (A : Matrix ι ι ℂ) (B : Matrix ι μ ℂ)
+    (C : Matrix ν ι ℂ) (D : Matrix ν μ ℂ) (z : ℂ)
+    (hz : spectralRadius ℂ A < (‖z‖₊ : ℝ≥0∞)) :
+    stateSpaceTransfer A B C D z =
+      D + ∑' k : ℕ, z ^ (-(k + 1 : ℤ)) • (C * A ^ k * B) :=
+  sorry
+
 /-- **4.4** A causal rational filter is BIBO stable iff every pole of `B / A` lies in the open
-unit disc: every root of `A` whose multiplicity in `A` exceeds its multiplicity in `B`. -/
+unit disc: when `B ≠ 0`, every root of `A` whose multiplicity in `A` exceeds its multiplicity
+in `B` satisfies `‖w‖ < 1`. -/
 theorem isBIBOStable_iff_poles_in_unitDisc (B A : ℂ[X]) (hA : A ≠ 0) (x : ℕ → ℂ)
     (hx : ∀ z : ℂ, z ≠ 0 → (∀ w : ℂ, A.IsRoot w → ‖w‖ < ‖z‖) →
       HasZTransform (zeroExtend x) z (B.eval z / A.eval z)) :
     IsBIBOStable (zeroExtend x) ↔
-      ∀ w : ℂ, A.IsRoot w →
-        (B = 0 ∨ analyticOrderNatAt (fun z ↦ A.eval z) w >
-          analyticOrderNatAt (fun z ↦ B.eval z) w) → ‖w‖ < 1 :=
+      ∀ w : ℂ, A.IsRoot w → B ≠ 0 →
+        analyticOrderNatAt (fun z ↦ B.eval z) w < analyticOrderNatAt (fun z ↦ A.eval z) w →
+          ‖w‖ < 1 :=
   sorry
 
-/-- **4.5** The Schur–Cohn reduction. -/
-theorem isSchurStablePoly_iff_schurCohnReduce {p : ℂ[X]} (hp : 1 ≤ p.natDegree) :
-    IsSchurStablePoly p ↔
-      ‖p.coeff 0‖ < ‖p.leadingCoeff‖ ∧ IsSchurStablePoly (schurCohnReduce p) :=
-  sorry
-
-/-- **4.5** The Jury conditions in degree two: the real polynomial `X² + b X + c` is Schur stable
-iff `|c| < 1` and `|b| < 1 + c`. -/
+/-- **4.5** The Jury conditions in degree two (`n = 2` of Jury 1964, (3.78)): every complex root
+of `X² + b X + c` has modulus less than `1` iff `|c| < 1` and `|b| < 1 + c`. -/
 theorem isSchurStablePoly_quadratic_iff (b c : ℝ) :
-    IsSchurStablePoly ((X ^ 2 + C b * X + C c : ℝ[X]).map (algebraMap ℝ ℂ)) ↔
+    (∀ z : ℂ, ((X ^ 2 + C b * X + C c : ℝ[X]).map (algebraMap ℝ ℂ)).IsRoot z → ‖z‖ < 1) ↔
       |c| < 1 ∧ |b| < 1 + c :=
   sorry
 
-/-- **4.5** The Jury conditions in degree three: the real polynomial `X³ + a X² + b X + c` is
-Schur stable iff `|c| < 1`, `1 + a + b + c > 0`, `1 - a + b - c > 0` and `|b - a c| < 1 - c²`. -/
+/-- **4.5** The Jury conditions in degree three (`n = 3` of (3.77)–(3.78)): every complex root of
+`X³ + a X² + b X + c` has modulus less than `1` iff `|c| < 1`, `1 + a + b + c > 0`,
+`1 - a + b - c > 0` and `|b - a c| < 1 - c²`. -/
 theorem isSchurStablePoly_cubic_iff (a b c : ℝ) :
-    IsSchurStablePoly ((X ^ 3 + C a * X ^ 2 + C b * X + C c : ℝ[X]).map (algebraMap ℝ ℂ)) ↔
+    (∀ z : ℂ,
+      ((X ^ 3 + C a * X ^ 2 + C b * X + C c : ℝ[X]).map (algebraMap ℝ ℂ)).IsRoot z → ‖z‖ < 1) ↔
       |c| < 1 ∧ 0 < 1 + a + b + c ∧ 0 < 1 - a + b - c ∧ |b - a * c| < 1 - c ^ 2 :=
   sorry
 
-/-- **4.5** The Jury conditions in degree four: the real polynomial
-`X⁴ + a X³ + b X² + c X + d` is Schur stable iff `|d| < 1`, `1 + a + b + c + d > 0`,
-`1 - a + b - c + d > 0`, `|b₃| < b₀` and `|c₂| < c₀`, where `(b₀, b₁, b₂, b₃)` and
-`(c₀, c₁, c₂)` are the third and fifth rows of its Jury table. -/
+/-- **4.5** The Jury conditions in degree four (`n = 4` of (3.77)–(3.78)): every complex root of
+`X⁴ + a X³ + b X² + c X + d` has modulus less than `1` iff `|d| < 1`,
+`1 + a + b + c + d > 0`, `1 - a + b - c + d > 0`, `|b₃| < |b₀|` and `|c₂| < |c₀|`, where
+`(b₀, b₁, b₂, b₃)` and `(c₀, c₁, c₂)` are rows 3 and 5 of the constant-first table. -/
 theorem isSchurStablePoly_quartic_iff (a b c d : ℝ) :
-    IsSchurStablePoly
-      ((X ^ 4 + C a * X ^ 3 + C b * X ^ 2 + C c * X + C d : ℝ[X]).map (algebraMap ℝ ℂ)) ↔
+    (∀ z : ℂ,
+      ((X ^ 4 + C a * X ^ 3 + C b * X ^ 2 + C c * X + C d : ℝ[X]).map
+        (algebraMap ℝ ℂ)).IsRoot z → ‖z‖ < 1) ↔
       let b₀ := 1 - d ^ 2
       let b₁ := a - c * d
       let b₂ := b * (1 - d)
       let b₃ := c - a * d
       |d| < 1 ∧ 0 < 1 + a + b + c + d ∧ 0 < 1 - a + b - c + d ∧
-        |b₃| < b₀ ∧ |b₀ * b₂ - b₃ * b₁| < b₀ ^ 2 - b₃ ^ 2 :=
+        |b₃| < |b₀| ∧ |b₀ * b₂ - b₃ * b₁| < |b₀ ^ 2 - b₃ ^ 2| :=
   sorry
 
 /-! ## Layer 5: the 2D Z-transform -/
@@ -365,14 +395,14 @@ def Has2DZTransform (x : ℤ × ℤ → ℂ) (z : ℂ × ℂ) (w : ℂ) : Prop :
 def bilateral2DZTransform (x : ℤ × ℤ → ℂ) (z : ℂ × ℂ) : ℂ :=
   ∑' n : ℤ × ℤ, x n * z.1 ^ (-n.1) * z.2 ^ (-n.2)
 
-/-- **5.1** The region of convergence of the 2D transform. -/
+/-- **5.1** The region of absolute convergence of the 2D transform. -/
 def zROC2D (x : ℤ × ℤ → ℂ) : Set (ℂ × ℂ) := {z | ∃ w, Has2DZTransform x z w}
 
 /-- **5.1** The extension by zero of a first-quadrant sequence. -/
 def zeroExtend2D (x : ℕ × ℕ → ℂ) : ℤ × ℤ → ℂ :=
   fun n ↦ if 0 ≤ n.1 ∧ 0 ≤ n.2 then x (n.1.toNat, n.2.toNat) else 0
 
-/-- **5.2** The region of convergence is a Reinhardt domain. -/
+/-- **5.2** The region of convergence is invariant under phase rotations (Reinhardt symmetry). -/
 theorem mem_zROC2D_iff_norm {x : ℤ × ℤ → ℂ} {z z' : ℂ × ℂ}
     (h1 : ‖z.1‖ = ‖z'.1‖) (h2 : ‖z.2‖ = ‖z'.2‖) :
     z ∈ zROC2D x ↔ z' ∈ zROC2D x :=
@@ -386,14 +416,26 @@ theorem logConvex_zROC2D (x : ℤ × ℤ → ℂ) {z w : ℂ × ℂ} (hz : z ∈
     v ∈ zROC2D x :=
   sorry
 
-/-- **5.3** The 2D transform is holomorphic on its region of convergence. -/
+/-- **5.3** The 2D transform is holomorphic on the interior of its region of convergence. -/
 theorem analyticOnNhd_bilateral2DZTransform (x : ℤ × ℤ → ℂ) :
-    AnalyticOnNhd ℂ (bilateral2DZTransform x) (zROC2D x) :=
+    AnalyticOnNhd ℂ (bilateral2DZTransform x) (interior (zROC2D x)) :=
   sorry
 
-/-- **5.3** The 2D Laurent expansion on the region of convergence. -/
-theorem hasSum_laurent2D {x : ℤ × ℤ → ℂ} {z : ℂ × ℂ} (hz : z ∈ zROC2D x) :
-    HasSum (fun n : ℤ × ℤ ↦ x n * z.1 ^ (-n.1) * z.2 ^ (-n.2)) (bilateral2DZTransform x z) :=
+/-- **5.3** Every function holomorphic on an open product of concentric annuli
+`r.1 < ‖z.1‖ < R.1`, `r.2 < ‖z.2‖ < R.2` (`R.i` allowed to be `⊤`) has a unique convergent
+two-variable Laurent series there. Uniqueness of 2D Z-transform coefficients on an unbounded
+`interior (zROC2D x)` is the case `R.i = ⊤`, equivalently restriction to every finite
+sub-annulus. -/
+theorem existsUnique_laurent2D {f : ℂ × ℂ → ℂ} {r : ℝ × ℝ} {R : ℝ≥0∞ × ℝ≥0∞}
+    (hr1 : 0 ≤ r.1) (hr2 : 0 ≤ r.2)
+    (h1 : ENNReal.ofReal r.1 < R.1) (h2 : ENNReal.ofReal r.2 < R.2)
+    (hf : AnalyticOnNhd ℂ f
+      {z : ℂ × ℂ | r.1 < ‖z.1‖ ∧ (‖z.1‖₊ : ℝ≥0∞) < R.1 ∧
+        r.2 < ‖z.2‖ ∧ (‖z.2‖₊ : ℝ≥0∞) < R.2}) :
+    ∃! a : ℤ × ℤ → ℂ, ∀ z : ℂ × ℂ,
+      r.1 < ‖z.1‖ → (‖z.1‖₊ : ℝ≥0∞) < R.1 →
+      r.2 < ‖z.2‖ → (‖z.2‖₊ : ℝ≥0∞) < R.2 →
+        HasSum (fun n : ℤ × ℤ ↦ a n * z.1 ^ n.1 * z.2 ^ n.2) (f z) :=
   sorry
 
 /-! ## Layer 6: 2D rules, inversion and Parseval -/
@@ -453,29 +495,35 @@ def delayEval (A : MvPolynomial (Fin 2) ℂ) (z : ℂ × ℂ) : ℂ :=
 
 /-- **7.2, Shanks' theorem.** A first-quadrant filter `B / A`, with `A`, `B` polynomials in the
 delay variables and `A(0, 0) ≠ 0`, whose numerator and denominator have no common zero with
-`‖w₁‖ ≤ 1` and `‖w₂‖ ≤ 1`, is BIBO stable iff `A` has no zero there. -/
+`‖w₁‖ ≤ 1` and `‖w₂‖ ≤ 1`, and whose 2D Z-transform equals `B(z₁⁻¹, z₂⁻¹) / A(z₁⁻¹, z₂⁻¹)` on
+some exterior bidisc `‖z₁‖ > R`, `‖z₂‖ > R`, is BIBO stable iff `A` has no zero in the closed
+unit bidisc. -/
 theorem is2DBIBOStable_iff_shanks (B A : MvPolynomial (Fin 2) ℂ)
     (hA0 : MvPolynomial.eval 0 A ≠ 0)
     (hcop : ∀ w : Fin 2 → ℂ, (∀ i, ‖w i‖ ≤ 1) → MvPolynomial.eval w A = 0 →
       MvPolynomial.eval w B ≠ 0)
     (h : ℤ × ℤ → ℂ)
-    (hh : ∀ z : ℂ × ℂ, 1 < ‖z.1‖ → 1 < ‖z.2‖ →
+    (hsupp : ∀ n : ℤ × ℤ, ¬(0 ≤ n.1 ∧ 0 ≤ n.2) → h n = 0)
+    (hh : ∃ R : ℝ, 0 < R ∧ ∀ z : ℂ × ℂ, R < ‖z.1‖ → R < ‖z.2‖ →
       Has2DZTransform h z (delayEval B z / delayEval A z)) :
     Is2DBIBOStable h ↔ ∀ w : Fin 2 → ℂ, (∀ i, ‖w i‖ ≤ 1) → MvPolynomial.eval w A ≠ 0 :=
   sorry
 
 /-- **7.2, Huang's theorem.** In delay variables, `A ≠ 0` on the closed unit bidisc iff
-`A(w₁, w₂) ≠ 0` for `‖w₁‖ = 1`, `‖w₂‖ ≤ 1`, and `A(w₁, 1) ≠ 0` for `‖w₁‖ < 1`. -/
+`A(w₁, w₂) ≠ 0` for `‖w₁‖ = 1`, `‖w₂‖ ≤ 1`, and `A(w₁, 0) ≠ 0` for `‖w₁‖ ≤ 1`
+(Huang 1972 as in Jury 1978, eq. (17): the face `w₂ = 0`, not `w₂ = 1`). -/
 theorem huang_criterion (A : MvPolynomial (Fin 2) ℂ) (hA0 : MvPolynomial.eval 0 A ≠ 0) :
     (∀ w : Fin 2 → ℂ, (∀ i, ‖w i‖ ≤ 1) → MvPolynomial.eval w A ≠ 0) ↔
       (∀ w : Fin 2 → ℂ, ‖w 0‖ = 1 → ‖w 1‖ ≤ 1 → MvPolynomial.eval w A ≠ 0) ∧
-        ∀ w : Fin 2 → ℂ, ‖w 0‖ < 1 → w 1 = 1 → MvPolynomial.eval w A ≠ 0 :=
+        ∀ w : Fin 2 → ℂ, ‖w 0‖ ≤ 1 → w 1 = 0 → MvPolynomial.eval w A ≠ 0 :=
   sorry
 
-/-- **7.2, Goodman's theorem.** In delay variables, `A ≠ 0` on the closed unit bidisc iff `A` has
-no zero on the distinguished boundary `‖w₁‖ = ‖w₂‖ = 1`, `A(w₁, 1) ≠ 0` for `‖w₁‖ ≤ 1`, and
-`A(1, w₂) ≠ 0` for `‖w₂‖ ≤ 1`. -/
-theorem goodman_criterion (A : MvPolynomial (Fin 2) ℂ) (hA0 : MvPolynomial.eval 0 A ≠ 0) :
+/-- **7.2, Strintzis–DeCarlo criterion** (`a = b = 1`). In delay variables, `A ≠ 0` on the closed
+unit bidisc iff `A` has no zero on the distinguished boundary `‖w₁‖ = ‖w₂‖ = 1`,
+`A(w₁, 1) ≠ 0` for `‖w₁‖ ≤ 1`, and `A(1, w₂) ≠ 0` for `‖w₂‖ ≤ 1`
+(Jury 1978, eqs. (18)–(19); not Goodman 1977). -/
+theorem strintzis_decarlo_criterion (A : MvPolynomial (Fin 2) ℂ)
+    (hA0 : MvPolynomial.eval 0 A ≠ 0) :
     (∀ w : Fin 2 → ℂ, (∀ i, ‖w i‖ ≤ 1) → MvPolynomial.eval w A ≠ 0) ↔
       (∀ w : Fin 2 → ℂ, ‖w 0‖ = 1 → ‖w 1‖ = 1 → MvPolynomial.eval w A ≠ 0) ∧
         (∀ w : Fin 2 → ℂ, ‖w 0‖ ≤ 1 → w 1 = 1 → MvPolynomial.eval w A ≠ 0) ∧
