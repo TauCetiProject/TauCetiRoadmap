@@ -1,58 +1,56 @@
-<!--tauceti-status:v1 {"roadmap":"QDifferenceIsomonodromy","to_sha":"d5573ad059a8028aea4cb19c15fa53e5197803b2","ts":"2026-12-08T23:35:00Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"model comparisons for tensor/dual/determinant and the ℂ[ε]/(ε²) check (§0.2), valuation continuity (§0.4), reversal vs j ↦ −j (§0.5), σ = id","state":"partial"},{"id":"Layer 1","remaining":"rational difference connections and the generic fibre (§1.1), now unblocked by the §0.2 models","state":"untouched"},{"id":"Layer 2","remaining":"constant systems E_C (§2.3), bundles V_B (§2.1), assembled regular singular reduction and the §2.5 equivalence","state":"partial"},{"id":"Layer 3","remaining":"Newton polygons and slope filtration (§§3.1–3.3), Ext¹ comparison and rational slopes (§3.5), Laurent models (§3.6)","state":"partial"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"}],"readme_sha":"4baa6e6e15f4ecc9d3bd95290c44b0f981869dd7531668907490943bcdeed95a","roadmap":"QDifferenceIsomonodromy","to_sha":"d5573ad059a8028aea4cb19c15fa53e5197803b2"}-->
+<!--tauceti-status:v1 {"roadmap":"QDifferenceIsomonodromy","to_sha":"c564c6809e20ce0e993ffd41f1f2b6197a11b1ac","ts":"2026-12-27T03:40:37Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"σ = id; §0.2a comparison with modified q-connections; local-frame matrix presentations over general rings; singular support under r-shift reversal","state":"partial"},{"id":"Layer 1","remaining":"§1.1 tensor/dual/pullback comparisons; assembled §1.5 (diagonal frame, zero move, degree, inverses); §1.6 descent; §§1.7–1.8","state":"partial"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","remaining":"slope filtration (§3.2) and its regular-singular converse, tensor/dual slope rules, cohomology and Laurent models for all pure modules, §§3.7–3.8","state":"partial"},{"id":"Layer 4","remaining":"representability (§4.2), realizing every Stokes class (§4.5), rational slopes (§4.6), quotient stack (§4.7)","state":"partial"},{"id":"Layer 5","remaining":"Laurent models for mixed modules (§5.1), full meromorphic Birkhoff factorization (§5.2), §§5.3–5.4 and 5.6","state":"partial"},{"id":"Layer 6","remaining":"transport via §5.4 (§6.1), arbitrary-slope connection-matrix test (§6.4), uniform pole bounds (§6.6) feeding §6.7","state":"partial"},{"id":"Layer 7","remaining":"iterates on finite time ranges and path independence (§7.3), q-Schlesinger equations (§7.4), §7.5","state":"partial"}],"readme_sha":"53e352d0aa4958e08094370b63a3e069bd645d64936e098cbcd4af64cc8ef907","roadmap":"QDifferenceIsomonodromy","to_sha":"c564c6809e20ce0e993ffd41f1f2b6197a11b1ac"}-->
 # Status: QDifferenceIsomonodromy
 
-This file documents the status of the QDifferenceIsomonodromy roadmap up until `d5573ad` (2026-12-08T23:35:00Z). There may have been subsequent updates.
+This file documents the status of the QDifferenceIsomonodromy roadmap up until `c564c68` (2026-12-27T03:40:37Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Layer 0 is nearly complete, short of the comparisons for the new scalar-extension models and a few side statements. Layer 2 is well under way: theta functions, the elliptic quotient as a torus, regular singularity, convergent constant reduction and maps between constant systems are in, but constant fundamental solutions (§2.3) and the regular singular equivalence are not. Layer 3 has begun with descent and integral-slope cohomology. Layer 1 and Layers 4–7 have not begun.
+**At a glance.** Layer 2, the regular singular theory, is done, and every other layer is partial. Layer 1 now has lattice gluing on curves and the Smith type and determinant divisor of §1.3 for bundles. The elementary modifications of §1.5 have all their pieces but no assembled theorem. Nothing for §§5.3–5.4, nor for the rational-slope and stack parts of Layer 4, has landed.
 
 ### Named results
 
-- **The cyclic vector theorem** — a finite-dimensional difference module has a vector whose first `n` iterates under `Φ` form a basis ([`FrobeniusModuleCat.exists_cyclicVector`](https://taucetiproject.org/docs/TauCeti/Algebra/Category/FrobeniusModuleCat/CyclicVector.html#TauCeti.FrobeniusModuleCat.exists_cyclicVector)). Every cyclic module is now [isomorphic to a companion system](https://taucetiproject.org/docs/TauCeti/Algebra/Category/FrobeniusModuleCat/Matrix/Companion.html#TauCeti.FrobeniusModuleCat.ofCompanionIso).
-- **Matrix systems are difference modules** — over a field, systems `σ(Y) = AY` with horizontal matrices as morphisms are equivalent to finite-dimensional difference modules, with gauge transforms as isomorphisms ([`MatrixDifferenceSystem.finiteDimensionalEquivalence`](https://taucetiproject.org/docs/TauCeti/Algebra/Category/FrobeniusModuleCat/Matrix/Category.html#TauCeti.MatrixDifferenceSystem.finiteDimensionalEquivalence)).
-- **Convergent constant reduction** — a contracting, nonresonant analytic system `F` with invertible `F(0)` admits a convergent gauge from the constant system `F(0)`, unique given its initial value ([`AnalyticAt.exists_comp_mul_mul_eq_mul`](https://taucetiproject.org/docs/TauCeti/Analysis/Analytic/DilationEquation/ConstantReduction.html#AnalyticAt.exists_comp_mul_mul_eq_mul)). A [shearing gauge](https://taucetiproject.org/docs/TauCeti/Analysis/Meromorphic/Shearing.html#Matrix.GeneralLinearGroup.exists_shear_forall_charpoly_roots_norm_mem_Ioc) first moves the eigenvalues into `‖q‖ < ‖a‖ ≤ 1`.
-- **Horizontal maps between constant systems** — these are exactly finite Laurent sums `Σ Hₘ zᵐ` with `qᵐHₘC = DHₘ` ([`meromorphicGerms.horizontalLaurentEquiv`](https://taucetiproject.org/docs/TauCeti/Analysis/Meromorphic/ConstantSystem.html#TauCeti.meromorphicGerms.horizontalLaurentEquiv)). They are [constant](https://taucetiproject.org/docs/TauCeti/Analysis/Meromorphic/ConstantSystem.html#TauCeti.meromorphicGerms.horizontal_iff_existsUnique_constantMatrix) when both spectra lie in the fundamental annulus.
-- **Cohomology at negative integral slope** — for the system `z^d C` the normalized difference operator on meromorphic germs is injective, and its cokernel has dimension `d` times the rank ([`meromorphicGerms.finrank_quotient_range_rescaleSubMonomial`](https://taucetiproject.org/docs/TauCeti/Analysis/Meromorphic/DifferenceEquation/NegativeSlope.html#TauCeti.meromorphicGerms.finrank_quotient_range_rescaleSubMonomial)).
+- **Regular singular modules are constant systems.** For `‖q‖ < 1`, constant systems with Laurent-polynomial intertwiners are [equivalent to the regular singular category](https://taucetiproject.org/docs/TauCeti/Analysis/Meromorphic/RegularSingular/Constant/Equivalence.html#TauCeti.ConstantDifferenceSystem.isEquivalence_toRegularSingular), and the equivalence is braided monoidal.
+- **The Birkhoff–Guenther normal form.** For integral slopes, a unique unitriangular gauge takes a block upper triangular system to a unique normal form ([`meromorphicGerms.existsUnique_birkhoffGuenther`](https://taucetiproject.org/docs/TauCeti/Analysis/Meromorphic/DifferenceEquation/BirkhoffGuenther.html#TauCeti.meromorphicGerms.existsUnique_birkhoffGuenther)).
+- **Stokes classes detect analytic equivalence.** Integral-slope systems with the same graded model have equal q-Stokes classes exactly when a holomorphic unitriangular gauge on `ℂˣ` relates them ([`stokesClass_eq_iff`](https://taucetiproject.org/docs/TauCeti/Analysis/Meromorphic/DifferenceEquation/Stokes/Torsor.html#TauCeti.stokesClass_eq_iff)).
+- **Connection matrices detect rational gauge equivalence.** Two systems regular singular at `0` and `∞` have the same Birkhoff connection matrix exactly when a rational horizontal gauge relates them ([`BirkhoffEndpointData.connectionMatrix_eq_iff_exists_gauge`](https://taucetiproject.org/docs/TauCeti/Analysis/Meromorphic/DifferenceEquation/ConnectionMatrix/Gauge.html#TauCeti.RiemannSurface.MeromorphicFunction.BirkhoffEndpointData.connectionMatrix_eq_iff_exists_gauge)).
+- **Bundles from lattices on curves.** On an integral scheme with Noetherian underlying space of dimension at most one, take free full lattices spanned by one finite set away from finitely many points. They [come from a bundle](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/VectorBundle/LocalLattice/Gluing.html#TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.exists_forall_modelLattice_eq_of_eventually_eq_span), and every bundle is [recovered from its lattices](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/VectorBundle/LocalLattice/Gluing.html#TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.modelIso).
 
 ### Notable definitions and infrastructure
 
-- **Regular singularity** ([`FrobeniusModuleCat.IsRegularSingular`](https://taucetiproject.org/docs/TauCeti/Analysis/Meromorphic/RegularSingular.html#TauCeti.FrobeniusModuleCat.IsRegularSingular)) is defined as having a stable holomorphic lattice. It is proved equivalent to the gauge-theoretic condition, and it is closed under the usual operations.
-- **Models along scalar extension** ([`FrobeniusModuleCat.ScalarExtensionModel`](https://taucetiproject.org/docs/TauCeti/Algebra/Category/FrobeniusModuleCat/ExtendScalars/Model.html#TauCeti.FrobeniusModuleCat.ScalarExtensionModel)) are triples `(N, M, α: f*N ≃ M)` with composition and base change. They give §1.1 its generic-fibre language and §3.6 its Laurent models.
-- **Galois descent for difference modules** ([`FrobeniusModuleCat.GaloisDescentData`](https://taucetiproject.org/docs/TauCeti/Algebra/Category/FrobeniusModuleCat/GaloisDescent.html#TauCeti.FrobeniusModuleCat.GaloisDescentData)) descends a module with a commuting semilinear action to its invariants, together with its maps. With the [ramified germ field](https://taucetiproject.org/docs/TauCeti/Analysis/Meromorphic/Ramification.html#TauCeti.meromorphicGerms.Ramified), this is what rational slopes will use.
+- **The determinant divisor of a rational bundle map** has [lattice indices as its coefficients](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/VectorBundle/LocalLattice/DeterminantDivisor.html#TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.determinantDivisor). It is additive under composition, and its class depends only on the two bundles. A lattice-preserving rational isomorphism extends to an isomorphism [exactly when the divisor has weighted degree zero](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/VectorBundle/LocalLattice/DeterminantDivisor.html#TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.existsUnique_genericFiber_mapIso_eq_iff_weightedDegree_eq_zero).
+- **Modification of a rational difference connection** [transports the connection](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/DifferenceConnection/Modification.html#TauCeti.AlgebraicGeometry.RationalDifferenceConnection.modify) along a rational bundle isomorphism. On `ℙ¹` it acts on the [system matrix](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/DifferenceConnection/ProjectiveLine/Matrix.html#TauCeti.AlgebraicGeometry.RationalDifferenceConnection.qSystemMatrix) by `G(qz)A(z)G(z)⁻¹`. On a curve, two modifications are [uniquely isomorphic exactly when their lattices agree](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/DifferenceConnection/Modification.html#TauCeti.AlgebraicGeometry.RationalDifferenceConnection.existsUnique_toWithRationalHom_mapIso_eq_iff_forall_codimensionOnePoint_modifiedLattice_eq).
+- **The Birkhoff connection matrix** of a system regular singular at `0` and `∞` ([`BirkhoffEndpointData.connectionMatrix`](https://taucetiproject.org/docs/TauCeti/Analysis/Meromorphic/DifferenceEquation/ConnectionMatrix.html#TauCeti.RiemannSurface.MeromorphicFunction.BirkhoffEndpointData.connectionMatrix)) is the global invariant for Layers 5 and 6.
 
 ### Roadmap coverage
 
-- **Layer 0** is partial but close to done.
-  - §0.1 lacks only the `σ = id` case.
-  - §0.3 lacks local frames over a general ring and the explicit reversal formula for the `r`-shift.
-  - §0.5 lacks the comparison of reversal with `j ↦ −j`, and the universal property of adjoining `Φ⁻¹` is not established here.
-  - §0.2 has the models with composition and base change. Their comparisons with sums, tensor, dual and determinant, and the `ℂ[ε]/(ε²)` check, are not established here.
-  - §0.4 now has the field at infinity. Continuity for the valuation topology is still missing.
-- **Layer 2** is partial.
-  - §2.2 is essentially done.
-  - §2.1 has the torus and the function field `ℳ(E_q) ≅ ℳ(ℂˣ)^(σ_q)`, but not the bundles `V_B`.
-  - §2.4 has every ingredient, but the assembled reduction of a regular singular module to a constant one, with Jordan blocks, is not stated.
-  - §2.5 has the morphism classification but not the equivalence.
-  - §2.3 is untouched.
-- **Layer 3** is partial.
-  - §3.4 has the basic descent, but not its compatibility with tensor products, exact sequences and slope filtrations.
-  - §3.5 has the augmented complex, negative integral slope in the analytic case, and formal vanishing for `X^d C`.
-  - §§3.1–3.3 and 3.6–3.8 are untouched.
-- **Layer 1** and **Layers 4–7** are untouched.
+- **Layer 2** is done.
+- **Layer 0** is partial. It lacks:
+  - the `σ = id` case;
+  - the §0.2a comparison with modified q-connections;
+  - local-frame presentations over general rings;
+  - the singular support under `r`-shift reversal.
+- **Layer 1** is partial.
+  - §1.2 is in place on curves: gluing, the extension criteria, and the tensor, dual and determinant lattice rules. §1.3 and §1.4 are in place too.
+  - Of §1.5, it has:
+    - [kernel-lift independence](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/VectorBundle/LocalLattice/ElementaryModification.html#TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.modifiedLattice_eq_sup_span_of_covBy);
+    - the simple-pole principal part;
+    - the matrix of a modification in a diagonal frame.
+  - It lacks the §1.1 tensor, dual and pullback comparisons and the assembled §1.5. In §1.6, relative connections, enlargement and base change exist, but descent does not. §§1.7–1.8 are not done.
+- **Layer 3** is partial. It has module slopes, pure normal forms and their classification, Galois descent, and integral-slope cohomology. It also has Laurent models when the orbit operator has a constant matrix. It lacks the slope filtration (§3.2), tensor and dual slope rules, cohomology and Laurent models for all pure modules, and §§3.7–3.8.
+- **Layers 4–7** are partial.
+  - Layer 4 has §4.1 and, for integral slopes, §§4.3–4.4.
+  - Layer 5 has §5.5, the extension of maps from §5.1, and a weak annulus factorization.
+  - Layer 6 has §§6.2–6.3, §6.5, the core of §6.7, and §6.4 for regular singular systems.
+  - Layer 7 has §§7.1–7.2 and the forward and backward Schlesinger steps.
 
 ## The frontier
 
-- **Assembling regular singular reduction (§§2.4–2.5).** Combine shearing with the nonresonant reduction to gauge every regular singular module to a constant system, including Jordan blocks. Then prove that constant systems with Laurent morphisms are equivalent to the regular singular category.
-- **Constant systems and their Jordan factors (§2.3).** Build `E_C` from `e_c` and `exp(ℓ_q log C_u)`. The theta-side inputs are all present.
-- **From the complex to `Ext¹` (§3.5).** Still missing:
-  - the comparison of `Ext¹_D` with `Γ¹` and with extensions, using the resolution that has already landed;
-  - analytic positive slope;
-  - rational slopes, by descent;
-  - the `Hom`/`Ext¹` formula between pure modules.
-- **Newton polygons (§3.1).** Slopes are not yet defined. The cyclic presentations they start from are in place.
-- **Rational difference connections (§1.1).** The §0.2 models it waited on now exist. It still needs the vector-bundle and curve suppliers named in the README.
+- **Elementary modifications (§1.5).** The kernel-lift modification still needs a frame in which its generic map is `diag(z − a, 1, …, 1)`. The zero move to `a/q`, the degree change and the inverse changes then have to be stated for it. A [basis of the lower modification](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Basis/Modification.html#Module.Basis.lowerModification) now exists as the input.
+- **Generic-fibre comparisons (§1.1).** Comparisons of the generic-fibre equivalence with tensor, dual, determinant and pullback of connections are still missing.
+- **The slope filtration of modules (§3.2).** Operator-level factorization exists, but not the unique filtration with pure quotients. The converse "regular singular implies all slopes zero" is also missing, and §4.6 waits on this.
+- **Laurent models of all pure modules (§3.6).** Every pure module still needs a basis on which the orbit operator has a constant matrix.
+- **The connection-matrix test beyond regular singular systems (§6.4).** This needs the connection triples of §5.4, and nothing for §5.4 has landed.

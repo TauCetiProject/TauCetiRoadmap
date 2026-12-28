@@ -29,7 +29,9 @@ outer normal of the inside of a rectifiable Jordan curve (Layer 6).
 
 Those of Layers 1 and 3, the area formula, and the scalar coarea formula, compactness and relative
 isoperimetric inequality of Layer 4 are Tau Ceti declarations named in the supplier contracts of
-the README; they are not restated here. Every other headline is stated below.
+the README, and the rectifiability of the reduced boundary and the perimeter bound of Layer 5 are
+Tau Ceti declarations named in README §5.3 and §5.4; they are not restated here. Every other
+headline is stated below.
 -/
 
 noncomputable section
@@ -162,19 +164,6 @@ theorem tendsto_measure_preimage_add_smul_symmDiff_setOf_inner_lt_inter {Ω : Op
         {y | ⟪y, outerNormal volume Ω s x⟫ < 0}) ∩ K)) (𝓝[>] 0) (𝓝 0) :=
   sorry
 
-/-- **De Giorgi's structure theorem, rectifiability** (Simon 1983, Theorem 14.3, p. 72). The
-reduced boundary of a set of locally finite perimeter in an open subset of an `n`-dimensional
-real inner product space is countably `(n − 1)`-rectifiable. The hypotheses `hu` and `hfin` are those
-of README §5.3, kept for agreement with it: the conclusion also holds without them, since the
-reduced boundary is empty when `s` does not have locally finite perimeter in `Ω`
-(`TauCeti.reducedBoundary_eq_empty_of_not`). -/
-theorem countablyRectifiable_reducedBoundary {Ω : Opens E} {s : Set E}
-    (hu : LocallyIntegrableOn (s.indicator (1 : E → ℝ)) Ω volume)
-    (hfin : ∀ K, IsCompact K → K ⊆ Ω →
-      ∃ U : Opens E, K ⊆ (U : Set E) ∧ perimeter volume U s ≠ ⊤) :
-    CountablyRectifiable (finrank ℝ E - 1) (reducedBoundary volume Ω s) :=
-  sorry
-
 /-- **De Giorgi's structure theorem, the perimeter measure** (Simon 1983, Theorem 14.3, p. 72).
 For a set `s` of locally finite perimeter in `Ω`, the perimeter measure `|Dχ_s|` on `Ω` is the
 `(n − 1)`-dimensional normalized Hausdorff measure restricted to the reduced boundary. The
@@ -198,17 +187,6 @@ theorem euclideanHausdorffMeasure_essentialBoundary_inter_diff_reducedBoundary {
     (hfin : ∀ K, IsCompact K → K ⊆ Ω →
       ∃ U : Opens E, K ⊆ (U : Set E) ∧ perimeter volume U s ≠ ⊤) :
     μHE[finrank ℝ E - 1] ((essentialBoundary volume s ∩ Ω) \ reducedBoundary volume Ω s) = 0 :=
-  sorry
-
-/-- **The perimeter is at most the Hausdorff measure of the essential boundary.** For every
-Lebesgue-measurable `s` and open `Ω`, in `[0, ∞]`, `P(s; Ω) ≤ Hⁿ⁻¹(∂ᴹs ∩ Ω)`. In particular a set
-whose essential boundary has finite `Hⁿ⁻¹` measure in `Ω` has finite perimeter in `Ω`; no
-smoothness of the set is assumed. The bound rests on Federer's criterion for locally finite
-perimeter (Federer 1969, 4.5.11, in the whole space): with it, De Giorgi's theorem and the
-inclusion of the reduced boundary in the essential boundary give the bound (README §5.4). -/
-theorem perimeter_le_euclideanHausdorffMeasure_essentialBoundary_inter (Ω : Opens E) {s : Set E}
-    (hs : NullMeasurableSet s) :
-    perimeter volume Ω s ≤ μHE[finrank ℝ E - 1] (essentialBoundary volume s ∩ Ω) :=
   sorry
 
 end Structure

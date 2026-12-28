@@ -720,8 +720,12 @@ of the representation of 1.3 (g) with value `1` at its highest weight vector (2.
 invariance under the unitary groups, for `n′ = n` (a) with `z = 1` is its contravariance over `ℂ`,
 `⟨S_κ(w)ξ, η⟩_G = ⟨ξ, S_κ(w*)η⟩_G`, and (b) bounds the operator norm of the action of `z` for these norms.
 
-*Needs:* 1.3, 2.1; AdelicUnitaryGroupsAndAlgebraicModularForms §6.1 (action of rational unitary matrices); Mathlib
-`Matrix.IsHermitian` (spectral theorem, for the singular values).
+The rational unitary matrices in (d) act through the representation of 1.3 on each complex factor.
+Each specified embedding commutes with complex conjugation by the CM field property, so applying
+the embedding to the unitary matrix identity gives a unitary complex matrix. The invariance of
+`⟨·,·⟩_G` under the resulting action follows from (c).
+
+*Needs:* 1.3, 2.1; Mathlib `Matrix.IsHermitian` (spectral theorem, for the singular values).
 
 [ShortProof], `Lib/GLn/SchurModule/SchurNorm` (`New.GL.schur_conjTranspose_weylGram_schur`, `New.weylNormSq_schur_le`,
 `New.gramForm_conjWeylRep`, `New.map_weightRep`, `New.gramForm_map_weightRep`)
@@ -2267,7 +2271,7 @@ subgroup; so it acts on a nonzero vector of the normalised Jacquet module (§SR.
 whose absolute value at `diag(ϖ, 1, …, 1)` is `q^{−(n−1)/2}|θ_{σ(0)}(ϖ)| ≥ 1`. If `n ≥ 2`, `diag(ϖ, 1, …, 1)` lies in
 the closed negative cone of the torus (it is in `T⁺`) and not in its compact-times-central part, and this contradicts
 Casselman's criterion (§SR.3.3, *casselman-criterion*). Next, `F = E_w` has characteristic `0`, and by
-AutomorphicSpectralTheory §7.0b (*Unitary and residual-Speh Shintani lift*) the irreducible representation `V_x` of
+AutomorphicSpectralTheory §7.0b (*Unitary induction classification*) the irreducible representation `V_x` of
 (a), with its positive definite invariant hermitian form, is isomorphic to a product, for normalised parabolic
 induction from a block upper triangular parabolic subgroup, of blocks of two kinds: `Speh(𝔡, m)`, the Langlands
 quotient of `|det|^{(m−1)/2}𝔡 × ⋯ × |det|^{−(m−1)/2}𝔡` for an irreducible square-integrable representation `𝔡` of some

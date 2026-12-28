@@ -418,7 +418,7 @@ theorem upperBound_le_of_starfish {C R F : Type*} [CommRing C] [CommRing R] [IsD
 def cartanCompanion {K : Type*} [DecidableEq K] (B : Matrix K K ℤ) : Matrix K K ℤ :=
   fun i j ↦ if i = j then 2 else -|B i j|
 
-/-- **Finite type** (§4.1, conditions 1 ⟺ 2, geometric type): finitely many cluster variables
+/-- **Finite type** (§4.3, conditions 1 ⟺ 2, geometric type): finitely many cluster variables
 exactly when some reachable principal block has a Cartan companion of finite type. -/
 theorem finite_clusterVariables_iff [Fintype K] {F : Type*} [Field F]
     (s : Seed (CoefficientSystem.trivial ℤ) row (1 : ℤˣ) F) (hs : s.state.IsBinary) :
@@ -427,7 +427,7 @@ theorem finite_clusterVariables_iff [Fintype K] {F : Type*} [Field F]
         (cartanCompanion fun i j ↦ t.state.exchange.matrix (row i) j) := by
   sorry
 
-/-- **2-finiteness** (§4.1, conditions 2 ⟺ 3). -/
+/-- **2-finiteness** (§4.3, conditions 2 ⟺ 3). -/
 theorem exists_isFiniteType_iff_forall_le_three {K : Type*} [Fintype K] [DecidableEq K]
     (B : ExchangeMatrix (Function.Embedding.refl K)) :
     (∃ w, TauCeti.IsFiniteType

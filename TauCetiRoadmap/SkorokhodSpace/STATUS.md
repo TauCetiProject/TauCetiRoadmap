@@ -1,36 +1,51 @@
-<!--tauceti-status:v1 {"roadmap":"SkorokhodSpace","to_sha":"c1b405a572ca8a5533de0e2396d51c61330b9871","ts":"2026-12-06T19:17:05Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"the J1 metric and Polishness (1.2); the unit interval and restrictions (1.3); the Borel structure (1.4); shift, stop and concat (1.5)","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"}],"readme_sha":"ba249b7c1c16c68de9e3677b7c142a9283390aa98b694a9f19e294eba0e450c5","roadmap":"SkorokhodSpace","to_sha":"c1b405a572ca8a5533de0e2396d51c61330b9871"}-->
+<!--tauceti-status:v1 {"roadmap":"SkorokhodSpace","to_sha":"017645e1e702a05c75900a92601120c608b8fde3","ts":"2026-12-26T21:52:07Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"vector-valued form of Ethier–Kurtz Theorem 9.4 (2.10): tightness of (f_1, …, f_k) ∘ X in D([0,∞);ℝ^k) and ℝ^∞","state":"partial"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","remaining":"assembled tendstoInDistribution_stepPath_levy (4.3); domain-of-attraction limit (4.5); assembled tendstoInDistribution_stepPath_martingale (4.6)","state":"partial"}],"readme_sha":"40f28af4598ce5ed239cc30429b15cca06a22b5aeb5758872158db5f5cda31cc","roadmap":"SkorokhodSpace","to_sha":"017645e1e702a05c75900a92601120c608b8fde3"}-->
 # Status: SkorokhodSpace
 
-This file documents the status of the SkorokhodSpace roadmap up until `c1b405a` (2026-12-06T19:17:05Z). There may have been subsequent updates.
+This file documents the status of the SkorokhodSpace roadmap up until `017645e` (2026-12-26T21:52:07Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Item 1.1 is done. The carrier `D([0,∞);E)` of càdlàg paths exists, with its jump sizes, the junk-value constructor and the structural lemmas about partitions, jumps and compactness. Nothing else has begun: there is no J1 topology, no Borel structure, no weak-convergence or tightness theory, no continuity of functionals and no functional limit theorem.
+**At a glance.** Layers 1 and 3 are done. Layer 2 is done except for the vector-valued form of the martingale-approximation theorem. In Layer 4, Donsker's theorem in `D` and the Lévy laws on `D` are proved. Skorokhod's random-walk theorem and the functional martingale CLT have all their ingredients but neither is assembled, and the domain-of-attraction limit has not begun.
 
 ### Named results
 
-- **Billingsley's partition lemma** — for every `ε > 0` and horizon `T`, a càdlàg path has a finite partition of `[0,T]` on whose half-open cells any two of its values are less than `ε` apart ([`IsCadlag.exists_partition_dist_lt`](https://taucetiproject.org/docs/TauCeti/Topology/Order/Cadlag/Jumps.html#IsCadlag.exists_partition_dist_lt)).
-- **Countability of jump times** — a càdlàg path jumps at only countably many times ([`Cadlag.countable_setOf_jumpSize_pos`](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Basic.html#TauCeti.Cadlag.countable_setOf_jumpSize_pos)). Before any time `T` only finitely many of these jumps exceed a given `ε`, and the values on `[0,T]` have compact closure ([`Cadlag.finite_setOf_jumpSize_gt`](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Basic.html#TauCeti.Cadlag.finite_setOf_jumpSize_gt)). This is the input that the J1 metric's separation axiom needs.
-- **Bolzano–Weierstrass for càdlàg functions** — along any sequence of times in a compact set, the values have a subsequence converging to a value or to a left limit at some time in the set ([`IsCadlag.tendsto_subseq`](https://taucetiproject.org/docs/TauCeti/Topology/Order/Cadlag/Jumps.html#IsCadlag.tendsto_subseq)). It follows that the image of a compact set [has compact closure](https://taucetiproject.org/docs/TauCeti/Topology/Order/Cadlag/Jumps.html#IsCadlag.isCompact_closure_image), made up of values and left limits.
+- **Donsker's theorem in `D`**: a random walk has independent identically distributed square-integrable steps, centred at their mean. Its rescaled step paths [converge in law](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Donsker.html#ProbabilityTheory.iIndepFun.tendstoInDistribution_stepPath_brownian) to `σB` in `D([0,∞);ℝ)`. The Erdős–Kac theorem for the maximum and the convergence of first-passage times follow from it.
+- **Polishness of the Skorokhod space**: for a Polish state space, the half-line J1 space is [Polish](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Complete.html#TauCeti.Cadlag.polishSpace) (Ethier–Kurtz, Theorem 5.6).
+- **Aldous's criterion**: take adapted random paths whose increments after bounded stopping times vanish in probability and whose values at a dense set of times are tight. Their laws are [tight](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Aldous.html#TauCeti.Cadlag.isTightMeasureSet_of_aldous). For a continuous limit, this condition together with finite-dimensional convergence [is equivalent to convergence in law](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Aldous.html#TauCeti.Cadlag.tendstoInDistribution_iff_aldous).
+- **Kurtz's criterion**: conditional bounds on the product of a forward and a backward increment [give tightness](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Kurtz.html#TauCeti.Cadlag.isTightMeasureSet_of_kurtz). The one-sided form and the converse for tight laws are proved too (Ethier–Kurtz, Theorem 8.6).
+- **Lévy processes as laws on `D`**: every infinitely divisible law on `ℝ` is the time-one law of [exactly one law on `D([0,∞);ℝ)`](https://taucetiproject.org/docs/TauCeti/Probability/LevyProcesses/CadlagLaw.html#TauCeti.IsInfinitelyDivisible.existsUnique_levyLaw) under which the coordinate process is Lévy (Sato, Theorem 11.5, for the càdlàg modification).
 
 ### Notable definitions and infrastructure
 
-- **Càdlàg paths** — [`Cadlag`](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Basic.html#TauCeti.Cadlag) bundles a map `ℝ≥0 → E` with Mathlib's `IsCadlag`. It is the carrier on which every later layer is stated.
-- **Jump size** — [`Cadlag.jumpSize`](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Basic.html#TauCeti.Cadlag.jumpSize) is the distance from `x(t-)` to `x(t)`. It vanishes exactly at continuity points and always at time `0`. The jump-counting results are stated with it, and the largest-jump functional of 3.1 will use it too.
-- **The junk-value constructor** — [`Cadlag.ofFun`](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Basic.html#TauCeti.Cadlag.ofFun) keeps a càdlàg function and sends any other function to the constant path at its value at `0`. This lets restriction, shift, stopping, concatenation, composition and step paths all be defined as total maps.
+- **The Ethier–Kurtz J1 metric** [`Cadlag.j1EDist`](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/J1EDist.html#TauCeti.Cadlag.j1EDist). Its convergence is characterised by time changes, and every continuity statement of Layer 3 goes through that characterisation.
+- **The càdlàg modulus `w'`** [`cadlagModulus`](https://taucetiproject.org/docs/TauCeti/Topology/Order/Cadlag/Modulus.html#TauCeti.cadlagModulus) is the quantity that the compactness theorem, the [tightness criterion](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Tight.html#TauCeti.Cadlag.isTightMeasureSet_iff) and the criteria of Aldous and Kurtz all control.
+- **Martingale approximability** [`IsMartingaleApproximable`](https://taucetiproject.org/docs/TauCeti/Probability/Process/MartingaleApproximation.html#TauCeti.IsMartingaleApproximable): a family of real processes is uniformly close to processes `Y` such that `Y − ∫Z` is a martingale, with drifts `Z` bounded in `L^p`, `p > 1`. Through Kurtz's criterion, it is the hypothesis that gives [tightness of `f ∘ X`](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/MartingaleApproximation.html#TauCeti.Cadlag.isTightMeasureSet_map_of_isMartingaleApproximable).
 
 ### Roadmap coverage
 
-Layer 1 is partial. Item 1.1 is done, and the general `IsCadlag` lemmas behind it apply beyond the bundled type. Items 1.2 (the J1 metric on `[0,∞)` and Polishness), 1.3 (the unit interval and restrictions), 1.4 (evaluations and the Borel σ-algebra) and 1.5 (shift, stopping and concatenation) are untouched. Layers 2, 3 and 4 are untouched. That includes the mapping and representation theorems, the modulus `w'`, compactness, tightness, Aldous's criterion, the continuity of the path functionals, Donsker's theorem in `D`, Skorokhod's theorem and the functional martingale central limit theorem.
+- **Layers 1 and 3 are done.**
+- **Layer 2 is done except for one part of 2.10.**
+  - Items 2.1–2.8 are done.
+  - Item 2.9 is done:
+    - [tightness through test functions](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Map/Tight.html#TauCeti.Cadlag.isTightMeasureSet_iff_map) (Theorem 9.1);
+    - embeddings of path spaces along embeddings of state spaces, which are measurable embeddings for Polish `E`;
+    - both parts of Corollary 9.3 in the [one-point compactification](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Map/OnePoint.html#Dense.cadlag_tendstoInDistribution_of_isTight_map).
+  - Item 2.10 has Theorem 9.4 only for a single real `f`. Tightness of `(f₁, …, f_k) ∘ X` in `D([0,∞);ℝ^k)`, and in `ℝ^∞`, is missing.
+- **Layer 4 is partial.**
+  - Items 4.1, 4.2 and 4.4 are done.
+  - Item 4.3 has the tightness of the step paths, the convergence of their finite-dimensional laws and the Lévy limit. It lacks the assembled `tendstoInDistribution_stepPath_levy`.
+  - Item 4.6 has the [finite-dimensional convergence](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/MartingaleArray.html#TauCeti.Cadlag.tendstoInDistribution_stepPath_eval_of_sum_sq) and Aldous's condition for martingale difference arrays. It lacks `tendstoInDistribution_stepPath_martingale`.
+  - Item 4.5 is untouched.
+  - Of the examples, the first-passage and running-maximum limits are done.
 
 ## The frontier
 
-- **The J1 metric on `[0,∞)` (1.2)** — this needs the log-slope `Cadlag.logSlope`, Ethier and Kurtz's `Cadlag.j1EDist` and the proof that it is a metric. Separation uses the countability of jumps, which is now available. Metrizability, separability, the time-change characterisation of convergence, completeness, Polishness and the closed embedding of continuous paths follow.
-- **The mapping theorem and Skorokhod's representation (2.1, 2.2)** — these are stated for general (pseudo-)metric and Polish spaces and do not involve the path space, so they can be built alongside Layer 1.
-- **Evaluations and the Borel σ-algebra (1.4)** — this needs continuity of evaluation at continuity points, generation of the Borel σ-algebra by evaluations at a dense set of times, and uniqueness of laws from finite-dimensional laws. It waits on 1.2 and 1.3.
-- **The unit interval and restrictions (1.3)** — this needs Billingsley's metric on `D([0,1];E)` and the rescaled restriction and extension maps. It depends on 1.2 and on OptimalTransport §8.5 for the carrier `D([0,1];E)` and its Polish structure.
-- **The modulus `w'` (2.3)** — that `w'(x, δ, T) → 0` follows from the finiteness of large jumps in 1.1. Its semicontinuity and Borel measurability wait on 1.2 and 1.4.
+- **Skorokhod's theorem for random walks (4.3)**: combine [tightness](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/RandomWalk/Tight.html#MeasureTheory.TendstoInDistribution.isTightMeasureSet_map_stepPath) and [finite-dimensional convergence](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/RandomWalk.html#MeasureTheory.TendstoInDistribution.stepPath_eval_levy) through [convergence from tightness and finite-dimensional laws](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/FiniteDimensional.html#TauCeti.Cadlag.tendstoInDistribution_of_isTight). Every input is in the tree.
+- **The functional martingale CLT (4.6)**: Aldous's condition and finite-dimensional convergence for the step paths are both proved. The limit `σB` is continuous, so the Aldous equivalence should close the argument.
+- **Random walks in a domain of attraction (4.5)**: this reduces to 4.3 after centring, and 4.3 is its only blocker.
+- **Vector-valued martingale approximations (2.10)**: extend Theorem 9.4 from `f ∘ X` to `(f₁, …, f_k) ∘ X`, by summing the one-sided Kurtz bounds. The case `k = ∞` follows from tightness of the finite projections.
+- **The stable-domain example of Layer 4**: the largest centred step of a walk in a stable domain of attraction converges to the largest jump of the stable process. This waits on 4.5.

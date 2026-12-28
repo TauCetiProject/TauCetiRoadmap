@@ -594,16 +594,13 @@ hypothesis is the one §3.5 consumes. Proof route:
   the indicator of `[β, α]`, is `0.4677 + 0.7568i`, the value of the formula above; with `χ(m)` in
   place of `χ⁻¹(m)` the formula gives `0.8861 + 0.0799i`.
 
-*Needs:* §§0.4, 0.5, 3.1, 3.2, 3.3, 3.5; Layer 6 `LapkovaSmallModuliVerified`; Mathlib
+*Needs:* §§0.4, 0.5, 3.1, 3.2, 3.3, 3.5; §6.1 (`LapkovaSmallModuliVerified`); Mathlib
 `DirichletCharacter.Even`, `DirichletCharacter.Odd`.
 
 ### 3.5 Lapkova's constants and the rounded Frolenkov–Soundararajan forms
 
-Define `LapkovaBound` `χ`, the proposition that every interval sum of `χ` is at most
-`(2/π²)√q log q + 0.9467√q + 1.668` if `χ` is even and at most
-`(1/(2π))√q log q + 0.8204√q + 1.0285` if `χ` is odd. Prove `polya_vinogradov_lapkova`: under
-`LapkovaSmallModuliVerified` (§6.1), every primitive `χ` modulo `q > 1` satisfies `LapkovaBound`,
-that is,
+Prove `polya_vinogradov_lapkova`: under `LapkovaSmallModuliVerified` (§6.1), every primitive `χ`
+modulo `q > 1` satisfies `LapkovaBound` (§6.1), that is,
 
     M_χ ≤ (2/π²)√q log q + 0.9467√q + 1.668    (χ even),
     M_χ ≤ (1/(2π))√q log q + 0.8204√q + 1.0285  (χ odd)
@@ -646,7 +643,7 @@ from `q = 24` for odd `χ`); for `q ≤ 25` the Layer 6 hypothesis `LapkovaSmall
   constant would be `0.16005` and the bound `2211.2`, below Lapkova's, so that form is not a
   consequence of Lemma 3A. At `q₀ = 1200`, `A = 0.27905`.
 
-*Needs:* §3.1; §0.5; Layer 6 `LapkovaSmallModuliVerified`.
+*Needs:* §3.1; §0.5; §6.1 (`LapkovaBound`, `LapkovaSmallModuliVerified`).
 
 ### 3.6 the Frolenkov–Soundararajan bound for nonprincipal characters
 
@@ -683,8 +680,8 @@ Frolenkov–Soundararajan even form starts at `q = 980` from Lemma 3A.
 ### Dependencies
 
 Layer 0 (§§0.4–0.6). Mathlib: Gauss sums, primitive characters, Abel's limit theorem, Fourier
-series of continuous periodic functions. Tau Ceti: the primitive Gauss-sum norm. Layer 6:
-`LapkovaSmallModuliVerified`.
+series of continuous periodic functions. Tau Ceti: the primitive Gauss-sum norm. §6.1:
+`LapkovaBound`, `LapkovaSmallModuliVerified`.
 
 ## Layer 4: explicit Burgess inequalities for a prime modulus
 
@@ -887,14 +884,11 @@ to `30`; and `π(A) ≤ (A + 1)/2 ≤ H/(2dB) + 1/2`; and bound `H/π(A)` by `π
 integers `A ≥ 3`, which is AnalyticNumberTheoryPartI §0.5 for `A ≥ 59` and `McGownSmallRange` for
 `3 ≤ A ≤ 58`. The closing inequality is (A.5), equivalent to (A.2).
 
-*Table.* Define `mcgownConstant` `r`, the tabulated constant `C(r)` below for `2 ≤ r ≤ 15` (and
-`0` outside that range). Prove `burgess_mcgown_table`: under `RosserSchoenfeldFiniteRangeInput`,
+*Table.* Prove `burgess_mcgown_table`: under `RosserSchoenfeldFiniteRangeInput`,
 `McGownSmallRange` and `McGownTableCertificate` (§6.5), for primes `p ≥ 2 · 10⁴`, `2 ≤ r ≤ 15`,
 every integer `N₀` and every integer `1 ≤ H ≤ 4p^{1/2+1/(4r)}`,
 `|Σ_{N₀ < n ≤ N₀+H} χ(n)| < C(r) H^{1−1/r} p^{(r+1)/(4r²)} (log p)^{1/(2r)}` with
-`C(2) = 10.0366`, `C(3) = 4.9539`, `C(4) = 3.6493`, `C(5) = 3.0356`, `C(6) = 2.6765`,
-`C(7) = 2.4400`, `C(8) = 2.2721`, `C(9) = 2.1467`, `C(10) = 2.0492`, `C(11) = 1.9712`,
-`C(12) = 1.9073`, `C(13) = 1.8540`, `C(14) = 1.8088`, `C(15) = 1.7700` (mcgown2012 Theorem A.1,
+`C(r) = mcgownConstant r`, the tabulated constant of §6.5 (mcgown2012 Theorem A.1,
 lines 1030–1050; trevino2015 Theorem C, lines 113–128; tmeemt-art15 lines 291–338). Proof: the
 parametric form at `d = 11`, `p₀ = 2 · 10⁴` (mcgown2012 line 1433) with `C = C₀(r)`, the right
 side of (A.2), which satisfies (A.1) by `McGownTableCertificate`; since `√(11r) ≥ 4` the range of
@@ -919,20 +913,13 @@ side of (A.2), which satisfies (A.1) by `McGownTableCertificate`; since `√(11r
   `A = 4`, where `4/log 4 = 2.885 > 2 = π(4)`.
 
 *Needs:* §§4.1, 4.2, 4.3; AnalyticNumberTheoryPartI §0.5; Mathlib `Real.rpow`, `Real.log`,
-`Nat.primeCounting`; Layer 6 `McGownSmallRange`, `McGownTableCertificate`.
+`Nat.primeCounting`; §§6.5 and 6.8 (`mcgownConstant`, `McGownTableCertificate`,
+`McGownSmallRange`).
 
 ### 4.5 Treviño's uniform and tabulated Burgess inequalities
 
-Define `trevinoTable1` `e r`, the constant `c₁(r, p₀)` of Treviño's Table 1 at `p₀ = 10^e` for
-`e ∈ {7, 10, 20}` and `2 ≤ r ≤ 10`, and `0` elsewhere: for `p₀ = 10⁷`:
-`2.7381, 2.0197, 1.7308, 1.6107, 1.5482, 1.5052, 1.4703, 1.4411, 1.4160` (`r = 2, …, 10`); for
-`10¹⁰`: `2.5173, 1.7385, 1.5151, 1.4572, 1.4274, 1.4042, 1.3846, 1.3662, 1.3495`; for `10²⁰`:
-`2.3549, 1.3695, 1.3104, 1.2987, 1.2901, 1.2813, 1.2729, 1.2641, 1.2562` (trevino2015 Table 1,
-lines 97–107). Define `trevinoTable3` `e r`, the constant `c₂(r, p₀)` of Table 3 at `p₀ = 10^e`
-for `e ∈ {10, 15, 20}` and `2 ≤ r ≤ 10`, and `0` elsewhere: for `p₀ = 10¹⁰`:
-`3.6529, 2.5888, 2.1914, 1.9841, 1.8508, 1.7586, 1.6869, 1.6283, 1.5794`; for `10¹⁵`:
-`3.5851, 2.5144, 2.1258, 1.9231, 1.7959, 1.7066, 1.6384, 1.5857, 1.5410`; for `10²⁰`:
-`3.5751, 2.4945, 2.1078, 1.9043, 1.7757, 1.6854, 1.6187, 1.5654, 1.5216` (lines 145–155).
+`trevinoTable1` `e r` (§6.6) and `trevinoTable3` `e r` (§6.7) are the constants `c₁(r, p₀)` and
+`c₂(r, p₀)` of Treviño's Tables 1 and 3 at `p₀ = 10^e`.
 
 *Theorem 1.* Prove `burgess_trevino_table1`: under `TrevinoTable1Certificate` (§6.6), for
 `e ∈ {7, 10, 20}`, `2 ≤ r ≤ 10`, primes `p ≥ 10^e`, nonprincipal `χ` modulo `p`, `M ∈ ℤ` and
@@ -977,14 +964,14 @@ range restriction (lines 1324–1334).
 - The arXiv text tabulates `c₂` for `p₀ ∈ {10¹⁰, 10¹⁵, 10²⁰}`; the TME-EMT page prints a column
   `p₀ = 10⁷` with values `3.7451, …, 1.6260` (tmeemt-art15 lines 236–282) that matches neither
   heading nor values; at `r = 2`, `p₀ = 10²⁰` the page's `3.5341` is smaller than the arXiv
-  `3.5751`. The table stated here is the arXiv one.
+  `3.5751`. The table stated in §6.7 is the arXiv one.
 - Table 1 at `r = 2`, `p = 10⁷`: the bound is `2.7381 · p^{3/16}(log p)^{1/2}√N = 225.8√N`,
   below the trivial bound `N` exactly when `N > 5.1 · 10⁴`; this is the lower end
   `c₁(2)² p^{3/8} log p ≈ 5.1 · 10⁴` of the range (37) in which the induction works.
 - Corollary 1 at `r = 1` reads `|S| ≤ 2.74√p log p`, implied by §3.2.
 
-*Needs:* §§0.4, 3.2, 4.1, 4.2, 4.3; Mathlib `Real.rpow`, `Real.log`, `Nat.doubleFactorial`; Layer 6
-`TrevinoTable1Certificate`, `TrevinoTable3Certificate`.
+*Needs:* §§0.4, 3.2, 4.1, 4.2, 4.3; Mathlib `Real.rpow`, `Real.log`, `Nat.doubleFactorial`; §§6.6
+and 6.7 (`trevinoTable1`, `trevinoTable3`, `TrevinoTable1Certificate`, `TrevinoTable3Certificate`).
 
 ### Examples
 
@@ -996,8 +983,9 @@ McGown's constant at `r = 2` is `C₀(2) = 252^{1/4}/(1 − 2/√11) = 10.036550
 
 Layer 0 (§0.4), Layer 3 (§3.2). CharacterSumsOverFiniteFields §4.7;
 AnalyticNumberTheoryPartI §0.5 (for §4.4). Tau Ceti: `DirichletCharacter.sum_range_level_eq_zero`.
-Mathlib: Jensen's inequality, `Nat.primeCounting`. Layer 6: `McGownSmallRange`,
-`McGownTableCertificate`, `TrevinoTable1Certificate`, `TrevinoTable3Certificate`.
+Mathlib: Jensen's inequality, `Nat.primeCounting`. §§6.5–6.8: `mcgownConstant`,
+`McGownTableCertificate`, `trevinoTable1`, `TrevinoTable1Certificate`, `trevinoTable3`,
+`TrevinoTable3Certificate`, `McGownSmallRange`.
 
 ## Layer 5: explicit sieve upper bounds
 
@@ -1177,8 +1165,8 @@ Results:
 - The tent `f(t) = min(t − x, x + y − t)` on `I`: `‖f‖₁ = y²/4`, `‖f‖_∞ = y/2`, `‖f′‖₁ = y`,
   so `ρ_I(f) = y/6`; the weight costs a factor `6` inside the logarithm compared with `f ≡ 1`.
 
-*Needs:* §§5.1, 5.3; ExplicitPrimeCounting §0.1 (Büthe's asymptotic for `S`); Layer 6
-`ButheSmallRangeVerified`, `ButheMediumRangeVerified`.
+*Needs:* §§5.1, 5.3; ExplicitPrimeCounting §0.1 (Büthe's asymptotic for `S`); §§6.2 and 6.3
+(`ButheSmallRangeVerified`, `ButheMediumRangeVerified`).
 
 ### 5.5 the weighted arithmetic large sieve, the sifted Brun–Titchmarsh bound and the Ramaré–Viswanadham sums
 
@@ -1281,15 +1269,14 @@ bound in `t` alone, to be compared with `2t/log t`.
 
 ### 5.6 integers free of small prime factors
 
-Define `roughCount` `x z`, the count `Φ(x, z)` of the integers `1 ≤ n ≤ x` with no prime factor
-`p ≤ z`. Prove `fan_rough_count`: under `RosserSchoenfeldFiniteRangeInput`,
-`MVDiagonalFiniteRange` and `FanFiniteRange`, for reals `1 < z ≤ x`, `Φ(x, z) < x/log z`; if
-moreover `x ≥ 8` and `z ≥ max(3, √x)`, `Φ(x, z) < x/log z − x/(2 log² z)`; and if
-`max(2, x^{2/5}) ≤ z ≤ √x`, `Φ(x, z) < 2x/(3 log z)` (fan2022 Theorem, inequalities (4)–(6),
-lines 157–163; tmeemt-art14 lines 181–191 state (4)). The source states (5) for every `x` with
-`z ≥ max(3, √x)`; it fails at `x = 7` for `4.9910 < z < 5` (Checks), so it is stated here for
-`x ≥ 8`. Proof route (fan2022 lines 164–463): for `1 < z < 3`, `Φ(x, z)` is `⌊x⌋` (`z < 2`) or the
-number of odd `n ≤ x` (`z ≥ 2`); for `3 ≤ z ≤ x^{2/5}`,
+With `Φ(x, z)` = `roughCount x z` (§6.4), prove `fan_rough_count`: under
+`RosserSchoenfeldFiniteRangeInput`, `MVDiagonalFiniteRange` and `FanFiniteRange`, for reals
+`1 < z ≤ x`, `Φ(x, z) < x/log z`; if moreover `x ≥ 8` and `z ≥ max(3, √x)`,
+`Φ(x, z) < x/log z − x/(2 log² z)`; and if `max(2, x^{2/5}) ≤ z ≤ √x`, `Φ(x, z) < 2x/(3 log z)`
+(fan2022 Theorem, inequalities (4)–(6), lines 157–163; tmeemt-art14 lines 181–191 state (4)). The
+source states (5) for every `x` with `z ≥ max(3, √x)`; it fails at `x = 7` for `4.9910 < z < 5`
+(Checks), so it is stated here for `x ≥ 8`. Proof route (fan2022 lines 164–463): for `1 < z < 3`,
+`Φ(x, z)` is `⌊x⌋` (`z < 2`) or the number of odd `n ≤ x` (`z ≥ 2`); for `3 ≤ z ≤ x^{2/5}`,
 SieveMethodsAndPrimePatterns §2.9 with the class `0` forbidden at every prime `p ≤ z` gives
 `Φ(x, z) ≤ (x + z²)/S(z)`, and §5.1 gives `S(z) ≥ log z + 0.89`; for `z ≥ x^{2/5}`,
 `Φ(x, z) = 1 + π(x) − π(z) + #{pq ≤ x : z < p ≤ q}` (and its analogue for (6)) bounded with
@@ -1308,8 +1295,8 @@ arguments at least `319` when `x ≥ 2 · 10⁶`; for `x < 2 · 10⁶` the Layer
   `8/10 − 8/200 = 0.76`.
 
 *Needs:* SieveMethodsAndPrimePatterns §2.9; AnalyticNumberTheoryPartI §§0.5, 0.8, 0.19, 0.20;
-§5.1 (the bound from `z = 3`, under `MVDiagonalFiniteRange` of ExplicitPrimeCounting §0.1); Layer 6
-`FanFiniteRange`.
+§5.1 (the bound from `z = 3`, under `MVDiagonalFiniteRange` of ExplicitPrimeCounting §0.1); §6.4
+(`roughCount`, `FanFiniteRange`).
 
 ### Examples
 
@@ -1322,8 +1309,8 @@ Layer 0 is not needed. SieveMethodsAndPrimePatterns §§1.3, 2.9; ExplicitZetaBo
 AnalyticNumberTheoryPartI §§0.5, 0.8, 0.19, 0.20; ExplicitPrimeCounting §0.1 (the diagonal bound
 under `MVDiagonalFiniteRange` and Büthe's asymptotic for `S` in 5.1, 5.4, 5.5 and 5.6, the
 comparison of `L₁` and `L_k` in 5.5, `brun_titchmarsh` in the Checks of 5.4); Mathlib
-`BoundingSieve`, absolutely continuous functions. Layer 6: `ButheSmallRangeVerified`,
-`ButheMediumRangeVerified`, `FanFiniteRange`.
+`BoundingSieve`, absolutely continuous functions. §§6.2–6.4: `ButheSmallRangeVerified`,
+`ButheMediumRangeVerified`, `roughCount`, `FanFiniteRange`.
 
 ## Layer 6: computational hypotheses
 
@@ -1337,8 +1324,12 @@ conclusion of the theorem that consumes it.
 
 ### 6.1 small moduli in Lapkova's lemma
 
+Define `LapkovaBound` `χ`, the proposition that every interval sum of `χ` is at most
+`(2/π²)√q log q + 0.9467√q + 1.668` if `χ` is even and at most
+`(1/(2π))√q log q + 0.8204√q + 1.0285` if `χ` is odd (lapkova2018 Lemma 3A, lines 245–282).
+
 `LapkovaSmallModuliVerified`: for every `2 ≤ q ≤ 25` and every primitive character `χ` modulo `q`,
-`LapkovaBound χ` (§3.5) holds (lapkova2018, proof of Lemma 3A, lines 291–408). §3.5 consumes it
+`LapkovaBound χ` holds (lapkova2018, proof of Lemma 3A, lines 291–408). §3.5 consumes it
 for `q ≤ 25`, and §3.4 through §3.5 for the odd characters of modulus `11 ≤ q ≤ 25`.
 
 **Checks.**
@@ -1387,6 +1378,9 @@ consumes it.
 
 ### 6.4 Fan's finite range
 
+Define `roughCount` `x z`, the count `Φ(x, z)` of the integers `1 ≤ n ≤ x` with no prime factor
+`p ≤ z`.
+
 `FanFiniteRange`: for all reals `x < 2 · 10⁶` and `1 < z ≤ x`, `Φ(x, z) < x/log z`; if moreover
 `x ≥ 8` and `z ≥ max(3, √x)`, `Φ(x, z) < x/log z − x/(2 log² z)`; and if
 `max(2, x^{2/5}) ≤ z ≤ √x`, `Φ(x, z) < 2x/(3 log z)` (fan2022, proof of the Theorem,
@@ -1406,6 +1400,12 @@ lines 164–463). §5.6 consumes it.
 
 ### 6.5 McGown's table
 
+Define `mcgownConstant` `r`, the tabulated constant `C(r)` for `2 ≤ r ≤ 15` (and `0` outside that
+range): `C(2) = 10.0366`, `C(3) = 4.9539`, `C(4) = 3.6493`, `C(5) = 3.0356`, `C(6) = 2.6765`,
+`C(7) = 2.4400`, `C(8) = 2.2721`, `C(9) = 2.1467`, `C(10) = 2.0492`, `C(11) = 1.9712`,
+`C(12) = 1.9073`, `C(13) = 1.8540`, `C(14) = 1.8088`, `C(15) = 1.7700` (mcgown2012 Theorem A.1,
+lines 1030–1050; trevino2015 Theorem C, lines 113–128; tmeemt-art15 lines 291–338).
+
 `McGownTableCertificate`: for each `2 ≤ r ≤ 15`, with
 `C₀(r) = (12(2r − 1)(4r − 1))^{1/(2r)}/(1 − 2 · 11^{−(1 − 1/r)})`, `C₀(r) < mcgownConstant r`
 and `C₀(r)^r (2 · 10⁴)^{1/4 − 1/(4r)} (log(2 · 10⁴))^{1/2} ≥ 528r` (mcgown2012, Theorem A.1 from
@@ -1422,6 +1422,13 @@ Theorem A.9 at `d = 11`, `p₀ = 2 · 10⁴`, line 1433). §4.4 consumes it.
   `1.66 · 10⁵` against `7920`.
 
 ### 6.6 Treviño's Table 1
+
+Define `trevinoTable1` `e r`, the constant `c₁(r, p₀)` of Treviño's Table 1 at `p₀ = 10^e` for
+`e ∈ {7, 10, 20}` and `2 ≤ r ≤ 10`, and `0` elsewhere: for `p₀ = 10⁷`:
+`2.7381, 2.0197, 1.7308, 1.6107, 1.5482, 1.5052, 1.4703, 1.4411, 1.4160` (`r = 2, …, 10`); for
+`10¹⁰`: `2.5173, 1.7385, 1.5151, 1.4572, 1.4274, 1.4042, 1.3846, 1.3662, 1.3495`; for `10²⁰`:
+`2.3549, 1.3695, 1.3104, 1.2987, 1.2901, 1.2813, 1.2729, 1.2641, 1.2562` (trevino2015 Table 1,
+lines 97–107).
 
 `TrevinoTable1Certificate`: for each `e ∈ {7, 10, 20}`, `2 ≤ r ≤ 10` and real `p ≥ 10^e`, with
 `c = trevinoTable1 e r`, `(k, c′) = trevinoTable5 e r`, `D = ((2r − 3)!!(r − 1))^{1/r}`,
@@ -1454,6 +1461,13 @@ lines 1013–1024). §4.5 consumes the proposition.
   tabulated `2.7381`, so the table pins the encoding.
 
 ### 6.7 Treviño's Table 3
+
+Define `trevinoTable3` `e r`, the constant `c₂(r, p₀)` of Treviño's Table 3 at `p₀ = 10^e`
+for `e ∈ {10, 15, 20}` and `2 ≤ r ≤ 10`, and `0` elsewhere: for `p₀ = 10¹⁰`:
+`3.6529, 2.5888, 2.1914, 1.9841, 1.8508, 1.7586, 1.6869, 1.6283, 1.5794`; for `10¹⁵`:
+`3.5851, 2.5144, 2.1258, 1.9231, 1.7959, 1.7066, 1.6384, 1.5857, 1.5410`; for `10²⁰`:
+`3.5751, 2.4945, 2.1078, 1.9043, 1.7757, 1.6854, 1.6187, 1.5654, 1.5216` (trevino2015 Table 3,
+lines 145–155).
 
 `TrevinoTable3Certificate`: for each `e ∈ {10, 15, 20}`, `2 ≤ r ≤ 10` and real `p ≥ 10^e`, with
 `c = trevinoTable3 e r`, `(k, c′) = trevinoTable7 e r`, `D`, `B`, `g`, `h` and `den` as in 6.6,
@@ -1536,11 +1550,10 @@ ExplicitPrimeCounting §0.1, restated with the same content). §§5.1, 5.5 and 5
 
 ### Dependencies
 
-The statements use §3.5 (`LapkovaBound`), §4.4 (`mcgownConstant`), §4.5 (`trevinoTable1`,
-`trevinoTable3`), §5.1 (`selbergDiagonal`, `selbergWeightMass`) and §5.6 (`roughCount`), and
-Mathlib `DirichletCharacter.IsPrimitive`, `Nat.primeCounting` and `Nat.doubleFactorial`; no
-theorem of this roadmap. The consumers are §3.4 and §3.5 (6.1), §4.4 (6.5, 6.8, 6.9), §4.5
-(6.6, 6.7), §5.1 (6.10), §5.4 (6.2, 6.3), §5.5 (6.10) and §5.6 (6.4, 6.9, 6.10).
+§§6.3 and 6.10 use §5.1's `selbergDiagonal` and `selbergWeightMass`; the statements also use
+Mathlib `DirichletCharacter.IsPrimitive`, `Nat.primeCounting` and `Nat.doubleFactorial`, and no
+theorem of this roadmap. These propositions are used by §3.4 and §3.5 (6.1), §4.4 (6.5, 6.8, 6.9),
+§4.5 (6.6, 6.7), §5.1 (6.10), §5.4 (6.2, 6.3), §5.5 (6.10) and §5.6 (6.4, 6.9, 6.10).
 
 ## Downstream consumers
 

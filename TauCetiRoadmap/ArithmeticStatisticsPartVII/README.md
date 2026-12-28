@@ -2390,7 +2390,7 @@ Construct the CM reciprocity comparison for an imaginary quadratic field `K⊂�
 
 For the proof, express the finite-level ideal and Artin actions of ImaginaryQuadraticClassNumber §H3.1 in the torsion coordinates of the chosen uniformization. Their compatibility under change of level identifies the action on `K/a=⊕_𝔭 K_𝔭/a_𝔭`; multiplication by the finite components of `x⁻¹` has target `K/x⁻¹a`. Compare the supplied algebraic CM isogenies with their analytic lattice maps to obtain `ξ′`. Equality on torsion determines the analytic group isomorphism, giving uniqueness and the composition law. Retain the actual units, rather than identifying comparisons only up to sign.
 
-*Needs:* ImaginaryQuadraticClassNumber §H3.1 (CM dictionary, ideal isogenies and finite-level arithmetic reciprocity), EllipticCurves Layers 1–2 (algebraic isogenies and Tate modules), AbelianSchemesAndArithmeticModuli §A5.1 (lattice uniformization and the analytic/algebraic Hom comparison), ModularCurvesPartII §§1.2–1.4 (pointed elliptic uniformization and invariant differentials), GlobalNumberFields (fractional ideals and ideles), ClassFieldTheory (Artin reciprocity), [CM ideal-isogeny comparison](#cm-ideal-isogeny-comparison).
+*Needs:* ImaginaryQuadraticClassNumber §3.1 (CM dictionary, ideal isogenies and finite-level arithmetic reciprocity), EllipticCurves Layers 1–2 (algebraic isogenies and Tate modules), AbelianSchemesAndArithmeticModuli §A5.1 (lattice uniformization and the analytic/algebraic Hom comparison), ModularCurvesPartII §§1.2–1.4 (pointed elliptic uniformization and invariant differentials), GlobalNumberFields (fractional ideals and ideles), ClassFieldTheory (Artin reciprocity), [CM ideal-isogeny comparison](#cm-ideal-isogeny-comparison).
 
 (Rubin [[55]][Rubin], Theorem 5.11 and its diagram, pp. 17–18; §5.1, pp. 15–16.)
 
@@ -2440,7 +2440,7 @@ For an element `α∈O_K`, the endomorphism `[α]:E→E` satisfies `[α]*ω=ι(�
 - With formal parameters normalized by `ω=(1+O(t))dt` and `ω′=(1+O(t′))dt′`, the formal map is `t′=c_φ t+O(t²)` (the pullback computation in Rubin Proposition 3.14, p. 11, applied to the two specified differentials).
 - Under `ω↦uω`, `ω′↦vω′`, for `u,v∈F×`, the coefficient changes to `(v/u)c_φ` (linearity of pullback; ModularCurvesPartII §§1.3–1.4, lattice-isogeny pullback and invariant differentials).
 
-*Needs:* ImaginaryQuadraticClassNumber §H3.1 (ideal-lattice dictionary, ideal isogenies and changes of order), EllipticCurves Layers 1 and 4 (base-field isogeny quotients and formal groups), ModularCurvesPartII §§1.2–1.4 (lattice isogenies and invariant differentials).
+*Needs:* ImaginaryQuadraticClassNumber §3.1 (ideal-lattice dictionary, ideal isogenies and changes of order), EllipticCurves Layers 1 and 4 (base-field isogeny quotients and formal groups), ModularCurvesPartII §§1.2–1.4 (lattice isogenies and invariant differentials).
 
 **Checks.**
 

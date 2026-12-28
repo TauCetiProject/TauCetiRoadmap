@@ -1,0 +1,71 @@
+[[roadmap]]
+roadmap = "GaloisCharacterizationOfPadicallyClosedFields"
+kind = "editorial"
+fp_rule = 1
+sections = 34
+digest = "ad0f3c079f44cf8a20d4b5121fe08466605bdb45b5b256ea26df8c7f08b241eb"
+note = "The comparison G_K ≅ G_K̂ moves to LocalFieldsRamificationPartII §4.6; Layer 5 cites it instead of stating it, and the overview, scope and supplier contract say so. Nothing this roadmap must prove is added."
+
+[[section]]
+key = "LocalFieldsRamificationPartII.Layer4"
+from_fp = "ef4c0960a9b4"
+to_fp = "1c3360594519"
+fp_rule = 1
+kind = "strengthened"
+note = "Layer 4 gains §4.6: a henselian field of height one is separably closed in its completion, and restriction G_K̂ → G_K is an isomorphism."
+
+[[section]]
+key = "LocalFieldsRamificationPartII.4.1"
+from_fp = "578f71ca7e39"
+to_fp = "d067323ecea3"
+fp_rule = 1
+kind = "editorial"
+note = "A pointer to the new §4.6 in the introduction and in the layer's text; the statement of §4.1 is unchanged."
+
+[[section]]
+key = "LocalFieldsRamificationPartII.4.2"
+from_fp = "300adb9a330d"
+to_fp = "44f96e6d4cdd"
+fp_rule = 1
+kind = "editorial"
+note = "Only the layer introduction and Dependencies changed, to mention §4.6."
+
+[[section]]
+key = "LocalFieldsRamificationPartII.4.3"
+from_fp = "be9f155473b4"
+to_fp = "16294ad3d73c"
+fp_rule = 1
+kind = "editorial"
+note = "Only the layer introduction and Dependencies changed, to mention §4.6."
+
+[[section]]
+key = "LocalFieldsRamificationPartII.4.4"
+from_fp = "677858454a43"
+to_fp = "6453992772c7"
+fp_rule = 1
+kind = "editorial"
+note = "Only the layer introduction and Dependencies changed, to mention §4.6."
+
+[[section]]
+key = "LocalFieldsRamificationPartII.4.5"
+from_fp = "9831fe9a36ea"
+to_fp = "de6b782eba0d"
+fp_rule = 1
+kind = "editorial"
+note = "Only the layer introduction and Dependencies changed, to mention §4.6."
+
+[[section]]
+key = "LocalFieldsRamificationPartII.n1"
+from_fp = "d265691dc833"
+to_fp = "9535d65ff51f"
+fp_rule = 1
+kind = "editorial"
+note = "Only the layer introduction and Dependencies changed, to mention §4.6."
+
+[[section]]
+key = "PadicallyClosedFields.Layer7"
+from_fp = "c69011614d5d"
+to_fp = "0a1f29866804"
+fp_rule = 1
+kind = "editorial"
+note = "The step G_{K₀} ≅ G_F cites LocalFieldsRamificationPartII §4.6 in place of §4.1; the statement of Layer 7 is unchanged."

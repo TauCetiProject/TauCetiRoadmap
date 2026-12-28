@@ -1,48 +1,61 @@
-<!--tauceti-status:v1 {"roadmap":"GaugeQuiltFieldTheory","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9","ts":"2026-12-03T18:48:12Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","state":"untouched"},{"id":"Layer 1","remaining":"simple connectivity for genus at least two; M(P,δ), its comparison with relationModuli, the smooth symplectic quotient, rank one, line tensoring, rank two","state":"partial"},{"id":"Layer 2","remaining":"evaluation bundles E_g and B_g, tangent spin lifts, delta(E) on bundles, elementary correspondences, orientation lines, gradings","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"}],"readme_sha":"75d94549d43ac6f9aeaa2e3213c6abc043be33e5700293b99149d8f73d7185c3","roadmap":"GaugeQuiltFieldTheory","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9"}-->
+<!--tauceti-status:v1 {"roadmap":"GaugeQuiltFieldTheory","to_sha":"9c8134debbbd9deaa4c9e0b0bf056a122a438d8a","ts":"2026-12-19T06:57:19Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","state":"untouched"},{"id":"Layer 1","remaining":"simple connectivity for g ≥ 2; M(P,δ) and its holonomy comparison; the smooth quotient, the two-form Ω and c₁ = 2r[Ω]; §§1.4–1.6 for M(P,δ)","state":"partial"},{"id":"Layer 2","remaining":"handle isotropy and the smooth Lagrangian statement, two-handles and cylinders, comparison with connections, E_g and B_g, spin lifts on bundles, orientations, gradings","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"}],"readme_sha":"2ca7412c43d447b7f820b7bb5a31fee3cbbfdd966cc918774d32fd183a0c167c","roadmap":"GaugeQuiltFieldTheory","to_sha":"9c8134debbbd9deaa4c9e0b0bf056a122a438d8a"}-->
 # Status: GaugeQuiltFieldTheory
 
-This file documents the status of the GaugeQuiltFieldTheory roadmap up until `de05ab6` (2026-12-03T18:48:12Z). There may have been subsequent updates.
+This file documents the status of the GaugeQuiltFieldTheory roadmap up until `9c8134d` (2026-12-19T06:57:19Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** The twisted `SU(r)` relation model of Layer 1 (§1.2) is largely built, and two of its three headline theorems are proved: the genus-one point theorem and the centrality of stabilizers. Simple connectivity is still open in genus two and above. Layer 2 has only its group-level spin ingredients. The gauge-theoretic moduli `M(P,δ)`, the bordism category, the Cerf comparison, the quilt categories and the field theory have not begun.
+**At a glance.** Most of Layer 1's twisted `SU(r)` relation model is built:
+- the genus-one point theorem and the centrality of stabilizers are proved;
+- the relation set is a smooth embedded manifold;
+- each deformation space now carries Goldman's symplectic form.
+
+Two things in Layer 1 are still open: simple connectivity in genus two and above, and any smooth or symplectic structure on the quotient. Layer 2 has the one-handle correspondence in relation-model form, with its topology and first-order deformation theory, and the group-level spin lifts. Nothing has begun on the gauge-theoretic moduli `M(P,δ)`, the bordism category, the Cerf comparison, the quilt categories or the field theory.
 
 ### Named results
 
-- **The genus-one point theorem.** For a primitive `r`-th root of unity `ζ`, the relation `[A,B] = ζ·1` has a solution in `SU(r)` ([`nonempty_relationModuli_genus_one`](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/GaugeModuli/RelationModel/GenusOne.html#TauCeti.GaugeModuli.nonempty_relationModuli_genus_one)). Any two solutions are simultaneously conjugate ([`subsingleton_relationModuli_genus_one`](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/GaugeModuli/RelationModel/GenusOne.html#TauCeti.GaugeModuli.subsingleton_relationModuli_genus_one)), so the torus moduli is a point. This is the roadmap's `relationModuli_genus_one`, split into its two halves.
-- **Centrality of stabilizers.** In every genus, an element of `SU(r)` that fixes a solution of the twisted relation under conjugation lies in the center ([`conjAct_smul_relationSet_eq_self_iff`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/SurfaceGroup/SpecialUnitary.html#TauCeti.conjAct_smul_relationSet_eq_self_iff)). This is the roadmap's `relationSet_stabilizer_central`, and it makes the effective `PSU(r)` action [free](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/SurfaceGroup/SpecialUnitary.html#TauCeti.isCancelSMul_psu_relationSet) (TauCeti#43148).
-- **Schur's lemma for twisted solutions.** Every complex matrix commuting with all entries of a solution is scalar ([`exists_eq_smul_one_of_commute_relationSet`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/SurfaceGroup/SpecialUnitary.html#TauCeti.exists_eq_smul_one_of_commute_relationSet)). As a consequence, the trace-free infinitesimal stabilizer vanishes.
-- **Orientation reversal.** The map `(A_j,B_j) ↦ (B_(g+1−j), A_(g+1−j))` is a homeomorphism from the moduli for `ζ` to the moduli for `ζ⁻¹` ([`relationModuliReverse`](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/GaugeModuli/RelationModel/Reversal.html#TauCeti.GaugeModuli.relationModuliReverse)).
-- **The doubled spin lift.** The diagonal embedding `A ↦ diag(A, A)` of `SO(k)` lifts to `Spin(2k)` by a unique continuous homomorphism ([`eq_realCliffordSpinDiagonalLift_of_continuous_monoidHom_lift`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/CliffordAlgebra/Spin/Real/DiagonalLift/Basic.html#TauCeti.eq_realCliffordSpinDiagonalLift_of_continuous_monoidHom_lift)). The one-block embedding `A ↦ diag(A, 1)` [admits no continuous lift](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/CliffordAlgebra/Spin/Real/Stabilization/Obstruction.html#TauCeti.not_exists_continuous_lift_realCliffordSpecialOrthogonalBlockSum_mk_one) (TauCeti#43304).
+- **The genus-one point theorem.** For a primitive `r`-th root of unity `ζ`, the relation `[A,B] = ζ·1` [has a solution in `SU(r)`](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/GaugeModuli/RelationModel/GenusOne.html#TauCeti.GaugeModuli.nonempty_relationModuli_genus_one). [Any two solutions are simultaneously conjugate](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/GaugeModuli/RelationModel/GenusOne.html#TauCeti.GaugeModuli.subsingleton_relationModuli_genus_one), so the torus moduli is a point.
+- **Centrality of stabilizers.** In every genus, an element of `SU(r)` that commutes with every entry of a solution is central ([`relationSet_stabilizer_central`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/SurfaceGroup/SpecialUnitary.html#TauCeti.relationSet_stabilizer_central)). As a result, the effective `PSU(r)` action is free.
+- **Goldman's symplectic form and Poincaré duality.** For a closed orientable surface group, the cup product pairing on `H¹` with coefficients in a representation carrying a nondegenerate invariant form [is nondegenerate](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/GroupCohomology/SurfaceGroup/CupPairing.html#Representation.nondegenerate_orientableH1Pairing). Applied to `𝔰𝔲(r)` at a point of the relation set, it gives [Goldman's form](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/SurfaceGroup/SpecialUnitary/GoldmanForm.html#TauCeti.SpecialUnitaryDeformation.surfaceGoldmanForm), which is alternating and [nondegenerate](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/SurfaceGroup/SpecialUnitary/GoldmanForm.html#TauCeti.SpecialUnitaryDeformation.nondegenerate_surfaceGoldmanForm).
+- **The one-handle correspondence.** The pair of end maps from the handle model [is a closed embedding](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/GaugeModuli/RelationModel/Handle/Basic.html#TauCeti.GaugeModuli.isClosedEmbedding_handleModuliIncoming_prodMk_outgoing). Its deformation cohomology is [half the total of its two ends](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/GaugeModuli/RelationModel/Handle/Deformation.html#TauCeti.GaugeModuli.two_mul_finrank_handleH1), and it injects into the outgoing cohomology, as in Wehrheim–Woodward's Lemma 3.4.4(b2).
+- **The doubled spin lift.** The embedding `A ↦ diag(A, A)` of `SO(k)` lifts to `Spin(2k)` by a [unique continuous homomorphism](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/CliffordAlgebra/Spin/Real/DiagonalLift/Basic.html#TauCeti.eq_realCliffordSpinDiagonalLift_of_continuous_monoidHom_lift). The one-block embedding `A ↦ diag(A, 1)` [has no continuous lift](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/CliffordAlgebra/Spin/Real/Stabilization/Obstruction.html#TauCeti.not_exists_continuous_lift_realCliffordSpecialOrthogonalBlockSum_mk_one).
 
 ### Notable definitions and infrastructure
 
-- **The relation moduli** [`relationModuli`](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/GaugeModuli/RelationModel/Basic.html#TauCeti.GaugeModuli.relationModuli) is the space of tuples satisfying `[A₁,B₁]⋯[A_g,B_g] = ζ·1`, taken modulo conjugation. It is [Hausdorff](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/GaugeModuli/RelationModel/Basic.html#TauCeti.GaugeModuli.instT2SpaceRelationModuli) and [homeomorphic](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/GaugeModuli/RelationModel/Basic.html#TauCeti.GaugeModuli.relationModuliEquivPSUOrbitQuotient) to the orbit space of a proper `PSU(r)` action. It also carries the central-twist action of `H¹(X; μ_r)`, which [fixes the torus point](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/GaugeModuli/RelationModel/GenusOne.html#TauCeti.GaugeModuli.exists_ne_one_centerTwist_smul_eq_self_genus_one) and so is not free. Together these give the free principal `PSU(r)` structure that §2.2 builds its evaluation bundles from.
-- **The abstract doubled spin lift** [`diagSpinLift`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/CliffordAlgebra/Spin/DiagonalLift/Basic.html#CliffordAlgebra.diagSpinLift) works for any nondegenerate quadratic form. It comes with naturality and an [ordered direct-sum law](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/CliffordAlgebra/Spin/DiagonalLift/Basic.html#CliffordAlgebra.diagSpinLift_specialOrthogonalGroupProd), which are the group-level laws §2.2 asks of `δ(E)`.
-- **The adjoint representation by rotations** [`specialUnitaryAdjointHom`](https://taucetiproject.org/docs/TauCeti/Algebra/Lie/Unitary/Adjoint.html#TauCeti.specialUnitaryAdjointHom) realises `U(n)` acting on `su(n)` inside `SO(su(n))`, with scalar kernel. It descends to [`PU(n)`](https://taucetiproject.org/docs/TauCeti/Algebra/Lie/Unitary/Adjoint.html#TauCeti.projectiveUnitaryAdjointHom), and it is the fibre representation of `E_g = P_g ×_Ad su(r)`.
+- **The relation moduli** [`relationModuli`](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/GaugeModuli/RelationModel/Basic.html#TauCeti.GaugeModuli.relationModuli) is the space of solutions of `[A₁,B₁]⋯[A_g,B_g] = ζ·1` modulo conjugation. It is compact and Hausdorff, and it is the orbit space of a free, proper `PSU(r)` action.
+- **The smooth relation set.** The solution set [is a manifold](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/GaugeModuli/RelationModel/Manifold.html#TauCeti.GaugeModuli.isManifold_relationSet) of dimension `(2g−1)(r²−1)`, smoothly embedded in `SU(r)^{2g}`. Its tangent spaces are the first-order deformations, whose cohomology now carries Goldman's form.
+- **The handle model** [`handleModuli`](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/GaugeModuli/RelationModel/Handle/Basic.html#TauCeti.GaugeModuli.handleModuli) is the roadmap's `L_g = P_g ×_conj SU(r)`, realised as an orbit space. It has the topological form of the framing comparison `q*P_(g+1) ≅ p*P_g`.
 
 ### Roadmap coverage
 
-Layer 1 is partial. In §1.2 the following are proved:
-- the relation set is closed and compact, and the moduli is Hausdorff;
-- the moduli is empty on the sphere for `r ≥ 2` and nonempty in every positive genus;
-- the reversal, the central twist and its non-freeness, and the non-coprime pillowcase check (`r = 2`, `ζ = 1`, where the torus moduli is not a point);
-- the genus-one and stabilizer theorems.
+**Layer 1 is partial.** §1.2 is done except for two items:
+- simple connectivity, which is proved only in genus one and in rank one;
+- the comparison with `M(P,δ)`, which is not defined.
 
-Simple connectivity is proved only at genus one and in rank one. Nothing has landed for §1.1 or §§1.3–1.6, since the fixed-determinant moduli `M(P,δ)` is not yet defined.
+Toward §1.3, the relation model has the dimension count, the vanishing of stabilizers, a smooth atlas on the relation set and a pointwise nondegenerate Goldman form. It does not yet have the following:
+- a smooth quotient;
+- a symplectic two-form `Ω`;
+- `c₁ = 2r[Ω]`.
 
-Layer 2 is partial at the level of linear groups: the doubled spin lift, the adjoint rotation representation and the free `PSU(r)` action are in place. None of the bundles, tangent spin lifts or correspondences of §§2.1–2.6 have landed.
+Nothing has landed for §1.1 or for §§1.4–1.6 at the level of `M(P,δ)`.
 
-Layers 0, 3, 4 and 5 are untouched.
+**Layer 2 is partial.** It has the topological one-handle correspondence and its deformation cohomology, the free `PSU(r)` action and the doubled spin lift. Not yet built:
+- the Lagrangian statement, linear or smooth;
+- two-handles and cylinders;
+- the comparison with connections;
+- the bundles `E_g` and `B_g`;
+- tangent spin lifts, orientations, gradings and monotonicity.
+
+**Layers 0, 3, 4 and 5 are untouched.**
 
 ## The frontier
 
-- **Simple connectivity in higher genus.** `relationModuli_simplyConnected` for `g ≥ 2` remains. The roadmap's route goes through the comparison with `M(P,δ)` and the Atiyah–Bott stratification, so it waits on §1.1–§1.2's comparison, which the roadmap's own signature file says is not statable at present.
-- **The fixed-determinant moduli and its comparison.** §1.1–1.2 still need `M(P,δ)` and the homeomorphism with `relationModuli` through holonomy. This needs HamiltonianReduction R5 and SmoothBundlesConnections B5.
-- **Evaluation bundles and `δ(E)` on bundles.** §2.2 needs `E_g`, `B_g` and the stable spin lift `δ(E)` of an ordered double of a bundle. The group-level lift is ready, but the bundle version needs SpinGeometry G4.
-- **The decorated bordism category.** Layer 0 has not been started. It depends on GeometricTopology's collars and gluing.
-- **Quilt categories and the field theory.** Layers 3–5 have not been started and sit behind all of the above.
+- **The linear Lagrangian condition for the handle.** Goldman's form exists on both ends, and the handle's deformation space is half-dimensional. What remains is to show that this space is isotropic for the form on `N_g⁻ × N_(g+1)`.
+- **The smooth symplectic relation moduli.** The atlas still has to descend through the free, proper `PSU(r)` action to the quotient, which has dimension `(2g−2)(r²−1)`. Then its tangent spaces must be identified with the deformation cohomology, so that Goldman's form becomes a closed two-form `Ω`. After that comes `c₁ = 2r[Ω]`.
+- **Simple connectivity in higher genus.** `relationModuli_simplyConnected` is open for `g ≥ 2`. The roadmap's route is through `M(P,δ)` and Atiyah–Bott.
+- **The fixed-determinant moduli and its comparison.** §§1.1–1.2 still need `M(P,δ)` and its holonomy homeomorphism with `relationModuli`. This needs HamiltonianReduction R5 and SmoothBundlesConnections B5.
+- **Evaluation bundles and the bordism category.** §2.2's `E_g` and `B_g` need SpinGeometry G4. Layer 0's decorated bordisms depend on GeometricTopology's collars and gluing. Layers 3–5 sit behind both.

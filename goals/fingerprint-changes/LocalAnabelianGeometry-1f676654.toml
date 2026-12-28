@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "LocalAnabelianGeometry"
+kind = "editorial"
+fp_rule = 1
+sections = 3
+digest = "1f6766549e345713fe52fe303795bf8dccfee5750d0c750e7c8468f7a99dd8aa"
+note = "the Example after 6.4 now replaces the flawed G_{Q_p} example by Hoshi–Nishio 2022, Lem. 2.4, for every nonzero power; References cite Ishii 2026 and the official NSW errata for pp. 422–423; nothing to prove changes"

@@ -59,18 +59,20 @@ The next section is a guide to the nine layers.
 Layer 1 builds the Grassmann bundle in projection form, the varifold carrier and varifold
 convergence. Layer 2 builds approximate tangent spaces of measures, rectifiable and integral
 varifolds and the varifold of a submanifold. Layer 3 builds push-forward, dilations and
-normal-coordinate blow-ups, tangent spaces with multiplicity, fibre measures and the first
-rectifiability theorem. Layer 4 defines the first variation, proves that it is the derivative of
-mass along flows, builds the Riesz representation for vector fields and the Riesz decomposition,
-and proves the pointwise comparison of first variations for two metrics, which is the device by
-which every Riemannian blow-up argument below reduces to a Euclidean one. Layer 5 computes the
-first variation of submanifolds and compares the intrinsic theory on an embedded M ⊆ ℝ^L with the
-ambient one. Layer 6 proves monotonicity, the density theorems, the constancy theorem and the
-convex hull property. Layer 7 builds varifold tangents and proves the semicontinuity of lower
-density bounds, Allard's
+normal-coordinate blow-ups, the varifold of an immersion into a Euclidean space, tangent spaces
+with multiplicity, fibre measures and the first rectifiability theorem. Layer 4 defines the first
+variation, proves that it is the derivative of mass along flows, builds the Riesz representation
+for vector fields and the Riesz decomposition, and proves the pointwise comparison of first
+variations for two metrics, which is the device by which every Riemannian blow-up argument below
+reduces to a Euclidean one. Layer 5 computes the first variation of submanifolds and compares the
+intrinsic theory on an embedded M ⊆ ℝ^L with the ambient one. Layer 6 proves monotonicity and the
+density theorems, defines Euclidean volume growth and the Gaussian area of a measure on a
+Euclidean space, and proves the constancy theorem and the convex hull property. Layer 7 builds
+varifold tangents and proves the semicontinuity of lower density bounds, Allard's
 rectifiability theorem and the two compactness theorems, for metrics varying in C². Layer 8 shows
-that varifold tangents are rectifiable or integral cones. Layer 9 defines regular and singular
-sets, records locality and invariance under smooth isometries, identifies GeometricCurrents'
+that varifold tangents are rectifiable or integral cones, and defines blow-down limits and tangent
+cones at infinity. Layer 9 defines regular and singular sets, flat singular points and the height
+excess, records locality and invariance under smooth isometries, identifies GeometricCurrents'
 auxiliary varifold, and states two theorems of the literature in the language of the roadmap.
 Proof sketches name a route and its inputs; an implementer who proves a target another way is not
 bound to the route.
@@ -109,6 +111,7 @@ bound to the route.
   `upperDensity`; a density may be +∞ (an atom has Θ^k = ∞ for k ≥ 1).
   Witness: for μ = H¹⌞L, L a line of ℝ², μ(B_ρ(x)) = 2ρ, so Θ^1(μ, x) = 1 on L; for two crossing
   lines Θ^1 = 2 at the crossing.
+  *In Tau Ceti:* `TauCeti.unitBallVolume`, `MeasureTheory.Measure.densityRatio`, `MeasureTheory.Measure.HasDensity`, `MeasureTheory.Measure.upperDensity`, `MeasureTheory.Measure.lowerDensity`.
 - **Jacobians and push-forward.** For a C¹ map f between Riemannian manifolds and a k-plane
   S ⊆ T_xM, `J_S f(x) = normDet(df_x|_S : S → T_{f(x)}M')` (`LinearMap.normDet`, inner products of
   g_x and `g'_{f(x)}`); it vanishes exactly when df_x|_S is not injective. Witness: for f(y) = 2y on
@@ -231,6 +234,8 @@ of a push-forward into a manifold of dimension below k (3.1). The statements bel
 `TauCeti.finiteGrassmannian.toEuclidean`, `TauCeti.finiteGrassmannian.toEuclidean_injective` and
 `TauCeti.finiteGrassmannian.continuous_starProjection_toEuclidean` (the comparison only).
 
+*In Tau Ceti:* `Euclidean.grassmannian`, `Euclidean.grassmannian.submoduleEquiv`, `Euclidean.isCompact_grassmannian`, `Euclidean.grassmannian.norm_le_one`, `Euclidean.grassmannianOrthogonalHomeomorph`, `Euclidean.grassmannian.trace_eq`, `LinearIsometryEquiv.grassmannianCongr`, `LinearIsometry.grassmannianHomeomorph`, `Euclidean.grassmannian.continuous_trace_comp`, `Euclidean.grassmannian.norm_trace_comp_le`, `Euclidean.grassmannian.isOpen_setOf_injOn_range`, `Euclidean.grassmannian.imagePlane`, `Euclidean.grassmannian.finiteGrassmannianHomeomorph`.
+
 ### 1.2 The Grassmann bundle of a Riemannian manifold
 
 Define G_k(W) as the set of pairs (x, P) with x ∈ W and P ∈ G(T_xM, k) for the inner product g_x,
@@ -269,6 +274,8 @@ metric, G_k(W) is W × G(E, k) with the product topology
 Layer 1.1; GeometricCurrents G6 (Grassmann bundle, compactness over compact base regions, Radon
 compactness); Mathlib `IsRiemannianManifold`.
 
+*In Tau Ceti:* `TauCeti.grassmannBundle` (for a vector bundle of finite rank with inner product fibres, `TM` among them), `TauCeti.grassmannBundle.isProperMap_proj`, `TauCeti.grassmannBundle.isOpenMap_proj`, `TauCeti.grassmannBundle.exists_trivialization`, `TauCeti.grassmannBundle.isOpenEmbedding_inclusion`, `TauCeti.RiemannianIsometry.grassmannBundleHomeomorph`, `TauCeti.RiemannianIsometry.grassmannBundleHomeomorph_trans`, `TauCeti.grassmannBundle.metricChangeHomeomorph`, `TauCeti.grassmannBundle.metricChangeHomeomorph_fiberIncl`, `TauCeti.grassmannBundle.coe_metricChangeHomeomorph_of_inner_eq`, `TauCeti.grassmannBundle.projHomeomorphZero`, `TauCeti.grassmannBundle.projHomeomorphFinrank`.
+
 ### 1.3 Varifolds, weight, mass, support and restriction
 
 A k-varifold on W is a Radon measure V on G_k(W). Its weight ‖V‖ is the push-forward π_*V, a
@@ -304,6 +311,8 @@ G_k(A); for an open W' ⊆ W the restriction of V to G_k(W') is a varifold on W'
 `MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported`,
 `Regular.of_sigmaCompactSpace_of_isLocallyFiniteMeasure`.
 
+*In Tau Ceti:* `TauCeti.grassmannBundle.weight`, `TauCeti.grassmannBundle.weight_dirac`, `TauCeti.grassmannBundle.lintegral_weight`, `TauCeti.grassmannBundle.weight_restrict`, `TauCeti.grassmannBundle.isFiniteMeasureOnCompacts_weight`, `TauCeti.grassmannBundle.ae_mem_support_weight`, `TauCeti.grassmannBundle.ext_of_integral_eq`, `TauCeti.grassmannBundle.restrictOpens`, `TauCeti.grassmannBundle.weight_restrictOpens`, `TauCeti.grassmannBundle.support_weight_restrictOpens`, `TauCeti.grassmannBundle.restrictOpens_restrictOpens_eq_comap`, `TauCeti.grassmannBundle.ext_of_restrictOpens`; in E, `Euclidean.weight`, `Euclidean.restrictOpens`.
+
 ### 1.4 Varifold convergence and compactness
 
 A sequence V_j of varifolds on W converges to a varifold V when ∫ f dV_j → ∫ f dV for every
@@ -335,6 +344,8 @@ compactly supported continuous f on G_k(W) (`VarifoldTendsto`; Simon1983 line 73
 compactness); route of the compactness through Tau Ceti
 `TauCeti.isCompact_closure_of_isTightMeasureSet_of_mass_le` on a compact exhaustion with a
 diagonal argument.
+
+*In Tau Ceti:* `TauCeti.VarifoldTendsto`, `TauCeti.VarifoldTendsto.unique`, `TauCeti.VarifoldTendsto.grassmannBundle_weight`, `TauCeti.VarifoldTendsto.limsup_measure_le`, `TauCeti.VarifoldTendsto.le_liminf_measure`, `TauCeti.VarifoldTendsto.grassmannBundle_limsup_weight_le`, `TauCeti.VarifoldTendsto.grassmannBundle_weight_le_liminf`, `TauCeti.VarifoldTendsto.tendsto_measure_of_null_frontier`, `TauCeti.VarifoldTendsto.grassmannBundle_iSup_weight_ne_top`, `TauCeti.grassmannBundle.exists_subseq_varifoldTendsto`, `TauCeti.VarifoldTendsto.grassmannBundle_restrictOpens`, `TauCeti.grassmannBundle.varifoldTendsto_iff_forall_restrictOpens`.
 
 ### Examples
 
@@ -386,10 +397,12 @@ continuity of θ.
 - Chart comparison: for φ(y) = 2y on ℝ² and μ = H¹⌞L, φ_*μ = ½ H¹⌞L, with multiplicity
   1/J_L(2·id) = 1/2.
 
-(Simon1983 line 2276–2374; Federer1969 3.2; Maggi2012 Part II.) *Needs:* GeometricMeasureTheory G2
+(Simon1983 line 2276–2374; Federer1969 3.2; Maggi2012 Part II.) *Needs:* GeometricMeasureTheory Layer 2
 (approximate tangent planes of rectifiable sets, area formula); GeometricCurrents G2 (chart
 comparison of rectifiable sets and Hᵏ); Tau Ceti `TauCeti.CountablyRectifiable`; Mathlib
 `Besicovitch.ae_tendsto_rnDeriv`; HopfRinow Layer 2 (normal balls).
+
+*In Tau Ceti:* (in E, the definition and the uniqueness) `MeasureTheory.Measure.HasApproxTangentSpace`, `MeasureTheory.Measure.HasApproxTangentSpace.unique`.
 
 ### 2.2 Rectifiable and integral varifolds
 
@@ -448,7 +461,7 @@ line 166–175).
   H¹-null set, not at every point of W ∖ Γ.
 
 (Simon1983 line 774–788, 2204–2207, 2861–2897, 7318–7326.) *Needs:* Layer 1.3, Layer 2.1;
-GeometricMeasureTheory G2; GeometricCurrents G2; Tau Ceti `TauCeti.CountablyRectifiable` and its
+GeometricMeasureTheory Layer 2; GeometricCurrents G2; Tau Ceti `TauCeti.CountablyRectifiable` and its
 closure lemmas; Mathlib `Vitali.exists_disjoint_subfamily_covering_enlargement`.
 
 ### 2.3 The varifold of a C¹ submanifold
@@ -490,7 +503,7 @@ identification of the mass measure of the integration current of Σ with its Rie
 - The image of a figure-eight curve is not an embedded submanifold at its crossing point, so [·] is
   not defined there, while v(image, 1) is a rectifiable varifold whose crossing point is H¹-null.
 
-(Simon1983 line 2861–2867, 1855–1859.) *Needs:* Layer 2.2; GeometricMeasureTheory G2 (area formula,
+(Simon1983 line 2861–2867, 1855–1859.) *Needs:* Layer 2.2; GeometricMeasureTheory Layer 2 (area formula,
 injective case; agreement with C¹ graphs); GeometricCurrents G2 (chart comparison of Hᵏ); Tau Ceti
 `TauCeti.riemannianVolume`, `TauCeti.eq_riemannianVolume_iff`; Mathlib `LinearMap.normDet_comp`.
 
@@ -560,7 +573,7 @@ transported by GeometricCurrents G2's chart comparison and the chain rule for J.
   formula would give infinite mass to the segment {0} × [0, 1]: properness is necessary.
 
 (Simon1983 line 7443–7454, 2903–2933; Federer1969 3.2; Allard1972 Section 3.) *Needs:* Layer 1.1–1.4, Layer 2.2; Mathlib
-`LinearMap.normDet`; GeometricMeasureTheory G2 (area formula); GeometricCurrents G2 (chart
+`LinearMap.normDet`; GeometricMeasureTheory Layer 2 (area formula); GeometricCurrents G2 (chart
 comparison).
 
 ### 3.2 Dilations and normal-coordinate blow-ups
@@ -591,6 +604,51 @@ Euclidean space (T_xM, g_x); for every compact set of T_xM it does not depend on
 
 (Simon1983 line 7336–7338, 3407–3413.) *Needs:* Layer 3.1; HopfRinow Layers 1–2 (exponential map,
 normal balls, local distance identity).
+
+*In Tau Ceti:* (in E) `Euclidean.blowUp`, `Euclidean.weight_blowUp`, `Euclidean.blowUp_blowUp`, `Euclidean.blowUp_add`, `Euclidean.blowUp_restrict`, `Euclidean.varifoldTendsto_blowUp`.
+
+### 3.2a The varifold of an immersion into a Euclidean space
+
+Let Σ be a smooth, Hausdorff, second countable k-manifold without boundary and f : Σ → E a C¹
+immersion. Σ carries the induced metric g_f(v, w) = ⟨df_x v, df_x w⟩ (Tau Ceti
+`TauCeti.inducedRiemannianMetric`), which is continuous, and vol_f is the Riemannian volume of
+(Σ, g_f) (`TauCeti.riemannianVolume`). The area measure of f is the Borel measure A_f = f_*vol_f
+on E, A_f(A) = vol_f(f⁻¹(A)): the area of f counted with multiplicity. When A_f is finite on
+compact sets, the varifold of f is
+
+`V_f(A) = ∫_Σ 1_A(f(x), P_{df_x(T_xΣ)}) dvol_f(x)` for Borel A ⊆ G_k(E).
+
+No properness of f is assumed, so 3.1's push-forward need not be defined. Prove:
+
+- `x ↦ (f(x), P_{df_x(T_xΣ)})` is continuous (1.1's image-plane continuity, in local frames of TΣ),
+  so V_f is a Borel measure on G_k(E) with ‖V_f‖ = A_f; it is finite on compact sets, and so a
+  k-varifold on E, exactly when A_f is.
+- `V_{f∘φ} = V_f` and `A_{f∘φ} = A_f` for every C¹ diffeomorphism φ of a k-manifold onto Σ, since φ is
+  an isometry from `g_{f∘φ}` to g_f.
+- If f is a C¹ embedding (a homeomorphism onto its image) and Hᵏ⌞f(Σ) is locally finite, then
+  A_f = Hᵏ⌞f(Σ) and V_f = [f(Σ)] (2.3: f is an isometry of (Σ, g_f) onto f(Σ) with its induced
+  metric).
+- If f is smooth and proper, A_f is finite on compact sets and V_f = f_#[Σ], with [Σ] the varifold
+  of the Riemannian manifold (Σ, g_f) (2.3 with k = dim Σ) and J = 1 for the isometric immersion f
+  (3.1).
+- Dilations: `(η_{x,λ})_#V_f = V_{η_{x,λ}∘f}` for x ∈ E and λ > 0, because `g_{η_{x,λ}∘f} = λ⁻²g_f`
+  multiplies the volume by λ⁻ᵏ and `dη_{x,λ} = λ⁻¹·id` keeps the planes (3.2's scaling law).
+
+(Scharrer2022, Lemma 2.3 and Example 2.4, for a smooth immersion of a compact manifold, possibly
+with boundary, into a Riemannian manifold; here f is C¹ and need not be proper.)
+*Needs:* Layer 1.1, Layer 2.3, Layer 3.1–3.2; Tau Ceti `TauCeti.inducedRiemannianMetric`,
+`TauCeti.riemannianVolume`; Mathlib `Measure.map`.
+
+**Checks.**
+
+- For f(z) = z² on the unit circle S¹ ⊆ ℂ = ℝ², g_f = 4 dθ² and every point of S¹ has two
+  preimages, so A_f = 2H¹⌞S¹ and V_f = v(S¹, 2), of mass 4π; the image counted once, [S¹], has mass
+  2π.
+- For f(t) = (cos t, sin t) on ℝ, every nonempty open arc of the unit circle has infinite
+  A_f-measure, so A_f is not finite on compact sets and f has no varifold.
+- The inclusion f(t) = (t, 0) of Σ = (0, ∞) into ℝ² is an embedding that is not proper (the
+  preimage of the closed unit disc is (0, 1]), so 3.1 does not apply to it; A_f = H¹⌞((0, ∞) × {0})
+  is locally finite and V_f = [(0, ∞) × {0}].
 
 ### 3.3 Tangent spaces with multiplicity, fibre measures and the first rectifiability theorem
 
@@ -651,11 +709,13 @@ from 2.1's criterion and the fibre measures (Simon1983 line 7419–7440).
 ### Examples
 
 Push-forwards by a homothety, by a projection and by a fold; a non-proper collapse; exact blow-ups
-of a great circle on S²; two crossing lines without a tangent space at the crossing.
+of a great circle on S²; the double cover of a circle and a non-proper inclusion as immersions; two
+crossing lines without a tangent space at the crossing.
 
 ### Dependencies
 
-Layers 1–2; GeometricMeasureTheory G2; GeometricCurrents G2; HopfRinow Layers 1–2; Mathlib
+Layers 1–2; GeometricMeasureTheory G2; GeometricCurrents G2; HopfRinow Layers 1–2; Tau Ceti
+`TauCeti.inducedRiemannianMetric` and `TauCeti.riemannianVolume` (3.2a); Mathlib
 `LinearMap.normDet`, `MeasureTheory.Measure.condKernel`, and the Besicovitch and Vitali families
 with their differentiation theorems (`Besicovitch.vitaliFamily`, `Vitali.vitaliFamily`,
 `VitaliFamily.ae_tendsto_average`, `Besicovitch.ae_tendsto_measure_inter_div_of_measurableSet`).
@@ -711,6 +771,8 @@ L_X g, with (L_X g)(u, v) = g(∇_u X, v) + g(u, ∇_v X) for the Levi-Civita co
 `TauCeti.contMDiff_globalFlow_uncurry`, `TauCeti.isCompleteVectorField_of_isCompact_of_eq_zero_off`,
 `TauCeti.Manifold.divergence`.
 
+*In Tau Ceti:* `TauCeti.grassmannBundle.tangentialDivergence`, `TauCeti.grassmannBundle.firstVariation`, `TauCeti.grassmannBundle.tendsto_firstVariation`, `TauCeti.grassmannBundle.firstVariation_zero_dim`, `TauCeti.grassmannBundle.firstVariation_finrank`; in E, `Euclidean.tangentialDivergence`, `Euclidean.firstVariation`, `Euclidean.abs_firstVariation_le`, `Euclidean.tendsto_firstVariation`, `Euclidean.firstVariation_zero_dim`, `Euclidean.firstVariation_apply_finrank`.
+
 ### 4.2 Riesz representation for vector fields
 
 Let L be a linear functional on the compactly supported continuous vector fields on W such that
@@ -753,6 +815,8 @@ local measures and fields over a countable cover of W, by uniqueness.
 `TauCeti.RealRMK.integral_rieszMeasure_posPart_sub_integral_rieszMeasure_negPart`; Mathlib
 `RealRMK.rieszMeasure`, `Measure.rnDeriv`.
 
+*In Tau Ceti:* (for sections of a continuous Riemannian vector bundle, `TM` among them) `TauCeti.exists_apply_eq_integral_inner_section`, `TauCeti.measure_eq_and_ae_eq_of_apply_eq_integral_inner_section`.
+
 ### 4.3 Stationary varifolds and locally bounded first variation
 
 V is stationary in W when δV(X) = 0 for every C¹ vector field X with compact support in W. V has
@@ -787,6 +851,8 @@ variation. Prove:
   line P (k = 1) is stationary, since δV(X) = ∫ tr(P DX) dy = 0 by integration by parts.
 
 (Simon1983 line 7474–7486, 7580–7583.) *Needs:* Layer 4.1, Layer 4.2.
+
+*In Tau Ceti:* `TauCeti.grassmannBundle.IsStationary`, `TauCeti.grassmannBundle.IsStationary.of_varifoldTendsto`; in E, `Euclidean.IsStationary`, `Euclidean.HasLocallyBoundedFirstVariation`, `Euclidean.firstVariationMass`, `Euclidean.firstVariationExt`, `Euclidean.eq_firstVariationExt`, `Euclidean.firstVariationMeasure`, `Euclidean.firstVariationMass_eq_iSup_firstVariationExt`, `Euclidean.support_firstVariationMeasure_subset`, `Euclidean.firstVariationExt_eq_of_eqOn`, `Euclidean.firstVariationMeasure_add_le`, `Euclidean.firstVariationMeasure_smul`, `Euclidean.firstVariationMeasure_restrictOpens`, `Euclidean.firstVariationMass_le_liminf`, `Euclidean.hasLocallyBoundedFirstVariation_of_varifoldTendsto`, `Euclidean.IsStationary.of_varifoldTendsto`.
 
 ### 4.4 The Riesz decomposition of the first variation
 
@@ -848,6 +914,8 @@ laws), Layer 4.2, Layer 4.3; Mathlib `Measure.rnDeriv`,
 `Measure.singularPart`, `ContMDiff.mpullback_vectorField`; Tau Ceti
 `TauCeti.IsLocalRiemannianIsometry.mfderiv_leviCivitaConnection_mpullback` and
 `Bundle.ContMDiffRiemannianMetric.restrictOpenTangentSpace` (the isometry law).
+
+*In Tau Ceti:* (in E) `Euclidean.generalizedMeanCurvature`, `Euclidean.generalizedBoundaryMeasure`, `Euclidean.firstVariation_eq_neg_integral_add_integral`, `Euclidean.firstVariationMeasure_eq_withDensity_add`, `Euclidean.eq_generalizedBoundaryMeasure`, `Euclidean.ae_eq_generalizedMeanCurvature`, `Euclidean.isStationary_iff_generalizedMeanCurvature_ae_eq_zero_and_generalizedBoundaryMeasure_eq_zero`, `Euclidean.forall_enorm_firstVariation_le_iff`, `Euclidean.firstVariationMeasure_le_smul`.
 
 ### 4.5 First variations for two metrics, and blow-ups in normal coordinates
 
@@ -1200,6 +1268,113 @@ is bounded on (0, c²ρ], `lim sup_{σ↓0} f(σ) ≤ f(ρ) + Cρ sup_{(0, c²ρ
 Mathlib `HasBesicovitchCovering`, `Besicovitch.ae_tendsto_rnDeriv`, `MeasureTheory.Measure.support`;
 Tau Ceti `TauCeti.Manifold.exists_isNormalDomain_ball` (normal balls at every point).
 
+### 6.3a Euclidean volume growth
+
+Let μ be a Borel measure on E, read in dimension k. Its upper density at infinity is
+
+`Θ^{*k}(μ, ∞) = lim sup_{R→∞} μ(B_R(x₀))/(ω_k R^k) ∈ [0, ∞]`,
+
+and its density at infinity Θ^k(μ, ∞) is the limit, when it exists; both are taken about a point
+x₀ ∈ E and do not depend on it (first bullet). μ has Euclidean volume growth when
+`Θ^{*k}(μ, ∞) < ∞`. A k-varifold V on E has Euclidean volume growth when ‖V‖ has, and a C¹ immersion
+f of a k-manifold into E when its area measure A_f (3.2a) has, so that the area of an immersed
+submanifold is counted with multiplicity and measured in ambient balls. The condition bounds the
+density ratios of the Conventions at large radii from above. It is not the lower bound
+vol B_r(p) ≥ c r^k on the geodesic balls of a Riemannian manifold, for which the same name is used
+(Checks). Prove:
+
+- Independence of the centre: `B_R(x₁) ⊆ B_{R+|x₁−x₀|}(x₀)` and `(R + |x₁ − x₀|)^k / R^k → 1`, so
+  `Θ^{*k}(μ, ∞)`, and the existence and value of Θ^k(μ, ∞), are the same about every point.
+- If μ has Euclidean volume growth, μ is finite on bounded sets. For x₀ ∈ E there is Λ < ∞ with
+  μ(B_R(x₀)) ≤ ΛR^k for every R > 0 exactly when μ has Euclidean volume growth and the upper
+  density `Θ^{*k}(μ, x₀)` of the Conventions is finite; every such Λ is at least
+  `ω_k max(Θ^{*k}(μ, x₀), Θ^{*k}(μ, ∞))`.
+- Dilations: for x ∈ E and λ > 0 the measure `μ_{x,λ}(A) = λ^{−k}μ(x + λA)` has
+  `μ_{x,λ}(B_R(0)) = λ^{−k}μ(B_{λR}(x))`, hence the same upper density and density at infinity as
+  μ, and a bound ΛR^k for all R about 0 exactly when μ has one about x; for a varifold,
+  `‖V_{x,λ}‖ = ‖V‖_{x,λ}` (3.2).
+- Stationary varifolds: if V is stationary in E, then for every x₀ ∈ E the ratio
+  `‖V‖(B_R(x₀))/(ω_k R^k)` is non-decreasing in R > 0 (6.1 with ρ_0 arbitrary), so Θ^k(‖V‖, ∞)
+  exists in [0, ∞], `Θ^k(‖V‖, x₀) ≤ Θ^k(‖V‖, ∞)`, and `‖V‖(B_R(x₀)) ≤ Θ^k(‖V‖, ∞) ω_k R^k` for every
+  R > 0.
+
+(Simon2021, 1.9, p. 3, where for a hypersurface the condition is called finite density at ∞.)
+*Needs:* Layer 1.3, Layer 3.2, §3.2a, Layer 6.1.
+
+**Checks.**
+
+- An affine k-plane P at distance d from x₀ has `‖v(P, 1)‖(B_R(x₀)) = ω_k(R² − d²)^{k/2}` for R > d,
+  so Θ^k(‖v(P, 1)‖, ∞) = 1 about every point, and ‖v(P, 1)‖(B_R(x₀)) ≤ ω_k R^k for every R > 0
+  and every x₀.
+- The catenoid 𝒞 = {x ∈ ℝ³ : x₁² + x₂² = cosh² x₃} has |x|² = cosh² x₃ + x₃² on 𝒞, so it misses
+  B_1(0) and meets B_R(0), for R > 1, in {|x₃| < h} with cosh² h + h² = R², of area
+  `∫_{−h}^{h} 2π cosh² t dt = 2πh + π sinh 2h`. This is less than `π(1 + cosh 2h) + 2πh² = 2πR²`,
+  since sinh 2h < cosh 2h and 2h < 1 + 2h², and its ratio to πR² tends to 2: [𝒞] has Euclidean
+  volume growth, with Θ²(‖[𝒞]‖, ∞) = 2, one for each end. The helicoid
+  {(s cos t, s sin t, t) : s, t ∈ ℝ} has area element √(1 + s²) ds dt and |x|² = s² + t², so its area
+  in B_R(0) is at least `∫∫_{s²+t²<R²} |s| ds dt = 4R³/3`: it has no Euclidean volume growth.
+- The unit cylinder Z = {x₁² + x₂² = 1} ⊆ ℝ³ meets B_R(0), for R > 1, in {|x₃| < √(R² − 1)}, of
+  area 4π√(R² − 1) < 4πR ≤ 4πR²: [Z] has Euclidean volume growth (k = 2), with Θ²(‖[Z]‖, ∞) = 0.
+  Its intrinsic geodesic ball of radius r about p lies in the band {|x₃ − p₃| < r}, of area 4πr, so
+  the intrinsic bound vol B_r(p) ≥ c r² fails as r → ∞: the two notions differ.
+- In ℝ² with k = 1 let `V = v(L, 1) + δ_{(0,P)}`, L the x-axis and P a line. About x₀ = (1, 0),
+  ‖V‖(B_R(x₀)) = 2R for R ≤ 1 and 2R + 1 for R > 1, at most 3R for every R > 0, and Θ¹(‖V‖, ∞) = 1.
+  About 0, ‖V‖(B_R(0)) = 2R + 1, and no Λ gives 2R + 1 ≤ ΛR for all R > 0, since
+  `Θ^{*1}(‖V‖, 0) = ∞`: a bound for all radii depends on the centre, Euclidean volume growth does
+  not.
+
+### 6.3b Gaussian area
+
+Let μ be a Borel measure on E, read in dimension k. For x₀ ∈ E and t₀ > 0 its Gaussian area is
+
+`F_{x₀,t₀}(μ) = (4πt₀)^{−k/2} ∫_E exp(−|x − x₀|²/(4t₀)) dμ(x) ∈ [0, ∞]`,
+
+and `F = F_{0,1}`. For a k-varifold V on E, `F_{x₀,t₀}(V) = F_{x₀,t₀}(‖V‖)`; for a C¹ immersion f of a
+k-manifold into E, `F_{x₀,t₀}(f) = F_{x₀,t₀}(A_f)` (3.2a), multiplicity counted; for a C¹ embedded
+k-submanifold Σ ⊆ E, `F_{x₀,t₀}(Σ) = F_{x₀,t₀}(Hᵏ⌞Σ)`, in particular for hypersurfaces, k = N − 1. The
+normalising factor uses the dimension k of μ, not N, so that every k-plane through x₀ has Gaussian
+area 1 (Checks). For hypersurfaces, `F_{x₀,t₀}(Σ)` is the codimension-one weighted measure
+`∫_Σ e^{−W} dH^{N−1}` of GaussianIsoperimetryAndClusters (Conventions, with n = N there) for the
+weight `W(x) = |x − x₀|²/(4t₀) + ((N − 1)/2) log(4πt₀)`. The cut-off ratio Θ_χ(y, T; τ) of a curve
+flow in RiemannianGeometry R4.9.6b is, for the Euclidean metric of ℝ², `F_{y,τ}(χ_y H¹⌞C_{T−τ})` with
+k = 1. Prove:
+
+- Scaling: `F_{x₀,t₀}(μ) = F(μ_{x₀,√t₀})`, with `μ_{x,λ}(A) = λ^{−k}μ(x + λA)` as in 2.1; hence
+  `F_{x₀,t₀}(V) = F(V_{x₀,√t₀})` (3.2) and `F_{x₀,t₀}(Σ) = F((Σ − x₀)/√t₀)`.
+- Radial form: `F_{x₀,t₀}(μ) = (4πt₀)^{−k/2} ∫_0^∞ μ(B_r(x₀)) (r/(2t₀)) e^{−r²/(4t₀)} dr` (the
+  layer-cake formula `MeasureTheory.lintegral_eq_lintegral_meas_lt`, which assumes no finiteness of
+  μ, applied to x ↦ `e^{−|x−x₀|²/(4t₀)}`: for 0 < s < 1 the set where it exceeds s is the ball
+  B_r(x₀) with `s = e^{−r²/(4t₀)}`, for s ≥ 1 it is empty, and this substitution of r for s gives
+  the formula). Hence `F_{x₀,t₀}` is monotone in μ, and if
+  μ(B_r(x₀)) ≤ Λr^k for every r > 0, then `F_{x₀,t₀}(μ) ≤ Λ/ω_k` for every t₀ > 0, with equality for
+  Λ = ω_k and μ = Hᵏ⌞P, P a k-plane through x₀.
+- If μ has Euclidean volume growth (6.3a), `F_{x₀,t₀}(μ)` is finite for all x₀ and t₀, tends to
+  Θ^k(μ, ∞) as t₀ → ∞ when that limit exists, and tends to Θ^k(μ, x₀) as t₀ ↓ 0 when that density
+  exists and is finite (dominated convergence in the radial form, after the substitution r = √t₀ u).
+
+(ColdingMinicozzi2012, (0.5), p. 4, for a hypersurface Σ ⊆ ℝⁿ⁺¹, with the factor `(4πt₀)^(−n/2)` of
+its dimension n.)
+*Needs:* Layer 1.3, Layer 3.2, §3.2a, §6.3a; Mathlib `GaussianFourier.integral_rexp_neg_mul_sq_norm`,
+`MeasureTheory.lintegral_eq_lintegral_meas_lt`.
+
+**Checks.**
+
+- A k-plane P at distance d from x₀ has `F_{x₀,t₀}(Hᵏ⌞P) = e^{−d²/(4t₀)}`, by
+  `∫_{ℝ^k} e^{−|y|²/(4t₀)} dy = (4πt₀)^{k/2}`; through x₀ it is 1 for every t₀. A normalisation by
+  `(4πt₀)^{−N/2}` would give `(4πt₀)^{(k−N)/2}` for a plane through x₀, which depends on t₀ when
+  k < N.
+- For the circle C_R of radius R about 0 in ℝ² (k = 1),
+  `F_{0,t₀}(C_R) = (4πt₀)^{−1/2} · 2πR · e^{−R²/(4t₀)} = √π (R/√t₀) e^{−R²/(4t₀)}`, a function of
+  R/√t₀ as the scaling law says. `F(C_R) = √π R e^{−R²/4}` is largest at R = √2, where it equals
+  √(2π/e) ≈ 1.520.
+- For the catenoid 𝒞 of 6.3a, ‖[𝒞]‖(B_r(0)) < 2πr² for every r > 0 (it is 0 for r ≤ 1), so the
+  radial form gives `F_{0,t₀}([𝒞]) < 2` for every t₀ > 0; `F_{0,t₀}([𝒞])` tends to Θ²(‖[𝒞]‖, ∞) = 2 as
+  t₀ → ∞ and to Θ²(‖[𝒞]‖, 0) = 0 as t₀ ↓ 0.
+- GaussianIsoperimetryAndClusters' Gaussian codimension-one measure `(2π)^{−N/2} e^{−|x|²/2} H^{N−1}`
+  gives a hypersurface Σ the mass `(2π)^{−1/2} F_{0,1/2}(Σ)`. For a hyperplane through 0 this is
+  `(2π)^{−1/2}` ≈ 0.399, the standard normal density φ(0), which is the Gaussian perimeter there of a
+  half-space bounded by the hyperplane.
+
 ### 6.4 The constancy theorem
 
 Let V be stationary in W and Σ ⊆ W a connected C² embedded k-submanifold with spt‖V‖ ⊆ Σ. Then
@@ -1310,15 +1485,18 @@ intersection of the closed balls containing it; for K = ∅ two disjoint balls g
 
 The tilted line and the circle as two-sided checks of the monotonicity identity; the triple
 junction and two crossing lines as density examples; the step multiplicity showing why σ_V = 0 is
-needed; the great circle on S².
+needed; the great circle on S²; the catenoid, the helicoid and the cylinder for Euclidean volume
+growth; circles about the origin for the Gaussian area.
 
 ### Dependencies
 
 Layers 1–4; RiemannianGeometry R4 item 1; HopfRinow Layer 2 (in Tau Ceti: the normal domains
 and `TauCeti.Manifold.IsNormalDomain.image_riemannianExp_ball`); Tau Ceti
 `CovariantDerivative.sectionalCurvature`; GeometricCurrents G1; Mathlib Besicovitch
-differentiation, Radon–Nikodym derivatives, `MeasureTheory.Measure.support` and
-`Manifold.IsSmoothEmbedding`.
+differentiation, Radon–Nikodym derivatives, `MeasureTheory.Measure.support`,
+`Manifold.IsSmoothEmbedding`, the Gaussian integral
+`GaussianFourier.integral_rexp_neg_mul_sq_norm` and the layer-cake formula
+`MeasureTheory.lintegral_eq_lintegral_meas_lt` (6.3b).
 
 ## Layer 7: varifold tangents, rectifiability and compactness
 
@@ -1467,7 +1645,7 @@ transport asserted in AgnolettoCorreaHoyosDaSilvaNardulli2025's proof is not use
 - The vertical lift of H¹⌞(x-axis) has positive density and is not rectifiable; consistently it does
   not have locally bounded first variation (4.3).
 
-(Simon1983 line 7775–7881; Allard1972 Section 5.) *Needs:* Layer 3.3, Layer 4.5, Layer 6.1, Layer 6.3–6.4, Layer 7.1–7.2.
+(Simon1983 line 7775–7881; Allard1972 Section 5.) *Needs:* Layer 3.3, Layer 4.5, Layer 6.1, Layer 6.3, Layer 6.4, Layer 7.1–7.2.
 
 ### 7.4 Compactness of rectifiable varifolds
 
@@ -1727,14 +1905,66 @@ metrics converging to g_x gives integrality of C; 6.3 gives the density bound.
 
 (Simon1983 line 7793–7805, 7899–7912.) *Needs:* Layer 6.3, Layer 7.2, Layer 7.6, Layer 8.1.
 
+### 8.3 Blow-down limits and tangent cones at infinity
+
+Let V be a varifold on E (W = E with the flat metric). For R > 0 write `V_{0,R} = (η_{0,R})_#V`
+(3.2), where `η_{0,R}(y) = y/R`, so that `‖V_{0,R}‖(A) = R^{−k}‖V‖(RA)`: the push-forward carries the
+Jacobian and no further normalisation of mass is applied. A blow-down limit of V is a varifold C
+on E with `V_{0,R_j} → C` (1.4) along some sequence R_j → ∞, and VarTan(V, ∞) is the set of
+blow-down limits of V. A tangent cone of V at infinity is a blow-down limit C with
+`(η_{0,λ})_#C = C` for every λ > 0. Blow-down limits and tangent cones at infinity of currents
+are GeometricCurrents G4j, as tangent currents and tangent cones of currents are
+GeometricCurrents G4i; this section states them for varifolds only. Prove:
+
+- Independence of the centre: replacing `η_{0,R}` by `η_{x₀,R}`, for any x₀ ∈ E, gives the same set
+  VarTan(V, ∞). Here `η_{x₀,R} = η_{0,R} − x₀/R`, a translation is an isometry (3.1), and translating
+  a convergent sequence, whose masses are locally bounded (1.4), by vectors tending to 0 does not
+  change its limit, test functions being uniformly continuous.
+- Rescaling: `(η_{0,λ})_#C ∈ VarTan(V, ∞)` for C ∈ VarTan(V, ∞) and λ > 0, because
+  `(V_{0,R})_{0,λ} = V_{0,λR}` and `V ↦ V_{0,λ}` is continuous (3.2).
+- Existence: if V has Euclidean volume growth (6.3a), then for every ρ > 0,
+  `‖V_{0,R}‖(B_ρ(0)) = R^{−k}‖V‖(B_{Rρ}(0))` has lim sup at most `Θ^{*k}(‖V‖, ∞) ω_k ρ^k` as R → ∞, so
+  every sequence R_j → ∞ has a subsequence along which `V_{0,R_j}` converges (1.4); VarTan(V, ∞) is
+  nonempty, and every C ∈ VarTan(V, ∞) has `‖C‖(B_ρ(0)) ≤ Θ^{*k}(‖V‖, ∞) ω_k ρ^k` for every ρ > 0.
+- Only the behaviour at infinity counts: VarTan(V, ∞) = VarTan(V⌞(E ∖ B), ∞) for every bounded Borel
+  set B, because `(V⌞B)_{0,R}` has mass `R^{−k}‖V‖(B) → 0` (k ≥ 1). By the same computation
+  `V_{0,R}` has mass `R^{−k}𝐌(V)`, so VarTan(V, ∞) = {0} when 𝐌(V) < ∞.
+- If `(η_{0,λ})_#V = V` for every λ > 0, then VarTan(V, ∞) = {V}, and V is its own tangent cone at
+  infinity.
+
+(Simon2021, Lemma 2.9 and its proof, p. 6, for a minimal hypersurface of finite density at ∞, whose
+tangent cones at ∞ are integral varifolds invariant under every dilation.)
+*Needs:* Layer 1.3–1.4, Layer 3.1–3.2, §6.3a.
+
+**Checks.**
+
+- For the line L_a = {y_2 = a} of ℝ² (k = 1), `V_{0,R} = v(L_{a/R}, 1) → v(L_0, 1)`, so
+  VarTan(v(L_a, 1), ∞) = {v(L_0, 1)}: the tangent cone at infinity passes through 0 although L_a
+  does not, as the independence of the centre requires. For two lines through 0, VarTan(V, ∞) = {V}.
+- For the catenoid 𝒞 of 6.3a, `V_{0,R} = [R⁻¹𝒞]`. At horizontal radius ρ = |(x₁, x₂)| ≥ 1 the two
+  ends of 𝒞 lie at the heights ±arcosh ρ = ±(log 2ρ + o(1)), with tangent planes at distance
+  `1/ρ` from the horizontal plane (the operator-norm distance of the Conventions). After division by
+  R the points at horizontal radius s lie at heights (log 2Rs + o(1))/R → 0, uniformly for s in
+  compact subsets of (0, ∞), with planes at distance 1/(Rs) → 0, while
+  `‖V_{0,R}‖(B_ε(0)) = R^{−2}‖[𝒞]‖(B_{Rε}(0)) < 2πε²` (6.3a). So
+  VarTan([𝒞], ∞) = {v({x₃ = 0}, 2)}, one sheet from each end.
+- A blow-down limit need not be a cone. In ℝ² (k = 1) let `V = Σ_{j≥1} v(S_{4^{j²}}, 1)`, S_r the
+  circle of radius r about 0. Then `‖V‖(B_R(0)) ≤ 2π · (4/3) R` (the largest circle inside B_R(0)
+  carries at least three quarters of the sum), so V has Euclidean volume growth. Along
+  `R_j = 4^{j²}`, `V_{0,R_j} = Σ_i v(S_{4^{i²−j²}}, 1)`: the circles with i < j have total mass at most
+  `2π Σ_{m≥2j−1} 4^{−m} → 0`, and those with i > j leave every compact set, so the unit circle
+  v(S_1, 1) is a blow-down limit, and by the rescaling bullet so is every v(S_r, 1). Along
+  `R_j = 4^{j²+j}` the limit is 0.
+
 ### Examples
 
 Unions of planes, the triple junction and the quadratic cones `C_{p,q}`; a fractional multiplicity
-showing the sufficiency-only character of 8.1's hypothesis.
+showing the sufficiency-only character of 8.1's hypothesis; the catenoid's blow-down to a plane of
+multiplicity two, and a sequence of circles whose blow-down limits are not cones.
 
 ### Dependencies
 
-Layers 4, 6 and 7.
+Layers 4, 6 and 7; §8.3 uses Layer 1.3–1.4 and Layer 3.1–3.2.
 
 ## Layer 9: regular sets, invariance, currents and acceptance statements
 
@@ -1772,15 +2002,120 @@ embedded k-submanifold of U; reg^r V is the set of such points and sing^r V = sp
 (AgnolettoCorreaHoyosDaSilvaNardulli2025 line 89–101; Simon2023 line 73–83.) *Needs:* Layer 1.3,
 Layer 3.1, Layer 4.1, Layer 6.4.
 
+### 9.1a Flat singular points
+
+Let V be a varifold on W ⊆ M, r ∈ {1, 2, …} ∪ {∞}, and x ∈ sing^r V a point at which 7.2's
+hypotheses hold: Θ^k(‖V‖, x) exists and is finite, and `ρ^{1−k}‖δV‖(B_ρ(x)) → 0` as ρ ↓ 0; by 8.2
+they hold at every point when V is integral and stationary in W. Then x is a C^r-flat singular
+point of V when some C ∈ VarTan(V, x) (7.2) equals θ v(P, 1) for a k-plane P ⊆ T_xM and a constant
+θ > 0. Sing_f^r V denotes the set of C^r-flat singular points; for a stationary integral varifold
+they are also called its branch points. These are points of W, and are not the branch points of a
+branched immersion (RiemannianGeometry/MinimalSurfaces 6.3b), which are points of its parameter
+surface. Uniqueness of the tangent cone is not required: other elements of VarTan(V, x) need not be
+planes. Flat singular points of currents, integral or modulo p, are GeometricCurrents G4k, built on
+the tangent cones of GeometricCurrents G4i; this section states the notion for varifolds only.
+Prove:
+
+- θ = Θ^k(‖V‖, x), since `‖C‖(B_ρ(0)) = Θ^k(‖V‖, x) ω_k ρ^k` (7.2) and ‖θ v(P, 1)‖(B_ρ(0)) = θ ω_k ρ^k;
+  so θ is the same for every plane in VarTan(V, x), while P may depend on C.
+- If V is integral, every C ∈ VarTan(V, x) is integral (8.2), and v(P, θ) is integral only for
+  integer θ, so θ = Θ^k(‖V‖, x) is a positive integer Q.
+- `Sing_f^r V ⊆ Sing_f^{r'} V` for r ≤ r', because `sing^r V ⊆ sing^{r'} V` (9.1).
+
+(Wickramasekera2014, Section 1, p. 5, for stationary integral varifolds, where a tangent plane of
+multiplicity one gives a regular point by Allard's theorem and one of higher multiplicity need not;
+the Remark after Theorem 3.4, item (c), p. 13, gives the curve z² = w³ as a branch point
+singularity.)
+*Needs:* Layer 5.1, Layer 7.2, Layer 8.2, Layer 9.1.
+
+**Checks.**
+
+- For two lines L_1, L_2 of ℝ² crossing at 0, 0 ∈ sing^r V for every r and VarTan(V, 0) = {V}
+  (7.2), which is not of the form θ v(P, 1): 0 is not a flat singular point.
+- The complex curve Γ = {(z, w) ∈ ℂ² : w² = z³}, parametrised injectively by s ↦ (s², s³), gives
+  V = [Γ ∖ {0}] on ℂ² = ℝ⁴ with k = 2. In the real coordinates s = s₁ + is₂ the parametrisation
+  f(s) = (s², s³) is holomorphic with f'(s) = (2s, 3s²) ≠ 0 for s ≠ 0, so ∂₂f = i∂₁f gives
+  |∂₁f| = |∂₂f| = |f'(s)| and ⟨∂₁f, ∂₂f⟩ = 0, and ∂₁²f + ∂₂²f = 0; by the Conventions' formula
+  B(X, Y) = (∇_X Y)^⊥, `tr B = |f'(s)|^{−2}(∂₁²f + ∂₂²f)^⊥ = 0`. So Γ ∖ {0} is minimal, closed in
+  ℝ⁴ ∖ {0}, and V is stationary in ℝ⁴ ∖ {0} (5.1); its
+  area element is (4|s|² + 9|s|⁴) times Lebesgue measure in s, so ‖V‖(B_ρ(0)) = 2πρ²(1 + O(ρ)), a
+  cut-off at 0 changes δV(X) by O(ρ) (4.1), and V is stationary in ℝ⁴ with Θ²(‖V‖, 0) = 2. Over
+  each z ≠ 0, Γ has the two points (z, w) with w² = z³, both with `|w| = |z|^{3/2} = o(|z|)`. A C¹
+  embedded surface equal to Γ near 0 would have tangent plane {w = 0} there and be a graph over it,
+  which Γ is not; so 0 ∈ sing^r V for every r. Moreover `λ⁻¹Γ = {w² = λz³}`, so
+  `V_{0,λ} → v({w = 0}, 2)` as λ ↓ 0: 0 is a flat singular point with Q = 2 for every r, a branch
+  point.
+- For the graph Σ of `t ↦ |t|^{3/2}` over (−1, 1) and V = v(Σ, 1) on W = (−1, 1) × ℝ, the unit
+  tangent is continuous and the curvature is at most `(3/4)|t|^{−1/2}`, so `‖δV‖(B_ρ(0)) ≤ 3ρ^{1/2} → 0`
+  (k = 1), Θ¹(‖V‖, 0) = 1 and VarTan(V, 0) = {v(ℝ × {0}, 1)}. Since 0 ∈ reg¹ V ∖ reg² V (9.1), 0 is
+  a C²-flat singular point and not a C¹-flat one: the class r is part of the notion.
+
+### 9.1b Height excess
+
+Let V be a varifold on W ⊆ M, Π ⊆ M a nonempty closed set (a plane, the support of a cone, a
+smooth hypersurface), a ∈ W and r > 0, and write `d_g(x, Π) = inf_{p∈Π} d_g(x, p)`. The height
+excess of V relative to Π in B_r(a) is
+
+`ℰ_h(V, Π, a, r) = r^{−k−2} ∫_{B_r(a) ∩ W} d_g(x, Π)² d‖V‖(x) ∈ [0, ∞]`,
+
+and `r^{k+2} ℰ_h(V, Π, a, r) = ∫_{B_r(a) ∩ W} d_g(x, Π)² d‖V‖(x)` is its unnormalised form. It is
+one-sided: it measures how far V lies from Π, not how far Π lies from V. In E, for an affine k-plane
+Π₀, a ∈ Π₀ and a nonempty closed Π ⊆ E, the cylinder version integrates over the cylinder
+`C_r(a, Π₀) = {x : |P_{Π₀−a}(x − a)| < r}` over the r-disc of Π₀ about a instead of B_r(a):
+
+`ℰ_h^{cyl}(V, Π, Π₀, a, r) = r^{−k−2} ∫_{C_r(a,Π₀)} d_g(x, Π)² d‖V‖(x) ∈ [0, ∞]`,
+
+with ‖V‖ read as a measure on E carried by W (1.3). The plane Π₀ fixes the region of integration
+and Π the comparison set; for Π = Π₀ the integrand is `|P_{(Π₀−a)^⊥}(x − a)|²`, and this case is
+written `ℰ_h^{cyl}(V, Π₀, a, r) = ℰ_h^{cyl}(V, Π₀, Π₀, a, r)`. Prove:
+
+- ℰ_h(V, Π, a, r) = 0 exactly when ‖V‖((B_r(a) ∩ W) ∖ Π) = 0, since d_g(·, Π) is continuous and
+  positive off the closed set Π.
+- Π ⊆ Π' gives ℰ_h(V, Π', a, r) ≤ ℰ_h(V, Π, a, r); the unnormalised form is non-decreasing in r;
+  in E, B_r(a) ⊆ C_r(a, Π₀) for a ∈ Π₀ ∩ W, so `ℰ_h(V, Π, a, r) ≤ ℰ_h^{cyl}(V, Π, Π₀, a, r)`.
+- Dilations in E: `ℰ_h(V_{x,λ}, η_{x,λ}(Π), η_{x,λ}(a), r/λ) = ℰ_h(V, Π, a, r)` for x ∈ E and λ > 0,
+  and the same for `ℰ_h^{cyl}`, with `η_{x,λ}(Π₀)` in place of Π₀: the weight scales by `λ^{−k}` (3.2)
+  and squared distances by `λ^{−2}`.
+
+(Simon1983, Lemma 22.2, p. 112, which bounds the tilt-excess at radius ρ/2 by `ℰ_h(V, ξ + T, ξ, ρ)`
+for a k-plane T and a mean-curvature term; EdelenSpolaor2023, Section 2.1, p. 6, and Theorem 3.1,
+p. 10, unnormalised on B₁ relative to a plane and to the leaves of the Hardt–Simon foliation of a
+minimal cone, the cone among them; Wickramasekera2014, Section 5, p. 21, whose height excess `Ê_V`
+is the square root of the unnormalised cylinder version with r = 1, a = 0 and Π = Π₀ a hyperplane.)
+*Needs:* Layer 1.3, Layer 3.2.
+
+**Checks.**
+
+- In E let Π be a k-plane through 0, e a unit vector orthogonal to it, 0 < s < r and
+  V = v(Π + se, 1), a = 0, Π₀ = Π. Then (Π + se) ∩ B_r(0) is a k-disc of radius `(r² − s²)^{1/2}` at
+  distance s from Π, so `ℰ_h = r^{−k−2} s² ω_k (r² − s²)^{k/2}`, while `ℰ_h^{cyl} = ω_k s²/r²`, the whole
+  disc of radius r lying in the cylinder; both are unchanged under (s, r) ↦ (s/λ, r/λ), as the dilation
+  law says.
+- In ℝ² (k = 1) let V = v(ℓ_α, 1) for the line ℓ_α of the Conventions, Π₀ = Π = ℓ_0 and a = 0. The point
+  t(cos α, sin α) is at distance |t sin α| from ℓ_0, so
+  `ℰ_h = r^{−3} ∫_{−r}^{r} t² sin²α dt = (2/3) sin²α` for every r, while
+  `ℰ_h^{cyl} = (2/3) sin²α / |cos α|³` for cos α ≠ 0 and `ℰ_h^{cyl} = ∞` for α = π/2: the region of
+  integration is part of the notion.
+- With the same V, a = 0 and Π₀ = ℓ_0, but the comparison set Π = ℓ_0 ∪ `ℓ_{π/2}`, the point
+  t(cos α, sin α) is at distance |t| min(|sin α|, |cos α|) from Π, so
+  `ℰ_h^{cyl}(V, Π, ℓ_0, 0, r) = (2/3) min(sin²α, cos²α) / |cos α|³` for cos α ≠ 0, and it is 0 for
+  α = π/2, where the value relative to Π = ℓ_0 is ∞: the plane of the cylinder and the comparison
+  set play different roles.
+- For the half-line V = v((0, ∞) × {0}, 1) and Π = ℝ × {0}, ℰ_h(V, Π, 0, r) = 0 for every r,
+  although the points (t, 0) of Π with −r < t < 0 are at distance |t| from spt‖V‖: the excess is
+  one-sided.
+
 ### 9.2 Locality and isometry invariance
 
-Every notion of Layers 1–4, 6 and 7 and of 9.1 commutes with restriction to an open W' ⊆ W:
+Every notion of Layers 1–4, 6 and 7 and of 9.1, except those of 6.3a and 6.3b, which belong to a
+measure on all of E, commutes with restriction to an open W' ⊆ W:
 weight, mass, support, convergence, rectifiability and integrality, tangent spaces and fibre
 measures, δV, ‖δV‖, H_V, σ_V, η_V, stationarity and locally bounded first variation, densities,
 VarTan(V, x) for x ∈ W', and reg^r, sing^r.
-Every notion commutes with push-forward by a smooth isometry f of an open subset of
-a Riemannian manifold onto an open subset of another (1.2 with f smooth), with H, η transported by
-df (4.4) and VarTan(f_#V, f(x)) = {(df_x)_#C : C ∈ VarTan(V, x)}: `f ∘ exp_x = exp_{f(x)} ∘ df_x` on
+Every notion other than those of 6.3a, 6.3b and 8.3, which use the whole of E, and of 9.1b, which
+uses the distance and the balls of M, commutes with push-forward by a smooth isometry f of an open
+subset of a Riemannian manifold onto an open subset of another (1.2 with f smooth), with H, η
+transported by df (4.4) and VarTan(f_#V, f(x)) = {(df_x)_#C : C ∈ VarTan(V, x)}: `f ∘ exp_x = exp_{f(x)} ∘ df_x` on
 a normal ball of x (Tau Ceti `TauCeti.RiemannianIsometry.riemannianExp_mfderiv` for f as a
 Riemannian isometry of W onto W' with the restricted metrics, whose short geodesics are those of M
 and M' by uniqueness of geodesics), so `(f_#V)_{f(x),λ} = (df_x)_#V_{x,λ}` by 3.1's chain rule. For an isometry that is only C¹, 1.2 and 3.1
@@ -1873,13 +2208,14 @@ Layer 9.1.
 ### Examples
 
 Crossing lines, the `|t|^{3/2}` graph and the quadratic cones for regular and singular sets; the
+complex curve w² = z³ as a branch point; parallel and tilted planes for the height excess; the
 current of a plane with multiplicity and the cancelling sum of two currents.
 
 ### Dependencies
 
 Layers 1–4 and 6–8; GeometricCurrents G1, G2, G5, G6; HopfRinow Layer 1; Tau Ceti
 `TauCeti.RiemannianIsometry.riemannianExp_mfderiv` and
-`Bundle.ContMDiffRiemannianMetric.restrictOpenTangentSpace`.
+`Bundle.ContMDiffRiemannianMetric.restrictOpenTangentSpace`; §9.1a uses Layer 5.1.
 
 ## Downstream consumers
 
@@ -1910,8 +2246,9 @@ Owned here:
   (GeometricCurrents G2 identifies the mass of the current of a compact oriented smooth source
   only);
 - push-forward of varifolds under C¹ maps proper on the support, Euclidean dilations and
-  normal-coordinate blow-ups, tangent spaces with multiplicity, fibre measures and the first
-  rectifiability theorem;
+  normal-coordinate blow-ups, the area measure and the varifold of a C¹ immersion into a Euclidean
+  space (3.2a, no properness assumed), tangent spaces with multiplicity, fibre measures and the
+  first rectifiability theorem;
 - the first variation δV, its characterisation as the derivative of mass along flows, stationarity,
   locally bounded first variation, the Riesz representation theorem for vector fields on W, the
   Riesz decomposition of δV, and the comparison of first variations for two metrics;
@@ -1922,15 +2259,17 @@ Owned here:
   first variation of a C² submanifold and its agreement with RiemannianGeometry R5a.2 for smooth
   ones; the intrinsic versus ambient comparison for an embedded submanifold M ⊆ ℝ^L;
 - monotonicity (Euclidean and Riemannian), densities, their measurability and upper
-  semicontinuity, the constancy theorem and the convex hull property of varifolds stationary off
-  a compact set (6.5);
+  semicontinuity, Euclidean volume growth and the density at infinity of measures on E (6.3a), the
+  Gaussian area `F_{x₀,t₀}` of a measure on E read in dimension k (6.3b), the constancy theorem and
+  the convex hull property of varifolds stationary off a compact set (6.5);
 - the semicontinuity of lower density bounds, Allard's rectifiability theorem, the compactness
   theorems for rectifiable and integral varifolds and Allard's multiplicity lemma, all for
   sequences of metrics converging in C² on compact sets;
 - varifold tangents, rectifiable tangent cones and integral tangent cones, Euclidean and in
-  normal coordinates;
-- regular and singular sets, locality of every notion and its invariance under smooth isometries,
-  and the comparison theorem with GeometricCurrents G6.
+  normal coordinates; blow-down limits and tangent cones at infinity of varifolds on E (8.3);
+- regular and singular sets, flat singular points and branch points (9.1a), the height excess
+  relative to a closed set (9.1b), locality of every notion and its invariance under smooth
+  isometries, and the comparison theorem with GeometricCurrents G6.
 
 Owned elsewhere and cited:
 
@@ -1965,6 +2304,12 @@ Owned elsewhere and cited:
   volume variation of smooth immersions: RiemannianGeometry R5a and R5a.2. The Hessian comparison
   for the distance function: RiemannianGeometry R4, item 1. Smooth second variation and stability:
   RiemannianGeometry R5b (not used here).
+- The codimension-one weighted measure `e^{−W}·H^{N−1}` of a C¹ weight W, and the Gaussian
+  codimension-one measure: GaussianIsoperimetryAndClusters (Conventions); the Gaussian area of a
+  hypersurface (6.3b) is its case `W(x) = |x − x₀|²/(4t₀) + ((N − 1)/2) log(4πt₀)`. The cut-off
+  Gaussian ratio Θ_χ of a curve flow on a surface: RiemannianGeometry R4.9.6b, which for the
+  Euclidean metric of ℝ² is 6.3b's Gaussian area of `χ_y H¹⌞C_{T−τ}`. Neither states the Gaussian
+  area of a general measure on E read in dimension k, which is 6.3b's.
 - The Riemannian distance, the exponential map, normal balls and the Gauss lemma: HopfRinow
   (Completed), Layers 0–2, formalised in Tau Ceti as the exponential map and logarithm
   (`TauCeti.Manifold.riemannianExp`, `TauCeti.Manifold.riemannianLog`), normal domains
@@ -2047,6 +2392,14 @@ here only as tests of the definitions.
   and is not a supplier.
 - Supports: `MeasureTheory.Measure.support` (`Mathlib/MeasureTheory/Measure/Support.lean`: the
   points every neighbourhood of which has positive measure), used for spt‖V‖.
+- Gaussian integrals: `GaussianFourier.integral_rexp_neg_mul_sq_norm`
+  (`Mathlib/Analysis/SpecialFunctions/Gaussian/FourierTransform.lean`: for b > 0 and a
+  finite-dimensional real inner product space V, `∫ exp(−b‖v‖²) dv = (π/b)^{dim V/2}`), used for the
+  normalisation of the Gaussian area (6.3b).
+- Layer-cake formula: `MeasureTheory.lintegral_eq_lintegral_meas_lt`
+  (`Mathlib/MeasureTheory/Integral/Layercake.lean`: for any measure μ and a real function f that is
+  μ-a.e. nonnegative and a.e. measurable, `∫⁻ ofReal(f) dμ = ∫⁻_{t>0} μ{f > t} dt`; no finiteness of
+  μ is assumed), used for the radial form of the Gaussian area (6.3b).
 
 ### From Tau Ceti
 
@@ -2135,8 +2488,8 @@ here only as tests of the definitions.
   reparametrisation of the source) and `TauCeti.inducedRiemannianMetric`
   (`TauCeti/Geometry/Manifold/Riemannian/Induced.lean`: the metric g_x(v, w) = ⟨df_x v, df_x w⟩
   pulled back by an immersion f into an inner product space). In 5.1 for W ⊆ E and in 5.2 the
-  second fundamental form is the former read in a C² parametrisation, and 5.2's induced metric is
-  the latter.
+  second fundamental form is the former read in a C² parametrisation, and the induced metrics of
+  5.2 and of 3.2a (there of a C¹ immersion, a continuous metric) are the latter.
 - `TauCeti.CountablyRectifiable` (`TauCeti/Geometry/MeasureTheory/Rectifiable/Basic.lean`: a subset
   of an extended metric space is countably k-rectifiable when countably many Lipschitz maps from
   subsets of ℝ^k cover it up to a set that is null for the k-dimensional
@@ -2203,14 +2556,14 @@ Simon2023 and EdelenSpolaor2023. Allard1972, Federer1969 and Maggi2012 are cited
 - Simon1983: L. Simon, *Lectures on Geometric Measure Theory*, Proc. Centre Math. Anal. Austral.
   Nat. Univ. 3 (1983): §3 (densities, the covering lemma), §4 (Radon measures, Riesz representation,
   compactness, coverings), §9 (first variation of submanifolds), §11 (approximate tangent spaces),
-  §§15–19 (rectifiable varifolds, monotonicity, tangent cones), Chapter 8 §§38–42 (general
-  varifolds).
+  §§15–19 (rectifiable varifolds, monotonicity, tangent cones), §22 (tilt-excess and height),
+  Chapter 8 §§38–42 (general varifolds).
 - Allard1972: W. K. Allard, *On the first variation of a varifold*, Ann. of Math. (2) 95 (1972),
   417–491: Sections 3 (varifolds), 4 (first variation), 5 (monotonicity and rectifiability),
   6 (compactness), 8 (regularity).
 - Scharrer2022: C. Scharrer, *Some geometric inequalities for varifolds on Riemannian manifolds based
-  on monotonicity identities*, Ann. Global Anal. Geom. (2022), arXiv 2105.13211v2: §1.1, Lemmas 2.7,
-  3.3, Remark 3.4.
+  on monotonicity identities*, Ann. Global Anal. Geom. (2022), arXiv 2105.13211v2: §1.1, Lemmas 2.3,
+  2.7, 3.3, Example 2.4, Remark 3.4.
 - AgnolettoCorreaHoyosDaSilvaNardulli2025: M. Agnoletto, J. C. Correa Hoyos, M. F. da Silva,
   S. Nardulli, *Allard's interior ε-regularity theorem in Alexandrov spaces*, arXiv 2504.10758v3:
   Section 2 (intrinsic varifolds on Riemannian manifolds), Definition 1.2.
@@ -2221,4 +2574,14 @@ Simon2023 and EdelenSpolaor2023. Allard1972, Federer1969 and Maggi2012 are cited
 - Simon2023: L. Simon, *Stable minimal hypersurfaces in `ℝ^{N+1+ℓ}` with singular set an arbitrary
   closed K ⊆ {0} × ℝ^ℓ*, Ann. of Math. 197 (2023), arXiv 2101.06401v2: Theorems 1.1 and 3.7.
 - EdelenSpolaor2023: N. Edelen and L. Spolaor, *Regularity of minimal surfaces near quadratic cones*,
-  Ann. of Math. 198 (2023), arXiv 1910.00441v1: Definition 1.1.1, Remark 1.2, Theorem 1.4.
+  Ann. of Math. 198 (2023), arXiv 1910.00441v1: Definition 1.1.1, Remark 1.2, Theorem 1.4, §2.1,
+  Theorem 3.1.
+- Simon2021: L. Simon, *A Liouville-type theorem for stable minimal hypersurfaces*, Ars Inveniendi
+  Analytica (2021), Paper No. 5, arXiv 2101.06404v2: 1.9 (finite density at ∞), Lemma 2.9 (tangent
+  cones at ∞).
+- ColdingMinicozzi2012: T. H. Colding and W. P. Minicozzi II, *Generic mean curvature flow I;
+  generic singularities*, Ann. of Math. (2) 175 (2012), arXiv 0908.3788v1: (0.5) (the Gaussian area
+  of a hypersurface).
+- Wickramasekera2014: N. Wickramasekera, *A general regularity theory for stable codimension 1
+  integral varifolds*, Ann. of Math. (2) 179 (2014), arXiv 0911.4883v2: §1 and the Remark after
+  Theorem 3.4 (branch points), §5 (height excess in a cylinder).

@@ -288,7 +288,7 @@ closedness of stabilizers, the two saturation results for languages with functio
 orbit–isomorphism correspondence needs `[L.IsRelational]`, and only Polishness needs countability.
 Keep those hypotheses off the action itself.
 
-*Needs:* L0; L1.1; TC `eval_perm_smul`, `continuous_uncurry_restrict`, `isoSetoid_eq_orbitRel`,
+*Needs:* Layer 0; §1.1; TC `eval_perm_smul`, `continuous_uncurry_restrict`, `isoSetoid_eq_orbitRel`,
 `isomorphismInvariant_iff_isInvariantBlock`, `analyticSet_iUnion_smul`; M
 `MulAction.isInvariantBlock_iff_isFixedBlock`, `MeasurableSpace.invariants`,
 `MeasurableSpace.measurableSet_iInf`; BorelEquivalenceRelations `AnalyticSet.prod`.
@@ -356,7 +356,7 @@ Baire category theorem they are not Gδ; this is a model class (of the sentence
 `⋁ₖ "at most k elements satisfy P"`). Model classes are standard Borel in the subspace
 σ-algebra, and that is the general statement.
 
-*Needs:* L0 (`toStructure_toRelationalConfiguration`, for the graph events); L1.2; TC `modelsOf`,
+*Needs:* Layer 0 (`toStructure_toRelationalConfiguration`, for the graph events); §1.2; TC `modelsOf`,
 `measurableSet_setOf_realize`, `measurableSet_modelsOf`, `standardBorelSpace_modelsOf`,
 `Language.Equiv.mem_modelsOf_iff`, `BoundedFormulaInf.freeVarSupport`, `BoundedFormula.toInf`,
 `SimpleGraph.toRelationalConfiguration`, `SimpleGraph.measurable_toRelationalConfiguration`; M
@@ -419,7 +419,7 @@ bounded below `ω₁ᶜᵏ`. The boldface forms here are their relativisations (
 below `ω₁`. The remaining statements (bodies, strict extension, heights) and the proof of the
 boundedness theorem given here are this roadmap's formulation.
 
-*Needs:* L0 (`queryCode`, for `exists_tree_of_analyticSet`); M `Descriptive.tree`,
+*Needs:* Layer 0 (`queryCode`, for `exists_tree_of_analyticSet`); M `Descriptive.tree`,
 `WellFounded.rank`, `MeasureTheory.AnalyticSet`, `Ordinal.omega`; the shape of Mathlib #41946.
 
 ### Examples
@@ -476,7 +476,7 @@ statements below fix how the later layers use it.
   Polish group acting on a metrizable space in the setting of his §2, which the logic action of a
   countable vocabulary meets (p. 282).
 
-*Needs:* L1.2; TC `measurableSet_setOf_bfEquiv`, `isoSetoid`, `bfEquivSetoid`,
+*Needs:* §1.2; TC `measurableSet_setOf_bfEquiv`, `isoSetoid`, `bfEquivSetoid`,
 `measurableSet_setOf_bfEquivSetoid`, `isoSetoid_le_bfEquivSetoid`, `scottSentence`,
 `realize_scottSentence_iff`.
 
@@ -552,7 +552,7 @@ where Tau Ceti's `orbitRank a` asks for agreement at every level.
   intersection over pairs of tuples of conditions read off back-and-forth equivalence of tuples
   (`measurableSet_setOf_bfEquiv`) along the diagonal.
 
-*Needs:* L2 (`modelsOf`); L4.1; L4.2 (the height comparison); TC `measurableSet_setOf_bfEquiv`.
+*Needs:* Layer 2 (`modelsOf`); §4.1; §4.2 (the height comparison); TC `measurableSet_setOf_bfEquiv`.
 
 ### 4.4 Forced back-and-forth trees and uniform separation
 
@@ -600,7 +600,7 @@ has Scott rank below `α`. That step fails for the internal rank (the second API
 not isomorphic. So 4.3 bounds the external height, which a bound `β` on the internal rank bounds by
 `β + ω` (4.2).
 
-*Needs:* L3 (`treeHeight`, `analytic_treeHeight_bounded`); L4.1; TC `SameAtomicType`, `BFEquiv`; M
+*Needs:* Layer 3 (`treeHeight`, `analytic_treeHeight_bounded`); §4.1; TC `SameAtomicType`, `BFEquiv`; M
 `MeasurableSet.analyticSet`; BorelEquivalenceRelations `AnalyticSet.prod`.
 
 ### Examples
@@ -650,7 +650,7 @@ invariant (`isomorphismInvariant_modelsOf`). This is Layer 2. For a countable vo
 Marker's notes, Lemma 3.1, p. 29, and Corollary 3.3, p. 30; here it holds for every relational
 language on a countable carrier.
 
-*Needs:* L2.
+*Needs:* Layer 2.
 
 ### 5.2 The PC sentence of a tree
 
@@ -687,7 +687,7 @@ Marker's notes, Lemma 4.24, pp. 50–51 (every invariant analytic set is the set
 of a PC class), there with function symbols for the successor and the branch and a constant for
 zero; here they are relational graphs, and the numeral axiom makes every model countable.
 
-*Needs:* L0 (`queryCode`, `Equiv.encodeVia`); L3 (`body`); TC the InfinitaryLogic connectives with
+*Needs:* Layer 0 (`queryCode`, `Equiv.encodeVia`); Layer 3 (`body`); TC the InfinitaryLogic connectives with
 `iInfAlong` and `iSupAlong`; M `Language.sum`, `sumStructure`.
 
 ### 5.3 The hard direction
@@ -733,7 +733,7 @@ are those of Lω₁ω). Proof:
 *Needs:* `lopez_escobar`: M `MeasureTheory.MeasurableSet.eq_preimage_restrict_countable`,
 `MeasurableSet.analyticSet`; TC `symbSublang`, `symbSublangIncl`, `countable_relations_symbSublang`,
 `LHom.reductConfiguration` with `realize_sentenceInf_reductConfiguration`, `LHom.PCMem`,
-`isoSetoid`, `Equiv.encodeVia`; L3 (`exists_tree_of_analyticSet`); L5.2; InfinitaryModelExistence
+`isoSetoid`, `Equiv.encodeVia`; Layer 3 (`exists_tree_of_analyticSet`); §5.2; InfinitaryModelExistence
 `pcSeparation` (its Layer 7).
 
 ### 5.4 Packaging
@@ -767,8 +767,8 @@ The analytic statement `analyticSet_iff_exists_pc` is also stated for invariant 
 non-invariant analytic class is contained in, but in general not equal to, the codes of its PC
 presentation.
 
-*Needs:* L1.2 (invariance and the invariant σ-algebra); L5.1; L5.3; for `analyticSet_iff_exists_pc`
-also L5.2 and TC `LHom.continuous_reductConfiguration`, `BoundedFormulaInf.relationsIn_countable`,
+*Needs:* §1.2 (invariance and the invariant σ-algebra); §5.1; §5.3; for `analyticSet_iff_exists_pc`
+also §5.2 and TC `LHom.continuous_reductConfiguration`, `BoundedFormulaInf.relationsIn_countable`,
 `BoundedFormulaInf.realize_restrictSymbols`.
 
 ### Examples
@@ -835,7 +835,7 @@ analytic sets by an invariant Borel set. Here only `B` need be invariant: the sa
 analytic (Layer 1.2) and, `B` being invariant, still disjoint from `B`. The form for every
 language follows from these by the countable-sublanguage reduction above.
 
-*Needs:* L1.2; L5.4; BorelEquivalenceRelations `Setoid.exists_invariant_measurableSet_separating`;
+*Needs:* §1.2; §5.4; BorelEquivalenceRelations `Setoid.exists_invariant_measurableSet_separating`;
 TC `isomorphismInvariant_iff_preimage_image_quotientMk`, `symbSublang`, `symbSublangIncl`,
 `countable_relations_symbSublang`, `LHom.reductConfiguration` with `continuous_reductConfiguration`,
 `measurable_reductConfiguration`, `reductConfiguration_perm_smul` and
@@ -879,7 +879,7 @@ binary symbol, WO is `wellOrderClass lt`), and Corollary 9.42(ii), p. 121, bound
 Both are lightface; the boldface forms used here are their relativisations (p. 117). Deriving
 non-analyticity, non-Borelness and coded undefinability from the bound is this roadmap's own.
 
-*Needs:* L0 (decoding); L3 (`body`, `treeHeight`, `analytic_treeHeight_bounded`); L5.1; M
+*Needs:* Layer 0 (decoding); Layer 3 (`body`, `treeHeight`, `analytic_treeHeight_bounded`); §5.1; M
 `IsWellOrder`, `Ordinal.type`.
 
 ### Examples

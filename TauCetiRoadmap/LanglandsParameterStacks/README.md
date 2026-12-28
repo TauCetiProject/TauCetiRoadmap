@@ -369,7 +369,7 @@ Let `G` be a split connected reductive group over a field `k`, with split maxima
 - Prove compatibility of the invariant quotient and its zero fibre with field extension; in characteristic zero extend the quotient construction to arbitrary coefficient algebras by base change. Thus a section over a nonreduced coefficient algebra lies in the scheme-theoretic zero fibre only when all defining invariant polynomials vanish there.
 - For the dual group of the standing conventions, with `n` the residue degree of the extension killing its pinned Weil action, prove that `ℓ ∤ q^{ne}−1` for every fundamental invariant degree `e` implies the very-good-characteristic conditions just listed. Verify this implication on each irreducible root system; include the degree-one central factors. This supplies the positive-characteristic hypotheses of the nilpotence theorem, without imposing them on the coarse-point or reconstruction theorems (Fargues–Scholze, Proposition VIII.2.11 and its proof, pp.284–285).
 
-*Needs:* ReductiveGroups §11C; NilpotentOrbits N1 and N5.0; FormalConnectionsOpers F4.3, finite Chevalley restriction and rational descent; ReductiveGroupsPartII RG2.5; Mathlib `RootPairing`, `CoxeterSystem`, `Module.Dual`; SchemeAndStackFoundations layer 1.
+*Needs:* ReductiveGroups §11C; NilpotentOrbits Layer 1 and §5.0; FormalConnectionsOpers F4.3, finite Chevalley restriction and rational descent; ReductiveGroupsPartII RG2.5; Mathlib `RootPairing`, `CoxeterSystem`, `Module.Dual`; SchemeAndStackFoundations layer 1.
 
 **Checks.**
 
@@ -406,7 +406,7 @@ For a finite free module over a commutative `ℚ_ℓ`-algebra, use `IsNilpotent.
 - Deduce quasi-unipotence for field-valued specializations and the continuous formula `φ(x)=exp(t_ℓ(x)N)` on an open inertia subgroup. Prove uniqueness of `N` after fixing the tame coordinate, and its coefficient-change and conjugation compatibility through the supplied polynomial maps.
 - Prove that `N` lies in the scheme-theoretic nilpotent cone: a power `m` of Frobenius kills the pinned action, so scaling annihilates every positive-degree adjoint invariant, since `q^{md}−1` is invertible over `ℚ_ℓ`. Use 1.12's invariant quotient and zero-fibre equations.
 
-*Needs:* 0.4; 1.1; 1.12; 1.13; ReductiveGroups layer 5P; NilpotentOrbits N5.0–N5.2; ReductiveGroupsPartII RG2.5; Mathlib `IsNilpotent.exp`, `IsNilpotent.exp_eq_sum`, `IsNilpotent.map_exp`, matrix polynomials and Cayley–Hamilton.
+*Needs:* 0.4; 1.1; 1.12; 1.13; ReductiveGroups layer 5P; NilpotentOrbits §§5.0–5.2; ReductiveGroupsPartII RG2.5; Mathlib `IsNilpotent.exp`, `IsNilpotent.exp_eq_sum`, `IsNilpotent.map_exp`, matrix polynomials and Cayley–Hamilton.
 
 **Checks.**
 

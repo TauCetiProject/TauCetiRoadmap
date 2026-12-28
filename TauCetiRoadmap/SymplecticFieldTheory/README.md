@@ -120,7 +120,7 @@ the parametrized Reeb return map and its iterates; a generic-J theorem is not th
 - A parametrized trajectory and its time-shift by half a period are the same unparametrized
   orbit with different markers.
 
-*Needs:* ContactGeometry CG2 (Reeb field and flow), ContactGeometry CG4 (symplectization).
+*Needs:* ContactGeometry Layer 2 (Reeb field and flow), ContactGeometry Layer 4 (symplectization).
 
 ### 0.2 Orientation lines and good and bad orbits
 
@@ -328,7 +328,7 @@ finite group quotient.
 - A genus-zero map with two positive punctures is not in the contact core but is in the
   Layer 7 and 8 carriers.
 
-*Needs:* Layer 0.1; ContactGeometry CG4; HeegaardFloer §4.1 (F2.1).
+*Needs:* Layer 0.1; ContactGeometry Layer 4; HeegaardFloer §4.1 (F2.1).
 
 ### 1.3 Energy, Stokes and asymptotic convergence
 

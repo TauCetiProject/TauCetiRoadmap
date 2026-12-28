@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"TensorMoritaAndCentres","to_sha":"28c6021624fd8a34249cc749e8da87bafa2424b2","ts":"2026-12-27T11:34:56Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"invertibility of M ⊗_A F(A) → F(M) beyond M = A and the §0.2 equivalence; coequalizer hypotheses from finite abelian rigidity (§0.1)","state":"partial"},{"id":"Layer 1","remaining":"linear, abelian and rigid structure on Fun_C(M,M), unit simple iff M indecomposable, and the double-dual functor C → (C*_M)*_M","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","remaining":"nonsemisimple right adjoint R, R(X) ⊗_A R(Y) ≅ R(X ⊗ Y), C ≃ RightMod(A), nonsemisimple FP dimensions, and all of §§3.2–3.3","state":"partial"}],"readme_sha":"6778a453aba99ea5b4a84e95797b859f2876e50d81e10ca6ca2a2c4bec27c457","roadmap":"TensorMoritaAndCentres","to_sha":"28c6021624fd8a34249cc749e8da87bafa2424b2"}-->
+# Status: TensorMoritaAndCentres
+
+This file documents the status of the TensorMoritaAndCentres roadmap up until `28c6021` (2026-12-27T11:34:56Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 0 is well along. Relative tensor products of bimodules have their universal property and a coherent composition law, and both directions between bimodules and module functors exist. The comparison that would make them an equivalence is proved only on the regular module. Layers 1 and 3 have foundational pieces, including `C*_C ≃ C^rev` and the commutative algebra `R(𝟙)`. Layer 2 has not begun, and none of the main theorems (double centralizer, Morita composition, the braided-centre criterion) is proved.
+
+### Named results
+
+- **The regular dual category is the reverse** — the dual of `C` acting on itself is `C` with reversed tensor product, as a monoidal equivalence `X ↦ - ⊗ X`, `F ↦ F 𝟙` ([`ModuleFunctor.regularEquivalence`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Action/RegularModuleFunctor.html#TauCeti.ModuleFunctor.regularEquivalence)). This is the README's first check on tensor order.
+- **The universal property of the relative tensor product** — bimodule maps out of `P ⊗_S Q` are exactly the `S`-balanced maps out of `P ⊗ Q` that respect the outer actions, naturally in all three bimodules ([`Bimod.tensorBimodHomEquiv`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Bimod.html#Bimod.tensorBimodHomEquiv)).
+- **Composition of relative tensoring** — `(M ⊗_A V) ⊗_B W ≅ M ⊗_A (V ⊗_B W)` as module functors ([`Bimod.rightModTensorCompIso`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Mod/RelativeTensor.html#Bimod.rightModTensorCompIso)), natural, unital and satisfying the associativity pentagon ([`Bimod.rightModTensorCompIso_hom_pentagon`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Mod/RelativeTensor.html#Bimod.rightModTensorCompIso_hom_pentagon)).
+- **The centre as bimodule endofunctors** — the Drinfeld centre is equivalent to the category of bimodule endofunctors of the regular `C`-bimodule ([`RegularBimoduleFunctor.centerEquivalence`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Center/RegularBimodule.html#TauCeti.RegularBimoduleFunctor.centerEquivalence)). This is a categorical equivalence, not yet the finite construction through the `C ⊠ C^rev` action that §3.1 asks for.
+- **Commutativity of the canonical central algebra** — for any right adjoint `R` of the forgetful functor from the centre, `R(𝟙)` is a commutative algebra in the centre ([`Center.rightAdjointCommMon`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Center/AdjunctionAlgebra.html#CategoryTheory.Center.rightAdjointCommMon)). The finite nonsemisimple `R` itself is not constructed.
+
+### Notable definitions and infrastructure
+
+- **Evaluation at the regular module** — a left-linear functor `F` from right `A`-modules to right `B`-modules gives the bimodule `F(A)` ([`Bimod.ofRightModFunctor`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Mod/RegularEvaluation.html#Bimod.ofRightModFunctor)), with a left-linear comparison `M ⊗_A F(A) ⟶ F(M)`. This is the inverse half of §0.2, and it is invertible so far only at `M = A`.
+- **Relative tensoring as a module functor** — `M ↦ M ⊗_A V` is a functor of left `C`-module categories ([`Bimod.rightModTensorLeftLinear`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Mod/RelativeTensor.html#Bimod.rightModTensorLeftLinear)), functorial in `V`. Module objects are now preadditive and linear.
+- **Module endofunctors as a monoidal category** — composition as tensor product ([`ModuleFunctor.monoidalCategory`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Action/ModuleFunctor.html#TauCeti.ModuleFunctor.monoidalCategory)), the underlying monoidal category of `C*_M`. Over a rigid `C`, right adjoints of module functors are again module functors ([`Adjunction.rightAdjointLeftLinear`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Action/RigidAdjunction.html#CategoryTheory.Adjunction.rightAdjointLeftLinear)), the input that rigid duals in §1.1 need.
+
+### Roadmap coverage
+
+**Layer 0** is partial. §0.1 has the balanced universal property, the right-module comparison and linear hom spaces, but it still assumes, rather than derives, that the defining coequalizers exist and are preserved by tensoring. §0.2 has both directions and the composition law. It lacks invertibility of `M ⊗_A F(A) ⟶ F(M)` beyond `M = A`, and the equivalence on objects and transformations. **Layer 1** is partial. The monoidal category of module endofunctors and the regular comparison `C*_C ≃ C^rev` exist. There is no linear, abelian or rigid structure on `Fun_C(M,M)` yet, no unit-simplicity criterion, and no double-dual functor `C → (C*_M)*_M`. **Layer 2** is untouched: the tree index has no relative product `M ⊠_C N` and no tensor-categorical Morita witness. **Layer 3** is partial in a thin sense. The centre is abelian ([`Center.instAbelian`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Center/Abelian.html#CategoryTheory.Center.instAbelian)) and rigid, it is equivalent to the regular bimodule endofunctors, and `R(𝟙)` is commutative. Absent are the nonsemisimple `R`, `C ≃ RightMod(A)`, the FP-dimension count (only the fusion case exists) and all of §§3.2–3.3.
+
+## The frontier
+
+- **Module functors versus bimodules (§0.2)** — prove `M ⊗_A F(A) ⟶ F(M)` invertible for every `M`, by presenting `M` through free modules and using right exactness of `F`. The supplier fact that additive module functors out of exact module categories are right exact is in the tree ([`IsExactModule.preservesFiniteColimits_of_laxLeftLinear`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Action/Projective.html#TauCeti.IsExactModule.preservesFiniteColimits_of_laxLeftLinear)).
+- **Finite-setting hypotheses (§0.1)** — derive existence and tensor-preservation of the defining coequalizers from the finite abelian rigid setting.
+- **The dual tensor category (§1.1)** — put linear and abelian structure on module endofunctors and build rigid duals from adjoint module functors. Then prove that the unit is simple exactly when `M` is indecomposable.
+- **The double-dual comparison (§1.2)** — the action of `C*_M` on `M` and the functor `C → (C*_M)*_M`, an equivalence for faithful `M`; only the regular case exists.
+- **The finite central algebra (§3.1)** — construct `R` in the nonsemisimple case through finite ends or algebra models. Then prove `R(X) ⊗_A R(Y) ≅ R(X ⊗ Y)` and `C ≃ RightMod_{Z(C)}(A)`.

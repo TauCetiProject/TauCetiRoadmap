@@ -2382,7 +2382,7 @@ measurable with `MemLp X 2 μ` under a probability measure `μ`, and `m = ∫ X 
 
 *Needs:* Mathlib `covarianceOperator`, `HilbertBasis`, `IsCompactOperator`; Tau Ceti
 `hilbertSchmidtEnergy`, `tsum_singularValue_sq_eq_hilbertSchmidtEnergy`,
-`isCompactOperator_of_tendsto_singularValue`; 8.2 for the trace-norm identity only.
+`isCompactOperator_of_tendsto_singularValue`.
 
 **Checks.**
 

@@ -34,6 +34,11 @@ listed here with the carrier it lacks.
   Mathlib's `WittVector.Isocrystal` is the abstract notion, with no functor from abelian varieties.
   The `ℓ`-adic side alone could be assembled from Tau Ceti's Tate module of an abelian group, but
   without the hypothesis the statement is false (README §9.1, Checks).
+* The wedge and Krämer models over the ring of integers `O_F` of an imaginary quadratic field of
+  odd discriminant, with their singular and exceptional loci (§7.11), and their canonical
+  toroidal compactifications, proper and flat over `O_F` with a boundary divisor smooth and
+  proper over `O_F` (§10.2). They lack the carriers of the third group, and also Deligne–Mumford
+  stacks, semi-abelian schemes and their degeneration data.
 -/
 
 namespace TauCetiRoadmap.PELModuliPartII

@@ -38,10 +38,11 @@ takes the Bézout matrix from [HypergeometricMotives] §3.8, names the uniquenes
 of [QuadraticFormInvariantsPartII] §6.0, and places Hermite's univariate form next to the trace
 formula and the multivariate trace form of [ZeroDimensionalIdeals] §2.3 and §3.
 
-Layer 1 treats real closed fields; Layer 2 Descartes' rule of signs; Layer 3 the Budan–Fourier
-theorem; Layer 4 Hermite's quadratic form; Layer 5 Möbius transforms and Bernstein coefficients;
-Layer 6 the theorem of three circles and the termination of bisection; and Layer 7 Vincent's
-theorem.
+Layer 1 treats real closed fields. Layer 2 proves Descartes' rule and uses it to express
+matrix signatures. Layer 3 proves the Budan–Fourier theorem, and Layer 4 treats Hermite's
+quadratic form. Layer 5 develops Möbius transforms and Bernstein coefficients, Layer 6
+proves the theorem of three circles and termination of bisection, and Layer 7 proves
+Vincent's theorem.
 
 ## Conventions
 
@@ -222,10 +223,53 @@ of the positive roots; 2.1 gives that of `Var(f)`, and Mathlib's inequality fini
 - Negative control: over `ℚ`, `x² − 2` has `Var = 1` and no positive rational root, so the parity
   needs a real closed field.
 
+### 2.4 Matrix signatures through Descartes
+
+For a symmetric `N × N` matrix `H` over an ordered field `K`, put
+`p = Matrix.charpoly H = det(X • 1 − H)`. Prove that over any real closed field `R` extending
+the given order on `K`, the positive and negative indices of the quadratic form of the mapped
+matrix are respectively `Var(p(X))` and `Var(p(−X))`, and the nullity is
+`p.natTrailingDegree` (`inertia_eq_signVariations_charpoly`). These formulas include `N = 0`.
+In particular all three indices are independent of the choice of ordered real closed extension.
+
+Prove orthogonal diagonalization over `R` as part of this target. For a nonempty symmetric
+matrix, take an eigenvector over `R[i]` using algebraic closedness. The identity
+`v* H v = λ (v* v)`, where `v*` is conjugate transpose, shows `λ ∈ R`: the left side is fixed
+by conjugation and `v* v` is a strictly positive sum of norms. A real or imaginary part of
+`v` gives a nonzero real eigenvector. Normalize it by a positive square root, extend it to an
+orthonormal basis by Gram–Schmidt, and induct on its invariant orthogonal complement. The
+diagonalization splits the characteristic polynomial and gives its inertia by the weighted
+sum of squares law. Apply the split equality of §2.2 to the characteristic polynomial and
+its reflection. The order-preserving embedding preserves the signs of all coefficients,
+including zeros.
+
+The three indices are determined by `tr(H), …, tr(H^N)` in `K`. Indeed, the descending
+coefficients `c₀, …, c_N` of `p` satisfy `c₀ = 1` and
+`k c_k = −∑_{i=1}^k c_(k−i) tr(H^i)` for `1 ≤ k ≤ N` by Tau Ceti's
+`Matrix.mul_coeff_charpolyRev_eq_neg_sum`. Since each such `k` is invertible in `K`,
+these identities determine the coefficients. The positive index is the variation of that
+list, the negative index is the variation after multiplying the degree-`j` entry by
+`(−1)^j`, and the nullity is its number of trailing zeros. The signature part is the
+identity used in Basu–Pollack–Roy, Proposition 8.20, p. 300, and Algorithm 8.18, p. 301.
+
+*Needs:* §2.2; Mathlib `Matrix.charpoly`, `Matrix.trace`, `Matrix.toQuadraticForm'`,
+`QuadraticForm.sigPos_of_equiv_weightedSumSquares`,
+`QuadraticForm.sigNeg_of_equiv_weightedSumSquares`; Tau Ceti
+`TauCeti.RealClosure.isAlgClosed_quadraticAlgebra`, `TauCeti.RealClosure.exists_realClosure`,
+`Matrix.mul_coeff_charpolyRev_eq_neg_sum`.
+
+**Checks.**
+
+- `[[0, 1], [1, 0]]` has polynomial `X² − 1` and indices `(1, 1, 0)`.
+- `diag(2, −1, 0, 0)` has polynomial `X⁴ − X³ − 2X²` and indices `(1, 1, 2)`.
+- The empty matrix has coefficient list `[1]` and indices `(0, 0, 0)`.
+
 ### Dependencies
 
-Mathlib's sign variations and Descartes' inequality; Tau Ceti's first and last signs, the
-intermediate value theorem and signs at roots.
+§§2.1–2.3 use Mathlib's sign variations and Descartes' inequality, and Tau Ceti's first
+and last signs, intermediate value theorem and signs at roots. §2.4 uses Mathlib's
+characteristic polynomial and quadratic-form signatures, and Tau Ceti's real closures,
+algebraic closedness of `R[i]` and Newton identities.
 
 ## Layer 3: the Budan–Fourier theorem
 
@@ -890,8 +934,9 @@ hypotheses stated here, every owned definition has the API its Checks name, and 
 
 Owned here: the intermediate value and maximal real characterizations of real closed fields
 (Layer 1); the parity of sign variations, the reflection bound, the parity and equality cases of
-Descartes' rule (Layer 2); `fourierSequence` and the Budan–Fourier theorem over ordered and real
-closed fields (Layer 3); `hermiteMatrix` with its entries as power sums, `hornerMatrix` with its
+Descartes' rule and the formulas for matrix signatures (Layer 2); `fourierSequence` and the
+Budan–Fourier theorem over ordered and real closed fields (Layer 3); `hermiteMatrix` with its
+entries as power sums, `hornerMatrix` with its
 determinant, Hermite's theorem on rank, inertia and signature with its consequences for `g = 1`,
 and the congruence with the Bezoutian (Layer 4); `homographicTransform`,
 `intervalSignVariations`, `bernsteinBasis` with the basis property, and Descartes' bound on an
@@ -1011,7 +1056,9 @@ three circles and the termination of bisection (Layer 6); Vincent's theorem (Lay
   existence of a real closure with a strictly monotone embedding (3.4).
 - `TauCeti.RealClosure.isAlgClosed_quadraticAlgebra`, `Polynomial.natDegree_le_two_of_irreducible`
   (`TauCeti/FieldTheory/RealClosure/AlgebraicClosed.lean`): `R[i]` is algebraically closed, and
-  irreducibles have degree at most `2` (1.2, Layers 4, 6).
+  irreducibles have degree at most `2` (1.2, 2.4, Layers 4, 6).
+- `Matrix.mul_coeff_charpolyRev_eq_neg_sum` (`TauCeti/LinearAlgebra/Matrix/Charpoly/Newton.lean`)
+  supplies the trace recurrence for the characteristic polynomial coefficients (2.4).
 - `IsSemireal.exists_linearOrder` (`TauCeti/Algebra/Order/Ring/Ordering/Semireal.lean`),
   `AdjoinRoot.exists_linearOrder` (`TauCeti/FieldTheory/RealClosure/OddExtension.lean`): orders on
   semireal fields and on odd-degree extensions (1.2).
@@ -1100,7 +1147,8 @@ three circles and the termination of bisection (Layer 6); Vincent's theorem (Lay
   2.34, p. 44; Theorem 2.35 and Lemma 2.36, p. 45; Example 2.37, Remark 2.38, Proposition 2.39 and
   the definition of normal polynomials, p. 47; Proposition 2.40 and Lemmas 2.41–2.43, p. 48;
   Proposition 2.44, p. 49; §4.3.2, p. 127; Proposition 4.53, p. 128; Propositions 4.54–4.55, p.
-  129; Theorems 4.57 and 4.58, p. 130, with the proof of 4.57, p. 131; Notation 9.3, p. 326;
+  129; Theorems 4.57 and 4.58, p. 130, with the proof of 4.57, p. 131;
+  Proposition 8.20, p. 300, and Algorithm 8.18, p. 301; Notation 9.3, p. 326;
   Theorem 9.4, p. 327; Corollary 9.8, p. 329; §9.2.1, p. 334; Proposition 9.20, p. 337; Remark
   9.21, p. 338; Notation 10.25 and Proposition 10.27, p. 361; Corollary 10.29 and Proposition
   10.32, p. 362; Example 10.33, p. 363; Theorem 10.44, p. 371, with its proof, pp. 371–372; Remark

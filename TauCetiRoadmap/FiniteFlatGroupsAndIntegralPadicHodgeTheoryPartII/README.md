@@ -341,7 +341,7 @@ The API includes the following facts.
 
 A proof can proceed as follows. Import the Grassmannian universal summand and its formal completion; the complete-local splitting lifts the residual normal basis. Prove the stated functorial description of its points.
 
-*Needs:* §0.6 (Normal-decomposable frame pair); §0.1 (Zink coefficient ring); Mathlib `Module.Grassmannian.functor`; SchemeAndStackFoundations §§4.1–4.4 and 4.7–4.8; ModularCurves §0G.
+*Needs:* §0.6 (Normal-decomposable frame pair); §0.1 (Zink coefficient ring); Mathlib `Module.Grassmannian.functor`; SchemeAndStackFoundations §§4.1–4.4 and 4.7–4.8; ModularCurves §0.7.
 
 
 ### 1.2 Tilde factorization through an enlarged frame ideal
@@ -555,7 +555,7 @@ The API includes the following facts.
 
 A proof can proceed as follows. Take the indicated completed local rings and pull back the universal summand. Obtain flatness, normality and the orbit description from gap:scheme-local-model-representative; the immersion is the given good embedding of §2.1. Formal completion alone does not establish these properties.
 
-*Needs:* §2.1 (Integral tensor and local-model datum); §1.1 (Universal marked filtration pair); SchemeAndStackFoundations §§4.1–4.4 and 4.7–4.8; ModularCurves §0G; gap:scheme-local-model-representative.
+*Needs:* §2.1 (Integral tensor and local-model datum); §1.1 (Universal marked filtration pair); SchemeAndStackFoundations §§4.1–4.4 and 4.7–4.8; ModularCurves §0.7; gap:scheme-local-model-representative.
 
 
 ### 2.4 Integral tensors on the filtration lattice
@@ -1094,7 +1094,7 @@ A proof can proceed as follows. After a finite scalar extension and a marked �
 
 Regularity of R_G[1/p] turns equality of tangent spaces into the completed-ideal containment; finite dimensionality of the tangent spaces gives the stabilization; p-torsion-freeness of the quotients gives the contraction, by `IsLocalization.algebraMap_mem_map_algebraMap_iff`; T-adic separatedness of B gives ∩ₙI_n=ker(R_E→B), by `Ideal.iInf_pow_smul_eq_bot_of_le_jacobson`.
 
-*Needs:* §4.10 (Four infinitesimal adaptedness criteria); §4.9 (Interpolation of two tensor displays); §1.6 (The rational section preserves lifted tensors); §2.3 (Completed orbit deformation ring); SchemeAndStackFoundations §§4.1–4.4 and 4.7–4.8; ModularCurves §0G; Mathlib `Ideal.iInf_pow_smul_eq_bot_of_le_jacobson` and `IsLocalization.algebraMap_mem_map_algebraMap_iff`; gap:scheme-local-model-representative; gap:formal-dvr-point-detection.
+*Needs:* §4.10 (Four infinitesimal adaptedness criteria); §4.9 (Interpolation of two tensor displays); §1.6 (The rational section preserves lifted tensors); §2.3 (Completed orbit deformation ring); SchemeAndStackFoundations §§4.1–4.4 and 4.7–4.8; ModularCurves §0.7; Mathlib `Ideal.iInf_pow_smul_eq_bot_of_le_jacobson` and `IsLocalization.algebraMap_mem_map_algebraMap_iff`; gap:scheme-local-model-representative; gap:formal-dvr-point-detection.
 
 
 ### 4.12 Versal adapted deformation theorem
@@ -1301,7 +1301,7 @@ The API includes the following facts.
 
 A proof can proceed as follows. Construct the ambient connection by crystalline evaluation. Its rational construction can also use iteration in the Frobenius-stable Lie algebra Lie(GL(D[1/p])). Formal characteristic-zero integration gives its parallel sections on A. Apply the iteration separately on R_G in Lie(G) after inverting p, retaining Frobenius-conjugation stability; identify the result with the pulled-back connection by Frobenius horizontality and uniqueness. Express their images in the finite locally free quotient by Fil⁰ and take the closed ideal of their coefficients.
 
-*Needs:* §5.4 (Hyperspecial adapted lift); §1.6 (The rational section preserves lifted tensors); SchemeAndStackFoundations §§4.1–4.4 and 4.7–4.8; ModularCurves §0G; AbelianSchemesAndArithmeticModuli §A4.CR.7.2; CrystallineCohomology §CR.7.1.
+*Needs:* §5.4 (Hyperspecial adapted lift); §1.6 (The rational section preserves lifted tensors); SchemeAndStackFoundations §§4.1–4.4 and 4.7–4.8; ModularCurves §0.7; AbelianSchemesAndArithmeticModuli §A4.CR.7.2; CrystallineCohomology §CR.7.1.
 
 
 ### 5.11 Equality of the horizontal Fil⁰ locus and the adapted locus
@@ -1400,9 +1400,9 @@ The API includes the following facts.
 - For k=𝔽₃, K=ℚ₃, G=G_m, b=3 and μ(z)=z⁻¹, the inverse μ⁻¹(z)=z is the weight-one Hodge cocharacter and induces the jump-one filtration Fil¹=D₀⊗K on the multiplicative line, with t_H=t_N=1. The base change is K̆=ℚ̆₃ with the same b and μ, and κ(b)−(μ⁻¹)^natural=1−1=0 there. Both jump-one lines with Frobenius 3σ realize one-dimensional ℚ₃-spaces, isomorphic as fibre functors; the comparison never treats ℚ̆₃ as a subfield of ℚ₃. With μ(z)=z instead, μ⁻¹ induces the filtration with jump −1, t_H=−1≠1=t_N, which is not admissible and is excluded by the hypothesis.
 - For k an algebraic closure of 𝔽₃(t) and K=K₀=W(k)[1/3], k̄=k and K̆=K; its residue field contains the transcendental element t, whereas every finite extension of ℚ̆₃ has residue field 𝔽̄₃. So K̆ is outside the K/ℚ̆_p-finite theorem, and the isomorphism of the two fibre functors over this K is the perfect-residue period-torsor supplier contract; a route asserting that K̆ is always finite over ℚ̆_p is wrong.
 
-A proof can proceed as follows. Use the imported weight-[0,1] admissible-to-p-divisible realization. Compare the rational tensor representations by the neutral torsor above. When k is algebraic over 𝔽_p, first base change from K to `K̆=K⊗_{K₀}W(k̄)[1/p]`: here W(k̄)=W(𝔽̄_p), and K̆ is a finite totally ramified extension of ℚ̆_p since the Eisenstein polynomial of π stays Eisenstein over W(k̄). The ℚ_p-space `(B_cris⊗_{K₀}D)^{φ=1}∩Fil⁰(B_dR⊗_K D_K)` equals its K̆ counterpart, tensor-compatibly, so the two underlying fibre functors on Rep_ℚp(G) are the restricted ones and PadicHodgeTheory §5.5 applies at K̆. When k is separably closed but not algebraic over 𝔽_p, K̆=K is not finite over ℚ̆_p, and the isomorphism of the two fibre functors is the supplier contract gap:perfect-residue-period-torsor-comparison, whose source is stated for every algebraically closed residue field. Then choose an integral lattice after finite extension, and read its crystal as gD₀. The height-one Hodge bound gives the double coset. Extension of the base realization theorem from finite Q_p-extensions to the perfect-residue range is the supplier contract gap:perfect-residue-bt-realization.
+A proof can proceed as follows. Use the imported weight-[0,1] admissible-to-p-divisible realization. Compare the rational tensor representations by the neutral torsor above. When k is algebraic over 𝔽_p, first base change from K to `K̆=K⊗_{K₀}W(k̄)[1/p]`: here W(k̄)=W(𝔽̄_p), and K̆ is a finite totally ramified extension of ℚ̆_p since the Eisenstein polynomial of π stays Eisenstein over W(k̄). The ℚ_p-space `(B_cris⊗_{K₀}D)^{φ=1}∩Fil⁰(B_dR⊗_K D_K)` equals its K̆ counterpart, tensor-compatibly, so the two underlying fibre functors on Rep_ℚp(G) are the restricted ones and PadicHodgeTheory §5.5 applies at K̆. When k is separably closed but not algebraic over 𝔽_p, K̆=K is not finite over ℚ̆_p, and the isomorphism of the two fibre functors is the supplier contract gap:perfect-residue-period-torsor-comparison, whose source is stated for every algebraically closed residue field. Then choose an integral lattice after finite extension, and read its crystal as gD₀. The height-one Hodge bound gives the double coset.
 
-*Needs:* FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.20 and its perfect-residue supplier contract; PadicHodgeTheory §5.5, period-torsor class and neutrality; gap:perfect-residue-period-torsor-comparison; §5.1 (Hyperspecial Breuil–Kisin tensor frames); §5.6 (Hodge cocharacter and Frobenius double coset).
+*Needs:* FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.20; PadicHodgeTheory §5.5, period-torsor class and neutrality; gap:perfect-residue-period-torsor-comparison; §5.1 (Hyperspecial Breuil–Kisin tensor frames); §5.6 (Hodge cocharacter and Frobenius double coset).
 
 
 ### 5.18 Hodge bound and Kottwitz invariant under specialization
@@ -1590,9 +1590,7 @@ Use `WittVector` in `Mathlib/RingTheory/WittVector/Defs.lean`, `WittVector.frobe
 
 ### From TauCetiRoadmap.FiniteFlatGroupsAndIntegralPadicHodgeTheory
 
-Consume §§R07.1.6–R07.1.8 and R07.1.22 for the p-divisible carrier, dual Tate pairing, Tate module and generic-fibre full faithfulness; §§R07.2.10–R07.2.12 for contravariant perfect-field Dieudonné theory and its rank-one normalizations; §R07.2.27 for the smooth-base equivalence and `deJongBoundedFormalFunctions`. For a Noetherian normal complete local domain R flat over a complete mixed-characteristic DVR O with perfect residue k and residue field finite over k, apply the latter theorem to Spf R with its maximal-ideal topology. This formal scheme is O-flat and formally normal, and its reduction is of finite type over k. An element s∈R[1/p] is analytic on its generic fibre; its values have norm at most one exactly when ξ(s)∈O_K for every continuous local O-map ξ:R→O_K with K/Frac(O) finite. The bounded-function isomorphism, including injectivity, identifies these elements with R (deJong95, Proposition 7.3.6, pp.89–90 and Theorem 7.4.1, pp.90–91; deJong95 lines 2952 and 2988). Consume §§R07.3.2–R07.3.3 and R07.4.13 for weak admissibility and its realization, with the variance adapter of PadicHodgeTheory §5.5. Consume §R07.4.1 for 𝔖, S and their scalar maps; §§R07.4.16–R07.4.21 for the all-weight tensor functor, height-one category and group equivalence; and §R07.4.25 for the integral φ*𝔐/u, φ*𝔐/E and PD comparisons. The all-weight functor's whole-ring nonexactness is retained. Punctured exactness is the additional application of Layer 4 here.
-
-What FiniteFlatGroupsAndIntegralPadicHodgeTheory must provide (gap:perfect-residue-bt-realization): Extend §R07.4.20 from finite extensions of ℚ_p to finite extensions of W(k)[1/p] for arbitrary perfect k, including F̄_p, preserving the contravariant dual-Tate convention and realization up to isogeny.
+Consume §§R07.1.6–R07.1.8 and R07.1.22 for the p-divisible carrier, dual Tate pairing, Tate module and generic-fibre full faithfulness; §§R07.2.10–R07.2.12 for contravariant perfect-field Dieudonné theory and its rank-one normalizations; §R07.2.27 for the smooth-base equivalence and `deJongBoundedFormalFunctions`. For a Noetherian normal complete local domain R flat over a complete mixed-characteristic DVR O with perfect residue k and residue field finite over k, apply the latter theorem to Spf R with its maximal-ideal topology. This formal scheme is O-flat and formally normal, and its reduction is of finite type over k. An element s∈R[1/p] is analytic on its generic fibre; its values have norm at most one exactly when ξ(s)∈O_K for every continuous local O-map ξ:R→O_K with K/Frac(O) finite. The bounded-function isomorphism, including injectivity, identifies these elements with R (deJong95, Proposition 7.3.6, pp.89–90 and Theorem 7.4.1, pp.90–91; deJong95 lines 2952 and 2988). Consume §§R07.3.2–R07.3.3 and R07.4.13 for weak admissibility and its realization, with the variance adapter of PadicHodgeTheory §5.5. Consume §R07.4.1 for 𝔖, S and their scalar maps; §§R07.4.16–R07.4.21 for the all-weight tensor functor, height-one category, group equivalence and weight-[0,1] realization over arbitrary perfect residue fields; and §R07.4.25 for the integral φ*𝔐/u, φ*𝔐/E and PD comparisons. The all-weight functor's whole-ring nonexactness is retained. Punctured exactness is the additional application of Layer 4 here.
 
 ### From TauCetiRoadmap.PrismaticCohomologyPartIII
 

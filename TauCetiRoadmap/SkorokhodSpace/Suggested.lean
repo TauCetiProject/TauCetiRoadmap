@@ -501,6 +501,89 @@ theorem isTightMeasureSet_of_aldous [MetricSpace E] [CompleteSpace E]
     IsTightMeasureSet (range fun n ↦ (μ n).map (X n)) := by
   sorry
 
+/-- 2.8 The truncated distance `q = min(ρ, 1)` of Ethier and Kurtz. -/
+def truncDist [PseudoMetricSpace E] (x y : E) : ℝ := min (dist x y) 1
+
+/-- 2.8 **Kurtz's criterion** (EK, Theorem 8.6, (b) ⇒ (a)). Random paths adapted to filtrations,
+tight at each time of a dense set, whose products of truncated increments on both sides of `t`
+are bounded, conditionally on `F_n(t)`, by the conditional expectations of random variables
+`γ δ n` with `sup_n E[γ δ n] → 0`, and whose increments over `[0, δ]` vanish in mean, uniformly in
+`n`, have tight laws. -/
+theorem isTightMeasureSet_of_kurtz [MetricSpace E] [CompleteSpace E]
+    [SecondCountableTopology E] [MeasurableSpace E] [BorelSpace E]
+    {Ω : ℕ → Type*} {m : ∀ n, MeasurableSpace (Ω n)} {μ : ∀ n, Measure (Ω n)}
+    [∀ n, IsProbabilityMeasure (μ n)] {F : ∀ n, Filtration ℝ≥0 (m n)}
+    {X : ∀ n, Ω n → Cadlag E} (hX : ∀ n, Adapted (F n) (fun t ω ↦ X n ω t))
+    {S : Set ℝ≥0} (hS : Dense S)
+    (htight : ∀ t ∈ S, IsTightMeasureSet (range fun n ↦ (μ n).map fun ω ↦ X n ω t))
+    (hkurtz : ∀ T : ℝ≥0, ∃ β : ℝ, 0 < β ∧ ∃ γ : ℝ≥0 → ∀ n, Ω n → ℝ,
+      (∀ δ n ω, 0 ≤ γ δ n ω) ∧ (∀ δ n, Integrable (γ δ n) (μ n)) ∧
+      (∀ δ : ℝ≥0, 0 < δ → δ < 1 → ∀ n, ∀ t ≤ T, ∀ u ≤ δ, ∀ v ≤ min δ t,
+        (μ n)[fun ω ↦ truncDist (X n ω (t + u)) (X n ω t) ^ β *
+            truncDist (X n ω t) (X n ω (t - v)) ^ β | F n t]
+          ≤ᵐ[μ n] (μ n)[γ δ n | F n t]) ∧
+      Tendsto (fun δ ↦ ⨆ n, ∫⁻ ω, ENNReal.ofReal (γ δ n ω) ∂(μ n)) (𝓝[>] 0) (𝓝 0) ∧
+      Tendsto (fun δ : ℝ≥0 ↦ ⨆ n, ∫⁻ ω,
+        ENNReal.ofReal (truncDist (X n ω δ) (X n ω 0) ^ β) ∂(μ n))
+        (𝓝[>] 0) (𝓝 0)) :
+    IsTightMeasureSet (range fun n ↦ (μ n).map (X n)) := by
+  sorry
+
+/-- 2.9 The path `f ∘ x`, through `ofFun` (it is càdlàg for continuous `f`). -/
+def map {F : Type*} [TopologicalSpace E] [TopologicalSpace F] (f : E → F) (x : Cadlag E) :
+    Cadlag F :=
+  ofFun (f ∘ x)
+
+/-- 2.9 **Tightness through test functions** (EK, Theorem 9.1, p. 142). Under compact
+containment, a set of laws on `D([0,∞);E)` is tight iff its images under `x ↦ h ∘ x` are tight
+for every `h` of a set dense in `BoundedContinuousFunction E ℝ` for uniform convergence on compact sets. -/
+theorem isTightMeasureSet_iff_map [MetricSpace E] [CompleteSpace E] [SecondCountableTopology E]
+    [MeasurableSpace E] [BorelSpace E] {S : Set (ProbabilityMeasure (Cadlag E))}
+    (hcc : ∀ T : ℝ≥0, ∀ η : ℝ≥0∞, 0 < η → ∃ K : Set E, IsCompact K ∧
+      ∀ P ∈ S, (P : Measure (Cadlag E)) {x | ∃ t ≤ T, x t ∉ K} ≤ η)
+    {H : Set (BoundedContinuousFunction E ℝ)}
+    (hH : ∀ (f : BoundedContinuousFunction E ℝ) (K : Set E), IsCompact K → ∀ ε : ℝ, 0 < ε →
+      ∃ h ∈ H, ∀ x ∈ K, |h x - f x| < ε) :
+    IsTightMeasureSet {(P : Measure (Cadlag E)) | P ∈ S} ↔
+      ∀ h ∈ H, IsTightMeasureSet
+        {Q | ∃ P ∈ S, Q = (P : Measure (Cadlag E)).map (Cadlag.map (⇑h))} := by
+  sorry
+
+/-- 2.10 The set `D` of EK, Theorem 9.4: `f` is approximable by martingale-plus-drift processes
+along the random paths `X n` when for every `ε > 0` and `T` there are processes `Y n`, `Z n`
+progressive with bounded first moments in time for each n, with `Y n t − ∫_0^t Z n` an
+`F n`-martingale, `E[sup_{t ∈ [0,T] ∩ ℚ} |Y n t − f(X n t)|] ≤ ε`,
+and `E[‖Z n‖_{L^p([0,T])}]` bounded in `n` for some `p ∈ (1, ∞]`. -/
+def IsMartingaleApproximable [PseudoMetricSpace E]
+    {Ω : ℕ → Type*} {m : ∀ n, MeasurableSpace (Ω n)} (μ : ∀ n, Measure (Ω n))
+    (F : ∀ n, Filtration ℝ≥0 (m n)) (X : ∀ n, Ω n → Cadlag E) (f : E → ℝ) : Prop :=
+  ∀ ε : ℝ≥0∞, 0 < ε → ∀ T : ℝ≥0, ∃ (Y Z : ∀ n, ℝ≥0 → Ω n → ℝ)
+    (p : ℝ≥0∞) (C : ℝ≥0∞), 1 < p ∧ C < ∞ ∧
+    (∀ n, IsProgressive (F n) (Y n) ∧ IsProgressive (F n) (Z n) ∧
+      (⨆ t, ∫⁻ ω, ‖Y n t ω‖ₑ ∂(μ n)) < ∞ ∧ (⨆ t, ∫⁻ ω, ‖Z n t ω‖ₑ ∂(μ n)) < ∞) ∧
+    (∀ n, Martingale (fun t ω ↦ Y n t ω - ∫ s in (0 : ℝ)..(t : ℝ), Z n s.toNNReal ω)
+      (F n) (μ n)) ∧
+    (∀ n, ∫⁻ ω, ⨆ t : {q : ℚ // 0 ≤ q ∧ (q : ℝ) ≤ T},
+        ENNReal.ofReal |Y n (Real.toNNReal t.1) ω - f (X n ω (Real.toNNReal t.1))| ∂(μ n) ≤ ε) ∧
+    ∀ n, ∫⁻ ω, eLpNorm (fun s : ℝ ↦ Z n s.toNNReal ω) p
+      (volume.restrict (Ioc (0 : ℝ) T)) ∂(μ n) ≤ C
+
+/-- 2.10 **Tightness through martingale approximations** (EK, Theorem 9.4, p. 145, for
+sequences, Remark 9.5(b)). If every function of a subalgebra `C_a` of `E →ᵇ ℝ` is a uniform
+limit of functions approximable by martingale-plus-drift processes with drifts bounded in `L^p`,
+`p > 1`, then the laws of `f ∘ X n` are tight for every `f ∈ C_a`. The README also states the
+form for finite and countable families `(f_1, f_2, …)`. -/
+theorem isTightMeasureSet_map_of_isMartingaleApproximable [MetricSpace E]
+    [MeasurableSpace E] [BorelSpace E]
+    {Ω : ℕ → Type*} {m : ∀ n, MeasurableSpace (Ω n)} {μ : ∀ n, Measure (Ω n)}
+    [∀ n, IsProbabilityMeasure (μ n)] {F : ∀ n, Filtration ℝ≥0 (m n)}
+    {X : ∀ n, Ω n → Cadlag E} (hX : ∀ n, Adapted (F n) (fun t ω ↦ X n ω t))
+    (Ca : Subalgebra ℝ (BoundedContinuousFunction E ℝ))
+    (hCa : ∀ f ∈ Ca, ∀ η : ℝ, 0 < η → ∃ g : BoundedContinuousFunction E ℝ,
+      IsMartingaleApproximable μ F X g ∧ dist f g ≤ η) :
+    ∀ f ∈ Ca, IsTightMeasureSet (range fun n ↦ (μ n).map fun ω ↦ Cadlag.map (⇑f) (X n ω)) := by
+  sorry
+
 /-! ## Layer 3: continuity of functionals -/
 
 /-- 3.1 The running supremum `t ↦ sup_{s ≤ t} x s`. -/
@@ -578,6 +661,29 @@ theorem tendsto_map_comp [MetricSpace E] [SecondCountableTopology E]
       Continuous p.1 ∨ (Continuous p.2 ∧ StrictMono p.2 ∧ ContinuousAt p.1 (p.2 0))) :
     Tendsto (fun n : ℕ ↦ (P n).map (fun p : Cadlag E × Cadlag ℝ≥0 ↦ comp p.1 p.2))
       atTop (𝓝 (Q.map (fun p : Cadlag E × Cadlag ℝ≥0 ↦ comp p.1 p.2))) := by
+  sorry
+
+
+/-- 3.5 The jump functional `J(x) = ∫_0^∞ e^{−u} (J(x, u) ∧ 1) du` of Ethier and Kurtz, with
+`J(x, u)` the largest jump on `[0, u]` (EK, (10.1)–(10.2), p. 147). -/
+def jumpFunctional [PseudoMetricSpace E] (x : Cadlag E) : ℝ :=
+  ∫ u in Ioi (0 : ℝ), Real.exp (-u) * min (⨆ t : Iic u.toNNReal, x.jumpSize t) 1
+
+/-- 3.5 The jump functional is continuous on `D([0,∞);E)`. -/
+theorem continuous_jumpFunctional [MetricSpace E] :
+    Continuous (jumpFunctional : Cadlag E → ℝ) := by
+  sorry
+
+/-- 3.5 **Continuous limits** (EK, Theorem 10.2(a), p. 148): if random paths converge in law, the
+limit has almost surely continuous paths iff their jump functionals tend to `0` in law. -/
+theorem ae_continuous_iff_tendstoInDistribution_jumpFunctional [MetricSpace E]
+    {Ω : ℕ → Type*} {m : ∀ n, MeasurableSpace (Ω n)} {μ : ∀ n, Measure (Ω n)}
+    [∀ n, IsProbabilityMeasure (μ n)] {Ω' : Type*} [MeasurableSpace Ω'] {μ' : Measure Ω'}
+    [IsProbabilityMeasure μ'] {X : ∀ n, Ω n → Cadlag E} {Z : Ω' → Cadlag E}
+    (hX : ∀ n, Measurable (X n)) (hZ : Measurable Z)
+    (hconv : TendstoInDistribution X atTop Z μ μ') :
+    (∀ᵐ ω ∂μ', Continuous ⇑(Z ω)) ↔
+      TendstoInDistribution (fun n ω ↦ jumpFunctional (X n ω)) atTop (fun _ ↦ (0 : ℝ)) μ μ' := by
   sorry
 
 end Cadlag

@@ -4,6 +4,7 @@ import TauCeti.Analysis.Matrix.SpectralMeasure.Basic
 import TauCeti.Probability.Distributions.Semicircle.LocationScale
 import TauCeti.Probability.Distributions.MarchenkoPastur.Basic
 import TauCeti.Probability.RandomMatrix.Wigner.Basic
+import TauCeti.Probability.RandomMatrices.Ginibre.Basic
 import TauCeti.Probability.FreeProbability.Distribution.Convergence
 import TauCeti.Probability.FreeProbability.Semicircular.Basic
 import TauCeti.Probability.FreeProbability.Variables
@@ -21,9 +22,10 @@ Stated here: the almost-sure semicircle law for Wigner matrices and the Bai–Yi
 extreme eigenvalues (Layer 4); the almost-sure Marchenko–Pastur law and the extreme eigenvalues
 of sample covariance matrices (Layer 4); the Hanson–Wright inequality and the Hermitian matrix
 Bernstein inequality (Layer 2); the ordered eigenvalue densities of GOE and GUE with their
-Gaussian Selberg normalisation (Layer 5); almost-sure asymptotic freeness of independent Wigner
-matrices and of Haar-conjugated deterministic matrices (Layer 6); the rank-one spiked largest
-eigenvalue (Layer 7); the central limit theorem for polynomial linear statistics of GOE and GUE,
+Gaussian Selberg normalisation and the complex Ginibre eigenvalue density (Layer 5); almost-sure
+asymptotic freeness of independent Wigner matrices and of Haar-conjugated deterministic
+matrices (Layer 6); the rank-one spiked largest eigenvalue (Layer 7); the central limit theorem
+for polynomial linear statistics of GOE and GUE,
 the Tracy–Widom limits `F₂` of the GUE and `F₁` of the GOE largest eigenvalue and the GUE bulk gap
 probability (Layer 8); the large deviation principles of the GOE and GUE empirical spectral
 measure and largest eigenvalue (Layer 9); the Rudelson–Vershynin least-singular-value bound and
@@ -227,6 +229,19 @@ theorem gaussianEnsemble_eigenvalue_density (β : ℕ) (hβ : β = 1 ∨ β = 2)
                 ∏ j ∈ Finset.Icc 1 n, (Real.Gamma (1 + j * β / 2) / Real.Gamma (1 + β / 2))) *
             Real.exp (-(β * n / 4 : ℝ) * ∑ i, x i ^ 2) *
             ∏ i, ∏ j ∈ Finset.Ioi i, |x i - x j| ^ (β : ℝ))) x := by
+  sorry
+
+/-- **Complex Ginibre eigenvalue density** (§5.4, exchangeable form; Khoruzhenko–Sommers,
+(18.2.3)). For `M` of law `ginibreComplex n n`, the multiset of eigenvalues, read as the roots of
+the characteristic polynomial, integrates every bounded measurable symmetric function against
+`ϕ_n(z) = (π^n ∏_{k=1}^n k!)⁻¹ e^{-∑|zᵢ|²} ∏_{i<j}|zᵢ-zⱼ|²` on `ℂⁿ`. -/
+theorem ginibreComplex_eigenvalue_density (n : ℕ) (G : Multiset ℂ → ℝ)
+    (hG : Measurable fun z : Fin n → ℂ ↦ G (Finset.univ.val.map z))
+    (hb : ∃ C : ℝ, ∀ s, |G s| ≤ C) :
+    ∫ M, G M.charpoly.roots ∂(ginibreComplex n n) =
+      ∫ z : Fin n → ℂ, G (Finset.univ.val.map z) *
+        ((Real.pi ^ n * ∏ k ∈ Finset.range n, ((k + 1).factorial : ℝ))⁻¹ *
+          Real.exp (-∑ i, ‖z i‖ ^ 2) * ∏ i, ∏ j ∈ Finset.Ioi i, ‖z i - z j‖ ^ 2) := by
   sorry
 
 /-! ## Layer 6: asymptotic freeness -/

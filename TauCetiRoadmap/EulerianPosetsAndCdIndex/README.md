@@ -28,13 +28,15 @@ algebra.
 ## How to read the build
 
 - **Layer 1** counts chains and multichains and defines the zeta polynomial of a finite poset,
-  identifying its values at `m` and `−m` with the powers of the zeta and Möbius functions.
+  identifying its values at `m` and `−m` with the powers of the zeta and Möbius functions, and
+  defines the flag f- and h-vectors of a bounded graded poset.
 - **Layer 2** defines Eulerian posets and proves zeta polynomial reciprocity, the Dehn–Sommerville
   equations, the complementation theorem for Möbius functions of subposets, and the symmetry of
-  the toric h-vector.
-- **Layer 3** defines the flag f- and h-vectors and the ab-index, proves the existence and
+  the toric h-vector; it also treats Möbius functions of subposets of any bounded poset and
+  simplicial posets.
+- **Layer 3** defines the ab-index, proves the existence and
   uniqueness of the cd-index, the complementation symmetry of the flag h-vector, and the
-  dimension of the span of flag h-vectors.
+  dimensions of the linear and affine spans of flag h-vectors.
 
 ## Conventions
 
@@ -50,20 +52,15 @@ algebra.
   otherwise.
 - `(x choose k)` is the binomial polynomial `x (x − 1) ⋯ (x − k + 1) / k!`, Mathlib's
   `Ring.choose X k` in `ℚ[X]`.
-- *Graded and bounded.* Layers 2 and 3 add a `BoundedOrder` and a `GradeMinOrder ℕ` instance:
-  the grade `ρ` raises by one along every cover and `ρ(0̂) = 0`. Then every maximal chain has
-  `ρ(1̂)` steps, and `n = ρ(1̂)` is the *rank* of `P`. An element of grade `n` is `1̂`.
+- *Graded and bounded.* Section 1.2 and Layers 2 and 3 add a `BoundedOrder` and a `GradeMinOrder ℕ`
+  instance: the grade `ρ` raises by one along every cover and `ρ(0̂) = 0`. Then every maximal chain
+  has `ρ(1̂)` steps, and `n = ρ(1̂)` is the *rank* of `P`. An element of grade `n` is `1̂`.
 - *Eulerian.* `μ(s, t) = (−1)^(ρ(t) − ρ(s))` for all `s ≤ t` (in `ℤ`). The one-element poset is
   Eulerian of rank `0`; the two-element chain is Eulerian of rank `1`; the three-element chain is
   not Eulerian, since `μ(0̂, 1̂) = 0`. Every interval of an Eulerian poset is Eulerian.
 - `B_d` is the boolean algebra of subsets of a `d`-element set, graded by cardinality; it is
   Eulerian ([EC1, (3.18)]).
-- *Flag vectors.* For a finite set `S` of naturals, `α(S)` is the number of chains of `P` (sets
-  of pairwise comparable elements) whose set of grades is exactly `S`, and
-  `β(S) = ∑_{T ⊆ S} (−1)^(#(S \ T)) α(T)`. In particular `α(∅) = β(∅) = 1`. For `S` inside
-  `[n − 1] = {1, …, n − 1}`, the chains counted by `α(S)` are exactly the maximal chains of the
-  rank-selected subposet `P_S`, so `α` and `β` are Stanley's flag f- and flag h-vectors
-  ([EC1, §3.13]).
+- *Flag vectors.* `α(S)` and `β(S)` are the flag f- and h-vectors of 1.2.
 - *Words.* Noncommutative polynomials are `FreeAlgebra ℚ (Fin 2)`. In the ab-world the letters
   are `a = ι 0` and `b = ι 1`; in the cd-world `c = ι 0` and `d = ι 1`. For `S ⊆ [n − 1]` the word
   `u_S = e_1 ⋯ e_(n−1)` has `e_i = b` for `i ∈ S` and `e_i = a` otherwise; for `n ≤ 1` it is the
@@ -84,7 +81,8 @@ For `a, b` in a finite poset `P` define the zeta polynomial of the pair by
 - `Z(a, b; −m) = μ^m(a, b)`.
 
 For `m = 1` the second identity is Philip Hall's theorem `μ(a, b) = c_0 − c_1 + c_2 − ⋯`. For
-`a = 0̂`, `b = 1̂` the polynomial `Z(0̂, 1̂; x)` is the zeta polynomial `Z(P, x)` of [EC1, §3.12].
+bounded `P` and `a = 0̂`, `b = 1̂` the polynomial `Z(0̂, 1̂; x)` is the zeta polynomial `Z(P, x)`
+of [EC1, §3.12].
 
 *Route.* (Proved here, after [EC1, Prop. 3.8.5 and Prop. 3.12.1].) Write `η = ζ − 1`, so
 `η(s, t) = 1` for `s < t` and `0` otherwise. Removing the last step of a chain gives
@@ -115,13 +113,30 @@ induction on `m`, and `S = μ^m ζ^m S = μ^m`. Evaluating at `(a, b)` gives
 - `a ≰ b`: every `c_k(a, b)` vanishes, so `Z(a, b; x) = 0`, and indeed there are no multichains
   and `ζ^m(a, b) = μ^m(a, b) = 0` for `m ≥ 1`.
 
+### 1.2 Flag vectors
+
+Let `P` be finite, bounded and graded of rank `n`. For a finite set `S` of naturals, `α(S)` is
+the number of chains of `P` (sets of pairwise comparable elements) whose set of grades is exactly
+`S`, and `β(S) = ∑_{T ⊆ S} (−1)^(#(S \ T)) α(T)`. Prove `α(∅) = β(∅) = 1` and that `α(S) = 0`
+when `S` has an element larger than `n`. These are Stanley's flag f- and flag h-vectors
+([EC1, §3.13]); their description by maximal chains of rank-selected subposets is
+LabelledPosetsAndRankSelection §3.1.
+
+*Needs:* Mathlib `GradeMinOrder`, `grade`, `IsChain`, `Finset.image`, `Nat.card`.
+
+**Checks.**
+
+- `B_2`: `α({1}) = 2`, `β({1}) = 1`; the three-element chain: `α({1}) = 1`, `β({1}) = 0`.
+- The two-element chain (rank `1`): `α({2}) = 0` and `β({2}) = −1`, so `β` does not vanish
+  outside `[n − 1]` without the extension by zero used in 3.4.
+
 ### Examples
 
 - The one-element poset: `c_0 = 1`, `Z = 1`, and `ζ^m = μ^m = 1` at the only pair.
 
 ### Dependencies
 
-Mathlib only.
+Mathlib only; 1.2 uses Mathlib's gradings.
 
 ## Layer 2: Eulerian posets
 
@@ -268,13 +283,53 @@ symmetry `h_i = h_(n−i)`.
 - Hypothesis: the three-element chain gives `f(1̂) = g(0̂)(x − 1) + g(t) = x`, with `h_0 = 0` and
   `h_1 = 1`.
 
+### 2.5 Möbius functions of subposets
+
+In this section `P` is finite and bounded, not necessarily graded, with `0̂ ≠ 1̂`. Let `Q ⊆ P`
+contain `0̂` and `1̂`, with the induced order. Prove [EC1, Lemma 3.16.4]:
+`μ_Q(0̂, 1̂) = ∑_D (−1)^(#D) ∏_j μ_P(d_(j−1), d_j)`, the sum over the chains `D` of elements of
+`P \ Q`, where `0̂ = d₀ < d₁ < ⋯ < d_(#D+1) = 1̂` lists `D ∪ {0̂, 1̂}`; and its case
+`Q = P \ {t}` [EC1, Lemma 3.16.3]: for `t ∉ {0̂, 1̂}`,
+`μ_(P \ {t})(0̂, 1̂) = μ_P(0̂, 1̂) − μ_P(0̂, t) μ_P(t, 1̂)`.
+
+*Route.* As the *Lemma* in the route of 2.3, which does not use the Eulerian hypothesis.
+
+*Needs:* 1.1.
+
+**Checks.**
+
+- `B_2`, `t` an atom: `P \ {t}` is a three-element chain, `0 = 1 − (−1)(−1)`.
+- `Q = P`: only `D = ∅` occurs and the formula reads `μ_P(0̂, 1̂) = μ_P(0̂, 1̂)`.
+
+### 2.6 Simplicial posets
+
+In this section `P` is finite with a least element `0̂`, not necessarily bounded or graded. `P` is
+*simplicial* when every lower interval `[0̂, t]` is order-isomorphic to `Finset (Fin k)` for some
+`k`; then `k` is determined by `t`, and `W_i` is the number of `t` with `[0̂, t] ≃o Finset (Fin i)`.
+Prove that for every natural `m` the number of monotone maps `Fin m → P` is `∑_i W_i m^i`
+([EC1, Prop. 3.16.2], counting form), and that `t ↦ k` is a `GradeMinOrder ℕ` grading.
+
+*Route.* Prepending `0̂`, a monotone map `Fin m → P` is an `m`-step multichain from `0̂` to some
+`t`, counted by `ζ^m(0̂, t)`, which is `m^k` on `B_k` (as in the route of 2.2).
+
+*Needs:* 1.1.
+
+**Checks.**
+
+- `B_2`: `W = (1, 2, 1)` and `1 + 2m + m²` is `4` at `m = 1`.
+- The digon complex (`0̂`, two atoms `a, b`, two elements above both): `W = (1, 2, 2)`, and
+  `1 + 2m + 2m²` is `5 = #P` at `m = 1`.
+- Hypothesis: the three-element chain is not simplicial (its top interval is a chain of three
+  elements). Its `W = (1, 1)` gives `1 + m`, while it has `3` monotone maps from `Fin 1`.
+
 ### Examples
 
 - The two-element chain (rank `1`, `n = 0`): `f(1̂) = g(0̂) = 1`.
 
 ### Dependencies
 
-Layer 1 (1.1, for 2.1–2.3); Mathlib `IncidenceAlgebra` and `moebius_inversion_bot` (2.4).
+Layer 1 (1.1, for 2.1–2.3, 2.5 and 2.6); Mathlib `IncidenceAlgebra` and `moebius_inversion_bot`
+(2.4).
 
 ## Layer 3: flag vectors and the cd-index
 
@@ -311,7 +366,7 @@ invertible in `ℚ`. With `k = ρ(t, u)`, that right factor is
 (base `ρ = 1`, where `Ψ = 1`) every `Ψ_[s,u]`, and so `Ψ_P`, lies in the subalgebra generated by
 `c` and `d`, which is the image of `σ`.
 
-*Needs:* Mathlib `IncidenceAlgebra` (over the noncommutative ring `FreeAlgebra ℚ (Fin 2)`),
+*Needs:* 1.2; Mathlib `IncidenceAlgebra` (over the noncommutative ring `FreeAlgebra ℚ (Fin 2)`),
 `IncidenceAlgebra.mu_mul_zeta`, `IncidenceAlgebra.zeta_mul_mu`, `FreeAlgebra.lift`, `FreeAlgebra.instNoZeroDivisors`, `Algebra.adjoin`.
 
 **Checks.**
@@ -423,13 +478,32 @@ only word is `1` and `P_1` is the two-element chain.
   `β(∅) = β({1,2})` and `β({1}) = β({2})`.
 - `n = 1, …, 5`: the posets `P_w(m)`, `m = 2, …, n + 1`, give spans of dimension `1, 1, 2, 3, 5`.
 
+### 3.5 The affine span of flag h-vectors
+
+For `n ≥ 1`, with the flag h-vectors extended by zero as in 3.4, the affine span over `ℚ` of the
+flag h-vectors of the Eulerian posets of rank `n` has dimension `F_n − 1` (the `Module.finrank`
+of its `AffineSubspace.direction`) ([EC1, Thm. 3.17.2]).
+
+*Route.* Every flag h-vector has `β(∅) = 1`, so the set lies in an affine hyperplane not through
+`0`; for such a set the linear span is the span of the affine span and has one more dimension.
+Apply 3.4.
+
+*Needs:* 3.4; Mathlib `affineSpan`, `AffineSubspace.direction`, `Module.finrank`.
+
+**Checks.**
+
+- `n = 2`: an Eulerian poset of rank `2` has exactly two atoms, so the only flag h-vector is
+  `(1, 1)` on `∅, {1}`: dimension `0 = F_2 − 1`.
+- `n = 3`: the vectors `(1, m − 1, m − 1, 1)` lie on a line, dimension `1 = F_3 − 1`; the linear
+  span has dimension `2`, so the affine statement is not the linear one.
+
 ### Examples
 
 - The join `B_2 ∗ Q_3` is Eulerian of rank `4`, with `Φ = c (c² + d) = c³ + cd`.
 
 ### Dependencies
 
-Layer 1 (1.1, for 3.4); Mathlib `FreeAlgebra`, `IncidenceAlgebra`; Tau Ceti
+Layer 1 (1.2 for all sections, 1.1 for 3.4); Mathlib `FreeAlgebra`, `IncidenceAlgebra`; Tau Ceti
 `TauCeti.basisFreeMonoid_apply`.
 
 ## Scope and ownership
@@ -442,16 +516,20 @@ Layer 1 (1.1, for 3.4); Mathlib `FreeAlgebra`, `IncidenceAlgebra`; Tau Ceti
   f-vector, so that both counts are cardinalities of finite sets of subsets of `P`. Tau Ceti
   supplies the word form of the free-monoid basis of a free algebra.
 - *Peck orders and Gaussian unimodality* works on finite orders graded by Mathlib's
-  `GradeOrder ℕ` (here the stronger `GradeMinOrder ℕ`) but treats rank numbers, Sperner properties and sl₂ structures; it has no flag
-  vectors, rank selection or Möbius functions. *Symmetric functions* (Layer 5) owns
-  quasisymmetric functions and P-partitions; the quasisymmetric generating function of a graded
-  poset and the cd-index of Eulerian posets through quasisymmetric functions are not treated here.
-  *Tutte polynomial and arrangements* uses Mathlib's Möbius function of intersection posets.
-- Not treated here: the affine dimension `F_n − 1` of [EC1, Thm. 3.17.2]; the face lattices of
+  `GradeOrder ℕ` (here the stronger `GradeMinOrder ℕ`) but treats rank numbers, Sperner properties
+  and sl₂ structures; it has no flag vectors, rank selection or Möbius functions. *Symmetric
+  functions* (Layer 5) owns quasisymmetric functions and P-partitions, and
+  LabelledPosetsAndRankSelection (Layer 2) the order polynomials of P-partitions; the quasisymmetric
+  generating function of a graded poset and the cd-index of Eulerian posets through quasisymmetric
+  functions are not treated here. *Tutte polynomial and arrangements* uses Mathlib's Möbius function
+  of intersection posets.
+- Not treated here: the face lattices of
   polytopes and the Euler relation (no face-lattice carrier is built); Gorenstein* posets and
   Alexander duality; nonnegativity of the cd-index of polytopes and Gorenstein* posets (Stanley,
   Karu); R-labelings and rank-selected Möbius invariants
-  of distributive lattices ([EC1, §3.13–3.14]); the toric g-vector inequalities.
+  of distributive lattices ([EC1, §3.13–3.14]); the toric g-vector inequalities. Stanley's zeta
+  polynomial of an unbounded poset belongs to IncidenceAlgebrasAndBinomialPosets §2.2, and
+  rank-selected subposets to LabelledPosetsAndRankSelection §3.1.
 - *Prior formalization.* The repository `facebookresearch/atlas-lean` (commit `f99a5a5dc`; its
   licence file restricts use for machine-learning development) proves Philip Hall's theorem,
   the case `m = 1` of the third identity of 1.1, in
@@ -484,11 +562,13 @@ Layer 1 (1.1, for 3.4); Mathlib `FreeAlgebra`, `IncidenceAlgebra`; Tau Ceti
   binomial rings, `ℚ[X]` is one through its `ℚ`-algebra structure): 1.1.
 - `Commute.add_pow` (`Mathlib/Data/Nat/Choose/Sum.lean`): 1.1.
 - `Polynomial.eq_of_infinite_eval_eq` (`Mathlib/Algebra/Polynomial/Roots.lean`): 2.1, 2.2.
-- `GradeMinOrder`, `grade`, `IsChain`, `Finset.image`, `Nat.card`: the conventions.
+- `GradeMinOrder`, `grade`, `IsChain`, `Finset.image`, `Nat.card`: 1.2.
 - `FreeAlgebra`, `FreeAlgebra.ι`, `FreeAlgebra.lift`, `FreeAlgebra.instNoZeroDivisors`,
   `FreeAlgebra.basisFreeMonoid` (`Mathlib/Algebra/FreeAlgebra.lean`,
   `Mathlib/LinearAlgebra/FreeAlgebra.lean`): Layer 3.
 - `Nat.fib`, `Submodule.span`, `Module.finrank`, `Matrix.det_vandermonde`: 3.4.
+- `affineSpan`, `AffineSubspace.direction`
+  (`Mathlib/LinearAlgebra/AffineSpace/AffineSubspace/Defs.lean`), `Module.finrank`: 3.5.
 
 ### From Tau Ceti
 

@@ -222,8 +222,8 @@ additive Karoubi completion alone does not supply infinite W* sums.
   countably many copies of ℂ: the two completions differ.
 
 *Needs:* Mathlib `Category`, `Preadditive`, `Linear`, biproducts,
-`Karoubi`, `CStarModule`, `MulOpposite`; CStarAlgebras C1–C5;
-HilbertModules H1–H3; VonNeumannAlgebras V4.
+`Karoubi`, `CStarModule`, `MulOpposite`; CStarAlgebras Layers 1–5;
+HilbertModules Layers 1–3; VonNeumannAlgebras Layer 4.
 
 ### CA1b. Analytic bicategories and correspondences
 
@@ -278,7 +278,7 @@ reversed tensor coherence.
   two objects, so the reversal is an inverse up to unitary 2-cells. A
   reversal taken to be ℂⁿ itself would not even compose for n≥2.
 
-*Needs:* CA1a; Mathlib `Bicategory`, `CStarModule`; HilbertModules H3;
+*Needs:* CA1a; Mathlib `Bicategory`, `CStarModule`; HilbertModules Layer 3;
 Subfactors Layer 1 (1.1–1.2).
 
 ### Examples
@@ -498,7 +498,11 @@ and, for the fusion-category comparisons only,
 `TauCeti.IsPseudoUnitary.of_leftDim_eq_frobeniusPerronDim`,
 `TauCeti.PivotalCategory.eq_of_leftDim_eq_frobeniusPerronDim` and
 `TauCeti.IsPseudoUnitary.existsUnique_pivotalCategory`; PivotalSpherical
-Layers 0–6 and 9 and the Frobenius–Schur indicators of Layer 8.
+Layers 2, 3, 5, 6 and 9 and the Frobenius–Schur indicators of Layer 8,
+with Tau Ceti's duals, double duals, pivotal structures and Grothendieck
+based ring (`TauCeti.rightDualFunctorMonoidal`,
+`TauCeti.doubleRightDualFunctor`, `TauCeti.PivotalCategory`,
+`TauCeti.SplitK0`).
 
 ### CA2b. Planar and module correspondences
 
@@ -770,7 +774,7 @@ supplies the dual pair; constructing its Q-system is owned here.
 *Needs:* CA1a, CA1b, CA2a; Mathlib `MonObj`, `Mon`, `EndMonoidal`, and for
 the one-object comparison `Bimod`, `Bimod.tensorBimod` and
 `Bimod.monBicategory`;
-HilbertModules H2; Subfactors 2.4–2.5, 5.1.
+HilbertModules Layer 2; Subfactors 2.4–2.5, 5.1.
 
 ### Examples
 
@@ -893,8 +897,8 @@ of all Hilbert-space operators in an analytic representation.
 `MonObj.mopMonObj`, `MonoidalLeftAction`,
 `MonoidalRightAction.monoidalOppositeRightAction`,
 `MonoidalLeftAction.leftActionOfMonoidalOppositeRightAction`; Tau Ceti
-`TauCeti.freeMod`, `TauCeti.freeModAdjunction`; CStarAlgebras C4;
-VonNeumannAlgebras V4.
+`TauCeti.freeMod`, `TauCeti.freeModAdjunction`; CStarAlgebras Layer 4;
+VonNeumannAlgebras Layer 4.
 
 ### Examples
 
@@ -961,7 +965,7 @@ finite-index, extremality and the fixed representation hypotheses.
   infinite index: its internal object is connected and not compact, so
   discreteness does not imply compactness.
 
-*Needs:* CA3, CA4; VonNeumannAlgebras V4, V6, V11; Subfactors 1.1–1.2,
+*Needs:* CA3, CA4; VonNeumannAlgebras Layers 4, 6, 11; Subfactors 1.1–1.2,
 2.4–2.5, 5.1.
 
 ### Examples
@@ -1324,8 +1328,8 @@ so the planar quotient comparison in CA8 is faithful.
   restricted to countable graphs has no instance here. The
   compact-intersection statement is not claimed for it.
 
-*Needs:* CA1a, CA1b; HilbertModules H2–H3; FreeProbability F3–F4;
-CStarAlgebras C1; OperatorKTheory K1–K6.
+*Needs:* CA1a, CA1b; HilbertModules Layers 2–3; FreeProbability Layers 3–4;
+CStarAlgebras Layer 1; OperatorKTheory K1–K6.
 
 ### Examples
 
@@ -1393,7 +1397,7 @@ one-click rotation acts on matchings, and the negligible ideal of the
 closure pairing is divided out. Identify its even restriction with
 Subfactors 6.1's shaded TL planar algebra example, `P_(n,±)=P[2n]`, the
 shading-switch isomorphism being the identity on matchings; positivity
-and the restriction to permitted moduli come from Subfactors 3.2
+and the restriction to permitted moduli come from Subfactors 3.2–3.3
 and 6.1. Prove the strand is
 symmetrically self-dual, so TL(δ) is an unshaded factor planar algebra
 in the sense above with `P[n]=Hom(1,x^⊗n)` in its rectangular category.
@@ -1513,9 +1517,9 @@ examples with their corner/K-theory data.
   `Ind(E)=(3,3/2)`, central and not scalar; for `E(a,b)=(a+b)/2` the
   index is `2·1`. A count of basis elements gives 2 in both cases.
 
-*Needs:* CA1b, CA2a, CA2b, CA7; HilbertModules H3; Subfactors 2.1–2.5,
-3.2, 6.1–6.4, 7.1–7.2, 8.1–8.2;
-FreeProbability F2, F4; OperatorKTheory K1–K2.
+*Needs:* CA1b, CA2a, CA2b, CA7; HilbertModules Layer 3; Subfactors 2.1–2.5,
+3.2–3.3, 6.1–6.4, 7.1–7.2, 8.1–8.2;
+FreeProbability Layer 2, Layer 4; OperatorKTheory K1–K2.
 
 ### Examples
 
@@ -1526,7 +1530,7 @@ of `ℂ²` onto ℂ.
 
 ### Dependencies
 
-CA1b, CA2a, CA2b and CA7; HilbertModules H3; Subfactors 2.1–2.5, 3.2,
+CA1b, CA2a, CA2b and CA7; HilbertModules H3; Subfactors 2.1–2.5, 3.2–3.3,
 6.1–6.4, 7.1–7.2 and 8.1–8.2; FreeProbability F2 and F4; OperatorKTheory
 K1–K2.
 
@@ -2157,7 +2161,7 @@ is asserted.
   centrally free. Reading central freeness as outerness of the simple
   images would accept this action.
 
-*Needs:* CA1a, CA1b, CA2a, CA2b, CA6; VonNeumannAlgebras V4, V5, V11, V12, V13;
+*Needs:* CA1a, CA1b, CA2a, CA2b, CA6; VonNeumannAlgebras Layers 4, 5, 11, 12, 13;
 Subfactors 1.1–1.2, 2.4–2.5, 9.1–9.2.
 
 ### Examples
@@ -2431,7 +2435,7 @@ The positive Temperley–Lieb quotients and their C*-inductive limit are
 Subfactors 3.3. The unitary Temperley–Lieb category is
 TemperleyLiebOperatorAlgebras Layer 3, which consumes CA1a (3.2–3.3) and
 CA2a (3.3); this roadmap builds the unshaded positive TL factor planar
-algebra it needs in CA8 directly from Subfactors 3.2 and 6.1.
+algebra it needs in CA8 directly from Subfactors 3.2–3.3 and 6.1.
 Hilbert C*-modules, their adjointable and module compact operators,
 interior tensor products, imprimitivity bimodules, linking algebras and
 the Rieffel correspondence are HilbertModules H1–H3; CA1a and CA1b

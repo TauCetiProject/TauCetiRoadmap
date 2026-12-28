@@ -167,7 +167,7 @@ The Mellin test `exp(−t)` and the smoothing test a=2 jointly fix analytic cont
 
 ### Dependencies
 
-Mathlib’s Mellin, Γ, zeta, Bernoulli and Dirichlet-character theory; ArithmeticDirichletSeries Layers 1 and 3 (under `Completed/`); AutomorphicLFunctionsAndLocalFactors AL.1.6.2 (Hecke continuation and functional equation) for the standard GL₁ comparison, with the Dedekind continuation and residue supplied by the pinned declarations in Exact supplier contracts. No p-adic measure or later analytic branch is needed here. The Iwasawa logarithm of §0.6 uses Mathlib's `PadicComplex`, `PadicAlgCl` and spectral norm, PadicFunctionalAnalysis §4.5 for the local theory of `NormedSpace.log` and §§5.1–5.2 for the unit chart, and Tau Ceti's local logarithm and exponential on deep principal units.
+Mathlib’s Mellin, Γ, zeta, Bernoulli and Dirichlet-character theory; ArithmeticDirichletSeries Layers 1 and 3 (under `Completed/`); AnalyticNumberTheoryPartI §2.3a (Hecke continuation and functional equation) for the standard GL₁ comparison, with the Dedekind continuation and residue supplied by the pinned declarations in Exact supplier contracts. No p-adic measure or later analytic branch is needed here. The Iwasawa logarithm of §0.6 uses Mathlib's `PadicComplex`, `PadicAlgCl` and spectral norm, PadicFunctionalAnalysis §4.5 for the local theory of `NormedSpace.log` and §§5.1–5.2 for the unit chart, and Tau Ceti's local logarithm and exponential on deep principal units.
 
 ## Layer 1: integral smoothing and the zeta pseudomeasure
 

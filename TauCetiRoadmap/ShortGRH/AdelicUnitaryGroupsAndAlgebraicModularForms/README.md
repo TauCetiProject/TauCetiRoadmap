@@ -59,7 +59,7 @@ discrete-series type with cusp forms, algebraic forms with their `p`-adic integr
 place with supercusp forms, and the traces of Layer 7 with sums over cuspidal automorphic representations.
 
 The first headline theorem is the comparison of traces for test functions cuspidal at a split place (7.13), under the
-hypotheses of 7.13 (the 5040 condition, an even number of infinite places, `n ≥ 2`, every `l_w` of gap `500n³ + 10n⁵`
+hypotheses of 7.13 (an even number of infinite places, `n ≥ 2`, every `l_w` of gap `500n³ + 10n⁵`
 for both sign vectors). In standard terms it equates, for a Hecke function `h` cuspidal at a split place in the sense
 of 7.1 (a supercusp form there, of a special kind, 8.7), the sums of `m_cusp(Π)·tr Π_f(h)` over the cuspidal
 automorphic representations `Π` of the unitary groups of two hermitian spaces with adelic frames that differ only in
@@ -160,7 +160,7 @@ of (d) is a consequence of AdelicAlgebraicGroups §2.3 (finite covolume forces u
 the unfolding identity of AnalyticNumberTheoryPartII §5.3k, and (g) of Weil's formula of §5.3k for Borel functions
 and of the unfolding over a fundamental domain.
 
-*Method of the formal proof:* the formal proof builds no measure on a quotient: for a cutoff `β` it integrates
+*Method of the formal proof:* [ShortProof] integrates on the ambient space: for a cutoff `β` it integrates
 invariant functions against the measure `βμ` on the space itself (`New.Space.quotMeasure` of 4.3 is this measure on
 `G(s)`), whose image on the quotient is the quotient measure ((g)). (a) is Tonelli's theorem for the defining identity
 of a cutoff. (b) follows by unfolding twice: both distributions are computed from `μ` through (a). For a proper action
@@ -169,7 +169,13 @@ takes a Borel fundamental domain. Unimodularity compares the weighted integral o
 that of the weight. The library has the unfolding identity with a fundamental domain and a measure on `G ⧸ Γ`, for the
 quotient by right translations (`QuotientGroup.integral_eq_integral_automorphize`).
 
-*Proof route:* (d) Let `D` be a fundamental domain of `Γ` in `G`. For Borel `f ≥ 0`,
+*Proof route:* for homogeneous spaces with matching modular functions and Haar normalisations,
+use the quotient measure of AnalyticNumberTheoryPartII §5.3k. Its Weil formula gives the unfolding in (f)
+and in (d) when the modular character of `G` is trivial on `Γ`. Clause (g) compares the weighted integral
+with this quotient measure where the modular functions match. The cutoff lemmas and the diagonal
+integral in (e) supply the remaining identities on the ambient space.
+
+(d) For a general discrete subgroup, let `D` be a fundamental domain of `Γ` in `G`. For Borel `f ≥ 0`,
 `∫_G f dμ = ∑_{γ∈Γ} ∫_D f(γx) dμ(x)` (Mathlib `MeasureTheory.IsFundamentalDomain.lintegral_eq_tsum''`), which is
 `∫_{Γ\G} ∑_{γ∈Γ} f(γg) dg` because the quotient measure is the image of `μ` restricted to `D`; applied to `|f|` this
 gives the convergence and the integrability for `f ∈ L¹(G)`, and `MeasureTheory.IsFundamentalDomain.integral_eq_tsum''`
@@ -395,16 +401,11 @@ operators of a level by elements of the complex group algebra that preserve the 
 representation (the algebra `𝔄(G, K)` of (b) over `ℂ`), without forming the Hecke algebra; of (a) it contains the
 composition of the operators, not the last sentence, and it does not contain (b).
 
-*Proof route:* (a) The cosets `zK` in the support of `h` are finitely many, and `h(z)h′(z⁻¹y)` depends only on `zK`
-because `h′` is left `K`-invariant; so `h ∗ h′` and `m ∗ h` are finite sums of left translates of `h′` and of `h`, right
-`K`-invariant and supported on finitely many cosets in `Δ` (each `zKgK` with `z, g ∈ Δ` being a finite union of cosets),
-and `h ∗ h′` is left `K`-invariant as `h` is. For `v ∈ W^K`, `π(m)π(h)v = ∑_{zK}∑_{gK} m(z)h(g)π(zg)v`, and the
-substitution `y = zg` turns it into `∑_{yK} (m ∗ h)(y)π(y)v`. In the representation of `G` by left translation on the
-finitely supported functions on `G/K`, `π(x)1_{gK} = 1_{xgK}`, so `π(m)1_K = m`, and an `h` acting by `0` on `1_K` is
-`0`. For double cosets `D₁ = ⊔_i a_iK` and `D₂ = ⊔_j b_jK`, the coefficient of the double coset of `d` in Shimura's
-product of `D₁` and `D₂` is the number of pairs `(i, j)` with `a_ib_jK = dK` (Tau Ceti `DoubleCoset.multiplicity_def`);
-for each `i` there is such a `j` exactly when `a_i⁻¹d ∈ D₂`, and then only one, so this number is
-`(1_{D₁} ∗ 1_{D₂})(d)`, and the product of the double-coset ring is `∗`. (b) The kernel of `A[Δ] → A[Δ/K]`,
+*Proof route:* use the double-coset action on invariants of AutomorphicFormsOnReductiveGroups §0.6.
+For the coset module in (a), combine the same finite coset formula with Tau Ceti's
+`HeckeCosetModule.mul` and evaluate on `1_K` in the permutation representation on `G/K` to read
+off the coefficients. In the smooth complex case, use SmoothRepresentationsOfLocalGroups §SR.1.2
+with `vol(K)=1`, using inversion to pass from its right action to the left action here. (b) The kernel of `A[Δ] → A[Δ/K]`,
 `b ↦ 1_{bK}`, is spanned by the `b − bk = −b(k − 1)`, which span a left ideal. For `v ∈ W^K`, `π(a)v = ∑_b c_bπ(b)v`
 depends only on the cosets `bK`, so it is `π(a ⋆ 1_K)v`. In the representation on the functions on `G/K`,
 `π(a)1_K = a ⋆ 1_K`, so the first condition forces the second; conversely, when `a ⋆ 1_K` is left `K`-invariant,
@@ -474,9 +475,9 @@ AutomorphicFormsOnReductiveGroups §0.6; and `ℋ(G, K; ℂ)` is the algebra `1_
 SmoothRepresentationsOfLocalGroups §SR.1.2, `∗` being the convolution for that measure; that section lets the double
 cosets act on `W^K` on the right, `[KgK]` acting there as the operator `π(1_{Kg⁻¹K})`.
 
-*Needs:* AutomorphicFormsOnReductiveGroups §0.6 (Hecke operators on invariants); Mathlib `HeckeRing`, `IsHeckeTriple`;
-Tau Ceti `HeckeCosetModule.mul`, `HeckeCosetModule.instRingHeckeRing`, `DoubleCoset.multiplicity_def`,
-`LeftCosetModule`.
+*Needs:* AutomorphicFormsOnReductiveGroups §0.6 (Hecke operators on invariants);
+SmoothRepresentationsOfLocalGroups §SR.1.2 (the convolution model and right action); Mathlib `HeckeRing`, `IsHeckeTriple`;
+Tau Ceti `HeckeCosetModule.mul`, `HeckeCosetModule.instRingHeckeRing`, `LeftCosetModule`.
 
 [ShortProof], `Lib/Adelic/Hecke/Basic.lean` (`New.levelSpace`, `New.heckeFun`, `New.heckeCoset`, `New.classAut`,
 `New.classSum`, `New.relIndex_mul_measure_inf`, `New.heckeFun_eq_sum`, `New.heckeFun_heckeFun`);
@@ -743,10 +744,12 @@ element of `G(s)`.
 
 *Origin:* adapted from Landherr (1936), the Hasse principle for Hermitian forms over a quadratic extension of number
 fields, and from Kneser (1969), §5.5: here for spaces that are isometric to the standard form at every finite place,
-with the same signs at all infinite places, over a CM field with the 5040 condition; with the representation of `1`
-by a possibly degenerate form and the Hasse principle for unitary cocycles of a cyclic extension of prime degree. The
+with the same signs at all infinite places, over a CM field; with the representation of `1`
+by a possibly degenerate form and the Hasse principle for unitary cocycles of a cyclic extension of prime degree.
+[ShortProof] works over a CM field with the 5040 condition; here (a), (b) and (c) are stated for every CM field. The
 statements (a) and (b) are consequences of Landherr's theorem in the form of HermitianFormsAndLattices §3.1 and of the
-local–global principle for representations, HermitianFormsAndLattices §3.5 (a).
+local–global principle for representations, HermitianFormsAndLattices §3.5 (a), and (c) is a consequence of (a) and
+Hilbert's theorem 90.
 
 *Method of the formal proof:* the route does not pass through quadratic forms over `E⁺`: its global inputs are the
 cyclic Hasse norm theorem and strong approximation (2.3). A totally positive element of `E⁺` that is locally a sum of
@@ -755,6 +758,16 @@ this gives (b), representing `1` over `E` one column at a time, and an induction
 orthogonal frame with the prescribed signs, which is (a). For (c), Hilbert's theorem 90 for `GL_n` gives a rational
 splitting, which (a) corrects to a unitary one. The library has Hasse's norm theorem for cyclic extensions
 (`TauCeti.ClassFieldTheory.cyclicHasseNorm`).
+
+*What this method does not reach:* [ShortProof] carries the method out under the 5040 condition. Tau Ceti's inputs
+to this method, `NumberField.IsCMField.exists_sq_add_sq_add_mul_eq_of_isPrimitiveRoot` and
+`NumberField.IsCMField.exists_star_mul_self_eq_neg_one` (a unit `ν` of `Ô` with `ν̄ν = −1`, as in 3.2 (d)), assume
+primitive fourth and seventh roots of unity in `E`, and a form of (a) proved from them carries the same hypothesis,
+as does a form of (c) obtained from such a form of (a). Such a field has degree at least `12` over `ℚ`, so such a form
+says nothing about `ℚ(i)` or any CM field of smaller degree. A proof of (a), (b) or (c) under a hypothesis on roots of
+unity does not complete the target, and neither does the first sentence of (a) alone: (a), (b) and (c) are targets
+for every CM field, with both sentences of (a), and are reached by the proof route below, (a) and (b) through
+HermitianFormsAndLattices §3.1 and §3.5 (a), and (c) through (a).
 
 *Proof route:* (a) By 3.2 (c), `J` and `J′` are invertible and hermitian. At every finite place `v`
 of `E⁺`, `x_v` and `x′_v` carry the standard form to `h_J` and to `h_{J′}` over `E ⊗_{E⁺} E⁺_v`, and at every real
@@ -769,13 +782,20 @@ invertible, and `m ≥ 1` because `K ≠ 0`. Every `z ∈ 𝔸^n` is `r + wu` wi
 `z*Kz = u*K_Wu` because `Kr = 0` and `r*K = (Kr)* = 0`. So `K_W` represents `1` over `𝔸`, hence at every place of
 `E⁺`: the line `⟨1⟩` embeds isometrically in `(E^m, h_{K_W})` at every place. HermitianFormsAndLattices §3.5 (a), with
 `U = ⟨1⟩` and `1 ≤ m`, gives a global embedding, that is, `u₀ ∈ E^m` with `u₀*K_Wu₀ = 1`; then `z₀ = wu₀` satisfies
-`z₀*Kz₀ = 1`. These two derivations do not use the 5040 condition. (c) as in the method line, with (a) derived as
-above. Hilbert's theorem 90 for `GL_n` over `E′/E` is the Galois descent of `E′`-vector spaces, Tau Ceti
+`z₀*Kz₀ = 1`. (c) Hilbert's theorem 90 for `GL_n` over `E′/E` is the Galois descent of `E′`-vector spaces, Tau Ceti
 `TauCeti.MulSemiringAction.baseChangeInvariantsEquiv`, applied to `E′^n` with `σ` acting by `v ↦ s·σ(v)`, which is
 an action of the group of `E′/E` because of the condition on `s·σ(s)·…`: an `E`-basis of the invariants is an
-`E′`-basis of `E′^n`, and its matrix `h` satisfies `s·σ(h) = h`, so `s = hσ(h)⁻¹`.
+`E′`-basis of `E′^n`, and its matrix `h` satisfies `s·σ(h) = h`, so `s = hσ(h)⁻¹`. Complex conjugation of the CM
+field `E′` commutes with `σ`, so `σ(h*) = σ(h)*`. Put `J = h*h`, hermitian and invertible. As `σ(h) = s⁻¹h` and
+`ss* = 1`, `σ(J) = h*(ss*)⁻¹h = J`, so `J ∈ M_n(E)`; at every infinite place `w`, `Φ_w(J) = φ(h)*φ(h)` is positive
+definite, for an embedding `φ` of `E′` extending `Φ_w`, as `φ(h*) = φ(h)*` because `E′` is CM. As `σ(u) = s⁻¹u` too,
+the finite adele `c = h⁻¹u` satisfies `σ(c) = (s⁻¹h)⁻¹s⁻¹u = c`, so `c ∈ GL_n(𝔸_f)`, the `σ`-invariants of
+`𝔸_{E′,f}` being `𝔸_f`, and `c*Jc = u*u = 1_n`. With `x_w` such that `x_w*Φ_w(J)x_w = 1_n` at each infinite place,
+`J` and the frame `((x_w)_w, c)` form a space with an adelic frame of signs `(1, …, 1)`, and (a) for it and the
+standard space `I_n` gives `a ∈ GL_n(E)` with `a*Ja = 1_n`. Then `g = ha ∈ GL_n(E′)` has `g*g = a*Ja = 1_n` and, as
+`σ(a) = a`, `gσ(g)⁻¹ = hσ(h)⁻¹ = s`. These three derivations do not use the 5040 condition.
 
-Let `E` be a CM field with the 5040 condition.
+Let `E` be a CM field. Statements (a), (b) and (c) are for every CM field: no root of unity in `E` is assumed.
 
 (a) If `V = (J, x)` and `V′ = (J′, x′)` are spaces with adelic frames of the same signs `s`, there is `a ∈ GL_n(E)` with
 `a*Ja = J′`. Moreover `a` and `g ∈ G(s)` can be chosen with `x′ = a⁻¹xg` and `x⁻¹(aγa⁻¹)x = g·(x′⁻¹γx′)·g⁻¹` for all
@@ -790,8 +810,8 @@ as the preservation of the sign form, by 3.2 (c).
 with `s·σ(s)·…·σ^{[E′:E]−1}(s) = 1`. If `s = uσ(u)⁻¹` for some `u` in the finite adelic unitary group `U(1_n)(𝔸_{E′,f})`,
 then `s = gσ(g)⁻¹` for some `g ∈ U(1_n)(E′)`.
 
-**In standard terms.** Through 8.2, (a) is the case of Landherr's theorem (HermitianFormsAndLattices §3.1), under the
-5040 condition, for hermitian spaces over `E` that are isometric to the standard form at every finite place of `E⁺`
+**In standard terms.** Through 8.2, (a) is the case of Landherr's theorem (HermitianFormsAndLattices §3.1),
+for hermitian spaces over `E` that are isometric to the standard form at every finite place of `E⁺`
 and have one signature `(p, n − p)` at every real place: two such spaces with the same `p` are isometric, an isometry
 `a` carries the unitary group `U(J′)` over `E⁺` onto `U(J)` by conjugation, and the second sentence of (a) writes this
 conjugation in `G(s)` through `θ_V` and `θ_{V′}`.
@@ -802,6 +822,15 @@ conjugation in `G(s)` through `θ_V` and `θ_{V′}`.
 [ShortProof], `Lib/Adelic/Landherr.lean` (`New.Space.landherr`, `New.Space.exists_x_eq_and_ratEmbed_conj_eq`,
 `New.Core.exists_form_eq_one`, `New.Core.exists_rat_frame_of_adelic`, `New.exists_sq_add_sq_quadraticAlgebra`,
 `New.U.hasse_principle_coboundary`)
+
+**Checks.**
+
+- (a) applies to `E = ℚ(i)`, which contains no primitive seventh root of unity. Take `n = 1` and `s = (1)`. Then
+  `V = (1, 1)` and `V′ = (2, (1 + i)⁻¹)`, with `(1 + i)⁻¹` read in `𝔸`, are spaces with adelic frames of signs `s`,
+  as `2 = (1 − i)(1 + i)`; and `a = 1 + i`, `g = 1` satisfy `a*Ja = J′` and `x′ = a⁻¹xg`.
+- Over `E = ℚ(i)` with `n = 1`, no `x` makes `(3, x)` a space with an adelic frame: at the place `3` of `ℚ`, which
+  is inert in `E`, the frame condition asks that `3⁻¹` be a norm from `ℚ_3(i)`, and norms from this unramified
+  extension have even valuation. So (a) does not say that `⟨1⟩` and `⟨3⟩` are isometric over `ℚ(i)`; they are not.
 
 ### 3.4 Witt's theorem over the integral finite adeles
 
@@ -1391,9 +1420,17 @@ Let `E` be a CM field and `V` a space with an adelic frame of signs `(1, …, 1)
   representation used on forms is `ρ(z) = ρ_{κ,e}(z̄)` on `U(n)^Φ`, as in
   IntegralRepresentationsOfGeneralLinearGroups §2.4, `z̄` the entrywise complex conjugate (`= (z^T)⁻¹` on `U(n)`); the
   hermitian form is invariant under `ρ` (IntegralRepresentationsOfGeneralLinearGroups §2.3 (c)). `U(J)(E⁺)` acts on `W` through `γ ↦ ρ((x⁻¹γx)_∞)`.
-- An *algebraic modular form of weight `(κ, e)`* on `V` is a function `φ : G_f → W` with `φ(γ_f g) = ρ(γ_∞)φ(g)` for
-  every `γ ∈ Γ_V` with components `γ_∞`, `γ_f`, and every `g ∈ G_f`, whose stabiliser under right translation is open. `G_f` acts by right translation; for a level `K` and a character `χ` of `K`, the forms of level
-  `(K, χ)` are those with `φ(gk) = χ(k)φ(g)`.
+- An *algebraic modular form of weight `(κ, e)`* on `V` is an element of the directed union
+  over compact open levels of Gross's rational coefficient model of AutomorphicFormsOnReductiveGroups
+  §7.4, taken over `ℂ` for `U(J)` over `E⁺`. Read the finite adelic points in `G_f` through the
+  frame and use the coefficient action `γ ↦ ρ((x⁻¹γx)_∞)`. At compact open level `K` the
+  model gives the functions with `φ(γ_f g) = ρ(γ_∞)φ(g)` and `φ(gk) = φ(g)`. The directed
+  union is the smooth carrier for right translation, so each vector has open right stabiliser.
+  For an open subgroup `K` and a character `χ` of `K`, the *forms of level `(K, χ)`*
+  are the vectors in this smooth carrier satisfying `φ(gk) = χ(k)φ(g)`. A nonzero such
+  vector has right stabiliser intersecting `K` in `ker χ`, so `ker χ` is open and contains a
+  compact open subgroup fixing the vector. When `ker χ` is non-open the space is zero.
+  Write *forms of level `K`* for the case `χ = 1`.
 - For `l = (l_τ)`, `l_τ ∈ ℤ^n`, the *highest vector* `v⁺_l ∈ W` is the evaluation vector `ev_y` of
   IntegralRepresentationsOfGeneralLinearGroups §1.1 (e) at the array `y` with entry `1` in row `i` of block `τ` and
   column `#{j : l_{τ,j} > l_{τ,i}}`, and `0` elsewhere: a highest weight vector of `ρ_{κ,e}` for the order of the
@@ -1409,11 +1446,7 @@ Let `E` be a CM field and `V` a space with an adelic frame of signs `(1, …, 1)
   elements of `K₀` trivial at `S`, and at every split place `w` with `w, w̄ ∉ S` fixed by `ι_w(GL_n(𝒪_w))` and an
   eigenvector of every `T_{w,j}`.
 
-At a fixed level these are the forms of Gross's rational model of AutomorphicFormsOnReductiveGroups §7.4
-(`F(γg) = ρ(γ)F(g)`, `F(gu) = F(g)`) for the unitary group of `(E^n, h_J)` over `E⁺`, its finite adelic points read in
-`G_f` through the frame, with complex coefficients and the coefficient representation `γ ↦ ρ((x⁻¹γx)_∞)` of
-`U(J)(E⁺)`; a form above is a function of that model for some open subgroup of `G_f` as the group of the `u`. This
-coefficient representation is, at each `τ`, the algebraic representation of highest weight `μ_τ` read through the
+This coefficient representation is, at each `τ`, the algebraic representation of highest weight `μ_τ` read through the
 conjugate embedding `x ↦ Φ_τ(x̄)`; on `U(J)` it is isomorphic to the contragredient of the one read through `Φ_τ`. So
 in the automorphic realisation of AutomorphicFormsOnReductiveGroups §7.5, where the component at infinity is the dual
 of the (irreducible) coefficient representation, the component at `τ` has highest weight `μ_τ` read through `Φ_τ`.
@@ -1423,6 +1456,10 @@ of the (irreducible) coefficient representation, the component at `τ` has highe
 after extension of scalars to `ℂ_p`, with the module `S(K, W_ι)` of §7.4 for the definite unitary group `U(1_n)` over
 `E⁺` with its `p`-adic coefficient action, the Hecke operators corresponding to those of §7.4 (8.6 (a)); and with all
 signs `+1`, 8.5 realises the forms as automorphic forms on `U(1_n)` (6.4, In standard terms).
+
+*Needs:* 3.1, 3.9; AutomorphicFormsOnReductiveGroups §§7.4–7.5 (Gross’s coefficient model and automorphic
+realization); IntegralRepresentationsOfGeneralLinearGroups §§1.1, 2.1, 2.3–2.4 (coefficient representation,
+form and highest vector).
 
 [ShortProof], `Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean` (`New.SmoothForm`, `New.Space.weightRep`,
 `New.AlgForm`, `New.algFormRep`, `New.algFormCoeff`, `New.ofAlgForm`, `New.IsHCParam`, `New.hcParameter`);
@@ -1469,16 +1506,23 @@ IntegralRepresentationsOfGeneralLinearGroups §2.4 (c), (d) (Schur orthogonality
 of the finite stabilisers (AutomorphicFormsOnReductiveGroups §7.5, `S(J, M) ≅ ⊕_i M^{Γ_i}`): here finiteness at every
 open level with a character, an invariant positive definite form, and spanning by Hecke eigenforms.
 
-*Method of the formal proof:* (a) a form is determined by its values at representatives of the finitely many classes,
-each in the invariants of a finite stabiliser. (b) the class integral of the invariant inner product of `W` (6.2 (a)).
+*Method of the formal proof:* (a) evaluate at representatives of the finitely many double cosets.
+At a representative `g` the allowed values are vectors on which each `γ ∈ Γ ∩ gKg⁻¹` acts
+by `χ(g⁻¹γg)`. (b) use the class integral of the invariant inner product of `W` (6.2 (a)).
 (c) an element of `K₀` outside `H` has some component `g_w ≠ 1`, an open condition, and `K₀ ∖ H` is compact, so
 finitely many places `w` suffice and form an `S`; for a minimal `S`, the splitting `g = ab` of 3.2 (b) along `{w, w̄}`
 shows that `w, w̄ ∉ S` when `K₀,w ⊂ H`; the second sentence follows, as `K₀,w` is trivial at `S` when `w, w̄ ∉ S`.
 (d) the Hecke operators at split places off `S` commute and are normal for the form of (b), the adjoint of `T_{w,j}`
 being `T_{w̄,j}`, the operator of the inverse double coset (WeilRepresentationsOnBanachSpacesOfData §9.2 (a)); so `M`
 is spanned by joint eigenvectors (WeilRepresentationsOnBanachSpacesOfData §9.2 (b)), which are Hecke eigenforms off
-`S`. For the class-set inner product, the adjointness of the operators of `KgK` and `Kg⁻¹K` is also the Hecke-adjoint
-clause of DiscreteSeriesCoefficientsAndAutomorphicMetrics §7.5a.
+`S`.
+
+*Proof route:* for (b), use the finite stabiliser decomposition of AutomorphicFormsOnReductiveGroups
+§7.5 for the compact open level spaces of 6.1. If `ker χ` is open, choose a compact open
+subgroup `H ⊆ ker χ` and impose the `χ` covariance on the finite-dimensional space
+of forms fixed by `H`. Every form of level `(K, χ)` is fixed by `H`. For non-open kernel,
+§6.1 gives the zero space. In (d), the adjointness of `KgK` and `Kg⁻¹K` for the class-set
+inner product also follows from DiscreteSeriesCoefficientsAndAutomorphicMetrics §7.5a.
 
 (a) Let `G` be a topological group, `Γ → G` an injective homomorphism, `K ⊂ G` a subgroup with `(Γ, K)` of finite type,
 `χ` a character of `K` that is trivial on a neighbourhood of `1`, and `ρ` a representation of `Γ` on a
@@ -1501,8 +1545,8 @@ every `j`. Then `M` is spanned by Hecke eigenforms off `S` (6.1) lying in `M`.
 When all stabilisers `Γ ∩ gKg⁻¹` are trivial, the dimension in (a) is `#(Γ\G/K)·dim W`; for adelic groups this is
 DiscreteSeriesCoefficientsAndAutomorphicMetrics §7.5c.
 
-*Needs:* 1.4, 1.5, 3.1, 3.2, 4.4, 6.1, 6.2; DiscreteSeriesCoefficientsAndAutomorphicMetrics §7.5c (dimension for
-trivial stabilisers); WeilRepresentationsOnBanachSpacesOfData §9.2 (a), (b) (adjoints and commutation of the Hecke
+*Needs:* 1.4, 1.5, 3.1, 3.2, 4.4, 6.1, 6.2; AutomorphicFormsOnReductiveGroups §7.5 (finite stabilisers);
+DiscreteSeriesCoefficientsAndAutomorphicMetrics §7.5c (dimension for trivial stabilisers); WeilRepresentationsOnBanachSpacesOfData §9.2 (a), (b) (adjoints and commutation of the Hecke
 operators at split places, joint eigenvectors).
 
 [ShortProof], `Lib/Adelic/AutomorphicForms/HeckeEigenforms.lean` (`New.deltaForm`, `New.freeLevelEquiv`,
@@ -1977,8 +2021,9 @@ the roots, so that (a) holds with a constant `c` that does not see the signs: th
 matched by 7.9, which needs the product of the signs to be one, available because the number of infinite places is
 even, and by Landherr's theorem (3.3).
 
-Let `E` be a CM field with the 5040 condition and an even number `f` of infinite places, `n ≥ 2`, and `φ` a test function on
-`G_f`.
+Let `E` be a CM field with an even number `f` of infinite places, `n ≥ 2`, and `φ` a test function on `G_f`. No root of
+unity in `E` is assumed: the method uses no statement under the 5040 condition, Landherr's theorem (3.3 (a)) and the
+change of signs (7.9) being stated for every CM field.
 
 (a) Let `R` be an irreducible monic polynomial over `E` all of whose complex roots under every `Φ_w` lie on the unit
 circle, numbered `z_{w,1}, …, z_{w,n}`, and `B ≥ 13n³`. There is `c ∈ ℂ` such that for every sign vector `s`, every space
@@ -2090,10 +2135,10 @@ level `K′` of 7.12 (b) at `v`, the element `(t⁺)^{m+1} ∗ (h′)^{l+1}` of 
 simple zero at `v` on its support (7.12 (c), 7.11 (c)); 7.10 (b) compares its traces for `V` and `V′`, the spaces of
 level `K′` being finite-dimensional (5.4 (e)), and 7.12 (b) passes back to `K`.
 
-Let `E` be a CM field with the 5040 condition and an even number of infinite places, `n ≥ 2`, `V`, `V′` spaces with
-adelic frames of signs `s`, `s′`, and `l` with each `l_w` of gap `500n³ + 10n⁵` for `s` and for `s′`. Let `K` be a
-level, `w` a split place and `h ∈ ℋ(G_f, K)` cuspidal at `w`. Then `π(h)` has the same trace on `𝒜(V, l, K)` and on
-`𝒜(V′, l, K)`.
+Let `E` be a CM field with an even number of infinite places, `n ≥ 2`, `V`, `V′` spaces with adelic frames of signs
+`s`, `s′`, and `l` with each `l_w` of gap `500n³ + 10n⁵` for `s` and for `s′`. Let `K` be a level, `w` a split place
+and `h ∈ ℋ(G_f, K)` cuspidal at `w`. Then `π(h)` has the same trace on `𝒜(V, l, K)` and on `𝒜(V′, l, K)`. As in 7.10,
+no root of unity in `E` is assumed.
 
 The formal proof states it for an `a ∈ 𝔄(G_f, K)` with `a ⋆ 1_K = h` (1.4 (b)), acting on the two spaces as `π(h)`.
 
@@ -2579,6 +2624,12 @@ single `Π`, nor for all of `ℋ(G_f, K)`.
 globalization and actual discrete occurrences).
 
 ## Results taken from other roadmaps
+
+- Quotient measures and Weil integration (1.1): AnalyticNumberTheoryPartII §5.3k and AdelicAlgebraicGroups §2.3.
+- The double-coset action on invariants and its convolution model (1.4, 8.4): AutomorphicFormsOnReductiveGroups §0.6
+  and SmoothRepresentationsOfLocalGroups §SR.1.2. Use the stated inversion convention for the right action.
+- Gross's algebraic modular forms, their finite stabiliser decomposition and their automorphic realization (6.1, 6.3, 8.6):
+  AutomorphicFormsOnReductiveGroups §§7.4–7.5.
 
 - Witt's extension theorem over a field with involution, in the matrix form used (left invertible `X, Y` with
   `X*JX = Y*JY` satisfy `gX = Y` with `g ∈ U(J)`): HermitianFormsAndLattices §1.1 (b).
