@@ -1,0 +1,7 @@
+[[section]]
+key = "JacobianChallenge.F"
+from_fp = "94c7567e8c4b"
+to_fp = "26dd6279bea2"
+fp_rule = 1
+kind = "strengthened"
+note = "F.4 adds contravariant pullback on Jacobians and coherence for identity and successive field extensions."
