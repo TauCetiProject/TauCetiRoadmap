@@ -519,7 +519,7 @@ Let `φ_n(x) = (1 + ix)^n/(1 − ix)^{n+1}`, `n ∈ ℤ` (King (4.328)–(4.344)
   Schwartz `f, g`, `∫ T f · g = ∫ f · R T R g` with `R` the reflection, since both are the value at
   `0` of the continuous function `T f ∗ R g = f ∗ T(R g)`; so `T` is bounded on Schwartz functions
   in the `L^{p'}` norm with the same constant, and the Riesz–Thorin theorem of Tau Ceti (module
-  `Normed/Interpolation/ComplexMethod/RieszThorin`, at `θ = 1/2`) gives
+  `MeasureTheory/Integral/RieszThorin/Bochner`, at `θ = 1/2`) gives
   `‖T f‖₂ ≤ ‖T‖ ‖f‖₂`. With a real Gaussian `γ` and real Schwartz `φ`,
   `T(φ ∗ γ) = (T φ) ∗ γ = φ ∗ T γ`, and `TauCeti.coeFn_fourier_convolutionLp` turns this into
   `𝓕(T φ) 𝓕 γ = 𝓕 φ 𝓕(T γ)`, which extends to complex `φ` by linearity; so
@@ -535,7 +535,7 @@ Let `φ_n(x) = (1 + ix)^n/(1 − ix)^{n+1}`, `n ∈ ℤ` (King (4.328)–(4.344)
   one line from the theorem.
 
 *Needs:* 1.3, 1.4; Mathlib's `𝓕` on `L²` and Bochner integrals in `Lᵖ`; Tau Ceti
-`Fourier/L2Multiplier/Basic` and `Normed/Interpolation/ComplexMethod/RieszThorin`.
+`Fourier/L2Multiplier/Basic` and `MeasureTheory/Integral/RieszThorin/Bochner`.
 
 **Checks.**
 
@@ -689,7 +689,7 @@ route here uses them.
   half-plane Poisson kernel at height `y`.
 - `Fourier/L2Multiplier/Basic`: `TauCeti.coeFn_fourier_convolutionLp`, the transform of the
   convolution of an integrable real kernel with an `L²` function (2.1, 5.1).
-- `Normed/Interpolation/ComplexMethod/RieszThorin`: the Riesz–Thorin theorem for operators on
+- `MeasureTheory/Integral/RieszThorin/Bochner`: the Riesz–Thorin theorem for operators on
   Lebesgue spaces (5.1).
 
 ### From [RealVariableHarmonicAnalysis](../RealVariableHarmonicAnalysis/README.md)
