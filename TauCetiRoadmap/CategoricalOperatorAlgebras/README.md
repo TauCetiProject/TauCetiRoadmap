@@ -688,7 +688,8 @@ for CA2e, the C*-category and dagger monoidal declarations
 `TauCeti.CStarCategory.exists_split_iff`,
 `TauCeti.DaggerMonoidalCategory` and `TauCeti.DaggerTensorFunctor`;
 PivotalSpherical Layers 0–6 and 9, the Frobenius–Schur indicators of
-Layer 8 and the twist of Layer 10; Subfactors 5.1, 6.1–6.4 and 7.1–7.2.
+PivotalSpherical Layer 8 and the twist of PivotalSpherical Layer 10;
+Subfactors §§5.1, 6.1–6.4 and 7.1–7.2.
 
 ## CA3. Q-systems and their bicategorical completion
 
