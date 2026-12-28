@@ -976,7 +976,7 @@ gauge.
 
 ### Dependencies
 
-Layer 1; 4.2 also needs Layer 2; 4.3 needs 3.1, 3.2 and 3.3; 4.4 needs 1.4; Mathlib `BraidedCategory`.
+Layer 1; 4.2 also needs Layer 2; 4.3 needs 3.1, 3.2 and 3.3; 4.4 needs 1.4; 4.5 and 4.8 need 3.1; Mathlib `BraidedCategory`.
 
 ## Layer 5: rigidity
 
