@@ -213,8 +213,7 @@ preprint p. 4). For `b : Y ⟶ Yᘁᘁ`, `doubleDualTrace b := η_ Y Yᘁ ≫ (b
 `a : X ≅ Xᘁᘁ`, `squaredNorm a := doubleDualTrace a.hom ≫ doubleDualTrace (a.inv)ᘁ`. For `X` with
 scalar endomorphisms it does not depend on `a`, `doubleDualTrace a.hom` is a unit when `X` is simple,
 and it equals `leftDim X ≫ rightDim X` for the component of any pivotal structure. For other `X`
-it depends on `a`. Lean: `doubleDualTrace`, `squaredNorm`, `squaredNorm_congr`,
-`squaredNorm_pivotalIsoApp`. *Needs:* Layer 2.
+it depends on `a`. *Needs:* Layer 2.
 
 *In Tau Ceti:* `TauCeti.doubleDualTrace`, `TauCeti.squaredNorm`, `TauCeti.squaredNorm_congr`
 (independence of `a` for scalar endomorphisms), `TauCeti.isIso_doubleDualTrace` (for `X` simple in a
@@ -227,7 +226,7 @@ For a fusion category over `k` (the
 hypotheses of `TauCeti.globalDim_ne_zero` without `[PivotalCategory C]` and without `[CharZero k]`),
 `dim C` is the sum of the squared norms of the simple representatives, for any isomorphisms
 `a_S : S ≅ Sᘁᘁ`, which exist by `TauCeti.nonempty_iso_rightDual_rightDual`, named
-`normGlobalDim C a` ([ENO] Definition 2.2, preprint p. 4; [EGNO] Definition 7.21.3, p. 179); by 6.1 it does not depend on `a`. `normGlobalDim_eq_globalDim`: it equals `TauCeti.globalDim C` for
+`normGlobalDim C a` ([ENO] Definition 2.2, preprint p. 4; [EGNO] Definition 7.21.3, p. 179); by 6.1 it does not depend on `a`. It equals `TauCeti.globalDim C` for
 every pivotal structure, so it is nonzero in characteristic zero when `C` admits a pivotal
 structure, by `TauCeti.globalDim_ne_zero`. The general case is 6.9. *Needs:* 6.1.
 
@@ -918,10 +917,7 @@ Frobenius–Schur exponent are treated in
 
 *In Tau Ceti:* the case `h = 𝟙` of step 2, `dim I V = dim C · dim V`, is
 `CategoryTheory.Center.leftDim_induction_obj_f` and `CategoryTheory.Center.rightDim_induction_obj_f`.
-The indicators with coefficients in an object of the centre are
-`CategoryTheory.Center.frobeniusSchurIndicator`, which at the unit object is `ν_n(V)`
-(`CategoryTheory.Center.frobeniusSchurIndicator_unit`). The two formulas of this section are not
-included.
+The two formulas of this section are not included.
 
 **Checks.** For `Vec^ω_G` with `G` finite cyclic, a simple object of the centre over `δ_g` is a
 function `β : G → kˣ` with `β(hl) = β(h) β(l) ω(h,g,l) / (ω(g,h,l) ω(h,l,g))`. With the pivotal
