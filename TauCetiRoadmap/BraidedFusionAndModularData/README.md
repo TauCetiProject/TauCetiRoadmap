@@ -546,5 +546,3 @@ Proposition 8.14.2, Corollary 8.14.4 and Proposition 8.20.12.
 
 - [GN] S. Gelaki and D. Nikshych, *Nilpotent fusion categories*,
   arXiv:math/0610726v2, §§4, 6.1–6.2.
-
-

@@ -303,5 +303,3 @@ theorem projective_action [DecidableEq (SimpleClasses C)]
   sorry
 
 end TauCetiRoadmap.BraidedFusionAndModularData.GeneralField
-
-
