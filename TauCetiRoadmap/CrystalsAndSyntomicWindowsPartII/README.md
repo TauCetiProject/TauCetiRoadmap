@@ -772,8 +772,8 @@ Route (complete).
 - `𝔾_m`: `V = id` (ShimuraCompactifications §6.18), and `v^[p] = v^p = Frob_*(v)` (2.3(e)).
 - `𝔾_a`: `V = 0` and `v^[p] = 0` (2.3, Checks).
 - An elliptic curve `E` over `𝔽_p`: `V^*` is nonzero on `ω` for `E` ordinary and zero for `E`
-  supersingular (ShimuraCompactifications §6.18, Checks), so the `p`-power of a nonzero tangent vector
-  is nonzero exactly when `E` is ordinary.
+  supersingular (ShimuraCompactifications §6.18, Checks), so over a field `R` the `p`-power of a nonzero
+  tangent vector is nonzero exactly when `E` is ordinary.
 - The Frobenius twist is needed: for `𝔾_m` over `𝔽_p[T]` and `v = T`, `v^[p] = T^p = Frob_*(dV v)`,
   while `dV(v) = T`; the untwisted identity `v^[p] = dV(v)` is false, and is not even semilinear in the
   same way.
