@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric
+public import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Basic
 public import TauCeti.Analysis.Analytic.Binomial
 public import TauCeti.Analysis.Contour.Residue.Basic
 

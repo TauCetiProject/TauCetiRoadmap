@@ -2,28 +2,33 @@
 Copyright (c) 2026 Kim Morrison. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.MeasureTheory.VectorMeasure.Integral
 import TauCeti.Analysis.Normed.Module.ApproximationProperty.Basic
-import TauCeti.Analysis.Normed.Module.BanachMazur
 import TauCeti.Analysis.Normed.Module.Complexification
 import TauCeti.Analysis.Normed.Module.TensorProduct.Completion
 import TauCeti.Analysis.Normed.Operator.AbsolutelySumming.Basic
 import TauCeti.Analysis.Normed.Operator.DunfordPettis.Basic
+import TauCeti.MeasureTheory.Function.Lp.Dual
 
 /-!
 # Banach space theory: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
-theorems against the pinned Mathlib and Tau Ceti, each admitted with `sorry`, together with the
-two definitions needed to state the cotype-2 summing bound: the Rademacher second moment and
-Rademacher cotype.
+theorems against the pinned Mathlib and Tau Ceti, each admitted with `sorry` except where noted,
+together with the two definitions needed to state the cotype-2 summing bound: the Rademacher
+second moment and Rademacher cotype.
 
 Headline theorems of the README that the pinned Tau Ceti already proves are consumed, not
 restated; the README names the declarations that realise them on its *In Tau Ceti:* lines.
 They include Eberlein–Šmulian, Milman–Pettis, Krein–Šmulian, Bishop–Phelps, James's basis
 criterion, Grothendieck's compact-operator characterization of the approximation property,
-Pietsch domination and factorization, Grothendieck's inequality, local reflexivity and the
-Dunford–Pettis sequence criterion.
+Pietsch domination and factorization, Grothendieck's inequality, local reflexivity, the
+Dunford–Pettis sequence criterion, John's distance bound and the Kadec–Snobar and Garling–Gordon
+projection theorems. The σ-finite `L¹`–`L∞` duality, which SmoothRepresentationsOfLocalGroupsPartII
+consumes as `exists_lpInftyDualEquiv`, is stated and proved from the pinned
+`MeasureTheory.Lp.dualEquiv`.
 
 Headline theorems not statable at the pins, and what each lacks:
 
@@ -167,11 +172,14 @@ theorem exists_unique_vectorMeasure_regular {K : Type*} [TopologicalSpace K] [Co
   sorry
 
 /-- σ-finite `L¹`–`L∞` duality (B5, §5.6): for σ-finite `μ` the bilinear integral pairing, without
-conjugation, is a linear isometric equivalence of the native `L∞(μ)` onto the dual of `L¹(μ)`. -/
+conjugation, is a linear isometric equivalence of the native `L∞(μ)` onto the dual of `L¹(μ)`.
+Proved from Tau Ceti's `MeasureTheory.Lp.dualEquiv` at `p = ∞`, `q = 1`. -/
 theorem exists_lpInftyDualEquiv (μ : Measure X) [SigmaFinite μ] :
     ∃ e : Lp 𝕜 ∞ μ ≃ₗᵢ[𝕜] StrongDual 𝕜 (Lp 𝕜 1 μ),
-      ∀ (g : Lp 𝕜 ∞ μ) (f : Lp 𝕜 1 μ), e g f = ∫ x, f x * g x ∂μ := by
-  sorry
+      ∀ (g : Lp 𝕜 ∞ μ) (f : Lp 𝕜 1 μ), e g f = ∫ x, f x * g x ∂μ :=
+  ⟨MeasureTheory.Lp.dualEquiv 𝕜 μ ∞ 1 ENNReal.one_ne_top, fun g f ↦ by
+    rw [MeasureTheory.Lp.dualEquiv_apply]
+    exact integral_congr_ae (Eventually.of_forall fun x ↦ mul_comm _ _)⟩
 
 /-- `Lᵖ`–`Lᑫ` duality (B5, §5.6): for `1 < p < ∞`, conjugate `q` and an arbitrary measure `μ`, the
 bilinear integral pairing is a linear isometric equivalence of `L^q(μ)` onto the dual of
@@ -248,30 +256,6 @@ theorem summingENorm_one_le_of_lp_one {X : Type*} [MeasurableSpace X] (μ : Meas
   sorry
 
 /-! ## B7. Local theory and Euclidean sections -/
-
-/-- John's distance bound (B7, §7.2): an `n`-dimensional normed space over `ℝ` or `ℂ` is at
-Banach–Mazur distance at most `√n` from `ℓ₂ⁿ`. -/
-theorem banachMazurDist_euclideanSpace_le_sqrt [FiniteDimensional 𝕜 E] (n : ℕ)
-    (hn : Module.finrank 𝕜 E = n) :
-    TauCeti.banachMazurDist 𝕜 E (EuclideanSpace 𝕜 (Fin n)) ≤ Real.sqrt n := by
-  sorry
-
-/-- Kadec–Snobar (B7, §7.2): every `n`-dimensional subspace of a normed space over `ℝ` or `ℂ` is
-the range of a projection of norm at most `√n`. -/
-theorem kadec_snobar (F : Submodule 𝕜 E) [FiniteDimensional 𝕜 F] :
-    ∃ P : E →L[𝕜] E, LinearMap.range P.toLinearMap = F ∧ (∀ x ∈ F, P x = x) ∧
-      ‖P‖ ≤ Real.sqrt (Module.finrank 𝕜 F) := by
-  sorry
-
-/-- Garling–Gordon (B7, §7.2): for every `ε > 0`, a closed subspace `M` of finite codimension `n`
-of a normed space over `ℝ` or `ℂ` is the kernel of a projection of norm at most `√n + ε`
-(Garling–Gordon 1971; Pietsch, *Eigenvalues and s-Numbers*, 1987, 1.7.17), by John's
-decomposition on the dual of the quotient. -/
-theorem garling_gordon (M : Submodule 𝕜 E) (hM : IsClosed (M : Set E))
-    [FiniteDimensional 𝕜 (E ⧸ M)] {ε : ℝ} (hε : 0 < ε) :
-    ∃ P : E →L[𝕜] E, P.comp P = P ∧ LinearMap.ker P.toLinearMap = M ∧
-      ‖P‖ ≤ Real.sqrt (Module.finrank 𝕜 (E ⧸ M)) + ε := by
-  sorry
 
 /-- Dvoretzky's theorem, quantitative form (B7, §7.3): for every `k` and `ε > 0` there is `N` such
 that every real normed space of dimension at least `N` contains a `k`-dimensional subspace

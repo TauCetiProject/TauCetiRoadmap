@@ -9,7 +9,7 @@ the error fall as the number of hidden units grows? The activation is an arbitra
 unless a statement says otherwise, and approximation on compact sets is uniform approximation of
 a function continuous on that set.
 
-Four theorems are the headlines.
+Five theorems are the headlines.
 
 - *The theorem of Leshno, Lin, Pinkus and Schocken.* For a continuous activation `σ` and a
   nonzero real inner product space, the functions computed by one-hidden-layer networks are dense
@@ -19,6 +19,12 @@ Four theorems are the headlines.
 - *Hornik's theorem.* Every continuous, bounded, nonconstant activation is universal, on every
   real inner product space. Cybenko's continuous sigmoidal activations are the special case of
   functions tending to `0` at `−∞` and to `1` at `+∞`.
+- *The theorem of Vostrecov and Kreines.* On a finite-dimensional real inner product space, the
+  linear combinations of ridge functions `x ↦ h(⟪a, x⟫)`, with `h` continuous and the direction
+  `a` in a fixed set `Ω`, are dense on compact sets if and only if no nonzero homogeneous
+  polynomial vanishes on `Ω`. Finitely many directions never suffice in dimension at least two;
+  in dimension two, directions on infinitely many distinct lines do. This is the density question
+  for the ridge functions from which the networks are built, with their directions restricted.
 - *Maurey's lemma.* In a real inner product space, if `f` is a convex combination of points of
   norm at most `b`, then for every `k ≥ 1` the average of some `k` of these points, repetitions
   allowed, is within squared distance `(b² − ‖f‖²)/k` of `f`.
@@ -30,27 +36,29 @@ Four theorems are the headlines.
   most `(2rC)²/m`.
 
 The density theorems rest on the Stone–Weierstrass and Weierstrass approximation theorems and on
-convolution with smooth bump functions, all in Mathlib; Barron's theorem rests on Mathlib's
-Fourier inversion theorem and on `L²(μ)` as an inner product space. Tau Ceti's neuromanifold
-library (the roadmap Neuromanifolds) has realization maps for multilayer
-perceptrons and leaves approximation aside; the network of this roadmap agrees with its
-two-layer case.
+convolution with smooth bump functions, and the criterion for prescribed directions also on linear
+duality for homogeneous polynomials and on integration by parts, all in Mathlib; Barron's theorem
+rests on Mathlib's Fourier inversion theorem and on `L²(μ)` as an inner product space. Tau Ceti's
+neuromanifold library (the roadmap Neuromanifolds) has realization maps for multilayer perceptrons
+and leaves approximation aside; the network of this roadmap agrees with its two-layer case.
 
 Layer 1 below defines networks and density on compact sets, and shows that polynomial
-activations are not universal. Layer 2 proves that sums of ridge functions `h(⟪a, x⟫)` are dense
-and reduces density for networks to the case of one variable. Layer 3 proves the univariate case
-by smoothing and differentiation, and with Layer 2 the theorem of Leshno, Lin, Pinkus and
-Schocken and Hornik's theorem. Layer 4 proves Maurey's lemma and Barron's theorem; it uses only
-the network object of Layer 1.
+activations are not universal. Layer 2 proves that sums of ridge functions `h(⟪a, x⟫)` are dense,
+reduces density for networks to the case of one variable, and characterizes the sets of
+directions `a` for which the ridge functions with those directions are still dense. Layer 3
+proves the univariate case by smoothing and differentiation, and with Layer 2 the theorem of
+Leshno, Lin, Pinkus and Schocken and Hornik's theorem. Layer 4 proves Maurey's lemma and Barron's
+theorem; it uses only the network object of Layer 1.
 
 ## Conventions
 
-- **Inputs.** `E` is a real inner product space with inner product `⟪x, y⟫`. Layers 1 to 3 and
-  Maurey's lemma need nothing more; Barron's theorem (4.4, 4.5) assumes `E` finite-dimensional,
-  with its Borel σ-algebra and Mathlib's volume, so that the Fourier transform is defined. On `ℝ`
-  the inner product is `⟪w, t⟫ = w t`, so a network on `ℝ` computes `∑ᵢ cᵢ σ(wᵢ t + bᵢ) + c₀`.
-  The trivial space `E = {0}` is allowed wherever no hypothesis excludes it; the statements that
-  exclude it say so.
+- **Inputs.** `E` is a real inner product space with inner product `⟪x, y⟫`. Layers 1 to 3,
+  except 2.3, and Maurey's lemma need nothing more. Ridge functions with prescribed directions
+  (2.3) assume `E` finite-dimensional, through an orthonormal basis indexed by a finite type, and
+  so does Barron's theorem (4.4, 4.5), with its Borel σ-algebra and Mathlib's volume, so that the
+  Fourier transform is defined. On `ℝ` the inner product is `⟪w, t⟫ = w t`, so a network on `ℝ`
+  computes `∑ᵢ cᵢ σ(wᵢ t + bᵢ) + c₀`. The trivial space `E = {0}` is allowed wherever no
+  hypothesis excludes it; the statements that exclude it say so.
 - **Activations.** An activation is any function `σ : ℝ → ℝ`. It is a *polynomial function* when
   `σ t = p(t)` for all real `t` and some real polynomial `p`. Agreeing with a polynomial on an
   interval, or on each of finitely many intervals, does not make `σ` a polynomial function: ReLU
@@ -167,7 +175,8 @@ A ridge function on `E` is a function `x ↦ h(⟪a, x⟫)` with `a ∈ E` and `
 Prove `denseOnCompacts_span_ridge`: the linear span of the ridge functions is dense on compact
 sets of every real inner product space (Pinkus, Theorem 3.2, p. 155, for `ℝⁿ` and a set of
 directions; this is its case where every direction is allowed, and Pinkus notes on p. 154 that the
-exponentials `e^(⟪a, x⟫)` already form a dense set of ridge functions).
+exponentials `e^(⟪a, x⟫)` already form a dense set of ridge functions). The case of a general set
+of directions, in finite dimension, is 2.3, whose route uses 2.1.
 
 Route: the span of the exponentials `x ↦ exp⟪a, x⟫` consists of ridge functions, contains the
 constants (`a = 0`), is closed under products (`exp⟪a, x⟫ · exp⟪b, x⟫ = exp⟪a + b, x⟫`) and
@@ -206,16 +215,208 @@ ridge terms. Substituting `t = ⟪aᵢ, x⟫` gives the unit `σ(⟪wᵢⱼ aᵢ
 *Needs:* 1.1, 1.2, 2.1; Mathlib `IsCompact.exists_bound_of_continuousOn`. (Proved here, following
 the cited proof.)
 
+### 2.3 Ridge functions with prescribed directions
+
+Throughout this subsection `E` is finite-dimensional, `u` is an orthonormal basis of `E` indexed
+by a finite type `ι` (Mathlib `stdOrthonormalBasis` gives one), and a polynomial on `E` is a
+polynomial `q : MvPolynomial ι ℝ` in the coordinates `xᵢ = ⟪u i, x⟫`, with value
+`q(x) = MvPolynomial.eval (fun i => ⟪u i, x⟫) q`.
+
+Define `ridgeSpan Ω`, for a set `Ω ⊆ E` of directions, as the linear span of the functions
+`x ↦ h(⟪a, x⟫)` with `a ∈ Ω` and `h : ℝ → ℝ` continuous; this definition needs no finite
+dimension, and `ridgeSpan Set.univ` is the span of 2.1. Prove:
+
+- `ridgeSpan` is monotone in `Ω`; it contains the constant functions if and only if `Ω` is
+  nonempty; and `ridgeSpan (Ω₁ ∪ Ω₂)` is the sum of `ridgeSpan Ω₁` and `ridgeSpan Ω₂`.
+- If every point of `Ω'` is a real multiple of a point of `Ω`, then `ridgeSpan Ω'` is contained
+  in `ridgeSpan Ω`, since `h(⟪λa, x⟫) = (t ↦ h(λt))(⟪a, x⟫)`. So `ridgeSpan Ω` depends only on the
+  set `L(Ω) = {λa : a ∈ Ω, λ ∈ ℝ}` (*Ridge Functions*, p. 36), which is `{0}` for `Ω = {0}` and
+  empty for `Ω = ∅`.
+
+Define `NoHomogeneousVanishingOn u Ω`: every homogeneous polynomial `q` on `E`, of any degree,
+with `q(a) = 0` for all `a ∈ Ω` is the zero polynomial. Prove:
+
+- It is independent of `u`: the coordinates for another orthonormal basis are linear forms in the
+  coordinates for `u`, and substituting them is an invertible linear map of polynomials that
+  preserves homogeneity and degree (Mathlib `MvPolynomial.IsHomogeneous.aeval`).
+- It is monotone: it passes from `Ω` to every superset. It implies that `Ω` is nonempty (take
+  `q = 1`, of degree `0`).
+- It depends only on `L(Ω)`, since `q(λa) = λ^m q(a)` for `q` homogeneous of degree `m`. It is
+  equivalent to: no nonzero polynomial, homogeneous or not, vanishes on `L(Ω)`,
+  because such a polynomial vanishes there if and only if each of its homogeneous components does
+  (*Ridge Functions*, p. 37).
+- It holds for `Ω₁ ∪ Ω₂` if and only if it holds for `Ω₁` or for `Ω₂`: if `q₁` vanishes on `Ω₁`
+  and `q₂` on `Ω₂`, then `q₁q₂` is homogeneous (`MvPolynomial.IsHomogeneous.mul`), nonzero and
+  vanishes on the union (*Ridge Functions*, proof of Proposition 6.3, p. 64).
+
+(Proved here.)
+
+Then prove four theorems.
+
+- `pow_inner_mem_span_pow_inner_iff`: for `m ≥ 0` and `c ∈ E`, the function `x ↦ ⟪c, x⟫^m` lies in
+  the span of the functions `x ↦ ⟪a, x⟫^m`, `a ∈ Ω`, if and only if every homogeneous polynomial
+  of degree `m` that vanishes on `Ω` vanishes at `c` (*Ridge Functions*, Corollary 5.2, p. 38,
+  from Proposition 5.1, p. 37, for `c ≠ 0`; for `c = 0` both sides hold when `m ≥ 1` and both say
+  that `Ω` is nonempty when `m = 0`).
+- `polynomial_mem_span_ridgePolynomial_iff`: for nonzero `E` and `m ≥ 0`, every polynomial on `E`
+  of total degree at most `m` lies in the span of the functions `x ↦ r(⟪a, x⟫)` with `a ∈ Ω` and
+  `r` a real polynomial of degree at most `m` if and only if no nonzero homogeneous polynomial of
+  degree `m` vanishes on `Ω` (*Ridge Functions*, Proposition 5.19, pp. 46–47).
+- `denseOnCompacts_ridgeSpan_iff`, the theorem of Vostrecov and Kreines: `ridgeSpan Ω` is dense
+  on compact sets if and only if `NoHomogeneousVanishingOn u Ω` (*Ridge Functions*, Theorem 6.2,
+  pp. 61–63, for `ℝⁿ`; it is also the theorem that 2.1 cites from Pinkus's Acta Numerica survey,
+  for a set of directions). Its case `Ω = E` is the
+  finite-dimensional case of 2.1, which is an input to the route below and is not proved again.
+- `denseOnCompacts_ridgeSpan_iff_infinite_lines`: if `E` has dimension `2`, then `ridgeSpan Ω` is
+  dense on compact sets if and only if the nonzero points of `Ω` span infinitely many distinct
+  lines `Submodule.span ℝ {a}` (*Ridge Functions*, p. 61, with a reference there to Logan and
+  Shepp).
+
+Route for the first theorem: by `OrthonormalBasis.sum_repr'`, `⟪a, x⟫ = ∑ᵢ aᵢ xᵢ` with
+`aᵢ = ⟪u i, a⟫`, so `x ↦ ⟪a, x⟫^m` is the value of `ℓₐ^m`, `ℓₐ = ∑ᵢ aᵢ Xᵢ`. Evaluation is
+injective on polynomials (`MvPolynomial.funext`), so the statement is one about the
+finite-dimensional space `Hₘ` of homogeneous polynomials of degree `m`
+(`MvPolynomial.homogeneousSubmodule`). On `Hₘ` put `⟨q, p⟩ = ∑ₖ k! qₖ pₖ`, the sum over exponents
+`k` with `|k| = m`, `k! = ∏ᵢ kᵢ!` and `qₖ`, `pₖ` the coefficients; it is positive definite, and it
+is the pairing `q(∂)p` of *Ridge Functions*, (1.4), p. 10. The multinomial theorem
+(`Finset.sum_pow_eq_sum_piAntidiag`) gives `ℓₐ^m = ∑ₖ (m!/k!) aᵏ Xᵏ`, hence
+`⟨q, ℓₐ^m⟩ = m! q(a)` ((1.3) there). A vector of `Hₘ` lies in the span of a set `S` if and only if
+every linear functional vanishing on `S` vanishes at it
+(`Submodule.exists_dual_map_eq_bot_of_notMem`; the quotient is projective over a field,
+`Module.Projective.of_free`), and every linear functional on `Hₘ` is `⟨q, ·⟩` for
+some `q ∈ Hₘ`; with `S = {ℓₐ^m : a ∈ Ω}` this is the statement.
+
+Route for the second theorem: for "if", no nonzero homogeneous polynomial of degree `j ≤ m`
+vanishes on `Ω` either, since its product with the `(m − j)`-th power of a coordinate would be
+one of degree `m`; this is where `E` nonzero is used (*Ridge Functions*, Corollary 5.12, p. 44).
+The duality argument of the first theorem, with `Ω = E` and `MvPolynomial.funext`, shows that the
+powers `ℓₐ^j`, `a ∈ E`, span the homogeneous polynomials of degree `j` (*Ridge Functions*,
+Corollary 5.11, p. 43), and the first theorem puts each `x ↦ ⟪c, x⟫^j` in the span of the
+`x ↦ ⟪a, x⟫^j`, `a ∈ Ω`. A polynomial of total degree at most `m` is the sum of its homogeneous
+components (`MvPolynomial.sum_homogeneousComponent`). For "only if", let `q ≠ 0` be homogeneous
+of degree `m` and vanish on `Ω`. Evaluation is injective on polynomials, so `p ↦ ⟨q, pₘ⟩`, with
+`pₘ` the component of degree `m`, is a linear functional on the values of polynomials of total
+degree at most `m`. It kills every `r(⟪a, x⟫)` with `a ∈ Ω` and `r` of degree at most `m`, whose
+component of degree `m` is a multiple of `ℓₐ^m`, and takes the value `⟨q, q⟩ > 0` at `q`; so `q`
+is not in the span. On `E = {0}` with `Ω = ∅` and `m ≥ 1` the left side fails, since the constant
+`1` is not in the zero span, while the right side holds; hence the hypothesis.
+
+Route for the third theorem. "If": the first theorem gives `x ↦ ⟪c, x⟫^j` in `ridgeSpan Ω` for all
+`c ∈ E` and `j ≥ 0`, so `ridgeSpan Ω` contains `x ↦ p(⟪c, x⟫)` for every real polynomial `p`. On a
+compact `K`, `⟪c, K⟫` lies in an interval `[−R, R]` (`IsCompact.exists_bound_of_continuousOn`), on
+which Weierstrass' theorem (`polynomialFunctions_closure_eq_top`) approximates a continuous `h`
+uniformly by such `p`. So every element of the span of 2.1 is approximable on compact sets by
+elements of `ridgeSpan Ω`, and the first bullet of 1.2 with 2.1 gives density. "Only if"
+(*Ridge Functions*, pp. 62–63, with integration by parts in place of the Fourier transform): let
+`q ≠ 0` be homogeneous of degree `m` and vanish on `Ω`, and let `q(∂)` be the differential operator
+obtained by replacing `Xᵢ` with the derivative along `u i`. Take a normed bump function `φ ≥ 0`
+with `∫ φ = 1` for Lebesgue measure on `E`, equipped for the proof with its Borel σ-algebra, `E`
+being finite-dimensional because of `u` (`ContDiffBump.nonneg_normed`,
+`ContDiffBump.integral_normed`, `measureSpaceOfInnerProductSpace`) and put `ψ = q(∂)φ`, smooth with
+support in that of `φ`. For `a ∈ Ω` and a real polynomial `r`, `m` integrations by parts along the
+`u i` (`integral_bilinear_hasLineDerivAt_right_eq_neg_left_of_integrable`) give
+`∫ r(⟪a, x⟫) ψ(x) dx = (−1)^m q(a) ∫ r^(m)(⟪a, x⟫) φ(x) dx = 0`, because the derivative of
+`x ↦ s(⟪a, x⟫)` along `u i` is `aᵢ s′(⟪a, x⟫)`. Weierstrass' theorem on an interval containing
+`⟪a, supp φ⟫` extends this to every continuous `h` in place of `r`, so `∫ g ψ = 0` for every
+`g ∈ ridgeSpan Ω`. On the other hand `q(∂)` applied to the polynomial function `q` is the constant
+`⟨q, q⟩ > 0`, so `∫ q ψ = (−1)^m ⟨q, q⟩`. Density on the compact support `K` of `φ` would give
+`g ∈ ridgeSpan Ω` with `|q − g| < ε` on `K`, and then `⟨q, q⟩ = |∫ (q − g) ψ| ≤ ε ∫ |ψ|`, false for
+small `ε`.
+
+Route for the fourth theorem: apply the third with an orthonormal basis `(u 0, u 1)`. A homogeneous
+`q` of degree `m ≥ 1` in two variables vanishes at a nonzero `a` if and only if it vanishes on the
+line through `a`, and a nonzero one vanishes on at most `m` lines: dehomogenizing,
+`q(t, 1)` is a polynomial of degree at most `m` with at most `m` roots (`Polynomial.card_roots'`),
+and the line `X₁ = 0` adds one only when `q(t, 1)` has degree less than `m` (*Ridge Functions*,
+Corollary 5.16, p. 45, and Remark 5.17, p. 46). A homogeneous `q` of degree `0` vanishing on `Ω`
+is zero as soon as `Ω` is nonempty. So infinitely many lines give `NoHomogeneousVanishingOn`.
+Conversely, if the nonzero points of `Ω` span the finitely many lines through `a₁, …, a_k`, the
+polynomial `X₁ ∏ⱼ (aⱼ₁ X₀ − aⱼ₀ X₁)`, with `aⱼᵢ = ⟪u i, aⱼ⟫`, is nonzero, homogeneous of degree
+`k + 1` and vanishes on `Ω`, including at `0`.
+
+Two corollaries are proved with the theorems, without Lean names (*Ridge Functions*,
+Propositions 6.3 and 6.4, p. 64):
+
+- `ridgeSpan (Ω₁ ∪ Ω₂)` is dense on compact sets if and only if `ridgeSpan Ω₁` or `ridgeSpan Ω₂`
+  is: the third theorem and the union property of `NoHomogeneousVanishingOn`.
+- If `E` has dimension at least `2` and the points of `Ω` lie on finitely many lines, then
+  `ridgeSpan Ω` is not dense on compact sets: for each line pick a nonzero linear form vanishing on
+  it, which exists in dimension at least `2`, and multiply these forms and one more nonzero linear
+  form, which takes care of `Ω ⊆ {0}`.
+
+**Checks.**
+- On `E = ℝ`, `ridgeSpan Ω` is dense on compact sets exactly when `Ω` contains a nonzero point.
+- On `E = ℝ`, `ridgeSpan {0}` is the set of constants.
+- On `E = ℝ`, the homogeneous polynomial `X₀`, of degree `1`, vanishes on `{0}`, so
+  `NoHomogeneousVanishingOn u {0}` fails.
+- On `E = {0}`, `NoHomogeneousVanishingOn u Ω` holds exactly when `Ω` is nonempty, since every
+  polynomial is a constant.
+- On `E = {0}`, `ridgeSpan ∅ = {0}` is not dense on the compact set `{0}`.
+- On `ℝ²`, the combination of values at the corners `(1, 1) + (−1, −1) − (1, −1) − (−1, 1)`
+  vanishes on every `g(x₀) + h(x₁)` and equals `4` on `x₀x₁`.
+- Hence `x₀x₁` is at uniform distance exactly `1` from `ridgeSpan {e₀, e₁}` on `[−1, 1]²`, the
+  value `1` being attained by `g = h = 0`.
+- The set `{e₀, e₁}` spans `ℝ²`, but the homogeneous polynomial `X₀X₁` vanishes on it: a set of
+  directions that spans `E` need not give density.
+- With `Ω = {e₀, e₁, e₀ + e₁}`, `x₀x₁ = ((x₀ + x₁)² − x₀² − x₁²)/2` lies in `ridgeSpan Ω`.
+- The cubic `X₀X₁(X₀ − X₁)` vanishes at `e₀`, `e₁`, `e₀ + e₁` and takes the value `−2` at
+  `c = (1, 2)`, so by the first theorem `x ↦ ⟪c, x⟫³` is not in the span of the three cubes.
+- On `ℝ³`, the only homogeneous quadratic vanishing at the six directions `eᵢ` and `eᵢ + eⱼ`,
+  `i < j`, is `0`.
+- Hence, by the second theorem, ridge polynomials of degree at most `2` with these six directions
+  give every polynomial on `ℝ³` of degree at most `2`.
+- On `ℝ³`, any five directions fail at degree `2`: five conditions on the six coefficients of a
+  quadratic leave a nonzero solution.
+- If `Ω` is the unit sphere of the hyperplane orthogonal to a unit vector `v`, in dimension at least
+  `2`, the linear form `⟪v, ·⟫`, of degree `1`, vanishes on `Ω`.
+- For that `Ω`, every element of `ridgeSpan Ω` takes the same value at `0` and at `v`, so
+  `x ↦ ⟪v, x⟫` is at uniform distance exactly `1/2` from `ridgeSpan Ω` on `{0, v}`, attained by
+  the constant `1/2`.
+- For nonzero `E`, the whole unit sphere satisfies `NoHomogeneousVanishingOn`: a homogeneous
+  polynomial vanishing on it vanishes on every line through the origin. (For `E = {0}` the sphere
+  is empty and the condition fails.)
+- The polynomial `‖x‖² − 1`, which is not homogeneous, vanishes on the unit sphere, so a version of
+  the condition that drops homogeneity without passing to `L(Ω)` would wrongly exclude it.
+- If `Ω` contains a nonempty open subset `U` of the unit sphere, then `ridgeSpan Ω` is dense on
+  compact sets: a homogeneous `q` vanishing on `U` vanishes on the open cone `{λw : λ > 0, w ∈ U}`,
+  which contains a box with sides of positive length, so `q = 0` by `MvPolynomial.funext_set`.
+- In dimension `2`, the binary forms of degree `m ≥ 1` vanishing at `m` pairwise independent
+  directions form a space of dimension `1`.
+- In dimension `2`, the only binary form of degree `m` vanishing at `m + 1` pairwise independent
+  directions is `0`.
+- In dimension `2`, `Ω = {(1, k) : k ∈ ℕ}` gives density by the fourth theorem.
+- `NoHomogeneousVanishingOn u Set.univ` holds, since a polynomial vanishing at every point is zero
+  (`MvPolynomial.funext`), in agreement with 2.1.
+
+*Needs:* 1.2, 2.1; Mathlib `stdOrthonormalBasis`, `OrthonormalBasis.sum_repr'`,
+`MvPolynomial.homogeneousSubmodule`, `MvPolynomial.IsHomogeneous.mul`,
+`MvPolynomial.IsHomogeneous.aeval`, `MvPolynomial.sum_homogeneousComponent`,
+`MvPolynomial.funext`, `MvPolynomial.funext_set`, `Finset.sum_pow_eq_sum_piAntidiag`,
+`Submodule.exists_dual_map_eq_bot_of_notMem`, `Module.Projective.of_free`, `Submodule.span`,
+`IsCompact.exists_bound_of_continuousOn`, `polynomialFunctions_closure_eq_top`,
+`ContDiffBump.normed`, `ContDiffBump.nonneg_normed`, `ContDiffBump.integral_normed`,
+`measureSpaceOfInnerProductSpace`,
+`integral_bilinear_hasLineDerivAt_right_eq_neg_left_of_integrable`, `Polynomial.card_roots'`.
+(Proved here, following the cited proofs.)
+
 ### Examples
 
 The product `xy` as a sum of two ridge functions; the reduction applied to a univariate
-approximation of `t ↦ t²`.
+approximation of `t ↦ t²`. The two coordinate directions of `ℝ²`, which do not give density, and
+three pairwise independent directions, which give every quadratic but not every cubic.
 
 ### Dependencies
 
 Layer 1 (1.1, 1.2). Mathlib
 `ContinuousMap.exists_mem_subalgebra_near_continuous_of_separatesPoints`, `Real.exp_add`,
-`Submodule.span`, `IsCompact.exists_bound_of_continuousOn`.
+`Submodule.span`, `IsCompact.exists_bound_of_continuousOn`, and for 2.3 `stdOrthonormalBasis`,
+`OrthonormalBasis.sum_repr'`, `MvPolynomial.homogeneousSubmodule`,
+`MvPolynomial.IsHomogeneous.mul`, `MvPolynomial.IsHomogeneous.aeval`,
+`MvPolynomial.sum_homogeneousComponent`, `MvPolynomial.funext`, `MvPolynomial.funext_set`,
+`Finset.sum_pow_eq_sum_piAntidiag`, `Submodule.exists_dual_map_eq_bot_of_notMem`,
+`Module.Projective.of_free`, `polynomialFunctions_closure_eq_top`, `ContDiffBump.normed`,
+`ContDiffBump.nonneg_normed`, `ContDiffBump.integral_normed`, `measureSpaceOfInnerProductSpace`,
+`integral_bilinear_hasLineDerivAt_right_eq_neg_left_of_integrable`, `Polynomial.card_roots'`.
 
 ## Layer 3: the theorem of Leshno, Lin, Pinkus and Schocken
 
@@ -526,9 +727,12 @@ Layer 1 (1.1). Mathlib `convexHull_eq`, `inner_add_left`, `Finset.sum`, `closure
 
 This roadmap owns the one-hidden-layer network object `ShallowNet` with its realization, density
 on compact sets, the failure of density for polynomial activations, the density of ridge
-functions and the reduction to one variable, the theorem of Leshno, Lin, Pinkus and Schocken for
-continuous activations, Hornik's and Cybenko's theorems as its corollaries, Maurey's lemma in both
-forms, the Barron norm, and Barron's `L²` rate for sigmoidal activations.
+functions and the reduction to one variable, the density criterion for ridge functions with
+prescribed directions (Vostrecov–Kreines, Lin–Pinkus) together with the duality between powers of
+linear forms and homogeneous polynomials vanishing on the directions, the theorem of Leshno, Lin,
+Pinkus and Schocken for continuous activations, Hornik's and Cybenko's theorems as its
+corollaries, Maurey's lemma in both forms, the Barron norm, and Barron's `L²` rate for sigmoidal
+activations.
 
 Already in the libraries and therefore not targets:
 
@@ -554,14 +758,22 @@ Boundaries with other roadmaps:
   rates of networks among the subjects beyond its scope; this roadmap does not depend on it.
 - BanachSpaceTheory (on main) has Maurey's finite blocking lemma, a different statement about
   block bases in Banach spaces.
+- GenericDoublePointInterpolation (on main) computes the rank of interpolation by forms at
+  general double points (the Alexander–Hirschowitz theorem) over algebraically closed fields of
+  characteristic zero, with affine and effective forms over every field of characteristic zero; 2.3
+  uses only the real duality between powers of linear forms and forms vanishing at given points,
+  and neither roadmap depends on the other.
 
 Outside the scope: discontinuous activations (the forms of the theorem for locally bounded
 activations that are not almost everywhere polynomials), restricted sets of weights and
 thresholds, simultaneous approximation of derivatives, interpolation, lower bounds on the order of
 approximation, networks with two or more hidden layers and every statement about depth (exact
 representation of piecewise linear functions by ReLU networks, counts of linear pieces, depth
-separation), and the Kolmogorov superposition theorem. No statement here is specific to the ReLU
-activation.
+separation), the Kolmogorov superposition theorem, ridge functions `x ↦ h(Ax)` of several linear
+forms, density of the union of the spaces `ridgeSpan Ωⱼ` over a family of direction sets (Kroó's
+theorem, *Ridge Functions*, Theorem 6.8, p. 67), and the approximation
+of a single function by ridge functions with given directions when they are not dense. No
+statement here is specific to the ReLU activation.
 
 ## Exact supplier contracts
 
@@ -605,6 +817,26 @@ activation.
   (`‖𝓕 f ξ‖ ≤ ∫ ‖f‖`). `Mathlib/Analysis/Fourier/Inversion.lean`:
   `Continuous.fourierInv_fourier_eq` (for continuous integrable `f` with integrable `𝓕 f`,
   `𝓕⁻ (𝓕 f) = f`).
+- For 2.3: `Mathlib/RingTheory/MvPolynomial/Homogeneous.lean`:
+  `MvPolynomial.homogeneousSubmodule`, `MvPolynomial.IsHomogeneous.mul`,
+  `MvPolynomial.IsHomogeneous.aeval` (substituting homogeneous linear forms preserves
+  homogeneity), `MvPolynomial.sum_homogeneousComponent` (a polynomial is the sum of its
+  homogeneous components). `Mathlib/Algebra/MvPolynomial/Funext.lean`: `MvPolynomial.funext` and
+  `MvPolynomial.funext_set` (a real polynomial vanishing everywhere, or on a box with infinite
+  sides, is zero). `Mathlib/Data/Nat/Choose/Multinomial.lean`:
+  `Finset.sum_pow_eq_sum_piAntidiag` (the multinomial theorem).
+  `Mathlib/LinearAlgebra/Dual/Lemmas.lean`: `Submodule.exists_dual_map_eq_bot_of_notMem` (a vector
+  outside a subspace is separated from it by a linear functional, when the quotient is projective,
+  which over a field holds by `Module.Projective.of_free` from
+  `Mathlib/Algebra/Module/Projective.lean`).
+  `Mathlib/Analysis/InnerProductSpace/PiL2.lean`: `stdOrthonormalBasis`,
+  `OrthonormalBasis.sum_repr'`. `Mathlib/Analysis/Calculus/BumpFunction/Normed.lean`:
+  `ContDiffBump.nonneg_normed`, `ContDiffBump.integral_normed`.
+  `Mathlib/MeasureTheory/Measure/Haar/OfBasis.lean`: `measureSpaceOfInnerProductSpace`.
+  `Mathlib/Analysis/Calculus/LineDeriv/IntegrationByParts.lean`:
+  `integral_bilinear_hasLineDerivAt_right_eq_neg_left_of_integrable` (integration by parts along
+  a direction). `Mathlib/Algebra/Polynomial/Roots.lean`: `Polynomial.card_roots'` (a polynomial has
+  at most its degree many roots).
 - `Mathlib/MeasureTheory/Function/L2Space.lean`: `MeasureTheory.L2.innerProductSpace`.
   `Mathlib/MeasureTheory/Function/LpSeminorm/Basic.lean`: `MeasureTheory.MemLp.of_bound` (a
   bounded measurable function is in every `Lᵖ` of a finite measure).
@@ -626,6 +858,9 @@ activation.
 - Allan Pinkus, *Approximation theory of the MLP model in neural networks*, Acta Numerica 8
   (1999), 143–195; author's copy at pinkus.net.technion.ac.il. The theorem, proposition and page
   numbers above are those of that copy, which carries the journal's pagination.
+- Allan Pinkus, *Ridge Functions*, Cambridge Tracts in Mathematics 205, Cambridge University
+  Press, 2015, cited above as *Ridge Functions*; the theorem, proposition, corollary, equation and
+  page numbers are those of the printed book.
 - Matus Telgarsky, *Deep learning theory lecture notes*, version 2021-10-27 (v0.0-e7150f2d),
   mjt.cs.illinois.edu/dlt; the definition, theorem, lemma, example and page numbers above are
   those of that version.
@@ -635,4 +870,7 @@ activation.
   (IEEE Transactions on Information Theory 39, 1993) for the closed-convex-hull form of Maurey's
   lemma, the step representation and the `L²` rate; Bernard Maurey, through Gilles Pisier
   (Séminaire d'analyse fonctionnelle, 1980–1981), and Lee K. Jones (1992) for the sampling lemma;
-  V. E. Vostrecov and M. A. Kreines (1961) for the density of ridge functions.
+  B. A. Vostrecov and M. A. Kreines (Doklady Akademii Nauk SSSR 140, 1961) and Vladimir Ya. Lin
+  and Allan Pinkus (Journal of Approximation Theory 75, 1993) for the density of ridge functions
+  and the criterion for a set of directions; B. F. Logan and L. A. Shepp (Duke Mathematical
+  Journal 42, 1975) for the case of the plane.

@@ -160,7 +160,7 @@ over `ULift ℤ` at `Multiplicative M`, and `diagonalizableMap S φ : D_S(M) ⟶
 over every point, and that over `Spec R` it is isomorphic to Tau Ceti's group scheme over `R`
 (SGA 3, Exp. VIII, 2.1 a), b)). For `M` finite, `D_S(M)` is isomorphic, as a group over `S`, to
 the diagonalizable group `Spec_S O_S[M]` of ModularCurves 0B, by the identity of the group
-algebras over each affine open, and `D_S(ℤ/N)` to its `μ_N`. *Needs:* 0.1; ModularCurves 0B;
+algebras over each affine open, and `D_S(ℤ/N)` to its `μ_N`. *Needs:* 0.1; ModularCurves 0.2;
 Tau Ceti `TauCeti.DiagonalizableGroup.groupScheme`, `TauCeti.DiagonalizableGroup.groupSchemeMap`.
 
 **Checks.**
@@ -230,7 +230,7 @@ of SchemeAndStackFoundations §2.9. *Needs:* 1.1; SchemeAndStackFoundations §2.
 
 For `M` finite, `D_S(M)` is the Cartier dual of the constant group `M` over `S` in the sense of
 ModularCurves 0B; over `Spec R` this is Tau Ceti's `TauCeti.DiagonalizableGroup.cartierDualIso`,
-and over `S` its base change. *Needs:* 1.1; ModularCurves 0B; Tau Ceti
+and over `S` its base change. *Needs:* 1.1; ModularCurves 0.2; Tau Ceti
 `TauCeti.DiagonalizableGroup.cartierDualIso`.
 
 **Checks.**
@@ -322,7 +322,7 @@ sense of SGA 3, Exp. X, 5.1. Prove that `H ↦ X*(H)` is an anti-equivalence bet
 multiplicative type over `S` and such sheaves, compatible with base change, with inverse
 `F ↦ D_S(F)` built by étale descent (ModularCurves 0E) (SGA 3, Exp. X, 5.6 and 5.9). For `S`
 connected, `H` is diagonalizable iff `X*(H)` is constant. *Needs:* 2.2, 1.2;
-SchemeAndStackFoundations §2.9; ModularCurves 0E.
+SchemeAndStackFoundations §2.9; ModularCurves 0.5.
 
 **Checks.**
 
@@ -851,6 +851,80 @@ immersion (Perrin 1976, 4.2.4; SGA 3, Exp. VI_A, 6.7 (ii)), which is `isClosedIm
 - The identity component `G⁰` of every `k`-group is quasi-compact (Perrin 1976, 4.1.1), so the
   target applies to `G⁰` of the constant group `ℤ_k` (the unit) and of `∏_ℕ 𝔾_a × ℤ_k`.
 
+### 4.10 Multiplication by an invertible integer on a connected commutative group scheme
+
+For a commutative group scheme `G` over `k` and an integer `n`, write `[n] : G → G` for
+multiplication by `n`, the integer `n` of the endomorphism ring of `G` among commutative group
+schemes over `k`, and let `n` be invertible in `k`. For `G` locally of finite type and connected,
+prove `surjective_zsmul_id`: `[n]` is surjective; such a `G` is its own identity component, so it is
+of finite type and geometrically connected (4.6). For `G` smooth over `k`, connected or not, prove
+`etale_zsmul_id`: `[n]` is étale. For `G` locally of finite type and connected and `k`
+algebraically closed, prove `exists_comp_zsmul_id_eq`: the group `G(k)` of `k`-points is
+`n`-divisible, that is, every `k`-point of `G` is the image under `[n]` of a `k`-point.
+
+Route. On a smooth commutative group `H` over an algebraically closed field, the differential of
+`[n]` at the unit is multiplication by `n` on the tangent space, since the multiplication of `H`
+restricts to the identity on `H × {e}` and on `{e} × H` and so has the sum as its differential at
+`(e, e)`; as `n` is invertible, it is bijective. That `[n]` is then étale at the unit is proved on
+the way: the local endomorphism `φ` induced by `[n]` of the local ring `O = O_(H,e)`, which is
+regular as `H` is smooth over the field `k` (Tau Ceti
+`TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth`), is bijective on `m/m²`, `m` the
+maximal ideal, so `φ(m)O = m` by Nakayama's lemma; the closed fibre `O/φ(m)O = k` has dimension
+zero, so `φ` is flat by miracle flatness (Tau Ceti
+`TauCeti.Algebra.flat_of_isCohenMacaulay`, `O` being Cohen–Macaulay by
+`TauCeti.IsRegularLocalRing.isCohenMacaulay`), and unramified, its closed fibre being `k`; as `[n]`
+is locally of finite presentation, `H` being locally of finite type over the field `k`, it is étale
+at the unit (Mathlib `AlgebraicGeometry.Etale.iff_flat_and_formallyUnramified`, on a neighbourhood
+of the unit where `[n]` is flat and unramified, which exists since the flat locus and the unramified
+locus of `[n]` are open: Tau Ceti `AlgebraicGeometry.Scheme.Hom.isOpen_setOf_flat_stalkMap`, `H`
+being locally noetherian, and Mathlib `Algebra.isOpen_unramifiedLocus`, applied on affine opens).
+It is étale at every rational point `a`, since `[n]` composed with the translation by `a` is the
+translation by `na` composed with `[n]`; and it is étale everywhere, the locus where it is not
+étale being closed and every nonempty closed subset of `H` containing a rational point. That last
+fact is Hilbert's Nullstellensatz in the form used below:
+a scheme locally of finite type over `k` is a Jacobson space (Mathlib
+`AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace`), so a nonempty closed subset contains a
+closed point (Mathlib `nonempty_inter_closedPoints`), and over the algebraically closed `k` a closed
+point is a rational point (Mathlib `AlgebraicGeometry.pointOfClosedPoint`). For `G` smooth, apply
+this to `G_k̄` for an algebraic closure `k̄` of `k`: étaleness descends along the surjective, flat
+and quasi-compact `Spec k̄ → Spec k` (Mathlib's instance
+`DescendsAlong @Etale (@Surjective ⊓ @Flat ⊓ @QuasiCompact)`, applied through
+`CategoryTheory.MorphismProperty.of_isPullback_of_descendsAlong`), which gives `etale_zsmul_id`.
+Surjectivity may be checked after extension to `k̄`, since `G_k̄ → G` is surjective and commutes
+with `[n]`, and `G_k̄` is connected (4.6). Over the perfect field `k̄`, `H = (G_k̄)_red` is a smooth
+closed subgroup scheme with the same underlying space (`exists_reduced_subgroup`, 4.5), commutative
+and connected, and `[n]` restricts to it. There `[n]` is étale, so its image is open, and a
+homomorphism with open image onto a connected group scheme locally of finite type over an
+algebraically closed field is surjective (Tau Ceti
+`TauCeti.GroupScheme.surjective_of_isOpen_range`). As `H` and `G_k̄` have the same points, `[n]` is
+surjective on `G_k̄`. For `k` algebraically closed, the fibre of the surjective `[n]` over a
+`k`-point is a nonempty closed subset of `G`, so it contains a `k`-point by the same form of the
+Nullstellensatz. *Needs:* 4.5, 4.6; Tau Ceti `TauCeti.GroupScheme.surjective_of_isOpen_range`,
+`CategoryTheory.CommGrp.instPreadditive`, `TauCeti.Algebra.flat_of_isCohenMacaulay`,
+`TauCeti.IsRegularLocalRing.isCohenMacaulay`,
+`AlgebraicGeometry.Scheme.Hom.isOpen_setOf_flat_stalkMap`,
+`TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth`; Mathlib `CommGrp`, `Surjective`,
+`Etale`, `Smooth`, `LocallyOfFiniteType`, `AlgebraicGeometry.Etale.iff_flat_and_formallyUnramified`,
+`Algebra.isOpen_unramifiedLocus`, `CategoryTheory.MorphismProperty.of_isPullback_of_descendsAlong`,
+`AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace`, `nonempty_inter_closedPoints`,
+`AlgebraicGeometry.pointOfClosedPoint`.
+
+**Checks.**
+
+- The invertibility of `n` is needed: in characteristic `p`, `[p]` is zero on `𝔾_a`, so it is not
+  surjective.
+- Connectedness is needed for surjectivity and not for étaleness: over a field of characteristic
+  `≠ 2`, `[2]` on the constant group `ℤ/2` sends both points to the unit, so it is not surjective,
+  while it maps each of the two copies of `Spec k` isomorphically onto the unit and is étale.
+- Étaleness needs `n` invertible, not only surjectivity: in characteristic `p`, `[p]` on `𝔾_m` is a
+  surjective homeomorphism and not étale, its differential being `0`, while `[n]` on `𝔾_m` is étale
+  for `n` invertible, with kernel `μ_n`.
+- Divisibility of points needs `k` algebraically closed: over `ℝ`, `[2]` on `𝔾_m` is surjective as a
+  morphism, while `ℝ^×/(ℝ^×)²` has order `2`, `−1` not being a square.
+- The group need not be reduced: on `μ_p` over `𝔽_p`, `[p + 1]` is the identity, since `t^p = 1`
+  there, and for `n` prime to `p`, `[n]` is an automorphism of `μ_p`, while `H = (μ_p)_red` is the
+  trivial group, on which `[n]` is surjective.
+
 ### Examples
 
 - `A × GL_n` has `ρ_ab = dim A`, `ρ_r = n`, `ρ_n = dim A + n` and `d_s = n² − 1`.
@@ -1010,7 +1084,7 @@ laws there are consumed, not reproved. Over `S`, `𝓛(λ)` is relatively ample 
 fibre, that is iff `⟨λ, α^∨⟩ > 0` for every `α ∈ Δ` (SchubertGeometry S3, first item; Jantzen,
 II.4.4). Translation by a representative `n₀` of `w₀` gives `G/B⁺ ≅ G/B⁻`, `gB⁺ ↦ g n₀⁻¹ B⁻`, which
 pulls `𝓛(μ)` back to the `B⁺`-line of character `w₀μ`: the comparison with sources whose flags are
-`G/B⁺`. *Needs:* ReductiveGroups Layer 9D (`Bor(G)`), §8.1, 9B; ModularCurves 0E;
+`G/B⁺`. *Needs:* ReductiveGroups Layer 9D (`Bor(G)`), §8.1, 9B; ModularCurves 0.5;
 EquivariantIntersectionTheory 1.1; SchubertGeometry S3.
 
 **Checks.**
@@ -1077,7 +1151,7 @@ and `W` its Weyl group. 7.4 and 7.5 assume moreover that `G` is semisimple.
 `T/W = Spec_S (O_T)^W`, the quotient by the finite constant group `W` (ModularCurves 0C). Since
 `ℤ[X*(T)]^W` is a polynomial ring over `ℤ[X*(G)]` on the orbit sums of the fundamental weights
 lifted to `X*(T)` (Bourbaki, Lie VI, §3, no. 4, Thm. 1, for `ℤ[P]^W`), `T/W` is smooth over `S`
-and its formation commutes with base change. *Needs:* ModularCurves 0C; ReductiveGroups 9B.
+and its formation commutes with base change. *Needs:* ModularCurves 0.3; ReductiveGroups 9B (the models `𝒢_R`) and §9B.1 (their split reductivity).
 
 **Checks.**
 

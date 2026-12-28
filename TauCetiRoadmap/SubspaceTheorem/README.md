@@ -1563,7 +1563,7 @@ Evertse; Bombieri–Gubler, Theorem 7.2.2 and Remark 7.2.3): let `F/K` be a fini
 `approxProd Sinf Sfin w L x ≤ mulHeight x ^ (−card ι − ε)`. Also its inclusion form. **This is the
 form consumers apply.** `F = K` with `w v = v` is 6.2; `K = ℚ` is Schmidt's theorem with algebraic
 coefficients at `∞` and at finite places, the targets of DiophantineApproximationAndTranscendence
-§2.1. Over `K` of degree `> 1` the two differ on rational points: the height relative to `K` of a
+§2.9. Over `K` of degree `> 1` the two differ on rational points: the height relative to `K` of a
 rational point is its `[K : ℚ]`-th power, so 6.2 over `K` loses a factor `[K : ℚ]` in the exponent,
 and only 6.3 over `ℚ` is sharp.
 
@@ -1725,7 +1725,7 @@ What the Subspace Theorem says about numbers. Each milestone is 6.3 over `K = �
 coefficients, at the infinite place and, in 7.2, at the primes of a base, followed by an argument
 on the finitely many subspaces. The theorems for one linear form at integer points and for
 approximation by algebraic numbers of bounded degree are DiophantineApproximationAndTranscendence
-§2.1's (Evertse's lecture notes, Theorems 7.7 and 7.8); this layer consumes them and owns what lies
+§2.9's (Evertse's lecture notes, Theorems 7.7 and 7.8); this layer consumes them and owns what lies
 beyond.
 
 ### 7.1 The exponents of an algebraic number, and simultaneous approximation
@@ -1736,11 +1736,11 @@ every `n`, `mahlerExponent n α = algebraicApproximationExponent n α = min n (D
 `mahlerExponent n α ≤ D − 1` is 1.2; the lower bounds are the box principle
 `TauCeti.natCast_le_mahlerExponent`, at `n` when `n < D` and at `D − 1` followed by monotonicity in
 `n` when `n ≥ D`; the missing upper bound `mahlerExponent n α ≤ n` is
-DiophantineApproximationAndTranscendence §2.1's theorem on one linear form at
+DiophantineApproximationAndTranscendence §2.9's theorem on one linear form at
 `1, α, …, α^n`, the polynomials vanishing at `α` being excluded by the definition of the exponent;
 and Wirsing's third inequality of 1.2 with `TauCeti.algebraicApproximationExponent_le_mahlerExponent`
 carries the value to Koksma's exponent. At `n = 0` all three sides vanish, so no `1 ≤ n` is assumed.
-*Needs:* 1.2; DiophantineApproximationAndTranscendence §2.1 (one linear form); Tau Ceti
+*Needs:* 1.2; DiophantineApproximationAndTranscendence §2.9 (one linear form); Tau Ceti
 `TauCeti.mahlerExponent`, `TauCeti.algebraicApproximationExponent`,
 `TauCeti.natCast_le_mahlerExponent`, `TauCeti.algebraicApproximationExponent_le_mahlerExponent`.
 
@@ -1882,7 +1882,7 @@ Mathlib `Set.ncard`, `Set.injOn_of_ncard_image_eq`, `Real.ofDigits`.
 
 ### Dependencies
 
-Layer 6 (6.3), Layer 3 (3.3, Ridout), Layer 1 (1.2). DiophantineApproximationAndTranscendence §2.1
+Layer 6 (6.3), Layer 3 (3.3, Ridout), Layer 1 (1.2). DiophantineApproximationAndTranscendence §2.9
 (one linear form at integer points). Tau Ceti: the exponents and their comparisons. Mathlib:
 `Real.ofDigits` and its digit bounds, `Set.ncard`, `padicNorm`.
 
@@ -2423,7 +2423,7 @@ pieces by name instead of copying them.
 | 6.5 | `GeneralPosition.lean`, `SubspaceGeneralPosition.lean` |
 | 6.6 | `SubspaceConsistency.lean` |
 | 6.7 | `SubspaceSubmodule.lean` |
-| 7.1 | `SchmidtExponents.lean`, `SimultaneousSubspaces.lean`, `SimultaneousApproximation.lean`, `SimultaneousBox.lean` (consuming `OneLinearForm.lean`, `LinearFormSubspaces.lean`, `BoundedDegreeApproximation.lean`, which prove the two targets of DiophantineApproximationAndTranscendence §2.1) |
+| 7.1 | `SchmidtExponents.lean`, `SimultaneousSubspaces.lean`, `SimultaneousApproximation.lean`, `SimultaneousBox.lean` (consuming `OneLinearForm.lean`, `LinearFormSubspaces.lean`, `BoundedDegreeApproximation.lean`, which prove the two targets of DiophantineApproximationAndTranscendence §2.9) |
 | 7.2 | `StammeringWords.lean`, `DigitExpansions.lean`, `RepetitionSubspaces.lean`, `TranscendenceCriterion.lean` |
 | 7.3 | `FactorComplexity.lean`, `ComplexityTranscendence.lean` |
 | 8.1 | `UnitEquation.lean` |
@@ -2490,8 +2490,8 @@ Ceti at the pins; they are consumed above by the names below and are not planned
 - *DiophantineApproximationAndTranscendence* (cited by section): the approximation exponents (§0.5),
   the Roth machinery (§§1.2–1.5: Hasse derivatives, the weighted index, generalized Wronskians, the
   height of a product in disjoint variables, the height of a determinant of derivatives, Roth's
-  lemma), the block calculus (§1.7), general position and the theorems on one linear form at integer
-  points and on approximation by algebraic numbers of bounded degree (§2.1), nondegenerate solutions
+  lemma), the block calculus (§1.7), general position (§2.1) and the theorems on one linear form at integer
+  points and on approximation by algebraic numbers of bounded degree (§2.9), nondegenerate solutions
   (§2.3), Plücker points and the heights of subspaces with their duality (§2.5), the integer grid lemmas
   (§2.6), and the Siegel lemmas with the extraction lemma (§2.8). Where these are in Tau Ceti they are
   consumed under Tau Ceti's names (supplier contracts).
@@ -2518,9 +2518,9 @@ instance with it.
 | --- | --- |
 | §1.6 Roth's theorem for a real algebraic `α` and rational `ξ`, and `¬ LiouvilleWith p α` for `p > 2`; in Tau Ceti as `IsAlgebraic.finite_setOfPred_abs_sub_le_mulHeight₁_rpow_neg` and `IsAlgebraic.not_liouvilleWith` | 3.3, `K = ℚ`, `S∞ = {∞}`, `S₀ = ∅`; the specialization is the acceptance test, and there is nothing to discharge |
 | §1.6 Thue's equation over `ℤ` (in Tau Ceti as `MvPolynomial.IsHomogeneous.finite_setOf_eval_eq_of_three_le_card_roots`, for three finite roots) | 8.4 at `K = ℚ`, `S = ∅` |
-| §2.1 `subspace_theorem`, `subspace_theorem_general_position` | 6.3 and 6.5 at `K = ℚ`, `S∞ = {∞}`, `S₀ = ∅`, integer points |
-| §2.1 `padic_subspace_theorem`, `padic_subspace_theorem_general_position` | 6.3 and 6.5 at `K = ℚ` with `S₀` the chosen primes |
-| §2.1 the two-forms theorem and Roth's theorem from the Subspace Theorem | 3.4 and 6.6 at `K = ℚ` |
+| §2.9 `subspace_theorem`, `subspace_theorem_general_position` | 6.3 and 6.5 at `K = ℚ`, `S∞ = {∞}`, `S₀ = ∅`, integer points |
+| §2.9 `padic_subspace_theorem`, `padic_subspace_theorem_general_position` | 6.3 and 6.5 at `K = ℚ` with `S₀` the chosen primes |
+| §2.9 the two-forms theorem and Roth's theorem from the Subspace Theorem | 3.4 and 6.6 at `K = ℚ` |
 | §2.3 the `p`-adic Roth theorem over `ℚ` with targets in the completions | 3.3, `K = ℚ`, through 0.1 |
 | §2.3 `finite_thueMahler` over `ℤ` | 8.4 at `K = ℚ` |
 | §2.3 the two-term and the nondegenerate unit equations over `ℚ` | 8.1 and 8.2 at `K = ℚ`, through `Γ ≤ S.unit ℚ` for a finite `S` |
@@ -2536,7 +2536,7 @@ instance with it.
   Siegel lemma in every form: DiophantineApproximationAndTranscendence §§1.3, 2.5, 2.8.
 - *Thue's equation over `ℤ`* (§1.6), *norm-form equations* (§2.2, Schmidt's theorem and its criterion),
   *unit equations over finitely generated and finite-rank groups* with their counts (§§2.3–2.4), and
-  *Vojta's exceptional subspace* (§2.1, Evertse's Theorem 7.14): DiophantineApproximationAndTranscendence.
+  *Vojta's exceptional subspace* (§2.9, Evertse's Theorem 7.14): DiophantineApproximationAndTranscendence.
 - *The absolute and quantitative Subspace Theorem*: twisted heights, the absolute minima, the sharp
   Roth lemma through Faltings's product theorem, and the counts of Evertse–Schlickewei and
   Evertse–Ferretti (DiophantineApproximationAndTranscendence §§2.5–2.8), with their applications to the
@@ -2560,7 +2560,7 @@ instance with it.
   1995's sharp Roth lemma through Faltings's product theorem, the absolute Minkowski theorem of
   Roy–Thunder and Zhang; DiophantineApproximationAndTranscendence §§2.5–2.8) and its applications to the
   complexity of algebraic numbers (Bugeaud–Evertse 2008); Vojta's exceptional subspace
-  (DiophantineApproximationAndTranscendence §2.1); the Faltings–Wüstholz theorem for forms of higher
+  (DiophantineApproximationAndTranscendence §2.9); the Faltings–Wüstholz theorem for forms of higher
   degree; the Subspace Theorem with moving targets (Ru–Vojta); the uniform bounds for unit equations of
   Evertse–Schlickewei–Schmidt and Beukers–Schlickewei; Laurent's theorem and the Mordell–Lang circle for
   tori; Siegel's theorem by the Corvaja–Zannier method; the existence of `T`-numbers; and every
@@ -2739,7 +2739,7 @@ All the declarations below are proved at the pin; paths are under `TauCeti/`.
 ### From TauCetiRoadmap.DiophantineApproximationAndTranscendence
 
 Consumed as stated there, by section:
-- §2.1: the theorem on one linear form at integer points, `finite_small_linear_form` (Evertse's lecture
+- §2.9: the theorem on one linear form at integer points, `finite_small_linear_form` (Evertse's lecture
   notes, Theorem 7.7: for algebraic `α_i` and `C, δ > 0`, finitely many integer `x` with
   `0 < |∑ α_i x_i| ≤ C ‖x‖^(1−n−δ)`), consumed by 7.1; and `finite_approximation_bounded_degree`
   (Theorem 7.8), consumed by 7.1 as stated.

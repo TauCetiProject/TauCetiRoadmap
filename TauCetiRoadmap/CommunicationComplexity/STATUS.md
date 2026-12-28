@@ -1,0 +1,36 @@
+<!--tauceti-status:v1 {"roadmap":"CommunicationComplexity","to_sha":"f5dcd9f0769ee52f239c814bed2c5e5ada20dfb5","ts":"2026-12-26T00:27:27Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","remaining":"discrepancy (3.1), the distributional bound 1 − 2ε ≤ 2^depth · disc (3.2), and the public-coin bound (3.3)","state":"untouched"},{"id":"Layer 4","remaining":"4.3: discrepancy of the inner product at most 2^(−n/2) under the uniform distribution, and the public-coin bound; waits on Layer 3","state":"partial"}],"readme_sha":"547f4830b5821baed48e69e9c7b789f8c495fd0ea4ed578ad4d91312fe565149","roadmap":"CommunicationComplexity","to_sha":"f5dcd9f0769ee52f239c814bed2c5e5ada20dfb5"}-->
+# Status: CommunicationComplexity
+
+This file documents the status of the CommunicationComplexity roadmap up until `f5dcd9f` (2026-12-26T00:27:27Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layers 1 and 2 are done, and all three exact values are proved: equality, disjointness and the inner product each need n + 1 bits. Layer 4 is done except for the discrepancy of the inner product and its public-coin consequence. Layer 3, discrepancy, has not begun.
+
+### Named results
+
+- **Exact complexity of the inner product** — for n ≥ 1, the inner product modulo 2 of two n-bit strings has communication complexity exactly n + 1. The lower bound comes from the rank bound applied to the Hadamard sign matrix. [`commComplexity_innerProduct`](https://taucetiproject.org/docs/TauCeti/Combinatorics/CommunicationComplexity/InnerProduct/Rank.html#TauCeti.CommunicationComplexity.commComplexity_innerProduct)
+- **The Mehlhorn–Schmidt rank bound** — the rank of the 0–1 matrix of f plus that of its negation is at most χ(f), over every field and every commutative semiring with the strong rank condition. With the partition bound this gives D(f) ≥ log₂ of that sum. [`rank_add_rank_le_partitionNumber`](https://taucetiproject.org/docs/TauCeti/Combinatorics/CommunicationComplexity/Rank.html#TauCeti.CommunicationComplexity.rank_add_rank_le_partitionNumber), [`rank_add_rank_le_two_pow_commComplexity`](https://taucetiproject.org/docs/TauCeti/Combinatorics/CommunicationComplexity/Rank.html#TauCeti.CommunicationComplexity.rank_add_rank_le_two_pow_commComplexity)
+- **Exact complexity of equality and disjointness** — for n ≥ 1, both functions of two n-bit strings have communication complexity exactly n + 1. Both lower bounds come from fooling sets. [`commComplexity_equality`](https://taucetiproject.org/docs/TauCeti/Combinatorics/CommunicationComplexity/Equality.html#TauCeti.CommunicationComplexity.commComplexity_equality), [`commComplexity_disjointness`](https://taucetiproject.org/docs/TauCeti/Combinatorics/CommunicationComplexity/Disjointness.html#TauCeti.CommunicationComplexity.commComplexity_disjointness)
+- **Lindsey's lemma** — over any rectangle A × B of n-bit strings, the signs (−1)^⟨x, y⟩ sum to at most √(|A| · |B| · 2^n) in absolute value. It is derived from a version for every Hadamard matrix over ℝ or ℂ. [`abs_sum_boolSign_innerProduct_le`](https://taucetiproject.org/docs/TauCeti/Combinatorics/CommunicationComplexity/InnerProduct/Basic.html#TauCeti.CommunicationComplexity.abs_sum_boolSign_innerProduct_le), [`Matrix.IsHadamard.norm_sum_sum_le_sqrt`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/HadamardMatrix.html#Matrix.IsHadamard.norm_sum_sum_le_sqrt)
+- **The partition bound and the rectangle property** — the inputs sharing a transcript form a rectangle, so the leaves of a protocol of depth d partition the inputs into at most 2^d monochromatic rectangles, and χ(f) ≤ 2^D(f). [`partitionNumber_le_two_pow_commComplexity`](https://taucetiproject.org/docs/TauCeti/Combinatorics/CommunicationComplexity/PartitionNumber.html#TauCeti.CommunicationComplexity.partitionNumber_le_two_pow_commComplexity), [`transcript_eq_of_transcript_eq`](https://taucetiproject.org/docs/TauCeti/Combinatorics/CommunicationComplexity/Transcript.html#TauCeti.CommunicationComplexity.Protocol.transcript_eq_of_transcript_eq)
+
+### Notable definitions and infrastructure
+
+- **Protocols and communication complexity** — [`Protocol`](https://taucetiproject.org/docs/TauCeti/Combinatorics/CommunicationComplexity/Basic.html#TauCeti.CommunicationComplexity.Protocol) is an inductive type of binary trees with Alice and Bob nodes, and [`commComplexity`](https://taucetiproject.org/docs/TauCeti/Combinatorics/CommunicationComplexity/Basic.html#TauCeti.CommunicationComplexity.commComplexity) is the least depth of a protocol computing f. Some protocol attains it, so every lower bound is read off one optimal tree.
+- **The communication matrix** — [`commMatrix`](https://taucetiproject.org/docs/TauCeti/Combinatorics/CommunicationComplexity/Rank.html#TauCeti.CommunicationComplexity.commMatrix) is the 0–1 matrix of f with entries in a chosen coefficient ring, identified with an incidence matrix so that existing results about incidence matrices apply to it. Over ℝ, the matrix of ¬f minus that of f is [the ±1 sign matrix](https://taucetiproject.org/docs/TauCeti/Combinatorics/CommunicationComplexity/Rank.html#TauCeti.CommunicationComplexity.commMatrix_not_sub_commMatrix), and this is how the Hadamard property became a rank computation.
+- **The Hadamard sign matrix** — [`isHadamard_innerProduct`](https://taucetiproject.org/docs/TauCeti/Combinatorics/CommunicationComplexity/InnerProduct/Basic.html#TauCeti.CommunicationComplexity.isHadamard_innerProduct) shows that the ±1 matrix of the inner product is Hadamard, with signs from [`boolSign`](https://taucetiproject.org/docs/TauCeti/Data/Bool/Sign.html#TauCeti.boolSign). It feeds both Lindsey's lemma and the rank computation, and it is the convention the discrepancy layer will need.
+
+### Roadmap coverage
+
+Layer 1 (1.1–1.3) and Layer 2 (2.1–2.4) are done. Layer 2's exact values were proved through fooling sets, and the rank bound 2.2 is now proved as well. Layer 4 is partial: the Hadamard property (4.1), Lindsey's lemma (4.2) and D(IP_n) = n + 1 (4.4) are done, but the discrepancy bound 2^(−n/2) and the public-coin bound of 4.3 are missing. Layer 3 (3.1–3.3) is untouched: the tree index holds no discrepancy for communication problems and no public-coin protocols.
+
+## The frontier
+
+- **Discrepancy and the distributional bound (3.1–3.2)** — define discrepancy with `boolSign` and prove 1 − 2ε ≤ 2^depth · disc_μ(f) by summing over the leaf partition of Layer 1. This needs nothing beyond Layer 1.
+- **Public-coin protocols (3.3)** — average 3.2 over a probability distribution on protocols of depth at most d. Only the averaging direction of Yao's principle is used. Blocked only on 3.2.
+- **The discrepancy of the inner product (4.3)** — Lindsey's lemma already bounds every rectangle sum by 2^(3n/2). What remains is to divide by 4^n to state discrepancy at most 2^(−n/2) under the uniform distribution, which needs only 3.1. Combining it with 3.3 then gives the public-coin bound (1 − 2ε) · √(2^n) ≤ 2^d.

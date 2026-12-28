@@ -1,0 +1,37 @@
+<!--tauceti-status:v1 {"roadmap":"LovaszThetaFunction","to_sha":"60d20a3f9e61779462285003ca03dae654693043","ts":"2026-12-24T00:24:15Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","remaining":"the ratio bound ϑ(G)(d − λₙ) ≤ n(−λₙ) for d-regular graphs (4.3)","state":"partial"},{"id":"Layer 5","remaining":"define the Shannon capacity and prove its limit (5.1), Lovász's bound α ≤ Θ ≤ ϑ (5.2) and Θ(C₅) = √5 (5.3)","state":"untouched"}],"readme_sha":"4231c6e43249d3ebcd44511431a25266a61350d7f69aca1b46aa2f041c0caa43","roadmap":"LovaszThetaFunction","to_sha":"60d20a3f9e61779462285003ca03dae654693043"}-->
+# Status: LovaszThetaFunction
+
+This file documents the status of the LovaszThetaFunction roadmap up until `60d20a3` (2026-12-24T00:24:15Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layers 1 to 3 are done: `ϑ` has its three equal forms, the sandwich theorem holds, and `ϑ` is multiplicative under the strong product. Layer 4 has the odd-cycle formula and the vertex-transitive equality and lacks only the ratio bound for regular graphs. The Shannon capacity (Layer 5) has not begun.
+
+### Named results
+
+- **The three forms of the Lovász theta function** — on a nonempty vertex set, `ϑ(G)` is the least handle cost of an orthonormal representation of `G` and the least largest eigenvalue of a symmetric matrix equal to `1` at non-adjacent pairs, and both minima are attained ([`isLeast_orthonormalRepresentation`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/LovaszTheta/ThreeForms.html#SimpleGraph.isLeast_orthonormalRepresentation), [`isLeast_eigenvalue`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/LovaszTheta/ThreeForms.html#SimpleGraph.isLeast_eigenvalue)).
+- **The sandwich theorem** — `α(G) ≤ ϑ(G)`, and `ϑ(G) ≤ k` whenever the vertices are covered by `k` cliques ([`indepNum_le_lovaszTheta`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/LovaszTheta/Sandwich.html#SimpleGraph.indepNum_le_lovaszTheta), [`lovaszTheta_le_of_colorable_compl`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/LovaszTheta/Sandwich.html#SimpleGraph.lovaszTheta_le_of_colorable_compl)).
+- **Lovász's multiplicativity** — `ϑ(G ⊠ H) = ϑ(G) ϑ(H)` for the strong product, and hence `ϑ(G^⊠k) = ϑ(G)^k` for every `k` ([`lovaszTheta_strongProd`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/LovaszTheta/StrongProduct.html#SimpleGraph.lovaszTheta_strongProd), [`lovaszTheta_strongPow`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/LovaszTheta/StrongProduct.html#SimpleGraph.lovaszTheta_strongPow)).
+- **The theta function of odd cycles** — for odd `n ≥ 3`, `ϑ(Cₙ) = n cos(π/n)/(1 + cos(π/n))`, so in particular `ϑ(C₅) = √5` ([`lovaszTheta_cycleGraph`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/LovaszTheta/CycleGraph.html#SimpleGraph.lovaszTheta_cycleGraph), [`lovaszTheta_cycleGraph_five`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/LovaszTheta/CycleGraph.html#SimpleGraph.lovaszTheta_cycleGraph_five)).
+- **Lovász's complement equality** — every graph on `n` vertices has [`n ≤ ϑ(G) ϑ(Ḡ)`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/LovaszTheta/Sandwich.html#SimpleGraph.card_le_lovaszTheta_mul_compl), with equality when `G` is vertex-transitive ([`IsVertexTransitive.lovaszTheta_mul_compl`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/LovaszTheta/Symmetry.html#SimpleGraph.IsVertexTransitive.lovaszTheta_mul_compl)). A self-complementary vertex-transitive graph therefore has [`ϑ(G) = √n`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/LovaszTheta/Symmetry.html#SimpleGraph.IsVertexTransitive.lovaszTheta_eq_sqrt_card).
+
+### Notable definitions and infrastructure
+
+- **The theta function** ([`lovaszTheta`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/LovaszTheta/Basic.html#SimpleGraph.lovaszTheta)) is defined in the semidefinite form. It comes with [attainment](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/LovaszTheta/Basic.html#SimpleGraph.isGreatest_lovaszTheta), bounds, antitonicity and isomorphism invariance, and every later layer is stated about it.
+- **Strong products and powers** ([`strongProd`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/StrongProduct.html#SimpleGraph.strongProd), [`strongPow`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/StrongProduct.html#SimpleGraph.strongPow)) come with splitting isomorphisms and [supermultiplicativity of the independence number](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/StrongProduct.html#SimpleGraph.indepNum_mul_le_indepNum_strongPow_add) along strong powers. Fekete's lemma needs exactly this input for the Shannon capacity. The pentagon's [strong cube has independence number ten](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/CycleGraph/StrongCube.html#SimpleGraph.indepNum_strongPow_cycleGraph_five_three), which is the README's check on the third capacity term.
+- **Attained witnesses for the dual forms** ([`exists_orthonormalRepresentation_lovaszTheta`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/LovaszTheta/ThreeForms.html#SimpleGraph.exists_orthonormalRepresentation_lovaszTheta)) give an orthonormal representation whose handle achieves exactly `ϑ(G)`. The tensor-product arguments for the complement inequality and for multiplicativity both start from this witness.
+
+### Roadmap coverage
+
+Layers 1 to 3 are done (1.1 to 1.3, 2.1, 2.2, 3.1 and 3.2). Layer 4 is partial. The odd-cycle formula (4.1) and the vertex-transitive equality (4.2) are proved, the latter stated with the `IsVertexTransitive` predicate in place of the README's hypothesis. The ratio bound `ϑ(G)(d − λₙ) ≤ n(−λₙ)` for regular graphs (4.3) was not found in the tree. Layer 5 is untouched: the tree defines no Shannon capacity, and the only related result is the strong-cube value used in its Checks.
+
+## The frontier
+
+- **The Shannon capacity as a limit (5.1)** — define `Θ` as the supremum over `k ≥ 1` of `α(G^⊠k)^(1/k)` and prove convergence by Fekete's lemma. The supermultiplicativity it needs is already proved.
+- **Lovász's bound (5.2)** — `α(G) ≤ Θ(G) ≤ ϑ(G)`. Once 5.1 is in place, this follows directly from the sandwich theorem and `ϑ(G^⊠k) = ϑ(G)^k`, both of which are proved.
+- **The capacity of the pentagon (5.3)** — `Θ(C₅) = √5`. The value `ϑ(C₅) = √5` is proved. What remains is the five-element independent set `{(i, 2i mod 5)}` in `C₅ ⊠ C₅`, which was not found in the tree, followed by 5.1 and 5.2.
+- **The ratio bound for `ϑ` (4.3)** — bound `ϑ` through the admissible matrix `A = J + xB` of 1.3, with `B` the adjacency matrix. Its spectral inputs are in the tree: [`smallestEigenvalue`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/AdjMatrix/Eigenvalues.html#SimpleGraph.smallestEigenvalue) and the [lower Rayleigh bound](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/AdjMatrix/Eigenvalues.html#SimpleGraph.le_dotProduct_mulVec_adjMatrix).

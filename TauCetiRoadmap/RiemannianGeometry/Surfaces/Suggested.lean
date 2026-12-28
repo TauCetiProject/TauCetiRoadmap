@@ -6,7 +6,7 @@ import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Exponential
 import TauCeti.Geometry.Manifold.Riemannian.Pullback.Basic
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Conformal
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Basic
-import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Sectional
+import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Sectional.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Regularity
 
 /-!

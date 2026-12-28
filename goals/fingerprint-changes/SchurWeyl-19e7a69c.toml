@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "SchurWeyl"
+kind = "editorial"
+fp_rule = 1
+sections = 82
+digest = "19e7a69cf5176d2f5ea72c8d9c9d3a26f069698b8f2ae9ab59a0668f9446a9ad"
+note = "moved citation: the Brauer algebra, its generation, diagram ideals and discriminant, its orthogonal and symplectic actions, the orthogonal trace filtration, harmonic tensors and shape spaces are cited from Tau Ceti instead of restated"

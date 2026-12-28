@@ -1,0 +1,39 @@
+<!--tauceti-status:v1 {"roadmap":"FormalLagrangeInversion","to_sha":"f4d86a5ada6bf2f8ccef9ea25041e6aafa12a58b","ts":"2026-12-25T16:43:08Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","remaining":"the plane-tree, forest and word expansions of [Xⁿ] fᵏ (5.2)","state":"partial"},{"id":"Layer 6","state":"done"},{"id":"Layer 7","remaining":"rooted forests as parent functions (7.4) and the forest polynomial with counts by numbers of children (7.5)","state":"partial"}],"readme_sha":"6bf4f3e23969ad8621301e1cb9e16882a3d0db15ef3b213592d1154354ae7791","roadmap":"FormalLagrangeInversion","to_sha":"f4d86a5ada6bf2f8ccef9ea25041e6aafa12a58b"}-->
+# Status: FormalLagrangeInversion
+
+This file documents the status of the FormalLagrangeInversion roadmap up until `f4d86a5` (2026-12-25T16:43:08Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Lagrange inversion is proved over every commutative ring in one and several variables, including the Laurent, Lagrange–Bürmann and Good forms. Layers 1, 2, 3, 4 and 6 are done. Layers 5 and 7 are partial: the plane-tree expansions of 5.2 are missing, and so are the parent-function forests and the forest polynomial of 7.4–7.5.
+
+### Named results
+
+- **The Lagrange inversion formula** — over a commutative ring and for every `φ`, the solution of `f = X φ(f)` satisfies `n [Xⁿ] H(f) = [Xⁿ⁻¹] H′ φⁿ` for every `H` and `n ≥ 1`, with no condition on `φ(0)` ([`PowerSeries.natCast_mul_coeff_subst_lagrangeSolution`](https://taucetiproject.org/docs/TauCeti/RingTheory/PowerSeries/Lagrange/Solution.html#PowerSeries.natCast_mul_coeff_subst_lagrangeSolution)).
+- **The Lagrange–Good formula** — if every `φᵢ(0)` is a unit, the solution of `fᵢ = xᵢ φᵢ(f)` satisfies `[xⁿ] H(f) = [xⁿ] H φⁿ det(δᵢⱼ − (xⱼ/φᵢ) ∂φᵢ/∂xⱼ)` over every commutative ring ([`MvPowerSeries.coeff_subst_lagrangeSolution`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPowerSeries/Lagrange/Good.html#MvPowerSeries.coeff_subst_lagrangeSolution)).
+- **Lagrange–Bürmann over a commutative ring** — if `g(0) = 0` and `[X¹] g` is a unit, the compositional inverse `ḡ` satisfies `n [Xⁿ] H(ḡ) = [X⁻¹] H′ g⁻ⁿ` for every Laurent series `H` and every integer `n` ([`PowerSeries.zsmul_coeff_substOfIsUnit_substInvOfIsUnit`](https://taucetiproject.org/docs/TauCeti/RingTheory/LaurentSeries/Substitution/LagrangeBurmann.html#PowerSeries.zsmul_coeff_substOfIsUnit_substInvOfIsUnit)).
+- **Formal differential equations** — over a `ℚ`-algebra, `y′ = F(X, y)` has exactly one solution with `y(0) = 0` for every `F` in two variables ([`PowerSeries.existsUnique_derivative_eq_subst`](https://taucetiproject.org/docs/TauCeti/RingTheory/PowerSeries/DifferentialEquation.html#PowerSeries.existsUnique_derivative_eq_subst)).
+- **The tree function counts rooted forests** — `Tᵏ = k! ∑ₙ pₖ(n) Xⁿ/n!`, where `pₖ(n)` counts rooted forests with `k` roots on `n` labels ([`PowerSeries.treeFunction_pow_eq_factorial_mul_egf`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/TreeFunction.html#PowerSeries.treeFunction_pow_eq_factorial_mul_egf)). `e^T` likewise counts all rooted forests.
+
+### Notable definitions and infrastructure
+
+- **The solution operators** ([`PowerSeries.lagrangeSolution`](https://taucetiproject.org/docs/TauCeti/RingTheory/PowerSeries/Lagrange/Solution.html#PowerSeries.lagrangeSolution), [`MvPowerSeries.lagrangeSolution`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPowerSeries/Lagrange/Solution.html#MvPowerSeries.lagrangeSolution)) give the unique solution of `f = X φ(f)`, and of `fᵢ = xᵢ φᵢ(f)`, for arbitrary `φ`. Because they commute with changes of coefficient ring, arguments made in a torsion-free or field setting carry over to every commutative ring.
+- **The Laurent substitution** ([`TauCeti.LaurentSeries.substOfIsUnit`](https://taucetiproject.org/docs/TauCeti/RingTheory/LaurentSeries/Substitution/OfIsUnit.html#TauCeti.LaurentSeries.substOfIsUnit)) gives `H ↦ H(f)` for `f` a unit of `R⸨X⸩`. It is natural in the coefficient ring, and that naturality carries the Laurent and residue forms of inversion to rings.
+- **The Piola identity for derivations** ([`Matrix.sum_derivation_adjugate_eq_zero`](https://taucetiproject.org/docs/TauCeti/RingTheory/Derivation/Adjugate.html#Matrix.sum_derivation_adjugate_eq_zero)) says that the columns of the adjugate of a matrix of compatible derivatives are divergence free. It drives the division-free proof of Good's formula.
+
+### Roadmap coverage
+
+- **Layers 1, 2, 3, 4 and 6 are done.** They cover powers and roots, the antiderivative with the linear and nonlinear differential equations (2.1–2.3), the inverse and implicit function theorems, Lagrange inversion in all its one-variable forms, and the multivariate solution with Good's formula.
+- **Layer 5 is partial.** Raney's cycle lemma (5.1) is done, together with its corollary for entries at most `1`. So is the weighted cycle lemma (5.3, [`TauCeti.nsmul_finsum_prod_map_isForestCode`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Tree/Plane/WeightedCycleLemma.html#TauCeti.nsmul_finsum_prod_map_isForestCode)). The tree, forest and word expansions of `[Xⁿ] fᵏ` (5.2) are not in the tree.
+- **Layer 7 is partial.** The Fuss–Catalan series (7.1), the tree function (7.2), the forests with prescribed roots (7.3, [`SimpleGraph.mul_card_rootedForests_top`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/LapMatrix/CompleteGraph.html#SimpleGraph.mul_card_rootedForests_top)) and the generating functions of 7.6 are done. The 7.6 results count spanning forests of the complete graph rather than the README's `forestCount` on parent functions. Parent-function forests (7.4) and the forest polynomial with its counts by numbers of children (7.5) are absent.
+
+## The frontier
+
+- **Plane-tree, forest and word expansions (5.2)**: still to prove are `[Xⁿ] f` as a sum over plane trees, `[Xⁿ] fᵏ` as a sum over plane forests of `k` trees, and the reindexed sum over forest codes. With the coefficient form of the weighted cycle lemma ([`PowerSeries.natCast_mul_finsum_isForestCode_prod_map_coeff`](https://taucetiproject.org/docs/TauCeti/RingTheory/PowerSeries/Lagrange/CycleLemma.html#PowerSeries.natCast_mul_finsum_isForestCode_prod_map_coeff)) already in place, the word expansion would close the combinatorial proof of `n [Xⁿ] fᵏ = k [Xⁿ⁻ᵏ] φⁿ`. The Łukasiewicz coding it reindexes along exists ([`List.isForestCode_iff_existsUnique`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Tree/Plane/Lukasiewicz.html#List.isForestCode_iff_existsUnique)).
+- **Rooted forests as parent functions (7.4)**: still to do are `IsRootedForest`, `rootSet` and `numChildren`, the identity `∑ numChildren + #rootSet = #V`, and the bijections onto the graph forests of 7.3 and onto trees on `Option V`. The arborescences it builds on are in the tree ([`TauCeti.IsArborescence`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Digraph/Arborescence.html#TauCeti.IsArborescence)).
+- **The forest polynomial (7.5)**: still to prove are the total weight `(∑_{v ∈ R} x_v)(∑_v x_v)ⁿ⁻ᵏ⁻¹` of the forests with root set `R`, the count `(n + 1)ⁿ⁻¹` of all rooted forests, and the counts by degree sequence and by type. It needs 7.4. The directed matrix-tree theorem it evaluates is available ([`TauCeti.det_submatrix_outLaplacian`](https://taucetiproject.org/docs/TauCeti/Combinatorics/WeightedDigraph/MatrixTree.html#TauCeti.det_submatrix_outLaplacian)).
+- **7.6 in the README's terms**: once 7.4 exists, the generating functions could be restated for `forestCount` and `allForestCount` on `Fin n`. The mathematics is already proved for graph forests.

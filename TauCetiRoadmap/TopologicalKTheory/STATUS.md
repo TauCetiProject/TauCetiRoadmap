@@ -1,51 +1,45 @@
-<!--tauceti-status:v1 {"roadmap":"TopologicalKTheory","to_sha":"d2083f0f1dd2136d02467ba36efbbe1af612e89c","ts":"2026-11-08T09:37:56Z"}-->
+<!--tauceti-status:v1 {"roadmap":"TopologicalKTheory","to_sha":"42c232351753f8efa24db70069ad189c0c6b22a0","ts":"2026-12-24T19:58:16Z"}-->
 # Status: TopologicalKTheory
 
-This file documents the status of the TopologicalKTheory roadmap up until `d2083f0` (2026-11-08T09:37:56Z). There may have been subsequent updates.
+This file documents the status of the TopologicalKTheory roadmap up until `42c2323` (2026-12-24T19:58:16Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Work so far sits entirely in T1, the bundle category and its Grassmannian carriers, and much of it is in place. Homotopy invariance, classification and the stable carriers in T1 are still missing. Nothing toward K-groups (T2) or later layers has landed, apart from two pieces of groundwork for T4.
+**At a glance.** T1, the bundle category, is mostly done. It still lacks clutching over disc and cone decompositions, Schubert cells and stable classification. T2.0, the ordinary K⁰ functor, is done except for the exterior-power operations, the compact comparison and K_c. K⁰ is now a homotopy-invariant ring with duality, conjugation, realification and complexification, and the identities linking the last three. T3 and T6 are partial. T4 has only companion-pencil algebra, and T5 and T7 are untouched.
 
 ### Named results
 
-- **Bundles are summands of trivial bundles** — over a compact Hausdorff base, every real or complex finite-rank bundle embeds in a trivial bundle, and the orthogonal complement of its image completes it to a trivial bundle ([`exists_biprod_iso_trivial`](https://taucetiproject.org/docs/TauCeti/Topology/VectorBundle/FiniteRank/Complement.html#TauCeti.FiniteRankBundleCore.exists_biprod_iso_trivial)).
-- **Existence of Riemannian metrics** — a real finite-rank bundle over a normal paracompact base carries a continuous metric, built with a partition of unity ([`nonempty_continuousRiemannianMetric`](https://taucetiproject.org/docs/TauCeti/Topology/VectorBundle/Riemannian/Existence.html#TauCeti.nonempty_continuousRiemannianMetric)).
-- **Ranges of projections form a bundle** — the images of a continuous family of projections form a vector bundle, of locally constant rank ([`rangeVectorBundle`](https://taucetiproject.org/docs/TauCeti/Topology/VectorBundle/IdempotentRange.html#TauCeti.rangeVectorBundle)).
-- **Constant-rank kernels are subbundles** — the kernels of a continuous bundle map of constant rank have continuous local frames, and therefore form a subbundle ([`hasLocalSubbundleFrames_ker`](https://taucetiproject.org/docs/TauCeti/Topology/VectorBundle/ConstantRank.html#TauCeti.hasLocalSubbundleFrames_ker)).
-- **Extending bundle isomorphisms** — over a normal paracompact base, a bundle map that is continuous and invertible on a closed set extends to a neighbourhood of that set and stays invertible there ([`exists_continuous_clm_bundle_extension_isInvertible`](https://taucetiproject.org/docs/TauCeti/Topology/VectorBundle/Extension.html#TauCeti.exists_continuous_clm_bundle_extension_isInvertible)).
+- **Homotopy invariance of vector bundles**: over a paracompact R₁ base, pullbacks along homotopic maps are isomorphic ([`exists_continuousLinearEquiv_pullback`](https://taucetiproject.org/docs/TauCeti/Topology/VectorBundle/HomotopyInvariance.html#ContinuousMap.Homotopic.exists_continuousLinearEquiv_pullback)).
+- **Classification by the infinite Grassmannian**: over a paracompact base, homotopy classes of maps X → Gr_k(𝕜^∞) correspond bijectively to isomorphism classes of rank-k bundles ([`classificationEquiv`](https://taucetiproject.org/docs/TauCeti/Topology/Grassmannian/Infinite/Classification.html#TauCeti.infiniteGrassmannian.classificationEquiv)).
+- **Homotopy invariance of the ring K⁰**: homotopic maps out of a paracompact R₁ space induce the same ring homomorphism on K⁰ ([`pullbackRingHom_eq_of_homotopic`](https://taucetiproject.org/docs/TauCeti/Topology/KTheory/Ring.html#TauCeti.TopologicalKZero.pullbackRingHom_eq_of_homotopic)).
+- **The realification–complexification identities**: complexification after realification is 1 + conjugation on complex K⁰ ([`complexify_realify`](https://taucetiproject.org/docs/TauCeti/Topology/KTheory/Conjugate.html#TauCeti.TopologicalKZero.complexify_realify)), and realification after complexification is multiplication by two on real K⁰ ([`realify_complexify`](https://taucetiproject.org/docs/TauCeti/Topology/KTheory/Complexification.html#TauCeti.TopologicalKZero.realify_complexify)).
+- **Exactness of the relative sequence at K⁰(X)**: K(X, Y) → K⁰(X) → K⁰(Y) is exact in the middle whenever every bundle on Y is a summand of a restricted bundle, which holds for compact normal Y ([`exact_toTopologicalKZero_topologicalKZeroPullback`](https://taucetiproject.org/docs/TauCeti/Topology/KTheory/Relative/Exact.html#TauCeti.RelativeTopologicalKZero.exact_toTopologicalKZero_topologicalKZeroPullback)). In particular, [K(X, {x₀}) is reduced K⁰](https://taucetiproject.org/docs/TauCeti/Topology/KTheory/Relative/Exact.html#TauCeti.RelativeTopologicalKZero.addEquivReduced).
 
 ### Notable definitions and infrastructure
 
-- **Finite-rank cores** ([`FiniteRankBundleCore`](https://taucetiproject.org/docs/TauCeti/Topology/VectorBundle/FiniteRank/Basic.html#TauCeti.FiniteRankBundleCore)) — bundles recorded as charts indexed by base points, with matrix transition maps. They form a preadditive category with Whitney-sum biproducts, pullback, duality, a [symmetric monoidal tensor product](https://taucetiproject.org/docs/TauCeti/Topology/VectorBundle/FiniteRank/Monoidal.html#TauCeti.FiniteRankBundleCore.instSymmetricCategory), realification and complexification. Conjugate, exterior-power and determinant functors are also present. This is the category that T2's group completion would act on, but it covers constant rank only.
-- **The finite Grassmannian** ([`finiteGrassmannian`](https://taucetiproject.org/docs/TauCeti/Topology/Grassmannian/Basic.html#TauCeti.finiteGrassmannian)) — a quotient of frames, compared with Mathlib's `Module.Grassmannian`. It is compact and Hausdorff, has graph charts, and carries a tautological bundle with γ ⊕ γ⊥ trivial. It comes with rank and ambient stabilization maps, and the Whitney-sum map is covered by a tautological bundle isomorphism. The [infinite Grassmannian](https://taucetiproject.org/docs/TauCeti/Topology/Grassmannian/Infinite.html#TauCeti.infiniteGrassmannian.isColimit) is their colimit.
-- **The companion pencil** ([`companionPencil_eq_mul`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/CompanionPencil.html#TauCeti.companionPencil_eq_mul)) — factors a polynomial's companion pencil into elementary matrices and diag(1, …, 1, p(z)), together with a continuous invertible homotopy between them. This is the first T4 ingredient for Bott periodicity.
+- **Topological K⁰ as a ring** ([`TopologicalKZero`](https://taucetiproject.org/docs/TauCeti/Topology/KTheory/Basic.html#TauCeti.TopologicalKZero)): the split Grothendieck group of real or complex bundles, multiplied by the atlas tensor product. It has rank, augmentation and the [basepoint splitting K⁰(X) ≅ Kred(X) × ℤ](https://taucetiproject.org/docs/TauCeti/Topology/KTheory/Reduced.html#TauCeti.TopologicalKZero.addEquivReducedProdInt), and it takes disjoint unions to products. A coordinate functor that respects tensor products [induces a ring homomorphism on K⁰](https://taucetiproject.org/docs/TauCeti/Topology/KTheory/CoordinateFunctor/Ring.html#TauCeti.CoordinateFunctor.kZeroRingHom). This is how [complexification](https://taucetiproject.org/docs/TauCeti/Topology/KTheory/Complexification.html#TauCeti.TopologicalKZero.complexify) and [conjugation](https://taucetiproject.org/docs/TauCeti/Topology/KTheory/Conjugate.html#TauCeti.TopologicalKZero.conjugate) arise, alongside duality and realification.
+- **The relative group K(X, Y)** ([`RelativeTopologicalKZero`](https://taucetiproject.org/docs/TauCeti/Topology/KTheory/Relative/Basic.html#TauCeti.RelativeTopologicalKZero)): generated by triples (E, F, σ) with σ an isomorphism over Y, modulo homotopy and the natural relations. It is functorial for [maps of pairs](https://taucetiproject.org/docs/TauCeti/Topology/KTheory/Relative/Pullback.html#TauCeti.RelativeTopologicalKZero.pullback).
+- **G-vector bundles** ([`EquivariantFiniteRankAtlas`](https://taucetiproject.org/docs/TauCeti/Topology/VectorBundle/FiniteRank/Atlas/Equivariant/Basic.html#TauCeti.EquivariantFiniteRankAtlas)): atlases with a continuous fibrewise linear action. They form a symmetric monoidal category with biproducts, and over a point their split Grothendieck group is [the representation ring, K_G(pt) ≅ R(G)](https://taucetiproject.org/docs/TauCeti/Topology/VectorBundle/FiniteRank/Atlas/Equivariant/Point.html#TauCeti.EquivariantFiniteRankAtlas.splitK0PointEquiv).
 
 ### Roadmap coverage
 
-**T1 is partial.** Done so far:
-
-- **T1.2:** most bundle operations, for constant-rank cores.
-- **T1.3:** metrics, and complements over compact bases.
-- **T1.5:** most of the finite Grassmannian carrier: frame and orthonormal quotients, graph charts, tautological and complement bundles, and stabilization.
-
-Missing in T1:
-
-- **T1.1:** the variable-rank atlas category has its definition and the reconstruction of a total space from an atlas. Its full faithfulness and essential surjectivity against actual bundles are not established here.
-- **T1.3:** splitting of short exact sequences and the homotopy of metric choices.
-- **T1.4:** homotopy invariance over X×I and clutching. Only the cylinder-subdivision and isomorphism-extension lemmas exist.
-- **T1.5:** the Stiefel fibrations and their connectivity bounds, and the Schubert cells. The sphere bundle SO(n) → SO(n+1) → Sⁿ is in place, but the general fibrations are not.
-- **T1.6:** classification and the stable carriers, beyond the colimit topology on the infinite Grassmannian.
-
-**T2, T3, T5, T6 and T7 are untouched.** T4 has only the companion-pencil algebra.
+- **T1.1 is done.**
+- **T1.3 is done except for homotopies between metric choices.**
+- **T1.2 is nearly done.** Variable-rank atlases now carry conjugation and complexification as well as duality, Whitney sum, tensor product and realification. Hom bundles and exterior powers exist only on constant-rank cores.
+- **T1.4 is partial.** Homotopy invariance, circle clutching and gluing over open covers are done. Clutching over disc and cone decompositions is not.
+- **T1.5 and T1.6 are partial.** The Stiefel fibrations, the unstable classification and now the stabilization SO(n) → SO(n+1) are done. Schubert cells, the CW structure and ℤ × BU and ℤ × BO are not.
+- **T2.0 is done except** for the exterior-power operations and λ_t, the compact comparison and K_c. Its ring-level content also covers most of T2.2. T2.1's comparison with [X, BU × ℤ], T2.3 and the Adams operations of T2.5 are untouched.
+- **T3 is partial.** T3.1 has the relative group, its pullbacks, middle exactness and the comparison with Kred for a based point. The comparison with Kred(X/Y) for general compact pairs is not done. The complexes, compact support, long exact sequence and products of T3.2–T3.5 are untouched.
+- **T6 is partial.** T6.1 is essentially in place. T6.2 has the monoidal G-bundle category and K_G(pt) ≅ R(G), but no K_G(X) on a general base.
+- **T4 has only companion-pencil algebra. T5 and T7 are untouched.**
 
 ## The frontier
 
-- **Homotopy invariance (T1.4)** — the cylinder-transport isomorphism pr_X*E₀ ≅ E over X×I. Continuous cylinder subdivisions, Hom-bundle continuity and extension of invertibility are all in place; the transport product and its independence of choices remain.
-- **Atlas equivalence (T1.1)** — prove that the variable-rank atlas category is equivalent to actual finite-rank bundles, which gives essential smallness. T2.0's group completion needs this category.
-- **Remaining T1.2 operations** — Hom bundles, the line-bundle identity Λʲ(L⊗E) ≅ L^⊗j ⊗ ΛʲE, and the coherence and base-change isomorphisms between the operations.
-- **Grassmannian classification (T1.5–T1.6)** — the general Stiefel fibrations, Schubert cells and classifying maps into the stable Grassmannian.
-- **K⁰ and KO⁰ (T2.0)** — group completion of the bundle category. It needs the atlas equivalence and, for homotopy invariance of K-classes, T1.4.
+- **The comparison K(X, Y) ≅ Kred(X/Y) (T3.1)**: prove it for compact Hausdorff closed pairs. The based-point case and middle exactness are already in place, and the comparison opens the way to the long exact sequence of T3.4.
+- **Exterior-power operations on K⁰ (T2.0, T2.3)**: build λʲ and λ_t on K⁰ with their sum law. This first needs exterior powers on variable-rank atlases, which exist so far only on constant-rank cores.
+- **Equivariant K-theory on a general base (T6.2)**: form K_G(X) from the monoidal G-bundle category, with equivariant homotopy invariance and naturality of K_G(pt) ≅ R(G).
+- **Clutching (T1.4)**: glue bundles over disc and cone decompositions from clutching functions. Bott periodicity in T4 needs this.
+- **Stable classification and Schubert cells (T1.5–T1.6)**: build ℤ × BU and ℤ × BO from the existing rank stabilization, and construct topological Schubert cells.

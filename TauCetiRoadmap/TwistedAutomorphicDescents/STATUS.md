@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"TwistedAutomorphicDescents","to_sha":"ab545a05a8f149e6a5c012f878b38163c490dc31","ts":"2026-12-23T15:06:22Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"isotropic-subspace parabolics and moduli, framed relevant pairs (§0.1); N_ℓ as unipotent radical; orbit comparison (§0.3); ambient datum (§0.6); unitary branch","state":"partial"},{"id":"Layer 1","state":"untouched"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"}],"readme_sha":"4589f4c08021dddd15d9801a12661ac8419333d2acfeb522833b54a300ac9b8a","roadmap":"TwistedAutomorphicDescents","to_sha":"ab545a05a8f149e6a5c012f878b38163c490dc31"}-->
+# Status: TwistedAutomorphicDescents
+
+This file documents the status of the TwistedAutomorphicDescents roadmap up until `ab545a0` (2026-12-23T15:06:22Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Only Layer 0, the rational Bessel coordinates, has begun, and only on its orthogonal side. There, the Bessel datum, its normal form, the Witt-index count, the Bessel subgroup, the flag stabilizer's Levi decomposition and the Bessel character are in place. Still missing from Layer 0 are the isotropic-subspace parabolics and moduli, framed relevant pairs, the rational orbit comparison and the ambient datum. Layers 1–7 have not begun.
+
+### Named results
+
+- **Existence of Bessel data**: over a field where 2 is invertible, a regular quadratic space of dimension d and Witt index r carries an orthogonal Bessel datum of index ℓ exactly when ℓ ≤ r and 2ℓ + 1 ≤ d ([`OrthogonalBesselDatum.nonempty_iff`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/QuadraticForm/BesselDatum.html#TauCeti.OrthogonalBesselDatum.nonempty_iff)).
+- **The Jiang–Zhang normal form of the anisotropic vector**: this is their Lemma 2.4, proved with a special orthogonal map rather than just an orthogonal one ([`OrthogonalBesselDatum.exists_specialOrthogonal_apply_w_eq_add_smul`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/QuadraticForm/BesselDatum.html#TauCeti.OrthogonalBesselDatum.exists_specialOrthogonal_apply_w_eq_add_smul)).
+- **The Levi decomposition of the flag stabilizer**: over a field, in finite dimension, the Levi subgroup is the direct product GL₁^ℓ × SO(V_ℓ). It consists of the special orthogonal maps preserving each line ⟨eᵢ⟩ and ⟨e₋ᵢ⟩, and it sits between the Bessel subgroup and the complete-flag parabolic ([`OrthogonalBesselDatum.leviSubgroupEquiv`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/QuadraticForm/BesselDatum/Levi.html#TauCeti.OrthogonalBesselDatum.leviSubgroupEquiv)).
+- **The Bessel subgroup is SO of the Bessel space**: extending by the identity identifies SO(V_ℓ ∩ w⊥) with the subgroup of SO(V) fixing every e±ᵢ and w ([`OrthogonalBesselDatum.besselSubgroupEquiv`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/QuadraticForm/BesselDatum.html#TauCeti.OrthogonalBesselDatum.besselSubgroupEquiv)). This is the roadmap's H with its embedding.
+- **Witt index of the Bessel space**: after a datum splits ℓ hyperbolic planes off V, the two cases of §0.5 become exact criteria ([first case](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/QuadraticForm/BesselDatum.html#TauCeti.OrthogonalBesselDatum.add_wittIndex_formClass_restrict_besselSpace_eq_iff), [second case](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/QuadraticForm/BesselDatum.html#TauCeti.OrthogonalBesselDatum.add_wittIndex_formClass_restrict_besselSpace_add_one_eq_iff)).
+
+### Notable definitions and infrastructure
+
+- **The orthogonal Bessel datum** ([`OrthogonalBesselDatum`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/QuadraticForm/BesselDatum.html#TauCeti.OrthogonalBesselDatum)): the isotropic flag, its dual vectors and the anisotropic w, together with the middle and Bessel spaces. It moves along isometries and [extension of scalars](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/QuadraticForm/BesselDatum.html#TauCeti.OrthogonalBesselDatum.baseChange), which gives later layers their localization step.
+- **The Bessel unipotent and its character** ([`OrthogonalBesselDatum.besselCharacter`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/QuadraticForm/BesselDatum/Unipotent.html#TauCeti.OrthogonalBesselDatum.besselCharacter)): N_ℓ carries the additive coordinate n ↦ B(n e₂, e₋₁) + ⋯ + B(n w, e₋ℓ) composed with ψ. This is the character a Bessel coefficient integrates against; it is invariant under the Bessel subgroup and transported along isometries.
+- **Split tori of hyperbolic families** ([`QuadraticMap.IsHyperbolicFamily.specialTorus`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/QuadraticForm/OrthogonalGroup/HyperbolicPair.html#QuadraticMap.IsHyperbolicFamily.specialTorus)): an injective torus in SO built from pairwise commuting tori of hyperbolic pairs. Together with [SO of a summand as a pointwise fixer](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/QuadraticForm/SpecialOrthogonal/FixingSubgroup.html#QuadraticMap.specialOrthogonalGroupEquivFixingSubgroup), it builds Levi factors and embeds smaller orthogonal groups.
+
+### Roadmap coverage
+
+Layer 0 is partial. §0.2, §0.4 and §0.5 are done on the orthogonal side. Most of the orthogonal Bessel datum API of §0.1 is done too: existence, transport, scalar extension, and the flag stabilizer as complete-flag parabolic with Levi GL₁^ℓ × SO(V_ℓ). A search of the index finds nothing for the rest of §0.1, namely the isotropic-subspace parabolics with Levi GL_j × SO(V_j), the normalized moduli, and the framed orthogonal relevant pairs. §0.3 has its unipotent and character, but not the rational nilpotent-orbit comparison or the localization of N_ℓ and its character. §0.6 is untouched. The unitary branch is not addressed on the roadmap's side, although Hermitian relevant-pair infrastructure exists under `SignedHermitianSpace`. Layers 1–7 are untouched; their carriers (automorphic realizations, Eisenstein families, local zeta integrals) are not available on the pinned APIs.
+
+## The frontier
+
+- **N_ℓ as the unipotent radical (§0.1, §0.3)**: N_ℓ is known to lie in the flag stabilizer and to be normalized by it. What remains is the semidirect decomposition of the flag stabilizer as the Levi subgroup times N_ℓ, plus scalar extension of N_ℓ and its character. No external blocker.
+- **Ambient datum for a prescribed relevant pair (§0.6)**: build, in H^a ⊥ W, a Bessel datum of index a − j − 1 and an isometry of its Bessel space onto V that respects W ⊂ V. This also needs the even-SO normalizer twist t. The existence criterion, hyperbolic splitting and Bessel subgroup are ready as inputs.
+- **Framed orthogonal relevant pairs (§0.1)**: an embedding W → V with an isometry of W⊥ onto H^j ⊥ Ee, along with forgetting, scalar extension and transport.
+- **Isotropic-subspace parabolics and moduli (§0.1)**: the stabilizer of span(e₁, …, e_j) with Levi GL_j × SO(V_j), and the normalized induction moduli of both parabolics. These depend on ReductiveGroups Layer 7b and the adjoint-modulus inputs the README lists.
+- **Rational Bessel orbit comparison (§0.3)**: match the Bessel character with the generalized Fourier character of a rational orbit of partition p_ℓ(d). This is blocked on the rational nilpotent-orbit and Fourier-support gaps the roadmap flags.

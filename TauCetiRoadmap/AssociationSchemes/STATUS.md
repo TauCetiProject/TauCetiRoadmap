@@ -1,0 +1,40 @@
+<!--tauceti-status:v1 {"roadmap":"AssociationSchemes","to_sha":"02914fb202af6e52004f565026b67287c163bdb3","ts":"2026-12-21T17:13:38Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","remaining":"kreinParam, the expansion E_i ∘ E_j = |X|⁻¹ ∑ q^k_ij E_k and the Krein conditions q^k_ij ≥ 0","state":"untouched"},{"id":"Layer 4","remaining":"4.2: the clique–coclique bound |C|·|D| ≤ |X| (the PSD projection exists); the 4.1 equality clause is not visibly stated","state":"partial"},{"id":"Layer 5","remaining":"5.1 step 4 (filtration layers = primitive idempotents) and johnson_eigenmatrix; 5.2 Erdős–Ko–Rado uniqueness","state":"partial"},{"id":"Layer 6","state":"done"}],"readme_sha":"b4c4d5a79192d846a0d1a2ca0d8620806f0cdb19c177550afca804465b63b4cb","roadmap":"AssociationSchemes","to_sha":"02914fb202af6e52004f565026b67287c163bdb3"}-->
+# Status: AssociationSchemes
+
+This file documents the status of the AssociationSchemes roadmap up until `02914fb` (2026-12-21T17:13:38Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layers 1, 2 and 6 are done: schemes have their primitive idempotents and eigenmatrices with `PQ = |X| I`, and distance-regular graphs and metric schemes are characterized. Layer 4 is done except for the clique–coclique bound. Layer 5 has the Johnson scheme and its Eberlein eigenvalues on the filtration. It still lacks the identification with primitive idempotents and the Erdős–Ko–Rado uniqueness. The Krein conditions (Layer 3) have not begun.
+
+### Named results
+
+- **Existence and uniqueness of the primitive idempotents** ([`exists_isPrimitiveIdempotents`](https://taucetiproject.org/docs/TauCeti/Combinatorics/AssociationScheme/Idempotents.html#TauCeti.IsAssocScheme.exists_isPrimitiveIdempotents)) — the Bose–Mesner algebra of a scheme with `d` classes has `d + 1` orthogonal primitive idempotents with `E_0 = J/|X|`, unique [up to a permutation fixing `0`](https://taucetiproject.org/docs/TauCeti/Combinatorics/AssociationScheme/Idempotents.html#TauCeti.IsPrimitiveIdempotents.exists_perm_eq_comp) (Godsil 1.4.1, 1.5.1).
+- **The inverse and orthogonality relations of the eigenmatrices** ([`eigenmatrix_mul_dualEigenmatrix`](https://taucetiproject.org/docs/TauCeti/Combinatorics/AssociationScheme/Eigenmatrices.html#TauCeti.eigenmatrix_mul_dualEigenmatrix)) — `PQ = QP = |X| I` and `∑_i m_i P_ij P_ik = |X| v_j δ_jk`. From these, [the characteristic polynomial of each intersection matrix](https://taucetiproject.org/docs/TauCeti/Combinatorics/AssociationScheme/Eigenmatrices.html#TauCeti.charpoly_intersectionMatrix) splits over a column of `P`.
+- **Delsarte's inequalities** ([`sum_innerDistribution_mul_dualEigenmatrix_nonneg`](https://taucetiproject.org/docs/TauCeti/Combinatorics/AssociationScheme/Inequalities.html#TauCeti.sum_innerDistribution_mul_dualEigenmatrix_nonneg)) — for every subset with inner distribution `a`, every entry of `aQ` is nonnegative. This is the foundation of the linear-programming method.
+- **The Johnson eigenvalues on the filtration** ([`adjMat_johnsonRel_mulVec_sub_eberlein_smul_mem_span_containsVec`](https://taucetiproject.org/docs/TauCeti/Combinatorics/AssociationScheme/Johnson.html#TauCeti.adjMat_johnsonRel_mulVec_sub_eberlein_smul_mem_span_containsVec)) — each Johnson adjacency matrix `A_i` acts on `U_(j+1)/U_j` as the [Eberlein value](https://taucetiproject.org/docs/TauCeti/Combinatorics/AssociationScheme/Johnson.html#TauCeti.eberlein) `∑_h (−1)^h C(j, h) C(k − j, i − h) C(n − k − j, i − h)`.
+- **The characterization of distance-regular graphs** ([`isDistanceRegular_iff`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/DistanceRegular/AssociationScheme.html#SimpleGraph.isDistanceRegular_iff)) — a finite graph is distance-regular exactly when it is connected and its distance classes form a symmetric association scheme.
+
+### Notable definitions and infrastructure
+
+- [`IsPrimitiveIdempotents`](https://taucetiproject.org/docs/TauCeti/Combinatorics/AssociationScheme/Idempotents.html#TauCeti.IsPrimitiveIdempotents) packages a complete orthogonal family in the algebra with `E_0 = J/|X|`. Every later theorem is stated for an arbitrary such family. Members are shown symmetric, positive semidefinite and spanning, which is what the Schur-product argument for the Krein conditions will consume.
+- [`eigenmatrix`](https://taucetiproject.org/docs/TauCeti/Combinatorics/AssociationScheme/Eigenmatrices.html#TauCeti.eigenmatrix) and [`dualEigenmatrix`](https://taucetiproject.org/docs/TauCeti/Combinatorics/AssociationScheme/Eigenmatrices.html#TauCeti.dualEigenmatrix) define `P` and `Q` by traces, in the Brouwer–Haemers normalisation. With [the two basis expansions](https://taucetiproject.org/docs/TauCeti/Combinatorics/AssociationScheme/Eigenmatrices.html#TauCeti.adjMat_eq_sum_and_eq_sum_adjMat), they translate between adjacency and idempotent coordinates throughout Layers 3–5.
+- The Frobenius projection onto the Bose–Mesner algebra is written [in idempotent coordinates](https://taucetiproject.org/docs/TauCeti/Combinatorics/AssociationScheme/Delsarte.html#TauCeti.starProjection_bmAlgebra_eq_sum_idempotents) and shown [positive semidefinite](https://taucetiproject.org/docs/TauCeti/Combinatorics/AssociationScheme/Delsarte.html#TauCeti.IsAssocScheme.posSemidef_starProjection_bmAlgebra). This is the matrix `N` of the clique–coclique route.
+
+### Roadmap coverage
+
+- **Done: Layers 1, 2 and 6.** Layer 1 has the Bose–Mesner algebra (1.1) and the primitive idempotents with their API (1.2). Layer 2 has the two bases (2.1), `PQ = |X| I` (2.2) and the intersection-matrix characteristic polynomials (2.3). Layer 6 has the distance-regular characterization and [metric ⇔ P-polynomial](https://taucetiproject.org/docs/TauCeti/Combinatorics/AssociationScheme/Metric.html#TauCeti.IsAssocScheme.metric_iff_pPolynomial).
+- **Partial: Layers 4 and 5.** In Layer 4, 4.1 and 4.3 are proved. For 4.2, only the positive semidefinite projection exists; the bound `|C| · |D| ≤ |X|` itself does not. The equality clause of 4.1 (`(aQ)_j = 0` exactly when `E_j χ = 0`) is not visible as a separate statement. In Layer 5, steps 1–3 and 5 of 5.1 are proved. Step 4, which identifies the layers `U_j ⊖ U_(j−1)` with primitive idempotents, is missing, and so is `johnson_eigenmatrix`. 5.2 is absent.
+- **Untouched: Layer 3.** The tree has no `kreinParam` and no Hadamard expansion of `E_i ∘ E_j`.
+
+## The frontier
+
+- **The clique–coclique bound (4.2)**: the projection `N` is positive semidefinite. What remains is the final comparison `xᵀ N x ≥ |C|²|D|²/|X|²` against `xᵀ N x = |C||D|/|X|`.
+- **The Johnson idempotents (5.1, step 4)**: show that the orthogonal complements of `U_(j−1)` in `U_j` are the column spaces of primitive idempotents, then package `johnson_eigenmatrix` with `P_ji = eberlein n k i j`. All inputs (1.2, 2.1, the Eberlein action) are now in the tree.
+- **The Krein conditions (3.1)**: define `kreinParam`, expand `E_i ∘ E_j` in the idempotent basis, and get `q^k_ij ≥ 0` from the Schur product theorem. The prerequisites 1.2 and 2.1 are done.
+- **Erdős–Ko–Rado uniqueness (5.2)**: waits only on 5.1. The suppliers exist: [the equality case of Hoffman's ratio bound](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/AdjMatrix/IndepNum.html#SimpleGraph.card_neighbor_inter_eq_of_eq) and the [Kneser graphs](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Kneser.html#TauCeti.kneserGraph). Only the case `k = 2` is [known by other means](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Kneser/ErdosKoRado.html#TauCeti.exists_subset_kneserStar_two).
+- **Delsarte's equality clause (4.1)**: if the landed statement covers only the inequality, add the characterization of `(aQ)_j = 0` through `E_j χ = 0`.

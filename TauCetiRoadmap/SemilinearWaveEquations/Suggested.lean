@@ -16,10 +16,14 @@ dimension `d` with Lebesgue measure, and the Fourier transform is Mathlib's
 equation is `Pu + m²u + μ|u|^{p-1}u = 0` with `m ≥ 0` and `p > 1`; `μ = 1` is the defocusing case
 and `μ = -1` the focusing case. Energy solutions are pairs `(u, v)` of `L²`-valued curves on
 `[0, T)`, `u` continuous into `H¹` with derivative `v`, in the space-time Strichartz class for
-`d ≥ 3`, satisfying the equation against Schwartz test functions (`IsNLWSolution`). Classical
-solutions are real `C²` functions on `ℝ × E` satisfying the equation for `t ≥ 0`
-(`IsClassicalSolution`). The energy-critical power `(d + 2)/(d - 2)` is `criticalPower E`; for
-`d ≤ 2`, where the power is unrestricted, hypotheses read `3 ≤ finrank ℝ E → p ≤ criticalPower E`.
+`d ≥ 3`, satisfying the equation against Schwartz test functions (`IsNLWSolution`); the same class
+without the space-time clause, for `Pu = |u|^p`, is `IsSourceSolution`. Classical solutions are
+real `C²` functions on `ℝ × E` satisfying the equation for `t ≥ 0` (`IsClassicalSolution`), and weak
+solutions of `Pu = F(u)` are real functions `u`, with `u` and `F(u)` locally integrable, satisfying
+it against smooth test functions, data terms included (`IsWeakSolution`). The energy-critical
+power `(d + 2)/(d - 2)` is `criticalPower E`; for `d ≤ 2`, where the power is unrestricted,
+hypotheses read `3 ≤ finrank ℝ E → p ≤ criticalPower E`. The Strauss exponent, for `d ≥ 2`, is
+`straussExponent E`.
 
 Stated here:
 - local well-posedness below and at the energy-critical power, with uniqueness, maximality and
@@ -34,16 +38,26 @@ Stated here:
   (§6.3–§6.4);
 - John's dichotomy at `1 + √2` and Kato's blow-up theorem (§7.1–§7.2);
 - the decay of free Klein–Gordon waves and small-data global existence for quadratic
-  Klein–Gordon equations in three dimensions (§8.1–§8.2).
+  Klein–Gordon equations in three dimensions (§8.1–§8.2);
+- the Morawetz estimate in every dimension `d ≥ 3` and decay at and above the conformal power
+  (§9.1–§9.2);
+- blow-up below and at the Strauss exponent in every dimension `d ≥ 2`, and unique global
+  solutions and blow-up in one dimension (§10.2–§10.4);
+- small-data global existence above the Strauss exponent: classical solutions in two dimensions
+  and weak solutions in `d ≥ 3` up to the conformal power (§11.1, §11.3).
 
-Lindblad and Sogge's thresholds (§2.3), which are not a headline theorem, are stated only in the
-README.
+Lindblad and Sogge's thresholds (§2.3), the conformal law (§9.2), Ginibre and Velo's two-power
+scattering (§9.3), Morawetz and Strauss's cubic Klein–Gordon scattering (§9.4), the solution
+theory, test functions and representation formulas of §10.1, the weighted Strichartz estimates and
+their analytic inputs (§11.2), and the weighted bound, the uniqueness and the general
+nonlinearities of §11.3 have no Lean statement here and are stated only in the README.
 -/
 
 @[expose] public section
 
 open MeasureTheory Real FourierTransform Module Set Filter Topology
 open scoped ENNReal NNReal InnerProductSpace SchwartzMap FourierTransform Laplacian ContDiff
+  ComplexOrder
 
 noncomputable section
 
@@ -360,6 +374,146 @@ theorem exists_isClassicalSolution_one_of_quadratic (hd : finrank ℝ E = 3)
     {f g : E → ℝ} (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g) (hfc : HasCompactSupport f)
     (hgc : HasCompactSupport g) :
     HasSmallDataSolutions ⊤ 1 (fun z τ ξ ↦ G (z, τ, ξ)) f g := by
+  sorry
+
+/-! ## Layer 9: the Morawetz estimate in every dimension, decay and scattering -/
+
+/-- **The Morawetz estimate in every dimension** (§9.1). For `d ≥ 3` and `1 < p ≤ p*`, energy
+solutions of the defocusing equation satisfy
+`∫∫ |u|^{p+1}/|x| ≤ (4(p + 1)/((d - 1)(p - 1))) E`. -/
+theorem lintegral_rpow_div_norm_le_of_three_le_finrank (hd : 3 ≤ finrank ℝ E) {m p T : ℝ}
+    (hm : 0 ≤ m) (hp : 1 < p) (hpc : p ≤ criticalPower E)
+    {u v : ℝ → Lp ℂ 2 (volume : Measure E)} (hu : IsNLWSolution 1 m p T u v) :
+    ∫⁻ t in Ico 0 T, ∫⁻ x, ‖(u t : E → ℂ) x‖ₑ ^ (p + 1) / ‖x‖ₑ ≤
+      ENNReal.ofReal (4 * (p + 1) / ((finrank ℝ E - 1) * (p - 1)) *
+        energy 1 m p (u 0) (v 0)) := by
+  sorry
+
+/-- **Decay at and above the conformal power** (§9.2). For `d ≥ 3`, `m = 0` and
+`(d + 3)/(d - 1) ≤ p < p*`, the global solution of the defocusing wave equation with Schwartz data
+satisfies `‖u(t)‖_l ≤ C t^{-(d-1)(1/2-1/l)}` for `t ≥ 1` and `2 ≤ l ≤ 2*`, with `C` depending on
+the data. -/
+theorem eLpNorm_le_of_conformalPower_le (hd : 3 ≤ finrank ℝ E) {p : ℝ}
+    (hp : (finrank ℝ E + 3) / (finrank ℝ E - 1) ≤ p) (hpc : p < criticalPower E)
+    (f g : 𝓢(E, ℂ)) {u v : ℝ → Lp ℂ 2 (volume : Measure E)}
+    (hu : ∀ T, IsNLWSolution 1 0 p T u v) (hu₀ : u 0 = f.toLp 2) (hv₀ : v 0 = g.toLp 2) :
+    ∃ C : ℝ, ∀ l : ℝ, 2 ≤ l → l ≤ criticalPower E + 1 → ∀ t : ℝ, 1 ≤ t →
+      eLpNorm (u t : E → ℂ) (ENNReal.ofReal l) volume ≤
+        ENNReal.ofReal (C * t ^ (-((finrank ℝ E : ℝ) - 1) * (1 / 2 - 1 / l))) := by
+  sorry
+
+/-! ## Layer 10: blow-up below and at the Strauss exponent, and one space dimension -/
+
+variable (E) in
+/-- The **Strauss exponent** `p₀(d) = (d + 1 + √(d² + 10d - 7))/(2(d - 1))`, the positive root of
+`(d - 1)p² - (d + 1)p - 2` for `d ≥ 2` (Conventions). -/
+def straussExponent : ℝ :=
+  (finrank ℝ E + 1 + √((finrank ℝ E : ℝ) ^ 2 + 10 * finrank ℝ E - 7)) / (2 * (finrank ℝ E - 1))
+
+/-- `(u, v)` is an **energy solution of `Pu = |u|^p`** on `[0, T)` (§10.1): `u` is differentiable
+in `L²` with derivative `v`, `v` is continuous into `L²`, `u` is continuous into `H¹`, and for every
+Schwartz `φ` and `t ∈ [0, T)`,
+`⟪φ, v(t)⟫ = ⟪φ, v(0)⟫ + ∫₀ᵗ (⟪Δφ, u(s)⟫ + ∫ conj(φ) |u(s)|^p dx) ds`. -/
+def IsSourceSolution (p T : ℝ) (u v : ℝ → Lp ℂ 2 (volume : Measure E)) : Prop :=
+  (∀ t ∈ Ico 0 T, HasDerivWithinAt u (v t) (Ico 0 T) t) ∧ ContinuousOn v (Ico 0 T) ∧
+  (∀ t ∈ Ico 0 T, gradientNormSq (u t) ≠ ⊤) ∧
+  ContinuousOn (fun t ↦ (gradientNormSq (u t)).toReal) (Ico 0 T) ∧
+  ∀ φ : 𝓢(E, ℂ), ∀ t ∈ Ico 0 T,
+    ⟪φ.toLp 2, v t⟫_ℂ = ⟪φ.toLp 2, v 0⟫_ℂ +
+      ∫ s in Ioc 0 t, (⟪(Δ φ).toLp 2, u s⟫_ℂ +
+        ∫ x, (starRingEnd ℂ) (φ x) * ((‖(u s : E → ℂ) x‖ ^ p : ℝ) : ℂ))
+
+/-- **Blow-up below the Strauss exponent** (§10.2). For `d ≥ 2` and `1 < p < p₀(d)`, real
+nonnegative data in `H¹ × L²` that vanish outside `B(0, R)` and are not both zero have no global
+energy solution of `Pu = |u|^p` vanishing outside the cone `{|x| ≤ R + t}`. -/
+theorem not_exists_isSourceSolution_of_lt_straussExponent (hd : 2 ≤ finrank ℝ E) {p R : ℝ}
+    (hp : 1 < p) (hp₀ : p < straussExponent E) {f g : Lp ℂ 2 (volume : Measure E)}
+    (hf : gradientNormSq f ≠ ⊤) (hf₀ : ∀ᵐ x, 0 ≤ (f : E → ℂ) x) (hg₀ : ∀ᵐ x, 0 ≤ (g : E → ℂ) x)
+    (hfR : ∀ᵐ x, R < ‖x‖ → (f : E → ℂ) x = 0) (hgR : ∀ᵐ x, R < ‖x‖ → (g : E → ℂ) x = 0)
+    (hfg : f ≠ 0 ∨ g ≠ 0) :
+    ¬∃ u v : ℝ → Lp ℂ 2 (volume : Measure E), u 0 = f ∧ v 0 = g ∧
+      (∀ T, IsSourceSolution p T u v) ∧
+      ∀ t, 0 ≤ t → ∀ᵐ x, R + t < ‖x‖ → (u t : E → ℂ) x = 0 := by
+  sorry
+
+/-- **Blow-up at the Strauss exponent in four or more dimensions** (§10.3). For `d ≥ 4` and
+`p = p₀(d)`, the conclusion of §10.2 holds. -/
+theorem not_exists_isSourceSolution_of_straussExponent (hd : 4 ≤ finrank ℝ E) {R : ℝ}
+    {f g : Lp ℂ 2 (volume : Measure E)} (hf : gradientNormSq f ≠ ⊤)
+    (hf₀ : ∀ᵐ x, 0 ≤ (f : E → ℂ) x) (hg₀ : ∀ᵐ x, 0 ≤ (g : E → ℂ) x)
+    (hfR : ∀ᵐ x, R < ‖x‖ → (f : E → ℂ) x = 0) (hgR : ∀ᵐ x, R < ‖x‖ → (g : E → ℂ) x = 0)
+    (hfg : f ≠ 0 ∨ g ≠ 0) :
+    ¬∃ u v : ℝ → Lp ℂ 2 (volume : Measure E), u 0 = f ∧ v 0 = g ∧
+      (∀ T, IsSourceSolution (straussExponent E) T u v) ∧
+      ∀ t, 0 ≤ t → ∀ᵐ x, R + t < ‖x‖ → (u t : E → ℂ) x = 0 := by
+  sorry
+
+/-- **Schaeffer's theorem** (§10.3). In two and three dimensions and for `p = p₀(d)`, smooth
+compactly supported data with `∫ g > 0` have no global `C²` solution of `Pu = |u|^p`. -/
+theorem not_exists_isClassicalSolution_of_straussExponent
+    (hd : finrank ℝ E = 2 ∨ finrank ℝ E = 3) {f g : E → ℝ} (hf : ContDiff ℝ ∞ f)
+    (hg : ContDiff ℝ ∞ g) (hfc : HasCompactSupport f) (hgc : HasCompactSupport g)
+    (hg₀ : 0 < ∫ x, g x) :
+    ¬∃ u : ℝ → E → ℝ, IsClassicalSolution 0 (fun z _ _ ↦ |z| ^ straussExponent E) u ∧
+      u 0 = f ∧ ∀ x, deriv (fun s ↦ u s x) 0 = g x := by
+  sorry
+
+/-- **Unique global solutions in one dimension** (§10.4). For `d = 1`, `m ≥ 0` and every `p > 1`,
+data in `H¹ × L²` have a unique global energy solution of the defocusing equation, which conserves
+the energy. -/
+theorem existsUnique_global_isNLWSolution_of_finrank_eq_one (hd : finrank ℝ E = 1) {m p : ℝ}
+    (hm : 0 ≤ m) (hp : 1 < p) {f g : Lp ℂ 2 (volume : Measure E)} (hf : gradientNormSq f ≠ ⊤) :
+    ∃ u v : ℝ → Lp ℂ 2 (volume : Measure E), u 0 = f ∧ v 0 = g ∧
+      (∀ T, IsNLWSolution 1 m p T u v) ∧
+      (∀ t, 0 ≤ t → energy 1 m p (u t) (v t) = energy 1 m p f g) ∧
+      ∀ (T : ℝ) (u' v' : ℝ → Lp ℂ 2 (volume : Measure E)),
+        IsNLWSolution 1 m p T u' v' → u' 0 = f → v' 0 = g → EqOn u' u (Ico 0 T) := by
+  sorry
+
+/-- **Kato's blow-up theorem in one dimension** (§10.4). For `d = 1` and every `q > 1`, smooth
+compactly supported data with `∫ g > 0` have no global `C²` solution of `Pu = |u|^q`. -/
+theorem not_exists_isClassicalSolution_of_finrank_eq_one (hd : finrank ℝ E = 1) {q : ℝ}
+    (hq : 1 < q) {f g : E → ℝ} (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g)
+    (hfc : HasCompactSupport f) (hgc : HasCompactSupport g) (hg₀ : 0 < ∫ x, g x) :
+    ¬∃ u : ℝ → E → ℝ, IsClassicalSolution 0 (fun z _ _ ↦ |z| ^ q) u ∧ u 0 = f ∧
+      ∀ x, deriv (fun s ↦ u s x) 0 = g x := by
+  sorry
+
+/-! ## Layer 11: small-data global existence above the Strauss exponent -/
+
+/-- **Glassey's theorem** (§11.1). In two dimensions and for `p > p₀(2) = (3 + √17)/2`, smooth
+compactly supported data `(εf, εg)` have global `C²` solutions of `Pu = |u|^p` for every small
+`ε > 0`. -/
+theorem exists_isClassicalSolution_of_straussExponent_lt (hd : finrank ℝ E = 2) {p : ℝ}
+    (hp : straussExponent E < p) {f g : E → ℝ} (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g)
+    (hfc : HasCompactSupport f) (hgc : HasCompactSupport g) :
+    HasSmallDataSolutions 2 0 (fun z _ _ ↦ |z| ^ p) f g := by
+  sorry
+
+/-- `u` is a **weak solution** of `Pu = F(u)` on `[0, T)` with data `(f, g)` (§11.3): `u` and
+`F(u)` are locally integrable on `[0, T) × E`, and for every smooth compactly supported `φ` on
+`ℝ × E` whose support lies in `{t < T}`,
+`∫∫_{t ≥ 0} u (∂ₜ²φ - Δφ) = ∫∫_{t ≥ 0} F(u) φ + ∫ g φ(0, ·) - ∫ f ∂ₜφ(0, ·)`. -/
+def IsWeakSolution (F : ℝ → ℝ) (T : ℝ) (f g : E → ℝ) (u : ℝ → E → ℝ) : Prop :=
+  LocallyIntegrableOn (Function.uncurry u) (Ico (0 : ℝ) T ×ˢ (univ : Set E)) ∧
+  LocallyIntegrableOn (fun z : ℝ × E ↦ F (Function.uncurry u z))
+    (Ico (0 : ℝ) T ×ˢ (univ : Set E)) ∧
+  ∀ φ : ℝ × E → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ → (∀ z ∈ tsupport φ, z.1 < T) →
+    ∫ z in Ici (0 : ℝ) ×ˢ (univ : Set E), Function.uncurry u z *
+        (deriv (deriv fun s ↦ φ (s, z.2)) z.1 - Δ (fun y ↦ φ (z.1, y)) z.2) =
+      (∫ z in Ici (0 : ℝ) ×ˢ (univ : Set E), F (Function.uncurry u z) * φ z) +
+        (∫ x, g x * φ (0, x)) - ∫ x, f x * deriv (fun s ↦ φ (s, x)) 0
+
+/-- **Georgiev, Lindblad and Sogge's theorem** (§11.3). For `d ≥ 3` and
+`p₀(d) < p ≤ (d + 3)/(d - 1)`, smooth compactly supported data `(εf, εg)` have, for every small
+`ε > 0`, a global weak solution of `Pu = |u|^p` with `u ∈ L^{p+1}([0, ∞) × E)`. -/
+theorem exists_isWeakSolution_of_straussExponent_lt (hd : 3 ≤ finrank ℝ E) {p : ℝ}
+    (hp : straussExponent E < p) (hpc : p ≤ (finrank ℝ E + 3) / (finrank ℝ E - 1))
+    {f g : E → ℝ} (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g) (hfc : HasCompactSupport f)
+    (hgc : HasCompactSupport g) :
+    ∃ ε₀ > 0, ∀ ε ∈ Ioo 0 ε₀, ∃ u : ℝ → E → ℝ,
+      (∀ T, IsWeakSolution (fun s ↦ |s| ^ p) T (ε • f) (ε • g) u) ∧
+      ∫⁻ z in Ici (0 : ℝ) ×ˢ (univ : Set E), ‖Function.uncurry u z‖ₑ ^ (p + 1) < ⊤ := by
   sorry
 
 end TauCetiRoadmap.SemilinearWaveEquations

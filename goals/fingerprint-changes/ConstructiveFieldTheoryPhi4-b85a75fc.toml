@@ -1,0 +1,7 @@
+[[section]]
+key = "ConstructiveFieldTheoryPhi4.7.2"
+from_fp = "b02d2b4935a7"
+to_fp = "612f8bd870f6"
+fp_rule = 1
+kind = "strengthened"
+note = "The structure ReachabilityScheme did not require its single-site measures to be probability measures; it now carries that as a field, and the section says so."

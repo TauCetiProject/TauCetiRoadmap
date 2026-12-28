@@ -1,0 +1,35 @@
+<!--tauceti-status:v1 {"roadmap":"BernoulliPercolation","to_sha":"9c8134debbbd9deaa4c9e0b0bf056a122a438d8a","ts":"2026-12-19T06:57:19Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","state":"done"},{"id":"Layer 6","remaining":"the conclusion of Peierls's argument, theta(p) \u003e 0 for p \u003e 2/3 on Z^2, and then p_c(d) \u003c= 2/3 for d \u003e= 2","state":"partial"}],"readme_sha":"431a9d28f319551ef01dbc6a03d825beb7c48514b42af0fdf2ee44f8c11223e9","roadmap":"BernoulliPercolation","to_sha":"9c8134debbbd9deaa4c9e0b0bf056a122a438d8a"}-->
+# Status: BernoulliPercolation
+
+This file documents the status of the BernoulliPercolation roadmap up until `9c8134d` (2026-12-19T06:57:19Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Five of the six layers are done: the basic objects, the monotone coupling, Harris's inequality, the zero–one law and the lower bound 1/(2d − 1) ≤ p_c(d). The planar layer is partial. Its duality theorem, Peierls's contour bound and the comparison of dimensions are in. Two steps are missing: the conclusion θ(p) > 0 for p > 2/3 on ℤ², and the upper bound p_c(d) ≤ 2/3 that follows from it.
+
+### Named results
+
+- **Harris's inequality**: for a Bernoulli random subset of a countable set, any two measurable increasing families of sets are positively correlated ([`setBernoulli_mul_le_of_isUpperSet`](https://taucetiproject.org/docs/TauCeti/Probability/ProductMeasure/Harris.html#ProbabilityTheory.setBernoulli_mul_le_of_isUpperSet)).
+- **The zero–one law for an infinite cluster**: the probability that some open cluster is infinite is 0 or 1 ([`bondPercolation_setOf_exists_supp_infinite_eq_zero_or_one`](https://taucetiproject.org/docs/TauCeti/Probability/Percolation/ZeroOne.html#TauCeti.bondPercolation_setOf_exists_supp_infinite_eq_zero_or_one)), and it is 1 exactly when θ(p) > 0 ([`bondPercolation_setOf_exists_supp_infinite_eq_one_iff`](https://taucetiproject.org/docs/TauCeti/Probability/Percolation/ZeroOne.html#TauCeti.bondPercolation_setOf_exists_supp_infinite_eq_one_iff)).
+- **The lower bound on the critical probability**: 1/(2d − 1) ≤ p_c(d) in every dimension, so p_c(2) ≥ 1/3 ([`one_div_le_criticalProb`](https://taucetiproject.org/docs/TauCeti/Probability/Percolation/SelfAvoidingWalk.html#TauCeti.one_div_le_criticalProb)). It comes from counting self-avoiding walks.
+- **Finite clusters are enclosed by closed dual cycles**: if the cluster of the origin in a configuration on ℤ² is finite, some cycle of closed dual edges surrounds the origin ([`exists_isCycle_surrounds_of_finite`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/LatticeGraph/Dual.html#SimpleGraph.exists_isCycle_surrounds_of_finite)).
+- **Peierls's contour bound**: take p > 2/3 and q = 3(1 − p). The chance that a closed dual cycle surrounds the origin and crosses the positive ray at index at least m is at most q^(2m+4)/(9(1 − q)(1 − q²)) ([`bondPercolation_real_closedDualCycleEvent_le`](https://taucetiproject.org/docs/TauCeti/Probability/Percolation/Peierls.html#TauCeti.bondPercolation_real_closedDualCycleEvent_le)). This is the bound the README's step 3 asks for, and so it drops below 1 for large m.
+
+### Notable definitions and infrastructure
+
+- **The closed dual graph and surrounding walks** ([`closedDualGraph`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/LatticeGraph/Dual.html#SimpleGraph.closedDualGraph), [`Surrounds`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/LatticeGraph/Dual.html#SimpleGraph.Walk.Surrounds)) make planar duality combinatorial. A dual edge is open when the primal edge it crosses is closed, and a closed walk surrounds the origin when it uses an odd number of ray edges. Every step of Peierls's argument is stated in these terms.
+- **Kolmogorov's zero–one law for Bernoulli random sets** ([`setBernoulli_eq_zero_or_one`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/SetBernoulli.html#ProbabilityTheory.setBernoulli_eq_zero_or_one)): an event insensitive to finitely many elements has probability 0 or 1. It rests on a characterisation of tail events of a product as the events insensitive to finitely many coordinates, which other zero–one arguments can reuse.
+- **Conditioning on finitely many coordinates** ([`condExp_piFinset_infinitePi_ae_eq`](https://taucetiproject.org/docs/TauCeti/Probability/ProductMeasure/CondExp.html#TauCeti.condExp_piFinset_infinitePi_ae_eq)): under a product measure, the conditional expectation given finitely many coordinates is the partial integral over the rest. This is what carries Harris's inequality from finitely many edges to all events.
+
+### Roadmap coverage
+
+Layers 1 to 5 are done. For the monotone coupling, θ is [nondecreasing in p](https://taucetiproject.org/docs/TauCeti/Probability/Percolation/Monotone.html#TauCeti.percolationProb_mono), and the README's single `percolationProb_phases` landed as one theorem for each side of p_c. The zero–one law and its equivalence with θ(p) > 0 landed under names different from the README's. Layer 6 is partial. Sections 6.1 (the closed dual graph, ray edges, `Surrounds`) and 6.2 (enclosure of finite clusters) are done. Section 6.3 has the contour bound and the existence of an m with probability below 1 ([`exists_bondPercolation_real_closedDualCycleEvent_lt_one`](https://taucetiproject.org/docs/TauCeti/Probability/Percolation/Peierls.html#TauCeti.exists_bondPercolation_real_closedDualCycleEvent_lt_one)), but not the conclusion θ(p) > 0. Section 6.4 has the comparison of dimensions: [θ is nondecreasing in d](https://taucetiproject.org/docs/TauCeti/Probability/Percolation/Dimension.html#TauCeti.percolationProb_le_of_le) and [p_c is nonincreasing in d](https://taucetiproject.org/docs/TauCeti/Probability/Percolation/Dimension.html#TauCeti.criticalProb_antitone). It does not have p_c(d) ≤ 2/3. A search of the tree finds no theorem giving θ(p) > 0 for p > 2/3 and no upper bound of 2/3 on p_c.
+
+## The frontier
+
+- **θ(p) > 0 for p > 2/3 on ℤ²** (6.3, the README's `percolationProb_pos_of_two_thirds_lt`): every ingredient is now in the tree. What remains is the assembly. If the first m ray edges are open and the cluster of the origin is finite, the enclosure theorem forces the closed-dual-cycle event at index m. That event is decreasing ([`isLowerSet_closedDualCycleEvent`](https://taucetiproject.org/docs/TauCeti/Probability/Percolation/Peierls.html#TauCeti.isLowerSet_closedDualCycleEvent)), so Harris's inequality gives θ(p) ≥ p^m(1 − P(B_m)), which is positive for the m the contour bound provides.
+- **p_c(d) ≤ 2/3 for d ≥ 2** (6.4, `criticalProb_le_two_thirds`): this follows in a few lines from the previous item and the comparison of dimensions, and it completes the headline 1/3 ≤ p_c(2) ≤ 2/3.

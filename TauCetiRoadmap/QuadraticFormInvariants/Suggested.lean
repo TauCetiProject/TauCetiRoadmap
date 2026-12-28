@@ -1,4 +1,3 @@
-import Mathlib
 import TauCeti.Algebra.Quaternion.BrauerClass
 import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Hasse.Basic
 import TauCeti.NumberTheory.HilbertSymbol.Basic

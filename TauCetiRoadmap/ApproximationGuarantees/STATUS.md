@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"ApproximationGuarantees","to_sha":"5bfb6b7ff5fb7804c4e02463a0f4598899a7fdb2","ts":"2026-12-23T00:09:56Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"1.2 only: the harmonic tightness family and the bound on greedy-sequence length by the number of elements","state":"partial"},{"id":"Layer 2","remaining":"2.2 rounding and pricing corollaries; 2.4 locally optimal cuts; maximal matchings exist only for finite matching number","state":"partial"},{"id":"Layer 3","remaining":"3.1 edge and graph lengths and the walk link; 3.3 tree and matching lower bounds; 3.4 doubling and tree-plus-matching tours","state":"partial"},{"id":"Layer 4","remaining":"4.3 bin packing and its tightness family","state":"partial"}],"readme_sha":"e80e4a3575c17367d02c2d42b7dc623fbcb6d914f56c1ebbc1d07b0bcaf997c0","roadmap":"ApproximationGuarantees","to_sha":"5bfb6b7ff5fb7804c4e02463a0f4598899a7fdb2"}-->
+# Status: ApproximationGuarantees
+
+This file documents the status of the ApproximationGuarantees roadmap up until `5bfb6b7` (2026-12-23T00:09:56Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Set systems (Layer 1) have every theorem except two small items of 1.2. Both of Graham's bounds for list schedules are proved with their tightness families, and so is the knapsack half bound. Half-integrality and persistency for vertex covers have landed. What has not begun: locally optimal cuts, bin packing, and the tree and matching bounds for tours.
+
+### Named results
+
+- **The harmonic bound (Johnson, Lovász, Chvátal)** — for nonnegative costs and sets of at most `d` elements, every greedy sequence costs at most `H_d` times every fractional cover ([`IsGreedy.sum_cost_le_harmonic_mul`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SetFamily/GreedyCover.html#TauCeti.IsGreedy.sum_cost_le_harmonic_mul)).
+- **Half-integrality and persistency (Nemhauser, Trotter)** — extreme fractional vertex covers take only the values `0`, `1/2` and `1` ([`eq_zero_or_half_or_one_of_mem_extremePoints`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/FractionalVertexCover.html#SimpleGraph.eq_zero_or_half_or_one_of_mem_extremePoints)). For any fractional minimizer on a finite graph, some vertex cover of least weight lies between its vertices above `1/2` and those at or above `1/2` ([`exists_isVertexCover_between`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/FractionalVertexCover.html#SimpleGraph.exists_isVertexCover_between)).
+- **Graham's bounds for list schedules** — for nonnegative processing times on `m` machines, every list schedule is within `2 − 1/m` of every assignment ([`IsListSchedule.makespan_le`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Optimization/ListSchedule.html#TauCeti.IsListSchedule.makespan_le)). For nonincreasing times the factor is `4/3 − 1/(3m)` ([`IsListSchedule.makespan_le_of_antitone`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Optimization/ListSchedule.html#TauCeti.IsListSchedule.makespan_le_of_antitone)). Both are attained, the second on [Graham's family](https://taucetiproject.org/docs/TauCeti/Combinatorics/Optimization/ListSchedule.html#TauCeti.IsListSchedule.makespan_grahamAntitoneTightTimes) with makespan `4m − 1` against `3m`.
+- **Pricing (Bar-Yehuda, Even)** — for nonnegative costs some pricing puts every element in a tight set. If every element lies in at most `f` sets, the tight sets then form a cover within a factor `f` of every fractional cover ([`exists_cover_finsum_cost_le_mul`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SetFamily/Pricing.html#TauCeti.exists_cover_finsum_cost_le_mul)).
+- **Gonzalez's farthest-first bound** — a farthest-first list covers a pseudometric space within twice the radius of any set of at most as many centres, without finiteness ([`IsFarthestFirst.exists_dist_le_two_mul`](https://taucetiproject.org/docs/TauCeti/Topology/MetricSpace/FarthestFirst.html#List.IsFarthestFirst.exists_dist_le_two_mul)).
+
+### Notable definitions and infrastructure
+
+- **Fractional covers with weak duality** ([`IsFractionalCover`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SetFamily/FractionalCover.html#TauCeti.IsFractionalCover)) — the common lower bound behind every Layer 1 theorem, and what the vertex cover rounding and pricing corollaries of 2.2 should apply with `f = 2`.
+- **Fractional vertex covers** ([`fractionalVertexCovers`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/FractionalVertexCover.html#SimpleGraph.fractionalVertexCovers)) — a closed convex set, matched with vertex covers through indicator functions. It carries half-integrality and persistency, and through the [half-integral minimizer](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/FractionalVertexCover.html#SimpleGraph.exists_half_integral_minimizer) a least-weight fractional cover can always be taken half-integral.
+- **Tour lengths with shortcutting** ([`List.tourLength`](https://taucetiproject.org/docs/TauCeti/Topology/MetricSpace/TourLength.html#List.tourLength), [`tourLength_le_of_sublist`](https://taucetiproject.org/docs/TauCeti/Topology/MetricSpace/TourLength.html#List.tourLength_le_of_sublist)) — closed routes through a list, invariant under rotation and reversal. Every remaining Layer 3 bound passes through the sublist inequality.
+
+### Roadmap coverage
+
+**Layer 1** is done apart from two small items of 1.2: the tightness family for the harmonic bound, and the bound on the length of a greedy sequence by the number of elements. Neither is in the tree. **Layer 2** is partial. 2.1 is present, except that maximal matchings are shown to exist only when the matching number is finite ([`exists_maximal_isMatching`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Matching/Basic.html#SimpleGraph.exists_maximal_isMatching)). 2.2 has half-integrality and attainment but not its rounding and pricing corollaries. 2.3 is done, and 2.4 (locally optimal cuts) is untouched. The tree's `cutWeight` declarations belong to other developments. **Layer 3** is partial. 3.5 and 3.2 are done. 3.1 has the tour length and its basic identities, but not edge or graph lengths or the link to walks and Hamiltonian cycles. 3.3 and 3.4 are untouched. **Layer 4** is done except 4.3 (bin packing): 4.1, 4.4 and both halves of 4.2 with their tightness families are proved.
+
+## The frontier
+
+- **Bin packing (4.3)** — the bound `k + 1 ≤ 2k'` for packings in which no two consecutive bins can be merged, with its tightness family. It needs only `load`, which is present.
+- **Locally optimal cuts (2.4)** — the roadmap's own `cutWeight G c S` over the edges of a graph and the bound `∑ c ≤ 2 · cutWeight`. It is a double-counting argument with no prerequisites.
+- **Vertex cover rounding and pricing (2.2)** — the two corollaries of 1.3 and 1.4 with `f = 2`. They need the identification of fractional vertex covers with fractional covers of the edge-incidence set system.
+- **The rest of 3.1, then trees and matchings below a tour (3.3)** — `edgeLength`, `graphLength` and tour lengths of closed walks, then a spanning tree and an even-set matching no longer than a tour. Shortcutting is already in place. The doubling and tree-plus-matching tours of 3.4 come after.
+- **Remaining pieces of 1.2 and 2.1** — the harmonic tightness family, the bound on greedy sequence length, and maximal matchings in every graph by Zorn's lemma.

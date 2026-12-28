@@ -1,0 +1,35 @@
+<!--tauceti-status:v1 {"roadmap":"MatchingTheory","to_sha":"205ff033d96894445680797044cd2d741c4fcc4e","ts":"2026-12-22T14:26:29Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","remaining":"the edge cover formula of 3.2: 2ρ(G) is the largest |W| plus the number of odd components of G[W]","state":"partial"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","state":"done"}],"readme_sha":"ad204796392f3131e42c2a4b6e224bf9185eb97f6006006795c129f912c8f675","roadmap":"MatchingTheory","to_sha":"205ff033d96894445680797044cd2d741c4fcc4e"}-->
+# Status: MatchingTheory
+
+This file documents the status of the MatchingTheory roadmap up until `205ff03` (2026-12-22T14:26:29Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** All four headline theorems are proved: Berge's theorem, the Tutte–Berge formula, the full Gallai–Edmonds structure theorem, and Petersen's theorem with Gallai's identities. The vertex-transitive theorem is proved as well. Four of the five layers are done. The only milestone still open is the edge cover formula of Layer 3.
+
+### Named results
+
+- **Berge's theorem.** On a finite vertex type, a matching is maximum if and only if it has no augmenting path ([`isMaximumMatching_iff_forall_not_isAugmentingPath`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Matching/Berge.html#SimpleGraph.Subgraph.isMaximumMatching_iff_forall_not_isAugmentingPath)).
+- **The Tutte–Berge formula.** Some vertex set `U` satisfies `2ν(G) + o(G − U) = n + |U|`, so `ν(G)` is the minimum of `(n + |U| − o(G − U)) / 2` ([`exists_two_mul_matchingNum_add_numOddComponents_eq`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Matching/TutteBerge.html#SimpleGraph.exists_two_mul_matchingNum_add_numOddComponents_eq)).
+- **The Gallai–Edmonds structure theorem.** Each component of the subgraph on `D(G)` is factor-critical ([`isFactorCriticalOn_image_val_supp_gallaiEdmondsD`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Matching/GallaiEdmonds/FactorCritical.html#SimpleGraph.ConnectedComponent.isFactorCriticalOn_image_val_supp_gallaiEdmondsD)). The subgraph on `C(G)` has a perfect matching. The set `A(G)` attains equality in the Tutte–Berge formula ([`two_mul_matchingNum_add_numOddComponents_gallaiEdmondsA`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Matching/GallaiEdmonds/TutteBerge.html#SimpleGraph.two_mul_matchingNum_add_numOddComponents_gallaiEdmondsA)). Every maximum matching sends `A(G)` into distinct components of `D(G)` and matches `C(G)` internally. In each component of `D(G)` it leaves exactly one vertex with no partner inside that component ([`IsMaximumMatching.gallaiEdmonds`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Matching/GallaiEdmonds/MaximumMatching.html#SimpleGraph.Subgraph.IsMaximumMatching.gallaiEdmonds)).
+- **Petersen's theorem.** A finite 3-regular graph in which no edge is a bridge has a perfect matching ([`exists_isPerfectMatching_of_isRegularOfDegree_three`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Matching/Petersen.html#SimpleGraph.exists_isPerfectMatching_of_isRegularOfDegree_three)).
+- **Perfect matchings in vertex-transitive graphs.** A finite connected vertex-transitive graph with an even number of vertices has a perfect matching ([`exists_isPerfectMatching_of_isVertexTransitive`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Matching/VertexTransitive.html#SimpleGraph.exists_isPerfectMatching_of_isVertexTransitive)). It follows from the fact that [`D(G)` is empty or everything](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Matching/VertexTransitive.html#SimpleGraph.IsVertexTransitive.gallaiEdmondsD_eq_empty_or_eq_univ) in such a graph.
+
+### Notable definitions and infrastructure
+
+- **The Gallai–Edmonds sets and the stability lemma.** The sets [`gallaiEdmondsD`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Matching/GallaiEdmonds/Basic.html#SimpleGraph.gallaiEdmondsD), `A` and `C` are defined. Deleting a vertex of `A(G)` [lowers `ν` by one](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Matching/GallaiEdmonds/Basic.html#SimpleGraph.matchingNum_deleteIncidenceSet_add_one) and leaves `D` and `C` unchanged. The resulting [induction principle on `A(G)`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Matching/GallaiEdmonds/Basic.html#SimpleGraph.gallaiEdmondsA_induction_on) carries the whole of Layer 4, without Edmonds' algorithm.
+- **The edge cover number.** [`edgeCoverNum`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Matching/EdgeCover.html#SimpleGraph.edgeCoverNum) is an infimum in `ℕ∞`. It is `⊤` exactly when there is an isolated vertex or the vertex type is infinite. It is the quantity in which the remaining edge cover formula would be stated.
+- **Odd components after deletion.** [`numOddComponents`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Matching/TutteBerge.html#SimpleGraph.numOddComponents) counts the odd components of `G − U` in the same way as Mathlib's Tutte violators. Layers 3 to 5 state their results in terms of it.
+
+### Roadmap coverage
+
+**Layers 1, 2, 4 and 5 are done.** Layer 1 now has [`2ν(G) = n` exactly when there is a perfect matching](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Matching/Basic.html#SimpleGraph.two_mul_matchingNum_eq_card_iff). It also has both of Gallai's identities, [`α + τ = n`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/VertexCover.html#SimpleGraph.indepNum_add_vertexCoverNum_eq_enatCard) and [`ν + ρ = n`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Matching/EdgeCover.html#SimpleGraph.matchingNum_add_edgeCoverNum), and [Kőnig's edge cover theorem](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Matching/Konig.html#SimpleGraph.IsBipartite.indepNum_eq_edgeCoverNum). In Layer 4 the three conclusions of 4.3 are separate theorems, and no single bundled `gallaiEdmonds` statement exists. **Layer 3 is partial:** it is done except for the edge cover formula of 3.2.
+
+## The frontier
+
+- **The edge cover formula (3.2).** If every vertex has a neighbour, `2ρ(G)` is the largest value of `|W|` plus the number of odd components of the subgraph induced on `W`. A search of the tree finds nothing that states it. Its prerequisites are all in place: Gallai's identity `ν + ρ = n` and the Tutte–Berge formula. What remains is the substitution `W = V \ U` and a comparison between the odd components of `G − U` and those of the subgraph induced on `W`.
+- **A bundled Gallai–Edmonds statement (4.3).** This is optional. The roadmap names a single `gallaiEdmonds` theorem, while Tau Ceti proves its three conclusions separately. Packaging them is a matter of form only.

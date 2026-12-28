@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"QuantumGroupModularData","to_sha":"4cab27443e99d25fbc06aed4485251807c6ffd71","ts":"2026-12-24T13:59:13Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"quantum-trace comparison S = B/B₀₀ and twist formula in the actual category (§§1.1–1.2), then S² and Verlinde transport (§1.3)","state":"partial"},{"id":"Layer 2","remaining":"translation lattices, corrected Table 1 symmetries and transparent simples with signs, semisimple products","state":"untouched"},{"id":"Layer 3","remaining":"X-labelled subcategory traces, transparency criterion, ordinary modularization with fixed-point resolution","state":"untouched"},{"id":"Layer 4","remaining":"unnormalized A1 d and S, comparison with the actual rank-one category; §4.1 fields and congruence, §4.2 integral models","state":"partial"}],"readme_sha":"d8c5c5ae2820745bc3cd674e0eb1e28c834455c9094a326914e00cb9da8d6c3d","roadmap":"QuantumGroupModularData","to_sha":"4cab27443e99d25fbc06aed4485251807c6ffd71"}-->
+# Status: QuantumGroupModularData
+
+This file documents the status of the QuantumGroupModularData roadmap up until `4cab274` (2026-12-24T13:59:13Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The finite type-A1 modular data of §4.3 is proved as matrix identities: involution, unitarity, Verlinde formula and twist order. This covers all three `Suggested.lean` statements. In Layer 1, the finite Weyl alternating-sum formulas of §1.2 are proved, but not their identification with quantum traces. Layers 2 and 3, and §§4.1–4.2, have not begun.
+
+### Named results
+
+- **The Verlinde formula for type A1** — at every level k, the normalized sine matrix gives back the truncated Clebsch–Gordan multiplicities, Σ_z S_az S_bz S_cz / S_0z = N_ab^c ([`sum_normalizedS_mul_div_eq_fusionCoefficient`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/ModularData/TypeA1.html#TauCeti.QuantumGroupModularData.sum_normalizedS_mul_div_eq_fusionCoefficient)).
+- **The A1 sine matrix is a unitary involution** — √(2/(k+2))·sin((a+1)(b+1)π/(k+2)) on labels 0,…,k satisfies S·S = 1 ([`normalizedS_square`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/ModularData/TypeA1.html#TauCeti.QuantumGroupModularData.normalizedS_square)) and S·Sᴴ = 1 ([`normalizedS_mul_conjTranspose`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/ModularData/TypeA1.html#TauCeti.QuantumGroupModularData.normalizedS_mul_conjTranspose)), and its unit row is positive.
+- **The unit row of the Weyl phase sum** — for any root pairing, B(x, ρ) is the product over positive roots of e((x, α)/2) − e(−(x, α)/2), by the Weyl denominator identity ([`weylPhaseSum_weylVector_right`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/RootSystem/Weyl/PhaseSum.html#RootPairing.weylPhaseSum_weylVector_right)). Over a domain it is [nonzero](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/RootSystem/Weyl/PhaseSum.html#RootPairing.weylPhaseSum_weylVector_right_ne_zero_iff) exactly when no e((x, α)) equals 1.
+- **Duality for the Weyl phase sum** — the dual label −w₀λ has the phase sums of λ for the inverse character, up to the sign ε(w₀). The normalized ratios agree with no sign at all ([`weylPhaseSum_neg_longestElement_smul_add_weylVector_div`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/RootSystem/Weyl/PhaseSum.html#RootPairing.weylPhaseSum_neg_longestElement_smul_add_weylVector_div)).
+- **Finite order of the A1 twist** — every θₐ = exp(πi·a(a+2)/(2(k+2))) and every entry of T = diag(θ⁻¹) has order dividing 4(k+2), including k = 0 ([`inverseTwist_order`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/ModularData/TypeA1.html#TauCeti.QuantumGroupModularData.inverseTwist_order)).
+
+### Notable definitions and infrastructure
+
+- **The Weyl alternating phase sum** [`weylPhaseSum`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/RootSystem/Weyl/PhaseSum.html#RootPairing.weylPhaseSum), B(x, y) = Σ_w ε(w) e((x, wy)), works for an arbitrary Weyl-invariant form and additive character. It is symmetric, alternating in each argument, and compatible with ring maps. It is the B_λμ of §1.2, so the trace comparison now has a ready-made target.
+- **The A1 fusion rule** [`fusionCoefficient`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/ModularData/TypeA1.html#TauCeti.QuantumGroupModularData.fusionCoefficient) gives the coefficient on the finite side. The [rank-one fusion rule](https://taucetiproject.org/docs/TauCeti/QuantumGroups/RootOfUnity/RankOneFusion.html#TauCeti.QuantumGroupModularData.nonempty_tensor_iso_biproduct_of_recurrence) shows that a category satisfying the rank-one tensor recursion decomposes its tensor products by these same coefficients. That rule assumes the recursion as a hypothesis.
+- **The A1 modular data as finite matrices**: the [normalized sine matrix](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/ModularData/TypeA1.html#TauCeti.QuantumGroupModularData.normalizedS), the ribbon twist and the inverse twist. All use the README's positive-phase, T = diag(θ⁻¹) conventions.
+
+### Roadmap coverage
+
+Layer 4 is partial. The finite matrix half of §4.3 is done: involution, unitarity, symmetry, the nonzero unit row, the Verlinde sum and fusion rule, and twist order. The unnormalized dₐ and Sₐᵦ are still missing: no such declarations appear in the library. Also missing is the comparison with the actual rank-one root-of-unity category. A fusion rule conditional on the tensor recursion exists, but it does not discharge that comparison. §§4.1–4.2 (trace fields, normalization, congruence, integral models) have not begun. Layer 1 is partial. The finite-sum part of §1.2 is in place: symmetry, the unit-row product, nonvanishing and duality. Still missing are the quantum-trace comparison of §1.1, the identification S_λμ = B_λμ/B₀₀ and the twist formula, and the §1.3 transport. Layers 2 and 3 are untouched. Searches find no translation-lattice, Sawin Table 1, transparent-simple, intermediate-lattice or modularization work under this roadmap. The generic S-matrix, double-braiding and transparency API in the library belongs to BraidedFusionAndModularData.
+
+## The frontier
+
+- **Unnormalized A1 data** — define dₐ = sin((a+1)π/(k+2))/sin(π/(k+2)) and Sₐᵦ = sin((a+1)(b+1)π/(k+2))/sin(π/(k+2)), and relate them to the normalized matrix through the total dimension.
+- **A1 category comparison** — discharge the tensor-recursion hypothesis of the rank-one fusion rule for the actual category of QuantumGroupsAtRootsOfUnity §10.1. Then match its twists and traces with the sine formulas. Without this step, the finite identities say nothing about the quantum group.
+- **Trace equals Weyl sum (§§1.1–1.2)** — identify the quantum trace of the double braiding with B_λμ/B₀₀ in the source-compatible phase, together with θ_λ = s^{L(λ,λ+2ρ)}. The phase sum and its nonzero unit row are ready. What is missing is the supplier's semisimplified C(G,q,s) category with its R-matrix and pivotal data, to state the comparison against.
+- **Full-lattice modularity (Layer 2)** — the two affine translation lattices, the corrected Table 1 of extra symmetries, and the transparent simples with their signed dimensions. This waits on the Layer 1 comparison.
+- **Cyclotomic field of the raw data (§4.1)** — show raw S, d and θ lie in ℚ(s) using the integer-exponent Weyl formulas and B₀₀ ≠ 0. This becomes reachable once the phase sum is specialized to the primitive phase s.

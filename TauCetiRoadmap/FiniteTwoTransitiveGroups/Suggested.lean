@@ -5,7 +5,7 @@ public import TauCeti.GroupTheory.SpecificGroups.CFSG.Classification
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.SpecialUnitaryFrobenius
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Suzuki.Simple
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Mathieu.Eleven
-public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Mathieu.Twelve
+public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Mathieu.Twelve.Basic
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.Mathieu.TwentyFour.PermutationModel
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.NonzeroVectors
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Basic
@@ -56,11 +56,35 @@ theorem isMultiplyPretransitive_two_quotient_iff (H : Subgroup G) :
     IsMultiplyPretransitive G (G ⧸ H) 2 ↔
       ∀ g g' : G, g ∉ H → g' ∉ H → ∃ h₁ ∈ H, ∃ h₂ ∈ H, g' = h₁ * g * h₂ := sorry
 
-/-- A `k`-transitive finite group on at least `k` points is sharply `k`-transitive exactly when
-its order is the number of injections of `Fin k` into the set of points (README 1.2). -/
-theorem isCancelSMul_embedding_iff_natCard [Finite G] [Finite Ω] {k : ℕ} (hk : k ≤ Nat.card Ω)
+/-- A `k`-transitive group on at least `k` points is sharply `k`-transitive exactly when its
+order is the number of injections of `Fin k` into the set of points (README 1.2). For `k ≥ 1`
+the hypothesis `hk` makes `Ω` finite; `G` is not assumed finite. -/
+theorem isCancelSMul_embedding_iff_natCard {k : ℕ} (hk : k ≤ Nat.card Ω)
     [IsMultiplyPretransitive G Ω k] :
     IsCancelSMul G (Fin k ↪ Ω) ↔ Nat.card G = (Nat.card Ω).descFactorial k := sorry
+
+open scoped ENat in
+/-- A group acting freely on the injections of `Fin k` into a set with at least `k` points acts
+faithfully (README 1.2). -/
+theorem faithfulSMul_of_isCancelSMul_embedding {k : ℕ} (hk : (k : ℕ∞) ≤ ENat.card Ω)
+    [IsCancelSMul G (Fin k ↪ Ω)] : FaithfulSMul G Ω := sorry
+
+open scoped ENat in
+/-- On at least `k + 1` points, sharp `(k + 1)`-transitivity is transitivity together with sharp
+`k`-transitivity of the stabilizer of a point on the other points (README 1.2). -/
+theorem isMultiplyPretransitive_succ_and_isCancelSMul_iff {k : ℕ}
+    (hk : ((k + 1 : ℕ) : ℕ∞) ≤ ENat.card Ω) (a : Ω) :
+    IsMultiplyPretransitive G Ω (k + 1) ∧ IsCancelSMul G (Fin (k + 1) ↪ Ω) ↔
+      IsPretransitive G Ω ∧
+        IsMultiplyPretransitive (stabilizer G a) (SubMulAction.ofStabilizer G a) k ∧
+        IsCancelSMul (stabilizer G a) (Fin k ↪ SubMulAction.ofStabilizer G a) := sorry
+
+open scoped ENat in
+/-- A group acting freely on the injections of `Fin k` into a set with at least `k + 2` points
+is not `(k + 1)`-transitive (README 1.2). -/
+theorem not_isMultiplyPretransitive_succ_of_isCancelSMul_embedding {k : ℕ}
+    (hk : ((k + 2 : ℕ) : ℕ∞) ≤ ENat.card Ω) [IsCancelSMul G (Fin k ↪ Ω)] :
+    ¬ IsMultiplyPretransitive G Ω (k + 1) := sorry
 
 /-- The first obstruction (README 1.3): if `G` is `(k + 1)`-transitive and `T` is a normal
 subgroup, the stabilizer in `T` of `k` points has orbits of equal size on the other points. -/
@@ -150,10 +174,9 @@ automorphisms (README 2.1). -/
 theorem normalizer_specialLinearInt (h : 2 ≤ Module.finrank K V) :
     normalizer (specialLinearInt K V : Set (V ≃ₗ[ℤ] V)) = semilinearGroup K V := sorry
 
-/-- The order of `ΓL(V)` for a field with `p ^ e` elements and `V` of finite positive dimension
-(README 2.1). -/
-theorem natCard_semilinearGroup [Finite K] [Module.Finite K V] (hV : 0 < Module.finrank K V)
-    {p e : ℕ} (hp : p.Prime) (hK : Nat.card K = p ^ e) :
+/-- The order of `ΓL(V)` for a field with `p ^ e` elements and `V ≠ 0` (README 2.1). In
+infinite dimension both sides are `0`. -/
+theorem natCard_semilinearGroup [Nontrivial V] {p e : ℕ} (hp : p.Prime) (hK : Nat.card K = p ^ e) :
     Nat.card (semilinearGroup K V) = e * Nat.card (V ≃ₗ[K] V) := sorry
 
 /-- `ΓL₁(K)` consists of the maps `x ↦ a * σ x` (README 2.2). -/

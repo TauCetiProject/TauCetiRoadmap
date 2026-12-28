@@ -490,9 +490,7 @@ def globalNodes (M : SimplicialMesh d) (k : ℕ) : Set (E d) :=
 def lagrangeSubmoduleW1p (Ω : Opens (E d)) (p : ℝ≥0∞) [Fact (1 ≤ p)] (M : SimplicialMesh d)
     (k : ℕ) : Submodule ℝ (W1p volume Ω p) where
   carrier := {u | ∃ v ∈ lagrangeSpace M k, ⇑(W1p.value u) =ᵐ[volume.restrict (Ω : Set (E d))] v}
-  zero_mem' := ⟨0, zero_mem _, by
-    simpa only [← W1p.valueL_apply, map_zero] using
-      Lp.coeFn_zero ℝ p (volume.restrict (Ω : Set (E d)))⟩
+  zero_mem' := ⟨0, zero_mem _, W1p.value_zero_ae⟩
   add_mem' := by
     rintro u w ⟨v, hv, huv⟩ ⟨v', hv', hwv⟩
     exact ⟨v + v', add_mem hv hv', (W1p.value_add_ae u w).trans (huv.add hwv)⟩

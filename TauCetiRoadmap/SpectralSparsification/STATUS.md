@@ -1,0 +1,35 @@
+<!--tauceti-status:v1 {"roadmap":"SpectralSparsification","to_sha":"60d20a3f9e61779462285003ca03dae654693043","ts":"2026-12-24T00:24:15Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"the sampling theorem (2.2), which needs RandomMatrices' matrix Bernstein inequality, not yet in the tree","state":"partial"},{"id":"Layer 3","remaining":"twice-Ramanujan sparsifiers of networks (3.6), by whitening the edge vectors and applying 3.5","state":"partial"}],"readme_sha":"78c23f1f609fbb16d66618dc168b87cb660bab98e646af214e9634b3997e3849","roadmap":"SpectralSparsification","to_sha":"60d20a3f9e61779462285003ca03dae654693043"}-->
+# Status: SpectralSparsification
+
+This file documents the status of the SpectralSparsification roadmap up until `60d20a3` (2026-12-24T00:24:15Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 1 is done: approximation preserves cuts and effective resistances. Layer 3 has the Batson–Spielman–Srivastava theorem for vectors in isotropic position but not yet its consequence for networks. Layer 2 has effective resistance through any grounding, but the sampling theorem has not begun.
+
+### Named results
+
+- **Linear-size reweighting in isotropic position** — for `d > 1`, vectors with `Σ vᵢ vᵢᵀ = I` in `ℝⁿ` admit weights `sᵢ ≥ 0`, at most `⌈dn⌉` of them nonzero, with `I ⪯ Σ sᵢ vᵢ vᵢᵀ ⪯ κ_d I`. This is BSS Theorem 3.1, the core of the deterministic construction ([`Matrix.exists_sparse_weights_isotropic`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/IsotropicSparsification.html#Matrix.exists_sparse_weights_isotropic)).
+- **Approximation preserves effective resistances** — if `ε < 1` and `H` is an `ε`-approximation of `N`, then `R_N/(1 + ε) ≤ R_H ≤ R_N/(1 − ε)` between every pair of vertices. Unlike the roadmap's statement, it needs no connectivity, since `H` and `N` have the same reachability relation ([`TauCeti.SpectralSparsification.effResistance_le_of_isApprox`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SpectralSparsification/EffectiveResistance.html#TauCeti.SpectralSparsification.effResistance_le_of_isApprox)).
+- **Approximation preserves cuts** — every cut of an `ε`-approximation weighs between `1 − ε` and `1 + ε` times the same cut of the original network, with no hypothesis on `ε` ([`TauCeti.SpectralSparsification.cutWeight_le_of_isApprox`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SpectralSparsification/Cut.html#TauCeti.SpectralSparsification.cutWeight_le_of_isApprox)).
+- **Effective resistance through any grounding** — for every vertex `z`, `bᵀ (L_z)⁻¹ b = R(x ↔ y)`, where `b` is `δ_x − δ_y` with coordinate `z` deleted. This is the formula that lets the sampling theorem whiten by one fixed grounded Laplacian ([`TauCeti.ElectricalNetwork.dotProduct_inv_groundedLaplacian_mulVec`](https://taucetiproject.org/docs/TauCeti/Combinatorics/ElectricalNetwork/EffectiveResistance.html#TauCeti.ElectricalNetwork.dotProduct_inv_groundedLaplacian_mulVec)).
+- **Moving both barriers** — one rank-one update by a vector of an isotropic family advances both barriers without raising either potential (BSS Lemma 3.5). Its iterate, which runs the step `q` times, is what the theorem above uses ([`Matrix.exists_barrier_step`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/BarrierPotential.html#Matrix.exists_barrier_step), [`Matrix.exists_barrier_steps`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/BarrierPotential.html#Matrix.exists_barrier_steps)).
+
+### Notable definitions and infrastructure
+
+- **Spectral approximation of networks** — `H` is an `ε`-approximation of `N` when `(1 − ε) L_N ⪯ L_H ⪯ (1 + ε) L_N` ([`TauCeti.SpectralSparsification.IsApprox`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SpectralSparsification/Network.html#TauCeti.SpectralSparsification.IsApprox)). Together with reweighting on unordered pairs ([`TauCeti.ElectricalNetwork.reweight`](https://taucetiproject.org/docs/TauCeti/Combinatorics/ElectricalNetwork/Basic.html#TauCeti.ElectricalNetwork.reweight)), it is the language every network statement is made in. Its reformulation as a comparison of Dirichlet energies, potential by potential ([`TauCeti.SpectralSparsification.isApprox_iff_dirichletEnergy`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SpectralSparsification/Network.html#TauCeti.SpectralSparsification.isApprox_iff_dirichletEnergy)), drives both Layer 1 comparisons.
+- **The barrier potentials** — `Φ^u(A) = tr (u I − A)⁻¹` and `Φ_l(A) = tr (A − l I)⁻¹`, with the barrier costs that pick the next vector ([`Matrix.upperPotential`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/BarrierPotential.html#Matrix.upperPotential), [`Matrix.lowerPotential`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/BarrierPotential.html#Matrix.lowerPotential)). They carry the whole deterministic construction.
+- **Positivity of the grounded Laplacian** — it is positive definite exactly when the network is connected ([`TauCeti.ElectricalNetwork.posDef_groundedLaplacian_iff`](https://taucetiproject.org/docs/TauCeti/Combinatorics/ElectricalNetwork/Energy.html#TauCeti.ElectricalNetwork.posDef_groundedLaplacian_iff)). The sampling route whitens by the inverse square root of a grounded Laplacian, and this makes that matrix well defined.
+
+### Roadmap coverage
+
+Layer 1 is done: 1.1 (reweighting and `ε`-approximation), 1.2 (cuts) and 1.3 (effective resistances) are all proved, 1.3 in a stronger form without connectivity. Layer 3 is partial. 3.1 through 3.5 are done, from the potentials up to linear-size reweighting in isotropic position. 3.6, the twice-Ramanujan sparsifiers of networks, is not: a search of the tree index for `exists_sparse_reweight` or any network-level sparsification theorem finds nothing. Layer 2 is partial. 2.1 is done, and it is stated without connectivity. 2.2, the sampling theorem, is absent from the index.
+
+## The frontier
+
+- **Twice-Ramanujan sparsifiers of networks (3.6)** — whiten the edge vectors `√c(e) (δ_x − δ_y)` by the nonzero spectrum of `L_N`, apply linear-size reweighting in dimension `rank L_N`, and translate the two Loewner bounds back to `L_N ⪯ L_{N.reweight s} ⪯ κ_d L_N`. All its inputs are proved, so nothing blocks it.
+- **The sampling theorem (2.2)** — every in-library prerequisite is present: the grounding formula, positive definiteness of the grounded Laplacian, positivity of effective resistance and Foster's theorem ([`TauCeti.ElectricalNetwork.sum_cond_mul_effResistance`](https://taucetiproject.org/docs/TauCeti/Combinatorics/ElectricalNetwork/Foster.html#TauCeti.ElectricalNetwork.sum_cond_mul_effResistance)). The blocker is the matrix Bernstein inequality of RandomMatrices 2.6. A search of the tree index for `matrix_bernstein` or any Bernstein inequality for random Hermitian matrices finds nothing, so that prerequisite still looks open.

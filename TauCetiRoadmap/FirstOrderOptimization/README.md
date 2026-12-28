@@ -808,7 +808,7 @@ Out of scope:
     convex differentiable `f`;
   - `exists_affine_le_of_lt` (`TauCeti/Analysis/Convex/FenchelMoreau.lean`): a closed proper
     convex `g : E → EReal` has a continuous affine minorant;
-  - `subdifferential` (`TauCeti/Analysis/Convex/Subdifferential.lean`) with the pairing
+  - `subdifferential` (`TauCeti/Analysis/Convex/Subdifferential/Basic.lean`) with the pairing
     `innerₗ E`;
   - `moreauYosidaResolvent` (`TauCeti/Analysis/GradientFlow/MoreauYosida/Basic.lean`).
 - Mathlib: `gradient` and `toDual_gradient`; `ConvexOn`, `StrongConvexOn`, `strongConvexOn_zero`

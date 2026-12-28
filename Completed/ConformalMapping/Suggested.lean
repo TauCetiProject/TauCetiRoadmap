@@ -8,7 +8,7 @@ import TauCeti.Analysis.Complex.Conformal.Jordan.Approach
 import TauCeti.Analysis.Complex.Conformal.Jordan.Domain
 import TauCeti.Analysis.Complex.Conformal.LocalDegree
 import TauCeti.Analysis.Complex.Conformal.Monodromy
-import TauCeti.Analysis.Complex.Conformal.Montel.Basic
+import TauCeti.Analysis.Complex.HolomorphicFunctions.Montel.Basic
 import TauCeti.Analysis.Complex.Conformal.Morera
 import TauCeti.Analysis.Complex.Conformal.Poincare.MetricSpace
 import TauCeti.Analysis.Complex.Conformal.Reflection.Arc
@@ -116,7 +116,7 @@ example {f g : ℂ → ℂ} {c : ℂ} {R : ℝ} (hR : 0 < R)
     (hf : AnalyticOnNhd ℂ f (closedBall c R)) (hg : AnalyticOnNhd ℂ g (closedBall c R))
     (hs : ∀ z ∈ sphere c R, ‖f z - g z‖ < ‖f z‖) :
     (∑ᶠ z ∈ ball c R, analyticOrderNatAt f z) = ∑ᶠ z ∈ ball c R, analyticOrderNatAt g z :=
-  rouche hR hf hg hs
+  rouche hf hg hs
 
 /-- **L0: Morera, as a named theorem.** A continuous function whose rectangle integrals vanish
 on an open set (Mathlib's `IsConservativeOn`) is holomorphic there. -/
@@ -134,7 +134,7 @@ example {f : ℂ → ℂ} {z₀ : ℂ} (hf : AnalyticAt ℂ f z₀)
       ∃ δ > 0, ∀ w : ℂ, ‖w - f z₀‖ < δ →
         (∑ᶠ z ∈ ball z₀ r, analyticOrderNatAt (fun ζ => f ζ - w) z)
           = analyticOrderNatAt (fun ζ => f ζ - f z₀) z₀ :=
-  exists_localDegree hf hisol
+  exists_localDegree hf
 
 /-- A holomorphic map is locally injective exactly where its derivative does not vanish, the
 degree-one case of the local degree. -/
@@ -402,10 +402,10 @@ example {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f (ball 0 1)) (hinj : InjOn
       BijOn F (closedBall 0 1) (closure (f '' ball 0 1)) := by
   have := hJ.isJordanCurve_frontier.locallyConnectedSpace
   obtain ⟨F, hFc, hFf⟩ := exists_continuousOn_closedBall_eqOn_of_locallyConnectedSpace_frontier
-    one_pos hf hinj hJ.isBounded
+    hf hinj hJ.isBounded
   have hcl : closure (ball (0 : ℂ) 1) = closedBall 0 1 := closure_ball 0 one_ne_zero
   refine ⟨F, hFc, hFf, ?_⟩
-  have hFi := injOn_closedBall_of_isJordanCurve_frontier one_pos hf hinj hJ.isBounded
+  have hFi := injOn_closedBall_of_isJordanCurve_frontier hf hinj hJ.isBounded
     hJ.isJordanCurve_frontier hFc hFf
   rw [← hcl] at hFc hFi ⊢
   exact bijOn_closure_closure_image isBounded_ball hFc hFf hFi
@@ -455,7 +455,7 @@ example {ι : Type*} [Fintype ι] (e : ι → ℝ) (he : ∀ i, e i ∈ Ioo (-1 
       BijOn (fun z => A * schwarzChristoffelPrimitive a e z₀ z + B) upperHalfPlaneSet U ∧
       ∀ i, A * schwarzChristoffelVertex a e z₀ i + B = v i :=
   exists_bijOn_const_mul_schwarzChristoffelPrimitive_add_of_isJordanCurve_frontier e he z₀
-    hU.isOpen hU.isConnected hU.isBounded hU.isJordanCurve_frontier hv hside hcorner
+    hU.isOpen hU.isBounded hU.isJordanCurve_frontier hv hside hcorner
 
 /-- **The angle sum.** The turning exponents of a bounded polygonal Jordan domain sum to `-2`,
 so its interior angles sum to `(n - 2) π`. -/

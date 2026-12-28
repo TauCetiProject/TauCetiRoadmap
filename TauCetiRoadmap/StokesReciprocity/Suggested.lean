@@ -1,5 +1,5 @@
 import Mathlib
-import TauCeti.Analysis.BoundedVariation.ReducedBoundary
+import TauCeti.Analysis.BoundedVariation.ReducedBoundary.Basic
 import TauCeti.Analysis.Sobolev.LipschitzDomain.Basic
 
 /-!

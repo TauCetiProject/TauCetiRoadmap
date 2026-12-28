@@ -307,7 +307,7 @@ TeichmullerGeometry §4.2.
 ### From Tau Ceti
 
 - `TauCeti.FreeGroup.nielsenMul`, `TauCeti.FreeGroup.generatorInversion`
-  (`TauCeti/GroupTheory/FreeGroup/Nielsen.lean`).
+  (`TauCeti/GroupTheory/FreeGroup/Nielsen/Basic.lean`).
 - `TauCeti.transvectionUnit`, `TauCeti.coe_transvectionUnit`
   (`TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Transvection.lean`).
 - `Group.ResiduallyFinite.injective_of_surjective` (`TauCeti/GroupTheory/ResiduallyFinite.lean`),

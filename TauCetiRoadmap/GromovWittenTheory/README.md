@@ -145,7 +145,7 @@ Consume the stable-map groupoid of AnalyticStableMaps §1.1 with its retained au
 - A constant sphere with two marks has automorphism group `ℂ^*` and is not a stable map, so the class `0` with `(g, n) = (0, 2)` has empty moduli space although `d_(0,2,0) = 2(m − 3 + 2) = 2m − 2`; for `X = ℂP¹` the carrier is empty, `d = 0` and the numerical operation is `0`. The emptiness comes from stability, not from the dimension.
 - A constant torus with one mark is a stable map with automorphism group of order 2 generically, pointed signature `(1, 1)`, and `d_(1,1,0) = 2(0 + 0 + 1) = 2`, the dimension of `M̄_(1,1) × X` minus the obstruction rank `2m`.
 
-*Needs:* AnalyticStableMaps §1.1–§1.2, §3.7, §11.1–§11.2, §12.1–§12.2; ComplexCurveModuli D5–D6.
+*Needs:* AnalyticStableMaps §1.1–§1.2, §3.7, §11.1–§11.2, §12.1–§12.2; ComplexCurveModuli Layers 5–6.
 
 ### 1.2 Combined evaluation–stabilization diagrams
 
@@ -161,7 +161,7 @@ Construct, on a finite common refinement of the stable-map charts of AnalyticSta
 - A map with a nonconstant unmarked rational tail attached to a constant three-marked sphere, `(g, n) = (0, 3)`: `st` contracts the tail, the stabilized domain is the three-marked sphere, and the forgetful route through `(0, 2)` is pointed-unstable, so the map-forgetful family of §11.1 is used.
 - The genus-one constant class: `M̄_(1,1)(X, 0) = M̄_(1,1) × X` and the isotropy homomorphism at a generic point is the identity of `ℤ/2`; at the curve with `j = 1728` it is the identity of `ℤ/4`.
 
-*Needs:* §1.1; AnalyticStableMaps §7.3, §9.1, §11.1, §13.3; ComplexCurveModuli D5, D7 item 1.
+*Needs:* §1.1; AnalyticStableMaps §7.3, §9.1, §11.1, §13.3; ComplexCurveModuli Layer 5, §7.1.
 
 ### Examples
 
@@ -188,7 +188,7 @@ For a compact Deligne–Mumford target `M̄_(g,n)` with the adapter of ComplexCu
 - `M̄_(0,4) → M̄_(0,3)` forgetting the fourth mark: `π_* 1 = 0` since the degree of `π_* 1` is `−2`, and `π_* [pt] = 1` for a point class of the cross-ratio sphere; a definition of `π_*` by unweighted coarse integration gives the same values here because all isotropy is trivial.
 - The self-clutching `ξ : M̄_(0,3) → M̄_(1,1)` onto the boundary point: `ξ_* 1` is the class with `∫^wt_(M̄_(1,1)) (ξ_* 1) ⌣ 1 = ∫^wt_(M̄_(0,3)) 1 = 1`, so `ξ_* 1 = 2[pt]^∨` in terms of the coarse point class, twice the unweighted pushforward of the point.
 
-*Needs:* §0.4; ComplexCurveModuli D8; Orbifolds O5 items 1 and 4; TopologicalSheafCohomology §1.2; CharacteristicClasses C1.2b; AlgebraicTopology Stage 6 item 2.
+*Needs:* §0.4; ComplexCurveModuli Layer 8; Orbifolds §5.1, §5.4; TopologicalSheafCohomology §1.2; CharacteristicClasses C1.2b; AlgebraicTopology Stage 6 item 2.
 
 ### 2.2 The operation `I_(g,n,A)`
 
@@ -210,7 +210,7 @@ for every test class `ψ` of degree `t − r`; uniqueness is by perfectness of �
 - Lines in `ℂP²` with `(g, n) = (0, 4)`: `r = s + 2(−1)(2) − 6 = s − 10`; for `I_(0,4,ℓ)(pt, pt, H, H)` with `s = 12` the class has `r = 2 = t`, a top class with `⟨I⟩ = 1`; with the shift `+2c₁(A)` instead of `−2c₁(A)` one would get `r = 14 > t` and a zero operation, so the sign of the Chern term is pinned by this value.
 - `X` a point, `(g, n, A) = (1, 1, 0)`, insertion `1`: `m = 0`, `d = 2 = t`, `r = 0`, and the test class is the coarse orientation class `[pt]^∨` of `|M̄_(1,1)|`. The coarse map space is `|M̄_(1,1)|` with `st` the identity, and `Φ` is one half of the Čech fundamental-class pairing (AnalyticStableMaps §9.2), so the right side is `Φ(st^* [pt]^∨) = 1/2`, the C1.2b image of `[pt]^∨` pairing to `1` with the fundamental class. The left side is `c · ∫^wt [pt]^∨ = c/2` for `I_(1,1,0)(1) = c · 1`, so `c = 1 = χ(pt)`, as in §3.4. Pairing an unweighted coarse integral on the left against this weighted functional would give `c = 1/2`.
 
-*Needs:* §0.4, §1.2, §2.1; AnalyticStableMaps §8.1, §9.2, §13.2–§13.3; ImplicitAtlases §0.7, §4.3; CharacteristicClasses C1.2b; ComplexCurveModuli D8; §0.1 for the class convention.
+*Needs:* §0.4, §1.2, §2.1; AnalyticStableMaps §8.1, §9.2, §13.2–§13.3; ImplicitAtlases §0.7, §4.3; CharacteristicClasses C1.2b; ComplexCurveModuli Layer 8; §0.1 for the class convention.
 
 ### 2.3 Endpoint equality along tame paths and auxiliary reductions
 
@@ -225,7 +225,7 @@ For a compact collared path `J_t`, `t ∈ [0, 1]`, of tame structures, consume t
 - The zero-set atlases of `x ↦ x` and `x ↦ x²` on ℝ (ImplicitAtlases §5.2 Checks) have classes `1` and `0` and admit no concordance; on ℂ the atlases of `z ↦ z` and `z ↦ z²` have classes `1` and `2`, the complex double zero having multiplicity `2` (AnalyticStableMaps §10.2 Checks), and admit none either: two atlases without a common refinement or cobordism witness are not compared, which is why the witnesses are hypotheses.
 - A path of tame structures that is not collared at its endpoints is first reparametrized to one that is; the relative family of §10.1 requires the collar.
 
-*Needs:* §2.2, §0.3; AnalyticStableMaps §10.1–§10.2, §13.4; ImplicitAtlases §4.3, §5.2–§5.3; ComplexCurveModuli D8.
+*Needs:* §2.2, §0.3; AnalyticStableMaps §10.1–§10.2, §13.4; ImplicitAtlases §4.3, §5.2–§5.3; ComplexCurveModuli Layer 8.
 
 ### Examples
 
@@ -248,7 +248,7 @@ Prove the compatibility of the complex orientation of `TX`, the real Cauchy–Ri
 - A map with a nontrivial automorphism acting trivially on the stabilized domain, such as a degree-2 cover of a line in `ℂP²` with no marks: source isotropy `ℤ/2`, target `M̄_(0,0)` undefined, numerical operation weighted by `1/2`.
 - The reflection atlas of ImplicitAtlases §1.1 is not locally orientable and is excluded by the orientation data before any weight is assigned.
 
-*Needs:* AnalyticStableMaps §8.1, §9.1; ImplicitAtlases §1.1, §3.1; Orbifolds O5 item 1; ComplexCurveModuli D8.
+*Needs:* AnalyticStableMaps §8.1, §9.1; ImplicitAtlases §1.1, §3.1; Orbifolds §5.1; ComplexCurveModuli Layer 8.
 
 ### 3.2 The Hodge bundle on nodal stable domains
 
@@ -267,7 +267,7 @@ Construct the rank-`g` Hodge bundle `𝔼_g` on the stable-domain groupoid of Co
 - On `M̄_(1,1)` the elliptic involution acts by `−1` on `𝔼₁`, so the generic ineffective `ℤ/2` acts nontrivially on `𝔼₁^∨ ⊗ T_xX`.
 - Forgetting mark `2` on the cycle of two spheres with one mark on each, a point of `M̄_(1,2)`, contracts the sphere carrying mark `2`, a bridge, and gives the irreducible nodal rational curve of `M̄_(1,1)`. Both fibres are lines (the Checks above), and restriction to the surviving sphere sends the generator `(c₁ dz/z, c₂ dw/w)`, `c₂ = −c₁ ≠ 0`, to `c₁ dz/z`. The contracted bridge carries the nonzero differential `c₂ dw/w`: a comparison extending differentials by zero on contracted components would leave the residues `±c₁` at the two branches of the surviving sphere unmatched and would not land in `𝔼₁`.
 
-*Needs:* ComplexCurveModuli D3 item 5, D4, D5, D6, D7 item 1; ComplexKahlerGeometry K5b; PseudoholomorphicCurveAnalysis PH1, PH3.2, PH6.1, PH6.3; PDE §1.6.
+*Needs:* ComplexCurveModuli §3.5, D4, D5, D6, D7 item 1; ComplexKahlerGeometry K5b; PseudoholomorphicCurveAnalysis PH1, §3.2, §6.1, §6.3; PDE §1.6.
 
 ### 3.3 The constant-map obstruction model and the master concordance
 
@@ -300,7 +300,7 @@ For general `g` retain the full top Euler class `c_(mg)(𝔼_g^∨ ⊠ TX)` and 
 - The normalization of Kontsevich–Manin (2.10) on `ℂP¹` with `δ = pt`: `H²(|M̄_(1,1)|; ℚ)` is spanned by `[pt]^∨`, of weighted integral `1/2`, and `∫^wt λ₁ = 1/24`, so `λ₁ = (1/12)[pt]^∨` and `I_(1,1,0)(pt) = −(1/12)[pt]^∨`, of weighted integral `−1/24` as above; reading `1/24` as the coefficient of `[pt]^∨` would give `−(1/24)[pt]^∨` and the value `−1/48`.
 - The expansion for `m = 2`: `c₂(L ⊗ V) = c₂(V) + c₁(L)c₁(V) + c₁(L)²`; for `L = 𝔼₁^∨` on `M̄_(1,1)` the last term is `λ₁² = 0` by dimension, and the middle term pairs to zero over `X` against the insertion `1`.
 
-*Needs:* §3.1–§3.3; ImplicitAtlases §5.6; CharacteristicClasses C2 items 1 and 3, C3 item 2; AlgebraicTopology Stage 7 item 1; ComplexCurveModuli D8; Orbifolds O5 item 5.
+*Needs:* §3.1–§3.3; ImplicitAtlases §5.6; CharacteristicClasses C2 items 1 and 3, C3 item 2; AlgebraicTopology Stage 7 item 1; ComplexCurveModuli Layer 8; Orbifolds §5.5.
 
 ### Examples
 
@@ -337,7 +337,7 @@ Construct the relabelling action of `S_n` on the stable-map groupoid and on `M̄
 - `ℂP²`, insertions `pt, pt, H`: the transposition of the two even point classes has sign `+1`.
 - The relabelling `σ` on `M̄_(0,4)` exchanging marks `1` and `2` fixes the cross-ratio boundary point `{12|34}` and exchanges the other two; `σ^*` acts trivially on `H⁰` and on `H²`.
 
-*Needs:* §2.2, §0.4 for the graded commutativity of the Čech cup product of the `ev_i^* γ_i`; AnalyticStableMaps §11.1; ComplexCurveModuli D7 item 1.
+*Needs:* §2.2, §0.4 for the graded commutativity of the Čech cup product of the `ev_i^* γ_i`; AnalyticStableMaps §11.1; ComplexCurveModuli §7.1.
 
 ### 4.3 Grading
 
@@ -376,7 +376,7 @@ In Kontsevich–Manin's terminology (p. 4, (2.3)–(2.4)) a class is **basic** e
 - Lines in `ℂP²`, `M̄_(0,3)(ℂP², ℓ) → M̄_(0,2)(ℂP², ℓ)`: the fibre over a map with distinct marks is the line itself, of real dimension `2`, and `π_* 1 = 0` by degree; `π_*(ev₃^* H) = (ℓ · H) · 1 = 1`.
 - A map with automorphism group `ℤ/2` acting on the domain: the coarse fibre is `C/(ℤ/2)` and the orbit normalization restores relative degree `1`; integrating the coarse quotient with unit weight would give `1/2`.
 
-*Needs:* §1.2, §2.1–§2.2; AnalyticStableMaps §10.2, §11.1, §12.2; ImplicitAtlases §1.1, §5.2; ComplexCurveModuli D7 items 1–2.
+*Needs:* §1.2, §2.1–§2.2; AnalyticStableMaps §10.2, §11.1, §12.2; ImplicitAtlases §1.1, §5.2; ComplexCurveModuli §§7.1–7.2.
 
 ### 5.2 Fundamental class
 
@@ -400,7 +400,7 @@ For non-basic `I_(g,n,A)` and a degree-two last insertion `δ` prove the class-v
 - `ℂP²`, conics: `⟨I_(0,6,2ℓ)(pt, pt, pt, pt, pt, H)⟩ = ⟨2ℓ, H⟩ ⟨I_(0,5,2ℓ)(pt, pt, pt, pt, pt)⟩ = 2 · 1 = 2`, with insertion degrees `22 = d_(0,6,2ℓ)` and `20 = d_(0,5,2ℓ)`, both classes of codimension zero, the right factor counting the single conic through five general points. A model in which the factor is `1` for every nonzero `A` passes the line Check above and gives `1` here.
 - `A = 0`: `⟨0, δ⟩ = 0`, so `π_* I_(g,n,0)(…, δ) = 0`, consistent with §5.4 where the `δ`-insertion is pulled back from `X` and integrates to zero along the fibre.
 
-*Needs:* §5.1, §2.1–§2.2; ComplexCurveModuli D7 items 1–2; Orbifolds O5 item 5.
+*Needs:* §5.1, §2.1–§2.2; ComplexCurveModuli §§7.1–7.2; Orbifolds §5.5.
 
 ### 5.4 Mapping to a point
 
@@ -418,7 +418,7 @@ For `A = 0` compute every genus from the constant-map model of §3.3–§3.4 (Ko
 - `X = T² × ℂP³`, `m = 4`, `(g, n) = (2, 2)`, insertions `α, β` pulled back from `H¹(T²)` with `∫_(T²) α ⌣ β = 1`: `I_(2,2,0)(α, β)` has degree `2 + 8 = 10 = dim_ℝ M̄_(2,2)`, so the degree count on `M̄_(2,2)` alone allows a nonzero top class, and the fundamental-class identity of §5.2 does not apply since no insertion is `1`. It vanishes as the pullback of a class of degree `10 > 6` on `M̄_(2,0)`: the integrand needs `X`-degree `8`, so only the part of `c_8(𝔼₂^∨ ⊠ TX)` of complex `X`-degree `3` contributes, and its Hodge factor, of complex degree `5`, is pulled back from `M̄_(2,0)`, of complex dimension `3`. On `M̄_(2,2)`, of complex dimension `5`, a Hodge bundle not pulled back would leave this factor unconstrained by degree.
 - `X = ℂP²`, `(1, 2, 0)`: `I_(1,2,0)(H, H) = π^* I_(1,1,0)(H²) = 0` since `deg H² = 4 ∉ {0, 2}`, although its degree `4 = dim_ℝ M̄_(1,2)` allows a top class; `I_(1,2,0)(H, 1) = π^* I_(1,1,0)(H) = −3 π^* λ₁` from `∫_X c₁(Tℂ P²) ⌣ H = 3`, agreeing with the fundamental-class identity of §5.2 and with `⟨I_(1,1,0)(H)⟩ = −3/24 = −1/8` of §3.4.
 
-*Needs:* §3.2–§3.4, §2.2; CharacteristicClasses C3 item 2; ComplexCurveModuli D7 item 1; AlgebraicTopology Stage 5 item 1.
+*Needs:* §3.2–§3.4, §2.2; CharacteristicClasses C3 item 2; ComplexCurveModuli §7.1; AlgebraicTopology Stage 5 item 1.
 
 ### Examples
 
@@ -458,7 +458,7 @@ For `g = g₁ + g₂`, `n = n₁ + n₂`, disjoint ordered `S₁ ⊔ S₂ = {1, 
 - `ℂP²`, `(0, 4, ℓ)`, insertions `pt, H, H, H`, `S₁ = {1, 2}`, `S₂ = {3, 4}`: `I_(0,4,ℓ)(pt, H, H, H)` has degree `10 − 10 = 0`, a multiple `c · 1`. On the right only `(A₁, A₂) = (ℓ, 0)` with `(Δ_a, Δ_b) = (pt, 1)` contributes, the coefficient `g^(pt,1)` being `1`: `⟨pt, H, pt⟩_ℓ · ⟨1, H, H⟩_0 = 1 · ∫ H² = 1`, so `c = 1`; the decomposition `(0, ℓ)` gives first factors of positive degree on the point `M̄_(0,3)`.
 - Conics in `ℂP²`: for `A = 2ℓ` and insertions `pt, pt, H, H` the operation has degree `12 − 4 − 12 = −4` and vanishes, `d_(0,4,2ℓ) = 18` exceeding the insertion degree `12`; the four-point splitting identity of degree `2ℓ` with these insertions contains no conic count.
 
-*Needs:* §6.1, §6.4–§6.6, §2.1–§2.2, §0.3; ComplexCurveModuli D7 item 3.
+*Needs:* §6.1, §6.4–§6.6, §2.1–§2.2, §0.3; ComplexCurveModuli §7.3.
 
 ### 6.3 Genus reduction
 
@@ -474,7 +474,7 @@ Let `ξ : M̄_(g−1,n+2) → M̄_(g,n)` be the self-clutching map of D7 item 3 
 - `ξ : M̄_(0,4) → M̄_(1,2)`, `A = 0`, insertions `γ₁, γ₂` with `deg γ₁ + deg γ₂ = 2`: `g^(ab) ≠ 0` only when `deg Δ_a + deg Δ_b = 2m`, so every term on the right has insertion degree `2m + 2`, vanishes by §5.4, and the right side is `0`. On the left, the Hodge–Euler formula of §5.4 with the expansion of §3.4 keeps only the term `k = 1`: `I_(1,2,0)(γ₁, γ₂) = −(∫_X c_(m−1)(TX) ⌣ γ₁ ⌣ γ₂) λ₁` with `λ₁ = c₁(𝔼₁)`. Moreover `ξ^* λ₁ = 0`. On a fibre over `M̄_(0,4)` the residue-matched differentials of §3.2 form a line, and the residue at the first glued branch does not vanish on it, since a differential with zero residues there would be one on a genus-zero curve, hence `0`. So that residue trivializes `ξ^* 𝔼₁`, and both sides are `0`. On `ℂP¹` with insertions `pt, 1` the left side is `−ξ^* λ₁`. A model with `ψ̄₁` in place of `λ₁` would give `−ξ^* ψ̄₁ = −ψ̄₁`, of integral `−1` over `M̄_(0,4)` (§8.1), and is excluded.
 - Genus one with `(g − 1, n + 2) = (0, 2)`, i.e. `n = 0`: the source is unstable and the identity is not stated; `I_(1,0,A)` is itself outside the stable range.
 
-*Needs:* §6.1, §6.4–§6.6, §3.4; ComplexCurveModuli D7 item 3.
+*Needs:* §6.1, §6.4–§6.6, §3.4; ComplexCurveModuli §7.3.
 
 ### 6.4 Boundary Thom classes and clutching transfers
 
@@ -491,7 +491,7 @@ On the compact weighted target define, for a separating clutching map `φ_S` and
 - `φ_S : M̄_(1,1) × M̄_(1,1) → M̄_(2,0)` with `n = 0`, `g₁ = g₂ = 1`, at two glued non-isomorphic pointed elliptic curves: no automorphism exchanges the components, the two ordered preimages are distinct, and source and target stabilizers are both `ℤ/2 × ℤ/2`, degree `2 · 4/4 = 2`. `φ_S : M̄_(0,3) × M̄_(1,1) → M̄_(1,2)`: one preimage, source and target stabilizers of order `2`, degree `1 · 2/2 = 1`.
 - `ξ : M̄_(0,3) → M̄_(1,1)`: the boundary point of `M̄_(1,1)` has isotropy of order `2`, the source is a point with trivial isotropy, and `ξ_* 1 = 2 [pt]^∨` as computed in §2.1.
 
-*Needs:* §2.1; ComplexCurveModuli D7 item 3, D8; Orbifolds O5 item 5; CharacteristicClasses C2 item 1.
+*Needs:* §2.1; ComplexCurveModuli §7.3, D8; Orbifolds §5.5; CharacteristicClasses C2 item 1.
 
 ### 6.5 The spine formula and the capped trace
 
@@ -507,7 +507,7 @@ with the source and target chart weights and boundary orientations, on the map c
 - A tail of one node contracted onto a marked point: `P` is empty for a node-free stabilization and no boundary class is pulled back; the tail contributes to `D_i` of §8.5 instead.
 - Lines in `ℂP²`, `(0, 4, ℓ)` with `st^* τ_D` for the boundary point `{12|34}` of `M̄_(0,4)`: `Φ(ev^*(pt, pt, H, H) ⌣ st^* τ_D)` is `0`, the integrand having degree `12 + 2 = 14 ≠ 12 = d_(0,4,ℓ)`. With insertions `pt, H, H, H` the degree is `10 + 2 = 12` and `Φ(ev^*(pt, H, H, H) ⌣ st^* τ_D) = 1`, the splitting value of §6.2, obtained as the single cut contribution of the stratum where the line carries marks `1, 2` and a constant component carries `3, 4` (the line through the point and `H₃ ∩ H₄`), the stratum with marks `1, 2` on a constant component contributing `0` by degree.
 
-*Needs:* §6.4, §1.2, §0.4; ComplexCurveModuli D7 items 1 and 3; AnalyticStableMaps §7.3, §12.2; ImplicitAtlases §5.3; TopologicalSheafCohomology §1.2.
+*Needs:* §6.4, §1.2, §0.4; ComplexCurveModuli §7.1 and §7.3; AnalyticStableMaps §7.3, §12.2; ImplicitAtlases §5.3; TopologicalSheafCohomology §1.2.
 
 ### 6.6 Node matching and the Künneth comparison on the product target
 
@@ -519,7 +519,7 @@ For the node-matching step consume the two-space evaluation chart and joint mode
 - Two marks on lines in `ℂP²` with the diagonal: the joint model has normal coordinate in `T_x ℂP²`, real dimension `4`. On the locus of smooth-domain maps with distinct marks the fibre over the diagonal is empty, a line being embedded; on `M̄_(0,2)(ℂP², ℓ)`, of complex dimension `4`, the fibre is the collision-bubble stratum (a line with a constant sphere carrying both marks, parametrized by a line and a point on it) of complex dimension `3`, not the expected `2`. The intersection is excess, so neither emptiness nor transversality is used; this is why the constrained models of AnalyticStableMaps §12.1 enter, whose own emptiness Check holds only on the smooth-domain locus.
 - The Künneth comparison for `M̄_(0,3) × M̄_(1,1)`: `H^*(pt) ⊗ H^*(M̄_(1,1); ℚ)` with the weighted pairing `1 · (1/2)` of the product, the product of the factor weights.
 
-*Needs:* §6.5, §2.1; AnalyticStableMaps §12.1; ImplicitAtlases §6.4–§6.5, §7.3; Orbifolds O5 item 1; AlgebraicTopology Stage 5 item 1; TopologicalSheafCohomology §1.2; §0.3.
+*Needs:* §6.5, §2.1; AnalyticStableMaps §12.1; ImplicitAtlases §6.4–§6.5, §7.3; Orbifolds §5.1; AlgebraicTopology Stage 5 item 1; TopologicalSheafCohomology §1.2; §0.3.
 
 ### Examples
 
@@ -594,7 +594,7 @@ Construct the domain cotangent line `L̄_i` on the stable pointed-curve groupoid
 - `M̄_(0,5)`: `∫ ψ̄₁² = 1` and `∫ ψ̄₁ ψ̄₂ = 2`, the values `(n − 3)!/∏ k_i!` for `n = 5`; the comparison `L̄₁^((5)) ≅ π^* L̄₁^((4)) ⊗ 𝒪(D_(1,5))` gives `ψ̄₁^((5)) = a + D` with `a = π^* ψ̄₁^((4))` and `D = [D_(1,5)]`; from `∫ a² = 0`, `∫ a D = ∫_(M̄_(0,4)) ψ̄₁ = 1` and `∫ D² = −1`, `∫ ψ̄₁² = 0 + 2 − 1 = 1`, and `∫ ψ̄₁ ⌣ D = 1 − 1 = 0`, as the restriction law requires (mark `1` lies on the three-pointed component of `D_(1,5)`, where the cotangent class is pulled back from the point `M̄_(0,3)`).
 - `M̄_(1,1)`: `∫^wt ψ̄₁ = 1/24 = ∫^wt λ₁`; the coarse unweighted integral would be `1/12`.
 
-*Needs:* ComplexCurveModuli D5, D7 items 1 and 3; CharacteristicClasses C3 item 2; Orbifolds O4, O5 item 1.
+*Needs:* ComplexCurveModuli Layer 5, §7.1 and §7.3; CharacteristicClasses C3 item 2; Orbifolds Layer 4, §5.1.
 
 ### 8.2 The cotangent line on the stable-map groupoid and the class `ψ_i`
 
@@ -660,7 +660,7 @@ with `γ_i^((j)) = δ ⌣ γ_j` for `i = j` and `γ_i` otherwise. Derive them fr
 - `ℂP¹`: divisor with `δ = pt`, `⟨τ₀(pt) τ₁(pt) τ₀(pt)⟩_(0,ℓ) = (ℓ · pt) ⟨τ₁(pt) τ₀(pt)⟩_(0,ℓ) + ⟨τ₀(pt ⌣ pt) τ₀(pt)⟩_(0,ℓ) = 0 + 0`, consistent with the degree count `2 + 4 + 2 = 8 ≠ 6`.
 - `ℂP²`, `A = ℓ`, all `k_i = 0`: the divisor equation for the map-level forgetful map `M̄_(0,3)(ℂP², ℓ) → M̄_(0,2)(ℂP², ℓ)` of §5.2 gives `⟨τ₀(H) τ₀(pt) τ₀(pt)⟩_(0,ℓ) = (ℓ · H) ⟨τ₀(pt) τ₀(pt)⟩_(0,ℓ) = 1 · 1 = 1`, with insertion degrees `2 + 4 + 4 = 10 = d_(0,3,ℓ)` and `4 + 4 = 8 = d_(0,2,ℓ)`. By §8.3 the left side is the three-point number `⟨I_(0,3,ℓ)(pt, pt, H)⟩ = 1` of §2.2 and the right side is the numerical operation of §2.2 on the pointed-unstable signature `(0, 2)`. The class `I_(0,3,ℓ)` is basic, so this is an instance of the equation here and not of §5.3.
 
-*Needs:* §8.3, §8.1–§8.2, §5.1–§5.3; AnalyticStableMaps §11.1, §12.2; ComplexCurveModuli D7 items 1–2.
+*Needs:* §8.3, §8.1–§8.2, §5.1–§5.3; AnalyticStableMaps §11.1, §12.2; ComplexCurveModuli §§7.1–7.2.
 
 ### 8.5 The descendant–ancestor comparison in genus zero
 
@@ -676,7 +676,7 @@ where `[D_i]_(supp,vir)` is constructed from the simple-zero plumbing parameter,
 - `ℂP¹`, `(0, 3, ℓ)`, mark `1` on a degree-one component with one node and marks `2, 3` on a constant component: this stratum is `D₁`, of real codimension `2` in the 6-dimensional moduli space, and `ψ₁ = 0 + [D₁]` since `ψ̄₁` is pulled back from the point `M̄_(0,3)`. The dilaton equation with `2g − 2 + n = 0` gives `⟨τ₁(1) τ₀(pt) τ₀(pt)⟩_(0,ℓ) = 0`, and directly `[D₁]` pairs to zero against `ev₂^* pt ⌣ ev₃^* pt` because on `D₁` the two marks lie on a constant component and cannot meet two distinct points.
 - `ℂP¹`, `(0, 3, ℓ)`, `⟨τ₁(pt) τ₀(pt) τ₀(1)⟩_(0,ℓ)`: string gives `⟨τ₀(pt)τ₀(pt)⟩_(0,ℓ) = 1`, while the ancestor `ψ̄₁ = 0` contributes `0`, so the supported correction `[D₁]` contributes the whole value `1`; a descendant TRR without the contracted-tail correction would predict `0`.
 
-*Needs:* §8.1–§8.3, §6.5, §1.2; ComplexCurveModuli D7 items 1–2; AnalyticStableMaps §11.1.
+*Needs:* §8.1–§8.3, §6.5, §1.2; ComplexCurveModuli §§7.1–7.2; AnalyticStableMaps §11.1.
 
 ### 8.6 The genus-zero topological recursion relation
 

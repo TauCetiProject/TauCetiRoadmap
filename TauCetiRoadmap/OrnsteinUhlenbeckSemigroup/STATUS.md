@@ -1,0 +1,35 @@
+<!--tauceti-status:v1 {"roadmap":"OrnsteinUhlenbeckSemigroup","to_sha":"c7483bbfab1e53caab482e0efec3939a7ed90ee5","ts":"2026-12-26T12:17:55Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","remaining":"decay of relative entropy (3.2) and Nelson's hypercontractivity (3.3)","state":"partial"}],"readme_sha":"25c2025da7839f42ec64e889010eb70f8484e02e4c85e644d36fa880bc7a551e","roadmap":"OrnsteinUhlenbeckSemigroup","to_sha":"c7483bbfab1e53caab482e0efec3939a7ed90ee5"}-->
+# Status: OrnsteinUhlenbeckSemigroup
+
+This file documents the status of the OrnsteinUhlenbeckSemigroup roadmap up until `c7483bb` (2026-12-26T12:17:55Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layers 1 and 2 are done: the kernels, Mehler's formula, reversibility, the generator with its backward equation and commutation, the Dirichlet form and the Hermite eigenfunctions. Layer 3 is partial. The decay of variance and the sharpness of Nelson's exponent are proved. The decay of relative entropy and Nelson's hypercontractivity have not begun.
+
+### Named results
+
+- **Decay of variance** — for t ≥ 0 and f square integrable under the standard Gaussian γ, Var_γ(P_t f) ≤ e^(−2t) Var_γ(f). The constant is attained by linear functions. The proof goes through the Hermite expansion ([`variance_ouSemigroup_le`](https://taucetiproject.org/docs/TauCeti/Probability/OrnsteinUhlenbeck/Variance.html#TauCeti.Probability.variance_ouSemigroup_le)).
+- **Mehler's formula** — for t > 0 the multi-index series of e^(−|α|t) H_α(x) H_α(y)/α! sums absolutely to Mehler's kernel ([`hasSum_mehlerKernel`](https://taucetiproject.org/docs/TauCeti/Probability/OrnsteinUhlenbeck/Expansion.html#TauCeti.Probability.hasSum_mehlerKernel)). It is built on the one-variable series with complex parameter ([`hasSum_aeval_hermite_mul_aeval_hermite_mul_pow_div_factorial_of_norm_lt_one`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Hermite/Mehler.html#TauCeti.hasSum_aeval_hermite_mul_aeval_hermite_mul_pow_div_factorial_of_norm_lt_one)).
+- **Reversibility of the Ornstein–Uhlenbeck kernel** — for t ≥ 0 the kernel satisfies detailed balance with respect to γ, so P_t is symmetric on L²(γ) and γ is invariant ([`isReversible_ouKernel`](https://taucetiproject.org/docs/TauCeti/Probability/OrnsteinUhlenbeck/Mehler.html#TauCeti.Probability.isReversible_ouKernel)).
+- **The backward equation and the commutation L P_t = P_t L** — take a C² function whose second derivative grows polynomially. Then t ↦ P_t f(x) has derivative P_t(Lf)(x) on [0, ∞) ([`hasDerivWithinAt_ouSemigroup`](https://taucetiproject.org/docs/TauCeti/Probability/OrnsteinUhlenbeck/BackwardEquation.html#TauCeti.Probability.hasDerivWithinAt_ouSemigroup)), and L(P_t f) = P_t(Lf) for t ≥ 0 ([`ouGenerator_ouSemigroup`](https://taucetiproject.org/docs/TauCeti/Probability/OrnsteinUhlenbeck/Commutation.html#TauCeti.Probability.ouGenerator_ouSemigroup)).
+- **Sharpness of Nelson's exponent** — in positive dimension, if p ≥ 1 and e^(2t)(p − 1) < q − 1, no constant bounds ‖P_t f‖_q by ‖f‖_p ([`exists_eLpNorm_ouSemigroup_gt`](https://taucetiproject.org/docs/TauCeti/Probability/OrnsteinUhlenbeck/Sharpness.html#TauCeti.Probability.exists_eLpNorm_ouSemigroup_gt)).
+
+### Notable definitions and infrastructure
+
+- **The Hermite basis of L²(γ) on Euclidean space** ([`stdGaussianHermiteBasis`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/Hermite/Pi/StdGaussian.html#TauCeti.stdGaussianHermiteBasis)) has as its vectors [the normalized Hermite products H_α/√(α!)](https://taucetiproject.org/docs/TauCeti/Probability/OrnsteinUhlenbeck/Variance.html#TauCeti.Probability.coeFn_stdGaussianHermiteBasis_eq_hermiteProd). With the eigenfunction identity P_t H_α = e^(−|α|t) H_α ([`ouSemigroup_hermiteProd`](https://taucetiproject.org/docs/TauCeti/Probability/OrnsteinUhlenbeck/Hermite.html#TauCeti.Probability.ouSemigroup_hermiteProd)), it diagonalises the semigroup. [Parseval's identity](https://taucetiproject.org/docs/TauCeti/Probability/OrnsteinUhlenbeck/Variance.html#TauCeti.Probability.hasSum_sq_integral_hermiteProd_mul) then turns statements about P_t into statements about Hermite coefficients.
+- **Mehler's kernel** ([`mehlerKernel`](https://taucetiproject.org/docs/TauCeti/Probability/OrnsteinUhlenbeck/Mehler.html#TauCeti.Probability.mehlerKernel)) is defined by its closed Gaussian formula. For t > 0 it is [the density of the kernel with respect to γ](https://taucetiproject.org/docs/TauCeti/Probability/OrnsteinUhlenbeck/Mehler.html#TauCeti.Probability.ouKernel_apply_eq_withDensity), and its symmetry gives reversibility. Since the density is bounded, it will also help with the Fatou step of the entropy argument.
+- **The Dirichlet form** ([`integral_mul_ouGenerator`](https://taucetiproject.org/docs/TauCeti/Probability/OrnsteinUhlenbeck/DirichletForm.html#TauCeti.Probability.integral_mul_ouGenerator)) identifies ∫ f·Lg dγ with −∫ ⟪∇f, ∇g⟫ dγ on the polynomial-growth classes. Together with the backward equation, it is what the entropy and hypercontractivity arguments differentiate along.
+
+### Roadmap coverage
+
+**Layers 1 and 2 are done.** Every milestone of 1.1–1.3 and 2.1–2.4 is in the tree, including the multi-index Mehler series and the commutation of L with P_t that the previous report listed as open. **Layer 3 is partial.** The decay of variance (3.1) and the sharpness statement (3.4) are done. A search of the tree finds nothing that realises the decay of relative entropy (3.2), `klDiv_bind_ouKernel_le`, or Nelson's inequality (3.3), `eLpNorm_ouSemigroup_le`.
+
+## The frontier
+
+- **Decay of relative entropy** — still needed: klDiv(μ.bind(ouKernel t)) γ ≤ e^(−2t) klDiv μ γ for every probability law μ. The inputs are in place: the transport of h·γ to (P_t h)·γ ([`withDensity_bind_ouKernel`](https://taucetiproject.org/docs/TauCeti/Probability/OrnsteinUhlenbeck/Mehler.html#TauCeti.Probability.withDensity_bind_ouKernel)), the backward equation, the Dirichlet form and [the Gaussian logarithmic Sobolev inequality](https://taucetiproject.org/docs/TauCeti/Probability/Concentration/Poincare/Gaussian/LogSobolev/Multivariate.html#TauCeti.Probability.logSobolevInequality_stdGaussian). What remains is the differential inequality for smooth densities bounded between two positive constants, followed by the truncation, ε-smoothing and Fatou arguments. The roadmap counts that limit argument as part of the target.
+- **Nelson's hypercontractivity** — still needed: ‖P_t f‖_q ≤ ‖f‖_p whenever q − 1 ≤ e^(2t)(p − 1), t ≥ 0 and p ≥ 1. It rests on the same inputs, via Gross's derivative of log ‖P_s f‖_(q(s)) and the chain rule in the Dirichlet form, plus an approximation of f in L^p(γ) by smooth functions between two positive constants. The sharpness half (3.4) and the L^p contraction are already proved.

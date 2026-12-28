@@ -1,47 +1,54 @@
-<!--tauceti-status:v1 {"roadmap":"SymmetricHyperbolicSystems","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9","ts":"2026-12-03T18:48:12Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"finite propagation speed (2.2), uniqueness, integrated energy identity, L2 energy estimate and time reversal (2.3)","state":"partial"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","remaining":"difference-quotient identity for the scheme and uniform higher-order bounds","state":"untouched"},{"id":"Layer 6","remaining":"compactness, existence of a classical solution for A0 = 1, convergence of the scheme","state":"untouched"},{"id":"Layer 7","remaining":"C_b-infinity bounds for the normalized coefficients and the general existence theorem 7.3","state":"partial"}],"readme_sha":"51bf88c786abda28745d9d0f03877bc6ea194fa3b2af4205154d7b0e3df14d9a","roadmap":"SymmetricHyperbolicSystems","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9"}-->
+<!--tauceti-status:v1 {"roadmap":"SymmetricHyperbolicSystems","to_sha":"a95df791fb4503b05fe4d06415952ec2dc2634cf","ts":"2026-12-25T13:38:48Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"the L2 energy estimate, uniqueness and time reversal (2.3)","state":"partial"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","remaining":"the C_r bound stated for C_b-infinity coefficients and smooth data, and the derivative-growth example for u_t - x u_x","state":"partial"},{"id":"Layer 6","remaining":"existence of a classical solution for A0 = 1 (6.2) and convergence of the scheme (6.3)","state":"partial"},{"id":"Layer 7","remaining":"the general existence theorem 7.3","state":"partial"}],"readme_sha":"51bf88c786abda28745d9d0f03877bc6ea194fa3b2af4205154d7b0e3df14d9a","roadmap":"SymmetricHyperbolicSystems","to_sha":"a95df791fb4503b05fe4d06415952ec2dc2634cf"}-->
 # Status: SymmetricHyperbolicSystems
 
-This file documents the status of the SymmetricHyperbolicSystems roadmap up until `de05ab6` (2026-12-03T18:48:12Z). There may have been subsequent updates.
+This file documents the status of the SymmetricHyperbolicSystems roadmap up until `a95df79` (2026-12-25T13:38:48Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** The setup layer, the grid toolkit and Friedrichs' scheme with its stability theorem are done. The energy method has its pointwise identity but none of its integrated consequences. The general-`A⁰` reduction has its normalization but not its final theorem. Nothing has landed for the higher-order discrete bounds or the passage to the limit, so the roadmap does not yet prove that a solution exists.
+**At a glance.** Several layers are in place: the setup, the grid toolkit, Friedrichs' scheme with its stability theorem, most of the higher-order discrete bounds, and now finite propagation speed. The energy method still lacks the `L²` estimate, uniqueness and time reversal. The passage to the limit has reached compactness but not existence. No existence theorem has been proved yet, either for `A⁰ = 1` or in general.
 
 ### Named results
 
-- **Stability of Friedrichs' scheme** — under the CFL condition with symmetric, Lipschitz coefficients, the iterates satisfy `‖u^m‖_h ≤ e^{(nL/2 + M)mk}(‖u⁰‖_h + k Σ_{l<m} ‖g_l‖_h)`. A version that is uniform in the mesh covers grid restrictions of compactly supported data ([`gridNorm_friedrichsIter_le`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SymmetricHyperbolic/Friedrichs/Energy.html#TauCeti.SymmetricHyperbolic.LatticeGrid.gridNorm_friedrichsIter_le), [`gridNorm_friedrichsIter_le_of_comp_gridPoint`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SymmetricHyperbolic/Friedrichs/Energy.html#TauCeti.SymmetricHyperbolic.LatticeGrid.gridNorm_friedrichsIter_le_of_comp_gridPoint)).
-- **The discrete Sobolev inequality** — on any finitely supported lattice state, `|v j|² ≤ Σ_{s ⊆ Fin n} ‖D₊^{1_s} v‖²_h`, with constant `1` independent of `h` and `n` ([`dotProduct_self_le_sum_gridNormSq_fwdQuotPow`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SymmetricHyperbolic/Lattice/Sobolev.html#TauCeti.SymmetricHyperbolic.LatticeGrid.dotProduct_self_le_sum_gridNormSq_fwdQuotPow)).
-- **Continuous partial derivatives give `C¹`** — Rudin's Theorem 9.21 on Euclidean space and on space-time `ℝ × ℝⁿ`, with the converse and a strict-differentiability version at a point ([`contDiffOn_one_of_hasDerivAt_prod_single`](https://taucetiproject.org/docs/TauCeti/Analysis/Calculus/FDeriv/PartialDerivatives.html#TauCeti.contDiffOn_one_of_hasDerivAt_prod_single)).
-- **The energy identity** — for a classical solution, `∂ₜ⟪A⁰u, u⟫ + Σⱼ ∂ⱼ⟪Aʲu, u⟫ = ⟪Ku, u⟫ + 2⟪F, u⟫` at every point of the open slab ([`IsClassicalSolution.energy_identity`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SymmetricHyperbolic/Energy.html#TauCeti.SymmetricHyperbolic.LinearSystem.IsClassicalSolution.energy_identity)).
-- **Normalization of the time coefficient** — for `A⁰` that is `C¹` and positive definite, `u` solves the system exactly when `(A⁰)^{1/2}u` solves the normalized system with `A⁰ = 1`. The normalized system is symmetric hyperbolic with constant `1` and has the same speeds ([`isClassicalSolution_normalize_iff`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SymmetricHyperbolic/Normalize.html#TauCeti.SymmetricHyperbolic.LinearSystem.isClassicalSolution_normalize_iff)).
+- **Finite propagation speed** — take a symmetric hyperbolic system with speed `c`, `C¹` coefficients `A⁰`, `Aʲ` and continuous `B`. A classical solution whose initial value vanishes on `B(x₀, R)` and whose source vanishes on the open cone `‖x − x₀‖ < R − ct` vanishes on that cone, with no assumption on the coefficients outside it ([`eq_zero_of_dist_lt`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SymmetricHyperbolic/FinitePropagation.html#TauCeti.SymmetricHyperbolic.LinearSystem.IsClassicalSolution.eq_zero_of_dist_lt)). There is also a domain-of-dependence form ([`eq_of_dist_lt`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SymmetricHyperbolic/FinitePropagation.html#TauCeti.SymmetricHyperbolic.LinearSystem.IsClassicalSolution.eq_of_dist_lt)).
+- **Compactness of Friedrichs' scheme** — take meshes `h_l ∈ (0, 1]` under the CFL condition, with data satisfying the order-`n + 3` bounds uniformly in `l`. Along a subsequence, the space-time interpolants of the iterates then converge uniformly. This is the Arzelà–Ascoli step of §6.1 ([`exists_strictMono_tendstoUniformlyOn_friedrichsIter`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SymmetricHyperbolic/Friedrichs/Compactness.html#TauCeti.SymmetricHyperbolic.LatticeGrid.exists_strictMono_tendstoUniformlyOn_friedrichsIter)).
+- **Stability of Friedrichs' scheme** — under the CFL condition with symmetric, Lipschitz coefficients, `‖u^m‖_h ≤ e^{(nL/2 + M)mk}(‖u⁰‖_h + k Σ_{l<m} ‖g_l‖_h)` ([`gridNorm_friedrichsIter_le`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SymmetricHyperbolic/Friedrichs/Energy.html#TauCeti.SymmetricHyperbolic.LatticeGrid.gridNorm_friedrichsIter_le)).
+- **The uniform higher-order bound for Friedrichs' scheme** — bounded difference quotients of the coefficients up to order `r` give `Σ_{|α| ≤ r} ‖D₊^α u^m‖_h ≤ e^{(nL/2 + C)T}(U + TG)` for `mk ≤ T`, with pointwise and time-difference consequences ([`higherGridNorm_friedrichsIter_le_of_le`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SymmetricHyperbolic/Friedrichs/UniformBounds.html#TauCeti.SymmetricHyperbolic.LatticeGrid.higherGridNorm_friedrichsIter_le_of_le)).
+- **Normalization of the time coefficient** — `u` solves the system exactly when `(A⁰)^{1/2}u` solves a normalized system with `A⁰ = 1`, the same speeds and, for `C_b^∞` data, `C_b^∞` coefficients ([`isClassicalSolution_normalize_iff`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SymmetricHyperbolic/Normalize/Basic.html#TauCeti.SymmetricHyperbolic.LinearSystem.isClassicalSolution_normalize_iff)).
 
 ### Notable definitions and infrastructure
 
-- **Friedrichs' scheme** ([`friedrichsIter`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SymmetricHyperbolic/Friedrichs/Scheme.html#TauCeti.SymmetricHyperbolic.LatticeGrid.friedrichsIter)) — comes with its perturbed-identity form `P v = v + (h²/2n) Σ D₊D₋ v − k Σ Aⁱ D₀ v`, linearity in the data and the numerical domain of dependence. These are the inputs that consistency in Layer 6 will consume.
-- **The multilinear interpolant** ([`interp`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SymmetricHyperbolic/Lattice/Interpolation/Basic.html#TauCeti.SymmetricHyperbolic.LatticeGrid.interp)) — continuous, bounded by the grid values, shift-equivariant, compactly supported and Lipschitz with constant controlled by the forward differences. This is what the Arzelà–Ascoli step in §6.1 needs.
-- **Uniform derivative bounds for matrix square roots** ([`ContDiff.exists_bound_iteratedFDeriv_sqrt_comp`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/Rpow/Bounds.html#ContDiff.exists_bound_iteratedFDeriv_sqrt_comp)) — under a Loewner lower bound `c • 1 ≤ A x`, the square root and the inverse square root of a `C^m` matrix field have bounded derivatives up to order `m`. This is the §7.1 input for keeping the normalized coefficients `C_b^∞`.
+- **The weighted system** ([`weight`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SymmetricHyperbolic/Weighted.html#TauCeti.SymmetricHyperbolic.LinearSystem.weight)) multiplies every coefficient by a scalar weight `φ`. It yields a [weighted energy inequality](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SymmetricHyperbolic/Weighted.html#TauCeti.SymmetricHyperbolic.LinearSystem.IsClassicalSolution.integral_weight_mul_dotProduct_A0_le) for any nonnegative `C¹` weight with fixed compact spatial support and nonpositive flux. Finite propagation speed is the case of the cone weight, and other localized estimates can use it too.
+- **The space-time interpolant** ([`timeInterp`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SymmetricHyperbolic/Lattice/Interpolation/Time.html#TauCeti.SymmetricHyperbolic.LatticeGrid.timeInterp)) is linear in time between the multilinear interpolants of successive time levels. It is jointly continuous, bounded and Lipschitz, and it vanishes outside a box. These properties turn discrete bounds into uniform convergence.
+- **A one-sided Grönwall inequality with integrable forcing** ([`le_exp_mul_add_integral_of_hasDerivWithinAt_le_of_nonneg`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/Gronwall/Forcing.html#TauCeti.le_exp_mul_add_integral_of_hasDerivWithinAt_le_of_nonneg)) gives `f b ≤ e^{K(b−a)}(f a + ∫ δ)`, the shape of the roadmap's `L²` estimate.
 
 ### Roadmap coverage
 
 Layers 1, 3 and 4 are done.
-- Layer 1 has the partial-derivative criterion, the objects, linearity, the change-of-unknown identity and the speed bound `√n M/λ`.
-- Layer 3 has norms, summation by parts, the iterated Leibniz rule, restriction bounds, discrete Sobolev and interpolation.
-- Layer 4 has the scheme, the positive-weights lemma, the one-step inequality and stability, together with the symmetry and CFL counterexamples.
 
-Layer 2 is partial: only the pointwise energy identity (§2.1) is proved. §2.2–§2.3 are open apart from a smoothed radius for the cutoff weight.
+Layer 2 is partial:
+- Done: §2.1, all of §2.2 (the local energy inequality, the vanishing theorem and its checks), and the integrated identity of §2.3.
+- Missing: the `L²` energy estimate, uniqueness and time reversal.
 
-Layers 5 and 6 are untouched.
+Layer 5 is partial:
+- Done: the uniform bound of §5.2 with its consequences.
+- Missing: a single statement for `C_b^∞` coefficients and smooth data, and the growth example for `∂ₜu − x∂ₓu`. The system for that example is defined, but nothing is proved about it.
 
-Layer 7 is partial. §7.1 and the change-of-variables part of §7.2 are proved. Still open are the claim that the normalized coefficients are `C_b^∞` and the general existence theorem of §7.3.
+Layer 6 is partial:
+- Done: §6.1 compactness.
+- Missing: existence (§6.2) and convergence of the scheme (§6.3).
+
+Layer 7 is partial:
+- Done: §7.1 and §7.2.
+- Missing: the existence theorem of §7.3.
 
 ## The frontier
 
-- **Finite propagation speed (§2.2)** — the local energy inequality on cones and the vanishing theorem, by the weight `ψ(ρ_ε + ct)` and Grönwall. The smoothed radius `ρ_ε` with `‖∇ρ_ε‖ < 1` is in place ([`smoothRadius`](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/SmoothRadius.html#TauCeti.smoothRadius)).
-- **Uniqueness and the `L²` energy estimate (§2.3)** — the integrated energy identity, the Grönwall estimate, uniqueness from §2.2, and time reversal. Uniqueness needs §2.2 first.
-- **Difference quotients of the scheme (§5.1–§5.2)** — the identity `D₊^α u^{m+1} = P^{(α)} D₊^α u^m + k R_α^m` and the uniform bounds `Σ_{|α|≤r} ‖D₊^α u^m‖_h ≤ C_r`. All the ingredients are proved: the iterated Leibniz rule, restriction bounds, one-step stability and discrete Sobolev.
-- **Existence and convergence for `A⁰ = 1` (Layer 6)** — compactness, identification of the limit, and convergence of the scheme. This needs Layer 5, and §6.3 also needs §2.3.
-- **The general Cauchy problem (§7.2–§7.3)** — show that the normalized coefficients are `C_b^∞` from the square-root bounds, then assemble existence from Layer 6. This is blocked on Layer 6 and on §2.2–§2.3.
+- **Uniqueness (§2.3)** — the difference of two solutions vanishes on every cone by finite propagation speed, so what remains is to show that, when the `Aʲ` are bounded, every point of `[0, T] × ℝⁿ` lies in such a cone. Backward uniqueness also needs time reversal, which is not started.
+- **The `L²` energy estimate (§2.3)** — apply the forced Grönwall inequality to the proved integrated identity, using `2⟪F, u⟫ ≤ ‖F‖² + ‖u‖²`.
+- **Existence for `A⁰ = 1` (§6.2)** — the compactness limit still has to be identified as a classical solution. That means spatial derivatives via shifted difference quotients, the time equation by summing the scheme, and `C¹` regularity through an extension to `t < 0`.
+- **Closing Layer 5** — state the `C_r` bound for `C_b^∞` coefficients and smooth data, and prove the derivative growth for `∂ₜu − x∂ₓu`.
+- **Convergence and the general Cauchy problem (§6.3, §7.3)** — these need §6.2 and uniqueness. General existence then follows from the normalized system.

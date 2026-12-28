@@ -3,8 +3,9 @@
 **Summary.** Build the Cauchy theory of `∂_t²u − Δu + m²u + μ|u|^{p−1}u = 0` on a Euclidean space
 `E` of dimension `d`, with `m ≥ 0` (the wave equation for `m = 0`, Klein–Gordon for `m > 0`),
 `p > 1` and `μ = 1` (defocusing) or `μ = −1` (focusing). It covers energy solutions, finite speed of
-propagation, well-posedness, the Morawetz estimate, the energy-critical theory, and the small-data
-theory of classical solutions.
+propagation, well-posedness, the Morawetz estimate, decay at and above the conformal power, the
+energy-critical theory, the small-data theory of classical solutions, the Strauss problem in every
+dimension, and the one-dimensional equation.
 
 The headline theorems are these.
 
@@ -17,8 +18,13 @@ The headline theorems are these.
   has a unique global solution, and the potential energy cannot concentrate in a backward light
   cone. Smooth data give smooth global solutions in `d = 3` for every `m ≥ 0` and in `d = 4` for
   `m = 0`, and for `m = 0` the solutions scatter in `d = 3`.
-- **The Morawetz estimate.** In `d = 3`, for `μ = 1` and `1 < p ≤ 5`,
-  `∫∫|u|^{p+1}/|x| dx dt ≤ C_p E`.
+- **The Morawetz estimate, decay and scattering.** For `μ = 1`, `d ≥ 3` and `1 < p ≤ p*`,
+  `∫∫|u|^{p+1}/|x| dx dt ≤ (4(p + 1)/((d − 1)(p − 1)))E`. For `m = 0` and
+  `(d + 3)/(d − 1) ≤ p < p*` the conformal charge gives the decay
+  `‖u(t)‖_l ≤ Ct^{−(d−1)(1/2−1/l)}`, `2 ≤ l ≤ 2*`, with `C` depending on the data, for data in a
+  weighted space. Energy-space scattering holds for Ginibre and Velo's two-power interactions (wave
+  operators for `d ≥ 3`, asymptotic completeness for `d ≥ 4`) and, for data in Morawetz and
+  Strauss's space, for the cubic Klein–Gordon equation in `d = 3`.
 - **Small data.** Klainerman's vector fields give global smooth solutions of `Pu = F(∂u)`, with `F`
   quadratic, for small smooth data in `d ≥ 4`; in `d = 3` they do the same for systems whose
   quadratic part satisfies the null condition. For `Pu = |u|^p` in `d = 3`, small data are global
@@ -26,33 +32,46 @@ The headline theorems are these.
   (John). Kato's blow-up, for data with `∫ g > 0`, extends to every `d` up to `(d + 1)/(d − 1)`.
   Free Klein–Gordon waves decay like `|t|^{−d/2}`, and quadratic Klein–Gordon equations have
   global small solutions in `d = 3` (Klainerman, Shatah).
+- **The Strauss exponent in every dimension.** For `Pu = |u|^p` in `d ≥ 2`, nonnegative data with
+  compact support, not both zero, have no global energy solution when `1 < p < p₀(d)`, nor at
+  `p = p₀(d)` when `d ≥ 4`; for `d = 2, 3` smooth compactly supported data with `∫ g > 0` have no
+  global `C²` solution at `p = p₀(d)`. Above `p₀(d)` small data give global solutions: classical
+  ones in `d = 2` (Glassey) and weak ones in every `d ≥ 3` up to the conformal power
+  (Georgiev–Lindblad–Sogge). In `d = 1` the defocusing equation has unique global solutions in
+  `H¹ × L²` for every `p > 1`, and `Pu = |u|^q` blows up for every `q > 1` when `∫ g > 0` (Kato).
 
-The roadmap rests on **PDE** for the wave propagators, their Strichartz estimates and the Sobolev
-spaces. It takes the finite propagation speed of linear systems from **SymmetricHyperbolicSystems**,
-the Gagliardo–Nirenberg inequality from **IncompressibleFluids**, the composition estimate from
-**CompressibleEulerEquations**, and the fractional chain rule from
-**DispersiveHarmonicAnalysis**.
+The roadmap rests on **PDE** for the wave propagators, their Strichartz estimates, the Sobolev
+spaces and the maximal function. It takes the finite propagation speed of linear systems from
+**SymmetricHyperbolicSystems**, the Gagliardo–Nirenberg inequality from **IncompressibleFluids**,
+the composition estimate from **CompressibleEulerEquations**, and the fractional chain rule and
+the trace lemma for the sphere from **DispersiveHarmonicAnalysis**.
 
 Layer 1 sets up solutions, classical finite speed of propagation, the symmetries and scattering.
 Layer 2 builds the local theory, with Lindblad and Sogge's thresholds and classical solutions, and
 Layer 3 energy conservation and global existence. Layer 4 is the Morawetz estimate and Layer 5 the
 defocusing energy-critical equation. Layers 6–8 treat classical solutions with small data: vector
-fields and the null condition, blow-up in three dimensions, and the Klein–Gordon equation.
+fields and the null condition, blow-up in three dimensions, and the Klein–Gordon equation. Layer 9
+extends the Morawetz estimate to every dimension and treats decay at and above the conformal power
+and scattering in the energy space. Layer 10 proves blow-up below and at the Strauss exponent in
+every dimension and treats the one-dimensional equation, and Layer 11 proves small-data global
+existence above the Strauss exponent.
 
 ## Conventions
 
 - **Space and functions.** `E` is a finite-dimensional real inner product space of dimension
-  `d ≥ 1` with Mathlib's Lebesgue measure `volume`; points of space-time `ℝ × E` are `(t, x)`. In
-  Layers 1–5 functions are complex valued, `L^r` is `Lᵖ(E, ℂ)`, and real solutions are those with
-  real data. In Layers 6–8 solutions are real `C²` or smooth functions on `ℝ × E`.
+  `d ≥ 1` with Mathlib's Lebesgue measure `volume`; points of space-time `ℝ × E` are `(t, x)`.
+  Energy solutions (§1.1, §9.3, §10.1) are complex valued, `L^r` is `Lᵖ(E, ℂ)`, and real solutions
+  are those with real data. Classical solutions (§2.4), used in Layers 6–8, §9.4 and Layers 10–11,
+  are real `C²` or smooth functions on `ℝ × E`, and weak solutions (§11.3) are real.
 - **Fourier transform.** Mathlib's `𝓕f(ξ) = ∫ e^{−2πi⟨x, ξ⟩} f(x) dx`, unitary on `L²`; `f̂ = 𝓕f`.
   `D = (−Δ)^{1/2}` is the multiplier `2π|ξ|`, so `‖∇f‖₂² = ‖Df‖₂² = ∫ (2π|ξ|)²|f̂(ξ)|² dξ`.
 - **Sobolev spaces.** The square of the `H¹` norm is `‖f‖₂² + ‖∇f‖₂²` (PDE §1.3 relates it to
   Mathlib's `TemperedDistribution.MemSobolev 1 2`); `Ḣ^s` carries `∫ (2π|ξ|)^{2s}|f̂(ξ)|² dξ`. The
   energy space is `H¹ × L²`.
 - **The operator.** `P = ∂_t² − Δ`. Klainerman, Sogge, Hörmander, John, Ginibre–Velo,
-  Ginibre–Soffer–Velo and Kapitanski write `□ = P`, and Kato writes `u_tt + Au` with `A = −Δ`; Tao,
-  Shatah–Struwe's book and Christodoulou write `□ = −∂_t² + Δ = −P`.
+  Ginibre–Soffer–Velo, Kapitanski, Glassey and Georgiev–Lindblad–Sogge write `□ = P`, and Kato
+  writes `u_tt + Au` with `A = −Δ`; Tao, Shatah–Struwe's book, Christodoulou and Tataru write
+  `□ = −∂_t² + Δ = −P`.
 - **The equation.** `(NLW)` is `Pu + m²u + μ|u|^{p−1}u = 0` with `m ≥ 0`, `p > 1` and `μ ∈ ℝ`; the
   results are stated for `μ = 1` (defocusing) and `μ = −1` (focusing). Tao writes `□u = μ|u|^{p−1}u`
   with `□ = −P`, so Tao's `μ` is ours; two sentences, on pp. 109 and 113, state the opposite
@@ -63,10 +82,11 @@ fields and the null condition, blow-up in three dimensions, and the Klein–Gord
   velocity `g` (`energy`). Ginibre–Velo's and Ginibre–Soffer–Velo's energies are twice this one.
 - **Exponents.** For `d ≥ 3`, `p* = (d + 2)/(d − 2)` (`criticalPower`) and
   `2* = p* + 1 = 2d/(d − 2)`; for `d ≤ 2`, `p* = ∞`. The critical regularity of the power `p` is
-  `s_c = d/2 − 2/(p − 1)`: `p = p*` is the energy-critical power (`s_c = 1`) and `p = 1 + 4/(d − 1)`
-  the conformal power (`s_c = 1/2`). Tao's Lorentz regularity is `s_l = (d + 1)/4 − 1/(p − 1)`. The
-  Strauss exponent `p₀(d)` is the positive root of `(d − 1)p² − (d + 1)p − 2 = 0`, with
-  `p₀(3) = 1 + √2`.
+  `s_c = d/2 − 2/(p − 1)`: `p = p*` is the energy-critical power (`s_c = 1`) and
+  `p_conf = 1 + 4/(d − 1) = (d + 3)/(d − 1)` the conformal power (`s_c = 1/2`). Tao's Lorentz
+  regularity is `s_l = (d + 1)/4 − 1/(p − 1)`. For `d ≥ 2` the Strauss exponent
+  `p₀(d) = (d + 1 + √(d² + 10d − 7))/(2(d − 1))` (`straussExponent`) is the positive root of
+  `γ_d(p) = (d − 1)p² − (d + 1)p − 2`, with `p₀(2) = (3 + √17)/2`, `p₀(3) = 1 + √2` and `p₀(4) = 2`.
 - **Strichartz estimates.** `(q, r)` is wave-admissible when `q, r ≥ 2`,
   `1/q + (d − 1)/(2r) ≤ (d − 1)/4` and `(q, r, d) ≠ (2, ∞, 3)`, at the regularity
   `s(q, r) = d/2 − d/r − 1/q` (PDE §8.3). The space-time norm of the energy class is
@@ -225,7 +245,7 @@ data.
 ### Dependencies
 
 PDE §1.3–§1.4 and §8.3; Tau Ceti's wave equation (contracts below); SymmetricHyperbolicSystems
-§2.2; IncompressibleFluids §3.1. Layers 2–8 consume §1.1–§1.3 as their *Needs* lines state.
+§2.2; IncompressibleFluids §3.1. Layers 2–11 consume §1.1–§1.3 as their *Needs* lines state.
 
 ## Layer 2: local well-posedness
 
@@ -594,7 +614,8 @@ of Jörgens's exponent, and the inclusion of `p*` in Lindblad and Sogge's range.
 
 ### Dependencies
 
-Layers 1–2; PDE §1.4, §7.2 and §8.3; IncompressibleFluids §3.1. Layers 4–5 consume §3.1–§3.2.
+Layers 1–2; PDE §1.4, §7.2 and §8.3; IncompressibleFluids §3.1. Layers 4–5 consume §3.1–§3.2,
+Layer 9 consumes §3.1–§3.4, and Layer 10 consumes §3.1–§3.3.
 
 ## Layer 4: the Morawetz estimate
 
@@ -608,8 +629,8 @@ Let `μ = 1`. Prove, for `d = 3`, every `1 < p ≤ 5` and every `m ≥ 0`, that 
 where `∂_r = (x/|x|)·∇` is the radial derivative, so `|∇u|² − |∂_r u|² ≥ 0` is the angular part of
 the gradient. In particular `∫_0^T ∫_E |u|^{p+1}/|x| ≤ (2(p + 1)/(p − 1))E(u)`
 (`lintegral_rpow_div_norm_le_of_isNLWSolution`). For every `p > 1` the same holds for classical
-solutions with compactly supported data. In every dimension `d ≥ 3`, prove the critical
-case: at `p = p*` the same integral is at most `C(d)E(u)`.
+solutions with compactly supported data. §9.1 proves the estimate in every dimension `d ≥ 3`
+for `1 < p ≤ p*`, with the constant `4(p + 1)/((d − 1)(p − 1))`.
 
 See Morawetz, *Proc. R. Soc. Lond. A* 306 (1968): the equation `u_tt − Δu + mu + P′(u) = 0` and
 its hypotheses (1), (5), p. 291; the multiplier identity (6) with (7), p. 292; its integral (8),
@@ -674,7 +695,7 @@ coefficient in Tao's Exercise 3.46, and the three-dimensional identity for the b
 ### Dependencies
 
 Layers 1–3. Layer 5 does not depend on this layer: its non-concentration comes from the dilation
-identity, not from the `1/|x|` weight.
+identity, not from the `1/|x|` weight. §9.1 and §9.4 consume §4.1.
 
 ## Layer 5: the defocusing energy-critical equation
 
@@ -1013,7 +1034,7 @@ and `Φ″` Hölder continuous of order `> √2 − 1` near `0`) include `A|s|^p
 the sign of the data; and Corollary III, p. 240: `1 + √2` cannot be enlarged. See also Sogge,
 Chapter III, Theorem 2.1, p. 108, for the existence, and §3, pp. 114–119, for the blow-up with
 data `(0, εg)`, `g ≥ 0`. Sogge's bibliography prints John's pages as 235–265;
-the paper runs to p. 268. The critical case `p = 1 + √2` is outside this roadmap.
+the paper runs to p. 268. The critical case `p = 1 + √2` is §10.3.
 
 Route. Blow-up (John): the fundamental solution of `P` in `ℝ³` is positive, so spherical means
 about a point turn the equation into the integral inequality `u ≥ u⁰ + L(A|u|^p)` on a
@@ -1038,6 +1059,7 @@ generalized solution in Kato's sense (Remark (a), p. 502), that vanishes outside
 `{|x| ≤ t + R}`, with `∫ ∂_t u(0, x) dx > 0`, or with `∫ ∂_t u(0, x) dx = 0` and `∫ u(0, x) dx ≠ 0`,
 has `T < ∞`. For classical solutions with data supported in the ball of radius `R`, finite speed of
 propagation (§1.2) gives the support condition (`not_exists_isClassicalSolution_of_integral_pos`).
+For `d = 1` see §10.4; for nonnegative data §10.2 extends the range to `q < p₀(d)`.
 
 See Kato, *Comm. Pure Appl. Math.* 33 (1980), the Theorem, p. 502, with the condition above as (3).
 It treats `u_tt + Au = f(t, x, u)` with `A` elliptic (p. 501) and `A*1 = 0` (p. 502), and
@@ -1069,7 +1091,7 @@ order of `|s|^p`, and the comparison of Kato's endpoint with the Strauss exponen
 
 ### Dependencies
 
-§1.2 and §2.4.
+§1.2 and §2.4. Layers 10–11 continue this layer in every dimension, and §10.4 consumes §7.2.
 
 ## Layer 8: Klein–Gordon equations
 
@@ -1173,8 +1195,700 @@ the absence of quadratic resonances.
 
 ### Dependencies
 
-§2.4 and §6.1.
+§2.4 and §6.1. §9.4 consumes §8.1.
 
+## Layer 9: the Morawetz estimate in every dimension, decay and scattering
+
+Throughout this layer `μ = 1` and `d ≥ 3`, and `p_conf = (d + 3)/(d − 1)` is the conformal power
+(Conventions).
+
+### 9.1 The Morawetz estimate in every dimension
+
+Let `1 < p ≤ p*` and `m ≥ 0`. Prove that a solution of §1.1 on `[0, T)` satisfies
+
+    ∫_0^T ∫_E |u|^{p+1}/|x| dx dt ≤ (4(p + 1)/((d − 1)(p − 1))) E(u)
+
+(`lintegral_rpow_div_norm_le_of_three_le_finrank`). In `d = 3` the constant is `2(p + 1)/(p − 1)`,
+the bound of §4.1.
+
+See Ginibre–Velo, *Comm. Math. Phys.* 123 (1989), Lemma 4.3, (4.30)–(4.31), p. 564. For `n ≥ 3`,
+under their (A1b) with `2/(n − 2) < p − 1 < 4/(n − 2)` ((3.30), p. 554) and (A2) (p. 556),
+finite-energy solutions satisfy
+`∫_s^t dτ ∫ g₁W₁(φ) dx ≤ Re{⟨φ̇(s), (xg·∇ + ∇·xg)φ(s)⟩ − ⟨φ̇(t), (xg·∇ + ∇·xg)φ(t)⟩}`, with the
+bounded weight `g = (1 + |x|²)^{−1/2}`, `g₁ = ∇·(xg)`, `(n − 1)g ≤ g₁ ≤ ng`, and
+`W₁(z) = z̄f(z) − V(z)`. Ginibre and Velo treat the massless equation, with `f′(0) = 0` in (A1), p.
+545; for `f(z) = |z|^{p−1}z` their potential is `V(z) = 2|z|^{p+1}/(p + 1)`, twice ours, and
+`W₁(z) = ((p − 1)/(p + 1))|z|^{p+1}`. Adding `m²z` to `f` adds `m²|z|²` to `V` and leaves `W₁`
+unchanged, so the identity extends to `m ≥ 0`. Ginibre–Soffer–Velo, Proposition 4.1, p. 125, proved
+on pp. 125–127, is the same inequality at `p = p*`, and Morawetz–Strauss, Lemma 2, p. 4, is the case
+`d = 3`, `p = 3`, `m > 0` (§9.4). The weight `1/|x|`, the powers `1 < p ≤ d/(d − 2)`, the mass and
+the constant are this roadmap's own.
+
+Route (Ginibre–Velo). For `a > 0` put `g_a = (|x|² + a²)^{−1/2}`; Ginibre and Velo's computation is
+unchanged with `g_a` in place of `g`. Mollify `u` in `x` by `h_j ∗`, as in §3.2. The mollified
+functions satisfy the identity of Ginibre–Soffer–Velo, (4.4), p. 125: the left side above, the two
+boundary terms, a term with a sign, which is dropped (p. 126), and the commutator
+`∫∫ Re⟨|h_j ∗ u|^{p−1}(h_j ∗ u) − h_j ∗ (|u|^{p−1}u), (xg_a·∇ + ∇·xg_a)(h_j ∗ u)⟩`. As `j → ∞` the
+commutator tends to `0`. For `p ≤ d/(d − 2)` this holds because `|u|^p ∈ L^∞(0, T′; L²)` by
+`H¹ ⊆ L^{2p}` (IncompressibleFluids §3.1). Above `d/(d − 2)` it holds by the space-time
+integrability of the contraction spaces of §2.1–§2.2, which contain every solution of §1.1 by
+uniqueness (Ginibre–Soffer–Velo, p. 126, and the proof of Ginibre–Velo's Lemma 4.3). For `d ≥ 7` and
+`p > d/(d − 3)`, `|u|^p` need not lie in `L¹L²`, and the commutator is paired in the dual Besov
+norms of §2.1 (Ginibre–Velo, *Comm. Math. Phys.* 123, (4.34), p. 565). Then let `a → 0`. On the left
+`g₁ → (d − 1)/|x|`, and Fatou's lemma applies. On the right `xg_a·∇u → ∂_r u` and
+`g₁u → (d − 1)u/|x|` in `L²`, dominated by `|∇u|` and `d|u|/|x|` (Hardy's inequality, Checks). The
+right side becomes `Re{⟨v(0), 2Mu(0)⟩ − ⟨v(T′), 2Mu(T′)⟩}` with `M = ∂_r + (d − 1)/(2|x|)`. Each of
+its terms is at most `‖v‖₂² + ‖Mu‖₂² ≤ ‖v‖₂² + ‖∂_r u‖₂² ≤ 2E(u)`, by the identity in the Checks,
+the conservation of energy (§3.1) and `m ≥ 0`. So
+`(d − 1)((p − 1)/(p + 1))∫_0^{T′}∫_E |u|^{p+1}/|x| ≤ 4E(u)`; let `T′ ↑ T`.
+
+**Checks.**
+
+- `d = 3`: `4(p + 1)/(2(p − 1)) = 2(p + 1)/(p − 1)`, the constant of §4.1, whose multiplier
+  `2|x|⁻¹(x·∇u + u)` is `2Mu`.
+- The boundary terms: for `u ∈ C_c^∞(E)`, polar coordinates give
+  `∫ Re(ū ∂_r u)/|x| dx = −((d − 2)/2)∫|u|²/|x|² dx`, from
+  `∫_0^∞ ∂_r(|u|²) r^{d−2} dr = −(d − 2)∫_0^∞ |u|² r^{d−3} dr`. Hence
+  `‖Mu‖₂² = ‖∂_r u‖₂² − ((d − 1)(d − 3)/4)∫|u|²/|x|² ≤ ‖∂_r u‖₂²`, which is §4.1's identity at
+  `d = 3`. With the Cauchy–Schwarz inequality the same formula gives Hardy's inequality
+  `∫|u|²/|x|² ≤ (4/(d − 2)²)‖∂_r u‖₂²`.
+- The weight: `g₁ = ((d − 1)|x|² + da²)/(|x|² + a²)^{3/2}` lies between `(d − 1)g_a` and `d·g_a` and
+  tends to `(d − 1)/|x|` as `a → 0`.
+- Scaling (`m = 0`): under `u_λ(t, x) = λ^{2/(p−1)}u(λt, λx)` both sides acquire the factor
+  `λ^{2+4/(p−1)−d}`, which is `λ^{(5−p)/(p−1)}` in `d = 3`, as in §4.1.
+
+*Needs:* §1.1, §2.1–§2.2, §3.1–§3.2, §4.1; IncompressibleFluids §3.1; Mathlib's polar
+coordinates, integration by parts on `E` and Fatou's lemma (`MeasureTheory.lintegral_liminf_le`).
+
+### 9.2 The conformal charge and decay
+
+Let `m = 0` and `p_conf ≤ p < p*`. Data `(f, g)` lie in `Σ` when `f ∈ H¹`, `|x|∇f ∈ L²`, `g ∈ L²`
+and `|x|g ∈ L²`; Schwartz data do. With `x̂ = x/|x|`, `u = u(t)` and `v = v(t)`, the **conformal
+charge** of a solution is
+
+    Q(t) = ‖xv + t∇u‖₂² + ‖t x̂v + |x|∇u + (d − 1)x̂u‖₂² + (2/(p + 1)) ∫_E (t² + |x|²)|u|^{p+1} dx.
+
+Prove, for data in `Σ` and the global solution of §3.3:
+- the **conformal law**: `Q(t) = Q(0) + 2∫_0^t s ∫_E W(u(s)) dx ds` with
+  `W(z) = ((d + 3 − (d − 1)p)/(p + 1))|z|^{p+1}`, so that `Q` is nonincreasing, and constant at
+  `p = p_conf`;
+- the **decay**: `‖u(t)‖_l ≤ C t^{−(d−1)(1/2−1/l)}` for `t ≥ 1` and `2 ≤ l ≤ 2*`, with `C`
+  depending on the data (`eLpNorm_le_of_conformalPower_le`, for Schwartz data).
+
+See Ginibre–Velo, *Ann. Inst. H. Poincaré Phys. Théor.* 47 (1987) 221–261 (I): the conservation law
+(2.3)–(2.7), p. 228, with `W = (n + 1)V − (n − 1)Re(φ̄f(φ))` in (2.5); the charge `Q = Q₀ + Q₁`,
+(2.8)–(2.9), its form (2.14) and the space `Σ`, (2.10)–(2.13), p. 229; Proposition 2.3,
+(2.31)–(2.32), p. 234, for their solutions; Proposition 3.3, (3.41), p. 246, the weighted bounds;
+and Proposition 4.1, p. 249. That proposition takes `n ≥ 2`, (A.1), (A.2) and (A.4) with
+`p₁ ≥ 1 + 4/(n − 1)`, and data in `Σ`: then `Q₀` is bounded, and for `n ≥ 3` the weighted bound
+(4.2) holds for `2 ≤ l ≤ 2*`; the decay follows from it. The abstract, p. 221, states the decay for
+the power `λ|φ|^{p−1}φ`, `λ > 0`, `4/(n − 1) ≤ p − 1 < 4/(n − 2)`. Their `Q₁ = ∫(t² + |x|²)V`
+carries their potential `V = 2|z|^{p+1}/(p + 1)`, which gives the last term of `Q` above. On pp.
+223–224 they explain how such decay bears on asymptotic completeness in the energy space; they state
+no scattering theorem for a single power, and neither do Ginibre and Velo in *Comm. Math. Phys.* 123
+(§9.3). Part II, ibid. 263–276, abstract, p. 263, has the decay below the conformal power for
+`n = 3, 4` and `p₂(n) < p`, with `p₂(3) ≈ 2.686` and `p₂(4) ≈ 2.165`.
+
+Route (Ginibre–Velo). Regularize the interaction as in §3.1, together with a spatial cut-off
+((2.15), p. 229), which finite speed of propagation (§3.2) makes harmless. The regularized solutions
+satisfy the law, by the current identity `∂_μJ^μ = 2a^λx_λW` of (2.3)–(2.4) with `a = (1, 0, …, 0)`;
+then remove the regularizations. For `p ≥ p_conf`, `W ≤ 0`, so `Q(t) ≤ Q(0)`. The first two terms
+of `Q` are then weighted `L²` bounds on `∇u` and `v`, and Proposition 3.3 turns them, with the
+energy, into the decay.
+
+**Checks.**
+
+- `W` for the power: with `V = 2|z|^{p+1}/(p + 1)` and `f(z) = |z|^{p−1}z`,
+  `(d + 1)V − (d − 1)Re(z̄f(z)) = (2(d + 1)/(p + 1) − (d − 1))|z|^{p+1}`, which is
+  `((d + 3 − (d − 1)p)/(p + 1))|z|^{p+1}`, nonpositive exactly when `p ≥ p_conf`.
+- (2.14) is (2.8): expanding the second square, `2(d − 1)Re⟨|x|∇u, x̂u⟩ = (d − 1)∫x·∇|u|²` equals
+  `−d(d − 1)‖u‖₂²`, which with `(d − 1)²‖u‖₂²` leaves `−(d − 1)‖u‖₂²`.
+- The coefficient of `t²` in `Q(t)` is `‖v‖₂² + ‖∇u‖₂² + (2/(p + 1))∫|u|^{p+1} = 2E(u)`.
+- The rate is `(d − 1)/d` at `l = 2*` and `0` at `l = 2`: `‖u(t)‖₂` stays bounded.
+- `p_conf < p*`: `(d + 3)(d − 2) < (d + 2)(d − 1)` is `−6 < −2`.
+
+*Needs:* §1.1, §3.1–§3.3; PDE §1.4.
+
+### 9.3 Scattering in the energy space for two-power interactions
+
+Let `m = 0` and replace the power by Ginibre and Velo's interaction `f(z) = z h(|z|)`, where
+`h ≥ 0` is continuous on `[0, ∞)` and smooth on `(0, ∞)`, `h(s) = λ₁s^{p₁−1}` for `0 ≤ s ≤ a` and
+`h(s) = λ₂s^{p₂−1}` for `s ≥ 1/a`, with `0 < a < 1`; let `V(z) = 2∫_0^{|z|} s h(s) ds`. The energy
+space is `Ḣ¹ × L²`, realized as Ginibre–Velo's `X_e = (L^{2*} ∩ Ḣ¹) ⊕ L²`. A solution on an
+interval `I` is, as for Ginibre and Velo, a solution of their integral equation (2.33), p. 546,
+Duhamel's formula from a time `t₀ ∈ I` or `t₀ = ±∞` with a free wave of finite energy, in their
+space `𝒳₀(I)` of (3.11), p. 551; it is continuous into `X_e` (Proposition 2.3, p. 547). Prove:
+- for `d ≥ 3` and `0 ≤ p₂ − 1 < 4/(d − 2) ≤ p₁ − 1`: data small in `X_e` have unique global
+  solutions, as at the critical power in §3.4, and the wave operators are bijections between
+  neighbourhoods of `0`; for all data the wave operators `Ω_±`, which send the scattering data of
+  §1.3 to the solution, exist on `X_e` and are injective and bounded, with bounded inverses;
+- for `d ≥ 4`, `0 ≤ p₂ − 1 < 4/(d − 2) < p₁ − 1`, and
+  `|z|²h(|z|) − V(z) ≥ C min(|z|^{p₄+1}, |z|^{p₅+1})` for some `C > 0` and `1 < p₄ ≤ p₅`: every
+  finite-energy solution scatters, that is, `Ω_±` are onto `X_e` (asymptotic completeness).
+
+See Ginibre–Velo, *Comm. Math. Phys.* 123 (1989): the abstract, p. 535; the model (1.5)–(1.6)
+with (1.7) and (1.8), p. 537; `X_e`, (2.1), p. 539; (A1), p. 545, which the model satisfies for
+`p₁` and for `p₂`; Proposition 3.3, p. 553, small data at `p − 1 = 4/(n − 2)`; (A2), p. 556;
+Proposition 3.7, p. 558, the wave operators for `n ≥ 3` under (A1b) at `p − 1 = 4/(n − 2)` and at
+some `p₂` below it, with (A2) and `V ≥ 0`; (A3), (4.42), p. 566, the last hypothesis above; and
+Proposition 4.2, p. 568, asymptotic completeness for `n ≥ 4` under (A1b) at `p₁` and `p₂` with
+(4.48), p. 567, (A2) with `V ≥ 0` and (A3). The paper says on p. 537 that its argument does not
+cover a single power: the construction at infinity needs the critical behaviour at small
+amplitudes, and the continuation to all times needs a subcritical one at large amplitudes.
+
+Route (Ginibre–Velo). A contraction near `t = ±∞` at the critical value of `p` solves the problem
+there for data of finite energy (Proposition 3.1, and Proposition 3.3 for small data). Energy
+conservation with `V ≥ 0` continues the solutions to all times on intervals of fixed length
+(Proposition 3.7). For asymptotic completeness, the Morawetz inequality of Lemma 4.3 (§9.1) with
+(A3), and a norm in which free waves decay integrably in time, which exists only for `d ≥ 4`
+(p. 537), give the space-time bounds that make every finite-energy solution dispersive (Lemma
+4.7, Proposition 4.2).
+
+**Checks.**
+
+- (A1)(a) at `p − 1 = 4/(d − 2)`, `|f′(z)| ≤ C|z|^{4/(d−2)}`, holds for the model when
+  `p₂ − 1 ≤ 4/(d − 2) ≤ p₁ − 1`: `|z|^{p₁−1} ≤ |z|^{4/(d−2)}` for `|z| ≤ 1` and
+  `|z|^{p₂−1} ≤ |z|^{4/(d−2)}` for `|z| ≥ 1`.
+- For a pure power `h(s) = λs^{p−1}`, `V(z) = 2λ|z|^{p+1}/(p + 1)` and
+  `|z|²h(|z|) − V(z) = λ((p − 1)/(p + 1))|z|^{p+1}`, the `W₁` of §9.1.
+
+*Needs:* §1.3, §3.4, §9.1; PDE §7.2, §8.3.
+
+### 9.4 The cubic Klein–Gordon equation in three dimensions
+
+Let `d = 3`, `m > 0` and `p = 3`, with real solutions; for smooth data they are the classical
+solutions of §2.4. With the energy norm `‖u(t)‖_e² = ∫(u_t² + |∇u|² + m²u²) dx`, the `F`-norm of
+a function of space-time is
+`‖u‖_F² = sup_t ‖u(t)‖_e² + sup_{t,x} |u(t, x)|² + ∫_{−∞}^{∞} sup_x |u(t, x)|² dt`. Let `𝔉₁` be
+the space of free Klein–Gordon solutions whose data `(f, g)` have `∂^αf ∈ L¹` for `|α| = 3`,
+`∂^αf ∈ L²` for `|α| = 2`, `∂^αg ∈ L¹` for `|α| = 2` and `∂^αg ∈ L²` for `|α| = 1`, and let `𝔉` be
+its completion in the `F`-norm. Let `u` be the global solution of §3.3 (`p = 3 < p* = 5`),
+extended to `t < 0` by time reversal (Conventions), whose data agree at `t = 0` with those of a
+free solution `u₀ ∈ 𝔉`. Prove:
+- `u(t) → 0` uniformly as `|t| → ∞`, `u` has finite `F`-norm, and there are free solutions `u_±`
+  with `u − u_± → 0` in the energy norm as `t → ±∞`;
+- the scattering operator `S: u_− ↦ u_+` is defined on all of `𝔉` and is a homeomorphism of `𝔉`
+  onto `𝔉`;
+- if `u₀ ∈ 𝔉₁`, then `|u(t, x)| ≤ C|t|^{−3/2}` for `|t| ≥ 1`.
+
+See Morawetz–Strauss, *Comm. Pure Appl. Math.* 25 (1972): the equation
+`u_tt − Δu + m²u + gu³ = 0` with `m > 0`, `g > 0`, (1), p. 1; the norms (3)–(4), `𝔉₁`, `𝔉` and
+Theorems 1–3, p. 2; the integral equation (5) with the Riemann function, p. 2; Lemmas 1–2, p. 4.
+Morawetz and Strauss credit `m = 0` to Strauss (their ref. [13], p. 1).
+
+Route (Morawetz–Strauss). For data of compact support, which by §1.2 stay supported in a cone, the
+Morawetz estimate (§4.1; their Lemma 2) makes `u⁴/|x|` integrable over space-time. It is improved to
+`liminf ∫_{t−T}^{t}∫u⁴ dx ds = 0` as `|t| → ∞` (Lemma 3), and then to the uniform smallness of `u`
+on long intervals (Lemma 4). With the uniform decay `t^{−3/2}` of free waves (Lemma 5; §8.1) and the
+uniform boundedness of solutions (Lemma 6), the integral equation gives Theorem 1. Segal's iteration
+constructs `u` from `u_−` (Lemma 11, p. 21), Lemma 10 (p. 19) puts `u_+` in `𝔉`, and the estimates
+give the continuity of `S`. Theorem 3 follows from the uniform bound on the second derivatives of
+`u` in `L²` (Lemma 12, p. 26).
+
+**Checks.**
+
+- Scaling: if `u` solves the equation with coupling `g > 0`, then `w = g^{1/2}u` solves it with
+  `g = 1`, the case `μ = 1`, `p = 3` of `(NLW)`.
+- Schwartz data give free solutions in `𝔉₁`.
+- The rate `|t|^{−3/2}` is the free rate `|t|^{−d/2}` of §8.1 at `d = 3`.
+
+*Needs:* §1.1–§1.2, §2.4, §3.3, §4.1, §8.1.
+
+### Examples
+
+The acceptance examples of this layer are the coefficient `W` of the conformal law and its sign,
+the boundary identity behind the Morawetz estimate in every dimension, and the reduction of the
+coupling `g` to `1` in §9.4.
+
+### Dependencies
+
+Layers 1–4 and §8.1; PDE §1.4, §7.2 and §8.3; IncompressibleFluids §3.1.
+
+## Layer 10: blow-up below and at the Strauss exponent, and one space dimension
+
+As in Layer 7, the nonlinearity of §10.1–§10.3 is the nonnegative power `|u|^p`, and
+`γ_d(p) = (d − 1)p² − (d + 1)p − 2`, whose positive root is the Strauss exponent `p₀(d)` for
+`d ≥ 2` (Conventions).
+
+### 10.1 Energy solutions of `Pu = |u|^p`, test functions and representation formulas
+
+A **solution of `Pu = |u|^p`** on `[0, T)` (`IsSourceSolution`) is a pair `(u, v)` with the first
+property of §1.1 such that, for every Schwartz `φ` and `t ∈ [0, T)`,
+`⟨φ, v(t)⟩ = ⟨φ, v(0)⟩ + ∫_0^t (⟨Δφ, u(s)⟩ + ∫ φ̄|u(s)|^p dx) ds`. Let `d ≥ 2` and `1 < p < p*`.
+Prove:
+- **local existence**: data in `H¹ × L²` have a maximal solution, unique among the solutions with
+  the same data, with the blow-up alternative of §2.1; if the data vanish outside `B(0, R)`, then
+  `u(t)` vanishes outside `B(0, R + t)`; real data give real solutions;
+- **the functionals**: for such a solution with data vanishing outside `B(0, R)`,
+  `F₀(t) = ∫u(t) dx` is `C²` with `F₀″(t) = ∫|u(t)|^p dx`; with `φ₁(x) = ∫_{S^{d−1}} e^{⟨x, ω⟩} dω`
+  and `ψ₁(t, x) = e^{−t}φ₁(x)`, the function `F₁(t) = ∫u(t)ψ₁(t) dx` is `C²` with
+  `F₁″ + 2F₁′ = ∫|u(t)|^pψ₁(t) dx`;
+- **the test function**: `φ₁` is smooth, radial and positive, `Δφ₁ = φ₁`, so `Pψ₁ = 0`,
+  `φ₁(x) = |S^{d−1}|c_d∫_{−1}^{1} e^{|x|s}(1 − s²)^{(d−3)/2} ds` with
+  `c_d = Γ(d/2)/(√πΓ((d − 1)/2))`, and `c ≤ φ₁(x)(1 + |x|)^{(d−1)/2}e^{−|x|} ≤ C` with `c, C > 0`;
+- **the ODE lemma**: if `F ∈ C²[a, b)`, `F(t) ≥ C₀(k + t)^r` and `F″(t) ≥ C₁(k + t)^{−q}F(t)^p`
+  with `C₀, C₁, k > 0`, `p > 1`, `r ≥ 1` and `(p − 1)r > q − 2`, then `b < ∞`;
+- **spherical means**: the spherical mean `f̃(x) = ⨍_{S^{d−1}} f(|x|ω) dω` is the average of
+  `f ∘ R` over the rotations `R` of `E`, so it maps `C_c^∞(E)` and `C²(E)` to themselves and
+  commutes with `Δ` (Darboux's identity); hence the spherical mean `ũ` of a real solution of
+  `Pu = |u|^p`, of this section or classical, satisfies `Pũ ≥ |ũ|^p`, in distributions or
+  pointwise, by Jensen's inequality;
+- **the Radon transform**: for a unit vector `ω` and `f ∈ C_c²(E)`,
+  `R(f)(ρ) = ∫_{⟨x, ω⟩ = ρ} f dS` satisfies `R(Δf) = ∂_ρ²R(f)`; for radial `f`,
+  `R(f)(ρ) = |S^{d−2}|∫_{|ρ|}^∞ f(r)(r² − ρ²)^{(d−3)/2} r dr`, which does not depend on `ω`; hence a
+  real radial `ũ` with `Pũ ≥ |ũ|^p` in distributions, vanishing outside `B(0, R + t)`, has
+  `∂_t²R(ũ) − ∂_ρ²R(ũ) ≥ R(|ũ|^p)` in distributions on `(0, T) × ℝ`;
+- **the fundamental solution**: for `F` smooth with compact support in `(0, ∞) × E` and a point
+  `(t, x)` with `t > 0` near whose backward cone `{(s, y) : t − s = |x − y|}` the forcing `F`
+  vanishes, the solution of `Pw = F` with zero data at `t = 0` has
+  `w(t, x) = κ_d∫∫_{|x−y|<t−s} ((t − s)² − |x − y|²)^{−(d−1)/2}F(s, y) dy ds` with
+  `κ_d = π^{(1−d)/2}/(2Γ((3 − d)/2))`, which is `0` for odd `d`. For `d = 2` this holds for every
+  such `F`, without the condition near the cone (Poisson's formula, `κ₂ = 1/(2π)`), so `w ≥ 0` when
+  `F ≥ 0`.
+
+See Sideris, *J. Differential Equations* 52 (1984): Theorem 1, p. 381, for `n ≥ 2`, `f ∈ H¹` and
+`g ∈ L²` vanishing outside `|x| < k`, and `1 ≤ p ≤ (n + 3)/(n − 1)`, a unique solution of the
+integral equation in `C([0, T]; L^q)`, `q = 2(n + 1)/(n − 1)` (p. 380), vanishing for `|x| > k + t`;
+(14)–(15), pp. 384–385, for `F₀`; and Lemma 4, p. 386, the ODE lemma, which Sideris says appeared
+implicitly in Glassey, *Math. Z.* 177. Zhou, *Chin. Ann. Math. Ser. B* 28 (2007), Proposition 2.1,
+p. 206, is Theorem 1 for `n ≥ 4`. Yordanov–Zhang, *J. Funct. Anal.* 231 (2006), introduce `φ₁`, `ψ₁`
+and `F₁`, (2.2), p. 364, with the asymptotics of `φ₁` on p. 365, and assume solutions in
+`C([0, T), H¹ × L²)`, whose local existence they take from Sideris (p. 363). They reduce to radial
+solutions by Darboux's identity (p. 367) and use the Radon transform, (2.9)–(2.11), pp. 367–368.
+Georgiev–Lindblad–Sogge, p. 1299, give the fundamental solution as
+`(π^{(1−n)/2}/2)χ_+^{−(n−1)/2}(t² − |x|²)` with `χ_+^a(s) = s_+^a/Γ(a + 1)`, citing Hörmander's *The
+Analysis of Linear Partial Differential Operators I*, Theorem 6.2.1; Glassey, *Math. Z.* 178, uses
+Poisson's formula in the integral equation (5), p. 235.
+
+Route. §2.1's contraction applies to the source `|u|^p`, which has the bounds of `|u|^{p−1}u` used
+there; this is the roadmap's own route to the class `C(H¹) ∩ C¹(L²)` that Yordanov and Zhang assume.
+The support follows from §3.2's argument applied to `u` and the zero solution. Real data give real
+solutions by uniqueness, since `(ū, v̄)` solves the same equation with the conjugate data. For the
+functionals, test the equation with functions equal to `1`, respectively `ψ₁`, near the support, and
+integrate in time. For `φ₁`, differentiate under the integral, `Δe^{⟨x, ω⟩} = e^{⟨x, ω⟩}` for
+`|ω| = 1`. The ODE lemma is Sideris's proof, p. 386. The formula for `φ₁` follows from the
+polar-angle density of the sphere measure (SpecialFunctionsHigherSpheres §1.2), and substituting
+`s = 1 − τ` gives the bounds from elementary bounds on `∫_0^2 e^{−|x|τ}(τ(2 − τ))^{(d−3)/2} dτ`. The
+spherical mean is the rotation average by the image of the Haar measure of the rotation group on the
+sphere (SpecialFunctionsHigherSpheres §1.2); `Δ` commutes with rotations, and Jensen's inequality
+applies to the convex `s ↦ |s|^p`. For the Radon transform, `∂_ρ²R(f)` is the integral of the second
+derivative of `f` along `ω`, and the tangential Laplacian integrates to `0` on each hyperplane; the
+radial formula is the substitution `r² = ρ² + |z|²` on the hyperplane. The fundamental solution, by
+a route that is the roadmap's own: the kernel `K(t, x) = (2π)^{−d}∫ e^{i⟨x, ξ⟩}sin(t|ξ|)/|ξ| dξ` of
+`D⁻¹sin(tD)` vanishes for `|x| > t` (§1.2) and is smooth on `{|x| < t}`, where its phase has no
+critical point; there it is radial, homogeneous of degree `1 − d` and solves `PK = 0`. The function
+`(t² − |x|²)^{−(d−1)/2}` has the same properties, and the radial equation has, up to a factor, one
+solution of this homogeneity bounded at `x = 0`. The factor is
+`K(1, 0) = (2π)^{−d}|S^{d−1}|lim_{ε→0}∫_0^∞ e^{−εr}r^{d−2}sin r dr`, which is
+`(2π)^{−d}|S^{d−1}|Γ(d − 1)sin((d − 1)π/2)` and equals `κ_d`. For `d = 2` Hadamard's descent from
+Kirchhoff's formula (§2.4) gives Poisson's formula for every `F`.
+
+**Checks.**
+
+- `d = 3`: `φ₁(x) = 2π∫_{−1}^{1} e^{|x|s} ds = 4π sinh|x|/|x|`, and `Δφ₁ = |x|⁻¹∂_r²(|x|φ₁) = φ₁`.
+  `d = 1`, where `S⁰ = {±1}` with counting measure: `φ₁(x) = 2cosh x`.
+- The source has the bound `||a|^p − |b|^p| ≤ p(|a|^{p−1} + |b|^{p−1})|a − b|` of §2.1, by the mean
+  value theorem applied to `s ↦ s^p` between `|a|` and `|b|`.
+- `p₀(d) < (d + 3)/(d − 1) ≤ p*` for `d ≥ 3` (`< ∞ = p*` for `d = 2`), since
+  `γ_d((d + 3)/(d − 1)) = 8/(d − 1) > 0` (Sideris, p. 384): the range of §10.2–§10.3 is
+  energy-subcritical.
+- With `r = 1` and `q = d(p − 1)` the lemma needs `(d − 1)(p − 1) < 2`: Kato's range without its
+  endpoint `p = (d + 1)/(d − 1)`, which Kato's Lemma 2 (§7.2) includes.
+- The Radon transform in `d = 3`: `|S¹| = 2π`, so `f = 1_{B(0,1)}` gives
+  `R(f)(ρ) = 2π∫_{|ρ|}^1 r dr = π(1 − ρ²)`, the area of the slice.
+- `P(t² − |x|²)^a = 2a(2a + d − 1)(t² − |x|²)^{a−1}`, which vanishes for `a = −(d − 1)/2`.
+- The two values of `κ_d` agree: `κ₂ = 1/(2π)`; `κ₃ = 0`, Huygens' principle and the fundamental
+  solution of §2.4 supported on the cone; `κ₄ = −1/(4π²)`, from `Γ(−1/2) = −2√π` and from
+  `(2π)^{−4}·2π²·Γ(3)·sin(3π/2)`; `κ₆ = 3/(8π³)` both ways.
+
+*Needs:* §1.1–§1.2, §2.1, §2.4, §3.2; SpecialFunctionsHigherSpheres §1.2; Mathlib's sphere measure
+(`MeasureTheory.Measure.toSphere`).
+
+### 10.2 Blow-up below the Strauss exponent
+
+Let `d ≥ 2` and `1 < p < p₀(d)`. Prove: if `(f, g) ∈ H¹ × L²` are real, nonnegative, vanish outside
+`B(0, R)` and are not both zero, then no solution of §10.1 with these data, vanishing outside the
+cone `{|x| ≤ R + t}`, exists on `[0, ∞)` (`not_exists_isSourceSolution_of_lt_straussExponent`). By
+§10.1 the maximal solution stops at a finite time.
+
+See Sideris, Theorem 2, p. 384: for `n > 3` and Sideris's solutions (§10.1), smooth compactly
+supported data with `∫|x|^{η−1}f > 0` and `∫|x|^η g > 0`, where `η = 0` for odd `n` and `η = 1/2`
+for even `n`, blow up when `1 < p < p₀(n)`. See also Glassey, *Math. Z.* 177 (1981), Theorem 1, p.
+324, for `n ≤ 3`, `C²` solutions and `∫f > 0`, `∫g > 0`, with Remarks 1–3, pp. 324–325, and John's
+theorem (§7.1) for `d = 3`. These data conditions differ from the one here, which is Yordanov and
+Zhang's (Theorem 1.1, p. 362). The route is their critical argument run below `p₀(d)`; they remark
+(p. 363) that a lower bound with constant `K(t) ≥ 1` suffices in the subcritical case. Their
+Lemma 2.2 holds for `t ≥ t₀ > 0` (p. 365), but (2.5′)–(2.6), p. 366, keep `t ≥ 0` with
+`L₂ ≥ C(∫u₀φ₁)^p`, which is `0` when `f = 0`; starting at `t = 1`, as below, uses
+`∫(f + g)φ₁ > 0` instead.
+
+Route (Yordanov–Zhang, run from `t = 1`; this start is the roadmap's own). By §10.1 the solution is
+real. `F₀″ ≥ 0` gives `F₀′(t) ≥ ∫g ≥ 0`. From `F₁″ + 2F₁′ ≥ 0`,
+`F₁(t) ≥ ½(1 − e^{−2t})∫(f + g)φ₁ + e^{−2t}∫fφ₁`, so `F₁(t) ≥ ½(1 − e^{−2})∫(f + g)φ₁ > 0` for
+`t ≥ 1`. Hölder's inequality on `B(0, t + R)`, with `p′ = p/(p − 1)` and
+`∫_{|x|≤t+R} ψ₁(t)^{p′} dx ≤ Ce^{p′R}(t + R)^{(d−1)(1−p′/2)}`, gives
+`F₀″(t) ≥ |F₁(t)|^p(∫ψ₁^{p′})^{1−p} ≥ c(t + R)^{a−2}` for `t ≥ 1`, with `a = d + 1 − (d − 1)p/2`.
+Since `a > 1`, integrating twice gives `F₀(t) ≥ c′(t + R)^a` for `t ≥ T₁`. Jensen's inequality on
+the ball gives `F₀″ ≥ K₁(t + R)^{−q}F₀^p` with `q = d(p − 1)`. The ODE lemma of §10.1 with `r = a`
+then applies on `[T₁, ∞)`, because `(p − 1)a − (q − 2) = −γ_d(p)/2 > 0`.
+
+**Checks.**
+
+- `(p − 1)a − (q − 2) = −γ_d(p)/2`. In `d = 3`, `a = 4 − p` and `q − 2 = 3p − 5`, and
+  `(p − 1)(4 − p) − (3p − 5) = −p² + 2p + 1`, positive exactly below `1 + √2`.
+- `a > 1` exactly when `p < 2d/(d − 1)`, and `γ_d(2d/(d − 1)) = 2(d − 1) > 0` puts `2d/(d − 1)`
+  above `p₀(d)`.
+- `p₀(2) = (3 + √17)/2`, `p₀(3) = 1 + √2` and `p₀(4) = 2`; `γ_d(2) = 2(d − 4)`, so `p₀(d) < 2` for
+  `d ≥ 5`.
+- Kato's endpoint has `γ_d((d + 1)/(d − 1)) = −2 < 0` (§7.2): for nonnegative data §10.2 contains
+  Kato's range.
+
+*Needs:* §10.1; Mathlib's Hölder inequality (`MeasureTheory.integral_mul_le_Lp_mul_Lq_of_nonneg`)
+and Jensen's inequality (`ConvexOn.map_integral_le`).
+
+### 10.3 Blow-up at the Strauss exponent
+
+Let `p = p₀(d)`. Prove:
+- for `d = 2` and `d = 3`: smooth compactly supported data with `∫g > 0` have no global `C²`
+  solution of `Pu = |u|^p` (`not_exists_isClassicalSolution_of_straussExponent`);
+- for `d ≥ 4`: the conclusion of §10.2 (`not_exists_isSourceSolution_of_straussExponent`).
+
+See Schaeffer, *Proc. Roy. Soc. Edinburgh Sect. A* 101 (1985), Theorem 1, p. 32: for `d = 3` and
+`p = 1 + √2`, no `u ∈ C²(ℝ³ × [0, ∞))` vanishing for `|x| ≥ t + k`, with `∫ ∂_t u(0, x) dx > 0`,
+satisfies `Pu ≥ B₀|u|^p` on `ℝ³ × (0, ∞)`, for any `B₀ > 0`; and Theorem 2, p. 39, the same for
+`d = 2` and `p = (3 + √17)/2`. Finite speed of propagation (§1.2) gives the support. See
+Yordanov–Zhang, Theorem 1.1, p. 362, for nonnegative data, not both zero, and solutions in
+`C([0, T), H¹ × L²)` vanishing outside `{|x| ≤ t + R}`; they prove it for `n ≥ 4` (p. 363) and
+credit `n = 2, 3` to Schaeffer. Zhou 2007, Theorem 2.1, p. 206, is the case `n ≥ 4` for Sideris's
+solutions and data condition (§10.2), with the lifespan bounded in terms of the data.
+
+Route for `d ≥ 4` (Yordanov–Zhang). §10.2's steps give `F₀ ≥ K₀(t + R)^a` and
+`F₀″ ≥ K₁(t + R)^{−q}F₀^p`. At `p = p₀(d)`, `(p − 1)a = q − 2`, and their Lemma 2.1 (p. 363, proved
+on pp. 363–364 by rescaling and Sideris's lemma, the ODE lemma of §10.1) needs `K₀` above a constant
+depending on `K₁`. Steps 3–4 (pp. 367–372) supply a factor `ln t`. The spherical mean of §10.1
+reduces to radial `u`, and its Radon transform (§10.1; (2.9)–(2.11), pp. 367–368) satisfies a
+one-dimensional wave inequality, which with d'Alembert's formula gives the lower bound (2.15) (p.
+369). The operator `T` of (2.16) is bounded on `L^p(ℝ)` because `|Tf| ≤ 2M|f|` with the
+Hardy–Littlewood maximal function `M` (2.17), p. 369; this is PDE §2.1 on `ℝ`, and Marcinkiewicz's
+theorem is the alternative they mention on p. 370. The resulting lower bound for `∫|u|^p` carries
+`ln t`, so `F₀ ≥ K(t)(t + R)^a` with `K(t) → ∞`, and Lemma 2.1 applies from a large time on.
+
+Route for `d = 2, 3` (Schaeffer). The spherical mean of §10.1 reduces to radial `u`, and Duhamel's
+formula with the positive fundamental solution (Kirchhoff's formula of §2.4 in `d = 3`, Poisson's
+formula of §10.1 in `d = 2`) gives the integral inequalities (1.1)–(1.2) (Part A, p. 32). Lower
+bounds on thin shells near the light cone, iterated, show that `∫|u(t)|^p dx` exceeds any multiple
+of `t^{a−2}` for large `t` (`t^{2−p}` in `d = 3`). `G = ∫u` then satisfies the critical inequality
+with an arbitrarily large constant (Parts B–E, pp. 32–36).
+
+**Checks.**
+
+- At `p = p₀(d)`, `(p − 1)a = q − 2`, the identity of §10.2 with `γ_d = 0`. In `d = 4`: `p = 2`,
+  `a = 2`, `q = 4`.
+- `|s|^{p₀(d)}` is `C²` for `d ≤ 4`, where `p₀(4) = 2` gives `s²`, and not `C²` for `d ≥ 5`, where
+  `p₀(d) < 2`; so the targets for `d ≥ 5` must use the energy class, and `d = 4` uses it as
+  Yordanov–Zhang and Zhou do.
+- Step 3 uses `p ≤ 2`, true for `d ≥ 4`: `(d − 1) − (d − 1)p/2 ≥ 0` (p. 369).
+
+*Needs:* §1.2, §2.4, §10.1–§10.2; PDE §2.1; Mathlib's Jensen inequality and sphere measure.
+
+### 10.4 One space dimension
+
+Let `d = 1`. Prove:
+- **global theory**: for `μ = 1`, `m ≥ 0` and every `p > 1`, data in `H¹ × L²` have a unique global
+  solution of §1.1, which conserves the energy, as in §3.1
+  (`existsUnique_global_isNLWSolution_of_finrank_eq_one`);
+- **blow-up for every power**: for every `q > 1`, a `C²` solution of `Pu = |u|^q` on `[0, T)` that
+  vanishes outside `{|x| ≤ t + R}`, with `∫ ∂_t u(0, x) dx > 0`, or with `∫ ∂_t u(0, x) dx = 0` and
+  `∫ u(0, x) dx ≠ 0`, has `T < ∞`. For the classical solutions of §2.4 with data supported in
+  `[−R, R]`, finite speed of propagation (§1.2) gives the support condition, so smooth compactly
+  supported data with `∫g > 0` have no global `C²` solution
+  (`not_exists_isClassicalSolution_of_finrank_eq_one`).
+
+See Cazenave–Haraux, *An Introduction to Semilinear Evolution Equations*, Chapter 6. They treat real
+solutions of `u_tt − Δu + mu = g(u)` on an open `Ω ⊆ ℝ^N`, with (6.2)–(6.3) and (6.8), pp. 79–80, in
+the setting of their Section 6.2, p. 82: `m > −λ` with `λ` the first eigenvalue (`0` on `ℝ^N`), and
+`(N − 2)α < 2`, which holds for every `α` when `N = 1`. See Theorem 6.2.2 (local existence,
+uniqueness, blow-up alternative) and Proposition 6.2.3 (conservation of energy, (6.19)), p. 83;
+Remark 6.2.5, p. 83, for negative times; and Proposition 6.3.1, p. 84: `G(x) ≤ C|x|²` gives global
+solutions. Their `m` is our `m²`. For the blow-up see Kato, the Theorem, p. 502: "If `n = 1`, `p₀`
+may be any number greater than or equal to `p`". Glassey, *Math. Z.* 177, credits `n = 1` to Kato
+(Remark 1, p. 324) and to Sideris's thesis (introduction, p. 324; ref. [8], p. 340).
+
+Route for the global theory. Write the equation as `u_tt − u_xx + u = (1 − m²)u − |u|^{p−1}u`,
+Cazenave and Haraux's form with mass `1` and `G(x) = (1 − m²)x²/2 − |x|^{p+1}/(p + 1) ≤ x²/2`;
+Proposition 6.3.1 then applies for every `m ≥ 0`. For complex data run their argument, the
+contraction of Theorem 6.2.2 in `C([0, T]; H¹ × L²)`, with `‖f‖_∞² ≤ ‖f‖₂‖f′‖₂`, which makes
+`u ↦ |u|^{p−1}u` locally Lipschitz on `H¹(ℝ)`; the energy bounds `‖u(t)‖_{H¹} + ‖v(t)‖₂` on bounded
+time intervals, as in §3.3. For uniqueness in the class of §1.1, the difference `w` of two
+solutions solves `Pw = F` with `‖F(t)‖₂ ≤ C‖w(t)‖₂`, and the energy identity of PDE §8.3 with
+Grönwall's inequality gives `w = 0`; §1.1's equivalence with Duhamel's formula holds in `d = 1`
+with the same proof, the forcing being continuous into `L²`. This route for complex data and for
+`m = 0` is the roadmap's own.
+
+Route for the blow-up (Kato, as in §7.2): Jensen's inequality on the interval `|x| ≤ t + R` gives
+`w″ ≥ (2(t + R))^{1−q}|w|^q` for `w(t) = ∫u(t, x) dx`, and `(d − 1)(q − 1) = 0 ≤ 2`, so Kato's
+Lemma 2 applies for every `q > 1`.
+
+**Checks.**
+
+- Kato's condition `(d − 1)(q − 1) ≤ 2` holds for every `q` when `d = 1`.
+- One-dimensional free waves do not decay: for data `(0, g)` with `g ≥ 0`, d'Alembert's formula
+  gives `u(t, 0) = ½∫_{−t}^{t} g → ½∫g`.
+- `G(x) = (1 − m²)x²/2 − |x|^{p+1}/(p + 1) ≤ x²/2` for every `m ≥ 0`.
+- `‖f‖_∞² ≤ ‖f‖₂‖f′‖₂`: `|f(x)|² ≤ 2∫_{−∞}^{x}|ff′|` and `|f(x)|² ≤ 2∫_{x}^{∞}|ff′|`; adding,
+  `|f(x)|² ≤ ∫|ff′| ≤ ‖f‖₂‖f′‖₂`.
+
+*Needs:* §1.1–§1.2, §2.4, §3.1, §3.3, §7.2; PDE §8.3; Mathlib's Grönwall inequality and Jensen's
+inequality.
+
+### Examples
+
+The acceptance examples of this layer are the Strauss exponents `(3 + √17)/2`, `1 + √2` and `2`
+in dimensions 2–4, the identity `(p − 1)a − (q − 2) = −γ_d(p)/2`, the test function
+`4π sinh|x|/|x|` in three dimensions, and the absence of decay of one-dimensional free waves.
+
+### Dependencies
+
+§1.1–§1.2, §2.1, §2.4, §3.1–§3.3 and §7.2; PDE §2.1 and §8.3; SpecialFunctionsHigherSpheres §1.2.
+
+## Layer 11: small-data global existence above the Strauss exponent
+
+The nonlinearity is `|u|^p` again. Layer 7 treats `d = 3` for classical solutions; this layer
+treats `d = 2` and every `d ≥ 3` up to the conformal power. Above it, §2.3 gives global solutions
+for data small in `Ḣ^{γ(p)} × Ḣ^{γ(p)−1}`, with `p ≤ (d + 1)/(d − 3)` when `d ≥ 4`.
+
+### 11.1 Two dimensions
+
+Let `d = 2` and `p > p₀(2) = (3 + √17)/2`. Prove: for `f, g ∈ C_c^∞(E)` the equation `Pu = |u|^p`
+with data `(εf, εg)` has a global `C²` solution for every small `ε > 0`
+(`exists_isClassicalSolution_of_straussExponent_lt`).
+
+See Glassey, *Math. Z.* 178 (1981), (H1)–(H2), p. 235, and the Theorem, pp. 235–236. (H1) asks
+`|F^{(j)}(s)| ≤ c|s|^{p−j}` for `|s| ≤ 1` and `j ≤ 3`, and (H2) data `f ∈ C₀⁵`, `g ∈ C₀⁴` vanishing
+for `|x| > k`. For `p > (3 + √17)/2` there is `δ > 0`, depending only on `p` and `k`, such that
+`‖g‖_{W^{1,1}} + ‖f‖_{W^{2,1}} < δ` gives a unique global `u ∈ C²(ℝ² × [0, ∞))` of
+`u_tt − Δu = F(u)`.
+
+Route (Glassey). Iterate the integral equation (5), p. 235, with the two-dimensional solution
+operator of Poisson's formula (§10.1), whose iterates vanish outside the cone `{|x| ≤ t + k}`
+(§1.2), in the weighted norm (11) with the weight `N` of (10), p. 236, which has a logarithm at
+`p = 4`; Lemma 1, p. 236, bounds the free solution in that norm. The solution is needed on `ℝ × E`,
+and this continuation is the roadmap's own: for `t < 0` put `u(t) = w(−t)`, with `w` Glassey's
+solution for the data `(εf, −εg)`. The two pieces have the same `u`, `∂_t u` and
+`∂_t²u = Δu + |u|^p` at `t = 0`, so `u` is `C²`, a classical solution in the sense of §2.4.
+
+**Checks.**
+
+- `p₀(2) = (3 + √17)/2 ≈ 3.56` is the positive root of `p² − 3p − 2`.
+- `F(s) = |s|^p` satisfies (H1) for `p > 3`: `F^{(j)}(s) = p(p − 1)⋯(p − j + 1)|s|^{p−j}(sgn s)^j`
+  is continuous for `j ≤ 3`.
+
+*Needs:* §1.2, §2.4, §10.1.
+
+### 11.2 Weighted Strichartz estimates
+
+Let `d ≥ 2`, `2 ≤ q ≤ 2(d + 1)/(d − 1)`, `γ₁ < d(1/2 − 1/q) − 1/2` and `γ₂ > 1/q`. Prove: if `F` is
+smooth with compact support in `[0, ∞) × E` and vanishes for `t − |x| ≤ 1`, the solution `w` of
+`Pw = F` on `[0, ∞) × E` with zero data satisfies
+
+    ‖(t² − |x|²)^{γ₁} w‖_{L^q([0, ∞) × E)} ≤ C ‖(t² − |x|²)^{γ₂} F‖_{L^{q/(q−1)}([0, ∞) × E)},
+
+with `C` depending on `d`, `q`, `γ₁` and `γ₂`; `w` vanishes where `t − |x| < 1` (§1.2), so the
+weights are positive on its support. By density, `F ↦ w` extends to every `F` that vanishes for
+`t − |x| ≤ 1` with `(t² − |x|²)^{γ₂}F ∈ L^{q/(q−1)}`, and the extension satisfies
+`∫∫_{t≥0} w(∂_t²φ − Δφ) dx dt = ∫∫_{t≥0} Fφ dx dt` for every smooth compactly supported `φ` on
+`ℝ × E`, as the limit of the smooth solutions in `L¹_loc`.
+
+Prove first four analytic inputs. In them, as in Georgiev–Lindblad–Sogge, the Fourier variable
+`ξ` enters as `e^{i⟨x, ξ⟩}`, without the factor `2π` of the Conventions.
+- **stationary phase on the sphere**: let `c(λ, θ)` be smooth on `[1, ∞) × S^{d−1}` with
+  `|∂_λ^j∂_θ^β c| ≤ C_{jβ}λ^{−j}` in local coordinates `θ` of the sphere. Then for
+  `1/2 ≤ |x| ≤ 3/2` and `λ ≥ 1`,
+  `∫_{S^{d−1}} e^{iλ⟨x, θ⟩}c(λ, θ) dθ = λ^{−(d−1)/2}Σ_± e^{±iλ|x|}b_±(x, λ)` with
+  `|∂_λ^j b_±(x, λ)| ≤ C_j λ^{−j}`, where `C_j` depends on `d` and finitely many `C_{jβ}`; if `c`
+  does not depend on `λ`, moreover `|∂_λ^j b_±(x, λ)| ≤ C_j λ^{−j−1}` for `j ≥ 1`;
+- **the kernel bound** (a stronger form of (2.3′), p. 1300): for `t > 0`, `|x| ≠ t` and real `y`,
+  with `χ` smooth, radial, compactly supported and equal to `1` near `0`, the limit
+  `K_y(t, x) = lim_{k→∞} ∫ e^{i⟨x, ξ⟩ + it|ξ|}|ξ|^{−(d+1)/2+iy}χ(2^{−k}ξ) dξ` exists, does not
+  depend on `χ`, and `|y e^{−y²}K_y(t, x)| ≤ C(t + |x|)^{−(d−1)/2}` with `C` depending only on `d`;
+- **the nondegenerate `L²` bound**: let `ψ(y, ξ)` be real and smooth on `U × (E ∖ {0})` for an
+  open `U ⊆ E` and homogeneous of degree `1` in `ξ`, and let `a(y, ξ)` be smooth on
+  `E × (E ∖ {0})`, vanish for `y` outside a compact `K ⊂ U`, and satisfy
+  `|∂_y^α∂_ξ^β a| ≤ C_{αβ}|ξ|^{−|β|}`. If `|det(∂²ψ/∂y_j∂ξ_k)| ≥ c > 0` on the support of `a`, then
+  `∫|∫ e^{iψ(y, ξ)}a(y, ξ)f(y) dy|² dξ ≤ C‖f‖₂²`, with `C` depending only on `d`, `c`, `K`, finitely
+  many derivatives of `ψ` on `K × S^{d−1}` and finitely many `C_{αβ}`;
+- **the degenerate `L²` bound** (Proposition 3.6, (3.9), p. 1312): there are `c₀, C > 0` such that
+  for a unit vector `e`, `0 < δ < 1` and `f` vanishing where `|y| ∉ [1, 2]` or
+  `|y/|y| − e| ≥ c₀δ^{1/2}`,
+  `∫_{|ξ/|ξ| − e| ≥ δ^{1/2}} |∫ e^{i⟨y, ξ⟩ − i|y||ξ|}f(y) dy|² dξ ≤ Cδ^{−1}‖f‖₂²`.
+
+See Georgiev–Lindblad–Sogge, *Amer. J. Math.* 119 (1997), Theorem 1.2, (1.7)–(1.8), p. 1293, with
+Strichartz's estimate (1.9), p. 1293, and the time-shifted form (1.7′), p. 1294; the reduction to
+(1.12)–(1.13), p. 1296; §2 (small times, Lorentz invariance), pp. 1298–1304, §3 (large times), pp.
+1304–1315, and §4 (`L²` estimates), pp. 1315–1318; and Theorem 1.4, p. 1297, with a larger range
+for radial forcing in odd `n`. They call (2.3′) a well-known stationary phase estimate (p. 1300),
+take stationary phase on the sphere from Sogge's *Fourier Integrals in Classical Analysis*,
+Theorem 1.2.1 (p. 1309), and take the nondegenerate bound from Hörmander's `L²` theorem for
+Fourier integral operators, *Acta Math.* 127 (1971) (pp. 1301 and 1315). The proofs of these three
+inputs below are the roadmap's own. Tataru, *Trans. Amer. Math. Soc.* 353 (2001), Theorem 5,
+(38)–(39), p. 805, proves for `Pu = f` supported in the forward light cone
+`‖(t² − |x|²)^a u‖_{L^p} ≲ ‖(t² − |x|²)^b f‖_{L^{p′}}` for `2 ≤ p ≤ 2(n + 1)/(n − 1)`, `b < 1/p`
+and `a = b − 1 + ((n + 1)/2)(1/p′ − 1/p)`, except the two endpoints `(p, a, b) = (2, −1/2, 1/2)` and
+`(2(n + 1)/(n − 1), 1/p, 1/p)`. Tataru derives it from the Strichartz estimate (23), p. 801, on
+hyperbolic space.
+
+Route (Georgiev–Lindblad–Sogge). By Stein's interpolation theorem for analytic families
+(PseudodifferentialOperators §5.3; p. 1296) it suffices to prove the extreme cases (1.12), at
+`q = 2(d + 1)/(d − 1)` with `γ₁ < (d − 1)/(2(d + 1)) < γ₂`, and (1.13), at `q = 2` with
+`γ₁ = −γ₂`, `γ₂ > 1/2`. For (1.12) it suffices to bound `w` on dyadic strips `T/2 ≤ t ≤ T`, since
+`t² − |x|² ≥ t` on the supports, and there to split `F = F¹ + F⁰`, with `F¹ = F` for `t ≥ T/10`
+and `0` otherwise (p. 1301).
+
+Near the axis, `|x| ≤ t/2`, the bound for any such forcing is Proposition 2.1, p. 1299, proved
+after rescaling the strip to `1/2 ≤ t ≤ 1`. The fundamental solution of §10.1 with Hölder's
+inequality removes the forcing at times `s ≤ 1/16`, where `t − s − |x − y| ≥ t/2 − 2s ≥ 1/8`.
+Strichartz's estimate (PDE §8.3 in its square-function form, with the Littlewood–Paley
+characterization of DispersiveHarmonicAnalysis §1.2) removes the forcing where
+`s − |y| ≥ 1/32`, where the weights are bounded above and below. On the rest
+`t − s + |x − y| ≥ 1/16`, and Stein's theorem interpolates between (2.3), from the kernel bound,
+and (2.4′), p. 1301. Georgiev, Lindblad and Sogge cut at `s ≤ 1/8` and `s − |y| ≥ 1/8`. There
+`t − s − |x − y|` can be as small as `O(T^{−2})`, so the fundamental solution is not bounded
+uniformly in `T` as p. 1299 says, and on the rest `t − s` is not bounded below as p. 1300 says.
+These cuts and the kernel bound in `t + |x|` are the roadmap's own.
+
+For `w¹`, the dyadic decomposition in `t − |x|` ((2.5′)–(2.5″), p. 1302), Lemmas 2.2–2.3, p. 1302,
+and the Lorentz invariance of `P` and of `t² − |x|²` (§1.3) reduce (2.5) to Proposition 2.1
+(pp. 1302–1303). For `w⁰`, dyadic decompositions in `t − |x|` and in the time of the forcing,
+rescaling and Hölder's inequality in time reduce (3.1) to (3.2) (pp. 1304–1306). The extreme cases
+of (3.2) follow (p. 1306) from the fixed-time estimate `‖D⁻¹sin(tD)g‖_q ≤ C|t|^{−2/q}‖g‖_{q′}`,
+which is Stein's theorem at `z = 1` between the kernel bound and Plancherel's theorem, and from
+the size of the fundamental solution of §10.1 away from the cone. The remaining case is
+Proposition 3.1, p. 1307, which interpolates between (3.4), from the kernel bound, and (3.5).
+In (3.5) the low frequencies are bounded by Lemma 3.2, p. 1308, whose trace bound follows from
+the trace lemma for the sphere (DispersiveHarmonicAnalysis §6.1) applied to each dyadic block of
+frequencies; this use of the trace lemma is the roadmap's own, where Georgiev, Lindblad and Sogge
+cite the Sobolev trace theorem. The high frequencies are bounded by Lemmas 3.3–3.5, pp.
+1309–1311, with stationary phase on the sphere in Lemma 3.3, and by the degenerate bound for
+small `δ` and the nondegenerate bound for `δ ≥ δ₁` (p. 1315). The `L²` estimate (1.13) follows
+from (4.1), p. 1315, with Lemma 3.2 again (pp. 1315–1317).
+
+Proofs of the inputs. Stationary phase on the sphere: away from `θ = ±x/|x|` the phase has no
+critical point, and integration by parts on the sphere gives `O(λ^{−N})` with all `λ`-derivatives;
+near `±x/|x|`, coordinates `u` in which `⟨x, θ⟩ = ±|x|(1 − |u|²/2)` turn the integral into
+`∫ e^{∓iλ|x||u|²/2}A(λ, u) du` with `A` compactly supported in `u`, and Parseval's identity with the
+Fourier transform of the Gaussian `e^{−b|u|²}`, `Re b > 0`, in the limit `Re b → 0`, writes it as a
+constant times `(λ|x|)^{−(d−1)/2}∫ e^{±i|η|²/(2λ|x|)}Â(λ, η) dη`, whose `λ`-derivatives have the
+bounds claimed. If `c` does not depend on `λ`, neither does `A`, and each `λ`-derivative falls on
+`e^{±i|η|²/(2λ|x|)}` and brings a factor `|η|²/(2λ²|x|)`, which gives the extra `λ^{−1}`. The kernel
+bound: for `|x| ≤ t/2` the gradient `x + tξ/|ξ|` of the phase has length at least `t/2`, and
+integration by parts on each dyadic block `|ξ| ∼ 2^k` gives
+`C_M(1 + |y|)^M 2^{k(d−1)/2}min(1, (2^k t)^{−M})`, whose sum over `k` is at most
+`C(1 + |y|)^M t^{−(d−1)/2}`, and `t + |x| ≤ 3t/2`. For `|x| ≥ t/2`, where `t + |x| ≤ 3|x|`, polar
+coordinates give `∫_0^∞ e^{itr}r^{(d−3)/2+iy}χ(2^{−k}r)(∫_{S^{d−1}} e^{ir⟨x, θ⟩} dθ) dr`; the part
+`r|x| ≤ 1` is at most `C|x|^{−(d−1)/2}`, and on the rest stationary phase on the sphere with `c = 1`
+leaves terms `|x|^{−(d−1)/2}∫_{1/|x|}^∞ e^{irμ}r^{−1+iy}χ(2^{−k}r)b(r|x|) dr` with `μ = t ± |x| ≠ 0`
+and `|b′(λ)| ≤ Cλ^{−2}`. These are at most `C(1 + |y|)²/|y|` uniformly in `μ` and `k`: split at
+`r = 1/|μ|`, integrate `r^{−1+iy} = ∂_r(r^{iy})/(iy)` by parts below it, where
+`∫|∂_r(b(r|x|))| dr ≤ C`, and `e^{irμ}` above it. The factor `y e^{−y²}` absorbs the powers of
+`1 + |y|` and `1/|y|`. The limit does not depend on `χ`: where two cut-offs differ, `|ξ| ∼ 2^k`, the
+gradient `x + tξ/|ξ|` has length at least `||x| − t|`, and integration by parts makes the difference
+`O(2^{−k})`. The nondegenerate bound: cut `ξ` into narrow cones; on each,
+`|∇_y(ψ(y, ξ) − ψ(y, η))| ≥ c′|ξ − η|`, because `∂_ξ∇_yψ` is homogeneous of degree `0` and
+invertible; integration by parts in `y` bounds the kernel of `TT*` by `C_N(1 + |ξ − η|)^{−N}`, and
+Schur's test concludes. For (2.4′), with the phases `φ_±(y, ξ) = ⟨x − y, ξ⟩ ± (t − τ − |y|)|ξ|` (p.
+1301) and the cuts above, which give `τ ≤ 1/32` and `|y| ≥ 1/32`, cut the symbol where `ξ/|ξ|` is
+near `∓y/|y|`, where `det ∂²φ_±/∂y_j∂ξ_k = (−1)^d(1 ± ⟨y/|y|, ξ/|ξ|⟩)` vanishes: there `|∇_ξφ_±|` is
+at least about `t − τ − |x| ≥ 1/4 − 1/32` for `|x| ≤ t/2`, and integration by parts in `ξ` leaves a
+bounded kernel of compact support; on the rest Plancherel's theorem in `x` reduces (2.4′) to the
+nondegenerate bound.
+
+**Checks.**
+
+- The extreme exponents: at `q = 2(d + 1)/(d − 1)`, `d(1/2 − 1/q) − 1/2 = (d − 1)/(2(d + 1)) = 1/q`,
+  so (1.12) is (1.7)–(1.8) at that `q`; at `q = 2` the bounds are `γ₁ < −1/2` and `γ₂ > 1/2`.
+- Tataru's exponents at `p = 2(n + 1)/(n − 1)`: `1/p′ − 1/p = 2/(n + 1)`, so `a = b`, and the
+  excluded endpoint is `a = b = 1/p`.
+
+*Needs:* §1.2–§1.3, §10.1; PseudodifferentialOperators §5.3; DispersiveHarmonicAnalysis §1.2,
+§6.1; PDE §8.3; Mathlib's Fourier transform of the Gaussian
+(`fourier_gaussian_innerProductSpace`).
+
+### 11.3 Global weak solutions in every dimension `d ≥ 3`
+
+A **weak solution** of `Pu = F(u)` on `[0, T)` with data `(f, g)` (`IsWeakSolution`) is a real
+function `u` on `[0, T) × E` such that `u` and `F(u)` are locally integrable there and
+
+    ∫∫_{t≥0} u (∂_t²φ − Δφ) dx dt = ∫∫_{t≥0} F(u) φ dx dt + ∫ g φ(0, ·) dx − ∫ f ∂_tφ(0, ·) dx
+
+for every smooth compactly supported `φ` on `ℝ × E` whose support lies in `{t < T}`.
+
+Let `d ≥ 3` and `p₀(d) < p ≤ (d + 3)/(d − 1)`, and let `F` be `C¹` with
+`|F(u)| ≤ C|u|^p` and `|F′(u)| ≤ C|u|^{p−1}`; the model is `F(u) = |u|^p`. Prove: for real
+`f, g ∈ C_c^∞(E)` there is `ε₀ > 0` such that for `0 < ε < ε₀` the equation `Pu = F(u)` with data
+`(εf, εg)` has a global weak solution with `(1 + |t² − |x|²|)^γ u ∈ L^{p+1}([0, ∞) × E)` for some
+`γ` with `1/(p(p + 1)) < γ < ((d − 1)p − (d + 1))/(2(p + 1))`, and no other weak solution that
+vanishes outside `{|x| ≤ t + R}`, where `f` and `g` vanish outside `B(0, R)`, has this property for
+that `γ`. In particular `u ∈ L^{p+1}([0, ∞) × E)`
+(`exists_isWeakSolution_of_straussExponent_lt`, for the model).
+
+See Georgiev–Lindblad–Sogge: the class (1.1) and the problem (1.2), p. 1291; Theorem 1.1,
+(1.4)–(1.5), p. 1292; and the proof from Theorem 1.2 through the iteration Lemma 1.3, (1.10)–(1.11),
+pp. 1294–1295. On p. 1292 they credit `d = 4` to Zhou (their ref. [26], p. 1319) and the cases
+`d ≤ 8` and radial data to Lindblad–Sogge, *Amer. J. Math.* 118 (1996): Theorems 5.2–5.3, pp.
+1097–1098, for `d = 3, 4` and `5 ≤ d ≤ 8` with `p < p_h = 1 + 4d/((d + 1)(d − 1))` ((5.8), p. 1097),
+and at `p = p_h` existence in a weaker class (p. 1097), Theorem 5.9, p. 1104, for
+`p_h < p ≤ p_conf`, and Theorem 5.1, pp. 1095–1096, for radial data in every `d ≥ 3`. Tataru,
+Theorem 4 (a), p. 804, gives global solutions of `□u = u^α` ((33), p. 803; Tataru's `□` is `−P`, p.
+795) for small compactly supported data in `H¹ × L²` when `α₀ < α ≤ (n + 3)/(n − 1)`, with `α₀` the
+positive root of `ρα(α − 1) = α + 1`, `ρ = (n − 1)/2`. Tataru's Theorem 4 (b) gives at `α = α₀` a
+lifespan of at least `exp(cε^{−(α−1)(α+1)/(3α+1)})`. For `p ≥ p_conf` see §2.3.
+
+Route (Georgiev–Lindblad–Sogge). Put `u_{−1} = 0` and let `u_m` solve `Pu_m = F(u_{m−1})` with data
+`(εf, εg)`; by §1.2 every `u_m` vanishes outside the cone `{|x| ≤ t + R}` when the data vanish
+outside `B(0, R)`, so after a shift in time the forcing vanishes where `t − |x| ≤ 1`. Use the
+estimate of §11.2 in its time-shifted form, with `q = p + 1`, `γ₁ = γ` and `γ₂ = pγ`, and Hölder's
+inequality `‖W^{pγ}|u|^p‖_{L^{(p+1)/p}} = ‖W^γ u‖^p_{L^{p+1}}`, where `W` is the shifted weight. For
+small `ε` they bound the weighted norms `A_m` of `u_m` by `2A₀` and halve the norms `B_m` of the
+differences at each step (1.10). So `u_m` converges in `L^{p+1}` and `F(u_m)` in `L^{(p+1)/p}`,
+and the limit is a weak solution with the weighted bound. Their difference estimate (p. 1295) gives
+uniqueness among solutions with small weighted norms.
+
+Uniqueness among all weak solutions vanishing outside the cone, by an argument that is the roadmap's
+own. A weak solution `w` of `Pw = G` with zero data, with `w` and `G` locally integrable and
+vanishing outside the cone, is the solution given by §11.2 in the shifted variables: pair it with
+the solution `ψ` of `Pψ = φ` with zero data at a time beyond the support of `φ`, which is smooth
+and, by §1.2, compactly supported in `x`. Given two weak solutions `u` and `v` with the data
+`(εf, εg)`, both vanishing outside the cone and with finite weighted norms, choose
+`0 = T₀ < … < T_N = ∞` so that their weighted norms on each `[T_k, T_{k+1}] × E` are at most `η`,
+with `η` so small that §11.2 and Hölder's inequality give the factor `1/2` below. If `u = v` on
+`[0, T_k]`, then on `[0, T_{k+1}]` the difference `u − v` is the solution with forcing
+`1_{[T_k, T_{k+1}]}(F(u) − F(v))`, so its weighted norm `B_k` on `[T_k, T_{k+1}] × E` is at most
+`B_k/2`; since `B_k < ∞`, `u = v` on `[0, T_{k+1}]`.
+
+**Checks.**
+
+- The range of `γ` is nonempty exactly when `p > p₀(d)`:
+  `1/(p(p + 1)) < ((d − 1)p − (d + 1))/(2(p + 1))` is `2 < p((d − 1)p − (d + 1))`, that is
+  `γ_d(p) > 0` (p. 1292).
+- The exponents of §11.2: `q = p + 1 ≤ 2(d + 1)/(d − 1)` exactly when `p ≤ (d + 3)/(d − 1)`;
+  `γ₂ = pγ > 1/q` is `γ > 1/(p(p + 1))`; and
+  `γ₁ = γ < d(1/2 − 1/(p + 1)) − 1/2 = ((d − 1)p − (d + 1))/(2(p + 1))`.
+- Tataru's `α₀`: `((n − 1)/2)α(α − 1) = α + 1` is `γ_n(α) = 0`.
+- Since `γ > 0` and `1 + |t² − |x|²| ≥ 1`, the weighted bound gives `u ∈ L^{p+1}`. The zero function
+  is not a weak solution for nonzero data, because the data terms stay in the identity.
+
+*Needs:* §1.2, §11.2.
+
+### Examples
+
+The acceptance examples of this layer are the Strauss exponent `(3 + √17)/2` and the `C³`
+regularity of `|s|^p` above it, the range of the weight exponent, nonempty exactly above `p₀(d)`,
+and the match of Tataru's exponent with the Strauss polynomial.
+
+### Dependencies
+
+§1.2–§1.3, §2.4 and §10.1; PseudodifferentialOperators §5.3; DispersiveHarmonicAnalysis §1.2 and
+§6.1; PDE §8.3.
 
 ## Downstream consumers
 
@@ -1188,6 +1902,11 @@ starts from.
   Klainerman–Sobolev inequality of §6.1–§6.2 and the null condition of §6.4.
 - Quasilinear wave equations and the stability of Minkowski space start from the small-data
   theory of Layer 6.
+- The large-data theory between the conformal and the energy-critical powers starts from the
+  Morawetz estimate and the conformal charge of §9.1–§9.2.
+- Lifespan estimates and the Strauss problem in exterior domains and on curved backgrounds use the
+  test functions and the ordinary differential inequality of §10.1 and the weighted estimates of
+  §11.2.
 
 ## Scope and ownership
 
@@ -1199,18 +1918,29 @@ This roadmap owns:
 - local well-posedness in the energy space at subcritical and critical powers, Lindblad and
   Sogge's low-regularity theory, and classical local existence;
 - global existence below the critical power and for small critical data;
-- the Morawetz estimate;
+- the Morawetz estimate, in every dimension `d ≥ 3` for `1 < p ≤ p*`;
+- decay from the conformal charge at and above the conformal power, energy-space scattering for
+  two-power interactions, and scattering for the cubic Klein–Gordon equation in `d = 3` for data
+  in Morawetz and Strauss's space;
 - the defocusing energy-critical theory: non-concentration, global regularity, global
   well-posedness and scattering in three dimensions;
 - Klainerman's vector fields, the Klainerman–Sobolev inequality, small-data global existence in
   `d ≥ 4`, almost global existence in `d = 3`, and the null condition;
 - John's and Kato's blow-up theorems and John's global existence above the Strauss exponent;
+- the Strauss problem in every dimension `d ≥ 2`: blow-up below and at `p₀(d)`, with the spherical
+  means, the Radon transform and the fundamental solution of §10.1; the weighted Strichartz
+  estimates, with stationary phase on the sphere and the `L²` bounds for Fourier integral operators
+  of §11.2; and small-data global existence above `p₀(d)`, classical in `d = 2` and weak in `d ≥ 3`
+  up to the conformal power;
+- the one-dimensional equation: unique global solutions of the defocusing equation in `H¹ × L²`
+  and blow-up of `Pu = |u|^q` for every `q > 1`;
 - the decay of free Klein–Gordon waves and small-data global existence for quadratic Klein–Gordon
   equations in `d = 3`.
 
 - **PDE** owns the wave propagators with their dispersive and Strichartz estimates (§8.3), the
-  Sobolev spaces (§1.3) and embeddings (§1.4) and the Besov spaces (§7.2). Nothing of these is
-  restated here. Layers 1–3 and 5 consume them.
+  Sobolev spaces (§1.3) and embeddings (§1.4), the Besov spaces (§7.2) and the Hardy–Littlewood
+  maximal function (§2.1). Nothing of these is restated here. Layers 1–3, 5 and 9–11 consume them;
+  §10.3 consumes the maximal function on `ℝ`.
 - **SymmetricHyperbolicSystems** owns linear symmetric hyperbolic systems with classical solutions,
   their energy identity (§2.1) and finite propagation speed with the local energy inequality (§2.2),
   whose argument §1.2 applies to the difference of two solutions. Nonlinear systems and energy-class
@@ -1218,9 +1948,18 @@ This roadmap owns:
 - **DispersiveHarmonicAnalysis** owns the fractional derivatives (Layer 1) and the fractional chain
   rules (Layer 4) that §2.3 consumes, and oscillatory integrals with one-dimensional phases (Layer
   5). The Klein–Gordon decay of §8.1 needs an oscillatory-integral bound in `d` variables, which no
-  roadmap supplies; the kernel bound of §8.1 is that target.
+  roadmap supplies; the kernel bound of §8.1 is that target. It owns the Littlewood–Paley
+  characterization (§1.2) and the trace lemma for the sphere (§6.1), which §11.2 consumes. No
+  roadmap supplies the expansion on the sphere for amplitudes depending on the frequency, with
+  symbol bounds on its coefficients, or the `L²` bounds for the Fourier integral operators of §11.2,
+  nondegenerate (Hörmander) and degenerate; §11.2 states them as targets.
+- **PseudodifferentialOperators** owns Stein's interpolation theorem for analytic families of
+  operators (§5.3), which §11.2 consumes.
+- **SpecialFunctionsHigherSpheres** owns the normalized sphere measure, the image of the Haar
+  measure of the rotation group on the sphere and the polar-angle density (§1.2), which §10.1
+  consumes.
 - **IncompressibleFluids** owns the Gagliardo–Nirenberg inequality on `H¹` (§3.1, N8), consumed in
-  §1.1, §2.1, §2.4 and §3.1–§3.2.
+  §1.1, §2.1, §2.4, §3.1–§3.2 and §9.1.
 - **CompressibleEulerEquations** owns the product and composition (Moser) estimates in the Sobolev
   spaces of integer order (§4.3), consumed in §2.4; none is restated here.
 - **RelativisticQuantumFieldTheory** owns the causal Green operators of the linear Klein–Gordon
@@ -1237,15 +1976,16 @@ This roadmap owns:
 - Not part of this roadmap:
   - the focusing energy-critical theory: ground states, the Kenig–Merle threshold and profile
     decompositions;
-  - scattering for the defocusing equation in `d ≥ 4` or below the energy-critical power, and the
-    Strauss exponent itself, `p = p₀(d)`;
+  - large-data scattering for the defocusing power nonlinearity in `d ≥ 4`, and in every dimension
+    below the energy-critical power (§9.3 treats two-power interactions); decay below the conformal
+    power; and Klein–Gordon scattering beyond the cubic equation in `d = 3` (§9.4);
   - quasilinear equations beyond the small-data theory of Layer 6, wave maps, Yang–Mills and the
     Einstein equations;
   - null-form bilinear estimates and Fourier restriction norm spaces;
   - wave equations on curved backgrounds, in exterior domains and on tori;
-  - the Strauss problem in dimensions `d ≠ 3`: blow-up for `(d + 1)/(d − 1) < p < p₀(d)` and
-    small-data global existence for `p > p₀(d)`;
-  - the one-dimensional nonlinear theory, beyond d'Alembert's formula (PDE §8.3).
+  - lifespan estimates for small data at and below the Strauss exponent, and small-data global
+    existence for `d ≥ 4` and `p > (d + 1)/(d − 3)`, outside the range of §2.3;
+  - in one dimension, the focusing equation and the asymptotic behaviour of global solutions.
 
 ## Exact supplier contracts
 
@@ -1267,16 +2007,27 @@ At the revision `1b1ccf4` pinned by the content repository's `lake-manifest.json
   (`Mathlib/Analysis/InnerProductSpace/Laplacian.lean:138`), with
   `InnerProductSpace.laplacian_eq_iteratedFDeriv_orthonormalBasis` (`:171`). Used in Layers 6–8.
 - Grönwall's inequality `norm_le_gronwallBound_of_norm_deriv_right_le`
-  (`Mathlib/Analysis/ODE/Gronwall.lean:134`). Used in §1.2 and §2.4. Mathlib's divergence theorem,
-  `MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable`
+  (`Mathlib/Analysis/ODE/Gronwall.lean:134`). Used in §1.2, §2.4 and §10.4. Mathlib's divergence
+  theorem, `MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable`
   (`Mathlib/MeasureTheory/Integral/DivergenceTheorem.lean:267`), is for boxes; §1.2 uses smooth
   cut-offs of the cone with integration by parts instead.
 - Integration by parts on `E`, `integral_bilinear_hasFDerivAt_right_eq_neg_left_of_integrable`
   (`Mathlib/Analysis/Calculus/LineDeriv/IntegrationByParts.lean:179`), and polar coordinates,
   `MeasureTheory.Measure.measurePreserving_homeomorphUnitSphereProd`
-  (`Mathlib/MeasureTheory/Constructions/HaarToSphere.lean:143`). Used in §1.2, §4.1, §5.1 and §6.2.
+  (`Mathlib/MeasureTheory/Constructions/HaarToSphere.lean:143`). Used in §1.2, §4.1, §5.1, §6.2 and
+  §9.1.
+- The measure on the unit sphere, `MeasureTheory.Measure.toSphere`
+  (`Mathlib/MeasureTheory/Constructions/HaarToSphere.lean:52`). Used in §10.1 and §10.3.
 - Jensen's inequality `ConvexOn.map_integral_le` (`Mathlib/Analysis/Convex/Integral.lean:196`).
-  Used in §7.2.
+  Used in §7.2 and §10.2–§10.4.
+- Hölder's inequality `MeasureTheory.integral_mul_le_Lp_mul_Lq_of_nonneg`
+  (`Mathlib/MeasureTheory/Integral/Bochner/Basic.lean:1232`). Used in §10.2.
+- Fatou's lemma `MeasureTheory.lintegral_liminf_le`
+  (`Mathlib/MeasureTheory/Integral/Lebesgue/Add.lean:237`). Used in §9.1.
+- The Fourier transform of the Gaussian on an inner product space,
+  `fourier_gaussian_innerProductSpace`
+  (`Mathlib/Analysis/SpecialFunctions/Gaussian/FourierTransform.lean:353`), for `Re b > 0`. Used in
+  §11.2.
 - `ContDiff`, `fderiv`, `iteratedFDeriv`, `HasCompactSupport`, the Fourier transform of
   functions, `MeasureTheory.eLpNorm`, and the Bochner and lower Lebesgue integrals.
 - Mathlib has no wave propagator, no Strichartz estimate and no nonlinear evolution equation.
@@ -1302,28 +2053,36 @@ file as the name before it.
   conservation `TauCeti.IsWaveSolutionOn.norm_sq_sub_re_inner_eq`, energy uniqueness
   `TauCeti.IsWaveSolutionOn.eq_zero` and Duhamel's formula
   `TauCeti.IsWaveSolutionOn.eq_waveCosPropagator_add_waveSinPropagator_add_integral`. Used
-  in §1.1 and §3.1.
+  in §1.1, §3.1 and §10.4.
 - `ContDiffBump.exists_eLpNorm_eLpNorm_waveDuhamelSolution_le_tsum_sq_rpow`
   (`DuhamelStrichartz.lean`): the forced Strichartz estimate on `[0, T]` at every
   wave-admissible pair with `2 < q < ∞`, `r < ∞`, in square-sum form, with forcing in a dual
   admissible space; and the homogeneous estimate
   `ContDiffBump.exists_eLpNorm_eLpNorm_waveCosPropagator_add_waveSinPropagator_le_tsum_sq_rpow`
-  (`SobolevStrichartz.lean`). Used in §2.1–§2.2, §2.4, §3.4 and Layer 5.
+  (`SobolevStrichartz.lean`). Used in §2.1–§2.2, §2.4, §3.4, Layer 5, §9.3 and §11.2.
 - `TauCeti.waveCosPropagator_add_waveSinPropagator_dilateLp` (`Scaling.lean`): free waves
   conjugated by dilations. Used in §1.3.
+
+At the pinned revision `2fd255d` Tau Ceti has the Hardy–Littlewood maximal function of PDE §2.1:
+`TauCeti.maximalFunction` (`TauCeti/MeasureTheory/Integral/MaximalFunction.lean:125`), the centred
+maximal function on a pseudometric space with a measure, and its strong-type bounds for an
+additive Haar measure on a finite-dimensional space, `TauCeti.lintegral_rpow_maximalFunction_le`
+(`:439`) and `TauCeti.eLpNorm_maximalFunction_le` (`:475`). Used in §10.3.
 
 ### From TauCetiRoadmap.PDE
 
 - §1.3 (A3): `W^{k,2} = H^{k,2}`, consumed in the Conventions and applied to real and imaginary
   parts.
-- §1.4 (A4): the Sobolev embeddings. `W^{1,2} ⊆ L^{2*}` for `d ≥ 3` is consumed in §1.1, §3.1 and
-  §3.4; the iterated embeddings and Morrey's inequality in §2.4 and, on balls with the extension of
-  §1.6, in §6.2.
-- §7.2 (X0.2): Besov spaces, consumed in §2.1–§2.3, §3.2, §3.4 and §5.4.
+- §1.4 (A4): the Sobolev embeddings. `W^{1,2} ⊆ L^{2*}` for `d ≥ 3` is consumed in §1.1, §3.1, §3.4
+  and §9.2; the iterated embeddings and Morrey's inequality in §2.4 and, on balls with the extension
+  of §1.6, in §6.2.
+- §2.1 (B8): the Hardy–Littlewood maximal function and its strong-type `(p, p)` bound, consumed
+  in §10.3 on `ℝ`.
+- §7.2 (X0.2): Besov spaces, consumed in §2.1–§2.3, §3.2, §3.4, §5.4 and §9.3.
 - §8.3 (X1.3): the wave Strichartz estimates. They comprise the homogeneous `Ḣ^s` bounds at every
   admissible pair with `r < ∞` and the retarded bound with Littlewood–Paley summed forcing, with
   energy uniqueness and agreement with classical solutions. They are consumed in the Conventions,
-  §1.1, Layers 2–3 and Layer 5, through Tau Ceti.
+  §1.1, Layers 2–3, Layer 5, §9.3, §10.4 and §11.2, through Tau Ceti.
 
 ### From TauCetiRoadmap.SymmetricHyperbolicSystems
 
@@ -1334,7 +2093,7 @@ file as the name before it.
 
 - §3.1 (N8): the Gagliardo–Nirenberg inequality `‖u‖_q ≤ C(d, q)‖u‖₂^{1−θ}‖∇u‖₂^θ` on `H¹`, with
   `θ = d(1/2 − 1/q)`, for `2 ≤ q ≤ 2d/(d − 2)` when `d ≥ 3` and `2 ≤ q < ∞` when `d = 2`, consumed
-  in §1.1, §2.1, §2.4 and §3.1–§3.2, applied to real and imaginary parts.
+  in §1.1, §2.1, §2.4, §3.1–§3.2 and §9.1, applied to real and imaginary parts.
 
 ### From TauCetiRoadmap.CompressibleEulerEquations
 
@@ -1346,10 +2105,26 @@ file as the name before it.
 ### From TauCetiRoadmap.DispersiveHarmonicAnalysis
 
 - §1.1: the Riesz derivative `D^s`, consumed in §2.3; §1.2: the Littlewood–Paley characterization,
-  consumed in §2.1–§2.2 for `d ≥ 7`.
+  consumed in §2.1–§2.2 for `d ≥ 7`, and in §11.2 with the square-function form of PDE §8.3.
 - §4.1 and §4.3: the fractional chain rule `‖D^s F(u)‖_p ≤ C‖G(u)‖_{p₁}‖D^s u‖_{p₂}` for `C¹`
   functions `F` with `F(0) = 0` and any `G` with `|F′(τv + (1 − τ)w)| ≤ G(v) + G(w)`, and its
   power-nonlinearity corollary, consumed in §2.3, and in §2.1–§2.2 for `d ≥ 7`.
+- §6.1: the trace lemma, which for the sphere reads `∫_{B(x₀, R)} |E_σ g|² ≤ CR‖g‖²_{L²(σ)}`;
+  consumed in §11.2 in the dual form `‖f̂‖_{L²(σ)}² ≤ CR‖f‖₂²` for `f` vanishing outside a ball of
+  radius `R`.
+
+### From TauCetiRoadmap.PseudodifferentialOperators
+
+- §5.3: Stein's interpolation theorem for analytic families of operators, consumed in §11.2
+  between `L¹ → L^∞` and `L² → L²` bounds on `[0, ∞) × E`, as DispersiveHarmonicAnalysis §8.2
+  consumes it between a dispersive bound and an `L²` bound.
+
+### From TauCetiRoadmap.SpecialFunctionsHigherSpheres
+
+- §1.2: the normalized sphere measure, the image of the Haar probability measure of `SO(n)` under
+  `g ↦ gη`, which is that measure, and the polar-angle density
+  `∫ f(⟨η, x⟩) dσ(x) = c_n∫_{−1}^{1} f(t)(1 − t²)^{(n−3)/2} dt`, `c_n = Γ(n/2)/(√πΓ((n − 1)/2))`, on
+  `ℝⁿ`, consumed in §10.1 on `E` through a linear isometry.
 
 ## References
 
@@ -1407,8 +2182,8 @@ file as the name before it.
   §3.3).
 - J. Ginibre, A. Soffer and G. Velo, The global Cauchy problem for the critical non-linear wave
   equation, *J. Funct. Anal.* 110 (1992), 96–130: Propositions 2.1 (pp. 104–105) and 2.2 (p. 106),
-  Remark 2.1 (p. 105), p. 110, Proposition 4.1 (p. 125) and Corollary 4.1 (p. 127) (§1.1, §2.2,
-  §3.1, §4.1).
+  Remark 2.1 (p. 105), p. 110, Proposition 4.1 and (4.4) (p. 125), pp. 126–127 and Corollary 4.1
+  (p. 127) (§1.1, §2.2, §3.1, §4.1, §9.1).
 - J. Ginibre and G. Velo, Generalized Strichartz inequalities for the wave equation,
   *J. Funct. Anal.* 133 (1995), 50–68: Proposition 3.1 (pp. 58–59) (§2.3).
 - H. Lindblad and C. D. Sogge, On existence and scattering with minimal regularity for semilinear
@@ -1453,6 +2228,62 @@ file as the name before it.
   (p. 239), Corollary III (p. 240), pp. 241 and 249 (§7.1–§7.2).
 - T. Kato, Blow-up of solutions of some nonlinear hyperbolic equations, *Comm. Pure Appl. Math.* 33
   (1980), 501–505: p. 501, (1)–(3), the Theorem and Remark (a) (p. 502), Lemma 2 (pp. 504–505)
-  (§7.2).
+  (§7.2, §10.4).
 - J. Shatah, Normal forms and quadratic nonlinear Klein-Gordon equations, *Comm. Pure Appl. Math.*
   38 (1985), 685–696: p. 692 and Theorem 1 (p. 693) (§8.1–§8.2).
+- J. Ginibre and G. Velo, Conformal invariance and time decay for non linear wave equations. I,
+  *Ann. Inst. H. Poincaré Phys. Théor.* 47 (1987), 221–261: abstract (p. 221), pp. 223–224,
+  (2.3)–(2.7) (p. 228), (2.8)–(2.15) (p. 229), Proposition 2.3 (p. 234), Proposition 3.3 (p. 246),
+  Proposition 4.1 (p. 249) (§9.2).
+- J. Ginibre and G. Velo, Conformal invariance and time decay for non linear wave equations. II,
+  *Ann. Inst. H. Poincaré Phys. Théor.* 47 (1987), 263–276: abstract (p. 263) (§9.2).
+- J. Ginibre and G. Velo, Scattering theory in the energy space for a class of non-linear wave
+  equations, *Comm. Math. Phys.* 123 (1989), 535–573: abstract (p. 535), (1.5)–(1.8) (p. 537), (2.1)
+  (p. 539), (A1) (p. 545), (2.33) (p. 546), Proposition 2.3 (p. 547), (3.11) and Proposition 3.1
+  (p. 551), Proposition 3.3 (p. 553), (3.30) (p. 554), (A2) (p. 556), Proposition 3.7 (p. 558),
+  Lemma 4.3 and (4.30)–(4.31) (p. 564), (4.34) (p. 565), (A3) and (4.42) (p. 566), (4.48) and
+  Lemma 4.7 (p. 567), Proposition 4.2 (p. 568) (§9.1–§9.3).
+- C. S. Morawetz and W. A. Strauss, Decay and scattering of solutions of a nonlinear relativistic
+  wave equation, *Comm. Pure Appl. Math.* 25 (1972), 1–31: (1) and ref. [13] (p. 1), (3)–(4),
+  Theorems 1–3 and (5) (p. 2),
+  Lemmas 1–2 (p. 4), Lemmas 3–4 (p. 5), Lemmas 5–6 (p. 6), Lemma 10 (p. 19), Lemma 11 (p. 21),
+  Lemma 12 (p. 26) (§9.1, §9.4).
+- R. T. Glassey, Finite-time blow-up for solutions of nonlinear wave equations, *Math. Z.* 177
+  (1981), 323–340: the introduction, Theorem 1 and Remark 1 (p. 324), Remarks 2–3 (pp. 324–325),
+  p. 340 (§10.1–§10.2, §10.4).
+- R. T. Glassey, Existence in the large for `□u = F(u)` in two space dimensions, *Math. Z.* 178
+  (1981), 233–261: (H1)–(H2) and (5) (p. 235), the Theorem (pp. 235–236), (10)–(11) and Lemma 1
+  (p. 236) (§10.1, §11.1).
+- T. C. Sideris, Nonexistence of global solutions to semilinear wave equations in high dimensions,
+  *J. Differential Equations* 52 (1984), 378–406: p. 380, Theorem 1 (p. 381), Theorem 2 and p. 384,
+  (14)–(15) (pp. 384–385), Lemma 4 (p. 386) (§10.1–§10.3).
+- J. Schaeffer, The equation `u_tt − Δu = |u|^p` for the critical value of `p`, *Proc. Roy. Soc.
+  Edinburgh Sect. A* 101 (1985), 31–44: Theorem 1 and Part A (p. 32), Parts B–E (pp. 32–36),
+  Theorem 2 (p. 39) (§10.3).
+- B. T. Yordanov and Q. S. Zhang, Finite time blow up for critical wave equations in high
+  dimensions, *J. Funct. Anal.* 231 (2006), 361–374: Theorem 1.1 (p. 362), p. 363, Lemma 2.1 (pp.
+  363–364), (2.2) (p. 364), Lemma 2.2 and p. 365, (2.5′)–(2.6) (p. 366), Steps 3–4 (pp. 367–372), p.
+  367 and (2.9) (p. 367), (2.10)–(2.11) (p. 368), (2.15)–(2.17) (p. 369), p. 370 (§10.1–§10.3).
+- Y. Zhou, Blow up of solutions to semilinear wave equations with critical exponent in high
+  dimensions, *Chin. Ann. Math. Ser. B* 28 (2007), 205–212: Proposition 2.1 and Theorem 2.1
+  (p. 206) (§10.1, §10.3).
+- T. Cazenave and A. Haraux, *An Introduction to Semilinear Evolution Equations*, revised edition,
+  translated by Y. Martel, Clarendon Press, Oxford, 1998: Chapter 6, (6.2)–(6.3) and (6.8)
+  (pp. 79–80), §6.2 (p. 82), Theorem 6.2.2, Proposition 6.2.3, (6.19) and Remark 6.2.5 (p. 83),
+  Proposition 6.3.1 (p. 84) (§10.4).
+- V. Georgiev, H. Lindblad and C. D. Sogge, Weighted Strichartz estimates and global existence for
+  semilinear wave equations, *Amer. J. Math.* 119 (1997), 1291–1319: (1.1)–(1.2) (p. 1291),
+  Theorem 1.1, (1.4)–(1.5) (p. 1292), Theorem 1.2, (1.7)–(1.9) (p. 1293), (1.7′), Lemma 1.3 and
+  (1.10)–(1.11) (pp. 1294–1295), (1.12)–(1.13) (p. 1296), Theorem 1.4 (p. 1297), §2 (pp. 1298–1304)
+  with Proposition 2.1 (p. 1299), (2.3′) (p. 1300), (2.4′) (p. 1301), (2.5)–(2.5″) and
+  Lemmas 2.2–2.3 (p. 1302), §3 (pp. 1304–1315) with (3.1)–(3.2) (pp. 1304–1305), the extreme
+  cases (p. 1306), Proposition 3.1 (p. 1307), Lemma 3.2 (p. 1308), Lemma 3.3 (p. 1309),
+  Lemmas 3.4–3.5 (pp. 1310–1311) and Proposition 3.6 (p. 1312), §4 (pp. 1315–1318) with (4.1)
+  (p. 1315), and ref. [26] (p. 1319) (§10.1, §11.2–§11.3).
+- H. Lindblad and C. D. Sogge, Long-time existence for small amplitude semilinear wave equations,
+  *Amer. J. Math.* 118 (1996), 1047–1135: Theorem 5.1 (pp. 1095–1096), Theorems 5.2–5.3 and (5.8)
+  (pp. 1097–1098), Theorem 5.9 (p. 1104) (§11.3).
+- D. Tataru, Strichartz estimates in the hyperbolic space and global existence for the semilinear
+  wave equation, *Trans. Amer. Math. Soc.* 353 (2001), 795–807: the operator `□` (p. 795), (23)
+  (p. 801), (33) (p. 803),
+  Theorem 4 (p. 804), Theorem 5, (38)–(39) (p. 805) (§11.2–§11.3).

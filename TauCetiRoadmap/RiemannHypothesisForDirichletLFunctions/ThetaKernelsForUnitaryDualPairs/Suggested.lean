@@ -13,13 +13,20 @@ skew-Hermitian space `W` over `E`, the isometry groups `U(V)` and `U(W)` acting 
 space of a Lagrangian of the symplectic space `V ⊗ W` through the Heisenberg group of `V ⊗ W`, its
 Schrödinger model and the splittings of the metaplectic cover attached to splitting characters
 `χ_V`, `χ_W` (MetaplecticAutomorphicForms §§0.15, 2.4b–2.4c and 3.3). Neither Mathlib nor Tau Ceti
-has these carriers at the pins. Mathlib has the unitary matrices `Matrix.unitaryGroup` of a star
+has this action at the pins over a nonarchimedean local field or a number field, where every
+headline below lives. Mathlib has the unitary matrices `Matrix.unitaryGroup` of a star
 ring, which are not the isometry groups of Hermitian or skew-Hermitian spaces over a quadratic
 étale algebra of a local field with their topology; Tau Ceti has `TauCeti.HeisenbergGroup`, the
 group of unipotent upper triangular `3 × 3` matrices over a ring, which is not the Heisenberg group
 of a symplectic space with its Schrödinger representation, and the Hermite functions
 `TauCeti.hermiteFunction` on `ℝ`, which span the Schrödinger model `L²(ℝ)` of the symplectic plane
-but carry no action of a metaplectic group. Neither has the metaplectic cover, the Weil representation or the
+but carry no action of a metaplectic group. Tau Ceti also has the Schrödinger representation
+`LinearMap.schroedinger` of the Heisenberg group of a polarized space `X × Y` over a ring, and,
+for the Hermitian forms of signature `(p, q)` on `ℂⁿ` only, the Fock model `TauCeti.Fock.weilRep`
+of the Weil representation of `U(p, q)`, the determinant-twisted action `TauCeti.Fock.pairWeil` of
+`U(p, q) × U(r, s)` on matrix Fock space and the action `TauCeti.fockHom` of `gl_n × gl_{n′}` on
+the polynomial Fock module of that pair; none of these is an action of `U(V) × U(W)` over a
+nonarchimedean local field or over the adeles. Neither library has the metaplectic cover or the
 theta correspondence.
 
 * The unramified correspondence (3.21a): for `F` nonarchimedean, `dim V = n ≤ d = dim W`,

@@ -9,8 +9,10 @@ orbit. This roadmap develops that theory for continuous flows, with no different
 surfaces in which Jordan curves separate; for flows that live only on a subset of a plane but
 have differentiable orbits; and, as corollaries, for locally Lipschitz vector fields. It also
 develops the general topological dynamics that it needs and that other roadmaps reuse: limit
-sets over an arbitrary monoid of times, internal chain transitivity in uniform spaces, and local
-sections of continuous flows.
+sets over an arbitrary monoid of times, internal chain transitivity, chain recurrence and
+chain-recurrence classes in uniform spaces, trapping regions and filtrating sets of maps,
+Lyapunov stable points, sinks, periodic discs of embeddings of a disc, and local sections of
+continuous flows.
 
 The headline theorems are these. A *surface* is a Hausdorff space locally homeomorphic to a
 two-dimensional real normed space; it *has Jordan separation* when the complement of every
@@ -68,7 +70,9 @@ planar models by explicit first integrals and Lyapunov functions and states that
 Poincaré–Bendixson theorem is outside its scope; it is here.
 
 Layer 1 treats limit sets of a point for a flow over any topological monoid of times and any
-translation invariant filter. Layer 2 treats internal chain transitivity in uniform spaces.
+translation invariant filter. Layer 2 treats internal chain transitivity, chain recurrence and
+chain-recurrence classes in uniform spaces, trapping regions and filtrating sets of maps,
+Lyapunov stable points, sinks, and the periodic discs of embeddings of a disc.
 Layer 3 treats continuous real flows: fixed points, periodic and closed orbits, and the
 Whitney–Bebutov theorem. Layer 4 defines Jordan separation, proves it for the plane, the sphere
 and their open subsets, and proves that sections of flows on surfaces are arcs. Layer 5 is the
@@ -271,7 +275,7 @@ Prove, for a real flow or a semiflow `φ` on a Hausdorff space `X`:
 `TauCeti.exists_tendsto_atTop_of_setOf_mapClusterPt_subset`, `Flow.mapClusterPt_atTop_flow`,
 `Flow.fixed_of_mem_stableSet`. (Proved here.)
 
-## Layer 2: internal chain transitivity
+## Layer 2: internal chain transitivity, chain recurrence, trapping regions and stability
 
 ### 2.1 Chains in a uniform space
 
@@ -378,6 +382,437 @@ Let `X` be a uniform space and `φ` a semiflow on `X`. Prove:
   internally chain transitive in `Y`, and `[0, π]` is not.
 
 *Needs:* 2.1; Mathlib `IsCompact.uniformContinuousOn_of_continuous`. (Proved here.)
+
+### 2.4 Chain recurrence
+
+Let `X` be a uniform space, `τ` a preordered type, `φ : τ → X → X` and `A ⊆ X`, with the
+chains of 2.1. Say that *`a` chains to `b` in `A`* when for every entourage `V` and every
+`T : τ` there is a `(V, T)`-chain from `a` to `b` in `A`. A point `x ∈ A` is *chain recurrent
+in `A`* when `x` chains to `x` in `A`. Define `chainRecurrentSet φ A`, the set of these points.
+For `A = Set.univ` they are the *chain-recurrent points* of `φ`, and
+`chainRecurrentSet φ Set.univ` is the *chain-recurrent set* of `φ`. A smaller `A` constrains
+every point of the chains to lie in `A`, as for chains inside a compact invariant subset with
+the uniform structure it inherits; a point chain recurrent in `A` is chain recurrent in every
+`B ⊇ A`. For a map `f : X → X` all these notions are taken for its iterates, with `τ = ℕ` and
+`φ = fun n x ↦ f^[n] x`, as in 2.2. Prove:
+
+- *Concatenation.* If `a` chains to `b` and `b` chains to `c` in `A`, then `a` chains to `c`
+  in `A`: a `(V, T)`-chain from `a` to `b` followed by one from `b` to `c` is a `(V, T)`-chain
+  from `a` to `c`.
+- *Metric form.* In a pseudometric space, `a` chains to `b` in `A` if and only if for every
+  `ε > 0` and every `T` there is a chain as in 2.1 with `dist (φ tᵢ yᵢ) yᵢ₊₁ < ε` (Mathlib's
+  `Metric.uniformity_basis_dist`).
+- *Maps: one-step chains.* Let `f : X → X` with `Set.MapsTo f A A`. A *one-step `V`-chain from
+  `a` to `b` in `A`* is a sequence `a = y₀, y₁, …, yₙ = b` of points of `A` with `n ≥ 1` and
+  `(f yᵢ, yᵢ₊₁) ∈ V` for every `i < n`; in a metric space, for `V = {p | dist p.1 p.2 < ε}`,
+  it is an *`ε`-chain of positive length*. A point `x ∈ A` is *one-step chain recurrent in
+  `A`* when for every entourage `V` there is a one-step `V`-chain from `x` to `x` in `A`. If
+  `a` chains to `b` in `A`, then for every entourage `V` there is a one-step `V`-chain from `a`
+  to `b` in `A`: in a `(V, 1)`-chain, insert the points `f^[k] yᵢ` with `0 < k < tᵢ`, which lie
+  in `A`. So a point chain recurrent in `A` is one-step chain recurrent in `A`. If moreover `f`
+  is uniformly continuous on `A` (Mathlib's `UniformContinuousOn f A`), for instance continuous
+  on a compact space (Mathlib's `CompactSpace.uniformContinuous_of_continuous`) or continuous
+  on a compact `A` (Mathlib's `IsCompact.uniformContinuousOn_of_continuous`, as in 2.2), then
+  `x ∈ A` is chain recurrent in `A` if and only if it is one-step chain recurrent in `A`.
+  Route: a `(V, 1)`-chain is a `(V, 0)`-chain, so let `T ≥ 1`. Uniform continuity on `A` gives,
+  by induction on `m`, an entourage `W` such that every one-step `W`-chain `y₀, …, y_T` in `A`
+  has `(f^[T] y₀, y_T) ∈ V`. Run a one-step `W`-chain from `x` to `x` `T` times and cut the
+  result into blocks of `T` steps: this is a `(V, T)`-chain from `x` to `x` with all times
+  equal to `T`. Without uniform continuity on `A` the converse can fail, so one-step chain
+  recurrence is in general strictly weaker than chain recurrence. And for points that are not chain
+  recurrent, one-step `V`-chains from `a` to `b` for every `V` do not make `a` chain to `b`,
+  even for a uniformly continuous `f` (Checks). Chain recurrence of a map always means the
+  condition with all `T`; for a continuous map of a compact space the two notions agree.
+
+**Checks.**
+- A periodic point of a map is chain recurrent, with no hypothesis on `f` or `X`: if
+  `f^[n] x = x` with `n ≥ 1`, then for every `T` the chain `x, x` with the single time `n T`
+  is a `(V, T)`-chain for every `V`.
+- For `f x = x / 2` on `ℝ` the chain-recurrent set is `{0}`. If `x` is chain recurrent, there
+  is for every `ε > 0` a one-step `ε`-chain `x = y₀, …, yₙ = x`. Let `M` be the largest of the
+  `|yᵢ|`; since `|y₀| = |yₙ|`, it is attained at some `i ≥ 1`, where
+  `M = |yᵢ| < |yᵢ₋₁| / 2 + ε ≤ M / 2 + ε`. So `|x| ≤ M < 2 ε` for every `ε > 0`, and `x = 0`,
+  which is fixed.
+- Chain recurrence is not recurrence. Let `f` be the homeomorphism of `AddCircle (1 : ℝ)` with
+  lift `F x = x + sin² (π x) / (2π)`, which is strictly increasing, since
+  `F' x = 1 + sin (2π x) / 2 ≥ 1/2`, and satisfies `F (x + 1) = F x + 1`. Its only fixed point
+  is `0`. For `0 < x < 1`, `F^[n] x` increases to `1` as `n → ∞` and decreases to `0` as
+  `n → −∞`, so the orbit of `x` never returns near `x`. Yet every point is chain recurrent: from
+  `x`, follow the orbit to a point within `ε / 2` of `0`, jump to a point of the backward orbit
+  of `x` within `ε / 2` of `0`, and follow the orbit back to `x`; by the bullet on maps this is
+  chain recurrence in the sense above. The chain-recurrent set is the whole circle.
+- Uniform continuity is needed for the converse on maps. On
+  `X = {0} ∪ {2n : n ≥ 1} ∪ {2n + 1/n : n ≥ 1} ⊆ ℝ` let `f 0 = 2`, `f (2n) = 2n + 2` and
+  `f (2n + 1/n) = 0`. Every point of `X` is isolated, so `f` is continuous; it is not
+  uniformly continuous, since `2n` and `2n + 1/n` are at distance `1/n` and their images at
+  distance `2n + 2`. For `n ≥ 2` with `1/n < ε`, `0, 2, …, 2n − 2, 2n + 1/n, 0` is a one-step
+  `ε`-chain from `0` to `0`, so `0` is one-step chain recurrent. But `0` is not chain
+  recurrent: `0` is the only point of `X` within distance `1` of `0`, and no `y` has
+  `f^[t] y = 0` with `t ≥ 2`, because the points `2n + 1/n` are not values of `f`; so no
+  `(V, 2)`-chain ends at `0` for `V = {p | dist p.1 p.2 < 1}`.
+- For `f x = x / 2` on `[0, 1]`, `1, 1/2` is a one-step `V`-chain for every `V`, and `1` does
+  not chain to `1/2`: a chain from `1` with times at least `2` and `ε < 1/4` stays below
+  `1/4 + ε < 1/2` after its first step.
+
+*Needs:* 2.1; Mathlib `Metric.uniformity_basis_dist`, `UniformContinuousOn`,
+`CompactSpace.uniformContinuous_of_continuous`, `IsCompact.uniformContinuousOn_of_continuous`.
+(Proved here.)
+
+### 2.5 Chain-recurrence classes
+
+In the setting of 2.4, two points `a`, `b` of `chainRecurrentSet φ A` are *chain equivalent in
+`A`* when `a` chains to `b` and `b` chains to `a` in `A`. The *chain-recurrence classes* of `φ`
+in `A` are the classes of this relation, and `chainClass φ A x` is the class of
+`x ∈ chainRecurrentSet φ A`. For `A = Set.univ` they are the chain-recurrence classes of `φ`.
+For a map `f : X → X`, a chain-recurrence class is *aperiodic* when it contains no point of
+Mathlib's `Function.periodicPts f`, that is, no `x` with `f^[n] x = x` for some `n ≥ 1`; for a
+map the fixed points are among the periodic points, unlike the convention for flows. Prove:
+
+- *Equivalence.* Chain equivalence in `A` is an equivalence relation on
+  `chainRecurrentSet φ A`: reflexivity is chain recurrence, symmetry holds by definition, and
+  transitivity is the concatenation of 2.4. So the chain-recurrence classes partition
+  `chainRecurrentSet φ A`. Two points of `A` that chain to each other in `A` are chain recurrent
+  in `A`, again by concatenation, so no point outside `chainRecurrentSet φ A` chains to a point
+  and back.
+- *Maps: one-step chains.* Under the hypotheses of the bullet on maps in 2.4 (`Set.MapsTo f A A`
+  and `f` uniformly continuous on `A`), two points `a`, `b` of `chainRecurrentSet φ A` are chain
+  equivalent in `A` if and only if for every entourage `V` there are one-step `V`-chains in `A`
+  from `a` to `b` and from `b` to `a`. Route: for `T ≥ 1`, run a one-step `W`-chain from `a` to
+  `a`, which exists by 2.4, `T` times before one from `a` to `b`; the result has at least `T`
+  steps and is cut into blocks of `T` to `2T − 1` steps, with `W` chosen as in 2.4 for every
+  block length up to `2T − 1`; symmetrically from `b` to `a`.
+
+**Checks.**
+- For the identity of `[0, 1]` all points form one class: any two points are joined by
+  one-step chains of short steps along the interval. In `A = {0, 1}`, which the identity maps
+  into itself, the classes are `{0}` and `{1}`, since no step of length less than `1` joins the
+  two points inside `A`.
+- For `f x = x²` on `[0, 1]` the chain-recurrent set is `{0, 1}` and the classes are `{0}` and
+  `{1}`, although `1` chains to `0`: for `0 < ε ≤ 2` and any `T`, the points `1, 1 − ε / 2, 0`
+  with the times `T` and `t`, for any `t ≥ T` with `(1 − ε / 2)^(2^t) < ε`, form a chain as in
+  the metric form of 2.4. A one-step `ε`-chain from `0` with `ε ≤ 1/4` stays below `2 ε`, since
+  `0 ≤ y < 2 ε` gives `y² + ε < 4 ε² + ε ≤ 2 ε`, so `0` does not chain to `1` (2.4, bullet on
+  maps). For `0 < x < 1` and `c = (x + x²) / 2`, a one-step `ε`-chain from `x` with
+  `ε ≤ (x − x²) / 2` and `ε ≤ c − c²` stays at or below `c < x` after its first step, so `x` is
+  not chain recurrent.
+- For a rotation of the circle by an irrational angle every point is chain recurrent, the
+  whole circle is one class, and it is aperiodic: every orbit comes within `ε` of every point.
+  For a rotation by a rational angle the whole circle is again one class, and it is not
+  aperiodic.
+
+*Needs:* 2.1, 2.4; Mathlib `Function.periodicPts`. (Proved here.)
+
+### 2.6 Trapping regions and attracting blocks
+
+Let `X` be a topological space and `f : X → X`; closures and interiors are those of `X`, so for
+a map of a closed disc into itself they are taken in the disc. An open set `U` is a *trapping
+region* of `f`, `IsTrappingRegion f U`, when `f '' closure U ⊆ U`. A closed set `D` is an
+*attracting block* of `f`, `IsAttractingBlock f D`, when `f '' D ⊆ interior D`. For `k ≥ 1`, a
+set is *trapped by `f^[k]`* when it is a trapping region, or an attracting block, of `f^[k]`.
+The repelling notions use preimages, so that they need no inverse map: an open set `W` is a
+*repelling region* of `f` when `f ⁻¹' closure W ⊆ W`, and a closed set `R` is a *repelling
+block* of `f` when `f ⁻¹' R ⊆ interior R`. No continuity is assumed in the definitions. The
+lemma *No trapping region* of 2.3, the first Check of 2.3 and the second Check of 6.3 use the
+words *trapping region*, for a flow or semiflow `φ` and a forward invariant set `A`, for a
+subset `N` of `A`, closed in `A`, whose images `φ t '' N` lie in the interior of `N` in `A` for
+all large `t` (for `t ≥ T₀` in the lemma, for `t > 0` in the Checks): in the terms of this
+section, `N` is an attracting block of each of these time maps `φ t` restricted to `A`, and its
+interior in `A` is a trapping region of them. Prove:
+
+- *Regions and blocks.* If `U` is a trapping region of `f`, then `closure U` is an attracting
+  block, since `U ⊆ interior (closure U)`; if `D` is an attracting block, then `interior D` is a
+  trapping region, since `closure (interior D) ⊆ D`. The same holds for repelling regions and
+  blocks.
+- *Iterates.* A trapping region of `f` is trapped by `f^[k]` for every `k ≥ 1`, and an
+  attracting block of `f` is an attracting block of every `f^[k]`, `k ≥ 1`; likewise for the
+  repelling notions.
+- *Homeomorphisms.* For `h : X ≃ₜ X`, `h ⁻¹' S = h.symm '' S` (Mathlib's
+  `Homeomorph.image_symm`), so the repelling regions and blocks of `h` are the trapping regions
+  and attracting blocks of `h.symm`.
+- *The attractor of a block.* Let `X` be Hausdorff, `f` continuous and `D` a compact attracting
+  block, and put `Λ = ⋂ n, f^[n] '' D`. Then `Λ` is compact, `Λ ⊆ interior D`, `f '' Λ = Λ`,
+  `Λ` is nonempty when `D` is, and `Λ` attracts `D`: for every open `O ⊇ Λ`,
+  `f^[n] '' D ⊆ O` for all large `n`. Route: the sets `f^[n] '' D` are compact and decrease, so
+  `f '' Λ ⊆ Λ`; Mathlib's `IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed`,
+  applied to them, to the sets `f^[n] '' D \ O` and to the sets `f^[n] '' D ∩ f ⁻¹' {y}` for
+  `y ∈ Λ`, gives nonemptiness, attraction and `Λ ⊆ f '' Λ`.
+
+**Checks.**
+- For `f x = x / 2` on `ℝ`, `(−1, 1)` is a trapping region and `[−1, 1]` an attracting block,
+  with `Λ = {0}`.
+- For the identity of `ℝ`, `(−1, 1)` is forward invariant and is not a trapping region, since
+  its closure is not mapped into it; on a connected space the trapping regions of the identity
+  are `∅` and the whole space. A definition by `f '' U ⊆ U` would accept every open set here.
+- For `f x = −x / 2` on `ℝ`, `U = (−1, 3)` is trapped by `f^[2] = (· / 4)`, which maps
+  `[−1, 3]` onto `[−1/4, 3/4]`, and not by `f`, which maps `[−1, 3]` onto `[−3/2, 1/2]`.
+- For `f x = 2 x` on `ℝ`, `(−1, 1)` is a repelling region, since
+  `f ⁻¹' [−1, 1] = [−1/2, 1/2]`, and not a trapping region.
+
+*Needs:* Mathlib `Homeomorph.image_symm`,
+`IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed`. (Proved here.)
+
+### 2.7 Filtrating sets
+
+Let `X` be a topological space and `f : X → X`. An open set `U` is a *filtrating set* of `f`,
+`IsFiltrating f U`, when `U = V ∩ W` for a trapping region `V` and a repelling region `W` of `f`
+(2.6); a *filtrating block* of `f` is a set `D ∩ R` with `D` an attracting block and `R` a
+repelling block of `f`. For `S ⊆ X`, the *maximal invariant set* `maximalInvariantSet f S` is
+the set of points `x` for which there is a sequence `(xₙ)` indexed by `n : ℤ`, of points of
+`S`, with `x₀ = x` and `f xₙ = xₙ₊₁` for every `n`: the points on a full orbit of `f` contained
+in `S`. Prove:
+
+- *Maximality.* `f '' maximalInvariantSet f S = maximalInvariantSet f S`, and every `B ⊆ S`
+  with `f '' B = B` is contained in `maximalInvariantSet f S`. If `f` is injective, the full
+  orbit through a point is unique when it exists, and
+  `maximalInvariantSet f S = ⋂ n, (f^[n] '' S ∩ f^[n] ⁻¹' S)`.
+- *Filtrating sets.* Trapping regions and repelling regions are filtrating (with `W` or `V`
+  equal to `Set.univ`), and the intersection of two filtrating sets is filtrating. The interior
+  of a filtrating block is a filtrating set, and for a filtrating set `V ∩ W` the set
+  `closure V ∩ closure W` is a filtrating block (2.6). For `h : X ≃ₜ X`, `V ∩ W` is filtrating
+  for `h` with `V` trapping and `W` repelling exactly when it is filtrating for `h.symm` with
+  `W` trapping and `V` repelling.
+- *Full orbits in a filtrating set.* If `f` is injective and `U = V ∩ W` with `V` a trapping
+  region and `W` a repelling region, then
+  `maximalInvariantSet f U = (⋂ n, f^[n] '' V) ∩ (⋂ n, f^[n] ⁻¹' W)`. Route: forward orbits of
+  points of `V` stay in `V`, preimages of points of `W` lie in `W`, and for `x ∈ ⋂ n, f^[n] '' V`
+  the points `v` of `V` with `f^[n] v = x` are unique and form a backward orbit.
+
+**Checks.**
+- For `f (x, y) = (x / 2, 2 y)` on `ℝ²`, `V = (−1, 1) × ℝ` is a trapping region and
+  `W = ℝ × (−1, 1)` a repelling region, so the square `U = (−1, 1) × (−1, 1)` is filtrating.
+  Here `f^[n] '' V = (−2⁻ⁿ, 2⁻ⁿ) × ℝ` and `f^[n] ⁻¹' W = ℝ × (−2⁻ⁿ, 2⁻ⁿ)`, so
+  `maximalInvariantSet f U = {(0, 0)}`. For the inverse `(x, y) ↦ (2 x, y / 2)` the same square
+  is filtrating with `W` trapping and `V` repelling.
+- The whole space and `∅` are filtrating for every `f`. On a connected space they are the only
+  filtrating sets of the identity, whose trapping and repelling regions are the clopen sets;
+  and `maximalInvariantSet id S = S` for every `S`.
+
+*Needs:* 2.6; Mathlib `Homeomorph.image_symm`. (Proved here.)
+
+### 2.8 Lyapunov stable points
+
+Let `X` be a uniform space, `τ` a type and `φ : τ → X → X`; as in 2.1 the definition takes the
+bare family of maps, so that it serves flows over any monoid of times, semiflows and iterated
+maps. A point `x` is *Lyapunov stable for the family* `φ` when the family `(φ t)` is
+equicontinuous at `x`, Mathlib's `EquicontinuousAt (fun t ↦ φ t) x`: for every entourage `V`
+there is a neighbourhood `N` of `x` with `(φ t x, φ t y) ∈ V` for every `t` and every `y ∈ N`. In
+a pseudometric space this says that for every `ε > 0` there is `δ > 0` with
+`dist (φ t x) (φ t y) < ε` for every `t` whenever `dist y x < δ` (Mathlib's
+`Metric.equicontinuousAt_iff`). Statements use `EquicontinuousAt` itself; no separate predicate is
+introduced. The direction of time is part of the family:
+
+- for a map `T : X → X`, with no continuity assumed, *forward stability* is stability for the
+  family `fun n : ℕ ↦ T^[n]`; for a homeomorphism `T`, *backward stability* is forward stability
+  for `T.symm`, and *two-sided stability* is forward and backward stability together;
+- for a semiflow `φ`, forward stability is stability for the family `(φ t)`, `t ≥ 0`;
+- for a real flow `φ`, forward stability is stability for `φ.restrictNonneg`, backward stability
+  is forward stability for `φ.reverse`, and *two-sided stability* is stability for the whole
+  family `(φ t)`, `t ∈ ℝ`, which holds exactly when both do.
+
+Said of a map, a semiflow or a real flow, with no direction given, *Lyapunov stable* means forward
+stable and *Lyapunov unstable* means not forward stable; the bullets below are stated for the
+family `φ` of the setting. So the origin of the contracting flow `x e^(−t)` on `ℝ` is Lyapunov
+stable, and it is not two-sided stable (Checks).
+
+This is the stability of the orbit of the point `x` against the orbits of nearby points, not the
+stability of the orbit of `x` as a set (Checks). Prove:
+
+- *Isometries.* If `X` is a pseudometric space and every `φ t` is `LipschitzWith 1`, in particular
+  an isometry, every point is Lyapunov stable; for an isometric homeomorphism every point is
+  forward and backward stable.
+- *Uniform equicontinuity.* If the family is uniformly equicontinuous on a neighbourhood `U` of
+  `x` (Mathlib's `UniformEquicontinuousOn (fun t ↦ φ t) U`), then `x` is Lyapunov stable.
+- *Uniform equivalences.* If `h : X ≃ᵤ Y` (Mathlib's `UniformEquiv`) and `x` is Lyapunov stable
+  for `φ`, then `h x` is Lyapunov stable for `fun t ↦ h ∘ φ t ∘ h.symm`.
+- *Fixed points.* If `φ t x = x` for every `t`, then `x` is Lyapunov stable exactly when for every
+  neighbourhood `U` of `x` there is a neighbourhood `N` of `x` with `φ t '' N ⊆ U` for every `t`;
+  so at a fixed point stability depends only on the topology of `X`.
+- *Iterates.* For a map `T` and `m ≥ 1`, forward stability for `T` implies forward stability for
+  `T^[m]`. If `T` is uniformly continuous, the converse holds: write `n = m q + r` with `r < m`,
+  and use the uniform continuity of the finitely many maps `T^[r]`, `r < m`.
+
+This paragraph and the next compare the notion with those of three other roadmaps. The
+comparisons are remarks, not targets of this section, which rests on none of the sections they
+name. By the bullet *Uniform equicontinuity*, every point of the classical Fatou set of
+ArithmeticDynamics §2.18 is forward stable, since that set is defined by the uniform
+equicontinuity of the iterates on an open neighbourhood.
+
+The stability of a set is SolitaryWavesAndBlowUp §6.4, and at a fixed point it is the stability
+of this section: if `X` is a pseudometric space, `φ` a semiflow and `φ t x = x` for every `t`,
+then the set `{x}` is stable in the sense of that section, with `𝕋 = [0, ∞)`, `X₀ = X`,
+`dist₀ = dist` and the restrictions of the curves `t ↦ φ t y` as the solutions, exactly when `x`
+is Lyapunov stable for `φ`; for a real flow fixing `x`, the stability of `{x}` with `𝕋 = ℝ` is
+two-sided stability.
+The stability of an equilibrium of a vector field, LyapunovStabilityOfODEs §1.2, is the case of
+a fixed point of a semiflow of solutions: let `f` be a vector field on a real normed space `E`
+and `φ` a semiflow on `E` such that from every `y` there is a forward solution of `f`, and every
+forward solution from `y` agrees with `t ↦ φ t y` on `[0, ∞)`. Then `IsLyapunovStable f x₀`
+holds exactly when `x₀` is a fixed point of `φ`, equivalently `f x₀ = 0`, and Lyapunov stable
+for `φ`. The fixed point is needed: for `f = 1` on `ℝ` and `φ t y = y + t`, every point is
+Lyapunov stable for `φ`, since the maps `φ t` are isometries, and no point satisfies
+`IsLyapunovStable f x₀`.
+
+**Checks.**
+- For the flow `φ t x = x e^(−t)` on `ℝ`, `0` is forward stable, since `|φ t y| ≤ |y|` for
+  `t ≥ 0`, so it is Lyapunov stable; and it is backward unstable, since
+  `|φ.reverse t y| = |y| e^t`, so it is not two-sided stable: the whole family `(φ t)`,
+  `t ∈ ℝ`, is not equicontinuous at `0`, and a definition by that family would call the origin
+  of this contracting flow unstable. For the map `T x = 2 x` the roles are exchanged: `0` is
+  forward unstable, since `|T^[n] y| = 2ⁿ |y|`, hence Lyapunov unstable, and backward stable,
+  since `|T.symm^[n] y| = 2⁻ⁿ |y|`; it is not two-sided stable either.
+- Stability of a point is not stability of its orbit as a set. For the flow
+  `φ t z = z e^(i ‖z‖ t)` on `ℂ`, which turns the circle `‖z‖ = r` with angular speed `r`, a point
+  that starts within `δ` of a circle `‖z‖ = r` stays within `δ` of it, since `‖φ t z‖ = ‖z‖`, and
+  the fixed point `0` is stable. But no `z₀ ≠ 0` is forward stable: for `y = (1 + η) z₀` with
+  `η > 0` the angle between `φ t y` and `φ t z₀` is `η ‖z₀‖ t`, and at `t = π / (η ‖z₀‖)` their
+  distance is `(2 + η) ‖z₀‖`.
+- For `T x = x − x³` on `(−1, 1)`, `0` is forward stable, since `|T x| = |x| (1 − x²) ≤ |x|`
+  there, although `T′ 0 = 1`.
+
+*Needs:* Mathlib `EquicontinuousAt`, `Metric.equicontinuousAt_iff`, `UniformEquicontinuousOn`,
+`UniformEquiv`, `LipschitzWith`, `Flow.restrictNonneg`, `Flow.reverse`. (Proved here.)
+
+### 2.9 Sinks
+
+Let `X` be a Hausdorff uniform space, `T : X → X` continuous and `x` a periodic point of `T` of
+period `n = Function.minimalPeriod T x ≥ 1` (Mathlib's `Function.minimalPeriod`; a fixed point
+has `n = 1`), with orbit `O = {x, T x, …, T^[n − 1] x}`. The orbit `O` is a *sink* of `T`, or a
+*topologically attracting periodic orbit*, `IsTopologicalSink T x`, when
+
+- `x` is forward Lyapunov stable for `T` (2.8), and
+- some neighbourhood `N` of `O` is attracted to `O`: for every `y ∈ N` and every neighbourhood
+  `U` of `O`, `T^[k] y ∈ U` for all large `k`.
+
+No differentiability is assumed; a differentiable map of an interval can have a sink at a fixed
+point where its derivative is `1` (Checks). Prove:
+
+- *The orbit as a set.* Each of the following is equivalent to the first condition: some point
+  of `O` is forward stable; every point of `O` is forward stable; for every neighbourhood `U` of
+  `O` there is a neighbourhood `N'` of `O` with `T^[k] '' N' ⊆ U` for every `k`. So
+  `IsTopologicalSink T x` depends only on `O` and on the topology of `X`. Route: if `T x` is
+  forward stable, so is `x`, by the continuity of `T` at `x`, and `x = T^[n − 1] (T x)` carries
+  stability round the orbit; for the set form, separate the points `T^[j] x` of `O` by disjoint
+  open sets `Wⱼ` and choose neighbourhoods of them that `T` maps into `Wⱼ₊₁`, indices modulo `n`.
+- *Convergence.* If `O` is a sink, there is a neighbourhood `N` of `x` such that `T^[k n] y → x`
+  as `k → ∞` for every `y ∈ N`; so `omegaLimit atTop (fun k ↦ T^[k]) {y} = O` (1.1).
+- *Conjugacy.* If `Y` is a Hausdorff uniform space, `S : Y → Y` and `h : X ≃ₜ Y` satisfy
+  `h ∘ T = S ∘ h`, then `O` is a sink of `T` exactly when `h '' O` is a sink of `S`.
+- *Uniform attraction.* If some neighbourhood `N` of `O` has, for every neighbourhood `U` of `O`,
+  `T^[k] '' N ⊆ U` for all large `k`, then `O` is a sink. If `O` is a sink and `K` is a compact
+  set attracted to `O`, then for every neighbourhood `U` of `O`, `T^[k] '' K ⊆ U` for all large
+  `k`; so when `X` is locally compact (Mathlib's `LocallyCompactSpace`), every sink has a compact
+  neighbourhood with the property of the first sentence. Route: for the first statement, given
+  `U`, choose `k₀` with `T^[k] '' N ⊆ U` for `k ≥ k₀`; then `N ∩ ⋂ k < k₀, T^[k] ⁻¹' interior U`
+  is a neighbourhood of `O` as in the set form above. For the second, take an open `N'` as in the
+  set form for `U`; each `y ∈ K` has a `k_y` with `T^[k_y] y ∈ N'` and an open `G_y ∋ y` with
+  `T^[k_y] '' G_y ⊆ N'`, so that `T^[k] '' G_y ⊆ U` for `k ≥ k_y`, and finitely many `G_y` cover
+  `K`.
+- *Iterates.* `O` is a sink of `T` exactly when `{x}` is a sink of `T^[n]`; only the continuity
+  of `T` is used, not the uniform continuity of the bullet *Iterates* of 2.8. Route: from `T` to
+  `T^[n]`, use the first half of that bullet and *Convergence*. From `T^[n]` to `T`, given an
+  entourage `V`, choose a neighbourhood `G` of `x` with `(T^[r] x, T^[r] z) ∈ V` for every
+  `z ∈ G` and `r < n`, and, by the fixed-point form of 2.8, a neighbourhood `M` of `x` with
+  `T^[k n] '' M ⊆ G` for every `k`; then `(T^[m] x, T^[m] y) ∈ V` for every `m` and `y ∈ M`. If
+  `N` is a neighbourhood of `x` attracted to `x` by `T^[n]`, the sets `T^[n − j] ⁻¹' N`,
+  `0 < j < n`, are neighbourhoods of the points `T^[j] x`, and with `N` they form a
+  neighbourhood of `O` attracted to `O`.
+
+**Checks.**
+- For `T x = x − x³` on `(−1, 1)`, `{0}` is a sink at which the derivative `T′ 0 = 1` has
+  absolute value one, so no bound `|T′ 0| < 1` follows from the definition. Forward stability
+  is the last Check of 2.8; for `0 < |y| < 1` the iterates `T^[k] y` keep the sign of `y` and
+  their absolute values decrease to a fixed point of `T`, which is `0`.
+- A sink of period `2`. For `T x = −∛x` on `ℝ`, with the real cube root, `T 1 = −1` and
+  `T (−1) = 1`, and `T^[2] y = y^(1/9)` for `y > 0`. The iterates `T^[2k] y` lie between `y` and
+  `1` and tend to `1`, and the iterates `T^[2k+1] y = −y^(1/(3·9^k))` lie between `−y` and `−1`
+  and tend to `−1`, so `1` is forward stable; and `T` maps `(−∞, 0)` onto `(0, ∞)`, so
+  `{1, −1}` attracts its neighbourhood `(0, ∞) ∪ (−∞, 0)`.
+- Attraction alone does not make a sink. On the sphere `OnePoint ℂ`, with any compatible uniform
+  structure, the homeomorphism `T` extending `z ↦ z + 1` fixes `∞`, and every orbit tends to `∞`.
+  But `∞` is not forward stable, by the fixed-point form of 2.8: every neighbourhood of `∞`
+  contains the points `−m` for all large `m ∈ ℕ`, and `T^[m] (−m) = 0` lies outside the
+  neighbourhood `{z | 1 < ‖z‖} ∪ {∞}` of `∞`.
+- Uniform attraction needs local compactness. On the Hilbert space `lp (fun _ : ℕ ↦ ℝ) 2` of
+  square-summable real sequences let `T x = (λₙ xₙ)` with `λₙ = (n + 1) / (n + 2)`. Then `T` is
+  `LipschitzWith 1`, so `0` is forward stable (2.8), and `‖T^[k] x‖² = ∑ λₙ^(2k) xₙ²` tends to
+  `0` for every `x`, each term tending to `0` and being at most `xₙ²`; so `{0}` is a sink that
+  attracts the whole space. But every neighbourhood of `0` contains the points `ρ eₙ` for some
+  `ρ > 0` and all `n`, with `eₙ` the unit vectors, and `‖T^[k] (ρ eₙ)‖ = ρ λₙ^k` tends to `ρ` as
+  `n → ∞`; so no iterate maps the neighbourhood into the ball of radius `ρ / 2`, and no
+  neighbourhood of `0` has the property of the first sentence of *Uniform attraction*.
+
+*Needs:* 1.1, 2.8; Mathlib `Function.minimalPeriod`, `omegaLimit`, `OnePoint`,
+`LocallyCompactSpace`, `lp`. (Proved here.)
+
+### 2.10 Periodic discs of embeddings of a disc
+
+A *closed disc* is a space, or a subset of a space, homeomorphic to `Metric.closedBall (0 : ℂ) 1`;
+no separate predicate is introduced. Let `D` be a closed disc and `T : D → D` continuous and
+injective, hence an embedding, since `D` is compact; interiors are taken in `D`, as in 2.6. A
+closed disc `Δ ⊆ D` is a *periodic disc* of `T` of period `p ≥ 1` when the sets
+`Δ, T '' Δ, …, T^[p − 1] '' Δ` are pairwise disjoint and `T^[p] '' Δ ⊆ Δ`; it is *trapped* when
+moreover `T^[p] '' Δ ⊆ interior Δ`, that is, when `Δ` is an attracting block of `T^[p]` (2.6).
+The map `T` is *renormalizable* when it has a periodic disc of period `p ≥ 2`, *renormalizable
+with a trapped disc* when it has a trapped periodic disc of period `p ≥ 2`, and *infinitely
+renormalizable* when it has trapped periodic discs `Δ₁ ⊇ Δ₂ ⊇ ⋯` whose periods tend to infinity.
+An infinitely renormalizable map is renormalizable with a trapped disc, and such a map is
+renormalizable; a renormalizable map need not be renormalizable with a trapped disc (Checks).
+No differentiability and no dissipativity are assumed. The renormalization of a
+holomorphic map around a critical point, by quadratic-like return maps, is ArithmeticDynamics
+§2.28b; those maps are not injective near the critical point, and neither notion is a case of the
+other. Prove:
+
+- *Divisibility.* If `Δ' ⊆ Δ` are periodic discs of `T` of periods `p'` and `p`, then `p ∣ p'`.
+  Route: write `p' = q p + r` with `r < p`; then `T^[p'] '' Δ' ⊆ T^[r] '' Δ ∩ Δ`, which is empty
+  unless `r = 0`, while `Δ'` is nonempty. So in a nested sequence each period divides the next.
+- *Renormalization.* Let `Δ` be a trapped periodic disc of `T` of period `p`, and `S : Δ → Δ` the
+  restriction of `T^[p]`, again a continuous injective map of a closed disc into itself. A closed
+  disc `Δ' ⊆ Δ` is a periodic disc of `S` of period `q` exactly when it is a periodic disc of `T`
+  of period `p q`, and it is trapped for `S`, with interiors taken in `Δ`, exactly when it is
+  trapped for `T`. Route: the sets `T^[a p + b] '' Δ'` with `a < q` and `b < p` lie in
+  `T^[b] '' Δ`, and `T^[b]` is injective; for the interiors, `T^[p q] '' Δ'` lies in
+  `T^[p] '' Δ`, which lies in the interior of `Δ`.
+- *Conjugacy.* A homeomorphism `h : D ≃ₜ D'` with `h ∘ T = T' ∘ h` carries the periodic discs
+  and the trapped periodic discs of `T` onto those of `T'`, with the same periods.
+
+**Checks.**
+- For every `T`, the disc `D` is a trapped periodic disc of period `1`, since its interior in `D`
+  is `D`; renormalizability asks for a period `p ≥ 2`. For `T z = z / 2` on
+  `D = Metric.closedBall (0 : ℂ) 1` there is no periodic disc of period `p ≥ 2`: such a `Δ` is
+  closed, so it contains the limit `0` of the points `T^[k p] z` with `z ∈ Δ`, and then
+  `0 = T 0` lies in `Δ ∩ T '' Δ`. So `T` is not renormalizable.
+- On the square `D = [−1, 1] × [−1, 1]`, a closed disc, let `T (x, y) = (f x, y / 2)`, where
+  `f x = −2 x` for `|x| ≤ 1/6`, `f x = −1/4 − x / 2` for `x ≥ 1/6` and `f x = 1/4 − x / 2` for
+  `x ≤ −1/6`. Then `f` is continuous and strictly decreasing with `f '' [−1, 1] = [−3/4, 3/4]`,
+  so `T` is continuous and injective. The rectangle `Δ = [1/3, 2/3] × [−1/2, 1/2]` is a trapped
+  periodic disc of period `2`: `T '' Δ = [−7/12, −5/12] × [−1/4, 1/4]` is disjoint from `Δ`, and
+  `T^[2] '' Δ = [11/24, 13/24] × [−1/8, 1/8]` lies in the interior of `Δ`. So `T` is
+  renormalizable with a trapped disc.
+- Nested trapped discs do not make a map infinitely renormalizable; their periods must tend to
+  infinity. The map `T` of the previous Check has the nested trapped periodic discs
+  `[1/2 − s, 1/2 + s] × [−1/2, 1/2]`, `0 < s ≤ 1/6`, all of period `2`: `T` maps them into the
+  half `x < 0` of `D`, and `T^[2]` maps them onto `[1/2 − s/4, 1/2 + s/4] × [−1/8, 1/8]`. But
+  every periodic disc of `T` has period `1` or `2`, so `T` is not infinitely renormalizable.
+  Indeed `f` maps `[1/6, 1]` into `[−3/4, −1/3]` and `[−1, −1/6]` into `[1/3, 3/4]`, with
+  `f^[2] x = 3/8 + x / 4` for `x ≥ 1/6` and `f^[2] x = −3/8 + x / 4` for `x ≤ −1/6`, and
+  `|f x| = 2 |x|` for `|x| ≤ 1/6`, so for every `z` the points `T^[2k] z` tend to one of
+  `(0, 0)`, `(1/2, 0)`, `(−1/2, 0)`, a point `w` with `T^[2] w = w`. A periodic disc `Δ` of period
+  `p` is closed and contains the points `T^[2 k p] z` for `z ∈ Δ`, hence such a `w`, and then
+  `w = T^[2] w` lies in `Δ ∩ T^[2] '' Δ`, which is empty when `p ≥ 3`.
+- A periodic disc of period `2` need not be trapped. On `D = [−1, 1] × [−1, 1]` let
+  `T (x, y) = (−x, y / 2)`, continuous and injective. The rectangle `Δ = [1/3, 2/3] × [−1/2, 1/2]`
+  is a periodic disc of period `2`: `T '' Δ = [−2/3, −1/3] × [−1/4, 1/4]` is disjoint from `Δ`,
+  and `T^[2] '' Δ = [1/3, 2/3] × [−1/8, 1/8]` lies in `Δ`. So `T` is renormalizable. It is not
+  renormalizable with a trapped disc. Let `Δ'` be a trapped periodic disc of period `p ≥ 2`; then
+  `T^[2p] '' Δ' ⊆ T^[p] '' Δ' ⊆ interior Δ'`, and `T^[2p] (x, y) = (x, y / 4^p)`. If `a` is the
+  least first coordinate of a point of `Δ'`, a point of `Δ'` with first coordinate `a` is mapped
+  by `T^[2p]` to a point of `interior Δ'` with first coordinate `a`; if `a > −1`, every
+  neighbourhood of that point in `D` contains points with first coordinate below `a`, which are
+  not in `Δ'`, so `a = −1`. Likewise the greatest first coordinate is `1`, and the connected set
+  `Δ'` contains a point `(0, y)`. It then contains the limit `(0, 0)` of the points
+  `T^[2kp] (0, y)`, and `(0, 0) = T (0, 0)` lies in `Δ' ∩ T '' Δ'`, which is empty.
+
+*Needs:* 2.6; Mathlib `Metric.closedBall`, `Homeomorph`. (Proved here.)
 
 ## Layer 3: continuous flows: orbits and local sections
 
@@ -1373,7 +1808,12 @@ Let `E` be a finite-dimensional real normed space, `S ⊆ E`, `F : E → E` with
 This roadmap owns: limit sets of a point of a flow over a topological monoid of times along a
 translation invariant filter, beyond what Mathlib's `omegaLimit` file contains, with their
 connectedness for connected time; internal chain transitivity in uniform spaces, with the chain
-transitivity of limit sets and the no-trapping lemma; fixed points and periodic orbits of
+transitivity of limit sets and the no-trapping lemma; chain-recurrent points, chain-recurrent
+sets and chain-recurrence classes in uniform spaces, for maps, semiflows and flows; trapping
+regions, attracting and repelling blocks, filtrating sets and maximal invariant sets of maps of
+topological spaces; Lyapunov stable points of families of maps of uniform spaces, sinks of
+continuous maps, and periodic discs, renormalizability and infinite renormalizability of
+embeddings of a closed disc; fixed points and periodic orbits of
 continuous real flows, sections, flow boxes and the Whitney–Bebutov theorem; the class
 `HasJordanSeparation`, its instances for planes, the sphere and their open subsets, and the
 notions of sides of a Jordan curve; the theorem that
@@ -1400,7 +1840,9 @@ an invariant subset containing the orbit closure (7.1). The projective plane sho
 is not necessary, and is reached through its double cover.
 
 **Semiflows.** Layers 1 and 2 are stated for semiflows, and for flows over any monoid of times
-where that makes sense. Sections, transversals and the theorems of Layers 5 to 8 are for flows
+where that makes sense; 2.6, 2.7, 2.9 and 2.10 are stated for a single map, and 2.6 and 2.7
+apply to a flow or semiflow through its time maps. Sections, transversals and the theorems of
+Layers 5 to 8 are for flows
 (actions of `ℝ`). For a semiflow, negative semi-orbits can branch, the flow box of 3.2 has no
 analogue as an open embedding, and the theory needs Ciesielski's sections with a bar
 (Ciesielski 1994, Sections 3 to 5; Ciesielski 2012, Theorems 8.1 to 8.5); that theory is not
@@ -1483,6 +1925,22 @@ Jordan curve theorem.
 - `IsCompact.uniformContinuousOn_of_continuous` (`Mathlib.Topology.UniformSpace.HeineCantor`);
   `IsCompact.exists_mapClusterPt`; `generalized_tube_lemma`; `intermediate_value_Icc`;
   `ProperSpace`.
+- `CompactSpace.uniformContinuous_of_continuous` (`Mathlib.Topology.UniformSpace.HeineCantor`),
+  `UniformContinuousOn` (`Mathlib.Topology.UniformSpace.Defs`),
+  `Metric.uniformity_basis_dist` (`Mathlib.Topology.MetricSpace.Pseudo.Defs`),
+  `Function.periodicPts` (`Mathlib.Dynamics.PeriodicPts.Defs`),
+  `IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed`
+  (`Mathlib.Topology.Compactness.Compact`) and `Homeomorph.image_symm`
+  (`Mathlib.Topology.Homeomorph.Defs`): chain recurrence, trapping regions and filtrating sets
+  (2.4 to 2.7).
+- `EquicontinuousAt`, `UniformEquicontinuousOn` (`Mathlib.Topology.UniformSpace.Equicontinuity`),
+  `Metric.equicontinuousAt_iff` (`Mathlib.Topology.MetricSpace.Equicontinuity`), `UniformEquiv`
+  (`Mathlib.Topology.UniformSpace.Equiv`), `Function.minimalPeriod`
+  (`Mathlib.Dynamics.PeriodicPts.Defs`), `OnePoint`
+  (`Mathlib.Topology.Compactification.OnePoint.Basic`), `LocallyCompactSpace`
+  (`Mathlib.Topology.Defs.Filter`), `lp` (`Mathlib.Analysis.Normed.Lp.lpSpace`), `Homeomorph`
+  (`Mathlib.Topology.Homeomorph.Defs`) and `Metric.closedBall`: Lyapunov stable points, sinks and
+  periodic discs (2.8 to 2.10).
 - `CompletelyRegularSpace` (`Mathlib.Topology.Separation.CompletelyRegular`);
   `exists_continuous_zero_one_of_isCompact` (`Mathlib.Topology.UrysohnsLemma`).
 - `intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'`
