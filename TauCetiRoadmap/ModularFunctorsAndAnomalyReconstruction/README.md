@@ -520,7 +520,7 @@ points are on the same component, and d_i⁻¹λ_i when they are on different
 components, with the source's positive rank convention. Prove positivity
 and all diagrams before applying any normalization. In the convention of
 Andersen–Petersen (32), (35) and (39), the comparison scalar is the product
-of (λ_i μ_i)⁻¹ over marks, where μ_i is the label reversal scalar from
+of (λ_(i*) μ_i)⁻¹ over marks, where μ_i is the label reversal scalar from
 duality. A dagger alone without positivity is not this structure.
 
 *Needs:* §§2.1–2.5, 4.1; Mathlib complex inner products, adjoint linear maps,
@@ -529,6 +529,16 @@ finite-dimensional positivity and norms.
 Source: Andersen–Petersen Definition 12.0.1 and Theorem 13.0.1,
 especially equations (36)–(39) (p. 38). Equations (37) and (38) are
 Hermitian identities, with the factor λ_i from q_i†q_i.
+
+**Check.** In the unitary pointed category on ℤ/3 with
+q(a)=exp(2πia²/3), begin with unitary dual identifications and reversal
+scalars 1, then replace q_1 by 2q_1 while leaving q_2 unchanged. Since
+1*=2, equations (36) and (46) give λ_1=4, λ_2=1, μ_1=2 and
+μ_2=1/2. On the one-dimensional sphere state with labels (1,1,1),
+(39) gives (λ_2μ_1)⁻³=1/8. Using the norm at the same label would
+instead give (λ_1μ_1)⁻³=1/512. This distinguishes the dual-label
+factor without requiring λ_i=λ_(i*); the definition is recalled again
+on p. 44.
 
 ### 4.4 Genus-normalized pairings and symplectic multiplicity
 
@@ -707,6 +717,19 @@ Retain the central extension and boundary twist: in the boundary-based
 marking groupoid S⁴=T_boundary⁻¹, not the closed-torus relation S⁴=1;
 compare its lifts and integer corrections in the weighted point model.
 
+For that comparison on the one-holed torus, fix L=⟨α⟩ and let c be
+the central weight-one identity. Choose the weight-zero lifts
+T̂=([T],0) and T̂′=([T′],0), and define the Andersen–Ueno lift
+
+    Ŝ_AU=T̂⁻¹(T̂′)⁻¹T̂⁻¹.
+
+Compute the Maslov terms in the three compositions and prove
+Ŝ_AU=([S],0). The lift that compares with the normalized categorical
+S-matrix is instead Ŝ_cat=c∘Ŝ_AU=([S],1), with adapter
+Z(Ŝ_cat)=κ Z(Ŝ_AU). Carry this adapter through the ordered coordinate
+formula; the unweighted mapping-class identity in the source does not by
+itself identify these two lifts.
+
 *Needs:* §§1.3, 5.2–5.3; TauCetiRoadmap.GeometricTopology §9.3.8;
 Mathlib finite sums, matrix entries and equality of linear maps.
 
@@ -749,8 +772,18 @@ and categorical Verlinde:
 Retain the normalization of S_0i=d_i/D. Compute the semion rank and anomaly
 of §3.4, the effect of increasing weight by one, and both separating and
 nonseparating sewing with the respective factors of §4.3. On the
-one-holed torus test the boundary-twist relation, and verify the rebuilt S
-agrees with the categorical normalized S in the chosen convention.
+one-holed torus test the boundary-twist relation and the two lifts of
+§5.4. For the semion, put
+
+    H=(1/√2) [[1,1],[1,−1]],    T=diag(1,i).
+
+Then check
+
+    T⁻¹(HTH⁻¹)⁻¹T⁻¹=κ⁻¹H=Z(Ŝ_AU),
+    Z(Ŝ_cat)=κ Z(Ŝ_AU)=H.
+
+Thus the rebuilt Andersen–Ueno lift agrees with the categorical normalized
+S only after the specified central weight-one adapter.
 Use the braided pointed category of the metric group (ℤ/2,q), q(s)=i,
 constructed in ConcreteFusionCategories §§2.1–2.2. From its supplied
 dimensions (1,1), twist (1,i) and S matrix [[1,1],[1,−1]], compute D,
