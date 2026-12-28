@@ -22,8 +22,8 @@ carrier that neither has. Each headline and the carrier it lacks:
 
 * CA2a, the canonical bijections between pseudounitary pivotal structures, unitary dual functors
   and positive characters of the universal grading groupoid (Penneys, Theorem A): no unitary
-  multitensor category, and no grading groupoid for a nonsimple unit (Tau Ceti's universal grading
-  group is its one-object case).
+  multitensor category or unitary dual functor, and no grading groupoid for a nonsimple unit (Tau
+  Ceti's universal grading group is its one-object case).
 * CA2b, the equivalence between shaded planar C*-algebras with finite-dimensional boxes and
   triples `(C, ∨, X)` (Penneys, Theorem C): no planar operad or planar algebra, and no unitary
   multitensor category.

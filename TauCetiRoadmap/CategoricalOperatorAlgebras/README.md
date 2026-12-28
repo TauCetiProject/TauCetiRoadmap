@@ -57,7 +57,8 @@ factors R and S both of type II or both of type III₁, are intertwined by
 an invertible R–S correspondence; uniqueness can fail on a III_λ factor,
 0 < λ < 1.
 
-Neither Mathlib nor the rest of Tau Ceti has dagger, C*- or W*-categories.
+Tau Ceti has dagger, dagger monoidal and C*-categories; neither Mathlib
+nor Tau Ceti has W*-categories.
 The roadmap adds analytic structure to Mathlib's monoidal categories,
 bicategories and bimodules, and builds its unitary duality on the pivotal
 structures and grading group that Tau Ceti has from
