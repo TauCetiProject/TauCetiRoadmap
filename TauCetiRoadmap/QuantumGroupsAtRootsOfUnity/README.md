@@ -113,8 +113,8 @@ The work is sequenced in three milestones.
   (7.1).
 
 Layers 5–6 depend only on Layers 1–3 here, QuantumEnvelopingAlgebras Layers 1–4 and 5.3, and
-KacMoodyPartII §§0.1, 1.3, 5.2, 5.4, 6.3–6.4, 7.1–7.5 and 7.8, so they can proceed in parallel with
-Layers 7–9. Layer 7 depends on Layers 0–3 and KacMoodyPartII §§2.2, 3.2, 5.5 and 6.3–6.4, not on
+KacMoodyPartII §§0.1, 1.3, 5.2, 5.4–5.6, 6.3–6.4, 7.1–7.5 and 7.8, so they can proceed in parallel
+with Layers 7–9. Layer 7 depends on Layers 0–3 and KacMoodyPartII §§2.2, 3.2, 5.5 and 6.4, not on
 Layers 4–6. The general theorem 9.1 depends only on PivotalSpherical and
 TemperleyLieb Layer 7.
 
@@ -254,8 +254,17 @@ On `X_ℚ`, `P_ℓ` has roots `x ↦ ⟨x, β^∨⟩/ℓ_β` and coroots `ℓ_β
 
 ### 0.3 The alcove
 
-`C_ℓ := {λ ∈ X⁺ : λ + ρ ∈ fundamentalAlcove P_ℓ}`.
+`C_ℓ := {λ ∈ X⁺ : ⟨λ+ρ, β^∨⟩ < ℓ_β for every positive root β}`.
 
+- For `x ∈ X_ℚ` and a simple factor `I_c`, the projection of `x` to `I_c` is the `x_c ∈ ℚΦ_c` with
+  `⟨x_c, β^∨⟩ = ⟨x, β^∨⟩` for all `β ∈ Φ_c`. The restriction of `P_ℓ` to `I_c`, on the spans of its
+  roots and of its coroots (the latter is `ℚΦ_c`), is an irreducible pairing. For `λ ∈ X⁺`, the
+  definition says that, for every `I_c`, `(λ + ρ)_c` lies in the `fundamentalAlcove` of this pairing.
+- The theorems of Tau Ceti for irreducible pairings are applied to this pairing and this projection.
+  On all of `X_ℚ` the pairing of a factor is not irreducible unless `ℚΦ_c = X_ℚ`; for `GL₂` the line
+  `X^W_ℚ` is stable. Nor may `fundamentalAlcove` be applied to `P_ℓ` itself when there are several
+  simple factors, since it bounds a single root of maximal height: for `SL₂ × SL₂` and `ℓ ≥ 2` it
+  leaves one of the two coordinates of `λ` unbounded.
 - Explicitly, `C_ℓ` is the set of `λ ∈ X⁺` such that, for every simple factor `I_c`,
   `⟨λ+ρ, θ_c^∨⟩ < ℓ/m_c` if `m_c ∣ ℓ`, and `⟨λ+ρ, θ_(s,c)^∨⟩ < ℓ` if `m_c ∤ ℓ`. These conditions
   only see the pairing of `λ` with coroots, so `C_ℓ + X^W = C_ℓ`.
@@ -267,7 +276,11 @@ On `X_ℚ`, `P_ℓ` has roots `x ↦ ⟨x, β^∨⟩/ℓ_β` and coroots `ℓ_β
   `ℓ ≥ h_c` (when `m_c ∤ ℓ`).
 - Every regular `W_ℓ`-dot orbit in `X` meets `C_ℓ` exactly once.
 
-*Needs:* 0.2; Tau Ceti `RootPairing.fundamentalAlcove`,
+*Needs:* 0.2; Tau Ceti `RootPairing.componentPairing`,
+`RootPairing.isIrreducible_componentPairing`, `RootPairing.componentCoweight` and
+`RootPairing.root'_componentCoweight` (the projection, for the flipped datum, defined on `X` and
+extended ℚ-linearly to `X_ℚ`), `RootPairing.fundamentalAlcove`,
+`RootPairing.mem_fundamentalAlcove_iff_forall_isPos`,
 `RootPairing.existsUnique_mem_affineWeylGroup_preimage_fundamentalAlcove_eq`.
 
 **Checks.**
@@ -275,6 +288,7 @@ On `X_ℚ`, `P_ℓ` has roots `x ↦ ⟨x, β^∨⟩/ℓ_β` and coroots `ℓ_β
 - `SL₂`: `C_ℓ = {0, …, ℓ−2}` (as multiples of `ω`). `PGL₂`: `C_ℓ = {aα : 0 ≤ 2a ≤ ℓ − 2}`, the
   even part. `GL₂`: `C_ℓ = {(a, b) ∈ ℤ² : 0 ≤ a − b ≤ ℓ − 2}`, infinite, stable under the
   determinant `(1, 1)`.
+- `SL₂ × SL₂`: `C_ℓ = {0, …, ℓ−2}²`, with `(ℓ−1)²` elements for `ℓ ≥ 1`.
 - `GL_n`: `C_ℓ = {λ ∈ ℤⁿ : λ₁ ≥ ⋯ ≥ λ_n, λ₁ − λ_n ≤ ℓ − n}`, empty for `ℓ < n` (Andersen–Stroppel,
   §3.1, arXiv numbering, for odd `ord(q)`). For `GL₃` at `ℓ = 2` it is empty, hence finite,
   although `GL₃` is not semisimple: the finiteness criterion needs `C_ℓ ≠ ∅`.
@@ -338,7 +352,7 @@ Chapter 3, and 31.1.3 for the presentation of `U̇` over a ring, as restated in 
   of the data: for `G` not simply connected semisimple, a `Dist(G)`-module need not carry one
   (ReductiveGroups §10A.2, Checks, for `PGL₂`).
 
-*Needs:* QuantumEnvelopingAlgebras 0.1, 3.1–3.3, 5.3, 7.1; QuantumGroups 8.5; ReductiveGroups
+*Needs:* QuantumEnvelopingAlgebras §§0.1, 3.1–3.3, 5.3, 7.1; QuantumGroups 8.5; ReductiveGroups
 §§9B, 9C; Tau Ceti `TauCeti.FiniteHopfModuleCat`.
 
 ### 1.2 Characters
@@ -390,15 +404,50 @@ Chapter 3, and 31.1.3 for the presentation of `U̇` over a ring, as restated in 
   supplementary notes.
 - The last three are not in Sawin, and Andersen–Stroppel–Tubbenhauer state them under their
   Assumption 2.1 (a root of unity `q` has odd order, prime to 3 in type `G₂`). Route: the
-  standard highest-weight argument from the `Ext¹` vanishing, by induction on the weights of `M`;
-  kernel closure also uses `Ext²(M, ∇(μ)) = 0` for Weyl-filtered `M`, proved the same way.
-  At `q = 1`, through 1.8, the `Ext` vanishing and Donkin's criterion are those that
+  multiplicity formula follows from the `Ext¹` vanishing and 1.4. The other two also use
+  `Ext²(Δ(λ), ∇(μ)) = 0` for all `λ` and `μ`. In Donkin's criterion, let `λ` be minimal with
+  `Hom(M, L(λ)) ≠ 0`. Then `Ext¹(M, L(ν)) = 0` for `ν < λ` (embed `L(ν)` in `∇(ν)`), so
+  `M → L(λ)` lifts to a surjection `M → Δ(λ)`. Its kernel `K` satisfies the hypothesis again, since
+  `Ext¹(K, ∇(μ))` lies between `Ext¹(M, ∇(μ))` and `Ext²(Δ(λ), ∇(μ))` in the long exact sequence;
+  induct on `dim M`. Closure under kernels uses `Ext²(N, ∇(μ)) = 0` for the Weyl-filtered target
+  `N` in the same way.
+- Neither this `Ext²` vanishing nor Donkin's criterion follows formally from the order on weights,
+  the simple heads of the `Δ(λ)`, the simple socles of the `∇(λ)` and the `Ext¹` vanishing. For the
+  quiver with vertices `1 < 2`, one arrow each way and all paths of length two zero, take
+  `Δ(1) = ∇(1) = L(1)`, `Δ(2) = P(2)` and `∇(2) = I(2)`. All `Ext¹(Δ(λ), ∇(μ))` vanish, but
+  `Ext²(Δ(1), ∇(1)) = Ext¹(L(2), L(1)) ≠ 0`; and `P(1)` is projective, but it has head `L(1)` and
+  socle `L(2)`, and no filtration by `Δ(1)` and `Δ(2)`.
+- Route for the `Ext²` vanishing, by truncation, for `x ∈ Ext²(Δ(λ), ∇(μ))`:
+  - Some surjection `E → Δ(λ)` in `Rep_q(G)` pulls `x` back to `0`, since an `Ext` class of
+    positive degree pulls back to zero along some epimorphism. Let `Γ` be the finite set of
+    `ν ∈ X⁺` below some weight of `E`, and `S` the finite set of the weights of `E` and of the
+    `Δ(ν)`, `ν ∈ Γ`. For an `A`-algebra `R`, let `P_R` be the quotient of `U_R 1_λ` by the submodule
+    generated by its weight spaces outside `S`. By the triangular decomposition `P_A` is a finitely
+    generated `A`-module, and `P_R = R ⊗_A P_A`. A vector of weight `λ` in `E` over the generator of
+    `Δ(λ)` gives a map `P_k → E` whose composite `P_k → Δ(λ)` is surjective and pulls `x` back
+    to `0`.
+  - Put `N = Σ_(ν ∈ Γ) dim Δ(ν)_λ · dim Δ(ν)`. Then `dim P_k ≤ N`, with equality only if `P_k` has a
+    filtration with `Δ(ν)` occurring `dim Δ(ν)_λ` times, larger `ν` in the smaller submodules:
+    divide by the submodule generated by the weight space of a maximal dominant weight `ν`, a
+    quotient of `Δ(ν)^m` with `m = dim Hom(P_k, ∇(ν)) ≤ dim ∇(ν)_λ` because `P_k` is generated in
+    weight `λ`, and repeat.
+  - Over `ℚ(v)` the module `Δ(ν)` is simple with scalar endomorphisms, so `P_(ℚ(v))` maps onto the
+    sum of `dim Δ(ν)_λ` copies of each `Δ(ν)`, and `dim P_(ℚ(v)) ≥ N`. Fibre dimensions of the
+    finitely generated `A`-module `P_A` do not drop under specialization (Nakayama's lemma over `A`
+    localized at the kernel of `A → k`), so `dim P_k ≥ dim P_(ℚ(v))`, and `dim P_k = N`.
+  - Hence `P_k` has such a filtration. Only `ν ≥ λ` occur in it, and `λ` occurs once, so `Δ(λ)` is
+    its top quotient. As `dim Hom(P_k, Δ(λ)) = dim Δ(λ)_λ = 1`, the kernel `K` of `P_k → Δ(λ)` is the
+    preceding step of the filtration, and is Weyl-filtered. So `Ext¹(K, ∇(μ)) = 0`, the map
+    `Ext²(Δ(λ), ∇(μ)) → Ext²(P_k, ∇(μ))` is injective, and `x = 0`.
+- At `q = 1`, through 1.8, the `Ext` vanishing and Donkin's criterion are those that
   LanglandsParameterStacks §4.1 states for the algebraic group `G`. In Jantzen 1987, Part II they
   are 4.13 (`Extⁱ(Δ(λ), ∇(μ))` is `k` for `i = 0`, `λ = μ` and `0` otherwise), 4.16 (the
   multiplicity formula and Donkin's criterion) and 4.17 (closure under cokernels), stated there for
   good filtrations, the dual Weyl filtrations.
 
-*Needs:* 1.4; Mathlib `CategoryTheory.Abelian.Ext`.
+*Needs:* 1.1–1.4; QuantumEnvelopingAlgebras §§2.3, 3.2, 5.3; Mathlib `CategoryTheory.Abelian.Ext`,
+`IsLocalRing.span_eq_top_of_tmul_eq_basis`; Tau Ceti
+`CategoryTheory.Abelian.Ext.exists_epi_mk₀_comp_eq_zero`.
 
 ### 1.6 The sign comparison
 
@@ -448,13 +497,17 @@ the roles of the two data exchanged.
   the torus `X̄`. `Rep_q(G̃)` is the category of finitely supported `X̄`-graded objects of
   `Rep_q(G_sc)`, with the graded tensor product and, when braided, the braiding of `G_sc` times the
   bicharacter `q^((x̄, ȳ))` of the form on `X^W_ℚ`.
-- Hence every statement about `Rep_q(G)` that is a statement about each coset factor (characters,
-  filtrations, linkage, tilting multiplicities, the double-braiding scalars) follows from the same
-  statement for `G_sc`, and conversely each statement below proved directly for `G` specializes to
-  `G_sc`.
+- Hence every statement about `Rep_q(G)` that is a statement about each coset factor and does not
+  involve the braiding (characters, filtrations, linkage, tilting multiplicities) follows from the
+  same statement for `G_sc`, and conversely each statement below proved directly for `G` specializes
+  to `G_sc`.
+- The twist and the double-braiding scalars follow in the same way if `k` contains `s̃` with
+  `s̃^L̃ = q` and `s = s̃^(L̃/L)`, where `L̃` is the integer `L` of `G̃` (a multiple of `L`, since
+  `X ⊆ X̃`). Such an `s̃` need not lie in `k`. It exists in a finite extension of `k`, and extending
+  `k` changes neither the characters of the `Δ(λ)` nor these scalars, so the reduction is made there.
 
-*Needs:* 1.1, 1.3–1.5 (and 2.2–2.3 for the braided statement, which is used only from Layer 3
-on); QuantumEnvelopingAlgebras 0.1 (maps of data), 5.3 (the presentation of `U̇_A`).
+*Needs:* 1.1, 1.3–1.5 (and 2.2–2.3 and 3.4 for the braided statements, which are used only from
+Layer 3 on); QuantumEnvelopingAlgebras §§0.1 (maps of data), 5.3 (the presentation of `U̇_A`).
 
 **Checks.**
 
@@ -467,6 +520,9 @@ on); QuantumEnvelopingAlgebras 0.1 (maps of data), 5.3 (the presentation of `U̇
   determinant `Δ(ε₁ + ε₂)` is the trivial module in degree `2`.
 - `SL₂ × 𝔾_m` and `GL₂` have the same `G̃`, but `X(GL₂)` is a proper sublattice of
   `ℤω ⊕ ℤζ` of index `2`.
+- Over `k = ℚ(v)` with `q = v`, `GL₂` with the trace form has `L = 1`, and its braiding is defined
+  over `k`. Here `(ω, ω) = 1/2`, so `SL₂` has `L = 2`, and `v` has no square root in `k`: no
+  bicharacter `β : ℤω × ℤω → kˣ` has `β(2ω, ω) = q`, since `β(2ω, ω) = β(ω, ω)²`.
 
 ### 1.8 The comparison at `q = 1`
 
@@ -512,7 +568,7 @@ category of finite-dimensional `Dist(G)`-modules. At `q = −1`, 1.6 composed wi
 equivalence identifies `Rep_(−1)(G)` with `TauCeti.FGComoduleCat k O(G)` as a `k`-linear category,
 preserving characters, `Δ(λ)`, `∇(λ)` and `L(λ)`, though not monoidally.
 
-*Needs:* 1.1, 1.3, 1.4, 1.6; QuantumEnvelopingAlgebras 3.2, 3.3, 4.2, 7.1; ReductiveGroups §§9B,
+*Needs:* 1.1, 1.3, 1.4, 1.6; QuantumEnvelopingAlgebras §§3.2, 3.3, 4.2, 7.1; ReductiveGroups §§9B,
 9C, 10A.2 (items 1–3) and 10B; Tau Ceti `TauCeti.FGComoduleCat` with its monoidal, rigid and
 symmetric structure.
 
@@ -530,9 +586,112 @@ symmetric structure.
 - `PGL₂`: `Rep_1(PGL₂)` contains no module with weight `ω`, matching ReductiveGroups §10A.2's
   Check that the standard module of `SL₂` is not a `PGL₂`-module.
 
+### 1.9 Ordinary generators and short strings
+
+For `i ∈ I` let `rᵢ ∈ {2, 3, …} ∪ {∞}` be the least `n ≥ 1` with `[n]_(qᵢ) = 0` in `k`. For
+`qᵢ² ≠ 1` it is `ord(qᵢ²) = ℓᵢ`; for `qᵢ² = 1` it is `char k`, or `∞` in characteristic zero. (If
+`q² ≠ 1` and `qᵢ² = 1` then `ℓᵢ = 1`, which is not `rᵢ`.) For `n < rᵢ` the divided powers are
+`Eᵢ^(n) = Eᵢⁿ/[n]ᵢ!` and `Fᵢ^(n) = Fᵢⁿ/[n]ᵢ!`. An object `M` of `Rep_q(G)` has *short strings* if
+`Eᵢ^(n)` and `Fᵢ^(n)` act on it by `0` for every `i ∈ I` and every `n ≥ rᵢ`.
+
+- **Primitive vectors, pointwise.** Let `0 ≠ x ∈ M_ν` with `Eᵢx = 0` for all `i`, and
+  suppose `M_(ν+nαᵢ) = 0` for all `i` and all `n ≥ rᵢ`. Then `x` is primitive, so `ν ∈ X⁺` (1.2),
+  and `x` is the image of the highest-weight vector under a unique morphism `Δ(ν) → M` (1.3). No condition is put on the other
+  weight spaces of `M`.
+- **Objects with short strings.** If `M` has short strings, every vector killed by all `Eᵢ` is
+  killed by all `Eᵢ^(n)`, `n ≥ 1`, and a graded subspace stable under all `Eᵢ` and `Fᵢ` is a
+  subobject. If `M` and `N` have short strings, a graded linear map `M → N` that commutes with all
+  `Eᵢ` and `Fᵢ` is a morphism. Route: `U_k` is generated by its toral part, which acts through the
+  grading, and the divided powers.
+- **Criterion.** `M` has short strings if, for every `i`, no two weights of `M` differ by `nαᵢ` with
+  `n ≥ rᵢ`. For `Δ(λ)`, and so for its subquotients, it is enough that `⟨λ, β^∨⟩ < rᵢ` for every
+  `i ∈ I` and every root `β` in the `W`-orbit of `αᵢ`: the weights of `Δ(λ)` are stable under `W`,
+  and the longest `αᵢ`-string of weights has `1 + max_(w ∈ W) ⟨wλ, hᵢ⟩` members. This holds when `ℓ`
+  is finite, `λ ∈ X⁺` and `⟨λ+ρ, β^∨⟩ ≤ ℓ_β` for every positive root `β`.
+- **Weight spaces of a simple module from the raising operators.** Let `L = L(λ)` have short
+  strings, and let `μ ≠ λ` be a weight in `X`. The map `⊕_j L_(μ+αⱼ) → L_μ`, `(xⱼ) ↦ Σ Fⱼxⱼ`, is
+  surjective, and `L_μ → ⊕_i L_(μ+αᵢ)`, `x ↦ (Eᵢx)`, is injective. So `L_μ` is identified with the
+  image of their composite `C_μ`, whose entries are
+  `EᵢFⱼ|_(L_(μ+αⱼ)) = FⱼEᵢ + δᵢⱼ [⟨μ+αⱼ, hᵢ⟩]_(qᵢ)`. Under this identification `Fⱼ` is the
+  restriction of `C_μ` to the summand `j` and `Eᵢ` is the projection to the summand `i`, and
+  `dim L(λ)_μ = rank C_μ`. The matrix `C_μ` involves only the weight spaces `L_ν` with `ν > μ`. So
+  `L(λ)`, with its ordinary generators and its chosen highest-weight vector, is determined up to a
+  unique graded isomorphism by the recursion on the height of `λ − μ` with `L_λ = k`, `L_μ = 0` for
+  `μ ≰ λ`, and `L_μ = im C_μ` for `μ < λ`. Equivalently, `L_μ` is the quotient of the
+  space of formal sums `Σ Fⱼxⱼ` by the common kernel of the raising operators.
+
+*Needs:* 1.1, 1.2, 1.3, 1.4; QuantumEnvelopingAlgebras §§3.1, 3.2; Tau Ceti
+`TauCeti.quantumInteger`.
+
+**Checks.**
+
+- `SL₂` with `q² = −1`, so `r = 2`: `L(2)` has weights `2` and `−2`, on which `E` and `F` act by `0`
+  while `E^(2)` maps the lowest vector to a nonzero multiple of the highest one. The lowest vector
+  is killed by `E` and is not primitive. The recursion gives `C₀ = [2] = 0` and returns a
+  one-dimensional space, so the hypothesis on strings is needed there.
+- `SL₂` and `n < r`: on the weight space of weight `n − 2j + 2`, `C_(n−2j)` is multiplication by
+  `[j]·[n−j+1]`. This is nonzero for `1 ≤ j ≤ n` and zero for `j = n + 1`, and the
+  recursion returns the `n+1` weights of `L(n) = Δ(n)`.
+
+### 1.10 Highest components in a tensor product
+
+Let `A` be an object of `Rep_q(G)` with `A_λ = k·a`, `a ≠ 0`, all of whose weights are `≤ λ`, and
+let `N` be any object. Define the linear map `τ_A : A ⊗ N → N` by `τ_A(a ⊗ n) = n` and
+`τ_A(A_μ ⊗ N) = 0` for `μ ≠ λ`; it lowers weights by `λ`.
+
+- **Injectivity.** If every primitive vector of `A` is a multiple of `a`, then `τ_A` is injective on
+  the primitive vectors of each weight in `A ⊗ N`. If every weight vector of `A` killed by all the
+  `Eᵢ` is a multiple of `a`, then `τ_A` is injective on the vectors of each weight in `A ⊗ N` killed
+  by all the `Eᵢ`. Route: let `x_μ ∈ A_μ ⊗ N` be a nonzero component of `x` with `μ` maximal. The
+  component of `Eᵢ^(n)x` in `A_(μ+nαᵢ) ⊗ N` is `(Eᵢ^(n) ⊗ 1)x_μ`, so `x_μ` lies in the primitive
+  vectors of `A` tensored with `N`, and `μ = λ`. The first hypothesis holds for `L(λ)` and for
+  `∇(λ)` (1.4), and the second for `L(λ)` when it has short strings (1.9).
+- **Lowering operators.** `τ_A(Fⱼ^(n) x) = Fⱼ^(n) τ_A(x)` for every `x ∈ A ⊗ N`, `j ∈ I` and
+  `n ≥ 0`. `τ_A` does not commute with the `Eⱼ` in general, because `Eⱼ ⊗ 1` maps
+  `A_(λ−αⱼ) ⊗ N` to `A_λ ⊗ N`.
+- **Naturality.** `τ_A ∘ (id_A ⊗ f) = f ∘ τ_A` for every linear map `f : N → N'`.
+- **Two steps.** Let `V` be an object, `φ : B → A ⊗ V` a linear map and `x ∈ B ⊗ N`. The
+  `V ⊗ N`-valued highest component of `(φ ⊗ id_N)(x)` is `((τ_A ∘ φ) ⊗ id_N)(x)`. If `φ` is a
+  morphism and `b ∈ B` is a vector, then `τ_A(φ(ub)) = u·τ_A(φ(b))` for `u ∈ U_k^-`. So for
+  `x = Σ uᵢb ⊗ nᵢ` with `uᵢ ∈ U_k^-` the component is `Σ uᵢ τ_A(φ(b)) ⊗ nᵢ`, and it is determined by
+  the one vector `τ_A(φ(b)) ∈ V`. This describes composites `B' → B ⊗ N → A ⊗ V ⊗ N`, and by
+  iteration composites of any length, inside tensor products that do not involve `A`.
+- **Image.** For `A = ∇(λ)`, every object `N` and every weight `ν`, `τ_A` identifies the space of
+  primitive vectors of weight `ν` in `∇(λ) ⊗ N` with
+  `{n ∈ N_(ν−λ) : Eᵢ^(m) n = 0 for all i ∈ I and all m > ⟨λ, hᵢ⟩}`. The same holds for `Δ(λ)`
+  whenever `Δ(λ) ≅ ∇(λ)`. Route: through duality a primitive vector `x` is a map
+  `f : ∇(λ)* = Δ(−w₀λ) → N` that is linear over `U_k^+` up to units coming from the `Kᵢ`, and
+  `τ_A(x) = f(ξ)` for the vector `ξ` of weight `−λ`. As a `U_k^+`-module, `Δ(−w₀λ)` is generated by
+  `ξ` with the relations `Eᵢ^(m)ξ = 0` for `m > ⟨λ, hᵢ⟩`. This presentation is part of the target.
+  The left ideal of `U_k^+` generated by these `Eᵢ^(m)` is stable under the lowering operators of
+  the module generated by a vector of weight `−λ` that every `Fⱼ^(n)` kills, because `Fᵢ^(n)Eᵢ^(m)ξ`
+  is the multiple `binom(⟨λ,hᵢ⟩−m+n, n)_(qᵢ)` of `Eᵢ^(m−n)ξ`, and it vanishes when
+  `m − n ≤ ⟨λ, hᵢ⟩ < m`. The quotient `Q` is finite-dimensional, as in Andersen–Polo–Wen 1991, §1.20
+  and Proposition 1.22. Its weights are `≥ −λ` and stable under `W`, so they are `≤ −w₀λ` and lie in
+  the convex hull of `W(−λ)`, and the weight spaces in the orbit of `−λ` are lines. Let `Q_μ` be
+  such a line with `c = −⟨μ, hᵢ⟩ ≥ 0`. For `n ≥ 1` the weight `μ − nαᵢ` is longer than `μ`, so it is
+  outside this hull and every `Fᵢ^(n)` kills `Q_μ`. It is not enough here that `μ − αᵢ` is not a
+  weight, because strings can have gaps (1.9, Checks). Hence `Fᵢ^(c)Eᵢ^(c)` is the identity on
+  `Q_μ`. Along a reduced word for
+  `w₀` this shows that `ξ` and a vector of weight `−w₀λ` generate each other. So `Q` is generated by
+  a primitive vector of weight `−w₀λ`, and 1.3 gives a surjection `Δ(−w₀λ) → Q`. In the same way the
+  lowest-weight vector of `Δ(−w₀λ)` generates it and satisfies the relations, which gives a
+  surjection `Q → Δ(−w₀λ)`. Both are isomorphisms by dimension.
+
+*Needs:* 1.1, 1.2, 1.3, 1.4, 1.9; QuantumEnvelopingAlgebras §§1.2, 3.1, 3.2.
+
+**Checks.**
+
+- `λ = 0`: `τ` is the identity of `N`, and the image is the space of primitive vectors of `N`.
+- `SL₂` with `q² = −1` and `A = Δ(2)`, `N` the unit object: `Fv₂` is primitive of weight `0` in `A`,
+  and `τ_A` kills it. The hypothesis on `A` is needed, and `Δ(λ)` does not always satisfy it.
+- `SL₂`, `A = Δ(1)` and `N = Δ(1)`, for every `q`: the image is `N_1` for `ν = 2` and `N_(−1)` for
+  `ν = 0`, so the primitive vectors of each of these weights form a line.
+
 ### Dependencies
 
-Layer 0 for weights; QuantumEnvelopingAlgebras 0.1, 2.1, 2.3, 3.1–3.3, 4.1, 4.2, 5.3, 7.1;
+Layer 0 for weights; QuantumEnvelopingAlgebras §§0.1, 1.2, 2.1, 2.3, 3.1, 3.2, 3.3, 4.1, 4.2, 5.3,
+7.1;
 QuantumGroups 8.5; ReductiveGroups §§9B, 9C, 10A.2 (items 1–3), 10B; Tau Ceti
 `TauCeti.FiniteHopfModuleCat`; Mathlib `CategoryTheory.Abelian.Ext`.
 
@@ -655,10 +814,88 @@ functor.
 
 *Needs:* 3.2, 2.3.
 
+### 3.5 The quasi-minuscule tensor rule
+
+Let `I_c` be a simple factor and `V = Δ(θ_(s,c))`, with `θ_(s,c)` its highest short root. For
+`λ ∈ X⁺` put `z_c(λ) := #{i ∈ I_c : αᵢ is short and ⟨λ, hᵢ⟩ > 0}`, where every root is short in the
+simply laced case.
+
+- The nonzero weights of `V` are the short roots of `I_c`, each of multiplicity one, and `V₀` has
+  dimension the number of short simple roots of `I_c`.
+- For `λ, ν ∈ X⁺` with `ν ≠ λ`, `N_(λ,θ_(s,c))^ν` is `1` if `ν − λ` is a short root of `I_c` and `0`
+  otherwise. For `ν = λ` it is `z_c(λ)`.
+- Route: by Racah–Speiser, `N_(λ,θ_(s,c))^ν` is the sum over the weights `τ` of `V`, with
+  multiplicity, of the sign `ε(w)` when `λ + τ + ρ = w(ν + ρ)`, and singular `λ + τ + ρ` contribute
+  `0`. Since `⟨τ, hᵢ⟩ ≥ −1` for a short root `τ ≠ −αᵢ`, the weight `λ + τ + ρ` is dominant unless
+  `τ = −αᵢ` with `αᵢ` short and `⟨λ, hᵢ⟩ = 0`. In that case `sᵢ` carries it to `λ + ρ`, which
+  contributes `−1` to `ν = λ`. So `N_(λ,θ_(s,c))^λ` is `dim V₀` minus the number of short simple
+  roots `αᵢ` of `I_c` with `⟨λ, hᵢ⟩ = 0`. At `λ = 0` the left side is `0`, which gives `dim V₀`.
+- This is a statement about the classical numbers `N_(λμ)^ν`. It is the companion of the minuscule
+  rule `TauCeti.minuscule_pieri`, and it applies to every simple type, including `E₈`, `F₄` and
+  `G₂`, which have no nonzero minuscule weight. It belongs beside that rule, with the tensor
+  multiplicities of LieHighestWeight §6.1, and is stated here because 8.5 and 9.6 use it.
+- The hypothesis of the dimension-count lemma 4.2 for `λ` and this `V` is that every `λ + τ` is
+  dominant or has `λ + τ + ρ` on a wall of `W`. By the route above it holds exactly when
+  `⟨λ, hᵢ⟩ > 0` for every short simple root `αᵢ` of `I_c`.
+
+*Needs:* 3.3; Tau Ceti `TauCeti.tensorMultiplicity_eq_sum_weylSign_mul_formalCharacter_coeff`,
+`TauCeti.minuscule_pieri`.
+
+**Checks.**
+
+- `SL₂`: `Δ(n) ⊗ Δ(2)` is `Δ(2)` for `n = 0`, `Δ(3) ⊕ Δ(1)` for `n = 1` and `Δ(n+2) ⊕ Δ(n) ⊕ Δ(n−2)`
+  for `n ≥ 2`.
+- `F₄`, `V = Δ(ω₄)` of dimension `26`: the short roots whose sum with `ω₄` is dominant, and
+  `z(ω₄) = 1`, give `V ⊗ V = Δ(2ω₄) ⊕ Δ(ω₃) ⊕ Δ(ω₁) ⊕ Δ(ω₄) ⊕ Δ(0)`, of dimensions
+  `324 + 273 + 52 + 26 + 1 = 26²`. For `λ = ω₃ + ω₄` the multiplicity of `Δ(λ)` in `Δ(λ) ⊗ V` is
+  `2`, and for `λ = ω₁` it is `0`.
+
+### 3.6 The braiding on a tensor square
+
+Let `λ ∈ X⁺` and `C(x) := (x, x + 2ρ)`. For `μ ∈ X⁺` with `N_(λλ)^μ ≠ 0` put
+`e_μ := (C(μ) − 2C(λ))/2`.
+
+- **The exponent.** With `γ = 2λ − μ ∈ Q⁺`, `e_μ = (λ, λ) − 2(λ, γ) + ½(γ, γ) − (γ, ρ)`, which lies
+  in `(λ, λ) + ℤ`. So `L e_μ ∈ ℤ`, and `q^(e_μ) := s^(L e_μ)` is defined, although `C(μ)` and
+  `2C(λ)` are halved.
+- **The square.** On `H_μ := Hom(Δ(μ), Δ(λ) ⊗ Δ(λ))`, composition with `c = c_(Δ(λ),Δ(λ))` has
+  square `q^(2e_μ)`, by the balancing identity and the twists of 2.3. The twist determines `c` on
+  `H_μ` only up to signs.
+- **The signs.** Work over `ℚ(s)` with `s` transcendental. Then `c` is diagonalizable on `H_μ` with
+  eigenvalues in `{q^(e_μ), −q^(e_μ)}`. The multiplicity `a_μ^+` of `q^(e_μ)` is the multiplicity of
+  the classical module `V(μ)` in `S²V(λ)`, and the multiplicity `a_μ^-` of `−q^(e_μ)` is that in
+  `Λ²V(λ)`, for the simple modules of highest weights `λ` and `μ` over `ℚ`. In particular
+  `a_μ^+ + a_μ^- = N_(λλ)^μ` and `a_(2λ)^+ = 1`.
+- Route: let `R` be the localization of `ℚ[s]` at `(s − 1)` and `H_μ,R` the module of primitive
+  vectors of weight `μ` in `V_R(λ) ⊗_R V_R(λ)`. It is a saturated submodule of a free module, so it
+  is free and its reduction at `s = 1` embeds in the space of primitive vectors at `q = 1`. Both
+  have dimension `N_(λλ)^μ` (3.3), so the embedding is an isomorphism. The operators
+  `½(1 ± q^(−e_μ) c)` are complementary idempotents of `H_μ,R`, so their ranks are the same over
+  `ℚ(s)` and at `s = 1`. There `Θ = 1 ⊗ 1` and `D = 1`, and `c` is the flip (2.3, Checks).
+- **At `ℓ = ∞`.** For every field `k` with `ℓ = ∞` and every `s ∈ kˣ` with `s^L = q`, the
+  characteristic polynomial of `c` on `H_μ` is `(t − q^(e_μ))^(a_μ^+) (t + q^(e_μ))^(a_μ^-)`. Route:
+  the characteristic polynomial of `c` on a weight space of `V_(A')(λ) ⊗ V_(A')(λ)`,
+  `A' = ℤ[s, s⁻¹]`, is a product over `μ` of powers of these polynomials, with exponents the weight
+  multiplicities of `Δ(μ)`, and it specializes to `k`. Descending induction on `μ` isolates one
+  factor at a time, because `Δ(μ)_μ` has dimension one.
+
+*Needs:* 1.3, 2.2, 2.3, 3.1, 3.2, 3.3; QuantumEnvelopingAlgebras §§4.1, 4.2.
+
+**Checks.**
+
+- `SL₂`, `λ = ω`, `L = 2`: `e_(2ω) = 1/2` and `e_0 = −3/2`, and the eigenvalues are `s` and `−s⁻³`,
+  as in the Conventions.
+- `F₄`, `λ = ω₄`, with `(ω₄, ω₄) = 2` and `C(ω₄) = 24`: on `Δ(μ)` for `μ = 0, ω₄, 2ω₄, ω₃, ω₁` the
+  braiding is `q⁻²⁴, q⁻¹², q², −1, −q⁻⁶`. Here `C(μ) = 0, 24, 52, 48, 36`. For the signs,
+  `dim S²V = 351` and `Δ(2ω₄)` lies in `S²`; from the dimensions of 3.5's Check the only way to
+  complete `324` to `351` is `324 + 26 + 1`. The twists of `Δ(0)` and `Δ(2ω₄)` are `1` and `q⁵²`, so
+  they coincide when `q⁵² = 1`, and the eigenvalues of the braiding still differ unless `q²⁶ = 1`.
+
 ### Dependencies
 
-Layers 1 and 2; KacMoodyPartII §§1.2, 1.3, 1.5; QuantumEnvelopingAlgebras 3.2; ReductiveGroups
-Layer 6 and §10B; Tau Ceti `TauCeti.IsFiniteSemisimpleCategory`, the Racah–Speiser formula.
+Layers 1 and 2; KacMoodyPartII §§1.2, 1.3, 1.5; QuantumEnvelopingAlgebras §§3.2, 4.1, 4.2;
+ReductiveGroups Layer 6 and §10B; Tau Ceti `TauCeti.IsFiniteSemisimpleCategory`, the Racah–Speiser
+formula, `TauCeti.minuscule_pieri`.
 
 ## Layer 4: Weyl filtrations of tensor products, elementary part (any field, any `q`)
 
@@ -750,8 +987,8 @@ lattice `L(∞)`, and Lusztig 1993 proves the compatibility of the canonical bas
 lattices (5.5) geometrically (Chapter 14, the signed basis of `f`, through the geometric
 realization of `f`; see also Lusztig 1991). KacMoody, Part II supplies both in finite type,
 through Kashiwara's global bases together with the unitriangularity of the bar involution on PBW
-bases (its 6.3): this layer consumes its contracts (P), (G1), (G2) and (W), listed under Exact
-supplier contracts.
+bases (its 5.5–5.6 and 6.3): this layer consumes its contracts (P), (G1), (G2) and (W), listed under
+Exact supplier contracts.
 
 ### 5.1 The bar involution and `Θ`
 
@@ -829,7 +1066,7 @@ QuantumEnvelopingAlgebras §§2.2, 3.2.
 - Characterization: `𝐁 ∪ −𝐁 = {x ∈ U_A^- : ψ x = x, (x, x) ∈ 1 + v⁻¹ℤ[[v⁻¹]]}` (contract (G1)).
 - The same holds for `U^+` through the Chevalley involution.
 
-*Needs:* 5.3; KacMoodyPartII §6.3.
+*Needs:* 5.3; KacMoodyPartII §§5.6, 6.3.
 
 ### 5.5 Compatibility with Weyl lattices
 
@@ -839,13 +1076,13 @@ For `λ ∈ X⁺` put `𝐁(λ) := {b ∈ 𝐁 : b v_λ ≠ 0}`. Then:
 - the kernel of `U_A^- → V_A(λ)`, `x ↦ x v_λ`, is spanned by `𝐁 ∖ 𝐁(λ)`;
 - each `b v_λ` is `ψ_λ`-invariant.
 
-This is KacMoody, Part II's contract (W) (its 6.3 and 6.4), through the global basis. The
+This is KacMoody, Part II's contract (W) (its 5.6 and 6.4), through the global basis. The
 geometric proof is Lusztig 1993, Chapter 14 (the signed basis of `f`), with Chapters 16–19.
-*Needs:* 5.4; KacMoodyPartII §§6.3, 6.4; QuantumEnvelopingAlgebras 4.1.
+*Needs:* 5.4; KacMoodyPartII §§5.6, 6.4; QuantumEnvelopingAlgebras 4.1.
 
 ### Dependencies
 
-Layer 2; KacMoodyPartII §§0.1, 5.2, 5.4, 6.3, 6.4, 7.3–7.5, 7.8;
+Layer 2; KacMoodyPartII §§0.1, 5.2, 5.4–5.6, 6.3, 6.4, 7.3–7.5, 7.8;
 QuantumEnvelopingAlgebras §§1.0, 1.3, 1.4, 2.1–2.2, 3.1–3.2, 4.1, 5.3.
 
 ## Layer 6: based modules and Weyl filtrations, integrally (all types)
@@ -990,12 +1227,12 @@ Hodge–Karuppuchamy–Scott, §2.5, arXiv numbering). Write `H^i_q(λ)` for
   by modules `E ⊗ k_ν` with `E` in `Rep_q(G)` (his Lemmas 4.4–4.5), which exist by the ampleness
   item below.
 - Demazure modules (Kashiwara 1993, as restated over `A` by Ryom-Hansen, §§3.2–3.6; part of this
-  target). Let `λ ∈ X⁺`, let
-  `{G_λ(b) : b ∈ B(λ)}` be the global basis of `V_A(λ)` (KacMoody, Part II 5.5 and 6.3–6.4), with
-  the crystal `B(λ)`, its operators `ẽᵢ`, `f̃ᵢ` and its functions `εᵢ`, `φᵢ` (KacMoody, Part II 2.2
-  and 3.2), and for `w ∈ W` let `v_(wλ)` be the extremal vector of weight `wλ` (KacMoody, Part II
-  5.5) and `V_(A,w)(λ) := U⁺_A v_(wλ)` the Demazure module. Then there is `B_w(λ) ⊆ B(λ)` such
-  that `{G_λ(b) : b ∈ B_w(λ)}` is an `A`-basis of `V_(A,w)(λ)`; `ẽᵢ B_w(λ) ⊆ B_w(λ) ⊔ {0}` for
+  target). Let `λ ∈ X⁺`, let `{G_λ(b) : b ∈ B(λ)}` be the global basis of `V_A(λ)` (KacMoody,
+  Part II 5.5, with 6.4 identifying `V_A(λ)`), with the crystal `B(λ)`, its operators `ẽᵢ`,
+  `f̃ᵢ` and its functions `εᵢ`, `φᵢ` (KacMoody, Part II 2.2 and 3.2), and for `w ∈ W` let `v_(wλ)`
+  be the extremal vector of weight `wλ` (KacMoody, Part II 5.5) and `V_(A,w)(λ) := U⁺_A v_(wλ)` the
+  Demazure module. Then there is `B_w(λ) ⊆ B(λ)` such that `{G_λ(b) : b ∈ B_w(λ)}` is an
+  `A`-basis of `V_(A,w)(λ)`; `ẽᵢ B_w(λ) ⊆ B_w(λ) ⊔ {0}` for
   every `i`; `B_w(λ) = ⋃_(k ≥ 0) f̃ᵢ^k B_(sᵢw)(λ) ∖ {0}` when `ℓ(sᵢw) < ℓ(w)`; and every `i`-string of
   `B(λ)` meets `B_w(λ)` in the whole string, in its highest element alone, or not at all
   (Ryom-Hansen, (3.5.1)–(3.5.4), the last citing Kashiwara 1993, Theorem 3.3.3). Consequently, for
@@ -1034,8 +1271,8 @@ Hodge–Karuppuchamy–Scott, §2.5, arXiv numbering). Write `H^i_q(λ)` for
   flag variety of `G`, and Kempf vanishing is SchubertGeometry S5.5–S5.6, with S3.2 identifying the sections with the `∇(λ)` of ReductiveGroups §10B. At
   `q = −1` the sign comparison of 1.6 extends to `B_k` (`Ψ` fixes every `1_λ`).
 
-*Needs:* 1.1, 1.3, 1.4, 1.6, 1.7, 1.8; KacMoodyPartII §§2.2, 3.2, 5.5, 6.3, 6.4;
-QuantumEnvelopingAlgebras 3.2, 5.3; ReductiveGroups §10B; SchubertGeometry S3.2, S5.5–S5.6;
+*Needs:* 1.1, 1.3, 1.4, 1.6, 1.7, 1.8; KacMoodyPartII §§2.2, 3.2, 5.5, 6.4;
+QuantumEnvelopingAlgebras §§3.2, 5.3; ReductiveGroups §10B; SchubertGeometry S3.2, S5.5–S5.6;
 Mathlib `CategoryTheory.Abelian.Ext`.
 
 **Checks.**
@@ -1089,8 +1326,10 @@ For `λ, μ ∈ X`, `μ` is strongly linked to `λ`, written `μ ↑ λ`, if the
 
 ### 7.3 Consequences
 
-For every field and every `ℓ` finite. Let `C̄_ℓ := {λ ∈ X⁺ : λ + ρ ∈ closedFundamentalAlcove P_ℓ}`,
-the dominant `λ` with `⟨λ+ρ, β^∨⟩ ≤ ℓ_β` for every positive root `β`.
+For every field and every `ℓ` finite. Let
+`C̄_ℓ := {λ ∈ X⁺ : ⟨λ+ρ, β^∨⟩ ≤ ℓ_β for every positive root β}`. For `λ ∈ X⁺`
+this says that, for every simple factor, the projection of `λ + ρ` to the factor (0.3) lies in
+`closedFundamentalAlcove` of the level-`ℓ` pairing of the factor.
 
 - `Δ(λ) = L(λ) = ∇(λ)` for `λ ∈ C̄_ℓ`, since no `μ ∈ X⁺` other than `λ` satisfies `μ ↑ λ`
   (Andersen 2003, Corollaries 4.4 and 4.6, as restated for odd `ord(q)` in
@@ -1107,7 +1346,7 @@ the dominant `λ` with `⟨λ+ρ, β^∨⟩ ≤ ℓ_β` for every positive root 
 
 ### Dependencies
 
-Layers 0–3; KacMoodyPartII §§2.2, 3.2, 5.5, 6.3–6.4; ReductiveGroups §10B and SchubertGeometry
+Layers 0–3; KacMoodyPartII §§2.2, 3.2, 5.5, 6.4; ReductiveGroups §10B and SchubertGeometry
 S3.2, S5.5–S5.6 for 7.1 at `q = 1`.
 
 ## Layer 8: tilting modules (any field)
@@ -1158,9 +1397,60 @@ arXiv:1802.08706, §6.1, citing Andersen 2003). *Needs:* 8.1, 7.2, 7.3.
 `T(λ) = Δ(λ) = L(λ)` and `Tilt_q(G) = Rep_q(G)` (3.2), including `q = ±1` in characteristic `0`.
 *Needs:* 8.1, 3.2.
 
+### 8.5 Tensor products that stay in the closed alcove
+
+(`ℓ` finite, any field.) For `λ ∈ X⁺` and an object `V` of `Rep_q(G)` let the integers `n_ν`,
+`ν ∈ X⁺`, be defined by `ch Δ(λ) · ch V = Σ_ν n_ν ch Δ(ν)` (Brauer–Klimyk, 4.2).
+
+- If `n_ν ≠ 0` only for `ν ∈ C̄_ℓ` (7.3), then `Δ(λ) ⊗ V ≅ ⊕_ν Δ(ν)^(n_ν)`. In particular every
+  `n_ν ≥ 0`, and `Δ(λ) ⊗ V` is semisimple and tilting. Route: `Δ(ν) = L(ν) = ∇(ν)` on `C̄_ℓ` (7.3),
+  and the characters of the simple modules are linearly independent, so the composition factors of
+  `Δ(λ) ⊗ V` are the `L(ν)` with multiplicity `n_ν`; and `Ext¹(L(ν), L(ν')) = Ext¹(Δ(ν), ∇(ν')) = 0`
+  for `ν, ν' ∈ C̄_ℓ` (1.5). No filtration theorem for tensor products (4.1, 6.3) and no closure of
+  tilting modules under `⊗` (8.2) is used.
+- **Criterion.** For each simple factor let `θ'_c` be `θ_c` or `θ_(s,c)`, whichever defines the
+  condition of 0.3 on `I_c`. The hypothesis holds if `⟨λ+ρ, θ'_c^∨⟩ + max_τ ⟨τ, θ'_c^∨⟩ ≤ ℓ_(θ'_c)`
+  for every `c`, the maximum over the weights `τ` of `V`. Route: a `ν` with `n_ν ≠ 0` has
+  `ν + ρ = w(λ + τ + ρ)` with `w ∈ W`; pair with `θ'_c^∨` and use that `w⁻¹θ'_c` is a root of the
+  same length.
+- So the hypothesis holds for every `λ ∈ C_ℓ` when `⟨τ, θ'_c^∨⟩ ≤ 1` for all weights `τ` of `V` and
+  all `c`. Examples are `V = Δ(ω)` with `ω` minuscule, and, on a simple factor with `m_c > 1` and
+  `m_c ∣ ℓ` for `q² ≠ 1`, `V = Δ(θ_(s,c))`, whose multiplicities are those of 3.5.
+
+*Needs:* 0.3, 1.2, 1.4, 1.5, 3.5, 4.2, 7.3.
+
+**Checks.**
+
+- `SL₂`, `V = Δ(1)`, `n = ℓ − 2`: `Δ(ℓ−2) ⊗ Δ(1) ≅ Δ(ℓ−1) ⊕ Δ(ℓ−3)` for `ℓ ≥ 3`, and
+  `Δ(0) ⊗ Δ(1) = Δ(1)` for `ℓ = 2`, with `Δ(ℓ−1)` on the wall. For `n = ℓ − 1` the weight `ℓ` is not in `C̄_ℓ`, and `Δ(ℓ−1) ⊗ Δ(1)` is the indecomposable `T(ℓ)`, not
+  a direct sum of Weyl modules.
+- `SL₂`, `V = Δ(2)`, `n = ℓ − 2 ≥ 1`: the maximum is `2`, the criterion fails, and the weight `ℓ`
+  occurs.
+
+### 8.6 The braiding on a square at a root of unity
+
+Let `ℓ` be finite, `k` any field with `s ∈ k`, and `λ ∈ X⁺` such that 8.5 applies to `Δ(λ) ⊗ Δ(λ)`.
+For `μ ∈ C̄_ℓ` the characteristic polynomial of `c` on `Hom(Δ(μ), Δ(λ) ⊗ Δ(λ))` is
+`(t − q^(e_μ))^(a_μ^+) (t + q^(e_μ))^(a_μ^-)`, with `e_μ` and `a_μ^±` as in 3.6. If `char k ≠ 2`,
+then `c` is diagonalizable there.
+
+- Route: the characteristic polynomials on weight spaces specialize from `ℤ[s, s⁻¹]` as in 3.6, and
+  `Δ(λ) ⊗ Δ(λ) ≅ ⊕_μ Δ(μ) ⊗ Hom(Δ(μ), Δ(λ) ⊗ Δ(λ))` because the `Δ(μ)`, `μ ∈ C̄_ℓ`, are pairwise
+  non-isomorphic simple modules with endomorphism ring `k`. The square of `c` is `q^(2e_μ)` by 2.3.
+- For different `μ` the eigenvalues can coincide after specialization; the sign belongs to `μ`, not to
+  the eigenvalue.
+
+*Needs:* 2.2, 2.3, 3.6, 7.3, 8.5.
+
+**Checks.**
+
+- `SL₂`, `λ = ω`, `ℓ = 2`: 8.5 does not apply, because the weight `2` is not in `C̄_ℓ`. Here `s⁴ = −1`,
+  so the two values `s` and `−s⁻³` coincide, and `c` on `Δ(ω) ⊗ Δ(ω) = T(2)` is not diagonalizable:
+  `c − s` is a nonzero multiple of the composite `T(2) → Δ(0) → T(2)`, whose square is `0`.
+
 ### Dependencies
 
-Layers 1, 2, 4, 6 and 7; ArtinAlgebras §0.2.
+Layers 0, 1, 2, 3, 4, 6 and 7; ArtinAlgebras §0.2.
 
 ## Layer 9: semisimplification and the fusion category
 
@@ -1205,9 +1495,24 @@ objects are the `T(λ)` with `quantumDim T(λ) ≠ 0`, for every `ℓ` and every
 
 (`char k = 0`, Sawin's bound.) `T(λ)` is non-negligible if and only if `λ ∈ C_ℓ`.
 
-- Route: Andersen 1992; Sawin, Theorem 2. Weights on walls have dimension `0` by 7.3. Every other
-  alcove meeting `X⁺` has a lower wall carrying a dominant weight `λ`, and
-  `T(λ + σγ) ∣ T(λ) ⊗ T(γ)` (Sawin, Lemma 11, for `γ ∈ C_ℓ`).
+- Route: Andersen 1992; Sawin, Theorem 2. Reduce first to simply connected simple factors by 1.7, as
+  in 9.5: for `PGL₂` at `ℓ = 4` no wall carries a weight of `X`. Weights on walls have dimension `0`
+  by 7.3. For a simply connected simple factor, except `E₈` at `ℓ = 30`, every other alcove meeting
+  `X⁺` has a lower wall whose open facet contains `λ + ρ` for some `λ ∈ X⁺`. For each `ν ∈ X⁺` with
+  `ν + ρ` in that alcove, `T(ν) ∣ T(λ) ⊗ T(γ)`, where `γ ∈ X⁺` is the `W`-conjugate of `ν − λ`: this
+  is translation off the wall (7.2, 8.2). Here `γ` need not lie in `C_ℓ` (Sawin's Lemma 11 is for
+  `γ ∈ C_ℓ`, which gives only `γ = 0` when `C_ℓ = {0}`).
+- The exception: for `E₈` at `ℓ = 30` the bound holds and `C_ℓ = {0}`, but the only lower wall of the
+  alcove of `θ + ρ` is `⟨x, θ^∨⟩ = 30`, and it carries no `λ + ρ` with `λ ∈ X⁺`. There
+  `T(ω₁), …, T(ω₇)` (Bourbaki numbering, `θ = ω₈`) are negligible by the two steps above:
+  `ω₁ + ρ`, `ω₂ + ρ`, `ω₃ + ρ` lie on walls, and for `i = 4, …, 7` the alcove of `ωᵢ + ρ` has a lower
+  wall whose open facet contains `(9 − i)ω₈ + ρ`. On the basis `Fᵢx_(αᵢ)` of `Δ(θ)₀` the Gram matrix
+  of the contravariant form is, up to units, the quantum Cartan matrix, of determinant
+  `v⁻⁸Φ₆₀(v)`; its minor without node 2 is `[8]`, nonzero at `q`, so it has corank one at `q` and the
+  radical of `Δ(θ)` is `L(0)`. Hence
+  `dim Ext¹(Δ(0), Δ(θ)) = 1`, `T(θ)` has Weyl factors `Δ(θ)` and `Δ(0)`, and
+  `quantumDim T(θ) = −1 + 1 = 0`. For `0 ≠ λ ∈ X⁺`, `T(λ)` is a summand of a tensor product of
+  `T(ωᵢ)`'s, so it is negligible (9.1).
 - Sawin's proofs of Theorem 2 and Lemma 10 use his Corollary 3 for the closure of tilting modules
   under `⊗`. That corollary rests on his Proposition 3, which is false as stated (Layer 4), so here
   tensor closure is taken from 8.2.
@@ -1239,7 +1544,9 @@ objects are the `T(λ)` with `quantumDim T(λ) ≠ 0`, for every `ℓ` and every
   - for `λ ∉ C_ℓ` regular, `T(λ)` is a summand of the translation, onto the orbit of `λ`, of a
     tilting module in a wall block (Andersen 1992, §5, the argument cited in the proof of
     Andersen's Theorem 3.3); translation is `pr ∘ (− ⊗ Δ(ν))` on tilting modules (7.2, 8.2), and
-    negligible modules form a thick tensor ideal (9.1), so `T(λ)` is negligible.
+    negligible modules form a thick tensor ideal (9.1), so `T(λ)` is negligible. This is applied
+    after the reduction to simply connected simple factors; for `E₈` at `ℓ = 30` use the argument
+    for that exception above, which holds over every field.
   Andersen states the alcove for simple `𝔤` according to the parity of `ord(q)`; the alcove here is
   the `C_ℓ` of 0.3, which agrees with it for odd `ord(q)` (prime to `3` in type `G₂`), and every
   root datum reduces to simply connected simple factors by 1.7, factor by factor as in 9.5. The
@@ -1294,10 +1601,89 @@ them.
   Pieri rule `[ωᵢ][μ] = Σ [ε_(j₁) + ⋯ + ε_(jᵢ) + μ]` over the `i`-subsets with the sum in `C_ℓ`
   (Andersen–Stroppel, §3.1, arXiv numbering).
 
+### 9.6 The truncated quasi-minuscule rule
+
+(The hypotheses of 9.5; `G` has one simple factor, of lacing number `m`, and `θ_s ∈ C_ℓ`.) Let
+`λ, ν ∈ C_ℓ`, and let `z(λ)` be the number of short simple roots `αᵢ` with `⟨λ, hᵢ⟩ > 0`, as in 3.5.
+
+- For `ν ≠ λ`, `fusionCoeff T(λ) T(θ_s) T(ν)` is `1` if `ν − λ` is a short root and `0` otherwise.
+- If `m > 1` and `m ∣ ℓ`, then `fusionCoeff T(λ) T(θ_s) T(λ) = z(λ)`.
+- If `m = 1` or `m ∤ ℓ`, it is `z(λ)` when `⟨λ+ρ, θ_s^∨⟩ < ℓ − 1` and `z(λ) − 1` when
+  `⟨λ+ρ, θ_s^∨⟩ = ℓ − 1`.
+- Route: apply 9.5 as in 3.5, with one more wall. Since `⟨τ, θ^∨⟩ ≤ 1` for a short root `τ` when `θ`
+  is long, in the second case no `λ + τ + ρ` crosses the upper wall. In the third case only
+  `τ = θ_s` does, and only when `⟨λ+ρ, θ_s^∨⟩ = ℓ − 1`; the reflection in the upper wall then
+  carries `λ + θ_s + ρ` to `λ + ρ`.
+
+*Needs:* 3.5, 9.5, 0.3.
+
+**Checks.**
+
+- `SL₂`: `T(n) ⊗ T(2)` contains `T(n)` once for `1 ≤ n ≤ ℓ − 3` and not at all for `n = 0` and
+  `n = ℓ − 2`.
+- `F₄` at `ℓ = 26`: `T(λ)` occurs in `T(λ) ⊗ T(ω₄)` twice for `λ = ω₃ + ω₄`, which lies in `C_ℓ`
+  because `⟨ω₃ + ω₄, θ^∨⟩ = 3 ≤ 4`.
+
+### 9.7 The quotient generated by one module
+
+(`ℓ` finite, any field, Sawin's bound.) Let `V ≅ V*` be an object of `Rep_q(G)` such that `Δ(λ) ⊗ V`
+is a finite direct sum of modules `Δ(ν)`, `ν ∈ C̄_ℓ`, for every `λ ∈ C_ℓ`; 8.5 gives a criterion. A
+module that is not self-dual is replaced by `V ⊕ V*`. Write `n_(λν)` for the multiplicity of `Δ(ν)`.
+This section uses neither the closure of tilting modules under `⊗` (8.2) nor the classification 9.3.
+
+- **Walls are negligible.** For `ν ∈ C̄_ℓ ∖ C_ℓ`, `End Δ(ν) = k` and `quantumDim Δ(ν) = d_ν(q) = 0`
+  (2.3, 0.4), so `Δ(ν)` is a negligible object of the spherical category `Rep_q(G)`, and so are
+  `Δ(ν) ⊗ N` and its summands for every object `N`. For `ν ∈ C_ℓ`, `d_ν(q) ≠ 0`.
+- **Decomposition.** For `λ ∈ C_ℓ` and `n ≥ 0`, `Δ(λ) ⊗ V^⊗n ≅ O_n ⊕ N_n`, with `O_n` a direct sum
+  of modules `Δ(ν)`, `ν ∈ C_ℓ`, and `N_n` negligible. `N_n` need not be semisimple. Route: induction
+  on `n`, tensoring `O_n` and `N_n` with `V` separately.
+- **Path bases.** For `λ, ν ∈ C_ℓ` choose a basis of `Hom(Δ(ν), Δ(λ) ⊗ V)`. A path from `λ` to `ν`
+  of length `n` in `C_ℓ` is a sequence `λ = λ₀, λ₁, …, λ_n = ν` in `C_ℓ` with a chosen basis element
+  at each step, and it defines a composite `Δ(ν) → Δ(λ) ⊗ V^⊗n`. These composites are linearly
+  independent modulo negligible morphisms and span `Hom(Δ(ν), Δ(λ) ⊗ V^⊗n)` modulo negligible
+  morphisms.
+- **The discarded span.** The negligible morphisms `Δ(ν) → Δ(λ) ⊗ V^⊗n` are exactly the sums of
+  composites `Δ(ν) → Δ(κ) ⊗ V^⊗(n−j) → Δ(λ) ⊗ V^⊗n`, with `1 ≤ j ≤ n` and `κ ∈ C̄_ℓ ∖ C_ℓ`, whose
+  second map is `f ⊗ id` for some `f : Δ(κ) → Δ(λ) ⊗ V^⊗j`.
+- **The quotient.** Let `C_V` be the idempotent completion of the additive closure of the objects
+  `V^⊗n`, `n ≥ 0`, modulo negligible morphisms. It is `IsFiniteSemisimpleCategory`, with split
+  simple objects the `Δ(ν)`, `ν ∈ C_ℓ`, reached from `0` by a path in `C_ℓ`; it is rigid and
+  spherical, and braided and ribbon when `s ∈ k`; and `[Δ(λ)]·[V] = Σ_(ν ∈ C_ℓ) n_(λν) [Δ(ν)]` in
+  its Grothendieck ring.
+
+*Needs:* 0.3, 0.4, 1.4, 1.5, 2.3, 7.3, 8.5, 9.1; TemperleyLieb §§7.1, 7.2; Tau Ceti
+`TauCeti.SphericalCategory`, `TauCeti.IsFiniteSemisimpleCategory`.
+
+**Checks.**
+
+- `SL₂`, `V = Δ(1)`: the paths in `C_ℓ` are the walks on `{0, …, ℓ−2}` with steps `±1`. For `ℓ = 3`
+  there is one path of length `n` from `0`, the simple objects are `Δ(0)` and `Δ(1)`, and
+  `Δ(1) ⊗ Δ(1) = Δ(0)` in `C_V`, the summand `Δ(2)` being on the wall.
+- `SL₂`, `ℓ = 2`: `V = Δ(1)` lies on the wall, `V ⊗ V` is the indecomposable `T(2)`, which is
+  negligible and not semisimple, and the only simple object of `C_V` is the unit. The coevaluation
+  `Δ(0) → V ⊗ V` is negligible and nonzero. It factors through `Δ(1) ⊗ V` but through no direct sum of
+  copies of `Δ(1)`, so the factor `V^⊗(n−j)` in the discarded span is needed.
+- `F₄` at `ℓ = 26`, `V = Δ(ω₄)`: the hypothesis holds by 8.5, since `m = 2` divides `ℓ`. For
+  `λ = 4ω₄ ∈ C_ℓ`, the summand `Δ(5ω₄)` of `Δ(λ) ⊗ V` is on the wall, because `⟨5ω₄, θ^∨⟩ = 5`.
+
+### 9.8 Comparison with `C(G, q, s)`
+
+Under the hypotheses of 9.7, `V = Δ(0) ⊗ V` is a sum of modules `Δ(ν)`, `ν ∈ C̄_ℓ`, so it is tilting
+(8.3), and:
+
+- the inclusion of the summands of the `V^⊗n` in `Tilt_q(G)` induces a fully faithful monoidal
+  functor `C_V → C(G, q)`, spherical, and braided to `C(G, q, s)` when `s ∈ k`. Its image is the
+  full subcategory on the finite direct sums of the `T(ν)`, `ν ∈ C_ℓ`, reached from `0` by a path in
+  `C_ℓ`;
+- when 9.4 applies, this functor is an equivalence if and only if every `ν ∈ C_ℓ` is reached from
+  `0` by a path in `C_ℓ`.
+
+*Needs:* 8.2, 8.3, 9.2, 9.4, 9.7.
+
 ### Dependencies
 
-Layers 2, 3, 7 and 8; TemperleyLieb Layer 7; PivotalSpherical (finite semisimple categories and
-fusion coefficients); ArtinAlgebras §0.2.
+Layers 0, 1, 2, 3, 7 and 8; TemperleyLieb Layer 7; PivotalSpherical (finite semisimple categories
+and fusion coefficients); ArtinAlgebras §0.2.
 
 ## Layer 10: semisimple rank one and Temperley–Lieb
 
@@ -1710,6 +2096,10 @@ SchurWeyl roadmap's §9.3 for a comparison Check.
   to Kempf vanishing needs (7.1; KacMoody, Part II does not treat Demazure crystals), the strong
   linkage principle for every field and every root of unity (7.2), the general
   semisimplification theorem, `C(G, q, s)`, the alcove description and the Kac–Walton formula, the
+  computation of Hom spaces with the ordinary generators and of highest components in tensor products
+  (1.9–1.10), the quasi-minuscule tensor rule and its truncation (3.5, 9.6), the eigenvalues of the
+  braiding on a tensor square with their signs (3.6, 8.6), tensor products that stay in the closed
+  alcove and the quotient generated by one module (8.5, 9.7–9.8), the
   sign comparison of `Rep_q(G)` with `Rep_(−q)(G)` as `k`-linear categories (1.6), the
   identification of `Rep_1(G)` with `TauCeti.FGComoduleCat k O(G)`, monoidally and symmetrically,
   with `Δ(λ)`, `∇(λ)`, `L(λ)` going to the Weyl, induced and simple modules of `G` (1.8), and the
@@ -1730,7 +2120,7 @@ SchurWeyl roadmap's §9.3 for a comparison Check.
     finite-dimensional modules in finite type and the signed modules, Kashiwara operators, crystal
     and global bases, and Saito's PBW theorem: KacMoody, Part II, whose contracts (C) and (S)
     Layer 3 consumes, (P), (G1), (G2) and (W) Layer 5 consumes, and whose crystals `B(λ)`, global
-    bases of `V(λ)` and extremal vectors (its 2.2, 3.2, 5.5, 6.3–6.4) 7.1 consumes;
+    bases of `V(λ)` and extremal vectors (its 2.2, 3.2, 5.5, 6.4) 7.1 consumes;
   - Lusztig's quasi-R-matrix over `ℚ(v)` with `ΘΘ̄ = 1` and its intertwining identity, the
     involution `Ψ` of a tensor product, `ψ` on `U̇_A` and on `V_A(λ)`, based modules and their
     morphisms, `V(λ)` as a based module, and the canonical bases of `V(λ₁) ⊗ ⋯ ⊗ V(λ_r)` with
@@ -1787,6 +2177,7 @@ SchurWeyl roadmap's §9.3 for a comparison Check.
 - Categories: `BraidedCategory`, `RigidCategory`, `MonoidalPreadditive`, `MonoidalLinear`,
   `Karoubi`, `Mat_`, `CategoryTheory.Abelian.Ext`, `Simple`, `Indecomposable`,
   `Functor.IsEquivalence`, `SymmetricCategory`, `CategoryTheory.ObjectProperty.FullSubcategory`.
+- For 1.5: Nakayama's lemma over a local ring, `IsLocalRing.span_eq_top_of_tmul_eq_basis`.
 - For 10.4–10.5: `Matrix.SpecialLinearGroup`, `Subalgebra.centralizer`, `Polynomial.Chebyshev.S`,
   `catalan`.
 
@@ -1794,6 +2185,9 @@ SchurWeyl roadmap's §9.3 for a comparison Check.
 
 - Root systems (`TauCeti/LinearAlgebra/RootSystem/`): `RootPairing.affineWeylGroup`,
   `RootPairing.fundamentalAlcove`, `RootPairing.closedFundamentalAlcove`,
+  `RootPairing.mem_fundamentalAlcove_iff_forall_isPos`, `RootPairing.componentPairing`,
+  `RootPairing.isIrreducible_componentPairing`, `RootPairing.componentCoweight`,
+  `RootPairing.root'_componentCoweight`,
   `RootPairing.existsUnique_mem_affineWeylGroup_preimage_fundamentalAlcove_eq`,
   `RootPairing.Base.highestRoot`, `RootPairing.Base.dualCoxeterNumber`, `TauCeti.longestElement`.
 - Characters (`TauCeti/Algebra/Lie/HighestWeight/`):
@@ -1802,6 +2196,9 @@ SchurWeyl roadmap's §9.3 for a comparison Check.
   `TauCeti.tensorMultiplicity_eq_sum_weylSign_mul_formalCharacter_coeff` (Racah–Speiser).
 - Quantum integers (`TauCeti/QuantumGroups/QuantumInteger/`): `TauCeti.quantumInteger`,
   `TauCeti.quantumOrder`.
+- Ext (`TauCeti/Algebra/Homology/Ext/Efface.lean`), for 1.5:
+  `CategoryTheory.Abelian.Ext.exists_epi_mk₀_comp_eq_zero` (in an abelian category an `Ext` class
+  of positive degree pulls back to zero along some epimorphism).
 - Hopf modules (`TauCeti/Algebra/Category/FiniteHopfModuleCat/`): `TauCeti.FiniteHopfModuleCat k H`,
   with `FiniteHopfModuleCat.rigidCategory`, the double-dual isomorphism
   `FiniteHopfModuleCat.unitEvalNatIso` and its monoidality for a group-like `g`,
@@ -1872,20 +2269,20 @@ SchurWeyl roadmap's §9.3 for a comparison Check.
   `V(λ)`; Conventions and 5.4: the notation `(·,·)_L` for Lusztig's form of
   QuantumEnvelopingAlgebras 1.0, and its relation to Kashiwara's form.
 - 2.2 and 3.2: the crystal `B(λ)` of `V(λ)`, with `ẽᵢ`, `f̃ᵢ`, `εᵢ` and `φᵢ`; 5.5: the global basis
-  `G_λ(b)` of `V(λ)`, an `A`-basis of `V_A(λ)` by 6.3–6.4, its string property (`fᵢ^m V(λ)` is
-  spanned by the `G_λ(b)` with `εᵢ(b) ≥ m`), and the extremal vectors `u_(wλ)`, which are global
-  basis vectors. Used in 7.1, which proves from them the Demazure-module theorem behind Kempf
-  vanishing.
+  `G_λ(b)` of `V(λ)`, an `A`-basis of `V_A(λ)` by 5.5 (with 6.4 identifying `V_A(λ)`), its string
+  property (`fᵢ^m V(λ)` is spanned by the `G_λ(b)` with `εᵢ(b) ≥ m`), and the extremal vectors
+  `u_(wλ)`, which are global basis vectors. Used in 7.1, which proves from them the Demazure-module
+  theorem behind Kempf vanishing.
 
 In Lusztig's normalization, with Part II's `ψ`, `U⁻_A` and `v_λ`:
 
 - (P), 6.3: for every reduced expression `𝐢` of `w₀`, the `ℤ[v⁻¹]`-span `𝓛⁻` of the barred PBW
   monomials `F̄_𝐢^(c)` is independent of `𝐢` and equals `U⁻_A ∩ ψ(L(∞))⁻`; their classes in
   `𝓛⁻/v⁻¹𝓛⁻` form a `ℤ`-basis independent of `𝐢` as a set.
-- (G1), 6.3: `𝐁 = {G(b)⁻ : b ∈ B(∞)}` is `ψ`-invariant, an `A`-basis of `U⁻_A`, weight-homogeneous,
+- (G1), 5.6: `𝐁 = {G(b)⁻ : b ∈ B(∞)}` is `ψ`-invariant, an `A`-basis of `U⁻_A`, weight-homogeneous,
   contains every `Fᵢ^(n)`, and `𝐁 ∪ −𝐁 = {x ∈ U⁻_A : ψx = x, (x, x) ∈ 1 + v⁻¹ℤ[[v⁻¹]]}`.
 - (G2), 6.3: `G(b_𝐢(c))⁻` is the unique `ψ`-invariant element of `F̄_𝐢^(c) + v⁻¹𝓛⁻`.
-- (W), 6.3 and 6.4: `{bv_λ : b ∈ 𝐁, bv_λ ≠ 0}` is an `A`-basis of `V_A(λ)`, the kernel of
+- (W), 5.6 and 6.4: `{bv_λ : b ∈ 𝐁, bv_λ ≠ 0}` is an `A`-basis of `V_A(λ)`, the kernel of
   `U⁻_A → V_A(λ)` is spanned by the other elements of `𝐁`, and each `bv_λ` is `ψ_λ`-invariant.
 
 From its Layer 7, in finite type, with `𝕜 = ℤ` and with `Θ^L` for its `Θ`:

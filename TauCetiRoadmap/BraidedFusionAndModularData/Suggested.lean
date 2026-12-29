@@ -245,7 +245,7 @@ theorem projective_action [DecidableEq (SimpleClasses C)]
 
 end TauCetiRoadmap.BraidedFusionAndModularData.GeneralField
 
-/-! ## Invertible objects and pivotal structures (README §1.3)
+/-! ## Invertible objects and pivotal structures (README §1.5)
 
 Invertibility is stated through a tensor inverse, and nondegeneracy through transparent simple
 objects. No pivotal structure is assumed except where it is the subject of the statement. -/
