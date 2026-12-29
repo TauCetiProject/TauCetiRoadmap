@@ -7458,7 +7458,7 @@ fibre; under the hypotheses here that fibre is integral and is the pull-back of 
 
 - For the identity of a normal `Y`, the generic fibres are the generic points, every invertible module
   is trivial there, and the statement is `N = L`.
-- (non-example) For a regular model `X` of a curve over a discrete valuation ring whose special fibre
+- (non-example) For a proper regular model `X` of a curve over a discrete valuation ring whose special fibre
   has two components `C₁`, `C₂` that meet, the class `O(C₁)` is trivial on the generic fibre and is
   not pulled back from `Pic(Spec R) = 0`, since its degree on `C₂` is `C₁·C₂ > 0`: integral fibres in
   codimension one are needed.
