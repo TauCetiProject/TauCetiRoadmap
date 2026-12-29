@@ -13,6 +13,26 @@ theorem with `sorry`; the forms are suggestions.
 Every named target of the README has a signature here, in the README's order of layers and
 sections; each docstring gives its section.
 
+The headline theorems, against which the finished roadmap is tested, are:
+
+* boundary bumping: `closure_connectedComponentIn_inter_closure_compl_nonempty` (§1.1);
+* non-cut points: `exists_ne_isPreconnected_compl_singleton` and
+  `IsPreconnected.eq_univ_of_forall_isPreconnected_compl_singleton` (§2.1);
+* the arc: `exists_homeomorph_unitInterval_of_forall_isPreconnected_compl_iff` (§3.2);
+* the circle: `nonempty_homeomorph_circle_of_forall_not_isPreconnected_compl_pair` (§3.3);
+* local path connectedness: `locallyPathConnectedSpace_of_isCompletelyMetrizableSpace` (§4.1);
+* order and components: `DendriteSpace.hasMengerOrderLE_iff` (§6.2);
+* branch points: `DendriteSpace.countable_setOf_not_hasMengerOrderLE_two` (§6.3);
+* the characterisations of dendrites: `dendriteSpace_iff_forall_exists_separates`,
+  `dendriteSpace_iff_forall_isPreconnected_inter` and
+  `dendriteSpace_iff_forall_not_isPreconnected_or_hasMengerOrderLE_one` (§6.4).
+
+The other theorems support these or complete the API. Some only unfold a definition and serve as
+sanity checks of it: `Set.Separates.symm`, `Set.Separates.notMem_left`,
+`Set.Separates.notMem_right` and `Set.Separates.ne` for `Set.Separates` (§0.1), and
+`HasMengerOrderLE.mono` for `HasMengerOrderLE` (§6.1). The instance
+`DendriteSpace.pathConnectedSpace` (§5.1) follows at once from the instance before it.
+
 Unicoherence is the class `UnicoherentSpace` of the roadmap UnicoherentSpaces, which is not in Tau
 Ceti at the pinned revision, and this file imports no other roadmap's module. So the instance of
 §5.4, that a dendrite is unicoherent, has no signature here. Hereditary unicoherence (§6.5) is
