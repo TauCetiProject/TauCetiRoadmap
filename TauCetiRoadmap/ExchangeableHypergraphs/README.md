@@ -523,7 +523,7 @@ at each step:
    at each level and by `unitIntervalCoding_perm`.
 6. **Original colours.** Read them through `Enriched.orig`.
 
-*Needs:* §§1.1–1.2, 2.4; Tau Ceti `TauCeti.Probability.map_volume_unitIntervalCoding`.
+*Needs:* §§1.1–1.2, 1.4, 2.4; Tau Ceti `TauCeti.Probability.map_volume_unitIntervalCoding`.
 
 **Checks.**
 
