@@ -1,0 +1,17 @@
+[[section]]
+key = "CategoricalOperatorAlgebras.CA6"
+from_fp = "7ee1f3885814"
+to_fp = "048ab4e3a266"
+fp_rule = 1
+kind = "editorial"
+note = "The existing intrinsic centre equivalence citation now names CA10a."
+
+[[section]]
+key = "CategoricalOperatorAlgebras.CA10"
+from_fp = "4e196a2f3109"
+to_fp = "ec4f90535cab"
+fp_rule = 1
+kind = "strengthened"
+note = "CA10 separates the intrinsic centre equivalence from anchored classification and requires automatic unitarity of the given braiding."
+
+# aided by Muse Spark and Codex

@@ -1164,7 +1164,7 @@ category, and prove the tensor-power criterion for the real generator.
   half-braiding is a scalar, which forces the same character. Its dual
   carries `2^(−h)`, again not unitary. So for this C, with infinitely many
   simple objects, the inclusion of Z†(C) in `Center C` is not essentially
-  surjective; CA10 proves that it is for unitary fusion C.
+  surjective; CA10a proves that it is for unitary fusion C.
 - For sVec, the unitary symmetric fusion category `Hilb(ℤ/2)` whose
   braiding is −1 on `f⊗f` for the odd generator f, the unitary dual
   functor gives `dim f=+1`, and with `β_(f,f)=−flip` and `coev_f†coev_f=1`
@@ -2231,6 +2231,80 @@ V13; Subfactors 1.1–1.2, 2.4–2.5 and 9.1–9.2.
 
 ## CA10. Finite-depth real objects and anchored classification
 
+Construct the intrinsic centre before applying it to finite-depth
+anchored classification and to automatic unitarity of braidings.
+
+*Needs:* CA1a, CA2a, CA6, CA9; PivotalSpherical Layer 11.
+
+### CA10a. The intrinsic centre of a unitary fusion category
+
+Here C is an arbitrary unitary fusion category. The tube calculation
+uses the morphisms of C and its unitary tensor duality, so no choice of
+factor or realization is needed.
+
+Construct the tube algebra once, on
+`⊕_(i,j,k∈Irr(C)) Hom_C(i⊗k,k⊗j)`. For f in the (i,j;k)
+space and g in (j,h;l), define g*f by stacking f first, g second,
+then summing `(v†⊗1_h)(1_k⊗g)(f⊗1_l)(1_i⊗v)` over orthonormal
+isometric simple summands v:s→k⊗l; mismatched middle labels give
+zero. Include all associators. The unit is the sum of identity tubes;
+reflection with CA2's standard cups/caps defines the involution.
+Prove basis independence, associativity, the * laws and positivity of
+the weighted closure trace and its finite-dimensional regular norm.
+Pin the module convention to `H_z=Hom_C(Fz,⊕_c c)` with the annular
+left action. On t:i⊗k→k⊗j and h:Fz→i, insert the standard cup
+`1→k̄⊗k` to the left of Fz, move k past Fz by the inverse
+half-braiding, apply `1_k̄⊗h⊗1_k` then `1_k̄⊗t`, and close
+`k̄⊗k→1` with the standard cap, including the pivotal comparison.
+Prove the algebraic module comparison for the displayed multiplication.
+The action is contravariant in z, so the module category is identified
+with the opposite of the ordinary centre `Center C`. Compare this with
+right/dual module conventions. For unitary half-braidings, prove that
+reflection of a tube acts by the adjoint on the Hom-space Hilbert model.
+The abelian structure, Hom-finiteness and simple unit of the native
+`Center C` are Tau Ceti's `CategoryTheory.Center.instAbelian`,
+`CategoryTheory.Center.instFiniteDimensionalHom` and
+`CategoryTheory.Center.instSimpleUnit`, and its finite semisimplicity
+and finitely many simple classes are PivotalSpherical Layer 11, with
+`dim(Center C)=(dim C)²`; all are consumed here. Equip the simple tube
+modules with Hilbert-space ∗-representations of the finite-dimensional
+C*-algebra. Recover unitary half-braidings from those representations
+and prove every object of
+`Center C` isomorphic to one with unitary half-braiding. The full
+inclusion `Z†(C) → Center C` of CA6 is then an equivalence, and the
+unitary subcategory need not be replete (Galindo, arXiv:1209.2022v3,
+Remark 3.1, pp. 3–4). Write `Z(C)` for this unitary model `Z†(C)` in
+this layer. Construct its dagger, unitary associators and canonical
+spherical unitary dual functor, making Z(C) unitary fusion. Prove that the pivotal structure
+this dual functor induces (CA2a), transported to the right duals of
+`CategoryTheory.Center.rigidCategory`, which lie in Z†(C) by CA6, is the
+restriction of `CategoryTheory.Center.pivotalCategory` formed from the
+pivotal structure of C's canonical spherical unitary dual functor, so
+that dimensions in Z(C) are those of the underlying objects in C
+(`CategoryTheory.Center.leftDim_f`) and the structure is spherical
+(`CategoryTheory.Center.sphericalCategory`). Route: under that
+restriction every nonzero object has the positive dimension of its
+underlying object, so it is pseudounitary, and a unitary fusion category
+has exactly one pseudounitary pivotal structure (CA2a, through
+`TauCeti.SplitK0.eq_frobeniusPerronChar` and
+`TauCeti.PivotalCategory.eq_of_leftDim_eq_frobeniusPerronDim`).
+Develop the relative tube version for a fully faithful fusion inclusion
+C⊆E, proving Z_C(E) finite semisimple. The reversed braiding retains
+these dagger/duality structures.
+
+*Needs:* CA2a, CA6; PivotalSpherical Layer 11; Tau Ceti
+`CategoryTheory.Center.instAbelian`,
+`CategoryTheory.Center.instFiniteDimensionalHom`,
+`CategoryTheory.Center.instSimpleUnit`,
+`CategoryTheory.Center.rigidCategory`,
+`CategoryTheory.Center.pivotalCategory`,
+`CategoryTheory.Center.leftDim_f`,
+`CategoryTheory.Center.sphericalCategory`,
+`TauCeti.SplitK0.eq_frobeniusPerronChar` and
+`TauCeti.PivotalCategory.eq_of_leftDim_eq_frobeniusPerronDim`.
+
+### CA10b. Finite-depth real objects and anchored classification
+
 Let R be the hyperfinite II₁, II∞ or III₁ factor with separable
 predual, and fix a fully
 faithful unitary fusion subcategory C⊆Bim(R). A real object of C′
@@ -2251,50 +2325,6 @@ structured objects by invertible U∈C′ and unitary Y≃U⊗X⊗U⁻¹
 transporting the real structure through the tensor/duality coherence.
 Develop its equivalence relation, tensor-power and depth invariance.
 
-Construct the tube algebra once, on
-`⊕_(i,j,k∈Irr(C)) Hom_C(i⊗k,k⊗j)`. For f in the (i,j;k)
-space and g in (j,h;l), define g*f by stacking f first, g second,
-then summing `(v†⊗1_h)(1_k⊗g)(f⊗1_l)(1_i⊗v)` over orthonormal
-isometric simple summands v:s→k⊗l; mismatched middle labels give
-zero. Include all associators. The unit is the sum of identity tubes;
-reflection with CA2's standard cups/caps defines the involution.
-Prove basis independence, associativity, the * laws and positivity of
-the weighted closure trace and its finite-dimensional regular norm.
-Pin the module convention to `H_z=Hom_C(Fz,⊕_c c)` with the annular
-left action. On t:i⊗k→k⊗j and h:Fz→i, insert the standard cup
-`1→k̄⊗k` to the left of Fz, move k past Fz by the inverse
-half-braiding, apply `1_k̄⊗h⊗1_k` then `1_k̄⊗t`, and close
-`k̄⊗k→1` with the standard cap, including the pivotal comparison.
-Prove this respects the displayed tube multiplication and *. This
-action is contravariant in z, so its module category is identified
-with Z(C)^op; right/dual module conventions are compared explicitly.
-The abelian structure, Hom-finiteness and simple unit of the native
-`Center C` are Tau Ceti's `CategoryTheory.Center.instAbelian`,
-`CategoryTheory.Center.instFiniteDimensionalHom` and
-`CategoryTheory.Center.instSimpleUnit`, and its finite semisimplicity
-and finitely many simple classes are PivotalSpherical Layer 11, with
-`dim Z(C)=(dim C)²`; all are consumed here. Recover the unitary
-half-braiding from these simple modules, prove every object of
-`Center C` isomorphic to one with unitary half-braiding, so that the
-unitary centre Z†(C) is equivalent to `Center C`, and construct its
-dagger, unitary associators and canonical spherical unitary dual
-functor, making Z(C) unitary fusion. Prove that the pivotal structure
-this dual functor induces (CA2a), transported to the right duals of
-`CategoryTheory.Center.rigidCategory`, which lie in Z†(C) by CA6, is the
-restriction of `CategoryTheory.Center.pivotalCategory` formed from the
-pivotal structure of C's canonical spherical unitary dual functor, so
-that dimensions in Z(C) are those of the underlying objects in C
-(`CategoryTheory.Center.leftDim_f`) and the structure is spherical
-(`CategoryTheory.Center.sphericalCategory`). Route: under that
-restriction every nonzero object has the positive dimension of its
-underlying object, so it is pseudounitary, and a unitary fusion category
-has exactly one pseudounitary pivotal structure (CA2a, through
-`TauCeti.SplitK0.eq_frobeniusPerronChar` and
-`TauCeti.PivotalCategory.eq_of_leftDim_eq_frobeniusPerronDim`).
-Develop the relative tube version for a fully faithful fusion inclusion
-C⊆E, proving Z_C(E) finite semisimple. The reversed braiding retains
-these dagger/duality structures.
-
 Prove the finite-depth criterion equivalent to finiteness of the
 irreducible underlying Bim(R) classes among X^⊗n: one direction uses
 finite multiplicities of dualizable bimodules; for the converse form
@@ -2303,7 +2333,8 @@ objects and α(C), reorder words by X's half-braiding, and use the
 finite relative-center/tube theory to bound the lifts to C′. Infinite
 Hilbert multiplicities of a single simple do not meet dualizability.
 
-Use `Z(C)=Z†(C)=Z_C(C)` with its proved native Center comparison.
+Use the unitary model `Z(C)=Z†(C)=Z_C(C)` of CA10a, with the full
+inclusion into the native centre as its equivalence.
 Pin balanced-product conventions once: `A⊠_V B` takes braided
 central functors `Ψ:V^rev→Z†(A)` and `Φ:V→Z†(B)`. Its balancing
 isomorphism is
@@ -2370,6 +2401,8 @@ real structure. Prove the two constructions inverse on the stated
 classes. This is a bijection on structured-object classes, with the
 CA6 category equivalence supplying the required morphism comparisons.
 
+*Needs:* CA2a, CA6, CA9, CA10a.
+
 **Checks.**
 
 - The tube algebra of `Hilb_fd` is ℂ and `Z(Hilb_fd)=Hilb_fd`.
@@ -2407,16 +2440,37 @@ CA6 category equivalence supplying the required morphism comparisons.
   does not detect the twist, but the negative dimensions show that this
   structure is not the one induced by the unitary dual functor of Z(C).
 
-*Needs:* CA2a, CA6, CA9; PivotalSpherical Layer 11; Tau Ceti
-`CategoryTheory.Center.instAbelian`,
-`CategoryTheory.Center.instFiniteDimensionalHom`,
-`CategoryTheory.Center.instSimpleUnit`,
-`CategoryTheory.Center.rigidCategory`,
-`CategoryTheory.Center.pivotalCategory`,
-`CategoryTheory.Center.leftDim_f`,
-`CategoryTheory.Center.sphericalCategory`,
-`TauCeti.SplitK0.eq_frobeniusPerronChar` and
-`TauCeti.PivotalCategory.eq_of_leftDim_eq_frobeniusPerronDim`.
+### CA10c. Automatic unitarity of braidings
+
+For any unitary fusion category C and any given braiding c on C, prove
+`c_(S,X)† = c_(S,X)⁻¹` for every S and X. Galindo's article appeared in
+*Canadian Mathematical Bulletin* 57 (2014), 506–510. Theorem 3.2 and its
+corrected proof are on p. 4 of arXiv:1209.2022v3.
+
+Galindo uses the half-braiding `c_(−,X): S⊗X → X⊗S`. Use its inverse in
+Mathlib's `HalfBraiding` on X. By CA10a, take a centre isomorphism f from
+this object to a unitary representative on Y. In Galindo's orientation
+its half-braiding τ satisfies
+`(f⊗id_S)c_(S,X) = τ_(S,Y)(id_S⊗f)`. Naturality of the original braiding
+gives the same equation with `c_(S,Y)`; cancel `id_S⊗f` to identify τ
+with `c_(−,Y)`. Use the C*-algebra `End(X)` of CA1a and continuous
+functional calculus for the positive invertible `f†f` to obtain the
+unitary polar part `u = f(f†f)^(−1/2)`. Apply naturality of c to u to get
+`c_(S,X) = (u⊗id_S)† c_(S,Y) (id_S⊗u)`. This proves unitarity of the
+given component by composition and the dagger tensor law. Only the
+intrinsic equivalence for C from CA10a is used.
+
+*Needs:* CA1a, CA2a, CA6, CA10a; Mathlib `HalfBraiding`, `Center` and
+continuous functional calculus.
+
+**Checks.** In sVec the odd simple f has `c_(f,f) = −flip`, with unitary
+components on all simple pairs. In the category of finite-dimensional
+ℤ-graded Hilbert spaces with the usual tensor structure, set
+`c_(δ_a,δ_b) = 2^(ab) flip` and extend over the homogeneous summands.
+The unit equation uses `2^(0b) = 1`; the two hexagons use
+`2^((a+a′)b) = 2^(ab) 2^(a′b)` and
+`2^(a(b+b′)) = 2^(ab) 2^(ab′)`. On `δ_1⊗δ_1` the component has norm 2.
+This category has infinitely many simples.
 
 ### Examples
 
@@ -2425,11 +2479,13 @@ The Checks compute the tube algebras and centres `Z(−)` of `Hilb_fd`,
 on the unit object, the centralizer equivalence for `C=Hilb_fd`, and the
 dimensions of the simple objects of `Z(Hilb(ℤ/2))` and `Z(Hilb(S₃))`
 under the pivotal structure of the centre, with the twisted structure as
-a negative control.
+a negative control. They also test braiding unitarity in sVec and its
+failure with infinitely many simples in `Hilb(ℤ)`.
 
 ### Dependencies
 
-CA2a, CA6 and CA9; PivotalSpherical Layer 11; Tau Ceti
+CA1a, CA2a, CA6 and CA9; Mathlib `HalfBraiding`, `Center` and continuous
+functional calculus; PivotalSpherical Layer 11; Tau Ceti
 `CategoryTheory.Center.instAbelian`,
 `CategoryTheory.Center.instFiniteDimensionalHom`,
 `CategoryTheory.Center.instSimpleUnit`,
@@ -2742,6 +2798,11 @@ structure to the actions, modules and bimodules, and CA6 uses that twist.
 
 ## References
 
+- Galindo, *On braided and ribbon unitary fusion categories*, Canadian
+  Mathematical Bulletin 57 (2014), 506–510. Theorem 3.2 gives automatic
+  unitarity of every given braiding on a unitary fusion category. Use the
+  corrected centre proof on p. 4 of [arXiv:1209.2022v3](https://arxiv.org/abs/1209.2022v3)
+  (6 December 2024).
 - Jones–Penneys, [*Operator algebras in rigid C*-tensor categories*](https://arxiv.org/abs/1611.04620),
   §§2–5, Theorems 3.8 (p. 22), 3.20 (p. 27), 3.24 (p. 29), 4.18 (p. 35),
   4.28 (p. 39) and 5.15 (p. 51), for internal algebra/module comparisons,
