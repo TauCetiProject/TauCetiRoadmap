@@ -29,8 +29,10 @@ Not statable at the pins:
   ring;
 * the Whitehead torsion of a homotopy equivalence of finite CW complexes, simple homotopy
   equivalence and Whitehead's theorem (Layer 3), and Chapman's topological invariance
-  (Layer 4): these need the based cellular chain complex of the universal cover, which the pins
-  do not supply as a complex of free `ℤ[π]`-modules;
+  (Layer 4): these need the torsion of the first item, taken of the based cellular chain complex
+  of the universal cover over `ℤ[π]` (for a regular cover that complex is Tau Ceti's
+  `TauCeti.cellularChainComplexGroupRing`, with the bases
+  `TauCeti.cellularChainComplexGroupRingBasis`);
 * the s-cobordism theorem with its torsion hypothesis, the realization and classification of
   h-cobordisms and the duality formula (Layer 5), for the same reason. Only the two consequences
   above, whose hypotheses are on the Whitehead group of the fundamental group alone, are stated.

@@ -2,6 +2,7 @@ import Mathlib.RepresentationTheory.Semisimple
 import Mathlib.RepresentationTheory.Irreducible
 import Mathlib.RingTheory.HopfAlgebra.Primitive
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Mathlib.RingTheory.Coalgebra.GroupLike
 import Mathlib.RingTheory.Coalgebra.Hom
 import Mathlib.Algebra.Lie.TensorProduct
 import Mathlib.Algebra.Lie.Semisimple.Defs
@@ -89,23 +90,22 @@ theorem skewPrimitive_antipode {k : Type u} [Field k] {H : Type v}
   sorry
 
 /-- README 1.0; EGNO Exercise 5.5.7(ii): translation fixes the intended index order
-`(agb, ahb)`. The roadmap separately asks for the induced linear equivalence. -/
+`(agb, ahb)`. The grouplikes `a` and `b` need not be invertible; the roadmap separately asks for
+the induced linear equivalence when they are. -/
 theorem skewPrimitive_translate {k : Type u} [Field k] {H : Type v}
-    [Ring H] [Bialgebra k H] (a b : Hˣ) (g h x : H)
-    (ha : Coalgebra.comul (R := k) (a : H) = (a : H) ⊗ₜ[k] (a : H))
-    (hb : Coalgebra.comul (R := k) (b : H) = (b : H) ⊗ₜ[k] (b : H))
+    [Ring H] [Bialgebra k H] (a b g h x : H)
+    (ha : Coalgebra.comul (R := k) a = a ⊗ₜ[k] a)
+    (hb : Coalgebra.comul (R := k) b = b ⊗ₜ[k] b)
     (hx : Coalgebra.IsSkewPrimitiveElem k g h x) :
-    Coalgebra.IsSkewPrimitiveElem k ((a : H) * g * (b : H))
-      ((a : H) * h * (b : H)) ((a : H) * x * (b : H)) := by
+    Coalgebra.IsSkewPrimitiveElem k (a * g * b) (a * h * b) (a * x * b) := by
   sorry
 
 /-- README 1.0; the difference of two grouplikes is the corresponding trivial
 skew-primitive element. -/
 theorem skewPrimitive_difference {k : Type u} [Field k] {H : Type v}
-    [Ring H] [Bialgebra k H] (g h : Hˣ)
-    (hg : Coalgebra.comul (R := k) (g : H) = (g : H) ⊗ₜ[k] (g : H))
-    (hh : Coalgebra.comul (R := k) (h : H) = (h : H) ⊗ₜ[k] (h : H)) :
-    Coalgebra.IsSkewPrimitiveElem k (g : H) (h : H) ((g : H) - (h : H)) := by
+    [Ring H] [Bialgebra k H] (g h : H)
+    (hg : IsGroupLikeElem k g) (hh : IsGroupLikeElem k h) :
+    Coalgebra.IsSkewPrimitiveElem k g h (g - h) := by
   sorry
 
 end TauCetiRoadmap.CoalgebraFiltrationsAndChevalley

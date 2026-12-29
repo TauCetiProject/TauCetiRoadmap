@@ -274,6 +274,7 @@ body:
         - CubicalHierarchiesAndCombination
         - CurieWeissModel
         - CurvesOverFiniteFields
+        - CutPointsAndDendrites
         - CyclicCoverDescent
         - CyclotomicClassGroupsAndStickelberger
         - CyclotomicHeckeAlgebras
@@ -1094,6 +1095,7 @@ body:
         - RegretMinimizationAndEquilibria
         - RegularCellComplexes
         - RegularSplittingsAndMMatrices
+        - RegularSturmLiouvilleProblems
         - Regularity
         - RegularizationOfLinearIllPosedProblems
         - RelativeFarguesFontaine

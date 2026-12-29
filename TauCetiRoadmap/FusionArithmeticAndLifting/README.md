@@ -194,7 +194,7 @@ PresentationsOfMonoidalCategories §§0.1–0.2, 1.1–1.3, 3.1–3.3 and 5.1–
 
 ### From Mathlib, Tau Ceti, NonsymmetricTannakaReconstruction and HopfologicalAlgebra
 
-Use `WittVector`, discrete valuation rings, finite free modules and matrices. `TauCeti.isSolvable_of_card_eq_prime_pow_mul_prime_pow` supplies finite-group Burnside. NonsymmetricTannakaReconstruction §§1.3 and 2.1–2.4, with HopfologicalAlgebra §§1.1–1.4, supplies finite Hopf reconstruction for Layer 4.
+Use `WittVector`, discrete valuation rings, finite free modules and matrices, and, for §2.5, the Drinfeld centre `CategoryTheory.Center` and its forgetful functor `CategoryTheory.Center.forget`. `TauCeti.isSolvable_of_card_eq_prime_pow_mul_prime_pow` supplies finite-group Burnside. NonsymmetricTannakaReconstruction §§1.3 and 2.1–2.4, with HopfologicalAlgebra §§1.1–1.4, supplies finite Hopf reconstruction for Layer 4.
 
 ## References
 

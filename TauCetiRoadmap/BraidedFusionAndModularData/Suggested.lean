@@ -137,8 +137,9 @@ def ProjectivelyCentralize (X Y : C) : Prop :=
   ∃ c : ℂ, c ≠ 0 ∧
     (β_ X Y).hom ≫ (β_ Y X).hom = c • 𝟙 (X ⊗ Y)
 
-/-- The complex spherical instance of README 4.1 and EGNO Theorem 8.18.1,
-for the twist of the chosen spherical structure. No modularity hypothesis is added. -/
+/-- The complex spherical instance of README 4.1 and EGNO Corollary 8.18.2(i), which is deduced
+from Theorem 8.18.1, for the twist of the chosen spherical structure. No modularity hypothesis is
+added. -/
 theorem twist_pow_eq_one :
     ∃ N : ℕ, 0 < N ∧ ∀ i : SimpleClasses C, tMatrix C i i ^ N = 1 := by
   sorry

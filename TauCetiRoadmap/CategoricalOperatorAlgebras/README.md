@@ -57,7 +57,8 @@ factors R and S both of type II or both of type III₁, are intertwined by
 an invertible R–S correspondence; uniqueness can fail on a III_λ factor,
 0 < λ < 1.
 
-Neither Mathlib nor the rest of Tau Ceti has dagger, C*- or W*-categories.
+Tau Ceti has dagger, dagger monoidal and C*-categories; neither Mathlib
+nor Tau Ceti has W*-categories.
 The roadmap adds analytic structure to Mathlib's monoidal categories,
 bicategories and bimodules, and builds its unitary duality on the pivotal
 structures and grading group that Tau Ceti has from
@@ -680,9 +681,15 @@ CA1a and CA1b; Mathlib `MonoidalCategory`, `ExactPairing`, `HasRightDual`,
 listed in the supplier contracts, `TauCeti.balancedOfBraidedPivotal`, and
 the left-linear API `CategoryTheory.Functor.LeftLinear.comp`,
 `CategoryTheory.NatTrans.IsLeftLinear` and
-`CategoryTheory.ObjectProperty.fullSubcategoryMonoidalLeftAction`;
+`CategoryTheory.ObjectProperty.fullSubcategoryMonoidalLeftAction`, and,
+for CA2e, the C*-category and dagger monoidal declarations
+`CategoryTheory.ObjectProperty.instCStarCategoryFullSubcategory`,
+`CategoryTheory.End.isStrictlyPositive_self_comp_dagger_iff`,
+`TauCeti.CStarCategory.exists_split_iff`,
+`TauCeti.DaggerMonoidalCategory` and `TauCeti.DaggerTensorFunctor`;
 PivotalSpherical Layers 0–6 and 9, the Frobenius–Schur indicators of
-Layer 8 and the twist of Layer 10; Subfactors 5.1, 6.1–6.4 and 7.1–7.2.
+PivotalSpherical Layer 8 and the twist of PivotalSpherical Layer 10;
+Subfactors §§5.1, 6.1–6.4 and 7.1–7.2.
 
 ## CA3. Q-systems and their bicategorical completion
 
@@ -1239,8 +1246,8 @@ map is `ι_*−[X]`: here ι:J_X→B is the inclusion and `[X]` is
 through the linking algebra `K_B(X⊕B)` (Katsura, Definition 8.3, p. 17,
 and Theorem 8.6, p. 18). Route: the inclusion of B as a full corner of
 `K_B(X⊕B)` induces a K-isomorphism, for separable B and X by
-OperatorKTheory K2.3's Morita invariance and full-corner comparison, and
-in general by exhausting (B,X) by separable sub-pairs with K2.3's
+OperatorKTheory §2.3's Morita invariance and full-corner comparison, and
+in general by exhausting (B,X) by separable sub-pairs with §2.3's
 continuity (Katsura, Lemma B.2 and Proposition B.3, p. 23); hence every
 injective map onto a full hereditary subalgebra is a K-isomorphism
 (Proposition B.5, p. 24). So `φ₀:J_X→K(F(X)J_X)` is a K-isomorphism and
@@ -1315,7 +1322,7 @@ For an arbitrary graph, S(Λ,μ) is the closure of the directed union of
 the algebras of its finite edge-subgraphs on the same vertex set V, by
 the injectivity above; each of these is the direct sum of the algebra of
 a finite graph and `C₀` of the vertices meeting none of its edges, so
-OperatorKTheory K2.3's continuity over this directed system gives the
+OperatorKTheory §2.3's continuity over this directed system gives the
 isomorphism with no cardinality hypothesis.
 Define `a_μ(v)=Σ_w n(v,w)μ(w)`, a sum of positive terms with value in
 `[0,∞]`, infinite when v has infinite weighted degree, and

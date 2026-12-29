@@ -84,9 +84,10 @@ tree, and the effect of removing `r` edges, which can increase the spectral gap 
   Hamming space `Hamming fun _ : V ↦ Bool` in 3.1, and a weighted copy of it in 4.2.
 - **Library objects and copied definitions.** `Suggested.lean` imports the Tau Ceti modules that
   implement the objects listed under "From Tau Ceti" and states the headlines on them. A roadmap's
-  Lean file cannot import another's, so it repeats, byte for byte, the two definitions that Tau
-  Ceti does not have, `backwardMap` and `backwardCoalescenceTime` (CouplingFromThePast 1.1 and
-  2.1), which that roadmap owns.
+  Lean file cannot import another's, so it repeats, byte for byte, the two definitions
+  `backwardMap` and `backwardCoalescenceTime` (CouplingFromThePast 1.1 and 2.1), which that
+  roadmap owns; Tau Ceti has the first as `TauCeti.Probability.backwardMap`
+  (`TauCeti/Probability/MarkovChain/CouplingFromThePast/Composition.lean`) and not the second.
 - **Source.** `LPW` is the book of Levin and Peres listed under References, second edition, with
   its printed page numbers.
 

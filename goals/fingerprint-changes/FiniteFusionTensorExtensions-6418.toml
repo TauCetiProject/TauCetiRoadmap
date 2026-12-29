@@ -47,6 +47,30 @@ kind = "editorial"
 note = "Opening summary gains a sentence on the new Layer 4 and a notation line for the double left dual; this section's statement is unchanged."
 
 [[section]]
+key = "BraidedFusionAndModularData.1.3"
+from_fp = "b4509313e1f1"
+to_fp = "b35622307a09"
+fp_rule = 1
+kind = "editorial"
+note = "Opening summary gains a sentence on the new Layer 4 and a notation line for the double left dual; this section's statement, added on main by #9792, is unchanged."
+
+[[section]]
+key = "BraidedFusionAndModularData.1.4"
+from_fp = "d8e257b92a77"
+to_fp = "4edf3bf7202a"
+fp_rule = 1
+kind = "editorial"
+note = "Opening summary gains a sentence on the new Layer 4 and a notation line for the double left dual; this section's statement, added on main by #9792, is unchanged."
+
+[[section]]
+key = "BraidedFusionAndModularData.3.4"
+from_fp = "678cdd15921a"
+to_fp = "a2434669e5c2"
+fp_rule = 1
+kind = "editorial"
+note = "Opening summary gains a sentence on the new Layer 4 and a notation line for the double left dual; this section's statement, added on main by #9792, is unchanged."
+
+[[section]]
 key = "BraidedFusionAndModularData.Layer2"
 from_fp = "ca9789193275"
 to_fp = "d4985b5fb6e9"
@@ -256,80 +280,80 @@ note = "Algebraic integrality of abstract based-ring formal codegrees is now sup
 
 [[section]]
 key = "PivotalSpherical.Layer6"
-from_fp = "1477a8b4495a"
-to_fp = "75d25e37b63e"
+from_fp = "3d34e8eb688a"
+to_fp = "6f10da8ecf45"
 fp_rule = 1
 kind = "editorial"
 note = "The Dependencies line records that only the new braided paragraph of 6.8 uses Layer 10."
 
 [[section]]
 key = "PivotalSpherical.6.1"
-from_fp = "742962f12535"
-to_fp = "7ee9895049c8"
+from_fp = "4ca1eaa1232c"
+to_fp = "5e06a3dff24c"
 fp_rule = 1
 kind = "editorial"
 note = "The Layer 6 Dependencies line records that only the new braided paragraph of 6.8 uses Layer 10; this section's statement is unchanged."
 
 [[section]]
 key = "PivotalSpherical.6.2"
-from_fp = "fec393722650"
-to_fp = "050b6d0a20bc"
+from_fp = "9d148e71dbaf"
+to_fp = "01c61518831c"
 fp_rule = 1
 kind = "editorial"
 note = "The Layer 6 Dependencies line records that only the new braided paragraph of 6.8 uses Layer 10; this section's statement is unchanged."
 
 [[section]]
 key = "PivotalSpherical.6.3"
-from_fp = "029e63f80d2e"
-to_fp = "e8a4b5ad4d80"
+from_fp = "e3e2299fb30d"
+to_fp = "6fbc0d9ef8b1"
 fp_rule = 1
 kind = "editorial"
 note = "The Layer 6 Dependencies line records that only the new braided paragraph of 6.8 uses Layer 10; this section's statement is unchanged."
 
 [[section]]
 key = "PivotalSpherical.6.4"
-from_fp = "02315a9879f7"
-to_fp = "4886b402c80d"
+from_fp = "f89d806edaa3"
+to_fp = "e3e0ecbdb814"
 fp_rule = 1
 kind = "editorial"
 note = "The Layer 6 Dependencies line records that only the new braided paragraph of 6.8 uses Layer 10; this section's statement is unchanged."
 
 [[section]]
 key = "PivotalSpherical.6.5"
-from_fp = "0ec7ac76f80b"
-to_fp = "83029dd7566a"
+from_fp = "9363b2c2c30f"
+to_fp = "3ac87917f3bd"
 fp_rule = 1
 kind = "editorial"
 note = "The Layer 6 Dependencies line records that only the new braided paragraph of 6.8 uses Layer 10; this section's statement is unchanged."
 
 [[section]]
 key = "PivotalSpherical.6.6"
-from_fp = "4314ccefefe1"
-to_fp = "a8ce00dd1d3c"
+from_fp = "6fb283499d14"
+to_fp = "8b295dbe31ff"
 fp_rule = 1
 kind = "editorial"
 note = "The Layer 6 Dependencies line records that only the new braided paragraph of 6.8 uses Layer 10; this section's statement is unchanged."
 
 [[section]]
 key = "PivotalSpherical.6.7"
-from_fp = "2cbeae512e67"
-to_fp = "4685719d1da0"
+from_fp = "dfa31728cdea"
+to_fp = "ecb95975889f"
 fp_rule = 1
 kind = "editorial"
 note = "The Layer 6 Dependencies line records that only the new braided paragraph of 6.8 uses Layer 10; this section's statement is unchanged."
 
 [[section]]
 key = "PivotalSpherical.6.8"
-from_fp = "a0fb8946f363"
-to_fp = "f2e59d5d9052"
+from_fp = "cfe867436167"
+to_fp = "f76c06ac7ef5"
 fp_rule = 1
 kind = "strengthened"
 note = "Adds the braided paragraph: the braiding on the pivotalization, its hexagons, the faithful braided forgetful functor and the ribbon twist from 10.1."
 
 [[section]]
 key = "PivotalSpherical.6.9"
-from_fp = "da68a84019f6"
-to_fp = "c6aee207e45d"
+from_fp = "e44faa5aa4b4"
+to_fp = "0ce31f88829d"
 fp_rule = 1
 kind = "editorial"
 note = "The Layer 6 Dependencies line records that only the new braided paragraph of 6.8 uses Layer 10; this section's statement is unchanged."
