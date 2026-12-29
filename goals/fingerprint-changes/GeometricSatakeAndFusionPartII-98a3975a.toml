@@ -1,7 +1,7 @@
 [[section]]
 key = "GeometricSatakeAndFusionPartII.6.5"
 from_fp = "b789fb37668c"
-to_fp = "a00256eeb9d0"
+to_fp = "f1b4fb5409bb"
 fp_rule = 1
 kind = "strengthened"
-note = "The Drinfeld model in the statement now carries the rank condition on the graded pieces: after the unramified base change each of the n pieces of the quotient has rank 1. The earlier definition, by all linear quotients of total rank n, gives for n at least 3 a functor that is not flat and is not the model whose flatness the section proves, so the comparison was stated for the wrong object. The flat-model paragraph says how the Drinfeld function gives this model, and a check records the excluded point for n = 3."
+note = "M_Dr in the statement now carries the rank condition (R_r): each of the n graded pieces has rank 1 after unramified base change. Total rank n alone gives for n>=3 a non-flat functor, not the model whose flatness is proved, so the old comparison was false. The SW p. 204 remark is a citation note."
