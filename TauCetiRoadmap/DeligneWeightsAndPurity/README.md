@@ -979,13 +979,28 @@ Proceed in six steps.
 
 (Sources: [Lau](#references), §4, Proposition (4.3.2.1) and its proof, pp. 206–207; [KatzW](#references), Lecture I, first reductions in the proof of the target theorem, manuscript pp. 9–12.)
 
+### 4.8. Weil's theorems in the arithmetic normalisation
+
+Let `X₀` be smooth and projective of pure dimension `d` over a finite field `k` with `q` elements, `Ω` an algebraically closed field containing `k`, `ℓ` a prime invertible in `k`, `X = X₀ ⊗_k Ω`, and `g : X → X` the base change of the identity of `X₀` along `Spec τ`, where `τ(a) = a^q` is the arithmetic Frobenius of `Ω`. Then `Σ_i (−1)^i tr(g^* | Hⁱ(X, ℚ_ℓ)) = #X₀(k)/q^d`, and every eigenvalue of `g^*` on `Hⁱ(X, ℚ_ℓ)` is algebraic with every complex conjugate of absolute value `q^(−i/2)`.
+
+Prove it from §4.3. The cohomology of `X₀` over the algebraic closure `k̄` of `k` in `Ω` maps isomorphically onto that of `X`, compatibly with `g^*`, by invariance under extension of separably closed fields (EtaleCohomologyFoundations §F.2.2), so take `Ω = k̄`. Let `Φ` be the `k̄`-linear `q`-power Frobenius of `X`. Then `g ∘ Φ = Φ ∘ g` is the absolute `q`-power Frobenius of `X`, which acts as the identity on cohomology (EtaleCohomologyFoundations §§F.10.2 and F.10.2b), so `g^*` is the inverse of the geometric Frobenius `Φ^*`. By §4.3 its eigenvalues on `Hⁱ` are the inverses of Weil `q`-numbers of weight `i`. Cup product followed by the trace `H^(2d)(X, ℚ_ℓ) → ℚ_ℓ(−d)` of the purity isomorphism is a perfect pairing `⟨ , ⟩` of `Hⁱ` with `H^(2d−i)` (Poincaré duality, EtaleCohomologyFoundations §§F.5 and F.6); `H^(2d)` itself is one line `ℚ_ℓ(−d)` for each connected component of `X`, not a single line. The trace commutes with base change (EtaleCohomologyFoundations §F.6), so it carries `g^*` on `H^(2d)` to the action of `τ` on `ℚ_ℓ(−d)`, multiplication by `q^(−d)`; as `g^*` respects cup products and `(g^*)^(−1) = Φ^*`, `⟨g^*a, b⟩ = q^(−d)·⟨a, Φ^*b⟩` for `a` in `Hⁱ` and `b` in `H^(2d−i)`. So `g^*` on `Hⁱ` is the transpose of `q^(−d)·Φ^*` on `H^(2d−i)`, and `tr(g^* | Hⁱ) = q^(−d)·tr(Φ^* | H^(2d−i))`. Summing with signs, the alternating trace of `g^*` is `q^(−d)` times that of `Φ^*`, which is `#X₀(k)` by the trace formula (InverseGaloisAndArithmeticFundamentalGroups §IG.0.T3).
+
+#### Checks
+- For `X₀ = ℙ¹_k`, `g^*` is `1` on `H⁰` and `1/q` on `H² = ℚ_ℓ(−1)`, and the alternating trace is `1 + 1/q = #ℙ¹(k)/q`. With the geometric Frobenius `Φ^*` in place of `g^*` it would be `1 + q = #ℙ¹(k)`, not divided by `q^d`.
+
+- For an elliptic curve `E₀` over `𝔽_p` with `#E₀(𝔽_p) = p + 1 − a` and Weil numbers `α`, `β`, the eigenvalues of `g^*` on `H¹` are `1/α`, `1/β`, of absolute value `p^(−1/2)`, and `1 − (1/α + 1/β) + 1/p = (p + 1 − a)/p`.
+
+- No connectedness is assumed, and the top cohomology need not be a line. For `X₀ = Spec 𝔽₄` over `k = 𝔽₂` (`d = 0`), `X` is two points, `H⁰(X, ℚ_ℓ) = ℚ_ℓ²`, and `g^*` exchanges the two factors, so the alternating trace is `0 = #X₀(𝔽₂)`; a single line on which `g^*` is `q^(−d) = 1` would give `1`. For `X₀ = ℙ¹_k ⊔ ℙ¹_k`, `H² = ℚ_ℓ(−1)²` and the alternating trace of `g^*` is `2 + 2/q = #X₀(k)/q`.
+
+*Needs:* §§0.16 and 4.3; EtaleCohomologyFoundations §§F.2.2, F.4.5, F.5, F.6, F.10.2 and F.10.2b; InverseGaloisAndArithmeticFundamentalGroups §IG.0.T3.
+
 ### Examples
 
 For `ℙ²`, `H²` is the line `ℚ_ℓ(−1)` with Frobenius `q` and weight `2`, and `H¹ = H³ = 0` (§4.3). On the line, the Kummer sheaf `ℒ_χ` of weight `0` has the partner `ℒ_{χ⁻¹} ⊗ G(χ, ψ)` of weight `1`; the boundary line `ℱ_∞` in the Jacobi example of §4.6 has weight `0`, below the bound `1` (§§4.5–4.6).
 
 ### Dependencies
 
-DWP.0, DWP.2 and §§5.3, 5.7, 5.9–5.10, 5.20 of DWP.5; FourierDeligneTransform §§3.4, 4.1–4.2, 5.2, 5.5–5.6; EtaleCohomologyFoundations §§F.0–F.6, F.10.1–F.10.5; AlgebraicCurves Layer `12`; §§7.1, 7.12 and 7.15 for §4.3; §§1.10 and 7.10 for the applications of §4.4.
+DWP.0, DWP.2 and §§5.3, 5.7, 5.9–5.10, 5.20 of DWP.5; FourierDeligneTransform §§3.4, 4.1–4.2, 5.2, 5.5–5.6; EtaleCohomologyFoundations §§F.0–F.6, F.10.1–F.10.5; AlgebraicCurves Layer `12`; §§7.1, 7.12 and 7.15 for §4.3; §§1.10 and 7.10 for the applications of §4.4. §4.3 and InverseGaloisAndArithmeticFundamentalGroups §IG.0.T3 for §4.8.
 
 ## Layer DWP.5: Weil coefficients, local monodromy and analytic bounds
 
