@@ -1,0 +1,41 @@
+<!--tauceti-status:v1 {"roadmap":"HilbertTransformOnTheLine","to_sha":"aa5dd2c1ea44a2807f18a11e6cd3bf0d4290318c","ts":"2026-12-28T10:20:19Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"affine and parity rules (1.2); weak type (1,1) of H^* and a.e. existence on L¹ (1.3); the bridge H f = rieszTransform f a.e. on L² (1.4)","state":"partial"},{"id":"Layer 2","remaining":"conjugate Poisson integrals vs truncations (Lᵖ and a.e.), boundary values, the semigroup law Q_y ∗ P_s = Q_{y+s}, Q_y ∗ Q_s = −P_{y+s}","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","remaining":"the TFAE for conjugate pairs in L², the Cayley eigenfunctions φ_n with their Hilbert basis and multiplicity","state":"partial"},{"id":"Layer 5","remaining":"uniqueness under translations and dilations, H(f ∗ h) = (H f) ∗ h, Tricomi's and Cotlar's identities; Bedrosian for the principal value","state":"partial"}],"readme_sha":"6a0f428f40fc8d3db8aad9e3ce125a610f30849937bc8edd337fd49322b44d87","roadmap":"HilbertTransformOnTheLine","to_sha":"aa5dd2c1ea44a2807f18a11e6cd3bf0d4290318c"}-->
+# Status: HilbertTransformOnTheLine
+
+This file documents the status of the HilbertTransformOnTheLine roadmap up until `aa5dd2c` (2026-12-28T10:20:19Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The principal value now exists: section 1.1 is done, with truncations, maximal truncation and existence at Hölder points. Layers 2, 4 and 5 each have their first headline results: the conjugate Poisson kernel and its Fourier transform, the spectrum `{i, −i}`, the moment formula and Bedrosian's theorem. The affine rules, the maximal-truncation bounds and the bridge to the `L²` operator (1.2–1.4) are open, and Layer 3 (Pichorides, Kober, the distribution of `H 1_E`) has not begun.
+
+### Named results
+
+- **Existence of the principal value at Hölder points**: if `f ∈ Lᵖ`, `1 ≤ p < ∞`, is Hölder continuous near `x`, then `H f (x)` exists and equals `π⁻¹ ∫_0^∞ (f(x − t) − f(x + t))/t dt`. In particular it exists everywhere for Schwartz functions ([`hasHilbertTransformAt_of_holderOnWith`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/RieszTransform/Hilbert/Pointwise/Holder.html#TauCeti.hasHilbertTransformAt_of_holderOnWith)).
+- **The spectrum of the Hilbert transform**: on `L²(ℝ)` it is `{i, −i}`, and both values are eigenvalues. The eigenspaces are the functions without positive frequencies and those without negative ones ([`spectrum_rieszTransform_real`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/RieszTransform/Hilbert/Spectrum.html#TauCeti.spectrum_rieszTransform_real)).
+- **Bedrosian's theorem**: if `𝓕 f` vanishes on `|ξ| > a` and `𝓕 g` on `|ξ| < a`, then `H(f g) = f · H g` almost everywhere. It is stated for the `L²` multiplier, not yet for the principal value ([`rieszTransform_mul_of_fourier_support`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/RieszTransform/Hilbert/Bedrosian.html#MeasureTheory.MemLp.rieszTransform_mul_of_fourier_support)).
+- **The moment formula**: `H(tⁿ f)(x) = xⁿ H f(x) − π⁻¹ Σ_{k<n} xᵏ ∫ t^{n−1−k} f`, pointwise, wherever `H f (x)` exists (King (4.111), (4.113)) ([`HasHilbertTransformAt.pow_mul`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/RieszTransform/Hilbert/Pointwise/Moment.html#TauCeti.HasHilbertTransformAt.pow_mul)).
+- **The Fourier transform of the conjugate Poisson kernel**: `𝓕 Q_y = −i sign ξ e^{−2πy|ξ|}`. It is proved directly, without the bridge 1.4 the README's route assumed ([`fourier_conjugatePoissonKernel`](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/UpperHalfPlane/Poisson/Conjugate.html#TauCeti.fourier_conjugatePoissonKernel)).
+
+### Notable definitions and infrastructure
+
+- **The principal-value transform and its maximal truncation.** [`hilbertTransform`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/RieszTransform/Hilbert/Pointwise/Basic.html#TauCeti.hilbertTransform) is defined through [`HasHilbertTransformAt`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/RieszTransform/Hilbert/Pointwise/Basic.html#TauCeti.HasHilbertTransformAt). [`maximalHilbertTransform`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/RieszTransform/Hilbert/Pointwise/Basic.html#TauCeti.maximalHilbertTransform) takes values in `[0, ∞]` and dominates every truncation.
+- **One cutoff or two.** [`hasHilbertTransformAt_iff_tendsto_integral_hilbertKernel`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/RieszTransform/Hilbert/Pointwise/DoubleTruncation.html#TauCeti.hasHilbertTransformAt_iff_tendsto_integral_hilbertKernel) matches the single truncation here with the annular truncations of HilbertTransformAndLittlewoodPaleyTheory. That roadmap already has [almost-everywhere principal values on `Lᵖ`, `1 < p < ∞`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/RieszTransform/Hilbert/Annular/AlmostEverywhere.html#TauCeti.ae_exists_tendsto_integral_hilbertKernel), so this is the link 1.3 and 1.4 need.
+- **The conjugate Poisson kernel** [`conjugatePoissonKernel`](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/UpperHalfPlane/Poisson/Conjugate.html#TauCeti.conjugatePoissonKernel). With the `L²` convolution theorems ([`convolution_eq_integral_fourier_mul_fourier`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/LpSpace/Convolution.html#MeasureTheory.MemLp.convolution_eq_integral_fourier_mul_fourier)) it supplies what the semigroup law needs.
+
+### Roadmap coverage
+
+- **Layer 1: partial.** 1.1 is done: truncations, absolute convergence on `Lᵖ`, Hölder points and Schwartz functions. 1.2 is open, since the index has no affine change-of-variable rule and no even or odd folding. So are the weak type `(1, 1)` bound for `H^*` and almost-everywhere existence on `L¹` (1.3), and the bridge `H f = R f` (1.4).
+- **Layer 2: partial.** Done: the kernel, the imaginary part of the Cauchy integral, `𝓕 Q_y` and the `L²` convolution theorems. `H P_y = Q_y` is also in the index, as [`hasHilbertTransformAt_div_sq_add_sq`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/RieszTransform/Hilbert/Pointwise/ElementaryPairs.html#TauCeti.hasHilbertTransformAt_div_sq_add_sq). Open: the limits of the conjugate Poisson integrals against the truncations, boundary values, and the semigroup law.
+- **Layer 3: untouched.** The index has nothing for Pichorides' constant, duality and inversion, the distribution of `H 1_E` or Kober's theorem.
+- **Layers 4 and 5: partial.** In Layer 4 the spectrum is done. The conjugate-pair equivalences and the Cayley eigenbasis are open; only the Cauchy-kernel pair `H (t − z)⁻¹ = i sign(Im z) (t − z)⁻¹` is in the index. In Layer 5 the moment formula and Bedrosian's theorem (for the multiplier) are done. Open: uniqueness under translations and dilations, `H(f ∗ h) = (H f) ∗ h`, Tricomi's identity, and Cotlar's identity on the line.
+
+## The frontier
+
+- **The semigroup law (2.1).** `Q_y ∗ P_s = Q_{y+s}` and `Q_y ∗ Q_s = −P_{y+s}`. Both inputs are now in place: `𝓕 Q_y` and the `L²` convolution theorem.
+- **Affine rules and parity (1.2).** The translation, dilation and reflection rule and the even and odd folding formulas: changes of variable in the truncated integral, with no outside prerequisite.
+- **The bridge to the `L²` operator (1.4).** `H f = TauCeti.rieszTransform ℂ 1 f` almost everywhere on `L²`. The one-or-two-cutoff link and the `Lᵖ` principal values on the HilbertTransformAndLittlewoodPaleyTheory side exist. What remains is identifying the limit with the multiplier, after which the spectrum and Bedrosian's theorem become statements about `hilbertTransform`.
+- **The maximal truncation on `L¹` (1.3).** The weak type `(1, 1)` bound and almost-everywhere existence for integrable `f`. The Calderón–Zygmund decomposition is in the tree, but Cotlar's inequality on the line (RealVariableHarmonicAnalysis §8.1) was not found; only its periodic form is there.
+- **Pichorides' power pairs (3.1).** Define `pichoridesConstant` and compute `H |t|^{−a}` by Beta integrals. This needs 1.2 to reduce to `x = ±1`.

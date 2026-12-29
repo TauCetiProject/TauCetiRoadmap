@@ -1,36 +1,57 @@
-<!--tauceti-status:v1 {"roadmap":"EllipticCurveModularityImaginaryQuadraticPartII","to_sha":"36c3a6a1a733119b5df3dc6028e26d69ecca6a8c","ts":"2026-12-14T11:04:43Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"Theorem 2.1, the auxiliary curve A_t modular over K when ζ₅ ∉ K, then Theorems 2.2–2.5","state":"untouched"},{"id":"Layer 3","remaining":"§3.1 vanishing of ad⁰ invariants for SL(2, k) with 2 invertible; §3.2 restriction of H¹(SL(2, 𝔽₅), ad⁰) to an order-five unipotent","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"}],"readme_sha":"e721a7d9a7e081cfcdb9d8a4f40724172f3103a0dab3932ce8037a1c42a4382c","roadmap":"EllipticCurveModularityImaginaryQuadraticPartII","to_sha":"36c3a6a1a733119b5df3dc6028e26d69ecca6a8c"}-->
+<!--tauceti-status:v1 {"roadmap":"EllipticCurveModularityImaginaryQuadraticPartII","to_sha":"4cd3b42a25e85719b5cd4cc31e3d3e82a40dfc91","ts":"2026-12-23T19:49:16Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"Theorem 2.1, the auxiliary curve A_t modular over K when ζ₅ ∉ K, then Theorems 2.2–2.5","state":"untouched"},{"id":"Layer 3","remaining":"§3.3 protection on G_{F_v}; §3.4 reduction to the tame quotient, equivalences (i)–(iii), R ≅ O⟦x₁,x₂,x₃⟧; §3.5 tangent line","state":"partial"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"}],"readme_sha":"e721a7d9a7e081cfcdb9d8a4f40724172f3103a0dab3932ce8037a1c42a4382c","roadmap":"EllipticCurveModularityImaginaryQuadraticPartII","to_sha":"4cd3b42a25e85719b5cd4cc31e3d3e82a40dfc91"}-->
 # Status: EllipticCurveModularityImaginaryQuadraticPartII
 
-This file documents the status of the EllipticCurveModularityImaginaryQuadraticPartII roadmap up until `36c3a6a` (2026-12-14T11:04:43Z). There may have been subsequent updates.
+This file documents the status of the EllipticCurveModularityImaginaryQuadraticPartII roadmap up until `4cd3b42` (2026-12-23T19:49:16Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Layer 1 is done. Theorem 1.1 shows that cyclotomic extensions of CM fields are CM, and so are their totally complex subfields. Theorem 1.2 descends both residual hypotheses, decomposed genericity and absolute irreducibility, along a finite extension. Both parts of 1.2 are stated for Galois groups of field extensions, not for a continuous `r̄` on `G_K`. Nothing has landed for Layers 2–8, so neither main theorem has begun.
+**At a glance.** Layer 1 is done. Layer 3 is partial: §§3.1–3.2 are proved, and the deformation problem of §3.4 exists in the language of the tame presentation. §3.3 is only partly there and §3.5 has not begun. Layers 2 and 4–8 are untouched, so neither main theorem has begun.
 
 ### Named results
 
-- **Cyclotomic extensions of CM fields are CM** — if `K` is CM and `L/K` is cyclotomic for any set of orders of roots of unity, then `L` is CM. This is Theorem 1.1(a), which makes `F = K(μ₃ₚ)` CM in Layers 2 and 8 ([`NumberField.IsCMField.of_isCyclotomicExtension`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/CMField/Extension.html#NumberField.IsCMField.of_isCyclotomicExtension)).
-- **Totally complex subfields of CM fields are CM** — a totally complex field embedded in a CM field is CM. An instance makes every intermediate field of a CM field over a totally complex base CM, which is Theorem 1.1(b) ([`NumberField.IsCMField.of_algebra`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/CMField/Extension.html#NumberField.IsCMField.of_algebra), [`IntermediateField.isCMField`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/CMField/Extension.html#IntermediateField.isCMField)).
-- **Descent of decomposed-generic primes** — for number fields `K ⊆ F ⊆ L` with `L/K` Galois, a prime that is decomposed generic for the restriction of a representation of `Gal(L/K)` to `Gal(L/F)` is decomposed generic for the representation itself. This is Theorem 1.2(a), and there are variants for representation-level genericity and for `F` outside `L` ([`MonoidHom.IsDecomposedGenericPrime.of_comp_restrictScalarsHom`](https://taucetiproject.org/docs/TauCeti/NumberTheory/GaloisRepresentation/Genericity/Restriction.html#MonoidHom.IsDecomposedGenericPrime.of_comp_restrictScalarsHom)).
-- **Descent of absolute irreducibility** — for `M/K` Galois, an intermediate field `F` and a set `S ⊆ M`, absolute irreducibility on the subgroup fixing `F(S)` implies it on the subgroup fixing `K(S)`. With `S = {ζ_ℓ}` this is Theorem 1.2(b) ([`Representation.IsAbsolutelyIrreducible.of_comp_fixingSubgroup_restrictScalars_adjoin`](https://taucetiproject.org/docs/TauCeti/NumberTheory/GaloisRepresentation/Irreducibility/Restriction.html#Representation.IsAbsolutelyIrreducible.of_comp_fixingSubgroup_restrictScalars_adjoin)).
+- **Cyclotomic extensions of CM fields are CM** — if `K` is CM and `L/K` is cyclotomic, then `L` is CM. With its companion for totally complex subfields, this is Theorem 1.1 ([`NumberField.IsCMField.of_isCyclotomicExtension`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/CMField/Extension.html#NumberField.IsCMField.of_isCyclotomicExtension)).
+- **Descent of the residual hypotheses** — decomposed genericity and absolute irreducibility both pass down a finite extension. This is Theorem 1.2, stated for Galois groups of finite extensions rather than for a continuous `r̄` on `G_K` ([`MonoidHom.IsDecomposedGenericPrime.of_comp_restrictScalarsHom`](https://taucetiproject.org/docs/TauCeti/NumberTheory/GaloisRepresentation/Genericity/Restriction.html#MonoidHom.IsDecomposedGenericPrime.of_comp_restrictScalarsHom), [`Representation.IsAbsolutelyIrreducible.of_comp_fixingSubgroup_restrictScalars_adjoin`](https://taucetiproject.org/docs/TauCeti/NumberTheory/GaloisRepresentation/Irreducibility/Restriction.html#Representation.IsAbsolutelyIrreducible.of_comp_fixingSubgroup_restrictScalars_adjoin)).
+- **No invariants in the trace-zero adjoint of `SL₂`** — `H⁰(SL(2, A), ad⁰) = 0` whenever `2` is a non-zero-divisor of `A`. This covers `𝔽₅` and is §3.1, with the centre acting trivially ([`TauCeti.subsingleton_H0_adZeroRepresentation_toGL`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/OfGL/SpecialLinear.html#TauCeti.subsingleton_H0_adZeroRepresentation_toGL)).
+- **The exceptional class of `SL₂(𝔽₅)` is seen by a unipotent subgroup** — restriction to any subgroup of order five is a bijection on `H¹` of `ad⁰`, over any commutative `𝔽₅`-algebra. This is §3.2, the input that Layer 4.1 needs ([`TauCeti.SLTwoZModFive.map_subtype_bijective_of_natCard_eq_five`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/GroupCohomology/SpecialLinearGroup/Five.html#TauCeti.SLTwoZModFive.map_subtype_bijective_of_natCard_eq_five)).
+- **Three free coordinates for unipotently ramified lifts** — for a residual representation of the tame Iwasawa group in normal form, the lifts with `(ρ(τ) − 1)² = 0` and determinant `χ` correspond to triples in the maximal ideal, naturally in `A`. They satisfy `q (tr ρ(σ))² = (1 + q)² χ(σ)`. This is the computational core of §3.4 ([`TauCeti.Deformation.unipotentInertiaEquiv`](https://taucetiproject.org/docs/TauCeti/NumberTheory/GaloisRepresentation/UnipotentInertia.html#TauCeti.Deformation.unipotentInertiaEquiv)).
 
 ### Notable definitions and infrastructure
 
-- **The totally-real-or-CM criterion** — a field embedded in a totally real or CM field is itself totally real or CM, and the same holds for cyclotomic extensions. This is the MordellLawrenceVenkatesh §1.3 criterion from the README, and both CM results above follow from it by ruling out the totally real case ([`TauCeti.NumberField.isTotallyReal_or_isCMField_of_algebra`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/CMField/Extension.html#TauCeti.NumberField.isTotallyReal_or_isCMField_of_algebra)).
-- **Invariance of genericity under inflation** — a prime is decomposed generic for `r` on `Gal(L/K)` exactly when it is decomposed generic for the inflation of `r` to a larger `Gal(M/K)`. Together with the facts that complete splitting passes up towers and inertia restricts onto inertia, this moves genericity between finite levels ([`MonoidHom.isDecomposedGenericPrime_comp_restrictNormalHom_iff`](https://taucetiproject.org/docs/TauCeti/NumberTheory/GaloisRepresentation/Genericity/Restriction.html#MonoidHom.isDecomposedGenericPrime_comp_restrictNormalHom_iff)).
-- **Absolute irreducibility under restriction** — if the restriction along a monoid homomorphism is absolutely irreducible, so is the original representation. Precomposition with a surjection preserves and reflects the property. These are general facts that Layer 2 can reuse when it changes groups ([`Representation.IsAbsolutelyIrreducible.of_comp`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Irreducible/Absolute/Restriction.html#Representation.IsAbsolutelyIrreducible.of_comp)).
+- **The unipotent-inertia deformation problem** — the lifts satisfying it form a deformation problem on the Iwasawa group `⟨σ, τ | στσ⁻¹ = τ^q⟩`, and that problem is unobstructed along surjections. Layers 4–5 impose it at protected places ([`TauCeti.Deformation.unipotentInertiaProblem`](https://taucetiproject.org/docs/TauCeti/NumberTheory/GaloisRepresentation/UnipotentInertia.html#TauCeti.Deformation.unipotentInertiaProblem)).
+- **Power series as a corepresenting object** — `Λ⟦X_i⟧` in finitely many variables is a complete local `Λ`-algebra that corepresents families of elements of `𝔪_A`. With the three coordinates above, this is what identifies the framed ring with `O⟦x₁, x₂, x₃⟧` ([`TauCeti.Deformation.mvPowerSeriesCorepresentableBy`](https://taucetiproject.org/docs/TauCeti/RingTheory/Deformation/PowerSeries.html#TauCeti.Deformation.mvPowerSeriesCorepresentableBy)).
 
 ### Roadmap coverage
 
-Layer 1 is done. Both parts of Theorem 1.1 are proved, and both parts of Theorem 1.2 are proved in the form the library's definitions take. Decomposed genericity is defined for representations of a finite Galois group `Gal(L/F)`, and the irreducibility descent is stated for subgroups of `Gal(M/K)`. Layers 2–8 are untouched: the switch over an arbitrary CM field, finite-group and local cohomology at a protected place, global cohomology and Taylor–Wiles primes, protected patching, the lifting theorem at five, the protected auxiliary curve and the headline. A search of the tree index found nothing that realises any of their milestones.
+Layer 1 is done.
+
+Layer 3 is partial:
+
+- §§3.1 and 3.2 are done.
+- §3.3: only the Frobenius normal form is there, given `ρ̄(τ) = U`. There is no definition of a protected `ρ̄` on `G_{F_v}`. Nothing shows that its inertia factors through the tame quotient with `ρ̄(τ) = U` in some basis, and nothing proves stability under restriction, twist and duality.
+- §3.4: the problem, its coordinates, unobstructedness and the trace relation are there. Not found:
+  - the reduction from `G_{F_v}`;
+  - the equivalence with characteristic polynomial `(X − 1)²` and with minimal ramification;
+  - the explicit identification with `O⟦x₁, x₂, x₃⟧`.
+- §3.5: nothing found.
+
+Layers 2 and 4–8 are untouched. A search of the tree index found nothing for any of these:
+
+- Theorem 2.1 or the CM-field switch;
+- exceptional classes ramifying at protected places, or Taylor–Wiles primes;
+- protected patching or the lifting theorem at five;
+- the `I₃` degeneration or protected auxiliary curves;
+- the headline.
+
+A general lemma that inertia acts unipotently on the Tate module of a Tate curve exists, a supplier for §7.3 rather than §7.3 itself.
 
 ## The frontier
 
-- **Theorem 2.1, the auxiliary curve made modular over `K`** — when `ζ₅ ∉ K`, prove that `A_t` is modular over `K` and that its base change to `F` is cuspidal. Layer 1 now supplies all of its local inputs. Consumers will need to pass from a continuous `r̄` with finite image to the finite-level forms of Theorem 1.2. The remaining prerequisites are the parent roadmap's §§4.2, 5.3, 7.4 and 0.3 and PotentialAutomorphyInfrastructure §2.3.
-- **Layer 3.1–3.2, the exceptional class of `SL₂(𝔽₅)`** — this does not depend on Layers 1–2. Prove that `ad⁰` of `SL(2, k)` has no invariants when `2` is invertible, and that restriction from `H¹(SL(2, 𝔽₅), ad⁰)` to an order-five unipotent subgroup is bijective. A general [trace-zero adjoint representation](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/OfGL.html#TauCeti.adZeroRepresentation) exists, but neither statement was found. The inputs are ArithmeticGaloisRepresentations §§7.2, 7.7 and 7.9.
-- **Theorem 2.5, modularity over CM fields not containing `ζ₅`** — the second main theorem. It needs Theorems 2.2–2.4: the three lifts over `F` with descent and untwisting, the full local-global comparison, and the CM case through Hecke characters.
-- **Theorem 8.1, every elliptic curve over every CM field** — far off. It needs Layer 2 and the protected lifting theorem of Layers 3–6, applied through Layer 7.
+- **Finish §3.4** — compose the three-coordinate bijection with the corepresentability of `Λ⟦X_i⟧` to state `R^{□,ψ,uni} ≅ O⟦x₁, x₂, x₃⟧`. Prove that the condition is equivalent to characteristic polynomial `(X − 1)²` on inertia and to minimal ramification (LocalGaloisDeformationRings §2.3). Transport the result from the Iwasawa group to `G_{F_v}`.
+- **§3.3, protected residual data on `G_{F_v}`** — define protection and show that residual inertia factors through the coefficient-`p` tame quotient with `ρ̄(τ) = U`. It needs LocalGaloisDeformationRings §2.6.
+- **§3.5, the tangent line and its dual** — prove `L_v = H¹_ur(F_v, ad⁰ρ̄)`, compute its annihilator under local Tate duality, and prove self-annihilation when `μ_p ⊂ F_v`. It needs §3.4's tangent dimension and the trace form of ArithmeticGaloisRepresentations §7.2.
+- **§4.1, exceptional classes ramify at protected places** — both finite-group inputs (§§3.1–3.2) are now in place. It still needs §3.3 for the protected place and §3.5 for the dual condition.
+- **Theorem 2.1, the auxiliary curve made modular over `K`** — independent of Layer 3. It needs the parent roadmap's §§4.2, 5.3, 7.4 and 0.3 and PotentialAutomorphyInfrastructure §2.3.

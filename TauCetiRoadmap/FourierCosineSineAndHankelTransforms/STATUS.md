@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"FourierCosineSineAndHankelTransforms","to_sha":"02914fb202af6e52004f565026b67287c163bdb3","ts":"2026-12-21T17:13:38Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"pointwise inversion (1.2), the L² agreement and Parseval forms (1.3), and the Cauchy, improper sine and Gaussian pairs (1.5)","state":"partial"},{"id":"Layer 2","remaining":"only the definition exists: the kernel bound, absolute convergence and continuity (2.1), inversion (2.2) and Parseval (2.3)","state":"partial"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"}],"readme_sha":"2d270eed9be58b38c3359545b04645ab7a11401e171757deaedc772dd5c1e357","roadmap":"FourierCosineSineAndHankelTransforms","to_sha":"02914fb202af6e52004f565026b67287c163bdb3"}-->
+# Status: FourierCosineSineAndHankelTransforms
+
+This file documents the status of the FourierCosineSineAndHankelTransforms roadmap up until `02914fb` (2026-12-21T17:13:38Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The operational calculus of the Hankel transform (Layer 3) is done. The Fourier cosine and sine transforms (Layer 1) are partly done: the definitions, the bridge to the Fourier transform, convolution and the exponential pairs are in, but inversion and the `L²` theory are not. Of the Hankel transform itself (Layer 2) only the definition exists, and the two integrals, the Hankel translation and the finite transform (Layers 4–6) have not begun.
+
+### Named results
+
+- **The cosine convolution theorem** — for `f`, `g` integrable on `(0, ∞)`, the cosine transform of `∫₀^∞ f(y)(g(x + y) + g(|x − y|)) dy` is the product of the two cosine transforms ([`fourierCos_cosineConvolution`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/CosineSine.html#TauCeti.fourierCos_cosineConvolution)). Its sine–sine companion is [`fourierCos_sineConvolution`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/CosineSine.html#TauCeti.fourierCos_sineConvolution).
+- **The bridge to the Fourier transform** — the cosine transform of `f` is the Fourier transform of its even extension, and the sine transform is `i` times the Fourier transform of its odd extension ([`fourierCos_eq_fourier`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/CosineSine.html#TauCeti.fourierCos_eq_fourier), [`fourierSin_eq_fourier`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/CosineSine.html#TauCeti.fourierSin_eq_fourier)). This brings continuity, the `L¹` bound and the Riemann-Lebesgue lemma ([`tendsto_fourierCos_cocompact`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/CosineSine.html#TauCeti.tendsto_fourierCos_cocompact)).
+- **The Bessel operator rule** — `H_ν(f″ + r⁻¹f′ − ν²r⁻²f)(k) = −k² H_ν f(k)` when the integrands are integrable and the boundary term vanishes at both ends (Debnath–Bhatta 7.3.4, Sneddon (5-4-8); [`hankelTransform_besselOperator`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Bessel/HankelTransform/Operational.html#TauCeti.hankelTransform_besselOperator)).
+- **The Hankel derivative rule** — `H_ν f′(k) = (k/(2ν))((ν − 1)H_{ν+1} f(k) − (ν + 1)H_{ν−1} f(k))` for `ν ≠ 0`, with no hypothesis on boundary terms, since integrability forces them to vanish ([`hankelTransform_deriv`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Bessel/HankelTransform/Operational.html#TauCeti.hankelTransform_deriv)).
+- **The exponential pairs** — the cosine and sine transforms of `e^{−2πax}` are `a/(π(a² + ξ²))` and `ξ/(π(a² + ξ²))` for complex `a` with `Re a > 0` ([`fourierCos_exp_neg`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/CosineSine.html#TauCeti.fourierCos_exp_neg), [`fourierSin_exp_neg`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/CosineSine.html#TauCeti.fourierSin_exp_neg)).
+
+### Notable definitions and infrastructure
+
+- **The cosine and sine transforms** ([`fourierCos`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/CosineSine.html#TauCeti.fourierCos), [`fourierSin`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/CosineSine.html#TauCeti.fourierSin)) use the self-inverse normalization `2∫₀^∞`. Through the bridge, every later Layer 1 result can be pulled back from the Fourier transform on the line.
+- **Vanishing of boundary terms from integrability** ([`IntegrableOn.tendsto_id_smul_zero_of_hasDerivAt_of_integrableOn`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Integral/IntegralEqImproper.html#MeasureTheory.IntegrableOn.tendsto_id_smul_zero_of_hasDerivAt_of_integrableOn)): if `u` and the derivative of `r·u(r)` are both integrable on `(0, ∞)`, then `r·u(r) → 0` at both ends. This is what lets integration-by-parts rules drop their boundary hypotheses.
+- **The derivative of the Hankel kernel** `r J_ν(kr)` ([`hasDerivAt_ofReal_mul_besselJ_mul`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Bessel/HankelTransform/Kernel.html#Complex.hasDerivAt_ofReal_mul_besselJ_mul)), together with the derivative of the Wronskian-type boundary term. These are the two computations behind Layer 3.
+
+### Roadmap coverage
+
+Layer 3 is done: scaling, the recurrence in the order, the derivative rule with its order-one case, and the Bessel operator rule are all in the tree. Layer 1 is partial. Its 1.1 (definitions, bridge, bounds, decay, parity, dilation) and 1.4 (both convolution forms) are done, and so are the exponential pairs of 1.5. Still missing are pointwise inversion (1.2), the `L²` agreement and Parseval forms (1.3), and the Cauchy, improper-sine and Gaussian pairs. Layer 2 is partial only in that the [`hankelTransform`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Bessel/HankelTransform/Basic.html#TauCeti.hankelTransform) definition and its linearity lemmas exist; none of the kernel bound, absolute convergence, continuity, inversion or Parseval was found. Layers 4, 5 and 6 are untouched: a search for the Ferrers form, the Weber–Schafheitlin integral, the normalized Bessel function, the triangle kernel, the Hankel translation and convolution, and the finite Hankel transform found nothing.
+
+## The frontier
+
+- **The kernel bound and absolute convergence (2.1)** — `sup_{x>0} x^{1/2}|J_ν(x)| < ∞` for `Re ν ≥ −1/2`, followed by the `k^{−1/2}` bound and continuity of `H_ν f`. Inversion, Parseval and the half-order bridge to Layer 1 all depend on it. Its prerequisites are the small-argument bound and the leading large-argument form of `J_ν` from SpecialFunctionsBessel.
+- **Cosine and sine inversion (1.2)** — what remains is to apply bounded-variation Fourier inversion to the even and odd extensions through the existing bridge. This needs the Dirichlet–Jordan inversion owned by AnalyticNumberTheoryPartIII §7.3.
+- **The remaining pairs (1.5)** — the Cauchy pair and the improper sine pair follow from inversion applied to the exponential pairs already proved. The Gaussian pairs need only the bridge and Mathlib's Gaussian transform.
+- **The `L²` theory (1.3)** — the Parseval forms on `L¹ ∩ L²` need only the bridge and the Parseval identity on the line. The unitary agreement additionally needs 2.1 and the unitary Hankel extension of SpecialFunctionsMotionGroupsBessel §5.2.
+- **The Hankel translation (5.1–5.2)** — the normalized Bessel function, the measure, the triangle kernel and the product formula, which rests on Gegenbauer's addition theorem. Nothing here has started; 5.1's definitions need only Mathlib's regularized `₀F₁`.

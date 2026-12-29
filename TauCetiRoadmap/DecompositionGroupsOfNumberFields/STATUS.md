@@ -1,0 +1,36 @@
+<!--tauceti-status:v1 {"roadmap":"DecompositionGroupsOfNumberFields","to_sha":"f4d86a5ada6bf2f8ccef9ea25041e6aafa12a58b","ts":"2026-12-25T16:43:08Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"the solvable closure (§0.1); local degrees, decomposition fields, fullness of decomposition groups and rigidity on primes (§§0.2–0.6)","state":"partial"},{"id":"Layer 1","state":"untouched"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"}],"readme_sha":"16ec2449383ef048dc4dbb838a66a5998112d9edd1da1c72fa085bcfdd28b73b","roadmap":"DecompositionGroupsOfNumberFields","to_sha":"f4d86a5ada6bf2f8ccef9ea25041e6aafa12a58b"}-->
+# Status: DecompositionGroupsOfNumberFields
+
+This file documents the status of the DecompositionGroupsOfNumberFields roadmap up until `f4d86a5` (2026-12-25T16:43:08Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Only the opening section, §0.1 on solvably closed fields, has landed, and it is complete apart from the solvable closure. The rest of Layer 0 has not begun: local degrees, decomposition fields, decomposition groups as local Galois groups, the algebraic closedness of completions, and the rigidity of field isomorphisms. Layers 1 to 4 have not begun either: F. K. Schmidt's theorem, the Galois cohomology, Neukirch's recognition theorem and the local correspondence.
+
+### Named results
+
+- **The characterisation of solvably closed fields** — a field is solvably closed exactly when it has no Galois extension of prime degree ([`TauCeti.isSolvablyClosed_iff_forall_not_prime_finrank`](https://taucetiproject.org/docs/TauCeti/FieldTheory/SolvablyClosed.html#TauCeti.isSolvablyClosed_iff_forall_not_prime_finrank)), equivalently no nontrivial finite abelian extension ([`TauCeti.isSolvablyClosed_iff_forall_finrank_eq_one`](https://taucetiproject.org/docs/TauCeti/FieldTheory/SolvablyClosed.html#TauCeti.isSolvablyClosed_iff_forall_finrank_eq_one)).
+- **Solvable extensions embed in a solvably closed field** — a Galois extension `E/F` with solvable group, of any degree, embeds over `F` into every solvably closed field containing `F` ([`TauCeti.IsSolvablyClosed.nonempty_algHom`](https://taucetiproject.org/docs/TauCeti/FieldTheory/SolvablyClosed.html#TauCeti.IsSolvablyClosed.nonempty_algHom)). This is what will later put the solvable closure of an intermediate field inside `Ω`, which F. K. Schmidt's theorem needs.
+- **Solvably closed fields are totally imaginary** — such a field has no ring homomorphism to ℝ or any semireal semiring, because it contains a square root of `−1` ([`TauCeti.IsSolvablyClosed.isEmpty_ringHom`](https://taucetiproject.org/docs/TauCeti/FieldTheory/SolvablyClosed.html#TauCeti.IsSolvablyClosed.isEmpty_ringHom)).
+- **Solvable Galois extensions have a prime-degree first step** — a nontrivial finite Galois extension with solvable group contains a Galois subextension of prime degree over the base ([`TauCeti.exists_isGalois_finrank_prime_of_isSolvable`](https://taucetiproject.org/docs/TauCeti/FieldTheory/Galois/PrimeDegree.html#TauCeti.exists_isGalois_finrank_prime_of_isSolvable)). This is the induction behind the characterisation.
+
+### Notable definitions and infrastructure
+
+- **Solvably closed fields** ([`TauCeti.IsSolvablyClosed`](https://taucetiproject.org/docs/TauCeti/FieldTheory/SolvablyClosed.html#TauCeti.IsSolvablyClosed)) are defined as in the Conventions: every separable polynomial with solvable Galois group splits. An instance makes every separably closed field solvably closed, so the case `Ω = ℚ̄` comes free. Another instance supplies `HasEnoughRootsOfUnity` for every `n` invertible in the field, and each element has `n`-th roots for every such `n`.
+- **Base change of polynomial Galois groups** ([`Polynomial.Gal.restrictMap`](https://taucetiproject.org/docs/TauCeti/FieldTheory/GaloisGroups/BaseChange.html#Polynomial.Gal.restrictMap)) restricts the Galois group of `p` over an extension `K` to its Galois group over `F`, and [the restriction is injective](https://taucetiproject.org/docs/TauCeti/FieldTheory/GaloisGroups/BaseChange.html#Polynomial.Gal.restrictMap_injective). So solvability of `p.Gal` survives base change ([`Polynomial.Gal.isSolvable_map`](https://taucetiproject.org/docs/TauCeti/FieldTheory/GaloisGroups/BaseChange.html#Polynomial.Gal.isSolvable_map)), which lets splitting statements pass to larger fields.
+
+### Roadmap coverage
+
+Layer 0 is partial. §0.1 is done except for the solvable closure `solvableClosure F E`: the tree has no such definition, so the checks on `ℚ^sol` cannot yet be stated. §0.1 asks for roots of unity in characteristic 0; Tau Ceti proves it for every `n` invertible in the field. The tree index has nothing for §§0.2 to 0.6. Searching it found no supernatural local degree of a place, no decomposition field or indecomposability predicate, no statement that a completion of a solvably closed field is algebraically closed, and no lemma that field isomorphisms are determined by their action on primes. The ArithmeticGaloisRepresentations place API that these sections build on is in the tree: [`AbsoluteValue.Place`](https://taucetiproject.org/docs/TauCeti/Analysis/AbsoluteValue/Place.html#AbsoluteValue.Place), with restriction, `comap`, the Galois action and transitivity. Layers 1, 2, 3 and 4 are untouched. No declarations for them were found in the tree, and the suggested home `NumberField/Anabelian/` does not exist yet.
+
+## The frontier
+
+- **The solvable closure (§0.1)** — define `solvableClosure F E` as the compositum of the finite solvable Galois subextensions. Then show it is Galois over `F`, and solvably closed and minimal when `E` is separably closed. The embedding theorem already in place should give minimality.
+- **Primes and local degrees (§0.2)** — the residue characteristic of a place and the supernatural local degree `n_P(F)` for algebraic `F`. The inputs `AbsoluteValue.Place.exists_prime_apply_natCast_lt_one`, `NumberField.FinitePlace.localDegree` and `TauCeti.Supernatural` are named by the README as existing.
+- **Decomposition fields and finite levels (§0.3)** — indecomposable primes, the decomposition field `Z_P`, the surjection onto finite-level stabilizers, and local degree as a profinite index. This is the first point where `Subgroup.profiniteIndex` enters.
+- **Decomposition groups are full local Galois groups (§§0.4–0.5)** — Neukirch's lemma that the completions of a solvably closed `Ω` are algebraically closed, and the resulting `G_P(Ω/K) ≃ₜ* G_{K_v}`. It depends on the local-embedding results of ArithmeticGaloisRepresentations §2.1. It is the prerequisite for F. K. Schmidt's theorem in Layer 1.
+- **F. K. Schmidt's theorem (§1.1)** — at most one prime of a proper subfield is indecomposable in `Ω`. It needs §§0.3 and 0.5, Kummer theory and pro-`p` Sylow subgroups, both already in the tree ([`TauCeti.kummerIso`](https://taucetiproject.org/docs/TauCeti/FieldTheory/GaloisCohomology/Kummer/Basic.html#TauCeti.kummerIso), [`TauCeti.exists_isProPSylow`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/Profinite/Sylow/Existence.html#TauCeti.exists_isProPSylow)).

@@ -774,7 +774,7 @@ class CheckFingerprintChangesTest(unittest.TestCase):
         """goal -> (line, end, fp) of the item `key` in each goal's list, every goal file read on one tree in file
         order, as the generator reads them (`gen_goals.assess`), so that the id read first reaches a line first."""
         tree = cf.gg.GoalTree(self.root)
-        goals, problems, _withdrawn, _own = cf.gg.assess(self.root, tree, frozenset())
+        goals, problems, _withdrawn, _own, _unwritten = cf.gg.assess(self.root, tree, frozenset())
         self.assertEqual(problems, [])
         return {g.stem: (u.line, u.end, tree.fingerprint(u)[:cf.gg.FP_SHOWN])
                 for g in goals for u in g.closure.units if g.closure.slug[u] == key}
@@ -817,7 +817,7 @@ class CheckFingerprintChangesTest(unittest.TestCase):
     def listed(self) -> dict[str, dict[str, tuple[int, int, str]]]:
         """goal -> {key: (line, end, fp)} of Alpha's items in each goal's list, as `carried` reads them."""
         tree = cf.gg.GoalTree(self.root)
-        goals, problems, _withdrawn, _own = cf.gg.assess(self.root, tree, frozenset())
+        goals, problems, _withdrawn, _own, _unwritten = cf.gg.assess(self.root, tree, frozenset())
         self.assertEqual(problems, [])
         return {g.stem: {g.closure.slug[u]: (u.line, u.end, tree.fingerprint(u)[:cf.gg.FP_SHOWN])
                          for u in g.closure.units if g.closure.slug[u].startswith("Alpha.")} for g in goals}

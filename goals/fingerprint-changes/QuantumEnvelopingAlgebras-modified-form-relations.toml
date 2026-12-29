@@ -1,0 +1,7 @@
+[[section]]
+key = "QuantumEnvelopingAlgebras.5.3"
+from_fp = "d9914890e9f2"
+to_fp = "e4d648aefc2c"
+fp_rule = 1
+kind = "strengthened"
+note = "The 5.3 presentation of the modified form now has generators R-bilinear in (u+, u-) and module relations of the halves on both sides; the left-module condition alone does not determine 1_lambda F_i F_j, so the old presentation was wrong."
