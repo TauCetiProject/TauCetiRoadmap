@@ -2695,18 +2695,18 @@ At a wild branch point over 𝔽_p the stack is algebraic with finite nonreduced
 
 For a scheme X, the projection π:R_n(X;L,s)→X is a coarse moduli morphism: it is categorical for maps to every algebraic space, and induces a bijection on geometric isomorphism classes over every algebraically closed field. Its formation commutes with arbitrary base change, including nonflat base change, and its quasi-coherent pushforward is exact. For an algebraic-stack base X these statements hold after every scheme T→X and coherently on their overlaps. In particular π has the corresponding relative universal property for algebraic spaces over X (representable targets over X), interpreted with compatible 2-isomorphisms. It does not assert that X is an absolute algebraic space or an absolute coarse space.
 
-Any n≥1 and arbitrary section; a Cartier or regularity hypothesis is unnecessary. The generic finite-diagonalizable coarse quotient theorem in gap:finite-diagonalizable-coarse is a required supplier input. A constant finite-group theorem is insufficient when n is not invertible.
+Any n≥1 and arbitrary section; a Cartier or regularity hypothesis is unnecessary. The coarse quotient theorem of SchemeAndStackFoundations §1.26 for finite locally free group schemes, which covers μ_n for every n≥1, is a required supplier input. A constant finite-group theorem is insufficient when n is not invertible.
 
 A proof route uses the following steps. On an affine trivialization use SchemeAndStackFoundations §1.21’s affine quotient. The underlying §2.6’s affine invariant-algebra equivalence identifies the Hopf-coaction equalizer in A[z]/(z^n−f) with A; this calculation uses all characters, not μ_n(A)-points.
-Apply the requested finite-diagonalizable quotient coarse universal property, including maps to nonaffine algebraic spaces, to conclude that the candidate Spec A is coarse. The degree-zero projection on graded equivariant modules makes invariants exact and compatible with arbitrary tensor base change, including wild μ_p. This is the supplier input, not an inference from the invariant ring alone.
-Glue the coarse identifications on affine overlaps by the uniqueness of the coarse universal property. Their agreement with arbitrary base change follows either from the supplier theorem or from its tame-base-change corollary after the chartwise exactness.
+Apply SchemeAndStackFoundations §1.26's coarse quotient theorem to the μ_n-action on Spec A[z]/(z^n−f): its coarse universal property, including maps to nonaffine algebraic spaces, makes the candidate Spec A coarse. The degree-zero projection on graded equivariant modules makes invariants exact and compatible with arbitrary tensor base change, including wild μ_p: after any A→A′ the invariants of A′[z]/(z^n−f) are again A′, and the same supplier theorem over A′ makes Spec A′ the coarse space there. The supplier theorem itself asserts only flat base change; the nonflat case is this chartwise computation, not an inference from the invariant ring alone.
+Glue the coarse identifications on affine overlaps by the uniqueness of the coarse universal property. Their agreement with arbitrary base change follows either from that chartwise base change or from the tame-base-change corollary after the chartwise exactness.
 For a stack base, apply the scheme statement to each T→X and use the comparison of §2.10 to make the comparisons coherent. Descent for morphisms to representable targets over X gives the relative universal property.
 
 For X=Spec 𝔽_p and s=0,n=p, the full nonreduced fibre still has coarse space Spec 𝔽_p. For X=BG_m and s=1 the projection is the identity of BG_m; the assertion is relative and does not manufacture an absolute algebraic-space coarse target. For A=ℤ/4,n=2,f=0 and base change A→𝔽₂, the invariant algebra remains the new coefficient ring; there is no averaging by 1/2.
 
 ([AOV08](https://www.numdam.org/item/10.5802/aif.2378.pdf) line 454 — Proposition 2.7 and its proof, p.1067; line 910 — Theorem 3.2, p.1077; line 924 — Corollary 3.3 and its proof, pp.1078–1079 Diagonalizable groups are linearly reductive even in wild characteristic. For tame stacks coarse spaces commute with arbitrary base change. [AGV08](https://arxiv.org/pdf/math/0603151v2) line 2431 — Appendix B.2, pp.53–54)
 
-*Needs:* §2.12 (algebraicity and finite relative diagonal); SchemeAndStackFoundations §1.21 (the affine root quotient); §2.10 (coherent arbitrary base change of the comparison); §2.6 (coefficient equivalence with the affine invariant algebra); SchemeAndStackFoundations §§1.18–1.23.
+*Needs:* §2.12 (algebraicity and finite relative diagonal); SchemeAndStackFoundations §1.21 (the affine root quotient); §2.10 (coherent arbitrary base change of the comparison); §2.6 (coefficient equivalence with the affine invariant algebra); SchemeAndStackFoundations §§1.18–1.23; SchemeAndStackFoundations §1.26 (coarse quotients by finite locally free group schemes).
 
 ### 2.14 Regular roots of regular Cartier divisors
 
@@ -2748,7 +2748,7 @@ At n=2, f=0 over an algebraically closed field, the full fibre is [Spec k[t]/t²
 
 ### Dependencies
 
-Layer 1 coordinates; SchemeAndStackFoundations §1.1 for effective fpqc descent, §0.9 for affine transition limits and §§1.18–1.23 for stackification, finite roots and relative stack geometry; AlgebraicVectorBundles L0A–L0B for line pullback; gap:coherent-site-universe-lifts and gap:invertible-sheaf-universe-lifts for §2.9.
+Layer 1 coordinates; SchemeAndStackFoundations §1.1 for effective fpqc descent, §0.9 for affine transition limits and §§1.18–1.23 for stackification, finite roots and relative stack geometry; SchemeAndStackFoundations §1.26 for the coarse quotients of §2.13; AlgebraicVectorBundles L0A–L0B for line pullback; gap:coherent-site-universe-lifts and gap:invertible-sheaf-universe-lifts for §2.9.
 
 ## Layer 3: Coherent infinite roots and Kummer torsors
 
@@ -7287,7 +7287,7 @@ k is a finite field of characteristic different from 2; X/k is a smooth projecti
 
 A proof route uses the following steps. The coarse ordered map X^d→Sym^d X is finite locally free (Stacks Proposition 44.3.6), and its geometric points are precisely the orderings of the multiset D. Each geometric root-curve point over a fixed coarse point is unique up to isomorphism.
 At each ordering q, §5.22 (inertia of the ordered divisor morphism) identifies the source-to-target inertia map. It is surjective: the product map has at least one factor over every branch occurring in D. Thus the set of isomorphisms from p_d(q) to y modulo source automorphisms is a singleton. The fibre stabilizer is the stated kernel. Local root charts are finite over ordinary divisor charts; after fixing y the remaining root-isomorphism choices are finite too. Together with the finite ordinary ordering fibre this gives a finite-type zero-dimensional DM two-fibre, without assuming the proper quasi-finite conclusion.
-A finite-type DM stack over an algebraically closed field whose underlying space is finite and discrete has reduction a disjoint union of its residual gerbes, and a chosen object in each component identifies it with the classifying stack of its finite automorphism group (gap:zero-dimensional-dm-residual-gerbes from SchemeAndStackFoundations §1.20). The chosen lifts are such objects. This gives the displayed reduced-fibre description without erasing nilpotent directions in the full fibre.
+A finite-type DM stack over an algebraically closed field with quasi-compact diagonal whose underlying space is finite and discrete has reduction a disjoint union of its residual gerbes, and a chosen object in each component identifies it with the classifying stack of its finite automorphism group (StackPointsAndResidualGerbes §6.4). The two-fibre has quasi-compact diagonal: it is proper over K as a base change (Stacks Lemma 101.37.2) of the ordered map, which is proper by Lemma 101.37.5(2) as below, so it is separated and its diagonal is proper, hence quasi-compact. The chosen lifts are such objects. This gives the displayed reduced-fibre description without erasing nilpotent directions in the full fibre.
 For properness of the ordered map (§5.12), the coarse charts of §§5.16 and 5.19 in degree one make the source proper over k, and the target is separated. Apply Stacks Lemma 101.37.5(2). The map is quasi-DM and locally of finite type, has the discrete fibres just computed, and is quasi-compact by properness. Apply Definitions 101.23.2 and 101.24.1. These properties commute with arbitrary base change.
 Away from R on the multiplicity-free locus the same map is the ordinary finite étale S_d-torsor of orderings. Constant S_d is étale even when the characteristic divides d!, so no factorial-invertibility hypothesis is used.
 
@@ -7295,7 +7295,7 @@ For d=0 the two-fibre is Spec K, and for d=1 it is Spec K because p_1 is the ide
 
 ([YZ19](https://math.mit.edu/~zyun/GZW_ramified_published.pdf) line 7142 — A.1.4, (A.3), p. 517; A.2.1, p. 519. [STACKS-PROP](https://stacks.math.columbia.edu/tag/0CL4) line 3754 — Lemma 101.37.5(2) and Lemmas 101.37.2–101.37.3 (HTML, unpaginated). A morphism from a proper stack to a separated stack over the same base is proper; base changes preserve it. [STACKS-QF](https://stacks.math.columbia.edu/tag/06PT) line 2140 — Definition 101.23.2 and Definition 101.24.1 (HTML, unpaginated; latter in tag 0G2L). Quasi-finiteness for stacks includes quasi-DM and the discrete two-fibre condition; representability is not part of this definition. [STACKS-DIV](https://stacks.math.columbia.edu/tag/0B9C) line 207 — Proposition 44.3.6 and its proof (HTML, unpaginated). [STACKS-RES](https://stacks.math.columbia.edu/tag/06MC) line 1772 — Lemma 101.21.4, with its quotient-groupoid proof; Lemma 101.31.2 (HTML, unpaginated). A reduced singleton DM stack has an étale field atlas. Over the algebraically closed field in this finite-type situation, a chosen object identifies the singleton component with its automorphism classifying stack.)
 
-*Needs:* §5.8 (the ordered root-divisor morphism); §5.19 (invariant coordinates and the proper coarse map); §5.22 (inertia of the ordered divisor morphism); gap:zero-dimensional-dm-residual-gerbes; SchemeAndStackFoundations §§1.18–1.23; SchemeAndStackFoundations §3.7; SchemeAndStackFoundations §§3.3–3.7.
+*Needs:* §5.8 (the ordered root-divisor morphism); §5.19 (invariant coordinates and the proper coarse map); §5.22 (inertia of the ordered divisor morphism); StackPointsAndResidualGerbes §6.4 (zero-dimensional Deligne–Mumford stacks); SchemeAndStackFoundations §§1.18–1.23; SchemeAndStackFoundations §3.7; SchemeAndStackFoundations §§3.3–3.7.
 
 ### Examples
 
@@ -7303,7 +7303,7 @@ For X=ℙ¹, R={0,∞}, d=1, the two incidence divisors are distinct points and 
 
 ### Dependencies
 
-Layers 2 and 4; SchemeAndStackFoundations §§3.3–3.7 and JacobianChallenge Layers C–D for effective divisors, symmetric powers, evaluation and Abel maps.
+Layers 2 and 4; SchemeAndStackFoundations §§3.3–3.7 and JacobianChallenge Layers C–D for effective divisors, symmetric powers, evaluation and Abel maps; StackPointsAndResidualGerbes §6.4 for the reduced two-fibres of §5.23.
 
 ## Layer 6: Signed adelic root groupoids
 
@@ -9165,7 +9165,7 @@ Zero upstairs sections map to zero sections with their root lines retained.
 
 ### 10.17 The quadratic root-curve local system
 
-For the geometrically connected double cover, ν_*ℚ̄_ℓ decomposes into the ± eigensheaves of σ; its anti-invariant restriction to U is rank one, geometrically nontrivial and has inertia −1 exactly at R. Extend it to the root curve through the tame correspondence. FunctionFieldArithmetic §0.1’s arithmetic reciprocity gives η_(F′/F):F×\A_F×→{±1}, which is trivial on the image of O_(√R)×.
+For the geometrically connected double cover, ν_*ℚ̄_ℓ decomposes into the ± eigensheaves of σ; its anti-invariant restriction to U is rank one, geometrically nontrivial and has inertia −1 exactly at R. Extend it to the root curve through the tame correspondence. FunctionFieldArithmetic §4.11 gives η_(F′/F):F×\A_F×→{±1}, which by §10.14 is trivial on the image of O_(√R)×.
 
 Throughout this subsection, k is finite of characteristic p≠2; X/k is smooth, projective and geometrically connected; R⊂X is a reduced finite divisor, possibly empty; ρ=deg R, and g is the curve genus. Coefficients are ℚ̄_ℓ with ℓ≠p; geometric Frobenius is used. ν:X′→X is finite flat of degree two, X′ smooth projective geometrically connected, R its reduced branch divisor, R′≃R.
 
@@ -9493,13 +9493,15 @@ Use `exteriorPower.toTensorPower_injective`, `exteriorPower.fromTensorPower`, `e
 
 Consume §0.9's affine transition limits and finite-presentation descent; §1.1's effective fpqc descent; §§1.18–1.23's stacks, two-fibre products, quotients, finite roots and coarse spaces; §§1.15 and 2.3’s torsors and H¹, and §2.11’s Kummer sequence; §§3.3–3.7's curve cohomology, ordinary Picard objects, all-degree components, family sections and line norms; §4.13's regular schemes. Finite-root imports include exponent one, agreement away from the zero divisor, arbitrary base change and transitions, plus the full branch fibre [Spec k[t]/tⁿ /μ_n]. At n=1 the root is X; at n=2, f=0 the nilpotent root survives; at characteristic p and n=p the branch stabilizer μ_p prevents DM, while a unit section still gives X. Tensor-unit sections give t⁰=1, t¹=t and t²=t⊗t, including t=0. These are supplier Checks, with their coordinate uses retained above.
 
-What SchemeAndStackFoundations must provide (gap:finite-diagonalizable-coarse): Extend §1.23’s affine finite-group coarse quotient contract to finite locally free diagonalizable group schemes, including nonreduced ones, with invariants and arbitrary base-change compatibility.
-
-What SchemeAndStackFoundations must provide (gap:zero-dimensional-dm-residual-gerbes): For an algebraically closed field K, the reduction of a finite-type Deligne–Mumford stack over K whose underlying space is finite and discrete is the disjoint union of its residual gerbes, and a chosen K-object of each component identifies that component with the classifying stack of its finite constant automorphism group.
+Consume SchemeAndStackFoundations §1.26's coarse quotients by a finite locally free group scheme acting on an affine scheme over an affine base, nonreduced μ_n included, with their invariant rings and flat base change. The nonflat base change of §2.13 above comes from the grading of its root charts.
 
 What SchemeAndStackFoundations must provide (gap:coherent-site-universe-lifts): Provide coherent universe enlargement of the scheme site and its stack pullback, restricted to the essential image of the smaller site.
 
 The finite transition takes an mn-th root to its m-th power; m=1 is the identity, and the 2- then 3-power route has exponent 6 on both line and section. Finite-root base change includes a nonreduced closed immersion and an inseparable field extension.
+
+### From TauCetiRoadmap.StackPointsAndResidualGerbes
+
+Consume StackPointsAndResidualGerbes §6.4's statement on zero-dimensional Deligne–Mumford stacks: over an algebraically closed field K, a Deligne–Mumford stack of finite type with quasi-compact diagonal and finite discrete underlying space has reduction the disjoint union of its residual gerbes, and each point has a K-object x over the identity of Spec K with BG_x equivalent to its residual gerbe and G_x a finite constant group. §5.23 above applies it to its two-fibres, which are proper over K. The diagonal hypothesis is needed: Bℤ over K satisfies the others and has an infinite stabilizer.
 
 ### From TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry
 

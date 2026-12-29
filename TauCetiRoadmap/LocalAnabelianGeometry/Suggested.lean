@@ -16,8 +16,9 @@ layer nor the roadmap.
 
 Stated here, against the pinned Mathlib and Tau Ceti: the logarithm on principal units and the
 spanning lemma (0.5–0.6), the unfiltered recovery of the numerical invariants (2.1), of the
-cyclotomic character (2.2) and of inertia and wild inertia (2.3) in their `G_K` forms, and
-uniformizing characters with their existence (4.4–4.5), with the one predicate those need.
+cyclotomic character (2.2) and of inertia and wild inertia (2.3) in their `G_K` forms, the
+criterion for Frobenius lifts by the cyclotomic characters (2.2), and uniformizing characters
+with their existence (4.4–4.5), with the one predicate those need.
 
 Not stated here:
 
@@ -141,6 +142,27 @@ theorem localCyclotomicCharacter_comp_continuousMulEquiv (ℓ : ℕ) [Fact ℓ.P
   sorry
 
 end Cyclotomic
+
+section FrobeniusLift
+
+variable {p : ℕ} [Fact p.Prime]
+  {K : Type} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
+  [hK : FinitePadicExtension K p]
+
+include hK
+
+/-- **Frobenius lifts are read off from the cyclotomic characters away from `p`**: `σ ∈ G_K` is an
+arithmetic Frobenius lift exactly when its `ℓ`-adic cyclotomic character is the residue field
+cardinality `q` for every prime `ℓ ≠ p`. The forward implication is
+`IsArithFrobeniusLift.coe_localCyclotomicCharacter`; for the converse no finite set of `ℓ` suffices.
+-/
+theorem isArithFrobeniusLift_iff_forall_localCyclotomicCharacter
+    (σ : Field.absoluteGaloisGroup K) :
+    IsArithFrobeniusLift K σ ↔ ∀ (ℓ : ℕ) [Fact ℓ.Prime], ℓ ≠ p →
+      (localCyclotomicCharacter ℓ K σ : ℤ_[ℓ]) = Nat.card 𝓀[K] :=
+  sorry
+
+end FrobeniusLift
 
 /-! ## Layer 4: uniformizing characters -/
 

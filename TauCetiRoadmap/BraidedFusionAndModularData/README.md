@@ -105,6 +105,69 @@ Proposition 8.20.12. The former already gives the S-matrix/nondegeneracy criteri
 Proposition 8.20.12 supplies the factorizability equivalence. The transparent-centre criterion is not
 inferred from nondegeneracy of a pivotal trace pairing.
 
+### 1.3 Braidings as sections of the centre
+
+For any monoidal category `C`, with the centre and half-braidings of Mathlib's
+`CategoryTheory.Center`, prove that braidings on `C` correspond bijectively to monoidal functors
+`s : C ⥤ Center C` with `s ⋙ Center.forget C = 𝟭 C` as monoidal functors, unit and tensor comparison
+maps included. The braiding `β` gives `X ↦ (X, β_(X,-))`, and `s` gives the braiding whose component
+at `(X,Y)` is the half-braiding of `s(X)` at `Y`. One hexagon is the half-braiding axiom, the other
+is monoidality of `s`, and the two naturality conditions are naturality of the half-braiding and
+functoriality of `s`. The section of the reversed braiding is `X ↦ (X, (β_(-,X))⁻¹)`. When `C` is a
+braided fusion category as in 0.2, the two sections are the restrictions of the functor of 0.2 to
+its two factors. No linearity, semisimplicity or field is assumed for the bijection. The bijection
+and its proof are an unwinding of the definition of the centre in [EGNO] §§7.13 and 8.5.
+
+*Needs:* 0.2; Mathlib `CategoryTheory.Center`, `CategoryTheory.Center.ofBraided`,
+`CategoryTheory.reverseBraiding`.
+
+**Checks.**
+
+- For the category with one object and one morphism there is one braiding and one section.
+- For `Vec_ℂ(C₂)` with the trivial associator, the centre has four simple objects, two over each
+  grade. There are two sections, for the symmetric braiding and the super braiding.
+- Equality with the identity, not only an isomorphism to it, is needed for a bijection. Let `η` be a
+  natural automorphism of the identity functor of `C` that is not monoidal. Changing the unit and
+  tensor comparison maps of a section by `η` gives a different monoidal functor, isomorphic to the
+  section, with the same half-braidings.
+
+### 1.4 Categories with exactly two braidings
+
+Let `k` be algebraically closed of characteristic zero, and let `C` be a braided fusion category
+over `k` whose transparent centre is trivial and which is not equivalent to `Vec_k`. Suppose that
+`X ⊗ Y` is not simple for any two simple objects `X`, `Y` that are not isomorphic to the unit. Prove
+that the underlying monoidal category of `C` has exactly two braidings, the given one and its
+reverse. They are counted as structures on this monoidal category, not up to equivalence. No pivotal
+structure is used. The unit is simple, so the hypothesis excludes every nontrivial invertible object
+`X`, for which `X ⊗ Xᘁ` is the unit.
+
+This is the case of one prime factor of [Nik19] Corollary 4.8: the hypothesis on products excludes
+nontrivial invertible objects and nontrivial factorizations of `C`. The following proof does not use
+the prime factorization. By 1.2 the functor of 0.2 is an equivalence, so every simple object of
+`Z(C)` is the image of some `A ⊠ B` with `A`, `B` simple, and it lies over `A ⊗ B`. For a section
+`s` as in 1.3 and `X` simple, `s(X)` is simple, because a decomposition of it would decompose `X`.
+Hence `s(X)` comes from `X ⊠ 𝟙` or from `𝟙 ⊠ X`. An isomorphism in `Z(C)` between two half-braidings
+on the same simple `X` is a scalar, so the half-braidings are equal, and `s(X)` is `(X, β_(X,-))` or
+`(X, (β_(-,X))⁻¹)`. If `X` and `Y` are not isomorphic to the unit, `s(X)` is of the first kind and
+`s(Y)` of the second, then `s(X ⊗ Y)` is the image of `X ⊠ Y` and simple. Since `s` is faithful and
+additive, `X ⊗ Y` is simple, against the hypothesis. So `s` is of one kind on all simples, and by
+naturality on all objects. The two braidings are different, since otherwise `C` is symmetric, hence
+equal to its transparent centre.
+
+*Needs:* 0.1–0.2, 1.2–1.3.
+
+**Checks.**
+
+- The Fibonacci category over `ℂ` satisfies the hypotheses, because `τ ⊗ τ = 𝟙 ⊕ τ`. Its two
+  braidings have twists `exp(±4πi/5)` on `τ`, for the spherical structure with positive dimensions.
+- The condition on products is needed. In the Deligne product of two Fibonacci categories
+  `(τ ⊠ 𝟙) ⊗ (𝟙 ⊠ τ)` is simple, the transparent centre is trivial, and reversing the braiding in
+  either factor gives four different braidings.
+- Nondegeneracy is needed for the reverse to be different. In `Rep(A₅)` over `ℂ`, with simple
+  dimensions `1, 3, 3, 4, 5`, no product of two nontrivial simples is simple, and the standard
+  braiding equals its reverse.
+- `Vec_k` has one braiding.
+
 ## Layer 2: modular identities
 
 ### 2.1 The square identity and inverse
@@ -258,6 +321,59 @@ with nonzero simple objects and surjective scalar endomorphism maps,
 `TauCeti.ModularGroup.slPresentation` / `TauCeti.ModularGroup.slLift` in
 `TauCeti/NumberTheory/Modular/SpecialLinearPresentation.lean`.
 
+### 3.4 Modular identities over fields that split the category
+
+Let `k` be any field of characteristic zero, and let `C` be a `k`-linear braided spherical fusion
+category with simple unit, finite-dimensional Hom spaces and finitely many simple classes, such that
+`k → End(X)` is bijective for every simple `X`. Prove all statements of §3.3 for `C`, with the same
+`S`, `d_i`, `E`, `D`, `T = diag(θ_i⁻¹)` and `τ±`, all of them over `k`. In particular:
+
+- `S_ij = S_ji`, `S_0j = d_j ≠ 0`, the fusion-character identity, and `D ≠ 0`, for every pre-modular
+  `C`;
+- `S` is invertible if and only if the unit is the only transparent simple class;
+- for invertible `S`: the characters `v_i ↦ S_ia/d_a` are pairwise distinct and are all the
+  `k`-algebra maps `K_k(C) → k`, `S² = D E`, the Verlinde formula with `D⁻¹`, `τ+ τ- = D`,
+  `(S T)³ = τ- S²`, `S⁴ = D² I`, and the projective action of `SL₂(ℤ)` over `k`.
+
+No square root of `D` is chosen or needed.
+
+Proof by extension of scalars to an algebraic closure `K` of `k`. A normalized fusion basis presents
+`C` by F- and R-symbols over `k`. Their images over `K` present a braided spherical fusion category
+`C_K` with the same fusion rules, and `S`, `d` and `θ` of `C_K` are the images of those of `C`. A
+simple is transparent in `C` if and only if it is in `C_K`. Apply §3.3 to `C_K`. The identities,
+nonvanishing and invertibility pass back because `k → K` is injective, and a `k`-algebra map
+`K_k(C) → k` extends to `K_K(C_K) → K`.
+
+Prove also the version of 1.4 over `k`: if in addition the unit is the only transparent simple
+class, `C` is not equivalent to `Vec_k`, and no product of two simples not isomorphic to the unit is
+simple, then the monoidal category `C` has exactly two braidings. By 1.4 the image over `K` of a
+braiding of `C` is the given braiding of `C_K` or its reverse, and reversal commutes with base
+change. Two braidings of `C` with the same image over `K` have the same R-symbols, so they are
+equal. The given braiding and its reverse differ over `k` because they differ over `K`.
+
+The condition on `k` concerns `C` only. It does not pass to `Z(C)`, so §§1.2 and 2.3 are not
+asserted over such `k`.
+
+*Needs:* 1.4, 3.3; `TauCeti.globalDim_ne_zero`, applied to `C_K`, for `D ≠ 0` when `S` is not
+invertible; PresentationsOfMonoidalCategories §§0.2, 2.2–2.4, 4.1–4.2, 4.5, 5.2–5.3, 6.1–6.3,
+7.1–7.2.
+
+**Checks.**
+
+- For the Fibonacci category over `ℚ(ζ)`, `ζ` a primitive fifth root of unity, `φ = −ζ² − ζ³` and
+  `S = [[1, φ], [φ, −1]]`, so `S² = (1 + φ²) I`. The field `ℚ(ζ)` contains no square root of
+  `1 + φ² = √5 φ`, with `√5 = 2φ − 1`: since `(ζ − ζ⁻¹)² = −(1 + φ²)`, it would contain a square
+  root of `−1`, and `ℚ(ζ)` has only the roots of unity `±ζ^j`.
+- For pointed `C₃` over `ℚ(z)`, `z` a primitive cube root of unity, with `F = 1`,
+  `R^{ab}_{a+b} = z^{ab}` and all `d_a = 1`, `S_ab = z^(−2ab)` and `θ_a = z^(−a²)`. With
+  `T = diag(θ_a⁻¹)` one has `(S T)³ = τ- S²`; with `diag(θ_a)` the cube is `τ+ D I`.
+- The splitting condition is needed. `Rep(C₃)` over `ℚ` has a two-dimensional simple object `V` with
+  endomorphism field `ℚ(z)`. With `N_ij^k = dim_ℚ Hom(V_k, V_i ⊗ V_j)` one has
+  `N_VV^𝟙 = N_VV^V = 2`, and `S_ab = d_a d_b`. At `i = j = V` and `a = 𝟙` the fusion-character
+  identity would read `2·1 + 2·2 = 2·2`.
+- `Vec(C₃)` over `ℚ` satisfies the condition, and its centre does not: a half-braiding on a graded
+  line is given by a character of `C₃`, and the two nontrivial characters need `z`.
+
 ## Checks
 
 - Symmetric `Rep(C₂)` has `τ+τ-=4` but dimension `2`; its S matrix
@@ -329,6 +445,8 @@ its categorical-generator action and the comparison with that quotient.
 
 F/R models supply examples and coordinate comparisons. Abstract modular
 matrix identities do not require its entire reconstruction theorem.
+Section 3.4 uses extraction, reconstruction, base change of the data and the formulas for the twist
+and the S-matrix to extend scalars from `k` to an algebraic closure.
 
 ### Relation to VertexOperatorAlgebrasAndTensorCategories
 
@@ -349,3 +467,6 @@ Theorem 8.16.1 and Proposition 8.20.12.
 - [DGNO] V. Drinfeld, S. Gelaki, D. Nikshych, V. Ostrik,
   *On braided fusion categories I*, arXiv:0906.0620, Proposition 3.7
   for the pivot-free general characteristic-zero criterion.
+- [Nik19] D. Nikshych, *Classifying braidings on fusion categories*, in
+  *Tensor Categories and Hopf Algebras*, Contemporary Mathematics 728,
+  AMS, 2019, 155–167, arXiv:1801.06125, Corollary 4.8.

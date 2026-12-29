@@ -1230,8 +1230,12 @@ For summands, if `X` is a retract of a compact `Y`, the canonical map for `X` is
 canonical map for `Y`, by naturality in the first variable, and a retract of a bijection is a
 bijection.
 *Needs:* §5.5; Mathlib `CategoryTheory.Pretriangulated`, `CategoryTheory.Limits.HasCoproducts`,
-`CategoryTheory.preadditiveCoyoneda`, `ObjectProperty.IsTriangulated`,
-`ObjectProperty.IsStableUnderRetracts`.
+`CategoryTheory.preadditiveCoyoneda`, `CategoryTheory.preadditiveYoneda` (its objects are
+homological functors, `Mathlib/CategoryTheory/Triangulated/Yoneda.lean`),
+`AddMonoidHom.bijective_of_surjective_of_bijective_of_bijective_of_injective` (the five lemma),
+the instance `AB4 AddCommGrpCat` (a direct sum of exact sequences of abelian groups is exact,
+`Mathlib/Algebra/Category/Grp/AB.lean`),
+`ObjectProperty.IsTriangulated`, `ObjectProperty.IsStableUnderRetracts`.
 
 **Checks.**
 - For `C` the one-object DG category of a field `k` (§5.5's Check), `k` is compact in `D(C)`, and
@@ -2241,7 +2245,12 @@ graded linear quivers, and Tau Ceti's `TauCeti.GradedLinearQuiver` follows them.
   localization) and `ObjectProperty.triangEnvelope` (thick closure),
   `CategoryTheory.Idempotents.Karoubi`, and `CategoryTheory.Abelian.Ext` with its composition.
 - `CategoryTheory.Limits.HasCoproducts`, `CategoryTheory.preadditiveCoyoneda` (sending `X` to
-  `Hom(X, −)` as a functor to abelian groups) and
+  `Hom(X, −)` as a functor to abelian groups), `CategoryTheory.preadditiveYoneda` (sending `Y` to
+  `Hom(−, Y)`, whose objects are homological functors on the opposite category,
+  `Mathlib/CategoryTheory/Triangulated/Yoneda.lean`), the five lemma
+  `AddMonoidHom.bijective_of_surjective_of_bijective_of_bijective_of_injective`
+  (`Mathlib/Algebra/FiveLemma.lean`), the instance `AB4 AddCommGrpCat` (coproducts of exact
+  sequences of abelian groups are exact, `Mathlib/Algebra/Category/Grp/AB.lean`) and
   `CategoryTheory.ObjectProperty.IsStableUnderRetracts`, for the compact objects of §5.6.
 
 ### From Tau Ceti

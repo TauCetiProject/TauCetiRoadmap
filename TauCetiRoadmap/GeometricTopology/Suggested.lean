@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Manifold.Irreducible
 public import TauCeti.Geometry.Manifold.Haken
 public import TauCeti.Geometry.Manifold.Foliation.EulerClass
 public import TauCeti.KnotTheory.Slice.Freedman
+public import TauCeti.KnotTheory.Slice.Genus
+public import TauCeti.KnotTheory.Cobordism.Basic
+public import TauCeti.KnotTheory.TorusKnot
 public import TauCeti.KnotTheory.HomologyConcordance
 public import TauCeti.KnotTheory.SmoothLink.Isotopy
 public import TauCeti.KnotTheory.Markov.Basic
@@ -42,17 +45,22 @@ roadmap's layers make statable. Every carrier used here exists at the pins; no d
 and nothing here is an API catalogue or a Check.
 
 Of these, the proofs of Markov's theorem in its combinatorial form (Layer 4.2), Mathieu's
-chirally cosmetic surgeries (Layer 5.3), Mostow rigidity (Layer 7.2), Alexander's theorem, the
+chirally cosmetic surgeries (Layer 5.3), the identification of the slice genus with the cobordism
+distance to the unknot (`cobordismDistance_unknot_eq_sliceGenus`) and the Milnor conjecture from a
+sharp slice bound (`sliceGenus_torusKnot_of_le_two_mul_sliceGenus`, Layer 6.6), Mostow rigidity
+(Layer 7.2), Alexander's theorem, the
 sphere theorem and the knot-group theorem (Layer 8.1), the Kneser–Milnor theorem (Layer 8.2),
 Waldhausen's theorem (Layer 8.3), Radó's triangulation theorem (Layer 11.2.1) and Moise's
-triangulation theorem (Layer 11.2) are targets of this roadmap. Levine's homology-concordance
-theorem (Layer 6.4) is reduced here to Levine's satellite theorem, whose proof is
-GeometricTopology, Part II's. The proofs of Cerf's theorem and of the Smale conjecture
-(Layer 3.4) are CerfTheory's and DiffeomorphismGroupsOfThreeManifolds'. The proofs of the
-cyclic surgery theorem (Layer 5.4), the Gordon–Luecke theorem in its filling
-form (Layer 5.3) and on complements (Layer 8.1), the JSJ theorem (Layer 8.5), and of Thurston's
-Euler class inequality on irreducible manifolds and Yazdi's theorem (Layer 10.3) are
-GeometricTopology, Part II's, which starts from these statements; the closed hyperbolic form of
+triangulation theorem (Layer 11.2) are targets of this roadmap, and so is the deduction of the
+Gordon–Luecke theorem on complements from its filling form (Layer 8.1). Levine's
+homology-concordance theorem (Layer 6.4) is reduced here to Levine's satellite theorem, whose
+proof is GeometricTopology, Part II's. The proofs of Cerf's theorem and of the Smale conjecture
+(Layer 3.4) are CerfTheory's and DiffeomorphismGroupsOfThreeManifolds', and those of the
+Gordon–Luecke theorem in its filling form and of Property P (Layer 5.3) are
+DehnSurgeryIntersectionGraphs'. The proofs of the cyclic surgery theorem (Layer 5.4), the JSJ
+theorem (Layer 8.5), and of Thurston's Euler class inequality on irreducible manifolds and
+Yazdi's theorem (Layer 10.3) are GeometricTopology, Part II's, which starts from these statements;
+the closed hyperbolic form of
 Thurston's inequality is deduced here from the irreducible one (Layers 7.3 and 10.3). The annulus
 theorem is proved here in dimension at most three; its proof in dimension at least five lies
 outside this roadmap and outside GeometricTopology, Part II, and its four-dimensional proof is
@@ -95,6 +103,8 @@ Not statable at the pins:
 * Kondo's theorem (Layer 4.13): the pinned unknotting number is that of grid links
   (`TauCeti.GridLink.unknottingNumber`), and there is no Alexander polynomial of a grid link or
   of a geometric knot to compare it with;
+* the unknotting half of Layer 6.6, `g_s(K) ≤ u(K)` and `u(T(p, q)) = (p − 1)(q − 1)/2` for knots
+  in `S³`: as for Kondo's theorem, the pinned unknotting number is that of grid links only;
 * the Novikov–Rosenberg theorem (Layer 10.2): the pinned foliations are smooth of a fixed
   leaf dimension but carry no transverse orientation, and incompressibility of a leaf is not
   expressed;
@@ -285,6 +295,34 @@ knot in the boundary of a smooth compact contractible `4`-manifold is not integr
 concordant to any knot in `S³`. -/
 theorem levine_homology_concordance_theorem : TauCeti.LevineHomologyConcordanceTheorem := by
   sorry
+
+section SliceTorus
+
+open TauCeti
+
+attribute [local instance] finrank_euclideanSpace_fin_succ_fact
+
+/-- The slice genus of a knot in `S³` is its cobordism distance to the unknot: remove a small disc
+from a slice surface, or cap a cobordism from the unknot with the flat disc (Layer 6.6). -/
+theorem cobordismDistance_unknot_eq_sliceGenus
+    (K : SmoothCircleEmbedding (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)) :
+    TauCeti.cobordismDistance K TauCeti.unknot = TauCeti.sliceGenus K := by
+  sorry
+
+/-- **The Milnor conjecture from a sharp slice bound** (Layer 6.6): if a real function `ν` on
+knots in `S³` is bounded by twice the slice genus and reaches `(p − 1)(q − 1)` on the torus knot
+`T(p, q)`, then `T(p, q)` has slice genus `(p − 1)(q − 1)/2`. The upper bound is the genus of the
+canonical Seifert surface of the positive braid closure (Layers 4.3.5, 4.11, 6.1). Every
+slice-torus invariant satisfies the hypotheses. -/
+theorem sliceGenus_torusKnot_of_le_two_mul_sliceGenus
+    {ν : SmoothCircleEmbedding (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) → ℝ}
+    (hν : ∀ K (g : ℕ), TauCeti.sliceGenus K ≤ g → ν K ≤ 2 * g)
+    {p q : ℤ} (hp : 1 ≤ p) (hq : 1 ≤ q) (hpq : IsCoprime p q)
+    (htorus : ((p - 1) * (q - 1) : ℝ) ≤ ν (TauCeti.torusKnot p q hpq)) :
+    TauCeti.sliceGenus (TauCeti.torusKnot p q hpq) = (((p - 1) * (q - 1) / 2).toNat : ℕ∞) := by
+  sorry
+
+end SliceTorus
 
 /-! ## Layer 7: hyperbolic structures -/
 

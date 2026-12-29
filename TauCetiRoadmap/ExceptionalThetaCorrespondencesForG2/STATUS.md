@@ -1,46 +1,46 @@
-<!--tauceti-status:v1 {"roadmap":"ExceptionalThetaCorrespondencesForG2","to_sha":"22551463964c5558f34eb05c0bf847b3daa36760","ts":"2026-12-14T02:32:06Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"Aut(O) as pinned split G2, null-subspace and flag conjugacy, unitary SU3 stabilizers, and sections 0.3, 0.4, 0.6-0.9","state":"partial"},{"id":"Layer 1","state":"untouched"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","state":"untouched"},{"id":"Layer 10","state":"untouched"}],"readme_sha":"f450511ea467b3aa0a90d4fc7a71542c3658ea9bb0846d5fec03d43c76ee3845","roadmap":"ExceptionalThetaCorrespondencesForG2","to_sha":"22551463964c5558f34eb05c0bf847b3daa36760"}-->
+<!--tauceti-status:v1 {"roadmap":"ExceptionalThetaCorrespondencesForG2","to_sha":"c564c6809e20ce0e993ffd41f1f2b6197a11b1ac","ts":"2026-12-27T03:40:37Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"Aut(O) as pinned split G2, unitary SU3 stabilizers, the PGSp6 M2 Levi and moduli, G2 to Spin7 inclusions, and sections 0.3, 0.4, 0.7, 0.8","state":"partial"},{"id":"Layer 1","state":"untouched"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","state":"untouched"},{"id":"Layer 10","state":"untouched"}],"readme_sha":"86cfbdd85f448798205d8f9f7b3219677cd226bfe34ba69f4a955f1e95b887ba","roadmap":"ExceptionalThetaCorrespondencesForG2","to_sha":"c564c6809e20ce0e993ffd41f1f2b6197a11b1ac"}-->
 # Status: ExceptionalThetaCorrespondencesForG2
 
-This file documents the status of the ExceptionalThetaCorrespondencesForG2 roadmap up until `2255146` (2026-12-14T02:32:06Z). There may have been subsequent updates.
+This file documents the status of the ExceptionalThetaCorrespondencesForG2 roadmap up until `c564c68` (2026-12-27T03:40:37Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Work is confined to Layer 0. The automorphism theory of the split octonions over a fixed ring is substantial, the split-case stabilizers of §0.5 and the PGSp₆ Weyl chamber of §0.10 are done, and the null-subspace dimension bound is proved. The algebraic group G₂, conjugacy of null subspaces and the parameter bookkeeping are still open, and Layers 1 to 10 have not begun.
+**At a glance.** All the work so far is in Layer 0. The null geometry of §0.2, the split stabilizers of §0.5 and the Weyl chamber of §0.10 are done. The Jordan model of §0.9 now has its Siegel and Klingen Levis, and the centralizer computations of §0.6 exist at the level of Aut(𝕆). The algebraic group G₂, the unitary stabilizers, the G₂ parabolics, the dual-group inclusions and the parameter bookkeeping are still open. Layers 1 to 10 have not begun.
 
 ### Named results
 
-- **The setwise stabilizer of F×F is SL₃ ⋊ C₂.** Over every domain, the automorphisms of 𝕆 preserving the split quadratic subalgebra are the long-root SL₃ extended by a pinned involution that acts on it by the graph automorphism ([`specialLinearSemidirectEquivStabilizer`](https://taucetiproject.org/docs/TauCeti/Algebra/Octonion/Stabilizer.html#TauCeti.Octonion.specialLinearSemidirectEquivStabilizer)).
-- **The long-root SL₃ as a pointwise stabilizer.** Over every commutative ring, the image of SL₃ in Aut(𝕆) is exactly the subgroup fixing F×F pointwise, and equally the stabilizer of the idempotent ⟨1, 0, 0, 0⟩ ([`range_specialLinearAut_eq_fixingSubgroup`](https://taucetiproject.org/docs/TauCeti/Algebra/Octonion/Stabilizer.html#TauCeti.Octonion.range_specialLinearAut_eq_fixingSubgroup)).
-- **The positive Weyl chamber of PGSp₆.** In Siegel-Levi coordinates, a character is strictly positive on all nine positive coroots exactly when s₁ > s₂ > |s₃| ([`forall_pos_pairing_positiveCoroots_iff`](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/Symplectic/Similitude/PGSp6Chamber.html#TauCeti.PGSp6.forall_pos_pairing_positiveCoroots_iff)).
-- **The dimension bound for null subspaces.** A subspace of the imaginary split octonions in which every product vanishes has dimension at most two. This holds over every field, and the bound is attained ([`IsNullSubspace.finrank_le_two`](https://taucetiproject.org/docs/TauCeti/Algebra/Octonion/NullSubspace.html#TauCeti.Octonion.IsNullSubspace.finrank_le_two)).
-- **Transitivity on trace-one idempotents.** Over a local ring, Aut(𝕆) moves ⟨1, 0, 0, 0⟩ to every idempotent of trace one, so each such stabilizer is a conjugate of the long-root SL₃ ([`exists_map_diagIdempotent_eq`](https://taucetiproject.org/docs/TauCeti/Algebra/Octonion/Idempotent.html#TauCeti.Octonion.exists_map_diagIdempotent_eq)).
+- **Conjugacy of null subspaces and null flags.** Over every field, two null subspaces of the split octonions with the same dimension are conjugate under Aut(𝕆). Incident null flags of the same type are also conjugate, by one automorphism that moves both members ([`IsNullSubspace.exists_map_eq_and_map_eq_of_le`](https://taucetiproject.org/docs/TauCeti/Algebra/Octonion/NullSubspace.html#TauCeti.Octonion.IsNullSubspace.exists_map_eq_and_map_eq_of_le)).
+- **The setwise stabilizer of F×F is SL₃ ⋊ C₂.** Over every domain, the automorphisms preserving the split quadratic subalgebra are the long-root SL₃ extended by a pinned involution that acts by the graph automorphism. The SL₃ alone is the pointwise stabilizer ([`specialLinearSemidirectEquivStabilizer`](https://taucetiproject.org/docs/TauCeti/Algebra/Octonion/Stabilizer.html#TauCeti.Octonion.specialLinearSemidirectEquivStabilizer)).
+- **The Siegel Levi of PGSp₆ is GL₃.** The Levi preserving the standard and opposite Lagrangians, taken modulo the central pairs (z, z²), is identified with GL₃ by its action on ⟨x₁₂, x₁₃, x₂₃⟩ in the Jordan model ([`siegelLeviEquiv`](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/Symplectic/Similitude/PGSp6/Siegel.html#TauCeti.PGSp6.siegelLeviEquiv)).
+- **The Klingen Levi of PGSp₆ is GSp₄.** In the same way, the Levi stabilizing ⟨e₁⟩ and ⟨e₆⟩ is identified with GSp₄ through the roadmap's coordinate (t/ν)h on ⟨x₁₂, …, x₁₅⟩ ([`klingenLeviEquiv`](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/Symplectic/Similitude/PGSp6/Klingen.html#TauCeti.PGSp6.klingenLeviEquiv)).
+- **Centralizers in G₂.** Over a ring without zero divisors, the centralizer of the long-root SL₃ in Aut(𝕆) is μ₃ ([`centralizerRangeSpecialLinearAutEquiv`](https://taucetiproject.org/docs/TauCeti/Algebra/Octonion/Centralizer.html#TauCeti.Octonion.centralizerRangeSpecialLinearAutEquiv)). When 2 ≠ 0, the centralizer of the image of SO₃ is μ₃ ⋊ C₂ ([`centralizerMapSpecialIsometryGroupEquiv`](https://taucetiproject.org/docs/TauCeti/Algebra/Octonion/Centralizer.html#TauCeti.Octonion.centralizerMapSpecialIsometryGroupEquiv)).
 
 ### Notable definitions and infrastructure
 
-- **The automorphism group of a non-associative algebra.** It carries the F-points of G₂ in §0.1. Octonion automorphisms preserve trace, norm and the imaginary part, and they are determined by their action on that part ([`automorphismGroup`](https://taucetiproject.org/docs/TauCeti/Algebra/Algebra/AutomorphismGroup.html#TauCeti.automorphismGroup)).
-- **Unipotent automorphisms beyond SL₃.** The upper and lower vector automorphisms, exponentials of the vector derivations, sit alongside the long-root SL₃. They are the elementary operations the conjugacy argument of §0.2 calls for ([`upperAut`](https://taucetiproject.org/docs/TauCeti/Algebra/Octonion/Automorphism.html#TauCeti.Octonion.upperAut)).
-- **Der 𝕆 as the split Lie algebra of type G₂.** In characteristic zero, the derivation algebra is identified with the Serre-presented G₂, and the imaginary octonions are an irreducible module for it ([`g₂EquivDerivationLieAlgebra`](https://taucetiproject.org/docs/TauCeti/Algebra/Octonion/G2.html#TauCeti.Octonion.g₂EquivDerivationLieAlgebra)). The roadmap asks for the comparison on groups, so this does not settle §0.1.
+- **The automorphism group of a non-associative algebra.** It carries the F-points of G₂ ([`automorphismGroup`](https://taucetiproject.org/docs/TauCeti/Algebra/Algebra/AutomorphismGroup.html#TauCeti.automorphismGroup)).
+- **The Jordan model ∧²F⁶ ⊗ ν⁻¹.** These are the alternating matrices under the twisted action r⁻¹hxhᵀ ([`jordanSubrep`](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/Symplectic/Similitude/PGSp6/Jordan.html#TauCeti.PGSp6.jordanSubrep)). Its structure group preserves the Pfaffian, and the stabilizer of its unit is the similitude group, so the action factors through PGSp₆.
+- **Der 𝕆 is the split Lie algebra of type G₂.** In characteristic zero, the derivation algebra is identified with the Serre-presented G₂ ([`g₂EquivDerivationLieAlgebra`](https://taucetiproject.org/docs/TauCeti/Algebra/Octonion/G2.html#TauCeti.Octonion.g₂EquivDerivationLieAlgebra)). This is the Lie-algebra shadow of §0.1, not the group comparison it asks for.
 
 ### Roadmap coverage
 
-Layer 0 is partial, section by section:
+Layer 0 is partial; Layers 1 to 10 are untouched.
 
-- **§0.1:** the elementary automorphism API is done, together with base change of the Zorn model. The represented group scheme and its pinned identification with split G₂ are missing.
-- **§0.2:** the definition, the norm-zero property, invariance and the dimension bound are done. Conjugacy of equal-dimensional null subspaces and of null flags is not.
-- **§0.5:** the split case is done, both the pointwise SL₃ and the setwise SL₃ ⋊ C₂. The unitary stabilizers SU₃(K/F) and SU₃(K/F) ⋊ C₂ for a quadratic field K are absent.
-- **§0.10:** done as coordinate statements on characters and integral cocharacters.
-- **§0.3, §0.4, §0.6 to §0.9:** nothing has landed. A search finds no G₂ parabolics, binary-cubic Fourier data, Spin₇ dual-group inclusions, G₂ L-parameters, component groups or Pfaffian Jordan model for PGSp₆.
-
-Layers 1 through 10 are untouched.
+- **Done:** §0.2, over every field, and §0.10, as coordinate statements on characters and cocharacters.
+- **Partial:**
+  - **§0.1:** the points-level automorphism API and base change are done. The represented group scheme and its pinned comparison with split G₂ are missing.
+  - **§0.5:** the split case is done. The unitary SU₃(K/F) and SU₃(K/F) ⋊ C₂ are absent.
+  - **§0.6:** the SL₃ and SO₃ centralizers are done for Aut(𝕆), as is the branching 1 ⊕ 3 ⊕ 3∨ of the seven-module. The complex inclusions SL₃ → G₂ → Spin₇, the spin restriction 1 ⊕ 7 and the SO₄ kernel are not; Spin₇(ℂ) exists, with [centre ±1](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/CliffordAlgebra/Spin/Complex/Seven.html#TauCeti.mem_center_spinGroup_sumSquaresSeven_iff).
+  - **§0.9:** the model, the Pfaffian, the unit stabilizer and the M₃ and M₁ Levis are done. The M₂ Levi, the moduli and M₁₃ are missing.
+- **Not begun:** a search of the tree finds no G₂ parabolics (§0.3), no binary-cubic Fourier data (§0.4), no complex L-parameters (§0.7) and no raw or split component groups (§0.8).
 
 ## The frontier
 
-- **Conjugacy of null subspaces (§0.2).** Show that equal-dimensional null subspaces, and incident null line-plane flags, are conjugate under Aut(𝕆). The dimension bound, the explicit null plane, the long-root SL₃ and the short-root vector automorphisms are all in place, so this looks within reach.
-- **Unitary stabilizers (§0.5).** For a quadratic field K ⊂ 𝕆, identify the pointwise stabilizer with the quasi-split SU₃(K/F) through the hermitian structure on K⊥, and the setwise one with SU₃(K/F) ⋊ C₂. The split-case argument is the model to follow.
-- **The PGSp₆ Jordan model (§0.9).** Build J = ∧²F⁶ ⊗ ν⁻¹ with its Pfaffian cubic, the unit stabilizer PGSp₆ and the three maximal-parabolic Levis. A Pfaffian API exists in the tree. This would also give the §0.10 chamber its group-theoretic meaning.
-- **Aut(𝕆) as split G₂ (§0.1).** Represent the automorphism functor by a smooth connected affine group and compare it on groups with the Chevalley pinning. This needs pinned Chevalley groups from ReductiveGroups Layer 9, and it then unblocks the parabolics P and Q of §0.3.
-- **Dual groups and parameters (§§0.6 to 0.8).** These cover the inclusions SL₃ → G₂ → Spin₇ over ℂ, complex L-parameters and component groups. They depend on the spin-representation and dual-root-datum suppliers rather than on the octonion work.
+- **The rest of the PGSp₆ parabolics (§0.9).** Identify the M₂ Levi with (GL₂ × GL₂)/{(z, z⁻¹)}, acting on its matrix module by x ↦ αxβᵗ. Then compute the moduli |det|², |det α det β|⁵ and |ν|³, and the Levi of P₁₃.
+- **Unitary stabilizers (§0.5).** For a quadratic field K ⊂ 𝕆, identify the pointwise stabilizer with the quasi-split SU₃(K/F) through the hermitian structure on K⊥. The setwise stabilizer is then SU₃(K/F) ⋊ C₂.
+- **Exceptional dual-group inclusions (§0.6).** Build G₂(ℂ) → Spin₇(ℂ) compatibly with the spin eight-module restricting as 1 ⊕ 7, and identify (SL₂ × SL₂)/μ₂ with SO₄.
+- **Aut(𝕆) as split G₂ (§0.1).** Represent the automorphism functor by a smooth connected affine group and compare it with the Chevalley pinning on groups. The Lie-algebra identification exists; the group comparison needs pinned Chevalley groups from ReductiveGroups Layer 9.
+- **The G₂ parabolics P and Q (§0.3).** These are the stabilizers of a null plane and a null line, with their Heisenberg and three-step radicals. They wait on §0.1; Layer 1 waits on them.

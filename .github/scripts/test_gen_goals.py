@@ -292,6 +292,27 @@ class GenGoalsTest(unittest.TestCase):
             self.assertIn(message, self.error(root, stem), stem)
             self.assertTrue(self.error(root, stem).startswith(f"goals/{stem}.toml"), stem)
 
+    def test_a_root_at_a_line_that_names_no_id(self) -> None:
+        # `**(iii) ...**` and the item `1.` under a heading that is a word name no id of their own: a list names such a
+        # line by a citation that reaches it, so a root alone gives the item no key, and the goal does not resolve
+        # (it stopped the generator with a ValueError)
+        alpha = ("# Roadmap: alpha\n\n### 1.1 Collection\n\n*Needs:* none.\n\n**(iii) First.** Prove first.\n\n"
+                 "### Remarks\n\n1. Prove the bound.\n\n2. Prove the converse.\n")
+        beta = "# Roadmap: beta\n\n### 1.1 Base\n\n*Needs:* Alpha §Remarks.1, Alpha §iii.\n"
+        root = self.tree("unnamed", {"Alpha": alpha, "Beta": beta}, goals={
+            "Lettered": goal(("Alpha", ["iii"])), "Numbered": goal(("Alpha", ["1.1", "1"])),
+            "Cited": goal(("Alpha", ["1", "iii"]), ("Beta", None))})
+        for stem, line in (("Lettered", 7), ("Numbered", 11)):
+            self.assertEqual(self.error(root, stem), f"goals/{stem}.toml: TauCetiRoadmap/Alpha/README.md:{line} names no "
+                             "id of its own and no citation the goal reads names it, so its list has no key for it: "
+                             "reach it through a section that cites it, or give the line a label of its own")
+        # a citation among the goal's items names it
+        self.assertEqual(sorted(self.items(self.generate(root, "Cited"))), ["Alpha.Remarks.1", "Alpha.iii", "Beta.1.1"])
+        # the check reports the goal, and writes the other lists
+        code, output = self.command(root)()
+        self.assertEqual(code, 1, output)
+        self.assertIn("goals/Numbered.toml: TauCetiRoadmap/Alpha/README.md:11 names no id of its own", output)
+
     def test_archived_roadmaps(self) -> None:
         # Lattices is archived and a new roadmap takes its directory name; the archived one has an explicit id
         goals = {"Old": goal(("LatticesWithForms", None)), "New": goal(("TauCetiRoadmap/Lattices", None)),
@@ -764,7 +785,7 @@ substitution; Alpha §1.2 for the topology.
         b = root / "goals" / "B-items.md"
         b.write_text(b.read_text(encoding="utf-8").replace("partial: #17", "partial: #18"), encoding="utf-8")
         code, output = run()
-        self.assertEqual(code, 1, output)
+        self.assertEqual(code, gg.PROBLEMS_ONLY, output)
         self.assertIn("TauCetiRoadmap/Alpha/README.md:5: the lists record different state for it: "
                       "umbrellas/U-targets.md [ ] partial: #17, goals/A-items.md [ ] partial: #17, "
                       "goals/B-items.md [ ] partial: #18", output)
@@ -772,7 +793,7 @@ substitution; Alpha §1.2 for the topology.
         # state reaches the umbrella's list again, `Partial: #18` does not
         b.write_text(b.read_text(encoding="utf-8").replace("partial: #18", "Partial: #18"), encoding="utf-8")
         code, output = run()
-        self.assertEqual(code, 1, output)
+        self.assertEqual(code, gg.PROBLEMS_ONLY, output)
         self.assertIn("goals/B-items.md [ ] Partial: #18", output)
         b.write_text(b.read_text(encoding="utf-8").replace("Partial: #18", "Partial:  #17"), encoding="utf-8")
         u = root / "umbrellas" / "U-targets.md"
@@ -890,14 +911,14 @@ substitution; Alpha §1.2 for the topology.
         alpha.write_text(alpha.read_text(encoding="utf-8").replace("### 1.1 First\n", "### 1.1 First\n\n*Needs:* 1.2.\n"),
                          encoding="utf-8")
         code, output = run("--fix")
-        self.assertEqual(code, 1, output)
+        self.assertEqual(code, gg.PROBLEMS_ONLY, output)
         self.assertIn("goals/Small.toml: a cycle among its items that goals/cycle-exceptions.toml does not break: "
                       "Alpha.1.1 -> Alpha.1.2 -> Alpha.1.1", output)
         exceptions = root / "goals" / gg.EXCEPTIONS
         exceptions.write_text(gg.exceptions_text([("Alpha.1.1", "Alpha.1.2"), ("Alpha.1.1", "Gamma.2.1")]),
                               encoding="utf-8")
         code, output = run("--fix")
-        self.assertEqual(code, 1, output)
+        self.assertEqual(code, gg.PROBLEMS_ONLY, output)
         self.assertIn("`Alpha.1.1` needs `Gamma.2.1` is not a stated dependency of the goal Small", output)
         exceptions.write_text(gg.exceptions_text([("Alpha.1.1", "Alpha.1.2")]), encoding="utf-8")
         code, output = run("--fix")
@@ -1405,7 +1426,7 @@ public theorem same (n : Nat) : n = n := rfl
                           "carries no target-list marker until then", output)
             self.assertIn("goals/Work-items.md: differs from the generated file", output)
             code, output = run("--fix")
-            self.assertEqual(code, 1, output)
+            self.assertEqual(code, gg.PROBLEMS_ONLY, output)
             self.assertEqual(worker_read(items_path.read_text(encoding="utf-8"))[1][:1], ["no target-list marker"])
             self.assertIn("not yet a work list", items_path.read_text(encoding="utf-8"))
 
@@ -1437,7 +1458,7 @@ public theorem same (n : Nat) : n = n := rfl
         # a root that no longer resolves: the list loses its marker
         (root / "goals" / "Work.toml").write_text(work.replace('"Route"', '"Omega"'), encoding="utf-8")
         code, output = run("--fix")
-        self.assertEqual(code, 1, output)
+        self.assertEqual(code, gg.PROBLEMS_ONLY, output)
         self.assertIn("goals/Work.toml: `assignable = true` is refused while the goal does not resolve; "
                       "goals/Work-items.md loses its target-list marker", output)
         self.assertEqual(worker_read(items_path.read_text(encoding="utf-8"))[1][:1], ["no target-list marker"])
@@ -1479,7 +1500,7 @@ public theorem same (n : Nat) : n = n := rfl
         root = self.tree("keys-work", {"Fam": "# Roadmap: clash\n\n### A1 First\n### Aα1 Second\n"}, goals={
             "One": goal(("Fam", ["A1"]), assignable=True), "Two": goal(("Fam", ["Aα1"]))})
         code, output = self.command(root)("--fix")
-        self.assertEqual(code, 1, output)
+        self.assertEqual(code, gg.PROBLEMS_ONLY, output)
         self.assertIn("goals/One.toml: `assignable = true` is refused while the goal has a worker key that names "
                       "two sections;", output)
         self.assertNotIn("Two.toml: `assignable", output)

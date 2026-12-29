@@ -639,14 +639,44 @@ Prove the remaining forms:
 
 Do not assert effectivity for an arbitrary projective scheme without descended polarisation data.
 For spreading out, prove finite-presentation models for a polarised relative curve, section, group
-law, subgroup, and level data; prove that morphisms and equalities descend to a common model; and
-prove that the agreement locus for two finitely presented morphisms is representable and contains
-the original base after enlargement. Equality on geometric fibres is not used as a substitute for
-equality over a nonreduced base. The elliptic application using `𝒪_E(3[0])` is §1.5, after that
-line bundle has been constructed.
+law, subgroup, and level data, and prove that morphisms and equalities descend to a common model.
+The agreement of two morphisms is used in two forms, each with its hypotheses:
+
+- *Agreement locus.* Let `f : X ⟶ S` be finite locally free, or more generally affine with
+  `Γ(X, f⁻¹ U)` projective over `Γ(S, U)` for every affine open `U` of `S`, and let
+  `a, b : X ⟶ Y` be morphisms which agree after composition with a separated morphism `Y ⟶ Z`
+  (for instance two `S`-morphisms to a separated `S`-scheme). Then there is a closed subscheme of
+  `S` through which `t : T ⟶ S` factors exactly when `a` and `b` agree on `X ×_S T`, and its
+  formation commutes with base change. It is the Weil restriction along `f` of the equaliser of
+  `a` and `b`, which is a closed subscheme of `X` because `Y ⟶ Z` is separated
+  (`isClosedImmersion_equalizer_ι`); a finite locally free `f` is affine with projective sections
+  (`Scheme.Hom.projective_app`), and the Weil restriction is Tau Ceti's
+  `IdealSheafData.weilRestriction`, with its universal property `weilRestriction_le_ker_iff` and
+  its base change `weilRestriction_comap`.
+- *Enlargement.* Let `S = lim S_i` be the limit of a cofiltered system of quasi-compact schemes
+  over a base `B`, with affine transition maps, and let `Y ⟶ B` be locally of finite type. Two
+  `B`-morphisms `S_i ⟶ Y` which agree over `S` agree over some `S_j`, `j ⟶ i` (Mathlib
+  `Scheme.exists_hom_comp_eq_comp_of_locallyOfFiniteType`). In the situation of the first form
+  over `S_i`, with `Y ⟶ Z` also locally of finite type, if `a` and `b` agree on `X ×_{S_i} S`, then
+  some `S_j ⟶ S_i` factors through the agreement locus: apply the first sentence over the base `Z`
+  to the schemes `X ×_{S_i} S_j`, which are quasi-compact because `f` is affine. No
+  representability is used here.
+
+**Check.** The agreement locus is not representable for a source which is only flat of finite
+presentation. For the open immersion `Spec ℤ[1/2] ⟶ Spec ℤ` and the two components of
+`Spec (ℤ × ℤ)`, the two maps agree over `T` exactly when `2` is locally nilpotent on `T`. A scheme
+representing this condition would have a single point, so it would be `Spec A` with `2ᵐ = 0` in
+`A` for some `m`; but `Spec ℤ/2ᵐ⁺¹` satisfies the condition, and a ring map `A ⟶ ℤ/2ᵐ⁺¹` would
+send `2ᵐ` to zero.
+
+Equality on geometric fibres is not used as a substitute for equality over a nonreduced base. The
+elliptic application using `𝒪_E(3[0])` is §1.5, after that line bundle has been constructed.
 
 *Needs:* §0.2 for the group-scheme cases; Mathlib `Scheme.fpqcTopology` with its subcanonicity and
-effective-epimorphism instances, and Mathlib's limits of schemes and finite presentation; Tau Ceti
+effective-epimorphism instances, Mathlib's limits of schemes and finite presentation, and
+`Scheme.exists_hom_comp_eq_comp_of_locallyOfFiniteType`; Tau Ceti
+`IdealSheafData.weilRestriction` with `weilRestriction_le_ker_iff` and `weilRestriction_comap`,
+`isClosedImmersion_equalizer_ι`, `Scheme.Hom.projective_app`,
 `TauCeti.DescentDatum`, `TauCeti.sectionDescentEquiv`, `TauCeti.homDescentEquiv`,
 `DescentDatum.baseChangeHomEquiv`, `DescentDatum.descended`,
 `DescentDatum.isIso_toBaseChangeDescended_hom`, `DescentDatum.isPullback_toDescended`,
@@ -2003,9 +2033,9 @@ every residue field of `B` they are étale, finite and surjective over `Ell/B`
 (`hasProperty_etale_…`, `hasProperty_isFinite_…`, `hasProperty_surjective_…`; Loeffler,
 Proposition 3.8.2, states relative representability and étaleness of these two problems over
 `Ell/ℤ[1/N]`, and finiteness and surjectivity are the pinned theorems). `GL₂(ℤ/Nℤ)` acts on the right on `gammaNaive B N` in
-the ordinary source action `φ↦φ∘g` (`gammaNaiveAction`), freely over nonempty bases
+the adjugate action `φ↦φ∘adj(g)ᵗ` (`gammaNaiveAction`), freely over nonempty bases
 (`eq_one_of_gammaNaiveAction_hom_app_eq_self`). Its named full-to-point map retains
-φ(e₁). The matrix-labelled action required by Convention 5 is a target here:
+φ(e₂). The matrix-labelled action required by Convention 5 is a target here:
 define `φ·g=φ∘ρ(g)` with `ρ(g)=adj(g)ᵗ`, and the full-to-point map by φ(e₂).
 Prove their coordinate, composition, base-change and stabilizer laws, including
 `(P,Q)ᵗ·g=(dP−bQ,−cP+aQ)ᵗ` and invariance of the retained Q under `a=1,c=0`.
@@ -2371,7 +2401,7 @@ Three of the four are Tau Ceti's (supplier contracts), over `Ell/B` for every ba
 - the `[Γ(N)]`-structures `gamma B N`: the homomorphisms `φ : (ℤ/Nℤ)² →* E(S)` which are
   Drinfeld bases of `E[N]`, `∑_a [φ a] = E[N]` as closed subschemes (`IsDrinfeldBasis`; KM §3.1
   in the divisor form of its `(ℤ/Nℤ)²`-generators), with the right `GL₂(ℤ/Nℤ)`-action
-  `gammaAction` (source action `φ↦φ∘g`) and the triviality of `[Γ(1)]` (`gammaLevelOneIso`); KM's phrasing, that the
+  `gammaAction` (adjugate action `φ↦φ∘adj(g)ᵗ`) and the triviality of `[Γ(1)]` (`gammaLevelOneIso`); KM's phrasing, that the
   `N²` sections `φ a` form a full set of sections of `E[N]`, is the comparison KM 1.10.1 of
   Layer 4.1;
 - the `[Γ₁(N)]`-structures `gammaOne B N`: the sections of exact order `N` of Layer 4.1 (KM §3.2), with
@@ -3085,8 +3115,8 @@ Drinfeld-rigidity theorem.
 *Needs:* §§2.5, 3.2–3.3, 4.2–4.3, 5.1a–5.2, 6.1; the Convention-5
 matrix action and Q-projection of §3.2; Tau Ceti naiveLevelAction,
 naiveLevelMap, zmodProdMulAutEquiv, gammaOneToGammaZero and isRigid_gammaOneNaive.
-The first-vector projection and untwisted matrix action at the pin are source
-APIs, not the second-vector target used in these quotient formulas.
+The pinned full-to-point projection and matrix action are the second-vector projection
+and the adjugate action used in these quotient formulas.
 
 **Checks.**
 
@@ -4081,7 +4111,7 @@ KM 7.6.1:
   mapping injectively to `GL₂(ℤ/pⁿℤ)` and acting through Convention 5, and for
   every Katz–Mazur quotient on `gammaRelRepData`. The compiled prototype
   `regular_quotient_gamma_primePow` in `Suggested.lean` states the source-coordinate
-  version using the ordinary pinned action; transport its regularity conclusion
+  version using the ordinary action `φ↦φ∘g`, the pinned `gammaAction` composed with ρ; transport its regularity conclusion
   through Convention 5's source dictionary to obtain the required version: the
   quotient is finite flat of constant positive rank and regular of dimension two, and the
   projection is finite flat of degree `|H|`;
@@ -4096,7 +4126,7 @@ KM 7.6.1:
 
 - The canonical action of Convention 5 sends `(P,Q)ᵗ` to `(dP−bQ,−cP+aQ)ᵗ`.
   Thus `[[1,b],[0,d]]` gives `(dP−bQ,Q)` and fixes Q, with `a=1,c=0`.
-  For the source action `gammaAction`, the same semi-Borel fixes the first vector;
+  For the source action `φ↦φ∘g` (`gammaAction` composed with ρ), the same semi-Borel fixes the first vector;
   its translated regularity statement follows from Convention 5's source dictionary.
 - `H = 1` gives `[Γ(pⁿ)]` and the full semi-Borel gives `[Γ₁(pⁿ)]` (Layer 6.2, item 3, over `ℤ` by
   Layer 9.5), both regular by Layer 8.8; the degree `|H| = pⁿ φ(pⁿ)` of the projection agrees with
@@ -5203,7 +5233,7 @@ The following are consumed as they stand.
   targets, and, for `G` finite, finiteness of the projection when `A` is of finite type over a
   base ring `R` whose action commutes with that of `G`.
 - `TauCeti.GroupScheme.kernelBaseChangeIso`, `isPullback_kernel` and `isPullback_kernel_left`
-  (file `TauCeti/AlgebraicGeometry/GroupScheme/Kernel.lean`): for group objects of `Over S`
+  (file `TauCeti/AlgebraicGeometry/GroupScheme/Kernel/Basic.lean`): for group objects of `Over S`
   (Convention 2), the kernel of a homomorphism is the fibre over the identity section and its
   formation commutes with base change. Layer 2.1's `E[N]` is this kernel.
 - `TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme S` with `structureMap`, `toOver`, `Hom`,
@@ -5415,8 +5445,8 @@ The following are consumed as they stand.
   `ModuliProblem.homLevel` of file `HomLevel.lean`), and `ModuliProblem.IsRigid.of_hom` (file
   `ModularCurve/ModuliProblem.lean`): the naive problems `[Γ₁(N)]` and `[Γ(N)]` over `Ell/B` for
   every base `B`, as fibrewise-injective homomorphisms from `ℤ/Nℤ` and from `(ℤ/Nℤ)²`; the right
-  source action `φ↦φ∘g` of `GL₂(ℤ/Nℤ)` on the latter, free over
-  nonempty bases, and the source forgetful map retaining φ(e₁). Convention 5's
+  action `φ↦φ∘adj(g)ᵗ` of `GL₂(ℤ/Nℤ)` on the latter, free over
+  nonempty bases, and the forgetful map retaining φ(e₂). Convention 5's
   action uses precomposition with ρ(g) and its projection retains φ(e₂); their
   coordinate and equivariance laws are the targets of §3.2. The library also supplies rigidity of the naive `A`-structures
   whenever `A` has elements `a`, `b` with `a² ≠ 1`, `b ≠ 1`, `b ≠ a^{±1}`, hence of `[Γ(N)]` for
@@ -5432,7 +5462,7 @@ The following are consumed as they stand.
   `hasProperty_isFinite_gammaOneRelRepData` (file `Gamma/One.lean`), `gammaZero` and
   `gammaOneToGammaZero` (file `Gamma/Zero.lean`): the Drinfeld problems `[Γ(N)]` (Drinfeld
   bases), `[Γ₁(N)]` (points of exact order `N`) and `[Γ₀(N)]` (cyclic subgroups of order `N`)
-  over `Ell/B` for every base, the source action `φ↦φ∘g` on the first, the triviality of `[Γ(1)]` and
+  over `Ell/B` for every base, the action `φ↦φ∘adj(g)ᵗ` on the first, the triviality of `[Γ(1)]` and
   `[Γ₁(1)]`, the morphism `(E, P) ↦ (E, ⟨P⟩)`, and KM 3.6.0 for the first two: relative
   representability by the closed Drinfeld-basis locus of `E[N] ×_S E[N]` and by the exact-order
   scheme, finite over the base, with no invertibility hypothesis on `N`. Layers 4.2 and 4.4 consume
@@ -5628,7 +5658,8 @@ The following are consumed as they stand.
   and `comap_equalityLocus` (for `V(J)` finite locally free over `S`); and the closed-subgroup
   criterion `TauCeti.GroupScheme.exists_grpObj_isMonHom_iff_ker_le` (file
   `GroupScheme/ClosedSubgroup/Criterion.lean`).
-- *Quotients and Hom-schemes over an affine base* (§§0.2, 0.3, 0.6, 0.10): `TauCeti.GroupScheme.isColimitKernelCofork`
+- *Quotients and Hom-schemes over an affine base* (§§0.2, 0.3, 0.5, 0.6, 0.10):
+  `TauCeti.GroupScheme.isColimitKernelCofork`
   (a quasi-compact, flat and surjective homomorphism of group schemes is the cokernel of its
   kernel, file `GroupScheme/Cokernel.lean`); `Scheme.Hom.affineCoequalizerπ` with
   `isKernelPair_affineCoequalizerπ`, the instances `isFinite_affineCoequalizerπ`,
@@ -5651,7 +5682,11 @@ The following are consumed as they stand.
   `TauCeti.Algebra.WeilRestriction` with `WeilRestriction.homEquiv` and
   `WeilRestriction.baseChangeAlgEquiv`, `TauCeti.Bialgebra.HomAlgebra`, and the closed loci
   `IdealSheafData.weilRestriction` with `weilRestriction_le_ker_iff` (Weil restriction along a finite
-  projective algebra over an affine base).
+  projective algebra over an affine base); for the agreement locus of §0.5, `weilRestriction_comap`
+  (the Weil restriction commutes with base change), `isClosedImmersion_equalizer_ι` (file
+  `Morphisms/Separated.lean`: two morphisms which agree after composition with a separated morphism
+  have a closed equaliser) and `Scheme.Hom.projective_app` (file `Morphisms/Finite/Basic.lean`: a
+  finite locally free morphism has projective sections over every affine open of the base).
 - *Finite étale schemes* (§0.4): `Scheme.Hom.natCard_eq_finrank_of_etale` (over a separably closed
   field, the points of a finite étale scheme number its rank).
 - *Graded algebras, `Proj` and determinants* (§0.7): the relative `Proj`
