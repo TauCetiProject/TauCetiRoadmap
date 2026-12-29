@@ -3143,7 +3143,7 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `LieGroups.9.3` — §9.3 Connected subgroups of the positive triangular group (fp: 4292c0e61283; needs: LieGroups.1.4, LieGroups.2.2, LieGroups.4.1)
 - [ ] `LieGroups.9.4` — §9.4 Iwasawa decomposition (fp: 01bb38d2e204; needs: LieGroups.9.2, LieGroups.9.3)
 - [ ] `LieGroups.9.5` — §9.5 Restricted roots and KAK (fp: 7295af2c909a; needs: LieGroups.9.2, LieGroups.9.4)
-- [ ] `LieHighestWeight.3.1` — §3.1 PBW, its Rees algebra and the linear Poisson bracket (fp: 4da91be2ef94; needs: GroebnerGeometry.4.1, GroebnerGeometry.4.2, GroebnerGeometry.4.3, GroebnerGeometry.4.4, GroebnerGeometry.4.5, GroebnerGeometry.4.6, GroebnerGeometry.4.7, GroebnerGeometry.4.8, GroebnerGeometry.4.9, GroebnerGeometry.4.10, GroebnerGeometry.4.11)
+- [ ] `LieHighestWeight.3.1` — §3.1 PBW, its Rees algebra and the linear Poisson bracket (fp: cb8fb29fb8b3; needs: none)
 - [ ] `LieHighestWeight.3.2` — §3.2 Ordered and symmetrized first-order products (fp: 1f4bbc158f75; needs: none)
 - [ ] `LieHighestWeight.5.1` — §5.1 Opposition, ordinary duality and self-duality (fp: 75586491a0a8; needs: RootSystems.4.1, RootSystems.4.2, RootSystems.4.3)
 - [ ] `LieHighestWeight.6.1` — §6.1 Orbit sums and the integral root order (fp: aff508375a23; needs: none)
