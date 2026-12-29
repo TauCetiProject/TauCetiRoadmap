@@ -225,21 +225,16 @@ space with one dual moment block per global face, using the global ordering on b
 dimensions and construct the dual basis supported in closed face stars. Give the change of coordinates under
 vertex reordering.
 
-Prove `HasConnectedStars` when the mesh interior is a Lipschitz domain. At $x$ in the closed mesh take a
-neighbourhood missing all nonincident cells. Inside it choose a smaller neighbourhood whose intersection with
-$\Omega$ is connected, using an interior ball or a Lipschitz chart. Join interior points of any two incident
-cells there by a polygonal path. Perturb its vertices within the open set so segments miss all faces of
-codimension at least two and cross facet planes transversely. Justify this by avoiding finitely many proper
-affine spans when choosing the endpoints of each segment. The crossed facets give the required chain. In
-dimension one the two incident intervals already share the vertex.
-
-Show that matching on shared facets suffices. At a relative interior point of a common face use a chain of cells
-containing that point, proving each intervening facet contains the face. Prove closure under cellwise $d$.
+For a Lipschitz domain obtain `HasConnectedStars` from
+`TauCeti.SimplicialMesh.hasConnectedStars_of_isLipschitzDomain`. Use connected stars to show that
+matching on shared facets suffices. At a relative interior point of a common face take a chain of
+incident cells joined across facets and prove that each intervening facet contains the whole face.
+Deduce matching on that face by restricting along the chain. Prove closure under cellwise $d$.
 Assemble $I_h$ on compatible piecewise continuous forms and prove commutation on compatible piecewise smooth
 forms (each piece smooth on a neighbourhood of its closed cell). AFW06 §§5.1–5.2, AFW10 §5.2.
 
 *Needs:* §2.3; GalerkinMethodsAndLagrangeFiniteElements §2.2; Tau Ceti `SimplicialMesh.toSimplicialComplex`,
-`SimplicialMesh.HasConnectedStars`, `Set.IsLipschitzDomain`.
+`SimplicialMesh.HasConnectedStars`, `SimplicialMesh.hasConnectedStars_of_isLipschitzDomain`.
 
 **Checks.** Two triangles sharing an edge have four vertex and five Whitney edge unknowns. Reversing the common
 edge negates its integral in both local descriptions, leaving the assembled field unchanged.
@@ -247,13 +242,12 @@ edge negates its integral in both local descriptions, leaving the assembled fiel
 ### 3.2 Realization in the weak complex
 
 Map broken polynomial families to $W^k=L^2\Lambda^k(\Omega)$ by their values on open cells. Prove injectivity,
-and compute inner products by summing over cells. Apply the gluing criterion with a separate representative on
-each closed cell. Prove that the interior of each full-dimensional simplex is a Lipschitz domain. At a
-boundary point take a direction toward the barycentre. The active affine inequalities give a graph of the
-maximum of finitely many affine functions in transverse coordinates. Identify the approximate tangent with
-the facet direction on relative interiors and show that lower-dimensional intersections are surface-null. A
-shared facet's relative interior lies in $\Omega$ by the opposite half-space descriptions. Continuity upgrades
-almost-everywhere tangential equality to polynomial equality.
+and compute inner products by summing over cells. Use
+`Affine.Simplex.isLipschitzDomain_interior_closedInterior` for each full-dimensional cell and apply the
+gluing criterion with a separate representative on each closed cell. Identify the approximate tangent
+with the facet direction on relative interiors and show that lower-dimensional intersections are
+surface-null. A shared facet's relative interior lies in $\Omega$ by the opposite half-space descriptions.
+Continuity upgrades almost-everywhere tangential equality to polynomial equality.
 
 Deduce that the broken field lies in $V^k=H\Lambda^k(\Omega)$ exactly when it assembles, with weak $d$ equal to
 cellwise $d$. For necessity first restrict the weak derivative to each open cell. Prove sufficiency also for
@@ -264,7 +258,8 @@ Identify `TauCeti.HForm` isometrically with the graph space of `TauCeti.weakExtD
 by value and derivative. AFW06 Lemma 5.1, AFW10 Theorem 5.7.
 
 *Needs:* §3.1; SobolevDifferentialForms §2.1, §3.1, §3.4, §5.1, §5.4; MixedAndNonconformingFiniteElements §4.2;
-Tau Ceti `SimplicialMesh.restrict_domainOpens`, `SimplicialMesh.restrict_domain`.
+Tau Ceti `Affine.Simplex.isLipschitzDomain_interior_closedInterior`, `SimplicialMesh.restrict_domainOpens`,
+`SimplicialMesh.restrict_domain`.
 
 **Checks.** Across $x=0$ the form $\operatorname{sign}(x)\,dx$ has matching tangential traces and weak
 derivative zero. Replacing $dx$ by $dy$ gives a singular derivative on the interface.
@@ -624,13 +619,20 @@ bound (`exists_uniform_projections`). AFW06 Theorem 5.6, AFW10 Theorem 5.9 and C
 **Compatibility with Raviart–Thomas elements.** For $n\ge2$ take the last pair
 $T_{k+1}^{n-1}\to P_k^n$ and for $n=1$ take $P_{k+1}^0\to P_k^1$. Under the mesh hypotheses of
 this layer, transport the last two projections through the isometries of §3.3. Show that these are
-projections onto `rtFamiliesL2` and broken $P_k$, respectively, and that they send weak divergence
+projections onto `rtFamiliesL2 k` and `brokenPolyLp 2 k`, respectively, and that they send weak divergence
 pairs into `rtDivergenceGraph`. Use `mem_rtFamiliesL2_iff` and `mem_rtDivergenceGraph_iff` to recover
-the cellwise identities. For $n\ge2$ the same flux projection must also commute with the preceding
-differential.
+the cellwise identities.
+
+Tau Ceti's pressure reconstruction criterion characterizes the existence of this last pair. On
+intervals the divergence square is the only square. Compare
+[Tau Ceti PR #74510](https://github.com/TauCetiProject/TauCeti/pull/74510)
+for uniformly comparable adjacent lengths. For $n\ge2$ compare
+[Tau Ceti PR #74965](https://github.com/TauCetiProject/TauCeti/pull/74965) on shape-regular meshes
+with connected stars. Here the same flux projection must also commute with the preceding differential.
 
 *Needs:* §§6.1–6.3, §3.3, §4.2; Tau Ceti `ContinuousLinearMap.exists_isProj_of_mul_norm_le`,
-`ContinuousLinearMap.exists_commutingProjection_of_mul_norm_le`.
+`ContinuousLinearMap.exists_commutingProjection_of_mul_norm_le`, `SimplicialMesh.mem_rtFamiliesL2_iff`,
+`SimplicialMesh.mem_rtDivergenceGraph_iff`.
 
 **Checks.** If $Q=3P/4$ for a projection $P$, correction gives $P$. The corrected top map cannot in general be
 the orthogonal projection of §2.3. On one interval with Whitney elements that would force the slope of the
@@ -856,6 +858,11 @@ to zero.
   `ncard_cells_meeting_le` and `cellDiam_le_pow_mul_cellDiam_of_inter_nonempty`. Use
   `TauCeti.OrderedSimplicialChain.boundary` for incidence signs and `Set.IsLipschitzDomain.exists_segment_chain`
   for the path bound.
+- For §3.1 use
+  [`TauCeti.SimplicialMesh.hasConnectedStars_of_isLipschitzDomain`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/NumericalAnalysis/FiniteElement/ConnectedStars.lean)
+  to pass from the domain hypothesis to facet connectivity. For §3.2 use
+  [`Affine.Simplex.isLipschitzDomain_interior_closedInterior`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/Analysis/Sobolev/LipschitzDomain/Simplex.lean)
+  to apply the trace and gluing results on simplex interiors.
 - In `LinearPMap` use `graphSpace`, `inner_toGraphSpace`, `harmonicSpaceEquivCohomology` and
   `mem_graph_hodgeLaplacian_iff`. Use `TauCeti.norm_le_of_cochainProjection` and
   `TauCeti.exists_mem_apply_eq_and_norm_le_of_cochainProjection` for graph estimates and
@@ -869,10 +876,16 @@ to zero.
   [`TauCeti.polynomial_deRham_exact`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/RingTheory/MvPolynomial/Nedelec.lean)
   and
   [`rtFamiliesL2` and `rtDivergenceGraph`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/NumericalAnalysis/FiniteElement/RaviartThomas/CommutingProjection.lean)
-  for §3.3, and
+  for §§3.3 and 6.4, and
   [projection correction](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/Analysis/Normed/Operator/ObliqueProjection.lean)
   for §6.4. Apply the commuting-pair result to the graph of the discrete differential. Uniqueness of the inverse
   on its range makes adjacent squares agree.
+- The comparison in §6.4 uses the statement of
+  [`TauCeti.SimplicialMesh.exists_commutingProjection_iff_exists_pressureReconstruction`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/NumericalAnalysis/FiniteElement/RaviartThomas/PressureReconstruction.lean).
+  The criterion asks for an $L^2$-bounded linear reconstruction $R$ of broken pressures in $H^1_0$
+  that preserves their moments and satisfies $\|\nabla Rq\|_2\le C\|P_{RT}\nabla Rq\|_2$, where
+  $P_{RT}$ is the $L^2$-orthogonal projection onto the flux space. The simultaneous construction
+  in §§6.1–6.4 is independent of this criterion.
 
 ## References
 
