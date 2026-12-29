@@ -9,12 +9,14 @@ The roadmap is `README.md` in this folder; this file is not the roadmap. It stat
 principal definitions and headline theorems directly over Mathlib's `StateTransition` API, each
 with `sorry`. Every definition has a real body.
 
-Headlines left to `README.md` only:
+Headlines and supporting lemmas left to `README.md` only:
 - Undecidability of standard Turing machine halting (§1.2) awaits the `Primcodable` encoding of
   finite `StdTM` tables defined in §1.2.
-- Symmetry invariance (§0.2) and the per-machine metric bound `marks ≤ space ≤ steps` and full
-  configuration bisimulation (§0.1) are specified in `README.md` (with `zipHalts_iff_intHalts`
-  below recording the blank-tape `EvalsToInTime` specialization).
+- Symmetry invariance (§0.2), the per-machine blank-tape metric bound `marks ≤ space ≤ steps`, and
+  the arbitrary-configuration tape bisimulation (§0.1) are supporting lemmas for Layer 2 (whose
+  resulting ordering `busyBeaverMarks ≤ busyBeaverSpace ≤ busyBeaverSteps` is stated in
+  `busyBeaver_ordering_and_mono`, and whose blank-tape `EvalsToInTime` specialization is stated in
+  `zipHalts_iff_intHalts`) rather than separate headline theorems.
 -/
 
 @[expose] public section
@@ -54,7 +56,8 @@ structure IntTapeCfg (Q Γ : Type*) where
   head : ℤ
   tape : ℤ → Γ
 
-/-- Single step of a standard Turing machine on `IntTapeCfg`; `none` denotes halting (README 0.1). -/
+/-- Single step of a standard Turing machine on `IntTapeCfg`; `none` denotes halting
+(README 0.1). -/
 def StdTM.intStep {Q Γ : Type*} (M : StdTM Q Γ) (cfg : IntTapeCfg Q Γ) :
     Option (IntTapeCfg Q Γ) :=
   match M cfg.state (cfg.tape cfg.head) with
@@ -159,10 +162,11 @@ theorem exists_stdTM_simulating_partrec (c : Nat.Partrec.Code) :
           (c.eval x).Dom) ∧
         (∀ y : ℕ, y ∈ c.eval x →
           ∃ t : ℕ,
-            (M.zipStepWithTape^[t] (some ⟨0, hn⟩, Turing.Tape.mk₁ (List.replicate x true))).1 = none ∧
+            (M.zipStepWithTape^[t]
+              (some ⟨0, hn⟩, Turing.Tape.mk₁ (List.replicate x true))).1 = none ∧
             Set.ncard {i : ℤ |
-              (M.zipStepWithTape^[t] (some ⟨0, hn⟩, Turing.Tape.mk₁ (List.replicate x true))).2.nth i =
-                true} = y) :=
+              (M.zipStepWithTape^[t]
+                (some ⟨0, hn⟩, Turing.Tape.mk₁ (List.replicate x true))).2.nth i = true} = y) :=
   sorry
 
 /-- **Universal 2-symbol standard Turing machine (Turing 1936; Shannon 1956)**: a single fixed

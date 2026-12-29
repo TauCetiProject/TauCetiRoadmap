@@ -16,32 +16,33 @@ theory independence for `BB(n)`.
 
 The headline theorems are these.
 
-- **Standard `TM(n, m)` semantics, tape bisimulation, symmetries, and macro-bisimulation.**
+- **Standard `TM(n, m)` semantics, tape bisimulation, and macro-bisimulation.**
   Standard 5-tuple 1-tape Turing machines over arbitrary state and symbol types are step-for-step
   bisimilar between zipper tapes and textbook `ℤ`-indexed tapes, preserving halting step count,
-  final non-blank mark count, and distinct read-cell count (satisfying `marks ≤ space ≤ steps`).
-  State permutations fixing the start state, non-blank symbol permutations, and left–right
-  reflections preserve all three halting metrics, and stuttering macro-bisimulation (extending
-  Mathlib's step-refinement theorem with delayed halting) transfers halting across multi-step
-  encodings.
+  final non-blank mark count, and distinct read-cell count; as supporting lemmas for Layer 2, runs
+  from the blank tape satisfy `marks ≤ space ≤ steps` and all three metrics are invariant under
+  start-preserving state permutations, blank-preserving symbol permutations, and left–right
+  reflections. Stuttering macro-bisimulation (extending Mathlib's step-refinement theorem with
+  delayed halting) transfers halting across multi-step encodings.
 - **Model equivalences, multi-tape simulation, Turing completeness, and Universal Turing Machine.**
   Standard 5-tuple Turing machines are step-for-step inter-simulable with Post–Turing machines
   (constant factor `2` overhead in either direction), simulate arbitrary `k`-tape Turing machines
-  with quadratic time overhead `O((t + |w| + 1)²)` (Hartmanis–Stearns 1965, Theorem 2;
-  Hopcroft–Ullman 1979, Theorem 7.8), and compute every partial recursive function (leaving exact
-  unary output upon halting). There exists a single fixed 2-symbol Universal Turing Machine
+  with quadratic time overhead `O((t + |w| + 1)²)` (Hartmanis–Stearns 1965, Theorem 6;
+  Hopcroft–Ullman 1979, Chapters 7 and 12), and compute every partial recursive function (leaving
+  exact unary output upon halting). There exists a single fixed 2-symbol Universal Turing Machine
   simulating arbitrary encoded partial recursive functions (Turing 1936, §§6–7; Shannon 1956),
   making standard Turing machine halting undecidable.
 - **Busy Beaver functions, Radó's uncomputability theorem, and theory independence.** For all
   `n ≥ 1` and `m ≥ 1`, the maximum halting runtime `BB(n, m)`, non-blank tape score `Σ(n, m)`, and
   visited tape span `BB_space(n, m)` are well-defined and attained, satisfy
   `Σ(n, m) ≤ BB_space(n, m) ≤ BB(n, m)`, grow strictly in `n` (`BB(n, m) < BB(n + 1, m)`), and are
-  monotone in `m` (`BB(n, m) ≤ BB(n, m + 1)`). Radó's theorem (1962, §3) proves that `Σ(n, 2)`,
-  `BB_space(n, 2)`, and `BB(n, 2)` eventually dominate every total computable function and are
-  uncomputable. Consequently, every `Π⁰₁`-sound recursively enumerable arithmetical theory
-  (including every consistent r.e. extension of `PA` or `ZFC`) hits a state threshold `N_T` beyond
-  which it can prove no upper bound `BB(n) ≤ B` (generalizing the `ZFC` instance of
-  Yedidia–Aaronson 2016, §1.3).
+  monotone in `m` (`BB(n, m) ≤ BB(n, m + 1)`). Radó's theorem (1962, §3) proves that `Σ(n, 2)` and
+  `BB(n, 2)` eventually dominate every total computable function and are uncomputable (with
+  domination and uncomputability of `BB_space(n, 2)` following immediately from
+  `Σ(n, 2) ≤ BB_space(n, 2) ≤ BB(n, 2)`). Consequently, every `Π⁰₁`-sound recursively enumerable
+  arithmetical theory (including every consistent r.e. extension of `PA` or `ZFC`) hits a state
+  threshold `N_T` beyond which it can prove no upper bound `BB(n) ≤ B` (generalizing the `ZFC`
+  instance of Yedidia–Aaronson 2016, §1.3).
 
 This roadmap rests solely on Mathlib's state-transition, Turing tape, Post–Turing / stack Turing
 machine, and partial recursive function APIs. It stands independently of
@@ -81,8 +82,9 @@ independence.
   all-blank tape (`0` / `default : Γ`). A halting transition `(_, _, none)` counts as **1 step**
   (the final halting step), executes its write onto the final tape (counted by `Σ(n, m)`), and
   counts only distinct tape cells *read* at steps `0, …, t - 1` prior to halting for
-  `BB_space(n, m)` (the `bbchallenge` read-cell convention; compare the cell-visiting space function
-  of Ben-Amram–Petersen 2002, §2, pp. 2–3, which differs by at most `1`). For compact prose
+  `BB_space(n, m)` (the `bbchallenge` project's read-cell convention; compare the cell-visiting
+  space function of Ben-Amram–Petersen 2002, §2, pp. 2–3, which is the published reference and
+  differs by at most `1` when the post-halt landing cell is counted). For compact prose
   examples, states `0, 1, …` are written `A, B, …`, halt `none` as `Z`, symbols as `0, 1, …`,
   directions as `L, R`, and transitions grouped by symbol and separated across states by `_` (e.g.,
   `1RZ---` for a 1-state binary machine with `0, 0 ↦ (1, R, none)`).
@@ -190,7 +192,7 @@ multi-tape Turing machines, and `Nat.Partrec.Code`:
      move `right`, then rewrite unchanged + move `left`), satisfying
      `(StateTransition.eval M.zipStep (Sum.inl q, T)).Dom ↔ (StateTransition.eval (Turing.TM0.step M₀) ⟨q, T⟩).Dom`;
 - **multi-tape-to-1-tape simulation (`exists_stdTM_simulating_multiTape`, Hartmanis–Stearns 1965,
-  Theorem 2, pp. 291–293; Hopcroft–Ullman 1979, Theorem 7.8, pp. 161–163):** define `k`-tape
+  Theorem 6; Hopcroft–Ullman 1979, Chapters 7 and 12):** define `k`-tape
   standard Turing machines `MultiTapeTM`
   (`MultiTapeTM k Q Γ := Q → (Fin k → Γ) → (Fin k → Γ × Turing.Dir) × Option Q`) with
   configurations `MultiTapeCfg` (`MultiTapeCfg k Q Γ := Q × (Fin k → Turing.Tape Γ)`) and step
@@ -209,23 +211,28 @@ multi-tape Turing machines, and `Nat.Partrec.Code`:
   (track-interleaving with virtual head markers initialized on the fly at cell `0`, left–right
   sweep per simulated step, and final head alignment onto tape-0's virtual head);
 - **binary alphabet reduction and Turing completeness (`exists_stdTM_simulating_partrec`,
-  Hopcroft–Ullman 1979, §7.5; Shannon 1956):** every `c : Nat.Partrec.Code` compiles to a 2-symbol
+  Hopcroft–Ullman 1979, Chapter 7; Shannon 1956):** every `c : Nat.Partrec.Code` compiles to a 2-symbol
   standard Turing machine `M : StdTM (Fin n) Bool` (`[NeZero n]`) preserving halting on unary input
   `Turing.Tape.mk₁ (List.replicate x true)` and leaving exactly `y` `true` symbols on the final
   tape (via `M.zipStepWithTape`) whenever `y ∈ c.eval x`.
 
-Route for Turing completeness. Compose Mathlib's built-in compilation chain
-`Nat.Partrec.Code → Turing.TM2 → Turing.TM1 → Turing.TM1` (over `Bool` via `Turing.TM1to1`,
-using `Turing.TM1to1.exists_enc_dec` and `Turing.TM1to1.tr_respects` for binary symbol coding)
+Route for Turing completeness. Compose Mathlib's built-in compilation chain from
+`Nat.Partrec.Code` to `Turing.ToPartrec.Code` (via `Nat.Partrec'.of_part` in
+`Mathlib/Computability/PartrecBasis.lean` and `Turing.ToPartrec.Code.exists_code` in
+`Mathlib/Computability/TuringMachine/Config.lean`), followed by
+`Turing.ToPartrec.Code → Turing.TM2` (via `Turing.PartrecToTM2.tr_eval`) `→ Turing.TM1` (via
+`Turing.TM2to1`) `→ Turing.TM1` (over `Bool` via `Turing.TM1to1`, using
+`Turing.TM1to1.exists_enc_dec` and `Turing.TM1to1.tr_respects` for binary symbol coding)
 `→ Turing.TM0` (via `Turing.TM1to0`, whose finite-support theorems restrict the reachable state
-set to `Fin n₀`) with `exists_stdTM_simulating_tm0`, wrapped by finite unary-to-binary input
+set to `Fin n₀`), and then `exists_stdTM_simulating_tm0`, wrapped by finite unary-to-binary input
 conversion and binary-to-unary output conversion (note that `Turing.TM1to1` already handles the
 reduction from an arbitrary finite alphabet to `Bool` via fixed-width binary blocks).
 
 *Needs:* Mathlib `StateTransition.eval`, `StateTransition.Respects`, `StateTransition.tr_eval_dom`,
-`Turing.TM0.Machine`, `Turing.TM0.step`, `Turing.Tape.mk₁`, `Nat.Partrec.Code`,
-`Turing.PartrecToTM2`, `Turing.TM2to1`, `Turing.TM1to1`, `Turing.TM1to1.exists_enc_dec`,
-`Turing.TM1to1.tr_respects`, `Turing.TM1to0`; §§0.1–0.2.
+`Turing.TM0.Machine`, `Turing.TM0.step`, `Turing.Tape.mk₁`, `Nat.Partrec.Code`, `Nat.Partrec'`,
+`Nat.Partrec'.of_part`, `Turing.ToPartrec.Code`, `Turing.ToPartrec.Code.exists_code`,
+`Turing.PartrecToTM2`, `Turing.PartrecToTM2.tr_eval`, `Turing.TM2to1`, `Turing.TM1to1`,
+`Turing.TM1to1.exists_enc_dec`, `Turing.TM1to1.tr_respects`, `Turing.TM1to0`; §§0.1–0.2.
 
 **Checks.**
 
@@ -238,7 +245,7 @@ reduction from an arbitrary finite alphabet to `Bool` via fixed-width binary blo
 
 Define a `Primcodable` finite encoding for finite standard Turing machines `StdTM (Fin n) (Fin m)`
 (storing `(n, m)` and the flat transition table). Prove (Turing 1936, §§6–7, pp. 241–246, for the
-universal Turing machine; Shannon 1956, pp. 157–165, and Hopcroft–Ullman 1979, §8.3, for the
+universal Turing machine; Shannon 1956, pp. 157–165, and Hopcroft–Ullman 1979, Chapter 8, for the
 2-symbol reduction and halting undecidability):
 
 - **Universal 2-symbol standard Turing machine (`exists_universal_stdTM`):** there exist a single
@@ -248,8 +255,8 @@ universal Turing machine; Shannon 1956, pp. 157–165, and Hopcroft–Ullman 197
   `(StateTransition.eval U.zipStep (⟨0, hn⟩, Turing.Tape.mk₁ (enc c x))).Dom ↔ (c.eval x).Dom`;
 - **undecidability of standard Turing machine halting:** halting of encoded 2-symbol standard
   Turing machines—both on binary/unary inputs and on the blank tape (prepending a finite
-  `|enc c x|`-state initialization chain to `U`)—is undecidable (by reduction from Mathlib's
-  `ComputablePred.halting_problem`).
+  `(|enc c x| + 1)`-state initialization chain with turnaround state to `U`)—is undecidable (by
+  reduction from Mathlib's `ComputablePred.halting_problem`).
 
 Route. Apply `exists_stdTM_simulating_partrec` (§1.1) to a universal `Nat.Partrec.Code` evaluator
 (or construct a 3-tape `MultiTapeTM` interpreter and compress to a 1-tape 2-symbol `StdTM` via
@@ -279,7 +286,8 @@ all-`0` blank tape:
 - **`busyBeaverSpace`** `(n m : ℕ) : ℕ` (`BB_space(n, m)`): `sSup` of visited (read) cell counts
   `Set.ncard {i : ℤ | ∃ s < t, head(s) = i}` over all halting `M : StdTM (Fin n) (Fin m)`.
 
-Prove (Radó 1962, §3, pp. 879–882; Ben-Amram–Petersen 2002, §2, pp. 2–3):
+Prove (Radó 1962, §3, pp. 879–882, for `Σ` and `BB`; Ben-Amram–Petersen 2002, §2, pp. 2–3, for
+space-related busy beaver functions):
 
 - **finiteness and achievability:** since `StdTM (Fin n) (Fin m)` is finite (`Fintype`), for all
   `0 < n` and `0 < m` the sets of halting steps, marks, and visited cells are finite and nonempty
@@ -305,7 +313,8 @@ Prove (Radó 1962, §3, pp. 879–882; Ben-Amram–Petersen 2002, §2, pp. 2–3
 
 ### 2.2 Radó's domination and uncomputability theorem and theory independence
 
-Prove (Radó 1962, §3, pp. 879–882, for domination and uncomputability; Yedidia–Aaronson 2016,
+Prove (Radó 1962, §3, pp. 879–882, for domination and uncomputability of `Σ` and `BB`, with
+`BB_space` following immediately from `Σ ≤ BB_space ≤ BB`; Yedidia–Aaronson 2016,
 §1.3, pp. 301–304, for the `ZFC` unprovability instance, with the general threshold form below
 derived directly from Radó domination by dovetailing):
 
@@ -340,12 +349,12 @@ independence, if infinitely many `n` admitted some `B` with `provesBound n B`, d
 
 **Checks.**
 
-- In `exists_bb_unprovable_upper_bound`, `Π⁰₁`-soundness (`hsound`) is essential: an inconsistent
+- In `exists_bb_unprovable_upper_bound`, the `Π⁰₁`-soundness hypothesis is essential: an inconsistent
   theory (or the c.e. predicate `provesBound n B := B = 0`) proves `BB(n) ≤ 0` for all `n`. Note
-  that `BB(n) ≤ B` is `Π⁰₁`, so over `PA` mere consistency suffices for `hsound` (even the
-  `Σ⁰₁`-unsound consistent theory `PA + ¬ Con(PA)` cannot prove any false upper bound `BB(n) ≤ B`,
-  since every true `BB(n) > B` is a `Σ⁰₁` witness provable in `PA`; `Σ⁰₁`-soundness is needed only
-  to rule out false halting claims or false lower bounds).
+  that `BB(n) ≤ B` is `Π⁰₁`, so over `PA` mere consistency suffices for the soundness hypothesis
+  (even the `Σ⁰₁`-unsound consistent theory `PA + ¬ Con(PA)` cannot prove any false upper bound
+  `BB(n) ≤ B`, since every true `BB(n) > B` is a `Σ⁰₁` witness provable in `PA`; `Σ⁰₁`-soundness is
+  needed only to rule out false halting claims or false lower bounds).
 
 ---
 
@@ -387,13 +396,16 @@ The following belong elsewhere:
   `StateTransition.Reaches₁`, `StateTransition.EvalsTo`, `StateTransition.EvalsToInTime`,
   `StateTransition.Respects`, `StateTransition.tr_eval_dom`.
 - `Mathlib/Computability/TuringMachine/Tape.lean`, `PostTuringMachine.lean`,
-  `StackTuringMachine.lean`, `ToPartrec.lean`: `Turing.Tape`, `Turing.Dir`, `Turing.Tape.nth`,
-  `Turing.Tape.move`, `Turing.Tape.write`, `Turing.Tape.mk₁`, `Turing.TM0.Machine`,
-  `Turing.TM0.step`, `Turing.PartrecToTM2`, `Turing.TM2to1`, `Turing.TM1to1`,
-  `Turing.TM1to1.exists_enc_dec`, `Turing.TM1to1.tr_respects`, `Turing.TM1to0`.
-- `Mathlib/Computability/PartrecCode.lean`, `Partrec.lean`, `Halting.lean`, `RE.lean`,
-  `Primrec/Basic.lean`, `Primrec/List.lean`: `Nat.Partrec.Code`, `Computable`, `Computable₂`,
-  `ComputablePred.halting_problem`, `REPred`, `Primcodable`.
+  `StackTuringMachine.lean`, `Config.lean`, `ToPartrec.lean`: `Turing.Tape`, `Turing.Dir`,
+  `Turing.Tape.nth`, `Turing.Tape.move`, `Turing.Tape.write`, `Turing.Tape.mk₁`,
+  `Turing.TM0.Machine`, `Turing.TM0.step`, `Turing.ToPartrec.Code`,
+  `Turing.ToPartrec.Code.exists_code`, `Turing.PartrecToTM2`, `Turing.PartrecToTM2.tr_eval`,
+  `Turing.TM2to1`, `Turing.TM1to1`, `Turing.TM1to1.exists_enc_dec`, `Turing.TM1to1.tr_respects`,
+  `Turing.TM1to0`.
+- `Mathlib/Computability/PartrecCode.lean`, `PartrecBasis.lean`, `Partrec.lean`, `Halting.lean`,
+  `RE.lean`, `Primrec/Basic.lean`, `Primrec/List.lean`: `Nat.Partrec.Code`, `Nat.Partrec'`,
+  `Nat.Partrec'.of_part`, `Computable`, `Computable₂`, `ComputablePred.halting_problem`, `REPred`,
+  `Primcodable`.
 - `Mathlib/Data/Fintype/Defs.lean`, `Mathlib/Data/Set/Card.lean`, `Mathlib/Logic/Equiv/Defs.lean`,
   `Mathlib/Order/ConditionallyCompleteLattice/Basic.lean`, `Mathlib/Order/Lattice/Nat.lean`:
   `Fintype`, `Set.ncard`, `Equiv.Perm`, `sSup`.
@@ -407,9 +419,9 @@ The following belong elsewhere:
 - T. Radó, "On non-computable functions", *Bell System Tech. J.* **41** (1962), 877–884 (§3,
   pp. 879–882).
 - J. Hartmanis and R. E. Stearns, "On the computational complexity of algorithms", *Trans. Amer.
-  Math. Soc.* **117** (1965), 285–306 (Theorem 2, pp. 291–293).
+  Math. Soc.* **117** (1965), 285–306 (Theorem 6).
 - J. E. Hopcroft and J. D. Ullman, *Introduction to Automata Theory, Languages, and Computation*,
-  Addison–Wesley (1979), §7.5 (Theorem 7.8, pp. 161–163) and §8.3.
+  Addison–Wesley (1979), Chapters 7, 8, and 12.
 - A. M. Ben-Amram and H. Petersen, "Improved bounds for functions related to busy beavers", *Theory
   Comput. Syst.* **35** (2002), 1–11 (§2, pp. 2–3).
 - A. Yedidia and S. Aaronson, "A relatively small Turing machine whose behavior is independent of
