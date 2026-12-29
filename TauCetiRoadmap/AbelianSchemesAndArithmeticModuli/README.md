@@ -2398,6 +2398,8 @@ equivariant for every automorphism `σ` of `Ω` over `Ω₀`, acting on `H¹_et(
 `id_(A₀) × Spec σ`, on `V_ℓ A` through points (`σ_*`), on `Hom_{ℚ_ℓ}(V_ℓ A, ℚ_ℓ)` by `χ ↦ χ ∘ σ_*⁻¹`, and
 on `ℚ_ℓ(−1)` through the roots of unity of `Ω`. A4.4 (2)
 states (1) over an algebraically closed field without the action.
+A5.7 gives the polarized comparison over an algebraic closure when ℓ is prime to the
+polarization degree; A4.15 removes that restriction over ℚℓ.
 
 Route. For an algebraic closure `Ω̄` of `Ω`, `Spec Ω̄ → Spec Ω` and its base change `A_(Ω̄) → A` are
 universal homeomorphisms, so they induce isomorphisms on étale cohomology with finite coefficients
@@ -2438,6 +2440,8 @@ A4.4 uses these geometric contracts on proper `A` over algebraically closed `k`,
 invertible `ℓ` and normalized constant coefficients at all finite levels.
 A4.1 uses EtaleCohomologyFoundations §§F.0.1–F.0.3 and §F.4.1 for finite lisse sheaves,
 monodromy, and the Tate module and Tate twist as lisse adic systems.
+A4.15 uses EtaleCohomologyFoundations §F.0.4 to transport étale cohomology along the
+universal homeomorphism from an algebraic closure of a separably closed field.
 
 
 ## Layer A5: Complex uniformization and families
@@ -4764,6 +4768,8 @@ polarizations and Lie exponentials.
 
 ## Downstream consumers
 
+- **NeronModelsAndHeightsPartII** §2.8 uses A4.15's equivariant polarized comparison
+  to identify its local polynomials with the local Euler factors.
 - The A0.1 points API supplies **NeronModelsAndSemistableAbelianVarieties** §§1.5, 1.8, 1.10
   with point groups and pullback comparisons of the underlying group schemes, and **ModularCurvesPartII** with
   homomorphisms on relative elliptic-curve points. **RelativeJacobiansAndIntegralCurveModels**
@@ -5280,6 +5286,9 @@ are those of Tau Ceti `f98bd9c` (with Mathlib `9a422c5`), the revision at which 
   cocycle. No descent of an unpolarized scheme is inferred from this contract.
 
 ### From EtaleCohomologyFoundations
+
+A4.15 uses EtaleCohomologyFoundations §F.0.4 to transport étale cohomology along the
+universal homeomorphism from an algebraic closure of a separably closed field.
 
 A4.1 uses EtaleCohomologyFoundations §§F.0.1–F.0.3 for the finite lisse levels of
 `T_ℓ A`, their geometric fibres and monodromy, and the compatible twists `μ_{ℓ^r}`.
