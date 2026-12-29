@@ -1294,11 +1294,11 @@ commutative group schemes `X`, `Y` over a scheme and a biextension `B` of
 `(X, Y)` by `𝔾_m`, the pairs `(x, σ)` with `σ` a splitting of the tangent sequence of the row of `B` at
 `x` form a commutative extension `G_B` of `X` by `V(ω_Y)`, affine and smooth over `X` and compatible
 with base change, for `Y` smooth (its (a)) and for `Y` whose Lie algebra is finite locally free and
-compatible with base change (its (d)); a morphism of biextensions over an adjoint pair `(f, g)`
-induces a homomorphism `G_B → G_C` over `f` that is the transpose of `dg` on the vector parts (its
-(b)); and a symmetric associative factor set on a Zariski-locally trivial torsor under a vector group
-gives exactly one commutative group structure (its (c)). They are used in 3.5(a) and in step 6 of
-3.5(d).
+compatible with base change (its (d)); a morphism of biextensions `(1 × g)^*B → (f × 1)^*C` over a
+pair of homomorphisms `(f : X → X′, g : Y′ → Y)` induces a homomorphism `G_B → G_C` over `f` that is
+the transpose of `dg` on the vector parts (its (b)); and a symmetric associative factor set on a
+Zariski-locally trivial torsor under a vector group gives exactly one commutative group structure (its
+(c)). They are used in 3.5(a) and in step 6 of 3.5(d).
 
 ## References
 
