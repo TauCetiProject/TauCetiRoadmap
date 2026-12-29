@@ -1,8 +1,15 @@
 module
 
-import Mathlib
+import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
+import Mathlib.Algebra.Category.ModuleCat.Projective
+import Mathlib.Algebra.Category.ModuleCat.Abelian
+import Mathlib.CategoryTheory.Monoidal.Tor
+import Mathlib.RingTheory.Etale.Basic
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 import TauCeti.RingTheory.Huber.Basic
-import TauCeti.RingTheory.Perfectoid.Integral
+import TauCeti.RingTheory.Perfectoid.Integral.Basic
 import TauCeti.RingTheory.Valuation.Continuous.Basic
 import TauCeti.RingTheory.Syntomic.StandardSyntomic
 

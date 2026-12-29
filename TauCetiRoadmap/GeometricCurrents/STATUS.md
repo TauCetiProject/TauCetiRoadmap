@@ -1,41 +1,54 @@
-<!--tauceti-status:v1 {"roadmap":"GeometricCurrents","to_sha":"941bb58ae04c2464c632a44d715f17b21b6bea5e","ts":"2026-11-12T09:51:59+11:00"}-->
+<!--tauceti-status:v1 {"roadmap":"GeometricCurrents","to_sha":"f5dcd9f0769ee52f239c814bed2c5e5ada20dfb5","ts":"2026-12-26T00:27:27Z"}-->
 # Status: GeometricCurrents
 
-This file documents the status of the GeometricCurrents roadmap up until `941bb58` (2026-11-12T09:51:59+11:00). There may have been subsequent updates.
+This file documents the status of the GeometricCurrents roadmap up until `f5dcd9f` (2026-12-26T00:27:27Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** The Euclidean half of G1 is essentially complete: test forms, currents as their duals, mass with its Radon measure, normal currents and the real constancy theorem all work on open subsets of a finite-dimensional space. Euclidean pieces of G2 and G4a have also landed: pushforward, interval products, cones and the real flat norm. Nothing yet lives on a manifold, there are no integer-rectifiable or integral currents, and G3 and G4b–G7 have not begun.
+**At a glance.** The Euclidean foundations are in place: currents, mass and constancy, integral currents, rectifiable coarea and now integral slicing. G3a is done, since Lipschitz chains on M are now currents with ∂[α] = [∂α] and M([α]) ≤ mass(α). Currents on M are still read chart by chart and have not been glued, and the deformation theorem has groundwork but has not been proved. Compactness, minimizers and geometric regularity have not been reached.
 
 ### Named results
 
-- **The constancy theorem** — on a connected open subset of an oriented real vector space, a top-degree current with zero boundary is a unique real multiple of the oriented integration current ([`existsUnique_eq_smul_integrationCurrent_of_comp_extDerivCLM_eq_zero`](https://taucetiproject.org/docs/TauCeti/Analysis/Distribution/Constancy/Current.html#Orientation.existsUnique_eq_smul_integrationCurrent_of_comp_extDerivCLM_eq_zero)). A local version on arbitrary open sets and a degree-zero case come with it.
-- **Distributions with vanishing derivatives are constant** — a Banach-valued distribution on a connected open set whose directional derivatives all vanish is integration against a unique constant ([`existsUnique_eq_ofFun_const_of_forall_lineDerivOp_eq_zero`](https://taucetiproject.org/docs/TauCeti/Analysis/Distribution/Constancy/Basic.html#Distribution.existsUnique_eq_ofFun_const_of_forall_lineDerivOp_eq_zero)). It is proved by mollification, as the README asks.
-- **Polar decomposition of a current** — a current of locally finite mass is integration of a measurable density of dual norm one against its mass measure, T = τ‖T‖ ([`apply_eq_integral_polarDensity`](https://taucetiproject.org/docs/TauCeti/Analysis/Distribution/Mass/PolarDensity.html#Distribution.apply_eq_integral_polarDensity)).
-- **The cone inequality** — the cone from p over a k-current supported in the ball of radius r about p has mass at most r M(T)/(k+1) ([`mass_cone_le`](https://taucetiproject.org/docs/TauCeti/Analysis/Distribution/TestFunction/Cone.html#Distribution.mass_cone_le)). Its boundary formula includes the degree-zero augmentation term.
-- **The homotopy formula** — for a smooth proper homotopy H, ∂H#([0,1]×T) = H₁#T − H₀#T − H#([0,1]×∂T) ([`comp_homotopyPullbackCLM_comp_extDerivCLM`](https://taucetiproject.org/docs/TauCeti/Analysis/Distribution/TestFunction/Homotopy.html#ContinuousLinearMap.comp_homotopyPullbackCLM_comp_extDerivCLM)). It comes with the README's interval-product bounds, for example [M(∂([[a,b]]×T)) ≤ 2M(T)+|b−a|M(∂T)](https://taucetiproject.org/docs/TauCeti/Analysis/Distribution/TestFunction/CylinderHomotopy.html#Distribution.mass_comp_intervalCylinderHomotopyCLM_comp_extDerivCLM_le).
+- **The constancy theorem, real and integral**: on a connected open subset of an oriented real vector space, a top-degree current with zero boundary is a unique real multiple of the integration current ([`existsUnique_eq_smul_integrationCurrent_of_comp_extDerivCLM_eq_zero`](https://taucetiproject.org/docs/TauCeti/Analysis/Distribution/Constancy/Current.html#Orientation.existsUnique_eq_smul_integrationCurrent_of_comp_extDerivCLM_eq_zero)). The multiple is an integer for [locally integral](https://taucetiproject.org/docs/TauCeti/Analysis/Distribution/Rectifiable/Constancy.html#Distribution.IsLocallyIntegral.exists_eq_zsmul_integrationCurrent) currents.
+- **The coarea formula on rectifiable sets**: for g locally Lipschitz on a countably k-rectifiable set of locally finite measure, the weighted integral of the tangential coarea Jacobian equals the integral of the weighted fibre measures ([`lintegral_tangentialCoareaJacobian_mul_eq_lintegral_setLIntegral_fiber`](https://taucetiproject.org/docs/TauCeti/Geometry/MeasureTheory/Rectifiable/TangentialCoarea.html#LocallyLipschitzOn.lintegral_tangentialCoareaJacobian_mul_eq_lintegral_setLIntegral_fiber)).
+- **Integral slicing**: almost every slice of an integral current by a Lipschitz function is an integral current ([`ae_isIntegralCurrent_slice`](https://taucetiproject.org/docs/TauCeti/Analysis/Distribution/Rectifiable/Slice/Basic.html#Distribution.IsIntegralCurrent.ae_isIntegralCurrent_slice)). It comes with the [slicing inequality](https://taucetiproject.org/docs/TauCeti/Analysis/Distribution/Mass/Slice/Basic.html#Distribution.lintegral_mass_slice_le) ∫ M(⟨T,u,t⟩) dt ≤ (k+1) ∫ ‖du‖ d‖T‖.
+- **Lipschitz chains as currents**: on a smooth Riemannian manifold without boundary, integral Lipschitz chains map to currents by a chain map, with [∂[α] = [∂α]](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Singular/Lipschitz/Current/Boundary.html#TauCeti.TopCat.boundaryCLM_lipschitzSingularChainCurrent) and [M([α]) ≤ mass(α)](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Singular/Lipschitz/Current/Mass.html#TauCeti.TopCat.mass_lipschitzSingularChainCurrent_le).
+- **First variation of an immersed sheet**: on a Riemannian manifold, the first variation of the Grassmann-bundle measure of an immersion with constant multiplicity m is the derivative of m times its relative volume ([`hasDerivAt_relativeVolume_pullback_firstVariation_immersionMeasure`](https://taucetiproject.org/docs/TauCeti/Geometry/MeasureTheory/Varifold/Bundle/ImmersedSheet.html#Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolume_pullback_firstVariation_immersionMeasure)).
 
 ### Notable definitions and infrastructure
 
-- **The mass measure** [`massMeasure`](https://taucetiproject.org/docs/TauCeti/Analysis/Distribution/Mass/Measure.html#Distribution.massMeasure) is the least outer-regular measure dominating evaluation, and on open sets it equals the local mass. Borel restriction T⌞A and slicing are built on it.
-- **Normal and locally normal currents** [`IsNormal`](https://taucetiproject.org/docs/TauCeti/Analysis/Distribution/Mass/Normal.html#Distribution.IsNormal) are stable under boundary, restriction, smooth multiples, pushforward and interval products.
-- **The real flat completion** [`RealFlatChain`](https://taucetiproject.org/docs/TauCeti/Analysis/Distribution/Flat/Completion.html#TauCeti.RealFlatChain) completes normal currents under the flat norm. Boundary and test evaluation extend continuously to it, and it maps back to currents.
+- **Currents on a manifold, read in charts**: [`Current`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Current/TestForm.html#TauCeti.Current) on M has boundary, mass, a Radon mass measure and normal currents. [`euclideanEquiv`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Current/Euclidean.html#TauCeti.Current.euclideanEquiv) identifies these with distributional currents on Euclidean open sets, and [`toChart`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Current/ChartPullback.html#TauCeti.Current.toChart) reads a current in its preferred chart.
+- **The cubical grid for deformation**: a current in a grid skeleton is [a combination of grid cubes](https://taucetiproject.org/docs/TauCeti/Analysis/Distribution/Constancy/CubicalGrid.html#TauCeti.mem_span_gridCubeCurrent_of_dsupport_subset_gridSkeleton). The grid also has a Lipschitz [retraction onto its j-skeleton](https://taucetiproject.org/docs/TauCeti/Geometry/Euclidean/CubicalGrid/SkeletonRetraction.html#TauCeti.gridRetraction) away from the dual skeleton, and finitely many measures admit [a common good translation](https://taucetiproject.org/docs/TauCeti/Geometry/Euclidean/CubicalGrid/Averaging.html#TauCeti.exists_translate_lintegral_div_gridDualDist_rpow_le).
+- **The varifold of an integer-rectifiable current**: [`toVarifold`](https://taucetiproject.org/docs/TauCeti/Geometry/MeasureTheory/Varifold/Current/Basic.html#Distribution.IsIntegerRectifiable.toVarifold) lets Euclidean first-variation theory apply to currents.
 
 ### Roadmap coverage
 
-- **G1** is partial. Its Euclidean part is done: currents on test forms, support, gluing, augmentation, mass and its measure, Borel restriction, normal currents and constancy. The README's R⁴ check that e₀∧e₁+e₂∧e₃ has [mass 2](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/HodgeStar/Kahler/Mass.html#OrthonormalBasis.norm_formDualEquiv_ιMulti_add_ιMulti_finFour) but Hilbert norm √2 is proved. Still missing are the manifold `TestForm k M` and `Current k M`, their chart and LF comparisons, and mass on manifolds. Only the fibre algebra for the identification `V_k* ⊗ D ≃ A_k` exists so far ([`lineTwistedBidualEquiv`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Dual/LineTwistedBidual.html#TauCeti.lineTwistedBidualEquiv) and a bundle double dual).
-- **G2** is partial, and Euclidean and real only. Smooth and cutoff pushforward with mass bounds, segment and simplex currents with boundary formulas, interval products and the homotopy formula have landed. The library also slices by smooth functions, with the slicing inequality. Integer-rectifiable and integral currents, Lipschitz pushforward, rectifiable coarea and Lipschitz slicing are all absent.
-- **G4a** is partial: it has the real flat norm and completion, and the cone with its mass estimate. There is no deformation theorem, polyhedral approximation or isoperimetric filling.
-- **G5** has only the README's point-current acceptance example, that a [weighted point current minimizes mass](https://taucetiproject.org/docs/TauCeti/Analysis/Distribution/Mass/Augmentation.html#Distribution.mass_mul_apply_finZero_le_mass_add_comp_extDerivCLM) against compactly supported boundary perturbations.
-- **G3, G4b, G6 and G7** are untouched.
+**G1** is partial. The Euclidean part is done. On M there are currents, mass, normal currents, the Euclidean-open identification, chart coordinates and constancy on Euclidean open sets. M still lacks chart-change independence, polar representation, Borel restriction and glued constancy.
+
+**G2** is partial and Euclidean only. It now has integral slicing and [tangent planes of almost every fibre](https://taucetiproject.org/docs/TauCeti/Geometry/MeasureTheory/Rectifiable/FibreTangent.html#LocallyLipschitzOn.ae_isTangentPlaneField_inter_preimage), on top of integral currents, Lipschitz pushforward, integral constancy, iterated real slicing and rectifiable coarea. It lacks the following:
+
+- integrality of iterated slices;
+- permutation signs for slicing;
+- the slice–pushforward comparison;
+- the Jacobian mass bound for general pushforwards (only simplex currents have it);
+- currents of compact smooth sources;
+- products of integral currents;
+- submanifold-supported constancy;
+- the manifold version of coarea.
+
+**G3a** is done, including filling volumes. **G3** has chain groups and a local quasi-isomorphism between Lipschitz and singular chains, but no homology isomorphism. **G4a** is partial: it has the flat norm, cone fillings, grid chains, skeleton constancy, and the grid retraction and averaging, but no deformation theorem. **G5** has only the point-current example.
+
+**G6.1** is partial: it has Euclidean first variation, the barrier principle, immersed-sheet first variation and Euclidean varifolds. **G6.2** has Euclidean groundwork, including monotonicity, but none of its Riemannian milestones. **G6.4** has the ABP principle and the W²,ᵖ upgrade but not the Schauder upgrade. **G6.5** has the Codazzi Weitzenböck formula but not Simons' identity.
+
+Nothing was found for **G3b–G3c, G4b–G4k, G6.3, G6.5a–G6.7 or G7**.
 
 ## The frontier
 
-- **The manifold carrier** — specialize ComplexKahlerGeometry K5a's bundle tests to `TestForm k M` through the fibre isomorphism, and prove that the Euclidean chart comparison with the native test functions used so far is a topological linear equivalence. The K5a supplier is the main prerequisite.
-- **Integer-rectifiable and integral currents** — represent currents by a countably rectifiable set, an orientation and integer multiplicity, then define the locally integral, integral and compactly supported integral subgroups. This needs GeometricMeasureTheory G2's approximate tangents and the rectifiable coarea formula.
-- **The Euclidean deformation theorem** — cubical grid projection with remainder and filling estimates, together with integral polyhedral approximation. The cone, the homotopy formula and the flat norm it consumes are in place.
-- **Lipschitz pushforward and Lipschitz slicing** — extend the smooth pushforward and the smooth-function slices to locally Lipschitz maps, with the homotopy decompositions f_j#T − f#T = R_j + ∂S_j.
-- **Federer–Fleming compactness and closure (G4b)** — this waits on integral currents and the deformation theorem. Weak compactness of real currents with bounded mass does not substitute for it.
+- **The Euclidean deformation theorem**: what remains is pushing a current through the grid retraction at a good translation, with mass, remainder and filling estimates, and integral polyhedral approximation. Federer–Fleming compactness, and with it G5, depends on it.
+- **Gluing currents across charts on M**: chart-change independence, polar decomposition, Borel restriction and glued constancy.
+- **The rest of G2 slicing**: integrality of iterated slices, permutation signs, and ⟨f#T,u,t⟩ = f#⟨T,u∘f,t⟩.
+- **The rest of G6.1**: the varifold of an integral current on M's Grassmann bundle, first variation under general flows, stationarity of local minimizers, and the comparison with mass.
+- **Simons' identity and the Schauder upgrade**: the interior Schauder upgrade is not in the tree and needs non-divergence Schauder theory.

@@ -1,0 +1,44 @@
+<!--tauceti-status:v1 {"roadmap":"SurfaceGroupCharacterVarieties","to_sha":"acc4df3b149481dc82c441d5709f5221ef8b31c3","ts":"2026-12-23T07:35:52Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"Vieta invariance of κ; Fricke–Klein presentation; S_n = U_n(x/2); §§0.5, 0.6, 0.8: word polynomials, adjoint trace, centralizer commutator traces","state":"partial"},{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"the standard model of Σ_g (2.4), the closed-surface bullets of 2.1, and existence of a change of model between any two pairs (2.5)","state":"partial"},{"id":"Layer 3","remaining":"Dehn-Nielsen-Baer and the H2 action (3.4); non-descent for Mod(S*) and MCG-finiteness for GL_r(C) (3.5)","state":"partial"},{"id":"Layer 4","remaining":"GL_N embedding and §1.4 comparison (4.1); comparison of topologies and real points (4.2); scheme-level 4.3","state":"partial"},{"id":"Layer 5","remaining":"the Weil-restriction case of 5.1; Cartan-compatible realizations (5.3); Kempf-Ness clauses (ii)-(v)","state":"partial"},{"id":"Layer 6","remaining":"scalar extension of reductivity (6.2) through the six characterizations (6.7)","state":"partial"},{"id":"Layer 7","remaining":"Hausdorff/locally compact 𝒳 and closed orbits (7.1); affine quotient (7.2); postcomposition (7.3); Out and mapping class actions (7.4)","state":"partial"}],"readme_sha":"4be85ba6a9c5b1b2a75ce9b7311f093017caf0df970d88275fc7d8d813a9e7a0","roadmap":"SurfaceGroupCharacterVarieties","to_sha":"acc4df3b149481dc82c441d5709f5221ef8b31c3"}-->
+# Status: SurfaceGroupCharacterVarieties
+
+This file documents the status of the SurfaceGroupCharacterVarieties roadmap up until `acc4df3` (2026-12-23T07:35:52Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 1 is done and every other layer is partial. The character variety, the representation scheme and real reductive data are defined, but their deep results are not proved: Hausdorffness, closed orbits, Kempf–Ness beyond clause (i), and the characterizations of reductivity. Closed surfaces still lack their standard model and Dehn–Nielsen–Baer.
+
+### Named results
+
+- **The outer action of the mapping class group of a punctured surface.** Ψ_x sends Mod_{g,n} to Out(π₁(Σ_{g,n}, x)), compatibly with change of basepoint and with the action on finite covers ([`PuncturedSurface.outerAction`](https://taucetiproject.org/docs/TauCeti/LowDimTopology/Surface/Puncture/OuterAction.html#TauCeti.PuncturedSurface.outerAction)).
+- **The three-generator Fricke relation.** Over any commutative ring, tr ABC and tr ACB are the roots of a monic quadratic in the traces of A, B, C, AB, BC and AC ([`trace_mul_mul_add_trace_mul_mul_fin_two`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/Trace/FinTwo.html#Matrix.SpecialLinearGroup.trace_mul_mul_add_trace_mul_mul_fin_two), [`trace_mul_mul_mul_trace_mul_mul_fin_two`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/Trace/FinTwo.html#Matrix.SpecialLinearGroup.trace_mul_mul_mul_trace_mul_mul_fin_two)).
+- **The double-twist identities.** For u, v ∈ SL₂(R) of equal trace, tr W_k and the scalars in W_kⁿ u − v W_kⁿ are explicit polynomials in tr u and tr(uv⁻¹), as in Macasieb–Petersen–van Luijk's Lemma 3.6; they underlie the Riley polynomials of double-twist knots ([`trace_doubleTwistElem`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/SpecialLinearGroup/DoubleTwist.html#Matrix.SpecialLinearGroup.trace_doubleTwistElem), [`doubleTwistElem_zpow_mul_sub_mul`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/SpecialLinearGroup/DoubleTwist.html#Matrix.SpecialLinearGroup.doubleTwistElem_zpow_mul_sub_mul)).
+- **A real form is determined by its conjugation.** Two real forms of a connected reductive group over ℂ with the same conjugation are isomorphic by exactly one isomorphism over the complex group ([`existsUnique_bialgEquiv_of_reductive`](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/RealReductive/RealForm.html#TauCeti.RealForm.existsUnique_bialgEquiv_of_reductive)).
+- **Minimal vectors minimize the norm.** For a subgroup of GL(V) with a polar decomposition, minimal vectors are exactly those of least norm in their orbits: clause (i) of real Kempf–Ness ([`minimalVectors_eq_normMinimizers`](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/KempfNess/Basic.html#Subgroup.minimalVectors_eq_normMinimizers)).
+
+### Notable definitions and infrastructure
+
+- **The character variety and reductive homomorphisms.** The [`CharacterVariety`](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/CharacterVariety/Basic.html#TauCeti.CharacterVariety) is the space of reductive homomorphisms modulo conjugation, over any field, with a universal property for invariant maps. [Reductivity](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/CharacterVariety/ReductiveHom.html#TauCeti.IsReductiveRep) means that Ad ∘ ρ is semisimple. It depends only on the image of ρ.
+- **The representation scheme.** The [representing algebra](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/RepresentationScheme/Basic.html#TauCeti.RepresentationScheme.RepresentationAlgebra) has the right points, is independent of the generators, and carries the [conjugation coaction](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/RepresentationScheme/Conjugation.html#TauCeti.RepresentationScheme.conjugationComoduleAlgebra). This is what the affine quotient of §7.2 will be built on.
+- **Real reductive data.** A [`RealReductiveDatum`](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/RealReductive/Basic.html#TauCeti.RealReductiveDatum) is a connected reductive ℝ-group with an open subgroup of real points. The data form a category, and every real form of a complex reductive group gives one.
+
+### Roadmap coverage
+
+- **Layer 1: done.**
+- **Layer 0: partial.** §0.1 and the double twists of §0.7 are done. What remains is the Vieta invariance of κ (§0.2), the Fricke–Klein presentation (§0.3), the rescaling S_n(x) = U_n(x/2) (§0.4), word polynomials (§0.5), the adjoint and squared traces (§0.6) and commutator traces in centralizers (§0.8).
+- **Layers 2 and 3: partial.** The punctured theory is in place; the standard model of Σ_g, existence of a change of model between any two pairs, Dehn–Nielsen–Baer, the action on H₂ and the rest of §3.5 are not.
+- **Layer 4: partial.** §4.1 is done except for the closed embedding in (M_N × M_N)^S and the comparison with §1.4. §4.3 holds topologically for S⁺(g, m). §4.2 (comparison of topologies, real points as the conjugation-fixed set of Hom) and the scheme-level §4.3 remain.
+- **Layer 5: partial.** §5.1 is in place apart from the Weil-restriction case. §5.2 is in place: uniqueness, and the conjugation is an involution, [coordinatewise complex conjugation](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/RealForm/Basic.html#TauCeti.RealForm.exists_isClosedEmbedding_conjugation) in an embedding. §5.3 and Kempf–Ness (ii)–(v) remain.
+- **Layer 6: partial.** §6.1 is done. §§6.2–6.7 have not begun.
+- **Layer 7: partial.** In §7.1 the definition, topology and universal property are in place. §7.3 has only the injective pullback along surjections. For §7.4, isomorphisms of Γ give homeomorphisms that are [trivial for inner automorphisms](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/CharacterVariety/Basic.html#TauCeti.CharacterVariety.congr_conj). Hausdorffness, §7.2 and the mapping class action remain.
+
+## The frontier
+
+- **The outer action on 𝒳** (§7.4). The homeomorphisms from automorphisms, trivial on inner ones, must be assembled into an action of Out(Γ), then of Mod^±_{g,n} through Ψ_x.
+- **Commutator traces in centralizers** (§0.8). Needs only the Fricke identity and SchurWeyl's description of the centralizer, which is cited.
+- **Scalar extension of reductivity** (§6.2). The field-level facts exist: semisimplicity [descends along field extensions](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/BaseChange/Semisimple.html#Representation.isSemisimpleRepresentation_of_baseChange) and ascends over perfect fields. They remain to be applied to Ad ∘ ρ and to Res_{ℂ/ℝ}.
+- **Finishing the representation scheme** (§§4.1–4.3). The GLₙ embedding, the point topology against the classical one, real points as a fixed set, and the scheme-level surface-group isomorphism.
+- **Kempf–Ness closed orbits, then the topology of 𝒳** (§§5.3, 5.4 (ii)–(v), 7.1). Closed orbits are those meeting the minimal vectors, one in each orbit closure. Needs G = KTK from LieGroups Layer 9; Hausdorffness of 𝒳 waits on it.

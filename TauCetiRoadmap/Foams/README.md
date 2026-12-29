@@ -529,7 +529,7 @@ Construct this syntax here, following [Goertz–Marino–Wedrich v1, Definition 
 4.6, pp. 30, 32][gmw]. Its closure and structural quotient are inputs to the higher construction,
 whose tensorator remains a 2-morphism.
 
-*Needs:* Statement: 0.1 and 0.5, signed words and Laurent polynomials. Proof: KhovanovHomology K1
+*Needs:* Statement: 0.1 and 0.5, signed words and Laurent polynomials. Proof: KhovanovHomology Layer 1
 and TemperleyLieb Layer 2 for ordinary planar-presentation infrastructure.
 
 ### 0.10 Coefficient modules, tensor products and ordinary grading shifts
@@ -983,7 +983,7 @@ cyclic-order compatibility.
 *Needs:* Statement: 0.1, effective rotations and native bipartite ribbon graphs.
 Proof: the native permutation-triple/ribbon-graph and Euler-count comparisons and
 spanning-tree contraction;
-the subdivision and component-count adapter constructed here; 0.9 and KhovanovHomology K1
+the subdivision and component-count adapter constructed here; 0.9 and KhovanovHomology Layer 1
 for planar presentations.
 
 ### 2.5 Change of normalization on planar abstract webs
@@ -2524,7 +2524,7 @@ structure; [Jones, Definition 2.3.1, p. 6][jones-planar] makes ordinary planar i
 2.10, p. 8][etw] supplies the foam insertion model.
 
 *Needs:* Statement: 7.1, finite planar diagrams with marked boundary collars and the state
-categories of Layer 2. Proof: KhovanovHomology K1 and G, GeometricTopology 2.2 and 3.3,
+categories of Layer 2. Proof: KhovanovHomology Layer 1 and G, GeometricTopology 2.2 and 3.3,
 plus the interior-arc and boundary-relative extensions, subdivision comparisons
 and contextual local identities proved here.
 
@@ -2640,7 +2640,7 @@ Use [Bar-Natan v2, Definition 7.1/Proposition 7.2, p. 1470, Definition 8.1, pp. 
 [Goertz–Wedrich v2, Lemma 8/Propositions 10–11, pp. 3–4][gw-cob]. The functor and its compatibility
 with the evaluated foam construction are Foams targets.
 
-*Needs:* Statement: KH1–KH3, 7.2–7.3, KhovanovHomology K2’s formal surface category and K3’s closed
+*Needs:* Statement: KH1–KH3, 7.2–7.3, KhovanovHomology Layer 2’s formal surface category and K3’s closed
 evaluation. Proof: abstract interpretation of its templates, all closing tests and the circle
 dual-basis decomposition.
 

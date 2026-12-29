@@ -452,7 +452,7 @@ into `π′`; the quotient then factors through `I(σ)/P(T)I(σ)`, which has fin
 `k` with §0.6. The hypothesis `F = ℚ_p` enters through this finite-length step; for general `F`,
 CDN23, Remarque 1.18, p. 16, records Emerton's conjecture that nonzero admissible quotients of
 `I(σ)` have finite length. *Needs:* FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.5.15 (the
-operator `T`, freeness, and gap:barthel-livne-finite-codimension); PadicLocalLanglandsForGL2Qp
+operator `T` and freeness) and R07.5.16 (the finite codimension); PadicLocalLanglandsForGL2Qp
 §2.7; §0.6.
 
 **Checks.**
@@ -549,10 +549,10 @@ extension `E` of `π` by `π′` and `z ∈ Z` the endomorphism `ζ(z)⁻¹z −
 `G`-map `π → π′`, additive and locally constant in `z`; this gives an exact sequence
 `0 → Ext¹_{G,ζ}(π, π′) → Ext¹_G(π, π′) → Hom_cont(Z, Hom_G(π, π′))`, whose last term is `0` unless
 `π ≅ π′`, and is `Hom_cont(ℚ_p^×, k′)`, of dimension `2` for odd `p` and `3` for `p = 2`, when
-`π ≅ π′`. `Ext¹_{G,ζ}(π, π′)` is finite-dimensional by gap:fixed-central-character-ext1-finite, and
+`π ≅ π′`. `Ext¹_{G,ζ}(π, π′)` is finite-dimensional by PadicLocalLanglandsForGL2Qp §6.13, and
 it vanishes unless `π′` lies in the block of `π` (PadicLocalLanglandsForGL2Qp §5.1), a finite set
 by the list of blocks of §5.2, which includes the blocks of `p = 2` and `p = 3`. *Needs:* §0.6;
-PadicLocalLanglandsForGL2Qp §§2.7, 5.1 and 5.2 (with gap:fixed-central-character-ext1-finite).
+PadicLocalLanglandsForGL2Qp §§2.7, 5.1, 5.2 and 6.13.
 
 **Checks.**
 
@@ -632,10 +632,10 @@ PadicLocalLanglandsForGL2Qp §§0.3, 2.7 (and its gap); NoncommutativeAndEquivar
 
 ### Dependencies
 
-Layer 0; PadicLocalLanglandsForGL2Qp §§0.3, 2.7, 2.9, 5.1, 5.2 (with
-gap:ext1-finite-length-into-compact-induction and gap:fixed-central-character-ext1-finite);
+Layer 0; PadicLocalLanglandsForGL2Qp §§0.3, 2.7, 2.9, 5.1, 5.2, 6.13 (with
+gap:ext1-finite-length-into-compact-induction);
 FiniteFlatGroupsAndIntegralPadicHodgeTheory
-R07.5.15 (with gap:barthel-livne-finite-codimension); SmoothRepresentationsOfLocalGroups
+R07.5.15, R07.5.16; SmoothRepresentationsOfLocalGroups
 *smooth-dual*, *compact-induction*, *frobenius-reciprocity*, *induction-exactness*;
 NoncommutativeAndEquivariantIwasawa §F.1.
 
@@ -807,10 +807,10 @@ supersingular constituents: an irreducible constituent `π` is admissible and fi
 so over a finite extension `k′` of `k` it splits into absolutely irreducible pieces (§0.6), each of
 which, extended to `k̄`, has scalar endomorphisms and so a central character, and is finitely
 presented, hence not supersingular (PadicLocalLanglandsForGL2Qp §2.9(i)); by
-gap:barthel-livne-ordinary-classification it is a character, a Steinberg twist or a principal
+FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.5.18 it is a character, a Steinberg twist or a principal
 series, defined over a finite extension of `k′` by §0.6. *Needs:* §§0.1, 0.3, 0.4, 0.6, 1.2, 2.3;
-PadicLocalLanglandsForGL2Qp §§2.7, 2.9; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.5.15
-(gap:barthel-livne-ordinary-classification).
+PadicLocalLanglandsForGL2Qp §§2.7, 2.9; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.5.15,
+R07.5.18.
 
 Prove that the ordinary irreducibles and the inductions of finite torus representations lie in
 `𝒞_𝒪(G)`, for every finite `F/ℚ_p`: for smooth characters `χ, χ₁, χ₂ : F^× → k^×`, the
@@ -824,7 +824,7 @@ and 4.1.7, pp. 27–29), and admissibility passes to the subrepresentation `χ�
 quotient of the finitely presented `c-Ind_K^G σ` by the image of the endomorphism
 `ϖ − ζ_σ(ϖ)`, `ζ_σ` the central character of `σ`, hence finitely presented (§§0.3–0.4), and
 `I(σ) ⊗ (χ′∘det) ≅ c-Ind_{KZ}^G(σ ⊗ χ′∘det)` is again of this form. After extension to `k̄`,
-gap:ordinary-irreducible-hecke-presentation writes `V = Ind_B^G(χ₁ ⊗ χ₂)` with `χ₁ ≠ χ₂`, and
+FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.5.17 writes `V = Ind_B^G(χ₁ ⊗ χ₂)` with `χ₁ ≠ χ₂`, and
 `V = St ⊗ χ∘det`, as the quotient of such an `I(σ) ⊗ (χ′∘det)` by a finitely generated
 subrepresentation, so `V ⊗_k k̄` is finitely presented (§0.4). The weight, the character, the
 surjection and the finitely many generators of its kernel are defined over a finite extension `k′`
@@ -839,7 +839,7 @@ finite-dimensional and split into characters over a finite extension of `k` (`T`
 induction, closure under extensions (§0.4) and the same descent conclude. *Needs:* §§0.1, 0.3,
 0.4, 0.6, 2.1, 2.3; SmoothRepresentationsOfLocalGroups *smooth-induction*, *compact-induction*,
 *induction-exactness*; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.5.15 (`compactInduction`,
-`heckeOperatorT`, gap:ordinary-irreducible-hecke-presentation).
+`heckeOperatorT`) and R07.5.17.
 
 API:
 
@@ -871,7 +871,7 @@ API:
   constants splitting off because the augmentation sends the constant function `1` to
   `q + 1 = 1 ≠ 0` in `k`; the complement `St_q`, of dimension `q`, meets the constants in `0` and so
   maps injectively to the Steinberg quotient, matching the weight of dimension `q` in
-  gap:ordinary-irreducible-hecke-presentation. `I(1)/(T − 1)` has the opposite orientation: the
+  FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.5.17(ii). `I(1)/(T − 1)` has the opposite orientation: the
   augmentation makes the trivial character its quotient, the Steinberg being its subrepresentation
   (Layer 1, Examples).
 - Finite length over `𝒪`, not finite generation, is the hypothesis on `U`: for `U = 𝒪` with trivial
@@ -899,7 +899,7 @@ API:
   `π` is not admissible. It is supersingular, a quotient of `I(σ)/(T)` for the weights `σ` of its `K`-socle,
   its Hecke eigenvalues being those of supersingular representations (LE19, p. 2); consistently,
   it is none of the characters, Steinberg twists and irreducible principal series of the
-  Barthel–Livné classification (gap:barthel-livne-ordinary-classification), all of which are
+  Barthel–Livné classification (FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.5.18), all of which are
   admissible, as this section proves for the ordinary irreducibles. Such `π` lies outside `𝒞` by
   failing admissibility; the previous Check does not apply to it.
 
@@ -911,12 +911,12 @@ cokernel of the counit `ι_V : Ind_{B̄}^G Ord_B(V) → V` are finite `𝒪`-mod
 1.31–1.32 and Proposition 1.33, p. 21). Route: after a finite extension of `k`, which `Ord_B` and
 its derived functors commute with (§2.1), the constituents of an object of `𝒞_𝒪(G)` are
 characters, Steinberg twists and principal series (§2.4, through
-gap:barthel-livne-ordinary-classification), on which `R¹Ord_B` vanishes by §2.2; an object with
+FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.5.18), on which `R¹Ord_B` vanishes by §2.2; an object with
 zero ordinary part has only character constituents, `Ord_B` being nonzero on Steinberg twists and
 principal series (§2.2); apply `Ord_B` to the counit, to its image and to its kernel, which lies in
 `𝒞_𝒪(G)` because `Ind_{B̄}^G Ord_B(V)` does (§2.4, `Ord_B(V)` being of finite length over `𝒪`) and
 `𝒞_𝒪(G)` is closed under subobjects. *Needs:* §§2.1, 2.2, 2.4; FiniteFlatGroupsAndIntegralPadicHodgeTheory
-R07.5.15 (gap:barthel-livne-ordinary-classification, gap:ordinary-irreducible-hecke-presentation).
+R07.5.15, R07.5.17 and R07.5.18.
 
 **Checks.**
 
@@ -1006,8 +1006,8 @@ Layers 0 and 1 (§1.2, used in §2.4); PotentialAutomorphyInfrastructure §3.7;
 CompletedCohomologyAndLocalGlobalCompatibility §0.1 (the `F = ℚ_p` functor of §2.1);
 SmoothRepresentationsOfLocalGroups SR.0d.1 and SR.2.1; Tau Ceti
 `TauCeti.ContCohomology.coindAcyclic`; Mathlib `ContRepresentation.coind`; PadicLocalLanglandsForGL2Qp
-§§0.1, 2.6, 2.7, 2.9; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.5.15 (with
-gap:barthel-livne-ordinary-classification and gap:ordinary-irreducible-hecke-presentation);
+§§0.1, 2.6, 2.7, 2.9; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.5.15, R07.5.17,
+R07.5.18;
 CompletedCohomologyPartII F.1.
 
 ## Layer 3: Tame weights and extension coordinates
@@ -1306,11 +1306,19 @@ dimension of the support of `gr M` over `gr R/𝔍` (BHHMS23, Lemma 5.1.3, pp. 4
 augmentation-ideal filtration is complete, separated, nonnegative and adic with
 `F¹R = 𝔪 = Jac(R)`, and `R` is compact, so the grade comparison of
 NoncommutativeAndEquivariantIwasawa §0.5 gives `j_R(M) ≥ j_{gr R}(gr M)`, with equality by
-gap:filtered-grade-equality; for the central regular sequence the change-of-rings spectral
-sequence shifts grade by `r` exactly as the dimension drops by `r`.
+NoncommutativeAndEquivariantIwasawa §0.16. The route ends with two facts, proved as part of this
+section (both used in BHHMS23, proof of Lemma 5.1.3, pp. 47–48). First, for a ring `A`, a two-sided
+ideal `I` generated by an `A`-regular sequence of `r` central elements and a left `A`-module `N`
+with `IN = 0`, `Ext^q_A(A/I, A)` is `A/I` for `q = r` and `0` otherwise (induction on `r`), so the
+change-of-rings spectral sequence `Ext^p_{A/I}(N, Ext^q_A(A/I, A)) ⇒ Ext^{p+q}_A(N, A)` of
+SpectralSequencesAndConvergencePartII §4.4 gives `Ext^{p+r}_A(N, A) ≅ Ext^p_{A/I}(N, A/I)` for all
+`p`, and `j_A(N) = j_{A/I}(N) + r`. Second, for a
+finitely generated module `N` over a polynomial ring `S` in `n` variables over a field,
+`j_S(N) = n − dim Supp N`. With `A = gr R`, `I = 𝔍`, `N = gr M`, `S = gr R/𝔍` and `n = dim U − r`
+they give `j_{gr R}(gr M) = dim U − dim Supp(gr M)`.
 For general compact analytic groups use restriction to an open uniform pro-`p` subgroup as in §4.1.
-*Needs:* §4.1; NoncommutativeAndEquivariantIwasawa §§0.5 (with gap:filtered-grade-equality), F.1;
-Mathlib `ringKrullDim`.
+*Needs:* §4.1; NoncommutativeAndEquivariantIwasawa §§0.5, 0.16, F.1;
+SpectralSequencesAndConvergencePartII §4.4; Mathlib `ringKrullDim`.
 
 **Checks.**
 
@@ -1364,11 +1372,11 @@ Lemma 5.3.2 and Proposition 5.3.3, pp. 52–53; equations (42)–(43) and Theore
 pp. 53–54). Route: the weighted graded algebra of NoncommutativeAndEquivariantIwasawa §0.8 for the
 saturated `p`-valued group `(P, ω)`, reduced modulo `p`, with the brackets computed after splitting
 `𝒪_F ⊗ k = ∏_J k`, identifies `gr_𝔪 A` with the enveloping algebra `U_k(⊕_{i∈J} 𝔥_i)` of a Lie
-algebra of dimension `3f`; Auslander regularity is then gap:enveloping-auslander-regular. The
+algebra of dimension `3f`; Auslander regularity is then NoncommutativeAndEquivariantIwasawa §0.17. The
 complete-filtration transfer of §0.5 does not apply here: the PBW filtration of an enveloping
 algebra is increasing, and its associated graded ring (Tau Ceti
 `TauCeti.UniversalEnvelopingAlgebra.pbwAssociatedGradedEquiv`) is a polynomial ring. *Needs:*
-§4.3; NoncommutativeAndEquivariantIwasawa §0.8 and gap:enveloping-auslander-regular; Tau Ceti
+§4.3; NoncommutativeAndEquivariantIwasawa §§0.8, 0.17; Tau Ceti
 `TauCeti.UniversalEnvelopingAlgebra.pbwAssociatedGradedEquiv`.
 
 **Checks.**
@@ -1476,14 +1484,14 @@ everything; then §4.2 and §4.5 give the bound. *Needs:* §§4.2, 4.5, 4.6.
 
 ### Dependencies
 
-Layer 0 (§0.1); NoncommutativeAndEquivariantIwasawa §§0.5, 0.7, 0.8, 0.10–0.11, F.1 (with
-gap:filtered-grade-equality and gap:enveloping-auslander-regular); CompletedCohomologyPartII §5.8;
+Layer 0 (§0.1); NoncommutativeAndEquivariantIwasawa §§0.5, 0.7, 0.8, 0.10–0.11, 0.16–0.17, F.1;
+CompletedCohomologyPartII §5.8;
 PadicLocalLanglandsForGL2Qp §0.3 (Pontryagin duality, §§4.1 and 4.6);
 SmoothRepresentationsOfLocalGroups *smooth-rep-category*; Tau Ceti completed group algebras,
 `TauCeti.exists_isInjectiveEnvelope`, `TauCeti.IsEssentialMono.exists_iso` and
 `TauCeti.UniversalEnvelopingAlgebra.pbwAssociatedGradedEquiv`;
 DeformationAndDerivedPatchingAlgebra §3.4; SchemeAndStackFoundations §0.17;
-Mathlib commutative algebra; Layer 3 (§3.1).
+SpectralSequencesAndConvergencePartII §4.4; Mathlib commutative algebra; Layer 3 (§3.1).
 
 ## Layer 5: Finite and first-order extension modules
 
@@ -1712,6 +1720,54 @@ API:
   `0` not being adjacent to itself): the nonzero class is not inflated from `Γ`, so a statement for
   all regular `σ` at `f = 1` would be false.
 
+### 5.7 Reductions of generic tame types
+
+Let `s ∈ S₂^J` and `ν ∈ (ℤ²)^J`, with `r`, `f′`, `σ′_0` and `a_j` as in §3.4, and put
+`e = Σ_{j=0}^{f′−1} p^j a_j ∈ ℤ²`, so that `τ(s, ν)` is the sum of `ω_{f′}^{e_1}` and `ω_{f′}^{e_2}`.
+Assume `L` contains the `(p^{2f} − 1)`-st roots of unity and write `[·]` for the Teichmüller lift of
+a character of `k_F^×` or `k_{F′}^×`. When the two characters are distinct, let `R_s(ν)` be the
+irreducible `L[Γ]`-module `Ind_{B(k_F)}^Γ([σ_0^{e_1}] ⊗ [σ_0^{e_2}])` if `r = 1`, and the cuspidal
+`Θ([σ′_0^{e_1}])` of PadicLocalLanglandsForGL2Qp §4.12 if `r = 2`. By PadicLocalLanglandsForGL2Qp
+§4.12, applied with the geometric Artin maps of the Conventions, the inflation of `R_s(ν)` to
+`GL₂(𝒪_F)` is `σ(τ̃(s, ν)) = σ^cr(τ̃(s, ν))` for the tame type `τ̃(s, ν)` whose characters are the
+Teichmüller lifts of those of `τ(s, ν)`; it is the Deligne–Lusztig representation that LLHL19
+attaches to `(s, ν)` (LLHL19, Corollary 2.3.5, p. 15).
+
+Prove: for `(s, μ), (w, ν) ∈ S₂^J × (ℤ²)^J` with `ν_j = (1 + n_j, −n_j)`, `n_j ∈ ℤ` (that is, `ν − η`
+in the root lattice), and `μ − sw^{−1}ν − η` 1-deep, the two characters of `τ(sw^{−1}, μ − sw^{−1}ν)`
+are distinct, and the reduction modulo `ϖ_L` of `R_{sw^{−1}}(μ − sw^{−1}ν)`, semisimplified and
+independent of the lattice by §5.4, has exactly the `2^f` pairwise distinct Jordan–Hölder
+constituents `F(t_{μ−η}(sw^{−1}(ω − ν̄)))`, `ω ∈ Σ` (BHHMS23, Proposition 2.4.3 and its proof,
+p. 16), each with multiplicity one (BHHMS23, last paragraph of the proof of Lemma 4.1.2, p. 27).
+Here `ν̄ = (1 + 2n_j)_j` is the image of `ν` in `ℤ^J`, `S₂^J` acts on `ℤ^J` by signs, and
+`Λ_W^{μ−η}` and `t_{μ−η}` are given by the formulas of §3.2 for every base point, regular or not
+(BHHMS23, §2.4, pp. 15–16): `μ − η` need not be regular, and the 1-deep hypothesis puts each
+`sw^{−1}(ω − ν̄)` in `Λ_W^{μ−η}`. Route: the 1-deep hypothesis makes the type generic, hence
+regular; for `r = 1` the reduction is the finite principal series of §5.3, and in general the
+formula is the reduction of generic Deligne–Lusztig representations (DL21, Proposition 2.15,
+p. 14), which the proof of BHHMS23 quotes; the translation map of DL21 is the `η`-shift of the one
+of §3.2.
+*Needs:* §§3.1–3.4, 5.3, 5.4; PadicLocalLanglandsForGL2Qp §4.12.
+
+API:
+
+- `R_s(ν)` depends only on the isomorphism class of `τ(s, ν)`, as `Ind(θ₁ ⊗ θ₂) ≅ Ind(θ₂ ⊗ θ₁)` and
+  `Θ(θ) ≅ Θ(θ^{q})`.
+- Adding `(b_j, b_j)` to every `ν_j` twists `τ(s, ν)` by `ω_f^{Σ_j b_j p^j}` and `R_s(ν)` by
+  `[σ_0^{Σ_j b_j p^j}] ∘ det`.
+
+**Checks.**
+
+- `f = 1`, `p = 17`, `s = w = 1`, `ν = η`, `μ = (6, 0)`: `μ − ν − η = (4, 0)` is 1-deep,
+  `R_1((5, 0)) = Ind_B([σ_0^5] ⊗ 1)`, and the formula gives `t_{(5,0)}(−1) = (0, −11)` and
+  `t_{(5,0)}(0) = (5, 0)`, that is `Sym^{11} ⊗ det^5` and `Sym^5`, of dimensions adding to
+  `18 = p + 1`; the first is the constituent named in §3.2's first Check.
+- `f = 1`, `p = 17`, `s ≠ 1`, `w = 1`, `ν = η`, `μ = (6, 1)`: `μ − sν = (6, 0)`, `r = 2`, `e = (6, 102)`,
+  `R_s((6, 0)) = Θ([σ′_0^6])`, and the formula gives `F(5, 1) = Sym^4 ⊗ det` and
+  `F(0, −10) = Sym^{10} ⊗ det^6`, of dimensions adding to `16 = p − 1 = dim Θ`.
+- With the arithmetic Artin normalization the first example would be `Ind_B([σ_0^{−5}] ⊗ 1)`, whose
+  constituents `Sym^{11}` and `Sym^5 ⊗ det^{11}` are not those above.
+
 ### Examples
 
 - `f = 1`, `p = 17`, `σ = Sym^5`: `Inj_Γ σ` has distinct constituents `Sym^5`, `Sym^9 ⊗ det^6` and
@@ -1726,6 +1782,8 @@ RepresentationTheory/QuiverRepresentations §3.1; RepresentationTheory/ArtinAlge
 projective covers, their multiplicity formula, injective envelopes, socles and completed group
 algebras; Tau Ceti projective lifting and its uniqueness; SmoothRepresentationsOfLocalGroups SR.0.3
 and SR.2.1; NoncommutativeAndEquivariantIwasawa §0.13.
+
+§5.7 uses PadicLocalLanglandsForGL2Qp §4.12.
 
 ## Layer 6: Diamond boxes and multiplicity-preserving enlargements
 
@@ -2257,6 +2315,7 @@ Layers 0 (§0.6), 5 and 8.
 - LocalGaloisDeformationRingsPartII: the weight coordinates, the extension-graph map and the tame
   weight set of §§3.1–3.4, for the Serre-weight side of local deformation rings of `GL₂` over
   unramified `F`.
+  Its §0.5 uses §5.7 for the reductions of its tame types.
 - ProetaleCohomologyOfPAdicCurvesAndTowers: the finite-presentation calculus and coherence of
   Layer 0 (§§0.3–0.5, 0.7), the category `𝒞` (§2.4) and, for `F ≠ ℚ_p`, the induced approximation
   of admissible Banach lattices (§2.6).
@@ -2373,7 +2432,7 @@ It leaves to other roadmaps, by section:
   (non-finite-presentation of supersingulars): §2.9; blocks, the Gabriel decomposition and
   projective envelopes: §§5.1, 5.3; the list of blocks, each a finite set of irreducibles: §5.2,
   with the finiteness of `Ext¹` between irreducibles with a fixed central character
-  (gap:fixed-central-character-ext1-finite); the finite-residue fundamental characters and the
+  (§6.13); the finite-residue fundamental characters and the
   coefficient-linear torsion dual `Hom_𝒪(M, L/𝒪)` of a discrete torsion module: §0.3; Schikhof
   duality and admissible Banach representations: §0.1;
 - Serre weights of `GL₂(F)` for every local field, `I(σ) = c-Ind_{KZ}^G σ`, its Hecke algebra
@@ -2382,8 +2441,8 @@ It leaves to other roadmaps, by section:
   every `F` the declarations of PadicLocalLanglandsForGL2Qp §§2.7–2.8 for `F = ℚ_p`; for every
   finite `F/ℚ_p`, the Barthel–Livné classification of the non-supersingular
   irreducibles and the presentation of irreducible principal series and Steinberg twists by Hecke
-  quotients of `I(σ)`: the same section (gap:barthel-livne-ordinary-classification,
-  gap:ordinary-irreducible-hecke-presentation);
+  quotients of `I(σ)`: R07.5.18 and R07.5.17 of the same roadmap; the finite codimension of the
+  `I₁`-invariants of a nonzero subrepresentation of `I(σ)`: R07.5.16;
 - ordinary parts as `N(𝒪)`-invariants with the transfer Hecke action of the positive torus,
   followed by localisation: PotentialAutomorphyInfrastructure §3.7 (`LocalOrdinaryParts`); their
   derived version, `N(𝒪)`-invariants derived in the smooth monoid category and then localised: the
@@ -2397,8 +2456,8 @@ It leaves to other roadmaps, by section:
 - noetherianity of completed group algebras of compact `p`-adic analytic groups, their freeness
   over open subgroups, the filtered-to-graded transfer of noetherianity and Auslander regularity
   for complete descending filtrations, with the equality of grades
-  (gap:filtered-grade-equality), Auslander regularity of enveloping algebras of
-  finite-dimensional Lie algebras (gap:enveloping-auslander-regular),
+  (NoncommutativeAndEquivariantIwasawa §0.16), Auslander regularity of enveloping algebras of
+  finite-dimensional Lie algebras (NoncommutativeAndEquivariantIwasawa §0.17),
   `p`-valuations, saturation and ordered bases, the weighted graded algebra of a `p`-valued group,
   Auslander regularity and global dimension without `p`-torsion, Lazard's exterior cohomology of
   uniform groups, and the grade `j_R(M)` with canonical dimension `δ_R(M) = gldim R − j_R(M)` and
@@ -2410,6 +2469,8 @@ It leaves to other roadmaps, by section:
 - regular-sequence ideals and complete intersections: DeformationAndDerivedPatchingAlgebra §3.4;
   depth and Cohen–Macaulay rings, with the regular-sequence criterion:
   SchemeAndStackFoundations §0.17;
+- the change-of-rings spectral sequence `Ext^p_S(N, Ext^q_R(S, M)) ⇒ Ext^{p+q}_R(N, M)` along a ring
+  map `R → S`: SpectralSequencesAndConvergencePartII §4.4;
 - the absolute local Artin map, its geometric normalisation, its behaviour on units and
   uniformisers and its norm functoriality: Tau Ceti (`TauCeti.ClassFieldTheory.geometricArtinMap`
   and the lemmas named in the supplier contracts), the interface of ClassFieldTheory Layer 7;
@@ -2628,12 +2689,14 @@ of Layer 7 is an upper bound under explicit multiplicity hypotheses.
   nonzero `Ext¹`, and finite block support of finite-length objects; §5.2: the list of blocks, each
   a finite set of irreducibles, for every `p` including `p = 2, 3`, over `𝔽̄_p` and, by Galois
   orbits, over finite fields (both used by §1.4); §5.3: projective envelopes.
-- What PadicLocalLanglandsForGL2Qp must provide (gap:fixed-central-character-ext1-finite): for
-  `G = GL₂(ℚ_p)`, every prime `p`, a finite field `k` of characteristic `p` and absolutely
+- §4.12: the tame types `σ(τ)` and `σ^cr(τ)` of `GL₂(𝒪_F)`, inflated from the principal series
+  `Ind_B(θ₁ ⊗ θ₂)`, the cuspidal `Θ(θ)` or, for scalar types, `st ⊗ (θ ∘ det)` and `θ ∘ det`, with
+  the twist rule and the lattice-independent reduction; used in §5.7 here.
+- §6.13: for `G = GL₂(ℚ_p)`, every prime `p`, a finite field `k` of characteristic `p` and absolutely
   irreducible smooth `k[G]`-modules `π, π′` with the same central character `ζ`, the space
   `Ext¹_{G,ζ}(π, π′)` in the category of smooth `k[G]`-modules with central character `ζ` is
-  finite-dimensional over `k` (CDN23, proof of Lemme 1.23, p. 18, which calls it classical), in
-  §5.2, where the `Ext¹` computations between irreducibles are cited but no finiteness is stated.
+  finite-dimensional over `k` (CDN23, proof of Lemme 1.23, p. 18, which calls it classical), and
+  zero unless `π` and `π′` lie in one block of §5.1; used in §1.4 here.
 - What PadicLocalLanglandsForGL2Qp must provide (gap:ext1-finite-length-into-compact-induction):
   for `G′ = GL₂(ℚ_p)/p^ℤ`, a smooth finite-length `k[G′]`-representation `π` and a Serre weight
   `σ`, the space `Ext¹_{G′}(π, I(σ))` is finite-dimensional over `k`, for every prime `p`
@@ -2648,25 +2711,24 @@ of Layer 7 is an upper bound under explicit multiplicity hypotheses.
   `F`; at `F = ℚ_p` they are PadicLocalLanglandsForGL2Qp §§2.7–2.8's after extension of scalars
   to `k̄`. A *supersingular* representation of `GL₂(F)` is an irreducible
   quotient of `I(σ)/(T)` for some Serre weight `σ` (CDN23, §1.2.1, p. 11).
-- What FiniteFlatGroupsAndIntegralPadicHodgeTheory must provide (gap:barthel-livne-finite-codimension):
-  for a Serre weight `σ` of `GL₂(F)` and a nonzero `G`-subrepresentation `π′ ⊆ I(σ)`, the
+- R07.5.16: for every finite `F/ℚ_p`, with `I₁ ⊂ K` the pro-`p` Iwahori subgroup,
+  a Serre weight `σ` of `GL₂(F)` and a nonzero `G`-subrepresentation `π′ ⊆ I(σ)`, the
   `I₁`-invariants `(π′)^{I₁}` have finite codimension in `I(σ)^{I₁}` (BARTHEL-LIVNE94, Proposition
-  18), in R07.5.15.
-- What FiniteFlatGroupsAndIntegralPadicHodgeTheory must provide (gap:barthel-livne-ordinary-classification):
-  for every finite `F/ℚ_p`, every irreducible smooth `k̄[GL₂(F)]`-module with central character
+  18); used in §1.1 here.
+- R07.5.18: for every finite `F/ℚ_p`, every irreducible smooth `k̄[GL₂(F)]`-module with central character
   that is not supersingular is a character `χ∘det`, a twist `St ⊗ χ∘det` of the Steinberg
   representation or a principal series `Ind_B^G(χ₁ ⊗ χ₂)` with `χ₁ ≠ χ₂`, where `χ, χ₁, χ₂` are
   smooth characters `F^× → k̄^×` (BARTHEL-LIVNE94, Theorems 33–34 and Corollary 36, as cited in
-  HU12, p. 16, and BP12, proof of Corollary 6.9, p. 44; CDN23, §1.2.1, pp. 11–12), in R07.5.15.
-- What FiniteFlatGroupsAndIntegralPadicHodgeTheory must provide (gap:ordinary-irreducible-hecke-presentation):
-  for every finite `F/ℚ_p`, every principal series `Ind_B^G(χ₁ ⊗ χ₂)` with `χ₁ ≠ χ₂` and every
+  HU12, p. 16, and BP12, proof of Corollary 6.9, p. 44; CDN23, §1.2.1, pp. 11–12); used in §§2.4–2.5
+  here.
+- R07.5.17: for every finite `F/ℚ_p`, every principal series `Ind_B^G(χ₁ ⊗ χ₂)` with `χ₁ ≠ χ₂` and every
   twist `St ⊗ χ∘det`, for smooth characters `χ, χ₁, χ₂ : F^× → k̄^×`, is the quotient of
   `I(σ) ⊗ (χ′∘det)` by a finitely generated `G`-subrepresentation, for some Serre weight `σ` and
   some smooth character `χ′ : F^× → k̄^×`: for the principal series the subrepresentation is the
   image of `T − λ` with `λ ≠ 0`, and for the Steinberg twist it is that image (with `σ` of
   dimension `q`) together with one further vector (BARTHEL-LIVNE94, Theorem 30, as used in HU12,
   proof of Théorème 3.27, p. 29; CDN23, §1.2.3, p. 12, and HU12, §5.1, p. 42, record the resulting
-  finite presentation), in R07.5.15.
+  finite presentation); used in §§2.4–2.5 here.
 
 ### From TauCetiRoadmap.PotentialAutomorphyInfrastructure
 
@@ -2701,17 +2763,16 @@ of Layer 7 is an upper bound under explicit multiplicity hypotheses.
   closure condition (which holds for compact `R`), `R` is Auslander regular when `gr R` is. Used in
   §4.2 for `R = k[[U]]`, `U` pro-`p`, with its augmentation-adic filtration. It does not apply to an
   increasing filtration such as the PBW filtration of an enveloping algebra.
-- What NoncommutativeAndEquivariantIwasawa must provide (gap:filtered-grade-equality): for a ring
-  `R` with a complete separated nonnegative adic filtration, `F¹R ⊆ Jac(R)`, noetherian `gr R` and
-  the closure condition, if `gr R` is Auslander regular then `j_R(M) = j_{gr R}(gr M)` for every
-  finitely generated `R`-module `M` with a good filtration (the equality of grades that §0.5
-  attributes to Venjakob, Theorem 3.21, while its API states only the inequality), in §0.5.
-- What NoncommutativeAndEquivariantIwasawa must provide (gap:enveloping-auslander-regular): for a
-  field `k` and a finite-dimensional Lie algebra `𝔤` over `k`, the universal enveloping algebra
-  `U_k(𝔤)` is Auslander regular, by the filtered-to-graded transfer for its exhaustive increasing
-  PBW filtration, whose associated graded ring is the polynomial ring `Sym_k(𝔤)` (Tau Ceti
-  `TauCeti.UniversalEnvelopingAlgebra.pbwAssociatedGradedEquiv`; BHHMS23, proof of Theorem 5.3.4,
-  p. 54, cites this for the graded Iwahori algebra), in §0.5.
+- §0.16: for a ring `R` with a complete separated nonnegative adic filtration, `F¹R ⊆ Jac(R)`,
+  left and right noetherian `gr R` and the closure condition of §0.5, if `gr R` is Auslander regular
+  then `j_R(M) = j_{gr R}(gr M)` for every finitely generated `R`-module `M` with a good filtration
+  (the equality of grades, of which §0.5 gives the inequality).
+- §0.17: for a field `k` and a finite-dimensional Lie algebra `𝔤` over `k`, the universal
+  enveloping algebra `U_k(𝔤)` is Auslander regular: left and right noetherian, of finite left and
+  right global dimension, with the two-sided Auslander condition. Its exhaustive increasing PBW
+  filtration has associated graded ring the polynomial ring `Sym_k(𝔤)` (Tau Ceti
+  `TauCeti.UniversalEnvelopingAlgebra.pbwAssociatedGradedEquiv`); BHHMS23, proof of Theorem 5.3.4,
+  p. 54, cites the Auslander regularity for the graded Iwahori algebra.
 - §§0.7–0.8: `p`-valuations, finite rank, saturation and ordered bases; the weighted graded algebra
   `gr_ω 𝒪[[G]] ≅ gr 𝒪 ⊗_{𝔽_p[P]} U(gr G)` for a finite-rank `p`-valued `G` with ordered basis.
 - §§0.10–0.11: Auslander regularity and global dimension `d` of `k[[G]]` for compact analytic `G`
@@ -2739,6 +2800,12 @@ of Layer 7 is an upper bound under explicit multiplicity hypotheses.
 - §0.17: depth, Cohen–Macaulay modules and rings over Noetherian rings, Cohen–Macaulayness of
   polynomial rings, and the criterion that a module is Cohen–Macaulay when its quotient by a
   regular sequence is; used for the crossing algebra of §4.5.
+
+### From TauCetiRoadmap.SpectralSequencesAndConvergencePartII
+
+- §4.4(b): for a ring map `R → S`, an `S`-module `N` and an `R`-module `M`, the spectral sequence
+  `Ext^p_S(N, Ext^q_R(S, M)) ⇒ Ext^{p+q}_R(N, M)`, for any rings; used in §4.2 for
+  `gr R → gr R/𝔍` with `M = gr R`.
 
 ### From TauCetiRoadmap.RepresentationTheory.QuiverRepresentations
 
@@ -2804,3 +2871,7 @@ of Layer 7 is an upper bound under explicit multiplicity hypotheses.
   local field*, Duke Math. J. 75 (1994), 261–292; Proposition 18, Theorem 30, Theorems 33–34 and
   Corollary 36, numbered as HU12 (pp. 16, 29) and BP12 (pp. 43–44) cite them; the classification
   is recorded in CDN23, §1.2.1.
+- **LLHL19** — Daniel Le, Bao V. Le Hung, Brandon Levin, *Weight elimination in Serre-type
+  conjectures*, Duke Math. J. 168 (2019), 2433–2506; locators use arXiv:1610.04819v4.
+- **DL21** — Andrea Dotto, Daniel Le, *Diagrams in the mod p cohomology of Shimura curves*, Compos.
+  Math. 157 (2021), 1653–1723; locators use arXiv:1909.12219v2.

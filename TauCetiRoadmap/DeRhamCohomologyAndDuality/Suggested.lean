@@ -2,7 +2,7 @@ module
 
 import Mathlib
 import TauCeti.Analysis.Fredholm.LevelSet.GlobalParametric
-import TauCeti.Geometry.Manifold.DifferentialForm.LocalPrimitive
+import TauCeti.Geometry.Manifold.DifferentialForm.LocalPrimitive.Basic
 import TauCeti.Geometry.Manifold.SmoothSingular.Basic
 import TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Chains
 

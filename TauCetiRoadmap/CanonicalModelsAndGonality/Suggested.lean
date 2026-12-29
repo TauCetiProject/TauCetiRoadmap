@@ -15,7 +15,7 @@ import TauCeti.FieldTheory.Galois.FixedField
 import TauCeti.Analysis.Complex.RiemannSurface.FunctionField
 import TauCeti.Analysis.Complex.RiemannSurface.Degree
 import TauCeti.Analysis.Complex.Fuchsian.Compactification.Manifold
-import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup
+import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.Basic
 import TauCeti.Topology.Algebra.Matrix.ProjectiveSpecialLinearGroup
 import TauCeti.GroupTheory.Index.Basic
 import TauCeti.AlgebraicGeometry.Fibers

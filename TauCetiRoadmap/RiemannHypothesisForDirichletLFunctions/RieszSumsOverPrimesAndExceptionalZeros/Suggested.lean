@@ -1,5 +1,5 @@
 import Mathlib
-import TauCeti.Analysis.SpecialFunctions.LogIntegral
+import TauCeti.Analysis.SpecialFunctions.LogIntegral.Basic
 
 /-!
 # Riesz sums over primes and exceptional zeros: target signatures

@@ -143,7 +143,7 @@ restriction to a C*-subalgebra on which `τ` keeps norm one stays tracial
 for unital `A` a state is tracial iff `τ(uau*) = τ(a)` for all unitaries `u` and all `a`, because
 every element is a linear combination of four unitaries; and that `‖τ ∘ ι‖ = 1` for a unital star
 homomorphism `ι` between unital algebras, since the norm of a positive functional on a unital
-algebra is its value at `1` (pedersen2018, Ch. 3, background). *Needs:* VonNeumannAlgebras V0
+algebra is its value at `1` (pedersen2018, Ch. 3, background). *Needs:* VonNeumannAlgebras Layer 0
 (states); Tau Ceti `TauCeti.CStarAction.isKMSState_zero_iff`, `TauCeti.CStarAction.kmsStates`,
 `TauCeti.CStarAction.trivial`; Mathlib `PositiveContinuousLinearMap`,
 `PositiveContinuousLinearMap.ofReal_opNorm_eq_map_one`, `CStarAlgebra.exists_sum_four_unitary`.
@@ -196,7 +196,7 @@ predicate `IsFaithfulTrace`: `τ(a*a) = 0` only for `a = 0`. The image `π_τ(A)
 isomorphic to `A/N_τ`, and `τ̇(π_τ(a)) = τ(a)` is a well-defined faithful tracial state on it
 (brown2006, Proposition 3.5.8, line 1338, for the notation `τ̇`). On a simple C*-algebra every
 tracial state is faithful, since `N_τ` is a proper closed ideal (`τ ≠ 0`). *Needs:* §1.1;
-VonNeumannAlgebras V0 (Cauchy–Schwarz); Tau Ceti `LinearMap.traceRadical`,
+VonNeumannAlgebras Layer 0 (Cauchy–Schwarz); Tau Ceti `LinearMap.traceRadical`,
 `LinearMap.traceRadical_ne_top` (unital case); Mathlib `PositiveLinearMap.GNS`,
 `PositiveLinearMap.gnsNonUnitalStarAlgHom`, `CStarAlgebra.approximateUnit`.
 
@@ -253,7 +253,7 @@ state. Traciality uses only the traciality of `τ` on `I`: for `a, b ∈ A`, sin
 where the last step holds because `π_τ(e²) → 1` strongly on `L²(I,τ)`: `e²c → c` in norm for
 `c ∈ I`, the class map is continuous with dense range, and `‖π_τ(e²)‖ ≤ 1`. No GNS von Neumann
 algebra and no vector trace enters, so this part does not use §1.4. *Needs:* §1.1–§1.2;
-VonNeumannAlgebras V0 (unitization of positive functionals, Cauchy–Schwarz); Tau Ceti
+VonNeumannAlgebras Layer 0 (unitization of positive functionals, Cauchy–Schwarz); Tau Ceti
 `PositiveLinearMap.toGNS`, `PositiveLinearMap.denseRange_toGNS`; Mathlib
 `Unitization.instCStarAlgebra`, `CStarAlgebra.increasingApproximateUnit`,
 `PositiveContinuousLinearMap.tendsto_nhds_opNorm`, `PositiveLinearMap.GNS`,
@@ -320,8 +320,8 @@ bounded sets is an alternative route). For nonunital `A`, `L²(A,τ) = L²(Ã,τ
 `‖1̂ − ê‖² = τ̃((1 − e)²) ≤ 1 − τ(e)` along an approximate unit, and the statements are transported
 through the unitization extension of §1.3, restricting the star homomorphisms to `Aᵒᵖ` and
 `A ⊙ Aᵒᵖ` without a unitality assertion (its ideal-extension part is not used). *Needs:* §1.1,
-§1.2, §1.3 (unitization extension); VonNeumannAlgebras V0 (unitary uniqueness), V1 (bicommutant,
-Kaplansky density for the 2-norm density), V4 (normality of vector states), V6 (standard form,
+§1.2, §1.3 (unitization extension); VonNeumannAlgebras Layer 0 (unitary uniqueness), Layer 1 (bicommutant,
+Kaplansky density for the 2-norm density), Layer 4 (normality of vector states), Layer 6 (standard form,
 `J`, `JMJ = M'`); Tau Ceti `PositiveLinearMap.gnsVector`, `PositiveLinearMap.norm_gnsVector`,
 `PositiveLinearMap.denseRange_gnsStarAlgHom_gnsVector`, `PositiveLinearMap.inner_gnsVector_coe`,
 `PositiveLinearMap.inner_gnsStarAlgHom_gnsVector`, `VonNeumannAlgebra.adjoin`,
@@ -385,7 +385,7 @@ vector functional at `1` is `x ⊗ yᵒᵖ ↦ tr_k(xy)`, a state for `k ≥ 1`
 (brown2006, proof of Theorem 3.1.6, lines 864–874).
 The Frobenius inner product is unnormalized and carries the Frobenius norm, so neither it nor the
 trace duality supplies `‖·‖₂` or its comparisons with the operator norm of
-`CStarMatrix`. *Needs:* §1.1; VonNeumannAlgebras V0, V3; CStarAlgebras C5.1 (uniqueness of the
+`CStarMatrix`. *Needs:* §1.1; VonNeumannAlgebras Layers 0, 3; CStarAlgebras C5.1 (uniqueness of the
 C*-norm on `M_n ⊙ A`); Tau Ceti `LinearMap.existsUnique_trace_mul_eq`,
 `Matrix.mem_range_scalar_iff_trace_mul_mul_comm`, `Matrix.frobeniusInnerProductSpace`,
 `Matrix.frobenius_inner_eq_trace_conjTranspose_mul`; Mathlib `CStarMatrix`,
@@ -432,8 +432,8 @@ expectation `Φ_B : A → B` with `τ ∘ Φ_B = τ`, given on the blocks where 
 `Φ_B(x) = Σ_s Σ_{ij} τ(xe^{(s)}_{ij}) τ(e^{(s)}_{ii})⁻¹ e^{(s)}_{ji}` for matrix units
 `e^{(s)}_{ij}` and by any conditional expectation on the blocks where `τ` vanishes; complete
 positivity follows from Tomiyama's theorem since `Φ_B` is a norm-one projection onto `B`.
-*Needs:* §1.1, §1.5; VonNeumannAlgebras V3 (finite-dimensional classification, matrix units),
-V13a (Tomiyama's theorem).
+*Needs:* §1.1, §1.5; VonNeumannAlgebras Layer 3 (finite-dimensional classification, matrix units),
+§V13a (Tomiyama's theorem).
 
 API:
 
@@ -469,7 +469,7 @@ bounds them; VonNeumannAlgebras V13b.SpatialNorm uses the same separation for th
 of a faithful representation. Deduce that the normal states `T ↦ Tr(hT)` with `h` a positive
 finite-rank operator of trace one are weak-star dense in
 the state space of `B(H)` (brown2006, proof of Theorem 3.1.6, line 827). *Needs:*
-VonNeumannAlgebras V0 (states); Mathlib `geometric_hahn_banach_closed_point`.
+VonNeumannAlgebras Layer 0 (states); Mathlib `geometric_hahn_banach_closed_point`.
 
 API:
 
@@ -705,7 +705,7 @@ extension `ω**` satisfies `‖ω**‖ = ‖ω‖` (brown2006, proof of Theorem 
 Positivity of the matrix amplifications follows because the positive part of the unit ball of
 `M_n(A)` is weak-star dense in that of `M_n(A**)`, by Kaplansky density in the amplified universal
 representation. *Needs:* CStarAlgebras C2.8 (the bidual as a W*-algebra with predual `A*`), C5.2
-(`M_n ⊗ A ≅ M_n(A)`); VonNeumannAlgebras V1 (Kaplansky density), V4 (normal functionals).
+(`M_n ⊗ A ≅ M_n(A)`); VonNeumannAlgebras Layer 1 (Kaplansky density), Layer 4 (normal functionals).
 
 API:
 
@@ -1016,7 +1016,7 @@ Prove the implications (brown2006, proof of Theorem 3.1.6, lines 851–894):
   `A` lies in the multiplicative domain of `Φ`, and `τ''` is tracial on `M_τ`.
 
 *Needs:* §1.4–§1.5, §3.2, §4.1; CStarAlgebras C4.1 (multiplicative domain), C5.1–C5.2;
-VonNeumannAlgebras V0, V13a (Arveson), V13b.SpatialNorm; Mathlib `CStarAlgebra` instance on `Aᵐᵒᵖ`.
+VonNeumannAlgebras Layer 0, §V13a (Arveson), §V13b.SpatialNorm; Mathlib `CStarAlgebra` instance on `Aᵐᵒᵖ`.
 
 API:
 
@@ -1063,7 +1063,7 @@ fixed faithful `π` (and `ρ`), `Suggested.lean` states (a) ⇔ hypertrace for `
 `gnsVonNeumannAlgebra`, as `isAmenableTrace_iff_exists_ucp_extension`, and (a) ⇔ (d) as
 `isAmenableTrace_iff_norm_sum_le`; since `π` is arbitrary these contain (b), (c), (f) and (g).
 For a nonunital `A`, `τ ∈ AT(A)` iff `τ̃` satisfies (b)–(g) on `Ã` (§3.2). *Needs:* §3.2,
-§4.1–§4.3; VonNeumannAlgebras V0 (Gelfand–Naimark representation), V13b.SpatialNorm; Mathlib
+§4.1–§4.3; VonNeumannAlgebras Layer 0 (Gelfand–Naimark representation), §V13b.SpatialNorm; Mathlib
 `TensorProduct.mapL`.
 
 **Checks.**
@@ -1156,7 +1156,7 @@ hyperfinite form; schafhauser2020, lines 82–84, for II₁ factors). For `(M, �
 VonNeumannAlgebras V13b's hypertraces on `B(L²(M,τ))` (states extending `τ` and commuting with
 `M`) are exactly the hypertraces of §4.1 for the representation `M ⊆ B(L²(M,τ))`, and V13b's
 operator-form Følner criterion for injective finite von Neumann algebras is the von Neumann
-counterpart of §4.5. *Needs:* §4.2, §4.4; VonNeumannAlgebras V4, V5, V6, V13a, V13b; Mathlib
+counterpart of §4.5. *Needs:* §4.2, §4.4; VonNeumannAlgebras Layers 4, 5, 6, §V13a, §V13b; Mathlib
 `VonNeumannAlgebra.centralizer_centralizer`, `Set.isClosed_centralizer`,
 `StarSubalgebra.cstarAlgebra`, `Subtype.starOrderedRing`,
 `ContinuousLinearMap.toPointwiseConvergenceCLM`.
@@ -1231,8 +1231,8 @@ by weak lower semicontinuity of the norm, the lemma above and the min-contractiv
 domain, so `T ↦ Θ(1 ⊗ T)` is a u.c.p. projection of `B(H)` onto `π(A)'`; hence `π(A)'` and
 `π(A)''` are injective (VonNeumannAlgebras V13a, V13b). Nonunital algebras are treated through the
 unitization. *Needs:* CStarAlgebras C4.1 (multiplicative domain), C5.1–C5.2, C6.1;
-VonNeumannAlgebras V1, V13a (Arveson, projection definition of injectivity), V13b.SpatialNorm
-(inclusion functoriality), V13b (commutant theorem).
+VonNeumannAlgebras Layer 1, §V13a (Arveson, projection definition of injectivity), §V13b.SpatialNorm
+(inclusion functoriality), VonNeumannAlgebras §V13b (commutant theorem).
 
 API:
 
@@ -1291,7 +1291,7 @@ uniform approximants (§2.5) satisfy
 lines 993–1015); (ii) ⇔ (v) by VonNeumannAlgebras V13b, `M_τ` having separable predual because
 `L²(A,τ)` is separable (VonNeumannAlgebras V4). For nonunital `A`, `M_τ = π_τ̃(Ã)''` (§1.4) and
 §3.2 transfers. *Needs:* §1.4, §2.2, §2.5, §3.2–§3.3, §4.6, §5.1; CStarAlgebras C2.8;
-VonNeumannAlgebras V1, V4, V13b; BanachSpaceTheory B1.
+VonNeumannAlgebras Layers 1, 4, §V13b; BanachSpaceTheory B1.
 
 **Checks.**
 
@@ -1398,8 +1398,8 @@ Route: the Radon–Nikodym theorem of CStarAlgebras C4.2 for the states `sτ ≤
 whose minimal Stinespring dilation is the GNS triple) gives a positive contraction
 `T ∈ π_γ(A)'` with `sτ(a) = ⟪Ω_γ, Tπ_γ(a)Ω_γ⟫`; `P` is the projection onto the closure of
 `π_γ(A)T^{1/2}Ω_γ`, the vector `s^{-1/2}T^{1/2}Ω_γ` is cyclic for `Pπ_γ` with vector state `τ`, and
-GNS uniqueness (VonNeumannAlgebras V0) gives `U`; the reduced algebra is VonNeumannAlgebras V2's
-corner for `P ∈ π_γ(A)'`. *Needs:* §1.4; CStarAlgebras C4.2; VonNeumannAlgebras V0, V2.
+GNS uniqueness (VonNeumannAlgebras V0) gives `U`; the reduced algebra is VonNeumannAlgebras Layer 2's
+corner for `P ∈ π_γ(A)'`. *Needs:* §1.4; CStarAlgebras C4.2; VonNeumannAlgebras Layers 0, 2.
 
 API:
 
@@ -1430,7 +1430,7 @@ isomorphic to a central summand of `M_γ`, and injective (VonNeumannAlgebras V13
 applies. Nonunital algebras pass through the affine unitization map of §1.3. Whether `AT_QD(A)` is
 a face is left open by brown2006 (line 1269), and this roadmap makes no claim about it.
 *Needs:* §1.3, §3.2–§3.3, §4.4, §5.2, §6.1;
-VonNeumannAlgebras V2, V13a.
+VonNeumannAlgebras Layer 2, §V13a.
 
 **Checks.**
 
@@ -1539,7 +1539,7 @@ by the Cauchy–Schwarz inequality for the state `tr_k ∘ ψ̃`, applied to
 `isAmenableTrace_of_comp_ideal`, with the ideal given by an injective star homomorphism
 `ι : I → A` whose range is a two-sided ideal (closed, `ι` being isometric) and `γ` any tracial
 state of `A` with `γ ∘ ι = τ`, which is the extension of §1.3 by its uniqueness. *Needs:* §1.3,
-§2.1 (unital extension), §2.2, §3.2, §5.2; VonNeumannAlgebras V0 (Cauchy–Schwarz), V13a
+§2.1 (unital extension), §2.2, §3.2, §5.2; VonNeumannAlgebras Layer 0 (Cauchy–Schwarz), §V13a
 (Arveson).
 
 **Checks.**
@@ -1611,7 +1611,7 @@ multiplicative on elements near `B_n`, and `‖tr ∘ φ_n − τ‖ ≤ ‖tr �
 (CStarClassification CL3, §3.5), which is faithful because the algebra is simple (§1.2),
 quasidiagonal and uniform amenable. The predicate `IsAF` of `Suggested.lean` restates
 CStarClassification's. *Needs:* §1.2, §1.6, §3.2; CStarAlgebras C2.1; CStarClassification CL2
-(§2.1), CL3 (§3.5); VonNeumannAlgebras V0 (weak-star compactness of states).
+(§2.1), CL3 (§3.5); VonNeumannAlgebras Layer 0 (weak-star compactness of states).
 
 API:
 
@@ -1693,9 +1693,9 @@ injective; that this is equivalent to amenability is FactorRigidity §2.2 (at th
 subgroup), with the direction from amenability in VonNeumannAlgebras V13b. Deduce that
 `C*_r(F₂)` has no amenable trace (`TauCeti.not_amenable_freeGroup`) and admits no faithful
 amenable trace. *Needs:* §1.4, §3.3, §4.4, §5.2–§5.3; OperatorAlgebraDynamics D2 (reduced
-norm, expectation, nuclearity), D2.FreeGroups (canonical trace); VonNeumannAlgebras V8 (`L(Γ)`
-and its canonical trace), V8.RegularL2 (`C*_r(Γ)`, for the comparison); Tau Ceti `TauCeti.Amenable`,
-`TauCeti.Amenable.of_lpTop`, `TauCeti.not_amenable_freeGroup`,
+norm, expectation, nuclearity), D2.FreeGroups (canonical trace); VonNeumannAlgebras Layer 8 (`L(Γ)`
+and its canonical trace), VonNeumannAlgebras §V8.RegularL2 (`C*_r(Γ)`, for the comparison); Tau Ceti
+`TauCeti.Amenable`, `TauCeti.Amenable.of_lpTop`, `TauCeti.not_amenable_freeGroup`,
 `TauCeti.CStarAction.CovariantRepresentation.regular` (the comparison); Mathlib `lp`, `lp.single`,
 `MeasureTheory.Measure.count`, `StarSubalgebra.isClosed_topologicalClosure`,
 `Subtype.starOrderedRing`, `FreeGroup`.
@@ -1782,7 +1782,7 @@ nonzero projection; the norm unitalization of §2.1 makes it u.c.p., and its pro
 it norm-almost multiplicative on `F`; the cluster point is tracial because
 `|tr φ(ab) − tr φ(ba)| ≤ 2 max(‖φ(ab) − φ(a)φ(b)‖, ‖φ(ba) − φ(b)φ(a)‖)`, and quasidiagonal by
 construction. For separable `A`, Voiculescu's matrix maps of CStarAlgebras C8.3 give sequences.
-*Needs:* §2.1, §2.3, §3.2–§3.3; CStarAlgebras C8.1, C8.3; VonNeumannAlgebras V0 (weak-star
+*Needs:* §2.1, §2.3, §3.2–§3.3; CStarAlgebras C8.1, C8.3; VonNeumannAlgebras Layer 0 (weak-star
 compactness).
 
 API:

@@ -770,7 +770,7 @@ Monte Carlo.
 
 - `Kernel.toMatrix`, `Kernel.toMatrix_pow` (for a finite kernel on a finite type) and
   `Kernel.toMatrix_mem_rowStochastic` (for a Markov kernel)
-  (`TauCeti/Probability/Kernel/Matrix.lean`).
+  (`TauCeti/Probability/Kernel/Matrix/Basic.lean`).
 - `Kernel.period`, `Kernel.IsAperiodic` and
   `Kernel.IsAperiodic.eventually_pos_pow_apply_singleton` (for an irreducible aperiodic kernel
   with measurable singletons, `(κ ^ n) x {y} > 0` for all large `n`)
@@ -785,7 +785,7 @@ Monte Carlo.
   distance, exponent at least `1`, a finite middle measure and a standard Borel space)
   (`TauCeti/MeasureTheory/OptimalTransport/Wasserstein/Basic.lean`).
 - `LinearMap.IsSymmetric.eigenvalues_eq_iSup_iInf_re_inner`, the Courant–Fischer formula
-  (`TauCeti/Analysis/InnerProductSpace/CourantFischer.lean`).
+  (`TauCeti/Analysis/InnerProductSpace/CourantFischer/Basic.lean`).
 
 ### From TauCetiRoadmap.MarkovChainsAndRenewal
 

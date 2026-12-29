@@ -82,7 +82,9 @@ Layers 1 and 5 can be built at once. Layer 2 needs Layer 1. Layer 3 needs Layer 
 needs Layers 2 and 3. Layer 6 needs §2.2, §2.7, §2.8 and §3.1. Layer 7 needs Layers 4 and 6. The
 Euclidean part of the roadmap needs no supplier roadmap: the minimal stretch (§1.1), Euclidean
 quasiregularity (§2.9, the definition), the Euclidean form of §3.2 and §5.1–§5.3 rest on Mathlib
-and Tau Ceti alone, and they are what `Suggested.lean` states.
+and Tau Ceti alone. The pinned Tau Ceti has the definitions of §1.1, §2.9 and §5.1 and the
+theorems of the Euclidean form of §3.2 and of §5.2; `Suggested.lean` states the equivalence of
+§5.3.
 
 ## Conventions
 
@@ -91,9 +93,10 @@ and Tau Ceti alone, and they are what `Suggested.lean` states.
   and `f(x)` agree or not, so quasiregularity would only compare signs, and the convention
   excludes it. In dimension `1` the definitions make sense but Reshetnyak's theorem fails: `t ↦ max(0, t)` is
   `1`-quasiregular, non-constant and constant on a half-line (§2.1). The Euclidean definitions
-  and theorems that `Suggested.lean` states (§1.1, §2.9, the Euclidean form of §3.2, §5.1–§5.3)
-  carry no dimension hypothesis: in dimension `0` the space is a point, every map of it is
-  `ACL^p` and `K`-quasiregular for every `K ≥ 1`, and each of those statements holds trivially.
+  and theorems (§1.1, §2.9, the Euclidean form of §3.2, §5.1–§5.3), in the pinned Tau Ceti and in
+  `Suggested.lean`, carry no dimension hypothesis: in dimension `0` the space is a point, every
+  map of it is `ACL^p` and `K`-quasiregular for every `K ≥ 1`, and each of those statements holds
+  trivially.
 - **Euclidean domains in Lean.** An open set `Ω` of a finite-dimensional real inner product
   space `E` is a `TopologicalSpace.Opens E`, as in `TauCeti.HasWeakFDerivOn`. A map of `Ω` is a
   function `E → E` (or `E → F`) whose values off `Ω` play no role: continuity is `ContinuousOn`
@@ -127,7 +130,8 @@ and Tau Ceti alone, and they are what `Suggested.lean` states.
   `LinearMap.singularValues`, zero-indexed, so `σᵢ` is the value at `i − 1`. Then
   `‖A‖ = σ₁(A)` is the operator norm, `ℓ(A) = σₙ(A)` is the minimal stretch (§1.1) and
   `normDet(A) = σ₁(A) ⋯ σₙ(A)` is Mathlib's `LinearMap.normDet`. Given orientations `o_V`, `o_W`,
-  `J(A)` is the oriented Jacobian of SobolevMapsBetweenManifolds §6.1, determined by
+  `J(A)` is the oriented Jacobian, Tau Ceti's `Orientation.orientedJacobian` (the `J(A)` of
+  SobolevMapsBetweenManifolds §6.1), determined by
   `A^*(o_W.volumeForm) = J(A) · o_V.volumeForm` with Mathlib's `Orientation.volumeForm`. Then
   `|J(A)| = normDet(A)`, and `J(A) = det A` (Mathlib's `LinearMap.det`) when `V = W` with one
   orientation.
@@ -177,6 +181,8 @@ over unit vectors `v` of `V`, the quantity written `ℓ(T)` in MartioRickmanVais
 - The supplied perturbation bound makes `ℓ` `1`-Lipschitz for the operator norm, hence continuous
   and Borel.
 
+*In Tau Ceti:* `LinearMap.minimalStretch`.
+
 **Checks.**
 
 - For `A = diag(3, 1/2)` on `ℝ²`, `ℓ(A) = 1/2`, `‖A‖ = 3`, `‖A⁻¹‖ = 2`, and `ℓ(A)‖A⁻¹‖ = 1`.
@@ -206,7 +212,7 @@ over unit vectors `v` of `V`, the quantity written `ℓ(T)` in MartioRickmanVais
 
 ### 1.2 Outer and inner distortion of a linear map
 
-With the oriented Jacobian `J(A)` of SobolevMapsBetweenManifolds §6.1, define the outer distortion
+With the oriented Jacobian `J(A)` (Tau Ceti's `Orientation.orientedJacobian`), define the outer distortion
 `q_O(A) ∈ [0, ∞]` and the inner distortion `q_I(A) ∈ [0, ∞)`:
 
     q_O(A) = ‖A‖ⁿ / J(A)   if J(A) > 0,     q_O(0) = 0,     q_O(A) = ∞   if A ≠ 0 and J(A) ≤ 0;
@@ -231,6 +237,8 @@ positive, so the denominators do not vanish.
 - For fixed orientations, `q_O` is lower semicontinuous on the space of linear maps `V → W`, and
   `q_O`, `q_I` are Borel.
 
+*In Tau Ceti:* `Orientation.outerDistortion`, `Orientation.innerDistortion`.
+
 **Checks.**
 
 - `A = diag(2, 1)` on `ℝ²`, standard orientation on both sides: `‖A‖ = 2`, `J(A) = 2`,
@@ -244,7 +252,10 @@ positive, so the denominators do not vanish.
 - `−id` with one orientation on both sides: `J = (−1)ⁿ`, so `q_O(−id) = ∞` for `n = 3` and
   `q_O(−id) = 1` for `n = 2`.
 
-*Needs:* §1.1; SobolevMapsBetweenManifolds §6.1 (gap `sobolev-maps-jacobian`); Mathlib
+*Needs:* §1.1; Tau Ceti `Orientation.orientedJacobian`, `Orientation.orientedJacobian_comp`,
+`Orientation.orientedJacobian_neg_left`, `Orientation.orientedJacobian_neg_right`,
+`Orientation.orientedJacobian_smul`, `Orientation.abs_orientedJacobian`,
+`Orientation.abs_orientedJacobian_le`, `Orientation.continuous_orientedJacobian`; Mathlib
 `Orientation.volumeForm_neg_orientation`, `Orientation.volumeForm_map`.
 
 ### 1.3 Comparison of the linear distortions
@@ -273,8 +284,8 @@ inequalities hold. For `A ≠ 0` with `J(A) ≤ 0` the second fails.
 - The projection `diag(1, 0)` of `ℝ²`: `J = 0`, `q_O = ∞`, `q_I = 0`, so `q_O ≤ q_I^{1}` fails
   and the hypothesis `J(A) > 0` is used.
 
-*Needs:* §1.1, §1.2; Mathlib `LinearMap.normDet_eq_prod_singularValues`; SobolevMapsBetweenManifolds
-§6.1 (gap `sobolev-maps-jacobian`).
+*Needs:* §1.1, §1.2; Mathlib `LinearMap.normDet_eq_prod_singularValues`; Tau Ceti
+`Orientation.abs_orientedJacobian`.
 
 ### 1.4 Hilbert–Schmidt distortion
 
@@ -314,6 +325,8 @@ coefficients are `a = (A 1 − i A i)/2` and `b = (A 1 + i A i)/2`. When `A` is 
 a map `g` at `x`, they are Tau Ceti's `TauCeti.wirtingerDeriv g x 1` and
 `TauCeti.conjWirtingerDeriv g x 1`.
 
+*In Tau Ceti:* `Orientation.orientedJacobian_wirtingerPartsCLM`.
+
 **Checks.**
 
 - `a = 1`, `b = 1/2`: `‖A‖ = 3/2`, `ℓ(A) = 1/2`, `J(A) = 3/4`, `q_O(A) = (9/4)/(3/4) = 3`.
@@ -322,7 +335,7 @@ a map `g` at `x`, they are Tau Ceti's `TauCeti.wirtingerDeriv g x 1` and
 - `K = 2` corresponds to `k = 1/3`: `z + z̄/3` has `q_O = (4/3)/(2/3) = 2`.
 
 *Needs:* §1.2, §1.3; Mathlib `LinearMap.det`; Tau Ceti `TauCeti.wirtingerDeriv`,
-`TauCeti.conjWirtingerDeriv`; SobolevMapsBetweenManifolds §6.1 (gap `sobolev-maps-jacobian`).
+`TauCeti.conjWirtingerDeriv`, `Orientation.orientedJacobian_self`.
 
 ### Examples
 
@@ -334,7 +347,7 @@ a map `g` at `x`, they are Tau Ceti's `TauCeti.wirtingerDeriv g x 1` and
 ### Dependencies
 
 Mathlib's singular values, `LinearMap.normDet` and oriented volume forms; Tau Ceti's singular-value
-and Frobenius lemmas; SobolevMapsBetweenManifolds §6.1 for `J(A)`. No earlier layer.
+and Frobenius lemmas, and its `Orientation.orientedJacobian` for `J(A)`. No earlier layer.
 
 ## Layer 2: quasiregular maps and the outer distortion
 
@@ -372,8 +385,7 @@ MartioRickmanVaisala1969 Definition 2.20, with `ACLⁿ` in place of
 - In dimension one, `t ↦ max(0, t)` on `ℝ` has `Df = 1` on `t > 0` and `Df = 0` on `t < 0`. It
   is `1`-quasiregular, non-constant, and constant on `(−∞, 0]`.
 
-*Needs:* §1.2, §1.3; SobolevMapsBetweenManifolds §4.2, §4.3, §5.1, §6.1–§6.3 (gaps `sobolev-maps-class`,
-`sobolev-maps-weak-differential`, `sobolev-maps-norm`, `sobolev-maps-jacobian`).
+*Needs:* §1.2, §1.3; SobolevMapsBetweenManifolds §3.1, §4.2, §4.3, §5.1, §6.1–§6.3.
 
 ### 2.2 The outer distortion of a map
 
@@ -400,8 +412,7 @@ Define the outer distortion `K_O(f) ∈ [1, ∞]`. For continuous `f ∈ W^{1,n}
 - The fold has `K_O = ∞`, while the essential supremum of the naive ratio `‖Df‖ⁿ/J_f = ±1` is `1`.
 
 *Needs:* §1.2, §2.1; Mathlib `essSup`; Tau Ceti `TauCeti.riemannianVolume`;
-SobolevMapsBetweenManifolds §4.2, §4.3, §5.1, §6.2 (gaps `sobolev-maps-class`, `sobolev-maps-weak-differential`,
-`sobolev-maps-norm`, `sobolev-maps-jacobian`).
+SobolevMapsBetweenManifolds §3.1, §4.2, §4.3, §5.1, §6.2.
 
 ### 2.3 Attainment of the outer distortion
 
@@ -424,7 +435,7 @@ everywhere (`ae_le_essSup`).
   `[1, ∞)`.
 
 *Needs:* §1.3, §2.1, §2.2; Mathlib `ae_le_essSup`, `essSup_le_of_ae_le`;
-SobolevMapsBetweenManifolds §4.3, §6.2 (gaps `sobolev-maps-weak-differential`, `sobolev-maps-jacobian`).
+SobolevMapsBetweenManifolds §3.1, §4.3, §6.2.
 
 ### 2.4 The Jacobian of a quasiregular map
 
@@ -442,15 +453,17 @@ SobolevMapsBetweenManifolds §6.3 (Rickman1993, Ch. I).
 - The radial stretch with `a > 0` has `J = a |x|^{n(a−1)}`, which is integrable near `0` exactly
   because `n(a − 1) > −n`.
 
-*Needs:* §2.1, §2.3; SobolevMapsBetweenManifolds §6.2–§6.3 (gap `sobolev-maps-jacobian`).
+*Needs:* §2.1, §2.3; SobolevMapsBetweenManifolds §6.2–§6.3.
 
 ### 2.5 Restriction and locality
 
 Prove the following. If `f` is `K`-quasiregular and `U ⊆ M` is open, then `f|_U` is
 `K`-quasiregular. Here `U` carries the restricted metric (DifferentialGeometry 12.1) and the
-restricted orientation `TauCeti.Manifold.Orientation.restrict`, and `K_O(f|_U) ≤ K_O(f)`. A
-continuous `f` is `K`-quasiregular iff every point has an open neighbourhood `U` with `f|_U`
-`K`-quasiregular. For every open cover `(U_i)` of `M` and continuous `f`,
+restricted orientation `TauCeti.Manifold.Orientation.restrict`, and `K_O(f|_U) ≤ K_O(f)`. For
+`K ≥ 1`, a continuous `f` is `K`-quasiregular iff every point of `M` has an open neighbourhood
+`U` with `f|_U` `K`-quasiregular; the hypothesis `1 ≤ K` is automatic when `M` is non-empty,
+since a `K`-quasiregular restriction has `1 ≤ K` (§2.1). For every open cover `(U_i)` of `M`
+and continuous `f`,
 `K_O(f) = max(1, sup_i K_O(f|_{U_i}))`; the `max` matters only for the empty cover of `M = ∅`,
 since every `K_O(f|_{U_i})` is at least `1`. Route: locality of the class
 (SobolevMapsBetweenManifolds §4.5), a countable subcover (second countability) and
@@ -465,9 +478,11 @@ since every `K_O(f|_{U_i})` is at least `1`. Route: locality of the class
 - `z ↦ z²` on `{Re z > 0}` is injective and `1`-quasiregular.
 - For `M = ∅` and the empty cover, `K_O(f) = 1` (§2.3), while the supremum of the empty family
   in `[0, ∞]` is `0`. The bare supremum would give `0`, and `max(1, ·)` restores `1`.
+- For `M = ∅` and `K = 0` every point of `M` has such a neighbourhood, vacuously, while no map
+  is `0`-quasiregular (§2.1). So `1 ≤ K` cannot be dropped from the locality statement.
 
 *Needs:* §2.1, §2.2; Tau Ceti `TauCeti.IsNullSet.iUnion`, `TauCeti.Manifold.Orientation.restrict`;
-DifferentialGeometry 12.1; SobolevMapsBetweenManifolds §4.5 (gap `sobolev-maps-class`).
+DifferentialGeometry 12.1; SobolevMapsBetweenManifolds §4.5.
 
 ### 2.6 Maps with vanishing differential
 
@@ -498,7 +513,7 @@ second statement follows with §2.4.
 *Needs:* §2.4; Tau Ceti `TauCeti.W1p.exists_value_ae_eq_const_of_gradient_eq_zero`; for the
 Cantor Check only, §5.2 (Layer 5 does not use Layer 2 before §5.3), `TauCeti.cantorFunction` and
 `TauCeti.not_absolutelyContinuousOnInterval_cantorFunction`;
-SobolevMapsBetweenManifolds §4.2–§4.3 (gaps `sobolev-maps-class`, `sobolev-maps-weak-differential`).
+SobolevMapsBetweenManifolds §3.1, §4.2–§4.3.
 
 ### 2.7 `C¹` maps
 
@@ -529,8 +544,7 @@ supremum is the supremum (Rickman1993, Ch. I).
 
 *Needs:* §1.2, §2.2, §2.3; Tau Ceti `TauCeti.IsNullSet.interior_eq_empty`,
 `TauCeti.isOpenPosMeasure_riemannianVolume`, `TauCeti.IsLocalRiemannianIsometry`;
-SobolevMapsBetweenManifolds §4.4, §5.1, §6.2 (gaps `sobolev-maps-class`, `sobolev-maps-norm`,
-`sobolev-maps-jacobian`).
+SobolevMapsBetweenManifolds §3.1, §4.4, §5.1, §6.2.
 
 ### 2.8 Locally Lipschitz maps
 
@@ -559,8 +573,7 @@ Stokes' theorem; this statement holds on every `M` and is what Layer 6 uses.
   `p < 2`, so the conclusion "every `p`" is specific to Lipschitz maps.
 
 *Needs:* §2.1; Tau Ceti `LocallyLipschitzOn.ae_differentiableAt_of_mem`,
-`LocallyLipschitzOn.hasWeakFDerivOn_fderiv`; SobolevMapsBetweenManifolds §1.2, §4.2, §4.3 (gaps
-`sobolev-maps-class`, `sobolev-maps-weak-differential`, `sobolev-maps-euclidean`).
+`LocallyLipschitzOn.hasWeakFDerivOn_fderiv`; SobolevMapsBetweenManifolds §1.2, §3.1, §4.2, §4.3.
 
 ### 2.9 Euclidean domains
 
@@ -588,6 +601,8 @@ Definition 2.20; Prywes2019 §1, p. 1). Route: SobolevMapsBetweenManifolds §7.1
   taken to be `fderiv ℝ f` (`TauCeti.hasWeakFDerivOn_of_differentiableOn`), and the condition
   is the pointwise inequality of §2.7 almost everywhere.
 
+*In Tau Ceti:* `TauCeti.IsQuasiregularOn`.
+
 **Checks.**
 
 - The radial stretch `x ↦ |x|^{a−1} x` of `ℝⁿ`, `n ≥ 2`, `a > 0`, is smooth off `0`. Its derivative has
@@ -610,8 +625,7 @@ Definition 2.20; Prywes2019 §1, p. 1). Route: SobolevMapsBetweenManifolds §7.1
 `TauCeti.HasWeakFDerivOn.ae_eq`, `TauCeti.HasWeakFDerivOn.mono`,
 `TauCeti.hasWeakFDerivOn_of_differentiableOn`,
 `TauCeti.hasWeakFDerivOn_of_hasFDerivAt_off_countable` and Mathlib `LinearMap.det`; for the
-agreement with §2.1, the definition of §2.1 and SobolevMapsBetweenManifolds §7.1 (gaps
-`sobolev-maps-euclidean`, `sobolev-maps-jacobian`).
+agreement with §2.1, the definition of §2.1 and SobolevMapsBetweenManifolds §6.2, §7.1.
 
 ### 2.10 The plane and the Beltrami equation
 
@@ -723,6 +737,9 @@ Route: at almost every `x ∈ Ω`, either `det Du(x) > 0`, where §1.3 applies t
 `det Du(x) ≤ 0`, where the outer inequality forces `Du(x) = 0` and both sides vanish (for
 `n ≥ 1`). Two weak derivatives agree almost everywhere (`TauCeti.HasWeakFDerivOn.ae_eq`).
 
+*In Tau Ceti:* `TauCeti.IsQuasiregularOn.det_le_pow_mul_minimalStretch_pow`,
+`TauCeti.IsQuasiregularOn.of_det_le_mul_minimalStretch_pow`.
+
 **Checks.**
 
 - Winding map: `K_O = 4 = K_I²`.
@@ -823,7 +840,7 @@ Let `g_M`, `g'_M` be continuous metrics on `M` with `a|v| ≤ |v|' ≤ b|v|` for
 Route: the second metric through `TauCeti.WithMetric`; the density `ρ_M` is the square root of
 the Gram determinant of `g'_M` in a `g_M`-orthonormal basis, whose eigenvalues lie in
 `[a², b²]` (`Orientation.volumeForm_robust`, `TauCeti.riemannianVolumeForm`); the norm comparison
-of SobolevMapsBetweenManifolds §5.3 (Rickman1993, Ch. I; HeikkilaPankka2025 §1, p. 1).
+of SobolevMapsBetweenManifolds §5.3 (Rickman1993, Ch. I), applied to the definition (HeikkilaPankka2025 §1, p. 1, (1.1)).
 
 **Checks.**
 
@@ -841,8 +858,7 @@ of SobolevMapsBetweenManifolds §5.3 (Rickman1993, Ch. I; HeikkilaPankka2025 §1
 
 *Needs:* §1.2, §2.1, §2.2; for the conformal bullet also §1.4, §3.1 and §3.4; Tau Ceti
 `TauCeti.WithMetric`, `TauCeti.riemannianVolumeForm`; Mathlib `Orientation.volumeForm_robust`;
-SobolevMapsBetweenManifolds §4.5, §5.3, §6.2 (gaps `sobolev-maps-class`, `sobolev-maps-norm`,
-`sobolev-maps-jacobian`).
+SobolevMapsBetweenManifolds §4.5, §5.3, §6.2.
 
 ### 4.2 Orientations
 
@@ -850,7 +866,7 @@ Prove that `f` is `K`-quasiregular for `(o_M, o_N)` iff it is for `(−o_M, −o
 `J_f`, `K_O(f)` and `K_I(f)`. For `(o_M, −o_N)` the Jacobian is `−J_f`. If `f` is quasiregular
 for both `(o_M, o_N)` and `(o_M, −o_N)`, then `Df = 0` almost everywhere, and `f` is constant on
 each component of `M` (§2.6). Route: `Orientation.volumeForm_neg_orientation` and the sign law of
-SobolevMapsBetweenManifolds §6.2 (HeikkilaPankka2025 §1, p. 1).
+SobolevMapsBetweenManifolds §6.2, applied to the definition (HeikkilaPankka2025 §1, p. 1, (1.1)).
 
 **Checks.**
 
@@ -860,7 +876,7 @@ SobolevMapsBetweenManifolds §6.2 (HeikkilaPankka2025 §1, p. 1).
 - Constant maps are quasiregular for all four pairs of orientations.
 
 *Needs:* §2.2, §2.4, §2.6, §3.1; Mathlib `Orientation.volumeForm_neg_orientation`;
-SobolevMapsBetweenManifolds §6.2 (gap `sobolev-maps-jacobian`).
+SobolevMapsBetweenManifolds §6.2.
 
 ### 4.3 Precomposition with local diffeomorphisms
 
@@ -882,7 +898,7 @@ with null preimages of null sets (its §3.3), and §1.2 submultiplicativity. The
   orientation preservation is used.
 
 *Needs:* §1.2, §2.1, §2.7, §3.1; Tau Ceti `TauCeti.Manifold.Orientation.IsOrientationPreservingAt`;
-SobolevMapsBetweenManifolds §3.3, §4.6(a), §6.1 (gaps `sobolev-maps-chain-rules`, `sobolev-maps-jacobian`).
+SobolevMapsBetweenManifolds §3.3, §4.6(a), §6.1.
 
 ### 4.4 Postcomposition with `C¹` quasiregular maps
 
@@ -903,8 +919,7 @@ QuasiregularMaps, Part II.
   after the one with `a = 1/2`, which is `2`-quasiregular, is the identity. Its `K_O = 1` is
   within the bound `4 · 2 = 8`.
 
-*Needs:* §1.2, §2.1, §2.7, §3.1; SobolevMapsBetweenManifolds §4.6(b), §6.1 (gaps
-`sobolev-maps-chain-rules`, `sobolev-maps-jacobian`).
+*Needs:* §1.2, §2.1, §2.7, §3.1; SobolevMapsBetweenManifolds §4.6(b), §6.1.
 
 ### Examples
 
@@ -965,6 +980,8 @@ is §5.3 in dimension `0`, where `ℝ⁰` is a point and both sides of the equiv
   composition with continuous linear maps `F → F'`, and `ACL^q` implies `ACL^p` for `p ≤ q`.
 - `C¹` maps are `ACL^p` for every `p`; locally Lipschitz maps are `ACL^∞`.
 
+*In Tau Ceti:* `TauCeti.formalDeriv`, `TauCeti.IsACLOn`, `TauCeti.IsACLpOn`.
+
 **Checks.**
 
 - For `F = C([0, 1], ℝ)` with the supremum norm, `u(t)(s) = |t − s|` on `(0, 1)` satisfies
@@ -1005,7 +1022,7 @@ on `Ω` if and only if there is `Du` with `TauCeti.HasWeakFDerivOn volume Ω u D
 `L^p` on every compact subset of `Ω` (`isACLpOn_iff_exists_hasWeakFDerivOn`; Vaisala1971, Ch. 3;
 Rickman1993, Ch. I). Prove also that if `u` is continuous on `Ω` and `Du` is any weak derivative
 of `u` on `Ω`, then for almost every `x ∈ Ω` and every `i` the partial derivative `∂ᵢu(x)` exists
-and equals `Du(x) eᵢ` (`ae_hasLineDerivAt_of_hasWeakFDerivOn`); in particular `Du = u'` almost
+and equals `Du(x) eᵢ` (`TauCeti.HasWeakFDerivOn.ae_hasLineDerivAt`); in particular `Du = u'` almost
 everywhere on `Ω`. That statement needs no exponent beyond the local integrability that is part
 of a weak derivative. The equality `Du = u'` alone would not contain the existence of the partial
 derivatives, since `u'` is `0` where one fails to exist.
@@ -1024,6 +1041,8 @@ with that derivative (`TauCeti.HasWeakLineDerivOn.ae_hasDerivAt`), which is the 
 statement of PDE §1.1. Since a compact box in `Ω` lies in a slightly larger open box in `Ω`, the
 closed segments of the definition are covered. The same argument gives `Du = u'` almost
 everywhere, and then `u'` is in `L^p` on compact sets because `Du` is.
+
+*In Tau Ceti:* `TauCeti.isACLpOn_iff_exists_hasWeakFDerivOn`, `TauCeti.HasWeakFDerivOn.ae_hasLineDerivAt`.
 
 **Checks.**
 
@@ -1608,9 +1627,12 @@ roadmap, and nothing in this roadmap depends on them.
     homeomorphism (HeikkilaPankka2025 Corollary 1.2). It combines the
     Heikkilä–Pankka embedding with the classification by intersection forms of FourManifolds,
     which precedes this roadmap and Part III and so is a supplier of Part III, not a consumer.
+- **PlanarQuasiconformalMaps** consumes §§2.4, 2.7, 2.9, 2.10, 5.1 and 5.2 and builds on them
+  the planar theory that Scope and ownership below assigns to it, among it the Stoilow
+  factorization of a planar quasiregular map (its §4.2).
 - A later roadmap on `n`-dimensional quasiconformal maps and uniformly quasiregular dynamics, and
-  the dimension-two comparison with Stoïlow factorisation (Prywes2019 §1, p. 2), consume
-  Layers 2–4.
+  the dimension-two comparison (Prywes2019 §1, p. 2), which takes the Stoilow factorization from
+  PlanarQuasiconformalMaps §4.2, consume Layers 2–4.
 
 ## Scope and ownership
 
@@ -1706,6 +1728,12 @@ It leaves to named roadmaps:
   `#^k (S² × S²)` for `k ≥ 4`.
 - Mappings of finite distortion (IwaniecMartin2001, Ch. 6) lie outside this roadmap and its Parts
   II and III.
+- The planar theory beyond §2.10 belongs to PlanarQuasiconformalMaps: the modulus of path
+  families in the plane, the regularity of planar quasiconformal maps, the Stoilow factorization
+  of a planar quasiregular map into a holomorphic map and a quasiconformal map, with the
+  openness, discreteness and composition of planar quasiregular maps that follow from it,
+  pullbacks of Beltrami coefficients, and the gluing theorems. Those statements are planar; the
+  ones listed above for Part II are the `n`-dimensional ones.
 
 ## Exact supplier contracts
 
@@ -1792,8 +1820,18 @@ It leaves to named roadmaps:
   (`TauCeti/Analysis/InnerProductSpace/SingularValues.lean`): `σ_k |x| ≤ |Ax|` on the span of the
   first `k` right singular vectors; with `k = n` it gives `ℓ(A)|v| ≤ |Av|` for all `v`.
 - `TauCeti.UnitarilyInvariantSeminorm.frobenius_apply_eq_sqrt_sum_sq_singularValues`
-  (`TauCeti/Analysis/InnerProductSpace/UnitarilyInvariantSeminorm/Frobenius.lean`): the
+  (`TauCeti/Analysis/InnerProductSpace/UnitarilyInvariantSeminorm/Frobenius/Basic.lean`): the
   Hilbert–Schmidt norm is `√(Σ σᵢ²)`.
+- `Orientation.orientedJacobian`, `Orientation.orientedJacobian_comp`,
+  `Orientation.orientedJacobian_neg_left`, `Orientation.orientedJacobian_neg_right`,
+  `Orientation.orientedJacobian_smul`, `Orientation.abs_orientedJacobian`,
+  `Orientation.abs_orientedJacobian_le`, `Orientation.continuous_orientedJacobian` and
+  `Orientation.orientedJacobian_self` (`TauCeti/Analysis/InnerProductSpace/OrientedJacobian.lean`):
+  for orientations `o_V`, `o_W` of finite-dimensional real inner product spaces of one dimension
+  `n`, the scalar `J(A)` with `A^*(o_W.volumeForm) = J(A) · o_V.volumeForm`, the `J(A)` of the
+  Conventions. It is multiplicative, negated by reversing either orientation, multiplied by `cⁿ`
+  under `A ↦ c A` and continuous in `A`; `|J(A)| = normDet(A) ≤ ‖A‖ⁿ`, and `J(A) = det A` for an
+  endomorphism with one orientation on both sides.
 - `TauCeti.Manifold.Orientation`, `TauCeti.Manifold.Orientation.orientationAt`,
   `TauCeti.Manifold.Orientation.eq_or_eq_neg` and `TauCeti.Manifold.Orientation.model`
   (`TauCeti/Geometry/Manifold/Orientation/Basic.lean`); `TauCeti.Manifold.Orientation.IsOrientationPreservingAt`
@@ -1893,7 +1931,7 @@ It leaves to named roadmaps:
 
 ### From TauCetiRoadmap.SobolevMapsBetweenManifolds
 
-Every statement of Layers 2–4 and 7, and the oriented Jacobian of Layer 1, is made on the
+Every statement of Layers 2–4 and 7 is made on the
 continuous Sobolev class of maps between manifolds that SobolevMapsBetweenManifolds builds. This
 roadmap assumes exactly the following of the sections cited, and nothing about how they are
 constructed. Each paragraph names the declarations of that roadmap's `Suggested.lean` that
@@ -1903,38 +1941,64 @@ The class: its §4.2 (the class and its independence of the atlases), §4.4 (`C�
 §4.5 (restriction, locality and metric copies). In Lean: `IsSobolevMap`,
 `isSobolevMap_iff_forall_maximalAtlas`, `isSobolevMap_of_contMDiff` and `IsSobolevMap.of_locally`.
 
-What SobolevMapsBetweenManifolds must provide (gap:sobolev-maps-class): For continuous maps between Hausdorff, second countable, boundaryless manifolds and `1 ≤ p ≤ ∞`, the chartwise class `W^{1,p}_loc(M, N)`, independent of the atlases and of the metrics, closed under restriction to open submanifolds, local for open covers, and containing every `C¹` map with `Df = mfderiv f` almost everywhere.
+What this roadmap uses: for continuous maps between Hausdorff, second countable, boundaryless
+manifolds and `1 ≤ p ≤ ∞`, the chartwise class `W^{1,p}_loc(M, N)` and its independence of the
+atlases (its §4.2); its independence of the metrics, its closure under restriction to open
+submanifolds and its locality for open covers (its §4.5); and the membership of every `C¹` map,
+with `Df = mfderiv f` almost everywhere (its §4.4).
 
 The weak differential and null sets: its §4.3 (the weak differential) and §3.1 (chartwise null
 sets are Riemannian null sets, and the null sets of every positive continuous density measure).
 In Lean: `HasWeakMFDeriv`, `IsSobolevMap.exists_hasWeakMFDeriv` and `HasWeakMFDeriv.ae_eq`.
 
-What SobolevMapsBetweenManifolds must provide (gap:sobolev-maps-weak-differential): For `f ∈ W^{1,p}_loc(M, N)`, the almost-everywhere unique, chart-measurable weak differential `Df(x) : T_xM → T_{f(x)}N` with its chart formula, and the agreement of chartwise `TauCeti.IsNullSet` null sets with the null sets of `TauCeti.riemannianVolume` for every continuous metric.
+What this roadmap uses: for `f ∈ W^{1,p}_loc(M, N)`, the almost-everywhere unique,
+chart-measurable weak differential `Df(x) : T_xM → T_{f(x)}N` with its chart formula (its §4.3),
+and the agreement of chartwise `TauCeti.IsNullSet` null sets with the null sets of
+`TauCeti.riemannianVolume` for every continuous metric (its §3.1).
 
 The norm: its §5.1 (the norm `‖Df‖`), §5.2 (the `L^p` characterisation) and §5.3 (comparable
 metrics). The supplier states §5.1 for compatible continuous tangent norms; this roadmap uses
 the norms of Riemannian metrics.
 
-What SobolevMapsBetweenManifolds must provide (gap:sobolev-maps-norm): For Riemannian `M` and `N`, the measurability of `x ↦ ‖Df(x)‖` and, for continuous `f` with local representatives in `W^{1,1}_loc`, the equivalence of `f ∈ W^{1,p}_loc(M, N)` with `‖Df‖ ∈ L^p_loc(M)`, with `‖Df‖` changed only by bounded factors under uniformly comparable metrics.
+What this roadmap uses: for Riemannian `M` and `N`, the measurability of `x ↦ ‖Df(x)‖` (its
+§5.1) and, for continuous `f` with local representatives in `W^{1,1}_loc`, the equivalence of
+`f ∈ W^{1,p}_loc(M, N)` with `‖Df‖ ∈ L^p_loc(M)` (its §5.2), with `‖Df‖` changed only by bounded
+factors under uniformly comparable metrics (its §5.3).
 
 The Jacobian: its §6.1 (the oriented Jacobian of a linear map), §6.2 (the Jacobian of a Sobolev
-map) and §6.3 (Hadamard's inequality and integrability). In Lean: `orientedJacobian`,
-`orientedJacobian_comp`, `abs_orientedJacobian`, `abs_orientedJacobian_le`,
-`orientedJacobian_self` and `IsSobolevMap.integrableOn_orientedJacobian`.
+map) and §6.3 (Hadamard's inequality and integrability). In Lean:
+`IsSobolevMap.integrableOn_orientedJacobian` for §6.3. The linear Jacobian of §6.1 is in the
+pinned Tau Ceti as `Orientation.orientedJacobian`, with `Orientation.orientedJacobian_comp`,
+`Orientation.orientedJacobian_neg_left`, `Orientation.orientedJacobian_neg_right`,
+`Orientation.abs_orientedJacobian`, `Orientation.abs_orientedJacobian_le` and
+`Orientation.orientedJacobian_self` (From Tau Ceti, above), and Layer 1 takes `J(A)` from there.
 
-What SobolevMapsBetweenManifolds must provide (gap:sobolev-maps-jacobian): For oriented inner product spaces of one dimension `n`, the oriented Jacobian `J(A)` with `A^*(o_W.volumeForm) = J(A) · o_V.volumeForm`, multiplicative, negated by reversing one orientation, with `|J(A)| = normDet(A) ≤ ‖A‖ⁿ` and `J(A) = det A` for endomorphisms; and, for `f ∈ W^{1,p}_loc(M, N)` between oriented Riemannian `n`-manifolds, the measurable Jacobian `J_f = J(Df)` almost everywhere, with `|J_f| ≤ ‖Df‖ⁿ` and `J_f ∈ L¹_loc(M)` when `p ≥ n`.
+What this roadmap uses: for oriented inner product spaces of one dimension `n`, the oriented
+Jacobian `J(A)` with `A^*(o_W.volumeForm) = J(A) · o_V.volumeForm`, multiplicative, negated by
+reversing one orientation, with `|J(A)| = normDet(A) ≤ ‖A‖ⁿ` and `J(A) = det A` for an
+endomorphism with one orientation on both sides (its §6.1); and, for `f ∈ W^{1,p}_loc(M, N)`
+between oriented Riemannian `n`-manifolds, the measurable Jacobian `J_f = J(Df)` almost
+everywhere (its §6.2), with `|J_f| ≤ ‖Df‖ⁿ` and `J_f ∈ L¹_loc(M)` when `p ≥ n` (its §6.3).
 
 The chain rules: its §4.6 (a)–(b) (chain rules on manifolds), with §3.3 (null sets under `C¹`
 maps of manifolds). In Lean: `IsSobolevMap.comp_submersion` and `HasWeakMFDeriv.comp_submersion`
 for §4.6 (a), which is stated for `C¹` submersions and used here for local diffeomorphisms, and
 `IsSobolevMap.comp_contMDiff` and `HasWeakMFDeriv.comp_contMDiff` for §4.6 (b).
 
-What SobolevMapsBetweenManifolds must provide (gap:sobolev-maps-chain-rules): For a `C¹` local diffeomorphism `θ : M' → M`, `f ∘ θ ∈ W^{1,p}_loc(M', N)` with `D(f ∘ θ)(y) = Df(θ y) ∘ dθ_y` almost everywhere and null preimages of null sets, and for a `C¹` map `g : N → P`, `g ∘ f ∈ W^{1,p}_loc(M, P)` with `D(g ∘ f)(x) = dg_{f(x)} ∘ Df(x)` almost everywhere, with no bound on `dθ` or `dg`.
+What this roadmap uses: for a `C¹` local diffeomorphism `θ : M' → M`,
+`f ∘ θ ∈ W^{1,p}_loc(M', N)` with `D(f ∘ θ)(y) = Df(θ y) ∘ dθ_y` almost everywhere (its §4.6 (a))
+and null preimages of null sets (its §3.3), and for a `C¹` map `g : N → P`,
+`g ∘ f ∈ W^{1,p}_loc(M, P)` with `D(g ∘ f)(x) = dg_{f(x)} ∘ Df(x)` almost everywhere (its
+§4.6 (b)), with no bound on `dθ` or `dg`.
 
 The Euclidean case: its §1.2 (the class `W^{1,p}_loc(Ω; F)` on a Euclidean domain) and §7.1
 (Euclidean compatibility). In Lean: `MemW1pLoc` for §1.2.
 
-What SobolevMapsBetweenManifolds must provide (gap:sobolev-maps-euclidean): For an open `Ω` of an `n`-dimensional real inner product space `E` with identity charts and flat metrics, `f ∈ W^{1,p}_loc(Ω, E)` if and only if `f` is continuous on `Ω` with a `TauCeti.HasWeakFDerivOn` derivative `Du` such that `‖Du‖ ∈ L^p_loc(Ω)`, and then `Df = Du` almost everywhere and, for one orientation on both sides, `J_f = det Du` almost everywhere.
+What this roadmap uses: for an open `Ω` of an `n`-dimensional real inner product space `E` with
+identity charts and flat metrics, `f ∈ W^{1,p}_loc(Ω, E)` if and only if `f` is continuous on `Ω`
+with a `TauCeti.HasWeakFDerivOn` derivative `Du` such that `‖Du‖ ∈ L^p_loc(Ω)`, and then
+`Df = Du` almost everywhere and, for one orientation on both sides, `J_f = det Du` almost
+everywhere (its §7.1).
 
 ### From TauCetiRoadmap.DifferentialGeometry
 

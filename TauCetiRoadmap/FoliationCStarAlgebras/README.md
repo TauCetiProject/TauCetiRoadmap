@@ -569,7 +569,7 @@ Proposition 3, p. 204):
 - *Torus.* For the circle `{0} × ℝ/ℤ`, `E_T` is Connes's module between `C(T²) ⋊ ℝ` and the rotation
   algebra (Fo6.2).
 
-*Needs:* Fo3.2, Fo4.1–Fo4.3; HilbertModules H1, H3; OperatorAlgebraDynamics D6.
+*Needs:* Fo3.2, Fo4.1–Fo4.3; HilbertModules Layer 1, Layer 3; OperatorAlgebraDynamics D6.
 
 ### 5.2 Stability (Fo5.2)
 
@@ -596,7 +596,7 @@ of `E_T`, so `C*(V,F)` is stable and `C*(V,F) ≅ K ⊗ C*(G_T^T)`.
   vertical axis.
 - *Torus.* `C(T²) ⋊ ℝ ≅ K ⊗ A_θ` (Fo6.2).
 
-*Needs:* Fo1.1, Fo5.1; HilbertModules H4; OperatorAlgebraDynamics D6.
+*Needs:* Fo1.1, Fo5.1; HilbertModules Layer 4; OperatorAlgebraDynamics D6.
 
 ### 5.3 Compact transversals and projections (Fo5.3)
 
@@ -618,7 +618,7 @@ are complementary full corners (HilbertModules H3).
   the field over `y ∈ S¹` of the rank-one projections onto `ξ(·, y)`, Murray–von Neumann
   equivalent to `1 ⊗ e` for a rank-one projection `e`, with corner `C(S¹)`.
 
-*Needs:* Fo5.1; HilbertModules H3.
+*Needs:* Fo5.1; HilbertModules Layer 3.
 
 ### Examples
 
@@ -869,7 +869,7 @@ Let `T` be a complete transversal on which `Λ_T` is finite (on a compact `M`, t
 - *A compact leaf.* For the suspension of `u ↦ 2u` and `Λ = δ₀`, `τ_Λ` vanishes on the ideal
   `C*_r` of the open saturated complement of the compact leaf (Fo4.2), so it is not faithful.
 
-*Needs:* Fo5.1, Fo5.3, Fo7.1–Fo7.2; TracesOnCStarAlgebras Tr1.1–Tr1.2; HilbertModules H2–H3.
+*Needs:* Fo5.1, Fo5.3, Fo7.1–Fo7.2; TracesOnCStarAlgebras Tr1.1–Tr1.2; HilbertModules Layers 2–3.
 
 ### Examples
 

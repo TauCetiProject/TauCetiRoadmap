@@ -12,7 +12,7 @@ The roadmap has one layer, numbered 6 after the layer of PhiGammaModulesAndIwasa
 
 The setting of 6.4 is fixed throughout: `p` is an odd prime; `F/ℚ_p` is finite unramified of degree `n` with residue field `k_F`; `E/ℚ_p` is finite with valuation ring `O_E`, uniformizer `λ` and residue field `k`, and contains the images of the embeddings of `F(ζ_p)`; the embeddings `emb_i : F → E` are indexed by `i ∈ ℤ/n` with `emb_{i+1}∘σ = emb_i` for the arithmetic Frobenius `σ`, and `e_i` is the idempotent of `O_E⊗_{ℤ_p}W(k_F)[[π]] = ∏_{i∈ℤ/n} O_E[[π]]` of the factor of `emb_i`. For a de Rham `E`-representation `V`, `HT_i(V)` is the multiset of Hodge–Tate weights at `emb_{i−1}` (the labelled multiset of FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.1 at `emb_{i−1}`, negated: there `χ_p` has weight `+1`), and `ℚ_p(1)` has weight `−1`. `Γ_F^{tor}` is the torsion subgroup of `Γ_F ≅ ℤ_p^×`, cyclic of order `p − 1`; `γ ∈ Γ_F` is the element with `χ(γ) = 1 + p`; `π₀ = Σ_{δ∈Γ_F^{tor}} δ(π)`, and `X ∈ k[[π]]` is its reduction. Lattice families, their height and `Γ` conditions, the operator `∇ = X^{−1}(γ − 1)` and the Sen multiplicities `sen(N_i)` are defined in 6.6, with `σ_i = ⌊Σ_{j≥0} h_{i+j+1}/p^{j+1}⌋` (indices modulo `n`).
 
-Notation and conventions not restated here are those of [PhiGammaModulesAndIwasawaCohomology](../../PhiGammaModulesAndIwasawaCohomology/README.md): its Conventions (the coordinate `π` with `φ(π) = (1+π)^p − 1` and `γ(π) = (1+π)^{χ(γ)} − 1`, the signed Herr complex, the Hodge–Tate convention), the integral étale realization `T ↦ D(T)` over `O_E⊗A_F` (PhiGammaModulesAndIwasawaCohomology §1.0), and the Wach modules `N(V)` over `E⊗B_F^+` and lattices `N(T) = N(V) ∩ D(T)` over `O_E⊗A_F^+` (PhiGammaModulesAndIwasawaCohomology §6.0), with `q = φ(π)/π`. Crystalline and de Rham representations, `D_cris` and `D_dR` are those of PadicPeriodRings §§4.1–4.2.
+Notation and conventions not restated here are those of [PhiGammaModulesAndIwasawaCohomology](../../PhiGammaModulesAndIwasawaCohomology/README.md): its Conventions (the coordinate `π` with `φ(π) = (1+π)^p − 1` and `γ(π) = (1+π)^{χ(γ)} − 1`, the signed Herr complex, the Hodge–Tate convention), the integral étale realization `T ↦ D(T)` over `O_E⊗A_F` (PhiGammaModulesAndIwasawaCohomology §1.0), and the Wach modules `N(V)` over `E⊗B_F^+` and lattices `N(T) = N(V) ∩ D(T)` over `O_E⊗A_F^+` (PhiGammaModulesAndIwasawaCohomology §6.0), with `q = φ(π)/π`. Crystalline and de Rham representations, `D_cris` and `D_dR` are those of PadicPeriodRings §§3.1–3.3, 5.1, 6.1–6.3, 7.3. The sections 6.4–6.11 below are this roadmap's own; PhiGammaModulesAndIwasawaCohomology numbers some of its sections the same way (its §§6.4–6.6), and these are always cited as sections of that roadmap.
 
 **Statements of the formal proof.** Where a target names [FormalProof], the form that proof establishes is recorded at the target: its
 hypotheses, ranges and constants are those of the proof, including restrictions that the route written here does not
@@ -78,11 +78,11 @@ inside `D̄_i(T/λT)`. Write `φ_i^*L` for the `k[[X]]`-span of `φ_i(L)`. Prove
 6. (*localisation at `ζ_p − 1`*) let `F_1 = F(ζ_p)`, on which `Γ_F` acts through `Gal(F_1/F)`, `t = log(1 + π)`, and `B^+_{rig,F}`
    the ring of series in `π` over `F` convergent on the open unit disc. Then `N(V) ⊗_{E⊗B_F^+} (E ⊗ B^+_{rig,F}[1/t])` has a basis of
    `Γ_F`-invariant vectors, on which `φ` has a constant matrix, and
-   `N(V) ⊗_{E⊗B_F^+} (E ⊗ B^+_{rig,F}[1/t]) = (E ⊗ B^+_{rig,F}[1/t]) ⊗_{E⊗F} D_cris(V)` (Berger's comparison; `t` must be inverted, see
+   `N(V) ⊗_{E⊗B_F^+} (E ⊗ B^+_{rig,F}[1/t]) = (E ⊗ B^+_{rig,F}[1/t]) ⊗_{E⊗F} D_cris(V)` (Berger's comparison, PhiGammaModulesAndIwasawaCohomology §6.4; `t` must be inverted, see
    the Checks). At `π = 0` the comparison is regular: every element of `N(V)` has an expansion in `t` at `π = 0` with coefficients
    in `D_cris(V)` and no term of negative degree, and the constant terms of the elements of `e_iN(V)` span the factor of
    `D_cris(V)` at `emb_i` (the factors relating the two lattices are powers of `π/t` and of its translates, units at `π = 0`;
-   PhiGammaModulesAndIwasawaCohomology §6.0 for `N(V)/πN(V) ≅ D_cris(V)`). The formal proof uses the comparison in this
+   PhiGammaModulesAndIwasawaCohomology §6.4a for `N(V)/πN(V) ≅ D_cris(V)`). The formal proof uses the comparison in this
    coefficientwise form, here and at the zeros of `q`; it has no statement over `B^+_{rig,F}`.
    Through the comparison define `ι_1 : N(V) → (E ⊗_{ℚ_p} F_1)((t)) ⊗_{E⊗F} D_cris(V)` as `φ^{−1}` followed by expansion at
    `π = ζ_pe^{t/p} − 1`: `ι_1(f ⊗ d) = σ^{−1}(f)(ζ_pe^{t/p} − 1) ⊗ φ^{−1}(d)` for `f ∈ E ⊗ B^+_{rig,F}[1/t]` (`σ^{−1}` on the
@@ -112,7 +112,7 @@ inside `D̄_i(T/λT)`. Write `φ_i^*L` for the `k[[X]]`-span of `φ_i(L)`. Prove
 basis of `N(T)/π` to invariant vectors, and Nakayama gives a basis; `N(T) = N(V) ∩ D(T)` makes it saturated in `D(T)`, so
 its reduction injects; invariants of a group of order prime to `p` commute with reduction. (4) The Wach module of a
 crystalline character is free of rank one on a vector `e` with `φ(e_{i−1}e) = u_iq^{a_i}e_ie`, `u_i` units: the rank-one case
-of PhiGammaModulesAndIwasawaCohomology §6.0, where the filtered reduction `Fil^jN(V) = {x : φ(x) ∈ q^jN(V)}` read componentwise (for `x ∈ e_{i−1}N(V)`,
+of PhiGammaModulesAndIwasawaCohomology §6.0, where the filtered reduction `Fil^jN(V) = {x : φ(x) ∈ q^jN(V)}` of PhiGammaModulesAndIwasawaCohomology §6.4a read componentwise (for `x ∈ e_{i−1}N(V)`,
 `φ(x) ∈ e_iN(V)`) puts the jump of the filtration on `e_{i−1}D_cris(V)`, the Hodge–Tate weight at `emb_{i−1}`, at the exponent
 of `q` in `φ(e_{i−1}e)`. (2) Twist by crystalline characters `ψ` of prescribed labelled weights (products of the conjugates
 `emb_j∘χ_LT` of a Lubin–Tate character of `F`, which exist since `E` contains the images of the embeddings
@@ -133,12 +133,12 @@ for `m ∈ M`, `q^hm = Σ_k(1 + π)^kφ(n_k)` with `n_k ∈ N(V₁)`, and the de
 unique and restricts to the étale `D(V₀)`, so every `n_k ∈ D(V₀)`, i.e. `n_k ∈ M`. By uniqueness `M = N(V₀)`, and intersecting
 with `D(T₀) ⊆ D(T₁)` gives `N(T₀) = N(T₁) ∩ D(T₀)`. Likewise `f(N(V₁))` is finitely generated and torsion-free over `B`, hence
 free, spans `D(V₂)`, and inherits the height and `Γ` conditions (`f(φ^*N) = φ^*f(N)`), so it is `N(V₂)`. (6) Berger's comparison: after inverting `t`, `N(V)` and `D_cris(V)` generate
-the same module over `B^+_{rig,F}`, and the filtration of PhiGammaModulesAndIwasawaCohomology §6.0 is recovered at the zeros of `q` through the maps
+the same module over `B^+_{rig,F}`, and the filtration of PhiGammaModulesAndIwasawaCohomology §6.4a is recovered at the zeros of `q` through the maps
 `φ^{−n}` followed by evaluation at `ζ_{p^n}e^{t/p^n} − 1` (on scalars, the maps `ι_n` of PadicHodgeTheory §1.5); for
 `n = 1` this is `ι_1`, whose image is `Fil⁰`. This comparison is the open-disc, Wach-module counterpart of Berger's
 modification PadicHodgeTheory §5.2 and the cyclotomic counterpart of Kisin's module
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.6; for `F = ℚ_p`, `N(V) ⊗ B^+_{rig,F}` is the module `N_Wach,rig^+(V)` of
-PhiGammaModulesAndIwasawaCohomology §6.2. The map
+PhiGammaModulesAndIwasawaCohomology §6.2, by PhiGammaModulesAndIwasawaCohomology §6.4b. The map
 `σ^{−1}` on coefficients carries the idempotent `e_i` to `e_{i−1}`, hence the factor; `γ` acts on `F_1` through
 `Gal(F_1/F)` and on `t` by `χ(γ)`. (7) The same comparison for every `n = s` gives the first half; the second half follows
 from it: `N(V)` is free over `E⊗B_F^+`, a finite product of principal ideal domains, the zeros of `φ^{s−1}(q)` are maximal
@@ -148,10 +148,10 @@ them, which is `Fil⁰` by the first half. (8) Twist by a crystalline character 
 `φ`-stable finitely generated `O_E⊗A_F^+`-submodule of `D(T ⊗ ψ)` lies in `D^+(T ⊗ ψ)`: modulo `p` its coordinates in a basis
 of `T ⊗ ψ` have valuations bounded below, while `φ` multiplies negative valuations by `p`, and one climbs from `p` to `p^k`
 because `p·a ∈ A^+` implies `a ∈ A^+`. So `V ⊗ ψ` is of finite height, and a free `φ`- and `Γ_F`-stable lattice of finite
-`q`-height in `D^+` on which `Γ_F` acts trivially modulo `π` makes it crystalline (Wach's criterion; this conclusion and the
+`q`-height in `D^+` on which `Γ_F` acts trivially modulo `π` makes it crystalline (Wach's criterion, PhiGammaModulesAndIwasawaCohomology §6.6, with `h = max_i(a_i + b_i)`; this conclusion and the
 bound on the weights rest on the published criterion; [FormalProof] has the last conclusion, `N = N(T)`, for `T` already
 known to be crystalline); its weights are the jumps
-of the filtration of PhiGammaModulesAndIwasawaCohomology §6.0, in `[0, a_i + b_i]` at `i`. Uniqueness (PhiGammaModulesAndIwasawaCohomology §6.0) gives `N ⊗ N(ψ) = N(T ⊗ ψ)`; untwist. Sources:
+of the filtration of PhiGammaModulesAndIwasawaCohomology §6.4a, in `[0, a_i + b_i]` at `i`. Uniqueness (PhiGammaModulesAndIwasawaCohomology §6.0) gives `N ⊗ N(ψ) = N(T ⊗ ψ)`; untwist. Sources:
 Berger-Wach-2004, Proposition II.1.1, and, as the inputs of (6)–(7), Proposition II.2.1 (the inclusion of `D_cris(V)` in
 `B^+_{rig,F} ⊗ N(V)`), Propositions II.3.1 and III.2.1 (the elementary divisors of that inclusion, products over `s ≥ 1`
 of powers of `φ^{s−1}(q)/p` with the weights as exponents), Proposition III.2.2 (the action of the subgroup of `Γ_F` fixing
@@ -170,7 +170,7 @@ for (4), [FormalProof], `Development/AbelianVarietyTheory/Definitions/NonGaloisD
 known to be crystalline, the last conclusion of (8), `N = N(T)`, follows from [FormalProof],
 `Formalism/SharpRestriction/LevelLetterCocycles/DeltaInvariantLattices.lean` (`Formalism.MainNotions.DeltaInvariantLattices.p10`).
 *Needs:* PhiGammaModulesAndIwasawaCohomology §§6.0–6.1; PhiGammaModulesAndIwasawaCohomology §1.0 (integral étale realization and its reduction); PhiGammaModulesAndIwasawaCohomology §3.4 (the
-prime-to-`p` torsion adapter); PadicHodgeTheory §1.5 (localisation maps at every level); PadicPeriodRings §§4.1–4.3.
+prime-to-`p` torsion adapter); PhiGammaModulesAndIwasawaCohomology §6.4 (Berger's comparison, in (6)) and §6.6 (Wach's criterion, in (8)); PhiGammaModulesAndIwasawaCohomology §6.4a (the filtered reduction, in (4), (6) and (8)); PadicHodgeTheory §1.5 (localisation maps at every level); PadicPeriodRings §§3.1–3.3, 5.1, 6.1–6.3, 7.1–7.3.
 
 **API.**
 
@@ -187,11 +187,11 @@ prime-to-`p` torsion adapter); PadicHodgeTheory §1.5 (localisation maps at ever
   and `φ^*N̄ = X^aN̄`. Measured in `π` instead of `X` the exponent would be `(p − 1)a`: the reduction lives on the
   `Γ_F^{tor}`-invariants, where `X ≡ π^{p−1}`.
 - (*the labelling*) `n = 2`, a crystalline character whose Wach module has `φ(e) = (u_0q^{k_0}, u_1q^{k_1})e` (`u_i` units,
-  component `i`): by the filtration formula of PhiGammaModulesAndIwasawaCohomology §6.0 the jump of `Fil` on the component `0` of `N/π` is `k_1`, so the
+  component `i`): by the filtration formula of PhiGammaModulesAndIwasawaCohomology §6.4a the jump of `Fil` on the component `0` of `N/π` is `k_1`, so the
   Hodge–Tate weight at `emb_0` is `k_1`, `HT_1 = {k_1}`, `HT_0 = {k_0}`, and `φ_i^*N̄_{i−1} = X^{k_i}N̄_i`. For
   `(k_0, k_1) = (5, 0)` reading the height of `φ` into the factor `i` off the weight at `emb_i` would exchange the two
   heights. With `F = ℚ_p` or parallel weights the two labellings agree, so these cases cannot tell them apart.
-- `T = ℤ_p(−1)`, `F = ℚ_p`, `n = πe_{−1}` (PhiGammaModulesAndIwasawaCohomology §6.0): `π` does not vanish at `ζ_p − 1`, so `ι_1(n)` is a unit multiple of
+- `T = ℤ_p(−1)`, `F = ℚ_p`, `n = πe_{−1}` (PhiGammaModulesAndIwasawaCohomology §6.4a): `π` does not vanish at `ζ_p − 1`, so `ι_1(n)` is a unit multiple of
   `e_{−1} = t^{−1}·(te_{−1})`, and `te_{−1}` spans `D_dR = Fil¹D_dR`. The image is `t^{−1}F_1[[t]] ⊗ D_dR`, which is
   `Fil⁰(F_1((t)) ⊗ D_dR)`; the unfiltered lattice `F_1[[t]] ⊗ D_dR` of PhiGammaModulesAndIwasawaCohomology §5.6a is a different one.
 - (*`t` must be inverted*) In the same example, with `d := te_{−1}` spanning `D_cris(V)`, the Wach generator is `πe_{−1} = (π/t)·d`, and
@@ -256,12 +256,13 @@ eigenvalue `χ(γ)^m` on the part `t^{−k−u} ⊗ (line of weight u)`, `1 ≤ 
 weights at the embedding of each factor (`U_i` on the factor `i`); `ν` is triangular for the same filtration and acts on
 the graded piece of `m` by `c(m)`; the union over the factors gives `M⁻_y`. Sources: Berger-Wach-2004, Propositions III.2.1 and III.2.2 at the
 zeros of `q` (`γ` acts on `N(V)/qN(V)` semisimply with eigenvalues `χ(γ)^{−u}`, `u` running over the Hodge–Tate weights: the
-case `s = 1` of (1) after inverting `p`); for (1), [FormalProof],
+case `s = 1` of (1) after inverting `p`, without the assignment of the weights to the factors `e_i`; for positive `V` this case is
+PhiGammaModulesAndIwasawaCohomology §6.5 with `s = 1`); for (1), [FormalProof],
 `Development/AbelianVarietyTheory/Definitions/NonGaloisDescent/Saturated.lean` (`GlobalTheory.WachUse.SenOp`); (3) follows from
 [FormalProof], `Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/EPolyBase.lean`
 (`GlobalTheory.BaseLatticeE.ePoly_base`),
 `Development/AbelianVarietyTheory/Definitions/NonGaloisDescent/TwistedModelAdmissibleCocycles.lean` (`GlobalTheory.Models.EPoly`).
-*Needs:* 6.4; PhiGammaModulesAndIwasawaCohomology §6.0
+*Needs:* 6.4; PhiGammaModulesAndIwasawaCohomology §6.4a
 (filtered reduction).
 
 **API.**
@@ -603,7 +604,7 @@ models and the standard lattice, [FormalProof],
 `Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsIndependentAdmissibleCocyclesResidue.lean`
 (`GlobalTheory.ResidueBound.resBound_dsum`).
 *Needs:* 6.4–6.8; PhiGammaModulesAndIwasawaCohomology §§3.4, 3.6 (integral Herr comparison for
-finite `p`-primary modules); PadicPeriodRings §§4.1–4.3 (crystalline representations).
+finite `p`-primary modules); PadicPeriodRings §§3.1–3.3, 5.1, 6.1–6.3, 7.1–7.3 (crystalline representations).
 
 **API.**
 
@@ -829,7 +830,7 @@ For `F = ℚ_p` and `T = ℤ_p(−a)` with `a ≥ 0`, `N̄` is free on a vector 
 
 ### Dependencies
 
-PhiGammaModulesAndIwasawaCohomology §§0.1, 1.0, 2.2, 2.4, 2.5, 3.1, 3.4, 3.5, 3.6, 6.0 and 6.1; PadicPeriodRings §§4.1–4.3 for crystalline representations; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.1 for labelled Hodge–Tate weights; PadicHodgeTheory §1.5 for the localisation maps; PadicLocalLanglandsForGL2Qp §0.2 for crystalline characters of prescribed labelled weights; Mathlib power series, Laurent series, polynomials, generalized eigenspaces, determinants and exterior powers.
+PhiGammaModulesAndIwasawaCohomology §§0.1, 1.0, 2.2, 2.4, 2.5, 3.1, 3.4, 3.5, 3.6, 6.0, 6.1, 6.4, 6.4a and 6.6; PadicPeriodRings §§3.1–3.3, 5.1, 6.1–6.3, 7.1–7.3 for crystalline representations; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.1 for labelled Hodge–Tate weights; PadicHodgeTheory §1.5 for the localisation maps; PadicLocalLanglandsForGL2Qp §0.2 for crystalline characters of prescribed labelled weights; Mathlib power series, Laurent series, polynomials, generalized eigenspaces, determinants and exterior powers.
 
 ## Downstream consumers
 
@@ -839,19 +840,19 @@ In the family RiemannHypothesisForDirichletLFunctions, SelmerLengthBoundsAndLoca
 
 This sub-roadmap of [RiemannHypothesisForDirichletLFunctions](../README.md) is independently definitive.
 
-This roadmap owns, in the setting of 6.4: the reduction of Wach lattices modulo a uniformizer of the coefficients, their behaviour in exact sequences of lattices and the crystallinity criterion by heights and the `Γ` condition, their localisation at `ζ_p − 1` and at all levels, their Sen operator (also on the polar parts) and Sen weights modulo `p` (6.4, 6.5); the semilinear algebra of lattice families in étale `(φ,γ)`-modules over `k((X))`: comparison, gauge lemma, the operator `ψ` modulo `p` with its filtered surjectivity, polar counts and the counting theorem (6.6–6.8); position data and models of admissible modules, and the residual bound for admissible classes (6.9); the annihilators of the cokernel of the Wach lattices of a surjection of crystalline lattices, with the torsion bound for a truncated Herr complex (6.10); and the lattices induced by a reduced Wach lattice on rank-one subquotients of the reduction, with their carries (6.11).
+This roadmap owns, in the setting of 6.4: the reduction of Wach lattices modulo a uniformizer of the coefficients, their behaviour in exact sequences of lattices and the crystallinity criterion by heights labelled by the embeddings of `F` and the `Γ` condition, their localisation at `ζ_p − 1` and at all levels, their Sen operator (also on the polar parts) and Sen weights modulo `p` (6.4, 6.5); the semilinear algebra of lattice families in étale `(φ,γ)`-modules over `k((X))`: comparison, gauge lemma, the operator `ψ` modulo `p` with its filtered surjectivity, polar counts and the counting theorem (6.6–6.8); position data and models of admissible modules, and the residual bound for admissible classes (6.9); the annihilators of the cokernel of the Wach lattices of a surjection of crystalline lattices, with the torsion bound for a truncated Herr complex (6.10); and the lattices induced by a reduced Wach lattice on rank-one subquotients of the reduction, with their carries (6.11).
 
-Not owned here. The theory these statements extend is owned by [PhiGammaModulesAndIwasawaCohomology](../../PhiGammaModulesAndIwasawaCohomology/README.md): Wach modules over `O_E⊗A_F^+` with their `q`-heights, trivial `Γ` action modulo `π`, filtered reduction modulo `π` and uniqueness for a crystalline representation, including Berger's existence theorem, are PhiGammaModulesAndIwasawaCohomology §6.0; their unramified base change, good bases and `ψ`-fixed vectors PhiGammaModulesAndIwasawaCohomology §§6.1–6.3; the integral étale realization and its reduction PhiGammaModulesAndIwasawaCohomology §1.0; linearized Frobenius modules PhiGammaModulesAndIwasawaCohomology §0.1; the module `ψ` PhiGammaModulesAndIwasawaCohomology §§2.2–2.5; Herr complexes and their integral comparison with Galois cohomology PhiGammaModulesAndIwasawaCohomology §§3.1, 3.4–3.6; the cyclotomic localisations of the unfiltered de Rham lattice PhiGammaModulesAndIwasawaCohomology §5.6a; and the Sen operator of a relative Robba module PhiGammaModulesAndIwasawaCohomology §7.2a. Crystalline representations and their period functors are owned by [PadicPeriodRings](../../PadicPeriodRings/README.md): PadicPeriodRings §§4.1–4.3. The final local theorem drawn from these statements (the Bloch–Kato form of the residual bound) and the lifting theorems with loss for finite classes are not stated here: they belong to the consumer named above, [SelmerLengthBoundsAndLocalLifting](../SelmerLengthBoundsAndLocalLifting/README.md), and so do the lattices over ramified bases that its ramified cyclotomic and tame cases need.
+Not owned here. The theory these statements extend is owned by [PhiGammaModulesAndIwasawaCohomology](../../PhiGammaModulesAndIwasawaCohomology/README.md): Wach modules over `O_E⊗A_F^+` with their `q`-heights, trivial `Γ` action modulo `π` and uniqueness for a crystalline representation, including Berger's existence theorem, are PhiGammaModulesAndIwasawaCohomology §6.0; their filtered reduction modulo `π` is PhiGammaModulesAndIwasawaCohomology §6.4a; their unramified base change, good bases and `ψ`-fixed vectors PhiGammaModulesAndIwasawaCohomology §§6.1–6.3; the integral étale realization and its reduction PhiGammaModulesAndIwasawaCohomology §1.0; linearized Frobenius modules PhiGammaModulesAndIwasawaCohomology §0.1; the module `ψ` PhiGammaModulesAndIwasawaCohomology §§2.2–2.5; Herr complexes and their integral comparison with Galois cohomology PhiGammaModulesAndIwasawaCohomology §§3.1, 3.4–3.6; the cyclotomic localisations of the unfiltered de Rham lattice PhiGammaModulesAndIwasawaCohomology §5.6a; the Sen operator of a relative Robba module PhiGammaModulesAndIwasawaCohomology §7.2a; and Berger's comparison of a Wach module with its crystalline module over the open disc, the action of `Γ_F` modulo `φ^{s−1}(q)` and Wach's crystallinity criterion with one height bound are PhiGammaModulesAndIwasawaCohomology §§6.4–6.6: the comparison in 6.4 (6) is its §6.4, the case `s = 1` of 6.5 (1) after inverting `p`, without the assignment of the weights to the factors `e_i`, is for positive `V` its §6.5 with `s = 1`, and 6.4 (8) is deduced from its §6.6 by a twist (route of 6.4 (8)). Crystalline representations and their period functors are owned by [PadicPeriodRings](../../PadicPeriodRings/README.md): PadicPeriodRings §§3.1–3.3, 5.1, 6.1–6.3, 7.1–7.3. The final local theorem drawn from these statements (the Bloch–Kato form of the residual bound) and the lifting theorems with loss for finite classes are not stated here: they belong to the consumer named above, [SelmerLengthBoundsAndLocalLifting](../SelmerLengthBoundsAndLocalLifting/README.md), and so do the lattices over ramified bases that its ramified cyclotomic and tame cases need.
 
 ## Exact supplier contracts
 
 ### From TauCetiRoadmap.PhiGammaModulesAndIwasawaCohomology
 
-§6.0: for finite unramified `F/ℚ_p`, a crystalline `E`-representation `V` and a `G_F`-stable `O_E`-lattice `T`, the Wach module `N(V)` over `E⊗B_F^+` and the embedded lattice `N(T) = N(V) ∩ D(T)` over `O_E⊗A_F^+`, finite free, with trivial `Γ` action modulo `π` and the `q`-height bound; existence, uniqueness inside `D(V)` and `D(T)`, the tensor, dual and interval-twist laws, `N(T)[1/p] = N(V)`, and the filtered comparison `D_cris(V) ≅ N(V)/πN(V)` with `Fil^iN(V) = {x ∈ N(V) : φ(x) ∈ q^iN(V)}` (used in 6.4–6.11). §6.1: unramified base and coefficient change (the API of 6.5 and 6.10). §1.0: the integral étale realization `T ↦ D(T)` over `O_E⊗A_F` with its reduction and coefficient algebras, exact (6.4). §0.1: linearized Frobenius modules (6.6). §§2.2, 2.4, 2.5: the module `ψ` from a linearization, the `ψ`-zero projector and period coordinates (6.7). §3.1: native Herr complexes (6.7, 6.10). §3.4: generator change and the prime-to-`p` torsion adapter (6.4, 6.9). §3.5: invertibility of `γ − 1` on `ψ`-zero parts (6.7). §3.6: the integral Galois comparison of Herr cohomology for finite `p`-primary modules (6.9).
+§6.0: for finite unramified `F/ℚ_p`, a crystalline `E`-representation `V` and a `G_F`-stable `O_E`-lattice `T`, the Wach module `N(V)` over `E⊗B_F^+` and the embedded lattice `N(T) = N(V) ∩ D(T)` over `O_E⊗A_F^+`, finite free, with trivial `Γ` action modulo `π` and the `q`-height bound; existence, uniqueness inside `D(V)` and `D(T)`, the tensor, dual and interval-twist laws and `N(T)[1/p] = N(V)` (used in 6.4–6.11). §6.4a: the filtered comparison `D_cris(V) ≅ N(V)/πN(V)` with `Fil^iN(V) = {x ∈ N(V) : φ(x) ∈ q^iN(V)}` (used in 6.4 and 6.5). §6.1: unramified base and coefficient change (the API of 6.5 and 6.10). §1.0: the integral étale realization `T ↦ D(T)` over `O_E⊗A_F` with its reduction and coefficient algebras, exact (6.4). §0.1: linearized Frobenius modules (6.6). §§2.2, 2.4, 2.5: the module `ψ` from a linearization, the `ψ`-zero projector and period coordinates (6.7). §3.1: native Herr complexes (6.7, 6.10). §3.4: generator change and the prime-to-`p` torsion adapter (6.4, 6.9). §3.5: invertibility of `γ − 1` on `ψ`-zero parts (6.7). §3.6: the integral Galois comparison of Herr cohomology for finite `p`-primary modules (6.9). §6.4: Berger's comparison over the open disc, for every crystalline `V`, `B^+_{rig,F}[1/t] ⊗_{B_F^+} N(V) = B^+_{rig,F}[1/t] ⊗_F D_cris(V)`, compatibly with `φ`, `Γ_F` and `E` (the comparison in 6.4 (6)). §6.6: Wach's crystallinity criterion: if a finite free `O_E⊗A_F^+`-submodule `N ⊆ D(T)` spanning `D(T)` satisfies `φ(N) ⊆ N`, `q^hN ⊆ φ^*N` and `(g − 1)N ⊆ πN` for every `g ∈ Γ_F`, then `V` is crystalline with Hodge–Tate weights in `[0, h]` and `N = N(T)` (route of 6.4 (8), after a twist).
 
 ### From TauCetiRoadmap.PadicPeriodRings
 
-§§4.1–4.3: the period rings `B_cris` and `B_dR`, the functors `D_cris` and `D_dR` with the Hodge filtration, and the fixed-field identities, which define crystalline and de Rham representations (6.4–6.11).
+PadicPeriodRings §§3.1–3.3, 5.1, 6.1–6.3, 7.1–7.3: the period rings `B_cris` and `B_dR`, the functors `D_cris` and `D_dR` with the Hodge filtration, and the fixed-field identities, which define crystalline and de Rham representations (6.4–6.11).
 
 ### From TauCetiRoadmap.FiniteFlatGroupsAndIntegralPadicHodgeTheory
 

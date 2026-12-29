@@ -1,9 +1,19 @@
 module
 
-public import Mathlib
+public import Mathlib.Algebra.Category.Grp.AB
+public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
+public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
+public import Mathlib.CategoryTheory.Sites.ConcreteSheafification
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.AlgebraicGeometry.Sites.ConstantSheaf
+public import Mathlib.AlgebraicGeometry.Sites.AffineEtale
+public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
+public import Mathlib.FieldTheory.AbsoluteGaloisGroup
+public import Mathlib.Algebra.Ring.IsFormallyReal
+public import Mathlib.GroupTheory.Torsion
 public import TauCeti.RingTheory.RegularLocalRing.GRing
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.Basic
-public import TauCeti.RingTheory.Perfectoid.Integral
+public import TauCeti.RingTheory.Perfectoid.Integral.Basic
 
 /-!
 # Étale duality and perverse sheaves, part II: target signatures

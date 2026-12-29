@@ -35,7 +35,9 @@ Mihlin–Hörmander multiplier theorem, Gehring's lemma, BMO, John–Nirenberg, 
 Coifman–Rochberg–Weiss commutator theorem and Sarason's VMO; the classical and weak maximum
 principles for non-divergence operators, both Hopf lemmas, the comparison principle, the
 Aleksandrov–Bakelman–Pucci estimate with its convex-envelope and contact-set lemmas, the Harnack
-inequalities, the Green representation, barriers and regular boundary points; the energy method with
+inequalities, the Green representation, barriers and regular boundary points, upper
+semicontinuous subharmonic functions with the Riesz representation on balls and Hartogs' lemma; the energy
+method with
 `H⁻¹` forcing, `H¹` liftings, the Fredholm compatibility condition and the Dirichlet spectrum of
 `−Δ`; admissible boundary parts, the spaces `W^{1,p}_Γ(Ω)` vanishing on them, Poincaré–Friedrichs,
 and the mixed and Neumann problems with their spectra; every elliptic regularity theorem of Layer 5;
@@ -57,7 +59,7 @@ follows from §5.1 as for Dirichlet.
   for weak derivatives, the Gagliardo–Nirenberg–Sobolev embedding of `W^{1,p}_0`, Morrey's
   theorem on `ℝⁿ`, zero-boundary Poincaré on slabs and balls, Poincaré–Wirtinger on convex
   sets, the hyperplane trace, Rellich compactness of `W^{1,p}_0` and of `W^{1,p}(Ω)` restricted to
-  a relatively compact open subset, the `H^{1,2} ⊆ W^{1,2}` half of the Bessel comparison, the
+  a relatively compact open subset, the Bessel comparison with equivalent norms, the
   bounded `C^{0,α}`, `C^{1,α}` and `C^{2,α}` Banach spaces on a whole normed space, the weak-type
   `(1,1)` and strong-type `(p,p)` maximal inequalities, diagonal Marcinkiewicz interpolation,
   the energy form on `H¹` and `H¹₀`, the coercive Dirichlet problem with `L²` forcing, the
@@ -237,6 +239,10 @@ E20 are different sections. The stochastic programme X3 is PDE, Part II.
   (`Mathlib/Analysis/Complex/Harmonic/Liouville.lean:48`) and the Poisson kernel of the disk
   (`Mathlib/Analysis/Complex/Harmonic/Poisson.lean`). Mathlib has no mean-value theorem on balls
   in general dimension; that theorem and its converse are Tau Ceti's, cited below.
+- `UpperSemicontinuous` (`Mathlib/Topology/Semicontinuity/Defs.lean:317`), `EReal`
+  (`Mathlib/Data/EReal/Basic.lean:35`) and `MeasureTheory.LocallyIntegrableOn`
+  (`Mathlib/MeasureTheory/Function/LocallyIntegrable.lean:50`), for the upper semicontinuous
+  subharmonic functions of §§3.2a and 3.4a.
 - `ContinuousLinearMap.IsFredholm` (`Mathlib/Analysis/Normed/Operator/Fredholm/Basic.lean:123`):
   Fredholm operators between normed spaces; the index and the compact-perturbation theorem are
   Tau Ceti's, cited below.
@@ -278,16 +284,13 @@ E20 are different sections. The stochastic programme X3 is PDE, Part II.
 
 ### From Tau Ceti
 
-All files are under `TauCeti/`; line numbers are those of the Tau Ceti revision pinned by the
-content repository's `lake-manifest.json` (`2fd255d`), the revision every roadmap on its main
-branch is built against.
+All files are under `TauCeti/`. Line numbers refer to revision `2fd255d`.
 
 - `TauCeti.HasWeakFDerivOn` and `TauCeti.HasWeakLineDerivOn`
   (`Analysis/Sobolev/WeakDeriv/Basic.lean:248,209`): weak derivatives of locally integrable
   functions on an open set, through the test-function pairing.
 - `TauCeti.W1p` (`Analysis/Sobolev/W1p/Basic.lean:355`) with its completeness (`:359`),
-  `W1p.value` and `W1p.gradient` (`:367,378`) and their continuous versions `W1p.valueL`,
-  `W1p.gradientL` (`:363,374`); `TauCeti.Wkp` with `Wkp.instCompleteSpace`
+  the continuous linear maps `W1p.value` and `W1p.gradient`; `TauCeti.Wkp` with `Wkp.instCompleteSpace`
   (`Analysis/Sobolev/Wkp/Basic.lean:145,165`), `Wkp.value`, `Wkp.lowerOrder`, `Wkp.firstOrder`
   and `Wkp.iteratedGradient` (`:236,181,195,221`): the weak Sobolev spaces of every order on an
   open set, for every `1 ≤ p ≤ ∞` and an additive Haar measure, with `k = 0` the native `Lᵖ`.
@@ -350,14 +353,15 @@ branch is built against.
   `W1p.norm_hyperplaneTrace_le` and `W1p.hyperplaneTrace_unique`
   (`Analysis/Sobolev/Trace/Hyperplane.lean:182,187,199,219`): the `L²` trace of a whole-space
   `H¹` function on a hyperplane, agreeing with restriction on test functions;
-  `TauCeti.sq_le_integral_Ioi_sq_add_deriv_sq` and `TauCeti.sq_le_integral_sq_add_deriv_sq`
-  (`Analysis/Sobolev/Trace/Estimate.lean:29,59`): the one-dimensional energy estimate
-  `g(a)² ≤ ∫_{t>a} (g² + g'²)` for compactly supported `C¹` functions, the flat-boundary `H¹`
+  `ContDiff.norm_rpow_le_integral_Ioi` and `ContDiff.norm_rpow_le_integral`
+  (`MeasureTheory/Integral/EndpointEstimates.lean`): the one-dimensional energy estimate
+  `‖g(a)‖ʳ ≤ ∫_{t>a} ((r − 1)‖g‖ʳ + ‖g'‖ʳ)` for `1 ≤ r` and compactly supported `C¹` curves in a
+  real normed space, at `r = 2` the estimate `g(a)² ≤ ∫_{t>a} (g² + g'²)`, the flat-boundary `H¹`
   trace inequality behind it.
 - `TauCeti.W1p0.isCompactOperator_valueL` (`Analysis/Sobolev/RellichKondrachov.lean:141`,
   bounded open `Ω`, `p ≠ ∞`): Rellich compactness of `W^{1,p}_0(Ω) → Lᵖ(Ω)`.
-  `TauCeti.W1p.isCompactOperator_valueL_restrictL` (`Analysis/Sobolev/W1p/LocalCompactness.lean:111`,
-  `p ≠ ∞`): restriction of `W^{1,p}(Ω)` to an open `V` with compact closure inside `Ω` is compact
+  `TauCeti.W1p.isCompactOperator_value_restrictL` (`Analysis/Sobolev/W1p/LocalCompactness.lean`,
+  `1 ≤ p ≤ ∞`): restriction of `W^{1,p}(Ω)` to an open `V` with compact closure inside `Ω` is compact
   into `Lᵖ(V)`, for every open `Ω`, with no boundary regularity.
 - `TauCeti.exists_norm_le_hasWeakLineDerivOn_of_frequently_eLpNorm_inv_mul_sub_le`
   (`Analysis/Sobolev/DifferenceQuotient.lean:172`): the `L²` difference-quotient criterion; a
@@ -377,8 +381,11 @@ branch is built against.
   finite `p` and a level `k ≥ 0`, the truncation `(u − k)⁺` of `u ∈ W^{1,p}(Ω)` lies in
   `W^{1,p}(Ω)` with weak gradient `1_{u>k}∇u`, is continuous in the `W^{1,p}` norm, and lies in
   `W^{1,p}_0(Ω)` when `u` does, with no boundedness or boundary regularity of `Ω`.
-- `MeasureTheory.Lp.exists_w1p_value_eq_of_memSobolev_one` (`Analysis/Sobolev/BesselPotential.lean:132`):
-  a real `L²` function in the Bessel space `H^{1,2}` is the value of a `W^{1,2}(ℝⁿ)` element.
+- `TemperedDistribution.exists_w1p_value_ae_eq_of_mem_realSobolevFunctions`
+  (`Analysis/Sobolev/BesselPotential/Basic.lean`): for `1 < p < ∞` and `s ≥ 1`, a real function
+  in the Bessel space `H^{s,p}` agrees almost everywhere with the value of a `W^{1,p}(ℝⁿ)`
+  element; at `p = 2`, `s = 1`, a real `L²` function in `H^{1,2}` is the value of a `W^{1,2}(ℝⁿ)`
+  element.
 - `TauCeti.HolderSpace` with its norm and completeness (`Analysis/Holder/Normed.lean:58,199,311`)
   and `TauCeti.holderSubmodule` (`Analysis/Holder/Basic.lean:45`): the bounded globally
   `α`-Hölder functions on a metric space as a Banach space, the `k = 0` case of §1.7; its
@@ -462,22 +469,24 @@ branch is built against.
 - `TauCeti.PDE.exists_holderOnWith_preciseRepresentative` and
   `exists_holderOnWith_preciseRepresentative_of_isCompact`
   (`Analysis/PDE/Regularity/HolderContinuity.lean:76,162`): De Giorgi's Hölder continuity of
-  weak solutions of `−∂ⱼ(aⁱʲ∂ᵢu) = 0` under `UniformlyEllipticOn`, for a finite Sobolev
-  exponent with `1/2* + 1/n = 1/2` (hence `n ≥ 3`), with exponent and constant depending only on
+  weak solutions of `−∂ⱼ(aⁱʲ∂ᵢu) = 0` under `UniformlyEllipticOn`, in every dimension `n ≥ 1`,
+  with exponent and constant depending only on
   `λ, Λ, n` and the constant `C R^(−α) R^(−n/2) ‖u‖_{L²(Ω)}` on a set whose closed
   `R`-thickening lies in `Ω`; the representative is the precise representative. Its two inputs
-  are pinned under the same predicate and the same `n ≥ 3` hypothesis.
+  are pinned under the same predicate.
   `TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_max_sub_sq_le`,
-  `TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_sqrt_setIntegral`, `…_of_inv_add_eq_inv` and
+  `TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral_of_forall_eLpNorm_le`,
+  `TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_sqrt_setIntegral` and
   `TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral`
-  (`Analysis/PDE/Regularity/LocalBoundedness.lean:89,503,562,618`): De Giorgi's energy recursion
+  (`Analysis/PDE/Regularity/LocalBoundedness/Basic.lean`): De Giorgi's energy recursion
   between two truncation levels of a weak subsolution under a Sobolev inequality
   `‖v‖_q ≤ S‖∇v‖₂` on `W^{1,2}_0(Ω)` with `q > 2`; local boundedness above a level,
   `u ≤ k + D R^{−n/2}‖(u − k)⁺‖_{L²(B(x₀,R))}` almost everywhere on `B(x₀, R/2)` for a weak
-  subsolution and `B(x₀, R) ⊆ Ω`, first under such a Sobolev inequality and then for `n ≥ 3`
-  through the Gagliardo–Nirenberg–Sobolev exponent; and the two-sided bound
-  `|u| ≤ D R^{−n/2}‖u‖_{L²(B(x₀,R))}` almost everywhere on `B(x₀, R/2)` for weak solutions,
-  `n ≥ 3`, with `D` depending on `λ, Λ, n` and the Haar normalization.
+  subsolution and `B(x₀, R) ⊆ Ω`, first under such a Sobolev inequality on the ball, with
+  `S^{1/α} R^{−1/α}`, `α = 1 − 2/q`, in place of `R^{−n/2}`, and then in every dimension `n ≥ 1`;
+  and the two-sided bound `|u| ≤ D R^{−n/2}‖u‖_{L²(B(x₀,R))}` almost everywhere on `B(x₀, R/2)`
+  for weak solutions in every dimension `n ≥ 1`, with `D` depending on `λ, Λ, n` and the Haar
+  normalization.
   `TauCeti.W1p.sub_mul_measureReal_mul_measureReal_le_of_convex`, `…_of_eq_ball`,
   `…_of_ball_subset` and `TauCeti.W1p.sq_sub_mul_measureReal_mul_measureReal_le_of_ball_subset`
   (`Analysis/Sobolev/Poincare/Wirtinger/DeGiorgi.lean:119,205,227,268`): De Giorgi's
@@ -491,7 +500,8 @@ branch is built against.
   `TauCeti.PDE.exists_ae_value_le_sub_mul_sub`, `…_or_add_mul_sub_le`,
   `TauCeti.PDE.exists_ae_value_mem_Icc_add_pow_mul_sub`, `…_add_mul_rpow_mul_sub` and
   `TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral`
-  (`Analysis/PDE/Regularity/Oscillation.lean:96,215,297,361,436`), all for `n ≥ 3`: the reduction
+  (`Analysis/PDE/Regularity/Oscillation.lean:96,215,297,361,436`), all in every dimension
+  `n ≥ 1`: the reduction
   of the supremum `u ≤ M − δ(M − k)` on `B(x₀, R/2)`, the oscillation-decay dichotomy for weak
   solutions, the geometric decay along the balls `B(x₀, R/4^j)`, the power law
   `osc_{B(x₀,r)} u ≤ C(r/R)^α osc_{B(x₀,R)} u` with `0 < α ≤ 1`, and the interior oscillation
@@ -589,9 +599,10 @@ branch is built against.
   `TauCeti.le_of_laplacian_add_fderiv_nonneg_le_frontier` and
   `TauCeti.eqOn_of_laplacian_add_fderiv_eq_of_eqOn_frontier`
   (`Analysis/InnerProductSpace/Laplacian/DriftMaximumPrinciple.lean:288,353`), and the
-  necessity of the sign condition `c ≥ 0`, witnessed by `sin` on `[0, π]` with `Δ sin = −sin`,
-  is `TauCeti.exists_neg_constant_laplacian_eq_mul_eq_zero_on_frontier_pos`
-  (`Analysis/InnerProductSpace/Laplacian/SignCondition.lean:81`). Section 3.2 extends
+  necessity of the sign condition `c ≥ 0`, witnessed by `sin` on `[0, π]` with `Δ sin = −sin`
+  and, for every constant `c < 0`, by `sin(√(−c) x)` on `[0, π/√(−c)]` with `Δu = cu`,
+  is `TauCeti.exists_laplacian_eq_mul_eqOn_zero_frontier_pos_of_neg`
+  (`Analysis/InnerProductSpace/Laplacian/SignCondition.lean`). Section 3.2 extends
   all four to variable symmetric principal coefficients.
 - `TauCeti.halfSpaceGreenKernel` with `halfSpaceGreenKernel_pos`,
   `harmonicOnNhd_halfSpaceGreenKernel` and `TauCeti.halfSpacePoissonKernel`
@@ -685,7 +696,8 @@ harmonic-analysis engine: the uncentred and dyadic maximal functions with the Fe
 inequality, interpolation, Calderón–Zygmund operators and multipliers, Gehring, BMO and VMO. Layer 3
 is the classical constant-coefficient theory plus the Aleksandrov–Bakelman–Pucci estimate: mean
 values, maximum principles and both Hopf lemmas, Harnack, fundamental solution, Green functions and
-Perron. Layer 4 is the energy method: the weak form and Gårding, coercive existence with liftings
+Perron, upper semicontinuous subharmonic functions with the Riesz representation on balls and
+Hartogs' lemma. Layer 4 is the energy method: the weak form and Gårding, coercive existence with liftings
 and `H⁻¹` data, the Fredholm compatibility condition, the spectrum, and the mixed and Neumann
 problems with their spectra. Layer 5 is elliptic regularity in its two tracks. Layer 6 is parabolic
 and evolution theory, ending with the complete classical whole-space Schauder programme F27. Layers
@@ -790,8 +802,9 @@ hypotheses; full `W^{k,∞}`-norm smooth density is false and is not asserted.
 
 Prove `W^{k,2}(ℝⁿ) = H^{k,2}(ℝⁿ)` with equivalent norms for every `k`: a real `L²` function lies
 in Mathlib's `TemperedDistribution.MemSobolev k 2` exactly when it is the value of an element of
-`W^{k,2}(ℝⁿ)`, with the pinned `MeasureTheory.Lp.exists_w1p_value_eq_of_memSobolev_one` as the order-one
-inclusion `H^{1,2} ⊆ W^{1,2}`. Prove Calderón's agreement `W^{k,p}(ℝⁿ) = H^{k,p}(ℝⁿ)` for
+`W^{k,2}(ℝⁿ)`, with the pinned
+`TemperedDistribution.exists_w1p_value_ae_eq_of_mem_realSobolevFunctions` at `p = 2`, `s = 1` as
+the order-one inclusion `H^{1,2} ⊆ W^{1,2}`. Prove Calderón's agreement `W^{k,p}(ℝⁿ) = H^{k,p}(ℝⁿ)` for
 `1 < p < ∞` and integer `k` (Stein, *Singular Integrals*, Chapter V, §3, Theorem 3), consuming
 §2.3's Mihlin–Hörmander theorem for the multipliers `ξ^α (1 + 4π²|ξ|²)^{−k/2}`. The two scales
 genuinely differ at `p = 1` and `p = ∞`, so the Bessel definition is never reused as the domain
@@ -801,6 +814,8 @@ theory.
   polynomial symbols.
 - The norms are equivalent with constants depending on `n, k, p`; at `p = 2` the Plancherel
   identity gives explicit constants.
+
+*In Tau Ceti:* `MeasureTheory.Lp.memSobolev_natCast_iff_exists_wkp_value_eq` (the agreement for `1 < p < ∞` and every natural `k`), `TauCeti.Wkp.toBesselPotentialSpace` and `TauCeti.Wkp.exists_norm_le_mul_norm_toBesselPotentialSpace` (the equivalence of norms, with constants depending on `n, k, p` and not made explicit), `TauCeti.Wkp.toDistr_toBesselPotentialSpace_iteratedLineDerivL` and `TauCeti.Wkp.fourierMultiplierCLM_toDistr_toBesselPotentialSpace` (weak derivatives and polynomial multipliers).
 
 **Checks.**
 
@@ -818,7 +833,7 @@ theory.
   equates them.
 
 *Needs:* Mathlib `TemperedDistribution.MemSobolev`, `Lp.toTemperedDistribution`; Tau Ceti
-`MeasureTheory.Lp.exists_w1p_value_eq_of_memSobolev_one`; §2.3 Mihlin–Hörmander.
+`TemperedDistribution.exists_w1p_value_ae_eq_of_mem_realSobolevFunctions`; §2.3 Mihlin–Hörmander.
 
 ### 1.4 Embeddings (A4)
 
@@ -879,7 +894,7 @@ with the enclosing width as constant and no connectedness, is the pinned
 `TauCeti.W1p.norm_value_le_mul_norm_gradient_of_subset_slab`. Prove it at `p = ∞` on the
 closure-defined `W^{1,∞}_0(Ω)` from the Lipschitz representative. On a nonempty connected
 bounded Lipschitz domain prove Poincaré–Wirtinger `‖u − u_Ω‖_p ≤ C(Ω, p)‖∇u‖_p` for finite `p`
-(`exists_poincare_wirtinger` in `Suggested.lean`; Evans, §5.8.1, Theorem 1, for `C¹` boundaries):
+(Evans, §5.8.1, Theorem 1, for `C¹` boundaries):
 use §1.6's
 extension and Rellich compactness, a normalized contradiction sequence, and the fact that a
 distributional zero gradient on a connected open set is constant. At `p = ∞` use the extension
@@ -899,6 +914,8 @@ Sobolev–Poincaré inequality
   motions.
 - The componentwise theorem with uniform constants, and the failure of a single global mean
   on two disjoint balls.
+
+*In Tau Ceti:* `TauCeti.W1p.exists_eLpNorm_value_sub_setAverage_le_of_isLipschitzDomain` (Poincaré–Wirtinger on a bounded preconnected open set satisfying `Set.IsLipschitzDomain`, which §1.6's predicate does by `isLipschitzDomain_iff_set_isLipschitzDomain`, for every additive Haar measure, every `1 ≤ p ≤ ∞` and the mean over any subset of `Ω` of positive measure).
 
 **Checks.**
 
@@ -929,7 +946,10 @@ Define the Lipschitz-domain predicate for open subsets of `ℝ^{n+1}`: at each f
 after a translation and a linear isometry, the domain inside an open cylinder of horizontal
 radius `r` and vertical half-height `h` is exactly the region strictly above the graph of a
 Lipschitz function of the first `n` coordinates (`IsLipschitzDomain` in `Suggested.lean`;
-Grisvard, *Elliptic Problems in Nonsmooth Domains*, Definition 1.2.1.1). Supply restriction to
+Grisvard, *Elliptic Problems in Nonsmooth Domains*, Definition 1.2.1.1), and prove that it is Tau
+Ceti's `Set.IsLipschitzDomain` with model space `ℝⁿ` (`isLipschitzDomain_iff_set_isLipschitzDomain`
+in `Suggested.lean`) by composing charts with the linear isometry `ℝ^{n+1} ≃ ℝ × ℝⁿ` that moves
+the last coordinate first. Supply restriction to
 smaller charts, rigid-coordinate transport and positive dilation, and for bounded domains a
 finite chart cover with explicit Lipschitz constants. Prove that `C¹` domains satisfy it by the
 local-graph comparison; cone conditions are separate hypotheses and do not redefine the
@@ -955,21 +975,22 @@ boundary, and prove `ker T = W^{1,p}_0(Ω)` in both directions by boundary chart
 extension and inward cutoff and mollification (`exists_trace` in `Suggested.lean`; Evans, §5.5,
 Theorems 1 and 2, for `C¹` boundaries). Construct the bounded extension operator
 `W^{1,p}(Ω) → W^{1,p}(ℝ^{n+1})`,
-a right inverse of restriction, for every `1 ≤ p ≤ ∞` (`exists_extension`; Evans, §5.4,
+a right inverse of restriction, for every `1 ≤ p ≤ ∞` (Evans, §5.4,
 Theorem 1 for `C¹` boundaries by reflection; Stein, *Singular Integrals*, Chapter VI, §3,
 Theorem 5 for Lipschitz boundaries). At `p = ∞` retain the bounded trace from the Lipschitz
 representative and its agreement with the finite-`p` traces, but not the kernel equality with
 the full-norm closure `W^{1,∞}_0`, which is false. Keep zero extension and its precise trace
 hypotheses separate from compact-support density. Prove Rellich compactness
 `W^{1,p}(Ω) → Lᵖ(Ω)` on bounded Lipschitz domains for every `1 ≤ p ≤ ∞`
-(`isCompactOperator_valueL_of_isLipschitzDomain`; Evans, §5.7, Theorem 1, for `C¹` boundaries): for
+(Evans, §5.7, Theorem 1, for `C¹` boundaries): for
 finite `p` by
 extension and translation estimates, and at `p = ∞` through uniformly bounded equi-Lipschitz
 extensions and Arzelà–Ascoli on the compact closure. The zero-boundary case on an arbitrary
 bounded open set is the pinned `TauCeti.W1p0.isCompactOperator_valueL`, and the interior case,
 restriction of `W^{1,p}(Ω)` to an open `V` with compact closure inside `Ω` compact into `Lᵖ(V)`
-for finite `p` and every open `Ω`, is the pinned `TauCeti.W1p.isCompactOperator_valueL_restrictL`;
-the target is the statement up to the boundary, which is where the Lipschitz hypothesis
+for every `1 ≤ p ≤ ∞` and every open `Ω`, is the pinned
+`TauCeti.W1p.isCompactOperator_value_restrictL`;
+the statement here is the one up to the boundary, which is where the Lipschitz hypothesis
 enters. Give its target ranges `1 ≤ q < p*` if `p < n`, every finite `q` if `p = n`, and Hölder
 compactness below the Morrey exponent if `p > n`. These constructions use no mean-zero Poincaré
 theorem; §1.5 consumes them.
@@ -981,6 +1002,8 @@ theorem; §1.5 consumes them.
   on intervals.
 - The extension operator has norm depending on the chart data and `p`, and preserves
   nonnegativity when built by reflection.
+
+*In Tau Ceti:* `TauCeti.W1p.exists_extensionL_of_isLipschitzDomain` (the extension operator, preserving almost-everywhere nonnegativity) and `TauCeti.W1p.isCompactOperator_value_of_isLipschitzDomain` (Rellich compactness), for every additive Haar measure and every `1 ≤ p ≤ ∞`, on bounded open sets satisfying `Set.IsLipschitzDomain`, which the predicate above does by `isLipschitzDomain_iff_set_isLipschitzDomain`.
 
 **Checks.**
 
@@ -1010,11 +1033,11 @@ for the graph surface measure: Mathlib `MeasureTheory.Measure.euclideanHausdorff
 `LinearMap.euclideanHausdorffMeasure_image_eq_normDet_mul_volume`,
 `LipschitzOnWith.hausdorffMeasure_image_le`, `LipschitzWith.ae_differentiableAt`; for the trace
 and its kernel: the graph measure, Tau Ceti `TauCeti.W1p.hyperplaneTrace` as the flat model
-with its one-dimensional energy estimate `TauCeti.sq_le_integral_Ioi_sq_add_deriv_sq`,
+with its one-dimensional energy estimate `ContDiff.norm_rpow_le_integral_Ioi`,
 `TauCeti.W1p0.extendByZeroL`, §1.2 density; for the extension operator: the predicate and §1.2
 density, and §1.4 Lipschitz representatives at `p = ∞`; for Rellich compactness: the extension
 operator, Tau Ceti `TauCeti.W1p0.isCompactOperator_valueL` and
-`TauCeti.W1p.isCompactOperator_valueL_restrictL`, and Arzelà–Ascoli at `p = ∞`.
+`TauCeti.W1p.isCompactOperator_value_restrictL`, and Arzelà–Ascoli at `p = ∞`.
 
 ### 1.7 Hölder and Campanato spaces (A7)
 
@@ -1596,6 +1619,59 @@ principle for weak solutions (Tau Ceti `TauCeti.PDE.value_le_of_energyFormH1_le`
 `MeasureTheory.addHaar_image_le_lintegral_abs_det_fderiv`, convex hulls and §1.4's continuity of
 `W^{2,n}` functions.
 
+### 3.2a Upper semicontinuous subharmonic functions
+
+For an upper semicontinuous `u : Ω → [−∞, ∞)` on an open `Ω ⊆ ℝⁿ` and a closed ball
+`B̄(x, r) ⊆ Ω`, `u` is bounded above on the sphere `∂B(x, r)` and on the ball, and its mean there is
+the infimum of the means of the continuous functions `≥ u`; it equals `∫u⁺ − ∫u⁻` (normalised
+measure) when `∫u⁻ < ∞` and `−∞` otherwise. Call `u` subharmonic on `Ω` when `u(x)` is at most the
+mean of `u` over `∂B(x, r)` for every closed ball `B̄(x, r) ⊆ Ω`; the function `≡ −∞` is
+subharmonic. Prove: (a) if `Ω` is connected and `u` is subharmonic on `Ω` and not `≡ −∞`, then
+`u ∈ L¹_loc(Ω)`, the set `{u = −∞}` has Lebesgue measure zero, and `u(x)` is at most the mean of `u`
+over every ball and every sphere centred at `x` with closure in `Ω`, these means being nondecreasing
+in the radius and tending to `u(x)` as the radius tends to `0`; (b) the maximum principle: on a
+connected `Ω`, a subharmonic function attaining its supremum is constant. (Demailly, *Complex
+Analytic and Differential Geometry*, Chapter I, §4: Theorem-Definition 4.12 for the equivalent
+mean-value forms of the definition, Lemma 4.13 and the maximum principle 4.14, Theorem 4.17 for
+local integrability, Theorem 4.18 for the monotone means and the regularisation.)
+
+The route of (a) is the standard argument. If the mean of `u` over a ball `B(x, r)` is `−∞`, the mean
+over every ball containing `B(x, r)` is `−∞`, `u` being bounded above, so `u = −∞` on a
+neighbourhood of `x`; the set of points near which `u` is integrable is therefore open and closed
+in `Ω`, hence all of `Ω` when `u ≢ −∞`, and a locally integrable function is finite almost
+everywhere. Ball means are averages of sphere means. For the monotonicity, the convolutions
+`u ∗ ρ_ε` with a smooth radial mollifier are smooth, subharmonic and decrease to `u`; for `r′ < r`,
+`u ∗ ρ_ε` lies on `B̄(x, r)` below the Poisson integral `h` of its values on `∂B(x, r)`
+(`SubharmonicOn.le_of_le_sphere`), so its mean over `∂B(x, r′)` is at most that of `h`, which is
+`h(x)`, the mean of `u ∗ ρ_ε` over `∂B(x, r)` (§3.1); upper semicontinuity bounds the `limsup` of the means by
+`u(x)`, and the sub-mean-value inequality gives the reverse bound. For (b), if `u(x₀) = sup u`, the
+sub-mean-value inequality on balls about `x₀` forces `u = u(x₀)` almost everywhere there, and the
+limit of the ball means in (a) gives it everywhere; the set where the supremum is attained is open
+and closed.
+
+- An upper semicontinuous `u` with `u(x) ≤` the mean of `u` over `B(x, r_ν)`, or over
+  `∂B(x, r_ν)`, for some sequence `r_ν → 0` at every `x` is subharmonic (Demailly,
+  Theorem-Definition 4.12, d) ⇒ b) and e) ⇒ b)); for continuous real-valued `u` the ball form is
+  the agreement with `TauCeti.SubharmonicOn`, whose sub-mean-value inequality is over balls of
+  arbitrarily small radius.
+
+**Checks.**
+
+- `u(x) = log|x|` on the unit disc of `ℝ²`: the means over the circles `|x| = r` are `log r`,
+  nondecreasing and tending to `u(0) = −∞`; `u` is integrable although `u(0) = −∞`.
+- `u ≡ −∞` is subharmonic and not locally integrable; on the union of two disjoint balls, `u = 0` on
+  one and `u = −∞` on the other is subharmonic and `≢ −∞` but not locally integrable, so (a) needs
+  `Ω` connected.
+- The function equal to `0` on `{|x| ≥ 1}` and to `−∞` on `{|x| < 1}` is upper semicontinuous with
+  values in `[−∞, ∞)`, but its mean over every small sphere centred on `{|x| = 1}` is `−∞ < 0`: it is
+  not subharmonic. A mean computed after sending `−∞` to `0` would be `0` there and would admit it.
+- On the union of two disjoint balls, `u = 0` on one and `u = −1` on the other is harmonic, attains
+  its supremum and is not constant, so (b) needs `Ω` connected.
+
+*Needs:* §3.1 (mean values of harmonic functions); Tau Ceti `TauCeti.SubharmonicOn`,
+`SubharmonicOn.le_of_le_sphere`, `TauCeti.ballPoissonIntegral`; Mathlib `UpperSemicontinuous`,
+`EReal`, Lebesgue measure, `MeasureTheory.LocallyIntegrableOn`, `ContDiffBump` and convolution.
+
 ### 3.3 Harnack inequalities (C14)
 
 Harnack's inequality for nonnegative harmonic functions is pinned in both of its usual forms:
@@ -1742,18 +1818,89 @@ the local-barrier passage, the necessity half and the exterior-cone barrier:
 `TauCeti.SubharmonicOn.le_of_le_frontier_of_subharmonicOn_neg` and the pinned mean-value
 characterization of harmonicity.
 
+### 3.4a The Riesz representation on balls and Hartogs' lemma
+
+Prove: (a) let `u` be subharmonic (§3.2a) on a connected open `Ω ⊇ B̄(a, R)` of
+`ℝⁿ` and not `≡ −∞`. Then the distributional Laplacian `Δu` is a positive Radon measure `μ_u`, and
+for every `x ∈ B(a, R)`, `u(x) = P_{a,R}[u](x) − ∫_{B(a,R)} G_{a,R}(x, y) dμ_u(y)`, with `P_{a,R}[u]`
+the Poisson integral of the restriction of `u` to `∂B(a, R)` (integrable by §3.2a) and
+`G_{a,R} ≥ 0` the Dirichlet Green function of `B(a, R)` (§3.4). For a compact `K ⊂ Ω` and
+`ψ ∈ C_c^∞(Ω)` with `0 ≤ ψ ≤ 1` and `ψ = 1` on `K`,
+`μ_u(K) ≤ ∫_Ω u·Δψ ≤ ‖Δψ‖_∞·‖u‖_{L¹(supp ψ)}`.
+(b) Hartogs' lemma: if `u_k` are subharmonic on a connected open `Ω ⊆ ℝⁿ` and locally uniformly
+bounded above, then either `u_k → −∞` locally uniformly, or a subsequence `u_{k_j}` converges in
+`L¹_loc(Ω)` to a subharmonic `u`; then `limsup_j u_{k_j}(x) ≤ u(x)` for every `x ∈ Ω`, by the
+sub-mean-value inequality and §3.2a (a).
+(Demailly, *Complex Analytic and Differential Geometry*, Chapter I, Corollary 4.19 for the measure,
+Proposition 4.22 a) for the formula, Proposition 4.21 for the compactness in `L¹_loc` and, in its
+proof, the mass bound; Hörmander, *The Analysis of Linear Partial Differential Operators I*,
+Theorem 4.1.9, for Hartogs' lemma.)
+
+(a) For `ε` smaller than the distance from `B̄(a, R)` to the complement of `Ω`, the smooth
+subharmonic `u ∗ ρ_ε` of §3.2a is defined on a neighbourhood of `B̄(a, R)`, so Green's
+representation formula holds for it on `B(a, R)` itself, with the Poisson kernel and the Green
+function of that ball (§3.4); no smaller ball is needed. Let `ε → 0`: the left sides decrease to
+`u(x)` and the Poisson integrals converge by monotone convergence on the sphere, so the potentials
+`P_{a,R}[u ∗ ρ_ε] − u ∗ ρ_ε` converge pointwise on `B(a, R)` to the superharmonic function
+`P_{a,R}[u] − u`. The Green potentials `∫_{B(a,R)} G_{a,R}(·, y) dμ_{u∗ρ_ε}(y)` converge in
+`L¹(B(a, R))` to `∫_{B(a,R)} G_{a,R}(·, y) dμ_u(y)`: `μ_{u∗ρ_ε} = μ_u ∗ ρ_ε` converges weakly to `μ_u`
+on a neighbourhood of `B̄(a, R)`, and `y ↦ 1_{B(a,R)}(y)·G_{a,R}(·, y)` is a continuous map into
+`L¹(B(a, R))`, since `G_{a,R}(·, y) → 0` in `L¹` as `y` tends to the sphere. Two superharmonic
+functions equal almost everywhere are equal, each being the limit of its means over small balls
+(§3.2a), which gives the formula at every `x`. The mass bound is Green's formula against a cut-off.
+(b) Suppose that `u_k` does not tend to `−∞` locally uniformly: there are a compact `K`, a constant
+`c`, a subsequence `u_{k_j}` and points `x_j ∈ K` with `u_{k_j}(x_j) ≥ −c` and, `K` being compact,
+`x_j → x₀`. Bound the means along this subsequence
+from below: on a ball `B(w, ρ) ⋐ Ω` let `C` bound all `u_k` from above; if `u_{k_j}(w) ≥ −c′`, the
+sub-mean-value inequality for `u_{k_j} − C ≤ 0` on `B(w, ρ)` bounds the mean of `u_{k_j}` over every
+ball contained in `B(w, ρ)` (in particular over `B(y, ρ/2)` for `|y − w| < ρ/2`) from below, and a
+mean bounded below gives points where `u_{k_j}` is bounded below. So the set of points having a ball
+on which the means of the `u_{k_j}` are bounded below is open and closed in the connected `Ω`, and
+it contains `x₀`: the `u_{k_j}` are bounded in
+`L¹_loc(Ω)`. Then (a) and the weak compactness of the measures `μ_{u_{k_j}}` (of bounded mass by
+(a)) make the Poisson parts compact and the Green potentials converge in `L¹_loc` along a further
+subsequence; the `limsup` inequality comes from the sub-mean-value inequality on small balls and the
+`L¹_loc` convergence. The means themselves need neither tend to `−∞` nor be bounded (fourth Check),
+which is why the subsequence is chosen first.
+
+**Checks.**
+
+- `u = log|x|` on the unit disc of `ℝ²`: `μ_u = 2πδ₀`, `P_{0,1}[u] = 0`,
+  `G_{0,1}(x, 0) = (2π)^{−1}log(1/|x|)`, and the formula gives
+  `u(x) = −(2π)^{−1}log(1/|x|)·2π = log|x|`. In `n = 1`, `u = |x|` on `(−1, 1)`: `μ_u = 2δ₀`,
+  `P_{0,1}[u] = 1`, `G_{0,1}(x, 0) = (1 − |x|)/2`, and the formula gives `1 − 2·(1 − |x|)/2 = |x|`;
+  the kernel `1 − |x|` without the factor `1/2` would give `2|x| − 1`.
+- `u_k = k·log|x|` on the unit disc: `sup_{|x|≤ρ} u_k = k·log ρ → −∞`, so `u_k → −∞` locally
+  uniformly on the disc (the first alternative of (b)). `u_k = (1/k)·log|x|`: uniformly bounded
+  above, converging in `L¹_loc` to `0` (the second alternative), while `u_k(0) = −∞` for every `k`.
+- Take `(q_m)_{m≥1}` dense in the unit disc `D` of `ℝ²` and `v = Σ_m 2^{−m} log(|x − q_m|/2)`: each
+  term is `≤ 0` on `D`, so `v` is a decreasing limit of subharmonic partial sums, hence subharmonic,
+  and `‖v‖_{L¹(D)} ≤ 2π` since `∫_D log(2/|x − q|) dx ≤ 2π` for every `q ∈ D`. Then `u_k = v/k ≤ 0`
+  converges in `L¹(D)` to `0`, while `u_k(q_m) = −∞` for every `k` and `m`: the inequality of (b) is
+  strict on a dense set, so convergence in `L¹_loc` does not give pointwise convergence.
+- The constants `0, −1, 0, −2, 0, −3, …` on the disc: their means neither tend to `−∞` nor stay
+  bounded, the sequence does not tend to `−∞` locally uniformly, and the subsequence of zeros
+  converges, as (b) asserts.
+
+*Needs:* §3.2a; §3.1 (Weyl's lemma); §3.4 (the Green and Poisson kernels of the ball and the Green
+representation); Tau Ceti `TauCeti.ballGreenKernel` for `n ≠ 2` (it vanishes identically for
+`n = 2`), `TauCeti.planarGreenKernelDisk` for `n = 2`, `TauCeti.ballPoissonKernel`,
+`TauCeti.ballPoissonIntegral`; Mathlib measures, `MeasureTheory.Lp` and convolution.
+
 ### Examples
 
 The acceptance examples of this layer are the mean-value computation for `x² − y²`; the
 sign-condition counterexample `sin x`; the one-dimensional Hopf instance `x + 1`; the half-disk
 counterexample `r^s sin θ`; the Aleksandrov–Bakelman–Pucci equality case `(|x|² − 1)/(2n)`; and
 the ball example `u = (1 − |x|²)/6` joining the Newtonian potential, the harmonic correction and
-the Dirichlet problem.
+the Dirichlet problem. The function `log|x|` on the unit disc of `ℝ²` has sphere means `log r`
+(§3.2a) and Riesz measure `2πδ₀` (§3.4a).
 
 ### Dependencies
 
 Layer 1 (§1.1 for the one-dimensional weak Hopf lemma, §1.6 for traces); Mathlib's harmonic
-functions, convolution and the Jacobian inequality; Tau Ceti's potential theory and maximum
+functions, convolution, upper semicontinuous functions, measures and the Jacobian inequality;
+Tau Ceti's potential theory and maximum
 principles. The divergence-form Hopf lemma names §5.3 and §5.4 as inputs; nothing else in this
 layer depends on Layers 4–5.
 
@@ -1781,8 +1928,11 @@ identified. With homogeneous boundary data `u = g̃ + w`, `w ∈ H¹₀`, the we
 the homogeneous problem for `w` with forcing `ℓ − B(g̃, ·)`.
 
 - `B` is continuous on `H¹(Ω) × H¹(Ω)` with norm at most `Λ + ‖b‖_∞ + ‖c‖_∞`.
-- `B` is symmetric exactly when `b = 0` and `a` is almost everywhere symmetric (pinned
-  `energyFormH1_comm_of_isSymm_ae` for the forward direction).
+- For `a` almost everywhere symmetric, `B` is symmetric exactly when `b = 0` (pinned
+  `energyFormH1_comm_of_isSymm_ae` for the reverse direction). Symmetry of `B` does not force
+  symmetry of `a`: on `H¹₀(Ω)` a constant antisymmetric part changes nothing (see the checks).
+  On `H¹(Ω)` it adds a boundary term: for `a = [[1, −1], [1, 1]]`, `b = c = 0` on `(0, 1)²`,
+  `B(x₁, x₂) = 1` and `B(x₂, x₁) = −1`.
 - For `c ≥ 0` and `b = 0`, `B` is coercive on `H¹₀(Ω)` of a bounded `Ω` with constant
   `λ/(1 + C_P²)`, `C_P` the Poincaré constant `‖u‖_{L²} ≤ C_P‖∇u‖_{L²}`: from
   `B(u,u) ≥ λ‖∇u‖²` and `‖u‖²_{H¹} ≤ (1 + C_P²)‖∇u‖²`. The pinned
@@ -1886,9 +2036,9 @@ existence or uniqueness is asserted at resonance.
 
 - The finite-dimensional witness `L = [[1, 1], [0, 0]]` on `ℝ²`: `ker L = span(−1, 1)`,
   `ker Lᵀ = span(0, 1)`, range `L = span(1, 0) = (ker Lᵀ)^⊥`; `f = (1, 0)` annihilates the adjoint
-  kernel and `Lu = f` is solvable, `f = (0, 1)` does not and is not solvable, while `f = (0,1)`
-  does annihilate `ker L`. A condition against the kernel instead of the adjoint kernel is
-  refuted.
+  kernel and `Lu = f` is solvable, `f = (0, 1)` does not and is not solvable, while `f = (1, 1)`
+  annihilates `ker L` and is not solvable. A condition against the kernel instead of the adjoint
+  kernel is refuted.
 - Resonance on `(0, π)`: `−u'' − u = f` with zero boundary values has adjoint kernel
   `span(sin x)` (the form is symmetric); `f = 1` has `∫_0^π sin x = 2 ≠ 0`, so it is not
   solvable, and `f = sin 2x` is, with solution `sin(2x)/3` plus any multiple of `sin x`: for
@@ -2162,7 +2312,7 @@ divergence datum `F ∈ L²` only puts the right-hand side in `H⁻¹` and gives
 `TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq` as the model), `TauCeti.Wkp`, the pinned
 difference-quotient criterion
 `TauCeti.exists_norm_le_hasWeakLineDerivOn_of_frequently_eLpNorm_inv_mul_sub_le` and the pinned
-local Rellich theorem `TauCeti.W1p.isCompactOperator_valueL_restrictL`; for the `Hᵏ` bootstrap:
+local Rellich theorem `TauCeti.W1p.isCompactOperator_value_restrictL`; for the `Hᵏ` bootstrap:
 the `H²` estimate applied to difference quotients of the equation; for the global versions
 only: §1.6 boundary charts and §1.2 density.
 
@@ -2260,10 +2410,10 @@ more derivative of the coefficients or belongs to the non-divergence track.
 
 Local boundedness, Hölder continuity and the Harnack inequality for weak solutions of
 `−div(a∇u) = 0` with inverse-coercive, bounded measurable, not necessarily symmetric
-coefficients, in every dimension `n ≥ 1`. The `n ≥ 3` Hölder theorem under the pinned
+coefficients, in every dimension `n ≥ 1`. The Hölder theorem under the pinned
 operator-bound predicate, with `L²` norm and thickening radius, is the pinned
-`TauCeti.PDE.exists_holderOnWith_preciseRepresentative`, and so are its two inputs for `n ≥ 3`
-under that predicate: De Giorgi's local boundedness, `|u| ≤ D R^{−n/2}‖u‖_{L²(B(x₀,R))}`
+`TauCeti.PDE.exists_holderOnWith_preciseRepresentative`, in every dimension `n ≥ 1`, and so
+are its two inputs under that predicate: De Giorgi's local boundedness, `|u| ≤ D R^{−n/2}‖u‖_{L²(B(x₀,R))}`
 almost everywhere on `B(x₀, R/2)` for a weak solution and `B(x₀, R) ⊆ Ω`, `D = D(λ, Λ, n)`
 (`TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral`, from the energy
 recursion between truncation levels and the one-sided bound above a level), and the interior
@@ -2273,7 +2423,7 @@ interval of length `C(r/R)^α R^{−n/2}‖u‖_{L²(B(x₀,R))}` with `0 < α �
 the reduction of the supremum, the oscillation-decay dichotomy and the power law along
 `B(x₀, R/4^j)`, with De Giorgi's level-set decay, the isoperimetric inequality on balls and the
 Caccioppoli inequality for truncations as ingredients). Prove the ball statement
-(`exists_holderOnWith_of_isWeakSolution_ball` in `Suggested.lean`; Gilbarg–Trudinger, Theorem 8.22;
+(Gilbarg–Trudinger, Theorem 8.22;
 De Giorgi, Nash, Moser): there are `α ∈ (0, 1]` and `C > 0` depending only on `n` and the ratio
 `Λ/λ` such that every weak solution `u ∈ H¹(B(x₀, 2r))` has a representative that is
 `α`-Hölder on `B(x₀, r)` with constant `C r^{−α} · r^{−n/2}‖u‖_{L²(B(x₀,2r))}`. The four
@@ -2293,31 +2443,30 @@ weak solutions (Gilbarg–Trudinger, Theorems 8.18 and 8.20): for `u ∈ H¹(B(x
 almost everywhere, a weak solution of the homogeneous equation,
 `u(x) ≤ C(n, Λ/λ) u(y)` for almost every `x, y ∈ B(x₀, r)`, that is
 `ess sup_{B(x₀,r)} u ≤ C ess inf_{B(x₀,r)} u`, stated pairwise so that no junk value of a real
-essential supremum enters (`harnack_of_isWeakSolution_ball` in `Suggested.lean`); these give the
-strong maximum principle of §3.2 for weak solutions (Theorem 8.19). For `n ≥ 3` the route is
-the pinned chain: Caccioppoli, the energy recursion between truncation levels, local
-boundedness, level-set decay and oscillation decay, with the Sobolev–Poincaré inequality of
-§1.5 entering through the pinned Sobolev-exponent hypothesis, and the ball statement is the
-pinned oscillation estimate rewritten as a Hölder bound on the precise representative, exactly
-as the pinned Hölder theorem does, with §4.1's adapter between the ellipticity predicates;
-Moser's iteration, as in the Armstrong–Kempe formalization (arXiv:2604.05984, `holder_Moser` in
-`DeGiorgi/Holder/PublicEstimate.lean`), is an alternative route whose unit-ball, `λ = 1`,
-`p₀ > 1` and representative conventions transfer to the statement above by scaling. The
-dimensions `n = 1, 2` are supplied by the one-dimensional absolutely continuous flux argument
-of §1.1 and the two-dimensional iteration with the finite-`q` critical Sobolev–Poincaré
-inequality of §1.4–§1.5, with their own constants; the pinned energy recursion applies there
-verbatim once a Sobolev inequality with some exponent `q > 2` is supplied on `W^{1,2}_0` of the
-ball, which is the finite-`q` inequality for `n = 2` and the `L^∞` bound of §1.1 for `n = 1`.
+essential supremum enters; these give the
+strong maximum principle of §3.2 for weak solutions (Theorem 8.19).
+
+*In Tau Ceti:* `TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_isUniformlyEllipticAE` (the ball statement, for the precise representative), `TauCeti.PDE.exists_ae_setAverage_rpow_rpow_inv_le_mul_value_of_isUniformlyEllipticAE` (the weak Harnack inequality for nonnegative supersolutions, for every `s > 0` with `(n − 2)s < n`, on `B(x₀, r)` when `B(x₀, 8√n r) ⊆ Ω`) and `TauCeti.PDE.exists_ae_ae_value_le_mul_value_of_isUniformlyEllipticAE` (the Harnack inequality), in every dimension `n ≥ 1`.
+
+Their proofs apply the corresponding operator-bound theorems, with constants `1` and a bound for
+`Λ/λ`, to `a/λ` changed on a null set (§4.1's adapter); Moser's iteration, as in the Armstrong–Kempe
+formalization (arXiv:2604.05984, `holder_Moser` in `DeGiorgi/Holder/PublicEstimate.lean`), and,
+for `n = 1, 2`, the one-dimensional absolutely continuous flux argument of §1.1 and the
+two-dimensional iteration with the finite-`q` critical Sobolev–Poincaré inequality of §1.4–§1.5
+are alternative routes.
 
 - The exponent `α` depends only on `n` and `Λ/λ` and tends to `0` as `Λ/λ → ∞`.
 - The Harnack constant depends only on `n` and `Λ/λ` on balls of fixed ratio.
 - Weak solutions of the homogeneous equation are locally bounded with
-  `sup_{B_r} |u| ≤ C r^{−n/2}‖u‖_{L²(B_{2r})}`: pinned for `n ≥ 3` under the operator-bound
-  predicate as `|u| ≤ D R^{−n/2}‖u‖_{L²(B(x₀,R))}` almost everywhere on `B(x₀, R/2)`
-  (`TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral`); the targets are the
-  same bound for `n = 1, 2`, its transfer to the inverse-coercive predicate through §4.1's
-  adapter, and the subsolution form above a level `k` with `(u − k)⁺`, pinned for `n ≥ 3` as
-  `TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_sqrt_setIntegral_of_inv_add_eq_inv`.
+  `sup_{B_r} |u| ≤ C r^{−n/2}‖u‖_{L²(B_{2r})}`, and weak subsolutions satisfy the one-sided form
+  above a level `k` with `(u − k)⁺`, in every dimension `n ≥ 1`: pinned under the operator-bound
+  predicate as `|u| ≤ D R^{−n/2}‖u‖_{L²(B(x₀,R))}` and
+  `u ≤ k + D R^{−n/2}‖(u − k)⁺‖_{L²(B(x₀,R))}` almost everywhere on `B(x₀, R/2)`
+  (`TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral`,
+  `TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_sqrt_setIntegral`), and under the
+  inverse-coercive predicate, with `D` depending on a bound for `Λ/λ`
+  (`TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral_of_isUniformlyEllipticAE`,
+  `TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_sqrt_setIntegral_of_isUniformlyEllipticAE`).
 
 **Checks.**
 
@@ -2340,13 +2489,14 @@ ball, which is the finite-`q` inequality for `n = 2` and the `L^∞` bound of §
   against the inverse-coercive pair `(1, 1 + k²)` or `(1, 2)`, not the operator bound.
 
 *Needs:* for the Hölder estimate: Tau Ceti `TauCeti.PDE.exists_holderOnWith_preciseRepresentative`
-(the `n ≥ 3` model), `TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral`,
+(the operator-bound model, in every dimension `n ≥ 1`),
+`TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral`,
 `TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral`,
 `TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_max_sub_sq_le`,
 `TauCeti.PDE.exists_setIntegral_ball_norm_gradient_posPartAbove_sq_le`,
 `TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_le`, the truncation
 `TauCeti.W1p.posPartAbove`, §1.5 Sobolev–Poincaré on balls, §4.1's adapter between the
-ellipticity predicates, and for `n = 1, 2` §1.1 and §1.4; for the inhomogeneous and lower-order
+ellipticity predicates, and for the alternative routes in `n = 1, 2` §1.1 and §1.4; for the inhomogeneous and lower-order
 versions: the same and §1.4's embeddings for the Morrey gains; for the weak Harnack and Harnack
 inequalities: Caccioppoli, the local boundedness estimate above, §1.5 and the John–Nirenberg
 inequality of §2.4 for the `log u` step.
@@ -2438,12 +2588,15 @@ fundamental solution of the frozen operator is a power; for every `n ≥ 1` the 
 estimate `λ‖u‖_p + ‖u‖_{W^{2,p}(ℝⁿ)} ≤ C‖(−aⁱʲ∂ᵢⱼ + λ)u‖_p` for `λ ≥ λ₀(n, p, λ, Λ, η)` and `a`
 bounded measurable in VMO, not necessarily symmetric, is Krylov (*Comm. Partial Differential
 Equations* 32 (2007), Theorem 2.6), and the interior estimate follows from it by a cutoff.
-State the global Dirichlet theorem on bounded `C^{1,1}` domains separately and with the
-dimension of its source: for `n ≥ 3`, `a` symmetric, `a ∈ VMO ∩ L^∞(ℝⁿ)` and `1 < p < ∞`, the
+State the global Dirichlet theorem on bounded `C^{1,1}` domains in every dimension `n ≥ 1`: for
+`a` bounded, uniformly elliptic and in VMO, not necessarily symmetric, and `1 < p < ∞`, the
 problem `−aⁱʲ∂ᵢⱼu = f`, `u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)`, has a unique solution for every
 `f ∈ Lᵖ(Ω)` with `‖u‖_{W^{2,p}(Ω)} ≤ C(n, p, Λ/λ, Ω, η)‖f‖_{Lᵖ(Ω)}` (Chiarenza–Frasca–Longo,
-*Trans. Amer. Math. Soc.* 336 (1993), Theorem 4.4, under its assumption (A), which fixes
-`n ≥ 3`). The lower dimensions are separate targets: for `n = 1` the problem on an interval is
+*Trans. Amer. Math. Soc.* 336 (1993), Theorem 4.4, whose assumption (A) fixes `n ≥ 3` and `a`
+symmetric). Symmetry is no restriction, since only `(a + aᵀ)/2` enters, with the same `λ, Λ`
+(Conventions) and a VMO modulus no larger than that of `a`. Krylov's estimate holds on all of
+`ℝⁿ` and gives no boundary estimate, so the dimensions below `3` have their own routes: for
+`n = 1` the problem on an interval is
 `u'' = −f/a` with `1/a ∈ L^∞`, solved by two integrations with the boundary values fixing the
 constants, so the estimate holds for every bounded measurable `a ≥ λ` with no VMO hypothesis;
 for `n = 2` and continuous `a` the theorem is Gilbarg–Trudinger, Theorem 9.15, whose proof
@@ -2460,8 +2613,10 @@ the modulus of continuity.
 
 **Checks.**
 
-- `Δu = f` on `ℝ²` with `f = 1_{B}`: `u ∈ W^{2,p}_loc` for every `p < ∞` but `D²u ∉ L^∞` near the
-  circle (a logarithmic singularity), so the `p = ∞` endpoint fails.
+- `Δu = f` on `ℝ²` with `f = 1_{B}`: `u ∈ W^{2,p}_loc` for every `p < ∞`, and in fact
+  `D²u ∈ L^∞_loc`, but `u` is not `C²` across the circle, where `D²u` jumps. So `1_B` does not
+  witness failure of the `p = ∞` endpoint. The indicator of the right-angled sector
+  `S = {|x₂| < x₁}` does: no solution of `Δu = 1_S` has a Lipschitz gradient near the vertex.
 - `a = I`: the commutator term vanishes and the VMO estimate reduces to the
   constant-coefficient one with `r₀` arbitrary.
 - The Riesz transform identity `∂ᵢ∂ⱼ(Φ * f) = R_iR_j f` for `f ∈ C_c^∞`: the multiplier of the
@@ -2965,7 +3120,7 @@ and PDE, Part II consumes them for its stochastic models.
 Fix a smooth radial `χ` on `ℝ^d` with `χ = 1` on the ball of radius `1` and `χ = 0` outside the
 ball of radius `2`, nonincreasing in `|ξ|`, and put `ψ(ξ) = χ(ξ/2) − χ(ξ)`, supported in the
 annulus `1 ≤ |ξ| ≤ 4`. Define the inhomogeneous blocks `P_0 f = 𝓕⁻¹(χ 𝓕f)`,
-`P_j f = 𝓕⁻¹(ψ(2^{−j}·) 𝓕f)` for `j ≥ 1`, and the homogeneous blocks `Ṗ_j f = 𝓕⁻¹(ψ(2^{−j}·)𝓕f)`
+`P_j f = 𝓕⁻¹(ψ(2^{1−j}·) 𝓕f)` for `j ≥ 1`, and the homogeneous blocks `Ṗ_j f = 𝓕⁻¹(ψ(2^{−j}·)𝓕f)`
 for `j ∈ ℤ`, as Fourier multipliers on tempered distributions (Mathlib's `FourierMultiplier`
 with the `2π` convention of the Conventions), so that `Σ_{j≥0} P_j = I` on `𝓢'` and
 `Σ_{j∈ℤ} Ṗ_j = I` on `𝓢'` modulo polynomials. Prove the Bernstein inequalities: for `𝓕f`
@@ -2989,12 +3144,14 @@ periodic versions on `𝕋^d = ℝ^d/ℤ^d` by Fourier series.
 
 **Checks.**
 
-- `f = exp(2πi ξ₀·x)` with `|ξ₀| = 2^j`, `j ≥ 2`, as a tempered distribution: `P_k f = ψ(2^{−k}ξ₀) f`
-  with `|2^{−k}ξ₀| = 2^{j−k}`, and `ψ(η) = χ(η/2) − χ(η)` equals `1` at `|η| = 2` and `0` at
-  `|η| = 1` and `|η| = 4`; so `P_{j−1} f = f` and `P_k f = 0` for every `k ≠ j − 1`, including
-  `k = j`: the block carrying a frequency of size `2^j` is `P_{j−1}`, not `P_j`, in this cutoff
-  convention. `|∇f| = 2π 2^j |f|`, so Bernstein's constant for `|α| = 1`, `p = q = ∞` is at
-  least `2π`, and the reverse inequality is an equality up to `2π`.
+- `f = exp(2πi ξ₀·x)` with `|ξ₀| = 2^j`, `j ≥ 1`, as a tempered distribution: `P_0 f = χ(ξ₀) f = 0`
+  and `P_k f = ψ(2^{1−k}ξ₀) f` for `k ≥ 1` with `|2^{1−k}ξ₀| = 2^{j+1−k}`, and
+  `ψ(η) = χ(η/2) − χ(η)` equals `1` at `|η| = 2` and `0` at `|η| ≤ 1` and `|η| ≥ 4`; so
+  `P_j f = f` and `P_k f = 0` for every `k ≠ j`: the block carrying a frequency of size `2^j` is
+  `P_j` (for the homogeneous blocks the same frequency is carried by `Ṗ_{j−1}`, since
+  `Ṗ_k = ψ(2^{−k}D)`, so `P_j = Ṗ_{j−1}` for `j ≥ 1`). `|∇f| = 2π 2^j |f|`, so Bernstein's
+  constant for `|α| = 1`, `p = q = ∞` is at least `2π`, and the reverse inequality is an equality
+  up to `2π`.
 - The constant `1`: `𝓕1 = δ₀`, `P_0 1 = 1` and `P_j 1 = 0` for `j ≥ 1`; in the homogeneous
   decomposition `Ṗ_j 1 = 0` for every `j`, which is why homogeneous spaces are taken modulo
   polynomials.
@@ -3038,17 +3195,19 @@ targets, not this section's.
 
 **Checks.**
 
-- One annular block: if `𝓕f` is supported in `{2^j ≤ |ξ| ≤ 2^{j+1}}`, `j ≥ 1`, then
-  `ψ(2^{−k}ξ) ≠ 0` needs `2^k < |ξ| < 2^{k+2}`, so only `k = j − 1` and `k = j` survive and the
-  norm is `(2^{(j−1)sq}‖P_{j−1}f‖_p^q + 2^{jsq}‖P_jf‖_p^q)^{1/q}`; when `𝓕f` is carried by the
-  single frequency size `2^{j+1}`, where `ψ_j = 1`, this is exactly `2^{js}‖P_j f‖_p = 2^{js}‖f‖_p`.
-  Changing `s` from `0` to `1` at `j = 2` multiplies the value by `4`. This single-block value is
-  the contribution PseudodifferentialOperators' interface must reproduce.
+- One annular block: if `𝓕f` is supported in `{2^j ≤ |ξ| ≤ 2^{j+1}}`, `j ≥ 1`, then `P_0 f = 0`
+  and `ψ(2^{1−k}ξ) ≠ 0` needs `2^{k−1} < |ξ| < 2^{k+1}`, so only `k = j` and `k = j + 1` survive
+  and the norm is `(2^{jsq}‖P_j f‖_p^q + 2^{(j+1)sq}‖P_{j+1}f‖_p^q)^{1/q}`; when `𝓕f` is carried
+  by the single frequency size `2^j`, where `ψ_j = 1`, this is exactly
+  `2^{js}‖P_j f‖_p = 2^{js}‖f‖_p`. Changing `s` from `0` to `1` at `j = 2` multiplies the value by
+  `4`. This single-block value is the contribution PseudodifferentialOperators' interface must
+  reproduce.
 - Dilation: for `λ = 2^m` the homogeneous blocks shift, `Ṗ_j(f(λ·)) = (Ṗ_{j−m}f)(λ·)`, and
   `‖g(λ·)‖_p = λ^{−d/p}‖g‖_p`, so `‖f(λ·)‖_{Ḃ^s_{p,q}} = λ^{s − d/p}‖f‖_{Ḃ^s_{p,q}}` exactly, while
   the inhomogeneous norm is not homogeneous, since `P_0` does not shift: for `f` with `𝓕f`
-  carried by `|ξ| = 1/2`, `‖f‖_{B^s_{∞,q}} = ‖P_0 f‖_∞ = ‖f‖_∞` for every `s`, whereas
-  `‖f(2·)‖_{B^s_{∞,q}}` involves `P_1 f(2·)` with the factor `2^s`.
+  carried by `|ξ| = 1/2`, `‖f‖_{B^s_{∞,q}} = ‖P_0 f‖_∞ = ‖f‖_∞` for every `s`, and `f(2·)`,
+  carried by `|ξ| = 1` where `χ = 1` and `ψ = 0`, again has
+  `‖f(2·)‖_{B^s_{∞,q}} = ‖P_0 f(2·)‖_∞ = ‖f‖_∞`, not `2^s‖f‖_∞`.
 - Polynomials: the constant `1` has `Ṗ_j 1 = 0` for every `j` (§7.1), so its homogeneous norm is
   `0` for every `s, p, q`, which is why `Ḃ^s_{p,q}` is a space of distributions modulo
   polynomials; in the inhomogeneous space `‖1‖_{B^s_{∞,q}} = ‖P_0 1‖_∞ = 1` for every `s`.
@@ -3058,8 +3217,8 @@ targets, not this section's.
   `2^{j/2}‖P_j f‖_∞` are bounded and do not tend to `0`, so `f ∉ c^{1/2}`; the smooth functions
   are not dense in `𝒞^{1/2}`, and `c^{1/2}` is a proper closed subspace.
 - The Dirac mass `δ₀` on `ℝ^d` lies in `B^{−d/p'}_{p,∞}` for every `p` and in `𝒞^{−d}`: its blocks
-  are `𝓕⁻¹ψ_j`, with `‖𝓕⁻¹ψ_j‖_p = 2^{jd/p'}‖𝓕⁻¹ψ‖_p`; so negative regularity is exactly
-  `−d/p'`, and a candidate definition giving `δ₀` regularity `0` is refuted.
+  are `𝓕⁻¹ψ_j`, with `‖𝓕⁻¹ψ_j‖_p = 2^{(j−1)d/p'}‖𝓕⁻¹ψ‖_p` for `j ≥ 1`; so negative regularity is
+  exactly `−d/p'`, and a candidate definition giving `δ₀` regularity `0` is refuted.
 - Integer `s` is excluded from `𝒞^s = C_b^{⌊s⌋, s−⌊s⌋}`: `f(x) = x log|x|` cut off at infinity on
   `ℝ` lies in `𝒞^1`, the Zygmund class, since its second differences satisfy
   `f(x+h) − 2f(x) + f(x−h) = h φ(x/h)` with `φ(t) = (t+1)log|t+1| + (t−1)log|t−1| − 2t log|t|`
@@ -3102,10 +3261,10 @@ stochastic models are constructed in PDE, Part II.
 
 **Checks.**
 
-- `f = g = exp(2πi ξ₀·x)`, `|ξ₀| = 2^j`, `j ≥ 2`: both are carried by the single block `P_{j−1}`
+- `f = g = exp(2πi ξ₀·x)`, `|ξ₀| = 2^j`, `j ≥ 1`: both are carried by the single block `P_j`
   (§7.1's first Check), and `fg = exp(4πi ξ₀·x)` has frequency `2^{j+1}`; the only nonzero term
-  of `T_f g = Σ_m S_{m−1}f · P_m g` is `m = j − 1`, and `S_{j−2}f = Σ_{k≤j−3} P_k f = 0`, so
-  `T_f g = 0`, likewise `T_g f = 0`, and `R(f, g) = P_{j−1}f · P_{j−1}g = fg`: the resonant term
+  of `T_f g = Σ_m S_{m−1}f · P_m g` is `m = j`, and `S_{j−1}f = Σ_{k≤j−2} P_k f = 0`, so
+  `T_f g = 0`, likewise `T_g f = 0`, and `R(f, g) = P_j f · P_j g = fg`: the resonant term
   carries the product, as it must for two fields at the same frequency.
 - `f = 1`: `P_0 1 = 1` and `P_k 1 = 0` for `k ≥ 1`, so `S_{j−1}1 = 1` for `j ≥ 2` and `0` for
   `j ≤ 1`; hence `T_1 g = Σ_{j≥2} P_j g`, `T_g 1 = S_{−1}g · P_0 1 = 0`, and
@@ -3350,7 +3509,7 @@ uniqueness is not claimed for arbitrary `A(x, u)`.
 - `θ = 0`: the homotopy equation `u = 0` has the solution `0`, which is the start of the
   Leray–Schauder path.
 
-*Needs:* §9.1; BanachAlgebras A8; AlgebraicTopology Stage 2, item 7; Mathlib Arzelà–Ascoli.
+*Needs:* §9.1; BanachAlgebras Layer 8; AlgebraicTopology Stage 2, item 7; Mathlib Arzelà–Ascoli.
 
 ### 9.3 Higher regularity and parameter families (X2.3)
 
@@ -3430,6 +3589,13 @@ Mathlib Arzelà–Ascoli. Layer 8 is not used.
 - S. Axler, P. Bourdon, W. Ramey, *Harmonic Function Theory*, 2nd ed., Graduate Texts in
   Mathematics 137, Springer, 2001, Theorem 3.4: Harnack's inequality on the ball with the sharp
   Poisson-kernel constant.
+- J.-P. Demailly, *Complex Analytic and Differential Geometry*, open book, version of 21 June 2012,
+  [author's page](https://www-fourier.univ-grenoble-alpes.fr/~demailly/manuscripts/agbook.pdf):
+  upper semicontinuous subharmonic functions (Chapter I, §4: Theorem-Definition 4.12, Lemma 4.13,
+  the maximum principle 4.14, Theorems 4.17–4.18, Corollary 4.19, Propositions 4.21–4.22).
+- L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, 2nd ed., Grundlehren der
+  mathematischen Wissenschaften 256, Springer, 1990: Hartogs' lemma for subharmonic functions
+  (Theorem 4.1.9).
 - P. Grisvard, *Elliptic Problems in Nonsmooth Domains*, Pitman, 1985: Lipschitz domains
   (Definition 1.2.1.1).
 - H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,

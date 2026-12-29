@@ -15,7 +15,7 @@ Conventions (README, Conventions): `SU11.boostMatrixElement τ m n t` is Vilenki
 `𝔓^τ_{mn}(cosh t)` as a function of `t ∈ ℝ`, defined for every `τ ∈ ℂ` and real `m`, `n` by its
 circle integral. Identities that hold for real indices with an integral difference are stated with
 `n : ℝ` and `m = n + k`, `k : ℤ`; statements that pass through `principalSeries τ e` use the
-integer labels `n', n` of `fourierBasis` and the weights `n' - e/2`, `n - e/2`. Quotients of Gamma
+integer labels `n', n` of `AddCircle.fourierBasis` and the weights `n' - e/2`, `n - e/2`. Quotients of Gamma
 functions are written with reciprocal Gamma functions or Pochhammer polynomials, so no statement
 carries an off-pole hypothesis.
 
@@ -122,13 +122,13 @@ def circleDenominator (g : SU11) (z : ℂ) : ℂ := entryB g * z + conj (entryA 
 /-- SpecialFunctionsGroupModels 2.1 (local copy). The right action
 `e^{iθ} ↦ (a e^{iθ} + conj b) / (b e^{iθ} + conj a)` of `SU(1,1)` on the circle, on angles. -/
 def circleAct (g : SU11) (θ : 𝕋) : 𝕋 :=
-  ((Complex.arg ((entryA g * fourier 1 θ + conj (entryB g)) /
-    circleDenominator g (fourier 1 θ)) : ℝ) : 𝕋)
+  ((Complex.arg ((entryA g * AddCircle.fourier 1 θ + conj (entryB g)) /
+    circleDenominator g (AddCircle.fourier 1 θ)) : ℝ) : 𝕋)
 
 /-- SpecialFunctionsGroupModels 2.1 (local copy). The principal-series multiplier
 `|u|^{2τ} (u / |u|)^{e}`, `u = b e^{iθ} + conj a`, with `e = 2ε ∈ {0, 1}`. -/
 def principalMultiplier (τ : ℂ) (e : Fin 2) (g : SU11) (θ : 𝕋) : ℂ :=
-  let u := circleDenominator g (fourier 1 θ)
+  let u := circleDenominator g (AddCircle.fourier 1 θ)
   ((‖u‖ : ℂ) ^ (2 * τ)) * (u / (‖u‖ : ℂ)) ^ (e : ℕ)
 
 /-- SpecialFunctionsGroupModels 2.1 (local copy). The principal-series action on functions on
@@ -207,7 +207,7 @@ def boostMatrixElement (τ : ℂ) (m n t : ℝ) : ℂ :=
 /-- README 1.1. **Principal-series matrix elements.** With `m' = n' - e/2` and `m = n - e/2`,
 `D_{m'm}(g(α, t, γ)) = e^{i(m'α + mγ)} 𝔓^τ_{m'm}(cosh t)`. -/
 theorem principalSeries_matrixElement_euler_eq (τ : ℂ) (e : Fin 2) (n' n : ℤ) (α t γ : ℝ) :
-    matrixElement (principalSeries τ e) (fourierBasis (T := 2 * π)) n' n (euler α t γ) =
+    matrixElement (principalSeries τ e) (AddCircle.fourierBasis (T := 2 * π)) n' n (euler α t γ) =
       Complex.exp ((((n' - (e : ℕ) / 2 : ℝ) * α + (n - (e : ℕ) / 2 : ℝ) * γ : ℝ) : ℂ) *
           Complex.I) *
         boostMatrixElement τ (n' - (e : ℕ) / 2) (n - (e : ℕ) / 2) t := by
@@ -509,14 +509,14 @@ theorem parabolic_eq_euler (s : ℝ) :
 /-- README 5.1. **The second hyperbolic subgroup.**
 `D_{m'm}(boostY t) = i^{m'-m} 𝔓^τ_{m'm}(cosh t)`. -/
 theorem principalSeries_matrixElement_boostY (τ : ℂ) (e : Fin 2) (n' n : ℤ) (t : ℝ) :
-    matrixElement (principalSeries τ e) (fourierBasis (T := 2 * π)) n' n (boostY t) =
+    matrixElement (principalSeries τ e) (AddCircle.fourierBasis (T := 2 * π)) n' n (boostY t) =
       Complex.I ^ (n' - n) * boostMatrixElement τ (n' - (e : ℕ) / 2) (n - (e : ℕ) / 2) t := by
   sorry
 
 /-- README 5.1. **Matrix elements on the parabolic subgroup.**
 `D_{m'm}(parabolic s) = e^{i(m'+m) arctan(s/2)} 𝔓^τ_{m'm}(cosh(2 arsinh(s/2)))`. -/
 theorem principalSeries_matrixElement_parabolic (τ : ℂ) (e : Fin 2) (n' n : ℤ) (s : ℝ) :
-    matrixElement (principalSeries τ e) (fourierBasis (T := 2 * π)) n' n (parabolic s) =
+    matrixElement (principalSeries τ e) (AddCircle.fourierBasis (T := 2 * π)) n' n (parabolic s) =
       Complex.exp ((((n' - (e : ℕ) / 2 + (n - (e : ℕ) / 2) : ℝ) * Real.arctan (s / 2) : ℝ) : ℂ) *
           Complex.I) *
         boostMatrixElement τ (n' - (e : ℕ) / 2) (n - (e : ℕ) / 2) (2 * Real.arsinh (s / 2)) := by
@@ -585,8 +585,8 @@ end SU11
 #check @Real.arcosh
 #check @Real.arsinh
 #check @Real.arctan
-#check @fourierBasis
-#check @fourierLp
+#check @AddCircle.fourierBasis
+#check @AddCircle.fourierLp
 #check @haarAddCircle
 #check @HilbertBasis
 #check @HasSum

@@ -191,7 +191,7 @@ The construction needs the following maps and laws.
   to Spec k produces an algebraic space which is not a scheme.
 
 *Needs:* `AlgebraicGeometry.IsClosedImmersion`; `AlgebraicGeometry.IsFinite`;
-`AlgebraicGeometry.Scheme.Hom.appLE`; SchemeAndStackFoundations SF.1, scheme/étale-space contracts.
+`AlgebraicGeometry.Scheme.Hom.appLE`; SchemeAndStackFoundations Layer 1, scheme/étale-space contracts.
 
 ### 1.2 conductor of an arbitrary subring
 
@@ -318,8 +318,8 @@ The construction needs the following maps and laws.
   projective modules over A=k+(t²−1)k[t] whose classes in `Pic A≅(kˣ)²/kˣ` are 1 and −1, so the second is not
   free. A definition that forgets the isomorphism over C would identify them.
 
-*Needs:* `CommRingCat.pullbackCone`; `CommRingCat.pullbackConeIsLimit`; SchemeAndStackFoundations SF.0,
-quotient/localization/flat-module contracts; §1.21; §1.1; SchemeAndStackFoundations SF.1,
+*Needs:* `CommRingCat.pullbackCone`; `CommRingCat.pullbackConeIsLimit`; SchemeAndStackFoundations Layer 0,
+quotient/localization/flat-module contracts; §1.21; §1.1; SchemeAndStackFoundations Layer 1,
 scheme/étale-space contracts.
 
 ### 1.4 compatible affine neighborhoods
@@ -349,8 +349,8 @@ through the surjective restriction to Z∩U and refine U,V to matching principal
 - For Z=∅ every pair of affine opens is compatible, and for g the identity of Z the condition reads U∩Z=V,
   satisfied by V=U∩Z because a closed subscheme of an affine scheme is affine.
 
-*Needs:* SchemeAndStackFoundations SF.0, quotient/localization/flat-module contracts;
-SchemeAndStackFoundations SF.1, scheme/étale-space contracts.
+*Needs:* SchemeAndStackFoundations Layer 0, quotient/localization/flat-module contracts;
+SchemeAndStackFoundations Layer 1, scheme/étale-space contracts.
 
 ### 1.5 global Ferrand existence
 
@@ -376,7 +376,7 @@ finiteness and closedness of the canonical maps, is `ferrand_scheme_pushout_exis
 - With Z=Y, so that i is the identity, the pushout is P=Z′ with Y→P the finite map g itself; Y∖Z is empty and
   the isomorphism statement is vacuous.
 
-*Needs:* §1.4; §1.3; SchemeAndStackFoundations SF.1, scheme/étale-space contracts.
+*Needs:* §1.4; §1.3; SchemeAndStackFoundations Layer 1, scheme/étale-space contracts.
 
 ### 1.6 flat base change of geometric squares
 
@@ -397,7 +397,7 @@ identify the affine topologies.
 
 - Nonflat tensoring may destroy the kernel; no unrestricted base-change API is exported.
 
-*Needs:* §1.5; SchemeAndStackFoundations SF.0, quotient/localization/flat-module contracts;
+*Needs:* §1.5; SchemeAndStackFoundations Layer 0, quotient/localization/flat-module contracts;
 JacobianChallenge Layers A–D, flat base change of quasi-coherent cohomology.
 
 ### 1.7 generalized conductor square
@@ -418,7 +418,7 @@ establish global gluing.
 
 - For a proper finite field extension the conductor is zero and the square is still valid.
 
-*Needs:* §1.12; §1.2; §1.3; SchemeAndStackFoundations SF.0, quotient/localization/flat-module contracts.
+*Needs:* §1.12; §1.2; §1.3; SchemeAndStackFoundations Layer 0, quotient/localization/flat-module contracts.
 
 ### 1.8 line-bundle patching over a conductor square
 
@@ -498,8 +498,8 @@ into henselian local pieces; choose lifts on all pieces and descend their maps t
 using finite presentation and limit descent. This precedes the compatible étale cover of the pinching.
 
 ([Temkin–Tyomkin, v3](https://math.huji.ac.il/~temkin/papers/Ferrands_Pushouts.pdf), Lemma 5.1.2,
-p. 14.) *Needs:* SchemeAndStackFoundations SF.1 algebraic spaces and étale descent; SF.0 §0.9
-finite-presentation limit descent and §0.14 finite-algebra decomposition; ModularCurves Layer 4D
+p. 14.) *Needs:* SchemeAndStackFoundations Layer 1 algebraic spaces and étale descent; SchemeAndStackFoundations §0.9
+finite-presentation limit descent and SchemeAndStackFoundations §0.14 finite-algebra decomposition; ModularCurves Layer 0.9
 strict henselization, whose filtered-colimit construction from étale algebras with a chosen geometric
 point is [Stacks, Lemma 10.155.2, tag 04GP](https://stacks.math.columbia.edu/tag/04GP).
 
@@ -646,8 +646,8 @@ point is [Stacks, Lemma 10.155.2, tag 04GP](https://stacks.math.columbia.edu/tag
 
 - This theorem does not assert P is a scheme.
 
-*Needs:* §1.1; SchemeAndStackFoundations SF.1, scheme/étale-space contracts; §1.3;
-`CommRingCat.pullbackConeIsLimit`; SchemeAndStackFoundations SF.1 §1.3 diagonal properties;
+*Needs:* §1.1; SchemeAndStackFoundations Layer 1, scheme/étale-space contracts; §1.3;
+`CommRingCat.pullbackConeIsLimit`; SchemeAndStackFoundations §1.3 diagonal properties;
 Stacks tags 04D1, 0417 and 05Z2 (targets of this section); §1.5.
 
 ### 1.10 flat compatibility of algebraic-space pinching
@@ -674,7 +674,7 @@ forward equivalence proof.)
 - A nonflat ring quotient can destroy the fiber-product exact sequence; a flatness-free version is not
   exported.
 
-*Needs:* §1.9; §1.6; §1.3, flat-module patching; SchemeAndStackFoundations SF.1, scheme/étale-space
+*Needs:* §1.9; §1.6; §1.3, flat-module patching; SchemeAndStackFoundations Layer 1, scheme/étale-space
 contracts.
 
 ### 1.11 when finite pinching is a scheme
@@ -703,7 +703,7 @@ Example4.2.3, pp11–12; compare Ferrand7.1.)
 
 - The scheme recognition condition is necessary as well as sufficient.
 
-*Needs:* §1.9; §1.5; §1.4; SchemeAndStackFoundations SF.1, scheme/étale-space contracts.
+*Needs:* §1.9; §1.5; §1.4; SchemeAndStackFoundations Layer 1, scheme/étale-space contracts.
 
 ### 1.12 cartesian criterion for common-ideal squares
 
@@ -861,7 +861,7 @@ description and finite-surjective reduced-scheme hypotheses.)
 
 *Needs:* §1.13; `Module.Finite`; `Module.Flat.lTensor_exact`;
 `Module.Flat.lTensor_preserves_injective_linearMap`; `Algebra.TensorProduct.includeRight`; §1.35;
-SchemeAndStackFoundations SF.0, flat-annihilator; §1.37.
+SchemeAndStackFoundations Layer 0, flat-annihilator; §1.37.
 
 ### 1.15 conductor localization with a common denominator
 
@@ -3041,7 +3041,7 @@ The construction needs the following maps and laws.
 
 *Needs:* `Submodule.map_span`; `Algebra.TensorProduct.commRight`; `Submodule.Quotient.equiv`;
 `Algebra.TensorProduct.commRight_tmul`; `Submodule.Quotient.equiv_apply`; `LinearEquiv.annihilator_eq`; §1.35;
-§1.13; §1.2; SchemeAndStackFoundations SF.0, flat-annihilator; `CommRingCat.isPushout_tensorProduct`.
+§1.13; §1.2; SchemeAndStackFoundations Layer 0, flat-annihilator; `CommRingCat.isPushout_tensorProduct`.
 
 ### 1.38 the actual target conductor subscheme base-change isomorphism
 
@@ -3601,7 +3601,7 @@ The comparison needs the following laws.
   but it is not the recomputed conductor: the class of t³ is nonzero in C/(t²) and maps to zero in k[t]/(t²),
   so the base-changed map is not injective and the flatness hypothesis cannot be dropped.
 
-*Needs:* §1.16; §1.37; SchemeAndStackFoundations SF.0, ideal-comap-top; SchemeAndStackFoundations SF.0,
+*Needs:* §1.16; §1.37; SchemeAndStackFoundations Layer 0, ideal-comap-top; SchemeAndStackFoundations Layer 0,
 ideal-restrict-top; `AlgebraicGeometry.Scheme.IdealSheafData.comap_comp`;
 `AlgebraicGeometry.isIso_pushoutSection_of_isAffineOpen`; `AlgebraicGeometry.Scheme.Hom.flat_appLE`;
 `AlgebraicGeometry.Scheme.Hom.finite_app`.
@@ -3664,7 +3664,7 @@ The construction needs the following maps and laws.
 
 - A localized fibration retains the schematic multiple fiber, even if its reduction is smooth.
 
-*Needs:* `TauCeti.Model`; SchemeAndStackFoundations SF.3, Picard/Brauer and curve-cohomology contracts;
+*Needs:* `TauCeti.Model`; SchemeAndStackFoundations Layer 3, Picard/Brauer and curve-cohomology contracts;
 StableReduction Layer 2; StableReduction Layer 5.
 
 ### 2.2 divisors of fiber and canonical type
@@ -3701,7 +3701,7 @@ The construction needs the following maps and laws.
 
 - A connected negative-definite exceptional divisor cannot be of fiber type.
 
-*Needs:* SchemeAndStackFoundations SF.5 intersection/adjunction; StableReduction Layer 4; StableReduction Layer 6.
+*Needs:* SchemeAndStackFoundations Layer 5 intersection/adjunction; StableReduction Layer 4; StableReduction Layer 6.
 
 ### 2.3 geometric Kodaira realization
 
@@ -3740,7 +3740,7 @@ The construction needs the following maps and laws.
 
 - In E×P¹→P¹ every geometric fiber has type I₀ and exactly one irreducible component.
 
-*Needs:* StableReduction Layer 4 component intersections; §2.1; §2.2; SchemeAndStackFoundations SF.5 intersection/adjunction; EllipticCurves Layer 4.
+*Needs:* StableReduction Layer 4 component intersections; §2.1; §2.2; SchemeAndStackFoundations Layer 5 intersection/adjunction; EllipticCurves Layer 4.
 
 ### 2.4 degenerate genus-one fiber
 
@@ -3827,7 +3827,7 @@ Table Aff 1; [Stacks, tag 0C5X](https://stacks.math.columbia.edu/tag/0C5X), Lemm
 - The conclusion explicitly enumerates all symbols, includes smooth I₀, and uses the full geometric predicate
   rather than an opaque route identifier or just an affine graph.
 
-*Needs:* §2.2; §2.3; SchemeAndStackFoundations SF.5 intersection/adjunction; StableReduction Layer 1; StableReduction Layer 4.
+*Needs:* §2.2; §2.3; SchemeAndStackFoundations Layer 5 intersection/adjunction; StableReduction Layer 1; StableReduction Layer 4.
 
 ### 2.6 conductor classification with one or two rational components
 
@@ -3848,7 +3848,7 @@ map; over perfect fields eliminate the inseparable field case.
 
 - Keep the imperfect-field forms visible; only the perfect-field nodal forms are used for F₂.
 
-*Needs:* §1.7; §1.5; §2.5; SchemeAndStackFoundations SF.0, quotient/localization/flat-module contracts;
+*Needs:* §1.7; §1.5; §2.5; SchemeAndStackFoundations Layer 0, quotient/localization/flat-module contracts;
 StableReduction Layer 1.
 
 ### 2.7 nonsplit I₁ pinching
@@ -3940,7 +3940,7 @@ over the finite residue field split by §2.16.
 - A fixed-component nonsplit I₂ has two P¹ normalizations and two conjugate geometric nodes; agreement
   of component graphs does not make its individual nodes rational.
 
-*Needs:* StableReduction Layer 4 component intersections; §2.1; §2.5; SchemeAndStackFoundations SF.5 intersection/adjunction; AlgebraicModuliForArithmeticGeometry Layer 3 §3.5, effective polarized descent contract; §2.16.
+*Needs:* StableReduction Layer 4 component intersections; §2.1; §2.5; SchemeAndStackFoundations Layer 5 intersection/adjunction; AlgebraicModuliForArithmeticGeometry Layer 3 §3.5, effective polarized descent contract; §2.16.
 
 ### 2.10 split multiplicative fiber count
 
@@ -4681,8 +4681,8 @@ properties.
   cannot be dropped from the hypotheses.
 
 *Needs:* §1.5; §1.1; `AlgebraicGeometry.UniversallyClosed.of_comp_surjective`; `AlgebraicGeometry.IsProper`;
-SchemeAndStackFoundations SF.0, quotient/localization/flat-module contracts; SchemeAndStackFoundations
-SF.1, scheme/étale-space contracts.
+SchemeAndStackFoundations Layer 0, quotient/localization/flat-module contracts; SchemeAndStackFoundations
+Layer 1, scheme/étale-space contracts.
 
 ### 2.28 cohomology of the one-component pinch
 
@@ -4742,7 +4742,7 @@ squares; Proposition3.2, printed p11.)
 
 - Over F₂ the proper I₁ pinch has one rational node, genus1 and four rational points.
 
-*Needs:* §2.27; §2.26; StableReduction Layer 1; StableReduction Layer 2; SchemeAndStackFoundations SF.3,
+*Needs:* §2.27; §2.26; StableReduction Layer 1; StableReduction Layer 2; SchemeAndStackFoundations Layer 3,
 Picard/Brauer and curve-cohomology contracts; §2.39; §2.40; §2.42; §2.41; §2.43; §2.46; §2.47; §2.48; §2.49;
 §2.50; §2.51; §2.54; §2.55; §2.57; §2.58; §2.60; §2.61; §2.62; §1.23.
 
@@ -4767,7 +4767,7 @@ squares; Proposition3.2, printed p11.)
 
 - Over F₂ the specified I₂ pinch has genus1 and six rational points; its two nodes are defined over F₄.
 
-*Needs:* §1.5; §2.27; StableReduction Layer 1; StableReduction Layer 2; SchemeAndStackFoundations SF.3,
+*Needs:* §1.5; §2.27; StableReduction Layer 1; StableReduction Layer 2; SchemeAndStackFoundations Layer 3,
 Picard/Brauer and curve-cohomology contracts.
 
 ### 2.30 field extension and branch action
@@ -4790,7 +4790,7 @@ squares; Proposition3.2, printed p11.)
 
 - Base change to F₄ splits both F₂ branch schemes while keeping the I₂ vertices fixed.
 
-*Needs:* §2.28; §2.29; §1.6; StableReduction Layer 1; SchemeAndStackFoundations SF.0,
+*Needs:* §2.28; §2.29; §1.6; StableReduction Layer 1; SchemeAndStackFoundations Layer 0,
 quotient/localization/flat-module contracts.
 
 ### 2.31 point counts over every finite extension
@@ -4990,8 +4990,8 @@ The construction needs the following maps and laws.
 
 - For q=2,n=1 the counts are4 and6; for n=2 they are4 and8.
 
-*Needs:* §2.30; §1.3; SchemeAndStackFoundations SF.0, quotient/localization/flat-module contracts;
-SchemeAndStackFoundations SF.3, Picard/Brauer and curve-cohomology contracts.
+*Needs:* §2.30; §1.3; SchemeAndStackFoundations Layer 0, quotient/localization/flat-module contracts;
+SchemeAndStackFoundations Layer 3, Picard/Brauer and curve-cohomology contracts.
 
 ### 2.32 polynomial normal forms over a quadratic
 
@@ -8365,7 +8365,7 @@ divisor globally. The base parameter has valuation m, so the schematic fiber can
 - For m=2, π=u v² gives R′/πR′=R′/(v²) of length two, while D∩X_red is still the single point of residue degree
   one; D is not a section.
 
-*Needs:* `TauCeti.Model`; §2.2; SchemeAndStackFoundations SF.0, quotient/localization/flat-module
+*Needs:* `TauCeti.Model`; §2.2; SchemeAndStackFoundations Layer 0, quotient/localization/flat-module
 contracts; StableReduction Layer 4.
 
 ### 3.2 normal model after transverse base change
@@ -8390,8 +8390,8 @@ Use integrality and torsion-freeness over a DVR for flatness; prove generic geom
 
 - The base-changed model may be nonnormal; a claimed section cannot remove normalization.
 
-*Needs:* §3.1; `TauCeti.Model`; SchemeAndStackFoundations SF.0, quotient/localization/flat-module
-contracts; SchemeAndStackFoundations SF.3, Picard/Brauer and curve-cohomology contracts; StableReduction
+*Needs:* §3.1; `TauCeti.Model`; SchemeAndStackFoundations Layer 0, quotient/localization/flat-module
+contracts; SchemeAndStackFoundations Layer 3, Picard/Brauer and curve-cohomology contracts; StableReduction
 Layer 4.
 
 ### 3.3 cohomological flatness and genus of the dominating fiber
@@ -8422,7 +8422,7 @@ flat Euler-characteristic constancy, finite-dimensionality and degree≥2 vanish
   bundle, h⁰(O_2F)=1 and h¹(O_2F)=1; this is the cohomologically flat case.
 
 *Needs:* §3.2; AlgebraicModuliForArithmeticGeometry Layer 7 §7.3, Raynaud cohomological flatness;
-SchemeAndStackFoundations SF.3, Picard/Brauer and curve-cohomology contracts; StableReduction Layer 2.
+SchemeAndStackFoundations Layer 3, Picard/Brauer and curve-cohomology contracts; StableReduction Layer 2.
 
 ### 3.4 genus under domination of an elliptic curve
 
@@ -8441,8 +8441,8 @@ geometric points outside E[d]; derive the contradiction.
 
 - The norm argument covers inseparable maps; do not invoke a separable Hurwitz formula without its hypothesis.
 
-*Needs:* StableReduction Layer 4 component intersections; SchemeAndStackFoundations SF.3, Picard/Brauer and curve-cohomology contracts;
-SchemeAndStackFoundations SF.5 intersection/adjunction;
+*Needs:* StableReduction Layer 4 component intersections; SchemeAndStackFoundations Layer 3, Picard/Brauer and curve-cohomology contracts;
+SchemeAndStackFoundations Layer 5 intersection/adjunction;
 ComplexComparisonPartII §§C3.2d.2–C3.2d.3, Picard representability; EllipticCurves Layer 1.
 
 ### 3.5 regularity in the genus-one equality case
@@ -8463,7 +8463,7 @@ normal and hence regular.
 
 - Track both constant fields; equality of arithmetic genera without that argument is insufficient.
 
-*Needs:* §3.4; SchemeAndStackFoundations SF.3, Picard/Brauer and curve-cohomology contracts;
+*Needs:* §3.4; SchemeAndStackFoundations Layer 3, Picard/Brauer and curve-cohomology contracts;
 StableReduction Layer 1.
 
 ### 3.6 unique component dominating the reduced fiber
@@ -8485,7 +8485,7 @@ birationality to the smooth `E_k` gives the isomorphism.
 
 - Contracted rational exceptional components are allowed; only dominating components are counted.
 
-*Needs:* §3.2; §3.3; §3.4; §3.5; SchemeAndStackFoundations SF.3, Picard/Brauer and curve-cohomology
+*Needs:* §3.2; §3.3; §3.4; §3.5; SchemeAndStackFoundations Layer 3, Picard/Brauer and curve-cohomology
 contracts.
 
 ### 3.7 multiple-fiber isogeny
@@ -8583,7 +8583,7 @@ and the schematic special-fiber multiplicity from the totally ramified extension
 
 *Needs:* AlgebraicModuliForArithmeticGeometry Layer 3 §3.5, effective polarized descent contract;
 NeronModelsAndSemistableAbelianVarieties Layers 1–2, Néron models and component groups; local LLR extension in
-Layer 3 here; SchemeAndStackFoundations SF.1, scheme/étale-space contracts.
+Layer 3 here; SchemeAndStackFoundations Layer 1, scheme/étale-space contracts.
 
 ### 3.11 geometric torsor Kodaira comparison
 
@@ -8734,8 +8734,8 @@ the result to k.
 - P¹×P¹ has the same coherent cohomology, so the result does not require a morphism to P².
 - Blowing up P² at a point leaves all these groups unchanged while changing K² from nine to eight.
 
-*Needs:* SchemeAndStackFoundations SF.5 §§5.9–5.10, intersections and adjunction; StableReduction
-Layer 4 blowups; JacobianChallenge Layers A–D and SchemeAndStackFoundations SF.2, coherent cohomology,
+*Needs:* SchemeAndStackFoundations §§5.9–5.10, intersections and adjunction; StableReduction
+Layer 4 blowups; JacobianChallenge Layers A–D and SchemeAndStackFoundations Layer 2, coherent cohomology,
 Leray and flat base change. The three inputs are constructed in the displayed order.
 
 ### 4.1 canonical bundle formula
@@ -8767,8 +8767,8 @@ Theorem2 and proof, pp27–30.)
 - In the wild characteristic-two double fibre of §3.3 the torsion T has nonzero stalk, so `R¹f_*O` is not
   invertible and the tame value a=m−1 is not asserted there.
 
-*Needs:* §2.1; §2.2; SchemeAndStackFoundations SF.3, Picard/Brauer and curve-cohomology contracts;
-StableReduction Layer 2 relative duality; SchemeAndStackFoundations SF.5 intersection/adjunction;
+*Needs:* §2.1; §2.2; SchemeAndStackFoundations Layer 3, Picard/Brauer and curve-cohomology contracts;
+StableReduction Layer 2 relative duality; SchemeAndStackFoundations Layer 5 intersection/adjunction;
 StableReduction Layer 4.
 
 ### 4.2 degree of the genus-one Hodge line
@@ -8786,7 +8786,7 @@ Theorem 2(iv), printed p. 27; proof of (iv), printed p. 29.)
 
 - For a rational surface with T=0, `L≅O_P¹(−1)`.
 
-*Needs:* §4.1; SchemeAndStackFoundations SF.3, Picard/Brauer and curve-cohomology contracts;
+*Needs:* §4.1; SchemeAndStackFoundations Layer 3, Picard/Brauer and curve-cohomology contracts;
 StableReduction Layer 2.
 
 ### 4.3 tame and wild multiplicity comparison
@@ -8810,7 +8810,7 @@ Proposition4 and following discussion, pp29–30.)
 - No claim that every fiber with reduced support is tame; multiplicity and torsion must be retained.
 
 *Needs:* §4.1; §4.2; AlgebraicModuliForArithmeticGeometry Layer 7 §7.3, Raynaud and Picard-sheaf contracts;
-SchemeAndStackFoundations SF.3, Picard/Brauer and curve-cohomology contracts.
+SchemeAndStackFoundations Layer 3, Picard/Brauer and curve-cohomology contracts.
 
 ### 4.4 canonical sheaf and section on a rational Jacobian
 
@@ -8828,7 +8828,7 @@ the section P¹ to get E²=−1.
 
 - The formula remains geometric under descent over the original field; retain the chosen fibration.
 
-*Needs:* §4.0; §4.1; §4.2; §4.3; SchemeAndStackFoundations SF.5 intersection/adjunction;
+*Needs:* §4.0; §4.1; §4.2; §4.3; SchemeAndStackFoundations Layer 5 intersection/adjunction;
 StableReduction Layer 2.
 
 ### 4.5 geometric Picard lattice of a rational elliptic surface
@@ -8861,7 +8861,7 @@ so unimodularity and the signature transport through the common resolution. The 
 - The rank formula rank(Pic)+K²=10 needs K²=0 from §4.4: P² blown up in eight points has K²=1 and rank nine,
   so it is not the lattice of a surface in this family.
 
-*Needs:* §4.0; §4.4; SchemeAndStackFoundations SF.5 intersection/adjunction;
+*Needs:* §4.0; §4.4; SchemeAndStackFoundations Layer 5 intersection/adjunction;
 `TauCeti.IntegralLattice`; StableReduction Layer 4.
 
 ### 4.6 unimodular fiber–section plane
@@ -8890,7 +8890,7 @@ the projection of any class.
 
 ([Schröer, arXiv v3](https://arxiv.org/pdf/2004.07025v3), Proposition 9.5 proof, p. 27; arXiv v3.)
 
-*Needs:* §4.5; §4.4; `TauCeti.IntegralLattice.IsUnimodular`; SchemeAndStackFoundations SF.5
+*Needs:* §4.5; §4.4; `TauCeti.IntegralLattice.IsUnimodular`; SchemeAndStackFoundations Layer 5
 intersection/adjunction; rational-surface realization in Layer 4 here.
 
 ### 4.7 generic Picard restriction with vertical kernel
@@ -8913,8 +8913,8 @@ Propositions 12.2 and 12.3, pp. 42–43; arXiv v3.)
 - For a general base B the kernel cannot be generated by one chosen fiber; Pic(B) may have nontrivial
   degree-zero classes.
 
-*Needs:* SchemeAndStackFoundations SF.3, Picard/Brauer and curve-cohomology contracts;
-SchemeAndStackFoundations SF.5 intersection/adjunction; rational-surface realization in Layer 4 here;
+*Needs:* SchemeAndStackFoundations Layer 3, Picard/Brauer and curve-cohomology contracts;
+SchemeAndStackFoundations Layer 5 intersection/adjunction; rational-surface realization in Layer 4 here;
 StableReduction Layer 4.
 
 ### 4.8 geometric Shioda–Tate generation
@@ -8978,7 +8978,7 @@ fiber–section plane gives negative definiteness.
 - The restriction W→a fiber root-lattice dual is not an isometry.
 
 *Needs:* §4.6; §4.8; `TauCeti.IntegralLattice`; `TauCeti.IntegralLattice.IsUnimodular`;
-`TauCeti.IntegralLattice.IsEven`; SchemeAndStackFoundations SF.5 intersection/adjunction; rational-surface
+`TauCeti.IntegralLattice.IsEven`; SchemeAndStackFoundations Layer 5 intersection/adjunction; rational-surface
 realization in Layer 4 here.
 
 ### 4.10 degree-bounded Weierstrass equations
@@ -9051,7 +9051,7 @@ and proof, pp394–396.)
 
 - At n=0, `f_*O=O` has rank1, not0.
 
-*Needs:* §4.4; SchemeAndStackFoundations SF.3, Picard/Brauer and curve-cohomology contracts;
+*Needs:* §4.4; SchemeAndStackFoundations Layer 3, Picard/Brauer and curve-cohomology contracts;
 StableReduction Layer 2.
 
 ### 4.12 weierstrass rank-three splitting
@@ -9074,7 +9074,7 @@ Ext¹ by H¹ of positive-degree line bundles on P¹, hence both extensions split
   surjection f_*O(nO)→O(−n) uses R¹f_*O((n−1)O)=0 for n−1≥1 (§4.11); at n=1 the map f_*O(O)→O(−1) is zero,
   because f_*O(O)=O and O(−1) maps isomorphically onto R¹f_*O.
 
-*Needs:* §4.11; §4.4; SchemeAndStackFoundations SF.3, Picard/Brauer and curve-cohomology contracts;
+*Needs:* §4.11; §4.4; SchemeAndStackFoundations Layer 3, Picard/Brauer and curve-cohomology contracts;
 StableReduction Layer 2.
 
 ### 4.13 relative cubic contraction
@@ -9246,8 +9246,8 @@ those constants, or use a section to kill the obstruction in the Jacobian applic
 - Br(F₂(t)) is not zero; the original finite-field invocation does not supply Mordell–Weil descent.
 
 *Needs:* ComplexComparisonPartII §C3.2d.4, Picard obstruction;
-SchemeAndStackFoundations SF.3, Picard/Brauer and curve-cohomology contracts; SchemeAndStackFoundations
-SF.2, Tsen at tag 0A2M.
+SchemeAndStackFoundations Layer 3, Picard/Brauer and curve-cohomology contracts; SchemeAndStackFoundations
+Layer 2, Tsen at tag 0A2M.
 
 ### Examples
 
@@ -9382,7 +9382,7 @@ contradiction of §5.9.
 
 ([Schröer, arXiv v3](https://arxiv.org/pdf/2004.07025v3), §7 Proposition7.1 and proof, pp20–21.)
 
-*Needs:* §4.0; §4.5; §5.0; SchemeAndStackFoundations SF.5 intersection/adjunction;
+*Needs:* §4.0; §4.5; §5.0; SchemeAndStackFoundations Layer 5 intersection/adjunction;
 ComplexComparisonPartII §§C3.2d.2–C3.2d.4, Picard representability and obstruction.
 
 ### 5.3 geometric fiber root-basis comparison
@@ -9774,6 +9774,95 @@ point s=0. Use the locally minimal equations and the resolved-fibre comparison o
 
 *Needs:* §6.1; §2.3; EllipticCurves Layer 4.
 
+### 6.4 Enriques' ruledness theorem and the first étale Betti number
+
+Let `S` be a smooth projective integral surface over an algebraically closed field `k` of
+any characteristic. Prove that if `H⁰(S, ω_S^{⊗m}) = 0` for every `m > 0`, then `S` is
+birational over `k` to `C × ℙ¹` for a smooth projective connected curve `C/k`
+(Liedtke, Theorem 4.4). For such a ruling, prove `dim_{ℚ_ℓ} H¹_et(S, ℚ_ℓ) = 2g(C)`
+for every prime `ℓ ≠ char(k)`.
+
+Contract exceptional curves of the first kind by EllipticKTheory §6.5. The Picard number
+decreases at each contraction. The canonical divisor and pushforward formulas of §4.0
+preserve the plurigenera: for a point blowup with exceptional curve `E`, sections of
+`𝒪(mE)` descend to regular functions away from the centre, then extend across the centre
+by normality. On the resulting minimal model, use the following cases.
+
+- For nef `K` with `K² > 0`, surface Riemann–Roch and Serre duality give
+  `H⁰(mK) ≠ 0` for sufficiently large `m`. For nef `K` with `K² = 0`, use the
+  canonical-type divisor argument of Mumford, Part I, §§2–3: either a positive
+  canonical power is trivial or the multiples of a canonical-type divisor give
+  a genus-one pencil. In the latter case apply the canonical bundle formula of
+  §4.1 and the plurigenus calculation in Bombieri–Mumford, Part II, Theorem 1 and
+  §2 to get a nonzero plurigenus, including for wild fibres. These steps form the
+  nef nonvanishing part of the proof.
+- For non-nef `K`, follow Mumford, Part I, §1, Steps I–VII. Adjunction and
+  minimality give an ample `H` with `K · H < 0`. For `K² > 0`, Noether's
+  formula and the Betti number calculation of Step II give irregularity zero,
+  and §6.1 applies. Use the Kummer sequence to compute the first Betti number
+  from the connected Picard variety described below. For `K² ≤ 0`, take the
+  last nonempty systems `|nH + mK|` for fixed large `n`. The intersection and
+  Riemann–Roch estimates in Step III give complete systems of arbitrarily
+  large dimension with empty adjoint system. Apply the Picard restriction and
+  component arguments below for Steps IV–V. Step VI uses the double-point
+  count and the dimension bound from the Jacobians of the normalised
+  components to obtain moving smooth rational curves. Step VII gives a
+  genus-zero fibration, using a pencil in irregularity zero and the Stein
+  factorisation of the Albanese map in positive irregularity. Tsen's theorem
+  splits the smooth genus-zero generic fibre. For the use of very general
+  points in Step VI, work over an uncountable algebraically closed extension,
+  then spread out the smooth projective base curve and both inverse birational
+  maps and specialise over the original algebraically closed field.
+
+For the Picard arguments, use the Picard scheme of any proper scheme over a field
+(AlgebraicModuliForArithmeticGeometryPartII §2.1). Its tangent space at the identity
+is `H¹(𝒪)`, with restriction on tangent spaces induced by restriction of
+structure sheaves (Kleiman, Theorem 5.11). Line-bundle deformations are unobstructed
+when `H²(𝒪) = 0`. This holds for the surface by the vanishing of the first
+plurigenus and Serre duality, and for effective divisors by their dimension.
+The smooth surface has projective `Pic⁰` by Kleiman, Theorem 5.4, so this group
+is an abelian variety. Its dual is the Albanese target. Choose a base point on
+the surface to rigidify the universal line bundle and restrict that bundle to
+points of the surface to obtain the Albanese morphism.
+
+For an effective divisor `D` with `|K + D| = ∅`, the adjoint system of each
+effective subdivisor `B ≤ D` is also empty. Serre duality gives
+`H²(𝒪_S(−B)) = 0`, so `H¹(𝒪_S) → H¹(𝒪_B)` is surjective. Thus the
+restriction homomorphism on the smooth identity components is smooth at the
+identity, with open image, and is surjective by connectedness. Its proper
+source makes `Pic⁰_B` an abelian variety, even when `B` is reducible or
+nonreduced. For `B = D_red`, apply the normalisation sequence for units via
+the conductor and §1.8: residue units on branches, modulo the units at their
+image points and component rescalings, give the torus of cycles in the
+incidence graph. The kernel of restriction to the normalisation is affine,
+with the remaining local factors unipotent. Hence properness forces smooth
+components and a forest of incidences (Bosch–Lütkebohmert–Raynaud §9.2,
+Propositions 9–10 and Corollaries 11–12). Surjectivity onto the Jacobians of
+the normalised components bounds their total genus by `h¹(𝒪_S)`. If
+`2E ≤ D` for a component `E`, the square-zero units sequence for
+`E ⊂ 2E` identifies the kernel of `Pic⁰_{2E} → Pic⁰_E` with the vector group
+on `H¹(E, 𝒪_E(−E))`. It must vanish by properness, giving the repeated-component
+constraint of Step V by curve Riemann–Roch.
+
+Compute the first étale Betti number on `C × ℙ¹` by Künneth. Duality gives one-dimensional
+`H⁰_et(C)` and `H²_et(C)`, and the Euler characteristic is `2 − 2g(C)` by the tangent
+degree. The point-blowup decomposition and common resolution identify degree-one
+cohomology on the two smooth projective surfaces.
+
+**Checks.**
+
+- For an elliptic curve `E`, the ruled surface `E × ℙ¹` has `b₁ = 2` for every
+  prime `ℓ` invertible in `k`, including in characteristic two.
+
+*Needs:* §§1.8, 4.0, 4.1, 4.16 and 6.1 (conductor patching, point blowups, canonical bundle formula, quasi-elliptic
+fibres and Castelnuovo–Zariski); EllipticKTheory §6.5 (contraction); SchemeAndStackFoundations
+§§0.6, 0.9, 2.11, 2.16, 2.20, 3.2, 4.3–4.6, 4.9, 5.9–5.10 (extension, spreading out, Kummer,
+Tsen, duality, curve Riemann–Roch, deformation of line bundles, Stein factorisation and surface intersection
+theory); AlgebraicModuliForArithmeticGeometryPartII §2.1 (proper-scheme Picard
+representability); JacobianChallenge §§D.1, D.4, E.3–E.4 (rigidified Picard functor,
+universal line bundle and abelian duality); EtaleCohomologyFoundations
+§§F.4.5, F.5–F.7 (Künneth, duality, Euler characteristics and blowup cohomology).
+
 ### Examples
 
 Models 12, 13 and 14 have resolved rational-fibre sums 15+4+6=25, 17+4+4=25 and 15+4+6=25.
@@ -9785,6 +9874,10 @@ The factor t²+t+1 in models 2 and 14 gives two conjugate geometric I₁ fibres.
 Layers 2–5 for global equations, resolved fibres and Picard constancy; the Hodge-degree-one rationality
 argument of §6.1; EllipticCurves Layer 4 and the geometric-resolution comparison of §2.3;
 StableReduction Layers 2, 4 and 5; AlgebraicModuliForArithmeticGeometry Layer 7 §7.3 cohomological flatness.
+For §6.4 use §§1.8, 4.0–4.1 and 4.16, EllipticKTheory §6.5,
+SchemeAndStackFoundations, AlgebraicModuliForArithmeticGeometryPartII §2.1,
+JacobianChallenge §§D.1, D.4, E.3–E.4 and EtaleCohomologyFoundations §§F.4.5, F.5–F.7
+as specified there.
 
 ## Layer 7: admissible equivalence and classification
 
@@ -10281,6 +10374,12 @@ field, including an elliptic curve and PGL₂ (Lang (1956), Theorem 1 and coroll
 its Lang surjectivity statement has the affine carrier `FiniteTypeCommHopfAlgCat`, and it has no compiled PGL₂ carrier.
 The Jacobian application of §2.15 and the PGL₂ application of §2.16 consume the prose target.
 
+EllipticKTheory §6.5 supplies the contraction of exceptional curves of the first kind
+for §6.4. AlgebraicModuliForArithmeticGeometryPartII §2.1 supplies Picard schemes
+for proper schemes over a field, including the reducible and nonreduced divisors.
+JacobianChallenge §§D.1, D.4, E.3–E.4 supply the universal rigidified line bundle for
+the surface and abelian duality for its Albanese.
+
 EtaleCohomologyFoundations §§F.0.3, F.2.1–F.2.7, F.3–F.7 and F.10.1–F.10.5 (including F.10.2b)
 supplies finite-coefficient cohomology, adic realization, finiteness, duality, purity/Gysin and cycle
 classes, projective bundles, blowups, geometric Frobenius, Tate twists and perfect-complex traces.
@@ -10322,15 +10421,24 @@ and the twisted semistable completion are mathematical targets and refinements o
 - Alexander Grothendieck and Jean Dieudonné, *Éléments de géométrie algébrique IV₄*, Publications
   Mathématiques de l’IHÉS 32 (1967), Theorem 18.5.11(c), pp. 130–132. [Published
   edition](https://www.numdam.org/item/PMIHES_1967__32__5_0/).
+- David Mumford, *Enriques' classification of surfaces in char p: I*, in Global Analysis (1969),
+  325–339. §1, Steps I–VII, and §§2–3. [Author scan](https://www.dam.brown.edu/people/mumford/alg_geom/papers/1969b--EnrClass-I-NC.pdf).
 - Enrico Bombieri and David Mumford, *Enriques’ classification of surfaces in char. p, II*, in Complex
-  Analysis and Algebraic Geometry (1977), 23–42. §1, Theorem 2 and Proposition 4, pp. 27–30; §2, pp. 31–33; §3
+  Analysis and Algebraic Geometry (1977), 23–42. Theorem 1; §1, Theorem 2 and Proposition 4, pp. 27–30;
+  §2, pp. 31–33; §3
   quotient construction, pp. 34–37. [Author
   scan](https://www.dam.brown.edu/people/mumford/alg_geom/papers/1976d--EnrClass-II-NC.pdf).
 - Serge Lang, *Algebraic groups over finite fields*, American Journal of Mathematics 78 (1956), 555–563,
   Theorems 1–2, pp. 556–558. Used through ReductiveGroupsPartII's general theorem.
   [JSTOR](https://www.jstor.org/stable/2372673).
-- Christian Liedtke, *Algebraic Surfaces in Positive Characteristic*, arXiv:0912.4291v4, §4.5, Theorem 4.6,
+- Christian Liedtke, *Algebraic Surfaces in Positive Characteristic*, arXiv:0912.4291v4, §4.5, Theorems 4.4 and 4.6,
   printed p. 21. [Versioned author survey](https://arxiv.org/pdf/0912.4291v4).
+- Steven L. Kleiman, *The Picard scheme*, in Fundamental Algebraic Geometry, Math. Surveys Monogr. 123
+  (2005). Theorems 5.4 and 5.11, pp. 37–38 and 42 in the
+  [versioned preprint](https://arxiv.org/pdf/math/0504020v1).
+- Siegfried Bosch, Werner Lütkebohmert and Michel Raynaud, *Néron Models*, Ergebnisse der Mathematik
+  21 (1990). §9.2, Propositions 9–10 and Corollaries 11–12, pp. 248–250.
+  [Book](https://doi.org/10.1007/978-3-642-51438-8).
 - François Cossec, Igor Dolgachev and Christian Liedtke, *Enriques Surfaces I*, author manuscript dated 19
   April 2024, Theorem 4.1.3 and the following genus-one specialization, pp. 361–362; Proposition 4.3.1 and
   Theorem 4.3.3, pp. 381–383; Corollary 4.3.22, p. 393; Lemma 4.4.1 and proof, pp. 394–396. These locators are

@@ -251,7 +251,7 @@ left-module formula. The Checks below test the pinned reduction.
 - M₂(k) reduces to k; its semisimple quotient is not reduced, since E₁₂²=0 with E₁₂≠0.
 - k×k is basic with two simple classes, and the zero algebra has the empty projective family.
 
-*Needs:* SemisimpleAlgebras Layers 1.5–2; native idempotent decomposition, covers, injective
+*Needs:* SemisimpleAlgebras §1.3 and Layer 2; native idempotent decomposition, covers, injective
 envelopes and copresentations, basicness, the corner Morita equivalence and basic Morita
 reduction, finite-length decomposition and Mathlib Morita equivalence.
 
@@ -325,7 +325,7 @@ an admissible arrow-ideal relation and a relation in the radical of the unquotie
 
 ### Dependencies
 
-Layer 2; SemisimpleAlgebras Layers 1.5–2; native covers, primitive idempotents and admissibility.
+Layer 2; SemisimpleAlgebras §1.3 and Layer 2; native covers, primitive idempotents and admissibility.
 Layer 3 does not use Layer 4, and Layer 4 does not use the matrix identity of §3.3.
 
 ## Layer 4: Euler forms, Ext and reflections

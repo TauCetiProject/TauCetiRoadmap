@@ -1703,7 +1703,10 @@ forces it.
   dual (§§1.1, 1.5, 1.6, 2.1, 2.3), applied in a Euclidean model of its mixed space reached by a
   continuous real linear equivalence.
 - [Lattice packings and perfect forms](../LatticePackingsAndPerfectForms/README.md) consumes Layer 1
-  (Poisson summation and dual covolumes) and Layer 7 (§7.3 with §7.4).
+  (Poisson summation and dual covolumes) and Layer 7 (§7.3 with §7.4); its theta series with
+  harmonic coefficients at every level (its §§5.8–5.10) consume §§1.1, 2.1, 2.3, 2.4, 2.5, 2.7, 3.1,
+  3.3, 4.1–4.3, 6.1, 6.3, 6.5, 6.6 and 7.1–7.5, applied to the coordinate lattice of a positive
+  definite Gram matrix.
 - [Quaternion arithmetic](../QuaternionArithmetic/README.md) consumes Layer 7.
 - [Hypergeometric motives](../HypergeometricMotives/README.md) consumes the Kronecker symbol and
   character of §2.8.

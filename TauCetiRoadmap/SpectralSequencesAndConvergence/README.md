@@ -1888,7 +1888,7 @@ part of this roadmap.
 - `CategoryTheory.Functor.towerDifference`, `CategoryTheory.Functor.towerDifference_naturality`,
   `CategoryTheory.Functor.isLimitConeOfTowerDifference`,
   `CategoryTheory.Functor.IsProZero.isIso_towerDifference`
-  (`TauCeti/CategoryTheory/Preadditive/TowerDifference.lean`): the map `1 − s` in a preadditive
+  (`TauCeti/CategoryTheory/Preadditive/Tower/Difference.lean`): the map `1 − s` in a preadditive
   category with the product; its kernel is the limit; for a pro-zero tower it is an isomorphism
   without any exactness hypothesis.
 - `TauCeti.IsReplete`, `TauCeti.IsReplete.epi_π_app`, `TauCeti.IsReplete.countableAB4Star`,

@@ -1094,7 +1094,7 @@ assembly. *Needs:* FrobeniusRestrictedRieszSums §0.1, 2.1, 2.4, 2.7; ClassField
 `isPrincipal_map_hilbertClassField`, `count_relDiscr_eq_finsum_abelianConductor_exponent`); GlobalNumberFields (Completed)
 Layer 2 (the ray-class exact sequence and the class-number formula); NumberFieldArithmetic §6.4 (Completed; the bound
 `v_P(𝔡) ≤ e_P − 1 + v_P(e_P)`) and NumberFieldArithmetic §4.2 (the tower formula); Mathlib `NumberField.exists_ideal_in_class_of_norm_le`;
-ComplexMultiplicationAndExplicitReciprocity §§3.2, 4.3; ShimuraVarieties §5.9; ImaginaryQuadraticClassNumber H3.1;
+ComplexMultiplicationAndExplicitReciprocity §§3.2, 4.3; ShimuraVarieties §5.9; ImaginaryQuadraticClassNumber §3.1;
 EllipticCurves Layer 4; SlopesOfHermitianVectorBundles §3.5.
 
 ### 2.6a Enlarging the field of places
@@ -2010,8 +2010,8 @@ the API, follow from [FormalProof], `Formalism/LocalToGlobal/KernelLattices/ThDi
 
 Let `ω_ξ` be the Weil representation of step `j` with the splitting characters
 `(μ_j(ξ), μ_j(ξ))`: the representation `ω_{ψ, μ_j(ξ), μ_j(ξ)}` of ThetaLiftsForDefiniteUnitaryGroups §2.5(f) for the pair of 3.2,
-the one characterised by the five properties of ThetaKernelsForUnitaryDualPairs §4.4a (among them continuity of the orbit maps
-`(g, h) ↦ ω(g, h)φ` into `L²` for the adelic topology, and, at a place split in `E`, the law `r·μ̃_j(ξ)(det g)^{−1}μ̃_j(ξ)(det h)`,
+the one characterised by the five properties of ThetaKernelsForUnitaryDualPairs §4.4a (among them continuity, the theta function
+of `ω(g, h)φ` depending continuously on `(g, h)` at every point, and, at a place split in `E`, the law `r·μ̃_j(ξ)(det g)^{−1}μ̃_j(ξ)(det h)`,
 `r > 0`, of the functional `φ ↦ φ(0)` of the type-II model, `det g` taken on `X_{j−1}`; 2.2a(a)). Let `φ⁰` be the vector of norm one
 fixed by the Heisenberg translations of the standard lattice `Â` (3.2) and killed by the annihilation operators at the real
 places (the vacuum), and `n_Â` the scalar with `φ_Â ⊗ (archimedean vacuum) = n_Â·φ⁰`. The *reading* of a finite vector is the

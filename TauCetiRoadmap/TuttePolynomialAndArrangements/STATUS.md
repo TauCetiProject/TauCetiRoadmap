@@ -1,0 +1,42 @@
+<!--tauceti-status:v1 {"roadmap":"TuttePolynomialAndArrangements","to_sha":"aa5dd2c1ea44a2807f18a11e6cd3bf0d4290318c","ts":"2026-12-28T10:20:19Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"only the worked checks of 1.1: the Tutte polynomials of U(1,3), U(2,3), U(2,4) and K4","state":"partial"},{"id":"Layer 2","remaining":"only the worked checks: χ and broken-circuit counts for U(2,4) and the four-cycle","state":"partial"},{"id":"Layer 3","remaining":"restriction and deletion–restriction (3.1–3.2), regions and Zaslavsky (3.3), general position, geometric lattice, finite field method, braid and Shi (3.4–3.8)","state":"partial"},{"id":"Layer 4","remaining":"the graphic arrangement (4.3) and Stanley's acyclic-orientation count (4.4)","state":"partial"}],"readme_sha":"43fb42ae116f3d62e9aef8b46c1142dcc24bbed29eac67b7ccb4a3445a606644","roadmap":"TuttePolynomialAndArrangements","to_sha":"aa5dd2c1ea44a2807f18a11e6cd3bf0d4290318c"}-->
+# Status: TuttePolynomialAndArrangements
+
+This file documents the status of the TuttePolynomialAndArrangements roadmap up until `aa5dd2c` (2026-12-28T10:20:19Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Every theorem of Layers 1 and 2 is proved, including universality and the broken circuit theorem, and only their worked checks are missing. Layer 4 has colourings and nowhere-zero flows but not the graphic arrangement or acyclic orientations. Layer 3 has its basic definitions and Whitney's formula, and nothing from restriction onward.
+
+### Named results
+
+- **Brylawski's universality theorem**: every Tutte–Grothendieck invariant on the matroids of a finite type is an explicit subset sum built from the rank function, with no division by the weights ([`Matroid.eq_sum_of_tutteGrothendieck`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/TuttePolynomial.html#Matroid.eq_sum_of_tutteGrothendieck)). It rests on deletion–contraction for `T_M` ([`Matroid.tuttePolynomial_eq_delete_add_contract`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/TuttePolynomial.html#Matroid.tuttePolynomial_eq_delete_add_contract)). Duality is also proved ([`Matroid.tuttePolynomial_dual`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/TuttePolynomial.html#Matroid.tuttePolynomial_dual)).
+- **Whitney's broken circuit theorem**: for a finite matroid on a linearly ordered type, `χ_M` is the alternating sum over the sets containing no broken circuit ([`Matroid.characteristicPolynomial_eq_sum_noBrokenCircuit`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/CharacteristicPolynomial/BrokenCircuit.html#Matroid.characteristicPolynomial_eq_sum_noBrokenCircuit)). Its coefficients therefore count those sets by size ([`Matroid.neg_one_pow_mul_coeff_characteristicPolynomial`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/CharacteristicPolynomial/BrokenCircuit.html#Matroid.neg_one_pow_mul_coeff_characteristicPolynomial)).
+- **Nowhere-zero flows as a Tutte evaluation**: for `k ≥ 1`, a finite simple graph has `(−1)^(m + c − n) T_M(0, 1 − k)` nowhere-zero `ℤ/k`-flows ([`Matroid.IsGraphicMatroid.natCard_isNowhereZeroFlow_zmod`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Flow/Tutte.html#Matroid.IsGraphicMatroid.natCard_isNowhereZeroFlow_zmod)). A general version holds for every finite abelian group, and with it Tutte's theorem that the count depends only on the order of the group ([`SimpleGraph.natCard_isNowhereZeroFlow_congr`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Flow/NowhereZero.html#SimpleGraph.natCard_isNowhereZeroFlow_congr)).
+- **The chromatic polynomial as a Tutte evaluation**: `P_G(q) = (−1)^(n − c) q^c T_M(1 − q, 0)` for the cycle matroid `M` ([`Matroid.IsGraphicMatroid.chromaticPolynomial_eq_tuttePolynomial`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Coloring/ChromaticPolynomial/Tutte.html#Matroid.IsGraphicMatroid.chromaticPolynomial_eq_tuttePolynomial)). Equivalently, `P_G = q^c χ_M` ([`Matroid.IsGraphicMatroid.chromaticPolynomial_eq_characteristicPolynomial`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Coloring/ChromaticPolynomial/Tutte.html#Matroid.IsGraphicMatroid.chromaticPolynomial_eq_characteristicPolynomial)).
+- **Whitney's formula for arrangements**: the Möbius-defined characteristic polynomial of an arrangement is `∑_B (−1)^|B| q^(dim ∩B)`, summed over the subfamilies with a common point ([`TauCeti.Arrangement.charPoly_eq_sum`](https://taucetiproject.org/docs/TauCeti/Combinatorics/HyperplaneArrangement/Whitney.html#TauCeti.Arrangement.charPoly_eq_sum)).
+
+### Notable definitions and infrastructure
+
+- **The cycle matroid of a simple graph** ([`SimpleGraph.cycleMatroid`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/Graphic.html#SimpleGraph.cycleMatroid)), whose independent sets are the forests, with rank formula `r(A) + c(A) = n`. Every Tutte evaluation for graphs goes through it.
+- **Hyperplane arrangements and their intersection poset** ([`TauCeti.Arrangement`](https://taucetiproject.org/docs/TauCeti/Combinatorics/HyperplaneArrangement/Basic.html#TauCeti.Arrangement), [`TauCeti.Arrangement.IntersectionPoset`](https://taucetiproject.org/docs/TauCeti/Combinatorics/HyperplaneArrangement/Basic.html#TauCeti.Arrangement.IntersectionPoset)). The poset has its locally finite order, and its Möbius function from the whole space is computed as a subset sum ([`TauCeti.Arrangement.mu_space_eq_sum`](https://taucetiproject.org/docs/TauCeti/Combinatorics/HyperplaneArrangement/Whitney.html#TauCeti.Arrangement.mu_space_eq_sum)). This is the base for deletion–restriction and Zaslavsky's theorem.
+- **The group of flows** ([`SimpleGraph.flowGroup`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Flow/Basic.html#SimpleGraph.flowGroup)), with values in any abelian group, of order `|Γ|^(m + c − n)` and identified with the zero-divergence cochains on darts. The flow count is proved through it, by inclusion–exclusion.
+
+### Roadmap coverage
+
+**Layers 1 and 2** are partial only in their worked checks. Milestones 1.1–1.5, 2.1 and 2.2 are all proved. The index does not contain the Tutte polynomials of `U_(1,3)`, `U_(2,3)`, `U_(2,4)` and `K₄`, nor the characteristic polynomials and broken-circuit counts of `U_(2,4)` and the four-cycle.
+
+**Layer 3** is partial. Parts of 3.1 are done: arrangements, flats, the intersection poset, the characteristic polynomial and deletion. Its complement, rank, restriction, base change and regions are not. In 3.2, Whitney's formula and the repeated-hyperplane case of deletion are proved, but not deletion–restriction itself. 3.3–3.8 are untouched: Zaslavsky, general position, the geometric lattice, the finite field method, and the braid and Shi arrangements.
+
+**Layer 4** is partial. 4.1, 4.2 and 4.5 are done. The graphic arrangement (4.3) and Stanley's count of acyclic orientations (4.4) are open.
+
+## The frontier
+
+- **The graphic arrangement (4.3)**: define `graphicArrangement G` and prove that its characteristic polynomial is `P_G`. Whitney's formula and the subset expansion of `P_G` are both in place, so what remains is showing that the flat of an edge set is the space of functions constant on its components.
+- **Restriction and deletion–restriction (3.1, 3.2)**: define `Arrangement.restrict` with its order isomorphism onto the flats inside `H`, then prove `χ_A = χ_(A∖i₀) − χ_(A^(i₀))`. The deletion half is ready, since [`TauCeti.Arrangement.charPoly_delete_eq_sum`](https://taucetiproject.org/docs/TauCeti/Combinatorics/HyperplaneArrangement/Delete.html#TauCeti.Arrangement.charPoly_delete_eq_sum) already isolates the subfamilies avoiding `i₀`.
+- **Regions and Zaslavsky's theorem (3.3)**: define the complement, regions and relatively bounded regions over `ℝ`, then prove the region recurrences. It needs restriction, and it is the prerequisite for the acyclic-orientation count (4.4).
+- **The worked checks of Layers 1 and 2**: the uniform-matroid, `K₄` and four-cycle computations. They need no new theory.
+- **The finite field method and the named arrangements (3.4–3.8)**: nothing has begun. The braid and Shi arrangements depend on the geometric-lattice section 3.5 and on the reduction mod `p` of 3.6.

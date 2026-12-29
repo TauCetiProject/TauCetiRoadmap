@@ -1,7 +1,7 @@
 import Mathlib
 import TauCeti.AlgebraicGeometry.AbelianVariety.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.ProjModel
-import TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny
+import TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny.Basic
 
 /-!
 # Néron models and semistable abelian varieties: headline target signatures

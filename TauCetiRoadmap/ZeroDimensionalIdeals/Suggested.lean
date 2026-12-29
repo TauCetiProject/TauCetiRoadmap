@@ -107,6 +107,17 @@ theorem signature_traceFormOf {σ : Type*} (I : Ideal (MvPolynomial σ ℝ))
         {a ∈ zeroLocus ℝ I | eval a h < 0}.ncard := by
   sorry
 
+/-- 3.3 Over a real closed field, the signature of the trace pairing weighted by
+`h` counts algebra maps with positive evaluation minus those with negative evaluation. -/
+theorem sigPos_sub_sigNeg_traceForm_compl₂_lmul {R A : Type*}
+    [Field R] [LinearOrder R] [IsStrictOrderedRing R] [IsRealClosed R]
+    [CommRing A] [Algebra R A] [Module.Finite R A] (h : A) :
+    let q := LinearMap.BilinMap.toQuadraticMap
+      ((Algebra.traceForm R A).compl₂ (Algebra.lmul R A h))
+    (sigPos q : ℤ) - sigNeg q =
+      (Nat.card {φ : A →ₐ[R] R // 0 < φ h} : ℤ) - Nat.card {φ : A →ₐ[R] R // φ h < 0} := by
+  sorry
+
 /-! ## Layer 4: the radical -/
 
 /-- 4.1 The radical criterion: over a perfect field, a zero-dimensional ideal is radical exactly

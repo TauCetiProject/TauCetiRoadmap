@@ -1344,7 +1344,7 @@ proof of Proposition 3.2(3), p. 7, through the Abhyankar inequality
 `trdeg F − trdeg κ ≥ dim_ℚ(Γ/Γ_k ⊗ ℚ)`). If the valuation is nontrivial on `k`, then `char F = 0`, the
 residue field of `k` is algebraic over a finite field, and the extra `+1` gives the drop; if it is
 trivial on `k`, the rational rank of `Γ` is positive. *Needs:* Mathlib `Algebra.trdeg`,
-`algebraicClosure`, `ValuationSubring`; `LocalFieldsRamificationPartII` §GF.5 (composed valuations and
+`algebraicClosure`, `ValuationSubring`; `LocalFieldsRamificationPartII` Layer 5 (composed valuations and
 the Abhyankar inequality).
 
 - `kroneckerDimension` is invariant under algebraic extensions;
@@ -1513,7 +1513,7 @@ henselization of `k′` at a finite place has the same absolute Galois group as 
 `ClassicalAdicEtaleCohomology` §11.2 gives `cd₂(E′k′_v) ≤ cd₂(k′_v) + t`. The printed argument bounds
 `cd₂(E′)` first, which is infinite when `E′` is formally real; the local compositum is bounded directly.
 *Needs:* `ClassFieldTheory` Layer 6; `ClassicalAdicEtaleCohomology` §11.2; `LocalFieldsRamificationPartII`
-§§GF.1, GF.4; `ProfiniteCohomology` Layer 11; 3.1; 5.7.
+Layers 1 and 4; `ProfiniteCohomology` Layer 11; 3.1; 5.7.
 
 **Checks.**
 
@@ -1546,7 +1546,7 @@ different from `0` (Theorem 1.5(b), proved from the weight results by induction 
 filtration), by Poitou–Tate duality and local Tate duality applied to the finite modules `A[ℓⁿ]` and a
 limit over `n` (Jannsen, proof of Theorem 1.5, p. 16); the same step uses Tate's isomorphism
 `H³(k₁, A) ≅ ⊕_{v real} H³(k_{1,v}, A)` for torsion `A` (p. 21). *Needs:*
-`AdicCoefficientsAndComparisonsPartII` §PA.6.9; `ArithmeticGaloisDuality` §§R02.4.2, R02.4.3, R02.4.5 and
+`AdicCoefficientsAndComparisonsPartII` §6.9; `ArithmeticGaloisDuality` §§R02.4.2, R02.4.3, R02.4.5 and
 R02.4.6 (local Tate duality, Poitou–Tate for number fields and function fields, all-place kernels); `DeligneWeightsAndPurity`
 §§7.12 and 7.15 (weights of `H^i` over finite fields and purity for proper smooth varieties);
 `MotivesAndAlgebraicCycles` §0.5b (Gersten and coniveau complexes, through which the Kato complexes are
@@ -1670,7 +1670,7 @@ into `F_ŵ^h`. (Dittmann–Pop take the stronger `E = F(η)` from Kuhlmann–Nov
 elements; the openness needs only the inclusion.) *Needs:* Tau Ceti `TauCeti.ValuationSpectrum`,
 `TauCeti.ValuationSpectrum.patchTopology`, `TauCeti.ValuationSpectrum.isClopen_patchTopology_basicOpen`;
 Mathlib `Algebra.IsEtaleAt.exists_isStandardEtale`, `StandardEtalePair`; `AdicSpaces` Layer 1;
-`LocalFieldsRamificationPartII` §GF.1; `SchemeAndStackFoundations` §0.12.
+`LocalFieldsRamificationPartII` Layer 1; `SchemeAndStackFoundations` §0.12.
 
 **Checks.**
 
@@ -1694,7 +1694,7 @@ the embedding locus of `E` (7.1) is a neighbourhood of `w` on which the vector t
 sentence calls this a neighbourhood of the quadratic form; it is a neighbourhood of the valuation `w` in
 `Val_F` (Dittmann–Pop, p. 11). *Needs:* 7.1, 0.2; Mathlib `QuadraticMap.Anisotropic`, `HenselianLocalRing`,
 `ValuativeRel.ofValuation`; Tau Ceti `TauCeti.ValuationSpectrum.comap`,
-`TauCeti.ValuationSpectrum.patchTopology`; `LocalFieldsRamificationPartII` §GF.1.
+`TauCeti.ValuationSpectrum.patchTopology`; `LocalFieldsRamificationPartII` Layer 1.
 
 **Checks.**
 

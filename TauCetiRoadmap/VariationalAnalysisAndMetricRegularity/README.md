@@ -1037,7 +1037,7 @@ Every result that is not listed in a layer belongs to the
 ### From Tau Ceti
 
 - **Conjugate** (`TauCeti/Analysis/Convex/Conjugate.lean`): `TauCeti.fenchelConjugate`.
-- **Subdifferential** (`TauCeti/Analysis/Convex/Subdifferential.lean`): `TauCeti.subdifferential`.
+- **Subdifferential** (`TauCeti/Analysis/Convex/Subdifferential/Basic.lean`): `TauCeti.subdifferential`.
 - **Ekeland** (`TauCeti/Topology/MetricSpace/Ekeland.lean`):
   `LowerSemicontinuous.exists_add_mul_dist_le_and_lt_add_mul_dist`.
 - **Γ-convergence** (`TauCeti/Topology/Semicontinuity/GammaConvergence.lean`): the sequential

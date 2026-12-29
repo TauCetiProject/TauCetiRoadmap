@@ -13,9 +13,10 @@ Tau Ceti's adic spaces and Frobenius orbit space do not supply these realization
 
 - Cohomological criteria for acyclicity (README §0.4): lacks the coherent geometric Fargues–Fontaine curve, its modified bundles and slope cohomology.
 - Generation of the de Rham lattice (README §0.6): lacks the geometric positive semistable period ring and its de Rham embedding with Frobenius and monodromy.
-- Period-valued Hom from an eigenspace (README §0.7): lacks the sympathetic-algebra VS category and compatible semistable period functors.
+- Period-valued Hom from an eigenspace (README §0.7): lacks compatible semistable period functors (the sympathetic-algebra VS category is the pinned Tau Ceti's `TauCeti.SympatheticVectorSpace`, in `TauCeti/Analysis/Normed/Algebra/Sympathetic/VectorSpace.lean`).
 - Period-valued Hom from an acyclic kernel (README §0.8): lacks the C-lattice filtered module and natural VS period-Hom carriers.
 - Period reconstruction modulo a power of t (README §0.9): lacks the bounded period kernel and natural VS Hom into truncated de Rham period functors.
+- Arithmetic period-valued Hom from an acyclic module (README §0.10): lacks the semistable period ring with its Galois action and filtered (φ,N,G_K)-modules over K.
 - Twist invariance and the surjectivity reduction (README §1.4): lacks the analytic filtered cohomology square in the strict derived left heart.
 - The simplified Stein and affinoid diagram (README §1.5): lacks smooth dagger Stein and affinoid spaces with analytic pro-étale, HK and differential-form cohomology.
 - Bicartesian diagrams for proper, Stein and affinoid spaces (README §1.6): lacks the analytic fundamental square on actual proper, dagger Stein and affinoid cohomology.

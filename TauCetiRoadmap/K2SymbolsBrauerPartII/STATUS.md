@@ -1,0 +1,39 @@
+<!--tauceti-status:v1 {"roadmap":"K2SymbolsBrauerPartII","to_sha":"42c232351753f8efa24db70069ad189c0c6b22a0","ts":"2026-12-24T19:58:16Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"the field étale/Galois bridge with restriction and transfer (§1.1), the all-weight bases τ_{ζ,j} (§1.2), and residues ∂h=−κ∂ᴹ at DVRs (§1.6)","state":"partial"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","remaining":"the adic Tate symbol and coefficient diagram (§5.0a), then torsion, Picard and finite Chern comparisons","state":"untouched"}],"readme_sha":"2a771ff39da0218af58c2c631a0cc01814899fdf0c105555934cf19e067fc9df","roadmap":"K2SymbolsBrauerPartII","to_sha":"42c232351753f8efa24db70069ad189c0c6b22a0"}-->
+# Status: K2SymbolsBrauerPartII
+
+This file documents the status of the K2SymbolsBrauerPartII roadmap up until `42c2323` (2026-12-24T19:58:16Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layers 2, 3 and 4 are done: the cyclic symbol algebra and its Brauer class, the local norm-residue and Hilbert dictionaries with the signed invariant formula and its Q₇ cubic witness, and all-place reciprocity on K₂ over number fields. Layer 1 is partial. β_ζ is now identified with the Galois symbol h, but the all-weight bases, the residues and the étale/Galois bridge are missing. Layer 5 has not begun.
+
+### Named results
+
+- **Reciprocity on K₂** — over a number field containing the n-th roots of unity, every x in K₂ has finitely many nontrivial local factors, and their product over all places is 1 ([`finprod_normResidueHomAt_eq_one`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/NormResidueSymbol/SymbolGroup.html#TauCeti.GlobalNumberFields.finprod_normResidueHomAt_eq_one)). The Brauer form is the [sum formula for local invariants](https://taucetiproject.org/docs/TauCeti/NumberTheory/ClassFieldTheory/Global/Brauer/PlaceInvariant.html#TauCeti.ClassFieldTheory.finsum_invAt_eq_zero), and the two forms are linked placewise by the [signed invariant formula at a place](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/NormResidueSymbol/Invariant.html#TauCeti.GlobalNumberFields.coe_normResidueHomAt_eq_zpow_neg_iff).
+- **The Brauer symbol is the contracted Galois symbol** — on K₂, β_ζ is h followed by the root contraction μₙ^{⊗2}≅μₙ and the Kummer map into Br K ([`brauerSymbol_eq_h2MuTensorToBr_galoisSymbol`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ClassFieldTheory/Brauer/Kummer/GaloisSymbol.html#TauCeti.ClassFieldTheory.brauerSymbol_eq_h2MuTensorToBr_galoisSymbol)). As a consequence, β_ζ and h have the same kernel.
+- **The signed invariant formula** — over a nonarchimedean local field, the norm-residue map on K₂ sends x to ζ^{-k}, where k/n is the invariant of β_ζ(x) ([`normResidueHom_eq_zpow_neg_of_invMap_brauerSymbol`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LocalField/NormResidueSymbol/Invariant.html#TauCeti.SymbolGroup.normResidueHom_eq_zpow_neg_of_invMap_brauerSymbol)). Over Q₇ with ζ≡2 mod 7 the [symbol (3,7) is ζ⁻¹](https://taucetiproject.org/docs/TauCeti/NumberTheory/LocalField/WorkedExamples/Padic/CubicSymbol.html#TauCeti.Padic.normResidueSymbol_padic_seven_three_seven) while (7,3) is ζ, which makes the sign visible.
+- **The algebra class is the Brauer symbol** — the Brauer class of the cyclic algebra (a,b)_ζ is the contracted ordered Kummer cup β_ζ(a,b) ([`brauerGroupEquivBr_brauerClass`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ClassFieldTheory/Brauer/Kummer/SymbolAlgebra.html#TauCeti.ClassFieldTheory.brauerGroupEquivBr_brauerClass)). Hence (a,b)_ζ [splits exactly when (a)⌣(b) vanishes](https://taucetiproject.org/docs/TauCeti/NumberTheory/ClassFieldTheory/Brauer/Kummer/GaloisSymbol.html#TauCeti.ClassFieldTheory.brauerClass_eq_one_iff_cup_kummerMapCanonical_eq_zero).
+- **The matrix-corner theorem** — if an m-th root of a has degree d and s=m/d, then A_ζ(a,b) is the s×s matrix algebra over A_{ζ^s}(α^d,b) ([`symbolAlgebra_matrix_corner`](https://taucetiproject.org/docs/TauCeti/Algebra/SymbolAlgebra/Radical.html#TauCeti.symbolAlgebra_matrix_corner)).
+
+### Notable definitions and infrastructure
+
+- **The local factor at a place** ([`normResidueHomAt`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/NormResidueSymbol/SymbolGroup.html#TauCeti.GlobalNumberFields.normResidueHomAt)) gives a homomorphism K₂(K)→μₙ(K) at each place, with all values in one global root group. At finite places it is the local norm-residue map read through the completion. At real places with n=2 it is the [real sign homomorphism](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/NormResidueSymbol/SymbolGroup.html#TauCeti.GlobalNumberFields.intUnitsMulEquivRootsOfUnityTwo_signHom_map), and it is trivial at complex places.
+- **The local invariant at a place** ([`invAt`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ClassFieldTheory/Global/Brauer/PlaceInvariant.html#TauCeti.ClassFieldTheory.invAt)) packages the finite and archimedean invariants of a global Brauer class as one ℚ/ℤ-valued family. This is what lets the sum formula be applied to β_ζ(x).
+- **The map H²(G_K, μₙ^{⊗2})→Br K of a root** ([`h2MuTensorToBr`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ClassFieldTheory/Brauer/Kummer/GaloisSymbol.html#TauCeti.ClassFieldTheory.h2MuTensorToBr)) is injective, with image the n-torsion. Through it, questions about the Galois symbol become questions about Brauer classes.
+
+### Roadmap coverage
+
+- **Layers 2, 3 and 4 are done.** Layer 3's last two pieces are both in the library. The real Hilbert comparison is the [real conic formula](https://taucetiproject.org/docs/TauCeti/NumberTheory/HilbertSymbol/SymbolGroup.html#TauCeti.SymbolGroup.signHom_real_symbol_eq_conicSymbol), which comes with uniqueness, and the Q₇ cubic witness is the result above. In Layer 4, the local factors (§4.1), finite support with equal supports (§4.2), the product law and the Brauer sum (§4.3) are proved. The product/sum equivalence is stated over arbitrary finite sets of places.
+- **Layer 1 is partial.** The contraction (§1.3), β_ζ (§1.4) and root change with naturality (§1.5) are done. Of §1.1, the dictionary sending {a,b} to the explicit Kummer cup [holds in the continuous Galois model](https://taucetiproject.org/docs/TauCeti/FieldTheory/GaloisCohomology/GaloisSymbol.html#TauCeti.galoisSymbol_degreeTwoEquiv_symm_symbol_eq_explicitCup11). The field étale/Galois bridge with its restriction and transfer squares was not found. Neither were the all-weight bases τ_{ζ,j} (§1.2) or the residues (§1.6).
+- **Layer 5 is untouched.** A search found no adic Tate symbol, no K₂-torsion or Picard theorem, and no finite Chern comparison.
+
+## The frontier
+
+- **The residue formula (§1.6)**: construct the Galois residue H²(F,ℤ/m(2))→H¹(k,μ_m) at an arbitrary DVR, compare it with the purity boundary, and prove ∂h=−κ_m∂ᴹ. This needs the purity identification of LefschetzPencilsAndVanishingCycles §0.10.
+- **The field étale/Galois bridge (§1.1)**: transport the continuous-model dictionary across the field étale/Galois equivalence, with compatibility under coefficient triangles, restriction and transfer. Layer 5's comparisons consume this.
+- **Primitive-root bases in all weights (§1.2)**: the trivializations τ_{ζ,j}:ℤ/m≃ℤ/m(j) for every integer j, with tensor coherence and the evaluation pairing in negative weights.
+- **The adic Tate symbol (§5.0a)**: the first step of Layer 5 is the symbol K₂(F)→H²(F,ℤ_ℓ(2)) with its coefficient diagram. The global torsion theorems and the Picard sequence come after it.

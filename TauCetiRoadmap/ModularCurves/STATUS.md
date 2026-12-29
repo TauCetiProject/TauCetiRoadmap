@@ -1,38 +1,77 @@
-<!--tauceti-status:v1 {"roadmap":"ModularCurves","to_sha":"b2350004c40546f72a9ed4f47921b94b9517174e","ts":"2026-11-19T18:22:01+11:00"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"polarised and group-object descent, spreading out; Cartier duality glued over a non-affine base; the relative Grassmannian; strictly henselian rings","state":"partial"},{"id":"Layer 1","remaining":"1.3 pole sheaves; ampleness of O(3[0]) and elliptic descent in 1.5","state":"partial"},{"id":"Layer 2","remaining":"2.2 quotients E/C; Picard duality in 2.4; 2.5 Cartier-Nishi duality and Weil pairing; 2.6","state":"partial"},{"id":"Layer 3","remaining":"naive Gamma0(N); 3.4 Weierstrass presentation; descent of the universal curve and Legendre steps of KM 4.7.0","state":"partial"},{"id":"Layer 4","remaining":"balanced Gamma1(N) and the Gamma0(N) comparison; relative representability of balanced Gamma1(N)","state":"partial"},{"id":"Layer 5","remaining":"5.2 representability of Y_full(N) and its determinant; 5.3 beyond the algebraic reduction","state":"partial"},{"id":"Layer 6","remaining":"quotient problems, coarse moduli schemes, the curves Y_H and the coarse j-line","state":"partial"},{"id":"Layer 7","remaining":"everything beyond the E[p^n] tower and relative Frobenius","state":"partial"},{"id":"Layer 8","remaining":"everything beyond the formal engine KM 5.3.4","state":"partial"},{"id":"Layer 9","remaining":"everything beyond finiteness of generator schemes over an affine base","state":"partial"},{"id":"Layer 10","state":"untouched"}],"readme_sha":"dcfae63ea74b4e08abb8721762ea0e8faa8677c47a830a8e617fee4f957c541d","roadmap":"ModularCurves","to_sha":"b2350004c40546f72a9ed4f47921b94b9517174e"}-->
+<!--tauceti-status:v1 {"roadmap":"ModularCurves","to_sha":"14737300615988e4a23e528695ecfb9b40c5c189","ts":"2026-12-28T18:21:26Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"properness of the Hopf-ideal locus and Cartier duality over non-affine bases; 0.10 over non-affine bases","state":"partial"},{"id":"Layer 1","remaining":"1.3 presentation and pole sheaves over a general base (only local / Noetherian affine now); 1.5 relative ampleness of O(3[0])","state":"partial"},{"id":"Layer 2","remaining":"Picard duality in 2.4; 2.5 Cartier-Nishi duality and Weil pairing over a base; 2.6","state":"partial"},{"id":"Layer 3","remaining":"3.4 Weierstrass presentation of the moduli groupoid; Gamma0(N) carrier identified with the cyclic locus of 0.7","state":"partial"},{"id":"Layer 4","remaining":"balanced Gamma1(N), its comparison and relative representability","state":"partial"},{"id":"Layer 5","remaining":"5.1a quotient-isogeny equivalence and diamond comparison; det_N and fixed-pairing fibres in 5.2; 5.3","state":"partial"},{"id":"Layer 6","remaining":"general affine quotients, Remark 7.1.4; 6.2 items 2, 5, 6, 8; KM 8.1.2, 8.1.6; 6.4 applications (Y_H, coarse base change away from the level)","state":"partial"},{"id":"Layer 7","remaining":"PD-5 and PD-6(b); 7.2, 7.4, 7.5","state":"partial"},{"id":"Layer 8","remaining":"everything beyond KM 5.3.4, Reg. 4A for Gamma(N) and Gamma1(N), and KM 7.5.2-7.5.3","state":"partial"},{"id":"Layer 9","remaining":"[N-Isog], the cyclicity theorem and integral [Gamma0(N)]; only generator-scheme finiteness and the good-level rank are in","state":"partial"},{"id":"Layer 10","state":"untouched"}],"readme_sha":"87856e9d7cbbb6a498046cbc56e250b274a243aef1d5f0771d09507a9bddbd94","roadmap":"ModularCurves","to_sha":"14737300615988e4a23e528695ecfb9b40c5c189"}-->
 # Status: ModularCurves
 
-This file documents the status of the ModularCurves roadmap up until `b235000` (2026-11-19T18:22:01+11:00). There may have been subsequent updates.
+This file documents the status of the ModularCurves roadmap up until `1473730` (2026-12-28T18:21:26Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** The first fine modular curve is done: `Y₁(N)` for `N ≥ 4` with `N` invertible, together with the naive–Drinfeld comparison and KM 2.5.1. KM 4.7.0 lacks only its final descent step. Layers 0–9 are partial. Quotients of elliptic curves, Picard and Cartier–Nishi duality, the Weil pairing, coarse moduli schemes and almost everything at a prime are still missing. Layer 10 has not begun.
+**At a glance.** These are proved:
+
+- KM 4.7.0: rigid problems are representable.
+- KM 8.1.1: coarse moduli schemes exist.
+- KM 8.2.1: the coarse `j`-line, over `ℤ` and over any ring.
+- The smoothness of finite quotients of curves.
+
+Where `N` is invertible there are fine curves `Y₁(N)`, `Y_μ(N)` and `Y_full(N)`. Layers 0–9 are partial; missing are the dualities over a base, balanced `[Γ₁(N)]`, normality and base change of coarse schemes, and most of the deformation theory at a prime. Layer 10 has not begun.
 
 ### Named results
 
-- **`Y₁(N)` as a fine moduli scheme** — for `N ≥ 4` invertible on `B`, the naive `[Γ₁(N)]` problem is [represented](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/ModularCurve/YOne.html#TauCeti.AlgebraicGeometry.ModuliProblem.gammaOneNaiveRepresentableBy) by a scheme [smooth over `B`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/ModularCurve/YOne.html#TauCeti.AlgebraicGeometry.EllObj.smooth_yOne_structureMap), which also [represents the Drinfeld problem](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/ModularCurve/Comparison.html#TauCeti.AlgebraicGeometry.ModuliProblem.gammaOneRepresentableBy).
-- **Pointed morphisms are homomorphisms (KM 2.5.1)** — over any base, a morphism of elliptic curves that carries zero to zero [underlies a unique homomorphism](https://taucetiproject.github.io/TauCeti/docs/TauCeti/AlgebraicGeometry/EllipticCurve/Scheme/Geom/Hom/Pointed.html#TauCeti.AlgebraicGeometry.EllipticCurveGeom.existsUnique_hom_of_mapsZero). The proof uses a relative rigidity lemma rather than Picard duality.
-- **The naive–Drinfeld comparison (KM §3.7)** — where `N` is invertible, Drinfeld and naive full level structures [coincide](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/ModularCurve/Comparison.html#TauCeti.AlgebraicGeometry.ModuliProblem.gammaIsoGammaNaive) `GL₂(ℤ/Nℤ)`-equivariantly, so `[Γ(N)]` is [étale over `Ell`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/ModularCurve/Comparison.html#TauCeti.AlgebraicGeometry.ModuliProblem.hasProperty_etale_gammaRelRepData).
-- **The factorisation dual** — every isogeny `f` of constant degree `n` has a [dual](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/GroupScheme/Isogeny/FactorisationDual.html#TauCeti.GroupScheme.factorisationDual) whose composites with `f` are `[n]`, constructed without the quotient `E/ker f`.
-- **Uniqueness of henselisations (Stacks 08HT)** — two henselisations of a ring at the same field-valued point are identified by a [unique compatible isomorphism](https://taucetiproject.org/docs/TauCeti/RingTheory/IsHenselization.html#TauCeti.IsHenselization.bijective_of_comp_eq), and the strict henselisation [is one](https://taucetiproject.org/docs/TauCeti/RingTheory/StrictHenselization/IsHenselization.html#TauCeti.StrictHenselization.isHenselization).
+- **The coarse `j`-line (KM 8.2.1).** The coarse moduli scheme of `[Γ(1)]` [is `Spec ℤ[j]`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/ModularCurve/CoarseModuli/JLine.html#TauCeti.AlgebraicGeometry.ModuliProblem.exists_coarseModuliData_gamma_one), with the `j`-invariant as classifying map. Over every ring `R` it [is the affine line over `R`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/ModularCurve/CoarseModuli/JLine.html#TauCeti.AlgebraicGeometry.ModuliProblem.exists_coarseModuliData_gamma_one_of_ring).
+- **Smoothness of finite quotients of curves (KM, Notes Added in Proof).** For a finite group acting on a smooth affine relative curve over a locally Noetherian base with regular local rings, [the quotient is a smooth relative curve](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Quotient/FiniteGroup/Glued/Smooth.html#TauCeti.AlgebraicGeometry.smoothOfRelativeDimension_one_of_isCategoricalQuotient), and no invertibility of the group order is needed.
+- **Katz–Mazur Theorem 4.7.0.** A moduli problem on `Ell/B` that is relatively representable, affine and rigid [is representable](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/ModularCurve/Rigidifier/Representability.html#TauCeti.AlgebraicGeometry.ModuliProblem.IsRigid.exists_isAffineHom_representableBy) by an elliptic curve over a scheme affine over `B`.
+- **Coarse moduli schemes (KM 8.1.1, 8.1.5, 8.2.2).** [Coarse moduli data exist](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/ModularCurve/CoarseModuli/Glue.html#TauCeti.AlgebraicGeometry.ModuliProblem.exists_coarseModuliData). For a finite group acting on an affine problem they satisfy [`M(𝒫)/H ≅ M(𝒫/H)`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/ModularCurve/CoarseModuli/KatzMazurQuotient.html#TauCeti.AlgebraicGeometry.ModuliProblem.KatzMazurQuotientData.coarseQuotientIso), and they are [finite over the `j`-line](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/ModularCurve/CoarseModuli/FiniteOverJLine.html#TauCeti.AlgebraicGeometry.CoarseModuliData.isFinite_toJLine).
+- **The fine curves.** Let `N` be invertible. For `N ≥ 4`, `[Γ₁(N)]` is [represented](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/ModularCurve/YOne/Basic.html#TauCeti.AlgebraicGeometry.ModuliProblem.gammaOneNaiveRepresentableBy) by `Y₁(N)`, and multiplicative level by [`Y_μ(N)`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/ModularCurve/YMu.html#TauCeti.AlgebraicGeometry.ModuliProblem.exists_representableBy_multiplicativeLevel). For `N ≥ 3`, naive full level is [represented](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/ModularCurve/YFull.html#TauCeti.AlgebraicGeometry.ModuliProblem.exists_representableBy_gammaNaive) by `Y_full(N)`. All three curves are affine and smooth of relative dimension one.
 
 ### Notable definitions and infrastructure
 
-- **The rigidified quotient of KM 4.7.0** — for a rigid problem with affine rigidified moduli scheme, the quotient by the scheme of two rigidifications [is the fppf quotient sheaf](https://taucetiproject.github.io/TauCeti/docs/TauCeti/AlgebraicGeometry/ModularCurve/Rigidifier/Quotient.html#TauCeti.AlgebraicGeometry.ModuliProblem.RelRepData.isColimitFppfYonedaDoubleQuotientCofork), with finite flat projection. Only descending the universal curve stands between this and representability.
-- **Effective fpqc descent** — schemes [affine over the cover](https://taucetiproject.github.io/TauCeti/docs/TauCeti/AlgebraicGeometry/Descent/Fpqc.html#TauCeti.DescentDatum.exists_isAffineHom_baseChange_hom_isIso_of_quasiCompact) (Stacks 0245), closed subschemes and finite locally free schemes descend along any flat, surjective, quasi-compact morphism.
-- **Quotients by finite groups** — SGA 3 V 4.1 holds in the affine case, and a free finite group action with an invariant affine cover has a glued [quotient `X/G`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Quotient/FiniteGroup/Glued/Basic.html#TauCeti.InvariantQuotient.quotient) representing the fppf quotient.
+- **Katz–Mazur quotients.** There are quotients by [free actions](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/ModularCurve/KatzMazurQuotient/Free.html#TauCeti.AlgebraicGeometry.ModuliProblem.katzMazurQuotientDataOfFree), which give `[Γ(N)]/H` for every `H ≤ GL₂(ℤ/Nℤ)`. A finite étale problem also has an [fppf quotient by any finite group](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/ModularCurve/KatzMazurQuotient/FiniteEtale.html#TauCeti.AlgebraicGeometry.ModuliProblem.RelRepData.fppfQuotient).
+- **Noether's finiteness theorem for schemes.** For a finite group acting on a scheme locally of finite type over a locally Noetherian base, [the quotient is again locally of finite type](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Quotient/FiniteGroup/Glued/OverBase.html#TauCeti.InvariantQuotient.locallyOfFiniteType_desc).
 
 ### Roadmap coverage
 
-**Layer 0 is partial.** The quotients of 0.3 are in place. 0.5 has Stacks 0245, finite locally free schemes and closed subschemes over any base. In 0.2, finite locally free commutative group schemes over `Spec R` are now identified with the affine ones, but Cartier duality has not been glued over a non-affine base. 0.9 now recognises henselisations, but the strictly henselian class and separable closure of the residue field of `R^{sh}` are not in the source. Still missing are descent of polarised curves and group objects, spreading out, and the relative Grassmannian. **Layers 1 and 2 are partial.** The group law of 1.4 and `𝒪_S ≅ π_*𝒪_E` of 1.5 are in place, but 1.3 has no pole sheaves. 2.1 and 2.3 are done and 2.4 has KM 2.5.1, but 2.2, the rest of 2.4, 2.5 and 2.6 are untouched. **Layers 3–6 are partial.** Layer 3 lacks naive `[Γ₀(N)]`, the Weierstrass presentation and the descent and Legendre steps of KM 4.7.0. Layer 4 lacks the balanced and `[Γ₀(N)]` comparisons. Layer 5 lacks `Y_full(N)`. Layer 6 has the `j`-map and the Legendre and level-three rings, but no coarse moduli scheme. **Layers 7–9 have isolated inputs**: the `E[pⁿ]` tower and relative Frobenius, the formal engine KM 5.3.4, and finiteness of generator schemes over an affine base. **Layer 10 is untouched.**
+**Layers 0–2 are partial.**
+
+- Layer 0: the Hopf-ideal locus and its universal subgroup commute with arbitrary base change. Its properness, Cartier duality and §0.10 are proved only over affine bases.
+- Layer 1: the presentation theorem of §1.3 holds over Noetherian local rings, and its pole-sheaf theorems over Noetherian affine bases. The presentation over a general base and the ampleness of `𝒪_E(3[0])` (§1.5) are missing.
+- Layer 2: Picard duality, §2.5 over a base and §2.6 are missing.
+
+**Layers 3–5 are partial.** Missing are:
+
+- §3.4, and the identification of the `[Γ₀(N)]` carrier with the cyclic locus of §0.7;
+- balanced `[Γ₁(N)]`;
+- in Layer 5, the quotient-isogeny equivalence and diamond comparison of §5.1a, the determinant map of §5.2, and §5.3.
+
+**Layer 6 is partial.**
+
+- Done: §6.5 in full, including KM 8.2.2; KM 8.1.1 and 8.1.5; items 1, 3, 4 and 7 of §6.2; and §6.4's quotient-smoothness theorem.
+- Missing: quotients of general affine problems, Remark 7.1.4, items 2, 5, 6 and 8 of §6.2, KM 8.1.2 and 8.1.6, and §6.4's two applications (`Y_H` and coarse base change away from the level).
+
+**Layer 7 is partial.** It has:
+
+- `E[p^∞]`, Frobenius and Verschiebung;
+- the supersingular bound;
+- the connected–étale sequence (PD-2);
+- PD-4, which says that on a supersingular curve the finite subgroups of order `pⁿ` are the Frobenius kernels.
+
+PD-5, PD-6(b), §7.2, §7.4 and §7.5 are missing.
+
+**Layers 8–9 are partial.** They have:
+
+- KM 5.3.4 and KM 7.5.2–7.5.3;
+- Reg. 4A for `[Γ(N)]` and `[Γ₁(N)]`;
+- finiteness of generator schemes over affine bases;
+- the rank of `[Γ₀(N)]` after inverting `N`.
+
+**Layer 10 is untouched.**
 
 ## The frontier
 
-- **KM 4.7.0 and `Y_full(N)`.** Descend the universal elliptic curve along the rigidified quotient and prove the universal property. Gluing over `ℤ[1/6]` also needs the Legendre rigidifier, and the descent needs the polarised descent of 1.5.
-- **Polarised descent (0.5, 1.5).** Affine descent is general. What remains is to descend projective curves with a relatively ample line bundle, then the group law, subgroups and level structures.
-- **Cartier duality over a general base (0.2).** The [affine identification](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/GroupScheme/FiniteFlat/Affine.html#TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.affineEquivalence) is in place. Glue the affine dualities along base change, then prove biduality, rank and `(ℤ/Nℤ)ᴰ ≅ μ_N`.
-- **Pole sheaves and the Weierstrass presentation (1.3, 3.4).** Construct `𝒪_E(n[0])` with `π_*` locally free of rank `n`, then prove the presentation theorem.
-- **Quotients `E/C` and the dualities (2.2, 2.4–2.6).** Picard duality, Cartier–Nishi duality and the Weil pairing are untouched. Layer 5.3 and the determinant refinements need the pairing.
+- **The curves `Y_H` (§6.4).** The smoothness theorem is in. It still has to be applied to `Y₁(N)` with its diamond action, and `Y₁(N)/H` identified with `M([Γ₁(N)]/H)` by KM 8.1.5.
+- **Coarse base change away from the level (§6.4).** This means `M(𝒫⊗R') ≅ M(𝒫)⊗R'` for `𝒫 = [Γ(N)]/H` over `ℤ[1/N]`. It needs Remark 7.1.4.
+- **The rest of KM 8.1.** Normality (KM 8.1.2) and base change of coarse moduli schemes (KM 8.1.6) are not stated.
+- **Balanced `[Γ₁(N)]`.** No definition was found. Its absence blocks Layer 4.4 and items 2, 5 and 6 of §6.2.
+- **The dualities.** Picard duality, Cartier–Nishi duality and the Weil pairing over a base have not begun. They block `W_N : Y₁(N) ≅ Y_μ(N)` in §5.1a and the determinant map of §5.2.

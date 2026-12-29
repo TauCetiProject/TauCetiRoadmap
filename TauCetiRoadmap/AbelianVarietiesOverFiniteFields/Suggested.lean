@@ -56,12 +56,12 @@ variable (Λ : Subalgebra ℤ E)
 /-- `README.md`, Layer 8, 8.1: an order of `E` is a `ℤ`-subalgebra that is a full `ℚ`-lattice
 (ClassicalArithmeticCompletion §7.4's `IntegralOrder.IsOrder`, spelled out). -/
 def IsOrder (Λ : Subalgebra ℤ E) : Prop :=
-  Submodule.IsLattice ℚ (Subalgebra.toSubmodule Λ)
+  Submodule.IsFullLattice ℚ (Subalgebra.toSubmodule Λ)
 
 /-- `README.md`, Layer 8, 8.2: a fractional `Λ`-ideal is a `Λ`-submodule of `E` that is a full
 `ℚ`-lattice. -/
 def IsFractionalIdeal (I : Submodule Λ E) : Prop :=
-  Submodule.IsLattice ℚ (I.restrictScalars ℤ)
+  Submodule.IsFullLattice ℚ (I.restrictScalars ℤ)
 
 /-- `README.md`, Layer 8, 8.2: the colon ideal `(I : J) = {x | x J ⊆ I}`. -/
 def colon (I J : Submodule Λ E) : Submodule Λ E where

@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import TauCeti.Geometry.Euclidean.Volume.OrthogonalGroup
-public import TauCeti.LinearAlgebra.OrthogonalGroup
+public import TauCeti.LinearAlgebra.Matrix.OrthogonalGroup.Basic
 public import TauCeti.Geometry.Euclidean.Volume.Parallel
 public import TauCeti.Analysis.BoundedVariation.ParallelVolume
 public import TauCeti.Probability.Distributions.Uniform.Sphere.Basic
@@ -23,7 +23,7 @@ The conventions of the README are used throughout. The ambient space is `Eucl d`
 hypotheses, and nonemptiness is a separate hypothesis, so that intersections, which may be
 empty, need no case split; Mathlib's `ConvexBody` carries the Hausdorff metric. Functionals are
 defined on all sets. Rotations are orthogonal matrices acting through Tau Ceti's
-`TauCeti.orthogonalGroupToLinearIsometryEquiv`, and the rotation-invariant probability is Tau
+`Matrix.UnitaryGroup.toLinearIsometryEquiv`, and the rotation-invariant probability is Tau
 Ceti's Euclidean Haar measure `TauCeti.orthogonalGroupMeasure` divided by its mass. Affine
 `k`-flats are parametrized as `ϑ (L₀ + y)` with `L₀` the span of the first `k` coordinate vectors,
 `ϑ` a rotation and `y` a point of the complementary coordinates, so that the invariant measure
@@ -391,7 +391,7 @@ variable {d : ℕ}
 
 /-- 4.1: the rotation of `ℝ^d` given by an orthogonal matrix. -/
 def rot (g : Matrix.orthogonalGroup (Fin d) ℝ) : Eucl d ≃ₗᵢ[ℝ] Eucl d :=
-  TauCeti.orthogonalGroupToLinearIsometryEquiv g
+  Matrix.UnitaryGroup.toLinearIsometryEquiv g
 
 /-- 4.1: the **rotation-invariant probability** on the orthogonal group, Tau Ceti's Euclidean
 Haar measure divided by its total mass. -/

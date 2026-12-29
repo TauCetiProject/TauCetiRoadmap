@@ -1,0 +1,37 @@
+<!--tauceti-status:v1 {"roadmap":"BallsIntoBinsAndTwoChoices","to_sha":"4cab27443e99d25fbc06aed4485251807c6ffd71","ts":"2026-12-24T13:59:13Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"the lower half of the log n / log log n law (2.3): maxLoad \u003e (1 − ε) log n / log log n with probability → 1","state":"partial"},{"id":"Layer 3","remaining":"the Erdős–Rényi limit tendsto_forall_le_load for r ≥ 2; the coupon collector case r = 1 is proved","state":"partial"},{"id":"Layer 4","remaining":"the upper and lower bounds of Azar, Broder, Karlin and Upfal (4.3, 4.4)","state":"partial"}],"readme_sha":"1306ade1b33e70f1bdcb22a955b3f744d822c6e4682c414a0b90803daa33e4d4","roadmap":"BallsIntoBinsAndTwoChoices","to_sha":"4cab27443e99d25fbc06aed4485251807c6ffd71"}-->
+# Status: BallsIntoBinsAndTwoChoices
+
+This file documents the status of the BallsIntoBinsAndTwoChoices roadmap up until `4cab274` (2026-12-24T13:59:13Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 1 is done, as are the combinatorial half of Layer 4 (majorization and the optimality of greedy rules) and Layer 2 except for the lower half of the `log n / log log n` law. Layer 3 has the coupon collector's case `r = 1` of the Erdős–Rényi limit but not the general `r`. Neither two-choice load bound of Azar, Broder, Karlin and Upfal has begun.
+
+### Named results
+
+- **Greedy allocation is optimal (Azar–Broder–Karlin–Upfal)**: for any numbers of balls, bins and choices, every greedy rule and every online rule, the largest load exceeds `k` with no larger probability under the greedy rule ([`greedy_maxLoad_tail_le`](https://taucetiproject.org/docs/TauCeti/Probability/BallsIntoBins/Greedy.html#TauCeti.Probability.greedy_maxLoad_tail_le)). The proof couples offer sequences so that the greedy loads stay weakly majorized.
+- **The coupon collector's limit law (Erdős–Rényi, `r = 1`)**: if `N(n) = n log n + x n + o(n)`, the probability that `N(n)` uniform balls hit all `n` bins tends to `exp(−e^(−x))` ([`tendsto_uniformOn_real_surjective`](https://taucetiproject.org/docs/TauCeti/Probability/BallsIntoBins/Covering.html#Real.tendsto_uniformOn_real_surjective)).
+- **The one-choice largest load is at most `(1 + ε) log n / log log n`**: for every `ε > 0`, the probability that some bin among `n` receives at least that many of `n` balls tends to zero ([`tendsto_maxLoad_log_div_log_log_upper`](https://taucetiproject.org/docs/TauCeti/Probability/BallsIntoBins/UpperThreshold.html#TauCeti.Probability.tendsto_maxLoad_log_div_log_log_upper)). It follows from the finite upper tail of 2.2 ([`uniformOn_real_le_maxLoad_le`](https://taucetiproject.org/docs/TauCeti/Probability/BallsIntoBins/Tails.html#TauCeti.Probability.uniformOn_real_le_maxLoad_le)), whose lower-tail companion is also proved ([`uniformOn_real_maxLoad_lt_le`](https://taucetiproject.org/docs/TauCeti/Probability/BallsIntoBins/Tails.html#TauCeti.Probability.uniformOn_real_maxLoad_lt_le)).
+- **Poissonization of the one-choice loads**: for `m ≥ 1` balls, any nonnegative function of the load vector has expectation at most `e √m` times its expectation under independent Poisson loads of mean `m/n` ([`lintegral_load_le_poisson`](https://taucetiproject.org/docs/TauCeti/Probability/BallsIntoBins/Poissonization.html#TauCeti.Probability.lintegral_load_le_poisson)). The same comparison is also stated for probabilities of load events.
+- **Chernoff bounds for the binomial law**: if `N p ≤ m ≤ t` then `P(Bin(N, p) ≥ t) ≤ (m/t)^t e^(t − m)`, and symmetrically for the lower tail ([`binomial_real_ge_le_rpow_mul_exp`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Binomial/Chernoff.html#TauCeti.Probability.binomial_real_ge_le_rpow_mul_exp), [`binomial_real_le_le_rpow_mul_exp`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Binomial/Chernoff.html#TauCeti.Probability.binomial_real_le_le_rpow_mul_exp)). The specialisations that Layer 4 will use are included.
+
+### Notable definitions and infrastructure
+
+- **Adapted indicators are dominated by a binomial law**: the count of indicators that each depend only on the draws so far, and are true for at most (or at least) a proportion `p` of the current draw, has binomially dominated tails ([`card_card_filter_ge_le_binomial_of_adapted`](https://taucetiproject.org/docs/TauCeti/Probability/Concentration/AdaptedDomination.html#Finset.card_card_filter_ge_le_binomial_of_adapted)). Together with the Chernoff bounds it is everything that 4.3 and 4.4 need from Layer 1.
+- **Online allocation rules**: [`AllocationRule`](https://taucetiproject.org/docs/TauCeti/Probability/BallsIntoBins/Greedy.html#TauCeti.Probability.AllocationRule), with [`allocLoads`](https://taucetiproject.org/docs/TauCeti/Probability/BallsIntoBins/Greedy.html#TauCeti.Probability.allocLoads) and [`IsGreedy`](https://taucetiproject.org/docs/TauCeti/Probability/BallsIntoBins/Greedy.html#TauCeti.Probability.IsGreedy), fix the `d`-choice model. The bounds of 4.3 and 4.4 will be stated in terms of these definitions.
+- **Inclusion–exclusion for covering every bin**: the exact probability `∑ (−1)^k C(n, k) (1 − k/n)^N` that `N` balls hit all `n` bins ([`uniformOn_real_surjective`](https://taucetiproject.org/docs/TauCeti/Probability/BallsIntoBins/Covering.html#TauCeti.Probability.uniformOn_real_surjective)), built on counting surjections. It is the starting point of the coupon collector's limit.
+
+### Roadmap coverage
+
+Layer 1 (1.1, 1.2) is done. Layer 2 is partial: Poissonization (2.1) and both finite tail bounds (2.2) are proved, but only the upper half of the `log n / log log n` law (2.3) is. Layer 3 is partial: the case `r = 1` of the Erdős–Rényi limit is proved, the general `r` is not. Layer 4 is partial: majorization (4.1) and the optimality of greedy rules (4.2) are done, while a search of the library finds nothing for the upper and lower bounds of Azar, Broder, Karlin and Upfal (4.3, 4.4).
+
+## The frontier
+
+- **The lower half of the `log n / log log n` law (2.3)**: show that the largest load exceeds `(1 − ε) log n / log log n` with probability tending to `1`. Then combine it with the proved upper half into `tendsto_maxLoad_log_div_log_log`. The input, the lower tail of 2.2 with `m = n`, is already proved, so only the asymptotic estimate of the route remains.
+- **The upper bound of Azar, Broder, Karlin and Upfal (4.3)**: `greedy_maxLoad_upper`, the `log log n / log d + C` threshold with failure probability `C (log n)^d / n`. All of its prerequisites (1.1, 1.2) are in place.
+- **The lower bound of Azar, Broder, Karlin and Upfal (4.4)**: `greedy_maxLoad_lower`, by the windowed induction of the route. It also needs only 1.1 and 1.2. Combined with 4.2, it then applies to every online rule.
+- **The Erdős–Rényi limit for `r ≥ 2` (3.1)**: `tendsto_forall_le_load`, in which each bin receives at least `r` balls and the limit is `exp(−e^(−x)/(r − 1)!)`. The exact formula behind the case `r = 1` does not carry over. The route instead needs the Bonferroni brackets, which are available in the library ([`le_sum_powerset_filter_card_le_two_mul`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/Bonferroni.html#Finset.le_sum_powerset_filter_card_le_two_mul)), together with the estimate that no bin holds at most `r − 2` balls.

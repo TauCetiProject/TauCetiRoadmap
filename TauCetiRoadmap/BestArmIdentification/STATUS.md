@@ -1,0 +1,36 @@
+<!--tauceti-status:v1 {"roadmap":"BestArmIdentification","to_sha":"a95df791fb4503b05fe4d06415952ec2dc2634cf","ts":"2026-12-25T13:38:48Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"only gaussianBandit of 1.1 (MultiArmedBandits 4.2), needed by 5.2; the rest of 1.1, 1.2 and the uniform-allocation bound 1.3 are proved","state":"partial"},{"id":"Layer 2","remaining":"complexityH2, the phase-by-phase bound 2.1 and the even-split bound 2.2","state":"untouched"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","remaining":"the error bound P(gap \u003e ε) ≤ δ of median elimination; plays per phase and the schedule-length count are proved","state":"partial"},{"id":"Layer 5","remaining":"the fixed-budget change of measure 5.1 and the Gaussian lower bound 5.2; their divergence suppliers are present","state":"untouched"}],"readme_sha":"14bbbeea74507e5ad8544f82eb60456c004c32371a043439e2a0740f9a143e71","roadmap":"BestArmIdentification","to_sha":"a95df791fb4503b05fe4d06415952ec2dc2634cf"}-->
+# Status: BestArmIdentification
+
+This file documents the status of the BestArmIdentification roadmap up until `a95df79` (2026-12-25T13:38:48Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 3, the deterministic guarantee of successive halving, is done. Layer 1 now has its first probabilistic error bound, for uniform allocation, alongside the halving schedules; only the Gaussian bandit of its model is missing. Median elimination has its round count but not its error bound. Sequential halving and the lower bounds have not begun.
+
+### Named results
+
+- **The error bound for uniform allocation** — if a `c`-sub-Gaussian bandit has every arm played `m` times and an arm with the largest sum of rewards is named, the probability of error is at most the sum of `exp(−m Δ²/(4c))` over the suboptimal arms, with any tie-breaking. ([`measureReal_gap_pos_le_of_isUniformAllocation`](https://taucetiproject.org/docs/TauCeti/Probability/Bandit/UniformAllocation.html#TauCeti.Bandit.measureReal_gap_pos_le_of_isUniformAllocation))
+- **The guarantee of successive halving** — when loss sequences converge to their limits at the rate of an antitone envelope tending to `0`, a budget above an explicit threshold leaves only arms whose limits are within `ε/2` of arm `0`'s. It holds with any tie-breaking and arms in any order, using the strict inverse and the `⌈m/2⌉` rule that repair the source. ([`limit_sub_le_of_isSuccessiveHalving`](https://taucetiproject.org/docs/TauCeti/Statistics/Learning/SuccessiveHalving.html#TauCeti.limit_sub_le_of_isSuccessiveHalving))
+- **Exact play counts under sequential halving** — under any Markov environment, a policy following the halving schedule plays every survivor exactly `T ℓ` times in phase `ℓ`, almost surely and for all phases and arms at once. Both the sequential-halving bounds and median elimination's error bound start from this. ([`ae_phaseCount_eq`](https://taucetiproject.org/docs/TauCeti/Probability/Bandit/SequentialHalving.html#TauCeti.Bandit.IsSequentialHalving.ae_phaseCount_eq))
+- **The length of median elimination** — with `L` phases on at most `2^L` arms and `δ ≤ 1`, the schedule ends by round `(256c·2^L/ε²)(9 log(3/δ) + 81 log 2) + 2·2^L`. The source gives this count only in `O` form. ([`phaseStart_medianEliminationPlays_le`](https://taucetiproject.org/docs/TauCeti/Probability/Bandit/MedianElimination.html#TauCeti.Bandit.phaseStart_medianEliminationPlays_le))
+
+### Notable definitions and infrastructure
+
+- **The two sampling conditions** — [`IsUniformAllocation`](https://taucetiproject.org/docs/TauCeti/Probability/Bandit/UniformAllocation.html#TauCeti.Bandit.IsUniformAllocation) and [`IsSequentialHalving`](https://taucetiproject.org/docs/TauCeti/Probability/Bandit/SequentialHalving.html#TauCeti.Bandit.IsSequentialHalving) constrain a policy and a recommendation rather than fix an algorithm, so each bound holds for every tie-breaking rule. Each comes with an almost-sure exact play count, which turns comparisons of sums into comparisons of empirical means.
+- **Halving sizes and phase boundaries** — [`halvingSize`](https://taucetiproject.org/docs/TauCeti/Probability/Bandit/HalvingSchedule.html#TauCeti.Bandit.halvingSize) (`⌈k/2^ℓ⌉`) and [`phaseStart`](https://taucetiproject.org/docs/TauCeti/Probability/Bandit/HalvingSchedule.html#TauCeti.Bandit.phaseStart) fix the round at which each phase begins. Every count in sequential halving and median elimination is built on their bounds.
+- **The strict envelope inverse** — [`envelopeInv`](https://taucetiproject.org/docs/TauCeti/Statistics/Learning/SuccessiveHalving.html#TauCeti.envelopeInv) is the first index at which the envelope drops strictly below `y`. The strict inequality is what lets the successive-halving guarantee survive arbitrary tie-breaking.
+
+### Roadmap coverage
+
+Layer 3 is done. Layer 1 is done except for one definition. The bandit model of 1.1 is present ([`Policy`](https://taucetiproject.org/docs/TauCeti/Probability/Bandit/Policy.html#TauCeti.Bandit.Policy), [`banditLaw`](https://taucetiproject.org/docs/TauCeti/Probability/Bandit/Stochastic.html#TauCeti.Bandit.banditLaw), `PlaysIn`, `rewardKernel`, `prefixSum`), but no `gaussianBandit` appears in the tree. The halving schedules of 1.2 and the uniform-allocation bound of 1.3 are proved. Layer 4 is partial: the plays per phase and the bound on the schedule's length are proved, but the error bound `P(gap > ε) ≤ δ` is not. Layer 2 is untouched: neither `complexityH2` nor either sequential-halving bound is present. Layer 5 is untouched, although its suppliers are now in the tree.
+
+## The frontier
+
+- **The phase-by-phase sequential-halving bound (2.1)** — `3 Σ exp(−T ℓ · j_ℓ/(4cH₂))` for any number of arms. The halving condition, its exact play counts and the weighted-noise bound [`hasSubgaussianMGF_weightedNoise`](https://taucetiproject.org/docs/TauCeti/Probability/Bandit/WeightedNoise.html#TauCeti.Bandit.hasSubgaussianMGF_weightedNoise) are in place. What remains is the per-phase argument with Markov's inequality on the number of bad arms. The even-split form (2.2) follows quickly from it.
+- **Median elimination's error bound (4.1)** — the per-phase estimate, using Markov's inequality on the number of bad arms that deviate, and then the sum over phases. The round count and the halving condition are both proved, so only the probabilistic argument remains.
+- **Change of measure at a fixed budget (5.1)** — `(1 − 2δ) log((1 − δ)/δ) ≤ Σ_a E[T_a(n)] klDiv(ν a, ν' a)`. Its suppliers are present: the divergence decomposition [`klDiv_map_restrict_banditLaw`](https://taucetiproject.org/docs/TauCeti/Probability/Bandit/Divergence.html#TauCeti.Bandit.klDiv_map_restrict_banditLaw) and the data-processing bound `ofReal_klBin_le_klDiv`. What remains is the monotonicity of the binary divergence and the case split.
+- **The Gaussian lower bound (5.2)** — `exp(−2nΔ²/((K − 1)v))/4`. `klDiv_gaussianReal` and the Bretagnolle–Huber bound `half_exp_neg_klDiv_le` are present. The Gaussian bandit of 1.1 (MultiArmedBandits 4.2) is not, and it is needed first.

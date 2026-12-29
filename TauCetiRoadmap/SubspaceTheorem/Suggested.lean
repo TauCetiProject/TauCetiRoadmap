@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Analysis.Real.OfDigits
+import Mathlib.Topology.Compactification.OnePoint.Basic
 import TauCeti.MeasureTheory.Measure.Lebesgue.SimplexVolume.Basic
 import TauCeti.NumberTheory.DiophantineApproximation.AlgebraicExponent
 import TauCeti.NumberTheory.DiophantineApproximation.LinearFormExponent

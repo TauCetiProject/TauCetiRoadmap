@@ -15,11 +15,13 @@ relation. If `P ⊆ M` has relative property (T) and `M` has the Haagerup proper
 subalgebra `Q`, then `P ≺_M Q`: `L²(M)` contains a nonzero `P`–`Q` sub-bimodule of finite dimension
 over `Q`.
 
-The roadmap has five main theorems. [Suggested.lean](Suggested.lean) states the two about groups;
-the libraries it is written against cannot express the other three. The first is relative property
-(T) of the pairs `(ℤ²⋊G, ℤ²)` for nonamenable `G ≤ SL₂(ℤ)`. Kazhdan and Margulis proved it for `G = SL₂(ℤ)`, and
-Burger for every nonamenable `G`. The second is Haagerup's theorem: the free group on any countable
-set of generators has the Haagerup property.
+The roadmap has five main theorems. Of the two about groups, the Tau Ceti library proves the first
+and [Suggested.lean](Suggested.lean) states the second. Of the other three, the libraries it is
+written against can express only the primeness half of the last, which Suggested.lean also
+states. The first is relative property (T) of the pairs `(ℤ²⋊G, ℤ²)` for
+nonamenable `G ≤ SL₂(ℤ)`. Kazhdan and Margulis proved it for `G = SL₂(ℤ)`, and
+Burger for every nonamenable `G`. The second is Haagerup's theorem: the free group on any set of
+generators has the Haagerup property.
 
 The other three concern II₁ factors. The fundamental group `F(M)` of a II₁ factor `M` is the set of
 `t > 0` with `M^t ≅ M`, where `M^t` is a matrix corner over `M` of unnormalized trace `t`. For a
@@ -79,7 +81,8 @@ multiplicative copy of `ℤ²` by `G`. A positive-definite function satisfies
 `Σᵢⱼ conj(cᵢ) cⱼ φ(gᵢ⁻¹gⱼ) ≥ 0`, so `g ↦ ⟨ξ, π(g)ξ⟩` is positive definite for a unitary
 representation `π`. Left translation of functions is `(L_g f)(x)=f(g⁻¹x)`.
 
-Measured actions are actions of countable discrete groups on standard probability spaces; freeness
+Measured actions are actions of countable discrete groups on standard probability spaces in the
+sense of ClassicalErgodicTheory §0.9, atoms allowed; freeness
 means essential freeness, and ergodicity and isomorphisms are modulo null sets. The amplification
 `M^t` of a II₁ factor uses matrix corners with unnormalized amplification trace `t`.
 
@@ -87,11 +90,12 @@ means essential freeness, and ergodicity and isomorphisms are modulo null sets. 
 
 ### 1.1 Joint representations and coefficient maps
 
-Consume Subfactors §S1's normal correspondences, intertwiners, direct sums, conjugates and fusion.
-Construct the joint algebraic representation `π_H : M⊙Nᵐᵒᵖ → B(H)`, `π_H(x⊗yᵒᵖ)ξ = xξy`, from the
-two commuting actions by the universal property of the algebraic tensor product. Develop coefficient
-functionals, polarization, finite families and their matrix positivity. For a right bounded vector
-`ξ`, construct `φ_ξ(x) = R_ξ* π_M(x) R_ξ` as a normal CP map into `N`.
+Consume the normal correspondences, intertwiners, direct sums, conjugates and fusion of Subfactors
+Layer 1 (§§1.1–1.2). Construct the joint algebraic representation `π_H : M⊙Nᵐᵒᵖ → B(H)`,
+`π_H(x⊗yᵒᵖ)ξ = xξy`, from the two commuting actions by the universal property of the algebraic
+tensor product. Develop coefficient functionals, polarization, finite families and their matrix
+positivity. For a right bounded vector `ξ`, construct `φ_ξ(x) = R_ξ* π_M(x) R_ξ` as a normal CP
+map into `N`.
 
 - `π_H` is a unital star homomorphism, and an intertwiner of correspondences intertwines the joint
   representations.
@@ -99,7 +103,7 @@ functionals, polarization, finite families and their matrix positivity. For a ri
   `‖R_ξ‖ ≤ 1`, and subtracial iff the left coefficient `x ↦ ⟨xξ,ξ⟩` is dominated by `τ_M`.
 - `φ_ξ` is covariant under unitary equivalence of correspondences.
 
-*Needs:* Subfactors §S1 (correspondences, bounded vectors); Mathlib `Algebra.TensorProduct.lift`,
+*Needs:* Subfactors Layer 1 (correspondences, bounded vectors); Mathlib `Algebra.TensorProduct.lift`,
 `CompletelyPositiveMap`.
 
 ### 1.2 The correspondence of a normal CP map
@@ -120,7 +124,7 @@ interior tensor product after normal completion.
   correspondence `L²(M)⊗L²(M)` of dimension 16; the identity correspondence has dimension 4.
 - For `φ = 0` the correspondence is `0` and `ξ_φ = 0`, so the degenerate case is not excluded.
 
-*Needs:* §1.1; CStarAlgebras §C4; HilbertModules §H3; Subfactors §S1 (fusion).
+*Needs:* §1.1; CStarAlgebras Layer 4; HilbertModules Layer 3; Subfactors Layer 1 (fusion).
 
 ### 1.3 Weak containment
 
@@ -159,7 +163,7 @@ containment.
   in one copy without embedding into it. For `M = L(F₂)` the coarse correspondence does not weakly
   contain `L²(M)`.
 
-*Needs:* §§1.1–1.2; CStarAlgebras §C5 (minimal and maximal norms); VonNeumannAlgebras §V13b
+*Needs:* §§1.1–1.2; CStarAlgebras Layer 5 (minimal and maximal norms); VonNeumannAlgebras §V13b
 (commuting-representation minimal-norm criterion).
 
 ### Examples
@@ -169,7 +173,8 @@ The identity and coarse correspondences of `M_n(ℂ)`, of `ℂ⊕ℂ` and of a d
 
 ### Dependencies
 
-Subfactors §S1; CStarAlgebras §§C4–C5; HilbertModules §H3; VonNeumannAlgebras §§V4, V13b.
+Subfactors Layer 1 (§§1.1–1.2); CStarAlgebras §§C4–C5; HilbertModules §H3; VonNeumannAlgebras
+§§V4, V13b.
 
 ## Layer 2: Amenability relative to a subalgebra
 
@@ -178,8 +183,8 @@ Subfactors §S1; CStarAlgebras §§C4–C5; HilbertModules §H3; VonNeumannAlgeb
 For `Q ⊆ M` construct `⟨M,e_Q⟩ = (M∪{e_Q})''` on `L²(M)`, with its canonical faithful normal
 semifinite trace `Tr(xe_Qy) = τ(xy)`, operator-valued weight and finite-trace ideal
 (Anantharaman–Popa, §9.4). Identify `L²(⟨M,e_Q⟩,Tr)` with `L²(M)⊗_Q L²(M)` as an M–M
-correspondence. This includes `Q` with diffuse center and infinite index; Subfactors §S2 treats
-the II₁ factor case.
+correspondence. This includes `Q` with diffuse center and infinite index; Subfactors Layer 2
+(§§2.1–2.2) treats the II₁ factor case.
 
 - `e_Q x e_Q = E_Q(x) e_Q` for `x ∈ M`, and `span(M e_Q M)` is weakly dense.
 - `⟨M,e_Q⟩ = (JQJ)'`, and `p⟨M,e_Q⟩p` is the basic construction of `pMp` over `pQp` for a
@@ -191,8 +196,8 @@ the II₁ factor case.
 - For `Q = ℂ1`, `⟨M,e_Q⟩ = B(L²(M))` and `Tr` is the usual trace, with `Tr(e_ℂ) = 1`.
 - For `M = ℂ⊕ℂ ⊇ Q = ℂ1` the basic construction is `M₂(ℂ)`, not `ℂ⊕ℂ`; for `Q = ℂ⊕ℂ` it is `ℂ⊕ℂ`.
 
-*Needs:* VonNeumannAlgebras §V11 (trace-preserving expectations onto every subalgebra of a finite
-algebra), §V6 (tracial standard form); Subfactors §S2 (factor case, for comparison).
+*Needs:* VonNeumannAlgebras Layer 11 (trace-preserving expectations onto every subalgebra of a finite
+algebra), Layer 6 (tracial standard form); Subfactors Layer 2 (factor case, for comparison).
 
 ### 2.2 Relative amenability
 
@@ -212,7 +217,7 @@ Definition 13.4.5, p. 235).
   (Layer 1.3); VonNeumannAlgebras §V13's hypertraces and CP factorizations are identified with
   Layer 1's coefficients.
 - For a subgroup `Λ ≤ Γ`, `L(Γ)` is amenable relative to `L(Λ)` iff `Γ` has a `Γ`-invariant mean on
-  `ℓ∞(Γ/Λ)`.
+  `ℓ∞(Γ/Λ)` (Anantharaman–Popa, §13.4.3, p. 233, with Exercise 13.12 and Theorem 13.4.4).
 
 **Checks.**
 
@@ -224,7 +229,7 @@ Definition 13.4.5, p. 235).
   `F₂` (AmenableGroups Layer 3); relative amenability does not assert finite index, as `Λ = {1}` in
   an amenable infinite `Γ` shows.
 
-*Needs:* §2.1; Layer 1.3; VonNeumannAlgebras §§V12–V13b; AmenableGroups Layers 1–3.
+*Needs:* §2.1; Layer 1.3; VonNeumannAlgebras Layers 12–13; AmenableGroups Layers 1–3.
 
 ### 2.3 Localization and amenable summands
 
@@ -240,7 +245,7 @@ contradicts absence of an amenable direct summand, even when `e ∈ P'` rather t
 - There is a largest `z ∈ Z(P)` with `Pz` amenable, and `P(1−z)` has no nonzero amenable direct
   summand.
 
-*Needs:* §2.2; Subfactors §S1 (bounded vectors).
+*Needs:* §2.2; Subfactors Layer 1 (bounded vectors).
 
 ### Examples
 
@@ -249,19 +254,20 @@ The vacuum state on `B(L²(L(F₂)))`; subgroup inclusions `L(Λ) ⊆ L(Γ)` wit
 
 ### Dependencies
 
-Layer 1; VonNeumannAlgebras §§V6, V11–V13b; Subfactors §§S1–S2; AmenableGroups Layers 1–3.
+Layer 1; VonNeumannAlgebras §§V6, V11–V13b; Subfactors Layers 1–2 (§§1.1–1.2, 2.1–2.2);
+AmenableGroups Layers 1–3.
 
 ## Layer 3: Property (T), spectral gap and fullness
 
 ### 3.1 Relative property (T) for groups
 
-Define `HasAlmostInvariantVectors ρ` for a representation `ρ` of a discrete group: for every finite
+Define when a representation `ρ` of a discrete group has almost invariant vectors: for every finite
 `F` and `ε > 0` some unit vector is moved by less than `ε` by each element of `F`. Define
-`RelativePropertyT Λ` for a subgroup `Λ ≤ Γ`: every unitary representation of `Γ` with almost
+relative property (T) of a subgroup `Λ ≤ Γ`: every unitary representation of `Γ` with almost
 invariant vectors has a nonzero `Λ`-invariant vector (Anantharaman–Popa, Definition 14.1.1,
 p. 241). Property (T) of `Γ` is the case `Λ = Γ`.
 
-- `RelativePropertyT Λ` iff there are finite `F` and `δ > 0` (a Kazhdan pair) such that every
+- `Λ` has relative property (T) iff there are finite `F` and `δ > 0` (a Kazhdan pair) such that every
   unitary representation with a `(F,δ)`-invariant unit vector has a nonzero `Λ`-invariant vector,
   and iff the quantitative form holds: for every `ε>0` some `(F,δ)` forces a `Λ`-invariant vector
   `ε`-close to the given one (Anantharaman–Popa, Proposition 14.1.2 (a)–(c), p. 241).
@@ -269,18 +275,20 @@ p. 241). Property (T) of `Γ` is the case `Λ = Γ`.
   uniformly on `Λ` (same proposition, (d)–(e)).
 - Restriction to intermediate subgroups, passage to quotients, and finite-index transfer.
 
-Define the action `slTwoAction` of `SL₂(ℤ)` on the multiplicative copy of `ℤ²` by
+Define the action of `SL₂(ℤ)` on the multiplicative copy of `ℤ²` by
 `v ↦ g·v` (column vectors).
+
+*In Tau Ceti:* `ContRepresentation.HasAlmostInvariantVectors`, `Subgroup.RelativePropertyT`, `TauCeti.slTwoAction`.
 
 **Checks.**
 
-- For `g = [[1,1],[0,1]]`, `slTwoAction g` sends `(0,1)` to `(1,1)` and fixes `(1,0)`; a row-vector
+- For `g = [[1,1],[0,1]]`, the action of `g` sends `(0,1)` to `(1,1)` and fixes `(1,0)`; a row-vector
   convention `v ↦ vg` would send `(0,1)` to `(0,1)` and `(1,0)` to `(1,1)`.
-- `RelativePropertyT ⊥` holds for every `Γ`: a representation with almost invariant vectors is
-  nonzero, and every vector is `{1}`-invariant.
-- For finite `Γ`, `RelativePropertyT ⊤` holds: averaging an `(Γ, ε)`-invariant unit vector over
+- The trivial subgroup has relative property (T) in every `Γ`: a representation with almost
+  invariant vectors is nonzero, and every vector is `{1}`-invariant.
+- For finite `Γ`, `Γ` has property (T): averaging an `(Γ, ε)`-invariant unit vector over
   `Γ` gives a nonzero invariant vector when `ε < 1`.
-- `RelativePropertyT ⊤` fails for `Γ = ℤ`: the regular representation on `ℓ²(ℤ)` has almost
+- Property (T) fails for `Γ = ℤ`: the regular representation on `ℓ²(ℤ)` has almost
   invariant vectors `|I_n|^(-1/2) 1_(I_n)` for intervals `I_n` and no nonzero invariant vector.
 - Asking for a `Γ`-invariant rather than a `Λ`-invariant vector would turn relative property (T) of
   `(ℤ²⋊SL₂(ℤ), ℤ²)` into property (T) of `ℤ²⋊SL₂(ℤ)`, which fails: the group surjects onto
@@ -291,12 +299,12 @@ Define the action `slTwoAction` of `SL₂(ℤ)` on the multiplicative copy of `�
 
 ### 3.2 The pairs `(ℤ²⋊G, ℤ²)`
 
-Prove `relativePropertyT_inl_slTwo`: the pair `(ℤ²⋊SL₂(ℤ), ℤ²)` has relative property (T)
-(Kazhdan, Margulis; Anantharaman–Popa, Example 14.2.8, p. 245). More generally prove
-`relativePropertyT_inl_of_not_isAmenableDiscrete`: for every subgroup `G ≤ SL₂(ℤ)` that is not
-amenable, `(ℤ²⋊G, ℤ²)` has relative property (T) (Burger; same example). Here `IsAmenableDiscrete G`
-is existence of a left-invariant mean on the bounded real functions on `G`: a positive linear
-functional on `ℓ∞(G)` with value `1` on the constant `1`, unchanged by `f ↦ (x ↦ f(g⁻¹x))`. Route:
+Prove that the pair `(ℤ²⋊SL₂(ℤ), ℤ²)` has relative property (T) (Kazhdan, Margulis;
+Anantharaman–Popa, Example 14.2.8, p. 245). More generally prove that for every subgroup
+`G ≤ SL₂(ℤ)` that is not amenable, `(ℤ²⋊G, ℤ²)` has relative property (T) (Burger; same
+example). Here amenability of `G` is existence of a left-invariant mean on the bounded real
+functions on `G`: a positive linear functional on `ℓ∞(G)` with value `1` on the constant `1`,
+unchanged by `f ↦ (x ↦ f(g⁻¹x))`. Route:
 restrict a representation with almost invariant vectors to `ℤ²`, take the projection-valued spectral
 measure on the dual torus `𝕋² = ℝ²/ℤ²`, push it to the projective line, and show that a sequence of
 almost invariant unit vectors without `ℤ²`-invariant part produces a `G`-invariant mean on the
@@ -304,16 +312,18 @@ projective line, which forces amenability of `G` because the point stabilizers o
 projective line are amenable. Construct the spectral measures and their
 `G`-equivariance used by this argument.
 
+*In Tau Ceti:* `TauCeti.relativePropertyT_inl_slTwo` (Kazhdan–Margulis), `Subgroup.relativePropertyT_inl_of_not_amenable` (Burger, with amenability as `TauCeti.Amenable` for the discrete topology of `G`), `TauCeti.not_relativePropertyT_inl_range_transvectionHom` (the second Check, for the upper and the lower unipotent subgroup).
+
 **Checks.**
 
-- `IsAmenableDiscrete` holds for the trivial group (evaluation at `1`) and for `ℤ` (a Banach limit
+- This amenability holds for the trivial group (evaluation at `1`) and for `ℤ` (a Banach limit
   of averages over `[0,n]`); it fails for `F₂ ≤ SL₂(ℤ)`, generated by `[[1,2],[0,1]]` and
   `[[1,0],[2,1]]` (AmenableGroups Layer 3), so the second theorem applies to `G = F₂` and to
   `G = SL₂(ℤ)` itself.
 - For the amenable subgroup `G = {[[1,n],[0,1]] : n ∈ ℤ}`, `(ℤ²⋊G, ℤ²)` fails relative property
   (T): `ℤ²⋊G` is amenable and infinite, and the regular representation restricted to `ℤ²` has no
   nonzero invariant vector. So the nonamenability hypothesis cannot be dropped.
-- Under the discrete topology `IsAmenableDiscrete G` agrees with AmenableGroups' `Amenable G`,
+- Under the discrete topology this amenability of `G` agrees with AmenableGroups' `Amenable G`,
   since every bounded function on a discrete group is uniformly continuous.
 
 *Needs:* §3.1; Mathlib spectral theory for commuting unitaries and `lp`; AmenableGroups Layers 1–3.
@@ -327,8 +337,8 @@ Property (T) of `M` is the case `B = M`.
 
 - Equivalent correspondence criterion with tracial, almost `M`-central unit vectors and a nearby
   `B`-central vector (Anantharaman–Popa, Proposition 14.2.4, p. 243).
-- For `Λ ≤ Γ`, `RelativePropertyT Λ` iff `L(Λ) ⊆ L(Γ)` is relatively rigid (Anantharaman–Popa,
-  Proposition 14.2.7, p. 245).
+- For `Λ ≤ Γ`, `Λ` has relative property (T) in `Γ` iff `L(Λ) ⊆ L(Γ)` is relatively rigid
+  (Anantharaman–Popa, Proposition 14.2.7, p. 245).
 - Invariance under trace-preserving isomorphism; persistence through a trace-compatible unital
   inclusion `M ⊆ M̃`: compress a CP map on `M̃` by `E_M`, apply rigidity in `M`, and use the
   subunital Schwarz contraction `‖φ̃(b)−b‖₂² ≤ 2‖b‖₂‖E_M(φ̃(b))−b‖₂`.
@@ -343,16 +353,17 @@ Property (T) of `M` is the case `B = M`.
   Layer 3.2 and the group-algebra comparison above, while `ℤ²⋊SL₂(ℤ)` lacks property (T) because it
   surjects onto the infinite Haagerup group `SL₂(ℤ)`.
 
-*Needs:* §3.1; Layer 1; CStarAlgebras §C4 (Schwarz inequality, used through Layer 4.2's subunital
+*Needs:* §3.1; Layer 1; CStarAlgebras Layer 4 (Schwarz inequality, used through Layer 4.2's subunital
 form).
 
 ### 3.4 Spectral gap and fullness
 
 For a unitary representation on the orthogonal complement of its invariant vectors define spectral
-gap by a finite `F` and `C > 0` with `‖ξ‖² ≤ C Σ_(g∈F) ‖ρ(g)ξ−ξ‖²` (Anantharaman–Popa, Definition
-15.1.1, p. 257); prove equivalence with failure of weak containment of the trivial representation
-there (Corollary 15.1.4). For trace-preserving actions use the Koopman representation on
-`L²(M)⊖ℂ1`. Build the finite-cylinder Hilbert decomposition for Bernoulli actions of infinite groups
+gap by a finite `F` and `C > 0` with `‖ξ‖² ≤ C Σ_(g∈F) ‖ρ(g)ξ−ξ‖²` (Anantharaman–Popa, Remark
+15.1.2, p. 258: Definition 15.1.1 on that complement); prove equivalence with failure of weak
+containment of the trivial representation there (Definition 15.1.1). For trace-preserving actions
+use the Koopman representation on `L²(M)⊖ℂ1`.
+Build the finite-cylinder Hilbert decomposition for Bernoulli actions of infinite groups
 from VonNeumannAlgebras `V8.BernoulliArbitraryDiscrete` and extend it to a general standard base;
 prove spectral gap of the Bernoulli action of a nonamenable countable group through quasi-regular
 representations with finite stabilizers (Anantharaman–Popa, Lemma 15.1.9). This is a spectral-gap
@@ -361,9 +372,9 @@ theorem, not property (T) for every nonamenable group.
 For II₁ factors develop the unitary-commutator spectral-gap inequality. Define fullness by
 closedness of the inner automorphism group in the pointwise predual-norm topology
 (Anantharaman–Popa, Definition 15.3.1). For separable predual prove that fullness, spectral gap,
-absence of property Γ and triviality of bounded central sequences are equivalent (Theorem 15.3.2),
-comparing with VonNeumannAlgebras §V12's ultrapower APIs. Construct the unitary quotient topology
-and the lifting argument needed for closedness.
+absence of property Γ and triviality of bounded central sequences are equivalent (Theorems 15.3.2,
+15.2.4 and 15.2.3), comparing with VonNeumannAlgebras §V12's ultrapower APIs. Construct the unitary
+quotient topology and the lifting argument needed for closedness.
 
 For an inclusion `P ⊆ M` distinguish an all-`L²` spectral-gap inequality from the unit-ball
 condition that almost commuting bounded elements are `L²`-close to `E_(P'∩M)`; prove the latter
@@ -379,8 +390,9 @@ and its corner, commutant and inclusion comparisons.
   vectors is `0`); a definition on the whole space would fail for it.
 - `L(F₂)` is full and `R` is not: `R` has nontrivial central sequences (VonNeumannAlgebras §V12).
 
-*Needs:* §3.1; VonNeumannAlgebras §§V8, V12; OperatorAlgebraDynamics §D2 (P₂ criterion and its
-converse); AmenableGroups Layer 5 (Følner criteria).
+*Needs:* §3.1; VonNeumannAlgebras Layers 8, 12; OperatorAlgebraDynamics §D2 (P₂ criterion and its
+converse); AmenableGroups Layer 5 (Følner criteria); ClassicalErgodicTheory §0.9 (standard
+probability spaces).
 
 ### Examples
 
@@ -390,13 +402,13 @@ amenable unipotent subgroup; spectral gap of Bernoulli shifts of `F₂`.
 ### Dependencies
 
 Layers 1–2; VonNeumannAlgebras §§V8, V12; OperatorAlgebraDynamics §D2; AmenableGroups Layers 1–5;
-CStarAlgebras §C4.
+CStarAlgebras §C4; ClassicalErgodicTheory §0.9.
 
 ## Layer 4: Haagerup approximation
 
 ### 4.1 Positive-definite functions and the Haagerup property of groups
 
-Define `IsPositiveDefinite φ` for `φ : G → ℂ`: `Σᵢⱼ conj(cᵢ)cⱼ φ(gᵢ⁻¹gⱼ) ≥ 0` for all finite
+Define positive definiteness of `φ : G → ℂ`: `Σᵢⱼ conj(cᵢ)cⱼ φ(gᵢ⁻¹gⱼ) ≥ 0` for all finite
 families. Define conditionally negative-definite functions and prove Schoenberg's theorem that
 `exp(−tψ)` is positive definite for `t > 0` (Anantharaman–Popa, Examples 16.1.2). Define
 `HasHaagerupProperty G`: for every finite `F ⊆ G` and `ε > 0` there is a positive-definite
@@ -408,9 +420,13 @@ Anantharaman–Popa, Definition 16.1.1, p. 273).
   subgroups.
 - The Haagerup property passes to subgroups, finite-index overgroups and increasing countable
   unions, and holds for finite and amenable groups.
-- Prove `hasHaagerupProperty_freeGroup`: the free group on a countable set of generators has the
-  Haagerup property. For finite rank the word length is conditionally negative definite and proper;
-  for countable rank use increasing generator weights, since unweighted length is not proper.
+- Prove `hasHaagerupProperty_freeGroup`: the free group on any set of generators has the Haagerup
+  property. For finite rank the word length is conditionally negative definite and proper;
+  for countable rank use increasing generator weights, since unweighted length is not proper; for
+  any rank, given a finite `F`, extend `exp(−t|·|_S)` by zero from the free subgroup on the finite
+  set `S` of generators that occur in the elements of `F`.
+
+*In Tau Ceti:* `TauCeti.HasHaagerupProperty` (positive definiteness as positive semidefiniteness of the kernel `(g, h) ↦ φ(g⁻¹h)`), `TauCeti.hasHaagerupProperty_freeGroup` (countable rank), `TauCeti.HasHaagerupProperty.of_forall_finset_subset` (a group has the property when each of its finite subsets lies in a subgroup that has it), `TauCeti.not_hasHaagerupProperty_of_relativePropertyT_top` and `TauCeti.not_hasHaagerupProperty_semidirectProduct_slTwo` (the last Check: an infinite group with property (T) fails the property, and so does `ℤ²⋊SL₂(ℤ)`).
 
 **Checks.**
 
@@ -423,7 +439,7 @@ Anantharaman–Popa, Definition 16.1.1, p. 273).
 - An infinite group with property (T), such as `SL₃(ℤ)`, fails the Haagerup property; so does
   `ℤ²⋊SL₂(ℤ)`, by Layer 3.2 and the uniform convergence on `ℤ²` that relative (T) forces.
 
-*Needs:* Mathlib `FreeGroup`, `Filter.cofinite`; §3.1 (for the non-example).
+*Needs:* Mathlib `FreeGroup`, `Filter.cofinite`; §§3.1–3.2 (for the non-examples).
 
 ### 4.2 Haagerup approximation of tracial algebras
 
@@ -448,7 +464,7 @@ pointwise in `L²` whose `L²` implementers are compact (Anantharaman–Popa, De
 - `id` on a diffuse `M` is not an admissible approximant: its implementer `1` on infinite-dimensional
   `L²(M)` is not compact.
 
-*Needs:* §4.1; Layer 1; CStarAlgebras §C4 (Stinespring).
+*Needs:* §4.1; Layer 1; CStarAlgebras Layer 4 (Stinespring).
 
 ### 4.3 Relative Haagerup approximation
 
@@ -513,7 +529,7 @@ choosing a finite matrix realization.
 - For `Λ ≤ Γ`, `L(Γ) ≺_(L(Γ)) L(Λ)` iff `[Γ:Λ] < ∞`; for `Λ = {1}` and `Γ` infinite the unitaries
   `u_g` witness nonintertwining.
 
-*Needs:* Layer 2.1; Subfactors §S1; VonNeumannAlgebras §§V5–V7.
+*Needs:* Layer 2.1; Subfactors Layer 1; VonNeumannAlgebras Layers 5–7.
 
 ### 5.2 Rigidity against Haagerup approximation
 
@@ -548,7 +564,7 @@ generators in `L(F₂)`.
 
 ### Dependencies
 
-Layers 2–4; Subfactors §S1; VonNeumannAlgebras §§V5–V7.
+Layers 2–4; Subfactors Layer 1 (§§1.1–1.2); VonNeumannAlgebras §§V5–V7.
 
 ## Layer 6: Cartan pairs and measured orbit relations
 
@@ -569,12 +585,13 @@ rigid and `M` has the Haagerup property relative to `A`, the two Cartans are uni
 - Uniqueness is only for rigid Cartans: a II₁ factor can have non-conjugate Cartans, and the
   theorem says nothing about non-rigid ones.
 
-*Needs:* Layer 5; VonNeumannAlgebras §V11.
+*Needs:* Layer 5; VonNeumannAlgebras Layer 11.
 
 ### 6.2 Measured relations and their algebras
 
 Specialize VonNeumannAlgebras §V11's nonsingular measured relations, full groups and full
-pseudogroups to countable p.m.p. Borel equivalence relations on standard probability spaces, with
+pseudogroups to countable p.m.p. equivalence relations on standard probability spaces, Borel on a
+standard Borel model of the space (ClassicalErgodicTheory §0.9) after discarding a null set, with
 restrictions, isomorphisms modulo null sets and graphings. Build the counting measure and the `L²`
 convolution representation of the untwisted algebra `L(R)` from §V11's measured-groupoid model.
 
@@ -601,7 +618,8 @@ convolution representation of the untwisted algebra `L(R)` from §V11's measured
 - The restriction construction on the full relation on two points with `t = 1/2` gives the trivial
   relation on one point, matching the corner `pM₂(ℂ)p = ℂ` with `τ(p) = 1/2`.
 
-*Needs:* §6.1; VonNeumannAlgebras §§V4, V8, V11.
+*Needs:* §6.1; VonNeumannAlgebras Layers 4, 8, 11; ClassicalErgodicTheory §0.9 (standard probability
+spaces).
 
 ### Examples
 
@@ -609,7 +627,7 @@ Orbit relations of `SL₂(ℤ)` and its finite-index subgroups on `𝕋²`; the 
 
 ### Dependencies
 
-Layers 3–5; VonNeumannAlgebras §§V4, V8, V11.
+Layers 3–5; VonNeumannAlgebras §§V4, V8, V11; ClassicalErgodicTheory §0.9.
 
 ## Layer 7: Cost and a trivial fundamental group
 
@@ -627,15 +645,15 @@ define cost `Σᵢ μ(dom φ_i)` and `C(R)` its infimum over generating graphing
   `Φ_p` discarding measure below `2^(−q)/(2Lr)` per generator, and obtain a lower bound tending to
   `C(Φ_q)` with error at most `q·2^(−q)` (Gaboriau, proofs IV.35–IV.39).
 - For hyperfinite relations `C(R) = 1 − ∫_X |[x]_R|^(−1) dμ(x)`, with `1/∞ = 0`, from
-  VonNeumannAlgebras §V11's hyperfinite exhaustions (Gaboriau, Proposition II.6, Lemma II.8).
+  VonNeumannAlgebras §V11's hyperfinite exhaustions (Gaboriau, Proposition III.3, p. 58).
 - The amalgamated free-product formula `C(R₁ *_(R₃) R₂) = C(R₁) + C(R₂) − C(R₃)` for hyperfinite
   `R₃` and finite-cost `R₁, R₂` (Gaboriau, Theorem IV.15), with the amalgamated measured free
   product defined by absence of reduced alternating cycles outside `R₃`.
 - For a free p.m.p. action of `F_n`, `2 ≤ n < ∞`, `C(R) = n` (Anantharaman–Popa, Theorem 18.3.3,
   p. 297).
 - Compression formula `C(R^t) − 1 = (C(R) − 1)/t`, `t > 0`, for ergodic atomless relations, with
-  infinite cost preserved (Theorem 18.2.3, p. 296); hence `F(R) = {t > 0 : R^t ≅ R} = {1}` when
-  `1 < C(R) < ∞`.
+  infinite cost preserved (Gaboriau, Proposition II.6 (2), p. 54); hence
+  `F(R) = {t > 0 : R^t ≅ R} = {1}` when `1 < C(R) < ∞`.
 
 **Checks.**
 
@@ -646,7 +664,8 @@ define cost `Σᵢ μ(dom φ_i)` and `C(R)` its infimum over generating graphing
 - For `R` of cost `2` and `t = 1/2`, `C(R^t) = 1 + 2 = 3`; the formula `C(R^t) = C(R)/t` would give
   `4`.
 
-*Needs:* Layer 6.2; VonNeumannAlgebras §V11 (hyperfinite relations).
+*Needs:* Layer 6.2; VonNeumannAlgebras Layer 11 (hyperfinite relations); ClassicalErgodicTheory
+§0.9 (standard probability spaces).
 
 ### 7.2 Fundamental groups
 
@@ -665,7 +684,7 @@ multiplication and reciprocal laws (a subgroup of `ℝ_(>0)`), and compatibility
 - `F(M)` contains `1` and is closed under inverses: `M^t ≅ M` gives `M ≅ (M^t)^(1/t) ≅ M^(1/t)`.
 - For `M = M_n(ℂ)` the definition does not apply (not II₁): `M^t` exists only for `t ∈ (1/n)ℕ`.
 
-*Needs:* §7.1; Layer 6; VonNeumannAlgebras §V7.
+*Needs:* §7.1; Layer 6; VonNeumannAlgebras Layer 7.
 
 ### 7.3 `F(L(ℤ²⋊F_n)) = {1}`
 
@@ -686,7 +705,7 @@ and row reduction, so the theorem has an instance.
 - The cost argument needs `1 < n < ∞`: for `n = 1` the cost is `1` and the formula gives no
   information, and for `F_∞` the cost is infinite.
 
-*Needs:* §§7.1–7.2; Layers 3.2, 4.3, 6.1; VonNeumannAlgebras §V8.
+*Needs:* §§7.1–7.2; Layers 3.2, 4.3, 6.1; VonNeumannAlgebras Layer 8.
 
 ### Examples
 
@@ -694,7 +713,7 @@ and row reduction, so the theorem has an instance.
 
 ### Dependencies
 
-Layers 3–6; VonNeumannAlgebras §§V7, V8, V11.
+Layers 3–6; VonNeumannAlgebras §§V7, V8, V11; ClassicalErgodicTheory §0.9.
 
 ## Layer 8: Deformations, mixing and absorption
 
@@ -704,7 +723,9 @@ A tracial deformation of `M` is a family of normal trace-preserving embeddings `
 continuous pointwise in `L²`, with `α_0` the given inclusion and a trace-preserving expectation
 `M̃ → M`. An s-malleable deformation uses a one-parameter automorphism group of `M̃` and a
 trace-preserving involution `β` fixing `M` pointwise with `βα_tβ = α_(−t)` (Popa, Strong rigidity
-I, §1; Popa, ICM 2006, §5).
+I, §1; Popa, ICM 2006, §§6.2–6.3). Unlike Popa, Strong rigidity I, §1.4, it does not ask for the
+conditions (a)–(c) of (1.4.3), among them that the linear span of `Mα_1(M)` is weakly dense in
+`M̃` and that `τ̃(y₁α_1(x)y₂) = τ̃(x)τ̃(y₁y₂)` for `x, y₁, y₂ ∈ M`.
 
 - Transversality `‖α_(2t)(x) − x‖₂ ≤ 2‖α_t(x) − E_M(α_t(x))‖₂` for `x ∈ M`.
 - Uniform convergence of `α_t → id` on the unit ball of a relatively rigid subalgebra, and
@@ -721,7 +742,7 @@ I, §1; Popa, ICM 2006, §5).
 - Transversality fails without the involution: the shift `α_t(u) = e^(it)u` on `L(ℤ)` inside
   `L(ℤ)` has `‖α_(2t)(u)−u‖₂ = |e^(2it)−1|` while `α_t(u) ∈ M`, so the right side is `0`.
 
-*Needs:* Layers 3.3, 5; VonNeumannAlgebras §V2 (Borel logarithms, spatial tensors).
+*Needs:* Layers 3.3, 5; VonNeumannAlgebras Layer 2 (Borel logarithms, spatial tensors).
 
 ### 8.2 Mixing and clustering
 
@@ -742,7 +763,7 @@ translates lie in `B_j` outside a finite set of group elements; and for each `g,
 - Read along the cofinite filter, every action of a finite group is mixing (the limit is along the
   bottom filter), so the mixing statements of this layer carry `Γ` infinite as a hypothesis.
 
-*Needs:* §8.1; VonNeumannAlgebras §V8.
+*Needs:* §8.1; VonNeumannAlgebras Layer 8.
 
 ### 8.3 Bernoulli enlargements and the descent lemma
 
@@ -787,8 +808,8 @@ a maximal family of orthogonal corner partial isometries to obtain the absorptio
 - The no-corner hypothesis cannot be dropped: `P = A` itself embeds into `Ã`, and `x` in the
   second tensor factor at one coordinate satisfies `Ax = xA ⊆ xM` without lying in `M`.
 
-*Needs:* §§8.1–8.2; Layer 5; VonNeumannAlgebras §V8 (`V8.BernoulliArbitraryDiscrete`, crossed
-products).
+*Needs:* §§8.1–8.2; Layer 5; VonNeumannAlgebras Layer 8 (`V8.BernoulliArbitraryDiscrete`, crossed
+products); ClassicalErgodicTheory §0.9 (standard probability spaces).
 
 ### 8.4 Popa's absorption theorem
 
@@ -819,7 +840,7 @@ hypotheses above hold without ergodicity of `H ↷ X`.
 - The ICC hypothesis on `Λ` is needed for the factorial conclusion: for `Λ` with finite radical,
   Theorem 4.4(i) gives conjugacy only into corners `L(Λ)p` by central projections.
 
-*Needs:* §8.3; Layers 3.3, 5.
+*Needs:* §8.3; Layers 3.3, 5; ClassicalErgodicTheory §0.9 (standard probability spaces).
 
 ### Examples
 
@@ -828,7 +849,7 @@ Bernoulli shifts of `F₂` and of `ℤ²⋊F₂` over the two-point base; the Ga
 
 ### Dependencies
 
-Layers 3, 5; VonNeumannAlgebras §§V2, V8.
+Layers 3, 5; VonNeumannAlgebras §§V2, V8; ClassicalErgodicTheory §0.9.
 
 ## Layer 9: Bernoulli strong rigidity
 
@@ -869,7 +890,8 @@ recovered map is an action conjugacy with the character twist above.
 - For `t = 1/2` there is no isomorphism at all: the Bernoulli factor of `ℤ²⋊SL₂(ℤ)` is not
   isomorphic to its corner of trace `1/2`.
 
-*Needs:* Layers 5, 8; VonNeumannAlgebras §§V8, V12.
+*Needs:* Layers 5, 8; VonNeumannAlgebras Layers 8, 12; ClassicalErgodicTheory §0.9 (standard
+probability spaces).
 
 ### 9.2 Consequences
 
@@ -896,7 +918,7 @@ Bernoulli factors of `ℤ²⋊SL₂(ℤ)` and of `ℤ²⋊F₂`.
 
 ### Dependencies
 
-Layers 3, 5, 7, 8; VonNeumannAlgebras §§V8, V12.
+Layers 3, 5, 7, 8; VonNeumannAlgebras §§V8, V12; ClassicalErgodicTheory §0.9.
 
 ## Layer 10: Solidity and primeness of free group factors
 
@@ -931,7 +953,7 @@ direct summand in a tracial free product `M₁*M₂`, `P'∩p(M₁*M₂)^ωp ⊆
 relative-coarse localization. Prove that a diffuse subalgebra of `M₁` has no corner intertwining
 into `M₂` inside `M₁*M₂` (Lemma 19.1.4). No property (T) of `P` is assumed.
 
-*Needs:* Layers 2.3, 3.4, 5, 8.1; FreeProbability §§F3–F4; VonNeumannAlgebras §§V2, V12.
+*Needs:* Layers 2.3, 3.4, 5, 8.1; FreeProbability Layers 3–4; VonNeumannAlgebras Layers 2, 12.
 
 ### 10.3 Solidity and primeness of `L(F_n)`
 
@@ -941,7 +963,9 @@ support, use spectral gap of its commutant for uniform small-time deformation bo
 force a diffuse corner into the other free copy, contradicting Lemma 19.1.4.
 
 Define a II₁ factor prime when it is not isomorphic to `M₁⊗̄M₂` with both `M_i` diffuse finite
-factors. Deduce primeness of `L(F_n)`, `2 ≤ n ≤ ∞`: solidity makes both tensor factors amenable, so
+factors; a finite factor is diffuse exactly when it is infinite-dimensional. Deduce primeness of
+`L(F_n)`, `2 ≤ n ≤ ∞` (`isEmpty_starAlgEquiv_spatialTensor_freeGroup`): solidity makes both
+tensor factors amenable, so
 their product is amenable, but `L(F_n)` is not (VonNeumannAlgebras §§V12–V13; for countable rank via
 the expected `L(F₂)`). Comparison of `L(F_m)` with `L(F_n)` is not a target.
 
@@ -952,7 +976,7 @@ the expected `L(F₂)`). Comparison of `L(F_m)` with `L(F_n)` is not a target.
 - `L(F₂)⊗̄L(F₂)` is not prime, and is not solid: `L(F₂)⊗1` has diffuse relative commutant
   `1⊗L(F₂)` and is not amenable.
 
-*Needs:* §§10.1–10.2; Layer 5.2; VonNeumannAlgebras §§V12–V13b.
+*Needs:* §§10.1–10.2; Layer 5.2; VonNeumannAlgebras Layers 12–13.
 
 ### Examples
 
@@ -964,8 +988,11 @@ Layers 2, 3, 5, 8; FreeProbability §§F3–F4; VonNeumannAlgebras §§V2, V12�
 
 ## Downstream consumers
 
-No roadmap on main or among the open roadmap proposals takes a declaration of this roadmap as a
-supplier. Two leave objects to it by name: OperatorKTheory leaves proper length functions and
+ExpanderGraphs uses 3.1 and 3.2 (relative property (T) and the pair `(ℤ²⋊SL₂(ℤ), ℤ²)`),
+SecondOrderRandomFields and SpecialFunctionsGroupModels use §4.1 (Schoenberg's theorem;
+positive-definite functions as coefficients of unitary representations), and
+AmenableTracesOnCStarAlgebras lists §2.2 among its suppliers. Other roadmaps leave objects to it
+by name; for instance, OperatorKTheory leaves proper length functions and
 Haagerup kernels on free groups to Layer 4.1, and the VonNeumannAlgebras roadmap with layers V0–V13
 leaves the p.m.p. specialization of its measured-relation and Lusin–Novikov selection API to
 Layer 6.2 and p.m.p. cost to Layer 7.1.
@@ -987,7 +1014,7 @@ fundamental group of a II₁ factor.
 It leaves to named roadmaps:
 
 - normal correspondences, Connes fusion, bounded vectors and the factor basic construction:
-  Subfactors §§S1–S2;
+  Subfactors Layers 1–2 (§§1.1–1.2, 2.1–2.2);
 - normality, tracial standard form, coupling dimension, group algebras and discrete crossed
   products, the Bernoulli shift over a finite atomic base (target `V8.BernoulliArbitraryDiscrete`),
   nonsingular measured relations and their algebras, tracial ultrapowers and injectivity:
@@ -999,7 +1026,8 @@ It leaves to named roadmaps:
 - covariant representations, regular representations and the P₂ amenability criterion:
   OperatorAlgebraDynamics §§D1–D2;
 - invariant means, the free-group obstruction and Følner theory for discrete groups:
-  AmenableGroups Layers 1–5.
+  AmenableGroups Layers 1–5;
+- standard probability spaces: ClassicalErgodicTheory §0.9.
 
 Hausdorff topological groupoid C*-algebras stay in OperatorAlgebraDynamics. General cocycle
 superrigidity, the realization of all possible fundamental groups, general amalgamated
@@ -1011,21 +1039,22 @@ this roadmap.
 | Supplier | Exact input |
 | --- | --- |
 | Mathlib | `VonNeumannAlgebra`, `WStarAlgebra`, `StarAlgHom`, `CompletelyPositiveMap` (`→CP`), `PositiveLinearMap`, opposite algebras, algebraic tensor products and `Algebra.TensorProduct.lift`, `unitary`, `ContinuousLinearMap.adjoint`, orthogonal projections; `ContRepresentation` and `Representation.invariants`; `Matrix.SpecialLinearGroup`, `Matrix.SpecialLinearGroup.toLin'`, `SemidirectProduct`, `FreeGroup`, `lp`; `MeasureTheory.Measure.infinitePi`. Mathlib has no property (T), Haagerup property, group von Neumann algebra, crossed product or amplification. |
-| Tau Ceti | `IsUnitary` for continuous representations and `isUnitary_iff_norm_map` in `TauCeti.RepresentationTheory.Continuous.Unitary.Basic`: unitarity of a representation is equivalent to norm preservation by each operator. |
-| Subfactors | §S1: normal correspondences, intertwiners, direct sums, conjugates, Connes fusion and bounded vectors; §S2: expectations, Pimsner–Popa bases and the basic construction for II₁ factors. |
+| Tau Ceti | `IsUnitary` for continuous representations and `isUnitary_iff_norm_map` in `TauCeti.RepresentationTheory.Continuous.Unitary.Basic`: unitarity of a representation is equivalent to norm preservation by each operator. For §§3.1–3.2: `ContRepresentation.HasAlmostInvariantVectors` in `TauCeti.RepresentationTheory.Continuous.AlmostInvariant`, `Subgroup.RelativePropertyT` in `TauCeti.GroupTheory.PropertyT.Basic`, `TauCeti.slTwoAction` in `TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Action`, and the theorems of Kazhdan–Margulis and Burger and the unipotent non-example in `TauCeti.GroupTheory.PropertyT.SpecialLinear`. For §4.1: `TauCeti.HasHaagerupProperty` in `TauCeti.GroupTheory.HaagerupProperty.Basic`, the countable-rank theorem in `TauCeti.GroupTheory.HaagerupProperty.FreeGroup`, the finite-subset criterion in `TauCeti.GroupTheory.HaagerupProperty.DirectedUnion`, and the failure of the property for infinite groups with property (T) in `TauCeti.GroupTheory.HaagerupProperty.PropertyT` and for `ℤ²⋊SL₂(ℤ)` in `TauCeti.GroupTheory.PropertyT.SpecialLinear`. For the primeness statement of §10.3: `TauCeti.groupVonNeumannAlgebra` in `TauCeti.Analysis.VonNeumannAlgebra.Group.Basic`, `VonNeumannAlgebra.spatialTensor` in `TauCeti.Analysis.VonNeumannAlgebra.SpatialTensor`, `VonNeumannAlgebra.IsFactor` in `TauCeti.Analysis.VonNeumannAlgebra.Factor` and `VonNeumannAlgebra.IsFinite` in `TauCeti.Analysis.VonNeumannAlgebra.Finite`. |
+| Subfactors | Layer 1 (§§1.1–1.2): normal correspondences, intertwiners, direct sums, conjugates, Connes fusion and bounded vectors; Layer 2 (§§2.1–2.2): expectations, Pimsner–Popa bases and the basic construction for II₁ factors. |
 | VonNeumannAlgebras (the roadmap of that name with the modular-theory and injectivity layers V0–V13) | §V2: corners, spatial tensor products, Borel logarithms of unitaries; §V3: type I structure; §V4: preduals, normality, ultraweak topology, Lusin–Novikov selection; §§V5–V6: projection comparison, center-valued traces, tracial standard form; §V7: coupling dimension and the trace-preserving expectation onto a subfactor; §V8: group algebras, discrete crossed products, subgroup expectations, and `V8.BernoulliArbitraryDiscrete` (Bernoulli shift of an infinite discrete group over a finite atomic base, cylinder density, ergodicity, mixing, proper outerness, II₁ crossed product); §V11: nonsingular countable measured relations, full groups, hyperfinite exhaustions, their untwisted algebras, and trace-preserving expectations onto every subalgebra of a finite algebra; §V12: tracial ultrapowers, central sequences and the free-factor commutator estimate; §§V13a–V13b: injectivity, semidiscreteness, hypertraces, the hyperfinite II₁ factor `R`, and the commuting-representation minimal-norm criterion. |
 | CStarAlgebras | §C3: completely bounded maps; §C4: Stinespring dilation and the Schwarz inequality for unital 2-positive maps; §C5: the algebraic tensor product `A⊙B` and its minimal and maximal C*-norms, the minimal norm being the spatial one. |
 | HilbertModules | §H3: the interior tensor product of C*-correspondences, compared with normal fusion after completion. |
 | FreeProbability | §F3: reduced free products of tracial algebras and the reduced-word decomposition of their `L²`; §F4: amalgamated free products and their expectations. |
 | OperatorAlgebraDynamics | §D1: covariant representations on `ContRepresentation`; §D2: the regular representation, the P₂ amenability criterion and its converse to an invariant mean. |
-| AmenableGroups | Layers 1–2: invariant means `Mean`, `Amenable`, and its topology-free discrete form; Layer 3: nonamenability of `F₂` and of every group containing it; Layers 4–5: closure properties and Følner criteria. Under the discrete topology `Amenable G` is the predicate `IsAmenableDiscrete G` of this roadmap. |
+| AmenableGroups | Layers 1–2: invariant means `Mean`, `Amenable`, and its topology-free discrete form; Layer 3: nonamenability of `F₂` and of every group containing it; Layers 4–5: closure properties and Følner criteria. Under the discrete topology `Amenable G` agrees with the amenability of §3.2. |
+| ClassicalErgodicTheory | §0.9: standard probability spaces, the probabilities whose completion is isomorphic modulo null sets to that of a probability on a standard Borel space, atoms allowed, and among them the atomless ones, those whose completion is isomorphic modulo null sets to that of Lebesgue measure on the unit interval. |
 
 ## References
 
 - C. Anantharaman and S. Popa, [*An Introduction to II₁ Factors*](https://www.math.ucla.edu/~popa/Books/IIun.pdf),
   draft book: Chapters 9 and 12–19, at the theorem numbers cited in each layer.
 - D. Gaboriau, [*Coût des relations d'équivalence et des groupes*](https://doi.org/10.1007/s002229900019),
-  Invent. Math. 139 (2000): Definitions I.1–I.5, Proposition II.6, Lemma II.8, Theorems IV.1 and
+  Invent. Math. 139 (2000): Definitions I.1–I.5, Propositions II.6 and III.3, Theorems IV.1 and
   IV.15 and their proofs IV.35–IV.39.
 - S. Popa, [*Deformation and rigidity for group actions and von Neumann algebras*](https://www.math.ucla.edu/~popa/ICMpopafinal.pdf),
   Proceedings of the ICM 2006: §§5–8.

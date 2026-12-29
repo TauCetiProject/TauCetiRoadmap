@@ -3,9 +3,9 @@ module
 public import Mathlib
 public import TauCeti.Analysis.Matrix.SingularValues
 public import TauCeti.Analysis.Matrix.EuclideanLin
-public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Frobenius
+public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Frobenius.Basic
 public import TauCeti.Analysis.InnerProductSpace.HermitianDilation.Basic
-public import TauCeti.Analysis.InnerProductSpace.Projection.Gap
+public import TauCeti.Analysis.InnerProductSpace.Projection.Gap.Basic
 
 /-!
 # Dense eigenvalue algorithms: suggested target signatures

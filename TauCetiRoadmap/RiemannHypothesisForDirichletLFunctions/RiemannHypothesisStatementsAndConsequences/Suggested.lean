@@ -1,6 +1,7 @@
 import Mathlib
 import TauCeti.Analysis.Meromorphic.Continuation
-import TauCeti.Analysis.SpecialFunctions.LogIntegral
+import TauCeti.Analysis.Meromorphic.ZeroFree
+import TauCeti.Analysis.SpecialFunctions.LogIntegral.Basic
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Counting
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Psi
 
@@ -12,15 +13,18 @@ states the roadmap's headline theorems against the pinned Mathlib and Tau Ceti, 
 predicates, the instance and the definitions those statements need.
 
 * The Riemann hypothesis for a Dirichlet L-function and its equivalent forms (9.2–9.4): stated,
-  with the predicate `ZeroFreeRightOf` read through meromorphic orders, the predicate
-  `DirichletCharacter.GeneralizedRiemannHypothesis` on Mathlib's continued
-  `DirichletCharacter.LFunction`, and the instance `DirichletCharacter.instNeZeroConductor`, which
-  makes the L-function of the primitive character well typed. The predicate is that of
-  QuasiRiemannHypothesis §1.1 and the instance that of CharacterSumsOverFiniteFields §7.1; both are
-  declared here with the same bodies, since a roadmap's module is not imported.
-* The Riesz remainder of a primitive Dirichlet character under a zero-free half-plane (8.4a,
-  9.6 (c)): stated, with the Riesz sum `rieszSum`, the bundle `PrimitiveDirichletCharacter` of 10.3
-  and its remainder `PrimitiveDirichletCharacter.rieszRemainder`.
+  with Tau Ceti's predicate `TauCeti.ZeroFreeRightOf` (that of QuasiRiemannHypothesis §1.1) read
+  through meromorphic orders, the predicate `DirichletCharacter.GeneralizedRiemannHypothesis` on
+  Mathlib's continued `DirichletCharacter.LFunction`, and the instance
+  `DirichletCharacter.instNeZeroConductor`, which makes the L-function of the primitive character
+  well typed. The instance is that of CharacterSumsOverFiniteFields §7.1, declared here with the
+  same body, since a roadmap's module is not imported.
+* The Riesz remainder of a primitive Dirichlet character under a zero-free half-plane (9.6 (c)) is
+  not restated: the pinned Tau Ceti proves it as
+  `TauCeti.PrimitiveDirichletCharacter.exists_norm_rieszRemainder_le_rpow_of_zeroFreeRightOf`, a
+  bound `C y^(max σ (1/2))` for `y ≥ 1`, which is `C y^σ` for `σ ∈ [1/2, 1)`, on Tau Ceti's
+  `TauCeti.rieszSum`, `TauCeti.PrimitiveDirichletCharacter` and
+  `TauCeti.PrimitiveDirichletCharacter.rieszRemainder` (8.4a, 10.3).
 * Growth under a zero-free half-plane (9.7): the bounds for the Dedekind zeta function of a number
   field and for the L-function of a primitive ray-class character are stated in terms of the
   records `dedekindZetaData K` and `heckeData ψ` of LFunctions, their continued L-function
@@ -50,28 +54,14 @@ and are not stated.
 namespace TauCetiRoadmap.RiemannHypothesisForDirichletLFunctions.RiemannHypothesisStatementsAndConsequences
 
 open Filter Asymptotics
-open scoped ArithmeticFunction.vonMangoldt
-
-/-! ## Layer 8: Riesz sums, smoothed explicit formulas, abelian character sums -/
-
-/-- The Riesz sum (8.4a (a)): `∑_{1 ≤ n ≤ y} a(n) (y/n − 1)`, which is `0` for `y < 1`.
-For coefficients of the form `Λ(n) f(n)` it is [FormalProof],
-`Development/AutomorphicArithmetic/DedekindLFunctions/CharFamily.lean` (`Deduction.ramp`). -/
-noncomputable def rieszSum (a : ℕ → ℂ) (y : ℝ) : ℂ :=
-  ∑ n ∈ Finset.Icc 1 ⌊y⌋₊, a n * ((y : ℂ) / n - 1)
 
 /-! ## Layer 9: Riemann hypotheses as predicates and their conditional consequences -/
-
-/-- `f` is zero-free right of `σ` (QuasiRiemannHypothesis §1.1, used in 9.2): every `s` with
-`σ < Re s` has order at most `0`, so that poles are allowed and no value of `f` is read. -/
-def ZeroFreeRightOf (σ : ℝ) (f : ℂ → ℂ) : Prop :=
-  ∀ s : ℂ, σ < s.re → meromorphicOrderAt f s ≤ 0
 
 /-- The Riemann hypothesis is the absence of zeros of `ζ` right of the critical line, read
 through orders (9.3). The direction to `RiemannHypothesis` follows from [FormalProof],
 `Formalism/GammaFactorNonvanishing/RhOfRight.lean` (`Formalism.VW.rh_of_right`). -/
 theorem riemannHypothesis_iff_zeroFreeRightOf :
-    RiemannHypothesis ↔ ZeroFreeRightOf (1 / 2) riemannZeta := by
+    RiemannHypothesis ↔ TauCeti.ZeroFreeRightOf (1 / 2) riemannZeta := by
   sorry
 
 /-- The value form of the Riemann hypothesis (9.3); it needs no condition `s ≠ 1`, Mathlib's
@@ -86,7 +76,7 @@ its continued L-function has no zero right of `1/2`.
 Equivalent to `DirichletGRH χ` of AnalyticNumberTheoryPartI §1.6 (the strip forms of 9.4). -/
 def _root_.DirichletCharacter.GeneralizedRiemannHypothesis {N : ℕ} [NeZero N]
     (χ : DirichletCharacter ℂ N) : Prop :=
-  ZeroFreeRightOf (1 / 2) χ.LFunction
+  TauCeti.ZeroFreeRightOf (1 / 2) χ.LFunction
 
 /-- The value form (9.4): no value `L(s, χ)` with `1/2 < Re s` vanishes, the pole of the
 principal character at `1` excepted. -/
@@ -140,44 +130,6 @@ theorem generalizedRiemannHypothesis_primitiveCharacter_iff {N : ℕ} [NeZero N]
     χ.primitiveCharacter.GeneralizedRiemannHypothesis ↔ χ.GeneralizedRiemannHypothesis := by
   sorry
 
-/-! ## Layer 10: Primitive Dirichlet characters, conductors and gamma factors -/
-
-/-- A primitive Dirichlet character bundled with its conductor (10.3): a level, a character of that
-level and a proof that it is primitive. It corresponds to [FormalProof],
-`Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/PrimePairSizeCondition.lean`
-(`Formalism.HC.PChar`), whose level is a natural number `N` with an instance `NeZero N` where the
-level here is in `ℕ+`. -/
-structure PrimitiveDirichletCharacter where
-  /-- The level, which is the conductor. -/
-  level : ℕ+
-  /-- The character. -/
-  character : DirichletCharacter ℂ level
-  /-- The character is primitive. -/
-  isPrimitive : character.IsPrimitive
-
-/-- The Riesz remainder of a primitive Dirichlet character (8.4a (b)):
-`∑_{n ≤ y} Λ(n) χ(n) (y/n − 1) + y · L′/L(1, χ)` for `χ ≠ 1`, and
-`∑_{n ≤ y} Λ(n) (y/n − 1) − y log y + (1 + γ) y` at level `1`. It agrees with [FormalProof],
-`Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/Analytic.lean`
-(`Formalism.HC.An.gChi`) at its character; that function is defined for every character modulo
-`N`. -/
-noncomputable def PrimitiveDirichletCharacter.rieszRemainder (χ : PrimitiveDirichletCharacter)
-    (y : ℝ) : ℂ :=
-  if χ.level = 1 then
-    rieszSum (fun n ↦ (Λ n : ℂ)) y - y * Real.log y + (1 + Real.eulerMascheroniConstant) * y
-  else
-    rieszSum (fun n ↦ (Λ n : ℂ) * χ.character n) y + y * logDeriv χ.character.LFunction 1
-
-/-! ## Layer 9: consequences -/
-
-/-- The Riesz remainder under a zero-free half-plane (9.6 (c)): if `L(·, χ)` is zero-free right of
-`σ ∈ [1/2, 1)`, then `‖rieszRemainder χ y‖ ≤ C y^σ` for `y ≥ 2`. -/
-theorem PrimitiveDirichletCharacter.norm_rieszRemainder_le_of_zeroFreeRightOf
-    (χ : PrimitiveDirichletCharacter) {σ : ℝ} (hσ : σ ∈ Set.Ico (1 / 2 : ℝ) 1)
-    (h : ZeroFreeRightOf σ χ.character.LFunction) :
-    ∃ C : ℝ, ∀ y : ℝ, 2 ≤ y → ‖χ.rieszRemainder y‖ ≤ C * y ^ σ := by
-  sorry
-
 /-- Under the Riemann hypothesis, `log |ζ(1/2 + it)| ≤ C log |t|/log log |t|` for `|t| ≥ 16`
 (9.7 (ii), at `ℚ`). -/
 theorem log_norm_riemannZeta_le_of_riemannHypothesis (h : RiemannHypothesis) :
@@ -204,7 +156,7 @@ Dedekind zeta function of `K` is zero-free right of `σ ∈ [1/2, 1)`, then
 that depend on `K` and not on `σ`. -/
 theorem primePsi_primeCount_of_zeroFreeRightOf (K : Type*) [Field K] [NumberField K] :
     ∃ C x₀ : ℝ, ∀ σ ∈ Set.Ico (1 / 2 : ℝ) 1,
-      ZeroFreeRightOf σ (TauCeti.meromorphicContinuation 1 (NumberField.dedekindZeta K)) →
+      TauCeti.ZeroFreeRightOf σ (TauCeti.meromorphicContinuation 1 (NumberField.dedekindZeta K)) →
         ∀ x ≥ x₀, |TauCeti.primePsi K Set.univ x - x| ≤ C * x ^ σ * Real.log x ^ 2 ∧
           |TauCeti.primeCount K Set.univ x - TauCeti.Real.logIntegral x| ≤
             C * x ^ σ * Real.log x := by

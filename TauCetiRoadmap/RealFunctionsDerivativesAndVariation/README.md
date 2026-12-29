@@ -816,7 +816,7 @@ Completion means:
   continuity, monotonicity, values, image of the Cantor set, almost-everywhere vanishing
   derivative, variation `1` and failure of absolute continuity. It is the negative control of
   Layers 2–4 and the building block of §4.4.
-- `TauCeti/MeasureTheory/Covering/EssentialBoundary.lean`, imported by `Suggested.lean`: the
+- `TauCeti/MeasureTheory/Covering/EssentialBoundary/Basic.lean`, imported by `Suggested.lean`: the
   density `TauCeti.HasDensityAt μ s x d` of `s` at `x`, the convergence of
   `μ (s ∩ closedBall x r) / μ (closedBall x r)` to `d` as `r → 0⁺`; the essential interior and
   exterior (`TauCeti.essentialExterior`); and Lebesgue's density theorem

@@ -1,0 +1,35 @@
+<!--tauceti-status:v1 {"roadmap":"LaguerreJacobi","to_sha":"60d20a3f9e61779462285003ca03dae654693043","ts":"2026-12-24T00:24:15Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","state":"done"},{"id":"Layer 6","state":"done"}],"readme_sha":"f79de7e2d92ee011fdfdcd5a37d1625df95a9120488a97654e2607bb9976cf16","roadmap":"LaguerreJacobi","to_sha":"60d20a3f9e61779462285003ca03dae654693043"}-->
+# Status: LaguerreJacobi
+
+This file documents the status of the LaguerreJacobi roadmap up until `60d20a3` (2026-12-24T00:24:15Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** All six layers are done. Both one-variable families have their orthogonality relations and their weighted and unweighted Hilbert bases, and the tensor bases are in place in finitely many variables. The Legendre, Gegenbauer and Chebyshev specializations are all proved, so no target of the roadmap remains open.
+
+### Named results
+
+- **The Jacobi orthogonality relation** — for `α, β > -1`, `∫₋₁¹ Pₘ^{(α,β)} Pₙ^{(α,β)} (1-x)^α (1+x)^β dx = δₘₙ hₙ`, where `hₙ` is a single positive sequence that also covers the `0/0` edge `n = 0`, `α + β = -1` ([`Polynomial.integral_jacobi_mul_jacobi_jacobiMeasure`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Jacobi/Orthogonality.html#Polynomial.integral_jacobi_mul_jacobi_jacobiMeasure)).
+- **The Laguerre orthogonality relation** — for real `α > -1`, `∫₀^∞ Lₘ^{(α)} Lₙ^{(α)} x^α e^{-x} dx = δₘₙ Γ(n+α+1)/n!` ([`Polynomial.integral_laguerre_mul_laguerre_laguerreMeasure`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Laguerre/Orthogonality.html#Polynomial.integral_laguerre_mul_laguerre_laguerreMeasure)).
+- **The Hilbert bases** — the normalized polynomials form a Hilbert basis of the weighted `L²`, and multiplied by the square root of the weight they form one of the unweighted `L²` of the interval. Products of these in finitely many variables give the tensor bases, with parameters that may vary by coordinate ([`Polynomial.exists_hilbertBasis_jacobiFunction`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Jacobi/HilbertBasis.html#Polynomial.exists_hilbertBasis_jacobiFunction), [`Polynomial.exists_hilbertBasis_pi_laguerreFunction`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Laguerre/Pi.html#Polynomial.exists_hilbertBasis_pi_laguerreFunction)).
+- **The Gegenbauer–Jacobi relation** — `(λ+1/2)ₙ · Cₙ^{(λ)} = (2λ)ₙ · Pₙ^{(λ-1/2,λ-1/2)}` over every ℚ-algebra, with no invertibility hypothesis (DLMF 18.7.1 with the denominator cleared). Through it, Gegenbauer orthogonality and the Gegenbauer basis for `-1/2 < λ`, `λ ≠ 0` follow from the Jacobi theory ([`Polynomial.ascPochhammer_smeval_smul_gegenbauer`](https://taucetiproject.org/docs/TauCeti/RingTheory/Polynomial/Jacobi/Gegenbauer.html#Polynomial.ascPochhammer_smeval_smul_gegenbauer), [`Polynomial.integral_gegenbauer_mul_gegenbauer`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Jacobi/Gegenbauer/Orthogonality.html#Polynomial.integral_gegenbauer_mul_gegenbauer)).
+- **Chebyshev polynomials as Jacobi polynomials** — `Pₙ^{(-1/2,-1/2)} = ((1/2)ₙ/n!) Tₙ`. Together with the identification of the Jacobi measure with Mathlib's Chebyshev measure and the norm values `π` and `π/2`, this confirms the Jacobi norm constant at the edge where a wrong one would show ([`Polynomial.jacobi_neg_half_neg_half_eq_T`](https://taucetiproject.org/docs/TauCeti/RingTheory/Polynomial/Jacobi/Chebyshev.html#Polynomial.jacobi_neg_half_neg_half_eq_T)).
+
+### Notable definitions and infrastructure
+
+- **The Laguerre and Jacobi polynomials** ([`Polynomial.laguerre`](https://taucetiproject.org/docs/TauCeti/RingTheory/Polynomial/Laguerre/Basic.html#Polynomial.laguerre), [`Polynomial.jacobi`](https://taucetiproject.org/docs/TauCeti/RingTheory/Polynomial/Jacobi/Basic.html#Polynomial.jacobi)) — explicit sums over any commutative ℚ-algebra, so the algebraic identities hold uniformly in the parameters.
+- **The Gegenbauer polynomials** ([`Polynomial.gegenbauer`](https://taucetiproject.org/docs/TauCeti/RingTheory/Polynomial/Jacobi/Gegenbauer.html#Polynomial.gegenbauer)) — a total definition by their own explicit sum, with degree `n` whenever `(λ)ₙ ≠ 0` and the degenerate parameter `λ = 0` handled rather than excluded. Their norm [`Polynomial.gegenbauerNormSq`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Jacobi/Gegenbauer/Norm.html#Polynomial.gegenbauerNormSq) is positive on the whole orthogonality range.
+- **The normalization lemma for the Jacobi measure** ([`Polynomial.exists_hilbertBasis_jacobiMeasure_of_orthogonal`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Jacobi/HilbertBasis.html#Polynomial.exists_hilbertBasis_jacobiMeasure_of_orthogonal)) — any orthogonal family of real polynomials of exact degree `n` with positive norms gives a Hilbert basis. It turns any such orthogonality relation for a Jacobi weight into a basis.
+
+### Roadmap coverage
+
+Layers 1 to 6 are done. In §6.1, Legendre orthogonality holds in the roadmap's `jacobi 0 0` form on `[-1, 1]` ([`Polynomial.integral_jacobi_zero_zero_mul_jacobi_zero_zero`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Legendre/Orthogonality.html#Polynomial.integral_jacobi_zero_zero_mul_jacobi_zero_zero)). Mathlib's shifted Legendre polynomials are orthogonal on `[0, 1]` with norms `1/(2n+1)` ([`Polynomial.integral_shiftedLegendre_mul_shiftedLegendre`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Legendre/Orthogonality.html#Polynomial.integral_shiftedLegendre_mul_shiftedLegendre)), and the `1 - 2X` transport is in place. As the README intends, the Legendre basis is the `α = β = 0` case of the Jacobi basis, not a separate lemma. Everything §6.2 lists is in the tree: coefficients, degree, the `λ = 0` degeneracy, the multiplied-out Jacobi relation, orthogonality and the basis. §6.3 was already complete.
+
+## The frontier
+
+- **Nothing remains on this roadmap.** Every target named in the README is realised in the tree; the only README names the search does not find are Mathlib's own, plus the tensor bases and Jacobi reflection, which exist under the names `TauCeti.exists_hilbertBasis_pi_jacobiMeasure` and `Polynomial.jacobi_comp_neg_X`.
+- **Downstream consumers** — the README lists SpecialFunctionsBessel as the consumer of §§6.1–6.2, along with the confluent and quantum roadmaps for Layers 1 and 2. The tree already holds [a contraction of Gegenbauer polynomials to Bessel functions](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Bessel/GegenbauerContraction.html#Polynomial.tendsto_gegenbauer_besselJ), so that hand-off has begun. Further work belongs to those roadmaps.

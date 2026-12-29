@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny
+public import TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny.Basic
 
 /-!
 # Complex multiplication and explicit reciprocity, Part II: target signatures

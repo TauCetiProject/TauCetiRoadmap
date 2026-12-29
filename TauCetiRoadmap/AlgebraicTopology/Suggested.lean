@@ -4,7 +4,7 @@ public import Mathlib
 public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
 public import TauCeti.AlgebraicTopology.ClassifyingSpace.Torsion
 public import TauCeti.AlgebraicTopology.Cohomology.Cap.Basic
-public import TauCeti.AlgebraicTopology.Cohomology.Cup
+public import TauCeti.AlgebraicTopology.Cohomology.Cup.Basic
 public import TauCeti.AlgebraicTopology.Cohomology.Kronecker
 public import TauCeti.AlgebraicTopology.EilenbergMacLane.Basic
 public import TauCeti.AlgebraicTopology.Homotopy.CWApproximation.Naturality
@@ -17,7 +17,7 @@ public import TauCeti.AlgebraicTopology.Singular.Relative
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.NumberedFiber
 public import TauCeti.Topology.CWComplex.Classical.CWType
 public import TauCeti.Topology.CWComplex.Classical.FiniteCWType
-public import TauCeti.Topology.Homotopy.LusternikSchnirelmann
+public import TauCeti.Topology.Homotopy.LusternikSchnirelmann.Basic
 public import TauCeti.Topology.Homotopy.SerreFibration.Basic
 
 /-!
@@ -486,14 +486,14 @@ theorem properStrongDeformationRetract_of_inverse
     {X : Type u} [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X]
     (A : Set X) (hA : HasProperHomotopyExtensionProperty A)
     (hincl : IsProperMap (Subtype.val : A → X)) (g : C(X, A)) (hg : IsProperMap g)
-    (H : ContinuousMap.Homotopy (g.comp ⟨Subtype.val, continuous_subtype_val⟩)
+    (H : ContinuousMap.Homotopy (g.comp ⟨Subtype.val, continuous_subtypeVal⟩)
       (ContinuousMap.id A))
     (K : ContinuousMap.Homotopy
-      ((⟨Subtype.val, continuous_subtype_val⟩ : C(A, X)).comp g) (ContinuousMap.id X))
+      ((⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X)).comp g) (ContinuousMap.id X))
     (hH : IsProperMap H) (hK : IsProperMap K) :
     ∃ r : C(X, A), IsProperMap r ∧ (∀ a : A, r (a : X) = a) ∧
       ∃ H : (ContinuousMap.id X).HomotopyRel
-        ((⟨Subtype.val, continuous_subtype_val⟩ : C(A, X)).comp r) A,
+        ((⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X)).comp r) A,
         IsProperMap H := by
   sorry
 

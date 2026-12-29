@@ -26,7 +26,9 @@ Each group of headlines and what it lacks:
   points (H6.2–H6.8) require the paired Hilbert torsion moduli and its universal family;
   even the elliptic variant requires paired torsion moduli and finite étale descent.
 * The Hilbert centre and type comparisons (H0) and the canonical quaternionic
-  curve and PEL bridge (R18.1) require Shimura data and canonical-model carriers.
+  curve and PEL bridge (R18.1) require Shimura data and canonical-model carriers; of these, pure
+  Shimura data are at the pin (`TauCeti.Shimura.PureDatum`, in
+  `TauCeti/Geometry/Shimura/ShimuraData/Pure.lean`).
 * Drinfeld representability, formal arithmetic quotients, Čerednik–Drinfeld uniformisation
   and its level tower (R18.5.5, R18.5.7, R18.5.11, R18.5.12a–R18.5.12c, R18.5.13, R18.5.15, R18.5.21) require
   special formal quaternionic modules, the formal Drinfeld curve and its rigid generic fibre.

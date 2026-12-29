@@ -724,7 +724,7 @@ the relative inertia `I_{𝒳/𝒴} → 𝒳` is flat and locally of finite pres
 presentation `[U/R]`, let `G` be the stabilizer of the groupoid (flat and locally of finite
 presentation as a base change of the inertia), form `R/G` by the free action of `G` on `R` (an
 algebraic space by `artinBootstrap`), and show that `𝒳 → U/(R/G)` is a gerbe over an algebraic
-space. *Needs:* 2.1–2.3; SchemeAndStackFoundations §1.14 (`stabilizer`), §1.17 (`artinBootstrap`),
+space. *Needs:* 2.1–2.3; SchemeAndStackFoundations §1.14 (`stabilizer`), §1.14a (`artinBootstrap`),
 §1.20 (`stack_presentation`, `inertia`, `setoid_criterion`); gap:inertia-of-presentations (the
 stabilizer of the presentation is a base change of the inertia); gap:flat-groupoid-quotients;
 gap:stack-morphism-permanence.
@@ -1855,7 +1855,7 @@ have no second carrier.
   and `QuasiCompactStack`, `Stacks.points` with its topology, locally Noetherian and separated
   stacks, smooth presentations, quotient stacks `[U/R]`, `[X/G]` and `BG`, and quasi-coherent
   modules with their description on a presentation (giving `QCoh(BG)` as comodules, Convention 9);
-  §§1.7–1.9, 1.13–1.15 and 1.17 for algebraic spaces, group spaces, groupoids, stabilizers, torsors
+  §§1.7–1.9, 1.13–1.15 and 1.14a for algebraic spaces, group spaces, groupoids, stabilizers, torsors
   and Artin's bootstrap; §1.23's moduli functor for the base of a gerbe; §4.8's infinitesimal
   neighbourhoods `V(I^{n+1})` of a closed subscheme, which 0.4 extends to stacks; §4.12 generic
   flatness.
@@ -2034,7 +2034,7 @@ Declarations and line numbers are those of the pinned revision
 - §1.9 (`IsSeparatedSpace`, `QuasiSeparatedSpace`, `LocallySeparatedSpace`, `QuasiCompactSpace`,
   `IsProperSpace`): separation, local separation and quasi-compactness of morphisms of spaces.
 - §1.13 (`Groups.GroupSpace`), §1.14 (`Groupoid`, `Groupoid.restrict`, `stabilizer`, `stabilizerAt`),
-  §1.15 (`Groups.IsTorsor`), §1.17 (`artinBootstrap`): group spaces, groupoids with their
+  §1.15 (`Groups.IsTorsor`), §1.14a (`artinBootstrap`): group spaces, groupoids with their
   restriction and stabilizers, torsors, and Artin's bootstrap theorem.
 - §1.18 (*StackInGroupoids*, `twoFiberProduct`, `Stack.stackification`): the carrier and
   2-fibre products.

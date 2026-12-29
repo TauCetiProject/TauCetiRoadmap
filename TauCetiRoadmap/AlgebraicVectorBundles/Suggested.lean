@@ -2,7 +2,7 @@ import Mathlib
 import TauCeti.AlgebraicGeometry.VectorBundle.Rank
 import TauCeti.AlgebraicGeometry.VectorBundle.Determinant.LocallyConstantRank
 import TauCeti.AlgebraicGeometry.Modules.Pullback.Basic
-import TauCeti.AlgebraicGeometry.Modules.Pullback.InternalHom.Basic
+import TauCeti.AlgebraicGeometry.Modules.Pullback.InternalHom.Evaluation
 import TauCeti.AlgebraicGeometry.Modules.SymmetricPower.Pullback.Basic
 import TauCeti.AlgebraicGeometry.Modules.ExteriorPower.Pullback.Basic
 import TauCeti.AlgebraicGeometry.LineBundle.Class
@@ -17,15 +17,15 @@ theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, on the nati
 morphism of ringed spaces is a continuous map `f` of `TopCat` with sheaves of commutative rings on
 both sides and a morphism `φ` of sheaves of rings from the target's structure sheaf to the
 pushforward of the source's; its module pullback is Mathlib's `SheafOfModules.pullback φ` with Tau
-Ceti's oplax monoidal structure `TauCeti.SheafOfModules.pullbackOplaxMonoidal`, and its power
-comparisons are Tau Ceti's `TauCeti.SheafOfModules.pullbackSymmetricPowerComparison` and
-`TauCeti.SheafOfModules.pullbackExteriorPowerComparison`. A morphism of schemes `f` is the
+Ceti's oplax monoidal structure `SheafOfModules.pullbackOplaxMonoidal`, and its power
+comparisons are Tau Ceti's `SheafOfModules.pullbackSymmetricPowerComparison` and
+`SheafOfModules.pullbackExteriorPowerComparison`. A morphism of schemes `f` is the
 instance `f.base`, `f.toRingCatSheafHom`, at which these are definitionally Tau Ceti's scheme-level
 `Scheme.Modules.pullback f` and its comparisons. The existence of the left adjoint,
 `(SheafOfModules.pushforward φ).IsRightAdjoint`, is carried as an instance argument: it holds for
 every such `φ` by Mathlib's construction of `SheafOfModules.pullback`, but instance search does not
 find it for a general continuous map. On schemes the internal-Hom base-change comparison is Tau
-Ceti's `pullbackIhomComparison`, and the determinant and Picard group are Tau Ceti's
+Ceti's `CategoryTheory.Functor.ihomComparison`, and the determinant and Picard group are Tau Ceti's
 `FiniteLocallyFreeSheaf.det` and `LineBundleClass`.
 
 The names `isFiniteLocallyFree`, `FiniteLocallyFreeSheaf`, `isFiniteLocallyFreeOfRank` and
@@ -37,7 +37,7 @@ Headline theorems of the roadmap that are not statable at the pins:
 
 * flat base change of internal Hom from a finitely presented source along a morphism of ringed
   spaces (Layer 2): the base-change comparison `f^* Hom(M, N) → Hom(f^* M, f^* N)` exists at the
-  pin only on schemes and for a quasi-coherent source, where it is built from the inverse of the
+  pin on schemes, where it is built from the inverse of the
   tensor comparison; the scheme case is stated;
 * the canonical isomorphism `det E′ ⊗ det E″ ≅ det E` of a short exact sequence of finite locally
   free sheaves, given locally by `e′ ⊗ ẽ″ ↦ e′ ∧ ẽ″` for lifts `ẽ″`, and its split case
@@ -93,8 +93,8 @@ noncomputable abbrev determinantObj {X : Scheme.{u}} (E : FiniteLocallyFreeSheaf
 /-- For every morphism of ringed spaces `(f, φ) : Y → X` and every pair of `𝒪_X`-modules, the
 canonical oplax tensor comparison `f^* (E ⊗ F) → f^* E ⊗ f^* F` of module pullback is invertible,
 without flatness or quasi-coherence assumptions (Stacks Project, Tag 01CD). For a morphism of
-schemes this is the instance `f.base`, `f.toRingCatSheafHom`, where Tau Ceti proves it when one
-factor is quasi-coherent (`Scheme.Modules.isIso_pullback_δ_of_isQuasicoherent`). Together with the
+schemes this is the instance `f.base`, `f.toRingCatSheafHom`, where Tau Ceti proves it for arbitrary
+module sheaves (`Scheme.Modules.isIso_pullback_δ`). Together with the
 pinned unit isomorphism and symmetry law this makes pullback strong symmetric monoidal on all
 module sheaves. The argument `(SheafOfModules.pushforward φ).IsRightAdjoint` is the existence of
 the pullback, which holds for every `φ`. -/
@@ -113,14 +113,13 @@ theorem pullback_tensor_isIso {X Y : TopCat.{u}} (f : Y ⟶ X)
 
 /-- Along a flat morphism of schemes `f : X ⟶ Y`, the canonical comparison
 `f^* Hom(M, N) → Hom(f^* M, f^* N)` is an isomorphism for every finitely presented `M` and every
-`𝒪_Y`-module `N`, quasi-coherent or not (Stacks Project, Tag 0C6I). Tau Ceti proves this for a
-quasi-coherent target (`Scheme.Hom.isIso_pullbackIhomComparison_app`), and for a finite locally free
-source and every target and morphism (`FiniteLocallyFreeSheaf.isIso_pullbackIhomComparison`). The
-comparison is built on the quasi-coherence of `M`, which finite presentation implies; it is carried
-as an instance argument because instance search does not derive it on `Y.Modules`. -/
+`𝒪_Y`-module `N`, quasi-coherent or not (Stacks Project, Tag 0C6I). Tau Ceti proves this
+for any target (`Scheme.Hom.isIso_pullback_ihomComparison_app`), and for a finite locally free
+source and every target and morphism (`FiniteLocallyFreeSheaf.isIso_pullback_ihomComparison`).
+Finite presentation implies the quasi-coherence of `M`, which is carried as an instance argument. -/
 theorem isIso_pullbackIhomComparison_app_of_flat {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
     (M N : Y.Modules) [M.IsFinitePresentation] [M.IsQuasicoherent] :
-    IsIso ((pullbackIhomComparison M f).app N) := by
+    IsIso (((Scheme.Modules.pullback f).ihomComparison M).app N) := by
   sorry
 
 /-! ## Layer 3: symmetric and exterior powers, determinant -/
@@ -130,8 +129,8 @@ spaces `(f, φ) : X → Y` and every `n`, Tau Ceti's canonical comparison
 `f^* (Symⁿ M) → Symⁿ (f^* M)` for the pullback adjunction is a natural isomorphism, for every
 `𝒪_Y`-module `M` (Stacks Project, Tag 01CI). For a morphism of schemes this is the instance
 `f.base`, `f.toRingCatSheafHom`, which is `Scheme.Modules.pullbackSymmetricPowerComparison f n`;
-Tau Ceti proves invertibility there at quasi-coherent `M`
-(`isIso_pullbackSymmetricPowerComparison_app`) and in degree one. -/
+Tau Ceti proves invertibility there for every `M`
+(`isIso_pullbackSymmetricPowerComparison_app`). -/
 theorem symmetricPower_pullback_isIso {X Y : TopCat.{u}} (f : X ⟶ Y)
     {𝒪X : Sheaf (Opens.grothendieckTopology X) CommRingCat.{u}}
     {𝒪Y : Sheaf (Opens.grothendieckTopology Y) CommRingCat.{u}}
@@ -139,7 +138,7 @@ theorem symmetricPower_pullback_isIso {X Y : TopCat.{u}} (f : X ⟶ Y)
       ((Opens.map f).sheafPushforwardContinuous RingCat.{u} _ _).obj
         (TauCeti.SheafOfModules.ringCatSheaf 𝒪X))
     [(SheafOfModules.pushforward.{u} φ).IsRightAdjoint] (n : ℕ) :
-    IsIso (TauCeti.SheafOfModules.pullbackSymmetricPowerComparison
+    IsIso (SheafOfModules.pullbackSymmetricPowerComparison
       (SheafOfModules.pullbackPushforwardAdjunction.{u} φ) n) := by
   sorry
 
@@ -148,8 +147,8 @@ spaces `(f, φ) : X → Y` and every `n`, Tau Ceti's canonical comparison
 `f^* (∧ⁿ M) → ∧ⁿ (f^* M)` for the pullback adjunction is a natural isomorphism, for every
 `𝒪_Y`-module `M` (Stacks Project, Tag 01CI). For a morphism of schemes this is the instance
 `f.base`, `f.toRingCatSheafHom`, which is `Scheme.Modules.pullbackExteriorPowerComparison f n`;
-Tau Ceti proves invertibility there at quasi-coherent `M`
-(`isIso_pullbackExteriorPowerComparison_app`) and in degree one. -/
+Tau Ceti proves invertibility there for every `M`
+(`isIso_pullbackExteriorPowerComparison_app`). -/
 theorem exteriorPower_pullback_isIso {X Y : TopCat.{u}} (f : X ⟶ Y)
     {𝒪X : Sheaf (Opens.grothendieckTopology X) CommRingCat.{u}}
     {𝒪Y : Sheaf (Opens.grothendieckTopology Y) CommRingCat.{u}}
@@ -157,7 +156,7 @@ theorem exteriorPower_pullback_isIso {X Y : TopCat.{u}} (f : X ⟶ Y)
       ((Opens.map f).sheafPushforwardContinuous RingCat.{u} _ _).obj
         (TauCeti.SheafOfModules.ringCatSheaf 𝒪X))
     [(SheafOfModules.pushforward.{u} φ).IsRightAdjoint] (n : ℕ) :
-    IsIso (TauCeti.SheafOfModules.pullbackExteriorPowerComparison
+    IsIso (SheafOfModules.pullbackExteriorPowerComparison
       (SheafOfModules.pullbackPushforwardAdjunction.{u} φ) n) := by
   sorry
 

@@ -3,13 +3,13 @@ Copyright (c) 2026 Kitware, Inc. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib
-import TauCeti.Analysis.InnerProductSpace.LinearPMap.Sylvester
-import TauCeti.Analysis.InnerProductSpace.LinearPMap.SpectralSeparation
+import TauCeti.Topology.Algebra.Module.LinearPMap.Sylvester
+import TauCeti.Analysis.InnerProductSpace.LinearPMap.Spectral.Separation
 import TauCeti.Analysis.InnerProductSpace.Projection.TanTheta
 import TauCeti.Analysis.InnerProductSpace.RayleighRitz
 import TauCeti.Analysis.InnerProductSpace.Spectral.Eigenframe
 import TauCeti.Analysis.InnerProductSpace.PointSpectrum
-import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Frobenius
+import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Frobenius.Basic
 import TauCeti.Topology.Algebra.Module.LinearPMap.Intertwining
 
 /-!

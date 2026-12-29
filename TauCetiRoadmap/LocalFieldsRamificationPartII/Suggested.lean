@@ -30,6 +30,8 @@ Headline theorems stated below:
 * finite presentation, over an arbitrary domain, of flat finite-type algebras and of finite
   modules over finite-type algebras that are flat over the domain (Layer 1);
 * Krasner's lemma over a henselian, not necessarily complete, rank-one normed field (Layer 4);
+* for a henselian rank-one normed field `K`: `K` is separably closed in its completion `K̂`, and
+  `G_K̂ ≅ G_K` (Layer 4);
 * the algebraic Abhyankar inequality and the resulting height bound (Layer 5).
 
 Headline theorems not statable at the pins:
@@ -163,6 +165,26 @@ theorem isKrasner_of_henselianLocalRing (K L : Type*) [NontriviallyNormedField K
     [IsUltrametricDist K] [NormedField L] [NormedAlgebra K L] [Algebra.IsAlgebraic K L]
     [HenselianLocalRing (NormedField.valuation (K := K)).valuationSubring] :
     IsKrasner K L := by
+  sorry
+
+/-- **A henselian field of height one is separably closed in its completion.** Let `K` be a
+nontrivially normed field with an ultrametric norm whose valuation ring is henselian. Every element
+of the completion `K̂` that is separable algebraic over `K` lies in `K`. The extension `K̂/K` need
+not be separable (Gitin–Koenigsmann–Stock 2026, proof of Proposition 2.34). -/
+theorem mem_range_algebraMap_completion_of_isSeparable (K : Type*) [NontriviallyNormedField K]
+    [IsUltrametricDist K] [HenselianLocalRing (NormedField.valuation (K := K)).valuationSubring]
+    {x : UniformSpace.Completion K} (hx : IsSeparable K x) :
+    x ∈ (algebraMap K (UniformSpace.Completion K)).range := by
+  sorry
+
+/-- **The absolute Galois group of the completion.** Let `K` be a nontrivially normed field with
+an ultrametric norm whose valuation ring is henselian, and `K̂` its completion. Then `G_K̂ ≅ G_K`
+as profinite groups; the README specifies the isomorphism as restriction along a `K`-embedding
+`Kᵃ → K̂ᵃ` (Gitin–Koenigsmann–Stock 2026, Proposition 2.34). -/
+theorem nonempty_absoluteGaloisGroup_completion_equiv (K : Type*) [NontriviallyNormedField K]
+    [IsUltrametricDist K] [HenselianLocalRing (NormedField.valuation (K := K)).valuationSubring] :
+    Nonempty (Field.absoluteGaloisGroup (UniformSpace.Completion K) ≃ₜ*
+      Field.absoluteGaloisGroup K) := by
   sorry
 
 /-! ## Layer 5: the Abhyankar inequality and the height bound -/

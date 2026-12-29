@@ -1,8 +1,8 @@
 module
 
 public import Mathlib
-public import TauCeti.Analysis.SpecialFunctions.BesselI
-public import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric
+public import TauCeti.Analysis.SpecialFunctions.Bessel.I
+public import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Basic
 
 /-!
 # Bessel functions: target signatures
@@ -12,11 +12,13 @@ one or more per layer, under the layer titles of `README.md`. The definitive doc
 `README.md`, which states every target; this file states a selection of them, and discharging it
 finishes neither a layer nor the roadmap.
 
-Two headlines cannot be stated at the pins, because their carriers belong to roadmaps that are
+One headline cannot be stated at the pins, because its carriers belong to a roadmap that is
 not yet in Tau Ceti: the order derivatives 10.15.6–10.15.9 of 2.4 need `sinIntegral` and
-`cosIntegral` of SpecialFunctionsEiLiErfIncompleteGamma, and the relations of 8.1 and 8.3 to the
+`cosIntegral` of SpecialFunctionsEiLiErfIncompleteGamma. The relations of 8.1 and 8.3 to the
 parabolic cylinder functions need `parabolicCylinderU` and `Real.parabolicCylinderW` of
-SpecialFunctionsParabolicCylinder. The continued fraction 10.10.1 of 4.5 is stated with Mathlib's
+SpecialFunctionsParabolicCylinder, which the pinned Tau Ceti has (in
+`TauCeti/Analysis/SpecialFunctions/ParabolicCylinder/Functions.lean` and `RealSolutions.lean`);
+they are not stated here. The continued fraction 10.10.1 of 4.5 is stated with Mathlib's
 `GenContFract`. The Airy relation of 8.2 is stated with a roadmap-local copy of
 SpecialFunctionsAiry's pinned `Ai`, and the agreement of `K_ν` with AnalyticNumberTheoryPartI's
 positive-axis `besselK` with a roadmap-local copy of that definition.
@@ -395,7 +397,7 @@ AnalyticNumberTheoryPartI's definition of `Y_ν` on `Re z > 0` (its §3.23b), so
 agreement of the two definitions. -/
 theorem besselY_eq_schlafli (ν : ℂ) {z : ℂ} (hz : 0 < z.re) :
     besselY ν z =
-      (π : ℂ)⁻¹ * ∫ θ in (0 : ℝ)..π, Complex.sin (z * Real.sin θ - ν * θ) -
+      (π : ℂ)⁻¹ * (∫ θ in (0 : ℝ)..π, Complex.sin (z * Real.sin θ - ν * θ)) -
         (π : ℂ)⁻¹ * ∫ t in Ioi (0 : ℝ),
           (cexp (ν * t) + cexp (-(ν * t)) * Complex.cos (ν * π)) * cexp (-(z * Real.sinh t)) := by
   sorry

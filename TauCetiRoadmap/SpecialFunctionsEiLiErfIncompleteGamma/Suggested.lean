@@ -1,11 +1,11 @@
 module
 
 public import Mathlib
-public import TauCeti.Analysis.SpecialFunctions.Erf
-public import TauCeti.Analysis.SpecialFunctions.IncompleteGamma
-public import TauCeti.Analysis.SpecialFunctions.IncompleteBeta
-public import TauCeti.Analysis.SpecialFunctions.LogIntegral
-public import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric
+public import TauCeti.Analysis.SpecialFunctions.Erf.Basic
+public import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Basic
+public import TauCeti.Analysis.SpecialFunctions.IncompleteBeta.Basic
+public import TauCeti.Analysis.SpecialFunctions.LogIntegral.Basic
+public import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Basic
 
 /-!
 # Exponential, logarithmic, error and incomplete Gamma functions: suggested target signatures

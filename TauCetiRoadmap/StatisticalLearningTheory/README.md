@@ -1548,11 +1548,11 @@ prediction, differential privacy or fairness criterion.
 ### From Tau Ceti
 
 - **Bounded differences:** `TauCeti.Probability.hasSubgaussianMGF_of_bounded_differences_fin`
-  (`TauCeti/Probability/McDiarmid.lean`): a measurable `f : (Fin n → β) → ℝ` that changes by at
+  (`TauCeti/Probability/McDiarmid/Basic.lean`): a measurable `f : (Fin n → β) → ℝ` that changes by at
   most `c` when one coordinate changes satisfies `HasSubgaussianMGF` with parameter `n (c/2)²`
   under the product measure, which gives McDiarmid's inequality.
 - **Bernstein's inequality:** `ProbabilityTheory.iIndepFun.measureReal_abs_sum_ge_le_of_abs_le`
-  (`TauCeti/Probability/Moments/Bernstein.lean`): for independent centred `X i` with `|X i| ≤ b`,
+  (`TauCeti/Probability/Moments/Bernstein/Basic.lean`): for independent centred `X i` with `|X i| ≤ b`,
   `μ(ε ≤ |∑ X i|) ≤ 2 exp(-ε²/(2(v + bε/3)))` with `v = ∑ E X i²`.
 - **Laplace laws:** `TauCeti.Probability.laplaceMeasure μ b`, the law with density
   `(2b)⁻¹ exp(-|x - μ|/b)`, and `TauCeti.Probability.isProbabilityMeasure_laplaceMeasure` for

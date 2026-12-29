@@ -1,48 +1,48 @@
-<!--tauceti-status:v1 {"roadmap":"SeibergWittenTheory","to_sha":"aa6e43e14b2556add36c8149e543f059a45926d3","ts":"2026-11-13T23:20:12Z"}-->
+<!--tauceti-status:v1 {"roadmap":"SeibergWittenTheory","to_sha":"4cd3b42a25e85719b5cd4cc31e3d3e82a40dfc91","ts":"2026-12-23T19:49:16Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"the normalization c1(L) = [iF_A/2π] of §1.4; pullback and isometry naturality of the spinor bundles in §1.2","state":"partial"},{"id":"Layer 2","remaining":"the Sobolev H^s bounds for q and its polarization (§2.3)","state":"partial"},{"id":"Layer 3","remaining":"the Spinc Weitzenbock formula (§3.2), the Dirac index (§3.3), §3.3a beyond the torus character, T on Sobolev spaces, §3.5","state":"partial"},{"id":"Layer 4","remaining":"Sobolev gauges, the harmonic integral lattice, global Coulomb gauge, slices and properness","state":"partial"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","remaining":"universal cokernel elimination, the reducible locus and chambers of §6.2, Sard-Smale regularity","state":"partial"},{"id":"Layer 7","remaining":"the determinant-line orientation of the family L, the universal line of §7.2 and the comparisons of §7.3","state":"partial"},{"id":"Layer 8","remaining":"the relative parameter theorem, the full insertion invariant and its invariance","state":"partial"},{"id":"Layer 9","remaining":"the Picard torus, Poincare line, stabilized family index and its index theorem","state":"partial"},{"id":"Layer 10","state":"untouched"},{"id":"Layer 11","remaining":"the dimension formula d = e² − κe and κ² = 2χ + 3σ, the symbol comparison of §11.2, the symplectic interface","state":"partial"}],"readme_sha":"e08f7333385f2a5f54169b68e2eb42055b4fb9eded5cd3a680fb7c5cc4e841e0","roadmap":"SeibergWittenTheory","to_sha":"4cd3b42a25e85719b5cd4cc31e3d3e82a40dfc91"}-->
 # Status: SeibergWittenTheory
 
-This file documents the status of the SeibergWittenTheory roadmap up until `aa6e43e` (2026-11-13T23:20:12Z). There may have been subsequent updates.
+This file documents the status of the SeibergWittenTheory roadmap up until `4cd3b42` (2026-12-23T19:49:16Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** The representation theory of SW1.1 and the pointwise algebra of SW2 are essentially complete. A few smooth-category pieces of later layers exist: the abelian deformation operator, logarithmic derivatives of circle maps, and the cohomological algebra of insertion forms. Nothing global has been built: no Spinᶜ bundles, connections, Dirac operators, gauge quotients, compactness, orientations, invariants or wall crossing.
+**At a glance.** The algebra of Layers 1 and 2 is done on a four-space and on bundles. So are most of the Spinᶜ connections of §1.3, now with their uniqueness, and the smooth bundle maps C and τ. The Spinᶜ Dirac operator on a manifold exists with its first properties. Layers 1–4, 6–9 and 11 are partial. Nothing on compactness or wall-crossing exists, and neither the Seiberg–Witten Weitzenböck formula, a Sobolev gauge quotient nor an invariant has been found.
 
 ### Named results
 
-- **The half-spin representations of Spinᶜ(4)** — [s, z] acts on each chirality eigenspace by zρ(s). The action is unitary and Clifford-equivariant, has determinant z², and is smooth on compact Spinᶜ(4) ([`det_spinCGroupHalfSpinRep`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/CliffordAlgebra/Spin/HalfSpin.html#CliffordAlgebra.det_spinCGroupHalfSpinRep), [`realSpinCHalfSpinSmoothHom`](https://taucetiproject.org/docs/TauCeti/Geometry/Lie/CliffordAlgebra/SpinC/HalfSpin.html#Orientation.realSpinCHalfSpinSmoothHom)).
-- **The norm identity for the quadratic two-form** — q = C⁻¹Q₀ satisfies |q(ψ)|² = |ψ|⁴/8, alongside C(q(ψ))ψ = (|ψ|²/2)ψ, phase invariance and Spinᶜ equivariance ([`norm_quadraticTwoForm_sq`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SeibergWitten/QuadraticTwoForm.html#TauCeti.SeibergWitten.norm_quadraticTwoForm_sq)).
-- **The real derivative of the quadratic map** — Q₀(ψ) = ψψ* − (|ψ|²/2)·Id has strict real derivative φ ↦ φψ* + ψφ* − Re⟨ψ,φ⟩·Id ([`hasStrictFDerivAt_quadraticEnd`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SeibergWitten/QuadraticEnd.html#TauCeti.SeibergWitten.hasStrictFDerivAt_quadraticEnd)).
-- **The character of W⁺ − W⁻** — on the maximal torus, tr ρ⁺ − tr ρ⁻ = z(w₁ − w₁⁻¹)(w₂ − w₂⁻¹). This is the representation input to the Â-genus calculation of SW3.3a ([`trace_spinCGroupHalfSpinRep_one_sub_neg_one_mk_spinTorus`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/CliffordAlgebra/Spin/TorusCharacter.html#CliffordAlgebra.trace_spinCGroupHalfSpinRep_one_sub_neg_one_mk_spinTorus)).
-- **Logarithmic derivatives of circle maps** — a smooth closed imaginary one-form with periods in 2πiℤ is dlog u for a smooth map u into U(1) ([`exists_mlogDeriv_coe_eq`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/DeRham/LogDeriv.html#TauCeti.exists_mlogDeriv_coe_eq)).
+- **The Clifford isomorphism** — when W⁺ has complex dimension two, C(iα) = i c₂(α) identifies the self-dual two-forms with the trace-free self-adjoint endomorphisms of W⁺ ([`cliffordRestrictionEquiv`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SeibergWitten/CliffordRestriction.html#TauCeti.SeibergWitten.cliffordRestrictionEquiv)). It also holds [fibrewise](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SeibergWitten/Bundle/CliffordIsomorphism.html#TauCeti.SpinCStructure.cliffordRestrictionEquiv) on the spinor bundles.
+- **The curvature of a Spinᶜ connection** — on spinors it is ρ_*(R) + (F_A/2)·Id ([`curvatureOperator_covariantDerivative_spinCConnectionForm`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/VectorBundle/SpinC/Curvature.html#Orientation.curvatureOperator_covariantDerivative_spinCConnectionForm)).
+- **Formal adjointness of the chiral Dirac operators** — for compactly supported sections, D_A⁺ and D_A⁻ are L² adjoints of each other ([`integral_re_inner_halfSpinorDiracOperator_left_eq_right`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SeibergWitten/Bundle/Spinor/Dirac/Adjoint.html#TauCeti.SpinCStructure.integral_re_inner_halfSpinorDiracOperator_left_eq_right)).
+- **The index of the abelian deformation operator** — on a closed connected oriented four-manifold, T = (−2d*, d⁺) on smooth forms has index b₁ − 1 − b₂⁺ ([`index_abelianDeformationOperator_of_connectedSpace`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SeibergWitten/ASDDeformation/Hodge/Index.html#TauCeti.SeibergWitten.index_abelianDeformationOperator_of_connectedSpace)).
+- **The Chern–Weil energy identity** — a compactly supported middle-degree form has ∫α ∧ α = ‖α⁺‖² − ‖α⁻‖² ([`integralTopForm_wedge_self`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Riemannian/SelfDual/Energy.html#TauCeti.SmoothForm.integralTopForm_wedge_self)).
 
 ### Notable definitions and infrastructure
 
-- **The group Spinᶜ(Q)**, the quotient of Spin(Q) × U(1) by (−1, −1). It carries the determinant character z² and double covers SO × U(1); every representation statement above lives on it ([`spinCGroup`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/CliffordAlgebra/Spin/SpinC.html#CliffordAlgebra.spinCGroup)).
-- **The abelian deformation operator** T a = (−2d*a, (da)⁺) on a closed four-manifold. Its kernel is the closed and coclosed one-forms, and its range is annihilated exactly by the closed functions and closed self-dual forms. SW3.4's Fredholm theory starts here ([`abelianDeformationOperator`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SeibergWitten/AbelianDeformation.html#TauCeti.SeibergWitten.abelianDeformationOperator)).
-- **The insertion form**, the alternating integral form (a₁, …, a_r) ↦ ⟨a₁ ⌣ ⋯ ⌣ a_r ⌣ β, f_*[N]⟩ on H¹(X; ℤ), built on a new integral cup product. It has the shape of the full SW8.2 invariant ([`cupInsertionForm`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Cohomology/InsertionForm.html#TauCeti.HomologicalOrientation.cupInsertionForm)).
+- **The Spinᶜ connection form** of a frame connection and a determinant-line connection ([`connectionForm`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/VectorBundle/SpinC/Connection/Form.html#TauCeti.SpinCStructure.connectionForm)). It is Clifford compatible, and it is [the only form compatible with both connections](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/VectorBundle/SpinC/Connection/Uniqueness.html#TauCeti.SpinCStructure.eq_connectionForm_iff).
+- **The Spinᶜ Dirac operator** D_A^± = Σ c(eᵢ)∇_(A,eᵢ) ([`halfSpinorDiracOperator`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SeibergWitten/Bundle/Spinor/Dirac/Basic.html#TauCeti.SpinCStructure.halfSpinorDiracOperator)). It comes with the shift by imaginary one-forms, [gauge covariance](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SeibergWitten/Bundle/Spinor/Dirac/Basic.html#TauCeti.SpinCStructure.halfSpinorDiracOperator_add_mpullback_proj_circleLogDeriv_smul), the Leibniz rule and smoothness. This is the input for §3.2 and Layer 5.
+- **A Sobolev Fredholm realization of the Atiyah–Hitchin–Singer operator.** On a closed manifold, the realizations H^s → H^(s−1) of the homotopy from δ₀ to Taubes's complex-linear operator [are Fredholm](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SeibergWitten/ComplexDeformation/CanonicalOrientation.html#TauCeti.SeibergWitten.isFredholm_deformationHomotopyRealSobolev) and elliptically regular. They carry a canonical orientation of det δ₀.
 
 ### Roadmap coverage
 
-SW2.2 is done. SW1.1 is done: descent, unitarity, smoothness, Clifford equivariance, det ρ± = z², Γ* = Γ and the SU(2) factor labels. The supplied material does not say whether this Spinᶜ(4) is the FourManifolds F4 carrier. SW2.1 and SW2.3 are done pointwise (C*C = 4, CC* = 4 times the trace-free projection, τ(Id) = 0, the q identities). Globally, smooth self-dual forms with rank-three fibres exist, but C and τ are not yet bundle maps and q has no Sobolev bounds.
-
-The following are partial:
-- SW3.1 has its symbol homotopy from c(ξ) to ic(ξ), but no operator D_A.
-- SW3.4 has T, its kernel and cokernel annihilator, and index doubling under realification, but no ellipticity or index.
-- SW4.2 is done for smooth maps only.
-- SW4.4 has scalar coercivity of Δ + V on H¹, and SW4.5 has the orbit-space metric.
-- SW6.1 has the pointwise isomorphism v ↦ c(v)ψ.
-- SW8.2 and SW9.4 have their cohomological algebra: half-integrality of ⟨l ⌣ a ⌣ b, [N]⟩, vanishing of four-fold pairings at positive index at most two, and integral divided powers.
-- SW11.1 is done pointwise on the Fock model, where W⁺ = Λ⁰ ⊕ Λ² and c₂(ω) acts by −2i on the vacuum.
-
-SW1.2, SW1.3 and SW3.3a have only lemmas: chirality naturality, the infinitesimal determinant splitting, and the torus characters. SW1.4, SW3.2, SW3.3, SW3.5, SW4.1, SW4.3, SW5, SW6.2–SW6.3, SW7, SW8.1, SW8.3, SW9.1–SW9.3, SW10 and SW11.2–SW11.3 are untouched.
+- **Layer 1** is partial. §1.1 is done. §1.3 has the connection, its uniqueness, the half-shift, the curvature formula, Clifford compatibility and gauge covariance. §1.2 lacks pullback and isometry naturality of the spinor bundles. §1.4's normalization c₁(L) = [iF_A/2π] has not been found, although real Chern–Weil classes exist.
+- **Layer 2** is partial. §§2.1 and 2.2 are done, now including a smooth τ. §2.3 lacks the Hˢ bounds for q.
+- **Layer 3** is partial.
+  - §3.1 has D_A with its frame formula, shift, gauge covariance, Leibniz rule, formal adjointness and the symbol homotopy.
+  - §3.2 has only a general [Lichnerowicz formula with twisting curvature](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/VectorBundle/CovariantDerivative/Dirac/Lichnerowicz.html#CovariantDerivative.diracOperator_diracOperator_eq_roughLaplacian_add_scalarCurvature_add) and a flat-space Seiberg–Witten version.
+  - §3.4 has T elliptic with its smooth-form index, and a Sobolev Fredholm realization of δ₀.
+  - §3.3a has only the torus character. §§3.3 and 3.5 are open.
+- **Layers 4, 6, 8 and 9** are partial, with isolated pieces. Layer 4 has the de Rham lattice and the orbit-space metric. Layer 6 has the pointwise isomorphism and the wall coordinate. Layers 8 and 9 have cohomological algebra.
+- **Layer 7** is partial. It has the harmonic orientation of T under rescaling and the canonical orientation of δ₀.
+- **Layer 11** is partial. It has W⁺ ≃ 1 ⊕ K⁻¹ with L ≃ K⁻¹, the twists W⁺_E ≃ E ⊕ K⁻¹E, and Taubes's identity D⁺u₀ = 0 for the canonical spinor.
+- **Layers 5 and 10** are untouched.
 
 ## The frontier
 
-- **Fredholm theory of T (SW3.4).** Prove ellipticity, kernel iH¹, cokernel iH⁰ ⊕ iH⁺ and index b₁ − 1 − b₂⁺ on Sobolev completions. The smooth kernel and annihilator are already identified; the Hodge and Sobolev carriers come from ComplexKahlerGeometry K5a.
-- **Spinor bundles and the determinant line (SW1.2).** Associate W± and L to a Spinᶜ lift through the smooth representation, with det W⁺ ≃ L ≃ det W⁻ and the line-twist identities. This needs FourManifolds F4's principal lifts.
-- **The Spinᶜ connection (SW1.3).** The infinitesimal fact that a determinant direction acts by (ia/2)·Id is proved. The connection, its curvature formula and gauge covariance are not.
-- **Globalizing C, τ and q (SW2.1, SW2.3).** Turn the Clifford map and q into bundle maps over Λ⁺ and W⁺, and prove the four-dimensional Sobolev bounds SW4 consumes.
-- **Sobolev integral logarithms (SW4.2–SW4.3).** Extend the period theory to H^(s+1) gauges, prove the harmonic integral lattice is discrete and of full rank, then solve the global Coulomb problem.
+- **The Spinᶜ Weitzenböck formula (§3.2).** What remains is D_A⁻D_A⁺ = ∇*∇ + Scal/4 + C(F_A⁺)/2 and its pointwise and integrated forms. The operator and the general Lichnerowicz formula are both there, so the main work is identifying the twisting curvature with F_A/2.
+- **Curvature normalization (§1.4).** What remains is c₁(L)_ℝ = [iF_A/2π]. With the energy identity it gives ‖F_A‖² = 2‖F_A⁺‖² − 4π²⟨l², [X]⟩ for §5.2. It needs SmoothBundlesConnections §§B6.2–B6.3.
+- **T on Sobolev spaces (§3.4).** What remains is the realization of T itself, H^(s+1) → Hˢ with kernel iH¹ and cokernel iH⁰ ⊕ iH⁺, transferred from the δ₀ realization and the smooth-form index.
+- **Sobolev bounds for q (§2.3).** What remains is the bounded Hˢ instantiation of q and its polarization for s ≥ 3. It needs ComplexKahlerGeometry §5.4 and PseudodifferentialOperators Layer 5.
+- **The Dirac index (§3.3).** What remains is ind D_A⁺ = (⟨l², [X]⟩ − σ)/8. It waits on §3.3a and IndexTheory Layers 6–7.

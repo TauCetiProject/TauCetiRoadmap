@@ -23,7 +23,7 @@ continued p-adic polylogarithm family is also absent, so L2's global functional 
 and scalar/projective five-term relation (L2.69–L2.70), and Coleman's p-adic L-value
 formula (L3.28–L3.30), cannot be stated for their actual objects. The Kubota–Leopoldt
 function and its Teichmüller twist are missing as well. The cyclotomic regulator formula
-(L3.15), cyclotomic basis theorem (L3.Fa.5), regulator comparisons and Dirichlet-motive
+(L3.15), cyclotomic basis theorem (L3.Fc.3), regulator comparisons and Dirichlet-motive
 Beilinson theorem (L3.36–L3.37) require scheme K-groups with Adams weights, cyclotomic
 classes, modified syntomic cohomology and regulator maps, none of which exist at the pins.
 -/

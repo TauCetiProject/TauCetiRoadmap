@@ -82,7 +82,7 @@ The API:
 
 *Proof route.* Use the supplied invariant affine quotient and scheme equalizer. Prove the prime-order stabilizer dichotomy. To cover the free complement by invariant affines, choose an invariant affine V=Spec B containing the orbit of y∈U. The closed subscheme Z=V∩Y^σ misses every point of that orbit. Finite prime avoidance gives f∈I(Z) outside all the orbit primes. The product n=∏ᵢ₌₀ᵖ⁻¹σⁱ(f) is invariant, lies in I(Z), and vanishes at none of the orbit points. Thus D(n)⊂V is an invariant affine neighbourhood of the orbit contained in U. Apply ModularCurves Layer 0C to this cover; the gluing contract identifies its quotient with the quotient open. Retain nilpotent test rings.
 
-*Needs:* §0.1; the SchemeAndStackFoundations contract gap:admissible-invariant-quotient-gluing; SchemeAndStackFoundations §§1.17, 1.21, 1.23; ModularCurves Layer 0C; Tau Ceti `TauCeti.AffineInvariantQuotient.isFinite_projection_of_finiteType`.
+*Needs:* §0.1; the SchemeAndStackFoundations contract gap:admissible-invariant-quotient-gluing; SchemeAndStackFoundations §§1.17, 1.21, 1.23; ModularCurves Layer 0.3; Tau Ceti `TauCeti.AffineInvariantQuotient.isFinite_projection_of_finiteType`.
 
 **Checks.**
 
@@ -582,7 +582,7 @@ The API:
 
 *Proof route.* Construct the GL_n case by the lattice charts in the Grassmannian of ModularCurves Layer 0G. For general H, the fppf quotient GL(V)/H is an algebraic space over which GL(V) is an H-torsor. Since H is geometrically reductive, GL(V)/H maps to the invariant quotient GL(V)//H=Spec O(GL(V))^H of ArithmeticGaloisRepresentations §1.11, *Reductive quotients over fields and DVRs*, by an adequately affine morphism, which is affine by the adequate form of Serre's criterion; so GL(V)/H is affine (Alper14, Theorem 9.7.5, p.49; Proposition 9.7.8 and Corollary 9.7.7, p.51, Alper14 line 2044). Use Beauville–Laszlo gluing for the affine-line and multi-leg descriptions and Quot schemes for the Beilinson–Drinfeld bounds. For the diagonal fibre, the convolution form of Gr^≤λ and Gr^≤μ over A² is projective over A² and irreducible, being a flat family with geometrically irreducible fibres Gr^≤μ over the irreducible scheme A¹×Gr^≤λ×A¹; its image under the convolution map is therefore closed and irreducible, hence the closure of its restriction to the complement of the diagonal, which is Gr^≤λ×Gr^≤μ there, while its diagonal fibre is the image of Gr^≤λ×̃Gr^≤μ, namely Gr^≤(λ+μ). Prove the orbit statements on F̄-points from the Cartan, Iwasawa and Iwahori–Bruhat decompositions over F̄((t)), and descend to F, using that every orbit representative t^ν is F-rational. Prove the attractor descriptions from the T-weights on the root subgroups of LU and LU⁻.
 
-*Needs:* ReductiveGroups Layers 1, 7 and 9; ReductiveGroupsPartII §RG2.0a (*weil-restriction-group-scheme*, *weil-restriction-smoothness-and-immersions*) and §RG2.4 (*cartan-decomposition*, *iwasawa-decomposition*, *iwahori-bruhat-decomposition*); ArithmeticGaloisRepresentations §1.11, *Reductive quotients over fields and DVRs*; SchemeAndStackFoundations §§1.1, 1.15–1.17, 4.14; ModularCurves Layer 0G; RelativeFarguesFontaine §6.5; for the comparisons only, GlobalShtukasAndFunctionFieldLanglands §1.1, GeometricSatakeAndFusion §0.29 and FormalConnectionsOpers §3A.5.
+*Needs:* ReductiveGroups Layers 1, 7 and 9; ReductiveGroupsPartII §RG2.0a (*weil-restriction-group-scheme*, *weil-restriction-smoothness-and-immersions*) and §RG2.4 (*cartan-decomposition*, *iwasawa-decomposition*, *iwahori-bruhat-decomposition*); ArithmeticGaloisRepresentations §1.11, *Reductive quotients over fields and DVRs*; SchemeAndStackFoundations §§1.1, 1.15–1.17, 4.14; ModularCurves Layer 0.7; RelativeFarguesFontaine §6.5; for the comparisons only, GlobalShtukasAndFunctionFieldLanglands §1.1, GeometricSatakeAndFusion §0.29 and FormalConnectionsOpers §3A.5.
 
 **Checks.**
 
@@ -783,7 +783,7 @@ The L^+H-orbit stratification of every finite Schubert union in Gr_H satisfies t
 
 *Proof route.* Build Bott–Samelson parity pushforwards on affine flag varieties, then take the appropriate summands on the partial flag/Grassmannian. Check evenness, the local-system condition and integral lifting on each bounded piece. Carry out these arguments directly for étale sheaves on the scheme-theoretic Grassmannian over F, in place of the complex topology: Iwahori orbits on the affine flag variety are affine spaces, the projection to the Grassmannian restricts on strata to projections between affine spaces and is therefore even, and proper even pushforward preserves parity (JMW14, Proposition 2.34, p.15, JMW14 line 668; §4.1, p.29, JMW14 line 1340; Proposition 4.10, p.33, JMW14 line 1505), using proper base change, Künneth and purity for the étale cohomology of fibres. Every target of Layers 4–6 is stated for étale sheaves over F and proved here; none imports a complex-topological statement as a theorem.
 
-*Needs:* §4.3; §3.0; EtaleCohomologyFoundations §§F.2–F.3, F.5–F.6; EnhancedDerivedSheaves §§0.1–0.4, E1.3–E1.4.
+*Needs:* §4.3; §3.0; EtaleCohomologyFoundations §§F.2.1–F.2.7, F.3.0, F.3, F.5–F.6; EnhancedDerivedSheaves §§0.1–0.4, E1.3–E1.4.
 
 **Checks.**
 

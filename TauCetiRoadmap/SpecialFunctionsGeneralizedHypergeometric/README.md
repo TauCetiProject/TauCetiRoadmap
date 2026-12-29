@@ -55,7 +55,7 @@ non-terminating sums, proved through holomorphy in the parameters. Layer 7 gives
 representations and the connection at infinity. The next section says how the proofs run.
 
 Suggested home: `TauCeti/Analysis/SpecialFunctions/GeneralizedHypergeometric/`, beside Tau Ceti's
-`TauCeti/Analysis/SpecialFunctions/RegularizedHypergeometric.lean`, which this roadmap extends.
+`TauCeti/Analysis/SpecialFunctions/RegularizedHypergeometric/Basic.lean`, which this roadmap extends.
 
 ## How to read the build
 
@@ -1250,7 +1250,7 @@ Gamma-function estimates and Mellin tools from ZerosOfLFunctions and AsymptoticE
 ### From Tau Ceti
 
 - **The series.** `hasSum_regularizedHGFun` (`p ≤ q`, every `z`;
-  `TauCeti/Analysis/SpecialFunctions/RegularizedHypergeometric.lean`).
+  `TauCeti/Analysis/SpecialFunctions/RegularizedHypergeometric/Basic.lean`).
 - **The binomial series.** `TauCeti.hasSum_multichoose_mul_geometric_complex_of_norm_lt_one`
   (`TauCeti/Analysis/Analytic/Binomial.lean`), for `₁F₀` on the disk.
 - **Residues.** `TauCeti.Contour.residue` and the residue theorem

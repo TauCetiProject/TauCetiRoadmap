@@ -20,7 +20,7 @@ Over a field, if f is a prime polynomial, weighted homogeneous of weight e for a
 weights, the units of its localisation are the nonzero constant multiples of the integer
 powers of f, so their degrees are the multiples of e. The discriminant of the generic
 polynomial `Xᵐ + a₂ Xᵐ⁻² + ⋯ + aₘ`, with aⱼ of weight j and m ≥ 2, has weight m(m − 1), and in
-characteristic 0 it is prime. These results are also stated, unproved, in Lean.
+characteristic 0 it is prime.
 
 The second part works over a base scheme S, with G a flat group scheme of finite presentation over
 S. It builds the groupoid of G-linearised invertible sheaves and proves `Pic [X/G] ≅ Pic^G(X)`. The
@@ -91,7 +91,7 @@ degree, so a degree is in the group iff it is the degree of a homogeneous unit.
 
 Shift classification, for modules with a homogeneous generator: a graded `A`-module that is free of
 rank one on a homogeneous generator of degree `c` is isomorphic to `A(−c)`, and `A(d) ≅ A(e)` as
-graded modules iff `d − e ∈ homogeneousUnitDegrees 𝒜`. In the form of `Suggested.lean`, a second
+graded modules iff `d − e ∈ homogeneousUnitDegrees 𝒜`. In Tau Ceti's form, a second
 grading `ℳ` of `A` compatible with `𝒜` (`SetLike.GradedSMul 𝒜 ℳ`, `DirectSum.Decomposition ℳ`)
 with a unit `u ∈ ℳ c` satisfies `ℳ n = u · 𝒜 (n − c)` for every `n`
 (`eq_map_mulLeft_of_isUnit_mem`). So `ShiftClassGroup 𝒜` classifies the shifts `A(d)` up to graded
@@ -99,6 +99,7 @@ isomorphism, with the group law of the tensor product. It is not, in general, th
 gradings of the free module `A`; 0.2 gives the hypothesis under which it is.
 *Needs:* Mathlib `GradedAlgebra`, `DirectSum.Decomposition`, `SetLike.GradedSMul`,
 `AddSubgroup.closure`, `LinearMap.mulLeft`, `Submodule.map`.
+*In Tau Ceti:* `TauCeti.homogeneousUnitDegrees`, `TauCeti.ShiftClassGroup`, `TauCeti.mem_homogeneousUnitDegrees_iff`, `TauCeti.eq_map_mulLeft_of_isUnit_mem`, `TauCeti.existsUnique_shiftClass_of_isUnit_mem`, `TauCeti.sub_mem_homogeneousUnitDegrees_iff`, `TauCeti.ShiftClassGroup.mk_eq_mk_iff`.
 
 **Checks.**
 
@@ -110,7 +111,7 @@ gradings of the free module `A`; 0.2 gives the hypothesis under which it is.
 
 ### 0.2 Homogeneous generators on a connected spectrum
 
-Prove `isUnit_laurentPolynomial_iff`: over a domain `R`, a Laurent polynomial `u ∈ R[t, t⁻¹]` is a
+Prove `LaurentPolynomial.isUnit_iff`: over a domain `R`, a Laurent polynomial `u ∈ R[t, t⁻¹]` is a
 unit iff `u = c tⁿ` with `c` a unit of `R` and `n ∈ ℤ`. Route: if `u v = 1`, choose `N, M` with
 `p = t^N u` and `q = t^M v` in `R[t]`, so that `p q = t^{N+M}`; since `t` is prime in `R[t]`,
 write `p = t^i p₀` and `q = t^j q₀` with `t` dividing neither `p₀` nor `q₀`; then
@@ -123,7 +124,7 @@ homogeneous generator, a unit `u ∈ ℳ c` for some `c`. Proof: write `1 = Σ_e
 `m_e ∈ ℳ e`, and `u(t) = Σ_e m_e t^e ∈ A[t, t⁻¹]`. Compatibility gives `m_e t^e = ρ(m_e) u(t)`
 for each `e`, where `ρ(a) = Σ_d a_d t^d`; dividing by `t^e` and summing, `u` is a unit of
 `A[t, t⁻¹]`, with `u(1) = 1`. For each prime `p`, the image of `u` is a unit of `(A/p)[t, t⁻¹]`,
-so by `isUnit_laurentPolynomial_iff` over the domain `A/p` exactly one coefficient of `u` lies
+so by `LaurentPolynomial.isUnit_iff` over the domain `A/p` exactly one coefficient of `u` lies
 outside `p`. The finitely many open sets `D(m_e)` are therefore disjoint and cover `Spec A`, so
 each is clopen, hence `D(e′)` for an idempotent `e′` by `PrimeSpectrum.isClopen_iff`; as `e′` is
 `0` or `1` and `A ≠ 0` (the zero ring is trivial), one of them is `D(m_c) = Spec A`, so `m_c` is
@@ -134,6 +135,7 @@ module `A` up to graded isomorphism (with 0.1). This covers every domain, in par
 weighted polynomial rings and their localisations of 0.4 and 0.5.
 *Needs:* 0.1; Mathlib `LaurentPolynomial`, `LaurentPolynomial.isUnit_T`, `Polynomial.isUnit_iff`,
 `PrimeSpectrum.isClopen_iff`, `PrimeSpectrum.basicOpen`, `IsIdempotentElem`.
+*In Tau Ceti:* `LaurentPolynomial.isUnit_iff` (over a ring without zero divisors), `TauCeti.GradedAlgebra.exists_isUnit_mem_of_connected` and `TauCeti.GradedAlgebra.existsUnique_shiftClass_of_connected` (for `Spec A` preconnected).
 
 **Checks.**
 
@@ -149,7 +151,7 @@ weighted polynomial rings and their localisations of 0.4 and 0.5.
 ### 0.3 Localisation at a homogeneous element
 
 For `f ∈ 𝒜 e`, define `awayGrading 𝒜 hf : ℤ → Submodule R (Localization.Away f)`, with
-`a / fⁿ` of degree `deg a − n e`, and prove `awayGrading_isInternal`, so that it is a grading.
+`a / fⁿ` of degree `deg a − n e`, and prove `isInternal_awayGrading`, so that it is a grading.
 Give the `GradedAlgebra` instance, the compatibility of `algebraMap A A_f` with the gradings, and
 the identification of the degree-zero part with Mathlib's `HomogeneousLocalization.Away 𝒜 f`.
 When `𝒜` is concentrated in degrees `≥ 0`, prove that the degree-`≥ 0` part of `awayGrading`
@@ -158,6 +160,7 @@ interface of AlgebraicVectorBundles L2A applied to `Spec A`; the negative degree
 extension made here. *Needs:* Mathlib `Localization.Away`, `IsLocalization.mk'`,
 `Submodule.span`, `DirectSum.IsInternal`, `HomogeneousLocalization.Away`; AlgebraicVectorBundles
 L2A.
+*In Tau Ceti:* `TauCeti.GradedAlgebra.awayGrading`, `TauCeti.GradedAlgebra.isInternal_awayGrading` with its `GradedAlgebra` instance, `TauCeti.GradedAlgebra.awayGradedAlgHom`, `TauCeti.GradedAlgebra.awayGradingZeroEquiv`.
 
 **Checks.**
 
@@ -171,15 +174,16 @@ L2A.
 ### 0.4 Weighted polynomial rings
 
 Let `k` be a field, `σ` a type and `w : σ → ℤ` any weights. Prove
-`homogeneousUnitDegrees_weighted`: the units of `k[σ]` are the nonzero constants, of degree `0`,
+that the units of `k[σ]` are the nonzero constants, of degree `0`,
 so the group is `⊥`. For `f` prime and weighted homogeneous of weight `e`, prove
-`homogeneousUnitDegrees_away_prime`: `k[σ]` is factorial, so the units of `k[σ]_f` are the `c fᵐ`,
+that, `k[σ]` being factorial, the units of `k[σ]_f` are the `c fᵐ`,
 `c ∈ kˣ`, `m ∈ ℤ`, of degree `m e`, and the group is `eℤ`. For `f` a product of distinct weighted
 homogeneous primes `f_j` of weights `e_j`, the group is generated by the `e_j`. These rings are
 domains, so by 0.2 the shift classes are all the gradings of the free module of rank one. The
 geometric setting of 3.1 is that of positive weights on a finite `σ` with `e > 0`, where
 `ShiftClassGroup ≅ ℤ/e`; the statements need neither. *Needs:* 0.1, 0.2, 0.3; Mathlib
 `MvPolynomial`, `MvPolynomial.weightedHomogeneousSubmodule`, `AddSubgroup.zmultiples`.
+*In Tau Ceti:* `TauCeti.homogeneousUnitDegrees_weightedHomogeneousSubmodule`, `TauCeti.homogeneousUnitDegrees_awayGrading_weightedHomogeneousSubmodule_of_prime`, `TauCeti.homogeneousUnitDegrees_awayGrading_weightedHomogeneousSubmodule_of_associated_prod`.
 
 **Checks.**
 
@@ -200,6 +204,7 @@ Define `genericDepressed k m = Xᵐ + a₂ Xᵐ⁻² + ⋯ + aₘ` over `k[a₂,
 `depressedDiscr_prime` (prime in characteristic `0`, for `m ≥ 2`). By 0.4, the homogeneous unit
 degrees of `k[a₂, …, aₘ]_Δ`, `Δ = depressedDiscr k m`, are then `m (m − 1) ℤ` in characteristic
 `0`. *Needs:* 0.4; Mathlib `Polynomial.discr`, `MvPolynomial.weightedHomogeneousSubmodule`.
+*In Tau Ceti:* `TauCeti.genericDepressed`, `TauCeti.depressedWeight`, `TauCeti.depressedDiscr`, `TauCeti.depressedDiscr_mem`, `TauCeti.depressedDiscr_prime` (over a domain with `2 ≠ 0` and `m` invertible), `TauCeti.depressedDiscr_two`, `TauCeti.depressedDiscr_three`, and `TauCeti.homogeneousUnitDegrees_awayGrading_depressedDiscr` (the degrees `m (m − 1) ℤ`, under the same hypotheses).
 
 **Checks.**
 
@@ -343,7 +348,7 @@ codimension `> n − i`, the mixed space `X ×^G U` is a quasi-projective scheme
 Define `A^G_i(X) = A_{i + l − g}(X ×^G U)` and prove that it does not depend on `(V, U)`
 (Edidin–Graham 1998, Definition-Proposition 1, by Bogomolov's double fibration; for `X` a point,
 Totaro 1999, Theorem 1.1 and Definition 1.2). Prove that such `(V, U)` exist for every `i`
-(Edidin–Graham 1998, Lemma 12). *Needs:* 1.1; SchemeAndStackFoundations §§5.1, 5.2; Mathlib
+(Edidin–Graham 1998, Lemma 12). *Needs:* 1.1; SchemeAndStackFoundations §§5.1, 5.2, 5.13; Mathlib
 `CommHopfAlgCat`.
 
 **Checks.**
@@ -367,10 +372,10 @@ homotopy invariance for equivariant vector bundles and for equivariant affine bu
 equivariant torsors `E → X` under an equivariant vector bundle `V` (Edidin–Graham 1998, §§2.3–2.6:
 Proposition 1 for proper pushforward and flat and lci pullback, Definition-Proposition 2 and the
 remark after it for Chern classes and the product on smooth `X`, Proposition 3 for the localisation
-sequence), all deduced from SchemeAndStackFoundations §§5.2–5.6 applied to the mixed spaces of 2.1,
+sequence), all deduced from SchemeAndStackFoundations §§5.2–5.6 and 5.13 applied to the mixed spaces of 2.1,
 which inherit Convention 5 (invariant closed and open subschemes, and equivariant vector bundles,
 of a quasi-projective `X` with a linearised ample sheaf are again of that kind). Homotopy
-invariance for vector bundles is `chow_affine_bundle` of SchemeAndStackFoundations §5.2, which
+invariance for vector bundles is `chow_affine_bundle` of SchemeAndStackFoundations §5.13, which
 covers total spaces of locally free sheaves only. For a torsor `E` under `V`, let
 `0 → V → Ṽ → O → 0` be the extension it defines, so that `E` is the preimage of `1` in `Ṽ` and
 `E = ℙ(Ṽ) ∖ ℙ(V)` in the projective bundles of lines; the localisation sequence (§5.2) for
@@ -380,7 +385,7 @@ extension `Ṽ` descends with `E`. This is the argument of Fulton 1998, Theorem 
 projective completion `ℙ(V ⊕ 1)`, run on a nonsplit extension. Prove invariance under change of
 presentation: if `[X/G] ≅ [Y/H]` with `X` and `Y` smooth, then `A^*_G(X) ≅ A^*_H(Y)` as graded
 rings, graded by codimension, by the double fibration of Edidin–Graham 1998, Proposition 9.
-*Needs:* 2.1; 1.4; SchemeAndStackFoundations §§5.2–5.6.
+*Needs:* 2.1; 1.4; SchemeAndStackFoundations §§5.2–5.6, 5.13.
 
 **Checks.**
 
@@ -442,7 +447,7 @@ With 1.4, `Pic [X/G] ≅ A¹_G(X)`. *Needs:* 1.1, 1.4; 2.1, 2.2; SchemeAndStackF
 
 ### Dependencies
 
-Layer 1 (1.1, 1.4); SchemeAndStackFoundations §§3.4, 5.1–5.6; Mathlib `CommHopfAlgCat`. Within the
+Layer 1 (1.1, 1.4); SchemeAndStackFoundations §§3.4, 5.1–5.6, 5.13; Mathlib `CommHopfAlgCat`. Within the
 layer, 2.1 → 2.2 → 2.3 and 2.2 → 2.4.
 
 ## Layer 3: computations
@@ -554,7 +559,7 @@ Layers 0–2; SchemeAndStackFoundations §4.15. Within the layer, 3.1 → 3.2 an
 
 ## Downstream consumers
 
-No roadmap on main cites this one.
+AbelianSchemesAndArithmeticModuli uses §§1.1 and 1.4; GroupSchemesOverABase, §§1.1 and 1.3; MotivicStructuresInModuliOfCurves, §§2.1–2.3 and 3.3; ProjectiveModelsAndPeriodBoundsOnShimuraVarieties, §1.1; StableReductionPartII, §§1.4, 2.1, 2.2 and 2.4; VirtualFundamentalClassPartII, §§2.1–2.2; WeakFactorizationOfBirationalMaps, Conventions item 2; WeightedBlowUps, Conventions items 2–3 and §§0.3, 1.1, 1.4 and 3.2. VirtualFundamentalClass cites Layer 2 as the owner of the integral Edidin–Graham groups.
 
 ## Scope and ownership
 
@@ -570,7 +575,7 @@ Boundaries with the shared owners:
 | Material | Owner | Boundary |
 | --- | --- | --- |
 | Graded algebras, their affine charts and localisation comparisons | AlgebraicVectorBundles L2A; StableReduction's relative Proj consumes it | Layer 0 uses Mathlib's `GradedAlgebra` and `HomogeneousLocalization` and that roadmap's affine graded-ring interface; it defines no graded quasi-coherent carrier. Its own addition is the `ℤ`-grading of `A_f` in all degrees, negative ones included (0.3), which the nonnegatively graded interface does not supply after inversion; 0.3 proves the comparison with that interface on the nonnegative part. |
-| Group spaces and their actions, quotient stacks, torsors, quasi-coherent modules on stacks, Picard groups of schemes, Chow groups of schemes and their operations, equivariant modules for a discrete group, moduli stacks of pointed curves | SchemeAndStackFoundations §§1.13, 1.15, 1.21, 1.22, 2.23, 3.4, 4.15, 5.1–5.6 | Layer 1 constructs the equivariant theory on those objects: linearised sheaves are descent data for `X → [X/G]` through `QCoh.presentationEquiv`, `Pic [X/G]` is the group of isomorphism classes of invertible objects of `Stacks.QCoh [X/G]`, and for a finite constant group the linearised sheaves are the invertible objects of `EquivariantModules`. No second quotient-stack, line-bundle or Chow carrier is introduced. |
+| Group spaces and their actions, quotient stacks, torsors, quasi-coherent modules on stacks, Picard groups of schemes, Chow groups of schemes and their operations, equivariant modules for a discrete group, moduli stacks of pointed curves | SchemeAndStackFoundations §§1.13, 1.15, 1.21, 1.22, 2.23, 3.4, 4.15, 5.1–5.6, 5.13 | Layer 1 constructs the equivariant theory on those objects: linearised sheaves are descent data for `X → [X/G]` through `QCoh.presentationEquiv`, `Pic [X/G]` is the group of isomorphism classes of invertible objects of `Stacks.QCoh [X/G]`, and for a finite constant group the linearised sheaves are the invertible objects of `EquivariantModules`. No second quotient-stack, line-bundle or Chow carrier is introduced. |
 | `G`-linearised invertible sheaves on flag varieties | SchubertGeometry S3 (`G/B⁻`, `G/P⁻`) | SchubertGeometry S3 builds the `G/B⁻` case itself, with its root-theoretic statements (dominance, ampleness, Schubert divisors); 1.4 restricted to `G/B⁻` agrees with it. Layer 1 is the producer for an arbitrary scheme with an action: the groupoid with its equivariant isomorphisms and scalar automorphisms, tensor, dual, pullback, base change, the forgetful map to `LineBundleClass`, associated lines `G ×^H χ` and the fibre equivalence on `G/H` (1.4), and the comparison of two linearisations of one line by a character (1.3). |
 
 Out of scope: equivariant cohomology of topological spaces, equivariant K-theory, Chow groups of
@@ -616,7 +621,7 @@ actions `Action G X` (1.1); §1.15, torsors and `Gm S` (1.4); §1.21, `actionQuo
 (1.1, 2.4); §4.15, `StableCurves.Mbar` with its open substack `Mbar.smooth` of smooth curves, for
 `M_{1,1}` and `M_{0,n}` (3.2–3.4); §5.1, `ChowGroup κ X k`, and §§5.2–5.6, proper pushforward,
 flat pullback, the localisation sequence, the first Chern class `Chow.c1`, projective bundles and
-Chern classes, Gysin maps and intersection products (Layer 2).
+Chern classes, Gysin maps and intersection products (Layer 2); §5.13, `chow_affine_bundle` (2.1, 2.2).
 
 ## References
 

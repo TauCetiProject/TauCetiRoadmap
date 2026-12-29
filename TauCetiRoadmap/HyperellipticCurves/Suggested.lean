@@ -3,8 +3,8 @@ module
 public import Mathlib
 public import TauCeti.FieldTheory.FunctionField.Hyperelliptic.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Basic
-public import TauCeti.RingTheory.Localization.AtPrime
-public import TauCeti.RingTheory.DedekindDomain.LocalizationAtPrime
+public import TauCeti.RingTheory.Localization.AtPrime.Basic
+public import TauCeti.RingTheory.DedekindDomain.Localization.AtPrime
 
 /-!
 # Hyperelliptic curves: target signatures

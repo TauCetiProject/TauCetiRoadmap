@@ -237,10 +237,10 @@ noncomputable def kOneMap {R : Type u} {S : Type v} [Ring R] [Ring S] (f : R →
 the class of `d` (Weibel, *The K-book*, Chapter III, Example 1.3.5, chapter p. 4, from
 Dieudonné's computation in 1.2.4 and Exercise 1.2). For a field this is `K₁(F) = Fˣ`. -/
 theorem kOne_divisionRing (D : Type u) [DivisionRing D] :
-    ∃ e : TauCeti.AlgebraicK1 D ≃* Abelianization Dˣ, ∀ d : Dˣ,
+    ∃ e : TauCeti.AlgebraicK1 D ≃* Group.Abelianization Dˣ, ∀ d : Dˣ,
       e (TauCeti.AlgebraicK1.mk D 1
         (Units.map (Matrix.scalar (Fin 1) : D →+* Matrix (Fin 1) (Fin 1) D).toMonoidHom d)) =
-        Abelianization.of d := by
+        Group.Abelianization.of d := by
   sorry
 
 /-- `K₁(ℤ) ≅ ℤˣ = {±1}` by the determinant: the class of `g ∈ GLₙ(ℤ)` goes to `det g`
@@ -256,11 +256,11 @@ surjective homomorphism `GLₙ(D) → Dˣ/[Dˣ,Dˣ]` with kernel `Eₙ(D)`, Tau 
 the class of `d` (Weibel, *The K-book*, Chapter III, 1.2.4 and Exercise 1.2). -/
 theorem dieudonne_determinant (D : Type u) [DivisionRing D]
     (n : Type v) [Fintype n] [DecidableEq n] (hn : 2 ≤ Fintype.card n) :
-    ∃ φ : Matrix.GeneralLinearGroup n D →* Abelianization Dˣ,
+    ∃ φ : Matrix.GeneralLinearGroup n D →* Group.Abelianization Dˣ,
       Function.Surjective φ ∧ φ.ker = TauCeti.elementarySubgroup n D ∧
       ∀ (g : Matrix.GeneralLinearGroup n D) (i : n) (d : Dˣ),
         (g : Matrix n n D) = Matrix.diagonal (Function.update (1 : n → D) i (d : D)) →
-          φ g = Abelianization.of d := by
+          φ g = Group.Abelianization.of d := by
   sorry
 
 /-! ## Layer A4: Stable range and finite matrix sizes -/

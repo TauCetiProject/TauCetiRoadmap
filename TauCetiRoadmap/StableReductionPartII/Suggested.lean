@@ -84,10 +84,8 @@ every positive Ext of M and of its dual into R. No finiteness is imposed. -/
 def IsStablyReflexive (R : Type u) [CommRing R] (M : Type u) [AddCommGroup M] [Module R M] :
     Prop :=
   Module.IsReflexive R M ∧ ∀ n : ℕ,
-    Limits.IsZero (((Ext R (ModuleCat.{u} R) (n + 1)).obj
-      (Opposite.op (ModuleCat.of R M))).obj (ModuleCat.of R R)) ∧
-    Limits.IsZero (((Ext R (ModuleCat.{u} R) (n + 1)).obj
-      (Opposite.op (ModuleCat.of R (Module.Dual R M)))).obj (ModuleCat.of R R))
+    Subsingleton (Abelian.Ext.{u} (ModuleCat.of R M) (ModuleCat.of R R) (n + 1)) ∧
+    Subsingleton (Abelian.Ext.{u} (ModuleCat.of R (Module.Dual R M)) (ModuleCat.of R R) (n + 1))
 
 /-- Stable reflexivity relative to A → R (Ile, Definition 3.4): M is A-flat and, for every
 maximal ideal q of R with contraction p to A, the fibre `M ⊗_A κ(p)`, written as the base
@@ -110,10 +108,9 @@ def HasUniversalCoefficients (A R : Type u) [CommRing A] [CommRing R] [Algebra A
     (∃ e : M ⊗[A] N ≃ₗ[A] (Module.Dual R M →ₗ[R] R ⊗[A] N),
       ∀ (m : M) (n : N) (f : Module.Dual R M), e (m ⊗ₜ n) f = f m ⊗ₜ n) ∧
     ∀ i : ℕ,
-      Limits.IsZero (((Ext R (ModuleCat.{u} R) (i + 1)).obj
-        (Opposite.op (ModuleCat.of R M))).obj (ModuleCat.of R (R ⊗[A] N))) ∧
-      Limits.IsZero (((Ext R (ModuleCat.{u} R) (i + 1)).obj
-        (Opposite.op (ModuleCat.of R (Module.Dual R M)))).obj (ModuleCat.of R (R ⊗[A] N)))
+      Subsingleton (Abelian.Ext.{u} (ModuleCat.of R M) (ModuleCat.of R (R ⊗[A] N)) (i + 1)) ∧
+      Subsingleton (Abelian.Ext.{u} (ModuleCat.of R (Module.Dual R M))
+        (ModuleCat.of R (R ⊗[A] N)) (i + 1))
 
 /-- The node-section complex and its transpose remain exact after tensoring over A
 with any A-module. No discriminant, Noetherian, domain, or flatness hypothesis is

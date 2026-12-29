@@ -665,8 +665,8 @@ DLMF §8.13(i). For real `a ≥ 0`, `γ*(a, x) ≠ 0` for all real `x`. For `a <
 
 On `−1 < a < 0`, `x₋` is strictly decreasing and satisfies 8.13.1.
 
-*Needs:* 1.1, 1.4, 2.4; the intermediate value theorem and Rolle's theorem; 8.2.14 and 8.8.4
-for the sign changes.
+*Needs:* 1.1, 1.4, 2.4; the intermediate value theorem and Rolle's theorem; 1.1 (for 8.2.14)
+and 2.4 (for 8.8.4) for the sign changes.
 
 ### 6.2 `a`-zeros
 
@@ -882,7 +882,7 @@ DLMF 6.13.1, 6.14.1, 6.14.4. `Ei` has exactly one positive zero `x₀`
 `x₀ ∈ (0.3725074107, 0.3725074108)`. Prove 6.14.1 for
 `Re a > −1` (with the limit at `a = 0`) and 6.14.4.
 
-*Needs:* 8.2–8.3; the intermediate value theorem and interval arithmetic on the series 6.6.2.
+*Needs:* 8.2–8.3; the intermediate value theorem and interval arithmetic on the series of 8.3 (for 6.6.2).
 
 ### Examples
 
@@ -1667,18 +1667,18 @@ The real functions below are owned by
 offset logarithmic integral by
 [ArithmeticDirichletSeries](../../Completed/ArithmeticDirichletSeries/README.md) §6.2 and
 ZerosOfLFunctions. They are implemented in Tau Ceti:
-- **`TauCeti/Analysis/SpecialFunctions/Erf.lean`:** `TauCeti.Real.erf x = 2/√π ∫₀ˣ e^{−t²} dt`
+- **`TauCeti/Analysis/SpecialFunctions/Erf/Basic.lean`:** `TauCeti.Real.erf x = 2/√π ∫₀ˣ e^{−t²} dt`
   and `TauCeti.Real.erfc = 1 − erf`, with `TauCeti.Real.erf_neg`, `TauCeti.Real.hasDerivAt_erf`,
   `TauCeti.Real.strictMono_erf`, `TauCeti.Real.tendsto_erf_atTop` and the bounds; `Real.erfInv`,
   `Real.erfOrderIso`, `Real.hasDerivAt_erfInv` and `Real.tendsto_erfInv_nhdsLT_one`.
-- **`TauCeti/Analysis/SpecialFunctions/IncompleteGamma.lean`:** `TauCeti.lowerIncompleteGamma s x`
+- **`TauCeti/Analysis/SpecialFunctions/IncompleteGamma/Basic.lean`:** `TauCeti.lowerIncompleteGamma s x`
   and `TauCeti.regularizedGamma s x` for real `s`, `x`, both clamped to `0` for `s ≤ 0` or
   `x ≤ 0`, with `TauCeti.lowerIncompleteGamma_eq_integral`,
   `TauCeti.hasDerivAt_lowerIncompleteGamma`, `TauCeti.lowerIncompleteGamma_add_one`
   (`γ(s + 1, x) = sγ(s, x) − xˢe^{−x}`), `TauCeti.tendsto_regularizedGamma_atTop`,
   `TauCeti.regularizedGamma_natCast`, `TauCeti.ofReal_lowerIncompleteGamma_eq_partialGamma`
   (`γ(s, x) = Complex.partialGamma s x`) and `TauCeti.Real.erf_eq_regularizedGamma_half_sq`.
-- **`TauCeti/Analysis/SpecialFunctions/IncompleteBeta.lean`:**
+- **`TauCeti/Analysis/SpecialFunctions/IncompleteBeta/Basic.lean`:**
   `TauCeti.regularizedIncompleteBeta a b x` and its inverse
   `TauCeti.inverseRegularizedIncompleteBeta`, with
   `TauCeti.regularizedIncompleteBeta_def_of_mem_Icc` (8.17.2),
@@ -1688,10 +1688,10 @@ ZerosOfLFunctions. They are implemented in Tau Ceti:
   the Beta integral `TauCeti.integral_rpow_mul_one_sub_rpow`.
 - **`TauCeti/Probability/Distributions/Binomial/Tail.lean`:**
   `TauCeti.Probability.sum_Icc_choose_mul_pow_eq_regularizedIncompleteBeta` (8.17.5).
-- **`TauCeti/Analysis/SpecialFunctions/LogIntegral.lean`:**
+- **`TauCeti/Analysis/SpecialFunctions/LogIntegral/Basic.lean`:**
   `TauCeti.Real.logIntegral x = ∫₂ˣ dt/log t` with `TauCeti.Real.logIntegral_isEquivalent_div_log`.
 - **`TauCeti/Probability/Distributions/Gamma/Quantile.lean`:** `TauCeti.inverseRegularizedGamma`.
-- **`TauCeti/Analysis/SpecialFunctions/RegularizedHypergeometric.lean`:**
+- **`TauCeti/Analysis/SpecialFunctions/RegularizedHypergeometric/Basic.lean`:**
   `Complex.hasSum_regularizedHGFun`, the power series of `Complex.regularizedHGFun a b` when
   `a.card ≤ b.card`.
 - **`TauCeti/Analysis/Complex/Conformal/Rouche.lean`:** Rouché's theorem `TauCeti.rouche` and its

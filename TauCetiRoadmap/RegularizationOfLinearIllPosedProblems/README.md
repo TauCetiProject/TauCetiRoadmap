@@ -714,7 +714,7 @@ noise models and finite-dimensional conditioning are not.
   (`TauCeti/Analysis/InnerProductSpace/MoorePenrose.lean`), PolarDecomposition's PD-C19–PD-C23.
 - **Subdifferentials:** `TauCeti.subdifferential` and
   `TauCeti.apply_le_apply_of_mem_subdifferential`
-  (`TauCeti/Analysis/Convex/Subdifferential.lean`).
+  (`TauCeti/Analysis/Convex/Subdifferential/Basic.lean`).
 
 ### From BanachSpaceTheory
 

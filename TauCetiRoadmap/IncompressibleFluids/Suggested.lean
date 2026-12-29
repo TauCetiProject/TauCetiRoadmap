@@ -3,7 +3,7 @@ module
 public import Mathlib
 public import TauCeti.Analysis.Distribution.TestFunction.Divergence
 public import TauCeti.Analysis.PDE.HeatKernel.Smoothing
-public import TauCeti.Analysis.Sobolev.TestFunctionLp
+public import TauCeti.Analysis.Sobolev.TestFunctionLp.Basic
 public import TauCeti.Analysis.Sobolev.WeakDeriv.Basic
 
 /-!

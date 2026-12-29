@@ -100,7 +100,7 @@ theorem quillenTheoremB (F : C ⥤ D)
       MappingPathFiber (classifyingSpaceMap F) (classifyingSpace_vertex d)),
       IsWeakHomotopyEquivalence q ∧
       ContinuousMap.Homotopic
-        ((⟨fun p => p.1.1, continuous_fst.comp continuous_subtype_val⟩ :
+        ((⟨fun p => p.1.1, continuous_fst.comp continuous_subtypeVal⟩ :
           C(MappingPathFiber (classifyingSpaceMap F) (classifyingSpace_vertex d),
             classifyingSpace C)).comp q)
         (classifyingSpaceMap (CostructuredArrow.proj F d)).hom := sorry
@@ -118,7 +118,7 @@ theorem quillenTheoremB_structuredArrow (F : C ⥤ D)
       MappingPathFiber (classifyingSpaceMap F) (classifyingSpace_vertex d)),
       IsWeakHomotopyEquivalence q ∧
       ContinuousMap.Homotopic
-        ((⟨fun p => p.1.1, continuous_fst.comp continuous_subtype_val⟩ :
+        ((⟨fun p => p.1.1, continuous_fst.comp continuous_subtypeVal⟩ :
           C(MappingPathFiber (classifyingSpaceMap F) (classifyingSpace_vertex d),
             classifyingSpace C)).comp q)
         (classifyingSpaceMap (StructuredArrow.proj d F)).hom := sorry
@@ -209,7 +209,7 @@ theorem IsPlusConstruction.fiber_universalCentralExtension
     let z : MappingPathFiber f (f x) :=
       ⟨(x, ContinuousMap.const unitInterval (f x)), rfl, rfl⟩
     let proj : C(MappingPathFiber f (f x), X) :=
-      ⟨fun p => p.1.1, continuous_fst.comp continuous_subtype_val⟩
+      ⟨fun p => p.1.1, continuous_fst.comp continuous_subtypeVal⟩
     ∃ q : FundamentalGroup (MappingPathFiber f (f x)) z →* P,
       IsUniversalCentralExtension q ∧
         P.subtype.comp q = FundamentalGroup.map proj z := sorry

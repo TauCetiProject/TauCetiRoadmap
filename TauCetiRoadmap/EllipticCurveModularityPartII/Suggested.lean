@@ -2,7 +2,7 @@ import Mathlib
 import TauCeti.NumberTheory.ModularForms.Newforms.Basic
 import TauCeti.NumberTheory.ModularForms.DiamondOperators
 import TauCeti.NumberTheory.ModularForms.Newforms.Newform
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Galois
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Galois.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Kernel
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Add
@@ -52,9 +52,9 @@ and local inertia interfaces. The quantitative elliptic isogeny-degree theorem i
 not statable because the stable Faltings-height carrier is missing. The weight-two
 cup/Chern sign and Tate-module duality comparisons lack the normalized modular-unit
 symbols, their étale classes and the attached filtered de Rham eigenform line at
-the pins. README.md consumes PadicFamilies §§4.0.1–4.0.3 for the raw classes,
-raw reciprocity and CM comparison, and specifies the additional supplier contracts
-kato-labelled-pushforward and kato-labelled-reciprocity for labelled final levels;
+the pins. README.md consumes KatoEulerSystems §§0.0, 2.0 and 3a.3–3a.4 for the
+classes and their reciprocity laws, §3.3 for the period and §7.9 for the rank-zero
+specialization, and ModularIwasawaMainConjecturesPartII §8.7a for the CM case;
 no roadmap module is imported here.
 -/
 
@@ -94,7 +94,7 @@ def martinValue (N : ℕ) : ℚ :=
 /-- The dimension of the native weight-two newspace with trivial nebentypus. -/
 abbrev newDimension (N : ℕ) [NeZero N] : ℕ :=
   Module.finrank ℂ ↥(TauCeti.cuspFormsNew N 2 ⊓
-    cuspFormCharSpace 2 (1 : (ZMod N)ˣ →* ℂˣ))
+    TauCeti.cuspFormCharSpace 2 (1 : (ZMod N)ˣ →* ℂˣ))
 
 /-- Martin's arithmetic expression equals the actual trivial-character newspace
 dimension (Theorem 1 at weight two). -/
@@ -220,7 +220,7 @@ integers, coefficient membership through the Gamma0 Sturm bound implies membersh
 at every coefficient (Kraus, Appendix II, Proposition 1, p. 1158). -/
 theorem integral_sturm_congruence (N : ℕ) [NeZero N] (k : ℕ)
     (χ : (ZMod N)ˣ →* ℂˣ) {K : Type*} [Field K] [NumberField K]
-    (σ : K →ₐ[ℚ] ℂ) (J : Ideal (𝓞 K)) (f : modFormCharSpace (k : ℤ) χ)
+    (σ : K →ₐ[ℚ] ℂ) (J : Ideal (𝓞 K)) (f : TauCeti.modFormCharSpace (k : ℤ) χ)
     (a : ℕ → 𝓞 K)
     (ha : ∀ n, (UpperHalfPlane.qExpansion 1 f.val).coeff n = σ (a n : K))
     (hsmall : ∀ n : ℕ, 12 * n ≤ k * (CongruenceSubgroup.Gamma0 N).index → a n ∈ J) :

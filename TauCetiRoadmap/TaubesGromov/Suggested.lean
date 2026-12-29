@@ -1,6 +1,6 @@
 import Mathlib
 import TauCeti.Analysis.PDE.Vortex.Deformation
-import TauCeti.Analysis.PDE.Vortex.FramedGauge
+import TauCeti.Analysis.PDE.Vortex.FramedGauge.Basic
 
 /-!
 # Taubes–Gromov theory: target signatures

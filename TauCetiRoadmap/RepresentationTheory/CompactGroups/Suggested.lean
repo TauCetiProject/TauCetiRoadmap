@@ -13,7 +13,7 @@ import TauCeti.RepresentationTheory.Compact.IsotypicBlock.Basic
 import TauCeti.RepresentationTheory.Compact.TraceCoefficient.HilbertSum
 import TauCeti.RepresentationTheory.Compact.Character.Basic
 import TauCeti.RepresentationTheory.Compact.Character.Basis
-import TauCeti.RepresentationTheory.Compact.Character.IsotypicProjection
+import TauCeti.RepresentationTheory.Compact.Character.Isotypic.Basic
 import TauCeti.RepresentationTheory.Compact.FrobeniusSchur.Trichotomy
 import TauCeti.RepresentationTheory.Compact.FrobeniusSchur.InvariantForm
 import TauCeti.RepresentationTheory.SU2.Exhaustion

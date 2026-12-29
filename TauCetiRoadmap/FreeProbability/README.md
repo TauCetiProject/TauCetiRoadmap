@@ -671,7 +671,7 @@ identify the orthogonal decomposition `L²(A, E) = B ⊕ L²(A, E)°` given by `
 GNS representation is faithful if and only if every nonzero `a ∈ A` has some `b` with
 `E(b* a* a b) ≠ 0`; a faithful `E` satisfies this condition, and the converse fails
 (Abadie–Dykema, §4).
-*Needs:* §4.1; HilbertModules H1–H2 (completion of pre-Hilbert modules, adjointable maps); Mathlib
+*Needs:* §4.1; HilbertModules Layers 1–2 (completion of pre-Hilbert modules, adjointable maps); Mathlib
 `CStarModule`.
 
 **Checks.**
@@ -697,7 +697,7 @@ the factor maps are embeddings when each `E_i` has a faithful GNS representation
 reduced words, and the comparison with the module GNS construction. Prove uniqueness up to an
 expectation-preserving isomorphism of represented products, and associativity and regrouping with
 all intermediate expectations specified (Abadie–Dykema, §4; Voiculescu–Dykema–Nica, §3.8).
-*Needs:* §§4.1–4.3; HilbertModules H1–H3 (orthogonal sums, interior tensor products); Mathlib
+*Needs:* §§4.1–4.3; HilbertModules Layers 1–3 (orthogonal sums, interior tensor products); Mathlib
 `CStarModule`, `CompletelyPositiveMap`.
 
 **Checks.**
@@ -737,7 +737,7 @@ all intermediate expectations specified (Abadie–Dykema, §4; Voiculescu–Dyke
 
 The reduced product does not have the unrestricted categorical universal property of the full
 product.
-*Needs:* §§4.1–4.4; OperatorKTheory §4.3; HilbertModules H2–H3.
+*Needs:* §§4.1–4.4; OperatorKTheory §4.3; HilbertModules Layers 2–3.
 
 **Checks.**
 - Without source GNS faithfulness the embedding statement fails: `A = ℂ ⊕ ℂ` with `E(z, w) = z`

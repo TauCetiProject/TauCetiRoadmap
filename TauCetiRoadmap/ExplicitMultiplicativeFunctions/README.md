@@ -807,10 +807,10 @@ Prove Costa Pereira's bound `|M(x)| ≤ x/1036` for every real `x ≥ 120 727` (
 793–803, Theorem 5 with Corollary 2 and Table III; on `[120 727, 10^8]` the bound is
 *MoebiusRangeVerified* `(x ↦ x/1036) 120 727 10^8`). Route: Costa Pereira's elementary method, whose
 only analytic inputs are explicit Chebyshev-type bounds `|ψ(x) − x| ≤ ε x` for `x ≥ x₀` of the shape
-of ExplicitPrimeCounting §6.1 and `gap:psi-initial-range`.
+of ExplicitPrimeCounting §§6.1 and 1.8.
 
 *Needs:* 1.1; *MoebiusRangeVerified*; `MoebiusTableVerified`; ExplicitPrimeCounting §6.1;
-`gap:psi-initial-range`.
+ExplicitPrimeCounting §1.8.
 
 **Checks.**
 
@@ -902,7 +902,7 @@ State the same iteration with the Chebyshev inputs of Broadbent et al. and Fiori
 `|M(x)| ≤ 2.91890 x/log² x` for
 every real `x > 1`, `|M(x)| ≤ 4.88346 x/(log x)^{2.35}` for every real `x ≥ e^{385}`, and the
 intermediate rows `|M(x)| ≤ c_M x/(log x)^k` of its Table 1
-(`(k, c_M, log x_M) = (4/5, 0.00780973, 43), (27/20, 0.0609073, 93), (2/3, 0.00255758, 161), (10/9, 0.0130895, 192), (19/12, 0.0912303, 233), (31/16, 0.430429, 288)`), under `gap:psi-log-power`, `MoebiusTableVerified 0.571 10^{16}`, the
+(`(k, c_M, log x_M) = (4/5, 0.00780973, 43), (27/20, 0.0609073, 93), (2/3, 0.00255758, 161), (10/9, 0.0130895, 192), (19/12, 0.0912303, 233), (31/16, 0.430429, 288)`), under ExplicitPrimeCounting §3.10, `MoebiusTableVerified 0.571 10^{16}`, the
 `x/4345` bound of 1.3 and *MoebiusRangeVerified* `(x ↦ 2.16537 x/log² x)` on `(1, 32]`. Its first
 row improves
 El Marraki's `362.7` by a factor `124`; El Marraki's rows stay the refereed ones.
@@ -913,8 +913,8 @@ of them gives the Möbius form `M(x) = o(x)` of the prime number theorem (`prime
 `mu-pnt`; its companion `m(x) = o(1)`, `mu-pnt-alt`, follows in the same way from 2.3).
 
 *Needs:* 1.3; Layer 0.3 (for Schoenfeld's inequality); ExplicitPrimeCounting §§3.2, 3.3, 4.2;
-AnalyticNumberTheoryPartI §0.19; `gap:psi-log-power` (for Theorem A.1); *MoebiusRangeVerified*;
-*LambdaDeviationRangeVerified*; `MoebiusTableVerified`.
+AnalyticNumberTheoryPartI §0.19; ExplicitPrimeCounting §3.10 (for Theorem A.1);
+*MoebiusRangeVerified*; *LambdaDeviationRangeVerified*; `MoebiusTableVerified`.
 
 **Checks.**
 
@@ -979,7 +979,7 @@ every `D > 0`,
     |R₂*(D)| ≤ 1 + 2γ + 2√D |√D r(√D) − R(√D)| + R(√D)² + |R(D)| log D + |∫_1^D R(t) dt/t| + 2|R₄(D)|,
 
 which implies the first by the triangle inequality and is fed by a bound on `r(y) − R(y)/y` (the
-input `gap:psi-tilde-difference`) instead of bounds on `r` and `R` separately; it is the form the
+input of ExplicitPrimeCounting §4.8) instead of bounds on `r` and `R` separately; it is the form the
 instance of 1.10 uses.
 
 **Parametric estimates.** Prove, with every constant a parameter:
@@ -1035,8 +1035,8 @@ instance of 1.10 uses.
 **The instance.** Prove Ramaré's Theorem 1.1 (`ramare2013aa` lines 50–51) in its analytic range: for
 every real `D ≥ 2 161 205`, `|M(D)| ≤ (0.0130/log D − 0.118/log² D) D` (`abs_moebiusSum_le_ramare`),
 under these hypotheses: `ψ(x) ≤ 1.04 x` for every real `x ≥ 0` (ExplicitPrimeCounting §3.2, giving
-`c₁ = 1.04`); `|ψ(x) − x| ≤ 0.8 √x` for every real `1500 ≤ x ≤ 10^{10}` (the second clause of
-`gap:psi-initial-range`); `|ψ(x) − x| ≤ 0.0065 x/log x` for every real `x > e^{22}`
+`c₁ = 1.04`); `|ψ(x) − x| ≤ 0.8 √x` for every real `1500 ≤ x ≤ 10^{10}` (*RamarePsiRange*,
+ExplicitPrimeCounting §1.8); `|ψ(x) − x| ≤ 0.0065 x/log x` for every real `x > e^{22}`
 (ExplicitPrimeCounting §3.3); `|ψ(x) − x| ≤ 0.000213 x` for every real `x ≥ 10^{10}`
 (ExplicitPrimeCounting §6.1); `|ψ̃(x) − log x + γ| ≤ 0.0067/log x` for every real `x ≥ 1 520 000`
 (ExplicitPrimeCounting §4.2); `MoebiusTableVerified 0.571 10^{12}`; the bound `|M(x)| ≤ x/4345` for
@@ -1066,7 +1066,7 @@ beyond `e^{22}`, the `0.8 √y` bound on `[3 430 190, 10^{10}]`, where `0.8 √y
 field (vii) on `[1 514 928, 3 430 190]`); `a = 0.0065`, so
 `ρ₄ = 0.0065·1.04·(log 2 + 1/log D₄) = 0.004923` for `D ≥ D₄ = 2.3104·10^{12} = x₄² ≥ x₂²`;
 `ε₄(y) = 0.0067/log y` for `y ≥ x₄ = 1 520 000` (ExplicitPrimeCounting §4.2); `I₀ = 147.778` (field
-(iii)) and `ε₅ = 0.000213`, valid for `t ≥ 10^8` (`gap:psi-initial-range` on `[10^8, 10^{10}]`,
+(iii)) and `ε₅ = 0.000213`, valid for `t ≥ 10^8` (ExplicitPrimeCounting §1.8 on `[10^8, 10^{10}]`,
 where `0.8 √t ≤ 0.00008 t`, and ExplicitPrimeCounting §6.1 beyond). For every `D ≥ 2.3104·10^{12}`
 the terms of `ρ(D)` are at most `0.000941`, `0.000913`, `0.0065`, `2ρ₄ = 0.00985` and `0.000213`
 (their values at `D = 2.3104·10^{12}`; the first two decrease in `D` and the last stays below `ε₅`),
@@ -1091,7 +1091,7 @@ sharper instance of the transfer is 1.10.
 *MoebiusRangeVerified* for the range below `2 161 205`); 1.3; Layer 7.1 (the `0.7√D` squarefree
 remainder and `(6/π²) log y + 0.578 ≤ Σ_{d ≤ y} μ²(d)/d ≤ (6/π²) log y + 1.166`);
 ExplicitPrimeCounting §§3.2, 3.3, 4.2, 6.1;
-`gap:psi-initial-range`; `ArithmeticFunction.vonMangoldt_mul_zeta`.
+ExplicitPrimeCounting §1.8; `ArithmeticFunction.vonMangoldt_mul_zeta`.
 
 **Checks.**
 
@@ -1335,14 +1335,14 @@ an explicit function of `y` built from `|ψ(t) − t| ≤ 0.94√t` on `[11, 10^
 (7.1). The instance (Théorème A and the abstract of the source): iterating from `L = 4345` (1.3) gives
 `|M(x)| ≤ x/180 194` for every real `x ≥ 10^{19}`, and with the source's direct treatment of
 `[10^{16}, 10^{19}]` (its Proposition 1 and Lemmes 8 and 12) `|M(x)| ≤ x/160 383` for every real
-`x ≥ 8.4·10^9`. Inputs: ExplicitPrimeCounting §1.3 (*ButheVerified*); `gap:psi-relative-bklnw`;
+`x ≥ 8.4·10^9`. Inputs: ExplicitPrimeCounting §§1.3 (*ButheVerified*), 3.9;
 ExplicitPrimeCounting §4.2
 (through `Σ_{k ≤ y} Λ(k)/k ≤ log y − 1/2` for `y ≥ 300`, Lemme 11); *DavalLinearComputations*
 (Layer 0.7). This route needs no zero of `ζ` beyond what the Chebyshev inputs rest on; under the
 hypotheses of 1.7 the same bounds follow from the corollary there.
 
 *Needs:* 1.1; 1.3; 2.3 (Daval's `m₁`-bounds); 7.1; Layer 0.7 (`MoebiusTableVerified`,
-*DavalLinearComputations*); ExplicitPrimeCounting §1.3 (*ButheVerified*); `gap:psi-relative-bklnw`;
+*DavalLinearComputations*); ExplicitPrimeCounting §§1.3 (*ButheVerified*), 3.9;
 ExplicitPrimeCounting §4.2.
 
 **Checks.**
@@ -1472,9 +1472,9 @@ inputs: `|R₂*(X)| ≤ 0.011 X` for every real `X ≥ 1.8·10^9`, by field (iv)
 `1.93 log X/√X ≤ 9.7·10^{−4}`) and beyond `2.1·10^{10}` by Lemma 6.1 of 1.5, whose argument `y = √X`
 then exceeds `144 913`. Lemma 6.1 is fed by the ψ̃-difference `|r(y) − R(y)/y| ≤ 0.052/√y` on
 `[144 913, 394 385]` (*PsiTildeDifferenceRangeVerified*, Layer 0.7) and `≤ 0.05/√y + 1.75·10^{−12}`
-for `y ≥ 394 385` (`gap:psi-tilde-difference`); by `R(y)` bounded by `0.8 √y` on `(1500, 10^{10}]`
-(`gap:psi-initial-range`), `0.94 √y` on `(11, 10^{19}]` (*ButheVerified*, ExplicitPrimeCounting
-§1.3), the relative bounds of `gap:psi-relative-bklnw` beyond `10^8`, and `0.0065 y/log y` from
+for `y ≥ 394 385` (ExplicitPrimeCounting §4.8); by `R(y)` bounded by `0.8 √y` on `(1500, 10^{10}]`
+(ExplicitPrimeCounting §1.8), `0.94 √y` on `(11, 10^{19}]` (*ButheVerified*, ExplicitPrimeCounting
+§1.3), the relative bounds of ExplicitPrimeCounting §3.9 beyond `10^8`, and `0.0065 y/log y` from
 `1 514 928` (ExplicitPrimeCounting §3.3 with field (vii) of `RamareTransferComputations`); and by
 `ψ(t) ≤ 1.04 t` (ExplicitPrimeCounting §3.2) in Lemma 5.1's scheme, giving `|R₄(X)| ≤ 0.005 X`.
 Lemma 7.2's scheme with the `1/4345` bound of 1.3, `MoebiusTableVerified 0.571 10^{16}`, the
@@ -1491,7 +1491,7 @@ is the conjunction. Prove Corollary 1.1 of the same source, which re-derives The
 *Needs:* 1.1; 1.3; 1.5 (the identities and schemes); 7.2 (Corollary 3.3); Layer 0.7
 (`MoebiusTableVerified`, *MoebiusAbsIntegralLE*, *RamareZunigaAltermanComputations*,
 *PsiTildeDifferenceRangeVerified*); ExplicitPrimeCounting §§1.3 (*ButheVerified*), 3.2 and 3.3;
-`gap:psi-initial-range`; `gap:psi-relative-bklnw`; `gap:psi-tilde-difference`.
+ExplicitPrimeCounting §§1.8, 3.9 and 4.8.
 
 **Checks.**
 
@@ -1528,9 +1528,8 @@ Layer 7.1 (the
 squarefree remainder and the elementary bounds for `Σ μ²(d)/d`, which depend only on Layers 0, 1.2,
 1.4, 2.5 and 5.1, none of which uses Layer 1.5); Layer 7.2 for 1.10 (Corollary 3.3, which depends on
 Layers 1.4, 1.5, 1.7, 2.3 and 3.2 but on none of 1.8–1.10); Layer 2.3 for 1.8 (Daval's `m₁`-bounds, which do
-not use 1.8); ExplicitPrimeCounting §§1.1, 1.3, 3.2, 3.3, 4.2 and 6.1; the supplier gaps
-`gap:psi-initial-range`, `gap:psi-log-power`, `gap:psi-relative-bklnw` and `gap:psi-tilde-difference`
-of ExplicitPrimeCounting; for 1.9 the hypothesis `RH(3 000 175 332 800)` (ExplicitPrimeCounting
+not use 1.8); ExplicitPrimeCounting §§1.1, 1.3, 1.8, 3.2, 3.3, 3.9, 3.10, 4.2, 4.8 and 6.1;
+for 1.9 the hypothesis `RH(3 000 175 332 800)` (ExplicitPrimeCounting
 §1.1 at the height recorded in ExplicitZetaBounds §0.4), the records `BrentPlattTrudgianRecord` and
 `LeongRecord` (ExplicitZetaBounds §0.4b), the truncated Perron formula (Tau Ceti
 `TauCeti.norm_truncatedPerron_LSeries_sub_sum_le`, or ExplicitZetaBounds §6.1), the bounds for `1/ζ`
@@ -3316,7 +3315,7 @@ logarithmic window is `1.65·10^{−9}`, against `1.05·10^{−7}` for Axler's u
 Prove Axler's refinement (`axler2018` Proposition 6.1 of the arXiv version; the Integers print,
 Proposition 9, prints the upper bound only in the unexpanded form
 `exp(η_A(x) + 1.02/((x − 1) log x))` for every `x > 1`, from which `0.07` follows) as the
-instance of the transfer with the one-sided inputs of `gap:mertens-reciprocal-axler`: with
+instance of the transfer with the one-sided inputs of ExplicitPrimeCounting §4.9: with
 `η_A(x) = 1/(20 log³ x) + 3/(16 log⁴ x)`, `E(x) ≥ −η_A(x)` for every real `x > 1` and
 `E(x) ≤ η_A(x)` for every real `x ≥ 46 909 074` (`axler2018` Proposition 5.1). Then
 
@@ -3345,7 +3344,7 @@ Proposition 6.1 sharpens the constant further: under ExplicitPrimeCounting §4.3
 *Needs:* AnalyticNumberTheoryPartI §§0.19, 0.21, 0.26; Tau Ceti `mertensConstant`,
 `tendsto_primeSummatory_inv_absNorm_sub_log_log`; `Real.add_one_le_exp`;
 *MertensProductInitialRangeVerified*; ExplicitPrimeCounting §§4.3, 4.7 (the form under
-`RiemannHypothesis`); `gap:mertens-reciprocal-axler`
+`RiemannHypothesis`); ExplicitPrimeCounting §4.9
 and *MertensProductCubicRangeVerified* (for Axler's refinement); ExplicitPrimeCounting §1.6
 (*MeisselMertensEnclosure*) only when `B` is replaced by its decimal.
 
@@ -3399,7 +3398,7 @@ first quotient is `−E(x)` plus a tail in `(0, 1/(x − 1))`, that of the secon
   exceeds `e^{−0.19992/log³ x} ≥ 1 − 0.19992/log³ x`, and the second is below `e^u ≤ 1 + u e^u` with
   `u = 0.19992/log³ x ≤ 6.38·10^{−5}`, so below `1 + 0.19994/log³ x`. The four inequalities for
   every real `x ≥ 2 278 383`, under that input and the lower inequality `E(x) ≥ −η_A(x)` for every
-  real `x > 1` of `gap:mertens-reciprocal-axler`, are the headline statement
+  real `x > 1` of ExplicitPrimeCounting §4.9, are the headline statement
   `mertens_product_dusart`;
 - on `[2 278 382, 2 278 383)` the lower bound of the first quotient and the upper bound of the
   second are *MertensProductDusartRangeVerified* `2 278 382 2 278 383` (Layer 0.7): across that unit
@@ -3412,7 +3411,7 @@ quotients for every real `x ≥ 46 909 074`, and *MertensProductDusartRangeVerif
 `2 278 382 46 909 074` below.
 
 *Needs:* 8.1 (the transfer and Axler's refinement); ExplicitPrimeCounting §4.3 (the row
-`(0.19992, 2 278 383)`); `gap:mertens-reciprocal-axler`; *MertensProductDusartRangeVerified*
+`(0.19992, 2 278 383)`) and §4.9; *MertensProductDusartRangeVerified*
 (Layer 0.7); `Real.add_one_le_exp`.
 
 **Checks.**
@@ -3550,7 +3549,7 @@ roadmap consumes the statement as stated there.
 ### Dependencies
 
 AnalyticNumberTheoryPartI §§0.19, 0.21, 0.26; Tau Ceti `mertensConstant`; Layer 0.6, 0.7;
-ExplicitPrimeCounting §§1.6, 4.3 and 6.3; the supplier gap `gap:mertens-reciprocal-axler`.
+ExplicitPrimeCounting §§1.6, 4.3, 4.9 and 6.3.
 
 ## Layer 9: pointwise bounds
 
@@ -4025,9 +4024,9 @@ Tau Ceti `TauCeti.sigma_le_rpow_mul_tsum`; AnalyticNumberTheoryPartI §§3.1, 3.
   `Σ_{n ≤ x} Λ(n)/n`, `Σ_{p ≤ x} 1/p`, `θ` in progressions and primes in short intervals), the
   verified range of Büthe, the decimal enclosures of `γ` and of the Meissel–Mertens constant, the
   hypothesis `RH(H)` and the real-zero gap with its named instances, and Büthe's asymptotic for the
-  diagonal sum `Σ_{n ≤ z} μ²(n)/φ(n)`: ExplicitPrimeCounting §§0.1, 1.1, 1.3, 1.6, 1.7, 3.1–3.3,
-  3.5, 4.2, 4.3, 4.7, 5.3, 6.1, 6.3 and 7.4, as listed in its contract; the estimates it does not
-  state in the shape a proof here needs are supplier gaps of that contract. No prime estimate is restated: every
+  diagonal sum `Σ_{n ≤ z} μ²(n)/φ(n)`: ExplicitPrimeCounting §§0.1, 1.1, 1.3, 1.6, 1.7, 1.8,
+  3.1–3.3, 3.5, 3.9, 3.10, 4.2, 4.3, 4.7, 4.8, 4.9, 5.3, 6.1, 6.3 and 7.4, as listed in its
+  contract. No prime estimate is restated: every
   theorem that uses one takes it as a hypothesis of the stated shape;
 - the Rosser–Schoenfeld reciprocal-prime estimate `|Σ_{p ≤ x} 1/p − log log x − B| < 1/(2 log² x)`
   for `x ≥ 286`, Mertens' theorems with qualitative remainders, the qualitative exclusion of
@@ -4289,7 +4288,7 @@ it (under that roadmap's own hypotheses), and the theorems here do not depend on
   cites; by its antitonicity `RH(3 000 175 332 800)` gives `RH(3·10¹²)`, the verification that the
   supplier statements 1.9 uses ask for beside their records (ExplicitZetaBounds contract below).
 - §1.3, the proposition *ButheVerified*: `|ψ(x) − x| ≤ 0.94 √x` for every real `11 < x ≤ 10^{19}`.
-  Used in Layers 1.8 and 1.10; it also gives the first clause of `gap:psi-initial-range` on
+  Used in Layers 1.8 and 1.10; it also gives the first bound of §1.8 (below) on
   `(11, 10^{10}]`.
 - §1.6: the decimal enclosures *EulerGammaEnclosure* (`|γ − 0.5772156649| < 10^{−9}`) and
   *MeisselMertensEnclosure* (`|B − 0.2614972128| < 10^{−9}` for `B = mertensConstant ℚ`), stated
@@ -4299,6 +4298,10 @@ it (under that roadmap's own hypotheses), and the theorems here do not depend on
   given `LuZamanZhaoRecord` (the record of ExplicitZetaBounds §0.4b) and *RealZeroGap*
   `(3.0·10^{−3}) ∞` given `LuZamanZhaoRecord` (Banks's instance, a preprint), which a statement
   that uses it takes itself as a hypothesis (zero-free inputs, below).
+- §1.8: `|ψ(x) − x| ≤ √x` for every real `x` with `8 ≤ x ≤ 10^{10}`, and the proposition
+  *RamarePsiRange*, `|ψ(x) − x| ≤ 0.8 √x` for every real `x` with `1500 ≤ x ≤ 10^{10}`
+  (`ramare2013aa` lines 205–207, (4.1)–(4.2), a verification under the zeros of `ζ` verified to a
+  height), used in Layers 1.2, 1.5 and 1.10.
 - §3.2: `ψ(x) < 1.03883 x` for every real `x > 0` (Rosser–Schoenfeld Theorem 12), used as
   `ψ(x) ≤ 1.04 x` for `x ≥ 0` in Layers 1.5 and 1.10; and `θ(x) > x(1 − 1/(2 log x))` for every real
   `x ≥ 563` (Rosser–Schoenfeld Theorem 4), used in Layer 9.4.
@@ -4306,6 +4309,15 @@ it (under that roadmap's own hypotheses), and the theorems here do not depend on
   `|ψ(x) − x| ≤ 0.0065 x/log x` for `x > e^{22}` in Layers 1.4, 1.5 and 1.10.
 - §3.5: `π(x) > x/log x` for every real `x ≥ 17` (Rosser–Schoenfeld Corollary 1), used in Layer
   9.3.
+- §3.9: `|ψ(x) − x| ≤ 8·10^{−5} x` for every real `x ≥ 10^8`, `≤ 2.58843·10^{−5} x` for every real
+  `x ≥ e^{21}` and `≤ 9·10^{−7} x/log x` for every real `x ≥ 10^{19}` (the tables of
+  Broadbent–Kadiri–Lumley–Ng–Wilk with Büthe's verified range, as used by Ramaré–Zuniga Alterman,
+  (12)–(16)); the row `|ψ(x) − x| ≤ 1.93378·10^{−8} x` for `x ≥ e^{40}` is §3.1's *BKLNWPsiTable* at
+  `b = 40`. Used in Layers 1.8 and 1.10.
+- §3.10: `|ψ(x) − ⌊x⌋| < B_β x/log^β x` for every real `x ≥ e^{20}` and `β = 1, 2, 3, 4`, with
+  `(B₁, B₂, B₃, B₄) = (8.96237·10^{−4}, 0.0188209, 0.395239, 75.1090)` (Johnston–Leong–Tudzi's
+  Lemma A.5, from the tables of Broadbent et al. to `e^{3000}` and Fiori–Kadiri–Swidinsky's de la
+  Vallée Poussin bound beyond), used in Layer 1.4.
 - §4.2: `|Σ_{n ≤ x} Λ(n)/n − log x + γ| ≤ 0.0067/log x` for every real `x ≥ 1 520 000` (Ramaré's
   corrected corollary; the range `x ≥ 23` printed at `ramare2013aa` line 251 is false at `x = 23`),
   used in Layers 1.5 and 1.8; and `|Σ_{n ≤ x} Λ(n)/n − log x + γ| ≤ 1/(4 log x)` for every real
@@ -4319,6 +4331,17 @@ it (under that roadmap's own hypotheses), and the theorems here do not depend on
 - §4.7: under `RiemannHypothesis`, `|Σ_{p ≤ x} 1/p − log log x − B| ≤ 3 log x/(8π√x)` for every real
   `x ≥ 24.4`; that section leaves the two product forms of its source to this roadmap, and Layer
   8.1 proves them from it.
+- §4.8: with `r(x) = Σ_{n ≤ x} Λ(n)/n − log x + γ`, `|r(x) − (ψ(x) − x)/x| ≤ 0.05/√x + 1.75·10^{−12}`
+  for every real `x ≥ 394 385` (Vanlalngaia 2017, Theorem 9, second part; §4.2 states the weaker
+  `1/(2√x) + 1.75·10^{−12}` from `8950`), used in Layer 1.10. Its finite extension below `394 385`
+  that Layer 1.10 also uses, `≤ 0.052/√x` on `[144 913, 394 385]`, is not part of the contract: it
+  is the proposition *PsiTildeDifferenceRangeVerified* of Layer 0.7.
+- §4.9: with `η_A(x) = 1/(20 log³ x) + 3/(16 log⁴ x)` and `B = mertensConstant ℚ`,
+  `Σ_{p ≤ x} 1/p − log log x − B ≥ −η_A(x)` for every real `x > 1` and
+  `Σ_{p ≤ x} 1/p − log log x − B ≤ η_A(x)` for every real `x ≥ 46 909 074` (Axler 2018,
+  Proposition 5.1, which refines Dusart's `1/(5 log³ x)` for `x > 2 278 382` and rests on a direct
+  computation up to `19 035 709 163`, the proposition *Axler2018MertensRange* of §1.8), used in
+  Layer 8.1.
 - §5.3: `p_k ≥ k(log k + log log k − 1)` for every natural `k ≥ 2` (Dusart's Theorem 3), used in
   Layers 9.1 and 9.3.
 - §6.1, the row `(1, 0.000213, 10^{10})` of *RamareRumelyTable1*: `|ψ(x) − x| ≤ 0.000213 x` for every
@@ -4329,36 +4352,6 @@ it (under that roadmap's own hypotheses), and the theorems here do not depend on
   `3 ≤ q ≤ 10^5` (Bennett–Martin–O'Bryant–Rechnitzer), used in Layer 8.3.
 - §7.4: Dusart's interval, a prime in `(y, y(1 + 1/log³ y)]` for every real `y ≥ 89 693`
   (`dusart2018` Proposition 5.4 in print), used in Layer 9.3a.
-
-What ExplicitPrimeCounting must provide (gap:psi-initial-range): `|ψ(x) − x| ≤ √x` for every real
-`x` with `8 ≤ x ≤ 10^{10}`, and `|ψ(x) − x| ≤ 0.8 √x` for every real `x` with `1500 ≤ x ≤ 10^{10}`
-(`ramare2013aa` lines 205–207, (4.1)–(4.2), a verification under the zeros of `ζ` verified to a
-height). Needed by Layers 1.2, 1.5 and 1.10.
-
-What ExplicitPrimeCounting must provide (gap:mertens-reciprocal-axler): with
-`η_A(x) = 1/(20 log³ x) + 3/(16 log⁴ x)` and `B = mertensConstant ℚ`,
-`Σ_{p ≤ x} 1/p − log log x − B ≥ −η_A(x)` for every real `x > 1` and
-`Σ_{p ≤ x} 1/p − log log x − B ≤ η_A(x)` for every real `x ≥ 46 909 074` (Axler 2018,
-Proposition 5.1, which refines Dusart's `1/(5 log³ x)` for `x > 2 278 382` and rests on a direct
-computation up to `19 035 709 163`). Needed by Layer 8.1.
-
-What ExplicitPrimeCounting must provide (gap:psi-relative-bklnw): `|ψ(x) − x| ≤ 8·10^{−5} x` for
-every real `x ≥ 10^8`, `≤ 2.58843·10^{−5} x` for every real `x ≥ e^{21}` and `≤ 9·10^{−7} x/log x`
-for every real `x ≥ 10^{19}` (the tables of Broadbent–Kadiri–Lumley–Ng–Wilk with Büthe's verified
-range, as used by Ramaré–Zuniga Alterman, (12)–(16)); the row `|ψ(x) − x| ≤ 1.93378·10^{−8} x` for
-`x ≥ e^{40}` is §3.1's *BKLNWPsiTable* at `b = 40`. Needed by Layers 1.8 and 1.10.
-
-What ExplicitPrimeCounting must provide (gap:psi-tilde-difference): with
-`r(x) = Σ_{n ≤ x} Λ(n)/n − log x + γ`, `|r(x) − (ψ(x) − x)/x| ≤ 0.05/√x + 1.75·10^{−12}` for every real `x ≥ 394 385`
-(Vanlalngaia 2017, Theorem 9, second part; §4.2 states the weaker `1/(2√x) + 1.75·10^{−12}` from
-`8950`). Needed by Layer 1.10. Its finite extension below `394 385` that Layer 1.10 also uses,
-`≤ 0.052/√x` on `[144 913, 394 385]`, is not part of the contract: it is the proposition
-*PsiTildeDifferenceRangeVerified* of Layer 0.7.
-
-What ExplicitPrimeCounting must provide (gap:psi-log-power): `|ψ(x) − ⌊x⌋| < B_β x/log^β x` for every
-real `x ≥ e^{20}` and `β = 1, 2, 3, 4`, with
-`(B₁, B₂, B₃, B₄) = (8.96237·10^{−4}, 0.0188209, 0.395239, 75.1090)` (Johnston–Leong–Tudzi's Lemma A.5, from the tables of Broadbent et al. to
-`e^{3000}` and Fiori–Kadiri–Swidinsky's de la Vallée Poussin bound beyond). Needed by Layer 1.4.
 
 The finite extensions of these estimates that Ramaré 2013 computes below their ranges are not part
 of the contract: they are fields of `RamareTransferComputations` (Layer 0.7).

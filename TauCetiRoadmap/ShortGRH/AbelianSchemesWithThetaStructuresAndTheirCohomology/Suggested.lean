@@ -29,8 +29,8 @@ objects that the pinned libraries lack.
   polynomials at fixed points and congruence relations between Frobenius twists of points. None of
   these is in the pinned libraries.
 * The Galois representation of an eigensystem (9.8) needs the model of 8.2, the `ℓ`-adic
-  cohomology `Vⁿ` of CohomologyOfFunctorsOnTestRings with its Galois action, and crystalline
-  representations through `B_max` with their Hodge–Tate jumps and linear Frobenius
+  cohomology on test rings `Vⁿ` of CohomologyOfFunctorsOnTestRings with its Galois action, and
+  crystalline representations through `B_max` with their Hodge–Tate jumps and linear Frobenius
   (CrystallineRepresentationsAndKisinModules §3.1). The pinned libraries have none of these.
 -/
 

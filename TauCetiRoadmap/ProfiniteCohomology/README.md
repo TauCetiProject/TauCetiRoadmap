@@ -42,9 +42,10 @@ of the character of `Γ` with kernel `Δ`, then `N(res y) = y ⌣ y + χ ⌣ y` 
 
 Tau Ceti already proves most of these theorems, and it has the norm with coefficients `𝔽₂` and its
 first laws. The work left includes the general norm with its laws, a few smaller statements, and
-one family of theorems that `Suggested.lean` states with the proofs left open. In Lean the
-dimension invariants carry an auxiliary universe level, and these theorems say that two levels
-giving the same coefficient modules give the same invariants.
+two families of theorems that `Suggested.lean` states with the proofs left open. In Lean the
+dimension invariants carry an auxiliary universe level, and the first family says that two levels
+giving the same coefficient modules give the same invariants. The second is the bound
+`cd_p G_K ≤ 1` for a field `K` of characteristic `p` (11.9).
 
 The roadmap builds on Mathlib's continuous and discrete group cohomology. Class Field Theory uses
 Layers 9 to 12 for its local class formation and finite local reciprocity. Quadratic Form
@@ -53,7 +54,8 @@ Groups uses the class-module theorem.
 
 Layers 0 to 3 set up the two models and compare them. Layers 4 to 8 develop the low-degree theory,
 and Layer 9 applies it to fields. Layer 10 works in every degree, and Layers 11 to 13 add
-cohomological dimension, the graded cup product and the Evens norm.
+cohomological dimension, the graded cup product and the Evens norm. Layer 14 builds free products
+of profinite groups indexed by a profinite space and computes their cohomology.
 
 ## How to read the build
 
@@ -3171,6 +3173,47 @@ multiplication by `3` is not surjective although `3` is prime to `2`.
 *Needs:* Tau Ceti's class-module package `CohomologicalDimension/ClassModule/` and
 `CohomologicalDimension/Corestriction.lean`.
 
+### 11.9 Fields of characteristic `p`
+
+For a prime `p` and every field `K` of characteristic `p`,
+`TauCeti.cohomologicalDimensionAt p (Field.absoluteGaloisGroup K) ≤ 1`
+[Serre, *Galois Cohomology*, II §2.2, Proposition 3]. Three steps, on the carrier
+`AbsoluteGaloisGroup K` of 9.1, read on `Field.absoluteGaloisGroup K` through
+`absoluteGaloisGroupRestrictEquiv`:
+
+1. **Additive Hilbert 90 in every degree.** `Hⁱ(G_K, Kˢ) = 0` for `i ≥ 1`, `Kˢ` with its discrete
+   topology. Degree one is Tau Ceti's `TauCeti.additiveHilbert90`. In every degree: the stages of the
+   system of 10.1 at the open normal subgroups `G_L` are the `Hⁱ(Gal(L/K), L)` for finite Galois
+   `L/K` (the dictionary of 9.4), and for each such `L` the normal basis theorem (Mathlib's
+   `IsGalois.normalBasis`) makes `L` the coinduced module `K[Gal(L/K)]`, so
+   `Hⁱ(Gal(L/K), L) = 0` for `i ≥ 1` by Shapiro (10.4), and `Kˢ` is the colimit of the `L`, so its
+   cohomology is the colimit of theirs (10.1).
+2. **`H²(G_K, ℤ/p) = 0`.** `℘(x) = x^p − x` is additive and onto `Kˢ`, since `X^p − X − a` is
+   separable, with kernel `𝔽_p`; so `0 → ℤ/p → Kˢ → Kˢ → 0` is an exact sequence of discrete
+   `G_K`-modules, and its long exact sequence (10.3) with step 1 gives `H²(G_K, ℤ/p) = 0`, for every
+   field of characteristic `p`.
+3. **`cd_p ≤ 1`.** Let `P` be a Sylow pro-`p` subgroup of `G_K` (`TauCeti.exists_isProPSylow`). It
+   is closed, so it is the fixing subgroup of its fixed field `K'` (Mathlib's infinite Galois
+   correspondence), and `G_{K'} ≃ₜ* P` as topological groups
+   (`TauCeti.absoluteGaloisGroupEquivFixingSubgroup`). `K'` has characteristic `p`, so
+   `H²(P, ℤ/p) = 0` by step 2 transported along that isomorphism. As `P` is pro-`p`,
+   `cd_p P ≤ 1` by `TauCeti.IsProP.cohomologicalDimensionAt_le_iff_subsingleton_cohomFp`, and
+   `cd_p G_K = cd_p P` by `TauCeti.IsProPSylow.cohomologicalDimensionAt_eq`.
+
+**Checks.**
+
+- `K = 𝔽_p`: `G_K = Ẑ` and `cd_p Ẑ = 1` (11.6); the bound is attained.
+- `K` separably closed of characteristic `p`: `G_K = 1` and `cd_p = 0`.
+- The bound is at the prime `p` only: for `K = 𝔽_p((t))` and `ℓ ≠ p`, `cd_ℓ G_K = 2`.
+
+*Needs:* §§9.1, 9.4, §§10.1, 10.3, 10.4; Tau Ceti `TauCeti.additiveHilbert90`,
+`TauCeti.absoluteGaloisGroupEquivFixingSubgroup`, `TauCeti.exists_isProPSylow`, `TauCeti.IsProPSylow.cohomologicalDimensionAt_eq`,
+`TauCeti.IsProP.cohomologicalDimensionAt_le_iff_subsingleton_cohomFp`; Mathlib
+`InfiniteGalois.fixingSubgroup_fixedField`, `IsGalois.normalBasis`. The first Check also uses
+§11.6.
+
+Lean: `cohomologicalDimensionAt_absoluteGaloisGroup_le_one_of_charP` in `Suggested.lean`.
+
 ### Examples
 
 For `G=1`, both invariants are `0`; both vanishing predicates hold at `n=0`.
@@ -3639,6 +3682,91 @@ Tau Ceti's index-two package, wreath products, monomial homomorphism and tensor 
 listed; Layers 9 (the Galois group and coefficients of 13.3), 10 (corestriction) and 12 (the
 graded cup) of this roadmap.
 
+## Layer 14: free products over a profinite space
+
+Let `c` be a full class of finite groups, closed under subgroups, quotients, finite products and
+extensions (Tau Ceti's `FiniteGroupClass` with these closure properties); the finite `p`-groups and
+all finite groups are the instances in use. Free products indexed by a profinite space, rather than
+a set, are what Galois groups of restricted ramification decompose into, because the primes of an
+infinite extension form a profinite space. Sources: [NSW, Ch. IV §3] for 14.1–14.2 and
+[NSW, Prop. 1.6.15] for 14.3.
+
+### 14.1 Bundles of groups and their free products
+
+A **bundle of pro-`c` groups** over a profinite space `X` [NSW, Def. 4.3.1] is a profinite space
+`𝒢` with a continuous map `π : 𝒢 → X`, a continuous unit section `e : X → 𝒢`, and continuous
+multiplication `𝒢 ×_X 𝒢 → 𝒢` and inversion `𝒢 → 𝒢` over `X`, making each fibre `G_x` a pro-`c`
+group. Morphisms are pairs of continuous maps commuting with the projections that are group
+homomorphisms on fibres [NSW, Def. 4.3.4]. Two sources of bundles:
+
+- a **continuous family of subgroups** `(G_x)_{x∈X}` of a profinite group `G`, one for which
+  `{x : G_x ⊆ U}` is open for every open subgroup `U` [NSW, Def. 4.3.2], gives the closed
+  subspace `{(g, x) : g ∈ G_x}` of `G × X` [NSW, Lemma 4.3.3];
+- a family `(G_i)_{i∈I}` indexed by a discrete set gives a bundle over the one-point
+  compactification `I ∪ {∗}`, with the trivial group at `∗`.
+
+The **free pro-`c` product** `∗_X 𝒢` [NSW, Def. 4.3.5] is a pro-`c` group with a morphism
+`ω : 𝒢 → ∗_X 𝒢` through which every morphism from `𝒢` to a pro-`c` group factors uniquely. It
+exists and is unique up to unique isomorphism [NSW, Prop. 4.3.6], and each `ω_x : G_x → ∗_X 𝒢` is
+injective [NSW, Thm. 4.3.12]. When `X` is finite it is the free pro-`c` product of finitely many
+groups.
+
+*Needs:* §§0.1–0.3; Tau Ceti `TauCeti.FiniteGroupClass`, `TauCeti.freeProCPointed`,
+`TauCeti.isProC_freeProCPointed`; Mathlib `ProfiniteGrp`, `TopologicalSpace.Clopens`.
+
+**Checks.**
+
+- For the constant bundle `𝒢 = ℤ_p × X` and `c` the `p`-groups, `∗_X 𝒢` is
+  `TauCeti.freeProCPointed` on `X ⊔ {∗}` pointed at `∗`: both universal properties classify
+  continuous maps `X → H`.
+- For `X` a point, `∗_X 𝒢 = G_x`.
+
+### 14.2 Cohomology of a free product
+
+For a bundle `𝒢` over `X` with free product `G` and a discrete torsion `G`-module `A`, the
+restricted sum `⊕'_{x∈X} Hⁿ(G_x, A)` is the subgroup of `∏_x Hⁿ(G_x, A)` of families that come from
+a finite quotient bundle and a finite submodule [NSW, Def. 4.3.13]; the restricted sum
+`⊕'_x A/A^{G_x}` is the subgroup of `∏_x A/A^{G_x}` defined by the same condition. The **`c`-part**
+of a torsion abelian group is the sum of its `p`-primary components over the primes `p` with
+`ℤ/p ∈ c`, and `A` is `c`-primary when it equals its `c`-part. Then [NSW, Thm. 4.3.14] there is an
+exact sequence
+`0 → A^G → A → ⊕'_x A/A^{G_x} → H¹(G, A) → ⊕'_x H¹(G_x, A) → 0` for `c`-primary `A`, and restriction
+gives `Hⁿ(G, A) ≅ ⊕'_x Hⁿ(G_x, A)` for `n ≥ 2`; for a general torsion `A` the terms `A`, `A^G` and
+`A/A^{G_x}` of the sequence are replaced by their `c`-parts. For `c` the finite `p`-groups this
+gives `cd_p(∗_X 𝒢) = sup_x cd_p G_x` and `scd_p(∗_X 𝒢) = sup_x scd_p G_x` [NSW, Cor. 4.3.15],
+since `cd_p G_x = 0` forces `G_x = 1`. For a general class `c` it gives only
+`sup_x cd_p G_x ≤ cd_p(∗_X 𝒢) ≤ max(1, sup_x cd_p G_x)` and
+`sup_x scd_p G_x ≤ scd_p(∗_X 𝒢) ≤ max(2, sup_x scd_p G_x)`, so the equalities hold when the
+supremum is at least `1`, respectively `2`.
+
+*Needs:* §14.1; §§1.4, 10.1, 10.3–10.4 and 11.1.
+
+**Checks.**
+
+- For a discrete family over `I ∪ {∗}` with trivial `A = ℤ/p`, `⊕'` is the direct sum over `I`:
+  `H¹(∗_i G_i, ℤ/p) = ⊕_i Hom(G_i, ℤ/p)`.
+- A free pro-`p` product of copies of `ℤ_p` has `cd_p = 1`, and one of a copy of `ℤ/p` has
+  `cd_p = ∞`.
+- The proviso for a general class is needed: for `c` all finite groups, `X` two points,
+  `G_x = ℤ/2` at both and `p = 3`, the free product is `Ẑ ⋊ ℤ/2`, which contains `ℤ₃`, so its
+  `cd₃` is `1` and its `scd₃` is `2`, while `cd₃(ℤ/2) = scd₃(ℤ/2) = 0`. In the sequence, `A = ℤ/3`
+  with both generators acting by `−1` gives `0 → 0 → A → A ⊕ A → H¹(G, A) → 0`, so
+  `H¹(G, A) ≅ ℤ/3`.
+
+### 14.3 The isomorphism criterion for pro-`p` groups
+
+[NSW, Prop. 1.6.15] A homomorphism `φ : G' → G` of pro-`p` groups is an isomorphism if and only if
+`H¹(φ, ℤ/p)` is an isomorphism and `H²(φ, ℤ/p)` is injective. Injectivity on `H¹` makes `φ`
+surjective by the Frattini argument; for `N = ker φ` the five-term sequence gives
+`H¹(N, ℤ/p)^G = 0`, hence `N = 1` because `N` is a pro-`p` normal subgroup.
+
+*Needs:* §5.5; Tau Ceti `TauCeti.IsProP.surjective_iff_surjective_frattiniQuotient`.
+
+**Checks.**
+
+- The quotient `ℤ_p → ℤ/p` is bijective on `H¹(−, ℤ/p)` but not injective on `H²`, since
+  `H²(ℤ/p, ℤ/p) = ℤ/p` and `H²(ℤ_p, ℤ/p) = 0`; it is not an isomorphism.
+
 ---
 
 ## Worked examples
@@ -3931,6 +4059,9 @@ contracts, not replanned.
 12. The Evens norm for open subgroups: the general monomial construction on even-degree
     cohomology with coefficients in a discrete commutative `G`-ring, its characteristic-two form in
     every degree, and its agreement with the explicit index-two form; the descent of the graph class to cohomology classes and its `D₁₆` pullback formula (Layer 13).
+13. Free pro-`c` products of bundles of groups over a profinite space, the cohomology of a free
+    product with its restricted sums, and the `H¹`/`H²` isomorphism criterion for pro-`p` groups
+    (Layer 14). Free products are group theory, but their theory here is their cohomology.
 
 ### Supplied to other roadmaps
 
@@ -4339,8 +4470,9 @@ Locators refer to the editions listed.
   Thm. 6.10.5 (Shapiro, stated for `Coind_H^G` by that name), §6.7 (restriction and
   corestriction), Cor. 7.2.5(a) (five-term), §7.1 (cd definitions), Thm. 7.3.1 (closed subgroups),
   §7.9 (cup products, with `Cor(a ∪ Res b) = Cor(a) ∪ b` at 7.9.6/7.9.7).
-- J-P. Serre, *Galois Cohomology*, Springer (1997), Ch. I §§2-4: the compact exposition this
-  layer structure follows; §2.2 Prop. 8 (the cohomology of a projective limit).
+- J-P. Serre, *Galois Cohomology*, Springer (1997), Ch. I §§2-4: a compact exposition of the
+  same material; §2.2 Prop. 8 (the cohomology of a projective limit); Ch. II §2.2,
+  Proposition 3 (`cd_p ≤ 1` in characteristic `p`, §11.9).
 - J-P. Serre, *Local Fields*, Springer GTM 67 (1979), Part Three: Ch. VII (basic facts; §5 change
   of group; §7 Prop. 6 `Cor ∘ Res = n`; §8 the transfer), Ch. VIII (finite groups; §2 Props. 3-4;
   §3 cup products), Ch. X §3 (the profinite theory *defined* by the colimit over open normal

@@ -2622,8 +2622,10 @@ transition maps multiplication by `t`, `lim N_n = 0` and `lim¹ N_n = k⟦t⟧/k
 and almost zero (a `k`-vector space); with zero transition maps `lim¹` would vanish, the map
 `(x_n) ↦ (x_n − φ_n(x_{n+1}))` being the identity, and with identity transition maps too (it is
 `(x_n) ↦ (x_n − x_{n+1})`, surjective via `x_n = −Σ_{j<n} y_j`).
-*Needs:* P0.5; DerivedModuleAlgebra §1.T.1 / *lim and lim¹ of a tower* and
-*The six-term sequence of lim and lim¹*; Mathlib module products, colimits, Tor and Ext.
+*Needs:* P0.5; Tau Ceti's module towers / *lim and lim¹ of a tower* (`TauCeti.ModuleTower.lim`,
+`TauCeti.ModuleTower.limOne`) and *The six-term sequence of lim and lim¹*
+(`TauCeti.ModuleTower.connecting`, `TauCeti.ModuleTower.exact_limMap_connecting`,
+`TauCeti.ModuleTower.exact_connecting_limOneMap`); Mathlib module products, colimits, Tor and Ext.
 
 The ordinary tower is the supplied functor `N : ℕᵒᵖ ⥤ ModuleCat V`, with natural
 transformations as morphisms. Use `ModuleTower.Product N`, `ModuleTower.shift N`,
@@ -2738,7 +2740,10 @@ cohomology tower. The identification `C^• ≅ lim_n C^•/ϖ^{n+1}` respects t
 projections, so these are the same Milnor maps, natural in maps of complete complexes.
 P0.27 supplies their outer terms' almost annihilation.
 *Needs:* P0.27 / *almost-zero-limits-and-colimits*;
-DerivedModuleAlgebra §1.T.1 / *The Milnor sequence for towers of complexes*.
+Tau Ceti's module towers / *The Milnor sequence for towers of complexes*
+(`TauCeti.ComplexTower.limOneToHomology_injective`,
+`TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim`,
+`TauCeti.ComplexTower.homologyToLim_surjective`).
 
 **Checks.**
 
@@ -11000,9 +11005,9 @@ state the rooted-quotient construction and the universal surjective perfectoid q
 Layer P1 (P1.3, P1.10, P1.20, P1.24, P1.28); layer P2 (P2.3, P2.5, P2.10, P2.11, P2.16); layer P3
 (P3.7); P0.2 for the almost setup; P4.4 and the targets built on it use the completed direct limit
 of P5.1–P5.3, which depends only on P1 and P2. Other roadmaps, by subsection: P4.2 uses
-AdicSpacesPartII R0.6 (`AdicSpace.QuasiCompact`); P4.5 uses R0.5 (Banach tensors over a field);
-P4.16 uses R0.8 (`AdicSpace.IsClosedImmersion`) and AdicSpaces 0.6 (the open mapping theorem); P4.19
-uses R0.6 and R0.10 (`AdicSpace.IsSeparated`); P4.20 uses R0.10
+AdicSpacesPartII R0.6 (`AdicSpace.QuasiCompact`); P4.5 uses AdicSpacesPartII §R0.5 (Banach tensors over a field);
+P4.16 uses AdicSpacesPartII §R0.8 (`AdicSpace.IsClosedImmersion`) and AdicSpaces 0.6 (the open mapping theorem); P4.19
+uses AdicSpacesPartII §R0.6 and AdicSpacesPartII §R0.10 (`AdicSpace.IsSeparated`); P4.20 uses AdicSpacesPartII §R0.10
 (`AdicSpace.IsSeparated.iff_valuativeCriterion`); the carrier comparisons of P4.2, P4.11, P4.16 and
 P4.19 use AdicEtaleGeometry A1.16 (`YonedaAdicSpace.ofAdicSpace` and its point and open-immersion
 comparisons). P4.15.1 consumes DerivedModuleAlgebra §§0.1–0.4, 0.14 and 1.1–1.9
@@ -13957,7 +13962,7 @@ affinoid pro-étale `Y = lim Y_i` and `Z = lim Z_j` over `X`,
 Prop. 7.10, p. 33, the structure of the proof; [Berkeley] Lecture 8, Lem. 8.2.4, p. 57, the Hom
 formula). For `X = Spa(C, O_C)` with `C` algebraically closed, `X_ét^aff ≃ FinSet` and the theorem
 reads `Pro(FinSet) ≃ Profinite ≃ X_proét^aff`, `S ↦ X × S`
-(see *affinoid-pro-etale-over-geometric-point*). *Needs:* *pro-object-flattening*; §P6.6 (*affinoid-pro-etale-map*);
+(see *affinoid-pro-etale-over-geometric-point*). *Needs:* §P6.6 (*affinoid-pro-etale-map*);
 *affinoid-etale-size-bound*; *maps-to-etale-factor-through-finite-stage*;
 *canonical-pro-etale-presentation*; §P5.3; AdicSpacesPartII R0.19.9 (the generic Pro carrier and Hom formula);
 Mathlib `CategoryTheory.Ind`, `CategoryTheory.Functor.IsEquivalence`.

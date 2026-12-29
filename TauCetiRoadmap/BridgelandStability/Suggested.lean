@@ -1,7 +1,7 @@
 import Mathlib
 import TauCeti.CategoryTheory.GrothendieckGroup.Derived.Basic
 import TauCeti.CategoryTheory.GrothendieckGroup.FiniteDimensionalVectorSpace
-import TauCeti.CategoryTheory.GrothendieckGroup.Triangulated
+import TauCeti.CategoryTheory.GrothendieckGroup.Triangulated.Basic
 
 /-!
 # Bridgeland stability conditions: target signatures

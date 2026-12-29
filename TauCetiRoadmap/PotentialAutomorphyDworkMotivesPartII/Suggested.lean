@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.LinearAlgebra.Matrix.Rank
+import Mathlib.LinearAlgebra.SymplecticGroup
+import Mathlib.NumberTheory.GaussSum
+import Mathlib.NumberTheory.NumberField.CMField
 import TauCeti.AlgebraicGeometry.EllipticCurve.PointCount
 import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.Algebraic
 

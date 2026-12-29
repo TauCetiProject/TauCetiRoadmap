@@ -562,6 +562,55 @@ and no moduli stack is invoked. Tau Ceti supplies descent of morphisms along eff
 *Needs:* §2.5; Tau Ceti `TauCeti.homDescentEquiv`, `TauCeti.DescentDatum.descended`,
 `TauCeti.Algebra.DescentDatum.isPullback_proj_map_descendedGradedVal`.
 
+### 2.9 H-projective and H-quasi-projective morphisms
+
+For a scheme `S` and `n ≥ 0`, `ℙⁿ_S` is the fibre product of `S` with `ℙⁿ_ℤ = Proj ℤ[x₀, …, xₙ]` over
+`Spec ℤ`. Define ([Stacks Tag 01W8](https://stacks.math.columbia.edu/tag/01W8) (2) and
+[Stacks Tag 01VW](https://stacks.math.columbia.edu/tag/01VW) (2)): `f : X → S` is *H-projective* when there
+are `n ≥ 0` and a closed immersion `X → ℙⁿ_S` over `S`, and *H-quasi-projective* when there are `n ≥ 0`
+and a quasi-compact immersion `X → ℙⁿ_S` over `S`. Prove: (a) an H-projective morphism is projective in
+Tau Ceti's sense (`TauCeti.AlgebraicGeometry.IsProjective`), hence proper; (b) compositions and base
+changes of H-projective morphisms are H-projective, and closed immersions are H-projective; (c) for a
+ring `R`, `X → Spec R` is H-projective exactly when `X` is projective over `R` (Tau Ceti's
+`AlgebraicGeometry.Scheme.IsProjectiveOver`); (d) if `Y → S` is H-projective and `X → S` is separated,
+every morphism `Y → X` over `S` is H-projective; (e) `f : X → S` is H-projective exactly when, for some
+finite set `I` and some `g : X → Proj ℤ[x_i : i ∈ I]`, the morphism `(f, g) : X → S × Proj ℤ[x_i : i ∈ I]`
+is a closed immersion. Route: (a) the projective bundle of `𝒪_S^{n+1}` is the relative `Proj` of its
+symmetric algebra, pulled back from `Spec ℤ` (§2.5;
+`TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.isPullback_relativeProjPullbackHom`), so it is
+`ℙⁿ_S`, and a closed immersion into it over `S` is the datum of `TauCeti.AlgebraicGeometry.IsProjective`
+([Stacks Tag 01W9](https://stacks.math.columbia.edu/tag/01W9)); projective morphisms are proper
+(`TauCeti.AlgebraicGeometry.IsProjective.isProper`;
+[Stacks Tag 01WC](https://stacks.math.columbia.edu/tag/01WC)). (b) `ℙⁿ_S` base-changes to `ℙⁿ_{S′}`
+([Stacks Tag 01WF](https://stacks.math.columbia.edu/tag/01WF)); `X ⊆ ℙⁿ_Y` and `Y ⊆ ℙ^m_Z` give
+`X ⊆ ℙⁿ_Z ×_Z ℙ^m_Z ⊆ ℙ^{nm+n+m}_Z` by the base change of the Segre embedding
+(`AlgebraicGeometry.Proj.isClosedImmersion_segre`; [Stacks Tag 01WE](https://stacks.math.columbia.edu/tag/01WE));
+a closed immersion lies in `ℙ⁰_S = S`. (c) `ℙⁿ_{Spec R} = Proj R[x₀, …, xₙ]`
+(`AlgebraicGeometry.Proj.isPullback_baseChange`) is projective over `R`
+(`AlgebraicGeometry.Scheme.isProjectiveOver_proj`), and so are its closed subschemes
+(`AlgebraicGeometry.Scheme.IsProjectiveOver.of_isClosedImmersion`); conversely
+`AlgebraicGeometry.Scheme.IsProjectiveOver.exists_isClosedImmersion_pi` embeds a scheme projective over
+`R` in some `Proj R[x₀, …, xₙ]`. (d) For a morphism `φ : Y → X` over `S` and the closed immersion
+`h : Y → ℙⁿ_S`, the morphism `(φ, h) : Y → X ×_S ℙⁿ_S = ℙⁿ_X` composes with the separated projection
+`ℙⁿ_X → ℙⁿ_S` to give `h`, so it is a closed immersion (Mathlib's
+`AlgebraicGeometry.IsClosedImmersion.of_comp`). (e) `S × Proj ℤ[x_i : i ∈ I]` is `ℙ^{#I−1}_S` for `I`
+nonempty and empty for `I` empty, and a morphism into it over `S` is `(f, g)`.
+*Needs:* §2.5; Tau Ceti `TauCeti.AlgebraicGeometry.IsProjective`,
+`TauCeti.AlgebraicGeometry.IsProjective.isProper`,
+`TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.isPullback_relativeProjPullbackHom`,
+`AlgebraicGeometry.Proj.isClosedImmersion_segre`, `AlgebraicGeometry.Proj.isPullback_baseChange`,
+`AlgebraicGeometry.Scheme.IsProjectiveOver`, `AlgebraicGeometry.Scheme.isProjectiveOver_proj`,
+`AlgebraicGeometry.Scheme.IsProjectiveOver.of_isClosedImmersion`,
+`AlgebraicGeometry.Scheme.IsProjectiveOver.exists_isClosedImmersion_pi`; Mathlib
+`AlgebraicGeometry.IsClosedImmersion.of_comp`, `AlgebraicGeometry.Proj`.
+
+**Checks.**
+- For `S` the disjoint union of points `s_n = Spec k`, `n ≥ 0`, and `X` the disjoint union of the `ℙⁿ_k`
+  over `s_n`, `X → S` is projective in Tau Ceti's sense but not H-projective, since an embedding of `ℙⁿ_k`
+  into `ℙ^N_k` needs `n ≤ N`.
+- `𝔸¹_k → Spec k` is H-quasi-projective and not H-projective, not being proper.
+- For `I = ∅` in (e), `X` must be empty, and the empty scheme is H-projective through `∅ → ℙ⁰_S`.
+
 ### Examples
 
 - The closure of the conic `xy = πz²` of `ℙ²_K` in `ℙ²_R` (Tau Ceti's `Model.projectiveClosure`) is
@@ -1326,6 +1375,41 @@ whereas the moduli object is eventually a stack.
 *Needs:* §§8.5–8.6; Tau Ceti `TauCeti.FiniteDVRExtension.nonempty_binaryCofan`,
 `TauCeti.Model.baseChangeFunctor`; Mathlib `AlgebraicGeometry.ValuativeCriterion`.
 
+### 8.8 The tricanonical embedding of a stable curve
+
+Let `C` be a stable curve of arithmetic genus `g ≥ 2` over an algebraically closed field `k` of any
+characteristic: the fibre over `Spec k` of a stable family in the sense of §3.2, so `C` is proper,
+connected and at worst nodal, with neither rational tails nor rational bridges; reducible curves
+and self-nodes are allowed. Let `ω = ω_{C/k}`, the dualizing sheaf of §2.3, invertible since nodal
+curves are Gorenstein. Then:
+
+- `H¹(C, ω^{⊗n}) = 0` for every `n ≥ 2`;
+- `ω^{⊗n}` is very ample for every `n ≥ 3`: the evaluation `H⁰(C, ω^{⊗n}) ⊗_k 𝒪_C → ω^{⊗n}` is
+  surjective, and the morphism it defines from `C` to the projective space of one-dimensional
+  quotients of `H⁰(C, ω^{⊗n})` is a closed immersion.
+
+This is Deligne–Mumford, Theorem 1.2, p. 77. Prove it as they do (pp. 77–78): by §2.4 and the
+stability of §3.2, `ω` has positive degree on every component, so by the duality of §2.3
+`H¹(C, ω^{⊗n})` is dual to `H⁰(C, ω^{⊗(1−n)}) = 0`, and very ampleness reduces to
+`H¹(C, 𝔪_x 𝔪_y ω^{⊗n}) = 0` for all closed points `x`, `y`, checked dually on the blowup of `C` at
+those of `x`, `y` that are nodes. Over an arbitrary field `k`, the case `n = 3` of both clauses
+holds for a stable curve over `k` (again the fibre over `Spec k` of a stable family), which is at
+worst nodal with `H⁰(C, 𝒪_C) = k` and `ω` ample by §§3.1–3.2
+([Stacks Lemma 53.25.3](https://stacks.math.columbia.edu/tag/0E8X)). It strengthens the global
+generation of `ω^{⊗3}` on tail-free curves in §8.1 to an embedding for stable curves.
+
+*Needs:* §§2.3–2.4, §§3.1–3.2.
+
+**Checks.**
+- On a smooth curve of genus two, `deg ω^{⊗3} = 6` and `h⁰(ω^{⊗3}) = 6 + 1 − 2 = 5`, so `C` embeds
+  in `ℙ⁴` with degree `6`. The exponent cannot be lowered to `2`: `h⁰(ω^{⊗2}) = 4 + 1 − 2 = 3`, and
+  an embedding by `ω^{⊗2}` would make `C` a plane quartic, of arithmetic genus `3 ≠ 2` (the
+  plane-curve Check of §2.3).
+- The range `n ≥ 2` is sharp: `H¹(C, ω)` is dual to `H⁰(C, 𝒪_C) = k`, so it is one-dimensional.
+- Stability is needed: on two smooth genus-one curves joined by a rational bridge `E` (§3.2),
+  `deg(ω|_E) = 0`, so `ω^{⊗3}|_E` is trivial, every global section is constant on `E`, and the
+  morphism contracts `E`.
+
 ### Examples
 
 - The iterated tail of §8.1's Check, with retained markings on the genus-two component, and for a
@@ -1756,6 +1840,15 @@ their clutching, cutting and stabilization, contraction descent, postcomposition
 - NeronModelsAndSemistableAbelianVarieties consumes Layers 0–7: models, nodes, dual graphs,
   intersection theory, regular and minimal models, numerical types, and nodal reduction after a
   finite separable extension.
+- StableReductionPartII §§1.2–1.3 consume §8.8: very ampleness of `ω^{⊗3}` and vanishing of
+  `H¹(ω^{⊗n})` for `n ≥ 2` on every geometric stable fibre, for its tricanonical Hilbert comparison.
+- ResolutionInPositiveCharacteristic §§8.1, 8.2 and 9.1–9.4 consume §2.9: H-projective and
+  H-quasi-projective morphisms in the statements of its resolutions, models and compactifications,
+  (a) for properness, (b) and (c) for compositions, base changes and the passage between
+  projectivity over a field and H-projectivity, (d) for the H-projectivity of its resolution of a
+  projective variety, and the closed immersion of (e) for its very ample sheaf of an H-projective
+  embedding. ResolutionInPositiveCharacteristic §8.2 also uses the relative `Proj` of §2.5, its
+  base change with the twisting sheaves and its comparison over an affine base.
 
 ## Scope and ownership
 

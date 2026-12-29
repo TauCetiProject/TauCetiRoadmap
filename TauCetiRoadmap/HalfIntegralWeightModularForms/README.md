@@ -280,7 +280,7 @@ for odd `χ`** (apply the law to `γ = −I`, where `j(−I, z) = 1`); `θ ∈ M
 level `N`. This is the LMFDB's `M_{k/2}(N, χ)` (knowl `mf.half_integral_weight`, with their `k`
 our `2k + 1`).
 
-*Needs:* 0.2, 0.3; Tau Ceti `diamondOpHom`, `modFormCharSpace`; modular-forms roadmap Layer 0.
+*Needs:* 0.2, 0.3; Tau Ceti `diamondOpHom`, `modFormCharSpace`; ModularForms Layer 0.
 
 The definition has the following API.
 
@@ -380,7 +380,7 @@ dim S_{k+1/2}: 0 0 0 0 1 1 2 2 3 3 4
 ```
 These are the `Gamma0_4_half` dimensions of the LMFDB (Layer 7), with `k − 1/2` there our `k − 1`.
 
-*Needs:* 0.3–0.5; modular-forms roadmap Layers 0 and 10 (dimension of `M_{k+1}(Γ₀(4), χ)`),
+*Needs:* 0.3–0.5; ModularForms Layers 0 and 10 (dimension of `M_{k+1}(Γ₀(4), χ)`),
 or Layer 1 (valence formula).
 
 The acceptance statements are `HalfIntegralForm.finrank_four` for all `k : ℕ` and
@@ -486,7 +486,7 @@ The hypothesis `k ≥ 1` is not removable (4.4). Prove:
 - The character discrepancy of the pinned conventions: the knowl's `χ_t` is Shimura's for odd `k`
   only; the lift of record uses Shimura's.
 
-*Needs:* 1.1, 1.2; modular-forms roadmap Layers 0, 2; Shimura §3; Niwa, theorem p.148;
+*Needs:* 1.1, 1.2; ModularForms Layers 0, 2; Shimura §3; Niwa, theorem p.148;
 Cipra, Theorems 2.16–2.17, pp.88–91, Corollary 4.10, p.108.
 
 The definition has the following API.
@@ -552,7 +552,7 @@ odd-type Jordan constituent `2^j⟨w⟩` with `j ≥ 2` in the splitting above),
 that it is even, and that `(χ_odd L)² = 1`. Check: `L = √2ℤ` (`A₁`) has `det = 2`, level `4`,
 `(4/d) = 1`.
 
-*Needs:* theta-series roadmap Layers 2, 6 (`level`, `det`, `kroneckerChar`, 6F).
+*Needs:* ThetaSeries Layers 2, 6 (`level`, `det`, `kroneckerChar`, 6F).
 
 The definition has the following API.
 
@@ -590,7 +590,7 @@ Examples: `Θ_{√2ℤ^n} = θⁿ` with
 trivial character; `Θ_{A₃} ∈ M_{3/2}(Γ₀(8), (2/·))`; `Θ_{D₅} ∈ M_{5/2}(Γ₀(8), (2/·))`;
 `Θ_{E₇} ∈ M_{7/2}(Γ₀(4), 1)` (worked examples).
 
-*Needs:* 0.1–0.4, 2.1; theta-series roadmap Layers 3 and 7.
+*Needs:* 0.1–0.4, 2.1; ThetaSeries Layers 3 and 7.
 
 The headline `thetaSeries_oddRank` states 2.1's `4 ∣ level L` with this theorem for an even full
 lattice of rank `2k + 1`: an element of `HalfIntegralForm k (Γ₁(level L))` whose underlying
@@ -623,7 +623,7 @@ roadmap's `hasSum_thetaCoset` and that `θ_{γ+L}` depends only on `γ + L` and 
 `θ_{−γ} = θ_γ`. These are the rank-one objects of which 4.1's unary theta series are linear
 combinations, and the components of 6.2's theta decomposition when `L = √(2m)ℤ`.
 
-*Needs:* 0.2, 2.2; theta-series roadmap Layers 3 and 7 (7E).
+*Needs:* 0.2, 2.2; ThetaSeries Layers 3 and 7 (7E).
 
 The definition has the following API.
 
@@ -654,7 +654,7 @@ odd-lattice case is the even-lattice case for the scaled lattice, with its level
 columns of the `lattice` section are the integral quadratic forms and lattices roadmap's and the
 sibling `LatticePackingsAndPerfectForms`'s.
 
-*Needs:* 2.2, 1.3; theta-series roadmap Layer 2 (`scale`, `level`).
+*Needs:* 2.2, 1.3; ThetaSeries Layer 2 (`scale`, `level`).
 
 **Checks.**
 
@@ -743,7 +743,7 @@ of `SL(2, ℤ)` of order `12/gcd(12, m)` (`ν_η²` generates the character grou
 `SL(2, ℤ)`), so `η^{2m}` has trivial multiplier exactly when `12 ∣ m`; for `12 ∣ m` this is the
 `N = 1` case of §0.2's eta-quotient criterion, and `m = 12` is its worked example `η²⁴ = Δ`.
 
-*Needs:* 0.1, 3.1; the modular-forms roadmap §0.2; QSeriesPartitionsAndMockModularForms §5.2;
+*Needs:* 0.1, 3.1; ModularForms §0.2; QSeriesPartitionsAndMockModularForms §5.2;
 Mathlib `ModularForm.eta`, `eta_ne_zero`.
 
 The packaging has the following API.
@@ -793,7 +793,7 @@ two identities of the knowl `mf.half_integral_weight.theta`,
 `θ(z) = η(2z)⁵/(η(z)²η(4z)²) = η(z+1/2)²/η(2z+1)`, as `q`-series identities (Gauss's product
 `θ = ∏(1 − q^{2n})(1 + q^{2n−1})²`, from Jacobi's triple product), and `θ(z + 1/2) = η(z)²/η(2z)`.
 
-*Needs:* 3.3; the modular-forms roadmap §0.2 (the orders at the cusps); Mathlib `eta`;
+*Needs:* 3.3; ModularForms §0.2 (the orders at the cusps); Mathlib `eta`;
 GeometryOfNumbersAndQuadraticArithmetic §4.3's analytic Jacobi product
 specialization, applied at `−q`, with `|q|<1`. Regrouping its absolutely convergent
 products gives the theta product used here.
@@ -820,7 +820,7 @@ Theta, `η(24z)` and `η(8z)³` calibrate the eta quotient and character formula
 
 ### Dependencies
 
-§§0.1–0.2; AutomorphicBundles §§11.3–11.4; the modular-forms roadmap §0.2; QSeriesPartitionsAndMockModularForms §5.2; Mathlib complex powers and eta.
+§§0.1–0.2; AutomorphicBundles §§11.3–11.4; ModularForms §0.2; QSeriesPartitionsAndMockModularForms §5.2; Mathlib complex powers and eta.
 
 ## Layer 4: unary theta series, Serre–Stark and the Shimura decomposition
 
@@ -1023,7 +1023,7 @@ LMFDB's `dimtheta`, `dimnew = dim − dimtheta` and `dim_image`. ⚠ `S_{k+1/2}(
 dimension `> 1` and can be `0` (Waldspurger; 5.6): the decomposition is **not** a bijection with
 newforms, and `dim_image` is a datum.
 
-*Needs:* 1.1, 1.3, 4.1, 4.5; modular-forms roadmap Layers 4, 5.
+*Needs:* 1.1, 1.3, 4.1, 4.5; ModularForms Layers 4, 5.
 
 The definition has the following API.
 
@@ -1052,7 +1052,7 @@ level, which generate `K_F` by the integral-weight multiplicity-one theorem; for
 zero component the minimal field is `ℚ`. This is the LMFDB's
 `nf_label` of a newpart entry: the number field containing the coefficients of the stored basis.
 
-*Needs:* 1.1, 4.6; modular-forms roadmap Layer 8, 8G.
+*Needs:* 1.1, 4.6; ModularForms Layer 8, with its §8.2 for the `ℚ(χ)`-structure.
 
 The definition has the following API.
 
@@ -1207,7 +1207,7 @@ level-`4N` shape of the LMFDB's `newpart` for odd squarefree `N` and trivial cha
 the multiplicity-one theorem and the compatibility at primes dividing `2N`, as well as the
 displayed isomorphism (Kohnen 1982, §§2–4, pp.32–72).
 
-*Needs:* 1.1, 4.6, 5.1; modular-forms roadmap Layer 4; Kohnen 1982.
+*Needs:* 1.1, 4.6, 5.1; ModularForms Layer 4; Kohnen 1982.
 
 The definition has the following API.
 
@@ -1239,7 +1239,7 @@ examples for `Δ` (`D = 5, 8, 12, 13, 17` against `D' = 1`), under the hypothesi
 without this hypothesis. Prove the norm identity and its consequences (Kohnen–Zagier,
 Theorem 1, p.177); the absolute squares permit every nonzero complex normalization of `g`.
 
-*Needs:* 0.5, 5.3; modular-forms roadmap Layer 7; Kohnen–Zagier.
+*Needs:* 0.5, 5.3; ModularForms Layer 7; Kohnen–Zagier.
 
 **Checks.**
 
@@ -1266,7 +1266,7 @@ metaplectic representation and theta-kernel theory of MetaplecticAutomorphicForm
 The norm comparison and local matching at every place, including primes dividing `2N`,
 are proof targets of this section; a spectral Maass correspondence does not supply them.
 
-*Needs:* 4.6, 5.5; modular-forms roadmap Layer 7; Waldspurger.
+*Needs:* 4.6, 5.5; ModularForms Layer 7; Waldspurger.
 
 **Checks.**
 
@@ -1480,7 +1480,7 @@ forms; at `m = 1` and odd `k`, `ε = +1` for all of them and `J^{cusp}_{k,1} = 0
 6.1; at `k = 2`, `J^{cusp}_{2,p} ≅ S^−_2(p)` is the space of weight-`2` newforms of level `p` with
 odd analytic rank (Gross–Kohnen–Zagier), with the classical Jacobi carrier of §6.1 at every index.
 
-*Needs:* 6.1, 6.2; modular-forms roadmap Layers 4, 7; Skoruppa–Zagier.
+*Needs:* 6.1, 6.2; ModularForms Layers 4, 7; Skoruppa–Zagier.
 
 The definition has the following API.
 

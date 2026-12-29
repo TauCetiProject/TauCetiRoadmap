@@ -1,5 +1,5 @@
 import Mathlib
-import TauCeti.GroupTheory.Coxeter.Parabolic
+import TauCeti.GroupTheory.Coxeter.Parabolic.Basic
 
 /-!
 # Shimura data: headline target signatures

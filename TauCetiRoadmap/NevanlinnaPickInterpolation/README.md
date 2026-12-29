@@ -596,7 +596,7 @@ parametrization of all solutions in the positive definite case.
   `z ↦ (z − a)/(1 − conj a * z)` sends `ball 0 1` holomorphically into itself);
   `TauCeti.leftInvOn_unitDiscMoebiusFormula_of_norm_lt_one` (the factor with centre `−a` inverts it
   on `ball 0 1`).
-- `TauCeti/Analysis/Complex/Conformal/Montel/Basic.lean`: `TauCeti.montel` (a locally bounded
+- `TauCeti/Analysis/Complex/HolomorphicFunctions/Montel/Basic.lean`: `TauCeti.montel` (a locally bounded
   sequence of holomorphic maps on an open set has a subsequence converging locally uniformly to a
   holomorphic map).
 - `TauCeti/Analysis/Complex/Conformal/SchwarzPick/Basic.lean` and `SchwarzPick/Derivative.lean`:

@@ -360,7 +360,7 @@ derivation. Then:
 
 *Needs:* §§2.1–2.2; Mathlib `KaehlerDifferential`, `Derivation.liftKaehlerDifferential`,
 `IsModuleTopology`.
-*In Tau Ceti:* `TauCeti.ContinuousKaehlerDifferential`, `TauCeti.laurentSeriesDerivation_liftKaehlerDifferential_surjective`, `TauCeti.ContinuousKaehlerDifferential.D`, `TauCeti.ContinuousKaehlerDifferential.equivLaurentSeries`, `TauCeti.ContinuousKaehlerDifferential.continuous_D`, `TauCeti.ContinuousKaehlerDifferential.existsUnique_compDer_eq`, `TauCeti.ContinuousKaehlerDifferential.continuous_lift`, `TauCeti.ContinuousKaehlerDifferential.continuous_compDer`, `TauCeti.ContinuousKaehlerDifferential.subst`, `TauCeti.ContinuousKaehlerDifferential.subst_D`, `TauCeti.ContinuousKaehlerDifferential.derivative_smul_D_single_one`, `TauCeti.ContinuousKaehlerDifferential.subst_subst`, `TauCeti.ContinuousKaehlerDifferential.substEquiv`, `TauCeti.ContinuousKaehlerDifferential.map`, `TauCeti.ContinuousKaehlerDifferential.map_D`, `TauCeti.ContinuousKaehlerDifferential.map_subst`.
+*In Tau Ceti:* `TauCeti.ContinuousKaehlerDifferential`, `TauCeti.laurentSeriesDerivation_liftKaehlerDifferential_surjective`, `TauCeti.ContinuousKaehlerDifferential.D`, `TauCeti.ContinuousKaehlerDifferential.equivLaurentSeries`, `TauCeti.ContinuousKaehlerDifferential.continuous_D`, `TauCeti.ContinuousKaehlerDifferential.linearMapEquivContinuousDerivation`, `TauCeti.ContinuousKaehlerDifferential.continuous_of_linearMap`, `TauCeti.ContinuousKaehlerDifferential.continuous_compDer`, `TauCeti.ContinuousKaehlerDifferential.subst`, `TauCeti.ContinuousKaehlerDifferential.subst_D`, `TauCeti.ContinuousKaehlerDifferential.derivative_smul_D_single_one`, `TauCeti.ContinuousKaehlerDifferential.subst_subst`, `TauCeti.ContinuousKaehlerDifferential.substEquiv`, `TauCeti.ContinuousKaehlerDifferential.map`, `TauCeti.ContinuousKaehlerDifferential.map_D`, `TauCeti.ContinuousKaehlerDifferential.map_subst`.
 
 **Checks.**
 - `d(t⁻¹) = −t⁻² dt`; under the equivalence with `F` it is `−t⁻²`.
@@ -661,7 +661,7 @@ on level `n`, in every characteristic. In characteristic zero a Puiseux series i
 integration in `t` is integration in `u` after the substitution `t = uⁿ`; and for a continuous
 `K`-algebra endomorphism `ρ` with `e` the order of `ρ t`, `Res(ρ(x) d(ρ t)) = e Res(x dt)`.
 *Needs:* §§2.2–2.3, 3.1, 3.3, 4.1, 4.5.
-*In Tau Ceti:* `TauCeti.puiseuxField.derivation`, `TauCeti.puiseuxField.derivation_single`, `TauCeti.puiseuxField.derivation_mem_range_levelEmbedding`, `TauCeti.puiseuxField.derivation_levelEmbedding`, `TauCeti.puiseuxField.derivation_algebraMap_laurentSeries`, `TauCeti.puiseuxField.continuous_derivation`, `TauCeti.puiseuxField.derivation_eq_zero_iff`, `Derivation.apply_eq_puiseuxFieldDerivation_smul`, `TauCeti.puiseuxField.derivation_algHom_apply`, `TauCeti.puiseuxField.ContinuousKaehlerDifferential`, `TauCeti.puiseuxField.ContinuousKaehlerDifferential.equivPuiseuxField`, `TauCeti.puiseuxField.ContinuousKaehlerDifferential.existsUnique_compDer_eq`, `TauCeti.puiseuxField.ContinuousKaehlerDifferential.levelMap`, `TauCeti.puiseuxField.ContinuousKaehlerDifferential.levelMap_D`, `TauCeti.puiseuxField.ContinuousKaehlerDifferential.levelMap_subst_X_pow`, `TauCeti.puiseuxField.ContinuousKaehlerDifferential.exists_levelMap_eq`, `TauCeti.puiseuxField.residue`, `TauCeti.puiseuxField.residue_algebraMap_laurentSeries`, `TauCeti.puiseuxField.coeff_neg_one_mul_derivative_single_eq_nsmul_residue`, `TauCeti.puiseuxField.range_derivation`, `TauCeti.puiseuxField.derivation_eq_iff_eq_primitive_add_algebraMap`, `TauCeti.puiseuxField.primitive_levelEmbedding`, `TauCeti.puiseuxField.residue_map_mul_derivation_eq_mul`.
+*In Tau Ceti:* `TauCeti.puiseuxField.derivation`, `TauCeti.puiseuxField.derivation_single`, `TauCeti.puiseuxField.derivation_mem_range_levelEmbedding`, `TauCeti.puiseuxField.derivation_levelEmbedding`, `TauCeti.puiseuxField.derivation_algebraMap_laurentSeries`, `TauCeti.puiseuxField.continuous_derivation`, `TauCeti.puiseuxField.derivation_eq_zero_iff`, `Derivation.apply_eq_puiseuxFieldDerivation_smul`, `TauCeti.puiseuxField.derivation_algHom_apply`, `TauCeti.puiseuxField.ContinuousKaehlerDifferential`, `TauCeti.puiseuxField.ContinuousKaehlerDifferential.equivPuiseuxField`, `TauCeti.puiseuxField.ContinuousKaehlerDifferential.linearMapEquivContinuousDerivation`, `TauCeti.puiseuxField.ContinuousKaehlerDifferential.levelMap`, `TauCeti.puiseuxField.ContinuousKaehlerDifferential.levelMap_D`, `TauCeti.puiseuxField.ContinuousKaehlerDifferential.levelMap_subst_X_pow`, `TauCeti.puiseuxField.ContinuousKaehlerDifferential.exists_levelMap_eq`, `TauCeti.puiseuxField.residue`, `TauCeti.puiseuxField.residue_algebraMap_laurentSeries`, `TauCeti.puiseuxField.coeff_neg_one_mul_derivative_single_eq_nsmul_residue`, `TauCeti.puiseuxField.range_derivation`, `TauCeti.puiseuxField.derivation_eq_iff_eq_primitive_add_algebraMap`, `TauCeti.puiseuxField.primitive_levelEmbedding`, `TauCeti.puiseuxField.residue_map_mul_derivation_eq_mul`.
 
 **Checks.**
 - `D_t(t^(1/2)) = (1/2) t^(−1/2)`; on level `2` with `f = u`, `(1/2) u⁻¹ D_u u = (1/2) u⁻¹`, the same
@@ -783,6 +783,42 @@ it is an algebraic closure of `F`.
 *Needs:* §§4.3, 4.4, 5.3; Mathlib `IsAlgClosed`, `IsAlgClosure`.
 *In Tau Ceti:* `TauCeti.puiseuxField.exists_isRoot_levelEmbedding`, `TauCeti.puiseuxField.instIsAlgClosed`, `TauCeti.puiseuxField.instIsAlgClosure`.
 
+### 5.5 Roots of nonnegative order and power-series roots
+
+Let `K` be algebraically closed of characteristic zero and `P = ∑ Fᵢ Yⁱ` a polynomial over the
+Puiseux field whose coefficients all have order at least `0`, at least one of order `0`. Then the
+number of roots of `P` in the Puiseux field of order at least `0`, counted with multiplicity and
+including the root `0`, is the largest `j` with `ord Fⱼ = 0` (Stanley, EC2, Proposition 6.1.8).
+Route: the coefficients lie in one level (§4.3), read as Laurent series in its parameter; there the
+Newton polygon of §5.1 has all its points at height at least `0`, at height `0` exactly at the
+indices `j` with `ord Fⱼ = 0`, so its faces of slope at most `0` end at the largest such index; the
+roots of order at least `0` are counted by that endpoint (Tau Ceti
+`Polynomial.card_filter_roots_map_le_realAddVal`, the polynomial splitting by §5.4).
+
+Let `K` be algebraically closed, of any characteristic, and `P ∈ K[[t]][Y]` of degree `d` whose
+leading coefficient and whose discriminant (Mathlib's `Polynomial.discr`) both have nonzero
+constant term. Then `P = F_d ∏ᵢ (Y − gᵢ)` with `gᵢ ∈ K[[t]]` of pairwise distinct constant terms;
+in particular every root of `P` in an extension of `F` is a power series (Stanley, EC2,
+Proposition 6.1.9, there for `K` algebraically closed of characteristic zero). Route: since the
+leading coefficient survives reduction modulo `t`, the discriminant of the reduction is the
+reduction of the discriminant, its matrix `Polynomial.sylvesterDeriv` being reduced entrywise; a
+nonzero discriminant makes the reduction separable, by `Polynomial.resultant_deriv`. Both facts are
+proved here, the pinned Mathlib stating neither. So the reduction is a
+separable polynomial of degree `d`, splitting into distinct linear factors over `K`, and the
+coprime factor lifting of §5.2, applied to `F_d⁻¹ P`, lifts them one at a time.
+*Needs:* §§4.3, 5.1, 5.2, 5.4; Tau Ceti `Polynomial.card_filter_roots_map_le_realAddVal`;
+Mathlib `Polynomial.discr`, `Polynomial.sylvesterDeriv`, `Polynomial.resultant_deriv`,
+`IsAlgClosed`.
+
+**Checks.**
+- `P = t Y² − Y + 1` (the equation of the Catalan series `C`): `ord F₂ = 1`, `ord F₁ = ord F₀ = 0`,
+  so exactly one root has order at least `0`, namely `C`; the other root has order `−1`.
+- `P = Y (Y − 1)`: `F₀ = 0`, `F₁ = −1`, `F₂ = 1`; both roots `0` and `1` have order at least `0`,
+  and `2` is the largest index of a coefficient of order `0`. The root `0` must be counted.
+- In characteristic other than `2`, `Y² − (1 + t)` has discriminant `4 (1 + t)` and splits as
+  `(Y − s)(Y + s)` over `K[[t]]` (§5.2, Checks); `Y² − t` has discriminant `4t`, which vanishes at
+  `0`, and its roots `± t^(1/2)` are not power series, so the discriminant hypothesis is needed.
+
 ### Examples
 
 - `Yⁿ − t`, for `K` containing a primitive `n`-th root of unity `ζ`, has the roots `ζⁱ t^(1/n)`,
@@ -797,7 +833,7 @@ it is an algebraic closure of `F`.
 ### Dependencies
 
 L1 and L4 (§§1.3, 4.1, 4.3, 4.4). Mathlib: adic completeness and henselian rings, polynomial
-Taylor shifts and root scaling, algebraically closed fields and algebraic closures. Tau Ceti: the
+Taylor shifts and root scaling, algebraically closed fields and algebraic closures, discriminants. Tau Ceti: the
 general Newton-polygon geometry that §5.1 specializes.
 
 ## L6: finite extensions, trace and compatible roots
@@ -882,7 +918,7 @@ isomorphism. In particular `Res_F(Tr_(L_e/F)(x) dt) = e · Res_t^ℚ(x dt)`, and
 `Res_(u_m) = (m/n) Res_(u_n)` along the transition, while `Res_t^ℚ` is compatible with the
 inclusions of levels.
 *Needs:* §§2.3, 3.1, 4.6, 6.1, 6.2; Mathlib `Algebra.trace`, `TensorProduct`.
-*In Tau Ceti:* `TauCeti.LaurentSeries.Level.ContinuousKaehlerDifferential`, `TauCeti.LaurentSeries.Level.ContinuousKaehlerDifferential.map`, `TauCeti.LaurentSeries.Level.ContinuousKaehlerDifferential.tensorEquiv`, `TauCeti.LaurentSeries.Level.ContinuousKaehlerDifferential.trace`, `TauCeti.LaurentSeries.Level.ContinuousKaehlerDifferential.continuous_trace`, `TauCeti.LaurentSeries.Level.ContinuousKaehlerDifferential.coeff_neg_one_equivLaurentSeries_trace`, `TauCeti.LaurentSeries.Level.trace_eq_nsmul_contract`, `TauCeti.LaurentSeries.Level.trace_parameter_zpow`, `TauCeti.LaurentSeries.Level.coeff_neg_one_trace`, `TauCeti.LaurentSeries.Level.residue`, `TauCeti.LaurentSeries.Level.residue_eq_nsmul_coeff`, `TauCeti.LaurentSeries.Level.residue_eq_nsmul_residue_toPuiseux`, `TauCeti.LaurentSeries.Level.residue_apply_eq_of_algEquiv`, `TauCeti.LaurentSeries.Level.residueOfFinrankEq`, `TauCeti.puiseuxField.coeff_trace_level`, `TauCeti.LaurentSeries.Level.residue_transition`, `TauCeti.puiseuxField.residue_levelEmbedding`.
+*In Tau Ceti:* `TauCeti.LaurentSeries.Level.ContinuousKaehlerDifferential`, `TauCeti.LaurentSeries.Level.ContinuousKaehlerDifferential.map`, `TauCeti.LaurentSeries.Level.ContinuousKaehlerDifferential.tensorEquiv`, `TauCeti.LaurentSeries.Level.ContinuousKaehlerDifferential.trace`, `TauCeti.LaurentSeries.Level.ContinuousKaehlerDifferential.continuous_trace`, `TauCeti.LaurentSeries.Level.ContinuousKaehlerDifferential.residue_trace`, `TauCeti.LaurentSeries.Level.trace_eq_nsmul_contract`, `TauCeti.LaurentSeries.Level.trace_parameter_zpow`, `TauCeti.LaurentSeries.Level.coeff_neg_one_trace`, `TauCeti.LaurentSeries.Level.residue`, `TauCeti.LaurentSeries.Level.residue_eq_nsmul_coeff`, `TauCeti.LaurentSeries.Level.residue_eq_nsmul_residue_toPuiseux`, `TauCeti.LaurentSeries.Level.residue_apply_eq_of_algEquiv`, `TauCeti.LaurentSeries.Level.residueOfFinrankEq`, `TauCeti.puiseuxField.coeff_trace_level`, `TauCeti.LaurentSeries.Level.residue_transition`, `TauCeti.puiseuxField.residue_levelEmbedding`.
 
 **Checks.**
 - On level `2` in characteristic other than `2`, `u⁻¹ du = (1/2) u⁻² dt = (1/2) t⁻¹ dt`, of `u`-residue
@@ -920,6 +956,34 @@ the series fixed by `ζⁿ` are exactly those of level `n`, and those fixed by `
 `F`.
 *Needs:* §§4.3, 6.1, 6.5.
 *In Tau Ceti:* `TauCeti.puiseuxField.kummer`, `TauCeti.puiseuxField.coeff_kummer`, `TauCeti.puiseuxField.kummer_coe_level`, `TauCeti.puiseuxField.kummer_injective`, `TauCeti.puiseuxField.continuous_kummer`, `TauCeti.puiseuxField.fixedField_zpowers_kummer_pow`, `TauCeti.puiseuxField.fixedField_zpowers_kummer`.
+
+### 6.7 Conjugate roots
+
+Let `K` contain a primitive `n`-th root of unity for every `n`. If `P ∈ F[Y]` is irreducible of
+degree `d` and has a root `η` in the Puiseux field, then `η` lies in level `n` exactly when
+`d ∣ n`, and the roots of `P` in the Puiseux field (Mathlib's `Polynomial.aroots`) are the `d`
+distinct series `σ_(ζʲ)(η)`, `0 ≤ j < d`, each of multiplicity one, where `ζ` is a primitive
+`d`-th root of unity and `σ_(ζʲ)` is the Kummer automorphism of level `d` of §6.1, multiplying the
+coefficient of `t^(k/d)` by `ζ^(jk)` (Stanley, EC2, Proposition 6.1.6, there for `K` algebraically
+closed of characteristic zero). Let now `K` be
+algebraically closed of characteristic zero and `P ∈ K(t)[Y]` irreducible of degree `d`, for
+instance the minimal polynomial over `K(t)` of an algebraic power series. Then the roots of `P` in
+the Puiseux field form `r` pairwise disjoint such orbits, one for each irreducible factor of `P`
+over `F`, of sizes `c₁ + ⋯ + c_r = d` (Stanley, EC2, Corollary 6.1.7). Route: by §6.2 the minimal
+level of `η` is `[F(η) : F] = d`; level `d` is Galois over `F` with the Kummer automorphisms as
+its group (§6.1), so the roots of the irreducible `P` are the Galois orbit of `η`, of size `d`. For
+the corollary, `P` is separable in characteristic zero, splits over the Puiseux field (§5.4), and
+its irreducible factors over `F` are pairwise coprime.
+*Needs:* §§5.4, 6.1, 6.2; Mathlib `Polynomial.aroots`, `minpoly`, `IsGalois`.
+
+**Checks.**
+- `Y² − t`: the roots `± t^(1/2)` form one orbit, under `ζ = −1`.
+- `Y³ − t`: the roots `ζʲ t^(1/3)`, `ζ` a primitive cube root of unity, form one orbit of size `3`.
+- `(Y² − t)²` is not irreducible, and its roots `± t^(1/2)` are double: without irreducibility the
+  roots need not be simple.
+- In characteristic other than `2`, `Y² − (1 + t)` is irreducible over `K(t)` but splits over `F`
+  into two linear factors, giving two orbits of size `1`, `1 + 1 = 2`; `Y² − t − t²` stays
+  irreducible over `F`, with the one orbit `± t^(1/2) (1 + t)^(1/2)` of size `2` (L6, Examples).
 
 ### Examples
 
@@ -1066,8 +1130,10 @@ one-forms of L2; residues, the finite-map formula, the universal coefficient ide
 primitives, residue duality, vector-valued Laurent series and formal loop algebras of L3; the
 ramified levels, ramification indices, the level colimit, the Puiseux field and its valuation and
 calculus of L4; the Laurent specialization of Newton polygons, Hensel factor lifting over
-`K[[t]]` and the Newton–Puiseux theorem of L5; the Kummer theory, classification, local
-invariants, traces and residues of finite extensions and the limit of the roots of unity of L6;
+`K[[t]]`, the Newton–Puiseux theorem and the counts of roots of nonnegative order and of
+power-series roots of L5; the Kummer theory, classification, local invariants, traces and
+residues of finite extensions, the limit of the roots of unity and the conjugates of Puiseux
+roots of L6;
 and the absolute Galois group of `F`, the characters of roots of uniformizers, parameter
 independence and inertia of L7. The Tau Ceti declarations that realise its items at the pin are
 named on their *In Tau Ceti:* lines in the layers above; `Suggested.lean` restates none of them
@@ -1137,7 +1203,9 @@ Each declaration is used as stated in the pinned Mathlib.
   `IsAdicComplete (Ideal.span {PowerSeries.X}) (PowerSeries R)`
   (`Mathlib/RingTheory/AdicCompletion/Completeness.lean`); `IsAdicComplete.henselianRing`
   (`Mathlib/RingTheory/Henselian.lean`).
-- Polynomials: `Polynomial.taylor`, `Polynomial.scaleRoots`, `Polynomial.Monic.natDegree_map`.
+- Polynomials: `Polynomial.taylor`, `Polynomial.scaleRoots`, `Polynomial.Monic.natDegree_map`,
+  `Polynomial.discr`, `Polynomial.sylvesterDeriv`, `Polynomial.resultant_deriv` (the resultant of
+  `f` and `f′` in terms of the discriminant), `Polynomial.aroots`.
 - Derivations and differentials: `Derivation`, `KaehlerDifferential`,
   `Derivation.liftKaehlerDifferential` (the `S`-linear map `Ω[S⁄R] → M` induced by a derivation),
   `IsModuleTopology`, `DualNumber`.
@@ -1159,16 +1227,19 @@ Each declaration is used as stated in the pinned Mathlib.
 
 Paths are under `TauCeti/`; each declaration is used as stated in the pinned Tau Ceti. The
 declarations that realise this roadmap's own items are named on the *In Tau Ceti:* lines of the
-layers above. Besides those, the roadmap consumes the profinite integers, whose ring structure is
-the subject of the roadmap ProfiniteArithmetic
+layers above. Besides those, §5.5 uses `Polynomial.card_filter_roots_map_le_realAddVal`
+(`NumberTheory/NewtonPolygon/Puiseux.lean`): if `P` splits over the Puiseux field, the right
+endpoint of the finite face of slope `σ` of its Newton polygon is the number of its roots of order
+at least `−σ`, with multiplicity and the root `0` included; and the roadmap consumes the profinite
+integers, whose ring structure is the subject of the roadmap ProfiniteArithmetic
 (`Topology/Algebra/Group/Profinite/ZHat/`): `TauCeti.zHat` with generator `TauCeti.zHat.gen`; the
 universal property `TauCeti.zHat.lift` into profinite groups, with `TauCeti.zHat.lift_surjective`
 (for an element generating a dense subgroup) and `TauCeti.zHat.lift_injective_of_finite_quotients`;
 the finite-level coordinates `TauCeti.zHat.existsUnique_forall_toZMod_eq`; the exponent formula
 `TauCeti.zpowHat_eq_pow_val_toZMod`; the units `TauCeti.zHat.unitsLift`; and the ring structure
 `TauCeti.zHat.instCommRing` on `Additive TauCeti.zHat`. Assumed: §§6.5 and 7.2 use them for the
-identification of the limit of the `μₙ(K)` with `ℤ̂` and for the change of `ζ`, with no second
-model of `ℤ̂`.
+identification of the limit of the `μₙ(K)` with `ℤ̂` and for the change of `ζ`, with no second model
+of `ℤ̂`.
 
 ## References
 
@@ -1180,6 +1251,11 @@ model of `ℤ̂`.
 - [Mannaa–Coquand, *Dynamic Newton–Puiseux Theorem*](https://arxiv.org/abs/1304.6770),
   arXiv version 2: Lemma 1.7 (pp. 4–5) for factor Hensel lifting, Lemma 1.8 and Theorem 1.9 (pp. 5–7)
   for the Newton–Puiseux route, Corollary 1.10 (p. 7) for algebraic closedness.
+- R. P. Stanley, *Enumerative Combinatorics, Volume 2* (EC2), Cambridge University Press, 1999,
+  §6.1: Propositions 6.1.8 and 6.1.9 for the counts of roots of §5.5, Proposition 6.1.6 and
+  Corollary 6.1.7 for the conjugate roots of §6.7. The numbers are those of this first edition, as
+  recorded by the labels of the formalization `AxiomMath/EnumerativeCombinatorics`
+  (`EnumerativeCombinatorics/AlgebraicSeries/`); the book was not compared.
 - [Mathlib Kummer theory](https://github.com/leanprover-community/mathlib4/blob/1b1ccf4b088b32fa3f23f2de1127433254a81e1e/Mathlib/FieldTheory/KummerExtension.lean)
   and [profinite Galois comparison](https://github.com/leanprover-community/mathlib4/blob/1b1ccf4b088b32fa3f23f2de1127433254a81e1e/Mathlib/FieldTheory/Galois/Profinite.lean).
 - [Formal versus convergent Puiseux discussion](https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/Remaining.20100.20theorems/near/484400866)

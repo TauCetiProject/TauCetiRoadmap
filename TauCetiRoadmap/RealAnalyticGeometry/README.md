@@ -1465,7 +1465,7 @@ only in lower order, so that the weighted `∂̄`-Laplacian has the Laplace-type
 *Needs:* ComplexKahlerGeometry K6.0 (§6.1, Bochner–Kodaira–Nakano and the local Kähler identities),
 K5a (§§5.1 and 5.7, distributions and local Laplace-type regularity), K5b.0 (§5.9, the Hermitian
 Dolbeault formal adjoint and its principal symbol), K4 (§4.2, Chern connections);
-SmoothBundlesConnections B2 (§§B2.1–B2.2, Hermitian bundle metrics and square-integrable sections).
+SmoothBundlesConnections Layer 2 (§§B2.1–B2.2, Hermitian bundle metrics and square-integrable sections).
 
 **Complete metrics and twisting.** Construct a complete Kähler metric on `X` from a normalized
 strictly plurisubharmonic exhaustion `q`, adding `i∂∂̄χ₀(q)` for a smooth increasing convex `χ₀`
@@ -1555,7 +1555,7 @@ plurisubharmonic and proper, its nonnegative terms preventing cancellation in th
 the shells. This gives the exhaustion that the weighted, approximation and coherent results need on
 a general Stein `X`, independently of R4 and of Cartan's theorems.
 *Needs:* (for the paragraphs from jet interpolation on) the weighted theorem, the complete metrics
-and twisting; ComplexKahlerGeometry K4 (§4.1, holomorphic bundles); SmoothBundlesConnections B2.
+and twisting; ComplexKahlerGeometry K4 (§4.1, holomorphic bundles); SmoothBundlesConnections Layer 2.
 
 **Checks.**
 - In `ℂ` (`n = 1`) with `d = 0`, the condition `∫_(|z−a|<r) |u|² |z − a|^(−2s_a) dV < ∞` with

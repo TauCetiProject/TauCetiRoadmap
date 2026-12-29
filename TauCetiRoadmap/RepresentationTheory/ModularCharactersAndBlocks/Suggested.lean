@@ -5,7 +5,7 @@ import TauCeti.Algebra.Module.ProjectiveCover.Basic
 import TauCeti.GroupTheory.OrderOfElement.PPart
 import TauCeti.RepresentationTheory.BaseChange
 import TauCeti.RepresentationTheory.CharacterTable.Table
-import TauCeti.RepresentationTheory.GrothendieckGroup.CartanMatrix
+import TauCeti.RepresentationTheory.GrothendieckGroup.Cartan.Basic
 import TauCeti.RingTheory.CompositionSeries.Multiplicity
 import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
