@@ -11,14 +11,16 @@ public import TauCeti.NumberTheory.NumberField.RestrictedRamification.Basic
 These statements suggest Lean forms for headline milestones; discharging them finishes neither a
 layer nor the roadmap.
 
-Stated here, against the pinned Mathlib and Tau Ceti:
-* the antidiagonal matrix `J`, the involution `θ(g) = J ᵗg⁻¹ J⁻¹` on invertible matrices and the
-  principal element `γ₀ = diag(1_n, −1_n)` of §1.3, with `γ₀ θ(γ₀) = −1`;
-* the description of the twisted centralizer of `γ₀` as a symplectic group (§1.3);
+The headline statements, against the pinned Mathlib and Tau Ceti, are the two of Layer 7:
 * the full local Galois groups of `G_{ℚ,S}` for a set `S` of primes with two elements, possibly
   infinite (§7.5, Chenevier–Clozel Thm. 5.1);
 * its consequence that `ℚ_S` has finite subextensions of degree divisible by every `m`
   (§7.5, Chenevier–Clozel Cor. 5.2).
+
+Layer 1 gives the antidiagonal matrix `J`, the involution `θ(g) = J ᵗg⁻¹ J⁻¹` and the principal
+element `γ₀ = diag(1_n, −1_n)` of §1.3. Its two theorems, `γ₀ θ(γ₀) = −1` and the description of
+the twisted centralizer of `γ₀` as a symplectic group, are the first and third items of §1.3 for
+explicit matrices: sanity checks of these three definitions, not milestones of the roadmap.
 
 Not stated here: the automorphic statements of Layers 2–6. These need automorphic
 representations of `GL_{2n}(𝔸_ℚ)`, twisted orbital integrals and the twisted trace formula, none
