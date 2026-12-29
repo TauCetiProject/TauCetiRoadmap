@@ -1,0 +1,15 @@
+[[roadmap]]
+roadmap = "ArithmeticGaloisDuality"
+kind = "editorial"
+fp_rule = 1
+sections = 87
+digest = "e3e5d73ae20349c148be3438822eea43ca88040c390c76af6fcce06d6abefa74"
+note = "opening material names the new last Layer R02.7; D7.6a: Milne locator now pp. 56–57"
+
+[[roadmap]]
+roadmap = "ProfiniteCohomology"
+kind = "editorial"
+fp_rule = 1
+sections = 156
+digest = "c6ef255de580d73aa7969cc8c979a359140641d6816abaea0514898130c538d7"
+note = "opening material: the overview and scope name the new Layer 14; no existing section changes"

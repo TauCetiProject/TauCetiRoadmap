@@ -1,0 +1,14 @@
+# Progress log: SubcriticalBooleanPercolation
+
+An append-only record of what landed on the SubcriticalBooleanPercolation roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"52317a465cfbd81d4d7e6d51113ac1880f843345","prs":[68182],"roadmap":"SubcriticalBooleanPercolation","to_sha":"5d07c806703200990c3b7c9d464524d2cb4528f6"}-->
+## SubcriticalBooleanPercolation: 2026-12-25 to 2026-12-25 (`52317a4` to `5d07c80`)
+
+The roadmap's first layer landed in one piece (TauCeti#68182): the deterministic geometry of a configuration of balls, with no probability in it yet. A configuration is a measure on centres and radii, and its [ball union](https://taucetiproject.org/docs/TauCeti/Probability/Percolation/BallUnion/Basic.html#MeasureTheory.Measure.ballUnion) is the set of points covered by a positive mass of open balls. The main result [describes its components](https://taucetiproject.org/docs/TauCeti/Probability/Percolation/BallUnion/Basic.html#MeasureTheory.Measure.mem_connectedComponentIn_ballUnion_iff): in a second countable real normed space, two points lie in one component exactly when a finite chain of support points with consecutive balls meeting joins them. It comes from a general topological lemma on [components of a union of open preconnected sets](https://taucetiproject.org/docs/TauCeti/Topology/Connected/OverlapChain.html#TauCeti.mem_connectedComponentIn_iUnion_iff). The components are open and path-connected.
+
+On top of this sit the cluster of the origin, percolation, annulus crossings, and the cluster's diameter, volume and ball count, each shown to be measurable in the configuration. The events covered are [percolation](https://taucetiproject.org/docs/TauCeti/Probability/Percolation/BallUnion/Cluster.html#MeasureTheory.Measure.measurableSet_setOf_percolates), [annulus crossing](https://taucetiproject.org/docs/TauCeti/Probability/Percolation/BallUnion/Cluster.html#MeasureTheory.Measure.measurableSet_setOf_crossesAnnulus) and [covering the whole space](https://taucetiproject.org/docs/TauCeti/Probability/Percolation/BallUnion/Cluster.html#MeasureTheory.Measure.measurableSet_setOf_ballUnion_eq_univ), the last in a σ-compact space. Everything is also monotone in the configuration, which is what the planned monotone coupling will use. The README's sanity checks are worked as examples: two tangent open unit balls in ℝ [stay in separate clusters](https://taucetiproject.org/docs/TauCeti/Examples/Probability/Percolation/BallUnion.html#TauCeti.two_notMem_originCluster), and unit balls along a line percolate.
+
+The Poisson model (`booleanLaw`), the critical intensity, the renormalisation inequality and all of the subcritical theorems have not been started.

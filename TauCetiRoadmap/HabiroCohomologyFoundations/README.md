@@ -308,11 +308,16 @@ Use the following maps and laws:
 
 ### 1.7 The reverse expansion: iterated q-divided powers in the rationalised PD envelope
 
-The reverse estimate is an h-adically convergent expansion in D⊗ℚ[[h]]: `γ_q^(n)(x)=y_0+Σ_{i≥1}p^(−2(1+p+⋯+p^(i−1)))h^(p−2+i)y_i`, where y_i∈D and y_0 admits ordinary divided powers. Consequently, for each animated R and truncation order n, the p-completed map qdR→(dR)^∧_p[1/p][[h]]/h^n lands in p^(−N)(dR)^∧_p[[h]]/h^n for some N depending on p and n. No estimate uniform in p is supplied in this direction. This bound serves the later filtration comparisons.
+The reverse estimate is an h-adically convergent expansion in D⊗ℚ[[h]]: for x∈J and n≥1, `γ_q^(n)(x)=y_0+Σ_{i≥1}p^(−2(1+p+⋯+p^(i−1)))h^(p−2+i)y_i`, where y_i∈D for i≥1 and y_0 is a polynomial in h of degree less than p−1 with coefficients in D whose constant coefficient lies in the divided-power ideal of D, so that this coefficient admits ordinary divided powers; for p=2, y_0 is that constant. The terms in h,…,h^(p−2) have coefficients in D and no denominators. QH Remark A.7 as printed takes every y_i in D, with y_0 not depending on h; for odd p that form fails in general, because the coefficient of h in γ_q(x) is −((p−1)/2)·φ(x)/p (first check below). Consequently, for each animated R and truncation order n, the p-completed map qdR→(dR)^∧_p[1/p][[h]]/h^n lands in p^(−N)(dR)^∧_p[[h]]/h^n for some N depending on p and n. No estimate uniform in p is supplied in this direction. This bound serves the later filtration comparisons.
 
 (See QH Remark A.7, §A, p.72; Lemma 3.29, §3, p.38; Lemma 4.27, §4, p.65.)
 
 This uses HQ.1, DerivedDeRhamCohomology §PD.6, PrismaticCohomologyPartII §§5.7–5.8.
+
+**Checks.**
+
+- Take P=ℤ_p[x]^∧_p with δ(x)=0, S=ℤ_p and J=(x), so that D is the p-completed divided-power polynomial algebra. Then γ_q(x)=(x^p/p)·(p/[p]_q) and [p]_q=p+(p(p−1)/2)h+⋯, so γ_q(x)=(x^p/p)(1−((p−1)/2)h+⋯). At p=3 the coefficient of h is −x³/3, a nonzero element of D, while a sum starting at h^(p−1)=h² has no term in h. So y_0 must be allowed to depend on h.
+- At p=2 the sum starts at h, y_0 has degree 0, and the statement is the printed one.
 
 ### 1.8 One denominator that works for every prime at once
 

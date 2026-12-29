@@ -2658,6 +2658,28 @@ G-ring by *IsGRing.of_finiteType* (§0.21), and the two preceding statements app
   and the target of the map is `ℤ[[t]]`; a statement for local G-rings alone does not reach this
   case.
 
+### 0.32 Flat monomorphisms induce isomorphisms of local rings
+
+Let `j : X → Z` be a flat monomorphism of schemes. Prove that for every `x ∈ X`, with `z = j(x)`, the
+local homomorphism `𝒪_{Z,z} → 𝒪_{X,x}` is an isomorphism. Route: `Spec 𝒪_{X,x} → X` is a monomorphism,
+since it factors through an affine open `V ∋ x` as the spectrum of a localization, a ring epimorphism,
+followed by an open immersion. So `Spec 𝒪_{X,x} → Z` is a monomorphism; it factors through
+`Spec 𝒪_{Z,z}`, so `Spec 𝒪_{X,x} → Spec 𝒪_{Z,z}` is a monomorphism. It is flat, surjective because a
+flat local homomorphism of local rings is faithfully flat, and quasi-compact because its source is
+affine, so it is an isomorphism (Mathlib's `AlgebraicGeometry.Flat.isIso_of_surjective_of_mono`).
+
+*Needs:* Mathlib `AlgebraicGeometry.Flat`, `AlgebraicGeometry.Flat.isIso_of_surjective_of_mono`,
+`AlgebraicGeometry.Scheme.Hom.stalkMap`.
+
+**Checks.**
+- The squaring map `𝔸¹_k → 𝔸¹_k`, `x ↦ x²`, is flat (free of rank two) and not a monomorphism; at the
+  origin it gives `k[x]_{(x)} → k[x]_{(x)}`, `x ↦ x²`, which is not onto: `x = f(x²)/g(x²)` with
+  `g ≠ 0` would give `x·g(x²) = f(x²)`, whose two sides have only odd and only even degrees.
+- Open immersions and the spectrum of a localization of a ring are flat monomorphisms, with the
+  identity on local rings.
+- Flatness is needed: the closed point `Spec k → 𝔸¹_k` at the origin is a monomorphism, and
+  `k[x]_{(x)} → k` is not injective.
+
 ### Examples
 
 The acceptance instances of Layer 0: the henselization of `ℤ_{(p)}` is the algebraic `p`-adic
@@ -3064,15 +3086,24 @@ Lemma 66.4.3 (03H4), p. 5298). The stack extension of this construction is `Stac
 ### 1.8 Fibre products and étale-local properties of morphisms
 
 Prove `isAlgebraicSpace_pullback`: fibre products of algebraic spaces are algebraic spaces.
-`EtaleLocal.baseChange` gives `EtaleLocal P (AlgSpace.pullbackSnd f g)` for `P` with Mathlib's
+`EtaleLocal.baseChange` gives `EtaleLocal P snd` for the second projection `snd` of every pullback
+square over `f` and `g` in the category of algebraic spaces, for `P` with Mathlib's
 `IsLocalAtSource` and `IsLocalAtTarget` for `Scheme.etalePrecoverage` and `IsStableUnderBaseChange`;
 its route uses only the last: pulling the square back along an atlas `h_W → G` gives the square
 `U ×_H W → V ×_H W` over `F ×_H G → G`, whose top arrow is a base change of the given one.
 `spacePresentation`
 identifies the quotient projection with the chosen atlas, and
 *ofScheme_preservesPullback* identifies both projections under its comparison
-isomorphism (Stacks, §65.7 and §67.22 (03MJ, 04RD)). The named fibre-product API is
-`AlgSpace.pullbackObj`, *pullbackFst*, `pullbackSnd`, *ofScheme_preservesPullback*, and
+isomorphism (Stacks, §65.7 and §67.22 (03MJ, 04RD)). Fibre products of algebraic spaces are
+Mathlib's `pullback`, `pullback.fst`, `pullback.snd` and `IsPullback` in the full subcategory
+`AlgSpace`, and no wrapper is named. By `isAlgebraicSpace_pullback` that subcategory is closed under
+fibre products of presheaves; state this as an instance of Mathlib's
+`ObjectProperty.IsClosedUnderLimitsOfShape` for `WalkingCospan` on Tau Ceti's object property
+`TauCeti.AlgebraicGeometry.Spaces.IsAlgebraicSpace`, on which `TauCeti.AlgebraicGeometry.Spaces.AlgSpace`
+is built, so that Mathlib's instances for full subcategories give the pullbacks of `AlgSpace` and
+show that its inclusion into presheaves creates them. Instance search does not unfold this
+roadmap's definition `Spaces.isAlgebraicSpace` (§1.4), so an instance stated for it is not found for
+Tau Ceti's `AlgSpace`. The named fibre-product API is *ofScheme_preservesPullback* and
 *ofScheme_relativelyRepresentable* (every `h_U → F` is relatively representable); chart products:
 for atlases `U → F`, `V → G`, the scheme representing `U ×_H V`
 exists by the representable diagonal of `H` (for a presheaf, a representable diagonal is
@@ -3096,11 +3127,12 @@ conditions prove *EtaleLocal.iff_forall_square* (independence of the square), *E
 (agreement with `MorphismProperty.presheaf P` when `f` is representable) when `P` is moreover stable
 under base change and fppf local on the base, the hypotheses of the last clause of Lemma 67.22.1
 (03MJ). *Needs:* §1.3, §1.6; Mathlib `IsLocalAtSource`, `IsLocalAtTarget`,
-`IsStableUnderBaseChange`, `IsStableUnderComposition`.
+`IsStableUnderBaseChange`, `IsStableUnderComposition`, `ObjectProperty.IsClosedUnderLimitsOfShape`,
+`IsPullback`.
 
 **Checks.**
-- A consumer obtains `P` for the specified
-  second pullback projection directly from the theorem.
+- A consumer obtains `P` for the second projection of any pullback square of algebraic spaces,
+  in particular for Mathlib's `pullback.snd f g`, directly from the theorem.
 
 - Take `F = G = H = Spec k` and `W = Spec k ⊔ Spec k`.
   Lift `U = V = Spec k` to different components of `W`. Then `U ×_W V = ∅`,
@@ -3124,9 +3156,8 @@ under base change and fppf local on the base, the hypotheses of the last clause 
   square (`h = f`) fails `P` as well. The third condition excludes this `P`: `𝟙_X` has `P`, while its
   composite with the open immersion `X ⊂ Y` does not.
 
-*Lean:* `Spaces.isAlgebraicSpace_pullback`, `Spaces.AlgSpace.pullbackObj`,
-`Spaces.AlgSpace.pullbackSnd`, `Spaces.EtaleLocal`, `Spaces.EtaleLocal.baseChange` (its conclusion
-is about the specified second projection `AlgSpace.pullbackSnd f g`). *pullbackFst*, the
+*Lean:* `Spaces.isAlgebraicSpace_pullback`, `Spaces.EtaleLocal`, `Spaces.EtaleLocal.baseChange` (its
+conclusion is about the second projection of an arbitrary `IsPullback` square in `AlgSpace`). The
 comparisons with schemes and the rest of the `EtaleLocal` API are specified in this README only.
 
 ### 1.9 Separation and properness
@@ -4583,6 +4614,66 @@ pp.7–8). The statement rests on that source and is not derived here.
 - The henselian hypothesis cannot be dropped: over the pair `(ℤ_(5), 5ℤ_(5))`, which is not
   henselian, `11` is a unit that is a square modulo `5` but not in `ℚ`, so its class in
   `H¹(ℤ_(5), μ_2) = ℤ_(5)^×/(ℤ_(5)^×)²` is nonzero and maps to zero in `H¹(𝔽_5, μ_2)`.
+
+### 1.34 Galois gerbs with smooth kernel in positive characteristic
+
+Let `k` be a field of characteristic `p > 0` with a separable closure `k^s`, let `k'/k` be a Galois
+extension inside `k^s`, and let `Γ = Gal(k'/k)` with the Krull topology. Let `H` be a linear
+algebraic group over `k'` (§1.24) that is smooth over `k'`. Define `GaloisGerb` for these data by
+the conditions of §1.25:
+
+- a topological extension `1 → H(k') → E → Γ → 1` with discrete kernel (`TopologicalExtension`);
+- an action of `E` on `O(H)` by ring automorphisms that respect the Hopf structure. An element `e`
+  over `σ` acts by a `σ`-semilinear automorphism (`SemilinearAut`), whose map on `H(k')` is the
+  conjugation by `e`. An element `h` of `H(k')` acts by the inner automorphism of `H` that `h`
+  defines;
+- a splitting chart (`LocalSplitChart`) on an open subgroup `U ⊆ Γ` such that every element of
+  `O(H)` has an open stabilizer in `U`, for the action of `U` through the chart.
+
+The only difference from §1.25 is that the smoothness of `H` replaces characteristic zero. In
+characteristic zero every linear algebraic group is smooth (Tau Ceti
+`TauCeti.smoothCommHopfAlgProperty_of_charZero`), so one definition for smooth kernels serves both
+sections. (Flicker–Scheiderer–Sujatha 1998, §§1.1–1.4, pp. 4–5, §1.7 (iii), p. 6, and §§1.18–1.19,
+p. 9, for smooth groups over a separable closure of an arbitrary field; Kottwitz 2014, §§2.1–2.3,
+pp. 7–8, for finite `k'/k` and kernels of multiplicative type.)
+
+For these gerbs prove the following.
+
+- `.kernel`, `.local_chart` and `.conjugation`, as in §1.25. For `k'/k` finite, `Γ` and `E` are
+  discrete and the trivial subgroup of `Γ` carries a chart. So a gerb is then an extension of
+  abstract groups with an action of `E` on `O(H)` as in the second condition.
+- `neutral`: for a smooth linear algebraic group `H₀` over `k`, the semidirect product
+  `H₀(k') ⋊ Γ` with the standard semilinear action on `k' ⊗_k O(H₀)` is a gerb with kernel
+  `H₀ ⊗_k k'`.
+- `GaloisGerbMorphism`, with `identity`, `comp` and `kernel_points`, and `GerbConjugacy`, with
+  `refl`, `symm` and `trans`, by the definitions of §1.25. The algebraic homomorphism of the kernels
+  is part of a morphism.
+- `splitting_field_extension`: let `k'' ⊇ k'` be Galois over `k` inside `k^s`. Pull the extension
+  back along `Gal(k''/k) → Γ`, and push its kernel out along `H(k') → H(k'')`. An element `(e, τ)`
+  of the pulled-back extension acts on `O(H) ⊗_{k'} k''` by the action of `e` on `O(H)` and by `τ`
+  on `k''`. An element of `H(k'')` acts by the inner automorphism that it defines. The two actions
+  agree on `H(k')`, so they give an action of the push-out. The result is a `k''/k`-gerb with kernel
+  `H ⊗_{k'} k''`, compatibly with morphisms and conjugacy.
+
+These statements are specified in this README only.
+
+*Needs:* §§1.24–1.25; Tau Ceti `TauCeti.smoothCommHopfAlgProperty`,
+`TauCeti.smoothCommHopfAlgProperty_of_charZero`; Mathlib `GroupExtension`, `krullTopology`,
+`Algebra.Smooth`.
+
+**Checks.**
+- The group `μ_n` is an admissible kernel exactly when `p ∤ n`. For `n = pm` the ring
+  `k'[x]/(x^n − 1)` is not reduced, since `x^n − 1 = (x^m − 1)^p`.
+- For the group `μ_p`, which is not smooth, `μ_p(k^s)` is trivial. So `Gal(k^s/k)` is its only
+  extension by `μ_p(k^s)`, and the extension carries no information on `μ_p`.
+- Let `k = 𝔽_q((t))`, `k' = 𝔽_{q²}((t))`, `x ↦ x̄` the nontrivial element of `Γ`, and `H = 𝔾_m` with
+  the standard semilinear action. Then `E = k'^× ∪ k'^× j` with `j² = t` and `j x j⁻¹ = x̄` is a
+  gerb. It is not neutral: a splitting would give `x ∈ k'^×` with `(xj)² = x x̄ t = 1`, but `x x̄`
+  has even valuation.
+- For `k'/k` finite, every gerb with kernel `𝔾_a` is neutral. The kernel acts trivially on
+  `O(𝔾_a) = k'[x]`, and `σ` sends `x` to `c_σ x` with a 1-cocycle `c` in `k'^×`. By Hilbert 90 the
+  action is standard for a suitable coordinate `x`, and `H²(Γ, k') = 0`.
+- For `k' = k` the group `Γ` is trivial, and a gerb is the group `H` with the discrete group `H(k)`.
 
 ### Examples
 
@@ -6692,6 +6783,107 @@ statement rests on these sources and is not derived here.
   `𝔾_m`. A splitting over `T` sends `1` to some `(c, 1)` with `c² a = 1`, so `E` does not split
   over `ℚ` and splits over `ℚ(√a)`: the global `Ext¹` is nonzero, and only its sheafification
   vanishes.
+
+### 2.26 The ℓ-adic Kummer sequence and the Tate module of the cohomological Brauer group
+
+Let `X` be a scheme, and write `c₁ : Pic(X) → H²(X_ét, μ_n)` for the first map of §2.22's
+`brauer_kummer_sequence` (`n` invertible on `X`), the Kummer boundary composed with §2.11's
+`hilbert90`. For integers `m, n ≥ 1` with `mn` invertible on `X`, prove `kummer_transition`: the
+maps `μ_(mn) → μ_n`, `ζ ↦ ζ^m`, `𝔾_m → 𝔾_m`, `u ↦ u^m`, and the identity of `𝔾_m` form a morphism
+from the Kummer sequence of §2.11 for `mn` to the one for `n`, which sends `c₁(L) ∈ H²(X_ét, μ_(mn))`
+to `c₁(L) ∈ H²(X_ét, μ_n)` and induces on `brauer_kummer_sequence` the projection
+`Pic(X)/mn → Pic(X)/n` and multiplication by `m` from `Br′(X)[mn]` to `Br′(X)[n]`; and the inclusion
+`μ_n ⊂ μ_(mn)`, the identity of `𝔾_m` and `u ↦ u^m` form a morphism the other way, which sends
+`c₁(L) ∈ H²(X_ét, μ_n)` to `m·c₁(L) ∈ H²(X_ét, μ_(mn))` and induces the inclusion of `Br′(X)[n]` in
+`Br′(X)[mn]`.
+
+Now let `ℓ` be a prime invertible on `X`. Put `H^i(X, ℤ_ℓ(1)) := lim_n H^i(X_ét, μ_(ℓⁿ))`, the plain
+inverse limit along the maps induced by `ζ ↦ ζ^ℓ`, a module over Mathlib's `PadicInt`, and
+`H^i(X, ℚ_ℓ(1)) := ℚ_ℓ ⊗ H^i(X, ℤ_ℓ(1))` with `ℚ_ℓ` Mathlib's `Padic`. The natural map from the
+`i`-th cohomology of the derived limit `R lim_n RΓ(X_ét, μ_(ℓⁿ))`, along the same maps, onto the
+plain limit has kernel `lim¹_n H^(i−1)(X_ét, μ_(ℓⁿ))`, so the two agree when that `lim¹` vanishes,
+for instance when the groups `H^(i−1)(X_ét, μ_(ℓⁿ))` are finite; every statement below is about
+the plain limit. By `kummer_transition` the
+classes `c₁(L)` at the levels `ℓⁿ` form an element `c₁(L)` of `H²(X, ℤ_ℓ(1))`. Let `T_ℓ Br′(X)` be
+`lim_n Br′(X)[ℓⁿ]` along multiplication by `ℓ`, Tau Ceti's `TauCeti.TateModule`, a torsion-free
+`ℤ_ℓ`-module (`TauCeti.TateModule.instIsTorsionFreePadicInt`), `V_ℓ Br′(X) := ℚ_ℓ ⊗ T_ℓ Br′(X)`, and
+`κ : H²(X, ℤ_ℓ(1)) → T_ℓ Br′(X)` the map sending `(x_n)` to the family of the images of the `x_n` in
+`Br′(X)[ℓⁿ]`.
+
+- Prove `ellAdic_kummer_sequence`: the sequence
+  `0 → lim_n Pic(X)/ℓⁿ → H²(X, ℤ_ℓ(1)) → T_ℓ Br′(X) → 0`, with first map induced by `c₁` and second
+  map `κ`, is exact. So `κ` and `ℚ_ℓ ⊗ κ` are surjective
+  and vanish on `c₁(Pic(X))`.
+- Prove `ellAdic_tower_strict`: for all `i ≥ 0` and `m ≥ 0`, the kernel of the projection
+  `H^i(X, ℤ_ℓ(1)) → H^i(X_ét, μ_(ℓᵐ))` is `ℓᵐ·H^i(X, ℤ_ℓ(1))`. So `H^i(X, ℤ_ℓ(1))` is `ℓ`-adically
+  separated and complete, and `H^i(X, ℤ_ℓ(1))/ℓᵐ` embeds in `H^i(X_ét, μ_(ℓᵐ))`. If
+  `H^i(X_ét, μ_ℓ)` is finite, every `H^i(X_ét, μ_(ℓᵐ))` is finite and `H^i(X, ℤ_ℓ(1))` is a finitely
+  generated `ℤ_ℓ`-module.
+- Prove `ellAdic_kummer_kernel`: if `H²(X, ℤ_ℓ(1))` is a finitely generated `ℤ_ℓ`-module and `S` is
+  the `ℤ_ℓ`-span of `c₁(Pic(X))`, then `ker κ = S`; `S` is saturated, `H²(X, ℤ_ℓ(1))/S` being
+  torsion-free, so an element of `H²(X, ℤ_ℓ(1))` lies in `S` if and only if its image in
+  `H²(X, ℚ_ℓ(1))` lies in the `ℚ_ℓ`-span `N(X)` of `c₁(Pic(X))`; the kernel of `ℚ_ℓ ⊗ κ` is `N(X)`,
+  and `ℚ_ℓ ⊗ κ` induces an isomorphism `H²(X, ℚ_ℓ(1))/N(X) ≅ V_ℓ Br′(X)`; and `T_ℓ Br′(X)` is a free
+  `ℤ_ℓ`-module of rank `dim H²(X, ℚ_ℓ(1)) − dim N(X)`.
+
+Route. `kummer_transition` is the naturality of the long exact cohomology sequence for the two
+morphisms of short exact sequences, whose squares commute since `(u^m)^n = u^(mn)` and `ζ^m` lies in
+`μ_n` for `ζ ∈ μ_(mn)`. On the quotient term `𝔾_m`, whose `H¹` is `Pic(X)` and the source of `c₁`,
+the first morphism is the identity and the second is `u ↦ u^m`, which is multiplication by `m` on
+`Pic(X)`; on the middle term, whose `H²` receives `H²(X_ét, μ_n)`, the first is `u ↦ u^m`, which is
+multiplication by `m` on `Br′(X)`, and the second is the identity. One lemma on inverse limits
+serves the next two statements: for an `ℕ`-indexed inverse system of exact sequences
+`A_n → B_n → C_n → 0` of abelian groups in which the images of the `A_n` in the `B_n` form a system
+with surjective transition maps, `lim B_n → lim C_n` is surjective, because the preimages of a
+compatible family `(c_n)` are cosets of those images, the transition maps carry each coset onto the
+next, and a compatible family of elements is chosen by recursion on `n`. For
+`ellAdic_kummer_sequence`, take the limit of `brauer_kummer_sequence` along `kummer_transition` with
+`m = ℓ`: the transition maps are the projections of the `Pic(X)/ℓⁿ`, which are surjective, and
+multiplication by `ℓ` on the `Br′(X)[ℓⁿ]`, whose limit is `T_ℓ Br′(X)`; exactness on the left and in
+the middle is the left exactness of the limit. For `ellAdic_tower_strict`, let `x = (x_n)` with
+`x_m = 0`. For each `n` the sequence `0 → μ_(ℓⁿ) → μ_(ℓⁿ⁺ᵐ) → μ_(ℓᵐ) → 0` (inclusion, then
+`ζ ↦ ζ^(ℓⁿ)`) is exact, and its right map induces the transition from level `n + m` to level `m`; so
+`x_(n+m)` lies in the image of `H^i(X_ét, μ_(ℓⁿ))`, and the elements with image `x_(n+m)` form a
+coset of the image of the boundary map from `H^(i−1)(X_ét, μ_(ℓᵐ))`. The maps `ζ ↦ ζ^ℓ` on the first
+two terms and the identity on the third form a morphism from the sequence at `n + 1` to the sequence
+at `n`, so the transition maps carry these boundary images onto one another. By the lemma there is a
+compatible family `(w_n)` of such elements, and `w = (w_n)` satisfies `ℓᵐ·w = x`, because `ℓᵐ` on
+`μ_(ℓⁿ⁺ᵐ)` is the transition to `μ_(ℓⁿ)` followed by the inclusion. Separatedness and completeness
+follow. Finiteness of the levels follows from the exact sequences `0 → μ_ℓ → μ_(ℓᵐ) → μ_(ℓᵐ⁻¹) → 0`
+by induction on `m`. Then `M = H^i(X, ℤ_ℓ(1))` has `M/ℓM` finite; lift generators of `M/ℓM` to
+`x_1, …, x_d ∈ M`, so that `M = Σ ℤ_ℓ x_j + ℓᵐM` for every `m`; for `y ∈ M` the sets of coefficient
+vectors in `(ℤ/ℓᵐ)^d` that represent `y` modulo `ℓᵐM` form an inverse system of nonempty finite
+sets, whose limit is nonempty, and a point of it writes `y` as a `ℤ_ℓ`-combination of the `x_j` by
+separatedness. For `ellAdic_kummer_kernel`, `ker κ` is the image `I` of `lim_n Pic(X)/ℓⁿ`, a
+`ℤ_ℓ`-submodule containing `S`. For `a = (a_n)` in that limit choose `L_n ∈ Pic(X)` representing
+`a_n`; the image of `a` and `c₁(L_n)` agree in `H²(X_ét, μ_(ℓⁿ))`, so by `ellAdic_tower_strict` they
+differ by an element of `ℓⁿ·H²(X, ℤ_ℓ(1))`. So `I` lies in `⋂_n (S + ℓⁿ·H²(X, ℤ_ℓ(1)))`, which is
+`S` by the Krull intersection theorem for the finitely generated module `H²(X, ℤ_ℓ(1))/S` over the
+noetherian local ring `ℤ_ℓ` (Mathlib `Ideal.iInf_pow_smul_eq_bot_of_isLocalRing`). Saturation
+follows, `κ` embedding `H²(X, ℤ_ℓ(1))/S` in the torsion-free `T_ℓ Br′(X)`; the rational statements
+follow by the exactness of `ℚ_ℓ ⊗ −`; and `T_ℓ Br′(X) ≅ H²(X, ℤ_ℓ(1))/S` is finitely generated and
+torsion-free over the principal ideal domain `ℤ_ℓ`, hence free of the stated rank.
+
+*Needs:* §2.11, §2.22; Mathlib `CategoryTheory.Sheaf.H`, `PadicInt`, `Padic`,
+`Ideal.iInf_pow_smul_eq_bot_of_isLocalRing`; Tau Ceti `TauCeti.TateModule`,
+`TauCeti.TateModule.instIsTorsionFreePadicInt`.
+
+**Checks.**
+- The transition maps go down the tower: on `Spec ℝ` with `ℓ = 2`, `H²(Spec ℝ, μ_(2ⁿ)) ≅ Br′(ℝ)[2ⁿ]`
+  is `ℤ/2` for `n ≥ 1`, `Pic` being `0`, and the transition induces multiplication by `2` from
+  `Br′(ℝ)[2ⁿ⁺¹]` to `Br′(ℝ)[2ⁿ]`, which is zero; so `H²(Spec ℝ, ℤ_2(1)) = 0 = T_2 Br′(ℝ)`, and the
+  limit is the group at no level `n ≥ 1`.
+- The inclusion is not a transition map: on `ℙ¹` over an algebraically closed field of
+  characteristic `≠ ℓ`, `μ_ℓ ⊂ μ_(ℓ²)` sends `c₁(O(1))` to `ℓ·c₁(O(1))`, while `ζ ↦ ζ^ℓ` sends
+  `c₁(O(1))` to `c₁(O(1))`. The colimit along the inclusions, `H²(ℙ¹, ℚ_ℓ/ℤ_ℓ(1)) = ℚ_ℓ/ℤ_ℓ`, is a
+  torsion group, where the limit is `ℤ_ℓ`.
+- The finiteness hypothesis of `ellAdic_tower_strict` is needed for finite generation: for
+  `X = Spec ℂ(t)` and `i = 1`, `H¹(X_ét, μ_ℓ) = ℂ(t)^×/ℓ` is infinite, and `lim_n ℂ(t)^×/ℓⁿ`
+  contains a free `ℤ_ℓ`-module of infinite rank, one generator for each `t − a` with `a ∈ ℂ`.
+- Finite generation is needed in `ellAdic_kummer_kernel`: for `X = ⊔_(i∈ℕ) ℙ¹_ℂ`,
+  `Pic(X) = ∏_ℕ ℤ`, `Br′(X) = 0` and `H²(X, ℤ_ℓ(1)) = lim_n Pic(X)/ℓⁿ = ∏_ℕ ℤ_ℓ = ker κ`, while
+  every element of `S` has its coordinates in a finitely generated subgroup of `ℤ_ℓ`, and `ℤ_ℓ` has
+  infinite rank over `ℤ`.
 
 ### Examples
 
@@ -9104,6 +9296,97 @@ p.77). The statement rests on these sources and is not derived here.
   (§2.11's `fppf_kummer_sequence`, the Picard group of a field being zero), and it kills the
   nonzero class with invariants `1/3` at `2`, `−1/3` at `5` and `0` at every other place.
 
+### 4.26 Ideal sheaves monomial along a strict normal crossings support
+
+Let `R` be a local ring with maximal ideal `m`. Elements `x₁, …, xₙ ∈ m` are *part of a regular system of
+parameters* when their classes in `m/m²` are linearly independent over `R/m` (Mathlib's
+`Ideal.toCotangent`). An ideal `𝔞 ⊆ R` is *monomial* when `𝔞 = (x₁^{e₁} ⋯ xₙ^{eₙ})` for some `n ≥ 0`, some
+part `x₁, …, xₙ` of a regular system of parameters and exponents `eᵢ ≥ 1`; for `n = 0` this is `𝔞 = R`.
+For a scheme `Y`, a closed set `D ⊆ Y` and a set `M` of ideal sheaves on `Y`, *`SNC(D, M)`* holds when
+(i) `Y` is regular, (ii) every irreducible component `C` of `D` is regular in its reduced structure, and
+(iii) every `y ∈ Y` has an affine open `V ∋ y` and `t₁, …, t_r ∈ Γ(V)`, `r ≥ 0`, such that `C₁, …, C_r`
+are the distinct irreducible components of `D` through `y` with `I(Cᵢ)(V) = (tᵢ)`, the germs of the `tᵢ`
+at `y` are part of a regular system of parameters of `𝒪_{Y,y}`, `t₁ ⋯ t_r` is a nonzerodivisor of `Γ(V)`
+generating `I(D)(V)`, and every `J ∈ M` has `J(V) = (t₁^{e₁} ⋯ t_r^{e_r})` for some `eᵢ ≥ 0`. Prove:
+
+- (a) for `R` regular local, each `xᵢ` of a part of a regular system of parameters generates a prime
+  ideal, the `xᵢ` are pairwise non-associate, for `n ≥ 1` with every `eᵢ ≥ 1` the minimal primes of
+  `(x₁^{e₁} ⋯ xₙ^{eₙ})` are exactly the `(xᵢ)` and its radical is `(x₁ ⋯ xₙ)`; and if
+  `𝔟·𝔠 = (x₁^{e₁} ⋯ xₙ^{eₙ})` for ideals `𝔟` and `𝔠`, then `𝔟 = (x₁^{f₁} ⋯ xₙ^{fₙ})` with `0 ≤ fᵢ ≤ eᵢ`;
+- (b) `SNC(∅, M)` holds exactly when `Y` is regular and every member of `M` is the unit ideal sheaf; for
+  `Y` regular and Noetherian, `SNC(D, ∅)` holds exactly when `D` is a strict normal crossings support
+  (Tau Ceti's `AlgebraicGeometry.Scheme.IsSNCSupport`), the support of a strict normal crossings divisor
+  of §4.17;
+- (c) if `Y` is integral and regular, `I` is an ideal sheaf whose stalk `I_y` is monomial at every `y`,
+  and `M` is a finite set of ideal sheaves with `I_y = J_y·𝔠` for an ideal `𝔠` of `𝒪_{Y,y}`, for every
+  `y` and every `J ∈ M`, then `SNC(V(I), M)` holds;
+- (d) for `Y` regular and Noetherian, `SNC(D, M)` holds exactly when there is a transverse datum of
+  §4.17 (Tau Ceti's `AlgebraicGeometry.Scheme.SNCData` with
+  `AlgebraicGeometry.Scheme.SNCData.IsTransverse`), with components `E₁, …, E_m`, whose divisor
+  `E₁ ⋯ E_m` has support `D`, such that every `J ∈ M` is a product `E₁^{e₁} ⋯ E_m^{e_m}` with `eᵢ ≥ 0`.
+  For `M = ∅` this is the comparison of (b).
+
+Route. (a): `x₁` generates a prime and `R/(x₁)` is regular (Tau Ceti's
+`TauCeti.IsRegularLocalRing.span_singleton_isPrime_of_notMem_sq` and
+`TauCeti.IsRegularLocalRing.quotient_span_singleton`); the cotangent space of `R/(x₁)` is
+`m/(m² + (x₁))`, so the images of `x₂, …, xₙ` stay independent, and induction makes each `xᵢ` prime;
+`xᵢ = u·xⱼ` with `i ≠ j` would make the classes dependent. `R` is factorial (Tau Ceti's
+`TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid`), so a prime containing the product contains some
+`xᵢ`, and the `(xᵢ)` are pairwise incomparable with intersection `(x₁ ⋯ xₙ)`. For the divisors: if
+`n = 0` then `𝔟 = R`; otherwise `𝔟` is invertible, hence principal in the local domain `R`, generated by
+a divisor of `∏xᵢ^{eᵢ}`, which by unique factorization is a unit times `∏xᵢ^{fᵢ}` with `fᵢ ≤ eᵢ`. (b):
+with `D = ∅`, `r = 0` at every point and the conditions say `J(V) = Γ(V)`. For the comparison, forward:
+the vanishing ideals of the finitely many components of `D` form a datum of Tau Ceti's
+`AlgebraicGeometry.Scheme.SNCData` whose divisor has stalk `(∏tᵢ) = I(D)_y` at `y`, so its support is
+`D`; it is transverse, because a stratum through `y` is cut out by the `tᵢ` of a nonempty subset, and
+iterating `TauCeti.IsRegularLocalRing.quotient_span_singleton` makes the quotient regular of the right
+dimension. Converse: at `y`, Tau Ceti's `exists_stalkIdeal_eq_span` (in the namespace
+`AlgebraicGeometry.Scheme.SNCData.IsTransverse`) gives local equations `fᵢ` of the components through
+`y`, part of a regular system of parameters, whose
+product generates the stalk of the divisor; by (a) the `(fᵢ)` are the distinct minimal primes of the
+stalk of `I(D)`, one for each component through `y`; a component `C` is regular, since `I(C)_z = (f)`
+with `f` a parameter at `z ∈ C`; the finitely many equalities of stalks at `y` hold on an affine `V`,
+which can be shrunk into the one irreducible component of `Y` through `y`, so that `t₁ ⋯ t_r ≠ 0` in the
+domain `Γ(V)`. (c): at `y` write `I_y = (t₁^{e₁} ⋯ t_r^{e_r})`. The irreducible closed subsets of `V(I)`
+through `y` correspond to the primes of `𝒪_{Y,y}` containing `I_y`, and the components to the minimal
+ones, which are the `(tᵢ)` by (a). So the components through `y` are distinct, `I(Cᵢ)_y = (tᵢ)` and
+`I(V(I))_y = (t₁ ⋯ t_r)`. Each `J_y` is a monomial in the `tᵢ` by (a). Each component `C` is regular,
+since at `z ∈ C`, `I(C)_z` is a minimal prime of the monomial `I_z`, generated by a parameter `t` by (a),
+and `𝒪_{Y,z}/(t)` is regular. The equalities spread to an affine `V ∋ y` with `t₁ ⋯ t_r ≠ 0` in the
+domain `Γ(V)`. (d): forward, take the datum of (b) with one component `Eᵢ = I(Dᵢ)` for each irreducible
+component `Dᵢ` of `D`. For `J ∈ M`, the exponent of `tᵢ` in (iii) is the same at every point of `Dᵢ`: it
+is the order of `J` at the generic point of `Dᵢ`, whose local ring is a discrete valuation ring with
+uniformizer `tᵢ` in which the other `tⱼ` are units. So `J` and `∏ Eᵢ^{eᵢ}` have the same stalks at every
+point and are equal (Tau Ceti's `AlgebraicGeometry.Scheme.IdealSheafData.le_iff_forall_stalkIdeal_le`).
+Converse: at `y`, the local equations `fᵢ` of the converse of (b) have `(Eᵢ)_y = (fᵢ)` for the
+components through `y`, the others having unit stalk, so `J_y = (∏ fᵢ^{eᵢ})`; with (i), (ii) and the
+components as in (b), these equalities spread to an affine `V ∋ y`.
+
+*Needs:* §4.17; Tau Ceti `AlgebraicGeometry.Scheme.SNCData`,
+`AlgebraicGeometry.Scheme.SNCData.IsTransverse` (with `exists_stalkIdeal_eq_span` in its namespace),
+`AlgebraicGeometry.Scheme.IsSNCSupport`, `AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal`,
+`AlgebraicGeometry.Scheme.IdealSheafData.le_iff_forall_stalkIdeal_le`,
+`TauCeti.IsRegularLocalRing.span_singleton_isPrime_of_notMem_sq`,
+`TauCeti.IsRegularLocalRing.quotient_span_singleton`,
+`TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid`; Mathlib `IsRegularLocalRing`, `Ideal.toCotangent`,
+`AlgebraicGeometry.Scheme.IdealSheafData`.
+
+**Checks.**
+- `R` is monomial with `n = 0`, while the zero ideal of the domain `R` is not monomial.
+- In `R = k[x, y]_{(x, y)}`, `(y² − x³)` is not monomial, as its irreducible generator lies in `m²`, and
+  `(xy(x + y))` is not monomial, as it has three pairwise non-associate prime factors while a part of a
+  regular system of parameters of the two-dimensional `R` has at most two elements.
+- On `𝔸²_k`, `SNC(V(xy), {(x²y)})` holds, with `t = (x, y)` at the origin and `(x²y) = t₁²t₂`;
+  `SNC(V(xy(x − y)), ∅)` fails at the origin; `SNC(V(x), {(x, y)})` fails at the origin, because `(x, y)`
+  is not principal there; and for `char k ≠ 2`, `SNC(V(y² − x²(x + 1)), ∅)` fails, the node being
+  irreducible and not regular at the origin.
+- In (c) divisibility is needed: with `I = (x)` and `M = {(x, y)}` on `𝔸²`, `(x, y)·𝔠 = (x)` at the
+  origin would make `(x, y)` invertible, hence principal, and `SNC(V(x), {(x, y)})` fails.
+- In (d) the datum needs one component for each irreducible component of `D`: on `𝔸¹_k`, with
+  `D = {0, 1}` and `M = {(x²(x − 1))}`, `SNC(D, M)` holds; the datum with the single component
+  `(x(x − 1))` is transverse with divisor supported on `D`, but `(x²(x − 1))` is no power of
+  `(x(x − 1))`, while the datum with components `(x)` and `(x − 1)` gives `(x)²·(x − 1)`.
+
 ### Examples
 
 `uv = t` (the node and its smoothing), `Spf ℤ_p` and `Spf k[[t]]` against their spectra, the
@@ -10835,6 +11118,10 @@ for §1.1a.
   is 1–99.
 - van Hoften 2024: *Mod p points on Shimura varieties of parahoric level*,
   https://arxiv.org/abs/2010.10496v4.
+- Flicker–Scheiderer–Sujatha 1998: *Grothendieck's theorem on non-abelian H² and local-global
+  principles*, J. AMS 11 (1998), 731–750, https://arxiv.org/abs/math/9803113v1. Section numbers and
+  pages here are those of the arXiv version.
+- Kottwitz 2014: *B(G) for all local and global fields*, https://arxiv.org/abs/1401.5728v1.
 - Poonen 2017: *Rational points on varieties*, GSM 186, AMS.
 - Cadman 2005: *Using stacks to impose tangency conditions on curves*,
   https://arxiv.org/abs/math/0312349v3.

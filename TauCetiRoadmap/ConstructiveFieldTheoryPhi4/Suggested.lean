@@ -611,6 +611,9 @@ structure ReachabilityScheme (d : ℕ) (𝒞 : Set (Measure ℝ)) where
   R : ℕ → ℕ → ℕ
   /-- Every single-site measure lies in the class. -/
   mem : ∀ n, ρ n ∈ 𝒞
+  /-- Every single-site measure of the scheme is a probability measure: the `ρ_n` are single-site
+  measures in the sense of the Conventions, that is, Borel probability measures lying in `𝒞`. -/
+  isProbabilityMeasure_ρ : ∀ n, IsProbabilityMeasure (ρ n)
   /-- The couplings are ferromagnetic. -/
   nonneg : ∀ n, 0 ≤ J n
   /-- The scales are at least one. -/
