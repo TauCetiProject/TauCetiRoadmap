@@ -108,8 +108,8 @@ Prove, for every `λ ∈ (0, 1)`:
 - **refinement operator:** on densities `g ∈ L¹(ℝ)`, the pushforward equation corresponds to the
   transfer/refinement operator `(R_λ g)(x) = (2 λ)⁻¹ (g((x + 1) / λ) + g((x − 1) / λ))` (or on
   `[0, 1]`, `(R_λ^{unit} g)(x) = (2 λ)⁻¹ (g(x / λ) + g((x − (1 − λ)) / λ))`);
-- **exact moments (`bernoulliConv_moments`, which formalizes mean zero, variance, and fourth
-  moment, together with symmetry and kurtosis ratio):**
+- **exact moments (`bernoulliConv_moments` states mean zero, variance, and fourth moment; symmetry
+  and the kurtosis formula are additional targets below):**
   - symmetry: `(bernoulliConv λ).map (fun x ↦ -x) = bernoulliConv λ`, so all odd moments (in
     particular the mean `∫ x, x ∂(bernoulliConv λ) = 0`) vanish;
   - variance: `∫ x, x ^ 2 ∂(bernoulliConv λ) = (1 - λ ^ 2)⁻¹`;
@@ -370,8 +370,9 @@ Peres–Solomyak 1996, §§2–3):
 **Checks.**
 
 - Standard transversality on all `{-1, 0, 1}` series genuinely fails before `2^{-1/2}`: the
-  minimum double zero lies at `α₂ ≈ 0.66848 < 0.7071` (Shmerkin–Solomyak 2006, showing
-  `α₂ ∈ (0.6684755, 0.6684757)`, and `≈ 0.64914` for `[-1, 1]` coefficients), which is why the
+  minimum double zero lies at `α₂ ≈ 0.66848 < 0.7071` (Shmerkin–Solomyak 2006,
+  arXiv:math/0504545v1, Theorem 2.5(i), p. 6, showing `α₂ ∈ (0.6684755, 0.6684757)`, and §6.1,
+  p. 18, comparing `[-1, 1]` coefficients, where the double zero is `≈ 0.64914`), which is why the
   subseries decomposition on `(2^{-2/3}, 2^{-1/2}) ≈ (0.630, 0.707)` is required to bridge
   `[0.649, 2^{-1/2}]`.
 
@@ -412,8 +413,10 @@ Peres–Schlag–Solomyak 2000, §4):
   (`bernoulliConv (2 / 3)` and `bernoulliConvUnit (2 / 3)`): full support `Icc (-3) 3` and
   `Icc 0 1`, continuity (`∀ x, bernoulliConv (2 / 3) {x} = 0`), exact moments `∫ x² dν_{2/3} = 9 / 5`,
   `∫ x⁴ dν_{2/3} = 2349 / 325`, and normalized variance `1 / 20` (immediately implying kurtosis
-  `29 / 13`, normalized mean `1 / 2`, and Jessen–Wintner pure type from §2.1; whether
-  `ν_{2/3} ≪ volume` holds at the individual rational `2 / 3` is an open problem).
+  `29 / 13`, normalized mean `1 / 2`, and Jessen–Wintner pure type from §2.1; absolute continuity of
+  `ν_{2/3}` at the individual rational `2 / 3` has been a long-standing open problem—an unrefereed
+  December 2026 manuscript and Lean 4 formalization by R. Banthia announces an `L²` density, not yet
+  peer-reviewed, and this roadmap stops at the classical theory through Solomyak 1995).
 
 *Needs:* Mathlib `MeasureTheory.MemLp`, `MeasureTheory.Measure.withDensity`,
 `MeasureTheory.lintegral_liminf_le`, `Besicovitch.vitaliFamily`, `VitaliFamily.ae_tendsto_rnDeriv`,
