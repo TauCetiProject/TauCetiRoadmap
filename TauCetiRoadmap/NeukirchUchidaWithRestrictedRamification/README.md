@@ -17,10 +17,20 @@ needed: for `S = ∅`, `G_{ℚ,∅}` and `G_{ℚ(√5),∅}` are both trivial. T
 can have density as small as one likes, and may omit all primes above any finite set of rational
 primes.
 
+Theorem A is the special case of [Shimizu 2022, Cor. 5.2], and so of Thm. 5.1 there, in which `S_i`
+almost contains `cs(M_i/K_i)`: by §2.4 such sets satisfy hypotheses (a) and (b) of Cor. 5.2.
+Shimizu's general theorems are not targets of this roadmap. Their proof needs the decomposition
+groups at the primes of `S_i` to be full and obtains this from [Chenevier–Clozel 2009, Rem. 5.3]
+(Shimizu 2022, Prop. 2.2), an automorphic result that no Tau Ceti roadmap supplies and that cannot
+be cited as an unproved input. Under Theorem A's hypothesis fullness comes instead from
+StableSetsOfPrimes §3.8, and Ivanov's recognition of decomposition groups (Layer 1) replaces the
+route of [Shimizu 2022, Prop. 2.1 and Thm. 2.6] to the local correspondence.
+
 The proof has two halves. The first recovers the decomposition groups of `G_{K,S}` at the primes of
 `S` from the topological group alone. For an odd prime `p`, the `p`-Sylow subgroups of the absolute
 Galois group of an `ℓ`-adic field with `ℓ ≠ p` are non-abelian Demushkin groups of rank `2`,
-"groups of `p`-decomposition type"; Ivanov shows that, when `S` is sharply `p`-stable, the maximal
+"groups of `p`-decomposition type"; Ivanov shows that, when `S` is sharply `p`-stable at every finite
+level (`(⋄_p)` below) and the completions of `K_S` at the primes of `S` contain `μ_p`, the maximal
 such subgroups of `G_{K,S}` that satisfy a divisibility condition are exactly the `p`-Sylow
 subgroups of the decomposition groups at the primes of `S` not above `p`, and that the primes can be
 read off from them. Running this for `p = 3` and `p = 5` recovers every decomposition group at `S`.
@@ -78,7 +88,8 @@ Shimizu's comparison of `ℤ_l`-towers, and Layer 5 assembles Theorem A.
 - **Densities.** As in StableSetsOfPrimes: `δ(T) = d` is Mathlib's `HasDirichletDensity`, and
   `δ_sup`, `δ_inf` are read through Tau Ceti's `IsUpperDirichletDensityBound` and
   `IsLowerDirichletDensityBound`. Shimizu's `δ(T) ≠ 0` means `δ_sup(T) > 0`, that is, `0` is not an
-  upper density bound of `T`. `T ⊂~ T'` means `δ(T ∖ T') = 0`.
+  upper density bound of `T`. `T ⊂~ T'` means `δ(T ∖ T') = 0` (`AlmostSubset` in
+  `Suggested.lean`).
 - **Stability.** Stable, persistent and sharply `p`-stable sets for an algebraic extension `𝓛/K`
   are those of StableSetsOfPrimes Layer 1. For an odd prime `p`, `S` satisfies **`(⋄_p)`** if for
   every finite `L ⊆ K_S` and every `N` with `L ⊆ N ⊆ K_S`, the set `S_L` is sharply `p`-stable for
@@ -177,6 +188,8 @@ Let `p` be odd and `G` of `p`-decomposition type.
 The structure statement and (i)–(v) are proved here from the presentation, and do not depend on
 [Ivanov 2014], which is cited for attribution only.
 
+*Lean:* `IsOfDecompositionType` (the definition) and `isOpen_of_isOfDecompositionType` ((ii)).
+
 *Needs:* ProfiniteProPGroups Layers 7 and 9; ProfiniteCohomology Layer 11; Tau Ceti
 `TauCeti.IsDemushkin`, `TauCeti.demushkinRank`.
 
@@ -212,6 +225,8 @@ Let `κ` be an `ℓ`-adic field and `p ≠ ℓ` an odd prime.
   makes `P → Gal(κ'/κ)` injective. (`G_λ` is normal of index prime to `p` in `G_κ`, so it contains
   every `p`-Sylow subgroup.)
 
+*Lean:* `isOfDecompositionType_of_isProPSylow` ((a)).
+
 *Needs:* §0.2; LocalFieldsRamification (the tame frame); ProfiniteProPGroups Layer 2; Tau Ceti
 `TauCeti.isProP_wildInertiaSubgroup`, `TauCeti.tameQuotientEquiv`, `TauCeti.exists_isProPSylow`.
 
@@ -239,6 +254,8 @@ DecompositionGroupsOfNumberFields §2.3, `p^∞ ∤ (G_κ : G_F)`, and since
 `F = ℚ_p` and `μ_p ⊄ F`, and then `G_F(p)` is free pro-`p` (LocalGaloisGroups Layer 4), against
 `H²(H, 𝔽_p) ≠ 0`.
 
+*Lean:* `not_isOfDecompositionType` (the case `κ' = κ̄`).
+
 *Needs:* §0.2; DecompositionGroupsOfNumberFields §§2.1–2.3; LocalGaloisGroups Layers 1, 2 and 4.
 
 **Check.** `G_{ℚ_p}(p)`, `p` odd, has rank `2` but is free, so it is not of `p`-decomposition type;
@@ -265,7 +282,7 @@ pro-`l` quotient of `l`-decomposition type, and indeed `ℚ_p(μ_l)(l)` is ramif
 
 ## Layer 1: decomposition groups away from `p`
 
-`p` is an odd prime. This layer follows Ivanov 2017, §3.2.
+`p` is an odd prime.
 
 ### 1.1 Distinct primes and normalizers
 
@@ -310,8 +327,10 @@ write `L_U = K_S^U`.
   one `𝔓` over each `w` and one `𝔔` over each `𝔮`, is injective. Proof: a class `β` at a prime `w`
   of `L_U` that dies at every prime of `M` above `w` dies, by DecompositionGroupsOfNumberFields
   §2.1, at each such prime over some `L_V` with `V ⊇ H`, `V` depending on the prime; it then dies on
-  an open neighbourhood in the profinite space of primes of `M` above `w`
-  (ArithmeticGaloisDuality §R02.7.1), and by compactness one `V` serves all of them.
+  an open neighbourhood in the space of primes of `M` above `w`, and by compactness one `V` serves
+  all of them. `M` need not be Galois over `L_U`: this space is the quotient by the closed subgroup
+  `H` of the profinite space of primes of `K_S` above `w` (ArithmeticGaloisDuality §R02.7.1 for the
+  Galois extension `K_S/L_U`), hence compact, and its open sets are the images of open sets.
 - (iii) Hence, if `colim_{U ⊇ H} Ш²(K_S/L_U; ℤ/p) = 0`, restriction gives an injection
   `H²(H, ℤ/p) ↪ ∏_{𝔮 ∈ S(M)} H²(D_𝔔(K_S/M), ℤ/p)`, with `Ш²` as in StableSetsOfPrimes.
 
@@ -413,6 +432,8 @@ Let `M/K` be finite Galois with `cs(M/K) ⊂~ S`.
   `σ_* : S₁(K_{1,S₁}) → S₂(K_{2,S₂})` with `σ(D_𝔓) = D_{σ_*𝔓}`, equivariant for `σ`. Every
   decomposition group involved is full.
 
+*Lean:* `existsUnique_equiv_map_stabilizer` (the recovery), with `PrimesOver K S` for `S(K_S)`.
+
 *Needs:* §§0.1, 1.1, 1.4; StableSetsOfPrimes §§1.3, 1.5.
 
 **Check.** `S` all primes of `K`, `M = K`: `σ_*` is the bijection of DecompositionGroupsOfNumberFields
@@ -428,12 +449,16 @@ The **local correspondence** between `T₁` and `T₂` holds for `σ` if distinc
 `σ_* : T₁(K_{1,S₁}) → T₂(K_{2,S₂})` with `σ(D_𝔓) = D_{σ_*𝔓}`. Then `σ_*` is `σ`-equivariant, and for
 open `U₁` with `U₂ = σ(U₁)` it descends to a bijection `σ_{*,L₁} : T₁(L₁) → T₂(L₂)`, since two primes
 of `K_{1,S₁}` lie over the same prime of `L₁` exactly when their decomposition groups are conjugate
-by `U₁`; the restriction `σ|_{U₁}` satisfies the local correspondence between `T₁(L₁)` and `T₂(L₂)`,
-because `D_𝔓(K_S/L) = D_𝔓 ∩ U` [Shimizu 2022, Rem. 2.7]. It is **good** if `σ_{*,K₁}` preserves
+by `U₁`; and `σ(D_𝔓(K_{1,S₁}/L₁)) = D_{σ_*𝔓}(K_{2,S₂}/L₂)`, because `D_𝔓(K_S/L) = D_𝔓 ∩ U`. If
+moreover distinct primes of `T_i(K_{i,S_i})` have distinct decomposition groups in `U_i`, then
+`σ|_{U₁}` satisfies the local correspondence between `T₁(L₁)` and `T₂(L₂)`. This holds for every
+open `U_i` when `S_i` satisfies `(⋄_p)` for some odd `p`: `D_𝔓 ∩ U_i` is open in `D_𝔓`, so by §1.1
+it is not contained in `D_𝔔` for `𝔔 ≠ 𝔓` in `S_i(K_{i,S_i})`. [Shimizu 2022, Rem. 2.7] states the restriction under the hypotheses of its
+Thm. 2.6, using Ivanov 2014, Prop. 2.4. It is **good** if `σ_{*,K₁}` preserves
 residue characteristics and residue degrees, and **good at every level** if every `σ_{*,L₁}` is
 good.
 
-*Needs:* §0.1.
+*Needs:* §§0.1, 1.1.
 
 **Check.** For `K₁ = K₂ = K`, `S₁ = S₂` and `σ` conjugation by `g ∈ G_{K,S}`, `σ_*𝔓 = g𝔓` and
 `σ_{*,K}` is the identity.
@@ -465,7 +490,8 @@ to a bijection `P_{T₁}(K₁) → P_{T₂}(K₂)` preserving local degrees, and
 `P_{T₁} ∩ cs(K₁/ℚ) = P_{T₂} ∩ cs(K₂/ℚ)`. Proof: for `ℓ ∈ P_{T₁}`, §2.2 gives
 `[K₁ : ℚ] = Σ_{w | ℓ} [K_{1,w} : ℚ_ℓ] = Σ_{w' ∈ T₂, w' | ℓ} [K_{2,w'} : ℚ_ℓ] ≤ [K₂ : ℚ]`
 (Mathlib `Ideal.sum_ramification_inertia_eq_finrank`), symmetrically with `ℓ' ∈ P_{T₂}`, and equality
-forces every prime of `K₂` above `ℓ` into `T₂`. The same holds for `σ|_{U₁}` and `(L₁, L₂)`, since
+forces every prime of `K₂` above `ℓ` into `T₂`. The same holds for `σ|_{U₁}` and `(L₁, L₂)` whenever
+`σ|_{U₁}` satisfies the local correspondence between `T₁(L₁)` and `T₂(L₂)` (§2.1), since
 `P_{T_i(L_i)} = P_{T_i}`.
 
 *Needs:* §§2.1–2.2; Mathlib `Ideal.sum_ramification_inertia_eq_finrank`.
@@ -481,7 +507,10 @@ Let `M/K` be finite Galois with `cs(M/K) ⊂~ S`, and `M̃` the Galois closure o
 these `ℓ` is bounded by that over `cs(M/K) ∖ S`, which has density `0`. Hence `P_S` is infinite,
 `δ_inf(P_S ∩ cs(K/ℚ)) ≥ 1/[M̃ : ℚ] > 0` since `cs(M̃/ℚ) ⊆ cs(K/ℚ)`. Since `P_{S_L} = P_S` for every
 finite `L ⊆ K_S`, `P_{S_L}` is infinite too. These are conditions (a) and (b) of
-[Shimizu 2022, Thm. 5.1].
+[Shimizu 2022, Thm. 5.1]. For two such sets `S₁`, `S₂` of primes of `K₁`, `K₂`, with Galois closures
+`M̃₁`, `M̃₂` in one `ℚ̄`, `P_{S₁} ∩ P_{S₂}` almost contains `cs(M̃₁M̃₂/ℚ)`, of density
+`1/[M̃₁M̃₂ : ℚ] > 0`, so it is nonempty; with the bound above for both `i`, these are conditions (a)
+and (b) of [Shimizu 2022, Cor. 5.2].
 
 *Needs:* StableSetsOfPrimes §0.1; Tau Ceti `NumberField.Chebotarev.hasDirichletDensity_splitCompletely`,
 `TauCeti.hasDirichletDensity_higherDegreePrimes`.
@@ -556,8 +585,9 @@ All fields in this layer lie in `ℚ̄` (Conventions).
 (a) the local correspondence between `T₁` and `T₂` holds for `σ` with full decomposition groups,
 so that it is good at every level (§2.2); (b) `L ⊇ K₁K₂` is finite Galois over `ℚ` with
 `δ_sup(T_i(L)) > 0` for one `i`. Then for every `l ∈ P_{S₁} ∩ P_{S₂}` there is `τ ∈ Gal(L/ℚ)` with
-`σ_{K₁} ∘ π_{L/K₁} = (τ|_{K₂}) ∘ π_{L/τ(K₂)}` on `Γ_{L,l}`, where `τ|_{K₂}` denotes the induced
-isomorphism `Γ_{τ(K₂),l} → Γ_{K₂,l}`.
+`σ_{K₁} ∘ π_{L/K₁} = (τ|_{K₂}) ∘ π_{L/τ(K₂)}` on `Γ_{L,l}`, where `τ|_{K₂} : Γ_{τ(K₂),l} → Γ_{K₂,l}`
+is induced by `g ↦ τ̃⁻¹ g τ̃` for a lift `τ̃ ∈ G_ℚ` of `τ`; it sends the Frobenius at a prime `𝔮` of
+`τ(K₂)` to that at `τ⁻¹𝔮`.
 
 Proof. Otherwise each `φ_τ = σ_{K₁} ∘ π_{L/K₁} − (τ|_{K₂}) ∘ π_{L/τ(K₂)}` has kernel of rank
 `< r_l(L)`, so `C = ⋃_τ ker φ_τ` is a closed, Haar-null subset of the abelian `Γ_{L,l}`. By the
@@ -565,14 +595,20 @@ Haar-measure Chebotarev theorem for `G_L ↠ Γ_{L,l}`, unramified outside `l`
 (ArithmeticGaloisRepresentations §5.9), the primes with Frobenius in `C` have upper density `0`, so
 some prime of `T_i(L)` of degree one over `ℚ` and not over `l` has `Frob ∉ C`. Writing `w_i` for the
 primes below it in `K_i` (by symmetry `i = 1`), `σ_{*,K₁}(w₁)` lies over the same rational prime,
-so equals `(τ'w)|_{K₂}` for some `τ'`; by §§2.2 and 3.1 `σ_{K₁}(Frob_{w₁}) = Frob_{σ_*w₁}`, which
-puts `Frob_w` in `ker φ_{τ'}`.
+so equals `(τ'⁻¹w)|_{K₂}` for some `τ' ∈ Gal(L/ℚ)`; by §§2.2 and 3.1
+`σ_{K₁}(Frob_{w₁}) = Frob_{σ_*w₁}`, which is the image of `Frob_w` under `(τ'|_{K₂}) ∘ π_{L/τ'(K₂)}`
+and so puts `Frob_w` in `ker φ_{τ'}`.
 
 *Needs:* §§2.2, 3.1, 3.3; ArithmeticGaloisRepresentations §5.9; Tau Ceti
 `TauCeti.hasDirichletDensity_higherDegreePrimes`.
 
-**Check.** `K₁ = K₂ = ℚ`, `σ` the identity: `τ = 1` works, and `π_{L/ℚ}` is the norm map
-`Γ_{L,l} → Γ_{ℚ,l}`.
+**Checks.**
+
+- `K₁ = K₂ = ℚ`, `σ` the identity: `τ = 1` works, and `π_{L/ℚ}` is the norm map
+  `Γ_{L,l} → Γ_{ℚ,l}`.
+- `K₁ = K₂ = L = ℚ(i)`, `S` all primes, `σ` conjugation by a lift `c̃` of complex conjugation `c`:
+  `σ_*` sends the prime over `2 + i` to the prime over `2 − i`, and `τ = c` works. `τ = 1` does not,
+  since `σ_{K₁}` acts on `Γ_{ℚ(i),l} ≅ ℤ_l²` by `−1` on the anticyclotomic quotient.
 
 ### 4.2 Equal `ℤ_l`-towers force equal fields
 
@@ -627,7 +663,9 @@ Proof, following [Shimizu 2022, proof of Thm. 5.1]. Let `σ` be the isomorphism.
    `L₂`, `L₂'`, `M₂` correspond under `σ`. Then `L₁ ∩ L₁' = K₁`, that is, the open subgroups fixing
    `L₁` and `L₁'` generate `G_{K₁,S₁}` topologically, hence `L₂ ∩ L₂' = K₂`; and `L₁`, `L₁'` are
    totally imaginary.
-3. By §2.3 for `σ|_{Gal(K_{1,S₁}/M₁)}`, `P_{S₁} ∩ cs(M₁/ℚ) = P_{S₂} ∩ cs(M₂/ℚ)`. With
+3. By §2.1, with `(⋄_3)` from §1.5, `σ|_{Gal(K_{1,S₁}/M₁)}` satisfies the local
+   correspondence between `S₁(M₁)` and `S₂(M₂)`, with full decomposition groups. By §2.3 for it,
+   `P_{S₁} ∩ cs(M₁/ℚ) = P_{S₂} ∩ cs(M₂/ℚ)`. With
    `M = M̃₁M̃₂`, Galois over `ℚ`, `P_{S₁} ∩ cs(M/ℚ) = P_{S₁} ∩ cs(M₁/ℚ)`, which has positive upper
    density, so `δ_sup(P_{S₁}(M)) > 0` by StableSetsOfPrimes §0.3.
 4. §4.1 for `σ|_{Gal(K_{1,S₁}/M₁)}` with `T_i = P_{S_i}(M_i)` and `L = M` gives `τ ∈ Gal(M/ℚ)`, and
@@ -636,7 +674,9 @@ Proof, following [Shimizu 2022, proof of Thm. 5.1]. Let `σ` be the isomorphism.
    then `L₁^{(∞,l)} M = M τ(L₂)^{(∞,l)}`, and `L₁ = τ(L₂)` since `L₁` has a complex place.
    Likewise `L₁' = τ(L₂')`, so `K₁ = L₁ ∩ L₁' = τ(L₂ ∩ L₂') = τ(K₂)`.
 
-*Needs:* §§1.5, 2.2–2.4, 3.1, 4.1–4.3; StableSetsOfPrimes §0.3.
+*Lean:* `nonempty_ringEquiv_of_continuousMulEquiv`.
+
+*Needs:* §§1.5, 2.1–2.4, 3.1, 4.1–4.3; StableSetsOfPrimes §0.3.
 
 **Checks.**
 
@@ -691,9 +731,12 @@ It does not own:
 - **The maximal multiple `ℤ_l`-extension and the Leopoldt defect**: IntegralIwasawaTheory §§2.2, 2.7a.
 - **Demushkin groups, Sylow theory and their classification**: ProfiniteProPGroups and Tau Ceti's
   `TauCeti.IsDemushkin`, `TauCeti.IsProPSylow`.
-- **Results resting on Chenevier–Clozel**: [Shimizu 2022, Thms. 5.1, 5.5, 5.7, 5.8, Cor. 5.2] in their
-  stated generality and the results of [Ivanov 2014] that use [Chenevier–Clozel 2009, Thm. 5.1,
-  Rem. 5.3]. No Tau Ceti roadmap supplies that theorem; it is outside this roadmap.
+- **Results resting on Chenevier–Clozel**: [Shimizu 2022, Thm. 5.1 and Cor. 5.2] in their stated
+  generality, of which Theorem A is the case `cs(M_i/K_i) ⊂~ S_i` (Summary, §2.4); [Shimizu 2022,
+  Thms. 5.5, 5.7, 5.8]; and the results of [Ivanov 2014] that use [Chenevier–Clozel 2009, Thm. 5.1,
+  Rem. 5.3]. Their proofs take the fullness of decomposition groups from [Chenevier–Clozel 2009,
+  Rem. 5.3], through [Shimizu 2022, Prop. 2.2]. No Tau Ceti roadmap supplies that theorem and it
+  cannot be cited as an unproved input, so these results are outside this roadmap.
 - **Shimizu's recovery of the cyclotomic character** [Shimizu 2022, §1], the anabelian theorem for
   `Spec 𝓞_{K,S}` with `S` stable of small density [Ivanov 2017, Thm. 4.1] together with Prop. 3.9 and
   Lemma 3.10 there, the functorial form of Theorem A [Shimizu 2023], the pro-`𝒞` theorems
@@ -766,11 +809,12 @@ No formalization of `G_{K,S}` for infinite `S` beyond Tau Ceti's definition is k
 `adamtopaz/NeukirchUchida` proves the case `S` = all primes by another route and contains no
 restricted-ramification material.
 
-The statements of [Ivanov 2014] used here, Lemma 2.2, Lemma 3.2 and Lemma 3.9 and §3.4, are known
-to this roadmap only as quoted and used in [Ivanov 2017] (Def. 3.1 and the proofs of Lemmas 3.3–3.4,
-Thm. 3.5, Cor. 3.6) and in [Shimizu 2023+] (Def. 2.2, proofs of Prop. 2.10, Lemma 2.14). They are
-not cited as inputs: §0.2 proves the structure lemma from the presentation, §0.4 gives a proof of
-Lemma 3.3, and §1.4(b) proves the same-fibre criterion by Sylow conjugacy.
+The statements of [Ivanov 2014] mentioned here, Lemma 2.2, Prop. 2.4, Lemma 3.2, Lemma 3.9 and
+§3.4, are known to this roadmap only as quoted and used in [Ivanov 2017] (Def. 3.1 and the proofs of
+Lemmas 3.3–3.4, Thm. 3.5, Cor. 3.6), [Shimizu 2022] (Rem. 2.7) and [Shimizu 2023+] (Def. 2.2,
+proofs of Prop. 2.10, Lemma 2.14). They are not cited as inputs: §0.2 proves the structure lemma from
+the presentation, §0.4 gives a proof of Lemma 3.3, §1.4(b) proves the same-fibre criterion by Sylow
+conjugacy, and §2.1 obtains distinct decomposition groups at every level from §1.1.
 
 ## References
 
@@ -780,15 +824,16 @@ Lemma 3.3, and §1.4(b) proves the same-fibre criterion by Sylow conjugacy.
   **17** (2017), no. 3, 371–383 — Def. 2.1, Thm. 2.2, Prop. 2.3, §3 (Def. 3.1, Lemmas 3.2–3.4,
   Thm. 3.5, Cor. 3.6, Rem. 3.7, Def. 3.8, Rem. 3.11).
 - [Ivanov 2014] A. Ivanov, *On some anabelian properties of arithmetic curves*, Manuscripta Math.
-  **144** (2014), 545–564 — Def. 2.1, Lemma 2.2, Lemma 3.2, Lemma 3.9, §3.4. **Not read**: known
-  only as quoted in [Ivanov 2017, §3.1, proofs of Lemmas 3.3–3.4, Thm. 3.5 and Cor. 3.6] and
-  [Shimizu 2023+, Def. 2.2, proofs of Prop. 2.10 and Lemma 2.14]; unverified.
+  **144** (2014), 545–564 — Def. 2.1, Lemma 2.2, Prop. 2.4, Lemma 3.2, Lemma 3.9, §3.4. **Not
+  read**: known only as quoted in [Ivanov 2017, §3.1, proofs of Lemmas 3.3–3.4, Thm. 3.5 and
+  Cor. 3.6], [Shimizu 2022, Rem. 2.7] and [Shimizu 2023+, Def. 2.2, proofs of Prop. 2.10 and
+  Lemma 2.14]; unverified.
 - [Ivanov 2013] A. Ivanov, *Arithmetic and anabelian theorems for stable sets in number fields*,
   Ph.D. thesis, Universität Heidelberg, 2013 — Lemma 2.13, cited by [Shimizu 2023+]. **Not read.**
 - [Shimizu 2022] R. Shimizu, *The Neukirch–Uchida theorem with restricted ramification*, J. reine
-  angew. Math. **785** (2022), 187–217 — Notation, Lemmas 2.3–2.4, Def. 2.5, Thm. 2.6, Rem. 2.7,
-  Prop. 2.8, §3 (Lemmas 3.1–3.2, Prop. 3.3, Lemma 3.4, Props. 3.5–3.6), Lemma 4.1, Lemma 4.2,
-  Prop. 4.3, Thm. 5.1 and its proof.
+  angew. Math. **785** (2022), 187–217 — Notation, Props. 2.1–2.2, Lemmas 2.3–2.4, Def. 2.5,
+  Thm. 2.6, Rem. 2.7, Prop. 2.8, §3 (Lemmas 3.1–3.2, Prop. 3.3, Lemma 3.4, Props. 3.5–3.6),
+  Lemma 4.1, Lemma 4.2, Prop. 4.3, Thm. 5.1 and its proof, Cor. 5.2.
 - [Shimizu 2023+] R. Shimizu, *The pro-`𝒞` anabelian geometry of number fields*, arXiv:2303.02931v1
   — Def. 2.2, Lemma 2.3, proofs of Prop. 2.10, Thm. 2.11 and Lemma 2.14.
 - [Shimizu 2023] R. Shimizu, *Isomorphisms of Galois groups of number fields with restricted

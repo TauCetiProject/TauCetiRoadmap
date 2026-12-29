@@ -119,17 +119,17 @@ abbrev PrimesOver (K : Type*) [Field K] [NumberField K] (S : Set (HeightOneSpect
 variable {K₁ K₂ : Type*} [Field K₁] [NumberField K₁] [Field K₂] [NumberField K₂]
   {S₁ : Set (HeightOneSpectrum (𝓞 K₁))} {S₂ : Set (HeightOneSpectrum (𝓞 K₂))}
   (M₁ : IntermediateField K₁ (AlgebraicClosure K₁)) [FiniteDimensional K₁ M₁] [IsGalois K₁ M₁]
+  [NumberField M₁]
   (M₂ : IntermediateField K₂ (AlgebraicClosure K₂)) [FiniteDimensional K₂ M₂] [IsGalois K₂ M₂]
+  [NumberField M₂]
 
 /-- **§1.5, recovery of the decomposition groups.** If `S_i` almost contains the primes completely
 split in a finite Galois `M_i/K_i`, an isomorphism `G_{K₁,S₁} ≃ₜ* G_{K₂,S₂}` carries the
 decomposition groups at the primes of `K_{1,S₁}` above `S₁` onto those at the primes of `K_{2,S₂}`
 above `S₂`, through a unique bijection of primes. -/
 theorem existsUnique_equiv_map_stabilizer
-    (h₁ : letI := NumberField.of_module_finite K₁ M₁
-      AlmostSubset (Chebotarev.frobeniusPrimeSet K₁ M₁ 1) S₁)
-    (h₂ : letI := NumberField.of_module_finite K₂ M₂
-      AlmostSubset (Chebotarev.frobeniusPrimeSet K₂ M₂ 1) S₂)
+    (h₁ : AlmostSubset (Chebotarev.frobeniusPrimeSet K₁ M₁ 1) S₁)
+    (h₂ : AlmostSubset (Chebotarev.frobeniusPrimeSet K₂ M₂ 1) S₂)
     (σ : galoisGroupS K₁ (AlgebraicClosure K₁) S₁ ≃ₜ* galoisGroupS K₂ (AlgebraicClosure K₂) S₂) :
     ∃! e : PrimesOver K₁ S₁ ≃ PrimesOver K₂ S₂,
       ∀ 𝔓, (MulAction.stabilizer (galoisGroupS K₁ (AlgebraicClosure K₁) S₁) 𝔓.1).map
@@ -141,10 +141,8 @@ theorem existsUnique_equiv_map_stabilizer
 `M_i/K_i` for `i = 1, 2`, and `G_{K₁,S₁}` and `G_{K₂,S₂}` are isomorphic as topological groups,
 then `K₁` and `K₂` are isomorphic. -/
 theorem nonempty_ringEquiv_of_continuousMulEquiv
-    (h₁ : letI := NumberField.of_module_finite K₁ M₁
-      AlmostSubset (Chebotarev.frobeniusPrimeSet K₁ M₁ 1) S₁)
-    (h₂ : letI := NumberField.of_module_finite K₂ M₂
-      AlmostSubset (Chebotarev.frobeniusPrimeSet K₂ M₂ 1) S₂)
+    (h₁ : AlmostSubset (Chebotarev.frobeniusPrimeSet K₁ M₁ 1) S₁)
+    (h₂ : AlmostSubset (Chebotarev.frobeniusPrimeSet K₂ M₂ 1) S₂)
     (σ : galoisGroupS K₁ (AlgebraicClosure K₁) S₁ ≃ₜ* galoisGroupS K₂ (AlgebraicClosure K₂) S₂) :
     Nonempty (K₁ ≃+* K₂) :=
   sorry
