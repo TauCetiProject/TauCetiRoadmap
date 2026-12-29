@@ -932,7 +932,7 @@ unit section. For an ideal `𝔦` of `R` let `G_𝔦 ⊂ G(R)` be the normal sub
 - (i) reduction `G(R) → G(R/w^j)` is onto for every `j ≥ 1`;
 - (ii) the `G_j` decrease and meet in the unit, and every sequence `(x_n)_(n ≥ 1)` in `G(R)` with
   `x_n⁻¹·x_(n+1) ∈ G_n` for all `n` has some `x ∈ G(R)` with `x_n⁻¹·x ∈ G_n` for all `n`; this clause
-  holds for every separated group scheme over a local ring complete for a nonunit `w`, smooth or not;
+  holds for every group scheme over a local ring complete for a nonunit `w`, smooth or not;
 - (iii) for `1 ≤ i ≤ j` there is an isomorphism of groups
   `G_j/G_(j+i) ≅ Lie(G) ⊗_R (w^j R)/(w^(j+i) R)`; when `R` is a discrete valuation ring with uniformiser
   `w` and residue field `k`, `G_j/G_(j+1) ≅ Lie(G_k) ⊗_k (w^j R)/(w^(j+1) R)`; and, for any local ring
@@ -953,10 +953,10 @@ of the image of its closed point (Mathlib's `AlgebraicGeometry.SpecToEquivOfLoca
 `R`-algebra map out of the smooth, hence formally smooth, `R`-algebra `B`, and Mathlib's
 `Algebra.FormallySmooth.exists_mkₐ_comp_eq_of_isAdicComplete` lifts it to `R`. (ii): the points of a
 compatible sequence have one closed point and factor through one affine open `Spec B` around it; their
-`R`-algebra maps `B → R/w^n` are compatible and glue to `B → R` because `R` is `w`-adically complete,
-and separatedness makes the glued point independent of the open; the intersection of the `G_j` is the
-unit because `R` is `w`-adically Hausdorff and a point of the separated `G` is determined by its images
-modulo every `w^n` on such an open. (iii): let `𝔦_e` be the ideal of the unit section in the local ring
+`R`-algebra maps `B → R/w^n` are compatible and glue to `B → R` because `R` is `w`-adically complete;
+the intersection of the `G_j` is the unit because a point in every `G_j` factors with the unit through
+one affine open `Spec B`, where their maps `B → R` agree modulo every `w^n`, hence agree, `R` being
+`w`-adically Hausdorff. (iii): let `𝔦_e` be the ideal of the unit section in the local ring
 `O_(G,e)` of `G` at the unit of the closed fibre, so that `O_(G,e) = R·1 + 𝔦_e`. The conormal sequence
 of `R → O_(G,e) → R`, split because `R` is formally smooth over itself (Mathlib's
 `KaehlerDifferential.exact_kerCotangentToTensor_mapBaseChange` and
