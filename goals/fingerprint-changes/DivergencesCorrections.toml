@@ -1,0 +1,167 @@
+[[section]]
+key = "FDivergencesAndStatisticalInformation.2.8"
+from_fp = "5a4adb344020"
+to_fp = "c406ea805f3f"
+fp_rule = 1
+kind = "editorial"
+note = "The route writes the divergence of the two-point laws exactly; the theorem is unchanged."
+
+[[section]]
+key = "FDivergencesAndStatisticalInformation.3.3"
+from_fp = "cdcaeedb7298"
+to_fp = "c50d2674ddf5"
+fp_rule = 1
+kind = "editorial"
+note = "The route says that data processing is a check of the definition; the targets are unchanged."
+
+[[section]]
+key = "FDivergencesAndStatisticalInformation.3.3.4"
+from_fp = "9c17a3cfc995"
+to_fp = "f33529f6cc2b"
+fp_rule = 1
+kind = "editorial"
+note = "The route says that data processing is a check of the definition; the target is unchanged."
+
+[[section]]
+key = "FDivergencesAndStatisticalInformation.5.2"
+from_fp = "a83ca7de0ba6"
+to_fp = "4e33aeb6d4ff"
+fp_rule = 1
+kind = "editorial"
+note = "A Check writes hellingerDiv in full, where the letter H is the Hellinger integral; the targets are unchanged."
+
+[[section]]
+key = "FDivergencesAndStatisticalInformation.5.7"
+from_fp = "cceb0a78fb1b"
+to_fp = "bfc2522ea3ea"
+fp_rule = 1
+kind = "editorial"
+note = "The citation of Chernoff's formula gives the theorem of van Erven–Harremoës and its hypotheses, the route covers a supremum that is not attained, and a Check gives an example of it; the targets are unchanged."
+
+[[section]]
+key = "FDivergencesAndStatisticalInformation.5.7.2"
+from_fp = "ef7ffa164e5b"
+to_fp = "86e3f6d4916d"
+fp_rule = 1
+kind = "editorial"
+note = "The citation gives the theorem of van Erven–Harremoës and its hypotheses; the target is unchanged."
+
+[[section]]
+key = "FDivergencesAndStatisticalInformation.6.2"
+from_fp = "f7855fec6453"
+to_fp = "34730febc379"
+fp_rule = 1
+kind = "editorial"
+note = "The infimum formula of target 2 repeats the hypothesis of the section, that the two measures are probability measures."
+
+[[section]]
+key = "FDivergencesAndStatisticalInformation.6.2.2"
+from_fp = "dcf77b40a51e"
+to_fp = "e4dedc06ec74"
+fp_rule = 1
+kind = "editorial"
+note = "The infimum formula repeats the hypothesis of the section, that the two measures are probability measures."
+
+[[section]]
+key = "FDivergencesAndStatisticalInformation.6.3"
+from_fp = "74df8cc13d5c"
+to_fp = "96906bcd5247"
+fp_rule = 1
+kind = "editorial"
+note = "Target 3 names the Kullback–Leibler function, the only one for which its values hold; a Check gives a counterexample for another function."
+
+[[section]]
+key = "FDivergencesAndStatisticalInformation.6.3.3"
+from_fp = "752ae3d9b17d"
+to_fp = "3999035d49db"
+fp_rule = 1
+kind = "editorial"
+note = "The target names the Kullback–Leibler function, the only one for which its values hold."
+
+[[section]]
+key = "RenyiDivergenceAndPrivacy.1.2"
+from_fp = "d02a8ba271b5"
+to_fp = "d9f650bc43c2"
+fp_rule = 1
+kind = "editorial"
+note = "The values at the orders 0 and 1 are described as checks of the definition, and a citation covers the order 1; the definition and the targets are unchanged."
+
+[[section]]
+key = "RenyiDivergenceAndPrivacy.1.3"
+from_fp = "28a8b00abd39"
+to_fp = "806ba37be81a"
+fp_rule = 1
+kind = "editorial"
+note = "The citation of Theorem 24 has the range of orders of the source, 0 included."
+
+[[section]]
+key = "RenyiDivergenceAndPrivacy.1.4"
+from_fp = "850951d848cc"
+to_fp = "b3b620236c73"
+fp_rule = 1
+kind = "editorial"
+note = "The Needs line names the Tau Ceti lemma for the order 1."
+
+[[section]]
+key = "RenyiDivergenceAndPrivacy.2.2"
+from_fp = "e84f974883fc"
+to_fp = "7d85c8fe576b"
+fp_rule = 1
+kind = "editorial"
+note = "The Needs line names Hölder's inequality, used from the order 0."
+
+[[section]]
+key = "RenyiDivergenceAndPrivacy.3.1"
+from_fp = "3c185af02da9"
+to_fp = "bf1f7dd9eabd"
+fp_rule = 1
+kind = "editorial"
+note = "The citation gives the theorem of the source for all orders, and the Needs line names the lemma for the order 1."
+
+[[section]]
+key = "RenyiDivergenceAndPrivacy.3.3"
+from_fp = "316c1ad54aae"
+to_fp = "14cfa5cb5d76"
+fp_rule = 1
+kind = "editorial"
+note = "The Needs line names the chain rules used at the order 1."
+
+[[section]]
+key = "RenyiDivergenceAndPrivacy.4.1"
+from_fp = "1bd174b4b886"
+to_fp = "454799c12bc4"
+fp_rule = 1
+kind = "strengthened"
+note = "The two bounds are for every set, measurable or not."
+
+[[section]]
+key = "RenyiDivergenceAndPrivacy.4.2"
+from_fp = "0ab31c7a5106"
+to_fp = "687537165688"
+fp_rule = 1
+kind = "strengthened"
+note = "The conversion is for every set, measurable or not."
+
+[[section]]
+key = "RenyiDivergenceAndPrivacy.4.3"
+from_fp = "0e27bd8da5e2"
+to_fp = "a4377cb4c1ec"
+fp_rule = 1
+kind = "strengthened"
+note = "Adaptive composition is for every order at least 0, and the composition of k mechanisms states its countability condition."
+
+[[section]]
+key = "RenyiDivergenceAndPrivacy.4.4"
+from_fp = "10d114d0b021"
+to_fp = "089f433c92ac"
+fp_rule = 1
+kind = "strengthened"
+note = "The Gaussian mechanism is for every order at least 0."
+
+[[section]]
+key = "FDivergencesAndStatisticalInformation.5.7.4"
+from_fp = "3f0c583a4994"
+to_fp = "b9e5b80bba35"
+fp_rule = 1
+kind = "editorial"
+note = "The route of target 2, which follows this target in the text, covers a supremum that is not attained; this target is unchanged."

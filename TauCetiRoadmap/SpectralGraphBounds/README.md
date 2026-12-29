@@ -521,7 +521,7 @@ Already in the libraries and therefore not targets:
   entries of powers of the adjacency matrix (`SimpleGraph.adjMatrix_pow_apply_eq_card_walk`),
   Gershgorin's theorem (`eigenvalue_mem_ball`), and the sorted eigenvalues of Hermitian matrices.
 - Tau Ceti's Courant–Fischer min–max theorem, Weyl's inequalities and Loewner monotonicity
-  (`TauCeti/Analysis/InnerProductSpace/CourantFischer.lean`), rank interlacing
+  (`TauCeti/Analysis/InnerProductSpace/CourantFischer/Basic.lean`), rank interlacing
   (`Matrix.IsHermitian.eigenvalues₀_le_of_rank_sub_le`), and the Perron–Frobenius theorem for
   nonnegative, positive and irreducible matrices (`TauCeti/LinearAlgebra/Matrix/PerronFrobenius/`).
   The bounds of 1.2 and 1.3 are proved above from Rayleigh quotients and Gershgorin's theorem.
@@ -614,7 +614,7 @@ sensitivity theorem; and every procedure for computing eigenvalues.
 
 ### From Tau Ceti
 
-- `TauCeti/Analysis/InnerProductSpace/CourantFischer.lean`:
+- `TauCeti/Analysis/InnerProductSpace/CourantFischer/Basic.lean`:
   `LinearMap.IsSymmetric.re_inner_apply_self_eq_sum_eigenvalues_mul_sq` (for a symmetric operator
   on a space of dimension `n`, `re ⟪T x, x⟫` is the sum of the sorted eigenvalues times the squared
   coordinates of `x` in the eigenbasis);
