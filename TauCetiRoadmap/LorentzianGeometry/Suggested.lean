@@ -445,7 +445,7 @@ smooth Lorentzian metric (SemiRiemannianFoundations §2.5). -/
 def ricci [T2Space M] (hk : ∞ ≤ k) (x : M) :
     TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ :=
   letI := (g.val.toSmoothMetric hk).isLeviCivitaConnection_leviCivitaConnection
-    |>.contMDiffCovariantDerivative le_rfl
+    |>.contMDiffCovariantDerivative le_rfl (by simp)
   (g.val.toSmoothMetric hk).leviCivitaConnection.ricciTensor x
 
 variable (g) in

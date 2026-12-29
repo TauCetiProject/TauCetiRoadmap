@@ -89,7 +89,7 @@ spectral norm. -/
 theorem spectralRadius_map_le_l2OpNorm {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) :
     spectralRadius ℂ (A.map (algebraMap ℝ ℂ)) ≤ ‖A‖₊ := by
   have h := spectralRadius_le_eNorm (𝕜 := ℂ) (A.map (algebraMap ℝ ℂ))
-  have h2 : ‖A.map (algebraMap ℝ ℂ)‖₊ = ‖A‖₊ := Subtype.ext (l2OpNorm_map_ofReal A)
+  have h2 : ‖A.map (algebraMap ℝ ℂ)‖₊ = ‖A‖₊ := NNReal.eq (l2OpNorm_map_ofReal A)
   simpa only [eNorm_eq_nnNorm, h2] using h
 
 end L2

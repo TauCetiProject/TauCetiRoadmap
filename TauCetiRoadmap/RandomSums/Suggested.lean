@@ -362,7 +362,7 @@ theorem gaussian_matrix {m n : ℕ} (g : Measure 𝕜) [IsProbabilityMeasure g]
     lawNorm g p (fun i ↦ ∑ j, A (EuclideanSpace.single j 1) i • x j) ≤ ‖A‖₊ * lawNorm g p x := by
   sorry
 
-open scoped MatrixOrder Matrix.Norms.L2Operator in
+open scoped ComplexOrder MatrixOrder Matrix.Norms.L2Operator in
 /-- A contraction intertwines the positive square roots of its two defect operators. -/
 theorem defect_sqrt_intertwines {m n : ℕ} (T : Matrix (Fin m) (Fin n) 𝕜) (hT : ‖T‖ ≤ 1) :
     T * CFC.sqrt (1 - T.conjTranspose * T) = CFC.sqrt (1 - T * T.conjTranspose) * T := by

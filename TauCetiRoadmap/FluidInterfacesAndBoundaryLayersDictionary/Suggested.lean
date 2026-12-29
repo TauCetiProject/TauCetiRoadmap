@@ -137,7 +137,7 @@ theorem exists_isSelfAdjoint_stokesOperator (Ω : Opens E) :
         (∀ u f : solenoidalClosure volume 2 Ω,
           (u, f) ∈ A.graph ↔ IsStokesPair Ω (u : Lp E 2 volume) (f : Lp E 2 volume)) ∧
         (∀ x : A.domain, ⟪A x, (x : solenoidalClosure volume 2 Ω)⟫_ℝ ≤ 0) ∧
-        ∀ t : ℝ, 0 < t → t ∈ A.resolventSet := by
+        ∀ t : ℝ, 0 < t → t ∈ A.continuousResolventSet := by
   sorry
 
 /-- **The Stokes operator of the whole space.** On `Ω = E` the L² Stokes operator is the generator

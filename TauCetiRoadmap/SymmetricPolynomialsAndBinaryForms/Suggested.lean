@@ -1,5 +1,5 @@
 import Mathlib
-import TauCeti.Data.Fintype.Fiber
+import TauCeti.Data.Fintype.Fiber.Basic
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Derivation.Jacobian
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Homogeneous
 import TauCeti.RepresentationTheory.Pseudoreflection

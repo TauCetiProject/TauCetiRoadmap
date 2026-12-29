@@ -1,0 +1,263 @@
+[[roadmap]]
+roadmap = "AdicEtaleGeometry"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "b3d0da6afa45cd2dd6d41df75ccf781983e650902503e43e1526fa9ee5cdd135"
+note = "Suggested.lean names library declarations, arguments and coercions as they are at the new Tau Ceti pin; the statement is unchanged."
+
+[[roadmap]]
+roadmap = "AdicSpacesPartIII"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "32a90fb72876ec5de59130707c5827c95eedfd260e10b0083892897cb9df0a7c"
+note = "Suggested.lean names library declarations, arguments and coercions as they are at the new Tau Ceti pin; the statement is unchanged."
+
+[[roadmap]]
+roadmap = "AlgebraicModularFormsAndSerreWeightsPartII"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "657a862aca77b5aaa9246a1fcb6bb6aedb9cde79cd713101ddd15d36cb3444e4"
+note = "Suggested.lean names library declarations, arguments and coercions as they are at the new Tau Ceti pin; the statement is unchanged."
+
+[[roadmap]]
+roadmap = "BiserialAlgebras"
+kind = "editorial"
+fp_rule = 1
+sections = 2
+digest = "8d64225a156784ea2efa77e029222eaebecbb45ed243b7c7f25c4b3ba7c9debd"
+note = "Suggested.lean names library declarations, arguments and coercions as they are at the new Tau Ceti pin; the statement is unchanged."
+
+[[roadmap]]
+roadmap = "ClassicalGroups"
+kind = "editorial"
+fp_rule = 1
+sections = 3
+digest = "655cd949a65925370b3926438413418844a7699dbed7fd3855b9c07e3af71ac8"
+note = "Suggested.lean names library declarations, arguments and coercions as they are at the new Tau Ceti pin; the statement is unchanged."
+
+[[roadmap]]
+roadmap = "DerivedDeRhamCohomology"
+kind = "editorial"
+fp_rule = 1
+sections = 2
+digest = "aa6fc9a4684259aad1d126adbed1f3921e156cbfc534b91c48da8a4bb45a99a1"
+note = "Suggested.lean names library declarations, arguments and coercions as they are at the new Tau Ceti pin; the statement is unchanged."
+
+[[roadmap]]
+roadmap = "EllipticCohomology"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "2a5b45cc6453082199ac729a9f9064c5b9d1632ff1b7f5d386c7bb1ff3386311"
+note = "Suggested.lean names library declarations, arguments and coercions as they are at the new Tau Ceti pin; the statement is unchanged."
+
+[[roadmap]]
+roadmap = "FluidInterfacesAndBoundaryLayersDictionary"
+kind = "editorial"
+fp_rule = 1
+sections = 5
+digest = "359e68b8a734513a302f7932601a60b0a5b4e6dd4ea5bcb88b641e027afb4a14"
+note = "The resolvent set is cited as LinearPMap.continuousResolventSet, Tau Ceti's new name for the same set; Mathlib now has a LinearPMap.resolventSet of its own that does not ask for a continuous inverse. The statements are unchanged."
+
+[[roadmap]]
+roadmap = "GeneralEllipticBoundaryProblems"
+kind = "editorial"
+fp_rule = 1
+sections = 40
+digest = "844e9bbd613a6ee820cdb17b0c6b3988d0ba0edcd5992c50a18ebd0b423b6d93"
+note = "The resolvent set is cited as LinearPMap.continuousResolventSet, Tau Ceti's new name for the same set; Mathlib now has a LinearPMap.resolventSet of its own that does not ask for a continuous inverse. The statements are unchanged."
+
+[[roadmap]]
+roadmap = "GroebnerEliminationAndBezout"
+kind = "editorial"
+fp_rule = 1
+sections = 3
+digest = "840b1775266c8a629e299b08070a872cfedce812f1ebcd409915862f49e3f73a"
+note = "Suggested.lean names library declarations, arguments and coercions as they are at the new Tau Ceti pin; the statement is unchanged."
+
+[[roadmap]]
+roadmap = "GroebnerGeometry"
+kind = "editorial"
+fp_rule = 1
+sections = 2
+digest = "870fedafd7741f828b7f6250f417677126370533a8cc046fe6501396c29e6dc9"
+note = "Suggested.lean names library declarations, arguments and coercions as they are at the new Tau Ceti pin; the statement is unchanged."
+
+[[roadmap]]
+roadmap = "IlluminationAndCoveringByHomothets"
+kind = "editorial"
+fp_rule = 1
+sections = 3
+digest = "fc08a164429434ce4f018da6e6e0032ea78a4766f92ab7de9d023343075925a3"
+note = "Suggested.lean names library declarations, arguments and coercions as they are at the new Tau Ceti pin; the statement is unchanged."
+
+[[roadmap]]
+roadmap = "JetSchemesAndArcSpaces"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "94415bca473c16ae00d34b3ea3423ce2020e40aa6f5144bcaa36d4fc639065b5"
+note = "Suggested.lean names library declarations, arguments and coercions as they are at the new Tau Ceti pin; the statement is unchanged."
+
+[[roadmap]]
+roadmap = "LovaszLocalLemma"
+kind = "editorial"
+fp_rule = 1
+sections = 11
+digest = "1f382cdf34438ae581e99697951632f13eb92ef878dd59243abc7bba210f690e"
+note = "Suggested.lean names library declarations, arguments and coercions as they are at the new Tau Ceti pin; the statement is unchanged."
+
+[[roadmap]]
+roadmap = "MeanWidthAndCauchyFormulas"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "fad8567b32eee67973ed13cf189162ef00245e1e0c0ea9545e0c3fa4d8185a4c"
+note = "Suggested.lean names library declarations, arguments and coercions as they are at the new Tau Ceti pin; the statement is unchanged."
+
+[[roadmap]]
+roadmap = "NormalFormOfSmoothMaps"
+kind = "editorial"
+fp_rule = 1
+sections = 3
+digest = "e593e86911a68d5088aca726e80bf2f758af7de5695091fcb5817d0a811f921a"
+note = "Generalized inverses and the other declarations that Tau Ceti now provides under the target names are checked with #check instead of restated; each has the statement it replaces."
+
+[[roadmap]]
+roadmap = "OrdinaryAutomorphicFormsAndModularityLifting"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "354db34d244b96e13daeb7510678570b66df3a5a134defe8c48e687b333a3a78"
+note = "Suggested.lean names library declarations, arguments and coercions as they are at the new Tau Ceti pin; the statement is unchanged."
+
+[[roadmap]]
+roadmap = "OrthogonalTamagawaAndLatticeMass"
+kind = "editorial"
+fp_rule = 1
+sections = 27
+digest = "ac609a8128f4b0d521145437fa53ee16bd9f2114c687da7db175a073a9e42390"
+note = "The library commit the citations refer to is no longer described as the pin of the repository. No target changes."
+
+[[roadmap]]
+roadmap = "PadicDifferentialEquationsAndRigidCohomology"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "50ebd865e2ebcbbc662142bac16952249092744a492a77a40514bdabee587759"
+note = "Suggested.lean names library declarations, arguments and coercions as they are at the new Tau Ceti pin; the statement is unchanged."
+
+[[roadmap]]
+roadmap = "PadicFunctionalAnalysis"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "6a4edeeb103425f5e85155b98e616f16c0ad933bd3dbd251d50b186f17862ad3"
+note = "Suggested.lean names library declarations, arguments and coercions as they are at the new Tau Ceti pin; the statement is unchanged."
+
+[[roadmap]]
+roadmap = "PadicMeasuresIwasawaAlgebras"
+kind = "editorial"
+fp_rule = 1
+sections = 2
+digest = "1099d962cc9c6294b21b90e9b91af45ef310c0c15efff6873772a3778bc93f95"
+note = "Suggested.lean names library declarations, arguments and coercions as they are at the new Tau Ceti pin; the statement is unchanged."
+
+[[roadmap]]
+roadmap = "PhiGammaModulesAndIwasawaCohomology"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "ad4b0d9acdabdb340144042573bfe765164627db3fa8122f121f6a3d66d455b5"
+note = "Suggested.lean names library declarations, arguments and coercions as they are at the new Tau Ceti pin; the statement is unchanged."
+
+[[roadmap]]
+roadmap = "ProfiniteCohomology"
+kind = "editorial"
+fp_rule = 1
+sections = 11
+digest = "ff20b7efe8f79cff6e956a02df16f3e4832e7918a15a1ccaa636a433dbc9ea54"
+note = "The coefficient map is Mathlib's continuousCohomologyFunctor, which replaced Tau Ceti's; same map."
+
+[[roadmap]]
+roadmap = "QuiverRepresentations"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "d8524773e39e71fc19ecf8cc7011cdb57a0cbc5a61b6ceb6a284debc0539429b"
+note = "Suggested.lean names library declarations, arguments and coercions as they are at the new Tau Ceti pin; the statement is unchanged."
+
+[[roadmap]]
+roadmap = "RandomSums"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "c3da62117db0dafc4ea27ab5afc6e0a9044d7ffd94ed0a0fc436013e10842453"
+note = "Suggested.lean names library declarations, arguments and coercions as they are at the new Tau Ceti pin; the statement is unchanged."
+
+[[roadmap]]
+roadmap = "RiemannianManifoldsWithConvexBoundary"
+kind = "editorial"
+fp_rule = 1
+sections = 2
+digest = "585312e3f6a8e919c601c0a20c72d990b11956931a2721ee7aa066bb62621e47"
+note = "Suggested.lean names library declarations, arguments and coercions as they are at the new Tau Ceti pin; the statement is unchanged."
+
+[[roadmap]]
+roadmap = "SatisfiabilityComplexity"
+kind = "editorial"
+fp_rule = 1
+sections = 18
+digest = "5b14f9385e27607aa5b2fbea725fe6103486e1ddfd9040070d8988094f82858e"
+note = "Suggested.lean names library declarations, arguments and coercions as they are at the new Tau Ceti pin; the statement is unchanged."
+
+[[roadmap]]
+roadmap = "SchurWeyl"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "e274ac8f04091ffceaf37309462b2ee54e2876ba5abaeb0b12ed78a23d035b7e"
+note = "Suggested.lean names library declarations, arguments and coercions as they are at the new Tau Ceti pin; the statement is unchanged."
+
+[[roadmap]]
+roadmap = "SelfAdjointSpectralTheory"
+kind = "editorial"
+fp_rule = 1
+sections = 11
+digest = "a4e0c444c40dc09485fd5cc16a6cdbdd614200328c4d2c83233762d142d218ea"
+note = "The resolvent set is cited as LinearPMap.continuousResolventSet, Tau Ceti's new name for the same set; Mathlib now has a LinearPMap.resolventSet of its own that does not ask for a continuous inverse. The statements are unchanged."
+
+[[roadmap]]
+roadmap = "ToricLogarithmicAndTropicalGeometryDictionary"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "86c07c9a8066fac0ca4c0c3474e0194181849d2588daf589747b8f8c2a826a86"
+note = "Suggested.lean names library declarations, arguments and coercions as they are at the new Tau Ceti pin; the statement is unchanged."
+
+[[roadmap]]
+roadmap = "UnboundedOperators"
+kind = "editorial"
+fp_rule = 1
+sections = 6
+digest = "432c641e294b93b6f66fbf8deb542d153b316af66372af408adffd0ae432ad17"
+note = "The resolvent set is cited as LinearPMap.continuousResolventSet, Tau Ceti's new name for the same set; Mathlib now has a LinearPMap.resolventSet of its own that does not ask for a continuous inverse. The statements are unchanged."
+
+[[roadmap]]
+roadmap = "VariationalMethods"
+kind = "editorial"
+fp_rule = 1
+sections = 2
+digest = "ce4a1c67a0188539157cfd36284da0ee4395c2a184a055e49f674889488223e3"
+note = "The resolvent set is cited as LinearPMap.continuousResolventSet, Tau Ceti's new name for the same set; Mathlib now has a LinearPMap.resolventSet of its own that does not ask for a continuous inverse. The statements are unchanged."
+
+[[roadmap]]
+roadmap = "VonNeumannAlgebras"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "a867736e8fdee3eff0e70fe4aac47a98a74e6eb624a921ef06aae77ede9e724c"
+note = "The resolvent set is cited as LinearPMap.continuousResolventSet, Tau Ceti's new name for the same set; Mathlib now has a LinearPMap.resolventSet of its own that does not ask for a continuous inverse. The statements are unchanged."

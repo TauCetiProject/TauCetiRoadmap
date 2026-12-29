@@ -4,7 +4,7 @@ public import Mathlib
 public import TauCeti.Analysis.Normed.Ring.StableSequence
 public import TauCeti.Analysis.InnerProductSpace.Sylvester.Basic
 public import TauCeti.LinearAlgebra.End.JordanChain.Basic
-public import TauCeti.LinearAlgebra.Matrix.CompanionPencil
+public import TauCeti.LinearAlgebra.Matrix.Companion.Pencil
 
 /-!
 # Matrix functions and matrix equations: suggested target signatures
