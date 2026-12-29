@@ -1242,8 +1242,8 @@ SchemeAndStackFoundations §1.15; a second splitting at `0` differs from the fir
 - Abelian schemes are needed in (1): for the constant groups `X = Y = ℤ` over `S`, every unit `u` of
   `Γ(S, O_S)` gives the automorphism `(m, n) ↦ u^(mn)` of the trivial biextension, equal to `1` at the
   origin, so morphisms are not unique when `S` has units other than `1`.
-- The uniqueness of the splitting needs `Hom(Y, 𝔾_m) = 0`: for `Y = 𝔾_m` and the trivial biextension,
-  the splittings of the row extension at `0` are `y ↦ (y^a, y)`, one for each `a ∈ ℤ`.
+- The uniqueness of the splitting needs `Hom(Y, 𝔾_m) = 0`: for `Y = 𝔾_m` over a connected `S` and the
+  trivial biextension, the splittings of the row extension at `0` are `y ↦ (y^a, y)`, one for each `a ∈ ℤ`.
 
 ### Examples
 
