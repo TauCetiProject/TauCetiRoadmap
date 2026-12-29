@@ -2218,7 +2218,7 @@ the reader could not settle.
 - [ ] `ModularCurves.0.2` — §0.2 Finite locally free group schemes and Cartier duality (fp: 080166438708; needs: none)
 - [ ] `ModularCurves.0.3` — §0.3 Finite quotients and torsors (fp: 196ebf76c3a3; needs: ModularCurves.0.2)
 - [ ] `ModularCurves.0.4` — §0.4 Finite étale schemes and Galois actions (fp: 96e2c5c7adea; needs: ModularCurves.0.5)
-- [ ] `ModularCurves.0.5` — §0.5 Effective descent and spreading out (fp: 5537e4fa87b5; needs: ModularCurves.0.2)
+- [ ] `ModularCurves.0.5` — §0.5 Effective descent and spreading out (fp: 640c66959c15; needs: ModularCurves.0.2)
 - [ ] `ModularCurves.0.6` — §0.6 Hom-schemes and closed loci (fp: 6328123b0cfe; needs: ModularCurves.0.2)
 - [ ] `ModularCurves.0.7` — §0.7 Parameter spaces for subgroup schemes (fp: ddc28e0bb305; needs: ModularCurves.0.2)
 - [ ] `ModularCurves.0.9` — §0.9 Henselisation, regularity, and flatness (fp: c3259738358d; needs: ModularCurves.0.2)
