@@ -603,13 +603,16 @@ All fields in this layer lie in `ℚ̄` (Conventions).
 
 ### 4.1 Frobenius comparison on `Γ`
 
-[Shimizu 2022, Prop. 3.3.] Let `σ : G_{K₁,S₁} ≃ₜ* G_{K₂,S₂}`, `T_i ⊆ S_i`, and assume:
-(a) the local correspondence between `T₁` and `T₂` holds for `σ` with full decomposition groups,
-so that it is good at every level (§2.2); (b) `L ⊇ K₁K₂` is finite Galois over `ℚ` with
-`δ_sup(T_i(L)) > 0` for one `i`. Then for every `l ∈ P_{S₁} ∩ P_{S₂}` there is `τ ∈ Gal(L/ℚ)` with
-`σ_{K₁} ∘ π_{L/K₁} = (τ|_{K₂}) ∘ π_{L/τ(K₂)}` on `Γ_{L,l}`, where `τ|_{K₂} : Γ_{τ(K₂),l} → Γ_{K₂,l}`
-is induced by `g ↦ τ̃⁻¹ g τ̃` for a lift `τ̃ ∈ G_ℚ` of `τ`; it sends the Frobenius at a prime `𝔮` of
-`τ(K₂)` to that at `τ⁻¹𝔮`.
+[Shimizu 2022, Prop. 3.3, under a stronger hypothesis.] Let `σ : G_{K₁,S₁} ≃ₜ* G_{K₂,S₂}`,
+`T_i ⊆ S_i`, and assume: (a) the local correspondence between `T₁` and `T₂` holds for `σ` with full
+decomposition groups, so that it is good at every level (§2.2); (b) `L ⊇ K₁K₂` is finite Galois over
+`ℚ` with `δ_sup(T_i(L)) > 0` for one `i`. Then for every `l ∈ P_{S₁} ∩ P_{S₂}` there is
+`τ ∈ Gal(L/ℚ)` with `σ_{K₁} ∘ π_{L/K₁} = (τ|_{K₂}) ∘ π_{L/τ(K₂)}` on `Γ_{L,l}`, where
+`τ|_{K₂} : Γ_{τ(K₂),l} → Γ_{K₂,l}` is induced by `g ↦ τ̃⁻¹ g τ̃` for a lift `τ̃ ∈ G_ℚ` of `τ`; it
+sends the Frobenius at a prime `𝔮` of `τ(K₂)` to that at `τ⁻¹𝔮`. Shimizu assumes only the good local
+correspondence at level `K₁`, and obtains `σ_{K₁}(Frob) = Frob` from his Lemma 2.4 (§0.5). Both uses
+here (§§5.1, 9.3) have full decomposition groups, so fullness is assumed and §2.2 gives the
+Frobenius comparison.
 
 Proof. Otherwise each `φ_τ = σ_{K₁} ∘ π_{L/K₁} − (τ|_{K₂}) ∘ π_{L/τ(K₂)}` has kernel of rank
 `< r_l(L)`, so `C = ⋃_τ ker φ_τ` is a closed, Haar-null subset of the abelian `Γ_{L,l}`. By the
@@ -681,19 +684,19 @@ Proof, following [Shimizu 2022, proof of Thm. 5.1]. Let `σ` be the isomorphism.
    closure `K̃₁` of `K₁`; then `K̃₁`, `ℚ(μ_l ; l ∈ S₀)` and `ℚ(μ_l ; l ∈ S₀')` are linearly disjoint,
    having pairwise disjoint ramification. By §4.3, twice, there are totally imaginary `L₀`, `L₀'` in
    these cyclotomic fields with `δ_sup(P_{S₁} ∩ cs(K₁/ℚ) ∩ cs(L₀/ℚ) ∩ cs(L₀'/ℚ)) > 0`. Put
-   `L₁ = K₁L₀`, `L₁' = K₁L₀'`, `M₁ = L₁L₁'`, all inside `K_{1,S₁}` because `S₀, S₀' ⊆ P_{S₁}`, and let
-   `L₂`, `L₂'`, `M₂` correspond under `σ`. Then `L₁ ∩ L₁' = K₁`, that is, the open subgroups fixing
+   `L₁ = K₁L₀`, `L₁' = K₁L₀'`, `E₁ = L₁L₁'`, all inside `K_{1,S₁}` because `S₀, S₀' ⊆ P_{S₁}`, and let
+   `L₂`, `L₂'`, `E₂` correspond under `σ`. Then `L₁ ∩ L₁' = K₁`, that is, the open subgroups fixing
    `L₁` and `L₁'` generate `G_{K₁,S₁}` topologically, hence `L₂ ∩ L₂' = K₂`; and `L₁`, `L₁'` are
    totally imaginary.
-3. By §2.1, with `(⋄_3)` from §1.5, `σ|_{Gal(K_{1,S₁}/M₁)}` satisfies the local
-   correspondence between `S₁(M₁)` and `S₂(M₂)`, with full decomposition groups. By §2.3 for it,
-   `P_{S₁} ∩ cs(M₁/ℚ) = P_{S₂} ∩ cs(M₂/ℚ)`. With
-   `M = M̃₁M̃₂`, Galois over `ℚ`, `P_{S₁} ∩ cs(M/ℚ) = P_{S₁} ∩ cs(M₁/ℚ)`, which has positive upper
-   density, so `δ_sup(P_{S₁}(M)) > 0` by StableSetsOfPrimes §0.3.
-4. §4.1 for `σ|_{Gal(K_{1,S₁}/M₁)}` with `T_i = P_{S_i}(M_i)` and `L = M` gives `τ ∈ Gal(M/ℚ)`, and
+3. By §2.1, with `(⋄_3)` from §1.5, `σ|_{Gal(K_{1,S₁}/E₁)}` satisfies the local
+   correspondence between `S₁(E₁)` and `S₂(E₂)`, with full decomposition groups. By §2.3 for it,
+   `P_{S₁} ∩ cs(E₁/ℚ) = P_{S₂} ∩ cs(E₂/ℚ)`. With
+   `E = Ẽ₁Ẽ₂`, Galois over `ℚ`, `P_{S₁} ∩ cs(E/ℚ) = P_{S₁} ∩ cs(E₁/ℚ)`, which has positive upper
+   density, so `δ_sup(P_{S₁}(E)) > 0` by StableSetsOfPrimes §0.3.
+4. §4.1 for `σ|_{Gal(K_{1,S₁}/E₁)}` with `T_i = P_{S_i}(E_i)` and `L = E` gives `τ ∈ Gal(E/ℚ)`, and
    composing with the maps `π` (§3.1) gives
-   `(τ|_{L₂})⁻¹ ∘ σ_{L₁} ∘ π_{M/L₁} = π_{M/τ(L₂)}`. By §4.2, `L₁^{(∞,l)} τ(L₂) = L₁ τ(L₂)^{(∞,l)}`,
-   then `L₁^{(∞,l)} M = M τ(L₂)^{(∞,l)}`, and `L₁ = τ(L₂)` since `L₁` has a complex place.
+   `(τ|_{L₂})⁻¹ ∘ σ_{L₁} ∘ π_{E/L₁} = π_{E/τ(L₂)}`. By §4.2, `L₁^{(∞,l)} τ(L₂) = L₁ τ(L₂)^{(∞,l)}`,
+   then `L₁^{(∞,l)} E = E τ(L₂)^{(∞,l)}`, and `L₁ = τ(L₂)` since `L₁` has a complex place.
    Likewise `L₁' = τ(L₂')`, so `K₁ = L₁ ∩ L₁' = τ(L₂ ∩ L₂') = τ(K₂)`.
 
 *Lean:* `nonempty_ringEquiv_of_continuousMulEquiv`.
@@ -756,7 +759,7 @@ ArithmeticGaloisDuality §R02.3.1; ArithmeticGaloisRepresentations §2.1.
 - `K = ℚ`, `S = cs(ℚ(i)/ℚ)`: `P_S = S` contains `5` and `13`, and the section gives fullness at all of
   `S(K_S)`, in agreement with §0.1, which obtains it from StableSetsOfPrimes §3.8.
 
-## Layer 7: the cyclotomic `ℤ_l`-extension from `G_{K,S}` (Shimizu 2022, §1)
+## Layer 7: the cyclotomic `ℤ_l`-extension from `G_{K,S}`
 
 Throughout this layer `l` is a prime in `P_S`, that is `S ⊇ S_l` (Shimizu's `S ⊇ Σ = {l, ∞}(K)`),
 and `l̃ = l` for odd `l`, `l̃ = 4` for `l = 2`. A `ℤ_l`-extension `K_∞/K` is unramified outside `l`
@@ -773,8 +776,9 @@ the Frobenius `γ_𝔭`, and **completely decomposed** otherwise; `(S ∖ S_l)^{
 are the two sets. For finitely decomposed `𝔭` with `μ_l ⊆ K_𝔭`, the local cyclotomic character of
 `G_{K_𝔭}` factors through a character `χ_𝔭 : Γ_𝔭 → ℤ_l^×`, as `K_{∞,𝔭} = K_𝔭(μ_{l^∞})`; when
 `K_∞ = K_{∞,0}` and `μ_{l̃} ⊆ K_𝔭`, `χ_𝔭 = w|_{Γ_𝔭}`. For a free `ℤ_l`-module `A` of finite rank,
-`A_prim = A ∖ lA`. The conditions (W), (W′) and (F) below are named here; Shimizu's symbols for them
-are lost in the extraction used.
+`A_prim = A ∖ lA`. The conditions (W), (W′) and (F) below are Shimizu's `(†)`, `(†′)` and `(∗)`
+[Shimizu 2022, Defs. 1.4 and 1.12], except that (W) drops the weak Leopoldt conjecture from `(†)`
+and (W′) drops the vanishing of `H²(Gal(K_S/K_∞), ℚ_l/ℤ_l)` from `(†′)`.
 
 ### 7.1 The inertia modules
 
@@ -782,23 +786,34 @@ are lost in the extraction used.
 the weak Leopoldt conjecture.] Let `J_𝔭 = Ind_{Γ_𝔭}^{Γ}(I(K_𝔭(l)/K_𝔭)_{G_{K_∞,𝔭}})`, the compactly
 induced module of the coinvariants of the inertia group of the maximal pro-`l` extension of `K_𝔭`,
 and `J = ∏_{𝔭 ∈ S ∖ S_l} J_𝔭`. There is a canonical exact sequence of `Λ`-modules
-`J → X_S → X_{S_l} → 0` whose kernel `J⁰` is finitely generated over `Λ`, and `J⁰ = 0` when the weak
-Leopoldt conjecture holds for `K_∞/K` (bounded Leopoldt defects in the tower [NSW, Def. 10.3.21]),
-in particular for `K_{∞,0}`. Moreover `J_𝔭 ≅ Λ/(γ_𝔭 − χ_𝔭(γ_𝔭))` if `μ_l ⊆ K_𝔭` and `𝔭` is finitely
-decomposed, `J_𝔭 ≅ Λ/l^{t_𝔭}` with `l^{t_𝔭} = #μ(K_𝔭)(l)` if `μ_l ⊆ K_𝔭` and `𝔭` is completely
-decomposed, and `J_𝔭 = 0` if `μ_l ⊄ K_𝔭`. `X_{S_l}` is finitely generated over `Λ` [NSW,
+`J → X_S → X_{S_l} → 0` whose kernel `J⁰` is finitely generated over `Λ`, and `J⁰ = 0` for the
+cyclotomic tower `K_∞ = K_{∞,0}`. Moreover `J_𝔭 ≅ Λ/(γ_𝔭 − χ_𝔭(γ_𝔭))` if `μ_l ⊆ K_𝔭` and `𝔭` is
+finitely decomposed, `J_𝔭 ≅ Λ/l^{t_𝔭}` with `l^{t_𝔭} = #μ(K_𝔭)(l)` if `μ_l ⊆ K_𝔭` and `𝔭` is
+completely decomposed, and `J_𝔭 = 0` if `μ_l ⊄ K_𝔭`. `X_{S_l}` is finitely generated over `Λ` [NSW,
 Prop. 11.3.1].
+
+**Riemann's existence theorem** [NSW, Thm. 10.5.1 and Cor. 10.5.4, which allow any, possibly
+infinite, `T ⊇ S ⊇ S_l ∪ S_∞`]. Let `S ⊇ S_l` be any set of primes of `K`, `F ⊆ K_S` a Galois
+extension of `K` with no nontrivial `l`-extension unramified outside `S_l` (`F` is
+`l`-`S_l`-closed), and `A` an `l`-primary abelian group with trivial action. Then
+`H^i(Gal(K_S/F), A) = 0` for `i ≥ 2`, and there is an isomorphism of `Gal(F/K)`-modules
+`H¹(Gal(K_S/F), A) ≅ ⊕'_{𝔭 ∈ (S ∖ S_l)(F)} H¹(F_𝔭, A)`. Here `(S ∖ S_l)(F)` is the profinite space
+of primes of ArithmeticGaloisDuality §R02.7.1, and `⊕'` is the colimit, over the finite
+`K ⊆ K' ⊆ F`, of `⊕_{𝔭 ∈ (S ∖ S_l)(K')} H¹(K'_𝔭, A)` [NSW, remark after Cor. 10.5.4]. No roadmap
+states it, so it is a target here, proved as in [NSW, §10.5]: `Gal(K_S(l)/F)` is free pro-`l` by
+Neumann's theorem (ArithmeticGaloisDuality §R02.7.2), and the comparison of abelianizations is
+local and global class field theory (ClassFieldTheory Layers 7 and 13), in the limit over `K'`.
 
 Proof sketch. Write `F = K_{S_l}(l)` and `N = Gal(K_S(l)/F)`, normal in `H = Gal(K_S(l)/K_∞)` with
 quotient `H' = Gal(F/K_∞)`; `X_S = H^{ab}` and `X_{S_l} = H'^{ab}`.
 
 - *`N` and its inertia.* `F` is `l`-`S_l`-closed, so every prime of `F` not above `l` has local
   degree divisible by `l^∞` (ArithmeticGaloisDuality §R02.7.2, first step of the proof). By Neumann's
-  theorem (ArithmeticGaloisDuality §R02.7.2) `H^i(N, ℤ/l) = 0` for `i ≥ 2`, and
-  `H¹(N, ℚ_l/ℤ_l) ≅ ⊕'_{𝔭 ∈ (S ∖ S_l)(F)} H¹(I_𝔭(l), ℚ_l/ℤ_l)` [NSW, Cor. 10.5.4]. The latter is
-  planned here after [NSW, §10.5] (Riemann's existence theorem for `l`-`S_l`-closed fields): its
-  proof combines Neumann's theorem with the ray class sequences of ClassFieldTheory Layer 13 for
-  moduli supported on finite subsets of `S ∖ S_l`, in the limit over the finite `L ⊆ F`.
+  theorem (ArithmeticGaloisDuality §R02.7.2) `H^i(N, ℤ/l) = 0` for `i ≥ 2`. Riemann's existence
+  theorem above gives `H¹(N, ℚ_l/ℤ_l) ≅ ⊕'_{𝔭 ∈ (S ∖ S_l)(F)} H¹(F_𝔭, ℚ_l/ℤ_l)`; the maximal
+  abelian pro-`l` extension of `F` unramified outside `S` lies in `K_S(l)`, so `N` and
+  `Gal(K_S/F)` have the same `H¹`. As `F_𝔭` is the maximal unramified pro-`l` extension of `K_𝔭`,
+  `H¹(F_𝔭, ℚ_l/ℤ_l) = H¹(I_𝔭(l), ℚ_l/ℤ_l)`, with `I_𝔭(l)` the inertia group of `K_𝔭(l)/K_𝔭`.
 - *The sequence.* The five-term sequence in compact homology for `N ⊴ H` (IntegralIwasawaTheory
   §2.4a) gives `H_2(H', ℤ_l) → (N^{ab})_{H'} → X_S → X_{S_l} → 0`. Dualizing the first item and
   inducing from the decomposition groups identifies `(N^{ab})_{H'}` with `J`; so `J⁰` is the image
@@ -809,10 +824,11 @@ quotient `H' = Gal(F/K_∞)`; `X_S = H^{ab}` and `X_{S_l} = H'^{ab}`.
   `S_l` is finite (ArithmeticGaloisDuality §R02.4.4, with the inflation isomorphism of §R02.7.2 for
   the maximal pro-`l` quotient). Topological Nakayama (PadicMeasuresIwasawaAlgebras §5.2) makes
   `H_2(H', ℤ_l)` and `X_{S_l}` finitely generated.
-- *Weak Leopoldt.* Under it, `H²(Gal(K_{S_l}/K_∞), ℚ_l/ℤ_l) = 0` (IntegralIwasawaTheory §2.6,
-  `weakLeopoldt_iff`, which [NSW, Thm. 10.3.22] proves for every `ℤ_l`-extension), and the same
+- *The cyclotomic tower.* For `K_∞ = K_{∞,0}`, `H²(Gal(K_{S_l}/K_{∞,0}), ℚ_l/ℤ_l) = 0`
+  (IntegralIwasawaTheory §2.6, `cyclotomic_weakLeopoldt` with `weakLeopoldt_iff`), and the same
   holds for the maximal pro-`l` quotient (ArithmeticGaloisDuality §R02.7.2); dually
-  `H_2(H', ℤ_l) = 0`. For `K_{∞,0}` this is `cyclotomic_weakLeopoldt`.
+  `H_2(H', ℤ_l) = 0`. [NSW, Thm. 10.3.22] gives the same vanishing for every `ℤ_l`-extension that
+  satisfies the weak Leopoldt conjecture; only the cyclotomic case is used here.
 - *The local terms.* `I(K_𝔭(l)/K_𝔭) ≅ ℤ_l(1)` for `𝔭 ∤ l` with `μ_l ⊆ K_𝔭`, and `0` otherwise.
   Its `G_{K_∞,𝔭}`-coinvariants are `ℤ_l(1)` if `𝔭` is finitely decomposed and `μ(K_𝔭)(l)` if it is
   completely decomposed, and induction gives the three shapes [NSW, proof of Thm. 11.3.5].
@@ -825,7 +841,7 @@ conjecture for every `ℤ_l`-extension, which is open. The finite generation of 
 converse's place in §§7.2 and 7.5.
 
 *Needs:* ArithmeticGaloisDuality §§R02.3.1, R02.4.4, R02.7.1–R02.7.2; IntegralIwasawaTheory §§2.3,
-2.4a, 2.6; PadicMeasuresIwasawaAlgebras §5.2; ClassFieldTheory Layer 13.
+2.4a, 2.6; PadicMeasuresIwasawaAlgebras §5.2; ClassFieldTheory Layers 7 and 13.
 
 **Checks.**
 
@@ -843,18 +859,19 @@ over `Λ`; (W′) depends only on `G_{K,S} ↠ Γ`.
 
 - If `X_S[l^∞]` is finitely generated, then `{𝔭 ∈ (S ∖ S_l)^{cd} : μ_l ⊆ K_𝔭}` is finite; if
   `μ_l ⊆ K`, (W′) implies (W).
-- If the weak Leopoldt conjecture holds for `K_∞/K`, the converse holds; so (W) implies (W′) for
-  `K_{∞,0}`, and `K_{∞,0}/K` satisfies (W) for every `S`, as no prime outside `l` is completely
-  decomposed in it.
+- For `K_∞ = K_{∞,0}` the converse holds: (W) implies (W′). Moreover `K_{∞,0}/K` satisfies (W) for
+  every `S`, as no prime outside `l` is completely decomposed in it, and hence (W′).
 
 Proof. By §7.1, `J^{fd} = ∏_{fd} J_𝔭` is `ℤ_l`-torsion-free, being a product of modules
 `Λ/(γ_𝔭 − χ_𝔭(γ_𝔭))`, free over `ℤ_l` by the division lemma (PadicMeasuresIwasawaAlgebras §4.3). So
-`J[l^∞] = J^{cd} = ∏_{cd, μ_l ⊆ K_𝔭} Λ/l^{t_𝔭}`, and its image in `X_S` lies in `X_S[l^∞]`. If the
-latter is finitely generated, so is the image, and with `J⁰` finitely generated so is `J^{cd}`. An
-infinite product of nonzero modules `Λ/l^{t}` is not finitely generated, as its quotient
-`∏ Λ/(l, γ − 1)` is an infinite-dimensional `𝔽_l`-vector space. Conversely, under weak Leopoldt,
-`J⁰ = 0` and `0 → J[l^∞] → X_S[l^∞] → X_{S_l}[l^∞]` is exact; the right term is finitely generated
-by §7.1, and the left one is when `(S ∖ S_l)^{cd}` is finite.
+`J[l^∞] = (J^{cd})[l^∞]` with `J^{cd} = ∏_{cd, μ_l ⊆ K_𝔭} Λ/l^{t_𝔭}`, and `J[l^∞]` contains
+`⊕_{cd, μ_l ⊆ K_𝔭} Λ/l^{t_𝔭}`. It need not be all of `J^{cd}`, since the `t_𝔭` may be unbounded
+(§7.5, Check). The image of `J[l^∞]` in `X_S` lies in `X_S[l^∞]`. If the latter is finitely
+generated, so is the image, as `Λ` is noetherian; with `J⁰` finitely generated, so is `J[l^∞]`, and
+then so is its submodule `⊕ Λ/l^{t_𝔭}`. A direct sum of infinitely many nonzero modules is not
+finitely generated [Shimizu 2022, proof of Lemma 1.3]. Conversely, for `K_{∞,0}`, `J⁰ = 0` (§7.1)
+and `0 → J[l^∞] → X_S[l^∞] → X_{S_l}[l^∞]` is exact; the right term is finitely generated by §7.1,
+and the left one is when `(S ∖ S_l)^{cd}` is finite.
 
 *Needs:* §7.1; PadicMeasuresIwasawaAlgebras §4.3.
 
@@ -945,18 +962,25 @@ weak Leopoldt conjecture replaced by the finiteness of `J⁰` (§7.1):
    `(γ'_𝔭 − χ_𝔭(γ_𝔭)')`, where `(γ'_𝔭, χ_𝔭(γ_𝔭)')` is the primitive part. Let `a_i` generate the
    ideal, so `J'_{T_i} = ∏_{𝔭 ∈ T_i} J_𝔭[γ'_𝔭 − χ_𝔭(γ_𝔭)'] ≅ ∏_{T_i} Λ/a_i`. The `a_i` are pairwise
    coprime by Lemma 1.7.
-3. By the structure theorem (PadicMeasuresIwasawaAlgebras §4.2), only finitely many `i` have
-   `(J/M_J)[a_i]` infinite; let `I'` be those with also `T_i` finite.
-4. Only finitely many `i` have `J⁰ ∩ J'_{T_i} ≠ 0`. This intersection lies in
-   `(J⁰ ∩ J^{fd})[a_i]`, and `J⁰ ∩ J^{fd}` is finitely generated with no nonzero finite submodule.
-   By the structure theorem its `a_i`-torsion is nonzero only for the finitely many primes `a_i`
-   dividing its characteristic ideal. Let `I''` be these `i`.
-5. For `i ∉ I' ∪ I''`, `J'_{T_i} ∩ M_J ≠ 0`, as in [Shimizu 2022]. If `(J/M_J)[a_i]` is finite, this
-   holds because `J'_{T_i}` is infinite. Otherwise `T_i` is infinite, so `J'_{T_i}` is not finitely
-   generated while `(J/M_J)[a_i]` is. A nonzero `x_i` in the intersection maps to a nonzero element
-   of `M`, because `J⁰ ∩ J'_{T_i} = 0`, and that element is killed by `a_i`.
-6. So `ψ ∈ A_M` forces `ψ(γ_𝔭) = χ_𝔭(γ_𝔭)` for all `𝔭` in `⋃_{i ∉ I' ∪ I''} T_i`. With
-   `(S ∖ S_l)^{cd}` finite by (W), this is a set with finite complement in `S ∖ S_l`.
+3. By the structure theorem (PadicMeasuresIwasawaAlgebras §4.2), `(J/M_J)[a_i]` is infinite only
+   if `a_i` shares a prime factor with the characteristic ideal of the `Λ`-torsion of `J/M_J`. The
+   `a_i` are pairwise coprime (for `l = 2` they need not be prime), so each prime factor divides
+   at most one `a_i`, and only finitely many `i` qualify. Let `I'` be those with also `T_i` finite.
+4. Let `N = J⁰ ∩ J^{fd}`. It is finitely generated and `ℤ_l`-torsion-free, so it has no nonzero
+   finite submodule and embeds in its elementary module (structure theorem). Hence `N[a_i] ≠ 0`
+   only if `a_i` shares a prime factor with the characteristic ideal of the `Λ`-torsion of `N`,
+   which holds for finitely many `i`. As `J⁰ ∩ J'_{T_i} ⊆ N[a_i]`, only finitely many `i` have
+   `J⁰ ∩ J'_{T_i} ≠ 0`. Let `I''` be those with also `T_i` finite.
+5. For `i ∉ I' ∪ I''`, `M` has a nonzero element killed by `a_i`. If `T_i` is finite, then
+   `(J/M_J)[a_i]` is finite since `i ∉ I'`, while `J'_{T_i}` is infinite, so `J'_{T_i} ∩ M_J`
+   contains some `x_i ≠ 0`, and `x_i ∉ J⁰` since `i ∉ I''`. If `T_i` is infinite,
+   `J'_{T_i} ≅ ∏_{T_i} Λ/a_i` is not finitely generated, while `J'_{T_i}/(J'_{T_i} ∩ M_J)` embeds in
+   the finitely generated `(J/M_J)[a_i]`. So `J'_{T_i} ∩ M_J` is not finitely generated, hence not
+   contained in the finitely generated `J⁰` (`Λ` is noetherian), and it contains some `x_i ∉ J⁰`.
+   In both cases the image of `x_i` in `M` is nonzero and killed by `a_i`.
+6. So `ψ ∈ A_M` forces `ψ(γ_𝔭) = χ_𝔭(γ_𝔭)` for all `𝔭` in `⋃_{i ∉ I' ∪ I''} T_i`. The classes
+   `T_i` with `i ∈ I' ∪ I''` are finitely many finite sets, and `(S ∖ S_l)^{cd}` is finite by (W),
+   so this union has finite complement in `S ∖ S_l`.
 7. By (F) its Frobenius elements generate an open subgroup of `Gal(K_∞K_{∞,0}/K) ≅ ℤ_l²`, so two of
    them already do. This contradicts Lemma 1.14.
 
@@ -1019,7 +1043,7 @@ open.
 density zero. `ℚ` has only the cyclotomic `ℤ_l`-extension, and (F) for it only asks that `S ∖ {l}`
 be infinite (§7.5).
 
-## Layer 8: decomposition groups from the cyclotomic character (Ivanov 2014; Shimizu 2022, Prop. 2.1)
+## Layer 8: decomposition groups from the cyclotomic character
 
 ### 8.1 Tame inertia and non-open intersections
 
@@ -1029,6 +1053,11 @@ non-abelian Demushkin group of rank `2` with invariant `q ≠ 2`. Equivalently, 
 `u ∈ 1 + 4ℤ_2`, `u ≠ 1`. The proofs of §0.2(i)–(iii), (v) and (vi) apply verbatim, since
 `1 + 4ℤ_2` is torsion-free. For `κ` an `ℓ`-adic field, `ℓ` odd, with residue cardinality
 `q_κ ≡ 1 mod 4`, the `2`-Sylow subgroups of `G_κ` are of `2`-decomposition type (§0.3(a), proof).
+§0.2(iv) holds for every Demushkin group, so for groups of `2`-decomposition type. §0.4 holds for
+`p = 2` with the same proof, whose last step is immediate: `μ_2 ⊆ F` gives
+`dim H¹(G_F, 𝔽_2) = 2 + [F : ℚ_2] ≥ 3` (DecompositionGroupsOfNumberFields §2.2), against rank `2`.
+The restriction to `q ≠ 2` is made so that `isDemushkin_marked_of_q_ne_two` applies; below, `μ_4 ⊆ K`
+provides it.
 
 - [Ivanov 2014, Lemma 2.3] Let `p ∈ P_S` and `𝔓 ∈ (S ∖ S_p)(K_S)` over `v`. Then a `p`-Sylow
   subgroup of `G_{K_v}` maps injectively to `D_𝔓`. Hence for `p` odd, or `p = 2` with `μ_4 ⊆ K`,
@@ -1053,16 +1082,19 @@ procyclic subgroup would be both `I_{𝔓,p} ∩ D_{𝔔,p}` and `D_{𝔓,p} ∩
 
 *Needs:* §§0.1–0.3; ProfiniteProPGroups Layer 9; ClassFieldTheory §13.1.
 
-**Check.** `p = 2` needs `μ_4 ⊆ K`: over `ℚ`, with `ℓ ≡ 3 mod 4`, the `2`-Sylow subgroup of `G_{ℚ_ℓ}`
-is `ℤ_2(1) ⋊ ℤ_2` with `u = ℓ`. It contains the central `⟨y²⟩` and the abelian open subgroup
-`⟨x, y²⟩ ≅ ℤ_2²` (§0.2, Checks), so its maximal normal procyclic subgroup is not unique.
+**Check.** Without `μ_4 ⊆ K` the invariant `q = 2` occurs. For `ℓ ≡ 3 mod 4` the `2`-Sylow subgroup
+of `G_{ℚ_ℓ}` is `ℤ_2(1) ⋊ ℤ_2` with `u = ℓ`, and its abelianization `ℤ_2/(ℓ − 1) × ℤ_2` has torsion
+of order `2`, so `q = 2`. It is a faithful semidirect product, as `ℓ` is not a root of unity in
+`ℤ_2^×`, and is excluded only because §8.1 uses the classification for `q ≠ 2`. The group with
+`u = −1` of §0.2's Checks is the one for which §0.2(i) and (iii) fail. Over `ℚ_ℓ(μ_4)` the residue
+cardinality is `ℓ² ≡ 1 mod 8`, and the `2`-Sylow subgroups are of `2`-decomposition type.
 
 ### 8.2 Distinct decomposition groups
 
 [Ivanov 2014, Cor. 2.7; Shimizu 2022, Prop. 2.1, first assertion.]
 
-- (i) Let `p ∈ P_S` be odd, `𝔓 ∈ (S ∖ S_p)(K_S)`, and `H ≤ D_𝔓` closed with `H ∩ D_{𝔓,p}` open in
-  `D_{𝔓,p}`. Then `N_{G_{K,S}}(H) ≤ D_𝔓`.
+- (i) Let `p ∈ P_S` be odd, or `p = 2` with `μ_4 ⊆ K`; let `𝔓 ∈ (S ∖ S_p)(K_S)` and `H ≤ D_𝔓` closed
+  with `H ∩ D_{𝔓,p}` open in `D_{𝔓,p}`. Then `N_{G_{K,S}}(H) ≤ D_𝔓`.
 - (ii) If `#P_S ≥ 2`, then for `𝔓 ≠ 𝔔 ∈ S(K_S)` the intersection `D_𝔓 ∩ D_𝔔` is open in neither;
   in particular `D_𝔓 ≠ D_𝔔`. The same holds for `S_L` and every finite `L ⊆ K_S`.
 
@@ -1078,9 +1110,10 @@ elements.
 
 *Needs:* §§6.1, 8.1; DecompositionGroupsOfNumberFields §2.2.
 
-**Check.** `#P_S ≥ 2` is used only in the last case. For `K = ℚ` and `S = {2, 3}`, `𝔓` over `2` and
-`𝔔` over `3`, §8.1 applies with neither `p = 2` nor `p = 3`, and fullness (§6.1) is what separates
-`D_𝔓` and `D_𝔔`.
+**Check.** Two primes in `P_S` are needed as soon as one of `𝔓, 𝔔` lies over a prime of `P_S`: if
+`P_S = {p}` and both lie over `p`, §8.1 applies with no prime. For `K = ℚ` and `S = {2, 3}`, `𝔓`
+over `2` and `𝔔` over `3`, §8.1 applies with neither `p = 2` nor `p = 3`, and fullness (§6.1) is
+what separates `D_𝔓` and `D_𝔔`.
 
 ### 8.3 The cyclotomic criterion
 
@@ -1101,8 +1134,8 @@ of `l`-decomposition type, write `χ_H : H → ℤ_l^×` for its character (§0.
   maps of the colimit over `n` are induced by multiplication by `l`, so the colimit vanishes.
 - (Lemma 3.4) Let `H ≤ G_{K,S}` be of `l`-decomposition type with an open `H₀ ≤ H` inside `D_𝔓`,
   `𝔓 ∈ S(K_S)`. Then `𝔓 ∉ S_l(K_S)`, and `H ≤ D_𝔓`. Proof: `D_𝔓` is full for `𝔓` over `l` (§6.1),
-  so §0.4 excludes `𝔓 | l`. The `H`-core of `H₀` is open in an `l`-Sylow subgroup of `D_𝔓`
-  (§§8.1, 0.2(ii)), and §8.2(i) applies.
+  so §0.4 (for `l = 2`, as extended in §8.1) excludes `𝔓 | l`. The `H`-core of `H₀` is open in an
+  `l`-Sylow subgroup of `D_𝔓` (§§8.1, 0.2(ii)), and §8.2(i) applies.
 - (Prop. 3.5) For such `H`, these are equivalent: (a) `H ≤ D_𝔓` for some `𝔓 ∈ (S ∖ S_l)(K_S)`, and
   then `𝔓` is unique; (b) `χ_l|_{H₀} = χ_{H₀}` for some open `H₀ ≤ H`. Proof: (a)⇒(b): pass to an open
   subgroup of `G_{K,S}` in which `H` is an `l`-Sylow subgroup of the decomposition group. There
@@ -1179,9 +1212,8 @@ set of primes of `K_i` with `#P_{S_i} ≥ 2`, and let `l ∈ P_{S₁} ∩ P_{S�
 satisfy `(⋆_l)`. For `σ : G_{K₁,S₁} ≃ₜ* G_{K₂,S₂}`, the local correspondence between `S₁` and `S₂`
 (§2.1) holds. For every open `U₁`, it holds for `σ|_{U₁}` between `S₁(L₁)` and `S₂(L₂)`.
 
-Proof. §§7.6 and 8.4 give `σ_*`. §8.2(ii) gives distinct decomposition groups. At level `L_i` the
-hypotheses persist: `P_{S_i(L_i)} = P_{S_i}`, and `(⋆_l)` passes to `L_i` by Lemma 1.17 (§7.6). Then
-§8.2(ii) over `L_i` and §2.1 give the restriction.
+Proof. §§7.6 and 8.4 give `σ_*`. §8.2(ii) gives distinct decomposition groups. At level `L_i`,
+`P_{S_i(L_i)} = P_{S_i}`, so §8.2(ii) holds over `L_i`, and with §2.1 it gives the restriction.
 
 Shimizu's totally-real clause makes the correspondence good between `T₁` and `T₂` when
 `T_i = T_{i,0}(K_i)` for a set `T_{i,0}` of primes of a totally real subfield `K_{i,0}` of `K_i`,
@@ -1253,12 +1285,12 @@ Proof, with `i = 1`.
    satisfies `(⋆_l)` (§7.7).
 2. §9.1 gives the local correspondence between `S₁` and `S₂` at every level, and §9.2 gives
    `P_{S₁} = P_{S₂}`.
-3. Step 2 of §5.1 applies verbatim and gives `L₁, L₁', M₁` and their images `L₂, L₂', M₂`; it needs
+3. Step 2 of §5.1 applies verbatim and gives `L₁, L₁', E₁` and their images `L₂, L₂', E₂`; it needs
    only that `P_{S₁}` is infinite with `δ_sup(P_{S₁} ∩ cs(K₁/ℚ)) > 0`.
-4. Apply §9.2 to `σ|_{Gal(K_{1,S₁}/M₁)}`, with `T_i = S_i(M_i)` and `P_{S_i(M_i)} = P_{S_i}`. It gives
-   `P_{S₁} ∩ cs(M₁/ℚ) = P_{S₂} ∩ cs(M₂/ℚ)` and the good local correspondence between `P_{S₁}(M₁)` and
-   `P_{S₂}(M₂)`, with full decomposition groups.
-5. Steps 3 and 4 of §5.1 apply from there verbatim, with §4.1 for `T_i = P_{S_i}(M_i)`.
+4. Apply §9.2 to `σ|_{Gal(K_{1,S₁}/E₁)}`, with `T_i = S_i(E_i)` and `P_{S_i(E_i)} = P_{S_i}`. It gives
+   `P_{S₁} ∩ cs(E₁/ℚ) = P_{S₂} ∩ cs(E₂/ℚ)` and the good local correspondence between `P_{S₁}(E₁)` and
+   `P_{S₂}(E₂)`, with full decomposition groups.
+5. Steps 3 and 4 of §5.1 apply from there verbatim, with §4.1 for `T_i = P_{S_i}(E_i)`.
 
 *Needs:* §§4.1–4.3, 5.1, 7.7, 9.1–9.2; StableSetsOfPrimes §0.3.
 
@@ -1276,6 +1308,9 @@ then `G_{K₁,S₁} ≅ G_{K₂,S₂}` implies `K₁ ≅ K₂`.
 
 Proof. Positive upper density makes `P_{S_i}` infinite, which gives (a). By StableSetsOfPrimes §0.3
 and §7.7, `S₂` satisfies `(⋆_l)` for every `l ∈ P_{S₁} ∩ P_{S₂}`, which gives (c). Then §9.3 applies.
+
+*Lean:* `ratPrimesBelow` (`P_S`), `splitRatPrimes` (`cs(K/ℚ)`) and
+`nonempty_ringEquiv_of_continuousMulEquiv_of_ratPrimesBelow`.
 
 *Needs:* §§7.7, 9.3; StableSetsOfPrimes §0.3.
 
@@ -1338,9 +1373,9 @@ number field, `S_i` a set of primes of `K_i`, and `σ : G_{K₁,S₁} ≃ₜ* G_
 and (c) some `l ∈ P_{S₁} ∩ P_{S₂}` with `S_{3−i}` satisfying `(⋆_l)`. Then `K₁ ≅ K₂` if any one of
 the following holds:
 
-- (Thm. 5.5) `T₀(K̃₁K̃₂)` has a nonzero Dirichlet density, and `K_j` has a complex place for one `j`;
-- (Cor. 5.6) `T₀(K_i)` has a nonzero Dirichlet density, `K₁/ℚ` and `K₂/ℚ` are Galois, and `K_j` is
-  totally imaginary for one `j`;
+- (Thm. 5.5) `δ_sup(T₀(K̃₁K̃₂)) > 0`, and `K_j` has a complex place for one `j`;
+- (Cor. 5.6) `δ_sup(T₀(K_i)) > 0`, `K₁/ℚ` and `K₂/ℚ` are Galois, and `K_j` is totally imaginary for
+  one `j`;
 - (Thm. 5.7) `δ_sup(T₀(K_i)) > 1/2`, and `K₁/ℚ` and `K₂/ℚ` are Galois.
 
 Proof. All primes of `K_i` above `T₀` lie in `S_i`, so `T₀ ⊆ P_{S_i}`. Let `N` be `K̃₁K̃₂` in the
@@ -1472,9 +1507,9 @@ It does not own:
 - §2.4a: `procyclicHochschildSerre` and `procyclicCompactHomologyComparison`, used for the homology
   sequences of §7.1.
 - §2.6: `weakLeopoldt_iff`, the equivalence of bounded Leopoldt defects with the vanishing of
-  `H²(H_S, D_p)` for a `ℤ_p`-extension and finite `S` [NSW, Thm. 10.3.22, stated there for every
-  `ℤ_p`-extension]; `cyclotomic_weakLeopoldt` [NSW, Thm. 10.3.25]. Layer 7 uses the former only in
-  the direction from bounded defects to vanishing, and the latter for `K_{∞,0}`.
+  `H²(H_S, D_p)` for finite `S`, and `cyclotomic_weakLeopoldt` [NSW, Thms. 10.3.22 and 10.3.25].
+  Layer 7 uses them together for the cyclotomic `ℤ_p`-extension `K_{∞,0}` only, in the direction
+  from bounded defects to vanishing.
 
 ### From PadicMeasuresIwasawaAlgebras
 

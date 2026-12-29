@@ -4,6 +4,7 @@ public import Mathlib
 public import TauCeti.Analysis.AbsoluteValue.Place
 public import TauCeti.NumberTheory.Chebotarev.Density.Chebotarev
 public import TauCeti.NumberTheory.LocalField.AbsoluteRamificationIndex
+public import TauCeti.NumberTheory.NumberField.DirichletDensityBounds
 public import TauCeti.NumberTheory.NumberField.RestrictedRamification.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.Sylow.Basic
@@ -19,7 +20,8 @@ Stated here, against the pinned Mathlib and Tau Ceti: groups of `p`-decompositio
 the openness of such a subgroup in another (0.2(ii)); `p`-Sylow subgroups of the absolute Galois
 group of an `ℓ`-adic field are of `p`-decomposition type (0.3(a)); the absolute Galois group of a
 `p`-adic field has no closed subgroup of `p`-decomposition type (0.4, for `κ' = κ̄`); the recovery of
-the decomposition groups at `S` when `S` almost contains `cs(M/K)` (1.5); and Theorem A (5.1).
+the decomposition groups at `S` when `S` almost contains `cs(M/K)` (1.5); Theorem A (5.1); and
+Theorem B in its symmetric form (9.4), with the sets `P_S` and `cs(K/ℚ)` of rational primes.
 
 `K_S` is Tau Ceti's `RestrictedRamification.maxUnramifiedOutside K (AlgebraicClosure K) S`, and
 `G_{K,S}` its `galoisGroupS`. Primes of `K_S` are nonarchimedean `AbsoluteValue.Place`s, as in
@@ -35,8 +37,10 @@ arguments, which the Krull topology supplies.
 Not stated here: the technical condition and Ivanov's Theorem 3.5 and Corollary 3.6 (1.3–1.4), which
 need `⟨⟨H⟩⟩_U` and supernatural indices of the cohomological argument; the local correspondence
 and its invariants (Layer 2), which need DecompositionGroupsOfNumberFields §4.2, not declared at the
-pin; and the `ℤ_l`-ranks of Layers 3–4, which need IntegralIwasawaTheory §2.7a, not declared at the
-pin.
+pin; the `ℤ_l`-ranks of Layers 3–4, which need IntegralIwasawaTheory §2.7a, not declared at the
+pin; Layers 7–8 and the form (9.3) of Theorem B, whose condition `(⋆_l)` quantifies over the
+`ℤ_l`-extensions of `K` and needs the modules of IntegralIwasawaTheory §2.3; and the density form
+(9.5), which needs the Galois closures of `K₁` and `K₂` in a common algebraic closure of `ℚ`.
 
 Suggested home: `TauCeti/NumberTheory/NumberField/Anabelian/RestrictedRamification/`.
 -/
@@ -105,7 +109,7 @@ theorem not_isOfDecompositionType (hp : p ≠ 2)
 
 end Local
 
-/-! ## 1.5 and 5.1 Isomorphisms of `G_{K,S}` -/
+/-! ## 1.5, 5.1 and 9.4 Isomorphisms of `G_{K,S}` -/
 
 section Global
 
@@ -143,6 +147,31 @@ then `K₁` and `K₂` are isomorphic. -/
 theorem nonempty_ringEquiv_of_continuousMulEquiv
     (h₁ : AlmostSubset (Chebotarev.frobeniusPrimeSet K₁ M₁ 1) S₁)
     (h₂ : AlmostSubset (Chebotarev.frobeniusPrimeSet K₂ M₂ 1) S₂)
+    (σ : galoisGroupS K₁ (AlgebraicClosure K₁) S₁ ≃ₜ* galoisGroupS K₂ (AlgebraicClosure K₂) S₂) :
+    Nonempty (K₁ ≃+* K₂) :=
+  sorry
+
+/-- `P_S`: the rational primes all of whose primes in `K` lie in `S`. -/
+def ratPrimesBelow (K : Type*) [Field K] [NumberField K] (S : Set (HeightOneSpectrum (𝓞 K))) :
+    Set (HeightOneSpectrum (𝓞 ℚ)) :=
+  {w | ∀ v : HeightOneSpectrum (𝓞 K), w.asIdeal.map (algebraMap (𝓞 ℚ) (𝓞 K)) ≤ v.asIdeal → v ∈ S}
+
+/-- `cs(K/ℚ)`: the rational primes unramified in `K` all of whose primes in `K` have degree one. -/
+def splitRatPrimes (K : Type*) [Field K] [NumberField K] : Set (HeightOneSpectrum (𝓞 ℚ)) :=
+  {w | ∀ v : HeightOneSpectrum (𝓞 K), w.asIdeal.map (algebraMap (𝓞 ℚ) (𝓞 K)) ≤ v.asIdeal →
+    Ideal.absNorm v.asIdeal = Ideal.absNorm w.asIdeal ∧
+      ¬ w.asIdeal.map (algebraMap (𝓞 ℚ) (𝓞 K)) ≤ v.asIdeal ^ 2}
+
+/-- **Theorem B, symmetric form (§9.4)** [Shimizu 2022, Cor. 5.2]. If `P_{S₁} ∩ P_{S₂}` is
+nonempty and, for both `i`, `P_{S_i} ∩ cs(K_i/ℚ)` has positive upper Dirichlet density, and
+`G_{K₁,S₁}` and `G_{K₂,S₂}` are isomorphic as topological groups, then `K₁` and `K₂` are
+isomorphic. -/
+theorem nonempty_ringEquiv_of_continuousMulEquiv_of_ratPrimesBelow
+    (hne : (ratPrimesBelow K₁ S₁ ∩ ratPrimesBelow K₂ S₂).Nonempty)
+    (h₁ : ¬ NumberField.Set.IsUpperDirichletDensityBound
+      (ratPrimesBelow K₁ S₁ ∩ splitRatPrimes K₁) 0)
+    (h₂ : ¬ NumberField.Set.IsUpperDirichletDensityBound
+      (ratPrimesBelow K₂ S₂ ∩ splitRatPrimes K₂) 0)
     (σ : galoisGroupS K₁ (AlgebraicClosure K₁) S₁ ≃ₜ* galoisGroupS K₂ (AlgebraicClosure K₂) S₂) :
     Nonempty (K₁ ≃+* K₂) :=
   sorry
