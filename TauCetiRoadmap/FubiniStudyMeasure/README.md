@@ -240,7 +240,7 @@ Outside it: the Fubini–Study form and its normalization (ComplexKahlerGeometry
 
 ## Provenance
 
-A Lean 4 development of Layers 1 and 2 on Mathlib's `Projectivization` carrier is in [`zblore/born-volume-lean`](https://github.com/zblore/born-volume-lean/tree/f010a36) at commit `f010a36`. It defines the measure through Haar measure, proves uniqueness and the Gaussian description, proves the law of the squared moduli by a direct change of variables, and proves the cell theorem by vertex-replacement determinants. This roadmap specifies the mathematics afresh on Tau Ceti's carrier and suppliers; the repository is a cited source, not the specification.
+A Lean 4 development of Layers 1 and 2 on Mathlib's `Projectivization` carrier is in [`zblore/born-volume-lean`](https://github.com/zblore/born-volume-lean/tree/f010a36) at commit `f010a36`. It defines the measure through Haar measure, proves uniqueness and the Gaussian description, proves the law of the squared moduli by a direct change of variables, and proves the cell theorem by vertex-replacement determinants. That development was first written in [`zblore/csd-lean4`](https://github.com/zblore/csd-lean4/commit/9d3ab329c51cb6e960a49a51cb1b92105795c098), where the pushforward first appears in commit `9d3ab329`. This roadmap specifies the mathematics afresh on Tau Ceti's carrier and suppliers; the repository is a cited source, not the specification.
 
 ## References
 
