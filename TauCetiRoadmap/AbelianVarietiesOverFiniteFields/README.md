@@ -377,16 +377,25 @@ counts multiply; and `G′(K^{sep})` is divisible by `ℓ`, so `0 → V_ℓ G′
 and the characteristic polynomials multiply. `U` is an affine space as a `K`-scheme
 (AdditivePolynomialsAndWoundUnipotentGroups §§4.2–4.3), so `#U(𝔽_{q^r}) = q^(r·dim U)`, and `U(K^{sep})`
 is a `p`-group, so `V_ℓ U = 0`: `P^geom_U = 1`. For `T`, with the action `φ` of arithmetic Frobenius on
-its cocharacters `X_*(T)`, `#T(𝔽_{q^r}) = det(q^r − φ^r | X_*(T) ⊗ ℚ)` (the order of a torus over a
-finite field, AdelicAlgebraicGroups §2.4) and `V_ℓ T = X_*(T) ⊗ ℚ_ℓ(1)`, so both give the roots `ζ/q`
+its cocharacters `X_*(T)` (Tau Ceti `TauCeti.MultiplicativeTypeCommHopfAlgCat.cocharacterLattice` with
+`TauCeti.MultiplicativeTypeCommHopfAlgCat.cocharacterGaloisRepresentation`, the contragredient of the
+action on characters), `#T(𝔽_{q^r}) = det(q^r − φ^r | X_*(T) ⊗ ℚ)`: AdelicAlgebraicGroups §2.4, for the
+reductive group `T` over `𝔽_{q^r}`, gives `|det(q^rθ^r − 1 | X^*(T) ⊗ ℚ)|` with `F* = qθ`, where `θ`,
+geometric Frobenius on characters, has finite order and is the transpose of `φ`, so `θ`, `θ⁻¹` and `φ`
+have the same eigenvalues with multiplicity and the two determinants agree. `T` splits over `K^{sep}`,
+so `T(K^{sep}) = Hom(X^*(T), (K^{sep})^×)` (Tau Ceti `TauCeti.DiagonalizableGroup.schemePointsMulEquiv`)
+and evaluation of cocharacters is a Galois-equivariant isomorphism `X_*(T) ⊗ (K^{sep})^× ≅ T(K^{sep})`;
+hence `T(K^{sep})[ℓ^m] ≅ X_*(T) ⊗ μ_{ℓ^m}` and `V_ℓ T = X_*(T) ⊗ ℚ_ℓ(1)`. So both give the roots `ζ/q`
 for the eigenvalues `ζ` of `φ`, roots of unity. For `B`, 1.2 gives `#B(𝔽_{q^r}) = ∏(1 − α_i^r)`, and
 `∏(1 − α_i^(−r)) = #B(𝔽_{q^r})/q^(rg)` because `∏ α_i = q^g` and the number `2g` of roots is even;
 geometric Frobenius acts on `V_ℓ B` as `π_B⁻¹`, with eigenvalues `α_i⁻¹` of absolute value `q^(−1/2)`
 (WeightsInEtaleCohomology §2.1); this also gives (c).
 *Needs:* 1.2; NeronModelsAndSemistableAbelianVarieties §2.3; ReductiveGroupsPartII §RG2.3.7;
 AdditivePolynomialsAndWoundUnipotentGroups §§4.2–4.3; AdelicAlgebraicGroups §2.4;
-WeightsInEtaleCohomology §2.1; Tau Ceti `TauCeti.GroupScheme.surjective_langMap`, `TauCeti.TateModule`; Mathlib
-`FiniteField.algEquivExtension`.
+WeightsInEtaleCohomology §2.1; Tau Ceti `TauCeti.GroupScheme.surjective_langMap`, `TauCeti.TateModule`,
+`TauCeti.MultiplicativeTypeCommHopfAlgCat.cocharacterLattice`,
+`TauCeti.MultiplicativeTypeCommHopfAlgCat.cocharacterGaloisRepresentation`,
+`TauCeti.DiagonalizableGroup.schemePointsMulEquiv`; Mathlib `FiniteField.algEquivExtension`.
 
 **Checks.**
 
@@ -2079,6 +2088,9 @@ consumes neither.
 ComplexMultiplicationAndExplicitReciprocityPartII uses the formula of 8.8 in its 12.1 and 12.4: the
 discriminant of the centre of the endomorphism ring of a CM point, an order in a finite product
 of CM fields that need not be a product of orders, is `(index)² · ∏ |disc K_i|` in absolute value.
+NeronModelsAndHeightsPartII uses 1.9 in its §1.6: (a) for the polynomial fitted to the point counts of
+a good commutative group, (b) for its description by geometric Frobenius on the Tate module, and (c)
+for its degree and constant term on an abelian variety.
 
 ## Worked examples
 
@@ -2452,6 +2464,15 @@ DWP.1 §1.4, for which the second has only the Riemann hypothesis for all smooth
   `Algebra.algebraMap_regularDiscr`, `Algebra.regularDiscr_ne_zero`,
   `Subring.regularDiscr_eq_relIndex_sq_mul`; `TauCeti.RingTheory.NormTrace.Pi`:
   `TauCeti.Algebra.trace_pi` (used in 8.8).
+- `TauCeti.AlgebraicGeometry.GroupScheme.Lang.Surjective`: `TauCeti.GroupScheme.surjective_langMap`
+  (the Lang map of a geometrically connected commutative group scheme locally of finite presentation
+  over a finite field is surjective); `TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Cocharacter`:
+  `TauCeti.MultiplicativeTypeCommHopfAlgCat.cocharacterLattice` and
+  `TauCeti.MultiplicativeTypeCommHopfAlgCat.cocharacterGaloisRepresentation` (the geometric
+  cocharacters of a group of multiplicative type, with the contragredient of the Galois action on
+  characters); `TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Scheme.Points`:
+  `TauCeti.DiagonalizableGroup.schemePointsMulEquiv` (the `A`-points of a diagonalizable group
+  scheme are the homomorphisms from its character group to `Aˣ`). Used in 1.9.
 
 ### From supplier roadmaps
 
@@ -2638,6 +2659,16 @@ DWP.1 §1.4, for which the second has only the Riemann hypothesis for all smooth
   Hilbert polynomial. From **AlgebraicCurves** Layers 4–5 and 12: Riemann–Roch, the degree
   criterion for very ampleness, and the function-field/smooth-projective-curve dictionary.
   Section 10.6 applies these to the tricanonical bounded presentation over the base finite field.
+- For 1.9: from **NeronModelsAndSemistableAbelianVarieties** §2.3, the commutative case of
+  Chevalley's theorem (a smooth connected commutative group over a perfect field is an extension of an
+  abelian variety by the product of a torus and a smooth connected unipotent group); from
+  **ReductiveGroupsPartII** §RG2.3.7 (b) and (c), Lang's theorem (`H¹(𝔽_q, H) = 1` for a smooth
+  connected `H`, and surjectivity on `𝔽_q`-points of a quotient map of smooth groups with connected
+  kernel); from
+  **AdditivePolynomialsAndWoundUnipotentGroups** §§4.2–4.3, that a smooth connected unipotent group
+  over a perfect field is an affine space as a scheme; from **AdelicAlgebraicGroups** §2.4, the order
+  `|det(F* − 1 | X^*(T) ⊗ ℚ)|` of a torus over a finite field; from **WeightsInEtaleCohomology** §2.1,
+  that geometric Frobenius acts on `V_ℓ A` as `π_A⁻¹`.
 
 ## References
 
