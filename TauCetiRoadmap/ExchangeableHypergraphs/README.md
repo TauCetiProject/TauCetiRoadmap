@@ -683,7 +683,8 @@ Prove:
 - **every exchangeable law on `KSet k → Bool` is a hypergraphon mixture.** There is a measurable
   symmetric `W : I × (ProperFace k → I) → I` such that the law is the mixture over `t` uniform of
   the samples of `W (t, ·)`. This is Austin's form of the Elek–Szegedy theorem (Theorem 4.1,
-  p. 126), stated there through cylinder probabilities;
+  p. 126), stated there through cylinder probabilities and without symmetry; the symmetry comes
+  from the coding of §3.2;
 - **exchangeable dissociated laws are samples of a single hypergraphon.**
 
 The threshold `W` is the conditional probability of an edge given the lower uniforms. It comes
