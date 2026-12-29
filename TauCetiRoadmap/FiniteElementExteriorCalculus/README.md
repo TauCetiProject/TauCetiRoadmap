@@ -621,12 +621,13 @@ fixes $S_h^k$, has that range and is uniformly bounded on $W^k$. For $u\in V^k$ 
 by applying $Q^{k+1}$ to both sides and using injectivity on $S_h^{k+1}$. Give the graph restriction and uniform
 bound (`exists_uniform_projections`). AFW06 Theorem 5.6, AFW10 Theorem 5.9 and CW Corollary 5.3.
 
-**Divergence square.** For $n\ge2$ use the last pair $T_{k+1}^{n-1}\to P_k^n$ and in dimension one
-$P_{k+1}^0\to P_k^1$. Transport the two maps through the isometries of §3.3. Prove the range and fixing
-properties on `rtFamiliesL2` and broken $P_k$, and membership in `rtDivergenceGraph` for each projected
-weak divergence pair. Unpack these as cellwise almost-everywhere identities. This supplies
-`exists_boundedCommutingProjection_div` in MixedAndNonconformingFiniteElements §6.2 under the family
-hypotheses above. That section owns the vector statement and the inf-sup consequence.
+**Compatibility with Raviart–Thomas elements.** For $n\ge2$ take the last pair
+$T_{k+1}^{n-1}\to P_k^n$ and for $n=1$ take $P_{k+1}^0\to P_k^1$. Under the mesh hypotheses of
+this layer, transport the last two projections through the isometries of §3.3. Show that these are
+projections onto `rtFamiliesL2` and broken $P_k$, respectively, and that they send weak divergence
+pairs into `rtDivergenceGraph`. Use `mem_rtFamiliesL2_iff` and `mem_rtDivergenceGraph_iff` to recover
+the cellwise identities. For $n\ge2$ the same flux projection must also commute with the preceding
+differential.
 
 *Needs:* §§6.1–6.3, §3.3, §4.2; Tau Ceti `ContinuousLinearMap.exists_isProj_of_mul_norm_le`,
 `ContinuousLinearMap.exists_commutingProjection_of_mul_norm_le`.
@@ -643,7 +644,8 @@ For $w=\sqrt\delta$, $\|v_w-v_\delta\|_2=(w-\delta)/\sqrt{12w}$. If both project
 by $C$, endpoint evaluation on the two outer affine pieces bounds the change in the middle endpoint
 difference by $O(C\delta^{1/4})$. Commutation bounds that difference for the projected $v_w$ by
 $C\sqrt\delta\,\|v_w'\|_2=C\delta^{1/4}$. Hence $1\le C' C\delta^{1/4}$ for a fixed $C'$.
-This is the obstruction in MixedAndNonconformingFiniteElements §6.2.
+Thus shape regularity alone cannot give the uniform bounds. For the obstruction at every fixed
+Raviart–Thomas order see [Tau Ceti PR #74432](https://github.com/TauCetiProject/TauCeti/pull/74432).
 
 ## Layer 7: Cohomology, approximation and convergence
 
@@ -777,8 +779,10 @@ counts zero modes for spectral approximation. The face extensions give local bas
 
 This roadmap owns the arbitrary-dimensional form families, their assembly, the Whitney comparison, simultaneous
 projections for a compatible sequence, and mixed Hodge source-problem estimates with natural boundary
-conditions. The scalar, vector and weak-complex theories have separate owners. The divergence square
-of §6.4 supplies MixedAndNonconformingFiniteElements §6.2. Use one construction for both applications.
+conditions. MixedAndNonconformingFiniteElements §6.2 owns the standalone Raviart–Thomas projection
+pair and discrete inf-sup estimate. Reuse existing smoothing and projection results wherever their
+hypotheses apply. Section 6.4 identifies the last square of the full cochain projection under this
+roadmap's mesh hypotheses. It requires no separate construction of a vector projection pair.
 
 Relative boundary conditions, fractional rates, the improved $L^2$ estimates of AFW10 Theorem 3.11,
 eigenvalue estimates, elasticity and adaptive methods are outside scope.
@@ -805,7 +809,7 @@ before implementation and coordinate with the author before any port. No code re
 
 §4.2 supplies simplex facet geometry in §3.2. §§4.1–4.3 and 6.1 supply the polynomial proxies, flux
 interpolation and normal-continuous assembly in §3.3. Use §8.1 through the library's discrete Poincaré bound in §4.2
-and mixed Hodge transfer in §5.2. Our §6.4 supplies their §6.2.
+and mixed Hodge transfer in §5.2.
 
 ### From GalerkinMethodsAndLagrangeFiniteElements
 
